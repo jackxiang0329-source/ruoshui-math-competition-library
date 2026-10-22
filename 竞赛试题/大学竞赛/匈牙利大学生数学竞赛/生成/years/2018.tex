@@ -1,0 +1,505 @@
+\subsection*{问题 1}
+
+设 \(S\subset\mathbb R\) 为闭集，\(f:\mathbb R^{2n}\to\mathbb R\) 为连续函数。如下定义一个图 \(G\)：点 \(x\in\mathbb R^n\) 是 \(G\) 的顶点当且仅当 \(f(x,x)\notin S\)；顶点 \(x,y\in\mathbb R^n\) 之间连边当且仅当 \(f(x,y)\in S\) 或 \(f(y,x)\in S\)。证明：\(G\) 的色数是可数的。
+
+{\small（命题人：Solymosi József）}
+
+\subsection*{解答 1}
+
+\textbf{第一种解法（Solymosi József）。} 由于 \(S\) 闭，对 \(G\) 的每个顶点 \(x\) 都存在一个开邻域，其中不含任何被边相连的两个顶点（这里用到 \(f\) 连续以及 \(f(x,x)\notin S\)）。这些邻域构成顶点集的一个开覆盖，从中可取可数子覆盖。把可数多个覆盖邻域各染一种不同颜色，再把每个顶点染成它所属的某个覆盖邻域的颜色，即得 \(G\) 的一个恰当染色——因为同一邻域内的两点不会被边相连。于是色数可数。
+
+\textbf{第二种解法（Csikvári Péter）。} 由于 \(S\) 闭且 \(f\) 连续，满足 \(f(x,x)\notin S\) 的点 \(x\) 所成集合 \(V\) 是开集，故可写成递增紧集的并 \(V=\bigcup_{i=1}^\infty K_i\)。只需证每个 \(K_i\) 可用有限种颜色恰当染色：因为若已对 \(K_i\) 染好，显然也可对 \(K_{i+1}\setminus K_i\) 染好，且只要对不同 \(i\) 取互不相交的有限颜色集，便得到 \(V\) 的一个可数色染色。
+
+对 \(K_i\) 的顶点集染色如下：边集 \(E\)（利用 \(S\) 闭与 \(f\) 连续）是闭集，故 \((K_i\times K_i)\cap E\) 紧，且由 \(V\) 的定义它与紧集 \(\{(x,x):x\in K_i\}\) 不交。于是二者距离为正，故存在 \(\varepsilon>0\)，使 \(K_i\) 内距离小于 \(\varepsilon\) 的两点不被边相连。取一个由直径小于 \(\varepsilon\) 的小立方体组成的网格，把与 \(K_i\) 相交的有限多个立方体各染不同颜色，即得 \(K_i\) 的有限色恰当染色。证毕。
+
+\subsection*{问题 2}
+
+称集合族 \(\mathcal F\) 为“真正整齐”的，若对任意 \(A,B\in\mathcal F\)，存在 \(C\in\mathcal F\) 使得
+\[
+A\cup B=A\cup C=B\cup C.
+\]
+令
+\[
+f(n)=\min\Bigl\{\max_{A\in\mathcal F}|A|:\mathcal F\text{ 真正整齐且 }|\cup\mathcal F|=n\Bigr\}.
+\]
+证明：序列 \(f(n)/n\) 收敛，并求其极限。
+
+{\small（命题人：Károlyi Gyula）}
+
+\subsection*{解答 2}
+
+（基于 Csikvári Péter 的解答。）
+
+由以下三点即可推出序列收敛且极限为 \(1/2\)：
+\begin{itemize}
+\item[(i)] \(f(n_1+n_2)\le f(n_1)+f(n_2)\)；
+\item[(ii)] \(f(n)\ge n/2\)；
+\item[(iii)] \(f(2^k-1)=2^{k-1}\)。
+\end{itemize}
+由 (i) 与 Fekete 引理立即得序列收敛，且此时
+\(\lim_{n\to\infty}f(n)/n=\inf_n f(n)/n\)。由 (ii)、(iii) 知该下确界恰为 \(1/2\)。
+
+(i) 的第二个不等式来自：若 \(\mathcal F_1\) 是 \(\{1,\dots,n_1\}\) 上的真正整齐族、\(\mathcal F_2\) 是 \(\{n_1+1,\dots,n_1+n_2\}\) 上的真正整齐族，则
+\(\mathcal F=\{A_1\cup A_2:A_1\in\mathcal F_1,\ A_2\in\mathcal F_2\}\) 是 \(n_1+n_2\) 元集上的真正整齐族。
+
+(ii) 用归纳法证。题设条件也可表述为：对任意 \(A,B\)，存在 \(C\) 使 \((A\setminus B)\cup(B\setminus A)\subseteq C\subseteq A\cup B\)。设 \(A\) 是真正整齐族 \(\mathcal F\) 中最大的一员，则对任意 \(B\in\mathcal F\) 有 \(|A\cap B|\ge|B\setminus A|\)，否则对应的 \(C\) 将比 \(A\) 更大。不妨设 \(A\) 不等于基集 \(X\)（否则 \(|A|=n\)，已证）。考虑 \(X\setminus A\) 上的族
+\[
+\mathcal F'=\{B\setminus A:B\in\mathcal F\}.
+\]
+易验证它也是真正整齐的，故由归纳假设存在 \(B'\in\mathcal F'\) 满足 \(|B'|\ge(n-|A|)/2\)。于是有 \(B\in\mathcal F\) 使 \(B'=B\setminus A\)。由 \(|A\cap B|\ge|B\setminus A|\) 得 \(|B|\ge2|B'|\ge n-|A|\)。又 \(|A|\ge|B|\)，故 \(|A|\ge n-|A|\)，即 \(|A|\ge n/2\)。
+
+(iii) 的构造：取基集 \(X=\mathbb F_2^k\setminus\{0\}\)（\(|X|=2^k-1\)），族的元素取为
+\[
+H_a=\{x\in\mathbb F_2^k:(a,x)=1\},\qquad a\in X,
+\]
+其中 \((a,x)\) 为 \(\mathbb F_2^k\) 上的数量积。则每个 \(a\in X\) 有 \(|H_a|=2^{k-1}\)。又当 \(a\ne b\) 时
+\[
+H_a\cup H_b=H_a\cup H_{a+b}=H_b\cup H_{a+b},
+\]
+因为 \((a+b,x)=(a,x)+(b,x)\)，三者的补相同。最后，\(\mathcal F\) 的元素之并是整个 \(X\)，因为唯有零向量正交于所有非零向量。故 \(f(2^k-1)\le2^{k-1}\)；结合 (ii) 得 \(f(2^k-1)=2^{k-1}\)。证毕。
+
+\subsection*{问题 3}
+
+称一个 \(n\times n\) 矩阵为“梳妆良好”的，若它只含元素 \(0\) 和 \(1\)，且不含子矩阵
+\[
+\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\]
+证明：存在常数 \(c>0\)，使得每个梳妆良好的 \(n\times n\) 矩阵都含有一个尺寸至少为 \(cn\times cn\) 的子矩阵，其所有元素全相等。（梳妆良好的矩阵可以含子矩阵 \(\begin{pmatrix}0&1\\1&0\end{pmatrix}\)。）
+
+示意：一个 \(6\times6\) 的“梳妆良好”矩阵示意（每行形如 \(0\cdots01\cdots1\)，故不出现 \(\begin{smallmatrix}1&0\\0&1\end{smallmatrix}\) 子阵）；其中可找到全 \(1\) 的大子矩阵（红框）。
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\foreach \i in {1,...,6} \foreach \j in {1,...,6} {
+\pgfmathtruncatemacro{\v}{(\j>=\i)?1:0}
+\ifnum\v=1 \fill[blue!25] (\i,\j) rectangle (\i+1,\j+1); \fi
+}
+\draw[step=1cm] (1,1) grid (7,7);
+\foreach \i in {1,...,6} \foreach \j in {1,...,6} {
+\pgfmathtruncatemacro{\v}{(\j>=\i)?1:0}
+\node at (\i+0.5,\j+0.5) {\v};
+}
+\draw[red,thick] (4,4) rectangle (7,7);
+\end{tikzpicture}
+\end{center}
+
+{\small（命题人：Pach János, Korándi Dániel 与 Tomon István）}
+
+\subsection*{解答 3}
+
+（基于 Pálvölgyi Dömötör 的解答。）
+
+我们证明可取 \(c=1/20\)。思路是：若梳妆良好的矩阵不含 \(cn\times cn\) 的全同元素子矩阵，则中间若干列与行中，每一列（行）里要么有很多 \(0\)、要么有很多 \(1\)。但必须有很多行和很多列以同一种元素占优，由此推出仍会出现全同的大子矩阵。
+
+若 \(n<20\)，一个 \(1\times1\) 子矩阵已足够；下设 \(n\ge20\)。把列分为左、中、右三组 \((B,K,J)\)，使中间组 \(K\) 至少占全部列的一半，左、右两组各至少占 \(1/5\)。
+
+设 \(K\) 中某列的前若干（从上端起）元素里至少有 \(n/20\) 个 \(0\)，而其后的（下方剩余）元素里至少有 \(n/20\) 个 \(1\)。记这些元素所在的行分别为 \(A_0\) 和 \(A_1\)。则若 \(A_0\times B\) 子矩阵的某一列中出现 \(1\)，那么 \(A_1\times B\) 子矩阵的同一列中全是 \(1\)。因此要么 \(A_0\times B\) 中含 \(n/20\times n/10\) 的全 \(0\) 子矩阵，要么 \(A_1\times B\) 中含 \(n/20\times n/10\) 的全 \(1\) 子矩阵。
+
+若 \(K\) 中某列前若干元素里至少有 \(n/20\) 个 \(1\)、剩余元素里至少有 \(n/20\) 个 \(0\)，则对右组 \(J\) 的列作同样讨论可得结论。若 \(K\) 中某列同时含至少 \(n/10\) 个 \(0\) 和 \(n/10\) 个 \(1\)，则上述两种情形之一必然发生。
+
+于是以下不妨设 \(K\) 中每一列至少有 \(9/10\) 的元素相同。类似地把行分为上、中、下三组 \((F,K',L)\)，同理不妨设 \(K'\) 中每一行至少有 \(9/10\) 的元素相同。再次考察列：不失一般性可取至少 \(n/4\) 但至多 \(n/3\) 个 \(K\) 中列，其中 \(9/10\) 的元素为 \(1\)，记作 \(E\)。在 \(K'\times E\) 子矩阵中至多有 \(n^2/30\) 个 \(0\)（因为 \(E\) 至多占列的 \(1/3\)）。
+
+每个 \(K'\) 中的行，其占优元素落进 \(E\) 的比例至少 \(9/10-3/4=3/20\)，故至多有
+\[
+\frac{n^2/30}{3n/20}=\frac{2n}{9}
+\]
+个行以 \(0\) 为占优元素，即至少 \(n/2-2n/9=5n/18\) 个行以 \(1\) 为占优元素。
+
+若每个“\(1\) 占优”列与“\(1\) 占优”行的交点处都是 \(1\)，则已找到全同子矩阵。否则存在两个这样的交点处为 \(0\)；但此时，该“\(1\) 占优”行中较早出现的 \(1\) 所在的列，与该“\(1\) 占优”列中较晚出现的 \(1\) 所在的行，所确定的子矩阵只能含 \(1\)。由此仍得到尺寸不小于 \(cn\times cn\) 的全同子矩阵。故对 \(c=1/20\) 命题成立。
+
+\textbf{注记。} 若平面上给定 \(n\) 个点与 \(n\) 条直线，按它们的 \(x\) 坐标与斜率排序，构造一个矩阵，按给定点位于给定直线上方与否填 \(0\) 或 \(1\)，则所得矩阵不含 \(\begin{pmatrix}1&0\\0&1\end{pmatrix}\)。因此本题蕴含：存在 \(cn\) 个点与 \(cn\) 条直线，使得要么所有点都在所有直线上方，要么都在其下方。
+
+\subsection*{问题 4}
+
+设 \(P\) 是平面上有限点集，其中任意两点距离为整数。证明：可用三种颜色给 \(P\) 的点染色，使得任意两个同色点之间的距离为偶数。
+
+示意：平面上若干点（两两距离为整数），按“同色点距离为偶数”作三染色（示意三种颜色）。
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\foreach \p/\c in {(0,0)/red,(2,0)/red,(1,1.7)/blue,(3,1.5)/blue,(0.5,3)/green,(2.5,3.2)/green} \filldraw[\c] \p circle (3pt);
+\draw (0,0)--(2,0) (1,1.7)--(3,1.5) (0.5,3)--(2.5,3.2);
+\end{tikzpicture}
+\end{center}
+
+{\small（命题人：Damásdi Gábor）}
+
+\subsection*{解答 4}
+
+\textbf{第一种解法（Kun Gábor）。} 把 \(P\) 的点等同于复数。不妨设 \(0\in P\)，且存在某个奇整数 \(n\) 使 \(n\in P\)。任取 \(a+ib\in P\)，则
+\[
+(a^2+b^2)+n^2-\bigl((a-n)^2+b^2\bigr)=2an
+\]
+为整数。于是对任意 \(x+iy\in nP\)，都有 \(2x\) 为整数。以下直接考察 \(nP\)（记回 \(P\)），因为它的每个好染色都给出原集的好染色。
+
+对每个 \(x+iy\in P\)，\(2x\) 为整数，故 \((2y)^2\) 也必为整数。于是存在整数 \(m\) 与无平方因子的正整数 \(d\)，使 \(y=m\sqrt d/2\)。我们证所有非零的 \(y\) 对应的 \(d\) 相同：设
+\[
+x_1+iy_1,\ x_2+iy_2\in P,\quad y_1=\frac{m_1\sqrt{d_1}}2\ne0,\ y_2=\frac{m_2\sqrt{d_2}}2\ne0.
+\]
+则
+\[
+(x_1-x_2)^2+(y_1-y_2)^2=(x_1-x_2)^2+\frac{m_1^2d_1}{4}+\frac{m_2^2d_2}{4}-\frac{m_1m_2\sqrt{d_1d_2}}{2}
+\]
+应是平方数。前三项有理，故第四项也必须有理，这只在 \(d_1=d_2\) 时成立。因此存在无平方因子的正整数 \(d\) 使
+\[
+P\subseteq\Lambda=\Bigl\{\frac a2+\frac{i\sqrt d\,b}{2}:a,b\in\mathbb Z\Bigr\}.
+\]
+先对 \(\Lambda\)（或其包含 \(P\) 的子格）用两种或四种颜色染色，使同色点距离永不为奇整数。
+
+分情况讨论 \(d\)：
+\begin{itemize}
+\item 若 \(d\equiv2\pmod4\)，则 \(|a/2+i\sqrt d\,b/2|^2=a^2/4+db^2/4\) 为整数仅当 \(a,b\) 皆偶，故 \(P\subseteq2\Lambda\)；又为奇数仅当 \(a\equiv2\pmod4\)。于是 \(2\Lambda\) 的点可按 \(a/2\) 的奇偶性染两色。
+\item 若 \(d\equiv1\pmod4\)，同理 \(P\subseteq2\Lambda\)；为奇数仅当 \((a+b)/2\) 为奇。故 \(2\Lambda\) 可按 \((a+b)/2\) 的奇偶性染两色。
+\item 若 \(d\equiv-1\pmod4\)，则 \(a^2/4+db^2/4\) 为整数当且仅当 \(a+b\) 偶。再分：
+  \begin{itemize}
+  \item \(d\equiv-1\pmod8\)：为奇数仅当 \(a,b\) 皆偶且恰其一被 \(4\) 整除，仍得 \(P\subseteq2\Lambda\)，按 \((a+b)/2\) 奇偶染两色。
+  \item \(d\equiv3\pmod8\)：为奇数当且仅当 \(a,b\) 皆奇，或皆偶且恰其一被 \(4\) 整除。此时 \(\Lambda\) 中满足 \(a+b\) 偶的元素可用四色（按 \(a\) 与 \((a+b)/2\) 的奇偶性）染色，同色点距离的平方不可能为奇数。
+  \end{itemize}
+\end{itemize}
+还需证 \(P\) 不会同时含全部四种颜色类中的点，从而可用三色染 \(P\)。这等价于：平面上不存在四个点两两距离均为奇数。用反证法：四点共面时，由边长表示的 Cayley–Menger 行列式应为 \(0\)。记 \(d_{i,j}\) 为距离，则模 \(8\) 有
+\[
+0\equiv\det\begin{pmatrix}
+0&1&1&1&1\\
+1&0&1&1&1\\
+1&1&0&1&1\\
+1&1&1&0&1\\
+1&1&1&1&0
+\end{pmatrix}\equiv4\pmod8,
+\]
+矛盾（第二式用到距离均为奇数，第三式把第一列从其余各列减去）。故不存在四个点两两距离皆奇，从而 \(P\) 可用三色染色。证毕。
+
+\textbf{第二种解法（Harangi Viktor）。} 考虑图 \(G\)，顶点为 \(P\) 的点，两点连边当且仅当其距离为奇数。需证 \(G\) 可 \(3\) 染色，这由下述引理推出。
+
+\textbf{引理。}\(G\) 不含以下诱导子图：\(K_4\)（4 点完全图）；\(P_3\)（长度为 \(3\) 的路，即 4 点 3 边）；\(H\)（三叉星 \(K_{1,3}\) 再加一条边所成的 4 点图）。
+
+先设 \(G\) 不含上述诱导子图，证其可 \(3\) 染色。不妨设 \(G\) 连通（分量分别染色即可）。两种情形：
+\begin{itemize}
+\item[情形 1：] \(G\) 不含 \(K_3\)。则它也不含任何奇圈（否则取最短奇圈，圈内不能有弦，否则更短奇圈，故该圈是 \(G\) 的诱导子图且至少 \(5\) 长，从而又含诱导 \(P_3\)，矛盾），故 \(G\) 为偶图，可用两色染。
+\item[情形 2：] \(G\) 含 \(K_3\)，设 \(v_1v_2v_3\) 为三角形。因无诱导 \(K_4\) 与 \(H\)，其余每点恰与 \(\{v_1,v_2,v_3\}\) 中 \(0\) 个或 \(2\) 个点相连。把其余点分为 \(U_\varnothing,U_{1,2},U_{1,3},U_{2,3}\)。同类内部无边（否则得 \(K_4\)）；\(U_\varnothing\) 中点与 \(v_1,v_2,v_3\) 均不连，也不能与某 \(U_{i,j}\) 中点相连（否则出现诱导 \(P_3\)）。由连通性 \(U_\varnothing\) 为空。于是 \(\{v_1\}\cup U_{2,3}\)、\(\{v_2\}\cup U_{1,3}\)、\(\{v_3\}\cup U_{1,2}\) 把顶点分成三个独立集，\(G\) 可 \(3\) 染色。
+\end{itemize}
+
+引理本身由 Cayley–Menger 行列式推出（见前解）：任意四点距离平方的行列式为 \(0\)（共面）。模 \(8\) 得
+\[
+\det\begin{pmatrix}
+0&1&1&1&1\\1&0&1&1&1\\1&1&0&1&1\\1&1&1&0&1\\1&1&1&1&0
+\end{pmatrix}\equiv4\pmod8,
+\]
+故 \(G\) 中无 \(K_4\)。模 \(4\) 又排除诱导 \(P_3\) 与 \(H\)：
+\[
+\det\begin{pmatrix}
+0&1&0&0&1\\1&0&1&0&1\\0&1&0&1&1\\0&0&1&0&1\\1&1&1&1&0
+\end{pmatrix}\equiv2\pmod4,\qquad
+\det\begin{pmatrix}
+0&1&1&0&1\\1&0&1&0&1\\1&1&0&1&1\\0&0&1&0&1\\1&1&1&1&0
+\end{pmatrix}\equiv2\pmod4.
+\]
+由此引理成立，故 \(P\) 可三色染色。证毕。
+
+\subsection*{问题 5}
+
+对每个正整数 \(n\)，定义
+\[
+f(n)=\sum_{p\mid n}p^{k_p},
+\]
+其中求和取遍 \(n\) 的所有素因子 \(p\)，而 \(k_p\) 是满足 \(p^{k_p}\le n<p^{k_p+1}\) 的唯一整数。求
+\[
+\limsup_{n\to\infty}\frac{f(n)\log\log n}{n\log n}.
+\]
+
+{\small（命题人：Ruzsa Imre）}
+
+\subsection*{解答 5}
+
+（基于 Ruzsa Imre 的解答。）
+
+答案是 \(1\)。上界显然：\(f(n)\le n\,\omega(n)\)，故
+\(\limsup\le\lim\omega(n)\log\log n/\log n=1\)。
+
+下面构造使上界近似达到的 \(n\)。取 \(c>1\)（目标约为 \(1/c\)），再取整数 \(k\) 与 \(x\)（其关系随后明确）。考虑区间 \((p_j,c p_j)\)，其中 \(p_j\) 是第 \(j\) 个素数且 \(x\le p_j<p^x\)。这些区间的对数长度为 \(\log c\)，且都包含于 \([x,c p_k^x]\) 中，后者的对数长度为 \(\log c+\log p_k^x\)（\(p_k\) 为第 \(k\) 个素数）。故存在某个数落在其中至少
+\[
+r=\Bigl\lceil\frac{k\log c}{\log(c p_k^x)}\Bigr\rceil
+\]
+个区间内。取这样的数为 \(m\)，并设确定这些区间的素数为 \(q_1,\dots,q_r\)（若多于 \(r\) 个则只留 \(r\) 个）。取 \(n\) 使
+\[
+q_1\cdots q_r\mid n,\qquad m\le n\le m+q_1\cdots q_r.
+\]
+则
+\[
+f(n)\ge\frac{r m}{c}\ge\frac{r(n-q_1\cdots q_r)}{c}>\frac{r(n-p_k^x)}{c}.
+\]
+取 \(x=k p_k^x\)（略大于 \(p_k^x\)），则
+\[
+\frac{f(n)}{n}>\frac{r}{c}\Bigl(1-\frac1k\Bigr).
+\]
+估计各量：\(\log n\sim\log x=\log k+r\log p_k\sim r\log k\sim k\log c\)，故
+\[
+k\sim\frac{\log n}{\log c},\qquad r\sim\frac{\log n}{\log k}\sim\frac{\log n}{\log\log n},
+\]
+从而
+\[
+f(n)\sim\frac{n\log n}{c\log\log n}.
+\]
+于是 \(\limsup\ge1/c\)。由 \(c\to1^+\) 得 \(\limsup=1\)。证毕。
+
+\subsection*{问题 6}
+
+证明：若 \(a\) 为整数，\(d\) 是 \(a^4+a^3+2a^2-4a+3\) 的正因子，则 \(d\) 是模 \(13\) 的四次方剩余。
+
+{\small（命题人：Kós Géza）}
+
+\subsection*{解答 6}
+
+（基于 Seress Dániel 的解答。）
+
+因 \(d>0\)，可写成素数之积，故只需对其每个正素因子证明。设 \(d=p\) 为素数。
+
+设 \(\varepsilon\) 是 \(\mathbb F_p\) 上的本原 \(13\) 次单位根（若 \(p=13\)，则 \(x^{13}-1=(x-1)^{13}\)，唯一的 \(13\) 次单位根是 \(1\)；若 \(p\ne13\)，则 \(x^{13}-1\) 无重根，恰有 \(13\) 个不同根）。令
+\begin{align*}
+A&=\varepsilon+\varepsilon^3+\varepsilon^9, & B&=\varepsilon^2+\varepsilon^6+\varepsilon^5,\\
+C&=\varepsilon^4+\varepsilon^{12}+\varepsilon^{10}, & D&=\varepsilon^8+\varepsilon^{11}+\varepsilon^7,
+\end{align*}
+其中 \(\varepsilon\mapsto\varepsilon^2\) 的自同构使 \(A\mapsto B\mapsto C\mapsto D\mapsto A\)。注意到
+\[
+X^4+X^3+2X^2-4X+3=(X-A)(X-B)(X-C)(X-D).
+\]
+不妨设 \(A=a\in\mathbb F_p\)。则对任意非负整数 \(k\)，由费马小定理，
+\[
+A=\varepsilon^{p^k}+\varepsilon^{3p^k}+\varepsilon^{9p^k}.
+\]
+若 \(p\) 不是模 \(13\) 的四次方剩余，则取 \(k=1\) 或 \(k=2\) 可得 \(A=C\)。于是 \(\varepsilon,\varepsilon^3,\varepsilon^9\) 是如下多项式的根：
+\[
+(X-\varepsilon)(X-\varepsilon^3)(X-\varepsilon^9)=X^3-AX^2+CX-1,
+\]
+因 \(C=A\)，它分解为 \((X-1)(X^2+X+1-AX)\)。故 \(\varepsilon,\varepsilon^3,\varepsilon^9\) 之一是 \(1\)，从而 \(p=13\)，而 \(13\) 是模 \(13\) 的四次方剩余，矛盾。
+
+\textbf{注记 1。} 不用反证法也可证：若 \(A\in\mathbb F_p\) 则 \(C\in\mathbb F_p\)。当 \(p\ne3\) 时由恒等式 \(3C=3-2A-A^3\) 得出；当 \(p=3\) 时由
+\[
+(X-A)(X-B)(X-C)(X-D)=X^4+X^3+2X^2-4X+3=X^4+X^3-X^2-X=X(X-1)(X+1)^2
+\]
+得出。且 \(B=A^2-2C\)、\(D=C^2-2A\) 也在 \(\mathbb F_p\) 中。
+
+另一可能的收尾：\(\varepsilon,\varepsilon^3,\varepsilon^9\) 循环互幂，故其中之一在 \(\mathbb F_p\) 中当且仅当另两者也在；否则 \((*)\) 在 \(\mathbb F_p\) 上不可约，根在 \(\mathbb F_{p^3}\) 中。两种情形下都有 \(\varepsilon\in\mathbb F_{p^3}\)，故 \(\varepsilon\) 的阶整除 \(\mathbb F_{p^3}^\times\) 的阶：\(13\mid p^3-1\)，即 \(p^3\equiv1\pmod{13}\)，从而 \(p\) 是模 \(13\) 的四次方剩余。
+
+\textbf{注记 2。} \(p\equiv0,1,3,9\pmod{13}\) 都可能。例如 \((p=13,a=3)\)、\((p=521=13\cdot20+1,a=7)\)、\((p=3,a=0)\)、\((p=113=13\cdot8+9,a=4)\) 均满足。更一般地，对每个满足 \(p\equiv0,1,3,9\pmod{13}\) 的素数 \(p\)，存在 \(a\) 使 \(p\mid a^4+a^3+2a^2-4a+3\)。
+
+\subsection*{问题 7}
+
+确定所有满足如下方程的函数 \(f:\{0,1\}^n\to\{0,1\}\)：对任意 \(a_{ij}\in\{0,1\}\)（\(i,j=1,\dots,n\)），
+\[
+f\bigl(f(a_{11},a_{12},\dots,a_{1n}),\ f(a_{21},a_{22},\dots,a_{2n}),\ \dots,\ f(a_{n1},a_{n2},\dots,a_{nn})\bigr)
+\]
+\[
+=f\bigl(f(a_{11},a_{21},\dots,a_{n1}),\ f(a_{12},a_{22},\dots,a_{n2}),\ \dots,\ f(a_{1n},a_{2n},\dots,a_{nn})\bigr).
+\]
+
+{\small（命题人：Pálfy Péter Pál）}
+
+\subsection*{解答 7}
+
+（基于 Kun Gábor 的解答。）
+
+称 \(f\) 的第 \(i\) 个坐标为：
+\begin{itemize}
+\item \textbf{中性}的，若对任意 \(x_1,\dots,x_n\) 有 \(f(x_1,\dots,x_n)=f(x_1,\dots,x_{i-1},1-x_i,x_{i+1},\dots,x_n)\)；
+\item \textbf{线性}的，若对任意 \(x_1,\dots,x_n\) 有 \(f(x_1,\dots,x_n)\ne f(x_1,\dots,x_{i-1},1-x_i,x_{i+1},\dots,x_n)\)；
+\item \textbf{\((a,b)\)-决定性}的（\(a,b\in\{0,1\}\)），若当 \(x_i=a\) 时 \(f(x_1,\dots,x_n)=b\)。
+\end{itemize}
+
+\textbf{引理。}\(f\) 的每个坐标或是中性的、或是线性的、或是对某个 \((a,b)\) 为 \((a,b)\)-决定性的。
+
+\textbf{证明。} 反设第 \(1\) 坐标不满足上述任一性质。因非中性、非线性，存在 \(x_2,\dots,x_n\) 与 \(y_2,\dots,y_n\) 使
+\[
+f(0,x_2,\dots,x_n)\ne f(1,x_2,\dots,x_n),\qquad f(0,y_2,\dots,y_n)=f(1,y_2,\dots,y_n).
+\]
+因 \(x_1\) 非决定性坐标，对每个 \(2\le k\le n\) 存在 \(a_{k,2},\dots,a_{k,n}\) 使 \(f(y_k,a_{k,2},\dots,a_{k,n})=x_k\)。令 \(a_{k,1}=y_k\)、\(a_{1,k}=x_k\)（\(2\le k\le n\)）。把等式两边视为关于 \(a_{1,1}\) 的函数：右边不依赖 \(a_{1,1}\)，因为
+\[
+f(0,a_{2,1},\dots,a_{n,1})=f(0,y_2,\dots,y_n)=f(1,y_2,\dots,y_n)=f(1,a_{2,1},\dots,a_{n,1});
+\]
+左边则为 \(f(f(a_{1,1},x_2,\dots,x_n),x_2,\dots,x_n)\)，随 \(a_{1,1}\) 取 \(0\) 或 \(1\) 可取到两个不同值。故对某 \(a_{1,1}\) 等式不成立，矛盾。引理得证。
+
+各坐标可同时具备哪些性质？显然 \(f\) 不能同时有一个线性坐标和另一个 \((a,b)\)-决定性坐标（任意 \((a,b)\)）。若有一 \((a,b)\)-决定性坐标且 \(a\ne b\)，则其余坐标皆为中性，即 \(f\) 为常值或单变量（仿射）线性函数。不妨设该坐标为第 \(1\) 个且 \(a=0,b=1\)：若 \(f(1,\dots,1)=0\)，取 \(a_{1,i}=1\)（所有 \(i\)），则左边恒为 \(1\)，故其余变量须中性（否则右边可为 \(0\)）；若 \(f(1,\dots,1)=1\)，取 \(a_{1,i}=0\)，则左边恒为 \(1\)，除第 \(1\) 个外其余变量皆中性。
+
+显然 \(f\) 不能同时有 \((0,0)\)-决定性坐标与 \((1,1)\)-决定性坐标。故除中性坐标外，所有坐标要么全线性、要么全为 \((0,0)\)-决定性、要么全为 \((1,1)\)-决定性。
+
+于是满足方程的函数可完全刻画：
+\begin{itemize}
+\item 若每坐标中性，则 \(f\) 为常值；
+\item 若每坐标为线性或中性，则对某个 \(H\subseteq\{1,\dots,n\}\)，
+\[
+f(x_1,\dots,x_n)=\sum_{i\in H}x_i\quad\text{或}\quad f(x_1,\dots,x_n)=1+\sum_{i\in H}x_i
+\]
+（加法模 \(2\)）；
+\item 若每坐标为中性或 \((0,0)\)-决定性，则对某个 \(H\subseteq\{1,\dots,n\}\)，
+\[
+f(x_1,\dots,x_n)=\bigwedge_{i\in H}x_i;
+\]
+\item 若每坐标为中性或 \((1,1)\)-决定性，则对某个 \(H\subseteq\{1,\dots,n\}\)，
+\[
+f(x_1,\dots,x_n)=\bigvee_{i\in H}x_i.
+\]
+\end{itemize}
+这些函数确实满足题设等式，其余函数则不满足。证毕。
+
+\subsection*{问题 8}
+
+是否存在分段线性、连续、满射的映射 \(f:[0,1]\to[0,1]\)，满足 \(f(0)=f(1)=0\)，且对每个正整数 \(n\) 都有
+\[
+2.0001\,(n-10)<P_n(f)<2.9999\,(n+10),
+\]
+其中 \(P_n(f)\) 表示满足 \(f^{\circ n}(x)=x\) 的点的个数？
+
+示意：第二种解法中所用的图示函数 \(f\)（由若干“长段”与“短段”组成）示意。
+\begin{center}
+\begin{tikzpicture}[scale=2.4]
+\draw[->,thick] (-0.05,0)--(1.1,0) node[right] {\(x\)};
+\draw[->,thick] (0,-0.1)--(0,1.1) node[above] {\(y\)};
+\draw[blue,thick] (0,0)--(1/6,0.5)--(1/3,0)--(0.5,0.25)--(0.75,1)--(1,0);
+\filldraw[blue] (0,0) circle(1.2pt) (1/6,0.5) circle(1.2pt) (1/3,0) circle(1.2pt) (0.5,0.25) circle(1.2pt) (0.75,1) circle(1.2pt) (1,0) circle(1.2pt);
+\end{tikzpicture}
+\end{center}
+
+{\small（命题人：Buczolich Zoltán）}
+
+\subsection*{解答 8}
+
+（含两种解法，结论为“存在”。）
+
+\textbf{第一种解法（Kós Géza）。} 先构造忘掉 \(f(1)=0\) 条件的一个解：取
+\[
+f(0)=0,\quad f\Bigl(\frac13\Bigr)=1,\quad f\Bigl(\frac23\Bigr)=0,\quad f\Bigl(\frac12\Bigr)=f(1)=\frac12.
+\]
+则 \(f\circ f\) 由 \(8\) 个线性段组成，其中至少 \(5\) 个“长段”（该段上函数值取遍 \(0\) 到 \(1\)）。归纳可知 \(f^{2n}\) 至多 \(8n\) 个线性段，其中至少 \(5n\) 个长段；由于每段斜率绝对值不小于 \(1\)，每个长段恰有 \(1\) 个不动点，故
+\[
+5n\le P_{2n}(f)\le8n.
+\]
+同理 \(f^{2n+1}\) 至多 \(3\cdot8^n\) 段，其中至少 \(2\cdot5^n\) 个长段，故
+\[
+2\cdot5^n\le P_{2n+1}(f)\le3\cdot8^n.
+\]
+回到原题的构造：
+\[
+f(0)=0,\quad f\Bigl(\frac16\Bigr)=\frac12,\quad f\Bigl(\frac13\Bigr)=0,\quad f\Bigl(\frac12\Bigr)=\frac14,\quad f\Bigl(\frac34\Bigr)=1,\quad f(1)=0.
+\]
+其中左下角是前述函数缩为一半。小于 \(1/2\) 的不动点个数同前；大于 \(1/2\) 的不动点个数显然为 \(2n\)。于是
+\[
+5n+2^{2n}\le P_{2n}(f)\le8n+2^{2n},\qquad
+2\cdot5^n+2^{2n}\le P_{2n+1}(f)\le3\cdot8^n+2^{2n},
+\]
+由此
+\[
+(\sqrt5\,)^{n-1}<P_n(f)<(2\sqrt2\,)^{n+1}.
+\]
+
+\textbf{第二种解法（Kiss Viktor）。} 取图示函数 \(f\)，证明其满足要求。易见 \(f\) 的图像由各若干“长段”（从 \(0\) 到 \(1\)）与各若干“短段”（从 \(0\) 到 \(1/2\)）组成，且 \(f(1/2)=0\)，故这些段或在 \([0,1/2]\) 内、或在 \([1/2,1]\) 内。设 \(h^b_n,r^b_n\) 为 \(f^n\) 在左边 \([0,1/2]\) 中的长、短段数，\(h^j_n,r^j_n\) 为右边者。由图像结构得递推
+\begin{align*}
+h^b_{n+1}&=h^b_n+h^j_n, & r^b_{n+1}&=r^b_n+r^j_n,\\
+h^j_{n+1}&=3h^b_n+h^j_n, & r^j_{n+1}&=3r^b_n+r^j_n.
+\end{align*}
+且 \(P_n(f)=h^b_n+h^j_n+r^b_n\)。可算得
+\[
+h^b_{n+2}=2h^b_{n+1}+2h^b_n,\qquad h^j_{n+2}=2h^j_{n+1}+2h^j_n,
+\]
+对 \(r^b_n,r^j_n\) 同理。由此得 \(f^n\) 的不动点个数为
+\[
+(1+\sqrt3\,)^n+(1-\sqrt3\,)^n.
+\]
+若不用闭式，也可注意到对 \(n=3,4\) 有 \(2.1^n<h^b_{n+1},h^j_n,r^b_{n+1},r^j_{n+1}<2.9^n\)，再用递推归纳到所有大 \(n\)。证毕。
+
+\subsection*{问题 9}
+
+设 \(f:\mathbb C\to\mathbb C\) 为整函数，且导函数列 \(f^{(n)}\) 逐点收敛。证明：存在适当的复数 \(C\)，使 \(f^{(n)}(z)\to C e^z\) 逐点成立。
+
+{\small（命题人：Lempert László）}
+
+\subsection*{解答 9}
+
+（基于 Kós Géza 的解答。）
+
+证明中只用到一个条件：序列 \((f^{(n)}(0))_{n\ge1}\) 收敛（且由此实际上还得到局部一致收敛）。
+
+令 \(C=\lim f^{(n)}(0)\)，设 \(g(z)=f(z)-Ce^z\)，则 \(g^{(n)}(0)=f^{(n)}(0)-C\to0\)。设 \(g\) 在 \(0\) 处的幂级数为 \(g(z)=\sum_{n=0}^\infty a_nz^n\)，由条件 \(g^{(n)}(0)=n!\,a_n\to0\)。
+
+任取 \(z\in\mathbb C\) 与 \(\varepsilon>0\)。因 \(n!\,a_n\to0\)，存在 \(n_0\) 使 \(n>n_0\) 时 \(n!\,|a_n|<e^{-|z|}\varepsilon\)。于是
+\begin{align*}
+|f^{(n)}(z)-Ce^z|
+&=|g^{(n)}(z)|
+=\Bigl|\sum_{k=0}^\infty(k+1)(k+2)\cdots(k+n)\,a_{n+k}\,z^k\Bigr|\\
+&\le\sum_{k=0}^\infty(k+1)\cdots(k+n)\,|a_{n+k}|\,|z|^k
+<\sum_{k=0}^\infty(k+1)\cdots(k+n)\,\frac{e^{-|z|}\varepsilon}{(k+n)!}\,|z|^k\\
+&=e^{-|z|}\varepsilon\sum_{k=0}^\infty\frac{|z|^k}{k!}=e^{|z|}\,e^{-|z|}\varepsilon=\varepsilon.
+\end{align*}
+故对任意 \(z\) 与 \(\varepsilon>0\)，存在 \(n_0\) 使 \(n\ge n_0\) 时 \(|f^{(n)}(z)-Ce^z|<\varepsilon\)，即 \(f^{(n)}(z)\to Ce^z\) 逐点成立。证毕。
+
+\subsection*{问题 10}
+
+在三维双曲空间中，给定平面 \(P\) 与四条不同的直线：\(a_1\) 与 \(a_2\) 垂直于 \(P\)；\(r_1\) 与 \(r_2\) 不与 \(P\) 相交，且它们到 \(P\) 的距离相等。记 \(S_i\)（\(i=1,2\)）为把 \(r_i\) 绕 \(a_i\) 旋转所得的旋转面。证明：\(S_1\) 与 \(S_2\) 的公共点可用两个平面覆盖。
+
+示意：平面 \(P\)（灰）与两条垂直于 \(P\) 的直线 \(a_1,a_2\)；另两条与 \(P\) 保持等距的直线 \(r_1,r_2\) 绕 \(a_i\) 旋转得旋转面 \(S_i\)（示意）。
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\fill[gray!25] (-2,-0.6) rectangle (2,0.6);
+\draw[thick] (-2,-0.6) rectangle (2,0.6) node[right] {\(P\)};
+\draw[red,thick] (-1,0.6)--(-1,2.2); \draw[red,thick] (1,0.6)--(1,2.2);
+\node[red,above] at (-1,2.2) {\(a_1\)}; \node[red,above] at (1,2.2) {\(a_2\)};
+\draw[blue,thick] (-1.6,0.2)--(-0.6,1.8); \draw[blue,thick] (0.6,0.2)--(1.6,1.8);
+\node[blue,above] at (-0.6,1.8) {\(r_1\)}; \node[blue,above] at (1.6,1.8) {\(r_2\)};
+\end{tikzpicture}
+\end{center}
+
+{\small（命题人：Kós Géza）}
+
+\subsection*{解答 10}
+
+\textbf{第一种解法（Frenkel Péter）。} 若某 \(r_i\) 位于垂直于 \(a_i\) 的平面内，则 \(S_i\) 也在该平面内，已证。下设两条 \(r_i\) 均不如此。
+
+在 Cayley–Klein–Beltrami 模型中，\(P\) 是 \(\mathbb R^3\) 中的一个平面，每条 \(a_i,r_i\) 是 \(\mathbb R^3\) 中的直线，每个 \(S_i\) 是某个二次曲面（柱面、锥面或单叶双曲面）落入单位球的部分。
+
+\textbf{情形 I：}\(r_1,r_2\) 到 \(P\) 的距离为正，即关于 \(P\) 超平行。设 \(H\) 为到 \(P\) 的距离等于 \(r_1,r_2\) 二者距离的所有点的轨迹（一个超球面），它与每个 \(S_i\) 沿一个圆相切。在模型中 \(H\) 是一个椭球。记 \(Q_i\) 为 \(S_i\) 与 \(H\) 切点所在平面的并（此处为“平方”的退化二次曲面）。
+
+\textbf{情形 II：}\(r_1,r_2\) 到 \(P\) 的距离为 \(0\)，即平行于 \(P\)。取 \(H\) 为无穷远球面（模型中即单位球）。记 \(Q_i\) 为 \(S_i\) 的无穷远点所在的两个平面的并：其一为 \(P\)，另一为 \(r_i\) 在 \(P\) 上无穷远点绕 \(a_i\) 旋转所得平面（若 \(r_i\) 平行于 \(a_i\)，则取二者公共无穷远点处 \(H\) 的切平面）。
+
+两种情形下，所定义的 \(Q_i\subset\mathbb R^3\) 都是把 \(S_i\) 与 \(H\) 相连的二次曲面族中的退化成员。故 \(Q_1,Q_2\) 都属于由 \(H,S_1,S_2\) 张成的线性二次曲面族；因此存在该族的一个成员 \(Q\) 同时属于由 \(S_1,S_2\) 张成的曲面族。这个 \(Q\) 是两个（可能重合的）平面的并，且 \(S_1,S_2\) 的所有公共点都在其上。
+
+\textbf{第二种解法（Kós Géza）。} 设 \(S_1,S_2\) 在 \(P\) 的同侧（否则无公共点），且二者均不在某平面内。在 \(S_i\) 所在一侧取一个距离曲面 \(H\)，其点到 \(P\) 等距，且距离足够大使 \(H\) 截过 \(r_1,r_2\) 两条直线及随之的 \(S_1,S_2\)。由对称性，\(r_i\) 以相等角 \(\phi\) 一次或两次穿过 \(H\)，相应地每个 \(S_i\) 与 \(H\) 交于一个或两个月牙形曲线，记作 \(K_{i,j}\)（\(i,j=1,2\)）；若只有一个则令 \(K_{i1}=K_{i2}\)。
+
+对每个 \(K_{i,j}\) 作一个常曲率面（球面、极限球面或超球面）\(G_{i,j}\)，沿该圆与 \(S_i\) 相切。任取 \(X\in S_1\cap S_2\)，过 \(X\) 各有 \(S_i\) 的一条母线 \(\ell_i\)（\(r_i\) 的某个旋转位置）与 \(G_{i1},G_{i2}\) 相切。设 \(T_{i,j}=\ell_i\cap K_{i,j}\)。因 \(\ell_1,\ell_2\) 以相等角 \(\phi\) 穿过 \(H\)，沿两直线量出的 \(XT_{11}\) 与 \(XT_{12}\)（某种顺序下）等于 \(XT_{21}\) 与 \(XT_{22}\)。
+
+若 \(XT_{11}=XT_{21}\)（从而 \(XT_{12}=XT_{22}\)），则从 \(X\) 向球面 \(G_{11},G_{21}\) 可作等长切线，故 \(X\) 落在 \(G_{11},G_{21}\) 的幂平面上（也落在 \(G_{12},G_{22}\) 的幂平面上）。若 \(XT_{11}=XT_{22}\)（从而 \(XT_{12}=XT_{21}\)），则 \(X\) 落在 \(G_{11},G_{22}\) 的幂平面上（也落在 \(G_{12},G_{21}\) 的幂平面上）。于是 \(G_{11},G_{21}\) 的幂平面与 \(G_{11},G_{22}\) 的幂平面共同覆盖了 \(S_1\cap S_2\)。
+
+\textbf{注记。} 已知从一点向两个给定球面（或极限球面、超球面）能作等长切线的点集在一个平面内。把对象置于四维空间的一个三维超平面 \(V\) 中，对两面贴合全等的四维超球面 \(G'_1,G'_2\)；则 \(XT_1,XT_2\) 也切于四维超球面，故 \(X\) 在 \(G'_1,G'_2\) 的三维对称超平面 \(\Sigma\) 中，即所求点（若存在）落在 \(V\cap\Sigma\) 这个二维平面内。
+
+\subsection*{问题 11}
+
+若 \(m\) 维光滑流形上存在 \(m\) 个光滑切向量场在每点线性无关，则称其可平行化。证明：若 \(M\) 是闭的、可定向的、\(2n\) 维、Euler 示性数为 \(0\) 的光滑流形，且它可浸入一个可平行化的 \((2n+1)\) 维光滑流形 \(N\)，则 \(M\) 自身可平行化。
+
+{\small（命题人：Szűcs András 与 Terpai Tamás）}
+
+\subsection*{解答 11}
+
+（基于 Szűcs András 与 Terpai Tamás 的解答。）
+
+在 \(N\) 上固定一个 Riemann 度量 \(\langle,\rangle\)，并取 \(N\) 切丛的一个平凡化 \(v_1,\dots,v_{2n+1}\in\Gamma(TN)\)。这给出纤维线性同构 \(\kappa:TN\to\mathbb R^{2n+1}\)，
+\[
+\kappa(v)=(\langle v,v_1\rangle,\dots,\langle v,v_{2n+1}\rangle).
+\]
+在 \(\mathbb R^{2n+1}\) 上取定一个定向，经 \(\kappa\) 拉回得到 \(TN\) 的一个定向。
+
+设 \(f:M\looparrowright N\) 为浸入，并固定 \(M\) 的一个定向。对每个 \(p\in M\)，\(df(T_pM)\) 是 \(T_{f(p)}N\) 的一个余维数为 \(1\) 的有向子空间，故从两个单位法向量中可典范选取一个，记作 \(\tilde\nu(p)\)。将其用 \(\kappa\) 映出，再在 \(\mathbb R^{2n+1}\) 的标准度量下归一化，得到向量
+\[
+\nu(p)=\frac{\kappa(\tilde\nu(p))}{\|\kappa(\tilde\nu(p))\|}\in T_0\mathbb R^{2n+1}\cong\mathbb R^{2n+1}.
+\]
+因归一化，\(\nu\) 映到 \(S^{2n}\) 上；且
+\[
+TM\cong\nu^*TS^{2n},
+\]
+因为映射 \(T_pM\ni v\mapsto\kappa(df(v))+\nu(p)\in\mathbb R^{2n+1}\) 是 \(TM\) 到 \(TS^{2n}\)（沿 \(\nu:M\to S^{2n}\)）上的纤维同构。
+
+下面证 \(\nu\) 的度为 \(0\)。取 \(\uparrow\in S^{2n}\)，使 \(\uparrow\) 与 \(-\uparrow\) 都是 \(\nu\) 的正则值（Sard 定理保证几乎处处如此）。对每个 \(p\) 把 \(\uparrow\) 正交投影到超平面 \(H_p=\kappa(df(T_pM))\) 上，经 \((\kappa\circ df_p)^{-1}\) 映回得到向量场 \(w_p\in T_pM\)。\(w\) 在 \(M\) 上只有孤立零点，即恰为 \(\uparrow\) 与 \(-\uparrow\) 在 \(\nu\) 下的原像；计算这些零点的指数。
+
+对每个零点 \(p\)（\(\nu(p)=\uparrow\)），在 \(p\) 附近把 \(TM\) 的纤维与 \(H_p\)（垂直于 \(\uparrow\) 的 \(\mathbb R^{2n+1}\) 子空间）等同：先把 \(T_qM\) 经 \(\kappa\circ df_q\) 映到 \(H_q\)，再沿垂直于 \(H_q\) 的方向、平行于 \(-\nu(q)\) 投影到 \(H_p\)。当 \(q\) 足够接近 \(p\) 时这有意义且给出光滑平凡化。在此等同下，\(\uparrow\) 在 \(H_q\) 上的垂直投影等于 \(\uparrow\) 在 \(H_p\) 上的投影沿 \(\nu(q)\) 的平行移动，而这在 \(p\) 的一阶近似下等于 \(-\nu(q)\) 在 \(H_p\) 上的垂直投影。故把 \(w\) 经上述等同视为 \(T_pM\) 上向量场时，其在 \(0\) 处的指数（等于 \(w\) 在 \(p\) 处的指数）等于向量场
+\[
+u\mapsto(\kappa\circ df_p)^{-1}(-d\nu_p(u)),\quad u\in T_pM
+\]
+的指数。后者线性，其指数等于所给线性映射在 \(p\) 处的（局部）度，为 \(\nu\) 在 \(p\) 处局部度的 \((-1)^{2n}=1\) 倍。
+
+对 \(\nu^{-1}(-\uparrow)\) 中的零点作同样计算得向量场 \(u\mapsto(\kappa\circ df_p)^{-1}(d\nu_p(u))\)，其指数也等于 \(\nu\) 在 \(p\) 处的局部度。于是把 \(\nu\) 在 \(\uparrow\) 与 \(-\uparrow\) 处计算的度相加，其两倍等于 \(w\) 的零点代数个数，由 Poincaré–Hopf 定理这等于 \(\chi(M)=0\)。
+
+既然 \(\nu\) 的度为 \(0\)，由 Hopf 定理 \(\nu\) 零伦，从而它拉回的向量丛 \(\nu^*TS^{2n}\cong TM\) 平凡，即 \(M\) 可平行化。证毕。

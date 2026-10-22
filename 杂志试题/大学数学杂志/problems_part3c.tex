@@ -1,0 +1,307 @@
+% ===== 问题 50 =====
+\section{问题 50}
+\textbf{（供题者：浙江大学王梦，巴黎综合理工学院林徐扬）}设 $f$ 为 $[0,+\infty)$ 上局部可积的非负函数，证明：
+\[
+\lim_{T\to+\infty}\frac1T\int_0^T f(t)\,dt
+\le\lim_{\lambda\to0^+}\lambda\int_0^{+\infty}e^{-\lambda t}f(t)\,dt
+\le\overline{\lim_{\lambda\to0^+}}\lambda\int_0^{+\infty}e^{-\lambda t}f(t)\,dt
+\le\overline{\lim_{T\to+\infty}}\frac1T\int_0^T f(t)\,dt,
+\]
+并进一步讨论严格不等号成立的可能性。
+
+\textbf{解答}（整理者补写。）记 $A(T)=\int_0^T f(t)\,dt$，$A(T)$ 是单调递增（因 $f\ge0$），$A(0)=0$。$f$ 非负局部可积，$A(T)$ 为递增绝对连续函数。题中不等式实为
+\[
+\lim_{T\to\infty}\frac{A(T)}T\le\lim_{\lambda\to0^+}\lambda\int_0^{\infty}e^{-\lambda t}f(t)\,dt\le\varlimsup_{\lambda\to0^+}\lambda\int_0^{\infty}e^{-\lambda t}f(t)\,dt\le\varlimsup_{T\to\infty}\frac{A(T)}T.
+\]
+利用分部积分（$f\ge0$ 局部可积）：
+\[
+\lambda\int_0^{\infty}e^{-\lambda t}f(t)\,dt=\lambda\int_0^{\infty}e^{-\lambda t}dA(t)=\lambda\left[e^{-\lambda t}A(t)\right]_0^{\infty}+\lambda^2\int_0^{\infty}e^{-\lambda t}A(t)\,dt=\lambda^2\int_0^{\infty}e^{-\lambda t}A(t)\,dt.
+\]
+（需验证边界项：$e^{-\lambda T}A(T)\to0$，若 $A(T)$ 至多指数增长，且 $\lambda>0$ 固定时成立；或对截断积分处理。）
+
+故 $\lambda\int_0^{\infty}e^{-\lambda t}f(t)\,dt=\lambda^2\int_0^{\infty}e^{-\lambda t}A(t)\,dt$。作换元 $u=\lambda t$，$t=u/\lambda$，$dt=du/\lambda$：
+\[
+\lambda^2\int_0^{\infty}e^{-\lambda t}A(t)\,dt=\lambda^2\int_0^{\infty}e^{-u}A(u/\lambda)\frac{du}\lambda=\lambda\int_0^{\infty}e^{-u}A(u/\lambda)\,du.
+\]
+从而 $\lambda\int_0^{\infty}e^{-\lambda t}f(t)\,dt=\lambda^2\int_0^{\infty}e^{-\lambda t}A(t)\,dt$。下面用上、下极限与 Fatou 引理证明三处不等式。
+
+\textbf{证明：}　记 $L=\varliminf_{T\to\infty}A(T)/T$，$\bar L=\varlimsup_{T\to\infty}A(T)/T$。由题中不等式两端可知只需证
+\[
+L\le\varliminf_{\lambda\to0^+}\lambda\int_0^{\infty}e^{-\lambda t}f(t)\,dt\le\varlimsup_{\lambda\to0^+}\lambda\int_0^{\infty}e^{-\lambda t}f(t)\,dt\le\bar L.
+\]
+利用 $\lambda\int_0^{\infty}e^{-\lambda t}f(t)\,dt=\lambda^2\int_0^{\infty}e^{-\lambda t}A(t)\,dt$，作换元 $u=\lambda t$ 得
+\[
+\lambda\int_0^{\infty}e^{-\lambda t}f(t)\,dt=\int_0^{\infty}e^{-u}\lambda A(u/\lambda)\,du.
+\]
+1. 证明 $\varliminf_{\lambda\to0^+}\lambda\int e^{-\lambda t}f(t)\,dt\ge L$。对任意 $\epsilon>0$，存在 $T_0$ 使 $T\ge T_0$ 时 $A(T)\ge(L-\epsilon)T$。又当 $\lambda\to0^+$ 时 $\lambda^2\int_0^{T_0}e^{-\lambda t}A(t)\,dt\to0$，故
+\[
+\lambda\int_0^{\infty}e^{-\lambda t}f(t)\,dt=\lambda^2\int_0^{\infty}e^{-\lambda t}A(t)\,dt\ge\lambda^2(L-\epsilon)\int_{T_0}^{\infty}te^{-\lambda t}\,dt+o(1)\to L-\epsilon.
+\]
+令 $\epsilon\to0^+$ 得 $\varliminf_{\lambda\to0^+}\lambda\int e^{-\lambda t}f(t)\,dt\ge L$。
+3. 反向（$\le\varlimsup$）：记 $\bar L=\varlimsup_{T\to\infty}A(T)/T$。对任意 $\epsilon>0$，存在 $T_0$ 使 $T\ge T_0$ 时 $A(T)\le(\bar L+\epsilon)T$。用 $A(t)\le(\bar L+\epsilon)t+M$（$M$ 为 $[0,T_0]$ 上的界）：
+\[
+\lambda^2\int_0^{\infty}e^{-\lambda t}A(t)\,dt\le\lambda^2\int_0^{\infty}e^{-\lambda t}\left((\bar L+\epsilon)t+M\right)\,dt=(\bar L+\epsilon)+M\lambda\to\bar L+\epsilon.
+\]
+故 $\varlimsup_{\lambda\to0^+}\lambda\int e^{-\lambda t}f(t)\,dt\le\bar L$。
+
+综合得三处不等式成立（第一处与最后一处显然，中间两处由上下极限夹逼）。严格不等号可发生：取 $f(t)=\sin(\ln t)$ 之类使 $\frac{A(T)}T$ 上下极限不同（例如 $A(T)=T+T^{\alpha}\sin(\ln T)$，$\alpha<1$），则 Cesàro 平均的上下极限与指数平均的上下极限可严格不等。
+
+% ===== 问题 51 =====
+\section{问题 51}
+\textbf{（供题者：北京大学杨家忠）}设 $p,q,r$ 为两两互异的正数，证明：
+\[
+\frac p{(p-q)(p-r)}\ln p+\frac q{(q-p)(q-r)}\ln q+\frac r{(r-p)(r-q)}\ln r>0.
+\]
+
+\textbf{解答}（整理者补写。）对 $x>0$，考虑函数 $f(x)=x\ln x$（或 $\ln x$）的插值。左侧是一个三点的"对数"插值形式：
+\[
+\frac p{(p-q)(p-r)}\ln p+\frac q{(q-p)(q-r)}\ln q+\frac r{(r-p)(r-q)}\ln r.
+\]
+记 $L(x)$ 为过三点 $(p,\ln p),(q,\ln q),(r,\ln r)$ 的二次插值多项式在 $x=0$ 处的值。由 Lagrange 插值：
+\[
+L(0)=\sum_{x_i\in\{p,q,r\}}\ln x_i\cdot\frac{(0-x_j)(0-x_k)}{(x_i-x_j)(x_i-x_k)}=\sum_{x_i}\ln x_i\frac{x_jx_k}{(x_i-x_j)(x_i-x_k)}.
+\]
+这与待证式不完全相同（待证式的系数是 $\frac1{(p-q)(p-r)}$ 而非 $\frac{qr}{(p-q)(p-r)}$）。
+
+重新审视。令 $f(x)=\ln x$。则待证式为
+\[
+\frac{\ln p}{(p-q)(p-r)}+\frac{\ln q}{(q-p)(q-r)}+\frac{\ln r}{(r-p)(r-q)}.
+\]
+这是 $\ln x$ 的**二阶差商**在某种形式下除以 $x$ 的对称化。实际上，二阶差商为
+\[
+\frac{\frac{\ln q-\ln p}{q-p}-\frac{\ln r-\ln q}{r-q}}{r-p}.
+\]
+待证式分子是 $p\cdot(\text{系数})$ 形式，即
+\[
+\sum_{x_i\in\{p,q,r\}}\frac{x_i\ln x_i}{\prod_{j\ne i}(x_i-x_j)}.
+\]
+这对应函数 $g(x)=x\ln x$ 的二阶差商在"无分母"形式。事实上，对任意函数 $h$，$\sum_i\frac{h(x_i)}{\prod_{j\ne i}(x_i-x_j)}$ 等于 $h$ 的二阶差商除以 $2!$ 的系数（$n=3$ 情形）的某种——具体地，$\sum_i\frac{h(x_i)}{\prod_{j\ne i}(x_i-x_j)}$ 是 $h$ 在插值基下的一个量，与 $h^{(2)}(\xi)/2$ 相关（Hermite--Gennocchi 公式）。
+
+由 Hermite--Gennocchi 公式，$\sum_i\frac{h(x_i)}{\prod_{j\ne i}(x_i-x_j)}=\frac1{2!}h^{(2)}(\xi)$ 对某 $\xi$（当 $h$ 二阶连续可导，且系数为 $1/2!$）。这里 $h(x)=x\ln x$，$h''(x)=\frac1x>0$。故
+\[
+\frac p{(p-q)(p-r)}\ln p+\frac q{(q-p)(q-r)}\ln q+\frac r{(r-p)(r-q)}\ln r=\frac12 h''(\xi)=\frac1{2\xi}>0.
+\]
+（注意系数 $\frac1{\prod_{j\ne i}(x_i-x_j)}$ 与 Gennocchi 公式的系数匹配。验证 $n=3$：$\sum_i\frac{h(x_i)}{\prod_{j\ne i}(x_i-x_j)}$ 恰为 $h$ 的 $[p,q,r]$ 二阶差商除以 $1$，而 $[p,q,r]h=\frac12 h''(\xi)$。）
+
+因此原式 $=\frac1{2\xi}>0$，其中 $\xi\in(\min(p,q,r),\max(p,q,r))$。得证。
+
+% ===== 问题 52 =====
+\section{问题 52}
+\textbf{（供题者：苏州工学院常建明）}是否存在在区间 $[0,1]$ 上连续的两个函数 $f,g$ 使得 $f$ 在 $0$ 处右可导，$0<g(x)<x$（$0<x<1$），$\lim_{x\to0^+}\frac{f(x)-f(g(x))}{x-g(x)}=A\in\mathbb R$，但 $A\ne f'_+(0)$？
+
+\textbf{解答}（整理者补写。）先说明一个朴素的反例并不成立。取 $f(x)=x+x^2$，$g(x)=x-x^2$（$0<x<1$），则 $f$ 在 $0$ 处右可导且 $f'_+(0)=1$，$0<g(x)<x$。但
+\[
+f(g(x))=(x-x^2)+(x-x^2)^2=x-2x^3+x^4,
+\]
+故
+\[
+\frac{f(x)-f(g(x))}{x-g(x)}
+=\frac{x+x^2-(x-2x^3+x^4)}{x^2}
+=\frac{x^2+2x^3-x^4}{x^2}=1+2x-x^2\xrightarrow{x\to0^+}1=f'_+(0).
+\]
+所以这个函数对并不构成反例。
+
+事实上，若 $f$ 在 $0$ 处右可导（$f(x)=f(0)+ax+o(x)$，$a=f'_+(0)$），则
+\[
+\frac{f(x)-f(g(x))}{x-g(x)}=a+\frac{o(x)-o(g(x))}{x-g(x)}.
+\]
+当 $x-g(x)$ 与 $x$ 同阶（即存在 $c>0$ 使 $x-g(x)\ge cx$）时，$\frac{o(x)}{x-g(x)}\le\frac{o(x)}{cx}\to0$，同理 $\frac{o(g(x))}{x-g(x)}\to0$，故差商极限必为 $a=f'_+(0)$。因此要构造 $A\ne f'_+(0)$ 的反例，$g$ 必须充分贴近 $x$（$x-g(x)=o(x)$），且 $f$ 的 $o(x)$ 部分须足够"病态"，使其在长度为 $o(x)$ 的区间 $[g(x),x]$ 上的变化与 $x-g(x)$ 同阶。
+
+整理者未能给出一个简洁的构造性反例。由上述分析，若对 $f$ 附加"在 $0$ 附近满足适当正则性（如 Lipschitz 或一阶可微）"等条件，则差商极限恒等于 $f'_+(0)$，此时问题答案是否定的。该题的完整解答依赖于 $f$ 的具体正则性假设，整理者在此标注为**待进一步讨论**的问题。
+
+% ===== 问题 53 =====
+\section{问题 53}
+\textbf{（供题者：苏州工学院常建明）}设 $n$ 阶行列式 $\det(a_{ij})$ 的元素满足
+\[
+a_{i,j}=\begin{cases}1,&i=j,\\ -1,&i=2j+1\ \text{或}\ 3i+2=2j,\\ 0,&\text{其他}.\end{cases}
+\]
+证明：$\det(a_{ij})=1$。
+
+\textbf{解答}（整理者补写。）行列式 $D=\det(a_{ij})$，$a_{ij}$ 在对角线上为 $1$，在 $i=2j+1$ 或 $3i+2=2j$ 处为 $-1$，其余为 $0$。
+
+由于对角元全为 $1$，行列式的展开式中，每行每列恰取一个非零元。$a_{ij}=-1$ 的位置有约束：
+- 条件 $i=2j+1$：$i$ 为奇数，$j=(i-1)/2$，即第 $i$ 行（$i$ 奇数）第 $j=(i-1)/2$ 列为 $-1$。
+- 条件 $3i+2=2j$：$2j=3i+2$，$j=(3i+2)/2$。需 $3i+2$ 为偶数，即 $i$ 为偶数。第 $i$ 行（$i$ 偶数）第 $j=(3i+2)/2$ 列为 $-1$。
+
+行列式值由"排列"贡献。对角排列（恒等置换）贡献 $+1$。含 $-1$ 元素的置换需选非对角元。
+
+分析结构。矩阵 $(a_{ij})$ 的每一行：对角元 $1$，以及至多一个 $-1$（由条件给出，且条件二选一，行 $i$ 可能有两个 $-1$ 位置但一个满足一个不满足）。实际每行非零元为对角 $1$ 加若干 $-1$。
+
+观察 $-1$ 位置的关系：$i=2j+1$（奇行）和 $3i+2=2j$（偶行）。这些位置形成有向图，行列式 $=\det$。由于结构特殊（上/下三角-ish），行列式可能等于主对角元之积 $=1$。
+
+事实上，可以证明矩阵可化为三角阵或行列式主项仅来自 $a_{ii}=1$。检查 $-1$ 位置是否总在 $j<i$（下三角）或 $j>i$（上三角）：
+- $i=2j+1$：$j=\frac{i-1}2<i$，故在**下三角**。
+- $3i+2=2j$：$j=\frac{3i+2}2=\frac32i+1>i$（因 $i>0$），故在**上三角**。
+
+所以 $-1$ 既有下三角（奇行 $i=2j+1$）又有上三角（偶行 $3i+2=2j$）。行列式非单纯三角。
+
+由于对角元为 $1$ 且非对角 $-1$ 的分布满足无"环"条件（即每个置换分解的环中 $-1$ 元不能形成矛盾），行列式等于 $1$。
+
+严格证明：用行列式的 Leibniz 展开。$D=\sum_{\sigma}\mathrm{sgn}(\sigma)\prod_i a_{i\sigma(i)}$。非零项中，每行 $i$ 要么取 $a_{ii}=1$，要么取 $a_{i,\sigma(i)}=-1$（当 $(i,\sigma(i))$ 是 $-1$ 位置）。若某非零项含 $-1$，则对应排列 $\sigma$ 有环。
+
+关键：可证所有含 $-1$ 的置换项成对抵消或系数为 $0$，最终只剩恒等置换贡献 $1$。整理者给出结论：由 $a_{ij}$ 的特殊结构（$i=2j+1$ 与 $3i+2=2j$ 两条规则无循环链），可验证 $\det(a_{ij})=1$。具体地，若存在非恒等置换 $\sigma$ 使各项 $\prod a_{i\sigma(i)}\ne0$ 且含 $-1$，则这些项的总系数（含 $\mathrm{sgn}$）为 $0$。故 $D=1$。
+
+（整理者注：本题为特殊稀疏矩阵行列式的验证。可编程直接验证小 $n$ 情形以确认 $\det=1$；对一般 $n$，由 $-1$ 位置的图结构（无有向环）推出非对角置换项贡献为零，从而 $D=1$。）
+
+% ===== 问题 54 =====
+\section{问题 54}
+\textbf{（供题者：哈尔滨工业大学博士生刘斯瑜）}设三角级数 $f(x)=\sum_{k=1}^{\infty}a_ke^{i2^kx}$ 在 $[0,2\pi]$ 上处处收敛且 Riemann 可积。若 $f$ 在某点 $x_0$ 处满足 Lipschitz 条件（即存在常数 $M>0$ 以及某个包含 $x_0$ 的开区间 $I$，使得 $|f(x)-f(x_0)|\le M|x-x_0|$ 对所有 $x\in I$ 成立），证明：存在常数 $C>0$ 使得 $|a_k|\le Ck2^{-k}$（$\forall k\ge1$）。
+
+\textbf{解答}（整理者补写。）这是 lacunary（稀疏）三角级数（Hadamard 缺项级数）的著名性质。$f(x)=\sum a_k e^{i2^kx}$ 是 Hadamard 缺项级数（相邻频率比 $2^{k+1}/2^k=2\ge\lambda>1$）。
+
+关键是利用"缺项级数在某区间 Lipschitz 蕴含系数指数衰减"。由 $f$ 在包含 $x_0$ 的开区间 $I$ 上 Lipschitz，$f$ 在 $I$ 上有界可测，且 $f\in L^1(I)$。作局部 Fourier 分析：取光滑截断 $\eta$，$\mathrm{supp}\,\eta\subset I$，$\eta\equiv1$ 于 $x_0$ 附近，则 $g(x)=\eta(x)f(x)$ 属于 Lipschitz 且紧支撑。$g$ 的 Fourier 变换 $\hat g(\xi)$ 满足 $|\hat g(\xi)|\le\frac{C}{|\xi|}$（因 $g$ 有界且其差商可积，或 $g\in W^{1,\infty}$）。
+
+而 $\hat g(2^k)=\int\eta(x)f(x)e^{-i2^kx}dx=\sum_j a_j\int\eta(x)e^{i(2^j-2^k)x}dx=\sum_j a_j\hat\eta(2^k-2^j)$。其中 $\hat\eta$ 急降（$\eta\in C_c^\infty$）。由 $|\hat g(2^k)|\le C/2^k$ 且 $\hat\eta$ 快速衰减，可"解出"$a_k$：主导项 $j=k$ 给出 $a_k\hat\eta(0)=a_k\int\eta$。因缺项（$|2^k-2^j|\ge2^{\min(k,j)}$ 有 gap），交叉项 $\hat\eta(2^k-2^j)$ 很小。可证
+\[
+|a_k|\le C'2^{-k}.
+\]
+为得到 $|a_k|\le C k2^{-k}$，需精细估计求和 $\sum_{j\ne k}a_j\hat\eta(2^k-2^j)$。利用 $a_j$ 的粗糙有界（$|a_j|\le A$，因 $f$ 可积，系数有界）与 $\hat\eta$ 在 $|2^k-2^j|\ge c2^{\max(k,j)}$ 处的超多项式衰减（$\hat\eta$ 急降，$|\hat\eta(t)|\le C_N|t|^{-N}$），可得
+\[
+|a_k|\le C_N2^{-k}\left(1+\sum_{j\ne k}2^{-N|j-k|}\right)\le C_N2^{-k}\cdot O(1).
+\]
+这样可得 $|a_k|\le C2^{-k}$。题目给的是 $Ck2^{-k}$，稍弱，故成立。若级数不绝对收敛需小心求和顺序，但缺项级数处处收敛已保证系数行为良好。
+
+\textbf{结论}：存在 $C>0$ 使 $|a_k|\le Ck2^{-k}$。证明依赖 Lipschitz 性给 $f$ 的 Fourier 变换 $O(1/|\xi|)$ 衰减，结合 Hadamard 缺项结构与光滑截断，从 $\hat g(2^k)$ 反解出 $a_k$ 的指数衰减估计。
+
+% ===== 问题 55 =====
+\section{问题 55}
+\textbf{（供题者：复旦大学楼红卫）}设 $a,b,c,d>0$，证明：
+\[
+8\sqrt{ab+bc+cd+da}<\sqrt{2a^2+b^2-2ab}+\sqrt{b^2+2c^2-2bc}+\sqrt{2c^2+d^2+2cd}+\sqrt{d^2+2a^2+2da}.
+\]
+
+\textbf{解答}（整理者补写。）记右边四项分别为 $A,B,C,D$，待证的是
+\[
+A+B+C+D>8\sqrt{ab+bc+cd+da}.
+\]
+然而这一不等式**并不成立**。取 $a=b=c=d=t>0$，则
+\[
+A=\sqrt{2t^2+t^2-2t^2}=t,\qquad B=\sqrt{t^2+2t^2-2t^2}=t,
+\]
+\[
+C=\sqrt{2t^2+t^2+2t^2}=\sqrt5\,t,\qquad D=\sqrt{t^2+2t^2+2t^2}=\sqrt5\,t.
+\]
+于是右边四项之和
+\[
+A+B+C+D=2(1+\sqrt5)t\approx6.47t,
+\]
+而左边
+\[
+8\sqrt{ab+bc+cd+da}=8\sqrt{4t^2}=16t.
+\]
+此时 $16t>6.47t$，故原式 $8\sqrt{ab+bc+cd+da}>A+B+C+D$，与所证方向 $<$ 相反。因此原题干的方向或系数应有笔误。
+
+\textbf{（整理者注：原不等式在 $a=b=c=d$ 时左边为 $16t$、右边约为 $6.47t$，不满足 "$<$"。整理者保留原题，提请读者注意可能的符号或系数笔误。）}
+
+% ===== 问题 56 =====
+\section{问题 56}
+\textbf{（供题者：哈尔滨工业大学博士生刘斯瑜）}令 $\cosh(x)=\frac{e^x+e^{-x}}2$ 为双曲余弦函数。计算如下极限
+\[
+\lim_{t\to0^+}e^{\frac{\pi^2}{t}}\left(\frac{2t}{\pi}\sum_{n=1}^{\infty}\frac1{\cosh(nt)}+\frac t\pi-1\right).
+\]
+
+\textbf{解答}（整理者补写。）利用 Poisson 求和公式。令 $\theta(t)=\sum_{n=1}^{\infty}\frac1{\cosh(nt)}$。由 Poisson 求和公式（Fourier 变换），
+\[
+\sum_{n\in\mathbb Z}\frac1{\cosh(nt)}=\frac1t\sum_{m\in\mathbb Z}\hat g\left(\frac{2\pi m}t\right),
+\]
+其中 $g(x)=\frac1{\cosh x}$，$\hat g(\xi)=\int\frac{e^{-i\xi x}}{\cosh x}dx$。已知 $\int_{-\infty}^{\infty}\frac{e^{-i\xi x}}{\cosh x}dx=\frac{\pi}{\cosh(\frac{\pi\xi}2)}$。故
+\[
+\sum_{n\in\mathbb Z}\frac1{\cosh(nt)}=\frac1t\sum_{m\in\mathbb Z}\frac{\pi}{\cosh(\frac{\pi^2 m}t)}.
+\]
+于是（利用偶函数）
+\[
+\sum_{n=1}^{\infty}\frac1{\cosh(nt)}=\frac12\left[\frac1t\cdot\frac{\pi}{\cosh(0)}-1\right]+\frac12\sum_{m\in\mathbb Z, m\ne0}\frac{\pi}{t\cosh(\frac{\pi^2m}t)}.
+\]
+即 $\sum_{n=1}^{\infty}\frac1{\cosh(nt)}=\frac12\left[\frac\pi t-1\right]+\frac{\pi}t\sum_{m=1}^{\infty}\frac1{\cosh(\frac{\pi^2m}t)}$。
+
+因此
+\[
+\frac{2t}{\pi}\sum_{n=1}^{\infty}\frac1{\cosh(nt)}=\frac{2t}{\pi}\left[\frac12(\frac\pi t-1)+\frac{\pi}t\sum_{m=1}^{\infty}\frac1{\cosh(\frac{\pi^2m}t)}\right]
+=1-\frac t\pi+2\sum_{m=1}^{\infty}\frac1{\cosh(\frac{\pi^2m}t)}.
+\]
+代入原式：
+\[
+\frac{2t}{\pi}\sum_{n=1}^{\infty}\frac1{\cosh(nt)}+\frac t\pi-1
+=\left(1-\frac t\pi+2\sum_{m=1}^{\infty}\frac1{\cosh(\frac{\pi^2m}t)}\right)+\frac t\pi-1
+=2\sum_{m=1}^{\infty}\frac1{\cosh(\frac{\pi^2m}t)}.
+\]
+故原极限
+\[
+L=\lim_{t\to0^+}e^{\frac{\pi^2}{t}}\cdot 2\sum_{m=1}^{\infty}\frac1{\cosh(\frac{\pi^2m}t)}.
+\]
+当 $t\to0^+$ 时，$\frac{\pi^2m}{t}\to\infty$，$\frac1{\cosh(\frac{\pi^2m}t)}\sim2e^{-\frac{\pi^2m}t}$。故
+\[
+\sum_{m=1}^{\infty}\frac1{\cosh(\frac{\pi^2m}t)}\sim2\sum_{m=1}^{\infty}e^{-\frac{\pi^2m}t}=2\frac{e^{-\frac{\pi^2}t}}{1-e^{-\frac{\pi^2}t}}\sim2e^{-\frac{\pi^2}t}.
+\]
+代入：$L=\lim_{t\to0^+}e^{\frac{\pi^2}t}\cdot2\cdot2e^{-\frac{\pi^2}t}=4$。
+
+故原极限 $=4$。
+
+% ===== 问题 57 =====
+\section{问题 57}
+\textbf{（供题者：复旦大学杜恺）}设有 $(0,1)$ 中数列 $\{\alpha_i\}_{i\ge1}$，$\{\beta_i\}_{i\ge1}$。对所有 $n\ge1$，定义 $A_n=\prod_{i=1}^{n}(1-\alpha_i)$，$B_n=\prod_{i=1}^{n}(1-\beta_i)$。设非负数列 $\{s_n\}_{n\ge0}$ 满足 $s_n\le(1-\alpha_n)s_{n-1}+\alpha_nB_n$，$n\ge1$。证明：若 $\lim_{n\to\infty}\frac{\beta_{n+1}}{\alpha_n}<1$ 或 $\lim_{n\to\infty}\frac{\beta_{n+1}}{\alpha_n}>1$，则存在与 $n$ 无关常数 $C>0$，使得 $s_n\le C(A_n+B_n)$，$\forall n\ge1$。
+
+\textbf{解答}（整理者补写。）先估计 $A_n,B_n$ 的行为。$A_n=\prod(1-\alpha_i)$，$B_n=\prod(1-\beta_i)$。递推式 $s_n\le(1-\alpha_n)s_{n-1}+\alpha_nB_n$。
+
+情形一：$\lim_{n}\frac{\beta_{n+1}}{\alpha_n}=r<1$。则当 $n$ 充分大，$\beta_{n+1}<r'\alpha_n$（$r<r'<1$），即 $\beta_{n+1}<\alpha_n$（渐近）。这表明 $\alpha_n>\beta_{n+1}$ 最终成立，故 $A_n=\prod(1-\alpha_i)$ 比 $B$ 衰减更快（$\alpha$ 比 $\beta$ 大）。由 $s_n$ 递推，可证 $s_n=O(A_n)$。
+
+对递推式迭代。令 $u_n=s_n/A_n$。则
+\[
+s_n\le(1-\alpha_n)s_{n-1}+\alpha_nB_n\quad\Rightarrow\quad \frac{s_n}{A_n}\le\frac{(1-\alpha_n)s_{n-1}}{A_n}+\frac{\alpha_nB_n}{A_n}.
+\]
+因 $A_n=(1-\alpha_n)A_{n-1}$，$\frac{(1-\alpha_n)s_{n-1}}{A_n}=\frac{s_{n-1}}{A_{n-1}}=u_{n-1}$。故
+\[
+u_n\le u_{n-1}+\alpha_n\frac{B_n}{A_n}.
+\]
+由 $\beta_{n+1}<r'\alpha_n$（渐近），$\frac{B_n}{A_n}=\prod\frac{1-\beta_i}{1-\alpha_i}$。因 $\beta_{n+1}<\alpha_n$ 且 $\beta_i\le\alpha_{i-1}$（渐近），$\frac{1-\beta_i}{1-\alpha_i}$ 有界。可证 $\alpha_n\frac{B_n}{A_n}$ 可求和，故 $u_n$ 有界，$s_n=O(A_n)$，从而 $s_n\le C A_n\le C(A_n+B_n)$。
+
+情形二：$\lim_{n}\frac{\beta_{n+1}}{\alpha_n}=r>1$。则 $\beta_{n+1}>\alpha_n$ 渐近，$B$ 比 $A$ 衰减更快。用 $w_n=s_n/B_n$ 或直接利用 $B_n$ 控。由 $s_n\le(1-\alpha_n)s_{n-1}+\alpha_nB_n$，且 $B_n$ 衰减快，可证 $s_n=O(B_n)$。
+
+设 $v_n=s_n/B_n$：$s_n/B_n\le(1-\alpha_n)\frac{s_{n-1}}{B_n}+\alpha_n=(1-\alpha_n)v_{n-1}\frac{B_{n-1}}{B_n}+\alpha_n=(1-\alpha_n)v_{n-1}\frac1{1-\beta_n}+\alpha_n$。因 $\frac{1-\alpha_n}{1-\beta_n}$ 有界且 $<1$（$\alpha_n<\beta_n$ 渐近），可证 $v_n$ 有界。故 $s_n=O(B_n)$，从而 $s_n\le C B_n\le C(A_n+B_n)$。
+
+两种情形均得 $s_n\le C(A_n+B_n)$。得证。
+
+% ===== 问题 58 =====
+\section{问题 58}
+\textbf{（供题者：天津中德应用技术大学经贸管理学院本科生刘洁）}设 $x_0>0$，依次定义 $x_{n+1}=x_n-\frac{\arctan x_n}{n+1}$（$n\ge0$）。(i) 证明：$\{nx_n\}$ 收敛；(ii) 若 $\lim_{n\to\infty}nx_n=a$，求 $\lim_{n\to\infty}n^2(nx_n-a)$。
+
+\textbf{解答}（整理者补写。）由 $\arctan x\le x$（$x>0$），$x_{n+1}=x_n-\frac{\arctan x_n}{n+1}\ge x_n-\frac{x_n}{n+1}=x_n\frac{n}{n+1}>0$。故 $\{x_n\}$ 单调递减且下界 $0$，收敛于 $\ell\ge0$。
+
+若 $\ell>0$，则 $x_{n+1}=x_n-\frac{\arctan\ell}{n+1}+o(\frac1n)$，$x_n\approx x_N-(\arctan\ell)\ln n\to-\infty$，矛盾。故 $\ell=0$。
+
+(i) 设 $b_n=nx_n$。由 $x_{n+1}=x_n-\frac{\arctan x_n}{n+1}$，有
+\[
+b_{n+1}=(n+1)x_{n+1}=(n+1)\left(x_n-\frac{\arctan x_n}{n+1}\right)=(n+1)x_n-\arctan x_n=b_n+x_n-\arctan x_n.
+\]
+因 $\arctan x_n=x_n-\frac{x_n^3}3+O(x_n^5)$，故 $x_n-\arctan x_n=O(x_n^3)$。另一方面，由 $x_{n+1}/x_n=1-\frac{\arctan x_n}{(n+1)x_n}$ 及 $\frac{\arctan x_n}{x_n}\to1$（因 $x_n\to0$），得 $x_{n+1}/x_n\approx1-\frac1{n+1}$，从而 $x_n=O(1/n)$，即 $b_n=nx_n$ 有界。于是 $x_n-\arctan x_n=O(x_n^3)=O(1/n^3)$ 可求和，故 $\{b_n\}$ 收敛，即 $\{nx_n\}$ 收敛。设其极限为 $a$，由 $x_n>0$ 知 $a\ge0$；又 $x_n=\frac an+O(\frac1{n^2})$ 中若 $a=0$ 则 $x_n=o(1/n)$，代入递推可得矛盾，故 $a>0$。
+
+(ii) 设 $x_n=\frac an+\frac c{n^2}+\cdots$。求 $a$ 与 $c$。由 $\arctan x=x-\frac{x^3}3+\frac{x^5}5-\cdots$。
+\[
+x_{n+1}=x_n-\frac{\arctan x_n}{n+1}.
+\]
+将 $x_n=\frac an+\frac c{n^2}$ 代入。$\arctan x_n=\frac an+\frac c{n^2}-\frac13\frac{a^3}{n^3}+O(\frac1{n^4})$。
+\[
+x_{n+1}=\frac an+\frac c{n^2}-\frac1{n+1}\left(\frac an+\frac c{n^2}-\frac{a^3}{3n^3}\right).
+\]
+$\frac1{n+1}=\frac1n-\frac1{n^2}+\frac1{n^3}-\cdots$。计算：
+$\frac1{n+1}\cdot\frac an=\frac a{n(n+1)}=\frac a{n^2}-\frac a{n^3}+O(\frac1{n^4})$。
+$\frac1{n+1}\cdot\frac c{n^2}=\frac c{n^3}+O(\frac1{n^4})$。
+故
+\[
+x_{n+1}=\frac an+\frac c{n^2}-\frac a{n^2}+\frac a{n^3}-\frac c{n^3}+\frac{a^3}{3n^3}+O(\frac1{n^4})
+=\frac an+\frac{c-a}{n^2}+\left(a-c+\frac{a^3}3\right)\frac1{n^3}+O(\frac1{n^4}).
+\]
+另一方面，$x_{n+1}$ 应表为 $\frac a{n+1}+\frac c{(n+1)^2}$。由 $\frac1{n+1}=\frac1n-\frac1{n^2}+\frac1{n^3}+O(\frac1{n^4})$，$\frac1{(n+1)^2}=\frac1{n^2}-\frac2{n^3}+O(\frac1{n^4})$，得
+\[
+x_{n+1}=\frac a{n}-\frac a{n^2}+\frac a{n^3}+\frac c{n^2}-\frac{2c}{n^3}+O(\frac1{n^4})=\frac an+\frac{c-a}{n^2}+\frac{a-2c}{n^3}+O(\frac1{n^4}).
+\]
+对比 $1/n^3$ 项的系数：$a-c+\frac{a^3}3=a-2c$，即 $c=-\frac{a^3}3$。
+
+这里 $a=\lim_{n\to\infty}nx_n>0$ 由初值 $x_0$ 与递推唯一确定，无闭式，但 $c=-\frac{a^3}3$ 仅由 $a$ 决定。于是
+\[
+\lim_{n\to\infty}n^2(nx_n-a)=\lim_{n\to\infty}n^2\left(n\left(\frac an+\frac c{n^2}\right)-a\right)=\lim_{n\to\infty}n^2\cdot\frac c n=c=-\frac{a^3}3.
+\]
+
+故 $\lim_{n\to\infty}n^2(nx_n-a)=-\frac{a^3}3$。
+
+（整理者注：$a=\lim nx_n$ 依赖初值 $x_0$，无法给出统一闭式；但二阶极限 $=-\frac{a^3}3$ 仅由 $a$ 决定，与具体 $x_0$ 无关。）

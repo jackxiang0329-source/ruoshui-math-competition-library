@@ -1,0 +1,506 @@
+\chapter{数列与级数}
+
+\section*{\hypertarget{sol-2001-6}{}2001:6}
+证明：对每个正整数 $n$，级数
+\[
+\sum_{k=1}^{\infty}\frac{k^{n}}{2^{k}}
+\]
+收敛于一个不小于 $(n+1)!$ 的奇数的两倍。
+
+\begin{solution}
+\textbf{解法 1.} 级数的收敛性由比值或根值判别法直接得到。对非负整数 $n$，设
+\[
+S_n=\sum_{k=1}^{\infty}\frac{k^{n}}{2^{k}}.
+\]
+则 $S_0=1$ 且
+\[
+\begin{aligned}
+S_n-\frac12 S_n&=\sum_{k=1}^{\infty}\frac{k^{n}}{2^{k}}-\sum_{k=1}^{\infty}\frac{k^{n}}{2^{k+1}}
+=\sum_{k=1}^{\infty}\frac{k^{n}}{2^{k}}-\sum_{k=1}^{\infty}\frac{(k-1)^{n}}{2^{k}}\\
+&=\sum_{k=1}^{\infty}\frac{k^{n}-(k-1)^{n}}{2^{k}}
+=\sum_{k=1}^{\infty}\frac{\binom{n}{1}k^{n-1}-\binom{n}{2}k^{n-2}+\binom{n}{3}k^{n-3}-\cdots+(-1)^{n-1}}{2^{k}}\\
+&=\binom{n}{1}S_{n-1}-\binom{n}{2}S_{n-2}+\binom{n}{3}S_{n-3}-\cdots+(-1)^{n-1},
+\end{aligned}
+\]
+于是
+\[
+S_n=2\binom{n}{1}S_{n-1}-2\binom{n}{2}S_{n-2}+2\binom{n}{3}S_{n-3}-\cdots+2(-1)^{n-1}.
+\]
+归纳可证 $S_n$ 是某个奇数的两倍。
+
+观察到 $S_0=1$，$S_1=2$，$S_2=6$，$S_3=26$。归纳证明对每个 $n\ge 0$ 有
+\[
+S_{n+1}\ge(n+2)S_n,
+\]
+由此即可推出结论。设已对 $n=m-1$ 证得。则
+\[
+S_{m+1}=2\binom{m+1}{1}S_m-\binom{m+1}{2}S_{m-1}+\binom{m+1}{3}S_{m-2}-\binom{m+1}{4}S_{m-3}+\cdots .
+\]
+对每个不超过 $\frac12(m+1)$ 的正整数 $r$，
+\[
+\begin{aligned}
+\binom{m+1}{2r}S_{m-2r+2}-\binom{m+1}{2r-1}S_{m-2r+1}
+&\ge\left[\binom{m+1}{2r-1}(m-2r+3)-\binom{m+1}{2r}\right]S_{m-2r+1}\\
+&=\binom{m+1}{2r-1}\left[(m-2r+3)-\frac{m-2r+2}{2r}\right]S_{m-2r+1}\ge 0.
+\end{aligned}
+\]
+当 $r=1$ 时，方括号中的量为 $(m+1)-\frac{m}{2}=\frac{m+2}{2}$；当 $r>1$ 时，得
+\[
+(m-2r+3)-\frac{m-2r+2}{2r}>(m-2r+3)-(m-2r+2)=1.
+\]
+故
+\[
+\begin{aligned}
+S_{m+1}&\ge 2\left[\binom{m+1}{1}S_m-\binom{m+1}{2}S_{m-1}\right]\\
+&\ge 2(m+1)S_m-\frac12 m(m+1)\cdot\frac{S_m}{m+1}
+=2\left(m+1-\frac m2\right)S_m=(m+2)S_m.
+\end{aligned}
+\]
+\end{solution}
+
+\begin{solution}
+\textbf{解法 2.} 如前定义 $S_n$。则对 $n\ge 1$，
+\[
+\begin{aligned}
+S_n&=\frac12+\sum_{k=2}^{\infty}\frac{k^{n}}{2^{k}}
+=\frac12+\frac12\sum_{k=1}^{\infty}\frac{(k+1)^{n}}{2^{k}}\\
+&=\frac12+\frac12\left[\binom{n}{0}S_n+\binom{n}{1}S_{n-1}+\cdots+\binom{n}{n-1}S_1+1\right],
+\end{aligned}
+\]
+故 $S_1=2$ 且对 $n\ge 2$，
+\[
+S_n=\binom{n}{1}S_{n-1}+\binom{n}{2}S_{n-2}+\cdots+\binom{n}{n-1}S_1+2.
+\]
+易验证 $k=1$ 时 $S_k\equiv 2\pmod 4$。作为归纳假设，设 $1\le k\le n-1$ 均成立。则模 $4$，右边同余于
+\[
+2\left(\sum_{k=0}^{n}\binom{n}{k}-2\right)+2=2(2^{n}-2)+2=2^{n+1}-2,
+\]
+结论由此得证。
+
+对 $n\ge 1$，
+\[
+\frac{S_{n+1}}{S_n}=\frac{\binom{n+1}{1}S_n+\binom{n+1}{2}S_{n-1}+\cdots+\binom{n+1}{n}S_1+2}
+{\binom{n}{1}S_{n-1}+\binom{n}{2}S_{n-2}+\cdots+nS_1+2}\ge(n+1)+1=n+2,
+\]
+因为后一分式中分子的每一项都超过分母中对应的项。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 3（仅第一部分）.} [P. Gyrya] 设 $f(x)$ 为可微函数，$D$ 为微分算子。定义算子 $L$ 为 $L(f)(x)=x\cdot D(f)(x)$。
+
+设 $f(x)=(1-x)^{-1}=\sum_{k=0}^{\infty}x^{k}$。则由逐项求导得到的幂级数展开 $L^{n}(f)(x)$ 在 $|x|<1$ 时绝对收敛。归纳可证题目中的级数对每个非负整数 $n$ 恰为 $L^{n}(f)(1/2)$。
+
+容易验证
+\[
+\begin{aligned}
+L((1-x)^{-1})&=x(1-x)^{-2},\\
+L^{2}((1-x)^{-1})&=x(1+x)(1-x)^{-3},\\
+L^{3}((1-x)^{-1})&=x(1+4x+x^{2})(1-x)^{-4},\\
+L^{4}((1-x)^{-1})&=x(1+11x+11x^{2}+x^{3})(1-x)^{-5}.
+\end{aligned}
+\]
+一般地，直接归纳可得对每个正整数 $n$，
+\[
+L^{n}(f)(x)=x(1+a_{n,1}x+\cdots+a_{n,n-2}x^{n-2}+x^{n-1})(1-x)^{-(n+1)}
+\]
+对某些整数 $a_{n,1},\ldots,a_{n,n-2}$ 成立。故
+\[
+L^{n}(f)(1/2)=2(2^{n-1}+a_{n,1}2^{n-2}+\cdots+a_{n,n-2}\cdot 2+1),
+\]
+即为所求。
+\end{solution}
+
+\section*{\hypertarget{sol-2003-1}{}2003:1}
+计算
+\[
+\sum_{n=1}^{\infty}\arctan\frac{2}{n^{2}}.
+\]
+
+\begin{solution}
+\textbf{解法 1.} 设 $a_n=\arctan n$（$n\ge 0$）。则对 $n\ge 1$，
+\[
+\tan(a_{n+1}-a_{n-1})=\frac{(n+1)-(n-1)}{1+(n-1)(n+1)}=\frac{2}{n^{2}}.
+\]
+于是
+\[
+\sum_{n=1}^{m}\arctan\frac{2}{n^{2}}=\arctan(m+1)+\arctan m-\arctan 1-\arctan 0.
+\]
+令 $m\to\infty$ 得答案 $\pi/2+\pi/2-\pi/4-0=3\pi/4$。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 2.} 设 $b_n=\arctan(1/n)$（$n\ge 0$）。则对 $n\ge 2$，
+\[
+\tan(b_{n-1}-b_{n+1})=\frac{2}{n^{2}},
+\]
+于是
+\[
+\sum_{n=1}^{m}\arctan\frac{2}{n^{2}}=\arctan\frac21+\sum_{n=2}^{m}(b_{n-1}-b_{n+1})
+=\arctan 2+\arctan 1-\arctan\frac1m-\arctan\frac1{m+1}
+\]
+对 $m\ge 3$ 成立，令 $m$ 趋于无穷即得结论。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 3.} [S. Huang] 设 $s_n=\sum_{k=1}^{n}\arctan(2/k^{2})$ 且 $t_n=\tan s_n$。则 $\{t_n\}=\{2,\infty,-9/2,-14/5,-20/9,\ldots\}$，其中分数的分子为 $\{-2,-5,-9,-14,-20,\ldots\}$，分母为 $\{-1,0,2,5,8,\ldots\}$。我们猜测对 $n\ge 1$，
+\[
+t_n=\frac{-n(n+3)}{(n-2)(n+1)}.
+\]
+这对 $1\le n\le 5$ 成立。设对 $n=k-1\ge 5$ 成立，即 $t_{k-1}=-(k-1)(k+2)/(k-3)k$。则
+\[
+t_k=\frac{t_{k-1}+2k^{-2}}{1-2t_{k-1}k^{-2}}
+=\frac{-k^{2}(k-1)(k+2)+2(k-3)k}{k^{3}(k-3)+2(k-1)(k+2)}
+=\frac{-k(k+3)(k^{2}-2k+2)}{(k-2)(k+1)(k^{2}-2k+2)}
+=\frac{-k(k+3)}{(k-2)(k+1)}.
+\]
+由归纳得 $t_n$ 的表达式，故 $\lim_{n\to\infty}t_n=-1$。对 $n\ge 3$，$t_n<0$ 且 $\tan^{-1}(2/n^{2})<\pi/2$，故必有 $\pi/2<s_n<\pi$ 且 $s_n=\pi-\tan^{-1}t_n$。因此
+\[
+\lim s_n=\pi+\lim(-\tan^{-1}t_n)=\pi-(\pi/4)=3\pi/4.
+\]
+\end{solution}
+
+\section*{\hypertarget{sol-2003-4}{}2003:4}
+证明正整数 $n$ 整除最接近 $\dfrac{(n+1)!}{e}$ 的整数。
+
+\begin{solution}
+由泰勒定理，
+\[
+e^{-1}=1-\frac1{1!}+\frac1{2!}-\frac1{3!}+\cdots+(-1)^{n+1}\frac1{(n+1)!}+(-1)^{n+2}\frac{e^{c}}{(n+2)!},
+\]
+其中 $-1<c<0$。故
+\[
+(n+1)!e^{-1}=(n+1)!-\frac{(n+1)!}{1!}+\frac{(n+1)!}{2!}-\frac{(n+1)!}{3!}+\cdots+(-1)^{n}[(n+1)-1]+(-1)^{n-2}\frac{e^{c}}{n+2}.
+\]
+最后一项的绝对值不超过 $1/(n+2)$，小于 $1/2$。倒数第二项等于 $\pm n$，而之前每项的分子都有因子 $n$ 不被分母约去。由于除最后一项外各项之和是一个被 $n$ 整除的整数，且它就是最接近 $(n+1)!/e$ 的整数，结论成立。
+\end{solution}
+
+\section*{\hypertarget{sol-2004-2}{}2004:2}
+证明
+\[
+\int_{0}^{1}x^{x}\,\dd x=1-\frac{1}{2^{2}}+\frac{1}{3^{3}}-\frac{1}{4^{4}}+\frac{1}{5^{5}}-\cdots .
+\]
+
+\begin{solution}
+先对非负整数 $m,n$ 设
+\[
+I(m,n)=\int_{0}^{1}x^{m}(\log x)^{n}\,\dd x.
+\]
+则 $I(0,0)=1$，且对每个非负整数 $m$ 有 $I(m,0)=1/(m+1)$。取 $u=(\log x)^{n}$，$\dd v=x^{m}\dd x$，并注意 $\lim_{x\downarrow 0}x^{m+1}(\log x)^{n}=0$，得 $I(m,n)=-(n/(m+1))I(m,n-1)$（$n\ge 1$），从而
+\[
+I(m,n)=\frac{(-1)^{n}n!}{(m+1)^{n+1}}
+\]
+对每个非负整数 $n$ 成立。特别地，对每个非负整数 $k$，
+\[
+I(k,k)=\frac{(-1)^{k}k!}{(k+1)^{k+1}}.
+\]
+利用级数一致收敛、可逐项积分，得
+\[
+\int_{0}^{1}x^{x}\,\dd x=\int_{0}^{1}e^{x\log x}\,\dd x=\sum_{k=0}^{\infty}\frac1{k!}\int_{0}^{1}(x\log x)^{k}\,\dd x
+=1+\sum_{k=1}^{\infty}\frac{(-1)^{k}}{(k+1)^{k+1}}=1-\frac1{2^{2}}+\frac1{3^{3}}-\cdots .
+\]
+\end{solution}
+
+\section*{\hypertarget{sol-2007-6}{}2007:6}
+设 $h(n)$ 表示满足 $k\ge 1$、$a_1\ge a_2\ge\cdots\ge a_k$ 且 $n=a_1 a_2\cdots a_k$ 的大于 $1$ 的正整数有限序列 $\{a_1,a_2,\ldots,a_k\}$ 的个数。（例如，若 $n=20$，则有四个这样的序列 $\{20\},\{10,2\},\{5,4\},\{5,2,2\}$，故 $h(20)=4$。）证明
+\[
+\sum_{n=1}^{\infty}\frac{h(n)}{n^{2}}=1.
+\]
+
+\begin{solution}
+\textbf{解法 1.} 我们有
+\[
+1+\sum_{n=2}^{\infty}\frac{h(n)}{n^{2}}=\sum_{r=2}^{\infty}\sum_{k=0}^{\infty}\frac1{r^{2k}}
+=\sum_{r=2}^{\infty}\frac{1}{1-1/r^{2}}=\sum_{r=2}^{\infty}\frac{r^{2}}{r^{2}-1}
+=\lim_{n\to\infty}\sum_{r=2}^{n}\frac{r}{r-1}\cdot\frac{r}{r+1}
+=\lim_{n\to\infty}\frac{2n}{n+1}=2,
+\]
+由此得结论。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 2.} [J. Kramar] 观察到
+\[
+\sum_{n=1}^{\infty}\frac{h(n)}{n^{2}}=\sum\{(a_1 a_2\cdots a_k)^{-2}:a_1\ge a_2\ge\cdots\ge a_k\ge 2\}.
+\]
+对 $m\ge 2$，设
+\[
+b_m=\sum\{(a_1 a_2\cdots a_k)^{-2}:a_1=m\ge a_2\ge\cdots\ge a_k\ge 2\}.
+\]
+由于
+\[
+b_m=\frac1{m^{2}}+\frac1{m^{2}}(b_m+b_{m-1}+\cdots+b_2),
+\]
+故对 $m\ge 3$，
+\[
+(m^{2}-1)b_m=1+b_2+\cdots+b_{m-1}.
+\]
+注意到
+\[
+b_2=\frac1{2^{2}}+\frac1{4^{2}}+\frac1{8^{2}}+\cdots=\frac13.
+\]
+作为归纳假设，设对 $2\le k\le m-1$ 有 $b_k=2/(k(k+1))$。则
+\[
+(m+1)(m-1)b_m=1+b_2+\cdots+b_{m-1}=1+2\sum_{k=2}^{m-1}\frac1{k(k+1)}
+=1+2\sum_{k=2}^{m-1}\left(\frac1k-\frac1{k+1}\right)
+=1+2\left(\frac12-\frac1m\right)=2-\frac2m,
+\]
+故 $b_m=2/(m(m+1))$。于是
+\[
+\sum_{n=1}^{\infty}\frac{h(n)}{n^{2}}=\sum_{m=2}^{\infty}b_m=2\sum_{m=2}^{\infty}\left(\frac1m-\frac1{m+1}\right)=1.
+\]
+\end{solution}
+
+\section*{\hypertarget{sol-2008-3}{}2008:3}
+设 $a$ 为实数，序列 $\{a_n\}$ 递归定义为 $a_0=a$ 与 $a_{n+1}=a_n(a_n-1)$（$n\ge 0$）。求使序列 $\{a_n\}$ 收敛的 $a$ 的值。
+
+\begin{solution}
+当序列收敛时，极限 $b$ 必满足方程 $b=b(b-1)$，故 $b=0$ 或 $b=2$。显然当 $a=-1,0,1,2$ 时序列收敛。若 $a>2$，归纳可证 $\{a_n\}$ 递增且无界。若 $a<-1$，则 $a_1>2$，序列再次发散。
+
+若 $-1<a<2$，我们证明序列将有一项落入区间 $[0,1]$。设 $1<a<2$，则 $a(a-1)<a$，故 $a_n$ 先递减直到进入 $(0,1]$。若 $-1<a<0$，则 $a_1=(-a)(1-a)$ 落在 $(0,2)$ 中。
+
+剩下分析 $0<a<1$ 的情形。则 $-1/4\le a_1<0$ 且 $0<a_2\le 5/16<1$。于是序列在区间 $[-1/4,0)$ 与 $(0,1)$ 之间交替。观察到
+\[
+a_{n+2}=a_{n+1}(a_{n+1}-1)=a_n(a_n-1)(a_n^{2}-a_n-1)=a_n(1-a_n^{2}(2-a_n)).
+\]
+当 $n$ 为偶数时，$a_n$ 与 $a_{n+2}$ 均为正且 $a_{n+2}<a_n$。当 $n$ 为奇数时，$a_n$ 与 $a_{n+2}$ 均为负且 $1-a_n^{2}(2-a_n)\in(0,1)$，故序列 $\{a_{2m}\}$ 递减到极限 $u$，$\{a_{2m+1}\}$ 递增到极限 $v$。必有 $u=v(v-1)$ 与 $v=u(u-1)$，故
+\[
+u=u(u-1)(u^{2}-u-1)\quad\text{或}\quad u^{3}(2-u)=0.
+\]
+由于 $u\ne 2$，必有 $u=v=0$。
+
+故序列收敛当且仅当 $-1\le a\le 2$；极限当 $a=-1,2$ 时为 $2$，当 $-1<a<2$ 时为 $0$。
+\end{solution}
+
+\begin{remark}
+该情形也可用函数 $y=x(x-1)$ 图像上的蛛网图来分析。在同一坐标系中画出 $y=x$ 与 $y=f(x)$，然后跟踪点 $(a_1,a_2)=(a_1,f(a_1))$，$(a_2,a_2)$，$(a_2,a_3)=(a_2,f(a_2))$，$(a_3,a_3)$，等等。横坐标的位置将指示 $a_n$ 随 $n$ 增大的行为。
+\end{remark}
+
+\section*{\hypertarget{sol-2008-9}{}2008:9}
+对每个正整数 $n$，设 $S_n=\sum_{k=1}^{n}\frac{2^{k}}{k^{2}}$。证明 $S_{n+1}/S_n$ 不是 $n$ 的有理函数。
+
+\textbf{（解答见第 2 章。）}
+
+\section*{\hypertarget{sol-2009-4}{}2009:4}
+设 $\{a_n\}$ 为实序列，使 $\displaystyle\sum_{n=1}^{\infty}\frac{a_n}{n}$ 收敛。证明
+\[
+\lim_{n\to\infty}\frac{a_1+a_2+\cdots+a_n}{n}=0.
+\]
+
+\begin{solution}
+回顾阿贝尔分部求和公式：
+\[
+\sum_{k=1}^{n}x_k y_k=(x_1+x_2+\cdots+x_n)y_{n+1}+\sum_{k=1}^{n}(x_1+x_2+\cdots+x_k)(y_k-y_{k+1}).
+\]
+将其应用于 $x_n=a_n/n$ 与 $y_n=n$，得
+\[
+a_1+a_2+\cdots+a_n=(x_1+x_2+\cdots+x_n)(n+1)-\sum_{k=1}^{n}(x_1+x_2+\cdots+x_k),
+\]
+于是
+\[
+\frac{a_1+a_2+\cdots+a_n}{n}=\left(1+\frac1n\right)\sum_{k=1}^{n}x_k-\frac1n\sum_{k=1}^{n}(x_1+x_2+\cdots+x_k).
+\]
+设
+\[
+L=\lim_{n\to\infty}\sum_{k=1}^{n}x_k=\lim_{n\to\infty}\sum_{k=1}^{n}\frac{a_k}{k}.
+\]
+则
+\[
+L=\lim_{n\to\infty}\left(1+\frac1n\right)\sum_{k=1}^{n}x_k=\lim_{n\to\infty}\frac1n\sum_{k=1}^{n}(x_1+x_2+\cdots+x_k).
+\]
+后一等式说明如下。设 $u_n=x_1+x_2+\cdots+x_n$ 且 $v_n=(1/n)(u_1+u_2+\cdots+u_n)$，则
+\[
+v_n-u_n=\frac1n[(u_1-u_n)+(u_2-u_n)+\cdots+(u_n-u_n)].
+\]
+任给 $\epsilon>0$。先选取 $n_1$ 使当 $n\ge k\ge n_1$ 时 $|u_k-u_n|<\frac12\epsilon$。因 $\lim u_n=L$，存在正整数 $M$ 使每个 $n$ 有 $|u_n|<M$。选取 $n_2>n_1$ 使对所有 $n>n_2$ 有 $2Mn_1/n<\epsilon/2$。则对所有 $n>n_2$，
+\[
+|v_n-u_n|\le\frac1n\sum_{k=1}^{n_1}|u_k-u_n|+\frac1n\sum_{k=n_1+1}^{n}|u_k-u_n|
+\le\frac{2Mn_1}{n}+\frac{n-n_1}{n}\cdot\frac{\epsilon}{2}<\frac{\epsilon}{2}+\frac{\epsilon}{2}=\epsilon.
+\]
+故 $\lim v_n=L$，结论由此得证。
+\end{solution}
+
+\section*{\hypertarget{sol-2010-2}{}2010:2}
+设 $u_0=1$，$u_1=2$，且对 $n\ge 1$，$u_{n+1}=2u_n+u_{n-1}$。证明对每个非负整数 $n$，
+\[
+u_n=\sum\left\{\frac{(i+j+k)!}{i!\,j!\,k!}:i,j,k\ge 0,\ i+j+2k=n\right\}.
+\]
+
+\textbf{（解答见第 10 章。）}
+
+\section*{\hypertarget{sol-2011-4}{}2011:4}
+设 $\{b_n:n\ge 1\}$ 为正实数列，使对每个正整数 $n$，
+\[
+3b_{n+2}\ge b_{n+1}+2b_n.
+\]
+证明该序列要么收敛，要么发散到无穷。
+
+\begin{solution}
+\textbf{解法 1.} 对 $n\ge 1$，设 $c_n=\min(b_n,b_{n+1})$。则 $b_{n+1}\ge c_n$ 且 $b_{n+2}\ge\frac13 b_{n+1}+\frac23 b_n\ge c_n$，故对 $n\ge 1$ 有 $c_{n+1}\ge c_n$。
+
+因对所有 $n$ 有 $b_n\ge c_n$，若 $\{c_n\}$ 发散到无穷则 $\{b_n\}$ 亦然。否则设 $\{c_n\}$ 有界。由于该序列递增，它递增到有限极限 $m$。任给 $\epsilon>0$，设选取 $N$ 使对 $n\ge N$ 有 $m-\frac12\epsilon<c_n\le m$。若 $b_n$ 等于 $c_n$ 或 $c_{n-1}$，则对 $n>N$ 有 $m-\epsilon<b_n<m$。若 $b_n$ 既不等于 $c_{n-1}$ 也不等于 $c_n$，则 $c_{n-1}=b_{n-1}$ 且 $c_n=b_{n+1}$，于是
+\[
+b_n\le 3b_{n+1}-2b_{n-1}=3c_n-2c_{n-1}\le 3m-2(m-\epsilon/2)=m+\epsilon.
+\]
+故对 $n>N$ 有 $m-\epsilon<b_n<m+\epsilon$。因此 $\lim_{n\to\infty}b_n=m$。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 2.} [A. Remorov] 设 $u=\liminf_{n\to\infty}b_n$ 且 $v=\limsup_{n\to\infty}b_n$。
+
+若 $\{b_n\}$ 无界，则给定 $M>0$，存在 $r$ 使 $b_r>3M$。则 $b_{r+1}>\frac13 b_r>M$ 且 $b_{r+2}>\frac23 b_r>M$，随后可归纳证明对 $n>r$ 有 $b_n>M$。故对每个 $M>0$ 有 $u\ge M$，且 $\lim_{n\to\infty}b_n=+\infty$。
+
+否则 $\{b_n\}$ 有界且 $v$ 有限。若可能 $v>u$。选取 $s$ 使对 $n\ge s$ 有 $b_n>u-\frac13(v-u)$。若对某个 $n\ge s$ 有 $b_{n+1}>u+\frac34(v-u)$，则
+\[
+b_{n+2}>\frac{2u}{3}+\frac14(v-u)+\frac{u}{3}-\frac{1}{6}(v-u)=u+\frac{1}{12}(v-u),
+\]
+由此推出对所有 $k>0$ 有 $b_{n+k}>u+\frac{1}{12}(v-u)$。但这将蕴含 $u\ge u+\frac{1}{12}(v-u)$，矛盾。故对所有 $n\ge s$ 有 $b_{n+1}<u+\frac34(v-u)$。于是 $v\le u+\frac34(v-u)$，即 $v-u<\frac34(v-u)$，矛盾。故 $v=u$，结论得证。
+\end{solution}
+
+\section*{\hypertarget{sol-2013-10}{}2013:10}
+\textbf{（解答见第 6 章。）}
+
+\section*{\hypertarget{sol-2014-3}{}2014:3}
+\textbf{（解答见第 11 章。）}
+
+\section*{\hypertarget{sol-2014-5}{}2014:5}
+设 $n$ 为正整数。证明
+\[
+n=\sum_{k=1}^{n}\frac{1}{k}\binom{n}{k}2^{k-1}
+=\frac{1}{2^{n-1}}\sum_{k=1}^{n}\binom{n}{k}\frac{1}{k}\cdot 2^{n-k}
+=\frac{1}{2^{n-1}}\sum_{\substack{1\le k\le n\\ k\ \text{奇}}}\frac{1}{k}\binom{n}{k}.
+\]
+
+\begin{solution}
+各和式对 $1\le n\le 5$ 的值分别为 $1,1,5/6,2/3,8/15$。
+
+第二、第三个和式的相等容易建立。设 $S_n$ 表示最左边的和式。由于 $k\binom{n}{k}=n\binom{n-1}{k-1}$，我们有
+\[
+S_n=\sum_{k=1}^{n}\frac{1}{n}\binom{n-1}{k-1}.
+\]
+利用对 $1\le k\le n$ 有
+\[
+n\binom{n}{k-1}+(n+1)\binom{n}{k-1}=n\binom{n+1}{k-1}
+\]
+（实际为恒等式 $\binom{n}{k-1}+\binom{n}{k}=\binom{n+1}{k}$ 的变形），可证 $S_1=1$ 且对 $n\ge 1$，
+\[
+S_{n+1}=\frac12 S_n+\frac{1}{n+1}.
+\]
+因此
+\[
+S_n=\frac{1}{2^{n-1}}+\frac{1}{2^{n-2}\cdot 2}+\frac{1}{2^{n-3}\cdot 3}+\cdots+\frac{1}{2^{n-k}\cdot k}+\cdots+\frac{1}{n}
+=\sum_{k=1}^{n}\frac{1}{k\cdot 2^{n-k}}=\frac{1}{2^{n-1}}\sum_{k=1}^{n}\frac{2^{k-1}}{k}.
+\]
+对每个正整数 $n$，设
+\[
+T_n=\frac{1}{2^{n-1}}\sum_{k\ \text{奇}}\frac{1}{k}\binom{n}{k}.
+\]
+则 $T_1=1$ 且
+\[
+2T_{n+1}-T_n=\frac{1}{2^{n-1}}\sum_{k\ \text{奇}}\left[\frac{1}{k}\binom{n+1}{k}-\frac{1}{k}\binom{n}{k}\right]
+=\frac{1}{2^{n-1}}\sum_{k\ \text{奇}}\frac{1}{k}\binom{n}{k-1}
+=\frac{1}{(n+1)2^{n-1}}\sum_{k\ \text{奇}}\binom{n+1}{k}
+=\frac{2}{(n+1)2^{n-1}}\cdot 2^{n}=\frac{2}{n+1}.
+\]
+故 $S_n$ 与 $T_n$ 的递推在 $n=1$ 时一致且满足相同方程，结论成立。
+\end{solution}
+
+\section*{\hypertarget{sol-2014-9}{}2014:9}
+设 $\{a_n\}$ 与 $\{b_n\}$ 为正实数列，使
+\[
+\lim_{n\to\infty}\frac{a_n}{n}=u>0
+\]
+且
+\[
+\lim_{n\to\infty}\frac{b_n}{a_n}=v>0.
+\]
+证明
+\[
+\lim_{n\to\infty}\sqrt[n]{b_n}=1
+\]
+且
+\[
+\lim_{n\to\infty}(b_n-a_n)=u\log v.
+\]
+
+\begin{solution}
+观察到
+\[
+\lim_{n\to\infty}\sqrt[n]{\frac{b_n}{a_n}}=\lim_{n\to\infty}\exp\left(\frac1n\log\frac{b_n}{a_n}\right)=\exp(0\cdot\log v)=\exp 0=1.
+\]
+又由 $\lim a_n/n=u$ 得 $\sqrt[n]{a_n}\to 1$，故 $\sqrt[n]{b_n}=\sqrt[n]{a_n}\cdot\sqrt[n]{b_n/a_n}\to 1$。
+
+设 $v\ne 1$。则对充分大的 $n$，$b_n\ne a_n$，且
+\[
+(b_n-a_n)\cdot\frac{\log(b_n/a_n)}{b_n-a_n}\cdot\frac1n=\log\frac{b_n}{a_n}
+\]
+可改写为
+\[
+\frac{b_n-a_n}{n}\cdot\frac{\log\left(1+\frac{b_n-a_n}{a_n}\right)}{\frac{b_n-a_n}{a_n}}=\log\frac{b_n}{a_n}.
+\]
+注意到
+\[
+\lim_{n\to\infty}\frac{b_n-a_n}{a_n}=\lim_{n\to\infty}\left(\frac{b_n}{a_n}-1\right)=v-1
+\]
+且 $\lim_{t\to 0}t^{-1}\log(1+t)=1$，故
+\[
+\lim_{n\to\infty}\frac{b_n-a_n}{n}=\lim_{n\to\infty}\frac{\log(b_n/a_n)}{\frac{\log(1+(b_n-a_n)/a_n)}{(b_n-a_n)/a_n}}=\log v.
+\]
+于是 $\lim_{n\to\infty}(b_n-a_n)=\lim_{n\to\infty}\frac{b_n-a_n}{n}\cdot n=u\log v$，即为所求。
+
+若 $v=1$，则需更谨慎，因为 $b_n$ 可能无穷多次等于 $a_n$。此时指标可分成两个集合 $A$ 与 $B$，其中分别地 $n\in A$ 时 $b_n=a_n$，$n\in B$ 时 $b_n\ne a_n$；这两个集合都可能是无限的或有限的。若无限，对 $n\in A$ 与 $n\in B$ 分别取极限得 $0=u\log v$，问题得解。
+
+[问题 2014:9 由蒙古乌兰巴托的 AN-anduud 解题组提供。]
+\end{solution}
+
+\section*{\hypertarget{sol-2015-8}{}2015:8}
+设 $\{a_n\}$ 与 $\{b_n\}$ 为两个递减的正实数列，使
+\[
+\sum_{n=1}^{\infty}a_n=\infty\quad\text{且}\quad\sum_{n=1}^{\infty}b_n=\infty.
+\]
+设 $I$ 为自然数的子集，定义序列 $\{c_n\}$ 为
+\[
+c_n=\begin{cases}a_n,& n\in I;\\ b_n,& n\notin I.\end{cases}
+\]
+$\displaystyle\sum_{n=1}^{\infty}c_n$ 是否可能收敛？
+
+\begin{solution}
+答案是肯定的。设 $s_{-1}=0$，对 $n\ge 0$，设
+\[
+s_n=\sum_{k=0}^{n}2^{2^{k}}.
+\]
+对 $n\ge 0$，设 $I_n$ 为满足 $s_{n-1}<k\le s_n$ 的正整数 $k$ 之集合。定义
+\[
+a_k=2^{-2^{2n}-n}\quad\text{且}\quad b_k=2^{-2^{2n}}\quad\text{当}\ k\in I_{2n};
+\]
+\[
+a_k=2^{-2^{2n+1}}\quad\text{且}\quad b_k=2^{-2^{2n+1}-n}\quad\text{当}\ k\in I_{2n+1}.
+\]
+可验证 $\{a_n\}$ 与 $\{b_n\}$ 都是递减的。
+
+设
+\[
+I=\bigcup_{n=0}^{\infty}I_{2n}.
+\]
+则对每个非负整数 $n$，
+\[
+\sum_{k\in I_{2n+1}}a_k=\sum_{k\in I_{2n}}b_k=1.
+\]
+因此
+\[
+\sum_{n\in I}a_n=\sum_{n\notin I}a_n=\infty,
+\]
+且
+\[
+\sum_{n\in I}b_n=\sum_{n\notin I}b_n=\infty,
+\]
+而
+\[
+\sum_{n=1}^{\infty}c_n=\sum_{n\in I}a_n+\sum_{n\notin I}b_n=2+2=4
+\]
+收敛。
+
+[问题 2015:8 由 Franklin Vera Pacheco 提供。]
+\end{solution}
+
+\section*{\hypertarget{sol-2015-10}{}2015:10}
+\textbf{（解答见第 2 章。）}

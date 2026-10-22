@@ -1,0 +1,341 @@
+% ===================== 2015 年 =====================
+% 保加利亚布拉戈耶夫格拉德（Blagoevgrad, Bulgaria）
+
+\section{第一天}
+
+\subsection*{Problem 1}
+对任意整数 $n\ge 2$ 和两个元素为实数、满足方程
+\[
+A^{-1}+B^{-1}=(A+B)^{-1}
+\]
+的 $n\times n$ 矩阵 $A,B$，证明 $\det(A)=\det(B)$。
+同样的结论对复元素矩阵是否成立？
+
+\textbf{解答.} 把方程两边乘以 $(A+B)$ 得
+\[
+I=(A+B)(A+B)^{-1}=(A+B)(A^{-1}+B^{-1})=AA^{-1}+AB^{-1}+BA^{-1}+BB^{-1}=I+AB^{-1}+BA^{-1}+I
+\]
+\[
+AB^{-1}+BA^{-1}+I=0.
+\]
+设 $X=AB^{-1}$；则 $A=XB$，$BA^{-1}=X^{-1}$，所以有 $X+X^{-1}+I=0$；乘以 $(X-I)X$，
+\[
+0=(X-I)X\cdot(X+X^{-1}+I)=(X-I)\cdot(X^{2}+X+I)=X^{3}-I.
+\]
+故
+\[
+X^{3}=I
+\]
+\[
+(\det X)^{3}=\det(X^{3})=\det I=1
+\]
+\[
+\det X=1
+\]
+\[
+\det A=\det(XB)=\det X\cdot\det B=\det B.
+\]
+对复矩阵，命题不成立。设 $\omega=\frac{1}{2}(-1+i\sqrt{3})$。显然 $\omega\notin\R$ 且 $\omega^{3}=1$，所以 $0=1+\omega+\omega^{2}=1+\omega+\bar{\omega}$。设 $A=I$，$B$ 是对角矩阵，对角线上的所有项都等于 $\omega$ 或 $\bar{\omega}=\omega^{2}$，使 $\det(B)\ne 1$（若 $n$ 不被 $3$ 整除，可设 $B=\omega I$）。则 $A^{-1}=I$，$B^{-1}=\bar{B}$。显然 $I+B+\bar{B}=0$，且
+\[
+(A+B)^{-1}=(-\bar{B})^{-1}=-B=I+\bar{B}=A^{-1}+B^{-1}.
+\]
+由 $A$ 和 $B$ 的选择，$\det A=1\ne\det B$。
+
+\vspace{6pt}
+\subsection*{Problem 2}
+对正整数 $n$，设 $f(n)$ 是把 $n$ 写成二进制后把每个 $0$ 换成 $1$、每个 $1$ 换成 $0$ 所得的数。例如 $n=23$ 二进制是 $10111$，所以 $f(n)$ 二进制是 $1000$，因此 $f(23)=8$。证明
+\[
+\sum_{k=1}^{n}f(k)\le\frac{n^{2}}{4}.
+\]
+何时等号成立？
+
+\textbf{解答.} 若 $r$ 和 $k$ 是满足 $2^{r-1}\le k<2^{r}$ 的正整数，则 $k$ 有 $r$ 个二进制位，所以 $k+f(k)=\underbrace{11\dots1}_{r}^{(2)}=2^{r}-1$。
+
+假设 $2^{s-1}-1\le n\le 2^{s}-1$。则
+\[
+\frac{n(n+1)}{2}+\sum_{k=1}^{n}f(k)=\sum_{k=1}^{n}\bigl(k+f(k)\bigr)
+=\sum_{r=1}^{s-1}\ \sum_{2^{r-1}\le k<2^{r}}\bigl(k+f(k)\bigr)+\sum_{2^{s-1}\le k\le n}\bigl(k+f(k)\bigr)
+=\sum_{r=1}^{s-1}2^{r-1}\cdot(2^{r}-1)+(n-2^{s-1}+1)\cdot(2^{s}-1)
+=\sum_{r=1}^{s-1}2^{2r-1}-\sum_{r=1}^{s-1}2^{r-1}+(n-2^{s-1}+1)(2^{s}-1)
+=\frac{2}{3}(4^{s-1}-1)-(2^{s-1}-1)+(2^{s}-1)n-2^{2s-1}+3\cdot 2^{s-1}-1
+=(2^{s}-1)n-\frac{1}{3}4^{s}+2^{s}-\frac{2}{3}
+\]
+因此
+\[
+\frac{n^{2}}{4}-\sum_{k=1}^{n}f(k)=\frac{n^{2}}{4}-\Bigl((2^{s}-1)n-\frac{1}{3}4^{s}+2^{s}-\frac{2}{3}-\frac{n(n+1)}{2}\Bigr)
+=\frac{3}{4}n^{2}-\Bigl(2^{s}-\frac{3}{2}\Bigr)n+\frac{1}{3}4^{s}-2^{s}+\frac{2}{3}
+=\frac{3}{4}\Bigl(n-\frac{2^{s+1}-2}{3}\Bigr)\Bigl(n-\frac{2^{s+1}-4}{3}\Bigr).
+\]
+
+\vspace{4pt}
+注意最后两个因子的差小于 $1$，且其中必有一个是整数：
+若 $s$ 为偶数，则 $\frac{2^{s+1}-2}{3}$ 是整数；若 $s$ 为奇数，则 $\frac{2^{s+1}-4}{3}$ 是整数。因此，要么其中一个是 $0$，得到零乘积；要么两个因子同号，乘积严格为正。这解决了问题，并表明等号出现在 $n=\frac{2^{s+1}-2}{3}$（$s$ 为偶数）或 $n=\frac{2^{s+1}-4}{3}$（$s$ 为奇数）时。
+
+\vspace{6pt}
+\subsection*{Problem 3}
+设 $F(0)=0$，$F(1)=\frac{3}{2}$，且对 $n\ge 2$ 有 $F(n)=\frac{5}{2}F(n-1)-F(n-2)$。判断 $\sum_{n=0}^{\infty}\frac{1}{F(2^{n})}$ 是否为有理数。
+
+\textbf{解答 1.} 我们线性递推的特征方程是 $x^{2}-\frac{5}{2}x+1=0$，根为 $x_{1}=2$，$x_{2}=\frac{1}{2}$。所以 $F(n)=a\cdot 2^{n}+b\cdot\bigl(\frac{1}{2}\bigr)^{n}$ 对某些常数 $a,b$ 成立。由 $F(0)=0$ 和 $F(1)=\frac{3}{2}$，这些常数满足 $a+b=0$，$2a+\frac{b}{2}=\frac{3}{2}$。故 $a=1$，$b=-1$，因此
+\[
+F(n)=2^{n}-2^{-n}.
+\]
+注意
+\[
+\frac{1}{F(2^{n})}=\frac{2^{2^{n}}}{(2^{2^{n}})^{2}-1}=\frac{1}{2^{2^{n}}-1}-\frac{1}{(2^{2^{n}})^{2}-1}=\frac{1}{2^{2^{n}}-1}-\frac{1}{2^{2^{n+1}}-1},
+\]
+所以
+\[
+\sum_{n=0}^{\infty}\frac{1}{F(2^{n})}=\sum_{n=0}^{\infty}\Bigl(\frac{1}{2^{2^{n}}-1}-\frac{1}{2^{2^{n+1}}-1}\Bigr)=\frac{1}{2^{2^{0}}-1}=1.
+\]
+故和取值为 $1$，是有理数。
+
+\textbf{解答 2.} 如第一个解答求出 $F(n)=2^{n}-2^{-n}$。则
+\[
+\sum_{n=0}^{\infty}\frac{1}{F(2^{n})}=\sum_{n=0}^{\infty}\frac{1}{2^{2^{n}}-2^{-2^{n}}}=\sum_{n=0}^{\infty}\frac{\bigl(\frac{1}{2}\bigr)^{2^{n}}}{1-\bigl(\frac{1}{2}\bigr)^{2^{n+1}}}
+=\sum_{n=0}^{\infty}\Bigl(\frac{1}{2}\Bigr)^{2^{n}}\sum_{k=0}^{\infty}\Bigl[\Bigl(\frac{1}{2}\Bigr)^{2^{n+1}}\Bigr]^{k}
+=\sum_{n=0}^{\infty}\Bigl(\frac{1}{2}\Bigr)^{2^{n}}\sum_{k=0}^{\infty}\Bigl(\frac{1}{2}\Bigr)^{2k\cdot 2^{n}}
+=\sum_{n=0}^{\infty}\sum_{k=0}^{\infty}\Bigl(\frac{1}{2}\Bigr)^{2^{n}(2k+1)}=\sum_{m=1}^{\infty}\Bigl(\frac{1}{2}\Bigr)^{m}=1.
+\]
+（这里用到了每个正整数 $m$ 都有唯一表示 $m=2^{n}(2k+1)$，其中 $n$ 和 $k$ 是非负整数。）
+
+这表明级数收敛到 $1$。
+
+\vspace{6pt}
+\subsection*{Problem 4}
+判断是否存在 $15$ 个整数 $m_{1},\dots,m_{15}$，使
+\begin{equation}\tag{1}
+\sum_{k=1}^{15}m_{k}\cdot\arctan(k)=\arctan(16).
+\end{equation}
+
+\textbf{解答.} 我们证明这样的整数 $m_{1},\dots,m_{15}$ 不存在。
+
+假设 (1) 被某些整数 $m_{1},\dots,m_{15}$ 满足。则复数 $z_{1}=1+16i$ 的辐角与复数
+\[
+z_{2}=(1+i)^{m_{1}}(1+2i)^{m_{2}}(1+3i)^{m_{3}}\cdots(1+15i)^{m_{15}}
+\]
+的辐角一致。因此比值 $R=z_{2}/z_{1}$ 是实数（且非零）。由于 $\mathrm{Re}\,z_{1}=1$ 且 $\mathrm{Re}\,z_{2}$ 是整数，$R$ 是非零整数。
+
+考虑 $z_{1}$ 和 $z_{2}$ 的模长平方，得
+\[
+(1+16^{2})R^{2}=\prod_{k=1}^{15}(1+k^{2})^{m_{k}}.
+\]
+注意 $p=1+16^{2}=257$ 是素数（第四个 Fermat 素数），这通过 $p$-进估值给出容易的矛盾：右边的所有素因子都严格小于 $p$（因为 $k<16$ 蕴含 $1+k^{2}<p$）。另一方面，在左边，素数 $p$ 以奇指数出现。
+
+\vspace{6pt}
+\subsection*{Problem 5}
+设 $n\ge 2$，$A_{1},A_{2},\dots,A_{n+1}$ 是 $n$ 维欧氏空间中不在同一超平面上的 $n+1$ 个点，$B$ 是 $A_{1},A_{2},\dots,A_{n+1}$ 的凸包内部的一个点。证明对满足 $1\le i<j\le n+1$ 的至少 $n$ 对 $(i,j)$，有 $\angle A_{i}BA_{j}>90^{\circ}$。
+
+\textbf{解答.} 设 $v_{i}=\overrightarrow{BA_{i}}$。条件 $\angle A_{i}BA_{j}>90^{\circ}$ 等价于 $v_{i}\cdot v_{j}<0$。由于 $B$ 是单纯形内部的一点，存在权重 $w_{1},\dots,w_{n+1}>0$，使
+\[
+\sum_{i=1}^{n+1}w_{i}v_{i}=0.
+\]
+在顶点 $1,\dots,n+1$ 上构造一个图。若 $v_{i}\cdot v_{j}<0$，则用一条边连接顶点 $i$ 和 $j$。我们证明这个图是连通的。由于任何有 $n+1$ 个顶点的连通图至少有 $n$ 条边，这将证明命题。
+
+假设相反，图不连通；则顶点可分成两个不相交非空集合，比如说 $V$ 和 $W$，使 $V\cup W=\{1,2,\dots,n+1\}$。由于两个顶点集之间没有边，对所有 $i\in V$、$j\in W$ 有 $v_{i}\cdot v_{j}\ge 0$。考虑
+\[
+0=\Bigl(\sum_{i\in V\cup W}w_{i}v_{i}\Bigr)^{2}=\Bigl(\sum_{i\in V}w_{i}v_{i}\Bigr)^{2}+\Bigl(\sum_{i\in W}w_{i}v_{i}\Bigr)^{2}+2\sum_{i\in V}\sum_{j\in W}w_{i}w_{j}(v_{i}\cdot v_{j}).
+\]
+注意右边所有项都非负。此外，$\sum_{i\in V}w_{i}v_{i}\ne 0$ 且 $\sum_{i\in W}w_{i}v_{i}\ne 0$，所以至少有两个严格非零的项，矛盾。
+
+\emph{注记 1.} 命题中的数 $n$ 是紧的；若 $v_{n+1}=(1,1,\dots,1)$ 且对 $i=1,\dots,n$ 有 $v_{i}=\underbrace{(0,\dots,0}_{i-1},-1,\underbrace{0,\dots,0}_{n-i})$，则只有当 $i=n+1$ 或 $j=n+1$ 时才有 $v_{i}\cdot v_{j}<0$。
+
+\emph{注记 2.} 问题的来源在这里：http://math.stackexchange.com/questions/476640/n-simplex-in-an-intersection-of-n-balls/789390
+
+\vspace{6pt}
+
+\section{第二天}
+\subsection*{Problem 6}
+证明
+\[
+\sum_{n=1}^{\infty}\frac{1}{\sqrt{n}(n+1)}<2.
+\]
+
+\textbf{解答.} 我们证明
+\begin{equation}\tag{1}
+\frac{1}{\sqrt{n}(n+1)}<\frac{2}{\sqrt{n}}-\frac{2}{\sqrt{n+1}}.
+\end{equation}
+乘以 $\sqrt{n}(n+1)$，不等式 (1) 等价于
+\[
+1<2(n+1)-2\sqrt{n(n+1)}
+\]
+\[
+2\sqrt{n(n+1)}<n+(n+1),
+\]
+它由 AM-GM 不等式成立。把 (1) 应用于左边的各项，
+\[
+\sum_{n=1}^{\infty}\frac{1}{\sqrt{n}(n+1)}<\sum_{n=1}^{\infty}\Bigl(\frac{2}{\sqrt{n}}-\frac{2}{\sqrt{n+1}}\Bigr)=2.
+\]
+
+\vspace{6pt}
+\subsection*{Problem 7}
+计算
+\[
+\lim_{A\to+\infty}\frac{1}{A}\int_{1/A}^{A}\Bigl(\frac{1}{x}\Bigr)^{1/x}dx.
+\]
+
+\textbf{解答 1.} 我们证明 $\lim_{A\to+\infty}\frac{1}{A}\int_{1/A}^{A}\bigl(\frac{1}{x}\bigr)^{1/x}dx=1$。对 $A>1$，被积函数大于 $1$，所以
+\[
+\frac{1}{A}\int_{1/A}^{A}\Bigl(\frac{1}{x}\Bigr)^{1/x}dx>\frac{1}{A}\int_{1/A}^{A}1\,dx=\frac{1}{A}(A-1)=1-\frac{1}{A}.
+\]
+为找到紧的上界，固定两个实数 $\delta>0$ 和 $K>0$，在点 $1+\delta$ 和 $K\log A$ 处把区间分成三部分。注意对充分大的 $A$（即对某 $A_{0}(\delta,K)>1$ 的 $A>A_{0}(\delta,K)$）有 $1+\delta<K\log A<A$。对 $A>1$，被积函数递减，所以可用它在区间起点处的值估计它：
+\[
+\frac{1}{A}\int_{1/A}^{A}\Bigl(\frac{1}{x}\Bigr)^{1/x}dx=\frac{1}{A}\Bigl(\int_{1}^{1+\delta}+\int_{1+\delta}^{K\log A}+\int_{K\log A}^{A}\Bigr)
+<\frac{1}{A}\Bigl(\delta\cdot A+(K\log A-1-\delta)A^{\frac{1}{1+\delta}}+(A-K\log A)A^{\frac{1}{K\log A}}\Bigr)
+<\frac{1}{A}\Bigl(\delta A+KA^{\frac{1}{1+\delta}}\log A+A\cdot A^{\frac{1}{K\log A}}\Bigr)
+=\delta+KA^{-\frac{\delta}{1+\delta}}\log A+e^{1/K}.
+\]
+故对 $A>A_{0}(\delta,K)$ 有
+\[
+1-\frac{1}{A}<\frac{1}{A}\int_{1/A}^{A}\Bigl(\frac{1}{x}\Bigr)^{1/x}dx<\delta+KA^{-\frac{\delta}{1+\delta}}\log A+e^{1/K}.
+\]
+取极限 $A\to\infty$ 得
+\[
+1\le\liminf_{A\to\infty}\frac{1}{A}\int_{1/A}^{A}\Bigl(\frac{1}{x}\Bigr)^{1/x}dx\le\limsup_{A\to\infty}\frac{1}{A}\int_{1/A}^{A}\Bigl(\frac{1}{x}\Bigr)^{1/x}dx\le\delta+e^{1/K}.
+\]
+现在由 $\delta\to+0$ 和 $K\to\infty$ 得
+\[
+1\le\liminf_{A\to\infty}\frac{1}{A}\int_{1/A}^{A}\Bigl(\frac{1}{x}\Bigr)^{1/x}dx\le\limsup_{A\to\infty}\frac{1}{A}\int_{1/A}^{A}\Bigl(\frac{1}{x}\Bigr)^{1/x}dx\le 1,
+\]
+所以 $\liminf=\limsup=1$，因此 $\lim_{A\to+\infty}\frac{1}{A}\int_{1/A}^{A}\bigl(\frac{1}{x}\bigr)^{1/x}dx=1$。
+
+\vspace{4pt}
+\textbf{解答 2.} 我们将用 l'Hospital 法则。
+
+设 $f(A,x)=A^{1/x}$，$g(A,x)=\frac{1}{x}A^{1/x}$，$F(A)=\int_{1}^{A}f(A,x)dx$，$G(A)=\int_{1}^{A}g(A,x)dx$。由于 $\frac{\partial}{\partial A}f$ 和 $\frac{\partial}{\partial A}g$ 连续，参数积分 $F(A)$ 和 $G(A)$ 关于 $A$ 可微，且
+\[
+F'(A)=f(A,A)+\int_{1}^{A}\frac{\partial}{\partial A}f(A,x)dx=A^{1/A}+\int_{1}^{A}\frac{1}{x}A^{1/x-1}dx=A^{1/A}+\frac{1}{A}G(A),
+\]
+以及
+\[
+G'(A)=g(A,A)+\int_{1}^{A}\frac{\partial}{\partial A}g(A,x)dx=A^{1/A}\cdot A+\int_{1}^{A}\frac{1}{x^{2}}A^{1/x-1}dx
+=A^{1/A}+\Bigl[-\frac{1}{\log A}A^{1/x-1}\Bigr]_{1}^{A}
+=A^{1/A}\cdot A-\frac{A^{1/A}}{A\log A}+\frac{1}{\log A}.
+\]
+由于 $\lim_{A\to\infty}A^{1/A}=1$，可看出 $\lim_{A\to\infty}G'(A)=0$。把 l'Hospital 法则应用于 $\lim_{A\to\infty}\frac{G(A)}{A}$ 得
+\[
+\lim_{A\to\infty}\frac{G(A)}{A}=\lim_{A\to\infty}\frac{G'(A)}{1}=0,
+\]
+所以
+\[
+\lim_{A\to\infty}F'(A)=\lim_{A\to\infty}\Bigl(A^{1/A}+\frac{G(A)}{A}\Bigr)=1+0=1.
+\]
+现在把 l'Hospital 法则应用于 $\lim_{A\to\infty}\frac{F(A)}{A}$ 得
+\[
+\lim_{A\to+\infty}\frac{1}{A}\int_{1/A}^{A}\Bigl(\frac{1}{x}\Bigr)^{1/x}dx=\lim_{A\to\infty}\frac{F(A)}{A}=\lim_{A\to\infty}\frac{F'(A)}{1}=1.
+\]
+
+\vspace{6pt}
+\subsection*{Problem 8}
+考虑拉丁字母表的 $26^{26}$ 个长度为 $26$ 的单词。定义单词的权重为 $1/(k+1)$，其中 $k$ 是这个单词中未使用的字母数。证明所有单词的权重之和是 $375$。
+
+\textbf{解答.} 设 $n=26$，则 $375=(n+1)^{n-1}$。我们使用下面著名的
+
+\textbf{引理.} 若 $f(x)$ 是次数至多为 $n$ 的多项式，则它的 $(n+1)$ 阶有限差分消失：
+\[
+\Delta^{n+1}f(x):=\sum_{i=0}^{n+1}(-1)^{i}\binom{n+1}{i}f(x+i)\equiv 0.
+\]
+
+\textbf{证明.} 若 $\Delta$ 是把 $f(x)$ 映到 $f(x+1)-f(x)$ 的算子，则 $\Delta^{n+1}$ 确实是 $\Delta$ 的 $(n+1)$ 次幂，命题由观察 $\Delta$ 降低多项式次数得出。
+
+换句话说，$f(x)=\sum_{i=1}^{n+1}(-1)^{i+1}\binom{n+1}{i}f(x+i)$。把它应用于 $f(x)=(n-x)^{n}$，代换 $x=-1$ 并记 $i=j+1$ 得
+\[
+(n+1)^{n}=\sum_{j=0}^{n}(-1)^{j}\binom{n+1}{j+1}(n-j)^{n}=(n+1)\sum_{j=0}^{n}\binom{n}{j}\cdot\frac{(-1)^{j}}{j+1}\cdot(n-j)^{n}.
+\]
+第 $j$ 项 $\binom{n}{j}\cdot\frac{(-1)^{j}}{j+1}\cdot(n-j)^{n}$ 可解释如下：选 $j$ 个字母，考虑所有不含这些字母的 $(n-j)^{n}$ 个单词，并对所有这些单词求和 $\frac{(-1)^{j}}{j+1}$。现在我们改变求和顺序，先按单词计数。对任意有 $k$ 个缺席字母的固定单词 $W$，得
+\[
+\sum_{j=0}^{k}\binom{k}{j}\cdot\frac{(-1)^{j}}{j+1}=\frac{1}{k+1}\sum_{j=0}^{k}(-1)^{j}\cdot\binom{k+1}{j+1}=\frac{1}{k+1},
+\]
+因为二项式系数的交错和 $\sum_{j=-1}^{k}(-1)^{j}\binom{k+1}{j+1}$ 消失。
+
+也就是说，改变求和顺序后恰好得到最初的求和，它等于 $(n+1)^{n-1}$。
+
+\vspace{6pt}
+\subsection*{Problem 9}
+一个 $n\times n$ 复矩阵 $A$ 称为 $t$-正规的，若 $AA^{t}=A^{t}A$，其中 $A^{t}$ 是 $A$ 的转置。对每个 $n$，求由 $t$-正规矩阵组成的 $n\times n$ 复矩阵线性空间的最大维数。
+
+\textbf{解答.} 答案：这样的空间的最大维数是 $\frac{n(n+1)}{2}$。
+
+数 $\frac{n(n+1)}{2}$ 可以达到，例如对称矩阵显然是 $t$-正规的，它们构成维数为 $\frac{n(n+1)}{2}$ 的线性空间。我们将证明这是最大可能维数。
+
+设 $M_{n}$ 表示 $n\times n$ 复矩阵的空间，$S_{n}\subset M_{n}$ 是所有对称矩阵构成的子空间，$A_{n}\subset M_{n}$ 是所有反对称矩阵构成的子空间，即满足 $A^{t}=-A$ 的矩阵。
+
+设 $V\subset M_{n}$ 是由 $t$-正规矩阵组成的线性子空间。我们必须证明 $\dim(V)\le\dim(S_{n})$。设 $\pi:V\to S_{n}$ 是线性映射 $\pi(A)=A+A^{t}$。有
+\[
+\dim(V)=\dim(\mathrm{Ker}(\pi))+\dim(\mathrm{Im}(\pi)),
+\]
+所以必须证明 $\dim(\mathrm{Ker}(\pi))+\dim(\mathrm{Im}(\pi))\le\dim(S_{n})$。注意 $\mathrm{Ker}(\pi)\subseteq A_{n}$。
+
+我们断言对每个 $A\in\mathrm{Ker}(\pi)$ 和 $B\in V$，$A\pi(B)=\pi(B)A$。换句话说，$\mathrm{Ker}(\pi)$ 与 $\mathrm{Im}(\pi)$ 交换。确实，若 $A,B\in V$ 且 $A=-A^{t}$，则
+\[
+(A+B)(A+B)^{t}=(A+B)^{t}(A+B)
+\iff AA^{t}+AB^{t}+BA^{t}+BB^{t}=A^{t}A+A^{t}B+B^{t}A+B^{t}B
+\iff AB^{t}-BA=-AB+B^{t}A\iff A(B+B^{t})=(B+B^{t})A
+\iff A\pi(B)=\pi(B)A.
+\]
+关于 $V$ 的维数界由下面的引理得出：
+
+\vspace{4pt}
+\textbf{引理.} 设 $X\subseteq S_{n}$ 和 $Y\subseteq A_{n}$ 是线性子空间，使 $X$ 的每个元素与 $Y$ 的每个元素交换。则
+\[
+\dim(X)+\dim(Y)\le\dim(S_{n}).
+\]
+
+\textbf{证明.} 不失一般性可假设 $X=Z_{S_{n}}(Y):=\{x\in S_{n}:xy=yx\ \forall y\in Y\}$。定义双线性映射 $B:S_{n}\times A_{n}\to\C$ 为 $B(x,y)=\mathrm{tr}(d[x,y])$，其中 $[x,y]=xy-yx$，$d=\mathrm{diag}(1,\dots,n)$ 是对角元素为 $1,\dots,n$、非对角元素为零的矩阵。显然 $B(X,Y)=\{0\}$。此外，若 $y\in Y$ 满足对所有 $x\in S_{n}$ 有 $B(x,y)=0$，则对所有 $x\in S_{n}$ 有 $\mathrm{tr}(d[x,y])=-\mathrm{tr}([d,x]y)=0$。
+
+我们断言 $\{[d,x]:x\in S_{n}\}=A_{n}$。设 $E_{j}^{i}$ 表示第 $(i,j)$ 项为 $1$、其余项为 $0$ 的矩阵。则直接计算表明 $[d,E_{j}^{i}]=(j-i)E_{j}^{i}$，因此 $[d,E_{j}^{i}+E_{i}^{j}]=(j-i)(E_{j}^{i}-E_{i}^{j})$，且集合 $\{(j-i)(E_{j}^{i}-E_{i}^{j})\}_{1\le i<j\le n}$ 张成 $A_{n}$（对 $i\ne j$）。
+
+由此得，若对所有 $x\in S_{n}$ 有 $B(x,y)=0$，则对每个 $z\in A_{n}$ 有 $\mathrm{tr}(yz)=0$。但取 $z=\bar{y}$（$\bar{y}$ 是 $y$ 的逐项复共轭）得 $0=\mathrm{tr}(y\bar{y})=-\mathrm{tr}(y\bar{y}^{t})$，它是 $y$ 的所有项的平方和。这意味着 $y=0$。
+
+因此，若 $y_{1},\dots,y_{k}\in Y$ 线性无关，则方程
+\[
+B(x,y_{1})=0,\quad\dots,\quad B(x,y_{k})=0
+\]
+作为 $x$ 的线性方程是线性无关的，否则存在 $a_{1},\dots,a_{k}$ 使对所有 $x\in S_{n}$ 有 $B(x,a_{1}y_{1}+\cdots+a_{k}y_{k})=0$，与上面的观察矛盾。由于 $k$ 个线性无关线性方程的解空间余维数为 $k$，
+\[
+\dim(\{x\in S_{n}:[x,y_{i}]=0,\ i=1,\dots,k\})\le\dim(\{x\in S_{n}:B(x,y_{i})=0,\ i=1,\dots,k\})=\dim(S_{n})-k.
+\]
+取 $y_{1},\dots,y_{k}$ 为 $Y$ 的一个基，引理得证。
+
+\vspace{4pt}
+由于 $\mathrm{Ker}(\pi)$ 与 $\mathrm{Im}(\pi)$ 交换，由引理推得
+\[
+\dim(V)=\dim(\mathrm{Ker}(\pi))+\dim(\mathrm{Im}(\pi))\le\dim(S_{n})=\frac{n(n+1)}{2}.
+\]
+
+\vspace{6pt}
+\subsection*{Problem 10}
+设 $n$ 是正整数，$p(x)$ 是次数为 $n$ 的整系数多项式。证明
+\[
+\max_{0\le x\le 1}|p(x)|>\frac{1}{e^{n}}.
+\]
+
+\textbf{解答.} 设
+\[
+M=\max_{0\le x\le 1}|p(x)|.
+\]
+对每个正整数 $k$，设
+\[
+J_{k}=\int_{0}^{1}\bigl(p(x)\bigr)^{2k}dx.
+\]
+显然 $0<J_{k}<M^{2k}$ 是有理数。若 $(p(x))^{2k}=\sum_{i=0}^{2kn}a_{k,i}x^{i}$，则 $J_{k}=\sum_{i=0}^{2kn}\frac{a_{k,i}}{i+1}$。取最小公分母，可看出
+\[
+J_{k}\ge\frac{1}{\mathrm{lcm}(1,2,\dots,2kn+1)}.
+\]
+素数定理的一个等价形式是当 $N\to\infty$ 时 $\log\mathrm{lcm}(1,2,\dots,N)\sim N$。因此，对每个 $\varepsilon>0$ 和充分大的 $k$，
+\[
+\mathrm{lcm}(1,2,\dots,2kn+1)<e^{(1+\varepsilon)(2kn+1)}
+\]
+因此
+\[
+M^{2k}>J_{k}\ge\frac{1}{\mathrm{lcm}(1,2,\dots,2kn+1)}>\frac{1}{e^{(1+\varepsilon)(2kn+1)}},
+\]
+\[
+M>\frac{1}{e^{(1+\varepsilon)(n+\frac{1}{2k})}}.
+\]
+取 $k\to\infty$，然后取 $\varepsilon\to+0$，得
+\[
+M\ge\frac{1}{e^{n}}.
+\]
+由于 $e$ 是超越数，等号不可能。
+
+\emph{注记.} 常数 $\frac{1}{e}\approx 0.3679$ 不是紧的。已知最佳常数介于 $0.4213$ 和 $0.4232$ 之间。（见 I. E. Pritsker, The Gelfond--Schnirelman method in prime number theory, Canad. J. Math. 57 (2005), 1080--1101。）

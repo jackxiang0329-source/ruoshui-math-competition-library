@@ -1,0 +1,431 @@
+\chapter{2019 年竞赛}
+\section{2019 年 3 月 10 日（星期日）}
+
+\emph{为纪念 Robert Barrington Leigh 而设。时限：$3\frac12$ 小时。不允许使用任何辅助工具或计算器。}
+
+\begin{enumerate}[label=\arabic*.]
+\item \hyperlink{sol-2019-1}{[解答]}\hypertarget{prob-2019-1}{} (a) 确定六元组 $(a,b,c,d,e,f)$（$a\le b\le c\le d\le e\le f$）的充要条件，使存在四个数，其两两之和恰为 $a,b,c,d,e,f$。
+(b) 当 (a) 中的四个数存在时，确定何时有不止一种可能，并证明不同可能下四个数的平方和相同。
+
+\item \hyperlink{sol-2019-2}{[解答]}\hypertarget{prob-2019-2}{} 对 $n=1,2,\ldots$，设
+\[
+x_n=\frac{n+1}{2^{n+1}}\sum_{k=1}^{n}\frac{2^{k}}{k}.
+\]
+证明 $\lim_{n\to\infty}x_n$ 存在并求其值。
+
+\item \hyperlink{sol-2019-3}{[解答]}\hypertarget{prob-2019-3}{} 若集合 $\{1,2,\ldots,2n\}$ 可划分为 $n$ 对，使每对两数之和为完全平方数，则正整数 $n$ 称为 SP（平方对）数。
+(a) 证明：$n$ 是使各对两数之和都相等的 SP 数，当且仅当 $n=2m(m+1)$（$m$ 为正整数）。
+(b) 证明 $10$ 不是 SP 数。
+(c) 证明存在无穷多个不是 $2m(m+1)$ 形式的 SP 数。
+
+\item \hyperlink{sol-2019-4}{[解答]}\hypertarget{prob-2019-4}{} 确定
+\[
+\int_{0}^{1}\left(\frac4\pi\arctan x+\pi\tan\frac{\pi x}{4}\right)\dd x.
+\]
+
+\item \hyperlink{sol-2019-5}{[解答]}\hypertarget{prob-2019-5}{} 设 $n\ge 2$，$x_1,x_2,\ldots,x_n$ 为正实数。确定
+\[
+S=\frac{x_1}{x_2+x_3+\cdots+x_n}+\frac{x_2}{x_1+x_3+\cdots+x_n}+\cdots+\frac{x_n}{x_1+x_2+\cdots+x_{n-1}}
+\]
+（右边有 $n$ 项）的最小值，以及取得最小值时 $(x_1,x_2,\ldots,x_n)$ 的值。
+
+\item \hyperlink{sol-2019-6}{[解答]}\hypertarget{prob-2019-6}{} 设 $m,n$ 为正整数，$A$ 为 $m\times n$ 矩阵，$B$ 为 $n\times m$ 矩阵，$BA$ 为可逆的 $n\times n$ 矩阵。
+(a) 矩阵 $A(BA)^{-1}B$ 的特征值是什么？
+(b) 当 $(m,n)=(3,2)$ 时给出此情形的一个例子。
+
+\item \hyperlink{sol-2019-7}{[解答]}\hypertarget{prob-2019-7}{} 设 $p(z)=z^{3}+az^{2}+bz+c$ 为复系数三次多项式。证明 $\sup\{|p(z)|:|z|\le 1\}\ge 1$。
+
+\item \hyperlink{sol-2019-8}{[解答]}\hypertarget{prob-2019-8}{} 设 $a$ 和 $b$ 为群的元素，$r$ 为正整数且 $(ab)^{r}=a$。证明 $ab=ba$。
+
+\item \hyperlink{sol-2019-9}{[解答]}\hypertarget{prob-2019-9}{} 设 $\{f_n(x):n=1,2,3,\ldots\}$ 为定义在开区间 $I$ 上的可微函数序列，对某常数 $M$、所有 $x\in I$ 与所有正整数 $n$ 有 $|f_n'(x)|\le M$。又设 $\lim_{n\to\infty}f_n(x)=g(x)$。证明 $g(x)$ 在 $I$ 上连续。
+
+\item \hyperlink{sol-2019-10}{[解答]}\hypertarget{prob-2019-10}{} 设 $S$ 为开区间 $(0,1)$ 中不具有有限二进制（基数 $2$）展开（即不是形如 $r/2^{s}$（$r,s$ 为整数）的有理数）的数之集合。对 $x\in(0,1)$，设 $f_n(x)$ 为 $x$ 的二进制展开中小数点后前 $n$ 位中 $0$ 的个数除以 $n$。设 $A$ 为 $S$ 中使
+\[
+f(x)=\lim_{n\to\infty}f_n(x)
+\]
+存在的数 $x$ 之集合，$B$ 为 $S$ 中该极限不存在的数之集合。
+(a) 证明 $A$ 与 $B$ 都不可数。
+(b) $A$ 中是否存在满足 $f(x)=x$ 的数？
+\end{enumerate}
+
+\section{2019 年解答}
+
+\begin{enumerate}[label=\arabic*.]
+\item \hyperlink{prob-2019-1}{[题目]}\hypertarget{sol-2019-1}{} \textbf{题 1 (a) 解法.} 设四个数 $p,q,r,s$ 存在，$p\le q\le r\le s$。则 $a=p+q$，$b=p+r$，$\{c,d\}=\{p+s,q+r\}$，$e=q+s$，$f=r+s$。故 $a+f=b+e=c+d=p+q+r+s$。我们证明这些条件是充分的。考虑两个方程组：
+\[
+a=p+q,\ b=p+r,\ c=q+r;\qquad c=q+r,\ e=q+s,\ f=r+s.
+\]
+第一个方程组被
+\[
+(p,q,r)=\frac12(a+b-c),\ \frac12(a-b+c),\ \frac12(-a+b+c)
+\]
+满足，第二个被
+\[
+(q,r,s)=\frac12(c+e-f),\ \frac12(c-e+f),\ \frac12(-c+e+f)
+\]
+满足。由于 $a+f=b+e$，$q$ 与 $r$ 的两个表达式相等。故六元组是
+\[
+\frac12(a+b-c),\ \frac12(a-b+c),\ \frac12(-a+b+c),\ \frac12(-c+e+f)
+\]
+的两两之和。把 $c$ 换成 $d$（使 $d=q+r$）可得第二个解。
+
+\item \textbf{题 1 (b) 解法 1.} 当 $c\ne d$ 时有两个可能的四元组。沿用 (a) 的记号表示两个解，令 $u=a+f=b+e=c+d$，得
+\[
+3u=a+b+c+d+e+f=3(p+q+r+s),
+\]
+故 $u=p+q+r+s$。因此
+\[
+a^{2}+b^{2}+c^{2}+d^{2}+e^{2}+f^{2}=3(p^{2}+q^{2}+r^{2}+s^{2})+2(pq+pr+ps+qr+qs+rs)
+\]
+\[
+=3(p^{2}+q^{2}+r^{2}+s^{2})+p(q+r+s)+q(p+r+s)+r(p+q+s)+s(p+q+r)
+\]
+\[
+=3(p^{2}+q^{2}+r^{2}+s^{2})+p(u-p)+q(u-q)+r(u-r)+s(u-s)
+\]
+\[
+=2(p^{2}+q^{2}+r^{2}+s^{2})+(p+q+r+s)u=2(p^{2}+q^{2}+r^{2}+s^{2})+u^{2},
+\]
+故
+\[
+p^{2}+q^{2}+r^{2}+s^{2}=\frac12(a^{2}+b^{2}+c^{2}+d^{2}+e^{2}+f^{2}-u^{2}).
+\]
+
+\item \textbf{题 1 (b) 解法 2.} 当 $p,q,r,s$ 为四个数时，$a=p+q$，$b=p+r$，$e=q+s$，$f=r+s$。$c,d$ 有两种可能：$(c,d)=(p+s,q+r)$ 与 $(c,d)=(q+r,p+s)$。
+
+对第一种可能，
+\[
+2(p^{2}+q^{2}+r^{2}+s^{2})=(p-q)^{2}+(p+q)^{2}+(r-s)^{2}+(r+s)^{2}=(b-d)^{2}+a^{2}+(b-c)^{2}+f^{2},
+\]
+对第二种，
+\[
+2(p^{2}+q^{2}+r^{2}+s^{2})=(b-c)^{2}+a^{2}+(b-d)^{2}+f^{2}.
+\]
+两种情形下 $x^{2}+y^{2}+z^{2}+w^{2}$ 的值相同。例如六元组 $(8,12,16,18,22,26)$ 是 $(2,6,10,16)$ 与 $(1,7,11,15)$ 的两两之和。两组四个数的平方和都等于 $396=\frac12(1948-1156)$。
+
+\item \hyperlink{prob-2019-2}{[题目]}\hypertarget{sol-2019-2}{} \textbf{题 2 解法.} 序列为 $\{1,\frac32,\frac53,\frac53,\frac{24}{15},\frac{91}{60},\ldots\}$。可验证对每个 $n$，
+\[
+x_{n+1}=\frac{n+2}{2(n+1)}(x_n+1),
+\]
+从而
+\[
+x_{n+1}-x_n=\frac{(n+2)-nx_n}{2(n+1)}.
+\]
+观察到 $x_4>\frac32$。设归纳假设 $x_n>(n+2)/n$。则
+\[
+x_{n+1}>\frac{2n+2}{2(n+1)}\cdot\frac{n+2}{n}=\frac{n+2}{n}>\frac{n+3}{n+1}.
+\]
+故对 $n\ge 4$，$nx_n>n+2$ 且 $x_{n+1}<x_n$。故 $\{x_n\}$ 是最终递减的非负序列，从而有极限。设此极限为 $c$。由于
+\[
+\frac{x_{n+1}}{x_n+1}=\frac{n+2}{2(n+1)},
+\]
+$c/(c+1)=1/2$，故 $c=1$。
+
+[伊朗大学生数学竞赛，1980 年 3 月]
+
+\item \hyperlink{prob-2019-3}{[题目]}\hypertarget{sol-2019-3}{} \textbf{题 3 (a) 解法 1.} 设 $n$ 为 SP 数且每对之和为平方数 $s^{2}$。则
+\[
+ns^{2}=1+2+\cdots+2n=n(2n+1)
+\]
+即 $2n+1=s^{2}$。故 $s^{2}$ 为奇平方数，形如 $(2m+1)^{2}=4m^{2}+4m+1$。故 $n=2m(m+1)$。
+
+另一方面，若 $n=2m(m+1)$，则划分
+\[
+((2m+1)^{2}-1,1),\ ((2m+1)^{2}-2,2),\ldots,(2m^{2}+2m+1,2m^{2}+2m)
+\]
+是所需的划分。
+
+\item \textbf{题 3 (a) 解法 2.} 设 $n$ 为 SP 数且有数对 $(1,a)$ 与 $(b,2n)$（它们可能相同）。若 $1+a=b+2n$，则 $a-b=2n-1$。由于 $b\le 2n$ 且 $b\ge 1$，$a-b\le 2n-1$，等号当且仅当 $a=2n$ 且 $b=1$。故 $1+2n$ 是奇平方数 $(2m+1)^{2}=4m(m+1)+1$，由此得 $n=2m(m+1)$。其余同解法 1。
+
+\item \textbf{题 3 (b) 解法.} 若可能，设 $\{1,2,\ldots,20\}$ 有满足 $10$ 为 SP 数的划分。该划分必含数对 $(18,7)$。含 $4$ 的唯一可能数对是 $(4,5)$ 与 $(4,12)$。若划分含 $(18,7)$ 与 $(4,5)$，则 $(9,7)$ 与 $(20,5)$ 被排除，剩 $(9,16)$ 与 $(20,16)$。由于这两个数对不能同时包含，陷入僵局。
+
+另一方面，若含 $(18,7)$ 与 $(4,12)$，则 $(9,7)$ 与 $(13,12)$ 被排除，必须含 $(9,16)$ 与 $(13,3)$。则 $(20,16)$ 被排除，必须含 $(20,5)$。现在 $(11,5)$ 被排除，必须含 $(11,14)$。则 $(2,7)$ 与 $(2,14)$ 被排除，无法得到含 $2$ 的数对。
+
+\item \textbf{题 3 (c) 解法 1.} [I. Bar-Natan; S. Chow] 设 $m\ge 2$，$n=2m(m+1)-4$。则 $n>9$，数对集
+\[
+(1,8),(2,7),(3,6),(4,5),(9,4m(m+1)-8),\ldots,(9+r,4m(m+1)-(8+r)),\ldots,(2m(m+1),2m(m+1)+1)
+\]
+给出所需划分，其中 $0\le r\le 2m(m+1)-9$。
+
+\item \textbf{题 3 (c) 解法 2.} [P. Chaitin] 设 $n=2m(3m+1)$，则 $2n=4m(3m+1)=12m^{2}+4m=(4m+1)^{2}-(2m+1)^{2}$。则 $n$ 是 SP 数，数对为 $(k,(2m+1)^{2}-k)$（$1\le k\le 2m(m+1)$）与 $((2m+1)^{2}+k,(4m+1)^{2}-(2m+1)^{2}-k)$（$0\le k\le 4m^{2}-1$）。
+
+\item \textbf{题 3 (c) 解法 3.} 可从某个 SP 数的划分出发，把它扩充为更大的 SP 数的划分。这是可迭代的关键步骤。设 $n$ 为 SP 数且 $\{1,2,\ldots,2n\}$ 有合适划分。选一个超过 $4n+1$ 的奇平方数 $(2r+1)^{2}$。则得 SP 数 $2r^{2}+2r-n$ 的一个划分，它由划分 $\{1,2,\ldots,2n\}$ 的 $n$ 个数对连同 $2r^{2}+2r-2n$ 个数对
+\[
+(4r^{2}+4r-2n,2n+1),\ (4r^{2}+4r-2n-1,2n+2),\ldots,(2r^{2}+2r+1,2r^{2}+2r)
+\]
+组成。
+
+\item \textbf{题 3 (c) 解法 4.} 从平方数 $m^{2}$ 出发，凡可行时选满足条件 (1) $m^{2}\le 2(r^{2}-1)$ 与 (2) $3r^{2}\le 2m^{2}$ 的平方数 $r^{2}$。则对 $n=m^{2}-r^{2}$ 有划分
+\[
+(r^{2}-1,1),(r^{2}-2,2),\ldots,(m^{2}-r^{2}+1,2r^{2}-m^{2}-1),
+\]
+\[
+(2(m^{2}-r^{2}),2r^{2}-m^{2}),(2(m^{2}-r^{2})-1,2r^{2}-m^{2}+1),\ldots,(r^{2},m^{2}-r^{2}).
+\]
+对 $m,r$ 的条件确保两段数对中第一项递减、第二项递增。还需确保对足够大的 $m$ 可找到 $r$ 使
+\[
+\frac12(m+1)^{2}\le r^{2}\le\frac23 m^{2}.
+\]
+但这是由不等式两端平方根之差对足够大的 $m$ 大于 $1$、故含一个整数这一事实推出。
+
+\item \textbf{题 3 (c) 解法 5.} 受划分 $(14,2),(13,3),(12,4),(11,5),(10,6),(9,7),(8,1)$（$n=7$）启发，设 $n$ 为 $2m^{2}-1$ 形式，考虑由 $2m^{2}-2$ 个数对 $(4m^{2}-k,k)$（$2\le k\le 2m^{2}-1$）与 $(2m^{2},1)$ 组成的划分。若 $2m^{2}+1=r^{2}$ 对某整数 $r$，则这是合适划分。但这是佩尔方程，有无穷多解。
+
+\item \hyperlink{prob-2019-4}{[题目]}\hypertarget{sol-2019-4}{} \textbf{题 4 解法 1.} 设 $f(x)=\frac4\pi\arctan x$ 与 $g(x)=\tan\frac{\pi x}4$。则 $f(0)=g(0)=0$，$f(1)=g(1)=1$，且 $f$ 与 $g$ 互为反函数：$f(g(x))=g(f(x))=x$（$x\in[0,1]$）。由图形可见
+\[
+\int_{0}^{1}(f(x)+g(x))\,\dd x=1.
+\]
+或者，作代换 $t=g(x)$，则 $\dd t=g'(x)\,\dd x=(1/f'(t))\,\dd x$，有
+\[
+\int_{0}^{1}g(x)\,\dd x=\int_{0}^{1}tf'(t)\,\dd t=[tf(t)]_{0}^{1}-\int_{0}^{1}f(t)\,\dd t=1-\int_{0}^{1}f(x)\,\dd x,
+\]
+得到相同结果。题中积分的值为 $\pi$。
+
+\item \textbf{题 4 解法 2.} [R. Chow] 分别作代换 $x=\tan\theta$ 与 $x=\frac4\pi\theta$，得
+\[
+\int_{0}^{1}\frac4\pi\arctan x\,\dd x+\int_{0}^{1}\pi\tan\frac{\pi x}{4}\,\dd x
+=4\int_{0}^{\pi/4}\theta\sec^{2}\theta\,\dd\theta+\int_{0}^{\pi/4}\tan\theta\,\dd\theta
+\]
+\[
+=4\int_{0}^{\pi/4}(\theta\sec^{2}\theta+\tan\theta)\,\dd\theta=4\,|\theta\tan\theta|_{0}^{\pi/4}=\pi.
+\]
+
+\item \textbf{题 4 解法 3.} 分部积分得
+\[
+\int\arctan x\,\dd x=x\arctan x-\frac12\log(1+x^{2}),
+\]
+故
+\[
+\int_{0}^{1}\frac4\pi\arctan x\,\dd x=\pi-2\log 2.
+\]
+又
+\[
+\int_{0}^{1}\pi\tan\frac{\pi x}4\,\dd x=-4\log\cos\frac{\pi x}4\bigg|_{0}^{1}=-4\log 2^{-1/2}=2\log 2.
+\]
+故所求答案为 $\pi$。
+
+\item \hyperlink{prob-2019-5}{[题目]}\hypertarget{sol-2019-5}{} \textbf{题 5 解法 1.} 设 $s=x_1+x_2+\cdots+x_n$，对每个 $i$ 设 $u_i=x_1+\cdots+\hat x_i+\cdots+x_n$ 为去掉 $x_i$ 项后的和。注意 $\sum_{i=1}^{n}u_i=(n-1)s$。
+\[
+S=\sum_{i=1}^{n}\frac{s-u_i}{u_i}=s\left(\sum_{i=1}^{n}\frac1{u_i}\right)-n\ge\frac{n}{n-1}\cdot\frac{s}{s/n}-n=\frac{n}{n-1},
+\]
+由柯西--施瓦茨不等式，等号当且仅当所有 $u_i$ 相等，当且仅当所有 $x_i$ 相等。
+
+\item \textbf{题 5 解法 2.} [S. Li] 不失一般性设 $x_1+x_2+\cdots+x_n=1$，则
+\[
+S=\sum_{i=1}^{n}\frac{x_i}{1-x_i}=\sum_{i=1}^{n}\frac1{1-x_i}-n.
+\]
+对 $n$ 元组 $\{(1-x_i)\}$ 应用调和--几何--算术平均不等式，得
+\[
+\frac{n}{\sum_{i=1}^{n}(1-x_i)^{-1}}\le\frac1n\sum_{i=1}^{n}(1-x_i)=\frac{n-1}{n},
+\]
+等号当且仅当所有 $x_i$ 相等。故
+\[
+S\ge\frac{n^2}{n-1}-n=\frac{n}{n-1}
+\]
+等号当且仅当所有 $x_i$ 相等。
+
+\item \textbf{题 5 解法 3.} [J. Guo] 回顾重排不等式：若 $0\le u_1\le u_2\le\cdots\le u_n$ 且 $0\le v_1\le v_2\le\cdots\le v_n$，则对 $\{1,2,\ldots,n\}$ 的任何置换 $\sigma$，
+\[
+\sum_{i=1}^{n}u_{\sigma(i)}v_i\le\sum_{i=1}^{n}u_iv_i.
+\]
+等号当且仅当 $\sigma$ 为恒等置换（或在有些 $u_i$ 相等时，恒等置换交换相等 $u_i$ 的变体）。
+
+不失一般性设 $0<x_1\le x_2\le\cdots\le x_n$，对 $1\le k\le n$ 设
+\[
+d_k=x_1+x_2+\cdots+\hat x_k+\cdots+x_n=\left(\sum_{i=1}^{n}x_i\right)-x_k.
+\]
+由于 $1/d_1\le1/d_2\le\cdots\le1/d_n$，
+\[
+\sum_{i=1}^{n}\frac{x_{\sigma(i)}}{d_i}\le\sum_{i=1}^{n}\frac{x_i}{d_i}=s
+\]
+对每个置换 $\sigma$。对 $1\le j\le n-1$，设 $\sigma_j$ 为如下循环置换：
+\[
+\sigma_j(i)=\begin{cases}i+j,&1\le i\le n-j;\\ i+j-n,&n-j<i\le n.\end{cases}
+\]
+则
+\[
+\sum_{j=1}^{n-1}\sum_{i=1}^{n}\frac{x_{\sigma_j(i)}}{d_i}\le(n-1)s.
+\]
+但左边等于
+\[
+\sum_{i=1}^{n}\frac1{d_i}(x_{i+1}+x_{i+2}+\cdots+x_n+x_1+\cdots+x_{i-1})=\sum_{i=1}^{n}\frac{d_i}{d_i}=n.
+\]
+（这里的下标理解成模 $n$ 循环，末项为 $x_{i-1}$。）由此得 $S\le n(n-1)^{-1}$。
+
+该上界在所有 $x_i$ 相等时达到。若 $x_i$ 不全相等，则某循环置换 $\sigma$ 给出非增序列 $x_{\sigma(i)}$，我们会在最终结果求和的某个和式中得到严格不等式。故等号当且仅当所有 $x_i$ 相等。
+
+\item \textbf{题 5 解法 4.} 固定 $t=x_1+x_2+\cdots+x_n$，在由 $x_i\ge 0$（$1\le i\le n$）与 $x_1+x_2+\cdots+x_n=t$ 定义的紧集 $K$ 上考虑 $S$。则 $S$ 在 $K$ 上取得最小值。
+
+我们证明：若 $x_i$ 不全相等，则 $S$ 在 $K$ 上某处取得更小值。不失一般性设 $u=x_1\ne x_2=v$。设 $2w=x_1+x_2$。由调和、算术、几何平均不等式，
+\[
+\frac12(u^{2}+v^{2})>w^{2}>uv.
+\]
+设 $p=x_3+\cdots+x_n$ 且 $q=\sum_{r=3}^{n}x_r(t-x_r)^{-1}$。观察到 $w+w+p=u+v+p=x_1+x_2+\cdots+x_n=t$。则
+\[
+S(u,v,x_3,\ldots,x_n)=\frac{u}{p+v}+\frac{v}{p+u}+q
+=\frac{u^{2}+v^{2}+p(u+v)}{uv+p(u+v)+p^{2}}+q
+\]
+\[
+>\frac{2w^{2}+2pw}{w^{2}+2pw+p^{2}}+q=\frac{2w}{p+w}+q=S(w,w,x_3,\ldots,x_n).
+\]
+故 $S$ 只在所有 $x_i$ 相等时取得最小值 $n(n-1)^{-1}$。
+
+\item \textbf{题 5 解法 5.} 不失一般性设 $x_1+x_2+\cdots+x_n=1$。则 $S=\sum_{i=1}^{n}\frac{x_i}{1-x_i}$。由于函数 $f(t)=t/(1-t)$ 在 $(0,1)$ 上一阶、二阶导数均为正，它递增且凸。故
+\[
+S/n=\frac1n(f(x_1)+f(x_2)+\cdots+f(x_n))\ge f(1/n)=\frac1{n-1},
+\]
+从而 $S\ge n/(n-1)$，等号当且仅当所有 $x_i$ 相等。
+\end{enumerate}
+\begin{enumerate}[label=\arabic*.]
+\item \hyperlink{prob-2019-6}{[题目]}\hypertarget{sol-2019-6}{} \textbf{题 6 (a) 解法 1.} [基于 Y. Zhong 与 J. Guo] 由于 $BA$ 可逆，其秩等于 $n$。故 $A$ 的秩至少为 $n$。但 $A$ 的秩不超过 $m$ 与 $n$ 的较小者，故 $m\ge n$。
+
+观察到
+\[
+(A(BA)^{-1}B)(A(BA)^{-1}B)=A(BA)^{-1}(BA)(BA)^{-1}B=A(BA)^{-1}B,
+\]
+故 $A(BA)^{-1}B$ 的最小多项式为 $t^{2}-t=t(t-1)$。因此唯一可能的特征值是 $0$ 与 $1$。
+
+先注意：若 $P=(p_{ij})$ 为 $m\times n$ 矩阵，$Q=(q_{ij})$ 为 $n\times m$ 矩阵，则 $PQ$ 为 $m\times m$、$QP$ 为 $n\times n$，且它们的迹相等。两个迹都等于
+\[
+\sum_{i=1}^{m}\sum_{j=1}^{n}p_{ij}q_{ji}=\sum_{j=1}^{n}\sum_{i=1}^{m}q_{ji}p_{ij}.
+\]
+应用此结论，$A[(BA)^{-1}B]$ 与 $[(BA)^{-1}B]A=(BA)^{-1}BA=I_n$ 的迹相等。由于 $I_n$ 的迹等于 $n$ 也等于其特征值之和，$A(BA)^{-1}B$ 的迹等于 $(BA)^{-1}BA=I_n$ 的迹，即 $n$。
+
+故 $1$ 是重数为 $n$ 的特征值，$0$ 是重数为 $m-n$ 的特征值。
+
+\item \textbf{题 6 (a) 解法 2.} 先注意当 $m<n$ 时 $BA$ 必奇异，故情形不可能。可写 $A=(c_1,c_2,\ldots,c_n)$，其中每个 $c_i$ 为列 $m$ 维向量，$B=(r_1,r_2,\ldots,r_n)^{t}$，其中每个 $r_i$ 为行 $m$ 维向量。集合 $\{r_i\}$ 线性相关，故存在不全为零的常数 $\alpha_i$ 使 $\sum\alpha_i r_i=0$。由于 $BA$ 的第 $i$ 行为 $(r_ic_1,r_ic_2,\ldots,r_ic_n)$，存在行的消失的非平凡线性组合（系数 $\alpha_i$）。故 $BA$ 必奇异。因此此后设 $m\ge n$。
+
+设 $m=n$。则 $A$ 与 $B$ 为同阶方阵，$A(BA)^{-1}B=AA^{-1}B^{-1}B=I$，唯一特征值为 $1$。
+
+设 $m>n$。设 $u$ 为满足 $A(BA)^{-1}Bu=\lambda u$ 的非零 $m$ 维向量。左乘 $B$ 得 $Bu=\lambda Bu$。则要么 $\lambda=1$，要么 $Bu=O$。后一情形 $A(BA)^{-1}Bu=O$，对应 $u$ 的特征值为 $0$。
+
+由于 $BA$ 可逆，$A$ 非零，故存在 $n$ 维向量 $v$ 使 $Av\ne O$。此时
+\[
+A(BA)^{-1}B(Av)=A(BA)^{-1}(BA)v=Av,
+\]
+故 $Av$ 的特征值为 $1$。由于 $m<n$（此处应理解为 $m>n$），$B$ 的列线性相关，故 $[A(BA)^{-1}]B$ 的列以相同系数线性相关。故 $\det A(BA)^{-1}B=0$，$0$ 是特征值。
+
+\item \textbf{题 6 (b).}
+\[
+A=\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix},\qquad
+B=\begin{pmatrix}1&0&1\\0&1&0\end{pmatrix},
+\]
+则
+\[
+BA=\begin{pmatrix}2&1\\0&1\end{pmatrix},\qquad
+(BA)^{-1}=\frac12\begin{pmatrix}1&-1\\0&2\end{pmatrix},
+\]
+且
+\[
+A(BA)^{-1}B=\frac12\begin{pmatrix}1&-1&1\\0&2&0\\1&1&1\end{pmatrix}.
+\]
+向量 $(-1,0,1)^{t}$ 是特征值 $0$ 的特征向量，$(1,0,1)^{t}$ 与 $(0,1,1)^{t}$ 是特征值 $1$ 的特征向量。
+
+\item \hyperlink{prob-2019-7}{[题目]}\hypertarget{sol-2019-7}{} \textbf{题 7 解法 1.} 设 $\omega=\frac12(1+i\sqrt3)$ 为虚三次单位根，设
+\[
+f(z)=\frac13[p(z)+p(\omega z)+p(\omega^{2}z)].
+\]
+注意 $1+\omega+\omega^{2}=0$，得 $f(z)=z^{3}+c$。设 $v$ 为 $c/|c|$ 的三次方根，则 $|v|=1$ 且
+\[
+f(v)=\frac{c}{|c|}+c=c\left(\frac1{|c|}+1\right),
+\]
+故
+\[
+|f(v)|=|c|\left(\frac1{|c|}+1\right)=1+|c|\ge 1.
+\]
+由于
+\[
+3\le 3|f(v)|=|p(v)+p(\omega v)+p(\omega^{2}v)|\le|p(v)|+|p(\omega v)|+|p(\omega^{2}v)|,
+\]
+$p(v),p(\omega v),p(\omega^{2}v)$ 中至少一个的绝对值不小于 $1$，结论得证。
+
+\textbf{注.} 实际上我们有更强的不等式。
+
+\item \textbf{题 7 解法 2.} [S. Li] 由儒歇定理，若 $f,g$ 为两个复函数且 $|g(z)|<|f(z)|$（$|z|=1$），则 $f(z)$ 与 $f(z)-g(z)$ 在闭单位圆盘内有相同个数的零点。若可能，设 $\sup\{|p(z)|:|z|\le 1\}<1$。把儒歇定理应用于 $f(z)=z^{3}$ 与 $g(z)=p(z)$，则 $z^{3}$ 与 $az^{2}+bz+c$ 在闭单位圆盘内有相同个数的根（计重数）。但这不可能，因为后者是二次的。故结论成立。
+
+\item \textbf{题 7 解法 3.} [I. Bar-Natan] 设 $q(z)=p(z)/z^{4}$。则
+\[
+\oint_{|z|=1}q(z)\,\dd z
+=\oint_{|z|=1}\frac1{z^{3}}\,\dd z+a\oint_{|z|=1}\frac1{z^{2}}\,\dd z+b\oint_{|z|=1}\frac1{z}\,\dd z+c\oint_{|z|=1}\frac1{z^{4}}\,\dd z
+\]
+其中除 $\oint_{|z|=1}\frac1{z}\,\dd z=2\pi i$ 外其余积分均为 $0$，故 $\oint_{|z|=1}q(z)\,\dd z=2\pi i$。因此
+\[
+2\pi\le\oint_{|z|=1}|q(z)|\,\dd z=\oint_{|z|=1}|p(z)|\,\dd z\le2\pi\sup|p(z)|,
+\]
+结论由此得证。
+
+\textbf{注.} 此结果可推广到任意次数 $n$ 的首一多项式。三个论证都适用，其中第一个在 $n$ 次单位根处取值。
+
+\item \hyperlink{prob-2019-8}{[题目]}\hypertarget{sol-2019-8}{} \textbf{题 8 解法 1.} [S. Li]
+\[
+ba=b(ab)^{r}=(a^{-1}a)b(ab)^{r}=a^{-1}(ab)^{r}(ab)=a^{-1}a(ab)=ab.
+\]
+
+\item \textbf{题 8 解法 2.} [B. Fattin]
+\[
+(ab)^{2r-1}(ab)=(ab)^{2r}=(ab)^{r}(ab)^{r}=(ab)^{r}a=(ab)^{r-1}a(ba)=(ab)^{r-1}(ab)^{r}(ba)=(ab)^{2r-1}(ba),
+\]
+左乘 $(ab)^{2r-1}$ 的逆，得 $ab=ba$。
+
+\item \textbf{题 8 解法 3.} 设 $(ab)^{r}=a$。则 $ab(ab)^{r-1}=a$ 蕴含 $b(ab)^{r-1}=e=(ba)^{r-1}b$。故 $(ab)^{r-1}=b^{-1}=(ba)^{r-1}$。因此 $(ba)^{r-2}b=a^{-1}b^{-1}$ 且 $(ba)^{r-2}b=b^{-1}a^{-1}$。故 $a^{-1}b^{-1}=b^{-1}a^{-1}$，从而
+\[
+ab=ab(a^{-1}b^{-1})ba=ab(b^{-1}a^{-1})ba=ba.
+\]
+
+\item \hyperlink{prob-2019-9}{[题目]}\hypertarget{sol-2019-9}{} \textbf{题 9 解法.} 设 $u,v$ 为 $I$ 中任意两个元素，$u<v$。给定 $\epsilon>0$，选 $N$ 使对 $n\ge N$ 有 $|f_n(u)-g(u)|<\epsilon$ 且 $|f_n(v)-g(v)|<\epsilon$。则对 $n\ge N$ 与适当的 $w\in(u,v)$，
+\[
+|g(v)-g(u)|\le|g(v)-f_n(v)|+|f_n(v)-f_n(u)|+|f_n(u)-g(u)|
+\]
+\[
+\le2\epsilon+|f_n(v)-f_n(u)|=2\epsilon+|f_n'(w)|(v-u)\le2\epsilon+M(v-u).
+\]
+由于这对所有正 $\epsilon$ 成立，$|g(v)-g(u)|\le M|v-u|$ 对所有 $u,v\in I$ 成立，结论得证。
+
+\item \hyperlink{prob-2019-10}{[题目]}\hypertarget{sol-2019-10}{} \textbf{题 10 (a) 解法.} 对每个非有理数 $x\in(0,1)$ 且二进制展开 $0.a_1a_2\ldots$，定义 $g(x)=0.b_1b_2\ldots$，其中 $b_{2n-1}b_{2n}=01$（当 $a_n=0$）且 $b_{2n-1}b_{2n}=10$（当 $a_n=1$）。$g$ 的定义域不可数，$g$ 是一一的，故其像不可数，且 $f_{2n}(g(x))=1/2$。故 $f(g(x))=1/2$。因此 $A$ 不可数。
+
+先给出 $(0,1)$ 中的一个基本数 $b$，使极限不存在，然后制造不可数个修改。设
+\[
+b=0.0110000111111110000000000000000111111111111111111111111111111110\ldots,
+\]
+其数字来自连续的片段 $T_r$（$r\ge 1$），其中 $T_r$ 有 $2^{r-1}$ 个数字。$r$ 为奇数时这些数字全为 $0$；$r$ 为偶数时这些数字全为 $1$。设 $p_r$ 为前 $r$ 个片段中 $0$ 的个数与数字数之比，则 $p_1=1$，$p_2=1/3$，$p_3=5/7$，$p_4=5/15=1/3$，$p_5=21/31$。一般地，对每个正整数 $s$，
+\[
+p_{2s-1}=\frac{1+4+\cdots+4^{s-1}}{2^{2s-1}-1}>\frac{2^{2s-2}}{2^{2s-1}-1}>\frac12,
+\]
+且
+\[
+p_{2s}=\frac{1+4+\cdots+4^{s-1}}{1+2+2^{2}+\cdots+2^{2s-1}}
+=\frac{1+4+\cdots+4^{s-1}}{(1+2)(1+2^{2}+\cdots+2^{2(s-1)})}=\frac13.
+\]
+故
+\[
+\limsup_{s\to\infty}p_{2s-1}\ge\frac12\quad\text{且}\quad\lim_{s\to\infty}p_{2s}=\frac13.
+\]
+设 $x$ 为 $(0,1)$ 中任意非有理数，它有非终止的二进制展开。把 $b$ 修改为 $b_x$：在 $b$ 的第 $r$ 个片段右端插入 $x$ 的第 $r$ 个数字。在 $b_x$ 中，前 $r$ 个片段（$r=2s-1$ 或 $2s$）的 $0$ 数对数字数之比落在区间
+\[
+\left(\frac{1+4+\cdots+4^{s-1}}{2^{2r-1}+r},\frac{1+4+\cdots+4^{s-1}+r}{2^{2r-1}+r}\right)
+\]
+（对相应 $r$）内，其长度小于 $r/(2^{r-1}-1)$。当 $t=2r-1+r$ 时，
+\[
+p_r-\frac{r}{2^{r}-1}<f_t(b_x)<p_r+\frac{r}{2^{r}-1},
+\]
+故 $\limsup_{n\to\infty}f_n(b_x)\ge\frac12$ 且 $\liminf_{n\to\infty}f_n(b_x)\le\frac13$。于是 $B$ 不可数。
+
+\item \textbf{题 10 (b) 解法.} 存在这样的数。设 $u_1=0=0.0$，$v_1=0$，$u_2=0.01$，$v_2=1/2$。归纳定义序列 $\{u_n\}$ 与 $\{v_n\}$，使每个 $u_n$ 有小数点后 $n$ 位的终止二进制展开（末位可为 $0$），$u_{n+1}$ 以 $u_n$ 为前缀，$v_n$ 是 $u_n$ 的展开（小数点后）中 $0$ 的个数除以 $n$。
+
+设 $k\ge 2$。若 $v_k>u_k$，则在 $u_k$ 的展开末尾追加 $1$ 得 $u_{k+1}>u_k$；若 $v_k\le u_k$，则追加 $0$ 得 $u_{k+1}=u_k$。设 $v_{k+1}$ 为 $u_{k+1}$ 的展开中 $0$ 的个数除以 $k+1$。观察到当 $v_k>u_k$ 时 $v_{k+1}<v_k$，当 $v_k<u_k$ 时 $v_{k+1}>v_k$。
+
+由于无限追加 $0$ 或 $1$ 分别使 $v_n$ 趋于 $0$ 与 $1$，且 $v_n-u_n$ 不可能最终全为正或全为负，我们必须在追加 $0$ 与追加 $1$ 之间无限切换。设 $x=\lim u_n$。需证 $x=\lim_{n\to\infty}v_n=\lim_{n\to\infty}f_n(x)$。
+
+给定 $\epsilon>0$，选 $N$ 使 $1/N<\epsilon$ 且 $v_N\le u_N=u_{N+1}<v_{N+1}$。则
+\[
+x-\epsilon<x-\frac1{2^N}<u_{N+1}<v_{N+1}<u_N+\frac1{2^N}<x+\epsilon.
+\]
+设 $n\ge N$ 且已证 $x-\epsilon<v_n<x+\epsilon$。若 $v_{n+1}>v_n$，则 $v_{n+1}=(a+1)/(n+1)$ 且 $v_n=a/n$（对某正整数 $a<n$），故 $v_{n+1}-v_n=(m-a)/m(m+1)\ge1/(m+1)$。故
+\[
+x-\epsilon<v_n<v_{n+1}<v_n+\frac1{n+1}\le u_n+\frac1{n+1}<x+\epsilon.
+\]
+另一方面，若 $v_{n+1}<v_n$，则
+\[
+x+\epsilon>v_n>v_{n+1}>v_n-\frac1{n+1}>u_n-\frac1n>x-\epsilon.
+\]
+由归纳，$\lim_{n\to\infty}v_n=x$，故 $f(x)=x$。
+\end{enumerate}

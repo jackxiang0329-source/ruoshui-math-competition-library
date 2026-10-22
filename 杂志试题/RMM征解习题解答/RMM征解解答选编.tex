@@ -1,0 +1,110 @@
+% !TeX program = xelatex
+% ============================================================
+% 《RMM 征解解答选编》
+% 编译方式: xelatex（需编译两次以生成目录）
+%   xelatex RMM征解解答选编.tex
+%   xelatex RMM征解解答选编.tex
+% 模板: elegantbook（与《经典拓展文章合集》一致）
+% 内容: 原《经典拓展文章合集》第 8 章（RMM 征解解答选编）独立成书，
+%       后续征解题统一纳入本目录。
+% ============================================================
+\documentclass[green,hang]{elegantbook}
+
+% -------- 书籍信息 --------
+\author{三千弱水}
+\date{\today}
+\zhtitle{RMM 征解解答选编}
+\zhend{征解习题解答}
+\entitle{Selected Problems and Solutions from the Romanian Mathematical Magazine}
+\enend{Solutions}
+\email{1511246666@qq.com}
+\version{1.0}
+\myquote{数学是无穷的科学。\\[0.3em]
+Mathematics is the science of the infinite.\\[0.5em]
+—— 赫尔曼·外尔（Hermann Weyl）}
+
+% -------- 常用宏 --------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\renewcommand{\div}{\operatorname{div}}
+
+% -------- 额外宏包 --------
+\usepackage{extarrows}
+\usepackage{cancel}
+\usepackage{graphicx}
+\newcommand{\dd}[1]{\mathrm{d}#1}
+\newcommand{\dv}[2]{\frac{\mathrm{d}#1}{\mathrm{d}#2}}
+\newcommand{\pdv}[2]{\frac{\partial#1}{\partial#2}}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{longtable}
+
+% -------- 习题红框（题面框） --------
+\tcbuselibrary{breakable}
+\newtcolorbox{exercisebox}{
+  colback=red!5, colframe=red!70!black,
+  boxrule=0.8pt, arc=2pt, left=6pt, right=6pt, top=5pt, bottom=5pt,
+  breakable
+}
+
+% -------- URL 用罗马字体（避免触发仿宋等宽字体加载） --------
+\urlstyle{rm}
+
+% -------- 修复 \maketitle 中未定义的 \@logo --------
+\makeatletter
+\newcommand{\@logo}{}
+\makeatother
+
+% -------- 页眉与章标题编号 --------
+\renewcommand{\chaptername}{第 \thechapter 章}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\; #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\; #1}{}}
+\fancyhead[ER]{\color{main}\nouppercase\leftmark}
+\fancyhead[OL]{\color{main}\nouppercase\rightmark}
+
+% -------- 目录与编号设置 --------
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{0}% section 不自动编号（题号用「习题 N」文本）
+\makeatletter
+\newcommand{\buildtoc}{\tableofcontents}
+\makeatother
+
+\begin{document}
+
+\maketitle
+\buildtoc
+
+% ============================================================
+% 编者序
+% ============================================================
+\chapter*{编者序}
+\markboth{编者序}{}
+
+\setlength{\parskip}{0.5em}
+
+本卷收录 Romanian Mathematical Magazine（RMM，\url{https://www.ssmrmh.ro}）征解栏目
+中若干问题及其解答（编号含 J、L、U、S 及纯数字编号等），解答者主要为 Jos\'e Luis
+D\'iaz Barrero、Titu Zvonaru 等。全部内容原为《经典拓展文章合集》第 8 章，现独立成书，
+此后新增征解题统一纳入本卷。
+
+\begin{flushright}
+整理者：三千弱水\\[0.3em]
+邮箱：1511246666@qq.com\\[0.3em]
+2026年8月
+\end{flushright}
+
+% ============================================================
+% 正文：主体内容（由 rmm_content.tex 录入）
+% ============================================================
+\input{rmm_content.tex}
+
+\end{document}

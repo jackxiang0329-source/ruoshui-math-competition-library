@@ -1,0 +1,207 @@
+\documentclass[lang=cn,newtx,10pt,scheme=chinese]{elegantbook}
+
+\title{{\normalsize The William Lowell Putnam Competition}\\[8pt] 美国普特南大学生数学竞赛\\[6pt] {\large (1995--2025)}}
+
+% 标题页：作者标签改为“译者”，具体人员为“三千弱水 & AI”；去掉“组织”标签，只保留“原著：Kiran Kedlaya 等”
+\renewcommand{\authorname}{\citshape 译者：}
+\renewcommand{\institutename}{}
+
+\author{三千弱水 \& AI}
+\institute{原著：Kiran Kedlaya 等}
+\date{2026/8/25}
+\version{1.0}
+\bioinfo{原著}{The William Lowell Putnam Mathematical Competition (1995--2025)}
+\bioinfo{丛书}{Putnam Archive}
+\bioinfo{作者}{Kiran Kedlaya, Manjul Bhargava, Lenny Ng 等}
+
+\extrainfo{仅供学习交流，禁止商业使用}
+
+\setcounter{tocdepth}{2}
+
+% 全书水印
+\usepackage{draftwatermark}
+\SetWatermarkText{公众号：三千弱水杂谈}
+\SetWatermarkFontSize{40pt}
+\SetWatermarkAngle{45}
+\SetWatermarkLightness{0.85}
+
+\logo{logo-blue.png}
+\cover{cover.jpg}
+
+% 修改标题页的橙色带
+\definecolor{customcolor}{RGB}{32,178,170}
+\colorlet{coverlinecolor}{customcolor}
+
+% 常用数学宏
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\FF}{\mathbb{F}}
+
+\newcommand{\dd}{\,\mathrm{d}}
+\newtheorem{cor}{推论}
+\def\mymod#1{\,\,({\rm mod}\, #1)}
+\def\calA{\mathcal A}
+\def\calB{\mathcal B}
+\def\calS{\mathcal S}
+\def\calT{\mathcal T}
+\def\calC{\mathcal C}
+\def\calD{\mathcal D}
+\def\calG{\mathcal G}
+\def\calR{\mathcal R}
+\def\calP{\mathcal P}
+
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\Trace}{Trace}
+\DeclareMathOperator{\Odd}{Odd}
+\DeclareMathOperator{\Var}{Var}
+
+\allowdisplaybreaks
+
+% ===== 排版统一规范 =====
+% 1. 引理框改为蓝色体系、去掉 ♥ 图标（覆盖 elegantbook 的 thmstyle）
+\definecolor{thmblue}{RGB}{32,120,200}
+\tcbset{
+  thmstyle/.style={
+    common,
+    colframe=thmblue,
+    colback=thmblue!5,
+    colbacktitle=thmblue,
+    overlay unbroken and last={}
+  }
+}
+
+% 2. 公式上下间距统一
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{3pt plus 1pt}%
+}
+
+% 3. 正文行距约 1.2 倍
+\linespread{1.2}
+
+% 4. 分页参数：减少孤行孤页
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=10000
+
+% 5. 题目标题字号调小（\Large -> \large），减少拥挤感
+\usepackage{titlesec}
+\titleformat{\section}[hang]{\bfseries}{
+  \large\bfseries{\color{structurecolor}\thesection}\enspace}{1pt}{%
+  \color{structurecolor}\large\bfseries\filright}
+\titlespacing*{\section}{0pt}{6pt plus 2pt minus 1pt}{6pt plus 2pt minus 1pt}
+
+% 6. 允许轻微放宽行宽，减少行内公式溢出
+\setlength{\emergencystretch}{3em}
+
+% 7. 封面主标题字号调小（\Huge -> \LARGE），缓解与下方内容的拥挤感
+\makeatletter
+\patchcmd{\maketitle}{\Huge}{\LARGE}{}{}
+\makeatother
+
+% ===== 插图支持：TikZ 库 =====
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds,calc,shadows,positioning,fit,
+                patterns,patterns.meta,decorations.pathreplacing,
+                angles,quotes,through,intersections,datavisualization}
+\tikzset{
+  figline/.style={draw=structurecolor,line width=0.8pt},
+  figthick/.style={draw=structurecolor,line width=1.2pt},
+  figthin/.style={draw=structurecolor!60,line width=0.4pt},
+  figdash/.style={draw=structurecolor!70,line width=0.6pt,densely dashed},
+  figdot/.style={fill=structurecolor,draw=structurecolor},
+  figfill/.style={fill=structurecolor!12},
+  figlbl/.style={inner sep=1.5pt,font=\small}
+}
+
+\begin{document}
+
+\maketitle
+\frontmatter
+
+\chapter*{前言}
+\addcontentsline{toc}{chapter}{前言}
+
+美国普特南数学竞赛（The William Lowell Putnam Mathematical Competition）创立于 1938 年，由美国数学协会主办，每年 12 月举行，是北美乃至全球范围内最具影响力的大学本科生数学竞赛。它得名于哈佛大学已故校董、数学家与律师 William Lowell Putnam，以其遗赠设立。比赛题目覆盖分析、代数、组合、数论、几何等广泛领域，以构思巧妙、思维深刻著称，历来被视为衡量大学生数学综合素养的重要标尺。
+
+本卷收录了第 56 届至第 86 届（即 1995—2025 年）全部三十一届竞赛的官方解答。每届分为 A、B 两组，每组六题，全书共三百七十二道题解。这些解答不仅给出标准做法，往往还附带多种解法、命题背景、相关文献与延伸思考，是研习高水平数学问题与解题方法的宝贵素材。
+
+需要特别说明的是，本书原著资料取自普特南竞赛解答维护者 Kiran S. Kedlaya 等人公开发布的 Putnam Archive 档案。解答的正文由 Kiran S. Kedlaya、Manjul Bhargava、Lenny Ng 等历代解答作者撰写，他们多年来不辞辛劳地把每届比赛的解答整理成统一、严谨且富有启发性的文档，为数学社区贡献良多。本书是这些英文解答的中文译本，收录范围、题号编排与解答内容均严格对应原档。
+
+需要说明的是，本书的翻译工作主要由人工智能（AI）完成，人工仅对译文作了抽样检查与局部校订，未能逐句精校。数学文本的翻译有其特殊难度，AI 译文虽力求忠实于原意，仍难免存在疏漏、误译或表达不当之处。恳请读者在阅读中发现任何错误时，通过邮件（\texttt{1511246666@qq.com}）告知我们，以便后续修订更正，不胜感激。
+
+另需说明插图一事。原档中若干题目本以图形辅助说明，而公开的 LaTeX 源文件并未附带这些图形（部分处甚至直接标注「图略」）。为使题意完整可解，本书按题面所描述的几何关系，以矢量图形逐一重新绘制补入。
+
+当然，无论借助何种工具，疏漏与不当之处在所难免。译者虽已尽力甄别，仍恳请读者不吝指正，以便今后修订完善。
+
+本卷按年代分两个部分编排，便于读者按届查阅，也便于按年份追踪竞赛风格与难度的发展脉络。衷心希望本书能够帮助广大数学爱好者、参赛者与指导教师更好地欣赏普特南竞赛的魅力，从这些优美而深刻的解答中获得启发与乐趣。
+
+\begin{flushright}
+译者：三千弱水\\
+联系方式：\texttt{1511246666@qq.com}\\
+2026 年 8 月
+\end{flushright}
+
+\tableofcontents
+
+\mainmatter
+
+% ==== 第一部分 1995--2009 ====
+\part{1995--2009 年解答}
+
+\input{chapters/s1995}
+\input{chapters/s1996}
+\input{chapters/s1997}
+\input{chapters/s1998}
+\input{chapters/s1999}
+\input{chapters/s2000}
+\input{chapters/s2001}
+\input{chapters/s2002}
+\input{chapters/s2003}
+\input{chapters/s2004}
+\input{chapters/s2005}
+\input{chapters/s2006}
+\input{chapters/s2007}
+\input{chapters/s2008}
+\input{chapters/s2009}
+
+% ==== 第二部分 2010--2025 ====
+\part{2010--2025 年解答}
+
+\input{chapters/s2010}
+\input{chapters/s2011}
+\input{chapters/s2012}
+\input{chapters/s2013}
+\input{chapters/s2014}
+\input{chapters/s2015}
+\input{chapters/s2016}
+\input{chapters/s2017}
+\input{chapters/s2018}
+\input{chapters/s2019}
+\input{chapters/s2020}
+\input{chapters/s2021}
+\input{chapters/s2022}
+\input{chapters/s2023}
+\input{chapters/s2024}
+\input{chapters/s2025}
+
+\end{document}

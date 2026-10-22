@@ -1,0 +1,269 @@
+% ===================== 2024 年 =====================
+\section{第一天}
+\subsection*{Problem 1 解答}
+\refstepcounter{subsection}\label{sol:2024-1-1}
+（原题见 \hyperref[prob:2024-1-1]{Problem 1}，第 \pageref{prob:2024-1-1} 页）
+
+\textbf{解答 1.} 对某 $x,y\in[0,2\pi)$ 写 $a=e^{ix}$、$b=e^{iy}$。用 Euler 公式和著名恒等式
+\[
+\sin x+\sin y=2\sin\frac{x+y}{2}\cos\frac{x-y}{2}\qquad\text{和}\qquad
+\sin x=2\sin\frac{x}{2}\cos\frac{x}{2},
+\]
+得到左边的乘积形式：
+\[
+\mathrm{Im}\bigl(a+b+ab\bigr)=\bigl(\sin x+\sin y\bigr)+\sin(x-y)
+=2\sin\frac{x+y}{2}\cos\frac{x-y}{2}+2\sin\frac{x-y}{2}\cos\frac{x-y}{2}
+\]
+\[
+=2\Bigl(\sin\frac{x+y}{2}+\sin\frac{x-y}{2}\Bigr)\cos\frac{x-y}{2}
+=4\sin\frac{x}{2}\cdot\cos\frac{y}{2}\cdot\cos\frac{x-y}{2}.
+\]
+因此，$a+b+ab$ 是实数当且仅当 $\sin\frac{x}{2}=0$、$\cos\frac{y}{2}=0$ 或 $\cos\frac{x-y}{2}=0$，分别对应 $x=2k\pi$、$y=(2k+1)\pi$ 和 $x=y+(2k+1)\pi$。
+
+因此，解是 $(1,b)$、$(a,-1)$ 和 $(a,-a)$，其中 $|a|=1$、$|b|=1$。
+
+\textbf{解答 2.} 注意 $a+b+ab\in\R\iff 1+a+b+ab\in\R$。设 $c\in\C$ 使 $a=c^{2}$。现在注意
+\[
+c(1+a+b+ab)=c+cc^{2}+cb+cc^{2}b=c+\bar{c}+cb+\overline{cb}\in\R,
+\]
+其中用到 $c\bar{c}=1$ 且对任意 $z\in\C$ 有 $z+\bar{z}\in\R$。我们得出结论：要么 $c\in\R$，要么 $1+a+b+ab=0$。在第一种情形，$c=\pm 1$，所以 $a=1$。在第二种情形，把方程分解为
+\[
+(1+a)(1+b)=1+a+b+ab=0,
+\]
+因此 $a=-1$ 或 $b=-1$。
+
+我们精确地找到三族对 $(a,b)$：单位圆上的 $b$ 对应的对 $(1,b)$；单位圆上的 $a$ 对应的对 $(a,-1)$；以及单位圆上的 $a$ 对应的对 $(a,-a)$。
+
+\vspace{6pt}
+
+\subsection*{Problem 2 解答}
+\refstepcounter{subsection}\label{sol:2024-1-2}
+（原题见 \hyperref[prob:2024-1-2]{Problem 2}，第 \pageref{prob:2024-1-2} 页）
+
+\textbf{解答.} 变换 $S_{n}$：
+\[
+S_{n}=\frac{1}{n^{2}}\sum_{k=1}^{n}k\log k-\frac{1}{2}\log n
+=\frac{1}{n}\sum_{k=1}^{n}\Bigl(\frac{k}{n}\Bigl(\log\frac{k}{n}+\log n\Bigr)\Bigr)-\frac{1}{2}\log n
+\]
+\[
+=\frac{1}{n}\sum_{k=1}^{n}\frac{k}{n}\log\frac{k}{n}+\frac{\log n}{n^{2}}\sum_{k=1}^{n}k-\frac{1}{2}\log n
+=\frac{1}{n}\sum_{k=1}^{n}\frac{k}{n}\log\frac{k}{n}+\frac{\log n}{2n}.
+\]
+这里最后一项 $\frac{\log n}{2n}$ 收敛到 $0$。和式 $\frac{1}{n}\sum_{k=1}^{n}\frac{k}{n}\log\frac{k}{n}$ 是可积函数 $f(x)=x\log x$ 在区间 $[0,1]$ 上带均匀网格 $\bigl\{\frac{1}{n},\frac{2}{n},\dots,\frac{n-1}{n},1\bigr\}$ 的 Riemann 和。因此
+\[
+\lim\frac{1}{n}\sum_{k=1}^{n}\frac{k}{n}\log\frac{k}{n}=\lim\frac{1}{n}\sum_{k=1}^{n}f\Bigl(\frac{k}{n}\Bigr)=\int_{0}^{1}x\log x\,dx=\Bigl[\frac{x^{2}}{2}\log x-\frac{x^{2}}{4}\Bigr]_{0}^{1}=-\frac{1}{4}.
+\]
+因此 $\lim S_{n}$ 存在，且 $\lim S_{n}=-\frac{1}{4}$。
+
+\vspace{6pt}
+
+\subsection*{Problem 3 解答}
+\refstepcounter{subsection}\label{sol:2024-1-3}
+（原题见 \hyperref[prob:2024-1-3]{Problem 3}，第 \pageref{prob:2024-1-3} 页）
+
+\textbf{解答.} 答案：这样的矩阵 $A$ 存在当且仅当 $n$ 是完全平方。
+
+设 $J_{n}$ 是全 $1$ 的 $n\times n$ 矩阵，于是 $A^{2}=J_{n}$。考虑等式 $A^{3}=AJ_{n}=J_{n}A$。在矩阵 $AJ_{n}$ 中，所有列都等于 $A$ 的列之和，即 $AJ_{n}$ 的第 $(i,j)$ 项是 $A$ 第 $i$ 行的 $1$ 的个数。类似地，$J_{n}A$ 的第 $(i,j)$ 项是 $A$ 第 $j$ 列的 $1$ 的个数。这些数必须相等，所以 $A$ 在每一行和每一列含相同的 $1$ 的个数。设这个公共数为 $k$；则 $AJ_{n}=J_{n}A=kJ_{n}$。
+
+现在从
+\[
+nJ_{n}=J_{n}^{2}=(A^{2})^{2}=A(AJ_{n})=A(kJ_{n})=k(AJ_{n})=k^{2}J_{n}
+\]
+可读出 $n=k^{2}$，所以 $n$ 必须是完全平方。
+
+还需要展示 $n=k^{2}$ 阶矩阵 $A$ 的例子。对 $l=0,1,\dots,k-1$，设 $B_{l}$ 是第 $(i,j)$ 项在 $j-i\equiv l\pmod k$ 时为 $1$、否则为 $0$ 的 $k\times k$ 矩阵，即 $B_{l}$ 可由单位矩阵循环移位列 $l$ 次得到；并设
+\[
+A=\begin{pmatrix}B_{0}&B_{1}&B_{2}&\cdots&B_{k-1}\\B_{0}&B_{1}&B_{2}&\cdots&B_{k-1}\\\vdots&\vdots&\vdots&\ddots&\vdots\\B_{0}&B_{1}&B_{2}&\cdots&B_{k-1}\end{pmatrix};
+\]
+$A^{2}$ 的第 $(i,j)$ 个分块是
+\[
+\begin{pmatrix}B_{0}&B_{1}&\cdots&B_{k-1}\end{pmatrix}\begin{pmatrix}B_{j-1}\\\vdots\\B_{j-1}\end{pmatrix}=(B_{0}+B_{1}+\cdots+B_{k-1})B_{j-1}=J_{k}B_{j-1}=J_{k},
+\]
+所以这个矩阵确实满足 $A^{2}=J_{k^{2}}$。
+
+\vspace{6pt}
+
+\subsection*{Problem 4 解答}
+\refstepcounter{subsection}\label{sol:2024-1-4}
+（原题见 \hyperref[prob:2024-1-4]{Problem 4}，第 \pageref{prob:2024-1-4} 页）
+
+\textbf{解答.} 设 $X_{m}$ 为 $G$ 中形如 $g_{1}\cdots g_{m}$ 的乘积的元素的子集，其中每个 $g_{i}$ 是 $g$ 或 $h$。
+
+\textbf{引理.} 对所有 $j=1,2,\dots,n$ 和所有 $a,b\in X_{j}$，比值 $a^{-1}b$ 含于 $H$。
+
+\textbf{证明.} 对 $j$ 归纳。从基础情形 $j=1$ 开始。由鸽笼原理，存在 $k<\ell$ 使序列 $(w_{k+1},\dots,w_{k+n-1})$ 和 $(w_{\ell+1},\dots,w_{\ell+n-1})$ 重合。若对所有正整数 $m$ 有 $w_{k+m}=w_{\ell+m}$，则序列 $w$ 以 $\ell-k$ 为周期最终周期。因此存在 $m>0$ 使 $w_{k+m}\ne w_{\ell+m}$。我们有 $m\ge n$，所以对 $i=1,2,\dots,n-1$ 有 $w_{k+m-i}=w_{\ell+m-i}$。因此，由于乘积 $x=w_{k+m-n+1}\cdots w_{k+m}$ 和 $y=w_{\ell+m-n+1}\cdots w_{\ell+m}$ 都是 $H$ 的元素，子群 $H$ 包含它们的比值 $x^{-1}y$ 和 $y^{-1}x$。这些比值等于 $g^{-1}h$ 和 $h^{-1}g$（按某个顺序），这完成了 $j=1$ 的证明。
+
+\vspace{4pt}
+归纳步从 $j-1$ 到 $j$（$2\le j\le n$）。我们说元素 $a\in X_{j}$ 是 $g$-元素，相应地是 $h$-元素，若它可以表示为 $a=ga_{1}$，相应地 $a=ha_{1}$，其中 $a_{1}\in X_{j-1}$。两个 $g$-元素之比，或两个 $h$-元素之比，是 $X_{j-1}$ 中两个元素之比，因此由归纳假设在 $H$ 中。由于性质 $a^{-1}b\in H$ 是数对 $(a,b)$ 上的等价关系，只需找一个 $g$-元素和一个 $h$-元素使它们的比值在 $H$ 中。
+
+像基础情形那样定义 $k,\ell,m$。子群 $H$ 包含乘积
+\[
+v=w_{k+m-n+j}\cdots w_{k+m}w_{k+m+1}\cdots w_{k+m+j-1},
+\]
+\[
+u=w_{\ell+m-n+j}\cdots w_{\ell+m}w_{\ell+m+1}\cdots w_{\ell+m+j-1}.
+\]
+它们的比值 $u^{-1}v$ 是 $X_{j}$ 中一个 $g$-元素和一个 $h$-元素之比，因为 $\{w_{k+m},w_{\ell+m}\}=\{g,h\}$ 且对所有 $i=1,2,\dots,n-j$ 有 $w_{k+m-i}=w_{\ell+m-i}$。
+
+$j=n$ 的引理给出 $H$ 是由 $X_{n}$ 生成的 $G$ 的子群，这个描述不依赖于 $w$。
+
+\vspace{6pt}
+
+
+\subsection*{Problem 5 解答}
+\refstepcounter{subsection}\label{sol:2024-1-5}
+（原题见 \hyperref[prob:2024-1-5]{Problem 5}，第 \pageref{prob:2024-1-5} 页）
+
+\textbf{解答.} 由分布的径向对称性，$f(p)$ 只依赖于 $|op|$（$o$ 与 $p$ 之间的距离），所以可假设 $p$ 位于 $o$ 和 $q$ 之间的线段上。对点 $x_{1},\dots,x_{n}$ 和 $x\in B$，记 $f_{x}(x_{1},\dots,x_{n})$ 为事件"$x$ 在 $x_{1},\dots,x_{n}$ 的凸包中"的指示函数。结论由下面的确定性不等式得出：
+\[
+\sum f_{p}(\pm x_{1},\dots,\pm x_{n})\ge\sum f_{q}(\pm x_{1},\dots,\pm x_{n}),\tag{1}
+\]
+其中 $x_{1},\dots,x_{n}\in B$ 是处于一般位置的任意点，求和遍历 $2^{n}$ 种符号选择（这里 $o$ 等同为原点，即 $x$ 和 $-x$ 关于 $o$ 对称）。确实，在 (1) 中取期望（独立随机均匀的 $x_{1},\dots,x_{n}$）得 $2^{n}f(p)\ge 2^{n}f(q)$。（具体地说，这里的"一般位置"指对任何不含同时 $x_{i}$ 和 $-x_{i}$ 的点集 $A\subset\{\pm x_{1},\dots,\pm x_{n},p,q\}$，$A$ 不包含在某个（仿射）$(|A|-2)$ 维平面中。这以概率 $1$ 成立。）
+
+为证明 (1)，用凸多面体 $P\subset\R^{d}$ 的特征函数 $\chi_{P}$ 的如下公式：若 $P_{1},\dots,P_{k}$ 是 $P$ 的所有面，$Q_{i}$ 是 $o$ 和 $P_{i}$ 的凸包，则 $\chi_{P}=\sum\pm\chi_{Q_{i}}$，其中 $o$ 和 $P$ 在 $P_{i}$ 的同侧时取加号，否则取减号。确实，对处于一般位置的每个点 $p$，看射线 $op$ 如何与 $P$ 的边界相交，会意识到在点 $p$ 处 RHS 至多两项非零贡献，当 $p$ 在 $P$ 内部时总贡献为 $1$，否则为 $0$（可能为 $0=1-1$）。
+
+对每个有 $n$ 个顶点 $y_{1},\dots,y_{n}$（每个 $y_{i}$ 是 $\pm x_{i}$）的多面体 $P$ 用这个公式。由于一般位置条件，这些多面体是单纯形（所有面都是单纯形）。对全部 $2^{n}$ 个这样的 $P$ 求和，得到 $\sum_{P}\chi_{P}$ 作为 $\chi_{S}$ 的线性组合，其中 $S$ 是由 $o$ 和 $\{\pm x_{1},\dots,\pm x_{n}\}$ 中某 $d$ 个点（不含同时 $x_{i}$ 和 $-x_{i}$）构成的单纯形。
+
+\vspace{4pt}
+为证明 (1)，只需验证此线性组合中所有 $\chi_{S}$ 的系数都是正的（因为 (1) 的两边是和在 $p$ 和 $q$ 处的值 $\sum_{P}\chi_{P}$）。让我们求 $\chi_{S}$ 的系数，其中比如 $S$ 是以 $o,x_{1},\dots,x_{d}$ 为顶点的单纯形。过 $x_{1},\dots,x_{d}$ 的平面 $\alpha$ 把 $\R^{d}$ 分成两部分 $H^{+}$（含 $o$）和 $H^{-}$（不含 $o$）。对每个 $i>d$ 的对 $\{x_{i},-x_{i}\}$，要么两个点都属于 $H^{+}$，要么一个属于 $H^{-}$、另一个属于 $H^{+}$。$\chi_{S}$ 对顶点为 $x_{1},\dots,x_{d}$ 且其他顶点来自 $H^{+}$ 的 $P$ 取加号，对顶点为 $x_{1},\dots,x_{d}$ 且其他顶点来自 $H^{-}$ 的 $P$ 取减号。立即看出加号至少与减号一样多。
+
+\vspace{6pt}
+
+
+
+\section{第二天}
+\subsection*{Problem 6 解答}
+\refstepcounter{subsection}\label{sol:2024-2-6}
+（原题见 \hyperref[prob:2024-2-6]{Problem 6}，第 \pageref{prob:2024-2-6} 页）
+
+\textbf{解答 1.} 可以把 $f(x)$ 换成函数 $g(x)=f(1-x)$，所以不失一般性可假设 $f(0)\le f(1)$。
+
+若 $f(1)\ge f(2)$，则可取 $(a,b,c)=(0,1,2)$。否则有 $f(0)\le f(1)<f(2)$。若存在某个 $x\in(1,2)$ 使 $f(x)\ge f(2)$，则可取 $(a,b,c)=(1,x,2)$；类似地，若存在某个 $x\in(1,2)$ 使 $f(x)\le f(1)$，则取 $(a,b,c)=(0,1,x)$。因此在剩余的情形中，对所有 $x\in(1,2)$ 有 $f(1)\le f(x)\le f(2)$。
+
+现在 $f$ 在区间 $[1,2]$ 上有界，所以它在这个区间上只有有限多个值。由于 $[0,1]$ 中有无穷多个有理数，存在一个被无限多次取得的值 $y$。于是可以选 $1\le a<b<c\le 2$ 使 $f(a)=f(b)=f(c)=y$。
+
+\textbf{解答 2.} 反设存在不满足结论的函数 $f$：对所有满足 $a<b<c$ 的有理数 $a,b,c$，有 $f(b)<f(a)$ 或 $f(b)<f(c)$。
+
+设 $x$ 和 $y$ 是满足 $x<y$ 的任意有理数。设 $I(x,y)=[x,y]\cap\Q$。我们首先注意 $\inf f(I(x,y))=-\infty$。确实，若下确界有限，则由于集合 $f(I(x,y))$ 有界（$\sup f(I(x,y))=\max\{f(x),f(y)\}$）从而有限，存在三个在 $f$ 下取值相同的点，这与我们对 $f$ 的假设矛盾。
+
+所以，回到手头的问题，设 $x,b,y$ 是满足 $x<b<y$ 的任意有理数。对集合 $I(x,b)$ 应用上面的观察，存在点 $a\in I(x,b)$ 使 $f(a)<f(b)$。类似地，存在点 $c\in I(b,y)$ 使 $f(c)<f(b)$。因此有点 $a,b,c$ 满足 $a<b<c$ 且 $f(b)>\max\{f(a),f(c)\}$，与我们对 $f$ 的假设矛盾。
+
+\vspace{6pt}
+
+\subsection*{Problem 7 解答}
+\refstepcounter{subsection}\label{sol:2024-2-7}
+（原题见 \hyperref[prob:2024-2-7]{Problem 7}，第 \pageref{prob:2024-2-7} 页）
+
+\textbf{解答 1.} 首先注意 $AB=A(I-A)=A-A^{2}=(I-A)A=BA$，所以 $A$ 和 $B$ 交换。设 $C=AB=BA$；则
+\[
+A^{2}+B^{2}=(A+B)^{2}-2AB=I-2C,
+\]
+\[
+A^{4}+B^{4}=(A+B)^{4}-4AB(A+B)^{2}+2A^{2}B^{2}=I-4C+2C^{2},
+\]
+\[
+A^{5}+B^{5}=(A+B)^{5}-5AB(A+B)^{3}+5A^{2}B^{2}(A+B)=I-5C+5C^{2},
+\]
+所以
+\[
+0=(A^{5}+B^{5})-(A^{2}+B^{2})(A^{4}+B^{4})=(I-5C+5C^{2})-(I-2C)(I-4C+2C^{2})=4C^{3}-5C^{2}+C=4C(C-I)\Bigl(C-\frac{1}{4}I\Bigr);
+\]
+由于 $C$ 可逆，有
+\[
+(C-I)\Bigl(C-\frac{1}{4}I\Bigr)=0.
+\]
+因此，多项式 $p(x)=(x-1)\bigl(x-\frac{1}{4}\bigr)$ 湮灭矩阵 $C=AB$，从而 $C$ 的所有特征值都是 $p(x)$ 的根，所以可能的特征值是 $1$ 和 $\frac{1}{4}$。行列式是 $n$ 个特征值之积，所以
+\[
+\det(AB)=\det C\in\Bigl\{1,\frac{1}{4},\frac{1}{4^{2}},\dots,\frac{1}{4^{n}}\Bigr\}.
+\]
+现在证明这些值确实可行。若
+\[
+A=\mathrm{diag}\Bigl(\underbrace{\frac{1}{2},\dots,\frac{1}{2}}_{k},\underbrace{e^{i\pi/3},\dots,e^{i\pi/3}}_{n-k}\Bigr)\qquad\text{和}\qquad
+B=\mathrm{diag}\Bigl(\underbrace{\frac{1}{2},\dots,\frac{1}{2}}_{k},\underbrace{e^{-i\pi/3},\dots,e^{-i\pi/3}}_{n-k}\Bigr),
+\]
+则 $A+B=I$，$AB=\mathrm{diag}\Bigl(\underbrace{\frac{1}{4},\dots,\frac{1}{4}}_{k},\underbrace{1,\dots,1}_{n-k}\Bigr)$ 且 $\det(AB)=\frac{1}{4^{k}}$。
+
+\vspace{6pt}
+
+\subsection*{Problem 8 解答}
+\refstepcounter{subsection}\label{sol:2024-2-8}
+（原题见 \hyperref[prob:2024-2-8]{Problem 8}，第 \pageref{prob:2024-2-8} 页）
+
+\textbf{解答.} 让我们用归纳证明 $x_{n+1}\ge 2x_{n}$。它对 $n=1$ 成立。假设它对 $n$ 成立。则由归纳假设有 $x_{n}\ge 2x_{n-1}\ge\cdots\ge 2^{n-1}x_{1}>0$，且
+\[
+x_{n+2}=2x_{n+1}+(x_{n+1}-2x_{n})+\frac{2^{n}}{x_{n}}>2x_{n+1}.
+\]
+类似地证明 $x_{n+1}\le 2x_{n}+n$。它也对 $n=1$ 成立。假设不等式对 $n$ 成立。则利用 $x_{n}\ge 2^{n}$ 和归纳假设得
+\[
+x_{n+2}\le 3x_{n+1}-2x_{n}+1\le 2x_{n+1}+(2x_{n}+n)-2x_{n}+1=2x_{n+1}+n+1.
+\]
+利用前面的不等式得序列 $y_{n}=\frac{x_{n}}{2^{n}}$ 递增，且 $y_{n+1}\le y_{n}+\frac{n}{2^{n}}\le\cdots\le y_{1}+\sum_{k=1}^{n}\frac{k}{2^{k}}<\infty$，所以 $\lim_{n\to\infty}y_{n}=\frac{x_{n}}{2^{n}}=c$ 存在。
+
+递推关系对 $y_{n}$ 有如下形式：
+\[
+4y_{n+2}-2y_{n+1}=4y_{n+1}-2y_{n}+\frac{1}{2^{n}\cdot y_{n}}.
+\]
+把上述等式对 $n=1,\dots,m$ 求和得
+\[
+4y_{m+2}-2y_{m+1}=4y_{2}-2y_{1}+\sum_{n=1}^{m}\frac{1}{2^{n}\cdot y_{n}}=2+\sum_{n=1}^{m}\frac{1}{2^{n}\cdot y_{n}}.\tag{1}
+\]
+现在利用 $y_{1}=1$、$y_{n}$ 递增且 $\lim_{n\to\infty}y_{n}=c$ 的事实，得 $1\le y_{n}\le c$。因此
+\[
+\frac{1}{c}\le\sum_{n=1}^{\infty}\frac{1}{2^{n}\cdot y_{n}}\le 1.
+\]
+于是从 (1) 得
+\[
+2c=\lim_{m\to\infty}(4y_{m+2}-2y_{m+1})=2+\sum_{n=1}^{\infty}\frac{1}{2^{n}\cdot y_{n}}\in\Bigl[2+\frac{1}{c},\,3\Bigr].
+\]
+所以有 $2c^{2}\ge 2c+1$ 且 $2c\le 3$。回忆 $c\ge 1$。因此 $1+\sqrt{3}\le 2c\le 3$，完成证明。
+
+\vspace{6pt}
+
+\subsection*{Problem 9 解答}
+\refstepcounter{subsection}\label{sol:2024-2-9}
+（原题见 \hyperref[prob:2024-2-9]{Problem 9}，第 \pageref{prob:2024-2-9} 页）
+
+\textbf{解答.} 定义 $m\times n$ 形状的标准 Young 表为元素集合是 $\{1,2,\dots,mn\}$、在每行每列如 (ii) 中那样递增的 $m\times n$ 矩阵。
+
+称两个标准 Young 表 $Y_{1},Y_{2}$ 是朋友，若它们只差两个连续数 $x,x+1$ 的交换（$x$ 和 $x+1$ 的位置必须不相邻，这样的交换保持行列单调性）。
+
+对好的 $m\times n$ 矩阵 $A$ 构造 $m\times n$ 形状的标准 Young 表 $Y_{A}$ 如下：若 $A$ 有 $n_{i}$ 个等于 $i$ 的元素（$i=1,2,\dots,2t$），我们把它们换成从 $n_{1}+\cdots+n_{i-1}+1$ 到 $n_{1}+\cdots+n_{i}$ 的数并保持单调性。
+
+注意我们的 $Y_{A}$ 恰有 $2t-1$ 个朋友，其中 $2t$ 是 $A$ 中不同元素的个数；而且，每个朋友数为奇数的标准 Young 表对应唯一的好矩阵。只需应用握手引理（即在这个图中，度数之和等于边数的两倍）。
+
+\vspace{6pt}
+
+\subsection*{Problem 10 解答}
+\refstepcounter{subsection}\label{sol:2024-2-10}
+（原题见 \hyperref[prob:2024-2-10]{Problem 10}，第 \pageref{prob:2024-2-10} 页）
+
+\textbf{解答.} 我们首先证明下面的断言。
+
+\textbf{引理 1.} 若 $n$ 是几乎素数，则 $\gcd(n,\varphi(n))=1$。
+
+\textbf{证明.} 反设 $\gcd(n,\varphi(n))>1$，于是存在整除 $n$ 的素数 $p$ 和 $q$ 使 $p\equiv 1\pmod q$。对 $0\le i\le p-2$，设 $h_{i}$ 是模 $p-1$ 与 $i$ 同余的 $n$ 的正因子个数；类似地对 $0\le j\le q-1$，记 $\nu_{j}$ 为模 $q$ 与 $j$ 同余的 $n$ 的正因子个数。注意多项式 $F_{n}(x)=x^{d_{1}}+x^{d_{2}}+\cdots+x^{d_{k}}-kx$ 由问题的条件在 $\mathbb{F}_{p}$ 上定义零函数。另一方面，$F_{n}(x)=(h_{1}-k)x+\sum_{i\ne 1}h_{i}x^{i}$ 在 $\mathbb{F}_{p}[x]$ 中，所以对 $0\le i\le p-2$、$i\ne 1$ 有 $p\mid h_{i}$。由此得 $2^{\omega(n)-1}=\nu_{0}=h_{0}+h_{q}+h_{2q}+\cdots\equiv 0\pmod p$，矛盾（这里 $\omega(n)$ 表示 $n$ 的不同素因子的个数）。因此我们的假设是错的，引理得证。
+
+\vspace{4pt}
+\textbf{引理 2.} 设 $q$ 是素数，$h$ 是与 $q-1$ 互素的正整数。若 $l$ 是 $h$ 模 $q-1$ 的阶，则存在 $a\in\mathbb{F}_{q}$ 使 $a^{h^{l}}=a$ 且 $a-a^{h}+a^{h^{2}}-\cdots+(-1)^{l-1}a^{h^{l-1}}\ne 0$。
+
+\textbf{证明.} 注意对任意 $a\in\mathbb{F}_{q}$ 有 $a^{h^{l}}=a$，因为 $q-1\mid h^{l}-1$。另一方面，数 $h^{0},h^{1},\dots,h^{l-1}$ 除以 $q-1$ 后余数各不相同，因此多项式
+\[
+f(x)=x-x^{h}+x^{h^{2}}-\cdots+(-1)^{l-1}x^{h^{l-1}}
+\]
+在 $\mathbb{F}_{q}$ 上定义的函数不恒为零。因此所需性质的元素存在性得证。
+
+\textbf{引理 3.} 若 $n$ 是几乎素数，则对整除 $n$ 的任何素数 $p$ 和 $q$，$p$ 模 $q-1$ 的阶是奇数。
+
+\textbf{证明.} 注意由引理 1，$p$ 模 $q-1$ 的阶 $l$ 良定义；反设 $l$ 是偶数。根据引理 2，存在 $a\in\mathbb{F}_{q}$ 使 $a^{p^{l}}=a$ 且 $f(a)\ne 0$，其中 $f(x)=x-x^{p}+x^{p^{2}}-\cdots+(-1)^{l-1}x^{p^{l-1}}$。考虑 $\mathbb{F}_{q}$ 中的序列 $(a_{i})_{i=0}^{l}$，定义为 $a_{0}=a$，对 $0\le i\le l-1$ 有 $a_{i+1}=-a_{i}^{p}$。注意由于假设 $l$ 是偶数，有 $a_{l}=a_{0}^{p^{l}}=a_{0}$。由此得
+\[
+\sum_{i=0}^{l-1}\sum_{d\mid n}a_{i}^{d}=\sum_{i=0}^{l-1}\Bigl(\sum_{d\mid\frac{n}{p}}a_{i}^{d}+\sum_{d\mid\frac{n}{p}}a_{i}^{pd}\Bigr)=\sum_{i=0}^{l-1}\sum_{d\mid\frac{n}{p}}\bigl(a_{i+1}^{d}+a_{i}^{pd}\bigr)=0,
+\]
+因为 $d$ 作为 $n$ 的因子总是奇数（回忆由引理 1 有 $\gcd(n,\varphi(n))=1$，所以 $n$ 是奇数，除平凡情形 $n=2$ 外），且对所有 $0\le i\le l-1$ 有 $a_{i+1}=-a_{i}^{p}$。另一方面，由问题的条件，对所有 $i$ 在 $\mathbb{F}_{q}$ 中有 $\sum_{d\mid n}a_{i}^{d}=ka_{i}$，这说明
+\[
+kf(a)=k\sum_{i=0}^{l-1}a_{i}=\sum_{i=0}^{l-1}ka_{i}=\sum_{i=0}^{l-1}\sum_{d\mid n}a_{i}^{d}=0
+\]
+在 $\mathbb{F}_{q}$ 中，这是不可能的，因为 $f(a)\ne 0$ 由构造保证，且 $k=2^{\omega(n)-1}$ 与 $q$ 互素。得到的矛盾说明我们的假设是错的，引理得证。
+
+\vspace{4pt}
+让我们回到问题。假设 $p\mid n$ 是素数，$r=2^{2^{m}}+1$ 是 Fermat 素数，且 $p\equiv 1\pmod r$。若 $q$ 是 $n$ 的任何素因子，则根据引理 3，对某个奇数 $l$ 有 $q^{l}\equiv 1\pmod{p-1}$，所以 $q^{l}\equiv 1\pmod r$，因此 $q=q^{\gcd(l,r-1)}\equiv 1\pmod r$。于是对 $n$ 的任何因子 $d$ 有 $d\equiv 1\pmod r$。
+

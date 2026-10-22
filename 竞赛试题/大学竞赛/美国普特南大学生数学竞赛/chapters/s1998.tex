@@ -1,0 +1,122 @@
+\chapter{1998 年解答}
+
+第 59 届普特南数学竞赛于 1998 年 12 月 5 日（星期六）举行。
+
+\section*{A--1}\label{sol:1998A1}\qquad{\small（见试题第 \pageref{prob:1998A1} 页）}
+考虑同时包含圆锥轴和立方体底面两个相对顶点的平面。圆锥与立方体在该平面内的截面是一个边为 $s$ 和 $s\sqrt2$ 的内接矩形，位于底为 $2$、高为 $3$ 的等腰三角形内，其中 $s$ 是立方体的边长。（矩形的 $s\sqrt2$ 边落在三角形的底上。）由相似三角形得 $s/3=(1-s\sqrt2/2)/1$，即 $s=(9\sqrt2-6)/7$。
+
+\section*{A--2}\label{sol:1998A2}\qquad{\small（见试题第 \pageref{prob:1998A2} 页）}
+第一解：为固定记号，设 $A$ 为区域 $DEFG$ 的面积，$B$ 为区域 $DEIH$ 的面积；再设 $C$ 为扇形 $ODE$ 的面积，它只依赖于 $s$ 的弧长。若 $[XYZ]$ 表示三角形 $XYZ$ 的面积，则 $A=C+[OEG]-[ODF]$，$B=C+[ODH]-[OEI]$。但显然 $[OEG]=[OEI]$，$[ODF]=[ODH]$，故 $A+B=2C$。
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+  \def\rd{2}          % 半径
+  \def\aD{69.5}       % D 的极角
+  \def\aE{30}         % E 的极角
+  \coordinate (O) at (0,0);
+  \coordinate (D) at (\aD:\rd);
+  \coordinate (E) at (\aE:\rd);
+  \coordinate (F) at (0.7004,0);
+  \coordinate (G) at (1.7321,0);
+  \coordinate (I) at (0,1);
+  \coordinate (H) at (0,1.8734);
+  % 区域 A：弧下方、x 轴上方
+  \fill[blue!14] (F) -- (D) arc (\aD:\aE:\rd) -- (G) -- cycle;
+  % 区域 B：y 轴右侧、弧左侧
+  \fill[orange!20] (I) -- (E) arc (\aE:\aD:\rd) -- (H) -- cycle;
+  % 圆周与弧 s
+  \draw[figthin] (0,0) circle (\rd);
+  \draw[draw=red!70,line width=1.4pt] (D) arc (\aD:\aE:\rd);
+  % 坐标轴
+  \draw[figthin] (0,\rd) -- (O) -- (\rd,0);
+  % 辅助线
+  \draw[figline] (F) -- (D) -- (H);
+  \draw[figline] (G) -- (E) -- (I);
+  \draw[figdash] (E) -- (O) -- (D);
+  % 顶点
+  \foreach \p/\pos in {O/below left,D/above right,E/above right,F/below,G/below,I/left,H/left}{
+    \filldraw[figdot] (\p) circle (1.1pt);
+    \node[\pos,font=\small] at (\p) {$\p$};
+  }
+  \node[font=\small,blue!70] at (1.25,0.35) {$A$};
+  \node[font=\small,orange!70] at (0.35,1.35) {$B$};
+  \node[font=\small,red!70] at (2.05,1.55) {$s$};
+\end{tikzpicture}
+\end{center}
+
+第二解：$s$ 中的一点可用 $x$、$y$ 或 $\theta=\tan^{-1}(y/x)$ 中的任意一个来参数化。则 $A$、$B$ 分别就是在相应区间上 $y\,dx$ 和 $x\,dy$ 的积分；故 $A+B$ 是 $x\,dy-y\,dx$ 的积分（取负号是因为积分限反了）。但 $d\theta=x\,dy-y\,dx$，故 $A+B=\Delta\theta$ 恰是 $s$ 的弧度测度。（当然，完全可以分别计算两个积分来做这题，但那还有什么乐趣可言？）
+
+\section*{A--3}\label{sol:1998A3}\qquad{\small（见试题第 \pageref{prob:1998A3} 页）}
+若 $f(a),f'(a),f''(a),f'''(a)$ 中至少有一个在某点 $a$ 处为零，则已得证。故可假设 $f(x),f'(x),f''(x),f'''(x)$ 各在实轴上要么恒正要么恒负。必要时用 $-f(x)$ 替换 $f(x)$，可设 $f''(x)>0$；必要时用 $f(-x)$ 替换 $f(x)$，可设 $f'''(x)>0$。（注意这些替换不改变 $f(x)f'(x)f''(x)f'''(x)$ 的符号。）现在 $f''(x)>0$ 推出 $f'(x)$ 递增，$f'''(x)>0$ 推出 $f'(x)$ 凸，故对所有 $x,a$ 有 $f'(x+a)>f'(x)+af''(x)$。在后一不等式中让 $a$ 增大，可见对足够大的 $a$ 有 $f'(x+a)>0$；由此得对所有 $x$ 有 $f'(x)>0$。类似地，$f'(x)>0$ 与 $f''(x)>0$ 推出对所有 $x$ 有 $f(x)>0$。故对所有 $x$ 有 $f(x)f'(x)f''(x)f'''(x)>0$，得证。
+
+\section*{A--4}\label{sol:1998A4}\qquad{\small（见试题第 \pageref{prob:1998A4} 页）}
+$A_{n}$ 十进制展开的位数是斐波那契数 $F_{n}$，其中 $F_{1}=1$，$F_{2}=1$，且对 $n>2$ 有 $F_{n}=F_{n-1}+F_{n-2}$。由此，序列 $\{A_{n}\}$ 模 $11$ 满足递推 $A_{n}=(-1)^{F_{n-2}}A_{n-1}+A_{n-2}$。（注意 $A_{n}$ 的递推只依赖于 $F_{n-2}$ 模 $2$ 的值。）利用这些递推，我们求得 $A_{7}\equiv0$、$A_{8}\equiv1\pmod{11}$，且 $F_{7}\equiv1$、$F_{8}\equiv1\pmod2$。由此得对所有 $n\ge1$ 有 $A_{n}\equiv A_{n+6}\pmod{11}$。我们发现 $A_{1},A_{2},A_{3},A_{4},A_{5},A_{6}$ 中只有 $A_{1}$ 模 $11$ 为零。故 $11$ 整除 $A_{n}$ 当且仅当 $n=6k+1$（$k$ 为某个非负整数）。
+
+\section*{A--5}\label{sol:1998A5}\qquad{\small（见试题第 \pageref{prob:1998A5} 页）}
+用如下贪心算法定义序列 $D_{i}$：设 $D_{1}$ 是半径最大的圆盘（并列时任意选取），$D_{2}$ 是与 $D_{1}$ 不相交的最大半径圆盘，$D_{3}$ 是与 $D_{1},D_{2}$ 都不相交的最大半径圆盘，依此类推，直到某个最后的圆盘 $D_{n}$。为证 $E\subseteq\bigcup_{j=1}^{n}3D_{j}$，考虑 $E$ 中一点：若它在某个 $D_{i}$ 内，则已得。否则它位于一个半径为 $r$ 的圆盘 $D$ 内，$D$ 与某个半径为 $s\ge r$ 的 $D_{i}$ 相交（这是我们的算法中一个圆盘被跳过的唯一原因）。故两圆心距离 $t<s+r$，从而 $D$ 圆心距离小于 $r$ 的每一点，到相应 $D_{i}$ 圆心的距离至多为 $r+t<3s$。
+
+\section*{A--6}\label{sol:1998A6}\qquad{\small（见试题第 \pageref{prob:1998A6} 页）}
+回顾不等式 $|AB|^{2}+|BC|^{2}\ge2|AB||BC|$（均值不等式）与 $|AB||BC|\ge2[ABC]$（正弦定理）。还回顾：整数坐标三角形的面积是半整数（若顶点在 $(0,0),(p,q),(r,s)$，面积为 $|ps-qr|/2$），且若 $A,B$ 有整数坐标，则 $|AB|^{2}$ 是整数（勾股定理）。现观察到
+\begin{align*}
+8[ABC] &\le |AB|^{2}+|BC|^{2}+4[ABC] \\
+&\le |AB|^{2}+|BC|^{2}+2|AB||BC| \\
+&< 8[ABC]+1,
+\end{align*}
+且第一、第二个表达式都是整数。我们推出 $8[ABC]=|AB|^{2}+|BC|^{2}+4[ABC]$，故 $|AB|^{2}+|BC|^{2}=2|AB||BC|=4[ABC]$；即 $B$ 是直角且 $AB=BC$，正是所求。
+
+\section*{B--1}\label{sol:1998B1}\qquad{\small（见试题第 \pageref{prob:1998B1} 页）}
+注意到
+\begin{gather*}
+\frac{(x+1/x)^{6}-(x^{6}+1/x^{6})-2}{(x+1/x)^{3}+(x^{3}+1/x^{3})}=\\
+(x+1/x)^{3}-(x^{3}+1/x^{3})=3(x+1/x)
+\end{gather*}
+（平方差）。后者容易看出（例如由均值不等式）最小值为 $6$（在 $x=1$ 处取得）。
+
+\section*{B--2}\label{sol:1998B2}\qquad{\small（见试题第 \pageref{prob:1998B2} 页）}
+考虑题目所述的一个三角形，把其顶点标为 $A,B,C$，使 $A=(a,b)$，$B$ 在 $x$ 轴上，$C$ 在直线 $y=x$ 上。再设 $D=(a,-b)$ 为 $A$ 关于 $x$ 轴的反射，$E=(b,a)$ 为 $A$ 关于直线 $y=x$ 的反射。则 $AB=DB$，$AC=CE$，故 $ABC$ 的周长为
+\[
+DB+BC+CE\ge DE=\sqrt{(a-b)^{2}+(a+b)^{2}}=\sqrt{2a^{2}+2b^{2}}.
+\]
+显然此下界可以取到；只需取 $B$（相应地 $C$）为线段 $DE$ 与 $x$ 轴（相应地直线 $x=y$）的交点；故最小周长确实是 $\sqrt{2a^{2}+2b^{2}}$。
+
+\section*{B--3}\label{sol:1998B3}\qquad{\small（见试题第 \pageref{prob:1998B3} 页）}
+我们使用众所周知的结论：``球冠'' $\{(x,y,z)\,|\,x^{2}+y^{2}+z^{2}=1,\,z\ge z_{0}\}$ 的面积为 $2\pi(1-z_{0})$。（此结论用微积分易证，这里略去推导。）现所求面积就是 $2\pi$ 减去五个全等的半球冠的面积；这些球冠（在等距变换下）对应于 $z_{0}$ 为正五边形中心到任一边的距离，即 $z_{0}=\cos\frac{\pi}{5}$。故所求面积为
+\[
+2\pi-\frac52\left(2\pi\left(1-\cos\frac{\pi}{5}\right)\right)=5\pi\cos\frac{\pi}{5}-3\pi
+\]
+（即 $B=\pi/2$）。
+
+\section*{B--4}\label{sol:1998B4}\qquad{\small（见试题第 \pageref{prob:1998B4} 页）}
+为方便，定义 $f_{m,n}(i)=\lfloor\frac{i}{m}\rfloor+\lfloor\frac{i}{n}\rfloor$，使所求和为 $S(m,n)=\sum_{i=0}^{mn-1}(-1)^{f_{m,n}(i)}$。若 $m,n$ 均为奇数，则 $S(m,n)$ 是奇数个 $\pm1$ 之和，不可能为零。现考虑 $m,n$ 奇偶性相反的情形。注意对所有整数 $i,k,m$ 有 $\lfloor\frac{i}{m}\rfloor+\lfloor k-\frac{i+1}{m}\rfloor=k-1$。故 $\lfloor\frac{i}{m}\rfloor+\lfloor\frac{mn-i-1}{m}\rfloor=n-1$，$\lfloor\frac{i}{n}\rfloor+\lfloor\frac{mn-i-1}{n}\rfloor=m-1$；这推出 $f_{m,n}(i)+f_{m,n}(mn-i-1)=m+n-2$ 为奇数，故对所有 $i$ 有 $(-1)^{f_{m,n}(i)}=-(-1)^{f_{m,n}(mn-i-1)}$。由此当 $m,n$ 奇偶性相反时 $S(m,n)=0$。
+
+现设 $m=2k$，$n=2l$ 均为偶数。则对所有 $j$，由 $m,n$ 为偶数得 $\lfloor\frac{2j}{m}\rfloor=\lfloor\frac{2j+1}{m}\rfloor$、$\lfloor\frac{2j}{n}\rfloor=\lfloor\frac{2j+1}{n}\rfloor$，故 $S$ 可算作只对偶数指标求和的两倍：
+\[
+S(2k,2l)=2\sum_{i=0}^{2kl-1}(-1)^{f_{k,l}(i)}=2S(k,l)(1+(-1)^{k+l}).
+\]
+（译注：原文分母误作 $2m$、$2n$，且末式漏掉因子 $2$，均已订正。）
+故 $S(2k,2l)$ 为零当且仅当 $S(k,l)$ 为零（若 $1+(-1)^{k+l}=0$，则 $k,l$ 奇偶性相反，故 $S(k,l)$ 也为零）。
+
+把各种情形拼起来，我们容易推出：$S(m,n)=0$ 当且仅当 $m$ 与 $n$ 中所含 $2$ 的最高次幂不同。
+
+\section*{B--5}\label{sol:1998B5}\qquad{\small（见试题第 \pageref{prob:1998B5} 页）}
+写 $N=(10^{1998}-1)/9$。则
+\begin{align*}
+\sqrt{N} &=\frac{10^{999}}{3}\sqrt{1-10^{-1998}} \\
+&=\frac{10^{999}}{3}\left(1-\frac12\cdot10^{-1998}+r\right),
+\end{align*}
+其中 $r<10^{-2000}$。现在 $10^{999}/3$ 小数点后的数字是 $0.3333\ldots$，而 $\frac{1}{6}\cdot10^{-999}$ 小数点后的数字是 $0.00000\ldots1666666\ldots$。故 $\sqrt N$ 的前 $1000$ 位数字是 $0.33333\ldots3331$；特别地，第一千位是 $1$。
+
+\section*{B--6}\label{sol:1998B6}\qquad{\small（见试题第 \pageref{prob:1998B6} 页）}
+第一解：写 $p(n)=n^{3}+an^{2}+bn+c$。注意 $p(n)$ 与 $p(n+2)$ 有相同的奇偶性，并回顾任何完全平方数模 $4$ 同余于 $0$ 或 $1$。故若 $p(n)$ 与 $p(n+2)$ 都是完全平方数，它们模 $4$ 同余。但 $p(n+2)-p(n)\equiv2n^{2}+2b\pmod4$，当 $n$ 与 $b$ 奇偶性相反时它不被 $4$ 整除。
+
+第二解：我们更一般地证明：对任何整数系数、且不是完全平方数的多项式 $P(z)$，存在正整数 $n$ 使 $P(n)$ 不是完全平方数。当然只需假设 $P(z)$ 无重因式，即 $P(z)$ 与其导数 $P'(z)$ 互素。
+
+特别地，若对 $P(z)$ 与 $P'(z)$ 施行不带除法的欧几里得算法，我们得到一个整数 $D$（$P$ 的判别式），使得对任意 $n$，$P(n)$ 与 $P'(n)$ 的最大公因数整除 $D$。现在有无穷多个素数 $p$ 使 $p$ 整除某个 $P(n)$：若只有有限多个，设其为 $p_{1},\dots,p_{k}$，则对任何被 $m=P(0)p_{1}p_{2}\cdots p_{k}$ 整除的 $n$，有 $P(n)\equiv P(0)\pmod m$，即 $P(n)/P(0)$ 不被 $p_{1},\dots,p_{k}$ 整除，故必须为 $\pm1$，但那样 $P$ 要无限多次取某个值，矛盾。特别地，我们可选这样的一个不整除 $D$ 的 $p$，并选取使 $p$ 整除 $P(n)$ 的 $n$。则 $P(n+kp)\equiv P(n)+kpP'(n)\pmod p$（把左边写成泰勒展开）；特别地，由于 $p$ 不整除 $P'(n)$，可找到某个 $k$ 使 $P(n+kp)$ 被 $p$ 整除但不被 $p^{2}$ 整除，故不是完全平方数。
+
+第三解：（David Rusin、David Savitt 与 Richard Stanley 各自独立给出）假设对所有 $n>0$，$n^{3}+an^{2}+bn+c$ 都是平方数。对足够大的 $n$，
+\begin{align*}
+\left(n^{3/2}+\frac12an^{1/2}-1\right)^{2} &< n^{3}+an^{2}+bn+c \\
+&< \left(n^{3/2}+\frac12an^{1/2}+1\right)^{2};
+\end{align*}
+故若 $n$ 是一个很大的偶数完全平方数，则 $n^{3}+an^{2}+bn+c=\left(n^{3/2}+\frac12an^{1/2}\right)^{2}$。我们断定这是多项式的等式，但右边当 $n$ 是偶数的非平方数时不是完全平方数，矛盾。（读者可尝试把此方法推广到任意多项式。Greg Kuperberg 给出一个相关论证：把 $\sqrt{n^{3}+an^{2}+bn+c}$ 写成 $n^{3/2}$ 乘以 $1/n$ 的幂级数，取两次有限差分得到一个当 $n\to\infty$ 时趋于 $0$ 的表达式，矛盾。）
+
+注：若 $n^{3}+an^{2}+bn+c$ 无重因式，则由 Siegel 定理它只在有限多个 $n$ 处是平方数；Baker 的工作给出这类 $n$ 的一个显式（但很大）的界。（不过我不知道阅卷者是否会接受这作为解答。）

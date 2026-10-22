@@ -1,0 +1,222 @@
+\section*{一、二年级题目}
+
+\begin{enumerate}[label=\arabic*.]
+\item 例如可取 $p(x)=x^{2}$、$q(x)=x^{3}$、$r(x)=-x^{2}$。对这些多项式，$p(q(x))=q(p(x))=x^{6}$，$q(r(x))=r(q(x))=-x^{6}$，但 $p(r(x))=x^{4}\neq r(p(x))=-x^{4}$。
+
+\textbf{答案：}存在。
+
+\item \textbf{方法 I} 不失一般性设三角形的三边为 $a=1-x$，$b=1$，$c=1+x$，其中 $x>0$。由于 $a+b>c$，即 $2-x>1+x$，故 $x<\dfrac12$。三角形的半周长为 $p=\dfrac32$。用 Heron 公式计算面积：
+\[
+S=\sqrt{p(p-a)(p-b)(p-c)}=\sqrt{\frac32\left(\frac12+x\right)\frac12\left(\frac12-x\right)}=\frac14\sqrt{3(1-4x^{2})}.
+\]
+则由 Cauchy 不等式，
+\[
+R=\frac{abc}{4S}=\frac{1-x^{2}}{\sqrt{3(1-4x^{2})}}=\frac{(1-4x^{2})+3x^{2}}{\sqrt{3(1-4x^{2})}}\ge\frac{2\sqrt{(1-4x^{2})3x^{2}}}{\sqrt{3(1-4x^{2})}}=2x.
+\]
+\textbf{注 1} 等号当 $1-4x^{2}=3x^{2}$（即 $x=\dfrac1{\sqrt7}$）时取得。
+
+\textbf{方法 II} 不失一般性设 $a<b<c$。由条件 $a+c=2b$，需证明 $c-a\le R$。由正弦定理 $\sin A+\sin C=2\sin B=2\sin(A+C)$，即 $2\sin\dfrac{A+C}{2}\cos\dfrac{C-A}{2}=4\sin\dfrac{A+C}{2}\cos\dfrac{A+C}{2}$。故 $\cos\dfrac{C-A}{2}=2\cos\dfrac{A+C}{2}$。再由正弦定理，
+\[
+c-a=2R(\sin C-\sin A)=4R\sin\frac{C-A}{2}\cos\frac{A+C}{2}=2R\sin\frac{C-A}{2}\cos\frac{C-A}{2}=R\sin(C-A)\le R.
+\]
+
+\textbf{方法 III} 不失一般性设 $BC=b-x$，$AC=b$，$AB=b+x$，其中 $x>0$。过顶点 $B$ 作外接圆的弦 $BD\parallel AC$（图 1）。则 $CD=AB=b+x$，$AD=BC=b-x$。对圆内接四边形 $CBDA$ 应用 Ptolemy 定理：$AC\cdot BD+AB\cdot CD=AB\cdot CD$，即 $b\cdot BD+(b-x)^{2}=(b+x)^{2}$。故 $BD=4x\le 2R$，即 $x\le\dfrac R2$。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  % 外接圆
+  \draw[thick] (0,0) circle (1.9);
+  % 四边形 CBDA（C 在下，B 在左，D 在上，A 在右）
+  \coordinate (C) at (1.2,-1.4);
+  \coordinate (B) at (-1.5,-1.0);
+  \coordinate (D) at (-0.6,1.7);
+  \coordinate (A) at (1.7,0.6);
+  \fill (C) circle (1.5pt);
+  \fill (B) circle (1.5pt);
+  \fill (D) circle (1.5pt);
+  \fill (A) circle (1.5pt);
+  \node[below right] at (C) {$C$};
+  \node[below left] at (B) {$B$};
+  \node[above] at (D) {$D$};
+  \node[above right] at (A) {$A$};
+  % 四边形
+  \draw[thick] (C) -- (B) -- (D) -- (A) -- cycle;
+  % 弦 BD（平行 AC）
+  \draw[dashed,red] (B) -- (D);
+  \node[left] at (B) {};
+\end{tikzpicture}
+\end{center}
+
+\item 设 $Y=Y(t)=tE$，其中 $t\in[0,1)$，$E$ 是单位矩阵。由关系式 $tX+Z=A$、$X+tZ=B$ 得 $X=X(t)=\dfrac{B-tA}{1-t^{2}}$，$Z=Z(t)=\dfrac{A-tB}{1-t^{2}}$。矩阵 $X(t)$ 和 $Z(t)$ 的所有元素（从而它们的行列式）是 $t\in[0,1)$ 的连续函数，且 $\det X(0)=\det B\neq 0$、$\det Z(0)=\det A\neq 0$。故存在 $0<\delta<1$，使对任意 $0<t<\delta$，矩阵 $X(t),Y(t),Z(t)$ 都非奇异。这些矩阵即为所求。
+
+\item 过每个格子的中心作平行于表格边和对角线的四条直线，求每条直线上的数之和，再求所有这些和的平方和。所得表达式等于 $4S_1+2S_2$，其中 $S_1$ 是表格中所有数的平方和，$S_2$ 是所求的乘积和。由此 $4S_1+2S_2\ge 0$，故 $S_2\ge-2S_1=-2$。等号 $S_2=-2S_1$ 当且仅当每条直线上的数之和等于 $0$ 时取得。这对下列表格成立：
+\[
+\begin{array}{|c|c|c|c|}
+\hline 0&c&-c&0\\\hline -c&0&0&c\\\hline c&0&0&-c\\\hline 0&-c&c&0\\\hline\end{array}
+\]
+剩下保证条件 $S_1=8c^{2}=1$ 成立。为此只需取 $c=\dfrac1{2\sqrt2}$。
+
+\textbf{答案：}$-2$。
+
+\textbf{注 2} 不难验证，题解中给出的表格例子在改变数 $c$ 的符号的意义下是唯一的。
+
+\item 若 $f(t)=f(s)$，则 $sf(s)^{5}=tf(s)^{5}$，故 $s=t$。因此 $f$ 是 $S_n$ 的单射，从而是满射。故存在 $a\in S_n$ 使 $f(a)=e$。则当 $t=a$ 时，$sf(s)^{3}e^{2}=ae^{3}f(s)^{2}$，即 $sf(s)=a$，故对所有 $s\in S_n$ 有 $f(s)=s^{-1}a$。
+
+剩下验证。所求函数满足条件，如果对所有 $s,t\in S_n$，
+\[
+ss^{-1}as^{-1}as^{-1}at^{-1}at^{-1}a=tt^{-1}at^{-1}at^{-1}as^{-1}a,
+\]
+即 $(as^{-1})^{2}(at^{-1})^{2}=(at^{-1})^{2}(as^{-1})^{2}$。但 $as^{-1}$ 和 $at^{-1}$ 是 $S_n$ 的任意元素。因此 $S_n$ 中任意两个置换的平方应交换。不难验证：对 $n\le 3$ 这是对的，对 $n\ge 4$ 则不对（例如置换 $(123)$ 和 $(234)$ 的平方不交换）。
+
+\textbf{答案：}若 $n\le 3$，则 $f(s)=s^{-1}a$（其中 $a\in S_n$ 任意）；若 $n\ge 4$，则不存在所求的函数。
+
+\item 我们寻找形如 $f(x)=e^{kx}$（$k>0$）的函数。该函数满足条件，如果 $ke^{kx}=e^{k(x+a)}$，即 $k=e^{ka}$。由此 $ka=\ln k$，即 $a=\dfrac{\ln k}{k}$。求函数 $g(k)=\dfrac{\ln k}{k}$（$k>0$）的值域。由于 $g'(k)=\dfrac{1-\ln k}{k^{2}}$，函数 $g$ 在 $(0,e)$ 上递增、在 $(e,+\infty)$ 上递减。又当 $k\to0+$ 时 $g(k)\to-\infty$，$g(e)=1/e$，当 $k\to+\infty$ 时 $g(k)\to 0$。故函数 $g$ 的值域是 $(-\infty,1/e]$。因此所求函数 $f$ 对所有 $a\in(-\infty,1/e]$ 存在。
+
+还需证明：若 $a>0$ 时所求函数 $f$ 存在，则 $a\le 1/e$。
+
+\textbf{方法 I} 设 $h(x)=\dfrac{f(x+a)}{f(x)}$（$x\in\R$），$c=\inf_{x\in\R}h(x)\ge 0$。注意 $(\ln f)'(x)=\dfrac{f'(x)}{f(x)}=\dfrac{f(x+a)}{f(x)}=h(x)\ge c$（$x\in\R$）。由 Lagrange 定理，$\ln h(x)=\ln f(x+a)-\ln f(x)\ge ac$。故对所有 $x\in\R$ 有 $h(x)\ge e^{ac}$。则 $c\ge e^{ac}>0$，即 $\ln c\ge ac$，故 $a\le\dfrac{\ln c}{c}$。但如前面所证，对所有 $c>0$ 有 $\dfrac{\ln c}{c}\le 1/e$。
+
+\textbf{方法 II} 由于函数 $f'(x)=f(x+a)$ 可微，存在二阶导数 $f''(x)=f'(x+a)=f(x+2a)$。类似地，$f$ 有任意阶导数，且对所有 $x\in\R$、$n\ge 1$ 有 $f^{(n)}(x)=f(x+na)>0$。由带 Lagrange 余项的 Taylor 公式，对任意 $t>0$ 存在 $0<\theta<t$，使
+\[
+f(t)=f(0)+f'(0)t+\frac{f''(0)}2t^{2}+\cdots+\frac{f^{(n)}(0)}{n!}t^{n}+\frac{f^{(n+1)}(\theta)}{(n+1)!}t^{n+1}>\frac{f^{(n)}(0)}{n!}t^{n}=\frac{f(na)}{n!}t^{n}
+\]
+（我们用了 $f$ 的所有导数都为正）。对 $t=na$，得 $f(na)>\dfrac{f(na)}{n!}(na)^{n}$，即对任意 $n\ge 1$ 有 $a<\dfrac{(n!)^{1/n}}{n}$。故 $a\le\lim_{n\to\infty}\dfrac{(n!)^{1/n}}{n}=\dfrac1e$。为计算最后的极限，用 Stolz--Cesàro 定理：
+\[
+\lim_{n\to\infty}\ln\frac{(n!)^{1/n}}{n}=\lim_{n\to\infty}\frac{\ln(n!)-n\ln n}{n}
+=\lim_{n\to\infty}\frac{\ln(n!(n+1))-(n+1)\ln(n+1)-\ln(n!)+n\ln n}{(n+1)-n}
+\]
+\[
+=\lim_{n\to\infty}n(\ln n-\ln(n+1))=-\lim_{n\to\infty}n\ln\left(1+\frac1n\right)=-1.
+\]
+\textbf{答案：}$a\le 1/e$。
+
+\item 注意由整除性，对任意 $k,m\in\N$ 有 $a_{k+m}\le a_k+a_m$；且若这个不等式是严格的，则 $a_{k+m}\le\dfrac{a_k+a_m}{2}$。
+
+设 $c=a_1$，证明对所有 $n\in\N$ 有 $a_n=nc$。假设不成立。设 $s>1$ 是使 $a_s\neq sc$ 的最小自然数。由于 $a_s\le a_{s-1}+a_1=sc$，故 $a_s<sc$。设 $M=(s+1)c$，用归纳法证明对所有 $n\in\N$ 有 $a_n\le M$。对 $n\le s$ 这是对的，因为 $a_n\le nc<M$。设 $n>s$ 且 $a_{n-s}\le M$。由于 $a_n\le a_{n-s}+a_s<a_{n-s}+sc$，在不等式链
+\[
+a_n\le a_{n-1}+a_1\le a_{n-s}+a_{s-1}+a_1=a_{n-s}+sc
+\]
+中至少有一个不等式是严格的。故
+\[
+a_n\le\frac{a_{n-1}+a_1}{2}\le\frac{a_{n-s}+a_{s-1}+a_1}{2}\le\frac{M+sc}{2}<M
+\]
+或
+\[
+a_n\le a_{n-1}+a_1\le\frac{a_{n-s}+a_{s-1}}2+a_1\le\frac{M+(s+1)c}2=M,
+\]
+证明完成。故序列 $\{a_n\}$ 有界，这与题设条件（无界）矛盾。因此对所有 $n\in\N$ 有 $a_n=nc$。
+\end{enumerate}
+
+\section*{三、四年级题目}
+
+\begin{enumerate}[label=\arabic*.,start=1]
+\item 由 Cauchy--Bunyakovsky 不等式，
+\[
+\int_{0}^{1}x^{\alpha-1}(1-x)^{\beta-1}\dd x
+\le\left(\int_{0}^{1}x^{2(\alpha-1)}\dd x\right)^{1/2}\left(\int_{0}^{1}(1-x)^{2(\beta-1)}\dd x\right)^{1/2}
+=\frac{1}{\sqrt{(2\alpha-1)(2\beta-1)}}.
+\]
+由于函数 $x^{\alpha-1}$ 和 $(1-x)^{\beta-1}$ 在 $(0,1]$ 上都不增，由 Chebyshev 不等式，
+\[
+\int_{0}^{1}x^{\alpha-1}(1-x)^{\beta-1}\dd x\ge\int_{0}^{1}x^{\alpha-1}\dd x\int_{0}^{1}(1-x)^{\beta-1}\dd x=\frac1{\alpha\beta}.
+\]
+\textbf{注 1} 左边不等式的等号在 $\alpha=1$ 或 $\beta=1$ 时取得，右边不等式的等号在 $\alpha=\beta=1$ 时取得。
+
+\textbf{注 2} 对 $\alpha,\beta\in(0,1]$ 或 $\alpha,\beta\in[1,\infty)$，类似地可证
+\[
+\int_{0}^{1}x^{\alpha-1}(1-x)^{\beta-1}\dd x\le\frac1{\alpha\beta}.
+\]
+
+\item 见一、二年级第 3 题解答。
+
+\item 注意 $E(\xi F(\xi))=E\left(\xi F(\xi)I_{\{\xi>0\}}\right)+E\left(\xi F(\xi)I_{\{\xi<0\}}\right)$。由于 $\xi$ 与 $-\xi$ 同分布，
+\[
+E\left(\xi F(\xi)I_{\{\xi<0\}}\right)=E\left(-\xi F(-\xi)I_{\{-\xi<0\}}\right)=-E\left(\xi F(-\xi)I_{\{\xi>0\}}\right).
+\]
+故
+\[
+E(\xi F(\xi))=E\left(\xi F(\xi)I_{\{\xi>0\}}-\xi F(-\xi)I_{\{\xi>0\}}\right)=\int_{(0,+\infty)}t(F(t)-F(-t))\dd F(t)\ge 0,
+\]
+因为由 $\xi$ 的分布对称性，对所有 $t>0$ 有 $F(t)\ge\dfrac12\ge F(-t)$。
+
+由于 $P(\xi=0)<1$，存在 $a>0$ 使 $P(|\xi|<a)>0$ 且 $P(|\xi|>a)>0$，或存在 $a>0$ 使 $P(\xi=a)=P(\xi=-a)=\dfrac12$。在第一种情形，
+\[
+\int_{(0,+\infty)}t(F(t)-F(-t))\dd F(t)\ge\int_{[a,+\infty)}t(F(t)-F(-t))\dd F(t)
+\ge a(F(a)-F(-a))(1-F(a))\ge a\,P(|\xi|<a)P(\xi>a)>0,
+\]
+而在第二种情形，
+\[
+\int_{(0,+\infty)}t(F(t)-F(-t))\dd F(t)=\frac a4>0.
+\]
+
+\item 不难验证存在 $c>0$，使对 $x\in(-\infty,-2)\cup(1,+\infty)$ 有 $\dfrac{x^{2}}{x^{2}+x-2}>c$，对 $x\in(-2,1)$ 有 $\dfrac1{x^{2}+x-2}<-c$。故对 $g_n=\dfrac{f_n^{2}}{f_n^{2}+f_n-2}$，
+\[
+|g_n|\ge c\,I_{\{f_n\in\R\setminus[-2,1]\}}\qquad\text{且}\qquad|g_n|\ge cf_n^{2}I_{\{f_n\in(-2,1)\}}.
+\]
+考虑任意 $0<\varepsilon<1$。若 $|f_n|>\varepsilon$ 且 $f_n\in(-2,1)$，则 $|g_n|\ge cf_n^{2}>c\varepsilon^{2}$；若 $|f_n|>\varepsilon$ 且 $f_n\in\R\setminus[-2,1]$，则 $|g_n|\ge c>c\varepsilon^{2}$。故 $\{|f_n|>\varepsilon\}\subset\{|g_n|>c\varepsilon^{2}\}$，且当 $n\to\infty$ 时 $\lambda(\{|f_n|>\varepsilon\})\le\lambda(\{|g_n|>c\varepsilon^{2}\})\to 0$。
+
+\item 见一、二年级第 5 题解答。
+
+\item 见一、二年级第 6 题解答。
+
+\item (a) 假设对 $c=2/3$ 存在所求的随机变量 $\xi$ 和 $\eta$。若 $\xi\in(0,1/3)$ 且 $\eta\in[0,1]$，则等式 $\xi+\eta=4/3$ 不可能，而从等式 $\xi+\eta=2/3$ 得 $\eta\in(1/3,2/3)$（图 2）。类似地，若 $\xi\in(2/3,1)$ 且 $\eta\in[0,1]$，则等式 $\xi+\eta=2/3$ 不可能，而从等式 $\xi+\eta=4/3$ 得 $\eta\in(2/3,4/3)$。因此
+\[
+2/3=P(\xi\in(0,1/3)\cup(2/3,1))\le P(\eta\in(1/3,2/3))=1/3,
+\]
+矛盾。
+
+\begin{center}
+\begin{tikzpicture}[scale=2.2]
+  % 单位正方形
+  \draw[thick] (0,0) rectangle (1,1);
+  % 两条对角线：xi+eta=2/3 和 xi+eta=4/3
+  \draw[thick,blue] (0,0.667) -- (0.667,0) node[below right]{$\xi+\eta=2/3$};
+  \draw[thick,red] (0,1.333) -- (1,0.333) node[above right]{$\xi+\eta=4/3$};
+  % 坐标轴标记
+  \node[below left] at (0,0) {$0$};
+  \node[below right] at (1,0) {$1$};
+  \node[above left] at (0,1) {$1$};
+  % 标注区域
+  \node[blue] at (0.15,0.8) {$A$};
+  \node[red] at (0.85,0.2) {$B$};
+\end{tikzpicture}
+\end{center}
+
+(b) 对任意 $n\in\N$，在 $c=\dfrac{2n-1}{2n}$ 时构造所求的随机变量 $\xi$ 和 $\eta$。考虑集合
+\[
+A=\bigcup_{i=0}^{n-1}\left(\frac{2i}{2n},\frac{2i+1}{2n}\right),\qquad
+B=\bigcup_{i=0}^{n-1}\left(\frac{2i+1}{2n},\frac{2i+2}{2n}\right).
+\]
+这些集合不相交，且对 $[0,1]$ 上均匀分布的随机变量 $\xi$ 有 $P(\xi\in A)=P(\xi\in B)=\dfrac12$。
+
+令
+\[
+\eta=f(\xi)=\begin{cases}c-\xi, & \xi\in A,\\2-c-\xi, & \xi\in B,\\0, & \xi\in[0,1]\setminus(A\cup B).\end{cases}
+\]
+（图 3 画出了 $n=3$、$c=5/6$ 时函数 $f$ 的图像，并用不同颜色标出集合 $A$、$B$。）
+
+由于当 $\xi\in A$ 时 $\xi+\eta=c$，当 $\xi\in B$ 时 $\xi+\eta=2-c$，且 $P(\xi\notin A\cup B)=0$，故 $P(\xi+\eta=c)=P(\xi\in A)=\dfrac12$、$P(\xi+\eta=2-c)=P(\xi\in B)=\dfrac12$。剩下验证随机变量 $\eta$ 在 $[0,1]$ 上均匀分布。在条件 $\xi\in A$ 下，随机变量 $\xi$ 在集合 $A$ 上均匀分布。集合 $A$ 有对称中心 $\dfrac{2n-1}{4n}=\dfrac c2$，且当 $\xi\in A$ 时 $\eta$ 与 $\xi$ 关于 $\dfrac c2$ 对称，故在条件 $\xi\in A$ 下，随机变量 $\eta$ 也在集合 $A$ 上均匀分布。类似地，在条件 $\xi\in B$ 下，随机变量 $\eta$ 在集合 $B$ 上均匀分布。故随机变量 $\xi$ 和 $\eta$ 同分布，证明完成。
+
+\begin{center}
+\begin{tikzpicture}[scale=3.2]
+  % 坐标轴
+  \draw[->] (0,0) -- (1.25,0) node[right]{$\xi$};
+  \draw[->] (0,0) -- (0,1.25) node[above]{$\eta$};
+  % 函数 f 的图像（锯齿，n=3, c=5/6 示例）
+  % 段1: A内 (0,1/6) eta=5/6-xi 递减
+  \draw[thick,blue] (0,0.8333) -- (0.1667,0.6667);
+  % 段2: B内 (1/6,2/6) eta=7/6-xi
+  \draw[thick,red] (0.1667,1.0) -- (0.3333,0.8333);
+  % 段3: A内 (2/6,3/6)
+  \draw[thick,blue] (0.3333,0.5) -- (0.5,0.3333);
+  % 段4: B内 (3/6,4/6)
+  \draw[thick,red] (0.5,0.6667) -- (0.6667,0.5);
+  % 段5: A内 (4/6,5/6)
+  \draw[thick,blue] (0.6667,0.1667) -- (0.8333,0);
+  % 段6: B内 (5/6,6/6)
+  \draw[thick,red] (0.8333,0.3333) -- (1.0,0.1667);
+\end{tikzpicture}
+\end{center}
+
+\textbf{注 3} 可以证明，除了 $c=\dfrac{2n-1}{2n}$（$n\in\N$）之外，不存在其他有趣的 $c$。
+\end{enumerate}

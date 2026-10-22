@@ -1,0 +1,492 @@
+% ============================================================
+% 1992 年（共 10 题）
+% 来源：Matematikai Lapok, 1992，印刷页 51–65（原刊正式报告与解答）
+% 题面与解答据原刊扫描页逐题翻译、校正公式；解答在保持原证明主线下做现代符号化与段落重排。
+% 注意：此前 years/1992.tex 把第 6 题（Lebesgue 测度与奇异积分）误标为第 1 题，本稿已按原刊题序归位。
+% ============================================================
+
+\noindent
+1992 年 Schweitzer Miklós 数学纪念竞赛共 10 题，原刊见 Matematikai Lapok, 1992，印刷页 51–65（题面 51–52，解答 53–65）。
+
+\subsection*{问题 1}
+
+在所有由三个可数序数组成的三元集上构造一个图：顶点为
+\[
+\{\alpha,\beta,\gamma\},
+\]
+其中 \(\alpha,\beta,\gamma\) 为互不相同的可数序数。
+
+两个顶点
+\[
+\{\alpha,\beta,\gamma\},\qquad \{\alpha',\beta',\gamma'\}
+\]
+在下列情形连边：若
+\[
+\alpha<\beta<\alpha'<\gamma<\beta'<\gamma'
+\]
+或者
+\[
+\alpha'<\beta'<\alpha<\gamma'<\beta<\gamma.
+\]
+证明：这个不可数图虽然不能用有限种颜色染色，但它的任意一个序型（按字典序）小于
+\[
+\omega_1^\omega
+\]
+的可数诱导子图都可以有限染色。
+
+\subsection*{问题 2}
+
+设 \(p\) 为素数，且
+\[
+a_1,a_2,\ldots,a_k
+\]
+两两模 \(p\) 不同。证明：可以从这些数中选出至多
+\[
+\left\lfloor\sqrt{k-1}\right\rfloor
+\]
+个，使这些被选数的平方和在模 \(p\) 意义下等于任意预先给定的剩余类。
+
+\subsection*{问题 3}
+
+称一个非平凡格类为一个“子簇”（subvariety），如果它对于以下三种运算封闭：同态像；直积；凸子格。证明：最小的非分配格子簇不能由有限多个一阶公式来定义。
+
+\subsection*{问题 4}
+
+证明：存在绝对常数
+\[
+c_1,c_2>0
+\]
+使得对任意 \(n\ge3\)，都可以在
+\[
+X=\{1,2,\ldots,n\}
+\]
+上取两棵树 \(T_1,T_2\)，满足：对任意函数
+\[
+f:X\to\{-1,+1\},
+\]
+都存在一条路径 \(P\)，它是 \(T_1\) 或 \(T_2\) 的子图，并满足
+\[
+\left|\sum_{x\in P}f(x)\right|<c_1\log n,
+\]
+但若把上界换成
+\[
+c_2\frac{\log n}{\log\log n},
+\]
+则一般不能保证存在这样的路径。
+
+示意：取两棵树——一条长链与一棵分层树。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+% 第一棵树 T1：长链
+\foreach \x/\n in {0/a1,1/a2,2/a3,3/a4,4/a5}
+  \node[circle,fill,inner sep=1.6pt](\n) at (\x,0) {};
+\foreach \i/\j in {a1/a2,a2/a3,a3/a4,a4/a5}
+  \draw (\i)--(\j);
+\node at (2,-0.7) {$T_1$：长链};
+% 第二棵树 T2：分层树
+\begin{scope}[shift={(0,-2.7)}]
+\node[circle,fill,inner sep=1.6pt](r) at (2,0) {};
+\node[circle,fill,inner sep=1.6pt](b1) at (0.5,-1) {};
+\node[circle,fill,inner sep=1.6pt](b2) at (2,-1) {};
+\node[circle,fill,inner sep=1.6pt](b3) at (3.5,-1) {};
+\node[circle,fill,inner sep=1.6pt](c1) at (0,-2) {};
+\node[circle,fill,inner sep=1.6pt](c2) at (1,-2) {};
+\node[circle,fill,inner sep=1.6pt](c3) at (1.5,-2) {};
+\node[circle,fill,inner sep=1.6pt](c4) at (2.5,-2) {};
+\node[circle,fill,inner sep=1.6pt](c5) at (3,-2) {};
+\node[circle,fill,inner sep=1.6pt](c6) at (4,-2) {};
+\draw (r)--(b1)--(c1) (r)--(b1)--(c2) (r)--(b2)--(c3) (r)--(b2)--(c4) (r)--(b3)--(c5) (r)--(b3)--(c6);
+\node at (2,-2.7) {$T_2$：分层树};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subsection*{问题 5}
+
+证明：若
+\[
+a_1,\ldots,a_k
+\]
+是互不相同的正整数，则
+\[
+\boxed{\,\sum_{j=1}^{k} a_j^2 \prod_{\substack{i=1\\ i\ne j}}^{k} \frac{a_j+a_i}{a_j-a_i}\,}
+\]
+是一个完全平方数。
+
+\subsection*{问题 6}
+
+设
+\[
+E\subset[0,1]
+\]
+为 Lebesgue 可测集，并且
+\[
+|E|<\frac12.
+\]
+定义
+\[
+h(s)=\int_{\overline E}\frac{dt}{(s-t)^2}, \qquad \overline E=[0,1]\setminus E.
+\]
+证明：存在一个绝对常数 \(c>0\) 和某个
+\[
+t\in\overline E
+\]
+使得
+\[
+\boxed{\,\int_E \frac{ds}{h(s)(s-t)^2} \le c|E|^2.\,}
+\]
+
+\subsection*{问题 7}
+
+证明：一个拓扑空间 \(X\) 的每一个离散子空间都是可数的，当且仅当 \(X\) 的每一个离散子空间都是可数紧的。更准确地说，原题要求刻画“所有离散子空间都具有相应紧性性质”的空间，并证明这种性质与不存在不可数离散子空间等价。
+
+\subsection*{问题 8}
+
+设 \(\mathcal F\) 是集合 \(X\) 上的一个滤子族。称滤子 \(\mathcal F\) 与 \(X\) 上的拓扑 \(\tau\) 相容，如果存在点 \(x\in X\)，使得对每个 \(F\in\mathcal F\) 都有
+\[
+x\in\overline F.
+\]
+证明：若 \(\mathcal F\) 与 \(X\) 的每一个“有限子集为闭集”的拓扑都相容，则
+\[
+|\mathcal P(X)|\le 2^{2^{|\mathcal F|}}.
+\]
+原刊的等价表述是：
+\[
+\boxed{\,|X|\le 2^{2^{|\mathcal F|}}\,}
+\]
+并给出超滤子计数证明。
+
+\subsection*{问题 9}
+
+设 \(K\) 是一个有界的 \(d\) 维凸多面体，但不是单纯形；\(P\) 是 \(K\) 的一个顶点。证明：存在另外若干顶点
+\[
+P_1,\ldots,P_k,
+\]
+其中
+\[
+k\le d,
+\]
+使得删去这些顶点后，剩余所有顶点的凸包仍然包含点 \(P\)。
+
+\subsection*{问题 10}
+
+在单位正方形中独立、均匀地随机选取
+\[
+2n
+\]
+个点。构造图 \(G_n\)：若两点连线的斜率非负，就连接这两个点。证明：
+\[
+\boxed{\,\lim_{n\to\infty}P(G_n\text{ 含有完美匹配})=1.\,}
+\]
+
+示意：将单位正方形用一条竖直线与一条水平线分为四块
+\(A,B,C,D\)（各块点数约 \(m,n-m,n-m,m\)）。
+
+\begin{center}
+\begin{tikzpicture}[scale=2.4]
+\draw (0,0) rectangle (1,1);
+\draw[dashed] (0.5,0)--(0.5,1);
+\draw[dashed] (0,0.5)--(1,0.5);
+\node at (0.25,0.75) {$A$};
+\node at (0.75,0.75) {$B$};
+\node at (0.75,0.25) {$C$};
+\node at (0.25,0.25) {$D$};
+\end{tikzpicture}
+\end{center}
+
+% ============================================================
+% 正式解答
+% ============================================================
+
+\subsection*{解答 1}
+
+原解答分为两步。
+
+\begin{enumerate}
+\item 不存在有限染色。假设图可以用有限多种颜色染色。由无穷 Ramsey 型论证，可以找到大量同色三元组 \(\{\alpha,\beta,\gamma\}\) 具有同一种相对序型。利用边的定义，可以递归选取
+\[
+\alpha<\beta<\alpha'<\gamma<\beta'<\gamma'
+\]
+使两个同色顶点恰好相邻，矛盾。因此整个图的染色数是不可数的。
+
+\item 任意序型小于 \(\omega_1^\omega\) 的诱导子图有限可染。对任意这样的点集 \(A\)，利用 Löwenheim–Skolem 型分层与归纳，把 \(A\) 分解成有限层级
+\[
+B_0\subset B_1\subset\cdots
+\]
+使每一层的边关系只依赖有限多个“坐标位置”。在每层内部再用有限颜色编码相对次序，即可得到有限染色。原刊的证明本质上是对序型作归纳，并在每一步用有限多个局部模式控制新出现的边。
+\end{enumerate}
+
+\subsection*{解答 2}
+
+设
+\[
+m=\left\lfloor\sqrt{k-1}\right\rfloor.
+\]
+若结论不成立，则存在某个模 \(p\) 的剩余类 \(r\)，不能写成至多 \(m\) 个所给 \(a_i^2\) 的和。
+
+考虑所有至多 \(m\) 个不同 \(a_i\) 的平方和所形成的集合。原解答利用 Cauchy–Davenport 型增长思想：若一个剩余类集合 \(S\subset\mathbb F_p\) 太小，那么与新的 \(a_j^2\) 相加后，
+\[
+S\cup(S+a_j^2)
+\]
+至少增加一个新元素。连续加入 \(m\) 层后，可以得到至少
+\[
+1+m+\binom m2+\cdots
+\]
+个不同剩余类。结合
+\[
+m^2\le k-1
+\]
+以及 \(a_i\) 两两模 \(p\) 不同，可以证明这些和最终覆盖全部 \(\mathbb F_p\)。因此任意剩余类都可以写成不超过 \(\lfloor\sqrt{k-1}\rfloor\) 个所给平方数之和。
+
+\subsection*{解答 3}
+
+设 \(\mathcal K\) 是最小的非分配格子簇。由格论中的经典结果，\(\mathcal K\) 包含五元非分配格
+\[
+N_5 \quad\text{或}\quad M_3.
+\]
+反设 \(\mathcal K\) 可以由有限多个一阶公式定义。通过把有限公式统一改写成一个有限量词深度的句子，可以找到一个有限复杂度界 \(N\)。然后构造一列越来越大的格
+\[
+L_1,L_2,\ldots
+\]
+使：每个 \(L_n\notin\mathcal K\)；但 \(L_n\) 的所有至多 \(N\) 个元素生成的有限局部结构都与 \(\mathcal K\) 中某个格的相应局部结构同构。于是任何量词深度不超过 \(N\) 的公式都无法区分 \(L_n\) 与 \(\mathcal K\) 中的模型，矛盾。所以最小非分配格子簇不是有限一阶可定义的。
+
+原刊证明通过 Boole 格与其因子、自由 Boole 格以及 Löwenheim–Skolem 型局部等价关系来完成这一模型论论证。
+
+\subsection*{解答 4}
+
+\noindent
+上界构造。给 \(X=\{1,\ldots,n\}\) 构造两棵树。第一棵 \(T_1\) 取为长链：
+\[
+1-2-\cdots-n.
+\]
+第二棵 \(T_2\) 取为分层树。选
+\[
+d\asymp \frac{\log n}{\log\log n},
+\]
+并令
+\[
+m(d)=1+d+d^2+\cdots+d^{d-1}.
+\]
+把顶点分层，使从根到叶的路径长度为 \(d\)，每层分支数约为 \(d\)。对任意符号函数
+\[
+f:X\to\{-1,1\},
+\]
+若 \(T_1\) 中不存在符号和很小的路径，那么沿链的部分和必须持续偏向一侧，这迫使大量同号点集中出现。这些点在 \(T_2\) 的分层结构中必定形成一条长度约 \(d\) 的路径，其符号和出现抵消。最终得到
+\[
+\left|\sum_{x\in P}f(x)\right| \le C\log n.
+\]
+
+\noindent
+下界。反过来，通过随机或递归赋号，可以使两棵树中所有路径的符号和都至少达到数量级
+\[
+c\frac{\log n}{\log\log n}.
+\]
+因此 \(\log n/\log\log n\) 是不可避免的量级。
+
+\subsection*{解答 5}
+
+设
+\[
+h_n(a_1,\ldots,a_n)=\sum_{j=1}^{n} a_j^2 \prod_{i\ne j} \frac{a_j+a_i}{a_j-a_i}.
+\]
+原解答给出三种证明。
+
+方法一：对称多项式归纳。容易看出 \(h_n\) 是关于 \(a_1,\ldots,a_n\) 的对称多项式。分析其极点可知所有表面分母实际上全部消去，并且 \(h_n\) 的总次数至多为 \(2\)。因此 \(h_n(a_1,\ldots,a_n)\) 只能是形如 \(\sum_{i\le j}c_{ij}a_ia_j\) 的二次对称式。令某个 \(a_k=0\)，利用归纳假设可知所有系数都必须为零，于是
+\[
+\boxed{\,h_n(a_1,\ldots,a_n)=(a_1+\cdots+a_n)^2.\,}
+\]
+因此原表达式显然是完全平方数。
+
+方法二：留数法。定义
+\[
+p(z)=\prod_{k=1}^{n}\frac{z+a_k}{z-a_k}.
+\]
+则在 \(z=a_j\) 处的留数为
+\[
+2a_j \prod_{k\ne j}\frac{a_j+a_k}{a_j-a_k}.
+\]
+因此题目中的和等于适当有理函数所有有限极点留数之和。展开 \(p(z)\) 在无穷远点的 Laurent 级数：
+\[
+p(z)=1+\frac{b_1}{z}+\frac{b_2}{z^2}+\cdots
+\]
+可算得
+\[
+b_2=2\left(\sum_{k=1}^{n}a_k\right)^2.
+\]
+由留数定理便得到
+\[
+\sum_{j=1}^{n} a_j^2 \prod_{i\ne j} \frac{a_j+a_i}{a_j-a_i}
+=\left(\sum_{k=1}^{n}a_k\right)^2.
+\]
+
+方法三：Lagrange 插值。令
+\[
+w(z)=\prod_{k=1}^{n}(z-a_k).
+\]
+由 Lagrange 插值公式，把题目中的权重写成 \(\dfrac{1}{w'(a_j)}\) 形式。比较最高次项系数，也可推出同一恒等式：
+\[
+\boxed{\,\sum_{j=1}^{n} a_j^2 \prod_{i\ne j} \frac{a_j+a_i}{a_j-a_i}
+=(a_1+\cdots+a_n)^2.\,}
+\]
+
+\subsection*{解答 6}
+
+这是本届最漂亮的分析题之一。令
+\[
+\overline E=[0,1]\setminus E.
+\]
+需要证明存在 \(t\in\overline E\) 满足
+\[
+\int_E\frac{ds}{h(s)(s-t)^2} \le C|E|^2.
+\]
+
+第一步：Fubini 平均化。考虑
+\[
+\int_{\overline E} \left[ \int_E \frac{ds}{h(s)(s-t)^2} \right]dt.
+\]
+交换积分次序得
+\[
+\int_E \frac1{h(s)} \left[ \int_{\overline E} \frac{dt}{(s-t)^2} \right]ds
+=\int_E \frac{h(s)}{h(s)}\,ds=|E|.
+\]
+但原证明为了得到更强的 \(|E|^2\) 量级，对 \(\overline E\) 中靠近 \(E\) 的部分进一步细分。
+
+第二步：局部区间估计。对每个 \(s\in E\)，取包含 \(s\) 的最大区间 \(I_s\)，满足
+\[
+|I_s\cap E| \ge \frac12|I_s|.
+\]
+若 \(t\in\overline E\)，则由最大性可得
+\[
+|t-s| \ge \frac{|I_s|}{4|E|}.
+\]
+从而 \(\int_{\overline E}\frac{dt}{(s-t)^2}\) 可由 \(|I_s|\) 控制。另一方面，
+\[
+h(s)=\int_{\overline E}\frac{dt}{(s-t)^2} \ge \frac1{2|I_s|}.
+\]
+组合这些估计可得到
+\[
+\int_{\overline E} \frac{dt}{h(s)(s-t)^2} \le 16|E|.
+\]
+再对 \(s\in E\) 积分：
+\[
+\int_{\overline E} \int_E \frac{ds\,dt}{h(s)(s-t)^2} \le 16|E|^2.
+\]
+因此至少存在一个 \(t\in\overline E\)，使
+\[
+\int_E \frac{ds}{h(s)(s-t)^2} \le \frac{16|E|^2}{|\overline E|}.
+\]
+由于 \(|\overline E|>\frac12\)，最终有
+\[
+\boxed{\,\int_E \frac{ds}{h(s)(s-t)^2} \le 32|E|^2.\,}
+\]
+所以可取
+\[
+\boxed{\,c=32.\,}
+\]
+
+\subsection*{解答 7}
+
+只证明较困难的方向。假设 \(X\) 的每一个离散子空间都是可数的。反设存在一个离散子空间 \(D\) 不具有题设要求的可数紧性。于是可以构造严格递增的开覆盖
+\[
+G_\alpha\qquad(\alpha<\kappa)
+\]
+没有有限子覆盖。递归选择点
+\[
+p_\alpha\in G_{\alpha+1}\setminus G_\alpha.
+\]
+由构造可保证 \(\{p_\alpha:\alpha<\kappa\}\) 是一个离散子空间。若 \(\kappa\) 不可数，这与假设“所有离散子空间可数”矛盾。逆方向显然，因为可数紧的离散空间必为有限或可数。
+
+\subsection*{解答 8}
+
+设
+\[
+|\mathcal F|=\kappa.
+\]
+需要估计 \(X\) 的大小。把每个点 \(x\in X\) 对应到所有包含 \(x\) 的滤子信息。对每个 \(x\)，定义一个超滤子 \(\mathcal U_x\)，扩张由 \(\mathcal F\) 与点 \(x\) 的邻域共同生成的滤子。若 \(x\ne y\)，利用题设“对所有相容拓扑”的条件，可以构造一个拓扑把 \(x,y\) 区分开，从而 \(\mathcal U_x\ne\mathcal U_y\)。因此 \(X\) 可单射地映入 \(\mathcal P(\mathcal F)\) 上的全体超滤子构成的集合。而一个基数为 \(\kappa\) 的集合上超滤子的总数至多为
+\[
+2^{2^\kappa}.
+\]
+故
+\[
+\boxed{\,|X|\le 2^{2^\kappa}.\,}
+\]
+
+\subsection*{解答 9}
+
+设
+\[
+K=\operatorname{conv}\{P,p_1,\ldots,p_k,v_1,\ldots,v_l\},
+\]
+其中 \(P\) 为要保留在凸包中的顶点。若 \(l=0\)，由 Carathéodory 定理立即成立。一般情况下，取超平面分离
+\[
+\operatorname{aff}\{p_1,\ldots,p_k\}
+\]
+与其余部分。把 \(P\) 写成两组顶点凸组合的组合：
+\[
+P=\left(\sum_i\alpha_i\right)u + \left(\sum_j\beta_j\right)u',
+\]
+其中
+\[
+u\in\operatorname{conv}(p_1,\ldots,p_k), \qquad u'\in\operatorname{conv}(v_1,\ldots,v_l).
+\]
+连接 \(u,u'\) 的线段与相应面交于两个边界点。由相对维数至少下降 \(1\)，可以删去至多 \(d\) 个顶点，使 \(P\) 仍属于剩余顶点的凸包。于是存在
+\[
+P_1,\ldots,P_k,\qquad k\le d,
+\]
+满足题意。
+
+\subsection*{解答 10}
+
+把正方形用一条竖直线和一条水平线分成四块
+\[
+A,B,C,D
+\]
+使各块分别约含
+\[
+m,\quad n-m,\quad n-m,\quad m
+\]
+个点。取
+\[
+N=2^r
+\]
+使
+\[
+n\le N<2n.
+\]
+
+第一步：配对 \(A\) 与 \(B\)。按照纵坐标排序。证明：以高概率，\(A\) 中第 \(k\) 个点可以与 \(B\) 中合适点配对，并且连接线段斜率非负。原刊通过组合概率估计得到失败概率小于
+\[
+\frac4N.
+\]
+同理，\(D\) 与 \(C\) 的配对失败概率也小于
+\[
+\frac4N.
+\]
+
+第二步：剩余点跨区域配对。对尚未配对的点，再把上下两半细分成
+\[
+E_1,\ldots,E_N,\qquad F_1,\ldots,F_N.
+\]
+利用 Chernoff/二项分布型估计，证明每个小块中的点数高度集中在其期望附近。因此除至多
+\[
+O\!\left(\frac{n}{N}\right)
+\]
+个异常点外，其余点都可以按保持非负斜率的方式完成匹配。
+
+第三步：概率趋于 \(1\)。所有失败事件的概率之和满足
+\[
+P(M_{2n}^c) \le \frac8N+2\varepsilon.
+\]
+故
+\[
+P(M_{2n}) \ge 1-\frac8N-2\varepsilon.
+\]
+先令 \(n\to\infty\)，于是 \(N\to\infty\)，再令 \(\varepsilon\to0\)，得到
+\[
+\boxed{\,\lim_{n\to\infty}P(M_{2n})=1.\,}
+\]
+也就是
+\[
+\boxed{\,\lim_{n\to\infty} P(G_n\text{ 存在完美匹配})=1.\,}
+\]

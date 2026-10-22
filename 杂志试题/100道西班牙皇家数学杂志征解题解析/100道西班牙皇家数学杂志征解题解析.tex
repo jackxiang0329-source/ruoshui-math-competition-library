@@ -1,0 +1,158 @@
+% !TeX program = xelatex
+% ============================================================
+% 《100 道西班牙皇家数学杂志征解题解析》
+% 编译方式: xelatex（需编译两次以生成目录）
+%   xelatex 100道西班牙皇家数学杂志征解题解析.tex
+%   xelatex 100道西班牙皇家数学杂志征解题解析.tex
+% 模板来源: elegantbook（与《未解决的数学分析和数论问题》一致）
+% ============================================================
+\documentclass[green,hang]{elegantbook}
+
+% -------- 书籍信息 --------
+\author{三千弱水}
+\date{\today}
+\zhtitle{西班牙皇家数学学会公报\\征解题解析}
+\zhend{征解栏目解析全编（2004--2026）}
+\entitle{La Gaceta de la\\Real Sociedad Matemática Española}
+\enend{Problemas Resueltos}
+\email{1511246666@qq.com}
+\version{2.0}
+\myquote{La matemática es la ciencia del orden y la medida.\\[0.5em]数学是秩序与度量的科学。\\[0.3em]——何塞·埃切加赖（José Echegaray）}
+
+% -------- 问题环境 --------
+\newtheorem{problem}{问题}[section]
+
+% -------- 常用宏 --------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cosec}{\operatorname{cosec}}
+\renewcommand{\div}{\operatorname{div}}
+
+% -------- 额外宏包 --------
+\usepackage{extarrows}
+\usepackage{cancel}
+\usepackage{graphicx}
+\newcommand{\dd}[1]{\mathrm{d}#1}
+\newcommand{\dv}[2]{\frac{\mathrm{d}#1}{\mathrm{d}#2}}
+\newcommand{\pdv}[2]{\frac{\partial#1}{\partial#2}}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+% -------- 修复 \maketitle 中未定义的 \@logo --------
+\makeatletter
+\newcommand{\@logo}{}
+% -------- 封面排版：重定义 \maketitle（外文/中文标题调小字号并分行） --------
+\renewcommand{\maketitle}{%
+\thispagestyle{empty}
+\vfill
+\vspace*{2cm}
+\begin{center}
+\color{second}
+\rule{0.8\textwidth}{2pt}\\[0.7em]
+{\LARGE \bfseries\color{main} \the\entitle}\\[0.3em]
+{\large \bfseries\color{second} \the\enend}\\[1.5em]
+{\LARGE \bfseries\color{main} \the\zhtitle}\\[0.3em]
+{\large \bfseries\color{main} \the\zhend}\\[0.7em]
+\rule{0.8\textwidth}{2pt}
+\end{center}
+\vfill
+\vskip5ex
+\centerline{\@logo}
+\begin{center}
+\begin{minipage}{0.65\textwidth}
+\indent\centering\color{bule}\@myquote
+\end{minipage}
+\end{center}
+\vfill
+\begin{flushright}
+\color{second}
+\rule{0.45\textwidth}{1pt}\\
+作者：{\color{main}\@author}\\
+时间：{\color{main}\@date}\\
+邮箱: \hyperlink{\the\email}{\the\email}\\
+\rule{0.45\textwidth}{1pt}
+\end{flushright}
+\vfill
+\begin{center}
+\color{second} 版本: \the\version
+\end{center}
+\vfil\eject
+}
+\makeatother
+
+% -------- 页眉与章标题编号 --------
+\renewcommand{\chaptername}{第 \thechapter 章}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\; #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\; #1}{}}
+\fancyhead[ER]{\color{main}\nouppercase\leftmark}
+\fancyhead[OL]{\color{main}\nouppercase\rightmark}
+
+% -------- 目录设置 --------
+\setcounter{tocdepth}{0}
+\makeatletter
+\newcommand{\buildtoc}{\tableofcontents}
+\makeatother
+
+% -------- Part 样式 --------
+\titleformat{\part}[display]
+  {\bfseries\Huge}
+  {\filcenter\color{main}\Large 第\chinese{part}部分}
+  {1ex}
+  {\color{main}\bfseries\Huge\filcenter}
+\titlespacing*{\part}{0pt}{2\baselineskip}{2\baselineskip}
+
+\begin{document}
+
+\maketitle
+\buildtoc
+
+% ============================================================
+% 译者序
+% ============================================================
+\chapter*{译者序}
+\markboth{译者序}{}
+
+\begingroup\footnotesize
+
+\setlength{\parskip}{0.25em}
+
+亲爱的读者：
+
+呈现在您面前的这本《西班牙皇家数学学会公报征解题解析》，是从《La Gaceta de la Real Sociedad Matemática Española》（《西班牙皇家数学学会公报》）的征解栏目中遴选征解题、并以人工智能（AI）辅助整理与解答而成的习题集。
+
+西班牙皇家数学学会（Real Sociedad Matemática Española，简称 RSME）成立于 1911 年，是西班牙历史最悠久、规模最大的数学学术组织。其会刊《公报》的征解栏目最富魅力：每期由编辑与读者共同出题，题材横跨数论、代数、分析与几何，许多题目出自知名数学家之手，历经检验而愈显精粹。
+
+本书缘起于编者在研读《公报》时对征解栏目的喜爱。经遴选，我们收录了自第 47 期（2004 年）至第 132 期（2026 年）征解栏目中具有代表性的题目共 550 道（个别题目因原刊未刊出解答而缺录），逐题编写解析，并据主题分门别类。
+
+\medskip
+\noindent\textbf{关于本书的编撰方式与免责声明}：本书全部题目的解析与推导主要由人工智能（AI）完成；编者（三千弱水）负责搭建整体框架与体例规范。尽管编纂中进行了多轮质检与数值验证，AI 的解答\emph{不一定完全准确}，个别题目仍可能存在错误或疏漏，书中凡标注"编者暂未掌握推导"之处即为未能确认的环节。因此本书更宜视为学习与参考资料，而非权威标准答案；读者宜独立思考、自行验证，如发现错误欢迎来信指正（邮箱：1511246666@qq.com），以便后续修订。
+
+全书按主题分为七个部分：极限与求和、积分、不等式、几何与三角、数论、方程与函数方程、恒等式·数列·组合与矩阵，覆盖分析、代数、几何、数论与组合等方向。每题按"题目—解题思路—逐步推导—验证"的体例编排，难度由浅入深；同一主题集中编排，便于比较不同解法，对数学竞赛、研究生入学考试与日常训练均有裨益。建议先独立尝试再对照解析，尤其留意关键技巧——许多题目看似繁难，实则只需一个恰当的代换、一次巧妙的放缩或一个隐蔽的恒等式。个别兼具多主题的题目按其主要方法归类；原版与更正版并存的题目一并收录并加注对照说明。
+
+最后，编者要感谢《公报》征解栏目历年编委与投稿者，是他们的智慧与慷慨成就了这一池活水；感谢 elegantbook 模板作者提供了优雅的排版工具；也感谢所有在本书编纂过程中给予鼓励与建议的朋友。
+
+愿这本小书能成为您数学旅途中的一位良伴：读题时心驰神往，解题时殚精竭虑，读解时豁然开朗——这正是数学赠予勤勉者最珍贵的礼物。
+
+\begin{flushright}
+编者：三千弱水\\[0.3em]
+邮箱：1511246666@qq.com\\[0.3em]
+2026年8月
+\end{flushright}
+
+\endgroup
+
+% ============================================================
+% 正文：主体内容（由 content.tex 录入）
+% ============================================================
+\input{content.tex}
+
+% ============================================================
+% 参考文献（按需）
+% ============================================================
+
+\end{document}

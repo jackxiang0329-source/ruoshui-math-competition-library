@@ -1,0 +1,145 @@
+\chapter{2003 年解答}
+
+第 38 届竞赛在巴特勒大学（Butler University）举行。
+
+2003 年的试卷由瓦巴学院的 Mike Axtell 教授和埃文斯维尔大学的 Joe Stickles 教授编写。
+
+\section*{S2003-1}
+(a) 由于 $(a*b)*(a*b)=a*b$（由给定性质），用 $c$ 代换 $a*b$，我们得到 $c*c=c$。
+
+(b) 由给定性质，$(a*b)*(c*y)=a*y$。利用假设，得到 $c*(c*y)=a*y$。由 (a)，可以用 $c*c$ 代换 $c$，得到
+\[
+(c*c)*(c*y)=a*y.
+\]
+最后，再次利用给定性质，得到 $c*y=a*y$。
+
+\section*{S2003-2}
+设 $p_k$ 表示在含 $2^{k}$ 名选手的比赛中，某对特定的选手相互对阵的概率。对 $k$ 归纳，$k=1$：只有 $2^{1}$ 名选手，所以 $p_1=1=\dfrac{1}{2^{k-1}}$。假设对 $k\le n$ 有 $p_k=\dfrac{1}{2^{k-1}}$。
+
+对 $k=n+1$，一名选手在第一轮遇到任何其他选手的概率是 $\dfrac{1}{2^{k+1}-1}$。他们在后续轮次相遇的概率是他们在第一轮不相遇、两人都在第一轮获胜、然后在后续轮次相遇的概率。这由
+\[
+\left(1-\frac{1}{2^{k+1}-1}\right)\left(\frac12\right)\left(\frac12\right)p_n
+\]
+给出。所以
+\begin{align*}
+p_{n+1}
+&=\frac{1}{2^{n+1}-1}+\left(1-\frac{1}{2^{n+1}-1}\right)\left(\frac12\right)\left(\frac12\right)p_n\\
+&=\frac{1}{2^{n+1}-1}+\frac{2^{n+1}-2}{2^{n+1}-1}\cdot\frac14\cdot\frac{1}{2^{n-1}}\qquad\text{由归纳假设}\\
+&=\frac{1}{2^{n+1}-1}+\frac{2^{n}-1}{2^{n}(2^{n+1}-1)}\\
+&=\frac{2^{n}+2^{n}-1}{2^{n}(2^{n+1}-1)}\\
+&=\frac{1}{2^{n}}.
+\end{align*}
+由归纳，对所有的 $k\ge1$ 有 $p_k=\dfrac{1}{2^{k-1}}$。
+
+\section*{S2003-3A}
+如果把单位圆上的五个点连起来，就得到一个正五边形。因此，长度 $a$ 与下图所示的相同。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\draw (0,0) circle (1);
+\draw (0:1) -- (72:1) -- (144:1) -- (216:1) -- (288:1) -- cycle;
+\draw (0:1) -- (144:1);
+\node[above] at (0:1) {$a$};
+\node[left] at (1,0.0) {};
+\end{tikzpicture}
+\end{center}
+
+由余弦定理，$a=\sqrt{2-2\cos72^{\circ}}$。回到给定的弦，我们得到下图：
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\draw (0:1.6) -- (144:1.6) -- (72:1.6) -- cycle;
+\node[above] at (0:1.6) {$a$};
+\node[left] at (144:1.6) {$a$};
+\node[right] at (72:1.6) {$b$};
+\end{tikzpicture}
+\end{center}
+
+再次使用余弦定理，我们得到
+\begin{align*}
+b^{2}&=2a^{2}-2a^{2}\cos108^{\circ}\\
+&=4-4\cos72^{\circ}-(4-4\cos72^{\circ})\cos108^{\circ}\\
+&=4-4\cos72^{\circ}+(4-4\cos72^{\circ})\cos72^{\circ}\\
+&=4-4\cos^{2}72^{\circ}=4\sin^{2}72^{\circ},
+\end{align*}
+所以 $b=2\sin72^{\circ}$。利用正弦定理，我们得到
+\begin{align*}
+\frac{\sin108^{\circ}}{b}&=\frac{\sin36^{\circ}}{a}\\
+\frac{\sin72^{\circ}}{2\sin72^{\circ}}&=\frac{\sin36^{\circ}}{a}\\
+a&=2\sin36^{\circ}.
+\end{align*}
+于是
+\begin{align}
+ab&=(2\sin36^{\circ})(2\sin72^{\circ})=4(2\sin18^{\circ}\cos18^{\circ})(\cos18^{\circ})\nonumber\\
+&=8\sin18^{\circ}\cos^{2}18^{\circ}\label{eq:s2003-3-1}\\
+&=8\sin18^{\circ}(1-\sin^{2}18^{\circ}).\nonumber
+\end{align}
+
+\section*{S2003-3B}
+在上面的第一幅图中，画出平分长度为 $a$ 的线段的直径，可以找到一个直角三角形，它有一个 $18^{\circ}$ 角对着边长为 $\frac12a$ 的直角边，斜边为 $b$，所以 $\sin18^{\circ}=\dfrac{a}{2b}$。在第二幅图中，画出平分长度为 $b$ 的线段的半径，得到一个 $18^{\circ}$ 角邻接边长为 $\frac12b$ 的直角边、斜边为 $1$ 的直角三角形，所以 $\cos18^{\circ}=\dfrac{b}{2}$。
+
+于是 $ab=(2b\sin18^{\circ})(2\cos18^{\circ})$，得出上面的式子 \eqref{eq:s2003-3-1}。
+
+\section*{S2003-4}
+把幻方写成一个阵列：
+\[
+\begin{pmatrix}
+a&b&c\\
+d&e&f\\
+g&h&i
+\end{pmatrix}
+\]
+则 $k=aei=beh=ceg$。所以 $a=\dfrac{k}{ei}$、$b=\dfrac{k}{eh}$、$c=\dfrac{k}{eg}$。现在，
+\[
+k=abc=\frac{k}{ei}\cdot\frac{k}{eh}\cdot\frac{k}{eig}=\frac{k^{3}}{e^{3}ghi}=\frac{k^{2}}{e^{3}},
+\]
+解出 $k$ 得 $k=e^{3}$。因此幻积 $k$ 是完全立方数，且它是中间元素 $e$ 的立方。
+
+\textbf{编者注} 另见第 40 章中 S2017-4 的另一种解答。
+
+\section*{S2003-5}
+考虑若干部分和，
+\begin{align*}
+S_3&=1+\left(\frac12-\frac13\right)\ge1\\
+S_6&=1+\left(\frac12-\frac13\right)+\frac14+\left(\frac15-\frac16\right)\ge1+\frac14\\
+S_9&=1+\left(\frac12-\frac13\right)+\frac14+\left(\frac15-\frac16\right)+\frac17+\left(\frac18-\frac19\right)\ge1+\frac14+\frac17.
+\end{align*}
+这个模式是
+\[
+S_{3n}\ge1+\frac14+\frac17+\cdots+\frac{1}{3n-2}.
+\]
+与 $\sum\dfrac{1}{n}$ 的极限比较判别法表明 $\sum\dfrac{1}{3n-2}$ 发散。因此，直接比较表明给定的级数有无限增大的部分和，从而发散。
+
+\section*{S2003-6}
+(a) 对 $n$ 归纳。对 $n=2$，
+\[
+Q^{2}=\begin{pmatrix}2&1\\1&1\end{pmatrix}=\begin{pmatrix}f_3&f_2\\f_2&f_1\end{pmatrix}.
+\]
+假设 $Q^{n}=\begin{pmatrix}f_{n+1}&f_n\\f_n&f_{n-1}\end{pmatrix}$。对 $n+1$，
+\[
+Q^{n+1}=Q^{n}Q=\begin{pmatrix}f_{n+1}&f_n\\f_n&f_{n-1}\end{pmatrix}\begin{pmatrix}1&1\\1&0\end{pmatrix}=\begin{pmatrix}f_{n+2}&f_{n+1}\\f_{n+1}&f_n\end{pmatrix}.
+\]
+所以结论成立。
+
+(b) 由 (a)，
+\[
+Q^{3n}=\begin{pmatrix}f_{3n+1}&f_{3n}\\f_{3n}&f_{3n-1}\end{pmatrix}.
+\]
+另外，
+\[
+Q^{3n}=Q^{n}Q^{n}Q^{n}=\begin{pmatrix}f_{n+1}&f_n\\f_n&f_{n-1}\end{pmatrix}^{3}.
+\]
+直接计算表明，对这个矩阵求立方时右上角元素是
+\[
+(f_{n+1}^{2}+f_n^{2})f_n+f_{n+1}f_nf_{n-1}+f_nf_{n-1}^{2}.
+\]
+把它与第一个矩阵的右上角元素相等，得到
+\begin{align*}
+f_{3n}&=(f_{n+1}^{2}+f_n^{2})f_n+f_{n+1}f_nf_{n-1}+f_nf_{n-1}^{2}\\
+&=f_{n+1}^{2}f_n+f_n^{3}+f_{n+1}f_nf_{n-1}+f_nf_{n-1}^{2}\\
+&=f_{n+1}^{2}(f_{n+1}-f_{n-1})+f_n^{3}\\
+&\quad+f_{n+1}(f_{n+1}-f_{n-1})f_{n-1}+(f_{n+1}-f_{n-1})f_{n-1}^{2}\\
+&=f_{n+1}^{3}-f_{n+1}^{2}f_{n-1}+f_n^{3}+f_{n+1}^{2}f_{n-1}\\
+&\quad-f_{n+1}f_{n-1}^{2}+f_{n+1}f_{n-1}^{2}-f_{n-1}^{3}\\
+&=f_{n+1}^{3}+f_n^{3}-f_{n-1}^{3}.
+\end{align*}

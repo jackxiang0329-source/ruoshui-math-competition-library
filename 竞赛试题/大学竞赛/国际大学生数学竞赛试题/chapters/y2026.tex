@@ -1,0 +1,633 @@
+\section{第一天（2026 年 7 月 29 日）}
+
+
+\subsection*{Problem 1}
+
+证明方程
+\[
+\cos(\cos x)=\sin(\sin x)
+\]
+无实数解。
+
+\textbf{解答.} 反设存在 $x\in\R$ 使 $\cos(\cos x)=\sin(\sin x)$。利用 $\cos t=\sin\!\bigl(\frac{\pi}{2}-t\bigr)$，可将它改写为
+\[
+\sin\!\Bigl(\frac{\pi}{2}-\cos x\Bigr)=\sin(\sin x).
+\]
+令
+\[
+A=\frac{\pi}{2}-\cos x,\qquad B=\sin x.
+\]
+由于 $\sin x,\cos x\in[-1,1]$，我们有
+\[
+A\in\Bigl[\frac{\pi}{2}-1,\frac{\pi}{2}+1\Bigr],\qquad B\in[-1,1].
+\]
+方程 $\sin A=\sin B$ 的一般解为
+\[
+A-B=2k\pi\quad\text{或}\quad A+B=(2k+1)\pi,\qquad k\in\Z.
+\]
+上述对 $A,B$ 的界迫使 $k=0$。因此要么
+\[
+\frac{\pi}{2}-\cos x=\sin x,
+\]
+要么
+\[
+\frac{\pi}{2}-\cos x=\pi-\sin x.
+\]
+整理后，这两个方程分别化为
+\[
+\sin x+\cos x=\frac{\pi}{2}\quad\text{和}\quad \sin x-\cos x=\frac{\pi}{2}.
+\]
+然而
+\[
+\sin x\pm\cos x\le\sqrt{2},
+\]
+例如由 $\sin x\pm\cos x=\sqrt{2}\,\sin\!\bigl(x\pm\frac{\pi}{4}\bigr)$ 可得。由于 $\sqrt{2}<\frac{\pi}{2}$，两个等式均不可能成立。因此方程 $\cos(\cos x)=\sin(\sin x)$ 无实数解。
+
+\vspace{8pt}
+
+\subsection*{Problem 2}
+
+设 $n$ 为正整数。假设 $A$ 和 $B$ 是元素为实数的 $n\times n$ 矩阵，满足
+\[
+A^{\top}A+BB^{\top}=AB+BA,
+\]
+其中 $X^{\top}$ 表示矩阵 $X$ 的转置。这是否蕴含 $AB=BA$？
+
+\textbf{解答.} \textbf{方案 1.} 设 $A=(a_{ij})_{i,j=1}^{n}$，$B=(b_{ij})_{i,j=1}^{n}$。对两边取迹，
+\[
+\begin{aligned}
+0&=\tr\,(A^{\top}A+BB^{\top}-AB-BA)\\
+&=\tr\,(A^{\top}A)+\tr\,(BB^{\top})-\tr\,(AB)-\tr\,(BA)\\
+&=\sum_{i,j=1}^{n}a_{ij}^{2}+\sum_{i,j=1}^{n}b_{ji}^{2}-2\sum_{i,j=1}^{n}a_{ij}b_{ji}
+=\sum_{i,j=1}^{n}(a_{ij}-b_{ji})^{2}.
+\end{aligned}
+\]
+于是对一切 $i,j$ 有 $a_{ij}=b_{ji}$，从而 $B=A^{\top}$。
+
+把 $B=A^{\top}$ 代回条件，得到
+\[
+2BA=A^{\top}A+BB^{\top}=AB+BA,
+\]
+即 $BA=AB$。所以答案是：\textbf{是}。
+
+\emph{注记.} 若 $B=A^{\top}$ 且 $AB=BA$，则 $A^{\top}A=AA^{\top}$，故 $A$ 是正规矩阵。此时
+\[
+A^{\top}A+BB^{\top}=AB+BA=2AB,
+\]
+条件自然满足。
+
+\textbf{方案 2.} 注意所求等式可写为
+\[
+(A-B^{\top})^{\top}(A-B^{\top})=AB-A^{\top}B^{\top},
+\]
+左边是 $\R$ 上对称半正定矩阵，即其特征值均为非负实数。另一方面，对右边可计算
+\[
+\tr\,(AB-A^{\top}B^{\top})=\tr\,(AB)-\tr\,(A^{\top}B^{\top})=\tr\,(AB)-\tr\,(BA)^{\top}=0.
+\]
+因此矩阵 $(A-B^{\top})^{\top}(A-B^{\top})=AB-A^{\top}B^{\top}$ 的所有非负特征值都等于 $0$；由于它是元素为实数的对称矩阵，故可对角化，因而必为零矩阵。这意味着 $A-B^{\top}=0$，即 $A=B^{\top}$。余下同方案 1 完成。
+
+\vspace{8pt}
+\subsection*{Problem 3}
+
+考虑一副标号 $1,2,\dots,n$（$n\ge 2$）的牌堆。对牌堆做一次\textbf{交替洗牌}（alternating shuffle）的方法如下：把牌堆分成两个非空叠；然后将第一叠按递增序排序，第二叠按递减序排序；最后从第一叠开始，交替地从第一叠和第二叠取牌。若某一叠取空，则另一叠剩余的牌放到末尾。问用这种方式能得到的牌堆不同终序共有多少种？
+
+\textbf{例：}设 $n=6$，第一叠为 $A=(1,3)$，第二叠为 $B=(6,5,4,2)$。则交替洗牌得到的序为 $(1,6,3,5,4,2)$。
+
+\textbf{解答.} \emph{准备.} 定义参考串 $S=ABAB\cdots$（长度为 $n$）。对第一叠的某个给定子集 $Y$，令 $S_{P}\in\{A,B\}^{n}$ 为 $P(Y)$ 的来源串（source string），即 $S_{P}$ 的第 $i$ 位为 $A$ 当且仅当 $P$ 的第 $i$ 张牌来自叠 $A$，否则为 $B$。
+
+对 $i\in\{1,2,\dots,n\}$，定义
+\[
+\mathcal{B}_{i}=\bigl\{\,P(Y)\;\bigl|\; \text{$S_{P}$ 与 $S$ 首次不同的最小下标 $j$ 等于 $i$}\,\bigr\},
+\]
+并令 $\mathcal{B}_{n+1}=\{\,P(Y)\mid S_{P}=S\,\}$（即来源串与参考串完全一致）。
+
+对每个 $i$，令 $G_{i}$ 为顶点集 $\{1,2,\dots,n\}$ 上的有向图，其中当且仅当 $P_{x}>P_{y}$ 时存在从 $x$ 到 $y$ 的边；它编码了 $\mathcal{B}_{i}$ 中所有序所共有的相对顺序结构。以下始终假设 $i<j$。
+
+\textbf{第 1 步.} 当 $j-i$ 为奇数时，$\mathcal{B}_{i}\cap\mathcal{B}_{j}=\varnothing$。
+
+考虑图 $G_{i}$ 与 $G_{j}$，考察顶点 $n-1$ 与 $n$。对奇偶性不同的 $i,j$，$G_{i}$ 与 $G_{j}$ 中 $n-1$ 与 $n$ 之间的边方向相反。若存在 $\mathcal{B}_{i}\cap\mathcal{B}_{j}$ 中的公共序，则它同时要求 $P_{n-1}>P_{n}$ 与 $P_{n-1}<P_{n}$，矛盾。
+
+\textbf{第 2 步.} 当 $j-i$ 为偶数且 $j-i>2$ 时，$\mathcal{B}_{i}\cap\mathcal{B}_{j}=\varnothing$。
+
+考虑 $G_{i}$ 与 $G_{j}$ 在顶点 $i$ 与 $i+2$ 处。由第 1 步同样的论证，这两个顶点之间的边方向相反，产生矛盾。
+
+\textbf{第 3 步.} $\mathcal{B}_{n+1}$ 与 $\mathcal{B}_{n}$ 恰有一个例外交叠。
+
+集合 $\mathcal{B}_{n+1}$ 与其他 $\mathcal{B}_{i}$ 地位相同：第 1、2 步对它同样适用，故 $\mathcal{B}_{n+1}$ 与除 $\mathcal{B}_{n-1}$ 与 $\mathcal{B}_{n}$（按奇偶性）之外的所有 $\mathcal{B}_{i}$ 不相交。事实上，$\mathcal{B}_{n+1}$ 与 $\mathcal{B}_{n}$ 恰共享一个序：由 $A=\{1,2,\dots,\lceil n/2\rceil\}$ 与 $B=\{n,n-1,\dots,\lfloor n/2\rfloor+1\}$ 产生的序列 $P=(1,n,2,n-1,\dots)$。这是因为边 $n-1\to n$ 不出现在 $G_{n+1}$ 中，故 $G_{n}$ 的图约束也得到满足。$\mathcal{B}_{n+1}$ 的其他序均不属于 $\mathcal{B}_{n}$。
+
+由第 1--3 步，$\mathcal{B}_{1}\cup\mathcal{B}_{2}\cup\cdots\cup\mathcal{B}_{n+1}=\{P(Y):Y\subseteq S\}$，且仅有的非空两两交为 $\mathcal{D}_{i}:=\mathcal{B}_{i}\cap\mathcal{B}_{i+2}$（$i=1,\dots,n-1$），以及单个例外序 $\lvert\mathcal{B}_{n}\cap\mathcal{B}_{n+1}\rvert=1$。
+
+\textbf{第 4 步.} 计算 $\lvert\mathcal{B}_{i}\rvert$。
+
+图 $G_{i}$ 由两条有向路径（``竹竿''）构成。由于每个 $\mathcal{B}_{i}$ 编码了来源串在位置 $i$ 处首次偏离 $S$ 的所有子集 $Y$，竹竿的长度取决于 $i$ 的奇偶性：
+\begin{itemize}
+\item 若 $i$ 为奇数：$\lvert\mathcal{B}_{i}\rvert=\dbinom{n}{(i-1)/2}$，
+\item 若 $i$ 为偶数：$\lvert\mathcal{B}_{i}\rvert=\dbinom{n}{n-i/2+1}$。
+\end{itemize}
+由于所有 $\mathcal{B}_{i}$（$i=1,\dots,n+1$）合起来划分离散开所有 $2^{n}$ 个子集的来源串编码，我们有
+\[
+\sum_{i=1}^{n+1}\lvert\mathcal{B}_{i}\rvert=2^{n}.
+\]
+
+\textbf{第 5 步.} 计算交叠 $\lvert\mathcal{D}_{i}\rvert$（$\mathcal{D}_{i}=\mathcal{B}_{i}\cap\mathcal{B}_{i+2}$）。
+
+由第 1、2 步，$i\ne j$ 时 $\mathcal{D}_{i}\cap\mathcal{D}_{j}=\varnothing$。考虑 $G_{i}$ 与 $G_{i+2}$ 的并图 $G'$。对奇数 $i$，图 $G'$ 除新增边 $i\to i+1$ 与 $i+1\to i+2$（它们确定了 $(i+1)/2$ 个顶点的相对顺序）之外几乎与 $G_{i+2}$ 相同。去掉这些确定的顶点后，剩下两根竹竿，其中一根有 $(i-1)/2$ 个顶点。故对奇数 $i$，
+\[
+\lvert\mathcal{D}_{i}\rvert=\dbinom{n-(i+1)/2}{(i-1)/2}.
+\]
+代入 $i=2h+1$ 得 $\lvert\mathcal{D}_{i}\rvert=\dbinom{n-1-h}{h}$。对偶数 $i=2h+2$ 的类似论证给出
+\[
+\lvert\mathcal{D}_{i}\rvert=\dbinom{n-2-h}{h}.
+\]
+
+\textbf{第 6 步.} 汇总答案。
+
+由容斥原理，
+\[
+N(n)=\sum_{i=1}^{n+1}\lvert\mathcal{B}_{i}\rvert-1-\sum_{i=1}^{n-1}\lvert\mathcal{D}_{i}\rvert,
+\]
+其中 $-1$ 对应第 3 步中 $\lvert\mathcal{B}_{n}\cap\mathcal{B}_{n+1}\rvert=1$ 的单个例外交叠。
+
+$\lvert\mathcal{B}_{i}\rvert$ 之和等于 $2^{n}$（第 4 步）。
+
+奇数下标 $\mathcal{D}_{i}$（$i=1,3,5,\dots$）之和：$n$ 为奇数时等于 $F_{n}-1$，$n$ 为偶数时等于 $F_{n}$。类似地，偶数下标 $\mathcal{D}_{i}$（$i=2,4,6,\dots$）之和：$n$ 为奇数时等于 $F_{n-1}$，$n$ 为偶数时等于 $F_{n-1}-1$。
+
+两种情况的总和均为
+\[
+\sum_{i=1}^{n-1}\lvert\mathcal{D}_{i}\rvert=F_{n}+F_{n-1}-1=F_{n+1}-1.
+\]
+因此
+\[
+N(n)=2^{n}-1-(F_{n+1}-1)=2^{n}-F_{n+1},
+\]
+其中 $F_{n+1}=F_{n}+F_{n-1}$ 是第 $n+1$ 个斐波那契数（$F_{1}=F_{2}=1$）。
+
+\vspace{8pt}
+\subsection*{Problem 4}
+
+设 $x_{1}>0$。由递推
+\[
+x_{n+1}=\arctan\!\Bigl(\frac{x_{1}+x_{2}+\cdots+x_{n}}{n}\Bigr)\qquad(n\ge 1)
+\]
+定义数列 $\{x_{n}\}$。求极限
+\[
+\lim_{n\to\infty}\frac{x_{n}}{\sqrt{\ln n}},
+\]
+其中 $\ln x$ 表示 $x$ 的自然对数。
+
+\textbf{解答.} 设 $y_{n}=\dfrac{x_{1}+x_{2}+\cdots+x_{n}}{n}$。则我们有递推关系：
+\begin{equation}\tag{1}
+y_{n+1}=\frac{n\,y_{n}+x_{n+1}}{n+1}.
+\end{equation}
+其中 $x_{n+1}=\arctan y_{n}$。由数学归纳法，对所有正整数 $n$ 有 $x_{n}>0$。
+
+由于对所有 $t>0$ 有 $\arctan t<t$，故 $x_{n+1}=\arctan y_{n}<y_{n}$。代入式 (1)：
+\[
+y_{n+1}<\frac{n\,y_{n}+y_{n}}{n+1}=\frac{(n+1)y_{n}}{n+1}=y_{n},
+\]
+即 $\{y_{n}\}$ 严格递减。又 $y_{n}>0$，由单调收敛定理，$\{y_{n}\}$ 收敛。记 $\displaystyle\lim_{n\to\infty}y_{n}=y$。
+
+此外，由 $y_{n}>y_{n+1}$，
+\[
+x_{n+1}=\arctan y_{n}>\arctan y_{n+1}=x_{n+2},
+\]
+故 $\{x_{n}\}$ 亦严格递减且有下界 $0$。由单调收敛定理，$\{x_{n}\}$ 收敛。记 $\displaystyle\lim_{n\to\infty}x_{n}=x$。
+
+对递推两边取极限：
+\[
+x=\lim_{n\to\infty}x_{n+1}=\lim_{n\to\infty}\arctan\!\Bigl(\frac{x_{1}+x_{2}+\cdots+x_{n}}{n}\Bigr)=\arctan y.
+\]
+显然 $y=x$。由极限保持不等式，$x\ge 0$。若 $x>0$，则
+\[
+x=\arctan y=\arctan x<x,
+\]
+矛盾。因此 $x=0$，从而 $y=0$。
+
+注意
+\[
+\frac{x_{n+1}}{y_{n}}=\frac{\arctan y_{n}}{y_{n}}\to 1\qquad(n\to\infty),
+\]
+所以当 $n\to\infty$ 时 $x_{n}$ 与 $y_{n}$ 是等价无穷小。
+
+由 Stolz--Cesàro 定理（$\infty/\infty$ 型）：
+\[
+\lim_{n\to\infty}\frac{1/x_{n}^{2}}{\ln n}
+=\lim_{n\to\infty}\frac{1/y_{n}^{2}}{\ln n}
+=\lim_{n\to\infty}\frac{\dfrac{1}{y_{n+1}^{2}}-\dfrac{1}{y_{n}^{2}}}{\ln(n+1)-\ln n}.
+\]
+化简分子：
+\[
+\frac{1}{y_{n+1}^{2}}-\frac{1}{y_{n}^{2}}
+=\frac{y_{n}^{2}-y_{n+1}^{2}}{y_{n}^{2}y_{n+1}^{2}}
+=\frac{(y_{n}-y_{n+1})(y_{n}+y_{n+1})}{y_{n}^{2}y_{n+1}^{2}}.
+\]
+当 $n\to\infty$ 时 $y_{n+1}\sim y_{n}$，故 $y_{n}+y_{n+1}\sim 2y_{n}$，$y_{n}^{2}y_{n+1}^{2}\sim y_{n}^{4}$。
+
+对分母：
+\[
+\ln(n+1)-\ln n=\ln\!\Bigl(1+\frac{1}{n}\Bigr)\sim\frac{1}{n}\qquad(n\to\infty).
+\]
+于是
+\[
+\lim_{n\to\infty}\frac{\dfrac{1}{y_{n+1}^{2}}-\dfrac{1}{y_{n}^{2}}}{\ln(n+1)-\ln n}
+=\lim_{n\to\infty}\frac{(y_{n}-y_{n+1})\cdot 2y_{n}}{y_{n}^{4}}\cdot n
+=2\lim_{n\to\infty}\frac{n\,(y_{n}-y_{n+1})}{y_{n}^{3}}.
+\]
+现在计算 $y_{n}-y_{n+1}$：
+\[
+y_{n}-y_{n+1}=y_{n}-\frac{n\,y_{n}+x_{n+1}}{n+1}
+=\frac{(n+1)y_{n}-n\,y_{n}-x_{n+1}}{n+1}
+=\frac{y_{n}-x_{n+1}}{n+1}
+=\frac{y_{n}-\arctan y_{n}}{n+1}.
+\]
+代回极限：
+\[
+2\lim_{n\to\infty}\frac{n\cdot\dfrac{y_{n}-\arctan y_{n}}{n+1}}{y_{n}^{3}}
+=2\lim_{n\to\infty}\frac{n}{n+1}\cdot\frac{y_{n}-\arctan y_{n}}{y_{n}^{3}}.
+\]
+由于 $n\to\infty$ 时 $\frac{n}{n+1}\to 1$，并利用当 $t\to 0^{+}$ 时的泰勒展开 $t-\arctan t\sim\frac{t^{3}}{3}$：
+\[
+2\lim_{t\to 0^{+}}\frac{t-\arctan t}{t^{3}}=2\cdot\frac{1}{3}=\frac{2}{3}.
+\]
+因此
+\[
+\lim_{n\to\infty}\frac{1/x_{n}^{2}}{\ln n}=\frac{2}{3},
+\]
+并得出结论
+\[
+\lim_{n\to\infty}\frac{x_{n}}{\sqrt{\ln n}}=\sqrt{\frac{3}{2}}=\frac{\sqrt{6}}{2}.
+\]
+
+\vspace{8pt}
+\subsection*{Problem 5}
+
+证明存在常数 $C>0$，使得对每一对正整数 $A,B$，都存在实系数多项式 $p(x)$，满足
+\[
+p(0)^{2}>\sum_{i=1}^{A}p(-i)^{2}+\sum_{i=1}^{B}p(i)^{2}
+\]
+且
+\[
+\deg p<C\sqrt{AB}.
+\]
+
+\textbf{解答.} 不失一般性，假设 $A\ge B$。
+
+设 $k$ 为一个奇数整数，满足 $7\sqrt{AB}\le k\le 7\sqrt{AB}+2$，并考虑切比雪夫多项式 $T_{k}(x)$。
+
+令 $\omega=\arccos\dfrac{A-B}{A+B}$，并令 $u_{0}=\cos\omega_{0}$ 为 $T_{k}(x)$ 在区间 $\bigl[-1,\frac{A-B}{A+B}\bigr]$ 内的最大根。由于 $k$ 为奇数，有 $T_{k}(0)=0$，故 $u_{0}\ge 0$。此外，$\omega\le\omega_{0}<\omega+\frac{\pi}{k}$。
+
+所求多项式构造为
+\[
+p(x)=\frac{T_{k}\!\Bigl(u_{0}+\dfrac{1+u_{0}}{A}x\Bigr)}{x}.
+\]
+注意对所有 $x\in[-A,B]$，
+\[
+u_{0}+\frac{1+u_{0}}{A}x\;\ge\;u_{0}+\frac{1+u_{0}}{A}(-A)=-1
+\]
+且
+\[
+u_{0}+\frac{1+u_{0}}{A}x\;\le\;\frac{A-B}{A+B}+\frac{1+\frac{A-B}{A+B}}{A}\,B=1.
+\]
+因此，对 $x\in[-A,B]$ 有
+\[
+\Bigl\lvert T_{k}\!\Bigl(u_{0}+\frac{1+u_{0}}{A}x\Bigr)\Bigr\rvert\le 1\quad\text{且}\quad |p(x)|\le\frac{1}{|x|},
+\]
+于是
+\[
+\sum_{i=1}^{A}|p(-i)|^{2}+\sum_{i=1}^{B}|p(i)|^{2}<2\sum_{i=1}^{\infty}\frac{1}{i^{2}}=\frac{\pi^{2}}{3}<4.
+\]
+为了估计 $p(0)$，注意到
+\[
+|p(0)|=\frac{1+u_{0}}{A}\,|T'_{k}(u_{0})|\ge\frac{1}{A}|T'_{k}(u_{0})|.
+\]
+由 $\cos(kt)=T_{k}(\cos t)$ 得
+\[
+-k\sin(kt)=T'_{k}(\cos t)\cdot(-\sin t),
+\]
+故
+\[
+T'(u_{0})=T'(\cos\omega_{0})=\frac{k\sin(k\omega_{0})}{\sin\omega_{0}}=\pm\frac{k}{\sin\omega_{0}}.
+\]
+由于 $\omega_{0}\le\min\!\bigl(\omega+\frac{\pi}{k},\frac{\pi}{2}\bigr)$，
+\[
+\sin\omega_{0}<\sin\Bigl(\omega+\frac{\pi}{k}\Bigr)\le\sqrt{1-\cos^{2}\omega}+\frac{\pi}{7\sqrt{AB}}
+=\sqrt{1-\Bigl(\frac{A-B}{A+B}\Bigr)^{2}}+\frac{\pi}{7\sqrt{AB}}
+=\frac{2\sqrt{AB}}{A+B}+\frac{\pi}{7\sqrt{AB}}
+<3\sqrt{\frac{B}{A}}.
+\]
+因此
+\[
+|p(0)|\ge\frac{1}{A}|T'_{k}(u_{0})|
+=\frac{1}{A}\cdot\frac{k}{\sin\omega_{0}}
+>\frac{7\sqrt{AB}}{A}\cdot\frac{1}{3\sqrt{B/A}}>2,
+\]
+所以确有
+\[
+|p(0)|^{2}>4>\sum_{i=1}^{A}|p(-i)|^{2}+\sum_{i=1}^{B}|p(i)|^{2}.
+\]
+$p$ 的次数为
+\[
+\deg p=k-1<7\sqrt{AB}+1\le 8\sqrt{AB}.
+\]
+所以 $C=8$ 合适。
+
+\section{第二天（2026 年 7 月 30 日）}
+
+
+\subsection*{Problem 6}
+
+\begin{enumerate}
+\item[(a)] 是否存在可微函数 $f:\R\to\R$，使得对每个 $x\in\R$ 有
+\[
+f'(f(x))=x?
+\]
+\item[(b)] 是否存在可微函数 $f:\R\to\R$，使得对每个 $x\in\R$ 有
+\[
+f'(f(x))=|x|?
+\]
+\end{enumerate}
+
+\textbf{解答.}
+\textbf{(a)} 不存在这样的函数。给定的恒等式蕴含 $f$ 是单射。由于 $f$ 可微从而连续，故它也是严格单调的，这意味着 $f'(x)$ 不可能同时取负值与正值。后者显然与给定恒等式矛盾，因此这样的函数不存在。
+
+\textbf{(b)} 我们将构造一个这样的函数的例子。自然的想法是寻找形如
+\[
+f(x)=k|x|^{a}
+\]
+的函数，其中 $k>0$，当 $a>1$ 时它可微，且对任意 $x\in\R$ 有 $f'(x)=(ka)\,\mathrm{sign}(x)\,|x|^{a-1}$。由于对每个 $x\in\R$ 有 $f(x)\ge 0$，我们看到
+\[
+f'(f(x))=(ka)\,(k|x|^{a})^{a-1}=a\,k^{a}\,|x|^{a^{2}-a}
+\]
+对一切 $x\in\R$ 成立。因此我们只需选取
+\[
+a=\frac{\sqrt{5}+1}{2}>1,
+\]
+它满足二次方程 $a^{2}-a=1$，从而对一切 $x\in\R$ 有 $|x|^{a^{2}-a}=|x|$；再取
+\[
+k=a^{-1/a},
+\]
+使得 $a\,k^{a}=1$。
+
+\vspace{8pt}
+\subsection*{Problem 7}
+
+对连续函数 $f:[0,1]\to\R$，令 $S(f)$ 为平面中连接点 $(x,0)$ 与 $(f(x),1)$ 的所有直线段之并，其中 $x\in[0,1]$。令 $A(f)$ 为 $S(f)$ 的面积。求在所有连续 $f$ 上 $A(f)$ 的下确界。
+
+\textbf{解答.} 对 $s\in[0,1]$ 定义
+\[
+f_{s}(x)=x+s\,(f(x)-x).
+\]
+则点 $(f_{s}(x),s)$ 落在连接 $(x,0)$ 与 $(f(x),1)$ 的直线段上，故它属于 $S(f)$。由于 $f_{s}$ 连续，由中值定理，连接 $(f_{s}(0),s)$ 与 $(f_{s}(1),s)$ 的直线段（可能退化为一点）位于 $S(f)$ 内。因此 $S(f)$ 的面积至少为
+\[
+\int_{0}^{1}|f_{s}(1)-f_{s}(0)|\,ds=\int_{0}^{1}|1-cs|\,ds,
+\]
+其中 $c=f(0)-f(1)+1$。后者这个积分，当 $c\le 1$ 时为 $1-c/2$，当 $c\ge 1$ 时为 $c/2+1/c-1$。在第一种情形最小值为 $1/2$（在 $c=1$ 处取得）；在第二种情形为 $\sqrt{2}-1<1/2$（在 $c=\sqrt{2}$ 处取得）。故 $S(f)$ 的面积最小值为 $\sqrt{2}-1$，例如当 $f(x)=(1-\sqrt{2})x$ 时可取到，因为此时 $S(f)$ 恰为连接 $(f_{s}(0),s)$ 与 $(f_{s}(1),s)$ 的所有直线段之并。
+
+\vspace{8pt}
+\subsection*{Problem 8}
+
+设 $n\ge 5$，并假设 $A=(a_{ij})$ 是实对称 $n\times n$ 矩阵，满足
+\[
+a_{ii}=0
+\]
+且
+\[
+a_{ij}\in\{-1,1\}\quad\text{当}\ i\ne j.
+\]
+假设 $A$ 的任意两行不同向量的标量积均取相同值。设 $\lambda_{1},\dots,\lambda_{n}$ 为 $A$ 的特征值。证明
+\[
+\sum_{i=1}^{n}|\lambda_{i}|\ge 2n-2,
+\]
+并确定所有使等号成立的矩阵。
+
+\textbf{解答.} 设 $c$ 为任意两行不同的公共标量积，并令 $J$ 为全 1 矩阵。由于每行的平方范数为 $n-1$，任意两行不同的标量积为 $c$，我们有
+\begin{equation}\tag{1}
+A^{2}=(n-1-c)I+cJ.
+\end{equation}
+右边矩阵的特征值为
+\[
+(n-1)(c+1)\quad\text{和}\quad n-1-c\quad(\text{重数 }n-1).
+\]
+由于 $A$ 实对称，矩阵 $A^{2}$ 半正定。故 $A^{2}$ 的所有特征值非负，从而 $c\ge -1$。此外，对 $i\ne j$，
+\[
+c=\sum_{k=1}^{n}a_{ik}a_{jk}=\sum_{k\ne i,j}a_{ik}a_{jk}\le n-2,
+\]
+因为被略去的两项为零，而其余每项至多为 1。因此
+\[
+-1\le c\le n-2.
+\]
+由于 $A^{2}$ 的特征值为 $\lambda_{1}^{2},\dots,\lambda_{n}^{2}$，我们得到
+\begin{equation}\tag{2}
+\sum_{i=1}^{n}|\lambda_{i}|=\sqrt{(n-1)(c+1)}+(n-1)\sqrt{n-1-c}.
+\end{equation}
+式 (2) 的右边作为 $c$ 在区间 $[-1,n-2]$ 上的函数是凹的，因此其最小值在某个端点处取得。在两个端点处的值分别为
+\[
+(n-1)\sqrt{n}\quad\text{和}\quad 2n-2.
+\]
+由于 $n\ge 5$，有 $(n-1)\sqrt{n}>2n-2$，从而
+\[
+\sum_{i=1}^{n}|\lambda_{i}|\ge 2n-2.
+\]
+等号仅当 $c=n-2$ 时可能。由式 (1)，
+\[
+A^{2}=I+(n-2)J.
+\tag{3}
+\]
+由此可知 $A$ 与 $J$ 交换，故 $A\mathbf{1}=r\mathbf{1}$ 对某实数 $r$ 成立，其中 $\mathbf{1}$ 为全 1 向量。将式 (3) 作用于 $\mathbf{1}$ 得
+\[
+r^{2}\mathbf{1}=A^{2}\mathbf{1}=(n-1)^{2}\mathbf{1},
+\]
+故 $r=\pm(n-1)$。由于每行恰好含有 $n-1$ 个等于 $\pm 1$ 的项，其和能等于 $\pm(n-1)$ 仅当该行的所有非对角元都相等。因此每一行完全由 $1$ 组成，或完全由 $-1$ 组成。由对称性，所有行符号相同，因此
+\[
+A=J-I\quad\text{或}\quad A=I-J.
+\]
+反之，这两个矩阵的谱分别为
+\[
+\{n-1,-1,\dots,-1\}\quad\text{和}\quad \{-(n-1),1,\dots,1\},
+\]
+且两种情况特征值绝对值之和均为 $2n-2$。
+
+\vspace{8pt}
+\subsection*{Problem 9}
+
+设 $a_{1},a_{2},\dots$ 为无穷正实数序列，满足
+\[
+a_{1}+a_{2}+\cdots+a_{2n-1}=a_{n}^{2}
+\]
+对所有正整数 $n$ 成立。证明对所有正整数 $n$ 有 $a_{n}\ge 2n-1$。
+
+\textbf{解答.} \textbf{方案 1.} 将条件用于 $n=1$ 得 $a_{1}=1$，故当 $n=1$ 时欲证不等式成立。记 $\delta_{n}=a_{n+1}-a_{n}$。称下标 $i$ 为\textbf{正则的}（regular），若 $a_{i+1}\ge 2i+1$；否则称 $i$ 为非正则的（irregular）。
+
+我们的目标是证明所有下标都是正则的。
+
+称我们的序列是 $\mu$-好（$\mu$-good）的，若对所有非正则下标 $i$ 都有 $\delta_{i}\ge\mu$。我们将证明序列对一切 $\mu<2$ 都是 $\mu$-好的。由此即得欲证不等式；事实上，若不然，取最小的非正则下标 $n$，则
+\[
+a_{n+1}-a_{n}<(2n+1)-(2n-1)=2,
+\]
+故序列对某个 $\mu<2$ 不会是 $\mu$-好的。
+
+注意到
+\[
+a_{n+1}^{2}-a_{n}^{2}=a_{2n}+a_{2n+1}>0,
+\]
+故对所有 $n$ 有 $a_{n+1}>a_{n}$，从而序列是 $0$-好的。
+
+现在欲证结论可由下面的断言推出。
+
+\textbf{断言.} 若序列 $(a_{n})$ 对某个 $0\le\mu<2$ 是 $\mu$-好的，则它对 $\nu=\frac{\mu}{2}+1$ 也是 $\nu$-好的。
+
+\textbf{证明.} 考虑任意非正则下标 $n$。注意到对每个 $k>n+1$ 有
+\[
+a_{k}-a_{n+1}\ge (k-n-1)\mu;
+\]
+事实上，若下标 $n+1,n+2,\dots,k-1$ 全为非正则的，则由 $(a_{n})$ 是 $\mu$-好的即得此式。否则，设 $i$ 为不超过 $k-1$ 的最大正则下标。则
+\[
+a_{k}-a_{n+1}=(a_{k}-a_{i+1})+(a_{i+1}-a_{n+1})\ge \mu(k-i-1)+\bigl((2i+1)-(2n+1)\bigr)=\mu(k-i-1)+2(i-n)>\mu(k-n-1),
+\]
+如所欲证。
+
+因此，
+\[
+\delta_{n}(2a_{n+1}-\delta_{n})=a_{n+1}^{2}-a_{n}^{2}=a_{2n}+a_{2n+1}\ge 2a_{n+1}+(2n-1)\mu,
+\]
+这个不等式容易推出 $\delta_{n}>1$，故特别地 $a_{n+1}>2$。于是函数 $f(x)=x(2a_{n+1}-x)$ 在 $x\in[0,2]$ 上递增，为了证明 $\delta_{n}\ge\nu$，只需证明 $f(\nu)\le 2a_{n+1}+(2n-1)\mu$。此不等式可改写为
+\[
+\mu a_{n+1}-\Bigl(\frac{\mu}{2}+1\Bigr)^{2}\le (2n-1)\mu
+\iff \mu(a_{n+1}-2n-1)\le\Bigl(\frac{\mu}{2}-1\Bigr)^{2}.
+\]
+最后一个不等式成立，因为其左边为负而右边为正。
+
+\vspace{4pt}
+\textbf{方案 2.} 首先，证明欲证不等式渐近地成立，即
+
+\textbf{引理.} $\displaystyle\liminf_{n\to\infty}\frac{a_{n}}{2n-1}\ge 1$。
+
+\textbf{证明.} 记该下极限为 $A$。显然序列单调递增。于是
+\[
+a_{n}^{2}=a_{1}+a_{2}+\cdots+a_{2n-1}\ge n\,a_{n},
+\]
+故 $A\ge\frac{1}{2}>0$。
+
+设 $\varepsilon>0$。对所有充分大的 $n$ 有 $a_{n}\ge(A-\varepsilon)(2n-1)$。于是由不等式
+\[
+a_{n}^{2}=a_{1}+a_{2}+\cdots+a_{2n-1}\ge(A-\varepsilon)(1+3+\cdots+4n-3)+O(1)=(A-\varepsilon)(2n-1)^{2}+O(1)
+\]
+得 $A^{2}\ge A-\varepsilon$。令 $\varepsilon\to 0$，得 $A\ge 1$。
+
+作代换 $b_{n}=a_{n}-(2n-1)$。递推关系化为
+\[
+b_{n}\bigl(b_{n}+2(2n-1)\bigr)=b_{1}+\cdots+b_{2n-1},
+\]
+且引理蕴含 $\displaystyle\liminf_{n\to\infty}\frac{b_{n}}{2n-1}\ge 0$。考虑 $\displaystyle B=\inf_{n}\frac{b_{n}}{2n-1}$。若 $B<0$，则下确界在某个 $k\in\N$ 处取得，即 $b_{k}=B(2k-1)$（否则与引理矛盾）。则
+\[
+B(B+2)(2k-1)^{2}=b_{k}\bigl(b_{k}+2(2k-1)\bigr)=b_{1}+\cdots+b_{2k-1}>B(1+3+\cdots+4k-3)=B(2k-1)^{2}.
+\]
+由此得 $B<-1$。另一方面，$a_{n}>0$ 蕴含 $B>-1$，矛盾。
+
+\vspace{4pt}
+\textbf{方案 2（Dan Carmon）.} 首先观察 $a_{1}=a_{1}^{2}$，由正性得 $a_{1}=1$。由此可得
+\[
+a_{n}^{2}=\sum_{i=1}^{2n-1}a_{i}\ge a_{1}=1,
+\]
+故对每个 $n$ 有 $a_{n}\ge 1=(2n-1)^{0}$。再次运用同一技巧给出
+\[
+a_{n}^{2}=\sum_{i=1}^{2n-1}a_{i}\ge 2n-1,
+\]
+故 $a_{n}\ge\sqrt{2n-1}=(2n-1)^{1/2}$。如此反复运用这一技巧，我们将通过对 $m$ 归纳证明下面的断言：
+
+\textbf{断言.} 设 $m\ge 0$，并令 $c_{m}=1-2^{-m}$。则存在常数 $C_{m}>0$，使得对所有 $n\ge 1$ 有
+\[
+a_{n}\ge C_{m}(2n-1)^{c_{m}}.
+\]
+此外，我们将得到 $C_{m}$ 的递推关系，并证明 $\displaystyle\lim_{m\to\infty}C_{m}=1$。于是将得到
+\[
+a_{n}\ge\lim_{m\to\infty}C_{m}(2n-1)^{c_{m}}=2n-1,
+\]
+正如我们所要求证的。
+
+\textbf{证明.} 我们已经建立了 $m=0,1$（$c_{0}=0$，$c_{1}=1/2$）的情形，且 $C_{0}=C_{1}=1$。设 $m\ge 1$，并假设对每个 $n$ 有 $a_{n}\ge C_{m}(2n-1)^{c_{m}}$。为简洁起见，记 $c=c_{m}$，$C=C_{m}$。由于 $c<1$，函数 $x^{c}$ 是凹的，因此
+\[
+x^{c}\ge\frac{1}{2}\int_{x-1}^{x+1}t^{c}\,dt.
+\]
+于是
+\[
+\begin{aligned}
+a_{n}^{2}
+&=\sum_{k=1}^{2n-1}a_{k}
+\ge C\sum_{k=1}^{2n-1}(2k-1)^{c}
+\ge\frac{C}{2}\sum_{k=1}^{2n-1}\int_{2k-2}^{2k}t^{c}\,dt
+=\frac{C}{2}\int_{0}^{4n-2}t^{c}\,dt\\
+&=\frac{C}{2}\cdot\frac{(4n-2)^{c+1}}{c+1}
+=\frac{2^{c}C}{1+c}(2n-1)^{1+c}.
+\end{aligned}
+\]
+回忆 $c=c_{m}=1-2^{-m}$，故 $\frac{1+c}{2}=c_{m+1}$。对上述不等式两边开平方得
+\begin{equation}\tag{1}
+a_{n}\ge\sqrt{\frac{2^{-2^{-m}}}{1-2^{-m-1}}}\,C_{m}\cdot(2n-1)^{c_{m+1}},
+\end{equation}
+这就完成了归纳步骤，其中
+\[
+C_{m+1}=\sqrt{B_{m}}\,C_{m},\qquad B_{m}=\frac{2^{-2^{-m}}}{1-2^{-m-1}}.
+\]
+注意 $m\to\infty$ 时 $B_{m}\to 1$（因为 $2^{-m}\to 0$），而序列 $C_{m}$ 是通过反复对前一项与 $B_{m}$ 的项取几何平均得到的。众所周知（微积分 1 的标准习题），这蕴含 $C_{m}$ 也收敛到与 $B_{m}$ 相同的极限，正如我们所声称的。这可以直接用极限运算证明；另一方法是把 Cesàro 定理应用于几何均值序列 $D_{k}$，其定义为 $D_{1}=C_{1}$，$D_{k}=B_{\lceil\log_{2}k\rceil}$（即前几项为 $C_{1},B_{1},B_{2},B_{2},B_{3},B_{3},B_{3},B_{3},B_{4},\dots$），它显然与 $B_{m}$ 有相同极限，而每个 $C_{m}$ 恰是 $D_{k}$ 的前 $2^{m-1}$ 项的几何平均。
+
+\vspace{8pt}
+\subsection*{Problem 10}
+
+一个边长为 $d>0$ 的\textbf{无限棋盘}（infinite chessboard）是这样得到的：把边长为 $d$ 的无限方形网格的方块内部按通常棋盘图案交替染成白黑。属于网格线的点没有任何颜色，且网格可在平面内任意平移和旋转。
+
+是否对平面内任意有限点集 $p_{1},\dots,p_{n}$，都存在 $d\in(0,1)$ 和边长为 $d$ 的无限棋盘，使得所有点 $p_{i}$ 都落在白色方块内？
+
+\textbf{解答.} 我们证明命题为真。
+
+标准的\textbf{一维 Dirichlet 逼近定理}说：对每个实数 $\alpha$ 和正整数 $Q$，存在整数 $p,q$，满足 $1\le q\le Q$ 且 $|q\alpha-p|<1/Q$。我们需要其\textbf{同时}形式，有时称为多维 Dirichlet 逼近。它在这里的作用是使用同一个乘子 $K$ 同时逼近所有坐标：
+
+\textbf{引理.} 对实数 $\alpha_{1},\dots,\alpha_{m}$ 和正整数 $Q$，存在整数 $K$ 满足 $1\le K\le Q^{m}$，使得对适当的整数 $p_{1},\dots,p_{m}$ 有
+\[
+|K\alpha_{j}-p_{j}|<\frac{1}{Q}\qquad(j=1,\dots,m).
+\]
+
+\textbf{证明.} 考虑 $Q^{m}+1$ 个点
+\[
+\bigl(\{k\alpha_{1}\},\dots,\{k\alpha_{m}\}\bigr)\in[0,1)^{m},\qquad k=0,1,\dots,Q^{m}.
+\]
+把 $[0,1)^{m}$ 分成 $Q^{m}$ 个边长 $1/Q$ 的半开立方体。由鸽巢原理，$Q^{m}+1$ 个点中有两个落在同一个立方体内；记它们的下标为 $k<\ell$。取 $K=\ell-k$，逐坐标相减即得满足所需不等式的整数 $p_{1},\dots,p_{m}$，引理得证。
+
+设点为 $(x_{1},y_{1}),\dots,(x_{N},y_{N})$，并把引理用于 $m=2N$、$Q=5$。我们得到一个整数 $1\le K\le 5^{2N}$ 以及整数 $p_{i},q_{i}$，使得
+\[
+|Kx_{i}-p_{i}|<\frac{1}{5},\qquad |Ky_{i}-q_{i}|<\frac{1}{5}\qquad(i=1,\dots,N).
+\]
+于是，在乘以同一个整数 $K$ 之后，每个坐标都“接近”一个整数。
+
+\vspace{4pt}
+取一个轴对齐的棋盘，边长为
+\[
+d=\frac{1}{2K}\le\frac{1}{2}<1,
+\]
+并在每个坐标方向平移 $d/2$，即使得原点是一个方块的中心，并把这个方块染白。于是网格线满足
+\[
+\frac{x}{d}+\frac{1}{2}\in\Z,\qquad \frac{y}{d}+\frac{1}{2}\in\Z,
+\]
+而不属于任何网格线的点 $(x,y)$ 当且仅当
+\[
+\left\lfloor\frac{x}{d}+\frac{1}{2}\right\rfloor+\left\lfloor\frac{y}{d}+\frac{1}{2}\right\rfloor\equiv 0\pmod 2
+\]
+时为白色。
+
+把 $Kx_{i}$ 写成 $Kx_{i}=p_{i}+\delta_{i}$ 的形式，其中 $|\delta_{i}|<1/5$。取 $d=1/(2K)$ 使主项 $2p_{i}$ 为偶数，而平移 $d/2$ 使小的误差保持在同一个方块内。事实上，
+\[
+\frac{x_{i}}{d}+\frac{1}{2}=2Kx_{i}+\frac{1}{2}=2p_{i}+2\delta_{i}+\frac{1}{2}=2p_{i}+\underbrace{2\delta_{i}+\frac{1}{2}}_{=:\varepsilon_{i}}.
+\]
+由于 $|2\delta_{i}|<2/5$，有
+\[
+0<\varepsilon_{i}<1,
+\]
+故
+\[
+\left\lfloor\frac{x_{i}}{d}+\frac{1}{2}\right\rfloor=2p_{i},
+\]
+它是偶数。同样的论证给出
+\[
+\left\lfloor\frac{y_{i}}{d}+\frac{1}{2}\right\rfloor=2q_{i},
+\]
+也是偶数。因此两个方块编号之和为偶数，故每个点都落在白色方块内。严格不等式 $0<\varepsilon_{i}<1$ 还表明没有点落在网格线上。

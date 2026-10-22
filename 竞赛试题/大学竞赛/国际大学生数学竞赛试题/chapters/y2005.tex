@@ -1,0 +1,406 @@
+% ===================== 2005 年 =====================
+% 保加利亚布拉戈耶夫格拉德（Blagoevgrad, Bulgaria）
+
+\section{第一天}
+
+\subsection*{Problem 1}
+设 $A$ 是 $n\times n$ 矩阵，其第 $(i,j)$ 项对一切 $i,j=1,2,\dots,n$ 为 $i+j$。$A$ 的秩是多少？
+
+\textbf{解答 1.} $n=1$ 时秩为 $1$。现在假设 $n\ge 2$。由于 $A=(i)_{i,j=1}^{n}+(j)_{i,j=1}^{n}$，矩阵 $A$ 是两个秩 $1$ 矩阵之和。故 $A$ 的秩至多为 $2$。左上角 $2\times 2$ 子式的行列式为 $-1$，故秩恰为 $2$。
+
+因此，$A$ 的秩在 $n=1$ 时为 $1$，在 $n\ge 2$ 时为 $2$。
+
+\textbf{解答 2.} 考虑 $n\ge 2$ 的情形。对 $i=n,n-1,\dots,2$，从第 $n$ 行减去第 $i-1$ 行。然后从所有较低的行减去第二行。
+\[
+\mathrm{rank}\begin{pmatrix}
+2&3&\dots&n+1\\
+3&4&\dots&n+2\\
+\vdots&\vdots&&\vdots\\
+n+1&n+2&\dots&2n
+\end{pmatrix}
+=\mathrm{rank}\begin{pmatrix}
+2&3&\dots&n+1\\
+1&1&\dots&1\\
+\vdots&\vdots&&\vdots\\
+1&1&\dots&1
+\end{pmatrix}
+=\mathrm{rank}\begin{pmatrix}
+1&2&\dots&n\\
+1&1&\dots&1\\
+0&0&\dots&0\\
+\vdots&\vdots&&\vdots\\
+0&0&\dots&0
+\end{pmatrix}=2.
+\]
+
+\vspace{6pt}
+\subsection*{Problem 2}
+对整数 $n\ge 3$ 考虑集合
+\[
+S_{n}=\{(x_{1},x_{2},\dots,x_{n}):\forall i\ x_{i}\in\{0,1,2\}\}
+\]
+\[
+A_{n}=\{(x_{1},x_{2},\dots,x_{n})\in S_{n}:\forall i\le n-2\ \bigl|\{x_{i},x_{i+1},x_{i+2}\}\bigr|\ne 1\}
+\]
+及
+\[
+B_{n}=\{(x_{1},x_{2},\dots,x_{n})\in S_{n}:\forall i\le n-1\ (x_{i}=x_{i+1}\Rightarrow x_{i}\ne 0)\}.
+\]
+证明 $|A_{n+1}|=3\cdot|B_{n}|$。（$|A|$ 表示集合 $A$ 的元素个数。）
+
+\textbf{解答 1.} 把定义也延拓到 $n=1,2$。考虑下列集合
+\[
+\begin{aligned}
+A'_{n}&=\{(x_{1},x_{2},\dots,x_{n})\in A_{n}:x_{n-1}=x_{n}\},\qquad A''_{n}=A_{n}\setminus A'_{n},\\
+B'_{n}&=\{(x_{1},x_{2},\dots,x_{n})\in B_{n}:x_{n}=0\},\qquad B''_{n}=B_{n}\setminus B'_{n}
+\end{aligned}
+\]
+并记 $a_{n}=|A_{n}|$，$a'_{n}=|A'_{n}|$，$a''_{n}=|A''_{n}|$，$b_{n}=|B_{n}|$，$b'_{n}=|B'_{n}|$，$b''_{n}=|B''_{n}|$。
+
+容易观察到 $a$ 序列之间有下列关系
+\[
+\begin{cases}
+a_{n}=a'_{n}+a''_{n}\\
+a'_{n+1}=a''_{n}\\
+a''_{n+1}=2a'_{n}+2a''_{n}
+\end{cases}
+\]
+它导出 $a_{n+1}=2a_{n}+2a_{n-1}$。
+
+\vspace{4pt}
+对 $b$ 序列有同样的关系
+\[
+\begin{cases}
+b_{n}=b'_{n}+b''_{n}\\
+b'_{n+1}=b''_{n}\\
+b''_{n+1}=2b'_{n}+2b''_{n}
+\end{cases}
+\]
+故 $b_{n+1}=2b_{n}+2b_{n-1}$。
+
+计算 $(a_{n})$ 与 $(b_{n})$ 的前几项得
+\[
+a_{1}=3,\quad a_{2}=9,\quad a_{3}=24;\qquad b_{1}=3,\quad b_{2}=8
+\]
+由此得
+\[
+a_{2}=3b_{1},\quad a_{3}=3b_{2}.
+\]
+现在用归纳推理，容易证明对每个 $n\ge 1$ 有 $a_{n+1}=3b_{n}$。
+
+\textbf{解答 2.} 把 $x_{i}$ 看作 $\Z_{3}$ 的元素并``模 $3$''运算，有
+\[
+(x_{1},x_{2},\dots,x_{n})\in A_{n}\Rightarrow(x_{1}+1,x_{2}+1,\dots,x_{n}+1)\in A_{n},\quad(x_{1}+2,x_{2}+2,\dots,x_{n}+2)\in A_{n},
+\]
+这意味着 $A_{n}$ 中 $1/3$ 的元素以 $0$ 开头。在 $A_{n+1}$ 中以 $0$ 开头的全体向量构成的子集与集合 $B_{n}$ 之间建立双射：
+\[
+(0,x_{1},x_{2},\dots,x_{n})\in A_{n+1}\longmapsto(y_{1},y_{2},\dots,y_{n})\in B_{n}
+\]
+\[
+y_{1}=x_{1},\quad y_{2}=x_{2}-x_{1},\quad y_{3}=x_{3}-x_{2},\quad\dots,\quad y_{n}=x_{n}-x_{n-1}.
+\]
+（若 $y_{k}=y_{k+1}=0$，则 $x_{k}-x_{k-1}=x_{k+1}-x_{k}=0$（其中 $x_{0}=0$），给出 $x_{k-1}=x_{k}=x_{k+1}$，这与集合 $A_{p}$ 的定义矛盾；因此上面函数的定义是正确的。）
+
+逆映射定义为
+\[
+(y_{1},y_{2},\dots,y_{n})\in B_{n}\longmapsto(0,x_{1},x_{2},\dots,x_{n})\in A_{n+1}
+\]
+\[
+x_{1}=y_{1},\quad x_{2}=y_{1}+y_{2},\quad\dots,\quad x_{n}=y_{1}+y_{2}+\cdots+y_{n}.
+\]
+
+\vspace{6pt}
+\subsection*{Problem 3}
+设 $f:\R\to[0,\infty)$ 是连续可微函数。证明
+\[
+\Bigl\lvert\int_{0}^{1}f^{3}(x)\,dx-f^{2}(0)\int_{0}^{1}f(x)\,dx\Bigr\rvert\le\max_{0\le x\le 1}|f'(x)|\Bigl(\int_{0}^{1}f(x)\,dx\Bigr)^{2}.
+\]
+
+\textbf{解答 1.} 设 $M=\max_{0\le x\le 1}|f'(x)|$。由不等式 $-M\le f'(x)\le M$，$x\in[0,1]$ 得：
+\[
+-Mf(x)\le f(x)f'(x)\le Mf(x),\qquad x\in[0,1].
+\]
+积分得
+\[
+-M\int_{0}^{x}f(t)\,dt\le\frac{1}{2}f^{2}(x)-\frac{1}{2}f^{2}(0)\le M\int_{0}^{x}f(t)\,dt,\qquad x\in[0,1],
+\]
+\[
+-Mf(x)\int_{0}^{x}f(t)\,dt\le\frac{1}{2}f^{3}(x)-\frac{1}{2}f^{2}(0)f(x)\le Mf(x)\int_{0}^{x}f(t)\,dt,\qquad x\in[0,1].
+\]
+把最后一个不等式在 $[0,1]$ 上积分得
+\[
+-M\Bigl(\int_{0}^{1}f(x)\,dx\Bigr)^{2}\le\int_{0}^{1}f^{3}(x)\,dx-f^{2}(0)\int_{0}^{1}f(x)\,dx\le M\Bigl(\int_{0}^{1}f(x)\,dx\Bigr)^{2},
+\]
+即
+\[
+\Bigl\lvert\int_{0}^{1}f^{3}(x)\,dx-f^{2}(0)\int_{0}^{1}f(x)\,dx\Bigr\rvert\le M\Bigl(\int_{0}^{1}f(x)\,dx\Bigr)^{2}.
+\]
+
+\textbf{解答 2.} 设 $M=\max_{0\le x\le 1}|f'(x)|$，$F(x)=-\int_{x}^{1}f$；则 $F'=f$，$F(0)=-\int_{0}^{1}f$，$F(1)=0$。分部积分，
+\[
+\int_{0}^{1}f^{3}=\int_{0}^{1}f^{2}\cdot F'=\bigl[f^{2}F\bigr]_{0}^{1}-\int_{0}^{1}(f^{2})'F
+=f^{2}(1)F(1)-f^{2}(0)F(0)-\int_{0}^{1}2Fff'
+=f^{2}(0)\int_{0}^{1}f-\int_{0}^{1}2Fff'.
+\]
+于是
+\[
+\Bigl\lvert\int_{0}^{1}f^{3}(x)\,dx-f^{2}(0)\int_{0}^{1}f(x)\,dx\Bigr\rvert=\Bigl\lvert\int_{0}^{1}2Fff'\Bigr\rvert
+\le\int_{0}^{1}2Ff|f'|\le M\int_{0}^{1}2Ff=M\cdot\bigl[F^{2}\bigr]_{0}^{1}=M\Bigl(\int_{0}^{1}f\Bigr)^{2}.
+\]
+
+\vspace{6pt}
+\subsection*{Problem 4}
+求所有满足下列两个条件的多项式 $P(x)=a_{n}x^{n}+a_{n-1}x^{n-1}+...+a_{1}x+a_{0}$（$a_{n}\ne 0$）：
+\begin{enumerate}
+\item[(i)] $(a_{0},a_{1},...,a_{n})$ 是数 $(0,1,...,n)$ 的一个排列，
+\item[(ii)] $P(x)$ 的所有根都是有理数。
+\end{enumerate}
+
+\textbf{解答 1.} 注意 $P(x)$ 没有正根，因为对每个 $x>0$ 有 $P(x)>0$。故可把它们表示成 $-\alpha_{i}$（$i=1,2,\dots,n$）的形式，其中 $\alpha_{i}\ge 0$。若 $a_{0}\ne 0$，则存在 $k\in\N$，$1\le k\le n-1$，使 $a_{k}=0$，用 Vieta 公式得
+\[
+\alpha_{1}\alpha_{2}...\alpha_{n-k-1}\alpha_{n-k}+\alpha_{1}\alpha_{2}...\alpha_{n-k-1}\alpha_{n-k+1}+...+\alpha_{k+1}\alpha_{k+2}...\alpha_{n-1}\alpha_{n}=\frac{a_{k}}{a_{n}}=0,
+\]
+这是不可能的，因为等式左边为正。因此 $a_{0}=0$，多项式的一个根（设为 $\alpha_{n}$）必为零。考虑多项式 $Q(x)=a_{n}x^{n-1}+a_{n-1}x^{n-2}+...+a_{1}$。它的零点为 $-\alpha_{i}$，$i=1,2,\dots,n-1$。再次用 Vieta 公式，对 $n\ge 3$ 得：
+\begin{equation}\tag{1}
+\alpha_{1}\alpha_{2}...\alpha_{n-1}=\frac{a_{1}}{a_{n}}
+\end{equation}
+\begin{equation}\tag{2}
+\alpha_{1}\alpha_{2}...\alpha_{n-2}+\alpha_{1}\alpha_{2}...\alpha_{n-3}\alpha_{n-1}+...+\alpha_{2}\alpha_{3}...\alpha_{n-1}=\frac{a_{2}}{a_{n}}
+\end{equation}
+\begin{equation}\tag{3}
+\alpha_{1}+\alpha_{2}+...+\alpha_{n-1}=\frac{a_{n-1}}{a_{n}}.
+\end{equation}
+用 (1) 除 (2) 得
+\begin{equation}\tag{4}
+\frac{1}{\alpha_{1}}+\frac{1}{\alpha_{2}}+...+\frac{1}{\alpha_{n-1}}=\frac{a_{2}}{a_{1}}.
+\end{equation}
+由 (3) 和 (4)，应用 AM-HM 不等式得
+\[
+\frac{a_{n-1}}{(n-1)a_{n}}=\frac{\alpha_{1}+\alpha_{2}+...+\alpha_{n-1}}{n-1}\ge\frac{n-1}{\frac{1}{\alpha_{1}}+\frac{1}{\alpha_{2}}+...+\frac{1}{\alpha_{n-1}}}=\frac{(n-1)a_{1}}{a_{2}},
+\]
+故 $\frac{a_{2}a_{n-1}}{a_{1}a_{n}}\ge(n-1)^{2}$。因此 $\frac{n^{2}}{2}\ge\frac{a_{2}a_{n-1}}{a_{1}a_{n}}\ge(n-1)^{2}$，蕴含 $n\le 3$。所以可能满足 (i)、(ii) 的多项式只有次数至多 $3$ 的。这些多项式容易求出，它们是
+\[
+P(x)=x,\quad P(x)=x^{2}+2x,\quad P(x)=2x^{2}+x,\quad P(x)=x^{3}+3x^{2}+2x,\quad P(x)=2x^{3}+3x^{2}+x.
+\]
+
+\vspace{4pt}
+\textbf{解答 2.} 考虑 $P$ 在环 $\Z[x]$ 中的素因子分解。由于 $P$ 的所有根都是有理数，$P$ 可写成 $n$ 个有理系数一次多项式的乘积。故 $P$ 的所有素因子都是一次的，$P$ 可写成
+\[
+P(x)=\prod_{k=1}^{n}(b_{k}x+c_{k}),
+\]
+其中系数 $b_{k},c_{k}$ 是整数。由于 $P$ 的首项系数为正，可假设对所有 $k$ 有 $b_{k}>0$。$P$ 的系数非负，故 $P$ 不可能有正根。这蕴含 $c_{k}\ge 0$。不可能有两个不同的 $k$ 使 $c_{k}=0$，因为那会蕴含 $a_{0}=a_{1}=0$。故在至少 $n-1$ 种情形有 $c_{k}>0$。
+
+现在代入 $x=1$。
+\[
+P(1)=a_{n}+\cdots+a_{0}=0+1+\cdots+n=\frac{n(n+1)}{2}=\prod_{k=1}^{n}(b_{k}+c_{k})\ge 2^{n-1};
+\]
+因此必须 $2^{n-1}\le\frac{n(n+1)}{2}$，故 $n\le 4$。此外，数 $\frac{n(n+1)}{2}$ 能写成 $n-1$ 个大于 $1$ 的整数之积。
+
+若 $n=1$，唯一解是 $P(x)=1x+0$。
+若 $n=2$，有 $P(1)=3=1\cdot 3$，故一个因式必须是 $x$，另一个是 $x+2$ 或 $2x+1$。$x(x+2)=1x^{2}+2x+0$ 与 $x(2x+1)=2x^{2}+1x+0$ 都是解。
+
+若 $n=3$，则 $P(1)=6=1\cdot 2\cdot 3$，故一个因式必须是 $x$，另一个是 $x+1$，第三个又是 $x+2$ 或 $2x+1$。这两个多项式是 $x(x+1)(x+2)=1x^{3}+3x^{2}+2x+0$ 和 $x(x+1)(2x+1)=2x^{3}+3x^{2}+1x+0$，它们的系数集合都正确。
+
+在 $n=4$ 的情形没有解，因为 $\frac{n(n+1)}{2}=10$ 不能写成 $3$ 个大于 $1$ 的整数之积。
+
+共找到 $5$ 个解：$1x+0$，$1x^{2}+2x+0$，$2x^{2}+1x+0$，$1x^{3}+3x^{2}+2x+0$ 和 $2x^{3}+3x^{2}+1x+0$。
+
+\vspace{6pt}
+\subsection*{Problem 5}
+设 $f:(0,\infty)\to\R$ 是二次连续可微函数，且对所有 $x$ 有
+\[
+\bigl\lvert f''(x)+2xf'(x)+(x^{2}+1)f(x)\bigr\rvert\le 1.
+\]
+证明 $\lim_{x\to\infty}f(x)=0$。
+
+\textbf{解答 1.} 设 $g(x)=f'(x)+xf(x)$；则 $f''(x)+2xf'(x)+(x^{2}+1)f(x)=g'(x)+xg(x)$。
+
+我们证明：若 $h$ 是连续可微函数且 $h'(x)+xh(x)$ 有界，则 $\lim_{\infty}h=0$。把这个引理用于 $h=g$ 再用于 $h=f$，命题即得。
+
+设 $M$ 是 $|h'(x)+xh(x)|$ 的上界，设 $p(x)=h(x)e^{x^{2}/2}$。（函数 $e^{-x^{2}/2}$ 是微分方程 $u'(x)+xu(x)=0$ 的解。）则
+\[
+|p'(x)|=|h'(x)+xh(x)|e^{x^{2}/2}\le Me^{x^{2}/2}
+\]
+且
+\[
+|h(x)|=\Bigl\lvert\frac{p(x)}{e^{x^{2}/2}}\Bigr\rvert=\Bigl\lvert\frac{p(0)+\int_{0}^{x}p'}{e^{x^{2}/2}}\Bigr\rvert\le\frac{|p(0)|+M\int_{0}^{x}e^{x^{2}/2}\,dx}{e^{x^{2}/2}}.
+\]
+由于 $\lim_{x\to\infty}e^{x^{2}/2}=\infty$ 且 $\lim\frac{\int_{0}^{x}e^{x^{2}/2}\,dx}{e^{x^{2}/2}}=0$（由 l'H\^opital 法则），这蕴含 $\lim_{x\to\infty}h(x)=0$。
+
+\textbf{解答 2.} 对分式 $\frac{f(x)e^{x^{2}/2}}{e^{x^{2}/2}}$ 应用两次 l'H\^opital 法则。（注意只要分母趋于无穷，l'H\^opital 法则就有效，对分子无需假设。）
+\[
+\begin{aligned}
+\lim_{x\to\infty}f(x)&=\lim_{x\to\infty}\frac{f(x)e^{x^{2}/2}}{e^{x^{2}/2}}
+=\lim_{x\to\infty}\frac{(f'(x)+xf(x))e^{x^{2}/2}}{xe^{x^{2}/2}}\\
+&=\lim_{x\to\infty}\frac{(f''(x)+2xf'(x)+(x^{2}+1)f(x))e^{x^{2}/2}}{(x^{2}+1)e^{x^{2}/2}}\\
+&=\lim_{x\to\infty}\frac{f''(x)+2xf'(x)+(x^{2}+1)f(x)}{x^{2}+1}=0.
+\end{aligned}
+\]
+
+\vspace{6pt}
+\subsection*{Problem 6}
+给定群 $G$，记 $G^{(m)}$ 为由 $G$ 的元素的 $m$ 次幂生成的子群。若 $G^{(m)}$ 与 $G^{(n)}$ 可交换，证明 $G^{(\gcd(m,n))}$ 也可交换。（$\gcd(m,n)$ 表示 $m$ 与 $n$ 的最大公约数。）
+
+\textbf{解答.} 记 $d=\gcd(m,n)$。容易看出 $\langle G^{(m)},G^{(n)}\rangle=G^{(d)}$；故只需对 $G^{(m)}\cup G^{(n)}$ 中任意两个元素，因而对任意两个生成元 $a^{m}$ 与 $b^{n}$ 验证可交换性。
+
+考虑它们的换位子 $z=a^{-m}b^{-n}a^{m}b^{n}$；则关系
+\[
+z=(a^{-m}ba^{m})^{-n}b^{n}=a^{-m}(b^{-n}ab^{n})^{m}
+\]
+表明 $z\in G^{(m)}\cap G^{(n)}$。但 $z$ 在 $G^{(d)}$ 的中心里。现在，由关系 $a^{m}b^{n}=b^{n}a^{m}z$，容易用归纳推出
+\[
+a^{ml}b^{nl}=b^{nl}a^{ml}z^{l^{2}}.
+\]
+令 $l=m/d$ 与 $l=n/d$ 得 $z^{(m/d)^{2}}=z^{(n/d)^{2}}=e$，但这蕴含 $z=e$ 也成立。
+
+\vspace{6pt}
+
+\section{第二天}
+\subsection*{Problem 1}
+设 $f(x)=x^{2}+bx+c$，其中 $b,c$ 是实数，设 $M=\{x\in\R:|f(x)|<1\}$。显然集合 $M$ 要么为空，要么由不相交的开区间组成。记它们的长度之和为 $|M|$。证明
+\[
+|M|\le 2\sqrt{2}.
+\]
+
+\textbf{解答.} 写 $f(x)=\bigl(x+\frac{b}{2}\bigr)^{2}+d$，其中 $d=c-\frac{b^{2}}{4}$。$f$ 的绝对最小值是 $d$。
+
+若 $d\ge 1$，则对所有 $x$ 有 $f(x)\ge 1$，$M=\varnothing$ 且 $|M|=0$。
+若 $-1<d<1$，则对所有 $x$ 有 $f(x)>-1$，
+\[
+-1<\Bigl(x+\frac{b}{2}\Bigr)^{2}+d<1\iff\Bigl\lvert x+\frac{b}{2}\Bigr\rvert<\sqrt{1-d},
+\]
+故
+\[
+M=\Bigl(-\frac{b}{2}-\sqrt{1-d},\ -\frac{b}{2}+\sqrt{1-d}\Bigr)
+\]
+且
+\[
+|M|=2\sqrt{1-d}<2\sqrt{2}.
+\]
+若 $d\le-1$，则
+\[
+-1<\Bigl(x+\frac{b}{2}\Bigr)^{2}+d<1\iff\sqrt{|d|-1}<\Bigl\lvert x+\frac{b}{2}\Bigr\rvert<\sqrt{|d|+1},
+\]
+故
+\[
+M=\bigl(-\sqrt{|d|+1},-\sqrt{|d|-1}\bigr)\cup\bigl(\sqrt{|d|-1},\sqrt{|d|+1}\bigr)
+\]
+且
+\[
+|M|=2\bigl(\sqrt{|d|+1}-\sqrt{|d|-1}\bigr)=2\frac{(|d|+1)-(|d|-1)}{\sqrt{|d|+1}+\sqrt{|d|-1}}\le 2\frac{2}{\sqrt{1+1}+\sqrt{1-0}}=2\sqrt{2}.
+\]
+
+\vspace{6pt}
+\subsection*{Problem 2}
+设 $f:\R\to\R$ 是函数，使得对每个 $n=2,3,\dots$，$(f(x))^{n}$ 都是多项式。是否由此推出 $f$ 是多项式？
+
+\textbf{解答 1.} 是，甚至只需假设 $f^{2}$ 与 $f^{3}$ 是多项式就够了。
+
+设 $p=f^{2}$，$q=f^{3}$。把这些多项式写成
+\[
+p=a\cdot p_{1}^{a_{1}}\cdots p_{k}^{a_{k}},\qquad q=b\cdot q_{1}^{b_{1}}\cdots q_{l}^{b_{l}},
+\]
+其中 $a,b\in\R$，$a_{1},\dots,a_{k},b_{1},\dots,b_{l}$ 是正整数，$p_{1},\dots,p_{k},q_{1},\dots,q_{l}$ 是首项系数为 $1$ 的不可约多项式。由于 $p^{3}=q^{2}$ 且 $p^{3}=q^{2}$ 的因式分解唯一，得 $a^{3}=b^{2}$，$k=l$，且对 $(1,\dots,k)$ 的某个排列 $(i_{1},\dots,i_{k})$ 有 $p_{1}=q_{i_{1}},\dots,p_{k}=q_{i_{k}}$ 以及 $3a_{1}=2b_{i_{1}},\dots,3a_{k}=2b_{i_{k}}$。故 $b_{1},\dots,b_{l}$ 被 $3$ 整除，令 $r=b^{1/3}\cdot q_{1}^{b_{1}/3}\cdots q_{l}^{b_{l}/3}$ 是多项式。由于 $r^{3}=q=f^{3}$，有 $f=r$。
+
+\textbf{解答 2.} 设 $\frac{p}{q}$ 是有理函数 $\frac{f^{3}}{f^{2}}$ 的最简形式。则它的平方的最简形式是 $\frac{p^{2}}{q^{2}}$。另一方面 $\frac{p^{2}}{q^{2}}=\bigl(\frac{f^{3}}{f^{2}}\bigr)^{2}=f^{2}$ 是多项式，故 $q$ 必为常数，于是 $f=\frac{f^{3}}{f^{2}}=\frac{p}{q}$ 是多项式。
+
+\vspace{6pt}
+\subsection*{Problem 3}
+在所有实 $n\times n$ 矩阵的线性空间中，求满足
+\[
+\forall X,Y\in V\qquad \mathrm{trace}(XY)=0
+\]
+的线性子空间 $V$ 的最大可能维数。（矩阵的迹是对角元之和。）
+
+\textbf{解答.} 若 $A$ 是非零对称矩阵，则 $\mathrm{trace}(A^{2})=\mathrm{trace}(A^{t}A)$ 是 $A$ 的各元素平方之和，是正的。故 $V$ 除 $0$ 外不能含任何对称矩阵。
+
+记 $S$ 为所有实 $n\times n$ 对称矩阵的线性空间；$\dim S=\frac{n(n+1)}{2}$。由于 $V\cap S=\{0\}$，有 $\dim V+\dim S\le n^{2}$，从而 $\dim V\le n^{2}-\frac{n(n+1)}{2}=\frac{n(n-1)}{2}$。
+
+严格上三角矩阵的空间维数为 $\frac{n(n-1)}{2}$，且满足题设条件。
+
+因此 $V$ 的最大维数是 $\frac{n(n-1)}{2}$。
+
+\vspace{6pt}
+\subsection*{Problem 4}
+证明：若 $f:\R\to\R$ 三次可微，则存在实数 $\xi\in(-1,1)$ 使
+\[
+\frac{f^{(3)}(\xi)}{6}=\frac{f(1)-f(-1)}{2}-f'(0).
+\]
+
+\textbf{解答 1.} 设
+\[
+g(x)=-\frac{f(-1)}{2}x^{2}(x-1)-f(0)(x^{2}-1)+\frac{f(1)}{2}x^{2}(x+1)-f'(0)x(x-1)(x+1).
+\]
+容易验证 $g(\pm1)=f(\pm1)$，$g(0)=f(0)$，$g'(0)=f'(0)$。
+
+对函数 $h(x)=f(x)-g(x)$ 及其导数应用 Rolle 定理。由于 $h(-1)=h(0)=h(1)=0$，存在 $\eta\in(-1,0)$ 和 $\vartheta\in(0,1)$ 使 $h'(\eta)=h'(\vartheta)=0$。我们还有 $h'(0)=0$，故存在 $\varrho\in(\eta,0)$ 和 $\sigma\in(0,\vartheta)$ 使 $h''(\varrho)=h''(\sigma)=0$。最后，存在 $\xi\in(\varrho,\sigma)\subset(-1,1)$ 使 $h^{(3)}(\xi)=0$。则
+\[
+f^{(3)}(\xi)=g^{(3)}(\xi)=-\frac{f(-1)}{2}\cdot 6-f(0)\cdot 0+\frac{f(1)}{2}\cdot 6-f'(0)\cdot 6
+=\frac{f(1)-f(-1)}{2}-f'(0).
+\]
+
+\textbf{解答 2.} 表达式 $\frac{f(1)-f(-1)}{2}-f'(0)$ 是差商 $f[-1,0,0,1]$，且存在数 $\xi\in(-1,1)$ 使 $f[-1,0,0,1]=\frac{f^{(3)}(\xi)}{3!}$。
+
+\vspace{6pt}
+\subsection*{Problem 5}
+求所有 $r>0$，使当 $f:\R^{2}\to\R$ 是可微函数、$|\mathrm{grad}\,f(0,0)|=1$ 且对所有 $u,v\in\R^{2}$ 有 $|\mathrm{grad}\,f(u)-\mathrm{grad}\,f(v)|\le|u-v|$ 时，$f$ 在圆盘 $\{u\in\R^{2}:|u|\le r\}$ 上的最大值恰在一点达到。
+（$\mathrm{grad}\,f(u)=(\partial_{1}f(u),\partial_{2}f(u))$ 是 $f$ 在点 $u$ 处的梯度向量。对向量 $u=(a,b)$，$|u|=\sqrt{a^{2}+b^{2}}$。）
+
+\textbf{解答.} 为得到 $r$ 的上界，取 $f(x,y)=x-\frac{x^{2}}{2}+\frac{y^{2}}{2}$。这个函数满足条件，因为 $\mathrm{grad}\,f(x,y)=(1-x,y)$，$\mathrm{grad}\,f(0,0)=(1,0)$，且
+\[
+|\mathrm{grad}\,f(x_{1},y_{1})-\mathrm{grad}\,f(x_{2},y_{2})|=|(x_{2}-x_{1},y_{1}-y_{2})|=|(x_{1},y_{1})-(x_{2},y_{2})|.
+\]
+在圆盘 $D_{r}=\{(x,y):x^{2}+y^{2}\le r^{2}\}$ 中
+\[
+f(x,y)=\frac{x^{2}+y^{2}}{2}-\Bigl(x-\frac{1}{2}\Bigr)^{2}+\frac{1}{4}\le\frac{r^{2}}{2}+\frac{1}{4}.
+\]
+若 $r>\frac{1}{2}$，则绝对最大值是 $\frac{r^{2}}{2}+\frac{1}{4}$，在点 $\bigl(\frac{1}{2},\pm\sqrt{r^{2}-\frac{1}{4}}\bigr)$ 处达到。
+
+因此，若 $r>\frac{1}{2}$，则最大值达到两次，故必须 $r\le\frac{1}{2}$。
+
+\vspace{4pt}
+现在假设 $r\le 1/2$，且 $f$ 在 $D_{r}$ 上的最大值在 $u,v$（$u\ne v$）两处达到。由于对所有 $z\in D_{r}$ 有 $|\mathrm{grad}\,f(z)-\mathrm{grad}\,f(0)|\le r$，得 $|\mathrm{grad}\,f(z)|\ge 1-r>0$。故 $f$ 只能在 $D_{r}$ 的边界达到最大值，所以必有 $|u|=|v|=r$，且 $\mathrm{grad}\,f(u)=au$，$\mathrm{grad}\,f(v)=bv$，其中 $a,b\ge 0$。由于 $au=\mathrm{grad}\,f(u)$ 与 $bv=\mathrm{grad}\,f(v)$ 属于以 $\mathrm{grad}\,f(0)$ 为圆心、$r$ 为半径的圆盘 $D$，它们不属于 $D_{r}$ 的内部。
+
+故 $|\mathrm{grad}\,f(u)-\mathrm{grad}\,f(v)|=|au-bv|\ge|u-v|$，且这个不等式是严格的，因为 $D\cap D_{r}$ 至多含一点。但这与假设 $|\mathrm{grad}\,f(u)-\mathrm{grad}\,f(v)|\le|u-v|$ 矛盾。所以所有 $r\le\frac{1}{2}$ 都满足条件。
+
+\vspace{6pt}
+\subsection*{Problem 6}
+证明：若 $p,q$ 是有理数且 $r=p+q\sqrt{7}$，则存在元素为整数的矩阵 $\begin{pmatrix}a&b\\c&d\end{pmatrix}\ne\pm\begin{pmatrix}1&0\\0&1\end{pmatrix}$，满足 $ad-bc=1$ 且
+\[
+\frac{ar+b}{cr+d}=r.
+\]
+
+\textbf{解答.} 先考虑 $q=0$、$r$ 为有理数的情形。选取正整数 $t$ 使 $r^{2}t$ 是整数，并设
+\[
+\begin{pmatrix}a&b\\c&d\end{pmatrix}=\begin{pmatrix}1+rt&-r^{2}t\\t&1-rt\end{pmatrix}.
+\]
+则 $\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=1$，且
+\[
+\frac{ar+b}{cr+d}=\frac{(1+rt)r-r^{2}t}{tr+(1-rt)}=r.
+\]
+
+现在假设 $q\ne 0$。设 $r$ 在 $\Z[x]$ 中的最小多项式是 $ux^{2}+vx+w$。$r$ 的另一个根是 $\bar{r}=p-q\sqrt{7}$，故 $v=-u(r+\bar{r})=-2up$，$w=ur\bar{r}=u(p^{2}-7q^{2})$。判别式为 $v^{2}-4uw=7\cdot(2uq)^{2}$。左边是整数，蕴含 $\Delta=2uq$ 也是整数。
+
+方程 $\frac{ar+b}{cr+d}=r$ 等价于 $cr^{2}+(d-a)r-b=0$。这必须是最小多项式的倍数，故需要
+\[
+c=ut,\qquad d-a=vt,\qquad -b=wt
+\]
+对某非零整数 $t$ 成立。把这些等式与 $ad-bc=1$ 合在一起，得
+\[
+(a+d)^{2}=(a-d)^{2}+4ad=4+(v^{2}-4uw)t^{2}=4+7\Delta^{2}t^{2}.
+\]
+因此 $4+7\Delta^{2}t^{2}$ 必须是完全平方数。引入 $s=a+d$，需要不定方程
+\begin{equation}\tag{1}
+s^{2}-7\Delta^{2}t^{2}=4
+\end{equation}
+有整数解 $(s,t)$ 且 $t\ne 0$。
+
+\vspace{4pt}
+数 $s$ 和 $t$ 将为偶数。则 $a+d=s$ 与 $d-a=vt$ 也都为偶数，$a$ 与 $d$ 将确实是整数。
+
+对每个整数 $n$，设 $(8\pm 3\sqrt{7})^{n}=k_{n}\pm l_{n}\sqrt{7}$。则 $k_{n}^{2}-7l_{n}^{2}=(k_{n}+l_{n}\sqrt{7})(k_{n}-l_{n}\sqrt{7})=\bigl((8+3\sqrt{7})^{n}(8-3\sqrt{7})\bigr)^{n}=1$，且序列 $(l_{n})$ 也满足线性递推 $l_{n+1}=16l_{n}-l_{n-1}$。考虑 $l_{n}$ 模 $\Delta$ 的余数。$(l_{n},l_{n+1})$ 可能有 $\Delta^{2}$ 对不同的余数对，故有些相同。从这样的两个位置出发，递推表明余数序列在两个方向上都周期。于是有无穷多个下标使 $l_{n}\equiv l_{0}=0\pmod\Delta$。
+
+取这样的下标 $n$，可设 $s=2k_{n}$，$t=2l_{n}/\Delta$。
+
+\emph{注记.} 1. 众所周知，若 $D>0$ 不是完全平方数，则类 Pell 型不定方程 $x^{2}-Dy^{2}=1$ 有无穷多个解。利用这一事实，解答可推广到所有二次代数数。
+2. 还知道一个实数 $r$ 的连分数从某点起是周期的，当且仅当 $r$ 是某二次方程的根。这一事实可导出另一解法。

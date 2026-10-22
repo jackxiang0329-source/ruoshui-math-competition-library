@@ -1,0 +1,372 @@
+\chapter{2021 年解答}
+
+第 82 届普特南数学竞赛于 2021 年 12 月 4 日（星期六）举行。
+
+\section*{A--1}\label{sol:2021A1}\qquad{\small（见试题第 \pageref{prob:2021A1} 页）}
+答案为 $578$。
+
+每次跳跃相当于把 $12$ 个向量 $(0,\pm5)$、$(\pm5,0)$、$(\pm3,\pm4)$、$(\pm4,\pm3)$ 之一加到蚱蜢的位置。由于 $(2021,2021)=288(3,4)+288(4,3)+(0,5)+(5,0)$，蚱蜢可经 $288+288+1+1=578$ 次跳跃到达 $(2021,2021)$。
+
+另一方面，设 $z=x+y$ 表示蚱蜢 $x$、$y$ 坐标之和，使它从 $z=0$ 出发、止于 $z=4042$。每次跳跃把蚱蜢 $x$、$y$ 坐标之和至多改变 $7$，且 $4042>577\times7$；由此立得蚱蜢从 $(0,0)$ 到 $(2021,2021)$ 必须超过 $577$ 次跳跃。
+
+\noindent\textbf{注：}此解隐式用平面上的距离函数
+\[
+d((x_{1},y_{1}),(x_{2},y_{2}))=|x_{1}-x_{2}|+|y_{1}-y_{2}|
+\]
+它又称\textit{出租车度量}、\textit{曼哈顿度量}或 $L^{1}$ 范数（$\ell_{1}$ 范数）。
+
+\section*{A--2}\label{sol:2021A2}\qquad{\small（见试题第 \pageref{prob:2021A2} 页）}
+极限是 $e$。
+
+\noindent\textbf{解法一：}由洛必达法则，
+\begin{align*}
+&\lim_{r\to0}\frac{\log((x+1)^{r+1}-x^{r+1})}{r}\\
+&=\lim_{r\to0}\frac{d}{dr}\log((x+1)^{r+1}-x^{r+1})\\
+&=\lim_{r\to0}\frac{(x+1)^{r+1}\log(x+1)-x^{r+1}\log x}{(x+1)^{r+1}-x^{r+1}}\\
+&=(x+1)\log(x+1)-x\log x,
+\end{align*}
+其中 $\log$ 表示自然对数。由此 $g(x)=e^{(x+1)\log(x+1)-x\log x}=\frac{(x+1)^{x+1}}{x^{x}}$。故
+\[
+\lim_{x\to\infty}\frac{g(x)}{x}=\left(\lim_{x\to\infty}\frac{x+1}{x}\right)\cdot\left(\lim_{x\to\infty}\left(1+\frac1x\right)^{x}\right)=1\cdot e=e.
+\]
+
+\noindent\textbf{解法二：}先写
+\begin{align*}
+\lim_{x\to\infty}\frac{g(x)}{x}&=\lim_{x\to\infty}\lim_{r\to0}\frac{((x+1)^{r+1}-x^{r+1})^{1/r}}{x}\\
+&=\lim_{x\to\infty}\lim_{r\to0}\frac{((r+1)x^{r}+O(x^{r-1}))^{1/r}}{x}.
+\end{align*}
+我们希望交换两个极限的次序，但这需要一些论证。由带余项的泰勒定理，对 $x\ge1$、$r\le1$，可把余项 $O(x^{r-1})$ 的绝对值界定为 $(r+1)rx^{r-1}$。这意味着，若继续把原极限改写为
+\[
+\lim_{r\to0}\lim_{x\to\infty}(r+1+O(x^{-1}))^{1/r},
+\]
+则余项 $O(x^{-1})$ 的绝对值可界定为 $(r+1)r/x$。对 $x\ge1$、$r\le1$，这个量的绝对值可界定为 $(r+1)r$，\emph{与 $x$ 无关}。这使我们可以继续交换极限的次序，得到
+\begin{align*}
+&\lim_{r\to0}\lim_{x\to\infty}(r+1+O(x^{-1}))^{1/r}\\
+&\quad=\lim_{r\to0}(r+1)^{1/r}\\
+&\quad=\lim_{s\to\infty}\left(1+\frac1s\right)^{s}=e,
+\end{align*}
+其中最后一步取 $s=1/r$。
+
+\noindent\textbf{解法三：}（Clayton Lungstrum 给出）先注意
+\begin{align*}
+((x+1)^{r+1}-x^{r+1})^{1/r}&=\left(\int_{x}^{x+1}(r+1)u^{r}\,du\right)^{1/r}\\
+&=(r+1)^{1/r}\left(\int_{x}^{x+1}u^{r}\,du\right)^{1/r}.
+\end{align*}
+由于 $\lim_{r\to0}(r+1)^{1/r}=e$，推出
+\[
+g(x)=e\lim_{r\to0}\left(\int_{x}^{x+1}u^{r}\,du\right)^{1/r}.
+\]
+对 $r>0$，$u^{r}$ 在 $x\le u\le x+1$ 上递增，故
+\[
+x^{r}\le\int_{x}^{x+1}u^{r}\,du\le(x+1)^{r};
+\]
+对 $r<0$，$u^{r}$ 在 $x\le u\le x+1$ 上递减，故
+\[
+x^{r}\ge\int_{x}^{x+1}u^{r}\,du\ge(x+1)^{r}.
+\]
+两种情形都推出
+\[
+x\le\left(\int_{x}^{x+1}u^{r}\,du\right)^{1/r}\le x+1;
+\]
+对所得的不等式
+\[
+e\le\frac{g(x)}{x}\le e\left(1+\frac1x\right)
+\]
+应用夹逼定理，即得所断极限。
+
+\section*{A--3}\label{sol:2021A3}\qquad{\small（见试题第 \pageref{prob:2021A3} 页）}
+具有此性质的整数 $N$ 是那些形如 $3m^{2}$（$m$ 为正整数）的数。
+
+一个方向：对 $N=3m^{2}$，点
+\[
+(m,m,m),\ (m,-m,-m),\ (-m,m,-m),\ (-m,-m,m)
+\]
+构成内接于球面 $x^{2}+y^{2}+z^{2}=N$ 的正四面体顶点。
+
+反之，假设 $P_{i}=(x_{i},y_{i},z_{i})$（$i=1,\dots,4$）是内接正四面体的顶点。则该四面体的中心必等于球面的中心 $(0,0,0)$。于是这四个顶点连同 $Q_{i}=(-x_{i},-y_{i},-z_{i})$（$i=1,\dots,4$）构成球面内接立方体的顶点。此立方体的边长为 $(N/3)^{1/2}$，故体积为 $(N/3)^{3/2}$；另一方面，此体积也等于行向量为 $Q_{2}-Q_{1},Q_{3}-Q_{1},Q_{4}-Q_{1}$ 的矩阵的行列式，后者是整数。故 $(N/3)^{3}$ 是完全平方数，从而 $N/3$ 也是。
+
+\section*{A--4}\label{sol:2021A4}\qquad{\small（见试题第 \pageref{prob:2021A4} 页）}
+极限存在且等于 $\frac{\sqrt2}{2}\pi\log2$。
+
+先注意可交换 $x$ 与 $y$ 得到
+\[
+I(R)=\iint_{x^{2}+y^{2}\le R^{2}}\left(\frac{1+2y^{2}}{1+x^{4}+6x^{2}y^{2}+y^{4}}-\frac{1+x^{2}}{2+x^{4}+y^{4}}\right)\,dx\,dy.
+\]
+对 $I(R)$ 的两个表达式取平均得
+\[
+I(R)=\iint_{x^{2}+y^{2}\le R^{2}}(f(x,y)-g(x,y))\,dx\,dy
+\]
+其中
+\begin{align*}
+f(x,y)&=\frac{1+x^{2}+y^{2}}{1+x^{4}+6x^{2}y^{2}+y^{4}}\\
+g(x,y)&=\frac{1+x^{2}/2+y^{2}/2}{2+x^{4}+y^{4}}.
+\end{align*}
+现注意 $f(x,y)=2g(x+y,x-y)$。故可写
+\[
+I(R)=\iint_{R^{2}\le x^{2}+y^{2}\le2R^{2}}g(x,y)\,dx\,dy.
+\]
+为计算此积分，换到极坐标：
+\begin{align*}
+I(R)&=\int_{R}^{R\sqrt2}\int_{0}^{2\pi}g(r\cos\theta,r\sin\theta)r\,dr\,d\theta\\
+&=\int_{R}^{R\sqrt2}\int_{0}^{2\pi}\frac{1+r^{2}/2}{2+r^{4}(1-(\sin^{2}2\theta)/2)}r\,dr\,d\theta.
+\end{align*}
+缩放 $r$ 以消去积分限中的因子 $R$：
+\begin{align*}
+I(R)&=\int_{1}^{\sqrt2}\int_{0}^{2\pi}\frac{1+R^{2}r^{2}/2}{2+R^{4}r^{4}(1-(\sin^{2}2\theta)/2)}R^{2}r\,dr\,d\theta.
+\end{align*}
+
+由于被积函数对 $R\gg0$ 一致有界，可在 $R$ 上把极限穿过积分：
+\begin{align*}
+\lim_{R\to\infty}I(R)&=\int_{1}^{\sqrt2}\int_{0}^{2\pi}\frac{r^{2}/2}{r^{4}(1-(\sin^{2}2\theta)/2)}r\,dr\,d\theta\\
+&=\int_{1}^{\sqrt2}\frac{dr}{r}\int_{0}^{2\pi}\frac{1}{2-\sin^{2}2\theta}\,d\theta\\
+&=\log\sqrt2\int_{0}^{2\pi}\frac{1}{1+\cos^{2}2\theta}\,d\theta\\
+&=\frac12\log2\int_{0}^{2\pi}\frac{2}{3+\cos4\theta}\,d\theta.
+\end{align*}
+故还需计算
+\[
+\int_{0}^{2\pi}\frac{2}{3+\cos4\theta}\,d\theta=2\int_{0}^{\pi}\frac{2}{3+\cos\theta}\,d\theta.
+\]
+一种做法是用半角代换 $t=\tan(\theta/2)$ 得
+\begin{align*}
+\int_{-\infty}^{\infty}\frac{4}{3(1+t^{2})+(1-t^{2})}\,dt
+&=\int_{-\infty}^{\infty}\frac{2}{2+t^{2}}\,dt\\
+&=\sqrt2\,\arctan\left(\frac{t}{\sqrt2}\right)_{-\infty}^{\infty}\\
+&=\sqrt2\,\pi.
+\end{align*}
+（译注：原文被积变量误作 $x$，应为 $t$。）
+综合起来即得所断结果。
+
+\section*{A--5}\label{sol:2021A5}\qquad{\small（见试题第 \pageref{prob:2021A5} 页）}
+所求 $j$ 的值是不被 $42$ 或 $46$ 整除的那些。
+
+先验证对素数 $p$，
+\[
+\sum_{n=1}^{p-1}n^{j}\equiv0\pmod p\ \Leftrightarrow\ j\not\equiv0\pmod{p-1}.
+\]
+若 $j\equiv0\pmod{p-1}$，则对每个 $n$ 有 $n^{j}\equiv1\pmod p$，故 $\sum_{n=1}^{p-1}n^{j}\equiv p-1\pmod p$。若 $j\not\equiv0\pmod{p-1}$，可选模 $p$ 的本原根 $m$，观察 $m^{j}\not\equiv1\pmod p$，然后注意
+\[
+\sum_{n=1}^{p-1}n^{j}\equiv\sum_{n=1}^{p-1}(mn)^{j}=m^{j}\sum_{n=1}^{p-1}n^{j}\pmod p,
+\]
+这只有在 $\sum_{n=1}^{p-1}n^{j}\equiv0\pmod p$ 时才可能。
+
+现注意 $2021$ 的素因数分解是 $43\times47$，故只需确定 $S(j)$ 何时分别被 $43$ 与 $47$ 整除。有
+\begin{align*}
+S(j)&\equiv46\sum_{n=1}^{42}n^{j}\pmod{43}\\
+S(j)&\equiv42\sum_{n=1}^{46}n^{j}\pmod{47}.
+\end{align*}
+由于 $46$ 与 $42$ 分别与 $43$、$47$ 互素，
+\begin{gather*}
+S(j)\equiv0\pmod{43}\ \Leftrightarrow\ j\not\equiv0\pmod{42}\\
+S(j)\equiv0\pmod{47}\ \Leftrightarrow\ j\not\equiv0\pmod{46}.
+\end{gather*}
+给出所断结果。
+
+\section*{A--6}\label{sol:2021A6}\qquad{\small（见试题第 \pageref{prob:2021A6} 页）}
+是的，可推出 $P(2)$ 是合数。（注意：$1$ 既非素数也非合数。）
+
+写 $P(x)=a_{0}+a_{1}x+\cdots+a_{n}x^{n}$，其中 $a_{i}\in\{0,1\}$ 且 $a_{n}=1$。设 $\alpha$ 是 $P$ 的任意根。由于 $P(\alpha)=0$，$\alpha$ 不可能是正实数。此外，若 $\alpha\ne0$，则
+\begin{align*}
+|1+a_{n-1}\alpha^{-1}|&=|a_{n-2}\alpha^{-2}+\cdots+a_{0}\alpha^{-n}|\\
+&\le|\alpha|^{-2}+\cdots+|\alpha|^{-n}.
+\end{align*}
+若 $\alpha\ne0$ 且 $\mathrm{Re}(\alpha)\ge0$，则 $\mathrm{Re}(1+a_{n-1}\alpha^{-1})\ge1$ 且
+\[
+1\le|\alpha|^{-2}+\cdots+|\alpha|^{-n}<\frac{|\alpha|^{-2}}{1-|\alpha|^{-1}};
+\]
+这给出 $|\alpha|<\frac{1+\sqrt5}{2}$。
+
+同理，若 $\alpha\ne0$，则
+\[
+|1+a_{n-1}\alpha^{-1}+a_{n-2}\alpha^{-2}|\le|\alpha|^{-3}+\cdots+|\alpha|^{-n}.
+\]
+由此推出 $\mathrm{Re}(\alpha)\le\frac32$，如下。
+\begin{itemize}
+\item 若 $\mathrm{Re}(\alpha)\le0$ 则无需检查。
+\item 若 $\alpha$ 的辐角属于 $[-\pi/4,\pi/4]$，则 $\mathrm{Re}(\alpha^{-1}),\mathrm{Re}(\alpha^{-2})\ge0$，故
+\[
+1\le|\alpha|^{-3}+\cdots+|\alpha|^{-n}<\frac{|\alpha|^{-3}}{1-|\alpha|^{-1}}.
+\]
+故 $|\alpha|^{-1}$ 大于 $x^{3}+x-1$ 的唯一正根，后者大于 $2/3$。
+\item 否则 $\alpha$ 的辐角在 $(-\pi/2,\pi/4)\cup(\pi/4,\pi/2)$，故由界 $|\alpha|<\frac{1+\sqrt5}{2}$ 推出 $\mathrm{Re}(\alpha)<\frac{1+\sqrt5}{2\sqrt2}<\frac32$。
+\end{itemize}
+
+由假设，存在分解 $P(x)=Q(x)R(x)$ 为两个非常数整数多项式，可设它们首一。$Q(x+\frac32)$ 是诸多项式的乘积，每个形如 $x-\alpha$（$\alpha$ 是 $P$ 的实根）或形如
+\begin{align*}
+&\left(x+\frac32-\alpha\right)\left(x+\frac32-\overline\alpha\right)\\
+&=x^{2}+2\mathrm{Re}\left(\frac32-\alpha\right)x+\left|\frac32-\alpha\right|^{2}
+\end{align*}
+（$\alpha$ 是 $P$ 的非实根）。由此 $Q(x+\frac32)$ 有正系数；比较它在 $x=\frac12$ 与 $x=-\frac12$ 处的值给出 $Q(2)>Q(1)$。不能有 $Q(1)\le0$，否则由介值定理 $Q$ 会在 $[1,\infty)$ 中有实根；故 $Q(1)\ge1$、从而 $Q(2)\ge2$。类似地 $R(2)\ge2$，故 $P(2)=Q(2)R(2)$ 是合数。
+
+\noindent\textbf{注：}Brillhart、Filaseta 与 Odlyzko 在 1981 年的一条定理指出：若素数 $p$ 在任一基数 $b\ge2$ 下写成 $\sum_{i}a_{i}b^{i}$，则多项式 $\sum_{i}a_{i}x^{i}$ 不可约。（$b=10$ 的情形是 Cohn 较早的结果。）上面的解取自：Ram Murty，《Prime numbers and irreducible polynomials》，\textit{Amer. Math. Monthly} \textbf{109}（2002），452--458。最后一步归功于 P\'olya 与 Szeg\H{o}。
+
+\section*{B--1}\label{sol:2021B1}\qquad{\small（见试题第 \pageref{prob:2021B1} 页）}
+概率为 $2-\frac6\pi$。
+
+建立坐标系使原始铺砌包含（填充的）正方形 $S=\{(x,y):0\le x,y\le1\}$。则等价于：先均匀随机选 $S$ 中一点作为正方形中心，再从区间 $[0,\pi/2]$ 中均匀随机选一个旋转角。
+
+对每个 $\theta\in[0,\pi/2]$，在 $S$ 周围作一个相对 $S$ 旋转角为 $\theta$ 的外接正方形 $S_{\theta}$；此正方形边长为 $\sin\theta+\cos\theta$。在 $S_{\theta}$ 内画较小的正方形 $S_{\theta}'$，由距 $S_{\theta}$ 每条边距离大于 $1/2$ 的点构成；此正方形边长为 $\sin\theta+\cos\theta-1$。
+
+现验证：旋转角为 $\theta$ 的单位正方形不覆盖 $S$ 的任何角当且仅当它的中心位于 $S_{\theta}'$ 的内部。一个方向：若 $S$ 的一个角被覆盖，则该角位于 $S_{\theta}$ 上与所抛正方形相交的一条边上，故所抛正方形的中心距 $S_{\theta}$ 的那条边距离小于 $1/2$。为检查逆命题，注意把正方形 $S_{\theta}$ 分解为 $S_{\theta}'$ 加四个 $\sin\theta\times\cos\theta$ 矩形有（在 $\theta\ne0,\pi/4$ 时）两种方式，其中一种具有如下性质：$S$ 的每个角 $P$ 作为一个矩形 $R$ 的一条边的内点（非角点）出现。只需检查若所抛正方形中心在 $R$ 中，则所抛正方形覆盖 $P$；这由 $\sin\theta$ 与 $\cos\theta$ 都不超过 $1$ 得出。
+
+由此，给定旋转角为 $\theta$ 的条件下，所抛正方形不覆盖 $S$ 任何角的概率为 $(\sin\theta+\cos\theta-1)^{2}$。则把原概率算作积分
+\begin{align*}
+&\frac2\pi\int_{0}^{\pi/2}(\sin\theta+\cos\theta-1)^{2}\,d\theta\\
+&=\frac2\pi\int_{0}^{\pi/2}(2+\sin2\theta-2\sin\theta-2\cos\theta)\,d\theta\\
+&=\frac2\pi\left(2\theta-\frac12\cos2\theta+2\cos\theta-2\sin\theta\right)_{0}^{\pi/2}\\
+&=\frac2\pi(\pi+1-2-2)=2-\frac6\pi.
+\end{align*}
+
+\noindent\textbf{注：}Noam Elkies 作了几幅说明此题的图：\href{https://abel.math.harvard.edu/~elkies/putnam_b1a.pdf}{图 1}、\href{https://abel.math.harvard.edu/~elkies/putnam_b1.pdf}{图 2}。
+
+\section*{B--2}\label{sol:2021B2}\qquad{\small（见试题第 \pageref{prob:2021B2} 页）}
+答案为 $2/3$。
+
+由 AM--GM，有
+\begin{align*}
+2^{n+1}(a_{1}\cdots a_{n})^{1/n}&=\left((4a_{1})(4^{2}a_{2})\cdots(4^{n}a_{n})\right)^{1/n}\\
+&\le\frac{\sum_{k=1}^{n}(4^{k}a_{k})}{n}.
+\end{align*}
+故
+\begin{align*}
+2S&\le\sum_{n=1}^{\infty}\frac{\sum_{k=1}^{n}(4^{k}a_{k})}{4^{n}}\\
+&=\sum_{n=1}^{\infty}\sum_{k=1}^{n}(4^{k-n}a_{k})=\sum_{k=1}^{\infty}\sum_{n=k}^{\infty}(4^{k-n}a_{k})\\
+&=\sum_{k=1}^{\infty}\frac{4a_{k}}{3}=\frac43
+\end{align*}
+且 $S\le2/3$。当对所有 $k$ 有 $a_{k}=\frac{3}{4^{k}}$ 时取等号，因为此时对所有 $n$ 有 $4a_{1}=4^{2}a_{2}=\cdots=4^{n}a_{n}$。
+
+\section*{B--3}\label{sol:2021B3}\qquad{\small（见试题第 \pageref{prob:2021B3} 页）}
+我们证明所给陈述。
+
+对半径 $r$、圆心距原点为 $d$ 的任何圆 $\mathcal{S}$，用极坐标 $s,\theta$ 表示积分：
+\[
+\iint_{\mathcal{S}}\rho=\int_{s_{1}}^{s_{2}}\int_{\theta_{1}(s)}^{\theta_{2}(s)}(yh_{x}-xh_{y})(s\sin\theta,s\cos\theta)s\,d\theta\,ds.
+\]
+对固定 $s$，对 $\theta$ 的积分是 $\mathrm{grad}\,h$ 的线积分，等于 $h(P_{2})-h(P_{1})$，其中 $P_{1},P_{2}$ 是以原点为圆心、半径为 $s$ 的圆落在 $\mathcal{S}$ 内的那段弧的两个端点。若固定 $r$ 与 $d$，把 $\iint_{\mathcal{S}}\rho$ 对所有选择 $\mathcal{S}$ 求积分（这相当于对 $[0,2\pi]$ 范围内一个角的单积分），可交换积分顺序先对 $\theta$ 积分、再对 $\mathcal{S}$ 的选择积分，此时对每个 $s$ 都得 $0$。结论：$\iint_{\mathcal{S}}$ 对所有选择 $\mathcal{S}$ 的积分之和为零；由于给定积分对 $\mathcal{S}$ 连续变化，由介值定理必有某个 $\mathcal{S}$ 使给定积分为 $0$。
+
+\section*{B--4}\label{sol:2021B4}\qquad{\small（见试题第 \pageref{prob:2021B4} 页）}
+可直接检查 $R_{3}=R_{4}=1$ 是 Virahanka--Fibonacci 数；此后假设 $m\ge5$。
+
+把乘积 $\prod_{k=1}^{F_{m}-1}k^{k}$ 记为 $A$。注意若 $F_{m}$ 为合数，设 $F_{m}=ab$（$a,b>1$ 为整数），则 $A$ 被 $a^{a}b^{b}$、从而被 $F_{m}=ab$ 整除；故当 $F_{m}$ 为合数时 $R_{m}=0=F_{0}$。
+
+现假设 $F_{m}$ 为素数。由于对所有 $n$ 有 $F_{2n}=F_{n}(F_{n+1}+F_{n-1})$，当 $m>4$ 为偶数时 $F_{m}$ 为合数；故 $m$ 必为奇数。写 $p=F_{m}$，用 $\equiv$ 表示模 $p$ 的同余。则有
+\[
+A=\prod_{k=1}^{p-1}(p-k)^{p-k}\equiv\prod_{k=1}^{p-1}(-k)^{p-k}=(-1)^{p(p-1)/2}\prod_{k=1}^{p-1}k^{p-k}
+\]
+故
+\begin{align*}
+A^{2}&\equiv(-1)^{p(p-1)/2}\prod_{k=1}^{p-1}(k^{k}k^{p-k})\\
+&=(-1)^{p(p-1)/2}((p-1)!)^{p}\\
+&\equiv(-1)^{p(p+1)/2},
+\end{align*}
+其中最后的同余由 Wilson 定理得出。现观察当 $m$ 为奇数时，$p=F_{m}$ 必模 $4$ 同余于 $1$ 或 $2$：这由目测 Virahanka--Fibonacci 序列模 $4$ 看出，该序列周期为 $6$：$1,1,2,3,1,0,1,1,\ldots$。由此 $A^{2}\equiv(-1)^{p(p+1)/2}=-1$。
+
+另一方面，由 Kepler--Cassini 恒等式
+\[
+F_{n}^{2}=(-1)^{n+1}+F_{n-1}F_{n+1}
+\]
+取 $n=m-1$，有 $F_{m-1}^{2}\equiv(-1)^{m}=-1$。故有 $0\equiv A^{2}-F_{m-1}^{2}\equiv(A-F_{m-1})(A-F_{m-2})$。由于 $p$ 为素数，必有 $A=F_{m-1}$ 或 $A=F_{m-2}$，完成证明。
+
+\noindent\textbf{注：}Kepler--Cassini 恒等式最早出现在开普勒 1608 年的一封信中。Noam Elkies 扫描了\href{https://people.math.harvard.edu/~elkies/Kepler_XVI_p157.jpg}{开普勒全集的相应页面}（如果你的上司能读拉丁文，此页略有不便）。
+
+\section*{B--5}\label{sol:2021B5}\qquad{\small（见试题第 \pageref{prob:2021B5} 页）}
+为方便，全篇对二元域上的矩阵工作。在此语言下，若存在置换矩阵 $P$ 使 $P^{-1}AP$ 是幂幺的（即主对角线上为 $1$、其下为 $0$），则 $A$ 是\textit{非常奇的}：$A$ 的任何主子矩阵都共轭于 $P^{-1}AP$ 的一个主子矩阵，后者仍幂幺、特别非奇异。将通过证明逆命题来解此题：对任何非常奇矩阵 $A$，存在置换矩阵 $P$ 使 $P^{-1}AP$ 幂幺。由于后一条件在取幂下保持，这将证明所求结果。
+
+开始，可取 $S=\{i\}$ 看到 $a_{ii}=1$。其次在顶点集 $\{1,\dots,n\}$ 上构造（无环）有向图，每当 $a_{ij}=1$ 时从 $i$ 到 $j$ 连一条边，并断言此图无环。为证此事，反设不然，选一个长度最小的环 $m\ge2$，设 $i_{1},\dots,i_{m}$ 按顺序是顶点。环的极小性推出
+\[
+a_{i_{j}i_{k}}=\begin{cases}1&\text{若 }k-j\equiv0\text{ 或 }1\pmod m\\0&\text{其他情形。}\end{cases}
+\]
+对应 $S=\{i_{1},\dots,i_{m}\}$ 的子矩阵行和为 $0$，故奇异，矛盾。
+
+现对 $n$ 归纳。由于有向图无环，必有某个顶点不是任何边的起点（例如任何最大长度路径的终点）。可用置换矩阵共轭使此顶点变为 $1$。现对 $S=\{2,\dots,n\}$ 对应的子矩阵应用归纳假设即得结论。
+
+\noindent\textbf{注：}如我们解中那样没有环的有向图，通常称为DAG（有向无环图）。一个标准事实是：有向图是 DAG 当且仅当存在与所有边的方向相容的顶点线性排序（译注：原文把 DAG 误作 TAG。）例如可参见 \url{https://en.wikipedia.org/wiki/Directed_acyclic_graph}。
+
+\noindent\textbf{注：}若 $n\times n$ 矩阵 $A=(a_{ij})$ 的 $a_{ij}$ 之值只依赖于 $i-j\pmod n$，则称 $A$ 为\emph{循环矩阵}。首行为 $(1,1,0,\dots,0)$ 的循环矩阵就是一个这样的例子：它的行列式为偶数，而其余各阶主子式全为奇数。
+
+\section*{B--6}\label{sol:2021B6}\qquad{\small（见试题第 \pageref{prob:2021B6} 页）}
+\noindent\textbf{解法一：}（基于 Noam Elkies 的建议）设 $f_{k}(x)$ 是 $X_{k}$ 的概率分布，其中 $X_{k}$ 是对 $3^{k}$ 个按 $[0,1]$ 上均匀分布选取的随机变量的列表反复修剪后剩下的最后一个数；注意对 $x\in[0,1]$ 有 $f_{0}(x)=1$。设 $F_{k}(x)=\int_{0}^{x}f_{k}(t)\,dt$ 是累积分布函数；由对称性 $F_{k}(\frac12)=\frac12$。设 $\mu_{k}$ 是 $X_{k}-\frac12$ 的期望值；则 $\mu_{0}=\frac14$，故只需证对 $k>0$ 有 $\mu_{k}\ge\frac23\mu_{k-1}$。
+
+由分部积分与对称性，
+\[
+\mu_{k}=2\int_{0}^{1/2}\left(\frac12-x\right)f_{k}(x)\,dx=2\int_{0}^{1/2}F_{k}(x)\,dx;
+\]
+即 $\mu_{k}$ 计算曲线 $y=F_{k}(x)$ 在 $0\le x\le\frac12$ 下方面积的两倍。由于 $F_{k}$ 是从 $[0,\frac12]$ 出发、满足 $F_{k}(0)=0$、$F_{k}(\frac12)=\frac12$ 的单调函数，可转置坐标轴得
+\begin{equation}\label{eq:2021-4}
+\mu_{k}=2\int_{0}^{1/2}\left(\frac12-F_{k}^{-1}(y)\right)\,dy.
+\end{equation}
+
+由于 $f_{k}(x)$ 是按分布 $f_{k-1}(x)$ 选取的三个随机变量的中位数概率分布，
+\begin{equation}\label{eq:2021-1}
+f_{k}(x)=6f_{k-1}(x)F_{k-1}(x)(1-F_{k-1}(x))
+\end{equation}
+或等价地
+\begin{equation}\label{eq:2021-2}
+F_{k}(x)=3F_{k-1}(x)^{2}-2F_{k-1}(x)^{3}.
+\end{equation}
+由归纳，$F_{k}$ 是 $F_{1}(x)=3x^{2}-2x^{3}$ 的第 $k$ 次迭代，故
+\begin{equation}\label{eq:2021-5}
+F_{k}(x)=F_{k-1}(F_{1}(x)).
+\end{equation}
+由于对 $t\in[0,\frac12]$ 有 $f_{1}(t)=6t(1-t)\le\frac32$，
+\[
+\frac12-F_{1}(x)=\int_{x}^{1/2}6t(1-t)\,dt\le\frac32\left(\frac12-x\right);
+\]
+对 $y\in[0,\frac12]$，取 $x=F_{k}^{-1}(y)$ 得
+\begin{equation}\label{eq:2021-3}
+\frac12-F_{k}^{-1}(y)\ge\frac23\left(\frac12-F_{k-1}^{-1}(y)\right).
+\end{equation}
+用 \eqref{eq:2021-5} 与 \eqref{eq:2021-3}，得
+\begin{align*}
+\mu_{k}&=2\int_{0}^{1/2}\left(\frac12-F_{k}^{-1}(y)\right)\,dy\\
+&\ge\frac43\int_{0}^{1/2}\left(\frac12-F_{k-1}^{-1}(y)\right)\,dy=\frac23\mu_{k-1}
+\end{align*}
+正如所求。
+
+\noindent\textbf{解法二：}沿用解法一的记号。仍由 $F_{k}(\frac12)=\frac12$ 及 \eqref{eq:2021-1} 推出
+\[
+f_{k}\left(\frac12\right)=6f_{k-1}\left(\frac12\right)\times\frac12\times\frac12.
+\]
+对 $k$ 归纳推出 $f_{k}(\frac12)=(\frac32)^{k}$，且 $f_{k}(x)$ 在 $[0,\frac12]$ 上非降。（更确切地说，除 \eqref{eq:2021-1} 外，后一断言还用到 $F_{k-1}(x)$ 从 $0$ 递增到 $\frac12$，以及 $y\mapsto y-y^{2}$ 在 $[0,\frac12]$ 上非降。）
+
+$|X_{k}-\frac12|$ 的期望值等于
+\begin{align*}
+\mu_{k}&=2\int_{0}^{1/2}\left(\frac12-x\right)f_{k}(x)\,dx\\
+&=2\int_{0}^{1/2}xf_{k}\left(\frac12-x\right)\,dx.
+\end{align*}
+定义函数
+\[
+g_{k}(x)=\begin{cases}
+\left(\frac32\right)^{k} & x\in\left[0,\frac12\left(\frac23\right)^{k}\right];\\
+0 & \text{其他情形}.
+\end{cases}
+\]
+注意对 $x\in[0,\frac12]$ 有
+\[
+\int_{0}^{x}(g_{k}(t)-f_{k}(\tfrac12-t))\,dt\ge0,
+\]
+且在 $x=0$ 或 $x=\frac12$ 时取等号。（在区间 $[0,\frac12(\frac23)^{k}]$ 上被积函数非负，故该函数从 $0$ 递增；在区间 $[\frac12(\frac23)^{k},\frac12]$ 上被积函数非正，故该函数递减到 $0$。）于是由分部积分，
+\begin{align*}
+&\mu_{k}-2\int_{0}^{1/2}xg_{k}(x)\,dx\\
+&\quad=\int_{0}^{1/2}2x\left(f_{k}\left(\frac12-x\right)-g_{k}(x)\right)\,dx\\
+&\quad=2\int_{0}^{1/2}\left(\int_{0}^{x}(g_{k}(t)-f_{k}(\tfrac12-t))\,dt\right)dx\ge0.
+\end{align*}
+（译注：原文最后一个表达式排印有误：其中的 $x^{2}$ 应为 $2$，且积分号嵌套错乱。此处已按分部积分的正确结果订正。）（这一步也可解释为重排不等式的一个实例。）
+
+于是有
+\begin{align*}
+\mu_{k}&\ge2\int_{0}^{1/2}xg_{k}(x)\,dx\\
+&\ge2\left(\frac32\right)^{k}\int_{0}^{\frac12(\frac23)^{k}}x\,dx\\
+&=2\left(\frac32\right)^{k}\cdot\frac12x^{2}\Big|_{0}^{\frac12(\frac23)^{k}}\\
+&=2\left(\frac32\right)^{k}\frac18\left(\frac23\right)^{2k}=\frac14\left(\frac23\right)^{k},
+\end{align*}
+正如所求。
+
+\noindent\textbf{注：}作为比较，若改为取 $2n+1$（译注：原文作 $n$。）个数的列表的中位数，则概率分布为
+\[
+P_{2n+1}(x)=\frac{(2n+1)!}{n!\,n!}x^{n}(1-x)^{n}.
+\]
+中位数与 $\frac12$ 之差的绝对值的期望值为
+\[
+2\int_{0}^{1/2}\left(\frac12-x\right)P_{2n+1}(x)\,dx=2^{-2n-2}\binom{2n+1}{n}.
+\]
+对 $n=3^{2021}$，用 Stirling 近似可把它估计为 $1.13(0.577)^{2021}<0.25(0.667)^{2021}$。这说明修剪过程所得的量，平均而言比中位数离 $\frac12$ 更远。

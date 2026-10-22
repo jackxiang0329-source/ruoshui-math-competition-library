@@ -1,0 +1,187 @@
+\begin{enumerate}[label=\arabic*.]
+\item 把分式 $\dfrac{9n+4}{n(3n+1)(3n+2)}$ 分解为部分分式之和：
+\[
+\sum_{n=1}^{N}\frac{9n+4}{n(3n+1)(3n+2)}
+=\sum_{n=1}^{N}\left(\frac{2}{n}-\frac{3}{3n+1}-\frac{3}{3n+2}\right)
+\]
+\[
+=\sum_{n=1}^{N}\left(\frac{3}{n}-\frac{3}{3n}-\frac{3}{3n+1}-\frac{3}{3n+2}\right)
+=3\left(\sum_{n=1}^{N}\frac1n-\sum_{n=3}^{3N+2}\frac1n\right)
+=3\left(1+\frac12-\sum_{n=N+1}^{3N+2}\frac1n\right)
+\]
+\[
+=\frac92-3\sum_{k=1}^{2N+2}\frac{1}{N+k}
+=\frac92-3\cdot\frac1N\sum_{k=1}^{2N+2}\frac{1}{1+\frac kN}
+\to\frac92-3\int_{0}^{2}\frac{\dd x}{1+x}=\frac92-3\ln 3,\quad N\to\infty.
+\]
+\textbf{答案：}$\dfrac92-3\ln 3$。
+
+\item 估计 $\displaystyle\max_{1\le n\le N}\left\{\sqrt n\right\}$。对 $k^{2}\le n<(k+1)^{2}$，
+\[
+\left\{\sqrt n\right\}=\sqrt n-k\le\sqrt{(k+1)^{2}-1}-k,
+\]
+等号在 $n=(k+1)^{2}-1$ 处取得。若 $k<l$，则
+\[
+1-\left\{\sqrt{(k+1)^{2}-1}\right\}=k+1-\sqrt{(k+1)^{2}-1}
+=\frac{1}{k+1+\sqrt{(k+1)^{2}-1}}
+>\frac{1}{l+1+\sqrt{(l+1)^{2}-1}}=1-\left\{\sqrt{(l+1)^{2}-1}\right\},
+\]
+故 $\left\{\sqrt{(k+1)^{2}-1}\right\}$ 关于 $k$ 递增。于是对 $N=m^{2}-1$，
+\[
+\max_{1\le n\le N}\left\{\sqrt n\right\}=\left\{\sqrt{m^{2}-1}\right\}=\sqrt{m^{2}-1}-m+1.
+\]
+现在考虑 $m^{2}\le N\le(m+1)^{2}-1$。由于 $\displaystyle\max_{1\le n\le N}\left\{\sqrt n\right\}$ 关于 $N$ 递增，
+\[
+\sqrt{m^{2}-1}-m+1\le\max_{1\le n\le N}\left\{\sqrt n\right\}\le\sqrt{(m+1)^{2}-1}-m.
+\]
+因此
+\[
+1+m-\sqrt{(m+1)^{2}-1}\le 1-\max_{1\le n\le N}\left\{\sqrt n\right\}\le m-\sqrt{m^{2}-1}.
+\]
+又有 $m\le\sqrt N<m+1$，故
+\[
+\frac{m}{m+1}\cdot(m+1)\left(m+1-\sqrt{(m+1)^{2}-1}\right)
+\le\sqrt N\left(1-\max_{1\le n\le N}\left\{\sqrt n\right\}\right)
+<\frac{m+1}{m}\cdot m\left(m-\sqrt{m^{2}-1}\right).
+\]
+由于 $m\left(m-\sqrt{m^{2}-1}\right)=\dfrac{m}{m+\sqrt{m^{2}-1}}\to\dfrac12$ 且 $\dfrac{m}{m+1}\to 1$（$m\to\infty$），
+\[
+\lim_{N\to\infty}\sqrt N\left(1-\max_{1\le n\le N}\left\{\sqrt n\right\}\right)=\frac12.
+\]
+\textbf{答案：}$\dfrac12$。
+
+\item 对 $k<n$，$\vec x$ 关于 $\vec x_1,\ldots,\vec x_k$ 的展开并非对所有 $\vec x$ 存在。对 $k=n$，展开唯一，且对某些 $\vec x$ 含负系数。因此 $k\ge n+1$。向量组 $k=n+1$：$\vec x_1=(1,0,\ldots,0)$，$\vec x_2=(0,1,0,\ldots,0)$，$\ldots$，$\vec x_n=(0,\ldots,0,1)$，$\vec x_{n+1}=(-1,-1,\ldots,-1)$，具有所需性质。事实上，对每个向量 $\vec x$，可选 $a_{n+1}>0$，使向量 $\vec x-a_{n+1}\vec x_{n+1}=\vec x+a_{n+1}(1,1,\ldots,1)$ 的所有坐标都为正，然后 $\vec x=\displaystyle\sum_{i=1}^{n}a_i\vec x_i+a_{n+1}\vec x_{n+1}$，其中 $a_1,\ldots,a_n$ 为正。
+
+\textbf{答案：}$k=n+1$。
+
+\item 对 $n=1$，每个矩阵都与单位矩阵成比例，可取 $A=(1)$，$B=(0)$，$\rk A+\rk B=1=n$。对 $n\ge 2$，设 $A$ 为对角矩阵 $A=\operatorname{diag}(0,1,\ldots,n-1)$，$\rk A=n-1$。若矩阵 $X=(x_{ij})$ 与 $A$ 可交换，则 $(i-1)x_{ij}=(j-1)x_{ij}$ 对所有 $i,j$ 成立，故 $i\neq j$ 时 $x_{ij}=0$。于是 $X$ 是对角矩阵。设 $B$ 的所有元素为 $1$。则 $\rk B=1$，故 $\rk A+\rk B=n$。若矩阵 $X=\operatorname{diag}(x_{11},x_{22},\ldots,x_{nn})$ 与 $B$ 可交换，则对所有 $i,j$ 有 $x_{ii}=x_{jj}$。故矩阵 $X$ 与单位矩阵成比例。因此具有所需性质的 $n\times n$ 矩阵 $A$、$B$ 对每个 $n\in\N$ 都存在。
+
+\textbf{答案：}对每个 $n\in\N$。
+
+\item 对不等式两边取对数，得
+\[
+\sum_{k=2}^{n}\frac{1}{k!}\ln k<\ln 2,\quad n\ge 2.
+\]
+函数 $\ln x$ 在 $(0,+\infty)$ 上凹。由 Jensen 不等式，
+\[
+\sum_{k=2}^{n}\frac{1}{k!}\ln k\le\sum_{k=2}^{n}\frac{1}{k!}\cdot\ln\left(\frac{\displaystyle\sum_{k=2}^{n}\frac{1}{k!}\cdot k}{\displaystyle\sum_{k=2}^{n}\frac{1}{k!}}\right)
+=\sum_{k=2}^{n}\frac{1}{k!}\ln\left(\frac{\displaystyle\sum_{k=1}^{n-1}\frac{1}{k!}}{\displaystyle\sum_{k=2}^{n}\frac{1}{k!}}\right).
+\]
+由于序列 $\displaystyle\sum_{k=2}^{n}\frac{1}{k!}\ln k$ 递增，
+\[
+\sum_{k=2}^{n}\frac{1}{k!}\ln k<\sum_{k=2}^{\infty}\frac{1}{k!}\ln k
+\le\lim_{n\to\infty}\sum_{k=2}^{n}\frac{1}{k!}\ln\left(\frac{\displaystyle\sum_{k=1}^{n-1}\frac{1}{k!}}{\displaystyle\sum_{k=2}^{n}\frac{1}{k!}}\right)
+=(e-2)\ln\frac{e-1}{e-2}=(e-2)\ln\left(1+\frac{1}{e-2}\right).
+\]
+剩下证明 $(e-2)\ln\left(1+\dfrac{1}{e-2}\right)<\ln 2$，即 $\left(1+\dfrac{1}{e-2}\right)^{e-2}<2$。对 $a>-1$，函数 $y(x)=(1+a)^{x}$ 在 $\R$ 上凸，故对 $x\in(0,1)$ 其图形位于割线 $y=1+ax$ 之下，即 $(1+a)^{x}<1+ax$（$0<x<1$）。特别地，对 $a=\dfrac{1}{e-2}$ 和 $x=e-2$，
+\[
+\left(1+\frac{1}{e-2}\right)^{e-2}<1+\frac{e-2}{e-2}=2.
+\]
+
+\item 对 $n\ge 0$，
+\[
+\frac{x^{3^{n}}+\left(x^{3^{n}}\right)^{2}}{1-x^{3^{n+1}}}
+=\frac{1+x^{3^{n}}+x^{2\cdot 3^{n}}}{\left(1-x^{3^{n}}\right)\left(1+x^{3^{n}}+x^{2\cdot 3^{n}}\right)}-\frac{1}{1-x^{3^{n+1}}}
+=\frac{1}{1-x^{3^{n}}}-\frac{1}{1-x^{3^{n+1}}}.
+\]
+因此
+\[
+\sum_{n=0}^{N}\frac{x^{3^{n}}+\left(x^{3^{n}}\right)^{2}}{1-x^{3^{n+1}}}
+=\frac{1}{1-x}-\frac{1}{1-x^{3^{N+1}}}.
+\]
+令 $N\to\infty$ 即得答案。
+
+\textbf{答案：}
+\[
+\sum_{n=0}^{\infty}\frac{x^{3^{n}}+\left(x^{3^{n}}\right)^{2}}{1-x^{3^{n+1}}}
+=\begin{cases}
+\dfrac{1}{1-x}, & |x|>1,\\[4pt]
+\dfrac{x}{1-x}, & |x|<1,\\[4pt]
+0, & x=-1.
+\end{cases}
+\]
+
+\item 考虑集合 $N_n=\{1,2,\ldots,n\}$，$N_m=\{1,2,\ldots,m\}$（$m\le n$），求从 $N_n$ 到 $N_m$ 的满射个数。设 $A$ 是从 $N_n$ 到 $N_m$ 的所有映射的集合，$A_{i_1,\ldots,i_k}$ 是从 $N_n$ 到 $N_m\setminus\{i_1,\ldots,i_k\}$ 的所有映射的集合。则从 $N_n$ 到 $N_m$ 的满射集合等于 $A\setminus\bigcup_{i=1}^{m}A_i$。由容斥原理，
+\[
+\left|\bigcup_{i=1}^{m}A_i\right|=\sum_{k=1}^{m}(-1)^{k+1}\sum_{1\le i_1<\cdots<i_k\le n}|A_{i_1}\cap\cdots\cap A_{i_k}|.
+\]
+集合 $A_{i_1}\cap A_{i_2}\cap\cdots\cap A_{i_k}=A_{i_1,\ldots,i_k}$ 含 $(m-k)^{n}$ 个映射。类似地 $A$ 含 $m^{n}$ 个映射。故
+\[
+\left|\bigcup_{i=1}^{m}A_i\right|=\sum_{k=1}^{m}(-1)^{k+1}\binom mk(m-k)^{n}
+=\sum_{k=0}^{m-1}(-1)^{m-k+1}\binom{m}{m-k}k^{n}
+=\sum_{k=0}^{m-1}(-1)^{m+k+1}\binom mk k^{n},
+\]
+\[
+\left|A\setminus\bigcup_{i=1}^{m}A_i\right|=m^{n}-\sum_{k=0}^{m-1}(-1)^{k+m+1}\binom mk k^{n}
+=\sum_{k=0}^{m}(-1)^{k+m}\binom mk k^{n}.
+\]
+另一方面，从 $N_n$ 到 $N_m$ 的每个满射可如下构造：先选 $m$ 个元素作为 $N_m$ 各元素原像的"代表"，再任意定义其余 $n-m$ 个元素的像。得到 $\dbinom nm\cdot m!\cdot m^{n-m}$ 个映射的列表，它含所有满射，但若"代表"的选择不唯一，则有些满射被计数多次。因此
+\[
+\sum_{k=0}^{m}(-1)^{m+k}\binom mk k^{n}\le\binom nm\cdot m!\cdot m^{n-m},
+\]
+故
+\[
+\sum_{k=0}^{m}(-1)^{m+k}\binom mk\left(\frac km\right)^{n}\le\binom nm\cdot\frac{m!}{m^{m}}.
+\]
+
+\item 记 $T$ 的顶点为 $A,B,C$。设需构造三角形 $DEF$ 与 $T$ 相似，使顶点 $D,E,F$ 分别对应 $A,B,C$。只需求三角形 $DEF$ 的边长，或等价地求相似系数。由于任意两条抛物线相似，且相似系数等于其焦点到准线距离之比，故只需求给定抛物线和以 $C$ 为焦点、过点 $A,B$ 的抛物线的这些距离。求两条抛物线的准线。点 $A,B$ 到抛物线准线的距离等于它们到其焦点 $C$ 的距离。因此准线是以 $A,B$ 为心、半径分别为 $AC,BC$ 的两圆的公切线。类似地，给定抛物线的准线是以 $G,H$ 为心、半径分别为 $GF,HF$ 的两圆的公切线，其中 $G,H$ 是抛物线上的任意点。于是用圆规和直尺可求出抛物线的准线及从焦点 $C,F$ 到准线的距离 $d_C,d_F$。再由条件
+\[
+\frac{DE}{AB}=\frac{EF}{BC}=\frac{DF}{AC}=\frac{d_F}{d_C}
+\]
+求出三角形 $DEF$ 的边长并构造之。本题可能有多个解。
+
+\item 证明对每个 Lebesgue 可测集 $A\subset\R^{2}$，存在 Borel 可测集 $B\subset A$，使 $E=A\setminus B$ 测度为零。若 $A\neq\varnothing$ 且 $\lambda(A)<\infty$，则由 Lebesgue 测度的构造，
+\[
+\lambda(A)=\inf\left\{\sum_{k=1}^{\infty}\lambda(A_k)\mid\bigcup_{k=1}^{\infty}A_k\supset A,\ \{A_k\}\subset\mathcal K\right\}
+=\sup\left\{\sum_{k=1}^{\infty}\lambda(A_k)\mid\bigcup_{k=1}^{\infty}A_k\subset A,\ A_i\cap A_j=\varnothing\,(i\neq j),\ \{A_k\}\subset\mathcal K\right\},
+\]
+其中 $\mathcal K$ 是由集合 $(x',x'']\times(y',y'']$（$-\infty<x'<x''<\infty$，$-\infty<y'<y''<\infty$）生成的环。故对 $\varepsilon>0$，可找到集合 $A_k(\varepsilon)\subset A$（$k\ge 1$），$A_i(\varepsilon)\cap A_j(\varepsilon)=\varnothing$（$i\neq j$），$A_k(\varepsilon)\in\mathcal K$，使 $\displaystyle\bigcup_k A_k(\varepsilon)=A(\varepsilon)\subset A$ 是 Borel 可测集且 $\lambda(A(\varepsilon))>\lambda(A)-\varepsilon$，即 $\lambda(A\setminus A(\varepsilon))<\varepsilon$。故 $B=\displaystyle\bigcup_{n\ge 1}A\left(\frac1n\right)$ 是 Borel 可测集，$B\subset A$，且 $\lambda(A\setminus B)\le\lambda\left(A\setminus A\left(\frac1n\right)\right)<\frac1n$（$n\ge 1$），因此 $\lambda(A\setminus B)=0$。
+
+对每个 Lebesgue 可测集 $A$，考虑 $A_n=A\cap\{x\in\R^{n}:\|x\|\le n\}$（$n\ge 1$）。由于 $\lambda(A_n)<\infty$，存在 Borel 可测集 $B_n\subset A_n$，使 $\lambda(A_n\setminus B_n)=0$。令 $B=\displaystyle\bigcup_{n\ge 1}B_n$。则 $B\subset A$ 且 $\lambda(A\setminus B)=0$。
+
+\textbf{答案：}不存在。
+
+\item 注意 $d(X,A)$ 是对应矩阵 $X-A$ 的算子的 Hilbert--Schmidt 范数。故 $d(X,A)$ 不依赖于规范正交基的选取。先在最方便的基下解该问题，再回到题设的基。由于矩阵 $A$ 实对称，存在规范正交特征基 $f_1,\ldots,f_n$，使 $Af_k=\lambda_kf_k$（$1\le k\le n$）。设对应矩阵 $A$ 与 $X$ 的算子在基 $\{f_k\}$ 下由矩阵 $(\tilde a_{ij})$ 与 $(\tilde x_{ij})$ 确定。则 $i\neq j$ 时 $\tilde a_{ij}=0$，$\tilde a_{ii}=\lambda_i$。故
+\[
+d^{2}(X,A)=d^{2}(\tilde X,\tilde A)=\sum_{i\neq j}\tilde x_{ij}^{2}+\sum_{k=1}^{n}\left(\tilde x_{kk}-\lambda_k\right)^{2}\ge\sum_{k=1}^{n}\left(\min(\lambda_k,0)\right)^{2},
+\]
+因为 $X$ 的半正定性蕴含 $\tilde x_{kk}\ge 0$。等号成立当且仅当 $i\neq j$ 时 $\tilde x_{ij}=0$，且 $\tilde x_{kk}=\max(\lambda_k,0)$。故 $\{f_k\}$ 是矩阵 $A$ 与 $X$ 的共同特征基，且 $Xf_k=\max(\lambda_k,0)f_k$。于是对特征值 $\lambda_k$ 对应的子空间中的每个向量 $f$，$Xf=\max(\lambda_k,0)f$，特别地 $Xe_k=\max(\lambda_k,0)e_k$（$1\le k\le n$）。若 $S$ 是以 $e_1,\ldots,e_n$ 为列的矩阵，则 $(\tilde a_{ij})=S^{-1}AS$、$(\tilde x_{ij})=S^{-1}XS$。故所求矩阵为 $X=S(\tilde x_{ij})S^{-1}$。
+
+\item 设 $\psi$ 是把上半平面 $\{\operatorname{Im}z>0\}$ 映到圆盘 $\{|\omega|<1\}$ 的分式线性变换，且 $\psi(z_0)=0$。则 $\psi$ 把 $\Omega$ 映到 $\{|\omega|<1\}\setminus\psi(T)$。令 $\Phi=\psi(\phi^{-1}(\psi^{-1}))$，其中 $\phi^{-1}$、$\psi^{-1}$ 分别是 $\phi$、$\psi$ 的逆变换。则 $\Phi$ 把 $\{|\omega|<1\}$ 映到 $\{|\omega|<1\}\setminus\psi(T)$，且
+\[
+\Phi'(0)=\left(\phi'(z_0)\right)^{-1}.
+\]
+由于 $|\omega|<1$ 时 $|\Phi(\omega)|<1$ 且 $\Phi(0)=0$，由 Schwarz 引理，$|\omega|<1$ 时 $|\Phi(\omega)|\le|\omega|$。故 $|\Phi'(0)|\le 1$，从而 $|\phi'(z_0)|=|\Phi'(0)|^{-1}\ge 1$。
+
+\item 设三角形顶点坐标为
+\[
+A(\cos\alpha,\sin\alpha),\ B(\cos\beta,\sin\beta),\ C(\cos\gamma,\sin\gamma),
+\]
+其中 $\alpha,\beta,\gamma$ 是 $[0,2\pi)$ 上独立同分布的随机变量。用三角形 $AOB$、$BOC$、$AOC$ 的面积表示三角形 $ABC$ 的面积（$O$ 为圆心）。对所有可能的 $\alpha,\beta,\gamma$，三角形 $ABC$ 的面积等于
+\[
+\frac12\left|\sin(\beta-\alpha)+\sin(\gamma-\beta)+\sin(\alpha-\gamma)\right|.
+\]
+故面积的期望为
+\[
+S=\frac{1}{(2\pi)^{3}}\int_{[0,2\pi)^{3}}\frac12\left|\sin(\beta-\alpha)+\sin(\gamma-\beta)+\sin(\alpha-\gamma)\right|\dd\alpha\dd\beta\dd\gamma.
+\]
+注意对 $0\le\alpha\le\beta\le\gamma<2\pi$，
+\[
+\sin(\beta-\alpha)+\sin(\gamma-\beta)+\sin(\alpha-\gamma)\ge 0,
+\]
+因为这三项中至少两项非负，且其和不小于第三项的绝对值。故由被积函数关于 $\alpha,\beta,\gamma$ 的对称性，$S=\dfrac{6}{2\cdot(2\pi)^{3}}I=\dfrac{3}{8\pi^{3}}I$，其中
+\[
+I=\iiint_{0\le\alpha\le\beta\le\gamma<2\pi}\left(\sin(\beta-\alpha)+\sin(\gamma-\beta)+\sin(\alpha-\gamma)\right)\dd\alpha\dd\beta\dd\gamma
+\]
+\[
+=\int_{0}^{2\pi}\int_{\beta}^{2\pi}\int_{0}^{\beta}\left(\sin(\beta-\alpha)+\sin(\gamma-\beta)+\sin(\alpha-\gamma)\right)\dd\alpha\dd\gamma\dd\beta
+\]
+\[
+=\int_{0}^{2\pi}\int_{\beta}^{2\pi}\left(1-\cos\beta+\beta\sin(\gamma-\beta)-\cos(\beta-\gamma)+\cos\gamma\right)\dd\gamma\dd\beta
+\]
+\[
+=\int_{0}^{2\pi}\left((2\pi-\beta)(1-\cos\beta)-\beta\cos\beta+\beta\right)\dd\beta
+=\int_{0}^{2\pi}2\pi(1-\cos\beta)\dd\beta=4\pi^{2}.
+\]
+\textbf{答案：}$\dfrac{3}{2\pi}$。
+\end{enumerate}

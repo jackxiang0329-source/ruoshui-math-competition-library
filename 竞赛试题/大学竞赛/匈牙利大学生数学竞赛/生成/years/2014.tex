@@ -1,0 +1,631 @@
+\subsection*{问题 1}
+
+设 \(n\) 为正整数，\(F\) 是 \(n\) 元集 \(X\) 的所有子集中、含量超过一半的一个集合族。证明：从 \(F\) 中总可以选出 \(\lceil\log_2 n\rceil+1\) 个集合，使它们构成 \(X\) 上的一个分离族，即：对 \(X\) 任意两个不同的元素，存在一个被选出的集合恰好包含二者之一。
+
+{\small（命题人：Lángi Zsolt、Naszódi Márton、Pach János、Tardos Gábor 与 Tóth Géza）}
+
+\subsection*{解答 1}
+
+（基于 Mészáros András 的解答。）
+
+\(X\) 的子集在对称差运算下、把对称差当作加法，构成一个 \(\mathbb F_2\) 上的向量空间 \(V\)。可以给出 \(\lceil\log_2 n\rceil\) 个（未必属于 \(F\) 的）子集组成的族 \(U\)，它能分离 \(X\)。设 \(W\) 为 \(U\) 生成的子空间，它的各个陪集把 \(V\) 划分成若干块。
+
+于是可以找到某个陪集 \(W+c\)，其中属于 \(F\) 的元素超过一半。任取 \(d\in(W+c)\cap F\)，考虑集合
+\[
+\{x\in W\mid x+d\in F\}.
+\]
+它包含 \(W\) 一半以上的元素，因此生成整个 \(W\)，从中可取出 \(W\) 的一组基 \(Z\)。由于 \(Z\) 是 \(U\) 所生成子空间 \(W\) 的基，故
+\[
+|Z|\le |U|=\lceil\log_2 n\rceil
+\]
+（等号也容易看出，但不需要）。
+
+考察由 \(F\) 中至多 \(\lceil\log_2 n\rceil+1\) 个元素组成的
+\[
+\{d\}\cup\{z+d\mid z\in Z\}.
+\]
+它满足题目要求：因为它生成的子空间包含 \(W\)，从而分离 \(X\)；而 \(X\) 中任意两个固定元素不被某子集分离时，这些子集在 \(V\) 中构成一个子空间，故一个子集分离 \(X\) 当且仅当它生成的子空间分离 \(X\)。
+
+\subsection*{问题 2}
+
+设 \(k\ge1\)，\(I_1,\dots,I_k\) 是区间 \([0,1]\) 的非退化子区间。证明
+\[
+\sum\frac1{|I_i\cup I_j|}\ge k^2,
+\]
+其中求和遍及所有满足 \(I_i\) 与 \(I_j\) 不交的索引对 \((i,j)\)。
+
+示意：区间 \([0,1]\) 上的若干子区间 \(I_i\)（粗线）；互不相交的一对如 \(I_1\) 与 \(I_3\)（蓝色）。
+\begin{center}
+\begin{tikzpicture}[scale=3.0]
+\draw[->,thick] (-0.1,0)--(1.2,0) node[right] {\([0,1]\)};
+\draw[thick,blue] (0.05,0.25)--(0.25,0.25);
+\draw[thick] (0.40,0.15)--(0.55,0.15);
+\draw[thick,blue] (0.60,0.05)--(0.95,0.05);
+\fill[blue] (0.05,0.25) circle(1pt) (0.25,0.25) circle(1pt);
+\fill (0.40,0.15) circle(1pt) (0.55,0.15) circle(1pt);
+\fill[blue] (0.60,0.05) circle(1pt) (0.95,0.05) circle(1pt);
+\node at (0.15,0.33) {\(I_1\)}; \node at (0.475,0.23) {\(I_2\)}; \node at (0.775,0.13) {\(I_3\)};
+\end{tikzpicture}
+\end{center}
+
+{\small（命题人：Pach János 与 Tardos Gábor）}
+
+\subsection*{解答 2}
+
+设 \(f_i\) 为如下定义在 \([0,1]\) 上的实函数（\(I_i\) 的归一化指示函数）：
+\[
+f_i(x)=
+\begin{cases}
+\dfrac1{|I_i|},& x\in I_i,\\[4pt]
+0,& \text{其他}.
+\end{cases}
+\]
+于是 \(\int_0^1 f_i(x)\,dx=1\)，从而
+\[
+\int_0^1\sum_i f_i(x)\,dx=k.
+\]
+由此（Cauchy–Schwarz 不等式）得
+\[
+\int_0^1\Bigl(\sum_i f_i(x)\Bigr)^2dx\ge k^2.
+\]
+展开得
+\[
+\sum_{i,j}\int_0^1 f_i(x)f_j(x)\,dx\ge k^2.
+\]
+只需注意：若 \(I_i\) 与 \(I_j\) 不交，则 \(\int_0^1 f_i(x)f_j(x)\,dx=0\)；若二者不交，则
+\[
+\int_0^1 f_i(x)f_j(x)\,dx=\frac{|I_i\cap I_j|}{|I_i|\,|I_j|}\le\frac1{|I_i\cup I_j|}.
+\]
+
+\subsection*{问题 3}
+
+平面上 \(4n+5\) 个三点不共线的点被染成两种颜色。证明：可以从中得到 \(n\) 个空三角形（即内部不含任何有色点的三角形），它们的内部两两不交，且所有这些三角形的顶点同色。
+
+示意：若干红、蓝点；图中两个同色、内部互不相交的空三角形（红、蓝三角形）。
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\foreach \p/\c in {(0,0)/red,(2,0.3)/red,(1,1.8)/red,(3.2,1.2)/blue,(1.5,2.6)/blue,(3.5,2.4)/red,(0.5,3)/blue,(2.6,3.4)/blue,(4,0.5)/blue,(1.2,-0.8)/red}{
+\filldraw[\c] \p circle (2.4pt);}
+\draw[red,thick] (0,0)--(2,0.3)--(1,1.8)--cycle;
+\draw[blue,thick] (3.2,1.2)--(1.5,2.6)--(2.6,3.4)--cycle;
+\end{tikzpicture}
+\end{center}
+
+{\small（命题人：Károlyi Gyula）}
+
+\subsection*{解答 3}
+
+不妨设至少有 \(2n+3\) 个红点。设红点凸包有 \(p\) 个顶点，另有 \(p'\) 个红点在凸包外。把红点三角剖分可得 \(p+2p'-2\) 个互不重叠的红三角形，其中至少有
+\[
+x=p+2p'-2-k
+\]
+个为空，这里 \(k\) 是落在红点凸包内部的蓝点个数。
+
+把这些蓝点三角剖分，得到至少 \(k-2\) 个互不重叠的蓝三角形，其中至少有
+\[
+y=k-2-p'
+\]
+个为空。由于
+\[
+x+y=p+p'-4\ge 2n-1,
+\]
+故必有 \(x\ge n\) 或 \(y\ge n\)。
+
+\textbf{注记。} 1. 本题解可见文献 [6]（定理 3.2）。2. 本题可视作 2013 年中东欧数学奥林匹克（MEMO）T-4 题的推广。
+
+\subsection*{问题 4}
+
+对正整数 \(n\)，令 \(f(n)\) 为满足 \(a_i\ge2\) 且 \(a_1\cdots a_k=n\)（\(k\ge0\) 任意）的正整数序列 \(a_1,\dots,a_k\) 的个数（约定 \(f(1)=1\)）。设 \(\alpha\) 是使 \(\sum_{n=1}^\infty n^{-\alpha}=2\) 成立的唯一大于 \(1\) 的实数。证明：
+\[
+\text{(a)}\ \sum_{k=1}^n f(k)=O(n^\alpha),\qquad
+\text{(b)}\ \text{不存在 }\beta<\alpha\text{ 使 }f(n)=O(n^\beta).
+\]
+
+{\small（命题人：Ruzsa Imre）}
+
+\subsection*{解答 4}
+
+\textbf{(a)} 记
+\[
+F(n)=\sum_{k=1}^n f(k).
+\]
+显然当 \(n\ge2\) 时
+\[
+f(n)=\sum_{\substack{d\mid n\\ d\ge2}}f(n/d),
+\]
+从而
+\[
+F(n)=1+\sum_{k=2}^n F(\lfloor n/k\rfloor).
+\]
+用归纳法证 \(F(n)\le 2n^{\alpha}-1\)。\(n=1,2\) 时成立。若对小于 \(n\) 者成立，则
+\[
+F(n)\le 1+2\sum_{k=2}^n\bigl((n/k)^\alpha-1\bigr)
+=(2-n)+2\sum_{k=2}^n(n/k)^\alpha
+\le 2\sum_{k=2}^\infty (n/k)^\alpha-1=2n^\alpha-1.
+\]
+
+\textbf{注记（(a) 部分）。} 1. 稍加留意可知 \(F(n)\le n^\alpha\)。2.（Wolosz János）\(\sum f(n)n^{-t}=1/(2-\zeta(t))\)，故 (a) 由 Wiener–Ikehara 定理推出，甚至可求得 \(\lim n^{-\alpha}F(n)\) 的值，参见 [9]。3. (a) 的结论是 Kalmár László 在 [4] 中的结果，其中也算出了上述极限；[5] 给出了收敛速度的估计。
+
+\textbf{(b)}（Nagy János 的解答。）任取 \(t\in(\beta,\alpha)\)。由 \(\alpha\) 的定义知 \(\sum_{n=1}^\infty n^{-t}>2\)，从而 \(\sum_{n=2}^\infty n^{-t}>1\)，于是存在 \(m\) 使
+\[
+\sum_{k=2}^m k^{-t}>1.
+\]
+令 \(f'(n)\) 为所有因子均不超过 \(m\) 的分解个数，并记
+\[
+F'(n)=\sum_{k=1}^n f'(k).
+\]
+类似地有
+\[
+f'(n)=\sum_{\substack{d\mid n\\ m\ge d\ge2}}f(n/d),\qquad
+F'(n)=1+\sum_{k=2}^m F'(\lfloor n/k\rfloor).
+\]
+我们证明存在正常数 \(c\) 使 \(F'(n)\ge c(n+1)^t\)。取 \(c\) 使 \(1\le n\le m\) 时成立，再用归纳：因 \(\lfloor n/k\rfloor+1\ge (n+1)/k\)，故
+\[
+F'(n)>\sum_{k=2}^m F'(\lfloor n/k\rfloor)
+\ge c\sum_{k=2}^m\Bigl(\frac{n+1}{k}\Bigr)^t
+=c(n+1)^t\sum_{k=2}^m k^{-t}>c(n+1)^t.
+\]
+但 \(f'\) 只在只含小于 \(m\) 的素因子的数上为正；这种数不超过 \(O((\log n)^l)\)，其中 \(l\) 为小于 \(m\) 的素数个数。若 \(f(n)=O(n^\beta)\)，则将得 \(F'(n)=O((\log n)^{ln\beta})=o(n^t)\)，矛盾。
+
+\textbf{注记（(b) 部分）。} 1. 或许出人意料：\(f\) 的和几乎不比最大项更大，即总和来自少数极大的值。2. (b) 的证明见文献 [3]。
+
+\subsection*{问题 5}
+
+设 \(\alpha\) 为非实二次代数整数，\(P\) 为环 \(\mathbb Z[\alpha]\) 中不可约元的集合。证明
+\[
+\sum_{p\in P}\frac1{|p|^2}=\infty.
+\]
+
+示意：\(\mathbb Z[\alpha]=\{a+b\alpha\mid a,b\in\mathbb Z\}\) 的元素在复平面上构成平行四边形格（示意画出前几格）。
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\foreach \i in {-2,...,2} \foreach \j in {-2,...,2} \filldraw (1.2*\i+0.6*\j,1.0*\j) circle (1.6pt);
+\draw[gray!50,thin] (-2.4,-2)--(-2.4,2)--(0.6,3.4)--(3.6,2)--(3.6,-2)--(0.6,-3.4)--cycle;
+\draw[gray!50,thin] (0.6,-3.4)--(-2.4,2);
+\draw[gray!50,thin] (0.6,3.4)--(3.6,-2);
+\end{tikzpicture}
+\end{center}
+
+{\small（命题人：Kós Géza）}
+
+\subsection*{解答 5}
+
+（Frenkel Péter、Ruzsa Imre。）
+
+\(\mathbb Z[\alpha]=\{a+b\alpha\mid a,b\in\mathbb Z\}\) 的元素在复平面上构成平行四边形格。它的每个有界子集有限，故每个非零元的绝对值至少为 \(1\)（否则其幂将聚积），于是每个单位的绝对值均为 \(1\)，从而单位只有有限多个。
+
+级数
+\[
+\sum_{\substack{x\in\mathbb Z[\alpha]\\ x\neq0}}\frac1{|x|^2}
+\]
+发散：在 \(\alpha=i\) 的特殊情形中这显然；一般情形下 \(\mathbb Z[\alpha]\) 是平方格 \(\mathbb Z[i]\) 在某个可逆线性变换下的像，该线性变换的范数有限，故级数发散。
+
+由此
+\[
+\prod_{p\in P}\frac1{1-|p|^{-2}}
+=\prod_{p\in P}\Bigl(1+\frac1{|p|^2}+\frac1{|p|^4}+\cdots\Bigr)=\infty,
+\]
+因为 \(\mathbb Z[\alpha]\) 中每个异于 \(0\) 和单位元的元素都可写成 \(P\) 中元的乘积（甚至 \(1\) 可写成空乘积）。于是乘积 \(\prod_{p\in P}(1-1/|p|^2)\) 趋于 \(0\)，结论显然。
+
+\subsection*{问题 6}
+
+设 \(\rho:G\to\operatorname{GL}(V)\) 是有限 \(p\)-群 \(G\) 在特征为 \(p\) 的域上的表示。证明：若线性映射 \(\sum_{g\in G}\rho(g)\) 在 \(V\) 的某个有限维子空间 \(W\) 上的限制是单射，则由子空间 \(\rho(g)W\)（\(g\in G\)）张成的子空间是这些子空间的直和。
+
+{\small（命题人：Zábrádi Gergely）}
+
+\subsection*{解答 6}
+
+设 \(\dim_K W=n\)，取 \(W\) 的一组基 \(v_1,\dots,v_n\)。记 \(U\) 为 \(W\) 在 \(V\) 中生成的 \(G\)-子表示。所要证的结论等价于：自然同态
+\[
+\pi:K[G]^n\to U,\qquad e_i\mapsto v_i
+\]
+是双射，其中 \(K[G]\) 为 \(G\) 在系数域 \(K\) 上的群代数，\(e_1,\dots,e_n\) 是秩为 \(n\) 的自由（左）\(K[G]\)-模的生成元。
+
+令
+\[
+T=\sum_{g\in G}g\in K[G].
+\]
+注意 \(T\) 属于 \(K[G]\) 的中心，故“乘以 \(T\)”在任何 \(K[G]\)-模上给出一个 \(K[G]\)-模同态。若把 \(K[G]\) 看作 \(G\) 在其上以左乘作用的表示，则 \(T\) 生成的子空间恰为正则表示的根（Socle）：因为 \(K[G]\) 作为 \(G\)-表示只有唯一一个平凡子表示。
+
+考虑如下交换图（其中各映射均为 \(K[G]\)-同态）：
+\[
+\begin{array}{ccccc}
+K[G]^n & & \xrightarrow{\ T\cdot\ } & & K[G]^n\\[4pt]
+\downarrow\pi & & & & \downarrow\pi\\[4pt]
+U & & \xrightarrow{\ T\cdot\ } & & U
+\end{array}
+\]
+题设说“乘以 \(T\)”在 \(W\) 上单射，故 \(T(U)\) 至少是 \(n\) 维的（实际上立即可见它恰为 \(n\) 维，因为形如 \((g-1)v\) 的元素都在 \(T\) 的核中）。但“乘以 \(T\)”在 \(K[G]^n\) 上的像也是 \(n\) 维的，因为它正是由 \(Te_1,\dots,Te_n\) 生成的子空间。因此由条件推出 \(\pi\) 在 \(n\) 维子空间 \(\operatorname{Soc}(K[G]^n)=T(K[G]^n)\) 上的限制是单射，即
+\[
+\ker(\pi)\cap\operatorname{Soc}(K[G]^n)=\{0\}.
+\]
+而根（Socle）与每个非平凡子表示都非平凡相交，故 \(\ker(\pi)=\{0\}\)，即 \(\pi\) 是同构。换言之，\(p\)-群的每个特征 \(p\) 的表示都有根（即上式），从而 \(\ker(\pi)=\{0\}\)。
+
+\subsection*{问题 7}
+
+设 \(f:\mathbb R\to\mathbb R\) 连续，\(g:\mathbb R\to\mathbb R\) 任意。若 \(f\) 的图像与 \(g\) 的图像的 Minkowski 和（即集合 \(\{(x+y,f(x)+g(y)):x,y\in\mathbb R\}\)）的 Lebesgue 测度为零，是否必有 \(f(x)=ax+b\)（其中 \(a,b\in\mathbb R\) 为适当常数）？
+
+{\small（命题人：Keleti Tamás 与 Laczkovich Miklós）}
+
+\subsection*{解答 7}
+
+我们证明：对 \(f(x)=|x|\) 存在相应的 \(g\)，即命题不成立。记 \(F\) 为 \(|x|\) 的图像，\(C\) 为经典康托尔集，令 \(A=C+\mathbb Z\)，再令 \(B\) 为将 \(A\times A\) 绕原点旋转 \(45^\circ\) 所得集合。则 \(F+A\) 旋转 \(45^\circ\) 后等于 \((A\times\mathbb R)\cup(\mathbb R\times A)\)，故为零测集。于是只需证明 \(A\) 包含某个 \(\mathbb R\to\mathbb R\) 函数的图像，即它在 \(x\) 轴上的投影为整条直线。为此只需想到：\(C\times C\) 旋转 \(45^\circ\) 后的投影是一条长度为 \(2\) 的线段——这既可由自相似结构（对每一代归纳成立）看出，也可由同样易证的熟知事实 \(C+C=[0,2]\) 推出。
+
+\textbf{注记。} 自然会问：哪些连续函数 \(f\) 存在 \(g\) 使二者图像的 Minkowski 和为零测？Máthé András 证明典型的连续函数都满足此性质，且每个绝对连续函数也满足；Kiss Viktor 证明存在一个奇异函数（即康托尔函数）也满足。
+
+\subsection*{问题 8}
+
+设 \(n\ge1\) 为固定整数。计算距离
+\[
+\inf_{p,f}\ \max_{0\le x\le1}|f(x)-p(x)|,
+\]
+其中 \(p\) 取遍次数低于 \(n\) 的实系数多项式，\(f\) 取遍定义在闭区间 \([0,1]\) 上形如
+\[
+f(x)=\sum_{k=n}^\infty c_k x^k
+\]
+的函数，且 \(c_k\ge0\)、\(\sum_{k=n}^\infty c_k=1\)。
+
+{\small（命题人：Halász Gábor 与 Móri Tamás）}
+
+\subsection*{解答 8}
+
+（Nagy János 的解答。）
+
+取节点
+\[
+1=x_0>x_1>\cdots>x_n\ge0.
+\]
+对每个定义在 \([0,1]\) 上的（连续）函数 \(g(x)\)，作在这些节点上插值的、次数至多为 \(n\) 的多项式 \(q(x)\)，并定义 \(g\) 上的泛函 \(Lg\) 为该多项式 \(x^n\) 项的系数。
+
+插值的 Lagrange 形式为
+\[
+q(x)=\sum_{j=0}^n g(x_j)\prod_{\substack{i=0\\ i\neq j}}^n\frac{x-x_i}{x_j-x_i},
+\]
+故该泛函
+\[
+Lg=\lim_{x\to\infty}\frac{q(x)}{x^n}
+=\sum_{j=0}^n g(x_j)\prod_{\substack{i=0\\ i\neq j}}^n\frac1{x_j-x_i}
+\stackrel{\text{def}}{=}\sum_{j=0}^n b_j g(x_j).
+\]
+特别用于幂函数来有
+
+\textbf{辅助定理。}
+\[
+Lx^k=
+\begin{cases}
+=0,& 0\le k\le n-1,\\
+=1,& k=n,\\
+\ge1,& k>n.
+\end{cases}
+\]
+此处 \(x_n=0\) 且 \(k=0\) 时约定 \(x_n^k=0^0\stackrel{\text{def}}{=}1\)。当 \(k\le n\) 时结论已知（因任意次数 \(\le n\) 的多项式其插值多项式就是自身）；最后一条不等式的证明留后。
+
+对题中函数 \(g(x)\stackrel{\text{def}}{=}f(x)-p(x)\) 使用泛函：
+\[
+Lg=Lf-Lp=Lf=\sum_{k=n}^\infty c_k Lx^k\ge\sum_{k=n}^\infty c_k=1.
+\]
+另一方面由平凡估计
+\[
+Lg\le \max_{0\le x\le1}|g(x)|\sum_{j=0}^n|b_j|.
+\]
+由 \(b_j\) 的表达式知它们均不为零、符号交替且 \(b_0>0\)，故等号成立当且仅当
+\[
+g(x_j)=(-1)^j\max_{0\le x\le1}|g(x)|\qquad(j=0,\dots,n).
+\]
+条件可满足：\(n\) 次切比雪夫多项式
+\[
+T_n(x)=\cos(n\arccos x)
+\]
+在 \([-1,1]\) 上的点 \(\cos\frac{j\pi}{n}\)（\(j=0,\dots,n\)）处交替变号、绝对值达到最大值。线性变换到 \([0,1]\) 后，
+\[
+g_0(x)\stackrel{\text{def}}{=}2^{1-2n}T_n(2x-1)
+\]
+是已归一使首项系数为 \(1\) 的 \(n\) 次多项式，它在点
+\[
+x_j\stackrel{\text{def}}{=}\frac{1+\cos\frac{j\pi}{n}}2=\cos^2\frac{j\pi}{2n}\qquad(j=0,\dots,n)
+\]
+处交替变号、在 \(x_0\) 处取正值地达到最大值。对 \(g=g_0\)，上下估计同时取等：
+\[
+2^{1-2n}=\max_{0\le x\le1}|g_0(x)|=Lg_0\sum_{j=0}^n|b_j|
+=1\sum_{j=0}^n|b_j|\le Lg\sum_{j=0}^n|b_j|\le\max_{0\le x\le1}|g(x)|
+\]
+对所有 \(g(x)=f(x)-p(x)\) 型函数成立。于是问题得解，所求距离为 \(2^{1-2n}\)。
+
+\textbf{注记。} 题中的下确界实际达到最小值，且除 \(n=1\) 外 \(g_0(x)\stackrel{\text{def}}{=}x^n-p_0(x)\) 是唯一极值情形：因为我们给出的任一辅助定理证明都表明，当 \(k>n>1\) 时严格有 \(Lx^k>1\)。\(n=1\) 确为例外：对所有 \(k\ge n=1\) 有 \(Lx^k=1\)，且恰有 \(g(x)=f(x)-\frac12\) 及其同类为极值，这也可直接看出。
+
+\textbf{辅助定理不等式的证明。} 先设 \(x_n>0\) 确定。则
+\[
+\sum_{j=0}^n b_j x_j^k=\lambda(e^k),
+\]
+其中
+\[
+\lambda(y)\stackrel{\text{def}}{=}\sum_{j=0}^n b_j y^{\nu_j},\qquad
+\nu_j\stackrel{\text{def}}{=}\log x_j\ (j=0,\dots,n),\ 0=\nu_0>\cdots>\nu_n.
+\]
+由 Laguerre 推广的 Descartes 符号法则，这类“广义（不恒为零的）多项式”的正零点个数至多为系数序列 \(b_j\) 中的变号次数（见 Pólya–Szegő）。由辅助定理已知部分，\(\lambda(y)\) 在 \(y=e^k\)（\(k=0,\dots,n-1\)）处有 \(n\) 个零点（这尚非矛盾，但表明 \(b_j\) 必变号，前文由其特殊形式亦已得）。Rolle 定理保证 \(\lambda'(y)\) 在 \((1,e^{n-1})\) 中至少有 \(n-1\) 个根。又由辅助定理已知 \(\lambda(e^n)=1\)。
+
+若存在 \(y>e^n\) 使 \(\lambda(y)<1\)，则 \(\lambda\) 须在 \((e^{n-1},y)\) 中有局部极大值，这又给 \(\lambda'\) 一个根，共 \(n\) 个；但 \(\lambda'\) 是 \(n\) 项的广义多项式，因 \(\nu_0=0\) 使 \(j=0\) 项在求导时消失，按符号法则最多有 \(n-1\) 个根。故 \(\lambda(y)\ge1\)（\(y>e^n\)），特别 \(Lx^k=\lambda(e^k)\ge1\)（\(k>n\)），即所证。
+
+当 \(x_n=0\) 时上述论证失效（\(\nu_n\) 无意义），最简办法是依据 \(Lx^k\) 对插值节点连续依赖。
+
+我们几乎未用到 \(b_j\) 与 \(x_j\) 的特殊形状。下面再给几则证明，不同程度地利用了它们的特殊形式。
+
+\textbf{辅助定理不等式的第二证明（Kós Géza）。} 易见
+\[
+Lx^k=\sum_{j=0}^n\frac{x_j^k}{\prod_{i\neq j}(x_j-x_i)}
+\]
+是有理函数
+\[
+F(z)\stackrel{\text{def}}{=}\frac{z^k}{\prod_{i=0}^n(z-x_i)}
+\]
+各极点留数之和。闭平面上所有留数之和为 \(0\)（把 \(\infty\) 处的留数理解为 \(-\frac1{z^2}F(1/z)\) 在 \(0\) 处的留数）。故 \(Lx^k\) 等于函数
+\[
+\frac1{z^2}F\Bigl(\frac1z\Bigr)=\frac{z^{n-1-k}}{\prod_{i=0}^n(1-x_iz)}
+=\frac{z^{n-1-k}}{\prod_{i=0}^n(1+x_iz+x_i^2z^2+\cdots)}\qquad(|z|<1)
+\]
+在 \(0\) 处的留数，即其幂级数中 \(z^{k-n}\) 的系数：
+\[
+Lx^k=\sum_{\substack{d_0+\cdots+d_n=k-n\\ d_i\ge0}}x_0^{d_0}\cdots x_n^{d_n},
+\]
+其中求和遍历满足条件的一切 \((n+1)\) 元组非负整数。全为非负项之和中，当 \(k\ge n\) 时含 \(x_0^{k-n}=1\) 项，故结论成立。
+
+若取特殊节点 \(x_j=\cos^2\frac{j\pi}{2n}\)（\(j=0,\dots,n\)），则 \(b_j\) 有闭式：
+\[
+b_j=
+\begin{cases}
+\dfrac{2^{2n-2}}{n},& j=0,\\[6pt]
+\dfrac{(-1)^j2^{2n-1}}{n},& 1\le j\le n-1,\\[6pt]
+\dfrac{(-1)^n2^{2n-2}}{n},& j=n.
+\end{cases}
+\]
+其实无需此式：对以这些 \(b_j\) 定义的函数
+\[
+Lg\stackrel{\text{def}}{=}\sum_{j=0}^n b_j g\Bigl(\cos^2\frac{j\pi}{2n}\Bigr)
+\]
+验证辅助定理全部结论即可，因为我们上面由辅助定理推出题解时只用了 \(b_j\) 的变号（连同 \(b_0>0\)），而这在当前定义下也成立。化简为更简单形式：
+\[
+Lg=\frac{2^{2n-2}}{n}\sum_{j=0}^{2n-1}(-1)^j g\Bigl(\cos^2\frac{j\pi}{2n}\Bigr).
+\]
+
+\textbf{辅助定理不等式的第三证明（取特殊节点，Frenkel Péter）。} 记 \(\varrho\) 为 \(4n\) 次单位根：
+\[
+\varrho=e^{i\frac{j\pi}{2n}}\qquad(j=0,\dots,4n-1).
+\]
+则
+\[
+\cos\frac{j\pi}{2n}=\Re\varrho=\frac{\varrho+\varrho^{-1}}2,\qquad (-1)^j=\varrho^{2n}.
+\]
+代入 \(Lg\) 公式，利用 \(\varrho\) 与 \(-\varrho\) 的贡献相同，立即可对 \(g(x)=x^k\) 得到
+\[
+Lx^k=\frac{2^{2n-3}}{n}\sum_{\varrho}\frac{\varrho^{2n}}\varrho\Bigl(\frac{\varrho+\varrho^{-1}}2\Bigr)^{2k}
+=\frac{2^{2n-3}}{n}\sum_{\varrho}\varrho^{2n}\Phi(\varrho),
+\]
+其中
+\[
+\Phi(z)\stackrel{\text{def}}{=}\Bigl(\frac{z+z^{-1}}2\Bigr)^{2k}\stackrel{\text{def}}{=}\sum_{m=-\infty}^\infty a_m z^m.
+\]
+利用
+\[
+\sum_{\varrho}\varrho^m=
+\begin{cases}
+4n,& m\equiv0\pmod{4n},\\
+0,& \text{其他},
+\end{cases}
+\]
+得
+\[
+\sum_{\varrho}\varrho^{2n}\Phi(\varrho)=4n\sum_{m\equiv2n\pmod{4n}}a_m,\qquad
+Lx^k=2^{2n-1}\sum_{m\equiv2n\pmod{4n}}a_m.
+\]
+系数 \(a_m\) 可解释为：对称随机游走在 \(2k\) 步后到达点 \(m\) 的概率，即
+\[
+a_m=\mathbb P(S=m),\qquad S=\sum_{l=1}^{2k}\xi_l,
+\]
+其中 \(\xi_l\) 是独立、取值 \(\pm1\)、概率各 \(1/2\) 的随机变量。
+
+若 \(k<n\)，则 \(|S|\le2k<2n\)，游走到不了满足 \(m\equiv2n\pmod{4n}\) 的点，故 \(Lx^k=0\)。
+
+若 \(k=n\)，则游走到达 \(2n\) 或 \(-2n\)，但只有始终取 \(1\) 或始终取 \(-1\) 两种情形，概率为 \(2\cdot2^{-2n}\)，故 \(Lx^k=1\)。
+
+若 \(k>n\)，则任意固定前 \(2k-2n+1\) 步；走完这 \(2k-2n+1\) 步后游走在奇点处。奇点到与之最近的、模 \(4n\) 同余于 \(2n\) 的点的距离是奇整数、至多为 \(2n-1\)，而余下的 \(2n-1\) 步至少有某种方式到达任一这样的点，其（条件）概率至少 \(2^{-2n+1}\)，故 \(Lx^k\ge1\)。
+
+\textbf{注记。} 由二项式定理
+\[
+\Phi(z)=\frac1{4^k}\sum_{m=-k}^k\binom{2k}{k+m}z^{2m},
+\]
+故
+\[
+Lx^k=4^{n-k}\sum_{\substack{0<m\le k\\ m\equiv n\pmod{2n}}}\binom{2k}{k+m}.
+\]
+但如何从这一看似最简、最具体的形式（不借助第三证明的概率思路的组合改写）推出辅助定理不等式，仍属未决问题。
+
+\subsection*{问题 9}
+
+设 \(\rho:\mathbb R^n\to\mathbb R\)，\(\rho(x)=e^{-\|x\|^2}\)，\(K\subset\mathbb R^n\) 为一个凸体，即紧致、内部非空的凸集。以通常公式
+\[
+s_K=\frac{\int_K\rho(x)x\,dx}{\int_K\rho(x)\,dx}
+\]
+定义 \(K\) 关于权函数 \(\rho\) 的重心 \(s_K\)。证明：\(K\) 的平移关于 \(\rho\) 的重心两两不同。
+
+{\small（命题人：Csikós Balázs）}
+
+\subsection*{解答 9}
+
+因 \(K\) 的平移彼此互为平移，只需证：若 \(v\neq0\) 为任意向量，\(s(t)\) 记平移 \(K+tv\) 的重心，则对所有 \(t\in\mathbb R\) 有 \(\langle s'(t),v\rangle>0\)（由此 \(\langle s(1)-s(0),v\rangle>0\)，故 \(K\) 与 \(K+v\) 的重心不重合）。
+
+只需证 \(t=0\) 时 \(\langle s'(0),v\rangle>0\)。稍加计算可得
+\[
+\langle s'(0),v\rangle
+=\frac{\|v\|^2+2\Bigl[\Bigl(\int_K e^{-\|x\|^2}\langle x,v\rangle\,dx\Bigr)^2-\int_K e^{-\|x\|^2}\langle x,v\rangle^2dx\cdot\int_K e^{-\|x\|^2}dx\Bigr]}{\Bigl(\int_K e^{-\|x\|^2}dx\Bigr)^2}.
+\]
+故要证
+\[
+\|v\|^2\Bigl(\int_K e^{-\|x\|^2}dx\Bigr)^2
++2\Bigl(\int_K e^{-\|x\|^2}\langle x,v\rangle\,dx\Bigr)^2
+-2\int_K e^{-\|x\|^2}\langle x,v\rangle^2dx\cdot\int_K e^{-\|x\|^2}dx>0,
+\]
+它等价于
+\[
+\int_{K\times K}e^{-\|x\|^2-\|y\|^2}\bigl(\|v\|^2-\langle x-y,v\rangle^2\bigr)\,dx\,dy>0.
+\]
+作代换 \(x=u+w\)、\(y=u-w\)：\(u=\frac{x+y}2\) 可取遍 \(K\) 的任意点；固定 \(u\in K\) 时 \(w\) 取遍关于原点的对称集 \(K_u=(K-u)\cap(-K+u)\)。于是新变量下待证不等式化为
+\[
+2n\int_K e^{-2\|u\|^2}\int_{K_u}\bigl[e^{-2\|w\|^2}\bigl(\|v\|^2-4\langle w,v\rangle^2\bigr)\bigr]\,dw\,du>0.
+\]
+故只需证：对任意关于原点对称的凸体 \(\widetilde K\) 有
+\[
+\int_{\widetilde K}\bigl[e^{-2\|w\|^2}\bigl(\|v\|^2-4\langle w,v\rangle^2\bigr)\bigr]\,dw>0.
+\]
+不妨设 \(\|v\|=1\)。由 Fubini 定理，先在垂直于 \(v\) 的超平面上积分：设 \(H=\{x\in\mathbb R^n:\langle x,v\rangle=0\}\)，\(\chi\) 为 \(\widetilde K\) 的特征函数，引入
+\[
+f(t)=\int_H e^{-2\|z\|^2}\chi(z+tv)\,dz.
+\]
+则
+\[
+\int_{\widetilde K}e^{-2\|w\|^2}\bigl(\|v\|^2-4\langle w,v\rangle^2\bigr)\,dw
+=\int_{\mathbb R}f(t)e^{-2t^2}(1-4t^2)\,dt.
+\]
+\(\rho\) 与 \(\chi\) 在 \(H\) 上垂直投影的复合均为 log-凹函数，其乘积亦然，故由 Prékopa 定理 [8, Theorem 6] \(f\) 也是 log-凹的。又由 \(\widetilde K\) 的对称性 \(f\) 为偶函数，从而它在 \(0\) 处取最大值、离 \(0\) 越远值越小。因函数 \(1-4t^2\) 在 \((-2,2)\) 上为正、在其外为零或负，有
+\[
+\int_{\mathbb R}f(t)e^{-2t^2}(1-4t^2)\,dt
+\ge 2f(2)\int_0^\infty e^{-2t^2}(1-4t^2)\,dt
+=2f(2)\bigl[te^{-2t^2}\bigr]_0^\infty=0.
+\]
+等号仅在 \(f\) 为常数时成立，但 \(f\) 的支集有界且在原点取正值，不可能为常数。故严格大于 \(0\)，结论得证。
+
+\subsection*{问题 10}
+
+在二维球面一个三角剖分的每个顶点处，指定平面的一个凸子集，使任意一个三角形的三个顶点所对应的三个凸集都有至少一个公共点。证明：存在四个顶点，其对应的凸集有至少一个公共点。
+
+示意：球面三角剖分的一小块（示意）；各顶点 \(Z_i\) 处指定一个凸集（图中以彩色小段表示），每个三角形三顶点对应的凸集有公共点。
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\coordinate (A) at (0,2);
+\coordinate (B) at (-1.5,0);
+\coordinate (C) at (1.5,0.2);
+\coordinate (D) at (0.2,-1.6);
+\coordinate (E) at (-0.3,0.6);
+\draw[thick] (A)--(B)--(D)--(C)--(A);
+\draw[thick] (A)--(E)--(B) (E)--(C) (E)--(D);
+\foreach \p in {A,B,C,D,E} \filldraw (\p) circle (2.4pt);
+\node[above] at (A) {\(Z_1\)}; \node[left] at (B) {\(Z_2\)}; \node[right] at (C) {\(Z_3\)};
+\node[below] at (D) {\(Z_4\)}; \node[above right] at (E) {\(Z_5\)};
+\end{tikzpicture}
+\end{center}
+
+{\small（命题人：Frenkel Péter 与 Kós Géza）}
+
+\subsection*{解答 10}
+
+（基于 Nagy Dániel 的解答。）我们对任意闭曲面证明。给每个三角形面 \(\Delta\) 配备一个公共点 \(P_\Delta\)，取遍 \(\Delta\) 三个顶点对应的凸集。对剖分的每条边 \(\varepsilon\)，令 \(e_\varepsilon=P_{\Delta_1}P_{\Delta_2}\) 为连接 \(\varepsilon\) 两侧两三角形所配点的线段。于是每个顶点 \(Z\) 对应的凸集 \(K_Z\) 包含 \(Z\) 上所有三角形面所配的点，从而也包含从 \(Z\) 出发的所有边所对应的线段。
+
+若存在三角形面 \(\Delta\) 与不属于它的顶点 \(Z\) 使 \(P_\Delta\in K_Z\)，则 \(P_\Delta\) 是 \(\Delta\) 三顶点与 \(Z\) 四顶点对应凸集的公共点，证毕。下设不存在这样的三角形与顶点；由此还推出所有 \(P_\Delta\) 两两不同，且任何线段 \(e_\varepsilon\) 都不经过异于其端点的 \(P_\Delta\) 点。
+
+若存在两条不交的边 \(\varepsilon_1,\varepsilon_2\) 使对应线段 \(e_1,e_2\) 有公共点 \(Q\)，则 \(Q\) 是 \(\varepsilon_1,\varepsilon_2\) 端点所对应的四个凸集的公共点，证毕。下设不存在这样的不交边。
+
+在有限多个 \(P_\Delta\) 型点中取其一凸包顶点，记为 \(P=P_\Delta\)。设 \(\Delta\) 的顶点为 \(Z_i\)（\(i=1,2,3\)），与 \(Z_i\) 相对的边为 \(\varepsilon_i\)，沿 \(\varepsilon_i\) 与 \(\Delta\) 相邻的三角形面为 \(\Delta_i\)，其在平面上所配点为 \(P_i=P_{\Delta_i}\)（\(i=1,2,3\)）。在平面上，对应 \(\varepsilon_i\) 的线段 \(e_i=e_{\varepsilon_i}=PP_i\) 自 \(P\) 出发、指向某个开半平面。不妨设 \(e_2\) 位于另两条之间。在三角剖分中考察从顶点 \(Z_2\) 出发、异于 \(\varepsilon_1,\varepsilon_3\) 的边；它们与 \(\varepsilon_2\) 不交，故平面上对应线段与 \(e_2\) 不交。同时这些线段所连成的折线在顶点为 \(P\) 的凸角区域内连接了 \(e_1,e_3\) 异于 \(P\) 的端点 \(P_1,P_3\)。因此凸集 \(K_{Z_2}\) 包含点 \(P_2\)，然而 \(Z_2\) 并非三角形面 \(\Delta_2\) 的顶点，矛盾。
+
+\textbf{注记（基于 Csikós Balázs 的思路）。} 任意维数的对应结论也成立：在 \(d\) 维闭流形任意三角剖分 \(M\) 的每个顶点处指定 \(\mathbb R^d\) 的一个凸子集，使每个 \(d\) 维面所对应 \(d+1\) 个凸集有公共点，则存在 \(d+2\) 个顶点，其对应凸集有公共点。
+
+证明如下。考虑所给凸集系统之 Nerve：它是抽象单纯复形 \(N\)，顶点为 \(M\) 的原三角剖分顶点，若干顶点构成单形当且仅当相应凸集有公共点。要证：若 \(N\) 包含 \(M\)（即 \(M\) 的每个单形也是 \(N\) 的单形），则 \(N\) 含一个 \(d+1\) 维单形。
+
+在 \(M\) 的单纯复形中存在非零的、\(\mathbb F_2\)-系数的 \(d\)-闭链：所有 \(d\) 维单形之和即为一例。若 \(N\) 包含 \(M\)，则此非零 \(d\)-闭链也在 \(N\) 中，故只需证 \(H_d(N,\mathbb F_2)=0\)。
+
+(1) 如前述解答，可把凸集缩小为紧凸多面体而不改变 \(N\) 的 Nerve：在每个非空交 \(K_i\cap K_j\cap\cdots\cap K_s\) 中取一点 \(P_{i\dots s}\)，把 \(K_i\) 换成这些点的凸包。所得多面体之并 \(X\) 是一个单纯复形的底空间。
+
+(2) 当 \(\varepsilon>0\) 足够小时，把多面体取 \(\varepsilon\)-邻域再与 \(X\) 相交，所得集合系统的 Nerve 仍为 \(N\)。这是 \(X\) 的一个“好（相对）开覆盖”（每个子族的交可缩或空），故 \(N\) 的 Nerve 上同调等于 \(X\) 的 Čech 上同调（见 [2]）；而后者等于 \(X\) 任一单纯分解的单纯上同调。
+
+(3) 但对 \(\mathbb R^d\) 中任一几何单纯复形 \(X\)，有 \(H_d(X,\mathbb F_2)=0\)，甚至 \(d\)-维闭链群 \(Z_d(X,\mathbb F_2)\) 也为零：任取一个出现于非零 \(d\)-链 \(c\) 中的 \(d\)-单形，从它的一个内点引一条恰不经过任一 \((d-2)\)-面的半直线；当该半直线离开这些 \(d\)-单形之并时，所穿过的 \((d-1)\)-面在 \(c\) 的边界中以系数 \(1\) 出现，故 \(c\) 不是闭链。
+
+(4) 综上 \(H_d(N,\mathbb F_2)\simeq H_d(X,\mathbb F_2)=0\)。
+
+\subsection*{问题 11}
+
+设 \(U\) 为区间 \([0,1]\) 上均匀分布的随机变量，令
+\[
+S_n=2\sum_{k=1}^n\sin(2kU\pi).
+\]
+证明：当 \(n\to\infty\) 时，\(S_n\) 的极限分布是密度为
+\[
+f(x)=\frac1{\pi(1+x^2)}
+\]
+的柯西分布。
+
+{\small（命题人：Móri Tamás 与 Székely J. Gábor）}
+
+\subsection*{解答 11}
+
+熟知
+\[
+S_n=2\frac{\sin((n+1)U\pi)\sin(nU\pi)}{\sin(U\pi)},
+\]
+故
+\[
+S_n=2\frac{\sin((n+1)U\pi)\sin(nU\pi)}{\sin((n+1)U\pi)\cos(nU\pi)-\cos((n+1)U\pi)\sin(nU\pi)}
+=2\bigl(\cot(nU\pi)-\cot((n+1)U\pi)\bigr).
+\]
+记 \(Z_n\) 为 \(nU\) 的小数部分。我们证明
+\[
+(Z_n,Z_{n+1})\xrightarrow{\mathcal D}(X,Y),\tag{3}
+\]
+其中 \(X,Y\) 独立且均在 \([0,1]\) 上均匀分布。设 \(0<x<1\)、\(0<y<1\)，则
+\[
+\bigcup_{0\le k\le\lfloor nx\rfloor-1}\Bigl\{\frac kn\le U<\frac{k+y}n\Bigr\}
+\subseteq\{U<x,\ Z_n<y\}
+\subseteq\bigcup_{0\le k\le\lfloor nx\rfloor}\Bigl\{\frac kn\le U<\frac{k+y}n\Bigr\},
+\]
+从而
+\[
+\frac{\lfloor nx\rfloor y}{n}\le\mathbb P(U<x,\ Z_n<y)\le\frac{(\lfloor nx\rfloor+1)y}{n},
+\]
+于是 \(\lim_{n\to\infty}\mathbb P(U<x,\ Z_n<y)=xy\)。因此
+\[
+(U,Z_n)\xrightarrow{\mathcal D}(U,X),
+\]
+其中 \(U,X\) 独立且均在 \([0,1]\) 上均匀分布。显然
+\[
+(Z_n,Z_{n+1})=(Z_n,\{Z_n+U\})\xrightarrow{\mathcal D}(X,\{X+U\})
+\]
+（这里 \(\{\cdot\}\) 表小数部分）。故只需证 \(\{X+U\}\) 独立于 \(X\) 且在 \([0,1]\) 上均匀分布——这由“对任意 \(x\)，\(\{x+U\}\) 在 \([0,1]\) 上均匀分布”推出，故在条件 \(X=x\) 下 \(\{X+U\}\) 的条件分布与 \(x\) 无关。
+
+于是 \(S_n\) 依分布收敛到
+\[
+2\bigl(\cot(\pi X)-\cot(\pi Y)\bigr).
+\]
+因 \(\cot(\pi X)\) 与 \(-\cot(\pi Y)\) 独立且均为柯西分布，其算术平均也是柯西分布，而柯西分布随机变量的倒数亦为柯西分布。
+
+\textbf{注记。} 由 Weyl 准则的二维版本 [1]，为证 (3) 的收敛，只需证对任意整数 \(j,k\) 有
+\[
+\lim_{n\to\infty}\mathbb E\bigl(\exp(2\pi i j nU+2\pi i k(n+1)U)\bigr)
+=\mathbb E\bigl(\exp(2\pi i jX+2\pi i kY)\bigr)
+=
+\begin{cases}
+1,& j=k=0,\\
+0,& \text{其他}.
+\end{cases}
+\]
+这显而易见，因为
+\[
+\mathbb E\bigl(\exp(2\pi i j nU+2\pi i k(n+1)U)\bigr)
+=
+\begin{cases}
+1,& jn+k(n+1)=0,\\
+0,& \text{其他}.
+\end{cases}
+\]
+
+\textbf{注记。} 本题的解可见文献 [7]（定理 5.33）。
+
+\subsection*{参考文献}
+
+\begin{enumerate}
+\item[{[1]}] P. Billingsley: \emph{Convergence of Probability Measures}, Wiley, 1968, p.\,51.
+\item[{[2]}] http://en.wikipedia.org/wiki/Good\_cover\_(algebraic\_topology)
+\item[{[3]}] Don Coppersmith, Moshe Lewenstein, Constructive bounds on ordered factorizations. \emph{SIAM J. Discrete Math.} 19 (2005), no.\,2, 301--303.
+\item[{[4]}] Kalmár László, A factorisatio numerorum problémájáról. \emph{Mat. és Fiz. Lapok} 38 (1931), 1--15.
+\item[{[5]}] L. Kalmár, Über die mittlere Anzahl der Produktdarstellungen der Zahlen (Erste Mitteilung). \emph{Acta Sci. Math.} 5 (1931), 95--107.
+\item[{[6]}] O. Devillers, F. Hurtado, Gy. Károlyi, and C. Seara, Chromatic variants of the Erdős--Szekeres theorem on points in convex position. \emph{Comput. Geom.} 26 (2003), no.\,3, 193--208.
+\item[{[7]}] V. S. Phadke, Non-classical convergence results for sums of dependent random variables, PhD dissertation, Bowling Green State University, 2008.
+\item[{[8]}] A. Prékopa, On logarithmic concave measures and functions. \emph{Acta Sci. Math. Hung.} 34 (1973), 335--343.
+\item[{[9]}] http://en.wikipedia.org/wiki/Wiener--Ikehara\_theorem
+\end{enumerate}

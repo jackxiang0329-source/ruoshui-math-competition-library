@@ -1,0 +1,943 @@
+% ======================================================================
+% 2020 年 STEP 3 · 考官报告 · 解答
+% 源 PDF ：PDF\2020_STEP3_ExaminersReport+Solutions.pdf（48 页）
+% 源文本 ：文本\2020_STEP3_ExaminersReport+Solutions.txt
+% 本卷共 12 题，本文档按题分节
+% 体例：逐题录入，用 \subsection*{第 N 题}；公式用 \( \) 或 \[ \]；
+%       数学模式内禁止出现中文；无需抄录页眉页脚与指令性说明。
+% ======================================================================
+
+\subsection*{第 1 题}
+
+(i) 分部积分：取
+\[
+u=\cos^{a}x,\quad v'=\cos bx,\qquad
+u'=-a\cos^{a-1}x\sin x,\quad v=\frac1b\sin bx,
+\]
+则
+\[
+\begin{aligned}
+I(a,b)&=\left[\cos^{a}x\cdot\frac1b\sin bx\right]_{0}^{\frac{\pi}{2}}
+-\int_{0}^{\frac{\pi}{2}}\left(-a\cos^{a-1}x\sin x\right)\frac1b\sin bx\,\dd x\\
+&=0+\frac ab\int_{0}^{\frac{\pi}{2}}\cos^{a-1}x\sin x\sin bx\,\dd x.
+\end{aligned}
+\]
+又
+\[
+\cos(b-1)x=\cos bx\cos x+\sin bx\sin x,
+\]
+故
+\[
+\begin{aligned}
+I(a,b)&=\frac ab\int_{0}^{\frac{\pi}{2}}\cos^{a-1}x\left(\cos(b-1)x-\cos bx\cos x\right)\dd x\\
+&=\frac ab\left[I(a-1,b-1)-I(a,b)\right],
+\end{aligned}
+\]
+从而 \(I(a,b)=\dfrac{a}{a+b}I(a-1,b-1)\)，正如所求。
+
+(ii) 假设
+\[
+I(k,k+2m+1)=(-1)^{m}\frac{2^{k}k!\,(2m)!\,(k+m)!}{m!\,(2k+2m+1)!},
+\]
+则由 (i)，
+\[
+\begin{aligned}
+I(k+1,k+2m+2)&=\frac{k+1}{2k+2m+3}I(k,k+2m+1)\\
+&=\frac{k+1}{2k+2m+3}(-1)^{m}\frac{2^{k}k!\,(2m)!\,(k+m)!}{m!\,(2k+2m+1)!}\cdot\frac{2k+2m+2}{2k+2m+2}\\
+&=(-1)^{m}\frac{2^{k+1}(k+1)!\,(2m)!\,(k+m+1)!}{m!\,(2k+2m+3)!}\\
+&=(-1)^{m}\frac{2^{k+1}(k+1)!\,(2m)!\,\left((k+1)+m\right)!}{m!\,\left(2(k+1)+2m+1\right)!},
+\end{aligned}
+\]
+这正是 \(k+1\) 时所需的结果。
+
+而
+\[
+I(0,2m+1)=\int_{0}^{\frac{\pi}{2}}\cos(2m+1)x\,\dd x
+=\frac{1}{2m+1}\left[\sin(2m+1)x\right]_{0}^{\frac{\pi}{2}},
+\]
+即 \(m\) 为偶数时等于 \(\dfrac{1}{2m+1}\)、为奇数时等于 \(-\dfrac{1}{2m+1}\)，也就是 \((-1)^{m}\dfrac{1}{2m+1}\)。
+
+当 \(n=0\) 时，
+\[
+(-1)^{m}\frac{2^{n}n!\,(2m)!\,(n+m)!}{m!\,(2n+2m+1)!}
+=(-1)^{m}\frac{(2m)!\,m!}{m!\,(2m+1)!}=(-1)^{m}\frac{1}{2m+1},
+\]
+故 \(n=0\) 时结论成立。于是由数学归纳法原理，所求结论成立。
+
+(i) 的另一做法：
+\[
+\cos^{a}x\cos bx=\cos^{a-1}x\left[\cos x\cos bx\right],\qquad
+\cos x\cos bx=\frac12\left[\cos(b+1)x+\cos(b-1)x\right],
+\]
+故
+\[
+2I(a,b)=I(a-1,b+1)+I(a-1,b-1).
+\]
+又由
+\[
+\sin x\sin bx=\frac12\left[\cos(b-1)x-\cos(b+1)x\right]
+\]
+及主方案中的分部积分可得
+\[
+2I(a,b)=\frac ab\left[I(a-1,b-1)-I(a-1,b+1)\right],
+\]
+两式消去 \(I(a-1,b+1)\) 即得所求结果。
+
+\subsection*{第 2 题}
+
+(i) 由 \(\sinh x+\sinh y=2k\) 关于 \(x\) 求导，得
+\[
+\cosh x+\cosh y\frac{\dd y}{\dd x}=0.
+\]
+若 \(\dfrac{\dd y}{\dd x}=0\)，则 \(\cosh x=0\)；但 \(\cosh x\geqslant1\) 对一切 \(x\) 成立，故不可能，因此没有驻点。
+
+再关于 \(x\) 求导：
+\[
+\sinh x+\sinh y\left(\frac{\dd y}{\dd x}\right)^{2}+\cosh y\frac{\dd^{2}y}{\dd x^{2}}=0.
+\]
+由 \(\dfrac{\dd y}{\dd x}=\dfrac{-\cosh x}{\cosh y}\) 可知，\(\dfrac{\dd^{2}y}{\dd x^{2}}=0\) 蕴含
+\[
+\sinh x+\sinh y\left(\frac{-\cosh x}{\cosh y}\right)^{2}=0
+\Longrightarrow
+\cosh^{2}y\sinh x+\cosh^{2}x\sinh y=0,
+\]
+即
+\[
+\left(1+\sinh^{2}y\right)\sinh x+\left(1+\sinh^{2}x\right)\sinh y=0
+\Longrightarrow
+\left(\sinh x+\sinh y\right)\left(1+\sinh x\sinh y\right)=0.
+\]
+但 \(\sinh x+\sinh y=2k>0\)，故
+\[
+1+\sinh x\sinh y=0,
+\]
+正如所求。
+
+在拐点处 \(\dfrac{\dd^{2}y}{\dd x^{2}}=0\)，故有 \(\sinh x+\sinh y=2k\) 与 \(\sinh x\sinh y=-1\)，从而 \(\sinh x\)（以及 \(\sinh y\)）是方程
+\[
+\lambda^{2}-2k\lambda-1=0
+\]
+的根，即
+\[
+\lambda=\frac{2k\pm\sqrt{4k^{2}+4}}{2}.
+\]
+于是
+\[
+\sinh x=k+\sqrt{k^{2}+1},\qquad
+\sinh y=\frac{-1}{k+\sqrt{k^{2}+1}}
+=\frac{-1}{k+\sqrt{k^{2}+1}}\times\frac{k-\sqrt{k^{2}+1}}{k-\sqrt{k^{2}+1}}
+=k-\sqrt{k^{2}+1},
+\]
+反之亦然。因此两个拐点为
+\[
+\left(\sinh^{-1}\left(k+\sqrt{k^{2}+1}\right),\ \sinh^{-1}\left(k-\sqrt{k^{2}+1}\right)\right),
+\]
+\[
+\left(\sinh^{-1}\left(k-\sqrt{k^{2}+1}\right),\ \sinh^{-1}\left(k+\sqrt{k^{2}+1}\right)\right).
+\]
+
+(ii) 由 \(x+y=a\) 得 \(y=a-x\)，代入 \(\sinh x+\sinh y=2k\)：
+\[
+\frac{\mathrm{e}^{x}-\mathrm{e}^{-x}}{2}+\frac{\mathrm{e}^{a-x}-\mathrm{e}^{x-a}}{2}=2k,
+\]
+两端同乘 \(2\mathrm{e}^{x}\)，得
+\[
+\mathrm{e}^{2x}-1+\mathrm{e}^{a}-\mathrm{e}^{2x}\mathrm{e}^{-a}=4k\mathrm{e}^{x},
+\]
+即
+\[
+\left(1-\mathrm{e}^{-a}\right)\mathrm{e}^{2x}-4k\mathrm{e}^{x}+\left(\mathrm{e}^{a}-1\right)=0.
+\]
+由于 \(\mathrm{e}^{x}\) 为实数，判别式须满足 \(b^{2}-4ac\geqslant0\)，即
+\[
+16k^{2}-4\left(1-\mathrm{e}^{-a}\right)\left(\mathrm{e}^{a}-1\right)\geqslant0
+\Longrightarrow
+4k^{2}-\mathrm{e}^{a}-\mathrm{e}^{-a}+2\geqslant0
+\Longrightarrow
+4k^{2}-2\cosh a+2\geqslant0,
+\]
+故
+\[
+\cosh a\leqslant2k^{2}+1.
+\]
+若 \(a=0\)，则 \(x=-y\)，于是 \(\sinh x=-\sinh y\)，从而 \(\sinh x+\sinh y=2k=0\)，与 \(k>0\) 矛盾。因此 \(\cosh a>1\)，正如所求。
+
+(iii) 另一做法：
+\[
+\frac{\dd y}{\dd x}=\frac{-\cosh x}{\cosh y},\qquad
+\frac{\dd^{2}y}{\dd x^{2}}
+=-\left\{\frac{\cosh y\sinh x-\cosh x\sinh y\dfrac{\dd y}{\dd x}}{\cosh^{2}y}\right\}
+=-\left\{\frac{\cosh^{2}y\sinh x+\cosh^{2}x\sinh y}{\cosh^{3}y}\right\},
+\]
+此后与前述相同。
+
+\subsection*{第 3 题}
+
+(i) 由
+\[
+k-a=(b-a)\mathrm{e}^{-\frac{\mathrm{i}\pi}{3}}
+\]
+得
+\[
+g_{AB}=\frac13\left[a+b+\left(a+(b-a)\mathrm{e}^{-\frac{\mathrm{i}\pi}{3}}\right)\right]
+=a\left(\frac{2-\mathrm{e}^{-\frac{\mathrm{i}\pi}{3}}}{3}\right)+b\left(\frac{1+\mathrm{e}^{-\frac{\mathrm{i}\pi}{3}}}{3}\right).
+\]
+又
+\[
+\omega=\mathrm{e}^{\frac{\mathrm{i}\pi}{6}}=\frac{\sqrt3+\mathrm{i}}{2},\qquad
+\omega^{*}=\frac{\sqrt3-\mathrm{i}}{2},
+\]
+而
+\[
+\frac{2-\mathrm{e}^{-\frac{\mathrm{i}\pi}{3}}}{3}
+=\frac{2-\left(\frac{1-\mathrm{i}\sqrt3}{2}\right)}{3}
+=\frac{3+\mathrm{i}\sqrt3}{6}
+=\frac{1}{\sqrt3}\cdot\frac{\sqrt3+\mathrm{i}}{2}=\frac{1}{\sqrt3}\omega,
+\]
+以及
+\[
+\frac{1+\mathrm{e}^{-\frac{\mathrm{i}\pi}{3}}}{3}
+=\frac{1+\left(\frac{1-\mathrm{i}\sqrt3}{2}\right)}{3}
+=\frac{3-\mathrm{i}\sqrt3}{6}=\frac{1}{\sqrt3}\omega^{*}.
+\]
+因此 \(g_{AB}=\dfrac{1}{\sqrt3}\left(\omega a+\omega^{*}b\right)\)，正如所求。
+
+(ii) 由 \(g_{AB}=\dfrac{1}{\sqrt3}\left(\omega a+\omega^{*}b\right)\)，同样可得
+\[
+g_{BC}=\frac{1}{\sqrt3}\left(\omega b+\omega^{*}c\right),\qquad
+g_{CD}=\frac{1}{\sqrt3}\left(\omega c+\omega^{*}d\right),\qquad
+g_{DA}=\frac{1}{\sqrt3}\left(\omega d+\omega^{*}a\right).
+\]
+若 \(Q_{1}\) 是平行四边形，则 \(b-a=c-d\iff d-a=c-b\)，于是
+\[
+g_{BC}-g_{AB}=\frac{1}{\sqrt3}\left(\omega(b-a)+\omega^{*}(c-b)\right)
+=\frac{1}{\sqrt3}\left(\omega(c-d)+\omega^{*}(d-a)\right)=g_{CD}-g_{DA},
+\]
+故 \(Q_{2}\) 是平行四边形。
+
+反之，若 \(Q_{2}\) 是平行四边形，则 \(g_{BC}-g_{AB}=g_{CD}-g_{DA}\)，即
+\[
+\frac{1}{\sqrt3}\left\{\omega\left[(b-a)-(c-d)\right]+\omega^{*}\left[(c-b)-(d-a)\right]\right\}=0,
+\]
+整理得
+\[
+\frac{1}{\sqrt3}\left(\omega^{*}-\omega\right)\left[(a-b)-(d-c)\right]=0.
+\]
+由于 \(\omega^{*}-\omega\neq0\)，故 \((a-b)-(d-c)=0\)，即 \(Q_{1}\) 是平行四边形。
+
+(iii) 由
+\[
+g_{BC}-g_{AB}=\frac{1}{\sqrt3}\left(\omega(b-a)+\omega^{*}(c-b)\right),\qquad
+g_{CA}-g_{AB}=\frac{1}{\sqrt3}\left(\omega(c-a)+\omega^{*}(a-b)\right)
+\]
+以及
+\[
+\omega^{2}\left(g_{BC}-g_{AB}\right)
+=\frac{1}{\sqrt3}\left(\omega^{3}(b-a)+\omega(c-b)\right)
+=\frac{1}{\sqrt3}\left(\mathrm{i}(b-a)+\omega(c-b)\right),
+\]
+比较 \(g_{CA}-g_{AB}\) 中 \(\dfrac{1}{\sqrt3}a\)、\(\dfrac{1}{\sqrt3}b\)、\(\dfrac{1}{\sqrt3}c\) 的系数：
+\[
+\omega^{*}-\omega=\frac{\sqrt3-\mathrm{i}}{2}-\frac{\sqrt3+\mathrm{i}}{2}=-\mathrm{i},\qquad
+-\omega^{*}=\mathrm{i}-\omega,\qquad \omega,
+\]
+可见把 \(G_{AB}G_{BC}\) 旋转 \(\dfrac{\pi}{3}\) 即得 \(G_{AB}G_{CA}\)，也就是说 \(G_{AB}G_{BC}G_{CA}\) 是等边三角形。
+
+(iii) 另一做法：令
+\[
+x=g_{BC}-g_{AB}=\frac{1}{\sqrt3}\left(\omega(b-a)+\omega^{*}(c-b)\right),\qquad
+y=g_{CA}-g_{AB}=\frac{1}{\sqrt3}\left(\omega(c-a)+\omega^{*}(a-b)\right).
+\]
+则
+\[
+x=\frac{1}{\sqrt3}\left(\mathrm{e}^{\frac{\mathrm{i}\pi}{6}}b-\mathrm{e}^{\frac{\mathrm{i}\pi}{6}}a
++\mathrm{e}^{-\frac{\mathrm{i}\pi}{6}}c-\mathrm{e}^{-\frac{\mathrm{i}\pi}{6}}b\right)
+=\frac{1}{\sqrt3}\left(\mathrm{e}^{\frac{\mathrm{i}\pi}{2}}b+\mathrm{e}^{-\frac{\mathrm{i}\pi}{6}}c
++\mathrm{e}^{\frac{\mathrm{i}7\pi}{6}}a\right),
+\]
+\[
+y=\frac{1}{\sqrt3}\left(\mathrm{e}^{\frac{\mathrm{i}\pi}{6}}c+\mathrm{e}^{\frac{\mathrm{i}3\pi}{2}}a
++\mathrm{e}^{\frac{\mathrm{i}5\pi}{6}}b\right),
+\]
+于是
+\[
+\frac yx=\mathrm{e}^{\frac{\mathrm{i}\pi}{3}}.
+\]
+\(\mathrm{e}^{\frac{\mathrm{i}\pi}{3}}\) 表明 \(y\) 是 \(x\) 旋转 \(\dfrac{\pi}{3}\) 所得，因此 \(ABC\) 是等边三角形。
+（或者：由 \(\left|\dfrac yx\right|=1\)，同理 \(\left|\dfrac zy\right|=1\)，从而三边等长。）
+
+\subsection*{第 4 题}
+
+平面 \(\pi\) 的方程为 \(\mathbf r\cdot\mathbf n=0\)，故 \(\mathbf n\) 是垂直于该平面的向量。
+
+\(Q\) 位于 \(\pi\) 上，因为 \(\mathbf x-(\mathbf x\cdot\mathbf n)\mathbf n\) 满足 \(\mathbf r\cdot\mathbf n=0\)：
+\[
+\left(\mathbf x-(\mathbf x\cdot\mathbf n)\mathbf n\right)\cdot\mathbf n
+=\mathbf x\cdot\mathbf n-(\mathbf x\cdot\mathbf n)\mathbf n\cdot\mathbf n
+=\mathbf x\cdot\mathbf n-\mathbf x\cdot\mathbf n=0,
+\]
+故 \(Q\) 位于 \(\pi\) 上，正如所求。又
+\[
+\overrightarrow{PQ}=\left(\mathbf x-(\mathbf x\cdot\mathbf n)\mathbf n\right)-\mathbf x
+=-(\mathbf x\cdot\mathbf n)\mathbf n,
+\]
+它与 \(\mathbf n\) 平行，从而垂直于平面 \(\pi\)。
+
+(i) 位置向量为 \(\mathbf x\) 的点在 \(T\) 下的像为 \(\mathbf x-2(\mathbf x\cdot\mathbf n)\mathbf n\)。由于
+\[
+\mathbf n=\begin{pmatrix}a\\b\\c\end{pmatrix},\qquad \mathbf i=\begin{pmatrix}1\\0\\0\end{pmatrix},
+\]
+\(\mathbf i\) 在 \(T\) 下的像为
+\[
+\begin{pmatrix}1\\0\\0\end{pmatrix}
+-2\left(\begin{pmatrix}1\\0\\0\end{pmatrix}\cdot\begin{pmatrix}a\\b\\c\end{pmatrix}\right)\begin{pmatrix}a\\b\\c\end{pmatrix}
+=\begin{pmatrix}1\\0\\0\end{pmatrix}-2a\begin{pmatrix}a\\b\\c\end{pmatrix}
+=\begin{pmatrix}1-2a^{2}\\-2ab\\-2ac\end{pmatrix}.
+\]
+但 \(a^{2}+b^{2}+c^{2}=1\)，故 \(1-2a^{2}=a^{2}+b^{2}+c^{2}-2a^{2}=b^{2}+c^{2}-a^{2}\)。因此 \(\mathbf i\) 在 \(T\) 下的像为
+\[
+\begin{pmatrix}b^{2}+c^{2}-a^{2}\\-2ab\\-2ac\end{pmatrix},
+\]
+正如所求。同理，\(\mathbf j\) 与 \(\mathbf k\) 的像分别为
+\[
+\begin{pmatrix}-2ab\\c^{2}+a^{2}-b^{2}\\-2bc\end{pmatrix},
+\qquad
+\begin{pmatrix}-2ac\\-2bc\\a^{2}+b^{2}-c^{2}\end{pmatrix}.
+\]
+
+(ii) 由 \(1-2a^{2}=0.64\) 得 \(a=\pm0.3\sqrt2\)；再由 \(-2ab=0.48\) 与 \(-2ac=0.6\) 得 \(b=\mp0.4\sqrt2\)、\(c=\mp0.5\sqrt2\)，故该平面为
+\[
+3x-4y-5z=0\quad\left(\text{或 }-3x+4y+5z=0\right).
+\]
+
+(iii) 设给定直线上使 \(PQ\) 垂直于该直线的点 \(Q\) 的位置向量为 \(\mathbf y\)，则对某个 \(\lambda\) 有 \(\mathbf y=\lambda\begin{pmatrix}a\\b\\c\end{pmatrix}\)，且
+\[
+\left(\mathbf y-\mathbf x\right)\cdot\begin{pmatrix}a\\b\\c\end{pmatrix}=0,
+\]
+故
+\[
+\mathbf y\cdot\begin{pmatrix}a\\b\\c\end{pmatrix}-\mathbf x\cdot\begin{pmatrix}a\\b\\c\end{pmatrix}=0,
+\quad\text{即}\quad
+\lambda=\mathbf x\cdot\begin{pmatrix}a\\b\\c\end{pmatrix}.
+\]
+于是 \(P\) 在旋转下的像为
+\[
+\mathbf x+2(\mathbf y-\mathbf x)=2\mathbf y-\mathbf x
+=2\left(\mathbf x\cdot\begin{pmatrix}a\\b\\c\end{pmatrix}\right)\begin{pmatrix}a\\b\\c\end{pmatrix}-\mathbf x.
+\]
+因此 \(\mathbf i\) 在旋转下的像为
+\[
+\begin{pmatrix}2a^{2}-1\\2ab\\2ac\end{pmatrix}
+=\begin{pmatrix}a^{2}-b^{2}-c^{2}\\2ab\\2ac\end{pmatrix},
+\]
+而 \(\mathbf j\)、\(\mathbf k\) 的像分别为
+\[
+\begin{pmatrix}2ab\\b^{2}-c^{2}-a^{2}\\2bc\end{pmatrix},
+\qquad
+\begin{pmatrix}2ac\\2bc\\c^{2}-a^{2}-b^{2}\end{pmatrix}.
+\]
+
+\subsection*{第 5 题}
+
+由题首的结果
+\[
+(x-y)\left(x^{n-1}+x^{n-2}y+\dots+y^{n-1}\right)
+=x^{n}-x^{n-1}y+x^{n-1}y-x^{n-2}y+\dots+xy^{n-1}-y^{n},
+\]
+其中每个偶数号项都与紧随其后的项相消。
+
+(i) 若
+\[
+F(x)=\frac{1}{x^{n}(x-k)}=\frac{A}{x-k}+\frac{f(x)}{x^{n}},
+\]
+两端同乘 \(x^{n}(x-k)\)，得
+\[
+1=Ax^{n}+(x-k)f(x).
+\]
+取 \(x=k\)，得 \(A=\dfrac{1}{k^{n}}\)，于是
+\[
+1=\frac{x^{n}}{k^{n}}+(x-k)f(x),
+\quad\text{即}\quad
+f(x)=\frac{1}{x-k}\left(1-\left(\frac xk\right)^{n}\right),
+\]
+正如所求。因此
+\[
+F(x)=\frac{\frac{1}{k^{n}}}{x-k}+\frac{\frac{1}{x-k}\left(1-\left(\frac xk\right)^{n}\right)}{x^{n}}
+=\frac{1}{k^{n}(x-k)}-\frac{x^{n}-k^{n}}{k^{n}x^{n}(x-k)},
+\]
+再由题首结果得
+\[
+F(x)=\frac{1}{k^{n}(x-k)}-\frac{1}{k^{n}x^{n}}\sum_{r=1}^{n}x^{n-r}k^{r-1}
+=\frac{1}{k^{n}(x-k)}-\frac1k\sum_{r=1}^{n}\frac{1}{k^{n-r}x^{r}}.
+\]
+
+(ii) 由 (i)，
+\[
+x^{n}F(x)=\frac{1}{x-k}=\frac{x^{n}}{k^{n}(x-k)}-\frac1k\sum_{r=1}^{n}\frac{x^{n-r}}{k^{n-r}}.
+\]
+关于 \(x\) 求导：
+\[
+\frac{-1}{(x-k)^{2}}=\frac{nx^{n-1}}{k^{n}(x-k)}-\frac{x^{n}}{k^{n}(x-k)^{2}}
+-\frac1k\sum_{r=1}^{n}\frac{(n-r)x^{n-r-1}}{k^{n-r}}.
+\]
+两端同乘 \(-\dfrac{1}{x^{n}}\)，得
+\[
+\frac{1}{x^{n}(x-k)^{2}}=-\frac{n}{xk^{n}(x-k)}+\frac{1}{k^{n}(x-k)^{2}}
++\sum_{r=1}^{n}\frac{n-r}{k^{n+1-r}x^{r+1}}.
+\]
+
+(iii) 取 \(k=1\)、\(n=3\)，则
+\[
+\begin{aligned}
+\int_{2}^{N}\frac{\dd x}{x^{3}(x-1)^{2}}
+&=\int_{2}^{N}\left(\frac{-3}{x(x-1)}+\frac{1}{(x-1)^{2}}+\sum_{r=1}^{3}\frac{3-r}{x^{r+1}}\right)\dd x\\
+&=\int_{2}^{N}\left(\frac3x-\frac{3}{x-1}+\frac{1}{(x-1)^{2}}+\sum_{r=1}^{3}\frac{3-r}{x^{r+1}}\right)\dd x\\
+&=\left[3\ln x-3\ln(x-1)-\frac{1}{x-1}-\sum_{r=1}^{3}\frac{3-r}{r x^{r}}\right]_{2}^{N}\\
+&=\left[3\ln\left(\frac{x}{x-1}\right)-\frac{1}{x-1}-\sum_{r=1}^{3}\frac{3-r}{r x^{r}}\right]_{2}^{N}\\
+&=3\ln\left(\frac{N}{N-1}\right)-\frac{1}{N-1}-\sum_{r=1}^{3}\frac{3-r}{r N^{r}}
+-3\ln2+1+\sum_{r=1}^{3}\frac{3-r}{r\,2^{r}}.
+\end{aligned}
+\]
+当 \(N\to\infty\) 时 \(\dfrac{N-1}{N}\to1\)，故 \(3\ln\left(\dfrac{N-1}{N}\right)\to0\)，且 \(\dfrac{1}{N-1}\to0\)、\(\dfrac{1}{N^{r}}\to0\)，所以该积分的极限为
+\[
+-3\ln2+1+\frac22+\frac18=-3\ln2+\frac{17}{8}.
+\]
+
+（题首的结果也可用等比数列求和或数学归纳法证明。）
+
+\subsection*{第 6 题}
+
+(i) 曲线为
+\[
+y=\cos x+\sqrt{\cos2x}.
+\]
+草图要点：\(x=0\) 时 \(y=2\)；关于 \(x=0\) 对称；\(x=\pm\dfrac{\pi}{4}\) 时 \(y=\dfrac{1}{\sqrt2}\)。又
+\[
+\frac{\dd y}{\dd x}=-\sin x-\frac{\sin2x}{\sqrt{\cos2x}},
+\]
+故 \(x=0\) 时 \(\dfrac{\dd y}{\dd x}=0\)；\(x>0\) 时 \(\dfrac{\dd y}{\dd x}<0\)，反之亦然；而当 \(x\to\dfrac{\pi}{4}\) 时 \(\dfrac{\dd y}{\dd x}\to-\infty\)。
+
+(ii) 所求草图如原书所示。（原书此处附图。）
+
+(iii) 曲线上 \(\theta=\pm\dfrac{\pi}{4}\) 处的 \(r=\dfrac{1}{\sqrt2}\)。由
+\[
+r^{2}-2r\cos\theta+\sin^{2}\theta=0
+\]
+得
+\[
+\left(r-\cos\theta\right)^{2}=\cos^{2}\theta-\sin^{2}\theta=\cos2\theta,
+\]
+故
+\[
+r-\cos\theta=\pm\sqrt{\cos2\theta},
+\quad\text{即}\quad
+r=\cos\theta\pm\sqrt{\cos2\theta}.
+\]
+由 (i) 知，\(r\) 只在分支 \(r=\cos\theta-\sqrt{\cos2\theta}\) 上很小。当 \(\theta=0\) 时 \(r=0\)；否则由 \(\cos\theta-\sqrt{\cos2\theta}=0\) 得 \(\cos2\theta=\cos^{2}\theta\)，即 \(2\cos^{2}\theta-1=\cos^{2}\theta\)，故 \(\cos\theta=\pm1\)，因此在 \(-\dfrac{\pi}{4}\leqslant\theta\leqslant\dfrac{\pi}{4}\) 上只有 \(\theta=0\) 使 \(r=0\)。
+
+于是 \(r\) 很小蕴含 \(r=\cos\theta-\sqrt{\cos2\theta}\) 且 \(\theta\) 很小，从而
+\[
+r\approx1-\frac{\theta^{2}}{2}-\left(1-\frac{(2\theta)^{2}}{2}\right)^{\frac12}
+\approx1-\frac{\theta^{2}}{2}-1+\theta^{2}=\frac{\theta^{2}}{2},
+\]
+正如所求。
+
+所求的面积为
+\[
+\begin{aligned}
+&\frac12\int_{0}^{\frac{\pi}{4}}\left(\cos\theta+\sqrt{\cos2\theta}\right)^{2}\dd\theta
+-\frac12\int_{0}^{\frac{\pi}{4}}\left(\cos\theta-\sqrt{\cos2\theta}\right)^{2}\dd\theta\\
+&\quad=2\int_{0}^{\frac{\pi}{4}}\cos\theta\sqrt{\cos2\theta}\,\dd\theta
+=2\int_{0}^{\frac{\pi}{4}}\cos\theta\sqrt{1-2\sin^{2}\theta}\,\dd\theta.
+\end{aligned}
+\]
+令 \(\sqrt2\sin\theta=\sin u\)，则 \(\sqrt2\cos\theta\dfrac{\dd\theta}{\dd u}=\cos u\)，该积分化为
+\[
+2\int_{0}^{\frac{\pi}{2}}\frac{\cos^{2}u}{\sqrt2}\,\dd u
+=\sqrt2\int_{0}^{\frac{\pi}{2}}\frac{\cos2u+1}{2}\,\dd u
+=\sqrt2\left[\frac{\sin2u}{4}+\frac u2\right]_{0}^{\frac{\pi}{2}}
+=\frac{\pi}{2\sqrt2}.
+\]
+
+(iii) 另一做法：由 \(r\ll1\) 得
+\[
+-2r\cos\theta+\sin^{2}\theta\approx0
+\ \Longrightarrow\
+r\approx\frac{\sin^{2}\theta}{2\cos\theta}=\frac12\sin\theta\tan\theta\approx\frac{\theta^{2}}{2}.
+\]
+
+\subsection*{第 7 题}
+
+(i) 令
+\[
+u=\frac{\dd y}{\dd x}+g(x)y,
+\]
+则
+\[
+\frac{\dd u}{\dd x}=\frac{\dd^{2}y}{\dd x^{2}}+g(x)\frac{\dd y}{\dd x}+g'(x)y.
+\]
+由 \(\dfrac{\dd u}{\dd x}+f(x)u=h(x)\) 得
+\[
+\frac{\dd^{2}y}{\dd x^{2}}+g(x)\frac{\dd y}{\dd x}+g'(x)y
++f(x)\left(\frac{\dd y}{\dd x}+g(x)y\right)=h(x),
+\]
+即
+\[
+\frac{\dd^{2}y}{\dd x^{2}}+\left(g(x)+f(x)\right)\frac{\dd y}{\dd x}
++\left(g'(x)+f(x)g(x)\right)y=h(x),
+\]
+正如所求。
+
+(ii) 由
+\[
+g(x)+f(x)=1+\frac4x
+\]
+得 \(f(x)=1+\dfrac4x-g(x)\)；又
+\[
+g'(x)+f(x)g(x)=\frac2x+\frac{2}{x^{2}},
+\]
+故
+\[
+g'(x)+\left(1+\frac4x-g(x)\right)g(x)=\frac2x+\frac{2}{x^{2}},
+\]
+正如题中要求。
+
+设 \(g(x)=kx^{n}\)，则
+\[
+knx^{n-1}+\left(1+\frac4x-kx^{n}\right)kx^{n}=\frac2x+\frac{2}{x^{2}},
+\]
+即
+\[
+-k^{2}x^{2n+2}+kx^{n+2}+k(n+4)x^{n+1}-2x-2=0.
+\]
+考察 \(x^{2n+2}\) 这一项：
+
+- 若它与 \(x^{n+2}\) 项相消，则 \(2n+2=n+2\) 且 \(-k^{2}+k=0\)，这要求 \(n=0\) 且 \(k=0\) 或 \(k=1\)。但 \(k=0\) 不可能（否则 \(-2x-2=0\)）；而 \(n=0\)、\(k=1\) 会给出 \(4x-2x-2=0\)，同样不可能。
+- 若它与 \(x^{n+1}\) 项相消，则 \(2n+2=n+1\)，即 \(n=-1\)，于是 \(-k^{2}+k(n+4)-2=0\)，再由其余两项得 \(k-2=0\)。\(k=2\)、\(n=-1\) 满足 \(-k^{2}+k(n+4)-2=0\)，故这组值是可行的。
+
+于是方程 \(\dfrac{\dd u}{\dd x}+f(x)u=h(x)\) 成为
+\[
+\frac{\dd u}{\dd x}+\left(1+\frac2x\right)u=4x+12,
+\]
+其积分因子为
+\[
+\mathrm{e}^{\int\left(1+\frac2x\right)\dd x}=\mathrm{e}^{x+2\ln x}=x^{2}\mathrm{e}^{x}.
+\]
+于是
+\[
+x^{2}\mathrm{e}^{x}\frac{\dd u}{\dd x}+\left(x^{2}+2x\right)\mathrm{e}^{x}u
+=(4x+12)x^{2}\mathrm{e}^{x}=\left(4x^{3}+12x^{2}\right)\mathrm{e}^{x}.
+\]
+对 \(x\) 积分：
+\[
+x^{2}\mathrm{e}^{x}u=\int\left(4x^{3}+12x^{2}\right)\mathrm{e}^{x}\dd x=4x^{3}\mathrm{e}^{x}+c.
+\]
+由 \(u=\dfrac{\dd y}{\dd x}+g(x)y\) 与 \(g(x)=\dfrac2x\)，在 \(x=1\)、\(y=5\)、\(\dfrac{\dd y}{\dd x}=-3\) 处得 \(u=-3+2\times5=7\)，故 \(7\mathrm{e}=4\mathrm{e}+c\)，即 \(c=3\mathrm{e}\)。因此
+\[
+u=4x+3\mathrm{e}\frac{\mathrm{e}^{-x}}{x^{2}}.
+\]
+再解
+\[
+\frac{\dd y}{\dd x}+\frac2x y=4x+3\mathrm{e}\frac{\mathrm{e}^{-x}}{x^{2}},
+\]
+其积分因子为
+\[
+\mathrm{e}^{\int\frac2x\dd x}=\mathrm{e}^{2\ln x}=x^{2},
+\]
+故
+\[
+x^{2}\frac{\dd y}{\dd x}+2xy=4x^{3}+3\mathrm{e}\mathrm{e}^{-x}.
+\]
+对 \(x\) 积分：
+\[
+x^{2}y=\int\left(4x^{3}+3\mathrm{e}\mathrm{e}^{-x}\right)\dd x=x^{4}-3\mathrm{e}\mathrm{e}^{-x}+c'.
+\]
+由 \(x=1\)、\(y=5\) 得 \(5=1-3+c'\)，即 \(c'=7\)。因此
+\[
+y=x^{2}+\frac{7}{x^{2}}-\frac{3\mathrm{e}^{-x+1}}{x^{2}}.
+\]
+
+\subsection*{第 8 题}
+
+(i) 该数列的各项都是正整数，因为它们要么等于前面某一项，要么等于前两项（均为正整数）之和。
+
+于是对 \(k\geqslant1\)，由 \(u_{2k}=u_{k}\) 与 \(u_{2k+1}=u_{k}+u_{k+1}\) 得
+\[
+u_{2k+1}-u_{2k}=u_{k+1}\geqslant1;
+\]
+又
+\[
+u_{2k+1}-u_{2k+2}=u_{k}+u_{k+1}-u_{k+1}=u_{k}\geqslant1.
+\]
+因此自第三项起结论成立。（未被这一论证覆盖的只有前两项，按题设它们都等于 \(1\)。）
+
+(ii) 设对 \(k\geqslant1\) 有 \(u_{2k}=c\)、\(u_{2k+1}=d\)，且 \(d\) 与 \(c\) 有大于 \(1\) 的公因式。由 \(u_{2k}=u_{k}\) 得 \(u_{k}=c\)，而由 \(u_{2k+1}=u_{k}+u_{k+1}\) 及 (i) 得 \(u_{k+1}=d-c\geqslant1\)。由于 \(d\) 与 \(c\) 有大于 \(1\) 的公因式，故 \(d-c\) 与 \(c\) 也有大于 \(1\) 的公因式，即序列中更早的两项共享同一个公因式。
+
+同样，设对 \(k\geqslant1\) 有 \(u_{2k+2}=c\)、\(u_{2k+1}=d\)，且 \(d\) 与 \(c\) 有大于 \(1\) 的公因式，则 \(u_{k+1}=c\)、\(u_{k}=d-c\)，结论相同。
+
+这对自第二项（及第三项）起的相邻项都成立。反复使用这一论证，就会推出前两项也共享大于 \(1\) 的公因式，矛盾。因此任意两项相邻之项互素。
+
+(iii) 设对 \(k\geqslant1\)、\(m\geqslant1\) 有 \(u_{2k}=c\)、\(u_{2k+1}=d\)，且又有 \(u_{2k+m}=c\)、\(u_{2k+m+1}=d\)。由于 \(d>c\)，\(2k+m\) 必为偶数，故 \(m\) 为偶数，记为 \(2n\)。于是 \(u_{k}=c\)、\(u_{k+1}=d-c\)，且 \(u_{k+n}=c\)、\(u_{k+n+1}=d-c\)，也就是说更早的一对项会相继出现。
+
+同样，若 \(u_{2k+2}=c\)、\(u_{2k+1}=d\) 且 \(u_{2k+m+2}=c\)、\(u_{2k+m+1}=d\)，上述论证同样适用。于是这一论证可以一直向前推到前两项——它们当然相等——从而推出后面也有一对相等，这与 (i) 矛盾。
+
+(iv) 若 \((a,b)\)（其中 \(a\)、\(b\) 互素且 \(a>b\)）不出现，则不存在 \(k\) 使 \(u_{2k+1}=a\)、\(u_{2k+2}=b\)；因此也不可能存在 \(k\) 使 \(u_{k+1}=b\)、\(u_{k}=a-b\)（二者之和为 \(a\)，而 \(a\) 小于 \(a+b\)）。
+
+若 \((a,b)\)（其中 \(a\)、\(b\) 互素且 \(a<b\)）不出现，则不存在 \(k\) 使 \(u_{2k}=a\)、\(u_{2k+1}=b\)；因此也不可能存在 \(k\) 使 \(u_{k}=a\)、\(u_{k+1}=b-a\)（二者之和为 \(b\)，而 \(b\) 小于 \(a+b\)）。
+
+(v) 设存在一对互素整数 \((a,b)\) 不相继出现。则由 (iv)，\((a-b,b)\)（当 \(a>b\) 时）或 \((a,b-a)\)（当 \(b>a\) 时）——其和更小——也不出现。如此反复，就会推出存在一对和小于 \(3\) 的互素整数对不出现；而和小于 \(3\) 的互素整数对只有 \((1,1)\)，它正是前两项。矛盾。因此每一对有序互素整数都在该数列中相继出现，且由 (iii) 只出现一次。所以对任意正有理数 \(q\)（以最简形式表示），存在唯一的 \(n\) 使
+\[
+q=\frac{u_{n}}{u_{n+1}},
+\]
+即 \(f\) 的反函数存在。
+
+\subsection*{第 9 题}
+
+(i) 竖直方向分解：
+\[
+R\cos\alpha+S\cos\beta=W\tag{1}
+\]
+水平方向分解：
+\[
+R\sin\alpha=S\sin\beta\tag{2}
+\]
+关于 \(Q\) 取矩：
+\[
+Wl\cos\theta=2Rl\cos(\alpha-\theta)\tag{3}
+\]
+两端除以 \(l\) 得
+\[
+W\cos\theta=2R\cos(\alpha-\theta)\tag{4}
+\]
+把 (1) 两端同乘 \(\cos\theta\sin\beta\)：
+\[
+R\cos\alpha\cos\theta\sin\beta+S\cos\beta\cos\theta\sin\beta=W\cos\theta\sin\beta,
+\]
+再用 (2) 与 (4) 分别替换 \(S\sin\beta\) 与 \(W\cos\theta\)，得
+\[
+R\cos\alpha\cos\theta\sin\beta+R\sin\alpha\cos\beta\cos\theta=2R\cos(\alpha-\theta)\sin\beta,
+\]
+即
+\[
+\cos\alpha\cos\theta\sin\beta+\sin\alpha\cos\beta\cos\theta
+=2\cos\alpha\cos\theta\sin\beta+2\sin\alpha\sin\theta\sin\beta,
+\]
+于是
+\[
+\sin\alpha\cos\beta\cos\theta-\cos\alpha\cos\theta\sin\beta=2\sin\alpha\sin\theta\sin\beta.
+\]
+两端同除以 \(\sin\alpha\cos\theta\sin\beta\)，得
+\[
+\cot\beta-\cot\alpha=2\tan\theta,
+\]
+正如所求。
+
+(ii) 竖直方向分解：
+\[
+R\cos\alpha+S\cos\beta=W+\mu S\sin\beta\tag{5}
+\]
+水平方向分解：
+\[
+R\sin\alpha=S\sin\beta+\mu S\cos\beta\tag{6}
+\]
+关于 \(Q\) 取矩并除以 \(l\)，与前一样得
+\[
+W\cos\phi=2R\cos(\alpha-\phi)\tag{4}
+\]
+把 (5) 两端同乘 \((\sin\beta+\mu\cos\beta)\cos\phi\)，再用 (6) 与 (4) 分别替换 \(S(\sin\beta+\mu\cos\beta)\) 与 \(W\cos\phi\)，得
+\[
+R\cos\alpha(\sin\beta+\mu\cos\beta)\cos\phi+R\sin\alpha\cos\beta\cos\phi
+=2R\cos(\alpha-\phi)(\sin\beta+\mu\cos\beta)+\mu R\sin\alpha\sin\beta\cos\phi,
+\]
+即
+\[
+\cos\alpha(\sin\beta+\mu\cos\beta)\cos\phi+\sin\alpha\cos\beta\cos\phi
+=2(\cos\alpha\cos\phi+\sin\alpha\sin\phi)(\sin\beta+\mu\cos\beta)+\mu\sin\alpha\sin\beta\cos\phi.
+\]
+两端同除以 \(\sin\alpha\cos\beta\cos\phi\)：
+\[
+\cot\alpha(\tan\beta+\mu)+1=2\cot\alpha(\tan\beta+\mu)+2\tan\phi(\tan\beta+\mu)+\mu\tan\beta,
+\]
+故
+\[
+1=\cot\alpha(\tan\beta+\mu)+2\tan\phi(\tan\beta+\mu)+\mu\tan\beta.
+\]
+由 (i) 有 \(\cot\alpha=\cot\beta-2\tan\theta\)，代入得
+\[
+1=(\cot\beta-2\tan\theta)(\tan\beta+\mu)+2\tan\phi(\tan\beta+\mu)+\mu\tan\beta,
+\]
+于是
+\[
+1-\mu\tan\beta-1-\mu\cot\beta=2(\tan\phi-\tan\theta)(\tan\beta+\mu),
+\]
+即
+\[
+2(\tan\theta-\tan\phi)(\tan\beta+\mu)=\mu\tan\beta+\mu\cot\beta=\mu(\tan\beta+\cot\beta).
+\]
+又
+\[
+\tan\beta+\cot\beta=\frac{\sin\beta}{\cos\beta}+\frac{\cos\beta}{\sin\beta}
+=\frac{\sin^{2}\beta+\cos^{2}\beta}{\sin\beta\cos\beta}=\frac{1}{\sin\beta\cos\beta},
+\]
+因此
+\[
+\tan\theta-\tan\phi=\frac{\mu}{2\sin\beta\cos\beta(\tan\beta+\mu)}
+=\frac{\mu}{(\mu+\tan\beta)\sin2\beta},
+\]
+正如所求。
+
+（另有利用三力共点原理的做法。）
+
+\subsection*{第 10 题}
+
+设平衡位置处的伸长量为 \(d\)，则
+\[
+mg=\frac{kmgd}{a},
+\]
+故 \(d=\dfrac ak\)。
+
+若质点被释放时的伸长量为 \(d+x\)，则运动方程为
+\[
+m\ddot x=mg-\frac{kmg(d+x)}{a}=mg-\frac{kmgd}{a}-\frac{kmgx}{a}=-\frac{kmgx}{a},
+\]
+即
+\[
+\ddot x=-\frac{kgx}{a}.
+\]
+这是简谐运动，周期为 \(\dfrac{2\pi}{\Omega}\)，其中 \(\Omega^{2}=\dfrac{kg}{a}\)，即 \(kg=a\Omega^{2}\)，正如所求。
+
+设 \(y\) 为平台在其振动中心以下的位移，则 \(y=b-x\)，且 \(\ddot y=-\omega^{2}y=-\omega^{2}(b-x)\)（此处 \(x\) 按题中重新定义）。于是质点的运动方程成为
+\[
+m\ddot y=mg-R-\frac{kmg(h-a-x)}{a},
+\]
+即
+\[
+-m\omega^{2}(b-x)=mg-R-\frac{ma\Omega^{2}(h-a-x)}{a},
+\]
+也就是
+\[
+R=mg+m\Omega^{2}(a+x-h)+m\omega^{2}(b-x),
+\]
+正如所求。
+
+要保持接触，需 \(R\geqslant0\) 对 \(0\leqslant x\leqslant2b\) 成立。由
+\[
+R=mg+m\Omega^{2}(a-h)+m\omega^{2}b+m\left(\Omega^{2}-\omega^{2}\right)x
+\]
+可知：若 \(\omega<\Omega\)，则 \(R\) 的最小值为 \(mg+m\Omega^{2}(a-h)+m\omega^{2}b\)（在 \(x=0\) 处），故
+\[
+mg+m\Omega^{2}(a-h)+m\omega^{2}b\geqslant0,
+\]
+整理得
+\[
+h\leqslant\frac{g+\omega^{2}b}{\Omega^{2}}+a=\frac{a}{k}+\frac{\omega^{2}b}{\Omega^{2}}+a
+=a\left(1+\frac1k\right)+\frac{\omega^{2}b}{\Omega^{2}},
+\]
+正如所求。
+
+若 \(\omega>\Omega\)，则 \(R\) 的最小值为
+\[
+mg+m\Omega^{2}(a-h)+m\omega^{2}b+2mb\left(\Omega^{2}-\omega^{2}\right)\qquad\left(x=2b\text{ 处}\right),
+\]
+于是
+\[
+mg+m\Omega^{2}(a-h)+m\omega^{2}b+2mb\left(\Omega^{2}-\omega^{2}\right)\geqslant0,
+\]
+从而
+\[
+h\leqslant\frac{g+\omega^{2}b}{\Omega^{2}}+a+\frac{2b\left(\Omega^{2}-\omega^{2}\right)}{\Omega^{2}}
+=a\left(1+\frac1k\right)+\frac{\omega^{2}b}{\Omega^{2}}+2b-\frac{2\omega^{2}b}{\Omega^{2}}
+=a\left(1+\frac1k\right)-\frac{\omega^{2}b}{\Omega^{2}}+2b.
+\]
+因此：若 \(\omega<\Omega\)，则
+\[
+h\leqslant a\left(1+\frac1k\right)+\frac{\omega^{2}b}{\Omega^{2}}<a\left(1+\frac1k\right)+b;
+\]
+若 \(\omega=\Omega\)，则 \(R=mg+m\Omega^{2}(a-h)+m\omega^{2}b\geqslant0\)，故
+\[
+h\leqslant a\left(1+\frac1k\right)+b.
+\]
+
+另一做法：题首改为自 \(A\) 起向下量 \(y\)，则
+\[
+m\ddot y=mg-\frac{kmg(y-a)}{a},
+\qquad
+\ddot y=-\frac{kg}{a}y+kg\left(1+\frac1k\right);
+\]
+引入平台后
+\[
+m\ddot y=mg-R-\frac{kmg(y-a)}{a}.
+\]
+
+\subsection*{第 11 题}
+
+(i) 设 \(Y=f(X)\)。由于 \(f\) 严格递减，
+\[
+\mathrm{P}(Y\leqslant y)=\mathrm{P}\left(f(X)\leqslant y\right)=\mathrm{P}\left(X\geqslant f^{-1}(y)\right)
+=\mathrm{P}\left(X\geqslant f(y)\right)=\frac{b-f(y)}{b-a},
+\]
+因为 \(X\) 在 \([a,b]\) 上均匀分布。于是 \(Y\) 的概率密度函数为
+\[
+\frac{\dd}{\dd y}\left(\frac{b-f(y)}{b-a}\right)=\frac{-f'(y)}{b-a},\qquad y\in[a,b].
+\]
+再由分部积分，
+\[
+\begin{aligned}
+\mathrm{E}\left(Y^{2}\right)&=\int_{a}^{b}y^{2}\frac{-f'(y)}{b-a}\,\dd y
+=\left[y^{2}\frac{-f(y)}{b-a}\right]_{a}^{b}-\int_{a}^{b}2y\frac{-f(y)}{b-a}\,\dd y\\
+&=\frac{-ab^{2}+a^{2}b}{b-a}+\int_{a}^{b}2x\frac{f(x)}{b-a}\,\dd x
+=\frac{ab(a-b)}{b-a}+\int_{a}^{b}2x\frac{f(x)}{b-a}\,\dd x\\
+&=-ab+\int_{a}^{b}2x\frac{f(x)}{b-a}\,\dd x,
+\end{aligned}
+\]
+正如所求。
+
+(ii) 把 \(Z\) 看作 \(X\) 的函数，它满足 (i) 中函数 \(f\) 的三个条件：第一个由 \(c\) 的定义显然成立；第二个由图像或导数可以看出；第三个由对称性成立。
+
+由
+\[
+\frac1Z+\frac1X=\frac1c
+\]
+得
+\[
+\frac1Z=\frac1c-\frac1X=\frac{X-c}{cX},
+\quad\text{故}\quad
+Z=\frac{cX}{X-c}.
+\]
+因此
+\[
+\mathrm{E}(Z)=\int_{a}^{b}\frac{cx}{x-c}\cdot\frac{1}{b-a}\,\dd x
+=\frac{c}{b-a}\int_{a}^{b}\left(1+\frac{c}{x-c}\right)\dd x
+=\frac{c}{b-a}\left[x+c\ln(x-c)\right]_{a}^{b}
+=c+\frac{c^{2}}{b-a}\ln\left(\frac{b-c}{a-c}\right).
+\]
+再由 (i)，
+\[
+\begin{aligned}
+\mathrm{E}\left(Z^{2}\right)&=-ab+\int_{a}^{b}\frac{cx}{x-c}\cdot\frac{2x}{b-a}\,\dd x
+=-ab+\frac{2c}{b-a}\int_{a}^{b}\frac{x^{2}}{x-c}\,\dd x\\
+&=-ab+\frac{2c}{b-a}\left[\frac{x^{2}}{2}+cx+c^{2}\ln(x-c)\right]_{a}^{b}\\
+&=-ab+c(a+b)+2c^{2}+\frac{2c^{3}}{b-a}\ln\left(\frac{b-c}{a-c}\right)\\
+&=-ab+ab+2c^{2}+\frac{2c^{3}}{b-a}\ln\left(\frac{b-c}{a-c}\right)
+=2c^{2}+\frac{2c^{3}}{b-a}\ln\left(\frac{b-c}{a-c}\right),
+\end{aligned}
+\]
+其中第三步用到了 \(\dfrac1c=\dfrac1a+\dfrac1b\)，即 \(c(a+b)=ab\)。
+
+因此
+\[
+\begin{aligned}
+\operatorname{Var}(Z)&=2c^{2}+\frac{2c^{3}}{b-a}\ln\left(\frac{b-c}{a-c}\right)
+-\left(c+\frac{c^{2}}{b-a}\ln\left(\frac{b-c}{a-c}\right)\right)^{2}\\
+&=c^{2}-\left(\frac{c^{2}}{b-a}\ln\left(\frac{b-c}{a-c}\right)\right)^{2}.
+\end{aligned}
+\]
+由于 \(\operatorname{Var}(Z)>0\)（\(Z\) 不是常数），
+\[
+c^{2}-\left(\frac{c^{2}}{b-a}\ln\left(\frac{b-c}{a-c}\right)\right)^{2}>0.
+\]
+于是（因 \(c\) 与 \(\dfrac{c^{2}}{b-a}\ln\left(\dfrac{b-c}{a-c}\right)\) 都为正）
+\[
+c>\frac{c^{2}}{b-a}\ln\left(\frac{b-c}{a-c}\right),
+\]
+同理
+\[
+\ln\left(\frac{b-c}{a-c}\right)<\frac{b-a}{c},
+\]
+正如所求。
+
+\subsection*{第 12 题}
+
+(i) 对 \(x,y\geqslant1\)，\(\mathrm{P}(X=x)=q^{x-1}p\)、\(\mathrm{P}(Y=y)=q^{y-1}p\)。于是对 \(s\geqslant2\)，
+\[
+\mathrm{P}(S=s)=\mathrm{P}(X+Y=s)=\sum_{x=1}^{s-1}\mathrm{P}(X=x,\ Y=s-x)
+=\sum_{x=1}^{s-1}q^{x-1}pq^{s-x-1}p=(s-1)p^{2}q^{s-2}.
+\]
+又
+\[
+\begin{aligned}
+\mathrm{P}(T=t)&=\mathrm{P}(X=t,\ Y\leqslant t)+\mathrm{P}(Y=t,\ X\leqslant t)-\mathrm{P}(X=t,\ Y=t)\\
+&=2q^{t-1}p\sum_{y=1}^{t}q^{y-1}p-q^{t-1}pq^{t-1}p
+=2q^{t-1}p^{2}\frac{1-q^{t}}{1-q}-q^{2t-2}p^{2}\\
+&=2q^{t-1}p\left(1-q^{t}\right)-q^{2t-2}p^{2}
+=q^{t-1}p\left(2-2q^{t}-q^{t-1}p\right)\\
+&=pq^{t-1}\left(2-2q^{t}-(1-q)q^{t-1}\right)
+=pq^{t-1}\left(2-q^{t-1}-q^{t}\right)\qquad(t>1),
+\end{aligned}
+\]
+正如所求。
+
+(ii) 对 \(u>1\)，
+\[
+\mathrm{P}(U=u)=\sum_{x=1}^{\infty}\mathrm{P}(X=x,\ Y=x+u)+\sum_{x=1}^{\infty}\mathrm{P}(Y=x,\ X=x+u),
+\]
+\[
+=2\sum_{x=1}^{\infty}q^{x-1}pq^{x+u-1}p=2p^{2}q^{u}\sum_{x=1}^{\infty}q^{2x-2}
+=2p^{2}q^{u}\cdot\frac{1}{1-q^{2}}=2p^{2}q^{u}\cdot\frac{1}{p(1+q)}=\frac{2pq^{u}}{1+q}.
+\]
+而
+\[
+\mathrm{P}(U=0)=\sum_{x=1}^{\infty}\mathrm{P}(X=x,\ Y=x)=\sum_{x=1}^{\infty}q^{x-1}pq^{x-1}p
+=p^{2}\sum_{x=1}^{\infty}q^{2x-2}=\frac{p^{2}}{1-q^{2}}=\frac{p}{1+q}.
+\]
+对 \(w>1\)，
+\[
+\begin{aligned}
+\mathrm{P}(W=w)&=\mathrm{P}(X=w,\ Y\geqslant w)+\mathrm{P}(Y=w,\ X\geqslant w)-\mathrm{P}(X=w,\ Y=w)\\
+&=2\sum_{y=0}^{\infty}q^{w-1}pq^{w+y-1}p-q^{w-1}pq^{w-1}p
+=2p^{2}q^{2w-2}\sum_{y=0}^{\infty}q^{y}-p^{2}q^{2w-2}\\
+&=p^{2}q^{2w-2}\left(\frac{2}{1-q}-1\right)=p^{2}q^{2w-2}\cdot\frac{1+q}{1-q}=pq^{2w-2}(1+q).
+\end{aligned}
+\]
+
+(iii) \(S=2\Rightarrow X=1,\ Y=1\)；而 \(T=3\Rightarrow X=3\) 或 \(Y=3\)（或两者都是）。因此
+\[
+\mathrm{P}(S=2,\ T=3)=0.
+\]
+然而
+\[
+\mathrm{P}(S=2)=p^{2}\neq0,\qquad
+\mathrm{P}(T=3)=pq^{2}\left(2-q^{2}-q^{3}\right)=pq^{2}\left(1-q^{2}+1-q^{3}\right)=p^{2}q^{2}\left(2+2q+q^{2}\right)\neq0,
+\]
+故 \(\mathrm{P}(S=2,\ T=3)\neq\mathrm{P}(S=2)\times\mathrm{P}(T=3)\)。
+
+(iv) 若 \(U=u\) 且 \(W=w\)（\(u>0\)），则 \(X=w,\ Y=w+u\)，或 \(Y=w,\ X=w+u\)。由
+\[
+\mathrm{P}(U=u)=\frac{2pq^{u}}{1+q},\qquad \mathrm{P}(W=w)=pq^{2w-2}(1+q)
+\]
+得
+\[
+\mathrm{P}(U=u)\times\mathrm{P}(W=w)=\frac{2pq^{u}}{1+q}\times pq^{2w-2}(1+q)=2p^{2}q^{2w+u-2}=\mathrm{P}(U=u,\ W=w).
+\]
+当 \(u=0\) 时，\(U=0\) 且 \(W=w\) 蕴含 \(X=w,\ Y=w\)，故
+\[
+\mathrm{P}(U=0,\ W=w)=q^{w-1}p\cdot q^{w-1}p=p^{2}q^{2w-2},
+\]
+而
+\[
+\mathrm{P}(U=0)=\frac{p}{1+q},\qquad \mathrm{P}(W=w)=pq^{2w-2}(1+q),
+\]
+于是
+\[
+\mathrm{P}(U=0)\times\mathrm{P}(W=w)=\frac{p}{1+q}\times pq^{2w-2}(1+q)=p^{2}q^{2w-2}=\mathrm{P}(U=0,\ W=w).
+\]
+因此 \(U\) 与 \(W\) 独立。
+
+考察 \(S\) 与 \(U\)：取 \(S=2\)、\(U=3\)。由 \(S=2\) 得 \(X=1,\ Y=1\)，从而 \(U=0\)，故 \(\mathrm{P}(S=2,\ U=3)=0\)；而 \(\mathrm{P}(S=2)=p^{2}\neq0\)、\(\mathrm{P}(U=3)=\dfrac{2pq^{3}}{1+q}\neq0\)，因此 \(S\) 与 \(U\) 不独立。
+
+考察 \(S\) 与 \(W\)：取 \(S=2\)、\(W=3\)。由 \(S=2\) 得 \(X=1,\ Y=1\)，从而 \(W=1\)，故 \(\mathrm{P}(S=2,\ W=3)=0\)；而 \(\mathrm{P}(S=2)\neq0\)、\(\mathrm{P}(W=3)\neq0\)，因此 \(S\) 与 \(W\) 不独立。
+
+考察 \(T\) 与 \(U\)：取 \(T=1\)、\(U=1\)。由 \(T=1\) 得 \(X=1,\ Y=1\)，从而 \(U=0\)，故 \(\mathrm{P}(T=1,\ U=1)=0\)；而 \(\mathrm{P}(T=1)\neq0\)、\(\mathrm{P}(U=1)\neq0\)，因此 \(T\) 与 \(U\) 不独立。
+
+考察 \(T\) 与 \(W\)：取 \(T=1\)、\(W=2\)。由 \(T=1\) 得 \(X=1,\ Y=1\)，从而 \(W=1\)，故 \(\mathrm{P}(T=1,\ W=2)=0\)；而 \(\mathrm{P}(T=1)\neq0\)、\(\mathrm{P}(W=2)\neq0\)，因此 \(T\) 与 \(W\) 不独立。
+
+(i) 的另一做法：
+\[
+\mathrm{P}(T=t)=\mathrm{P}(X=t,\ Y<t)+\mathrm{P}(Y=t,\ X<t)+\mathrm{P}(X=t,\ Y=t),
+\]
+即
+\[
+2q^{t-1}p\sum_{y=1}^{t-1}q^{y-1}p+q^{t-1}pq^{t-1}p
+=2q^{t-1}p^{2}\frac{1-q^{t-1}}{1-q}+q^{2t-2}p^{2}
+=2q^{t-1}p\left(1-q^{t-1}\right)+q^{2t-2}p^{2}.
+\]

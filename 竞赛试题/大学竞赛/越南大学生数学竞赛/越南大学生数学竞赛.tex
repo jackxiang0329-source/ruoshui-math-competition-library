@@ -1,0 +1,100 @@
+% !TeX program = xelatex
+% ============================================================
+% 《越南大学生数学竞赛》
+% 编译方式: xelatex（需编译两次以生成目录）
+%   xelatex 越南大学生数学竞赛.tex
+%   xelatex 越南大学生数学竞赛.tex
+% 模板: elegantbook v4.7（模板未改动）
+% 内容: 由 content.tex 录入（越南大学生数学竞赛试题之中译）
+% 录入规范:
+%   (1) 短公式(<20字符)一律行内 $...$ 与中文同行；≥20 字符
+%       单独一行的公式统一居中。
+%   (2) 引文（直接引语、术语、书名栏目、特别强调的短语）一律使用
+%       中文引号 “ ”（成对使用，开引号为 “，闭引号为 ”）；不使
+%       用英文半角引号 "。
+%   (3) 人名保留英文原名并附通行中文译名；数学名词用学界通行译名。
+%   (4) 题号/提示/解答分别用 \prob{}/\hintp{}/\solp{} 锚点。
+%   (5) 原题结论若有重要更新，以"译注"补充，不改原文。
+%   (6) 短行不留过度空白；公式前后与中文之间用空格分隔。
+% 交叉引用: 题号用 \prob{}/提示 \hintp{}/解答 \solp{}；引用写
+%           \hyperref[sol:1.2]{问题 1.2}；文献引用 \hyperref[ref:N]{[N]}。
+% ============================================================
+\documentclass[green,hang,lang=cn,newtx,10pt,scheme=chinese]{elegantbook}
+
+% -------- 书籍信息 --------
+\title{越南大学生数学竞赛}
+\subtitle{Vietnam Mathematical Olympiad for Students}
+\author{三千弱水（译）}
+\institute{数学爱好者整理}
+\date{\today}
+\version{1.0}
+\logo{logo-blue.png}
+\cover{cover.jpg}
+
+% -------- 常用宏 --------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\renewcommand{\div}{\operatorname{div}}
+
+% -------- 额外宏包 --------
+\usepackage{extarrows}
+\usepackage{cancel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{multicol}
+\setlength{\emergencystretch}{1.5em}% 缓解段落因公式序列导致的 overfull
+\allowdisplaybreaks% 允许长公式块跨页
+\newcommand{\dd}[1]{\mathrm{d}#1}
+\newcommand{\dv}[2]{\frac{\mathrm{d}#1}{\mathrm{d}#2}}
+\newcommand{\pdv}[2]{\frac{\partial#1}{\partial#2}}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage{booktabs}
+
+% -------- URL 用罗马字体（避免触发仿宋等宽字体加载） --------
+\urlstyle{rm}
+
+% -------- 页眉与章标题编号 --------
+\renewcommand{\chaptername}{第 \thechapter 章}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\; #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\; #1}{}}
+\fancyhead[ER]{\color{main}\nouppercase\leftmark}
+\fancyhead[OL]{\color{main}\nouppercase\rightmark}
+
+% -------- 题号锚点命令（prob=习题, hint=提示, sol=解答） --------
+% 用法: \prob{1.2} 渲染题号 "1.2." 并建立 \label{prob:1.2} 锚点；
+%       正文引用写 \hyperref[sol:1.2]{问题 1.2}（可点击跳转）。
+\newcommand{\prob}[1]{\textbf{#1.}\phantomsection\label{prob:#1}}
+\newcommand{\hintp}[1]{\textbf{#1.}\phantomsection\label{hint:#1}}
+\newcommand{\solp}[1]{\textbf{#1.}\phantomsection\label{sol:#1}}
+
+% -------- 目录设置（显示到条目 subsubsection） --------
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
+
+\begin{document}
+
+\maketitle
+\frontmatter
+\tableofcontents
+\mainmatter
+
+% ============================================================
+% 整合正文（content_all.tex）
+% 结构：第一部分 正式题 / 第二部分 提议题 / 第三部分 解答
+% 各部分内按年份时间顺序排列（1993--2024）
+% 由 content*.tex 自动合并生成
+% ============================================================
+\input{content_all.tex}
+
+\end{document}

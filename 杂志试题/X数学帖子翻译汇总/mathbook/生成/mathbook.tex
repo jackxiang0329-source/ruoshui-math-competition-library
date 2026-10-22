@@ -1,0 +1,246 @@
+% !TeX program = xelatex
+% ============================================================
+% 《X 数学推文合集》
+% 来源：X（Twitter）十位数学博主公开推文中的题目图片（downloads/<账号>/images/）
+% 底本：GLM-OCR 识别结果（..\文本/<账号>/<编号>.md）；正文只用文本，不嵌原图
+% 模板：elegantbook（沿用《数学通报》《施魏策尔竞赛》《剑桥 STEP》项目）
+% 结构：章 = 账号；节 = 日期（或题组名）；小节 = 编号；每条 = 识别出的公式文本
+% ============================================================
+\documentclass[lang=cn,newtx,10pt,scheme=chinese]{elegantbook}
+
+% -------- 书籍信息 --------
+\title{X 数学推文合集}
+\author{原始内容\nobreak：X（Twitter\nobreak）十位博主公开推文\\[4pt]
+        {\normalsize 识别\nobreak、转排与编校\nobreak：三千弱水杂谈（AI 工具辅助\nobreak）}}
+\date{2026 年 9 月}
+\subtitle{十位数学博主推文中的题目与解法（筛选后 2\,433 条\nobreak）}
+\version{1.0}
+\extrainfo{\footnotesize 推文文字与图片的著作权均归原作者所有\nobreak；\\
+每条的原始推文链接见该条右上角\nobreak。\\
+本书为学习与研究之用的整理稿\nobreak，引用请注明原推文出处\nobreak。}
+
+% -------- 封面与徽标（沿用《数学通报》模板）--------
+\logo{logo-blue.png}
+\cover{cover.jpg}
+
+% -------- 图片搜索路径（仅 --with-images 生成时用到）--------
+% 本版正文不含推文原图；若用 make_content.py --with-images 重生成，
+% 内容里写的是相对路径 <账号>/images/<编号>.jpg，届时需保留下一行。
+%\graphicspath{{../../downloads/}}
+
+% -------- 全量编译（2026-09-21 新生成器试点通过后放开）--------
+% 试点：\includeonly{accounts/BuzzFrenzyTV}
+%\includeonly{accounts/BuzzFrenzyTV}
+
+% 目录条目间距由 titlesec 的 \titlespacing 控制（cft* 是 tocloft 变量，elegantbook 不用）
+
+% -------- 中文字体（正文宋体、标题黑体）--------
+\setCJKmainfont[BoldFont=SimHei]{SimSun}
+\setCJKsansfont{SimHei}
+
+% -------- 常用数学宏 --------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\cosech}{cosech}
+
+\allowdisplaybreaks
+
+% 独立公式超宽时按比例缩到行宽（只缩不放），见 make_content.py 的 display_lines
+\usepackage{adjustbox}
+
+% 带圈数字、节号、拉丁 eng 交给中文字体渲染（西文字体没有这些字形，否则报 Missing character）
+\newfontfamily\symfont{SimSun}
+\newcommand{\mbsym}[1]{\text{\symfont #1}}
+
+% 公式上下间距
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{3pt plus 1pt minus 1pt}%
+}
+
+% ===== 插图支持：TikZ 库 =====
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds,calc,shadows,positioning,fit,
+                patterns,patterns.meta,decorations.pathreplacing,
+                angles,quotes,through,intersections,datavisualization}
+
+% 公众号水印（draftwatermark，与《数学通报》模板一致）
+\usepackage{draftwatermark}
+\SetWatermarkText{}
+\SetWatermarkAngle{50}
+\SetWatermarkScale{0.32}
+\SetWatermarkLightness{0.9}
+
+% ===== 排版统一规范 =====
+% 1. 行距
+\linespread{1.3}
+
+% 2. 分页参数
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=10000
+
+% 3. 标题层级：账号章 > 日期节 > 编号小节
+\usepackage{titlesec}
+\titleformat{\section}[hang]{\bfseries\large\color{structurecolor}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 1pt}{4pt plus 1pt}
+\titleformat{name=\subsection,numberless}[hang]
+  {\bfseries\color{structurecolor}}{}{0pt}{}
+\titlespacing*{name=\subsection,numberless}{0pt}{7pt plus 2pt}{2pt plus 1pt}
+
+% 4. 放宽行宽（OCR 文本常含不可断的长数字串与长公式，给 TeX 更多回旋余地）
+\setlength{\emergencystretch}{8em}
+\tolerance=2500
+\hbadness=3000
+
+% 5. 页眉（仅章节名）与页脚（公众号 + 页码）
+\renewcommand{\chaptername}{第 \thechapter 章}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\; #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{#1}{}}
+% 注意 1：本文档为单面（oneside），位置不使用 E/O 前缀。
+% 注意 2：elegantbook 的 plain 样式内含 \fancyhf{}，某页启用 plain（如目录页）后
+%         fancy 定义会被清空，故把头脚封装为 \myheadfoot，并在 \mainmatter 后重申。
+\newcommand{\myheadfoot}{%
+  \fancyhf{}%
+  \fancyhead[L]{\color{main}\nouppercase\leftmark}%
+  \fancyhead[R]{\color{main}\nouppercase\rightmark}%
+  \fancyfoot[C]{\footnotesize 公众号\nobreak：三千弱水杂谈}%
+  \fancyfoot[R]{\thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+}
+\myheadfoot
+
+% 封面主标题字号
+\makeatletter
+\patchcmd{\maketitle}{\Huge}{\LARGE}{}{}
+\makeatother
+
+\urlstyle{rm}
+
+% 6. 小题列表
+\usepackage{enumitem}
+
+% 6b. 连字说明：TeXGyreTermesX 自带 fi/fl 连字字形，PDF 复制出来是 "ﬁnd"。
+%     试过 \setmainfont{...}[Ligatures=NoCommon] 覆盖，但它会换掉 newtx 的
+%     整套字体度量（页数 858→576、Overfull 7→448），代价远大于收益，故不改字体；
+%     该问题只影响复制检索，不影响印刷效果，记录在遗留项里。
+
+% 7. 条目分区框：浅底 + 左侧竖线，可跨页（出版稿的条目边界）
+\tcbuselibrary{skins,breakable}
+\newtcolorbox{entrybox}{
+  enhanced, breakable, frame hidden, sharp corners,
+  colback=structurecolor!4, colframe=structurecolor,
+  left=0.8em, right=0.6em, top=0.55em, bottom=0.55em,
+  borderline west={2pt}{0pt}{structurecolor!60},
+  before skip=0.45em, after skip=0.8em
+}
+
+% 8. 超链接设置：每条来源的原推文可点、手工目录的 \pageref 可点、并生成 PDF 书签。
+%    注意 hyperref 已由 elegantbook 载入，再写 \usepackage[选项]{hyperref} 会
+%    "Option clash for package hyperref"（整份文档编译失败），只能用 \hypersetup 追加。
+\hypersetup{hidelinks,bookmarksnumbered=true}
+
+% 8b. 允许独立公式块跨页：以前每个公式块都被 adjustbox 包成不可分割的整块，
+%     页面剩余空间放不下就整块挪到下一页，留下"只有页眉+日期+编号"的空白页
+%     （第二轮质检 7–19 条，13 条严重）。短块现在用普通居中公式，配合本行可跨页。
+\allowdisplaybreaks[4]
+
+% 9. 让 xeCJK 在数学模式里也生效：OCR 的中英混排会让汉字落进数学模式
+%    （例如作者署名日期被放进上标），默认只有文本模式才有汉字字形，
+%    于是日志报 "Missing character: There is no 年 in font ntx-Regular-tlf-ot1"。
+\xeCJKsetup{CJKmath=true}
+
+\begin{document}
+
+\maketitle
+\frontmatter
+
+\input{preface.tex}
+
+\chapter*{整理说明}
+\addcontentsline{toc}{chapter}{整理说明}
+
+本书是 X（原 Twitter\nobreak）上十位数学博主公开推文的整理稿\nobreak。这些博主
+长期发布短小的数学问题——定积分\nobreak、级数\nobreak、特殊函数\nobreak、组合恒等式\nobreak，也有不少
+“题—解\nobreak”一体的完整推文——图像往往就是题面本身\nobreak，公式直接写在图里\nobreak。由于
+推文以时间线形式散落\nobreak，图片难以检索\nobreak、公式无法复制\nobreak，本书把它们按账号与日期
+重新编排\nobreak，并把图片中的公式逐条识别\nobreak、转写为 \LaTeX{}\nobreak，以便检索\nobreak、引用与再次编辑\nobreak。
+
+全书原为 3\,243 条\nobreak，取自十个账号\nobreak，时间跨度为 2014 年 12 月至 2026 年 9 月\nobreak。
+本版作了筛选\nobreak：删去中学层次的题目（平面几何\nobreak、三角恒等式套路\nobreak、解方程\nobreak、
+算术应用题\nobreak）\nobreak、基本积分表级别的微积分练习\nobreak，以及识别出来的浏览器报错页\nobreak、
+广告页等非数学内容\nobreak，共删去 810 条\nobreak，余 2\,433 条\nobreak。
+体例上以账号为章\nobreak、以日期（或题组名\nobreak，如 \texttt{integral-1-1}\nobreak）为节\nobreak、以当日
+序号为小节\nobreak；每条只给出图片中公式与文字的识别结果\nobreak，不另印原图\nobreak。
+
+体例\nobreak：章 = 账号\nobreak，节 = 日期（或题组名\nobreak）\nobreak，小节 = 当日序号\nobreak；每条末尾给出该条
+对应的原推文链接\nobreak，便于回溯核对\nobreak。正文中的英文散文——题面引导句\nobreak、解题步骤\nobreak、
+说明文字——均已译为中文\nobreak；公式\nobreak、符号\nobreak、人名\nobreak、账号名与软件名按惯例保留原文\nobreak。
+公式由 GLM-OCR 逐图识别\nobreak，再经规则化整理与校验（括号\nobreak、上下标\nobreak、环境\nobreak、
+未定义命令等\nobreak）\nobreak；英文散文由机器翻译并逐句校订\nobreak。受图像清晰度与识别精度所限\nobreak，
+个别符号仍可能有出入\nobreak，欢迎读者对照原推文指正\nobreak。
+
+识别流程为\nobreak：图像经 GLM-OCR 大模型逐张解析\nobreak，得到 Markdown 形式的公式文本\nobreak；
+再统一转写为 \LaTeX{}（行内公式 \verb|$...$|\nobreak、独立公式 \verb|\[...\]|\nobreak）\nobreak，
+并对文本中的特殊字符（\verb|% & # _ ^ ~ \|\nobreak）作转义处理\nobreak，以免编译出错\nobreak。
+个别条目中出现的中文\nobreak、日文\nobreak、西里尔字母或表情符号\nobreak，系原推文内容\nobreak，一律保留\nobreak。
+
+需要特别说明\nobreak：本书所收推文文字与图片的著作权均归原作者所有\nobreak，各条右上角
+给出原始链接\nobreak；本书为学习与研究之用的整理稿\nobreak，引用时请一并注明原推文出处\nobreak。
+推文中的手写体\nobreak、竖排\nobreak、扫描模糊或非拉丁字符\nobreak，可能使识别结果失真\nobreak；识别文本
+已经规则化整理与校验（括号\nobreak、上下标\nobreak、环境\nobreak、未定义命令等\nobreak）\nobreak，如仍有出入\nobreak，
+欢迎对照原推文指正\nobreak。
+
+若发现错漏\nobreak，欢迎通过公众号「三千弱水杂谈\nobreak」指正\nobreak，以便在后续版本中修订\nobreak。
+
+\begin{center}
+\includegraphics[width=0.24\textwidth]{三千弱水杂谈公众号.jpg}\\
+{\small 公众号\nobreak：三千弱水杂谈}
+\end{center}
+
+\input{symbols.tex}
+
+% 目录：不用 LaTeX 的 \tableofcontents（\include 的 .toc 条目会被静默丢弃，见
+% toc_manual.tex 顶部说明），改由 make_content.py 生成 toc_manual.tex（\pageref 自动解析页码）
+\cleardoublepage
+\input{toc_manual.tex}
+
+\mainmatter
+\pagestyle{fancy}
+\myheadfoot          % 重申头脚设置（plain 样式已清空 fancy 定义\nobreak）
+\SetWatermarkText{公众号\nobreak：三千弱水杂谈}
+
+% ============================================================
+% 正文内容（content.tex：章 = 账号）
+% ============================================================
+\input{content.tex}
+
+% ============================================================
+% 数据来源与体例说明（sources.tex，由 make_content.py 生成）
+% ============================================================
+\input{sources.tex}
+
+% ============================================================
+% 参考文献（refs.tex，由 make_content.py 生成：每条推文按 GB/T 7714 著录）
+% ============================================================
+\input{refs.tex}
+
+\end{document}

@@ -1,0 +1,116 @@
+\documentclass[lang=cn,newtx,10pt,scheme=chinese]{elegantbook}
+
+\title{大学生数学竞赛试题选}
+\subtitle{（高等数学奥林匹克）}
+
+\author{\rus{Б.\,Ю.~Кудрявцев}、\rus{И.\,А.~Михайлова}、\rus{Г.\,Х.~Соловьёв} 编}
+\institute{莫斯科国立汽车与道路技术大学（\rus{МГТУ <<МАМИ>>}）}
+\date{2026/9/1}
+\version{1.0}
+\bioinfo{译者}{三千弱水，邮箱：\email{1511246666@qq.com}}
+
+\extrainfo{\rus{Избранные задачи студенческих математических олимпиад}}
+
+\setcounter{tocdepth}{1}
+
+\logo{logo-blue.png}
+\cover{cover.jpg}
+
+% 修改标题页的橙色带
+\definecolor{customcolor}{RGB}{32,178,170}
+\colorlet{coverlinecolor}{customcolor}
+
+% 译者公众号水印（每页背景，扉页除外，避免遮挡封面图与书名）
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \ifnum\value{page}>1
+    \AtPageCenter{%
+      \rotatebox{45}{%
+        \makebox[0pt]{%
+          \textcolor[gray]{0.7}{%
+            \fontsize{22}{22}\selectfont\bfseries 公众号：学习资料杂货铺%
+          }%
+        }%
+      }%
+    }%
+  \fi
+}
+
+% 俄文（西里尔字母）排印：正文罗马字体不含西里尔字形，故单独指定
+\usepackage{fontspec}
+% 正文主字体改用 Times New Roman：它同时含拉丁与西里尔字形，
+% 这样 \input 章节里未加 \rus{} 包裹的俄文也能直接正确显示。
+\setmainfont{Times New Roman}
+\newfontfamily{\cyrillicfont}{Times New Roman}
+\newcommand{\rus}[1]{{\cyrillicfont#1}}
+% 带圈数字（①②③…，U+2460–24FF）归入 CJK 字体（SimSun 含这些字形），
+% 否则 Times New Roman 不含它们会整字缺失。
+\xeCJKDeclareCharClass{CJK}{"2460 -> "24FF}
+
+% 中文使用 ctex 默认的 Windows 字体集（宋体 SimSun，静态字体，可被 dvipdfmx
+% 正常嵌入）。不再显式指定 Noto 可变字体：本机 Noto 为可变字体（.ttf 含 fvar
+% 表），dvipdfmx 无法嵌入会导致 “Invalid font: -1” 编译失败。
+
+% 常用数学宏
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+
+\newcommand{\dd}{\,\mathrm{d}}
+
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Arg}{Arg}
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator{\GCD}{GCD}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\arctg}{arctg}
+
+% 答案（题后）
+\newcommand{\answer}[1]{\par\noindent\textbf{答案：}#1\par}
+
+\allowdisplaybreaks
+
+\begin{document}
+
+\maketitle
+\frontmatter
+
+\tableofcontents
+
+\mainmatter
+
+% ==== 前言 ====
+\input{chapters/AR_preface}
+
+% ==== 第一部分 МАМИ 高等数学奥林匹克题 ====
+\input{chapters/AR_ch_mami}
+
+% ==== 第二部分 新西伯利亚 2007 ====
+\input{chapters/AR_ch_novosibirsk}
+
+% ==== 第三部分 全俄大学生奥林匹克 2010（莫斯科—约什卡尔奥拉）====
+\input{chapters/AR_ch_vseros2010_t1}
+\input{chapters/AR_ch_vseros2010_t2}
+\input{chapters/AR_ch_vseros2010_sol}
+
+% ==== 第四部分 圣彼得堡技术院校大学生奥林匹克 2008 ====
+\input{chapters/AR_ch_spb2008}
+
+% ==== 第五部分 中学数学奥林匹克题 ====
+\input{chapters/AR_ch_school}
+
+% ==== 附录 参考文献 ====
+\input{chapters/AR_ch_refs}
+
+\end{document}

@@ -1,0 +1,162 @@
+\begin{enumerate}[label=\arabic*.]
+\item 每个分解 $n=a_1+a_2+\cdots+a_m$ 对应一个部分和集合：
+\[
+b_0=0,\ b_1=a_1,\ b_2=a_1+a_2,\ \ldots,\ b_{m-1}=a_1+\cdots+a_{m-1},\ b_m=n.
+\]
+每个加数 $k$ 对应该集合中相差为 $k$ 的相邻两数。固定数 $c$ 与 $c+k$，求使 $c$ 与 $c+k$ 相邻的集合的个数。显然 $c$ 可取 $0$ 到 $n-k$ 的值。若 $c=0$，则集合含数 $0,k,n$ 以及集合 $\{k+1\le i\le n-1\}$ 的某个子集，共 $2^{n-k-1}$ 种选法。若 $c=n-k$，则集合含数 $0,n-k,n$ 以及集合 $\{1\le i\le n-k-1\}$ 的某个子集，共 $2^{n-k-1}$ 种选法。最后，对 $0<c<n-k$，集合含 $0,c,c+k,n$ 以及集合 $\{1\le i\le c-1\}$ 和 $\{c+k+1\le i\le n-1\}$ 的子集。对 $(n-k-1)$ 个 $c$ 值，每个有 $2^{n-k-2}$ 种选法。
+
+故分解中加数 $k$ 的总个数为
+\[
+2\cdot 2^{n-k-1}+(n-k-1)\cdot 2^{n-k-2}=(n-k+3)\cdot 2^{n-k-2}.
+\]
+
+\item 设 $K\subset\Q(x)$ 是 $\Q$ 上所有偶有理函数构成的域，$F\subset\Q(x)$ 是 $\Q$ 上所有满足 $f(x+1)$ 为偶函数（即 $f(x+1)=f(-x+1)$）的有理函数 $f(x)$ 构成的域。显然 $K$ 与 $F$ 都是不同于 $\Q(x)$ 的域，因为 $x\notin K$ 且 $x\notin F$。证明 $[\Q(x):K]=2$。事实上，每个函数 $f\in\Q(x)$ 可表为
+\[
+\frac12(f(x)+f(-x))+x\cdot\frac{1}{2x}(f(x)-f(-x))=f_1(x)+xf_2(x),
+\]
+其中 $f_1(x)=\dfrac12(f(x)+f(-x))\in K$，$f_2(x)=\dfrac{1}{2x}(f(x)-f(-x))\in K$。类似地 $[\Q(x):F]=2$。考虑 $K\cap F$。若 $f\in K\cap F$，则对每个 $x$，
+\[
+f(x+2)=f(1+(x+1))=f(1-(x+1))=f(-x)=f(x),
+\]
+即函数 $f$ 有周期 $2$。但唯一有周期的有理函数是常数，故 $K\cap F=\Q$。剩下注意到 $[\Q(x):\Q]=\infty$，因为 $\Q(x)$ 含函数 $1,x,x^{2},\ldots,x^{n},\ldots$，它们关于 $\Q$ 线性无关。
+
+\item 考虑 $J_A=S^{-1}AS$，矩阵 $A$ 的 Jordan 标准形。注意矩阵 $A$ 与 $B$ 可交换当且仅当 $S^{-1}AS$ 与 $S^{-1}BS$ 可交换；对每个多项式 $P(x)$ 有 $P(J_A)=S^{-1}P(A)S$；且矩阵的秩不依赖于基的选取。因此只需对矩阵 $J_A$ 证明该命题。
+
+设 $J_A-aI$ 的秩小于 $n-1$。则 $J_A$ 由若干 Jordan 块组成，$J_A$ 的每个多项式都是各 Jordan 块多项式的直和。矩阵 $B=(b_{ij})$（其中 $b_{1n}=1$，其余元素为零）与 $J_A$ 可交换（事实上 $J_AB=BJ_A=a\cdot B$），但它不是 $J_A$ 的多项式。
+
+设 $J_A-aI$ 的秩等于 $n-1$。则 $J_A$ 是单个大小为 $n$ 的 Jordan 块，$J_0=J_A-aI$ 是大小为 $n$ 的幂零 Jordan 块。若 $J_AB=BJ_A$，则 $(J_A-aI)B=B(J_A-aI)$，即与 $J_A$ 可交换的矩阵也与 $J_0$ 可交换。对 $B=(b_{ij})$，条件 $J_0B=BJ_0$ 蕴含 $b_{i,j-1}=b_{i+1,j}$（$1\le i,j\le n$），其中 $b_{i0}=b_{n+1,j}=0$。故当 $i>j$ 时 $b_{ij}=0$，且 $b_{ij}=\tilde b_{j-i}$（$j\ge i$）。对每个多项式 $P(x)$，$P(J_A)=(p_{ij})$，其中
+\[
+p_{ij}=\begin{cases}
+0, & i>j,\\
+\dfrac{P^{(j-i)}(a)}{(j-i)!}, & j\ge i.
+\end{cases}
+\]
+故若矩阵 $B$ 与 $J_A$ 可交换，则 $B=P(J_A)$，其中 $P(x)=\displaystyle\sum_{k=0}^{n}\tilde b_k(x-a)^{k}$。因此 $J_A$ 只与 $J_A$ 的多项式可交换。
+
+\item 数 $x=0$，$x=1$，$x=3$ 满足方程。证明没有其他解。事实上，设函数
+\[
+f(x)=2^{x}-\frac{2}{3}x^{2}-\frac{1}{3}x-1
+\]
+存在点 $x_1<x_2<x_3<x_4$，使 $f(x_i)=0$（$i=1,2,3,4$）。则由罗尔定理，存在点 $x_1<y_1<x_2<y_2<x_3<y_3<x_4$，使 $f'(y_i)=0$（$i=1,2,3$）；存在点 $y_1<z_1<y_2<z_2<y_3$，使 $f''(z_1)=f''(z_2)=0$；以及点 $z_1<t<z_2$，使 $f'''(t)=0$。但
+\[
+f'''(x)=(\ln 2)^{3}\cdot 2^{x}>0
+\]
+对所有 $x\in\R$ 成立，矛盾。
+
+\textbf{答案：}$0,1,3$。
+
+\item 固定任意 $\varepsilon>0$。由于函数 $y=e^{t}$ 是凸的，对 $t\in[0,\varepsilon]$ 其图像位于切线 $y=1+t$ 之上、割线 $y=1+a_\varepsilon t$ 之下，其中 $a_\varepsilon=\dfrac{1}{\varepsilon}(e^{\varepsilon}-1)$。故对 $\dfrac1n\le\varepsilon$，
+\[
+\left(\int_{0}^{1}e^{x^{2}/n}\dd x\right)^{n}
+\ge\left(\int_{0}^{1}\left(1+\frac{x^{2}}{n}\right)\dd x\right)^{n}
+=\left(1+\frac{1}{3n}\right)^{n}\to e^{1/3},\quad n\to\infty,
+\]
+且
+\[
+\left(\int_{0}^{1}e^{x^{2}/n}\dd x\right)^{n}
+\le\left(\int_{0}^{1}\left(1+\frac{a_\varepsilon x^{2}}{n}\right)\dd x\right)^{n}
+=\left(1+\frac{a_\varepsilon}{3n}\right)^{n}\to e^{a_\varepsilon/3},\quad n\to\infty.
+\]
+由于当 $\varepsilon\to 0+$ 时 $a_\varepsilon=\dfrac{1}{\varepsilon}(e^{\varepsilon}-1)\to 1$，故
+\[
+\lim_{n\to\infty}\left(\int_{0}^{1}e^{x^{2}/n}\dd x\right)^{n}=e^{1/3}.
+\]
+\textbf{答案：}$e^{1/3}$。
+
+\item 矩阵 $I+aa^{T}$ 正定，故逆矩阵 $\left(I+aa^{T}\right)^{-1}$ 存在。注意表达式 $1-a^{T}\left(I+aa^{T}\right)^{-1}a$ 与 $1+a^{T}a$ 都取实值。我们有
+\[
+\left(1+a^{T}a\right)\left(1-a^{T}\left(I+aa^{T}\right)^{-1}a\right)
+\]
+\[
+=1+a^{T}a-a^{T}\left(I+aa^{T}\right)^{-1}a-a^{T}\left(aa^{T}+I-I\right)\left(I+aa^{T}\right)^{-1}a
+\]
+\[
+=1+a^{T}a-a^{T}\left(I+aa^{T}\right)^{-1}a-a^{T}\left(I+aa^{T}\right)\left(I+aa^{T}\right)^{-1}a+a^{T}\left(I+aa^{T}\right)^{-1}a=1.
+\]
+于是
+\[
+\left(1-a^{T}\left(I+aa^{T}\right)^{-1}a\right)^{-1}=1+a^{T}a.
+\]
+
+\item 考虑到函数 $\sin x$ 与 $\cos x$ 的周期性和符号，只需考虑 $x\in\left[0,\frac\pi2\right]$ 上的 $f(x)$。最大值的一个必要条件是
+\[
+f'(x)=e^{\sin x}\cos x-e^{\cos x}\sin x=0,
+\]
+故 $x\in\left(0,\frac\pi2\right)$ 且 $\dfrac{e^{\sin x}}{\sin x}=\dfrac{e^{\cos x}}{\cos x}$。函数 $g(t)=\dfrac{e^{t}}{t}$ 在 $(0,1)$ 上递减，因为 $g'(t)=\dfrac{e^{t}(t-1)}{t^{2}}<0$。因此后一等式等价于 $\sin x=\cos x$，故 $x=\dfrac\pi4$。于是 $x=\dfrac\pi4$ 是 $\left[0,\frac\pi2\right]$ 上唯一的极值点，且
+\[
+\max_{x\in\R}f(x)=\max_{x\in[0,\frac\pi2]}f(x)=f\left(\frac\pi4\right)=2e^{\frac{1}{\sqrt2}}.
+\]
+\textbf{答案：}$2e^{\frac{1}{\sqrt2}}$。
+
+\item 记 $I_k=\left[k\pi-\frac\pi2,k\pi+\frac\pi2\right]$（$k\ge 1$）。估计积分
+\[
+\int_{I_k}\frac{f(x)}{|\sin x|^{1-1/x}}\dd x.
+\]
+函数 $|\sin x|$ 在两个线段 $\left[k\pi-\frac\pi2,k\pi\right]$ 和 $\left[k\pi,k\pi+\frac\pi2\right]$ 上都是凹的，故 $|\sin x|\ge\dfrac{2}{\pi}|x-k\pi|$（$x\in I_k$）。对 $x\in I_k$，还有 $1-\dfrac1x<1-\dfrac{1}{(k+1)\pi}$ 且 $f(x)\le f\left(k\pi-\frac\pi2\right)$。于是
+\[
+|\sin x|^{1-1/x}\ge|\sin x|^{1-\frac{1}{(k+1)\pi}}
+\ge\left(\frac{2}{\pi}|x-k\pi|\right)^{1-\frac{1}{(k+1)\pi}}
+\ge\frac{2}{\pi}|x-k\pi|^{1-\frac{1}{(k+1)\pi}},\quad x\in I_k.
+\]
+因此
+\[
+\int_{I_k}\frac{f(x)}{|\sin x|^{1-1/x}}\dd x
+\le\frac{\pi}{2}f\left(k\pi-\frac\pi2\right)\cdot\int_{I_k}\frac{\dd x}{|x-k\pi|^{1-\frac{1}{(k+1)\pi}}}
+\]
+\[
+=\frac{\pi}{2}f\left(k\pi-\frac\pi2\right)\int_{-\frac\pi2}^{\frac\pi2}|x|^{\frac{1}{(k+1)\pi}-1}\dd x
+\le\frac{\pi^{3}}{2}f\left(k\pi-\frac\pi2\right)(k+1).
+\]
+于是
+\[
+\int_{1}^{\infty}\frac{f(x)\dd x}{|\sin x|^{1-1/x}}
+\le\int_{1}^{\frac\pi2}\frac{f(x)\dd x}{|\sin x|^{1-1/x}}+\frac{\pi^{3}}{2}\sum_{k=1}^{\infty}f\left(k\pi-\frac\pi2\right)(k+1).
+\]
+剩下证明级数 $\displaystyle\sum_{k=1}^{\infty}f\left(k\pi-\frac\pi2\right)(k+1)$ 收敛。对每个 $k\ge 4$，
+\[
+f\left(k\pi-\frac\pi2\right)(k+1)\pi\le 2f\left(k\pi-\frac\pi2\right)\left(k\pi-\frac{3\pi}{2}\right)\le\int_{I_{k-1}}xf(x)\dd x.
+\]
+因此积分 $\displaystyle\int_{1}^{\infty}xf(x)\dd x$ 的收敛蕴含该级数收敛。
+
+\item 把表达式改写为积分和：
+\[
+\sum_{j=1}^{n^{2}}\frac{n}{n^{2}+j^{2}}=\sum_{j=1}^{n^{2}}\frac{1}{n}\cdot\frac{1}{1+\left(\frac jn\right)^{2}}.
+\]
+由于对 $x\in\left[\frac jn,\frac{j+1}{n}\right]$ 有不等式
+\[
+\frac{1}{1+\left(\frac{j+1}{n}\right)^{2}}\le\frac{1}{1+x^{2}}\le\frac{1}{1+\left(\frac jn\right)^{2}},
+\]
+我们有
+\[
+\int_{\frac1n}^{n+\frac1n}\frac{\dd x}{1+x^{2}}\le\sum_{j=1}^{n^{2}}\frac{n}{n^{2}+j^{2}}\le\int_{0}^{n}\frac{\dd x}{1+x^{2}}.
+\]
+故
+\[
+\lim_{n\to\infty}\sum_{j=1}^{n^{2}}\frac{n}{n^{2}+j^{2}}=\int_{0}^{\infty}\frac{\dd x}{1+x^{2}}=\frac\pi2.
+\]
+\textbf{答案：}$\dfrac\pi2$。
+
+\item 设对区间 $I=(a,b)$ 中某点 $x_0$ 有 $|f'(x_0)|>2$。不妨设 $f'(x_0)\ge 2+\varepsilon$，其中 $0<\varepsilon<1$。则对每个 $x\in(a,b)$，
+\[
+f'(x)=f'(x_0)+\int_{x_0}^{x}f''(t)\dd t\ge 2+\varepsilon-|x-x_0|.
+\]
+选取点 $a<a_1<x_0$ 和 $x_0<b_1<b$，使 $2-\varepsilon<b_1-a_1\le 2$。则
+\[
+f(b_1)-f(a_1)=\int_{a_1}^{b_1}f'(t)\dd t\ge\int_{a_1}^{b_1}(2+\varepsilon-|t-x_0|)\dd t
+\]
+\[
+=(2+\varepsilon)(b_1-a_1)-\frac{(a_1-x_0)^{2}}{2}-\frac{(b_1-x_0)^{2}}{2}.
+\]
+求后一表达式关于 $x_0\in(a_1,b_1)$ 的最小值，得
+\[
+f(b_1)-f(a_1)\ge(2+\varepsilon)(b_1-a_1)-\frac{(b_1-a_1)^{2}}{2}
+>(2+\varepsilon-1)(2-\varepsilon)=2+\varepsilon-\varepsilon^{2}>2,
+\]
+因为 $\varepsilon<1$。另一方面，$|f(b_1)|\le 1$ 且 $|f(a_1)|\le 1$，故 $f(b_1)-f(a_1)\le 2$，矛盾。于是在 $I$ 上 $|f'(x)|\le 2$。
+
+\item 设 $\deg P=n$，$\deg Q=k$，$n\ge k$。则多项式 $P-Q$ 的次数不超过 $n$。求 $P-Q$ 的根的个数。设 $x_1,\ldots,x_m$ 为多项式 $P$ 的根，重数分别为 $s_1,\ldots,s_m$；$y_1,\ldots,y_l$ 为多项式 $P+1$ 的根，重数分别为 $t_1,\ldots,t_l$，其中 $s_1+\cdots+s_m=t_1+\cdots+t_l=n$。则多项式 $P-Q$ 至少有 $m+l$ 个互异根，即 $x_1,\ldots,x_m,y_1,\ldots,y_l$。另一方面，$x_1,\ldots,x_m$ 和 $y_1,\ldots,y_l$ 分别是 $P'$ 的重数为 $s_1-1,\ldots,s_m-1$ 和 $t_1-1,\ldots,t_l-1$ 的根，故
+\[
+(s_1-1)+\cdots+(s_m-1)+(t_1-1)+\cdots+(t_l-1)=n-m+n-l\le n-1.
+\]
+因此 $m+l\ge n+1$，故次数至多为 $n$ 的多项式 $P-Q$ 至少有 $n+1$ 个根。于是 $P-Q\equiv 0$。
+\end{enumerate}

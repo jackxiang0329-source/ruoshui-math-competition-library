@@ -1,0 +1,267 @@
+\chapter{1999 年解答}
+
+第 60 届普特南数学竞赛于 1999 年 12 月 4 日（星期六）举行。
+
+\section*{A--1}\label{sol:1999A1}\qquad{\small（见试题第 \pageref{prob:1999A1} 页）}
+注意若 $r(x),s(x)$ 是任意两个函数，则 $\max(r,s)=(r+s+|r-s|)/2$。故若 $F(x)$ 是所给函数，则
+\begin{align*}
+F(x)\ &= \max\{-3x-3,0\}-\max\{5x,0\}+3x+2 \\
+&= (-3x-3+|3x+3|)/2 \\
+&\qquad - (5x+|5x|)/2+3x+2 \\
+&= |(3x+3)/2|-|5x/2|-x+\frac12,
+\end{align*}
+故可令 $f(x)=(3x+3)/2$，$g(x)=5x/2$，$h(x)=-x+\frac12$。
+
+\section*{A--2}\label{sol:1999A2}\qquad{\small（见试题第 \pageref{prob:1999A2} 页）}
+第一解：先把 $p(x)=q(x)r(x)$ 分解，其中 $q$ 的根全为实根、$r$ 的根全为复根。注意 $q$ 的每个根都有偶数重数，否则 $p$ 在该根处会变号。故 $q(x)$ 有平方根 $s(x)$。
+
+现写 $r(x)=\prod_{j=1}^{k}(x-a_{j})(x-\overline{a_{j}})$（可行，因为 $r$ 的根成共轭复根对出现）。写 $\prod_{j=1}^{k}(x-a_{j})=t(x)+iu(x)$，其中 $t,u$ 有实系数。则对实 $x$，
+\begin{align*}
+p(x) &= q(x)r(x) \\
+&= s(x)^{2}(t(x)+iu(x))(\overline{t(x)+iu(x)}) \\
+&= (s(x)t(x))^{2}+(s(x)u(x))^{2}.
+\end{align*}
+（另一做法：把 $r(x)$ 分解为实系数二次多项式的乘积，把每个写成平方和，再相乘得到多个平方的和。）
+
+第二解：我们对 $p$ 的次数归纳，基情形是 $p$ 的次数为 $0$。如第一解，若 $p$ 有实根可化归到更小次数，故设它没有实根。则对所有实 $x$ 有 $p(x)>0$，且由于当 $x\to\pm\infty$ 时 $p(x)\to\infty$，$p$ 有最小值 $c$。现在 $p(x)-c$ 有实根，故如上所述 $p(x)-c$ 是平方和。再加一个平方，即 $(\sqrt{c})^{2}$，就把 $p(x)$ 表示成了平方和。
+
+\section*{A--3}\label{sol:1999A3}\qquad{\small（见试题第 \pageref{prob:1999A3} 页）}
+第一解：在恒等式 $(1-2x-x^{2})\sum_{m=0}^{\infty}a_{m}x^{m}=1$ 中计算 $x^{n+1}$ 的系数，得到递推 $a_{n+1}=2a_{n}+a_{n-1}$；于是序列 $\{a_{n}\}$ 由此递推及初始条件 $a_{0}=1,a_{1}=2$ 唯一确定。
+
+定义序列 $\{b_{n}\}$ 为 $b_{2n}=a_{n-1}^{2}+a_{n}^{2}$，$b_{2n+1}=a_{n}(a_{n-1}+a_{n+1})$。则
+\begin{align*}
+2b_{2n+1}+b_{2n} &= 2a_{n}a_{n+1}+2a_{n-1}a_{n}+a_{n-1}^{2}+a_{n}^{2} \\
+&= 2a_{n}a_{n+1}+a_{n-1}a_{n+1}+a_{n}^{2} \\
+&= a_{n+1}^{2}+a_{n}^{2}=b_{2n+2},
+\end{align*}
+类似地 $2b_{2n}+b_{2n-1}=b_{2n+1}$，故 $\{b_{n}\}$ 满足与 $\{a_{n}\}$ 相同的递推。又因 $b_{0}=1,b_{1}=2$（这里用 $\{a_{n}\}$ 的递推算出 $a_{-1}=0$），我们推出对所有 $n$ 有 $b_{n}=a_{n}$。特别地，$a_{n}^{2}+a_{n+1}^{2}=b_{2n+2}=a_{2n+2}$。
+
+第二解：注意
+\begin{multline*}
+\frac{1}{1-2x-x^{2}}\\
+\qquad = \frac{1}{2\sqrt2}\left(\frac{\sqrt2+1}{1-(1+\sqrt2)x}+\frac{\sqrt2-1}{1-(1-\sqrt2)x}\right)
+\end{multline*}
+且
+\[
+\frac{1}{1-(1\pm\sqrt2)x}=\sum_{n=0}^{\infty}(1\pm\sqrt2)^{n}x^{n},
+\]
+（译注：原文误作 $1+(1\pm\sqrt2)x$，与上一行及右端展开式均不符，已订正。）
+故
+\[
+a_{n}=\frac{1}{2\sqrt2}\left((\sqrt2+1)^{n+1}-(1-\sqrt2)^{n+1}\right).
+\]
+一个简单计算（此处略去）现表明 $a_{n}^{2}+a_{n+1}^{2}=a_{2n+2}$。
+
+第三解（Richard Stanley）：设 $A$ 为矩阵 $\begin{pmatrix}0&1\\1&2\end{pmatrix}$。由简单归纳法可证
+\[
+A^{n+2}=\begin{pmatrix}a_{n}&a_{n+1}\\a_{n+1}&a_{n+2}\end{pmatrix}.
+\]
+所求结果由比较等式 $A^{n+2}A^{n+2}=A^{2n+4}$ 的左上角元素得到。
+
+\section*{A--4}\label{sol:1999A4}\qquad{\small（见试题第 \pageref{prob:1999A4} 页）}
+记级数为 $S$，设 $a_{n}=3^{n}/n$。注意
+\begin{align*}
+S &= \sum_{m=1}^{\infty}\sum_{n=1}^{\infty}\frac{1}{a_{m}(a_{m}+a_{n})} \\
+&= \sum_{m=1}^{\infty}\sum_{n=1}^{\infty}\frac{1}{a_{n}(a_{m}+a_{n})},
+\end{align*}
+其中第二个等号由交换 $m,n$ 得到。故
+\begin{align*}
+2S &= \sum_{m}\sum_{n}\left(\frac{1}{a_{m}(a_{m}+a_{n})}+\frac{1}{a_{n}(a_{m}+a_{n})}\right) \\
+&= \sum_{m}\sum_{n}\frac{1}{a_{m}a_{n}} \\
+&= \left(\sum_{n=1}^{\infty}\frac{n}{3^{n}}\right)^{2}.
+\end{align*}
+但 $\sum_{n=1}^{\infty}\frac{n}{3^{n}}=\frac34$，因为它例如等于 $f'(1)$，其中
+\[
+f(x)=\sum_{n=0}^{\infty}\frac{x^{n}}{3^{n}}=\frac{3}{3-x},
+\]
+我们得出结论 $S=9/32$。
+
+\section*{A--5}\label{sol:1999A5}\qquad{\small（见试题第 \pageref{prob:1999A5} 页）}
+第一解（Reid Barton）：设 $r_{1},\dots,r_{1999}$ 是 $P$ 的根。在每个 $r_{i}$ 周围画一个半径为 $\epsilon$ 的圆盘，其中 $\epsilon<1/3998$；该圆盘覆盖 $[-1/2,1/2]$ 中一段长度至多 $2\epsilon$ 的子区间，故在 $[-1/2,1/2]$ 的 $2000$ 个（或更少）未被覆盖的区间中，有一个（记为 $I$）长度至少为 $\delta=(1-3998\epsilon)/2000>0$。我们将给出 $|P(x)|/P(0)$ 在此区间上积分的一个显式下界，从而得到整个积分的界。
+
+注意
+\[
+\frac{|P(x)|}{|P(0)|}=\prod_{i=1}^{1999}\frac{|x-r_{i}|}{|r_{i}|}.
+\]
+还注意由构造，对每个 $x\in I$ 有 $|x-r_{i}|\ge\epsilon$。若 $|r_{i}|\le1$，则 $\frac{|x-r_{i}|}{|r_{i}|}\ge\epsilon$。若 $|r_{i}|>1$，则
+\[
+\frac{|x-r_{i}|}{|r_{i}|}=|1-x/r_{i}|\ge1-|x/r_{i}|\ge\frac12>\epsilon.
+\]
+我们得出结论 $\int_{I}|P(x)/P(0)|\,dx\ge\delta\epsilon^{1999}$，与 $P$ 无关。（译注：原文作 $\delta\epsilon$；因乘积共有 $1999$ 个因子、每个都不小于 $\epsilon$，应为 $\delta\epsilon^{1999}$，已订正。）
+
+第二解：更方便的做法是设 $P(0)=1$（只要 $P(0)\ne0$ 即可用缩放达到；若 $P(0)=0$ 则没什么可证）并证明存在 $D>0$ 使 $\int_{-1}^{1}|P(x)|\,dx\ge D$，甚至 $\int_{0}^{1}|P(x)|\,dx\ge D$。
+
+我们先把问题化归到 $P$ 的所有根都在 $[0,1]$ 的情形。若并非如此，可把 $P(x)$ 分解为 $Q(x)R(x)$，其中 $Q$ 的根全在区间内、$R$ 的根全不在。则 $R$ 在 $[0,1]$ 上要么恒正要么恒负；设恒正。令 $k$ 为满足 $R(x)-kx\ge0$（$x\in[0,1]$）的最大正实数；则
+\begin{align*}
+\int_{0}^{1}|P(x)|\,dx &= \int_{0}^{1}|Q(x)R(x)|\,dx \\
+&> \int_{0}^{1}|Q(x)(R(x)-kx)|\,dx,
+\end{align*}
+且 $Q(x)(R(x)-kx)$ 在 $[0,1]$ 中比 $P$ 有更多的根（且在 $0$ 处取值相同）。（译注：原文积分限误作 $[-1,1]$；该不等式只在 $[0,1]$ 上成立，已订正。）重复此论证表明 $\int_{0}^{1}|P(x)|\,dx$ 大于某个所有根都在 $[0,1]$ 的多项式的相应积分。
+
+在此假设下，有
+\[
+P(x)=c\prod_{i=1}^{1999}(x-r_{i})
+\]
+对某些 $r_{i}\in(0,1]$ 成立。由于 $P(0)=-c\prod r_{i}=1$，我们有
+\[
+|c|\ge\prod|r_{i}^{-1}|\ge1.
+\]
+故只需证明：若 $Q(x)$ 是次数 $1999$、所有根在 $[0,1]$ 的首一多项式，则对某个常数 $D>0$ 有 $\int_{0}^{1}|Q(x)|\,dx\ge D$。但 $\int_{0}^{1}\prod_{i=1}^{1999}|x-r_{i}|\,dx$ 是 $r_{i}\in[0,1]$ 的连续函数。所有这些区间的乘积是紧致的，故该积分对某些 $r_{i}$ 取到最小值。这个最小值就是所求的 $D$。
+
+第三解（Abe Kunin）：只需证明更强的不等式
+\[
+\sup_{x\in[-1,1]}|P(x)|\le C\int_{-1}^{1}|P(x)|\,dx
+\]
+对某个 $C$ 成立。但这直接由如下标准事实推出：有限维向量空间（这里是次数至多 $1999$ 的多项式）上任意两个范数等价。（此命题的证明也是一个紧致性论证：$C$ 可取为 $L^{1}$ 范数为 $1$ 的多项式集合上上确界范数除以 $L^{1}$ 范数的最大值。）
+
+注：把前两种方法结合可得到常数优于第一解、但仍远非最优的构造性解答。我暂时不知道最优常数及达到该常数的多项式是否甚至已知。
+
+\section*{A--6}\label{sol:1999A6}\qquad{\small（见试题第 \pageref{prob:1999A6} 页）}
+重排所给方程得更好处理的方程
+\[
+\frac{a_{n}}{a_{n-1}}=6\,\frac{a_{n-1}}{a_{n-2}}-8\,\frac{a_{n-2}}{a_{n-3}}.
+\]
+设 $b_{n}=a_{n}/a_{n-1}$；由初始条件 $b_{2}=2,\,b_{3}=12$，容易得到 $b_{n}=2^{n-1}(2^{n-1}-1)$，故（译注：原文误作 $2^{n-1}(2^{n-2}-1)$，与 $b_{2}=2$、$b_{3}=12$ 不符，已订正。）
+\[
+a_{n}=2^{n(n-1)/2}\prod_{i=1}^{n-1}(2^{i}-1).
+\]
+为证 $n$ 整除 $a_{n}$，把 $n$ 分解为 $2^{k}m$（$m$ 为奇数）。则注意 $k\le n\le n(n-1)/2$，且存在 $i\le m-1$ 使 $m$ 整除 $2^{i}-1$，即 $i=\phi(m)$（欧拉函数：$\{1,\dots,m\}$ 中与 $m$ 互素的整数个数）。
+
+\section*{B--1}\label{sol:1999B1}\qquad{\small（见试题第 \pageref{prob:1999B1} 页）}
+答案是 $1/3$。设 $G$ 是 $C$ 关于直线 $AB$ 反射得到的点。由于 $\angle ADC=\frac{\pi-\theta}{2}$，我们求得 $\angle BDE=\pi-\theta-\angle ADC=\frac{\pi-\theta}{2}=\angle ADC=\pi-\angle BDC=\pi-\angle BDG$，故 $E,D,G$ 共线。于是
+\[
+|EF|=\frac{|BE|}{|BC|}=\frac{|BE|}{|BG|}=\frac{\sin(\theta/2)}{\sin(3\theta/2)},
+\]
+其中我们在 $\triangle BEG$ 中用了正弦定理。（译注：原文首项误作 $|EF|/|BE|$，且所引三角形误作 $\triangle BDG$，已订正。）但由洛必达法则，
+\[
+\lim_{\theta\to0}\frac{\sin(\theta/2)}{\sin(3\theta/2)}=\lim_{\theta\to0}\frac{\cos(\theta/2)}{3\cos(3\theta/2)}=1/3.
+\]
+
+\section*{B--2}\label{sol:1999B2}\qquad{\small（见试题第 \pageref{prob:1999B2} 页）}
+第一解：设 $P$ 没有 $n$ 个不同的根；则它有重数至少 $2$ 的根，不失一般性设其为 $x=0$。设 $x^{k}$ 是整除 $P(x)$ 的 $x$ 的最高次幂，使 $P(x)=x^{k}R(x)$ 且 $R(0)\ne0$；一个简单计算给出
+\[
+P''(x)=(k^{2}-k)x^{k-2}R(x)+2kx^{k-1}R'(x)+x^{k}R''(x).
+\]
+由于 $R(0)\ne0$ 且 $k\ge2$，我们得出结论：整除 $P''(x)$ 的 $x$ 的最高次幂是 $x^{k-2}$。但 $P(x)=Q(x)P''(x)$，故 $x^{2}$ 整除 $Q(x)$。由此（$Q$ 是二次的）$Q(x)$ 是常数 $C$ 乘以 $x^{2}$；事实上，比较 $P(x)$ 与 $P''(x)$ 的首项可得 $C=1/(n(n-1))$。
+
+现若 $P(x)=\sum_{j=0}^{n}a_{j}x^{j}$，则关系 $P(x)=Cx^{2}P''(x)$ 推出对所有 $j$ 有 $a_{j}=Cj(j-1)a_{j}$；故对 $j\le n-1$ 有 $a_{j}=0$，我们得出结论 $P(x)=a_{n}x^{n}$，它的根全部相同。
+
+第二解（Greg Kuperberg）：设 $f(x)=P''(x)/P(x)=1/Q(x)$。由假设，$f$ 至多有 $2$ 个极点（计重数）。
+
+回顾对任何复多项式 $P$，$P'$ 的根都落在 $P$ 的根的凸包内。为证此事，只需证明：若 $P$ 的根都在某条直线的一侧（例如虚轴的正侧），则 $P'$ 在另一侧无根。这是因为若 $r_{1},\dots,r_{n}$ 是 $P$ 的根，
+\[
+\frac{P'(z)}{P(z)}=\sum_{i=1}^{n}\frac{1}{z-r_{i}},
+\]
+且若 $z$ 有负实部，则每个 $\frac{1}{z-r_{i}}$（$i=1,\dots,n$）也有负实部，故和不为零。
+
+上述论证在 $z$ 位于虚轴上、只要 $z$ 不等于 $P$ 的根时同样成立。故 $P'$ 的根不会落在 $P$ 根的凸包边上，除非它们也是 $P$ 的根。
+
+由此我们得出结论：若 $r$ 是 $P$ 的一个根、是根的凸包的一个顶点、且不是 $P'$ 的根，则 $f$ 在 $r$ 处有一个单极点（因为 $r$ 不可能是 $P''$ 的根）。另一方面，若 $r$ 既是 $P$ 的根又是 $P'$ 的根，则它是重根，此时 $f$ 在 $r$ 处有一个二重极点。
+
+若 $P$ 的根不全相等，则根的凸包至少有两个顶点。
+
+\section*{B--3}\label{sol:1999B3}\qquad{\small（见试题第 \pageref{prob:1999B3} 页）}
+首先注意
+\[
+\sum_{m,n>0}x^{m}y^{n}=\frac{xy}{(1-x)(1-y)}.
+\]
+从中减去 $S$ 得到两个和，其中一个为
+\[
+\sum_{m\ge2n+1}x^{m}y^{n}=\sum_{n}y^{n}\frac{x^{2n+1}}{1-x}=\frac{x^{3}y}{(1-x)(1-x^{2}y)},
+\]
+另一个和为 $xy^{3}/[(1-y)(1-xy^{2})]$。故
+\begin{align*}
+S(x,y) &= \frac{xy}{(1-x)(1-y)}-\frac{x^{3}y}{(1-x)(1-x^{2}y)} \\
+&\qquad - \frac{xy^{3}}{(1-y)(1-xy^{2})} \\
+&= \frac{xy(1+x+y+xy-x^{2}y^{2})}{(1-x^{2}y)(1-xy^{2})},
+\end{align*}
+所求极限为
+\[
+\lim_{(x,y)\to(1,1)}xy(1+x+y+xy-x^{2}y^{2})=3.
+\]
+
+\section*{B--4}\label{sol:1999B4}\qquad{\small（见试题第 \pageref{prob:1999B4} 页）}
+（基于 Daniel Stronger 的工作）我们反复使用如下事实：若 $f$ 是 $\RR$ 上的可微函数，$\lim_{x\to-\infty}f(x)\ge0$，且对所有 $x\in\RR$ 有 $f'(x)>0$，则对所有 $x\in\RR$ 有 $f(x)>0$。（证明：若对某个 $y$ 有 $f(y)<0$，则因 $f'>0$ 对所有 $x<y$ 有 $f(x)<f(y)$，但那样 $\lim_{x\to-\infty}f(x)\le f(y)<0$。）
+
+由不等式 $f'''(x)\le f(x)$ 得
+\[
+f''(x)f'''(x)\le f''(x)f(x)<f''(x)f(x)+f'(x)^{2}
+\]
+因为 $f'(x)$ 为正。对左右两边之差应用上述事实，得
+\begin{equation}
+\frac12(f''(x))^{2}<f(x)f'(x).
+\end{equation}
+另一方面，由于对所有 $x$，$f(x)$ 与 $f'''(x)$ 都为正，我们有
+\[
+2f'(x)f''(x)<2f'(x)f''(x)+2f(x)f'''(x).
+\]
+对两边之差应用上述事实得
+\begin{equation}
+f'(x)^{2}\le2f(x)f''(x).
+\end{equation}
+结合 (1) 与 (2)，得
+\begin{align*}
+\frac12\left(\frac{f'(x)^{2}}{2f(x)}\right)^{2}
+&<\frac12(f''(x))^{2} \\
+&< f(x)f'(x),
+\end{align*}
+即 $(f'(x))^{3}<8f(x)^{3}$。我们得出结论 $f'(x)<2f(x)$，正是所求。
+
+注：实际上可以证明用小于 $2$ 的常数代替 $2$ 的结论，如下。在 (1) 两边加上 $\frac12f'(x)f'''(x)$ 并再次利用原界 $f'''(x)\le f(x)$，得
+\begin{align*}
+\frac12[f'(x)f'''(x)+(f''(x))^{2}] &< f(x)f'(x)+\frac12f'(x)f'''(x) \\
+&\le \frac32f(x)f'(x).
+\end{align*}
+再次应用上述事实，得
+\[
+\frac12f'(x)f''(x)<\frac34f(x)^{2}.
+\]
+两边乘以 $f'(x)$ 并再应用一次上述事实，得
+\[
+\frac16(f'(x))^{3}<\frac14f(x)^{3}.
+\]
+由此推出 $f'(x)<(3/2)^{1/3}f(x)<2f(x)$，正是所求。
+
+我不知道最优常数是什么，只知道它不小于 $1$（因为 $f(x)=e^{x}$ 满足所给条件）。
+
+\section*{B--5}\label{sol:1999B5}\qquad{\small（见试题第 \pageref{prob:1999B5} 页）}
+第一解：我们断言 $A$ 的特征值是 $0$（重数 $n-2$），以及 $n/2$ 与 $-n/2$（各重数 $1$）。为证此断言，逐分量定义向量 $v^{(m)}$（$0\le m\le n-1$）为 $(v^{(m)})_{k}=e^{ikm\theta}$，并注意 $v^{(m)}$ 构成 $\CC^{n}$ 的基。（若把 $v^{(m)}$ 排成 $n\times n$ 矩阵，则该矩阵的行列式是范德蒙德乘积，非零。）现注意
+\begin{align*}
+(Av^{(m)})_{j} &= \sum_{k=1}^{n}\cos(j\theta+k\theta)e^{ikm\theta} \\
+&= \frac{e^{ij\theta}}{2}\sum_{k=1}^{n}e^{ik(m+1)\theta}+\frac{e^{-ij\theta}}{2}\sum_{k=1}^{n}e^{ik(m-1)\theta}.
+\end{align*}
+由于对整数 $\ell$，除非 $n\,|\,\ell$ 否则 $\sum_{k=1}^{n}e^{ik\ell\theta}=0$，我们得出结论：对 $m=0$ 或 $2\le m\le n-1$ 有 $Av^{(m)}=0$。此外，我们求得 $(Av^{(1)})_{j}=\frac{n}{2}e^{-ij\theta}=\frac{n}{2}(v^{(n-1)})_{j}$，$(Av^{(n-1)})_{j}=\frac{n}{2}e^{ij\theta}=\frac{n}{2}(v^{(1)})_{j}$，故 $A(v^{(1)}\pm v^{(n-1)})=\pm\frac{n}{2}(v^{(1)}\pm v^{(n-1)})$。因此 $\{v^{(0)},v^{(2)},v^{(3)},\ldots,v^{(n-2)},v^{(1)}+v^{(n-1)},v^{(1)}-v^{(n-1)}\}$ 是 $\CC^{n}$ 的一个由 $A$ 的特征向量组成的基，特征值如所断言。
+
+最后，$I+A$ 的行列式等于对所有特征值 $\lambda$ 的 $(1+\lambda)$ 之积；本例中 $\det(I+A)=(1+n/2)(1-n/2)=1-n^{2}/4$。
+
+第二解（Mohamed Omar）：设 $x=e^{i\theta}$，把 $A$ 写成
+\[
+A=\frac12u^{T}u+\frac12v^{T}v=\frac12\begin{pmatrix}u^{T}&v^{T}\end{pmatrix}\begin{pmatrix}u\\v\end{pmatrix}
+\]
+其中
+\[
+u=\begin{pmatrix}x&x^{2}&\cdots&x^{n}\end{pmatrix},\qquad
+v=\begin{pmatrix}x^{-1}&x^{-2}&\cdots&x^{-n}\end{pmatrix}.
+\]
+现用如下事实：对 $n\times m$ 矩阵 $R$ 和 $m\times n$ 矩阵 $S$，
+\[
+\det(I_{n}+RS)=\det(I_{m}+SR).
+\]
+于是
+\begin{align*}
+&\det(I_{n}+A) \\
+&\quad = \det\left(I_{n}+\frac12\begin{pmatrix}u^{T}&v^{T}\end{pmatrix}\begin{pmatrix}u\\v\end{pmatrix}\right) \\
+&\quad = \det\left(I_{2}+\frac12\begin{pmatrix}u\\v\end{pmatrix}\begin{pmatrix}u^{T}&v^{T}\end{pmatrix}\right) \\
+&\quad = \frac14\det\begin{pmatrix}2+uu^{T}&uv^{T}\\vu^{T}&2+vv^{T}\end{pmatrix} \\
+&\quad = \frac14\det\begin{pmatrix}2+(x^{2}+\cdots+x^{2n})&n\\n&2+(x^{-2}+\cdots+x^{-2n})\end{pmatrix} \\
+&\quad = \frac14\det\begin{pmatrix}2&n\\n&2\end{pmatrix}=1-\frac{n^{2}}{4}.
+\end{align*}
+
+\section*{B--6}\label{sol:1999B6}\qquad{\small（见试题第 \pageref{prob:1999B6} 页）}
+第一解：按如下方式选一串素数 $p_{1},p_{2},\dots$。设 $p_{1}$ 是任意整除 $S$ 中某元素的素数。给定 $p_{1},\dots,p_{j}$ 后，选一个与 $p_{1}\cdots p_{j}$ 互素的 $N_{j}\in S$，并令 $p_{j+1}$ 是 $N_{j}$ 的一个素因子；若这样的 $N_{j}$ 不存在则停止。
+
+由于 $S$ 有限，上述算法最终终止于有限序列 $p_{1},\dots,p_{k}$。设 $m$ 是使 $p_{1}\cdots p_{m}$ 在 $S$ 中有因子的最小整数。（由对 $S$ 的假设取 $n=p_{1}\cdots p_{k}$，$m=k$ 有此性质，故 $m$ 定义良好。）若 $m=1$，则 $p_{1}\in S$，已得证，故设 $m\ge2$。$p_{1}\cdots p_{m}$ 在 $S$ 中的任何因子 $d$ 必是 $p_{m}$ 的倍数，否则它也是 $p_{1}\cdots p_{m-1}$ 的因子，与 $m$ 的选取矛盾。但现在 $\gcd(d,N_{m-1})=p_{m}$，正是所求。
+
+第二解（来自 \texttt{sci.math}）：设 $n$ 是使对所有 $s\in S$ 都有 $\gcd(s,n)>1$ 的最小整数；注意 $n$ 显然无重素因子。由对 $S$ 的条件，存在整除 $n$ 的 $s\in S$。
+
+另一方面，若 $p$ 是 $s$ 的一个素因子，则由 $n$ 的选取，$n/p$ 与 $S$ 中某个元素 $t$ 互素。由于 $n$ 不能与 $t$ 互素，$t$ 被 $p$ 整除，但不被 $n$ 的任何其他素因子整除（因为那些素因子都整除 $n/p$）。故 $\gcd(s,t)=p$，正是所求。

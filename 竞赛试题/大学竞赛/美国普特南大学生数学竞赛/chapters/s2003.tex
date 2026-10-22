@@ -1,0 +1,488 @@
+\chapter{2003 年解答}
+
+第 64 届普特南数学竞赛于 2003 年 12 月 6 日（星期六）举行。
+
+\section*{A1}\label{sol:2003A1}\qquad{\small（见试题第 \pageref{prob:2003A1} 页）}
+共有 $n$ 个这样的和。更精确地说，对 $k=1,\dots,n$ 中的每个 $k$，恰有一个含 $k$ 项的和（且显然没有其他的）。为证此事，注意若 $n=a_{1}+a_{2}+\cdots+a_{k}$ 且 $a_{1}\le a_{2}\le\cdots\le a_{k}\le a_{1}+1$，则
+\begin{align*}
+ka_{1} &= a_{1}+a_{1}+\cdots+a_{1} \\
+&\le n\le a_{1}+(a_{1}+1)+\cdots+(a_{1}+1) \\
+&= ka_{1}+k-1.
+\end{align*}
+但满足这些不等式的唯一整数 $a_{1}$ 是 $a_{1}=\lfloor n/k\rfloor$。此外，一旦 $a_{1}$ 固定，和 $a_{1}+a_{2}+\cdots+a_{k}$ 有 $k$ 种不同的可能：若 $i$ 是满足 $a_{i}=a_{1}$ 的最后一个整数，则和等于 $ka_{1}+(i-1)$。$i$ 的可能取值是 $1,\dots,k$，这些和恰有一个等于 $n$，证明了我们的论断。
+
+\noindent\textbf{注：}总之，存在 $n$ 的唯一 $k$ 项``尽可能等距分布''的划分。也可用归纳得到本质上相同的构造：除全为 $1$ 的和外，$n$ 的每个划分都由 $n-1$ 的唯一划分``扩充''而来。
+
+\section*{A2}\label{sol:2003A2}\qquad{\small（见试题第 \pageref{prob:2003A2} 页）}
+\noindent\textbf{解法一：}不失一般性设对每个 $i$ 有 $a_{i}+b_{i}>0$（否则所要求的不等式两边都为零）。则均值不等式给出
+\begin{multline*}
+\left(\frac{a_{1}\cdots a_{n}}{(a_{1}+b_{1})\cdots(a_{n}+b_{n})}\right)^{1/n}\\
+\le\frac1n\left(\frac{a_{1}}{a_{1}+b_{1}}+\cdots+\frac{a_{n}}{a_{n}+b_{n}}\right),
+\end{multline*}
+把 $a$ 与 $b$ 的角色互换也有类似不等式。把这两个不等式相加并去分母即得所求结果。
+
+\noindent\textbf{解法二：}把所求不等式写成
+\[
+(a_{1}+b_{1})\cdots(a_{n}+b_{n})\ge[(a_{1}\cdots a_{n})^{1/n}+(b_{1}\cdots b_{n})^{1/n}]^{n},
+\]
+展开两边，比较其中 $k$ 个项取自 $a_{i}$ 的项。左边是 $\{1,\dots,n\}$ 的每个 $k$ 元子集的乘积；右边是
+\[
+\binom{n}{k}(a_{1}\cdots a_{n})^{k/n}\cdots(b_{1}\cdots b_{n})^{(n-k)/n},
+\]
+它恰是左边诸项的几何平均的 $\binom{n}{k}$ 倍。故均值不等式表明左边所考虑的项超过右边对应项；对所有 $k$ 把这些不等式相加即得所求。
+
+\noindent\textbf{解法三：}由于两边对每个 $a_{i}$ 都连续，只需在 $a_{1},\dots,a_{n}$ 全为正时证明（一般情形由让某些 $a_{i}$ 趋于 $0$ 取极限得到）。令 $r_{i}=b_{i}/a_{i}$；则所给不等式等价于
+\[
+(1+r_{1})^{1/n}\cdots(1+r_{n})^{1/n}\ge1+(r_{1}\cdots r_{n})^{1/n}.
+\]
+就函数 $f(x)=\log(1+e^{x})$ 与量 $s_{i}=\log r_{i}$ 而言，可把所求不等式改写为
+\[
+\frac1n(f(s_{1})+\cdots+f(s_{n}))\ge f\left(\frac{s_{1}+\cdots+s_{n}}{n}\right).
+\]
+这可由 Jensen 不等式推出，只要我们能验证 $f$ 是凸函数；只需检查对所有 $x$ 有 $f''(x)>0$。事实上
+\[
+f'(x)=\frac{e^{x}}{1+e^{x}}=1-\frac{1}{1+e^{x}}
+\]
+是 $x$ 的递增函数，故 $f''(x)>0$，Jensen 不等式从而给出所求结果。（只要 $a_{i}$ 全为正，当 $s_{1}=\cdots=s_{n}$ 即向量 $(a_{1},\dots,a_{n})$ 与 $(b_{1},\dots,b_{n})$ 成比例时取等号。当然若某些 $a_{i}$ 为零，即 $a_{1}=b_{1}=0$，会出现其他取等情形。）
+
+\noindent\textbf{第四解：}我们对 $n$ 归纳，$n=1$ 的情形显然。先验证辅助不等式
+\[
+(a^{n}+b^{n})(c^{n}+d^{n})^{n-1}\ge(ac^{n-1}+bd^{n-1})^{n}
+\]
+（$a,b,c,d\ge0$）。左边可写成
+\begin{align*}
+a^{n}c^{n(n-1)}&+b^{n}d^{n(n-1)} \\
+&+ \sum_{i=1}^{n-1}\binom{n-1}{i}b^{n}c^{ni}d^{n(n-1-i)} \\
+&+ \sum_{i=1}^{n-1}\binom{n-1}{i-1}a^{n}c^{n(i-1)}d^{n(n-i)}.
+\end{align*}
+对两个和中的对应项应用加权均值不等式得
+\begin{multline*}
+(a^{n}+b^{n})(c^{n}+d^{n})^{n-1}\ge a^{n}c^{n(n-1)}+b^{n}d^{n(n-1)}\\
++\sum_{i=1}^{n-1}\binom{n}{i}a^{i}b^{n-i}c^{(n-1)i}d^{(n-1)(n-i)},
+\end{multline*}
+辅助不等式得证。
+
+现给定辅助不等式及所求不等式的 $n-1$ 情形，我们在辅助不等式中取 $a=a_{1}^{1/n}$，$b=b_{1}^{1/n}$，$c=(a_{2}\cdots a_{n})^{1/n(n-1)}$，$d=(b_{2}\cdots b_{n})^{1/n(n-1)}$。右边将是所求不等式的 $n$ 次幂。左边算得
+\[
+(a_{1}+b_{1})\bigl((a_{2}\cdots a_{n})^{1/(n-1)}+(b_{2}\cdots b_{n})^{1/(n-1)}\bigr)^{n-1},
+\]
+由归纳假设，第二个因子小于 $(a_{2}+b_{2})\cdots(a_{n}+b_{n})$。这给出所求结果。
+
+\noindent\textbf{注：}当且仅当对某个 $i$ 有 $a_{i}=b_{i}=0$，或向量 $(a_{1},\dots,a_{n})$ 与 $(b_{1},\dots,b_{n})$ 成比例时取等号。正如 Naoki Sato 所指出的，此题也出现在 1992 年爱尔兰数学奥林匹克上。它也是经典不等式 H\"older 不等式的一个特殊情形，后者推广了 Cauchy--Schwarz 不等式（由 $n=2$ 的情形可见）；上面的第一解改编自 H\"older 不等式的标准证明。我们不知道仅声明``应用 H\"older 不等式''是否被视为可接受的解答。
+
+\section*{A3}\label{sol:2003A3}\qquad{\small（见试题第 \pageref{prob:2003A3} 页）}
+\noindent\textbf{解法一：}写
+\begin{align*}
+f(x) &= \sin x+\cos x+\tan x+\cot x+\sec x+\csc x \\
+&= \sin x+\cos x+\frac{1}{\sin x\cos x}+\frac{\sin x+\cos x}{\sin x\cos x}.
+\end{align*}
+可写 $\sin x+\cos x=\sqrt2\cos(\pi/4-x)$；这提示作代换 $y=\pi/4-x$。在新坐标中，
+\[
+\sin x\cos x=\frac12\sin2x=\frac12\cos2y,
+\]
+写 $c=\sqrt2\cos y$，有
+\begin{align*}
+f(y) &= (1+c)\left(1+\frac{2}{c^{2}-1}\right)-1 \\
+&= c+\frac{2}{c-1}.
+\end{align*}
+必须分析 $c$ 在区间 $[-\sqrt2,\sqrt2]$ 内时的这个函数。它在 $c=-\sqrt2$ 处的值是 $2-3\sqrt2<-2.24$，在 $c=\sqrt2$ 处是 $2+3\sqrt2>6.24$。其导数为 $1-2/(c-1)^{2}$，当 $(c-1)^{2}=2$ 即 $c=1\pm\sqrt2$ 时为零。只有 $c=1-\sqrt2$ 在范围内，此时 $f$ 的值是 $1-2\sqrt2>-1.83$。至于在 $c=1$ 处的极点，观察到当 $c$ 从下方趋近 $1$ 时 $f$ 递减（故对所有 $c<1$ 取负值），从上方趋近 $1$ 时递增（故对所有 $c>1$ 取正值）；从迄今收集的数据可见，$f$ 不变号，故 $|f|$ 的最小值在 $f$ 的一个临界点处取得。我们得出结论：$|f|$ 的最小值是 $2\sqrt2-1$。
+
+另一推导（Zuming Feng 提出）：也可不借助微积分（或担心边界条件）来最小化 $|c+2/(c-1)|$。对 $c>1$，有
+\[
+1+(c-1)+\frac{2}{c-1}\ge1+2\sqrt2
+\]
+（对后两项用均值不等式），当 $c-1=\sqrt2$（超出范围）时取等号。对 $c<1$，类似有
+\[
+-1+1-c+\frac{2}{1-c}\ge-1+2\sqrt2,
+\]
+此时在 $1-c=\sqrt2$ 处取等号。
+
+\noindent\textbf{解法二：}写
+\[
+f(a,b)=a+b+\frac{1}{ab}+\frac{a+b}{ab}.
+\]
+则问题是在约束 $a^{2}+b^{2}-1=0$ 下最小化 $|f(a,b)|$。由于约束区域无边界，只需检查每个临界点和每个可能的不连续点（即 $ab=0$ 处）处的值，并选取最小值（在确认 $f$ 不变号之后）。
+
+我们用拉格朗日乘子条件定位临界点：$f$ 的梯度应平行于约束的梯度，即平行于向量 $(a,b)$。由于
+\[
+\frac{\partial f}{\partial a}=1-\frac{1}{a^{2}b}-\frac{1}{a^{2}}
+\]
+（$b$ 同理），比例性给出
+\[
+a^{2}b^{3}-a^{3}b^{2}+a^{3}-b^{3}+a^{2}-b^{2}=0.
+\]
+左边不可约因子为 $1+a$，$1+b$，$a-b$，$ab-a-b$。故需检查这些因子或 $a$ 或 $b$ 之一为零时发生什么。
+
+若 $1+a=0$，则 $b=0$，当限制到圆上时 $f$ 的奇点变成可去。即
+\[
+f=a+b+\frac1a+\frac{1+a}{ab}
+\]
+（注意 $\frac1a+\frac{1+a}{ab}=\frac{1+a+b}{ab}$），且 $a^{2}+b^{2}-1=0$ 推出 $(1+a)/b=b/(1-a)$，故 $\frac{1+a}{ab}=\frac{b}{a(1-a)}$。令 $b\to0$（此时 $a\to-1$），有 $1/a\to-1$ 而 $\frac{b}{a(1-a)}\to0$，故 $f=-2$；当 $1+b=0$ 时也发生同样情形。（译注：原文把 $f$ 写作 $a+b+\frac1a+\frac{b+1}{ab}$ 并引用 $(1+b)/a=a/(1-b)$，但那样当 $b\to0$ 时发散；由 $f=a+b+\frac{1+a+b}{ab}$ 知此处应为 $\frac{1+a}{ab}$，另一情形对称地写作 $a+b+\frac1b+\frac{1+b}{ab}$。）
+
+若 $a-b=0$，则 $a=b=\pm\sqrt2/2$，$f=2+3\sqrt2>6.24$ 或 $f=2-3\sqrt2<-2.24$。
+
+若 $a=0$，则要么如前述 $b=-1$，要么 $b=1$。后者情形中，$f$ 在接近该点时趋于无穷，故那里不可能有全局最小值。
+
+最后，若 $ab-a-b=0$，则
+\[
+a^{2}b^{2}=(a+b)^{2}=2ab+1
+\]
+故 $ab=1\pm\sqrt2$。加号不可能，因为 $|ab|\le1$，故 $ab=1-\sqrt2$，且
+\begin{align*}
+f(a,b) &= ab+\frac{1}{ab}+1 \\
+&= 1-2\sqrt2>-1.83.
+\end{align*}
+这给出列表中 $|f|$ 的最小值（且确实不可能变号），故 $2\sqrt2-1$ 是 $|f|$ 的所求最小值。
+
+\noindent\textbf{注：}除利用 $f$ 图像的几何来排除变号外，也可显式验证 $f$ 不能取 $0$ 值。在第一解中，注意 $c+2/(c-1)=0$ 推出 $c^{2}-c+2=0$，后者无实根。在第二解中，将会有
+\[
+a^{2}b+ab^{2}+a+b=-1.
+\]
+两边平方并化简得
+\[
+2a^{3}b^{3}+5a^{2}b^{2}+4ab=0,
+\]
+其唯一实根是 $ab=0$。但 $ab=0$ 的情形不产生 $f=0$，如上已验证。
+
+\section*{A4}\label{sol:2003A4}\qquad{\small（见试题第 \pageref{prob:2003A4} 页）}
+我们分三种情形。先注意 $|A|\ge|a|$（对大的 $x$ 应用条件）。
+
+\noindent\textbf{情形 1：$B^{2}-4AC>0$。}此时 $Ax^{2}+Bx+C$ 有两个不同的实根 $r_{1},r_{2}$。条件推出 $ax^{2}+bx+c$ 也在 $r_{1},r_{2}$ 处为零，故 $b^{2}-4ac>0$。现在
+\begin{align*}
+B^{2}-4AC &= A^{2}(r_{1}-r_{2})^{2} \\
+&\ge a^{2}(r_{1}-r_{2})^{2} \\
+&= b^{2}-4ac.
+\end{align*}
+
+\noindent\textbf{情形 2：$B^{2}-4AC\le0$ 且 $b^{2}-4ac\le0$。}不失一般性设 $A\ge a>0$，且 $B=0$（平移 $x$）。则对所有 $x$ 有 $Ax^{2}+Bx+C\ge ax^{2}+bx+c\ge0$；特别地，$C\ge c\ge0$。故
+\begin{align*}
+4AC-B^{2} &= 4AC \\
+&\ge 4ac \\
+&\ge 4ac-b^{2}.
+\end{align*}
+另一推导（Robin Chapman 提出）：椭圆 $Ax^{2}+Bxy+Cy^{2}=1$ 含于椭圆 $ax^{2}+bxy+cy^{2}=1$ 内，其各自围成面积分别为 $\pi/(4AC-B^{2})$ 与 $\pi/(4ac-b^{2})$。
+
+\noindent\textbf{情形 3：$B^{2}-4AC\le0$ 且 $b^{2}-4ac>0$。}由于 $Ax^{2}+Bx+C$ 的图像不穿过 $x$ 轴，$(Ax^{2}+Bx+C)\pm(ax^{2}+bx+c)$ 的图像也不穿过。故
+\begin{gather*}
+(B-b)^{2}-4(A-a)(C-c)\le0,\\
+(B+b)^{2}-4(A+a)(C+c)\le0
+\end{gather*}
+相加得
+\[
+2(B^{2}-4AC)+2(b^{2}-4ac)\le0.
+\]
+故 $b^{2}-4ac\le4AC-B^{2}$，正是所求。
+
+\section*{A5}\label{sol:2003A5}\qquad{\small（见试题第 \pageref{prob:2003A5} 页）}
+\noindent\textbf{解法一：}我们用序列 $a_{1}\cdots a_{2n}$ 表示 Dyck $n$ 路，其中每个 $a_{i}$ 是 $(1,1)$ 或 $(1,-1)$。
+
+给定一个 $(n-1)$ 路 $P=a_{1}\cdots a_{2n-2}$，我们区分两种情形。若 $P$ 没有偶数长的返回，则令 $f(P)$ 为 $n$ 路 $(1,1)(1,-1)P$。否则，令 $a_{i}a_{i+1}\cdots a_{j}$ 表示 $P$ 中最靠右的偶数长返回，并令 $f(P)=(1,1)a_{1}a_{2}\cdots a_{j}(1,-1)a_{j+1}\cdots\allowbreak a_{2n-2}$。则 $f$ 显然把 Dyck $(n-1)$ 路之集映到无偶数返回的 Dyck $n$ 路之集。
+
+我们断言 $f$ 是双射；为此只需构造逆映射。给定 $n$ 路 $P$，令 $R=a_{i}a_{i+1}\cdots a_{j}$ 表示 $P$ 中最靠左的返回，令 $g(P)$ 为从 $P$ 中去掉 $a_{1}$ 与 $a_{j}$ 所得的路。则显然 $f\circ g$ 与 $g\circ f$ 都是恒等映射，断言得证。
+
+\noindent\textbf{解法二：}（Dan Bernstein 提出）设 $C_{n}$ 是长为 $n$ 的 Dyck 路数，$O_{n}$ 是末次返回为奇数长的 Dyck 路数，$X_{n}$ 是无偶数长返回的 Dyck 路数。
+
+先给出 $O_{n}$ 的递推；注意 $O_{0}=0$。给定末次返回为奇数长的 Dyck $n$ 路，在其倒数第二次返回之后把它分开。对某个 $k$（可能为零），这得到一个 Dyck $k$ 路、一个上步、一个末次返回为偶数长的 Dyck $(n-k-1)$ 路、一个下步。故对 $n\ge1$，
+\[
+O_{n}=\sum_{k=0}^{n-1}C_{k}(C_{n-k-1}-O_{n-k-1}).
+\]
+
+其次给出 $X_{n}$ 的类似递推；注意 $X_{0}=1$。给定无偶数返回的 Dyck $n$ 路，如上分开得：对某个 $k$，一个无偶数返回的 Dyck $k$ 路、一个上步、一个末次返回为偶数长的 Dyck $(n-k-1)$ 路、一个下步。故对 $n\ge1$，
+\[
+X_{n}=\sum_{k=0}^{n-1}X_{k}(C_{n-k-1}-O_{n-k-1}).
+\]
+
+为收尾，我们对 $n\ge1$ 用归纳法验证 $X_{n}=C_{n-1}$。$n=1$ 时显然，因为 $X_{1}=C_{0}=1$。给定对 $k<n$ 有 $X_{k}=C_{k-1}$，有
+\begin{align*}
+X_{n} &= \sum_{k=0}^{n-1}X_{k}(C_{n-k-1}-O_{n-k-1}) \\
+&= C_{n-1}-O_{n-1}+\sum_{k=1}^{n-1}C_{k-1}(C_{n-k-1}-O_{n-k-1}) \\
+&= C_{n-1}-O_{n-1}+O_{n-1} \\
+&= C_{n-1},
+\end{align*}
+正是所求。
+
+\noindent\textbf{注：}由于本题只问一一对应的\textit{存在性}，我们认为任何证明两集合基数相同的论证（不论是否双射）都是可接受的解答。（确实，坚持用或不用某种特定证明技巧是非常不寻常的！）上面的第二解也可用生成函数表述。此外，$C_{n}$ 众所周知等于 Catalan 数 $\frac{1}{n+1}\binom{2n}{n}$；本题是 Richard Stanley 的 \textit{Enumerative Combinatorics, Volume 1} 中一个著名习题的一部分，该习题给出 Catalan 数的 $66$ 种组合解释。
+
+\section*{A6}\label{sol:2003A6}\qquad{\small（见试题第 \pageref{prob:2003A6} 页）}
+\noindent\textbf{解法一：}可以，这样的划分是可能的。为达到它，把二进制表示中含偶数个 $1$ 的整数放入 $A$，含奇数个 $1$ 的放入 $B$。（人们通过尝试手工放置前几个数并注意所得模式来发现这一点。）
+
+为证 $r_{A}(n)=r_{B}(n)$，我们在 $A$ 中满足 $a_{1}+a_{2}=n$ 的不同元素对 $(a_{1},a_{2})$ 与 $B$ 中满足 $b_{1}+b_{2}=n$ 的不同元素对 $(b_{1},b_{2})$ 之间建立双射。即给定 $a_{1}+a_{2}=n$ 的对 $(a_{1},a_{2})$，把两数写成二进制，找到它们不同的最低位（该位存在因为 $a_{1}\ne a_{2}$）。把两数都在该位改动，称所得数为 $b_{1},b_{2}$。则 $a_{1}+a_{2}=b_{1}+b_{2}=n$，但 $b_{1}$ 中 $1$ 的个数奇偶性与 $a_{1}$ 相反，$b_{2}$ 与 $a_{2}$ 亦然。这给出所需双射。
+
+\noindent\textbf{解法二：}（Micah Smukler 提出）记 $b(n)$ 为 $n$ 的二进制展开中 $1$ 的个数，$f(n)=(-1)^{b(n)}$。则所求划分可描述为 $A=f^{-1}(1)$，$B=f^{-1}(-1)$。由于 $f(2n)+f(2n+1)=0$，有
+\[
+\sum_{i=0}^{n}f(i)=\begin{cases}0&\text{$n$ 为奇数}\\f(n)&\text{$n$ 为偶数。}\end{cases}
+\]
+（译注：原文被求和项误作 $f(n)$，与上下文及下文引用不符，应为 $f(i)$，已订正。）若 $p,q$ 都在 $A$，则 $f(p)+f(q)=2$；若 $p,q$ 都在 $B$，则 $f(p)+f(q)=-2$；若 $p,q$ 在不同集合，则 $f(p)+f(q)=0$。换言之，
+\[
+2(r_{A}(n)-r_{B}(n))=\sum_{p+q=n,\,p<q}(f(p)+f(q)),
+\]
+且只需证明右边的和恒为零。若 $n$ 为奇数，该和显然为 $\sum_{i=0}^{n}f(i)=0$。若 $n$ 为偶数，和等于
+\[
+\left(\sum_{i=0}^{n}f(i)\right)-f(n/2)=f(n)-f(n/2)=0.
+\]
+这给出所求结果。
+
+\noindent\textbf{解法三：}（Dan Bernstein 提出）令 $f(x)=\sum_{n\in A}x^{n}$，$g(x)=\sum_{n\in B}x^{n}$；则 $r_{A}(n)$（相应地 $r_{B}(n)$）的值是 $f(x)^{2}-f(x^{2})$（相应地 $g(x)^{2}-g(x^{2})$）中 $x^{n}$ 的系数。由显然的恒等式
+\begin{align*}
+\frac{1}{1-x} &= f(x)+g(x) \\
+f(x) &= f(x^{2})+xg(x^{2}) \\
+g(x) &= g(x^{2})+xf(x^{2}),
+\end{align*}
+有
+\begin{align*}
+f(x)-g(x) &= f(x^{2})-g(x^{2})+xg(x^{2})-xf(x^{2}) \\
+&= (1-x)(f(x^{2})-g(x^{2})) \\
+&= \frac{f(x^{2})-g(x^{2})}{f(x)+g(x)}.
+\end{align*}
+我们推出 $f(x)^{2}-g(x)^{2}=f(x^{2})-g(x^{2})$，给出所求等式。
+
+\noindent\textbf{注：}这个划分实际上（至多交换 $A,B$）是唯一的。更精确地说，条件 $0\in A$ 且对 $n=1,\dots,m$ 有 $r_{A}(n)=r_{B}(n)$ 唯一确定 $0,\dots,m$ 的位置。我们对 $m$ 归纳看出：给定对 $m-1$ 的结果，改变 $m$ 的位置使 $r_{A}(m)$ 改变 $1$ 而不改变 $r_{B}(m)$，故两个位置不可能都可行。Robin Chapman 指出此题在 D.J. Newman 的 \textit{Analytic Number Theory}（Springer, 1998）中已解决；该解法用生成函数找到划分并确立其唯一性，而不只是验证。
+
+\section*{B1}\label{sol:2003B1}\qquad{\small（见试题第 \pageref{prob:2003B1} 页）}
+不，不存在。
+
+\noindent\textbf{解法一：}反设存在。依次令 $y=-1,0,1$，可见多项式 $1-x+x^{2},\,1,\,1+x+x^{2}$ 是 $a(x)$ 与 $b(x)$ 的线性组合。但这三个多项式线性无关，不可能都写成另外两个多项式的线性组合，矛盾。
+
+另一表述：所给方程把对角线上为 $1,1,1$ 与 $0$、秩为 $3$ 的对角矩阵表示为两个秩 $1$ 矩阵之和。但矩阵之和的秩至多为各矩阵秩之和。
+
+\noindent\textbf{解法二：}（通过重新标号与缩放）等价于证明 $1+xy+x^{2}y^{2}$ 不能写成 $a(x)d(y)-b(x)c(y)$。写 $a(x)=\sum a_{i}x^{i}$，$b(x)=\sum b_{i}x^{i}$，$c(y)=\sum c_{j}y^{j}$，$d(y)=\sum d_{j}y^{j}$。现开始比较 $1+xy+x^{2}y^{2}$ 的系数。比较 $1+xy+x^{2}y^{2}$ 与 $a(x)d(y)-b(x)c(y)$ 的系数，得
+\begin{align*}
+1 &= a_{i}d_{i}-b_{i}c_{i}\qquad(i=0,1,2)\\
+0 &= a_{i}d_{j}-b_{i}c_{j}\qquad(i\ne j).
+\end{align*}
+第一个方程说明 $a_{i}$ 与 $b_{i}$ 不能都为零，$c_{i}$ 与 $d_{i}$ 也不能都为零。第二个方程说明当 $i\ne j$ 时 $a_{i}/b_{i}=c_{j}/d_{j}$，两边都应在 $\RR\cup\{\infty\}$ 中看待（当 $i,j\in\{0,1,2\}$ 时两边均有确定值）。但那样
+\[
+a_{0}/b_{0}=c_{1}/d_{1}=a_{2}/b_{2}=c_{0}/d_{0}
+\]
+与方程 $a_{0}d_{0}-b_{0}c_{0}=1$ 矛盾。
+
+\noindent\textbf{解法三：}我们在复数上工作，其中我们有 $1$ 的本原三次根 $\omega$。还直接使用域上二元多项式的唯一因式分解。并保留第二解的重新标号。
+
+反设存在。由于 $1+xy+x^{2}y^{2}=(1-xy/\omega)(1-xy/\omega^{2})$，有理函数 $a(\omega/y)d(y)-b(\omega/y)c(y)$ 必须恒为零（即逐系数）。若其中一个多项式（例如 $a$）恒为零，则 $b$ 或 $c$ 中也必有一个恒为零，所要求的不等式无法成立。故它们都不恒为零，可写
+\[
+\frac{c(y)}{d(y)}=\frac{a(\omega/y)}{b(\omega/y)}.
+\]
+同理，
+\[
+\frac{c(y)}{d(y)}=\frac{a(\omega^{2}/y)}{b(\omega^{2}/y)}.
+\]
+令 $f(x)=a(x)/b(x)$；则 $f(\omega x)=f(x)$ 恒成立。即 $a(x)b(\omega x)=b(x)a(\omega x)$。由于 $a$ 与 $b$ 无公因子（否则 $1+xy+x^{2}y^{2}$ 会有只被 $x$ 整除的因子，但它没有，因为它对任何特定 $x$ 都不恒为零），$a(x)$ 整除 $a(\omega x)$。由于它们次数相同，相差一个标量。由此 $a(x),xa(x),x^{2}a(x)$ 中有一个只是 $x^{3}$ 的多项式，$b$ 同理（用相同的 $x$ 幂次）。
+
+若 $xa(x)$ 与 $xb(x)$，或 $x^{2}a(x)$ 与 $x^{2}b(x)$，是 $x^{3}$ 的多项式，则 $a,b$ 都被 $x$ 整除，但我们知道 $a,b$ 无公因子。故 $a(x)$ 与 $b(x)$ 是 $x^{3}$ 的多项式。同理 $c(y)$ 与 $d(y)$ 是 $y^{3}$ 的多项式。但那样 $1+xy+x^{2}y^{2}=a(x)d(y)-b(x)c(y)$ 是 $x^{3}$ 与 $y^{3}$ 的多项式，矛盾。
+
+\noindent\textbf{注：}第三解只在特征不等于 $3$ 的域上有效，而另两解在任意域上有效。（在第一解中，若在特征 $2$ 中工作，须把 $-1$ 换成另一个值。）
+
+\section*{B2}\label{sol:2003B2}\qquad{\small（见试题第 \pageref{prob:2003B2} 页）}
+容易由归纳看出第 $k$ 个序列（原序列为 $k=1$）的第 $j$ 项是 $\sum_{i=1}^{k}\binom{k-1}{i-1}/(2^{k-1}(i+j-1))$，故
+\[
+x_{n}=\frac{1}{2^{n-1}}\sum_{i=1}^{n}\binom{n-1}{i-1}/i.
+\]
+现在 $\binom{n-1}{i-1}/i=\binom{n}{i}/n$；故
+\[
+x_{n}=\frac{1}{n2^{n-1}}\sum_{i=1}^{n}\binom{n}{i}=\frac{2^{n}-1}{n\,2^{n-1}}<2/n,
+\]
+正是所求。
+
+\section*{B3}\label{sol:2003B3}\qquad{\small（见试题第 \pageref{prob:2003B3} 页）}
+\noindent\textbf{解法一：}只需证明对每个素数 $p$，$p$ 在两边素因数分解中的指数相同。在左边，众所周知 $n!$ 的素因数分解中 $p$ 的指数是
+\[
+\sum_{i=1}^{n}\left\lfloor\frac{n}{p^{i}}\right\rfloor.
+\]
+（要看到这点，注意第 $i$ 项计算 $1,\dots,n$ 中 $p^{i}$ 的倍数个数，故恰被 $p^{i}$ 整除的数恰好被数 $i$ 次。）这个数可重新解释为平面上满足正整数坐标且在曲线 $y=np^{-x}$ 上或下方点的集合 $S$ 的基数：每个加和项就是 $x=i$ 时 $S$ 中的点数。
+
+在右边，$\lcm(1,\dots,\lfloor n/i\rfloor)$ 的素因数分解中 $p$ 的指数是 $\lfloor\log_{p}\lfloor n/i\rfloor\rfloor=\lfloor\log_{p}(n/i)\rfloor$。但这恰是 $S$ 中 $y=i$ 的点数。故
+\[
+\sum_{i=1}^{n}\lfloor\log_{p}\lfloor n/i\rfloor\rfloor=\sum_{i=1}^{n}\left\lfloor\frac{n}{p^{i}}\right\rfloor,
+\]
+所求结果由此得出。
+
+\noindent\textbf{解法二：}我们对 $n$ 归纳证明，$n=1$ 的情形显然。实际上我们证明的是：从 $n-1$ 到 $n$ 两边乘以同一个倍数，即
+\[
+n=\prod_{i=1}^{n-1}\frac{\lcm\{1,2,\dots,\lfloor n/i\rfloor\}}{\lcm\{1,2,\dots,\lfloor(n-1)/i\rfloor\}}.
+\]
+注意乘积中第 $i$ 项在 $n/i$ 不是整数即 $n/i$ 不是 $n$ 的因子时等于 $1$。当 $n/i$ 是 $n$ 的因子但不是素数的幂时也等于 $1$，因为任何合数整除所有更小数的 $\lcm$。但若 $n/i$ 是 $p$ 的幂，则第 $i$ 项等于 $p$。
+
+由于 $n/i$ 遍历 $n$ 的所有真因子，右边的乘积对 $n$ 的素因数分解中 $p$ 的每个因子各含一个素数 $p$ 的因子。故整个乘积确实等于 $n$，归纳完成。
+
+\section*{B4}\label{sol:2003B4}\qquad{\small（见试题第 \pageref{prob:2003B4} 页）}
+\noindent\textbf{解法一：}令 $g=r_{1}+r_{2}$，$h=r_{3}+r_{4}$，$u=r_{1}r_{2}$，$v=r_{3}r_{4}$。已知 $g$ 有理。以下也都是有理的：
+\begin{align*}
+\frac{-b}{a} &= g+h \\
+\frac{c}{a} &= gh+u+v \\
+\frac{-d}{a} &= gv+hu.
+\end{align*}
+由第一行，$h$ 有理。由第二行，$u+v$ 有理。由第三行，$g(u+v)-(gv+hu)=(g-h)u$ 有理。由于 $g\ne h$，$u$ 有理，正是所求。
+
+\noindent\textbf{解法二：}此解用一些基本伽罗瓦理论。可设 $r_{1}\ne r_{2}$，否则它们都有理，$r_{1}r_{2}$ 亦然。
+
+设 $\tau$ 是代数数域的自同构；则 $\tau$ 把每个 $r_{i}$ 映到另一个 $r_{i}$，并固定有理数 $r_{1}+r_{2}$。若 $\tau(r_{1})$ 等于 $r_{1}$ 或 $r_{2}$ 之一，则 $\tau(r_{2})$ 必须等于另一个，反之亦然。故 $\tau$ 要么固定集合 $\{r_{1},r_{2}\}$，要么把它移到 $\{r_{3},r_{4}\}$。但若后者发生，将会有 $r_{1}+r_{2}=r_{3}+r_{4}$，与假设矛盾。故 $\tau$ 固定集合 $\{r_{1},r_{2}\}$，特别固定数 $r_{1}r_{2}$。由于这对任何 $\tau$ 成立，$r_{1}r_{2}$ 必须是有理数。
+
+\noindent\textbf{注：}若允许 $r_{1}+r_{2}=r_{3}+r_{4}$，结论不成立。例如取多项式 $x^{4}-2$，把其根标号使 $(x-r_{1})(x-r_{2})=x^{2}-\sqrt2$，$(x-r_{3})(x-r_{4})=x^{2}+\sqrt2$。
+
+\section*{B5}\label{sol:2003B5}\qquad{\small（见试题第 \pageref{prob:2003B5} 页）}
+\noindent\textbf{解法一：}把单位圆放在复平面上，使 $A,B,C$ 对应复数 $1,\omega,\omega^{2}$，其中 $\omega=e^{2\pi i/3}$，并令 $P$ 对应复数 $x$。则距离 $a,b,c$ 分别是 $|x-1|,|x-\omega|,|x-\omega^{2}|$。现在恒等式
+\[
+(x-1)+\omega(x-\omega)+\omega^{2}(x-\omega^{2})=0
+\]
+表明存在一个三角形，其边（作为向量）对应复数 $x-1,\omega(x-\omega),\omega^{2}(x-\omega^{2})$；该三角形的边长为 $a,b,c$。
+
+为计算此三角形的面积，先注意一个更一般的公式。若平面中三角形顶点在 $0$，$v_{1}=s_{1}+it_{1}$，$v_{2}=s_{2}+it_{2}$，则众所周知三角形面积为 $|s_{1}t_{2}-s_{2}t_{1}|/2=|v_{1}\overline{v_{2}}-v_{2}\overline{v_{1}}|/4$。本例中 $v_{1}=x-1$，$v_{2}=\omega(x-\omega)$；则
+\[
+v_{1}\overline{v_{2}}-v_{2}\overline{v_{1}}=(\omega^{2}-\omega)(x\overline{x}-1)=i\sqrt3(|x|^{2}-1).
+\]
+故三角形面积为 $\sqrt3(1-|x|^{2})/4$，只依赖 $P$ 到 $O$ 的距离 $|x|$。
+
+\noindent\textbf{解法二：}（Florian Herzig 提出）设 $A',B',C'$ 分别是直线 $AP,BP,CP$ 与单位圆的交点。记 $d=OP$。则用点 $P$ 的幂，$A'P=(1-d^{2})/a$，等等。由于三角形 $A'B'P$ 与 $BAP$ 相似，得 $A'B'=AB\cdot A'P/b=\sqrt3(1-d^{2})/(ab)$。由此三角形 $A'B'C'$ 的三边与 $a,b,c$ 成比例，比例因子为 $\sqrt3(1-d^{2})/(abc)$。特别地，存在边为 $a,b,c$ 的三角形，其外接圆半径 $R=(abc)/(\sqrt3(1-d^{2}))$。它的面积是 $abc/(4R)=\sqrt3(1-d^{2})/4$。
+
+\noindent\textbf{解法三：}（Samuel Li 提出）考虑绕 $A$ 旋转 $\pi/3$ 把 $B$ 映到 $C$ 的旋转，设 $P_{A}$ 是 $P$ 的像；类似定义 $P_{B},P_{C}$。设 $A'$ 是圆在 $B,C$ 处的切线交点；类似定义 $B',C'$。令 $\ell=AB=BC=CA$；则有
+\begin{gather*}
+AB'=AC'=BC'=BA'=CA'=CB'=\ell \\
+PA=PP_{A}=P_{A}A=P_{B}C'=P_{C}A'=a \\
+PB=PP_{B}=P_{B}B=P_{C}A'=P_{A}C'=b \\
+PC=PP_{C}=P_{C}C=P_{A}B'=P_{B}A'=c.
+\end{gather*}
+
+三角形 $\triangle A'B'C'$ 的面积是 $\triangle ABC$ 的四倍。可把它剖成十二个三角形：先分成三个四边形 $PAC'B$，$PBC'A$，$PCA'B$，再把每个围绕各自的内点 $P_{B},P_{C},P_{A}$ 分成四个。所得十二个三角形中，三个边长为 $a,b,c$，三个分别是边长为 $a,b,c$ 的等边三角形。其余六个同构于 $\triangle PAB,\triangle PBC,\triangle PCA$ 的各两份，故其总面积为 $\triangle ABC$ 的两倍。
+
+故只需用圆半径与距离 $OP$ 表示 $a^{2}+b^{2}+c^{2}$。这可用向量、直角坐标或如第一解的复数，容易用 $OP$ 表示。
+
+\section*{B6}\label{sol:2003B6}\qquad{\small（见试题第 \pageref{prob:2003B6} 页）}
+\noindent\textbf{解法一：}（冯谢与 David Pritchard 的解答复合）设 $\mu$ 是 $[0,1]$ 上的勒贝格测度。定义
+\begin{align*}
+E_{+} &= \{x\in[0,1]:f(x)\ge0\} \\
+E_{-} &= \{x\in[0,1]:f(x)<0\};
+\end{align*}
+则 $E_{+},E_{-}$ 可测且 $\mu(E_{+})+\mu(E_{-})=1$。记 $\mu_{+}=\mu(E_{+})$，$\mu_{-}=\mu(E_{-})$。再定义
+\begin{align*}
+I_{+} &= \int_{E_{+}}|f(x)|\,dx \\
+I_{-} &= \int_{E_{-}}|f(x)|\,dx,
+\end{align*}
+使 $\int_{0}^{1}|f(x)|\,dx=I_{+}+I_{-}$。
+
+由三角不等式 $|a+b|\ge\pm(|a|-|b|)$，有不等式
+\begin{align*}
+&\iint_{E_{+}\times E_{-}}|f(x)+f(y)|\,dx\,dy \\
+&\ge \pm\iint_{E_{+}\times E_{-}}(|f(x)|-|f(y)|)\,dx\,dy \\
+&= \pm(\mu_{-}I_{+}-\mu_{+}I_{-}),
+\end{align*}
+把 $+$ 与 $-$ 对换同理。把这些不等式相加并允许符号的所有可能选择，得
+\begin{align*}
+&\iint_{(E_{+}\times E_{-})\cup(E_{-}\times E_{+})}|f(x)+f(y)|\,dx\,dy \\
+&\ge \max\{0,\,2(\mu_{-}I_{+}-\mu_{+}I_{-}),\,2(\mu_{+}I_{-}-\mu_{-}I_{+})\}.
+\end{align*}
+对此不等式加等式
+\begin{align*}
+\iint_{E_{+}\times E_{+}}|f(x)+f(y)|\,dx\,dy &= 2\mu_{+}I_{+} \\
+\iint_{E_{-}\times E_{-}}|f(x)+f(y)|\,dx\,dy &= 2\mu_{-}I_{-} \\
+-\int_{0}^{1}|f(x)|\,dx &= -(\mu_{+}+\mu_{-})(I_{+}+I_{-})
+\end{align*}
+得
+\begin{multline*}
+\int_{0}^{1}\int_{0}^{1}|f(x)+f(y)|\,dx\,dy-\int_{0}^{1}|f(x)|\,dx \\
+\ge\max\{(\mu_{+}-\mu_{-})(I_{+}+I_{-})+2\mu_{-}(I_{-}-I_{+}),\\
+(\mu_{+}-\mu_{-})(I_{+}-I_{-}),\\
+(\mu_{-}-\mu_{+})(I_{+}+I_{-})+2\mu_{+}(I_{+}-I_{-})\}.
+\end{multline*}
+现在只需注意：对 $\mu_{+}$ 与 $\mu_{-}$、以及 $I_{+}$ 与 $I_{-}$ 的每种可能的比较，上面三项中有一个显然非负。这给出所求结果。
+
+\noindent\textbf{解法二：}我们最后将证明：只需证明一个离散类比：若 $x_{1},\dots,x_{n}$ 是实数，则
+\[
+\frac{1}{n^{2}}\sum_{i,j=1}^{n}|x_{i}+x_{j}|\ge\frac1n\sum_{i=1}^{n}|x_{i}|.
+\]
+在此期间，我们专注于这个断言。
+
+设 $f(x_{1},\dots,x_{n})$ 表示两边之差。我们对 $|x_{i}|$ 的非零值的个数归纳。把基情形（至多一个这样的值）留到后面。先设有两个或更多。设 $s$ 是最小的，不失一般性设 $x_{1}=\cdots=x_{a}=s$，$x_{a+1}=\cdots=x_{a+b}=-s$，对 $i>a+b$，要么 $x_{i}=0$ 要么 $|x_{i}|>s$。（$a,b$ 中可能有一个为零。）
+
+现把
+\[
+f(\underbrace{t,\cdots,t}_{\text{$a$ 项}},\underbrace{-t,\cdots,-t}_{\text{$b$ 项}},x_{a+b+1},\cdots,x_{n})
+\]
+看作 $t$ 的函数。它在 $s$ 附近逐段线性；事实上，它在 $0$ 与 $|x_{a+b+1}|,\dots,|x_{n}|$ 中最小的非零值（由假设存在）之间是线性的。故其最小值由这两个端点之一（或两者）取得。换言之，可以在不增加 $f$ 的情况下减少 $x_{i}$ 的不同非零绝对值个数。这给出归纳，有待验证基情形。
+
+至于基情形，设 $x_{1}=\cdots=x_{a}=s>0$，$x_{a+1}=\cdots=x_{a+b}=-s$，$x_{a+b+1}=\cdots=x_{n}=0$。（这里 $a,b$ 中可能有一个甚至两个为零，虽然后一情形是平凡的。）则
+\begin{multline*}
+f(x_{1},\dots,x_{n})=\frac{s}{n^{2}}\bigl(2a^{2}+2b^{2}+(a+b)(n-a-b)\bigr)\\
+-\frac{s}{n}(a+b)=\frac{s}{n^{2}}(a^{2}-2ab+b^{2})\ge0.
+\end{multline*}
+这证明归纳的基情形，完成离散类比的解答。
+
+为从离散类比推出原命题，用等距黎曼和逼近两个积分并取极限。这可行，因为给定闭区间乘积上的连续函数，任何网格尺寸趋于零的黎曼和序列都收敛到积分。（定义域紧致，故函数一致连续。故对任意 $\epsilon>0$ 存在一个截止值，低于它任何网格尺寸都迫使黎曼和与积分的偏差小于 $\epsilon$。）
+
+另一推导（基于 Dan Bernstein 的解答）：由离散类比，有
+\[
+\sum_{1\le i<j\le n}|f(x_{i})+f(x_{j})|\ge\frac{n-2}{2}\sum_{i=1}^{n}|f(x_{i})|,
+\]
+对所有 $x_{1},\dots,x_{n}\in[0,1]$ 成立。对 $(x_{1},\dots,x_{n})$ 跑遍 $[0,1]^{n}$ 两边积分得
+\begin{align*}
+&\frac{n(n-1)}{2}\int_{0}^{1}\int_{0}^{1}|f(x)+f(y)|\,dy\,dx \\
+&\ge \frac{n(n-2)}{2}\int_{0}^{1}|f(x)|\,dx,
+\end{align*}
+即
+\[
+\int_{0}^{1}\int_{0}^{1}|f(x)+f(y)|\,dy\,dx\ge\frac{n-2}{n-1}\int_{0}^{1}|f(x)|\,dx.
+\]
+令 $n\to\infty$ 即得所求结果。
+
+\noindent\textbf{解法三：}（David Savitt 提出）我们给出如下改进结果的论证。设 $\mu_{p}$ 与 $\mu_{n}$ 分别是集合 $\{x:f(x)>0\}$ 与 $\{x:f(x)<0\}$ 的测度，设 $\mu\le1/2$ 为 $\min(\mu_{p},\mu_{n})$。则
+\begin{align*}
+&\int_{0}^{1}\int_{0}^{1}|f(x)+f(y)|\,dx\,dy \\
+&\ge \bigl(1+(1-2\mu)^{2}\bigr)\int_{0}^{1}|f(x)|\,dx.
+\end{align*}
+注意常数可被证明是最优的：考虑趋于阶跃函数（在 $[0,\mu]$ 上为 $1$、在 $(\mu,1]$ 上为 $-1$）的函数序列。
+
+不失一般性设 $\mu=\mu_{p}$。如第二解，只需证明一个加强的离散类比，即
+\[
+\frac{1}{n^{2}}\sum_{i,j}|a_{i}+a_{j}|\ge\left(1+\left(1-\frac{2p}{n}\right)^{2}\right)\left(\frac1n\sum_{i=1}^{n}|a_{i}|\right),
+\]
+其中 $p\le n/2$ 是 $a_{1},\ldots,a_{n}$ 中为正的个数。（我们只需确保选网格使当 $n\to\infty$ 时 $p/n\to\mu$。）一个等价的不等式是
+\[
+\sum_{1\le i<j\le n}|a_{i}+a_{j}|\ge\left(n-1-2p+\frac{2p^{2}}{n}\right)\sum_{i=1}^{n}|a_{i}|.
+\]
+
+写 $r_{i}=|a_{i}|$，不失一般性设对每个 $i$ 有 $r_{i}\ge r_{i+1}$。则对 $i<j$，若 $a_{i},a_{j}$ 同号则 $|a_{i}+a_{j}|=r_{i}+r_{j}$，异号则为 $r_{i}-r_{j}$。故左边等于
+\[
+\sum_{i=1}^{n}(n-i)r_{i}+\sum_{j=1}^{n}r_{j}C_{j},
+\]
+其中
+\begin{multline*}
+C_{j}=\#\{i<j:\sgn(a_{i})=\sgn(a_{j})\}\\
+-\#\{i<j:\sgn(a_{i})\ne\sgn(a_{j})\}.
+\end{multline*}
+
+考虑部分和 $P_{k}=\sum_{j=1}^{k}C_{j}$。若 $a_{1},\ldots,a_{k}$ 中恰有 $p_{k}$ 个为正，则此和等于
+\[
+\binom{p_{k}}{2}+\binom{k-p_{k}}{2}-\left[\binom{k}{2}-\binom{p_{k}}{2}-\binom{k-p_{k}}{2}\right],
+\]
+展开化简为
+\[
+-2p_{k}(k-p_{k})+\binom{k}{2}.
+\]
+对 $k\le2p$ 为偶数时，此部分和在 $p_{k}=k/2$ 时最小，此时等于 $-\frac{k}{2}$；对 $k<2p$ 为奇数时，在 $p_{k}=(k\pm1)/2$ 时最小，等于 $-\frac{k-1}{2}$。无论如何，$P_{k}\ge-\lfloor\frac{k}{2}\rfloor$。另一方面，若 $k>2p$，则
+\[
+-2p_{k}(k-p_{k})+\binom{k}{2}\ge-2p(k-p)+\binom{k}{2}
+\]
+因为 $p_{k}\le p$。定义 $Q_{k}$ 为：当 $k\le2p$ 时取 $-\lfloor\frac{k}{2}\rfloor$，当 $k\ge2p$ 时取 $-2p(k-p)+\binom{k}{2}$，使 $P_{k}\ge Q_{k}$。注意 $Q_{1}=0$。
+
+分部求和得
+\begin{align*}
+\sum_{j=1}^{n}r_{j}C_{j} &= r_{n}P_{n}+\sum_{j=2}^{n}(r_{j-1}-r_{j})P_{j-1} \\
+&\ge r_{n}Q_{n}+\sum_{j=2}^{n}(r_{j-1}-r_{j})Q_{j-1} \\
+&= \sum_{j=2}^{n}r_{j}(Q_{j}-Q_{j-1}) \\
+&= -r_{2}-r_{4}-\cdots-r_{2p}+\sum_{j=2p+1}^{n}(j-1-2p)r_{j}.
+\end{align*}
+由此
+\begin{align*}
+\sum_{1\le i<j\le n}|a_{i}+a_{j}| &= \sum_{i=1}^{n}(n-i)r_{i}+\sum_{j=1}^{n}r_{j}C_{j} \\
+&\ge \sum_{i=1}^{2p}(n-i-[i\ \text{为偶数}])r_{i} \\
+&\quad + \sum_{i=2p+1}^{n}(n-1-2p)r_{i} \\
+&= (n-1-2p)\sum_{i=1}^{n}r_{i} \\
+&\quad + \sum_{i=1}^{2p}(2p+1-i-[i\ \text{为偶数}])r_{i} \\
+&\ge (n-1-2p)\sum_{i=1}^{n}r_{i}+p\sum_{i=1}^{2p}r_{i} \\
+&\ge (n-1-2p)\sum_{i=1}^{n}r_{i}+p\frac{2p}{n}\sum_{i=1}^{n}r_{i},
+\end{align*}
+正是所求。倒数第二与最后一个不等式都来自 $r_{i}$ 的单调性，前者把第 $i$ 项与第 $(2p+1-i)$ 项配对。
+
+\noindent\textbf{注：}比较与之密切相关的 2000 年美国数学奥林匹克第 6 题：证明对任意非负实数 $a_{1},\dots,a_{n},b_{1},\dots,b_{n}$，有
+\[
+\sum_{i,j=1}^{n}\min\{a_{i}a_{j},b_{i}b_{j}\}\le\sum_{i,j=1}^{n}\min\{a_{i}b_{j},a_{j}b_{i}\}.
+\]

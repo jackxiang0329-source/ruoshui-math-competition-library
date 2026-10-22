@@ -1,0 +1,77 @@
+\begin{enumerate}[label=\arabic*.,start=2]
+\item 解法类似 1997 年第 7 题的解答。
+
+\textbf{答案：}$2\cdot 2^{\frac{1}{\sqrt2}}$。
+
+\item 若 $f$ 或某个导数变号，则表达式
+\[
+f(a)\cdot f'(a)\cdot f''(a)\cdot f'''(a)
+\]
+取到零值。设函数 $f,f',f'',f'''$ 都严格为正或严格为负。证明对所有 $x\in\R$ 有 $f(x)\cdot f''(x)>0$。事实上，设 $f''(x)>0$（$x\in\R$）。则 $f$ 是凸的，且
+\[
+f(x+y)\ge f(x)+yf'(x),\quad x,y\in\R.
+\]
+对与 $f'(x)$ 同号且绝对值足够大的 $y$，有 $f(x+y)>f(x)+yf'(x)>0$。故对所有 $x\in\R$ 有 $f(x)>0$。若 $f''(x)<0$，则类似地推得函数 $f$ 为负，故仍有 $f(x)\cdot f''(x)>0$。同理 $f'(x)\cdot f'''(x)>0$（$x\in\R$）。于是 $f(x)\cdot f'(x)\cdot f''(x)\cdot f'''(x)>0$。
+
+\item 记 $\Sigma$ 为相应特征值之和。考虑某个特征值为 $\lambda$ 的特征向量。其余 $n$ 个特征向量线性无关，故它们构成基，且在该基下矩阵的迹等于 $\Sigma-\lambda$。但矩阵的迹不依赖于基的选取。因此所有特征值相等，该变换具有形式 $\lambda I$。
+
+\item 对 $m=999$，有 $N=\dfrac19(10^{2m}-1)$，且
+\[
+\sqrt N=\frac{10^{m}}{3}\sqrt{1-10^{-2m}}.
+\]
+易验证
+\[
+1-\frac23\cdot 10^{-2m}<\sqrt{1-10^{-2m}}<1-\frac12\cdot 10^{-2m}.
+\]
+因此
+\[
+3\ldots 3.3\ldots 311\ldots<\sqrt N<3\ldots 3.3\ldots 316\ldots
+\]
+（小数点前后各有 $999$ 个 $3$）。故小数点后第一千位数字等于 $1$。
+
+\textbf{答案：}$1$。
+
+\item 若 $-1\in S$，则 $(-1)(-1)=1\in S$，对 $r=1$ 得矛盾。故 $1\in S$，$1+1=2\in S$，$1+2=3\in S$，且对 $n\ge 1$ 归纳得 $n\in S$ 对所有正整数 $n$ 成立。因此 $S$ 含所有正整数。显然 $S$ 不含零，否则对 $r=0$ 三个命题都成立。设 $S$ 含某负有理数 $-\dfrac km$，其中 $k,m\in\N$。再对 $n\ge 1$ 归纳得集合 $S$ 含所有形如 $-\dfrac{kn}{m}$（$n\in\N$）的数。则同时 $-k\in S$ 且 $k\in S$，矛盾。因此 $S\subset(0,+\infty)$，故 $S=(0,+\infty)\cap\Q$，否则存在这样的 $r$，使题设三个命题都不成立。
+
+\item 证明集合 $S$ 含圆盘 $D$ 的边界圆。由于圆盘每个内点都是垂直于过该点直径的弦的中点，题设命题即得证。
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  % 圆盘 D（虚线表示）
+  \draw[thick,dashed] (0,0) circle (1.6);
+  \node[below left] at (0,0) {$O$};
+  % 边界点 P
+  \coordinate (P) at (1.6,0);
+  \fill (P) circle (1.5pt);
+  \node[above right] at (P) {$P$};
+  % 小圆盘 B_eps(P)
+  \draw[thick] (P) circle (0.45);
+  \node[below right] at (1.9,-0.3) {$B_\varepsilon(P)$};
+  % 圆盘 D'（较大的实线圆，包含大部分 D 但不含 P）
+  \draw[thick] (0.25,0.15) circle (1.85);
+  \node[above right] at (0.25,0.15) {$O'$};
+  \node[right] at (2.3,1.2) {$D'$};
+\end{tikzpicture}
+\end{center}
+取圆周上任一点 $P$，证明点 $P$ 属于 $S$。若不然，则某以 $P$ 为心的圆盘 $B_\varepsilon(P)$ 不与 $S$ 相交，因为集合 $\R^{2}\setminus S$ 是开集。则可找到一个圆盘 $D'$，使 $S\subset(D\setminus B_\varepsilon(P))\subset D'$ 但 $D\not\subset D'$，特别地 $P\notin D'$（见图 1）。矛盾。
+
+\item 由极分解定理，存在自伴半正定矩阵 $\{P_n,n\ge 1\}$ 和正交矩阵 $\{U_n,n\ge 1\}$，使 $S_n=P_nU_n$（$n\ge 1$）。我们有
+\[
+S_nS_n^{T}=P_nU_nU_n^{T}P_n^{T}=P_n^{2}\to I,\quad n\to\infty.
+\]
+因此 $P_n$ 的所有特征值趋于 $1$，且当 $n\to\infty$ 时 $P_n\to I$。故当 $n\to\infty$ 时 $S_n-U_n=(P_n-I)U_n\to O$。
+
+\item 记 $F_\xi$ 与 $F_\eta$ 为 $\xi$ 与 $\eta$ 的分布函数。设对所有 $a\in\R$ 有 $P(\xi=a)\cdot P(\eta=a)=0$，即 $F_\xi$ 与 $F_\eta$ 满足等式 $(F_\xi(a)-F_\xi(a-))(F_\eta(a)-F_\eta(a-))=0$。则由 $\xi$ 与 $\eta$ 的独立性，
+\[
+P(\xi=\eta)=\int_{-\infty}^{\infty}(F_\xi(a)-F_\xi(a-))\dd F_\eta(a)=0,
+\]
+与条件 $P(\xi=\eta)>0$ 矛盾。
+
+\item 设 $\{e_i,i\ge 2\}$ 是 $H$ 中的规范正交基，$e_1=\displaystyle\sum_{i=2}^{\infty}\frac{e_i}{i}$。则 $e_1$ 良定义，因为对 $n>m\ge 2$，
+\[
+\left\|\sum_{i=2}^{n}\frac{e_i}{i}-\sum_{i=2}^{m}\frac{e_i}{i}\right\|_H^{2}=\sum_{i=m+1}^{n}\frac{1}{i^{2}}\to 0,\quad m,n\to\infty,
+\]
+故级数在 $H$ 中收敛。显然有限个元素 $e_{i_1},e_{i_2},\ldots,e_{i_k}$ 的任何非平凡线性组合不为零，即集合 $M=\{e_i,i\ge 1\}$ 的元素线性无关。显然 $H$ 是集合 $\{e_i,i\ge 2\}$ 的闭线性包。故只需证明对每个 $i\ge 2$，$e_i$ 属于集合 $M\setminus\{e_i\}$ 的闭线性包。这成立，因为对 $n>i$，
+\[
+\left\|e_i-i\left(e_1-\sum_{\substack{j=2\\ j\neq i}}^{n}\frac{e_j}{j}\right)\right\|_H^{2}=i^{2}\sum_{j=n+1}^{\infty}\frac{1}{j^{2}}\to 0,\quad n\to\infty.
+\]
+\end{enumerate}

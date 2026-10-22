@@ -1,0 +1,363 @@
+% ===================== 1996 年 =====================
+% 保加利亚普罗夫迪夫（Plovdiv, Bulgaria）
+\section{第一天（1996 年 8 月 2 日）}
+\subsection*{Problem 1 解答}
+\refstepcounter{subsection}\label{sol:1996-1-1}
+（原题见 \hyperref[prob:1996-1-1]{Problem 1}，第 \pageref{prob:1996-1-1} 页）
+
+\textbf{解答.} 把 $A$ 的第一列加到最后一列，得
+\[
+\det(A)=(a_{0}+a_{n})\det\begin{pmatrix}
+a_{0}&a_{1}&a_{2}&\cdots&1\\
+a_{1}&a_{0}&a_{1}&\cdots&1\\
+a_{2}&a_{1}&a_{0}&\cdots&1\\
+\vdots&\vdots&\vdots&\ddots&\vdots\\
+a_{n}&a_{n-1}&a_{n-2}&\cdots&1
+\end{pmatrix}.
+\]
+把上矩阵的第 $n$ 行从第 $n+1$ 行减去、第 $n-1$ 行从第 $n$ 行减去、$\dots$、第一行从第二行减去，得
+\[
+\det(A)=(a_{0}+a_{n})\det\begin{pmatrix}
+a_{0}&a_{1}&a_{2}&\cdots&1\\
+d&-d&-d&\cdots&0\\
+d&d&-d&\cdots&0\\
+\vdots&\vdots&\vdots&\ddots&\vdots\\
+d&d&d&\cdots&0
+\end{pmatrix}.
+\]
+于是
+\[
+\det(A)=(-1)^{n}(a_{0}+a_{n})\det\begin{pmatrix}
+d&-d&-d&\cdots&-d\\
+d&d&-d&\cdots&-d\\
+d&d&d&\cdots&-d\\
+\vdots&\vdots&\vdots&\ddots&\vdots\\
+d&d&d&\cdots&d
+\end{pmatrix}.
+\]
+把上矩阵的最后一行加到其他行，得
+\[
+\det(A)=(-1)^{n}(a_{0}+a_{n})\det\begin{pmatrix}
+2d&0&0&\cdots&0\\
+2d&2d&0&\cdots&0\\
+2d&2d&2d&\cdots&0\\
+\vdots&\vdots&\vdots&\ddots&\vdots\\
+d&d&d&\cdots&d
+\end{pmatrix}=(-1)^{n}(a_{0}+a_{n})2^{n-1}d^{n}.
+\]
+
+\vspace{6pt}
+
+
+\subsection*{Problem 2 解答}
+\refstepcounter{subsection}\label{sol:1996-1-2}
+（原题见 \hyperref[prob:1996-1-2]{Problem 2}，第 \pageref{prob:1996-1-2} 页）
+
+\textbf{解答.} 记
+\[
+I_{n}=\int_{-\pi}^{\pi}\frac{\sin nx}{(1+2^{x})\sin x}\,dx=\int_{0}^{\pi}\frac{\sin nx}{(1+2^{x})\sin x}\,dx+\int_{-\pi}^{0}\frac{\sin nx}{(1+2^{x})\sin x}\,dx.
+\]
+在第二个积分中作代换 $x=-x$，得
+\[
+I_{n}=\int_{0}^{\pi}\frac{\sin nx}{(1+2^{x})\sin x}\,dx+\int_{0}^{\pi}\frac{\sin nx}{(1+2^{-x})\sin x}\,dx=\int_{0}^{\pi}\frac{(1+2^{x})\sin nx}{(1+2^{x})\sin x}\,dx=\int_{0}^{\pi}\frac{\sin nx}{\sin x}\,dx.
+\]
+对 $n\ge 2$ 有
+\[
+I_{n}-I_{n-2}=\int_{0}^{\pi}\frac{\sin nx-\sin(n-2)x}{\sin x}\,dx=2\int_{0}^{\pi}\cos(n-1)x\,dx=0.
+\]
+由上式以及 $I_{0}=0$，$I_{1}=\pi$ 得
+\[
+I_{n}=\begin{cases}0,&\text{若 }n\text{ 为偶数},\\ \pi,&\text{若 }n\text{ 为奇数}.\end{cases}
+\]
+
+\vspace{6pt}
+
+\subsection*{Problem 3 解答}
+\refstepcounter{subsection}\label{sol:1996-1-3}
+（原题见 \hyperref[prob:1996-1-3]{Problem 3}，第 \pageref{prob:1996-1-3} 页）
+
+\textbf{解答.} (i) 设 $B=\frac{1}{2}(A+E)$。则
+\[
+B^{2}=\frac{1}{4}(A^{2}+2AE+E)=\frac{1}{4}(2AE+2E)=\frac{1}{2}(A+E)=B.
+\]
+故 $B$ 是投影。因此存在 $B$ 的特征向量组成的基，且 $B$ 在此基下的矩阵形如 $\mathrm{diag}(1,\dots,1,0,\dots,0)$。由于 $A=2B-E$，$A$ 的特征值只能是 $\pm 1$。
+(ii) 设 $\{A_{i}:i\in I\}$ 是 $V$ 上两两交换的可对角化算子集合，取其中一个算子 $A_{1}$。选 $A_{1}$ 的一个特征值 $\lambda$，记 $V_{\lambda}=\{v\in V:A_{1}v=\lambda v\}$。则 $V_{\lambda}$ 是 $V$ 的子空间，且由于对每个 $i\in I$ 有 $A_{1}A_{i}=A_{i}A_{1}$，$V_{\lambda}$ 在每个 $A_{i}$ 下不变。若 $V_{\lambda}=V$，则 $A_{1}$ 为 $E$ 或 $-E$，可换另一算子 $A_{i}$ 重新开始；若 $V_{\lambda}\ne V$，则对 $\dim V$ 归纳，求出所有 $A_{i}$ 的公共特征向量。因此 $\{A_{i}:i\in I\}$ 可同时对角化。若它们都是对合，则 $|I|\le 2^{n}$，因为对角元只能取 $1$ 或 $-1$。
+
+\vspace{6pt}
+
+
+\subsection*{Problem 4 解答}
+\refstepcounter{subsection}\label{sol:1996-1-4}
+（原题见 \hyperref[prob:1996-1-4]{Problem 4}，第 \pageref{prob:1996-1-4} 页）
+
+\textbf{解答.} (i) 我们用归纳证明
+\begin{equation}\tag{$*$}
+a_{n}\le q^{n}\quad\text{对 }n\ge 3,
+\end{equation}
+其中 $q=0.7$，并利用 $0.7<2^{-1/2}$。有 $a_{1}=1$，$a_{2}=\frac{1}{2}$，$a_{3}=\frac{1}{3}$，$a_{4}=\frac{11}{48}$。故 ($*$) 对 $n=3,4$ 成立。设对某个 $N\ge 5$，($*$) 对所有 $n\le N-1$ 成立。则
+\[
+a_{N}=\frac{2}{N}a_{N-1}+\frac{1}{N}a_{N-2}+\frac{1}{N}\sum_{k=3}^{N-3}a_{k}a_{N-k}\le\frac{2}{N}q^{N-1}+\frac{1}{N}q^{N-2}+\frac{N-5}{N}q^{N}\le q^{N},
+\]
+因为 $\frac{2}{q}+\frac{1}{q^{2}}\le 5$。
+(ii) 用归纳证明 $a_{n}\ge q^{n}$ 对 $n\ge 2$ 成立，其中 $q=\frac{2}{3}$。有 $a_{2}=\frac{1}{2}>(\frac{2}{3})^{2}=q^{2}$。归纳地对 $N\ge 3$，
+\[
+a_{N}=\frac{2}{N}a_{N-1}+\frac{1}{N}\sum_{k=2}^{N-2}a_{k}a_{N-k}\ge\frac{2}{N}q^{N-1}+\frac{N-3}{N}q^{N}=q^{N},
+\]
+因为 $\frac{2}{q}=3$。
+
+\vspace{6pt}
+
+\subsection*{Problem 5 解答}
+\refstepcounter{subsection}\label{sol:1996-1-5}
+（原题见 \hyperref[prob:1996-1-5]{Problem 5}，第 \pageref{prob:1996-1-5} 页）
+
+\textbf{解答.} (i) 经线性变量代换，(i) 等价于：
+(i$'$) 设 $a,b,A$ 为实数，$b\le 0$，$A>0$，且对每个 $x\in[0,A]$ 有 $1+ax+bx^{2}>0$。记 $I_{n}=n\int_{0}^{A}(1+ax+bx^{2})^{n}\,dx$。证明当 $a<0$ 时 $\lim I_{n}=-1/a$，当 $a\ge 0$ 时 $\lim I_{n}=+\infty$。
+
+设 $a<0$。令 $f(x)=e^{ax}-(1+ax+bx^{2})$。利用 $f(0)=f'(0)=0$ 及 $f''(x)=a^{2}e^{ax}-2b$，对 $x>0$ 得
+\[
+0<e^{ax}-(1+ax+bx^{2})<cx^{2},
+\]
+其中 $c=\frac{a^{2}}{2}-b$。用中值定理得
+\[
+0<e^{anx}-(1+ax+bx^{2})^{n}<cx^{2}ne^{a(n-1)x}.
+\]
+因此
+\[
+0<n\int_{0}^{A}e^{anx}\,dx-n\int_{0}^{A}(1+ax+bx^{2})^{n}\,dx<cn^{2}\int_{0}^{A}x^{2}e^{a(n-1)x}\,dx.
+\]
+利用
+\[
+n\int_{0}^{A}e^{anx}\,dx=\frac{e^{anA}-1}{a}\xrightarrow[n\to\infty]{}-\frac{1}{a}
+\]
+以及
+\[
+\int_{0}^{A}x^{2}e^{a(n-1)x}\,dx<\frac{1}{|a|^{3}(n-1)^{3}}\int_{0}^{\infty}t^{2}e^{-t}\,dt,
+\]
+即得 $a<0$ 情形下的 (i$'$)。
+
+设 $a\ge 0$。则对 $n>\max\{A^{-2},-b\}-1$，
+\[
+n\int_{0}^{A}(1+ax+bx^{2})^{n}\,dx>n\int_{0}^{\frac{1}{\sqrt{n+1}}}(1+bx^{2})^{n}\,dx>n\cdot\frac{1}{\sqrt{n+1}}\cdot\Bigl(1+\frac{b}{n+1}\Bigr)^{n}>\frac{n}{\sqrt{n+1}}\,e^{b}\xrightarrow[n\to\infty]{}\infty.
+\]
+(i) 证毕。
+
+\vspace{4pt}
+(ii) 记 $I_{n}=n\int_{0}^{1}(f(x))^{n}\,dx$，$M=\max_{x\in[0,1]}f(x)$。若 $M<1$，则 $I_{n}\le nM^{n}\to 0$（$n\to\infty$），矛盾。若 $M>1$，由 $f$ 连续，存在区间 $I\subset[0,1]$，$|I|>0$，使对每个 $x\in I$ 有 $f(x)>1$。则 $I_{n}\ge n|I|\to+\infty$，矛盾。故 $M=1$。
+
+现在证明 $f'$ 有常数符号。反设不然，则存在 $x_{0}\in(0,1)$ 使 $f'(x_{0})=0$。由 $f''\le 0$，$f(x_{0})=M=1$。对 $x_{0}+h\in[0,1]$，$f(x_{0}+h)=1+\frac{h^{2}}{2}f''(\xi)$，$\xi\in(x_{0},x_{0}+h)$。令 $m=\min_{x\in[0,1]}f''(x)$。则 $f(x_{0}+h)\ge 1+\frac{h^{2}}{2}m$。取 $\delta>0$ 使 $1+\frac{\delta^{2}}{2}m>0$ 且 $x_{0}+\delta<1$。则
+\[
+I_{n}\ge n\int_{x_{0}}^{x_{0}+\delta}(f(x))^{n}\,dx\ge n\int_{0}^{\delta}\Bigl(1+\frac{m}{2}h^{2}\Bigr)^{n}\,dh\xrightarrow[n\to\infty]{}\infty
+\]
+（由 (i$'$)）——矛盾。故 $f$ 单调，且 $M=f(0)$ 或 $M=f(1)$。
+
+设 $M=f(0)=1$。对 $h\in[0,1]$，
+\[
+1+hf'(0)\ge f(h)\ge 1+hf'(0)+\frac{m}{2}h^{2},
+\]
+其中 $f'(0)\ne 0$，否则如上产生矛盾。由于 $f(0)=M$，$f$ 递减，故 $f'(0)<0$。取 $0<A<1$ 使 $1+Af'(0)+\frac{m}{2}A^{2}>0$。则
+\[
+n\int_{0}^{A}(1+hf'(0))^{n}\,dh\ge n\int_{0}^{A}(f(x))^{n}\,dx\ge n\int_{0}^{A}\Bigl(1+hf'(0)+\frac{m}{2}h^{2}\Bigr)^{n}\,dh.
+\]
+由 (i$'$)，第一个与第三个积分当 $n\to\infty$ 时都趋于 $-\frac{1}{f'(0)}$，故第二个积分亦然。又
+\[
+n\int_{A}^{1}(f(x))^{n}\,dx\le n(f(A))^{n}\to 0\qquad(f(A)<1).
+\]
+故此时 $L=-\frac{1}{f'(0)}$。若 $M=f(1)$，则类似地得 $L=\frac{1}{f'(1)}$。
+
+两种情形下 $|f'|$ 的最小值（在端点 $0$ 或 $1$ 处）均为 $|f'(0)|=\frac{1}{L}$ 或 $|f'(1)|=\frac{1}{L}$，即 $\min|f'(x)|=L^{-1}$。
+
+\vspace{6pt}
+
+\subsection*{Problem 6 解答}
+\refstepcounter{subsection}\label{sol:1996-1-6}
+（原题见 \hyperref[prob:1996-1-6]{Problem 6}，第 \pageref{prob:1996-1-6} 页）
+
+\textbf{解答.} (a) 取 $E_{1}=L$ 得 $C(L)\le\mathrm{length}(L)$。若 $E\subset\bigcup_{i=1}^{n}E_{i}$，则 $\sum_{i=1}^{n}\mathrm{diam}(E_{i})\ge\mathrm{length}(L)$。用归纳法：$n=1$ 显然；设 $E_{n+1}$ 含 $L$ 的端点 $a$，定义线段 $L_{\varepsilon}=\{x\in L:\mathrm{dist}(x,a)\ge\mathrm{diam}(E_{n+1})+\varepsilon\}$，用归纳假设得
+\[
+\sum_{i=1}^{n+1}\mathrm{diam}(E_{i})\ge\mathrm{length}(L_{\varepsilon})+\mathrm{diam}(E_{n+1})\ge\mathrm{length}(L)-\varepsilon;
+\]
+而 $\varepsilon>0$ 任意。
+(b) 若 $f$ 是 $E$ 到 $L$ 的收缩且 $E\subset\bigcup_{n=1}^{n}E_{i}$，则 $L\subset\bigcup_{i=1}^{n}f(E_{i})$，故
+\[
+\mathrm{length}(L)\le\sum_{i=1}^{n}\mathrm{diam}(f(E_{i}))\le\sum_{i=1}^{n}\mathrm{diam}(E_{i}).
+\]
+
+\vspace{4pt}
+(c1) 设 $E=T\cup T'$，其中 $T$ 是顶点为 $(-2,2),(2,2),(0,4)$ 的三角形，$T'$ 是 $T$ 关于 $x$ 轴的反射。假设 $E\subset\bigcup_{i=1}^{n}E_{i}$。若 $E_{i}$ 中没有集合同时与 $T$ 和 $T'$ 相交，则 $E_{i}$ 可分成线段 $[(-2,2),(2,2)]$ 与 $[(-2,-2),(2,-2)]$ 的覆盖，两者长度均为 $4$，故 $\sum_{i=1}^{n}\mathrm{diam}(E_{i})\ge 8$。若 $E_{i}$ 中至少有一个集合（设为 $E_{k}$）同时与 $T$ 和 $T'$ 相交，取 $a\in E_{k}\cap T$，$b\in E_{k}\cap T'$，注意集合 $E'_{i}=E_{i}$（$i\ne k$）与 $E'_{k}=E_{k}\cup[a,b]$ 覆盖了 $T\cup T'\cup[a,b]$，后者是一个上容度至少为 $8$ 的集合，因为它在 $y$ 轴上的正交投影是长度为 $8$ 的线段。由于 $\mathrm{diam}(E_{j})=\mathrm{diam}(E'_{j})$，得 $\sum_{i=1}^{n}\mathrm{diam}(E_{i})\ge 8$。
+(c2) 设 $f$ 是 $E$ 到 $L=[a',b']$ 的收缩。取 $a=(a_{1},a_{2})$，$b=(b_{1},b_{2})\in E$ 使 $f(a)=a'$，$f(b)=b'$。由于 $\mathrm{length}(L)=\mathrm{dist}(a',b')\le\mathrm{dist}(a,b)$ 且两三角形的直径仅为 $4$，可假设 $a\in T$，$b\in T'$。注意若 $a_{2}\le 3$，则 $a$ 落在连接点 $(-2,2),(2,2),(-1,3),(1,3)$ 中某些点的线段上；由于所有这些点到 $T'$ 的顶点（从而到 $T'$ 的点）的距离至多为 $\sqrt{50}$，得 $\mathrm{length}(L)\le\mathrm{dist}(a,b)\le\sqrt{50}$。若 $b_{2}\ge -3$ 类似。最后，若 $a_{2}>3$ 且 $b_{2}<-3$，注意 $T$ 的每个顶点（从而 $T$ 的每个点）到 $a$ 的距离至多为 $\sqrt{10}$，$T'$ 的每个顶点（从而每个点）到 $b$ 的距离至多为 $\sqrt{10}$。由于 $f$ 是收缩，$T$ 的像落在含 $a'$、长度至多 $\sqrt{10}$ 的线段内，$T'$ 的像落在含 $b'$、长度至多 $\sqrt{10}$ 的线段内。由于这两个像之并为 $L$，得 $\mathrm{length}(L)\le 2\sqrt{10}\le\sqrt{50}$。故 $K(E)\le\sqrt{50}<8$。结合 (c1) 的 $C(E)\ge 8$ 即得 $C(E)>K(E)$。
+
+\vspace{6pt}
+
+
+\section{第二天（1996 年 8 月 3 日）}
+\subsection*{Problem 1 解答}
+\refstepcounter{subsection}\label{sol:1996-2-1}
+（原题见 \hyperref[prob:1996-2-1]{Problem 1}，第 \pageref{prob:1996-2-1} 页）
+
+\textbf{解答.} ``仅当'' 部分显然。现假设 $\lim_{n\to\infty}(x_{n+1}-x_{n})=0$ 且序列 $\{x_{n}\}$ 不收敛。则存在两个聚点 $K<L$。序列中必有 $(K,L)$ 内的点。存在 $x\in(K,L)$ 使 $f(x)\ne x$。令 $\varepsilon=\frac{|f(x)-x|}{2}>0$。由 $f$ 的连续性，存在 $\delta>0$ 使对所有 $y\in(x-\delta,x+\delta)$ 有 $|f(y)-y|>\varepsilon$。另一方面，对充分大的 $n$ 有 $|x_{n+1}-x_{n}|<2\delta$ 且 $|f(x_{n})-x_{n}|=|x_{n+1}-x_{n}|<\varepsilon$。故序列不能进入区间 $(x-\delta,x+\delta)$，但也不能跳过此区间。于是所有聚点要么至多为 $x-\delta$（与 $L$ 是聚点矛盾），要么至少为 $x+\delta$（与 $K$ 是聚点矛盾）。
+
+\vspace{6pt}
+
+
+\subsection*{Problem 2 解答}
+\refstepcounter{subsection}\label{sol:1996-2-2}
+（原题见 \hyperref[prob:1996-2-2]{Problem 2}，第 \pageref{prob:1996-2-2} 页）
+
+\textbf{解答.} 首先证明：
+\begin{equation}\tag{1}
+\text{若 }\cosh t\text{ 是有理数且 }m\in\N\text{，则 }\cosh mt\text{ 是有理数。}
+\end{equation}
+由于 $\cosh 0\cdot t=\cosh 0=1\in\Q$，$\cosh 1\cdot t=\cosh t\in\Q$，(1) 由
+\[
+\cosh(m+1)t=2\cosh t\cdot\cosh mt-\cosh(m-1)t
+\]
+归纳即得。
+
+$k=1$ 时命题显然，故考虑 $k\ge 2$。对任意 $m$ 有
+\begin{equation}\tag{2}
+\cosh\theta=\cosh((m+1)\theta-m\theta)=\cosh(m+1)\theta\cdot\cosh m\theta-\sinh(m+1)\theta\cdot\sinh m\theta.
+\end{equation}
+记 $\cosh k\theta=a$，$\cosh(k+1)\theta=b$，$a,b\in\Q$。则 (2) 取 $m=k$ 给出
+\[
+\cosh\theta=ab-\sqrt{a^{2}-1}\,\sqrt{b^{2}-1},
+\]
+从而
+\begin{equation}\tag{3}
+(a^{2}-1)(b^{2}-1)=(ab-\cosh\theta)^{2}=a^{2}b^{2}-2ab\cosh\theta+\cosh^{2}\theta.
+\end{equation}
+记 $\cosh(k^{2}-1)\theta=A$，$\cosh k^{2}\theta=B$。由 (1)（$m=k-1$，$t=(k+1)\theta$）得 $A\in\Q$；由 (1)（$m=k$，$t=k\theta$）得 $B\in\Q$。且 $k^{2}-1>k$ 蕴含 $A>a$，$B>b$，故 $AB>ab$。由 (2) 取 $m=k^{2}-1$ 得
+\begin{equation}\tag{4}
+(A^{2}-1)(B^{2}-1)=(AB-\cosh\theta)^{2}=A^{2}B^{2}-2AB\cosh\theta+\cosh^{2}\theta.
+\end{equation}
+从 (3)、(4) 中消去 $\cosh^{2}\theta$ 后，得到关于 $\cosh\theta$ 的以有理数为系数的非平凡线性方程。
+
+\vspace{6pt}
+
+\subsection*{Problem 3 解答}
+\refstepcounter{subsection}\label{sol:1996-2-3}
+（原题见 \hyperref[prob:1996-2-3]{Problem 3}，第 \pageref{prob:1996-2-3} 页）
+
+\textbf{解答.} (a) $G$ 中的所有矩阵都形如 $\begin{pmatrix}*&*\\0&*\end{pmatrix}$。故 $H$ 中的所有矩阵都形如
+\[
+M(x)=\begin{pmatrix}1&x\\0&1\end{pmatrix},
+\]
+因此它们可交换。由于 $M(x)^{-1}=M(-x)$，$H$ 是 $G$ 的子群。
+(b) $H$ 的一个生成元只能是形如 $M(x)$ 的形式，其中 $x$ 是二进制有理数，即 $x=\frac{p}{2^{n}}$（$p$ 为整数，$n$ 为非负整数）。在 $H$ 中有
+\[
+M(x)M(y)=M(x+y),\qquad M(x)M(y)^{-1}=M(x-y).
+\]
+形如 $M\bigl(\frac{1}{2^{n}}\bigr)$ 的矩阵对所有 $n\in\N$ 都在 $H$ 中。用有限个生成元无法得到所有这些矩阵。
+
+\vspace{6pt}
+
+\subsection*{Problem 4 解答}
+\refstepcounter{subsection}\label{sol:1996-2-4}
+（原题见 \hyperref[prob:1996-2-4]{Problem 4}，第 \pageref{prob:1996-2-4} 页）
+
+\textbf{解答.} 反设存在弧 $A\subset C$，$l(A)=\frac{\pi}{2}$，使 $A\subset B\setminus\Gamma$。不失一般性可假设 $A$ 的端点为 $M=(1/\sqrt{2},1/\sqrt{2})$，$N=(1/\sqrt{2},-1/\sqrt{2})$。$A$ 紧而 $\Gamma$ 闭。由 $A\cap\Gamma=\varnothing$，存在 $\delta>0$ 使对每个 $x\in A$、$y\in\Gamma$ 有 $\mathrm{dist}(x,y)>\delta$。
+
+对给定 $\varepsilon>0$，用 $E_{\varepsilon}$ 表示边界为
+\[
+\frac{x^{2}}{(1+\varepsilon)^{2}}+\frac{y^{2}}{b^{2}}=1
+\]
+且满足 $M,N\in E_{\varepsilon}$ 的椭圆。由 $M\in E_{\varepsilon}$ 得
+\[
+b^{2}=\frac{(1+\varepsilon)^{2}}{2(1+\varepsilon)^{2}-1}.
+\]
+于是
+\[
+E_{\varepsilon}\text{ 的面积 }=\pi\frac{(1+\varepsilon)^{2}}{\sqrt{2(1+\varepsilon)^{2}-1}}>\pi=D\text{ 的面积}.
+\]
+由假设，对每个 $\varepsilon>0$ 有 $E_{\varepsilon}\setminus B\ne\varnothing$。设 $S=\{(x,y)\in\R^{2}:|x|>|y|\}$。由 $E_{\varepsilon}\setminus S\subset D\subset B$ 得 $E_{\varepsilon}\setminus B\subset S$。取 $\varepsilon<\delta$ 得
+\[
+\varnothing\ne E_{\varepsilon}\setminus B\subset E_{\varepsilon}\cap S\subset D_{1+\varepsilon}\cap S\subset B,
+\]
+矛盾（记 $D_{t}=\{(x,y)\in\R^{2}:x^{2}+y^{2}\le t^{2}\}$）。
+
+\emph{注记.} 面积最大的椭圆即著名的 John 椭圆。与评委会主席的雷同纯属巧合。
+
+\vspace{6pt}
+
+\subsection*{Problem 5 解答}
+\refstepcounter{subsection}\label{sol:1996-2-5}
+（原题见 \hyperref[prob:1996-2-5]{Problem 5}，第 \pageref{prob:1996-2-5} 页）
+
+\textbf{解答.} (i) 令 $f(t)=\frac{t}{(1+t^{2})^{2}}$，$h=\frac{1}{\sqrt{x}}$。则
+\[
+\sum_{n=1}^{\infty}\frac{nx}{(n^{2}+x)^{2}}=h\sum_{n=1}^{\infty}f(nh)\xrightarrow[h\to 0]{}\int_{0}^{\infty}f(t)\,dt=\frac{1}{2}.
+\]
+收敛性成立，因为 $h\sum_{n=1}^{\infty}f(nh)$ 是积分 $\int_{0}^{\infty}f(t)\,dt$ 的 Riemann 和。无穷区域没有问题，因为 $f$ 可积且当 $x\to\infty$ 时 $f\downarrow 0$（从而 $h\sum_{n=N}^{\infty}f(nh)\ge\int_{N}^{\infty}f(t)\,dt\ge h\sum_{n=N+1}^{\infty}f(nh)$）。
+(ii) 我们有
+\begin{equation}\tag{1}
+\Bigl\lvert\sum_{n=1}^{\infty}\frac{nx}{(n^{2}+x)^{2}}-\frac{1}{2}\Bigr\rvert
+=\Bigl\lvert\sum_{n=1}^{\infty}\Bigl(hf(nh)-\int_{nh-\frac{h}{2}}^{nh+\frac{h}{2}}f(t)\,dt\Bigr)-\int_{0}^{\frac{h}{2}}f(t)\,dt\Bigr\rvert
+\le\sum_{n=1}^{\infty}\Bigl\lvert hf(nh)-\int_{nh-\frac{h}{2}}^{nh+\frac{h}{2}}f(t)\,dt\Bigr\rvert+\int_{0}^{\frac{h}{2}}f(t)\,dt.
+\end{equation}
+对 $g\in C^{2}[a-b,a+b]$，两次分部积分得
+\begin{equation}\tag{2}
+2bg(a)-\int_{a-b}^{a+b}g(t)\,dt=-\frac{1}{2}\int_{0}^{b}(b-t)^{2}\bigl(g''(a+t)+g''(a-t)\bigr)\,dt.
+\end{equation}
+利用 $f(0)=0$，$f\in C^{2}[0,h/2]$ 得
+\begin{equation}\tag{3}
+\int_{0}^{h/2}f(t)\,dt=O(h^{2}).
+\end{equation}
+由 (1)、(2)、(3) 得
+\[
+\Bigl\lvert\sum_{n=1}^{\infty}\frac{nx}{(n^{2}+x)^{2}}-\frac{1}{2}\Bigr\rvert
+\le\sum_{n=1}^{\infty}h^{2}\int_{nh-\frac{h}{2}}^{nh+\frac{h}{2}}|f''(t)|\,dt+O(h^{2})
+=h^{2}\int_{\frac{h}{2}}^{\infty}|f''(t)|\,dt+O(h^{2})=O(h^{2})=O(x^{-1}).
+\]
+
+\vspace{6pt}
+
+\subsection*{Problem 6 解答}
+\refstepcounter{subsection}\label{sol:1996-2-6}
+（原题见 \hyperref[prob:1996-2-6]{Problem 6}，第 \pageref{prob:1996-2-6} 页）
+
+\textbf{解答.} (i) 对 $n\in\N$ 令
+\begin{equation}\tag{1}
+c_{n}=\frac{(n+1)^{n}}{n^{n-1}}.
+\end{equation}
+注意 $c_{1}c_{2}\cdots c_{n}=(n+1)^{n}$。故对 $n\in\N$，
+\[
+(a_{1}a_{2}\cdots a_{n})^{1/n}=\frac{(a_{1}c_{1}a_{2}c_{2}\cdots a_{n}c_{n})^{1/n}}{n+1}\le\frac{a_{1}c_{1}+\cdots+a_{n}c_{n}}{n(n+1)}.
+\]
+于是
+\begin{equation}\tag{2}
+\sum_{n=1}^{\infty}(a_{1}a_{2}\cdots a_{n})^{1/n}\le\sum_{n=1}^{\infty}a_{n}c_{n}\Bigl(\sum_{m=n}^{\infty}\frac{1}{m(m+1)}\Bigr).
+\end{equation}
+由于
+\[
+\sum_{m=n}^{\infty}\frac{1}{m(m+1)}=\sum_{m=n}^{\infty}\Bigl(\frac{1}{m}-\frac{1}{m+1}\Bigr)=\frac{1}{n},
+\]
+我们有
+\[
+\sum_{n=1}^{\infty}a_{n}c_{n}\Bigl(\sum_{m=n}^{\infty}\frac{1}{m(m+1)}\Bigr)=\sum_{n=1}^{\infty}\frac{a_{n}c_{n}}{n}=\sum_{n=1}^{\infty}a_{n}\Bigl(\frac{n+1}{n}\Bigr)^{n}<e\sum_{n=1}^{\infty}a_{n}
+\]
+（由 (1)）。把最后一个不等式与 (2) 结合即得结果。
+
+\vspace{4pt}
+(ii) 对 $n=1,2,\dots,N$ 设 $a_{n}=n^{n-1}(n+1)^{-n}$，对 $n>N$ 设 $a_{n}=2^{-n}$，其中 $N$ 稍后选取。则
+\begin{equation}\tag{3}
+(a_{1}\cdots a_{n})^{1/n}=\frac{1}{n+1}\qquad(n\le N).
+\end{equation}
+令 $K=K(\varepsilon)$ 满足
+\begin{equation}\tag{4}
+\Bigl(\frac{n+1}{n}\Bigr)^{n}>e-\frac{\varepsilon}{2}\qquad(n>K).
+\end{equation}
+由条件
+\begin{equation}\tag{5}
+\sum_{n=1}^{K}a_{n}+\sum_{n=1}^{\infty}2^{-n}\le\frac{\varepsilon}{(2e-\varepsilon)(e-\varepsilon)}\sum_{n=K+1}^{N}\frac{1}{n}
+\end{equation}
+选取 $N$，这是可行的，因为调和级数发散。利用 (3)、(4)、(5)，
+\[
+\begin{aligned}
+\sum_{n=1}^{\infty}a_{n}
+&=\sum_{n=1}^{K}a_{n}+\sum_{n=N+1}^{\infty}2^{-n}+\sum_{n=K+1}^{N}\frac{1}{n}\Bigl(\frac{n}{n+1}\Bigr)^{n}\\
+&<\frac{\varepsilon}{(2e-\varepsilon)(e-\varepsilon)}\sum_{n=K+1}^{N}\frac{1}{n}+\Bigl(e-\frac{\varepsilon}{2}\Bigr)^{-1}\sum_{n=K+1}^{N}\frac{1}{n}\\
+&=\frac{1}{e-\varepsilon}\sum_{n=K+1}^{N}\frac{1}{n}\le\frac{1}{e-\varepsilon}\sum_{n=1}^{\infty}(a_{1}\cdots a_{n})^{1/n}.
+\end{aligned}
+\]
+即得所求。
+

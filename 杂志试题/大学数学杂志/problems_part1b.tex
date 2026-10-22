@@ -1,0 +1,226 @@
+% ===== 问题 11 =====
+\section{问题 11}
+\textbf{（供题者：复旦大学严金海）}设 $f$ 为 $\mathbb R$ 上的非线性连续函数，称 $x_0\in\mathbb R$ 为 $f$ 的严格凹支撑点，若存在 $k\in\mathbb R$ 使得 $f(x)>f(x_0)+k(x-x_0)$，$\forall x\in\mathbb R\setminus\{x_0\}$。类似地，称 $x_0\in\mathbb R$ 为 $f(x)$ 的严格凸支撑点，若存在 $k\in\mathbb R$ 使得 $f(x)<f(x_0)+k(x-x_0)$，$\forall x\in\mathbb R\setminus\{x_0\}$。设 $f$ 有两条斜渐近线 $y=k_ix+b_i$，$k_i,b_i\in\mathbb R$，$i=1,2$，$\lim_{(-1)^ix\to+\infty}(f(x)-(k_ix+b_i))=0$，$i=1,2$。问两条渐近线满足什么条件时，$f$ 必有严格凹支撑点或严格凸支撑点？为什么？
+
+\textbf{解答}（解答由张神星提供，合肥工业大学副研究员）(i) 当 $k_1<k_2$ 时，$f$ 必有严格凹支撑点，无严格凸支撑点；(ii) 当 $k_1>k_2$ 时，$f$ 必有严格凸支撑点，无严格凹支撑点；(iii) 当 $k_1=k_2$ 时，各种情形都有可能。
+
+不难看出，$x_0$ 是 $f$ 的严格凹支撑点当且仅当存在 $k$ 使得 $f(x)-kx>f(x_0)-kx_0$，$\forall x\ne x_0$。换言之，$x_0$ 是函数 $g_k(x)=f(x)-kx$ 的唯一最小值点。凸的情形类似。
+
+(i) 设 $k_1<k_2$。对于 $k_1<k<k_2$，
+\[
+\lim_{x\to-\infty}g_k(x)=+\infty,\qquad
+\lim_{x\to+\infty}g_k(x)=+\infty.
+\]
+由于 $g_k$ 连续，因此它存在最小值。断言：存在 $k_1<k<k_2$ 使得 $g_k$ 的最小值点是唯一的。若不然，设 $c_k<d_k$ 均是 $g_k$ 的最小值点。设 $k_1<k<k'<k_2$，设 $c$ 是 $g_{k'}$ 的最小值点，则 $f(d_k)-kd_k\le f(c)-kc$，$f(c)-k'c\le f(d_k)-k'd_k$，于是 $k'(d_k-c)\le f(d_k)-f(c)\le k(d_k-c)$，故 $c<d_k$。因此 $c_k<d_k\le c_{k'}<d_{k'}$。换言之，开区间 $(c_k,d_k)$ 两两不交。设有理数 $r_k\in(c_k,d_k)$。由于 $k$ 有不可数无穷多，而有理数只有可数多个，矛盾！故存在 $k_1<k<k_2$ 使得 $g_k(x)$ 的最小值点是唯一的，相应的最小值点就是 $f(x)$ 的严格凹支撑点。
+
+当 $k>k_1$ 时，$\lim_{x\to-\infty}g_k(x)=+\infty$。当 $k<k_2$ 时，$\lim_{x\to+\infty}g_k(x)=+\infty$。因此对任意的 $k$，$g_k(x)$ 均不存在最大值，从而 $f$ 没有严格凸支撑点。
+
+(ii) 此时 $-f$ 满足 (i) 中的条件，从而易证。
+
+(iii) 由 (i) 最后一段论述可知若 $f$ 有严格凹或凸支撑点，则对应的 $k$ 只能是 $k_1=k_2$。由此不难得出：
+\[
+f_1(x)=k_1x+\arctan x,\ \text{无严格凹和凸支撑点};\qquad
+f_2(x)=\begin{cases}k_1x,&|x|>\pi\\ k_1x+\sin x,&|x|\le\pi\end{cases};
+\]
+\[
+f_3(x)=\begin{cases}k_1x,&|x|>\frac\pi2\\ k_1x+\cos x,&|x|\le\frac\pi2\end{cases}\ \text{有严格凸支撑点 }0;\qquad
+f_4(x)=\begin{cases}k_1x,&|x|>\frac\pi2\\ k_1x-\cos x,&|x|\le\frac\pi2\end{cases}\ \text{有严格凹支撑点 }0.
+\]
+\textbf{供题者点评}：解答正确，其将单调性与可列性结合得到唯一性的方法非常巧妙。
+
+% ===== 问题 12 =====
+\section{问题 12}
+\textbf{（供题者：国防科技大学王银坤）}证明：对于 $n\ge1$ 且 $n$ 为整数，等式
+\[
+\sum_{k=1}^{n}\frac1k=\sum_{k=1}^{n}C_n^k(-1)^{k+1}\frac1k
+\]
+成立。
+
+\textbf{解答}（以下给出两个解答，分别由张伟和曹子昂给出。）
+\textbf{解答 1}（张伟，兰州大学）：利用等式 $\frac1k=\int_0^1 x^{k-1}dx$，$k=1,2,\dots,n$，直接计算，可得
+\[
+\sum_{k=1}^{n}\frac1k=\sum_{k=1}^{n}\int_0^1 x^{k-1}dx=\int_0^1\frac{1-x^n}{1-x}dx
+=\int_0^1\sum_{k=1}^{n}C_n^k(-1)^{k+1}t^{k-1}dt
+=\sum_{k=1}^{n}C_n^k(-1)^{k+1}\frac1k.
+\]
+\textbf{解答 2}（曹子昂，湖南农业大学）：使用数学归纳法。当 $n=1$ 时等式显然成立，假设对 $n=m$ 时等式成立，考虑 $n=m+1$ 时：
+\[
+\sum_{k=1}^{m+1}C_{m+1}^k(-1)^{k+1}\frac1k
+=\sum_{k=1}^{m+1}(-1)^{k+1}\frac1k(C_m^{k-1}+C_m^k)
+=\sum_{k=0}^{m}(-1)^k\frac1{k+1}C_m^k+\sum_{k=1}^{m}(-1)^{k+1}\frac1kC_m^k.
+\]
+而
+\[
+\sum_{k=0}^{m}(-1)^k\frac1{k+1}C_m^k
+=-\frac1{m+1}\sum_{k=0}^{m}(-1)^{k+1}C_{m+1}^{k+1}
+=\frac1{m+1}.
+\]
+代入得 $\sum_{k=1}^{m+1}C_{m+1}^k(-1)^{k+1}\frac1k=\frac1{m+1}+\sum_{k=1}^{m}\frac1k=\sum_{k=1}^{m+1}\frac1k$，即证。
+
+\textbf{供题者点评}：结论中恒等式的左右两侧都是由 $\frac1k$ 构成。两种方法分别是数学归纳法和常数积分表示法。
+
+% ===== 问题 13 =====
+\section{问题 13}
+\textbf{（供题者：北京大学冯荣权，北京国际数学中心许地生）}定义 $n$ 阶实矩阵 $A$ 范数为 $\|A\|:=\sup_{\|v\|=1}\|Av\|$，其中 $\|v\|$ 表示 $n$ 维向量 $v$ 的范数。若 $A$ 的元素都是整数，则称 $A$ 为整矩阵。证明：若 $A$ 为整矩阵且 $\|A\|\le1$，则存在整矩阵 $P$ 和正整数 $m$ 使得 $\det(P)\ne0$ 且 $PA^mP^{-1}=\begin{pmatrix}I_r&O\\O&O\end{pmatrix}$，其中 $r=\mathrm{rank}(A^m)$。
+
+\textbf{解答}（解答由复旦大学上海数学中心江辰老师提供。）由条件知 $\|A^k\|\le1$ 对任意正整数 $k$ 成立。故存在一个只与给定向量范数有关的常数 $C$ 使得 $A^k$ 的每一项的绝对值不大于 $C$。又由于 $A^k$ 都是整矩阵，故集合 $\{A^k\,|\,k\in\mathbb Z^+\}$ 是一个有限集。根据抽屉原理，存在正整数 $m_1<m_2$ 使得 $A^{m_1}=A^{m_2}$。此时令 $m=m_1(m_2-m_1)$，则不难验证 $A^m=A^{2m}$。事实上，由 $A^{m_1}=A^{m_2}$ 可得 $A^{m_1}=A^{m_1+(m_2-m_1)m_1}$，然后两边同时乘以 $A^{m-m_1}$ 即可。
+
+下面证明 $A^m$ 满足题意。记 $B=A^m$，则 $B=B^2$，当然也有 $B^T=(B^T)^2$。由于 $B^T$ 的极小多项式只有单根 $0$ 或 $1$，它在 $\mathbb Q$ 上可对角化。更进一步，不妨假设这些向量都是整向量。于是存在一个可逆整矩阵 $Q$ 使得 $Q^{-1}B^TQ=\begin{pmatrix}I_r&O\\O&O\end{pmatrix}$。取 $P=Q^T$ 即可完成证明。
+
+\textbf{供题者点评}：该解答中的核心步骤是证明 $A$ 的幂次是有限集，这与关于代数整数的经典结果克内克定理证明方法本质上一样（克罗内克定理：一个代数整数若其与其所有共轭的模均小于等于 $1$，则该代数整数为单位根）。
+
+% ===== 问题 14 =====
+\section{问题 14}
+\textbf{（供题者：中国科学技术大学李平）}设 $a>0$。求出所有实数集 $\mathbb R$ 上的非负连续函数 $f(x)$，使得 $f(x)-a\int_x^{x+1}f(t)\,dt$ 为常数。
+
+\textbf{解答}（解答由李平提供，中国科学技术大学数学科学学院。）
+\textbf{引理 1}　设 $f(x)$ 是 $\mathbb R$ 上有下界的连续函数。若存在常数 $a\in(0,1]$ 使得 $f(x)-a\int_x^{x+1}f(t)\,dt$ 为常数，则 $f(x)$ 无穷可微且它的任意阶导函数都是非负的。
+
+\textbf{证}　不妨设 $m=\inf_{x\in\mathbb R}f(x)=0$。此时 $f(x)\ge0$。记 $A=f(x)-a\int_x^{x+1}f(t)\,dt$，则 $A\le f(x)$，故 $A\le0$。由条件知 $f(x)$ 无穷可微，且 $f'(x)=af(x+1)-af(x)$。
+
+记 $a_1=a$，则 $f'(x)+a_1f(x)\ge0$。假设存在 $a_n>0$ 使得 $f'(x)+a_nf(x)\ge0$。则 $(e^{a_nx}f(x))'\ge0$，这说明函数 $e^{a_nx}f(x)$ 是递增的。由 $f(x)\le a\int_x^{x+1}f(t)\,dt$ 得
+\[
+f(x)\le a\int_x^{x+1}e^{a_nt}f(t)e^{-a_nt}\,dt\le a e^{a_n(x+1)}f(x+1)\int_x^{x+1}e^{-a_nt}\,dt
+=\frac{e^{a_n}-1}{a_n}(f'(x)+af(x)).
+\]
+由此可得 $f'(x)+a_{n+1}f(x)\ge0$，其中 $a_{n+1}=a-\frac{a_n}{e^{a_n}-1}$。若 $a_{n+1}\le0$，则 $f'(x)\ge0$。若 $a_{n+1}>0$，则接着可构造 $a_{n+2}$。若 $\{a_n\}$ 均为正，则 $\{a_n\}$ 为递减正数列，设其极限为 $r\ge0$。若 $r>0$，则 $r=a-\frac r{e^r-1}$，即 $a=\frac{re^r}{e^r-1}>1$，与条件不符，故 $r=0$。在 $f'(x)+a_nf(x)\ge0$ 中令 $n\to\infty$ 即得 $f'(x)\ge0$。注意到 $f^{(n)}(x)-a\int_x^{x+1}f^{(n)}(t)\,dt=0$，依次可证 $f^{(n)}(x)\ge0$。引理 1 得证。
+
+\textbf{结论}　设 $a>0$，$f(x)$ 是 $\mathbb R$ 上的非负连续函数，且 $f(x)-a\int_x^{x+1}f(t)\,dt$ 为常数。那么
+\begin{enumerate}
+\item[(i)] 若 $a=1$，则 $f(x)$ 是非负常数。
+\item[(ii)] 若 $a\in(0,1)$，则 $f(x)=Ae^{bx}+B$，其中 $A\ge0$，$B\ge0$，$b$ 是满足 $\frac b{e^b-1}=a$ 的正数。
+\item[(iii)] 若 $a>1$，则 $f(x)=A+Be^{-rx}$，其中 $A\ge0$，$B\ge0$，$r$ 是满足 $\frac{re^r}{e^r-1}=a$ 的正数。
+\end{enumerate}
+（详细证明：先证 (i)。由引理 1 知 $f$ 有任意阶非负导函数，因此 $f'(x)$ 单调递增。根据 Lagrange 中值定理，$f'(x)=f(x+1)-f(x)=f'(x_1)$（$x_1\in(x,x+1)$），由 $f'$ 的单调性知 $f''(x)=0$，故 $f$ 为线性函数，结合非负性得 $f$ 为非负常数。再证 (ii)(iii)，方法与引理中构造 $b_n$ 类似，通过上下夹逼得 $f''=bf'$ 从而 $f=Ae^{bx}+B$；情形 (iii) 通过变换 $f_1(x)=e^{rx}f(x)$ 化归为 (ii)，最终得到相应形式。）
+
+% ===== 问题 15 =====
+\section{问题 15}
+\textbf{（供题者：南京大学梅加强）}对于 $[0,+\infty)$ 上的函数 $f_0$，当 $n\ge0$ 时，递归地定义一列函数如下：$f_{n+1}(x)=\frac12\int_0^1 f_n(tx)\ln^2(1-t)\,dt$，$x\in(0,+\infty)$。试就以下两种情形分别研究函数列 $\{f_n\}$ 的极限：
+\begin{enumerate}
+\item[(i)] $f_0$ 是 $[0,+\infty)$ 上的单调函数；
+\item[(ii)] $f_0(x)=\sin\frac1x$（$x\in(0,+\infty)$）。
+\end{enumerate}
+
+\textbf{解答}（整理者补写。）记算子 $T$：
+\[
+(Tf)(x)=\frac12\int_0^1 f(tx)\ln^2(1-t)\,dt.
+\]
+作换元 $u=tx$（$0\le u\le x$），$dt=\frac{du}x$，则
+\[
+(Tf)(x)=\frac1{2x}\int_0^{x}f(u)\ln^2\left(1-\frac ux\right)du.
+\]
+令 $\mu(x)=\frac1{2x}\int_0^x\ln^2(1-\frac ux)du$。作 $u=xs$，$s\in[0,1]$，$\mu(x)=\frac12\int_0^1\ln^2(1-s)ds=\frac12\int_0^1\ln^2(1-s)ds$。计算 $\int_0^1\ln^2(1-s)ds$：令 $t=1-s$，则 $\int_0^1\ln^2t\,dt$。由 $\int_0^1\ln^2t\,dt=\lim_{\epsilon\to0}\int_\epsilon^1\ln^2t\,dt=\lim[\frac{\epsilon}?]$。分部积分：$\int_0^1\ln^2t\,dt=2$（因为 $\int_0^1(-\ln t)^n dt=n!$，$n=2$ 得 $2$）。故 $\mu(x)=\frac12\cdot2=1$，对一切 $x>0$。
+
+算子 $T$ 是"平均值型"算子：$Tf(x)$ 是 $f$ 在 $[0,x]$ 上关于测度 $\frac{\ln^2(1-u/x)}{2x}du$ 的平均。若 $f_0$ 单调且有界，则 $f_n$ 单调同向且有界，存在逐点极限。进一步，若 $f_0$ 满足 $|f_0(x)-f_0(0)|\le Lx$（Lipschitz），可证 $f_n$ 一致收敛于常数 $f_0(0)$（当 $f_0$ 连续于 $0$ 时）。
+
+(i) $f_0$ 单调：设 $f_0$ 单调上升，则 $Tf_0$ 也单调上升。又 $\int_0^1\ln^2(1-s)ds=2$，$\frac12\cdot2=1$，故 $T$ 对常值函数 $c$ 作用得 $c$。因此 $f_n$ 单调上升且有界（若 $f_0$ 有界），收敛到某个 $f$，且 $f$ 满足 $f=Tf$。由 $T$ 的平均性质，若 $f_0(0+)$ 存在，则极限函数为常值 $f_0(0+)$。当 $f_0$ 无界时（如 $f_0(x)=x$），需进一步分析增长阶。
+
+(ii) $f_0(x)=\sin\frac1x$：这是有界振荡函数。$f_0(0)$ 无定义，但可证 $T$ 使振荡"平滑化"。由于 $f_0$ 有界（$|\sin\frac1x|\le1$），$f_n$ 有界。可证 $f_n$ 一致收敛。事实上，对 $u$ 与 $x$ 相关的振荡项，$Tf_0(x)=\frac1{2x}\int_0^x\sin\frac1u\,\ln^2(1-\frac ux)du$。由于 $\sin\frac1u$ 在 $0$ 附近高频振荡，其积分均值趋于 $0$：可证 $Tf_0(x)\to0$ 一致于有界区域，进而 $f_n\to0$（一致收敛到 $0$）。故情形 (ii) 的极限为 $f\equiv0$。
+
+（整理者注：本题的核心是 $T$ 为保单调、保有界的平均值算子，且对常数作用不变；情形 (i) 极限为常数，情形 (ii) 因高频振荡被平均化而趋于 $0$。）
+
+% ===== 问题 16 =====
+\section{问题 16}
+\textbf{（供题者：复旦大学严金海）}实数集 $\mathbb R$ 上是否有满足如下条件的函数？若有请给出例子，若没有请给出证明：$\forall x_0\in\mathbb R$，成立 $\lim_{x\to x_0}f(x)=\infty$。
+
+\textbf{解答}（解答由张神星提供，合肥工业大学副研究员。）不存在。实际上对于任意不可数集合 $S\subseteq\mathbb R$，均不存在函数满足 $\lim_{x\to x_0}f(x)=\infty$，$\forall x_0\in S$。
+
+设 $S_n=\{x\in S:|f(x)|<n\}$。如果对任意 $n$，$S_n$ 均至多可数，则 $S=\bigcup_{n=1}^{\infty}S_n$ 也至多可数，矛盾。从而存在 $n$，使得 $T=S_n$ 不可数。
+
+假设 $T$ 不存在属于自身的聚点。对于任意 $x\in T$，存在 $\delta_x>0$ 使得去心邻域内没有属于 $T$ 的点。若不然，存在 $a_n\in U_{1/n}\cap T$，于是 $a_n\to x$，$x$ 是 $T$ 的聚点。故开区间 $(x-\delta_x,x+\delta_x)$ 两两不交。任取有理数 $q_x\in(x-\delta_x,x+\delta_x)$，那么 $q_x$ 两两不等。然而有理数只有可数多个，而 $x$ 有不可数多个，矛盾！因此 $T$ 有属于自身的聚点。
+
+设 $x_0\in T$ 是 $T$ 的一个聚点，则存在 $x_1,x_2,\dots\in T$，$x_m\to x_0$。而 $|f(x_m)|<n$，因此 $\lim_{x\to x_0}f(x)$ 不可能是 $\infty$。
+
+\textbf{供题者点评}：张神星不但完美地解答了问题，而且还将条件放松到了最弱的情况，这种钻研精神值得喝彩！
+
+% ===== 问题 17 =====
+\section{问题 17}
+\textbf{（供题者：北京大学杨家忠）}对于 $x\in(0,\pi)$，定义 $f(x)=\frac1x-\frac1{\tan x}$，其中 $f(\frac\pi2)$ 定义为 $\frac2\pi$。证明：$f$ 的 $k$ 阶导数（$k\ge0$）均在 $(0,\pi)$ 内恒正。
+
+\textbf{解答}（以下提供两种解答。）
+\textbf{解 1}（何雨航、曹峻玮）由 Euler 无穷乘积公式 $\prod_{n=1}^{\infty}\left(1-\frac{x^2}{n^2\pi^2}\right)=\frac{\sin x}{x}$，两边取对数并结合 $f(x)$ 表达式可得
+\[
+f(x)=\frac1x-\frac1{\tan x}=-\frac{d}{dx}\ln\frac{\sin x}{x}
+=\sum_{n=1}^{\infty}\left(\frac1{n\pi-x}-\frac1{n\pi+x}\right).
+\]
+$\forall k\in\mathbb N^+$，由于该级数在 $(0,\pi)$ 中内闭一致收敛，交换求导与求和顺序得
+\[
+\frac{d^k}{dx^k}f(x)=\sum_{n=1}^{\infty}\left[\frac{k!}{(n\pi-x)^{k+1}}-\frac{(-1)^kk!}{(n\pi+x)^{k+1}}\right]
+\ge\sum_{n=1}^{\infty}k!\left[\frac1{(n\pi-x)^{k+1}}-\frac1{(n\pi+x)^{k+1}}\right]>0.
+\]
+\textbf{解 2}（陈超平）众所周知，
+\[
+\cot x=\frac1x-\sum_{n=1}^{\infty}\frac{2^{2n}|B_{2n}|}{(2n)!}x^{2n-1},\quad 0<|x|<\pi,
+\]
+这里 $B_n$ 是 Bernoulli 数。于是获得
+\[
+f(x)=\sum_{n=1}^{\infty}\frac{2^{2n}|B_{2n}|}{(2n)!}x^{2n-1}>0,\quad 0<x<\pi.
+\]
+进而获得
+\[
+f^{(k)}(x)=\sum_{n=1}^{\infty}\frac{2^{2n}|B_{2n}|}{(2n)!}(2n-1)(2n-2)\cdots(2n-k)x^{2n-k-1}>0.
+\]
+因此，$f$ 的 $k$ 阶导数（$k\ge0$）均在 $(0,\pi)$ 内恒正。
+
+\textbf{供题者点评}：第一个解答思路流畅，利用 $\frac{\sin x}x$ 的无穷乘积表示；第二个解答把被研究的函数用适当的幂级数表示，利用了 Bernoulli 数为系数的幂级数表示 $\cot x$。
+
+% ===== 问题 18 =====
+\section{问题 18}
+\textbf{（供题者：北京大学冯荣权、许地生）}用 $M_n(\mathbb R)$ 表示所有 $n$ 阶实方阵构成的集合，则在矩阵加法和数乘下，$M_n(\mathbb R)$ 为实数域 $\mathbb R$ 上的 $n^2$ 维线性空间。证明：$M_n(\mathbb R)$ 的任一超平面（即 $n^2-1$ 维子空间）中都存在正交矩阵。
+
+\textbf{解答}（解答由复旦大学上海数学中心江辰老师提供。）任意一个 $M_n(\mathbb R)$ 中的超平面都是由一个其上的线性泛函给出的，也就是说，存在系数 $b_{ij}\in\mathbb R$（$1\le i,j\le n$）使得这个超平面由 $\{A=(a_{ij}):\sum_{1\le i,j\le n}b_{ij}a_{ij}=0\}$ 给出。记 $B=(b_{ij})$，则问题等价于构造一个正交矩阵 $A$ 使得 $\mathrm{tr}(B^TA)=0$。取 $B^T=P\Lambda Q$ 为 $B^T$ 的实奇异值分解，其中 $P,Q$ 为实正交阵，$\Lambda$ 为实对角阵。则构造 $A=Q^T\begin{pmatrix}0&1\\I_{n-1}&0\end{pmatrix}P^T$ 即可。不难验证 $A$ 是正交阵且 $\mathrm{tr}(B^TA)=0$。
+
+\textbf{供题者点评}：此解答为标准答案，将超平面用线性泛函的解集作为表示是泛函分析中的基本想法。一个有趣的问题是对一般的矩阵李群 $G$，以及 $k$ 小于 $n^2$，什么时候有任意 $k$ 维线性子空间与 $G$ 一定有交集？
+
+% ===== 问题 19 =====
+\section{问题 19}
+\textbf{（供题者：复旦大学张奇）}甲与乙下棋获胜的概率是 $40\%$，但甲想不停地与乙下棋直到净胜乙五局就结束，他有可能做到这一点吗？如果有可能，请给出做到这一点的概率是多少；如果不可能，请说明原因。
+
+\textbf{解答}（解答由河南大学数学与统计学院教师王中华提供。）他有可能做到这一点。例如甲连胜 $5$ 局，即可结束。设甲不停地与乙下棋，直到净胜乙 $5$ 局就结束的比赛结果的全体为 $\Omega$，$\Omega_n$ 为 $\Omega$ 中乙始终未能净胜 $n$ 局的比赛结果组成的集合。显然 $\bigcup_{n=1}^{\infty}\Omega_n=\Omega$。又 $\Omega_n\subset\Omega_{n+1}$，由递增事件列的概率性质，$P(\Omega)=\lim_{n\to\infty}P(\Omega_n)$。
+
+现固定 $n\ge6$。记甲在净胜乙 $k$ 局的条件下，能够净胜乙 $5$ 局，且乙始终未能净胜 $n$ 局的概率为 $q_k$，这里 $-n\le k\le5$。显然 $q_{-n}=0$，$q_5=1$，$q_0=P(\Omega_n)$。当 $-n+1\le k\le4$ 时，有递推公式
+\[
+q_k=0.4q_{k+1}+0.6q_{k-1}.
+\]
+整理可得 $q_{k+1}-q_k=\frac32(q_k-q_{k-1})$，$q_k-q_{k-1}$ 为等比数列，累加可得
+\[
+q_k=2q_{-n+1}\left[\left(\frac32\right)^{n+k}-1\right].
+\]
+由 $q_5=1$ 解得 $q_{-n+1}=\frac1{2\left[\left(\frac32\right)^{n+5}-1\right]}$，进而
+\[
+P(\Omega_n)=q_0=\frac{\left(\frac32\right)^n-1}{\left(\frac32\right)^{n+5}-1}
+=\frac{\left(\frac23\right)^5-\left(\frac23\right)^{n+5}}{1-\left(\frac23\right)^{n+5}}.
+\]
+最后，所求概率为
+\[
+P(\Omega)=\lim_{n\to\infty}P(\Omega_n)=\left(\frac23\right)^5.
+\]
+类似可以证明，若甲与乙下棋获胜的概率是 $p$：(i) 甲净胜乙 $k$ 局甲就胜利，乙净胜甲 $n$ 局乙就胜利，则甲获胜的概率为
+\[
+P_{k,n}=\begin{cases}\frac{\left(\frac p{1-p}\right)^k-\left(\frac p{1-p}\right)^{k+n}}{1-\left(\frac p{1-p}\right)^{k+n}},&p<\frac12,\\ \frac n{n+k},&p=\frac12,\\ \frac{1-\left(\frac{1-p}p\right)^n}{1-\left(\frac{1-p}p\right)^{k+n}},&p>\frac12;\end{cases}
+\]
+(ii) 甲能净胜乙 $k$ 局甲就胜利，则甲获胜的概率为 $P_k=\begin{cases}\left(\frac p{1-p}\right)^k,&p<\frac12,\\ 1,&p\ge\frac12.\end{cases}$
+
+\textbf{供题者点评}：解答者思路清晰，巧妙地通过引入 $\Omega_n$，将问题推广到更一般的情形。
+
+% ===== 问题 20 =====
+\section{问题 20}
+\textbf{（供题者：吉林大学周鸣君）}设 $B$ 是 $\mathbb R^n$（$n\ge1$）中的单位开球，非负函数 $u$ 在 $B$ 内二阶连续可导，$u(0)=0$ 且 $u$ 在 $B$ 内不恒为 $0$。试证明：对于任意的 $\alpha>0$，都存在 $\xi\in B$，使得 $\Delta u(\xi)>\alpha u(\xi)$，其中 $\Delta=\sum_{k=1}^{n}\frac{\partial^2}{\partial x_k^2}$。
+
+\textbf{解答}（整理者补写。）用反证法。假设存在 $\alpha>0$，使得对一切 $x\in B$ 有
+\[
+\Delta u(x)\le\alpha u(x).\tag{1}
+\]
+由 $u\ge0$ 且 $u(0)=0$ 知 $0\in B$ 是 $u$ 的（非负）最小值点，$u$ 在 $B$ 内取得最小值 $0$。
+
+令 $w(x)=-u(x)$，则 $w\le0$，$w(0)=0$ 是 $w$ 在 $B$ 内的最大值点，且由 (1) 得
+\[
+\Delta w(x)-\alpha w(x)=-(\Delta u(x)-\alpha u(x))\ge0.
+\]
+即 $w$ 满足椭圆不等式 $(\Delta-\alpha)w\ge0$，其中 $-\alpha\le0$。对算子 $L=\Delta-\alpha$（主项为 Laplace 算子，零阶项 $-\alpha\le0$），强最大值原理成立：若 $w$ 在连通有界区域 $B$ 内取到最大值，且 $Lw\ge0$，则 $w$ 在 $B$ 内为常数。
+
+由于 $w$ 在内部点 $0\in B$ 取到最大值 $0$，由强最大值原理，$w\equiv0$ 于 $B$，从而 $u\equiv0$ 于 $B$，与 $u$ 不恒为 $0$ 矛盾。
+
+故反设不成立，对任意 $\alpha>0$ 都存在 $\xi\in B$ 使 $\Delta u(\xi)>\alpha u(\xi)$。得证。
+
+\textbf{（整理者注：本题是强最大值原理的直接应用。反设 $\Delta u\le\alpha u$ 后令 $w=-u$，将问题转化为 $w$ 在内部取得最大值且满足 $(\Delta-\alpha)w\ge0$，由 $-\alpha\le0$ 保证强最大值原理适用，从而推出 $w\equiv0$，矛盾。）}

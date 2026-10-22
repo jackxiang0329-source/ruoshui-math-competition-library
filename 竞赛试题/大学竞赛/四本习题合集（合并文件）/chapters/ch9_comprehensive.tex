@@ -1,0 +1,87 @@
+\chapter{综合分析与其它}
+
+本章汇集跨分支或需综合运用多块知识的竞赛题：几何概率、多重积分、高维几何、微分方程与复变积分。
+
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+\item （曲面面积 + 概率论）陨石等可能落在行星任一点（视为半径 $R$ 的球）。求落在北纬
+$\varphi_1$ 与 $\varphi_2$ 之间地带的概率。
+
+\textbf{解.} 上半球面 $z=\sqrt{R^2-x^2-y^2}$，表面积元
+$\sqrt{1+(z_x')^2+(z_y')^2}\,\dd x\dd y=\dfrac{R}{\sqrt{R^2-x^2-y^2}}\,\dd x\dd y$。
+所求导带在 $Oxy$ 投影为圆环，半径介于 $R\cos\varphi_2$ 与 $R\cos\varphi_1$ 之间
+（设 $\varphi_1<\varphi_2$）。化为极坐标：
+\[
+S=\int_0^{2\pi}\!\dd\theta\int_{R\cos\varphi_2}^{R\cos\varphi_1}
+\frac{R\rho}{\sqrt{R^2-\rho^2}}\,\dd\rho
+=2\pi R^2(\sin\varphi_2-\sin\varphi_1).
+\]
+除以球全面积 $4\pi R^2$ 得概率 $\dfrac12(\sin\varphi_2-\sin\varphi_1)$。
+
+\answer{$\dfrac12(\sin\varphi_2-\sin\varphi_1)$}
+
+\item （重积分 + 反常积分）计算 $\displaystyle\iint_{\R^2}\frac{\dd x\dd y}{\bigl(\sqrt{1+x^2+y^2}\bigr)^\alpha}$。
+
+\textbf{解.} 极坐标下
+\[
+I=\int_0^{2\pi}\!\dd\theta\int_0^\infty
+\frac{\rho}{(1+\rho^2)^{\alpha/2}}\,\dd\rho
+=2\pi\int_0^\infty\frac{\rho}{(1+\rho^2)^{\alpha/2}}\,\dd\rho.
+\]
+令 $u=1+\rho^2$：
+当 $\alpha=2$，$I=\pi\lim_{B\to\infty}\ln(1+\rho^2)\big|_0^B=\infty$；
+当 $\alpha\ne2$，
+\[
+I=\pi\cdot\frac{2}{2-\alpha}\lim_{B\to\infty}(1+\rho^2)^{1-\alpha/2}\Big|_0^B
+=\begin{cases}\dfrac{2\pi}{\alpha-2},&\alpha>2,\\[4pt]\infty,&\alpha<2.\end{cases}
+\]
+
+\answer{$\alpha>2$ 时为 $\dfrac{2\pi}{\alpha-2}$；$\alpha\le2$ 时发散}
+
+\item （重积分）求四维空间中半径 $R$ 的超球（由 $x^2+y^2+z^2+w^2\le R^2$ 界定）的“体积”。
+
+\textbf{解.} 将 $w=\pm\sqrt{R^2-x^2-y^2-z^2}$ 表出，对三维球 $x^2+y^2+z^2\le R^2$ 积分：
+\[
+V=\iiint_D 2\sqrt{R^2-(x^2+y^2+z^2)}\,\dd x\dd y\dd z.
+\]
+球坐标：
+\[
+V=2\int_0^{2\pi}\!\dd\varphi\int_0^\pi\!\sin\theta\,\dd\theta\int_0^R
+\rho^2\sqrt{R^2-\rho^2}\,\dd\rho
+=8\pi R^4\int_0^{\pi/2}\sin^2t\cos^2t\,\dd t
+=2\pi R^4\int_0^{\pi/2}\sin^22t\,\dd t
+=\frac12\pi^2R^4.
+\]
+
+\answer{$\dfrac12\pi^2R^4$}
+
+\item （微分方程）质点沿 $Ox$ 轴运动满足 $x''(t)=-x(t)-ax'(t)$（$a>0$ 为介质阻力系数）。
+$t=0$ 时 $x(0)=1,\;x'(0)=v>0$。求使运动不出现振荡的最小阻力，并求在此阻力下从
+$t=0$ 到离原点最远时刻的平均速度。
+
+\textbf{解.} 特征方程 $r^2+ar+1=0$，判别式 $D=a^2-4$。
+当 $a<2$ 为复根（阻尼振荡）；当 $a>2$ 为两实根（非振荡）；不出现振荡的最小阻力对应重根
+$a=2$。此时 $r=-1$，通解 $x(t)=C_1e^{-t}+C_2te^{-t}$。
+由初值 $C_1=1,\;C_2=v+1$，故
+\[
+x(t)=e^{-t}+(v+1)te^{-t},\qquad x'(t)=ve^{-t}-(v+1)te^{-t}.
+\]
+最远时刻由 $x'(t)=0$ 得 $t=\dfrac{v}{v+1}$。此时最大距离
+$L=(v+1)e^{-v/(v+1)}$。走过的距离 $L-1$，用时 $\dfrac{v}{v+1}$，平均速度
+\[
+\frac{L-1}{t}=\frac{v+1}{v}\Bigl((v+1)e^{-v/(v+1)}-1\Bigr).
+\]
+
+\answer{最小阻力 $a=2$；平均速度 $\dfrac{v+1}{v}\Bigl((v+1)e^{-\frac{v}{v+1}}-1\Bigr)$}
+
+\item （反常积分 + 复变函数·留数）计算 $\displaystyle\int_{-\infty}^{\infty}\frac{\dd x}{(x^4+5x^2+4)^2}$。
+
+\textbf{解.} $x^4+5x^2+4=(x^2+1)(x^2+4)$，故被积函数为
+$\dfrac1{(x+i)^2(x-i)^2(x+2i)^2(x-2i)^2}$。
+上半平面奇点 $i,2i$ 均为二阶极点。留数之和（取上半平面）乘 $2\pi i$：
+\[
+2\pi i\Bigl(\operatorname{Res}_{z=i}f+\operatorname{Res}_{z=2i}f\Bigr)
+=\frac{11\pi}{432}.
+\]
+
+\answer{$\dfrac{11\pi}{432}$}
+\end{enumerate}

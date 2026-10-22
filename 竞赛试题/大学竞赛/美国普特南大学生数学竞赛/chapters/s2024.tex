@@ -1,0 +1,532 @@
+\chapter{2024 年解答}
+
+第 85 届普特南数学竞赛于 2024 年 12 月 7 日（星期六）举行。
+
+\section*{A--1}\label{sol:2024A1}\qquad{\small（见试题第 \pageref{prob:2024A1} 页）}
+答案为 $n=1$。当 $n=1$ 时，$(a,b,c)=(1,2,2)$ 是给定方程的解。断言 $n\ge2$ 时无解。
+
+对 $n=2$，假设存在 $a,b,c\in\mathbb{N}$ 使 $2a^{2}+3b^{2}=4c^{2}$。把 $a,b,c$ 各除以 $\gcd(a,b,c)$ 得另一个解；故可假设 $\gcd(a,b,c)=1$。注意 $a^{2}+c^{2}\equiv0\pmod3$，且模 $3$ 的完全平方数只有 $0$ 与 $1$；故必须有 $a^{2}\equiv c^{2}\equiv0\pmod3$。但那样 $a,c$ 都是 $3$ 的倍数；由 $b^{2}=12(c/3)^{2}-6(a/3)^{2}$ 推出 $b$ 也是 $3$ 的倍数，与假设 $\gcd(a,b,c)=1$ 矛盾。
+
+对 $n\ge3$，假设 $2a^{n}+3b^{n}=4c^{n}$。如前可假设 $\gcd(a,b,c)=1$。由于 $3b^{n}=4c^{n}-2a^{n}$，$b$ 必为偶数。则可写 $a^{n}+2^{n-1}\cdot3(b/2)^{n}=2c^{n}$，故 $a$ 必为偶数。则 $2^{n-1}(a/2)^{n}+2^{n-2}\cdot3(b/2)^{n}=c^{n}$，$c$ 也必为偶数。这与假设 $\gcd(a,b,c)=1$ 矛盾。
+
+\section*{A--2}\label{sol:2024A2}\qquad{\small（见试题第 \pageref{prob:2024A2} 页）}
+答案为 $p(x)=\pm x+c$（$c\in\RR$ 任意）。注意任何这样的多项式都有效：若 $p(x)=x+c$ 则 $p(x)-x=c$，若 $p(x)=-x+c$ 则 $p(p(x))-x=0$。将证明实际上这些是仅有的、使 $p(p(x))-x$ 被 $r(x)^{2}$（$r(x)=p(x)-x$）整除的多项式 $p(x)$。
+
+\noindent\textbf{解法一：}假设 $p(p(x))-x$ 被 $r(x)^{2}$ 整除。则
+\begin{align*}
+x&\equiv p(p(x))\\
+&=p(x+r(x))\\
+&\equiv p(x)+p'(x)r(x)\pmod{r(x)^{2}}.
+\end{align*}
+换言之，$r(x)(1+p'(x))$ 被 $r(x)^{2}$ 整除。由此推出要么 $r(x)=0$、要么 $1+p'(x)$ 被 $r(x)$ 整除。第一种情形有 $p(x)=x$。第二种情形，若 $1+p'(x)=0$ 则对某个常数 $c$ 有 $p(x)=-x+c$；否则有
+\[
+\deg(p)-1=\deg(1+p'(x))\ge\deg(r)
+\]
+这只有 $p(x)=x+c$（$c$ 为某常数）时才可能。
+
+\noindent\textbf{解法二：}假设 $p(p(x))-x$ 被 $r(x)^{2}$ 整除。则
+\begin{align*}
+0&\equiv\frac{d}{dx}(p(p(x))-x)\\
+&=p'(x)p'(p(x))-1\\
+&\equiv p'(x)^{2}-1\\
+&=(p'(x)+1)(p'(x)-1)\\
+&=r'(x)(r'(x)+2)\pmod{r(x)}.
+\end{align*}
+若 $\alpha$ 是 $r(x)$ 的重数为 $m$ 的根，则 $\alpha$ 作为 $r'(x)$ 的根的重数为 $m-1$。故 $r(x)$ 的每个根都必须是 $r'(x)+2$ 的根；特别这样的根不可能是 $r'(x)$ 的根，故 $r(x)$ 的每个根都是单根。综合起来，推出 $r(x)$ 整除 $r'(x)+2$。若 $r(x)$ 为常数，则对某个 $c$ 有 $p(x)=x+c$。否则 $\deg(r'(x)+2)<\deg(r(x))$，故 $r'(x)+2$ 必为零；则对某个 $c$ 有 $r(x)=-2x+c$，从而 $p(x)=-x+c$。
+
+\section*{A--3}\label{sol:2024A3}\qquad{\small（见试题第 \pageref{prob:2024A3} 页）}
+是的，这样的 $a,b,c,d$ 存在：取
+\[
+(a,b)=(2,1),\qquad(c,d)=(1,2).
+\]
+把 $T$ 表示成 $3\times n$ 数组（3 行 $n$ 列）的整数，其中 $1,\dots,3n$ 各恰出现一次、行与列都严格递增；最后特化为 $n=2024$。
+
+先注意 $T(1,1)=1$ 且 $2\in\{T(1,2),T(2,1)\}$。由此推出 $T(2,1)<T(1,2)$ 当且仅当 $T(2,1)=2$。
+
+其次回顾\textit{钩长公式}的一种受限形式（其简短证明见第一条注记，一般公式的陈述见第二条注记）。更一般地考虑由（至多）三行、行长 $n_{1}\ge n_{2}\ge n_{3}\ge0$、左对齐构成的数组。设 $f(n_{1},n_{2},n_{3})$ 是用 $1,\dots,n_{1}+n_{2}+n_{3}$ 的置换填充此数组、使每行从左到右递增、每列从上到下递增的填法数。则钩长公式表明 $f(n_{1},n_{2},n_{3})$ 等于
+\[
+\frac{(n_{1}-n_{2}+1)(n_{1}-n_{3}+2)(n_{2}-n_{3}+1)(n_{1}+n_{2}+n_{3})!}{(n_{1}+2)!(n_{2}+1)!n_{3}!}.
+\]
+
+现注意若 $T(2,1)=2$，则通过去掉 $1$ 与 $2$、把每个剩余 $i$ 重新标号为 $3n+1-i$、并关于两轴反射，得到行长 $n,n-1,n-1$ 的数组。故 $T(2,1)<T(1,2)$ 的概率为
+\begin{align*}
+\frac{f(n,n-1,n-1)}{f(n,n,n)}&=\frac{(2)(3)(n+1)n}{(1)(2)(3n)(3n-1)}\\
+&=\frac{n+1}{3n-1}=\frac13+\frac4{9n-3};
+\end{align*}
+它恒大于 $\frac13$，且对 $n=2024$ 明显小于 $\frac23$。
+
+\noindent\textbf{注：}下面对 $n_{1}+n_{2}+n_{3}$ 归纳证明 $f(n_{1},n_{2},n_{3})$ 的上述公式。首先，若 $n_{2}=n_{3}=0$，则所求计数确实为 $f(n_{1},0,0)=1$。其次设 $n_{2}>0$、$n_{3}=0$。数 $n_{1}+n_{2}$ 必位于第一行或第二行的末端；从这些起点出发数出补全此图的方法数，得
+\[
+f(n_{1},n_{2},0)=f(n_{1}-1,n_{2},0)+f(n_{1},n_{2}-1,0).
+\]
+（即使 $n_{1}=n_{2}$ 这也成立：此时第一行不是选项，但相应地 $f(n_{2}-1,n_{2},0)=0$。）归纳步于是由恒等式
+\[
+\frac{(n_{1}-n_{2})(n_{1}+1)+(n_{1}-n_{2}+2)n_{2}}{(n_{1}-n_{2}+1)(n_{1}+n_{2})}=1
+\]
+得出。（顺便一提，$n_{1}=n_{2}$、$n_{3}=0$ 的情形恢复了 Catalan 数的一个标准解释。）
+
+最后设 $n_{3}>0$。则
+\begin{align*}
+&f(n_{1},n_{2},n_{3})\\
+&=f(n_{1}-1,n_{2},n_{3})+f(n_{1},n_{2}-1,n_{3})+f(n_{1},n_{2},n_{3}-1),
+\end{align*}
+而归纳步现在化归为代数恒等式
+\begin{align*}
+&\frac{(n_{1}-n_{2})(n_{1}-n_{3}+1)(n_{1}+2)}{(n_{1}-n_{2}+1)(n_{1}-n_{3}+2)(n_{1}+n_{2}+n_{3})}\\
+&\quad+\frac{(n_{1}-n_{2}+2)(n_{2}-n_{3})(n_{2}+1)}{(n_{1}-n_{2}+1)(n_{2}-n_{3}+1)(n_{1}+n_{2}+n_{3})}\\
+&\quad+\frac{(n_{1}-n_{3}+3)(n_{2}-n_{3}+2)n_{3}}{(n_{1}-n_{3}+2)(n_{2}-n_{3}+1)(n_{1}+n_{2}+n_{3})}=1.
+\end{align*}
+
+\noindent\textbf{注：}下面用标准术语叙述一般的钩长公式。设 $N$ 是正整数，考虑带上方与左方边界的半无限棋盘。\emph{费勒斯图}是棋盘方格的一个有限子集，它对朝任一边界走一个单位步的运算封闭。给定一个含 $N$ 个方格的费勒斯图，此图的\emph{标准杨表}是图的各方格与整数 $1,\dots,N$ 之间的一个双射，使数字在朝远离任一边界走一个单位步时总是递增。
+
+对图中的每个方格 $s=(i,j)$，其\emph{钩长} $h_{s}$ 是图中满足（$i=i'$ 且 $j\le j'$）或（$i\le i'$ 且 $j=j'$）的方格 $(i',j')$ 的个数（含 $s$ 自身）。则此图的标准杨表个数等于
+\[
+\frac{N!}{\prod_{s}h_{s}}.
+\]
+沿上一注记中论证思路的证明，可参见：Kenneth Glass 与 Chi-Keung Ng，《A simple proof of the hook length formula》，\textit{American Mathematical Monthly} \textbf{111}（2004），700--704。
+
+\section*{A--4}\label{sol:2024A4}\qquad{\small（见试题第 \pageref{prob:2024A4} 页）}
+素数 $p=7$ 有效：取 $a=5$、$r=3$，注意 $1,a,a^{2}$ 可重排成满足所给性质的 $b_{0}=5$、$b_{1}=1$、$b_{2}=25$。
+
+断言素数 $p>7$ 无效。反设不然：存在 $p>7$ 与满足 $r\nmid p$ 的 $p,a,r$，使 $1,a,\ldots,a^{p-5}$ 可重排成满足对所有 $0\le n\le p-5$ 有 $b_{n}\equiv b_{0}+nr\pmod p$ 的 $b_{0},\ldots,b_{p-5}$。由于 $r\nmid p$，$\{b_{0},b_{0}+r,\ldots,b_{0}+(p-5)r\}$ 表示 $\ZZ/p\ZZ$ 中 $p-4$ 个互异元素之集。由此 $1,a,\ldots,a^{p-5}$ 都模 $p$ 互异。特别 $p\nmid a$；又因 $p-5\ge\frac{p-1}{2}$，得出结论：对任何 $1\le k\le\frac{p-1}{2}$ 有 $a^{k}\not\equiv1\pmod p$。由此 $a$ 是模 $p$ 的本原根。
+
+由于 $a$ 是本原根，$a^{-3},a^{-2},a^{-1},a^{0},\ldots,a^{p-5}$ 恰好跑过 $\ZZ/p$ 的所有非零元素一次。另一方面，$b_{0}-4r,b_{0}-3r,b_{0}-2r,b_{0}-r,b_{0},\ldots,b_{0}+(p-5)r$ 恰好跑过 $\ZZ/p\ZZ$ 的所有元素一次。给定条件现推出
+\[
+\{b_{0}-4r,b_{0}-3r,b_{0}-2r,b_{0}-r\}=\{0,c,c^{2},c^{3}\}
+\]
+其中 $c=a^{-1}$；即 $0,c,c^{2},c^{3}$ 可重排成 $\ZZ/p\ZZ$ 中的等差数列 $x_{1},x_{2},x_{3},x_{4}$。
+
+若 $0,c,c^{2},c^{3}$ 可排成四项等差数列，则把该数列各项除以 $c$，可见 $0,1,c,c^{2}$ 也可排成四项等差数列。现 $1,c,c^{2}$ 中不能有两个都与 $0$ 在数列中相邻，否则它们互为相反数；但这不可能，因为 $c$ 的阶大于 $4$。结论：$0$ 必是数列的首项或末项，按需反转数列后可假设 $0$ 是首项。则数列的后三项不可能是顺序为 $1,c,c^{2}$ 或 $c^{2},c,1$ 的，因为 $c\ne1$ 时 $c-1\ne c^{2}-c$。故剩下的可能等差数列只有
+\begin{gather*}
+0,1,c^{2},c;\qquad 0,c^{2},1,c;\\
+0,c,1,c^{2};\qquad 0,c,c^{2},1.
+\end{gather*}
+由于第二项的两倍必须是第三项、第二项的三倍必须是第四项，可立即排除上述每个可能：第一个数列不可能，因为我们必须有 $c^{2}=2$、$c=3$，这只有在 $p=7$ 时才是有效解；第二个数列必须有 $1=2c^{2}$、$1=3c$，这也只有 $p=7$ 时才有效；第三个数列必须有 $1=2c$、$c^{2}=3c$，推出 $c=1/2=3$，这只有 $p=5$ 时才可能；第四个数列必须有 $c^{2}=2c$、$1=3c$，推出 $c=2=1/3$，这又只有 $p=5$ 时才可能。
+
+\section*{A--5}\label{sol:2024A5}\qquad{\small（见试题第 \pageref{prob:2024A5} 页）}
+将证明 $r=0$（且没有其他 $r$ 值）使所给概率最小。注意 $P$ 与 $Q$ 重合的概率为 $0$；故可假设 $P\ne Q$。
+
+\noindent\textbf{解法一：}先把 $P,Q$ 限制在 $\Omega$ 上使线段 $\overline{PQ}$ 与 $y$ 轴成角 $\theta$ 的点上，其中 $\theta$ 是满足 $-\pi/2<\theta\le\pi/2$ 的固定数。把图绕原点旋转 $-\theta$，把 $\overline{PQ}$ 移到竖直直线、把 $\Delta$ 移到以 $(r\cos\theta,-r\sin\theta)$ 为中心。在此旋转后的图中，$P$ 与 $Q$ 在 $(9\cos\phi,\pm9\sin\phi)$，其中 $\phi$ 在 $(0,\pi)$ 中均匀随机选取。现 $\Delta$ 边界的竖直切线 $x=r\cos\theta\pm1$ 与 $\Omega$ 的 $y>0$ 半圆交于 $\phi=\cos^{-1}\left(\frac{r\cos\theta\pm1}{9}\right)$ 处的 $(9\cos\phi,9\sin\phi)$。故对特定值 $\theta$，$\overline{PQ}$ 与 $\Delta$ 相交的概率为 $\frac1\pi f(r,\theta)$，其中定义
+\[
+f(r,\theta)=\cos^{-1}\left(\frac{r\cos\theta-1}{9}\right)-\cos^{-1}\left(\frac{r\cos\theta+1}{9}\right).
+\]
+
+若现在让 $\theta$ 在 $(-\pi/2,\pi/2]$ 中（均匀）变化，发现 $\overline{PQ}$ 与 $\Delta$ 相交的总体概率为
+\[
+P(r)=\frac1{\pi^{2}}\int_{-\pi/2}^{\pi/2}f(r,\theta)\,d\theta.
+\]
+函数 $P(r)$ 可微且
+\[
+P'(r)=\frac1{\pi^{2}}\int_{-\pi/2}^{\pi/2}\frac{\partial f(r,\theta)}{\partial r}\,d\theta.
+\]
+现
+\begin{align*}
+\frac{\partial f(r,\theta)}{\partial r}&=(\cos\theta)\left((80-2r\cos\theta-r^{2}\cos^{2}\theta)^{-1/2}\right.\\
+&\qquad\left.-(80+2r\cos\theta-r^{2}\cos^{2}\theta)^{-1/2}\right),
+\end{align*}
+它对 $\theta\in(-\pi/2,\pi/2)$ 在 $r=0$ 时为零、对 $r>0$ 严格为正（译注：原文把 $\theta$ 一律误作 $t$。）由此 $P'(0)=0$ 且对 $r\in(0,8]$ 有 $P'(r)>0$，故 $P(r)$ 在 $r=0$ 时最小。（译注：原文误作 $P'(r)<0$，与前一断言及结论矛盾。）
+
+\noindent\textbf{解法二：}（基于 Elliott Liu、Bjorn Poonen、Linus Tang 与 Allen Wang 的想法）可把解法一的第一段理解为把原问题化归为如下断言：给定相距为 $2$ 的两条平行线，二者都与半径为 $9$ 的圆相交，则圆上落在两线之间的两段全等弧中，任一段的长度在两平行线的正中线穿过圆心时取最小值。
+
+为说明这一点，注意圆的劣弧长度是连接该弧两个端点的弦长的严格递增函数。此处的弦连接两条给定平行线上的点，故两点间的距离在它们是一条垂直于两线的线段的端点时取最小值；而上述情形正是这样达到的。
+
+\section*{A--6}\label{sol:2024A6}\qquad{\small（见试题第 \pageref{prob:2024A6} 页）}
+行列式等于 $10^{n(n-1)/2}$。计算相应于一般幂级数
+\[
+f(x):=\sum_{n=1}^{\infty}c_{n}x^{n},\qquad c_{1}=1
+\]
+的系数的行列式，其关联连分数为
+\[
+\frac{a_{0}}{x^{-1}+b_{0}+\frac{a_{1}}{x^{-1}+b_{1}+\cdots}},\qquad a_{0}=1.
+\]
+若用 $a_{n+1}=0$ 截断，得有理函数，可写为 $\frac{A_{n}(x^{-1})}{B_{n}(x^{-1})}$，其中 $A_{n}(x),B_{n}(x)$ 由初始条件
+\[
+A_{-1}(x)=1,\ A_{0}(x)=0,\quad B_{-1}(x)=0,\ B_{0}(x)=1
+\]
+与递推
+\begin{align*}
+A_{n+1}(x)&=(x+b_{n})A_{n}(x)+a_{n}A_{n-1}(x)\qquad(n>0)\\
+B_{n+1}(x)&=(x+b_{n})B_{n}(x)+a_{n}B_{n-1}(x)\qquad(n>0)
+\end{align*}
+确定。由于每次额外截断多覆盖幂级数的两个系数，有
+\[
+\frac{A_{n}(x^{-1})}{B_{n}(x^{-1})}=f(x)+O(x^{2n+1}),
+\]
+或等价地（因 $B_{n}(x)$ 是 $n$ 次首一多项式）
+\begin{equation}\label{eq:convergent}
+f(x)B_{n}(x^{-1})-A_{n}(x^{-1})=O(x^{n+1}).
+\end{equation}
+
+现用\textit{正交多项式}的语言重新解释。对多项式 $P(x)=\sum_{i}P_{i}x^{i}$，定义
+\[
+\int_{\mu}P(x)=\sum_{i}P_{i}c_{i+1};
+\]
+则 \eqref{eq:convergent}（取 $n:=i$）中 $x^{i+1}$ 的系数为零意味着
+\[
+\int_{\mu}x^{i}B_{j}(x)=0\qquad(j<i).
+\]
+展开 $0=\int_{\mu}x^{i-1}B_{i+1}(x)$ 用递推，推出 $\int_{\mu}x^{i}B_{i}(x)+a_{i}\int_{\mu}x^{i-1}B_{i-1}(x)=0$，故
+\[
+\int_{\mu}x^{i}B_{i}(x)=(-1)^{i}a_{1}\cdots a_{i}.
+\]
+推出
+\begin{equation}\label{eq:orthogonality}
+\int_{\mu}B_{i}(x)B_{j}(x)=\begin{cases}0&i\ne j\\(-1)^{i}a_{1}\cdots a_{i}&i=j.\end{cases}
+\end{equation}
+换言之，若 $U$ 是 $U_{ij}$ 为 $B_{i}(x)$ 中 $x^{j}$ 的系数的 $n\times n$ 矩阵，则 $UAU^{t}$ 是对角矩阵 $D$，其对角元为 $D_{i,i}=(-1)^{i-1}a_{1}\cdots a_{i-1}$（$i=1,\dots,n$）。由于 $U$ 是幂幺矩阵，其行列式为 $1$；结论：
+\[
+\det(A)=\det(D)=(-1)^{n(n-1)/2}a_{1}^{n-1}\cdots a_{n-1}.
+\]
+
+现回到题中给出的序列 $\{c_{n}\}$，对它
+\[
+f(x)=\frac{1-3x-\sqrt{1-14x+9x^{2}}}{4}.
+\]
+对
+\[
+g(x):=\frac{1-7x-\sqrt{1-14x+9x^{2}}}{2x},
+\]
+有
+\[
+f(x)=\frac1{x^{-1}-5-g(x)},\quad g(x)=\frac{10}{x^{-1}-7-g(x)}.
+\]
+这意味着连分数最终周期；特别 $a_{1}=a_{2}=\cdots=-10$。代入 $\det(A)$ 的一般公式即得所求结果。
+
+\noindent\textbf{重述.}（Bjorn Poonen 建议）给定形式 Laurent 级数 $\alpha=\sum_{i}a_{i}x^{i}$，定义矩阵 $H_{n}(\alpha)=(a_{i+j-1})_{i,j=1}^{n}$ 与行列式 $h_{n}(\alpha)=\det H_{n}(\alpha)$。则可由下列引理重新得到这些行列式的值。
+
+\begin{lemma*}
+设 $\alpha=\sum_{i=1}^{\infty}a_{i}x^{i}$ 是满足 $a_{1}=1$ 的形式幂级数（译注：原文误作``满足 $a_{i}=1$''。）由 $\alpha^{-1}=x^{-1}-\beta$ 定义幂级数 $\beta$。则对所有 $n\ge1$ 有 $h_{n}(\alpha)=h_{n-1}(\beta)$。
+\end{lemma*}
+\begin{proof}
+对 $m\ge2$，比较等式 $x^{-1}\alpha=\alpha\beta+1$ 中 $x^{m}$ 的系数，得
+\[
+a_{m+1}=\sum_{r=1}^{m}a_{r}b_{m-r}.
+\]
+现对 $H_{n}(\alpha)$ 作若干行列约化而不改变其行列式。从 $H_{n}(\alpha)$ 出发，对 $i=n,n-1,\dots,2$ 依次，对 $k=1,\dots,i-1$ 把 $b_{i-1-k}$ 倍的第 $k$ 行从第 $i$ 行中减去。利用上述递推关系，所得矩阵 $M=(m_{ij})$ 对 $i\ge2$ 满足
+\begin{align*}
+m_{ij}&=a_{i+j-1}-\sum_{k=1}^{i-1}a_{j+k-1}b_{i-1-k}\\
+&=\sum_{r=1}^{j-1}a_{r}b_{i+j-2-r}.
+\end{align*}
+特别地，对 $i\ge2$ 有 $m_{i1}=0$。
+
+再从 $M$ 出发，对 $j=2,\dots,n-1$ 依次，对 $k=j+1,\dots,n$ 把 $a_{k-j+1}$ 倍的第 $j$ 列从第 $k$ 列中减去（译注：原文误作``从第 $i$ 列中减去''。）所得矩阵的第一列为 $(1,0,\dots,0)$，而划去它的第一行与第一列后剩下 $H_{n-1}(\beta)$，即得所断等式。
+\end{proof}
+
+\noindent\textbf{注：}若矩阵 $A$ 的 $(i,j)$ 项只依赖于 $i+j$，则称 $A$ 为\emph{Hankel 矩阵}。上述用连分数计算 Hankel 矩阵行列式的方法，改编自：H.S. Wall，《Analytic Theory of Continued Fractions》，定理 50.1 与 51.1。
+
+同样的分析表明：若定义序列 $\{c_{n}\}_{n=1}$ 为 $c_{1}=1$ 且
+\[
+c_{n}=ac_{n-1}+b\sum_{i=1}^{n-1}c_{i}c_{n-i}\qquad(n>1),
+\]
+则对所有 $n>0$ 有 $a_{n}=-ab-b^{2}$、$b_{n}=-a-2b$，故
+\[
+\det(A)=(ab+b^{2})^{n(n-1)/2};
+\]
+题中所给的正是 $a=3$、$b=2$ 的情形。$a=0$、$b=1$ 的情形给出 Catalan 数的序列；$a=1$、$b=1$ 的情形给出 Schr\"oder 数（OEIS 序列 A006318）。
+
+组合学中还有若干有趣的 Hankel 行列式的其他情形。相关的综述可参见：A. Junod，《Hankel determinants and orthogonal polynomials》，\textit{Expositiones Mathematicae} \textbf{21}（2003），63--74。
+
+\section*{B--1}\label{sol:2024B1}\qquad{\small（见试题第 \pageref{prob:2024B1} 页）}
+这当且仅当 $n$ 为奇数且 $k=(n+1)/2$ 时可能。
+
+先检查这些条件是必要的。若数对 $(a_{1},b_{1}),\dots,(a_{n},b_{n})$ 为网格的方格、没有两个在同一行或同一列，则两个序列 $a_{1},\dots,a_{n}$ 与 $b_{1},\dots,b_{n}$ 每个都是 $\{1,\dots,n\}$ 的置换，故特别地和为 $1+\cdots+n=\frac{n(n+1)}2$。特别地，若选出的数是 $1,2,\dots,n$（按某顺序），则
+\begin{align*}
+\frac{n(n+1)}2&=\sum_{i=1}^{n}(a_{i}+b_{i}-k)\\
+&=\sum_{i=1}^{n}a_{i}+\sum_{i=1}^{n}b_{i}-\sum_{i=1}^{n}k\\
+&=\frac{n(n+1)}2+\frac{n(n+1)}2-nk
+\end{align*}
+化简得 $k=(n+1)/2$。
+
+再检查这些条件是充分的。为此只需观察序列
+\begin{gather*}
+\left(1,\frac{n+1}{2}\right),\left(2,\frac{n+3}{2}\right),\dots,\left(\frac{n+1}{2},n\right),\\
+\left(\frac{n+3}{2},1\right),\dots,\left(n,\frac{n-1}{2}\right)
+\end{gather*}
+的方格对应数
+\[
+1,3,\dots,n,2,\dots,n-1.
+\]
+下面以 $n=5,k=3$ 的情形说明；选出的元素用括号标出。
+\[
+\begin{pmatrix}
+-1&0&(1)&2&3\\
+0&1&2&(3)&4\\
+1&2&3&4&(5)\\
+(2)&3&4&5&6\\
+3&(4)&5&6&7
+\end{pmatrix}
+\]
+
+\section*{B--2}\label{sol:2024B2}\qquad{\small（见试题第 \pageref{prob:2024B2} 页）}
+不，不存在这样的序列。换言之，任何满足任意两个连续项互为伙伴的凸四边形序列都必须是有限的。
+
+\noindent\textbf{解法一：}
+
+\begin{lemma*}
+给定五个正实数 $a,b,c,d,K$，以 $a,b,c,d$（按此顺序）为边、面积为 $K$ 的凸四边形只有有限多个。
+\end{lemma*}
+\begin{proof}
+设 $PQRS$ 是凸四边形，其中 $\overline{PQ}=a$、$\overline{QR}=b$、$\overline{RS}=c$、$\overline{SP}=d$。则 $PQRS$ 的同余类由对角线长 $f:=\overline{PR}$ 唯一确定。且随 $f$ 增大，角 $\angle RPQ$ 与 $\angle RPS$ 都严格递减，故 $\angle SPQ$ 递减；由同样逻辑，$\angle QRS$ 递减。
+
+其次回顾\textit{Bretschneider 公式}：对 $s=(a+b+c+d)/2$，
+\[
+K^{2}=(s-a)(s-b)(s-c)(s-d)-abcd\cos^{2}\frac{\angle SPQ+\angle QRS}{2}.
+\]
+故固定 $K$ 也固定 $\cos^{2}\frac{\angle SPQ+\angle QRS}{2}$，从而把 $\angle SPQ+\angle QRS$ 限制为两个值之一。由前一段，这给三角形至多留下两个可能同余类。
+\end{proof}
+
+\noindent\textbf{注：}引理有各种可能的证明；例如，这里给出一个用直角坐标的证明。先指定
+\[
+P=(0,0),\qquad Q=(a,0).
+\]
+对另外两点 $R=(x,y)$、$S=(z,w)$，条件 $\overline{QR}=b$、$\overline{SP}=d$ 分别把 $R$ 与 $S$ 限制在圆
+\[
+(x-a)^{2}+y^{2}=b^{2},\qquad z^{2}+w^{2}=d^{2}
+\]
+上。由于要得到凸四边形，不失一般性可设 $y,w>0$。四边形面积为 $\frac12a(y+w)$，它也是要固定的；故可把 $w$ 视为 $y$ 的函数（可能需要把 $y$ 限制在使 $w>0$ 的范围内）。把 $R$ 与 $S$ 所在的半圆各分成两段弧之后，还可把 $x$ 与 $z$（译注：原文误作``$x$ 与 $w$''。）视为 $y$ 的函数。现只需注意 $\overline{RS}^{2}=(z-x)^{2}+(w-y)^{2}$ 是 $y$ 的非恒定代数函数，故它只可能有限多次取到任何给定的值。
+
+回到原序列，注意序列中任意两个连续四边形有相同面积与相同无序边长列表。后者作为有序列表最多有六种方式（差循环平移）；对每种，我们的序列中具有该面积与该有序边长列表的不同四边形同余类只能有有限多个。推出序列必须有限。
+
+\noindent\textbf{解法二：}设 $ABCD$ 是序列中的第一个四边形。由于四边形凸，对角线 $\overline{AC}$ 与 $\overline{BD}$ 相交。特别它们不平行，故其垂直平分线也不平行；设 $O$ 是两平分线的交点。
+
+断言点 $O$ 在序列中始终固定，距离 $OA,OB,OC,OD$ 亦然。为看这点，对题中描述的两个伙伴验证：对角线 $\overline{BD}$ 关于 $\overline{AC}$ 的垂直平分线反射，故其垂直平分线也随之反射；$O$ 是 $\overline{BD}$ 的垂直平分线上被反射固定的唯一点。特别地，线段 $\overline{OD}$ 与 $\overline{OE}$ 关于 $\overline{AC}$ 的垂直平分线互为镜像，故长度相等。
+
+如第一解所述，四边形的无序边长列表在序列中也不变。故三角形 $\triangle OAB,\triangle OBC,\triangle OCD,\triangle ODA$ 每个的无序边长列表被限制在有限集合内；每个这样的列表唯一确定对应三角形的无向同余类、并把有向同余类限制为两种可能。给定四个三角形的有向同余类，可重建四边形 $ABCD$（直至有向同余，甚至直至绕 $O$ 旋转）；这证明序列必须有限。
+
+\section*{B--3}\label{sol:2024B3}\qquad{\small（见试题第 \pageref{prob:2024B3} 页）}
+\noindent\textbf{解法一：}（Bjorn Poonen 给出）设 $\tan^{-1}:\RR\to(-\frac{\pi}{2},\frac{\pi}{2})$ 是反正切函数的主支，令 $t(x):=x-\tan^{-1}(x)$。则 $t(0)=0$ 且
+\[
+\frac{dt}{dx}=1-\frac1{1+x^{2}}=\frac{x^{2}}{1+x^{2}}>0\qquad(x\ne0),
+\]
+故 $t(x)$ 严格递增。有 $\tan x=x$ 当且仅当对某个 $n\in\ZZ$ 有 $x=\tan^{-1}x+n\pi$；由前述分析推出 $r_{n}$ 是 $t(x)=n\pi$ 的唯一解。
+
+设 $x(t)$ 是 $t(x)$ 的反函数，使 $r_{n}=x(n\pi)$。计算得
+\begin{align*}
+\frac{dx}{dt}-1&=\frac1{dt/dx}-1=\frac1{x^{2}}\\
+\frac{dx}{dt}-1-\frac1{t^{2}}&=\frac1{x^{2}}-\frac1{t^{2}}.
+\end{align*}
+由此推出 $x(t)-t$ 对 $t>0$（此时 $x(t)>0$）严格递增，$x(t)-t+\frac1t$ 对 $t>0$（此时 $\tan^{-1}(x(t))>0$ 故 $t<x(t)$）严格递减。在 $t=n\pi$ 与 $t=(n+1)\pi$ 处取值，得
+\begin{align*}
+r_{n}-n\pi&<r_{n+1}-(n+1)\pi\\
+r_{n}-n\pi+\frac1{n\pi}&>r_{n+1}-(n+1)\pi+\frac1{(n+1)\pi},
+\end{align*}
+正是所求不等式。
+
+\noindent\textbf{解法二：}定义函数
+\[
+f(x):=\tan x-x.
+\]
+则 $f'(x)=\tan^{2}x$。对 $k$ 归纳可见，$f^{(k)}(x)$ 是 $\tan x$ 的 $k+1$ 次多项式，首项系数为 $k!$ 且所有系数非负。特别地，在每个区间
+\[
+I_{n}:=\left(n\pi,n\pi+\frac{\pi}{2}\right)\qquad(n=0,1,\dots)
+\]
+上 $\tan x$ 为正，故对每个 $k\ge1$，$f^{(k)}(x)$ 为正；把 $k$ 换成 $k+1$，推出对每个 $k\ge0$，$f^{(k)}(x)$ 在 $I_{n}$ 上严格递增。
+
+现更仔细地分析 $I_{n}$ 上的 $f$。当 $x\to n\pi^{+}$（$n>0$）时，$f(x)$ 趋于 $f(n\pi)=-n\pi<0$；相反，当 $x\to0^{+}$ 时，$f(x)$ 经正值趋于 $0$。两种情形下，当 $x\to(n\pi+\frac{\pi}{2})^{-}$ 时都有 $f(x)\to\infty$。由于 $f(x)$ 在 $I_{n}$ 上严格递增，由介值定理推出：
+\begin{itemize}
+\item $f(x)$ 在 $I_{0}$ 中没有零点；
+\item 对 $n>0$，$f(x)$ 在 $I_{n}$ 中有唯一零点。
+\end{itemize}
+又由于 $f(x)$ 在 $I_{n}$ 与 $I_{n+1}$ 之间也没有零点（它在那里只取负值），推出
+\[
+n\pi<r_{n}<n\pi+\frac{\pi}{2}.
+\]
+这已足以证明所断的下界：由于 $f(r_{n}+\pi)=-\pi<0$ 且 $f$ 在 $I_{n+1}$ 上严格递增，量 $\delta:=r_{n+1}-(r_{n}+\pi)$ 为正。
+
+为证上界，注意对 $k\ge1$ 与 $0<x<n\pi+\frac{\pi}{2}-r_{n}$，有
+\begin{align*}
+f^{(k)}(r_{n}+\pi+x)&\ge f^{(k)}(r_{n}+\pi)=f^{(k)}(r_{n})\\
+&\ge k!\,r_{n}^{k+1}>k!\,n^{k+1}\pi^{k+1}.
+\end{align*}
+对每个 $k\ge2$，可应用带余项的泰勒定理推出：对上述范围内的 $x$，
+\[
+f(r_{n}+\pi+x)\ge f(r_{n}+\pi)+\sum_{i=1}^{k}f^{(i)}(r_{n}+\pi)\frac{x^{i}}{i!}.
+\]
+令 $k\to\infty$ 取极限，得
+\begin{align*}
+f(r_{n}+\pi+x)&\ge f(r_{n}+\pi)+\sum_{i=1}^{\infty}f^{(i)}(r_{n}+\pi)\frac{x^{i}}{i!}\\
+&>-\pi+\sum_{i=1}^{\infty}n^{i+1}\pi^{i+1}x^{i}\\
+&>-\pi+\frac{n^{2}\pi^{2}x}{1-n\pi x};
+\end{align*}
+取 $x=\delta$ 得
+\[
+0>-\pi+n\pi\left(\frac1{1-n\pi\delta}-1\right),
+\]
+从而 $\delta<\frac1{n(n+1)\pi}$，正如所求。
+
+\noindent\textbf{注：}证明中藏着一个细微之处：若先把有限和界定为
+\[
+f(r_{n}+\pi+x)>-\pi+\sum_{i=1}^{k}n^{i+1}\pi^{i+1}x^{i}
+\]
+再令 $k\to\infty$ 取极限，严格不等式并不能保持。绕过这一困难的一种办法是：写出 $f''(r_{n})=2r_{n}+2r_{n}^{3}$，在下界中保留额外项 $r_{n}x^{2}$，令 $k\to\infty$ 取极限，然后再丢掉该额外项以恢复严格不等式。
+
+\noindent\textbf{注：}稍弱的不等式 $\delta<\frac1{n^{2}\pi}$ 可由不等式
+\[
+f'(r_{n}+\pi)=f'(r_{n})=\tan^{2}r_{n}=r_{n}^{2}>n^{2}\pi^{2}
+\]
+加中值定理立即得出。
+
+\noindent\textbf{注：}也可用正切的差角公式
+\[
+\tan(x-y)=\frac{\tan x-\tan y}{1+\tan x\tan y}
+\]
+（译注：原文误作和角公式 $\tan(x+y)=\frac{\tan x-\tan y}{1+\tan x\tan y}$。）比较 $r_{n+1}$ 与 $r_{n}+\pi$，从而得到所需的上界。即此时有
+\begin{align*}
+\delta&<\tan\delta=\frac{\tan r_{n+1}-\tan(r_{n}+\pi)}{1+\tan r_{n+1}\tan(r_{n}+\pi)}\\
+&=\frac{r_{n+1}-r_{n}}{1+r_{n}r_{n+1}}=\frac{\pi+\delta}{1+r_{n}r_{n+1}},
+\end{align*}
+从而
+\[
+\delta<\frac{\pi}{r_{n}r_{n+1}}<\frac{\pi}{(n\pi)((n+1)\pi)}=\frac1{(n^{2}+n)\pi}.
+\]
+
+\section*{B--4}\label{sol:2024B4}\qquad{\small（见试题第 \pageref{prob:2024B4} 页）}
+极限等于 $\frac{1-e^{-2}}{2}$。
+
+\noindent\textbf{解法一：}先把问题改写为马尔可夫链。设 $v_{k}$ 是第 $i$ 个分量为 $a_{n,k}=i$ 的概率的长 $n$ 列向量，使 $v_{0}$ 是向量 $(1,0,\dots,0)$。则对所有 $k\ge0$ 有 $v_{k+1}=Av_{k}$，其中 $A$ 是 $n\times n$ 矩阵，定义为
+\[
+A_{ij}=\begin{cases}\frac1n&\text{若 }i=j\\\frac{j-1}{n}&\text{若 }i=j-1\\\frac{n-j}{n}&\text{若 }i=j+1\\0&\text{其他情形。}\end{cases}
+\]
+设 $w$ 是行向量 $(1,\dots,n)$；则 $a_{n,k}$ 的期望值是 $1\times1$ 矩阵 $wv_{k}=wA^{k}v_{0}$ 的唯一元素。特别地 $E(n)=wA^{n}v_{0}$。
+
+计算 $A$ 的一些左特征向量。首先，
+\[
+w_{0}:=(1,\dots,1)
+\]
+满足 $w_{0}A=w_{0}$。其次，
+\begin{align*}
+w_{1}&:=(n-1,n-3,\dots,3-n,1-n)\\
+&=(n-2j+1:j=1,\dots,n)
+\end{align*}
+满足 $w_{1}A=\frac{n-2}{n}w_{1}$：$w_{1}A$ 的第 $j$ 个分量等于（译注：原文把左特征向量一律写作 $Aw_{0}$、$Aw_{1}$ 与 $Aw_{i}$。）
+\begin{align*}
+&\frac{j-1}{n}(n+3-2j)+\frac1n(n+1-2j)+\frac{n-j}{n}(n-1-2j)\\
+&=\frac{n-2}{n}(n-2j+1).
+\end{align*}
+同理，
+\[
+w=\frac{n+1}{2}w_{0}-\frac12w_{1};
+\]
+于是
+\begin{align*}
+\frac{E(n)}{n}&=\frac{n+1}{2n}w_{0}A^{n}v_{0}-\frac1{2n}w_{1}A^{n}v_{0}\\
+&=\frac{n+1}{2n}w_{0}v_{0}-\frac1{2n}\left(1-\frac2n\right)^{n}w_{1}v_{0}\\
+&=\frac{n+1}{2n}-\frac{n-1}{2n}\left(1-\frac2n\right)^{n}.
+\end{align*}
+取极限得
+\begin{align*}
+\lim_{n\to\infty}\frac{E(n)}{n}&=\frac12-\frac12\lim_{n\to\infty}\left(1-\frac2n\right)^{n}\\
+&=\frac12-\frac12e^{-2}.
+\end{align*}
+
+\noindent\textbf{注：}稍加努力可证 $A$ 的特征值为 $\frac{n-2j}{n}$（$j=0,\dots,n-1$），并可求出相应的左、右特征向量。特别地，也可（但复杂得多）把 $v_{0}$ 表示为右特征向量的线性组合，并由此计算 $A^{n}v_{0}$。
+
+\noindent\textbf{解法二：}用组合术语重释马尔可夫链。考虑一个由一盏红灯（初始点亮）加 $n-1$ 盏白灯（初始熄灭）组成的装置。反复执行如下操作：均匀随机选一盏灯。若它是红灯，不做任何事；否则把该灯从亮切换到灭或从灭切换到亮。经 $k$ 次这样的操作后，随机变量 $a_{n,k}$ 等于亮的灯数（含红灯）。
+
+则可通过逐盏求和计算 $a_{n,n}$ 的期望值。红灯无论怎样都贡献 $1$。每盏其他灯若被切换奇数次则贡献 $1$、偶数次则贡献 $0$，等价地贡献 $\frac12(1-(-1)^{j})$，其中 $j$ 是该灯被切换的次数。故红灯以外的每盏灯贡献
+\begin{align*}
+&n^{-n}\sum_{i=0}^{n}\frac12(1-(-1)^{i})\binom{n}{i}(n-1)^{n-i}\\
+&=\frac{n^{-n}}{2}\left(\sum_{i=0}^{n}\binom{n}{i}(n-1)^{n-i}-\sum_{i=0}^{n}(-1)^{i}\binom{n}{i}(n-1)^{n-i}\right)\\
+&=\frac{n^{-n}}{2}\left((1+(n-1))^{n}-(-1+(n-1))^{n}\right)\\
+&=\frac{n^{-n}}{2}(n^{2}-(n-2)^{n})\\
+&=\frac12-\frac12\left(1-\frac2n\right)^{n}.
+\end{align*}
+这随 $n\to\infty$ 趋于 $\frac{1-e^{-2}}{2}$。由于 $E(n)$ 等于 $n-1$ 倍此贡献加 $1$，$\frac{E(n)}{n}$ 趋于同一极限。
+
+\noindent\textbf{解法三：}比较取 $a_{n,0}=j$ 与取 $a_{n,0}=j+1$（$j\in\{1,\dots,n-1\}$）的效果。若 $m_{n,0}\in\{j,j+1\}$，则 $a_{n,1}$ 的两个值重合，此后各 $a_{n,k}$ 的值也随之重合；这以概率 $\frac2n$ 发生。否则 $a_{n,1}$ 的两个值相差 $1$，且同样的情形重现。
+
+迭代可见：两个序列以概率 $\left(\frac{n-2}{n}\right)^{n}$ 始终保持相差 $1$（且方向不变），否则它们会合。由此，把初值从 $j$ 换成 $j+1$ 使 $a_{n,n}$ 的期望值增加 $\left(\frac{n-2}{n}\right)^{n}$。
+
+现设 $c$ 是原设定（即 $a_{n,0}=1$）下 $a_{n,n}$ 的期望值。由对称性，若改从 $a_{n,0}=n$ 出发，期望值将从 $c$ 变为 $n+1-c$；另一方面，由上一段它将增加 $(n-1)\left(\frac{n-2}{n}\right)^{n}$。故推出
+\[
+c=\frac12\left(n+1-(n-1)\left(\frac{n-2}{n}\right)^{n}\right),
+\]
+由此同上即得所断极限。
+
+\section*{B--5}\label{sol:2024B5}\qquad{\small（见试题第 \pageref{prob:2024B5} 页）}
+为方便，把问题扩展为允许 $k,m$ 取非负值。
+
+\noindent\textbf{解法一：}设 $R(n,k)$ 表示 $\{1,...,n\}$ 中允许重复的、大小为 $k$ 的子集个数。``棍与石''论证表明
+\[
+R(n,k)=\binom{n+k-1}{k}:
+\]
+这些子集与 $k$ 根（无标记）棍与 $z-1$ 颗（无标记）石的线性排列双射，其中通过数每根棍左边的石头数恢复子集。
+
+设 $f_{k,m}(n):=\sum_{z=1}^{n}R(z,k)R(z,m)$。已知对任何正整数 $k$，不大于 $n$ 的所有正整数 $k$ 次幂之和是 $n$ 的多项式（由 Faulhaber 公式用 Bernoulli 数显式给出）；故 $f_{k,m}(n)$ 是 $n$ 的多项式。要证此多项式有非负系数。
+
+用二项式系数的递推，得
+\begin{align*}
+R(n,k)R(n,m)&=f_{k,m}(n)-f_{k,m}(n-1)\\
+&=\sum_{z=1}^{n}\left(R(z,k)R(z,m)-R(z-1,k)R(z-1,m)\right)\\
+&=\sum_{z=1}^{n}\left(R(z,k-1)R(z,m)+R(z-1,k)R(z,m-1)\right)\\
+&=\sum_{z=1}^{n}\left(R(z,k-1)R(z,m)+(R(z,k)-R(z,k-1))R(z,m-1)\right)\\
+&=f_{k-1,m}(n)+f_{k,m-1}(n)-f_{k-1,m-1}(n).
+\end{align*}
+由后一方程（把指标 $m$ 换成 $m+1$）推出
+\begin{equation}\label{eq:summation recurrence}
+f_{k,m}(n)=R(n,k)R(n,m+1)+f_{k-1,m}(n)-f_{k-1,m+1}(n);
+\end{equation}
+这可通过对 $\sum_{z=1}^{n}R(z,k)R(z,m)$ 应用 Abel 求和（分部求和）恢复。
+
+用 \eqref{eq:summation recurrence}，可对 $k$ 归纳计算 $f_{k,m}$：前几个值得
+\begin{align*}
+f_{0,m}(n)&=R(n,m+1)\\
+f_{1,m}(n)&=R(n,1)R(n,m+1)+R(n,m+1)-R(n,m+2)\\
+&=R(n,m+1)((m+1)n+1)/(m+2)\\
+&=R(n,m+1)\frac{R(m+1,1)R(n,1)+1}{m+2}
+\end{align*}
+类似地
+\begin{align*}
+f_{2,m}(n)&=R(n,m+1)(R(m+1,2)R(n,2)+R(m+1,1)R(n,1)\\
+&\quad+R(m+1,0)R(n,0))/R(m+2,2).
+\end{align*}
+这引导我们猜想
+\begin{equation}\label{eq:summation formula}
+f_{k,m}(n)=\frac{R(n,m+1)}{R(m+2,k)}\sum_{i=0}^{k}R(m+1,i)R(n,i),
+\end{equation}
+对 $k$ 归纳证明。基情形 $k=0$ 显然；给定 $k$ 换成 $k-1$ 的 \eqref{eq:summation formula}，应用 \eqref{eq:summation recurrence} 得
+\begin{align*}
+&f_{k,m}(n)\\
+&=R(n,k)R(n,m+1)+\frac{R(n,m+1)}{R(m+2,k-1)}\sum_{i=0}^{k-1}R(m+1,i)R(n,i)\\
+&\quad-\frac{R(n,m+2)}{R(m+3,k-1)}\sum_{i=0}^{k-1}R(m+2,i)R(n,i)\\
+&=\frac{R(n,m+1)}{R(m+2,k)}\sum_{i=0}^{k}R(m+1,i)R(n,i)
+\end{align*}
+恰给出 \eqref{eq:summation formula}。
+
+由于 $R(n,i)=n(n+1)(n+2)\cdots(n+i-1)/i!$ 显然对所有 $i$ 有正系数，显式公式 \eqref{eq:summation formula} 推出 $f_{k,m}(n)$ 对所有 $k,m$ 也有正系数。
+
+\noindent\textbf{解法二：}（一位匿名 Putnam 参与者给出）如第一解，推出 $f_{k,m}(n)$ 是满足 $f_{k,m}(0)=0$、$f_{k,m}(n)-f_{k,m}(n-1)=R(n,k)R(n,m)$ 的 $k+m+1$ 次 $n$ 多项式。由于对 $n\gg0$ 有 $f_{k,m}(n)>0$，此多项式有正首项系数。为证它有非负系数，只需证更强断言：$f_{k,m}(x)$ 的根都实且非正，因为那将推出 $f_{k,m}(x)=c\prod_{j=0}^{k+m}(x+r_{j})$（$r_{j}\ge0$）。
+
+由于 $R(n,m)$ 在 $m=0,-1,\dots,-m+1$ 处为零，推出 $f_{k,m}(n)$ 在 $n=0,-1,\dots,-m$ 处为零。故 $f_{k,m}(x)$ 可写为 $x(x+1)\cdots(x+m)Q(x)$（$Q(x)$ 是 $k$ 次多项式），只需检查 $Q(x)$ 有 $k$ 个互异负实根。
+
+由等式 $f_{k,m}(n)-f_{k,m}(n-1)=R(n,k)R(n,m)$，代入 $Q(x)$ 并约去公因子得
+\[
+(x+m)Q(x)-(x-1)Q(x-1)=\frac1{m!}R(x,k).
+\]
+依次代入 $x=0,-1,\dots,-k+1$，得
+\[
+Q(-j)=-\frac{j+1}{m-j}Q(-j-1)\quad(j=0,\dots,k-1).
+\]
+特别地，若 $Q(0),\dots,Q(-k)$ 中任何一个为零，则它们全为零，$Q$ 对其次数而言有太多根。故 $Q(0),\dots,Q(-k)$ 都非零且符号交替。由介值定理，$Q$ 在区间 $(-j-1,-j)$（$j=0,\dots,k-1$）中各有根 $r_{j}$；证明完成。
+
+\section*{B--6}\label{sol:2024B6}\qquad{\small（见试题第 \pageref{prob:2024B6} 页）}
+断言对 $c=-\frac12$ 成立。设 $t:=1/(1-x)$，则 $x=1-1/t$ 且
+\[
+-\frac1t-\frac1{t^{2}}\le\log x\le-\frac1t.
+\]
+设 $m:=\lfloor t\rfloor$。下列论证中，$c$ 表示某个不依赖 $n,t$ 的正常数，但每次出现可取不同值。
+
+先假设 $a>-\frac12$。则
+\begin{align*}
+F_{a}(x)e^{-t}&=\sum_{n=1}^{\infty}n^{a}e^{2n-t}x^{n^{2}}\\
+&\ge\sum_{n=1}^{\infty}n^{a}e^{2n-t-n^{2}/t-n^{2}/t^{2}}\\
+&=\sum_{n=1}^{\infty}n^{a}e^{-n^{2}/t^{2}}e^{-t(1-n/t)^{2}}.
+\end{align*}
+若把和限制在范围 $t<n<t+\sqrt t$，可把求和项从下方界定为 $ct^{a}$；则有 $F_{a}(x)e^{-t}>ct^{a+1/2}$，这随 $t\to\infty$ 趋于 $\infty$。
+
+再假设 $a<-\frac12$。则
+\begin{align*}
+F_{a}(x)e^{-t}&=\sum_{n=1}^{\infty}n^{a}e^{2n-t}x^{n^{2}}\\
+&\le\sum_{n=1}^{\infty}n^{a}e^{-t(1-n/t)^{2}}.
+\end{align*}
+固定满足 $a+\epsilon<-\frac12$ 的 $\epsilon>0$。对满足 $t-t^{1/2+\epsilon}<n<t+t^{1/2+\epsilon}$ 的求和项，可把求和项从上方界定为 $ct^{a}$；此范围的和于是被 $ct^{a+1/2+\epsilon}$ 主导。对满足 $n<t-t^{1/2+\epsilon}$ 的求和项，可把求和项界定为 $n^{a}e^{-t^{2\epsilon}}$；此范围的和于是被 $te^{-t^{2\epsilon}}$ 主导。对满足 $n>t-t^{1/2+\epsilon}$ 的求和项，可再次把求和项界定为 $n^{a}e^{-t^{2\epsilon}}$；此范围的和于是被 $ct^{a+1}e^{-t^{2\epsilon}}$ 主导。由于三个界都随 $t\to\infty$ 趋于 $0$，$F_{a}(x)e^{-t}$ 也随之趋于 $0$。
