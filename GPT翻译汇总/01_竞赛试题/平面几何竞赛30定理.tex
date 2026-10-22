@@ -1,0 +1,1810 @@
+% !TeX program = xelatex
+% 初次编译三次并确认目录稳定：xelatex -interaction=nonstopmode geometry30_tikz.tex
+% 单文件文稿；全部配图为内嵌TikZ，不调用外部图像或数据文件。
+% 字体：自动选择 Fandol宋体、Noto Serif CJK SC 或 SimSun。
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{FandolSong-Regular}{
+  \setmainfont{FandolSong-Regular}[BoldFont=FandolSong-Bold,ItalicFont=FandolKai-Regular]
+}{\IfFontExistsTF{Noto Serif CJK SC}{
+  \setmainfont{Noto Serif CJK SC}[AutoFakeBold=2,AutoFakeSlant=.15]
+}{\IfFontExistsTF{SimSun}{
+  \setmainfont{SimSun}[AutoFakeBold=2,AutoFakeSlant=.15]
+}{\errmessage{Install Fandol fonts or Noto Serif CJK SC or SimSun}}}}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage[margin=22mm,headheight=17pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage{fancyhdr,titlesec,needspace,longtable,booktabs,array}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={平面几何竞赛三十定理：欧氏公理、严格证明与TikZ图解},pdfauthor={几何定理专题},pdfsubject={黑白TikZ图解；30个平面几何定理}}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{5pt plus 1pt}
+\linespread{1.22}
+\setlength{\abovedisplayskip}{8pt plus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt}
+\emergencystretch=2em
+\widowpenalty=10000 \clubpenalty=10000
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 平面几何竞赛三十定理}
+\fancyhead[R]{\small 欧氏公理 · 黑白图解}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\titleformat{\section}{\Large\bfseries}{\thesection\quad}{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\titlespacing*{\subsection}{0pt}{10pt}{5pt}
+\tikzset{
+ main/.style={draw=black,line width=.75pt,line cap=round,line join=round},
+ thin/.style={draw=black,line width=.38pt,line cap=round,line join=round},
+ aux/.style={draw=black,line width=.45pt,dash pattern=on 2.5pt off 2pt},
+ result/.style={draw=black,line width=.95pt,dash pattern=on 6pt off 2pt on .8pt off 2pt},
+ image/.style={draw=black,line width=.7pt,dash pattern=on 6pt off 3pt},
+ circ/.style={draw=black,line width=.6pt},
+ circB/.style={draw=black,line width=.6pt,dash pattern=on 6pt off 2.6pt},
+ circC/.style={draw=black,line width=.65pt,dash pattern=on .7pt off 2.1pt,line cap=round},
+ circD/.style={draw=black,line width=.55pt,dash pattern=on 5pt off 2pt on .7pt off 2pt on .7pt off 2pt},
+ inv/.style={draw=black,line width=.55pt,dash pattern=on .7pt off 2.1pt,line cap=round},
+ geommark/.style={draw=black,line width=.4pt,line cap=round,line join=round}
+}
+\newcommand{\proofend}{\hfill$\square$\par}
+% 每页浅灰文字水印；置于背景层，正文与几何线型保持黑色。
+\AddToHook{shipout/background}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=35,text=black!10,font=\fontsize{42}{50}\selectfont,
+      inner sep=0pt] at (current page.center) {三千弱水杂谈};
+  \end{tikzpicture}%
+}
+
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\draw[black,line width=.5pt] ($(current page.north west)+(18mm,-18mm)$) rectangle ($(current page.south east)+(-18mm,18mm)$);
+\draw[black,line width=1.3pt] ($(current page.north west)+(18mm,-18mm)$)--($(current page.north west)+(48mm,-18mm)$);
+\end{tikzpicture}
+\centering
+\vspace*{11mm}
+{\fontspec{Latin Modern Roman}\fontsize{12}{14}\selectfont GEOMETRY\quad /\quad 30 THEOREMS\par}
+\vspace{12mm}
+{\fontsize{30}{40}\selectfont\bfseries 平面几何竞赛\par}
+\vspace{3mm}
+{\fontsize{36}{46}\selectfont\bfseries 三十定理\par}
+\vspace{8mm}
+{\large 欧氏公理\quad 严格证明\quad TikZ图解\par}
+\vspace{9mm}
+\rule{55mm}{.5pt}
+\vspace{9mm}
+
+
+\begin{tikzpicture}[x=1.06849788cm,y=1.06849788cm]
+\draw[circ] (0.0000000000,0.0000000000) circle[radius=2.1000000000];
+\draw[main] (-0.5435199947,2.0284442352) -- (-1.4849242405,-1.4849242405) -- (1.8186533479,-1.0500000000) -- cycle;
+\draw[aux] (2.0920088660,0.1830270598) -- (-0.8283273311,0.9655287854);
+\draw[thin] (-0.3740672305,2.6608505608) -- (-1.6543770047,-2.1173305661);
+\draw[geommark] (-0.7027569737,0.9318823095) -- (-0.7364034496,0.8063119521) -- (-0.8619738070,0.8399584280);
+\draw[aux] (2.0920088660,0.1830270598) -- (2.2469171274,-0.9936180038);
+\draw[thin] (-2.0795682064,-1.5632106038) -- (2.4132973139,-0.9717136367);
+\draw[geommark] (2.2299487224,-0.8647301718) -- (2.1010608904,-0.8816985768) -- (2.1180292954,-1.0105864088);
+\draw[aux] (2.0920088660,0.1830270598) -- (1.3244499591,-0.4059416043);
+\draw[thin] (2.2438445496,-1.6041199623) -- (-0.9687111964,2.5825641975);
+\draw[geommark] (1.4275858934,-0.3268026186) -- (1.3484469076,-0.2236666843) -- (1.2453109733,-0.3028056701);
+\draw[result] (-1.3818713336,1.3181752075) -- (2.8004611299,-1.3462644259);
+\filldraw[draw=black,fill=black] (-0.5435199947,2.0284442352) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=black] (-1.4849242405,-1.4849242405) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$B$};
+\filldraw[draw=black,fill=black] (1.8186533479,-1.0500000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$C$};
+\filldraw[draw=black,fill=black] (2.0920088660,0.1830270598) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$P$};
+\filldraw[draw=black,fill=black] (-0.8283273311,0.9655287854) circle[radius=1.55pt] node[above left,inner sep=2.5pt,font=\small] {$X$};
+\filldraw[draw=black,fill=black] (2.2469171274,-0.9936180038) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$Y$};
+\filldraw[draw=black,fill=black] (1.3244499591,-0.4059416043) circle[radius=1.55pt] node[right,inner sep=2.5pt,font=\small] {$Z$};
+\end{tikzpicture}
+
+
+\vfill
+{\small 数学竞赛专题讲义\quad ·\quad 黑白几何图解\par}
+\vspace{5mm}
+{\small 2026年10月\par}
+\vspace{9mm}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+
+
+
+\phantomsection\section*{阅读说明与黑白制图规范}
+\addcontentsline{toc}{section}{阅读说明与黑白制图规范}
+本讲义选取常见初高中教材正文之外的30个平面几何竞赛定理；不同教材的选修内容与拓展栏目可能涉及其中部分结论。反演的圆—直线变换、距离、保角、正交圆不变四项性质分别列为工具定理；其余内容覆盖圆、等角共轭、三角形特殊点及射影关联。
+
+\textbf{证明方法与基础。}以实数代数、线性代数与初等实分析为背景，采用下节给出的欧氏仿射—内积公理。三组公理分别描述仿射、度量与次序结构。基础引理建立坐标、有向角、圆与三角形的常用关系；30个定理的证明采用坐标、向量、复数及射影方法。
+
+\textbf{配图约定。}每图展示一个满足定理条件的非退化实例，坐标保留十位小数。数学证明独立于绘图舍入。除注明的多面板图外，同一图的横纵坐标采用相同单位；多面板图各自等比例缩放。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[main] (0,0)--(1.8,0); \node[anchor=west] at (2,0) {主要边、切线：实线};
+\draw[aux] (0,-.55)--(1.8,-.55); \node[anchor=west] at (2,-.55) {辅助线、垂线：短虚线};
+\draw[result] (0,-1.1)--(1.8,-1.1); \node[anchor=west] at (2,-1.1) {结论直线：点划线};
+\draw[circB] (0,-1.65)--(1.8,-1.65); \node[anchor=west] at (2,-1.65) {第二圆或反演像：长虚线};
+\draw[circC] (0,-2.2)--(1.8,-2.2); \node[anchor=west] at (2,-2.2) {第三圆或反演圆：点线};
+\draw[circD] (0,-2.75)--(1.8,-2.75); \node[anchor=west] at (2,-2.75) {第四圆：双点划线};
+\fill (0,-3.3) circle(1.6pt); \filldraw[fill=white] (.65,-3.3) circle(1.6pt);
+\node[anchor=west] at (2,-3.3) {实心点：原点；空心点：像点或切点};
+\end{tikzpicture}
+\end{center}
+图例是默认规则；个别图中不同对象需要重新分配线型时，以图下注释为准。所有几何线与点均为黑色，不使用颜色对比，也不以灰色填充掩盖交叉关系。辅助圆也是真实圆，线型改变不会改变其几何形状。
+
+\clearpage
+\phantomsection\section*{三组公理与基础引理}
+\addcontentsline{toc}{section}{三组公理与基础引理}
+\subsection*{A1：二维实仿射结构}
+点集非空，存在二维实向量空间 $V$ 及其在点集上的自由且传递的平移作用。明确地，对每点 $P$ 和每个 $v\in V$ 有唯一点 $P+v$，满足
+\[P+0=P,\qquad (P+u)+v=P+(u+v),\]
+且对任意两点 $P,Q$，有唯一 $v$ 使 $Q=P+v$，记作 $v=Q-P$。因此选定一个原点就把全部点与 $V$ 一一对应。直线定义为
+\[\ell=P+\mathbb Rv\quad(v\ne0).\]
+这给出两点确定直线、平行线的唯一性以及仿射运算。它是实欧氏平面的坐标化公理形式，不是将待证的共线定理预先假设。
+\subsection*{A2：欧氏度量}
+$V$ 上给定对称正定双线性形式 $\langle u,v\rangle$。距离定义为 $PQ=\sqrt{\langle Q-P,Q-P\rangle}$；垂直定义为内积等于零；圆定义为与一个定点等距的点集。
+选取非零向量归一化为 $e_1$，再将不平行于它的向量减去在 $e_1$ 上的投影并归一化为 $e_2$，得到正交单位基。由双线性性，
+\[\langle(x,y),(u,v)\rangle=xu+yv,\qquad |(x,y)|^2=x^2+y^2.\]
+所以勾股关系是这一公理形式的直接结论。对 $v\ne0$，在 $|u-tv|^2\ge0$ 中取 $t=\langle u,v\rangle/|v|^2$，得
+\[|\langle u,v\rangle|\le |u|\,|v|.\]
+所以非零向量的夹角可由 $\cos\theta=\langle u,v\rangle/(|u||v|)$ 唯一定义为 $0\le\theta\le\pi$。选择平面定向后，有向角由内积与行列式共同确定。反射、旋转都是保持该内积的线性变换。
+\subsection*{A3：次序与实数完备性}
+线段 $PQ$ 是 $P+t(Q-P)$、$0\le t\le1$ 的点集；线内次序来自实数次序。实数的完备性允许极限及连续参数。下文的极限论证均发生在点或圆的系数连续变化、且最终构型有定义的情形，不将不存在的交点强行补入欧氏平面。
+
+\subsection*{统一约定}
+三角形均非退化；圆半径均为正。除另有说明，边上的点位于开线段内。有向角按模 $\pi$ 理解，延长线不改变其所在直线的方向类。记
+\[a=BC,\quad b=CA,\quad c=AB,\quad s=\frac{a+b+c}{2},\quad\Delta=[ABC].\]
+书中“反演像”不包括反演中心本身。射影定理的交点若在无穷远处，表示对应直线平行。
+
+
+\subsection*{L1：行列式、齐次坐标与对偶}
+三点共线，当且仅当它们的坐标满足
+\[\det\begin{pmatrix}x_1&y_1&1\\x_2&y_2&1\\x_3&y_3&1\end{pmatrix}=0.\]
+因为该式是两个差向量的行列式，等于零当且仅当它们线性相关。齐次坐标 $(x:y:z)$ 表示非零三元组的比例类；$z\ne0$ 时代表 $(x/z,y/z)$，$z=0$ 时代表方向。直线的系数向量也须非零；直线 $l=(u:v:w)$ 的关联关系为 $l^{\mathsf T}p=0$。三个点共线或三条线共点，都等价于对应三阶行列式为零。可逆矩阵变换 $p\mapsto Mp$、$l\mapsto M^{-\mathsf T}l$ 保持关联关系。不同点的连线系数为其代表向量的叉积，不同直线的交点坐标也由叉积给出；不同保证该叉积不为零。这就是下文射影变换的代数基础。
+
+点与直线在方程 $l^{\mathsf T}p=0$ 中具有对称地位，故交换二者会交换“连线”和“交点”。这称为对偶，不是额外的共线或共点公理。无穷远点只用于统一射影陈述；若要求全部交点为普通点，应排除对应平行情形。
+
+\subsection*{L2：圆周角、切线与三角形面积}
+单位圆上复数 $a,b,c,d$ 满足 $\bar a=1/a$ 等。三点不同时，
+\[\overline{\frac{b-a}{c-a}}=\frac cb\frac{b-a}{c-a}.\]
+若该比值的辐角为有向角 $\phi=\angle(c-a,b-a)$，上式说明 $2\phi=\arg b-\arg c$（模 $2\pi$）。因此同一弦的圆周角相等，圆周角是相应圆心角的一半。对四个不同复数 $a,b,c,d$，令
+\[\chi=\frac{(c-a)(d-b)}{(c-b)(d-a)}.\]
+逐项展开有恒等式
+\[|(c-b)(d-a)|^2\operatorname{Im}\chi
+=\det\begin{pmatrix}
+|a|^2&\operatorname{Re}a&\operatorname{Im}a&1\\
+|b|^2&\operatorname{Re}b&\operatorname{Im}b&1\\
+|c|^2&\operatorname{Re}c&\operatorname{Im}c&1\\
+|d|^2&\operatorname{Re}d&\operatorname{Im}d&1
+\end{pmatrix}.\]
+若前三点不共线，令行列式为零等价于第四点满足前三点确定的唯一圆方程 $x^2+y^2+ux+vy+w=0$。若前三点共线且不同，沿线坐标 $t_1,t_2,t_3$ 不同，平方坐标、沿线坐标及常数列构成秩为3的范德蒙德矩阵；唯一线性关系就是该直线方程，故行列式为零恰好要求第四点也在该线上。因此四点共圆或共线当且仅当交比为实数。比值的辐角是两个有向角之差，所以也得到圆周角判圆准则。一般圆可用平移、旋转、等比缩放化为单位圆。
+
+圆 $|X-O|^2=r^2$ 在点 $T$ 的切线是
+\[(X-T)\cdot(T-O)=0.\]
+因为把它代入圆方程只能得到 $X=T$。在单位圆上，写 $T=e^{it}$，弦 $e^{iu}-e^{it}$ 的方向角与切线方向角比较，便得到切线—弦角等于另一圆周角。因此下文的圆周角及切线—弦角关系均有上述代数来源。
+
+面积定义为 $[ABC]=\tfrac12|\det(B-A,C-A)|$，于是 $\Delta=\tfrac12bc\sin A$。通过 $C$ 作平行于 $AB$ 的直线，按平行向量的方向比较，将一个平角分为 $A,B,C$ 三个角，得到 $A+B+C=\pi$。由内积展开有余弦关系
+\[a^2=b^2+c^2-2bc\cos A.\]
+因非退化三角形的 $-1<\cos A<1$，可得 $|b-c|<a<b+c$，所以 $s-a,s-b,s-c$ 都为正。
+
+非退化三角形存在唯一外接圆：外心 $O$ 由两个线性方程
+\[2O\cdot(B-A)=|B|^2-|A|^2,\quad
+2O\cdot(C-A)=|C|^2-|A|^2\]
+确定，两法向量独立，故解唯一；半径为 $R=|O-A|>0$。单位圆上的弦长满足
+\[|e^{iu}-e^{it}|^2=2-2\cos(u-t)=4\sin^2\frac{u-t}{2}.\]
+结合圆周角关系及 $0<A<\pi$，得到 $a=2R\sin A$，进而
+\[\Delta=\frac12bc\sin A=\frac{abc}{4R}.\]
+同点两切线段等长：若 $PT$ 为圆 $(O,r)$ 的切线，则 $(P-T)\perp(T-O)$，由A2得到 $PT^2=PO^2-r^2$，与切点选择无关。内切圆与旁切圆的存在及面积公式将在L5中给出。
+
+\subsection*{L3：重心坐标与塞瓦判据}
+对于非退化三角形 $ABC$，点 $P=(x:y:z)$ 在 $x+y+z\ne0$ 时表示
+\[P=\frac{xA+yB+zC}{x+y+z}.\]
+三角形顶点是 $(1:0:0),(0:1:0),(0:0:1)$。若
+\[D=(0:1:d),\quad E=(e:0:1),\quad F=(1:f:0),\]
+则 $AD,BE,CF$ 的方程为 $z=dy,x=ez,y=fx$，有非零公共解当且仅当 $def=1$。当 $d,e,f>0$ 且 $def=1$，公共点可写为 $(ed:1:d)$，三个坐标都正，故是有限内部点。这还说明三条内角射线确实交于同一点，不只是三条延长直线共点。当三点在边内，
+\[d=\frac{BD}{DC},\quad e=\frac{CE}{EA},\quad f=\frac{AF}{FB}.\]
+这是塞瓦判据的证明，不将塞瓦定理计入本书的30项。面积比还给出
+\[\frac{BX}{XC}=\frac{c\sin\angle BAX}{b\sin\angle XAC}\qquad(X\in BC).\tag{L3a}\]
+循环相乘，边长因子消去，即得三角形式的塞瓦判据。三个归一化重心坐标组成的行列式绝对值，等于对应三角形与 $ABC$ 的面积比，这是面积行列式在仿射变换下的直接结果。
+
+\subsection*{L4：加权距离恒等式}
+若 $x+y+z=1$ 且 $P=xA+yB+zC$，对任意 $O$ 有
+\[OP^2=xOA^2+yOB^2+zOC^2-xy\,AB^2-yz\,BC^2-zx\,CA^2.\tag{L4}\]
+证明：展开 $|x(A-O)+y(B-O)+z(C-O)|^2$，用
+\[2u\cdot v=|u|^2+|v|^2-|u-v|^2\]
+替换三个交叉项，并使用 $x+y+z=1$。权重可为负。
+
+\subsection*{L5：内心、旁心与切圆的存在}
+点 $I=(a:b:c)$ 的归一化权重都正，故在内部。它到 $BC$ 的距离为其 $A$ 权重乘 $A$ 到 $BC$ 的高：
+\[\frac a{2s}\frac{2\Delta}a=\frac\Delta s.\]
+循环地，它到另两边的距离相等。取 $r=\Delta/s$，圆 $(I,r)$ 位于三条边界线的内部闭半平面中，因此整个圆盘包含在三角形内；三个垂足既在圆上，又在边界线上，故都在相应边的线段内。这证明内切圆存在。反过来，内部等距点的三项重心权重与三边长成比例，故只能是 $I$，证明其唯一性。
+
+对内角两边的单位方向 $u,v$，内部点相对顶点的向量若到两边等距，则其在两条内法向上的投影相等；对应直线的法向之差垂直于 $u+v$，所以该点在方向 $u+v$ 上。这正是内角平分线。因此上述等距构造同时给出了内心的角平分线定义。
+
+点 $I_A=(-a:b:c)$ 的归一化分母为 $2(s-a)>0$。按有向距离计算，它到三条边界线的距离绝对值都是 $r_A=\Delta/(s-a)$；对 $BC$ 在 $A$ 的异侧，对另两边在内部同侧。故 $(I_A,r_A)$ 与三条边所在直线相切。
+
+还需确认这是旁切圆，而非仅仅与三条无限直线相切的圆。取 $B=(0,0),C=(a,0),A=(u,v)$，$v>0$，则
+\[u=\frac{a^2+c^2-b^2}{2a},\qquad
+D_x=\frac{a(c-u)}{2(s-a)}=s-c,\quad D_y=0,\]
+其中 $D$ 是 $I_A$ 在 $BC$ 上的垂足。因为 $s-c>0$ 且 $a-(s-c)=s-b>0$，所以 $D$ 在边内部。另两切点 $U,V$ 分别在 $AB,AC$ 的射线上；沿 $AB$ 的投影长度为
+\[AU=\frac{bc(1+\cos A)}{2(s-a)}
+=\frac{(b+c)^2-a^2}{4(s-a)}=s>c.\]
+循环地 $AV=s>b$，故两切点分别在越过 $B,C$ 的延长部分。这样便完整证明了 $A$-旁切圆的存在与切点位置。相同有向距离条件唯一确定权重 $(-a:b:c)$，故该旁切圆也唯一。循环构造另外两个旁切圆。
+
+构造中的距离还直接给出
+\[\Delta=rs,\qquad\Delta=r_A(s-a).\]
+L5只使用A2、L2的面积及余弦关系、L3的仿射表达，不以任何尚未证明的特殊点定理作为前提。
+
+
+\clearpage\pagenumbering{arabic}
+
+\clearpage
+
+\section{根轴定理}
+
+\noindent\textbf{定理。} 两个圆心不同的圆，其等幂点集是一条垂直于圆心连线的直线。圆 $(O_i,r_i)$ 的点幂定义为 $\Pi_i(X)=|X-O_i|^2-r_i^2$。
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.11869641cm,y=1.11869641cm]
+\draw[circ] (0.0000000000,0.0000000000) circle[radius=2.0000000000];
+\draw[circB] (2.5000000000,0.6000000000) circle[radius=1.7000000000];
+\draw[aux] (0.0000000000,0.0000000000) -- (2.5000000000,0.6000000000);
+\draw[result] (0.9356945911,2.5346058704) -- (1.9841238658,-1.8338494407);
+\draw[geommark] (1.4272370151,0.4865124371) -- (1.5633712374,0.5191846504) -- (1.5960434507,0.3830504282);
+\filldraw[draw=black,fill=black] (0.0000000000,0.0000000000) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$O_1$};
+\filldraw[draw=black,fill=black] (2.5000000000,0.6000000000) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$O_2$};
+\filldraw[draw=black,fill=black] (1.1515476771,1.6352180122) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$X$};
+\filldraw[draw=black,fill=black] (1.7682707798,-0.9344615826) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$Y$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图1。} 两圆分别用实线、长虚线表示；点划线为根轴；短虚线为圆心连线。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+等幂条件是
+\[|X-O_1|^2-r_1^2=|X-O_2|^2-r_2^2.\]
+展开并消去 $|X|^2$，得
+\[2X\cdot(O_2-O_1)=|O_2|^2-|O_1|^2+r_1^2-r_2^2.\]
+由于 $O_1\ne O_2$，这是法向量 $O_2-O_1$ 非零的直线方程，所以它垂直于 $O_1O_2$。沿过 $X$ 的单位方向 $v$ 代入圆方程，参数满足
+\[t^2+2(X-O_i)\cdot v\,t+\Pi_i(X)=0,\]
+当这条直线与圆有两个实交点时，两个有向交点参数的乘积等于点幂；相切时按二重根理解。这给出竞赛常用的割线乘积形式。若直线不与圆相交，则没有两个实交点，不能把实线段乘积强行应用于该方向。
+
+\proofend
+
+\medskip\noindent\textbf{条件与说明。} 同心不等圆无根轴；重合圆的等幂点集是整个平面，不能称为一条唯一根轴。
+
+\clearpage
+
+\section{根心定理}
+
+\noindent\textbf{定理。} 三个两两圆心不同的圆，若有两条不同且不平行的根轴，则三条交于唯一根心；否则三条平行或重合。
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.02557401cm,y=1.02557401cm]
+\draw[circ] (-1.0000000000,0.4000000000) circle[radius=1.5362291496];
+\draw[circB] (1.0000000000,0.7000000000) circle[radius=1.6401219467];
+\draw[circC] (0.2000000000,-1.1000000000) circle[radius=1.5652475842];
+\draw[result] (0.3115149512,-2.0767663410) -- (-0.3115149512,2.0767663410);
+\draw[result] (-1.9190042521,0.8528907787) -- (1.9190042521,-0.8528907787);
+\draw[result] (1.6398244998,1.3118595999) -- (-1.6398244998,-1.3118595999);
+\filldraw[draw=black,fill=black] (-1.0000000000,0.4000000000) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$O_1$};
+\filldraw[draw=black,fill=black] (1.0000000000,0.7000000000) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$O_2$};
+\filldraw[draw=black,fill=black] (0.2000000000,-1.1000000000) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$O_3$};
+\filldraw[draw=black,fill=black] (0.0000000000,0.0000000000) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$P$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图2。} 实线、长虚线、点线为三圆；三条点划线根轴交于根心 $P$。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+设 $P$ 同时在第一、第二圆及第二、第三圆的根轴上。则
+\[\Pi_1(P)=\Pi_2(P)=\Pi_3(P),\]
+所以它也在第一、第三圆的根轴上。如果其中两条根轴不相交，它们平行。由定理1，相应两条圆心连线平行；这两条连线有一个共同圆心，所以三个圆心共线。第三条根轴也垂直于同一条圆心直线，故三条根轴平行或重合。
+
+\proofend
+
+\medskip\noindent\textbf{条件与说明。} 三根轴重合时，每个轴上点都等幂，不存在唯一根心。
+
+\clearpage
+
+\section{蒙日定理}
+
+\noindent\textbf{定理。} 三个两两不同的圆，其三对外位似中心共线。选取一对外位似中心及另外两对内位似中心，也得到三个共线点。半径相等时外位似中心按无穷远方向理解。
+
+\begin{center}
+
+\begin{tikzpicture}[x=0.61686815cm,y=0.61686815cm]
+\draw[circ] (-2.0000000000,0.0000000000) circle[radius=0.6500000000];
+\draw[circ] (0.2000000000,1.2000000000) circle[radius=1.1000000000];
+\draw[circ] (2.5000000000,-0.3000000000) circle[radius=1.5000000000];
+\draw[aux] (-2.0000000000,0.0000000000) -- (-5.1777777778,-1.7333333333);
+\draw[aux] (0.2000000000,1.2000000000) -- (-5.1777777778,-1.7333333333);
+\draw[aux] (0.2000000000,1.2000000000) -- (-6.1250000000,5.3250000000);
+\draw[aux] (2.5000000000,-0.3000000000) -- (-6.1250000000,5.3250000000);
+\draw[aux] (2.5000000000,-0.3000000000) -- (-5.4411764706,0.2294117647);
+\draw[aux] (-2.0000000000,0.0000000000) -- (-5.4411764706,0.2294117647);
+\draw[result] (-5.0641111111,-2.5803333333) -- (-6.2386666667,6.1720000000);
+\filldraw[draw=black,fill=black] (-2.0000000000,0.0000000000) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$O_1$};
+\filldraw[draw=black,fill=black] (0.2000000000,1.2000000000) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$O_2$};
+\filldraw[draw=black,fill=black] (2.5000000000,-0.3000000000) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$O_3$};
+\filldraw[draw=black,fill=black] (-5.1777777778,-1.7333333333) circle[radius=1.55pt] node[left,inner sep=2.5pt,font=\small] {$H_{12}$};
+\filldraw[draw=black,fill=black] (-6.1250000000,5.3250000000) circle[radius=1.55pt] node[left,inner sep=2.5pt,font=\small] {$H_{23}$};
+\filldraw[draw=black,fill=black] (-5.4411764706,0.2294117647) circle[radius=1.55pt] node[left,inner sep=2.5pt,font=\small] {$H_{31}$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图3。} 三圆均为实线；短虚线连接圆心与位似中心；点划线是三中心的公共直线。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+设圆心为 $O_i$，半径为 $r_i>0$。外位似中心满足两中心向量相对于它的比例为 $r_i:r_j$，解得
+\[H_{ij}=\frac{r_iO_j-r_jO_i}{r_i-r_j}.\]
+其齐次代表向量为
+\[(r_iO_j-r_jO_i,\ r_i-r_j).
+\]
+令三维向量 $V_i=(O_i/r_i,1/r_i)$。上述代表向量等于 $r_ir_j(V_j-V_i)$。又有
+\[(V_2-V_1)+(V_3-V_2)+(V_1-V_3)=0.\]
+因此三个点的齐次代表向量线性相关，依L1共线。将其中一个半径改为负数，涉及它的两对中心成为内位似中心，另一对仍为外位似中心；同一线性关系仍成立。
+
+\proofend
+
+\medskip\noindent\textbf{条件与说明。} 讨论唯一位似中心时须排除重合圆；内位似中心公式为 $(r_iO_j+r_jO_i)/(r_i+r_j)$。
+
+\clearpage
+
+\section{反演的圆—直线变换定理}
+
+\noindent\textbf{定理。} 以 $O$ 为中心、以 $k>0$ 为反演幂，定义 $X'=kX/|X|^2$（取 $O$ 为原点）。不过 $O$ 的圆变为圆，经过 $O$ 的圆变为不过 $O$ 的直线；不过 $O$ 的直线变为经过 $O$ 的圆。
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.10714286cm,y=1.10714286cm]
+\draw[inv] (0.0000000000,0.0000000000) circle[radius=1.0000000000];
+\draw[circ] (1.9000000000,0.0000000000) circle[radius=0.6500000000];
+\draw[circB] (0.5960784314,0.0000000000) circle[radius=0.2039215686];
+\filldraw[draw=black,fill=black] (0.0000000000,0.0000000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$O$};
+\node[font=\small,fill=white,inner sep=1.5pt] at (1.6000000000,-1.3500000000) {(a) 圆 $\to$ 圆};
+\node[font=\small,fill=white,inner sep=1.5pt] at (1.9000000000,0.8500000000) {$\omega$};
+\node[font=\small,fill=white,inner sep=1.5pt] at (0.5960784314,0.4500000000) {$\omega\prime$};
+\end{tikzpicture}\hspace{.3cm}
+\begin{tikzpicture}[x=1.11667604cm,y=1.11667604cm]
+\draw[inv] (0.0000000000,0.0000000000) circle[radius=1.0000000000];
+\draw[circ] (0.7000000000,0.2000000000) circle[radius=0.7280109889];
+\draw[image] (0.9900427120,-0.9651494919) -- (0.3307120050,1.3425079825);
+\filldraw[draw=black,fill=black] (0.0000000000,0.0000000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$O$};
+\node[font=\small,fill=white,inner sep=1.5pt] at (0.5000000000,-1.5000000000) {(b) 圆 $\to$ 直线};
+\end{tikzpicture}\hspace{.3cm}
+\begin{tikzpicture}[x=1.21875000cm,y=1.21875000cm]
+\draw[inv] (0.0000000000,0.0000000000) circle[radius=1.0000000000];
+\draw[main] (1.6000000000,-1.1000000000) -- (1.6000000000,1.1000000000);
+\draw[circB] (0.3125000000,0.0000000000) circle[radius=0.3125000000];
+\filldraw[draw=black,fill=black] (0.0000000000,0.0000000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$O$};
+\node[font=\small,fill=white,inner sep=1.5pt] at (0.6000000000,-1.4500000000) {(c) 直线 $\to$ 圆};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图4。} 三幅子图各自采用等比例坐标。点线为反演圆；实线为原对象，长虚线为像。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+反演是自身的逆，因此 $X=kX'/|X'|^2$。圆 $(C,r)$ 的方程是
+\[|X|^2-2C\cdot X+|C|^2-r^2=0.\]
+代入反演式，乘以 $|X'|^2$，得
+\[(|C|^2-r^2)|X'|^2-2kC\cdot X'+k^2=0.\tag{4.1}\]
+若 $\delta=|C|^2-r^2\ne0$，配方得到圆心与半径
+\[C'=\frac{kC}{\delta},\qquad r'=\frac{kr}{|\delta|}.\]
+若 $\delta=0$，则 $C\ne0$，式(4.1)为直线 $2C\cdot X'=k$，不经过原点。直线 $u\cdot X=d$、$d\ne0$ 反演后成为
+\[d|X'|^2-ku\cdot X'=0,\]
+它是圆心 $ku/(2d)$、半径 $k|u|/(2|d|)$ 的圆，并经过原点。
+
+\proofend
+
+\medskip\noindent\textbf{条件与说明。} 由直线得到的像圆须删去原点；原对象若包含反演中心，也须先删去该点。经过中心的直线在反演下保持为同一直线去掉中心。
+
+\clearpage
+
+\section{反演距离公式}
+
+\noindent\textbf{定理。} 若 $A,B\ne O$，则
+\[\boxed{A'B'=\frac{k\,AB}{OA\cdot OB}}.\]
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.45000000cm,y=1.45000000cm]
+\draw[inv] (0.0000000000,0.0000000000) circle[radius=1.0000000000];
+\draw[main] (0.0000000000,0.0000000000) -- (1.8000000000,0.7000000000) -- (0.5000000000,2.1000000000) -- cycle;
+\draw[image] (0.4825737265,0.1876675603) -- (0.1072961373,0.4506437768);
+\filldraw[draw=black,fill=black] (0.0000000000,0.0000000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$O$};
+\filldraw[draw=black,fill=black] (1.8000000000,0.7000000000) circle[radius=1.55pt] node[right,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=black] (0.5000000000,2.1000000000) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$B$};
+\filldraw[draw=black,fill=white] (0.4825737265,0.1876675603) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$A'$};
+\filldraw[draw=black,fill=white] (0.1072961373,0.4506437768) circle[radius=1.55pt] node[above left,inner sep=2.5pt,font=\small] {$B'$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图5。} 原线段 $AB$ 为实线；像线段 $A\prime B\prime$ 为长虚线；像点使用空心标记。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+以 $O$ 为原点，由A2，
+\begin{align*}
+|A'-B'|^2
+&=k^2\left|\frac A{|A|^2}-\frac B{|B|^2}\right|^2\\
+&=\frac{k^2(|A|^2+|B|^2-2A\cdot B)}{|A|^2|B|^2}\\
+&=\frac{k^2|A-B|^2}{|A|^2|B|^2}.
+\end{align*}
+所有长度非负，且分母正，取平方根即得结论。
+
+\proofend
+
+\clearpage
+
+\section{反演保角定理}
+
+\noindent\textbf{定理。} 反演保持两条在非中心点相交、且在交点具有非零切向量的光滑曲线的交角大小，并反转交角的定向。
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.45000000cm,y=1.45000000cm]
+\draw[circ] (0.8500000000,0.5000000000) circle[radius=0.6800735254];
+\draw[aux] (1.6323386320,0.2698994461) -- (1.3676613680,1.1301005539);
+\draw[circB] (1.3000000000,0.0000000000) circle[radius=0.7280109889];
+\draw[aux] (1.9326857764,0.5763754924) -- (1.0673142236,0.8236245076);
+\filldraw[draw=black,fill=black] (1.5000000000,0.7000000000) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$P$};
+\node[font=\small,fill=white,inner sep=1.5pt] at (1.3000000000,-0.7500000000) {原来的两圆};
+\end{tikzpicture}\hspace{.8cm}
+\begin{tikzpicture}[x=1.31937856cm,y=1.31937856cm]
+\draw[circ] (1.6666666667,0.9803921569) circle[radius=1.3334775009];
+\draw[aux] (0.7920785295,-0.1222219351) -- (0.3028119814,0.6331708402);
+\draw[circB] (1.1206896552,0.0000000000) circle[radius=0.6275956801];
+\draw[aux] (0.3642644158,-0.1555544758) -- (0.7306260951,0.6665033810);
+\filldraw[draw=black,fill=white] (0.5474452555,0.2554744526) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$P'$};
+\node[font=\small,fill=white,inner sep=1.5pt] at (1.5000000000,-0.7500000000) {反演后的两圆};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图6。} 每幅图均为实际圆及实际切线方向；短虚线为交点处切线。两个面板分别等比例缩放。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+对 $F(X)=kX/|X|^2$，沿方向 $v$ 取增量并展开分母，得
+\[DF_X(v)=\frac{k}{|X|^2}\left(v-2\frac{X\cdot v}{|X|^2}X\right).
+\]
+令 $u=X/|X|$，括号内为 $S(v)=v-2(u\cdot v)u$。直接展开得到
+\[S(v)\cdot S(w)=v\cdot w.
+\]
+它把平行于 $u$ 的分量变号，把垂直分量保持，因此是一次反射，行列式为 $-1$。前面的因子 $k/|X|^2$ 为正。于是微分保持切向量夹角大小并反转定向，曲线交角由其切向量定义，结论成立。
+
+\proofend
+
+\medskip\noindent\textbf{条件与说明。} 图中的短虚线只是局部切线，并不是曲线本身。反演中心处映射没有定义，不能应用本定理。
+
+\clearpage
+
+\section{正交圆的反演不变定理}
+
+\noindent\textbf{定理。} 一个与反演圆不同的圆在反演下保持不变，当且仅当它与反演圆正交。反演圆自身也保持不变，但不属于“两个不同圆正交”的情形。
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.45000000cm,y=1.45000000cm]
+\draw[inv] (0.0000000000,0.0000000000) circle[radius=1.0000000000];
+\draw[circ] (1.6000000000,0.0000000000) circle[radius=1.2489995997];
+\draw[aux] (0.0000000000,0.0000000000) -- (0.6250000000,0.7806247498);
+\draw[aux] (1.6000000000,0.0000000000) -- (0.6250000000,0.7806247498);
+\draw[geommark] (0.5375000000,0.6713372848) -- (0.6467874650,0.5838372848) -- (0.7342874650,0.6931247498);
+\draw[aux] (0.0000000000,0.0000000000) -- (0.7971585328,-0.9567892028);
+\filldraw[draw=black,fill=black] (0.0000000000,0.0000000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$O$};
+\filldraw[draw=black,fill=black] (1.6000000000,0.0000000000) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$C$};
+\filldraw[draw=black,fill=black] (0.6250000000,0.7806247498) circle[radius=1.55pt] node[above left,inner sep=2.5pt,font=\small] {$X$};
+\filldraw[draw=black,fill=black] (0.7971585328,-0.9567892028) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=white] (0.5139949565,-0.6169222362) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$A'$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图7。} 点线为反演圆；实线圆与之正交。直角标记位于实际交点 $X$；$A$ 与 $A\prime$ 在同一圆上。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+反演圆为 $(O,\sqrt k)$。另一圆为 $(C,r)$，取 $O=0$。若在交点 $X$ 两圆正交，则 $X\cdot(X-C)=0$，所以
+\[|C|^2=|X|^2+|X-C|^2=k+r^2.\tag{7.1}\]
+反之若式(7.1)成立，因 $|C|=\sqrt{k+r^2}$ 严格介于 $|r-\sqrt k|$ 与 $r+\sqrt k$ 之间，两圆有两个交点，且在交点上由同一等式得到半径垂直。将 $|C|^2-r^2=k$ 代入式(4.1)，像圆方程正是原圆方程，故不变。
+
+反过来，若 $C\ne0$ 且像圆不变，由定理4的圆心公式 $kC/(|C|^2-r^2)=C$ 得式(7.1)。若 $C=0$，同心圆半径变为 $k/r$；不变要求 $r=\sqrt k$，这只是已经排除的反演圆自身。
+
+\proofend
+
+\clearpage
+
+\section{三角形米克尔定理}
+
+\noindent\textbf{定理。} 在三角形三边所在直线上分别取 $D\in BC,E\in CA,F\in AB$。假定下列各组三点不同且不共线：\[(A,E,F),\qquad(B,F,D),\qquad(C,D,E).\]则它们的三个外接圆有公共点。
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.02450634cm,y=1.02450634cm]
+\draw[main] (-0.8000000000,3.1000000000) -- (-2.0000000000,0.0000000000) -- (2.7000000000,0.0000000000) -- cycle;
+\draw[circ] (-1.2753191489,1.8581880577) circle[radius=1.3296710847];
+\draw[circB] (-0.7075000000,-0.1438709677) circle[radius=1.3004826432];
+\draw[circC] (1.6425000000,1.6266935484) circle[radius=1.9402160061];
+\filldraw[draw=black,fill=black] (-0.8000000000,3.1000000000) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=black] (-2.0000000000,0.0000000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$B$};
+\filldraw[draw=black,fill=black] (2.7000000000,0.0000000000) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$C$};
+\filldraw[draw=black,fill=black] (0.5850000000,0.0000000000) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$D$};
+\filldraw[draw=black,fill=black] (-0.1000000000,2.4800000000) circle[radius=1.55pt] node[right,inner sep=2.5pt,font=\small] {$E$};
+\filldraw[draw=black,fill=black] (-1.7600000000,0.6200000000) circle[radius=1.55pt] node[left,inner sep=2.5pt,font=\small] {$F$};
+\filldraw[draw=black,fill=black] (-0.2127533537,1.0588263596) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$P$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图8。} 三圆依次用实线、长虚线、点线表示；公共点 $P$ 按圆交点计算。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+前两圆都过 $F$。先考虑它们有另一个不同交点 $P$ 的情形。若 $P$ 与 $D$ 或 $E$ 重合，它已在第三圆上；以下设它与 $D,E$ 均不同。由L2，
+\[\angle DPF=\angle DBF,\qquad \angle FPE=\angle FAE.\]
+因此
+\begin{align*}
+\angle DPE
+&=\angle DBF+\angle FAE\\
+&=\angle(BC,BA)+\angle(BA,CA)\\
+&=\angle DCE\pmod\pi.
+\end{align*}
+故 $C,D,E,P$ 共圆。
+
+说明交点存在及相切情形：把 $F$ 取为原点，$AB$ 取为横轴，记 $A=(\alpha,0),B=(\beta,0)$，$\alpha\ne\beta$。两圆方程可写为
+\[x^2+y^2-\alpha x+uy=0,\quad x^2+y^2-\beta x+vy=0.\]
+公共点在过原点的直线 $(\beta-\alpha)x+(u-v)y=0$ 上。取该直线非零方向 $w=(v-u,\beta-\alpha)$，代入第一圆，除去根 $t=0$，另一个根为
+\[t=\frac{\alpha w_x-uw_y}{|w|^2}.\]
+它总是实数，且连续依赖构型；$t=0$ 时两圆相切于 $F$。为使这里的极限有明确依据，固定 $A,B,D,F$，令 $E$ 沿 $CA$ 作任意小扰动。系数 $v$ 固定，而 $u$ 连续变化且不可能在任何区间上恒定，否则一个固定圆会包含该区间内无穷多个共线点。又因为 $\beta\ne0$，分子 $\alpha(v-u)-u(\beta-\alpha)=\alpha v-\beta u$ 也不能恒为零。因此可用非相切构型趋近相切构型，公共点 $tw$ 趋于 $F$。第三圆的系数由三点的非奇异线性方程确定，连续依赖这三点；最终三点非共线使极限圆仍有定义，因此 $F$ 也在第三圆上。
+
+\proofend
+
+\medskip\noindent\textbf{条件与说明。} “公共点”允许是前两圆的相切点；不能一律要求它不同于 $F$。
+
+\clearpage
+
+\section{四直线米克尔定理}
+
+\noindent\textbf{定理。} 四条直线任意两条不平行、任意三条不共点。任取其中三条组成的四个三角形，其外接圆共点。
+
+\begin{center}
+
+\begin{tikzpicture}[x=0.56638979cm,y=0.56638979cm]
+\draw[main] (-0.8000000000,3.1000000000) -- (-2.0000000000,0.0000000000) -- (2.7000000000,0.0000000000) -- cycle;
+\draw[main] (-5.2598400000,-0.2232000000) -- (1.2278400000,2.0832000000);
+\draw[main] (-4.6320000000,-0.0000000000) -- (2.7000000000,0.0000000000);
+\draw[circ] (0.3500000000,0.8725806452) circle[radius=2.5067702293];
+\draw[circB] (-0.6338829787,1.8772288950) circle[radius=1.2340032577];
+\draw[circC] (-3.3160000000,1.1332096774) circle[radius=1.7366692757];
+\draw[circD] (-0.9660000000,-2.0235483871) circle[radius=4.1873982465];
+\filldraw[draw=black,fill=black] (-0.8000000000,3.1000000000) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=black] (-2.0000000000,0.0000000000) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$B$};
+\filldraw[draw=black,fill=black] (2.7000000000,0.0000000000) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$C$};
+\filldraw[draw=black,fill=black] (-4.6320000000,-0.0000000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$D$};
+\filldraw[draw=black,fill=black] (0.6000000000,1.8600000000) circle[radius=1.55pt] node[right,inner sep=2.5pt,font=\small] {$E$};
+\filldraw[draw=black,fill=black] (-1.5800000000,1.0850000000) circle[radius=1.55pt] node[left,inner sep=2.5pt,font=\small] {$F$};
+\filldraw[draw=black,fill=black] (-1.8529184545,2.0688445229) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$P$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图9。} 四条直线为实线；四个外接圆用四种线型区分，圆弧均保持真实半径。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+前三条直线组成 $ABC$，第四条与 $BC,CA,AB$ 交于 $D,E,F$。由定理8，圆\[(AEF),\quad(BFD),\quad(CDE)\]有公共点 $P$。该点不可能等于 $F$，否则圆 $(CDE)$ 会含有三个不同共线点 $D,E,F$；它也不可能等于 $A,B,C,D,E$：分别利用圆 $(BFD),(AEF),(AEF),(AEF),(BFD)$，会导致其中某圆含有三个不同共线点。因此以下各角均有定义，不需要额外的极限推广：
+\begin{align*}
+\angle APB
+&=\angle APF+\angle FPB\\
+&=\angle AEF+\angle FDB\\
+&=\angle(CA,EF)+\angle(FD,BC)\\
+&=\angle(CA,BC)=\angle ACB.
+\end{align*}
+最后一步使用 $D,E,F$ 共线，故 $P\in(ABC)$。
+
+\proofend
+
+\clearpage
+
+\section{雷姆定理}
+
+\noindent\textbf{定理。} 两圆交于不同点 $A,B$。取 $C,D\in\omega_1,E,F\in\omega_2$，使 $A,C,E$ 共线、$B,D,F$ 共线，并要求 $A,B,C,D$ 两两不同、$A,B,E,F$ 两两不同。则 $CD\parallel EF$。
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.45000000cm,y=1.45000000cm]
+\draw[circ] (-0.7000000000,0.0000000000) circle[radius=1.4000000000];
+\draw[circB] (0.7000000000,0.0000000000) circle[radius=1.4000000000];
+\draw[aux] (0.0000000000,1.2124355653) -- (0.6787308542,0.2431074487) -- (1.5999026536,-1.0724622204);
+\draw[aux] (0.0000000000,-1.2124355653) -- (0.5124355653,-0.7000000000) -- (1.9124355653,0.7000000000);
+\draw[result] (0.6787308542,0.2431074487) -- (0.5124355653,-0.7000000000);
+\draw[result] (1.5999026536,-1.0724622204) -- (1.9124355653,0.7000000000);
+\filldraw[draw=black,fill=black] (0.0000000000,1.2124355653) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=black] (0.0000000000,-1.2124355653) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$B$};
+\filldraw[draw=black,fill=black] (0.6787308542,0.2431074487) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$C$};
+\filldraw[draw=black,fill=black] (0.5124355653,-0.7000000000) circle[radius=1.55pt] node[above left,inner sep=2.5pt,font=\small] {$D$};
+\filldraw[draw=black,fill=black] (1.5999026536,-1.0724622204) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$E$};
+\filldraw[draw=black,fill=black] (1.9124355653,0.7000000000) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$F$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图10。} 两圆用实线与长虚线区分；两条点划线弦 $CD,EF$ 平行；短虚线表示共线条件。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+圆周角关系给出
+\[\angle(CD,AC)=\angle(BD,AB),\]
+\[\angle(AE,EF)=\angle(AB,BF).
+\]
+因为 $AC,AE$ 是同一直线，故
+\begin{align*}
+\angle(CD,EF)
+&=\angle(CD,AC)+\angle(AE,EF)\\
+&=\angle(BD,AB)+\angle(AB,BF)\\
+&=\angle(BD,BF)=0\pmod\pi.
+\end{align*}
+即两条直线具有同一方向。
+
+\proofend
+
+\clearpage
+
+\section{西姆松定理及逆定理}
+
+\noindent\textbf{定理。} 点 $P$ 到三角形三边所在直线的三个垂足共线，当且仅当 $P$ 在三角形外接圆上。
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.06849788cm,y=1.06849788cm]
+\draw[circ] (0.0000000000,0.0000000000) circle[radius=2.1000000000];
+\draw[main] (-0.5435199947,2.0284442352) -- (-1.4849242405,-1.4849242405) -- (1.8186533479,-1.0500000000) -- cycle;
+\draw[aux] (2.0920088660,0.1830270598) -- (-0.8283273311,0.9655287854);
+\draw[thin] (-0.3740672305,2.6608505608) -- (-1.6543770047,-2.1173305661);
+\draw[geommark] (-0.7027569737,0.9318823095) -- (-0.7364034496,0.8063119521) -- (-0.8619738070,0.8399584280);
+\draw[aux] (2.0920088660,0.1830270598) -- (2.2469171274,-0.9936180038);
+\draw[thin] (-2.0795682064,-1.5632106038) -- (2.4132973139,-0.9717136367);
+\draw[geommark] (2.2299487224,-0.8647301718) -- (2.1010608904,-0.8816985768) -- (2.1180292954,-1.0105864088);
+\draw[aux] (2.0920088660,0.1830270598) -- (1.3244499591,-0.4059416043);
+\draw[thin] (2.2438445496,-1.6041199623) -- (-0.9687111964,2.5825641975);
+\draw[geommark] (1.4275858934,-0.3268026186) -- (1.3484469076,-0.2236666843) -- (1.2453109733,-0.3028056701);
+\draw[result] (-1.3818713336,1.3181752075) -- (2.8004611299,-1.3462644259);
+\filldraw[draw=black,fill=black] (-0.5435199947,2.0284442352) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=black] (-1.4849242405,-1.4849242405) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$B$};
+\filldraw[draw=black,fill=black] (1.8186533479,-1.0500000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$C$};
+\filldraw[draw=black,fill=black] (2.0920088660,0.1830270598) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$P$};
+\filldraw[draw=black,fill=black] (-0.8283273311,0.9655287854) circle[radius=1.55pt] node[above left,inner sep=2.5pt,font=\small] {$X$};
+\filldraw[draw=black,fill=black] (2.2469171274,-0.9936180038) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$Y$};
+\filldraw[draw=black,fill=black] (1.3244499591,-0.4059416043) circle[radius=1.55pt] node[right,inner sep=2.5pt,font=\small] {$Z$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图11。} 短虚线为垂线，三个直角标记分别在垂足处；点划线为西姆松线；必要的边延长线用细实线。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+外接圆经相似变换化为单位圆，顶点复数记为 $a,b,c$，故 $\bar a=1/a$ 等。直线 $AB$ 的方程是
+\[z+ab\bar z=a+b.\]
+关于它的反射为 $z\mapsto a+b-ab\bar z$：该映射固定这条直线且反转其法向分量。垂足是点与反射像的中点，所以三垂足为
+\[x=\frac{a+b+p-ab\bar p}{2},\quad
+y=\frac{b+c+p-bc\bar p}{2},\quad
+z=\frac{c+a+p-ca\bar p}{2}.\]
+相减得
+\[x-y=\frac{(a-c)(1-b\bar p)}2,\qquad
+x-z=\frac{(b-c)(1-a\bar p)}2.\]
+若垂足互不重合，共线当且仅当
+\[R=\frac{x-y}{x-z}
+=\frac{a-c}{b-c}\frac{1-b\bar p}{1-a\bar p}\]
+为实数。对上式取共轭，利用单位圆关系，得
+\[\bar R=\frac{a-c}{b-c}\frac{b-p}{a-p}.\]
+于是 $R=\bar R$ 等价于
+\[(1-b\bar p)(a-p)=(1-a\bar p)(b-p),\]
+整理为 $(a-b)(1-|p|^2)=0$。因 $a\ne b$，恰有 $|p|=1$。
+
+若两个垂足重合，它们是两边的唯一公共点，即一个顶点；$P$ 又同时位于该顶点处两条不同边的垂线上，故 $P$ 就是该顶点。此时另外一垂足与该顶点确定直线，结论同样成立。
+
+\proofend
+
+\clearpage
+
+\section{等角共轭共点定理}
+
+\noindent\textbf{定理。} 三角形内部一点 $P$ 的三条顶点连线，分别关于相应内角平分线反射，所得三条直线仍交于三角形内部一点 $P^*$。
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.45000000cm,y=1.45000000cm]
+\draw[main] (-0.8000000000,3.1000000000) -- (-2.0000000000,0.0000000000) -- (2.7000000000,0.0000000000) -- cycle;
+\draw[main] (-0.8000000000,3.1000000000) -- (-0.4500000000,0.9687500000);
+\draw[image] (-0.8000000000,3.1000000000) -- (-0.2253017394,1.3292560677);
+\draw[main] (-2.0000000000,0.0000000000) -- (-0.4500000000,0.9687500000);
+\draw[image] (-2.0000000000,0.0000000000) -- (-0.2253017394,1.3292560677);
+\draw[main] (2.7000000000,0.0000000000) -- (-0.4500000000,0.9687500000);
+\draw[image] (2.7000000000,0.0000000000) -- (-0.2253017394,1.3292560677);
+\draw[inv] (-0.8000000000,3.1000000000) -- (-0.3751112221,1.3508660639);
+\filldraw[draw=black,fill=black] (-0.8000000000,3.1000000000) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=black] (-2.0000000000,0.0000000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$B$};
+\filldraw[draw=black,fill=black] (2.7000000000,0.0000000000) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$C$};
+\filldraw[draw=black,fill=black] (-0.4500000000,0.9687500000) circle[radius=1.55pt] node[left,inner sep=2.5pt,font=\small] {$P$};
+\filldraw[draw=black,fill=white] (-0.2253017394,1.3292560677) circle[radius=1.55pt] node[right,inner sep=2.5pt,font=\small] {$P^*$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图12。} 实线连接原点 $P$，长虚线连接等角共轭点 $P^*$；点线示出 $A$ 的角平分线。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+由L3的三角形式，
+\[\frac{\sin\angle BAP}{\sin\angle PAC}
+\frac{\sin\angle CBP}{\sin\angle PBA}
+\frac{\sin\angle ACP}{\sin\angle PCB}=1.\]
+角平分线反射交换每一对角，因此三个比值都取倒数，乘积仍为1。由同一个共点判据，三条反射线共点。
+
+更明确地，若 $P=(x:y:z)$、$x,y,z>0$，由L3a，在顶点 $A$ 反射后的对边分点比为 $c^2y/(b^2z)$。循环使用，三个反射线的公共点是
+\[P^*=\left(\frac{a^2}{x}:\frac{b^2}{y}:\frac{c^2}{z}\right).
+\]
+其坐标均正，故确在三角形内部。反射两次恢复原线，因而等角共轭为对合。
+
+\proofend
+
+\medskip\noindent\textbf{条件与说明。} 本书陈述内部点版本；边上点及外部点的扩展需要有向角，并可能出现无穷远共点，不在本陈述中混用。
+
+\clearpage
+
+\section{对称中线比例定理}
+
+\noindent\textbf{定理。} 中线 $AM$ 关于 $A$ 的内角平分线反射为 $AK$，$K\in BC$，则
+\[\boxed{\frac{BK}{KC}=\frac{c^2}{b^2}}.\]
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.45000000cm,y=1.45000000cm]
+\draw[main] (-0.8000000000,3.1000000000) -- (-2.0000000000,0.0000000000) -- (2.7000000000,0.0000000000) -- cycle;
+\draw[aux] (-0.8000000000,3.1000000000) -- (0.3500000000,0.0000000000);
+\draw[result] (-0.8000000000,3.1000000000) -- (-0.4219082346,0.0000000000);
+\draw[inv] (-0.8000000000,3.1000000000) -- (-0.3279013579,1.1565178488);
+\draw[geommark] (-0.9985467564,2.5870875459) arc[start angle=-111.1612598,end angle=-69.6467709,radius=0.5500000000];
+\draw[geommark] (-0.7031456498,2.3058846212) arc[start angle=-83.0462597,end angle=-41.5317707,radius=0.8000000000];
+\filldraw[draw=black,fill=black] (-0.8000000000,3.1000000000) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=black] (-2.0000000000,0.0000000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$B$};
+\filldraw[draw=black,fill=black] (2.7000000000,0.0000000000) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$C$};
+\filldraw[draw=black,fill=black] (0.3500000000,0.0000000000) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$M$};
+\filldraw[draw=black,fill=black] (-0.4219082346,0.0000000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$K$};
+\node[font=\small,fill=white,inner sep=1.5pt] at (-0.8049359376,2.4000174027) {$\alpha$};
+\node[font=\small,fill=white,inner sep=1.5pt] at (-0.3582388040,2.2589607348) {$\alpha$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图13。} 短虚线为中线 $AM$，点划线为对称中线 $AK$，点线为角平分线；两段标为 $\alpha$ 的角相等。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+对任何内角线 $AX$，由L3a有
+\[\frac{BX}{XC}=\frac{c\sin\angle BAX}{b\sin\angle XAC}.\]
+对中线 $AM$，左边为1，因此
+\[\frac{\sin\angle BAM}{\sin\angle MAC}=\frac bc.
+\]
+反射交换两角，得到
+\[\frac{\sin\angle BAK}{\sin\angle KAC}=\frac cb.
+\]
+代回第一式，得 $BK/KC=(c/b)^2$。反射后的射线在内角中，必与对边开线段交于唯一点，因此没有外分点的歧义。
+
+\proofend
+
+\clearpage
+
+\section{切线交点—对称中线定理}
+
+\noindent\textbf{定理。} 外接圆在 $B,C$ 处的切线交于有限点 $T$，则直线 $AT$ 是顶点 $A$ 的对称中线所在直线。
+
+\begin{center}
+
+\begin{tikzpicture}[x=0.87218045cm,y=0.87218045cm]
+\draw[circ] (0.0000000000,0.0000000000) circle[radius=2.0000000000];
+\draw[main] (-1.0000000000,1.7320508076) -- (-1.7320508076,-1.0000000000) -- (1.7320508076,-1.0000000000) -- cycle;
+\draw[main] (-1.7320508076,-1.0000000000) -- (-0.0000000000,-4.0000000000);
+\draw[main] (1.7320508076,-1.0000000000) -- (-0.0000000000,-4.0000000000);
+\draw[result] (-1.0000000000,1.7320508076) -- (-0.0000000000,-4.0000000000);
+\draw[aux] (0.0000000000,0.0000000000) -- (-1.7320508076,-1.0000000000);
+\draw[aux] (0.0000000000,0.0000000000) -- (1.7320508076,-1.0000000000);
+\draw[geommark] (-1.6108072510,-0.9300000000) -- (-1.5408072510,-1.0512435565) -- (-1.6620508076,-1.1212435565);
+\draw[geommark] (1.6108072510,-0.9300000000) -- (1.5408072510,-1.0512435565) -- (1.6620508076,-1.1212435565);
+\filldraw[draw=black,fill=black] (-1.0000000000,1.7320508076) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=black] (-1.7320508076,-1.0000000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$B$};
+\filldraw[draw=black,fill=black] (1.7320508076,-1.0000000000) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$C$};
+\filldraw[draw=black,fill=black] (-0.0000000000,-4.0000000000) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$T$};
+\filldraw[draw=black,fill=black] (-0.5233728906,-1.0000000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$K$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图14。} 两条切线为实线，$AT$ 为点划线；直角标记确认切线垂直于切点半径。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+以外心 $O$ 为基准，L4给出重心坐标中的外接圆方程
+\[Q(x,y,z)=a^2yz+b^2zx+c^2xy=0.\tag{14.1}\]
+在 $B=(0:1:0)$ 处，其切线为 $c^2x+a^2z=0$；在 $C=(0:0:1)$ 处为 $b^2x+a^2y=0$。这里切线可由将通过该点的直线参数代入二次式、要求交点为二重根得到，也可由一次微分得到；都是A2下的圆切线。
+
+联立得
+\[T=(-a^2:b^2:c^2).
+\]
+$AT$ 与 $BC$ 相交于
+\[K=(0:b^2:c^2),\qquad \frac{BK}{KC}=\frac{c^2}{b^2}.
+\]
+这个比值正，故 $K$ 是内分点。由定理13及内分点比例的唯一性，$AK$ 即对称中线。
+
+\proofend
+
+\medskip\noindent\textbf{条件与说明。} 若 $BC$ 是直径，两切线平行；此时 $T$ 是无穷远点，$AT$ 应理解为过 $A$ 且平行于两切线的直线。不能在欧氏图中随意画一个有限切线交点。
+
+\clearpage
+
+\section{热尔岗定理}
+
+\noindent\textbf{定理。} 内切圆与 $BC,CA,AB$ 分别相切于 $D,E,F$，则 $AD,BE,CF$ 共点。
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.45000000cm,y=1.45000000cm]
+\draw[main] (-0.8000000000,3.1000000000) -- (-2.0000000000,0.0000000000) -- (2.7000000000,0.0000000000) -- cycle;
+\draw[circ] (-0.3256569317,1.1472782492) circle[radius=1.1472782492];
+\draw[aux] (-0.8000000000,3.1000000000) -- (-0.3256569317,0.0000000000);
+\draw[aux] (-2.0000000000,0.0000000000) -- (0.4350289837,2.0061171859);
+\draw[aux] (2.7000000000,0.0000000000) -- (-1.3955720267,1.5614389311);
+\filldraw[draw=black,fill=black] (-0.8000000000,3.1000000000) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=black] (-2.0000000000,0.0000000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$B$};
+\filldraw[draw=black,fill=black] (2.7000000000,0.0000000000) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$C$};
+\filldraw[draw=black,fill=black] (-0.3256569317,0.0000000000) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$D$};
+\filldraw[draw=black,fill=black] (0.4350289837,2.0061171859) circle[radius=1.55pt] node[right,inner sep=2.5pt,font=\small] {$E$};
+\filldraw[draw=black,fill=black] (-1.3955720267,1.5614389311) circle[radius=1.55pt] node[left,inner sep=2.5pt,font=\small] {$F$};
+\filldraw[draw=black,fill=black] (-0.5130982388,1.2249953479) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$G_e$};
+\filldraw[draw=black,fill=black] (-0.3256569317,1.1472782492) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$I$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图15。} 内切圆为实线；三条短虚线在热尔岗点 $G_e$ 相交；三个切点为实际垂足。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+由L2的等切线段性质，记 $AE=AF=u,BD=BF=v,CD=CE=w$，则
+\[u+v=c,\quad v+w=a,\quad w+u=b.
+\]
+解得 $u=s-a,v=s-b,w=s-c$，均为正。所以
+\[\frac{BD}{DC}\frac{CE}{EA}\frac{AF}{FB}
+=\frac{s-b}{s-c}\frac{s-c}{s-a}\frac{s-a}{s-b}=1.
+\]
+由L3三条线共点，公共点称热尔岗点。
+
+\proofend
+
+\clearpage
+
+\section{纳格尔定理}
+
+\noindent\textbf{定理。} 三个旁切圆分别与对应边 $BC,CA,AB$ 相切于 $D,E,F$，则 $AD,BE,CF$ 共点。
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.38095238cm,y=1.38095238cm]
+\draw[main] (-0.8000000000,3.1000000000) -- (-2.0000000000,0.0000000000) -- (2.7000000000,0.0000000000) -- cycle;
+\draw[circ] (2.4632543677,-0.2405713058) arc[start angle=71.0000000,end angle=109.0000000,radius=4.4156574174];
+\draw[aux] (-0.8000000000,3.1000000000) -- (1.0256569317,0.0000000000);
+\draw[thin] (1.0256569317,0.0000000000) -- (1.0256569317,-0.4500000000);
+\draw[geommark] (1.0256569317,-0.1400000000) -- (1.1656569317,-0.1400000000) -- (1.1656569317,0.0000000000);
+\draw[circB] (0.5617405421,2.2105450440) arc[start angle=-150.5317707,end angle=-112.5317707,radius=4.3509601692];
+\draw[aux] (-2.0000000000,0.0000000000) -- (1.4649710163,1.0938828141);
+\draw[thin] (1.4649710163,1.0938828141) -- (1.7633368767,1.4307474952);
+\draw[geommark] (1.5577959506,1.1986851594) -- (1.4529936054,1.2915100937) -- (1.3601686711,1.1867077485);
+\draw[circC] (-1.8097371315,0.8548900664) arc[start angle=-40.1612598,end angle=-2.1612598,radius=2.4077415796];
+\draw[aux] (2.7000000000,0.0000000000) -- (-1.4044279733,1.5385610689);
+\draw[thin] (-1.4044279733,1.5385610689) -- (-1.8240836176,1.7010084150);
+\draw[geommark] (-1.5349875071,1.5891002433) -- (-1.5855266814,1.4585407095) -- (-1.4549671477,1.4080015351);
+\filldraw[draw=black,fill=black] (-0.8000000000,3.1000000000) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=black] (-2.0000000000,0.0000000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$B$};
+\filldraw[draw=black,fill=black] (2.7000000000,0.0000000000) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$C$};
+\filldraw[draw=black,fill=black] (1.0256569317,0.0000000000) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$D$};
+\filldraw[draw=black,fill=black] (1.4649710163,1.0938828141) circle[radius=1.55pt] node[right,inner sep=2.5pt,font=\small] {$E$};
+\filldraw[draw=black,fill=black] (-1.4044279733,1.5385610689) circle[radius=1.55pt] node[left,inner sep=2.5pt,font=\small] {$F$};
+\filldraw[draw=black,fill=black] (0.5513138633,0.8054435017) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$N_a$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图16。} 为避免大旁切圆遮盖三角形，仅画各切点附近的真实圆弧；实线对应 $A$-旁切圆，长虚线对应 $B$-旁切圆，点线对应 $C$-旁切圆。短虚线交于纳格尔点 $N_a$。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+以 $A$-旁切圆为例，设其与射线 $AB,AC$ 的延长部分切于 $U,V$，则 $AU=AV=t$。切线段相等给出
+\[BD=BU=t-c,\qquad CD=CV=t-b.
+\]
+由于 $BD+CD=a$，得 $2t-b-c=a$，即 $t=s$。所以
+\[BD=s-c,\qquad CD=s-b.
+\]
+循环得到
+\[CE=s-a,\ EA=s-c,\ AF=s-b,\ FB=s-a.
+\]
+相乘，
+\[\frac{BD}{DC}\frac{CE}{EA}\frac{AF}{FB}
+=\frac{s-c}{s-b}\frac{s-a}{s-c}\frac{s-b}{s-a}=1.
+\]
+由L3共点，公共点称纳格尔点。
+
+\proofend
+
+\clearpage
+
+\section{劳斯定理}
+
+\noindent\textbf{定理。} 设 $D,E,F$ 在对应边内部，并记
+\[x=\frac{BD}{DC},\quad y=\frac{CE}{EA},\quad z=\frac{AF}{FB}.
+\]
+令 $P=AD\cap BE,Q=BE\cap CF,R=CF\cap AD$，则
+\[\boxed{\frac{[PQR]}{[ABC]}=
+\frac{(xyz-1)^2}{(xy+x+1)(yz+y+1)(zx+z+1)}}.\]
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.45000000cm,y=1.45000000cm]
+\draw[main] (-0.8000000000,3.1000000000) -- (-2.0000000000,0.0000000000) -- (2.7000000000,0.0000000000) -- cycle;
+\draw[aux] (-0.8000000000,3.1000000000) -- (1.5250000000,0.0000000000);
+\draw[aux] (-2.0000000000,0.0000000000) -- (0.3666666667,2.0666666667);
+\draw[aux] (2.7000000000,0.0000000000) -- (-1.6000000000,1.0333333333);
+\draw[result] (0.1300000000,1.8600000000) -- (-0.9857142857,0.8857142857) -- (1.2666666667,0.3444444444) -- cycle;
+\filldraw[draw=black,fill=black] (-0.8000000000,3.1000000000) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=black] (-2.0000000000,0.0000000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$B$};
+\filldraw[draw=black,fill=black] (2.7000000000,0.0000000000) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$C$};
+\filldraw[draw=black,fill=black] (1.5250000000,0.0000000000) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$D$};
+\filldraw[draw=black,fill=black] (0.3666666667,2.0666666667) circle[radius=1.55pt] node[right,inner sep=2.5pt,font=\small] {$E$};
+\filldraw[draw=black,fill=black] (-1.6000000000,1.0333333333) circle[radius=1.55pt] node[left,inner sep=2.5pt,font=\small] {$F$};
+\filldraw[draw=black,fill=black] (0.1300000000,1.8600000000) circle[radius=1.55pt] node[above left,inner sep=2.5pt,font=\small] {$P$};
+\filldraw[draw=black,fill=black] (-0.9857142857,0.8857142857) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$Q$};
+\filldraw[draw=black,fill=black] (1.2666666667,0.3444444444) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$R$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图17。} 短虚线为三条劈线；点划线围成 $PQR$。本图取 $x=3,y=2,z=2$。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+由L3，
+\[D=(0:1:x),\quad E=(y:0:1),\quad F=(1:z:0).
+\]
+解两两直线方程，得
+\[P=(xy:1:x),\quad Q=(y:yz:1),\quad R=(1:z:zx).
+\]
+归一化各行后，依面积行列式判据，面积比为
+\[\frac{\left|\det\begin{pmatrix}xy&1&x\\y&yz&1\\1&z&zx\end{pmatrix}\right|}
+{(xy+x+1)(yz+y+1)(zx+z+1)}.
+\]
+分子展开为
+\[x^2y^2z^2+1+xyz-xyz-xyz-xyz=(xyz-1)^2.
+\]
+分母为正，结论成立。$xyz=1$ 时三个交点重合，面积比为零，与塞瓦判据相符。
+
+\proofend
+
+\clearpage
+
+\section{范奥贝尔定理：三角形形式}
+
+\noindent\textbf{定理。} 三条劈线 $AD,BE,CF$ 共于三角形内部一点 $P$，则
+\[\boxed{\frac{AP}{PD}=\frac{AF}{FB}+\frac{AE}{EC}}.\]
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.45000000cm,y=1.45000000cm]
+\draw[main] (-0.8000000000,3.1000000000) -- (-2.0000000000,0.0000000000) -- (2.7000000000,0.0000000000) -- cycle;
+\draw[result] (-0.8000000000,3.1000000000) -- (-0.2909090909,0.0000000000);
+\draw[aux] (-2.0000000000,0.0000000000) -- (0.7555555556,1.7222222222);
+\draw[aux] (2.7000000000,0.0000000000) -- (-1.5000000000,1.2916666667);
+\filldraw[draw=black,fill=black] (-0.8000000000,3.1000000000) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=black] (-2.0000000000,0.0000000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$B$};
+\filldraw[draw=black,fill=black] (2.7000000000,0.0000000000) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$C$};
+\filldraw[draw=black,fill=black] (-0.2909090909,0.0000000000) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$D$};
+\filldraw[draw=black,fill=black] (0.7555555556,1.7222222222) circle[radius=1.55pt] node[right,inner sep=2.5pt,font=\small] {$E$};
+\filldraw[draw=black,fill=black] (-1.5000000000,1.2916666667) circle[radius=1.55pt] node[left,inner sep=2.5pt,font=\small] {$F$};
+\filldraw[draw=black,fill=black] (-0.4500000000,0.9687500000) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$P$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图18。} $AD$ 用点划线强调；另外两条劈线用短虚线表示；$P$ 位于线段 $AD$ 内部。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+设 $P=(x:y:z)$，其中 $x,y,z>0$。对边交点分别为
+\[D=(0:y:z),\quad E=(x:0:z),\quad F=(x:y:0).
+\]
+因此
+\[\frac{AF}{FB}=\frac yx,\qquad \frac{AE}{EC}=\frac zx.
+\]
+把 $D$ 的归一化表达代入 $P$，得到
+\[P=\frac{xA+(y+z)D}{x+y+z}.
+\]
+所以 $AP/PD=(y+z)/x$，等于前两个比值之和。
+
+\proofend
+
+\medskip\noindent\textbf{条件与说明。} 本定理不是“在四边形四边上作正方形”的另一范奥贝尔定理；这里采用明确标注的三角形版本。
+
+\clearpage
+
+\section{斯图尔特定理}
+
+\noindent\textbf{定理。} 对 $D\in BC$，记 $BD=m,DC=n,AD=d$。则
+\[\boxed{b^2m+c^2n=(m+n)(d^2+mn)}.\]
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.39759036cm,y=1.39759036cm]
+\draw[main] (-0.8000000000,3.1000000000) -- (-2.0000000000,0.0000000000) -- (2.7000000000,0.0000000000) -- cycle;
+\draw[aux] (-0.8000000000,3.1000000000) -- (0.7260000000,0.0000000000);
+\filldraw[draw=black,fill=black] (-0.8000000000,3.1000000000) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=black] (-2.0000000000,0.0000000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$B$};
+\filldraw[draw=black,fill=black] (2.7000000000,0.0000000000) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$C$};
+\filldraw[draw=black,fill=black] (0.7260000000,0.0000000000) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$D$};
+\node[font=\small,fill=white,inner sep=1.5pt] at (-0.6370000000,-0.4000000000) {$m$};
+\node[font=\small,fill=white,inner sep=1.5pt] at (1.7130000000,-0.4000000000) {$n$};
+\node[font=\small,fill=white,inner sep=1.5pt] at (0.2130000000,1.5500000000) {$d$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图19。} 三角形边为实线，劈线 $AD$ 为短虚线；$m,n,d$ 分别标在对应线段附近。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+取 $D=(0,0),B=(-m,0),C=(n,0),A=(u,v)$。由A2，
+\[d^2=u^2+v^2,\quad c^2=(u+m)^2+v^2,\quad b^2=(u-n)^2+v^2.
+\]
+于是
+\begin{align*}
+mb^2+nc^2
+&=m((u-n)^2+v^2)+n((u+m)^2+v^2)\\
+&=(m+n)(u^2+v^2)+mn(m+n)\\
+&=(m+n)(d^2+mn).
+\end{align*}
+交叉项 $-2mnu$ 与 $2mnu$ 完全相消。
+
+\proofend
+
+\clearpage
+
+\section{卡诺垂线共点定理}
+
+\noindent\textbf{定理。} 取 $X\in BC,Y\in CA,Z\in AB$，允许在所在直线的延长部分。过三点分别作对应边的垂线。它们共点当且仅当
+\[\boxed{BX^2-CX^2+CY^2-AY^2+AZ^2-BZ^2=0}.\]
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.45000000cm,y=1.45000000cm]
+\draw[main] (-0.8000000000,3.1000000000) -- (-2.0000000000,0.0000000000) -- (2.7000000000,0.0000000000) -- cycle;
+\draw[aux] (0.2000000000,1.1000000000) -- (0.2000000000,0.0000000000);
+\draw[geommark] (0.2000000000,0.1400000000) -- (0.3400000000,0.1400000000) -- (0.3400000000,0.0000000000);
+\draw[aux] (0.2000000000,1.1000000000) -- (0.7530649588,1.7244281793);
+\draw[geommark] (0.6602400245,1.6196258341) -- (0.5554376793,1.7124507684) -- (0.6482626136,1.8172531137);
+\draw[aux] (0.2000000000,1.1000000000) -- (-1.3429864253,1.6972850679);
+\draw[geommark] (-1.2124268916,1.6467458935) -- (-1.2629660659,1.5161863598) -- (-1.3935255997,1.5667255341);
+\filldraw[draw=black,fill=black] (-0.8000000000,3.1000000000) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=black] (-2.0000000000,0.0000000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$B$};
+\filldraw[draw=black,fill=black] (2.7000000000,0.0000000000) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$C$};
+\filldraw[draw=black,fill=black] (0.2000000000,0.0000000000) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$X$};
+\filldraw[draw=black,fill=black] (0.7530649588,1.7244281793) circle[radius=1.55pt] node[right,inner sep=2.5pt,font=\small] {$Y$};
+\filldraw[draw=black,fill=black] (-1.3429864253,1.6972850679) circle[radius=1.55pt] node[left,inner sep=2.5pt,font=\small] {$Z$};
+\filldraw[draw=black,fill=black] (0.2000000000,1.1000000000) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$P$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图20。} 三条短虚线为对应边的垂线，均通过 $P$；三个直角标记位于实际垂足。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+过 $X$ 的垂线上点 $P$ 满足 $(P-X)\cdot(C-B)=0$。又
+\[BX^2-CX^2=2X\cdot(C-B)+|B|^2-|C|^2.
+\]
+所以该垂线方程为
+\[2P\cdot(C-B)=BX^2-CX^2-|B|^2+|C|^2.\tag{20.1}\]
+另外两条垂线有循环对应的方程。若共点，把三个方程相加，左边及顶点模平方项均相消，便得到所述条件。
+
+反之，前两条垂线的法向量为 $C-B,A-C$，它们不平行，因为 $ABC$ 非退化。因此前两条垂线有唯一交点 $P$。在所述条件成立时，把前两个方程相加并取负，恰为第三个方程；所以 $P$ 也在第三条垂线上。
+
+\proofend
+
+\clearpage
+
+\section{欧拉内外心距离公式及旁心推广}
+
+\noindent\textbf{定理。} 外心、内心为 $O,I$，外接圆、内切圆半径为 $R,r$。则
+\[\boxed{OI^2=R(R-2r)}.
+\]
+对 $A$-旁心 $I_A$ 与旁切圆半径 $r_A$，有
+\[\boxed{OI_A^2=R(R+2r_A)}.\]
+
+\begin{center}
+
+\begin{tikzpicture}[x=0.93581039cm,y=0.93581039cm]
+\draw[main] (-0.8000000000,3.1000000000) -- (-2.0000000000,0.0000000000) -- (2.7000000000,0.0000000000) -- cycle;
+\draw[circ] (0.3500000000,0.8725806452) circle[radius=2.5067702293];
+\draw[circB] (-0.3256569317,1.1472782492) circle[radius=1.1472782492];
+\draw[result] (0.3500000000,0.8725806452) -- (-0.3256569317,1.1472782492);
+\filldraw[draw=black,fill=black] (-0.8000000000,3.1000000000) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=black] (-2.0000000000,0.0000000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$B$};
+\filldraw[draw=black,fill=black] (2.7000000000,0.0000000000) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$C$};
+\filldraw[draw=black,fill=black] (0.3500000000,0.8725806452) circle[radius=1.55pt] node[right,inner sep=2.5pt,font=\small] {$O$};
+\filldraw[draw=black,fill=black] (-0.3256569317,1.1472782492) circle[radius=1.55pt] node[above left,inner sep=2.5pt,font=\small] {$I$};
+\end{tikzpicture}\hspace{.65cm}
+\begin{tikzpicture}[x=0.41210930cm,y=0.41210930cm]
+\draw[main] (-0.8000000000,3.1000000000) -- (-2.0000000000,0.0000000000) -- (2.7000000000,0.0000000000) -- cycle;
+\draw[circ] (0.3500000000,0.8725806452) circle[radius=2.5067702293];
+\draw[circB] (1.0256569317,-4.4156574174) circle[radius=4.4156574174];
+\draw[result] (0.3500000000,0.8725806452) -- (1.0256569317,-4.4156574174);
+\filldraw[draw=black,fill=black] (-0.8000000000,3.1000000000) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=black] (-2.0000000000,0.0000000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$B$};
+\filldraw[draw=black,fill=black] (2.7000000000,0.0000000000) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$C$};
+\filldraw[draw=black,fill=black] (0.3500000000,0.8725806452) circle[radius=1.55pt] node[right,inner sep=2.5pt,font=\small] {$O$};
+\filldraw[draw=black,fill=black] (1.0256569317,-4.4156574174) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$I_A$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图21。} 左图为内心公式，右图为 $A$-旁心公式；实线为外接圆，长虚线为内切圆或旁切圆，点划线为中心连线。两个面板分别等比例缩放。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+角平分线上的点到两边距离相等，故内心三条边距离均为 $r$；用三个子三角形面积，得重心坐标 $I=(a:b:c)$。由L4和 $OA=OB=OC=R$，
+\begin{align*}
+OI^2
+&=R^2-\frac{a^2bc+b^2ca+c^2ab}{(a+b+c)^2}\\
+&=R^2-\frac{abc}{2s}.
+\end{align*}
+L2与L5给出 $\Delta=rs=abc/(4R)$，所以 $abc/(2s)=2Rr$，得到第一式。
+
+旁心到三边所在直线距离均为 $r_A$，有向子三角形面积给出 $I_A=(-a:b:c)$。再次用L4，
+\[OI_A^2=R^2-
+\frac{a^2bc-b^2ac-c^2ab}{(-a+b+c)^2}.
+\]
+分子为 $abc(a-b-c)=-2abc(s-a)$，分母为 $4(s-a)^2$，因此
+\[OI_A^2=R^2+\frac{abc}{2(s-a)}=R^2+2Rr_A.
+\]
+最后使用 $\Delta=r_A(s-a)$。
+
+\proofend
+
+\medskip\noindent\textbf{条件与说明。} 第一式还推出 $R\ge2r$。这不是另列的第31个定理，而是非负平方的直接推论。
+
+\clearpage
+
+\section{布罗卡点与布罗卡角公式}
+
+\noindent\textbf{定理。} 三角形内部存在唯一点 $\Omega$，使
+\[\angle\Omega AB=\angle\Omega BC=\angle\Omega CA=\omega.
+\]
+并且
+\[\boxed{\cot\omega=\cot A+\cot B+\cot C}.\]
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.45000000cm,y=1.45000000cm]
+\draw[main] (-0.8000000000,3.1000000000) -- (-2.0000000000,0.0000000000) -- (2.7000000000,0.0000000000) -- cycle;
+\draw[aux] (-0.8000000000,3.1000000000) -- (-0.5253887082,0.7812758735);
+\draw[geommark] (-0.9732771692,2.6523673128) arc[start angle=-111.1612598,end angle=-83.2458036,radius=0.4800000000];
+\draw[aux] (-2.0000000000,0.0000000000) -- (-0.5253887082,0.7812758735);
+\draw[geommark] (-1.5200000000,0.0000000000) arc[start angle=0.0000000,end angle=27.9154562,radius=0.4800000000];
+\draw[aux] (2.7000000000,0.0000000000) -- (-0.5253887082,0.7812758735);
+\draw[geommark] (2.3406776735,0.3182569177) arc[start angle=138.4682293,end angle=166.3836855,radius=0.4800000000];
+\filldraw[draw=black,fill=black] (-0.8000000000,3.1000000000) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=black] (-2.0000000000,0.0000000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$B$};
+\filldraw[draw=black,fill=black] (2.7000000000,0.0000000000) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$C$};
+\node[font=\small,fill=white,inner sep=1.5pt] at (-0.8789984639,2.4749726064) {$\omega$};
+\node[font=\small,fill=white,inner sep=1.5pt] at (-1.3886014126,0.1519597557) {$\omega$};
+\node[font=\small,fill=white,inner sep=1.5pt] at (2.1415595702,0.2916235354) {$\omega$};
+\filldraw[draw=black,fill=black] (-0.5253887082,0.7812758735) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$\Omega$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图22。} 短虚线为三条布罗卡射线；三个小圆弧标出的角均为实际计算得到的同一个 $\omega$。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+设 $\alpha=\cot A,\beta=\cot B,\gamma=\cot C,S=\alpha+\beta+\gamma$。因为 $A+B+C=\pi$，
+\[\alpha\beta+\beta\gamma+\gamma\alpha=1.\tag{22.1}\]
+例如由 $\cot(A+B)=-\gamma$ 的加法公式可得此式；$\alpha+\beta=\sin C/(\sin A\sin B)>0$，分母不为零。
+
+由余弦与面积关系，
+\[S=\frac{a^2+b^2+c^2}{4\Delta}>0.
+\]
+取唯一 $\omega\in(0,\pi/2)$ 使 $\cot\omega=S$。又
+\[S-\cot A=\cot B+\cot C=\frac{\sin A}{\sin B\sin C}>0.
+\]
+余切在 $(0,\pi)$ 上严格递减，循环使用可知 $0<\omega<\min(A,B,C)$。因此对应三条射线都在内角中。
+
+由三角塞瓦判据，它们共点当且仅当
+\[\sin^3\omega=\sin(A-\omega)\sin(B-\omega)\sin(C-\omega).\tag{22.2}\]
+记 $t=\cot\omega$。因
+\[\sin(A-\omega)=\sin A\sin\omega(t-\alpha),
+\]
+式(22.2)等价于
+\[(t-\alpha)(t-\beta)(t-\gamma)=\frac1{\sin A\sin B\sin C}.\tag{22.3}\]
+由式(22.1)，
+\begin{align*}
+S-\alpha\beta\gamma
+&=(\beta+\gamma)(1+\alpha^2)\\
+&=\frac1{\sin A\sin B\sin C}.
+\end{align*}
+在 $t=S$ 时，左边展开为
+\[t^3-St^2+t-\alpha\beta\gamma=S-\alpha\beta\gamma,
+\]
+故三条射线共点。其对边分点均为内分点，所以共点在内部。
+
+反过来，任何满足条件的点都使式(22.3)成立。将右边换为 $S-\alpha\beta\gamma$，得到
+\[t^3-St^2+t-S=(t-S)(t^2+1)=0.
+\]
+实数 $t$ 必等于 $S$。因此角度唯一，两个顶点射线的交点也唯一。
+
+\proofend
+
+\medskip\noindent\textbf{条件与说明。} 顺序 $AB,BC,CA$ 必须一致。反向顺序定义另一布罗卡点，二者角度相同，但通常不是同一点。
+
+\clearpage
+
+\section{牛顿直线定理}
+
+\noindent\textbf{定理。} 四条一般位置直线形成完全四边形。三组对顶点连线的中点共线。
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.19926633cm,y=1.19926633cm]
+\draw[main] (-0.8000000000,3.1000000000) -- (-2.0000000000,0.0000000000) -- (2.7000000000,0.0000000000) -- cycle;
+\draw[main] (-4.6320000000,-0.0000000000) -- (2.7000000000,0.0000000000);
+\draw[main] (-5.1552000000,-0.1860000000) -- (1.1232000000,2.0460000000);
+\draw[aux] (-0.8000000000,3.1000000000) -- (-4.6320000000,-0.0000000000);
+\draw[aux] (-2.0000000000,0.0000000000) -- (0.6000000000,1.8600000000);
+\draw[aux] (2.7000000000,0.0000000000) -- (-1.5800000000,1.0850000000);
+\draw[result] (-3.3712000000,1.7515000000) -- (1.2152000000,0.3410000000);
+\filldraw[draw=black,fill=black] (-0.8000000000,3.1000000000) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=black] (-2.0000000000,0.0000000000) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$B$};
+\filldraw[draw=black,fill=black] (2.7000000000,0.0000000000) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$C$};
+\filldraw[draw=black,fill=black] (-4.6320000000,-0.0000000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$D$};
+\filldraw[draw=black,fill=black] (0.6000000000,1.8600000000) circle[radius=1.55pt] node[right,inner sep=2.5pt,font=\small] {$E$};
+\filldraw[draw=black,fill=black] (-1.5800000000,1.0850000000) circle[radius=1.55pt] node[left,inner sep=2.5pt,font=\small] {$F$};
+\filldraw[draw=black,fill=black] (-2.7160000000,1.5500000000) circle[radius=1.55pt] node[above left,inner sep=2.5pt,font=\small] {$M$};
+\filldraw[draw=black,fill=black] (-0.7000000000,0.9300000000) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$N$};
+\filldraw[draw=black,fill=black] (0.5600000000,0.5425000000) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$P$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图23。} 四条构型直线为实线；三条对顶点连线为短虚线；点划线经过其三个中点。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+选仿射坐标 $A=(0,0),B=(1,0),C=(0,1)$。此处无需正交，因为只涉及共线及中点。第四条直线写成 $ux+vy=1$，交 $BC,CA,AB$ 于
+\[D=\left(\frac{1-v}{u-v},\frac{u-1}{u-v}\right),\quad
+E=(0,1/v),\quad F=(1/u,0).
+\]
+一般位置保证这些分母不为零。三组对顶点是 $A,D$；$B,E$；$C,F$。把三个中点同时放大两倍，得到
+\[D,\quad (1,1/v),\quad(1/u,1).
+\]
+后二点满足直线方程
+\[u(v-1)x+v(u-1)y=uv-1.\tag{23.1}\]
+将 $D$ 代入，左边是
+\[\frac{-u(v-1)^2+v(u-1)^2}{u-v}
+=\frac{(u-v)(uv-1)}{u-v}=uv-1.
+\]
+因此三点共线。同时放大两倍是可逆仿射变换，故原三个中点也共线。
+
+\proofend
+
+\medskip\noindent\textbf{条件与说明。} 一般位置指任意两线不平行、任意三线不共点；若需要退化推广，应另行陈述中点是否仍为有限点。
+
+\clearpage
+
+\section{蝴蝶定理}
+
+\noindent\textbf{定理。} 圆弦 $UV$ 的中点为 $M$。另外两条不同弦 $AB,CD$ 经过 $M$，且都不与 $UV$ 所在直线重合。令 $X=AC\cap UV,Y=BD\cap UV$，假定交点有限，则 $M$ 是 $XY$ 的中点。
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.13171882cm,y=1.13171882cm]
+\draw[circ] (0.0000000000,0.7000000000) circle[radius=2.1189620100];
+\draw[result] (-2.0000000000,0.0000000000) -- (2.0000000000,0.0000000000);
+\draw[main] (1.1548571925,2.4765992415) -- (-0.6186260823,-1.3266479147);
+\draw[main] (1.1068802284,-1.1068802284) -- (-1.8068802284,1.8068802284);
+\draw[aux] (1.1596548889,2.8349471885) -- (1.1020825320,-1.4652281754);
+\draw[aux] (-0.4998006677,-1.6400007290) -- (-1.9257056430,2.1202330427);
+\filldraw[draw=black,fill=black] (1.1548571925,2.4765992415) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=black] (-0.6186260823,-1.3266479147) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$B$};
+\filldraw[draw=black,fill=black] (1.1068802284,-1.1068802284) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$C$};
+\filldraw[draw=black,fill=black] (-1.8068802284,1.8068802284) circle[radius=1.55pt] node[above left,inner sep=2.5pt,font=\small] {$D$};
+\filldraw[draw=black,fill=black] (0.0000000000,0.0000000000) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$M$};
+\filldraw[draw=black,fill=black] (1.1216995551,0.0000000000) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$X$};
+\filldraw[draw=black,fill=black] (-1.1216995551,-0.0000000000) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$Y$};
+\filldraw[draw=black,fill=black] (-2.0000000000,0.0000000000) circle[radius=1.55pt] node[left,inner sep=2.5pt,font=\small] {$U$};
+\filldraw[draw=black,fill=black] (2.0000000000,0.0000000000) circle[radius=1.55pt] node[right,inner sep=2.5pt,font=\small] {$V$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图24。} 点划线为以 $M$ 为中点的原弦 $UV$；两条过 $M$ 的弦为实线；短虚线为 $AC,BD$ 及必要延长部分。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+取 $M=(0,0),U=(-h,0),V=(h,0)$，$h>0$。圆方程为
+\[x^2+y^2+ey-h^2=0.
+\]
+设两弦的单位方向向量为 $u=(u_1,u_2),v=(v_1,v_2)$，写
+\[A=au,\quad B=bu,\quad C=cv,\quad D=dv.
+\]
+代入圆方程，由根与系数关系，
+\[ab=cd=-h^2,\qquad a+b=-eu_2,\quad c+d=-ev_2.\tag{24.1}\]
+记 $K=\det(u,v)\ne0$。解直线与横轴的交点，得
+\[x_X=\frac{acK}{cv_2-au_2},\qquad
+x_Y=\frac{bdK}{dv_2-bu_2}.
+\]
+有限交点假设保证两个分母非零。合并分式，除去公共因子 $K$，分子为
+\begin{align*}
+&ac(dv_2-bu_2)+bd(cv_2-au_2)\\
+&=v_2cd(a+b)-u_2ab(c+d)\\
+&=v_2(-h^2)(-eu_2)-u_2(-h^2)(-ev_2)=0.
+\end{align*}
+所以 $x_X+x_Y=0$。两点均在横轴上，故 $X+Y=2M$，即 $M$ 为中点。
+
+\proofend
+
+\medskip\noindent\textbf{条件与说明。} 这里允许 $AC,BD$ 的延长线参与求交；不把“有限交点”条件省略。
+
+\clearpage
+
+\section{极点—极线互反定理}
+
+\noindent\textbf{定理。} 对非退化圆，$P$ 在 $Q$ 的极线上，当且仅当 $Q$ 在 $P$ 的极线上。圆上点的极线是该点切线；圆外点两切点的连线是该外点的极线。
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.40619845cm,y=1.40619845cm]
+\draw[circ] (0.0000000000,0.0000000000) circle[radius=1.0000000000];
+\draw[result] (0.8765004972,-1.4442522375) -- (0.1823230322,1.6795463551);
+\draw[image] (-1.2181927646,-1.7950492834) -- (2.0830576295,0.6058600942);
+\filldraw[draw=black,fill=black] (1.8000000000,0.4000000000) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$P$};
+\filldraw[draw=black,fill=black] (0.8000000000,-1.1000000000) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$Q$};
+\node[font=\small,fill=white,inner sep=1.5pt] at (-0.8500000000,1.1000000000) {$\ell_Q$};
+\node[font=\small,fill=white,inner sep=1.5pt] at (0.5000000000,1.5500000000) {$\ell_P$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图25。} 点划线为 $P$ 的极线 $\ell_P$，长虚线为 $Q$ 的极线 $\ell_Q$；$Q\in\ell_P$ 且 $P\in\ell_Q$。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+相似变换把圆归一化为单位圆。有限非中心点 $p$ 的极线定义为 $p\cdot x=1$。于是
+\[p\in\operatorname{polar}(q)\iff q\cdot p=1
+\iff p\cdot q=1\iff q\in\operatorname{polar}(p).
+\]
+若 $|p|=1$，极线方程成为 $p\cdot(x-p)=0$，过 $p$ 且垂直于半径，所以是切线。若外点 $t$ 的切点为 $b,c$，则其两条切线方程说明 $b\cdot t=c\cdot t=1$，故两切点都在 $t$ 的极线上。
+
+为了包括圆心及无穷远点，令
+\[Q_0=\operatorname{diag}(1,1,-1),\qquad
+\operatorname{polar}(P):P^{\mathsf T}Q_0X=0.
+\]
+$Q_0$ 对称，所以互反性成立；$Q_0$ 可逆，所以每条直线都有唯一极点。圆心 $(0:0:1)$ 的极线为 $z=0$，即无穷远直线，而不是某条普通有限直线。
+
+\proofend
+
+\clearpage
+
+\section{切线构成调和点列定理}
+
+\noindent\textbf{定理。} 圆外点 $T$ 的两切点为 $B,C$。过 $T$ 的非切割线交圆于不同点 $A,D$，交 $BC$ 于 $X$，则
+\[\boxed{(A,D;T,X)=-1}.\]
+交比采用有向参数定义。
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.45000000cm,y=1.45000000cm]
+\draw[circ] (0.0000000000,0.0000000000) circle[radius=1.0000000000];
+\draw[main] (2.0000000000,0.0000000000) -- (0.5000000000,0.8660254038);
+\draw[main] (2.0000000000,0.0000000000) -- (0.5000000000,-0.8660254038);
+\draw[result] (0.5000000000,0.8660254038) -- (0.5000000000,-0.8660254038);
+\draw[aux] (2.2153976983,-0.0577156393) -- (-0.9078689272,0.7791611307);
+\filldraw[draw=black,fill=black] (2.0000000000,0.0000000000) circle[radius=1.55pt] node[right,inner sep=2.5pt,font=\small] {$T$};
+\filldraw[draw=black,fill=black] (0.5000000000,0.8660254038) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$B$};
+\filldraw[draw=black,fill=black] (0.5000000000,-0.8660254038) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$C$};
+\filldraw[draw=black,fill=black] (0.9604204214,0.2785545086) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=black] (-0.6924712289,0.7214454914) circle[radius=1.55pt] node[above left,inner sep=2.5pt,font=\small] {$D$};
+\filldraw[draw=black,fill=black] (0.5000000000,0.4019237886) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$X$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图26。} 切线为实线，切点弦 $BC$ 为点划线，割线为短虚线；四个调和点 $A,D,T,X$ 位于同一直线上。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+归一化为单位圆。割线参数式是 $T+\lambda v$，$|v|=1$。设 $A,D,X$ 的参数为 $a,d,x$，$T$ 的参数为0。圆交点满足
+\[\lambda^2+2(T\cdot v)\lambda+|T|^2-1=0,
+\]
+所以 $a+d=-2T\cdot v,ad=|T|^2-1>0$，而 $a\ne d$。两个不同实交点使判别式为正，而 $|T|>1$，故 $T\cdot v\ne0$，从而 $a+d\ne0$。由定理25，$BC$ 为 $T$ 的极线，故
+\[T\cdot(T+xv)=1,\qquad x=\frac{2ad}{a+d}.
+\]
+由于 $a,d\ne0$、$a\ne d$ 及 $a+d\ne0$，后面出现的交比分母也不为零。因此
+\begin{align*}
+(A,D;T,X)
+&=\frac{(0-a)/(0-d)}{(x-a)/(x-d)}\\
+&=\frac ad\frac{x-d}{x-a}=-1.
+\end{align*}
+最后一步用 $x-d=d(a-d)/(a+d)$ 及 $x-a=a(d-a)/(a+d)$。在这里的圆外点与真实割线假设下，$X$ 总是有限点，不需要加入不存在的平行例外。
+
+\proofend
+
+\clearpage
+
+\section{笛沙格定理及逆定理}
+
+\noindent\textbf{定理。} 两个非退化三角形的对应顶点分别不同，三组对应边分别为不同直线。它们的对应顶点连线共点，当且仅当三组对应边交点共线；允许射影无穷远点或共点。
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.06438375cm,y=1.06438375cm]
+\draw[main] (-2.0000000000,0.0000000000) -- (-0.1000000000,-0.5000000000) -- (2.1000000000,0.1000000000) -- cycle;
+\draw[image] (-1.5000000000,0.9500000000) -- (-0.0550000000,1.4350000000) -- (0.6300000000,2.6900000000) -- cycle;
+\draw[aux] (0.0000000000,3.8000000000) -- (-2.0000000000,0.0000000000);
+\draw[aux] (0.0000000000,3.8000000000) -- (-0.1000000000,-0.5000000000);
+\draw[aux] (0.0000000000,3.8000000000) -- (2.1000000000,0.1000000000);
+\draw[thin] (-2.0000000000,0.0000000000) -- (-3.3062500000,0.3437500000);
+\draw[thin] (-1.5000000000,0.9500000000) -- (-3.3062500000,0.3437500000);
+\draw[thin] (-0.1000000000,-0.5000000000) -- (-1.2880000000,-0.8240000000);
+\draw[thin] (-0.0550000000,1.4350000000) -- (-1.2880000000,-0.8240000000);
+\draw[thin] (2.1000000000,0.1000000000) -- (-2.6833333333,-0.0166666667);
+\draw[thin] (0.6300000000,2.6900000000) -- (-2.6833333333,-0.0166666667);
+\draw[result] (-3.6089875000,0.5189125000) -- (-0.9852625000,-0.9991625000);
+\filldraw[draw=black,fill=black] (0.0000000000,3.8000000000) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$O$};
+\filldraw[draw=black,fill=black] (-2.0000000000,0.0000000000) circle[radius=1.55pt] node[below left,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=black] (-0.1000000000,-0.5000000000) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$B$};
+\filldraw[draw=black,fill=black] (2.1000000000,0.1000000000) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$C$};
+\filldraw[draw=black,fill=black] (-1.5000000000,0.9500000000) circle[radius=1.55pt] node[left,inner sep=2.5pt,font=\small] {$A'$};
+\filldraw[draw=black,fill=black] (-0.0550000000,1.4350000000) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$B'$};
+\filldraw[draw=black,fill=black] (0.6300000000,2.6900000000) circle[radius=1.55pt] node[right,inner sep=2.5pt,font=\small] {$C'$};
+\filldraw[draw=black,fill=black] (-3.3062500000,0.3437500000) circle[radius=1.55pt] node[left,inner sep=2.5pt,font=\small] {$X$};
+\filldraw[draw=black,fill=black] (-1.2880000000,-0.8240000000) circle[radius=1.55pt] node[right,inner sep=2.5pt,font=\small] {$Y$};
+\filldraw[draw=black,fill=black] (-2.6833333333,-0.0166666667) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$Z$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图27。} 原三角形为实线，另一三角形为长虚线；短虚线通过透视中心 $O$；点划线为透视轴。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+先取透视中心 $O$ 不在原三角形任何边上的一般位置。用可逆齐次坐标变换，使
+\[A=(1:0:0),\ B=(0:1:0),\ C=(0:0:1),\ O=(1:1:1).
+\]
+因 $A'\in OA$ 等，可写成
+\[A'=(a:1:1),\quad B'=(1:b:1),\quad C'=(1:1:c).
+\]
+对应边交点分别有代表向量
+\[X=(a-1,1-b,0),\quad Y=(0,b-1,1-c),\quad Z=(1-a,0,c-1).
+\]
+它们满足 $X+Y+Z=0$，因此共线。
+
+下面直接处理未被上述坐标归一化覆盖的情形。如果 $O$ 在 $AB$ 上但不等于 $A,B$，由 $A'\in OA,B'\in OB$ 可知 $A',B'$ 也在 $AB$ 上，故 $A'B'=AB$，对应边交点不是唯一点，与定理中“交点有定义”的条件矛盾；另外两边同理。所以唯一还需处理的是 $O$ 等于一个原顶点。
+
+不妨 $O=A$。此时 $B'\in AB,C'\in AC$，因此 $AB\cap A'B'=B'$、$AC\cap A'C'=C'$。第三个交点为 $BC\cap B'C'$，也在 $B'C'$ 上，故三交点共线。若某对应边重合，其交点不唯一，仍属已明确排除的构型。这样便覆盖了全部有定义的透视中心位置；不需要把一个只在共点约束下成立的关系误当成六点自由坐标中的恒等式。
+
+逆定理由L1的对偶获得。将两个三角形各自的三条边视为对偶平面中的三顶点；原来的对应边交点共线，成为对偶平面中对应顶点连线共点。应用已证正向定理，得到对偶对应边交点共线，翻译回原平面就是 $AA',BB',CC'$ 共点。
+
+\proofend
+
+\clearpage
+
+\section{帕斯卡定理}
+
+\noindent\textbf{定理。} 圆上六个不同点 $A,B,C,D,E,F$，则
+\[AB\cap DE,\quad BC\cap EF,\quad CD\cap FA
+\]
+共线，交点可在无穷远处。六点无需按圆周顺序编号。
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.24731183cm,y=1.24731183cm]
+\draw[circ] (0.0000000000,0.0000000000) circle[radius=2.0000000000];
+\draw[thin] (1.9805361375,0.2783462019) -- (-1.9632543669,-0.3816179908) -- (1.3382612127,-1.4862896510) -- (0.8134732862,1.8270909153) -- (-0.5847434094,-1.9126095119) -- (-1.3382612127,1.4862896510) -- cycle;
+\draw[thin] (1.9805361375,0.2783462019) -- (0.1178809185,-0.0333553822);
+\draw[thin] (0.8134732862,1.8270909153) -- (0.1178809185,-0.0333553822);
+\draw[thin] (-1.9632543669,-0.3816179908) -- (-0.8409022250,-0.7571517643);
+\draw[thin] (-0.5847434094,-1.9126095119) -- (-0.8409022250,-0.7571517643);
+\draw[thin] (1.3382612127,-1.4862896510) -- (1.0023825117,0.6343650062);
+\draw[thin] (-1.3382612127,1.4862896510) -- (1.0023825117,0.6343650062);
+\draw[result] (1.2788752222,0.8430925218) -- (-1.1173949355,-0.9658792798);
+\filldraw[draw=black,fill=black] (1.9805361375,0.2783462019) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=black] (-1.9632543669,-0.3816179908) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$B$};
+\filldraw[draw=black,fill=black] (1.3382612127,-1.4862896510) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$C$};
+\filldraw[draw=black,fill=black] (0.8134732862,1.8270909153) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$D$};
+\filldraw[draw=black,fill=black] (-0.5847434094,-1.9126095119) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$E$};
+\filldraw[draw=black,fill=black] (-1.3382612127,1.4862896510) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$F$};
+\filldraw[draw=black,fill=black] (0.1178809185,-0.0333553822) circle[radius=1.55pt] node[left,inner sep=2.5pt,font=\small] {$X$};
+\filldraw[draw=black,fill=black] (-0.8409022250,-0.7571517643) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$Y$};
+\filldraw[draw=black,fill=black] (1.0023825117,0.6343650062) circle[radius=1.55pt] node[right,inner sep=2.5pt,font=\small] {$Z$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图28。} 六点按字母连接形成交叉六边形，这是定理允许的构型；弦及延长部分为细实线，点划线为帕斯卡线。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+单位圆的齐次参数式为 $(1-t^2:2t:1+t^2)$。可逆线性变换 $(X:Y:Z)\mapsto((Z+X)/2:Y/2:(Z-X)/2)$ 将其写为
+\[q(t)=(1:t:t^2),\qquad xz-y^2=0.
+\]
+可以选择圆上一点作为参数无穷远点，并使它避开给定六点，所以以下六参数均有限。参数 $s,t$ 对应点的弦为
+\[L_{st}(x,y,z)=stx-(s+t)y+z,
+\]
+直接代入得到 $L_{st}(q(u))=(u-s)(u-t)$。
+
+设六参数为 $a,b,c,d,e,f$，构造三次齐次多项式
+\[F=L_{ab}L_{cd}L_{ef}-L_{bc}L_{de}L_{fa}.
+\]
+两个乘积在 $q(u)$ 处都等于 $\prod_{v\in\{a,b,c,d,e,f\}}(u-v)$，所以 $F(q(u))=0$。
+
+用 $xz-y^2$ 消去含 $xz$ 的三次项，余项只能由
+\[x^3,x^2y,xy^2,y^3,y^2z,yz^2,z^3
+\]
+组成；代入 $q(u)$ 后分别为 $1,u,\ldots,u^6$。恒为零说明余项各系数为零，因此
+\[F=(xz-y^2)L
+\]
+其中 $L$ 是一次齐次式。六点不同保证六条相邻弦两两不同；多项式线性因子的唯一分解说明两个三因子乘积不相同，所以 $F\ne0$，从而 $L\ne0$。
+
+在 $X=AB\cap DE$ 处，$F(X)=0$。但 $X$ 不在原圆锥曲线上，否则弦 $AB$ 与 $DE$ 会共有一个圆上点，与四端点不同矛盾。因此 $L(X)=0$。循环地，另外两个交点也在 $L=0$ 上，故共线。
+
+\proofend
+
+\clearpage
+
+\section{布里昂雄定理}
+
+\noindent\textbf{定理。} 六边形的六条边分别与同一个圆相切，六个切点不同且六边形顶点有定义，则三条对顶点连线共点，允许无穷远共点。
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.30757470cm,y=1.30757470cm]
+\draw[circ] (0.0000000000,0.0000000000) circle[radius=1.6500000000];
+\draw[main] (1.5013621284,1.1729926511) -- (-0.3565231999,1.9236270483) -- (-1.8080343198,0.5700710313) -- (-1.4118691214,-1.2937396896) -- (0.4470424958,-1.8620660051) -- (1.7509475042,-0.6028995751) -- cycle;
+\draw[result] (1.5013621284,1.1729926511) -- (-1.4118691214,-1.2937396896);
+\draw[result] (-0.3565231999,1.9236270483) -- (0.4470424958,-1.8620660051);
+\draw[result] (-1.8080343198,0.5700710313) -- (1.7509475042,-0.6028995751);
+\filldraw[draw=black,fill=black] (1.5013621284,1.1729926511) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$V_1$};
+\filldraw[draw=black,fill=black] (-0.3565231999,1.9236270483) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$V_2$};
+\filldraw[draw=black,fill=black] (-1.8080343198,0.5700710313) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$V_3$};
+\filldraw[draw=black,fill=black] (-1.4118691214,-1.2937396896) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$V_4$};
+\filldraw[draw=black,fill=black] (0.4470424958,-1.8620660051) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$V_5$};
+\filldraw[draw=black,fill=black] (1.7509475042,-0.6028995751) circle[radius=1.55pt] node[below right,inner sep=2.5pt,font=\small] {$V_6$};
+\filldraw[draw=black,fill=white] (1.6339423134,0.2296356166) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$A_1$};
+\filldraw[draw=black,fill=white] (0.6181008791,1.5298533600) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$A_2$};
+\filldraw[draw=black,fill=white] (-1.1252972941,1.2067336077) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$A_3$};
+\filldraw[draw=black,fill=white] (-1.6139435412,-0.3430542898) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$A_4$};
+\filldraw[draw=black,fill=white] (-0.4824133128,-1.5779028473) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$A_5$};
+\filldraw[draw=black,fill=white] (1.1461863113,-1.1869106706) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$A_6$};
+\filldraw[draw=black,fill=black] (0.0615824174,-0.0461179763) circle[radius=1.55pt] node[above right,inner sep=2.5pt,font=\small] {$P$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图29。} 实线六边形的每条边均为圆的真实切线；空心点为切点；三条对顶点连线用点划线表示。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+设切线依次为 $l_1,\ldots,l_6$，切点为 $A_1,\ldots,A_6$，顶点为 $V_i=l_i\cap l_{i+1}$，下标按模6理解。由定理25，
+\[\operatorname{polar}(V_i)=A_iA_{i+1}.
+\]
+对六切点应用帕斯卡定理，得到
+\[X=A_1A_2\cap A_4A_5,\quad
+Y=A_2A_3\cap A_5A_6,\quad
+Z=A_3A_4\cap A_6A_1
+\]
+共线于 $m$。因为 $X$ 在 $V_1,V_4$ 的极线上，由互反性，$V_1,V_4$ 在 $X$ 的极线上，所以
+\[\operatorname{polar}(X)=V_1V_4.
+\]
+同理，$\operatorname{polar}(Y)=V_2V_5$，$\operatorname{polar}(Z)=V_3V_6$。令 $M$ 为 $m$ 的极点，则 $X,Y,Z\in\operatorname{polar}(M)$。再用互反性，$M$ 同时在三点的极线上。因此三条对顶点连线共点。
+
+\proofend
+
+\medskip\noindent\textbf{条件与说明。} 本证明显示它是圆的帕斯卡定理的极性对偶；不将对偶结论未经证明直接写作已知。
+
+\clearpage
+
+\section{帕普斯定理}
+
+\noindent\textbf{定理。} 两条不同直线上分别取三个不同点 $A,B,C$ 与 $D,E,F$，六点不在两线的公共点处。则
+\[AE\cap BD,\quad AF\cap CD,\quad BF\cap CE
+\]
+共线，允许无穷远交点。
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.45000000cm,y=1.45000000cm]
+\draw[main] (-2.5000000000,0.0000000000) -- (2.9000000000,0.0000000000);
+\draw[main] (-2.3000000000,2.0000000000) -- (3.1000000000,2.0000000000);
+\draw[aux] (-2.0000000000,0.0000000000) -- (0.8000000000,2.0000000000);
+\draw[aux] (-0.3000000000,0.0000000000) -- (-1.7000000000,2.0000000000);
+\draw[aux] (-2.0000000000,0.0000000000) -- (2.6000000000,2.0000000000);
+\draw[aux] (2.0000000000,0.0000000000) -- (-1.7000000000,2.0000000000);
+\draw[aux] (-0.3000000000,0.0000000000) -- (2.6000000000,2.0000000000);
+\draw[aux] (2.0000000000,0.0000000000) -- (0.8000000000,2.0000000000);
+\draw[result] (-1.1956910569,0.7626596980) -- (1.6558536585,1.1688153310);
+\filldraw[draw=black,fill=black] (-2.0000000000,0.0000000000) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$A$};
+\filldraw[draw=black,fill=black] (-0.3000000000,0.0000000000) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$B$};
+\filldraw[draw=black,fill=black] (2.0000000000,0.0000000000) circle[radius=1.55pt] node[below,inner sep=2.5pt,font=\small] {$C$};
+\filldraw[draw=black,fill=black] (-1.7000000000,2.0000000000) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$D$};
+\filldraw[draw=black,fill=black] (0.8000000000,2.0000000000) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$E$};
+\filldraw[draw=black,fill=black] (2.6000000000,2.0000000000) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$F$};
+\filldraw[draw=black,fill=black] (-0.8666666667,0.8095238095) circle[radius=1.55pt] node[left,inner sep=2.5pt,font=\small] {$X$};
+\filldraw[draw=black,fill=black] (0.2168674699,0.9638554217) circle[radius=1.55pt] node[above,inner sep=2.5pt,font=\small] {$Y$};
+\filldraw[draw=black,fill=black] (1.3268292683,1.1219512195) circle[radius=1.55pt] node[right,inner sep=2.5pt,font=\small] {$Z$};
+\end{tikzpicture}
+
+\par\vspace{4pt}\begin{minipage}{.96\linewidth}\small\noindent\textbf{图30。} 两条承载直线为实线，六条交叉连线为短虚线，三个交点的公共直线为点划线。\end{minipage}
+
+\end{center}
+
+\needspace{4\baselineskip}\noindent\textbf{证明。}
+
+
+选取一条经过原两线交点、避开给定六点的直线作为新的无穷远直线，可逆射影变换便把原两线变成平行线。再用仿射坐标写成
+\[A=(a,0),\ B=(b,0),\ C=(c,0),\]
+\[D=(d,1),\ E=(e,1),\ F=(f,1).
+\]
+$AE$ 与 $BD$ 的齐次方程为
+\[x+(a-e)y-az=0,\quad x+(b-d)y-bz=0.
+\]
+取系数向量叉积，交点代表向量可写为
+\[X=(be-ad,\ b-a,\ b+e-a-d).
+\]
+同理，
+\[Y=(cf-ad,\ c-a,\ c+f-a-d),\]
+\[Z=(cf-be,\ c-b,\ c+f-b-e).
+\]
+直接逐分量相加得到 $X+Z=Y$，故三个代表向量线性相关，即三点共线。L1说明可逆射影变换保持关联与共线，因此原构型也成立。
+
+\proofend
+
+\clearpage\section*{证明依赖与使用说明}\addcontentsline{toc}{section}{证明依赖与使用说明}
+
+\noindent 本表列出证明的直接依赖。A1—A3是公理，L1—L5是已证引理。后续定理只引用此前结果，避免循环依赖。
+\begin{longtable}{@{}r p{.53\linewidth} p{.27\linewidth}@{}}
+\toprule 序号 & 定理 & 主要依赖 \\ \midrule\endhead
+
+1 & 根轴定理 & A2、L1 \\
+
+2 & 根心定理 & 定理1 \\
+
+3 & 蒙日定理 & L1 \\
+
+4 & 反演的圆—直线变换定理 & A2 \\
+
+5 & 反演距离公式 & A2 \\
+
+6 & 反演保角定理 & A2、微分 \\
+
+7 & 正交圆的反演不变定理 & 定理4、A2 \\
+
+8 & 三角形米克尔定理 & L2、A3 \\
+
+9 & 四直线米克尔定理 & 定理8、L2 \\
+
+10 & 雷姆定理 & L2 \\
+
+11 & 西姆松定理及逆定理 & L1、L2 \\
+
+12 & 等角共轭共点定理 & L3 \\
+
+13 & 对称中线比例定理 & L3 \\
+
+14 & 切线交点—对称中线定理 & L4、定理13 \\
+
+15 & 热尔岗定理 & L2、L3、L5 \\
+
+16 & 纳格尔定理 & L2、L3、L5 \\
+
+17 & 劳斯定理 & L1、L3 \\
+
+18 & 范奥贝尔定理：三角形形式 & L3 \\
+
+19 & 斯图尔特定理 & A2 \\
+
+20 & 卡诺垂线共点定理 & A2 \\
+
+21 & 欧拉内外心距离公式及旁心推广 & L2、L4、L5 \\
+
+22 & 布罗卡点与布罗卡角公式 & L2、L3 \\
+
+23 & 牛顿直线定理 & L1 \\
+
+24 & 蝴蝶定理 & A2、L1 \\
+
+25 & 极点—极线互反定理 & A2、L1 \\
+
+26 & 切线构成调和点列定理 & 定理25 \\
+
+27 & 笛沙格定理及逆定理 & L1 \\
+
+28 & 帕斯卡定理 & L1、实多项式 \\
+
+29 & 布里昂雄定理 & 定理25、28 \\
+
+30 & 帕普斯定理 & L1 \\
+
+\bottomrule\end{longtable}
+
+\subsection*{配图与证明}
+图1—30中的特殊点由圆交点、直线交点、正交投影、重心坐标或反演公式确定。图形用于呈现定理的构型与关联关系；一般结论由各节证明给出。圆、局部圆弧、切线、垂线及结论直线的线型以阅读说明中的图例和各图图注为准。
+
+\subsection*{编译与可移植性}
+本文件使用XeLaTeX；初次编译建议连续编译三次，直到目录页码与书签稳定。所需宏包为fontspec、amsmath、amssymb、mathtools、TikZ、geometry、fancyhdr、titlesec、needspace、longtable、booktabs及hyperref，均为常用TeX发行版组件。中文字体自动选择Fandol宋体、Noto Serif CJK SC或SimSun。安装完整TeX Live时通常可直接使用Fandol字体。所有配图均内嵌，不需要外部图片、脚本、数据或字体路径。
+
+\subsection*{参考书目}
+以下文献供专题学习与进一步阅读。
+\begin{enumerate}
+\item David Hilbert, \emph{Foundations of Geometry}. 公理化欧氏几何的经典来源；本书采用实仿射—内积形式，不复述其完整公理清单。
+\item H. S. M. Coxeter and S. L. Greitzer, \emph{Geometry Revisited}, Mathematical Association of America, 1967.
+\item Evan Chen, \emph{Euclidean Geometry in Mathematical Olympiads}, Mathematical Association of America, 2016.
+\item H. S. M. Coxeter, \emph{Projective Geometry}, 2nd edition, Springer, 1987.
+\end{enumerate}
+\end{document}

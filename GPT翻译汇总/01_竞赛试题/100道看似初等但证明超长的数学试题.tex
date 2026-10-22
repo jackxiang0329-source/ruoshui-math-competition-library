@@ -1,0 +1,1412 @@
+\documentclass[11pt,a4paper,openany,fontset=none]{ctexbook}
+\setCJKmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold}]
+\setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setmainfont{Liberation Serif}
+\setsansfont{DejaVu Sans}
+\usepackage[a4paper,top=22mm,bottom=22mm,left=22mm,right=22mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{hyperref,xcolor,enumitem,tcolorbox}
+\usepackage{fancyhdr,graphicx,tikz,longtable,array,booktabs}
+\tcbuselibrary{breakable,skins}
+\usepackage{microtype}
+\let\cleardoublepage\clearpage
+\definecolor{MSEBlue}{RGB}{48,94,145}
+\definecolor{MSEBlueDark}{RGB}{31,66,105}
+\definecolor{MSEBluePale}{RGB}{247,250,254}
+\definecolor{MSEGray}{RGB}{88,96,106}
+\definecolor{MSEGold}{RGB}{164,132,72}
+\definecolor{PassGreen}{RGB}{55,112,72}
+\definecolor{WatermarkGray}{RGB}{236,238,241}
+\hypersetup{unicode=true,bookmarksopen=true,bookmarksnumbered=true,colorlinks=true,linkcolor=MSEBlueDark,urlcolor=MSEBlue,citecolor=MSEBlueDark,pdfauthor={},pdftitle={短题面、长证明：定理、证明路线与文献指南},pdfsubject={短题面、长证明：定理、证明路线与文献指南}}
+\setlength{\parindent}{2em}\setlength{\parskip}{0.22em}
+\setlist{nosep,leftmargin=2em}
+\newtcolorbox{problemBox}[2]{enhanced,breakable,colback=MSEBluePale,colframe=MSEBlue!68!black,boxrule=.55pt,arc=1mm,left=4mm,right=4mm,top=3mm,bottom=3mm,before skip=8pt,after skip=9pt,title={\bfseries 第 #1 题\quad #2},coltitle=MSEBlueDark,fonttitle=\large,attach boxed title to top left={xshift=2mm,yshift=-1.2mm},boxed title style={colback=white,colframe=white,boxrule=0pt}}
+\newcommand{\Area}[1]{\par\smallskip\noindent{\small\color{MSEGray}\textbf{领域：}#1}}
+\newcommand{\Route}[1]{\par\smallskip\noindent{\small\color{MSEBlueDark}\textbf{证明路线图：}}{\small #1}}
+\newcommand{\Tags}[1]{\par\smallskip\noindent{\small\color{MSEGray}\textbf{证明性质：}}{\small #1}}
+\newcommand{\Refs}[1]{\par\smallskip\noindent{\footnotesize\color{MSEGray}\textbf{关键文献：}}{\footnotesize #1}}
+\newcommand{\DOI}[1]{DOI: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 100 道看似初等但证明超长的数学试题}
+\fancyhead[R]{\small 短题面、长证明}
+\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.4pt}
+\ctexset{chapter={format=\huge\bfseries\color{MSEBlueDark},name={第,章},number=\chinese{chapter},beforeskip=0pt,afterskip=16pt}}
+% 水印：正文之前统一居中斜体；正文保持右下页边距低干扰样式
+\newif\iffrontwatermark
+\frontwatermarktrue
+\AddToHook{shipout/foreground}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \iffrontwatermark
+      % 封面、前言、阅读说明和目录：居中、斜体、低透明度
+      \node[anchor=center,rotate=28,scale=2.15,text=MSEGray,text opacity=.10,xslant=.13]
+        at (current page.center) {\bfseries 三千弱水杂谈};
+    \else
+      % 正文及其后页面：右下页边距低干扰水印
+      \node[anchor=south east,rotate=12,scale=1.25,text=MSEGray,text opacity=.18]
+        at ([xshift=-12mm,yshift=7mm]current page.south east) {\bfseries 三千弱水杂谈};
+    \fi
+  \end{tikzpicture}%
+}
+\begin{document}
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle (current page.north east);
+\fill[MSEBluePale] ([xshift=108mm]current page.north west) rectangle (current page.south east);
+\draw[MSEBlue!14,line width=.32pt,step=8mm] ([xshift=108mm]current page.north west) grid (current page.south east);
+\draw[MSEBlue,line width=1.25pt] ([xshift=22mm,yshift=-34mm]current page.north west)--([xshift=-22mm,yshift=-34mm]current page.north east);
+\draw[MSEGold,line width=.8pt] ([xshift=22mm,yshift=33mm]current page.south west)--([xshift=-22mm,yshift=33mm]current page.south east);
+\foreach \r in {10,18,26,34}{\draw[MSEBlue!14,line width=.5pt] ([xshift=-39mm,yshift=58mm]current page.south east) circle (\r mm);}
+\draw[MSEGold!55,line width=.8pt] ([xshift=-39mm,yshift=58mm]current page.south east) -- ++(31mm,13mm);
+\end{tikzpicture}
+\vspace*{36mm}
+{\color{MSEBlueDark}\fontsize{30}{39}\selectfont\bfseries 100 道看似初等\par}
+\vspace{2mm}{\color{MSEBlueDark}\fontsize{30}{39}\selectfont\bfseries 但证明超长的数学试题\par}
+\vspace{9mm}{\color{MSEBlue}\Large Elementary Statements, Long Proofs\par}
+\vspace{19mm}
+\begin{minipage}{.72\textwidth}\large\color{MSEGray}
+本书选取一百个“题面短、证明链条长”的经典数学命题，重点呈现精确题面、必要定义、证明路线与进一步阅读线索。所收条目既包括可直接作为习题陈述的问题，也包括已解决的重要定理。
+\end{minipage}
+\vfill
+{\color{MSEBlueDark}\Large\bfseries 短题面、长证明：定理、证明路线与文献指南\par}
+\vspace{3mm}{\color{MSEGray}\large 2026 年 10 月\par}\vspace*{20mm}
+\end{titlepage}
+\frontmatter
+\chapter*{前言}\addcontentsline{toc}{chapter}{前言}
+本书面向数学专业高年级本科生、研究生、数学教师以及希望了解现代数学证明结构的读者。书中的“题”并不都属于传统意义上的竞赛习题：其中相当一部分是已经解决的重要定理，适合作为专题研读、证明路线梳理和文献导读的入口，而不宜理解为要求读者在限定时间内独立完成的练习。
+
+全书按整数与数论、组合与图论、几何与拓扑、分析与超越数、概率与逻辑五个板块编排。各章所需背景差异较大：数论部分会涉及代数数论、解析数论和丢番图几何；组合图论部分会涉及极值组合、Ramsey 理论和图结构理论；几何拓扑部分会涉及射影几何、微分拓扑和几何测度；分析部分会涉及复分析、调和分析和超越数；概率逻辑部分则涉及随机过程、可计算性与数理逻辑。
+
+本书所说的“证明超长”是相对于常见教材篇幅和阅读负担而言。不同证明路线、允许调用的前置定理以及排版密度都会显著改变篇幅。因此附录中的“预计页数”仅供阅读规划，不构成关于最短证明长度的数学断言。
+
+\chapter*{阅读说明}\addcontentsline{toc}{chapter}{阅读说明}
+本书以“短题面、长证明”为选题线索。为方便阅读，各题统一给出所属领域、证明路线图、证明性质与关键文献。各题尽量采用完整而准确的定理形式，并用较自然的中文说明主要证明思路。涉及可测性、选择公理、概率模型、指数范围或计算机辅助证明时，正文直接写出不可省略的条件。
+
+附录中的“预计页数”仅用于阅读规划。实际证明长度会随采用的前置定理、证明路线和排版密度而变化，不应理解为关于最短证明长度的断言。
+
+中文正文统一采用全角标点；中英文、中文与数学符号相邻处按版式需要留出适当间距。术语原则上采用“分圆域、模形式、亏格、对径点、布朗运动、联合界、递降法、图子式（minor）”等统一写法。
+
+\tableofcontents\clearpage\frontwatermarkfalse\mainmatter
+\chapter{整数与数论：最短陈述，最长证明}
+\begin{problemBox}{1}{Thue 方程有限性定理}
+\label{prob:1}
+设 $F(X,Y)\in\mathbb Z[X,Y]$ 是次数至少为 $3$ 的不可约齐次二元多项式，且 $m\ne0$ 为固定整数。证明丢番图方程
+\[
+F(x,y)=m
+\]
+只有有限个整数解 $(x,y)$。
+\Area{丢番图方程与逼近}\Route{先把二元齐次方程化为代数数的有理逼近问题，并在每个可能的代数根附近建立相应的逼近不等式。再利用 Thue 型逼近定理说明，这类“过好”的有理逼近只能出现有限次。剩下只需逐一处理有限个根、符号选择和小高度例外，便可得到有限性结论。}\Tags{深丢番图逼近；需要高等工具；经典证明无需依赖计算机。}\Refs{A. Thue, \emph{Über Annäherungswerte algebraischer Zahlen}, J. Reine Angew. Math. 135 (1909), 284--305；现代背景可参见 E. Bombieri--W. Gubler, \emph{Heights in Diophantine Geometry}, Cambridge Univ. Press, 2006。}
+\end{problemBox}
+\begin{problemBox}{2}{Thue--Mahler 方程有限性}
+\label{prob:2}
+设 $F(X,Y)\in\mathbb Z[X,Y]$ 是次数至少为 $3$ 的不可约齐次二元多项式，$S=\{p_1,\ldots,p_s\}$ 为有限素数集合。证明当
+$z_1,\ldots,z_s\in\mathbb Z_{\ge0}$ 时，满足
+\[
+F(x,y)=\pm p_1^{z_1}\cdots p_s^{z_s},\qquad \gcd(x,y)=1,
+\]
+的整数对 $(x,y)$ 与指数向量 $(z_1,\ldots,z_s)$ 总共只有有限多个。
+\Area{丢番图方程}\Route{先把素因子只能来自 $S$ 的限制写成 $S$-单位条件，并在合适的数域中分解二元型。原方程因此被分解成有限类 $S$-单位方程，并附带相应的局部赋值条件。再利用丢番图逼近和 $S$-单位方程的有限性定理，可知可能出现的指数只有有限种。}\Tags{代数数论与 $S$-单位；需要高等工具。}\Refs{K. Mahler, \emph{Zur Approximation algebraischer Zahlen. I}, Math. Ann. 107 (1933), 691--730；\emph{II}, Math. Ann. 108 (1933), 37--55；现代系统叙述可参见 J.-H. Evertse--K. Győry, \emph{Unit Equations in Diophantine Number Theory}, Cambridge Univ. Press, 2015。}
+\end{problemBox}
+\begin{problemBox}{3}{Skolem--Mahler--Lech 定理}
+\label{prob:3}
+设整数序列 $(u_n)$ 满足一个常系数线性递推。证明其零点集合
+\[
+\{n\ge0:u_n=0\}
+\]
+必为有限个完整等差数列与一个有限集合之并。
+\Area{递推数列与数论}\Route{先把递推分解为特征根指数和。处理根之比为单位根的退化部分并抽出等差子列。在非退化子列上用 $p$-进解析延拓与零点孤立性证明零点有限。}\Tags{$p$-进方法；递推序列；需要高等工具。}\Refs{C. Lech, \emph{A note on recurring series}, Ark. Mat. 2 (1953), 417--421；该论文给出通常所称 Skolem--Mahler--Lech 定理的经典完成形式。现代系统叙述可参见 G. Everest et al., \emph{Recurrence Sequences}, AMS, 2003。}
+\end{problemBox}
+\begin{problemBox}{4}{四维接吻数等于 24}
+\label{prob:4}
+在四维欧氏空间中放置单位球，并要求它们内部互不相交。证明一个固定单位球最多只能同时与
+\[
+24
+\]
+个其他单位球相切，并给出达到 $24$ 的构型。
+\Area{离散几何}\Route{把相切球中心归一化为 $S^3$ 上两两夹角至少 $60^\circ$ 的球面码。在 Delsarte 线性规划界基础上加入针对四维距离分布的强化不等式，排除超过 $24$ 的可能。$D_4$ 根系给出达到 $24$ 的构型。}\Tags{球面码；线性规划；有限维不等式分析。}\Refs{O. R. Musin, \emph{The kissing number in four dimensions}, Ann. of Math. 168(1) (2008), 1--32, \DOI{10.4007/annals.2008.168.1}。}
+\end{problemBox}
+\begin{problemBox}{5}{八维最密球堆积}
+\label{prob:5}
+证明在八维欧氏空间中，任何同半径球的堆积密度都不超过
+\[
+\frac{\pi^4}{384},
+\]
+并证明该密度由 $E_8$ 格子堆积达到。
+\Area{离散几何与数论}\Route{建立 Cohn--Elkies 型 Fourier 线性规划上界。构造满足特定零点、符号和自傅里叶条件的最优辅助 Schwartz 函数。Viazovska 用模形式/准模形式给出显式“魔函数”，使上界恰等于 $E_8$ 格子堆积密度。}\Tags{Fourier 分析、模形式；解析证明。}\Refs{M. S. Viazovska, \emph{The sphere packing problem in dimension 8}, Ann. of Math. 185(3) (2017), 991--1015, \DOI{10.4007/annals.2017.185.3.7}。}
+\end{problemBox}
+\begin{problemBox}{6}{形如 $x^2+y^4$ 的素数有无穷多个}
+\label{prob:6}
+证明存在无穷多素数 $p$ 可以写成
+\[
+p=x^2+y^4
+\]
+其中 $x,y$ 为整数。
+\Area{素数与筛法}\Route{对稀疏序列 $x^2+y^4$ 建立渐近筛估计，并把 von Mangoldt 加权计数拆成主项、余项和双线性和。随后利用高斯整数的乘法结构、Jacobi--Kubota 符号以及精细的双线性估计克服筛法中的奇偶障碍。最终证明素数计数具有正的主项，因此这类素数有无穷多个。}\Tags{解析数论；筛法；技术性极强。}\Refs{J. Friedlander--H. Iwaniec, \emph{The polynomial $X^2+Y^4$ captures its primes}, Ann. of Math. 148(3) (1998), 945--1040, \DOI{10.2307/121034}。}
+\end{problemBox}
+\begin{problemBox}{7}{Erdős--Selfridge 连续整数乘积定理}
+\label{prob:7}
+证明任意两个或更多个连续正整数的乘积都不可能是大于 $1$ 次的完全幂。也就是说，对 $k\ge2$，方程
+\[
+x(x+1)\cdots(x+k-1)=y^m,\qquad x,y\in\mathbb Z_{>0},\ m\ge2,
+\]
+无解。
+\Area{初等陈述的深丢番图定理}\Route{反设若干个连续正整数的乘积是完全幂。由于相邻整数之间的公因子受到严格限制，可以逐一分析各素因子在这些连续整数中的分布和指数。再结合最大素因子估计与若干组合恒等式，最终排除所有 $k\ge2$、$m\ge2$ 的非平凡情形。}\Tags{初等陈述、深数论；经典长篇证明。}\Refs{P. Erdős--J. L. Selfridge, \emph{The product of consecutive integers is never a power}, Illinois J. Math. 19(2) (1975), 292--301。}
+\end{problemBox}
+\begin{problemBox}{8}{Linnik 最小素数定理}
+\label{prob:8}
+证明存在绝对常数 $C,L>0$，使对任意整数 $q\ge2$ 与 $a$（满足 $\gcd(a,q)=1$），总存在素数
+\[
+p\equiv a\pmod q,\qquad p\le Cq^L.
+\]
+不要求取得当前最佳的指数 $L$。
+\Area{素数分布}\Route{用 Dirichlet $L$-函数刻画剩余类中的素数。建立零点密度估计与零点自由区，并单独处理可能的异常实零点。利用 Deuring--Heilbronn 排斥现象和显式公式，把零点信息转化为最小素数的幂次上界。}\Tags{解析数论；$L$-函数与零点方法。}\Refs{U. V. Linnik, \emph{On the least prime in an arithmetic progression. I. The basic theorem}, Rec. Math. [Mat. Sbornik] N.S. 15(57):2 (1944), 139--178；\emph{II. The Deuring--Heilbronn phenomenon}, ibid. 15(57):3 (1944), 347--368。}
+\end{problemBox}
+\begin{problemBox}{9}{Dirichlet 算术级数定理}
+\label{prob:9}
+设整数 $m\ge2$ 且 $1\le a<m$，并满足 $\gcd(a,m)=1$。证明算术级数
+\[
+a,a+m,a+2m,\ldots
+\]
+中有无穷多个素数。
+\Area{素数}\Route{引入模 $m$ 的 Dirichlet 特征并用正交关系筛选指定剩余类。证明非主特征在 $s=1$ 处 $L(1,\chi)\ne0$。比较素数对数和的发散性，推出目标级数中素数无限。}\Tags{解析数论；可作经典自足证明。}\Refs{G. Lejeune Dirichlet, \emph{Beweis des Satzes, dass jede unbegrenzte arithmetische Progression, deren erstes Glied und Differenz ganze Zahlen ohne gemeinschaftlichen Factor sind, unendlich viele Primzahlen enthält}, Abh. Königl. Preuss. Akad. Wiss. (1837), 45--81；现代教材可参见 Davenport, \emph{Multiplicative Number Theory}。}
+\end{problemBox}
+\begin{problemBox}{10}{素数定理}
+\label{prob:10}
+设 $\pi(x)$ 表示不超过 $x$ 的素数个数。证明
+\[
+\pi(x)\sim \frac{x}{\log x}.
+\]
+\Area{素数}\Route{经典解析证明从 Riemann $\zeta$ 函数出发，先证明它在直线 $\Re s=1$ 上没有零点。随后利用 Perron 公式、部分求和以及 Tauberian 型论证，把关于 $-\zeta'/\zeta$ 的解析信息转化为 Chebyshev 函数的渐近式 $\psi(x)\sim x$。再由分部求和推出 $\pi(x)\sim x/\log x$。}\Tags{复分析与解析数论；不依赖计算机。}\Refs{J. Hadamard, \emph{Sur la distribution des zéros de la fonction $\zeta(s)$ et ses conséquences arithmétiques}, Bull. Soc. Math. France 24 (1896), 199--220, \DOI{10.24033/bsmf.545}；C.-J. de la Vallée Poussin, \emph{Recherches analytiques sur la théorie des nombres premiers}, Ann. Soc. Sci. Bruxelles 20 (1896), 183--256, 281--362。}
+\end{problemBox}
+\begin{problemBox}{11}{Vinogradov 三素数定理}
+\label{prob:11}
+证明存在常数 $N_0$，使每个大于 $N_0$ 的奇整数都可以写成三个奇素数之和。
+
+\textbf{与第 13 题的关系：}本题只处理“充分大”的奇整数；第 13 题的弱 Goldbach 定理进一步覆盖全部允许范围，因此两题保留的目的在于展示历史上不同阶段与不同证明规模。
+\Area{加法数论}\Route{以 Hardy--Littlewood 圆法处理表示数。将积分分为主弧与次弧，主弧产生奇异级数主项，次弧通过指数和估计压低。对充分大奇数证明表示数为正。}\Tags{圆法；解析数论；历史性结果。}\Refs{I. M. Vinogradov, \emph{Representation of an odd number as the sum of three primes}, C. R. (Dokl.) Acad. Sci. URSS 15 (1937), 291--294；现代背景可参见 R. C. Vaughan, \emph{The Hardy--Littlewood Method}。}
+\end{problemBox}
+\begin{problemBox}{12}{三平方定理}
+\label{prob:12}
+证明正整数 $n$ 能表示为三个整数平方之和，当且仅当它不形如
+\[
+4^a(8b+7),\qquad a,b\in\mathbb Z_{\ge0}.
+\]
+\Area{平方和}\Route{必要性由模 $8$ 与除去 $4$ 的幂立即得到。充分性可经二次型与亏格理论/类数方法，或借 Gauss 的三元二次型理论完成，核心是把局部表示条件提升为整数表示。}\Tags{二次型；局部--整体思想。}\Refs{A.-M. Legendre, \emph{Essai sur la théorie des nombres}, Paris: Duprat, 1798，第三部分专论“三个平方表示”；其第一版中已出现该判据。Gauss 在 \emph{Disquisitiones Arithmeticae} (1801), Arts. 291--292 给出相关二次型理论。现代标准叙述可参见 H. E. Rose, \emph{A Course in Number Theory}。}
+\end{problemBox}
+\begin{problemBox}{13}{弱 Goldbach 猜想}
+\label{prob:13}
+证明每个大于 $5$ 的奇整数都可以表示为三个素数之和。这里 $7=2+2+3$；而对每个大于 $7$ 的奇整数，还可以要求三个素数全部为奇素数。
+\Area{加法数论}\Route{Helfgott 的证明仍以圆法为核心。主弧分析给出表示数的有效下界，次弧则借助大筛和指数和估计得到足够强的误差控制。解析部分先处理所有充分大的奇数，剩余的有限范围再通过严格的计算验证补齐。}\Tags{解析数论 + 计算机辅助的有限范围验证。}\Refs{H. A. Helfgott, \emph{The ternary Goldbach conjecture is true}, arXiv:1312.7748；H. A. Helfgott--D. J. Platt, \emph{Numerical verification of the ternary Goldbach conjecture up to $8.875\times10^{30}$}, Exp. Math. 22 (2013), no. 4, 406--409, \DOI{10.1080/10586458.2013.831742}；Helfgott 的专著稿 \emph{The ternary Goldbach problem} 给出完整长篇版本。}
+\end{problemBox}
+\begin{problemBox}{14}{Chen 定理}
+\label{prob:14}
+证明每个充分大的偶整数都可以写成
+\[
+p+q,
+\]
+其中 $p$ 是素数，而 $q$ 是素数或两个素数的乘积。
+\Area{筛法与加法数论}\Route{采用加权筛把大偶数 $N$ 的表示 $N=p+P_2$ 转为筛选问题。构造 Chen 双筛并控制坏素因子项，结合素数在算术级数中的平均分布估计，得到正下界。}\Tags{筛法；解析数论；需要高等工具。}\Refs{J.-R. Chen, \emph{On the representation of a larger even integer as the sum of a prime and the product of at most two primes}, Sci. Sinica 16 (1973), no. 2, 157--176, \DOI{10.1360/YA1973-16-2-157}。}
+\end{problemBox}
+\begin{problemBox}{15}{Fermat 多边形数定理}
+\label{prob:15}
+设整数 $m\ge3$。定义第 $r$ 个 $m$ 边形数为
+\[
+P_m(r)=\frac{(m-2)r^2-(m-4)r}{2},\qquad r\in\mathbb Z_{\ge0},
+\]
+其中允许 $P_m(0)=0$。证明每个正整数都可以表示为至多 $m$ 个 $m$ 边形数之和。
+\Area{加法数论}\Route{先定义第 $r$ 个 $m$ 边形数 $P_m(r)=((m-2)r^2-(m-4)r)/2$，允许 $r=0$。将表示问题化为带同余限制的平方和/二次型问题，再以 Cauchy 的引理与归纳完成 Fermat 多边形数定理。}\Tags{经典加法数论；允许零项至关重要。}\Refs{A.-L. Cauchy, \emph{Démonstration du théorème général de Fermat sur les nombres polygones}, Mémoires de la classe des sciences mathématiques et physiques de l'Institut de France, vol. 14（Mémoires des années 1813--1815，印行于 1818）, 177--220；亦见 \emph{Œuvres complètes}, IIe série, t. VI, 320--353。}
+\end{problemBox}
+\begin{problemBox}{16}{Mihăilescu 定理（Catalan 猜想）}
+\label{prob:16}
+证明正整数中相邻的两个非平凡完全幂只有
+\[
+8=2^3,\qquad 9=3^2.
+\]
+\Area{指数方程}\Route{先把相邻完全幂的问题写成 $x^a-y^b=1$，并通过初等约化把指数缩小到互素奇素数的情形。接着在分圆域中研究理想分解、分圆单位以及所谓的 primary 条件，由此得到很强的 Wieferich 型同余。进一步的算术分析排除了所有其他可能，只留下 $3^2-2^3=1$。}\Tags{代数数论；分圆方法；不依赖计算机。}\Refs{P. Mihăilescu, \emph{Primary cyclotomic units and a proof of Catalan's conjecture}, J. Reine Angew. Math. 572 (2004), 167--195, \DOI{10.1515/crll.2004.048}。}
+\end{problemBox}
+\begin{problemBox}{17}{同次高次幂不能形成非平凡三项等差数列}
+\label{prob:17}
+证明对每个整数 $n\ge3$，若互素非零整数 $X,Y,Z$ 满足
+\[
+X^n+Y^n=2Z^n,
+\]
+则必有 $X^n=Y^n=Z^n$；特别地，不存在由三个互不相同的整数 $n$ 次幂组成的三项等差数列。
+\Area{丢番图方程}\Route{把方程 $X^n+Y^n=2Z^n$ 看作一类广义 Fermat 方程。经过对指数的标准约化后，为假想的非平凡本原解构造 Frey 曲线。再利用模性和降层定理，把可能的解限制到少数模形式或有理点问题中，并逐一排除。Darmon--Merel 最终证明，当 $n\ge3$ 时不存在非平凡本原解。}\Tags{模方法；椭圆曲线与模形式。}\Refs{H. Darmon--L. Merel, \emph{Winding quotients and some variants of Fermat's Last Theorem}, J. Reine Angew. Math. 490 (1997), 81--100, \DOI{10.1515/crll.1997.490.81}。}
+\end{problemBox}
+\begin{problemBox}{18}{Siegel 整点有限性：超椭圆曲线特例}
+\label{prob:18}
+设 $f(x)\in\mathbb Z[x]$ 无重根且 $\deg f\ge3$。证明超椭圆曲线
+\[
+y^2=f(x)
+\]
+只有有限多个整数点 $(x,y)\in\mathbb Z^2$。
+\Area{丢番图几何}\Route{把 $y^2=f(x)$ 视作仿射代数曲线。验证其在无穷远处与奇点结构满足 Siegel 定理条件。利用丢番图逼近/高度理论证明整数点不能无限趋近，从而得有限性。}\Tags{丢番图几何；高度与逼近。}\Refs{C. L. Siegel, \emph{Über einige Anwendungen diophantischer Approximationen}, Abh. Preuß. Akad. Wiss., Phys.-Math. Kl., 1929, Nr. 1, 70 S.；英译与评注见 C. Fuchs--U. Zannier, \emph{On Some Applications of Diophantine Approximations}, 2014, \DOI{10.1007/978-88-7642-520-2}。}
+\end{problemBox}
+\begin{problemBox}{19}{Fibonacci 数列中的完全幂}
+\label{prob:19}
+设 $F_0=0,F_1=1,F_{n+2}=F_{n+1}+F_n$。证明 Fibonacci 数列中所有完全幂恰为
+\[
+0,\quad 1,\quad 8=2^3,\quad 144=12^2.
+\]
+这里“完全幂”指 $a^m$，其中 $a\in\mathbb Z_{\ge0}$、$m\ge2$。
+\Area{递推数列与指数方程}\Route{先利用本原因子和初等同余，把可能的指标与指数限制在很小的范围内。对仍未排除的情形，用线性对数形式得到有效上界；对于较大的指数，再引入 Frey 曲线和模方法。最后只剩有限多个候选，逐一检查即可得到 $0,1,8,144$。}\Tags{经典方法 + 模方法。}\Refs{Y. Bugeaud--M. Mignotte--S. Siksek, \emph{Classical and modular approaches to exponential Diophantine equations I. Fibonacci and Lucas perfect powers}, Ann. of Math. 163(3) (2006), 969--1018, \DOI{10.4007/annals.2006.163.969}。}
+\end{problemBox}
+\begin{problemBox}{20}{广义 Fermat 方程的有限性}
+\label{prob:20}
+固定整数 $p,q,r\ge2$，并假设
+\[
+\frac1p+\frac1q+\frac1r<1.
+\]
+证明方程
+\[
+x^p+y^q=z^r
+\]
+的本原整数解（即 $\gcd(x,y,z)=1$）只有有限多个。
+\Area{丢番图方程}\Route{把每个本原解解释为某些覆盖曲线上的有理点。条件 $1/p+1/q+1/r<1$ 保证这些曲线处于双曲情形，因而具有大于 $1$ 的亏格。再配合递降法和 Faltings 有限性定理，可知这些曲线上的有理点只有有限个，于是本原解也只有有限个。}\Tags{丢番图几何；依赖 Faltings 定理。}\Refs{H. Darmon--A. Granville, \emph{On the equations $z^m=F(x,y)$ and $Ax^p+By^q=Cz^r$}, Bull. London Math. Soc. 27(6) (1995), 513--543, \DOI{10.1112/blms/27.6.513}。}
+\end{problemBox}
+\begin{problemBox}{21}{Fermat 最后定理：指数 7}
+\label{prob:21}
+证明不存在正整数 $x,y,z$ 满足
+\[
+x^7+y^7=z^7.
+\]
+要求给出一个完整的固定指数经典证明路线，明确处理 $7\nmid xyz$ 与 $7\mid xyz$ 两类整除情形，而不是把一般 Fermat 最后定理作为黑箱。
+\Area{丢番图方程}\Route{先约化到本原解，并改写为 $x^7+y^7+(-z)^7=0$。采用 Lamé--Lebesgue 的七次恒等式与整除分析，分别处理 $7\nmid xyz$ 与 $7\mid xyz$ 的情形。从辅助因子的互素性与 $7$-进整除关系导出新的更小解，完成无限下降。这样给出固定指数 $7$ 的经典路线，而不使用一般 FLT。}\Tags{经典 FLT 特殊指数；代数数论。}\Refs{G. Lamé, \emph{Mémoire d'analyse indéterminée démontrant que l'équation $x^7+y^7=z^7$ est impossible en nombres entiers}, J. Math. Pures Appl. 5 (1840), 195--211；V.-A. Lebesgue, \emph{Démonstration de l'impossibilité de résoudre l'équation $x^7+y^7+z^7=0$ en nombres entiers}, J. Math. Pures Appl., 1re série, 5 (1840), 276--279；现代整理可参见 P. Ribenboim, \emph{13 Lectures on Fermat's Last Theorem}。}
+\end{problemBox}
+\begin{problemBox}{22}{Fermat 最后定理（一般指数）}
+\label{prob:22}
+证明对整数 $n>2$，方程
+\[
+x^n+y^n=z^n
+\]
+没有正整数解。
+\Area{丢番图方程}\Route{由假想的 FLT 反例构造 Frey 半稳定椭圆曲线。Ribet 的降层定理说明该曲线若模，则会迫使不存在的低层权 $2$ 模形式出现。Wiles 与 Taylor--Wiles 证明半稳定椭圆曲线模性，从而与降层结论矛盾。}\Tags{椭圆曲线、模形式、Galois 表示；长篇证明。}\Refs{A. Wiles, \emph{Modular elliptic curves and Fermat's Last Theorem}, Ann. of Math. 141(3) (1995), 443--551, \DOI{10.2307/2118559}；R. Taylor--A. Wiles, \emph{Ring-theoretic properties of certain Hecke algebras}, ibid. 141(3) (1995), 553--572, \DOI{10.2307/2118560}。}
+\end{problemBox}
+\begin{problemBox}{23}{连续平方和为平方的完全分类}
+\label{prob:23}
+求全部正整数 $n,m$ 使
+\[
+1^2+2^2+\cdots+n^2=m^2.
+\]
+应证明全部正整数解恰为
+\[
+(n,m)=(1,1),\qquad(24,70).
+\]
+\Area{丢番图方程}\Route{利用平方和公式把方程化为 $n(n+1)(2n+1)=6m^2$。利用互素分解把问题约化为若干 Pell 型/椭圆型方程。再用下降与单位方程分析证明仅有 $n=1,24$。}\Tags{指数丢番图；Pell/椭圆曲线型方法。}\Refs{W. Ljunggren, \emph{New solution of a problem proposed by E. Lucas}, Norsk Mat. Tidsskr. 34 (1952), 65--72；该文完成 square pyramidal square（Cannonball）问题的经典分类。}
+\end{problemBox}
+\begin{problemBox}{24}{Lucas 数列中的完全幂}
+\label{prob:24}
+设 $L_0=2,L_1=1,L_{n+2}=L_{n+1}+L_n$。证明 Lucas 数列中的完全幂只有
+\[
+1,\qquad 4=2^2.
+\]
+\Area{递推数列与指数方程}\Route{与 Fibonacci 情形并行：用本原因子限制指标与指数。再结合线性对数形式、Thue 方程以及模方法排除全部大指数，保留 $1,4$。}\Tags{递推序列；经典方法与模方法。}\Refs{Y. Bugeaud--M. Mignotte--S. Siksek, \emph{Classical and modular approaches to exponential Diophantine equations I. Fibonacci and Lucas perfect powers}, Ann. of Math. 163(3) (2006), 969--1018, \DOI{10.4007/annals.2006.163.969}。}
+\end{problemBox}
+\begin{problemBox}{25}{虚二次唯一分解域的完整分类}
+\label{prob:25}
+设 $d$ 为无平方因子的正整数，并令 $K=\mathbb Q(\sqrt{-d})$、$\mathcal O_K$ 为其整数环。证明 $\mathcal O_K$ 具有唯一分解性质的情形恰好对应
+\[
+d=1,2,3,7,11,19,43,67,163.
+\]
+等价地，证明虚二次域 $K=\mathbb Q(\sqrt{-d})$ 的理想类数为 $1$ 当且仅当 $d$ 属于上述九个数。
+\Area{代数数论}\Route{虚二次整数环唯一分解，当且仅当其理想类数等于 $1$。先用约化二次型和模函数把可能的判别式压缩到有限范围，再利用 Heegner 的模函数方法以及 Baker--Stark 的超越数论结果逐一排除其余情形，最后得到九个类数为 $1$ 的虚二次域。}\Tags{代数数论、模函数、超越方法。}\Refs{K. Heegner, \emph{Diophantische Analysis und Modulfunktionen}, Math. Z. 56 (1952), 227--253, \DOI{10.1007/BF01174749}；H. M. Stark, \emph{On complex quadratic fields with class number equal to one}, Trans. Amer. Math. Soc. 122 (1966), 112--119, \DOI{10.1090/S0002-9947-1966-0195845-4}；H. M. Stark, \emph{A complete determination of the complex quadratic fields of class-number one}, Michigan Math. J. 14 (1967), 1--27。}
+\end{problemBox}
+\chapter{组合、图论与整数游戏}
+\begin{problemBox}{26}{Erdős 差异定理}
+\label{prob:26}
+设 $\varepsilon_1,\varepsilon_2,\ldots\in\{-1,1\}$。证明对任意常数 $C>0$，都存在正整数 $d,n$ 使
+\[
+\left|\sum_{j=1}^{n}\varepsilon_{jd}\right|>C.
+\]
+也就是说，任何无限 $\pm1$ 序列沿某条齐次等差数列的部分和都不可能一致有界。
+\Area{差异理论与数论}\Route{先反设存在一个统一常数，使所有齐次等差数列上的部分和都被它限制住。Tao 的证明把这个假设转成关于乘法函数相关性的命题，再用熵递减法找出适合取对数平均的尺度。在这些尺度上，完全乘法性与相关性估计彼此冲突，于是反设不能成立。换句话说，总能找到某个步长 $d$，使序列 $\epsilon_d,\epsilon_{2d},\ldots$ 的部分和达到任意大的绝对值。}\Tags{差异理论、乘法函数、Fourier 分析与熵方法。}\Refs{T. Tao, \emph{The Erdős discrepancy problem}, Discrete Analysis 2016:1, 27 pp., \DOI{10.19086/da.609}。}
+\end{problemBox}
+\begin{problemBox}{27}{van der Waerden 定理}
+\label{prob:27}
+给定正整数 $r,k$，证明存在 $N$，使把 $1,2,\dots,N$ 任意染成 $r$ 色，总有同色 $k$ 项等差数列。
+\Area{染色组合}\Route{证明同时对颜色数和所求等差数列的长度作归纳。先在足够长的整数区间里找到许多结构一致的短等差块，再把这些块作为新的“点”继续应用归纳假设。经过若干层放大后，总有一种颜色被迫在同一等差结构中反复出现，从而得到所需长度的单色等差数列。也可以先证明更强的 Hales--Jewett 定理，再把本题作为它的直接推论。}\Tags{有限 Ramsey 理论；纯组合证明。}\Refs{B. L. van der Waerden, \emph{Beweis einer Baudetschen Vermutung}, Nieuw Arch. Wisk. 15 (1927), 212--216；现代教材可参见 R. Graham--B. Rothschild--J. Spencer, \emph{Ramsey Theory}。}
+\end{problemBox}
+\begin{problemBox}{28}{Hales--Jewett 定理}
+\label{prob:28}
+设 $A$ 是含 $q\ge2$ 个字母的有限字母表，$r\ge1$。称 $A^N$ 中的集合
+\[
+\{w(a):a\in A\}
+\]
+为一条\emph{组合直线}，如果 $w(\ast)$ 是长度 $N$ 的变量词，符号 $\ast$ 至少出现一次，而 $w(a)$ 表示把所有 $\ast$ 同时替换为字母 $a$。证明存在 $N=N(q,r)$，使对 $A^N$ 的任意 $r$-染色都含一条单色组合直线。
+\Area{染色组合}\Route{把单词按若干坐标块来组织。归纳时，先让一批坐标在所有可能的字母替换下呈现相同的颜色模式，再把这种“颜色模式”本身看成新的颜色。维数足够大时，可以继续在更高一层找到一个变量块，使所有统一替换都落到同一种模式中，于是得到单色组合直线。这个定理很强，许多有限 Ramsey 型结论都可以从它推出。}\Tags{有限 Ramsey 理论；组合线结构。}\Refs{A. W. Hales--R. I. Jewett, \emph{Regularity and positional games}, Trans. Amer. Math. Soc. 106(2) (1963), 222--229, \DOI{10.2307/1993764}。}
+\end{problemBox}
+\begin{problemBox}{29}{Szemerédi 定理}
+\label{prob:29}
+设 $A\subseteq\mathbb N$，并且
+\[
+\overline d(A):=\limsup_{N\to\infty}\frac{|A\cap[1,N]|}{N}>0.
+\]
+证明对每个整数 $k\ge1$，集合 $A$ 都含一个 $k$ 项等差数列。
+\Area{加法组合}\Route{采用 Furstenberg 的遍历论证明。对应原理把正上密度的整数集合 $A$ 变成一个测度保持系统中的正测度集合 $E$。多重递归定理保证存在 $n>0$，使 $E,T^{-n}E,\ldots,T^{-(k-1)n}E$ 仍有公共部分。把这一递归现象翻译回整数集合，就得到 $A$ 中的 $k$ 项等差数列。}\Tags{加法组合；原始组合证明极长；另有遍历论证明。}\Refs{E. Szemerédi, \emph{On sets of integers containing $k$ elements in arithmetic progression}, Acta Arith. 27 (1975), 199--245, \DOI{10.4064/aa-27-1-199-245}。}
+\end{problemBox}
+\begin{problemBox}{30}{Green--Tao 定理}
+\label{prob:30}
+证明素数集合中存在任意长的等差数列。
+\Area{素数与组合}\Route{先用 Goldston--Yıldırım 型权重为素数构造一个“近似随机”的背景测度。然后证明 Szemerédi 定理在这种背景下仍然有效：只要一个集合在该测度下具有正的相对密度，就含有任意长的等差数列。最后验证素数在所构造的背景中确实具有足够的相对密度，并满足所需的伪随机性条件，于是结论成立。}\Tags{加法组合 + 解析数论；转移原理。}\Refs{B. Green--T. Tao, \emph{The primes contain arbitrarily long arithmetic progressions}, Ann. of Math. 167(2) (2008), 481--547, \DOI{10.4007/annals.2008.167.481}。}
+\end{problemBox}
+\begin{problemBox}{31}{多项式 Szemerédi 定理}
+\label{prob:31}
+设 $A\subseteq\mathbb N$ 具有正上密度
+\[
+\limsup_{N\to\infty}\frac{|A\cap[1,N]|}{N}>0,
+\]
+且
+\[
+P_1,\ldots,P_k\in\mathbb Z[t],\qquad P_1(0)=\cdots=P_k(0)=0.
+\]
+证明存在整数 $a$ 与正整数 $n$，使
+\[
+a,\ a+P_1(n),\ldots,a+P_k(n)
+\]
+全部属于 $A$。
+\Area{加法组合与遍历论}\Route{先借 Furstenberg 对应原理，把整数集合中的多项式图样换成测度保持系统里的多重递归问题。接着用 PET 归纳逐步降低多项式族的复杂程度；在每一步中，通过特征因子把真正需要研究的部分提取出来。归纳降到最简单的情形后，可以证明相应交集有正测度。再把结论翻译回整数集合，就得到题目要求的多项式配置。}\Tags{遍历论；PET 归纳；多项式多重递归。}\Refs{V. Bergelson--A. Leibman, \emph{Polynomial extensions of van der Waerden's and Szemerédi's theorems}, J. Amer. Math. Soc. 9(3) (1996), 725--753, \DOI{10.1090/S0894-0347-96-00194-4}。}
+\end{problemBox}
+\begin{problemBox}{32}{完美分组设计何时存在？}
+\label{prob:32}
+固定整数 $q>r\ge1$。想从 $n$ 个元素中选出若干个 $q$ 元组，使得每一个 $r$ 元子集都恰好出现在一个被选中的 $q$ 元组中。证明：对固定 $q,r$，当 $n$ 足够大时，只要对每个 $0\le i<r$ 都满足必要整除条件
+\[
+{q-i\choose r-i}\mid {n-i\choose r-i},
+\]
+这样的 Steiner 系统一定存在。
+\Area{组合设计}\Route{先固定一个 $i$ 元子集，数一数有多少个块包含它，就得到题目列出的整除条件。这些条件只是必要条件，困难在于证明它们在 $n$ 足够大时也足够。Keevash 的方法先随机地选出绝大多数块，得到一个只留下少量缺口的近似设计；同时预先布置一套“吸收结构”。最后把剩下的缺口逐个吸收进去，得到真正的完美设计。}\Tags{概率组合、随机化代数构造与吸收；大型存在性证明。}\Refs{P. Keevash, \emph{The existence of designs}, Ann. of Math. 183(2) (2016), 339--422, \DOI{10.4007/annals.2016.183.2.1}。}
+\end{problemBox}
+\begin{problemBox}{33}{两两至少重合 $t$ 个元素时，最多能有多少组？}
+\label{prob:33}
+设 $n\ge k\ge t\ge1$。从 $[n]=\{1,\ldots,n\}$ 的所有 $k$ 元子集中选出一族 $\mathcal F$，要求任意两组 $A,B\in\mathcal F$ 都满足
+\[
+|A\cap B|\ge t.
+\]
+证明最大值由下列 Ahlswede--Khachatrian 型构造之一达到：对
+\[
+0\le i\le \min\left\{k-t,\left\lfloor\frac{n-t}{2}\right\rfloor\right\},
+\]
+定义
+\[
+\mathcal F_i=\left\{F\in {[n]\choose k}: |F\cap[t+2i]|\ge t+i\right\}.
+\]
+证明任意 $t$-相交族 $\mathcal F$ 的大小不超过这些 $\mathcal F_i$ 中的最大者，并给出极值族的完整等号分类（允许对底集作置换）。
+\Area{极值集合论}\Route{先用移位法整理一个最大的 $t$-相交族，使它具有更规整的结构，而集合族的大小不会因此减小。随后逐一比较候选族 $\mathcal F_i$，并用交截性质和递推不等式排除其他可能。这样可以证明，极值族一定属于题目列出的类型。最后再检查参数落在临界位置时哪些候选族同时达到最大值，从而确定全部等号情形。}\Tags{极值集合论；移位；完整交叉定理。}\Refs{R. Ahlswede--L. H. Khachatrian, \emph{The complete intersection theorem for systems of finite sets}, European J. Combin. 18(2) (1997), 125--136, \DOI{10.1006/eujc.1995.0092}。}
+\end{problemBox}
+\begin{problemBox}{34}{Kneser 图染色定理}
+\label{prob:34}
+设 $n\ge2k\ge2$。把 $[n]$ 的所有 $k$ 元子集作为顶点，两顶点对应的 $k$ 元子集互不相交时连边。证明该 Kneser 图的染色数等于
+\[
+n-2k+2.
+\]
+\Area{图论}\Route{上界可以直接构造：按元素的适当规则给顶点着色，就能用 $n-2k+2$ 种颜色完成正常着色。真正困难的是下界。Lovász 的证明把“颜色太少”的假设转成球面上的覆盖问题，再用 Borsuk--Ulam 定理说明这种覆盖不可能存在。因此颜色数至少为 $n-2k+2$，与显式构造给出的上界相合。}\Tags{拓扑组合；Borsuk--Ulam 方法。}\Refs{L. Lovász, \emph{Kneser's conjecture, chromatic number, and homotopy}, J. Combin. Theory Ser. A 25(3) (1978), 319--324, \DOI{10.1016/0097-3165(78)90022-5}。}
+\end{problemBox}
+\begin{problemBox}{35}{四色定理}
+\label{prob:35}
+证明任意有限平面地图都能用至多四种颜色染色，使任意两个共享一段非零长度边界弧的区域颜色不同（仅在一点相接不要求异色）。
+\textbf{可复现性说明：}Robertson--Sanders--Seymour--Thomas 的证明仍包含计算机验证，但作者公开页面给出了证明概要、633 个构型的说明以及程序/数据入口。这里需区分“论文中的数学归约”和“机器检查的有限验证”。稳定入口：\url{https://thomas.math.gatech.edu/FC/fourcolor.html}。\par
+\Area{平面图}\Route{现代证明采用“可约构型 + 放电法”的框架。先假设存在一个顶点数最少的反例，并把它整理成平面三角剖分。放电法说明，任何这样的三角剖分都必须含有某个预先列出的局部构型；另一方面，计算机逐一验证这些构型都是可约的，也就是说它们不能出现在最小反例中。于是最小反例不存在，四色定理成立。}\Tags{计算机辅助证明；可约构型 + 放电法；程序/数据入口已列。}\Refs{N. Robertson--D. Sanders--P. Seymour--R. Thomas, \emph{The four-colour theorem}, J. Combin. Theory Ser. B 70(1) (1997), 2--44, \DOI{10.1006/jctb.1997.1750}；作者公开的证明与程序/数据入口见 \url{https://thomas.math.gatech.edu/FC/fourcolor.html}。}
+\end{problemBox}
+\begin{problemBox}{36}{Kuratowski 平面图判据}
+\label{prob:36}
+证明一个有限简单图可画在平面上且边除公共端点外互不相交，当且仅当它不含 $K_5$ 或 $K_{3,3}$ 的细分子图。
+\Area{平面图}\Route{如果一个图含有 $K_5$ 或 $K_{3,3}$ 的细分，那么显然不可能平面嵌入。反方向从一个边数最少的非平面图出发，考察删边或删点后的平面嵌入。通过分析这些嵌入中各条路径怎样互相分隔，可以把造成不可平面的核心障碍逐步抽出来。最后必然得到 $K_5$ 或 $K_{3,3}$ 的细分。}\Tags{结构图论；经典证明无需依赖计算机。}\Refs{K. Kuratowski, \emph{Sur le problème des courbes gauches en topologie}, Fund. Math. 15 (1930), 271--283, \DOI{10.4064/fm-15-1-271-283}.}
+\end{problemBox}
+\begin{problemBox}{37}{Tutte 哈密顿圈定理}
+\label{prob:37}
+证明每个四连通平面图都有 Hamilton 圈。
+\Area{平面图}\Route{证明以 Tutte 路径为核心。先在四连通平面图中选定合适的边或面，构造一条满足附着点条件的路径。然后研究路径之外各个“桥”怎样连接到这条路径，并利用四连通性限制它们的附着方式。递归处理这些桥，就能把路径不断延长，直到经过全部顶点并闭合成 Hamilton 圈。}\Tags{平面图结构；Tutte path 技术。}\Refs{W. T. Tutte, \emph{A theorem on planar graphs}, Trans. Amer. Math. Soc. 82(1) (1956), 99--116, \DOI{10.1090/S0002-9947-1956-0081471-8}.}
+\end{problemBox}
+\begin{problemBox}{38}{无限多个有限图中，必有一个可由其后某个图通过删点、删边和缩边得到}
+\label{prob:38}
+把“删掉一些顶点、删掉一些边、把一些边的两个端点合并”为允许操作。证明：任意给出无穷多个有限图
+\[
+G_1,G_2,G_3,\ldots,
+\]
+总能找到 $i<j$，使得 $G_i$ 可以由 $G_j$ 经过有限次上述操作得到。
+\Area{图论}\Route{这是 Robertson--Seymour 图小定理。证明需要建立一整套图结构理论：用树分解描述图的整体形状，用 tangle 识别高度连通的核心，并研究图在曲面上的近嵌入结构。经过这一系列分解，可以证明有限图按图子式关系排列时不会出现无限反链。于是任意无限序列中，总有较早出现的图是较后某个图的图子式。}\Tags{巨型结构定理；证明横跨 Graph Minors 系列。}\Refs{N. Robertson--P. D. Seymour, \emph{Graph Minors. XX. Wagner's conjecture}, J. Combin. Theory Ser. B 92(2) (2004), 325--357, \DOI{10.1016/j.jctb.2004.08.001}.}
+\end{problemBox}
+\begin{problemBox}{39}{不含大完全图子式时，需要多少种颜色？}
+\label{prob:39}
+仍把“删点、删边、缩边”作为允许操作。证明对每个整数 $2\le t\le6$：如果图中不可能通过这些操作得到完全图 $K_t$，那么总可以用
+\[
+t-1
+\]
+种颜色给顶点染色，使相邻顶点颜色不同。
+\Area{图论}\Route{这是 Hadwiger 猜想在 $t\le6$ 时的已知部分。$t$ 较小时可以用经典图论方法证明；$t=5$ 与四色定理等价。$t=6$ 最困难，需要细致研究不含 $K_6$ 图子式的图可能具有哪些结构，再据这些结构构造 $5$-着色。这样便得到：若图不含 $K_t$ 图子式，就可以用 $t-1$ 种颜色着色。}\Tags{结构图论；$t=5$ 依赖四色定理，$t=6$ 为深结果。}\Refs{N. Robertson--P. Seymour--R. Thomas, \emph{Hadwiger's conjecture for $K_6$-free graphs}, Combinatorica 13(3) (1993), 279--361, \DOI{10.1007/BF01202354}。}
+\end{problemBox}
+\begin{problemBox}{40}{Seymour 六流定理}
+\label{prob:40}
+证明每个无桥有限图都存在一个 nowhere-zero $6$-flow；即可以给每条边定向并赋值
+\[
+1,2,3,4,5
+\]
+使每个顶点的流入总和等于流出总和。
+\Area{图论与流}\Route{从一个边数最少的反例出发。先通过边割和缩边把图的结构逐步简化，同时保留“无桥”这一关键性质。随后在模流和整数流之间来回转换，并不断调整各边的流值，使所有顶点都满足流量守恒。经过这些调整，可以把每条边的流量限制在 $1,2,3,4,5$ 之中，从而得到处处非零的 $6$-流。}\Tags{图流理论；结构归约。}\Refs{P. D. Seymour, \emph{Nowhere-zero 6-flows}, J. Combin. Theory Ser. B 30(2) (1981), 130--135, \DOI{10.1016/0095-8956(81)90058-7}.}
+\end{problemBox}
+\begin{problemBox}{41}{大平均度强迫大完全图子式}
+\label{prob:41}
+证明存在绝对常数 $C>0$，使得对所有充分大的整数 $t$，任意平均度至少为
+\[
+C\,t\sqrt{\log t}
+\]
+的有限图都包含 $K_t$ 作为图子式；并证明存在绝对常数 $c>0$，使对所有充分大的 $t$，仍有平均度至少 $c\,t\sqrt{\log t}$ 而不含 $K_t$ 图子式的有限图。因而阈值的数量级正是 $t\sqrt{\log t}$。
+\Area{图论}\Route{一方面，要证明平均度达到常数倍 $t\sqrt{\log t}$ 就一定含有 $K_t$ 图子式。证明从高平均度带来的扩张性和高连通性出发，逐步找出彼此不交且两两相连的分支集。另一方面，用随机图可以构造平均度仍有同一数量级、却不含 $K_t$ 图子式的例子。上下两方面合在一起，说明 $t\sqrt{\log t}$ 正是正确的数量级。}\Tags{极值图论 + 概率方法。}\Refs{A. V. Kostochka, \emph{Lower bound of the Hadwiger number of graphs by their average degree}, Combinatorica 4(4) (1984), 307--316, \DOI{10.1007/BF02579141}；A. Thomason, \emph{The extremal function for complete minors}, J. Combin. Theory Ser. B 81(2) (2001), 318--338, \DOI{10.1006/jctb.2000.2013}.}
+\end{problemBox}
+\begin{problemBox}{42}{Roth 三项等差数列定理}
+\label{prob:42}
+设 $A\subseteq\mathbb N$ 且
+\[
+\limsup_{N\to\infty}\frac{|A\cap[1,N]|}{N}>0.
+\]
+证明 $A$ 中存在三个不同整数 $a,a+d,a+2d$，其中 $d>0$。
+\Area{加法组合}\Route{先把集合限制在一个很长的有限区间内，并减去平均密度，得到平衡函数。若集合中几乎没有三项等差数列，Fourier 分析会迫使某个非零频率的系数很大。这个大 Fourier 系数意味着，在某个较长的等差子区间上，集合的密度比原来更高。不断重复这种“密度增量”，密度终会被推到超过 $1$，产生矛盾。因此三项等差数列必然存在。}\Tags{Fourier 密度增量；加法组合经典路线。}\Refs{K. F. Roth, \emph{On certain sets of integers}, J. London Math. Soc. s1-28(1) (1953), 104--109, \DOI{10.1112/jlms/s1-28.1.104}.}
+\end{problemBox}
+\begin{problemBox}{43}{Paris--Harrington 定理}
+\label{prob:43}
+给定正整数 $r,k,m$。证明存在 $N$，使对任意把 $[N]$ 的所有 $k$ 元子集染成 $r$ 色的染色，总存在集合 $H\subseteq[N]$ 满足：
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=0pt]
+\item $|H|\ge m$；
+\item $|H|\ge \min H$（即 $H$ ``相对较大''）；
+\item $H$ 的所有 $k$ 元子集同色。
+\end{enumerate}
+并证明上述对全部 $r,k,m$ 的有限组合命题虽然在标准自然数中为真，却不能在 Peano 算术（PA）中证明。
+\Area{组合逻辑}\Route{先证明每组参数确实存在满足 Paris--Harrington 条件的有限 $N$，这可以由无限 Ramsey 定理等方法推出。然后研究最小这样的 $N$ 随参数怎样增长。它增长得极快，快到超过 Peano 算术能够证明为全函数的范围。借助序数分析、模型论或 Gödel 第二不完全性定理，可以据此证明：这个有限组合命题在通常数学中为真，却不能在 PA 中证明。}\Tags{有限 Ramsey 理论加强；自然的 PA 独立性实例。}\Refs{J. Paris--L. Harrington, \emph{A mathematical incompleteness in Peano arithmetic}, in J. Barwise (ed.), \emph{Handbook of Mathematical Logic}, Studies in Logic and the Foundations of Mathematics 90, North-Holland (1977), 1133--1142, \DOI{10.1016/S0049-237X(08)71130-3}.}
+\end{problemBox}
+\begin{problemBox}{44}{Goodstein 定理}
+\label{prob:44}
+给定正整数 $m$，定义标准 Goodstein 序列 $(g_n)$：令 $g_0=m$；在第 $n$ 步，把 $g_n$ 写成以底 $n+2$ 为底的\emph{遗传进位制表示}（指数也递归地用同一底表示），把表达式中每个底 $n+2$ 同时替换为 $n+3$，所得整数再减 $1$，定义为 $g_{n+1}$。证明对每个起始值 $m$，该序列最终到达 $0$。
+\Area{整数过程}\Route{把 Goodstein 序列的每一步改写成小于 $\varepsilon_0$ 的序数表达。把底数从 $b$ 提到 $b+1$ 时，对应的序数并不改变；随后减去 $1$，却会使这个序数严格下降。因此，如果 Goodstein 序列永不结束，就会得到一个无限下降的序数序列，这与 $\varepsilon_0$ 以下序数的良序性矛盾。进一步的序数分析还能说明，这个终止命题不能由 PA 证明。}\Tags{序数分析；与 PA 不可证性相关。}\Refs{R. L. Goodstein, \emph{On the restricted ordinal theorem}, J. Symbolic Logic 9(2) (1944), 33--41, \DOI{10.2307/2268019}；Goodstein 序列对 PA 的独立性见 L. Kirby--J. Paris, \emph{Accessible independence results for Peano arithmetic}, Bull. London Math. Soc. 14(4) (1982), 285--293, \DOI{10.1112/blms/14.4.285}.}
+\end{problemBox}
+\begin{problemBox}{45}{Hydra 游戏终止定理}
+\label{prob:45}
+一个 Kirby--Paris Hydra 是有限无标号根树，叶子称为“头”。第 $n\ge1$ 回合，Hercules 任取一个头 $c$ 砍掉。若 $c$ 的父结点就是根，则不再生；否则设 $p$ 为 $c$ 的父结点、$g$ 为 $p$ 的父结点，在删去 $c$ 后，把以 $p$ 为根的剩余子树复制 $n$ 份，并把这些副本都接到 $g$ 上。证明无论每回合选择哪个头，经过有限步后 Hydra 必只剩根结点。
+\Area{组合游戏}\Route{给每棵 Hydra 树赋予一个小于 $\varepsilon_0$ 的序数。一次砍头之后，树在有限意义上可能反而变得更大，但按照 Kirby--Paris 的再生规则，与它对应的序数一定严格减小。因此游戏不可能无限继续，否则就会产生一个无限下降的序数序列。由良序性可知 Hydra 最终必被杀死；同样的序数分析还说明，这一终止命题超出了 PA 的证明能力。}\Tags{序数分析；组合游戏；独立性。}\Refs{L. Kirby--J. Paris, \emph{Accessible independence results for Peano arithmetic}, Bull. London Math. Soc. 14(4) (1982), 285--293, \DOI{10.1112/blms/14.4.285}.}
+\end{problemBox}
+\begin{problemBox}{46}{强完美图定理}
+\label{prob:46}
+称图为完美图，如果它的每个诱导子图中染色数都等于最大团大小。长度至少 $5$ 的奇诱导圈称为\emph{奇洞}，其补图称为\emph{奇反洞}。证明一个有限图完美，当且仅当它不含奇洞或奇反洞作为诱导子图。
+\Area{图论}\Route{先把既不含奇洞也不含奇反洞的图称为 Berge 图。证明的核心是结构分解：一个 Berge 图要么属于几类已经知道是完美图的基本图类，要么可以沿 2-join、平衡 skew partition 等结构拆开。随后对顶点数作归纳，并证明一个最小的非完美 Berge 图不可能出现这些可分解结构。这样便排除了最小反例，得到每个 Berge 图都是完美图。}\Tags{现代结构图论大型定理；主要证明不依赖计算机。}\Refs{M. Chudnovsky--N. Robertson--P. Seymour--R. Thomas, \emph{The strong perfect graph theorem}, Ann. of Math. 164(1) (2006), 51--229, \DOI{10.4007/annals.2006.164.51}.}
+\end{problemBox}
+\begin{problemBox}{47}{何时任意有限染色都必出现同色线性关系？}
+\label{prob:47}
+设 $A$ 是一个有限的整数矩阵，列向量为 $\mathbf c_1,\ldots,\mathbf c_v$。称 $A$ 满足\emph{列条件}，如果列指标可分块为非空集合 $I_1,\ldots,I_m$，使
+\[
+\sum_{j\in I_1}\mathbf c_j=\mathbf0,
+\]
+并且对每个 $s=2,\ldots,m$，向量 $\sum_{j\in I_s}\mathbf c_j$ 都属于先前各块中列向量
+$\{\mathbf c_j:j\in I_1\cup\cdots\cup I_{s-1}\}$ 的有理线性张成。证明：对正整数的任意有限染色，都存在一个所有坐标同色的正整数向量 $\mathbf x$ 满足
+\[
+A\mathbf x=\mathbf0
+\]
+，当且仅当 $A$ 满足上述列条件。
+\Area{Ramsey 理论}\Route{先看必要性。若列条件不成立，可以专门设计一种有限染色，使所有同色向量都避开方程 $Ax=0$。充分性则反过来使用列条件：把矩阵的列分成若干组，使第一组列和为零，而后面每组的列和都能由前面的列线性表示。配合 Ramsey 型选择和有限和结构，可以依次选出同色坐标，使各组的贡献逐层抵消，最后得到一个全坐标同色的正整数解。}\Tags{Ramsey 理论与线性代数组合。}\Refs{R. Rado, \emph{Studien zur Kombinatorik}, Math. Z. 36 (1933), 424--480；现代系统叙述可参见 N. Hindman--D. Strauss, \emph{Algebra in the Stone--Čech Compactification}, 2nd ed., de Gruyter, 2012。}
+\end{problemBox}
+\begin{problemBox}{48}{Hindman 有限和定理}
+\label{prob:48}
+任意把正整数有限染色，证明存在严格递增的正整数序列 $x_1<x_2<\cdots$，使所有
+\[
+\sum_{i\in F}x_i\qquad(\varnothing\ne F\subset\mathbb N\text{ 有限})
+\]
+都具有同一种颜色。
+\Area{染色组合}\Route{经典组合证明通过递归挑选整数，使以后无论再加入哪些有限和，已经确定的颜色关系都不会被破坏。另一条较概念化的路线使用 Stone--Čech 紧化中的幂等超滤子：幂等性正好保证“取有限和”这一操作可以无限重复。两种方法最后都得到一个无限序列，使它的所有非空有限和落在同一个颜色类中。}\Tags{无限 Ramsey 理论；组合或超滤子证明。}\Refs{N. Hindman, \emph{Finite sums from sequences within cells of a partition of $\mathbb N$}, J. Combin. Theory Ser. A 17(1) (1974), 1--11, \DOI{10.1016/0097-3165(74)90023-5}.}
+\end{problemBox}
+\begin{problemBox}{49}{Hajnal--Szemerédi 公平染色定理}
+\label{prob:49}
+设有限图的最大度数为 $\Delta$。证明对每个整数 $k\ge\Delta+1$，都存在一个 proper $k$-着色（允许当 $k>|V|$ 时某些颜色类为空），并且任意两个颜色类的顶点数之差至多为 $1$。
+\Area{图着色}\Route{先取任意一个合法的 $k$-着色。若各颜色类大小不同，就找一条合适的交换链，把某个顶点从较大的颜色类移到较小的颜色类。条件 $k\ge\Delta+1$ 保证在调整过程中总能找到可用的颜色，不会制造新的相邻同色冲突。每做一次调整，颜色类大小之间的不平衡就减小。不断重复，最后便得到各颜色类大小相差至多 $1$ 的公平着色。}\Tags{公平着色；交换链/重着色。}\Refs{A. Hajnal--E. Szemerédi, \emph{Proof of a conjecture of P. Erdős}, in P. Erdős--A. Rényi--V. T. Sós (eds.), \emph{Combinatorial Theory and Its Applications II} (Proc. Colloq., Balatonfüred, 1969), North-Holland (1970), 601--623, MR 0297607；现代简化证明与算法版本可参见 Kierstead--Kostochka 等工作。}
+\end{problemBox}
+\begin{problemBox}{50}{能否几乎恰好覆盖每个小组合一次？}
+\label{prob:50}
+固定整数 $k>t\ge1$。从 $[n]$ 的 $k$ 元子集中选出一族 $\mathcal F$，要求每个 $t$ 元子集至多包含在一个 $F\in\mathcal F$ 中。证明当 $n\to\infty$ 时，可以做到
+\[
+|\mathcal F|=(1-o(1))\frac{\binom nt}{\binom kt},
+\]
+其中 $k,t$ 固定，$o(1)$ 在 $n\to\infty$ 时趋于 $0$。也就是说，除了比例趋于 $0$ 的一小部分外，几乎所有 $t$ 元子集都能被恰好覆盖一次。
+\Area{极值组合}\Route{把每个 $k$-元组看成一个“块”，它会同时覆盖许多 $t$-元子集。Rödl 的 nibble 方法分很多轮随机选择一批几乎互不冲突的块；每轮结束后，删去已经覆盖的 $t$-元子集以及会造成重复覆盖的候选块。概率估计表明，未覆盖的比例会稳定下降，而局部结构仍保持近似均匀。迭代足够多轮后，只剩下可忽略的一小部分 $t$-元子集没有被覆盖，于是得到渐近最优的打包。}\Tags{概率方法；半随机 nibble。}\Refs{V. Rödl, \emph{On a packing and covering problem}, European J. Combin. 6(1) (1985), 69--78.}
+\end{problemBox}
+\chapter{几何、作图与拓扑}
+\begin{problemBox}{51}{Alexandrov 凸多面体唯一性定理}
+\label{prob:51}
+证明：若把两个闭凸多面体的表面看作内蕴长度度量空间，并且二者彼此等距，则两个多面体在三维欧氏空间中必全等（即相差一个欧氏刚体运动）。这里的等距只要求保持表面的内在距离，不预先假定对应关系保持原有面片或棱的划分。
+\Area{凸几何与多面体}\Route{把两个凸多面体按共同内在度量对应。反设二者不全等，通过比较对应面的支撑结构与二面角，构造可作连续变分的差异量。利用凸性与曲率集中于顶点的性质证明该差异量既必须严格变化又必须保持，从而矛盾。现代证明常借助 Alexandrov 的混合体积/刚性思想或 Pogorelov 的全局刚性理论。}\Tags{凸多面体全局刚性；非局部的唯一性定理。}\Refs{A. D. Alexandrov, \emph{Convex Polyhedra}, Springer Monographs in Mathematics, Springer, Berlin--Heidelberg, English ed. 2005, \DOI{10.1007/b137434}；原俄文版由 Gosudarstv. Izdat. Tekhn.-Teor. Lit., Moscow--Leningrad, 1950 出版。}
+\end{problemBox}
+\begin{problemBox}{52}{Poncelet 闭合定理（Porism）}
+\label{prob:52}
+设 $C_{\rm in}$ 与 $C_{\rm out}$ 是两条光滑非退化实圆锥曲线，并处于嵌套位置，使得 Poncelet 切线迭代在所考虑的实分支上有定义（典型情形为一椭圆严格位于另一椭圆内部）。若存在一个 $n$ 边形，其顶点全在 $C_{\rm out}$ 上、各边都与 $C_{\rm in}$ 相切并在 $n$ 步后闭合，证明：沿同一连续切线分支，从 $C_{\rm out}$ 上任意允许起点开始迭代，也在 $n$ 步后闭合。
+\Area{射影几何与椭圆曲线}\Route{把“从外圆锥曲线一点作内圆锥曲线切线再取下一交点”的一步看成代数对应。将相关双覆盖正规化为属 $1$ 曲线，在其 Jacobian 上把一步迭代解释为固定平移。若某一点经过 $n$ 步返回，则该平移是 $n$ 阶挠元，因而对所有允许起点都在 $n$ 步后返回。}\Tags{射影几何、椭圆曲线与 Abel 定理；闭合性来自群结构。}\Refs{P. A. Griffiths--J. Harris, \emph{On Cayley's explicit solution to Poncelet's porism}, L'Enseignement Mathématique (2) 24 (1978), no. 1--2, 31--40；IAS 出版记录与 E-Periodica 数字档案均可追溯该文。}
+\end{problemBox}
+\begin{problemBox}{53}{木工尺定理（Carpenter's Rule Theorem）}
+\label{prob:53}
+证明平面上一条简单开折线（仅相邻边在公共端点相交）可以在保持每条边长度不变的连续运动中拉直到共线状态，而且运动全过程保持简单；并证明任意简单闭多边形都可以在保持边长且不产生自交的连续运动中凸化。
+\Area{离散几何与刚性}\Route{把折线看成平面上的铰接框架，并构造一种“膨胀运动”，使任意两顶点之间的距离都不减小。证明的关键是找到合适的正半定应力矩阵，再把无穷小运动提升为实际的连续运动。由于各点间距离不会缩短，原本不相交的边不会在运动中穿越；运动达到极限时，开链被拉直，闭链则变成凸多边形。}\Tags{刚性理论；expansive motion；主要证明不依赖计算机。}\Refs{R. Connelly--E. D. Demaine--G. Rote, \emph{Straightening polygonal arcs and convexifying polygonal cycles}, Discrete Comput. Geom. 30(2) (2003), 205--239, \DOI{10.1007/s00454-003-0006-7}.}
+\end{problemBox}
+\begin{problemBox}{54}{Alexandrov 凸多面体存在定理}
+\label{prob:54}
+设一个拓扑球面带有欧氏多面体度量：它可由有限个欧氏三角形沿等长边粘合而成，并且每个锥点周围的总角度不超过 $2\pi$。证明该度量可由三维欧氏空间中的凸多面体表面实现；在零曲率点处允许出现冗余顶点，并在标准 Alexandrov 表述中允许极端的退化凸情形。
+\Area{凸几何与多面体}\Route{把给定度量视为曲率集中在顶点的凸多面体度量。通过连续变形/变分方法在一族候选多面体中调节高度或二面角，使其诱导度量逼近目标。用紧致性防止退化，再以局部凸性和全局凸性定理得到极限实现。唯一性由 Alexandrov 刚性定理保证。}\Tags{存在性 + 紧致性 + 凸性；允许平坦冗余顶点。}\Refs{A. D. Alexandrov, \emph{Convex Polyhedra}, Springer Monographs in Mathematics, Springer, Berlin--Heidelberg, English ed. 2005, \DOI{10.1007/b137434}；原俄文版 1950。}
+\end{problemBox}
+\begin{problemBox}{55}{可作正多边形的完全判据}
+\label{prob:55}
+设 $n\ge3$。证明正 $n$ 边形可尺规作出，当且仅当
+\[
+n=2^m p_1\cdots p_r,\qquad m\ge0,
+\]
+其中 $p_i$ 是互不相同的 Fermat 素数（即形如 $2^{2^j}+1$ 的素数）；当 $r=0$ 时乘积按 $1$ 计。
+\Area{尺规作图}\Route{把正 $n$ 边形可作转化为原始 $n$ 次单位根 $\zeta_n$ 的实部可由二次扩张塔构造。这等价于 $[\mathbb Q(\zeta_n):\mathbb Q]=\varphi(n)$ 为 $2$ 的幂。分析 Euler 函数的素因子结构，得到奇素因子必须互异且满足 $p-1$ 为 $2$ 的幂，即 $p$ 为 Fermat 素数。反向用分圆域的逐次二次扩张构造。}\Tags{Galois 理论前身；分圆多项式与可构造数。}\Refs{C. F. Gauss, \emph{Disquisitiones Arithmeticae}, Leipzig, 1801, §§365--366；现代代数证明可参见 Dummit--Foote 关于尺规作图与分圆域的章节。}
+\end{problemBox}
+\begin{problemBox}{56}{Bellows 定理}
+\label{prob:56}
+设一个闭的定向多面体表面在三维欧氏空间中作连续挠曲：各面在全过程中保持全等，只允许二面角随时间变化（允许不同面在运动中相交）。证明其有向体积在整个挠曲过程中保持不变。
+\Area{多面体与代数几何}\Route{Sabitov 定理证明体积 $V$ 满足一个首一多项式方程，其系数只由各棱长的平方决定。连续弯曲保持所有棱长，因此 $V$ 始终落在同一个有限个根组成的集合。而 $V$ 随运动连续，只能保持常值。难点集中在建立这个“体积多项式”。}\Tags{代数几何式不变量；Sabitov 多项式；主要证明不依赖计算机。}\Refs{I. Kh. Sabitov, \emph{The volume of polyhedron as a function of its metric}, Fundam. Prikl. Mat. 2(4) (1996), 1235--1246, MR 1785783；MathNet 记录：\href{https://www.mathnet.ru/eng/fpm195}{fpm195}.}
+\end{problemBox}
+\begin{problemBox}{57}{Tarski 化圆为方定理}
+\label{prob:57}
+给定一个圆盘和一个与它面积相同的正方形。证明存在有限个两两不交的集合，把圆盘分割为这些集合后，可分别作平移，使其像仍两两不交且并集恰为该正方形。
+
+\textbf{可测性说明：}Laczkovich 1990 年的原始解法是高度非构造性的，所得分块不保证可测；但后来 Grabowski--Máthé--Pikhurko 已证明可以要求所有分块同时具有 Baire 性质且 Lebesgue 可测。因此不能笼统地说这些分块必不可测。\par
+\textbf{构造性边界：}“存在有限分割”不等于给出适合数值计算的有限多边形切割算法。现代可测版本改进的是分块的可测性与 Baire 性质，而不是把分块变成普通几何剪纸意义下的简单图形。
+\Area{几何与组合分解}\Route{证明先把圆盘与等面积正方形的等分解问题写成整数平移作用下的匹配问题。低差异点集给出足够均匀的离散近似，差异估计则保证可以构造接近完美的匹配。再对少量未匹配部分作有限次修补，便得到真正的有限等分解。现代的可测版本进一步在 Borel 图上构造可测匹配，因此还能保证分块具有所需的可测性。}\Tags{等分解、差异理论与匹配；原始证明非构造，现代版本可测。}\Refs{M. Laczkovich, \emph{Equidecomposability and discrepancy; a solution of Tarski's circle-squaring problem}, J. Reine Angew. Math. 404 (1990), 77--117, \DOI{10.1515/crll.1990.404.77}；Ł. Grabowski--A. Máthé--O. Pikhurko, \emph{Measurable circle squaring}, Ann. of Math. 185(2) (2017), 671--710, \DOI{10.4007/annals.2017.185.2.6}.}
+\end{problemBox}
+\begin{problemBox}{58}{Steinitz 多面体图定理}
+\label{prob:58}
+证明一个有限简单图 $G$ 恰好是某个三维凸多面体的 $1$-骨架（顶点--棱图），当且仅当 $G$ 是平面图且 $3$-顶点连通。
+\Area{图论与凸多面体}\Route{必要性由凸多面体的平面嵌入及 $3$-连通性得到。充分性可从 $3$-连通平面图出发，通过 Steinitz 的归约操作把图逐步归约到四面体，同时保持可实现性。反向恢复这些操作，或借 Maxwell--Cremona 应力/提升对应构造凸实现。}\Tags{平面图、3-连通与凸实现；组合结构定理。}\Refs{E. Steinitz, \emph{Polyeder und Raumeinteilungen}, Encyklopädie der mathematischen Wissenschaften, Band III.1.2, Heft 9 (1922), 1--139（稿件注明 1916-08-31 完成；定理通常归功于 Steinitz 1917 年工作）。现代证明可参见 B. Grünbaum, \emph{Convex Polytopes}, 2nd ed., 2003，及 G. M. Ziegler, \emph{Lectures on Polytopes}, Chap. 4。}
+\end{problemBox}
+\begin{problemBox}{59}{Koebe 圆堆积定理}
+\label{prob:59}
+证明每个有限简单平面图都可以表示为一族内部两两不交的圆盘的相切图：图的每个顶点对应一个圆盘，两顶点相邻当且仅当对应圆盘外切。若给定的是球面上的极大平面图（三角剖分），证明其圆堆积在 Möbius 变换及反射意义下唯一；等价地，在固定三个适当圆/切点的归一化后唯一。
+\Area{离散几何与圆堆积}\Route{先把给定平面图增广为三角剖分，并把各圆的半径作为未知量。相邻圆的相切关系决定每个顶点周围的圆心角，而内部顶点需要满足角和等于 $2\pi$。利用这些角和对半径的单调性，再配合极值或连续性方法，可以求得满足所有方程的半径。归一化边界后便得到所需圆堆积；唯一性则来自离散最大值原理，并只保留 Möbius 变换带来的自由度。最后删去增广时加入的辅助圆，即可回到原图。}\Tags{离散共形几何；存在性与归一化唯一性。}\Refs{P. Koebe, \emph{Kontaktprobleme der konformen Abbildung}, Ber. Verh. Sächs. Akad. Wiss. Leipzig, Math.-Phys. Kl. 88 (1936), 141--164；现代系统资料可参见 K. Stephenson, \emph{Introduction to Circle Packing}, Cambridge Univ. Press, 2005。}
+\end{problemBox}
+\begin{problemBox}{60}{Dehn--Sydler 等分解判据}
+\label{prob:60}
+对三维欧氏多面体，证明两个多面体有限剪拼等价（切成有限多个多面体块后分别作刚体运动可互相重组）当且仅当它们具有相同体积和相同 Dehn 不变量
+\[
+D(P)=\sum_e \ell(e)\otimes [\theta_e]\in \mathbb R\otimes_{\mathbb Q}(\mathbb R/\pi\mathbb Q),
+\]
+其中求和遍历各棱，$\ell(e)$ 为棱长，$\theta_e$ 为二面角。
+\Area{多面体与等分解}\Route{先定义 Dehn 不变量 $D(P)=\sum_e \ell(e)\otimes(\theta_e\bmod \pi\mathbb Q)$，并证明它在切割和刚体运动下保持不变。因此，剪拼等价的两个多面体必有相同体积和相同 Dehn 不变量。真正困难的是反过来证明充分性：Sydler 证明，只要这两个量相同，两个多面体就一定能够经过有限次切割和重拼互相得到。}\Tags{Hilbert 第三问题；张量值不变量；充分性深。}\Refs{M. Dehn (1900) 给出必要不变量；J.-P. Sydler, \emph{Conditions nécessaires et suffisantes pour l'équivalence des polyèdres de l'espace euclidien à trois dimensions}, Comment. Math. Helv. 40 (1965/66), 43--80, \DOI{10.1007/BF02564364}。}
+\end{problemBox}
+\begin{problemBox}{61}{Jordan 曲线定理}
+\label{prob:61}
+设 $J\subset\mathbb R^2$ 是一条 Jordan 曲线，即某个连续单射 $S^1\to\mathbb R^2$ 的像。证明 $\mathbb R^2\setminus J$ 恰有两个连通分支，一个有界、一个无界，并且 $J$ 是这两个分支的共同边界。
+\Area{平面拓扑}\Route{先对多边形 Jordan 曲线用平面图/奇偶交点法证明分离。再用多边形逼近、局部连通性与紧致性把结论传递到任意简单闭曲线。另一条现代路线使用 Alexander 对偶或同调，但若追求初等且自足，逼近过程本身相当长。}\Tags{平面拓扑基础定理；可用初等或代数拓扑证明。}\Refs{Jordan 的原始论述见其 \emph{Cours d'analyse}；严格的早期证明可引 O. Veblen, \emph{Theory on plane curves in non-metrical analysis situs}, Trans. Amer. Math. Soc. 6(1) (1905), 83--98, \DOI{10.1090/S0002-9947-1905-1500697-4}；现代处理可参见 E. Moise, \emph{Geometric Topology in Dimensions 2 and 3}。}
+\end{problemBox}
+\begin{problemBox}{62}{Jordan--Schönflies 定理}
+\label{prob:62}
+证明对每条 Jordan 曲线 $J\subset\mathbb R^2$，存在平面同胚 $h:\mathbb R^2\to\mathbb R^2$ 使 $h(J)=S^1$。特别地，$J$ 的有界分支连同边界同胚于闭圆盘，而无界分支连同边界对应于圆的外部闭域。
+\Area{平面拓扑}\Route{在 Jordan 分离基础上，先对多边形曲线显式构造分片线性同胚。再用逐级细分、交叉切弧与均匀极限把一般 Jordan 曲线逼近并扩张到内部和外部，最终拼接为整个平面的同胚。}\Tags{Jordan 定理的加强；全局同胚扩张。}\Refs{A. Schönflies, \emph{Beiträge zur Theorie der Punktmengen III}, Math. Ann. 62 (1906), 286--328, \DOI{10.1007/BF01449982}；其早期论证历史上存在需后续修补之处，现代严谨证明可参见 E. Moise, \emph{Geometric Topology in Dimensions 2 and 3}。}
+\end{problemBox}
+\begin{problemBox}{63}{Borsuk 猜想的高维反例}
+\label{prob:63}
+Borsuk 曾猜想：$\mathbb R^d$ 中每个直径有限且非零的集合都能分成 $d+1$ 个直径严格更小的子集。证明当维数充分大时该猜想为假；即对某些充分大的 $d$ 构造有限点集
+\[
+X\subset\mathbb R^d
+\]
+使任何把 $X$ 分成 $d+1$ 类的划分中，总有一类的直径仍等于 $\operatorname{diam}(X)$。
+\Area{离散几何与组合}\Route{选取一个高度对称的 $0$--$1$ 或 $\{\pm1\}$ 向量族，使“距离达到最大值”的点对恰好对应集合系统中的某种交数条件。若这些点能够分成少量直径更小的部分，就会得到一个低染色数的图。再利用 Frankl--Wilson 型线性代数交集定理估计独立集大小，进而证明该图的染色数超过 $d+1$。}\Tags{线性代数法、极值集合论与离散几何。}\Refs{J. Kahn--G. Kalai, \emph{A counterexample to Borsuk's conjecture}, Bull. Amer. Math. Soc. (N.S.) 29(1) (1993), 60--62, \DOI{10.1090/S0273-0979-1993-00398-7}.}
+\end{problemBox}
+\begin{problemBox}{64}{Borsuk--Ulam 定理}
+\label{prob:64}
+设 $n\ge1$。证明任意连续函数 $f:S^n\to\mathbb R^n$，总存在一对对跖点 $x,-x$ 满足 $f(x)=f(-x)$。
+\Area{拓扑}\Route{反设 $f(x)\ne f(-x)$，归一化差值可得连续奇映射 $g:S^n\to S^{n-1}$。再用同调/上同调、映射度或 Tucker 引理证明不存在这样的奇映射。因此必存在对跖点同值。}\Tags{代数拓扑；亦有组合化 Tucker 引理证明。}\Refs{K. Borsuk, \emph{Drei Sätze über die $n$-dimensionale euklidische Sphäre}, Fund. Math. 20 (1933), 177--190, \DOI{10.4064/fm-20-1-177-190}；标准教材可参见 J. Matoušek, \emph{Using the Borsuk--Ulam Theorem}。}
+\end{problemBox}
+\begin{problemBox}{65}{Guth--Katz 平面不同距离定理}
+\label{prob:65}
+设 $n\ge2$。证明平面上任意 $n$ 个两两不同点所确定的不同正距离数至少为
+\[
+c\,\frac{n}{\log n}
+\]
+其中 $c>0$ 为绝对常数。
+\Area{离散几何}\Route{用 Elekes--Sharir 框架把相等距离四元组转化为三维刚体运动空间中的直线交点问题。再由 Cauchy--Schwarz 不等式把不同距离的下界问题归约为直线交点数的上界问题。随后用多项式分割处理高重交点，并用直纹曲面与 flecnode 理论控制大量直线落在代数曲面上的情形，得到 $O(n^3\log n)$ 型能量界。}\Tags{多项式方法、入射几何与代数曲面。}\Refs{L. Guth--N. H. Katz, \emph{On the Erdős distinct distances problem in the plane}, Ann. of Math. 181(1) (2015), 155--190, \DOI{10.4007/annals.2015.181.1.2}.}
+\end{problemBox}
+\begin{problemBox}{66}{球面翻转（Sphere Eversion）}
+\label{prob:66}
+证明可以把二维球面在三维空间中连续地“翻到里面朝外”，过程中允许曲面自相交，但每一时刻都必须是光滑浸入。严格地说，若 $i:S^2\hookrightarrow\mathbb R^3$ 是标准嵌入，$r:S^2\to S^2$ 是任意反定向微分同胚，则证明 $i$ 与 $i\circ r$ 之间存在正则同伦。
+\Area{微分拓扑}\Route{Smale 的方法不是直接画出翻转过程，而是研究 $S^2\to\mathbb R^3$ 的所有浸入。先把浸入之间的正则同伦问题改写成切丛之间的单射束映射问题，再计算这些束映射的同伦类。计算结果表明，标准球面与反向定向的球面属于同一个正则同伦类，因此一定存在连续的球面翻转。常见的几何动画只是这一存在性定理的具体实现。}\Tags{微分拓扑；正则同伦；允许自交但保持浸入。}\Refs{S. Smale, \emph{A classification of immersions of the two-sphere}, Trans. Amer. Math. Soc. 90(2) (1959), 281--290, \DOI{10.1090/S0002-9947-1959-0104227-9}.}
+\end{problemBox}
+\begin{problemBox}{67}{Banach--Tarski 悖论}
+\label{prob:67}
+在通常含选择公理的集合论框架中，证明一个三维实心球可以分成有限个两两不交的集合，经有限个欧氏刚体运动后重新拼成两个与原球分别全等的实心球；这些分块一般不能要求 Lebesgue 可测。
+
+\textbf{集合论说明：}标准证明使用选择公理来选取群作用轨道的代表；Banach--Tarski 结论不能仅由 ZF 一般推出。其精确“选择强度”属于更细的集合论问题，不能简单等同于完整选择公理本身。分割块不是 Lebesgue 可测集，因此这不是通常意义下保持体积的物理剪拼。现代集合论背景可参见 Tomkowicz--Wagon, \emph{The Banach--Tarski Paradox}, 2nd ed., Chap. 15, \DOI{10.1017/CBO9781107337145.018}。
+\Area{集合与几何}\Route{先在 $SO(3)$ 中构造一个自由子群 $F_2$，利用自由群的悖论分解把球面轨道分成可复制的部分。去掉少数稳定点后，对每条轨道选择代表并把群上的分解转移到球面，再处理中心和特殊轨道。最后由径向延拓得到实心球的悖论分解。}\Tags{选择原理、自由群与非可测集；非构造性。}\Refs{S. Banach--A. Tarski, \emph{Sur la décomposition des ensembles de points en parties respectivement congruentes}, Fund. Math. 6 (1924), 244--277, \DOI{10.4064/fm-6-1-244-277}；现代教材可参见 S. Wagon, \emph{The Banach--Tarski Paradox}.}
+\end{problemBox}
+\begin{problemBox}{68}{三维接吻数等于 12}
+\label{prob:68}
+在三维空间中放置若干个半径相同的球，并要求它们内部互不相交。证明一个固定球最多只能同时与
+\[
+12
+\]
+个其他球相切，并给出达到 $12$ 的构型。
+\Area{离散几何}\Route{把相切球中心投影到单位球面，得到两两角距离至少 $60^\circ$ 的球面码。下界可由正二十面体顶点方向或面心立方堆积中的立方八面体型 $12$ 点构型直接给出。上界可采用 Schütte--van der Waerden 的球面几何分区法，或 Musin 对 Delsarte 线性规划的加强，通过辅助多项式和局部配置估计排除 $13$ 点。}\Tags{球面码与线性规划；既有经典几何证明，也有现代解析证明。}\Refs{K. Schütte--B. L. van der Waerden (1953) 首次给出 $k(3)=12$ 的完整证明；现代解析路线参见 O. R. Musin, \emph{The kissing problem in three dimensions}, Discrete Comput. Geom. 35(3) (2006), 375--384, \DOI{10.1007/s00454-005-1201-3}.}
+\end{problemBox}
+\begin{problemBox}{69}{Kepler 猜想}
+\label{prob:69}
+证明三维欧氏空间中任意同半径球堆积的渐近上密度都不超过面心立方（FCC）或六方最密（HCP）堆积达到的密度
+\[
+\frac{\pi}{\sqrt{18}}.
+\]
+\textbf{可复现性说明：}原始计算机证明的历史代码归档于 \url{https://github.com/flyspeck/kepler98}；Flyspeck 形式化证明源码、安装说明和审计入口见 \url{https://github.com/flyspeck/flyspeck}。这里应区分“1998/2005 计算机辅助证明”和“2014 完成、2017 发表的形式化验证”两个层次。\par
+\Area{离散几何}\Route{Hales 的证明把任意饱和球堆积局部化为 Voronoi/Delaunay 型单元，并定义局部评分函数。通过大量几何不等式与有限图枚举证明每个局部星形配置的得分不超过面心立方/六方最密堆积对应值。进而推出全局密度上界。关键有限情形依赖计算机验证。之后 Flyspeck 项目用 HOL Light 与 Isabelle 对整个证明进行形式化验证。}\Tags{计算机辅助证明；Flyspeck 已完成形式化机器验证；源码入口已列。}\Refs{T. C. Hales, \emph{A proof of the Kepler conjecture}, Ann. of Math. 162 (2005), 1065--1185；T. Hales et al., \emph{A formal proof of the Kepler conjecture}, Forum Math. Pi 5 (2017), e2, \DOI{10.1017/fmp.2017.1}.}
+\end{problemBox}
+\begin{problemBox}{70}{蜂窝猜想}
+\label{prob:70}
+考虑把平面局部有限地分割为面积均为 $1$ 的可测胞元，并假定边界具有局部有限长度。证明在大区域极限意义下，每个胞元的平均周长至少为面积为 $1$ 的正六边形周长；正六边形蜂窝达到等号。这里共享边界只计一次时，应相应采用等价的单位面积总边界长度表述。
+\Area{平面几何}\Route{把任意等面积分割局部化到有限大区域，建立周长的下界估计。利用等周不等式、曲率积分与多边形边数平均约束，把每个胞元的“周长亏损”与拓扑组合数据联系起来。证明总亏损非负，且等号只能在正六边形蜂窝极限中达到。}\Tags{几何测度论、等周估计与平面组合。}\Refs{T. C. Hales, \emph{The Honeycomb Conjecture}, Discrete Comput. Geom. 25(1) (2001), 1--22, \DOI{10.1007/s004540010071}。}
+\end{problemBox}
+\chapter{分析、连续性与超越数}
+\begin{problemBox}{71}{Gelfond--Schneider 定理}
+\label{prob:71}
+设 $\alpha$ 是不同于 $0,1$ 的代数数，$\beta$ 是无理代数数。对 $\alpha$ 的任意一个复对数 $\lambda$（即 $e^\lambda=\alpha$），证明
+\[
+e^{\beta\lambda}
+\]
+都是超越数。等价地，复多值幂 $\alpha^\beta$ 的每一个值都是超越数。
+\Area{超越数}\Route{反设某个值 $e^{\beta\lambda}$ 是代数数。证明会构造一个辅助函数，让它在许多与 $\beta$ 有关的代数点附近同时具有很高的零点阶数。代数数的整性和高度估计说明，只要这些函数值不为零，它们就不能小得过分；但复分析的增长估计又会迫使同一批量越来越小。两种估计彼此矛盾，因此 $e^{\beta\lambda}$ 不可能是代数数。}\Tags{超越数论；辅助函数与行列式法；明确多值复幂的每个分支。}\Refs{A. O. Gelfond, \emph{Sur le septième problème de D. Hilbert}, C. R. Acad. Sci. U.R.S.S. (2) 2 (1934), 1--6；A. O. Gelfond, \emph{Sur le septième problème de Hilbert}, Bull. Acad. Sci. U.R.S.S., sér. VII (1934), 623--634；Th. Schneider, \emph{Transzendenzuntersuchungen periodischer Funktionen I. Transzendenz von Potenzen}, J. Reine Angew. Math. 172 (1935), 65--69；现代背景可参见 A. Baker, \emph{Transcendental Number Theory}.}
+\end{problemBox}
+\begin{problemBox}{72}{一个平面集合投影到直线上通常会有多大？}
+\label{prob:72}
+设 $E\subseteq\mathbb R^2$ 是 Borel 集，Hausdorff 维数为 $s$。对 $\theta\in[0,\pi)$，令 $\pi_\theta$ 表示到与方向 $\theta$ 对应直线的一维正交投影。证明对 Lebesgue 几乎处处的 $\theta$，
+\[
+\dim_{\mathrm H}\pi_\theta(E)=\min\{s,1\}.
+\]
+并证明当 $s>1$ 时，对 Lebesgue 几乎处处的 $\theta$，投影 $\pi_\theta(E)$ 具有正的一维 Lebesgue 测度。
+\Area{几何测度论}\Route{先用 Frostman 引理在 $E$ 上选取一个具有合适能量的测度。把它投影到各个方向后，对投影测度的能量作方向平均。这个平均估计说明：对几乎所有方向，只要指数低于 $\min\{s,1\}$，相应能量就是有限的，因此投影的 Hausdorff 维数至少为 $\min\{s,1\}$。上界则由正交投影是 Lipschitz 映射立即得到。若 $s>1$，再结合 Fourier 能量恒等式，可证明几乎所有投影测度都有 $L^2$ 密度，于是投影集具有正的一维 Lebesgue 测度。}\Tags{几何测度论；Frostman 能量法；“几乎所有方向”明确为 $[0,\pi)$ 上 Lebesgue 几乎处处。}\Refs{J. M. Marstrand, \emph{Some fundamental geometrical properties of plane sets of fractional dimensions}, Proc. London Math. Soc. (3) 4 (1954), 257--302, \DOI{10.1112/plms/s3-4.1.257}；标准教材可参见 P. Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces}。}
+\end{problemBox}
+\begin{problemBox}{73}{布朗运动路径何时会自相交}
+\label{prob:73}
+设 $B=(B_t)_{t\ge0}$ 是从原点出发的 $\mathbb R^d$ 标准布朗运动。证明：若 $d\le3$，则几乎必然存在 $0\le s<t<\infty$ 使 $B_s=B_t$；若 $d\ge4$，则几乎必然不存在这样的不同时间对。
+\Area{随机过程}\Route{把一条布朗路径在不相交的时间区间上分开，就可以利用独立增量，把“双重点是否存在”化成两条独立布朗路径是否相交的问题。二维和三维中，势理论与容量估计表明两条路径相交的概率足够大；再结合尺度分解和零一律，可得几乎必然存在双重点。四维恰好处在临界位置，容量估计已经足以排除双重点；更高维时路径更加稀疏。至于一维，布朗运动的反复性直接给出结论。}\Tags{布朗运动；势理论与容量；明确临界维数 $4$。}\Refs{A. Dvoretzky--P. Erdős--S. Kakutani, \emph{Double points of paths of Brownian motion in $n$-space}, Acta Sci. Math. Szeged 12 (1950), 75--81；原刊数字档案可由 Szeged 大学 Acta 资料库直接核对；现代背景可参见 Mörters--Peres, \emph{Brownian Motion}.}
+\end{problemBox}
+\begin{problemBox}{74}{Roth 代数数逼近定理}
+\label{prob:74}
+设 $\alpha$ 为无理代数数。证明对任意 $\varepsilon>0$，满足
+\[
+\left|\alpha-\frac pq\right|<\frac1{q^{2+\varepsilon}},\qquad p\in\mathbb Z,\ q\in\mathbb Z_{>0},\ \gcd(p,q)=1,
+\]
+的既约有理数 $p/q$ 只有有限多个。
+\Area{丢番图逼近}\Route{反设存在无限多个比 $q^{-2-\varepsilon}$ 还要好的有理逼近。从中选出一组分母增长合适的逼近，再用 Siegel 引理构造一个多元整系数辅助多项式，使它在相应点附近具有很高的重数。Roth 引理说明，一个非零多项式不可能在这么多有理点同时具有过高重数。另一方面，代数高度给出非零量的下界，而“过好逼近”又给出极小的上界。两者冲突，故这样的逼近只能有有限多个。}\Tags{丢番图逼近；Siegel 引理与辅助多项式；经典证明非有效。}\Refs{K. F. Roth, \emph{Rational approximations to algebraic numbers}, Mathematika 2 (1955), no. 1, 1--20, \DOI{10.1112/S0025579300000644}；corrigendum: Mathematika 2 (1955), 168。}
+\end{problemBox}
+\begin{problemBox}{75}{Brouwer 不变域定理}
+\label{prob:75}
+设 $n\ge1$，$U\subseteq\mathbb R^n$ 为开集，$f:U\to\mathbb R^n$ 连续且单射。证明 $f(U)$ 是开集，并且
+\[
+f:U\longrightarrow f(U)
+\]
+是同胚。
+\Area{拓扑}\Route{证明是局部的。取 $U$ 中一个小闭球，研究 $f$ 在这个球上的像。若球心的像不是像集的内点，就可以从缺失方向构造一个回缩或一个度数异常的映射，与无回缩定理、Brouwer 度或局部同调相矛盾。因此连续单射会把开集映成开集。既然 $f$ 是开映射且单射，它的逆映射自然连续，所以 $f:U\to f(U)$ 是同胚。}\Tags{拓扑度/同调；明确 $n\ge1$；由开映射性推出逆映射连续。}\Refs{L. E. J. Brouwer, \emph{Über Abbildung von Mannigfaltigkeiten}, Math. Ann. 71 (1911), no. 1, 97--115, \DOI{10.1007/BF01456931}；现代证明可参见 Hatcher, \emph{Algebraic Topology} 的度理论相关章节。}
+\end{problemBox}
+\begin{problemBox}{76}{傅里叶级数几乎处处会收敛吗？}
+\label{prob:76}
+设 $f\in L^2(\mathbb T)$，其中 $\mathbb T=\mathbb R/(2\pi\mathbb Z)$。令
+\[
+S_Nf(x)=\sum_{|m|\le N}\widehat f(m)e^{imx}
+\]
+为对称傅里叶部分和。证明当 $N\to\infty$ 时，
+\[
+S_Nf(x)\to f(x)
+\]
+对几乎每个 $x\in\mathbb T$ 成立。
+\Area{调和分析}\Route{难点集中在 Carleson 最大算子 $Cf(x)=\sup_N|S_Nf(x)|$ 的 $L^2$ 有界性。把傅里叶部分和对应的振荡算子分解成许多时间--频率矩形，再把相关矩形组织成“树”。对每棵树分别估计规模和能量，并利用不同树之间的近正交性把估计加起来，就得到最大算子的全局 $L^2$ 界。最后用三角多项式在 $L^2$ 中的稠密性，就可推出 $S_Nf(x)\to f(x)$ 几乎处处成立。}\Tags{时频分析；Carleson 算子；明确采用对称部分和。}\Refs{L. Carleson, \emph{On convergence and growth of partial sums of Fourier series}, Acta Math. 116 (1966), 135--157, \DOI{10.1007/BF02392815}；现代时频证明可参见 Lacey--Thiele 及 Grafakos 的调和分析教材。}
+\end{problemBox}
+\begin{problemBox}{77}{每个没有洞的平面区域，都能“保角”变成圆盘}
+\label{prob:77}
+设 $\Omega\subsetneq\mathbb C$ 是非空单连通区域（即非空、开且连通）。证明存在双全纯映射
+\[
+f:\Omega\longrightarrow\mathbb D,
+\]
+即 $f$ 为全纯双射且 $f^{-1}$ 也全纯。
+\Area{复分析}\Route{固定一点 $z_0\in\Omega$。在所有把 $\Omega$ 全纯单射到单位圆盘、并把 $z_0$ 送到 $0$ 的函数中，寻找使 $|f'(z_0)|$ 最大的函数。Montel 正规族定理和 Hurwitz 定理保证这个极值函数确实存在。若它的像漏掉圆盘内某一点，就可以经过 Möbius 变换并在单连通域上取平方根，构造出一个导数更大的单射，与极值性矛盾。因此极值函数必须满射。全纯单射的导数处处不为零，所以逆映射也全纯。}\Tags{Riemann 映射定理；正规族与极值法；明确非空区域和双全纯结论。}\Refs{B. Riemann, \emph{Grundlagen für eine allgemeine Theorie der Functionen einer veränderlichen complexen Größe}, Inauguraldissertation, Göttingen, 1851；原始证明使用的 Dirichlet 原理后来需严格化，现代证明可参见 L. Ahlfors, \emph{Complex Analysis} 或 J. B. Conway, \emph{Functions of One Complex Variable}。}
+\end{problemBox}
+\begin{problemBox}{78}{一个在整个复平面上解析的非常数函数，最多能永远躲开一个值}
+\label{prob:78}
+设 $f:\mathbb C\to\mathbb C$ 是非常数整函数。证明它不可能同时遗漏两个不同复数；也就是说，不存在 $a\ne b$ 使
+\[
+f(z)\ne a,\qquad f(z)\ne b\qquad(z\in\mathbb C).
+\]
+\Area{复分析}\Route{先作仿射变换，把假设中被遗漏的两个值化为 $0$ 和 $1$。若使用覆盖空间理论，$\mathbb C\setminus\{0,1\}$ 有单位圆盘作为其双曲普遍覆盖，而 $\mathbb C$ 又是单连通的，因此 $f$ 可以提升为一个整函数 $\widetilde f:\mathbb C\to\mathbb D$。这个提升有界，由 Liouville 定理只能是常数，于是 $f$ 也只能是常数，矛盾。若不把覆盖理论作为前置工具，也可以改用 Schottky--Picard 型增长估计，但证明会更长。}\Tags{Little Picard 定理；整函数；双曲覆盖或增长估计。}\Refs{É. Picard, \emph{Sur une propriété des fonctions entières}, C. R. Acad. Sci. Paris 88 (1879), 1024--1027；法国科学院 Picard 出版目录可直接核对题名、卷次与页码；现代教材可参见 Ahlfors, \emph{Complex Analysis}.}
+\end{problemBox}
+\begin{problemBox}{79}{Waring 定理}
+\label{prob:79}
+证明：对每个整数 $k\ge2$，存在只依赖于 $k$ 的正整数 $g(k)$，使每个非负整数都能表示为至多 $g(k)$ 个非负整数的 $k$ 次幂之和。本题只要求证明某个统一有限上界存在，不要求确定最小可能的 $g(k)$。
+\Area{加法数论}\Route{Hilbert 的经典证明利用一系列代数恒等式和有限差分，把高次幂表示问题逐步拆成若干较低复杂度的问题，最后得到一个只依赖于 $k$ 的统一项数上界。现代教材也常用 Hardy--Littlewood 圆法：先证明所有充分大的整数都能表示成固定数量的 $k$ 次幂之和，再把剩下的有限多个小整数逐一处理。两部分合起来，就得到适用于所有非负整数的统一上界。}\Tags{加法数论；存在性定理；明确不要求求出最小 $g(k)$。}\Refs{D. Hilbert, \emph{Beweis für die Darstellbarkeit der ganzen Zahlen durch eine feste Anzahl $n$-ter Potenzen (Waringsches Problem)}, Math. Ann. 67 (1909), 281--300, \DOI{10.1007/BF01450405}；解析路线可参见 Vaughan, \emph{The Hardy--Littlewood Method}.}
+\end{problemBox}
+\begin{problemBox}{80}{$e$ 的超越性}
+\label{prob:80}
+证明自然常数 $e$ 是超越数，即不存在非零多项式 $P\in\mathbb Z[X]$ 使 $P(e)=0$。
+\Area{超越数}\Route{反设 $e$ 是代数数。Hermite 构造一类具有许多高阶零点的辅助函数或积分，并把它们在若干整数点的值与导数组合起来。借助假设中的代数关系，可以证明这个组合是一个非零整数（或非零代数整数），因此其绝对值至少有固定的算术下界。另一方面，积分估计又能把它压到绝对值小于 $1$。同一个非零整数不可能同时满足这两件事，故 $e$ 必为超越数。}\Tags{超越数论；Hermite 辅助函数法；整性下界与解析上界冲突。}\Refs{Ch. Hermite, \emph{Sur la fonction exponentielle}, C. R. Acad. Sci. Paris 77 (1873), 18--24, 74--79, 226--233, 285--293；其 1873 年合印本可据 ETH 数字化版本核对，\DOI{10.3931/e-rara-101019}。}
+\end{problemBox}
+\begin{problemBox}{81}{$\pi$ 的超越性}
+\label{prob:81}
+证明圆周率 $\pi$ 是超越数，即不存在非零多项式 $P\in\mathbb Z[X]$ 使 $P(\pi)=0$。
+\Area{超越数}\Route{关键是 Hermite--Lindemann 定理：若 $\alpha\ne0$ 是代数数，则 $e^\alpha$ 必为超越数。现在若 $\pi$ 是代数数，则 $i\pi$ 也是非零代数数；但 Euler 恒等式给出 $e^{i\pi}=-1$，右边显然是代数数，与 Hermite--Lindemann 定理矛盾。因此 $\pi$ 超越。若要把这条路线完全展开，还需证明 Hermite--Lindemann 定理本身，而它仍依赖辅助函数、代数整性和解析估计。}\Tags{超越数论；Hermite--Lindemann/Lindemann--Weierstrass 方法。}\Refs{F. Lindemann, \emph{Über die Zahl $\pi$}, Math. Ann. 20 (1882), 213--225, \DOI{10.1007/BF01446522}；亦见其 1882 年关于 Ludolph 数的短文。}
+\end{problemBox}
+\begin{problemBox}{82}{四个奇数 $\zeta$ 值中至少有一个无理}
+\label{prob:82}
+证明四个实数
+\[
+\zeta(5),\qquad \zeta(7),\qquad \zeta(9),\qquad \zeta(11)
+\]
+中至少有一个是无理数。
+\Area{数论与特殊函数}\Route{构造一族高度对称的有理函数，并把它们作部分分式展开。由此得到一些积分或级数，它们可以写成 $1,\zeta(5),\zeta(7),\zeta(9),\zeta(11)$ 的有理线性组合。精确估计分母后，可把这些组合放大成整数线性形式；再用鞍点法或超几何估计证明，其中存在非零线性形式而绝对值趋于 $0$。如果四个 $\zeta$ 值全是有理数，乘以一个公分母后就会得到一个非零整数趋于 $0$，这是不可能的。}\Tags{无理性；超几何线性形式；分母控制与渐近估计。}\Refs{W. V. Zudilin, \emph{One of the numbers $\zeta(5),\zeta(7),\zeta(9),\zeta(11)$ is irrational}, Russian Math. Surveys 56 (2001), no. 4, 774--776, \DOI{10.1070/RM2001v056n04ABEH000427}。}
+\end{problemBox}
+\begin{problemBox}{83}{$\zeta(3)$ 的无理性}
+\label{prob:83}
+证明 Apéry 常数
+\[
+\zeta(3)=\sum_{n=1}^{\infty}\frac1{n^3}
+\]
+是无理数。
+\Area{分析数论}\Route{Apéry 构造两列有理数 $A_n,B_n$，它们满足同一个三项递推，而且 $A_n$ 可以取为整数，$B_n$ 的分母也能精确控制。关键是证明 $A_n\zeta(3)-B_n$ 始终非零，却以指数速度趋近于 $0$。若 $\zeta(3)$ 是有理数，就可以乘上适当的最小公倍数，把分母全部消去，从而得到一个非零整数，其绝对值却小于 $1$。这显然矛盾，因此 $\zeta(3)$ 无理。}\Tags{无理性；Apéry 递推；分母整性与渐近估计。}\Refs{R. Apéry, \emph{Irrationalité de $\zeta(2)$ et $\zeta(3)$}, in \emph{Journées Arithmétiques de Luminy}, Astérisque 61 (1979), 11--13；Numdam 稳定记录：\href{https://www.numdam.org/item/AST_1979__61__11_0/}{AST\_1979\_\_61\_\_11\_0}；完整现代讲解可参见 van der Poorten, \emph{A proof that Euler missed... Apéry's proof of the irrationality of $\zeta(3)$}.}
+\end{problemBox}
+\begin{problemBox}{84}{素数定理的初等证明路线}
+\label{prob:84}
+本题与第 10 题证明同一结论，但限定采用 Selberg--Erdős 的“初等”路线：不使用复变函数理论，证明当 $x\to\infty$ 时
+\[
+\pi(x)\sim\frac{x}{\log x}.
+\]
+这里“初等”只表示不依赖复分析，不表示证明短或只用初等数学。
+\Area{分析数论}\Route{先建立 Selberg 对称公式，从中得到 von Mangoldt 函数及其卷积的加权和具有 $2x\log x$ 型主项。接下来只用实变量方法，对 Chebyshev 函数 $\psi(x)$ 的偏差反复作平均和迭代，逐渐把上下界压紧，得到 $\psi(x)/x\to1$。最后利用 Abel 求和（或分部求和），并说明素数幂的额外贡献可以忽略，就得到 $\pi(x)\sim x/\log x$。}\Tags{初等素数定理；这里“初等”指不使用复分析；与第10题仅证明路线不同。}\Refs{A. Selberg, \emph{An elementary proof of the prime-number theorem}, Ann. of Math. 50 (1949), no. 2, 305--313, \DOI{10.2307/1969455}；P. Erdős, \emph{On a new method in elementary number theory which leads to an elementary proof of the prime number theorem}, Proc. Natl. Acad. Sci. USA 35 (1949), 374--384。}
+\end{problemBox}
+\begin{problemBox}{85}{素数有界间隔定理}
+\label{prob:85}
+设 $p_n$ 表示第 $n$ 个素数。证明存在绝对常数 $B>0$，使
+\[
+p_{n+1}-p_n\le B
+\]
+对无穷多个 $n$ 成立；等价地，
+\[
+\liminf_{n\to\infty}(p_{n+1}-p_n)<\infty.
+\]
+不要求给出当前最佳的 $B$，但须给出完整的无条件证明。
+\Area{筛法与素数分布}\Route{先选定一个可容许的 $k$-元组 $n+h_1,\ldots,n+h_k$。Maynard 的多维 Selberg 筛给这些整数配置赋予权重，使“其中至少两个是素数”的情形能够被有效检测。相关主项可以写成几个多维积分，而 Bombieri--Vinogradov 定理用来估计素数在算术级数中的平均误差。选取足够大的固定 $k$ 和合适的权函数后，加权计数会严格为正。由于 $h_1,\ldots,h_k$ 的总跨度是固定的，便得到无穷多对距离有统一上界的相邻素数。}\Tags{现代筛法；无条件；明确表述为相邻素数间隔。}\Refs{Y. Zhang, \emph{Bounded gaps between primes}, Ann. of Math. 179 (2014), no. 3, 1121--1174, \DOI{10.4007/annals.2014.179.3.7}；J. Maynard, \emph{Small gaps between primes}, Ann. of Math. 181 (2015), no. 1, 383--413, \DOI{10.4007/annals.2015.181.1.7}。}
+\end{problemBox}
+\chapter{概率、算法与逻辑}
+\begin{problemBox}{86}{随机图染色数的渐近公式}
+\label{prob:86}
+固定常数 $0<p<1$。令 $G\sim G(n,p)$，即在顶点集 $[n]$ 上每条边彼此独立地以概率 $p$ 出现，并记 $b=(1-p)^{-1}$。证明当 $n\to\infty$ 时，以概率趋于 $1$，
+\[
+\chi(G)=\bigl(1+o(1)\bigr)\frac{n}{2\log_b n}.
+\]
+这里 $o(1)$ 是随 $n\to\infty$ 趋于 $0$ 的确定量。
+\Area{随机图}\Route{先估计随机图的独立数。以高概率，任何独立集都不超过 $(2+o(1))\log_b n$ 个顶点，所以每个颜色类都不能太大，这给出染色数的下界。要得到匹配的上界，需要反复从剩余顶点诱导出的子图中找出接近这一规模的独立集，并把它作为一个新的颜色类。概率估计保证，只要剩余顶点还足够多，这样的独立集就一直存在；最后只剩下一个很小的子图，用贪心方法着色即可。}\Tags{随机图；独立数；渐近染色数；以高概率。}\Refs{B. Bollobás, \emph{The chromatic number of random graphs}, Combinatorica 8(1) (1988), 49--55, \DOI{10.1007/BF02122551}；亦可参见 B. Bollobás, \emph{Random Graphs}.}
+\end{problemBox}
+\begin{problemBox}{87}{随机图过程中的 Hamilton 圈出现时刻}
+\label{prob:87}
+在顶点集 $[n]$ 上，从空图 $G_0$ 开始，把 $\binom n2$ 条可能的边按均匀随机顺序逐条加入，得到随机图过程 $(G_m)_{0\le m\le \binom n2}$。定义
+\[
+\tau_2=\min\{m:\delta(G_m)\ge2\},\qquad
+\tau_H=\min\{m:G_m\text{ 含 Hamilton 圈}\}.
+\]
+证明当 $n\to\infty$ 时，
+\[
+\Pr(\tau_H=\tau_2)\longrightarrow1.
+\]
+\Area{随机图与 Hamilton 圈}\Route{Hamilton 图的最小度至少为 $2$，所以总有 $\tau_H\ge\tau_2$。真正要证明的是：随机图过程第一次达到最小度 $2$ 时，Hamilton 圈通常已经出现。为此先分析 $\tau_2$ 附近的图，证明低度顶点彼此分散，而其余部分具有很强的扩张性。再用 Pósa 的旋转--延伸方法，从一条最长路径产生大量可能的端点，并由此得到大量可以延长路径的增广边。随机过程已经提供了足够多这样的边，于是在 $\tau_2$ 时就能闭合成 Hamilton 圈。}\Tags{随机图过程；击中时刻；Hamilton 圈；旋转--延伸。}\Refs{M. Ajtai--J. Komlós--E. Szemerédi, \emph{First occurrence of Hamilton cycles in random graphs}, in \emph{Cycles in Graphs} (Burnaby, B.C., 1982), North-Holland Math. Stud. 115 (1985), 173--178, \DOI{10.1016/S0304-0208(08)73007-X}；B. Bollobás 亦给出独立的击中时刻证明。}
+\end{problemBox}
+\begin{problemBox}{88}{布朗运动前沿维数定理}
+\label{prob:88}
+设 $(B_t)_{0\le t\le1}$ 是从原点出发的二维标准布朗运动，令
+\[
+K=\{B_t:0\le t\le1\}\subset\mathbb R^2.
+\]
+令 $U_\infty$ 为 $\mathbb R^2\setminus K$ 的无界连通分支，并定义布朗运动前沿
+\[
+\partial_\infty K:=\partial U_\infty.
+\]
+证明几乎必然
+\[
+\dim_{\mathrm H}(\partial_\infty K)=\frac43.
+\]
+\Area{随机过程与共形不变性}\Route{证明先把前沿维数与布朗路径彼此不相交的概率联系起来。平面布朗运动的共形不变性允许把这个问题交给 SLE$_6$ 处理，从而算出相应的交叉指数，特别得到 $\xi(2)=2/3$。接着把这个概率指数转成几何维数：上界使用多尺度覆盖和逃逸概率估计，下界则构造 Frostman 测度并控制其能量。两部分结合后得到 $\dim_H(\partial_\infty K)=2-\xi(2)=4/3$。}\Tags{布朗运动；Hausdorff 维数；SLE；交叉指数。}\Refs{G. F. Lawler--O. Schramm--W. Werner, \emph{The dimension of the planar Brownian frontier is $4/3$}, Math. Res. Lett. 8 (2001), 401--411；严格证明依赖同作者关于 Brownian intersection exponents 与 SLE 的系列论文。}
+\end{problemBox}
+\begin{problemBox}{89}{随机游走的迭代对数律}
+\label{prob:89}
+设 $X_1,X_2,\ldots$ 独立同分布，且 $\Pr(X_i=1)=\Pr(X_i=-1)=1/2$；令 $S_n=X_1+\cdots+X_n$。证明几乎必然
+\[
+\limsup_{n\to\infty}\frac{S_n}{\sqrt{2n\log\log n}}=1,\qquad
+\liminf_{n\to\infty}\frac{S_n}{\sqrt{2n\log\log n}}=-1.
+\]
+（分母只在充分大的 $n$ 上取值；有限多个初始项不影响极限。）
+\Area{概率论}\Route{上界先选取一个按几何速度增长的子序列。指数型尾估计表明，$S_n$ 超过 $(1+\varepsilon)\sqrt{2n\log\log n}$ 的概率在这条子序列上可求和，于是 Borel--Cantelli 引理说明这种越界只会发生有限次；再估计相邻子序列点之间的最大增量即可。下界则取足够稀疏的独立区块，使区块增量超过 $(1-\varepsilon)$ 临界尺度的概率之和发散。第二 Borel--Cantelli 引理说明这种事件会发生无穷多次。最后令 $\varepsilon\downarrow0$，并对 $-S_n$ 作同样处理。}\Tags{几乎必然；Borel--Cantelli；大偏差；迭代对数律。}\Refs{P. Hartman--A. Wintner, \emph{On the law of the iterated logarithm}, Amer. J. Math. 63(1) (1941), 169--176, \DOI{10.2307/2371287}；随机游走特例亦可由 Kolmogorov/Hartman--Wintner LIL 推出。}
+\end{problemBox}
+\begin{problemBox}{90}{Harris--Kesten 临界概率定理}
+\label{prob:90}
+在正方格 $\mathbb Z^2$ 的每条边上独立地以概率 $p$ 宣布“开放”。记
+\[
+\theta(p)=\Pr_p(0\leftrightarrow\infty),\qquad
+p_c=\inf\{p\in[0,1]:\theta(p)>0\}.
+\]
+证明
+\[
+p_c=\frac12,
+\]
+并证明在临界点 $p=1/2$ 时，几乎必然不存在无限开放簇（等价地，$\theta(1/2)=0$）。
+\Area{渗流理论}\Route{先证明 $p<1/2$ 时没有无限开放簇。这里利用平面对偶和 Harris--FKG 型相关不等式，得到足够强的封闭回路阻挡。反过来，当 $p>1/2$ 时，Kesten 借助 RSW 矩形穿越估计、多尺度拼接和平面对偶，证明存在无限开放簇，因此 $p_c=1/2$。最后还要单独处理临界点 $p=1/2$：利用临界尺度上的穿越概率和开放/对偶开放结构的互相排斥，排除无限开放簇。}\Tags{二维键渗流；临界概率；平面对偶；FKG；RSW。}\Refs{T. E. Harris, \emph{A lower bound for the critical probability in a certain percolation process}, Proc. Cambridge Philos. Soc. 56 (1960), 13--20；H. Kesten, \emph{The critical probability of bond percolation on the square lattice equals $1/2$}, Comm. Math. Phys. 74(1) (1980), 41--59, \DOI{10.1007/BF01197577}。}
+\end{problemBox}
+\begin{problemBox}{91}{Ulam 最长递增子序列定理}
+\label{prob:91}
+令 $\pi_n$ 为 $S_n$ 中均匀随机选取的排列，记 $L_n$ 为 $\pi_n$ 的最长严格递增子序列长度。证明
+\[
+\frac{L_n}{\sqrt n}\xrightarrow[]{\Pr}2\qquad(n\to\infty).
+\]
+亦即，对每个 $\varepsilon>0$，
+\[
+\Pr\!\left(\left|\frac{L_n}{\sqrt n}-2\right|>\varepsilon\right)\longrightarrow0.
+\]
+\Area{随机排列与渐近组合}\Route{Robinson--Schensted 对应把一个排列送到一张 Young 图，而且最长递增子序列的长度正好等于第一行长度。因此问题变成研究 Plancherel 随机 Young 图的形状。钩长公式给出每种形状的概率，据此可以建立 $\sqrt n$ 尺度下的变分问题，并求出唯一的极限轮廓。这个轮廓的第一行端点位于 $2\sqrt n$ 附近。再用大偏差和集中估计排除明显偏离极限轮廓的形状，就得到 $L_n/\sqrt n\to2$。}\Tags{随机排列；RSK；Plancherel 测度；极限形状。}\Refs{B. F. Logan--L. A. Shepp, \emph{A variational problem for random Young tableaux}, Adv. Math. 26(2) (1977), 206--222, \DOI{10.1016/0001-8708(77)90030-5}；A. M. Vershik--S. V. Kerov, \emph{Asymptotics of the Plancherel measure of the symmetric group and the limiting form of Young tableaux}, Dokl. Akad. Nauk SSSR 233(6) (1977), 1024--1027；English transl. Soviet Math. Dokl. 18 (1977), 527--531。}
+\end{problemBox}
+\begin{problemBox}{92}{Erdős--Rényi 随机图巨分量相变}
+\label{prob:92}
+固定常数 $c>0$，令 $G\sim G(n,c/n)$。证明：
+\begin{itemize}
+\item 若 $0<c<1$，则以高概率所有连通分量的顶点数均为 $O(\log n)$；
+\item 若 $c>1$，则存在唯一的 $\rho=\rho(c)\in(0,1)$ 满足
+\[
+1-\rho=e^{-c\rho},
+\]
+且以高概率 $G$ 有唯一巨分量 $C_1$，满足 $|C_1|/n\xrightarrow[]{\Pr}\rho$，而第二大分量为 $O(\log n)$。
+\end{itemize}
+（本题不讨论临界情形 $c=1$。）
+\Area{随机图}\Route{从一个顶点开始做广度优先搜索。搜索初期，每发现一个新顶点，它带来的新邻居数近似服从均值为 $c$ 的 Poisson 分枝过程。若 $c<1$，分枝过程很快灭绝，其总后代数具有指数衰减尾界；对所有起点取联合界，就得到所有连通分量都是 $O(\log n)$。若 $c>1$，分枝过程以正概率存活，这个概率 $\rho$ 满足 $1-\rho=e^{-c\rho}$。于是大约有 $\rho n$ 个顶点属于“大分量”。再用第二阶段的随机边证明这些大分量彼此连通，形成唯一巨分量，而其他分量仍只有对数规模。}\Tags{随机图相变；分枝过程；探索过程；两阶段暴露。}\Refs{P. Erdős--A. Rényi, \emph{On the evolution of random graphs}, Magyar Tud. Akad. Mat. Kutató Int. Közl. 5 (1960), 17--61；现代完整处理可参见 S. Janson--T. Łuczak--A. Ruciński, \emph{Random Graphs}, Wiley, 2000。}
+\end{problemBox}
+\begin{problemBox}{93}{Erdős--Kac 定理}
+\label{prob:93}
+令 $\omega(m)$ 表示正整数 $m$ 的不同素因子个数。对每个 $x\ge3$，从 $\{1,2,\ldots,\lfloor x\rfloor\}$ 中等概率随机选取整数 $N_x$。证明
+\[
+\frac{\omega(N_x)-\log\log x}{\sqrt{\log\log x}}
+\xrightarrow[]{\mathrm d}N(0,1)
+\qquad(x\to\infty).
+\]
+等价地，对每个实数 $z$，
+\[
+\frac1{\lfloor x\rfloor}\#\left\{m\le x:
+\frac{\omega(m)-\log\log x}{\sqrt{\log\log x}}\le z\right\}
+\longrightarrow\Phi(z),
+\]
+其中 $\Phi$ 为标准正态分布函数。
+\Area{概率数论}\Route{把 $\omega(m)$ 写成若干素数整除指标 $1_{p\mid m}$ 的和，并先只保留 $p\le y$ 的部分。对有限个素数来说，“随机整数能否被 $p$ 整除”近似于一组独立的 Bernoulli$(1/p)$ 变量。这个独立模型满足中心极限定理，而它的均值和方差都约为 $\log\log y$。最后用筛法和 Turán--Kubilius 型估计说明：真实的整除指标和独立模型之间的差别，以及被截掉的大素数部分，都不会改变极限分布。选取合适的 $y=y(x)$ 后，便得到以 $\log\log x$ 为中心和尺度的标准正态极限。}\Tags{概率数论；加性函数；中心极限定理；独立素数模型。}\Refs{P. Erdős--M. Kac, \emph{The Gaussian law of errors in the theory of additive number theoretic functions}, Amer. J. Math. 62(1) (1940), 738--742, \DOI{10.2307/2371483}；现代系统资料可参见 P. D. T. A. Elliott, \emph{Probabilistic Number Theory}.}
+\end{problemBox}
+\begin{problemBox}{94}{二维离散环面的覆盖时间}
+\label{prob:94}
+令 $(X_t)_{t\ge0}$ 是离散二维环面
+\[
+\mathbb T_n^2=(\mathbb Z/n\mathbb Z)^2
+\]
+上的简单随机游走（从任意固定顶点出发；由平移对称性起点不影响结论）。定义覆盖时间
+\[
+T_{\rm cov}=\min\{t\ge0:\{X_0,\ldots,X_t\}=\mathbb T_n^2\}.
+\]
+证明当 $n\to\infty$ 时
+\[
+\frac{T_{\rm cov}}{n^2(\log n)^2}
+\xrightarrow[]{\Pr}
+\frac4\pi.
+\]
+\Area{随机游走}\Route{二维随机游走的 Green 函数含有 $\log n$ 量级，因此访问一个指定点通常要经历 $n^2\log n$ 的时间。要覆盖所有 $n^2$ 个点，还要再付出一个极值产生的 $\log n$ 因子。上界通过多尺度网格和势理论命中估计，证明在 $(4/\pi+o(1))n^2(\log n)^2$ 时所有点都已被访问。下界则选出许多彼此相隔较远的候选点，估计它们在较早时间仍未被访问的概率及相互相关性，再用二阶矩方法证明至少还有一个点没有被访问。这样就得到常数 $4/\pi$。}\Tags{二维随机游走；覆盖时间；Green 函数；多尺度方法。}\Refs{A. Dembo--Y. Peres--J. Rosen--O. Zeitouni, \emph{Cover times for Brownian motion and random walks in two dimensions}, Ann. of Math. 160(2) (2004), 433--464, \DOI{10.4007/annals.2004.160.433}。}
+\end{problemBox}
+\begin{problemBox}{95}{Wang 铺砖问题不可判定}
+\label{prob:95}
+一块 Wang 方砖是四条边分别标有颜色、只允许平移而不允许旋转或翻转的单位正方形。给定有限砖集 $\mathcal T$，所谓用 $\mathcal T$ 铺满平面，是指给每个格点 $z\in\mathbb Z^2$ 放置一块砖，使水平或竖直相邻砖的公共边颜色一致。证明不存在一个算法，能对任意有限砖集 $\mathcal T$ 都正确判定：$\mathcal T$ 是否能铺满整个平面。
+\Area{算法与平面铺砌}\Route{把图灵机的运行历史排成一张二维表：横向表示纸带位置，纵向表示离散时间。设计 Wang 方砖的边颜色，使相邻方砖能够拼接，当且仅当相邻两行满足图灵机的一步转移规则。这样，一幅铺满整个平面的合法铺法就对应某种无限计算。Berger 进一步把一个已知不可判定的图灵机问题转化成这种铺砖存在性问题。若能用算法判断一组 Wang 方砖能否铺满平面，就能用算法解决原来的图灵机问题，产生矛盾。}\Tags{不可判定性；Wang 方砖；局部规则模拟计算；归约。}\Refs{R. Berger, \emph{The Undecidability of the Domino Problem}, Memoirs of the American Mathematical Society 66 (1966), 72 pp., \DOI{10.1090/memo/0066}；H. Wang, \emph{Proving theorems by pattern recognition II}, Bell System Tech. J. 40 (1961), 1--41。}
+\end{problemBox}
+\begin{problemBox}{96}{Hilbert 第十问题不可判定}
+\label{prob:96}
+证明不存在一个算法，能够对任意给定的整系数多元多项式
+\[
+P(x_1,\ldots,x_k)\in\mathbb Z[x_1,\ldots,x_k]
+\]
+都正确判断方程
+\[
+P(x_1,\ldots,x_k)=0
+\]
+是否存在整数解 $(x_1,\ldots,x_k)\in\mathbb Z^k$。
+\Area{丢番图方程与可计算性}\Route{Davis--Putnam--Robinson--Matiyasevich（DPRM）定理说明，每个递归可枚举集合都可以用某个整系数多项式是否存在非负整数解来刻画。Matiyasevich 的关键贡献，是利用 Fibonacci--Pell 型关系证明指数增长也能用丢番图方程表示。若本题中的整数解存在性可以由算法判定，再借四平方定理把非负整数变量改写成整数变量，就能判定任意 DPRM 表示，进而判定停机问题，这与停机问题不可判定相矛盾。}\Tags{DPRM 定理；递归可枚举；丢番图表示；不可判定性。}\Refs{Yu. V. Matiyasevich, \emph{The Diophantineness of enumerable sets}, Dokl. Akad. Nauk SSSR 191(2) (1970), 279--282；英文译文 Soviet Math. Dokl. 11 (1970), 354--358。现代完整路线可参见 M. Davis--Yu. Matiyasevich--J. Robinson 关于 Hilbert 第十问题的综述。}
+\end{problemBox}
+\begin{problemBox}{97}{Cook--Levin 定理}
+\label{prob:97}
+证明布尔可满足性问题 SAT 在多项式时间 many-one（Karp）归约意义下是 NP-完全问题。
+\Area{计算复杂性}\Route{SAT 属于 NP，因为给定一个真值赋值后，可以在多项式时间内检查它是否满足公式。要证明 NP-困难性，取任意 $L\in\mathrm{NP}$，选择一台在多项式时间内判定 $L$ 的非确定型图灵机。对输入 $x$，用布尔变量记录机器在每个时刻的纸带符号、状态和磁头位置，于是整个计算过程可以排成一张“时间 $\times$ 空间”的计算表。再写出若干组子句，分别保证初始配置正确、每个时刻的配置唯一、相邻时刻之间符合转移规则，并且最终进入接受状态。所得公式的长度只是 $|x|$ 的多项式，而且它可满足，当且仅当机器存在一条接受计算路径。因此 $L\le_m^P\mathrm{SAT}$。}\Tags{NP-完全；Karp 归约；计算表；复杂性理论。}\Refs{S. A. Cook, \emph{The complexity of theorem-proving procedures}, Proc. 3rd Annual ACM Symposium on Theory of Computing (1971), 151--158, \DOI{10.1145/800157.805047}；L. A. Levin, \emph{Universal sequential search problems}, Problems Inform. Transmission 9 (1973), 265--266。}
+\end{problemBox}
+\begin{problemBox}{98}{Conway 生命游戏：指定图案会不会出现？}
+\label{prob:98}
+在无限方格 $\mathbb Z^2$ 上按 Conway 生命游戏的标准同步更新规则演化。输入由一个有限活细胞初始集合 $A_0\subset\mathbb Z^2$ 和一个有限非空目标活细胞图案 $P\subset\mathbb Z^2$ 组成。证明不存在一个算法，能够对所有输入都正确判断：是否存在时刻 $t\ge0$ 和平移向量 $v\in\mathbb Z^2$，使
+\[
+v+P\subseteq A_t,
+\]
+其中 $A_t$ 为时刻 $t$ 的活细胞集合。
+
+\textbf{题面说明：}本题采用“指定有限活细胞图案作为子图案出现”的可达性版本；这一版本可直接由生命游戏的通用计算能力通过停机问题归约得到。若要求“某个有限窗口内恰好等于 $P$”或“最终完全灭绝”，则需额外在模拟器中加入隔离/自清理装置，不在本题中混用这些更强版本。\par
+\textbf{可复现性说明：}本题的复现对象是一个有限初始构型对图灵机计算的模拟以及停机时触发的标记输出，而不是对所有生命游戏构型进行实验穷举。
+\Area{可计算性与元胞自动机}\Route{利用生命游戏中的稳定导线、逻辑门、存储和时钟结构模拟任意图灵机。对给定机器 $M$ 与输入 $w$，有效构造有限初始图案 $A_0(M,w)$，并安排一个隔离的输出装置：当且仅当模拟进入停机状态时，装置产生预先指定的有限标记图案 $P$。于是存在 $t,v$ 使 $v+P\subseteq A_t$ 当且仅当 $M$ 在 $w$ 上停机。若目标图案可达性可判定，就能判定停机问题，矛盾。}\Tags{元胞自动机；图灵完备性；停机问题归约；图案可达性不可判定。}\Refs{E. R. Berlekamp--J. H. Conway--R. K. Guy, \emph{Winning Ways for your Mathematical Plays}, Vol. 2（生命游戏的计算通用性背景）；P. Rendell, \emph{Turing Machine Universality of the Game of Life}, Springer, 2016（显式图灵机模拟）。}
+\end{problemBox}
+\begin{problemBox}{99}{足够强的算术规则系统，总有自己判不定的算术命题}
+\label{prob:99}
+设 $T$ 是一个一致、递归可公理化的经典一阶理论，并且 $T$ 至少包含 Robinson 算术 $Q$。证明存在算术句子 $R$，使
+\[
+T\nvdash R,\qquad T\nvdash\neg R.
+\]
+\Area{数学逻辑}\Route{先用 Gödel 编码把公式和有限证明序列表示成自然数，从而使“某个数编码了 $T$ 中的一份证明”本身也能在算术中表达。利用对角引理构造 Rosser 句 $R$，使它大意上声称：每一份 $R$ 的证明之前，都已经出现一份 $\neg R$ 的证明。若 $T$ 证明了 $R$，取编号最小的证明就会与这句话矛盾；若 $T$ 证明了 $\neg R$，同样利用最小编号也会导出矛盾。因此在 $T$ 一致的前提下，$R$ 和 $\neg R$ 都不可证，而且不需要额外假设 $\omega$-一致性。}\Tags{第一不完全性定理；Gödel 编码；对角引理；Rosser 加强。}\Refs{K. Gödel, \emph{Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I}, Monatsh. Math. Phys. 38(1) (1931), 173--198, \DOI{10.1007/BF01700692}；J. B. Rosser, \emph{Extensions of some theorems of Gödel and Church}, J. Symbolic Logic 1(3) (1936), 87--91, \DOI{10.2307/2269028}。}
+\end{problemBox}
+\begin{problemBox}{100}{这样的算术系统不能在内部证明“我永远不会推出矛盾”}
+\label{prob:100}
+设 $T$ 是一致、递归可公理化并包含足够基础算术的经典理论（例如 $T\supseteq I\Sigma_1$），令 $\Box_T\varphi$ 表示“$\varphi$ 在 $T$ 中可证明”的标准算术化可证明性谓词，并假设它满足 Hilbert--Bernays--Löb 可证明性条件。定义
+\[
+\mathrm{Con}(T):=\neg\Box_T(0=1).
+\]
+证明
+\[
+T\nvdash\mathrm{Con}(T).
+\]
+\Area{数学逻辑}\Route{用 Löb 定理可以直接证明。若 $T\vdash\mathrm{Con}(T)$，也就是 $T\vdash(\Box_T\bot\to\bot)$，其中 $\bot$ 表示 $0=1$，那么 Löb 定理立即给出 $T\vdash\bot$，这与 $T$ 的一致性矛盾。也可以改用 Gödel 句：在 $T$ 中证明 $\mathrm{Con}(T)\to G$，再结合第一不完全性定理得出同样结论。}\Tags{第二不完全性定理；可证明性谓词；Hilbert--Bernays--Löb 条件；Löb 定理。}\Refs{K. Gödel, \emph{Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I}, Monatsh. Math. Phys. 38(1) (1931), 173--198, \DOI{10.1007/BF01700692}；M. H. Löb, \emph{Solution of a problem of Leon Henkin}, J. Symbolic Logic 20(2) (1955), 115--118, \DOI{10.2307/2266895}；现代系统叙述可参见 P. Hájek--P. Pudlák, \emph{Metamathematics of First-Order Arithmetic}。}
+\end{problemBox}
+\appendix
+\chapter{逐题阅读索引}
+\small
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{>{\raggedleft\arraybackslash}p{8mm} p{44mm} p{76mm} >{\centering\arraybackslash}p{18mm}}
+\toprule
+\textbf{题} & \textbf{题名} & \textbf{为什么证明确实很长} & \textbf{预计页数}\\
+\midrule\endfirsthead
+\toprule
+\textbf{题} & \textbf{题名} & \textbf{为什么证明确实很长} & \textbf{预计页数}\\
+\midrule\endhead
+1 & Thue 方程有限性定理 & 需把代数数的有理逼近转成二元型方程，并建立 Thue 型逼近界；有限性本身就是深丢番图结论。 & 约 25--45 页 \\
+2 & Thue--Mahler 方程有限性 & 在 Thue 方程基础上还允许有限素数集合中的任意幂，需要 $S$-单位、局部估计与线性形式方法。 & 约 30--55 页 \\
+3 & Skolem--Mahler--Lech 定理 & 零点集最终周期性的证明需 $p$-进解析延拓、非退化递推分解与零点离散性；主命题本身即有多层结构。 & 约 20--35 页 \\
+4 & 四维接吻数等于 24 & 题意仅是“一个球最多能同时碰多少个球”；四维上界需球面编码、线性规划与精细不等式分析。 & 约 25--40 页 \\
+5 & 八维最密球堆积 & 题面就是“怎样堆球最密”；Viazovska 型证明需傅里叶线性规划、模形式与魔函数构造。 & 约 25--45 页 \\
+6 & 形如 $x^2+y^4$ 的素数有无穷多个 & 陈述只涉及平方、四次方与素数；完整证明需深筛法、双线性型与稀疏序列分布估计。 & 约 35--70 页 \\
+7 & Erdős--Selfridge 连续整数乘积定理 & 题面仅含连续整数与完全幂；原证明使用素因子分配、二项系数和深丢番图估计，主证明本身远超普通竞赛篇幅。 & 约 20--40 页 \\
+8 & Linnik 最小素数定理 & 不仅要证明每个互素剩余类有素数，还要给出关于模数的幂次上界；需要零点密度、零点排斥和筛法/解析估计。 & 约 35--70 页 \\
+9 & Dirichlet 算术级数定理 & 陈述只需整除概念，但完整证明需 Dirichlet 特征、$L$-级数、非零性与正交关系。 & 约 25--45 页 \\
+10 & 素数定理 & 陈述极初等；即使采用较经典的解析证明，也需要较长的 zeta/复分析或 Tauberian 链。 & 约 30--60 页 \\
+11 & Vinogradov 三素数定理 & 圆法主弧/次弧分解、指数和估计和素数权函数分析构成真正长证明。 & 约 30--60 页 \\
+12 & 三平方定理 & Legendre 三平方定理的充分性远非几行，需要二次型/下降/局部表示的完整理论。 & 约 20--40 页 \\
+13 & 弱 Goldbach 猜想 & Helfgott 的完整证明需圆法、筛法及有限范围验证；陈述完全初等而证明极长。 & 80 页以上 \\
+14 & Chen 定理 & 筛法权重、双筛与误差控制极其技术化，陈述却只是“偶数=素数+至多两素因子数”。 & 50 页以上 \\
+15 & Fermat 多边形数定理 & 陈述小学可懂，但一般证明涉及深的加法数论；作为自足题篇幅很长。 & 约 25--50 页 \\
+16 & Mihăilescu 定理（Catalan 猜想） & 陈述极其初等，但已知证明使用分圆整数与深层代数数论；属于极端“短题面长证明”。 & 约 30--60 页 \\
+17 & 同次高次幂不能形成非平凡三项等差数列 & 一行方程即可陈述；Darmon--Merel 证明需模曲线、模形式与广义 Fermat 方法。 & 约 25--45 页 \\
+18 & Siegel 整点有限性：超椭圆曲线特例 & 对 $y^2=f(x)$ 的整数点有限性需曲线几何、逼近与高度方法；不是有限模运算或 Pell 型技巧可解决。 & 约 30--60 页 \\
+19 & Fibonacci 数列中的完全幂 & 完整分类需线性形式估计、Thue 方程与模方法；现代证明远超初等递推技巧。 & 约 30--60 页 \\
+20 & 广义 Fermat 方程的有限性 & 只涉及固定指数的幂方程；有限性证明通过相关曲线的几何与 Faltings 型理论，主干极长。 & 约 35--70 页 \\
+21 & Fermat 最后定理：指数 7 & 经典证明需分离若干整除情形、使用分圆因子与下降/理想分解思想；明显比指数 $3$ 的短 UFD 证明更稳定。 & 约 15--30 页 \\
+22 & Fermat 最后定理（一般指数） & 题面人人能懂；完整证明需椭圆曲线、模形式与 Ribet/Wiles 理论，是最典型的“极短陈述、极长证明”。 & 100 页以上 \\
+23 & 连续平方和为平方的完全分类 & 即 Cannonball 问题；完整证明需 Pell/椭圆曲线与深整数点分析，只有非平凡解 $n=24$。 & 约 20--40 页 \\
+24 & Lucas 数列中的完全幂 & 与 Fibonacci 情形并列的完整指数方程分类，需要递推数列的本原因子与模方法。 & 约 20--40 页 \\
+25 & 虚二次唯一分解域的完整分类 & 最终答案只有九个整数；完整 Heegner--Baker--Stark 路线涉及类数、模函数与超越数方法。 & 约 35--70 页 \\
+26 & Erdős 差异定理 & 题面只涉及 $\pm1$ 与等差数列部分和；Tao 的完整证明需乘法函数、Fourier 分析、对数平均相关估计等大型链条。 & 50 页以上 \\
+27 & van der Waerden 定理 & 有限归纳证明本身技术链很长，陈述仅用染色和等差数列。 & 约 20--35 页 \\
+28 & Hales--Jewett 定理 & 陈述可用字符串游戏理解，证明是 Ramsey 理论核心长证。 & 约 25--45 页 \\
+29 & Szemerédi 定理 & 陈述非常直观，但完整证明是深而长的组合/遍历理论。 & 50 页以上 \\
+30 & Green--Tao 定理 & 陈述极其简洁，完整证明需伪随机测度、Szemerédi 型转移原理等深理论。 & 80 页以上 \\
+31 & 多项式 Szemerédi 定理 & 从线性等差结构推广到多项式模式，需要特征因子、PET 归纳或高阶均匀性理论；主证明本身是大型定理。 & 约 35--70 页 \\
+32 & 完美分组设计何时存在？ & 题面只是在做“每个小组合恰好出现一次”的分组；Keevash 的证明需要随机贪心、吸收与局部修补等大型结构。 & 50 页以上 \\
+33 & 两两至少重合 $t$ 个元素时，最多能有多少组？ & 题意是纯粹集合交集问题；完全交叉定理需移位、参数分区和完整极值分类。 & 约 30--60 页 \\
+34 & Kneser 图染色定理 & 陈述纯有限组合，Lovász 证明需 Borsuk--Ulam；自足证明很长。 & 约 20--35 页 \\
+35 & 四色定理 & 陈述直观易懂，已知完整证明极长且包含可约配置/放电与计算机验证。 & 100 页以上 \\
+36 & Kuratowski 平面图判据 & 陈述图像化且直观，充分性证明本身很长。 & 约 20--35 页 \\
+37 & Tutte 哈密顿圈定理 & 陈述纯图论且直观，经典证明使用桥、Tutte 路等长技术链。 & 约 20--40 页 \\
+38 & 无穷有限图中总有一张能从后面的某张删缩出来 & 题面只需理解删点、删边、缩边；Robertson--Seymour 图小定理的证明是巨著级结构理论。 & 100 页以上 \\
+39 & 不含大完全图子式时，需要多少种颜色？ & 对 $t\le6$ 的结论可用初等图操作陈述，但证明与四色定理及深图结构相连。 & 约 30--60 页 \\
+40 & Seymour 六流定理 & 从无桥条件构造 nowhere-zero $6$-flow 需要极小反例、缩并、分解与复杂结构论证；明显长于最大流最小割的标准证明。 & 约 25--45 页 \\
+41 & 大平均度强迫大完全图子式 & 题意只需理解删边、删点与缩边；Kostochka--Thomason 型阈值需概率方法与复杂极值图论估计。 & 约 25--45 页 \\
+42 & Roth 三项等差数列定理 & 密度增量、Fourier 分析与迭代终止形成真正长证明，题面只需“正密度+三项等差”。 & 约 20--35 页 \\
+43 & Paris--Harrington 定理 & 有限组合陈述可读，证明需逻辑模型与不可证性理论，真正超长。 & 40 页以上 \\
+44 & Goodstein 定理 & 看似纯整数游戏，证明需序数 $\varepsilon_0$，并可进一步证明 PA 中不可证。 & 约 20--40 页 \\
+45 & Hydra 游戏终止定理 & 规则直观、可视化，终止证明需强序数下降。 & 约 20--40 页 \\
+46 & 强完美图定理 & 仅用奇诱导圈即可陈述，但完整证明是现代图论大型结构定理。 & 80 页以上 \\
+47 & 什么时候随便染色都躲不过同色线性关系？ & 题意只涉及整数染色与线性方程；Rado 列条件的充分性与必要性均需 Ramsey/代数组合长链。 & 约 25--45 页 \\
+48 & Hindman 有限和定理 & 陈述极直观，证明是无限 Ramsey 理论中的长而深结果。 & 约 25--45 页 \\
+49 & Hajnal--Szemerédi 公平染色定理 & 普通贪心染色不足，公平类大小的调整和交换结构使证明明显超过十页。 & 约 20--35 页 \\
+50 & 能否把几乎所有小组合都只覆盖一次？ & 陈述是直观的近完美打包问题；Rödl nibble 的概率控制与误差传播使证明稳定为长篇。 & 约 20--40 页 \\
+51 & Alexandrov 凸多面体唯一性定理 & 从内在度量恢复三维凸多面体需展开、弯曲变分、曲率与刚性等完整结构，标准证明远超 Cauchy 刚性的短证。 & 约 25--50 页 \\
+52 & Poncelet 闭合定理 & 闭合现象陈述极直观；完整证明需射影几何、不变量或椭圆曲线上的加法结构，并处理退化与起点无关性。 & 约 20--40 页 \\
+53 & 木工尺定理 & 无自交连续凸化需要 expansive motion、应力矩阵、刚性与极限论证；不是有限个局部作图步骤能完成。 & 约 20--40 页 \\
+54 & Alexandrov 凸多面体存在定理 & 从离散曲率条件构造凸多面体，需要连续变形、紧致性、局部凸性与退化排除；主证明本身是长篇凸几何。 & 约 25--45 页 \\
+55 & 可作正多边形的完全判据 & 必要性与充分性都需建立可构造数、分圆多项式与 $\varphi(n)$ 结构。 & 约 20--30 页 \\
+56 & Bellows 定理 & 体积不变性最终依赖 Sabitov 多项式等深结构，是“可弯却体积不变”的典型长证明。 & 约 30--60 页 \\
+57 & Tarski 化圆为方定理 & 圆盘与正方形有限等分解的证明依赖高维匹配/等分解技术，陈述极直观而证明巨大。 & 50 页以上 \\
+58 & Steinitz 多面体图定理 & 必要性较直观，充分性需平面嵌入、3-连通结构与凸实现；正常证明远非几页构造。 & 约 20--35 页 \\
+59 & Koebe 圆堆积定理 & 从平面图到圆相切实现，需要离散共形结构、极值/连续变形、退化控制与唯一性分析；主证明本身稳定为长篇。 & 约 20--40 页 \\
+60 & Dehn--Sydler 等分解判据 & Dehn 不变量给出必要性不难，Sydler 的充分性才是核心；必须建立完整三维等分解分类理论。 & 约 30--60 页 \\
+61 & Jordan 曲线定理 & 陈述可直接由平面图形理解，但严格证明以技术细节繁复、篇幅较长而著称。 & 约 20--40 页 \\
+62 & Jordan--Schönflies 定理 & 在 Jordan 定理基础上还需构造全局同胚，证明更长。 & 约 25--45 页 \\
+63 & Borsuk 猜想的高维反例 & 需把等距/大内积点集问题化为集合系统，再结合 Frankl--Wilson 型线性代数方法建立色数下界。 & 约 25--45 页 \\
+64 & Borsuk--Ulam 定理 & 陈述非常直观，完整证明需拓扑度/同调或 Tucker 引理。 & 约 20--35 页 \\
+65 & Guth--Katz 平面不同距离定理 & 多项式分割、刚体运动参数化及 incidence 估计构成现代组合几何长证明。 & 约 40--80 页 \\
+66 & 球面翻转 & “把球面翻里朝外”人人可理解；Smale 理论的严格存在性证明需浸入空间、正则同伦与微分拓扑。 & 约 25--50 页 \\
+67 & Banach--Tarski 悖论 & 陈述像魔术，证明需自由群、选择公理、轨道分解；真正超长。 & 约 25--50 页 \\
+68 & 三维接吻数等于 12 & 陈述就是“一个球最多能碰多少个同样大的球”；严格上界证明需球面几何、球面码与精细不等式。 & 约 20--35 页 \\
+69 & Kepler 猜想 & 陈述可由堆球问题直接理解，完整 Hales 证明巨大且含计算验证。 & 100 页以上 \\
+70 & 蜂窝猜想 & 陈述高度直观，Hales 的严格证明需要复杂几何测度与局部估计。 & 约 30--60 页 \\
+71 & Gelfond--Schneider 定理 & 辅助函数、代数数高度与零点估计组成经典超越数长证明。 & 约 25--45 页 \\
+72 & 一个平面集合投影到直线上通常会有多大？ & 可直观理解为“绝大多数方向看到的影子有多大”；证明需 Frostman 测度、能量积分与例外方向控制。 & 约 20--35 页 \\
+73 & 布朗运动路径何时会自相交 & 问题可直接理解为“随机路径会不会撞到自己”；维数临界证明需势理论、交叉概率与容量估计。 & 约 20--35 页 \\
+74 & Roth 代数数逼近定理 & 陈述只比较代数数与分数距离，但证明需 Siegel 引理、多变量辅助多项式与指数估计。 & 约 40--80 页 \\
+75 & Brouwer 不变域定理 & 连续单射保持开集这一结论无法由局部初等论证直接得到；标准证明依赖同调/度理论或同维不动点工具，主证明稳定较长。 & 约 20--35 页 \\
+76 & 傅里叶级数几乎处处会收敛吗？ & 一句话即可陈述，但 Carleson 算子估计、时频分解与树结构使完整证明远超教材级篇幅。 & 约 35--70 页 \\
+77 & 每个没有洞的平面区域都能保角变成圆盘 & 用“无洞区域”和“保持无穷小角度”即可理解；完整证明仍需正规族、极值映射、Montel/Hurwitz 等结构。 & 约 30--60 页 \\
+78 & 整个复平面上的非常数解析函数最多漏掉一个值 & 题面只问函数能否同时躲开两个值；Picard 小定理的证明需模函数、覆盖空间或正规族理论。 & 约 20--40 页 \\
+79 & Waring 定理 & 陈述只涉及整数的 $k$ 次幂和，但完整证明需圆法、指数和及局部--整体分析。 & 40 页以上 \\
+80 & $e$ 的超越性 & Hermite 证明题面短而技术链长。 & 约 20--35 页 \\
+81 & $\pi$ 的超越性 & Lindemann 方法远长于其陈述，是典型长篇证明题。 & 约 25--45 页 \\
+82 & 四个奇数 $\zeta$ 值中至少有一个无理 & 题面只需知道 $\zeta(s)=\sum_{n\ge1}n^{-s}$；证明需构造高阶超几何线性形式并进行精细渐近与整除估计。 & 约 25--45 页 \\
+83 & $\zeta(3)$ 的无理性 & Apéry 证明涉及特殊递推、整除性与精细逼近，题面非常初等。 & 约 20--35 页 \\
+84 & 素数定理的“初等”证明 & Selberg--Erdős 初等证明本身极长，可与第 10 题作为不同证明路线。 & 约 30--60 页 \\
+85 & 素数有界间隔定理 & 需 Selberg/GPY 型筛权、素数分布平均估计、参数优化及可容许元组分析；陈述极简单而证明体系真正很长。 & 约 35--70 页 \\
+86 & 随机图染色数的渐近公式 & 上界需构造大量近最大独立集，下界需统一控制所有颜色类；二阶独立集估计与集中不等式构成长链。 & 约 25--45 页 \\
+87 & 随机图过程中的 Hamilton 圈出现时刻 & 需随机图过程、扩展器结构、旋转--延伸技术、障碍集合控制与 hitting-time 精细耦合。 & 约 30--60 页 \\
+88 & 布朗运动前沿维数定理 & 维数 $4/3$ 的证明依赖平面布朗运动指数、共形不变性与 SLE 理论；题面直观而证明体系极深。 & 50 页以上 \\
+89 & 随机游走的迭代对数律 & 上下界分别需大偏差、Borel--Cantelli、分块独立性等精细概率估计。 & 约 20--35 页 \\
+90 & Harris--Kesten 临界概率定理 & 自对偶只给出候选值 $1/2$；严格证明还需 RSW 型交叉估计、臂事件控制、尖锐性与临界无无限簇等长链。 & 约 25--45 页 \\
+91 & Ulam 最长递增子序列定理 & 需 RSK 对应、Young 图形渐近或次可加/变分结构；结论只谈随机排列中的一条最长递增子序列，证明却很深。 & 约 30--60 页 \\
+92 & Erdős--Rényi 随机图巨分量相变 & 分枝过程近似、探索过程、亚临界尾界、超临界存活率、唯一巨分量与剩余图分析组成稳定长证明。 & 约 25--45 页 \\
+93 & Erdős--Kac 定理 & 素因子指示变量近似独立、矩方法/特征函数与截断误差控制形成长证明。 & 约 20--40 页 \\
+94 & 二维离散环面的覆盖时间 & 问题只是“随机走遍所有格点要多久”；精确常数 $4/\pi$ 需 Green 函数、极值局部时间与多尺度分析。 & 约 30--55 页 \\
+95 & Wang 铺砖问题不可判定 & 规则只涉及有限种有色方砖，但证明需要把图灵机的运行过程转化为空间铺砌，整个归约链很长。 & 约 25--50 页 \\
+96 & Hilbert 第十问题不可判定 & Matiyasevich--Davis--Putnam--Robinson 理论把递归可枚举集合转化为丢番图方程，主证明极长。 & 80 页以上 \\
+97 & Cook--Levin 定理 & 陈述可用布尔公式理解，证明需要把任意多项式时间计算转化为局部布尔约束。 & 约 20--35 页 \\
+98 & Conway 生命游戏：指定图案会不会出现？ & 规则完全局部且可视化；通过图灵机模拟把目标图案可达性与停机问题等价起来。 & 约 25--50 页 \\
+99 & 足够强的算术规则系统总有自己判不定的命题 & 题面改为“机械规则能否判定所有整数命题”；完整证明需语法算术化、对角引理与表示定理。 & 约 30--60 页 \\
+100 & 算术系统不能在内部证明自己永不矛盾 & 题面直观为“系统能否给自己开一致性证明”；严格证明需可证明性谓词、Hilbert--Bernays 条件与第二不完备链条。 & 约 25--50 页 \\
+\bottomrule
+\end{longtable}
+\normalsize
+\chapter{参考文献汇总}
+\sloppy
+以下按题号汇总正文所列关键文献，便于集中检索与进一步阅读。
+\section*{整数与数论（第 1--25 题）}
+\begin{description}[style=multiline,leftmargin=16mm,labelwidth=13mm,font=\normalfont\bfseries,itemsep=.45em]
+\item[第 1 题] \textbf{Thue 方程有限性定理}\par A. Thue, \emph{Über Annäherungswerte algebraischer Zahlen}, J. Reine Angew. Math. 135 (1909), 284--305；现代背景可参见 E. Bombieri--W. Gubler, \emph{Heights in Diophantine Geometry}, Cambridge Univ. Press, 2006。
+\item[第 2 题] \textbf{Thue--Mahler 方程有限性}\par K. Mahler, \emph{Zur Approximation algebraischer Zahlen. I}, Math. Ann. 107 (1933), 691--730；\emph{II}, Math. Ann. 108 (1933), 37--55；现代系统叙述可参见 J.-H. Evertse--K. Győry, \emph{Unit Equations in Diophantine Number Theory}, Cambridge Univ. Press, 2015。
+\item[第 3 题] \textbf{Skolem--Mahler--Lech 定理}\par C. Lech, \emph{A note on recurring series}, Ark. Mat. 2 (1953), 417--421；该论文给出通常所称 Skolem--Mahler--Lech 定理的经典完成形式。现代系统叙述可参见 G. Everest et al., \emph{Recurrence Sequences}, AMS, 2003。
+\item[第 4 题] \textbf{四维接吻数等于 24}\par O. R. Musin, \emph{The kissing number in four dimensions}, Ann. of Math. 168(1) (2008), 1--32, \DOI{10.4007/annals.2008.168.1}。
+\item[第 5 题] \textbf{八维最密球堆积}\par M. S. Viazovska, \emph{The sphere packing problem in dimension 8}, Ann. of Math. 185(3) (2017), 991--1015, \DOI{10.4007/annals.2017.185.3.7}。
+\item[第 6 题] \textbf{形如 $x^2+y^4$ 的素数有无穷多个}\par J. Friedlander--H. Iwaniec, \emph{The polynomial $X^2+Y^4$ captures its primes}, Ann. of Math. 148(3) (1998), 945--1040, \DOI{10.2307/121034}。
+\item[第 7 题] \textbf{Erdős--Selfridge 连续整数乘积定理}\par P. Erdős--J. L. Selfridge, \emph{The product of consecutive integers is never a power}, Illinois J. Math. 19(2) (1975), 292--301。
+\item[第 8 题] \textbf{Linnik 最小素数定理}\par U. V. Linnik, \emph{On the least prime in an arithmetic progression. I. The basic theorem}, Rec. Math. [Mat. Sbornik] N.S. 15(57):2 (1944), 139--178；\emph{II. The Deuring--Heilbronn phenomenon}, ibid. 15(57):3 (1944), 347--368。
+\item[第 9 题] \textbf{Dirichlet 算术级数定理}\par G. Lejeune Dirichlet, \emph{Beweis des Satzes, dass jede unbegrenzte arithmetische Progression, deren erstes Glied und Differenz ganze Zahlen ohne gemeinschaftlichen Factor sind, unendlich viele Primzahlen enthält}, Abh. Königl. Preuss. Akad. Wiss. (1837), 45--81；现代教材可参见 Davenport, \emph{Multiplicative Number Theory}。
+\item[第 10 题] \textbf{素数定理}\par J. Hadamard, \emph{Sur la distribution des zéros de la fonction $\zeta(s)$ et ses conséquences arithmétiques}, Bull. Soc. Math. France 24 (1896), 199--220, \DOI{10.24033/bsmf.545}；C.-J. de la Vallée Poussin, \emph{Recherches analytiques sur la théorie des nombres premiers}, Ann. Soc. Sci. Bruxelles 20 (1896), 183--256, 281--362。
+\item[第 11 题] \textbf{Vinogradov 三素数定理}\par I. M. Vinogradov, \emph{Representation of an odd number as the sum of three primes}, C. R. (Dokl.) Acad. Sci. URSS 15 (1937), 291--294；现代背景可参见 R. C. Vaughan, \emph{The Hardy--Littlewood Method}。
+\item[第 12 题] \textbf{三平方定理}\par A.-M. Legendre, \emph{Essai sur la théorie des nombres}, Paris: Duprat, 1798，第三部分专论“三个平方表示”；其第一版中已出现该判据。Gauss 在 \emph{Disquisitiones Arithmeticae} (1801), Arts. 291--292 给出相关二次型理论。现代标准叙述可参见 H. E. Rose, \emph{A Course in Number Theory}。
+\item[第 13 题] \textbf{弱 Goldbach 猜想}\par H. A. Helfgott, \emph{The ternary Goldbach conjecture is true}, arXiv:1312.7748；H. A. Helfgott--D. J. Platt, \emph{Numerical verification of the ternary Goldbach conjecture up to $8.875\times10^{30}$}, Exp. Math. 22 (2013), no. 4, 406--409, \DOI{10.1080/10586458.2013.831742}；Helfgott 的专著稿 \emph{The ternary Goldbach problem} 给出完整长篇版本。
+\item[第 14 题] \textbf{Chen 定理}\par J.-R. Chen, \emph{On the representation of a larger even integer as the sum of a prime and the product of at most two primes}, Sci. Sinica 16 (1973), no. 2, 157--176, \DOI{10.1360/YA1973-16-2-157}。
+\item[第 15 题] \textbf{Fermat 多边形数定理}\par A.-L. Cauchy, \emph{Démonstration du théorème général de Fermat sur les nombres polygones}, Mémoires de la classe des sciences mathématiques et physiques de l'Institut de France, vol. 14（Mémoires des années 1813--1815，印行于 1818）, 177--220；亦见 \emph{Œuvres complètes}, IIe série, t. VI, 320--353。
+\item[第 16 题] \textbf{Mihăilescu 定理（Catalan 猜想）}\par P. Mihăilescu, \emph{Primary cyclotomic units and a proof of Catalan's conjecture}, J. Reine Angew. Math. 572 (2004), 167--195, \DOI{10.1515/crll.2004.048}。
+\item[第 17 题] \textbf{同次高次幂不能形成非平凡三项等差数列}\par H. Darmon--L. Merel, \emph{Winding quotients and some variants of Fermat's Last Theorem}, J. Reine Angew. Math. 490 (1997), 81--100, \DOI{10.1515/crll.1997.490.81}。
+\item[第 18 题] \textbf{Siegel 整点有限性：超椭圆曲线特例}\par C. L. Siegel, \emph{Über einige Anwendungen diophantischer Approximationen}, Abh. Preuß. Akad. Wiss., Phys.-Math. Kl., 1929, Nr. 1, 70 S.；英译与评注见 C. Fuchs--U. Zannier, \emph{On Some Applications of Diophantine Approximations}, 2014, \DOI{10.1007/978-88-7642-520-2}。
+\item[第 19 题] \textbf{Fibonacci 数列中的完全幂}\par Y. Bugeaud--M. Mignotte--S. Siksek, \emph{Classical and modular approaches to exponential Diophantine equations I. Fibonacci and Lucas perfect powers}, Ann. of Math. 163(3) (2006), 969--1018, \DOI{10.4007/annals.2006.163.969}。
+\item[第 20 题] \textbf{广义 Fermat 方程的有限性}\par H. Darmon--A. Granville, \emph{On the equations $z^m=F(x,y)$ and $Ax^p+By^q=Cz^r$}, Bull. London Math. Soc. 27(6) (1995), 513--543, \DOI{10.1112/blms/27.6.513}。
+\item[第 21 题] \textbf{Fermat 最后定理：指数 7}\par G. Lamé, \emph{Mémoire d'analyse indéterminée démontrant que l'équation $x^7+y^7=z^7$ est impossible en nombres entiers}, J. Math. Pures Appl. 5 (1840), 195--211；历史修订与现代整理可参见 P. Ribenboim, \emph{13 Lectures on Fermat's Last Theorem}。
+\item[第 22 题] \textbf{Fermat 最后定理（一般指数）}\par A. Wiles, \emph{Modular elliptic curves and Fermat's Last Theorem}, Ann. of Math. 141(3) (1995), 443--551, \DOI{10.2307/2118559}；R. Taylor--A. Wiles, \emph{Ring-theoretic properties of certain Hecke algebras}, ibid. 141(3) (1995), 553--572, \DOI{10.2307/2118560}。
+\item[第 23 题] \textbf{连续平方和为平方的完全分类}\par W. Ljunggren, \emph{New solution of a problem proposed by E. Lucas}, Norsk Mat. Tidsskr. 34 (1952), 65--72；该文完成 square pyramidal square（Cannonball）问题的经典分类。
+\item[第 24 题] \textbf{Lucas 数列中的完全幂}\par Y. Bugeaud--M. Mignotte--S. Siksek, \emph{Classical and modular approaches to exponential Diophantine equations I. Fibonacci and Lucas perfect powers}, Ann. of Math. 163(3) (2006), 969--1018, \DOI{10.4007/annals.2006.163.969}。
+\item[第 25 题] \textbf{虚二次唯一分解域的完整分类}\par K. Heegner, \emph{Diophantische Analysis und Modulfunktionen}, Math. Z. 56 (1952), 227--253, \DOI{10.1007/BF01174749}；H. M. Stark, \emph{On complex quadratic fields with class number equal to one}, Trans. Amer. Math. Soc. 122 (1966), 112--119, \DOI{10.1090/S0002-9947-1966-0195845-4}；H. M. Stark, \emph{A complete determination of the complex quadratic fields of class-number one}, Michigan Math. J. 14 (1967), 1--27。
+\end{description}
+\section*{组合、图论与整数游戏（第 26--50 题）}
+\begin{description}[style=multiline,leftmargin=16mm,labelwidth=13mm,font=\normalfont\bfseries,itemsep=.45em]
+\item[第 26 题] \textbf{Erdős 差异定理}\par T. Tao, \emph{The Erdős discrepancy problem}, Discrete Analysis 2016:1, 27 pp., \DOI{10.19086/da.609}。
+\item[第 27 题] \textbf{van der Waerden 定理}\par B. L. van der Waerden, \emph{Beweis einer Baudetschen Vermutung}, Nieuw Arch. Wisk. 15 (1927), 212--216；现代教材可参见 R. Graham--B. Rothschild--J. Spencer, \emph{Ramsey Theory}。
+\item[第 28 题] \textbf{Hales--Jewett 定理}\par A. W. Hales--R. I. Jewett, \emph{Regularity and positional games}, Trans. Amer. Math. Soc. 106(2) (1963), 222--229, \DOI{10.2307/1993764}。
+\item[第 29 题] \textbf{Szemerédi 定理}\par E. Szemerédi, \emph{On sets of integers containing $k$ elements in arithmetic progression}, Acta Arith. 27 (1975), 199--245, \DOI{10.4064/aa-27-1-199-245}。
+\item[第 30 题] \textbf{Green--Tao 定理}\par B. Green--T. Tao, \emph{The primes contain arbitrarily long arithmetic progressions}, Ann. of Math. 167(2) (2008), 481--547, \DOI{10.4007/annals.2008.167.481}。
+\item[第 31 题] \textbf{多项式 Szemerédi 定理}\par V. Bergelson--A. Leibman, \emph{Polynomial extensions of van der Waerden's and Szemerédi's theorems}, J. Amer. Math. Soc. 9(3) (1996), 725--753, \DOI{10.1090/S0894-0347-96-00194-4}。
+\item[第 32 题] \textbf{完美分组设计何时存在？}\par P. Keevash, \emph{The existence of designs}, Ann. of Math. 183(2) (2016), 339--422, \DOI{10.4007/annals.2016.183.2.1}。
+\item[第 33 题] \textbf{两两至少重合 $t$ 个元素时，最多能有多少组？}\par R. Ahlswede--L. H. Khachatrian, \emph{The complete intersection theorem for systems of finite sets}, European J. Combin. 18(2) (1997), 125--136, \DOI{10.1006/eujc.1995.0092}。
+\item[第 34 题] \textbf{Kneser 图染色定理}\par L. Lovász, \emph{Kneser's conjecture, chromatic number, and homotopy}, J. Combin. Theory Ser. A 25(3) (1978), 319--324, \DOI{10.1016/0097-3165(78)90022-5}。
+\item[第 35 题] \textbf{四色定理}\par N. Robertson--D. Sanders--P. Seymour--R. Thomas, \emph{The four-colour theorem}, J. Combin. Theory Ser. B 70(1) (1997), 2--44, \DOI{10.1006/jctb.1997.1750}；作者公开的证明与程序/数据入口见 \url{https://thomas.math.gatech.edu/FC/fourcolor.html}。
+\item[第 36 题] \textbf{Kuratowski 平面图判据}\par K. Kuratowski, \emph{Sur le problème des courbes gauches en topologie}, Fund. Math. 15 (1930), 271--283, \DOI{10.4064/fm-15-1-271-283}.
+\item[第 37 题] \textbf{Tutte 哈密顿圈定理}\par W. T. Tutte, \emph{A theorem on planar graphs}, Trans. Amer. Math. Soc. 82(1) (1956), 99--116, \DOI{10.1090/S0002-9947-1956-0081471-8}.
+\item[第 38 题] \textbf{无限多个有限图中，必有一个可由其后某个图通过删点、删边和缩边得到}\par N. Robertson--P. D. Seymour, \emph{Graph Minors. XX. Wagner's conjecture}, J. Combin. Theory Ser. B 92(2) (2004), 325--357, \DOI{10.1016/j.jctb.2004.08.001}.
+\item[第 39 题] \textbf{不含大完全图子式时，需要多少种颜色？}\par N. Robertson--P. Seymour--R. Thomas, \emph{Hadwiger's conjecture for $K_6$-free graphs}, Combinatorica 13(3) (1993), 279--361, \DOI{10.1007/BF01202354}。
+\item[第 40 题] \textbf{Seymour 六流定理}\par P. D. Seymour, \emph{Nowhere-zero 6-flows}, J. Combin. Theory Ser. B 30(2) (1981), 130--135, \DOI{10.1016/0095-8956(81)90058-7}.
+\item[第 41 题] \textbf{大平均度强迫大完全图子式}\par A. V. Kostochka, \emph{Lower bound of the Hadwiger number of graphs by their average degree}, Combinatorica 4(4) (1984), 307--316, \DOI{10.1007/BF02579141}；A. Thomason, \emph{The extremal function for complete minors}, J. Combin. Theory Ser. B 81(2) (2001), 318--338, \DOI{10.1006/jctb.2000.2013}.
+\item[第 42 题] \textbf{Roth 三项等差数列定理}\par K. F. Roth, \emph{On certain sets of integers}, J. London Math. Soc. s1-28(1) (1953), 104--109, \DOI{10.1112/jlms/s1-28.1.104}.
+\item[第 43 题] \textbf{Paris--Harrington 定理}\par J. Paris--L. Harrington, \emph{A mathematical incompleteness in Peano arithmetic}, in J. Barwise (ed.), \emph{Handbook of Mathematical Logic}, Studies in Logic and the Foundations of Mathematics 90, North-Holland (1977), 1133--1142, \DOI{10.1016/S0049-237X(08)71130-3}.
+\item[第 44 题] \textbf{Goodstein 定理}\par R. L. Goodstein, \emph{On the restricted ordinal theorem}, J. Symbolic Logic 9(2) (1944), 33--41, \DOI{10.2307/2268019}；Goodstein 序列对 PA 的独立性见 L. Kirby--J. Paris, \emph{Accessible independence results for Peano arithmetic}, Bull. London Math. Soc. 14(4) (1982), 285--293, \DOI{10.1112/blms/14.4.285}.
+\item[第 45 题] \textbf{Hydra 游戏终止定理}\par L. Kirby--J. Paris, \emph{Accessible independence results for Peano arithmetic}, Bull. London Math. Soc. 14(4) (1982), 285--293, \DOI{10.1112/blms/14.4.285}.
+\item[第 46 题] \textbf{强完美图定理}\par M. Chudnovsky--N. Robertson--P. Seymour--R. Thomas, \emph{The strong perfect graph theorem}, Ann. of Math. 164(1) (2006), 51--229, \DOI{10.4007/annals.2006.164.51}.
+\item[第 47 题] \textbf{何时任意有限染色都必出现同色线性关系？}\par R. Rado, \emph{Studien zur Kombinatorik}, Math. Z. 36 (1933), 424--480；现代系统叙述可参见 N. Hindman--D. Strauss, \emph{Algebra in the Stone--Čech Compactification}, 2nd ed., de Gruyter, 2012。
+\item[第 48 题] \textbf{Hindman 有限和定理}\par N. Hindman, \emph{Finite sums from sequences within cells of a partition of $\mathbb N$}, J. Combin. Theory Ser. A 17(1) (1974), 1--11, \DOI{10.1016/0097-3165(74)90023-5}.
+\item[第 49 题] \textbf{Hajnal--Szemerédi 公平染色定理}\par A. Hajnal--E. Szemerédi, \emph{Proof of a conjecture of P. Erdős}, in P. Erdős--A. Rényi--V. T. Sós (eds.), \emph{Combinatorial Theory and Its Applications II} (Proc. Colloq., Balatonfüred, 1969), North-Holland (1970), 601--623, MR 0297607；现代简化证明与算法版本可参见 Kierstead--Kostochka 等工作。
+\item[第 50 题] \textbf{能否几乎恰好覆盖每个小组合一次？}\par V. Rödl, \emph{On a packing and covering problem}, European J. Combin. 6(1) (1985), 69--78, \DOI{10.1016/S0195-6698(85)80023-8}.
+\end{description}
+\section*{几何、作图与拓扑（第 51--70 题）}
+\begin{description}[style=multiline,leftmargin=16mm,labelwidth=13mm,font=\normalfont\bfseries,itemsep=.45em]
+\item[第 51 题] \textbf{Alexandrov 凸多面体唯一性定理}\par A. D. Alexandrov, \emph{Convex Polyhedra}, Springer Monographs in Mathematics, Springer, Berlin--Heidelberg, English ed. 2005, \DOI{10.1007/b137434}；原俄文版由 Gosudarstv. Izdat. Tekhn.-Teor. Lit., Moscow--Leningrad, 1950 出版。
+\item[第 52 题] \textbf{Poncelet 闭合定理（Porism）}\par P. A. Griffiths--J. Harris, \emph{On Cayley's explicit solution to Poncelet's porism}, L'Enseignement Mathématique (2) 24 (1978), no. 1--2, 31--40；IAS 出版记录与 E-Periodica 数字档案均可追溯该文。
+\item[第 53 题] \textbf{木工尺定理（Carpenter's Rule Theorem）}\par R. Connelly--E. D. Demaine--G. Rote, \emph{Straightening polygonal arcs and convexifying polygonal cycles}, Discrete Comput. Geom. 30(2) (2003), 205--239, \DOI{10.1007/s00454-003-0006-7}.
+\item[第 54 题] \textbf{Alexandrov 凸多面体存在定理}\par A. D. Alexandrov, \emph{Convex Polyhedra}, Springer Monographs in Mathematics, Springer, Berlin--Heidelberg, English ed. 2005, \DOI{10.1007/b137434}；原俄文版 1950。
+\item[第 55 题] \textbf{可作正多边形的完全判据}\par C. F. Gauss, \emph{Disquisitiones Arithmeticae}, Leipzig, 1801, §§365--366；现代代数证明可参见 Dummit--Foote 关于尺规作图与分圆域的章节。
+\item[第 56 题] \textbf{Bellows 定理}\par I. Kh. Sabitov, \emph{The volume of polyhedron as a function of its metric}, Fundam. Prikl. Mat. 2(4) (1996), 1235--1246, MR 1785783；MathNet 记录：\href{https://www.mathnet.ru/eng/fpm195}{fpm195}.
+\item[第 57 题] \textbf{Tarski 化圆为方定理}\par M. Laczkovich, \emph{Equidecomposability and discrepancy; a solution of Tarski's circle-squaring problem}, J. Reine Angew. Math. 404 (1990), 77--117, \DOI{10.1515/crll.1990.404.77}；Ł. Grabowski--A. Máthé--O. Pikhurko, \emph{Measurable circle squaring}, Ann. of Math. 185(2) (2017), 671--710, \DOI{10.4007/annals.2017.185.2.6}.
+\item[第 58 题] \textbf{Steinitz 多面体图定理}\par E. Steinitz, \emph{Polyeder und Raumeinteilungen}, Encyklopädie der mathematischen Wissenschaften, Band III.1.2, Heft 9 (1922), 1--139（稿件注明 1916-08-31 完成；定理通常归功于 Steinitz 1917 年工作）。现代证明可参见 B. Grünbaum, \emph{Convex Polytopes}, 2nd ed., 2003，及 G. M. Ziegler, \emph{Lectures on Polytopes}, Chap. 4。
+\item[第 59 题] \textbf{Koebe 圆堆积定理}\par P. Koebe, \emph{Kontaktprobleme der konformen Abbildung}, Ber. Verh. Sächs. Akad. Wiss. Leipzig, Math.-Phys. Kl. 88 (1936), 141--164；现代系统资料可参见 K. Stephenson, \emph{Introduction to Circle Packing}, Cambridge Univ. Press, 2005。
+\item[第 60 题] \textbf{Dehn--Sydler 等分解判据}\par M. Dehn (1900) 给出必要不变量；J.-P. Sydler, \emph{Conditions nécessaires et suffisantes pour l'équivalence des polyèdres de l'espace euclidien à trois dimensions}, Comment. Math. Helv. 40 (1965/66), 43--80, \DOI{10.1007/BF02564364}。
+\item[第 61 题] \textbf{Jordan 曲线定理}\par Jordan 的原始论述见其 \emph{Cours d'analyse}；严格的早期证明可引 O. Veblen, \emph{Theory on plane curves in non-metrical analysis situs}, Trans. Amer. Math. Soc. 6(1) (1905), 83--98, \DOI{10.1090/S0002-9947-1905-1500697-4}；现代处理可参见 E. Moise, \emph{Geometric Topology in Dimensions 2 and 3}。
+\item[第 62 题] \textbf{Jordan--Schönflies 定理}\par A. Schönflies, \emph{Beiträge zur Theorie der Punktmengen III}, Math. Ann. 62 (1906), 286--328, \DOI{10.1007/BF01449982}；其早期论证历史上存在需后续修补之处，现代严谨证明可参见 E. Moise, \emph{Geometric Topology in Dimensions 2 and 3}。
+\item[第 63 题] \textbf{Borsuk 猜想的高维反例}\par J. Kahn--G. Kalai, \emph{A counterexample to Borsuk's conjecture}, Bull. Amer. Math. Soc. (N.S.) 29(1) (1993), 60--62, \DOI{10.1090/S0273-0979-1993-00398-7}.
+\item[第 64 题] \textbf{Borsuk--Ulam 定理}\par K. Borsuk, \emph{Drei Sätze über die $n$-dimensionale euklidische Sphäre}, Fund. Math. 20 (1933), 177--190, \DOI{10.4064/fm-20-1-177-190}；标准教材可参见 J. Matoušek, \emph{Using the Borsuk--Ulam Theorem}。
+\item[第 65 题] \textbf{Guth--Katz 平面不同距离定理}\par L. Guth--N. H. Katz, \emph{On the Erdős distinct distances problem in the plane}, Ann. of Math. 181(1) (2015), 155--190, \DOI{10.4007/annals.2015.181.1.2}.
+\item[第 66 题] \textbf{球面翻转（Sphere Eversion）}\par S. Smale, \emph{A classification of immersions of the two-sphere}, Trans. Amer. Math. Soc. 90(2) (1959), 281--290, \DOI{10.1090/S0002-9947-1959-0104227-9}.
+\item[第 67 题] \textbf{Banach--Tarski 悖论}\par S. Banach--A. Tarski, \emph{Sur la décomposition des ensembles de points en parties respectivement congruentes}, Fund. Math. 6 (1924), 244--277, \DOI{10.4064/fm-6-1-244-277}；现代教材可参见 S. Wagon, \emph{The Banach--Tarski Paradox}.
+\item[第 68 题] \textbf{三维接吻数等于 12}\par K. Schütte--B. L. van der Waerden (1953) 首次给出 $k(3)=12$ 的完整证明；现代解析路线参见 O. R. Musin, \emph{The kissing problem in three dimensions}, Discrete Comput. Geom. 35(3) (2006), 375--384, \DOI{10.1007/s00454-005-1201-3}.
+\item[第 69 题] \textbf{Kepler 猜想}\par T. C. Hales, \emph{A proof of the Kepler conjecture}, Ann. of Math. 162 (2005), 1065--1185；T. Hales et al., \emph{A formal proof of the Kepler conjecture}, Forum Math. Pi 5 (2017), e2, \DOI{10.1017/fmp.2017.1}.
+\item[第 70 题] \textbf{蜂窝猜想}\par T. C. Hales, \emph{The Honeycomb Conjecture}, Discrete Comput. Geom. 25(1) (2001), 1--22, \DOI{10.1007/s004540010071}。
+\end{description}
+\section*{分析、连续性与超越数（第 71--85 题）}
+\begin{description}[style=multiline,leftmargin=16mm,labelwidth=13mm,font=\normalfont\bfseries,itemsep=.45em]
+\item[第 71 题] \textbf{Gelfond--Schneider 定理}\par A. O. Gelfond, \emph{Sur le septième problème de D. Hilbert}, C. R. Acad. Sci. U.R.S.S. (2) 2 (1934), 1--6；A. O. Gelfond, \emph{Sur le septième problème de Hilbert}, Bull. Acad. Sci. U.R.S.S., sér. VII (1934), 623--634；Th. Schneider, \emph{Transzendenzuntersuchungen periodischer Funktionen I. Transzendenz von Potenzen}, J. Reine Angew. Math. 172 (1935), 65--69；现代背景可参见 A. Baker, \emph{Transcendental Number Theory}.
+\item[第 72 题] \textbf{一个平面集合投影到直线上通常会有多大？}\par J. M. Marstrand, \emph{Some fundamental geometrical properties of plane sets of fractional dimensions}, Proc. London Math. Soc. (3) 4 (1954), 257--302, \DOI{10.1112/plms/s3-4.1.257}；标准教材可参见 P. Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces}。
+\item[第 73 题] \textbf{布朗运动路径何时会自相交}\par A. Dvoretzky--P. Erdős--S. Kakutani, \emph{Double points of paths of Brownian motion in $n$-space}, Acta Sci. Math. Szeged 12 (1950), 75--81；原刊数字档案可由 Szeged 大学 Acta 资料库直接核对；现代背景可参见 Mörters--Peres, \emph{Brownian Motion}.
+\item[第 74 题] \textbf{Roth 代数数逼近定理}\par K. F. Roth, \emph{Rational approximations to algebraic numbers}, Mathematika 2 (1955), no. 1, 1--20, \DOI{10.1112/S0025579300000644}；corrigendum: Mathematika 2 (1955), 168。
+\item[第 75 题] \textbf{Brouwer 不变域定理}\par L. E. J. Brouwer, \emph{Über Abbildung von Mannigfaltigkeiten}, Math. Ann. 71 (1911), no. 1, 97--115, \DOI{10.1007/BF01456931}；现代证明可参见 Hatcher, \emph{Algebraic Topology} 的度理论相关章节。
+\item[第 76 题] \textbf{傅里叶级数几乎处处会收敛吗？}\par L. Carleson, \emph{On convergence and growth of partial sums of Fourier series}, Acta Math. 116 (1966), 135--157, \DOI{10.1007/BF02392815}；现代时频证明可参见 Lacey--Thiele 及 Grafakos 的调和分析教材。
+\item[第 77 题] \textbf{每个没有洞的平面区域，都能“保角”变成圆盘}\par B. Riemann, \emph{Grundlagen für eine allgemeine Theorie der Functionen einer veränderlichen complexen Größe}, Inauguraldissertation, Göttingen, 1851；原始证明使用的 Dirichlet 原理后来需严格化，现代证明可参见 L. Ahlfors, \emph{Complex Analysis} 或 J. B. Conway, \emph{Functions of One Complex Variable}。
+\item[第 78 题] \textbf{一个在整个复平面上解析的非常数函数，最多能永远躲开一个值}\par É. Picard, \emph{Sur une propriété des fonctions entières}, C. R. Acad. Sci. Paris 88 (1879), 1024--1027；法国科学院 Picard 出版目录可直接核对题名、卷次与页码；现代教材可参见 Ahlfors, \emph{Complex Analysis}.
+\item[第 79 题] \textbf{Waring 定理}\par D. Hilbert, \emph{Beweis für die Darstellbarkeit der ganzen Zahlen durch eine feste Anzahl $n$-ter Potenzen (Waringsches Problem)}, Math. Ann. 67 (1909), 281--300, \DOI{10.1007/BF01450405}；解析路线可参见 Vaughan, \emph{The Hardy--Littlewood Method}.
+\item[第 80 题] \textbf{$e$ 的超越性}\par Ch. Hermite, \emph{Sur la fonction exponentielle}, C. R. Acad. Sci. Paris 77 (1873), 18--24, 74--79, 226--233, 285--293；其 1873 年合印本可据 ETH 数字化版本核对，\DOI{10.3931/e-rara-101019}。
+\item[第 81 题] \textbf{$\pi$ 的超越性}\par F. Lindemann, \emph{Über die Zahl $\pi$}, Math. Ann. 20 (1882), 213--225, \DOI{10.1007/BF01446522}；亦见其 1882 年关于 Ludolph 数的短文。
+\item[第 82 题] \textbf{四个奇数 $\zeta$ 值中至少有一个无理}\par W. V. Zudilin, \emph{One of the numbers $\zeta(5),\zeta(7),\zeta(9),\zeta(11)$ is irrational}, Russian Math. Surveys 56 (2001), no. 4, 774--776, \DOI{10.1070/RM2001v056n04ABEH000427}。
+\item[第 83 题] \textbf{$\zeta(3)$ 的无理性}\par R. Apéry, \emph{Irrationalité de $\zeta(2)$ et $\zeta(3)$}, in \emph{Journées Arithmétiques de Luminy}, Astérisque 61 (1979), 11--13；Numdam 稳定记录：\href{https://www.numdam.org/item/AST_1979__61__11_0/}{AST\_1979\_\_61\_\_11\_0}；完整现代讲解可参见 van der Poorten, \emph{A proof that Euler missed... Apéry's proof of the irrationality of $\zeta(3)$}.
+\item[第 84 题] \textbf{素数定理的初等证明路线}\par A. Selberg, \emph{An elementary proof of the prime-number theorem}, Ann. of Math. 50 (1949), no. 2, 305--313, \DOI{10.2307/1969455}；P. Erdős, \emph{On a new method in elementary number theory which leads to an elementary proof of the prime number theorem}, Proc. Natl. Acad. Sci. USA 35 (1949), 374--384。
+\item[第 85 题] \textbf{素数有界间隔定理}\par Y. Zhang, \emph{Bounded gaps between primes}, Ann. of Math. 179 (2014), no. 3, 1121--1174, \DOI{10.4007/annals.2014.179.3.7}；J. Maynard, \emph{Small gaps between primes}, Ann. of Math. 181 (2015), no. 1, 383--413, \DOI{10.4007/annals.2015.181.1.7}。
+\end{description}
+\section*{概率、算法与逻辑（第 86--100 题）}
+\begin{description}[style=multiline,leftmargin=16mm,labelwidth=13mm,font=\normalfont\bfseries,itemsep=.45em]
+\item[第 86 题] \textbf{随机图染色数的渐近公式}\par B. Bollobás, \emph{The chromatic number of random graphs}, Combinatorica 8(1) (1988), 49--55, \DOI{10.1007/BF02122551}；亦可参见 B. Bollobás, \emph{Random Graphs}.
+\item[第 87 题] \textbf{随机图过程中的 Hamilton 圈出现时刻}\par M. Ajtai--J. Komlós--E. Szemerédi, \emph{First occurrence of Hamilton cycles in random graphs}, in \emph{Cycles in Graphs} (Burnaby, B.C., 1982), North-Holland Math. Stud. 115 (1985), 173--178, \DOI{10.1016/S0304-0208(08)73007-X}；B. Bollobás 亦给出独立的击中时刻证明。
+\item[第 88 题] \textbf{布朗运动前沿维数定理}\par G. F. Lawler--O. Schramm--W. Werner, \emph{The dimension of the planar Brownian frontier is $4/3$}, Math. Res. Lett. 8 (2001), 401--411；严格证明依赖同作者关于 Brownian intersection exponents 与 SLE 的系列论文。
+\item[第 89 题] \textbf{随机游走的迭代对数律}\par P. Hartman--A. Wintner, \emph{On the law of the iterated logarithm}, Amer. J. Math. 63(1) (1941), 169--176, \DOI{10.2307/2371287}；随机游走特例亦可由 Kolmogorov/Hartman--Wintner LIL 推出。
+\item[第 90 题] \textbf{Harris--Kesten 临界概率定理}\par T. E. Harris, \emph{A lower bound for the critical probability in a certain percolation process}, Proc. Cambridge Philos. Soc. 56 (1960), 13--20；H. Kesten, \emph{The critical probability of bond percolation on the square lattice equals $1/2$}, Comm. Math. Phys. 74(1) (1980), 41--59, \DOI{10.1007/BF01197577}。
+\item[第 91 题] \textbf{Ulam 最长递增子序列定理}\par B. F. Logan--L. A. Shepp, \emph{A variational problem for random Young tableaux}, Adv. Math. 26(2) (1977), 206--222, \DOI{10.1016/0001-8708(77)90030-5}；A. M. Vershik--S. V. Kerov, \emph{Asymptotics of the Plancherel measure of the symmetric group and the limiting form of Young tableaux}, Dokl. Akad. Nauk SSSR 233(6) (1977), 1024--1027；English transl. Soviet Math. Dokl. 18 (1977), 527--531。
+\item[第 92 题] \textbf{Erdős--Rényi 随机图巨分量相变}\par P. Erdős--A. Rényi, \emph{On the evolution of random graphs}, Magyar Tud. Akad. Mat. Kutató Int. Közl. 5 (1960), 17--61；现代完整处理可参见 S. Janson--T. Łuczak--A. Ruciński, \emph{Random Graphs}, Wiley, 2000。
+\item[第 93 题] \textbf{Erdős--Kac 定理}\par P. Erdős--M. Kac, \emph{The Gaussian law of errors in the theory of additive number theoretic functions}, Amer. J. Math. 62(1) (1940), 738--742, \DOI{10.2307/2371483}；现代系统资料可参见 P. D. T. A. Elliott, \emph{Probabilistic Number Theory}.
+\item[第 94 题] \textbf{二维离散环面的覆盖时间}\par A. Dembo--Y. Peres--J. Rosen--O. Zeitouni, \emph{Cover times for Brownian motion and random walks in two dimensions}, Ann. of Math. 160(2) (2004), 433--464, \DOI{10.4007/annals.2004.160.433}。
+\item[第 95 题] \textbf{Wang 铺砖问题不可判定}\par R. Berger, \emph{The Undecidability of the Domino Problem}, Memoirs of the American Mathematical Society 66 (1966), 72 pp., \DOI{10.1090/memo/0066}；H. Wang, \emph{Proving theorems by pattern recognition II}, Bell System Tech. J. 40 (1961), 1--41。
+\item[第 96 题] \textbf{Hilbert 第十问题不可判定}\par Yu. V. Matiyasevich, \emph{The Diophantineness of enumerable sets}, Dokl. Akad. Nauk SSSR 191(2) (1970), 279--282；英文译文 Soviet Math. Dokl. 11 (1970), 354--358。现代完整路线可参见 M. Davis--Yu. Matiyasevich--J. Robinson 关于 Hilbert 第十问题的综述。
+\item[第 97 题] \textbf{Cook--Levin 定理}\par S. A. Cook, \emph{The complexity of theorem-proving procedures}, Proc. 3rd Annual ACM Symposium on Theory of Computing (1971), 151--158, \DOI{10.1145/800157.805047}；L. A. Levin, \emph{Universal sequential search problems}, Problems Inform. Transmission 9 (1973), 265--266。
+\item[第 98 题] \textbf{Conway 生命游戏：指定图案会不会出现？}\par E. R. Berlekamp--J. H. Conway--R. K. Guy, \emph{Winning Ways for your Mathematical Plays}, Vol. 2（生命游戏的计算通用性背景）；P. Rendell, \emph{Turing Machine Universality of the Game of Life}, Springer, 2016（显式图灵机模拟）。
+\item[第 99 题] \textbf{足够强的算术规则系统，总有自己判不定的算术命题}\par K. Gödel, \emph{Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I}, Monatsh. Math. Phys. 38(1) (1931), 173--198, \DOI{10.1007/BF01700692}；J. B. Rosser, \emph{Extensions of some theorems of Gödel and Church}, J. Symbolic Logic 1(3) (1936), 87--91, \DOI{10.2307/2269028}。
+\item[第 100 题] \textbf{这样的算术系统不能在内部证明“我永远不会推出矛盾”}\par K. Gödel, \emph{Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I}, Monatsh. Math. Phys. 38(1) (1931), 173--198, \DOI{10.1007/BF01700692}；M. H. Löb, \emph{Solution of a problem of Leon Henkin}, J. Symbolic Logic 20(2) (1955), 115--118, \DOI{10.2307/2266895}；现代系统叙述可参见 P. Hájek--P. Pudlák, \emph{Metamathematics of First-Order Arithmetic}。
+\end{description}
+\normalsize
+\fussy
+\chapter{题名索引}
+\small
+\begin{longtable}{>{\raggedleft\arraybackslash}p{8mm} p{64mm} >{\raggedleft\arraybackslash}p{8mm} p{64mm}}
+\toprule \textbf{题号}&\textbf{题名}&\textbf{题号}&\textbf{题名}\\\\ \midrule\endfirsthead
+\toprule \textbf{题号}&\textbf{题名}&\textbf{题号}&\textbf{题名}\\\\ \midrule\endhead
+1 & Thue 方程有限性定理\hfill{\scriptsize p.~\pageref{prob:1}} & 51 & Alexandrov 凸多面体唯一性定理\hfill{\scriptsize p.~\pageref{prob:51}} \\
+2 & Thue--Mahler 方程有限性\hfill{\scriptsize p.~\pageref{prob:2}} & 52 & Poncelet 闭合定理（Porism）\hfill{\scriptsize p.~\pageref{prob:52}} \\
+3 & Skolem--Mahler--Lech 定理\hfill{\scriptsize p.~\pageref{prob:3}} & 53 & 木工尺定理（Carpenter's Rule Theorem）\hfill{\scriptsize p.~\pageref{prob:53}} \\
+4 & 四维接吻数等于 24\hfill{\scriptsize p.~\pageref{prob:4}} & 54 & Alexandrov 凸多面体存在定理\hfill{\scriptsize p.~\pageref{prob:54}} \\
+5 & 八维最密球堆积\hfill{\scriptsize p.~\pageref{prob:5}} & 55 & 可作正多边形的完全判据\hfill{\scriptsize p.~\pageref{prob:55}} \\
+6 & 形如 $x^2+y^4$ 的素数有无穷多个\hfill{\scriptsize p.~\pageref{prob:6}} & 56 & Bellows 定理\hfill{\scriptsize p.~\pageref{prob:56}} \\
+7 & Erdős--Selfridge 连续整数乘积定理\hfill{\scriptsize p.~\pageref{prob:7}} & 57 & Tarski 化圆为方定理\hfill{\scriptsize p.~\pageref{prob:57}} \\
+8 & Linnik 最小素数定理\hfill{\scriptsize p.~\pageref{prob:8}} & 58 & Steinitz 多面体图定理\hfill{\scriptsize p.~\pageref{prob:58}} \\
+9 & Dirichlet 算术级数定理\hfill{\scriptsize p.~\pageref{prob:9}} & 59 & Koebe 圆堆积定理\hfill{\scriptsize p.~\pageref{prob:59}} \\
+10 & 素数定理\hfill{\scriptsize p.~\pageref{prob:10}} & 60 & Dehn--Sydler 等分解判据\hfill{\scriptsize p.~\pageref{prob:60}} \\
+11 & Vinogradov 三素数定理\hfill{\scriptsize p.~\pageref{prob:11}} & 61 & Jordan 曲线定理\hfill{\scriptsize p.~\pageref{prob:61}} \\
+12 & 三平方定理\hfill{\scriptsize p.~\pageref{prob:12}} & 62 & Jordan--Schönflies 定理\hfill{\scriptsize p.~\pageref{prob:62}} \\
+13 & 弱 Goldbach 猜想\hfill{\scriptsize p.~\pageref{prob:13}} & 63 & Borsuk 猜想的高维反例\hfill{\scriptsize p.~\pageref{prob:63}} \\
+14 & Chen 定理\hfill{\scriptsize p.~\pageref{prob:14}} & 64 & Borsuk--Ulam 定理\hfill{\scriptsize p.~\pageref{prob:64}} \\
+15 & Fermat 多边形数定理\hfill{\scriptsize p.~\pageref{prob:15}} & 65 & Guth--Katz 平面不同距离定理\hfill{\scriptsize p.~\pageref{prob:65}} \\
+16 & Mihăilescu 定理（Catalan 猜想）\hfill{\scriptsize p.~\pageref{prob:16}} & 66 & 球面翻转（Sphere Eversion）\hfill{\scriptsize p.~\pageref{prob:66}} \\
+17 & 同次高次幂不能形成非平凡三项等差数列\hfill{\scriptsize p.~\pageref{prob:17}} & 67 & Banach--Tarski 悖论\hfill{\scriptsize p.~\pageref{prob:67}} \\
+18 & Siegel 整点有限性：超椭圆曲线特例\hfill{\scriptsize p.~\pageref{prob:18}} & 68 & 三维接吻数等于 12\hfill{\scriptsize p.~\pageref{prob:68}} \\
+19 & Fibonacci 数列中的完全幂\hfill{\scriptsize p.~\pageref{prob:19}} & 69 & Kepler 猜想\hfill{\scriptsize p.~\pageref{prob:69}} \\
+20 & 广义 Fermat 方程的有限性\hfill{\scriptsize p.~\pageref{prob:20}} & 70 & 蜂窝猜想\hfill{\scriptsize p.~\pageref{prob:70}} \\
+21 & Fermat 最后定理：指数 7\hfill{\scriptsize p.~\pageref{prob:21}} & 71 & Gelfond--Schneider 定理\hfill{\scriptsize p.~\pageref{prob:71}} \\
+22 & Fermat 最后定理（一般指数）\hfill{\scriptsize p.~\pageref{prob:22}} & 72 & 一个平面集合投影到直线上通常会有多大？\hfill{\scriptsize p.~\pageref{prob:72}} \\
+23 & 连续平方和为平方的完全分类\hfill{\scriptsize p.~\pageref{prob:23}} & 73 & 布朗运动路径何时会自相交\hfill{\scriptsize p.~\pageref{prob:73}} \\
+24 & Lucas 数列中的完全幂\hfill{\scriptsize p.~\pageref{prob:24}} & 74 & Roth 代数数逼近定理\hfill{\scriptsize p.~\pageref{prob:74}} \\
+25 & 虚二次唯一分解域的完整分类\hfill{\scriptsize p.~\pageref{prob:25}} & 75 & Brouwer 不变域定理\hfill{\scriptsize p.~\pageref{prob:75}} \\
+26 & Erdős 差异定理\hfill{\scriptsize p.~\pageref{prob:26}} & 76 & 傅里叶级数几乎处处会收敛吗？\hfill{\scriptsize p.~\pageref{prob:76}} \\
+27 & van der Waerden 定理\hfill{\scriptsize p.~\pageref{prob:27}} & 77 & 每个没有洞的平面区域，都能“保角”变成圆盘\hfill{\scriptsize p.~\pageref{prob:77}} \\
+28 & Hales--Jewett 定理\hfill{\scriptsize p.~\pageref{prob:28}} & 78 & 一个在整个复平面上解析的非常数函数，最多能永远躲开一个值\hfill{\scriptsize p.~\pageref{prob:78}} \\
+29 & Szemerédi 定理\hfill{\scriptsize p.~\pageref{prob:29}} & 79 & Waring 定理\hfill{\scriptsize p.~\pageref{prob:79}} \\
+30 & Green--Tao 定理\hfill{\scriptsize p.~\pageref{prob:30}} & 80 & $e$ 的超越性\hfill{\scriptsize p.~\pageref{prob:80}} \\
+31 & 多项式 Szemerédi 定理\hfill{\scriptsize p.~\pageref{prob:31}} & 81 & $\pi$ 的超越性\hfill{\scriptsize p.~\pageref{prob:81}} \\
+32 & 完美分组设计何时存在？\hfill{\scriptsize p.~\pageref{prob:32}} & 82 & 四个奇数 $\zeta$ 值中至少有一个无理\hfill{\scriptsize p.~\pageref{prob:82}} \\
+33 & 两两至少重合 $t$ 个元素时，最多能有多少组？\hfill{\scriptsize p.~\pageref{prob:33}} & 83 & $\zeta(3)$ 的无理性\hfill{\scriptsize p.~\pageref{prob:83}} \\
+34 & Kneser 图染色定理\hfill{\scriptsize p.~\pageref{prob:34}} & 84 & 素数定理的初等证明路线\hfill{\scriptsize p.~\pageref{prob:84}} \\
+35 & 四色定理\hfill{\scriptsize p.~\pageref{prob:35}} & 85 & 素数有界间隔定理\hfill{\scriptsize p.~\pageref{prob:85}} \\
+36 & Kuratowski 平面图判据\hfill{\scriptsize p.~\pageref{prob:36}} & 86 & 随机图染色数的渐近公式\hfill{\scriptsize p.~\pageref{prob:86}} \\
+37 & Tutte 哈密顿圈定理\hfill{\scriptsize p.~\pageref{prob:37}} & 87 & 随机图过程中的 Hamilton 圈出现时刻\hfill{\scriptsize p.~\pageref{prob:87}} \\
+38 & 无限多个有限图中，必有一个可由其后某个图通过删点、删边和缩边得到\hfill{\scriptsize p.~\pageref{prob:38}} & 88 & 布朗运动前沿维数定理\hfill{\scriptsize p.~\pageref{prob:88}} \\
+39 & 不含大完全图子式时，需要多少种颜色？\hfill{\scriptsize p.~\pageref{prob:39}} & 89 & 随机游走的迭代对数律\hfill{\scriptsize p.~\pageref{prob:89}} \\
+40 & Seymour 六流定理\hfill{\scriptsize p.~\pageref{prob:40}} & 90 & Harris--Kesten 临界概率定理\hfill{\scriptsize p.~\pageref{prob:90}} \\
+41 & 大平均度强迫大完全图子式\hfill{\scriptsize p.~\pageref{prob:41}} & 91 & Ulam 最长递增子序列定理\hfill{\scriptsize p.~\pageref{prob:91}} \\
+42 & Roth 三项等差数列定理\hfill{\scriptsize p.~\pageref{prob:42}} & 92 & Erdős--Rényi 随机图巨分量相变\hfill{\scriptsize p.~\pageref{prob:92}} \\
+43 & Paris--Harrington 定理\hfill{\scriptsize p.~\pageref{prob:43}} & 93 & Erdős--Kac 定理\hfill{\scriptsize p.~\pageref{prob:93}} \\
+44 & Goodstein 定理\hfill{\scriptsize p.~\pageref{prob:44}} & 94 & 二维离散环面的覆盖时间\hfill{\scriptsize p.~\pageref{prob:94}} \\
+45 & Hydra 游戏终止定理\hfill{\scriptsize p.~\pageref{prob:45}} & 95 & Wang 铺砖问题不可判定\hfill{\scriptsize p.~\pageref{prob:95}} \\
+46 & 强完美图定理\hfill{\scriptsize p.~\pageref{prob:46}} & 96 & Hilbert 第十问题不可判定\hfill{\scriptsize p.~\pageref{prob:96}} \\
+47 & 何时任意有限染色都必出现同色线性关系？\hfill{\scriptsize p.~\pageref{prob:47}} & 97 & Cook--Levin 定理\hfill{\scriptsize p.~\pageref{prob:97}} \\
+48 & Hindman 有限和定理\hfill{\scriptsize p.~\pageref{prob:48}} & 98 & Conway 生命游戏：指定图案会不会出现？\hfill{\scriptsize p.~\pageref{prob:98}} \\
+49 & Hajnal--Szemerédi 公平染色定理\hfill{\scriptsize p.~\pageref{prob:49}} & 99 & 足够强的算术规则系统，总有自己判不定的算术命题\hfill{\scriptsize p.~\pageref{prob:99}} \\
+50 & 能否几乎恰好覆盖每个小组合一次？\hfill{\scriptsize p.~\pageref{prob:50}} & 100 & 这样的算术系统不能在内部证明“我永远不会推出矛盾”\hfill{\scriptsize p.~\pageref{prob:100}} \\
+\bottomrule
+\end{longtable}
+\normalsize
+\chapter{人名索引}
+本索引采用“人名—相关题号（正文页码）”的形式，优先收录出现在题名、证明路线或关键文献中的核心人物；页码由正文题目标签自动生成，避免后续排版调整造成手工页码失配。
+\begin{longtable}{p{48mm}p{98mm}}
+\toprule \textbf{人名} & \textbf{相关题号与页码} \\\\ \midrule\endfirsthead
+\toprule \textbf{人名} & \textbf{相关题号与页码} \\\\ \midrule\endhead
+Ahlswede & 33（p.~\pageref{prob:33}） \\
+Alexandrov & 51（p.~\pageref{prob:51}）, 54（p.~\pageref{prob:54}） \\
+Apéry & 83（p.~\pageref{prob:83}） \\
+Baker & 25（p.~\pageref{prob:25}） \\
+Banach & 67（p.~\pageref{prob:67}） \\
+Berger & 95（p.~\pageref{prob:95}） \\
+Bollobás & 86（p.~\pageref{prob:86}） \\
+Borsuk & 63（p.~\pageref{prob:63}）, 64（p.~\pageref{prob:64}） \\
+Carleson & 76（p.~\pageref{prob:76}） \\
+Chen Jingrun & 14（p.~\pageref{prob:14}） \\
+Connelly & 53（p.~\pageref{prob:53}） \\
+Conway & 98（p.~\pageref{prob:98}） \\
+Cook & 97（p.~\pageref{prob:97}） \\
+Darmon & 17（p.~\pageref{prob:17}）, 20（p.~\pageref{prob:20}） \\
+Davis & 96（p.~\pageref{prob:96}） \\
+Demaine & 53（p.~\pageref{prob:53}） \\
+Dirichlet & 9（p.~\pageref{prob:9}） \\
+Erdős & 7（p.~\pageref{prob:7}）, 26（p.~\pageref{prob:26}）, 84（p.~\pageref{prob:84}）, 92（p.~\pageref{prob:92}）, 93（p.~\pageref{prob:93}） \\
+Fermat & 15（p.~\pageref{prob:15}）, 21（p.~\pageref{prob:21}）, 22（p.~\pageref{prob:22}） \\
+Friedlander & 6（p.~\pageref{prob:6}） \\
+Gauss & 55（p.~\pageref{prob:55}） \\
+Gelfond & 71（p.~\pageref{prob:71}） \\
+Goodstein & 44（p.~\pageref{prob:44}） \\
+Green & 30（p.~\pageref{prob:30}） \\
+Guth & 65（p.~\pageref{prob:65}） \\
+Gödel & 99（p.~\pageref{prob:99}）, 100（p.~\pageref{prob:100}） \\
+Hajnal & 49（p.~\pageref{prob:49}） \\
+Hales & 28（p.~\pageref{prob:28}）, 69（p.~\pageref{prob:69}）, 70（p.~\pageref{prob:70}） \\
+Harrington & 43（p.~\pageref{prob:43}） \\
+Heegner & 25（p.~\pageref{prob:25}） \\
+Helfgott & 13（p.~\pageref{prob:13}） \\
+Hermite & 80（p.~\pageref{prob:80}） \\
+Hindman & 48（p.~\pageref{prob:48}） \\
+Iwaniec & 6（p.~\pageref{prob:6}） \\
+Jewett & 28（p.~\pageref{prob:28}） \\
+Jordan & 61（p.~\pageref{prob:61}）, 62（p.~\pageref{prob:62}） \\
+Kac & 93（p.~\pageref{prob:93}） \\
+Katz & 65（p.~\pageref{prob:65}） \\
+Keevash & 32（p.~\pageref{prob:32}） \\
+Kesten & 90（p.~\pageref{prob:90}） \\
+Khachatrian & 33（p.~\pageref{prob:33}） \\
+Kirby & 45（p.~\pageref{prob:45}） \\
+Kneser & 34（p.~\pageref{prob:34}） \\
+Koebe & 59（p.~\pageref{prob:59}） \\
+Komlós & 87（p.~\pageref{prob:87}） \\
+Kostochka & 41（p.~\pageref{prob:41}） \\
+Kuratowski & 36（p.~\pageref{prob:36}） \\
+Laczkovich & 57（p.~\pageref{prob:57}） \\
+Lech & 3（p.~\pageref{prob:3}） \\
+Legendre & 12（p.~\pageref{prob:12}） \\
+Levin & 97（p.~\pageref{prob:97}） \\
+Lindemann & 81（p.~\pageref{prob:81}） \\
+Linnik & 8（p.~\pageref{prob:8}） \\
+Lovász & 34（p.~\pageref{prob:34}） \\
+Löb & 100（p.~\pageref{prob:100}） \\
+Mahler & 2（p.~\pageref{prob:2}）, 3（p.~\pageref{prob:3}） \\
+Marstrand & 72（p.~\pageref{prob:72}） \\
+Matiyasevich & 96（p.~\pageref{prob:96}） \\
+Maynard & 85（p.~\pageref{prob:85}） \\
+Merel & 17（p.~\pageref{prob:17}） \\
+Mihăilescu & 16（p.~\pageref{prob:16}） \\
+Musin & 4（p.~\pageref{prob:4}） \\
+Paris & 43（p.~\pageref{prob:43}） \\
+Picard & 78（p.~\pageref{prob:78}） \\
+Poncelet & 52（p.~\pageref{prob:52}） \\
+Putnam & 96（p.~\pageref{prob:96}） \\
+Rado & 47（p.~\pageref{prob:47}） \\
+Riemann & 77（p.~\pageref{prob:77}） \\
+Robertson & 38（p.~\pageref{prob:38}） \\
+Robinson & 96（p.~\pageref{prob:96}） \\
+Rosser & 99（p.~\pageref{prob:99}） \\
+Rote & 53（p.~\pageref{prob:53}） \\
+Roth & 42（p.~\pageref{prob:42}）, 74（p.~\pageref{prob:74}） \\
+Rényi & 92（p.~\pageref{prob:92}） \\
+Rödl & 50（p.~\pageref{prob:50}） \\
+Sabitov & 56（p.~\pageref{prob:56}） \\
+Schneider & 71（p.~\pageref{prob:71}） \\
+Schönflies & 62（p.~\pageref{prob:62}） \\
+Selberg & 84（p.~\pageref{prob:84}） \\
+Selfridge & 7（p.~\pageref{prob:7}） \\
+Seymour & 38（p.~\pageref{prob:38}）, 40（p.~\pageref{prob:40}） \\
+Siegel & 18（p.~\pageref{prob:18}） \\
+Smale & 66（p.~\pageref{prob:66}） \\
+Stark & 25（p.~\pageref{prob:25}） \\
+Steinitz & 58（p.~\pageref{prob:58}） \\
+Sydler & 60（p.~\pageref{prob:60}） \\
+Szemerédi & 29（p.~\pageref{prob:29}）, 31（p.~\pageref{prob:31}）, 49（p.~\pageref{prob:49}） \\
+Tao & 26（p.~\pageref{prob:26}）, 30（p.~\pageref{prob:30}） \\
+Tarski & 57（p.~\pageref{prob:57}） \\
+Taylor & 22（p.~\pageref{prob:22}） \\
+Thomason & 41（p.~\pageref{prob:41}） \\
+Thue & 1（p.~\pageref{prob:1}）, 2（p.~\pageref{prob:2}） \\
+Tutte & 37（p.~\pageref{prob:37}） \\
+Ulam & 64（p.~\pageref{prob:64}）, 91（p.~\pageref{prob:91}） \\
+van der Waerden & 27（p.~\pageref{prob:27}） \\
+Viazovska & 5（p.~\pageref{prob:5}） \\
+Vinogradov & 11（p.~\pageref{prob:11}） \\
+Wang, Hao & 95（p.~\pageref{prob:95}） \\
+Wantzel & 55（p.~\pageref{prob:55}） \\
+Waring & 79（p.~\pageref{prob:79}） \\
+Wiles & 22（p.~\pageref{prob:22}） \\
+Zhang, Yitang & 85（p.~\pageref{prob:85}） \\
+Zudilin & 82（p.~\pageref{prob:82}） \\
+\bottomrule
+\end{longtable}
+\chapter{术语索引与速查}
+本表只给出术语在本书中的相关题号，目的在于帮助读者快速定位；它不是独立的术语词典，严格定义仍以对应题目的题面与备注为准。
+\begin{longtable}{p{50mm}p{96mm}}
+\toprule \textbf{术语} & \textbf{相关题号} \\\\ \midrule\endfirsthead
+\toprule \textbf{术语} & \textbf{相关题号} \\\\ \midrule\endhead
+$S$-单位 & 2 \\
+Borel 集 & 72 \\
+布朗运动 & 73, 88 \\
+Dehn 不变量 & 60 \\
+Gödel 编码 & 99, 100 \\
+Hausdorff 维数 & 72, 88 \\
+Hilbert--Bernays--Löb 条件 & 100 \\
+NP-完全 & 97 \\
+Ramsey 理论 & 27, 28, 43, 47, 48 \\
+上密度 & 29, 31, 42 \\
+不可判定性 & 43--45（不可证性相关）, 95, 96, 98, 99 \\
+不可测集合 & 67（并参见 57 的可测改进说明） \\
+丢番图方程 & 1, 2, 7, 16--25, 74, 96 \\
+以高概率（w.h.p.） & 86, 87, 92 \\
+依概率收敛 & 91, 94 \\
+保角映射 & 77, 88（相关背景） \\
+几乎处处 & 76 \\
+几乎必然（a.s.） & 73, 88--90 \\
+可证明性谓词 & 100 \\
+图子式（minor） & 38, 39, 41 \\
+圆法 & 11, 13, 79 \\
+完全交叉定理 & 33 \\
+接吻数 & 4, 68 \\
+无理数 & 82, 83 \\
+有限和定理 & 48 \\
+椭圆曲线 & 20, 22, 23, 52 \\
+模形式 & 17, 22, 30（相关工具）, 85（筛法背景） \\
+正则同伦 & 66 \\
+球堆积 & 5, 69 \\
+筛法 & 6, 8, 13, 14, 30, 85 \\
+类数 & 25 \\
+组合设计 & 32, 50 \\
+覆盖时间 & 94 \\
+计算机辅助证明 & 35, 69 \\
+超越数 & 71, 80, 81 \\
+选择公理 & 57, 67 \\
+递归可公理化 & 99, 100 \\
+随机图 & 86, 87, 92 \\
+\bottomrule
+\end{longtable}
+
+\end{document}
