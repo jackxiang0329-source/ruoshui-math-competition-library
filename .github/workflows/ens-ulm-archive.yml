@@ -1,0 +1,64 @@
+name: Archive ENS Ulm math lecture PDFs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ens-ulm-archive.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ens-ulm-private-course-mirror
+  cancel-in-progress: false
+
+jobs:
+  download:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Check out private repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          fetch-depth: 1
+
+      - name: Install Python dependencies
+        run: python -m pip install --disable-pip-version-check requests beautifulsoup4
+
+      - name: Discover and download official PDFs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/ens_ulm_pdfs.py --max-pages 12 --max-file-mb 90 --max-total-mb 1024
+
+      - name: Commit validated PDFs and provenance index
+        shell: bash
+        run: |
+          set -euo pipefail
+          DEST="外部数学资料/ENS_巴黎高师数学讲义"
+          test -f "$DEST/index.csv"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$DEST"
+          if git diff --cached --quiet; then
+            echo "Archive already up-to-date."
+          else
+            git commit -m "data: archive ENS Ulm course PDFs and verified source index"
+            git push origin HEAD:main
+          fi
+
+      - name: Report saved PDF count
+        shell: bash
+        run: |
+          python - <<'PY'
+          import csv
+          from pathlib import Path
+          path = Path("外部数学资料/ENS_巴黎高师数学讲义/index.csv")
+          rows = list(csv.DictReader(path.open(encoding="utf-8-sig", newline="")))
+          print("Listed:", len(rows))
+          print("Downloaded or existing:", sum(x["status"] in ("downloaded", "existing") for x in rows))
+          print("Skipped:", sum(x["status"] == "skipped" for x in rows))
+          PY
