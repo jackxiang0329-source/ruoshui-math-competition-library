@@ -2,6 +2,14 @@
 
 已修复旧版 `run_ens_archive_windows.ps1` 的 PowerShell 5.1 原生程序标准错误输出导致中断的问题，并增加执行日志、依赖检查、自动安装以及双击启动器。
 
+## 2026-10-24 实际诊断结论
+
+Windows 11 / PowerShell 5.1 的实机报告确认：Git、GitHub CLI、Python、winget 全部存在；GitHub 主页返回 HTTP 200；但 ENS 数学官网根目录和讲义目录均超时。原诊断中 `gh.exe --version` 的 -1 退出码，是 `Select-Object -First 2` 过早关闭 gh 标准输出造成的假象，已修复，不代表 gh 安装损坏。
+
+因此应**首先定位 ENS 网络/DNS/IPv6 问题**。诊断更新版会显示 DNS 解析结果与强制 IPv4 的 HTTPS 检测。归档程序新增 `--ipv4` 选项，Windows 一键程序会优先强制 IPv4。如果强制 IPv4 仍超时，请勿反复重新安装 Git/Python/gh；应检查 ENS 服务是否恢复、网络环境是否能连通，或稍后重试。官网仍在官方课程目录中被引用，当前并无充分依据声称永久关停。
+
+在 ENS 服务无法连通、无法核验 robots.txt 时，归档脚本会明确停止（不抓取/不推送 PDF），并保留日志。
+
 ## 运行失败时优先执行诊断（2026-10-24 增补）
 
 先把下面两份文件保存到和原启动器相同的文件夹，再双击 **diagnose_ens_windows.cmd**：
