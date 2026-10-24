@@ -100,7 +100,7 @@ try {
         Run 'git' @('sparse-checkout','set','scripts',$Target) 'Select archive folders'
         Run 'git' @('config','core.quotepath','false') 'Set Unicode filename support'
         Invoke-Python $Python @('-m','pip','install','--user','requests','beautifulsoup4') 'Install Python packages'
-        Invoke-Python $Python @('scripts/ens_ulm_pdfs.py','--max-pages','12','--max-file-mb','90','--max-total-mb','1024') 'Fetch and verify ENS PDFs'
+        Invoke-Python $Python @('scripts/ens_ulm_pdfs.py','--ipv4','--max-pages','12','--max-file-mb','90','--max-total-mb','1024') 'Fetch and verify ENS PDFs (IPv4)'
 
         Run 'git' @('add','--',$Target) 'Stage ENS archive'
         & git diff --cached --quiet
@@ -124,6 +124,8 @@ try {
     Write-Host ("ERROR: " + $_.Exception.Message) -ForegroundColor Red
     Write-Host "Log file: $Log" -ForegroundColor Yellow
     Write-Host "If there is a downloaded copy, it remains here: $Work"
+    Write-Host 'If ENS timed out: your GitHub access can be fine while the ENS server/network is unreachable.' -ForegroundColor Yellow
+    Write-Host 'Check DNS and forced IPv4 with diagnose_ens_windows.cmd. No upload occurs without PDFs.' -ForegroundColor Yellow
     Write-Host 'Official site: https://www.math.ens.psl.eu/lenseignement/polycopies-de-cours/'
     exit 1
 } finally {
