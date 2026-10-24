@@ -2,6 +2,15 @@
 
 已修复旧版 `run_ens_archive_windows.ps1` 的 PowerShell 5.1 原生程序标准错误输出导致中断的问题，并增加执行日志、依赖检查、自动安装以及双击启动器。
 
+## 运行失败时优先执行诊断（2026-10-24 增补）
+
+先把下面两份文件保存到和原启动器相同的文件夹，再双击 **diagnose_ens_windows.cmd**：
+
+- [diagnose_ens_windows.cmd](diagnose_ens_windows.cmd) — 不安装软件、不读取 GitHub 密钥
+- [diagnose_ens_windows.ps1](diagnose_ens_windows.ps1) — 仅检查 Windows 环境与 GitHub/ENS 连通性
+
+窗口会保留并自动在记事本打开报告；日志保存在系统临时目录，文件名为 ENS_Diagnostic_YYYYMMDD_HHMMSS.txt。将报告中缺失命令（MISSING）与访问失败（FAILED）部分发来即可定位问题。**诊断通过之前，不要再次执行下载脚本。**
+
 ## 使用方式
 
 **必须把下面两个文件保存到同一个文件夹**（直接点击 GitHub 页面不等于运行脚本）：
