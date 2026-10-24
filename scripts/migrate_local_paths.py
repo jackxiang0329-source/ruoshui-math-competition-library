@@ -1,43 +1,59 @@
 #!/usr/bin/env python3
-"""Safely preview/apply the 2026-10-24 file-only migration. No archive extraction."""
+"""Safely apply first and second classification migrations to a Windows mirror."""
 import argparse
 import csv
 import pathlib
 import shutil
 import sys
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-MAPPING = ROOT / "GPT翻译汇总" / "_管理" / "归类对照_2026-10-24.tsv"
+MAPS = (
+    ROOT / "GPT翻译汇总" / "_管理" / "归类对照_2026-10-24.tsv",
+    ROOT / "GPT翻译汇总" / "_管理" / "归类二次质检_2026-10-24.tsv",
+)
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--source", default=str(ROOT), help="local checkout root containing GPT翻译汇总")
-    parser.add_argument("--apply", action="store_true", help="perform moves; by default only preview")
+    parser.add_argument("--source", type=pathlib.Path, default=ROOT, help="checkout or old local mirror containing GPT翻译汇总")
+    parser.add_argument("--apply", action="store_true", help="perform moves; default is preview")
     args = parser.parse_args()
-    root = pathlib.Path(args.source).resolve()
-    with MAPPING.open(encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.DictReader(f, delimiter="\t"))
-    moves = 0
-    problems = 0
-    for r in rows:
-        old = root / r["旧路径"]
-        new = root / r["新路径"]
-        if new.is_file() and not old.exists():
-            continue  # already migrated
-        if new.exists() and old.exists():
-            print("CONFLICT (both exist):", old, new, file=sys.stderr)
+    location = args.source.resolve()
+    edges, destinations = {}, set()
+    for path in MAPS:
+        with path.open(encoding="utf-8-sig", newline="") as f:
+            for row in csv.DictReader(f, delimiter="\t"):
+                before, after = row["旧路径"], row["新路径"]
+                if before in edges or before == after:
+                    raise ValueError(f"ambiguous migration for {before}")
+                edges[before] = after
+                destinations.add(after)
+    roots = [p for p in edges if p not in destinations]
+    problems = moves = already = 0
+    for initial in roots:
+        chain = [initial]
+        while chain[-1] in edges:
+            nxt = edges[chain[-1]]
+            if nxt in chain:
+                raise ValueError(f"cyclic migration for {initial}")
+            chain.append(nxt)
+        found = [location / p for p in chain if (location / p).exists()]
+        goal = location / chain[-1]
+        if len(found) > 1:
+            print(f"CONFLICT: multiple copies found for {initial}", file=sys.stderr)
             problems += 1
-            continue
-        if not old.is_file():
-            print("MISSING:", old, file=sys.stderr)
+        elif not found or not found[0].is_file():
+            print(f"MISSING: {initial}", file=sys.stderr)
             problems += 1
-            continue
-        print(("MOVE" if args.apply else "PLAN"), old.relative_to(root), "=>", new.relative_to(root))
-        if args.apply:
-            new.parent.mkdir(parents=True, exist_ok=True)
-            shutil.move(str(old), str(new))
-        moves += 1
-    print(f"{moves} to move, {problems} unresolved, applied={args.apply}")
-    return 1 if problems else 0
+        elif found[0] == goal:
+            already += 1
+        else:
+            print(("MOVE" if args.apply else "PLAN"), found[0].relative_to(location), "=>", goal.relative_to(location))
+            if args.apply:
+                goal.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(found[0]), str(goal))
+            moves += 1
+    print(f"{len(roots)} original files: {moves} to move, {already} already migrated, {problems} conflicts/missing")
+    return int(bool(problems))
 
 if __name__ == "__main__":
     raise SystemExit(main())
