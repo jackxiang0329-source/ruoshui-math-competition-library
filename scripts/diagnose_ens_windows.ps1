@@ -1,4 +1,4 @@
-# ENS Ulm: non-destructive Windows diagnostic, no installs, no GitHub upload.
+﻿# ENS Ulm: non-destructive Windows diagnostic, no installs, no GitHub upload.
 # This script does not read or print credentials or private tokens.
 $ErrorActionPreference = 'Continue'
 $log = Join-Path $env:TEMP ("ENS_Diagnostic_" + (Get-Date -Format "yyyyMMdd_HHmmss") + ".txt")
@@ -12,9 +12,12 @@ function CommandCheck([string]$name,[string[]]$arguments) {
     if (-not $command) { Line ("MISSING " + $name); return }
     Line ("FOUND " + $name + " at " + $command.Source)
     try {
-        $value = & $name @arguments 2>&1 | Select-Object -First 2
-        foreach ($v in $value) { Line ("  " + [string]$v) }
-        Line ("  Exit code: " + $LASTEXITCODE)
+        # Read ALL stdout before truncating presentation. Piping into
+        # Select-Object -First used to close stdout prematurely; gh exited -1.
+        $value = @(& $name @arguments 2>&1)
+        $exitCode = $LASTEXITCODE
+        foreach ($v in ($value | Select-Object -First 2)) { Line ("  " + [string]$v) }
+        Line ("  Exit code: " + $exitCode)
     } catch {
         Line ("  Error: " + $_.Exception.Message)
     }
@@ -46,6 +49,24 @@ CommandCheck "python.exe" @("--version")
 CommandCheck "winget.exe" @("--version")
 Line "--- Connectivity ---"
 SiteCheck "GitHub" "https://github.com"
+Line "DNS math.ens.psl.eu:"
+try {
+    $addresses = [Net.Dns]::GetHostAddresses("www.math.ens.psl.eu")
+    foreach ($address in $addresses) {
+        Line ("  " + $address.ToString() + " (" + $address.AddressFamily + ")")
+    }
+} catch { Line ("  DNS FAILED: " + $_.Exception.Message) }
+if (Get-Command curl.exe -ErrorAction SilentlyContinue) {
+    Line "CHECK ENS HTTPS over IPv4 (curl; max 12 sec)"
+    # Do not send auth headers; just ask for HTTP headers. Retain curl output
+    # and code for distinguishable timeouts, TLS errors and HTTP 200/30x.
+    try {
+        $probe = @(& curl.exe --ipv4 --head --location --silent --show-error --max-time 12 --output NUL --write-out "HTTP=%{http_code} remote_ip=%{remote_ip}" "https://www.math.ens.psl.eu/lenseignement/polycopies-de-cours/" 2>&1)
+        $curlCode = $LASTEXITCODE
+        foreach ($line in $probe) { Line ("  " + [string]$line) }
+        Line ("  curl exit: " + $curlCode)
+    } catch { Line ("  curl FAILED: " + $_.Exception.Message) }
+}
 SiteCheck "ENS mathematics" "https://www.math.ens.psl.eu/"
 SiteCheck "ENS lecture listing" "https://www.math.ens.psl.eu/lenseignement/polycopies-de-cours/"
 Line "--- Summary ---"
