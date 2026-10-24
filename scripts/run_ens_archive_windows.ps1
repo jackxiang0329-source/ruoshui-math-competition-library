@@ -58,7 +58,7 @@ try {
         $TranscriptStarted = $true
     } catch { Write-Host "Cannot open transcript, continuing: $_" -ForegroundColor Yellow }
 
-    [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+    [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
     $env:PYTHONIOENCODING = 'utf-8'
     Write-Host "ENS archive / log: $Log"
     Ensure-Tool 'git' 'Git.Git'
