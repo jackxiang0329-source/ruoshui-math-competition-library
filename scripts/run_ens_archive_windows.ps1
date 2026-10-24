@@ -1,4 +1,4 @@
-# ENS Ulm: one-click private PDF mirror, for Windows PowerShell 5.1 or 7.
+﻿# ENS Ulm: one-click private PDF mirror, for Windows PowerShell 5.1 or 7.
 # Includes dependency bootstrap, browser-based GitHub sign-in and error logging.
 # Keep this script together with run_ens_archive_windows.cmd, or run with -File.
 param([switch]$NoInstall)
