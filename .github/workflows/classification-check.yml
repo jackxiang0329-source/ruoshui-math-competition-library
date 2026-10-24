@@ -1,0 +1,27 @@
+name: Math delivery classification
+
+on:
+  push:
+    paths:
+      - 'GPT翻译汇总/**'
+      - '非数学资料/**'
+      - 'scripts/check_classification.py'
+      - '.github/workflows/classification-check.yml'
+  pull_request:
+    paths:
+      - 'GPT翻译汇总/**'
+      - '非数学资料/**'
+      - 'scripts/check_classification.py'
+      - '.github/workflows/classification-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-classification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify moved archive paths and classification depth
+        run: python3 scripts/check_classification.py
