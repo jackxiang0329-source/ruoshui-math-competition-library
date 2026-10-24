@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import socket
 import hashlib
 import os
 import re
@@ -54,7 +55,7 @@ def session() -> requests.Session:
 
 def robots_policy(s: requests.Session) -> RobotFileParser | None:
     try:
-        r = s.get(ORIGIN + "/robots.txt", timeout=25)
+        r = s.get(ORIGIN + "/robots.txt", timeout=(8, 12))
         if r.status_code == 404:
             return None
         r.raise_for_status()
@@ -62,8 +63,12 @@ def robots_policy(s: requests.Session) -> RobotFileParser | None:
         parser.parse(r.text.splitlines())
         return parser
     except requests.RequestException as e:
-        print("WARNING: robots.txt unavailable; stop rather than bypass: ", str(e))
-        raise RuntimeError("Cannot verify robots.txt") from e
+        print("ENS NETWORK ERROR: failed to read robots.txt: " + str(e), flush=True)
+        raise RuntimeError(
+            "ENS 官网 DNS/TLS/网络或服务器暂不可达；已停止采集，未绕过 robots.txt。"
+            "这不是 GitHub CLI 或 Windows 执行策略故障。"
+            "请使用 diagnose_ens_windows.cmd 检查 DNS 和强制 IPv4 连接。"
+        ) from e
 
 
 def page_links(html: str, page_url: str):
@@ -125,7 +130,12 @@ def discover(s: requests.Session, robots: RobotFileParser | None, max_pages: int
             print("BLOCKED by robots:", page)
             continue
         print("SCAN", page, flush=True)
-        response = s.get(page, timeout=50)
+        try:
+            response = s.get(page, timeout=(8, 25))
+        except requests.RequestException as exc:
+            raise RuntimeError(
+                'ENS 页面请求失败: ' + page + '；具体网络错误: ' + str(exc)
+            ) from exc
         response.raise_for_status()
         if not allowed(response.url):
             raise RuntimeError("Cross-domain page redirect refused: " + response.url)
@@ -218,9 +228,15 @@ def archive(s: requests.Session, robots: RobotFileParser | None, items, max_file
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--max-pages", type=int, default=12)
+    p.add_argument("--ipv4", action="store_true", help="Force IPv4 when DNS returns unreachable IPv6 addresses.")
     p.add_argument("--max-file-mb", type=int, default=90)
     p.add_argument("--max-total-mb", type=int, default=1024)
     a = p.parse_args()
+    if a.ipv4:
+        # Test IPv4 explicitly; use only when IPv6 connectivity is suspect.
+        from urllib3.util import connection
+        connection.allowed_gai_family = lambda: socket.AF_INET
+        print("NETWORK MODE: forced IPv4 (ENS host unchanged)", flush=True)
     s = session()
     policy = robots_policy(s)
     entries = discover(s, policy, a.max_pages)
