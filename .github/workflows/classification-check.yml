@@ -1,16 +1,22 @@
-name: Math delivery classification
+name: Math delivery taxonomy and archive inventory
 
 on:
   push:
     paths:
       - 'GPT翻译汇总/**'
       - '非数学资料/**'
+      - '自编教材/**'
+      - '经典拓展文章合集/**'
+      - 'CATALOG.md'
       - 'scripts/check_classification.py'
       - '.github/workflows/classification-check.yml'
   pull_request:
     paths:
       - 'GPT翻译汇总/**'
       - '非数学资料/**'
+      - '自编教材/**'
+      - '经典拓展文章合集/**'
+      - 'CATALOG.md'
       - 'scripts/check_classification.py'
       - '.github/workflows/classification-check.yml'
   workflow_dispatch:
@@ -23,5 +29,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify moved archive paths and classification depth
-        run: python3 scripts/check_classification.py
+      - name: Verify classification paths, catalog and ZIP central directories
+        run: python3 scripts/check_classification.py --inspect-zips --inventory-output reports/zip_inventory.json
+      - name: Publish archive contents inventory
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: math-zip-archive-inventory
+          path: reports/zip_inventory.json
+          if-no-files-found: warn
+          retention-days: 30
