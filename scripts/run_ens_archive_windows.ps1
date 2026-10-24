@@ -20,8 +20,17 @@ function Exists([string]$Name) {
 }
 function Run([string]$Program, [string[]]$Arguments, [string]$Stage) {
     Write-Host ">>> $Stage" -ForegroundColor Cyan
-    & $Program @Arguments
-    if ($LASTEXITCODE -ne 0) { throw "$Stage failed (exit=$LASTEXITCODE)." }
+    # Windows PowerShell 5.1 sometimes promotes native stderr (e.g. Git progress)
+    # into terminating errors when ErrorActionPreference is Stop.
+    $prior = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        & $Program @Arguments
+        $code = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $prior
+    }
+    if ($code -ne 0) { throw "$Stage failed (exit=$code)." }
 }
 function Ensure-Tool([string]$Name, [string]$PackageId) {
     if (Exists $Name) { return }
