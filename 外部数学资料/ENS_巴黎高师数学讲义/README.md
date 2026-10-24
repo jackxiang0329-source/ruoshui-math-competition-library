@@ -1,6 +1,6 @@
 # ENS Ulm（巴黎高等师范学院）数学课程讲义归档
 
-> 归档状态：采集脚本与 GitHub Actions 工作流已提交；2026-10-24 首次 Actions 作业在启动阶段失败，**尚无成功下载并推送的 PDF 记录**。以本目录的 PDF 实际文件和 index.csv 为准。
+> 归档状态：采集脚本与 GitHub Actions 工作流已提交；2026-10-24 首次 Actions 作业、失败作业重试及 Ubuntu 22.04 备用运行器测试均在启动阶段失败，**尚无成功下载并推送的 PDF 记录**。以本目录的 PDF 实际文件和 index.csv 为准。
 
 ## 来源与边界
 
@@ -17,7 +17,7 @@
 
 ## 执行方式
 
-GitHub：Actions → Archive ENS Ulm math lecture PDFs → Run workflow。该工作流首先在上传这套配置时运行了一次，但作业启动失败；请先检查仓库 Actions 的运行资格、账户 Billing 与 Spending limit 以及权限，再手动运行。
+GitHub：Actions → Archive ENS Ulm math lecture PDFs → Run workflow。现已三次核验：首次运行 40080358394、同任务重试，以及切换 ubuntu-22.04 后运行 40081356943，全部在执行步骤前失败，暂无实际的 PDF 下载。此现象更符合 GitHub Actions 账户/计费/运行器调度限制；不代表 ENS 服务器已经关闭。请在个人 Settings → Billing and licensing 中检查 Actions 配额、预算与付款状态，并在本仓库 Settings → Actions → General 检查策略。运行页：https://github.com/jackxiang0329-source/math-delivery-packs/actions/runs/40081356943
 
 Windows（当 GitHub-hosted runner 不可用时）：使用仓库 scripts/run_ens_archive_windows.ps1；安装 Git、GitHub CLI 和 Python 3，并在 PowerShell 中执行此脚本。脚本会借助 gh auth 进行授权，从 ENS 直接下载 PDF，然后提交并推送到此私有仓库，不会硬编码访问令牌。
 
