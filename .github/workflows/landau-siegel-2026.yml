@@ -1,0 +1,63 @@
+name: Build Landau–Siegel PDF
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'GPT翻译汇总/05_专题与赏析/Landau_Siegel_2026/*.tex'
+      - '.github/workflows/landau-siegel-2026.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: landau-siegel-2026-main
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XeLaTeX and Chinese fonts
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            latexmk texlive-xetex texlive-lang-chinese texlive-latex-extra \
+            texlive-fonts-recommended fonts-noto-cjk fonts-stix poppler-utils zip
+          fc-cache -f
+      - name: Build, verify and package
+        shell: bash
+        run: |
+          set -euo pipefail
+          DIR='GPT翻译汇总/05_专题与赏析/Landau_Siegel_2026'
+          STEM='Landau_Siegel_四页A4_术语统一美化定稿'
+          ZIP='Landau_Siegel_四页A4_源码PDF及质检报告.zip'
+          cd "$DIR"
+          latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error "$STEM.tex"
+          test "$(pdfinfo "$STEM.pdf" | awk '/^Pages:/{print $2}')" = '4'
+          pdfinfo "$STEM.pdf" | grep -E '^Page size:.*A4'
+          cat > README_编译与文件说明.txt <<'EOF'
+          Landau-Siegel 2026 四页 A4 中文数学讲义
+          编译器：XeLaTeX（latexmk -xelatex）
+          主要字体：TeX Gyre Termes、STIX Math、Noto Serif CJK SC、Noto Sans CJK SC
+          归档文件：PDF、TeX 源码、全文质检报告、编译说明与 SHA-256 清单
+          EOF
+          sha256sum "$STEM.pdf" "$STEM.tex" 'Landau_Siegel_全文质检报告.md' README_编译与文件说明.txt > checksums.sha256
+          rm -f "$ZIP"
+          zip -q -j "$ZIP" "$STEM.pdf" "$STEM.tex" 'Landau_Siegel_全文质检报告.md' README_编译与文件说明.txt checksums.sha256
+      - name: Commit compiled PDF and archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          DIR='GPT翻译汇总/05_专题与赏析/Landau_Siegel_2026'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$DIR/"
+          if git diff --cached --quiet; then
+            echo 'No changes to compiled PDF / archive.'
+          else
+            git commit -m 'build: archive Landau-Siegel four-page A4 PDF and sources'
+            git push
+          fi
