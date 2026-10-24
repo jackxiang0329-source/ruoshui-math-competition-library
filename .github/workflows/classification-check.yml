@@ -9,6 +9,8 @@ on:
       - '经典拓展文章合集/**'
       - 'CATALOG.md'
       - 'scripts/check_classification.py'
+      - 'scripts/audit_zip_members.py'
+      - 'tests/test_zip_member_audit.py'
       - '.github/workflows/classification-check.yml'
   pull_request:
     paths:
@@ -18,6 +20,8 @@ on:
       - '经典拓展文章合集/**'
       - 'CATALOG.md'
       - 'scripts/check_classification.py'
+      - 'scripts/audit_zip_members.py'
+      - 'tests/test_zip_member_audit.py'
       - '.github/workflows/classification-check.yml'
   workflow_dispatch:
 
@@ -29,13 +33,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Test synthetic ZIP audit fixtures
+        run: python3 -m unittest discover -s tests -p 'test_zip_member_audit.py'
       - name: Verify classification paths, catalog and ZIP central directories
         run: python3 scripts/check_classification.py --inspect-zips --inventory-output reports/zip_inventory.json
+      - name: Audit ZIP members, duplicate paths and classification warnings
+        run: python3 scripts/audit_zip_members.py --json-output reports/zip_member_audit.json --tsv-output reports/zip_member_review.tsv --fail-on-structural-errors
       - name: Publish archive contents inventory
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: math-zip-archive-inventory
-          path: reports/zip_inventory.json
+          path: |
+            reports/zip_inventory.json
+            reports/zip_member_audit.json
+            reports/zip_member_review.tsv
           if-no-files-found: warn
           retention-days: 30

@@ -15,6 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 MAPS = (
     ROOT / "GPT翻译汇总" / "_管理" / "归类对照_2026-10-24.tsv",
     ROOT / "GPT翻译汇总" / "_管理" / "归类二次质检_2026-10-24.tsv",
+    ROOT / "GPT翻译汇总" / "_管理" / "归类第四轮_2026-10-24.tsv",
 )
 
 def git_blob_sha(path):
