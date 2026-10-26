@@ -1,0 +1,32 @@
+name: Ruoshui Physics Sample Validation
+on:
+  push:
+    paths:
+      - 'university-physics/**'
+      - '.github/workflows/ruoshui-physics.yml'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate data and generate TeX
+        run: python university-physics/scripts/build.py
+      - name: Compile XeLaTeX
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: |
+            questions.tex
+            solutions.tex
+          working_directory: university-physics/tex
+          latexmk_use_xelatex: true
+      - name: Upload exam PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: ruoshui-physics-sample-pdfs
+          path: |
+            university-physics/tex/questions.pdf
+            university-physics/tex/solutions.pdf
