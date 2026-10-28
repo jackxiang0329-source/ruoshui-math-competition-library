@@ -38,7 +38,7 @@ assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert "官方作业与答案来源索引" in tex, "source appendix was dropped"
 
-assert n >= 760, ("unexpected item count regression", n)
+assert n >= 781, ("unexpected item count regression", n)
 assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
@@ -156,3 +156,7 @@ print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
 # 2015 historical THU A1: 15 fill-ins + six computational parts + two proofs.
 assert all(sum(x["source_id"] == "THU-2015-A1-MID-FOLK-"+q for x in items) == 1
            for q in ([f"F{k:02d}" for k in range(1,16)] + ["Q01a","Q01b","Q02a","Q02b","Q03","Q04","P01","P02"]))
+
+# THU 2016 A1 midterm, each worksheet key once; keep source caveats.
+assert all(sum(x["source_id"] == "THU-2016-A1-MID-FOLK-"+q for x in items) == 1
+           for q in ([f"F{k:02d}" for k in range(1,16)] + [f"Q{k:02d}" for k in range(1,5)] + ["P01","P02"]))
