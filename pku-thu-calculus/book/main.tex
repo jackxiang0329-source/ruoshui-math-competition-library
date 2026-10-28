@@ -8650,6 +8650,208 @@ U_s+V_s=\sum_{j\ge1}c_j(s)=a_1(s)\to1,
 \]
 所以所求极限为 $\boxed{-1/2}$。分组前已证明各个 $s>0$ 下的级数收敛。
 
+
+% PKUTHU-1356 | THU-YMSC-2019-MA1-MID-B02 | THU 2019 MA-I midterm in course notes: printed p.133 (PDF index 132); original solution, source checked visually
+\begin{taskbox}{清华丘班2019数学分析一期中·二项式变换对复等比级数的重求和（B02）}
+对复数 $z$ 取 $a_k=z^k$，并定义
+\[
+a_n^*=2^{-n}\sum_{k=0}^n\binom nk a_k\quad(n\ge0).
+\]
+在 $|z|<1$ 下，证明 $\sum_{n=0}^\infty a_n^*$ 收敛，并分别计算原级数和变换后级数的和。
+\end{taskbox}
+\ans 二项式定理立即给出
+\[
+a_n^*=\left(\frac{1+z}{2}\right)^n.
+\]
+若 $|z|<1$，则 $|(1+z)/2|\le(1+|z|)/2<1$。因此两级数都绝对收敛，且
+\[
+\boxed{\sum_{n=0}^\infty a_n=\frac1{1-z}},\qquad
+\boxed{\sum_{n=0}^\infty a_n^*
+=\frac1{1-(1+z)/2}=\frac2{1-z}}.
+\]
+值得注意的是二项式变换并非保留级数和，而是将其乘以 $2$。
+
+
+% PKUTHU-1357 | THU-YMSC-2019-MA1-MID-B04 | THU 2019 MA-I midterm in course notes: printed p.133 (PDF index 132); original solution, source checked visually
+\begin{taskbox}{清华丘班2019数学分析一期中·原级数发散而二项式变换级数收敛的复参数（B04）}
+沿用 $a_k=z^k$ 与 $a_n^*=2^{-n}\sum_{k=0}^n\binom nk a_k$。构造一个 $|z|>1$ 的复数，使 $\sum_{k=0}^\infty a_k$ 发散，但 $\sum_{n=0}^\infty a_n^*$ 收敛。
+\end{taskbox}
+\ans 取 $\boxed{z=-2}$。因为 $a_k=(-2)^k$ 不趋零，其级数发散。另一方面，由二项式定理，
+\[
+a_n^*=\left(\frac{1-2}{2}\right)^n=(-1/2)^n.
+\]
+所以变换级数绝对收敛且
+\[
+\boxed{\sum_{n=0}^\infty a_n^*=\frac1{1+1/2}=\frac23}.
+\]
+更一般地，所有满足 $|1+z|<2$ 的复数都使变换级数收敛；圆盘 $|z+1|<2$ 中有大量模长大于 $1$ 的数。
+
+
+% PKUTHU-1358 | THU-YMSC-2019-MA1-MID-B05 | THU 2019 MA-I midterm in course notes: printed p.133 (PDF index 132); original solution, source checked visually
+\begin{taskbox}{清华丘班2019数学分析一期中·单位圆上复等比级数的二项式正则化（B05）}
+设 $|z|=1$ 且 $z\neq\pm1$，对 $a_k=z^k$ 作二项式变换
+$a_n^*=2^{-n}\sum_{k=0}^n\binom nk a_k$。证明 $\sum_{n=0}^\infty a_n^*$ 收敛，并讨论边界参数 $z=-1$。
+\end{taskbox}
+\ans 置 $r=(1+z)/2$，则 $a_n^*=r^n$。由
+\[
+|r|^2=\frac{|1+z|^2}{4}
+=\frac{2+2\operatorname{Re}z}{4}
+=\frac{1+\operatorname{Re}z}{2},
+\]
+并利用 $|z|=1$ 可知：当 $z\neq1$ 时 $\operatorname{Re}z<1$，故 $|r|<1$。所以
+\[
+\boxed{\sum_{n=0}^\infty a_n^*=\frac2{1-z}}
+\]
+且绝对收敛。特别地，原卷排除的 $z=-1$ 其实也满足结论：此时 $r=0$，$a_0^*=1$ 而所有 $n\ge1$ 的 $a_n^*$ 均为零，总和为 $1=2/(1-(-1))$。仅 $z=1$ 时 $a_n^*=1$ 而级数发散。
+
+
+% PKUTHU-1359 | THU-YMSC-2019-MA1-MID-B06 | THU 2019 MA-I midterm in course notes: printed p.133 (PDF index 132); original solution, source checked visually
+\begin{taskbox}{清华丘班2019数学分析一期中·固定阶二项式系数的多项式与指数尺度（B06）}
+固定整数 $k\ge0$，证明
+\[
+\lim_{n\to\infty}\frac{\binom nk}{n^k/k!}=1,\qquad
+\lim_{n\to\infty}\frac{\binom nk}{2^n}=0.
+\]
+\end{taskbox}
+\ans 当 $n\ge k$ 时，
+\[
+\frac{\binom nk}{n^k/k!}
+=\prod_{j=0}^{k-1}\left(1-\frac jn\right)\longrightarrow1,
+\]
+空乘积在 $k=0$ 时按 $1$ 计算。又有 $0\le\binom nk\le n^k/k!$，而
+\[
+\frac{n^k}{2^n}\longrightarrow0
+\]
+可由相邻项比值 $(1+1/n)^k/2\to1/2<1$ 证明。夹逼得第二极限为零。此计算说明二项式权重中任何固定下标的贡献最终消失。
+
+
+% PKUTHU-1360 | THU-YMSC-2019-MA1-MID-B07 | THU 2019 MA-I midterm in course notes: printed p.133 (PDF index 132); original solution, source checked visually
+\begin{taskbox}{清华丘班2019数学分析一期中·二项式变换低频截断的尾部消失（B07）}
+对固定的非负整数 $q$ 和固定数列 $a_0,\ldots,a_q$，当 $n>q$ 时令
+\[
+T_{n,q}=2^{-n}\sum_{k=0}^{q}\binom nk a_k.
+\]
+证明 $\lim_{n\to\infty}T_{n,q}=0$，不要求这些系数有相同符号。
+\end{taskbox}
+\ans 三角不等式给出
+\[
+|T_{n,q}|
+\le\sum_{k=0}^q|a_k|\frac{\binom nk}{2^n}.
+\]
+这里总共只有 $q+1$ 项，且 $q$ 与各 $a_k$ 均固定。由上一阶数估计，对每个 $0\le k\le q$ 有 $\binom nk/2^n\to0$，故有限项极限可以逐项相加，得到 $\boxed{T_{n,q}\to0}$。若令 $M=\max_{0\le k\le q}|a_k|$，也有定量上界 $|T_{n,q}|\le M2^{-n}\sum_{k=0}^q n^k/k!=O_q(n^q2^{-n})$。
+
+
+% PKUTHU-1361 | THU-YMSC-2019-MA1-MID-B08 | THU 2019 MA-I midterm in course notes: printed p.133 (PDF index 132); original solution, source checked visually
+\begin{taskbox}{清华丘班2019数学分析一期中·二项式概率权重下的零列保极限（B08）}
+设实数列 $a_n\to0$，定义
+\[
+a_n^*=\frac1{2^n}\sum_{k=0}^n\binom nk a_k.
+\]
+证明 $a_n^*\to0$，不得直接假定关于 $n$ 的求和与极限可以交换。
+\end{taskbox}
+\ans 给定 $\varepsilon>0$，取 $q$ 使 $|a_k|<\varepsilon$ 对所有 $k>q$ 成立。由正权重及二项式恒等式 $\sum_{k=0}^n2^{-n}\binom nk=1$，
+\[
+|a_n^*|
+\le 2^{-n}\sum_{k=0}^q\binom nk|a_k|
++\varepsilon\,2^{-n}\sum_{k=q+1}^n\binom nk
+\le 2^{-n}\sum_{k=0}^q\binom nk|a_k|+\varepsilon.
+\]
+当 $n\to\infty$ 时，固定前 $q+1$ 项由上一题趋零，因此 $\limsup|a_n^*|\le\varepsilon$。任意性推出 $\boxed{a_n^*\to0}$。论证对有界复数列同样有效。
+
+
+% PKUTHU-1362 | THU-YMSC-2019-MA1-MID-B09 | THU 2019 MA-I midterm in course notes: printed p.133 (PDF index 132); original solution, source checked visually
+\begin{taskbox}{清华丘班2019数学分析一期中·二项式平均法的正则性：保持原序列极限（B09）}
+若实数列 $a_n\to L$，记 $a_n^*=2^{-n}\sum_{k=0}^n\binom nk a_k$，证明 $a_n^*\to L$。
+\end{taskbox}
+\ans 令 $b_k=a_k-L$，则 $b_k\to0$。由于二项式权重之和恰好为 $1$，
+\[
+a_n^*-L
+=2^{-n}\sum_{k=0}^n\binom nk(a_k-L)
+=2^{-n}\sum_{k=0}^n\binom nk b_k.
+\]
+对零极限数列应用上一题的固定头部与小尾部估计，就得到 $a_n^*-L\to0$，即
+\[\boxed{\lim_{n\to\infty}a_n^*=L}.\]
+这里实际上证明了该二项式平均法是正则求和方法。
+
+
+% PKUTHU-1363 | THU-YMSC-2019-MA1-MID-B10 | THU 2019 MA-I midterm in course notes: printed p.133 (PDF index 132); original solution, source checked visually
+\begin{taskbox}{清华丘班2019数学分析一期中·二项式平均可收敛但原序列发散的反例（B10）}
+定义 $a_n^*=2^{-n}\sum_{k=0}^n\binom nk a_k$。判断命题“若 $\lim a_n^*$ 存在，则 $\lim a_n$ 必存在”的真伪，并给出严格反例。
+\end{taskbox}
+\ans 取 $\boxed{a_n=(-1)^n}$。原序列在 $1$ 与 $-1$ 之间振荡，故不收敛。另一方面
+\[
+a_n^*=\frac1{2^n}\sum_{k=0}^n\binom nk(-1)^k
+=\frac{(1-1)^n}{2^n}.
+\]
+当 $n\ge1$ 时其值恒为零；当 $n=0$ 时 $a_0^*=1$。故
+\[
+\boxed{\lim_{n\to\infty}a_n^*=0},
+\]
+原命题为假。该反例也表明二项式平均确实削弱了振荡。
+
+
+% PKUTHU-1364 | THU-YMSC-2019-MA1-MID-B11 | THU 2019 MA-I midterm in course notes: printed p.134 (PDF index 133); original solution, source checked visually
+\begin{taskbox}{清华丘班2019数学分析一期中·二项式变换部分和的整系数恒等式（B11）}
+定义 $a_j^*=2^{-j}\sum_{k=0}^j\binom jk a_k$，
+$S_k=\sum_{r=0}^k a_r$，$S_n^*=\sum_{j=0}^n a_j^*$，$U_n=2^nS_n^*$。证明
+\[
+U_n=\sum_{k=0}^n\binom{n+1}{k+1}S_k\quad(n\ge0).
+\]
+\end{taskbox}
+\ans 将有限双重和交换顺序可得
+\[
+U_n=\sum_{j=0}^n2^{n-j}\sum_{k=0}^j\binom jk a_k
+=\sum_{k=0}^n W_{n,k}a_k,\qquad
+W_{n,k}=\sum_{j=k}^n2^{n-j}\binom jk.
+\]
+断言
+\[
+W_{n,k}=\sum_{r=k}^n\binom{n+1}{r+1}.
+\]
+对 $n=k$ 两边皆为 $1$。固定 $k$，利用 $W_{n,k}=2W_{n-1,k}+\binom nk$ 以及 Pascal 恒等式，
+\[
+\begin{aligned}
+\sum_{r=k}^n\binom{n+1}{r+1}
+&=\sum_{r=k}^{n-1}\binom n{r+1}
++\sum_{r=k}^n\binom nr\\
+&=2\sum_{r=k}^{n-1}\binom n{r+1}+\binom nk
+=2W_{n-1,k}+\binom nk,
+\end{aligned}
+\]
+故归纳成立。代回后再次交换有限求和，得到
+\[
+U_n=\sum_{r=0}^n\binom{n+1}{r+1}\sum_{k=0}^r a_k
+=\boxed{\sum_{r=0}^n\binom{n+1}{r+1}S_r}.
+\]
+特别地右端全部系数都是整数，且恒等式对任意复数列均有效。
+
+
+% PKUTHU-1365 | THU-YMSC-2019-MA1-MID-B12 | THU 2019 MA-I midterm in course notes: printed p.134 (PDF index 133); original solution, source checked visually
+\begin{taskbox}{清华丘班2019数学分析一期中·收敛级数经二项式变换仍收敛且和加倍（B12）}
+设复级数 $\sum_{k=0}^\infty a_k=S$ 收敛，并令 $a_n^*=2^{-n}\sum_{k=0}^n\binom nk a_k$。证明 $\sum_{n=0}^\infty a_n^*$ 收敛，进一步求其和。
+\end{taskbox}
+\ans 记 $S_k=\sum_{r=0}^ka_r\to S$。由上题恒等式，
+\[
+S_n^*=\sum_{k=0}^n w_{n,k}S_k,\qquad
+w_{n,k}=2^{-n}\binom{n+1}{k+1}\ge0.
+\]
+权重满足
+\[
+\sum_{k=0}^nw_{n,k}=2^{-n}(2^{n+1}-1)
+=2-2^{-n}\longrightarrow2,
+\]
+且对每个固定 $k$ 有 $w_{n,k}=O_k(n^{k+1}2^{-n})\to0$。固定 $\varepsilon>0$，选 $K$ 使 $|S_k-S|<\varepsilon$ 对所有 $k>K$ 成立。于是
+\[
+\left|S_n^*-S(2-2^{-n})\right|
+\le\sum_{k=0}^K w_{n,k}|S_k-S|
++\varepsilon\sum_{k=K+1}^nw_{n,k}.
+\]
+第一部分是有限项和，随 $n\to\infty$ 趋零；第二部分始终不超过 $2\varepsilon$。令 $\varepsilon\downarrow0$，可得
+\[
+\boxed{\lim_{n\to\infty}S_n^*=2S}.
+\]
+因此变换后的级数不仅收敛，而且其总和恰为原级数总和的两倍；这里不要求原级数绝对收敛。
+
 \chapter{多元函数与向量分析}
 
 % 106 entries in this chapter
@@ -13061,5 +13263,117 @@ $\Phi=x^2y^3-y^2\sin x+h(y)$；比较 $\Phi_y=N$ 得 $h'(y)=1$。故
 \ans 多项式的 Taylor 公式无余项：$p(x+t)=\sum_{k=0}^n p^{(k)}(x)t^k/k!$。对 $t\in[0,\infty)$ 乘 $e^{-t}$ 积分，使用 $\int_0^\infty e^{-t}t^k\,dt=k!$，得到
 \[\sum_{k=0}^np^{(k)}(x)=\int_0^\infty e^{-t}p(x+t)\,dt\ge0,\]
 因为 $p$ 在实轴非负。
+
+
+% PKUTHU-1366 | THU-YMSC-2019-MA1-MID-C01 | THU 2019 MA-I midterm in course notes: printed p.134 (PDF index 133); original solution, source checked visually
+\begin{taskbox}{清华丘班2019数学分析一期中·连续函数环的零化子理想及原题空集漏洞（C01）}
+设 $a<b$、$R=C([a,b],\mathbb R)$。称 $R$ 中非空且不等于 $R$、对加法及任意 $R$ 元素乘法封闭的集合为\emph{真理想}。令
+\[
+I(A)=\{f\in R:\text{ 对每个 }x\in A,\ f(x)=0\},\quad A\subset[a,b].
+\]
+确定何时 $I(A)$ 为真理想，计算 $I([a,b])$，证明 $A\subset B\Rightarrow I(A)\supset I(B)$；问是否存在真子集 $A$ 使 $I(A)=\{0\}$。
+\end{taskbox}
+\ans 若 $A\neq\varnothing$，零函数属于 $I(A)$，并且逐点为零的性质在加法及任意连续函数乘法下保持。常值函数 $1$ 不在 $I(A)$，故 $I(A)\neq R$，于是它是真理想。若 $A=\varnothing$，则条件在空集上真空成立，所以 $I(\varnothing)=R$，按题设\emph{真理想}的定义反而不是理想。这是讲义原题在空集情形的遗漏，不能照抄“对任意 $A$ 都是真理想”。
+
+若 $A=[a,b]$，连续函数在整个区间为零当且仅当它是零函数，所以 $\boxed{I([a,b])=\{0\}}$。若 $A\subset B$，每个在 $B$ 上消失的函数自然也在 $A$ 上消失，故 $\boxed{I(A)\supset I(B)}$。
+
+最后取 $A=\mathbb Q\cap[a,b]$。该集合在非退化区间内稠密且严格小于 $[a,b]$。如果连续函数在 $A$ 上为零，则由连续性在其闭包 $[a,b]$ 上均为零。因此 $\boxed{I(A)=\{0\}}$，答案为存在。
+
+
+% PKUTHU-1367 | THU-YMSC-2019-MA1-MID-C02 | THU 2019 MA-I midterm in course notes: printed p.134 (PDF index 133); original solution, source checked visually
+\begin{taskbox}{清华丘班2019数学分析一期中·真理想不含可逆函数及公共零点的初步条件（C02）}
+在 $R=C([a,b],\mathbb R)$ 中，设 $I$ 为真理想。证明 $1\notin I$，并证明每一个 $f\in I$ 必在 $[a,b]$ 中至少有一个零点。
+\end{taskbox}
+\ans 若 $1\in I$，则对任意 $g\in R$，都有 $g=1\cdot g\in I$，迫使 $I=R$，与真理想矛盾。
+
+反设某 $f\in I$ 在 $[a,b]$ 上处处不为零。因为 $f$ 连续，$1/f$ 也是 $[a,b]$ 上的连续函数，属于 $R$。由理想吸收性，
+\[
+1=f\cdot(1/f)\in I,
+\]
+与第一步矛盾。故 $\boxed{\forall f\in I,\ \exists x\in[a,b],\ f(x)=0}$。注意这只保证各个 $f$ 分别有零点；全部元素有\emph{共同}零点还需要紧致性，在后面的题目证明。
+
+
+% PKUTHU-1368 | THU-YMSC-2019-MA1-MID-C03 | THU 2019 MA-I midterm in course notes: printed p.134 (PDF index 133); original solution, source checked visually
+\begin{taskbox}{清华丘班2019数学分析一期中·零点集闭性及理想消失集的刚性（C03）}
+对 $R=C([a,b],\mathbb R)$，定义 $V(f)=\{x:f(x)=0\}$ 和 $V(I)=\{x:\forall f\in I,\ f(x)=0\}$。证明二者均是闭集；若 $V(I)=[a,b]$，确定 $I$。
+\end{taskbox}
+\ans 函数 $f$ 连续且 $\{0\}\subset\mathbb R$ 为闭集，故
+\[
+V(f)=f^{-1}(\{0\})
+\]
+在 $[a,b]$ 中闭。并且
+\[
+V(I)=\bigcap_{f\in I}V(f)
+\]
+是任意族闭集的交，因此仍是闭集。若 $V(I)=[a,b]$，任意 $f\in I$ 在所有点为零，故每个 $f$ 都是零函数。因理想非空且对乘零封闭，它必含零函数，最终
+\[
+\boxed{I=\{0\}}.
+\]
+这里不需要假定 $I$ 有有限生成元。
+
+
+% PKUTHU-1369 | THU-YMSC-2019-MA1-MID-C04 | THU 2019 MA-I midterm in course notes: printed p.134 (PDF index 133); original solution, source checked visually
+\begin{taskbox}{清华丘班2019数学分析一期中·一点处消失的连续函数构成极大理想（C04）}
+对固定 $x_0\in[a,b]$，令
+\[
+\mathfrak m_{x_0}=\{f\in C([a,b],\mathbb R):f(x_0)=0\}.
+\]
+证明 $\mathfrak m_{x_0}$ 是极大真理想。
+\end{taskbox}
+\ans 显然 $\mathfrak m_{x_0}$ 含零函数、对加法及乘任意连续函数封闭，而常值函数 $1$ 不属于它，所以它是真理想。
+
+设理想 $J$ 严格包含 $\mathfrak m_{x_0}$。可选取 $f\in J\setminus\mathfrak m_{x_0}$，即 $c:=f(x_0)\neq0$。由于 $f-c\in\mathfrak m_{x_0}\subset J$，利用加法与乘常数函数封闭可得
+\[
+1=c^{-1}\bigl(f-(f-c)\bigr)\in J.
+\]
+这迫使 $J=R$，所以不存在真理想严格包含 $\mathfrak m_{x_0}$。故 $\boxed{\mathfrak m_{x_0}\text{ 为极大真理想}}$。也可将其理解为逐点评价同态 $f\mapsto f(x_0)$ 的核。
+
+
+% PKUTHU-1370 | THU-YMSC-2019-MA1-MID-C05 | THU 2019 MA-I midterm in course notes: printed p.134 (PDF index 133); original solution, source checked visually
+\begin{taskbox}{清华丘班2019数学分析一期中·利用紧致性分类连续函数环的全部极大理想（C05）}
+设 $R=C([a,b],\mathbb R)$，$\mathfrak m\subset R$ 是极大真理想。证明存在唯一 $x_0\in[a,b]$，使
+\[
+\mathfrak m=\{f\in R:f(x_0)=0\}.
+\]
+\end{taskbox}
+\ans 先证明集合族 $\{V(f):f\in\mathfrak m\}$ 有有限交性质。任取有限个 $f_1,\ldots,f_N\in\mathfrak m$。由于理想对乘任意 $R$ 元素及加法封闭，
+\[
+h=f_1^2+\cdots+f_N^2\in\mathfrak m.
+\]
+若 $\bigcap_{i=1}^NV(f_i)=\varnothing$，则 $h$ 在 $[a,b]$ 上处处严格为正，故 $1/h\in R$，从而 $1=h(1/h)\in\mathfrak m$，矛盾。因此任意有限子族的零点集交非空。
+
+每个 $V(f)$ 都是紧空间 $[a,b]$ 的闭子集，所以由有限交性质与紧致性，存在
+\[
+x_0\in\bigcap_{f\in\mathfrak m}V(f).
+\]
+这意味着每个 $f\in\mathfrak m$ 均满足 $f(x_0)=0$，即 $\mathfrak m\subset\mathfrak m_{x_0}$。后者由上一题是极大真理想，因此 $\boxed{\mathfrak m=\mathfrak m_{x_0}}$。
+
+唯一性：若 $x_0\ne y_0$，连续函数 $g(t)=t-x_0$ 属于 $\mathfrak m_{x_0}$ 却不属于 $\mathfrak m_{y_0}$。故不同点对应不同的极大理想。
+
+
+% PKUTHU-1371 | THU-YMSC-2019-MA1-MID-C06 | THU 2019 MA-I midterm in course notes: printed p.135 (PDF index 134); original solution, source checked visually
+\begin{taskbox}{清华丘班2019数学分析一期中·闭集由其全部零化函数精确恢复（C06）}
+设 $R=C([a,b],\mathbb R)$。对任意子集 $A$ 令 $I(A)=\{f\in R:f|_A=0\}$，对任意函数集合 $J$ 令 $V(J)=\{x:\forall f\in J,\ f(x)=0\}$。证明
+\[
+V(I(A))=\overline A.
+\]
+特别地，当 $A$ 闭时 $V(I(A))=A$。
+\end{taskbox}
+\ans 若 $x\in\overline A$，可取 $x_n\in A$ 且 $x_n\to x$（或 $x\in A$ 时取常数列）。对任意 $f\in I(A)$，连续性给出 $f(x)=\lim_nf(x_n)=0$。因此
+\[
+\overline A\subset V(I(A)).
+\]
+
+反向，若 $A\neq\varnothing$，定义距离函数
+\[
+d_A(x)=\inf_{y\in A}|x-y|.
+\]
+由三角不等式有 $|d_A(x)-d_A(y)|\le|x-y|$，故 $d_A$ 连续，而且 $d_A$ 在 $A$ 上为零，即 $d_A\in I(A)$。当 $x\notin\overline A$ 时，存在 $r>0$ 使 $|x-y|\ge r$ 对所有 $y\in A$ 成立，因而 $d_A(x)\ge r>0$，所以 $x\notin V(I(A))$。于是 $V(I(A))\subset\overline A$。
+
+如果 $A=\varnothing$，则 $I(A)=R$，而常函数 $1\in I(A)$ 在任何点都非零，所以 $V(I(A))=\varnothing=\overline A$。综上
+\[
+\boxed{V(I(A))=\overline A},
+\]
+这也修复了前面原卷 C1 对空集真理想性质的疏漏。
 
 \end{document}

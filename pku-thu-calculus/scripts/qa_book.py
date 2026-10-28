@@ -286,5 +286,14 @@ assert len(_pku_teacher_missing)==5
 assert all(sum(z["source_id"] == sid for z in items)==1 for sid in _pku_teacher_missing)
 assert all(next(z for z in items if z["source_id"] == sid)["source_status"] == "independent_solution_from_official_teacher_posted_answer_image" for sid in _pku_teacher_missing)
 
+
+# THU-YMSC 2019 Mathematical Analysis I midterm (departmental lecture notes reproduction).
+_thu_ymsc_mid_2019_keys=["B02","B04","B05","B06","B07","B08","B09","B10","B11","B12","C01","C02","C03","C04","C05","C06"]
+assert len(_thu_ymsc_mid_2019_keys)==16
+assert all(sum(z["source_id"]=="THU-YMSC-2019-MA1-MID-"+key for z in items)==1 for key in _thu_ymsc_mid_2019_keys)
+assert all(next(z for z in items if z["source_id"]=="THU-YMSC-2019-MA1-MID-"+key)["independent_solution"] for key in _thu_ymsc_mid_2019_keys)
+assert all(next(z for z in items if z["source_id"]=="THU-YMSC-2019-MA1-MID-"+key)["source_status"]=="independent_solution_from_university_course_notes_exam_mirrored_PDF" for key in _thu_ymsc_mid_2019_keys)
+assert all(z["source_id"] not in ["THU-YMSC-2019-MA1-MID-A01","THU-YMSC-2019-MA1-MID-B01","THU-YMSC-2019-MA1-MID-B03"] for z in items)
+
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
