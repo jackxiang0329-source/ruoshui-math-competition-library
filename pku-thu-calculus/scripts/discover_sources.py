@@ -85,7 +85,7 @@ def collect():
   except Exception as e:
    print(f'Warning: source scan failed for {repo}/{subpath}: {e}',file=sys.stderr)
  # PKU 2020 official MA20 homework index. Keep one parent record with 12
- # linked homework/solution pairs; no PDF mirroring or exercise transcription.
+ # homework/solution pairs; no PDF mirroring or exercise transcription.
  MA20_HOMEWORK='https://faculty.bicmr.pku.edu.cn/~zhennan/teaching/MA20/hw.html'
  try:
   parser=AnchorParser()
@@ -98,39 +98,7 @@ def collect():
     continue
    if '/~zhennan/teaching/MA20/' not in parsed.path:
     continue
-   m=re.search(r'/(Solution_HW|HW)(\\d+)\\.pdf
- ap=argparse.ArgumentParser();ap.add_argument('--offline-validate',action='store_true');args=ap.parse_args()
- if args.offline_validate:
-  assert DEST.is_file();data=json.loads(DEST.read_text(encoding='utf8'));assert len(data['items'])>10
-  print('Offline catalog:',len(data['items']));return
- try:items=collect()
- except Exception as e:
-  print(f'Failed to refresh; preserving older catalog: {type(e).__name__}: {e}',file=sys.stderr);raise SystemExit(2)
- # Merge remote scan with separately verified human-curated records, without deleting them.
- # URL is the identity: a remote inventory cannot erase a curated record.
- previous=[]
- if DEST.exists():
-  try:
-   doc_prev=json.loads(DEST.read_text(encoding='utf8'))
-   previous=doc_prev.get('items',[])
-  except (ValueError,OSError) as e:
-   raise RuntimeError('Refusing to overwrite malformed curated source index') from e
- by_url={}
- for x in previous:
-  if isinstance(x,dict) and isinstance(x.get('url'),str):
-   by_url[x['url']]=x
- for x in items:
-  if isinstance(x,dict) and isinstance(x.get('url'),str):
-   # Retain human verification/status fields when a scanned URL already exists.
-   by_url[x['url']]={**by_url.get(x['url'],{}),**x,
-     **{k:v for k,v in by_url.get(x['url'],{}).items()
-        if k in ('status','rights','github_blob_sha','solutions','transcription_notes')}}
- items=list(by_url.values())
- doc={'updated_utc':datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-      'semantics':'mixed verified source references and discovered links; neither counts as a transcribed exercise', 'items':items}
- DEST.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
- print('Indexed',len(items),'files; no PDFs republished or marked as TeX')
-if __name__=='__main__':main(),parsed.path,re.I)
+   m=re.search(r'/(Solution_HW|HW)(\d+)\.pdf$',parsed.path,re.I)
    if m is None:
     continue
    number=int(m.group(2))
