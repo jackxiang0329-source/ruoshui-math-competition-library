@@ -76,7 +76,7 @@
 
 \chapter{实数、函数与不等式}
 
-% 16 entries in this chapter
+% 17 entries in this chapter
 
 \problem{HW01-01}{三角不等式}{对任意实数 $x$ 与正整数 $n$，证明 $|\sin(nx)|\le n|\sin x|$。}
 \solution 对 $n$ 归纳。$n=1$ 成立。假设命题对 $n$ 成立，利用和角公式与 $|\sin t|,|\cos t|\le1$ 得
@@ -194,9 +194,35 @@
 \end{taskbox}
 \ans 若存在 $x$ 使 $f(x)>x$，由严格递增得 $f(f(x))>f(x)>x$，与 $f(f(x))=x$ 矛盾。若存在 $x$ 使 $f(x)<x$，同理 $f(f(x))<f(x)<x$，亦矛盾。所以对所有 $x$ 都有 $\boxed{f(x)=x}$，且恒等函数确实满足条件。
 
+\begin{taskbox}{北大 2017 秋·数学分析 I·作业 02·第 1 题——严格单调判据的条件缺失}
+原题声称：对于定义在数集 $E\subseteq\mathbb R$ 上的函数 $f$，“$f$ 严格单调”当且仅当对于任意 $x_1<x_2<x_3$（均属于 $E$），
+\[
+\bigl(f(x_1)-f(x_2)\bigr)\bigl(f(x_2)-f(x_3)\bigr)>0.
+\]
+判断此命题在任意数集上是否成立；如有漏洞，给出反例并证明适当修正后的充要命题。
+\end{taskbox}
+\ans \textbf{原题按字面不成立。}取 $E=\{0,1\}$ 且 $f(0)=f(1)=0$。由于 $E$ 中不存在三点 $x_1<x_2<x_3$，所给全称条件真空成立，但 $f$ 不是严格单调的。
+
+\textbf{修正命题：}若 $E$ 至少有三个不同元素，则原充要条件成立。必要性显然：若 $f$ 严格递增或递减，相邻两个差值必同号。
+
+对充分性，任选 $a<b<c$ 属于 $E$。三点条件保证 $f(a),f(b),f(c)$ 严格同向排列；不妨假设 $f(a)<f(b)<f(c)$。对任意 $x<y$（$x,y\in E$），将有限集合 $\{a,b,c,x,y\}$ 排序为
+\[
+z_1<z_2<\cdots<z_k,\qquad k\ge3.
+\]
+根据每个相邻三元组满足条件，
+\[
+\bigl(f(z_i)-f(z_{i+1})\bigr)
+\bigl(f(z_{i+1})-f(z_{i+2})\bigr)>0
+\quad(1\le i\le k-2),
+\]
+所有相邻差都非零且符号相同。由于上述序列包含 $a<b<c$ 且 $f(a)<f(b)<f(c)$，可知每个相邻差为负，因此
+$f(z_1)<\cdots<f(z_k)$，特别有 $f(x)<f(y)$。若固定三点的函数值严格下降，则同理得到 $f$ 严格递减。
+
+故\textbf{原题需补充 $|E|\ge3$，否则只有必要性，没有一般的充分性}。
+
 \chapter{数列极限与收敛原理}
 
-% 34 entries in this chapter
+% 35 entries in this chapter
 
 \problem{HW02-04}{四项极限的严格证明}{分别证明
 \[\text{(a)}\ \frac n{n^3+2}\to0,\qquad
@@ -531,6 +557,33 @@ V=\frac1{\liminf_{n\to\infty}a_n}.
 令 $n\to\infty$（$k$ 固定），有
 $\limsup_{n\to\infty}x_n/n\le x_k/k$。对所有 $k$ 取下确界，得到 $\limsup x_n/n\le\alpha$。另一方面，由 $\alpha$ 的定义，$x_n/n\ge\alpha$，故 $\liminf x_n/n\ge\alpha$。因此
 \[\boxed{\lim_{n\to\infty}\frac{x_n}{n}=\inf_{k\ge1}\frac{x_k}{k}}.\]
+
+\begin{taskbox}{北大 2017 秋·数学分析 I·作业 05·第 7 题——三层嵌套根式极限}
+求极限
+\[
+\lim_{x\to+\infty}\Bigl(\sqrt{x+\sqrt{x+\sqrt{x}}}-x\Bigr).
+\]
+\end{taskbox}
+\ans 对于 $x\ge1$，由 $\sqrt{x}\le x$ 可知
+\[
+0<\sqrt{x+\sqrt{x}}\le\sqrt{2x}\le\sqrt2\,x.
+\]
+于是
+\[
+0<\sqrt{x+\sqrt{x+\sqrt{x}}}
+\le\sqrt{(1+\sqrt2)x}.
+\]
+因此
+\[
+\sqrt{x+\sqrt{x+\sqrt{x}}}-x
+\le\sqrt{1+\sqrt2}\,\sqrt{x}-x\longrightarrow-\infty.
+\]
+给定任意实数 $M$，当 $x$ 足够大时，右边小于 $M$，从而原式也小于 $M$。按无穷极限的定义，
+\[
+\boxed{\lim_{x\to+\infty}
+\Bigl(\sqrt{x+\sqrt{x+\sqrt{x}}}-x\Bigr)=-\infty}.
+\]
+这表示向负无穷发散，并不是收敛到有限实数。
 
 \chapter{函数极限与连续性}
 
