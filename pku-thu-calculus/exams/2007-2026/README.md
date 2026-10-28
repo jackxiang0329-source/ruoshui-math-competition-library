@@ -9,7 +9,7 @@
 - [待核验扩展线索 leads.csv](leads.csv)：清华较新年份、北大教师主页等；来源目录不能自动算完整原卷。
 - **小测/随堂测验：暂无可核验的连续20年公开资料**。必须按对应课程、开课学期和原页逐份验证，不拿课堂作业或原创小测替代原卷。
 
-- [41 道本轮原创训练题分类索引 original_practice_index.csv](original_practice_index.csv)：模拟期中17题、模拟期末18题、模拟小测6题，与上方历史真题来源严格分开。题面和解答在主书 `book/main.tex` 按章节可检索题号。
+- [114 道本轮原创训练题分类索引 original_practice_index.csv](original_practice_index.csv)：**模拟期中46题、模拟期末49题、模拟小测19题**，与上方历史考试原卷来源严格分开。题面和独立解答位于主书 `book/main.tex`，可按稳定编号检索。
 
 ## 使用建议
 
