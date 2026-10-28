@@ -67,7 +67,7 @@ for i,item in enumerate(ALL,1):
     entries.append({'record_id':f'PKUTHU-{i:04d}','source_order':i,'source_id':source_id(item),'chapter_number':c+1,'chapter':CHAPTERS[c],
                     'source_status':'mathematics_rephrased_solution_independent',
                     'original_page_comparison':('verified_official_pdf_page' if source_id(item).startswith(('PKU-2017-HW03','PKU-2017-HW04','PKU-2017-HW13','PKU-2017-HW14')) else 'official_pdf_text_only' if source_id(item).startswith(('PKU-2017-HW06','PKU-2017-HW07')) else 'third_party_text_not_verified_against_original' if source_id(item).startswith('THU-2025-ONLINE') else 'not_complete'),
-                    'source_url': ('https://math.pku.edu.cn/teachers/wangjj/2017fall/hw'+source_id(item).split('HW')[1][:2]+'.pdf' if source_id(item).startswith('PKU-2017-HW') else 'https://kmath.cn/math/papername.aspx?paperid=2216' if 'THU-2025-ONLINE' in source_id(item) else '')}
+                    'source_url': ('https://math.pku.edu.cn/teachers/wangjj/2017fall/hw'+source_id(item).split('HW')[1][:2]+'.pdf' if source_id(item).startswith('PKU-2017-HW') else 'https://kmath.cn/math/papername.aspx?paperid=2216' if 'THU-2025-ONLINE' in source_id(item) else '')})
 
 preamble=r'''% !TeX program = xelatex
 % Generated from base_101.tex and extras.tex by scripts/build_book.py
