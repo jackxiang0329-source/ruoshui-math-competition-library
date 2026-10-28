@@ -1356,6 +1356,50 @@ $L(c+L)=c(1+L)$，即 $L^2=c$；由于 $L>0$，有 $\boxed{L=\sqrt c}$。
 \]
 故结果为 $\boxed{\log2-2+\pi/2}$。
 
+
+% PKUTHU-1351 | PKU-2021-MID-Q02b | verified PKU teacher-posted solution image; independently reconstructed proof
+\begin{taskbox}{北大2021高等数学 A·n 次方根数列的收敛与定量界（PKU-2021-MID-Q02b）}
+证明
+\[\lim_{n\to\infty}\sqrt[n]{n}=1,\]
+并给出收敛速度的对数表达式。
+\end{taskbox}
+\ans 对于 $n\ge1$，利用 $t^{-1}\le t^{-1/2}$（$t\ge1$）可得
+\[
+0\le\ln n=\int_1^n\frac{dt}{t}
+\le\int_1^n\frac{dt}{\sqrt t}
+=2(\sqrt n-1).
+\]
+因此 $0\le(\ln n)/n\le2/\sqrt n\to0$。又
+\[
+\sqrt[n]{n}=\exp\left(\frac{\ln n}{n}\right),
+\]
+故由指数函数连续性，$\boxed{\sqrt[n]{n}\to1}$。
+同时利用 $e^u=1+u+O(u^2)$（$u\to0$），可得更加精确的
+\[
+\boxed{\sqrt[n]{n}=1+\frac{\ln n}{n}
++O\!\left(\frac{(\ln n)^2}{n^2}\right)}.
+\]
+这是题目极限之外的定量收敛速度。
+
+
+% PKUTHU-1352 | PKU-2021-MID-Q02c | verified PKU teacher-posted solution image; independently reconstructed proof
+\begin{taskbox}{北大2021高等数学 A·非绝对估计型数列的柯西准则（PKU-2021-MID-Q02c）}
+令
+\[x_n=\sum_{k=1}^n\frac{\sin k}{k^2}.\]
+直接利用柯西准则证明数列 $\{x_n\}$ 收敛，并给出任意尾和的统一误差界。
+\end{taskbox}
+\ans 对任意 $m,n\ge1$，利用 $|\sin k|\le1$ 和 $k\mapsto k^{-2}$ 单调递减，有
+\[
+|x_{n+m}-x_n|
+\le\sum_{k=n+1}^{n+m}\frac{|\sin k|}{k^2}
+\le\sum_{k=n+1}^{\infty}\frac1{k^2}
+\le\int_n^\infty\frac{dt}{t^2}=\frac1n.
+\]
+最后一个积分不等式来自 $1/k^2\le\int_{k-1}^kt^{-2}dt$。故对每个 $\varepsilon>0$，取 $N>1/\varepsilon$，当 $n>N$、$m\ge1$ 时均有 $|x_{n+m}-x_n|<\varepsilon$。实数完备性与柯西收敛准则遂保证 $\{x_n\}$ 收敛。
+若记极限为 $S$，令 $m\to\infty$ 还得到全体 $n\ge1$ 上有效的
+\[\boxed{|S-x_n|\le1/n}.\]
+这是严格的余项控制，而非单凭图像或数值计算判断收敛。
+
 \chapter{函数极限与连续性}
 
 % 53 entries in this chapter
@@ -2268,6 +2312,21 @@ a_t=(1-t)a+tc,\quad b_t=(1-t)b+td,\quad
 H(t)=\frac{f(b_t)-f(a_t)}{b_t-a_t}\quad(0\le t\le1).
 \]
 这里 $a_t,b_t\in(0,1)$，而 $b_t-a_t=(1-t)(b-a)+t(d-c)>0$，故 $H$ 连续且 $H(0)=\alpha,H(1)=\beta$。由介值定理，存在 $t_0\in(0,1)$ 使 $H(t_0)=\lambda$。取 $x_5=a_{t_0}$、$x_6=b_{t_0}$ 即可。全程不需要假定 $f$ 可导。
+
+
+% PKUTHU-1353 | PKU-2021-MID-Q04 | verified PKU teacher-posted solution image; independently reconstructed proof
+\begin{taskbox}{北大2021高等数学 A·高速列车行程的滑动时间窗介值原理（PKU-2021-MID-Q04）}
+高铁行驶路程 $s(t)$ 是 $[0,10]$ 上的连续函数，且 $s(10)-s(0)=1000$ 米。证明：存在长度为 $1$ 秒的时间段，恰好行驶 $100$ 米，即存在 $\tau\in[0,9]$ 满足 $s(\tau+1)-s(\tau)=100$。
+\end{taskbox}
+\ans 设
+\[g(t)=s(t+1)-s(t),\qquad 0\le t\le9.\]
+由于 $s$ 在 $[0,10]$ 上连续，$g$ 在 $[0,9]$ 上连续。其整数点取值之和因望远镜消去而满足
+\[
+\sum_{j=0}^9 g(j)
+=\sum_{j=0}^9[s(j+1)-s(j)]
+=s(10)-s(0)=1000.
+\]
+若某个 $j\in\{0,\ldots,9\}$ 已有 $g(j)=100$，命题成立；否则，由十个数的平均值恰为 $100$，必存在 $i,j$ 使 $g(i)<100<g(j)$。应用连续函数的介值定理于端点为 $i,j$ 的闭区间，存在 $\tau$ 使 $g(\tau)=100$。所以所求一秒时段必然存在。这里不要求 $s$ 可微，也无须假定速度连续。
 
 \chapter{导数与可微性}
 
@@ -4002,6 +4061,29 @@ f'(\beta)=\frac{-f(c)}{b-c}<0.\]
 并且 $x\ln\frac{1+x}{1-x}=t\ln\frac{1+t}{1-t}\ge2x^2$。另一方面 $\cos x\ge1-x^2/2$（由 $\cos x=1-2\sin^2(x/2)$ 及 $|\sin u|\le|u|$）。于是
 \[x\ln\frac{1+x}{1-x}+\cos x\ge1+\frac{3x^2}{2}\ge1+\frac{x^2}{2}.\]
 等号仅当 $x=0$。
+
+% PKUTHU-1355 | PKU-2021-FINAL-Q06 | verified PKU teacher-posted solution image; independently reconstructed proof
+\begin{taskbox}{北大2021高等数学 A·有限函数极限与有界二阶导数推出一阶导数趋零（PKU-2021-FINAL-Q06）}
+设 $f:(0,\infty)\to\mathbb R$ 二阶可导，$\lim_{x\to+\infty}f(x)=L\in\mathbb R$，且存在 $M<\infty$ 使 $|f''(x)|\le M$ 对所有 $x>0$ 成立。证明
+\[\lim_{x\to+\infty}f'(x)=0.\]
+\end{taskbox}
+\ans 固定任意 $h>0$。对 $[x,x+h]$ 使用带 Lagrange 余项的二阶 Taylor 公式：存在 $\xi\in(x,x+h)$ 使
+\[
+f(x+h)=f(x)+hf'(x)+\frac{h^2}{2}f''(\xi).
+\]
+于是
+\[
+|f'(x)|
+\le\frac{|f(x+h)-L|+|f(x)-L|}{h}+\frac{Mh}{2}.
+\]
+由于 $f(x)\to L$，对\emph{每个固定} $h>0$，当 $x\to\infty$ 时前两个分式均趋零，因此
+\[
+0\le\limsup_{x\to\infty}|f'(x)|\le \frac{Mh}{2}.
+\]
+这个上界对任意 $h>0$ 成立，令 $h\downarrow0$，得到 $\limsup_{x\to\infty}|f'(x)|=0$。故
+\[\boxed{\lim_{x\to+\infty}f'(x)=0}.\]
+证明没有将函数极限与求导运算直接交换；关键在于二阶导数的一致界给出了可控的 Taylor 余项。
+
 \chapter{泰勒公式与渐近估计}
 
 % 45 entries in this chapter
@@ -7080,6 +7162,38 @@ $A=\int_0^2(t^3+A)dt=4+2A$，故 $A=-4$，于是 $\boxed{f(x)=x^3-4}$。
 \left(\int_0^R(g-g')dx\right)
 \le A(B_R+g(0)-g(R))\le A(B_R+g(0)).\]
 故 $B_R$ 受二次不等式统一控制，且 $B_R$ 随 $R$ 递增，因而有有限极限，即 $\int_0^\infty dx/f$ 收敛。
+
+
+% PKUTHU-1354 | PKU-2021-FINAL-Q04a | verified PKU teacher-posted solution image; independently reconstructed proof
+\begin{taskbox}{北大2021高等数学 A·四次有理函数积分的实二次因式分解（PKU-2021-FINAL-Q04a）}
+求不定积分
+\[\int\frac{x^4}{1+x^4}\,dx.\]
+\end{taskbox}
+\ans 先将被积函数拆为 $x^4/(1+x^4)=1-1/(1+x^4)$。由实二次因式分解
+\[
+x^4+1=(x^2+\sqrt2 x+1)(x^2-\sqrt2 x+1)
+\]
+及部分分式
+\[
+\frac1{x^4+1}=\frac1{2\sqrt2}
+\left[\frac{x+\sqrt2}{x^2+\sqrt2 x+1}
++\frac{\sqrt2-x}{x^2-\sqrt2 x+1}\right]
+\]
+得
+\[
+\begin{aligned}
+G(x):=\int\frac{dx}{1+x^4}
+={}&\frac1{4\sqrt2}
+\ln\frac{x^2+\sqrt2 x+1}{x^2-\sqrt2 x+1}\\
+&+\frac1{2\sqrt2}
+\bigl[\arctan(\sqrt2x+1)+\arctan(\sqrt2x-1)\bigr]+C.
+\end{aligned}
+\]
+可以分别求导验证 $G'(x)=(1+x^4)^{-1}$。注意两个二次式的判别式均为 $-2$，对任意实数 $x$ 都严格为正，因此对数商始终有定义。最终
+\[
+\boxed{\int\frac{x^4}{1+x^4}\,dx=x-G(x)+C},
+\]
+其中取上面 $G$ 的无常数部分即可。
 
 \chapter{定积分应用与几何}
 

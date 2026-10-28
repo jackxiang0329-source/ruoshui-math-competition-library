@@ -279,5 +279,12 @@ assert len(_pku2018_grad_keys) == 10
 assert all(sum(z["source_id"] == "PKU-2018-GRAD-MA-" + k for z in items) == 1 for k in _pku2018_grad_keys)
 assert all(next(z for z in items if z["source_id"] == "PKU-2018-GRAD-MA-" + k)["source_status"] == "third_party_reprinted_graduate_entrance_exam_original_unverified_independent_solution" for k in _pku2018_grad_keys)
 
+
+# PKU 2021 teacher answer images: 3 previously missing midterm items and 2 final items.
+_pku_teacher_missing = ["PKU-2021-MID-Q02b","PKU-2021-MID-Q02c","PKU-2021-MID-Q04","PKU-2021-FINAL-Q04a","PKU-2021-FINAL-Q06"]
+assert len(_pku_teacher_missing)==5
+assert all(sum(z["source_id"] == sid for z in items)==1 for sid in _pku_teacher_missing)
+assert all(next(z for z in items if z["source_id"] == sid)["source_status"] == "independent_solution_from_official_teacher_posted_answer_image" for sid in _pku_teacher_missing)
+
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
