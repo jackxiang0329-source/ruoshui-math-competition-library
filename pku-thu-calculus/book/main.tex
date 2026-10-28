@@ -2666,7 +2666,7 @@ $\lim_{n\to\infty}(f(0)+f(1/n)+\cdots+f(1))/n=M$，证明 $f\equiv M$。
 
 \chapter{级数与函数列}
 
-% 19 entries in this chapter
+% 26 entries in this chapter
 
 \problem{HW08-01}{两条四阶 Taylor 展开}{把 $\log(\cos x+\sin x)$ 与 $x/(2x^2+x-1)$ 在 $x=0$ 展开到四阶（含 $o(x^4)$）。}
 \solution 在 $x=0$ 附近有 $\cos x+\sin x=1+x-\frac12x^2-\frac16x^3+\frac1{24}x^4+O(x^5)$。代入 $\log(1+u)$ 的幂级数并收集各阶，得
@@ -2849,9 +2849,85 @@ $f$ 为实轴上 $2\pi$ 周期奇函数，且 $0\le x\le\pi$ 时 $f(x)=x(\pi-x)$
 所以奇数倒数六次和为 $\pi^6/960$。又全部自然数的和为奇数项之和除以 $1-2^{-6}$，于是
 \[\boxed{\sum_{n=1}^\infty n^{-6}=\frac{\pi^6}{945}}.\]
 
+
+% PKUTHU-0332 | THU-2025-A2-FINAL-F04 | source https://kmath.cn/math/papername.aspx?paperid=1763 (community exam transcription)
+\begin{taskbox}{清华微积分 A(2)·有绝对可和扰动的交错调和级数（THU-2025-A2-FINAL-F04）}
+讨论 $\sum_{n=1}^\infty(\cos(n^3)/n^2+(-1)^n/n)$ 的收敛类型。
+\end{taskbox}
+\ans $\sum|\cos(n^3)|/n^2\le\sum1/n^2<\infty$，而 $\sum(-1)^n/n$ 条件收敛，因此原级数收敛。由 $|u+v|\ge|v|-|u|$，
+\[\sum_{n=1}^N|\,\cos(n^3)/n^2+(-1)^n/n\,|
+\ge\sum_{n=1}^N1/n-\sum_{n=1}^\infty1/n^2\to\infty.\]
+所以 $\boxed{\text{条件收敛}}$。
+
+
+% PKUTHU-0337 | THU-2025-A2-FINAL-F09 | source https://kmath.cn/math/papername.aspx?paperid=1763 (community exam transcription)
+\begin{taskbox}{清华微积分 A(2)·指数平方被积函数的 Taylor 级数（THU-2025-A2-FINAL-F09）}
+令 $F(x)=\int_0^xe^{t^2}dt$。求 $x=0$ 的 Taylor 级数及收敛半径。
+\end{taskbox}
+\ans $e^{t^2}=\sum_{n=0}^\infty t^{2n}/n!$ 在任何有界区间一致收敛，可逐项积分得到
+\[\boxed{F(x)=\sum_{n=0}^\infty\frac{x^{2n+1}}{n!(2n+1)}}.\]
+由于指数级数整函数，此级数对每个实数 $x$ 收敛（收敛半径无穷大）。
+
+
+% PKUTHU-0343 | THU-2025-A2-FINAL-Q15 | source https://kmath.cn/math/papername.aspx?paperid=1763 (community exam transcription)
+\begin{taskbox}{清华微积分 A(2)·全平面收敛的阶乘幂级数求和（THU-2025-A2-FINAL-Q15）}
+求 $\sum_{n=1}^\infty\frac{nx^n}{(n+1)!}$ 的收敛域与和函数。
+\end{taskbox}
+\ans 由阶乘增长，该级数对一切实数 $x$ 绝对收敛。利用
+$\frac n{(n+1)!}=\frac1{n!}-\frac1{(n+1)!}$，
+\[\begin{aligned}
+S(x)&=(e^x-1)-\frac{e^x-1-x}{x}\\
+&=\boxed{\frac{(x-1)e^x+1}{x}}\qquad(x\ne0).
+\end{aligned}\]
+在 $x=0$，原级数各项为零，$S(0)=0$，右式具有同样的可去间断连续延拓。
+
+
+% PKUTHU-0344 | THU-2025-A2-FINAL-Q16a | source https://kmath.cn/math/papername.aspx?paperid=1763 (community exam transcription)
+\begin{taskbox}{清华微积分 A(2)·偶周期二次函数的 Fourier 余弦展开（THU-2025-A2-FINAL-Q16a）}
+设 $f$ 为 $2\pi$ 周期偶函数，并在 $[-\pi,\pi]$ 上满足
+$f(x)=(2\pi|x|-x^2)/4$。求 Fourier 级数。
+\end{taskbox}
+\ans 因 $f$ 偶，$b_n=0$。计算
+\[a_0=\frac2\pi\int_0^\pi\left(\frac{\pi x}{2}-\frac{x^2}{4}\right)dx=\frac{\pi^2}{3}.\]
+分部积分两次得
+\[a_n=\frac2\pi\int_0^\pi\left(\frac{\pi x}{2}-\frac{x^2}{4}\right)\cos(nx)dx=-\frac1{n^2}.\]
+周期延拓连续且分段光滑，Fourier 级数处处收敛为 $f$；又由 $\sum n^{-2}<\infty$ 可知一致收敛。因此
+\[\boxed{f(x)=\frac{\pi^2}{6}-\sum_{n=1}^\infty\frac{\cos(nx)}{n^2}}.\]
+
+
+% PKUTHU-0345 | THU-2025-A2-FINAL-Q16b | source https://kmath.cn/math/papername.aspx?paperid=1763 (community exam transcription)
+\begin{taskbox}{清华微积分 A(2)·从 Fourier 级数求二次倒数和（THU-2025-A2-FINAL-Q16b）}
+利用 $f(x)=\pi^2/6-\sum_{n=1}^\infty\cos(nx)/n^2$ 和 $f(0)=0$，求 $\sum_{n\ge1}n^{-2}$。
+\end{taskbox}
+\ans 在 $x=0$ 代入并利用余弦级数绝对收敛：
+\[0=f(0)=\frac{\pi^2}{6}-\sum_{n=1}^\infty\frac1{n^2}.\]
+故 $\boxed{\sum_{n=1}^\infty n^{-2}=\pi^2/6}$。
+
+
+% PKUTHU-0346 | THU-2025-A2-FINAL-Q16c | source https://kmath.cn/math/papername.aspx?paperid=1763 (community exam transcription)
+\begin{taskbox}{清华微积分 A(2)·由 Parseval 恒等式求四次倒数和（THU-2025-A2-FINAL-Q16c）}
+对偶周期函数 $f(x)=(2\pi|x|-x^2)/4$（$|x|\le\pi$），用其 Fourier 系数 $a_0=\pi^2/3$、$a_n=-1/n^2$ 求 $\sum_{n\ge1}1/n^4$。
+\end{taskbox}
+\ans 由 Parseval 公式，
+\[\frac1\pi\int_{-\pi}^{\pi}f(x)^2dx=\frac{a_0^2}{2}+\sum_{n=1}^\infty a_n^2
+=\frac{\pi^4}{18}+\sum_{n=1}^\infty\frac1{n^4}.\]
+另一方面，
+\[\frac2\pi\int_0^\pi\left(\frac{\pi x}{2}-\frac{x^2}{4}\right)^2dx=\frac{\pi^4}{15}.\]
+相减得到
+\[\boxed{\sum_{n=1}^\infty n^{-4}=\frac{\pi^4}{90}}.\]
+
+
+% PKUTHU-0347 | THU-2025-A2-FINAL-Q17 | source https://kmath.cn/math/papername.aspx?paperid=1763 (community exam transcription)
+\begin{taskbox}{清华微积分 A(2)·等度连续函数列逐点收敛蕴含一致收敛（THU-2025-A2-FINAL-Q17）}
+若每个 $f_n$ 在 $[a,b]$ 上可微且存在同一常数 $M$ 使 $|f_n'(x)|\le M$；若 $f_n(x)$ 对每个 $x\in[a,b]$ 收敛，证明该函数列一致收敛。
+\end{taskbox}
+\ans 对每个 $n$ 由中值定理有 $|f_n(x)-f_n(y)|\le M|x-y|$。若 $M=0$，各函数常值，结论直接；设 $M>0$。给定 $\varepsilon>0$，将紧区间用有限网格点 $x_1,\ldots,x_k$ 覆盖，使每点距某网格点不超过 $\delta=\varepsilon/(3M)$。对各有限网格点，逐点收敛推出 $\{f_n(x_j)\}$ 都是 Cauchy；选统一的 $N$ 使 $m,n\ge N$ 时所有 $j$ 有 $|f_m(x_j)-f_n(x_j)|<\varepsilon/3$。任取 $x$ 选附近网格点，三角不等式得
+\[|f_m(x)-f_n(x)|\le M|x-x_j|+\varepsilon/3+M|x-x_j|\le\varepsilon.\]
+故函数列一致 Cauchy；实数完备性逐点给出极限 $f$，再令 $m\to\infty$，即得 $f_n\to f$ 一致收敛。
+
 \chapter{多元函数与向量分析}
 
-% 18 entries in this chapter
+% 31 entries in this chapter
 
 \problem{HW06-01}{椭圆焦点的镜面反射性质}{在椭圆上的任一点 $P$，证明从一个焦点沿直线射向 $P$ 的光线按照镜面反射定律反射后经过另一焦点。}
 \solution 记焦点 $F_1,F_2$，椭圆为 $|P-F_1|+|P-F_2|=2a$。令 $u_i=(P-F_i)/|P-F_i|$ 为从焦点指向 $P$ 的单位向量。对椭圆等值函数求梯度，切线的法向量与 $u_1+u_2$ 平行。设法线单位向量 $N=(u_1+u_2)/|u_1+u_2|$。反射公式把入射单位方向 $u_1$ 变成
@@ -3028,9 +3104,141 @@ v(1,y)=-\frac{1+y^2}{2},\quad v(1,0)=-\frac12.\]
 \[g(s,t)=-st-s^2-t^2+o(r^2).\]
 因 $s^2+st+t^2\ge\tfrac12(s^2+t^2)$，当足够接近原点但不等于原点时 $g(s,t)<0=g(0,0)$。故 $\boxed{g(0,0)=0\text{ 为严格局部极大值}}$。
 
+
+% PKUTHU-0329 | THU-2025-A2-FINAL-F01 | source https://kmath.cn/math/papername.aspx?paperid=1763 (community exam transcription)
+\begin{taskbox}{清华微积分 A(2)·空间方向导数的单位化（THU-2025-A2-FINAL-F01）}
+求 $F=x^2+xy$ 在 $(1,0,1)$ 沿方向 $v=(2,-1,2)$ 的方向导数。
+\end{taskbox}
+\ans 梯度为 $\nabla F=(2x+y,x,0)$，所以 $\nabla F(1,0,1)=(2,1,0)$。方向向量长度为 $3$，单位向量 $(2,-1,2)/3$，因此 $\boxed{D_vF=(2,1,0)\cdot(2,-1,2)/3=1}$。
+
+
+% PKUTHU-0330 | THU-2025-A2-FINAL-F02 | source https://kmath.cn/math/papername.aspx?paperid=1763 (community exam transcription)
+\begin{taskbox}{清华微积分 A(2)·反正切复合函数的混合偏导（THU-2025-A2-FINAL-F02）}
+令 $z(x,y)=\arctan(xy^2)$，求 $z_{xy}(0,1)$。
+\end{taskbox}
+\ans 先算 $z_x=y^2/(1+x^2y^4)$，再对 $y$ 求导并代 $x=0,y=1$，得到 $\boxed{z_{xy}(0,1)=2}$。
+
+
+% PKUTHU-0331 | THU-2025-A2-FINAL-F03 | source https://kmath.cn/math/papername.aspx?paperid=1763 (community exam transcription)
+\begin{taskbox}{清华微积分 A(2)·径向振荡函数偏导存在的参数（THU-2025-A2-FINAL-F03）}
+设 $f(0,0)=0$，而 $(x,y)\ne(0,0)$ 时
+$f(x,y)=(x^2+y^2)^p\sin(1/\sqrt{x^2+y^2})$。求原点处两个一阶偏导均存在时的 $p\in\mathbb R$。
+\end{taskbox}
+\ans 按定义，
+\[\frac{f(h,0)-f(0,0)}h=\frac{|h|^{2p}}h\sin(1/|h|).\]
+当 $p>1/2$ 时绝对值不超过 $|h|^{2p-1}\to0$；当 $p=1/2$ 时该商振荡不收敛；当 $p<1/2$ 时沿正弦为 $\pm1$ 的趋零序列发散。$y$ 方向同理，故 $\boxed{p>1/2}$，两个偏导均为零。
+
+
+% PKUTHU-0333 | THU-2025-A2-FINAL-F05 | source https://kmath.cn/math/papername.aspx?paperid=1763 (community exam transcription)
+\begin{taskbox}{清华微积分 A(2)·分段平面区域的二重积分面积（THU-2025-A2-FINAL-F05）}
+计算
+\[A=\int_0^{1/2}dx\int_0^{\sqrt{3x}}dy+\int_{1/2}^1dx\int_0^{\sqrt{1-x^2}}dy.\]
+\end{taskbox}
+\ans 先积分 $y$，得
+\[A=\int_0^{1/2}\sqrt{3x}\,dx+\int_{1/2}^1\sqrt{1-x^2}\,dx.\]
+前项为 $1/\sqrt6$；后项由原函数 $\frac12(x\sqrt{1-x^2}+\arcsin x)$ 得 $\pi/6-\sqrt3/8$。故
+\[\boxed{A=\frac1{\sqrt6}+\frac{\pi}{6}-\frac{\sqrt3}{8}}.\]
+
+
+% PKUTHU-0334 | THU-2025-A2-FINAL-F06 | source https://kmath.cn/math/papername.aspx?paperid=1763 (community exam transcription)
+\begin{taskbox}{清华微积分 A(2)·偏心圆的第一类曲线积分（THU-2025-A2-FINAL-F06）}
+$L$ 为圆 $x^2+(y-1)^2=1$。计算 $\int_L[x\sqrt{x^2+y^2}+x^2+y^2]\,dl$。
+\end{taskbox}
+\ans 令 $x=\cos t,y=1+\sin t$，$0\le t\le2\pi$，则 $dl=dt$，且 $x^2+y^2=2+2\sin t$。含因子 $x\sqrt{x^2+y^2}$ 的部分在替换 $t\mapsto\pi-t$ 或左右半圆配对下相消。因此
+\[\int_L(x^2+y^2)\,dl=\int_0^{2\pi}(2+2\sin t)dt=\boxed{4\pi}.\]
+
+
+% PKUTHU-0335 | THU-2025-A2-FINAL-F07 | source https://kmath.cn/math/papername.aspx?paperid=1763 (community exam transcription)
+\begin{taskbox}{清华微积分 A(2)·球面截圆上的闭合曲线积分（THU-2025-A2-FINAL-F07）}
+令 $L$ 为球面 $x^2+y^2+z^2=1$ 与平面 $z=x$ 的交线，求 $\oint_L xz\,dz$（方向任意）。
+\end{taskbox}
+\ans 在交线上 $z=x$ 且 $dz=dx$，所以被积微分形式为 $x^2dx=d(x^3/3)$，为全微分。沿闭曲线积分必为零，故 $\boxed{\oint_Lxz\,dz=0}$。
+
+
+% PKUTHU-0338 | THU-2025-A2-FINAL-F10 | source https://kmath.cn/math/papername.aspx?paperid=1763 (community exam transcription)
+\begin{taskbox}{清华微积分 A(2)·保守向量场中未知系数函数（THU-2025-A2-FINAL-F10）}
+若微分形式
+\[(z^2 f(y)+e^x)\,dx+(xz^2+\cos y)\,dy+(2xyz-z)\,dz\]
+在三维空间为恰当微分，且 $f$ 可微，求 $f(y)$。
+\end{taskbox}
+\ans 保守性要求混合偏导一致。由 $\partial_y(z^2f(y)+e^x)=\partial_x(xz^2+\cos y)$ 得 $z^2f'(y)=z^2$，故 $f'(y)=1$。又由 $\partial_z(z^2f(y)+e^x)=\partial_x(2xyz-z)$ 得 $2zf(y)=2yz$，故 $\boxed{f(y)=y}$。
+
+
+% PKUTHU-0339 | THU-2025-A2-FINAL-Q11 | source https://kmath.cn/math/papername.aspx?paperid=1763 (community exam transcription)
+\begin{taskbox}{清华微积分 A(2)·双曲线边界的二重积分变量代换（THU-2025-A2-FINAL-Q11）}
+区域 $D$ 由 $xy=1,xy=2,y^2=x,y^2=2x$ 围成，计算
+\[\iint_D\frac{2x}{y^2+xy^3}\,dx\,dy.\]
+\end{taskbox}
+\ans 在 $D$ 中 $x,y>0$，取 $u=xy,\ v=y^2/x$，则 $1\le u,v\le2$。计算变换 Jacobian：
+\[\frac{\partial(u,v)}{\partial(x,y)}
+=\begin{vmatrix}y&x\\-y^2/x^2&2y/x\end{vmatrix}
+=3y^2/x=3v.\]
+原 integrand 为 $2/[v(1+u)]$，故
+\[\iint_D\frac{2x}{y^2+xy^3}dxdy
+=\int_1^2\int_1^2\frac{2\,du\,dv}{3v^2(1+u)}
+=\boxed{\frac13\ln\frac32}.\]
+
+
+% PKUTHU-0340 | THU-2025-A2-FINAL-Q12 | source https://kmath.cn/math/papername.aspx?paperid=1763 (community exam transcription)
+\begin{taskbox}{清华微积分 A(2)·螺旋曲面上的第一类曲面积分（THU-2025-A2-FINAL-Q12）}
+曲面 $\Sigma$ 由 $r(u,v)=(u\cos v,u\sin v,v)$（$0\le u\le1,\ 0\le v\le2\pi$）参数化。求
+$\iint_\Sigma \frac{z}{\sqrt{1+x^2+y^2}}\,dS$。
+\end{taskbox}
+\ans 参数导数 $r_u=(\cos v,\sin v,0)$、$r_v=(-u\sin v,u\cos v,1)$，故 $\|r_u\times r_v\|=\sqrt{1+u^2}$。又 $z=v$，$\sqrt{1+x^2+y^2}=\sqrt{1+u^2}$，因此
+\[\iint_\Sigma\frac{z}{\sqrt{1+x^2+y^2}}dS
+=\int_0^1du\int_0^{2\pi}v\,dv=\boxed{2\pi^2}.\]
+
+
+% PKUTHU-0341 | THU-2025-A2-FINAL-Q13 | source https://kmath.cn/math/papername.aspx?paperid=1763 (community exam transcription)
+\begin{taskbox}{清华微积分 A(2)·球壳锥形区域的散度定理（THU-2025-A2-FINAL-Q13）}
+令 $\Omega=\{1\le x^2+y^2+z^2\le4,\ z\ge\sqrt{x^2+y^2}\}$，$S=\partial\Omega$ 取外侧。求
+\[\iint_S xz\,dy\,dz+yz\,dz\,dx+z\sqrt{x^2+y^2}\,dx\,dy.\]
+\end{taskbox}
+\ans 向量场为 $V=(xz,yz,z\rho)$，$\rho=\sqrt{x^2+y^2}$，其散度为 $2z+\rho$（在轴线上亦由连续延拓成立）。由散度定理及球坐标，$\Omega$ 满足 $1\le r\le2$、$0\le\theta\le\pi/4$、$0\le\varphi\le2\pi$。所以
+\[\begin{aligned}
+I&=\int_1^2r^3dr\int_0^{2\pi}d\varphi\int_0^{\pi/4}(2\cos\theta+\sin\theta)\sin\theta\,d\theta\\
+&=\frac{15}{4}\cdot2\pi\cdot\left(\frac14+\frac\pi8\right)
+=\boxed{\frac{15\pi(2+\pi)}{16}}.
+\end{aligned}\]
+
+
+% PKUTHU-0342 | THU-2025-A2-FINAL-Q14 | source https://kmath.cn/math/papername.aspx?paperid=1763 (community exam transcription)
+\begin{taskbox}{清华微积分 A(2)·非圆对称一形式的环绕积分（THU-2025-A2-FINAL-Q14）}
+$L^+$ 为圆 $x^2+y^2=10$ 的逆时针方向，计算
+\[\oint_{L^+}\frac{y\,dx-(x-2)\,dy}{(x-2)^2+4y^2}.\]
+\end{taskbox}
+\ans 令 $X=x-2$、$Y=2y$，则
+\[\frac{y\,dx-(x-2)\,dy}{(x-2)^2+4y^2}
+=-\frac12\frac{X\,dY-Y\,dX}{X^2+Y^2}.\]
+线性变换保向，原圆包围点 $(2,0)$，故像曲线绕原点一圈，绕数为 $1$。标准角形式积分为 $2\pi$，因此 $\boxed{-\pi}$。
+
+
+% PKUTHU-0348 | THU-2025-A2-FINAL-Q18a | source https://kmath.cn/math/papername.aspx?paperid=1763 (community exam transcription)
+\begin{taskbox}{清华微积分 A(2)·单位球上径向梯度与积分恒等式（THU-2025-A2-FINAL-Q18a）}
+$f\in C^1(B)$，$B=\{(x,y,z):x^2+y^2+z^2\le1\}$，且 $f$ 在单位球面上恒为 $0$。证明
+\[\iiint_B(xf_x+yf_y+zf_z)\,dV=-3\iiint_Bf\,dV.\]
+\end{taskbox}
+\ans 令 $V=(xf,yf,zf)$，则
+$\operatorname{div}V=3f+xf_x+yf_y+zf_z$。在球面上 $f=0$，故 $V$ 的法向通量为零。由散度定理
+\[0=\int_{\partial B}V\cdot n\,dS=\iiint_B(3f+xf_x+yf_y+zf_z)dV,\]
+整理即得所需恒等式。
+
+
+% PKUTHU-0349 | THU-2025-A2-FINAL-Q18b | source https://kmath.cn/math/papername.aspx?paperid=1763 (community exam transcription)
+\begin{taskbox}{清华微积分 A(2)·单位球消失边界数据的最优径向估计（THU-2025-A2-FINAL-Q18b）}
+在上一题条件下，设 $M=\max_{B}\|\nabla f\|$。证明
+\[\left|\iiint_B f\,dV\right|\le\frac{\pi}{3}M.\]
+\end{taskbox}
+\ans 对球内 $r=\sqrt{x^2+y^2+z^2}>0$ 的点 $P$, 沿其半径与单位球面交点 $Q=P/r$ 作线段。因 $f(Q)=0$，由一元中值定理及梯度估计
+\[|f(P)|=|f(P)-f(Q)|\le M\|P-Q\|=M(1-r).\]
+在球心处同样由连续性成立。积分并用球坐标得
+\[\left|\iiint_B f\,dV\right|\le\iiint_B|f|dV
+\le4\pi M\int_0^1r^2(1-r)dr
+=\boxed{\frac\pi3 M}.\]
+
 \chapter{常微分方程与递推方程}
 
-% 17 entries in this chapter
+% 18 entries in this chapter
 
 \problem{HW06-04}{切比雪夫微分方程}{对 $m\ge1$，考虑 $T_m(x)=2^{1-m}\cos(m\arccos x)$。证明它在 $(-1,1)$ 上满足 $(1-x^2)T_m''-xT_m'+m^2T_m=0$。}
 \solution 设 $x=\cos\theta$、$y(x)=\cos(m\theta)$，则 $\theta'=-(1-x^2)^{-1/2}$，从而
@@ -3173,6 +3381,16 @@ $\bigl((y+5)/\sin x\bigr)'=0$，所以 $y=C\sin x-5$。直接代回原方程可�
 \end{taskbox}
 \ans 齐次根为 $1,3$。设特解 $A\sin x+B\cos x$，代入比较系数得 $2A+4B=10,\ -4A+2B=0$，解得 $A=1,B=2$。因此
 \[\boxed{y=C_1e^x+C_2e^{3x}+\sin x+2\cos x}.\]
+
+
+% PKUTHU-0336 | THU-2025-A2-FINAL-F08 | source https://kmath.cn/math/papername.aspx?paperid=1763 (community exam transcription)
+\begin{taskbox}{清华微积分 A(2)·恰当微分形式的势函数（THU-2025-A2-FINAL-F08）}
+求微分方程 $(2xy^3-y^2\cos x)dx+(1-2y\sin x+3x^2y^2)dy=0$ 的一般积分。
+\end{taskbox}
+\ans 记 $M=2xy^3-y^2\cos x$、$N=1-2y\sin x+3x^2y^2$。直接算
+$M_y=6xy^2-2y\cos x=N_x$，故形式恰当。对 $M$ 关于 $x$ 积分得势函数
+$\Phi=x^2y^3-y^2\sin x+h(y)$；比较 $\Phi_y=N$ 得 $h'(y)=1$。故
+\[\boxed{x^2y^3-y^2\sin x+y=C}.\]
 
 \chapter{综合证明与其他专题}
 

@@ -38,7 +38,7 @@ assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert "官方作业与答案来源索引" in tex, "source appendix was dropped"
 
-assert n >= 328, ("unexpected item count regression", n)
+assert n >= 349, ("unexpected item count regression", n)
 assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
@@ -79,3 +79,5 @@ assert all(sum(x["source_id"] == sid for x in items) == 1 for sid in ["THU-2022-
 assert all(sum(x["source_id"] == sid for x in items) == 1 for sid in ["PKU-2025-A2-FINAL-Q1a","PKU-2025-A2-FINAL-Q1b","PKU-2025-A2-FINAL-Q2a","PKU-2025-A2-FINAL-Q2b","PKU-2025-A2-FINAL-Q3a","PKU-2025-A2-FINAL-Q3b","PKU-2025-A2-FINAL-Q4a","PKU-2025-A2-FINAL-Q4b","PKU-2025-A2-FINAL-Q5","PKU-2025-A2-FINAL-Q6a","PKU-2025-A2-FINAL-Q6b","PKU-2025-A2-FINAL-Q7","PKU-2025-A2-FINAL-Q8","PKU-2025-A2-FINAL-Q9a","PKU-2025-A2-FINAL-Q9b"])
 
 assert all(sum(x["source_id"] == sid for x in items) == 1 for sid in ["PKU-2026-A1-EXAM-Q1a","PKU-2026-A1-EXAM-Q1b","PKU-2026-A1-EXAM-Q1c","PKU-2026-A1-EXAM-Q1d","PKU-2026-A1-EXAM-Q2a","PKU-2026-A1-EXAM-Q2b","PKU-2026-A1-EXAM-Q2c","PKU-2026-A1-EXAM-Q3a","PKU-2026-A1-EXAM-Q3b","PKU-2026-A1-EXAM-Q4a","PKU-2026-A1-EXAM-Q4b","PKU-2026-A1-EXAM-Q5a","PKU-2026-A1-EXAM-Q5b","PKU-2026-A1-EXAM-Q5c","PKU-2026-A1-EXAM-Q6"])
+
+assert all(sum(x["source_id"] == sid for x in items) == 1 for sid in ["THU-2025-A2-FINAL-F01","THU-2025-A2-FINAL-F02","THU-2025-A2-FINAL-F03","THU-2025-A2-FINAL-F04","THU-2025-A2-FINAL-F05","THU-2025-A2-FINAL-F06","THU-2025-A2-FINAL-F07","THU-2025-A2-FINAL-F08","THU-2025-A2-FINAL-F09","THU-2025-A2-FINAL-F10","THU-2025-A2-FINAL-Q11","THU-2025-A2-FINAL-Q12","THU-2025-A2-FINAL-Q13","THU-2025-A2-FINAL-Q14","THU-2025-A2-FINAL-Q15","THU-2025-A2-FINAL-Q16a","THU-2025-A2-FINAL-Q16b","THU-2025-A2-FINAL-Q16c","THU-2025-A2-FINAL-Q17","THU-2025-A2-FINAL-Q18a","THU-2025-A2-FINAL-Q18b"])
