@@ -1,0 +1,59 @@
+% 清华微积分 A(1) 第三方网上整理卷（发布于 2025-12-18）
+% 未与官方原卷页面逐题比对；解答独立撰写。
+\begin{taskbox}{清华 微积分 A(1)·期末整理卷（2025 发布）——可分离微分方程}
+求微分方程 $y'=(1+2x)(1+y^2)$ 的所有实值解。
+\end{taskbox}
+\ans 分离变量得到
+\[\frac{dy}{1+y^2}=(1+2x)\,dx.\]
+积分并整理可得
+\[\arctan y=x+x^2+C,\qquad\boxed{y=\tan(x+x^2+C)},\]
+其中 $C\in\mathbb R$；每一个解定义在使右侧正切函数无极点的连通开区间上。由于 $1+y^2>0$，无额外实常值解。
+
+\begin{taskbox}{清华 微积分 A(1)·期末整理卷（2025 发布）——二阶常系数方程}
+求 $y''-2y'+y=2$ 的通解。
+\end{taskbox}
+\ans 对应齐次方程的特征多项式为 $(r-1)^2$，齐次通解是 $(C_1+C_2x)e^x$。常数 $y_p=2$ 是原方程的一个特解，因此
+\[\boxed{y(x)=2+(C_1+C_2x)e^x},\qquad C_1,C_2\in\mathbb R.\]
+
+\begin{taskbox}{清华 微积分 A(1)·期末整理卷（2025 发布）——黎曼和极限}
+计算 $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac1{n+3k}$。
+\end{taskbox}
+\ans 将和式写为
+\[\sum_{k=1}^n\frac1{n+3k}=\frac1n\sum_{k=1}^n\frac1{1+3k/n}.\]
+被积函数 $1/(1+3t)$ 在 $[0,1]$ 连续，所以右端是黎曼和，且
+\[\boxed{\lim_{n\to\infty}\sum_{k=1}^n\frac1{n+3k}=\int_0^1\frac{dt}{1+3t}=\frac13\ln4}.\]
+
+\begin{taskbox}{清华 微积分 A(1)·期末整理卷（2025 发布）——高阶导数}
+已知 $f(x)=\sin(x^3)$，求 $f^{(15)}(0)$。
+\end{taskbox}
+\ans 在零点附近展开幂级数：
+\[\sin(x^3)=\sum_{k=0}^{\infty}\frac{(-1)^kx^{6k+3}}{(2k+1)!}=x^3-\frac{x^9}{3!}+\frac{x^{15}}{5!}-\cdots.\]
+函数在原点的第十五阶导数等于 $x^{15}$ 系数的 $15!$ 倍，因此
+\[\boxed{f^{(15)}(0)=\frac{15!}{5!}}.\]
+
+\begin{taskbox}{清华 微积分 A(1)·期末整理卷（2025 发布）——变上下限积分求导}
+求 $\displaystyle F'(x)$，其中 $\displaystyle F(x)=\int_{x^2}^{x^3}\frac{\sin t}{t}\,dt$，被积函数在 $t=0$ 按连续性取值 $1$。
+\end{taskbox}
+\ans 记 $g(t)=\sin t/t$（$t\ne0$）、$g(0)=1$，则 $g$ 连续。微积分基本定理和复合函数求导法则给出
+\[F'(x)=3x^2g(x^3)-2xg(x^2).\]
+对 $x\ne0$，可化为
+\[\boxed{F'(x)=\frac{3\sin(x^3)-2\sin(x^2)}{x}}\quad(x\ne0).\]
+当 $x=0$ 时，右侧未化简的表达式直接给出 $\boxed{F'(0)=0}$。
+
+\begin{taskbox}{清华 微积分 A(1)·期末整理卷（2025 发布）——对称定积分}
+计算 $\displaystyle\int_0^{\pi}x\sin^2x\,dx$。
+\end{taskbox}
+\ans 设 $I=\int_0^\pi x\sin^2x\,dx$，作变量替换 $x=\pi-t$，利用 $\sin(\pi-t)=\sin t$，得到
+\[I=\int_0^\pi(\pi-t)\sin^2t\,dt=\pi\int_0^\pi\sin^2t\,dt-I.\]
+因 $\int_0^\pi\sin^2t\,dt=\pi/2$，故
+\[\boxed{I=\frac{\pi^2}{4}}.\]
+
+\begin{taskbox}{清华 微积分 A(1)·期末整理卷（2025 发布）——非负多项式与高阶导数}
+设 $p(x)$ 为实系数、次数为 $n$ 的多项式，且 $p(x)\ge0$ 对一切实数成立。证明对任意实数 $x$，
+\[p(x)+p'(x)+p''(x)+\cdots+p^{(n)}(x)\ge0.\]
+\end{taskbox}
+\ans 对固定 $x$，Taylor 公式（对多项式无余项）给出
+\[p(x+t)=\sum_{k=0}^n\frac{p^{(k)}(x)}{k!}t^k.\]
+两边乘以 $e^{-t}$，对 $t\in[0,\infty)$ 积分。因 $\int_0^\infty e^{-t}t^k\,dt=k!$，故
+\[\int_0^\infty e^{-t}p(x+t)\,dt=\sum_{k=0}^np^{(k)}(x).\]
+左侧被积函数非负，积分亦非负，于是得到所证不等式。
