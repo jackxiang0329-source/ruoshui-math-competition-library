@@ -38,14 +38,8 @@ def source_id(s):
     return 'UNKNOWN'
 
 def classify(s):
-    if '期末整理卷（2025 发布）' in s[:150]:
-        title=s.split(r'\begin{taskbox}{',1)[1].split('}',1)[0]
-        if '微分方程' in title or '常系数方程' in title:return 11
-        if '黎曼和极限' in title:return 1
-        if '高阶导数' in title or '积分求导' in title:return 3
-        if '对称定积分' in title:return 7
-    t=s[:360].replace('微积分 A(1)','').replace('微积分 A1','').replace('高等微积分','')
-    if any(x in t for x in ('微分方程','初值问题','欧拉型','常系数方程','二阶常系数')):return 11
+    t=s[:360]
+    if any(x in t for x in ('微分方程','初值问题','欧拉型')):return 11
     if any(x in t for x in ('多元','偏导','梯度','曲面积分','重积分','方向导数')):return 10
     if any(x in t for x in ('级数','幂级数','函数列')):return 9
     if any(x in t for x in ('旋转体','弧长','曲线长度','旋转曲面','面积','体积')):return 8
@@ -60,7 +54,7 @@ def classify(s):
     return 12
 
 BASE=split_items(B.read_text(encoding='utf8'))
-NEW=sum((split_items((SRC / name).read_text(encoding='utf8')) for name in ('extras.tex','pku_2017_integration.tex','pku_2017_missing.tex','thu_compiled_2025_public.tex','pku_2017_hw08_10_new.tex')), [])
+NEW=sum((split_items((SRC / name).read_text(encoding='utf8')) for name in ('extras.tex','pku_2017_integration.tex','pku_2017_missing.tex','pku_2017_hw08_10_new.tex','pku_2017_hw02_hw11.tex','thu_compiled_2025_public.tex')), [])
 ALL=BASE+NEW
 assert len(BASE)==101, ('baseline changed',len(BASE))
 assert all(('\\ans' in x or '\\solution' in x) for x in ALL), 'An exercise lacks solution'
@@ -72,7 +66,7 @@ for i,item in enumerate(ALL,1):
     buckets[c].append((i,item))
     entries.append({'record_id':f'PKUTHU-{i:04d}','source_order':i,'source_id':source_id(item),'chapter_number':c+1,'chapter':CHAPTERS[c],
                     'source_status':'mathematics_rephrased_solution_independent',
-                    'original_page_comparison':('verified_official_pdf_page' if source_id(item).startswith(('PKU-2017-HW03','PKU-2017-HW04','PKU-2017-HW08','PKU-2017-HW09','PKU-2017-HW10','PKU-2017-HW13','PKU-2017-HW14')) else 'official_pdf_text_only' if source_id(item).startswith(('PKU-2017-HW06','PKU-2017-HW07')) else 'third_party_text_not_verified_against_original' if source_id(item).startswith('THU-2025-ONLINE') else 'not_complete'),
+                    'original_page_comparison':('verified_official_pdf_page' if source_id(item).startswith(('PKU-2017-HW03','PKU-2017-HW04','PKU-2017-HW13','PKU-2017-HW14')) else 'official_pdf_text_only' if source_id(item).startswith(('PKU-2017-HW06','PKU-2017-HW07')) else 'third_party_text_not_verified_against_original' if source_id(item).startswith('THU-2025-ONLINE') else 'verified_official_pdf_page' if source_id(item).startswith(('PKU-2017-HW08','PKU-2017-HW09','PKU-2017-HW10')) else 'official_pdf_text_only_visual_pending' if source_id(item).startswith(('PKU-2017-HW02','PKU-2017-HW11')) else 'not_complete'),
                     'source_url': ('https://math.pku.edu.cn/teachers/wangjj/2017fall/hw'+source_id(item).split('HW')[1][:2]+'.pdf' if source_id(item).startswith('PKU-2017-HW') else 'https://kmath.cn/math/papername.aspx?paperid=2216' if 'THU-2025-ONLINE' in source_id(item) else '')})
 
 preamble=r'''% !TeX program = xelatex

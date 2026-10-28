@@ -8,7 +8,7 @@ num_problem=len(re.findall(r'\\problem\{HW\d+-\d+\}',src))
 num_boxes=len(re.findall(r'\\begin\{taskbox\}\{',src))
 num_solutions=len(re.findall(r'\\solution\b',src))+len(re.findall(r'\\ans\b',src))
 items=json.loads((root/'meta/items.json').read_text(encoding='utf8'))
-assert len(items)>=164, ('metadata items',len(items))
+assert len(items)>=185, ('metadata items',len(items))
 assert (num_problem,num_boxes,num_solutions)==(80,len(items)-80,len(items)),(num_problem,num_boxes,num_solutions,len(items))
 assert len(set(x['record_id'] for x in items))==len(items),'duplicate stable record ids'
 assert all(x['chapter'] and x['source_id'] and x['source_status'] for x in items)
