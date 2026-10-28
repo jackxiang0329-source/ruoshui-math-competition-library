@@ -38,7 +38,7 @@ assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert "官方作业与答案来源索引" in tex, "source appendix was dropped"
 
-assert n >= 533, ("unexpected item count regression", n)
+assert n >= 546, ("unexpected item count regression", n)
 assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
@@ -103,3 +103,6 @@ assert all(sum(row["source_id"] == sid for row in items) == 1 for sid in ["THU-A
 
 # PKU 2025 A1 third-party-retyped exam batch.
 assert all(sum(row["source_id"] == sid for row in items) == 1 for sid in ["PKU-2025-A1-FINAL-RECALL-Q01","PKU-2025-A1-FINAL-RECALL-Q02","PKU-2025-A1-FINAL-RECALL-Q03","PKU-2025-A1-FINAL-RECALL-Q04","PKU-2025-A1-FINAL-RECALL-Q05a","PKU-2025-A1-FINAL-RECALL-Q05b","PKU-2025-A1-FINAL-RECALL-Q05c","PKU-2025-A1-FINAL-RECALL-Q06","PKU-2025-A1-FINAL-RECALL-Q07a","PKU-2025-A1-FINAL-RECALL-Q07b","PKU-2025-A1-FINAL-RECALL-Q07c","PKU-2025-A1-FINAL-RECALL-Q08","PKU-2025-A1-FINAL-RECALL-Q09"])
+
+# Third 2026-10-28 batch: 38-page THU teaching analysis and official PKU HW12.
+assert all(sum(row["source_id"] == sid for row in items) == 1 for sid in ["THU-2021-A1-MID-ANALYSIS-F01","THU-2021-A1-MID-ANALYSIS-F02","THU-2021-A1-MID-ANALYSIS-F03","THU-2021-A1-MID-ANALYSIS-F05","THU-2021-A1-MID-ANALYSIS-F06","THU-2021-A1-MID-ANALYSIS-F07","THU-2021-A1-MID-ANALYSIS-F08","THU-2021-A1-MID-ANALYSIS-F09","THU-2021-A1-MID-ANALYSIS-F10","THU-2021-A1-MID-ANALYSIS-Q12","THU-2021-A1-MID-ANALYSIS-Q13","THU-2021-A1-MID-ANALYSIS-Q15","PKU-2017-HW12-Q04"])
