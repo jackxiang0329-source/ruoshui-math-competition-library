@@ -77,3 +77,9 @@ xelatex -halt-on-error -interaction=nonstopmode -no-shell-escape -output-directo
 - 从官网作业 02 与 11 新补录 21 道数学等价重述及独立解析；官网 PDF 文字可提取，PDF 截图服务超时，仍待页面视觉核验。
 - 所有书内条目均为原生 LaTeX 数学式；仅在题面和答案完整时纳入，来源审核等级由 `meta/items.json` 给出。
 - 作业 02 第 1 题存在隐含定义域前提（定义域不足三点则三点条件真空成立），未在缺少附加假设时录入错误定理。
+## 2026-10-28 新增录入（作业 08—10）
+
+- 新增 18 道北大 2017 秋《数学分析 I》习题小问，数学条件按官方 PDF 核对，解答独立编写；累计 164 道。
+- 原始课程作业：`https://math.pku.edu.cn/teachers/wangjj/2017fall/hw08.pdf`、`hw09.pdf`、`hw10.pdf`。
+- 新增源文件：`book/pku_2017_hw08_10_new.tex`，同时更新按章节构建脚本、`book/main.tex`、题目来源元数据和质检程序。
+- PDF 当前通过两轮 XeLaTeX 编译、164/164 配对检查；未完成原卷复核的清华候选来源仍不计入新增数量。
