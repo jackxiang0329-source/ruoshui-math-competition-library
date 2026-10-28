@@ -38,7 +38,7 @@ assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert "官方作业与答案来源索引" in tex, "source appendix was dropped"
 
-assert n >= 591, ("unexpected item count regression", n)
+assert n >= 610, ("unexpected item count regression", n)
 assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
@@ -114,3 +114,6 @@ assert all(sum(x["source_id"] == sid for x in items) == 1 for sid in ["PKU-2017-
 
 # THU 2020 A2 midterm (final exam) variant source IDs.
 assert all(sum(x["source_id"] == sid for x in items) == 1 for sid in ["THU-2020-A2-FINAL-VARIANT-Q01","THU-2020-A2-FINAL-VARIANT-Q02a","THU-2020-A2-FINAL-VARIANT-Q02b","THU-2020-A2-FINAL-VARIANT-Q03","THU-2020-A2-FINAL-VARIANT-Q04","THU-2020-A2-FINAL-VARIANT-Q05a","THU-2020-A2-FINAL-VARIANT-Q05b","THU-2020-A2-FINAL-VARIANT-Q06","THU-2020-A2-FINAL-VARIANT-Q08","THU-2020-A2-FINAL-VARIANT-Q10a","THU-2020-A2-FINAL-VARIANT-Q10b","THU-2020-A2-FINAL-VARIANT-Q11a","THU-2020-A2-FINAL-VARIANT-Q11b"])
+
+# Historical 2006 THU calculus midterm folk compilation source IDs.
+assert all(sum(x["source_id"] == sid for x in items) == 1 for sid in ["THU-2006-CALC-MID-FOLK-F01","THU-2006-CALC-MID-FOLK-F02","THU-2006-CALC-MID-FOLK-F03","THU-2006-CALC-MID-FOLK-F05","THU-2006-CALC-MID-FOLK-F06","THU-2006-CALC-MID-FOLK-F07","THU-2006-CALC-MID-FOLK-F09","THU-2006-CALC-MID-FOLK-F11","THU-2006-CALC-MID-FOLK-F12","THU-2006-CALC-MID-FOLK-F13","THU-2006-CALC-MID-FOLK-F14","THU-2006-CALC-MID-FOLK-F15","THU-2006-CALC-MID-FOLK-Q01a","THU-2006-CALC-MID-FOLK-Q01b","THU-2006-CALC-MID-FOLK-Q03","THU-2006-CALC-MID-FOLK-Q04","THU-2006-CALC-MID-FOLK-P01","THU-2006-CALC-MID-FOLK-P02a","THU-2006-CALC-MID-FOLK-P02b"])
