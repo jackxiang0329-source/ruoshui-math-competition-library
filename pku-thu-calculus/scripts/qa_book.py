@@ -295,5 +295,13 @@ assert all(next(z for z in items if z["source_id"]=="THU-YMSC-2019-MA1-MID-"+key
 assert all(next(z for z in items if z["source_id"]=="THU-YMSC-2019-MA1-MID-"+key)["source_status"]=="independent_solution_from_university_course_notes_exam_mirrored_PDF" for key in _thu_ymsc_mid_2019_keys)
 assert all(z["source_id"] not in ["THU-YMSC-2019-MA1-MID-A01","THU-YMSC-2019-MA1-MID-B01","THU-YMSC-2019-MA1-MID-B03"] for z in items)
 
+
+# THU 2020-12-30 HC1 2-page exam: all sixteen independently solved tasks; document two source errata.
+_thu2020final_keys = ["Q01a","Q01b","Q02a","Q02b","Q02c","Q02d","Q03a","Q03b","Q04a","Q04b","Q04c","Q05a","Q05b","Q06","Q07a","Q07b"]
+assert len(_thu2020final_keys) == 16
+assert all(sum(x["source_id"] == "THU-2020-HC1-FINAL-" + key for x in items) == 1 for key in _thu2020final_keys)
+assert all(next(x for x in items if x["source_id"] == "THU-2020-HC1-FINAL-" + key)["source_status"] == "independent_solution_from_third_party_hosted_exam_sheet_PDF" for key in _thu2020final_keys)
+assert all("original_question_erratum" in next(x for x in items if x["source_id"] == "THU-2020-HC1-FINAL-" + key) for key in ["Q03b","Q05b"])
+
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
