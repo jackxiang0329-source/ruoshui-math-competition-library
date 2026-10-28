@@ -303,5 +303,10 @@ assert all(sum(x["source_id"] == "THU-2020-HC1-FINAL-" + key for x in items) == 
 assert all(next(x for x in items if x["source_id"] == "THU-2020-HC1-FINAL-" + key)["source_status"] == "independent_solution_from_third_party_hosted_exam_sheet_PDF" for key in _thu2020final_keys)
 assert all("original_question_erratum" in next(x for x in items if x["source_id"] == "THU-2020-HC1-FINAL-" + key) for key in ["Q03b","Q05b"])
 
+
+# Guard against the Q/solution/page field alignment regression in the THU 2020 HC1 scan import.
+assert all(isinstance(next(x for x in items if x["source_id"] == "THU-2020-HC1-FINAL-" + key).get("page_index"), int) for key in _thu2020final_keys)
+assert not re.search(r"\\begin\{taskbox\}\{清华2020《高等微积分1》期末·[^\n]+\n[12]\n\\end\{taskbox\}", body), "THU 2020 question text accidentally replaced with page number"
+
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))

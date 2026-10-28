@@ -2331,17 +2331,28 @@ H(t)=\frac{f(b_t)-f(a_t)}{b_t-a_t}\quad(0\le t\le1).
 
 % PKUTHU-1375 | THU-2020-HC1-FINAL-Q02b | 2-page THU 2020-12-30 examination, independent proof
 \begin{taskbox}{清华2020《高等微积分1》期末·余切奇性抵消后的极限（Q02b）}
-1
+计算 $\displaystyle\lim_{x\to0}\left(\pi\cot(\pi x)-\frac1x\right)$。
 \end{taskbox}
-\ans 计算 $\displaystyle\lim_{x\to0}\left(\pi\cot(\pi x)-\frac1x\right)$。
-
+\ans 由 $\sin t=t-t^3/6+O(t^5)$、$\cos t=1-t^2/2+O(t^4)$ 可得
+\[\cot t=\frac{\cos t}{\sin t}=\frac1t-\frac t3+O(t^3)\qquad(t\to0).\]
+令 $t=\pi x$，则
+\[\pi\cot(\pi x)-\frac1x
+=-\frac{\pi^2}{3}x+O(x^3)\to\boxed0.\]
+特别地，两个各自发散的项之差有有限极限，不能直接代入。
 
 % PKUTHU-1376 | THU-2020-HC1-FINAL-Q02c | 2-page THU 2020-12-30 examination, independent proof
 \begin{taskbox}{清华2020《高等微积分1》期末·两个对数极点的有限差极限（Q02c）}
-1
+求 $\displaystyle\lim_{x\to1}\left(\frac1{\ln x}-\frac{x}{x-1}\right)$。
 \end{taskbox}
-\ans 求 $\displaystyle\lim_{x\to1}\left(\frac1{\ln x}-\frac{x}{x-1}\right)$。
-
+\ans 令 $h=x-1$。有
+\[\ln(1+h)=h-\frac{h^2}{2}+O(h^3)
+=h\left(1-\frac h2+O(h^2)\right),\]
+故
+\[\frac1{\ln(1+h)}
+=\frac1h\left(1+\frac h2+O(h^2)\right)
+=\frac1h+\frac12+O(h).\]
+又 $\frac{x}{x-1}=(1+h)/h=1/h+1$，两项作差后得到
+\[\boxed{-\frac12}.\]
 \chapter{导数与可微性}
 
 % 70 entries in this chapter
@@ -3724,19 +3735,27 @@ Leibniz 法则给出
 
 % PKUTHU-1373 | THU-2020-HC1-FINAL-Q01b | 2-page THU 2020-12-30 examination, independent proof
 \begin{taskbox}{清华2020《高等微积分1》期末·两个可变端点的积分求导公式（Q01b）}
-1
+设 $f:\mathbb R\to\mathbb R$ 连续，$a,b:\mathbb R\to\mathbb R$ 可导。令 $H(x)=\int_{a(x)}^{b(x)}f(t)\,dt$。求 $H'(x)$ 并说明理由。
 \end{taskbox}
-\ans 设 $f:\mathbb R\to\mathbb R$ 连续，$a,b:\mathbb R\to\mathbb R$ 可导。令 $H(x)=\int_{a(x)}^{b(x)}f(t)\,dt$。求 $H'(x)$ 并说明理由。
-
+\ans 固定常数 $c\in\mathbb R$，令 $\Phi(u)=\int_c^u f(t)\,dt$。由连续性与微积分基本定理，$\Phi'(u)=f(u)$。于是
+\[H(x)=\Phi(b(x))-\Phi(a(x)).\]
+对两项分别使用链式法则，得到
+\[\boxed{H'(x)=f(b(x))b'(x)-f(a(x))a'(x)}.\]
+即使 $a(x)>b(x)$，定积分按有向区间定义，上式仍然成立。
 
 % PKUTHU-1380 | THU-2020-HC1-FINAL-Q04a | 2-page THU 2020-12-30 examination, independent proof
 \begin{taskbox}{清华2020《高等微积分1》期末·反三角复合函数的精确化简与求导（Q04a）}
-2
-\end{taskbox}
-\ans 在 $-1<x<1$ 上求
+在 $-1<x<1$ 上求
 \[h(x)=\arctan\left(\frac{1-x}{\sqrt{1-x^2}}\right)\]
 的导函数。
-
+\end{taskbox}
+\ans 设 $t=\arcsin x\in(-\pi/2,\pi/2)$。由于
+\[\frac{1-x}{\sqrt{1-x^2}}=\frac{1-\sin t}{\cos t}
+=\tan\left(\frac\pi4-\frac t2\right),\]
+而 $\pi/4-t/2\in(0,\pi/2)$，故其值在 $\arctan$ 的主值范围内，从而
+\[h(x)=\frac\pi4-\frac12\arcsin x.\]
+求导得
+\[\boxed{h'(x)=-\frac1{2\sqrt{1-x^2}}},\qquad-1<x<1.\]
 \chapter{微分中值定理与不等式}
 
 % 20 entries in this chapter
@@ -4813,10 +4832,19 @@ n\log(1+A_n)\ge nA_n/2\ge5\sqrt n/12\to+\infty.
 
 % PKUTHU-1374 | THU-2020-HC1-FINAL-Q02a | 2-page THU 2020-12-30 examination, independent proof
 \begin{taskbox}{清华2020《高等微积分1》期末·一般阶 Taylor 公式和 Lagrange 余项证明（Q02a）}
-1
+陈述并证明带 Lagrange 型余项的一般 $n$ 阶 Taylor 公式（展开点 $a$、目标点 $x\ne a$）。
 \end{taskbox}
-\ans 陈述并证明带 Lagrange 型余项的一般 $n$ 阶 Taylor 公式（展开点 $a$、目标点 $x\ne a$）。
-
+\ans 若 $f$ 在连接 $a,x$ 的闭区间上有直到 $n$ 阶的连续导数，且内部存在 $n+1$ 阶导数，则存在位于 $a,x$ 之间的 $\xi$，使
+\[f(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k
++\boxed{\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}}.\]
+证明不妨设 $a<x$。令
+\[R=f(x)-\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k,\qquad
+K=\frac{R}{(x-a)^{n+1}},\]
+并对 $t\in[a,x]$ 定义
+\[G(t)=f(x)-\sum_{k=0}^n\frac{f^{(k)}(t)}{k!}(x-t)^k-K(x-t)^{n+1}.\]
+由 $K$ 的定义及有限求和，$G(a)=G(x)=0$。在开区间求导时，Taylor 和的相邻项逐项抵消，留下
+\[G'(t)=-\frac{f^{(n+1)}(t)}{n!}(x-t)^n+(n+1)K(x-t)^n.\]
+Rolle 定理给出 $\xi\in(a,x)$ 使 $G'(\xi)=0$。由于 $x-\xi>0$，可约去其 $n$ 次幂，得到 $K=f^{(n+1)}(\xi)/(n+1)!$，代回 $R$ 即得公式。$x<a$ 同理。
 \chapter{函数性态、凸性与极值}
 
 % 50 entries in this chapter
@@ -5664,10 +5692,17 @@ x_k\sin x_k=-e^{-x_k}-\cos(2x_k),\quad
 
 % PKUTHU-1377 | THU-2020-HC1-FINAL-Q02d | 2-page THU 2020-12-30 examination, independent proof
 \begin{taskbox}{清华2020《高等微积分1》期末·定义在整条实轴上的有界凸函数必为常数（Q02d）}
-1
+设 $f:\mathbb R\to\mathbb R$ 为凸函数，在整个实轴上有上界。证明 $f$ 是常数函数。
 \end{taskbox}
-\ans 设 $f:\mathbb R\to\mathbb R$ 为凸函数，在整个实轴上有上界。证明 $f$ 是常数函数。
-
+\ans 反设 $f$ 非常数，则存在 $a<b$ 使
+\[m=\frac{f(b)-f(a)}{b-a}\ne0.\]
+凸函数的割线斜率随区间端点向右移动不减。如果 $m>0$，则任意 $t>b$ 都满足
+\[\frac{f(t)-f(b)}{t-b}\ge m,\qquad
+f(t)\ge f(b)+m(t-b)\to+\infty\quad(t\to+\infty),\]
+违背有上界。若 $m<0$，对 $t<a$，割线斜率不超过 $m$：
+\[\frac{f(a)-f(t)}{a-t}\le m<0,\qquad
+f(t)\ge f(a)-m(a-t)\to+\infty\quad(t\to-\infty),\]
+也矛盾。故任意两个点函数值相同，$\boxed{f\text{ 为常数}}$。此处必须利用定义域是整条实轴；若只在有界区间，结论不成立。
 \chapter{积分计算与积分判别}
 
 % 88 entries in this chapter
@@ -7242,28 +7277,48 @@ G(x):=\int\frac{dx}{1+x^4}
 
 % PKUTHU-1378 | THU-2020-HC1-FINAL-Q03a | 2-page THU 2020-12-30 examination, independent proof
 \begin{taskbox}{清华2020《高等微积分1》期末·对数函数的定积分与阶乘比较准备（Q03a）}
-1
+对正整数 $n$ 计算 $\int_1^n\ln x\,dx$。
 \end{taskbox}
-\ans 对正整数 $n$ 计算 $\int_1^n\ln x\,dx$。
-
+\ans 用分部积分：$\int\ln x\,dx=x\ln x-x+C$。因此
+\[\boxed{\int_1^n\ln x\,dx=n\ln n-n+1}.\]
+当 $n=1$ 时两端均为零。该恒等式也是比较 $\ln(n!)$ 与积分的起点。
 
 % PKUTHU-1381 | THU-2020-HC1-FINAL-Q04b | 2-page THU 2020-12-30 examination, independent proof
 \begin{taskbox}{清华2020《高等微积分1》期末·反三角复合函数作换元的不定积分（Q04b）}
-2
-\end{taskbox}
-\ans 在 $-1<x<1$ 上求
+在 $-1<x<1$ 上求
 \[\int\frac1{\sqrt{1-x^2}}
 \arctan\left(\frac{1-x}{\sqrt{1-x^2}}\right)\,dx.\]
-
+\end{taskbox}
+\ans 记
+\[h(x)=\arctan\left(\frac{1-x}{\sqrt{1-x^2}}\right).\]
+由上一小题，$h'(x)=-1/[2\sqrt{1-x^2}]$，因此
+\[\frac{h(x)}{\sqrt{1-x^2}}=-2h(x)h'(x)
+=-\frac d{dx}[h(x)^2].\]
+积分即得
+\[\boxed{-\left[\arctan\left(\frac{1-x}{\sqrt{1-x^2}}\right)\right]^2+C},\]
+有效域为 $(-1,1)$。可直接求导检验。
 
 % PKUTHU-1382 | THU-2020-HC1-FINAL-Q04c | 2-page THU 2020-12-30 examination, independent proof
 \begin{taskbox}{清华2020《高等微积分1》期末·拆分区间的反三角积分精确值（Q04c）}
-2
-\end{taskbox}
-\ans 计算
+计算
 \[I=\int_0^{1/2}\frac{\arctan(x/\sqrt{1-x^2})}{\sqrt{1-x^2}}\,dx
 +\int_{1/2}^1\frac{\arctan((1-x)/\sqrt{1-x^2})}{\sqrt{1-x^2}}\,dx.\]
-
+\end{taskbox}
+\ans 设 $x=\sin t$，$dx/\sqrt{1-x^2}=dt$，$x=1/2$ 对应 $t=\pi/6$。在 $t\in[0,\pi/2]$，
+\[\arctan\frac{x}{\sqrt{1-x^2}}=t,\qquad
+\arctan\frac{1-x}{\sqrt{1-x^2}}=\frac\pi4-\frac t2.\]
+故
+\[
+\begin{aligned}
+I&=\int_0^{\pi/6}t\,dt+
+\int_{\pi/6}^{\pi/2}\left(\frac\pi4-\frac t2\right)dt\\
+&=\frac{\pi^2}{72}+
+\left[\frac{\pi t}4-\frac{t^2}4\right]_{\pi/6}^{\pi/2}\\
+&=\frac{\pi^2}{72}+\frac{\pi^2}{36}
+=\boxed{\frac{\pi^2}{24}}.
+\end{aligned}
+\]
+端点 $x=1$ 的表面奇性为可积型，换元后上述连续被积函数也保证收敛。
 \chapter{定积分应用与几何}
 
 % 16 entries in this chapter
@@ -8924,32 +8979,49 @@ w_{n,k}=2^{-n}\binom{n+1}{k+1}\ge0.
 
 % PKUTHU-1383 | THU-2020-HC1-FINAL-Q05a | 2-page THU 2020-12-30 examination, independent proof
 \begin{taskbox}{清华2020《高等微积分1》期末·正项级数与其对数变换的等价收敛（Q05a）}
-2
-\end{taskbox}
-\ans 设 $a_n>0$ 且 $a_n\to0$。证明
+设 $a_n>0$ 且 $a_n\to0$。证明
 \[\sum_{n=1}^\infty\ln(1+a_n)\quad\text{收敛}
 \iff\quad\sum_{n=1}^\infty a_n\quad\text{收敛}.\]
-
+\end{taskbox}
+\ans 函数 $\ln(1+t)/t$ 在 $t\downarrow0$ 时趋于 $1$。故存在 $N$，使得对 $n\ge N$ 均有 $0<a_n\le1$，并且
+\[\frac12a_n\le\ln(1+a_n)\le a_n.\]
+右侧是 $\ln(1+t)\le t$；左侧可由
+\[\ln(1+t)=\int_0^t\frac{du}{1+u}
+\ge\frac{t}{1+t}\ge\frac t2\qquad(0<t\le1)\]
+得到。于是两列非负级数的尾和相互以固定常数控制；依据正项级数比较判别法，其收敛性等价。前面有限个项不影响结论。
 
 % PKUTHU-1384 | THU-2020-HC1-FINAL-Q05b | 2-page THU 2020-12-30 examination, independent proof
 \begin{taskbox}{清华2020《高等微积分1》期末·交错对数级数的负无穷发散与原卷定义域修正（Q05b）}
-2
-\end{taskbox}
-\ans 讨论
+讨论
 \[\sum_{n=2}^\infty\ln\left(1+\frac{(-1)^n}{\sqrt n}\right)\]
 的敛散性，并解释原试卷写成从 $n=1$ 起求和的问题。
+\end{taskbox}
+\ans 先注意 $n=1$ 时对数内是 $1-1=0$，$\ln0$ 在实数域\emph{无定义}，所以原式从 $n=1$ 起并不是定义良好的实数级数。将起点改为 $n=2$ 才可讨论收敛性。
 
+对 $n\ge4$ 令 $u_n=(-1)^n/\sqrt n$，$|u_n|\le1/2$。Taylor 公式及统一余项界给出
+\[\ln(1+u_n)=u_n-\frac{u_n^2}{2}+O(|u_n|^3)
+=\frac{(-1)^n}{\sqrt n}-\frac1{2n}+O(n^{-3/2}).\]
+Leibniz 判别法说明 $\sum_{n\ge2}(-1)^n/\sqrt n$ 收敛，$\sum n^{-3/2}$ 也绝对收敛，而调和级数 $\sum 1/n$ 发散。因此
+\[\sum_{n=2}^N\ln\left(1+\frac{(-1)^n}{\sqrt n}\right)
+=-\frac12\ln N+O(1)\xrightarrow[N\to\infty]{}-\infty.\]
+所以修正后的级数 $\boxed{\text{发散到 }-\infty}$，且原试卷的 $n=1$ 首项错误需在正式解答中标记。
 
 % PKUTHU-1386 | THU-2020-HC1-FINAL-Q07a | 2-page THU 2020-12-30 examination, independent proof
 \begin{taskbox}{清华2020《高等微积分1》期末·高斯积分局部化与缩放极限（Q07a）}
-2
-\end{taskbox}
-\ans 设 $B,\delta>0$、$x_0\in\mathbb R$，已知
+设 $B,\delta>0$、$x_0\in\mathbb R$，已知
 \[\int_{-\infty}^{+\infty}e^{-t^2}\,dt=\sqrt\pi.\]
 证明
 \[\lim_{n\to\infty}\sqrt{\frac{Bn}{\pi}}
 \int_{x_0-\delta}^{x_0+\delta}e^{-nB(x-x_0)^2}\,dx=1.\]
-
+\end{taskbox}
+\ans 对每个 $n$ 作变量代换 $u=\sqrt{nB}(x-x_0)$，则
+\[
+\sqrt{\frac{Bn}{\pi}}\int_{x_0-\delta}^{x_0+\delta}
+e^{-nB(x-x_0)^2}\,dx
+=\frac1{\sqrt\pi}\int_{-\delta\sqrt{nB}}^{\delta\sqrt{nB}}e^{-u^2}\,du.
+\]
+积分域随 $n$ 增大扩展至整条实轴；被积函数非负可用单调收敛定理，或利用可积性将两侧尾积分夹逼到零。根据给定高斯积分，右端收敛于
+\[\boxed{\frac1{\sqrt\pi}\int_{\mathbb R}e^{-u^2}\,du=1}.\]
 \chapter{多元函数与向量分析}
 
 % 106 entries in this chapter
@@ -13477,34 +13549,81 @@ d_A(x)=\inf_{y\in A}|x-y|.
 
 % PKUTHU-1372 | THU-2020-HC1-FINAL-Q01a | 2-page THU 2020-12-30 examination, independent proof
 \begin{taskbox}{清华2020《高等微积分1》期末·牛顿--莱布尼兹公式的证明（Q01a）}
-1
+设 $f\in C([a,b])$，并在 $[a,b]$ 上有原函数 $F$，即 $F'=f$。叙述并证明 Newton--Leibniz 公式。
 \end{taskbox}
-\ans 设 $f\in C([a,b])$，并在 $[a,b]$ 上有原函数 $F$，即 $F'=f$。叙述并证明 Newton--Leibniz 公式。
-
+\ans 定义 $G(x)=\int_a^x f(t)\,dt$。因 $f$ 连续，微积分基本定理给出 $G'(x)=f(x)$（端点采用单侧导数）。因此 $(F-G)'=0$ 于 $(a,b)$，由 Lagrange 中值定理 $F-G$ 为常数。取 $x=a$ 得 $G(a)=0$，所以 $G(x)=F(x)-F(a)$。令 $x=b$，便有
+\[\boxed{\int_a^b f(t)\,dt=F(b)-F(a)}.\]
+此证明不要求先知道任何具体原函数的表达式。
 
 % PKUTHU-1379 | THU-2020-HC1-FINAL-Q03b | 2-page THU 2020-12-30 examination, independent proof
 \begin{taskbox}{清华2020《高等微积分1》期末·阶乘的两个显式指数界与原卷端点勘误（Q03b）}
-1
-\end{taskbox}
-\ans 证明对所有整数 $n\ge2$，
+证明对所有整数 $n\ge2$，
 \[e\left(\frac ne\right)^n<n!<en\left(\frac ne\right)^n.\]
 同时检查原试卷将此严格不等式写成 $n\ge1$ 是否正确。
-
+\end{taskbox}
+\ans 函数 $g(x)=\ln x$ 在 $[1,\infty)$ 严格递增。因此对整数 $n\ge2$，
+\[\sum_{k=1}^{n-1}\ln k
+<\int_1^n\ln x\,dx
+<\sum_{k=2}^{n}\ln k.\]
+把 $\ln n$ 加到左侧和积分关系的适当一边，整理为
+\[\int_1^n\ln x\,dx<\ln(n!)<
+\int_1^n\ln x\,dx+\ln n.\]
+上题计算的积分等于 $n\ln n-n+1$，故取指数得
+\[
+\boxed{e(n/e)^n<n!<en(n/e)^n}\qquad(n\ge2).
+\]
+但 $n=1$ 时，两侧都等于 $e(1/e)=1!=1$，所以原题若要求对所有正整数都严格成立，\emph{这是错误命题}。正确表述是 $n\ge2$ 用严格号；$n=1$ 两处均取等号。
 
 % PKUTHU-1385 | THU-2020-HC1-FINAL-Q06 | 2-page THU 2020-12-30 examination, independent proof
 \begin{taskbox}{清华2020《高等微积分1》期末·任意实有理函数原函数的完整结构定理（Q06）}
-2
+设 $R(x)=P(x)/Q(x)$ 是实系数有理函数，$Q\not\equiv0$。证明在 $Q(x)\ne0$ 的每个区间上，其原函数可表示成某个实有理函数，加上有限个 $\ln|x-a|$、$\ln((x-a)^2+c)$ 和 $\arctan(bx+d)$（$c>0$）的实线性组合。
 \end{taskbox}
-\ans 设 $R(x)=P(x)/Q(x)$ 是实系数有理函数，$Q\not\equiv0$。证明在 $Q(x)\ne0$ 的每个区间上，其原函数可表示成某个实有理函数，加上有限个 $\ln|x-a|$、$\ln((x-a)^2+c)$ 和 $\arctan(bx+d)$（$c>0$）的实线性组合。
+\ans 先以多项式长除法将 $R$ 写成多项式与真分式之和；多项式的原函数仍是多项式。将分母在实数域分解成一次因子 $(x-a)^m$ 与不可约二次因子
+\[q(x)^m=\bigl((x-b)^2+c\bigr)^m,\qquad c>0,\]
+并用实部分分式分解，剩余只需处理
+\[\frac{A}{(x-a)^k},\qquad
+\frac{Bx+C}{((x-b)^2+c)^k}.\]
+一次项当 $k=1$ 积分为 $A\ln|x-a|$；当 $k\ge2$ 积分为 $A(x-a)^{1-k}/(1-k)$，仍是有理函数。
 
+二次项中令 $u=x-b$，将分子写成 $\alpha u+\beta$。对 $k=1$，有
+\[\int\frac{\alpha u+\beta}{u^2+c}\,du
+=\frac\alpha2\ln(u^2+c)+\frac\beta{\sqrt c}\arctan(u/\sqrt c).\]
+当 $k\ge2$，
+\[\int\frac{u\,du}{(u^2+c)^k}
+=\frac{(u^2+c)^{1-k}}{2(1-k)},\]
+而 $J_k=\int du/(u^2+c)^k$ 满足
+\[
+J_k=\frac{u}{2c(k-1)(u^2+c)^{k-1}}
++\frac{2k-3}{2c(k-1)}\,J_{k-1}.
+\]
+此递推来自直接求导，可用归纳法使每个 $J_k$ 都化为有理函数与 $J_1=c^{-1/2}\arctan(u/\sqrt c)$ 的线性组合。求和并加回多项式部分即得到所需表示。所有表达式在不穿过 $Q$ 零点的每个开区间上成立，不要求一个积分常数跨越极点通用。
 
 % PKUTHU-1387 | THU-2020-HC1-FINAL-Q07b | 2-page THU 2020-12-30 examination, independent proof
 \begin{taskbox}{清华2020《高等微积分1》期末·Laplace 方法：唯一非退化最大值点的指数积分渐近（Q07b）}
-2
-\end{taskbox}
-\ans 设 $a<b$、$f\in C^2(\mathbb R)$。已知 $x_0\in(a,b)$ 是 $f$ 在 $[a,b]$ 上的唯一最大值点，且 $f''(x_0)=-A<0$。证明
+设 $a<b$、$f\in C^2(\mathbb R)$。已知 $x_0\in(a,b)$ 是 $f$ 在 $[a,b]$ 上的唯一最大值点，且 $f''(x_0)=-A<0$。证明
 \[\lim_{n\to\infty}
 \frac{\int_a^be^{nf(x)}\,dx}
 {e^{nf(x_0)}\sqrt{2\pi/(nA)}}=1.\]
+\end{taskbox}
+\ans 记 $m=f(x_0)$。由内点极值必要条件 $f'(x_0)=0$，结合二阶 Taylor--Peano 公式，
+\[f(x_0+h)=m-\frac A2h^2+o(h^2).\]
+任取 $0<\varepsilon<A$，存在 $\delta>0$，$[x_0-\delta,x_0+\delta]\subset(a,b)$，且 $|h|\le\delta$ 时
+\[m-\frac{A+\varepsilon}{2}h^2
+\le f(x_0+h)\le
+m-\frac{A-\varepsilon}{2}h^2.\]
+在该局部区间上取指数并积分，得到两个截断 Gaussian 的夹逼：
+\[
+\int_{-\delta}^{\delta}e^{-n(A+\varepsilon)h^2/2}\,dh
+\le e^{-nm}\int_{x_0-\delta}^{x_0+\delta}e^{nf(x)}\,dx
+\le\int_{-\delta}^{\delta}e^{-n(A-\varepsilon)h^2/2}\,dh.
+\]
+根据上一小题的高斯缩放极限，再除以 $\sqrt{2\pi/(nA)}$，上下界分别趋于
+\[\sqrt{\frac A{A+\varepsilon}},\qquad\sqrt{\frac A{A-\varepsilon}}.\]
 
+其余紧集 $K=[a,b]\setminus(x_0-\delta,x_0+\delta)$ 不含最大点；唯一性和连续性确保存在 $\eta>0$ 使 $f(x)\le m-\eta$ 于 $K$。因此
+\[0\le e^{-nm}\int_K e^{nf(x)}\,dx\le(b-a)e^{-n\eta}
+=o(n^{-1/2}),\]
+故非局部积分对归一化极限无贡献。让 $n\to\infty$，再使 $\varepsilon\downarrow0$，夹逼得到
+\[\boxed{\int_a^be^{nf(x)}\,dx\sim e^{nf(x_0)}\sqrt{\frac{2\pi}{nA}}}.\]
+结论对端点函数值没有额外要求，唯一最大点和 $C^2$ 光滑性已足够。
 \end{document}
