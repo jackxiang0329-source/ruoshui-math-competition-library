@@ -5162,6 +5162,23 @@ f''(x)=\frac{2x(x^2-3)}{(1+x^2)^3}.\]
 求 $x^2+2xy+y^2$ 在 $x^2+y^2=1$ 下的最大值。
 \end{taskbox}
 \ans 目标等于 $(x+y)^2$。Cauchy--Schwarz 给出 $(x+y)^2\le(1^2+1^2)(x^2+y^2)=2$，在 $x=y=\pm1/\sqrt2$ 取等号，故 $\boxed2$。
+
+% === THU 2009 multivariable midterm, math checked independently ===
+
+% PKUTHU-1003 | THU-2009-MULTI-MID-FOLK-P02a | visual source p.38; third-party transcript
+\begin{taskbox}{清华2009级多元微积分期中·处处正定 Hessian 的驻点是全局极小点（P02a）}
+设 $f\in C^2(\mathbb R^2)$ 且 Hessian 矩阵在每点正定。证明若 $\nabla f(p)=0$，则 $p$ 是严格全局极小点。
+\end{taskbox}
+\ans 给定 $q\ne p$，记 $v=q-p$、$h(t)=f(p+tv)$（$0\le t\le1$）。有 $h'(0)=\nabla f(p)\cdot v=0$，且
+\[h''(t)=v^\mathsf TH_f(p+tv)v>0\]
+对所有 $t$ 成立，所以 $h'(t)>0$（$t>0$），从而 $f(q)=h(1)>h(0)=f(p)$。
+
+
+% PKUTHU-1004 | THU-2009-MULTI-MID-FOLK-P02b | visual source p.38; third-party transcript
+\begin{taskbox}{清华2009级多元微积分期中·处处正定 Hessian 的驻点唯一性（P02b）}
+承接 P02a，证明函数至多有一个驻点。
+\end{taskbox}
+\ans 反设 $p\ne q$ 均为驻点。由 P02a，$p$ 为严格全局极小点，给出 $f(p)<f(q)$；同理 $q$ 为严格全局极小点，给出 $f(q)<f(p)$，矛盾。故驻点至多一个。该命题不保证驻点必然存在。
 \chapter{积分计算与积分判别}
 
 % 88 entries in this chapter
@@ -7496,6 +7513,29 @@ b_n=-na_n.\]
 \[f(x)\sim1-\frac{\pi^2}3+4\sum_{n=1}^\infty\frac{(-1)^{n-1}\cos nx}{n^2}.\]
 函数在 $x=0$ 连续且 $f(0)=1$，代入 $x=0$ 得
 \[\boxed{\sum_{n=1}^\infty\frac{(-1)^{n-1}}{n^2}=\frac{\pi^2}{12}}.\]
+
+% === THU 2009 multivariable midterm, math checked independently ===
+
+% PKUTHU-0981 | THU-2009-MULTI-MID-FOLK-F01 | visual source p.37; third-party transcript
+\begin{taskbox}{清华2009级多元微积分期中·线性函数 Fourier 级数在端点的和（F01）}
+设 $f(x)=2x+1$（$0<x<2$），作周期为 $2$ 的 Fourier 展开。求该 Fourier 级数在 $x=0$ 处的和。
+\end{taskbox}
+\ans 在周期接合点 $x=0$，右极限为 $1$、左极限为 $f(2^-)=5$。周期延拓分段光滑，Dirichlet 定理给出级数在跳跃点收敛到两侧极限的平均值，故 $\boxed{S(0)=3}$。
+
+
+% PKUTHU-0996 | THU-2009-MULTI-MID-FOLK-Q01 | visual source p.37; third-party transcript
+\begin{taskbox}{清华2009级多元微积分期中·三角形函数的半区间正弦 Fourier 级数（Q01）}
+设 $\ell>0$，
+\[f(x)=\begin{cases}x,&0\le x\le\ell/2,\\ \ell-x,&\ell/2\le x\le\ell.\end{cases}\]
+将其作奇延拓并以 $2\ell$ 为周期，求正弦 Fourier 级数及逐点和。
+\end{taskbox}
+\ans 正弦系数
+\[b_n=\frac2\ell\int_0^\ell f(x)\sin\frac{n\pi x}{\ell}dx
+=\frac{4\ell}{n^2\pi^2}\sin\frac{n\pi}{2}.\]
+因此 $b_{2k}=0$、$b_{2k+1}=4\ell(-1)^k/[\pi^2(2k+1)^2]$，级数是
+\[\boxed{\frac{4\ell}{\pi^2}\sum_{k=0}^\infty\frac{(-1)^k}{(2k+1)^2}
+\sin\frac{(2k+1)\pi x}{\ell}}.\]
+奇延拓在所有接点连续、分段光滑，故 Fourier 级数处处收敛到原周期函数。
 \chapter{多元函数与向量分析}
 
 % 106 entries in this chapter
@@ -8773,6 +8813,198 @@ z_{xy}=\varphi' z_x^2+\varphi z_{xx}.\]
 若边界上 $u\ge0$，证明整个闭域 $u\ge0$。
 \end{taskbox}
 \ans 反设内部有点 $u<0$。连续函数在紧域上达到全局最小值 $m<0$，因边界 $u\ge0$，最小值点位于内部。该点 Hessian 半正定，故 $u_{xx}\ge0$、$u_{yy}\ge0$，从而 $-2u_{xx}-3u_{yy}\le0$，却由方程应等于 $u^2=m^2>0$，矛盾。因此 $u\ge0$。
+
+% === THU 2009 multivariable midterm, math checked independently ===
+
+% PKUTHU-0982 | THU-2009-MULTI-MID-FOLK-F02 | visual source p.37; third-party transcript
+\begin{taskbox}{清华2009级多元微积分期中·二元指数型远端极限（F02）}
+计算 $\displaystyle\lim_{\substack{x\to+\infty\\y\to+\infty}}\left(\frac{xy}{x^2+y^2}\right)^{x^2}$。
+\end{taskbox}
+\ans 当 $x,y>0$ 时，$0<xy/(x^2+y^2)\le\frac12$，所以
+\[0<\left(\frac{xy}{x^2+y^2}\right)^{x^2}\le2^{-x^2}\longrightarrow0.\]
+夹逼定理得 $\boxed0$，不需要规定 $x,y$ 的增长速度比。
+
+
+% PKUTHU-0983 | THU-2009-MULTI-MID-FOLK-F03 | visual source p.37; third-party transcript
+\begin{taskbox}{清华2009级多元微积分期中·球面和平面交线上隐函数导数（F03）}
+由 $x+y+z=0$、$x^2+y^2+z^2=1$ 局部定义 $y=y(x)$、$z=z(x)$，求 $dy/dx$（$y\ne z$）。
+\end{taskbox}
+\ans 对两式求导，得
+\[1+y'+z'=0,\quad x+yy'+zz'=0.\]
+用 $z'=-1-y'$ 消元，得到 $(y-z)y'=z-x$，所以 $\boxed{y'=(z-x)/(y-z)}$。
+
+
+% PKUTHU-0984 | THU-2009-MULTI-MID-FOLK-F04 | visual source p.37; third-party transcript
+\begin{taskbox}{清华2009级多元微积分期中·含两个比值自变量的全微分（F04）}
+设 $w=f(x/y,y/z)$，$f$ 连续可微且 $yz\ne0$。求 $dw$。
+\end{taskbox}
+\ans 以 $u=x/y,v=y/z$ 记偏导 $f_u,f_v$。由于
+\[du=\frac{dx}{y}-\frac{x}{y^2}dy,\quad dv=\frac{dy}{z}-\frac{y}{z^2}dz,\]
+有
+\[\boxed{dw=\frac{f_u}{y}dx+
+\left(\frac{f_v}{z}-\frac{xf_u}{y^2}\right)dy-\frac{yf_v}{z^2}dz}.\]
+
+
+% PKUTHU-0985 | THU-2009-MULTI-MID-FOLK-F05 | visual source p.37; third-party transcript
+\begin{taskbox}{清华2009级多元微积分期中·三元多项式在指定单位方向的导数（F05）}
+求 $u=x+y^2+z^3$ 在 $(1,1,1)$ 沿单位向量 $(2/3,-2/3,1/3)$ 的方向导数。
+\end{taskbox}
+\ans $\nabla u(1,1,1)=(1,2,3)$，故
+\[D_{\ell}u=(1,2,3)\cdot(2/3,-2/3,1/3)=\boxed{1/3}.\]
+
+
+% PKUTHU-0986 | THU-2009-MULTI-MID-FOLK-F06 | visual source p.37; third-party transcript
+\begin{taskbox}{清华2009级多元微积分期中·二次函数下降最快的单位方向（F06）}
+求 $f(x,y)=x^2+2y^2$ 在 $(1,1)$ 处下降最快的单位方向。
+\end{taskbox}
+\ans $\nabla f(1,1)=(2,4)$，最快下降方向是负梯度单位向量，
+\[\boxed{\mathbf v=(-1,-2)/\sqrt5}.\]
+若只需给出方向，可用未单位化向量 $(-1,-2)$。
+
+
+% PKUTHU-0987 | THU-2009-MULTI-MID-FOLK-F07 | visual source p.37; third-party transcript
+\begin{taskbox}{清华2009级多元微积分期中·平面极坐标逆映射的 Jacobian（F07）}
+设 $x=\rho\cos\varphi,\ y=\rho\sin\varphi$，在 $\rho>0$ 且局部选定角度分支时求 $\partial(\rho,\varphi)/\partial(x,y)$ 的矩阵。
+\end{taskbox}
+\ans 正向 Jacobian 为
+\[J=\begin{pmatrix}\cos\varphi&-\rho\sin\varphi\\ \sin\varphi&\rho\cos\varphi\end{pmatrix},\quad\det J=\rho.\]
+故
+\[\boxed{J^{-1}=\begin{pmatrix}\cos\varphi&\sin\varphi\\
+-\sin\varphi/\rho&\cos\varphi/\rho\end{pmatrix}}.\]
+
+
+% PKUTHU-0988 | THU-2009-MULTI-MID-FOLK-F08 | visual source p.37; third-party transcript
+\begin{taskbox}{清华2009级多元微积分期中·隐函数复合平方的二阶导数（F08）}
+设 $y=y(x)$ 由 $x^2-xy+y^2=1$ 在 $(1,0)$ 附近确定，$z(x)=x^2+y(x)^2$，求 $z''(1)$。
+\end{taskbox}
+\ans 隐式求导：
+\[2x-y-xy'+2yy'=0,\quad y'(1)=2.\]
+再求导得到
+\[2-2y'+2(y')^2+(-x+2y)y''=0.\]
+故 $y''(1)=6$。由 $z''=2+2(y')^2+2yy''$，得到 $\boxed{z''(1)=10}$。
+
+
+% PKUTHU-0989 | THU-2009-MULTI-MID-FOLK-F09 | visual source p.37; third-party transcript
+\begin{taskbox}{清华2009级多元微积分期中·三元复合约束的隐函数偏导（F09）}
+设 $F(x+y+z,z,z)=0$ 局部确定 $z=z(x,y)$，$F\in C^1$，且 $F_1+F_2+F_3\ne0$，求 $z_x$。
+\end{taskbox}
+\ans 对 $x$ 求偏导得 $F_1(1+z_x)+(F_2+F_3)z_x=0$，因此
+\[\boxed{z_x=-F_1/(F_1+F_2+F_3)}.\]
+
+
+% PKUTHU-0990 | THU-2009-MULTI-MID-FOLK-F10 | visual source p.37; third-party transcript
+\begin{taskbox}{清华2009级多元微积分期中·有理三角二元函数的二阶 Peano 展开（F10）}
+求 $f(x,y)=\sin x/(1-\sin y)$ 在 $(0,0)$ 处的二阶 Taylor 展开（Peano 余项）。
+\end{taskbox}
+\ans $\sin x=x+O(x^3)$，而 $[1-\sin y]^{-1}=1+y+O(y^2)$，故
+\[\boxed{f(x,y)=x+xy+o(x^2+y^2)}\quad((x,y)\to(0,0)).\]
+
+
+% PKUTHU-0991 | THU-2009-MULTI-MID-FOLK-F11 | visual source p.37; third-party transcript
+\begin{taskbox}{清华2009级多元微积分期中·两二次曲面交线的切线（F11）}
+由
+\[2x^2+3y^2+z^2=9,\quad z^2=3x^2+y^2\]
+确定的交线，在 $(1,-1,2)$ 处求切线。
+\end{taskbox}
+\ans 两曲面在该点的法向量分别为 $(4,-6,4)$ 与 $(-6,-2,4)$，线性无关。切线是它们线性化平面的交：
+\[\boxed{\begin{cases}2x-3y+2z=9,\\-3x-y+2z=2.\end{cases}}\]
+等价的向量式为 $(x,y,z)=(1,-1,2)+t(4,10,11)$。
+
+
+% PKUTHU-0992 | THU-2009-MULTI-MID-FOLK-F12 | visual source p.37; third-party transcript
+\begin{taskbox}{清华2009级多元微积分期中·椭球面在指定点的切平面（F12）}
+求 $x^2+2y^2+3z^2=6$ 在 $(1,1,1)$ 处的切平面。
+\end{taskbox}
+\ans 定义 $G=x^2+2y^2+3z^2-6$，其梯度在该点为 $(2,4,6)$，故切平面
+\[2(x-1)+4(y-1)+6(z-1)=0,\]
+即 $\boxed{x+2y+3z=6}$。
+
+
+% PKUTHU-0993 | THU-2009-MULTI-MID-FOLK-F13 | visual source p.37; third-party transcript
+\begin{taskbox}{清华2009级多元微积分期中·参数曲面的切平面（F13）}
+曲面由 $x=u\cos v,\ y=u\sin v,\ z=v$ 参数化，求 $(\sqrt2,\sqrt2,\pi/4)$ 处的切平面。
+\end{taskbox}
+\ans 对应参数 $u=2,v=\pi/4$。切向量为
+\[\mathbf r_u=(\sqrt2/2,\sqrt2/2,0),\quad
+\mathbf r_v=(-\sqrt2,\sqrt2,1).\]
+叉积平行于 $(1,-1,2\sqrt2)$，所以切平面为
+\[\boxed{x-y+2\sqrt2(z-\pi/4)=0}.\]
+
+
+% PKUTHU-0994 | THU-2009-MULTI-MID-FOLK-F14 | visual source p.37; third-party transcript
+\begin{taskbox}{清华2009级多元微积分期中·含参数的双变端积分求导（F14）}
+设 $f(y)=\int_{\sin y}^{\cos y}e^{x^2y}\,dx$。求 $f'(y)$。
+\end{taskbox}
+\ans Leibniz 公式含积分核对参数的偏导：
+\[\boxed{f'(y)=
+-\sin y\,e^{y\cos^2y}
+-\cos y\,e^{y\sin^2y}
++\int_{\sin y}^{\cos y}x^2e^{x^2y}\,dx}.\]
+
+
+% PKUTHU-0995 | THU-2009-MULTI-MID-FOLK-F15 | visual source p.37; third-party transcript
+\begin{taskbox}{清华2009级多元微积分期中·Volterra 型积分的三阶导数（F15）}
+设 $f$ 连续，$F(x)=\int_0^xf(t)(x-t)^2dt$。求 $F'''(x)$。
+\end{taskbox}
+\ans 逐次用变上限积分求导，注意每次上端点项因 $x-t=0$ 消失：
+\[F'=2\int_0^xf(t)(x-t)dt,\quad
+F''=2\int_0^xf(t)dt,\]
+所以 $\boxed{F'''(x)=2f(x)}$。
+
+
+% PKUTHU-0997 | THU-2009-MULTI-MID-FOLK-Q02a | visual source p.38; third-party transcript
+\begin{taskbox}{清华2009级多元微积分期中·齐次分式二元函数的连续性（Q02a）}
+设
+\[f(x,y)=\begin{cases}(x^3+y^3)/(x^2+y^2),&(x,y)\ne(0,0),\\0,&(x,y)=(0,0).\end{cases}\]
+判断其在原点的连续性。
+\end{taskbox}
+\ans 对于 $r=\sqrt{x^2+y^2}$，有 $|x^3+y^3|\le (|x|+|y|)(x^2+y^2)$，故 $|f(x,y)|\le|x|+|y|\to0=f(0,0)$，所以 $\boxed{\text{在原点连续}}$。
+
+
+% PKUTHU-0998 | THU-2009-MULTI-MID-FOLK-Q02b | visual source p.38; third-party transcript
+\begin{taskbox}{清华2009级多元微积分期中·齐次分式二元函数的原点偏导（Q02b）}
+承接 Q02a，判断并计算原点处 $f_x,f_y$。
+\end{taskbox}
+\ans 当 $h\ne0$ 时 $f(h,0)=h$、$f(0,h)=h$，因此
+\[\boxed{f_x(0,0)=\lim_{h\to0}\frac{h-0}h=1,\qquad f_y(0,0)=1}.\]
+
+
+% PKUTHU-0999 | THU-2009-MULTI-MID-FOLK-Q02c | visual source p.38; third-party transcript
+\begin{taskbox}{清华2009级多元微积分期中·齐次分式二元函数的不可微性（Q02c）}
+承接 Q02a，判断 $f$ 在原点是否可微。
+\end{taskbox}
+\ans 若可微，其线性主部由偏导决定，应为 $x+y$。实际上
+\[f(x,y)-(x+y)=-\frac{xy(x+y)}{x^2+y^2}.\]
+沿 $x=y=t>0$，余项等于 $-t$，而 $r=\sqrt2t$，故余项与 $r$ 的比值趋于 $-1/\sqrt2\ne0$。因此 $\boxed{\text{不可微}}$。
+
+
+% PKUTHU-1000 | THU-2009-MULTI-MID-FOLK-Q03 | visual source p.38; third-party transcript
+\begin{taskbox}{清华2009级多元微积分期中·对称三次隐函数的混合偏导（Q03）}
+设 $x^3+y^3+z^3=x+y+z$ 局部确定二阶可微 $z=z(x,y)$，求 $z_{xy}$（在 $3z^2-1\ne0$ 的点）。
+\end{taskbox}
+\ans 一阶隐式微分得到
+\[z_x=\frac{1-3x^2}{3z^2-1},\qquad z_y=\frac{1-3y^2}{3z^2-1}.\]
+再对 $z_x$ 求 $y$ 导数，
+\[\boxed{z_{xy}=-\frac{6z(1-3x^2)(1-3y^2)}{(3z^2-1)^3}}.\]
+
+
+% PKUTHU-1001 | THU-2009-MULTI-MID-FOLK-Q04 | visual source p.38; third-party transcript
+\begin{taskbox}{清华2009级多元微积分期中·椭球切平面截距平方和最小值（Q04）}
+椭球 $x^2+y^2+z^2/4=1$ 第一卦限上一点的切平面分别与三条正坐标轴相交。求使三个截距到原点的距离平方和最小的点。
+\end{taskbox}
+\ans 设切点 $(x,y,z)>0$，其切平面为 $xX+yY+(z/4)Z=1$，截距为 $1/x,1/y,4/z$。令 $A=x^2,B=y^2,C=z^2/4$，则 $A+B+C=1$，待最小化
+\[S=\frac1A+\frac1B+\frac4C.\]
+由 Cauchy--Schwarz，
+\[S(A+B+C)\ge(1+1+2)^2=16.\]
+当 $A:B:C=1:1:2$ 时取等号，故唯一切点
+\[\boxed{(x,y,z)=(1/2,\,1/2,\,\sqrt2)},\quad S_{\min}=16.\]
+
+
+% PKUTHU-1002 | THU-2009-MULTI-MID-FOLK-P01 | visual source p.38; third-party transcript
+\begin{taskbox}{清华2009级多元微积分期中·相等偏导与横轴正性推出全平面正值（P01）}
+设 $f\in C^1(\mathbb R^2)$，且 $f_x(x,y)=f_y(x,y)$ 在全平面成立，并且对所有实数 $x$ 有 $f(x,0)>0$。证明 $f(x,y)>0$ 对全平面成立。
+\end{taskbox}
+\ans 对任意 $(x,y)$，构造 $g(t)=f(x+y-t,t)$（$0\le t\le y$，若 $y<0$ 取有向区间也可）。链式法则给出 $g'(t)=-f_x+f_y=0$，故 $f(x,y)=f(x+y,0)>0$。等价地，$f$ 沿每条 $x+y=$ 常数的直线不变。
 \chapter{常微分方程与递推方程}
 
 % 27 entries in this chapter
