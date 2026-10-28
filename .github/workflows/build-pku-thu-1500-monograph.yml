@@ -36,8 +36,9 @@ jobs:
           set -euo pipefail
           test -s pku-thu-calculus/book/main.pdf
           pdfinfo pku-thu-calculus/book/main.pdf | grep -E '^Pages:'
-          pdftotext pku-thu-calculus/book/main.pdf - | grep -q "前言"
-          pdftotext pku-thu-calculus/book/main.pdf - | grep -q "来源文献与完整链接"
+          pdftotext pku-thu-calculus/book/main.pdf pku-thu-calculus/book/compiled_text.txt
+          grep -q "前言" pku-thu-calculus/book/compiled_text.txt
+          grep -q "资料与引用" pku-thu-calculus/book/compiled_text.txt
           python pku-thu-calculus/scripts/qa_book.py --source-only
       - name: Store single-volume PDF
         uses: actions/upload-artifact@v4
