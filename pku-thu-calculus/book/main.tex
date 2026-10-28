@@ -2510,7 +2510,7 @@ $a-b=-1/2$ 且 $-b(a-b)=1/24$，解得
 
 \chapter{函数性态、凸性与极值}
 
-% 43 entries in this chapter
+% 44 entries in this chapter
 
 \problem{HW01-03}{凹幂的不等式}{给定 $a,b>0$、$0<p<1$，证明 $a^p+b^p\ge(a+b)^p$。}
 \solution 令 $s=a+b$，则 $0<a/s,b/s<1$。由于 $0<t<1$ 与 $0<p<1$ 蕴含 $t^p\ge t$，所以
@@ -2891,6 +2891,15 @@ $g'=-\cos x/\sin^2x+3\sqrt3\sin x/\cos^2x$
 第二象限中 $\sin x>0,\cos x<0$，导数两项均为正；且函数从 $-\infty$ 连续严格增至 $+\infty$，所以每个 $\lambda$ 恰有一根。第四象限中导数两项均为负，函数从 $+\infty$ 严格降至 $-\infty$，亦各有一根。
 因此共两根恒来自第二、第四象限；第一象限当 $\lambda=8$ 增添一根，$\lambda>8$ 增添两根；第三象限当 $\lambda=-8$ 增添一根，$\lambda<-8$ 增添两根。故
 \[\boxed{N(\lambda)=\begin{cases}2,&|\lambda|<8,\\3,&|\lambda|=8,\\4,&|\lambda|>8.\end{cases}}\]
+
+
+% PKUTHU-0582 | THU-2020-A2-FINAL-VARIANT-Q03 | third-party mirrored two-page exam variant, page 1
+\begin{taskbox}{清华2020微积分A(2)·三变量正弦积的约束极大值（THU-2020-A2-FINAL-VARIANT-Q03）}
+在 $x+y+z=\pi/2$、$x,y,z>0$ 下，求 $\sin x\sin y\sin z$ 的极值。
+\end{taskbox}
+\ans $\ln\sin t$ 在 $(0,\pi/2)$ 严格凹。由 Jensen 不等式，
+\[\ln(\sin x\sin y\sin z)\le3\ln\sin\frac{x+y+z}{3}=3\ln\frac12.\]
+故最大值为 $\boxed{1/8}$，仅在 $x=y=z=\pi/6$ 时取得。函数始终正，而令 $x\to0^+$（另外两个正且总和固定）时乘积趋零，所以 $\inf=0$，不取到最小值。
 
 \chapter{积分计算与积分判别}
 
@@ -3904,7 +3913,7 @@ S&=2\pi\sqrt2\int_{\pi/4}^{3\pi/4}(-1+\sqrt2\sin t)\,dt
 
 \chapter{级数与函数列}
 
-% 49 entries in this chapter
+% 54 entries in this chapter
 
 \problem{HW08-01}{两条四阶 Taylor 展开}{把 $\log(\cos x+\sin x)$ 与 $x/(2x^2+x-1)$ 在 $x=0$ 展开到四阶（含 $o(x^4)$）。}
 \solution 在 $x=0$ 附近有 $\cos x+\sin x=1+x-\frac12x^2-\frac16x^3+\frac1{24}x^4+O(x^5)$。代入 $\log(1+u)$ 的幂级数并收集各阶，得
@@ -4389,9 +4398,60 @@ $f(x)=\sin^2(x^2)$。求其零点处幂级数及所有 $n\ge1$ 的 $f^{(n)}(0)$�
 \[\int_{m+1}^{2m+1}\frac{dt}t\le s_{2m}\le\int_m^{2m}\frac{dt}t,\]
 两侧都趋于 $\ln2$，故 $s_{2m}\to\ln2$。又 $s_{2m+1}-s_{2m}=1/(2m+1)\to0$，所以完整数列趋于 $\boxed{\ln2}$。
 
+
+% PKUTHU-0587 | THU-2020-A2-FINAL-VARIANT-Q08 | third-party mirrored two-page exam variant, page 2
+\begin{taskbox}{清华2020微积分A(2)·半段一次函数的 Fourier 展开（THU-2020-A2-FINAL-VARIANT-Q08）}
+$f$ 以 $2\pi$ 为周期，在 $-\pi<x\le0$ 为 $0$，在 $0<x\le\pi$ 为 $x$。求 Fourier 级数和跳点的级数和。
+\end{taskbox}
+\ans 积分得
+\[\frac{a_0}2=\frac\pi4,\quad
+a_n=\frac1\pi\int_0^\pi x\cos(nx)dx=\frac{(-1)^n-1}{\pi n^2},\quad
+b_n=\frac1\pi\int_0^\pi x\sin(nx)dx=\frac{(-1)^{n+1}}n.\]
+所以
+\[\boxed{f(x)\sim\frac\pi4+\sum_{n\ge1}\left[\frac{(-1)^n-1}{\pi n^2}\cos(nx)+\frac{(-1)^{n+1}}n\sin(nx)\right]}.\]
+在连续点收敛到原函数，在 $x\equiv\pi\pmod{2\pi}$ 处收敛到左右极限平均值 $\pi/2$。
+
+
+% PKUTHU-0588 | THU-2020-A2-FINAL-VARIANT-Q10a | third-party mirrored two-page exam variant, page 2
+\begin{taskbox}{清华2020微积分A(2)·正系数阶乘矩的整函数收敛半径（THU-2020-A2-FINAL-VARIANT-Q10a）}
+设 $a_n\ge0$ 且 $\sum_{n=0}^\infty a_nn!<\infty$。证明 $\sum_{n=0}^\infty a_nx^n$ 在全实轴绝对收敛、半径为无穷大。
+\end{taskbox}
+\ans 正项级数收敛推出 $M=\sup_{n\ge0}a_nn!<\infty$。因 $a_n\le M/n!$，对任意固定 $R>0$，有
+\[\sum_{n\ge0}|a_n|R^n\le M\sum_{n\ge0}\frac{R^n}{n!}=Me^R<\infty.\]
+由于 $R$ 任意，收敛半径为 $+\infty$。
+
+
+% PKUTHU-0589 | THU-2020-A2-FINAL-VARIANT-Q10b | third-party mirrored two-page exam variant, page 2
+\begin{taskbox}{清华2020微积分A(2)·正系数幂级数的 Laplace 积分交换（THU-2020-A2-FINAL-VARIANT-Q10b）}
+设 $a_n\ge0$、$\sum_{n\ge0}a_nn!<\infty$，$f(x)=\sum_{n\ge0}a_nx^n$。证明 $\int_0^\infty e^{-x}f(x)dx=\sum_{n\ge0}a_nn!$。
+\end{taskbox}
+\ans 被积的级数每项非负，由 Tonelli 定理
+\[\int_0^\infty e^{-x}\sum_{n\ge0}a_nx^n dx
+=\sum_{n\ge0}a_n\int_0^\infty e^{-x}x^n dx
+=\sum_{n\ge0}a_nn!.\]
+最后一个级数由题设收敛，所以原积分存在且相等。
+
+
+% PKUTHU-0590 | THU-2020-A2-FINAL-VARIANT-Q11a | third-party mirrored two-page exam variant, page 2
+\begin{taskbox}{清华2020微积分A(2)·振荡正弦函数级数逐点非一致收敛（THU-2020-A2-FINAL-VARIANT-Q11a）}
+设 $0<p\le1/2$。证明 $\sum_{n=1}^\infty \sin(nx)/n^p$ 在 $[0,2\pi]$ 逐点收敛而不一致收敛。
+\end{taskbox}
+\ans $x=0,2\pi$ 时通项恒零；$0<x<2\pi$ 时，由等比和有 $\sup_N|\sum_{n=1}^Ne^{inx}|\le2/|1-e^{ix}|<\infty$，故 Dirichlet 判别法确保逐点收敛。若一致收敛，尾段应满足一致 Cauchy 条件。取 $x_N=1/N$，当 $N\le n\le2N$ 时 $\sin(nx_N)\ge c=\min_{[1,2]}\sin t>0$，故
+\[\sum_{n=N}^{2N}\frac{\sin(nx_N)}{n^p}\ge c\frac{N+1}{(2N)^p}\longrightarrow+\infty.\]
+与一致 Cauchy 条件矛盾，故不一致收敛。
+
+
+% PKUTHU-0591 | THU-2020-A2-FINAL-VARIANT-Q11b | third-party mirrored two-page exam variant, page 2
+\begin{taskbox}{清华2020微积分A(2)·Bessel 定理与 Fourier 系数平方和（THU-2020-A2-FINAL-VARIANT-Q11b）}
+设 $0<p\le1/2$，判断 $\sum_{n=1}^\infty\sin(nx)/n^p$ 能否是某个连续 $2\pi$ 周期函数的 Fourier 级数。
+\end{taskbox}
+\ans 反设存在连续周期函数 $f$，则其 Fourier 正弦系数为 $b_n=n^{-p}$。由于 $f\in L^2[-\pi,\pi]$，Bessel 不等式给出
+\[\sum_{n=1}^\infty b_n^2\le\frac1\pi\int_{-\pi}^{\pi}|f(x)|^2dx<\infty.\]
+但 $2p\le1$，$\sum_{n\ge1}b_n^2=\sum n^{-2p}$ 发散，矛盾，故 $\boxed{\text{不可能}}$。
+
 \chapter{多元函数与向量分析}
 
-% 98 entries in this chapter
+% 105 entries in this chapter
 
 \problem{HW06-01}{椭圆焦点的镜面反射性质}{在椭圆上的任一点 $P$，证明从一个焦点沿直线射向 $P$ 的光线按照镜面反射定律反射后经过另一焦点。}
 \solution 记焦点 $F_1,F_2$，椭圆为 $|P-F_1|+|P-F_2|=2a$。令 $u_i=(P-F_i)/|P-F_i|$ 为从焦点指向 $P$ 的单位向量。对椭圆等值函数求梯度，切线的法向量与 $u_1+u_2$ 平行。设法线单位向量 $N=(u_1+u_2)/|u_1+u_2|$。反射公式把入射单位方向 $u_1$ 变成
@@ -5297,6 +5357,68 @@ $z_x=y-f'(y/x)y/x^2$、$z_y=x+f'(y/x)/x$。在 $(1,0)$，$z_x=0,z_y=2$，因此 
 \[\frac{f(ta,tb)-f(0,0)}t
 =\frac{2t a b^3}{a^2+t^2 b^4}\to0.\]
 当 $a=0$ 时 $f(0,tb)=0$，极限也为零。因此任意方向导数存在且 $\boxed{D_\ell f(0,0)=0}$。但沿曲线 $x=y^2$ 有 $f(y^2,y)=y$，可见所有方向导数存在不意味着可微。
+
+
+% PKUTHU-0579 | THU-2020-A2-FINAL-VARIANT-Q01 | third-party mirrored two-page exam variant, page 1
+\begin{taskbox}{清华2020微积分A(2)·联立三元隐函数的导数（THU-2020-A2-FINAL-VARIANT-Q01）}
+方程组 $x^3+y^3-z^3=10,\ x+y+z=0$ 在 $(1,1,-2)$ 附近确定 $y=y(x),z=z(x)$。求 $y'(1),z'(1)$。
+\end{taskbox}
+\ans 关于 $x$ 求导并在点 $(1,1,-2)$ 代入，得 $3+3y'-12z'=0,\ 1+y'+z'=0$，化为 $y'-4z'=-1$ 与 $y'+z'=-1$，解得 $\boxed{y'(1)=-1,\ z'(1)=0}$。关于 $(y,z)$ 的 Jacobian 为 $\begin{vmatrix}3&-12\\1&1\end{vmatrix}=15\ne0$，保证隐函数定理适用。
+
+
+% PKUTHU-0580 | THU-2020-A2-FINAL-VARIANT-Q02a | third-party mirrored two-page exam variant, page 1
+\begin{taskbox}{清华2020微积分A(2)·二次型复合函数的一阶偏导（THU-2020-A2-FINAL-VARIANT-Q02a）}
+设 $f\in C^2(\mathbb R)$、$z=f(x^2+xy+y^2)$，求 $z_y(1,1)$。
+\end{taskbox}
+\ans 令 $u=x^2+xy+y^2$，则 $u_y=x+2y$，故 $z_y=f'(u)(x+2y)$。在 $(1,1)$ 有 $u=3$，得 $\boxed{z_y(1,1)=3f'(3)}$。
+
+
+% PKUTHU-0581 | THU-2020-A2-FINAL-VARIANT-Q02b | third-party mirrored two-page exam variant, page 1
+\begin{taskbox}{清华2020微积分A(2)·二次型复合函数的二阶混合偏导（THU-2020-A2-FINAL-VARIANT-Q02b）}
+沿用 $z=f(x^2+xy+y^2)$，求 $z_{xy}(1,1)$。
+\end{taskbox}
+\ans 由 $u_x=2x+y$、$u_y=x+2y$、$u_{xy}=1$，
+\[z_{xy}=f''(u)u_xu_y+f'(u)u_{xy}.\]
+因此 $\boxed{z_{xy}(1,1)=9f''(3)+f'(3)}$。
+
+
+% PKUTHU-0583 | THU-2020-A2-FINAL-VARIANT-Q04 | third-party mirrored two-page exam variant, page 1
+\begin{taskbox}{清华2020微积分A(2)·双圆边界的绝对斜率积分（THU-2020-A2-FINAL-VARIANT-Q04）}
+计算 $\iint_D|y/x|\,dxdy$，$D=\{(x,y):1\le x^2+y^2\le2x\}$。
+\end{taskbox}
+\ans 极坐标中 $x=r\cos\theta$、$y=r\sin\theta$，条件为 $-\pi/3\le\theta\le\pi/3$、$1\le r\le2\cos\theta$。所以
+\[I=\int_{-\pi/3}^{\pi/3}|\tan\theta|\int_1^{2\cos\theta}rdrd\theta
+=\int_0^{\pi/3}\tan\theta(4\cos^2\theta-1)d\theta.\]
+原函数为 $2\sin^2\theta+\ln\cos\theta$，故 $\boxed{I=3/2-\ln2}$。
+
+
+% PKUTHU-0584 | THU-2020-A2-FINAL-VARIANT-Q05a | third-party mirrored two-page exam variant, page 1
+\begin{taskbox}{清华2020微积分A(2)·半平面闭合路径无关的线积分（THU-2020-A2-FINAL-VARIANT-Q05a）}
+在 $D=\{x>0\}$，证明 $\int_L(y\,dx-x\,dy)/(x^2+2y^2)$ 只依赖曲线端点。
+\end{taskbox}
+\ans 在 $x>0$ 上定义单值势 $\Phi(x,y)=-\frac1{\sqrt2}\arctan(\sqrt2y/x)$。直接微分得
+\[d\Phi=\frac{y\,dx-x\,dy}{x^2+2y^2}.\]
+所以沿任何从 $A$ 到 $B$ 的分段光滑路径，积分恰为 $\Phi(B)-\Phi(A)$，与路径无关。
+
+
+% PKUTHU-0585 | THU-2020-A2-FINAL-VARIANT-Q05b | third-party mirrored two-page exam variant, page 1
+\begin{taskbox}{清华2020微积分A(2)·构造二元恰当微分的全体势函数（THU-2020-A2-FINAL-VARIANT-Q05b）}
+在 $x>0$ 上求所有满足 $dz=(y\,dx-x\,dy)/(x^2+2y^2)$ 的势函数。
+\end{taskbox}
+\ans 取
+\[\boxed{z(x,y)=-\frac1{\sqrt2}\arctan(\sqrt2y/x)+C},\quad C\in\mathbb R.\]
+因 $z_x=y/(x^2+2y^2)$、$z_y=-x/(x^2+2y^2)$，与目标微分相同。两个势函数之差梯度处处为零；半平面连通，故差为常数，这也证明了解的完整性。
+
+
+% PKUTHU-0586 | THU-2020-A2-FINAL-VARIANT-Q06 | third-party mirrored two-page exam variant, page 1
+\begin{taskbox}{清华2020微积分A(2)·径向三重根式积分（THU-2020-A2-FINAL-VARIANT-Q06）}
+求单位球体 $\Omega=\{x^2+y^2+z^2\le1\}$ 上积分
+\[\iiint_\Omega\sqrt{1-(x^2+y^2+z^2)^{3/2}}\,dV.\]
+\end{taskbox}
+\ans 球坐标令 $r=\sqrt{x^2+y^2+z^2}$，角向积分为 $4\pi$，故
+\[I=4\pi\int_0^1r^2\sqrt{1-r^3}\,dr.\]
+取 $u=r^3$、$du=3r^2dr$，得
+\[I=\frac{4\pi}{3}\int_0^1(1-u)^{1/2}du=\boxed{\frac{8\pi}{9}}.\]
 
 \chapter{常微分方程与递推方程}
 
