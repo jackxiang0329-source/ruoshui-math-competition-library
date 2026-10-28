@@ -1294,6 +1294,36 @@ $L(c+L)=c(1+L)$，即 $L^2=c$；由于 $L>0$，有 $\boxed{L=\sqrt c}$。
 \end{taskbox}
 \ans 取对数后恰等于 $\frac1n\sum_{k=1}^n\ln(1+k/n)$，是连续函数的 Riemann 和，极限为
 \[\int_0^1\ln(1+t)dt=[(1+t)\ln(1+t)-(1+t)]_0^1=\boxed{2\ln2-1}.\]
+
+% PKU 2017 official HW04 remaining unsolved tasks
+
+% PKUTHU-1296 | PKU-2017-HW04-Q05 | official PKU HW04 page1
+\begin{taskbox}{北大2017数学分析I·作业4·交错调和部分和的收敛证明（Q05）}
+证明数列
+\[a_n=\sum_{k=1}^n\frac{(-1)^{k-1}}k\]
+收敛。
+\end{taskbox}
+\ans 令 $s_m=a_{2m}$。直接求差，
+\[s_{m+1}-s_m=\frac1{2m+1}-\frac1{2m+2}>0,\]
+故偶数部分和单调递增。又 $a_{2m}<a_{2m-1}\le1$，故 $s_m$ 有上界 $1$，于是收敛到某 $L$。奇数部分和满足 $a_{2m+1}=s_m+1/(2m+1)\to L$，所以奇偶子列趋同一极限，从而 $\{a_n\}$ 收敛。若还需求其值，可由幂级数 $\ln(1+x)=\sum_{k\ge1}(-1)^{k-1}x^k/k$ 在 $x\uparrow1$ 的 Abel 极限得到 $\boxed{L=\ln2}$。
+
+
+% PKUTHU-1298 | PKU-2017-HW04-Q08 | official PKU HW04 page1
+\begin{taskbox}{北大2017数学分析I·作业4·交错嵌套平方根的收敛与极限（Q08）}
+证明交替嵌套根式
+\[\sqrt7,\quad\sqrt{7-\sqrt7},\quad\sqrt{7-\sqrt{7+\sqrt7}},\quad
+\sqrt{7-\sqrt{7+\sqrt{7-\sqrt7}}},\ldots\]
+收敛，并求极限。
+\end{taskbox}
+\ans 设 $T_+(x)=\sqrt{7+x}$、$T_-(x)=\sqrt{7-x}$，取区间 $I=[0,3]$。两映射均把 $I$ 映入 $I$；并且在 $I$ 上对任意 $u,v$ 有
+\[|T_\pm(u)-T_\pm(v)|=\frac{|u-v|}{\sqrt{7\pm u}+\sqrt{7\pm v}}\le\frac{|u-v|}{4},\]
+因为平方根分母中各项至少为 $2$（$7-u\ge4$）。将逐层增加内端根式所得的两项作差，外侧的 $n-1$ 层映射均压缩距离至多 $4^{-(n-1)}$ 倍，而最里层差至多 $3$。所以相邻两项的差至多 $3\cdot4^{-(n-1)}$，级数 $\sum|a_{n+1}-a_n|$ 收敛，故 $\{a_n\}$ 是 Cauchy 序列。
+设极限 $L$；把最外两层分离，并按交替结构逐层应用同样收缩性，可知
+\[L=\sqrt{7-\sqrt{7+L}},\]
+于是 $7-L^2=\sqrt{7+L}$、$0\le L\le\sqrt7$，平方化得
+\[(7-L^2)^2=7+L,\quad
+(L-2)(L+3)(L^2-L-7)=0.\]
+在 $[0,\sqrt7]$ 中唯一可行根是 $L=2$，故 $\boxed{\lim a_n=2}$。
 \chapter{函数极限与连续性}
 
 % 53 entries in this chapter

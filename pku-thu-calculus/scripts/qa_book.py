@@ -38,7 +38,7 @@ assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert "官方作业与答案来源索引" in tex, "source appendix was dropped"
 
-assert n >= 1295, ("unexpected item count regression", n)
+assert n >= 1297, ("unexpected item count regression", n)
 assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
@@ -251,5 +251,6 @@ assert not any(x["source_id"]=="THU-2012-A2-FINAL-FOLK-F11" for x in items)
 # PKU 2017 official HW02: one source id per recorded subtask.
 assert all(sum(x["source_id"]=="PKU-2017-HW02-"+q for x in items)==1
            for q in ["Q01","Q02a","Q02b","Q03a","Q03b","Q03c","Q03d","Q04a","Q04b","Q05a","Q05b","Q05c","Q05d","Q06","Q07a","Q07b","Q08"])
+assert all(sum(x["source_id"]=="PKU-2017-HW04-"+q for x in items)==1 for q in ["Q05","Q08"])
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
