@@ -222,7 +222,7 @@ $f(z_1)<\cdots<f(z_k)$，特别有 $f(x)<f(y)$。若固定三点的函数值严�
 
 \chapter{数列极限与收敛原理}
 
-% 35 entries in this chapter
+% 36 entries in this chapter
 
 \problem{HW02-04}{四项极限的严格证明}{分别证明
 \[\text{(a)}\ \frac n{n^3+2}\to0,\qquad
@@ -585,9 +585,22 @@ $\limsup_{n\to\infty}x_n/n\le x_k/k$。对所有 $k$ 取下确界，得到 $\lim
 \]
 这表示向负无穷发散，并不是收敛到有限实数。
 
+
+% 官方原卷逐页核验：2017 秋数学分析 I 作业 03 Q05；条件中文重述、独立证明。
+\begin{taskbox}{北大 2017 秋·数学分析 I·作业 03·第 5 题——嵌套平方根极限}
+定义 $x_1=\sqrt2$，$x_{n+1}=\sqrt{2x_n}$（$n\ge1$），即
+$\sqrt2,\ \sqrt{2\sqrt2},\ \sqrt{2\sqrt{2\sqrt2}},\ldots$，求其极限。
+\end{taskbox}
+\ans 因 $0<x_1<2$，且 $0<x_n<2$ 时有
+$0<x_{n+1}=\sqrt{2x_n}<2$，同时 $x_{n+1}>x_n$
+等价于 $2x_n>x_n^2$，故数列严格递增并以 $2$ 为上界。
+令极限为 $L$，则 $L\ge\sqrt2>0$。由平方根的连续性，
+\[L=\sqrt{2L}\quad\Longrightarrow\quad L(L-2)=0.\]
+因此 $\boxed{L=2}$。
+
 \chapter{函数极限与连续性}
 
-% 28 entries in this chapter
+% 29 entries in this chapter
 
 \problem{HW01-06}{含参数折线}{对任意实数 $a<b$，研究 $y=|x-a|+\frac12|x-b|$ 的图像、分段表达式与最小值。}
 \solution 按 $a,b$ 分段去绝对值：
@@ -821,6 +834,26 @@ $\limsup_{n\to\infty}x_n/n\le x_k/k$。对所有 $k$ 取下确界，得到 $\lim
  |f(x)-L|\ge\varepsilon_L}.
 \]
 $\varepsilon_L$ 允许依赖候选极限 $L$，但不能依赖于 $\delta$。
+
+
+% 官方原卷逐页核验：2017 秋数学分析 I 作业 06 Q03；条件中文重述、独立证明。
+\begin{taskbox}{北大 2017 秋·数学分析 I·作业 06·第 3 题——连续单射严格单调}
+设 $a<b$，$f:[a,b]\to\mathbb R$ 连续且单射。
+证明若 $f(a)<f(b)$ 则 $f$ 严格递增，若 $f(a)>f(b)$ 则严格递减。
+\end{taskbox}
+\ans 先证明：对任意 $u<v<w$，$f(v)$ 必严格介于 $f(u)$ 和 $f(w)$ 之间。
+否则单射性保证 $f(v)$ 严格大于两端值或严格小于两端值。
+在前一种情形，取
+$\max\{f(u),f(w)\}<t<f(v)$；
+由介值定理，$(u,v)$ 和 $(v,w)$ 内分别存在不同的点
+$r,s$，却满足 $f(r)=f(s)=t$，违反单射。后一种情形同理。
+
+若 $f(a)<f(b)$，上述严格介值性质用于 $a<z<b$ 给出
+$f(a)<f(z)<f(b)$。再任取 $a<x<y<b$，用于三点 $x<y<b$，
+结合 $f(x)<f(b)$，即得 $f(x)<f(y)$；
+端点也由前一不等式处理。因此 $f$ 严格递增。
+若 $f(a)>f(b)$，对 $-f$ 应用相同推理可得严格递减。
+由于 $a\ne b$ 且 $f$ 单射，两端函数值不可能相等，故分类完备。
 
 \chapter{导数与可微性}
 

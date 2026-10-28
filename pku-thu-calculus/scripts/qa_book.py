@@ -38,12 +38,14 @@ assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert "官方作业与答案来源索引" in tex, "source appendix was dropped"
 
-assert n >= 207, ("unexpected item count regression", n)
+assert n >= 209, ("unexpected item count regression", n)
 assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
 assert len(set(x["record_id"] for x in items)) == n, "duplicate record IDs"
 assert len(chapters) == 13 and len(set(chapters)) == 13, chapters
+assert sum(x["source_id"] == "PKU-2017-HW03-Q05" for x in items) == 1
+assert sum(x["source_id"] == "PKU-2017-HW06-Q03" for x in items) == 1
 assert all(x.get("chapter") and x.get("source_status") and x.get("source_id") for x in items)
 assert sum(x["source_id"].startswith("PKU-2017-HW02-") for x in items) >= 13
 assert sum(x["source_id"].startswith("PKU-2017-HW11-") for x in items) >= 8
