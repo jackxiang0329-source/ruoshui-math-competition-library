@@ -17764,6 +17764,538 @@ u_{xx}=-k^2e^{-k^2t}\sin(kx).\]
 本次完成清华\textbf{2023学年微积分A(2)期末}和\textbf{2024学年微积分A(1)期末}的两份整卷重述，均为10道填空、7道解答和1道附加题；其余年份正在逐卷校对。原始第三方重排件和更正记录参见文末资料总入口。
 % Independent restatement of a complete 2023-level VA2 final (2024-06-20).
 % Source collection: https://github.com/mathsdream/THU-math-source
+\clearpage
+\chapter{清华 2020 年《高等微积分 1》期末（12 月 30 日）}\label{paper:thu2020-hc1}
+\noindent\textbf{资料等级：}据第三方托管的两页期末卷逐题重述，原题共7个大题、16个小问，均附独立解答。非学校官网直接托管的官方扫描；原卷第3题(b)的端点不等式及第5题(b)的首项存在瑕疵，按原始数学意图在相应题解中标注。下文与专题编 PKUTHU-1372--1387 为同一批题，不计入新增独立题数。
+
+\section*{第 1 大题}
+
+% PKUTHU-1372 / THU-2020-HC1-FINAL-Q01a
+\begin{paperbox}{第 1 题（a）}
+设 $f\in C([a,b])$，并在 $[a,b]$ 上有原函数 $F$，即 $F'=f$。叙述并证明 Newton--Leibniz 公式。
+\end{paperbox}
+\ans 定义 $G(x)=\int_a^x f(t)\,dt$。因 $f$ 连续，微积分基本定理给出 $G'(x)=f(x)$（端点采用单侧导数）。因此 $(F-G)'=0$ 于 $(a,b)$，由 Lagrange 中值定理 $F-G$ 为常数。取 $x=a$ 得 $G(a)=0$，所以 $G(x)=F(x)-F(a)$。令 $x=b$，便有
+\[\boxed{\int_a^b f(t)\,dt=F(b)-F(a)}.\]
+此证明不要求先知道任何具体原函数的表达式。
+
+% PKUTHU-1373 / THU-2020-HC1-FINAL-Q01b
+\begin{paperbox}{第 1 题（b）}
+设 $f:\mathbb R\to\mathbb R$ 连续，$a,b:\mathbb R\to\mathbb R$ 可导。令 $H(x)=\int_{a(x)}^{b(x)}f(t)\,dt$。求 $H'(x)$ 并说明理由。
+\end{paperbox}
+\ans 固定常数 $c\in\mathbb R$，令 $\Phi(u)=\int_c^u f(t)\,dt$。由连续性与微积分基本定理，$\Phi'(u)=f(u)$。于是
+\[H(x)=\Phi(b(x))-\Phi(a(x)).\]
+对两项分别使用链式法则，得到
+\[\boxed{H'(x)=f(b(x))b'(x)-f(a(x))a'(x)}.\]
+即使 $a(x)>b(x)$，定积分按有向区间定义，上式仍然成立。
+
+\section*{第 2 大题}
+
+% PKUTHU-1374 / THU-2020-HC1-FINAL-Q02a
+\begin{paperbox}{第 2 题（a）}
+陈述并证明带 Lagrange 型余项的一般 $n$ 阶 Taylor 公式（展开点 $a$、目标点 $x\ne a$）。
+\end{paperbox}
+\ans 若 $f$ 在连接 $a,x$ 的闭区间上有直到 $n$ 阶的连续导数，且内部存在 $n+1$ 阶导数，则存在位于 $a,x$ 之间的 $\xi$，使
+\[f(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k
++\boxed{\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}}.\]
+证明不妨设 $a<x$。令
+\[R=f(x)-\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k,\qquad
+K=\frac{R}{(x-a)^{n+1}},\]
+并对 $t\in[a,x]$ 定义
+\[G(t)=f(x)-\sum_{k=0}^n\frac{f^{(k)}(t)}{k!}(x-t)^k-K(x-t)^{n+1}.\]
+由 $K$ 的定义及有限求和，$G(a)=G(x)=0$。在开区间求导时，Taylor 和的相邻项逐项抵消，留下
+\[G'(t)=-\frac{f^{(n+1)}(t)}{n!}(x-t)^n+(n+1)K(x-t)^n.\]
+Rolle 定理给出 $\xi\in(a,x)$ 使 $G'(\xi)=0$。由于 $x-\xi>0$，可约去其 $n$ 次幂，得到 $K=f^{(n+1)}(\xi)/(n+1)!$，代回 $R$ 即得公式。$x<a$ 同理。
+
+% PKUTHU-1375 / THU-2020-HC1-FINAL-Q02b
+\begin{paperbox}{第 2 题（b）}
+计算 $\displaystyle\lim_{x\to0}\left(\pi\cot(\pi x)-\frac1x\right)$。
+\end{paperbox}
+\ans 由 $\sin t=t-t^3/6+O(t^5)$、$\cos t=1-t^2/2+O(t^4)$ 可得
+\[\cot t=\frac{\cos t}{\sin t}=\frac1t-\frac t3+O(t^3)\qquad(t\to0).\]
+令 $t=\pi x$，则
+\[\pi\cot(\pi x)-\frac1x
+=-\frac{\pi^2}{3}x+O(x^3)\to\boxed0.\]
+特别地，两个各自发散的项之差有有限极限，不能直接代入。
+
+% PKUTHU-1376 / THU-2020-HC1-FINAL-Q02c
+\begin{paperbox}{第 2 题（c）}
+求 $\displaystyle\lim_{x\to1}\left(\frac1{\ln x}-\frac{x}{x-1}\right)$。
+\end{paperbox}
+\ans 令 $h=x-1$。有
+\[\ln(1+h)=h-\frac{h^2}{2}+O(h^3)
+=h\left(1-\frac h2+O(h^2)\right),\]
+故
+\[\frac1{\ln(1+h)}
+=\frac1h\left(1+\frac h2+O(h^2)\right)
+=\frac1h+\frac12+O(h).\]
+又 $\frac{x}{x-1}=(1+h)/h=1/h+1$，两项作差后得到
+\[\boxed{-\frac12}.\]
+
+% PKUTHU-1377 / THU-2020-HC1-FINAL-Q02d
+\begin{paperbox}{第 2 题（d）}
+设 $f:\mathbb R\to\mathbb R$ 为凸函数，在整个实轴上有上界。证明 $f$ 是常数函数。
+\end{paperbox}
+\ans 反设 $f$ 非常数，则存在 $a<b$ 使
+\[m=\frac{f(b)-f(a)}{b-a}\ne0.\]
+凸函数的割线斜率随区间端点向右移动不减。如果 $m>0$，则任意 $t>b$ 都满足
+\[\frac{f(t)-f(b)}{t-b}\ge m,\qquad
+f(t)\ge f(b)+m(t-b)\to+\infty\quad(t\to+\infty),\]
+违背有上界。若 $m<0$，对 $t<a$，割线斜率不超过 $m$：
+\[\frac{f(a)-f(t)}{a-t}\le m<0,\qquad
+f(t)\ge f(a)-m(a-t)\to+\infty\quad(t\to-\infty),\]
+也矛盾。故任意两个点函数值相同，$\boxed{f\text{ 为常数}}$。此处必须利用定义域是整条实轴；若只在有界区间，结论不成立。
+
+\section*{第 3 大题}
+
+% PKUTHU-1378 / THU-2020-HC1-FINAL-Q03a
+\begin{paperbox}{第 3 题（a）}
+对正整数 $n$ 计算 $\int_1^n\ln x\,dx$。
+\end{paperbox}
+\ans 用分部积分：$\int\ln x\,dx=x\ln x-x+C$。因此
+\[\boxed{\int_1^n\ln x\,dx=n\ln n-n+1}.\]
+当 $n=1$ 时两端均为零。该恒等式也是比较 $\ln(n!)$ 与积分的起点。
+
+% PKUTHU-1379 / THU-2020-HC1-FINAL-Q03b
+\begin{paperbox}{第 3 题（b）}
+证明对所有整数 $n\ge2$，
+\[e\left(\frac ne\right)^n<n!<en\left(\frac ne\right)^n.\]
+同时检查原试卷将此严格不等式写成 $n\ge1$ 是否正确。
+\end{paperbox}
+\ans 函数 $g(x)=\ln x$ 在 $[1,\infty)$ 严格递增。因此对整数 $n\ge2$，
+\[\sum_{k=1}^{n-1}\ln k
+<\int_1^n\ln x\,dx
+<\sum_{k=2}^{n}\ln k.\]
+把 $\ln n$ 加到左侧和积分关系的适当一边，整理为
+\[\int_1^n\ln x\,dx<\ln(n!)<
+\int_1^n\ln x\,dx+\ln n.\]
+上题计算的积分等于 $n\ln n-n+1$，故取指数得
+\[
+\boxed{e(n/e)^n<n!<en(n/e)^n}\qquad(n\ge2).
+\]
+但 $n=1$ 时，两侧都等于 $e(1/e)=1!=1$，所以原题若要求对所有正整数都严格成立，\emph{这是错误命题}。正确表述是 $n\ge2$ 用严格号；$n=1$ 两处均取等号。
+
+\section*{第 4 大题}
+
+% PKUTHU-1380 / THU-2020-HC1-FINAL-Q04a
+\begin{paperbox}{第 4 题（a）}
+在 $-1<x<1$ 上求
+\[h(x)=\arctan\left(\frac{1-x}{\sqrt{1-x^2}}\right)\]
+的导函数。
+\end{paperbox}
+\ans 设 $t=\arcsin x\in(-\pi/2,\pi/2)$。由于
+\[\frac{1-x}{\sqrt{1-x^2}}=\frac{1-\sin t}{\cos t}
+=\tan\left(\frac\pi4-\frac t2\right),\]
+而 $\pi/4-t/2\in(0,\pi/2)$，故其值在 $\arctan$ 的主值范围内，从而
+\[h(x)=\frac\pi4-\frac12\arcsin x.\]
+求导得
+\[\boxed{h'(x)=-\frac1{2\sqrt{1-x^2}}},\qquad-1<x<1.\]
+
+% PKUTHU-1381 / THU-2020-HC1-FINAL-Q04b
+\begin{paperbox}{第 4 题（b）}
+在 $-1<x<1$ 上求
+\[\int\frac1{\sqrt{1-x^2}}
+\arctan\left(\frac{1-x}{\sqrt{1-x^2}}\right)\,dx.\]
+\end{paperbox}
+\ans 记
+\[h(x)=\arctan\left(\frac{1-x}{\sqrt{1-x^2}}\right).\]
+由上一小题，$h'(x)=-1/[2\sqrt{1-x^2}]$，因此
+\[\frac{h(x)}{\sqrt{1-x^2}}=-2h(x)h'(x)
+=-\frac d{dx}[h(x)^2].\]
+积分即得
+\[\boxed{-\left[\arctan\left(\frac{1-x}{\sqrt{1-x^2}}\right)\right]^2+C},\]
+有效域为 $(-1,1)$。可直接求导检验。
+
+% PKUTHU-1382 / THU-2020-HC1-FINAL-Q04c
+\begin{paperbox}{第 4 题（c）}
+计算
+\[I=\int_0^{1/2}\frac{\arctan(x/\sqrt{1-x^2})}{\sqrt{1-x^2}}\,dx
++\int_{1/2}^1\frac{\arctan((1-x)/\sqrt{1-x^2})}{\sqrt{1-x^2}}\,dx.\]
+\end{paperbox}
+\ans 设 $x=\sin t$，$dx/\sqrt{1-x^2}=dt$，$x=1/2$ 对应 $t=\pi/6$。在 $t\in[0,\pi/2]$，
+\[\arctan\frac{x}{\sqrt{1-x^2}}=t,\qquad
+\arctan\frac{1-x}{\sqrt{1-x^2}}=\frac\pi4-\frac t2.\]
+故
+\[
+\begin{aligned}
+I&=\int_0^{\pi/6}t\,dt+
+\int_{\pi/6}^{\pi/2}\left(\frac\pi4-\frac t2\right)dt\\
+&=\frac{\pi^2}{72}+
+\left[\frac{\pi t}4-\frac{t^2}4\right]_{\pi/6}^{\pi/2}\\
+&=\frac{\pi^2}{72}+\frac{\pi^2}{36}
+=\boxed{\frac{\pi^2}{24}}.
+\end{aligned}
+\]
+端点 $x=1$ 的表面奇性为可积型，换元后上述连续被积函数也保证收敛。
+
+\section*{第 5 大题}
+
+% PKUTHU-1383 / THU-2020-HC1-FINAL-Q05a
+\begin{paperbox}{第 5 题（a）}
+设 $a_n>0$ 且 $a_n\to0$。证明
+\[\sum_{n=1}^\infty\ln(1+a_n)\quad\text{收敛}
+\iff\quad\sum_{n=1}^\infty a_n\quad\text{收敛}.\]
+\end{paperbox}
+\ans 函数 $\ln(1+t)/t$ 在 $t\downarrow0$ 时趋于 $1$。故存在 $N$，使得对 $n\ge N$ 均有 $0<a_n\le1$，并且
+\[\frac12a_n\le\ln(1+a_n)\le a_n.\]
+右侧是 $\ln(1+t)\le t$；左侧可由
+\[\ln(1+t)=\int_0^t\frac{du}{1+u}
+\ge\frac{t}{1+t}\ge\frac t2\qquad(0<t\le1)\]
+得到。于是两列非负级数的尾和相互以固定常数控制；依据正项级数比较判别法，其收敛性等价。前面有限个项不影响结论。
+
+% PKUTHU-1384 / THU-2020-HC1-FINAL-Q05b
+\begin{paperbox}{第 5 题（b）}
+讨论
+\[\sum_{n=2}^\infty\ln\left(1+\frac{(-1)^n}{\sqrt n}\right)\]
+的敛散性，并解释原试卷写成从 $n=1$ 起求和的问题。
+\end{paperbox}
+\ans 先注意 $n=1$ 时对数内是 $1-1=0$，$\ln0$ 在实数域\emph{无定义}，所以原式从 $n=1$ 起并不是定义良好的实数级数。将起点改为 $n=2$ 才可讨论收敛性。
+
+
+对 $n\ge4$ 令 $u_n=(-1)^n/\sqrt n$，$|u_n|\le1/2$。Taylor 公式及统一余项界给出
+\[\ln(1+u_n)=u_n-\frac{u_n^2}{2}+O(|u_n|^3)
+=\frac{(-1)^n}{\sqrt n}-\frac1{2n}+O(n^{-3/2}).\]
+Leibniz 判别法说明 $\sum_{n\ge2}(-1)^n/\sqrt n$ 收敛，$\sum n^{-3/2}$ 也绝对收敛，而调和级数 $\sum 1/n$ 发散。因此
+\[\sum_{n=2}^N\ln\left(1+\frac{(-1)^n}{\sqrt n}\right)
+=-\frac12\ln N+O(1)\xrightarrow[N\to\infty]{}-\infty.\]
+所以修正后的级数 $\boxed{\text{发散到 }-\infty}$，且原试卷的 $n=1$ 首项错误需在正式解答中标记。
+
+\section*{第 6 大题}
+
+% PKUTHU-1385 / THU-2020-HC1-FINAL-Q06
+\begin{paperbox}{第 6 题}
+设 $R(x)=P(x)/Q(x)$ 是实系数有理函数，$Q\not\equiv0$。证明在 $Q(x)\ne0$ 的每个区间上，其原函数可表示成某个实有理函数，加上有限个 $\ln|x-a|$、$\ln((x-a)^2+c)$ 和 $\arctan(bx+d)$（$c>0$）的实线性组合。
+\end{paperbox}
+\ans 先以多项式长除法将 $R$ 写成多项式与真分式之和；多项式的原函数仍是多项式。将分母在实数域分解成一次因子 $(x-a)^m$ 与不可约二次因子
+\[q(x)^m=\bigl((x-b)^2+c\bigr)^m,\qquad c>0,\]
+并用实部分分式分解，剩余只需处理
+\[\frac{A}{(x-a)^k},\qquad
+\frac{Bx+C}{((x-b)^2+c)^k}.\]
+一次项当 $k=1$ 积分为 $A\ln|x-a|$；当 $k\ge2$ 积分为 $A(x-a)^{1-k}/(1-k)$，仍是有理函数。
+
+
+二次项中令 $u=x-b$，将分子写成 $\alpha u+\beta$。对 $k=1$，有
+\[\int\frac{\alpha u+\beta}{u^2+c}\,du
+=\frac\alpha2\ln(u^2+c)+\frac\beta{\sqrt c}\arctan(u/\sqrt c).\]
+当 $k\ge2$，
+\[\int\frac{u\,du}{(u^2+c)^k}
+=\frac{(u^2+c)^{1-k}}{2(1-k)},\]
+而 $J_k=\int du/(u^2+c)^k$ 满足
+\[
+J_k=\frac{u}{2c(k-1)(u^2+c)^{k-1}}
++\frac{2k-3}{2c(k-1)}\,J_{k-1}.
+\]
+此递推来自直接求导，可用归纳法使每个 $J_k$ 都化为有理函数与 $J_1=c^{-1/2}\arctan(u/\sqrt c)$ 的线性组合。求和并加回多项式部分即得到所需表示。所有表达式在不穿过 $Q$ 零点的每个开区间上成立，不要求一个积分常数跨越极点通用。
+
+\section*{第 7 大题}
+
+% PKUTHU-1386 / THU-2020-HC1-FINAL-Q07a
+\begin{paperbox}{第 7 题（a）}
+设 $B,\delta>0$、$x_0\in\mathbb R$，已知
+\[\int_{-\infty}^{+\infty}e^{-t^2}\,dt=\sqrt\pi.\]
+证明
+\[\lim_{n\to\infty}\sqrt{\frac{Bn}{\pi}}
+\int_{x_0-\delta}^{x_0+\delta}e^{-nB(x-x_0)^2}\,dx=1.\]
+\end{paperbox}
+\ans 对每个 $n$ 作变量代换 $u=\sqrt{nB}(x-x_0)$，则
+\[
+\sqrt{\frac{Bn}{\pi}}\int_{x_0-\delta}^{x_0+\delta}
+e^{-nB(x-x_0)^2}\,dx
+=\frac1{\sqrt\pi}\int_{-\delta\sqrt{nB}}^{\delta\sqrt{nB}}e^{-u^2}\,du.
+\]
+积分域随 $n$ 增大扩展至整条实轴；被积函数非负可用单调收敛定理，或利用可积性将两侧尾积分夹逼到零。根据给定高斯积分，右端收敛于
+\[\boxed{\frac1{\sqrt\pi}\int_{\mathbb R}e^{-u^2}\,du=1}.\]
+
+% PKUTHU-1387 / THU-2020-HC1-FINAL-Q07b
+\begin{paperbox}{第 7 题（b）}
+设 $a<b$、$f\in C^2(\mathbb R)$。已知 $x_0\in(a,b)$ 是 $f$ 在 $[a,b]$ 上的唯一最大值点，且 $f''(x_0)=-A<0$。证明
+\[\lim_{n\to\infty}
+\frac{\int_a^be^{nf(x)}\,dx}
+{e^{nf(x_0)}\sqrt{2\pi/(nA)}}=1.\]
+\end{paperbox}
+\ans 记 $m=f(x_0)$。由内点极值必要条件 $f'(x_0)=0$，结合二阶 Taylor--Peano 公式，
+\[f(x_0+h)=m-\frac A2h^2+o(h^2).\]
+任取 $0<\varepsilon<A$，存在 $\delta>0$，$[x_0-\delta,x_0+\delta]\subset(a,b)$，且 $|h|\le\delta$ 时
+\[m-\frac{A+\varepsilon}{2}h^2
+\le f(x_0+h)\le
+m-\frac{A-\varepsilon}{2}h^2.\]
+在该局部区间上取指数并积分，得到两个截断 Gaussian 的夹逼：
+\[
+\int_{-\delta}^{\delta}e^{-n(A+\varepsilon)h^2/2}\,dh
+\le e^{-nm}\int_{x_0-\delta}^{x_0+\delta}e^{nf(x)}\,dx
+\le\int_{-\delta}^{\delta}e^{-n(A-\varepsilon)h^2/2}\,dh.
+\]
+根据上一小题的高斯缩放极限，再除以 $\sqrt{2\pi/(nA)}$，上下界分别趋于
+\[\sqrt{\frac A{A+\varepsilon}},\qquad\sqrt{\frac A{A-\varepsilon}}.\]
+
+
+其余紧集 $K=[a,b]\setminus(x_0-\delta,x_0+\delta)$ 不含最大点；唯一性和连续性确保存在 $\eta>0$ 使 $f(x)\le m-\eta$ 于 $K$。因此
+\[0\le e^{-nm}\int_K e^{nf(x)}\,dx\le(b-a)e^{-n\eta}
+=o(n^{-1/2}),\]
+故非局部积分对归一化极限无贡献。让 $n\to\infty$，再使 $\varepsilon\downarrow0$，夹逼得到
+\[\boxed{\int_a^be^{nf(x)}\,dx\sim e^{nf(x_0)}\sqrt{\frac{2\pi}{nA}}}.\]
+结论对端点函数值没有额外要求，唯一最大点和 $C^2$ 光滑性已足够。
+
+\clearpage
+\clearpage
+\chapter{清华 2022 年《微积分 A(2)》期末整理卷}\label{paper:thu2022-a2}
+\noindent\textbf{资料等级：}据四页第三方公开的2022年 A(2) 期末卷整理，保留15道填空、10道计算及3道证明的原分组与题序，共28题或分问，均含独立数学解答。仍须同学校官方原件核对版本与分值。这28个条目已在专题编 PKUTHU-0388--0415 收录，下面只恢复卷面顺序，不增加独立题数。
+
+\section*{一、填空题（15题）}
+
+% PKUTHU-0388 / THU-2022-A2-FINAL-F01
+\begin{paperbox}{填空 1}
+设 $B=\{(x,y,z):x^2+y^2+z^2\le25\}$，求 $x^2$ 在 $B$ 上的平均值。
+\end{paperbox}
+\ans 利用三坐标的旋转对称性，
+\[\iiint_Bx^2\,dV=\tfrac13\iiint_B(x^2+y^2+z^2)\,dV
+=\tfrac13\,4\pi\int_0^5r^4\,dr.\]
+再除以 $\operatorname{vol}(B)=4\pi5^3/3$，结果为 $\boxed{5}$。
+
+% PKUTHU-0389 / THU-2022-A2-FINAL-F02
+\begin{paperbox}{填空 2}
+薄线框 $L:|x|+|y|=\sqrt2$ 的线密度为 $\mu=3+x^2-y^2$，求其质量 $\int_L\mu\,ds$。
+\end{paperbox}
+\ans 菱形各边长度为 $2$，总周长为 $8$。在对称交换 $(x,y)\mapsto(y,x)$ 下，$x^2-y^2$ 变号，故积分为零。因此质量为 $\boxed{3\cdot8=24}$。
+
+% PKUTHU-0390 / THU-2022-A2-FINAL-F03
+\begin{paperbox}{填空 3}
+求
+\[\int_0^\pi dy\int_y^\pi\frac{\sin x}{x}\,dx.\]
+\end{paperbox}
+\ans 原区域为 $0\le y\le x\le\pi$，换序后
+\[\int_0^\pi\frac{\sin x}{x}\left(\int_0^xdy\right)dx
+=\int_0^\pi\sin x\,dx=\boxed2.\]
+$x=0$ 处的连续延拓不影响积分。
+
+% PKUTHU-0391 / THU-2022-A2-FINAL-F04
+\begin{paperbox}{填空 4}
+令 $L_\lambda:x^2+y^2=\lambda^2$（$\lambda>0$）逆时针方向，求
+\[\frac1{\pi\lambda^2}\oint_{L_\lambda}
+(\sin x+y+e^y)\,dx+(3x+xe^y)\,dy.\]
+\end{paperbox}
+\ans 设 $P=\sin x+y+e^y$，$Q=3x+xe^y$，则
+\[Q_x-P_y=(3+e^y)-(1+e^y)=2.\]
+由 Green 公式积分为 $2\pi\lambda^2$，除以面积归一因子得到 $\boxed2$。
+
+% PKUTHU-0392 / THU-2022-A2-FINAL-F05
+\begin{paperbox}{填空 5}
+设 $L$ 为单位球面上从 $(0,0,-1)$ 到 $(0,0,1)$ 的任意分段光滑曲线，求
+\[\int_L(y^2+z^2)\,dx+2(z^2+x^2)\,dy+3(x^2+y^2)\,dz.\]
+\end{paperbox}
+\ans 在球面上 $x^2+y^2+z^2=1$，故沿曲线积分的微分形式等于
+\[(1-x^2)\,dx+2(1-y^2)\,dy+3(1-z^2)\,dz
+=d\left(x-\frac{x^3}3+2y-\frac{2y^3}3+3z-z^3\right).\]
+只需计算端点的势函数差，得到 $\boxed4$。
+
+% PKUTHU-0393 / THU-2022-A2-FINAL-F06
+\begin{paperbox}{填空 6}
+求
+\[\iiint_{x^2+y^2+z^2\le1}
+\sqrt{|x|+y^2-\cos z+1}\,\sin(xy^2z^3)\,dx\,dy\,dz.\]
+\end{paperbox}
+\ans 在变换 $x\mapsto-x$ 下，积分域不变，根式中的 $|x|$ 不变，而正弦因子变号，所以被积函数是 $x$ 的奇函数。绝对值有界且区域紧，积分存在，结果为 $\boxed0$。
+
+% PKUTHU-0394 / THU-2022-A2-FINAL-F07
+\begin{paperbox}{填空 7}
+已知幂级数 $\sum_{n=0}^\infty a_nx^n$ 在 $x=-4$ 处条件收敛。设 $\sum_{n=0}^\infty a_{2n}t^n$ 的收敛半径为 $R$，求 $R$ 的最小可能值。
+\end{paperbox}
+\ans 在 $x=-4$ 处条件收敛意味着原级数收敛半径恰为 $4$，故
+\[\limsup_{n\to\infty}|a_n|^{1/n}=\frac14.\]
+于是
+\[\limsup_{n\to\infty}|a_{2n}|^{1/n}
+=\left(\limsup_{n\to\infty}|a_{2n}|^{1/(2n)}\right)^2\le\frac1{16},\]
+从而 $R\ge16$。令 $a_{2n}=(-1)^n/(n16^n)$（$n\ge1$），$a_{2n+1}=0$，$a_0=0$，则在 $-4$ 处得到交错调和级数，条件收敛，而偶次子级数半径恰为 $16$。故最小值 $\boxed{16}$。
+
+% PKUTHU-0395 / THU-2022-A2-FINAL-F08
+\begin{paperbox}{填空 8}
+设 $y(x)=\sum_{n=0}^\infty a_nx^n$ 在零点附近满足 $xy''=y$，并且 $y(0)=0$、$y'(0)=1$。求 $1/a_3$。
+\end{paperbox}
+\ans 初始数据给出 $a_0=0,a_1=1$。比较 $x^n$ 系数：
+\[(n+1)n\,a_{n+1}=a_n\qquad(n\ge1).\]
+从而 $2a_2=1$、$6a_3=a_2=1/2$，所以 $a_3=1/12$，结果 $\boxed{12}$。
+
+% PKUTHU-0396 / THU-2022-A2-FINAL-F09
+\begin{paperbox}{填空 9}
+设 $f(x,y)=\ln(x^2+y^2)$，计算 $\Delta f(1,1)$。
+\end{paperbox}
+\ans $f_x=2x/(x^2+y^2)$，故
+\[f_{xx}=\frac{2(y^2-x^2)}{(x^2+y^2)^2},\qquad
+f_{yy}=\frac{2(x^2-y^2)}{(x^2+y^2)^2}.\]
+两项相加恒为零（原点除外），故 $\boxed{\Delta f(1,1)=0}$。
+
+% PKUTHU-0397 / THU-2022-A2-FINAL-F10
+\begin{paperbox}{填空 10}
+曲面 $S$ 由 $(x,y,z)=(r\cos\theta,r\sin\theta,\theta)$、$0\le r\le1$、$0\le\theta\le2\pi$ 参数化，取上侧方向。求
+\[\frac1\pi\iint_S2y\,dy\,dz-2x\,dz\,dx+dx\,dy.\]
+\end{paperbox}
+\ans 参数切向量叉积
+\[S_r\times S_\theta=(\sin\theta,-\cos\theta,r),\]
+第三分量非负，符合上侧方向。通量向量为 $(2y,-2x,1)$，点乘后为
+\[2r\sin^2\theta+2r\cos^2\theta+r=3r.\]
+故积分为 $\frac1\pi\int_0^{2\pi}d\theta\int_0^13r\,dr=\boxed3$。
+
+% PKUTHU-0398 / THU-2022-A2-FINAL-F11
+\begin{paperbox}{填空 11}
+曲线 $L$ 取 $(x,y,z)=(t,t^2,t^4)$、$0\le t\le1$。计算
+\[\int_L9y\,dx-3x\,dy+4z\,dz.\]
+\end{paperbox}
+\ans 代入 $dx=dt,dy=2t\,dt,dz=4t^3dt$，得到
+\[\int_0^1(9t^2-6t^2+16t^7)dt=1+2=\boxed3.\]
+
+% PKUTHU-0399 / THU-2022-A2-FINAL-F12
+\begin{paperbox}{填空 12}
+$\Sigma$ 为 $x^2+y^2=2z$、$0\le z\le8$ 的曲面。计算
+\[\frac1\pi\iint_\Sigma\frac{dS}{\sqrt{1+x^2+y^2}}.\]
+\end{paperbox}
+\ans 以 $z=(x^2+y^2)/2$ 表示曲面，投影是 $x^2+y^2\le16$，面积微元
+\[dS=\sqrt{1+z_x^2+z_y^2}\,dx\,dy=\sqrt{1+x^2+y^2}\,dx\,dy.\]
+两根式抵消，积分为投影圆盘面积除以 $\pi$，故 $\boxed{16}$。
+
+% PKUTHU-0400 / THU-2022-A2-FINAL-F13
+\begin{paperbox}{填空 13}
+求使微分形式 $(2x^2+a xy)\,dx+(x^2+3y^2)\,dy$ 成为全平面恰当微分的 $a$。
+\end{paperbox}
+\ans 由于 $\mathbb R^2$ 单连通且系数光滑，闭形式等价于恰当形式。条件是
+\[\partial_y(2x^2+a xy)=a x
+=\partial_x(x^2+3y^2)=2x\]
+对所有 $x$ 成立，故 $\boxed{a=2}$。
+
+% PKUTHU-0401 / THU-2022-A2-FINAL-F14
+\begin{paperbox}{填空 14}
+设 $L:(x,y,z)=(2t,t,2-2t)$，$0\le t\le1$，求
+\[\int_L(xy+2y+z)\,ds.\]
+\end{paperbox}
+\ans 被积函数成为 $2t^2+2t+2-2t=2t^2+2$，且 $ds=\sqrt{4+1+4}\,dt=3dt$。故
+\[\int_0^1(6t^2+6)\,dt=\boxed8.\]
+
+% PKUTHU-0402 / THU-2022-A2-FINAL-F15
+\begin{paperbox}{填空 15}
+设 $V=(yz,zx,x^2)$，求 $\operatorname{div}(\operatorname{curl}V)$。
+\end{paperbox}
+\ans 向量场各分量为多项式，二阶混合偏导交换成立，所以恒等式 $\operatorname{div}(\operatorname{curl}V)=0$ 适用。亦可逐项求旋度并检验，故结果为 $\boxed0$。
+
+\section*{二、计算题（10题）}
+
+% PKUTHU-0403 / THU-2022-A2-FINAL-C01
+\begin{paperbox}{计算 1}
+判断 $\sum_{n=1}^\infty (-1)^n/(n^2+x^2)$ 在 $\mathbb R$ 上的一致收敛性与绝对收敛性。
+\end{paperbox}
+\ans 对所有 $x\in\mathbb R$ 有
+\[\left|\frac{(-1)^n}{n^2+x^2}\right|\le\frac1{n^2}.\]
+由 Weierstrass 判别法，该级数在整个实轴上一致绝对收敛。
+
+% PKUTHU-0404 / THU-2022-A2-FINAL-C02
+\begin{paperbox}{计算 2}
+令 $f$ 为 $2\pi$ 周期函数，在 $0<x<\pi$ 上等于 $1$，在 $-\pi<x<0$ 上等于 $-1$，在跳点定义为 $0$。求
+\[\frac11+\frac13-\frac15-\frac17+\frac19+\frac1{11}-\cdots.\]
+\end{paperbox}
+\ans 奇函数的 Fourier 级数为
+\[f(x)=\frac4\pi\sum_{k=0}^\infty\frac{\sin((2k+1)x)}{2k+1}\quad(0<x<\pi).\]
+令 $x=\pi/4$，则各正弦值依次为 $\sqrt2/2,\sqrt2/2,-\sqrt2/2,-\sqrt2/2,\dots$。因此
+\[1=\frac{2\sqrt2}\pi\left(1+\frac13-\frac15-\frac17+\cdots\right),\]
+所求为 $\boxed{\pi/(2\sqrt2)}$。
+
+% PKUTHU-0405 / THU-2022-A2-FINAL-C03
+\begin{paperbox}{计算 3}
+设 $H_n=\sum_{k=1}^n1/k$，判别 $\sum_{n=1}^\infty(-1)^nx^n/H_n^n$ 对实数 $x$ 的收敛性。
+\end{paperbox}
+\ans 通项绝对值的 $n$ 次根为 $|x|/H_n\to0$，故根值判别法表明对每个固定 $x\in\mathbb R$ 绝对收敛，收敛半径为 $\boxed{+\infty}$。
+
+% PKUTHU-0406 / THU-2022-A2-FINAL-C04
+\begin{paperbox}{计算 4}
+固定任意 $a\in\mathbb R$，判别
+\[\sum_{n=1}^\infty\left(\frac{\sin(na)}{n^2}+\frac{(-1)^n}{n}\right)\]
+的收敛类型。
+\end{paperbox}
+\ans 正弦部分满足绝对值不大于 $n^{-2}$，绝对收敛；交错调和部分条件收敛，故和级数收敛。又
+\[\sum_{n=1}^N\left|\frac{\sin(na)}{n^2}+\frac{(-1)^n}n\right|
+\ge\sum_{n=1}^N\frac1n-\sum_{n=1}^\infty\frac1{n^2}\to\infty,\]
+故对每个实数 $a$ 都是 $\boxed{\text{条件收敛}}$。
+
+% PKUTHU-0407 / THU-2022-A2-FINAL-C05
+\begin{paperbox}{计算 5}
+设 $D:x^2+y^2\le1$。定义
+\[I_1=\iint_D[\cos\sqrt{x^2+y^2}+100(x+y)]\,dA,\quad
+I_2=\iint_D[\cos(x^2+y^2)+10(x+y)]\,dA,\]
+\[I_3=\iint_D[\cos((x^2+y^2)^2)+(x+y)]\,dA.\]
+比较 $I_1,I_2,I_3$。
+\end{paperbox}
+\ans 线性奇函数 $x+y$ 在对称圆盘上积分为零。令 $r=\sqrt{x^2+y^2}\in[0,1]$，则 $r^4\le r^2\le r$，而 $\cos t$ 在 $[0,1]$ 上严格递减，故
+\[\cos(r)\le\cos(r^2)\le\cos(r^4)\]
+且在具有正面积的 $0<r<1$ 内均严格不等。积分得到 $\boxed{I_1<I_2<I_3}$。
+
+% PKUTHU-0408 / THU-2022-A2-FINAL-C06
+\begin{paperbox}{计算 6}
+令 $L$ 是 $|x|+|y|=1$ 与 $z=-x-y$ 的交线，从正 $z$ 方向看为逆时针。求
+\[\oint_L(z-y)\,dx+(x-z)\,dy+(y-x)\,dz.\]
+\end{paperbox}
+\ans 令 $V=(z-y,x-z,y-x)$，直接求旋度得 $\nabla\times V=(2,2,2)$。取平面 $z=-x-y$ 上的菱形作为有向曲面，朝上面积向量为 $(1,1,1)\,dx\,dy$。底面 $|x|+|y|\le1$ 面积为 $2$。由 Stokes 定理积分为
+\[(2,2,2)\cdot(1,1,1)\cdot2=\boxed{12}.\]
+
+% PKUTHU-0409 / THU-2022-A2-FINAL-C07
+\begin{paperbox}{计算 7}
+求 $\iint_{x^2+y^2\le1}(1+xy)\,dx\,dy$。
+\end{paperbox}
+\ans 单位圆盘面积为 $\pi$，函数 $xy$ 在 $x\mapsto-x$ 下变号、积分域不变，故其积分为零。所求为 $\boxed\pi$。
+
+% PKUTHU-0410 / THU-2022-A2-FINAL-C08
+\begin{paperbox}{计算 8}
+对 $|x|<1$，令 $S(x)=\sum_{n=2}^\infty x^n/[n(n-1)]$，求 $S'(1/2)$。
+\end{paperbox}
+\ans 幂级数在收敛圆内可逐项求导，
+\[S'(x)=\sum_{n=2}^\infty\frac{x^{n-1}}{n-1}=\sum_{k=1}^\infty\frac{x^k}k=-\ln(1-x).\]
+故 $\boxed{S'(1/2)=\ln2}$。
+
+% PKUTHU-0411 / THU-2022-A2-FINAL-C09
+\begin{paperbox}{计算 9}
+计算
+\[\int_0^2dy\int_0^{\sqrt{4-y^2}}(x^2+y^2)\,dx.\]
+\end{paperbox}
+\ans 区域为半径 $2$ 的第一象限四分之一圆盘。用极坐标 $r\in[0,2],\theta\in[0,\pi/2]$，
+\[\int_0^{\pi/2}d\theta\int_0^2r^3\,dr=\frac\pi2\cdot4=\boxed{2\pi}.\]
+
+% PKUTHU-0412 / THU-2022-A2-FINAL-C10
+\begin{paperbox}{计算 10}
+$S$ 为单位球面，取外向法线，求向量场 $V=(x+yz,y+zx,z+xy)$ 的外向通量。
+\end{paperbox}
+\ans $\operatorname{div}V=\partial_x(x+yz)+\partial_y(y+zx)+\partial_z(z+xy)=3$。由散度定理，通量为 $3$ 倍单位球体积 $4\pi/3$，即 $\boxed{4\pi}$。
+
+\section*{三、证明题（3题）}
+
+% PKUTHU-0413 / THU-2022-A2-FINAL-Q01
+\begin{paperbox}{证明 1}
+$D=\{(x,y):x\ge0,y\ge0,x+y\le2\}$。计算
+\[\iint_D\exp\left(\frac{y-x}{y+x}\right)\,dx\,dy,\]
+原点处取任意定义。
+\end{paperbox}
+\ans 令 $u=x+y$、$v=(y-x)/(x+y)$，则 $x=u(1-v)/2,y=u(1+v)/2$，$0\le u\le2,\,-1\le v\le1$，Jacobian 为 $u/2$。故
+\[\iint_De^{(y-x)/(x+y)}dA=\int_0^2\frac u2du\int_{-1}^1e^vdv
+=\boxed{e-e^{-1}}.\]
+原点是零测集，无碍。
+
+% PKUTHU-0414 / THU-2022-A2-FINAL-Q02
+\begin{paperbox}{证明 2}
+$\Sigma$ 是椭圆抛物面
+\[1-\frac z7=\frac{(x-2)^2}{25}+\frac{(y-1)^2}{16},\qquad z\ge0,\]
+的上侧外向曲面。求
+\[\iint_\Sigma\frac{x\,dy\,dz+y\,dz\,dx+z\,dx\,dy}{(x^2+y^2+z^2)^{3/2}}.\]
+\end{paperbox}
+\ans 令 $V=(x,y,z)/r^3$，其散度在 $r>0$ 恒为零。用 $z=0$ 的底部椭圆盘封闭曲面；原点严格位于底盘内部，因为 $4/25+1/16<1$。先从立体内部去掉以原点为中心半径 $\varepsilon$ 的上半球并应用散度定理。外表面为 $\Sigma$、底盘去掉小圆、以及内侧半球。底盘上 $z=0$，故通量为零；内侧半球因指向球心，通量为 $-2\pi$。由散度零得 $\Phi_\Sigma-2\pi=0$。因此 $\boxed{\Phi_\Sigma=2\pi}$。
+
+% PKUTHU-0415 / THU-2022-A2-FINAL-Q03
+\begin{paperbox}{证明 3}
+设 $a_n>0$ 且 $\sum_{n=1}^\infty a_n$ 收敛。证明
+\[\sum_{n=1}^\infty\frac{\ln(e^{a_n}-a_n)}{a_n}\]
+收敛。
+\end{paperbox}
+\ans 正项级数收敛使 $a_n\to0$。当 $t\to0^+$ 时，
+\[e^t-t=1+\frac{t^2}2+O(t^3),\qquad
+\ln(e^t-t)=\frac{t^2}2+O(t^3).\]
+所以
+\[\frac{\ln(e^{a_n}-a_n)}{a_n}=\frac{a_n}2+O(a_n^2)\sim\frac{a_n}2.\]
+由正项级数的极限比较判别法，目标级数收敛。
+
+\clearpage
 \chapter{清华微积分 A(2) · 2023 学年期末}
 \noindent\textit{原卷日期：2024年6月20日。题型：10道填空、7道解答、1道附加题。本章以独立文字转述整套数学目标并提供独立推导，不将第三方重排稿视为官方原卷。}
 \section{填空题与解析}
@@ -18162,7 +18694,7 @@ $\operatorname{div}V=3f+xf_x+yf_y+zf_z$。在球面上 $f=0$，故 $V$ 的法向
 \bottomrule
 \end{tabular}
 \end{center}
-\noindent 本册整卷附录中，2023学年A2期末、2024学年A1期末分别为公开资料的数学重述；第三卷为2025年7月民间文字整理的2025夏A2期末，\textbf{不可直接当成GitHub的2025学年A2期末卷}。尚未收齐或核验的其他年份期中、期末、小测仍须按原件完整录入，不能以专题习题、作业或模拟题代替。
+\noindent 本册整卷附录中，2020年高等微积分1期末、2022年A2期末整理卷、2023学年A2期末、2024学年A1期末均为公开资料的数学重述；第五卷为2025年7月民间文字整理的2025夏A2期末，\textbf{不可直接当成GitHub的2025学年A2期末卷}。尚未收齐或核验的其他年份期中、期末、小测仍须按原件完整录入，不能以专题习题、作业或模拟题代替。
 \chapter{资料与引用}
 \noindent 阅读版只列\textbf{汇总入口}。逐份PDF文件名及逐题追踪放在源码仓库元数据，不在书内重复长超链接。
 \begin{enumerate}[leftmargin=2em,itemsep=5pt]
