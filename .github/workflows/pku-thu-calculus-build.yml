@@ -1,0 +1,37 @@
+name: Build PKU-THU calculus exercise book
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'pku-thu-calculus/book/**'
+      - 'pku-thu-calculus/scripts/**'
+      - 'pku-thu-calculus/meta/items.json'
+      - '.github/workflows/pku-thu-calculus-build.yml'
+permissions:
+  contents: read
+jobs:
+  latex:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XeLaTeX, Chinese fonts and PDF tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-pictures fonts-noto-cjk poppler-utils
+      - name: Build topic-sorted editable LaTeX
+        run: python3 pku-thu-calculus/scripts/build_book.py
+      - name: Compile Chinese PDF twice
+        working-directory: pku-thu-calculus/book
+        run: |
+          mkdir -p ../output
+          xelatex -halt-on-error -interaction=nonstopmode -no-shell-escape -output-directory=../output main.tex
+          xelatex -halt-on-error -interaction=nonstopmode -no-shell-escape -output-directory=../output main.tex
+      - name: Validate exercise counts and PDF text
+        run: python3 pku-thu-calculus/scripts/qa_book.py
+      - name: Upload book PDF as build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pku-thu-calculus-pdf
+          path: pku-thu-calculus/output/main.pdf
+          retention-days: 30
