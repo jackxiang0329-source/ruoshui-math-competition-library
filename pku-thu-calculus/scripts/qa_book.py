@@ -24,6 +24,20 @@ chapters = re.findall(r"\\chapter\{([^}]+)\}", body)
 items = json.loads((root / "meta" / "items.json").read_text(encoding="utf-8"))
 n = len(items)
 
+# Every new source must remain traceable without implying PDF text was audited.
+catalog = json.loads((root / "meta" / "discovered_sources.json").read_text(encoding="utf-8"))
+ma20 = [entry for entry in catalog["items"] if entry.get("source_id") == "PKU-ADV-MATH-A-2020-FALL"]
+assert len(ma20) == 1, "MA20 course source should have one compact parent record"
+pairs = ma20[0].get("homeworks", [])
+assert len(pairs) == 12, "MA20 homework/solution index incomplete"
+assert [p["number"] for p in pairs] == list(range(1, 13)), "MA20 homeworks are not ordered 1-12"
+assert all(p["assignment_url"].endswith(f"/HW{i}.pdf") and
+           p["solution_url"].endswith(f"/Solution_HW{i}.pdf")
+           for i, p in enumerate(pairs, 1)), "MA20 PDF links are mismatched"
+assert all(p["transcription"] == "not_started" for p in pairs), \
+    "Source status must only change after individual PDF verification"
+assert "官方作业与答案来源索引" in tex, "source appendix was dropped"
+
 assert n >= 207, ("unexpected item count regression", n)
 assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
