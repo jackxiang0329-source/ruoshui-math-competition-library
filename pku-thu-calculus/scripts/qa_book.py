@@ -41,7 +41,7 @@ assert all(p["assignment_url"].endswith(f"/HW{i}.pdf") and
 assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert r"\chapter{资料与引用}" in tex, "aggregate source appendix was dropped"
-assert tex.count(r"\begin{paperbox}") == 57, "three reconstructed full papers must have 57 subparts"
+assert tex.count(r"\begin{paperbox}") == 101, "three reconstructed full papers must have 57 subparts"
 assert tex.count(r"\part{") == 3, "three book parts required"
 assert tex.count(r"\section{本章原创强化题}") == 13, "original task regrouping incomplete"
 
@@ -50,7 +50,7 @@ assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
 assert len(set(x["record_id"] for x in items)) == n, "duplicate record IDs"
-assert len(chapters) == 18 and len(set(chapters)) == 18, chapters
+assert len(chapters) == 20 and len(set(chapters)) == 18, chapters
 assert sum(x["source_id"] == "PKU-2017-HW03-Q05" for x in items) == 1
 assert sum(x["source_id"] == "PKU-2017-HW06-Q03" for x in items) == 1
 assert all(x.get("chapter") and x.get("source_status") and x.get("source_id") for x in items)
@@ -319,6 +319,22 @@ assert not re.search(r"\\begin\{taskbox\}\{清华2020《高等微积分1》期�
 
 
 
+
+# Exactly two historic source papers have been newly collated into exam order.
+# Their 44 solutions are reproduced from the topic body; these do NOT add to n.
+assert r"\label{paper:thu2020-hc1}" in tex
+assert r"\label{paper:thu2022-a2}" in tex
+_first_2020 = body.index(r"\chapter{清华 2020 年")
+_first_2022 = body.index(r"\chapter{清华 2022 年")
+_first_2023 = body.index(r"\chapter{清华微积分 A(2) · 2023 学年期末}")
+assert _first_2020 < _first_2022 < _first_2023, "Exam chapters must be chronological"
+_2020 = body[_first_2020:_first_2022]
+_2022 = body[_first_2022:_first_2023]
+assert _2020.count(r"\begin{paperbox}") == 16, "2020 HC1 Q1--Q7 incomplete"
+assert _2022.count(r"\begin{paperbox}") == 28, "2022 A2 F01--F15, C01--C10, Q01--Q03 incomplete"
+assert all(("PKUTHU-" + str(k)) in _2020 for k in range(1372,1388))
+assert all(("PKUTHU-" + str(k).zfill(4)) in _2022 for k in range(388,416))
+
 # File-level discovery is a different metric from complete-source transcriptions.
 catalog_csv = root / "exams" / "2019-2025" / "thu_github_manifest.csv"
 with catalog_csv.open(encoding="utf-8", newline="") as fh:
@@ -344,7 +360,7 @@ for _id, _chapter in _topic_moves.items():
     _segment = body[_start:min(_ends)] if _ends else body[_start:]
     assert _record_id in _segment, (_record_id, "TeX placement")
 assert "2025 年夏" in tex
-assert tex.count(r"\begin{paperbox}") == 57
+assert tex.count(r"\begin{paperbox}") == 101
 
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
