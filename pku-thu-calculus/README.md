@@ -4,7 +4,7 @@
 
 ## 现行版本（2026-10-28）
 
-**370 道题、370 份解答，按 13 个知识章节编排。**
+**387 道题、387 份解答，按 13 个知识章节编排。**
 其中 80 道来自已整理的北大 2021 秋《高等数学 A》作业，其他来自北大 2017 秋《数学分析 I》、清华《高等微积分 1》部分期中及《微积分 A》部分期末整理题。以上不是历年完整覆盖量；第三方试卷的题面仍待与原卷完整逐页核验。
 
 | 路径 | 用途 |
@@ -16,6 +16,9 @@
 | `scripts/discover_sources.py` | 在线来源扫描，保留已有的人工核验记录 |
 
 ### 新确认的历年资料
+
+- **2026-10-28 第二批 +17 道**：北大 2022 数学分析实验班[期中回忆版](https://kmath.cn/math/papername.aspx?paperid=522) 中按原文可确定条件的 13 道、北大 2017 [官方作业 10](https://math.pku.edu.cn/teachers/wangjj/2017fall/hw10.pdf) 与 [官方作业 11](https://math.pku.edu.cn/teachers/wangjj/2017fall/hw11.pdf) 补录 3 道，以及[清华 2021—2022 微积分期末转录](https://kmath.cn/m/papername.aspx?name=&paperid=385) 缺漏一道。回忆页只列函数式的个别条目增加了显式研究目标，已在正文标为编辑性扩展。
+
 
 - **2026-10-28 本轮第一批：+21 道清华《微积分 A1》期中考试样题。**两页 [PDF 样题](https://wx.lesnow.top/resources/sharing-project/%E5%BE%AE%E7%A7%AF%E5%88%86A%EF%BC%881%EF%BC%89/%E5%BE%AEA1%E6%9C%9F%E4%B8%AD%E7%9C%9F%E9%A2%98%E3%80%81%E4%B9%A0%E9%A2%98/2019%E5%8F%8A%E4%BB%A5%E5%89%8D/2019%E5%B9%B4%E6%9C%9F%E4%B8%AD%E8%80%83%E8%AF%95%E6%A0%B7%E9%A2%98.pdf) 的所有 15 个填空、4 个计算、2 个证明题均在页图上核验条件，独立求解；原站为第三方镜像，**样题不当作正式考试试卷，不宣称学校官方发布已核实**。
 
@@ -48,7 +51,7 @@
 - 北大 2010、2011 秋《数学分析 I》期末原卷：已定位到该民间仓库中的文件，暂只入来源索引。
 - 北大 2020 秋周珍楠教授《高等数学 A（1）》官方[作业及答案索引](https://faculty.bicmr.pku.edu.cn/~zhennan/teaching/MA20/hw.html)已核验：**HW 1–12 共 12 套作业，及 12 份配套参考答案（共 24 个 PDF 链接）**。逐套 PDF 具体内容因远端访问限制尚未核验，先收录至 `meta/discovered_sources.json` 的单一来源条目 `PKU-ADV-MATH-A-2020-FALL.homeworks`，**0 道由此新增到正文计数**，不虚报完成转写。PDF 链接指向教师网站，不镜像原件。
 - 北大 2018、2019 秋《数学分析 I》教师课程主页可访问，但作业与考试子页暂未逐卷核验；北大 2020 课程的 Exams 子页也未据此计入习题。
-- 清华历年考试来源：<https://github.com/mathsdream/THU-math-source>；课程作业来源：<https://github.com/PKUanonym/REKCARC-TSC-UHT>。待转写来源不计入 370 道题。
+- 清华历年考试来源：<https://github.com/mathsdream/THU-math-source>；课程作业来源：<https://github.com/PKUanonym/REKCARC-TSC-UHT>。待转写来源不计入 387 道题。
 
 ### 北大 2020 秋作业新来源的整理规则
 

@@ -222,7 +222,7 @@ $f(z_1)<\cdots<f(z_k)$，特别有 $f(x)<f(y)$。若固定三点的函数值严�
 
 \chapter{数列极限与收敛原理}
 
-% 45 entries in this chapter
+% 50 entries in this chapter
 
 \problem{HW02-04}{四项极限的严格证明}{分别证明
 \[\text{(a)}\ \frac n{n^3+2}\to0,\qquad
@@ -675,9 +675,57 @@ $0<x_{n+1}=\sqrt{2x_n}<2$，同时 $x_{n+1}>x_n$
 $2(\sqrt{n+1}-1)\le\sum_{k=1}^nk^{-1/2}\le1+2(\sqrt n-1)$。
 除以 $\sqrt n$ 并夹逼，极限为 $\boxed2$。
 
+
+% PKUTHU-0372 | PKU-2022-MID-F02 | source https://kmath.cn/math/papername.aspx?paperid=522
+\begin{taskbox}{北大 2022 数学分析实验班期中回忆题·相邻平方根差的极限（PKU-2022-MID-F02）}
+求 $\lim_{n\to\infty}\sqrt n(\sqrt{n+1}-\sqrt n)$。
+\end{taskbox}
+\ans 有理化得
+\[\sqrt n(\sqrt{n+1}-\sqrt n)=\frac{\sqrt n}{\sqrt{n+1}+\sqrt n}=\frac1{\sqrt{1+1/n}+1}\to\boxed{\frac12}.\]
+
+
+% PKUTHU-0373 | PKU-2022-MID-F03 | source https://kmath.cn/math/papername.aspx?paperid=522
+\begin{taskbox}{北大 2022 数学分析实验班期中回忆题·指数与多项式竞争的极限（PKU-2022-MID-F03）}
+求 $\lim_{n\to\infty}(3^n+2^n)/(3^n+n^2)$。
+\end{taskbox}
+\ans 同除以 $3^n$ 得
+\[\frac{1+(2/3)^n}{1+n^2/3^n}\longrightarrow\boxed1,\]
+因为几何指数衰减至零，多项式相对 $3^n$ 亦趋零。
+
+
+% PKUTHU-0375 | PKU-2022-MID-F05 | source https://kmath.cn/math/papername.aspx?paperid=522
+\begin{taskbox}{北大 2022 数学分析实验班期中回忆题·连续四数乘积四次根的渐近（PKU-2022-MID-F05）}
+计算 $\lim_{x\to+\infty}\bigl(\sqrt[4]{(x+1)(x+2)(x+3)(x+4)}-x\bigr)$。
+\end{taskbox}
+\ans 写成
+\[\sqrt[4]{\prod_{k=1}^4(x+k)}=x\exp\left(\frac14\sum_{k=1}^4\ln(1+k/x)\right).\]
+括号中指数为 $(1+2+3+4)/(4x)+O(x^{-2})=5/(2x)+O(x^{-2})$，故四次根为 $x+5/2+O(1/x)$，极限 $\boxed{5/2}$。
+
+
+% PKUTHU-0381 | PKU-2022-MID-Q01 | source https://kmath.cn/math/papername.aspx?paperid=522
+\begin{taskbox}{北大 2022 数学分析实验班期中回忆题·正弦余弦和的指数极限（PKU-2022-MID-Q01）}
+计算 $\lim_{x\to+\infty}(\sin(1/x)+\cos(1/x))^x$。
+\end{taskbox}
+\ans 令 $t=1/x\to0^+$，有 $\sin t+\cos t=1+t+O(t^2)>0$，故
+\[x\ln(\sin(1/x)+\cos(1/x))=\frac{\ln(1+t+O(t^2))}{t}\to1.\]
+指数化得 $\boxed e$。
+
+
+% PKUTHU-0387 | THU-2022-A1-FINAL-F02 | source https://kmath.cn/m/papername.aspx?name=&paperid=385
+\begin{taskbox}{清华历年微积分试题转录·非线性平方根 Riemann 和（THU-2022-A1-FINAL-F02）}
+计算
+\[\lim_{n\to\infty}\frac1{\sqrt n}\sum_{k=1}^n\frac1{\sqrt n+\sqrt k}.\]
+\end{taskbox}
+\ans 将每项分母提取 $\sqrt n$，得到
+\[\frac1n\sum_{k=1}^n\frac1{1+\sqrt{k/n}}\longrightarrow
+\int_0^1\frac{dt}{1+\sqrt t}.\]
+令 $u=\sqrt t$，$dt=2u\,du$，积分为
+\[2\int_0^1\frac u{1+u}\,du=2(1-\ln2),\]
+故极限为 $\boxed{2-2\ln2}$。
+
 \chapter{函数极限与连续性}
 
-% 38 entries in this chapter
+% 39 entries in this chapter
 
 \problem{HW01-06}{含参数折线}{对任意实数 $a<b$，研究 $y=|x-a|+\frac12|x-b|$ 的图像、分段表达式与最小值。}
 \solution 按 $a,b$ 分段去绝对值：
@@ -1007,9 +1055,18 @@ $f\in C[0,1]$ 在 $(0,1)$ 可导，且 $|f'(x)|<1$、$f(0)=f(1)$。证明对任�
 \[|f(y)-f(x)|<\min\{d,1-d\}\le\tfrac12.\]
 $x=y$ 时结论显然。
 
+
+% PKUTHU-0382 | PKU-2022-MID-Q02 | source https://kmath.cn/math/papername.aspx?paperid=522
+\begin{taskbox}{北大 2022 数学分析实验班期中回忆题·周期端点相等的等间隔割线（PKU-2022-MID-Q02）}
+设 $f\in C[0,1]$ 且 $f(0)=f(1)$。证明对任意整数 $n\ge1$，存在 $x\in[0,1-1/n]$ 使 $f(x+1/n)=f(x)$。
+\end{taskbox}
+\ans 令 $g(x)=f(x+1/n)-f(x)$，则 $g$ 在 $[0,1-1/n]$ 连续，并满足
+\[\sum_{k=0}^{n-1}g(k/n)=\sum_{k=0}^{n-1}[f((k+1)/n)-f(k/n)]=f(1)-f(0)=0.\]
+若某项为零，结论立得；否则有限个项必有正有负，由中值定理可得某点 $g(x)=0$。当 $n=1$ 时 $x=0$ 直接成立。
+
 \chapter{导数与可微性}
 
-% 35 entries in this chapter
+% 38 entries in this chapter
 
 \problem{HW03-12}{两个根式极限}{求 $\lim_{t\to1}(\sqrt t-1)/(\sqrt[3]t-1)$，以及 $\lim_{x\to+\infty}\sqrt{x+\sqrt x}/(x+\sqrt{x+1})$。}
 \solution 第一式由 $g(t)=\sqrt t$、$h(t)=\sqrt[3]t$ 在 $t=1$ 处可导，差商之比趋向 $g'(1)/h'(1)=(1/2)/(1/3)=\boxed{3/2}$。第二式分子 $\sqrt{x+\sqrt x}=\sqrt x\sqrt{1+x^{-1/2}}=O(\sqrt x)$，而分母不少于 $x$，故整体为 $O(x^{-1/2})\to\boxed0$。
@@ -1349,9 +1406,36 @@ $x>0$，$y=x^{\sin(2x+1)}$，求 $dy$。
 \end{taskbox}
 \ans 在 $t=0$ 时点为 $(0,1)$，且 $x'(0)=1$、$y'(0)=1$，故斜率 $dy/dx=1$，切线为 $\boxed{y=x+1}$。
 
+
+% PKUTHU-0378 | PKU-2022-MID-F08 | source https://kmath.cn/math/papername.aspx?paperid=522
+\begin{taskbox}{北大 2022 数学分析实验班期中回忆题·两种变指数函数的乘积法则（PKU-2022-MID-F08）}
+对 $x\in(0,\pi/2)$，计算 $f(x)=x^{\sin x}+(\cos x)^x$ 的导数。
+\end{taskbox}
+\ans 两项底数皆正。对 $x^{\sin x}$ 取对数得导数为 $x^{\sin x}(\cos x\ln x+\sin x/x)$；对 $(\cos x)^x$ 取对数得 $(\cos x)^x[\ln(\cos x)-x\tan x]$。因此
+\[\boxed{f'(x)=x^{\sin x}\left(\cos x\ln x+\frac{\sin x}x\right)+(\cos x)^x\bigl(\ln(\cos x)-x\tan x\bigr)}.\]
+
+
+% PKUTHU-0379 | PKU-2022-MID-F09 | source https://kmath.cn/math/papername.aspx?paperid=522
+\begin{taskbox}{北大 2022 数学分析实验班期中回忆题·双曲反正切型对数函数导数（PKU-2022-MID-F09）}
+对 $|x|<1$，求 $f(x)=\ln[(1+x)/(1-x)]$ 的导数。
+\end{taskbox}
+\ans 写成 $\ln(1+x)-\ln(1-x)$，逐项求导：
+\[\boxed{f'(x)=\frac1{1+x}+\frac1{1-x}=\frac2{1-x^2}}.\]
+
+
+% PKUTHU-0380 | PKU-2022-MID-F10 | source https://kmath.cn/math/papername.aspx?paperid=522
+\begin{taskbox}{北大 2022 数学分析实验班期中回忆题·振荡项导致导数不连续（PKU-2022-MID-F10）}
+设 $f(0)=0$，$x\ne0$ 时 $f(x)=x+2x^2\sin(1/x)$。求 $f'(0)$ 并讨论 $f'$ 在零点的连续性（原回忆页仅列出函数表达式，本题补充具体要求）。
+\end{taskbox}
+\ans 由差商
+\[\frac{f(h)-f(0)}h=1+2h\sin(1/h)\to1,\]
+知 $f'(0)=1$。对 $x\ne0$，
+\[f'(x)=1+4x\sin(1/x)-2\cos(1/x).\]
+末项沿趋于零的不同数列振荡，故 $f'(x)$ 在零点无极限，$\boxed{f'\text{ 在 }0\text{ 不连续}}$。
+
 \chapter{微分中值定理与不等式}
 
-% 11 entries in this chapter
+% 14 entries in this chapter
 
 \problem{HW03-09}{正负交替的无穷嵌套根式}{考虑根式列 $\sqrt7,\ \sqrt{7-\sqrt7},\ \sqrt{7-\sqrt{7+\sqrt7}},\ \sqrt{7-\sqrt{7+\sqrt{7-\sqrt7}}},\dots$，证明收敛并求极限。}
 \solution 定义 $F_-(t)=\sqrt{7-t}$、$F_+(t)=\sqrt{7+t}$。在 $K=[0,4]$ 上，它们都映 $K$ 到 $K$，且由中值定理均满足 $|F_\pm(u)-F_\pm(v)|\le q|u-v|$，可取 $q=1/(2\sqrt3)<1$。第 $n$ 项是固定前缀为 $F_-,F_+,F_-,\dots$ 的 $n-1$ 次映射复合，最后作用到 $\sqrt7$。对任意后续两项 $x_n,x_{n+k}$，它们前 $n-1$ 层相同，深层两个入口均在 $K$，故
@@ -1458,9 +1542,38 @@ $x>0$，$y=x^{\sin(2x+1)}$，求 $dy$。
 \[6f'(\eta)=\boxed{\frac{\xi}{\xi-2}I}.\]
 因 $2<\eta<\xi$，自动有 $\eta\ne\xi$。
 
+
+% PKUTHU-0384 | PKU-2017-HW10-Q02 | source https://math.pku.edu.cn/teachers/wangjj/2017fall/hw10.pdf
+\begin{taskbox}{北大 2017 官方作业·勒让德多项式的实零点（PKU-2017-HW10-Q02）}
+令 $P_n(x)=(2^nn!)^{-1}\frac{d^n}{dx^n}(x^2-1)^n$，$n\ge1$。证明 $P_n$ 在 $(-1,1)$ 内恰有 $n$ 个不同实零点。
+\end{taskbox}
+\ans 记 $G(x)=(x^2-1)^n$，它在 $-1$ 和 $1$ 均有 $n$ 重零点。对 $k=0,1,\ldots,n$ 归纳：$G^{(k)}$ 在两端至少有 $n-k$ 重零点，且内部至少有 $k$ 个不同零点。$k=0$ 显然；由 Rolle 定理，在 $G^{(k)}$ 的两个端点零点与其 $k$ 个内部零点形成的 $k+2$ 个有序零点之间，可为 $G^{(k+1)}$ 得到至少 $k+1$ 个不同内零点，同时两端各保留至少 $n-k-1$ 重零点。故 $G^{(n)}$ 至少有 $n$ 个内部零点；但其恰为 $n$ 次多项式，不可能有更多零点。非零常数倍 $P_n$ 同理。
+
+
+% PKUTHU-0385 | PKU-2017-HW11-Q05a | source https://math.pku.edu.cn/teachers/wangjj/2017fall/hw11.pdf
+\begin{taskbox}{北大 2017 官方作业·正弦余弦的严格多项式下界（PKU-2017-HW11-Q05a）}
+证明对所有 $x>0$，$\sin x+\cos x>1+x-x^2$。
+\end{taskbox}
+\ans 对 $x>0$，有全局不等式 $\sin x\ge x-x^3/6$ 与 $\cos x\ge1-x^2/2$（可由积分形式或逐次求导得到）。因此当 $0<x<3$ 时
+\[\sin x+\cos x-(1+x-x^2)\ge\frac{x^2}{2}-\frac{x^3}{6}
+=\frac{x^2(3-x)}6>0.\]
+当 $x\ge3$，$1+x-x^2\le-5$，而 $\sin x+\cos x\ge-\sqrt2>-5$。两种范围合并得证。
+
+
+% PKUTHU-0386 | PKU-2017-HW11-Q05b | source https://math.pku.edu.cn/teachers/wangjj/2017fall/hw11.pdf
+\begin{taskbox}{北大 2017 官方作业·对数与反正切的简单比较（PKU-2017-HW11-Q05b）}
+证明对所有 $x\ge0$，
+\[\ln(1+x)\ge\frac{\arctan x}{1+x}.\]
+\end{taskbox}
+\ans 因 $x\ge0$ 时 $\arctan x\le x$（导数为 $1/(1+x^2)\le1$），且
+\[\ln(1+x)-\frac{x}{1+x}
+=\int_0^x\left(\frac1{1+t}-\frac1{(1+t)^2}\right)\,dt
+=\int_0^x\frac{t\,dt}{(1+t)^2}\ge0,\]
+可得 $\ln(1+x)\ge x/(1+x)\ge\arctan x/(1+x)$，证毕。
+
 \chapter{泰勒公式与渐近估计}
 
-% 23 entries in this chapter
+% 26 entries in this chapter
 
 \problem{HW08-02}{Lagrange 中值点的渐近位置}{设在 $x_0$ 附近 $f$ 有至 $n-1$ 阶导数、在 $x_0$ 有 $n$ 阶导数（$n\ge2$），且 $f^{(n)}(x_0)\ne0$，$f''(x_0)=\cdots=f^{(n-1)}(x_0)=0$。对 $h\ne0$ 足够小选取 $\theta_h\in(0,1)$ 使 $f(x_0+h)-f(x_0)=h f'(x_0+\theta_hh)$，证明 $\theta_h\to n^{-1/(n-1)}$。}
 \solution 中值定理保证 $\theta_h$ 存在。由 Peano 型 Taylor 展开，
@@ -1699,6 +1812,32 @@ $r_n(x)=\frac1{n!}\int_0^x(x-t)^n f^{(n+1)}(t)\,dt$。证明固定 $0<x<h$ 时 $
 \[6x+6y(y')^2+(3y^2+x)y''+2y'=0.\]
 在 $x=0$ 代入得到 $2/3+3y''(0)-2/3=0$，所以 $y''(0)=0$。故
 \[\boxed{y(x)=1-\frac x3+o(x^2)}.\]
+
+
+% PKUTHU-0371 | PKU-2022-MID-F01 | source https://kmath.cn/math/papername.aspx?paperid=522
+\begin{taskbox}{北大 2022 数学分析实验班期中回忆题·对数三角函数的四阶极限（PKU-2022-MID-F01）}
+求 $\lim_{x\to0}[\ln(1+\tan^2x)-x^2]/x^4$。
+\end{taskbox}
+\ans 利用恒等式 $1+\tan^2x=\sec^2x$，分子等于 $-2\ln\cos x-x^2$。Taylor 公式
+\[-2\ln\cos x=x^2+\frac{x^4}{6}+O(x^6)\]
+表明极限为 $\boxed{1/6}$。
+
+
+% PKUTHU-0377 | PKU-2022-MID-F07 | source https://kmath.cn/math/papername.aspx?paperid=522
+\begin{taskbox}{北大 2022 数学分析实验班期中回忆题·根式与分数次幂的零比零极限（PKU-2022-MID-F07）}
+计算 $\lim_{x\to1}\frac{\sqrt{2x-x^4}-\sqrt[3]x}{1-x^{4/3}}$。
+\end{taskbox}
+\ans 分子、分母在 $x=1$ 均为零。分子的一阶导数在 $1$ 处为 $(2-4)/(2\sqrt1)-1/3=-4/3$；分母导数为 $-4/3$。由洛必达法则或一阶展开，极限为 $\boxed1$。
+
+
+% PKUTHU-0383 | PKU-2022-MID-Q04 | source https://kmath.cn/math/papername.aspx?paperid=522
+\begin{taskbox}{北大 2022 数学分析实验班期中回忆题·有界高阶导数保证 Taylor 级数表示（PKU-2022-MID-Q04）}
+设 $f\in C^\infty(\mathbb R)$，且存在常数 $C\ge0$ 使 $|f^{(n)}(x)|\le C^n$ 对所有整数 $n\ge0$ 及所有实数 $x$ 成立。证明任给 $x_0,x\in\mathbb R$，其 Taylor 级数在 $x$ 处收敛于 $f(x)$。
+\end{taskbox}
+\ans 对任意 $N\ge0$，由 Taylor 定理及拉格朗日余项，有
+\[f(x)=\sum_{k=0}^N\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+R_N,\qquad
+|R_N|\le\frac{C^{N+1}|x-x_0|^{N+1}}{(N+1)!}.\]
+对固定 $x,x_0$，末项由阶乘增长趋零（$C=0$ 亦显然），故 Taylor 级数的和等于 $f(x)$。
 
 \chapter{函数性态、凸性与极值}
 
@@ -2852,7 +2991,7 @@ $\lim_{n\to\infty}(f(0)+f(1/n)+\cdots+f(1))/n=M$，证明 $f\equiv M$。
 
 \chapter{级数与函数列}
 
-% 26 entries in this chapter
+% 28 entries in this chapter
 
 \problem{HW08-01}{两条四阶 Taylor 展开}{把 $\log(\cos x+\sin x)$ 与 $x/(2x^2+x-1)$ 在 $x=0$ 展开到四阶（含 $o(x^4)$）。}
 \solution 在 $x=0$ 附近有 $\cos x+\sin x=1+x-\frac12x^2-\frac16x^3+\frac1{24}x^4+O(x^5)$。代入 $\log(1+u)$ 的幂级数并收集各阶，得
@@ -3110,6 +3249,22 @@ $f(x)=(2\pi|x|-x^2)/4$。求 Fourier 级数。
 \ans 对每个 $n$ 由中值定理有 $|f_n(x)-f_n(y)|\le M|x-y|$。若 $M=0$，各函数常值，结论直接；设 $M>0$。给定 $\varepsilon>0$，将紧区间用有限网格点 $x_1,\ldots,x_k$ 覆盖，使每点距某网格点不超过 $\delta=\varepsilon/(3M)$。对各有限网格点，逐点收敛推出 $\{f_n(x_j)\}$ 都是 Cauchy；选统一的 $N$ 使 $m,n\ge N$ 时所有 $j$ 有 $|f_m(x_j)-f_n(x_j)|<\varepsilon/3$。任取 $x$ 选附近网格点，三角不等式得
 \[|f_m(x)-f_n(x)|\le M|x-x_j|+\varepsilon/3+M|x-x_j|\le\varepsilon.\]
 故函数列一致 Cauchy；实数完备性逐点给出极限 $f$，再令 $m\to\infty$，即得 $f_n\to f$ 一致收敛。
+
+
+% PKUTHU-0374 | PKU-2022-MID-F04 | source https://kmath.cn/math/papername.aspx?paperid=522
+\begin{taskbox}{北大 2022 数学分析实验班期中回忆题·等差系数几何级数求和（PKU-2022-MID-F04）}
+求 $\sum_{n=1}^\infty n/3^n$。
+\end{taskbox}
+\ans 对 $|r|<1$，几何级数逐项求导得 $\sum_{n\ge1}nr^{n-1}=1/(1-r)^2$，从而 $\sum nr^n=r/(1-r)^2$。代 $r=1/3$，结果为 $\boxed{3/4}$。
+
+
+% PKUTHU-0376 | PKU-2022-MID-F06 | source https://kmath.cn/math/papername.aspx?paperid=522
+\begin{taskbox}{北大 2022 数学分析实验班期中回忆题·平方差的望远镜级数（PKU-2022-MID-F06）}
+求 $\sum_{n=1}^\infty(2n+1)/(n^2(n+1)^2)$。
+\end{taskbox}
+\ans 因
+\[\frac{2n+1}{n^2(n+1)^2}=\frac1{n^2}-\frac1{(n+1)^2},\]
+前 $N$ 项和为 $1-1/(N+1)^2$，故无穷级数和 $\boxed1$。
 
 \chapter{多元函数与向量分析}
 
