@@ -37,7 +37,7 @@ assert all(p["assignment_url"].endswith(f"/HW{i}.pdf") and
 assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert "资料与引用：汇总入口" in tex, "aggregate source appendix was dropped"
-assert tex.count(r"\begin{paperbox}") == 36, "two complete exam retypesets should have 36 tasks"
+assert tex.count(r"\begin{paperbox}") == 57, "three reconstructed full papers must have 57 subparts"
 assert tex.count(r"\part{") == 3, "three book parts required"
 assert tex.count(r"\section{本章原创强化题}") == 13, "original task regrouping incomplete"
 
@@ -46,7 +46,7 @@ assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
 assert len(set(x["record_id"] for x in items)) == n, "duplicate record IDs"
-assert len(chapters) == 17 and len(set(chapters)) == 17, chapters
+assert len(chapters) == 18 and len(set(chapters)) == 18, chapters
 assert sum(x["source_id"] == "PKU-2017-HW03-Q05" for x in items) == 1
 assert sum(x["source_id"] == "PKU-2017-HW06-Q03" for x in items) == 1
 assert all(x.get("chapter") and x.get("source_status") and x.get("source_id") for x in items)
@@ -310,6 +310,22 @@ assert all("original_question_erratum" in next(x for x in items if x["source_id"
 # Guard against the Q/solution/page field alignment regression in the THU 2020 HC1 scan import.
 assert all(isinstance(next(x for x in items if x["source_id"] == "THU-2020-HC1-FINAL-" + key).get("page_index"), int) for key in _thu2020final_keys)
 assert not re.search(r"\\begin\{taskbox\}\{清华2020《高等微积分1》期末·[^\n]+\n[12]\n\\end\{taskbox\}", body), "THU 2020 question text accidentally replaced with page number"
+
+
+# 2026-10-28: semantic placement checks for revised original-practice chapters.
+_topic_moves = {"1395":8,"1428":11,"1456":10,"1462":10,"1501":7,"1482":3,"1466":8,"1492":13,"1493":13,"1478":8,"1479":8}
+_expected_names = ["", "实数、函数与不等式","数列极限与收敛原理","函数极限与连续性","导数与可微性","微分中值定理与不等式","泰勒公式与渐近估计","函数性态、凸性与极值","积分计算与积分判别","定积分应用与几何","级数与函数列","多元函数与向量分析","常微分方程与递推方程","综合证明与其他专题"]
+for _id, _chapter in _topic_moves.items():
+    _record_id = "PKUTHU-" + _id
+    _entry = next(z for z in items if z["record_id"] == _record_id)
+    assert _entry["chapter_number"] == _chapter, (_record_id, "metadata")
+    assert _entry["chapter"] == _expected_names[_chapter], (_record_id, "chapter title")
+    _start = body.index(r"\chapter{" + _expected_names[_chapter] + "}")
+    _ends = [v for v in (body.find(r"\chapter{", _start + 1), body.find(r"\part{", _start + 1)) if v != -1]
+    _segment = body[_start:min(_ends)] if _ends else body[_start:]
+    assert _record_id in _segment, (_record_id, "TeX placement")
+assert "2025 年夏" in tex
+assert tex.count(r"\begin{paperbox}") == 57
 
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
