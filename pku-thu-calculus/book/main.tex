@@ -1070,6 +1070,27 @@ S_n&=\frac{f'(x_0)}{n^2}\sum_{k=1}^nk+R_n
 知序列单调\textbf{不减}且有上界，故极限 $L$ 存在。令 $n\to\infty$，
 $L(c+L)=c(1+L)$，即 $L^2=c$；由于 $L>0$，有 $\boxed{L=\sqrt c}$。
 \textbf{来源纠错：}民间汇编提示将单调方向写反；此处按递推式独立证明为单调不减。
+
+% === THU 2013 A1 midterm independently solved ===
+
+% PKUTHU-0736 | THU-2013-A1-MID-FOLK-P02a | printed p.14, independently solved from retypeset source
+\begin{taskbox}{清华2013级微积分A(1)期中·对数递推序列的收敛（P02a）}
+设 $x_0>0$，$x_n=\ln(1+x_{n-1})$（$n\ge1$）。证明极限存在并确定其值。
+\end{taskbox}
+\ans 对 $x>0$，$0<\ln(1+x)<x$，故 $0<x_n<x_{n-1}$，序列单调下降且有下界 $0$，极限 $L$ 存在。连续性给出 $L=\ln(1+L)$，而 $L\ge0$ 且 $\ln(1+t)<t$ 对 $t>0$ 成立，唯一可能是 $\boxed{L=0}$。
+
+
+% PKUTHU-0737 | THU-2013-A1-MID-FOLK-P02b | printed p.14, independently solved from retypeset source
+\begin{taskbox}{清华2013级微积分A(1)期中·对数递推序列的精确一阶渐近（P02b）}
+在 P02a 的递推中，证明
+\[\lim_{n\to\infty}n x_n=2.\]
+\end{taskbox}
+\ans 由 P02a 知 $x_n\downarrow0$。令 $y_n=1/x_n\to+\infty$，则
+\[y_{n+1}-y_n
+=\frac{x_n-\ln(1+x_n)}{x_n\ln(1+x_n)}
+\longrightarrow\frac12,\]
+因为 $x-\ln(1+x)=\frac12x^2+O(x^3)$、$\ln(1+x)=x+O(x^2)$。由 Stolz--Cesàro 定理或差分的 Cesàro 平均，有 $y_n/n\to1/2$，于是
+\[\boxed{\lim_{n\to\infty}n x_n=2}.\]
 \chapter{函数极限与连续性}
 
 % 53 entries in this chapter
@@ -1707,6 +1728,69 @@ $x=y$ 时结论显然。
 \ans 在零附近底数为正。因 $\ln\cos x=-x^2/2+O(x^4)$，$\sin^2x=x^2+O(x^4)$，故
 \[\lim_{x\to0}\frac{\ln\cos x}{\sin^2x}=-\frac12.\]
 所求极限为 $\boxed{e^{-1/2}}$。
+
+% === THU 2013 A1 midterm independently solved ===
+
+% PKUTHU-0716 | THU-2013-A1-MID-FOLK-F02 | printed p.13, independently solved from retypeset source
+\begin{taskbox}{清华2013级微积分A(1)期中·双根式与对数的极限（F02）}
+求
+\[\lim_{x\to0}\frac{\sqrt{1+\sin x}-\sqrt{1+x}}{\ln(1+x^2)}.\]
+\end{taskbox}
+\ans 有理化分子：
+\[\frac{\sqrt{1+\sin x}-\sqrt{1+x}}{\ln(1+x^2)}
+=\frac{\sin x-x}{\ln(1+x^2)[\sqrt{1+\sin x}+\sqrt{1+x}]}.\]
+分子为 $O(x^3)$，分母等价于 $2x^2$，故极限为 $\boxed0$。
+
+
+% PKUTHU-0717 | THU-2013-A1-MID-FOLK-F03 | printed p.13, independently solved from retypeset source
+\begin{taskbox}{清华2013级微积分A(1)期中·趋近指数之间的二阶差（F03）}
+计算
+\[\lim_{n\to\infty}n^2\left(3^{1/(n-1)}-3^{1/n}\right).\]
+\end{taskbox}
+\ans 令 $c=\ln3$，用中值定理对 $e^{ct}$，存在 $\theta_n\in(1/n,1/(n-1))$ 使
+\[3^{1/(n-1)}-3^{1/n}
+=e^{c\theta_n}c\left(\frac1{n-1}-\frac1n\right).
+\]
+所以极限为 $\boxed{\ln3}$。
+
+
+% PKUTHU-0719 | THU-2013-A1-MID-FOLK-F05 | printed p.13, independently solved from retypeset source
+\begin{taskbox}{清华2013级微积分A(1)期中·分段函数连续参数（F05）}
+设
+\[f(x)=\begin{cases}\frac{\sin2x+e^{2ax}-1}{x},&x\ne0,\\a,&x=0.\end{cases}\]
+求其在零点连续的参数 $a$。
+\end{taskbox}
+\ans 由 $\sin2x=2x+O(x^3)$，$e^{2ax}-1=2ax+O(x^2)$，$x\to0$ 时的函数极限为 $2+2a$。连续性要求 $2+2a=a$，得到 $\boxed{a=-2}$。
+
+
+% PKUTHU-0721 | THU-2013-A1-MID-FOLK-F07 | printed p.13, independently solved from retypeset source
+\begin{taskbox}{清华2013级微积分A(1)期中·有理式的指数型极限（F07）}
+求
+\[\lim_{x\to+\infty}\left[\frac{x^2}{(x-2)(x+3)}\right]^x.\]
+\end{taskbox}
+\ans 底数为 $x^2/(x^2+x-6)=1-\frac1x+O(x^{-2})$。因
+\[x\ln\frac{x^2}{x^2+x-6}\to-1,\]
+原极限为 $\boxed{e^{-1}}$。
+
+
+% PKUTHU-0728 | THU-2013-A1-MID-FOLK-F14 | printed p.13, independently solved from retypeset source
+\begin{taskbox}{清华2013级微积分A(1)期中·幂次极限定义函数的跳跃间断（F14）}
+在 $x\ge0$ 定义 $f(x)=\lim_{n\to\infty}(1+x^n)^{-1}$。求其间断点及类型。
+\end{taskbox}
+\ans 逐点求极限可得
+\[f(x)=\begin{cases}1,&0\le x<1,\\1/2,&x=1,\\0,&x>1.\end{cases}\]
+函数仅在 $x=1$ 间断，其左右极限分别为 $1$ 和 $0$，故为 $\boxed{\text{第一类跳跃间断点}}$。
+
+
+% PKUTHU-0733 | THU-2013-A1-MID-FOLK-Q04a | printed p.14, independently solved from retypeset source
+\begin{taskbox}{清华2013级微积分A(1)期中·零点处分段函数的连续参数（Q04a）}
+设 $g\in C^2(\mathbb R)$，$g(0)=1$，$g'(0)=-1$，定义
+\[f(x)=\begin{cases}[g(x)-e^{-x}]/x,&x\ne0,\\a,&x=0.\end{cases}\]
+求使 $f$ 在实轴连续的 $a$。
+\end{taskbox}
+\ans 由 $g(x)=1-x+o(x)$ 和 $e^{-x}=1-x+o(x)$，有
+\[\lim_{x\to0}\frac{g(x)-e^{-x}}x=0.\]
+所以连续的充要条件是 $\boxed{a=0}$。
 \chapter{导数与可微性}
 
 % 70 entries in this chapter
@@ -2659,6 +2743,76 @@ $t=0$ 处 $dx/dt=0$，不得直接除以该量。
 \[\frac{dy}{dt}=t+1,\qquad\frac{dx}{dt}=\frac{1+t}{t},\]
 得 $dy/dx=t$。再按参数求导，
 \[\boxed{\frac{d^2y}{dx^2}=\frac{dt/dt}{dx/dt}=\frac{t}{1+t}}.\]
+
+% === THU 2013 A1 midterm independently solved ===
+
+% PKUTHU-0718 | THU-2013-A1-MID-FOLK-F04 | printed p.13, independently solved from retypeset source
+\begin{taskbox}{清华2013级微积分A(1)期中·正弦双变量隐函数导数（F04）}
+设 $x^2+y^2+\sin x+\sin y=1$ 局部确定可微函数 $y=y(x)$，求 $dy/dx$。
+\end{taskbox}
+\ans 两侧求导有 $2x+2yy'+\cos x+\cos y\,y'=0$。在局部可微分支的正则点，
+\[\boxed{y'=-\frac{2x+\cos x}{2y+\cos y}}.\]
+
+
+% PKUTHU-0720 | THU-2013-A1-MID-FOLK-F06 | printed p.13, independently solved from retypeset source
+\begin{taskbox}{清华2013级微积分A(1)期中·三角与指数之和的局部反函数微分（F06）}
+设 $y=\sin x+e^x$。在 $e^x+\cos x\ne0$ 的局部可逆区间，求 $dx$。
+\end{taskbox}
+\ans 直接微分 $dy=(\cos x+e^x)\,dx$，故
+\[\boxed{dx=\frac{dy}{\cos x+e^x}}.\]
+注意该函数在整个实轴未必一一对应，反函数微分只在局部可逆处成立。
+
+
+% PKUTHU-0723 | THU-2013-A1-MID-FOLK-F09 | printed p.13, independently solved from retypeset source
+\begin{taskbox}{清华2013级微积分A(1)期中·分段复合函数原点可导（F09）}
+设
+\[f(x)=\begin{cases}x^2\arctan(1/x),&x<0,\\\ln(1+x^2),&x\ge0.\end{cases}\]
+求 $f'(0)$。
+\end{taskbox}
+\ans 由于 $f(0)=0$，当 $x<0$ 时
+\[\frac{f(x)-f(0)}x=x\arctan(1/x)\to0,\]
+当 $x>0$ 时 $\ln(1+x^2)/x\to0$。左右导数一致，故 $\boxed{f'(0)=0}$。
+
+
+% PKUTHU-0724 | THU-2013-A1-MID-FOLK-F10 | printed p.13, independently solved from retypeset source
+\begin{taskbox}{清华2013级微积分A(1)期中·含参数与三角函数的曲线切线（F10）}
+曲线为 $x=\sin t+t,\ y=t\sin t-\cos t$。求 $t=\pi/2$ 处的切线。
+\end{taskbox}
+\ans 有 $x'=1+\cos t$、$y'=2\sin t+t\cos t$，在 $t=\pi/2$ 时斜率为 $2$。相应点为 $(1+\pi/2,\pi/2)$，故
+\[y-\frac\pi2=2\left(x-1-\frac\pi2\right),\quad
+\boxed{y=2x-2-\frac\pi2}.\]
+
+
+% PKUTHU-0725 | THU-2013-A1-MID-FOLK-F11 | printed p.13, independently solved from retypeset source
+\begin{taskbox}{清华2013级微积分A(1)期中·双重幂函数的导数（F11）}
+对常数 $a,b>0$，设 $f(x)=a^{x^b}$（$x>0$），求 $f'(x)$。
+\end{taskbox}
+\ans 由 $\ln f(x)=x^b\ln a$，
+\[\boxed{f'(x)=b\,x^{b-1}(\ln a)\,a^{x^b}}.\]
+
+
+% PKUTHU-0730 | THU-2013-A1-MID-FOLK-Q01 | printed p.13, independently solved from retypeset source
+\begin{taskbox}{清华2013级微积分A(1)期中·参数曲线的二阶导数（Q01）}
+曲线由 $x=\cos t+t,\ y=\sin t+t$ 定义。计算在 $1-\sin t\ne0$ 时的 $d^2y/dx^2$。
+\end{taskbox}
+\ans 有 $x'=1-\sin t,\ y'=1+\cos t$，故
+\[\frac{dy}{dx}=\frac{1+\cos t}{1-\sin t}.\]
+再除以 $dx/dt$，
+\[\boxed{\frac{d^2y}{dx^2}=\frac{1+\cos t-\sin t}{(1-\sin t)^3}}.\]
+
+
+% PKUTHU-0734 | THU-2013-A1-MID-FOLK-Q04b | printed p.14, independently solved from retypeset source
+\begin{taskbox}{清华2013级微积分A(1)期中·零点处分段函数的可导性（Q04b）}
+承接 Q04a 的函数，并取连续所需的 $a=0$。证明其在 $0$ 可导，求 $f'(0)$，并写出 $x\ne0$ 时的导数。
+\end{taskbox}
+\ans 利用二阶 Taylor 展开，
+\[g(x)=1-x+\frac{g''(0)}2x^2+o(x^2),\qquad
+e^{-x}=1-x+\frac12x^2+o(x^2),\]
+故
+\[f(x)=\frac{g''(0)-1}2x+o(x),\quad
+\boxed{f'(0)=\frac{g''(0)-1}2}.\]
+而 $x\ne0$ 时使用商法则，
+\[\boxed{f'(x)=\frac{x[g'(x)+e^{-x}]-g(x)+e^{-x}}{x^2}}.\]
 \chapter{微分中值定理与不等式}
 
 % 20 entries in this chapter
@@ -3462,6 +3616,57 @@ e^{-x^2/6}=1-\frac{x^2}{6}+\frac{x^4}{72}+O(x^6),\]
 故分子为 $-x^4/36+O(x^6)$。分母因
 $\sin(x^2)=x^2+O(x^6)$、$\ln(1+x^2)=x^2-x^4/2+O(x^6)$，
 等于 $x^4/2+O(x^6)$，所以极限为 $\boxed{-1/18}$。
+
+% === THU 2013 A1 midterm independently solved ===
+
+% PKUTHU-0715 | THU-2013-A1-MID-FOLK-F01 | printed p.13, independently solved from retypeset source
+\begin{taskbox}{清华2013级微积分A(1)期中·三角组合的首个非零 Taylor 阶（F01）}
+当 $x\to0$，求 $3x-4\sin x+\sin x\cos x$ 的首个非零无穷小阶数。
+\end{taskbox}
+\ans 由
+\[\sin x=x-\frac{x^3}{6}+\frac{x^5}{120}+O(x^7),\quad
+\sin x\cos x=\frac12\sin2x=x-\frac{2x^3}{3}+\frac{2x^5}{15}+O(x^7),\]
+得 $3x-4\sin x+\sin x\cos x=\frac1{10}x^5+O(x^7)$。故与 $x^5$ 同阶，$\boxed{p=5}$。
+
+
+% PKUTHU-0722 | THU-2013-A1-MID-FOLK-F08 | printed p.13, independently solved from retypeset source
+\begin{taskbox}{清华2013级微积分A(1)期中·余割平方与平方倒数的差（F08）}
+求 $\displaystyle\lim_{x\to0}\left(\frac1{\sin^2x}-\frac1{x^2}\right)$。
+\end{taskbox}
+\ans 由 $\sin^2x=x^2-\frac13x^4+O(x^6)$，有
+\[\frac1{\sin^2x}=\frac1{x^2}\left(1+\frac{x^2}{3}+O(x^4)\right).\]
+故极限为 $\boxed{\frac13}$。
+
+
+% PKUTHU-0731 | THU-2013-A1-MID-FOLK-Q02 | printed p.13, independently solved from retypeset source
+\begin{taskbox}{清华2013级微积分A(1)期中·平方内角的任意阶 Taylor 系数（Q02）}
+设 $f(x)=\sin(x^2+2\sqrt\pi\,x)$。在 $x_0=-\sqrt\pi$ 处写出 Taylor 系数并求任意 $n$ 阶导数。
+\end{taskbox}
+\ans 令 $u=x+\sqrt\pi$，则
+\[f(x)=\sin(u^2-\pi)=-\sin(u^2)
+=\sum_{k=0}^{\infty}\frac{(-1)^{k+1}}{(2k+1)!}u^{4k+2}.\]
+此幂级数在所有 $u\in\mathbb R$ 收敛，因此其前 $N$ 阶截断可带 Peano 余项 $o(u^N)$。系数比较得
+\[\boxed{f^{(n)}(-\sqrt\pi)=
+\begin{cases}
+(-1)^{k+1}\dfrac{(4k+2)!}{(2k+1)!},&n=4k+2,\ k\ge0,\\
+0,&\text{其他 }n\ge0.
+\end{cases}}\]
+
+
+% PKUTHU-0735 | THU-2013-A1-MID-FOLK-P01 | printed p.14, independently solved from retypeset source
+\begin{taskbox}{清华2013级微积分A(1)期中·中点积分公式的三阶误差界（P01）}
+设 $f$ 在 $[a,b]$ 上三阶可导且 $|f'''(x)|\le M$。对 $0<h<b-a$，记
+\[E(h)=f(a+h)-f(a)-h f'(a+h/2).\]
+证明 $|E(h)|\le7Mh^3/24$。
+\end{taskbox}
+\ans 事实上可以得到更强的估计。令 $m=a+h/2$，由微积分基本定理
+\[E(h)=\int_{-h/2}^{h/2}[f'(m+s)-f'(m)]\,ds.\]
+对 $f'$ 在 $m$ 处应用带二阶余项的 Taylor 公式，得
+\[f'(m+s)=f'(m)+s f''(m)+R(s),\qquad |R(s)|\le\frac M2s^2.\]
+线性项在对称区间积分为零，因而
+\[|E(h)|\le\frac M2\int_{-h/2}^{h/2}s^2\,ds
+=\boxed{\frac{Mh^3}{24}}\le\frac{7Mh^3}{24}.\]
+这同时给出了比题面要求更强的结论。
 \chapter{函数性态、凸性与极值}
 
 % 50 entries in this chapter
@@ -4028,6 +4233,46 @@ f''(x)=\frac{2x(9-x^2)}{9(x^2-1)^{7/3}}.\]
 $x=-\sqrt3$ 为局部极大点，值 $-\sqrt3/\sqrt[3]2$；$x=\sqrt3$ 为局部极小点，值 $\sqrt3/\sqrt[3]2$。
 $f''>0$ 于 $(-\infty,-3)\cup(-1,0)\cup(1,3)$，$f''<0$ 于 $(-3,-1)\cup(0,1)\cup(3,\infty)$。
 拐点为 $\boxed{(-3,-3/2),(0,0),(3,3/2)}$。$x=\pm1$ 不在定义域，不能计作拐点。
+
+% === THU 2013 A1 midterm independently solved ===
+
+% PKUTHU-0726 | THU-2013-A1-MID-FOLK-F12 | printed p.13, independently solved from retypeset source
+\begin{taskbox}{清华2013级微积分A(1)期中·指数乘一次式的斜渐近线（F12）}
+求 $y=(2x-1)e^{1/x}$ 在 $x\to+\infty$ 和 $x\to-\infty$ 的斜渐近线。
+\end{taskbox}
+\ans 由 $e^{1/x}=1+\frac1x+O(x^{-2})$，得
+\[(2x-1)e^{1/x}=2x+1+O(x^{-1}).\]
+故在正、负无穷两侧均具有同一条斜渐近线 $\boxed{y=2x+1}$。
+
+
+% PKUTHU-0727 | THU-2013-A1-MID-FOLK-F13 | printed p.13, independently solved from retypeset source
+\begin{taskbox}{清华2013级微积分A(1)期中·三次多项式拐点给定参数（F13）}
+已知 $(1,3)$ 是 $y=ax^3+bx^2$ 的拐点，求 $b-a$。
+\end{taskbox}
+\ans 因拐点属于曲线，$a+b=3$；其二阶导数 $y''=6ax+2b$，故 $6a+2b=0$，即 $b=-3a$。解得 $a=-3/2,b=9/2$，所以 $\boxed{b-a=6}$。同时 $a\ne0$，二阶导数确实过零变号。
+
+
+% PKUTHU-0729 | THU-2013-A1-MID-FOLK-F15 | printed p.13, independently solved from retypeset source
+\begin{taskbox}{清华2013级微积分A(1)期中·对数与根式不等式的最佳常数（F15）}
+求最小实数 $\alpha$，使
+\[\ln(1+x)<\alpha+2\sqrt{1+x}\quad\text{对所有 }x>0\text{成立}.\]
+\end{taskbox}
+\ans 令 $t=\sqrt{1+x}>1$，不等式等价于 $\alpha>2\ln t-2t$。右端的导数为 $2/t-2<0$，故其上确界为 $t\to1^+$ 时的 $-2$，在 $t>1$ 不取到。于是 $\alpha=-2$ 仍满足严格不等式，而任意更小的数均不满足。因此最小值为 $\boxed{-2}$。
+
+
+% PKUTHU-0732 | THU-2013-A1-MID-FOLK-Q03 | printed p.13, independently solved from retypeset source
+\begin{taskbox}{清华2013级微积分A(1)期中·根式有理函数的两端渐近线与性态（Q03）}
+讨论 $f(x)=\sqrt{x^3/(x-1)}$ 的定义域、单调性、极值、凸性和渐近线。
+\end{taskbox}
+\ans 根号内须非负且 $x\ne1$，所以定义域为 $\boxed{(-\infty,0]\cup(1,\infty)}$。在内部令 $f>0$，求导得
+\[f'=\frac{x^2(2x-3)}{2f(x)(x-1)^2},\qquad
+f''=\frac{3f(x)}{4x^2(x-1)^2}>0.\]
+故在 $(-\infty,0)$ 与 $(1,3/2)$ 递减，在 $(3/2,\infty)$ 递增。$x=0$ 是左分支端点（函数值为 $0$）；右分支在 $x=3/2$ 取得最小值 $3\sqrt3/2$。两光滑分支均严格凸，无内部拐点。
+$x=1$ 为右侧竖直渐近线。利用
+\[\frac{x^3}{x-1}=x^2+x+1+\frac1{x-1},\]
+在 $x\to+\infty$ 时 $f=x+\frac12+O(1/x)$，在 $x\to-\infty$ 时 $f=-x-\frac12+O(1/x)$，故斜渐近线分别为
+\[\boxed{y=x+\tfrac12,\quad y=-x-\tfrac12}.\]
+民间汇编给出的截距符号与此不同，已按恒等变形独立核验。
 \chapter{积分计算与积分判别}
 
 % 88 entries in this chapter
