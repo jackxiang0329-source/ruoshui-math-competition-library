@@ -1,10 +1,10 @@
-name: Build PKU-THU calculus exercise book
+name: Build PKU-THU calculus book
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'pku-thu-calculus/book/**'
-      - 'pku-thu-calculus/scripts/**'
+      - 'pku-thu-calculus/book/main.tex'
+      - 'pku-thu-calculus/scripts/qa_book.py'
       - 'pku-thu-calculus/meta/items.json'
       - '.github/workflows/pku-thu-calculus-build.yml'
 permissions:
@@ -12,25 +12,24 @@ permissions:
 jobs:
   latex:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Install XeLaTeX, Chinese fonts and PDF tools
+      - name: Verify canonical LaTeX source and metadata
+        run: python3 pku-thu-calculus/scripts/qa_book.py --source-only
+      - name: Install XeLaTeX, CJK fonts and PDF utilities
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-pictures fonts-noto-cjk poppler-utils
-      - name: Build topic-sorted editable LaTeX
-        run: python3 pku-thu-calculus/scripts/build_book.py
-      - name: Compile Chinese PDF twice
+      - name: Compile one canonical TeX file twice
         working-directory: pku-thu-calculus/book
         run: |
           mkdir -p ../output
           xelatex -halt-on-error -interaction=nonstopmode -no-shell-escape -output-directory=../output main.tex
           xelatex -halt-on-error -interaction=nonstopmode -no-shell-escape -output-directory=../output main.tex
-      - name: Validate exercise counts and PDF text
+      - name: Check compiled exercises and PDF
         run: python3 pku-thu-calculus/scripts/qa_book.py
-      - name: Upload book PDF as build artifact
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: pku-thu-calculus-pdf
           path: pku-thu-calculus/output/main.pdf
