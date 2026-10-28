@@ -38,7 +38,7 @@ assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert "官方作业与答案来源索引" in tex, "source appendix was dropped"
 
-assert n >= 455, ("unexpected item count regression", n)
+assert n >= 475, ("unexpected item count regression", n)
 assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
@@ -93,3 +93,5 @@ assert "x_0\\in\\pi\\mathbb N" in tex, "THU 2020 Q07 corrected initial-condition
 
 # 2023 A2 independent source references.
 assert all(sum(x["source_id"] == sid for x in items) == 1 for sid in ["THU-2023-A2-FINAL-F01","THU-2023-A2-FINAL-F02","THU-2023-A2-FINAL-F03","THU-2023-A2-FINAL-F04","THU-2023-A2-FINAL-F05","THU-2023-A2-FINAL-F06","THU-2023-A2-FINAL-F07","THU-2023-A2-FINAL-C01","THU-2023-A2-FINAL-C02","THU-2023-A2-FINAL-C03","THU-2023-A2-FINAL-C04","THU-2023-A2-FINAL-C05","THU-2023-A2-FINAL-C06","THU-2023-A2-FINAL-C07","THU-2023-A2-FINAL-Q01","THU-2023-A2-FINAL-Q02","THU-2023-A2-FINAL-Q03","THU-2023-A2-FINAL-Q05a","THU-2023-A2-FINAL-Q05b","THU-2023-A2-FINAL-Q05c"])
+
+assert all(sum(x["source_id"] == sid for x in items) == 1 for sid in ["THU-A1-FINAL-2013-SAMPLE-F01","THU-A1-FINAL-2013-SAMPLE-F02","THU-A1-FINAL-2013-SAMPLE-F03","THU-A1-FINAL-2013-SAMPLE-F04","THU-A1-FINAL-2013-SAMPLE-F05","THU-A1-FINAL-2013-SAMPLE-F06","THU-A1-FINAL-2013-SAMPLE-F07","THU-A1-FINAL-2013-SAMPLE-F08","THU-A1-FINAL-2013-SAMPLE-F09","THU-A1-FINAL-2013-SAMPLE-F10","THU-A1-FINAL-2013-SAMPLE-F11","THU-A1-FINAL-2013-SAMPLE-F12","THU-A1-FINAL-2013-SAMPLE-F13","THU-A1-FINAL-2013-SAMPLE-F14","THU-A1-FINAL-2013-SAMPLE-F15","THU-A1-FINAL-2013-SAMPLE-Q01","THU-A1-FINAL-2013-SAMPLE-Q02","THU-A1-FINAL-2013-SAMPLE-Q03","THU-A1-FINAL-2013-SAMPLE-P01","THU-A1-FINAL-2013-SAMPLE-P02"])
