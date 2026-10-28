@@ -39,10 +39,10 @@ assert len([r for r in coverage if r["exam_type"] == "quiz"]) == 100
 assert sum(int(r["located_source_count"]) for r in coverage) == len(catalog)
 assert all(r["coverage_status"] in {"indexed_university_course_material", "not_located_not_proof_absent"} for r in coverage)
 
-assert len(practice) >= 41, "original practice items dropped"
+assert len(practice) >= 114, "original practice items dropped"
 assert len({r["record_id"] for r in practice}) == len(practice)
 counts = Counter(r["practice_exam_type"] for r in practice)
-assert counts["midterm"] >= 17 and counts["final"] >= 18 and counts["quiz"] >= 6
+assert counts["midterm"] >= 46 and counts["final"] >= 49 and counts["quiz"] >= 19
 by_id = {r["record_id"]: r for r in items}
 assert len(by_id) == len(items)
 for p in practice:
