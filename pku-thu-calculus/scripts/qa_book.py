@@ -16,10 +16,13 @@ assert r"\input{cover.tex}" not in tex, "cover should be embedded"
 assert tex.count(r"\begin{document}") == 1
 assert tex.count(r"\end{document}") == 1
 body = tex.split(r"\begin{document}", 1)[1].split(r"\end{document}", 1)[0]
+# The examination anthology intentionally reprints some independently numbered
+# archive exercises. Only the topic part contributes to the 1500-item count.
+topic_body = body.split(r"\part{历年试卷", 1)[0]
 
-num_problems = len(re.findall(r"\\problem\{HW\d+-\d+\}", body))
-num_boxes = len(re.findall(r"\\begin\{taskbox\}\{", body))
-num_answers = len(re.findall(r"\\solution\b|\\ans\b", body))
+num_problems = len(re.findall(r"\\problem\{HW\d+-\d+\}", topic_body))
+num_boxes = len(re.findall(r"\\begin\{taskbox\}\{", topic_body))
+num_answers = len(re.findall(r"\\solution\b|\\ans\b", topic_body))
 chapters = re.findall(r"\\chapter\{([^}]+)\}", body)
 items = json.loads((root / "meta" / "items.json").read_text(encoding="utf-8"))
 n = len(items)
@@ -36,7 +39,7 @@ assert all(p["assignment_url"].endswith(f"/HW{i}.pdf") and
            for i, p in enumerate(pairs, 1)), "MA20 PDF links are mismatched"
 assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
-assert "资料与引用：汇总入口" in tex, "aggregate source appendix was dropped"
+assert r"\chapter{资料与引用}" in tex, "aggregate source appendix was dropped"
 assert tex.count(r"\begin{paperbox}") == 57, "three reconstructed full papers must have 57 subparts"
 assert tex.count(r"\part{") == 3, "three book parts required"
 assert tex.count(r"\section{本章原创强化题}") == 13, "original task regrouping incomplete"
@@ -55,6 +58,8 @@ assert sum(x["source_id"].startswith("PKU-2017-HW11-") for x in items) >= 8
 
 if not args.source_only:
     pdf = root / "book" / "main.pdf"
+    if not pdf.is_file():
+        pdf = root / "output" / "main.pdf"
     assert pdf.is_file() and pdf.stat().st_size > 100_000, "PDF missing"
     info = subprocess.check_output(["pdfinfo", str(pdf)], text=True)
     pages_match = re.search(r"Pages:\s*(\d+)", info)
