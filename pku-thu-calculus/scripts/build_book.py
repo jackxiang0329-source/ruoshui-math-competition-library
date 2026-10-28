@@ -31,14 +31,15 @@ def source_id(s):
     if '北大 2017' in s:
         m=re.search(r'作业\s*(\d+)·第\s*(\d+)\s*题(?:\(([a-z])\))?',s[:180])
         return f'PKU-2017-HW{int(m.group(1)):02d}-Q{int(m.group(2)):02d}{m.group(3) or ""}' if m else 'PKU-2017-UNKNOWN'
+    if '清华 微积分 A(1)·期末整理卷（2025 发布）' in s: return 'THU-2025-ONLINE-VA1-FINAL-UNVERIFIED'
     if '清华 2024—2025 学年' in s: return 'THU-2024-VA1-FINAL'
     if '清华 2023' in s: return 'THU-2023-HC1-MIDTERM'
     if '清华 2024' in s: return 'THU-2024-HC1-MIDTERM'
     return 'UNKNOWN'
 
 def classify(s):
-    t=s[:360]
-    if any(x in t for x in ('微分方程','初值问题','欧拉型')):return 11
+    t=s[:360].replace('微积分 A(1)','').replace('微积分 A1','').replace('高等微积分','')
+    if any(x in t for x in ('微分方程','初值问题','欧拉型','常系数方程','二阶常系数')):return 11
     if any(x in t for x in ('多元','偏导','梯度','曲面积分','重积分','方向导数')):return 10
     if any(x in t for x in ('级数','幂级数','函数列')):return 9
     if any(x in t for x in ('旋转体','弧长','曲线长度','旋转曲面','面积','体积')):return 8
@@ -53,7 +54,7 @@ def classify(s):
     return 12
 
 BASE=split_items(B.read_text(encoding='utf8'))
-NEW=split_items(E.read_text(encoding='utf8'))+split_items((SRC/'pku_2017_integration.tex').read_text(encoding='utf8'))
+NEW=sum((split_items((SRC / name).read_text(encoding='utf8')) for name in ('extras.tex','pku_2017_integration.tex','pku_2017_missing.tex','thu_compiled_2025_public.tex')), [])
 ALL=BASE+NEW
 assert len(BASE)==101, ('baseline changed',len(BASE))
 assert all(('\\ans' in x or '\\solution' in x) for x in ALL), 'An exercise lacks solution'
@@ -65,7 +66,8 @@ for i,item in enumerate(ALL,1):
     buckets[c].append((i,item))
     entries.append({'record_id':f'PKUTHU-{i:04d}','source_order':i,'source_id':source_id(item),'chapter_number':c+1,'chapter':CHAPTERS[c],
                     'source_status':'mathematics_rephrased_solution_independent',
-                    'original_page_comparison':('verified_against_2017_hw13_hw14_page_image' if 'PKU-2017-HW13' in source_id(item) or 'PKU-2017-HW14' in source_id(item) else 'not_complete')})
+                    'original_page_comparison':('verified_official_pdf_page' if source_id(item).startswith(('PKU-2017-HW03','PKU-2017-HW04','PKU-2017-HW13','PKU-2017-HW14')) else 'official_pdf_text_only' if source_id(item).startswith(('PKU-2017-HW06','PKU-2017-HW07')) else 'third_party_text_not_verified_against_original' if source_id(item).startswith('THU-2025-ONLINE') else 'not_complete'),
+                    'source_url': ('https://math.pku.edu.cn/teachers/wangjj/2017fall/hw'+source_id(item).split('HW')[1][:2]+'.pdf' if source_id(item).startswith('PKU-2017-HW') else 'https://kmath.cn/math/papername.aspx?paperid=2216' if 'THU-2025-ONLINE' in source_id(item) else '')}
 
 preamble=r'''% !TeX program = xelatex
 % Generated from base_101.tex and extras.tex by scripts/build_book.py
