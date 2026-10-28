@@ -42,7 +42,7 @@
 \newtcolorbox{paperbox}[1]{enhanced,breakable,arc=.5mm,boxrule=.4pt,colback=white,colframe=ocean!43,
  title={\textsf{#1}},colbacktitle=pale,coltitle=ink,fonttitle=\bfseries,
  before skip=10pt,after skip=5pt,left=8pt,right=8pt,top=5pt,bottom=5pt}
-\setcounter{tocdepth}{1}
+\setcounter{tocdepth}{0}
 \renewcommand{\contentsname}{目录}
 
 \begin{document}
@@ -3136,6 +3136,14 @@ H(t)=\frac{f(b_t)-f(a_t)}{b_t-a_t}\quad(0\le t\le1).
 \[0<y_n-x_n=\frac{\pi/2}{\sqrt{2\pi n+\pi/2}+\sqrt{2\pi n}}\longrightarrow0.\]
 然而 $f(x_n)=0$ 而 $f(y_n)=1$，违背一致连续性对两列距离趋零时函数值差必须趋零的要求。
 
+
+\begin{taskbox}{原创复习综合题 · 幂指函数在右端点的极限 · PKUTHU-1482（非学校真题）}
+对 $x>0$ 定义 $f(x)=x^x$。求 $f'(x)$、$\lim_{x\downarrow0}f(x)$，并判定可连续延拓的函数在0右导数是否有限。
+\end{taskbox}
+\ans 由 $f(x)=e^{x\log x}$ 得 $f'(x)=x^x(\log x+1)$。因 $x\log x\to0$，可定义 $f(0)=1$ 使其连续。右端差商利用指数均值公式：
+\[\frac{x^x-1}{x}=\frac{e^{x\log x}-1}{x\log x}\,\log x\longrightarrow-\infty,\]
+故延拓函数没有有限的右导数。
+
 \chapter{导数与可微性}
 
 
@@ -4922,12 +4930,6 @@ Leibniz 法则给出
 
 
 
-\begin{taskbox}{原创复习综合题 · 幂指函数在右端点的极限 · PKUTHU-1482（非学校真题）}
-对 $x>0$ 定义 $f(x)=x^x$。求 $f'(x)$、$\lim_{x\downarrow0}f(x)$，并判定可连续延拓的函数在0右导数是否有限。
-\end{taskbox}
-\ans 由 $f(x)=e^{x\log x}$ 得 $f'(x)=x^x(\log x+1)$。因 $x\log x\to0$，可定义 $f(0)=1$ 使其连续。右端差商利用指数均值公式：
-\[\frac{x^x-1}{x}=\frac{e^{x\log x}-1}{x\log x}\,\log x\longrightarrow-\infty,\]
-故延拓函数没有有限的右导数。
 
 \chapter{微分中值定理与不等式}
 
@@ -5413,18 +5415,9 @@ f(x+h)=f(x)+hf'(x)+\frac{h^2}{2}f''(\xi).
 
 
 
-\begin{taskbox}{原创复习综合题 · 积分第一中值定理 · PKUTHU-1478（非学校真题）}
-设 $f\in C[a,b]$，$a<b$。证明存在 $c\in[a,b]$ 使 $\int_a^bf(x)\,dx=(b-a)f(c)$。
-\end{taskbox}
-\ans 设 $m=\min_{[a,b]}f,\ M=\max_{[a,b]}f$。积分单调性给
-\[m\le \frac1{b-a}\int_a^bf(x)\,dx\le M.\]
-因连续函数在区间上具有介值性质，存在 $c\in[a,b]$ 使 $f(c)$ 等于上述平均值。
 
 
-\begin{taskbox}{原创复习综合题 · 非负连续函数零积分判别 · PKUTHU-1479（非学校真题）}
-设 $f\in C[a,b]$ 且 $f\ge0$。证明 $\int_a^bf=0$ 当且仅当 $f\equiv0$。
-\end{taskbox}
-\ans 若 $f\equiv0$，积分显然为0。反之，若存在 $x_0\in[a,b]$ 满足 $f(x_0)>0$，连续性保证某个与 $[a,b]$ 相交且具有正长度的邻域中 $f(x)\ge f(x_0)/2>0$，于是 $\int_a^bf>0$，矛盾。
+
 
 \chapter{泰勒公式与渐近估计}
 
@@ -7441,6 +7434,14 @@ f(t)\ge f(a)-m(a-t)\to+\infty\quad(t\to-\infty),\]
 求 $xy$ 在闭单位圆盘 $x^2+y^2\le1$ 上的最大、最小值及等号点。
 \end{taskbox}
 \ans 由 $2|xy|\le x^2+y^2\le1$，得 $-1/2\le xy\le1/2$。右边等号需 $|x|=|y|=1/\sqrt2$ 且同号，即 $(x,y)=(\pm1/\sqrt2,\pm1/\sqrt2)$ 同时取相同号；左边等号需异号，即 $(\pm1/\sqrt2,\mp1/\sqrt2)$。极值为 $\boxed{\pm1/2}$。
+
+
+\begin{taskbox}{原创复习综合题 · 平方误差的最优常数逼近 · PKUTHU-1501（非学校真题）}
+给定连续实函数 $f$ 于 $[0,1]$，求使 $J(c)=\int_0^1(f(x)-c)^2dx$ 最小的实常数 $c$，并证明唯一性。
+\end{taskbox}
+\ans 令 $m=\int_0^1f(x)dx$，展开平方并利用 $\int_0^1(f-m)=0$，有
+\[J(c)=\int_0^1(f(x)-m)^2dx+(c-m)^2.\]
+第二项在且仅在 $c=m$ 时为零，因此唯一极小点为 $\boxed{c=\int_0^1f(x)dx}$，最小值为 $\int_0^1(f-m)^2dx$。
 
 \chapter{积分计算与积分判别}
 
@@ -9552,6 +9553,36 @@ $J>0$，所以全实轴积分为 $2J=\boxed{\sqrt\pi}$。
 \[\int_\varepsilon^1\log x\,dx=[x\log x-x]_\varepsilon^1=-1-\varepsilon\log\varepsilon+\varepsilon.\]
 因 $\varepsilon\log\varepsilon\to0$，极限为 $-1$。又 $\log x\le0$ 在 $(0,1]$，故绝对值积分为1，确为绝对收敛。
 
+
+\begin{taskbox}{原创复习训练 · Laplace 法的三角积分 · PKUTHU-1395（非学校真题）}
+证明 $\lim_{n\to\infty}\sqrt n\int_0^{\pi/2}\sin^nx\,dx=\sqrt{\pi/2}$。
+\end{taskbox}
+\ans 换元 $u=\pi/2-x,\ t=\sqrt n\,u$ 得
+\[\sqrt n I_n=\int_0^{\pi\sqrt n/2}\cos^n(t/\sqrt n)\,dt.\]
+对固定 $t$，由 $\log\cos v=-v^2/2+O(v^4)$，被积函数趋于 $e^{-t^2/2}$。又 $\tan v\ge v$ 蕴含 $\log\cos v\le-v^2/2$（$0\le v<\pi/2$）。将积分区间外补零并用 $e^{-t^2/2}$ 支配，故由支配收敛定理，极限为 $\int_0^\infty e^{-t^2/2}dt=\boxed{\sqrt{\pi/2}}$。
+
+
+\begin{taskbox}{原创复习 · 振荡积分的定量衰减 · PKUTHU-1466}
+设 $f\in C^1[0,1]$，证明 $\int_0^1f(x)\sin(nx)dx=O(n^{-1})$。
+\end{taskbox}
+\ans 分部积分得
+\[\int_0^1f(x)\sin(nx)dx=\left[-\frac{f(x)\cos(nx)}n\right]_0^1+\frac1n\int_0^1f'(x)\cos(nx)dx.\]
+其绝对值不超过 $(|f(0)|+|f(1)|+\int_0^1|f'|)/n$，即所求估计。
+
+
+\begin{taskbox}{原创复习综合题 · 积分第一中值定理 · PKUTHU-1478（非学校真题）}
+设 $f\in C[a,b]$，$a<b$。证明存在 $c\in[a,b]$ 使 $\int_a^bf(x)\,dx=(b-a)f(c)$。
+\end{taskbox}
+\ans 设 $m=\min_{[a,b]}f,\ M=\max_{[a,b]}f$。积分单调性给
+\[m\le \frac1{b-a}\int_a^bf(x)\,dx\le M.\]
+因连续函数在区间上具有介值性质，存在 $c\in[a,b]$ 使 $f(c)$ 等于上述平均值。
+
+
+\begin{taskbox}{原创复习综合题 · 非负连续函数零积分判别 · PKUTHU-1479（非学校真题）}
+设 $f\in C[a,b]$ 且 $f\ge0$。证明 $\int_a^bf=0$ 当且仅当 $f\equiv0$。
+\end{taskbox}
+\ans 若 $f\equiv0$，积分显然为0。反之，若存在 $x_0\in[a,b]$ 满足 $f(x_0)>0$，连续性保证某个与 $[a,b]$ 相交且具有正长度的邻域中 $f(x)\ge f(x_0)/2>0$，于是 $\int_a^bf>0$，矛盾。
+
 \chapter{定积分应用与几何}
 
 
@@ -10198,12 +10229,6 @@ S&=2\pi\sqrt2\int_{\pi/4}^{3\pi/4}(-1+\sqrt2\sin t)\,dt
 
 
 
-\begin{taskbox}{原创复习综合题 · 平方误差的最优常数逼近 · PKUTHU-1501（非学校真题）}
-给定连续实函数 $f$ 于 $[0,1]$，求使 $J(c)=\int_0^1(f(x)-c)^2dx$ 最小的实常数 $c$，并证明唯一性。
-\end{taskbox}
-\ans 令 $m=\int_0^1f(x)dx$，展开平方并利用 $\int_0^1(f-m)=0$，有
-\[J(c)=\int_0^1(f(x)-m)^2dx+(c-m)^2.\]
-第二项在且仅在 $c=m$ 时为零，因此唯一极小点为 $\boxed{c=\int_0^1f(x)dx}$，最小值为 $\int_0^1(f-m)^2dx$。
 
 \chapter{级数与函数列}
 
@@ -11806,12 +11831,7 @@ Parseval 公式给
 \ans 对所有 $x$ 有 $|f_n(x)|\le1/n\to0$，故一致收敛。$f_n'(x)=\cos(nx)$，在 $x=\pi$ 处为 $(-1)^n$，不收敛。
 
 
-\begin{taskbox}{原创复习 · 振荡积分的定量衰减 · PKUTHU-1466}
-设 $f\in C^1[0,1]$，证明 $\int_0^1f(x)\sin(nx)dx=O(n^{-1})$。
-\end{taskbox}
-\ans 分部积分得
-\[\int_0^1f(x)\sin(nx)dx=\left[-\frac{f(x)\cos(nx)}n\right]_0^1+\frac1n\int_0^1f'(x)\cos(nx)dx.\]
-其绝对值不超过 $(|f(0)|+|f(1)|+\int_0^1|f'|)/n$，即所求估计。
+
 
 
 \begin{taskbox}{原创复习 · 由 Parseval 公式求四次倒数和 · PKUTHU-1467}
@@ -11849,6 +11869,18 @@ Parseval 公式给
 \ans 由积化和差
 \[\sin(mx)\sin(nx)=\frac12[\cos((m-n)x)-\cos((m+n)x)].\]
 当 $m\ne n$ 时，两个余弦在 $[0,2\pi]$ 上积分均为0；当 $m=n$ 时，第一项为常数 $1/2$，第二项积分为0。因此答案为 $\boxed{\pi}$ 若 $m=n$，否则 $\boxed0$。
+
+
+\begin{taskbox}{原创复习 · 一致极限保持 Riemann 可积性 · PKUTHU-1456}
+若 $f_n$ 在 $[a,b]$ 上 Riemann 可积且一致收敛于 $f$，证明 $f$ 可积且 $\int f_n\to\int f$。
+\end{taskbox}
+\ans 设 $\delta_n=\|f-f_n\|_\infty\to0$。给定 $\varepsilon>0$，选 $n$ 使 $2(b-a)\delta_n<\varepsilon/2$，再选分划 $P$ 使 $U(f_n,P)-L(f_n,P)<\varepsilon/2$。每小段振幅满足 $\operatorname{osc}(f)\le\operatorname{osc}(f_n)+2\delta_n$，于是 $U(f,P)-L(f,P)<\varepsilon$，故 $f$ 可积。并有 $|\int(f_n-f)|\le(b-a)\delta_n\to0$。
+
+
+\begin{taskbox}{原创复习 · 点态收敛但积分不交换的尖峰列 · PKUTHU-1462}
+在 $[0,1]$ 定义 $f_n(x)=n$ 若 $0<x<1/n$，其余处为0。证明 $f_n\to0$ 逐点，但 $\int_0^1f_n=1$。
+\end{taskbox}
+\ans 固定 $x>0$，足够大的 $n$ 满足 $x>1/n$；$x=0$ 时恒为0，因此逐点极限为0。每个 $f_n$ 是有界阶梯函数，仅在长度为 $1/n$ 的区间上等于 $n$，所以 Riemann 可积，且 $\int_0^1f_n=n(1/n)=1$。
 
 \chapter{多元函数与向量分析}
 
@@ -16261,6 +16293,12 @@ H(1,\varphi'(0))^{\mathsf T}=0.
 \[\frac1{2\pi R}\int_0^{2\pi}u(R\cos\theta,R\sin\theta)R\,d\theta=
 \frac{R^3}{2\pi}\int_0^{2\pi}\cos3\theta\,d\theta=\boxed0.\]
 
+
+\begin{taskbox}{原创综合复习 · 逐次极限与二重极限的区别 · PKUTHU-1428（非真题）}
+设 $f(x,y)=xy/(x^2+y^2)$（$(x,y)\ne(0,0)$）。证明两个先后取的零点逐次极限都为0，但二重极限不存在。
+\end{taskbox}
+\ans 固定非零的 $x$，使 $y\to0$ 得0；再使 $x\to0$ 仍得0。反过来亦然。但沿 $y=0$ 函数值为0，沿 $y=x\ne0$ 恒为 $1/2$，两条趋向原点的路径给出不同极限，故二重极限不存在。
+
 \chapter{常微分方程与递推方程}
 
 
@@ -17374,19 +17412,10 @@ $\Phi=x^2y^3-y^2\sin x+h(y)$；比较 $\Phi_y=N$ 得 $h'(y)=1$。故
 
 
 
-\begin{taskbox}{原创复习综合题 · Dirichlet 边值问题的特征值 · PKUTHU-1492（非学校真题）}
-求哪些实参数 $\lambda$ 使边值问题 $y''+\lambda y=0,\ y(0)=y(\pi)=0$ 存在非零的 $C^2$ 解，并写出全部非零解。
-\end{taskbox}
-\ans 若 $\lambda=0$，解为 $Ax+B$，双边界条件迫使系数均0。若 $\lambda<0$，写 $\lambda=-\mu^2$，解为 $Ae^{\mu x}+Be^{-\mu x}$，边界条件的行列式非零，只有零解。若 $\lambda>0$，记 $k=\sqrt\lambda$，$y=A\cos kx+B\sin kx$；$y(0)=0$ 得 $A=0$，$y(\pi)=0$ 得 $B\sin(k\pi)=0$。非零解存在当且仅当 $k=n\in\mathbb N_+$，即 $\boxed{\lambda=n^2}$，所有非零解为 $y=B\sin(nx)$（$B\ne0$）。
 
 
-\begin{taskbox}{原创复习综合题 · 热方程的分离变量解核验 · PKUTHU-1493（非学校真题）}
-对 $k>0$，核验 $u(x,t)=e^{-k^2t}\sin(kx)$（$x\in\mathbb R,t\ge0$）满足热方程 $u_t=u_{xx}$，并指出初始温度函数。
-\end{taskbox}
-\ans 直接求偏导得
-\[u_t=-k^2e^{-k^2t}\sin(kx),\qquad
-u_{xx}=-k^2e^{-k^2t}\sin(kx).\]
-二者相同；令 $t=0$ 得初值 $\boxed{u(x,0)=\sin(kx)}$。
+
+
 
 
 \begin{taskbox}{原创复习综合题 · Gronwall 积分不等式的常系数形式 · PKUTHU-1494（非学校真题）}
@@ -17692,22 +17721,14 @@ m-\frac{A-\varepsilon}{2}h^2.\]
 
 \section{本章原创强化题}\label{sec:original-13}
 
-\begin{taskbox}{原创复习训练 · Laplace 法的三角积分 · PKUTHU-1395（非学校真题）}
-证明 $\lim_{n\to\infty}\sqrt n\int_0^{\pi/2}\sin^nx\,dx=\sqrt{\pi/2}$。
-\end{taskbox}
-\ans 换元 $u=\pi/2-x,\ t=\sqrt n\,u$ 得
-\[\sqrt n I_n=\int_0^{\pi\sqrt n/2}\cos^n(t/\sqrt n)\,dt.\]
-对固定 $t$，由 $\log\cos v=-v^2/2+O(v^4)$，被积函数趋于 $e^{-t^2/2}$。又 $\tan v\ge v$ 蕴含 $\log\cos v\le-v^2/2$（$0\le v<\pi/2$）。将积分区间外补零并用 $e^{-t^2/2}$ 支配，故由支配收敛定理，极限为 $\int_0^\infty e^{-t^2/2}dt=\boxed{\sqrt{\pi/2}}$。
 
 
 
 
 
 
-\begin{taskbox}{原创综合复习 · 逐次极限与二重极限的区别 · PKUTHU-1428（非真题）}
-设 $f(x,y)=xy/(x^2+y^2)$（$(x,y)\ne(0,0)$）。证明两个先后取的零点逐次极限都为0，但二重极限不存在。
-\end{taskbox}
-\ans 固定非零的 $x$，使 $y\to0$ 得0；再使 $x\to0$ 仍得0。反过来亦然。但沿 $y=0$ 函数值为0，沿 $y=x\ne0$ 恒为 $1/2$，两条趋向原点的路径给出不同极限，故二重极限不存在。
+
+
 
 
 
@@ -17715,19 +17736,28 @@ m-\frac{A-\varepsilon}{2}h^2.\]
 % batch D original mathematical exercises
 
 
-\begin{taskbox}{原创复习 · 一致极限保持 Riemann 可积性 · PKUTHU-1456}
-若 $f_n$ 在 $[a,b]$ 上 Riemann 可积且一致收敛于 $f$，证明 $f$ 可积且 $\int f_n\to\int f$。
-\end{taskbox}
-\ans 设 $\delta_n=\|f-f_n\|_\infty\to0$。给定 $\varepsilon>0$，选 $n$ 使 $2(b-a)\delta_n<\varepsilon/2$，再选分划 $P$ 使 $U(f_n,P)-L(f_n,P)<\varepsilon/2$。每小段振幅满足 $\operatorname{osc}(f)\le\operatorname{osc}(f_n)+2\delta_n$，于是 $U(f,P)-L(f,P)<\varepsilon$，故 $f$ 可积。并有 $|\int(f_n-f)|\le(b-a)\delta_n\to0$。
 
 
-\begin{taskbox}{原创复习 · 点态收敛但积分不交换的尖峰列 · PKUTHU-1462}
-在 $[0,1]$ 定义 $f_n(x)=n$ 若 $0<x<1/n$，其余处为0。证明 $f_n\to0$ 逐点，但 $\int_0^1f_n=1$。
-\end{taskbox}
-\ans 固定 $x>0$，足够大的 $n$ 满足 $x>1/n$；$x=0$ 时恒为0，因此逐点极限为0。每个 $f_n$ 是有界阶梯函数，仅在长度为 $1/n$ 的区间上等于 $n$，所以 Riemann 可积，且 $\int_0^1f_n=n(1/n)=1$。
+
+
 
 
 \clearpage
+
+\begin{taskbox}{原创复习综合题 · Dirichlet 边值问题的特征值 · PKUTHU-1492（非学校真题）}
+求哪些实参数 $\lambda$ 使边值问题 $y''+\lambda y=0,\ y(0)=y(\pi)=0$ 存在非零的 $C^2$ 解，并写出全部非零解。
+\end{taskbox}
+\ans 若 $\lambda=0$，解为 $Ax+B$，双边界条件迫使系数均0。若 $\lambda<0$，写 $\lambda=-\mu^2$，解为 $Ae^{\mu x}+Be^{-\mu x}$，边界条件的行列式非零，只有零解。若 $\lambda>0$，记 $k=\sqrt\lambda$，$y=A\cos kx+B\sin kx$；$y(0)=0$ 得 $A=0$，$y(\pi)=0$ 得 $B\sin(k\pi)=0$。非零解存在当且仅当 $k=n\in\mathbb N_+$，即 $\boxed{\lambda=n^2}$，所有非零解为 $y=B\sin(nx)$（$B\ne0$）。
+
+
+\begin{taskbox}{原创复习综合题 · 热方程的分离变量解核验 · PKUTHU-1493（非学校真题）}
+对 $k>0$，核验 $u(x,t)=e^{-k^2t}\sin(kx)$（$x\in\mathbb R,t\ge0$）满足热方程 $u_t=u_{xx}$，并指出初始温度函数。
+\end{taskbox}
+\ans 直接求偏导得
+\[u_t=-k^2e^{-k^2t}\sin(kx),\qquad
+u_{xx}=-k^2e^{-k^2t}\sin(kx).\]
+二者相同；令 $t=0$ 得初值 $\boxed{u(x,0)=\sin(kx)}$。
+
 \part{历年试卷 · 完整数学重述与解答}
 本编以公开试卷为来源，将已核对的整卷题目在数学意义保持不变的前提下独立重述，并附完整计算与证明。重排稿非学校官方出版。两校不同课程体系不能仅按年份合并为同一张试卷；尚未完成全文转录的公开试卷不写成已收录。
 \par\medskip
@@ -17925,47 +17955,222 @@ m-\frac{A-\varepsilon}{2}h^2.\]
 上下界相差因子 $(1+1/n)^x\to1$，且左界非负，夹逼法得证。
 
 \clearpage
-\part{查卷说明与资料汇总}
-\chapter{2019—2025 年清华微积分试卷地图}
-\noindent\textbf{资料库：}mathsdream/THU-math-source，已核对仓库目录。各年度文件名中的年号表示\emph{学年开始年份}，并非必然等于实际考试日期。2025学年A1期末实际日期为2026年1月14日。
-\par\medskip
-\begin{center}
-\renewcommand{\arraystretch}{1.28}
-\begin{tabularx}{.96\linewidth}{@{}l c c c c@{}}
-\toprule
-学年 & A1期中 & A1期末 & A2期中 & A2期末\\
-\midrule
-2019 & 已定位 & 已定位 & 未定位 & 未定位\\
-2020 & 已定位 & 已定位 & 已定位 & 已定位\\
-2021 & 已定位 & 已定位 & 已定位 & 已定位\\
-2022 & 已定位 & 已定位 & 已定位 & 已定位\\
-2023 & 已定位 & 已定位 & 已定位 & 已定位\\
-2024 & 已定位 & 已定位 & 已定位 & 已定位\\
-2025 & 已定位 & 已定位 & 已定位 & 已定位\\
-\bottomrule
-\end{tabularx}
-\end{center}
-\noindent\textbf{注意：}「已定位」仅指 GitHub 中存在相应试卷文件，\textbf{不等于已经全文编入本合订本}。2019年的微积分A2期中、期末在所查目录中未列出。高等微积分另设课程目录，其题目不与微积分A混同。
-\par\medskip
-\noindent\textbf{本册全文录入状态：}2023-A2期末与2024-A1期末为\textbf{数学题意完整重述，附逐题解答}；其余课程、年份与小测卷仍待转录。原书正文1500题不包含上述两卷重复计数。
-\chapter{资料与引用：汇总入口}
-\noindent 本册不再逐题或逐年份列出冗长网址。题目来源的逐题追踪信息保留在 GitHub 元数据中；阅读版只列资料库级汇总入口。
-\par\medskip
-\begin{description}[leftmargin=2em,style=nextline,itemsep=7pt]
-\item[清华大学微积分与高等微积分历年资料（主要试卷来源）]
-\url{https://github.com/mathsdream/THU-math-source}
-\item[清华课程攻略与旧版试卷整理]
-\url{https://github.com/PKUanonym/REKCARC-TSC-UHT}
-\item[北大教师资料：2017秋数学分析 I]
-\url{https://math.pku.edu.cn/teachers/wangjj/2017fall/index.html}
-\item[北大教师资料：2021秋高等数学 A]
-\url{https://math.pku.edu.cn/teachers/wangjj/2021fall/index.html}
-\item[北大高等数学 D 教学资料汇总]
-\url{https://fengxuanrui.github.io/}
-\item[本书整理源仓库、题目元数据与修订]
-\url{https://github.com/jackxiang0329-source/ruoshui-math-problem-archive}
-\end{description}
-\par\medskip
-\noindent\textbf{编辑声明：}本书系独立复习资料，非两校官方出版物。历史试卷重排文本的权利与错误勘误责任仍归各自著录主体；本册不提供未经允许的原始 PDF 重新分发。2007—2026年全部试卷并未收齐，题目证明仍须继续独立质检。
+\clearpage
+\chapter{2025 年夏 · 微积分 A(2) 期末整理卷}
+\noindent\textit{资料等级：}2025年7月第三方公开整理稿的独立数学重述，18道大题、21个独立小题或分问；第16题三问、第18题两问按原序重排。未取得清华官方原始卷认证，也未核实与 GitHub「2025-VA2」（2025--2026学年）是否同卷。各题原已收录于专题编 PKUTHU-0329--0349，本处重排不另计入1500道独立题。\par
 
+\section{填空题}
+
+\begin{paperbox}{填空 1}
+求 $F=x^2+xy$ 在 $(1,0,1)$ 沿方向 $v=(2,-1,2)$ 的方向导数。
+\end{paperbox}
+\ans 梯度为 $\nabla F=(2x+y,x,0)$，所以 $\nabla F(1,0,1)=(2,1,0)$。方向向量长度为 $3$，单位向量 $(2,-1,2)/3$，因此 $\boxed{D_vF=(2,1,0)\cdot(2,-1,2)/3=1}$。
+
+\begin{paperbox}{填空 2}
+令 $z(x,y)=\arctan(xy^2)$，求 $z_{xy}(0,1)$。
+\end{paperbox}
+\ans 先算 $z_x=y^2/(1+x^2y^4)$，再对 $y$ 求导并代 $x=0,y=1$，得到 $\boxed{z_{xy}(0,1)=2}$。
+
+\begin{paperbox}{填空 3}
+设 $f(0,0)=0$，而 $(x,y)\ne(0,0)$ 时
+$f(x,y)=(x^2+y^2)^p\sin(1/\sqrt{x^2+y^2})$。求原点处两个一阶偏导均存在时的 $p\in\mathbb R$。
+\end{paperbox}
+\ans 按定义，
+\[\frac{f(h,0)-f(0,0)}h=\frac{|h|^{2p}}h\sin(1/|h|).\]
+当 $p>1/2$ 时绝对值不超过 $|h|^{2p-1}\to0$；当 $p=1/2$ 时该商振荡不收敛；当 $p<1/2$ 时沿正弦为 $\pm1$ 的趋零序列发散。$y$ 方向同理，故 $\boxed{p>1/2}$，两个偏导均为零。
+
+\begin{paperbox}{填空 4}
+讨论 $\sum_{n=1}^\infty(\cos(n^3)/n^2+(-1)^n/n)$ 的收敛类型。
+\end{paperbox}
+\ans $\sum|\cos(n^3)|/n^2\le\sum1/n^2<\infty$，而 $\sum(-1)^n/n$ 条件收敛，因此原级数收敛。由 $|u+v|\ge|v|-|u|$，
+\[\sum_{n=1}^N|\,\cos(n^3)/n^2+(-1)^n/n\,|
+\ge\sum_{n=1}^N1/n-\sum_{n=1}^\infty1/n^2\to\infty.\]
+所以 $\boxed{\text{条件收敛}}$。
+
+\begin{paperbox}{填空 5}
+计算
+\[A=\int_0^{1/2}dx\int_0^{\sqrt{3x}}dy+\int_{1/2}^1dx\int_0^{\sqrt{1-x^2}}dy.\]
+\end{paperbox}
+\ans 先积分 $y$，得
+\[A=\int_0^{1/2}\sqrt{3x}\,dx+\int_{1/2}^1\sqrt{1-x^2}\,dx.\]
+前项为 $1/\sqrt6$；后项由原函数 $\frac12(x\sqrt{1-x^2}+\arcsin x)$ 得 $\pi/6-\sqrt3/8$。故
+\[\boxed{A=\frac1{\sqrt6}+\frac{\pi}{6}-\frac{\sqrt3}{8}}.\]
+
+\begin{paperbox}{填空 6}
+$L$ 为圆 $x^2+(y-1)^2=1$。计算 $\int_L[x\sqrt{x^2+y^2}+x^2+y^2]\,dl$。
+\end{paperbox}
+\ans 令 $x=\cos t,y=1+\sin t$，$0\le t\le2\pi$，则 $dl=dt$，且 $x^2+y^2=2+2\sin t$。含因子 $x\sqrt{x^2+y^2}$ 的部分在替换 $t\mapsto\pi-t$ 或左右半圆配对下相消。因此
+\[\int_L(x^2+y^2)\,dl=\int_0^{2\pi}(2+2\sin t)dt=\boxed{4\pi}.\]
+
+\begin{paperbox}{填空 7}
+令 $L$ 为球面 $x^2+y^2+z^2=1$ 与平面 $z=x$ 的交线，求 $\oint_L xz\,dz$（方向任意）。
+\end{paperbox}
+\ans 在交线上 $z=x$ 且 $dz=dx$，所以被积微分形式为 $x^2dx=d(x^3/3)$，为全微分。沿闭曲线积分必为零，故 $\boxed{\oint_Lxz\,dz=0}$。
+
+\begin{paperbox}{填空 8}
+求微分方程 $(2xy^3-y^2\cos x)dx+(1-2y\sin x+3x^2y^2)dy=0$ 的一般积分。
+\end{paperbox}
+\ans 记 $M=2xy^3-y^2\cos x$、$N=1-2y\sin x+3x^2y^2$。直接算
+$M_y=6xy^2-2y\cos x=N_x$，故形式恰当。对 $M$ 关于 $x$ 积分得势函数
+$\Phi=x^2y^3-y^2\sin x+h(y)$；比较 $\Phi_y=N$ 得 $h'(y)=1$。故
+\[\boxed{x^2y^3-y^2\sin x+y=C}.\]
+
+\begin{paperbox}{填空 9}
+令 $F(x)=\int_0^xe^{t^2}dt$。求 $x=0$ 的 Taylor 级数及收敛半径。
+\end{paperbox}
+\ans $e^{t^2}=\sum_{n=0}^\infty t^{2n}/n!$ 在任何有界区间一致收敛，可逐项积分得到
+\[\boxed{F(x)=\sum_{n=0}^\infty\frac{x^{2n+1}}{n!(2n+1)}}.\]
+由于指数级数整函数，此级数对每个实数 $x$ 收敛（收敛半径无穷大）。
+
+\begin{paperbox}{填空 10}
+若微分形式
+\[(z^2 f(y)+e^x)\,dx+(xz^2+\cos y)\,dy+(2xyz-z)\,dz\]
+在三维空间为恰当微分，且 $f$ 可微，求 $f(y)$。
+\end{paperbox}
+\ans 保守性要求混合偏导一致。由 $\partial_y(z^2f(y)+e^x)=\partial_x(xz^2+\cos y)$ 得 $z^2f'(y)=z^2$，故 $f'(y)=1$。又由 $\partial_z(z^2f(y)+e^x)=\partial_x(2xyz-z)$ 得 $2zf(y)=2yz$，故 $\boxed{f(y)=y}$。
+
+\section{计算与解答题}
+
+\begin{paperbox}{解答 11}
+区域 $D$ 由 $xy=1,xy=2,y^2=x,y^2=2x$ 围成，计算
+\[\iint_D\frac{2x}{y^2+xy^3}\,dx\,dy.\]
+\end{paperbox}
+\ans 在 $D$ 中 $x,y>0$，取 $u=xy,\ v=y^2/x$，则 $1\le u,v\le2$。计算变换 Jacobian：
+\[\frac{\partial(u,v)}{\partial(x,y)}
+=\begin{vmatrix}y&x\\-y^2/x^2&2y/x\end{vmatrix}
+=3y^2/x=3v.\]
+原 integrand 为 $2/[v(1+u)]$，故
+\[\iint_D\frac{2x}{y^2+xy^3}dxdy
+=\int_1^2\int_1^2\frac{2\,du\,dv}{3v^2(1+u)}
+=\boxed{\frac13\ln\frac32}.\]
+
+\begin{paperbox}{解答 12}
+曲面 $\Sigma$ 由 $r(u,v)=(u\cos v,u\sin v,v)$（$0\le u\le1,\ 0\le v\le2\pi$）参数化。求
+$\iint_\Sigma \frac{z}{\sqrt{1+x^2+y^2}}\,dS$。
+\end{paperbox}
+\ans 参数导数 $r_u=(\cos v,\sin v,0)$、$r_v=(-u\sin v,u\cos v,1)$，故 $\|r_u\times r_v\|=\sqrt{1+u^2}$。又 $z=v$，$\sqrt{1+x^2+y^2}=\sqrt{1+u^2}$，因此
+\[\iint_\Sigma\frac{z}{\sqrt{1+x^2+y^2}}dS
+=\int_0^1du\int_0^{2\pi}v\,dv=\boxed{2\pi^2}.\]
+
+\begin{paperbox}{解答 13}
+令 $\Omega=\{1\le x^2+y^2+z^2\le4,\ z\ge\sqrt{x^2+y^2}\}$，$S=\partial\Omega$ 取外侧。求
+\[\iint_S xz\,dy\,dz+yz\,dz\,dx+z\sqrt{x^2+y^2}\,dx\,dy.\]
+\end{paperbox}
+\ans 向量场为 $V=(xz,yz,z\rho)$，$\rho=\sqrt{x^2+y^2}$，其散度在 $\rho>0$ 处为 $2z+\rho$。由于 $z\rho$ 在 $z$ 轴上并非关于横向坐标处处经典可微，严格应用散度定理时先从 $\Omega$ 中移去圆柱 $\rho<\varepsilon$；所出现的新边界面积为 $O(\varepsilon)$，且向量场有界，所以额外通量趋于零。令 $\varepsilon\downarrow0$ 后可由散度定理及球坐标得到同一积分，其中 $\Omega$ 满足 $1\le r\le2$、$0\le\theta\le\pi/4$、$0\le\varphi\le2\pi$。所以
+\[\begin{aligned}
+I&=\int_1^2r^3dr\int_0^{2\pi}d\varphi\int_0^{\pi/4}(2\cos\theta+\sin\theta)\sin\theta\,d\theta\\
+&=\frac{15}{4}\cdot2\pi\cdot\left(\frac14+\frac\pi8\right)
+=\boxed{\frac{15\pi(2+\pi)}{16}}.
+\end{aligned}\]
+
+\begin{paperbox}{解答 14}
+$L^+$ 为圆 $x^2+y^2=10$ 的逆时针方向，计算
+\[\oint_{L^+}\frac{y\,dx-(x-2)\,dy}{(x-2)^2+4y^2}.\]
+\end{paperbox}
+\ans 令 $X=x-2$、$Y=2y$，则
+\[\frac{y\,dx-(x-2)\,dy}{(x-2)^2+4y^2}
+=-\frac12\frac{X\,dY-Y\,dX}{X^2+Y^2}.\]
+线性变换保向，原圆包围点 $(2,0)$，故像曲线绕原点一圈，绕数为 $1$。标准角形式积分为 $2\pi$，因此 $\boxed{-\pi}$。
+
+\begin{paperbox}{解答 15}
+求 $\sum_{n=1}^\infty\frac{nx^n}{(n+1)!}$ 的收敛域与和函数。
+\end{paperbox}
+\ans 由阶乘增长，该级数对一切实数 $x$ 绝对收敛。利用
+$\frac n{(n+1)!}=\frac1{n!}-\frac1{(n+1)!}$，
+\[\begin{aligned}
+S(x)&=(e^x-1)-\frac{e^x-1-x}{x}\\
+&=\boxed{\frac{(x-1)e^x+1}{x}}\qquad(x\ne0).
+\end{aligned}\]
+在 $x=0$，原级数各项为零，$S(0)=0$，右式具有同样的可去间断连续延拓。
+
+\begin{paperbox}{解答 16 · 第 1 问}
+设 $f$ 为 $2\pi$ 周期偶函数，并在 $[-\pi,\pi]$ 上满足
+$f(x)=(2\pi|x|-x^2)/4$。求 Fourier 级数。
+\end{paperbox}
+\ans 因 $f$ 偶，$b_n=0$。计算
+\[a_0=\frac2\pi\int_0^\pi\left(\frac{\pi x}{2}-\frac{x^2}{4}\right)dx=\frac{\pi^2}{3}.\]
+分部积分两次得
+\[a_n=\frac2\pi\int_0^\pi\left(\frac{\pi x}{2}-\frac{x^2}{4}\right)\cos(nx)dx=-\frac1{n^2}.\]
+周期延拓连续且分段光滑，Fourier 级数处处收敛为 $f$；又由 $\sum n^{-2}<\infty$ 可知一致收敛。因此
+\[\boxed{f(x)=\frac{\pi^2}{6}-\sum_{n=1}^\infty\frac{\cos(nx)}{n^2}}.\]
+
+\begin{paperbox}{解答 16 · 第 2 问}
+利用 $f(x)=\pi^2/6-\sum_{n=1}^\infty\cos(nx)/n^2$ 和 $f(0)=0$，求 $\sum_{n\ge1}n^{-2}$。
+\end{paperbox}
+\ans 在 $x=0$ 代入并利用余弦级数绝对收敛：
+\[0=f(0)=\frac{\pi^2}{6}-\sum_{n=1}^\infty\frac1{n^2}.\]
+故 $\boxed{\sum_{n=1}^\infty n^{-2}=\pi^2/6}$。
+
+\begin{paperbox}{解答 16 · 第 3 问}
+对偶周期函数 $f(x)=(2\pi|x|-x^2)/4$（$|x|\le\pi$），用其 Fourier 系数 $a_0=\pi^2/3$、$a_n=-1/n^2$ 求 $\sum_{n\ge1}1/n^4$。
+\end{paperbox}
+\ans 由 Parseval 公式，
+\[\frac1\pi\int_{-\pi}^{\pi}f(x)^2dx=\frac{a_0^2}{2}+\sum_{n=1}^\infty a_n^2
+=\frac{\pi^4}{18}+\sum_{n=1}^\infty\frac1{n^4}.\]
+另一方面，
+\[\frac2\pi\int_0^\pi\left(\frac{\pi x}{2}-\frac{x^2}{4}\right)^2dx=\frac{\pi^4}{15}.\]
+相减得到
+\[\boxed{\sum_{n=1}^\infty n^{-4}=\frac{\pi^4}{90}}.\]
+
+\section{证明题与附加题}
+
+\begin{paperbox}{附加题 17}
+若每个 $f_n$ 在 $[a,b]$ 上可微且存在同一常数 $M$ 使 $|f_n'(x)|\le M$；若 $f_n(x)$ 对每个 $x\in[a,b]$ 收敛，证明该函数列一致收敛。
+\end{paperbox}
+\ans 对每个 $n$ 由中值定理有 $|f_n(x)-f_n(y)|\le M|x-y|$。若 $M=0$，各函数常值，结论直接；设 $M>0$。给定 $\varepsilon>0$，将紧区间用有限网格点 $x_1,\ldots,x_k$ 覆盖，使每点距某网格点不超过 $\delta=\varepsilon/(3M)$。对各有限网格点，逐点收敛推出 $\{f_n(x_j)\}$ 都是 Cauchy；选统一的 $N$ 使 $m,n\ge N$ 时所有 $j$ 有 $|f_m(x_j)-f_n(x_j)|<\varepsilon/3$。任取 $x$ 选附近网格点，三角不等式得
+\[|f_m(x)-f_n(x)|\le M|x-x_j|+\varepsilon/3+M|x-x_j|\le\varepsilon.\]
+故函数列一致 Cauchy；实数完备性逐点给出极限 $f$，再令 $m\to\infty$，即得 $f_n\to f$ 一致收敛。
+
+\begin{paperbox}{证明 18 · 第 1 问}
+$f\in C^1(B)$，$B=\{(x,y,z):x^2+y^2+z^2\le1\}$，且 $f$ 在单位球面上恒为 $0$。证明
+\[\iiint_B(xf_x+yf_y+zf_z)\,dV=-3\iiint_Bf\,dV.\]
+\end{paperbox}
+\ans 令 $V=(xf,yf,zf)$，则
+$\operatorname{div}V=3f+xf_x+yf_y+zf_z$。在球面上 $f=0$，故 $V$ 的法向通量为零。由散度定理
+\[0=\int_{\partial B}V\cdot n\,dS=\iiint_B(3f+xf_x+yf_y+zf_z)dV,\]
+整理即得所需恒等式。
+
+\begin{paperbox}{证明 18 · 第 2 问}
+在上一题条件下，设 $M=\max_{B}\|\nabla f\|$。证明
+\[\left|\iiint_B f\,dV\right|\le\frac{\pi}{3}M.\]
+\end{paperbox}
+\ans 对球内 $r=\sqrt{x^2+y^2+z^2}>0$ 的点 $P$, 沿其半径与单位球面交点 $Q=P/r$ 作线段。因 $f(Q)=0$，由一元中值定理及梯度估计
+\[|f(P)|=|f(P)-f(Q)|\le M\|P-Q\|=M(1-r).\]
+在球心处同样由连续性成立。积分并用球坐标得
+\[\left|\iiint_B f\,dV\right|\le\iiint_B|f|dV
+\le4\pi M\int_0^1r^2(1-r)dr
+=\boxed{\frac\pi3 M}.\]
+
+\clearpage
+\part{查卷说明与资料汇总}
+\chapter{公开试卷收录进度}
+\noindent 清华大学「微积分 A」与「高等微积分」分别开课、分别编目。GitHub 的文件名年份通常指\textbf{学年起始年}，例如2024-VA2意为2024--2025学年。
+\par\medskip
+\noindent 2019--2025年「微积分 A」四类试卷共定位38份PDF，另有2018年A2期中1份，共39份；含答案版与题面版存在重复。2019--2025年共覆盖26个课程--年份--考试类型单元。已定位并不等于题面已录入、解答已独立校对或官方原卷已认证。
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+学年起始年 & A(1)期中 & A(1)期末 & A(2)期中 & A(2)期末\\
+\midrule
+2019 & \checkmark & \checkmark & --- & ---\\
+2020 & \checkmark & \checkmark & \checkmark & \checkmark\\
+2021 & \checkmark & \checkmark & \checkmark & \checkmark\\
+2022 & \checkmark & \checkmark & \checkmark & \checkmark\\
+2023 & \checkmark & \checkmark & \checkmark & \checkmark\\
+2024 & \checkmark & \checkmark & \checkmark & \checkmark\\
+2025 & \checkmark & \checkmark & \checkmark & \checkmark\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent 本册整卷附录中，2023学年A2期末、2024学年A1期末分别为公开资料的数学重述；第三卷为2025年7月民间文字整理的2025夏A2期末，\textbf{不可直接当成GitHub的2025学年A2期末卷}。尚未收齐或核验的其他年份期中、期末、小测仍须按原件完整录入，不能以专题习题、作业或模拟题代替。
+\chapter{资料与引用}
+\noindent 阅读版只列\textbf{汇总入口}。逐份PDF文件名及逐题追踪放在源码仓库元数据，不在书内重复长超链接。
+\begin{enumerate}[leftmargin=2em,itemsep=5pt]
+\item 清华微积分与高等微积分：\href{https://github.com/mathsdream/THU-math-source}{GitHub资料汇总}。
+\item 清华课程攻略：\href{https://github.com/PKUanonym/REKCARC-TSC-UHT}{课程资料汇总}。
+\item 北大教师课程：\href{https://math.pku.edu.cn/teachers/wangjj/2017fall/index.html}{2017数学分析}、\href{https://math.pku.edu.cn/teachers/wangjj/2021fall/index.html}{2021高等数学}。
+\item 北大高等数学D：\href{https://fengxuanrui.github.io/}{教学资源汇总}。
+\item \href{https://github.com/jackxiang0329-source/ruoshui-math-problem-archive}{本书源码与核验档案}。
+\end{enumerate}
+\noindent\textbf{编辑声明：}本书系非官方学习资料。公开来源的数学题面经过独立整理，仍有逐页原卷认证和独立数学审校尚未完成。汇总目录不是近20年所有试卷均已收录的证明。
 \end{document}
