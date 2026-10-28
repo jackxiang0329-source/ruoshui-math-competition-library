@@ -20,8 +20,15 @@
 - 北大 2017 秋官方《数学分析 I》作业：<https://math.pku.edu.cn/teachers/wangjj/2017fall/index.html>。2017 年作业 1、3、11 与已有题目匹配的 **18 处同题来源** 已关联到 `meta/items.json`，不重复计题。
 - 北大 2018 秋《数学分析 I》第一次期中试卷：在公开的 `lib-pku/libpku` 学生资料仓库中**定位到原卷 PDF 和三页参考解答**（Git blob SHA、准确文件路径在 `meta/discovered_sources.json`）。原题文字与公式尚待逐式核对，当前 **0 道**据此计入正文。
 - 北大 2010、2011 秋《数学分析 I》期末原卷：已定位到该民间仓库中的文件，暂只入来源索引。
-- 北大 2018、2019 秋《数学分析 I》及 2020 秋《高等数学 A》教师课程主页可访问，但其 Homework / Exams 子页当前无法读取，**不得视为已经录入作业/考试题**。
+- 北大 2020 秋周珍楠教授《高等数学 A（1）》官方[作业及答案索引](https://faculty.bicmr.pku.edu.cn/~zhennan/teaching/MA20/hw.html)已核验：**HW 1–12 共 12 套作业，及 12 份配套参考答案（共 24 个 PDF 链接）**。逐套 PDF 具体内容因远端访问限制尚未核验，先收录至 `meta/discovered_sources.json` 的单一来源条目 `PKU-ADV-MATH-A-2020-FALL.homeworks`，**0 道由此新增到正文计数**，不虚报完成转写。PDF 链接指向教师网站，不镜像原件。
+- 北大 2018、2019 秋《数学分析 I》教师课程主页可访问，但作业与考试子页暂未逐卷核验；北大 2020 课程的 Exams 子页也未据此计入习题。
 - 清华历年考试来源：<https://github.com/mathsdream/THU-math-source>；课程作业来源：<https://github.com/PKUanonym/REKCARC-TSC-UHT>。待转写来源不计入 207 道题。
+
+### 北大 2020 秋作业新来源的整理规则
+
+- 官方作业索引列出 **HW 1–12**，每次均有作业 PDF 和同号 `Solution_HW*.pdf`。网址与核验状态集中保存在 `meta/discovered_sources.json`，不新建 24 份文件。
+- 课程涵盖数列/函数极限、连续性、导数与微分、中值定理、泰勒展开、不定积分、定积分；**这是课程范围，不代表逐份作业内容已审阅**。
+- 待源 PDF 可读取并核对后，只将合法的数学条件重述、独立校验的推导加入唯一 `book/main.tex`；跨年份同题只增加出处关联，不重复计题。题册末附可点击的完整来源索引。
 
 ### 编译和验收
 
