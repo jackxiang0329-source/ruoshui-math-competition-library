@@ -222,7 +222,7 @@ $f(z_1)<\cdots<f(z_k)$，特别有 $f(x)<f(y)$。若固定三点的函数值严�
 
 \chapter{数列极限与收敛原理}
 
-% 60 entries in this chapter
+% 63 entries in this chapter
 
 \problem{HW02-04}{四项极限的严格证明}{分别证明
 \[\text{(a)}\ \frac n{n^3+2}\to0,\qquad
@@ -827,6 +827,44 @@ $2(\sqrt{n+1}-1)\le\sum_{k=1}^nk^{-1/2}\le1+2(\sqrt n-1)$。
 =x-x^2\ln(1+1/x).\]
 由 $\ln(1+t)=t-t^2/2+O(t^3)$，得
 $x^2\ln(1+1/x)=x-\frac12+O(1/x)$，故对数趋 $1/2$，原极限为 $\boxed{\sqrt e}$。
+
+
+% PKUTHU-0547 | THU-2021-A1-MID-ANALYSIS-Q16a | PDF page 31
+\begin{taskbox}{清华2021期中试题分析·调和数列减对数的收敛性（THU-2021-A1-MID-ANALYSIS-Q16a）}
+设 $H_n=\sum_{k=1}^n1/k$。证明数列 $H_n-\ln n$ 收敛。
+\end{taskbox}
+\ans 利用函数 $1/t$ 递减，得
+\[\frac1{n+1}<\ln(1+1/n)<\frac1n.\]
+因此 $d_{n+1}-d_n=\frac1{n+1}-\ln(1+1/n)<0$（记 $d_n=H_n-\ln n$）。另一方面
+\[H_n\ge\int_1^{n+1}\frac{dt}t=\ln(n+1)>\ln n,\]
+故 $d_n>0$。于是 $(d_n)$ 单调下降而有下界，必收敛。
+
+
+% PKUTHU-0549 | THU-2021-A1-MID-ANALYSIS-Q17a | PDF page 34
+\begin{taskbox}{清华2021期中试题分析·可导函数的非均匀离散求和极限（THU-2021-A1-MID-ANALYSIS-Q17a）}
+设 $f$ 在 $x_0$ 可导，
+\[S_n=\sum_{k=1}^nf\left(x_0+\frac{k}{n^2}\right)-nf(x_0).\]
+证明 $\lim_{n\to\infty}S_n=\tfrac12f'(x_0)$。
+\end{taskbox}
+\ans 可导性给出 $f(x_0+t)=f(x_0)+tf'(x_0)+t\varepsilon(t)$，其中 $\varepsilon(t)\to0$。记
+$\delta_n=\sup_{0<t\le1/n}|\varepsilon(t)|$，则 $\delta_n\to0$。因为 $0<k/n^2\le1/n$，
+\[\begin{aligned}
+S_n&=\frac{f'(x_0)}{n^2}\sum_{k=1}^nk+R_n
+=\frac{n+1}{2n}f'(x_0)+R_n,\\
+|R_n|&\le\frac{\delta_n}{n^2}\sum_{k=1}^nk
+=\frac{n+1}{2n}\delta_n\to0.
+\end{aligned}\]
+故 $\boxed{S_n\to f'(x_0)/2}$。证明中使用了可导余项的统一控制。
+
+
+% PKUTHU-0550 | THU-2021-A1-MID-ANALYSIS-Q17b | PDF page 34
+\begin{taskbox}{清华2021期中试题分析·逐项趋一的有限乘积极限（THU-2021-A1-MID-ANALYSIS-Q17b）}
+计算 $\displaystyle\lim_{n\to\infty}\prod_{k=1}^n(1+k/n^2)$。
+\end{taskbox}
+\ans 令 $P_n=\prod_{k=1}^n(1+k/n^2)$。由 $0\le u-\ln(1+u)\le u^2/2$（$u\ge0$），有
+\[\left|\ln P_n-\sum_{k=1}^n\frac{k}{n^2}\right|
+\le\frac1{2n^4}\sum_{k=1}^nk^2=O(n^{-1})\to0.\]
+而 $\sum_{k=1}^nk/n^2=(n+1)/(2n)\to1/2$，故 $\ln P_n\to1/2$，所以 $\boxed{P_n\to\sqrt e}$。
 
 \chapter{函数极限与连续性}
 
@@ -1667,7 +1705,7 @@ $x>0$，$y=x^{\sin(2x+1)}$，求 $dy$。
 \ans 求导得 $y'=(1-\ln x)/x^2$，在 $x=1$ 时斜率为 $1$。故切线方程为 $\boxed{y=x-1}$。
 
 
-% PKUTHU-0542 | THU-2021-A1-MID-ANALYSIS-F10 | PDF page 19, independent solution
+% PKUTHU-0542 | THU-2021-A1-MID-ANALYSIS-F10 | PDF page 26, independent solution
 \begin{taskbox}{清华2021微积分期中分析·对数乘一次幂的高阶导数（THU-2021-A1-MID-ANALYSIS-F10）}
 设 $f(x)=x\ln x$（$x>0$）。求 $f^{(n)}(1)$（整数 $n\ge2$）。
 \end{taskbox}
@@ -3631,7 +3669,7 @@ S&=2\pi\sqrt2\int_{\pi/4}^{3\pi/4}(-1+\sqrt2\sin t)\,dt
 
 \chapter{级数与函数列}
 
-% 48 entries in this chapter
+% 49 entries in this chapter
 
 \problem{HW08-01}{两条四阶 Taylor 展开}{把 $\log(\cos x+\sin x)$ 与 $x/(2x^2+x-1)$ 在 $x=0$ 展开到四阶（含 $o(x^4)$）。}
 \solution 在 $x=0$ 附近有 $\cos x+\sin x=1+x-\frac12x^2-\frac16x^3+\frac1{24}x^4+O(x^5)$。代入 $\log(1+u)$ 的幂级数并收集各阶，得
@@ -4104,6 +4142,17 @@ $f(x)=\sin^2(x^2)$。求其零点处幂级数及所有 $n\ge1$ 的 $f^{(n)}(0)$�
 两端连续，令 $x=\pi$ 使 $\cos(n\pi)=(-1)^n$，再除以 $\sin(\pi\alpha)\ne0$，
 \[\cot(\pi\alpha)=\frac1{\pi\alpha}+\sum_{n\ge1}\frac{2\alpha}{\pi(\alpha^2-n^2)}.\]
 设 $t=\pi\alpha$，得到题述结论；级数因通项为 $O(n^{-2})$ 而绝对收敛。
+
+
+% PKUTHU-0548 | THU-2021-A1-MID-ANALYSIS-Q16b | PDF page 32
+\begin{taskbox}{清华2021期中试题分析·交错调和级数的精确极限（THU-2021-A1-MID-ANALYSIS-Q16b）}
+求 $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n(-1)^{k+1}/k$。
+\end{taskbox}
+\ans 偶数部分和为
+\[s_{2m}=H_{2m}-H_m=\sum_{k=m+1}^{2m}\frac1k.\]
+由积分比较，
+\[\int_{m+1}^{2m+1}\frac{dt}t\le s_{2m}\le\int_m^{2m}\frac{dt}t,\]
+两侧都趋于 $\ln2$，故 $s_{2m}\to\ln2$。又 $s_{2m+1}-s_{2m}=1/(2m+1)\to0$，所以完整数列趋于 $\boxed{\ln2}$。
 
 \chapter{多元函数与向量分析}
 
