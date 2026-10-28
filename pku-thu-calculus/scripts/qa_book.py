@@ -36,14 +36,17 @@ assert all(p["assignment_url"].endswith(f"/HW{i}.pdf") and
            for i, p in enumerate(pairs, 1)), "MA20 PDF links are mismatched"
 assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
-assert "官方作业与答案来源索引" in tex, "source appendix was dropped"
+assert "资料与引用：汇总入口" in tex, "aggregate source appendix was dropped"
+assert tex.count(r"\begin{paperbox}") == 36, "two complete exam retypesets should have 36 tasks"
+assert tex.count(r"\part{") == 3, "three book parts required"
+assert tex.count(r"\section{本章原创强化题}") == 13, "original task regrouping incomplete"
 
 assert n >= 1297, ("unexpected item count regression", n)
 assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
 assert len(set(x["record_id"] for x in items)) == n, "duplicate record IDs"
-assert len(chapters) == 13 and len(set(chapters)) == 13, chapters
+assert len(chapters) == 17 and len(set(chapters)) == 17, chapters
 assert sum(x["source_id"] == "PKU-2017-HW03-Q05" for x in items) == 1
 assert sum(x["source_id"] == "PKU-2017-HW06-Q03" for x in items) == 1
 assert all(x.get("chapter") and x.get("source_status") and x.get("source_id") for x in items)
@@ -51,7 +54,7 @@ assert sum(x["source_id"].startswith("PKU-2017-HW02-") for x in items) >= 13
 assert sum(x["source_id"].startswith("PKU-2017-HW11-") for x in items) >= 8
 
 if not args.source_only:
-    pdf = root / "output" / "main.pdf"
+    pdf = root / "book" / "main.pdf"
     assert pdf.is_file() and pdf.stat().st_size > 100_000, "PDF missing"
     info = subprocess.check_output(["pdfinfo", str(pdf)], text=True)
     pages_match = re.search(r"Pages:\s*(\d+)", info)
