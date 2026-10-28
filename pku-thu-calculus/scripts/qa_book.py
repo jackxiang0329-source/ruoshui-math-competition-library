@@ -38,7 +38,7 @@ assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert "官方作业与答案来源索引" in tex, "source appendix was dropped"
 
-assert n >= 550, ("unexpected item count regression", n)
+assert n >= 578, ("unexpected item count regression", n)
 assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
@@ -108,3 +108,6 @@ assert all(sum(row["source_id"] == sid for row in items) == 1 for sid in ["PKU-2
 assert all(sum(row["source_id"] == sid for row in items) == 1 for sid in ["THU-2021-A1-MID-ANALYSIS-F01","THU-2021-A1-MID-ANALYSIS-F02","THU-2021-A1-MID-ANALYSIS-F03","THU-2021-A1-MID-ANALYSIS-F05","THU-2021-A1-MID-ANALYSIS-F06","THU-2021-A1-MID-ANALYSIS-F07","THU-2021-A1-MID-ANALYSIS-F08","THU-2021-A1-MID-ANALYSIS-F09","THU-2021-A1-MID-ANALYSIS-F10","THU-2021-A1-MID-ANALYSIS-Q12","THU-2021-A1-MID-ANALYSIS-Q13","THU-2021-A1-MID-ANALYSIS-Q15","PKU-2017-HW12-Q04"])
 
 assert all(sum(row["source_id"] == sid for row in items) == 1 for sid in ["THU-2021-A1-MID-ANALYSIS-Q16a","THU-2021-A1-MID-ANALYSIS-Q16b","THU-2021-A1-MID-ANALYSIS-Q17a","THU-2021-A1-MID-ANALYSIS-Q17b"])
+
+# Official 2017 fall PKU homework newly transcribed items.
+assert all(sum(x["source_id"] == sid for x in items) == 1 for sid in ["PKU-2017-HW03-Q01","PKU-2017-HW03-Q02","PKU-2017-HW03-Q03","PKU-2017-HW03-Q06a","PKU-2017-HW03-Q06b","PKU-2017-HW03-Q07","PKU-2017-HW03-Q08","PKU-2017-HW04-Q02","PKU-2017-HW04-Q03","PKU-2017-HW06-Q01","PKU-2017-HW06-Q02a","PKU-2017-HW06-Q02b","PKU-2017-HW06-Q04","PKU-2017-HW06-Q06a","PKU-2017-HW06-Q06b","PKU-2017-HW06-Q06c","PKU-2017-HW06-Q07","PKU-2017-HW06-Q08","PKU-2017-HW07-Q01a","PKU-2017-HW07-Q01b","PKU-2017-HW07-Q05","PKU-2017-HW09-Q02","PKU-2017-HW09-Q03","PKU-2017-HW09-Q04","PKU-2017-HW09-Q07a","PKU-2017-HW09-Q07b","PKU-2017-HW10-Q08a","PKU-2017-HW10-Q08b"])
