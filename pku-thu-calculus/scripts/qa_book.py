@@ -8,10 +8,12 @@ num_problem=len(re.findall(r'\\problem\{HW\d+-\d+\}',src))
 num_boxes=len(re.findall(r'\\begin\{taskbox\}\{',src))
 num_solutions=len(re.findall(r'\\solution\b',src))+len(re.findall(r'\\ans\b',src))
 items=json.loads((root/'meta/items.json').read_text(encoding='utf8'))
-assert len(items)>=130, ('metadata items',len(items))
+assert len(items)>=146, ('metadata items',len(items))
 assert (num_problem,num_boxes,num_solutions)==(80,len(items)-80,len(items)),(num_problem,num_boxes,num_solutions,len(items))
 assert len(set(x['record_id'] for x in items))==len(items),'duplicate stable record ids'
 assert all(x['chapter'] and x['source_id'] and x['source_status'] for x in items)
+assert len({x['source_id'] for x in items if x['source_id'].startswith('PKU-2017-HW')})>=20
+assert all(x.get('source_url','').startswith('https://') for x in items if x['source_id'].startswith(('PKU-2017-HW03','PKU-2017-HW04','PKU-2017-HW06','PKU-2017-HW07','THU-2025-ONLINE')))
 assert src.count('\\chapter{')>=10
 pdf=root/'output/main.pdf'
 assert pdf.is_file() and pdf.stat().st_size>100000,'missing compiled pdf'
