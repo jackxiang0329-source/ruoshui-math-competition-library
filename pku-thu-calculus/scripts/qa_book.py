@@ -272,5 +272,12 @@ assert all(next(x for x in items if x["source_id"] == "THU-LECTURE-20210610-" + 
 assert any(z["source_id"] == "THU-LECTURE-20210610-Q21" for x in items if x["source_id"] == "THU-2008-MULTI-FINAL-FOLK-Q02" for z in x.get("also_found_in_other_sources", []))
 assert not any(x["source_id"] in ["THU-LECTURE-20210610-Q18", "THU-LECTURE-20210610-Q20", "THU-LECTURE-20210610-Q21", "THU-LECTURE-20210610-Q23"] for x in items)
 
+
+# Ten advanced PKU graduate-level mathematics-analysis tasks, university-origin not authenticated.
+_pku2018_grad_keys = ["Q01a","Q01b","Q01c","Q02","Q03","Q04","Q05","Q06","Q07","Q08"]
+assert len(_pku2018_grad_keys) == 10
+assert all(sum(z["source_id"] == "PKU-2018-GRAD-MA-" + k for z in items) == 1 for k in _pku2018_grad_keys)
+assert all(next(z for z in items if z["source_id"] == "PKU-2018-GRAD-MA-" + k)["source_status"] == "third_party_reprinted_graduate_entrance_exam_original_unverified_independent_solution" for k in _pku2018_grad_keys)
+
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))

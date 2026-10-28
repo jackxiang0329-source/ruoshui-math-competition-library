@@ -1336,6 +1336,26 @@ $L(c+L)=c(1+L)$，即 $L^2=c$；由于 $L>0$，有 $\boxed{L=\sqrt c}$。
 =\boxed{\frac12},\]
 因被积函数在闭区间连续。
 
+
+% PKUTHU-1343 | PKU-2018-GRAD-MA-Q01c | independent proof; university original unverified
+\begin{taskbox}{北大2018考研数学分析·非标准对数黎曼和（Q01c）}
+求
+\[
+\lim_{n\to\infty}\frac1n\sum_{k=1}^n
+\log\left(1+\frac{k^2-k}{n^2}\right).
+\]
+\end{taskbox}
+\ans 因 $\log(1+u)$ 在 $u\ge0$ 上的导数不超过 $1$，且 $0\le(k^2-k)/n^2\le(k/n)^2$，两种对数之差满足
+\[
+0\le\frac1n\sum_{k=1}^n\left[\log(1+k^2/n^2)-\log(1+(k^2-k)/n^2)\right]
+\le\frac1n\sum_{k=1}^n\frac{k}{n^2}\le\frac1n.
+\]
+所以原极限等于标准黎曼和的极限 $\int_0^1\log(1+x^2)\,dx$。分部积分有
+\[
+\int\log(1+x^2)\,dx=x\log(1+x^2)-2x+2\arctan x+C.
+\]
+故结果为 $\boxed{\log2-2+\pi/2}$。
+
 \chapter{函数极限与连续性}
 
 % 53 entries in this chapter
@@ -2236,6 +2256,18 @@ $x=y$ 时结论显然。
 \ans 设 $L=2014$。任意 $\varepsilon>0$，可取 $T$ 使 $t\ge T$ 时 $|f(t)-L|<\varepsilon$。对 $x>T$，
 \[\left|\frac1x\int_0^xf(t)\,dt-L\right|\le \frac1x\int_0^T|f(t)-L|dt+\varepsilon.\]
 第一项趋零，再令 $\varepsilon\downarrow0$，故极限为 $\boxed{2014}$。
+
+
+% PKUTHU-1344 | PKU-2018-GRAD-MA-Q02 | independent proof; university original unverified
+\begin{taskbox}{北大2018考研数学分析·连续函数割线斜率的介值定理（Q02）}
+设 $f:(0,1)\to\mathbb R$ 连续。已知两条区间内非退化割线的斜率分别为 $\alpha<\beta$。证明每个 $\lambda\in(\alpha,\beta)$ 也能作为某条区间内非退化割线的斜率。
+\end{taskbox}
+\ans 不妨交换每对端点使 $a<b$、$c<d$，并分别对应两条已知割线。定义
+\[
+a_t=(1-t)a+tc,\quad b_t=(1-t)b+td,\quad
+H(t)=\frac{f(b_t)-f(a_t)}{b_t-a_t}\quad(0\le t\le1).
+\]
+这里 $a_t,b_t\in(0,1)$，而 $b_t-a_t=(1-t)(b-a)+t(d-c)>0$，故 $H$ 连续且 $H(0)=\alpha,H(1)=\beta$。由介值定理，存在 $t_0\in(0,1)$ 使 $H(t_0)=\lambda$。取 $x_5=a_{t_0}$、$x_6=b_{t_0}$ 即可。全程不需要假定 $f$ 可导。
 
 \chapter{导数与可微性}
 
@@ -4651,6 +4683,21 @@ $\sin(x^2)=x^2+O(x^6)$、$\ln(1+x^2)=x^2-x^4/2+O(x^6)$，
 \[f(x)=\frac1{10}(x-\sin x)^5+O((x-\sin x)^9)
 =\frac{x^{15}}{10\cdot6^5}+O(x^{17}),\]
 所以 $\boxed{k=15}$。
+
+% PKUTHU-1341 | PKU-2018-GRAD-MA-Q01a | independent proof; university original unverified
+\begin{taskbox}{北大2018考研数学分析·正弦幂积分的指数放大效应（Q01a）}
+设 $A_n=\int_0^1(\sin x/x)^n\,dx$（在 $x=0$ 连续延拓）。证明 $\lim_{n\to\infty}(1+A_n)^n=+\infty$。
+\end{taskbox}
+\ans 对 $0\le x\le1$，$\sin x/x\ge1-x^2/6$。于是当 $0\le x\le n^{-1/2}$ 时，Bernoulli 不等式保证
+\[
+(\sin x/x)^n\ge (1-1/(6n))^n\ge1-n/(6n)=5/6.
+\]
+所以 $A_n\ge5/(6\sqrt n)$。同时 $0<A_n\le1$，且 $\log(1+u)\ge u/2$（$0\le u\le1$），从而
+\[
+n\log(1+A_n)\ge nA_n/2\ge5\sqrt n/12\to+\infty.
+\]
+取指数即得 $\boxed{(1+A_n)^n\to+\infty}$。这不是单纯利用 $A_n\to0$，而是给出了能控制 $nA_n$ 的显式下界。
+
 \chapter{函数性态、凸性与极值}
 
 % 50 entries in this chapter
@@ -5455,6 +5502,45 @@ f'(t)=\cos t+\cos2t.\]
 $f'$ 除 $x=0$ 外严格为正，故全实轴严格递增，没有极大极小值。$f''>0$ 的区间为 $(-\infty,-\sqrt3)\cup(0,\sqrt3)$，$f''<0$ 的区间为 $(-\sqrt3,0)\cup(\sqrt3,\infty)$。三处二阶导数变号，故拐点为
 \[\boxed{(-\sqrt3,-3\sqrt3/4),\quad(0,0),\quad(\sqrt3,3\sqrt3/4)}.\]
 图像为关于原点中心对称、递增且两端靠近直线 $y=x$ 的曲线。
+
+
+% PKUTHU-1348 | PKU-2018-GRAD-MA-Q06 | independent proof; university original unverified
+\begin{taskbox}{北大2018考研数学分析·三角混合方程的唯一根计数与偏移渐近（Q06）}
+设 $F(x)=e^{-x}+\cos(2x)+x\sin x$。证明对每个正整数 $m$，方程 $F(x)=0$ 在 $((2m-1)\pi,(2m+1)\pi)$ 中恰有两根。按从小到大将这些根编号为 $x_1,x_2,\ldots$，并计算 $\lim_{k\to\infty}(-1)^k k(x_k-k\pi)$。
+\end{taskbox}
+\ans 令 $a=(2m-1)\pi$、$x=a+t$。则对 $0\le t\le\pi$，
+\[
+F(a+t)=e^{-a-t}+\cos(2t)-(a+t)\sin t.
+\]
+两端 $F(a),F(a+\pi)>0$；在 $[\pi/4,3\pi/4]$ 上
+\[
+F(a+t)\le e^{-\pi}+1-\pi/\sqrt2<0.
+\]
+而在 $(0,\pi/4)$ 上
+\[
+F'(a+t)=-e^{-a-t}-2\sin(2t)-\sin t-(a+t)\cos t<0;
+\]
+在 $(3\pi/4,\pi)$ 上
+\[
+F'(a+t)\ge(a+t)/\sqrt2-1-e^{-\pi}>0.
+\]
+所以在 $(a,a+\pi)$ 内恰有两根，分别位于 $(a,a+\pi/4)$ 和 $(a+3\pi/4,a+\pi)$。又在 $x\in[2m\pi,(2m+1)\pi]$ 上，
+\[
+F(x)=e^{-x}+1+\sin x(x-2\sin x)>0
+\]
+（因 $x\ge2\pi$、$\sin x\ge0$），故指定区间没有其他零点。
+
+上述定位保证奇数根 $x_{2m-1}$ 位于 $(2m-1)\pi$ 的右方且距离小于 $\pi/4$，偶数根 $x_{2m}$ 位于 $2m\pi$ 的左方且距离小于 $\pi/4$。在零点处
+\[
+x_k\sin x_k=-e^{-x_k}-\cos(2x_k),\quad
+|\sin x_k|\le(1+e^{-x_k})/x_k\to0.
+\]
+故 $\delta_k=x_k-k\pi\to0$，且 $x_k/k\to\pi$。由 $\sin x_k=(-1)^k\sin\delta_k$ 得
+\[
+(-1)^k k\delta_k=
+\frac{k}{x_k}\,\frac{x_k\sin x_k}{\sin\delta_k/\delta_k}
+\longrightarrow\boxed{-1/\pi}.
+\]
 
 \chapter{积分计算与积分判别}
 
@@ -8385,6 +8471,71 @@ a_n=\frac{2\alpha(-1)^n\sin(\pi\alpha)}{\pi(\alpha^2-n^2)}.\]
 \[\int_0^1\frac{\ln(1+rx)}x dx
 =\sum_{n=1}^\infty\frac{(-1)^{n-1}r^n}{n^2}.\]
 令 $r\uparrow1$，左侧由控制收敛定理趋于 $\int_0^1\ln(1+x)/x dx$，右侧由 $\sum1/n^2$ 一致支配趋于 $\sum(-1)^{n-1}/n^2$。再用 P01a，得到结论。
+
+% PKUTHU-1342 | PKU-2018-GRAD-MA-Q01b | independent proof; university original unverified
+\begin{taskbox}{北大2018考研数学分析·连续函数列积分的指数极限（Q01b）}
+设 $B_n=\int_0^1\frac{\sin(x^n)}{x^n}\,dx$，约定 $x=0$ 时被积函数取 $1$。证明
+\[
+\lim_{n\to\infty}B_n^n=
+\exp\left(\sum_{k=1}^\infty\frac{(-1)^k}{2k(2k+1)!}\right).
+\]
+\end{taskbox}
+\ans 由于 $\sin u/u$ 在 $[0,1]$ 上具有绝对一致收敛的幂级数，可逐项积分：
+\[
+B_n=1+\sum_{k=1}^\infty\frac{(-1)^k}{(2k+1)!(2kn+1)}.
+\]
+而 $n/(2kn+1)\le1/(2k)$，右端由绝对可和的 $\sum_{k\ge1}1/[2k(2k+1)!]$ 控制，因此允许交换 $n\to\infty$ 与无穷求和，得到
+\[
+n(B_n-1)\to c:=\sum_{k=1}^\infty\frac{(-1)^k}{2k(2k+1)!}.
+\]
+同时 $B_n-1=O(1/n)$，因 $B_n>0$，可使用 $\log(1+v)=v+O(v^2)$：
+\[
+n\log B_n=n(B_n-1)+O(n(B_n-1)^2)\to c.
+\]
+所以 $\boxed{B_n^n\to e^c}$。级数交换与对数展开的误差均已受控。
+
+
+% PKUTHU-1349 | PKU-2018-GRAD-MA-Q07 | independent proof; university original unverified
+\begin{taskbox}{北大2018考研数学分析·余弦调和级数的严格求和与零点发散（Q07）}
+设 $S(x)=\sum_{n=1}^\infty\cos(nx)/n$，$x\notin2\pi\mathbb Z$。求 $S(x)$，并证明 $x\to0$（$x\ne0$）时 $S(x)\to+\infty$。
+\end{taskbox}
+\ans 若 $x\notin2\pi\mathbb Z$，$\sum_{n=1}^Ne^{inx}$ 的部分和有界，故由 Dirichlet 判别法 $S(x)$ 收敛。对 $0<r<1$，对数幂级数绝对收敛，且
+\[
+\sum_{n=1}^\infty\frac{r^n\cos(nx)}n
+=\operatorname{Re}[-\log(1-re^{ix})]
+=-\tfrac12\log(1-2r\cos x+r^2).
+\]
+由 Abel 极限定理，左边在 $r\uparrow1$ 时趋于已收敛的 $S(x)$，故
+\[
+S(x)=-\tfrac12\log(2-2\cos x)
+=\boxed{-\log(2|\sin(x/2)|)}.
+\]
+又 $2|\sin(x/2)|/|x|\to1$，所以 $S(x)=-\log|x|+o(1)\to\boxed{+\infty}$。
+
+
+% PKUTHU-1350 | PKU-2018-GRAD-MA-Q08 | independent proof; university original unverified
+\begin{taskbox}{北大2018考研数学分析·凹函数生成的交错级数的零指数极限（Q08）}
+设 $f:[1,\infty)\to(0,\infty)$ 二次可导，$f''(x)\le0$，且 $f(x)\to+\infty$。证明对 $s>0$ 交错级数 $\sum_{n=1}^\infty(-1)^n/f(n)^s$ 收敛，求其 $s\downarrow0$ 时的极限。
+\end{taskbox}
+\ans 由凹性 $f'$ 不增。若某 $x_0$ 满足 $f'(x_0)\le0$，则 $f$ 在 $[x_0,\infty)$ 上不增，违背 $f(x)\to+\infty$，故 $f'>0$。从而 $a_j(s)=f(j)^{-s}$ 对每个 $s>0$ 单调趋零；Leibniz 判别法给出级数收敛。
+
+令 $h_s(t)=s f'(t)/f(t)^{s+1}\ge0$。因为 $f'$ 不增而 $f^{-(s+1)}$ 亦不增，$h_s$ 不增；因此
+\[
+c_j(s):=a_j(s)-a_{j+1}(s)=\int_j^{j+1}h_s(t)\,dt
+\]
+构成递减的非负数列。记 $U_s=\sum_{k\ge1}c_{2k-1}(s)$、$V_s=\sum_{k\ge1}c_{2k}(s)$。望远镜求和与交错级数估计分别给出
+\[
+U_s+V_s=\sum_{j\ge1}c_j(s)=a_1(s)\to1,
+\quad
+0\le U_s-V_s\le c_1(s)=f(1)^{-s}-f(2)^{-s}\to0.
+\]
+故 $U_s\to1/2$。原级数按相邻两项合并为
+\[
+\sum_{n=1}^\infty(-1)^na_n(s)
+=-\sum_{k\ge1}\bigl(a_{2k-1}(s)-a_{2k}(s)\bigr)=-U_s,
+\]
+所以所求极限为 $\boxed{-1/2}$。分组前已证明各个 $s>0$ 下的级数收敛。
+
 \chapter{多元函数与向量分析}
 
 % 106 entries in this chapter
@@ -11829,6 +11980,68 @@ f(x,y)=f(x,y)-f(1,y)-f(x,1)+f(1,1)
 \[\operatorname{div}F=\frac{2x}{b^2}+\frac{2y}{c^2}+\frac{2z}{a^2}.\]
 由 Gauss 定理，所求外向通量等于上述散度在椭球体内的积分。椭球关于三个坐标反射各自不变，而 $x,y,z$ 均分别为奇函数，所以三个体积分都为零，最终
 \[\boxed{I=0}.\]
+
+
+% PKUTHU-1345 | PKU-2018-GRAD-MA-Q03 | independent proof; university original unverified
+\begin{taskbox}{北大2018考研数学分析·梯度沿空间曲线的路径 Lipschitz 估计（Q03）}
+设分段 $C^1$ 曲线 $\gamma$ 连接 $A,B\in\mathbb R^3$，弧长为 $L$。若 $f\in C^1(U)$，$U$ 包含整条曲线，且沿 $\gamma$ 恒有 $\|\nabla f\|\le M$，证明 $|f(A)-f(B)|\le ML$。
+\end{taskbox}
+\ans 取分段 $C^1$ 参数 $\gamma:[a,b]\to U$，由链式法则、分段微积分基本定理和 Cauchy--Schwarz 不等式，
+\[
+\begin{aligned}
+|f(B)-f(A)|
+&=\left|\int_a^b\nabla f(\gamma(t))\cdot\gamma'(t)\,dt\right|\\
+&\le\int_a^b\|\nabla f(\gamma(t))\|\,\|\gamma'(t)\|\,dt\\
+&\le M\int_a^b\|\gamma'(t)\|\,dt
+=\boxed{ML}.
+\end{aligned}
+\]
+各光滑段端点的函数值相消，故允许对分段光滑曲线使用此推导。
+
+
+% PKUTHU-1346 | PKU-2018-GRAD-MA-Q04 | independent proof; university original unverified
+\begin{taskbox}{北大2018考研数学分析·圆盘缩放积分与 Hessian 的迹（Q04）}
+设 $f\in C^3$ 于原点附近，$D_R=\{(x,y):x^2+y^2\le R^2\}$。求
+\[
+\lim_{R\downarrow0}\frac1{R^4}\iint_{D_R}
+(f(x,y)-f(0,0))\,dx\,dy.
+\]
+\end{taskbox}
+\ans 在原点作二阶 Taylor 展开，
+\[
+f(x,y)-f(0,0)=f_x(0)x+f_y(0)y+
+\tfrac12 f_{xx}(0)x^2+f_{xy}(0)xy+\tfrac12f_{yy}(0)y^2+O(r^3),
+\quad r=\sqrt{x^2+y^2}.
+\]
+圆盘关于两个坐标反射对称，故一次项与 $xy$ 的积分消失。又由极坐标，
+\[
+\iint_{D_R}x^2\,dA=\iint_{D_R}y^2\,dA=\pi R^4/4,
+\qquad \iint_{D_R}O(r^3)\,dA=O(R^5).
+\]
+除以 $R^4$ 后取极限，得到
+\[
+\boxed{\frac{\pi}{8}\bigl(f_{xx}(0,0)+f_{yy}(0,0)\bigr)
+=\frac{\pi}{8}\Delta f(0,0)}.
+\]
+余项控制说明没有遗漏四阶量级上的贡献。
+
+
+% PKUTHU-1347 | PKU-2018-GRAD-MA-Q05 | independent proof; university original unverified
+\begin{taskbox}{北大2018考研数学分析·退化半正定 Hessian 下的局部极小值（Q05）}
+设 $f\in C^2$ 于原点附近，$\varphi$ 在 $0$ 处可导，$\varphi(0)=0$，并且在充分小的 $x$ 上有 $\nabla f(x,\varphi(x))=0$。已知 $H=D^2f(0,0)$ 是非零半正定矩阵。证明 $f$ 在原点取得局部极小值。
+\end{taskbox}
+\ans 因 $\varphi$ 在原点可导且 $\nabla f(x,\varphi(x))\equiv0$，对复合梯度在 $0$ 处求导得
+\[
+H(1,\varphi'(0))^{\mathsf T}=0.
+\]
+非零的 $2\times2$ 半正定对称矩阵有非零核向量，故此处 $\operatorname{rank}H=1$。必有 $H_{yy}>0$：否则半正定性迫使 $H_{xy}=0$，再由上式迫使 $H_{xx}=0$，与非零矛盾。
+
+由连续性可取一个足够小的矩形使 $f_{yy}>0$。以 $f_y(x,y)=0$ 和 $f_{yy}(0,0)>0$ 应用隐函数定理，得到过原点的唯一局部 $C^1$ 解曲线 $y=\psi(x)$。因 $\varphi(x)\to0$，它在小邻域内与 $\psi(x)$ 一致。沿此曲线，
+\[
+\frac d{dx}f(x,\psi(x))
+=f_x(x,\psi(x))+f_y(x,\psi(x))\psi'(x)=0,
+\]
+所以 $f(x,\psi(x))=f(0,0)$。固定 $x$ 时，$f_{yy}>0$ 说明 $y\mapsto f(x,y)$ 严格凸，且其在 $y=\psi(x)$ 处导数为零，故 $f(x,y)\ge f(x,\psi(x))=f(0,0)$。因此原点确为局部极小点。
 
 \chapter{常微分方程与递推方程}
 
