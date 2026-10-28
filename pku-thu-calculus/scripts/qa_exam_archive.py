@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Source-only QA for PKU/THU exam navigation and original practice imports.
+
+Does not validate mathematics or certify any third-party paper as an official scan.
+Run: python pku-thu-calculus/scripts/qa_exam_archive.py
+"""
+from pathlib import Path
+from collections import Counter
+import csv
+import json
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+EXAMS = ROOT / "exams" / "2007-2026"
+
+def rows(name):
+    with (EXAMS / name).open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+catalog = rows("catalog.csv")
+coverage = rows("coverage_2007_2026.csv")
+practice = rows("original_practice_index.csv")
+items = json.loads((ROOT / "meta" / "items.json").read_text(encoding="utf-8"))
+tex = (ROOT / "book" / "main.tex").read_text(encoding="utf-8")
+
+assert len(catalog) >= 36, "historical sources were lost"
+assert len({(r["school"], r["year"], r["course"], r["exam_type"], r["variant"], r["url"]) for r in catalog}) == len(catalog)
+assert all(2007 <= int(r["year"]) <= 2026 for r in catalog)
+assert all(r["url"].startswith("https://") for r in catalog)
+assert all(r["source_host"] != "official_university_original_certified" for r in catalog)
+assert {(r["year"], r["variant"]) for r in catalog if r["school"] == "PKU" and r["course"] == "高等数学D" and r["exam_type"] == "final" and r["year"] == "2022"} == {("2022", "A"), ("2022", "B")}
+
+assert len(coverage) == 300, "20 years x 5 tracks x 3 types required"
+cells = {(r["year"], r["school"], r["course"], r["exam_type"]) for r in coverage}
+assert len(cells) == 300, "duplicate coverage cells"
+assert {r["year"] for r in coverage} == {str(i) for i in range(2007, 2027)}
+assert {r["exam_type"] for r in coverage} == {"midterm", "final", "quiz"}
+assert len([r for r in coverage if r["exam_type"] == "quiz"]) == 100
+assert sum(int(r["located_source_count"]) for r in coverage) == len(catalog)
+assert all(r["coverage_status"] in {"indexed_university_course_material", "not_located_not_proof_absent"} for r in coverage)
+
+assert len(practice) >= 41, "original practice items dropped"
+assert len({r["record_id"] for r in practice}) == len(practice)
+counts = Counter(r["practice_exam_type"] for r in practice)
+assert counts["midterm"] >= 17 and counts["final"] >= 18 and counts["quiz"] >= 6
+by_id = {r["record_id"]: r for r in items}
+assert len(by_id) == len(items)
+for p in practice:
+    rec = by_id[p["record_id"]]
+    assert rec["source_id"] == p["source_id"]
+    assert rec["source_status"] == "original_training_not_university_exam"
+    assert rec["practice_exam_type"] == p["practice_exam_type"]
+    assert rec["official_exam"] is False
+    assert rec["chapter"] == p["chapter"]
+
+assert len(re.findall(r"\\chapter\{", tex)) == 13
+body = tex.split(r"\begin{document}", 1)[1].split(r"\end{document}", 1)[0]
+qn = len(re.findall(r"\\begin\{taskbox\}|\\problem\{HW", body))
+an = len(re.findall(r"\\ans\b|\\solution\b", body))
+assert qn == an == len(items), (qn, an, len(items))
+print(json.dumps({
+    "metadata_problems": len(items),
+    "tex_problems": qn,
+    "tex_solutions": an,
+    "historical_source_records": len(catalog),
+    "coverage_grid": len(coverage),
+    "original_practice": len(practice),
+    "practice_by_type": dict(counts),
+    "mathematics_review": "not performed by this script",
+    "pdf_compilation": "not performed by this script"
+}, ensure_ascii=False, indent=2))
