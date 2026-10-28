@@ -1397,7 +1397,7 @@ S_n&=\sum_{k=1}^{n}\left[f'(0)\frac{k}{n^2}+\frac{k}{n^2}\varepsilon\!\left(\fra
 
 \chapter{积分计算与积分判别}
 
-% 47 entries in this chapter
+% 51 entries in this chapter
 
 \problem{HW03-03}{调和分段求和}{求 $\displaystyle\lim_{n\to\infty}\left(\frac1n+\frac1{n+1}+\cdots+\frac1{2n}\right)$。}
 \solution 写成黎曼和
@@ -1863,6 +1863,80 @@ $Q>0$ 在整个实轴成立。
 \[
 \boxed{\int\left(1-\frac2x\right)^2e^x\,dx=e^x\left(1-\frac4x\right)+C}.
 \]
+
+\begin{taskbox}{北大 2017 秋·数学分析 I·作业 13·第 5 题(a)——参数根式积分}
+设 $a>0$，求 $\displaystyle\int\frac{\sqrt{x^2-a^2}}x\,dx$（$|x|>a$）。
+\end{taskbox}
+\ans 记 $y=\sqrt{x^2-a^2}$，则 $y'=x/y$ 且 $a^2+y^2=x^2$，所以
+\[
+\frac{d}{dx}\!\left(y-a\arctan\frac ya\right)
+=\frac xy-\frac{a^2}{x^2}\frac xy=\frac yx.
+\]
+因此在 $(-\infty,-a)$ 和 $(a,\infty)$ 的每一连通区间上，
+\[
+\boxed{\int\frac{\sqrt{x^2-a^2}}x\,dx
+=\sqrt{x^2-a^2}-a\arctan\!\frac{\sqrt{x^2-a^2}}a+C}.
+\]
+
+\begin{taskbox}{北大 2017 秋·数学分析 I·作业 13·第 7 题(c)——反正弦复合根式的积分}
+在 $x>0$ 时计算
+\[\int\arcsin\sqrt{\frac{x}{1+x}}\,dx.\]
+\end{taskbox}
+\ans 设 $\theta=\arcsin\sqrt{x/(1+x)}$。因 $0<\theta<\pi/2$，且
+\[
+\tan\theta=\frac{\sqrt{x/(1+x)}}{\sqrt{1-x/(1+x)}}=\sqrt x,
+\]
+故 $\theta=\arctan\sqrt x$。分部积分并令 $t=\sqrt x$：
+\[
+\begin{aligned}
+\int\arctan\sqrt x\,dx
+&=x\arctan\sqrt x-\int\frac{\sqrt x}{2(1+x)}\,dx\\
+&=x\arctan\sqrt x-\int\frac{t^2}{1+t^2}\,dt\\
+&=\boxed{(x+1)\arctan\sqrt x-\sqrt x+C}.
+\end{aligned}
+\]
+表达式在 $x=0$ 可连续延拓。
+
+\begin{taskbox}{北大 2017 秋·数学分析 I·作业 14·第 7 题(a)——倒数代换与反双曲函数}
+计算
+\[\int\frac{dx}{(x+1)\sqrt{x^2+4x+5}},\qquad x\ne-1.\]
+\end{taskbox}
+\ans 由于 $x^2+4x+5=(x+2)^2+1>0$，在不跨越 $-1$ 的区间上令
+$t=(x+1)^{-1}$、$\sigma=\operatorname{sgn}(x+1)$。于是
+\[
+x^2+4x+5=\frac{2t^2+2t+1}{t^2},\quad
+\frac{dx}{(x+1)\sqrt{x^2+4x+5}}
+=-\sigma\frac{dt}{\sqrt{2t^2+2t+1}}.
+\]
+令 $u=2t+1$，即得
+\[
+\boxed{-\frac{\operatorname{sgn}(x+1)}{\sqrt2}
+\operatorname{arsinh}\!\left(1+\frac2{x+1}\right)+C}.
+\]
+这里 $\operatorname{arsinh}u=\ln(u+\sqrt{u^2+1})$；两侧区间的 $C$ 独立。
+
+\begin{taskbox}{北大 2017 秋·数学分析 I·作业 14·第 7 题(b)——欧拉代换化简根式分母}
+求
+\[\int\frac{dx}{x+\sqrt{x^2+x+1}}\]
+并写出定义域。
+\end{taskbox}
+\ans 根式内 $x^2+x+1>0$，分母为零当且仅当 $x=-1$。设
+$y=x+\sqrt{x^2+x+1}$，则 $y>-1/2$、$y\ne0$，平方后解得
+\[
+x=\frac{y^2-1}{2y+1},\qquad
+dx=\frac{2(y^2+y+1)}{(2y+1)^2}\,dy.
+\]
+于是被积函数化为
+\[
+\frac{2(y^2+y+1)}{y(2y+1)^2}
+=\frac2y-\frac3{2y+1}-\frac3{(2y+1)^2}.
+\]
+逐项积分可得
+\[
+\boxed{2\ln|y|-\frac32\ln(2y+1)+\frac3{2(2y+1)}+C},
+\qquad y=x+\sqrt{x^2+x+1}.
+\]
+结果分别适用于 $(-\infty,-1)$ 与 $(-1,\infty)$。
 
 \chapter{定积分应用与几何}
 
