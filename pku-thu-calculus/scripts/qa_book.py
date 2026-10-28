@@ -263,5 +263,14 @@ _sample_ids = ["THU-A1-FINAL-SAMPLE-UNYEAR-" + key for key in _sample_keys]
 assert all(sum(x["source_id"] == sid for x in items) == 1 for sid in _sample_ids), "missing sample tasks"
 assert all(next(x for x in items if x["source_id"] == sid)["source_status"] == "independent_solution_from_third_party_sample_PDF" for sid in _sample_ids), "sample improperly marked official"
 
+
+# 2021-06-10 THU review-handout insertions (third-party archived teaching handout, not official exam).
+_handout_keys = ["Q01","Q02","Q03","Q04","Q05","Q06a","Q06b","Q07a","Q07b","Q08","Q09","Q10","Q11","Q12","Q13","Q14","Q15","Q16","Q17","Q19","Q22"]
+assert len(_handout_keys) == 21
+assert all(sum(x["source_id"] == "THU-LECTURE-20210610-" + k for x in items) == 1 for k in _handout_keys)
+assert all(next(x for x in items if x["source_id"] == "THU-LECTURE-20210610-" + k)["source_status"] == "third_party_archived_teaching_handout_independently_solved" for k in _handout_keys)
+assert any(z["source_id"] == "THU-LECTURE-20210610-Q21" for x in items if x["source_id"] == "THU-2008-MULTI-FINAL-FOLK-Q02" for z in x.get("also_found_in_other_sources", []))
+assert not any(x["source_id"] in ["THU-LECTURE-20210610-Q18", "THU-LECTURE-20210610-Q20", "THU-LECTURE-20210610-Q21", "THU-LECTURE-20210610-Q23"] for x in items)
+
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))

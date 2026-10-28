@@ -11600,6 +11600,236 @@ Gauss 散度定理给出
 \ans 令 $v(x,y)=u(x,y)-(x^2+y^2)$。由于 $\Delta(x^2+y^2)=4$，有 $\Delta v=0$；单位圆周上 $v=4-1=3$。由调和函数的圆周平均值定理，
 \[v(0,0)=\frac1{2\pi}\int_0^{2\pi}v(\cos t,\sin t)dt=3.\]
 而原点处 $x^2+y^2=0$，所以 $\boxed{u(0,0)=3}$。
+
+% June 10, 2021 THU calculus review handout; third-party archival copy, not an exam.
+
+% PKUTHU-1320 | THU-LECTURE-20210610-Q01 | verified handout page 1; independent solution
+\begin{taskbox}{清华2021微积分讲座·对称区域上的两个重积分大小（Q01）}
+设 $D=\{(x,y):x^2+y^2\le1,\ y\ge0\}$，比较
+\[
+I_+=\iint_D(x+y)^2\,dA,\qquad I_-=\iint_D(x-y)^2\,dA.
+\]
+\end{taskbox}
+\ans 相减得 $I_+-I_-=4\iint_Dxy\,dA$。在反射 $(x,y)\mapsto(-x,y)$ 下，$D$ 不变而 $xy$ 变号；被积函数连续，故积分为零。因此 $\boxed{I_+=I_-}$。该结论并不需要分别计算两个积分。
+
+% PKUTHU-1321 | THU-LECTURE-20210610-Q02 | verified handout page 1; independent solution
+\begin{taskbox}{清华2021微积分讲座·半球和第一卦限积分的对称关系（Q02）}
+令 $\Omega_1=\{x^2+y^2+z^2\le1,\ z\ge0\}$，$\Omega_2=\Omega_1\cap\{x\ge0,y\ge0\}$。在 $x,y,z,xyz$ 四种被积函数中，确定哪一种满足 $\iiint_{\Omega_1}h\,dV=4\iiint_{\Omega_2}h\,dV$。
+\end{taskbox}
+\ans 对 $h=z$，在 $x$、$y$ 两个坐标反射下 $h$ 均保持不变；上半球被两个坐标平面分为四个全等体积区域，因此
+\[\boxed{\iiint_{\Omega_1}z\,dV=4\iiint_{\Omega_2}z\,dV}.\]
+若 $h=x$ 或 $h=y$，左侧为零但右侧严格为正；若 $h=xyz$，左侧为零，第一卦限中的积分却严格为正。因此仅 $z$ 满足所述关系。
+
+% PKUTHU-1322 | THU-LECTURE-20210610-Q03 | verified handout page 1; independent solution
+\begin{taskbox}{清华2021微积分讲座·分段径向函数在三角域上的二重积分（Q03）}
+设 $D=\{x,y\ge0:x+y\le2\}$，且 $f=1$（$x+y\le1$）、$f=1/\sqrt{x^2+y^2}$（$1<x+y\le2$）。计算 $\iint_Df\,dA$。
+\end{taskbox}
+\ans 内三角形 $x+y\le1$ 的积分为其面积 $1/2$。在其余区域取 $x=r\cos\theta,y=r\sin\theta$，$0\le\theta\le\pi/2$，令 $h(\theta)=\cos\theta+\sin\theta$。两条边对应 $r=1/h,2/h$；于是该区域积分为
+\[\int_0^{\pi/2}\int_{1/h}^{2/h}\frac1r r\,dr\,d\theta
+=\int_0^{\pi/2}\frac{d\theta}{\cos\theta+\sin\theta}
+=\sqrt2\ln(1+\sqrt2).\]
+最后一步使用 $\cos\theta+\sin\theta=\sqrt2\cos(\theta-\pi/4)$ 并积分 $\sec$。所以答案是
+\[\boxed{\frac12+\sqrt2\ln(1+\sqrt2)}.\]
+分段交界线面积为零，不影响积分。
+
+% PKUTHU-1323 | THU-LECTURE-20210610-Q04 | verified handout page 1; independent solution
+\begin{taskbox}{清华2021微积分讲座·抛物面与圆锥曲面之间的直角坐标积分限（Q04）}
+区域 $\Omega$ 由下侧 $z=x^2+y^2$ 与上侧 $z=2-\sqrt{x^2+y^2}$ 围成。把 $\iiint_\Omega f(x,y,z)\,dV$ 写成先 $z$ 后 $y$ 最后 $x$ 的累次积分。
+\end{taskbox}
+\ans 令 $r=\sqrt{x^2+y^2}\ge0$。两曲面相交满足 $r^2=2-r$，故 $r=1$（另根 $-2$ 不在定义域内），投影是单位圆盘。因而精确的积分限为
+\[\boxed{\int_{-1}^{1}\int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}
+\int_{x^2+y^2}^{\,2-\sqrt{x^2+y^2}}
+f(x,y,z)\,dz\,dy\,dx}.\]
+对 $0\le r\le1$，上下限确有 $r^2\le2-r$。
+
+% PKUTHU-1324 | THU-LECTURE-20210610-Q05 | verified handout page 1; independent solution
+\begin{taskbox}{清华2021微积分讲座·具有可积端点奇性的三重累次积分（Q05）}
+求
+\[\int_0^1 dx\int_0^xdy\int_0^y\frac{\cos z}{1-z}\,dz.\]
+\end{taskbox}
+\ans 原积分区域为 $0\le z\le y\le x\le1$。虽然 $z=1$ 处表达式有奇性，但交换积分次序后可直接检验绝对可积性：
+\[\int_0^1\left|\frac{\cos z}{1-z}\right|
+\left(\int_z^1dx\int_z^xdy\right)dz
+=\frac12\int_0^1(1-z)|\cos z|\,dz<\infty.\]
+更直接地，固定 $z$ 时 $(x,y)$ 的截面面积为 $(1-z)^2/2$。于是
+\[I=\frac12\int_0^1(1-z)\cos z\,dz
+=\boxed{\frac{1-\cos1}{2}}.\]
+
+% PKUTHU-1325 | THU-LECTURE-20210610-Q06a | verified handout page 1; independent solution
+\begin{taskbox}{清华2021微积分讲座·四面体积分的第一种顺序变换（Q06a）}
+给定 $\Omega=\{x,y\ge0,\ x+y\le1,\ 0\le z\le x+y\}$。将 $\iiint_\Omega f\,dV$ 写成先对 $y$ 积分、再 $x$、最后 $z$ 的表达式。
+\end{taskbox}
+\ans 固定 $z\in[0,1]$，投影条件是 $x,y\ge0$、$x+y\in[z,1]$。当 $0\le x\le z$，$z-x\le y\le1-x$；当 $z\le x\le1$，$0\le y\le1-x$。因此
+\[
+\boxed{\int_0^1\!\left[
+\int_0^z\!\int_{z-x}^{1-x}f(x,y,z)\,dy\,dx+
+\int_z^1\!\int_0^{1-x}f(x,y,z)\,dy\,dx
+\right]dz}.
+\]
+两部分除共有边界外不重叠，恰好覆盖原区域。
+
+% PKUTHU-1326 | THU-LECTURE-20210610-Q06b | verified handout page 1; independent solution
+\begin{taskbox}{清华2021微积分讲座·四面体积分的第二种顺序变换（Q06b）}
+仍令 $\Omega=\{x,y\ge0,\ x+y\le1,\ 0\le z\le x+y\}$。将 $\iiint_\Omega f\,dV$ 写成先对 $x$、再 $z$、最后 $y$ 的表达式。
+\end{taskbox}
+\ans 固定 $0\le y\le1$，有 $0\le z\le1$。当 $0\le z\le y$，$x\in[0,1-y]$；当 $y\le z\le1$，$x\in[z-y,1-y]$。所以
+\[
+\boxed{\int_0^1\!\left[
+\int_0^y\!\int_0^{1-y} f(x,y,z)\,dx\,dz+
+\int_y^1\!\int_{z-y}^{1-y} f(x,y,z)\,dx\,dz
+\right]dy}.
+\]
+上下限逐一满足 $x+y\le1$ 及 $z\le x+y$。
+
+% PKUTHU-1327 | THU-LECTURE-20210610-Q07a | verified handout page 2; independent solution
+\begin{taskbox}{清华2021微积分讲座·平移单位球内的三重积分（Q07a）}
+计算 $\iiint_\Omega(x+z)\,dV$，其中 $\Omega=\{x^2+y^2+z^2\le2z\}$。
+\end{taskbox}
+\ans 配方得 $x^2+y^2+(z-1)^2\le1$，即以 $(0,0,1)$ 为中心的单位球。奇对称性给出 $\iiint_\Omega x\,dV=0$；令 $u=z-1$，则 $\iiint_\Omega u\,dV=0$。故
+\[\iiint_\Omega z\,dV=\operatorname{Vol}(\Omega)=\frac{4\pi}{3},\qquad
+\boxed{\iiint_\Omega(x+z)\,dV=\frac{4\pi}{3}}.\]
+
+% PKUTHU-1328 | THU-LECTURE-20210610-Q07b | verified handout page 2; independent solution
+\begin{taskbox}{清华2021微积分讲座·轴线倾斜的圆锥体形心（Q07b）}
+区域 $\Omega$ 由锥面 $x^2+(y-z)^2=(1-z)^2$（$0\le z\le1$）及平面 $z=0$ 围成。求其均匀密度形心。
+\end{taskbox}
+\ans 固定高度 $z$，截面是圆盘 $x^2+(y-z)^2\le(1-z)^2$，其面积为 $A(z)=\pi(1-z)^2$，截面中心为 $(0,z,z)$。因对称性 $\bar x=0$，体积
+\[V=\pi\int_0^1(1-z)^2\,dz=\frac{\pi}{3}.\]
+按截面的质心积分，
+\[\bar z=\frac{\pi\int_0^1z(1-z)^2\,dz}{V}
+=\frac{\pi/12}{\pi/3}=\frac14,\qquad \bar y=\bar z,\]
+故 $\boxed{(\bar x,\bar y,\bar z)=(0,\frac14,\frac14)}$。
+
+% PKUTHU-1329 | THU-LECTURE-20210610-Q08 | verified handout page 2; independent solution
+\begin{taskbox}{清华2021微积分讲座·混合偏导界推出双重积分的最优估计（Q08）}
+设 $f\in C^2([0,1]^2)$、$f(1,y)=0$、$f_x(x,1)=0$，且 $|f_{xy}(x,y)|\le1$。证明
+\[\left|\int_0^1\int_0^1 f(x,y)\,dx\,dy\right|\le\frac14,\]
+并说明常数是否可达。
+\end{taskbox}
+\ans 由 $f_x(x,1)=0$ 和 $f(1,1)=0$，可知 $f(x,1)\equiv0$。重复使用微积分基本定理：
+\[
+f(x,y)=f(x,y)-f(1,y)-f(x,1)+f(1,1)
+=\int_x^1\int_y^1 f_{xy}(s,t)\,dt\,ds.
+\]
+于是 $|f(x,y)|\le(1-x)(1-y)$，再积分得到
+\[
+\left|\iint_{[0,1]^2}f\,dA\right|
+\le\int_0^1(1-x)dx\int_0^1(1-y)dy=\boxed{\frac14}.
+\]
+取 $f(x,y)=(1-x)(1-y)$ 满足全部条件且积分恰为 $1/4$，故常数最优。
+
+% PKUTHU-1330 | THU-LECTURE-20210610-Q09 | verified handout page 2; independent solution
+\begin{taskbox}{清华2021微积分讲座·偏心单位圆上的第一类线积分（Q09）}
+设 $L:x^2+(y-1)^2=1$，计算
+\[\oint_L\bigl[(x+\sqrt y)\sqrt{x^2+y^2}+x^2+y^2\bigr]\,ds.\]
+\end{taskbox}
+\ans 在 $L$ 上恒有 $x^2+y^2=2y$ 且 $y\ge0$。因此 $\sqrt y\sqrt{x^2+y^2}=\sqrt2\,y$。另项 $x\sqrt{2y}$ 在关于 $y$ 轴对称的圆上积分为零。故
+\[I=(2+\sqrt2)\oint_L y\,ds.\]
+取参数 $x=\cos t,y=1+\sin t$，$ds=dt$，得 $\oint_Ly\,ds=\int_0^{2\pi}(1+\sin t)\,dt=2\pi$。因此
+\[\boxed{I=2\pi(2+\sqrt2)}.\]
+
+% PKUTHU-1331 | THU-LECTURE-20210610-Q10 | verified handout page 2; independent solution
+\begin{taskbox}{清华2021微积分讲座·空间大圆上的坐标平方弧长积分（Q10）}
+令 $C$ 是球面 $x^2+y^2+z^2=1$ 与平面 $x+y+z=0$ 的交圆。计算 $\oint_C x^2\,ds$。
+\end{taskbox}
+\ans 交圆是半径 $1$ 的大圆，单位法向量 $n=(1,1,1)/\sqrt3$。取其所在平面的一组正交单位基 $u,v$，参数化 $r(t)=u\cos t+v\sin t$；$ds=dt$。于是
+\[\oint_Cx^2\,ds=\pi(u_x^2+v_x^2).\]
+由正交基完备性 $u_x^2+v_x^2=1-n_x^2=2/3$，得到
+\[\boxed{\oint_Cx^2\,ds=\frac{2\pi}{3}}.\]
+
+% PKUTHU-1332 | THU-LECTURE-20210610-Q11 | verified handout page 2; independent solution
+\begin{taskbox}{清华2021微积分讲座·对数曲线的变密度质量（Q11）}
+曲线 $y=\ln x$（$1\le x\le e$）的线密度为 $\rho(x)=x$。求其质量。
+\end{taskbox}
+\ans 弧长元 $ds=\sqrt{1+(1/x)^2}\,dx$，故
+\[M=\int_1^ex\sqrt{1+x^{-2}}\,dx=\int_1^e\sqrt{1+x^2}\,dx.\]
+由积分公式
+\[\int\sqrt{1+x^2}\,dx=
+\frac12\left[x\sqrt{1+x^2}+\ln(x+\sqrt{1+x^2})\right]+C,\]
+得到
+\[\boxed{M=\frac12\left(e\sqrt{1+e^2}-\sqrt2+
+\ln\frac{e+\sqrt{1+e^2}}{1+\sqrt2}\right)}.\]
+
+% PKUTHU-1333 | THU-LECTURE-20210610-Q12 | verified handout page 2; independent solution
+\begin{taskbox}{清华2021微积分讲座·上半球的对称曲面积分（Q12）}
+取上半单位球面 $\Sigma:x^2+y^2+z^2=1,\ z\ge0$。计算 $\iint_\Sigma(x+y+z)\,dS$。
+\end{taskbox}
+\ans 关于 $x\mapsto-x$ 及 $y\mapsto-y$ 的对称性使 $\iint_\Sigma x\,dS=\iint_\Sigma y\,dS=0$。用球坐标
+\[x=\sin\theta\cos\phi,\ y=\sin\theta\sin\phi,\ z=\cos\theta,\quad dS=\sin\theta\,d\theta\,d\phi\]
+（$0\le\theta\le\pi/2,0\le\phi\le2\pi$），可得
+\[\iint_\Sigma z\,dS=2\pi\int_0^{\pi/2}\sin\theta\cos\theta\,d\theta=\boxed{\pi}.\]
+
+% PKUTHU-1334 | THU-LECTURE-20210610-Q13 | verified handout page 2; independent solution
+\begin{taskbox}{清华2021微积分讲座·截取圆柱侧面的曲面面积（Q13）}
+求圆柱 $x^2+y^2=1$ 位于 $z=0$ 与 $z=x+2$ 两平面之间的侧面积。
+\end{taskbox}
+\ans 在圆柱上令 $x=\cos t,y=\sin t$，则截取的高度为 $h(t)=2+\cos t>0$。圆柱半径为 $1$，弧长元 $ds=dt$，侧面积
+\[S=\int_0^{2\pi}h(t)\,dt=\int_0^{2\pi}(2+\cos t)\,dt=\boxed{4\pi}.\]
+
+% PKUTHU-1335 | THU-LECTURE-20210610-Q14 | verified handout page 2; independent solution
+\begin{taskbox}{清华2021微积分讲座·球面第一卦限上的高次单项式积分（Q14）}
+设 $S=\{x^2+y^2+z^2=a^2,\ x,y,z\ge0\}$，$a>0$。求
+\[\iint_S xyz(y^2z^2+z^2x^2+x^2y^2)\,dS.\]
+\end{taskbox}
+\ans 三项由球面的坐标置换对称性积分相等。以 $x=a\sin\theta\cos\phi$、$y=a\sin\theta\sin\phi$、$z=a\cos\theta$ 参数化第一卦限（两个角均在 $[0,\pi/2]$），且 $dS=a^2\sin\theta\,d\theta d\phi$。取其中一项 $x^3yz^3$：
+\[
+\iint_Sx^3yz^3\,dS
+=a^9\int_0^{\pi/2}\sin^5\theta\cos^3\theta\,d\theta
+\int_0^{\pi/2}\cos^3\phi\sin\phi\,d\phi.
+\]
+两个积分分别为 $1/24$、$1/4$，故一项为 $a^9/96$。三项总和
+\[\boxed{\frac{a^9}{32}}.\]
+
+% PKUTHU-1336 | THU-LECTURE-20210610-Q15 | verified handout page 2; independent solution
+\begin{taskbox}{清华2021微积分讲座·球面上的一维投影积分恒等式（Q15）}
+设 $f$ 在 $[-R,R]$ 上连续，$R=\sqrt{a^2+b^2+c^2}$。对单位球面 $S:x^2+y^2+z^2=1$ 证明
+\[\iint_S f(ax+by+cz)\,dS=2\pi\int_{-1}^{1} f(Rt)\,dt.\]
+\end{taskbox}
+\ans 若 $R=0$，左右均为 $4\pi f(0)$。若 $R>0$，取正交旋转使新坐标的 $z'$ 轴指向向量 $(a,b,c)$，则 $ax+by+cz=Rz'$。球面的面积元在旋转下不变。以 $z'=\cos\theta$ 和方位角 $\phi$ 参数化，
+\[\iint_S f(Rz')\,dS=\int_0^{2\pi}\int_0^\pi f(R\cos\theta)\sin\theta\,d\theta\,d\phi
+=2\pi\int_{-1}^1 f(Rt)\,dt,\]
+其中最后一步令 $t=\cos\theta$。
+
+% PKUTHU-1337 | THU-LECTURE-20210610-Q16 | verified handout page 2; independent solution
+\begin{taskbox}{清华2021微积分讲座·椭圆绕原点的微分形式环流（Q16）}
+沿椭圆 $L:x^2/4+y^2=1$ 逆时针积分，求
+\[\oint_L\frac{x\,dy-y\,dx}{x^2+y^2}.\]
+\end{taskbox}
+\ans 曲线不经过原点，可参数化为 $x=2\cos t,y=\sin t$（$0\le t\le2\pi$）。更本质地，沿任意绕原点一次的逆时针简单闭曲线，$(x\,dy-y\,dx)/(x^2+y^2)=d\arg(x+iy)$ 的积分等于辐角总变化 $2\pi$。椭圆包围原点一次，故 $\boxed{2\pi}$。亦可在上述参数式中直接积分以作验证。
+
+% PKUTHU-1338 | THU-LECTURE-20210610-Q17 | verified handout page 2; independent solution
+\begin{taskbox}{清华2021微积分讲座·外法向量的固定方向分量积分（Q17）}
+设 $L$ 为分段 $C^1$ 的平面简单闭曲线，外单位法向为 $n$。证明 $\oint_L n_y\,ds=0$，其中 $n_y$ 是外法线与正 $y$ 轴单位方向的内积。
+\end{taskbox}
+\ans 令 $D$ 为 $L$ 围成的有界区域，并取常向量场 $F=(0,1)$。其散度 $\operatorname{div}F=0$。二维散度定理给出
+\[\oint_Ln_y\,ds=\oint_LF\cdot n\,ds=\iint_D\operatorname{div}F\,dA=0.\]
+这也是讲座题中 $\oint_L\cos(\mathbf e_y,n)\,ds=0$ 的严格含义。
+
+% PKUTHU-1339 | THU-LECTURE-20210610-Q19 | verified handout page 3; independent solution
+\begin{taskbox}{清华2021微积分讲座·零边界函数的负定 Laplace 型双重积分（Q19）}
+设 $D=\{x^2+y^2\le1\}$，$f\in C^2(D)$ 且 $f=0$ 于 $\partial D$。证明
+\[\iint_Df(x,y)\bigl(f_{xx}(x,y)+f_{yy}(x,y)\bigr)\,dA\le0.\]
+\end{taskbox}
+\ans 由 Green 第一恒等式
+\[\iint_D f\Delta f\,dA=
+\int_{\partial D}f\,\frac{\partial f}{\partial n}\,ds-\iint_D|\nabla f|^2\,dA.
+\]
+由于 $f|_{\partial D}=0$，边界项为零。因此
+\[\boxed{\iint_D f\Delta f\,dA=-\iint_D(f_x^2+f_y^2)\,dA\le0}.\]
+若等号成立，则 $\nabla f\equiv0$，再用边界值可知 $f\equiv0$。
+
+% PKUTHU-1340 | THU-LECTURE-20210610-Q22 | verified handout page 3; independent solution
+\begin{taskbox}{清华2021微积分讲座·椭球外法向通量的奇函数抵消（Q22）}
+设 $\Sigma:x^2/a^2+y^2/b^2+z^2/c^2=1$，$a,b,c>0$，外侧定向。计算
+\[\iint_\Sigma\left(\frac{x^2}{b^2}\,dy\wedge dz+
+\frac{y^2}{c^2}\,dz\wedge dx+
+\frac{z^2}{a^2}\,dx\wedge dy\right).\]
+\end{taskbox}
+\ans 令向量场 $F=(x^2/b^2,y^2/c^2,z^2/a^2)$，则
+\[\operatorname{div}F=\frac{2x}{b^2}+\frac{2y}{c^2}+\frac{2z}{a^2}.\]
+由 Gauss 定理，所求外向通量等于上述散度在椭球体内的积分。椭球关于三个坐标反射各自不变，而 $x,y,z$ 均分别为奇函数，所以三个体积分都为零，最终
+\[\boxed{I=0}.\]
+
 \chapter{常微分方程与递推方程}
 
 % 27 entries in this chapter
