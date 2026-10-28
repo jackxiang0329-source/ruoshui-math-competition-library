@@ -3,6 +3,7 @@
 from pathlib import Path
 import re
 import json
+import csv
 import argparse
 import subprocess
 
@@ -316,6 +317,19 @@ assert all("original_question_erratum" in next(x for x in items if x["source_id"
 assert all(isinstance(next(x for x in items if x["source_id"] == "THU-2020-HC1-FINAL-" + key).get("page_index"), int) for key in _thu2020final_keys)
 assert not re.search(r"\\begin\{taskbox\}\{清华2020《高等微积分1》期末·[^\n]+\n[12]\n\\end\{taskbox\}", body), "THU 2020 question text accidentally replaced with page number"
 
+
+
+# File-level discovery is a different metric from complete-source transcriptions.
+catalog_csv = root / "exams" / "2019-2025" / "thu_github_manifest.csv"
+with catalog_csv.open(encoding="utf-8", newline="") as fh:
+    source_rows = list(csv.DictReader(fh))
+assert len(source_rows) == 72, "Tsinghua source PDF inventory changed"
+assert len({row["source_path"] for row in source_rows}) == 72, "Duplicate source path"
+assert all(row["latex_complete_verified"] == "false" for row in source_rows), "Do not silently promote sources to full transcriptions"
+a_rows = [row for row in source_rows if "/微积分A/" in row["source_path"]]
+h_rows = [row for row in source_rows if "/高等微积分/" in row["source_path"]]
+assert len(a_rows) == 39 and len(h_rows) == 33, (len(a_rows), len(h_rows))
+assert len([row for row in a_rows if int(row["year_start"]) >= 2019]) == 38
 
 # 2026-10-28: semantic placement checks for revised original-practice chapters.
 _topic_moves = {"1395":8,"1428":11,"1456":10,"1462":10,"1501":7,"1482":3,"1466":8,"1492":13,"1493":13,"1478":8,"1479":8}
