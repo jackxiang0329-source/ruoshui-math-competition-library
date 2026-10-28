@@ -1400,6 +1400,23 @@ $L(c+L)=c(1+L)$，即 $L^2=c$；由于 $L>0$，有 $\boxed{L=\sqrt c}$。
 \[\boxed{|S-x_n|\le1/n}.\]
 这是严格的余项控制，而非单凭图像或数值计算判断收敛。
 
+
+% 2026-10-28 original practice; not PKU/THU original exam
+\begin{taskbox}{原创复习训练 · 调和差的二阶渐近 · PKUTHU-1388（非学校真题）}
+求 $\lim_{n\to\infty}n(H_{2n}-H_n-\log2)$，其中 $H_n=\sum_{k=1}^n1/k$。
+\end{taskbox}
+\ans 令 $f(t)=(1+t)^{-1}$。有 $H_{2n}-H_n=n^{-1}\sum_{k=1}^nf(k/n)$，且 $\int_0^1f=\log2$。由于 $f\in C^2[0,1]$，梯形公式逐段相加得
+\[\frac1n\sum_{k=1}^nf(k/n)=\int_0^1f(t)\,dt+\frac{f(1)-f(0)}{2n}+O(n^{-2}).\]
+故所求极限为 $\boxed{-1/4}$。
+
+\begin{taskbox}{原创复习训练 · 压缩映射的误差界 · PKUTHU-1405（非学校真题）}
+给定 $x_1\in[0,2]$，$x_{n+1}=\sqrt{2+x_n}$。证明收敛并给出显式误差界。
+\end{taskbox}
+\ans $T(x)=\sqrt{2+x}$ 将 $[0,2]$ 映入自身。对 $x,y\in[0,2]$，
+\[|T(x)-T(y)|=\frac{|x-y|}{\sqrt{2+x}+\sqrt{2+y}}\le\frac{|x-y|}{2\sqrt2}.\]
+由压缩映射定理唯一不动点为 $2$，而且
+\[\boxed{|x_n-2|\le(2\sqrt2)^{-(n-1)}|x_1-2|}.\]
+
 \chapter{函数极限与连续性}
 
 % 53 entries in this chapter
@@ -3756,6 +3773,15 @@ Leibniz 法则给出
 \[h(x)=\frac\pi4-\frac12\arcsin x.\]
 求导得
 \[\boxed{h'(x)=-\frac1{2\sqrt{1-x^2}}},\qquad-1<x<1.\]
+
+% 2026-10-28 original practice; not PKU/THU original exam
+\begin{taskbox}{原创复习训练 · 振荡函数三种光滑性阈值 · PKUTHU-1390（非学校真题）}
+令 $f_\alpha(0)=0$，$f_\alpha(x)=|x|^\alpha\sin(1/x)$（$x\ne0$）。确定在0连续、可导及导数连续的充要条件。
+\end{taskbox}
+\ans 利用 $|\sin|\le1$ 与使 $\sin(1/x)=1$ 的子列，连续当且仅当 $\alpha>0$。差商为 $|x|^\alpha\sin(1/x)/x$，故可导当且仅当 $\alpha>1$，此时 $f'_\alpha(0)=0$。对 $x\ne0$，
+\[f'_\alpha(x)=\alpha|x|^{\alpha-1}\operatorname{sgn}(x)\sin(1/x)-|x|^{\alpha-2}\cos(1/x).\]
+若 $\alpha>2$ 两项均趋0；若 $1<\alpha\le2$，取 $\sin(1/x)=0,\cos(1/x)=1$ 的子列可知不连续。答案依次为 $\boxed{\alpha>0,\ \alpha>1,\ \alpha>2}$。
+
 \chapter{微分中值定理与不等式}
 
 % 20 entries in this chapter
@@ -4132,6 +4158,17 @@ f(x+h)=f(x)+hf'(x)+\frac{h^2}{2}f''(\xi).
 这个上界对任意 $h>0$ 成立，令 $h\downarrow0$，得到 $\limsup_{x\to\infty}|f'(x)|=0$。故
 \[\boxed{\lim_{x\to+\infty}f'(x)=0}.\]
 证明没有将函数极限与求导运算直接交换；关键在于二阶导数的一致界给出了可控的 Taylor 余项。
+
+
+% 2026-10-28 original practice; not PKU/THU original exam
+\begin{taskbox}{原创复习训练 · 对数余项的双边控制 · PKUTHU-1391（非学校真题）}
+证明对所有 $x\ge0$，
+\[\frac{x^2}{2(1+x)}\le x-\log(1+x)\le\frac{x^2}{2},\]
+并求等号条件。
+\end{taskbox}
+\ans 恒等式 $x-\log(1+x)=\int_0^x\frac{t}{1+t}\,dt$ 与
+\[\frac{t}{1+x}\le\frac{t}{1+t}\le t\qquad(0\le t\le x)\]
+积分后即得所求。当 $x>0$，两个被积比较在 $t\in(0,x)$ 均严格，故两边等号只在 $x=0$ 时成立。
 
 \chapter{泰勒公式与渐近估计}
 
@@ -5703,6 +5740,15 @@ f(t)\ge f(b)+m(t-b)\to+\infty\quad(t\to+\infty),\]
 \[\frac{f(a)-f(t)}{a-t}\le m<0,\qquad
 f(t)\ge f(a)-m(a-t)\to+\infty\quad(t\to-\infty),\]
 也矛盾。故任意两个点函数值相同，$\boxed{f\text{ 为常数}}$。此处必须利用定义域是整条实轴；若只在有界区间，结论不成立。
+
+% 2026-10-28 original practice; not PKU/THU original exam
+\begin{taskbox}{原创复习训练 · 球面三元积的极值 · PKUTHU-1398（非学校真题）}
+当 $x^2+y^2+z^2=1$ 时求 $xyz$ 最大和最小值及全部等号点。
+\end{taskbox}
+\ans 由算术—几何平均不等式
+\[|xyz|^{2/3}\le(x^2+y^2+z^2)/3=1/3.\]
+所以最大值为 $\boxed{1/(3\sqrt3)}$，最小值为 $\boxed{-1/(3\sqrt3)}$。等号当且仅当 $|x|=|y|=|z|=1/\sqrt3$；最大值对应负号数偶数，最小值对应负号数奇数。
+
 \chapter{积分计算与积分判别}
 
 % 88 entries in this chapter
@@ -7319,6 +7365,20 @@ I&=\int_0^{\pi/6}t\,dt+
 \end{aligned}
 \]
 端点 $x=1$ 的表面奇性为可积型，换元后上述连续被积函数也保证收敛。
+
+% 2026-10-28 original practice; not PKU/THU original exam
+\begin{taskbox}{原创复习训练 · Frullani 指数参数积分 · PKUTHU-1394（非学校真题）}
+对 $a,b>0$，证明 $\int_0^\infty(e^{-ax}-e^{-bx})/x\,dx$ 绝对收敛并求值。
+\end{taskbox}
+\ans 零附近由均值定理得 $|e^{-ax}-e^{-bx}|\le|a-b|x$，无穷远处由 $(e^{-ax}+e^{-bx})/x$ 支配，故绝对收敛。记积分为 $F(b)$；在任意 $b\in[b_0,b_1]\subset(0,\infty)$ 上，参数导数 $e^{-bx}$ 由 $e^{-b_0x}$ 支配，因此
+\[F'(b)=\int_0^\infty e^{-bx}\,dx=1/b.\]
+又 $F(a)=0$，所以 $\boxed{F(b)=\log(b/a)}$。
+
+\begin{taskbox}{原创复习训练 · 带对数的广义参数积分 · PKUTHU-1403（非学校真题）}
+求 $I(a)=\int_0^1x^a\log x\,dx$ 的收敛范围和值。
+\end{taskbox}
+\ans 换元 $x=e^{-t}$ 得 $I(a)=-\int_0^\infty t e^{-(a+1)t}\,dt$。该积分有限当且仅当 $a>-1$，此时分部积分得 $\boxed{I(a)=-(a+1)^{-2}}$；$a\le-1$ 时向 $-\infty$ 发散。
+
 \chapter{定积分应用与几何}
 
 % 16 entries in this chapter
@@ -7777,6 +7837,20 @@ S&=2\pi\sqrt2\int_{\pi/4}^{3\pi/4}(-1+\sqrt2\sin t)\,dt
 \[S=2\sqrt2\pi\int_0^{\pi/2}e^{2t}\sin t\,dt.\]
 由于 $\int e^{2t}\sin t\,dt=e^{2t}(2\sin t-\cos t)/5$，故
 \[\boxed{S=\frac{2\sqrt2\pi}{5}(2e^\pi+1)}.\]
+
+
+% 2026-10-28 original practice; not PKU/THU original exam
+\begin{taskbox}{原创复习训练 · 逼近单位质量的积分核 · PKUTHU-1389（非学校真题）}
+设 $I_n=\int_0^1\frac{nx^{n-1}}{1+x^2}\,dx$，求 $\lim I_n$ 和 $\lim n(I_n-\frac12)$。
+\end{taskbox}
+\ans 分部积分有 $I_n=\frac12+\int_0^1x^ng(x)\,dx$，其中 $g(x)=\frac{2x}{(1+x^2)^2}$。后项由 $\|g\|_\infty/(n+1)$ 控制而趋零。对连续函数 $g$，$(n+1)\int_0^1x^ng(x)\,dx\to g(1)$：以 $[0,1-\delta]$ 和 $[1-\delta,1]$ 分段，前者按 $(1-\delta)^{n+1}$ 衰减，后者由 $g$ 在1处连续控制。故两个极限均为 $\boxed{1/2}$。
+
+\begin{taskbox}{原创复习训练 · 单形区域的参数积分 · PKUTHU-1400（非学校真题）}
+设 $D=\{(x,y):x,y\ge0,\ x+y\le1\}$。判定 $\iint_D(x+y)^s\,dx\,dy$ 对实数 $s$ 的收敛范围并求值。
+\end{taskbox}
+\ans 令 $t=x+y,u=x$，则 $0\le u\le t\le1$ 且 Jacobi 因子为1。因被积函数非负，Tonelli 定理给
+\[I(s)=\int_0^1\int_0^t t^s\,du\,dt=\int_0^1t^{s+1}\,dt.\]
+故 $s>-2$ 时 $I(s)=\boxed{1/(s+2)}$，而 $s\le-2$ 时发散至正无穷。
 
 \chapter{级数与函数列}
 
@@ -9022,6 +9096,40 @@ e^{-nB(x-x_0)^2}\,dx
 \]
 积分域随 $n$ 增大扩展至整条实轴；被积函数非负可用单调收敛定理，或利用可积性将两侧尾积分夹逼到零。根据给定高斯积分，右端收敛于
 \[\boxed{\frac1{\sqrt\pi}\int_{\mathbb R}e^{-u^2}\,du=1}.\]
+
+% 2026-10-28 original practice; not PKU/THU original exam
+\begin{taskbox}{原创复习训练 · 对数交错级数的条件收敛 · PKUTHU-1392（非学校真题）}
+判定 $\sum_{n=2}^{\infty}(-1)^n\log n/\sqrt n$ 的收敛性及绝对收敛性。
+\end{taskbox}
+\ans 设 $a(t)=\log t/\sqrt t$，则 $a(t)\to0$ 且
+\[a'(t)=\frac{1-\frac12\log t}{t^{3/2}}<0\quad(t>e^2).\]
+Leibniz 判别法说明交错级数收敛。另一方面 $\log n/\sqrt n\ge1/\sqrt n$ 对所有 $n\ge3$ 成立，比较判别法说明绝对值级数发散。故为 $\boxed{\text{条件收敛}}$。
+
+\begin{taskbox}{原创复习训练 · 平方系数幂级数求和 · PKUTHU-1396（非学校真题）}
+求 $\sum_{n=1}^\infty n^2r^n$（$|r|<1$），并证明逐项求导合法。
+\end{taskbox}
+\ans 任意 $q<1$ 上，$\sum n^2q^{n-1}<\infty$，由 Weierstrass 判别法求导后的级数在 $|r|\le q$ 一致收敛。因此几何级数可逐次求导：
+\[\sum_{n=1}^\infty nr^n=\frac r{(1-r)^2},\qquad
+\sum_{n=1}^\infty n^2r^n=r\frac{d}{dr}\frac r{(1-r)^2}=\boxed{\frac{r(1+r)}{(1-r)^3}}.\]
+
+\begin{taskbox}{原创复习训练 · Dirichlet–Abel 正弦级数 · PKUTHU-1401（非学校真题）}
+对 $0<x<2\pi$，证明 $\sum_{n=1}^\infty\sin(nx)/n=(\pi-x)/2$。
+\end{taskbox}
+\ans 几何求和给 $\left|\sum_{n=1}^Ne^{inx}\right|\le2/|1-e^{ix}|$，故由 Dirichlet 判别法原级数收敛。$0<r<1$ 时
+\[\sum_{n=1}^\infty\frac{r^n\sin(nx)}n=\operatorname{Im}[-\log(1-re^{ix})].\]
+由 Abel 定理可令 $r\uparrow1$。又 $1-e^{ix}=2\sin(x/2)e^{i(x/2-\pi/2)}$，其中辐角在 $(-\pi/2,\pi/2)$，故和为 $\boxed{(\pi-x)/2}$。
+
+\begin{taskbox}{原创复习训练 · 点态但非一致收敛 · PKUTHU-1402（非学校真题）}
+设 $f_n(x)=nx/(1+n^2x^2)$，$x\in[0,1]$。求点态极限、$\|f_n\|_\infty$ 和 $\lim\int_0^1f_n(x)\,dx$。
+\end{taskbox}
+\ans 固定 $x>0$ 时 $f_n(x)\sim1/(nx)\to0$，而 $f_n(0)=0$。令 $t=nx\in[0,n]$，函数 $t/(1+t^2)$ 于 $t=1$ 取最大值 $1/2$，故不一致收敛。换元积分得
+\[\int_0^1f_n(x)\,dx=\frac{\log(1+n^2)}{2n}\to0.\]
+
+\begin{taskbox}{原创复习训练 · 阶乘幂级数的端点 · PKUTHU-1404（非学校真题）}
+求 $\sum_{n=1}^\infty(n!/n^n)x^n$ 的收敛半径及实数端点收敛性。
+\end{taskbox}
+\ans 由 Stirling 公式，$(n!/n^n)^{1/n}\to e^{-1}$，故半径 $R=\boxed e$。在 $x=\pm e$ 处，通项绝对值 $n!e^n/n^n\sim\sqrt{2\pi n}$，不趋零，故两端都发散；$|x|<e$ 绝对收敛，$|x|>e$ 发散。
+
 \chapter{多元函数与向量分析}
 
 % 106 entries in this chapter
@@ -12529,6 +12637,22 @@ H(1,\varphi'(0))^{\mathsf T}=0.
 \]
 所以 $f(x,\psi(x))=f(0,0)$。固定 $x$ 时，$f_{yy}>0$ 说明 $y\mapsto f(x,y)$ 严格凸，且其在 $y=\psi(x)$ 处导数为零，故 $f(x,y)\ge f(x,\psi(x))=f(0,0)$。因此原点确为局部极小点。
 
+
+% 2026-10-28 original practice; not PKU/THU original exam
+\begin{taskbox}{原创复习训练 · 隐函数的二阶微分 · PKUTHU-1393（非学校真题）}
+曲线 $x^2+xy+y^2=3$ 在 $(1,1)$ 附近确定 $y=y(x)$。证明并计算 $y'(1),y''(1)$。
+\end{taskbox}
+\ans 取 $F=x^2+xy+y^2-3$，有 $F(1,1)=0,\ F_y(1,1)=3\ne0$，故由隐函数定理存在唯一光滑局部分支。求导得
+\[(2x+y)+(x+2y)y'=0,\quad y'(1)=-1.\]
+再求导得到 $2+2y'+2(y')^2+(x+2y)y''=0$；代入 $(1,1,-1)$ 得 $\boxed{y''(1)=-2/3}$。
+
+\begin{taskbox}{原创复习训练 · 椭圆上的 Green 公式 · PKUTHU-1397（非学校真题）}
+逆时针椭圆 $C:x^2/a^2+y^2/b^2=1$（$a,b>0$）上求 $\oint_C(-y^3\,dx+x^3\,dy)$。
+\end{taskbox}
+\ans Green 定理给
+\[\oint_C(-y^3\,dx+x^3\,dy)=3\iint_E(x^2+y^2)\,dx\,dy.\]
+取 $x=au,y=bv$，Jacobi 因子为 $ab$。在单位圆上 $\iint u^2\,du\,dv=\iint v^2\,du\,dv=\pi/4$，故答案为 $\boxed{3\pi ab(a^2+b^2)/4}$。
+
 \chapter{常微分方程与递推方程}
 
 % 27 entries in this chapter
@@ -13363,6 +13487,15 @@ $\Phi=x^2y^3-y^2\sin x+h(y)$；比较 $\Phi_y=N$ 得 $h'(y)=1$。故
 \[\boxed{f(x)=(2x+3)e^x+e^{-x}}.\]
 将此函数代入原方程：两侧之差的二阶导数为零，并在 $x=0$ 处函数值和一阶导数均为零，因此原式恒成立；常微分方程初值唯一性保证无别解。
 
+
+% 2026-10-28 original practice; not PKU/THU original exam
+\begin{taskbox}{原创复习训练 · Bernoulli 方程的全部局部解 · PKUTHU-1399（非学校真题）}
+在 $x>0$ 解微分方程 $y'+y/x=xy^2$，指出零解及最大定义区间。
+\end{taskbox}
+\ans 显然 $y\equiv0$ 是解。右端关于 $y$ 局部 Lipschitz，非零解不能与零解相交。设 $z=1/y$，有
+\[z'=-x+z/x,\qquad(z/x)'=-1.\]
+积分得 $z=Cx-x^2$，即 $\boxed{y=1/(Cx-x^2)}$。最大连通区间为集合 $\{x>0:x\ne C\}$ 的各连通分支（$C\le0$ 时为 $(0,\infty)$）。加上零解就是全部解。
+
 \chapter{综合证明与其他专题}
 
 % 5 entries in this chapter
@@ -13626,4 +13759,13 @@ m-\frac{A-\varepsilon}{2}h^2.\]
 故非局部积分对归一化极限无贡献。让 $n\to\infty$，再使 $\varepsilon\downarrow0$，夹逼得到
 \[\boxed{\int_a^be^{nf(x)}\,dx\sim e^{nf(x_0)}\sqrt{\frac{2\pi}{nA}}}.\]
 结论对端点函数值没有额外要求，唯一最大点和 $C^2$ 光滑性已足够。
+
+% 2026-10-28 original practice; not PKU/THU original exam
+\begin{taskbox}{原创复习训练 · Laplace 法的三角积分 · PKUTHU-1395（非学校真题）}
+证明 $\lim_{n\to\infty}\sqrt n\int_0^{\pi/2}\sin^nx\,dx=\sqrt{\pi/2}$。
+\end{taskbox}
+\ans 换元 $u=\pi/2-x,\ t=\sqrt n\,u$ 得
+\[\sqrt n I_n=\int_0^{\pi\sqrt n/2}\cos^n(t/\sqrt n)\,dt.\]
+对固定 $t$，由 $\log\cos v=-v^2/2+O(v^4)$，被积函数趋于 $e^{-t^2/2}$。又 $\tan v\ge v$ 蕴含 $\log\cos v\le-v^2/2$（$0\le v<\pi/2$）。将积分区间外补零并用 $e^{-t^2/2}$ 支配，故由支配收敛定理，极限为 $\int_0^\infty e^{-t^2/2}dt=\boxed{\sqrt{\pi/2}}$。
+
 \end{document}
