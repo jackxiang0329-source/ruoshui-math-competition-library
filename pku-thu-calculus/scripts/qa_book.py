@@ -38,7 +38,7 @@ assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert "官方作业与答案来源索引" in tex, "source appendix was dropped"
 
-assert n >= 1184, ("unexpected item count regression", n)
+assert n >= 1206, ("unexpected item count regression", n)
 assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
@@ -231,5 +231,8 @@ assert all(sum(x["source_id"]=="THU-2005-MULTI-FINAL-FOLK-"+q for x in items)==1
 # THU 2006 multivariable final: 22 independent items.
 assert all(sum(x["source_id"]=="THU-2006-MULTI-FINAL-FOLK-"+q for x in items)==1
            for q in ([f"F{k:02d}" for k in range(1,15)]+["Q01","Q02","Q03","Q04","P01a","P01b","P02a","P02b"]))
+# THU 2009 multivariable final: all 22 source-keyed problems and subparts.
+assert all(sum(x["source_id"]=="THU-2009-MULTI-FINAL-FOLK-"+q for x in items)==1
+           for q in ([f"F{k:02d}" for k in range(1,16)]+[f"Q{k:02d}" for k in range(1,5)]+["P01","P02a","P02b"]))
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
