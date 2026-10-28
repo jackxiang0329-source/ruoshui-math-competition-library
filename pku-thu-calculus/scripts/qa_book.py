@@ -38,7 +38,7 @@ assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert "官方作业与答案来源索引" in tex, "source appendix was dropped"
 
-assert n >= 415, ("unexpected item count regression", n)
+assert n >= 435, ("unexpected item count regression", n)
 assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
@@ -87,3 +87,6 @@ assert all(sum(x["source_id"] == sid for x in items) == 1 for sid in ["THU-A1-MI
 assert all(sum(x["source_id"] == sid for x in items) == 1 for sid in ["PKU-2022-MID-F01","PKU-2022-MID-F02","PKU-2022-MID-F03","PKU-2022-MID-F04","PKU-2022-MID-F05","PKU-2022-MID-F06","PKU-2022-MID-F07","PKU-2022-MID-F08","PKU-2022-MID-F09","PKU-2022-MID-F10","PKU-2022-MID-Q01","PKU-2022-MID-Q02","PKU-2022-MID-Q04","PKU-2017-HW10-Q02","PKU-2017-HW11-Q05a","PKU-2017-HW11-Q05b","THU-2022-A1-FINAL-F02"])
 
 assert all(sum(x["source_id"] == sid for x in items) == 1 for sid in ["THU-2022-A2-FINAL-F01","THU-2022-A2-FINAL-F02","THU-2022-A2-FINAL-F03","THU-2022-A2-FINAL-F04","THU-2022-A2-FINAL-F05","THU-2022-A2-FINAL-F06","THU-2022-A2-FINAL-F07","THU-2022-A2-FINAL-F08","THU-2022-A2-FINAL-F09","THU-2022-A2-FINAL-F10","THU-2022-A2-FINAL-F11","THU-2022-A2-FINAL-F12","THU-2022-A2-FINAL-F13","THU-2022-A2-FINAL-F14","THU-2022-A2-FINAL-F15","THU-2022-A2-FINAL-C01","THU-2022-A2-FINAL-C02","THU-2022-A2-FINAL-C03","THU-2022-A2-FINAL-C04","THU-2022-A2-FINAL-C05","THU-2022-A2-FINAL-C06","THU-2022-A2-FINAL-C07","THU-2022-A2-FINAL-C08","THU-2022-A2-FINAL-C09","THU-2022-A2-FINAL-C10","THU-2022-A2-FINAL-Q01","THU-2022-A2-FINAL-Q02","THU-2022-A2-FINAL-Q03"])
+
+assert all(sum(x["source_id"] == sid for x in items) == 1 for sid in ["THU-2020-A1-MID-F01","THU-2020-A1-MID-F02","THU-2020-A1-MID-F03","THU-2020-A1-MID-F04","THU-2020-A1-MID-F05","THU-2020-A1-MID-F06","THU-2020-A1-MID-F07","THU-2020-A1-MID-F08","THU-2020-A1-MID-F09","THU-2020-A1-MID-F10","THU-2020-A1-MID-F11","THU-2020-A1-MID-F12","THU-2020-A1-MID-F13","THU-2020-A1-MID-Q01","THU-2020-A1-MID-Q02","THU-2020-A1-MID-Q03","THU-2020-A1-MID-Q04","THU-2020-A1-MID-Q05","THU-2020-A1-MID-Q06","THU-2020-A1-MID-Q07"])
+assert "x_0\\in\\pi\\mathbb N" in tex, "THU 2020 Q07 corrected initial-condition exception missing"

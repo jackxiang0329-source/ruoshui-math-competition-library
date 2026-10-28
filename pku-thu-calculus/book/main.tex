@@ -222,7 +222,7 @@ $f(z_1)<\cdots<f(z_k)$，特别有 $f(x)<f(y)$。若固定三点的函数值严�
 
 \chapter{数列极限与收敛原理}
 
-% 50 entries in this chapter
+% 54 entries in this chapter
 
 \problem{HW02-04}{四项极限的严格证明}{分别证明
 \[\text{(a)}\ \frac n{n^3+2}\to0,\qquad
@@ -723,9 +723,56 @@ $2(\sqrt{n+1}-1)\le\sum_{k=1}^nk^{-1/2}\le1+2(\sqrt n-1)$。
 \[2\int_0^1\frac u{1+u}\,du=2(1-\ln2),\]
 故极限为 $\boxed{2-2\ln2}$。
 
+
+% PKUTHU-0416 | THU-2020-A1-MID-F01 | four-page teacher solution-format PDF, third-party mirror
+\begin{taskbox}{清华 2020 秋微积分 A(1) 期中·带平方权重的 Cesàro 极限（F01）}
+已知实数列 $a_n\to3$，计算
+\[\lim_{n\to\infty}\frac{(a_1)^2+(2a_2)^2+\cdots+(na_n)^2}{n^3}.\]
+\end{taskbox}
+\ans 因 $a_k^2\to9$，由带权 Cesàro 定理
+\[\frac{\sum_{k=1}^nk^2a_k^2}{n^3}
+=\frac{\sum_{k=1}^nk^2}{n^3}\cdot\frac{\sum_{k=1}^nk^2a_k^2}{\sum_{k=1}^nk^2}
+\longrightarrow\frac13\cdot9=\boxed3.\]
+带权平均的结论也可用前有限项与后趋于 $9$ 的项分别估计证明。
+
+
+% PKUTHU-0419 | THU-2020-A1-MID-F04 | four-page teacher solution-format PDF, third-party mirror
+\begin{taskbox}{清华 2020 秋微积分 A(1) 期中·两次指数化的无穷远极限（F04）}
+计算 $\displaystyle\lim_{x\to+\infty}\left[e\left(1+\frac1x\right)^{-x}\right]^x$。
+\end{taskbox}
+\ans 底数为正，取整个表达式的对数：
+\[\ln A(x)=x\left(1-x\ln(1+1/x)\right).\]
+由 $\ln(1+t)=t-t^2/2+O(t^3)$，知 $x\ln(1+1/x)=1-1/(2x)+O(x^{-2})$，所以 $\ln A(x)\to1/2$，故答案为 $\boxed{\sqrt e}$。
+
+
+% PKUTHU-0430 | THU-2020-A1-MID-Q02 | four-page teacher solution-format PDF, third-party mirror
+\begin{taskbox}{清华 2020 秋微积分 A(1) 期中·切线横截距数列的指数极限（Q02）}
+若 $a_n\to A\in\mathbb R$，曲线 $y=x^{2n}+a_n$ 在 $(1,1+a_n)$ 的切线交 $x$ 轴于 $(\lambda_n,0)$，求 $\lim_{n\to\infty}\lambda_n^n$。
+\end{taskbox}
+\ans 曲线切线斜率为 $2n$，故切线为 $y=2n(x-1)+1+a_n$。令 $y=0$ 得
+\[\lambda_n=1-\frac{1+a_n}{2n}.\]
+由于 $a_n\to A$，用指数极限公式得到
+\[\boxed{\lim_{n\to\infty}\lambda_n^n=e^{-(1+A)/2}}.\]
+
+
+% PKUTHU-0435 | THU-2020-A1-MID-Q07 | four-page teacher solution-format PDF, third-party mirror
+\begin{taskbox}{清华 2020 秋微积分 A(1) 期中·正弦迭代的极限与原题初值漏洞（Q07）}
+原题设 $x_0>0$、$x_{n+1}=\sin x_n$，要求证明 $x_n\to0$ 并计算 $\lim_{n\to\infty}nx_n^2$。审读原条件后给出无遗漏的正确结论，并说明参考答案何时失效。
+\end{taskbox}
+\ans \textbf{原参考答案存在条件漏洞：}若 $x_0=k\pi$（$k$ 为正整数），则 $x_1=0$，以后各项恒为零，所以 $\lim nx_n^2=0$，不是原答案的 $3$。反之若 $x_0\notin\pi\mathbb Z$，则 $x_1=\sin x_0\ne0$ 且 $|x_1|\le1$。由 $|\sin t|<|t|$（$t\ne0$）与正弦保持 $(-\pi,\pi)$ 内的符号，知 $|x_n|$ 严格下降趋于某 $L\ge0$，并由 $L=|\sin L|$ 得 $L=0$。设 $b_n=x_n^{-2}$（$n\ge1$），则 $b_n$ 严格递增趋无穷，且
+\[b_{n+1}-b_n=\frac1{\sin^2x_n}-\frac1{x_n^2}\longrightarrow\frac13,\]
+这是由 $\sin t=t-t^3/6+O(t^5)$ 得出的标准极限。按 Stolz--Cesàro 定理，$b_n/n\to1/3$，故 $nx_n^2=n/b_n\to3$。综上
+\[\boxed{x_n\to0\ \text{恒成立};\quad
+\lim_{n\to\infty}nx_n^2=
+\begin{cases}
+0,&x_0\in\pi\mathbb N,\\
+3,&x_0>0,\ x_0\notin\pi\mathbb N.
+\end{cases}}\]
+如额外假设 $0<x_0<\pi$，原参考答案给出的 $3$ 才对所有允许初值成立。
+
 \chapter{函数极限与连续性}
 
-% 39 entries in this chapter
+% 40 entries in this chapter
 
 \problem{HW01-06}{含参数折线}{对任意实数 $a<b$，研究 $y=|x-a|+\frac12|x-b|$ 的图像、分段表达式与最小值。}
 \solution 按 $a,b$ 分段去绝对值：
@@ -1064,9 +1111,21 @@ $x=y$ 时结论显然。
 \[\sum_{k=0}^{n-1}g(k/n)=\sum_{k=0}^{n-1}[f((k+1)/n)-f(k/n)]=f(1)-f(0)=0.\]
 若某项为零，结论立得；否则有限个项必有正有负，由中值定理可得某点 $g(x)=0$。当 $n=1$ 时 $x=0$ 直接成立。
 
+
+% PKUTHU-0429 | THU-2020-A1-MID-Q01 | four-page teacher solution-format PDF, third-party mirror
+\begin{taskbox}{清华 2020 秋微积分 A(1) 期中·对数三角复合的可去间断（Q01）}
+在 $[0,2]$ 上定义 $f(1)=0$，而 $x\ne1$ 时
+\[f(x)=\frac{\ln\cos(x-1)}{1-\sin(\pi x/2)}.\]
+讨论连续性并指明间断点类型。
+\end{taskbox}
+\ans 对 $x\in[0,2]$ 且 $x\ne1$，分子、分母均为连续函数，分母严格为正，所以 $f$ 连续。令 $h=x-1$，则
+\[\ln\cos h=-\frac{h^2}{2}+O(h^4),\qquad
+1-\sin\frac{\pi x}{2}=1-\cos\frac{\pi h}{2}=\frac{\pi^2h^2}{8}+O(h^4).\]
+于是 $\lim_{x\to1}f(x)=-4/\pi^2\ne f(1)=0$。因此唯一间断点为 $x=1$，属 $\boxed{\text{可去间断点}}$。
+
 \chapter{导数与可微性}
 
-% 38 entries in this chapter
+% 47 entries in this chapter
 
 \problem{HW03-12}{两个根式极限}{求 $\lim_{t\to1}(\sqrt t-1)/(\sqrt[3]t-1)$，以及 $\lim_{x\to+\infty}\sqrt{x+\sqrt x}/(x+\sqrt{x+1})$。}
 \solution 第一式由 $g(t)=\sqrt t$、$h(t)=\sqrt[3]t$ 在 $t=1$ 处可导，差商之比趋向 $g'(1)/h'(1)=(1/2)/(1/3)=\boxed{3/2}$。第二式分子 $\sqrt{x+\sqrt x}=\sqrt x\sqrt{1+x^{-1/2}}=O(\sqrt x)$，而分母不少于 $x$，故整体为 $O(x^{-1/2})\to\boxed0$。
@@ -1433,9 +1492,90 @@ $x>0$，$y=x^{\sin(2x+1)}$，求 $dy$。
 \[f'(x)=1+4x\sin(1/x)-2\cos(1/x).\]
 末项沿趋于零的不同数列振荡，故 $f'(x)$ 在零点无极限，$\boxed{f'\text{ 在 }0\text{ 不连续}}$。
 
+
+% PKUTHU-0418 | THU-2020-A1-MID-F03 | four-page teacher solution-format PDF, third-party mirror
+\begin{taskbox}{清华 2020 秋微积分 A(1) 期中·两个三角函数倒数平方之差（F03）}
+求 $\displaystyle\lim_{x\to0}\bigl(\sin^{-2}x-\tan^{-2}x\bigr)$。
+\end{taskbox}
+\ans 在被积式有定义的附近点，直接用 $\sin^{-2}x-\tan^{-2}x=\csc^2x-\cot^2x=1$，所以极限为 $\boxed1$，无须洛必达。
+
+
+% PKUTHU-0423 | THU-2020-A1-MID-F08 | four-page teacher solution-format PDF, third-party mirror
+\begin{taskbox}{清华 2020 秋微积分 A(1) 期中·幂振荡函数在原点的可导阈值（F08）}
+设 $f(0)=0$，$x\ne0$ 时 $f(x)=|x|^\alpha\sin(1/x^4)$。求 $f$ 在原点连续且可导的全部实数 $\alpha$。
+\end{taskbox}
+\ans 差商
+\[\frac{f(h)-f(0)}h=\frac{|h|^\alpha}h\sin(h^{-4})\]
+的绝对值不超过 $|h|^{\alpha-1}$。当 $\alpha>1$ 时趋零，所以可导且连续，$f'(0)=0$。当 $\alpha=1$，差商沿使正弦取 $1$、$-1$ 的正数列振荡；当 $\alpha<1$，正弦取 $\pm1$ 的数列使差商无有限极限。故充要条件为 $\boxed{\alpha>1}$。
+
+
+% PKUTHU-0424 | THU-2020-A1-MID-F09 | four-page teacher solution-format PDF, third-party mirror
+\begin{taskbox}{清华 2020 秋微积分 A(1) 期中·复合正切函数的反函数导数（F09）}
+设 $f$ 可导且 $f'(\tan x)\ne0$，函数 $y=f(\tan x)$ 在所讨论区间可逆。求其反函数的 $dx/dy$。
+\end{taskbox}
+\ans 由链式法则 $dy/dx=f'(\tan x)\sec^2x\ne0$，按反函数求导定理，
+\[\boxed{\frac{dx}{dy}=\frac{\cos^2x}{f'(\tan x)}}.\]
+
+
+% PKUTHU-0425 | THU-2020-A1-MID-F10 | four-page teacher solution-format PDF, third-party mirror
+\begin{taskbox}{清华 2020 秋微积分 A(1) 期中·反正切导数与线性分式复合（F10）}
+设 $f'(u)=\arctan\sqrt u$（$u>0$），令 $y=f((1+x)/(1-x))$。求 $x=1/2$ 处的 $dy/dx$。
+\end{taskbox}
+\ans 令 $u=(1+x)/(1-x)$，则 $u'=2/(1-x)^2$；在 $x=1/2$ 处，$u=3,u'=8$。所以
+\[\left.\frac{dy}{dx}\right|_{x=1/2}=8\arctan\sqrt3
+=\boxed{\frac{8\pi}{3}}.\]
+
+
+% PKUTHU-0426 | THU-2020-A1-MID-F11 | four-page teacher solution-format PDF, third-party mirror
+\begin{taskbox}{清华 2020 秋微积分 A(1) 期中·含对数正弦的隐曲线切线（F11）}
+曲线 $x^2+y^2+\ln x+\sin y=1$ 在 $(1,0)$ 处的切线方程是什么？
+\end{taskbox}
+\ans 隐微分得
+\[2x+2yy'+1/x+\cos y\,y'=0,\]
+在 $(1,0)$ 处有 $3+y'=0$，故斜率 $-3$。切线为 $\boxed{3x+y=3}$。
+
+
+% PKUTHU-0427 | THU-2020-A1-MID-F12 | four-page teacher solution-format PDF, third-party mirror
+\begin{taskbox}{清华 2020 秋微积分 A(1) 期中·连续整数因子乘积在零点的导数（F12）}
+令 $P(x)=x(x+1)\cdots(x+2020)$。求 $P'(0)$。
+\end{taskbox}
+\ans 写成 $P(x)=xQ(x)$，$Q(x)=(x+1)\cdots(x+2020)$，故
+\[P'(0)=Q(0)+0\cdot Q'(0)=1\cdot2\cdots2020=\boxed{2020!}.\]
+
+
+% PKUTHU-0428 | THU-2020-A1-MID-F13 | four-page teacher solution-format PDF, third-party mirror
+\begin{taskbox}{清华 2020 秋微积分 A(1) 期中·非线性隐函数的导数（F13）}
+设 $\varphi$ 可导、$\varphi'(1)=1$，隐关系 $y=\varphi(xy)$ 确定 $y=y(x)$，且 $y(1/2)=2$。求 $y'(1/2)$。
+\end{taskbox}
+\ans 两边关于 $x$ 求导：
+\[y'=\varphi'(xy)(y+xy').\]
+在 $x=1/2,y=2,xy=1$ 处，得到 $y'=2+\frac12y'$，所以 $\boxed{y'(1/2)=4}$。
+
+
+% PKUTHU-0431 | THU-2020-A1-MID-Q03 | four-page teacher solution-format PDF, third-party mirror
+\begin{taskbox}{清华 2020 秋微积分 A(1) 期中·反函数二阶导数的链式公式（Q03）}
+设 $f$ 严格单调且在 $x=1$ 附近二阶可导，$g=f^{-1}$。若 $f(1)=a,f'(1)=b\ne0,f''(1)=c$，求 $g''(a)$。
+\end{taskbox}
+\ans 由 $f(g(y))=y$，先求导得 $f'(g(y))g'(y)=1$，继而再求导：
+\[f''(g(y))(g'(y))^2+f'(g(y))g''(y)=0.\]
+在 $y=a$，$g(a)=1$、$g'(a)=1/b$，故
+\[\boxed{g''(a)=-\frac{c}{b^3}}.\]
+
+
+% PKUTHU-0432 | THU-2020-A1-MID-Q04 | four-page teacher solution-format PDF, third-party mirror
+\begin{taskbox}{清华 2020 秋微积分 A(1) 期中·二次可导分段函数的参数匹配（Q04）}
+设
+\[f(x)=\begin{cases}e^x,&x<1,\\ax^2+b\ln x+c,&x\ge1.\end{cases}\]
+求使 $f$ 在 $x=1$ 处二阶可导的全部 $a,b,c$。
+\end{taskbox}
+\ans 函数值、左右一阶和二阶导数必须依次相等，得到
+\[a+c=e,\qquad2a+b=e,\qquad2a-b=e.\]
+解得 $b=0$、$a=e/2$、$c=e/2$；反向代回满足三种匹配条件，因此
+\[\boxed{(a,b,c)=(e/2,0,e/2)}.\]
+
 \chapter{微分中值定理与不等式}
 
-% 14 entries in this chapter
+% 15 entries in this chapter
 
 \problem{HW03-09}{正负交替的无穷嵌套根式}{考虑根式列 $\sqrt7,\ \sqrt{7-\sqrt7},\ \sqrt{7-\sqrt{7+\sqrt7}},\ \sqrt{7-\sqrt{7+\sqrt{7-\sqrt7}}},\dots$，证明收敛并求极限。}
 \solution 定义 $F_-(t)=\sqrt{7-t}$、$F_+(t)=\sqrt{7+t}$。在 $K=[0,4]$ 上，它们都映 $K$ 到 $K$，且由中值定理均满足 $|F_\pm(u)-F_\pm(v)|\le q|u-v|$，可取 $q=1/(2\sqrt3)<1$。第 $n$ 项是固定前缀为 $F_-,F_+,F_-,\dots$ 的 $n-1$ 次映射复合，最后作用到 $\sqrt7$。对任意后续两项 $x_n,x_{n+k}$，它们前 $n-1$ 层相同，深层两个入口均在 $K$，故
@@ -1571,9 +1711,20 @@ $x>0$，$y=x^{\sin(2x+1)}$，求 $dy$。
 =\int_0^x\frac{t\,dt}{(1+t)^2}\ge0,\]
 可得 $\ln(1+x)\ge x/(1+x)\ge\arctan x/(1+x)$，证毕。
 
+
+% PKUTHU-0433 | THU-2020-A1-MID-Q05 | four-page teacher solution-format PDF, third-party mirror
+\begin{taskbox}{清华 2020 秋微积分 A(1) 期中·非仿射函数的严格斜率越界（Q05）}
+设 $f\in C[0,1]$ 且在 $(0,1)$ 可导，$f(0)=1,f(1)=0$，并且 $f$ 不等于 $1-x$。证明存在 $c\in(0,1)$ 使 $f'(c)<-1$。
+\end{taskbox}
+\ans 由非线性条件，存在 $u\in(0,1)$ 满足 $f(u)\ne1-u$。若 $f(u)<1-u$，对 $[0,u]$ 应用中值定理，得某 $c\in(0,u)$ 满足
+\[f'(c)=\frac{f(u)-1}{u}<-1.\]
+若 $f(u)>1-u$，则在 $[u,1]$ 应用中值定理得
+\[f'(c)=\frac{0-f(u)}{1-u}<-1.\]
+两种情形得证。
+
 \chapter{泰勒公式与渐近估计}
 
-% 26 entries in this chapter
+% 29 entries in this chapter
 
 \problem{HW08-02}{Lagrange 中值点的渐近位置}{设在 $x_0$ 附近 $f$ 有至 $n-1$ 阶导数、在 $x_0$ 有 $n$ 阶导数（$n\ge2$），且 $f^{(n)}(x_0)\ne0$，$f''(x_0)=\cdots=f^{(n-1)}(x_0)=0$。对 $h\ne0$ 足够小选取 $\theta_h\in(0,1)$ 使 $f(x_0+h)-f(x_0)=h f'(x_0+\theta_hh)$，证明 $\theta_h\to n^{-1/(n-1)}$。}
 \solution 中值定理保证 $\theta_h$ 存在。由 Peano 型 Taylor 展开，
@@ -1839,9 +1990,37 @@ $r_n(x)=\frac1{n!}\int_0^x(x-t)^n f^{(n+1)}(t)\,dt$。证明固定 $0<x<h$ 时 $
 |R_N|\le\frac{C^{N+1}|x-x_0|^{N+1}}{(N+1)!}.\]
 对固定 $x,x_0$，末项由阶乘增长趋零（$C=0$ 亦显然），故 Taylor 级数的和等于 $f(x)$。
 
+
+% PKUTHU-0417 | THU-2020-A1-MID-F02 | four-page teacher solution-format PDF, third-party mirror
+\begin{taskbox}{清华 2020 秋微积分 A(1) 期中·二次复合正弦之差的三次极限（F02）}
+求 $\displaystyle\lim_{x\to0}\frac{x^3}{\sin x-\sin(\sin x)}$。
+\end{taskbox}
+\ans 由 $\sin u=u-u^3/6+O(u^5)$ 与 $\sin x=x+O(x^3)$，
+\[\sin(\sin x)=\sin x-\frac{(\sin x)^3}{6}+O(x^5),\]
+故 $\sin x-\sin(\sin x)=x^3/6+O(x^5)$。原极限为 $\boxed6$。
+
+
+% PKUTHU-0420 | THU-2020-A1-MID-F05 | four-page teacher solution-format PDF, third-party mirror
+\begin{taskbox}{清华 2020 秋微积分 A(1) 期中·指数函数的二阶 Peano 系数（F05）}
+设 $x\to0$ 时 $e^x-(ax^2+bx+1)=o(x^2)$，求 $a+b$。
+\end{taskbox}
+\ans Taylor 公式 $e^x=1+x+x^2/2+o(x^2)$，所以
+\[(1-b)x+(1/2-a)x^2=o(x^2)\]
+要求 $b=1$ 且 $a=1/2$，得 $\boxed{a+b=3/2}$。
+
+
+% PKUTHU-0421 | THU-2020-A1-MID-F06 | four-page teacher solution-format PDF, third-party mirror
+\begin{taskbox}{清华 2020 秋微积分 A(1) 期中·两个根式差的无穷小阶数（F06）}
+当 $x\to0$，确定 $\sqrt{1+\tan x}-\sqrt{1-\sin x}$ 关于 $x$ 的无穷小阶数。
+\end{taskbox}
+\ans 分别有
+\[\sqrt{1+\tan x}=1+\frac x2+O(x^2),\qquad
+\sqrt{1-\sin x}=1-\frac x2+O(x^2).\]
+其差为 $x+O(x^2)\sim x$，故是 $\boxed{\text{一阶无穷小}}$。
+
 \chapter{函数性态、凸性与极值}
 
-% 34 entries in this chapter
+% 36 entries in this chapter
 
 \problem{HW01-03}{凹幂的不等式}{给定 $a,b>0$、$0<p<1$，证明 $a^p+b^p\ge(a+b)^p$。}
 \solution 令 $s=a+b$，则 $0<a/s,b/s<1$。由于 $0<t<1$ 与 $0<p<1$ 蕴含 $t^p\ge t$，所以
@@ -2128,6 +2307,25 @@ G''(x)=\frac{2x^2-1}{x^2(1-x^2)^{3/2}}\quad(0<x<1).\]
 \ans 令 $g(x)=x^5-2x^3-1$，则 $g(0)=-1$、$g(x)\to+\infty$，由介值定理至少有一正根。又
 \[g'(x)=x^2(5x^2-6),\]
 故在 $(0,\sqrt{6/5})$ 严格下降，并在 $(\sqrt{6/5},\infty)$ 严格上升。下降区间上 $g(x)\le g(0)<0$，因此所有正根只可能出现在严格上升的后一区间，至多一个。证毕。
+
+
+% PKUTHU-0422 | THU-2020-A1-MID-F07 | four-page teacher solution-format PDF, third-party mirror
+\begin{taskbox}{清华 2020 秋微积分 A(1) 期中·对数根式混合函数的斜渐近线（F07）}
+求 $y=x\ln(2+1/x)$ 在 $x\to+\infty$ 时的斜渐近线。
+\end{taskbox}
+\ans 因为
+\[\ln(2+1/x)=\ln2+\ln(1+1/(2x))
+=\ln2+\frac1{2x}+O(x^{-2}),\]
+故 $y-x\ln2\to1/2$，斜渐近线为 $\boxed{y=x\ln2+\tfrac12}$。
+
+
+% PKUTHU-0434 | THU-2020-A1-MID-Q06 | four-page teacher solution-format PDF, third-party mirror
+\begin{taskbox}{清华 2020 秋微积分 A(1) 期中·含对数四次方程的唯一正根（Q06）}
+证明方程 $x^2-2\ln(1+x^2)-1=0$ 在 $x>0$ 有且仅有一个根。
+\end{taskbox}
+\ans 令 $F(x)=x^2-2\ln(1+x^2)-1$，则 $F(0)=-1$、$F(x)\to+\infty$。又
+\[F'(x)=\frac{2x(x^2-1)}{1+x^2},\]
+故 $F$ 在 $(0,1)$ 严格递减（其值小于 $-1$），在 $(1,\infty)$ 严格递增至无穷。介值定理和严格单调性合并表明在 $(1,\infty)$ 恰有一个正根。
 
 \chapter{积分计算与积分判别}
 
