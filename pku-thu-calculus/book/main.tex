@@ -383,6 +383,18 @@ x/2-a+b/2,&a\le x\le b,\\
 \ans 否定“递增或递减”相当于两个否定同时成立：
 \[\boxed{\exists a<b:\ f(a)>f(b),\qquad\exists c<d:\ f(c)<f(d)}.\]
 两对点不要求相同。
+
+% 2026-10-28 batch B, original revision exercises
+\begin{taskbox}{原创综合复习 · 有界 Cauchy 方程线性性 · PKUTHU-1406（非真题）}
+设 $f:\mathbb R\to\mathbb R$ 满足 $f(x+y)=f(x)+f(y)$，并在 $[-1,1]$ 有界。证明 $f(x)=cx$。
+\end{taskbox}
+\ans 设 $|f(t)|\le M$（$|t|\le1$）。若 $|h|<1/N$，则 $|f(h)|=|f(Nh)|/N\le M/N$，故 $f$ 在0连续并由可加性处处连续。有理数 $q$ 满足 $f(q)=qf(1)$，取 $q_n\in\mathbb Q$ 趋近任意实数 $x$，由连续性得 $f(x)=xf(1)$。
+
+\begin{taskbox}{原创综合复习 · 稠密集确定单调函数 · PKUTHU-1407（非真题）}
+若 $f:\mathbb R\to\mathbb R$ 单调不减，且 $f(q)=q$ 对所有有理数成立，证明 $f(x)=x$ 对所有实数成立。
+\end{taskbox}
+\ans 取有理数列 $p_n\uparrow x$、$q_n\downarrow x$，单调性给 $p_n=f(p_n)\le f(x)\le f(q_n)=q_n$。两端趋于 $x$，故由夹逼定理 $f(x)=x$；不需预设连续性。
+
 \chapter{数列极限与收敛原理}
 
 % 79 entries in this chapter
@@ -1417,6 +1429,30 @@ $L(c+L)=c(1+L)$，即 $L^2=c$；由于 $L>0$，有 $\boxed{L=\sqrt c}$。
 由压缩映射定理唯一不动点为 $2$，而且
 \[\boxed{|x_n-2|\le(2\sqrt2)^{-(n-1)}|x_1-2|}.\]
 
+
+% 2026-10-28 batch B, original revision exercises
+\begin{taskbox}{原创综合复习 · 交错调和余项精确渐近 · PKUTHU-1408（非真题）}
+设 $S=\sum_{k=1}^\infty(-1)^{k-1}/k$，$S_n=\sum_{k=1}^n(-1)^{k-1}/k$。求 $\lim(-1)^nn(S-S_n)$。
+\end{taskbox}
+\ans 利用 $1/k=\int_0^1 t^{k-1}dt$ 和几何级数，交错级数余项为
+\[S-S_n=(-1)^n\int_0^1\frac{t^n}{1+t}\,dt.\]
+因 $(n+1)\int_0^1 t^ng(t)dt\to g(1)$ 对任意 $g\in C[0,1]$ 成立（分段于 $1-\delta$ 并利用连续性与几何衰减可证），取 $g(t)=(1+t)^{-1}$ 得极限 $\boxed{1/2}$。
+
+\begin{taskbox}{原创综合复习 · 有理收缩递推的收敛率 · PKUTHU-1409（非真题）}
+若 $x_1\in[0,1]$，$x_{n+1}=1/(2+x_n)$，证明收敛并给出误差界。
+\end{taskbox}
+\ans $T(x)=(2+x)^{-1}$ 映 $[0,1]$ 至自身，且
+\[|T(x)-T(y)|=\frac{|x-y|}{(2+x)(2+y)}\le\frac14|x-y|.\]
+由压缩映射定理极限是 $L=1/(2+L)$ 在该区间的唯一解 $\sqrt2-1$，且
+\[|x_n-(\sqrt2-1)|\le4^{-(n-1)}|x_1-(\sqrt2-1)|.\]
+
+\begin{taskbox}{原创综合复习 · 阶乘对数的增长阶 · PKUTHU-1410（非真题）}
+证明 $\lim_{n\to\infty}\log(n!)/(n\log n)=1$。
+\end{taskbox}
+\ans 上界 $\log(n!)\le n\log n$。任意固定 $0<\theta<1$，最后至少 $(1-\theta)n-1$ 个因子均大于等于 $\theta n$，故
+\[\log(n!)\ge((1-\theta)n-1)\log(\theta n).\]
+除以 $n\log n$ 并令 $n\to\infty$ 得 $\liminf\ge1-\theta$。再让 $\theta\downarrow0$，即得极限1。
+
 \chapter{函数极限与连续性}
 
 % 53 entries in this chapter
@@ -2370,6 +2406,23 @@ H(t)=\frac{f(b_t)-f(a_t)}{b_t-a_t}\quad(0\le t\le1).
 =\frac1h+\frac12+O(h).\]
 又 $\frac{x}{x-1}=(1+h)/h=1/h+1$，两项作差后得到
 \[\boxed{-\frac12}.\]
+
+% 2026-10-28 batch B, original revision exercises
+\begin{taskbox}{原创综合复习 · 有无穷远极限的周期函数 · PKUTHU-1411（非真题）}
+设 $f:\mathbb R\to\mathbb R$ 周期为 $T>0$，且 $\lim_{x\to\infty}f(x)=L$ 有限，证明 $f$ 常等于 $L$。
+\end{taskbox}
+\ans 任意固定 $x$，由周期性有 $f(x)=f(x+nT)$ 对所有正整数 $n$ 成立。令 $n\to\infty$，因 $x+nT\to\infty$，可知 $f(x)=L$。不需要连续性。
+
+\begin{taskbox}{原创综合复习 · 平方迭代型函数方程 · PKUTHU-1412（非真题）}
+若 $f\in C[0,1]$ 且 $f(x^2)=f(x)$，证明 $f$ 常值。
+\end{taskbox}
+\ans 对 $0\le x<1$ 迭代得 $f(x)=f(x^{2^n})$；因 $x^{2^n}\to0$，连续性给 $f(x)=f(0)$。最后以 $x\uparrow1$，由端点连续性给 $f(1)=f(0)$。
+
+\begin{taskbox}{原创综合复习 · 平方根的 Hölder 而非 Lipschitz 性 · PKUTHU-1413（非真题）}
+证明 $f(x)=\sqrt{|x|}$ 满足 $|f(x)-f(y)|\le\sqrt{|x-y|}$，但在0不局部 Lipschitz。
+\end{taskbox}
+\ans 对于非负数 $a,b$，$|\sqrt a-\sqrt b|\le\sqrt{|a-b|}$；再利用 $||x|-|y||\le|x-y|$ 得 Hölder 不等式。若在0附近 Lipschitz，则 $\sqrt x\le Kx$ 对充分小的正数 $x$ 成立，即 $1/\sqrt x\le K$，矛盾。
+
 \chapter{导数与可微性}
 
 % 70 entries in this chapter
@@ -3782,6 +3835,20 @@ Leibniz 法则给出
 \[f'_\alpha(x)=\alpha|x|^{\alpha-1}\operatorname{sgn}(x)\sin(1/x)-|x|^{\alpha-2}\cos(1/x).\]
 若 $\alpha>2$ 两项均趋0；若 $1<\alpha\le2$，取 $\sin(1/x)=0,\cos(1/x)=1$ 的子列可知不连续。答案依次为 $\boxed{\alpha>0,\ \alpha>1,\ \alpha>2}$。
 
+
+% 2026-10-28 batch B, original revision exercises
+\begin{taskbox}{原创综合复习 · 立方扰动反函数三阶导数 · PKUTHU-1414（非真题）}
+设 $g(t)=t+t^3$，反函数 $h$。证明全局存在并求 $h'(0),h''(0),h'''(0)$。
+\end{taskbox}
+\ans $g'(t)=1+3t^2>0$ 且 $g(\pm\infty)=\pm\infty$，故存在全局光滑反函数。恒等式 $h+h^3=x$ 求导一次得 $(1+3h^2)h'=1$，再求导得 $(1+3h^2)h''+6h(h')^2=0$。于0处 $h=0,h'=1,h''=0$。再求导并代0得 $h'''+6(h')^3=0$，故 $\boxed{h'(0)=1,\ h''(0)=0,\ h'''(0)=-6}$。
+
+\begin{taskbox}{原创综合复习 · 函数极限不能决定导数极限 · PKUTHU-1415（非真题）}
+构造趋于零而导数在无穷远不收敛的光滑实函数。
+\end{taskbox}
+\ans 取 $f(x)=\sin(x^2)/x$（$x\ge1$），因 $|f(x)|\le1/x$，故 $f(x)\to0$。但
+\[f'(x)=2\cos(x^2)-\sin(x^2)/x^2.\]
+沿 $x_n=\sqrt{2\pi n}$ 得 $f'(x_n)=2$，沿 $y_n=\sqrt{(2n+1)\pi}$ 得 $f'(y_n)=-2$，故导数无极限。
+
 \chapter{微分中值定理与不等式}
 
 % 20 entries in this chapter
@@ -4169,6 +4236,13 @@ f(x+h)=f(x)+hf'(x)+\frac{h^2}{2}f''(\xi).
 \ans 恒等式 $x-\log(1+x)=\int_0^x\frac{t}{1+t}\,dt$ 与
 \[\frac{t}{1+x}\le\frac{t}{1+t}\le t\qquad(0\le t\le x)\]
 积分后即得所求。当 $x>0$，两个被积比较在 $t\in(0,x)$ 均严格，故两边等号只在 $x=0$ 时成立。
+
+
+% 2026-10-28 batch B, original revision exercises
+\begin{taskbox}{原创综合复习 · 对数的弦切严格估计 · PKUTHU-1416（非真题）}
+对 $x>0$，证明 $x/(1+x)<\log(1+x)<x$。
+\end{taskbox}
+\ans 由 $\log(1+x)=\int_0^x (1+t)^{-1}dt$。在 $0<t<x$ 上有 $(1+x)^{-1}<(1+t)^{-1}<1$，两侧在长为 $x>0$ 的区间上积分即得严格不等式。
 
 \chapter{泰勒公式与渐近估计}
 
@@ -4882,6 +4956,15 @@ K=\frac{R}{(x-a)^{n+1}},\]
 由 $K$ 的定义及有限求和，$G(a)=G(x)=0$。在开区间求导时，Taylor 和的相邻项逐项抵消，留下
 \[G'(t)=-\frac{f^{(n+1)}(t)}{n!}(x-t)^n+(n+1)K(x-t)^n.\]
 Rolle 定理给出 $\xi\in(a,x)$ 使 $G'(\xi)=0$。由于 $x-\xi>0$，可约去其 $n$ 次幂，得到 $K=f^{(n+1)}(\xi)/(n+1)!$，代回 $R$ 即得公式。$x<a$ 同理。
+
+% 2026-10-28 batch B, original revision exercises
+\begin{taskbox}{原创综合复习 · 指数三阶 Taylor 误差 · PKUTHU-1417（非真题）}
+证明当 $|x|\le1$ 时，$|e^x-1-x-x^2/2|\le e|x|^3/6$。
+\end{taskbox}
+\ans Taylor 公式（Lagrange 余项）给
+\[e^x=1+x+\frac{x^2}2+\frac{e^\xi x^3}6,\]
+其中 $\xi$ 在0与$x$之间。由 $|x|\le1$ 知 $e^\xi\le e$，两侧取绝对值即得。此处 $e^x$ 在对应闭区间三阶连续可微。
+
 \chapter{函数性态、凸性与极值}
 
 % 50 entries in this chapter
@@ -5748,6 +5831,23 @@ f(t)\ge f(a)-m(a-t)\to+\infty\quad(t\to-\infty),\]
 \ans 由算术—几何平均不等式
 \[|xyz|^{2/3}\le(x^2+y^2+z^2)/3=1/3.\]
 所以最大值为 $\boxed{1/(3\sqrt3)}$，最小值为 $\boxed{-1/(3\sqrt3)}$。等号当且仅当 $|x|=|y|=|z|=1/\sqrt3$；最大值对应负号数偶数，最小值对应负号数奇数。
+
+
+% 2026-10-28 batch B, original revision exercises
+\begin{taskbox}{原创综合复习 · 带权幂函数的唯一最大点 · PKUTHU-1418（非真题）}
+对 $a,b>0$，求 $x^a(1-x)^b$ 在 $0\le x\le1$ 的最大值与全部等号点。
+\end{taskbox}
+\ans 端点值为0，内点正。在 $(0,1)$ 上
+\[\frac{f'(x)}{f(x)}=\frac{a-(a+b)x}{x(1-x)}.\]
+所以在 $x_0=a/(a+b)$ 前增后减，唯一最大值为
+\[\boxed{f(x_0)=\frac{a^ab^b}{(a+b)^{a+b}}}.\]
+
+\begin{taskbox}{原创综合复习 · Gamma 函数的对数凸性 · PKUTHU-1419（非真题）}
+对 $s,t>0$，证明 $\Gamma((s+t)/2)^2\le\Gamma(s)\Gamma(t)$，并求等号条件。
+\end{taskbox}
+\ans 取 $u(x)=x^{(s-1)/2}e^{-x/2}$、$v(x)=x^{(t-1)/2}e^{-x/2}$。二者在 $(0,\infty)$ 上平方可积，Cauchy–Schwarz 给
+\[(\int uv)^2\le(\int u^2)(\int v^2),\]
+即所求。等号要求 $u/v=x^{(s-t)/2}$ 几乎处处常数，故当且仅当 $s=t$。
 
 \chapter{积分计算与积分判别}
 
@@ -7379,6 +7479,22 @@ I&=\int_0^{\pi/6}t\,dt+
 \end{taskbox}
 \ans 换元 $x=e^{-t}$ 得 $I(a)=-\int_0^\infty t e^{-(a+1)t}\,dt$。该积分有限当且仅当 $a>-1$，此时分部积分得 $\boxed{I(a)=-(a+1)^{-2}}$；$a\le-1$ 时向 $-\infty$ 发散。
 
+
+% 2026-10-28 batch B, original revision exercises
+\begin{taskbox}{原创综合复习 · 指数正弦积分的双参数公式 · PKUTHU-1420（非真题）}
+求 $I(a,b)=\int_0^\infty e^{-ax}\sin(bx)\,dx$，其中 $a>0,b\in\mathbb R$。
+\end{taskbox}
+\ans 由 $e^{-ax}$ 支配绝对值，故绝对收敛。设 $J=\int_0^\infty e^{-ax}\cos(bx)dx$。分部积分得 $I=(b/a)J$，$J=1/a-(b/a)I$；解方程得 $\boxed{I=b/(a^2+b^2)}$（$b=0$ 亦满足）。
+
+\begin{taskbox}{原创综合复习 · Beta–Gamma 乘积恒等式 · PKUTHU-1421（非真题）}
+设 $B(a,b)=\int_0^1t^{a-1}(1-t)^{b-1}dt$。对 $a,b>0$ 证明 $B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$。
+\end{taskbox}
+\ans Tonelli 定理将 $\Gamma(a)\Gamma(b)$ 写为
+\[\iint_{u,v>0}e^{-(u+v)}u^{a-1}v^{b-1}\,du\,dv.\]
+以 $r=u+v$、$t=u/(u+v)$ 代换，Jacobi 行列式绝对值为$r$，所得积分为
+\[\int_0^\infty e^{-r}r^{a+b-1}dr\int_0^1t^{a-1}(1-t)^{b-1}dt=\Gamma(a+b)B(a,b).\]
+除以 $\Gamma(a+b)>0$ 即得。
+
 \chapter{定积分应用与几何}
 
 % 16 entries in this chapter
@@ -7851,6 +7967,15 @@ S&=2\pi\sqrt2\int_{\pi/4}^{3\pi/4}(-1+\sqrt2\sin t)\,dt
 \ans 令 $t=x+y,u=x$，则 $0\le u\le t\le1$ 且 Jacobi 因子为1。因被积函数非负，Tonelli 定理给
 \[I(s)=\int_0^1\int_0^t t^s\,du\,dt=\int_0^1t^{s+1}\,dt.\]
 故 $s>-2$ 时 $I(s)=\boxed{1/(s+2)}$，而 $s\le-2$ 时发散至正无穷。
+
+
+% 2026-10-28 batch B, original revision exercises
+\begin{taskbox}{原创综合复习 · n 维标准单形的体积 · PKUTHU-1422（非真题）}
+令 $D_n=\{x_i\ge0,\sum_{i=1}^nx_i\le1\}$。证明其 $n$ 维体积等于 $1/n!$。
+\end{taskbox}
+\ans $n=1$ 时为单位区间。固定 $x_n=t\in[0,1]$，横截面是 $D_{n-1}$ 按 $1-t$ 缩放，截面体积为 $V_{n-1}(1-t)^{n-1}$。Fubini 定理给
+\[V_n=V_{n-1}\int_0^1(1-t)^{n-1}dt=V_{n-1}/n.\]
+归纳得 $\boxed{V_n=1/n!}$。
 
 \chapter{级数与函数列}
 
@@ -9129,6 +9254,24 @@ Leibniz 判别法说明交错级数收敛。另一方面 $\log n/\sqrt n\ge1/\sq
 求 $\sum_{n=1}^\infty(n!/n^n)x^n$ 的收敛半径及实数端点收敛性。
 \end{taskbox}
 \ans 由 Stirling 公式，$(n!/n^n)^{1/n}\to e^{-1}$，故半径 $R=\boxed e$。在 $x=\pm e$ 处，通项绝对值 $n!e^n/n^n\sim\sqrt{2\pi n}$，不趋零，故两端都发散；$|x|<e$ 绝对收敛，$|x|>e$ 发散。
+
+
+% 2026-10-28 batch B, original revision exercises
+\begin{taskbox}{原创综合复习 · 一致收敛与精确最大值 · PKUTHU-1423（非真题）}
+对 $f_n(x)=x^n(1-x)$（$x\in[0,1]$），求最大值并证明一致收敛到零。
+\end{taskbox}
+\ans $f_n'(x)=x^{n-1}(n-(n+1)x)$，故最大点为 $x=n/(n+1)$，且
+\[\|f_n\|_\infty=\left(\frac n{n+1}\right)^n\frac1{n+1}\le\frac1{n+1}\to0.\]
+因此 $f_n$ 一致收敛到零。
+
+\begin{taskbox}{原创综合复习 · Parseval 公式与平方倒数和 · PKUTHU-1424（非真题）}
+用 $f(x)=x$ 在 $(-\pi,\pi)$ 上的 Fourier 正弦级数及 Parseval 等式求 $\sum_{n=1}^\infty n^{-2}$。
+\end{taskbox}
+\ans $f$ 为奇函数且在 $L^2(-\pi,\pi)$，其系数
+\[b_n=\frac2\pi\int_0^\pi x\sin(nx)dx=\frac{2(-1)^{n+1}}n.\]
+Parseval 公式给
+\[\frac1\pi\int_{-\pi}^\pi x^2dx=\sum_{n=1}^\infty b_n^2,\]
+即 $2\pi^2/3=4\sum_{n\ge1}1/n^2$，故 $\boxed{\sum_{n\ge1}1/n^2=\pi^2/6}$。
 
 \chapter{多元函数与向量分析}
 
@@ -12653,6 +12796,20 @@ H(1,\varphi'(0))^{\mathsf T}=0.
 \[\oint_C(-y^3\,dx+x^3\,dy)=3\iint_E(x^2+y^2)\,dx\,dy.\]
 取 $x=au,y=bv$，Jacobi 因子为 $ab$。在单位圆上 $\iint u^2\,du\,dv=\iint v^2\,du\,dv=\pi/4$，故答案为 $\boxed{3\pi ab(a^2+b^2)/4}$。
 
+
+% 2026-10-28 batch B, original revision exercises
+\begin{taskbox}{原创综合复习 · 无旋但无全域势函数 · PKUTHU-1425（非真题）}
+在 $\mathbb R^2\setminus\{0\}$ 上设 $F=(-y/(x^2+y^2),x/(x^2+y^2))$。证明它旋度为0却不是全域梯度场。
+\end{taskbox}
+\ans 直接计算得 $\partial_x F_2=\partial_y F_1=(y^2-x^2)/(x^2+y^2)^2$，所以旋度为0。取单位圆 $\gamma(t)=(\cos t,\sin t)$，有 $F(\gamma(t))=\gamma'(t)$，从而
+\[\oint_\gamma F\cdot dr=\int_0^{2\pi}1\,dt=2\pi\ne0.\]
+梯度场沿闭曲线积分必为0，矛盾。
+
+\begin{taskbox}{原创综合复习 · 径向向量场的球面通量 · PKUTHU-1426（非真题）}
+球面 $S_R:x^2+y^2+z^2=R^2$ 向外定向，求 $F=(x,y,z)$ 的通量并用散度定理验证。
+\end{taskbox}
+\ans 外单位法向 $n=(x,y,z)/R$，故 $F\cdot n=R$；球面积 $4\pi R^2$，通量是 $\boxed{4\pi R^3}$。又 $\operatorname{div}F=3$，球体积为 $4\pi R^3/3$，散度定理同样给 $3\cdot4\pi R^3/3=4\pi R^3$。
+
 \chapter{常微分方程与递推方程}
 
 % 27 entries in this chapter
@@ -13496,6 +13653,13 @@ $\Phi=x^2y^3-y^2\sin x+h(y)$；比较 $\Phi_y=N$ 得 $h'(y)=1$。故
 \[z'=-x+z/x,\qquad(z/x)'=-1.\]
 积分得 $z=Cx-x^2$，即 $\boxed{y=1/(Cx-x^2)}$。最大连通区间为集合 $\{x>0:x\ne C\}$ 的各连通分支（$C\le0$ 时为 $(0,\infty)$）。加上零解就是全部解。
 
+
+% 2026-10-28 batch B, original revision exercises
+\begin{taskbox}{原创综合复习 · 全局线性初值问题 · PKUTHU-1427（非真题）}
+解 $y'+2xy=2x$，并求满足 $y(0)=y_0$ 的唯一全局解。
+\end{taskbox}
+\ans 乘积分因子 $e^{x^2}$ 得 $(e^{x^2}y)'=2xe^{x^2}=(e^{x^2})'$。积分得 $y=1+Ce^{-x^2}$，初值要求 $C=y_0-1$，所以 $\boxed{y(x)=1+(y_0-1)e^{-x^2}}$。连续系数确保全实轴唯一解。
+
 \chapter{综合证明与其他专题}
 
 % 5 entries in this chapter
@@ -13767,5 +13931,12 @@ m-\frac{A-\varepsilon}{2}h^2.\]
 \ans 换元 $u=\pi/2-x,\ t=\sqrt n\,u$ 得
 \[\sqrt n I_n=\int_0^{\pi\sqrt n/2}\cos^n(t/\sqrt n)\,dt.\]
 对固定 $t$，由 $\log\cos v=-v^2/2+O(v^4)$，被积函数趋于 $e^{-t^2/2}$。又 $\tan v\ge v$ 蕴含 $\log\cos v\le-v^2/2$（$0\le v<\pi/2$）。将积分区间外补零并用 $e^{-t^2/2}$ 支配，故由支配收敛定理，极限为 $\int_0^\infty e^{-t^2/2}dt=\boxed{\sqrt{\pi/2}}$。
+
+
+% 2026-10-28 batch B, original revision exercises
+\begin{taskbox}{原创综合复习 · 逐次极限与二重极限的区别 · PKUTHU-1428（非真题）}
+设 $f(x,y)=xy/(x^2+y^2)$（$(x,y)\ne(0,0)$）。证明两个先后取的零点逐次极限都为0，但二重极限不存在。
+\end{taskbox}
+\ans 固定非零的 $x$，使 $y\to0$ 得0；再使 $x\to0$ 仍得0。反过来亦然。但沿 $y=0$ 函数值为0，沿 $y=x\ne0$ 恒为 $1/2$，两条趋向原点的路径给出不同极限，故二重极限不存在。
 
 \end{document}
