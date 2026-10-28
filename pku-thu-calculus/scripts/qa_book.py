@@ -38,7 +38,7 @@ assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert "官方作业与答案来源索引" in tex, "source appendix was dropped"
 
-assert n >= 864, ("unexpected item count regression", n)
+assert n >= 885, ("unexpected item count regression", n)
 assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
@@ -150,9 +150,6 @@ assert all((x.get("source_url") and x.get("page_index") in (9,10,11,12,13,14)
            for x in items if x["source_id"].startswith(("THU-2011-A1-MID-FOLK-",
                                                         "THU-2012-A1-MID-FOLK-",
                                                         "THU-2013-A1-MID-FOLK-")))
-print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
-      + ("[source]" if args.source_only else "[PDF]"))
-
 # 2015 historical THU A1: 15 fill-ins + six computational parts + two proofs.
 assert all(sum(x["source_id"] == "THU-2015-A1-MID-FOLK-"+q for x in items) == 1
            for q in ([f"F{k:02d}" for k in range(1,16)] + ["Q01a","Q01b","Q02a","Q02b","Q03","Q04","P01","P02"]))
@@ -179,3 +176,9 @@ assert not any(x["source_id"] == "THU-2008-CALC-FINAL-FOLK-F14" for x in items)
 # THU 2009 final: require complete exact source identifiers.
 assert all(sum(x["source_id"] == "THU-2009-CALC-FINAL-FOLK-"+q for x in items) == 1
            for q in ([f"F{k:02d}" for k in range(1,16)] + [f"Q{k:02d}" for k in range(1,5)] + ["P01","P02"]))
+
+# 2010 A1 final sample page coverage: 21 distinct IDs.
+assert all(sum(x["source_id"] == "THU-2010-CALC-FINAL-FOLK-"+q for x in items) == 1
+           for q in ([f"F{k:02d}" for k in range(1,16)] + [f"Q{k:02d}" for k in range(1,5)] + ["P01","P02"]))
+print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
+      + ("[source]" if args.source_only else "[PDF]"))
