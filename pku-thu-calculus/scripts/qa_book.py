@@ -257,5 +257,11 @@ assert all(sum(x["source_id"]=="PKU-2017-HW04-"+q for x in items)==1 for q in ["
 _pku_verified_cross_source_ids = ["PKU-2017-HW07-Q06","PKU-2017-HW08-Q01","PKU-2017-HW08-Q02","PKU-2017-HW09-Q01","PKU-2017-HW09-Q06"]
 assert all(sum(any(z["source_id"] == sid for z in x.get("also_found_in_official_homework", [])) for x in items) == 1 for sid in _pku_verified_cross_source_ids), "missing verified PKU homework cross-source linkage"
 
+# Verify the new 21 independently solved 2-page A1 final sample tasks.
+_sample_keys = ["F01","F02","F03","F04","F05","F06","F07","F08","F09","F10","F11","F12","F13","F14","F15","Q01","Q02","Q03","Q04","P01","P02"]
+_sample_ids = ["THU-A1-FINAL-SAMPLE-UNYEAR-" + key for key in _sample_keys]
+assert all(sum(x["source_id"] == sid for x in items) == 1 for sid in _sample_ids), "missing sample tasks"
+assert all(next(x for x in items if x["source_id"] == sid)["source_status"] == "independent_solution_from_third_party_sample_PDF" for sid in _sample_ids), "sample improperly marked official"
+
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
