@@ -38,6 +38,12 @@ def source_id(s):
     return 'UNKNOWN'
 
 def classify(s):
+    if '期末整理卷（2025 发布）' in s[:150]:
+        title=s.split(r'\begin{taskbox}{',1)[1].split('}',1)[0]
+        if '微分方程' in title or '常系数方程' in title:return 11
+        if '黎曼和极限' in title:return 1
+        if '高阶导数' in title or '积分求导' in title:return 3
+        if '对称定积分' in title:return 7
     t=s[:360].replace('微积分 A(1)','').replace('微积分 A1','').replace('高等微积分','')
     if any(x in t for x in ('微分方程','初值问题','欧拉型','常系数方程','二阶常系数')):return 11
     if any(x in t for x in ('多元','偏导','梯度','曲面积分','重积分','方向导数')):return 10
