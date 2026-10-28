@@ -252,5 +252,10 @@ assert not any(x["source_id"]=="THU-2012-A2-FINAL-FOLK-F11" for x in items)
 assert all(sum(x["source_id"]=="PKU-2017-HW02-"+q for x in items)==1
            for q in ["Q01","Q02a","Q02b","Q03a","Q03b","Q03c","Q03d","Q04a","Q04b","Q05a","Q05b","Q05c","Q05d","Q06","Q07a","Q07b","Q08"])
 assert all(sum(x["source_id"]=="PKU-2017-HW04-"+q for x in items)==1 for q in ["Q05","Q08"])
+
+# Confirmed PKU 2017 official-homework overlaps: provenance only, not new boxes.
+_pku_verified_cross_source_ids = ["PKU-2017-HW07-Q06","PKU-2017-HW08-Q01","PKU-2017-HW08-Q02","PKU-2017-HW09-Q01","PKU-2017-HW09-Q06"]
+assert all(sum(any(z["source_id"] == sid for z in x.get("also_found_in_official_homework", [])) for x in items) == 1 for sid in _pku_verified_cross_source_ids), "missing verified PKU homework cross-source linkage"
+
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))

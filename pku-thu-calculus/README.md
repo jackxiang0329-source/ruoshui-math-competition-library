@@ -17,6 +17,8 @@
 
 ### 新确认的历年资料
 
+- **2026-10-28 北大官网交叉核对（零题数增长）**：对照2017秋《数学分析I》[作业07](https://math.pku.edu.cn/teachers/wangjj/2017fall/hw07.pdf)、[作业08](https://math.pku.edu.cn/teachers/wangjj/2017fall/hw08.pdf)、[作业09](https://math.pku.edu.cn/teachers/wangjj/2017fall/hw09.pdf)，五处原有解答缺官方同题关联，现补齐；其余相同小问题号已独立收录，避免重复增加题数。已记录历史题号跳号 `PKUTHU-1297`，旧编号保持稳定，下批新增使用未占用且不冲突编号。
+
 - **2026-10-28 北大2017秋数学分析I第4次作业补全 Q05、Q08**：官方教师课程 PDF [hw04.pdf](https://math.pku.edu.cn/teachers/wangjj/2017fall/hw04.pdf)，给出交错调和级数严格证明与交错嵌套根式的收缩映射证明。前六道原有题目不重复计数。
 
 
