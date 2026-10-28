@@ -38,7 +38,7 @@ assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert "官方作业与答案来源索引" in tex, "source appendix was dropped"
 
-assert n >= 1028, ("unexpected item count regression", n)
+assert n >= 1049, ("unexpected item count regression", n)
 assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
@@ -204,5 +204,9 @@ assert all(sum(x["source_id"] == "THU-2009-MULTI-MID-FOLK-"+q for x in items)==1
 # THU 2010 A2: 24 source-keyed individual mathematical questions/subparts.
 assert all(sum(x["source_id"]=="THU-2010-A2-MID-FOLK-"+q for x in items)==1
            for q in ([f"F{k:02d}" for k in range(1,16)] + ["Q01a","Q01b","Q02","Q03a","Q03b","Q03c","Q04","P01","P02"]))
+# THU 2011 A2: 21 new IDs, 2 links to same problems in 2009/2010.
+assert all(sum(x["source_id"]=="THU-2011-A2-MID-FOLK-"+q for x in items)==1
+           for q in ([f"F{k:02d}" for k in range(1,16) if k not in (7,12)] + ["Q01a","Q01b","Q01c","Q02","Q03","Q04","P01","P02"]))
+assert not any(x["source_id"] in ("THU-2011-A2-MID-FOLK-F07","THU-2011-A2-MID-FOLK-F12") for x in items)
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
