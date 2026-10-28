@@ -305,6 +305,74 @@
 这里对 $k\ge2$ 利用 $k!\ge2^{k-1}$ 即可，故命题成立。
 
 
+
+\begin{taskbox}{北大 2017 秋·数学分析 I·作业 03·第 4 题——Stolz 定理}
+设 $b_n$ 严格递增且 $b_n\to+\infty$，若
+\[\lim_{n\to\infty}\frac{a_n-a_{n-1}}{b_n-b_{n-1}}=\alpha\in\mathbb R,\]
+证明 $a_n/b_n\to\alpha$。
+\end{taskbox}
+\ans 给定 $\varepsilon>0$，存在 $N$，使得对 $k>N$，
+\[(\alpha-\varepsilon)(b_k-b_{k-1})\le a_k-a_{k-1}\le(\alpha+\varepsilon)(b_k-b_{k-1}).\]
+从 $k=N+1$ 加至 $n$，得到
+\[(\alpha-\varepsilon)(b_n-b_N)\le a_n-a_N\le(\alpha+\varepsilon)(b_n-b_N).\]
+由于 $b_n\to+\infty$，最终 $b_n>0$。将两侧除以 $b_n$ 再取上下极限，得到
+\[\alpha-\varepsilon\le\liminf\frac{a_n}{b_n}\le\limsup\frac{a_n}{b_n}\le\alpha+\varepsilon.\]
+令 $\varepsilon\downarrow0$，即得 $\boxed{\lim a_n/b_n=\alpha}$。
+
+
+\begin{taskbox}{北大 2017 秋·数学分析 I·作业 04·第 1 题——柯西性质的否定}
+用不带否定词的量词命题表达“实数数列 $\{a_n\}$ 不是柯西数列”。
+\end{taskbox}
+\ans 柯西性质为
+\[\forall\varepsilon>0\ \exists N\ \forall m,n\ge N:\ |a_m-a_n|<\varepsilon.\]
+依次交换量词并否定内部不等式，可得所求的等价命题：
+\[\boxed{\exists\varepsilon_0>0\ \forall N\in\mathbb N\ \exists m,n\ge N:\ |a_m-a_n|\ge\varepsilon_0.}\]
+特别注意，两个下标 $m,n$ 都必须能够超过任意给定的 $N$。
+
+
+\begin{taskbox}{北大 2017 秋·数学分析 I·作业 04·第 4 题——由上确界证明聚点原理}
+仅使用实数的上确界存在定理，证明每个有界实数数列都有收敛子列。
+\end{taskbox}
+\ans 设 $\{a_n\}$ 有界，定义
+\[E=\{t\in\mathbb R:\text{有无穷多个 }n\text{ 满足 }a_n\ge t\}.\]
+由于数列有界，$E$ 非空且有上界，令 $L=\sup E$。由上确界的定义，对任意 $k\ge1$，有无穷多个 $n$ 满足 $a_n>L-1/k$；另一方面，$L+1/k\notin E$，故只有有限多个 $n$ 满足 $a_n\ge L+1/k$。因此可以递归选取严格递增的下标 $n_k$，使得
+\[L-\frac1k<a_{n_k}<L+\frac1k.\]
+夹逼可知 $\boxed{a_{n_k}\to L}$，从而 $L$ 是该数列的聚点。
+
+
+\begin{taskbox}{北大 2017 秋·数学分析 I·作业 04·第 7 题——线性递推与收敛}
+设 $0<q<1$，$a_{n+1}=b_n+qa_n$（$n\ge1$）。证明数列 $\{a_n\}$ 收敛当且仅当数列 $\{b_n\}$ 收敛。
+\end{taskbox}
+\ans 若 $a_n\to A$，则 $b_n=a_{n+1}-qa_n\to(1-q)A$，必要性成立。
+反过来设 $b_n\to B$，令 $L=B/(1-q)$，$e_n=a_n-L$。由 $L=B+qL$，可得
+\[e_{n+1}=qe_n+(b_n-B).\]
+展开得
+\[e_{n+1}=q^ne_1+\sum_{j=1}^n q^{n-j}(b_j-B).\]
+给定 $\varepsilon>0$，选 $J$ 使 $j\ge J$ 时 $|b_j-B|<\varepsilon(1-q)/2$。有限前段 $\sum_{j<J}q^{n-j}(b_j-B)\to0$；后段的绝对值不超过 $\varepsilon/2$；首项 $q^ne_1\to0$。故 $e_n\to0$，即 $\boxed{a_n\to B/(1-q)}$。
+
+
+\begin{taskbox}{北大 2017 秋·数学分析 I·作业 07·第 2 题——函数型 Stolz 定理}
+设 $T>0$；函数 $f,g$ 在 $[a,\infty)$ 上均局部有界，且 $g(x+T)>g(x)$、$g(x)\to+\infty$。若
+\[\lim_{x\to\infty}\frac{f(x+T)-f(x)}{g(x+T)-g(x)}=\ell\in\mathbb R,\]
+证明 $f(x)/g(x)\to\ell$。
+\end{taskbox}
+\ans 任取 $\varepsilon>0$，存在 $X\ge a$，使对 $t\ge X$ 有
+\[|f(t+T)-f(t)-\ell(g(t+T)-g(t))|\le\varepsilon(g(t+T)-g(t)).\]
+任意 $x\ge X$ 可唯一写为 $x=r+nT$，其中 $r\in[X,X+T)$、$n\ge0$。逐段累加得到
+\[|f(x)-\ell g(x)|\le |f(r)-\ell g(r)|+\varepsilon(g(x)-g(r)).\]
+因 $f,g$ 在紧区间 $[X,X+T]$ 上有界，右侧第一项及 $g(r)$ 均有与 $x$ 无关的有限上界。将不等式除以最终为正且趋于 $+\infty$ 的 $g(x)$，得到
+\[\limsup_{x\to\infty}\left|\frac{f(x)}{g(x)}-\ell\right|\le\varepsilon.\]
+令 $\varepsilon\downarrow0$，结论成立。
+
+
+\begin{taskbox}{清华 微积分 A(1)·期末整理卷（2025 发布）——黎曼和极限}
+计算 $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac1{n+3k}$。
+\end{taskbox}
+\ans 将和式写为
+\[\sum_{k=1}^n\frac1{n+3k}=\frac1n\sum_{k=1}^n\frac1{1+3k/n}.\]
+被积函数 $1/(1+3t)$ 在 $[0,1]$ 连续，所以右端是黎曼和，且
+\[\boxed{\lim_{n\to\infty}\sum_{k=1}^n\frac1{n+3k}=\int_0^1\frac{dt}{1+3t}=\frac13\ln4}.\]
+
 \chapter{函数极限与连续性}
 
 % 20 entries in this chapter
@@ -460,6 +528,43 @@
 \[0<b<\min\{a,m_R\},\qquad c>\max\{a,M_R\}.\]
 由假设存在 $u,v\ge1$ 满足 $g(u)=b$ 和 $g(v)=c$。由于 $b<m_R$ 且 $c>M_R$，必有 $u>R$、$v>R$。在 $u,v$ 之间应用介值定理，可找到 $w>R$ 使 $g(w)=a$，即 $f(w)=aw$。由于 $R>1$ 任意，解集无界，特别包含无穷多个不同实数。证毕。
 
+
+
+\begin{taskbox}{北大 2017 秋·数学分析 I·作业 06·第 5 题——连续的中点仿射函数}
+若连续函数 $f:\mathbb R\to\mathbb R$ 满足
+\[f\!\left(\frac{x+y}{2}\right)=\frac{f(x)+f(y)}2\quad(x,y\in\mathbb R),\]
+证明 $f(x)=[f(1)-f(0)]x+f(0)$。
+\end{taskbox}
+\ans 取 $h(x)=f(x)-f(0)$，则 $h(0)=0$ 且仍满足中点恒等式。分别将 $x+y$ 与 $0$、以及 $x$ 与 $y$ 代入，有
+\[h\!\left(\frac{x+y}{2}\right)=\frac{h(x+y)}2=\frac{h(x)+h(y)}2,\]
+因此 $h(x+y)=h(x)+h(y)$。由可加性得对任意有理数 $r$，$h(r)=rh(1)$；再对实数 $x$ 取有理数列 $r_k\to x$，利用连续性，
+\[h(x)=\lim h(r_k)=\lim r_k h(1)=xh(1).\]
+代回 $h=f-f(0)$，即 $\boxed{f(x)=[f(1)-f(0)]x+f(0)}$。
+
+
+\begin{taskbox}{北大 2017 秋·数学分析 I·作业 07·第 3 题——一致连续性与振幅函数}
+对 $f:(a,b)\to\mathbb R$，定义
+\[\omega_f(\delta)=\sup\{|f(x)-f(y)|:\ x,y\in(a,b),\ |x-y|<\delta\}\in[0,\infty].\]
+证明 $f$ 一致连续当且仅当 $\lim_{\delta\downarrow0}\omega_f(\delta)=0$。
+\end{taskbox}
+\ans 若 $f$ 一致连续，对任意 $\varepsilon>0$，存在 $\delta_0>0$，使 $|x-y|<\delta_0$ 时 $|f(x)-f(y)|<\varepsilon/2$，从而 $0<\delta\le\delta_0$ 时有 $\omega_f(\delta)\le\varepsilon/2<\varepsilon$，所以极限为零。
+反之若该极限为零，对 $\varepsilon>0$ 可取 $\delta>0$ 使 $\omega_f(\delta)<\varepsilon$；于是所有满足 $|x-y|<\delta$ 的 $x,y$ 都有 $|f(x)-f(y)|\le\omega_f(\delta)<\varepsilon$，这就是一致连续性。
+
+
+\begin{taskbox}{北大 2017 秋·数学分析 I·作业 07·第 4 题——百米赛跑的连续性论证}
+一名运动员在 $10$ 秒内完成 $100$ 米。假定累计路程 $s:[0,10]\to\mathbb R$ 连续，$s(0)=0$、$s(10)=100$。证明存在一个长度恰为 $1$ 秒的时间段，运动员在该时间段跑过恰好 $10$ 米。
+\end{taskbox}
+\ans 在 $0\le t\le9$ 定义连续函数 $H(t)=s(t+1)-s(t)$。由望远镜求和，
+\[\sum_{k=0}^9 H(k)=\sum_{k=0}^9 [s(k+1)-s(k)]=s(10)-s(0)=100.\]
+故 $H(0),\ldots,H(9)$ 中至少有一项不大于 $10$，也至少有一项不小于 $10$。若某项恰等于 $10$，结论成立；否则存在 $i,j\in\{0,\ldots,9\}$ 使 $H(i)<10<H(j)$。在 $i,j$ 之间对连续函数 $H$ 应用介值定理，即得 $t_0\in[0,9]$ 使 $\boxed{s(t_0+1)-s(t_0)=10}$。
+
+
+\begin{taskbox}{北大 2017 秋·数学分析 I·作业 07·第 8 题——有界函数远端的平移差}
+设 $f:[0,\infty)\to\mathbb R$ 连续且有界。证明对任意 $\lambda>0$，存在 $x_n\to\infty$，使 $f(x_n+\lambda)-f(x_n)\to0$。
+\end{taskbox}
+\ans 固定 $\lambda>0$，令 $D(x)=f(x+\lambda)-f(x)$，它在 $[0,\infty)$ 上连续。反设不存在所需数列，则存在 $\varepsilon>0$ 及 $R>0$，使所有 $x\ge R$ 都满足 $|D(x)|\ge\varepsilon$（否则逐次可选 $x_n\ge n$ 且 $|D(x_n)|<1/n$）。连续性和区间的连通性使 $D$ 在 $[R,\infty)$ 上保持同一符号。因而对整数 $n$，
+\[f(R+n\lambda)-f(R)=\sum_{k=0}^{n-1}D(R+k\lambda)\]
+的绝对值至少为 $n\varepsilon$，与 $f$ 有界矛盾。故所需序列存在。
 
 \chapter{导数与可微性}
 
@@ -647,6 +752,36 @@ S_n&=\sum_{k=1}^{n}\left[f'(0)\frac{k}{n^2}+\frac{k}{n^2}\varepsilon\!\left(\fra
 当 $a=1$ 时，$\sin(1/h^3)$ 振荡不收敛；当 $a<1$ 时，取满足 $\sin(1/h_k^3)=1$ 与 $\sin(1/t_k^3)=-1$ 的两列正数趋于零的序列，可知差商没有有限极限。因此
 \[\boxed{f_a\text{ 在 }\mathbb R\text{ 上可导}\iff a>1}.\]
 
+
+
+\begin{taskbox}{清华 微积分 A(1)·期末整理卷（2025 发布）——高阶导数}
+已知 $f(x)=\sin(x^3)$，求 $f^{(15)}(0)$。
+\end{taskbox}
+\ans 在零点附近展开幂级数：
+\[\sin(x^3)=\sum_{k=0}^{\infty}\frac{(-1)^kx^{6k+3}}{(2k+1)!}=x^3-\frac{x^9}{3!}+\frac{x^{15}}{5!}-\cdots.\]
+函数在原点的第十五阶导数等于 $x^{15}$ 系数的 $15!$ 倍，因此
+\[\boxed{f^{(15)}(0)=\frac{15!}{5!}}.\]
+
+
+\begin{taskbox}{清华 微积分 A(1)·期末整理卷（2025 发布）——变上下限积分求导}
+求 $\displaystyle F'(x)$，其中 $\displaystyle F(x)=\int_{x^2}^{x^3}\frac{\sin t}{t}\,dt$，被积函数在 $t=0$ 按连续性取值 $1$。
+\end{taskbox}
+\ans 记 $g(t)=\sin t/t$（$t\ne0$）、$g(0)=1$，则 $g$ 连续。微积分基本定理和复合函数求导法则给出
+\[F'(x)=3x^2g(x^3)-2xg(x^2).\]
+对 $x\ne0$，可化为
+\[\boxed{F'(x)=\frac{3\sin(x^3)-2\sin(x^2)}{x}}\quad(x\ne0).\]
+当 $x=0$ 时，右侧未化简的表达式直接给出 $\boxed{F'(0)=0}$。
+
+
+\begin{taskbox}{清华 微积分 A(1)·期末整理卷（2025 发布）——非负多项式与高阶导数}
+设 $p(x)$ 为实系数、次数为 $n$ 的多项式，且 $p(x)\ge0$ 对一切实数成立。证明对任意实数 $x$，
+\[p(x)+p'(x)+p''(x)+\cdots+p^{(n)}(x)\ge0.\]
+\end{taskbox}
+\ans 对固定 $x$，Taylor 公式（对多项式无余项）给出
+\[p(x+t)=\sum_{k=0}^n\frac{p^{(k)}(x)}{k!}t^k.\]
+两边乘以 $e^{-t}$，对 $t\in[0,\infty)$ 积分。因 $\int_0^\infty e^{-t}t^k\,dt=k!$，故
+\[\int_0^\infty e^{-t}p(x+t)\,dt=\sum_{k=0}^np^{(k)}(x).\]
+左侧被积函数非负，积分亦非负，于是得到所证不等式。
 
 \chapter{微分中值定理与不等式}
 
@@ -1141,6 +1276,15 @@ S_n&=\sum_{k=1}^{n}\left[f'(0)\frac{k}{n^2}+\frac{k}{n^2}\varepsilon\!\left(\fra
 因而原积分为 $\boxed{\frac{e^x}{1+x}+C}$。
 
 
+
+\begin{taskbox}{清华 微积分 A(1)·期末整理卷（2025 发布）——对称定积分}
+计算 $\displaystyle\int_0^{\pi}x\sin^2x\,dx$。
+\end{taskbox}
+\ans 设 $I=\int_0^\pi x\sin^2x\,dx$，作变量替换 $x=\pi-t$，利用 $\sin(\pi-t)=\sin t$，得到
+\[I=\int_0^\pi(\pi-t)\sin^2t\,dt=\pi\int_0^\pi\sin^2t\,dt-I.\]
+因 $\int_0^\pi\sin^2t\,dt=\pi/2$，故
+\[\boxed{I=\frac{\pi^2}{4}}.\]
+
 \chapter{定积分应用与几何}
 
 % 2 entries in this chapter
@@ -1223,6 +1367,23 @@ V=\pi\int_{-1}^{1}\bigl[(2+\sqrt{1-y^2})^2-(2-\sqrt{1-y^2})^2\bigr]dy
 \[\boxed{y(x)=\sqrt{2\ln(1+e^x)}}\qquad(x\in\mathbb R).\]
 验证其正性与可微性后代回方程成立。
 
+
+
+\begin{taskbox}{清华 微积分 A(1)·期末整理卷（2025 发布）——可分离微分方程}
+求微分方程 $y'=(1+2x)(1+y^2)$ 的所有实值解。
+\end{taskbox}
+\ans 分离变量得到
+\[\frac{dy}{1+y^2}=(1+2x)\,dx.\]
+积分并整理可得
+\[\arctan y=x+x^2+C,\qquad\boxed{y=\tan(x+x^2+C)},\]
+其中 $C\in\mathbb R$；每一个解定义在使右侧正切函数无极点的连通开区间上。由于 $1+y^2>0$，无额外实常值解。
+
+
+\begin{taskbox}{清华 微积分 A(1)·期末整理卷（2025 发布）——二阶常系数方程}
+求 $y''-2y'+y=2$ 的通解。
+\end{taskbox}
+\ans 对应齐次方程的特征多项式为 $(r-1)^2$，齐次通解是 $(C_1+C_2x)e^x$。常数 $y_p=2$ 是原方程的一个特解，因此
+\[\boxed{y(x)=2+(C_1+C_2x)e^x},\qquad C_1,C_2\in\mathbb R.\]
 
 \chapter{综合证明与其他专题}
 
