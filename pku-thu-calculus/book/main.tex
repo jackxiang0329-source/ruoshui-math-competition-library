@@ -1502,6 +1502,30 @@ $L(c+L)=c(1+L)$，即 $L^2=c$；由于 $L>0$，有 $\boxed{L=\sqrt c}$。
 \[\left|\frac1n\sum_{k=1}^n a_k\right|\le\frac1n\sum_{k=1}^{N-1}|a_k|+\varepsilon.\]
 使 $n\to\infty$ 得 $\limsup$ 不超过 $\varepsilon$，再让 $\varepsilon\downarrow0$ 即得。
 
+
+% batch D original mathematical exercises
+\begin{taskbox}{原创复习 · 加权 Cesàro 极限保持定理 · PKUTHU-1457}
+若 $x_n\to L$，$w_n>0$ 且 $\sum_{k=1}^nw_k\to\infty$，证明 $\frac{\sum_{k=1}^nw_kx_k}{\sum_{k=1}^nw_k}\to L$。
+\end{taskbox}
+\ans 记 $W_n=\sum_{k=1}^nw_k$，任意 $\varepsilon>0$ 选 $N$ 使 $|x_k-L|<\varepsilon$ 对 $k\ge N$ 成立。于是
+\[\left|\frac{\sum_{k=1}^nw_k(x_k-L)}{W_n}\right|\le\frac{\sum_{k=1}^{N-1}w_k|x_k-L|}{W_n}+\varepsilon.\]
+令 $n\to\infty$ 再使 $\varepsilon\downarrow0$ 得结论。
+
+\begin{taskbox}{原创复习 · 调和数与自然对数差的单调性 · PKUTHU-1458}
+证明 $H_n-\log n$ 单调递减、下有界，因而收敛。
+\end{taskbox}
+\ans 由 $\log(1+t)>t/(1+t)$（$t>0$），
+\[(H_{n+1}-\log(n+1))-(H_n-\log n)=\frac1{n+1}-\log(1+1/n)<0.\]
+积分比较给 $H_n\ge\int_1^{n+1}\frac{dt}t=\log(n+1)>\log n$，故序列正且递减，必收敛。
+
+\begin{taskbox}{原创复习 · 望远镜型无穷乘积求值 · PKUTHU-1460}
+证明 $\prod_{n=2}^\infty(1-1/n^2)=1/2$。
+\end{taskbox}
+\ans 有限积
+\[\prod_{n=2}^N\left(1-\frac1{n^2}\right)=\prod_{n=2}^N\frac{n-1}{n}\prod_{n=2}^N\frac{n+1}{n}
+=\frac1N\cdot\frac{N+1}{2}=\frac{N+1}{2N}.\]
+令 $N\to\infty$ 即得。
+
 \chapter{函数极限与连续性}
 
 % 53 entries in this chapter
@@ -2483,6 +2507,13 @@ H(t)=\frac{f(b_t)-f(a_t)}{b_t-a_t}\quad(0\le t\le1).
 证明 $f\in C[a,b]$ 必在 $[a,b]$ 上一致连续。
 \end{taskbox}
 \ans 反设不一致连续，则存在 $\varepsilon_0>0$ 及 $x_n,y_n\in[a,b]$ 满足 $|x_n-y_n|\to0$，但 $|f(x_n)-f(y_n)|\ge\varepsilon_0$。紧性使 $x_{n_k}\to x_\ast$，因两列距离趋零也有 $y_{n_k}\to x_\ast$。连续性令两函数值均趋于 $f(x_\ast)$，矛盾。
+
+
+% batch D original mathematical exercises
+\begin{taskbox}{原创复习 · 平方函数的非全局一致连续 · PKUTHU-1455}
+证明 $f(x)=x^2$ 在每个紧区间一致连续，但在整个实轴不一致连续。
+\end{taskbox}
+\ans 紧区间上的一致连续性由 Heine–Cantor 定理。取 $x_n=n,y_n=n+1/n$，则 $|x_n-y_n|\to0$，但 $|f(y_n)-f(x_n)|=2+1/n^2\to2$，与一致连续性矛盾。
 
 \chapter{导数与可微性}
 
@@ -3923,6 +3954,13 @@ Leibniz 法则给出
 对于单位圆 $x^2+y^2=1$ 在点 $(1,0)$ 附近，证明可唯一表示为 $x=x(y)$，但不能在该点的双侧 $x$ 邻域表示成实值 $y=y(x)$。
 \end{taskbox}
 \ans 记 $F(x,y)=x^2+y^2-1$，有 $F_x(1,0)=2\ne0$，隐函数定理给 $x=\sqrt{1-y^2}$ 的光滑局部分支。若存在定义于包含 $x=1$ 的开区间上的实值 $y(x)$ 满足圆方程，则对于 $x>1$ 应有 $y(x)^2=1-x^2<0$，矛盾。因此不能按 $x$ 在该点求双侧实值函数。
+
+
+% batch D original mathematical exercises
+\begin{taskbox}{原创复习 · 有界导数蕴涵 Lipschitz · PKUTHU-1454}
+设 $f$ 在 $\mathbb R$ 上可导，$|f'|\le M$。证明 $|f(x)-f(y)|\le M|x-y|$。
+\end{taskbox}
+\ans 当 $x\ne y$ 时，微分中值定理给 $f(x)-f(y)=f'(\xi)(x-y)$，其中 $\xi$ 位于 $x,y$ 之间。取绝对值即得；$x=y$ 显然成立。
 
 \chapter{微分中值定理与不等式}
 
@@ -5945,6 +5983,13 @@ f(t)\ge f(a)-m(a-t)\to+\infty\quad(t\to-\infty),\]
 \end{taskbox}
 \ans 设 $m=\int_0^1f(x)dx$。指数函数在 $m$ 处的切线不等式为 $e^t\ge e^m(1+t-m)$。以 $t=f(x)$ 积分，右端为 $e^m$，故得结论。指数严格凸，若 $f$ 非常值连续函数，则在非零长度集合上切线不等式严格；故等号当且仅当 $f$ 常值。
 
+
+% batch D original mathematical exercises
+\begin{taskbox}{原创复习 · 单位圆上三次函数的全局极值 · PKUTHU-1470}
+在 $x^2+y^2=1$ 下，求 $x^2y$ 的最大最小值与等号点。
+\end{taskbox}
+\ans 令 $x^2=1-y^2$，$-1\le y\le1$，目标变成 $g(y)=y-y^3$。有 $g'(y)=1-3y^2$，比较 $y=\pm1/\sqrt3$ 与端点 $\pm1$，得到最大值 $\boxed{2/(3\sqrt3)}$、最小值其负值。等号时 $x=\pm\sqrt{2/3}$，$y$ 分别取正负 $1/\sqrt3$。
+
 \chapter{积分计算与积分判别}
 
 % 88 entries in this chapter
@@ -7617,6 +7662,29 @@ $J>0$，所以全实轴积分为 $2J=\boxed{\sqrt\pi}$。
 在 $t\downarrow0$ 处可积当且仅当 $q>-1$；在 $t\to\infty$ 处若 $p>-1$ 则指数衰减可积，若 $p<-1$ 发散；若 $p=-1$，则要求 $q<-1$，与零附近条件冲突。故充要条件为 $p>-1$ 且 $q>-1$。令 $u=(p+1)t$ 得
 \[\boxed{I(p,q)=\frac{\Gamma(q+1)}{(p+1)^{q+1}}}.\]
 
+
+% batch D original mathematical exercises
+\begin{taskbox}{原创复习 · Wallis 型积分两步递推 · PKUTHU-1459}
+令 $I_n=\int_0^{\pi/2}\sin^nx\,dx$。求 $I_0,I_1$ 并证明 $I_n=(n-1)I_{n-2}/n$（$n\ge2$）。
+\end{taskbox}
+\ans 初值为 $I_0=\pi/2,I_1=1$。分部积分得到
+\[I_n=(n-1)\int_0^{\pi/2}\sin^{n-2}x\cos^2x\,dx=(n-1)(I_{n-2}-I_n),\]
+移项即有 $\boxed{I_n=\frac{n-1}{n}I_{n-2}}$。
+
+\begin{taskbox}{原创复习 · 积分型 Cauchy Schwarz 不等式 · PKUTHU-1463}
+对连续实函数 $f$ 证明 $|\int_a^b f|^2\le(b-a)\int_a^b f^2$，并求等号条件（$a<b$）。
+\end{taskbox}
+\ans 在 $L^2[a,b]$ 中对 $f$ 和常数函数1应用 Cauchy–Schwarz：
+\[\left|\int_a^b f\cdot1\,dx\right|^2\le\int_a^bf^2dx\int_a^b1\,dx=(b-a)\int_a^bf^2dx.\]
+等号要求 $f$ 与常数函数1 线性相关；由连续性等价于 $f$ 全区间常值。
+
+\begin{taskbox}{原创复习 · 高斯积分的二阶矩 · PKUTHU-1464}
+计算 $\int_0^\infty x^2e^{-x^2}\,dx$。
+\end{taskbox}
+\ans 分部积分取 $u=x,dv=xe^{-x^2}dx$，得到
+\[\int_0^\infty x^2e^{-x^2}dx=\left[-\frac x2e^{-x^2}\right]_0^\infty+\frac12\int_0^\infty e^{-x^2}dx=\boxed{\frac{\sqrt\pi}{4}}.\]
+边界项因指数衰减为0，高斯半轴积分为 $\sqrt\pi/2$。
+
 \chapter{定积分应用与几何}
 
 % 16 entries in this chapter
@@ -8114,6 +8182,21 @@ S&=2\pi\sqrt2\int_{\pi/4}^{3\pi/4}(-1+\sqrt2\sin t)\,dt
 \ans 以极坐标 $x=r\cos\theta,y=r\sin\theta$，有
 \[\iint_D(x^2+y^2)\,dx\,dy=\int_0^{2\pi}\int_0^1r^3\,dr\,d\theta=\frac\pi2.\]
 圆盘面积为 $\pi$，故平均值是 $\boxed{1/2}$。
+
+
+% batch D original mathematical exercises
+\begin{taskbox}{原创复习 · 单位方形内点间距离的均值 · PKUTHU-1465}
+求 $\int_0^1\int_0^1|x-y|\,dx\,dy$。
+\end{taskbox}
+\ans 由对角线对称性，
+\[\iint_{[0,1]^2}|x-y|dxdy=2\int_0^1\int_0^x(x-y)\,dy\,dx=\int_0^1x^2dx=\boxed{1/3}.\]
+
+\begin{taskbox}{原创复习 · 标准三角形的交叉矩积分 · PKUTHU-1476}
+在 $D=\{x,y\ge0,\ x+y\le1\}$ 上计算 $\iint_Dxy\,dxdy$。
+\end{taskbox}
+\ans 用 Fubini 定理先对 $y$ 积分：
+\[\iint_Dxy\,dxdy=\int_0^1\int_0^{1-x}xy\,dy\,dx=\frac12\int_0^1x(1-x)^2dx
+=\frac12\left(\frac12-\frac23+\frac14\right)=\boxed{1/24}.\]
 
 \chapter{级数与函数列}
 
@@ -9431,6 +9514,27 @@ Parseval 公式给
 \ans 记任意尾部部分和 $A_{m,k}=\sum_{j=m}^ka_j$。Cauchy 收敛准则使 $m$ 充分大时所有 $k\ge m$ 均有 $|A_{m,k}|<\varepsilon$。Abel 分部求和给
 \[\sum_{j=m}^n a_jb_j=A_{m,n}b_n+\sum_{k=m}^{n-1}A_{m,k}(b_k-b_{k+1}).\]
 若 $|b_j|\le M$ 且单调，右侧绝对值至多 $\varepsilon(M+2M)=3M\varepsilon$，故乘积级数尾和满足 Cauchy 准则并收敛。
+
+
+% batch D original mathematical exercises
+\begin{taskbox}{原创复习 · 一致收敛不能推出导数收敛 · PKUTHU-1461}
+在 $[0,2\pi]$ 设 $f_n(x)=\sin(nx)/n$，证明 $f_n$ 一致趋于0，但导数列并不逐点收敛。
+\end{taskbox}
+\ans 对所有 $x$ 有 $|f_n(x)|\le1/n\to0$，故一致收敛。$f_n'(x)=\cos(nx)$，在 $x=\pi$ 处为 $(-1)^n$，不收敛。
+
+\begin{taskbox}{原创复习 · 振荡积分的定量衰减 · PKUTHU-1466}
+设 $f\in C^1[0,1]$，证明 $\int_0^1f(x)\sin(nx)dx=O(n^{-1})$。
+\end{taskbox}
+\ans 分部积分得
+\[\int_0^1f(x)\sin(nx)dx=\left[-\frac{f(x)\cos(nx)}n\right]_0^1+\frac1n\int_0^1f'(x)\cos(nx)dx.\]
+其绝对值不超过 $(|f(0)|+|f(1)|+\int_0^1|f'|)/n$，即所求估计。
+
+\begin{taskbox}{原创复习 · 由 Parseval 公式求四次倒数和 · PKUTHU-1467}
+用 $f(x)=x^2$（$-\pi<x<\pi$）的 Fourier 系数和 Parseval 等式求 $\sum_{n\ge1}n^{-4}$。
+\end{taskbox}
+\ans 偶函数 $x^2$ 的 Fourier 系数为 $a_0=2\pi^2/3$、$a_n=4(-1)^n/n^2$，$b_n=0$。Parseval 给
+\[\frac1\pi\int_{-\pi}^\pi x^4dx=\frac{a_0^2}{2}+\sum_{n=1}^\infty a_n^2.\]
+即 $2\pi^4/5=2\pi^4/9+16\sum_{n\ge1}n^{-4}$，故和为 $\boxed{\pi^4/90}$。
 
 \chapter{多元函数与向量分析}
 
@@ -12985,6 +13089,24 @@ H(1,\varphi'(0))^{\mathsf T}=0.
 \ans 因 $F\in C^2$，混合二阶偏导可交换，直接展开有 $\nabla\cdot(\nabla\times F)=0$。对向外定向的闭曲面 $S=\partial V$ 应用散度定理，
 \[\iint_S(\nabla\times F)\cdot n\,dS=\iiint_V\nabla\cdot(\nabla\times F)\,dV=0.\]
 
+
+% batch D original mathematical exercises
+\begin{taskbox}{原创复习 · 单位立方体的通量双重计算 · PKUTHU-1468}
+求 $F=(x^2,y^2,z^2)$ 穿过单位立方体 $[0,1]^3$ 外向边界的通量，并直接核验。
+\end{taskbox}
+\ans $\nabla\cdot F=2(x+y+z)$，故散度定理给通量 $2(1/2+1/2+1/2)=\boxed3$。直接分六个面计算，正向面 $x=1,y=1,z=1$ 各贡献1，其余三个面贡献0，和为3。
+
+\begin{taskbox}{原创复习 · 指数梯度场的曲线积分 · PKUTHU-1469}
+若 $F(x,y)=(ye^{xy},xe^{xy})$，求从 $(0,0)$ 到 $(1,1)$ 的任意分段光滑曲线上的 $\int F\cdot dr$。
+\end{taskbox}
+\ans 注意 $F=\nabla(e^{xy})$，势函数全平面光滑。梯度场线积分基本定理给 $\int F\cdot dr=e^{1\cdot1}-e^{0\cdot0}=\boxed{e-1}$，与路径无关。
+
+\begin{taskbox}{原创复习 · 球面面积的参数微分公式 · PKUTHU-1471}
+用球坐标参数化求半径为 $R$ 的球面面积。
+\end{taskbox}
+\ans 取 $r(\theta,\varphi)=(R\sin\theta\cos\varphi,R\sin\theta\sin\varphi,R\cos\theta)$，$0\le\theta\le\pi,0\le\varphi\le2\pi$。直接算得 $|r_\theta\times r_\varphi|=R^2\sin\theta$，因此
+\[A=\int_0^{2\pi}\int_0^\pi R^2\sin\theta\,d\theta d\varphi=\boxed{4\pi R^2}.\]
+
 \chapter{常微分方程与递推方程}
 
 % 27 entries in this chapter
@@ -13845,6 +13967,34 @@ $\Phi=x^2y^3-y^2\sin x+h(y)$；比较 $\Phi_y=N$ 得 $h'(y)=1$。故
 因此特解为 $y_p=(x/4)\sin2x$。由线性方程通解结构，
 \[\boxed{y(x)=C_1\cos2x+C_2\sin2x+\frac x4\sin2x}.\]
 
+
+% batch D original mathematical exercises
+\begin{taskbox}{原创复习 · Logistic 正初值的全局时间解 · PKUTHU-1472}
+求 $y'=ry(1-y/K)$（$r,K>0$）及正初值 $y(0)=y_0>0$ 在 $t\ge0$ 的解，证明分母无零点。
+\end{taskbox}
+\ans 分离变量得
+\[\boxed{y(t)=\frac{K}{1+(K/y_0-1)e^{-rt}}}.\]
+若 $y_0=K$，上式即恒定解。由于 $K/y_0-1>-1$ 且 $0<e^{-rt}\le1$（$t\ge0$），分母严格大于0。代入可核验微分方程与初值。
+
+\begin{taskbox}{原创复习 · 简谐振动的守恒量 · PKUTHU-1473}
+若 $y''+\omega^2y=0$（$\omega>0$），证明 $(y')^2+\omega^2y^2$ 为常数。
+\end{taskbox}
+\ans 对 $E=(y')^2+\omega^2y^2$ 求导，得 $E'=2y'(y''+\omega^2y)=0$。故 $E$ 在每个连通定义区间内保持其初始值不变。
+
+\begin{taskbox}{原创复习 · 平方根微分方程的非唯一初值解 · PKUTHU-1474}
+对 $t\ge0$ 的初值问题 $y'=\sqrt{|y|}$，$y(0)=0$，构造不止一个 $C^1$ 解。
+\end{taskbox}
+\ans $y\equiv0$ 显然是解。任取 $c\ge0$，定义
+\[y_c(t)=\begin{cases}0,&0\le t\le c,\\(t-c)^2/4,&t>c.\end{cases}\]
+于 $c$ 两侧导数都趋零，故为 $C^1$。在 $t>c$，$y_c'=(t-c)/2=\sqrt{y_c}$，其他位置两边均为0。因此不同 $c$ 给出不同解。
+
+\begin{taskbox}{原创复习 · Volterra 积分方程的压缩解法 · PKUTHU-1475}
+求 $y(x)=1+\int_0^x t\,y(t)\,dt$（$x\in[0,1]$），证明连续解唯一。
+\end{taskbox}
+\ans 定义算子 $Ty=1+\int_0^x t\,y(t)dt$，则在 $C[0,1]$ 上
+\[\|Ty-Tz\|_\infty\le\frac12\|y-z\|_\infty.\]
+由 Banach 压缩原理有唯一连续不动点。它自动满足 $y'=xy,\ y(0)=1$，故 $\boxed{y=e^{x^2/2}}$。
+
 \chapter{综合证明与其他专题}
 
 % 5 entries in this chapter
@@ -14123,5 +14273,17 @@ m-\frac{A-\varepsilon}{2}h^2.\]
 设 $f(x,y)=xy/(x^2+y^2)$（$(x,y)\ne(0,0)$）。证明两个先后取的零点逐次极限都为0，但二重极限不存在。
 \end{taskbox}
 \ans 固定非零的 $x$，使 $y\to0$ 得0；再使 $x\to0$ 仍得0。反过来亦然。但沿 $y=0$ 函数值为0，沿 $y=x\ne0$ 恒为 $1/2$，两条趋向原点的路径给出不同极限，故二重极限不存在。
+
+
+% batch D original mathematical exercises
+\begin{taskbox}{原创复习 · 一致极限保持 Riemann 可积性 · PKUTHU-1456}
+若 $f_n$ 在 $[a,b]$ 上 Riemann 可积且一致收敛于 $f$，证明 $f$ 可积且 $\int f_n\to\int f$。
+\end{taskbox}
+\ans 设 $\delta_n=\|f-f_n\|_\infty\to0$。给定 $\varepsilon>0$，选 $n$ 使 $2(b-a)\delta_n<\varepsilon/2$，再选分划 $P$ 使 $U(f_n,P)-L(f_n,P)<\varepsilon/2$。每小段振幅满足 $\operatorname{osc}(f)\le\operatorname{osc}(f_n)+2\delta_n$，于是 $U(f,P)-L(f,P)<\varepsilon$，故 $f$ 可积。并有 $|\int(f_n-f)|\le(b-a)\delta_n\to0$。
+
+\begin{taskbox}{原创复习 · 点态收敛但积分不交换的尖峰列 · PKUTHU-1462}
+在 $[0,1]$ 定义 $f_n(x)=n$ 若 $0<x<1/n$，其余处为0。证明 $f_n\to0$ 逐点，但 $\int_0^1f_n=1$。
+\end{taskbox}
+\ans 固定 $x>0$，足够大的 $n$ 满足 $x>1/n$；$x=0$ 时恒为0，因此逐点极限为0。每个 $f_n$ 是有界阶梯函数，仅在长度为 $1/n$ 的区间上等于 $n$，所以 Riemann 可积，且 $\int_0^1f_n=n(1/n)=1$。
 
 \end{document}
