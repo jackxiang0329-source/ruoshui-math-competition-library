@@ -39,6 +39,12 @@ def source_id(s):
 
 def classify(s):
     t=s[:360]
+    if 'Lipschitz' in t or '李普希兹' in t: return 2
+    if '正根数' in t or '交点数' in t: return 6
+    if '微分比' in t or '为自变量求导' in t: return 3
+    if '线性近似误差' in t: return 5
+    if '无穷远处的导数与函数之和' in t: return 11
+    if '单调导函数必连续' in t: return 3
     if any(x in t for x in ('微分方程','初值问题','欧拉型')):return 11
     if any(x in t for x in ('多元','偏导','梯度','曲面积分','重积分','方向导数')):return 10
     if any(x in t for x in ('级数','幂级数','函数列')):return 9
