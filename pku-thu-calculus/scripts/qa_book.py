@@ -38,7 +38,7 @@ assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert "官方作业与答案来源索引" in tex, "source appendix was dropped"
 
-assert n >= 520, ("unexpected item count regression", n)
+assert n >= 533, ("unexpected item count regression", n)
 assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
@@ -100,3 +100,6 @@ assert all(sum(x["source_id"] == sid for x in items) == 1 for sid in ["THU-2014-
 
 # Page-checked 7-page THU A2 midterm reference batch.
 assert all(sum(row["source_id"] == sid for row in items) == 1 for sid in ["THU-A2-MID-REVIEW-2019PATH-F01","THU-A2-MID-REVIEW-2019PATH-F02","THU-A2-MID-REVIEW-2019PATH-F03","THU-A2-MID-REVIEW-2019PATH-F04","THU-A2-MID-REVIEW-2019PATH-F05","THU-A2-MID-REVIEW-2019PATH-F06","THU-A2-MID-REVIEW-2019PATH-F07","THU-A2-MID-REVIEW-2019PATH-F08","THU-A2-MID-REVIEW-2019PATH-F09","THU-A2-MID-REVIEW-2019PATH-F10","THU-A2-MID-REVIEW-2019PATH-F11","THU-A2-MID-REVIEW-2019PATH-F12","THU-A2-MID-REVIEW-2019PATH-F13","THU-A2-MID-REVIEW-2019PATH-F14","THU-A2-MID-REVIEW-2019PATH-F15","THU-A2-MID-REVIEW-2019PATH-Q16a","THU-A2-MID-REVIEW-2019PATH-Q16b","THU-A2-MID-REVIEW-2019PATH-Q16c","THU-A2-MID-REVIEW-2019PATH-Q17","THU-A2-MID-REVIEW-2019PATH-Q18","THU-A2-MID-REVIEW-2019PATH-Q19a","THU-A2-MID-REVIEW-2019PATH-Q19b","THU-A2-MID-REVIEW-2019PATH-Q20a","THU-A2-MID-REVIEW-2019PATH-Q20b","THU-A2-MID-REVIEW-2019PATH-Q21"])
+
+# PKU 2025 A1 third-party-retyped exam batch.
+assert all(sum(row["source_id"] == sid for row in items) == 1 for sid in ["PKU-2025-A1-FINAL-RECALL-Q01","PKU-2025-A1-FINAL-RECALL-Q02","PKU-2025-A1-FINAL-RECALL-Q03","PKU-2025-A1-FINAL-RECALL-Q04","PKU-2025-A1-FINAL-RECALL-Q05a","PKU-2025-A1-FINAL-RECALL-Q05b","PKU-2025-A1-FINAL-RECALL-Q05c","PKU-2025-A1-FINAL-RECALL-Q06","PKU-2025-A1-FINAL-RECALL-Q07a","PKU-2025-A1-FINAL-RECALL-Q07b","PKU-2025-A1-FINAL-RECALL-Q07c","PKU-2025-A1-FINAL-RECALL-Q08","PKU-2025-A1-FINAL-RECALL-Q09"])

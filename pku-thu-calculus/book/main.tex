@@ -222,7 +222,7 @@ $f(z_1)<\cdots<f(z_k)$，特别有 $f(x)<f(y)$。若固定三点的函数值严�
 
 \chapter{数列极限与收敛原理}
 
-% 56 entries in this chapter
+% 57 entries in this chapter
 
 \problem{HW02-04}{四项极限的严格证明}{分别证明
 \[\text{(a)}\ \frac n{n^3+2}\to0,\qquad
@@ -789,9 +789,19 @@ $2(\sqrt{n+1}-1)\le\sum_{k=1}^nk^{-1/2}\le1+2(\sqrt n-1)$。
 =(x^2+2)\frac{\ln(1+r^2)}{r^2}\to2.\]
 指数函数连续，故原极限为 $\boxed{e^2}$。
 
+
+% PKUTHU-0522 | PKU-2025-A1-FINAL-RECALL-Q02 | 2025 PKU A1 final third-party typed recap
+\begin{taskbox}{北大高数上 A 期末整理·反正切余角的变指数极限（PKU-2025-A1-FINAL-RECALL-Q02）}
+计算 $\displaystyle\lim_{x\to+\infty}\left(\frac\pi2-\arctan x\right)^{1/\ln x}$。
+\end{taskbox}
+\ans 对 $x>0$，$\pi/2-\arctan x=\arctan(1/x)\sim1/x$。故
+\[\frac{\ln(\frac\pi2-\arctan x)}{\ln x}
+=\frac{-\ln x+o(1)}{\ln x}\to-1.\]
+取指数得 $\boxed{e^{-1}}$。
+
 \chapter{函数极限与连续性}
 
-% 40 entries in this chapter
+% 41 entries in this chapter
 
 \problem{HW01-06}{含参数折线}{对任意实数 $a<b$，研究 $y=|x-a|+\frac12|x-b|$ 的图像、分段表达式与最小值。}
 \solution 按 $a,b$ 分段去绝对值：
@@ -1141,6 +1151,15 @@ $x=y$ 时结论显然。
 \[\ln\cos h=-\frac{h^2}{2}+O(h^4),\qquad
 1-\sin\frac{\pi x}{2}=1-\cos\frac{\pi h}{2}=\frac{\pi^2h^2}{8}+O(h^4).\]
 于是 $\lim_{x\to1}f(x)=-4/\pi^2\ne f(1)=0$。因此唯一间断点为 $x=1$，属 $\boxed{\text{可去间断点}}$。
+
+
+% PKUTHU-0521 | PKU-2025-A1-FINAL-RECALL-Q01 | 2025 PKU A1 final third-party typed recap
+\begin{taskbox}{北大高数上 A 期末整理·二维径向极限中的零指数（PKU-2025-A1-FINAL-RECALL-Q01）}
+求 $\displaystyle\lim_{(x,y)\to(0,0)}(x^2+y^2)^{x^2}$。
+\end{taskbox}
+\ans 令 $r=\sqrt{x^2+y^2}\to0^+$，对正底数取对数：
+\[x^2\ln(x^2+y^2)=2x^2\ln r.\]
+因 $0\le x^2\le r^2$ 且 $r^2|\ln r|\to0$，其对数趋于零。故原极限为 $\boxed1$。
 
 \chapter{导数与可微性}
 
@@ -1603,7 +1622,7 @@ $x>0$，$y=x^{\sin(2x+1)}$，求 $dy$。
 
 \chapter{微分中值定理与不等式}
 
-% 15 entries in this chapter
+% 16 entries in this chapter
 
 \problem{HW03-09}{正负交替的无穷嵌套根式}{考虑根式列 $\sqrt7,\ \sqrt{7-\sqrt7},\ \sqrt{7-\sqrt{7+\sqrt7}},\ \sqrt{7-\sqrt{7+\sqrt{7-\sqrt7}}},\dots$，证明收敛并求极限。}
 \solution 定义 $F_-(t)=\sqrt{7-t}$、$F_+(t)=\sqrt{7+t}$。在 $K=[0,4]$ 上，它们都映 $K$ 到 $K$，且由中值定理均满足 $|F_\pm(u)-F_\pm(v)|\le q|u-v|$，可取 $q=1/(2\sqrt3)<1$。第 $n$ 项是固定前缀为 $F_-,F_+,F_-,\dots$ 的 $n-1$ 次映射复合，最后作用到 $\sqrt7$。对任意后续两项 $x_n,x_{n+k}$，它们前 $n-1$ 层相同，深层两个入口均在 $K$，故
@@ -1750,9 +1769,24 @@ $x>0$，$y=x^{\sin(2x+1)}$，求 $dy$。
 \[f'(c)=\frac{0-f(u)}{1-u}<-1.\]
 两种情形得证。
 
+
+% PKUTHU-0533 | PKU-2025-A1-FINAL-RECALL-Q09 | 2025 PKU A1 final third-party typed recap
+\begin{taskbox}{北大高数上 A 期末整理·双端导数为零时的最优函数值界（PKU-2025-A1-FINAL-RECALL-Q09）}
+设 $f$ 在 $[a,b]$ 连续，在内部二阶可导，且
+$f(a)=f(b)=f'(a)=f'(b)=0$、$|f''(x)|\le M$。证明对任意 $x\in[a,b]$，
+\[|f(x)|\le \frac M{16}(b-a)^2.\]
+\end{taskbox}
+\ans 由于 $f$ 连续，$|f|$ 在闭区间取最大值。若最大值为零则结论显然；否则在内点 $c$ 有 $|f(c)|=\max|f|>0$，由 Fermat 定理 $f'(c)=0$。在 $[a,c]$，对任意 $t$，由中值定理与 $|f''|\le M$，
+\[|f'(t)|\le M\min(t-a,c-t),\]
+因为 $f'(a)=f'(c)=0$。所以
+\[|f(c)|=|f(c)-f(a)|\le M\int_a^c\min(t-a,c-t)\,dt=\frac M4(c-a)^2.\]
+同理利用 $[c,b]$ 上 $f'(c)=f'(b)=0$、$f(b)=0$，有 $|f(c)|\le M(b-c)^2/4$。于是
+\[|f(x)|\le |f(c)|\le\frac M4\min\{(c-a)^2,(b-c)^2\}\le\boxed{\frac M{16}(b-a)^2}.\]
+若端点导数只理解为单侧导数，上述中值定理仍成立。
+
 \chapter{泰勒公式与渐近估计}
 
-% 31 entries in this chapter
+% 32 entries in this chapter
 
 \problem{HW08-02}{Lagrange 中值点的渐近位置}{设在 $x_0$ 附近 $f$ 有至 $n-1$ 阶导数、在 $x_0$ 有 $n$ 阶导数（$n\ge2$），且 $f^{(n)}(x_0)\ne0$，$f''(x_0)=\cdots=f^{(n-1)}(x_0)=0$。对 $h\ne0$ 足够小选取 $\theta_h\in(0,1)$ 使 $f(x_0+h)-f(x_0)=h f'(x_0+\theta_hh)$，证明 $\theta_h\to n^{-1/(n-1)}$。}
 \solution 中值定理保证 $\theta_h$ 存在。由 Peano 型 Taylor 展开，
@@ -2063,9 +2097,20 @@ $r_n(x)=\frac1{n!}\int_0^x(x-t)^n f^{(n+1)}(t)\,dt$。证明固定 $0<x<h$ 时 $
 由于 $|h+k|\le\sqrt2\sqrt{h^2+k^2}$，故
 \[\boxed{g=1-(x-1+y)+(x-1+y)^2+o((x-1)^2+y^2)}.\]
 
+
+% PKUTHU-0523 | PKU-2025-A1-FINAL-RECALL-Q03 | 2025 PKU A1 final third-party typed recap
+\begin{taskbox}{北大高数上 A 期末整理·余弦与对数乘积的四阶 Taylor 公式（PKU-2025-A1-FINAL-RECALL-Q03）}
+写出 $\cos(2x)\ln(1+x)$ 在 $0$ 的四阶 Peano 展开。
+\end{taskbox}
+\ans 由
+\[\cos(2x)=1-2x^2+\tfrac23x^4+O(x^6),\qquad
+\ln(1+x)=x-\tfrac12x^2+\tfrac13x^3-\tfrac14x^4+O(x^5)\]
+相乘收集到四阶，得
+\[\boxed{\cos(2x)\ln(1+x)=x-\frac{x^2}2-\frac{5x^3}3+\frac{3x^4}4+o(x^4)}.\]
+
 \chapter{函数性态、凸性与极值}
 
-% 38 entries in this chapter
+% 42 entries in this chapter
 
 \problem{HW01-03}{凹幂的不等式}{给定 $a,b>0$、$0<p<1$，证明 $a^p+b^p\ge(a+b)^p$。}
 \solution 令 $s=a+b$，则 $0<a/s,b/s<1$。由于 $0<t<1$ 与 $0<p<1$ 蕴含 $t^p\ge t$，所以
@@ -2389,6 +2434,48 @@ G''(x)=\frac{2x^2-1}{x^2(1-x^2)^{3/2}}\quad(0<x<1).\]
 \ans 设 $s=x+y,p=xy$。由约束得 $p=(s^2-1)/3$，由 $(x-y)^2=s^2-4p=(4-s^2)/3\ge0$ 知 $-2\le s\le2$。又
 \[f=x^3+y^3-3xy=s^3-3ps-3p=1+s-s^2.\]
 这是开口向下的二次函数，在 $s=1/2$ 取最大值 $\boxed{5/4}$，此时 $(x,y)=((1+\sqrt5)/4,(1-\sqrt5)/4)$ 及其交换；在 $s=-2$ 取最小值 $\boxed{-5}$，此时 $x=y=-1$。
+
+
+% PKUTHU-0524 | PKU-2025-A1-FINAL-RECALL-Q04 | 2025 PKU A1 final third-party typed recap
+\begin{taskbox}{北大高数上 A 期末整理·双端零值与内部正值迫使负二阶导数（PKU-2025-A1-FINAL-RECALL-Q04）}
+设 $f\in C[a,b]$，在 $(a,b)$ 二阶可导，$f(a)=f(b)=0$ 且某 $c\in(a,b)$ 满足 $f(c)>0$。证明某 $\xi\in(a,b)$ 有 $f''(\xi)<0$。
+\end{taskbox}
+\ans 反设 $f''(x)\ge0$ 对全体内点成立。由中值定理，$f'$ 单调不减，故 $f$ 是 $[a,b]$ 上凸函数。对 $x=(1-t)a+tb$（$0<t<1$），凸性给出
+\[f(x)\le(1-t)f(a)+tf(b)=0,\]
+与 $f(c)>0$ 矛盾。故必有某 $\xi$ 使 $f''(\xi)<0$。
+
+
+% PKUTHU-0530 | PKU-2025-A1-FINAL-RECALL-Q07b | 2025 PKU A1 final third-party typed recap
+\begin{taskbox}{北大高数上 A 期末整理·二维局部极小与一维方向限制（PKU-2025-A1-FINAL-RECALL-Q07b）}
+若函数 $g$ 在 $(x_0,y_0)$ 取得局部极小值，证明任意固定角度 $\alpha$ 对应的一元函数
+$h(t)=g(x_0+t\cos\alpha,y_0+t\sin\alpha)$ 在 $t=0$ 亦取得局部极小值。
+\end{taskbox}
+\ans 按二维局部极小的定义，存在 $r>0$，使距离原点位移小于 $r$ 时 $g(x,y)\ge g(x_0,y_0)$。取任意固定 $\alpha$，当 $|t|<r$ 时路径点到 $(x_0,y_0)$ 的距离恰为 $|t|$，故 $h(t)\ge h(0)$。证毕。
+
+
+% PKUTHU-0531 | PKU-2025-A1-FINAL-RECALL-Q07c | 2025 PKU A1 final third-party typed recap
+\begin{taskbox}{北大高数上 A 期末整理·全部直线方向极小并不保证二维极小（PKU-2025-A1-FINAL-RECALL-Q07c）}
+判断下述逆命题：若对每个固定方向 $\ell$，函数 $t\mapsto g(t\ell)$ 都在 $t=0$ 局部极小，则 $g$ 在 $(0,0)$ 必局部极小。要求给出严格证明或反例。
+\end{taskbox}
+\ans 命题为假。取多项式
+\[g(x,y)=(y-x^2)(y-2x^2)=y^2-3x^2y+2x^4.\]
+沿任意固定非竖直或竖直方向 $(x,y)=(ta,tb)$，有
+\[g(ta,tb)=t^2b^2-3t^3a^2b+2t^4a^4.\]
+若 $b\ne0$，二阶正项主导，故足够小的 $t$ 有 $g(ta,tb)\ge0$；若 $b=0$，则 $g(ta,0)=2t^4a^4\ge0$。因此每条固定直线在零点都局部极小。可是沿抛物线 $y=3x^2/2$，
+\[g(x,3x^2/2)=(-x^2/2)(x^2/2)=-x^4/4<0\quad(x\ne0),\]
+所以原点不是二维局部极小。关键在于直线邻域大小不能对方向统一选取。
+
+
+% PKUTHU-0532 | PKU-2025-A1-FINAL-RECALL-Q08 | 2025 PKU A1 final third-party typed recap
+\begin{taskbox}{北大高数上 A 期末整理·对数隐函数的唯一全局极大（PKU-2025-A1-FINAL-RECALL-Q08）}
+设 $z=z(x,y)>0$ 由
+\[(x^2+y^2)z+\ln z+2(x+y+1)=0\]
+确定。求 $z$ 的全局最大值及取值点，并判断有无全局最小值。
+\end{taskbox}
+\ans 对任意固定 $(x,y)$，函数
+$F_{x,y}(z)=(x^2+y^2)z+\ln z+2(x+y+1)$ 在 $z>0$ 的导数为 $x^2+y^2+1/z>0$，且两端极限分别为 $-\infty,+\infty$，故有唯一正根，且由隐函数定理光滑依赖于 $(x,y)$。注意
+\[F_{x,y}(1)=x^2+y^2+2x+2y+2=(x+1)^2+(y+1)^2\ge0.\]
+由于对 $z$ 严格递增，零点必满足 $0<z\le1$，等号仅在 $(x,y)=(-1,-1)$ 成立。因此 $\boxed{\max z=1}$。又取 $x=y=t\to+\infty$ 时，$F_{t,t}(\varepsilon)\to+\infty$ 对每个固定 $\varepsilon>0$ 成立，故 $z(t,t)\to0$。由于 $z$ 始终正，$\inf z=0$ 不达到，故无全局最小值。
 
 \chapter{积分计算与积分判别}
 
@@ -3878,7 +3965,7 @@ $f(x)=\sin^2(x^2)$。求其零点处幂级数及所有 $n\ge1$ 的 $f^{(n)}(0)$�
 
 \chapter{多元函数与向量分析}
 
-% 93 entries in this chapter
+% 98 entries in this chapter
 
 \problem{HW06-01}{椭圆焦点的镜面反射性质}{在椭圆上的任一点 $P$，证明从一个焦点沿直线射向 $P$ 的光线按照镜面反射定律反射后经过另一焦点。}
 \solution 记焦点 $F_1,F_2$，椭圆为 $|P-F_1|+|P-F_2|=2a$。令 $u_i=(P-F_i)/|P-F_i|$ 为从焦点指向 $P$ 的单位向量。对椭圆等值函数求梯度，切线的法向量与 $u_1+u_2$ 平行。设法线单位向量 $N=(u_1+u_2)/|u_1+u_2|$。反射公式把入射单位方向 $u_1$ 变成
@@ -4736,6 +4823,54 @@ $z_x=y-f'(y/x)y/x^2$、$z_y=x+f'(y/x)/x$。在 $(1,0)$，$z_x=0,z_y=2$，因此 
 \[f(t)-f(g(t))g'(t)=g'(t),\]
 因此 $g'(t)=f(t)/(1+f(g(t)))$。取 $t=1$、$g(1)=0$ 得
 \[\boxed{g'(1)=\frac{f(1)}{1+f(0)}}.\]
+
+
+% PKUTHU-0525 | PKU-2025-A1-FINAL-RECALL-Q05a | 2025 PKU A1 final third-party typed recap
+\begin{taskbox}{北大高数上 A 期末整理·点到平面的法向量距离公式（PKU-2025-A1-FINAL-RECALL-Q05a）}
+平面 $\Sigma$ 过 $P_0$，具有非零法向量 $n$；$P_1$ 不在平面上。用 $P_0P_1$ 和 $n$ 表示点到平面的距离。
+\end{taskbox}
+\ans 将向量 $v=\overrightarrow{P_0P_1}$ 在法向量方向正交投影。投影长度等于到平面的垂直距离，故
+\[\boxed{d(P_1,\Sigma)=\frac{|v\cdot n|}{\|n\|}}.\]
+
+
+% PKUTHU-0526 | PKU-2025-A1-FINAL-RECALL-Q05b | 2025 PKU A1 final third-party typed recap
+\begin{taskbox}{北大高数上 A 期末整理·点到空间直线的叉积距离公式（PKU-2025-A1-FINAL-RECALL-Q05b）}
+空间直线 $L$ 过 $P_0$，方向向量 $\tau\ne0$，点 $P_1\notin L$。用 $\overrightarrow{P_0P_1}$ 与 $\tau$ 表示点线距离。
+\end{taskbox}
+\ans 平行四边形面积等于 $\|\overrightarrow{P_0P_1}\times\tau\|$，也等于底边长 $\|\tau\|$ 乘垂直高（所求距离）。故
+\[\boxed{d(P_1,L)=\frac{\|\overrightarrow{P_0P_1}\times\tau\|}{\|\tau\|}}.\]
+
+
+% PKUTHU-0527 | PKU-2025-A1-FINAL-RECALL-Q05c | 2025 PKU A1 final third-party typed recap
+\begin{taskbox}{北大高数上 A 期末整理·两异面直线的公垂线距离（PKU-2025-A1-FINAL-RECALL-Q05c）}
+设异面直线 $L_1,L_2$ 方向向量为 $\tau_1,\tau_2$，已知 $P_i\in L_i$。表达两异面直线的距离。
+\end{taskbox}
+\ans 异面直线的方向向量线性无关，$n=\tau_1\times\tau_2\ne0$。两线之间的最短连线平行于 $n$，故距离是 $v=\overrightarrow{P_1P_2}$ 沿 $n$ 的投影长度：
+\[\boxed{d(L_1,L_2)=\frac{|v\cdot(\tau_1\times\tau_2)|}{\|\tau_1\times\tau_2\|}}.\]
+
+
+% PKUTHU-0528 | PKU-2025-A1-FINAL-RECALL-Q06 | 2025 PKU A1 final third-party typed recap
+\begin{taskbox}{北大高数上 A 期末整理·反正切径向奇函数的全微分（PKU-2025-A1-FINAL-RECALL-Q06）}
+设 $f(0,0)=0$，非原点处
+\[f(x,y)=y\arctan\frac1{\sqrt{x^2+y^2}}.\]
+讨论 $f$ 在原点的可微性，并求微分。
+\end{taskbox}
+\ans 沿坐标轴计算偏导有 $f_x(0,0)=0$、$f_y(0,0)=\pi/2$。设 $r=\sqrt{x^2+y^2}$，则
+\[f(x,y)-\tfrac\pi2y=-y\arctan r,\]
+因为 $\arctan(1/r)=\pi/2-\arctan r$。由 $|\arctan r|\le r$ 得余项绝对值不超过 $r^2=o(r)$，故 $f$ 可微且
+\[\boxed{df(0,0)=\tfrac\pi2\,dy}.\]
+
+
+% PKUTHU-0529 | PKU-2025-A1-FINAL-RECALL-Q07a | 2025 PKU A1 final third-party typed recap
+\begin{taskbox}{北大高数上 A 期末整理·奇异有理函数的任意方向导数（PKU-2025-A1-FINAL-RECALL-Q07a）}
+设 $f(0,0)=0$，在 $(x,y)\ne(0,0)$ 时
+\[f(x,y)=\frac{2xy^3}{x^2+y^4}.\]
+对单位向量 $\ell=(a,b)$，计算原点处 $D_\ell f(0,0)$。
+\end{taskbox}
+\ans 沿直线 $(x,y)=(ta,tb)$，当 $a\ne0$ 时
+\[\frac{f(ta,tb)-f(0,0)}t
+=\frac{2t a b^3}{a^2+t^2 b^4}\to0.\]
+当 $a=0$ 时 $f(0,tb)=0$，极限也为零。因此任意方向导数存在且 $\boxed{D_\ell f(0,0)=0}$。但沿曲线 $x=y^2$ 有 $f(y^2,y)=y$，可见所有方向导数存在不意味着可微。
 
 \chapter{常微分方程与递推方程}
 
