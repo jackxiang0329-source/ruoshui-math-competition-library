@@ -38,7 +38,7 @@ assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert "官方作业与答案来源索引" in tex, "source appendix was dropped"
 
-assert n >= 230, ("unexpected item count regression", n)
+assert n >= 275, ("unexpected item count regression", n)
 assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
@@ -68,3 +68,7 @@ assert all(sum(z["source_id"] == sid for z in items) == 1 for sid in ["PKU-2017-
 
 # Exact IDs for the fall 2021 final / fall 2017 assignment tranche.
 assert all(sum(z["source_id"] == sid for z in items) == 1 for sid in ["PKU-2017-HW08-Q06","PKU-2021-FINAL-Q01b","PKU-2021-FINAL-Q02a","PKU-2021-FINAL-Q02b","PKU-2021-FINAL-Q02c","PKU-2021-FINAL-Q03a","PKU-2021-FINAL-Q03b","PKU-2021-FINAL-Q04b","PKU-2021-FINAL-Q05","PKU-2021-FINAL-Q07"])
+
+# 2026-10-28 bulk tranche, third-party transcriptions must never be mislabeled official.
+assert all(sum(x["source_id"] == sid for x in items) == 1 for sid in ["THU-KMATH-A-F01","THU-KMATH-A-F03","THU-KMATH-A-F04","THU-KMATH-A-F05","THU-KMATH-A-F06","THU-KMATH-A-F08","THU-KMATH-A-F09","THU-KMATH-A-F10","THU-KMATH-A-Q01","THU-KMATH-A-Q02","THU-KMATH-A-Q03","THU-KMATH-A-Q04","THU-KMATH-A-Q05","THU-KMATH-A-Q06","THU-KMATH-A-Q07","THU-KMATH-A-BONUS","THU-KMATH-B-F01","THU-KMATH-B-F03","THU-KMATH-B-F04","THU-KMATH-B-F05","THU-KMATH-B-F06","THU-KMATH-B-F08","THU-KMATH-B-F10","THU-KMATH-B-Q01","THU-KMATH-B-Q02","THU-KMATH-B-Q03","THU-KMATH-B-Q05","THU-KMATH-B-Q06","THU-KMATH-B-Q07","THU-KMATH-C-F02","THU-KMATH-C-F03","THU-KMATH-C-F04","THU-KMATH-C-F07","THU-KMATH-C-F08","THU-KMATH-C-F09","THU-KMATH-C-F10","THU-KMATH-C-Q01","THU-KMATH-C-Q02","THU-KMATH-C-Q03","THU-KMATH-C-Q04","THU-KMATH-C-Q05","THU-KMATH-C-P01","THU-KMATH-C-P02","THU-KMATH-C-P03","THU-KMATH-C-P04"])
+assert sum(x.get("original_page_comparison") == "third_party_text_checked_original_exam_not_verified" for x in items) >= 45
