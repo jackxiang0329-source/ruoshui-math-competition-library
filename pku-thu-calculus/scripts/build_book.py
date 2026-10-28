@@ -60,7 +60,7 @@ def classify(s):
     return 12
 
 BASE=split_items(B.read_text(encoding='utf8'))
-NEW=sum((split_items((SRC / name).read_text(encoding='utf8')) for name in ('extras.tex','pku_2017_integration.tex','pku_2017_missing.tex','thu_compiled_2025_public.tex')), [])
+NEW=sum((split_items((SRC / name).read_text(encoding='utf8')) for name in ('extras.tex','pku_2017_integration.tex','pku_2017_missing.tex','thu_compiled_2025_public.tex','pku_2017_hw08_10_new.tex')), [])
 ALL=BASE+NEW
 assert len(BASE)==101, ('baseline changed',len(BASE))
 assert all(('\\ans' in x or '\\solution' in x) for x in ALL), 'An exercise lacks solution'
@@ -72,7 +72,7 @@ for i,item in enumerate(ALL,1):
     buckets[c].append((i,item))
     entries.append({'record_id':f'PKUTHU-{i:04d}','source_order':i,'source_id':source_id(item),'chapter_number':c+1,'chapter':CHAPTERS[c],
                     'source_status':'mathematics_rephrased_solution_independent',
-                    'original_page_comparison':('verified_official_pdf_page' if source_id(item).startswith(('PKU-2017-HW03','PKU-2017-HW04','PKU-2017-HW13','PKU-2017-HW14')) else 'official_pdf_text_only' if source_id(item).startswith(('PKU-2017-HW06','PKU-2017-HW07')) else 'third_party_text_not_verified_against_original' if source_id(item).startswith('THU-2025-ONLINE') else 'not_complete'),
+                    'original_page_comparison':('verified_official_pdf_page' if source_id(item).startswith(('PKU-2017-HW03','PKU-2017-HW04','PKU-2017-HW08','PKU-2017-HW09','PKU-2017-HW10','PKU-2017-HW13','PKU-2017-HW14')) else 'official_pdf_text_only' if source_id(item).startswith(('PKU-2017-HW06','PKU-2017-HW07')) else 'third_party_text_not_verified_against_original' if source_id(item).startswith('THU-2025-ONLINE') else 'not_complete'),
                     'source_url': ('https://math.pku.edu.cn/teachers/wangjj/2017fall/hw'+source_id(item).split('HW')[1][:2]+'.pdf' if source_id(item).startswith('PKU-2017-HW') else 'https://kmath.cn/math/papername.aspx?paperid=2216' if 'THU-2025-ONLINE' in source_id(item) else '')})
 
 preamble=r'''% !TeX program = xelatex
