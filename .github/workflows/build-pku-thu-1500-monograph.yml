@@ -1,0 +1,43 @@
+name: Build PKU THU 1500-question monograph PDF
+
+on:
+  push:
+    paths:
+      - 'pku-thu-calculus/book/main.tex'
+      - 'pku-thu-calculus/exams/2007-2026/**'
+      - '.github/workflows/build-pku-thu-1500-monograph.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile-pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Build book with XeLaTeX
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          working_directory: pku-thu-calculus/book
+          latexmk_use_xelatex: true
+          args: "-interaction=nonstopmode -file-line-error -halt-on-error"
+      - name: Verify generated PDF and counts
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s pku-thu-calculus/book/main.pdf
+          pdfinfo pku-thu-calculus/book/main.pdf | grep -E '^Pages:'
+          pdftotext pku-thu-calculus/book/main.pdf - | grep -q "前言"
+          pdftotext pku-thu-calculus/book/main.pdf - | grep -q "来源文献与完整链接"
+          python pku-thu-calculus/scripts/qa_book.py --source-only
+      - name: Store single-volume PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: PKU-THU-1500-Complete-Monograph
+          path: pku-thu-calculus/book/main.pdf
+          retention-days: 90
+          if-no-files-found: error
