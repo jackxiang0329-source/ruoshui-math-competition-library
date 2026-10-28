@@ -4,7 +4,7 @@
 
 ## 现行版本（2026-10-28）
 
-**209 道题、209 份解答，按 13 个知识章节编排。**
+**220 道题、220 份解答，按 13 个知识章节编排。**
 其中 80 道来自已整理的北大 2021 秋《高等数学 A》作业，其他来自北大 2017 秋《数学分析 I》、清华《高等微积分 1》部分期中及《微积分 A》部分期末整理题。以上不是历年完整覆盖量；第三方试卷的题面仍待与原卷完整逐页核验。
 
 | 路径 | 用途 |
@@ -17,6 +17,9 @@
 
 ### 新确认的历年资料
 
+- **本轮批量录入 11 题**：北大 2017 秋作业 07 不动点问题，以及北大 2021 秋《高等数学 A》期中试题教师参考答案图片中 10 道不同题。课程[教师主页](https://math.pku.edu.cn/teachers/wangjj/2021fall/index.html)。解答均重新独立编写，教师图片仅用于核对题意；不冒称原卷已全量扫描。
+
+
 - 本轮按官方 PDF 页面新增两道独立题解：2017 秋[作业 03·Q05 嵌套平方根极限](https://math.pku.edu.cn/teachers/wangjj/2017fall/hw03.pdf)（编号 `PKUTHU-0208`），以及[作业 06·Q03 连续单射的单调性](https://math.pku.edu.cn/teachers/wangjj/2017fall/hw06.pdf)（编号 `PKUTHU-0209`）。其余重复题不重复计数。
 
 - 北大 2017 秋官方《数学分析 I》作业：<https://math.pku.edu.cn/teachers/wangjj/2017fall/index.html>。2017 年作业 1、3、11 与已有题目匹配的 **18 处同题来源** 已关联到 `meta/items.json`，不重复计题。
@@ -24,7 +27,7 @@
 - 北大 2010、2011 秋《数学分析 I》期末原卷：已定位到该民间仓库中的文件，暂只入来源索引。
 - 北大 2020 秋周珍楠教授《高等数学 A（1）》官方[作业及答案索引](https://faculty.bicmr.pku.edu.cn/~zhennan/teaching/MA20/hw.html)已核验：**HW 1–12 共 12 套作业，及 12 份配套参考答案（共 24 个 PDF 链接）**。逐套 PDF 具体内容因远端访问限制尚未核验，先收录至 `meta/discovered_sources.json` 的单一来源条目 `PKU-ADV-MATH-A-2020-FALL.homeworks`，**0 道由此新增到正文计数**，不虚报完成转写。PDF 链接指向教师网站，不镜像原件。
 - 北大 2018、2019 秋《数学分析 I》教师课程主页可访问，但作业与考试子页暂未逐卷核验；北大 2020 课程的 Exams 子页也未据此计入习题。
-- 清华历年考试来源：<https://github.com/mathsdream/THU-math-source>；课程作业来源：<https://github.com/PKUanonym/REKCARC-TSC-UHT>。待转写来源不计入 209 道题。
+- 清华历年考试来源：<https://github.com/mathsdream/THU-math-source>；课程作业来源：<https://github.com/PKUanonym/REKCARC-TSC-UHT>。待转写来源不计入 220 道题。
 
 ### 北大 2020 秋作业新来源的整理规则
 

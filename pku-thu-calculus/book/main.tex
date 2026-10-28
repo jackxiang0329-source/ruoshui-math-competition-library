@@ -222,7 +222,7 @@ $f(z_1)<\cdots<f(z_k)$，特别有 $f(x)<f(y)$。若固定三点的函数值严�
 
 \chapter{数列极限与收敛原理}
 
-% 36 entries in this chapter
+% 40 entries in this chapter
 
 \problem{HW02-04}{四项极限的严格证明}{分别证明
 \[\text{(a)}\ \frac n{n^3+2}\to0,\qquad
@@ -598,9 +598,42 @@ $0<x_{n+1}=\sqrt{2x_n}<2$，同时 $x_{n+1}>x_n$
 \[L=\sqrt{2L}\quad\Longrightarrow\quad L(L-2)=0.\]
 因此 $\boxed{L=2}$。
 
+
+% PKUTHU-0214; verified source https://math.pku.edu.cn/teachers/wangjj/2021fall/midsol1.jpg
+\begin{taskbox}{指数根式极限（PKU-2021-MID-Q02a）}
+求 $\displaystyle\lim_{x\to+\infty}\left(\frac{\sqrt{1+x^2}}x\right)^{x^2}$。
+\end{taskbox}
+\ans 对正数取对数，得 $\frac{x^2}{2}\ln(1+x^{-2})\to1/2$，因为 $\ln(1+t)/t\to1$。故极限为 $\boxed{\sqrt e}$。
+
+
+% PKUTHU-0215; verified source https://math.pku.edu.cn/teachers/wangjj/2021fall/midsol4.jpg
+\begin{taskbox}{Cesàro 平均趋零（PKU-2021-MID-Q05a）}
+已知 $a_n\to0$，证明 $\frac1n\sum_{k=1}^na_k\to0$。
+\end{taskbox}
+\ans 对 $\varepsilon>0$ 取 $N$，令 $k\ge N$ 时 $|a_k|<\varepsilon/2$。则
+\[\left|\frac1n\sum_{k=1}^na_k\right|\le\frac1n\sum_{k<N}|a_k|+\frac\varepsilon2.\]
+第一项趋零，故对充分大 $n$ 该式小于 $\varepsilon$。
+
+
+% PKUTHU-0216; verified source https://math.pku.edu.cn/teachers/wangjj/2021fall/midsol4.jpg
+\begin{taskbox}{一阶增量趋零的次线性增长（PKU-2021-MID-Q05b）}
+设 $x_n-x_{n-1}\to0$，证明 $x_n/n\to0$。
+\end{taskbox}
+\ans 记 $a_1=x_1$、$a_n=x_n-x_{n-1}$（$n\ge2$）。则 $a_n\to0$ 且 $\sum_{k=1}^na_k=x_n$，由上一题 Cesàro 平均定理即得 $x_n/n\to0$。
+
+
+% PKUTHU-0217; verified source https://math.pku.edu.cn/teachers/wangjj/2021fall/midsol4.jpg
+\begin{taskbox}{二步增量趋零的次线性增长（PKU-2021-MID-Q05c）}
+设 $x_n-x_{n-2}\to0$，证明 $x_n/n\to0$。
+\end{taskbox}
+\ans 偶数子列 $u_k=x_{2k}$ 和奇数子列 $v_k=x_{2k-1}$ 的相邻差均趋零。由上一题有 $u_k/k\to0$、$v_k/k\to0$，于是
+\[\frac{x_{2k}}{2k}=\frac{u_k}{2k}\to0,\qquad
+\frac{x_{2k-1}}{2k-1}=\frac{k}{2k-1}\frac{v_k}{k}\to0.\]
+合并奇偶指标，结论成立。
+
 \chapter{函数极限与连续性}
 
-% 29 entries in this chapter
+% 34 entries in this chapter
 
 \problem{HW01-06}{含参数折线}{对任意实数 $a<b$，研究 $y=|x-a|+\frac12|x-b|$ 的图像、分段表达式与最小值。}
 \solution 按 $a,b$ 分段去绝对值：
@@ -854,6 +887,46 @@ $f(a)<f(z)<f(b)$。再任取 $a<x<y<b$，用于三点 $x<y<b$，
 端点也由前一不等式处理。因此 $f$ 严格递增。
 若 $f(a)>f(b)$，对 $-f$ 应用相同推理可得严格递减。
 由于 $a\ne b$ 且 $f$ 单射，两端函数值不可能相等，故分类完备。
+
+
+% PKUTHU-0210; verified source https://math.pku.edu.cn/teachers/wangjj/2017fall/hw07.pdf
+\begin{taskbox}{单调映射的不动点（PKU-2017-HW07-Q07）}
+设非递减函数 $f:[a,b]\to[a,b]$ 满足 $f(a)>a$、$f(b)<b$。不假设连续，证明存在 $c\in(a,b)$ 使 $f(c)=c$。
+\end{taskbox}
+\ans 令 $S=\{x\in[a,b]:f(x)\le x\}$，$b\in S$，记 $c=\inf S$。由于 $x<f(a)$ 时 $f(x)\ge f(a)>x$，有 $c\ge f(a)>a$。若 $f(c)>c$，由下确界性质可取 $y\in S$ 且 $c\le y<f(c)$，但单调性给出 $f(y)\ge f(c)>y$，矛盾。若 $f(c)<c$，取 $f(c)<x<c$，则 $f(x)\le f(c)<x$，违背 $c$ 为 $S$ 的下界。故 $f(c)=c$；又 $f(b)<b$，知 $c<b$。
+
+
+% PKUTHU-0211; verified source https://math.pku.edu.cn/teachers/wangjj/2021fall/midsol1.jpg
+\begin{taskbox}{狄利克雷正弦函数的零点（PKU-2021-MID-Q01a）}
+令 $D(x)=1$（$x\in\mathbb Q$），$D(x)=0$（$x\notin\mathbb Q$）。求 $F(x)=D(x)\sin x$ 的零点集合。
+\end{taskbox}
+\ans 所有无理数均为零点。对有理数，零点条件为 $\sin x=0$，即 $x=k\pi$；其唯一有理值是 $x=0$。故零点集合是 $\boxed{(\mathbb R\setminus\mathbb Q)\cup\{0\}}$。
+
+
+% PKUTHU-0212; verified source https://math.pku.edu.cn/teachers/wangjj/2021fall/midsol1.jpg
+\begin{taskbox}{狄利克雷正弦函数的连续点（PKU-2021-MID-Q01b）}
+求 $F(x)=\mathbf 1_{\mathbb Q}(x)\sin x$ 的全部连续点。
+\end{taskbox}
+\ans 当 $x_0=k\pi$ 时，$|F(x)|\le|\sin x|\to0=F(x_0)$，所以连续。若 $\sin x_0\ne0$，从有理数及无理数各取一列趋于 $x_0$，函数值分别趋于 $\sin x_0$ 与 $0$，极限不存在。故连续点恰为 $\boxed{\pi\mathbb Z}$。
+
+
+% PKUTHU-0219; verified source https://math.pku.edu.cn/teachers/wangjj/2021fall/midsol5.jpg
+\begin{taskbox}{一致连续函数的线性增长界（PKU-2021-MID-Q07）}
+设 $f:\mathbb R\to\mathbb R$ 一致连续，证明 $|f(x)|\le A|x|+B$ 对某些 $A,B>0$ 及所有实数 $x$ 成立。
+\end{taskbox}
+\ans 用 $\varepsilon=1$ 选出 $\delta>0$，使 $|u-v|<\delta$ 时 $|f(u)-f(v)|<1$。把 $0$ 至 $x$ 分成 $N=\lfloor2|x|/\delta\rfloor+1$ 段，每段长度小于 $\delta$。望远镜求和有
+\[|f(x)-f(0)|<N\le2|x|/\delta+1.\]
+取 $A=2/\delta$、$B=|f(0)|+1$ 即可。
+
+
+% PKUTHU-0220; verified source https://math.pku.edu.cn/teachers/wangjj/2021fall/midsol6.jpg
+\begin{taskbox}{不连续函数的中间值保障（PKU-2021-MID-Q08）}
+若 $g:[0,1]\to\mathbb R$ 满足 $g(0)=1,g(1)=0$，且 $g(x)+\tan x$ 严格递增，证明 $g$ 取到 $(0,1)$ 内每个值，即使未假设连续。
+\end{taskbox}
+\ans 固定 $0<\eta<1$，取 $E=\{x:g(x)\le\eta\}$，$1\in E$。因 $g(x)+\tan x\ge1$，靠近 $0$ 时 $g(x)\ge1-\tan x>\eta$。故 $c=\inf E>0$。若 $g(c)>\eta$，取 $y_j\in E$ 且 $y_j\to c$，则
+\[g(c)+\tan c\le g(y_j)+\tan y_j\le\eta+\tan y_j,\]
+取极限矛盾。若 $g(c)<\eta$，取 $x_j\uparrow c$，由 $x_j\notin E$ 有 $g(x_j)>\eta$，而单调性给出
+$g(x_j)+\tan x_j\le g(c)+\tan c$，再取极限矛盾。故 $g(c)=\eta$，又 $g(1)=0\ne\eta$，有 $0<c<1$。
 
 \chapter{导数与可微性}
 
@@ -1312,7 +1385,7 @@ S_n&=\sum_{k=1}^{n}\left[f'(0)\frac{k}{n^2}+\frac{k}{n^2}\varepsilon\!\left(\fra
 
 \chapter{函数性态、凸性与极值}
 
-% 19 entries in this chapter
+% 20 entries in this chapter
 
 \problem{HW01-03}{凹幂的不等式}{给定 $a,b>0$、$0<p<1$，证明 $a^p+b^p\ge(a+b)^p$。}
 \solution 令 $s=a+b$，则 $0<a/s,b/s<1$。由于 $0<t<1$ 与 $0<p<1$ 蕴含 $t^p\ge t$，所以
@@ -1480,6 +1553,13 @@ S_n&=\sum_{k=1}^{n}\left[f'(0)\frac{k}{n^2}+\frac{k}{n^2}\varepsilon\!\left(\fra
 \end{taskbox}
 \ans 令 $g(x)=\ln x/x$，则 $g'(x)=(1-\ln x)/x^2$。因此 $g$ 在 $(1,e)$ 上严格递增，在 $(e,\infty)$ 上严格递减，故
 \[\boxed{\max_{x>1}\frac{\ln x}{x}=\frac1e,\quad x=e\text{ 时取等号}}.\]
+
+
+% PKUTHU-0213; verified source https://math.pku.edu.cn/teachers/wangjj/2021fall/midsol1.jpg
+\begin{taskbox}{不取到的上下确界（PKU-2021-MID-Q01c）}
+对 $F(x)=\mathbf 1_{\mathbb Q}(x)\sin x$ 求上下确界，并说明是否取到。
+\end{taskbox}
+\ans 由 $|F|\le1$ 及有理数稠密性，可分别用趋于 $\pi/2$ 和 $-\pi/2$ 的有理数列逼近 $1$ 和 $-1$，故 $\sup F=1,\ \inf F=-1$。若达到 $\pm1$，则 $x$ 既是有理数，又是 $\sin x=\pm1$ 的解；但这类点全是 $\pi$ 的非零半整数倍，均无理。故两界均不取到。
 
 \chapter{积分计算与积分判别}
 
@@ -2026,7 +2106,7 @@ dx=\frac{2(y^2+y+1)}{(2y+1)^2}\,dy.
 
 \chapter{定积分应用与几何}
 
-% 2 entries in this chapter
+% 3 entries in this chapter
 
 \begin{taskbox}{清华 2024—2025 学年·微积分 A1·期末——弧长积分}
 求曲线 $y=\frac23 x^{3/2}$ 在 $0\le x\le8$ 上的弧长。
@@ -2047,6 +2127,14 @@ V=\pi\int_{-1}^{1}\bigl[(2+\sqrt{1-y^2})^2-(2-\sqrt{1-y^2})^2\bigr]dy
 =8\pi\int_{-1}^1\sqrt{1-y^2}\,dy=\boxed{4\pi^2}.
 \]
 
+
+
+% PKUTHU-0218; verified source https://math.pku.edu.cn/teachers/wangjj/2021fall/midsol5.jpg
+\begin{taskbox}{黎曼和等于最大值（PKU-2021-MID-Q06）}
+若 $f\in C[0,1]$、$M=\max_{[0,1]}f$，且
+$\lim_{n\to\infty}(f(0)+f(1/n)+\cdots+f(1))/n=M$，证明 $f\equiv M$。
+\end{taskbox}
+\ans 所给和与右端点黎曼和只相差 $f(0)/n\to0$，所以 $\int_0^1f=M$。连续非负函数 $g=M-f$ 的积分为零。若某点 $g(t)>0$，在其邻域内有正的统一下界，从而积分严格为正，矛盾。因此 $\boxed{f\equiv M}$。
 
 \chapter{级数与函数列}
 
