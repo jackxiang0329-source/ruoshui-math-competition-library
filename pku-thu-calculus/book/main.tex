@@ -395,6 +395,18 @@ x/2-a+b/2,&a\le x\le b,\\
 \end{taskbox}
 \ans 取有理数列 $p_n\uparrow x$、$q_n\downarrow x$，单调性给 $p_n=f(p_n)\le f(x)\le f(q_n)=q_n$。两端趋于 $x$，故由夹逼定理 $f(x)=x$；不需预设连续性。
 
+
+% 2026-10-28 batch C, original practice not official
+\begin{taskbox}{原创训练 · 套缩闭区间交点定理 · PKUTHU-1429}
+若闭区间 $I_n=[a_n,b_n]$ 满足 $I_{n+1}\subset I_n$ 且 $b_n-a_n\to0$，证明 $\bigcap_{n=1}^\infty I_n$ 恰有一个点。
+\end{taskbox}
+\ans 包含关系令 $a_n$ 单调不减、$b_n$ 单调不增，并且 $a_n\le b_n$。两列有界，分别趋于 $a,b$，由 $0\le b_n-a_n\to0$ 得 $a=b$。对每个固定 $k$，任意 $n\ge k$ 的 $a_n,b_n$ 均在 $[a_k,b_k]$，故共同极限 $a$ 属于每个区间。交集若有两点 $u<v$，则 $v-u\le b_n-a_n\to0$，矛盾。
+
+\begin{taskbox}{原创训练 · 连续函数的有限值域必为单点 · PKUTHU-1430}
+设 $f:[a,b]\to\mathbb R$ 连续且值域为有限集合。证明 $f$ 必为常函数。
+\end{taskbox}
+\ans 反设存在 $x<y$ 满足 $f(x)\ne f(y)$。由介值定理，$f([x,y])$ 包含 $f(x)$ 与 $f(y)$ 之间的整个实区间，此区间含无穷多个值，与值域有限矛盾。
+
 \chapter{数列极限与收敛原理}
 
 % 79 entries in this chapter
@@ -1453,6 +1465,43 @@ $L(c+L)=c(1+L)$，即 $L^2=c$；由于 $L>0$，有 $\boxed{L=\sqrt c}$。
 \[\log(n!)\ge((1-\theta)n-1)\log(\theta n).\]
 除以 $n\log n$ 并令 $n\to\infty$ 得 $\liminf\ge1-\theta$。再让 $\theta\downarrow0$，即得极限1。
 
+
+% 2026-10-28 batch C, original practice not official
+\begin{taskbox}{原创训练 · 可和增量保证递推收敛 · PKUTHU-1431}
+设实数列满足 $|x_{n+1}-x_n|\le2^{-n}$。证明它收敛，并对极限 $L$ 估计 $|L-x_n|$。
+\end{taskbox}
+\ans 若 $m>n$，由三角不等式
+\[|x_m-x_n|\le\sum_{k=n}^{m-1}2^{-k}\le2^{1-n}.\]
+因右端随 $n\to\infty$ 趋零，数列为 Cauchy 列，在实数完备性下收敛至 $L$。固定 $n$ 使 $m\to\infty$，得 $\boxed{|L-x_n|\le2^{1-n}}$。
+
+\begin{taskbox}{原创训练 · Newton 平方根迭代的二次误差 · PKUTHU-1432}
+设 $a>0$、$x_1\ge\sqrt a$，递推 $x_{n+1}=\frac12(x_n+a/x_n)$。证明单调收敛至 $\sqrt a$ 并得误差公式。
+\end{taskbox}
+\ans AM–GM 给 $x_{n+1}\ge\sqrt a$；又 $x_{n+1}-x_n=(a-x_n^2)/(2x_n)\le0$，故递减有下界，极限满足 $L=(L+a/L)/2$，从而 $L=\sqrt a$。直接恒等变形得到
+\[\boxed{x_{n+1}-\sqrt a=\frac{(x_n-\sqrt a)^2}{2x_n}},\]
+表明误差具有二次收敛性（分母始终不小于 $2\sqrt a$）。
+
+\begin{taskbox}{原创训练 · 平方根求和的 Riemann 渐近 · PKUTHU-1433}
+证明 $\displaystyle\lim_{n\to\infty}n^{-3/2}\sum_{k=1}^n\sqrt{k}=\frac23$。
+\end{taskbox}
+\ans 将表达式写成
+\[\frac1n\sum_{k=1}^n\sqrt{k/n}.\]
+因 $f(x)=\sqrt x$ 连续于 $[0,1]$，该右端点 Riemann 和收敛到 $\int_0^1\sqrt x\,dx=\boxed{2/3}$。
+
+\begin{taskbox}{原创训练 · 非平凡无穷乘积的望远镜求值 · PKUTHU-1434}
+证明 $\displaystyle\prod_{n=1}^\infty\left(1+\frac1{n(n+2)}\right)=2$。
+\end{taskbox}
+\ans 逐因子分解
+\[1+\frac1{n(n+2)}=\frac{(n+1)^2}{n(n+2)}=\frac{n+1}{n}\frac{n+1}{n+2}.\]
+因此前 $N$ 项之积为 $(N+1)\cdot2/(N+2)=2(N+1)/(N+2)$，令 $N\to\infty$ 得 $\boxed2$。
+
+\begin{taskbox}{原创训练 · Cesàro 均值的收敛保持性 · PKUTHU-1435}
+若 $x_n\to L$，证明 $\frac1n\sum_{k=1}^n x_k\to L$。
+\end{taskbox}
+\ans 令 $a_k=x_k-L$。给定 $\varepsilon>0$，选 $N$ 使 $k\ge N$ 时 $|a_k|<\varepsilon$。于是对 $n\ge N$，
+\[\left|\frac1n\sum_{k=1}^n a_k\right|\le\frac1n\sum_{k=1}^{N-1}|a_k|+\varepsilon.\]
+使 $n\to\infty$ 得 $\limsup$ 不超过 $\varepsilon$，再让 $\varepsilon\downarrow0$ 即得。
+
 \chapter{函数极限与连续性}
 
 % 53 entries in this chapter
@@ -2422,6 +2471,18 @@ H(t)=\frac{f(b_t)-f(a_t)}{b_t-a_t}\quad(0\le t\le1).
 证明 $f(x)=\sqrt{|x|}$ 满足 $|f(x)-f(y)|\le\sqrt{|x-y|}$，但在0不局部 Lipschitz。
 \end{taskbox}
 \ans 对于非负数 $a,b$，$|\sqrt a-\sqrt b|\le\sqrt{|a-b|}$；再利用 $||x|-|y||\le|x-y|$ 得 Hölder 不等式。若在0附近 Lipschitz，则 $\sqrt x\le Kx$ 对充分小的正数 $x$ 成立，即 $1/\sqrt x\le K$，矛盾。
+
+
+% 2026-10-28 batch C, original practice not official
+\begin{taskbox}{原创训练 · 单调函数不连续点至多可数 · PKUTHU-1436}
+证明任意区间上单调不减的实值函数，其不连续点至多可数。
+\end{taskbox}
+\ans 单调函数在每个内点 $x$ 有有限左右极限 $f(x-),f(x+)$；不连续必有严格跳跃 $f(x-)<f(x+)$。对每个此类 $x$ 选有理数 $q_x\in(f(x-),f(x+))$。若 $x<y$，单调性给 $f(x+)\le f(y-)$，所以所选开区间两两不交，$q_x$ 互异。故内点不连续集合可注入 $\mathbb Q$，至多可数；端点至多两个。
+
+\begin{taskbox}{原创训练 · 紧区间连续函数的一致连续性 · PKUTHU-1437}
+证明 $f\in C[a,b]$ 必在 $[a,b]$ 上一致连续。
+\end{taskbox}
+\ans 反设不一致连续，则存在 $\varepsilon_0>0$ 及 $x_n,y_n\in[a,b]$ 满足 $|x_n-y_n|\to0$，但 $|f(x_n)-f(y_n)|\ge\varepsilon_0$。紧性使 $x_{n_k}\to x_\ast$，因两列距离趋零也有 $y_{n_k}\to x_\ast$。连续性令两函数值均趋于 $f(x_\ast)$，矛盾。
 
 \chapter{导数与可微性}
 
@@ -3849,6 +3910,20 @@ Leibniz 法则给出
 \[f'(x)=2\cos(x^2)-\sin(x^2)/x^2.\]
 沿 $x_n=\sqrt{2\pi n}$ 得 $f'(x_n)=2$，沿 $y_n=\sqrt{(2n+1)\pi}$ 得 $f'(y_n)=-2$，故导数无极限。
 
+
+% 2026-10-28 batch C, original practice not official
+\begin{taskbox}{原创训练 · 可导而导数在零无界的函数 · PKUTHU-1438}
+定义 $f(0)=0$、$f(x)=x^2\sin(1/x^2)$（$x\ne0$）。证明 $f'(0)=0$，但 $f'$ 在零附近无界。
+\end{taskbox}
+\ans 在0处差商为 $x\sin(1/x^2)\to0$，故 $f'(0)=0$。对 $x\ne0$，
+\[f'(x)=2x\sin(1/x^2)-\frac2x\cos(1/x^2).\]
+取 $x_n=(2\pi n)^{-1/2}$，则 $f'(x_n)=-2/x_n\to-\infty$，所以导函数在任意零邻域无界。
+
+\begin{taskbox}{原创训练 · 隐函数应选择正确的求解变量 · PKUTHU-1439}
+对于单位圆 $x^2+y^2=1$ 在点 $(1,0)$ 附近，证明可唯一表示为 $x=x(y)$，但不能在该点的双侧 $x$ 邻域表示成实值 $y=y(x)$。
+\end{taskbox}
+\ans 记 $F(x,y)=x^2+y^2-1$，有 $F_x(1,0)=2\ne0$，隐函数定理给 $x=\sqrt{1-y^2}$ 的光滑局部分支。若存在定义于包含 $x=1$ 的开区间上的实值 $y(x)$ 满足圆方程，则对于 $x>1$ 应有 $y(x)^2=1-x^2<0$，矛盾。因此不能按 $x$ 在该点求双侧实值函数。
+
 \chapter{微分中值定理与不等式}
 
 % 20 entries in this chapter
@@ -4965,6 +5040,13 @@ Rolle 定理给出 $\xi\in(a,x)$ 使 $G'(\xi)=0$。由于 $x-\xi>0$，可约去�
 \[e^x=1+x+\frac{x^2}2+\frac{e^\xi x^3}6,\]
 其中 $\xi$ 在0与$x$之间。由 $|x|\le1$ 知 $e^\xi\le e$，两侧取绝对值即得。此处 $e^x$ 在对应闭区间三阶连续可微。
 
+
+% 2026-10-28 batch C, original practice not official
+\begin{taskbox}{原创训练 · 指数函数的双侧基础估计 · PKUTHU-1440}
+对 $x\ge0$ 证明 $1-x\le e^{-x}\le(1+x)^{-1}$，并给出严格性条件。
+\end{taskbox}
+\ans 凸函数 $e^{-x}$ 在0处切线为 $1-x$，故 $e^{-x}\ge1-x$。另一方面 $e^x\ge1+x>0$，取倒数得 $e^{-x}\le1/(1+x)$。指数函数严格凸，且 $e^x>1+x$ 对 $x>0$ 成立，故 $x>0$ 两边均严格，$x=0$ 两边均等号。
+
 \chapter{函数性态、凸性与极值}
 
 % 50 entries in this chapter
@@ -5848,6 +5930,20 @@ f(t)\ge f(a)-m(a-t)\to+\infty\quad(t\to-\infty),\]
 \ans 取 $u(x)=x^{(s-1)/2}e^{-x/2}$、$v(x)=x^{(t-1)/2}e^{-x/2}$。二者在 $(0,\infty)$ 上平方可积，Cauchy–Schwarz 给
 \[(\int uv)^2\le(\int u^2)(\int v^2),\]
 即所求。等号要求 $u/v=x^{(s-t)/2}$ 几乎处处常数，故当且仅当 $s=t$。
+
+
+% 2026-10-28 batch C, original practice not official
+\begin{taskbox}{原创训练 · 加权算术几何平均不等式 · PKUTHU-1441}
+对 $a_i>0$、$\lambda_i>0$、$\sum_{i=1}^m\lambda_i=1$，证明 $\prod a_i^{\lambda_i}\le\sum\lambda_i a_i$，判定等号。
+\end{taskbox}
+\ans $\log$ 严格凹，由 Jensen 不等式
+\[\sum_{i=1}^m\lambda_i\log a_i\le\log\left(\sum_{i=1}^m\lambda_i a_i\right).\]
+指数函数严格递增，故所求乘积不等式成立。严格凹函数的 Jensen 等号当且仅当所有 $a_i$ 相等。
+
+\begin{taskbox}{原创训练 · 积分型 Jensen 指数不等式 · PKUTHU-1442}
+设 $f$ 在 $[0,1]$ 连续，证明 $\exp(\int_0^1 f)\le\int_0^1e^{f(x)}dx$，并判断等号。
+\end{taskbox}
+\ans 设 $m=\int_0^1f(x)dx$。指数函数在 $m$ 处的切线不等式为 $e^t\ge e^m(1+t-m)$。以 $t=f(x)$ 积分，右端为 $e^m$，故得结论。指数严格凸，若 $f$ 非常值连续函数，则在非零长度集合上切线不等式严格；故等号当且仅当 $f$ 常值。
 
 \chapter{积分计算与积分判别}
 
@@ -7495,6 +7591,32 @@ I&=\int_0^{\pi/6}t\,dt+
 \[\int_0^\infty e^{-r}r^{a+b-1}dr\int_0^1t^{a-1}(1-t)^{b-1}dt=\Gamma(a+b)B(a,b).\]
 除以 $\Gamma(a+b)>0$ 即得。
 
+
+% 2026-10-28 batch C, original practice not official
+\begin{taskbox}{原创训练 · 高斯积分的二维计算 · PKUTHU-1443}
+严格证明 $\int_{-\infty}^\infty e^{-x^2}dx=\sqrt\pi$。
+\end{taskbox}
+\ans 令 $J=\int_0^\infty e^{-x^2}dx$。因被积非负，可用 Tonelli 定理并转为极坐标：
+\[J^2=\int_0^\infty\!\!\int_0^\infty e^{-(x^2+y^2)}dx\,dy
+=\int_0^{\pi/2}\int_0^\infty e^{-r^2}r\,dr\,d\theta=\frac\pi4.\]
+$J>0$，所以全实轴积分为 $2J=\boxed{\sqrt\pi}$。
+
+\begin{taskbox}{原创训练 · 四次有理式的三角代换 · PKUTHU-1444}
+计算 $\displaystyle\int_0^\infty\frac{dx}{(1+x^2)^2}$。
+\end{taskbox}
+\ans 取 $x=\tan\theta$，$\theta\in[0,\pi/2)$，有 $dx=\sec^2\theta\,d\theta$，被积变成 $\cos^2\theta$。因此
+\[\int_0^\infty\frac{dx}{(1+x^2)^2}
+=\int_0^{\pi/2}\cos^2\theta\,d\theta
+=\left[\frac\theta2+\frac{\sin2\theta}{4}\right]_0^{\pi/2}=\boxed{\pi/4}.\]
+
+\begin{taskbox}{原创训练 · 对数权重的 Gamma 积分 · PKUTHU-1445}
+对实数 $p,q$ 讨论 $\int_0^1x^p(-\log x)^qdx$ 收敛的充要条件，并在收敛时求值。
+\end{taskbox}
+\ans 换元 $x=e^{-t}$，得到
+\[I(p,q)=\int_0^\infty e^{-(p+1)t}t^q\,dt.\]
+在 $t\downarrow0$ 处可积当且仅当 $q>-1$；在 $t\to\infty$ 处若 $p>-1$ 则指数衰减可积，若 $p<-1$ 发散；若 $p=-1$，则要求 $q<-1$，与零附近条件冲突。故充要条件为 $p>-1$ 且 $q>-1$。令 $u=(p+1)t$ 得
+\[\boxed{I(p,q)=\frac{\Gamma(q+1)}{(p+1)^{q+1}}}.\]
+
 \chapter{定积分应用与几何}
 
 % 16 entries in this chapter
@@ -7976,6 +8098,22 @@ S&=2\pi\sqrt2\int_{\pi/4}^{3\pi/4}(-1+\sqrt2\sin t)\,dt
 \ans $n=1$ 时为单位区间。固定 $x_n=t\in[0,1]$，横截面是 $D_{n-1}$ 按 $1-t$ 缩放，截面体积为 $V_{n-1}(1-t)^{n-1}$。Fubini 定理给
 \[V_n=V_{n-1}\int_0^1(1-t)^{n-1}dt=V_{n-1}/n.\]
 归纳得 $\boxed{V_n=1/n!}$。
+
+
+% 2026-10-28 batch C, original practice not official
+\begin{taskbox}{原创训练 · 椭球体积的线性变换证明 · PKUTHU-1446}
+计算椭球体 $x^2/a^2+y^2/b^2+z^2/c^2\le1$（$a,b,c>0$）的体积。
+\end{taskbox}
+\ans 以线性变换 $(x,y,z)=(au,bv,cw)$ 将椭球映为单位球，Jacobi 行列式为 $abc$。单位球体积由球截面可算：
+\[\int_{-1}^1\pi(1-w^2)\,dw=\frac{4\pi}{3}.\]
+所以原椭球体积为 $\boxed{4\pi abc/3}$。
+
+\begin{taskbox}{原创训练 · 圆盘上径向平方的平均值 · PKUTHU-1447}
+计算单位圆盘 $D=\{x^2+y^2\le1\}$ 上函数 $x^2+y^2$ 的平均值。
+\end{taskbox}
+\ans 以极坐标 $x=r\cos\theta,y=r\sin\theta$，有
+\[\iint_D(x^2+y^2)\,dx\,dy=\int_0^{2\pi}\int_0^1r^3\,dr\,d\theta=\frac\pi2.\]
+圆盘面积为 $\pi$，故平均值是 $\boxed{1/2}$。
 
 \chapter{级数与函数列}
 
@@ -9272,6 +9410,27 @@ Leibniz 判别法说明交错级数收敛。另一方面 $\log n/\sqrt n\ge1/\sq
 Parseval 公式给
 \[\frac1\pi\int_{-\pi}^\pi x^2dx=\sum_{n=1}^\infty b_n^2,\]
 即 $2\pi^2/3=4\sum_{n\ge1}1/n^2$，故 $\boxed{\sum_{n\ge1}1/n^2=\pi^2/6}$。
+
+
+% 2026-10-28 batch C, original practice not official
+\begin{taskbox}{原创训练 · 幂函数列的非一致收敛 · PKUTHU-1448}
+讨论 $f_n(x)=x^n$ 在 $[0,1]$ 的点态极限及一致收敛性。
+\end{taskbox}
+\ans 固定 $0\le x<1$ 时 $x^n\to0$，而 $f_n(1)=1$。极限函数在1不连续。若连续函数列在紧区间一致收敛，其极限应连续，因此不一致收敛。亦可直接验证 $\sup_{x\in[0,1)}|x^n-0|=1$ 对任意 $n$ 成立。
+
+\begin{taskbox}{原创训练 · 一致交错判别的参数函数级数 · PKUTHU-1449}
+证明 $\sum_{n=1}^\infty(-1)^n x/(n+x)$ 在 $x\in[0,1]$ 上一致收敛。
+\end{taskbox}
+\ans 对固定 $x\in[0,1]$，$a_n(x)=x/(n+x)\ge0$ 且随 $n$ 单调不增趋于0。Leibniz 余项界可同时用于每个 $x$：
+\[\left|\sum_{n=N+1}^\infty(-1)^n\frac{x}{n+x}\right|\le\frac{x}{N+1+x}\le\frac1{N+1}.\]
+右侧与 $x$ 无关且趋零，故一致收敛。
+
+\begin{taskbox}{原创训练 · Abel 分部求和的收敛乘子判别 · PKUTHU-1450}
+若数项级数 $\sum a_n$ 收敛，且实数列 $b_n$ 单调有界，证明 $\sum a_nb_n$ 收敛。
+\end{taskbox}
+\ans 记任意尾部部分和 $A_{m,k}=\sum_{j=m}^ka_j$。Cauchy 收敛准则使 $m$ 充分大时所有 $k\ge m$ 均有 $|A_{m,k}|<\varepsilon$。Abel 分部求和给
+\[\sum_{j=m}^n a_jb_j=A_{m,n}b_n+\sum_{k=m}^{n-1}A_{m,k}(b_k-b_{k+1}).\]
+若 $|b_j|\le M$ 且单调，右侧绝对值至多 $\varepsilon(M+2M)=3M\varepsilon$，故乘积级数尾和满足 Cauchy 准则并收敛。
 
 \chapter{多元函数与向量分析}
 
@@ -12810,6 +12969,22 @@ H(1,\varphi'(0))^{\mathsf T}=0.
 \end{taskbox}
 \ans 外单位法向 $n=(x,y,z)/R$，故 $F\cdot n=R$；球面积 $4\pi R^2$，通量是 $\boxed{4\pi R^3}$。又 $\operatorname{div}F=3$，球体积为 $4\pi R^3/3$，散度定理同样给 $3\cdot4\pi R^3/3=4\pi R^3$。
 
+
+% 2026-10-28 batch C, original practice not official
+\begin{taskbox}{原创训练 · 旋转抛物面的表面积 · PKUTHU-1451}
+计算曲面 $z=x^2+y^2$ 在单位圆盘 $x^2+y^2\le1$ 上方部分的面积。
+\end{taskbox}
+\ans 函数图形的表面积元为 $\sqrt{1+z_x^2+z_y^2}\,dx\,dy=\sqrt{1+4x^2+4y^2}\,dx\,dy$。极坐标给
+\[A=2\pi\int_0^1 r\sqrt{1+4r^2}\,dr
+=\frac\pi6\left[(1+4r^2)^{3/2}\right]_{r=0}^{1}
+=\boxed{\frac\pi6(5^{3/2}-1)}.\]
+
+\begin{taskbox}{原创训练 · 闭曲面上旋度通量为零 · PKUTHU-1452}
+若 $F$ 在包围有界体积 $V$ 的光滑闭曲面 $S$ 的邻域为 $C^2$ 向量场，证明 $\iint_S(\nabla\times F)\cdot n\,dS=0$。
+\end{taskbox}
+\ans 因 $F\in C^2$，混合二阶偏导可交换，直接展开有 $\nabla\cdot(\nabla\times F)=0$。对向外定向的闭曲面 $S=\partial V$ 应用散度定理，
+\[\iint_S(\nabla\times F)\cdot n\,dS=\iiint_V\nabla\cdot(\nabla\times F)\,dV=0.\]
+
 \chapter{常微分方程与递推方程}
 
 % 27 entries in this chapter
@@ -13659,6 +13834,16 @@ $\Phi=x^2y^3-y^2\sin x+h(y)$；比较 $\Phi_y=N$ 得 $h'(y)=1$。故
 解 $y'+2xy=2x$，并求满足 $y(0)=y_0$ 的唯一全局解。
 \end{taskbox}
 \ans 乘积分因子 $e^{x^2}$ 得 $(e^{x^2}y)'=2xe^{x^2}=(e^{x^2})'$。积分得 $y=1+Ce^{-x^2}$，初值要求 $C=y_0-1$，所以 $\boxed{y(x)=1+(y_0-1)e^{-x^2}}$。连续系数确保全实轴唯一解。
+
+
+% 2026-10-28 batch C, original practice not official
+\begin{taskbox}{原创训练 · 共振受迫常微分方程 · PKUTHU-1453}
+求二阶方程 $y''+4y=\cos(2x)$ 的全体实解。
+\end{taskbox}
+\ans 对应齐次解为 $C_1\cos2x+C_2\sin2x$。直接计算
+\[(D^2+4)(x\sin2x)=4\cos2x,\]
+因此特解为 $y_p=(x/4)\sin2x$。由线性方程通解结构，
+\[\boxed{y(x)=C_1\cos2x+C_2\sin2x+\frac x4\sin2x}.\]
 
 \chapter{综合证明与其他专题}
 
