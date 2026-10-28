@@ -23,7 +23,7 @@ practice = rows("original_practice_index.csv")
 items = json.loads((ROOT / "meta" / "items.json").read_text(encoding="utf-8"))
 tex = (ROOT / "book" / "main.tex").read_text(encoding="utf-8")
 
-assert len(catalog) >= 36, "historical sources were lost"
+assert len(catalog) >= 38, "historical sources were lost"
 assert len({(r["school"], r["year"], r["course"], r["exam_type"], r["variant"], r["url"]) for r in catalog}) == len(catalog)
 assert all(2007 <= int(r["year"]) <= 2026 for r in catalog)
 assert all(r["url"].startswith("https://") for r in catalog)
