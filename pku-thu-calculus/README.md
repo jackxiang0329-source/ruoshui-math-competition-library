@@ -12,7 +12,6 @@
 | `book/main.tex` | **唯一正文 TeX**：原创 TikZ 封面、13 章、逐题解答 |
 | `meta/items.json` | 每道题的来源、章节、原卷核对等级、同题跨年份关联 |
 | `meta/discovered_sources.json` | 已发现的官方/民间试卷与作业来源；**不等于完成转写** |
-| `meta/sources.csv`、`meta/additional_sources.json` | 历史阶段的原始来源表，逐步合并整理 |
 | `scripts/qa_book.py` | 原生 TeX 结构质检与 PDF 编译结果检查 |
 | `scripts/discover_sources.py` | 在线来源扫描，保留已有的人工核验记录 |
 
@@ -39,3 +38,5 @@ python3 pku-thu-calculus/scripts/qa_book.py
 ```
 
 原始资料的权利仍归各权利人所有。仓库只保存数学条件的必要重述、独立解答及可追溯的来源元数据，不批量镜像外部原卷，也不使用两校官方标志。
+
+旧版 `sources.csv`、`additional_sources.json` 已合并进唯一来源索引 `meta/discovered_sources.json`；历史文件可通过 Git 查看，不再并行维护。
