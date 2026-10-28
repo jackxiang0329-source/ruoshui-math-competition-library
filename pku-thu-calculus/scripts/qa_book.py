@@ -60,9 +60,6 @@ if not args.source_only:
     assert extracted.count("解答") >= n, "PDF missing solutions"
     assert f"第 {n} 题" in extracted, "last exercise not visible in PDF"
 
-print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
-      + ("[source]" if args.source_only else "[PDF]"))
-
 # Exact provenance check on the teacher-posted midterm source tranche.
 assert all(sum(z["source_id"] == sid for z in items) == 1 for sid in ["PKU-2017-HW07-Q07","PKU-2021-MID-Q01a","PKU-2021-MID-Q01b","PKU-2021-MID-Q01c","PKU-2021-MID-Q02a","PKU-2021-MID-Q05a","PKU-2021-MID-Q05b","PKU-2021-MID-Q05c","PKU-2021-MID-Q06","PKU-2021-MID-Q07","PKU-2021-MID-Q08"])
 
@@ -147,3 +144,11 @@ assert not any(x["source_id"] in ("THU-2012-A1-MID-FOLK-F09", "THU-2012-A1-MID-F
 assert all(sum(x["source_id"] == "THU-2013-A1-MID-FOLK-"+q for x in items) == 1
            for q in ([f"F{k:02d}" for k in range(1,16)] +
                      ["Q01","Q02","Q03","Q04a","Q04b","P01","P02a","P02b"]))
+# Report success only after all provenance and uniqueness checks have run.
+assert all((x.get("source_url") and x.get("page_index") in (9,10,11,12,13,14)
+            and x.get("original_page_comparison"))
+           for x in items if x["source_id"].startswith(("THU-2011-A1-MID-FOLK-",
+                                                        "THU-2012-A1-MID-FOLK-",
+                                                        "THU-2013-A1-MID-FOLK-")))
+print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
+      + ("[source]" if args.source_only else "[PDF]"))
