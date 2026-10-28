@@ -38,7 +38,7 @@ assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert "官方作业与答案来源索引" in tex, "source appendix was dropped"
 
-assert n >= 220, ("unexpected item count regression", n)
+assert n >= 230, ("unexpected item count regression", n)
 assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
@@ -65,3 +65,6 @@ print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
 
 # Exact provenance check on the teacher-posted midterm source tranche.
 assert all(sum(z["source_id"] == sid for z in items) == 1 for sid in ["PKU-2017-HW07-Q07","PKU-2021-MID-Q01a","PKU-2021-MID-Q01b","PKU-2021-MID-Q01c","PKU-2021-MID-Q02a","PKU-2021-MID-Q05a","PKU-2021-MID-Q05b","PKU-2021-MID-Q05c","PKU-2021-MID-Q06","PKU-2021-MID-Q07","PKU-2021-MID-Q08"])
+
+# Exact IDs for the fall 2021 final / fall 2017 assignment tranche.
+assert all(sum(z["source_id"] == sid for z in items) == 1 for sid in ["PKU-2017-HW08-Q06","PKU-2021-FINAL-Q01b","PKU-2021-FINAL-Q02a","PKU-2021-FINAL-Q02b","PKU-2021-FINAL-Q02c","PKU-2021-FINAL-Q03a","PKU-2021-FINAL-Q03b","PKU-2021-FINAL-Q04b","PKU-2021-FINAL-Q05","PKU-2021-FINAL-Q07"])
