@@ -14,4 +14,6 @@
 
 **特别提醒**：仓库是由本地分类镜像建立。重新同步前要先按上述迁移表调整本地目录，否则原有错误分类可能再出现。完整回滚可从 `backup/pre-classification-2026-10-24` 分支恢复。
 
+当前重点专题：[北京大学 × 清华大学高等数学与微积分题库（LaTeX单册、整卷整理与来源总表）](pku-thu-calculus/README.md)。
+
 关联仓库：[数学交付包](https://github.com/jackxiang0329-source/math-delivery-packs) · [图书翻译](https://github.com/jackxiang0329-source/math-book-translations) · [翻译源码](https://github.com/jackxiang0329-source/math_tran) · [数学专题笔记](https://github.com/jackxiang0329-source/math-misc-notes) · [QQ 群试题专项](https://github.com/jackxiang0329-source/ruoshui-qq-mathproblems)
