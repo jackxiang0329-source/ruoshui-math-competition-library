@@ -38,7 +38,7 @@ assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert "官方作业与答案来源索引" in tex, "source appendix was dropped"
 
-assert n >= 298, ("unexpected item count regression", n)
+assert n >= 313, ("unexpected item count regression", n)
 assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
@@ -75,3 +75,5 @@ assert sum(x.get("original_page_comparison") == "third_party_text_checked_origin
 
 # THU 2022 batch: exactly one source ID per transcribed item.
 assert all(sum(x["source_id"] == sid for x in items) == 1 for sid in ["THU-2022-CALC-FINAL-C01","THU-2022-CALC-FINAL-C02","THU-2022-CALC-FINAL-C03","THU-2022-CALC-FINAL-C04","THU-2022-CALC-FINAL-C05","THU-2022-CALC-FINAL-F01","THU-2022-CALC-FINAL-F02","THU-2022-CALC-FINAL-F03","THU-2022-CALC-FINAL-F04","THU-2022-CALC-FINAL-F05","THU-2022-CALC-FINAL-F06","THU-2022-CALC-FINAL-F07","THU-2022-CALC-FINAL-F08","THU-2022-CALC-FINAL-Q01","THU-2022-CALC-FINAL-Q02","THU-2022-CALC-FINAL-Q03","THU-2022-CALC-FINAL-Q04","THU-2022-CALC-FINAL-Q05","THU-2022-CALC-FINAL-Q06","THU-2022-CALC-FINAL-Q07","THU-2022-CALC-FINAL-Q08","THU-2022-CALC-FINAL-Q09","THU-2022-CALC-FINAL-Q10"])
+
+assert all(sum(x["source_id"] == sid for x in items) == 1 for sid in ["PKU-2025-A2-FINAL-Q1a","PKU-2025-A2-FINAL-Q1b","PKU-2025-A2-FINAL-Q2a","PKU-2025-A2-FINAL-Q2b","PKU-2025-A2-FINAL-Q3a","PKU-2025-A2-FINAL-Q3b","PKU-2025-A2-FINAL-Q4a","PKU-2025-A2-FINAL-Q4b","PKU-2025-A2-FINAL-Q5","PKU-2025-A2-FINAL-Q6a","PKU-2025-A2-FINAL-Q6b","PKU-2025-A2-FINAL-Q7","PKU-2025-A2-FINAL-Q8","PKU-2025-A2-FINAL-Q9a","PKU-2025-A2-FINAL-Q9b"])
