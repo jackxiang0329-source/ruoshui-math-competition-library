@@ -196,7 +196,7 @@
 
 \chapter{数列极限与收敛原理}
 
-% 32 entries in this chapter
+% 34 entries in this chapter
 
 \problem{HW02-04}{四项极限的严格证明}{分别证明
 \[\text{(a)}\ \frac n{n^3+2}\to0,\qquad
@@ -506,9 +506,35 @@
 \[\sin n=\frac{\cos(n-1)-\cos(n+1)}{2\sin1}\]
 且 $\sin1\ne0$，可得 $\sin n\to0$。这与 $\sin^2n+\cos^2n=1$ 矛盾，故数列不收敛。
 
+\begin{taskbox}{北大 2017 秋·数学分析 I·作业 04·第 6 题——上极限与倒数序列}
+设正数列 $\{a_n\}$ 满足
+\[\bigl(\limsup_{n\to\infty}a_n\bigr)
+ \bigl(\limsup_{n\to\infty}a_n^{-1}\bigr)=1,\]
+其中等式左侧是有定义的有限实数乘积。证明 $\{a_n\}$ 收敛。
+\end{taskbox}
+\ans 记 $U=\limsup a_n$、$V=\limsup(1/a_n)$。由乘积等于 $1$ 且按实数运算有定义，可知 $U,V$ 均为有限正数。正数取倒数时，上下极限交换：
+\[
+V=\frac1{\liminf_{n\to\infty}a_n}.
+\]
+因而 $U/\liminf a_n=1$，即 $\limsup a_n=\liminf a_n=U$。根据数列收敛的上下极限判别法，$\boxed{a_n\to U}$。
+
+
+\begin{taskbox}{北大 2017 秋·数学分析 I·作业 05·第 1 题——次可加数列极限}
+设 $x_n\ge0$（$n\ge1$），且任意正整数 $m,n$ 均满足
+\[x_{m+n}\le x_m+x_n.\]
+证明数列 $\{x_n/n\}$ 收敛，并确定其极限。
+\end{taskbox}
+\ans 令 $\alpha=\inf_{k\ge1}x_k/k\ge0$。固定正整数 $k$，将 $n=qk+r$，其中 $q\ge1$、$0\le r<k$。由次可加性，若 $r=0$，则 $x_n\le qx_k$；若 $r>0$，则 $x_n\le qx_k+x_r$。取 $C_k=\max\{0,x_1,\ldots,x_{k-1}\}$（当 $k=1$ 时取 $C_1=0$），统一得到
+\[
+\frac{x_n}{n}\le \frac{q x_k+C_k}{qk+r}.
+\]
+令 $n\to\infty$（$k$ 固定），有
+$\limsup_{n\to\infty}x_n/n\le x_k/k$。对所有 $k$ 取下确界，得到 $\limsup x_n/n\le\alpha$。另一方面，由 $\alpha$ 的定义，$x_n/n\ge\alpha$，故 $\liminf x_n/n\ge\alpha$。因此
+\[\boxed{\lim_{n\to\infty}\frac{x_n}{n}=\inf_{k\ge1}\frac{x_k}{k}}.\]
+
 \chapter{函数极限与连续性}
 
-% 26 entries in this chapter
+% 28 entries in this chapter
 
 \problem{HW01-06}{含参数折线}{对任意实数 $a<b$，研究 $y=|x-a|+\frac12|x-b|$ 的图像、分段表达式与最小值。}
 \solution 按 $a,b$ 分段去绝对值：
@@ -714,6 +740,34 @@
 \[|\ln u-\ln v|\le e^{-m}|u-v|.\]
 若 $e^f$ 的 Lipschitz 常数为 $K$，则 $|f(x)-f(y)|\le e^{-m}K|x-y|$，得证。
 
+\begin{taskbox}{北大 2017 秋·数学分析 I·作业 05·第 2 题(a)——无穷极限命题的否定}
+用不带否定号的量词公式表述
+\[\lim_{x\to+\infty}f(x)\ne+\infty.\]
+\end{taskbox}
+\ans 极限为 $+\infty$ 的定义为：对每个 $M\in\mathbb R$，存在 $A$ 使得所有 $x>A$ 均满足 $f(x)>M$。逐个交换量词并否定最后的不等式，原命题等价于
+\[
+\boxed{\exists M\in\mathbb R\;\forall A\in\mathbb R\;\exists x>A:
+ f(x)\le M}.
+\]
+其中 $M$ 必须独立于 $A$，而 $x$ 可以依赖于 $A$。
+
+
+\begin{taskbox}{北大 2017 秋·数学分析 I·作业 05·第 2 题(b)——右极限不存在的量词}
+设 $f$ 在 $a$ 的某个右侧去心邻域有定义。用肯定的量词公式表述“$\lim_{x\to a^+}f(x)$ 不存在有限实数极限”。
+\end{taskbox}
+\ans 存在有限右极限的定义是
+\[
+\exists L\in\mathbb R\;\forall\varepsilon>0\;\exists\delta>0
+\;\forall x\in(a,a+\delta):
+ |f(x)-L|<\varepsilon.
+\]
+其否定等价于
+\[
+\boxed{\forall L\in\mathbb R\;\exists\varepsilon_L>0\;
+\forall\delta>0\;\exists x\in(a,a+\delta):
+ |f(x)-L|\ge\varepsilon_L}.
+\]
+$\varepsilon_L$ 允许依赖候选极限 $L$，但不能依赖于 $\delta$。
 
 \chapter{导数与可微性}
 

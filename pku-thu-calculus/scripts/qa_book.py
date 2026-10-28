@@ -24,7 +24,7 @@ chapters = re.findall(r"\\chapter\{([^}]+)\}", body)
 items = json.loads((root / "meta" / "items.json").read_text(encoding="utf-8"))
 n = len(items)
 
-assert n >= 185, ("unexpected item count regression", n)
+assert n >= 189, ("unexpected item count regression", n)
 assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
