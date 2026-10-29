@@ -42,10 +42,10 @@ assert all(p["assignment_url"].endswith(f"/HW{i}.pdf") and
 assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert r"\chapter{资料与引用}" in tex, "aggregate source appendix was dropped"
-assert tex.count(r"\begin{paperbox}") == 1077, "51 existing papers/sample plus 10 items from a partial 2008 HCB source"
+assert tex.count(r"\begin{paperbox}") == 1085, "51 collected exams plus 1 sample, 1085 worked parts"
 
-# All 51 existing complete-paper/sample chapters plus the 2008 HCB partial-source chapter
-# must provide one answer per printed paperbox. 52 chapter slots != 52 complete exams.
+# All 51 collated exam chapters plus the separate sample chapter must have
+# exactly one worked answer per paperbox. Not all are university-authenticated originals.
 # 2023 and 2024 legacy sections use \noindent\textbf{解/证明} rather than \ans.
 _full_paper_text = body.split(r"\part{历年试卷", 1)[1].split(r"\part{查卷说明", 1)[0]
 _paper_offsets = [m.start() for m in re.finditer(r"\\chapter\{", _full_paper_text)]
@@ -377,7 +377,7 @@ _first_2006a2final = body.index(r"\chapter{清华 2006 级多元微积分期末�
 _first_2007 = body.index(r"\chapter{清华 2007 年一元微积分期中考试（11 月）}")
 _first_2008 = body.index(r"\chapter{清华 2008 年一元微积分期中考试（11 月 7 日）}")
 _first_2008a1final = body.index(r"\chapter{清华 2008 级一元微积分期末（2009 年 1 月 9 日）}")
-_first_2008hcbpartial = body.index(r"\chapter{清华 2008 年《高等微积分 B》期末 A 卷（原卷选录）}")
+_first_2008hcbpartial = body.index(r"\chapter{清华 2008 年《高等微积分 B》期末 A 卷（扫描件全题整理）}")
 _first_2008a2mid = body.index(r"\chapter{清华 2008 级多元微积分期中（2009 年 4 月）}")
 _first_2008a2final = body.index(r"\chapter{清华 2008 级多元微积分期末（2009 年 6 月）}")
 _first_2009a1final = body.index(r"\chapter{清华 2009 级一元微积分期末（年份待核）}")
@@ -419,20 +419,28 @@ _paper_2008a1final = body[_first_2008a1final:_first_2008hcbpartial]
 _paper_2008hcbpartial = body[_first_2008hcbpartial:_first_2008a2mid]
 _paper_2008a2mid = body[_first_2008a2mid:_first_2008a2final]
 
-# 2008-01-11 Higher Calculus B A-version is a SOURCE-VERIFIED PARTIAL excerpt.
-# Its ten items cannot be counted as a fully restored exam; incomplete questions
-# from first-page fills/choices and the true-false section remain pending.
-assert tex.count(r"\chapter{清华 2008 年《高等微积分 B》期末 A 卷（原卷选录）}") == 1
-assert _paper_2008hcbpartial.count(r"\begin{paperbox}") == 10
-assert len(re.findall(r"\\ans\b", _paper_2008hcbpartial)) == 10
-assert _paper_2008hcbpartial.count("% SOURCE-ID THU-2008-HCB-FINAL-A-") == 10
-assert "不是已完成的整卷" in _paper_2008hcbpartial
+# 2008-01-11 Higher Calculus B A-version source scan has 4 fills, 4 choices,
+# 4 true/false, 4 major problems, and 2 bonus subparts. Scanned student-facing
+# reference answer copy is NOT an officially authenticated university original.
+assert tex.count(r"\chapter{清华 2008 年《高等微积分 B》期末 A 卷（扫描件全题整理）}") == 1
+assert _paper_2008hcbpartial.count(r"\begin{paperbox}") == 18
+assert len(re.findall(r"\\ans\b", _paper_2008hcbpartial)) == 18
+assert _paper_2008hcbpartial.count("% SOURCE-ID THU-2008-HCB-FINAL-A-") == 18
+assert "共18个分问逐题整理" in _paper_2008hcbpartial
 assert "2008年1月11日《高等微积分B》" in _paper_2008hcbpartial
-for _item in ("F01a","MC01","MC02","MC04","Q04","Q05","Q06","Q07","Q08a","Q08b"):
-    assert _paper_2008hcbpartial.count("THU-2008-HCB-FINAL-A-"+_item) == 1, _item
-assert r"\sum_{n=N}^M u_{n+1}" in _paper_2008hcbpartial, "Q08b telescoping proof missing"
-assert r"\frac{e^x-e^{-x}}2" in _paper_2008hcbpartial, "Q07 sinh(x) identification missing"
-assert "Fourier" in _paper_2008hcbpartial
+assert all(_paper_2008hcbpartial.count("THU-2008-HCB-FINAL-A-"+x) == 1 for x in (
+    "F01a","F01b","F01c","F01d",
+    "MC01","MC02","MC03","MC04",
+    "TF01","TF02","TF03","TF04",
+    "Q04","Q05","Q06","Q07","Q08a","Q08b"))
+assert _paper_2008hcbpartial.count(r"\begin{paperbox}{填空 ") == 4
+assert _paper_2008hcbpartial.count(r"\begin{paperbox}{选择 ") == 4
+assert _paper_2008hcbpartial.count(r"\begin{paperbox}{判断 ") == 4
+assert all(_paper_2008hcbpartial.count(r"\begin{paperbox}{第 " + str(i) + " 题}") == 1 for i in range(4,8))
+assert _paper_2008hcbpartial.count(r"\begin{paperbox}{附加题 8（") == 2
+assert r"\sum_{n=N}^M u_{n+1}" in _paper_2008hcbpartial
+assert r"\frac{e^x-e^{-x}}2" in _paper_2008hcbpartial
+assert "Fourier" in _paper_2008hcbpartial and "官方" in _paper_2008hcbpartial
 
 _paper_2008a2final = body[_first_2008a2final:_first_2009a1final]
 _paper_2009a1final = body[_first_2009a1final:_first_2009a2mid]
@@ -532,7 +540,7 @@ assert sum("daxuedao.zscampus.com/information-library" in r["url"] for r in _all
 assert sum("INVALID_2BYTE_NOT_PDF" in r["status"] for r in _all_leads) == 1
 assert sum("all22_questions_match_existing_2008cohort_A1final_NO_NEW_PAPER" in r["status"]
            for r in _all_leads) == 1, "2009-01-09 A1 answer scans are not another 2009-cohort paper"
-assert sum("2008_01_11_higher_calculus_B_not_A1_partial_10_original_items" in r["status"]
+assert sum("2008_01_11_higher_calculus_B_not_A1_scanned_all18_original_items" in r["status"]
            for r in _all_leads) == 1, "2008 High Calculus B finals must not be confused with calculus A1"
 assert len([r for r in _all_leads if
             r["status"].startswith("pdf_magic_checked_")]) == 6, "Historical independently located PDFs changed"
@@ -822,7 +830,7 @@ assert all(_thu_2024_a1.count("THU-2024-A1-FINAL-KMATH1398-" + ("F" + str(k).zfi
 assert all(_thu_2024_a1.count("THU-2024-A1-FINAL-KMATH1398-" + ("Q" + str(k).zfill(2))) == 1 for k in range(1,9))
 assert "第三方" in _thu_2024_a1 and "未经清华大学校方原卷认证" in _thu_2024_a1
 assert "2025 年夏" in tex
-assert tex.count(r"\begin{paperbox}") == 1077
+assert tex.count(r"\begin{paperbox}") == 1085
 
 # Undated online paper: its 2025-12-18 posting is not evidence of exam year.
 _undated_label = r"\label{paper:thu-a1final-kmath2216-undated}"
