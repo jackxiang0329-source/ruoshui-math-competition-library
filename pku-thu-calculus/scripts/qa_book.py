@@ -41,7 +41,7 @@ assert all(p["assignment_url"].endswith(f"/HW{i}.pdf") and
 assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert r"\chapter{资料与引用}" in tex, "aggregate source appendix was dropped"
-assert tex.count(r"\begin{paperbox}") == 141, "seven collated papers must contain 141 worked parts"
+assert tex.count(r"\begin{paperbox}") == 162, "eight collated papers must contain 162 worked parts"
 assert tex.count(r"\part{") == 3, "three book parts required"
 assert tex.count(r"\section{本章原创强化题}") == 13, "original task regrouping incomplete"
 
@@ -50,7 +50,7 @@ assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
 assert len(set(x["record_id"] for x in items)) == n, "duplicate record IDs"
-assert len(chapters) == 22 and len(set(chapters)) == 22, "duplicate or missing chapter heading"
+assert len(chapters) == 23 and len(set(chapters)) == 23, "duplicate or missing chapter heading"
 assert sum(x["source_id"] == "PKU-2017-HW03-Q05" for x in items) == 1
 assert sum(x["source_id"] == "PKU-2017-HW06-Q03" for x in items) == 1
 assert all(x.get("chapter") and x.get("source_status") and x.get("source_id") for x in items)
@@ -341,20 +341,25 @@ assert not re.search(r"\\begin\{taskbox\}\{清华2020《高等微积分1》期�
 
 # 2020–2022 source-paper mathematical restatements, in exam order.
 # Reprinted earlier topic-body solutions are not added to the 1500 independently numbered archive items.
+assert r"\label{paper:thu2007-a1mid}" in tex
 assert r"\label{paper:thu2020-hc1}" in tex
 assert r"\label{paper:thu2021-a1mid}" in tex
 assert r"\label{paper:thu2021-a1final-reprint}" in tex
 assert r"\label{paper:thu2022-a2}" in tex
+_first_2007 = body.index(r"\chapter{清华 2007 年")
 _first_2020 = body.index(r"\chapter{清华 2020 年")
 _first_2021 = body.index(r"\chapter{清华 2021 年")
 _first_2021final = body.index(r"\chapter{清华 2021—2022 学年")
 _first_2022 = body.index(r"\chapter{清华 2022 年")
 _first_2023 = body.index(r"\chapter{清华微积分 A(2) · 2023 学年期末}")
-assert _first_2020 < _first_2021 < _first_2021final < _first_2022 < _first_2023, "Exam chapters must be chronological"
+assert _first_2007 < _first_2020 < _first_2021 < _first_2021final < _first_2022 < _first_2023, "Exam chapters must be chronological"
+_2007 = body[_first_2007:_first_2020]
 _2020 = body[_first_2020:_first_2021]
 _2021 = body[_first_2021:_first_2021final]
 _2021final = body[_first_2021final:_first_2022]
 _2022 = body[_first_2022:_first_2023]
+assert _2007.count(r"\begin{paperbox}") == 21, "2007 A1 midterm must include 21 fully solved exam questions"
+assert _2007.count(r"\ans") == 21, "2007 A1 midterm answers missing"
 assert _2020.count(r"\begin{paperbox}") == 16, "2020 HC1 Q1--Q7 incomplete"
 assert _2021.count(r"\begin{paperbox}") == 19, "2021 A1 A midterm F01--F10 and Q11--Q17 incomplete"
 assert _2021final.count(r"\begin{paperbox}") == 21, "2021 A1 final reprint must contain 10 filling, 7 problems and bonus"
@@ -387,7 +392,7 @@ assert len(a_rows) == 39 and len(h_rows) == 33, (len(a_rows), len(h_rows))
 assert len([row for row in a_rows if int(row["year_start"]) >= 2019]) == 38
 
 # 2026-10-28: semantic placement checks for revised original-practice chapters.
-_topic_moves = {"1395":8,"1428":11,"1456":10,"1462":10,"1501":7,"1482":3,"1466":8,"1492":13,"1493":13,"1478":8,"1479":8}
+_topic_moves = {"1395":8,"1428":11,"1456":10,"1462":10,"1501":7,"1482":3,"1466":8,"1492":12,"1493":13,"1478":8,"1479":8}
 _expected_names = ["", "实数、函数与不等式","数列极限与收敛原理","函数极限与连续性","导数与可微性","微分中值定理与不等式","泰勒公式与渐近估计","函数性态、凸性与极值","积分计算与积分判别","定积分应用与几何","级数与函数列","多元函数与向量分析","常微分方程与递推方程","综合证明与其他专题"]
 for _id, _chapter in _topic_moves.items():
     _record_id = "PKUTHU-" + _id
@@ -399,7 +404,7 @@ for _id, _chapter in _topic_moves.items():
     _segment = body[_start:min(_ends)] if _ends else body[_start:]
     assert _record_id in _segment, (_record_id, "TeX placement")
 assert "2025 年夏" in tex
-assert tex.count(r"\begin{paperbox}") == 141
+assert tex.count(r"\begin{paperbox}") == 162
 
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
