@@ -796,13 +796,19 @@ _thu_2011_a1mid = _single_paper_after_label(tex, r"\label{paper:thu2011-a1mid}")
 assert "并画出函数图像的草图" in _thu_2011_a1mid
 assert _thu_2011_a1mid.count(r"\begin{axis}") >= 1
 
-# 2026-10-29 source-page verification of 2007, 2008 and 2012 print/answer conflicts.
-# 2007 original paper asks for the complete function f^(30)(x), not just its value at zero.
+# 2026-10-29 scan-vs-anthology source reconciliation for 2007, 2008 and 2012.
+# Both the 2007 original examination A and B photographic scans print f^(30)(0)
+# (A F01, B F02); the folk anthology retypeset page 3 instead prints f^(30)(x).
+# We reproduce the scans in the primary question and explicitly keep the variant note.
 _thu_2007_a1mid = _single_paper_after_label(tex, r"\label{paper:thu2007-a1mid}")
 _2007_f01 = re.search(r"\\begin\{paperbox\}\{填空 1\}([\s\S]*?)\\end\{paperbox\}", _thu_2007_a1mid)
-assert _2007_f01 and r"f^{(30)}(x)" in _2007_f01.group(1), "2007 F01 source statement drifted to f^(30)(0)"
-assert r"(870-x^2)\cos x-60x\sin x" in _thu_2007_a1mid, "2007 F01 must give full x-dependent derivative"
-assert "该数仅是 $x=0$ 的特殊值" in _thu_2007_a1mid, "2007 printed answer 870 is not the full derivative"
+assert _2007_f01 and r"f^{(30)}(0)" in _2007_f01.group(1), "2007 A and B scans both require the value at zero"
+assert r"f^{(30)}(x)" not in _2007_f01.group(1), "Do not replace the original prompt with a folk source error"
+assert r"(870-x^2)\cos x-60x\sin x" in _thu_2007_a1mid, "Full derivative must still justify the value 870"
+assert "民间汇编印页3重排题面误作" in _thu_2007_a1mid
+assert "A卷第一空与B卷第二空" in _thu_2007_a1mid, "Scanned A/B variants must not be conflated"
+_2007_f03 = re.search(r"\\begin\{paperbox\}\{填空 3\}([\s\S]*?)\\end\{paperbox\}", _thu_2007_a1mid)
+assert _2007_f03 and "间断点" in _2007_f03.group(1), "Scans explicitly print the omitted folk F03 question"
 
 # 2008 folk-solution f'' numerator printed x^3 where actual differentiation gives x^2.
 assert "民间汇编第6页计算题3" in _thu_2008_a1mid
