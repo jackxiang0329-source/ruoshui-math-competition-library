@@ -807,6 +807,12 @@ assert r"f^{(30)}(x)" not in _2007_f01.group(1), "Do not replace the original pr
 assert r"(870-x^2)\cos x-60x\sin x" in _thu_2007_a1mid, "Full derivative must still justify the value 870"
 assert "民间汇编印页3重排题面误作" in _thu_2007_a1mid
 assert "A卷第一空与B卷第二空" in _thu_2007_a1mid, "Scanned A/B variants must not be conflated"
+
+assert r"B卷填空 & 2&3&1&5&6&4&8" in _thu_2007_a1mid, "2007 A/B 1--7 fill mapping lost"
+assert r"B卷填空 & 7&9&10&12&11&14&13" in _thu_2007_a1mid, "2007 A/B 8--14 fill mapping lost"
+assert r"B卷计算 &2&1&4&3&5" in _thu_2007_a1mid, "2007 A/B computation permutation lost"
+assert _thu_2007_a1mid.count(r"\begin{paperbox}") == 21, "A/B variants must not duplicate the 2007 exam chapter"
+
 _2007_f03 = re.search(r"\\begin\{paperbox\}\{填空 3\}([\s\S]*?)\\end\{paperbox\}", _thu_2007_a1mid)
 assert _2007_f03 and "间断点" in _2007_f03.group(1), "Scans explicitly print the omitted folk F03 question"
 
