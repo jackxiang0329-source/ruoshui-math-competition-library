@@ -46,7 +46,7 @@ assert sum(r["school"] == "PKU" and r["course"] == "高等数学A" for r in cata
 assert sum(r["school"] == "PKU" and r["course"] == "高等数学A下" for r in catalog) == 1
 assert sum(r["school"] == "PKU" and r["course"] == "高等数学A上" for r in catalog) == 1
 assert sum(r["school"] == "THU" and r["course"] == "微积分(课程型别未核)" for r in catalog) == 1
-assert all(r["coverage_status"] in {"indexed_university_course_material", "not_located_not_proof_absent", "indexed_third_party_recall_original_unverified"} for r in coverage)
+assert all(r["coverage_status"] in {"indexed_university_course_material", "not_located_not_proof_absent", "indexed_third_party_recall_original_unverified", "indexed_third_party_exam_scan_original_unverified"} for r in coverage)
 
 assert len(practice) >= 114, "original practice items dropped"
 assert len({r["record_id"] for r in practice}) == len(practice)
@@ -71,7 +71,7 @@ an = len(re.findall(r"\ans\b|\solution\b", topic))
 assert qn == an == len(items) == 1500, (qn, an, len(items))
 paper_chapters = len(re.findall(r"\chapter\{", papers))
 paper_boxes = len(re.findall(r"\begin\{paperbox\}", papers))
-assert (paper_chapters, paper_boxes) == (48, 1011), (paper_chapters, paper_boxes)
+assert (paper_chapters, paper_boxes) == (49, 1022), (paper_chapters, paper_boxes)
 undated_path = EXAMS / "undated_source_exams.csv"
 assert undated_path.exists(), "Undated source evidence table is missing"
 with undated_path.open(encoding="utf-8-sig", newline="") as fh:
@@ -88,11 +88,18 @@ assert sample_sources[0]["counts_in_exam_coverage"] == "false"
 assert sample_sources[0]["source_url"].endswith(".pdf")
 assert r"\label{paper:thu-va1-midterm-sample-2019mirror}" in tex
 
+_va2_2020 = [r for r in catalog if r["school"] == "THU" and r["year"] == "2020"
+            and r["course"] == "微积分A2" and r["exam_type"] == "final"]
+assert len(_va2_2020) == 1
+assert _va2_2020[0]["variant"] == "unlabeled_exam_variant"
+assert _va2_2020[0]["source_host"] == "third_party_mirror_of_school_header_paper"
+assert r"\label{paper:thu2020-va2final-unlabeled}" in tex
+
 print(json.dumps({
     "metadata_problems": len(items),
     "paper_chapters_including_samples": paper_chapters,
     "sample_chapters": 1,
-    "collated_exam_chapters_not_counting_sample": 47,
+    "collated_exam_chapters_not_counting_sample": 48,
     "worked_paper_parts": paper_boxes,
     "tex_problems": qn,
     "tex_solutions": an,

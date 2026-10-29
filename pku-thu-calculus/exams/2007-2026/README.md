@@ -1,3 +1,7 @@
+## 新增：2020清华微积分A(2)期末所见版本（2026-10-29）
+
+本轮根据2020年6月8日的两页清华试题专用纸第三方镜像，补入11道完整题解。原纸注明多种随机发放版本、但不印具体卷别；因此只登记为`unlabeled_exam_variant`，校方原始文件仍未认证。该版来源进入`catalog.csv`并在2020年A2期末覆盖格明确标示`indexed_third_party_exam_scan_original_unverified`。
+
 # 北京大学 × 清华大学｜2007—2026 原卷收录与合订状态
 
 正式成品仍只有 **[统一合订本 `main.tex` 编译入口](../../book/main.tex)** 及其生成的 `main.pdf`。源码已拆成恰好5份：入口 + 4个正文分卷。新增2013年后及年份待考整卷在 [`04-exams-current.tex`](../../book/04-exams-current.tex) 的“查卷说明”章节前加入，2005—2012年历史整理卷编辑 [`03-exams-historical.tex`](../../book/03-exams-historical.tex)。继续按照学校、课程、学年、考试类型和原题序排版；**不要另建独立试卷 TeX 或 PDF**。

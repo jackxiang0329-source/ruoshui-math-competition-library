@@ -42,13 +42,13 @@ assert all(p["assignment_url"].endswith(f"/HW{i}.pdf") and
 assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert r"\chapter{资料与引用}" in tex, "aggregate source appendix was dropped"
-assert tex.count(r"\begin{paperbox}") == 1011, "forty-seven source paper chapters plus one sample contain 1011 worked answers"
+assert tex.count(r"\begin{paperbox}") == 1022, "forty-eight collected exams plus one sample contain 1022 worked answers"
 
-# All 48 collated paper/sample chapters must provide one solution/proof for every printed paperbox.
+# All 49 collated paper/sample chapters must provide one solution/proof for every printed paperbox.
 # 2023 and 2024 legacy sections use \noindent\textbf{解/证明} rather than \ans.
 _full_paper_text = body.split(r"\part{历年试卷", 1)[1].split(r"\part{查卷说明", 1)[0]
 _paper_offsets = [m.start() for m in re.finditer(r"\\chapter\{", _full_paper_text)]
-assert len(_paper_offsets) == 48, "unexpected number of complete-paper chapters"
+assert len(_paper_offsets) == 49, "unexpected number of complete-paper chapters"
 for _i, _st in enumerate(_paper_offsets):
     _en = _paper_offsets[_i + 1] if _i + 1 < len(_paper_offsets) else len(_full_paper_text)
     _seg = _full_paper_text[_st:_en]
@@ -72,7 +72,7 @@ assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
 assert len(set(x["record_id"] for x in items)) == n, "duplicate record IDs"
-assert len(chapters) == 63 and len(set(chapters)) == 63, "duplicate or missing chapter heading"
+assert len(chapters) == 64 and len(set(chapters)) == 64, "duplicate or missing chapter heading"
 assert sum(x["source_id"] == "PKU-2017-HW03-Q05" for x in items) == 1
 assert sum(x["source_id"] == "PKU-2017-HW06-Q03" for x in items) == 1
 assert all(x.get("chapter") and x.get("source_status") and x.get("source_id") for x in items)
@@ -686,7 +686,7 @@ assert all(_thu_2024_a1.count("THU-2024-A1-FINAL-KMATH1398-" + ("F" + str(k).zfi
 assert all(_thu_2024_a1.count("THU-2024-A1-FINAL-KMATH1398-" + ("Q" + str(k).zfill(2))) == 1 for k in range(1,9))
 assert "第三方" in _thu_2024_a1 and "未经清华大学校方原卷认证" in _thu_2024_a1
 assert "2025 年夏" in tex
-assert tex.count(r"\begin{paperbox}") == 1011
+assert tex.count(r"\begin{paperbox}") == 1022
 
 # Undated online paper: its 2025-12-18 posting is not evidence of exam year.
 _undated_label = r"\label{paper:thu-a1final-kmath2216-undated}"
@@ -718,6 +718,14 @@ with _sample_inventory.open(encoding="utf-8-sig", newline="") as _fh:
 assert len(_samples) == 1 and _samples[0]["source_kind"] == "exam_sample_not_actual_exam"
 assert _samples[0]["counts_in_exam_coverage"] == "false"
 assert int(_samples[0]["worked_items"]) == 21
+
+# One dated THU A(2) final, variant intentionally UNLABELED on original exam.
+_2020paper = tex.split(r"\label{paper:thu2020-va2final-unlabeled}", 1)[1].split(r"\part{查卷说明", 1)[0]
+assert _2020paper.count(r"\begin{paperbox}") == 11
+assert len(re.findall(r"\\ans\b", _2020paper)) == 11
+assert all(_2020paper.count("SOURCE-ID THU-2020-VA2FINAL-UNLABELED-Q" + f"{i:02d}") == 1 for i in range(1, 11))
+assert _2020paper.count("SOURCE-ID THU-2020-VA2FINAL-UNLABELED-BONUS") == 1
+assert "题头不标明卷别" in _2020paper and "尚未由学校认证" in _2020paper
 
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
