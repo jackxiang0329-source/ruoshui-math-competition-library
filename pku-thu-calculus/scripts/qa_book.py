@@ -42,14 +42,14 @@ assert all(p["assignment_url"].endswith(f"/HW{i}.pdf") and
 assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert r"\chapter{资料与引用}" in tex, "aggregate source appendix was dropped"
-assert tex.count(r"\begin{paperbox}") == 1085, "51 collected exams plus 1 sample, 1085 worked parts"
+assert tex.count(r"\begin{paperbox}") == 1107, "51 exam chapters + 2 separate sample chapters, 1107 worked parts"
 
-# All 51 collated exam chapters plus the separate sample chapter must have
+# All 51 collated exam chapters plus two separate sample chapters must have
 # exactly one worked answer per paperbox. Not all are university-authenticated originals.
 # 2023 and 2024 legacy sections use \noindent\textbf{解/证明} rather than \ans.
 _full_paper_text = body.split(r"\part{历年试卷", 1)[1].split(r"\part{查卷说明", 1)[0]
 _paper_offsets = [m.start() for m in re.finditer(r"\\chapter\{", _full_paper_text)]
-assert len(_paper_offsets) == 52, "unexpected number of paper and partial-excerpt chapters"
+assert len(_paper_offsets) == 53, "expected 51 recorded exam chapters and two separate sample chapters"
 for _i, _st in enumerate(_paper_offsets):
     _en = _paper_offsets[_i + 1] if _i + 1 < len(_paper_offsets) else len(_full_paper_text)
     _seg = _full_paper_text[_st:_en]
@@ -73,7 +73,7 @@ assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
 assert len(set(x["record_id"] for x in items)) == n, "duplicate record IDs"
-assert len(chapters) == 67 and len(set(chapters)) == 67, "duplicate or missing chapter heading"
+assert len(chapters) == 68 and len(set(chapters)) == 68, "duplicate or missing chapter heading"
 assert sum(x["source_id"] == "PKU-2017-HW03-Q05" for x in items) == 1
 assert sum(x["source_id"] == "PKU-2017-HW06-Q03" for x in items) == 1
 assert all(x.get("chapter") and x.get("source_status") and x.get("source_id") for x in items)
@@ -396,6 +396,7 @@ _first_2012a2final = body.index(r"\chapter{清华 2012 级微积分 A(2) 期末�
 _first_2013a1mid = body.index(r"\chapter{清华 2013 级微积分 A(1) 期中（11 月 17 日）}")
 _first_2013a1final = body.index(r"\chapter{清华 2013 级微积分 A(1) 期末（2014 年 1 月 8 日）}")
 _first_2013a2mid = body.index(r"\chapter{清华 2013 级微积分 A(2) 期中（2014 年 4 月）}")
+_first_2013a1sample = body.index(r"\chapter{清华《微积分 A》期末样题（2013 资料包，独立选编）}")
 _first_2015a1mid = body.index(r"\chapter{清华 2015 级微积分 A(1) 期中（11 月 15 日）}")
 _first_2016a1mid = body.index(r"\chapter{清华 2016 级微积分 A(1) 期中（11 月 13 日）}")
 _first_2016a1final = body.index(r"\chapter{清华 2016 级微积分 A(1) 期末（2017 年 1 月 11 日）}")
@@ -407,7 +408,7 @@ _first_2021 = body.index(r"\chapter{清华 2021 年《微积分 A(1)》期中 A 
 _first_2021final = body.index(r"\chapter{清华 2021—2022 学年《微积分 A(1)》期末 · 第三方整理版}")
 _first_2022 = body.index(r"\chapter{清华 2022 年《微积分 A(2)》期末整理卷}")
 _first_2023 = body.index(r"\chapter{清华微积分 A(2) · 2023 学年期末}")
-assert _first_2005a2final < _first_2006a1mid < _first_2006a1final < _first_2006a2mid < _first_2006a2final < _first_2007 < _first_2008 < _first_2008a1final < _first_2008hcbpartial < _first_2008a2mid < _first_2008a2final < _first_2009a1final < _first_2009a2mid < _first_2009a2final < _first_2010 < _first_2010a1final < _first_2010a2mid < _first_2010a2final < _first_2011a1mid < _first_2011a2mid < _first_2011a2final < _first_2012a1mid < _first_2012a2mid < _first_2012a2final < _first_2013a1mid < _first_2013a1final < _first_2013a2mid < _first_2015a1mid < _first_2016a1mid < _first_2016a1final < _first_2017a2mid < _first_2018a1mid < _first_2018a2mid < _first_2020 < _first_2021 < _first_2021final < _first_2022 < _first_2023, "full source-paper sections are not ordered by cohort"
+assert _first_2005a2final < _first_2006a1mid < _first_2006a1final < _first_2006a2mid < _first_2006a2final < _first_2007 < _first_2008 < _first_2008a1final < _first_2008hcbpartial < _first_2008a2mid < _first_2008a2final < _first_2009a1final < _first_2009a2mid < _first_2009a2final < _first_2010 < _first_2010a1final < _first_2010a2mid < _first_2010a2final < _first_2011a1mid < _first_2011a2mid < _first_2011a2final < _first_2012a1mid < _first_2012a2mid < _first_2012a2final < _first_2013a1mid < _first_2013a1final < _first_2013a2mid < _first_2013a1sample < _first_2015a1mid < _first_2016a1mid < _first_2016a1final < _first_2017a2mid < _first_2018a1mid < _first_2018a2mid < _first_2020 < _first_2021 < _first_2021final < _first_2022 < _first_2023, "full source-paper sections are not ordered by cohort"
 _paper_2005a2final = body[_first_2005a2final:_first_2006a1mid]
 _paper_2006a1mid = body[_first_2006a1mid:_first_2006a1final]
 _paper_2006a1final = body[_first_2006a1final:_first_2006a2mid]
@@ -458,7 +459,12 @@ _paper_2012a2mid = body[_first_2012a2mid:_first_2012a2final]
 _paper_2012a2final = body[_first_2012a2final:_first_2013a1mid]
 _paper_2013a1mid = body[_first_2013a1mid:_first_2013a1final]
 _paper_2013a1final = body[_first_2013a1final:_first_2013a2mid]
-_paper_2013a2mid = body[_first_2013a2mid:_first_2015a1mid]
+_paper_2013a2mid = body[_first_2013a2mid:_first_2013a1sample]
+_paper_2013a1sample = body[_first_2013a1sample:_first_2015a1mid]
+assert _paper_2013a1sample.count(r"\begin{paperbox}") == 22
+assert len(re.findall(r"\\ans\b", _paper_2013a1sample)) == 22
+assert _paper_2013a1sample.count("% SOURCE-ID THU-2013-A1-FINAL-SAMPLE-") == 22
+assert "期末样卷" in _paper_2013a1sample and "非已认证正式考试卷" in _paper_2013a1sample
 _paper_2015a1mid = body[_first_2015a1mid:_first_2016a1mid]
 _paper_2016a1mid = body[_first_2016a1mid:_first_2016a1final]
 _paper_2016a1final = body[_first_2016a1final:_first_2017a2mid]
@@ -852,7 +858,7 @@ assert all(_thu_2024_a1.count("THU-2024-A1-FINAL-KMATH1398-" + ("F" + str(k).zfi
 assert all(_thu_2024_a1.count("THU-2024-A1-FINAL-KMATH1398-" + ("Q" + str(k).zfill(2))) == 1 for k in range(1,9))
 assert "第三方" in _thu_2024_a1 and "未经清华大学校方原卷认证" in _thu_2024_a1
 assert "2025 年夏" in tex
-assert tex.count(r"\begin{paperbox}") == 1085
+assert tex.count(r"\begin{paperbox}") == 1107
 
 # Undated online paper: its 2025-12-18 posting is not evidence of exam year.
 _undated_label = r"\label{paper:thu-a1final-kmath2216-undated}"
