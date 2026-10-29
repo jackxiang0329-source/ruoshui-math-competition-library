@@ -9300,6 +9300,229 @@ f(x)^2=2\int_0^xf(t)f'(t)\,dt
 其中 $F'=f$，所以最后一步是基本定理；
 严格号来自原题的严格导数上界，证明完成。
 
+
+\chapter{清华2023年《微积分 T(3)》期中试题与参考答案：傅立叶及广义积分}
+\label{paper:thu2023-calculus-T3-midterm-reference}
+\noindent\textbf{来源分级：}题面依据
+\url{https://wx.lesnow.top/resources/sharing-project/%E5%BE%AE%E7%A7%AF%E5%88%86T%EF%BC%883%EF%BC%89/2023%E5%B9%B4%E3%80%8A%E5%BE%AE%E7%A7%AF%E5%88%86T%283%29%E3%80%8B%E6%9C%9F%E4%B8%AD%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88.pdf}
+七页参考答案PDF；原题说明“试卷共六道试题，
+第3、4题各20分，其余每题15分”。
+资料文件名写2023，\textbf{原页未印确切考场日期}；
+它是\textbf{微积分T(3)}，不同于
+A(1)、A(2)，不与这两种课程的试卷覆盖率合并。
+按6个大题的原有数学分问分成\textbf{12份独立题解}。
+\par\medskip
+\section{第1题：傅立叶系数}
+% SOURCE-ID THU-2023-T3-MID-Q01I | reference p1
+\begin{paperbox}{第1题(1)：导函数的傅立叶系数}
+若 $f$ 为 $2\pi$ 周期 $C^1$ 函数，设
+$\widehat f(n)=\frac1{2\pi}\int_0^{2\pi}f(x)e^{-inx}dx$。
+用 $\widehat f(n)$ 表示 $\widehat {f'}(n)$。
+\end{paperbox}
+\ans 积分分部：
+\[
+\widehat{f'}(n)
+=\frac{f(x)e^{-inx}|_{0}^{2\pi}}{2\pi}
++\frac{in}{2\pi}\int_0^{2\pi}f(x)e^{-inx}dx.
+\]
+周期性及 $n\in\mathbb Z$ 使边界项为零，
+故 $\boxed{\widehat {f'}(n)=in\widehat f(n)}$。
+
+% SOURCE-ID THU-2023-T3-MID-Q01II | reference p1-p2
+\begin{paperbox}{第1题(2)：更小周期意味着非倍数频率消失}
+若可积的 $2\pi$ 周期函数满足
+$f(x+2\pi/m)=f(x)$（$m$ 为正整数），
+证明 $m\nmid n$ 时 $\widehat f(n)=0$。
+\end{paperbox}
+\ans 把一个周期分成 $m$ 段，每段令
+$x=t+2\pi j/m$，则
+\[
+\widehat f(n)
+=\frac1{2\pi}\int_0^{2\pi/m}f(t)e^{-int}dt
+\sum_{j=0}^{m-1}e^{-2\pi i n j/m}.
+\]
+若 $m\nmid n$，根的几何和为零：
+$\sum_{j=0}^{m-1}z^j=(1-z^m)/(1-z)=0$
+（$z=e^{-2\pi in/m}\ne1$，$z^m=1$）。
+故 $\boxed{\widehat f(n)=0}$。
+
+\section{第2题：周期卷积}
+% SOURCE-ID THU-2023-T3-MID-Q02 | reference p2
+\begin{paperbox}{第2题：周期卷积的傅立叶系数乘法}
+$f,g$ 为 $2\pi$ 周期连续函数，
+$h(x)=\frac1{2\pi}\int_0^{2\pi}f(x-y)g(y)dy$。
+求 $\widehat h(n)$ 并证明。
+\end{paperbox}
+\ans 由连续性及Fubini定理可交换二重积分，
+\[
+\begin{aligned}
+\widehat h(n)
+&=\frac1{(2\pi)^2}\int_0^{2\pi}g(y)
+\int_0^{2\pi}f(x-y)e^{-inx}\,dx\,dy\\
+&=\frac1{(2\pi)^2}\int_0^{2\pi}g(y)e^{-iny}\,dy
+\int_{-y}^{2\pi-y}f(t)e^{-int}\,dt.
+\end{aligned}
+\]
+后一被积函数 $2\pi$ 周期，其任意长度
+$2\pi$ 区间积分相同，内层等于
+$2\pi\widehat f(n)$，故
+$\boxed{\widehat h(n)=\widehat f(n)\widehat g(n)}$。
+
+\section{第3题：锯齿函数}
+设 $f$ 为 $2\pi$ 周期函数，
+在 $0\le x<2\pi$ 上 $f(x)=(\pi-x)/2$，
+且 $f(2\pi)=\pi/2$。
+
+% SOURCE-ID THU-2023-T3-MID-Q03I | reference p2-p3
+\begin{paperbox}{第3题(1)：求锯齿函数傅立叶级数}
+求上述函数的复指数或正弦傅立叶级数。
+\end{paperbox}
+\ans $\widehat f(0)=0$。
+对 $n\ne0$，
+\[
+\widehat f(n)
+=\frac1{4\pi}\int_0^{2\pi}(\pi-x)e^{-inx}dx
+=\frac1{2in},
+\]
+由端点差的分部积分得到。
+故按实数形式
+$\boxed{f(x)\sim\sum_{n=1}^\infty\sin(nx)/n}$。
+由于 $f$ 分段 $C^1$，该级数在
+$(0,2\pi)$ 收敛于 $f(x)$，在跳点收敛于
+左右极限平均值零。
+
+% SOURCE-ID THU-2023-T3-MID-Q03II | reference p3
+\begin{paperbox}{第3题(2)：逐点收敛得出的三角级数恒等式}
+写出对任意 $0<x<2\pi$ 的求和恒等式。
+\end{paperbox}
+\ans 在 $(0,2\pi)$ 上，$f$ 光滑，
+傅立叶逐点收敛定理结合上一问给出
+\[
+\boxed{\sum_{n=1}^\infty\frac{\sin nx}{n}
+=\frac{\pi-x}{2}},\qquad0<x<2\pi.
+\]
+在 $x=0,2\pi$ 不能将原函数的点值
+$\pi/2$ 当作傅立叶级数的和（该处和为0）。
+
+% SOURCE-ID THU-2023-T3-MID-Q03III | reference p3-p4
+\begin{paperbox}{第3题(3)：用帕塞瓦尔等式得到Basel和}
+证明 $\sum_{n=1}^\infty n^{-2}=\pi^2/6$。
+\end{paperbox}
+\ans 由上一问的复傅立叶系数，
+\[
+\frac1{2\pi}\int_0^{2\pi}|f(x)|^2dx
+=\sum_{n\ne0}\frac1{4n^2}
+=\frac12\sum_{n=1}^\infty\frac1{n^2}.
+\]
+而
+$\int_0^{2\pi}f(x)^2dx
+=\frac14\int_0^{2\pi}(\pi-x)^2dx
+=\pi^3/6$。
+因此左端为 $\pi^2/12$，
+$\boxed{\sum_{n=1}^\infty1/n^2=\pi^2/6}$。
+
+\section{第4题：三个反常积分}
+% SOURCE-ID THU-2023-T3-MID-Q04I | reference p4
+\begin{paperbox}{第4题(1)：$\sin x/x^p$ 的反常积分}
+设 $p>0$，判定
+$\int_1^\infty\sin x\,x^{-p}dx$ 是否收敛。
+\end{paperbox}
+\ans 分部积分，对 $R>1$，
+\[
+\int_1^R\frac{\sin x}{x^p}dx
+=\cos1-\frac{\cos R}{R^p}
+-p\int_1^R\frac{\cos x}{x^{p+1}}dx.
+\]
+端点项趋于0；后面的积分绝对收敛，
+因 $\int_1^\infty x^{-p-1}dx<\infty$，
+故原积分对\textbf{所有 $p>0$ 收敛}。
+其中绝对收敛当且仅当 $p>1$；
+$0<p\le1$ 为条件收敛，可用
+每个半周期上 $\int|\sin x|/x^p$ 的比较证明。
+
+% SOURCE-ID THU-2023-T3-MID-Q04II | reference p4-p5
+\begin{paperbox}{第4题(2)：$\cos(x^2)/x$ 的反常积分}
+讨论 $\int_1^\infty\cos(x^2)\,dx/x$ 的敛散性。
+\end{paperbox}
+\ans 令 $t=x^2$，则
+\[
+\int_1^R\frac{\cos(x^2)}x\,dx
+=\frac12\int_1^{R^2}\frac{\cos t}t\,dt.
+\]
+对右式分部积分，
+$\int_1^T(\cos t)/t\,dt
+=[\sin t/t]_1^T+\int_1^T(\sin t)/t^2dt$，
+因此极限存在。
+它非绝对收敛：在充分大的每个周期内
+$|\cos t|$ 的积分有固定正下界，
+且权重 $1/t$ 使相应和与调和级数比较发散。
+故 $\boxed{\text{条件收敛}}$。
+
+% SOURCE-ID THU-2023-T3-MID-Q04III | reference p4-p5
+\begin{paperbox}{第4题(3)：两个幂之和的广义积分}
+对 $p,q>0$，判定
+$\int_0^\infty dx/(x^p+x^q)$ 的收敛条件。
+\end{paperbox}
+\ans 令 $a=\min(p,q)$、$b=\max(p,q)$。
+$x\to0^+$ 时 $x^a$ 主导，
+被积函数与 $x^{-a}$ 等价，
+故下端可积当且仅当 $a<1$。
+$x\to\infty$ 时 $x^b$ 主导，
+被积函数与 $x^{-b}$ 等价，
+故上端可积当且仅当 $b>1$。
+因此
+$\boxed{\min(p,q)<1<\max(p,q)}$。
+
+\section{第5题：对数反常积分}
+% SOURCE-ID THU-2023-T3-MID-Q05I | reference p5
+\begin{paperbox}{第5题(1)：证明对数积分收敛}
+证明
+$I=\int_0^\infty x\ln x/(1+x^2)^2\,dx$ 存在。
+\end{paperbox}
+\ans 在 $x\to0^+$，
+被积函数绝对值与 $x|\ln x|$ 同阶，可积；
+在 $x\to\infty$，
+其绝对值为 $O((\ln x)/x^3)$，
+亦可积。两端由比较定理均绝对收敛，
+故 $\boxed{I\text{绝对收敛}}$。
+
+% SOURCE-ID THU-2023-T3-MID-Q05II | reference p5-p7
+\begin{paperbox}{第5题(2)：计算该反常积分的值}
+承前，求 $I$。
+\end{paperbox}
+\ans $x\mapsto1/t$ 换元给出
+\[
+\int_0^1\frac{x\ln x}{(1+x^2)^2}dx
+=-\int_1^\infty\frac{t\ln t}{(1+t^2)^2}dt.
+\]
+由于第一问已证明绝对收敛，
+两部分可以合并并相互抵消，
+故 $\boxed{I=0}$。
+
+\section{第6题：零平均函数的能量不等式}
+% SOURCE-ID THU-2023-T3-MID-Q06 | reference p7
+\begin{paperbox}{第6题：利用帕塞瓦尔证明周期Poincaré不等式}
+设 $f:\mathbb R\to\mathbb R$ 是 $2\pi$ 周期 $C^1$ 函数，
+$\int_0^{2\pi}f(x)\,dx=0$。证明
+\[
+\int_0^{2\pi}f(x)^2dx
+\le\int_0^{2\pi}f'(x)^2dx.
+\]
+\end{paperbox}
+\ans 因 $\widehat f(0)=0$，且
+第1题(1)证明的关系
+$\widehat{f'}(n)=in\widehat f(n)$，
+帕塞瓦尔等式给出
+\[
+\frac1{2\pi}\int_0^{2\pi}f^2dx
+=\sum_{n\ne0}|\widehat f(n)|^2
+\le\sum_{n\ne0}n^2|\widehat f(n)|^2
+=\frac1{2\pi}\int_0^{2\pi}(f')^2dx.
+\]
+各级数收敛，因为 $f,f'\in L^2$，
+所证结论成立。
+
+
 \part{查卷说明与资料汇总}
 \chapter{公开试卷收录进度}
 % THU-SIX-ROUND-AUDIT-20261029: year-to-exam-slot matrix, not an official exam completion certificate.
