@@ -664,6 +664,20 @@ h_rows = [row for row in source_rows if "/高等微积分/" in row["source_path"
 assert len(a_rows) == 39 and len(h_rows) == 33, (len(a_rows), len(h_rows))
 assert len([row for row in a_rows if int(row["year_start"]) >= 2019]) == 38
 
+# Inventory normalization must not manufacture complete-paper or official statuses.
+_candidate_groups = {}
+for _src in source_rows:
+    _candidate_groups.setdefault(_src["candidate_exam_slot_id"], []).append(_src)
+    assert _src["source_role"] in ("questions_with_answers", "question_paper", "separate_answer_file")
+    assert _src["preferred_source_file"] in ("true", "false")
+    assert _src["ingest_round"] in ("1/6", "2/6", "3/6", "4/6", "5/6", "6/6")
+    assert _src["github_blob_url"].startswith("https://github.com/mathsdream/THU-math-source/blob/main/")
+assert len(_candidate_groups) == 46, "72 PDF file entries must remain 46 candidate exam slots"
+assert sum(len(_files) > 1 for _files in _candidate_groups.values()) == 26, "Exam variants and separate answer files changed"
+assert all(sum(_row["preferred_source_file"] == "true" for _row in _files) >= 1
+           for _files in _candidate_groups.values()), "A source slot has no preferred scan"
+
+
 # 2026-10-28: semantic placement checks for revised original-practice chapters.
 _topic_moves = {"1395":8,"1428":11,"1456":10,"1462":10,"1501":7,"1482":3,"1466":8,"1492":12,"1493":13,"1478":8,"1479":8}
 _expected_names = ["", "实数、函数与不等式","数列极限与收敛原理","函数极限与连续性","导数与可微性","微分中值定理与不等式","泰勒公式与渐近估计","函数性态、凸性与极值","积分计算与积分判别","定积分应用与几何","级数与函数列","多元函数与向量分析","常微分方程与递推方程","综合证明与其他专题"]
@@ -686,6 +700,15 @@ def _single_paper_after_label(source, label):
     remainder = source.split(label, 1)[1]
     next_boundary = re.search(r"\\(?:chapter|part)\{", remainder)
     return remainder[:next_boundary.start()] if next_boundary else remainder
+
+# Historical-source re-review: 2006 A1 midterm, anthology printed pp. 1--2.
+_thu_2006_a1mid = _single_paper_after_label(tex, r"\label{paper:thu-2006a1mid}")
+assert _thu_2006_a1mid.count(r"\begin{paperbox}") == 24, "2006 A1 midterm 15 fills, 4 problems + 3 subparts, 2 proofs + subpart"
+assert len(re.findall(r"\\ans\b", _thu_2006_a1mid)) == 24
+assert "并画出其图像" in _thu_2006_a1mid, "Original 2006 midterm Q3 also requested graphing"
+assert _thu_2006_a1mid.count(r"\begin{axis}") == 2, "Odd/even-n representative graphs lost"
+assert "原参考答案校勘" in _thu_2006_a1mid and "(x-2)(x+1)" in _thu_2006_a1mid, "2006 source-answer denominator erratum lost"
+
 
 # All 18 displayed groups of the unverified 2024–2025 THU A(1) online reprint
 # have exactly one independently explained paperbox in the canonical book.
