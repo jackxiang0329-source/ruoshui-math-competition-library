@@ -1281,6 +1281,41 @@ assert all(x["final_status"] == "needs-review" for x in _audit21["items"])
 assert len([x for x in items if x.get("pdf_source_qc_2026_10_29", {}).get("round") == "round21_pdf_source_qc_42"]) == 41
 assert any(x.get("duplicate_of_source_id") == "THU-2016-A1-MID-FOLK-F05" for x in _audit21["items"])
 
+
+# Round 22: PDF original 2010/2011 THU A(1) midterms, 22 + 21 already present.
+for _tag, _prefix, _n, _first, _first_codes, _second in (
+    (r"\label{paper:thu2010-a1mid}", "THU-2010-CALC-MID-FOLK-", 22, 7,
+     {*(f"F{i:02d}" for i in range(1,16)), *(f"Q{i:02d}" for i in range(1,5))}, 8),
+    (r"\label{paper:thu2011-a1mid}", "THU-2011-A1-MID-FOLK-", 21, 9,
+     {*(f"F{i:02d}" for i in range(1,16)), "Q01", "Q02", "Q03"}, 10),
+):
+    _ch = _single_paper_after_label(tex, _tag)
+    _taglines = [line for line in _ch.splitlines()
+                 if line.startswith("% ") and _prefix in line
+                 and ("ORIGIN" in line or "EXISTING RECORD" in line)]
+    assert len(_taglines) == _n, (_tag, len(_taglines))
+    assert _ch.count(r"\begin{paperbox}") == _n
+    assert len(re.findall(r"\\ans\b", _ch)) == _n
+    _ids22 = [re.search(re.escape(_prefix)+r"(?:F\d{2}|Q\d{2}|P\d{2}[ab]?)", line).group(0)
+              for line in _taglines]
+    assert len(set(_ids22)) == _n
+    for _line, _id in zip(_taglines, _ids22):
+        _part = _id.removeprefix(_prefix)
+        _p = _first if _part in _first_codes else _second
+        assert f"printed_p={_p}" in _line and f"pdf_physical_p={_p+1}" in _line, _id
+        assert all(_s in _line for _s in (
+            "source_semantic_qa=pass", "math_first_qa=pass",
+            "independent_second_pass=needs-review", "xelatex_pdf=needs-review")), _id
+_thu11round22 = _single_paper_after_label(tex, r"\label{paper:thu2011-a1mid}")
+assert r"\lim_{x\to0}(1-\cos x)^{1/\ln x}" in _thu11round22
+assert "定义域内作右极限" in _thu11round22
+_audit22 = json.loads((root / "meta" / "source_audit_2026-10-29.json").read_text(encoding="utf-8"))["round22_pdf_source_qc_43"]
+assert len(_audit22["items"]) == 43
+assert len(set(x["source_id"] for x in _audit22["items"])) == 43
+assert all(x["final_status"] == "needs-review" for x in _audit22["items"])
+assert len([x for x in items if x.get("pdf_source_qc_2026_10_29", {}).get("round") == "round22_pdf_source_qc_43"]) == 43
+assert len([x for x in _audit22["items"] if x.get("duplicate_of_source_id")]) == 1
+
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
 
