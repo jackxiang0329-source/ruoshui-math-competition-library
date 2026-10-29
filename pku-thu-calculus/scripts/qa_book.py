@@ -41,13 +41,13 @@ assert all(p["assignment_url"].endswith(f"/HW{i}.pdf") and
 assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert r"\chapter{资料与引用}" in tex, "aggregate source appendix was dropped"
-assert tex.count(r"\begin{paperbox}") == 929, "forty-four retyped exam chapters contain 929 worked answers"
+assert tex.count(r"\begin{paperbox}") == 953, "forty-five collated exam chapters contain 953 worked answers"
 
-# All 44 collated paper chapters must provide one solution/proof for every printed paperbox.
+# All 45 collated paper chapters must provide one solution/proof for every printed paperbox.
 # 2023 and 2024 legacy sections use \noindent\textbf{解/证明} rather than \ans.
 _full_paper_text = body.split(r"\part{历年试卷", 1)[1].split(r"\part{查卷说明", 1)[0]
 _paper_offsets = [m.start() for m in re.finditer(r"\\chapter\{", _full_paper_text)]
-assert len(_paper_offsets) == 44, "unexpected number of complete-paper chapters"
+assert len(_paper_offsets) == 45, "unexpected number of complete-paper chapters"
 for _i, _st in enumerate(_paper_offsets):
     _en = _paper_offsets[_i + 1] if _i + 1 < len(_paper_offsets) else len(_full_paper_text)
     _seg = _full_paper_text[_st:_en]
@@ -71,7 +71,7 @@ assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
 assert len(set(x["record_id"] for x in items)) == n, "duplicate record IDs"
-assert len(chapters) == 59 and len(set(chapters)) == 59, "duplicate or missing chapter heading"
+assert len(chapters) == 60 and len(set(chapters)) == 60, "duplicate or missing chapter heading"
 assert sum(x["source_id"] == "PKU-2017-HW03-Q05" for x in items) == 1
 assert sum(x["source_id"] == "PKU-2017-HW06-Q03" for x in items) == 1
 assert all(x.get("chapter") and x.get("source_status") and x.get("source_id") for x in items)
@@ -502,6 +502,26 @@ for _prefix, _seg, _keys in (
 ):
     assert all(_seg.count("SOURCE-ID "+_prefix+k) == 1 for k in _keys), "PKU exam part missing"
     assert len(re.findall(r"% SOURCE-ID "+re.escape(_prefix), _seg)) == len(_keys)
+
+# THU 2022 second-semester public third-party calculus exam, not the separately archived VA2 final.
+_thu_2022_web_st = body.index(r"\chapter{清华大学 2022 年第 2 学期《微积分》期末 · 第三方整理版}")
+assert _first_2023 < _thu_2022_web_st < _pku_mid_st, "new THU chapter is not in exam part"
+_thu_2022_web = body[_thu_2022_web_st:_pku_mid_st]
+_thu_2022_ids = (
+    [f"C{i:02d}" for i in range(1,6)] +
+    [f"F{i:02d}" for i in range(1,9)] +
+    [f"Q{i:02d}" for i in range(1,11)] + ["P01"]
+)
+assert _thu_2022_web.count(r"\begin{paperbox}") == _thu_2022_web.count(r"\ans") == 24
+assert all(_thu_2022_web.count("SOURCE-ID THU-2022-CALC-FINAL-"+key) == 1
+           for key in _thu_2022_ids), "a sourced 2022-calculus question is missing/duplicated"
+assert _thu_2022_web.count("existing topic PKUTHU-") == 23, "original topic numbering reused"
+assert _thu_2022_web.count("new proof; third-party site statement has malformed derivative") == 1
+assert r"F'(\xi)=f(\xi)+\xi f'(\xi)" in _thu_2022_web
+assert "不等于" not in _thu_2022_web[:1]  # no-op excluded; next two assertions are substantive
+assert "不能再对常数" in _thu_2022_web and "未经校方原卷核准" in _thu_2022_web
+assert "四十五份来源等级不同的试卷数学重述" in tex
+
 # 2022 PKU Mathematical Analysis I experimental class midterm: third-party recollection, not an official scan.
 assert _pku_2022_recall.count(r"\begin{paperbox}") == _pku_2022_recall.count(r"\ans") == 20
 assert all(_pku_2022_recall.count("SOURCE-ID PKU-2022-MID-"+k) == 1 for k in
@@ -657,7 +677,7 @@ for _id, _chapter in _topic_moves.items():
     _segment = body[_start:min(_ends)] if _ends else body[_start:]
     assert _record_id in _segment, (_record_id, "TeX placement")
 assert "2025 年夏" in tex
-assert tex.count(r"\begin{paperbox}") == 929
+assert tex.count(r"\begin{paperbox}") == 953
 
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
