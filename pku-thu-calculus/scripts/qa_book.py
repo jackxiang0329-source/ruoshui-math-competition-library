@@ -338,9 +338,8 @@ assert _2021.count(r"\begin{paperbox}") == 19, "2021 A1 A midterm F01--F10 and Q
 for _key in ([f"F{i:02d}" for i in range(1, 11)] +
              ["Q11", "Q12", "Q13", "Q14", "Q15", "Q16a", "Q16b", "Q17a", "Q17b"]):
     assert f"THU-2021-VA1-MID-A-{_key}" in _2021, (_key, "2021 exam item missing")
-assert all(_2021.count("THU-2021-A1-MID-ANALYSIS-"+_key) >= 1 for _key in (
-    "F01", "F02", "F03", "F05", "F06", "F07", "F08", "F09", "F10",
-    "Q12", "Q13", "Q15", "Q16a", "Q16b", "Q17a", "Q17b")), "2021 source IDs do not match parent solved items"
+assert all(_2021.count("PKUTHU-"+str(_id).zfill(4)) >= 1
+           for _id in [534,535,536,537,538,539,540,541,542,543,544,545,547,548,549,550]), "2021 source archive references missing"
 assert all("THU-2021-A1-MID-A-NEW-"+_key in _2021 for _key in ("F04","Q11","Q14")), "three new problems not solved"
 
 assert _2022.count(r"\begin{paperbox}") == 28, "2022 A2 F01--F15, C01--C10, Q01--Q03 incomplete"
