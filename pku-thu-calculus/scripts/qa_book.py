@@ -42,21 +42,7 @@ assert all(p["assignment_url"].endswith(f"/HW{i}.pdf") and
 assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert r"\chapter{资料与引用}" in tex, "aggregate source appendix was dropped"
-assert tex.count(r"\begin{paperbox}") == 1171, "54 exam chapters + 2 separate sample chapters, 1171 worked parts"
-
-# The 2019-filed A(1) final has 10 fills, 8 numbered solutions and one bonus.
-# Q14 has two independently worked geometry parts. The PDF paper has no printed
-# date, so this is not an authentication of the exam date.
-_thu2019_marker = r"\label{paper:thu2019-a1final-original-pdf}"
-assert tex.count(_thu2019_marker) == 1, "2019-filed full A1 final must be unique"
-_thu2019 = tex.split(_thu2019_marker, 1)[1].split(r"\chapter{", 1)[0]
-assert _thu2019.count(r"\begin{paperbox}") == 20
-assert len(re.findall(r"\\ans\b", _thu2019)) == 20
-assert len(re.findall(r"% SOURCE-ID THU-2019-A1-FINAL-", _thu2019)) == 20
-assert all(f"THU-2019-A1-FINAL-F{i:02d}" in _thu2019 for i in range(1, 11))
-assert all(f"THU-2019-A1-FINAL-Q{i}" in _thu2019 for i in (11, 12, 13, 15, 16, 17, 18))
-assert "THU-2019-A1-FINAL-Q14I" in _thu2019 and "THU-2019-A1-FINAL-Q14II" in _thu2019
-assert "THU-2019-A1-FINAL-B01" in _thu2019
+assert tex.count(r"\begin{paperbox}") == 1172, "54 exam chapters + 2 separate sample chapters, 1171 worked parts"
 
 # 2022-04-16 Tsinghua calculus A(2) B variant: scanned paper, 22 derived parts.
 _thu2022B_marker = r"\label{paper:thu2022-a2mid-B-20220416}"
@@ -69,6 +55,28 @@ assert all(f"THU-2022-A2MID-B-F{i:02d}" in _thu2022B for i in range(1, 11))
 assert all(f"THU-2022-A2MID-B-Q{i}" in _thu2022B for i in (11, 13, 14, 15, 17))
 assert all(f"THU-2022-A2MID-B-Q12{s}" in _thu2022B for s in ("I", "II", "III"))
 assert all(f"THU-2022-A2MID-B-Q16{s}" in _thu2022B for s in ("I", "II", "III", "IV"))
+
+# 2020 autumn Tsinghua A1 midterm (electronics A variant), four-page exam
+# and reference answer scan: 13 fills, 6 other numbered tasks, 2 subparts
+# of the last task = 21 independently worked answer records.
+_thu2020A_marker = r"\label{paper:thu2020-fall-a1mid-electronics-A}"
+assert tex.count(_thu2020A_marker) == 1, "new 2020 fall A1 midterm unique paper label"
+_thu2020A = tex.split(_thu2020A_marker, 1)[1].split(r"\chapter{", 1)[0]
+assert _thu2020A.count(r"\begin{paperbox}") == 21
+assert len(re.findall(r"\\ans\b", _thu2020A)) == 21
+assert len(re.findall(r"% SOURCE-ID THU-2020FALL-A1MID-", _thu2020A)) == 21
+assert all(f"THU-2020FALL-A1MID-FA{i:02d}" in _thu2020A for i in range(1, 14))
+assert all(f"THU-2020FALL-A1MID-Q{i:02d}" in _thu2020A for i in range(1, 7))
+assert "THU-2020FALL-A1MID-Q07I" in _thu2020A
+assert "THU-2020FALL-A1MID-Q07II" in _thu2020A
+assert "x_0=k\\pi" in _thu2020A, "source exception x0=k*pi must be flagged"
+# The actual 2019-filed question PDF was verified to be the very same paper
+# as existing third-party mirror 2216: keep one chapter, no duplicate alias.
+assert "paper:thu2019-a1final-original-pdf" not in tex
+_undated = tex.split(r"\label{paper:thu-a1final-kmath2216-undated}", 1)[1].split(r"\chapter{", 1)[0]
+assert "e^{-x^2/3}" in _undated and r"\frac5{18}" in _undated
+assert "2019微A1期末真题.pdf" in _undated
+assert _undated.count(r"\begin{paperbox}") == 19
 
 # Batch 2 newly entered 2017 autumn A(1) final is distinct from Jan 2017.
 assert tex.count("SOURCE-ID THU-2017FALL-A1-FINAL-") == 22, \
@@ -891,7 +899,7 @@ assert all(_thu_2024_a1.count("THU-2024-A1-FINAL-KMATH1398-" + ("F" + str(k).zfi
 assert all(_thu_2024_a1.count("THU-2024-A1-FINAL-KMATH1398-" + ("Q" + str(k).zfill(2))) == 1 for k in range(1,9))
 assert "第三方" in _thu_2024_a1 and "未经清华大学校方原卷认证" in _thu_2024_a1
 assert "2025 年夏" in tex
-assert tex.count(r"\begin{paperbox}") == 1171
+assert tex.count(r"\begin{paperbox}") == 1172
 
 # Undated online paper: its 2025-12-18 posting is not evidence of exam year.
 _undated_label = r"\label{paper:thu-a1final-kmath2216-undated}"
