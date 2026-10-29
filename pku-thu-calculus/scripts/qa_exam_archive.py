@@ -44,7 +44,7 @@ assert len(catalog) == len(tracked_catalog) + 4, "four separately catalogued PKU
 assert sum(r["school"] == "PKU" and r["course"] == "高等数学A" for r in catalog) == 2
 assert sum(r["school"] == "PKU" and r["course"] == "高等数学A下" for r in catalog) == 1
 assert sum(r["school"] == "PKU" and r["course"] == "高等数学A上" for r in catalog) == 1
-assert all(r["coverage_status"] in {"indexed_university_course_material", "not_located_not_proof_absent"} for r in coverage)
+assert all(r["coverage_status"] in {"indexed_university_course_material", "not_located_not_proof_absent", "indexed_third_party_recall_original_unverified"} for r in coverage)
 
 assert len(practice) >= 114, "original practice items dropped"
 assert len({r["record_id"] for r in practice}) == len(practice)
@@ -69,7 +69,7 @@ an = len(re.findall(r"\ans\b|\solution\b", topic))
 assert qn == an == len(items) == 1500, (qn, an, len(items))
 paper_chapters = len(re.findall(r"\chapter\{", papers))
 paper_boxes = len(re.findall(r"\begin\{paperbox\}", papers))
-assert (paper_chapters, paper_boxes) == (43, 909), (paper_chapters, paper_boxes)
+assert (paper_chapters, paper_boxes) == (44, 929), (paper_chapters, paper_boxes)
 print(json.dumps({
     "metadata_problems": len(items),
     "paper_chapters": paper_chapters,
