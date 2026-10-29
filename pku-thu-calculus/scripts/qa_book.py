@@ -475,6 +475,33 @@ for _slug, _seg, _prefix, _fills, _calculations, _proofs, _count in (
 assert tex.count("round5 source page visually checked; independent proof") == 17
 assert "同阶" in _paper_2012a1mid and "等价无穷小" in _paper_2012a1mid, "2012 F09 source ambiguity lost"
 assert "极限不存在" in _paper_2012a1mid, "2012 F13 false source answer must not pass"
+
+# Historical catalogue is 32 source-records, not an entire 20-year calculus archive.
+with (root / "exams" / "2007-2018" / "thu_legacy_anthology_manifest.csv").open(encoding="utf-8", newline="") as fh:
+    _legacy_source_rows = list(csv.DictReader(fh))
+assert len(_legacy_source_rows) == 32
+assert len({r["source_id"] for r in _legacy_source_rows}) == 32
+assert all(r["latex_in_main"] == "yes" for r in _legacy_source_rows)
+assert all(r["authentication"] == "third_party_unofficial" for r in _legacy_source_rows)
+assert len([r for r in _legacy_source_rows if
+            2006 <= int(r["cohort_year"]) <= 2012]) == 22
+assert len([r for r in _legacy_source_rows if
+            r["latest_audit_scope"] == "2026_10_29_selected_items_rechecked_other_items_pending"]) == 7
+for _src_code, _err_id in (
+    ("THU-LEGACY-2007-A1-MIDTERM", "F01_reference_870_only_f30_at_x0"),
+    ("THU-LEGACY-2008-A1-MIDTERM", "Q03_reference_second_derivative_x3_typo"),
+    ("THU-LEGACY-2012-A1-MIDTERM", "F09_same_order_not_equivalence"),
+):
+    _item = next(x for x in _legacy_source_rows if x["source_id"] == _src_code)
+    assert _err_id in _item["known_conflict_ids"], (_src_code, _err_id)
+
+# A 2007-labelled PDF was located in a separate public repository. Its printed
+# exam year and paper content are NOT authenticated; it must remain a lead.
+with (root / "exams" / "2007-2026" / "leads.csv").open(encoding="utf-8", newline="") as fh:
+    _new_2007_lead = [r for r in csv.DictReader(fh) if "2007微积分" in r["url"]]
+assert len(_new_2007_lead) == 1
+assert _new_2007_lead[0]["status"].endswith("no_latex_completion")
+
 assert "二十九份完整数学重述" not in tex and "三十九份完整数学重述" in tex
 
 
