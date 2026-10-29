@@ -42,7 +42,7 @@ assert all(p["assignment_url"].endswith(f"/HW{i}.pdf") and
 assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert r"\chapter{资料与引用}" in tex, "aggregate source appendix was dropped"
-assert tex.count(r"\begin{paperbox}") == 1519, "68 physical archive source chapters (incl contest/review), 1519 worked parts"
+assert tex.count(r"\begin{paperbox}") == 1531, "68 physical archive source chapters (incl contest/review), 1531 worked parts"
 
 # 2022-04-16 Tsinghua calculus A(2) B variant: scanned paper, 22 derived parts.
 _thu2022B_marker = r"\label{paper:thu2022-a2mid-B-20220416}"
@@ -297,7 +297,7 @@ assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
 assert len(set(x["record_id"] for x in items)) == n, "duplicate record IDs"
-assert len(chapters) == 89 and len(set(chapters)) == 89, "duplicate or missing chapter heading"
+assert len(chapters) == 90 and len(set(chapters)) == 90, "duplicate or missing chapter heading"
 assert sum(x["source_id"] == "PKU-2017-HW03-Q05" for x in items) == 1
 assert sum(x["source_id"] == "PKU-2017-HW06-Q03" for x in items) == 1
 assert all(x.get("chapter") and x.get("source_status") and x.get("source_id") for x in items)
@@ -1082,7 +1082,7 @@ assert all(_thu_2024_a1.count("THU-2024-A1-FINAL-KMATH1398-" + ("F" + str(k).zfi
 assert all(_thu_2024_a1.count("THU-2024-A1-FINAL-KMATH1398-" + ("Q" + str(k).zfill(2))) == 1 for k in range(1,9))
 assert "第三方" in _thu_2024_a1 and "未经清华大学校方原卷认证" in _thu_2024_a1
 assert "2025 年夏" in tex
-assert tex.count(r"\begin{paperbox}") == 1519
+assert tex.count(r"\begin{paperbox}") == 1531
 
 # Undated online paper: its 2025-12-18 posting is not evidence of exam year.
 _undated_label = r"\label{paper:thu-a1final-kmath2216-undated}"
@@ -1161,6 +1161,15 @@ assert _pku2019mid.count(r"\begin{paperbox}") == 23
 assert len(re.findall(r"\\ans\b", _pku2019mid)) == 23
 assert len(re.findall(r"% SOURCE-ID PKU-2019-AMD-MID-", _pku2019mid)) == 23
 assert all(_pku2019mid.count("SOURCE-ID PKU-2019-AMD-MID-" + k) == 1 for k in ["I01","I02","I03","I04","I05","II01","II02","II03","II04","II05","III01","III02","III03","III04","III05","IV01","IV02","IV03","IV04","IV05","V01","V02","VI"])
+
+
+# One photographed 2021 PKU D(I) midterm. One ambiguous question is unentered.
+_pku2021mid=_single_paper_after_label(tex,r"\label{paper:pku2021-amd-midterm-photo-partial}")
+assert _pku2021mid.count(r"\begin{paperbox}") == 12
+assert len(re.findall(r"\\ans\b", _pku2021mid)) == 12
+assert len(re.findall(r"% SOURCE-ID PKU-2021-AMD1-MID-", _pku2021mid)) == 12
+assert "IV 题暂不转录" in _pku2021mid
+assert "partial_12_of_13_needs_source_review" in _pku2021mid
 
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
