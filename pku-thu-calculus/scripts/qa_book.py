@@ -42,6 +42,13 @@ assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert r"\chapter{资料与引用}" in tex, "aggregate source appendix was dropped"
 assert tex.count(r"\begin{paperbox}") == 162, "eight collated papers must contain 162 worked parts"
+# One volume only: the 2007 exam must exist as a full chapter in the canonical book.
+_2007_begin = r"\\chapter{清华 2007 年一元微积分期中考试（11 月）}"
+assert tex.count(_2007_begin) == 1, "2007 exam chapter must be included once"
+_2007_after = tex.split(_2007_begin, 1)[1].split(r"\\chapter{", 1)[0]
+assert _2007_after.count(r"\\begin{paperbox}") == 21, "2007 exam must include 21 complete worked problems"
+assert not (root / "exams/2007-2018/thu_2007_calculus_midterm_solved.tex").exists(), "separate 2007 TeX copy must not be shipped"
+
 assert tex.count(r"\part{") == 3, "three book parts required"
 assert tex.count(r"\section{本章原创强化题}") == 13, "original task regrouping incomplete"
 

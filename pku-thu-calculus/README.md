@@ -1,36 +1,43 @@
-# 北大 × 清华｜高等数学与微积分历年试题
+# 北大 × 清华｜高等数学与微积分历年试题题解（统一合订本）
 
-> 非官方学习资料。目标是**整套试卷的题面、分问、完整证明／计算过程、可复编 LaTeX 与 PDF**；发现网页或 PDF 不代表完成录入。
+> 本项目只有一套正式读者成品：`book/main.tex` 及据此生成的 `main.pdf`。每份历年试卷均**直接并入合订本正文**，不独立开册、不另外发布分卷 PDF。非两校官方出版。
 
-## 统一导航
+## 唯一阅读入口
 
-| 入口 | 内容 | 当前状态 |
-|---|---|---|
-| [总合订本 LaTeX](book/main.tex) | 13 个专题章节、历年整卷、来源说明 | **1500 道专题题及解答；8 套整卷、162 个题解条目** |
-| [近20年资料收录总表](exams/2007-2026/README.md) | 已录入、已发现、缺档及待审核状态 | 将原卷真实性和 LaTeX 录入进度分开 |
-| 内部质检（不在读者版建链接） | `meta/items.json`、`meta/source_audit_2026-10-29.json`、`scripts/qa_book.py` | 题号、学年、课程、分类及疑点可追溯 |
+- **[总合订本 LaTeX](book/main.tex)**：现含1500道专题题及对应解答，第二编按原卷题序收录8套公开来源试卷、162个独立解答条目；第三编为汇总来源与收录说明。
+- **[历年真题收录总表](exams/2007-2026/README.md)**：2007—2026来源发现、整卷转录和缺档状态。此表仅作内部追踪，不能当作已完成卷数。
+- **[统一 PDF 编译](../../actions/workflows/pku-thu-calculus-build.yml)**：只对 `book/main.tex` 进行整书双轮 XeLaTeX 编译，成功后的构建产物是唯一完整合订本 PDF。
 
-### 本轮修订 · 2026-10-29
+## 2026-10-29 合订修正
 
-2007 年 11 月清华一元微积分期中卷 **21 题与解答** 已按原题序加入主书，同时保留可单独编译的 `exams/2007-2018/thu_2007_calculus_midterm_solved.tex`。独立卷已在本地通过两轮 XeLaTeX 编译（3 页 A4）；其中两处民间汇编原文异义已标注。主书从 7 套／141 条增至 **8 套／162 条**，1500 道专题题及稳定编号不变。
+2007年11月清华一元微积分期中卷的**14道填空、5道计算、2道证明及21份解答**已直接排入 `book/main.tex` 的历年整卷部分（总计8套、162个解答条目）。上一轮另存的 `exams/2007-2018/thu_2007_calculus_midterm_solved.tex` 是多余副本，现予移除；独立编译件不作为项目正式交付。原始民间汇编第3—4页的两处文字歧义在合订本内保留说明。
 
-末尾 114 道原创训练题本轮再次复核并调整 6 道明显错位项，连同此前校正的 11 项，均已同步主书位置、元数据及回归检查。其余仍需继续逐题专业复查。
+原末尾114道原创训练题已开展分类复核，本轮之前累计17处明确调整，稳定题号、书内章节与元数据同步；尚不能宣称其余均经独立数学二审。
 
-### 当前实际覆盖
+## 覆盖与质量口径
 
-已定位清华数学来源库中 **72 份** 2018—2025 年左右的微积分 A／高等微积分 PDF 文件（39+33，含题面／答案重复版）；另从 69 页早期民间试题汇编中整理出 **32 条** 2005—2018 年不连续的历史卷名，仅其中 2007 年卷已逐页处理为主书整卷。**72 是来源文件数，32 是汇编目录条目数，8 是已录入主书的试卷数，不能混为一谈或累加。**
+- 清华微积分A／高等微积分公开资源库：现登记72份PDF文件，其中题面版和答案版可能重复。
+- 早期民间汇编：32条历年目录标题，只有2007年的上述卷通过整卷数学重述并合订。
+- 清华2007—2025及北大近20年期中、期末、小测**仍远未完整收齐与完成LaTeX录入**；专题题目、作业、模拟题不能冒充真题整卷。
+- 1500题与8套整卷的**源码结构核验**、校方原件认证、数学二审、合订本 PDF 实际编译是不同关卡；只有实际成功的整书编译才可称 PDF 已验收。
 
-清华 2007—2025 年其他期中、期末、小测，以及北大近20年相关试卷还远未完整录入。专题习题、模拟题、作业不能冒充整卷真题；部分已录入试卷只有第三方稿，仍需学校原件比对和独立数学二审。
+## 链接约定
 
-### 阅读版排版与链接
+书内只保留资料库级汇总入口，不按年份、题目建立大量超链接。来源URL、原卷页码、题号追踪存放于内部CSV／JSON。
 
-正文采用“**专题训练 → 原卷顺序复习 → 来源说明**”三级逻辑，目录只列编与章，不展开逐题、逐年超链接。逐条 PDF、题号及来源版本保存在仓库内部 CSV／JSON 里，读者只需以下汇总来源：
+[清华数学资料库](https://github.com/mathsdream/THU-math-source) · [清华课程资料库](https://github.com/PKUanonym/REKCARC-TSC-UHT) · [北大数学系教师资料](https://math.pku.edu.cn/teachers/wangjj/) · [北大高等数学课程资源](https://fengxuanrui.github.io/)
 
-[清华数学资源汇总](https://github.com/mathsdream/THU-math-source) · [清华课程资料汇总](https://github.com/PKUanonym/REKCARC-TSC-UHT) · [北大数学系教师资源](https://math.pku.edu.cn/teachers/wangjj/) · [北大高等数学教学资源](https://fengxuanrui.github.io/)。
+## 统一编译
 
-### 编译与验收
+从仓库根目录执行：
 
-在 `pku-thu-calculus/` 执行 `python3 scripts/qa_book.py --source-only`；然后于 `book/` 连续运行两次 `xelatex -halt-on-error -interaction=nonstopmode main.tex`，回到上一级目录执行 `python3 scripts/qa_book.py`。
+```bash
+python3 pku-thu-calculus/scripts/qa_book.py --source-only
+cd pku-thu-calculus/book
+xelatex -halt-on-error -interaction=nonstopmode main.tex
+xelatex -halt-on-error -interaction=nonstopmode main.tex
+cd ..
+python3 scripts/qa_book.py
+```
 
-本轮已核实源文件中 1500/1500 专题题解配对、8 套整卷共162个解答条目、章节顺序和17项重点错分类位置。**主书整册 PDF 尚未通过实际编译验收，只有 2007 年独立卷的 PDF 已实编译成功。** 历史日志置于 `docs/HISTORY_before_2026-10-28_cleanup.md`，不再塞入首页。
-
+需要XeLaTeX、CTeX、TikZ、tcolorbox、Noto CJK和Poppler。**在完整合订本流水线成功之前，不把单独试卷PDF当作合订本验收。**
