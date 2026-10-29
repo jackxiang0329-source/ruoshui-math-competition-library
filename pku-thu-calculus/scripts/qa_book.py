@@ -1360,6 +1360,46 @@ assert all(x["final_status"] == "needs-review" and
            x["independent_second_pass"] == "needs-review" for x in _audit23["items"])
 
 
+
+# Round 24: THU 2006 and 2008 A(1) final exams; 21+22 source PDF parts.
+for _tag, _prefix, _count, _first, _first_codes in (
+    (r"\label{paper:thu-2006a1final}", "THU-2006-CALC-FINAL-FOLK-", 21, 21,
+     {*(f"F{i:02d}" for i in range(1, 16)), "Q01", "Q02", "Q03"}),
+    (r"\label{paper:thu-2008a1final}", "THU-2008-CALC-FINAL-FOLK-", 22, 23,
+     {*(f"F{i:02d}" for i in range(1, 16)), "Q01", "Q02", "Q03"}),
+):
+    _ch = _single_paper_after_label(tex, _tag)
+    _rows = [ln for ln in _ch.splitlines() if ln.startswith("% SOURCE-ID " + _prefix)]
+    assert len(_rows) == _count
+    assert _ch.count(r"\begin{paperbox}") == _count
+    assert len(re.findall(r"\\ans\b", _ch)) == _count
+    _ids = [re.match(r"% SOURCE-ID ([A-Za-z0-9-]+)", ln).group(1) for ln in _rows]
+    assert len(set(_ids)) == _count
+    for _ln, _id in zip(_rows, _ids):
+        _code = _id.removeprefix(_prefix)
+        _p = _first if _code in _first_codes else _first + 1
+        assert f"printed_p={_p}" in _ln and f"pdf_physical_p={_p+1}" in _ln
+        assert "independent_second_pass=needs-review" in _ln and "xelatex_pdf=needs-review" in _ln
+        _flag = "needs-review" if _id == "THU-2006-CALC-FINAL-FOLK-P01" else "pass"
+        assert "source_semantic_qa=" + _flag in _ln, _id
+        assert "math_first_qa=" + _flag in _ln, _id
+
+_thu06final24 = _single_paper_after_label(tex, r"\label{paper:thu-2006a1final}")
+_thu08final24 = _single_paper_after_label(tex, r"\label{paper:thu-2008a1final}")
+assert r"\int_a^b x f(x)\,dx=\frac{a+b}{2}\int_a^b f(x)\,dx" in _thu06final24
+assert "原卷等式一般不成立" in _thu06final24
+assert "1/3" in _thu06final24 and "1/4" in _thu06final24
+assert "条件收敛" in _thu08final24 and r"\sum_{n=1}^\infty a_n" in _thu08final24
+assert "原汇编符号勘误" in _thu08final24
+_audit24 = json.loads((root / "meta" / "source_audit_2026-10-29.json").read_text(encoding="utf-8"))["round24_pdf_source_qc_43"]
+assert _audit24["new_paperbox_count"] == 0
+assert len(_audit24["items"]) == 43
+assert len(set(x["source_id"] for x in _audit24["items"])) == 43
+assert sum(x["source_semantic_qa"] == "pass" for x in _audit24["items"]) == 42
+assert sum(x["source_semantic_qa"] == "needs-review" for x in _audit24["items"]) == 1
+assert all(x["final_status"] == "needs-review" for x in _audit24["items"])
+
+
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
 
