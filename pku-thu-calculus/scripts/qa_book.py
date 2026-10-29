@@ -515,7 +515,7 @@ assert len([r for r in _legacy_source_rows if
 assert len([r for r in _legacy_source_rows if
             r["latest_audit_scope"] == "2026_10_29_selected_items_rechecked_other_items_pending"]) == 7
 for _src_code, _err_id in (
-    ("THU-LEGACY-2007-A1-MIDTERM", "F01_reference_870_only_f30_at_x0"),
+    ("THU-LEGACY-2007-A1-MIDTERM", "F01_folk_print_x_but_AB_scanned_print_0"),
     ("THU-LEGACY-2008-A1-MIDTERM", "Q03_reference_second_derivative_x3_typo"),
     ("THU-LEGACY-2012-A1-MIDTERM", "F09_same_order_not_equivalence"),
 ):
