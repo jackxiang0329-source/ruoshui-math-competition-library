@@ -268,7 +268,7 @@ assert r"\label{paper:thu-2017fall-a1final-answer}" in tex, \
     "2017 autumn A(1) final chapter missing"
 
 
-# All 52 collated exam chapters plus two separate sample chapters must have
+# All current independent exam, contest, sample and lecture source chapters must have
 # exactly one worked answer per paperbox. Not all are university-authenticated originals.
 # 2023 and 2024 legacy sections use \noindent\textbf{解/证明} rather than \ans.
 _full_paper_text = body.split(r"\part{历年试卷", 1)[1].split(r"\part{查卷说明", 1)[0]
@@ -297,7 +297,7 @@ assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
 assert len(set(x["record_id"] for x in items)) == n, "duplicate record IDs"
-assert len(chapters) == 83 and len(set(chapters)) == 69, "duplicate or missing chapter heading"
+assert len(chapters) == 83 and len(set(chapters)) == 83, "duplicate or missing chapter heading"
 assert sum(x["source_id"] == "PKU-2017-HW03-Q05" for x in items) == 1
 assert sum(x["source_id"] == "PKU-2017-HW06-Q03" for x in items) == 1
 assert all(x.get("chapter") and x.get("source_status") and x.get("source_id") for x in items)
