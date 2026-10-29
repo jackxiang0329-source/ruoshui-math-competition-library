@@ -1465,3 +1465,54 @@ assert _pku2021final.count(r"\begin{paperbox}") == 14
 assert len(re.findall(r"\\ans\b",_pku2021final)) == 14
 assert len(re.findall(r"% SOURCE-ID PKU-2021-AMD1-FINAL-",_pku2021final)) == 14
 assert "2021 年 12 月 30 日" in _pku2021final and "高等数学D（一）" in _pku2021final
+
+
+# Round 26: THU 2013/2016 A1 finals, 42 exam parts, 41 unique topic records.
+# Original anthology printed pp. 29--32, physical PDF pp. 30--33.
+_audit26 = json.loads((root / "meta" / "source_audit_2026-10-29.json").read_text(encoding="utf-8"))["round26_pdf_source_qc_42"]
+assert _audit26["new_paperbox_count"] == 0
+assert len(_audit26["items"]) == 42
+assert len({r["source_id"] for r in _audit26["items"]}) == 42
+assert sum(r["cohort_year"] == 2013 for r in _audit26["items"]) == 21
+assert sum(r["cohort_year"] == 2016 for r in _audit26["items"]) == 21
+assert sum(r["mathematical_first_pass"] == "pass" for r in _audit26["items"]) == 41
+assert sum(r["mathematical_first_pass"] == "needs-review" for r in _audit26["items"]) == 1
+assert all(r["independent_second_pass"] == "needs-review" and
+           r["xelatex_pdf"] == "needs-review" and
+           r["final_status"] == "needs-review" for r in _audit26["items"])
+for _label, _prefix, _year in (
+    (r"\label{paper:thu2013-a1final}", "THU-2013-CALC-FINAL-FOLK-", 2013),
+    (r"\label{paper:thu-2016a1final}", "THU-2016-CALC-FINAL-FOLK-", 2016),
+):
+    _ch = _single_paper_after_label(tex, _label)
+    _lines = [ln for ln in _ch.splitlines() if ln.startswith("% ") and _prefix in ln]
+    assert len(_lines) == 21, (_year, len(_lines))
+    assert _ch.count(r"\begin{paperbox}") == 21
+    assert len(re.findall(r"\\ans\b", _ch)) == 21
+    _seen = set()
+    for _line in _lines:
+        _match = re.search(re.escape(_prefix) + r"([FQP]\d{2})", _line)
+        assert _match, _line
+        _code = _match.group(1)
+        _sid = _prefix + _code
+        assert _sid not in _seen, _sid
+        _seen.add(_sid)
+        _p = (29 if _code[0] == "F" or _code in ("Q01","Q02","Q03") else 30) if _year == 2013 else (32 if _code[0] == "P" else 31)
+        assert f"printed_p={_p}" in _line and f"pdf_physical_p={_p+1}" in _line, _sid
+        _flag = "needs-review" if _sid == "THU-2013-CALC-FINAL-FOLK-F11" else "pass"
+        assert "source_semantic_qa=pass" in _line
+        assert "math_first_qa=" + _flag in _line
+        assert "independent_second_pass=needs-review" in _line
+        assert "xelatex_pdf=needs-review" in _line
+    assert len(_seen) == 21
+_2013_26 = _single_paper_after_label(tex, r"\label{paper:thu2013-a1final}")
+_2016_26 = _single_paper_after_label(tex, r"\label{paper:thu-2016a1final}")
+assert r"求微分方程 $(x^2+1)(y^2+1)\,dx+2y\,dy=0$ 满足 $y(0)=0$ 的解。" in _2013_26
+assert "民间汇编参考答案勘误" in _2013_26
+assert r"若 $A,B\in(0,+\infty)$" in _2016_26
+assert "曲线 $y=1/x+\\ln(1+e^x)$ 有多少条渐近线" in _2016_26
+assert "求旋轮线" in _2016_26
+assert len([x for x in items if x.get("pdf_source_qc_2026_10_29", {}).get("round") == "round26_pdf_source_qc_42"]) == 41
+assert len([x for x in _audit26["items"] if x.get("duplicate_of_source_id")]) == 1
+assert _audit26["items"][10]["original_ivp_existence"] == "fail"
+print("PASS: round26 42 source-linked exam parts / 41 unique topic records / 1 original IVP issue")
