@@ -19,7 +19,7 @@ assert tex.count(r"\end{document}") == 1
 body = tex.split(r"\begin{document}", 1)[1].split(r"\end{document}", 1)[0]
 # The examination anthology intentionally reprints some independently numbered
 # archive exercises. Only the topic part contributes to the 1500-item count.
-topic_body = body.split(r"\part{历年试卷", 1)[0]
+topic_body = body.split(r"\part{专题习题与证明}", 1)[1].split(r"\part{历年试卷", 1)[0]
 
 num_problems = len(re.findall(r"\\problem\{HW\d+-\d+\}", topic_body))
 num_boxes = len(re.findall(r"\\begin\{taskbox\}\{", topic_body))
@@ -41,7 +41,7 @@ assert all(p["assignment_url"].endswith(f"/HW{i}.pdf") and
 assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert r"\chapter{资料与引用}" in tex, "aggregate source appendix was dropped"
-assert tex.count(r"\begin{paperbox}") == 101, "three reconstructed full papers must have 57 subparts"
+assert tex.count(r"\begin{paperbox}") == 101, "five collated papers must contain 101 solved subparts"
 assert tex.count(r"\part{") == 3, "three book parts required"
 assert tex.count(r"\section{本章原创强化题}") == 13, "original task regrouping incomplete"
 
@@ -50,7 +50,7 @@ assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
 assert len(set(x["record_id"] for x in items)) == n, "duplicate record IDs"
-assert len(chapters) == 20 and len(set(chapters)) == 18, chapters
+assert len(chapters) == 20 and len(set(chapters)) == 20, "duplicate or missing chapter heading"
 assert sum(x["source_id"] == "PKU-2017-HW03-Q05" for x in items) == 1
 assert sum(x["source_id"] == "PKU-2017-HW06-Q03" for x in items) == 1
 assert all(x.get("chapter") and x.get("source_status") and x.get("source_id") for x in items)
