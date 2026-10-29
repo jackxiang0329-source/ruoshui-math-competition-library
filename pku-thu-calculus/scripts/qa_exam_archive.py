@@ -36,7 +36,13 @@ assert len(cells) == 300, "duplicate coverage cells"
 assert {r["year"] for r in coverage} == {str(i) for i in range(2007, 2027)}
 assert {r["exam_type"] for r in coverage} == {"midterm", "final", "quiz"}
 assert len([r for r in coverage if r["exam_type"] == "quiz"]) == 100
-assert sum(int(r["located_source_count"]) for r in coverage) == len(catalog)
+# The 300-cell matrix tracks five specified courses, not all later-added source leads.
+tracked_courses = {(r["school"], r["course"]) for r in coverage}
+tracked_catalog = [r for r in catalog if (r["school"], r["course"]) in tracked_courses]
+assert sum(int(r["located_source_count"]) for r in coverage) == len(tracked_catalog), "tracked coverage count mismatch"
+assert len(catalog) == len(tracked_catalog) + 3, "three separately catalogued PKU A papers should not be miscounted as Mathematics D"
+assert sum(r["school"] == "PKU" and r["course"] == "高等数学A" for r in catalog) == 2
+assert sum(r["school"] == "PKU" and r["course"] == "高等数学A下" for r in catalog) == 1
 assert all(r["coverage_status"] in {"indexed_university_course_material", "not_located_not_proof_absent"} for r in coverage)
 
 assert len(practice) >= 114, "original practice items dropped"
