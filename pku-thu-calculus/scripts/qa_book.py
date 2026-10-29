@@ -676,10 +676,21 @@ for _id, _chapter in _topic_moves.items():
     _ends = [v for v in (body.find(r"\chapter{", _start + 1), body.find(r"\part{", _start + 1)) if v != -1]
     _segment = body[_start:min(_ends)] if _ends else body[_start:]
     assert _record_id in _segment, (_record_id, "TeX placement")
+
+def _single_paper_after_label(source, label):
+    """Return just the chapter containing label, not every later appendix chapter.
+
+    Future editions must stay independent of neighboring exam additions.
+    """
+    assert source.count(label) == 1, ("paper label not unique", label)
+    remainder = source.split(label, 1)[1]
+    next_boundary = re.search(r"\\(?:chapter|part)\{", remainder)
+    return remainder[:next_boundary.start()] if next_boundary else remainder
+
 # All 18 displayed groups of the unverified 2024–2025 THU A(1) online reprint
 # have exactly one independently explained paperbox in the canonical book.
 assert tex.count(r"\chapter{清华 2024—2025 学年微积分 A(1) 期末 · 第三方整理版}") == 1
-_thu_2024_a1 = tex.split(r"\label{paper:thu2024a1final-kmath1398}", 1)[1].split(r"\part{查卷说明", 1)[0]
+_thu_2024_a1 = _single_paper_after_label(tex, r"\label{paper:thu2024a1final-kmath1398}")
 assert _thu_2024_a1.count(r"\begin{paperbox}") == 18, "THU 2024–2025 A1 full third-party reprint incomplete"
 assert len(re.findall(r"\\ans\b", _thu_2024_a1)) == 18, "THU 2024–2025 A1 answer count incomplete"
 assert all(_thu_2024_a1.count("THU-2024-A1-FINAL-KMATH1398-" + ("F" + str(k).zfill(2))) == 1 for k in range(1,11))
@@ -691,7 +702,7 @@ assert tex.count(r"\begin{paperbox}") == 1022
 # Undated online paper: its 2025-12-18 posting is not evidence of exam year.
 _undated_label = r"\label{paper:thu-a1final-kmath2216-undated}"
 assert tex.count(_undated_label) == 1
-_undated_paper = tex.split(_undated_label, 1)[1].split(r"\part{查卷说明", 1)[0]
+_undated_paper = _single_paper_after_label(tex, _undated_label)
 assert _undated_paper.count(r"\begin{paperbox}") == 19
 assert len(re.findall(r"\\ans\b", _undated_paper)) == 19
 assert all(_undated_paper.count("THU-UNDATE-KMATH2216-F" + str(i).zfill(2)) == 1 for i in range(1,11))
@@ -702,7 +713,7 @@ assert "网站发布日期，不是考试日期" in _undated_paper
 # Two-page THU A(1) midterm sample: a sample is not a dated official exam.
 _sample_label = r"\label{paper:thu-va1-midterm-sample-2019mirror}"
 assert tex.count(_sample_label) == 1
-_sample_chapter = tex.split(_sample_label, 1)[1].split(r"\part{查卷说明", 1)[0]
+_sample_chapter = _single_paper_after_label(tex, _sample_label)
 assert _sample_chapter.count(r"\begin{paperbox}") == 21
 assert len(re.findall(r"\\ans\b", _sample_chapter)) == 21
 for _tag, _n in (("F", 15), ("C", 4), ("P", 2)):
@@ -720,7 +731,7 @@ assert _samples[0]["counts_in_exam_coverage"] == "false"
 assert int(_samples[0]["worked_items"]) == 21
 
 # One dated THU A(2) final, variant intentionally UNLABELED on original exam.
-_2020paper = tex.split(r"\label{paper:thu2020-va2final-unlabeled}", 1)[1].split(r"\part{查卷说明", 1)[0]
+_2020paper = _single_paper_after_label(tex, r"\label{paper:thu2020-va2final-unlabeled}")
 assert _2020paper.count(r"\begin{paperbox}") == 11
 assert len(re.findall(r"\\ans\b", _2020paper)) == 11
 assert all(_2020paper.count("SOURCE-ID THU-2020-VA2FINAL-UNLABELED-Q" + f"{i:02d}") == 1 for i in range(1, 11))
