@@ -71,7 +71,7 @@ an = len(re.findall(r"\ans\b|\solution\b", topic))
 assert qn == an == len(items) == 1500, (qn, an, len(items))
 paper_chapters = len(re.findall(r"\chapter\{", papers))
 paper_boxes = len(re.findall(r"\begin\{paperbox\}", papers))
-assert (paper_chapters, paper_boxes) == (50, 1039), (paper_chapters, paper_boxes)
+assert (paper_chapters, paper_boxes) == (51, 1067), (paper_chapters, paper_boxes)
 undated_path = EXAMS / "undated_source_exams.csv"
 assert undated_path.exists(), "Undated source evidence table is missing"
 with undated_path.open(encoding="utf-8-sig", newline="") as fh:
@@ -102,11 +102,18 @@ assert _pkuD2023[0]["url"] == "https://fengxuanrui.github.io/assets/MidtermExam-
 assert _pkuD2023[0]["status"] == "course_staff_pdf_6_major_17_worked_parts_in_book"
 assert r"\label{paper:pku2023-amd-midterm-staffpdf}" in tex
 
+_pkuD2024 = [r for r in catalog if r["school"] == "PKU" and r["year"] == "2024"
+             and r["course"] == "高等数学D" and r["exam_type"] == "midterm"]
+assert len(_pkuD2024) == 1
+assert _pkuD2024[0]["url"] == "https://fengxuanrui.github.io/assets/MidtermExam-Calculus2024.pdf"
+assert _pkuD2024[0]["status"] == "course_staff_pdf_6_major_28_worked_parts_in_book"
+assert r"\label{paper:pku2024-amd-midterm-staffpdf}" in tex
+
 print(json.dumps({
     "metadata_problems": len(items),
     "paper_chapters_including_samples": paper_chapters,
     "sample_chapters": 1,
-    "collated_exam_chapters_not_counting_sample": 49,
+    "collated_exam_chapters_not_counting_sample": 50,
     "worked_paper_parts": paper_boxes,
     "tex_problems": qn,
     "tex_solutions": an,

@@ -42,13 +42,13 @@ assert all(p["assignment_url"].endswith(f"/HW{i}.pdf") and
 assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert r"\chapter{资料与引用}" in tex, "aggregate source appendix was dropped"
-assert tex.count(r"\begin{paperbox}") == 1039, "forty-nine exams and one sample contain 1039 worked answers"
+assert tex.count(r"\begin{paperbox}") == 1067, "fifty exams and one sample contain 1067 worked answers"
 
-# All 50 collated paper/sample chapters must provide one solution/proof for every printed paperbox.
+# All 51 collated paper/sample chapters must provide one solution/proof for every printed paperbox.
 # 2023 and 2024 legacy sections use \noindent\textbf{解/证明} rather than \ans.
 _full_paper_text = body.split(r"\part{历年试卷", 1)[1].split(r"\part{查卷说明", 1)[0]
 _paper_offsets = [m.start() for m in re.finditer(r"\\chapter\{", _full_paper_text)]
-assert len(_paper_offsets) == 50, "unexpected number of complete-paper chapters"
+assert len(_paper_offsets) == 51, "unexpected number of complete-paper chapters"
 for _i, _st in enumerate(_paper_offsets):
     _en = _paper_offsets[_i + 1] if _i + 1 < len(_paper_offsets) else len(_full_paper_text)
     _seg = _full_paper_text[_st:_en]
@@ -72,7 +72,7 @@ assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
 assert len(set(x["record_id"] for x in items)) == n, "duplicate record IDs"
-assert len(chapters) == 65 and len(set(chapters)) == 65, "duplicate or missing chapter heading"
+assert len(chapters) == 66 and len(set(chapters)) == 66, "duplicate or missing chapter heading"
 assert sum(x["source_id"] == "PKU-2017-HW03-Q05" for x in items) == 1
 assert sum(x["source_id"] == "PKU-2017-HW06-Q03" for x in items) == 1
 assert all(x.get("chapter") and x.get("source_status") and x.get("source_id") for x in items)
@@ -697,7 +697,7 @@ assert all(_thu_2024_a1.count("THU-2024-A1-FINAL-KMATH1398-" + ("F" + str(k).zfi
 assert all(_thu_2024_a1.count("THU-2024-A1-FINAL-KMATH1398-" + ("Q" + str(k).zfill(2))) == 1 for k in range(1,9))
 assert "第三方" in _thu_2024_a1 and "未经清华大学校方原卷认证" in _thu_2024_a1
 assert "2025 年夏" in tex
-assert tex.count(r"\begin{paperbox}") == 1039
+assert tex.count(r"\begin{paperbox}") == 1067
 
 # Undated online paper: its 2025-12-18 posting is not evidence of exam year.
 _undated_label = r"\label{paper:thu-a1final-kmath2216-undated}"
@@ -749,6 +749,17 @@ for _tag in ("IV","V","VI"):
     assert _pku2023mid.count("SOURCE-ID PKU-2023-AMD-MID-2023-FALL-" + _tag + " |") == 1
 assert "高等数学D期中" in _pku2023mid
 assert "数学分析I/II" in _pku2023mid
+
+# PKU 2024–25 Advanced Mathematics D midterm: 6 majors / 28 solved subparts.
+_pku2024mid = _single_paper_after_label(tex, r"\label{paper:pku2024-amd-midterm-staffpdf}")
+assert _pku2024mid.count(r"\begin{paperbox}") == 28
+assert len(re.findall(r"\\ans\b", _pku2024mid)) == 28
+for _prefix, _n in (("I",10),("II",5),("III",5),("IV",5),("VI",2)):
+    assert all(_pku2024mid.count("SOURCE-ID PKU-2024-AMD-MID-" + _prefix + f"{i:02d}") == 1
+               for i in range(1, _n+1))
+assert _pku2024mid.count("SOURCE-ID PKU-2024-AMD-MID-V |") == 1
+assert "原题措辞歧义" in _pku2024mid and "负底数" in _pku2024mid
+assert "高等数学D期中" in _pku2024mid
 
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
