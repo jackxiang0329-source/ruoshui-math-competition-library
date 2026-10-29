@@ -12,7 +12,8 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--source-only", action="store_true")
 args = parser.parse_args()
 
-tex = (root / "book" / "main.tex").read_text(encoding="utf-8")
+from book_sources import load_book_source
+tex = load_book_source(root)
 assert r"\input{cover.tex}" not in tex, "cover should be embedded"
 assert tex.count(r"\begin{document}") == 1
 assert tex.count(r"\end{document}") == 1

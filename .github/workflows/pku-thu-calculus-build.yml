@@ -3,7 +3,9 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'pku-thu-calculus/book/main.tex'
+      - 'pku-thu-calculus/book/*.tex'
+      - 'pku-thu-calculus/scripts/book_sources.py'
+      - 'pku-thu-calculus/scripts/qa_exam_archive.py'
       - 'pku-thu-calculus/scripts/qa_book.py'
       - 'pku-thu-calculus/meta/items.json'
       - '.github/workflows/pku-thu-calculus-build.yml'
@@ -16,7 +18,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Verify canonical LaTeX source and metadata
-        run: python3 pku-thu-calculus/scripts/qa_book.py --source-only
+        run: |
+          python3 pku-thu-calculus/scripts/qa_book.py --source-only
+          python3 pku-thu-calculus/scripts/qa_exam_archive.py
       - name: Install XeLaTeX, CJK fonts and PDF utilities
         run: |
           sudo apt-get update

@@ -21,7 +21,8 @@ catalog = rows("catalog.csv")
 coverage = rows("coverage_2007_2026.csv")
 practice = rows("original_practice_index.csv")
 items = json.loads((ROOT / "meta" / "items.json").read_text(encoding="utf-8"))
-tex = (ROOT / "book" / "main.tex").read_text(encoding="utf-8")
+from book_sources import load_book_source
+tex = load_book_source(ROOT)
 
 assert len(catalog) >= 38, "historical sources were lost"
 assert len({(r["school"], r["year"], r["course"], r["exam_type"], r["variant"], r["url"]) for r in catalog}) == len(catalog)

@@ -1,10 +1,22 @@
 # 北大 × 清华｜高等数学与微积分历年试题题解（统一合订本）
 
-> 本项目只有一套正式读者成品：`book/main.tex` 及据此生成的 `main.pdf`。每份历年试卷均**直接并入合订本正文**，不独立开册、不另外发布分卷 PDF。非两校官方出版。
+> 本项目采取**恰好5份 TeX 源码、1个完整 PDF**：`book/main.tex` 为唯一编译入口，顺序引用4份正文分卷。试卷依旧并入整书，不独立发布 PDF；非两校官方出版。
+
+## 五份 TeX 源码导航（2026-10-29）
+
+| 文件 | 用途 | 后续维护 |
+|---|---|---|
+| [`main.tex`](book/main.tex) | 书籍导言、封面、全书加载、结束 | 修改字体、排版、目录、封面 |
+| [`01-topics-foundations.tex`](book/01-topics-foundations.tex) | 专题第1—8章 | 新增对应基础专题题与积分题 |
+| [`02-topics-advanced.tex`](book/02-topics-advanced.tex) | 专题第9—13章 | 新增对应应用、级数、多元、证明题 |
+| [`03-exams-historical.tex`](book/03-exams-historical.tex) | 清华2005—2012年整理卷 | 编辑旧年卷，按来源校对 |
+| [`04-exams-current.tex`](book/04-exams-current.tex) | 2013年以后清华／北大卷，年份待考卷，来源附录 | **追加整卷请放在文末“查卷说明”之前** |
+
+**保全验证：**将这4份正文按主文件引用顺序无缝重组，与拆分前 `main.tex` 全文逐字符相同；保留1500专题题、47套试卷、990条卷内解答以及全部章节、题号、标签和来源批注。用 `python3 pku-thu-calculus/scripts/qa_book.py --source-only` 与 `python3 pku-thu-calculus/scripts/qa_exam_archive.py` 进行多文件质检。
 
 ## 唯一阅读入口
 
-- **[总合订本 LaTeX](book/main.tex)**：现含1500道专题题及对应解答，第二编按来源等级逐卷收录47套试卷整理章节、990个解答条目；第三编为汇总来源与收录说明。
+- **[总合订本 LaTeX 主入口](book/main.tex)**：通过四个分卷加载，现含1500道专题题及对应解答，第二编按来源等级逐卷收录47套试卷整理章节、990个解答条目；第三编为汇总来源与收录说明。
 - **[历年真题收录总表](exams/2007-2026/README.md)**：2007—2026来源发现、整卷转录和缺档状态。此表仅作内部追踪，不能当作已完成卷数。
 - **[统一 PDF 编译](../../actions/workflows/pku-thu-calculus-build.yml)**：只对 `book/main.tex` 进行整书双轮 XeLaTeX 编译，成功后的构建产物是唯一完整合订本 PDF。
 
