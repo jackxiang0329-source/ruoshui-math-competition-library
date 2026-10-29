@@ -532,7 +532,7 @@ assert sum("daxuedao.zscampus.com/information-library" in r["url"] for r in _all
 assert sum("INVALID_2BYTE_NOT_PDF" in r["status"] for r in _all_leads) == 1
 assert sum("all22_questions_match_existing_2008cohort_A1final_NO_NEW_PAPER" in r["status"]
            for r in _all_leads) == 1, "2009-01-09 A1 answer scans are not another 2009-cohort paper"
-assert sum("2008_01_11_higher_calculus_B_not_A1_untranscribed" in r["status"]
+assert sum("2008_01_11_higher_calculus_B_not_A1_partial_10_original_items" in r["status"]
            for r in _all_leads) == 1, "2008 High Calculus B finals must not be confused with calculus A1"
 assert len([r for r in _all_leads if
             r["status"].startswith("pdf_magic_checked_")]) == 6, "Historical independently located PDFs changed"
