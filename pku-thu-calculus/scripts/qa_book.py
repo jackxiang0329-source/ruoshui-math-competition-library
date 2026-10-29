@@ -1316,6 +1316,50 @@ assert all(x["final_status"] == "needs-review" for x in _audit22["items"])
 assert len([x for x in items if x.get("pdf_source_qc_2026_10_29", {}).get("round") == "round22_pdf_source_qc_43"]) == 43
 assert len([x for x in _audit22["items"] if x.get("duplicate_of_source_id")]) == 1
 
+
+# Round 23: THU 2006 and 2012 A(1) midterms, original PDF pages.
+# Existing 24 + 22 worked parts; no newly added exercise frames.
+for _tag, _prefix, _count, _printed_first, _first_codes in (
+    (r"\label{paper:thu-2006a1mid}", "THU-2006-CALC-MID-FOLK-", 24, 1,
+     {*(f"F{i:02d}" for i in range(1, 16)), "Q01a", "Q01b", "Q02", "Q03", "Q04a"}),
+    (r"\label{paper:thu-2012a1mid}", "THU-2012-A1-MID-FOLK-", 22, 11,
+     {*(f"F{i:02d}" for i in range(1, 16)), "Q01", "Q02", "Q03", "Q04"}),
+):
+    _chapter = _single_paper_after_label(tex, _tag)
+    _rows = [ln for ln in _chapter.splitlines()
+             if ln.startswith("% SOURCE-ID " + _prefix)]
+    assert len(_rows) == _count, (_tag, len(_rows))
+    assert _chapter.count(r"\begin{paperbox}") == _count
+    assert len(re.findall(r"\\ans\b", _chapter)) == _count
+    _ids = [re.match(r"% SOURCE-ID ([A-Za-z0-9-]+)", ln).group(1) for ln in _rows]
+    assert len(set(_ids)) == _count
+    for _line, _id in zip(_rows, _ids):
+        _code = _id.removeprefix(_prefix)
+        _p = _printed_first if _code in _first_codes else _printed_first + 1
+        assert f"printed_p={_p}" in _line and f"pdf_physical_p={_p+1}" in _line, _id
+        assert all(tag in _line for tag in (
+            "source_semantic_qa=pass", "math_first_qa=pass",
+            "independent_second_pass=needs-review", "xelatex_pdf=needs-review")), _id
+
+_thu2006_round23 = _single_paper_after_label(tex, r"\label{paper:thu-2006a1mid}")
+_thu2012_round23 = _single_paper_after_label(tex, r"\label{paper:thu-2012a1mid}")
+assert "写出此命题的一个推广命题" in _thu2006_round23
+assert "一种推广命题是" in _thu2006_round23
+assert r"0\le x_1\le\sqrt c" in _thu2012_round23
+assert "即使 $x_1=0$ 亦有 $x_2=1$" in _thu2012_round23
+assert "具有连续导数的最高阶数" not in _thu2012_round23
+assert r"\lim_{x\to\infty}x^2(e^{1/x}-e^{1/(x+1)})" in _thu2012_round23
+
+_audit23 = json.loads((root / "meta" / "source_audit_2026-10-29.json").read_text(encoding="utf-8"))["round23_pdf_source_qc_46"]
+assert _audit23["new_paperbox_count"] == 0
+assert len(_audit23["items"]) == 46
+assert len(set(x["source_id"] for x in _audit23["items"])) == 46
+assert sum(x["cohort_year"] == 2006 for x in _audit23["items"]) == 24
+assert sum(x["cohort_year"] == 2012 for x in _audit23["items"]) == 22
+assert all(x["final_status"] == "needs-review" and
+           x["independent_second_pass"] == "needs-review" for x in _audit23["items"])
+
+
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
 
