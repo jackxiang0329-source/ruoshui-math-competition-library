@@ -498,7 +498,7 @@ for _src_code, _err_id in (
 # A 2007-labelled PDF was located in a separate public repository. Its printed
 # exam year and paper content are NOT authenticated; it must remain a lead.
 with (root / "exams" / "2007-2026" / "leads.csv").open(encoding="utf-8", newline="") as fh:
-    _new_2007_lead = [r for r in csv.DictReader(fh) if "2007微积分" in r["url"]]
+    _new_2007_lead = [r for r in csv.DictReader(fh) if "2007%E5%BE%AE" in r["url"] and "REKCARC-TSC-UHT" in r["url"]]
 assert len(_new_2007_lead) == 1
 assert _new_2007_lead[0]["status"].endswith("no_latex_completion")
 
