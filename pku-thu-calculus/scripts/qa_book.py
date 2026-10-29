@@ -1400,6 +1400,46 @@ assert sum(x["source_semantic_qa"] == "needs-review" for x in _audit24["items"])
 assert all(x["final_status"] == "needs-review" for x in _audit24["items"])
 
 
+
+# Round 25: original anthology 69-page PDF, THU 2009/2010 A(1) finals.
+for _label, _prefix, _year, _first_codes in (
+    (r"\label{paper:thu2009-a1final}", "THU-2009-CALC-FINAL-FOLK-", 2009,
+     {*(f"F{i:02d}" for i in range(1, 16)), "Q01", "Q02"}),
+    (r"\label{paper:thu2010-a1final}", "THU-2010-CALC-FINAL-FOLK-", 2010,
+     {*(f"F{i:02d}" for i in range(1, 16)), "Q01", "Q02", "Q03"}),
+):
+    _part = _single_paper_after_label(tex, _label)
+    _rows = [ln for ln in _part.splitlines() if ln.startswith("% EXISTING RECORD: ")
+             and "SOURCE-ID: " + _prefix in ln]
+    assert len(_rows) == 21
+    assert _part.count(r"\begin{paperbox}") == 21
+    assert len(re.findall(r"\\ans\b", _part)) == 21
+    _seen = set()
+    for _line in _rows:
+        _sid = re.search(r"SOURCE-ID: (THU-[0-9]+-CALC-FINAL-FOLK-[A-Z0-9]+)", _line).group(1)
+        assert _sid not in _seen
+        _seen.add(_sid)
+        _code = _sid.removeprefix(_prefix)
+        _p = (25 if _year == 2009 else 27) + (0 if _code in _first_codes else 1)
+        assert f"printed_p={_p}" in _line and f"pdf_physical_p={_p+1}" in _line, _sid
+        _flag = "needs-review" if _sid == "THU-2010-CALC-FINAL-FOLK-Q04" else "pass"
+        assert "source_semantic_qa=" + _flag in _line, _sid
+        assert "math_first_qa=" + _flag in _line, _sid
+        assert "independent_second_pass=needs-review" in _line and "xelatex_pdf=needs-review" in _line
+_2010final25 = _single_paper_after_label(tex, r"\label{paper:thu2010-a1final}")
+assert r"\textbf{利用分部积分}证明" in _2010final25
+assert "在 $[\\varepsilon,1]$ 上分部积分" not in _2010final25 or "分部积分" in _2010final25
+assert "原题在原点有退化歧义" in _2010final25
+assert "微分方程组" in _2010final25
+assert "(1) 分别举出" in _2010final25 and "(2) 证明" in _2010final25
+_audit25 = json.loads((root / "meta" / "source_audit_2026-10-29.json").read_text(encoding="utf-8"))["round25_pdf_source_qc_42"]
+assert _audit25["new_paperbox_count"] == 0
+assert len(_audit25["items"]) == 42
+assert len({x["source_id"] for x in _audit25["items"]}) == 42
+assert sum(x["source_semantic_qa"] == "pass" for x in _audit25["items"]) == 41
+assert sum(x["source_semantic_qa"] == "needs-review" for x in _audit25["items"]) == 1
+assert all(x["independent_second_pass"] == "needs-review" and x["xelatex_pdf"] == "needs-review" for x in _audit25["items"])
+
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
 
