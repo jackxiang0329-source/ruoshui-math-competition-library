@@ -723,6 +723,27 @@ _thu_2011_a1mid = _single_paper_after_label(tex, r"\label{paper:thu2011-a1mid}")
 assert "并画出函数图像的草图" in _thu_2011_a1mid
 assert _thu_2011_a1mid.count(r"\begin{axis}") >= 1
 
+# 2026-10-29 source-page verification of 2007, 2008 and 2012 print/answer conflicts.
+# 2007 original paper asks for the complete function f^(30)(x), not just its value at zero.
+_thu_2007_a1mid = _single_paper_after_label(tex, r"\label{paper:thu2007-a1mid}")
+_2007_f01 = re.search(r"\\begin\{paperbox\}\{填空 1\}([\s\S]*?)\\end\{paperbox\}", _thu_2007_a1mid)
+assert _2007_f01 and r"f^{(30)}(x)" in _2007_f01.group(1), "2007 F01 source statement drifted to f^(30)(0)"
+assert r"(870-x^2)\cos x-60x\sin x" in _thu_2007_a1mid, "2007 F01 must give full x-dependent derivative"
+assert "该数仅是 $x=0$ 的特殊值" in _thu_2007_a1mid, "2007 printed answer 870 is not the full derivative"
+
+# 2008 folk-solution f'' numerator printed x^3 where actual differentiation gives x^2.
+assert "民间汇编第6页计算题3" in _thu_2008_a1mid
+assert r"2(1-x^3)" in _thu_2008_a1mid and r"2(1-x^2)" in _thu_2008_a1mid
+
+# 2012 original F09 says same-order infinitesimals, not equivalent infinitesimals.
+_thu_2012_a1mid = _single_paper_after_label(tex, r"\label{paper:thu-2012a1mid}")
+_2012_f09 = re.search(r"\\begin\{paperbox\}\{填空 9\}([\s\S]*?)\\end\{paperbox\}", _thu_2012_a1mid)
+assert _2012_f09 and r"\textbf{同阶无穷小}" in _2012_f09.group(1)
+assert "按民间汇编答案取等价无穷小" not in _2012_f09.group(1), "Do not rewrite source wording to match an erroneous answer key"
+assert r"a\in\mathbb R\setminus\{0\}" in _thu_2012_a1mid, "2012 F09 must answer a != 0"
+assert "比值趋于1" in _thu_2012_a1mid, "Only an equivalent-infinitesimal reading yields a=-3/2"
+
+
 
 
 
