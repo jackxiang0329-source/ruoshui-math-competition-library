@@ -791,7 +791,7 @@ assert _thu_2008_a1mid.count(r"\begin{axis}") >= 1, "2008 graph sketch was not t
 
 # 2008-11-07 original A/B exam scans show all 15 fills are permuted.
 # The existing historical chapter follows B; A F01->B F07 and A F05->B F01.
-assert "本章所采用" in _thu_2008_a1mid and r"\textbf{B卷}" in _thu_2008_a1mid
+assert "本书所采用" in _thu_2008_a1mid and r"\textbf{B卷}" in _thu_2008_a1mid
 assert "A卷填空 &1&2&3&4&5&6&7&8" in _thu_2008_a1mid
 assert "B卷对应 &7&12&8&9&1&2&5&6" in _thu_2008_a1mid
 assert "B卷对应 &10&11&13&14&15&3&4&" in _thu_2008_a1mid
