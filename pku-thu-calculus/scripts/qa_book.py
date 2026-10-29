@@ -1198,6 +1198,42 @@ for _label, _prefix, _expected, _page_f, _page_other in (
 assert "x\\in[0,1)" in _single_paper_after_label(tex, r"\label{paper:thu-2012a2final}")
 assert "作奇延拓为周期" not in _single_paper_after_label(tex, r"\label{paper:thu-2012a2final}")
 
+
+# Round 20: 2013 and 2015 A(1) midterms checked against original 69-page PDF
+# PDF physical page = printed page + 1; each chapter has 23 worked subparts.
+for _year, _label in ((2013, r"\label{paper:thu2013-a1mid}"),
+                      (2015, r"\label{paper:thu2015-a1mid}")):
+    _p = _single_paper_after_label(tex, _label)
+    _lines = [ln for ln in _p.splitlines()
+              if "SOURCE-ID: THU-" + str(_year) + "-A1-MID-FOLK-" in ln]
+    assert len(_lines) == 23
+    assert len(set(ln.split("SOURCE-ID: ", 1)[1].split(";", 1)[0] for ln in _lines)) == 23
+    assert _p.count(r"\begin{paperbox}") == 23
+    assert len(re.findall(r"\\ans\b", _p)) == 23
+    for _line in _lines:
+        _id = _line.split("SOURCE-ID: ", 1)[1].split(";", 1)[0]
+        _part = _id.rsplit("-FOLK-", 1)[1]
+        if _year == 2013:
+            _printed = 13 if _part.startswith("F") or _part in ("Q01", "Q02", "Q03") else 14
+        else:
+            _printed = 15 if _part.startswith("F") or _part in ("Q01a", "Q01b", "Q02a", "Q02b") else 16
+        assert f"printed_p={_printed}" in _line, _id
+        assert f"pdf_physical_p={_printed+1}" in _line, _id
+        assert "independent_second_pass=needs-review" in _line, _id
+        assert "xelatex_pdf=needs-review" in _line, _id
+        if _year == 2013 and _part in ("P02a", "P02b"):
+            assert "source_semantic_qa=needs-review" in _line, _id
+            assert "pass_only_under_explicit_n_ge_1_repair" in _line, _id
+        else:
+            assert "source_semantic_qa=pass" in _line, _id
+            assert "math_first_qa=pass" in _line, _id
+_p2013 = _single_paper_after_label(tex, r"\label{paper:thu2013-a1mid}")
+assert "原卷缺少 $x_1$ 的定义" in _p2013
+assert "n=2,3,4" in _p2013
+assert "函数示意图（按原题补画）" in _p2013
+assert r"\begin{tikzpicture}" in _p2013 and r"\end{tikzpicture}" in _p2013
+assert "x=0$ 有定义" in _p2013
+
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
 
