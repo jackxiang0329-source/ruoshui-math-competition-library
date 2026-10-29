@@ -42,7 +42,7 @@ assert all(p["assignment_url"].endswith(f"/HW{i}.pdf") and
 assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert r"\chapter{资料与引用}" in tex, "aggregate source appendix was dropped"
-assert tex.count(r"\begin{paperbox}") == 1300, "62 unique exam-or-sample chapters, 1300 worked parts"
+assert tex.count(r"\begin{paperbox}") == 1320, "63 unique exam-or-sample chapters, 1320 worked parts"
 
 # 2022-04-16 Tsinghua calculus A(2) B variant: scanned paper, 22 derived parts.
 _thu2022B_marker = r"\label{paper:thu2022-a2mid-B-20220416}"
@@ -94,21 +94,44 @@ assert all(f"THU-2023CAL-A2FINAL-Q05{x}" in _thu2023c for x in ("I", "II", "III"
 assert "paper:thu2023-a2final" in tex, "different June 2024 2023-school-year paper must remain"
 assert "paper:thu2022-a2" in tex, "different 2022 source must remain"
 
-# Distinct 2023-24 academic-year calculus A(1) final: 10 fills, 5 solution
-# groups including one two-part question, 2 two-part proofs and 1 bonus.
-# Its paperid=1762 source is third-party and must not be conflated with 1398.
-_thu2023a1marker = r"\label{paper:thu2023-2024-a1final-kmath1762}"
-assert tex.count(_thu2023a1marker) == 1
-_thu2023a1 = tex.split(_thu2023a1marker, 1)[1].split(r"\chapter{", 1)[0]
-assert _thu2023a1.count(r"\begin{paperbox}") == 21
-assert len(re.findall(r"\\ans\b", _thu2023a1)) == 21
-assert len(re.findall(r"% SOURCE-ID THU-2023-24-A1-FINAL-", _thu2023a1)) == 21
-assert all(f"THU-2023-24-A1-FINAL-F{i:02d}" in _thu2023a1 for i in range(1,11))
-assert all(f"THU-2023-24-A1-FINAL-Q{i:02d}" in _thu2023a1 for i in (1,2,3,5))
-assert all(f"THU-2023-24-A1-FINAL-Q04{s}" in _thu2023a1 for s in ("I","II"))
-assert all(f"THU-2023-24-A1-FINAL-P0{i}{s}" in _thu2023a1 for i in (1,2) for s in ("I","II"))
-assert "THU-2023-24-A1-FINAL-B01" in _thu2023a1
-assert "paper:thu2024a1final-kmath1398" in tex
+# Paperid=1762's 2023-24-marked A1 exam has the SAME 10 fill-ins and
+# 7 question groups as the surviving Dec 29 2021 A1 B variant. The
+# duplicate 21-box chapter was collapsed; the dated scan is the authority.
+assert "paper:thu2023-2024-a1final-kmath1762" not in tex
+_old2021b_label = r"\label{paper:thu2021-a1final-reprint}"
+assert tex.count(_old2021b_label) == 1
+_old2021b = tex.split(_old2021b_label,1)[1].split(r"\chapter{",1)[0]
+assert _old2021b.count(r"\begin{paperbox}") == 21
+assert "2021年12月29日 B 卷" in _old2021b
+assert "2023—2024学年" in _old2021b and "同一卷" in _old2021b
+
+# Additional historical dated June 20, 2005 calculus II A variant:
+# five single choices, five fills, six long majors split to ten worked
+# records: 20 boxes total, outside 2006-2025 target coverage.
+_2005label=r"\label{paper:thu2005-06-20-calculus2-A}"
+assert tex.count(_2005label)==1
+_2005tex=tex.split(_2005label,1)[1].split(r"\chapter{",1)[0]
+assert _2005tex.count(r"\begin{paperbox}")==20
+assert len(re.findall(r"\\ans\b",_2005tex))==20
+assert len(re.findall(r"% SOURCE-ID THU-2005-CALC2A-",_2005tex))==20
+assert all(f"THU-2005-CALC2A-MC{i:02d}" in _2005tex for i in range(1,6))
+assert all(f"THU-2005-CALC2A-F{i:02d}" in _2005tex for i in range(6,11))
+for _q in ("Q11I","Q11II","Q12","Q13I","Q13II","Q14I","Q14II","Q14III","Q15","Q16"):
+    assert "THU-2005-CALC2A-"+_q in _2005tex
+assert r"R=\sqrt2" in _2005tex and "原卷答案勘误" in _2005tex
+
+# Undated A1 final SAMPLE 2, visibly distinct from "2019 named" A1
+# final A sample and from the 2021 A1 B dated photograph.
+_ua1s2label=r"\label{paper:thu-undated-a1final-sample2-original2p}"
+assert tex.count(_ua1s2label)==1
+_ua1s2=tex.split(_ua1s2label,1)[1].split(r"\chapter{",1)[0]
+assert _ua1s2.count(r"\begin{paperbox}")==21
+assert len(re.findall(r"\\ans\b",_ua1s2))==21
+assert len(re.findall(r"% SOURCE-ID THU-UNDATED-A1-FINAL-SAMPLE2-",_ua1s2))==21
+assert all(f"THU-UNDATED-A1-FINAL-SAMPLE2-F{i:02d}" in _ua1s2 for i in range(1,16))
+assert all(f"THU-UNDATED-A1-FINAL-SAMPLE2-Q{i:02d}" in _ua1s2 for i in range(1,5))
+assert all(f"THU-UNDATED-A1-FINAL-SAMPLE2-P{i:02d}" in _ua1s2 for i in range(1,3))
+assert "与本册先前录入" in _ua1s2 and "正式考试年份" in _ua1s2
 
 # Two authenticated-to-third-party-scan sample collections: not official exams.
 # 2014-file A2 final answer scan: 14 numbered fills / 15 blanks +
@@ -186,7 +209,7 @@ assert r"\label{paper:thu-2017fall-a1final-answer}" in tex, \
 # 2023 and 2024 legacy sections use \noindent\textbf{解/证明} rather than \ans.
 _full_paper_text = body.split(r"\part{历年试卷", 1)[1].split(r"\part{查卷说明", 1)[0]
 _paper_offsets = [m.start() for m in re.finditer(r"\\chapter\{", _full_paper_text)]
-assert len(_paper_offsets) == 62, "expected 62 exam-and-sample chapters"
+assert len(_paper_offsets) == 63, "expected 63 exam-and-sample chapters"
 for _i, _st in enumerate(_paper_offsets):
     _en = _paper_offsets[_i + 1] if _i + 1 < len(_paper_offsets) else len(_full_paper_text)
     _seg = _full_paper_text[_st:_en]
@@ -210,7 +233,7 @@ assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
 assert len(set(x["record_id"] for x in items)) == n, "duplicate record IDs"
-assert len(chapters) == 77 and len(set(chapters)) == 69, "duplicate or missing chapter heading"
+assert len(chapters) == 78 and len(set(chapters)) == 69, "duplicate or missing chapter heading"
 assert sum(x["source_id"] == "PKU-2017-HW03-Q05" for x in items) == 1
 assert sum(x["source_id"] == "PKU-2017-HW06-Q03" for x in items) == 1
 assert all(x.get("chapter") and x.get("source_status") and x.get("source_id") for x in items)
@@ -995,7 +1018,7 @@ assert all(_thu_2024_a1.count("THU-2024-A1-FINAL-KMATH1398-" + ("F" + str(k).zfi
 assert all(_thu_2024_a1.count("THU-2024-A1-FINAL-KMATH1398-" + ("Q" + str(k).zfill(2))) == 1 for k in range(1,9))
 assert "第三方" in _thu_2024_a1 and "未经清华大学校方原卷认证" in _thu_2024_a1
 assert "2025 年夏" in tex
-assert tex.count(r"\begin{paperbox}") == 1300
+assert tex.count(r"\begin{paperbox}") == 1320
 
 # Undated online paper: its 2025-12-18 posting is not evidence of exam year.
 _undated_label = r"\label{paper:thu-a1final-kmath2216-undated}"
