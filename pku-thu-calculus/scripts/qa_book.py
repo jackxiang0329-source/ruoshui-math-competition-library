@@ -514,6 +514,7 @@ assert len([r for r in _legacy_source_rows if
             2006 <= int(r["cohort_year"]) <= 2012]) == 22
 assert len([r for r in _legacy_source_rows if
             r["latest_audit_scope"] == "2026_10_29_selected_items_rechecked_other_items_pending"]) == 7
+assert "A_B_scans_verify_current_B_fill_order" in next(r for r in _legacy_source_rows if r["source_id"] == "THU-LEGACY-2008-A1-MIDTERM")["known_conflict_ids"]
 for _src_code, _err_id in (
     ("THU-LEGACY-2007-A1-MIDTERM", "F01_folk_print_x_but_AB_scanned_print_0"),
     ("THU-LEGACY-2008-A1-MIDTERM", "Q03_reference_second_derivative_x3_typo"),
@@ -787,6 +788,15 @@ _thu_2008_a1mid = _single_paper_after_label(tex, r"\label{paper:thu2008-a1mid}")
 assert _thu_2008_a1mid.count(r"\begin{paperbox}") == 22
 assert "并画出该函数曲线的草图" in _thu_2008_a1mid
 assert _thu_2008_a1mid.count(r"\begin{axis}") >= 1, "2008 graph sketch was not typeset"
+
+# 2008-11-07 original A/B exam scans show all 15 fills are permuted.
+# The existing historical chapter follows B; A F01->B F07 and A F05->B F01.
+assert "本章所采用" in _thu_2008_a1mid and r"\textbf{B卷}" in _thu_2008_a1mid
+assert "A卷填空 &1&2&3&4&5&6&7&8" in _thu_2008_a1mid
+assert "B卷对应 &7&12&8&9&1&2&5&6" in _thu_2008_a1mid
+assert "B卷对应 &10&11&13&14&15&3&4&" in _thu_2008_a1mid
+assert _thu_2008_a1mid.count(r"\begin{paperbox}") == 22
+
 
 # Restore omitted figures in two more printed historical calculus exams.
 _thu_2010_a1mid = _single_paper_after_label(tex, r"\label{paper:thu2010-a1mid}")
