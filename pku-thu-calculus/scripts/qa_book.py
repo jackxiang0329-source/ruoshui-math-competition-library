@@ -41,7 +41,7 @@ assert all(p["assignment_url"].endswith(f"/HW{i}.pdf") and
 assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert r"\chapter{资料与引用}" in tex, "aggregate source appendix was dropped"
-assert tex.count(r"\begin{paperbox}") == 206, "ten collated papers must contain 206 worked parts"
+assert tex.count(r"\begin{paperbox}") == 381, "eighteen collated papers must contain 381 worked parts"
 # One volume only: the 2007 exam must exist as a full chapter in the canonical book.
 _2007_begin = r"\chapter{清华 2007 年一元微积分期中考试（11 月）}"
 assert tex.count(_2007_begin) == 1, "2007 exam chapter must be included once"
@@ -57,7 +57,7 @@ assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
 assert len(set(x["record_id"] for x in items)) == n, "duplicate record IDs"
-assert len(chapters) == 25 and len(set(chapters)) == 25, "duplicate or missing chapter heading"
+assert len(chapters) == 33 and len(set(chapters)) == 33, "duplicate or missing chapter heading"
 assert sum(x["source_id"] == "PKU-2017-HW03-Q05" for x in items) == 1
 assert sum(x["source_id"] == "PKU-2017-HW06-Q03" for x in items) == 1
 assert all(x.get("chapter") and x.get("source_status") and x.get("source_id") for x in items)
@@ -356,21 +356,62 @@ assert r"\label{paper:thu2022-a2}" in tex
 _first_2007 = body.index(r"\chapter{清华 2007 年")
 _first_2008 = body.index(r"\chapter{清华 2008 年")
 _first_2010 = body.index(r"\chapter{清华 2010 年")
+_first_2009final = body.index(r"\chapter{清华 2009 级一元微积分期末")
 _first_2020 = body.index(r"\chapter{清华 2020 年")
+_first_2010a1final = body.index(r"\chapter{清华 2010 级微积分 A(1) 期末（2011 年 1 月）}")
+_first_2011a1mid = body.index(r"\chapter{清华 2011 级微积分 A(1) 期中（11 月 12 日）}")
+_first_2012a2mid = body.index(r"\chapter{清华 2012 级微积分 A(2) 期中（2013 年 4 月）}")
+_first_2013a1mid = body.index(r"\chapter{清华 2013 级微积分 A(1) 期中（11 月 17 日）}")
+_first_2013a1final = body.index(r"\chapter{清华 2013 级微积分 A(1) 期末（2014 年 1 月 8 日）}")
+_first_2015a1mid = body.index(r"\chapter{清华 2015 级微积分 A(1) 期中（11 月 15 日）}")
+_first_2016a1mid = body.index(r"\chapter{清华 2016 级微积分 A(1) 期中（11 月 13 日）}")
 _first_2021 = body.index(r"\chapter{清华 2021 年")
 _first_2021final = body.index(r"\chapter{清华 2021—2022 学年")
 _first_2022 = body.index(r"\chapter{清华 2022 年")
 _first_2023 = body.index(r"\chapter{清华微积分 A(2) · 2023 学年期末}")
-assert _first_2007 < _first_2008 < _first_2010 < _first_2020 < _first_2021 < _first_2021final < _first_2022 < _first_2023, "Exam chapters must be chronological"
+assert _first_2007 < _first_2008 < _first_2009final < _first_2010 < _first_2010a1final < _first_2011a1mid < _first_2012a2mid < _first_2013a1mid < _first_2013a1final < _first_2015a1mid < _first_2016a1mid < _first_2020 < _first_2021 < _first_2021final < _first_2022 < _first_2023, "Exam chapters must be chronological"
 _2007 = body[_first_2007:_first_2008]
-_2008 = body[_first_2008:_first_2010]
-_2010 = body[_first_2010:_first_2020]
+_2008 = body[_first_2008:_first_2009final]
+_2010 = body[_first_2010:_first_2010a1final]
+_paper_2009a1final = body[_first_2009final:_first_2010a1final]
+_paper_2010a1final = body[_first_2010a1final:_first_2011a1mid]
+_paper_2011a1mid = body[_first_2011a1mid:_first_2012a2mid]
+_paper_2012a2mid = body[_first_2012a2mid:_first_2013a1mid]
+_paper_2013a1mid = body[_first_2013a1mid:_first_2013a1final]
+_paper_2013a1final = body[_first_2013a1final:_first_2015a1mid]
+_paper_2015a1mid = body[_first_2015a1mid:_first_2016a1mid]
+_paper_2016a1mid = body[_first_2016a1mid:_first_2020]
 _2020 = body[_first_2020:_first_2021]
 _2021 = body[_first_2021:_first_2021final]
 _2021final = body[_first_2021final:_first_2022]
 _2022 = body[_first_2022:_first_2023]
 assert _2007.count(r"\begin{paperbox}") == 21, "2007 A1 midterm must include 21 fully solved exam questions"
 assert _2007.count(r"\ans") == 21, "2007 A1 midterm answers missing"
+assert _paper_2009a1final.count(r"\begin{paperbox}") == 21, "2009a1final item count"
+assert _paper_2009a1final.count(r"\ans") == 21, "2009a1final answer count"
+assert all("THU-2009-CALC-FINAL-FOLK-" + x in _paper_2009a1final for x in ["F01","F02","F03","F04","F05","F06","F07","F08","F09","F10","F11","F12","F13","F14","F15","Q01","Q02","Q03","Q04","P01","P02"]), "2009a1final missing original question"
+assert _paper_2010a1final.count(r"\begin{paperbox}") == 21, "2010a1final item count"
+assert _paper_2010a1final.count(r"\ans") == 21, "2010a1final answer count"
+assert all("THU-2010-CALC-FINAL-FOLK-" + x in _paper_2010a1final for x in ["F01","F02","F03","F04","F05","F06","F07","F08","F09","F10","F11","F12","F13","F14","F15","Q01","Q02","Q03","Q04","P01","P02"]), "2010a1final missing original question"
+assert _paper_2011a1mid.count(r"\begin{paperbox}") == 21, "2011a1mid item count"
+assert _paper_2011a1mid.count(r"\ans") == 21, "2011a1mid answer count"
+assert all("THU-2011-A1-MID-FOLK-" + x in _paper_2011a1mid for x in ["F01","F02","F03","F04","F05","F06","F07","F08","F09","F10","F11","F12","F13","F14","F15","Q01","Q02","Q03","Q04","P01","P02"]), "2011a1mid missing original question"
+assert _paper_2012a2mid.count(r"\begin{paperbox}") == 24, "2012a2mid item count"
+assert _paper_2012a2mid.count(r"\ans") == 24, "2012a2mid answer count"
+assert all("THU-2012-A2-MID-FOLK-" + x in _paper_2012a2mid for x in ["F01","F02","F03","F04","F05","F06","F07","F08","F09","F10","F11","F12","F13","F14","F15","Q01a","Q01b","Q01c","Q02","Q03","Q04","P01","P02a","P02b"]), "2012a2mid missing original question"
+assert _paper_2013a1mid.count(r"\begin{paperbox}") == 23, "2013a1mid item count"
+assert _paper_2013a1mid.count(r"\ans") == 23, "2013a1mid answer count"
+assert all("THU-2013-A1-MID-FOLK-" + x in _paper_2013a1mid for x in ["F01","F02","F03","F04","F05","F06","F07","F08","F09","F10","F11","F12","F13","F14","F15","Q01","Q02","Q03","Q04a","Q04b","P01","P02a","P02b"]), "2013a1mid missing original question"
+assert _paper_2013a1final.count(r"\begin{paperbox}") == 21, "2013a1final item count"
+assert _paper_2013a1final.count(r"\ans") == 21, "2013a1final answer count"
+assert all("THU-2013-CALC-FINAL-FOLK-" + x in _paper_2013a1final for x in ["F01","F02","F03","F04","F05","F06","F07","F08","F09","F10","F11","F12","F13","F14","F15","Q01","Q02","Q03","Q04","P01","P02"]), "2013a1final missing original question"
+assert _paper_2015a1mid.count(r"\begin{paperbox}") == 23, "2015a1mid item count"
+assert _paper_2015a1mid.count(r"\ans") == 23, "2015a1mid answer count"
+assert all("THU-2015-A1-MID-FOLK-" + x in _paper_2015a1mid for x in ["F01","F02","F03","F04","F05","F06","F07","F08","F09","F10","F11","F12","F13","F14","F15","Q01a","Q01b","Q02a","Q02b","Q03","Q04","P01","P02"]), "2015a1mid missing original question"
+assert _paper_2016a1mid.count(r"\begin{paperbox}") == 21, "2016a1mid item count"
+assert _paper_2016a1mid.count(r"\ans") == 21, "2016a1mid answer count"
+assert all("THU-2016-A1-MID-FOLK-" + x in _paper_2016a1mid for x in ["F01","F02","F03","F04","F05","F06","F07","F08","F09","F10","F11","F12","F13","F14","F15","Q01","Q02","Q03","Q04","P01","P02"]), "2016a1mid missing original question"
+
 for _year, _paper, _fill, _comp, _proof in (
     (2008, _2008, 15, 5, 2),
     (2010, _2010, 15, 4, 3),
@@ -432,7 +473,7 @@ for _id, _chapter in _topic_moves.items():
     _segment = body[_start:min(_ends)] if _ends else body[_start:]
     assert _record_id in _segment, (_record_id, "TeX placement")
 assert "2025 年夏" in tex
-assert tex.count(r"\begin{paperbox}") == 206
+assert tex.count(r"\begin{paperbox}") == 381
 
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
