@@ -1,3 +1,11 @@
+## 2026-10-29｜本轮新推送 58 道：北大 2018、2019、2021 年高等数学 D 期中
+
+本次针对课程助教公开的**可直接查看的原题页面**，不重复已有试卷：2018-11-15 期中 [2页PDF](https://fengxuanrui.github.io/assets/MidtermExam-Calculus2018.pdf) 的 5判断＋5选择＋5填空＋5计算＋2证明＋1作图 = **23道题解**；2019-11-07 期中 [5页带参考答案PDF](https://fengxuanrui.github.io/assets/MidtermExam-Calculus2019.pdf)，同样六组，共 **23道题解**；2021-11-18 高数D（一）期中 [1页拍摄原图](https://fengxuanrui.github.io/images/MidtermExam-Calculus2021.jpeg)，**12道可靠辨认的题目及解析**。2021年第IV大题两处幂指数暂不能无歧义核对，因此**未录入、未计分题完成**，登记为 `partial_12_of_13_needs_source_review`，保留具体缺项。
+
+**新题索引：**在唯一`book/04-exams-current.tex`新加三个章节，标签`paper:pku2018-amd-midterm-staffpdf`、`paper:pku2019-amd-midterm-staffpdf`、`paper:pku2021-amd-midterm-photo-partial`，共**58个原题ID、58份独立题解**，2018/2019原题的两道函数图像题以 pgfplots 绘出函数与渐近线。
+
+**本轮累计状态：**稳定专题题1500道不变，卷内及辅助题解 **1473→1531条**，总章节 **87→90章**，正式TeX依旧为`main.tex`＋4个分卷源。目录`exams/2007-2026/catalog.csv`和`coverage_2007_2026.csv`同步以不同状态登记2018/2019完整数学转录与2021部分转录。*新增的来源ID唯一性及题解数进行了静态检查；校方正式认证、全书XeLaTeX编译和独立逐题数学二审未在本批完成。*
+
 ## 本轮四套北大高等数学 D 期末整卷实质新增：58 份逐题解析（2026-10-29）
 
 **真实新增：**2021—2022 学年第一学期高数 D（一）期末（2021-12-30）**14**条；2022—2023 学年高数 D 期末 A 版 **14** 条、B 版 **14** 条；2023—2024 学年高数 D 期末 **16** 条。合计新增 **4套、58条独立 SOURCE-ID、58个 paperbox 和58份逐题解析**，分别见`book/04-exams-current.tex`内 `paper:pku2021-amd1-final-staffpdf`、`paper:pku2022-amd-final-a-staffpdf`、`paper:pku2022-amd-final-b-staffpdf`、`paper:pku2023-amd-final-staffpdf`。
