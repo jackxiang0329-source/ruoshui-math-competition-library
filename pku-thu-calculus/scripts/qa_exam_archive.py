@@ -40,10 +40,11 @@ assert len([r for r in coverage if r["exam_type"] == "quiz"]) == 100
 tracked_courses = {(r["school"], r["course"]) for r in coverage}
 tracked_catalog = [r for r in catalog if (r["school"], r["course"]) in tracked_courses]
 assert sum(int(r["located_source_count"]) for r in coverage) == len(tracked_catalog), "tracked coverage count mismatch"
-assert len(catalog) == len(tracked_catalog) + 4, "four separately catalogued PKU A papers should not be miscounted as Mathematics D"
+assert len(catalog) == len(tracked_catalog) + 5, "five separately catalogued sources outside five tracked courses: four PKU A and one THU unclassified calculus"
 assert sum(r["school"] == "PKU" and r["course"] == "高等数学A" for r in catalog) == 2
 assert sum(r["school"] == "PKU" and r["course"] == "高等数学A下" for r in catalog) == 1
 assert sum(r["school"] == "PKU" and r["course"] == "高等数学A上" for r in catalog) == 1
+assert sum(r["school"] == "THU" and r["course"] == "微积分(课程型别未核)" for r in catalog) == 1
 assert all(r["coverage_status"] in {"indexed_university_course_material", "not_located_not_proof_absent", "indexed_third_party_recall_original_unverified"} for r in coverage)
 
 assert len(practice) >= 114, "original practice items dropped"
@@ -69,7 +70,7 @@ an = len(re.findall(r"\ans\b|\solution\b", topic))
 assert qn == an == len(items) == 1500, (qn, an, len(items))
 paper_chapters = len(re.findall(r"\chapter\{", papers))
 paper_boxes = len(re.findall(r"\begin\{paperbox\}", papers))
-assert (paper_chapters, paper_boxes) == (44, 929), (paper_chapters, paper_boxes)
+assert (paper_chapters, paper_boxes) == (45, 953), (paper_chapters, paper_boxes)
 print(json.dumps({
     "metadata_problems": len(items),
     "paper_chapters": paper_chapters,
