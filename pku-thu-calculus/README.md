@@ -31,3 +31,9 @@
 [清华数学资料总库](https://github.com/mathsdream/THU-math-source) · [清华计算机课程资料总库](https://github.com/PKUanonym/REKCARC-TSC-UHT) · [北大数学系教师课程](https://math.pku.edu.cn/teachers/wangjj/) · [本项目总仓库](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive)
 
 *独立学习资料，非清华大学或北京大学官方出版。*
+
+## 早期卷面来源增补（2026-10-29）
+
+从公开的 **69 页《微积分 A 历年考试真题集》（民间版）** 中新定位 **32 个历史试卷目录条目**，包括 A(1) 期中10、期末6，A(2) 期中9、期末7；涉及2005—2018年若干不连续年份，不代表完整2007—2018逐年集。详见 [早期汇总清单](exams/2007-2018/thu_legacy_anthology_manifest.csv)。其中2007年11月的一元微积分期中卷第3—4页已逐页查验，但该民间稿有两处文本歧义，独立整理的 LaTeX/PDF 尚未进入主书，不能把发现来源等同于已正式编入。
+
+另将末尾114道原创题中的6道专题错位项在单册正文、元数据及原创索引中同步调整，编号不变；其余题目维持待复核状态。阅读版仍只展示资料汇总入口，逐卷和逐题来源保留在内部清单。

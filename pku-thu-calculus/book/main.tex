@@ -539,6 +539,15 @@ x/2-a+b/2,&a\le x\le b,\\
 \end{taskbox}
 \ans 反设存在 $x<y$ 满足 $f(x)\ne f(y)$。由介值定理，$f([x,y])$ 包含 $f(x)$ 与 $f(y)$ 之间的整个实区间，此区间含无穷多个值，与值域有限矛盾。
 
+% 2026-10-29 reviewed original-topic relocation
+\begin{taskbox}{原创复习 · 积分型 Cauchy Schwarz 不等式 · PKUTHU-1463}
+对连续实函数 $f$ 证明 $|\int_a^b f|^2\le(b-a)\int_a^b f^2$，并求等号条件（$a<b$）。
+\end{taskbox}
+\ans 在 $L^2[a,b]$ 中对 $f$ 和常数函数1应用 Cauchy–Schwarz：
+\[\left|\int_a^b f\cdot1\,dx\right|^2\le\int_a^bf^2dx\int_a^b1\,dx=(b-a)\int_a^bf^2dx.\]
+等号要求 $f$ 与常数函数1 线性相关；由连续性等价于 $f$ 全区间常值。
+
+
 \chapter{数列极限与收敛原理}
 
 
@@ -1843,20 +1852,6 @@ $L(c+L)=c(1+L)$，即 $L^2=c$；由于 $L>0$，有 $\boxed{L=\sqrt c}$。
 表明误差具有二次收敛性（分母始终不小于 $2\sqrt a$）。
 
 
-\begin{taskbox}{原创训练 · 平方根求和的 Riemann 渐近 · PKUTHU-1433}
-证明 $\displaystyle\lim_{n\to\infty}n^{-3/2}\sum_{k=1}^n\sqrt{k}=\frac23$。
-\end{taskbox}
-\ans 将表达式写成
-\[\frac1n\sum_{k=1}^n\sqrt{k/n}.\]
-因 $f(x)=\sqrt x$ 连续于 $[0,1]$，该右端点 Riemann 和收敛到 $\int_0^1\sqrt x\,dx=\boxed{2/3}$。
-
-
-\begin{taskbox}{原创训练 · 非平凡无穷乘积的望远镜求值 · PKUTHU-1434}
-证明 $\displaystyle\prod_{n=1}^\infty\left(1+\frac1{n(n+2)}\right)=2$。
-\end{taskbox}
-\ans 逐因子分解
-\[1+\frac1{n(n+2)}=\frac{(n+1)^2}{n(n+2)}=\frac{n+1}{n}\frac{n+1}{n+2}.\]
-因此前 $N$ 项之积为 $(N+1)\cdot2/(N+2)=2(N+1)/(N+2)$，令 $N\to\infty$ 得 $\boxed2$。
 
 
 \begin{taskbox}{原创训练 · Cesàro 均值的收敛保持性 · PKUTHU-1435}
@@ -9486,13 +9481,6 @@ $J>0$，所以全实轴积分为 $2J=\boxed{\sqrt\pi}$。
 移项即有 $\boxed{I_n=\frac{n-1}{n}I_{n-2}}$。
 
 
-\begin{taskbox}{原创复习 · 积分型 Cauchy Schwarz 不等式 · PKUTHU-1463}
-对连续实函数 $f$ 证明 $|\int_a^b f|^2\le(b-a)\int_a^b f^2$，并求等号条件（$a<b$）。
-\end{taskbox}
-\ans 在 $L^2[a,b]$ 中对 $f$ 和常数函数1应用 Cauchy–Schwarz：
-\[\left|\int_a^b f\cdot1\,dx\right|^2\le\int_a^bf^2dx\int_a^b1\,dx=(b-a)\int_a^bf^2dx.\]
-等号要求 $f$ 与常数函数1 线性相关；由连续性等价于 $f$ 全区间常值。
-
 
 \begin{taskbox}{原创复习 · 高斯积分的二阶矩 · PKUTHU-1464}
 计算 $\int_0^\infty x^2e^{-x^2}\,dx$。
@@ -9582,6 +9570,22 @@ $J>0$，所以全实轴积分为 $2J=\boxed{\sqrt\pi}$。
 设 $f\in C[a,b]$ 且 $f\ge0$。证明 $\int_a^bf=0$ 当且仅当 $f\equiv0$。
 \end{taskbox}
 \ans 若 $f\equiv0$，积分显然为0。反之，若存在 $x_0\in[a,b]$ 满足 $f(x_0)>0$，连续性保证某个与 $[a,b]$ 相交且具有正长度的邻域中 $f(x)\ge f(x_0)/2>0$，于是 $\int_a^bf>0$，矛盾。
+
+% 2026-10-29 reviewed original-topic relocation
+\begin{taskbox}{原创复习训练 · 逼近单位质量的积分核 · PKUTHU-1389（非学校真题）}
+设 $I_n=\int_0^1\frac{nx^{n-1}}{1+x^2}\,dx$，求 $\lim I_n$ 和 $\lim n(I_n-\frac12)$。
+\end{taskbox}
+\ans 分部积分有 $I_n=\frac12+\int_0^1x^ng(x)\,dx$，其中 $g(x)=\frac{2x}{(1+x^2)^2}$。后项由 $\|g\|_\infty/(n+1)$ 控制而趋零。对连续函数 $g$，$(n+1)\int_0^1x^ng(x)\,dx\to g(1)$：以 $[0,1-\delta]$ 和 $[1-\delta,1]$ 分段，前者按 $(1-\delta)^{n+1}$ 衰减，后者由 $g$ 在1处连续控制。故两个极限均为 $\boxed{1/2}$。
+
+
+% 2026-10-29 reviewed original-topic relocation
+\begin{taskbox}{原创复习综合题 · 正弦系正交性积分 · PKUTHU-1500（非学校真题）}
+对正整数 $m,n$，求 $\int_0^{2\pi}\sin(mx)\sin(nx)\,dx$，给出全部情形。
+\end{taskbox}
+\ans 由积化和差
+\[\sin(mx)\sin(nx)=\frac12[\cos((m-n)x)-\cos((m+n)x)].\]
+当 $m\ne n$ 时，两个余弦在 $[0,2\pi]$ 上积分均为0；当 $m=n$ 时，第一项为常数 $1/2$，第二项积分为0。因此答案为 $\boxed{\pi}$ 若 $m=n$，否则 $\boxed0$。
+
 
 \chapter{定积分应用与几何}
 
@@ -10159,11 +10163,6 @@ S&=2\pi\sqrt2\int_{\pi/4}^{3\pi/4}(-1+\sqrt2\sin t)\,dt
 
 \section{本章原创强化题}\label{sec:original-9}
 
-\begin{taskbox}{原创复习训练 · 逼近单位质量的积分核 · PKUTHU-1389（非学校真题）}
-设 $I_n=\int_0^1\frac{nx^{n-1}}{1+x^2}\,dx$，求 $\lim I_n$ 和 $\lim n(I_n-\frac12)$。
-\end{taskbox}
-\ans 分部积分有 $I_n=\frac12+\int_0^1x^ng(x)\,dx$，其中 $g(x)=\frac{2x}{(1+x^2)^2}$。后项由 $\|g\|_\infty/(n+1)$ 控制而趋零。对连续函数 $g$，$(n+1)\int_0^1x^ng(x)\,dx\to g(1)$：以 $[0,1-\delta]$ 和 $[1-\delta,1]$ 分段，前者按 $(1-\delta)^{n+1}$ 衰减，后者由 $g$ 在1处连续控制。故两个极限均为 $\boxed{1/2}$。
-
 
 \begin{taskbox}{原创复习训练 · 单形区域的参数积分 · PKUTHU-1400（非学校真题）}
 设 $D=\{(x,y):x,y\ge0,\ x+y\le1\}$。判定 $\iint_D(x+y)^s\,dx\,dy$ 对实数 $s$ 的收敛范围并求值。
@@ -10228,6 +10227,15 @@ S&=2\pi\sqrt2\int_{\pi/4}^{3\pi/4}(-1+\sqrt2\sin t)\,dt
 
 
 
+
+
+% 2026-10-29 reviewed original-topic relocation
+\begin{taskbox}{原创训练 · 平方根求和的 Riemann 渐近 · PKUTHU-1433}
+证明 $\displaystyle\lim_{n\to\infty}n^{-3/2}\sum_{k=1}^n\sqrt{k}=\frac23$。
+\end{taskbox}
+\ans 将表达式写成
+\[\frac1n\sum_{k=1}^n\sqrt{k/n}.\]
+因 $f(x)=\sqrt x$ 连续于 $[0,1]$，该右端点 Riemann 和收敛到 $\int_0^1\sqrt x\,dx=\boxed{2/3}$。
 
 
 \chapter{级数与函数列}
@@ -11863,13 +11871,6 @@ Parseval 公式给
 由正项级数极限比较判别法，原级数和调和级数同敛散，因而 $\boxed{\text{发散}}$。
 
 
-\begin{taskbox}{原创复习综合题 · 正弦系正交性积分 · PKUTHU-1500（非学校真题）}
-对正整数 $m,n$，求 $\int_0^{2\pi}\sin(mx)\sin(nx)\,dx$，给出全部情形。
-\end{taskbox}
-\ans 由积化和差
-\[\sin(mx)\sin(nx)=\frac12[\cos((m-n)x)-\cos((m+n)x)].\]
-当 $m\ne n$ 时，两个余弦在 $[0,2\pi]$ 上积分均为0；当 $m=n$ 时，第一项为常数 $1/2$，第二项积分为0。因此答案为 $\boxed{\pi}$ 若 $m=n$，否则 $\boxed0$。
-
 
 \begin{taskbox}{原创复习 · 一致极限保持 Riemann 可积性 · PKUTHU-1456}
 若 $f_n$ 在 $[a,b]$ 上 Riemann 可积且一致收敛于 $f$，证明 $f$ 可积且 $\int f_n\to\int f$。
@@ -11881,6 +11882,15 @@ Parseval 公式给
 在 $[0,1]$ 定义 $f_n(x)=n$ 若 $0<x<1/n$，其余处为0。证明 $f_n\to0$ 逐点，但 $\int_0^1f_n=1$。
 \end{taskbox}
 \ans 固定 $x>0$，足够大的 $n$ 满足 $x>1/n$；$x=0$ 时恒为0，因此逐点极限为0。每个 $f_n$ 是有界阶梯函数，仅在长度为 $1/n$ 的区间上等于 $n$，所以 Riemann 可积，且 $\int_0^1f_n=n(1/n)=1$。
+
+% 2026-10-29 reviewed original-topic relocation
+\begin{taskbox}{原创训练 · 非平凡无穷乘积的望远镜求值 · PKUTHU-1434}
+证明 $\displaystyle\prod_{n=1}^\infty\left(1+\frac1{n(n+2)}\right)=2$。
+\end{taskbox}
+\ans 逐因子分解
+\[1+\frac1{n(n+2)}=\frac{(n+1)^2}{n(n+2)}=\frac{n+1}{n}\frac{n+1}{n+2}.\]
+因此前 $N$ 项之积为 $(N+1)\cdot2/(N+2)=2(N+1)/(N+2)$，令 $N\to\infty$ 得 $\boxed2$。
+
 
 \chapter{多元函数与向量分析}
 
@@ -17433,6 +17443,13 @@ $\Phi=x^2y^3-y^2\sin x+h(y)$；比较 $\Phi_y=N$ 得 $h'(y)=1$。故
 \[\left(\frac1y\right)'=-1,\qquad \frac1y=1-t.\]
 得到 $y(t)=1/(1-t)$，其通过 $t=0$ 的最大连通定义区间为 $\boxed{(-\infty,1)}$；当 $t\uparrow1$ 时，$y(t)\to+\infty$，不能延拓为有限实值解。
 
+% 2026-10-29 reviewed original-topic relocation
+\begin{taskbox}{原创复习综合题 · Dirichlet 边值问题的特征值 · PKUTHU-1492（非学校真题）}
+求哪些实参数 $\lambda$ 使边值问题 $y''+\lambda y=0,\ y(0)=y(\pi)=0$ 存在非零的 $C^2$ 解，并写出全部非零解。
+\end{taskbox}
+\ans 若 $\lambda=0$，解为 $Ax+B$，双边界条件迫使系数均0。若 $\lambda<0$，写 $\lambda=-\mu^2$，解为 $Ae^{\mu x}+Be^{-\mu x}$，边界条件的行列式非零，只有零解。若 $\lambda>0$，记 $k=\sqrt\lambda$，$y=A\cos kx+B\sin kx$；$y(0)=0$ 得 $A=0$，$y(\pi)=0$ 得 $B\sin(k\pi)=0$。非零解存在当且仅当 $k=n\in\mathbb N_+$，即 $\boxed{\lambda=n^2}$，所有非零解为 $y=B\sin(nx)$（$B\ne0$）。
+
+
 \chapter{综合证明与其他专题}
 
 
@@ -17743,11 +17760,6 @@ m-\frac{A-\varepsilon}{2}h^2.\]
 
 
 \clearpage
-
-\begin{taskbox}{原创复习综合题 · Dirichlet 边值问题的特征值 · PKUTHU-1492（非学校真题）}
-求哪些实参数 $\lambda$ 使边值问题 $y''+\lambda y=0,\ y(0)=y(\pi)=0$ 存在非零的 $C^2$ 解，并写出全部非零解。
-\end{taskbox}
-\ans 若 $\lambda=0$，解为 $Ax+B$，双边界条件迫使系数均0。若 $\lambda<0$，写 $\lambda=-\mu^2$，解为 $Ae^{\mu x}+Be^{-\mu x}$，边界条件的行列式非零，只有零解。若 $\lambda>0$，记 $k=\sqrt\lambda$，$y=A\cos kx+B\sin kx$；$y(0)=0$ 得 $A=0$，$y(\pi)=0$ 得 $B\sin(k\pi)=0$。非零解存在当且仅当 $k=n\in\mathbb N_+$，即 $\boxed{\lambda=n^2}$，所有非零解为 $y=B\sin(nx)$（$B\ne0$）。
 
 
 \begin{taskbox}{原创复习综合题 · 热方程的分离变量解核验 · PKUTHU-1493（非学校真题）}

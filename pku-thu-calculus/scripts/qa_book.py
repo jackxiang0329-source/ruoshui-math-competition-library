@@ -57,6 +57,25 @@ assert all(x.get("chapter") and x.get("source_status") and x.get("source_id") fo
 assert sum(x["source_id"].startswith("PKU-2017-HW02-") for x in items) >= 13
 assert sum(x["source_id"].startswith("PKU-2017-HW11-") for x in items) >= 8
 
+
+# Fixed 2026-10-29: prevent late-original exercise topic regressions.
+_topic_fixes = {
+    "PKUTHU-1389": "积分计算与积分判别",
+    "PKUTHU-1433": "定积分应用与几何",
+    "PKUTHU-1434": "级数与函数列",
+    "PKUTHU-1463": "实数、函数与不等式",
+    "PKUTHU-1492": "常微分方程与递推方程",
+    "PKUTHU-1500": "积分计算与积分判别",
+}
+for _rid, _chapter in _topic_fixes.items():
+    _row = next((r for r in items if r["record_id"] == _rid), None)
+    assert _row is not None and _row["chapter"] == _chapter, (_rid, "metadata topic")
+    _start = topic_body.index(r"\chapter{" + _chapter + "}")
+    _end = topic_body.find(r"\chapter{", _start + 9)
+    _content = topic_body[_start:(_end if _end >= 0 else len(topic_body))]
+    assert _content.count(_rid) == 1, (_rid, "TeX chapter location")
+    assert r"\section{本章原创强化题}" in _content
+
 if not args.source_only:
     pdf = root / "book" / "main.pdf"
     if not pdf.is_file():
