@@ -42,13 +42,14 @@ assert all(p["assignment_url"].endswith(f"/HW{i}.pdf") and
 assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert r"\chapter{资料与引用}" in tex, "aggregate source appendix was dropped"
-assert tex.count(r"\begin{paperbox}") == 1067, "fifty exams and one sample contain 1067 worked answers"
+assert tex.count(r"\begin{paperbox}") == 1077, "51 existing papers/sample plus 10 items from a partial 2008 HCB source"
 
-# All 51 collated paper/sample chapters must provide one solution/proof for every printed paperbox.
+# All 51 existing complete-paper/sample chapters plus the 2008 HCB partial-source chapter
+# must provide one answer per printed paperbox. 52 chapter slots != 52 complete exams.
 # 2023 and 2024 legacy sections use \noindent\textbf{解/证明} rather than \ans.
 _full_paper_text = body.split(r"\part{历年试卷", 1)[1].split(r"\part{查卷说明", 1)[0]
 _paper_offsets = [m.start() for m in re.finditer(r"\\chapter\{", _full_paper_text)]
-assert len(_paper_offsets) == 51, "unexpected number of complete-paper chapters"
+assert len(_paper_offsets) == 52, "unexpected number of paper and partial-excerpt chapters"
 for _i, _st in enumerate(_paper_offsets):
     _en = _paper_offsets[_i + 1] if _i + 1 < len(_paper_offsets) else len(_full_paper_text)
     _seg = _full_paper_text[_st:_en]
@@ -72,7 +73,7 @@ assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
 assert len(set(x["record_id"] for x in items)) == n, "duplicate record IDs"
-assert len(chapters) == 66 and len(set(chapters)) == 66, "duplicate or missing chapter heading"
+assert len(chapters) == 67 and len(set(chapters)) == 67, "duplicate or missing chapter heading"
 assert sum(x["source_id"] == "PKU-2017-HW03-Q05" for x in items) == 1
 assert sum(x["source_id"] == "PKU-2017-HW06-Q03" for x in items) == 1
 assert all(x.get("chapter") and x.get("source_status") and x.get("source_id") for x in items)
@@ -376,6 +377,7 @@ _first_2006a2final = body.index(r"\chapter{清华 2006 级多元微积分期末�
 _first_2007 = body.index(r"\chapter{清华 2007 年一元微积分期中考试（11 月）}")
 _first_2008 = body.index(r"\chapter{清华 2008 年一元微积分期中考试（11 月 7 日）}")
 _first_2008a1final = body.index(r"\chapter{清华 2008 级一元微积分期末（2009 年 1 月 9 日）}")
+_first_2008hcbpartial = body.index(r"\chapter{清华 2008 年《高等微积分 B》期末 A 卷（原卷选录）}")
 _first_2008a2mid = body.index(r"\chapter{清华 2008 级多元微积分期中（2009 年 4 月）}")
 _first_2008a2final = body.index(r"\chapter{清华 2008 级多元微积分期末（2009 年 6 月）}")
 _first_2009a1final = body.index(r"\chapter{清华 2009 级一元微积分期末（年份待核）}")
@@ -405,7 +407,7 @@ _first_2021 = body.index(r"\chapter{清华 2021 年《微积分 A(1)》期中 A 
 _first_2021final = body.index(r"\chapter{清华 2021—2022 学年《微积分 A(1)》期末 · 第三方整理版}")
 _first_2022 = body.index(r"\chapter{清华 2022 年《微积分 A(2)》期末整理卷}")
 _first_2023 = body.index(r"\chapter{清华微积分 A(2) · 2023 学年期末}")
-assert _first_2005a2final < _first_2006a1mid < _first_2006a1final < _first_2006a2mid < _first_2006a2final < _first_2007 < _first_2008 < _first_2008a1final < _first_2008a2mid < _first_2008a2final < _first_2009a1final < _first_2009a2mid < _first_2009a2final < _first_2010 < _first_2010a1final < _first_2010a2mid < _first_2010a2final < _first_2011a1mid < _first_2011a2mid < _first_2011a2final < _first_2012a1mid < _first_2012a2mid < _first_2012a2final < _first_2013a1mid < _first_2013a1final < _first_2013a2mid < _first_2015a1mid < _first_2016a1mid < _first_2016a1final < _first_2017a2mid < _first_2018a1mid < _first_2018a2mid < _first_2020 < _first_2021 < _first_2021final < _first_2022 < _first_2023, "full source-paper sections are not ordered by cohort"
+assert _first_2005a2final < _first_2006a1mid < _first_2006a1final < _first_2006a2mid < _first_2006a2final < _first_2007 < _first_2008 < _first_2008a1final < _first_2008hcbpartial < _first_2008a2mid < _first_2008a2final < _first_2009a1final < _first_2009a2mid < _first_2009a2final < _first_2010 < _first_2010a1final < _first_2010a2mid < _first_2010a2final < _first_2011a1mid < _first_2011a2mid < _first_2011a2final < _first_2012a1mid < _first_2012a2mid < _first_2012a2final < _first_2013a1mid < _first_2013a1final < _first_2013a2mid < _first_2015a1mid < _first_2016a1mid < _first_2016a1final < _first_2017a2mid < _first_2018a1mid < _first_2018a2mid < _first_2020 < _first_2021 < _first_2021final < _first_2022 < _first_2023, "full source-paper sections are not ordered by cohort"
 _paper_2005a2final = body[_first_2005a2final:_first_2006a1mid]
 _paper_2006a1mid = body[_first_2006a1mid:_first_2006a1final]
 _paper_2006a1final = body[_first_2006a1final:_first_2006a2mid]
@@ -413,8 +415,25 @@ _paper_2006a2mid = body[_first_2006a2mid:_first_2006a2final]
 _paper_2006a2final = body[_first_2006a2final:_first_2007]
 _2007 = body[_first_2007:_first_2008]
 _2008 = body[_first_2008:_first_2008a1final]
-_paper_2008a1final = body[_first_2008a1final:_first_2008a2mid]
+_paper_2008a1final = body[_first_2008a1final:_first_2008hcbpartial]
+_paper_2008hcbpartial = body[_first_2008hcbpartial:_first_2008a2mid]
 _paper_2008a2mid = body[_first_2008a2mid:_first_2008a2final]
+
+# 2008-01-11 Higher Calculus B A-version is a SOURCE-VERIFIED PARTIAL excerpt.
+# Its ten items cannot be counted as a fully restored exam; incomplete questions
+# from first-page fills/choices and the true-false section remain pending.
+assert tex.count(r"\chapter{清华 2008 年《高等微积分 B》期末 A 卷（原卷选录）}") == 1
+assert _paper_2008hcbpartial.count(r"\begin{paperbox}") == 10
+assert len(re.findall(r"\\ans\b", _paper_2008hcbpartial)) == 10
+assert _paper_2008hcbpartial.count("% SOURCE-ID THU-2008-HCB-FINAL-A-") == 10
+assert "不是已完成的整卷" in _paper_2008hcbpartial
+assert "2008年1月11日《高等微积分B》" in _paper_2008hcbpartial
+for _item in ("F01a","MC01","MC02","MC04","Q04","Q05","Q06","Q07","Q08a","Q08b"):
+    assert _paper_2008hcbpartial.count("THU-2008-HCB-FINAL-A-"+_item) == 1, _item
+assert r"\sum_{n=N}^M u_{n+1}" in _paper_2008hcbpartial, "Q08b telescoping proof missing"
+assert r"\frac{e^x-e^{-x}}2" in _paper_2008hcbpartial, "Q07 sinh(x) identification missing"
+assert "Fourier" in _paper_2008hcbpartial
+
 _paper_2008a2final = body[_first_2008a2final:_first_2009a1final]
 _paper_2009a1final = body[_first_2009a1final:_first_2009a2mid]
 _paper_2009a2mid = body[_first_2009a2mid:_first_2009a2final]
@@ -803,7 +822,7 @@ assert all(_thu_2024_a1.count("THU-2024-A1-FINAL-KMATH1398-" + ("F" + str(k).zfi
 assert all(_thu_2024_a1.count("THU-2024-A1-FINAL-KMATH1398-" + ("Q" + str(k).zfill(2))) == 1 for k in range(1,9))
 assert "第三方" in _thu_2024_a1 and "未经清华大学校方原卷认证" in _thu_2024_a1
 assert "2025 年夏" in tex
-assert tex.count(r"\begin{paperbox}") == 1067
+assert tex.count(r"\begin{paperbox}") == 1077
 
 # Undated online paper: its 2025-12-18 posting is not evidence of exam year.
 _undated_label = r"\label{paper:thu-a1final-kmath2216-undated}"
