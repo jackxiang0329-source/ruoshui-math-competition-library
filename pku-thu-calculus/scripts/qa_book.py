@@ -1171,6 +1171,33 @@ assert len(re.findall(r"% SOURCE-ID PKU-2021-AMD1-MID-", _pku2021mid)) == 12
 assert "IV 题暂不转录" in _pku2021mid
 assert "partial_12_of_13_needs_source_review" in _pku2021mid
 
+
+# PDF page-level regression: original 69-page folk anthology, 48 existing parts.
+# Printed page = PDF physical page - 1 (front index).
+for _label, _prefix, _expected, _page_f, _page_other in (
+    (r"\label{paper:thu-2018a2mid}", "THU-2018-A2-MID-FOLK-", 25, 50, 51),
+    (r"\label{paper:thu-2012a2final}", "THU-2012-A2-FINAL-FOLK-", 23, 66, 67),
+):
+    _chapter = _single_paper_after_label(tex, _label)
+    _lines = [line for line in _chapter.splitlines()
+              if line.startswith("% SOURCE-ID " + _prefix)]
+    assert len(_lines) == _expected
+    assert len(set(line.split("|", 1)[0] for line in _lines)) == _expected
+    assert _chapter.count(r"\begin{paperbox}") == _expected
+    assert len(re.findall(r"\\ans\b", _chapter)) == _expected
+    for _line in _lines:
+        _id = _line.split("|", 1)[0].split("SOURCE-ID ", 1)[1].strip()
+        _part = _id.removeprefix(_prefix)
+        _page = (_page_f if _part.startswith("F") or
+                 (_prefix.startswith("THU-2012") and _part in ("Q01", "Q02"))
+                 else _page_other)
+        assert f"printed_p={_page}" in _line, _id
+        assert f"pdf_physical_p={_page+1}" in _line, _id
+        assert "source_qa=pass" in _line and "math_first_qa=pass" in _line, _id
+        assert "second_pass=needs-review" in _line, _id
+assert "x\\in[0,1)" in _single_paper_after_label(tex, r"\label{paper:thu-2012a2final}")
+assert "作奇延拓为周期" not in _single_paper_after_label(tex, r"\label{paper:thu-2012a2final}")
+
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
 
