@@ -42,6 +42,20 @@ assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert r"\chapter{资料与引用}" in tex, "aggregate source appendix was dropped"
 assert tex.count(r"\begin{paperbox}") == 625, "twenty-nine complete paper sections contain 625 worked parts"
+
+# All 29 collated papers must provide one solution/proof for every printed paperbox.
+# 2023 and 2024 legacy sections use \noindent\textbf{解/证明} rather than \ans.
+_full_paper_text = body.split(r"\part{历年试卷", 1)[1].split(r"\part{查卷说明", 1)[0]
+_paper_offsets = [m.start() for m in re.finditer(r"\\chapter\{", _full_paper_text)]
+assert len(_paper_offsets) == 29, "unexpected number of complete-paper chapters"
+for _i, _st in enumerate(_paper_offsets):
+    _en = _paper_offsets[_i + 1] if _i + 1 < len(_paper_offsets) else len(_full_paper_text)
+    _seg = _full_paper_text[_st:_en]
+    _qs = _seg.count(r"\begin{paperbox}")
+    _as = len(re.findall(r"\\ans\b|\\noindent\\textbf\{(?:解|证明)\}", _seg))
+    assert _qs > 0 and _qs == _as, ("missing or duplicated worked answer in paper", _i + 1, _qs, _as)
+    assert len(re.findall(r"\\label\{paper:[^}]+\}", _seg)) == 1, ("paper label count", _i + 1)
+
 # One volume only: the 2007 exam must exist as a full chapter in the canonical book.
 _2007_begin = r"\chapter{清华 2007 年一元微积分期中考试（11 月）}"
 assert tex.count(_2007_begin) == 1, "2007 exam chapter must be included once"

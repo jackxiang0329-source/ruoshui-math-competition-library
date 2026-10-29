@@ -16,3 +16,6 @@ cd ..
 python3 scripts/qa_book.py
 ```
 GitHub Actions统一入口：`.github/workflows/pku-thu-calculus-build.yml`；成功后下载单一 `PKU-THU-calculus-complete-book` artifact。未见成功记录前不得宣称PDF验收完成。
+
+## 大体积主文件说明
+当前主书已超过 GitHub Contents API 的1 MiB单文件内容响应阈值；该接口可返回空 `content`，**不能据此判断主书为空或被删除**。维护者应先读取仓库递归树中的 `pku-thu-calculus/book/main.tex` blob SHA，再使用 `GET /repos/jackxiang0329-source/ruoshui-math-problem-archive/git/blobs/<sha>` 或 git clone 获取完整源码。后续所有轮次仍只向这一本主书合并，不另建独立卷文件。第3/6轮源码已恢复29个独立试卷章节及625份解答。合订PDF成功编译前，不允许宣称PDF已完成。
