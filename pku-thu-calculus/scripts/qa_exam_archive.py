@@ -71,7 +71,7 @@ an = len(re.findall(r"\ans\b|\solution\b", topic))
 assert qn == an == len(items) == 1500, (qn, an, len(items))
 paper_chapters = len(re.findall(r"\chapter\{", papers))
 paper_boxes = len(re.findall(r"\begin\{paperbox\}", papers))
-assert (paper_chapters, paper_boxes) == (47, 990), (paper_chapters, paper_boxes)
+assert (paper_chapters, paper_boxes) == (48, 1011), (paper_chapters, paper_boxes)
 undated_path = EXAMS / "undated_source_exams.csv"
 assert undated_path.exists(), "Undated source evidence table is missing"
 with undated_path.open(encoding="utf-8-sig", newline="") as fh:
@@ -81,9 +81,18 @@ assert undated_sources[0]["source_url"].endswith("paperid=2216")
 assert undated_sources[0]["original_exam_verified"] == "false"
 assert r"\label{paper:thu-a1final-kmath2216-undated}" in tex
 
+sample_sources = rows("sample_exam_sources.csv")
+assert len(sample_sources) == 1
+assert sample_sources[0]["source_kind"] == "exam_sample_not_actual_exam"
+assert sample_sources[0]["counts_in_exam_coverage"] == "false"
+assert sample_sources[0]["source_url"].endswith(".pdf")
+assert r"\label{paper:thu-va1-midterm-sample-2019mirror}" in tex
+
 print(json.dumps({
     "metadata_problems": len(items),
-    "paper_chapters": paper_chapters,
+    "paper_chapters_including_samples": paper_chapters,
+    "sample_chapters": 1,
+    "collated_exam_chapters_not_counting_sample": 47,
     "worked_paper_parts": paper_boxes,
     "tex_problems": qn,
     "tex_solutions": an,
