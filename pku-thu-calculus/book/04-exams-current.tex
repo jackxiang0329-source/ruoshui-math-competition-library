@@ -9829,6 +9829,575 @@ g'(\eta)=g(2)-g(1)=-g(1).
 $\boxed{f'(\xi)+f'(\eta)=\xi+\eta}$。
 
 
+
+\chapter{2021年6月10日清华《微积分期末讲座习题》：非考试辅助题}
+\label{paper:thu2021-06-10-calculus-review-lecture-not-exam}
+\noindent\textbf{资料性质特别声明：}
+本章不是任何一年的清华期中或期末考试卷，
+而是2021年6月10日的\textbf{三页期末讲座辅导习题}，
+依据公开材料
+\url{https://wx.lesnow.top/resources/sharing-project/%E5%BE%AE%E7%A7%AF%E5%88%86A%EF%BC%882%EF%BC%89/%E5%B0%8F%E7%8F%AD%E8%BE%85%E5%AF%BC%E4%B8%8E%E8%AE%B2%E4%B9%89%E8%B5%84%E6%96%99%EF%BC%88%E9%97%AB%E6%B5%A9%E3%80%81%E7%BD%97%E6%89%BF%E6%89%AC%E3%80%81%E4%BD%95%E6%98%8A%E5%A4%A9%E3%80%81%E6%B1%9F%E6%96%8C%EF%BC%89/%E6%B8%85%E5%8D%8E%E5%BE%AE%E7%A7%AF%E5%88%86%E8%AE%B2%E5%BA%A7%E9%A2%98%E7%9B%AE20210610%282%29.pdf}
+的23道编号题逐页转录。
+其中第6题、第7题各有两小问，故录入
+\textbf{25个逐题独立解答及来源编号}。
+\textbf{不得用本章把2021年任何正式试卷的覆盖率加一。}
+所有解析为独立推导，若题面出现曲线方向文字异文则注明。
+\section{考点1：重积分及坐标变换}
+
+% SOURCE-ID THU-2021-0610-REVIEW-Q01 | lecture p1
+\begin{paperbox}{题1：对称半圆上的两个平方积分比较}
+$D=\{(x,y):0\le y\le\sqrt{1-x^2}\}$，
+\[
+I_1=\iint_D(x+y)^2\,dx\,dy,\qquad
+I_2=\iint_D(x-y)^2\,dx\,dy.
+\]
+判断 $I_1$ 与 $I_2$ 的大小。
+\end{paperbox}
+\ans 区域在 $x\mapsto-x$ 下不变，
+$(x+y)^2$ 在该变换下变为 $(x-y)^2$，
+且变换Jacobi行列式绝对值为1，故
+$\boxed{I_1=I_2}$（原题选B）。
+也可直接积分差
+$I_1-I_2=4\iint_Dxy\,dxdy=0$。
+
+% SOURCE-ID THU-2021-0610-REVIEW-Q02 | lecture p1
+\begin{paperbox}{题2：上半球与第一卦限球域的三重积分}
+$\Omega_1=\{x^2+y^2+z^2\le1,z\ge0\}$，
+$\Omega_2=\{x^2+y^2+z^2\le1,x,y,z\ge0\}$。
+在被积函数 $x,y,z,xyz$ 中判断哪一个满足
+$\iiint_{\Omega_1}h\,dV=4\iiint_{\Omega_2}h\,dV$。
+\end{paperbox}
+\ans $\Omega_1$ 是 $\Omega_2$ 的四个
+通过 $x,y$ 符号翻转得到的相互不交（除边界）部分。
+被积函数 $z$ 在这些翻转下不变，
+故其在四部分上的积分相同，
+满足所求等式。
+对 $x,y,xyz$，在 $\Omega_1$ 上积分由
+奇对称性为0，而在 $\Omega_2$ 上为正，
+均不满足。答案 $\boxed{h=z}$（原题选C）。
+
+% SOURCE-ID THU-2021-0610-REVIEW-Q03 | lecture p1
+\begin{paperbox}{题3：三角形上分段径向函数的积分}
+$D=\{x\ge0,y\ge0,x+y\le2\}$，
+\[
+f(x,y)=
+\begin{cases}
+1,&x+y\le1,\\
+(x^2+y^2)^{-1/2},&x+y>1.
+\end{cases}
+\]
+求 $\iint_Df(x,y)\,dx\,dy$。
+\end{paperbox}
+\ans 第一部分是直角边长1的三角形，
+积分为其面积 $1/2$。
+第二部分用极坐标
+$x=r\cos\theta,\ y=r\sin\theta$，
+$0\le\theta\le\pi/2$，且
+$1/(\cos\theta+\sin\theta)<r\le
+2/(\cos\theta+\sin\theta)$。
+于是
+\[
+\begin{aligned}
+\iint_{x+y>1}f\,dx\,dy
+&=\int_0^{\pi/2}
+\int_{1/(\cos\theta+\sin\theta)}^{2/(\cos\theta+\sin\theta)}
+dr\,d\theta\\
+&=\int_0^{\pi/2}\frac{d\theta}{\cos\theta+\sin\theta}
+=\sqrt2\ln(1+\sqrt2).
+\end{aligned}
+\]
+因此总积分
+$\boxed{\frac12+\sqrt2\ln(1+\sqrt2)}$。
+
+% SOURCE-ID THU-2021-0610-REVIEW-Q04 | lecture p1
+\begin{paperbox}{题4：抛物面与圆锥面围域的累次积分}
+区域 $\Omega$ 由
+$z=x^2+y^2$ 和
+$z=2-\sqrt{x^2+y^2}$ 围成。
+将 $\iiint_\Omega f(x,y,z)\,dV$
+化为先 $z$、再 $y$、最后 $x$ 的累次积分。
+\end{paperbox}
+\ans 交线满足
+$r^2=2-r$，即 $r=1$（$r\ge0$）。
+在圆盘 $x^2+y^2\le1$ 内，
+下表面为 $r^2$，上表面为 $2-r$，
+所以
+\[
+\boxed{\int_{-1}^1dx
+\int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}dy
+\int_{x^2+y^2}^{2-\sqrt{x^2+y^2}}
+f(x,y,z)\,dz}.
+\]
+
+% SOURCE-ID THU-2021-0610-REVIEW-Q05 | lecture p1
+\begin{paperbox}{题5：换序消去内层含奇点的积分}
+计算
+\[
+\int_0^1dx\int_0^xdy\int_0^y
+\frac{\cos z}{1-z}\,dz.
+\]
+\end{paperbox}
+\ans 区域是 $0\le z\le y\le x\le1$。
+先对 $x,y$ 积分，可得
+$\int_{y=z}^1\int_{x=y}^1dxdy=(1-z)^2/2$。
+故原三重积分等于
+\[
+\frac12\int_0^1(1-z)\cos z\,dz
+=\frac12\bigl[1-\cos1\bigr]
+=\boxed{\frac{1-\cos1}{2}}.
+\]
+原被积函数的 $z=1$ 分母奇点
+位于零测边界；上式也说明原积分有有限值。
+
+% SOURCE-ID THU-2021-0610-REVIEW-Q06I | lecture p1
+\begin{paperbox}{题6(1)：把积分顺序改成 $dy\,dx\,dz$}
+对
+$\int_0^1dx\int_0^{1-x}dy\int_0^{x+y}f(x,y,z)dz$，
+先积 $y$、再积 $x$、最后积 $z$。
+\end{paperbox}
+\ans 积分域为
+$x,y\ge0,\ x+y\le1,\ 0\le z\le x+y$。
+固定 $z\in[0,1]$ 后以 $x=z$ 分割，
+若 $0\le x\le z$，
+$z-x\le y\le1-x$；
+若 $z\le x\le1$，$0\le y\le1-x$。
+故
+\[
+\boxed{
+\int_0^1dz\left[
+\int_0^zdx\int_{z-x}^{1-x}f\,dy+
+\int_z^1dx\int_0^{1-x}f\,dy
+\right]}.
+\]
+
+% SOURCE-ID THU-2021-0610-REVIEW-Q06II | lecture p1
+\begin{paperbox}{题6(2)：把积分顺序改成 $dx\,dz\,dy$}
+承上，改为先积 $x$、再积 $z$、最后积 $y$。
+\end{paperbox}
+\ans 固定 $y\in[0,1]$ 后，
+$0\le z\le1$。
+当 $0\le z\le y$，
+$x\in[0,1-y]$；
+当 $y\le z\le1$，
+$x\in[z-y,1-y]$。
+因此
+\[
+\boxed{\int_0^1dy\left[
+\int_0^y dz\int_0^{1-y}f\,dx+
+\int_y^1dz\int_{z-y}^{1-y}f\,dx
+\right]}.
+\]
+
+% SOURCE-ID THU-2021-0610-REVIEW-Q07I | lecture p2
+\begin{paperbox}{题7(1)：球体上的线性函数三重积分}
+$\Omega=\{x^2+y^2+z^2\le2z\}$，
+求 $\iiint_\Omega(x+z)\,dV$。
+\end{paperbox}
+\ans 球体为
+$x^2+y^2+(z-1)^2\le1$，
+中心 $(0,0,1)$、半径1，
+体积为 $4\pi/3$。
+对称性使 $\iiint_\Omega x\,dV=0$；
+$z$ 的平均值为球心第三坐标1。
+所以
+$\boxed{\iiint_\Omega(x+z)\,dV=4\pi/3}$。
+
+% SOURCE-ID THU-2021-0610-REVIEW-Q07II | lecture p2
+\begin{paperbox}{题7(2)：斜圆锥的形心}
+实体由
+$x^2+(y-z)^2=(1-z)^2$、$0\le z\le1$
+及底面 $z=0$ 围成，求形心。
+\end{paperbox}
+\ans 水平截面 $z=t$ 是
+$x^2+(y-t)^2\le(1-t)^2$，
+其面积为 $\pi(1-t)^2$，
+截面形心为 $(0,t,t)$。
+用截面积作权重，体积为
+$V=\pi\int_0^1(1-t)^2dt=\pi/3$，
+\[
+\bar x=0,\qquad
+\bar y=\bar z=\frac{\pi}{V}
+\int_0^1t(1-t)^2dt
+=\frac{\pi/12}{\pi/3}=\frac14.
+\]
+故形心为
+$\boxed{(0,1/4,1/4)}$。
+
+% SOURCE-ID THU-2021-0610-REVIEW-Q08 | lecture p2
+\begin{paperbox}{题8：含混合二阶导数界的二重积分不等式}
+$D=[0,1]^2$，$f\in C^2(D)$，
+$f(1,y)=0$，$\partial_x f(x,1)=0$，
+$|f_{xy}(x,y)|\le1$。
+证明 $|\iint_D f\,dxdy|\le1/4$。
+\end{paperbox}
+\ans 首先由 $f_x(x,1)=0$，
+$f(x,1)$ 在 $x$ 上为常数；
+其在 $x=1$ 值为0，故 $f(x,1)=0$。
+利用两个边界零值及微积分基本定理，
+\[
+f(x,y)=\int_x^1\int_y^1 f_{xy}(s,t)\,dt\,ds,
+\]
+（两次积分产生正号）。
+因此
+$|f(x,y)|\le(1-x)(1-y)$。
+再由三角不等式
+\[
+\left|\iint_Df\,dxdy\right|
+\le\int_0^1(1-x)dx
+\int_0^1(1-y)dy=\boxed{\frac14}.
+\]
+
+\section{考点2：第一型曲线积分及曲面积分}
+% SOURCE-ID THU-2021-0610-REVIEW-Q09 | lecture p2
+\begin{paperbox}{题9：偏心圆上的第一型曲线积分}
+$L:x^2+(y-1)^2=1$，
+求
+\[
+I=\oint_L\Bigl[(x+\sqrt y)\sqrt{x^2+y^2}
++x^2+y^2\Bigr]\,dl.
+\]
+\end{paperbox}
+\ans 参数化 $x=\sin t$、$y=1+\cos t$，
+$0\le t\le2\pi$，有 $dl=dt$，
+$x^2+y^2=2+2\cos t$。
+因 $\sqrt y\,\sqrt{x^2+y^2}
+=\sqrt{(1+\cos t)(2+2\cos t)}
+=\sqrt2(1+\cos t)$，
+而 $\sin t\sqrt{2+2\cos t}$ 的积分为0
+（在 $t\mapsto2\pi-t$ 下变号），
+\[
+I=\int_0^{2\pi}
+[\sqrt2(1+\cos t)+2+2\cos t]dt
+=\boxed{2\pi(2+\sqrt2)}.
+\]
+
+% SOURCE-ID THU-2021-0610-REVIEW-Q10 | lecture p2
+\begin{paperbox}{题10：球面与过心平面交圆上的 $\int x^2dl$}
+$C$ 是 $x^2+y^2+z^2=1$ 与
+$x+y+z=0$ 的交圆，求 $\int_Cx^2dl$。
+\end{paperbox}
+\ans 交圆为单位大圆，长度 $2\pi$。
+取平面单位法向量 $\mathbf n=(1,1,1)/\sqrt3$。
+在圆上，坐标 $x$ 的平方平均值
+等于 $x$ 轴在该二维平面投影长度平方的一半，
+即 $(1-n_x^2)/2=(1-1/3)/2=1/3$。
+故
+$\boxed{\int_Cx^2dl=2\pi/3}$。
+这一论证等价于给大圆选正交基后积分。
+
+% SOURCE-ID THU-2021-0610-REVIEW-Q11 | lecture p2
+\begin{paperbox}{题11：对数曲线按给定线密度计算质量}
+曲线 $y=\ln x$、$1\le x\le e$，
+线密度 $\rho(x)=x$，求总质量。
+\end{paperbox}
+\ans 由 $y'=1/x$，
+弧长元 $dl=\sqrt{1+1/x^2}\,dx$，
+因此
+\[
+m=\int_1^ex\sqrt{1+x^{-2}}dx
+=\int_1^e\sqrt{x^2+1}dx.
+\]
+积分原函数为
+$\frac12[x\sqrt{x^2+1}+\operatorname{arsinh}x]$，
+故
+\[
+\boxed{m=\frac12\!\left[
+e\sqrt{e^2+1}+\operatorname{arsinh}e
+-\sqrt2-\operatorname{arsinh}1\right]}.
+\]
+
+% SOURCE-ID THU-2021-0610-REVIEW-Q12 | lecture p2
+\begin{paperbox}{题12：上半球的线性函数第一型面积分}
+上半单位球面
+$\Sigma:x^2+y^2+z^2=1,z\ge0$，
+求 $\iint_\Sigma(x+y+z)dS$。
+\end{paperbox}
+\ans 由关于 $x,y$ 的镜像对称性，
+$\iint_\Sigma x\,dS=\iint_\Sigma y\,dS=0$。
+对上半球图面 $z=\sqrt{1-x^2-y^2}$，
+面积元 $dS=dxdy/z$（除零测边界），
+所以
+\[
+\iint_\Sigma z\,dS
+=\iint_{x^2+y^2\le1}dxdy=\boxed{\pi}.
+\]
+
+% SOURCE-ID THU-2021-0610-REVIEW-Q13 | lecture p2
+\begin{paperbox}{题13：斜平面截取圆柱侧面的面积}
+圆柱面 $x^2+y^2=1$，
+截于 $z=0$ 与 $z=x+2$ 之间，求面积。
+\end{paperbox}
+\ans 以圆柱参数
+$(x,y,z)=(\cos t,\sin t,z)$，
+$0\le t\le2\pi$，
+$0\le z\le2+\cos t$。
+面积元为 $dt\,dz$，因此
+\[
+A=\int_0^{2\pi}(2+\cos t)dt=\boxed{4\pi}.
+\]
+
+% SOURCE-ID THU-2021-0610-REVIEW-Q14 | lecture p2
+\begin{paperbox}{题14：球面第一卦限的八次齐次积分}
+$S:x^2+y^2+z^2=a^2$、$x,y,z\ge0$，
+$a>0$，求
+\[
+\iint_Sxyz(y^2z^2+z^2x^2+x^2y^2)dS.
+\]
+\end{paperbox}
+\ans 利用坐标置换对称性，所求等于
+$3\iint_Sxy^3z^3dS$。
+球坐标 $x=a\sin\theta\cos\phi$、
+$y=a\sin\theta\sin\phi$、
+$z=a\cos\theta$，
+$0\le\theta,\phi\le\pi/2$，
+$dS=a^2\sin\theta\,d\theta d\phi$。
+故
+\[
+I=3a^9
+\underbrace{\int_0^{\pi/2}\sin^5\theta\cos^3\theta
+\,d\theta}_{1/24}
+\underbrace{\int_0^{\pi/2}\cos\phi\sin^3\phi
+\,d\phi}_{1/4}
+=\boxed{a^9/32}.
+\]
+
+% SOURCE-ID THU-2021-0610-REVIEW-Q15 | lecture p2
+\begin{paperbox}{题15：单位球面上线性坐标的积分化简}
+单位球面 $S:x^2+y^2+z^2=1$，
+$a,b,c\in\mathbb R$，$f$ 连续。
+证明
+\[
+\iint_S f(ax+by+cz)\,dS
+=2\pi\int_{-1}^1
+f\bigl(\sqrt{a^2+b^2+c^2}\,t\bigr)\,dt.
+\]
+\end{paperbox}
+\ans 令 $\rho=\sqrt{a^2+b^2+c^2}$。
+若 $\rho=0$，两边均为 $4\pi f(0)$。
+若 $\rho>0$，施以正交旋转，
+令旋转后第三坐标 $w=(ax+by+cz)/\rho$；
+球面及面积元在旋转下不变。
+以球坐标 $w=\cos\theta$ 参数化，
+\[
+\iint_Sf(\rho w)dS
+=\int_0^{2\pi}\int_0^\pi
+f(\rho\cos\theta)\sin\theta\,d\theta d\phi.
+\]
+置 $t=\cos\theta$，即得题述公式。
+
+\section{考点3：第二型线积分、Green公式及圆域}
+% SOURCE-ID THU-2021-0610-REVIEW-Q16 | lecture p2
+\begin{paperbox}{题16：绕原点一次的椭圆角度积分}
+$L:x^2/4+y^2=1$，逆时针为正，
+求
+\[
+\oint_L\frac{x\,dy-y\,dx}{x^2+y^2}.
+\]
+\end{paperbox}
+\ans 以 $x=2\cos t,y=\sin t$、
+$0\le t\le2\pi$ 参数化，
+该椭圆逆时针绕原点一次。
+微分形式在穿孔平面是极角微分 $d\arg(x+iy)$，
+故积分为总转角 $\boxed{2\pi}$。
+也可用参数化直接验证：
+积分化为 $\int_0^{2\pi}
+2/(4\cos^2t+\sin^2t)dt=2\pi$。
+
+% SOURCE-ID THU-2021-0610-REVIEW-Q17 | lecture p2
+\begin{paperbox}{题17：平面闭曲线外法线的竖直分量积分}
+$L$ 为简单光滑平面闭曲线，
+$\mathbf n$ 为其外法线单位向量。
+证明 $\oint_L\cos(\mathbf j,\mathbf n)\,dl=0$。
+\end{paperbox}
+\ans 左边是
+$\oint_L\mathbf j\cdot\mathbf n\,dl$，
+即常向量场 $\mathbf j=(0,1)$ 的平面外通量。
+其散度为零，所以由Green公式的通量形式，
+\[
+\oint_L\mathbf j\cdot\mathbf n\,dl
+=\iint_D\nabla\cdot\mathbf j\,dxdy
+=\boxed0.
+\]
+题目并不需要指定沿 $L$ 的行进方向。
+
+% SOURCE-ID THU-2021-0610-REVIEW-Q18 | lecture p2-p3
+\begin{paperbox}{题18：小圆周上的法向导数的面积归一极限}
+$D_t=\{x^2+y^2\le t^2\}$，$t>0$，
+边界 $C_t$，外单位法向为 $\mathbf n$。
+设 $f(0,0)=1$、$f$ 在圆盘上连续并有足够
+可应用Green公式的二阶偏导，满足
+$\Delta f=\frac12f$。求
+\[
+\lim_{t\to0^+}\frac1{1-\cos t}
+\oint_{C_t}\frac{\partial f}{\partial\mathbf n}\,dl.
+\]
+\end{paperbox}
+\ans 按Green通量公式，
+$\oint_{C_t}\partial_{\mathbf n}f\,dl
+=\iint_{D_t}\Delta f\,dxdy
+=\frac12\iint_{D_t}f\,dxdy$。
+由 $f$ 在原点连续且 $f(0,0)=1$，
+\[
+\iint_{D_t}f\,dxdy=\pi t^2+o(t^2).
+\]
+又 $1-\cos t=t^2/2+o(t^2)$，
+故原极限
+$\boxed{\pi}$。
+
+% SOURCE-ID THU-2021-0610-REVIEW-Q19 | lecture p3
+\begin{paperbox}{题19：Dirichlet零边界与Laplacian能量估计}
+$D=\{x^2+y^2\le1\}$，
+$f\in C^2(\overline D)$，$f|_{\partial D}=0$。
+证明
+\[
+\iint_D f(x,y)\bigl(f_{xx}+f_{yy}\bigr)dxdy\le0.
+\]
+\end{paperbox}
+\ans 对 $\mathbf V=f\nabla f$，
+$\nabla\cdot\mathbf V
+=f\Delta f+|\nabla f|^2$。
+Green通量定理给出
+\[
+\iint_D f\Delta f\,dxdy
+=\oint_{\partial D}f\,\partial_{\mathbf n}f\,dl
+-\iint_D|\nabla f|^2dxdy.
+\]
+边界上 $f=0$，故边界项为零，
+剩下
+$\boxed{\iint_Df\Delta f=-\iint_D|\nabla f|^2\le0}$。
+
+% SOURCE-ID THU-2021-0610-REVIEW-Q20 | lecture p3
+\begin{paperbox}{题20：上半圆弧的第二型曲线积分及方向问题}
+$a,b>0$，
+$L:y=\sqrt{2ax-x^2}$ 是从 $A(2a,0)$
+到 $O(0,0)$ 的上半圆弧，求
+\[
+I=\int_L[e^x\sin y-b(x+y)]dx+
+[e^x\cos y-ax]dy.
+\]
+\end{paperbox}
+\ans $e^x\sin y\,dx+e^x\cos y\,dy
+=d(e^x\sin y)$，在两端点皆为0。
+剩余形式 $Pdx+Qdy$ 中
+$P=-b(x+y)$、$Q=-ax$。
+把上半圆弧 $A\to O$ 与直径线段
+$O\to A$ 闭合；平面圆盘内部位于此闭路左侧，
+由Green公式
+\[
+\oint(Pdx+Qdy)
+=\iint_{D}(Q_x-P_y)\,dxdy
+=(b-a)\,\frac{\pi a^2}{2}.
+\]
+直径 $O\to A$ 的积分为
+$\int_0^{2a}-bx\,dx=-2ba^2$，
+故
+\[
+\boxed{I=2ba^2+\frac{\pi a^2}{2}(b-a)}.
+\]
+\textbf{原题方向备注：}题纸一面指定上半弧
+$A\to O$，一面写“顺时针为正”；
+按通常平面逆时针定义，$A\to O$ 的
+\emph{上半弧}为逆时针。
+本题以\textbf{明确的起点终点及上半弧}为准，
+没有擅自把积分换成相反方向。
+
+\section{考点4：第二型曲面积分及Stokes公式}
+% SOURCE-ID THU-2021-0610-REVIEW-Q21 | lecture p3
+\begin{paperbox}{题21：椭圆抛物面的向上通量}
+$\Sigma:z=1-x^2-y^2/4$，$0\le z\le1$，
+取上侧法向。
+求
+\[
+\iint_\Sigma xz\,dy\wedge dz+
+2zy\,dz\wedge dx+3xy\,dx\wedge dy.
+\]
+\end{paperbox}
+\ans 设向量场 $\mathbf F=(xz,2zy,3xy)$，
+则 $\nabla\cdot\mathbf F=3z$。
+用底部椭圆盘 $z=0$ 封闭抛物面，
+底盘法向朝下，其上 $F_z=3xy$，
+由对称性通量为0。
+因此所求通量等于夹域内
+$\iiint3z\,dV$。
+令 $x=r\cos\theta,y=2r\sin\theta$，
+$0\le r\le1$，其Jacobi因子为 $2r$，故
+\[
+I=\frac32\iint_{x^2+y^2/4\le1}
+\Bigl(1-x^2-\frac{y^2}4\Bigr)^2dxdy
+=3\int_0^{2\pi}\!\!d\theta\int_0^1(1-r^2)^2rdr
+=\boxed{\pi}.
+\]
+
+% SOURCE-ID THU-2021-0610-REVIEW-Q22 | lecture p3
+\begin{paperbox}{题22：椭球面上定标二次项的外向通量}
+$a,b,c>0$，椭球面
+$\Sigma:x^2/a^2+y^2/b^2+z^2/c^2=1$，
+取外法向，计算
+\[
+I=\iint_\Sigma
+\frac{xy^2}{b^2}\,dy\wedge dz+
+\frac{yz^2}{c^2}\,dz\wedge dx+
+\frac{zx^2}{a^2}\,dx\wedge dy.
+\]
+\end{paperbox}
+\ans 对向量场
+$\mathbf F=(xy^2/b^2,yz^2/c^2,zx^2/a^2)$，
+\[
+\nabla\cdot\mathbf F
+=\frac{y^2}{b^2}+\frac{z^2}{c^2}+\frac{x^2}{a^2}.
+\]
+由Gauss公式及线性代换
+$x=au,y=bv,z=cw$，
+\[
+I=abc\iiint_{u^2+v^2+w^2\le1}
+(u^2+v^2+w^2)\,dudvdw
+=abc\,4\pi\int_0^1r^4dr
+=\boxed{\frac{4\pi abc}{5}}.
+\]
+
+% SOURCE-ID THU-2021-0610-REVIEW-Q23 | lecture p3
+\begin{paperbox}{题23：球面与圆柱交线的三维第二型线积分}
+空间曲线 $L$ 是
+$x^2+y^2+z^2=4x$（$z\ge0$）
+与 $x^2+y^2=2x$ 的交线，
+从 $z$ 轴正向看去为逆时针方向。
+求
+\[
+I=\oint_L(y^2+z^2)\,dx+
+(z^2+x^2)\,dy+(x^2+y^2)\,dz.
+\]
+\end{paperbox}
+\ans 由交线方程相减得
+$z^2=2x$。在圆柱投影底圆上取
+\[
+x=1+\cos t,\quad y=\sin t,\quad
+z=2\cos(t/2),\qquad-\pi\le t\le\pi.
+\]
+因 $\cos(t/2)\ge0$，
+该参数化恰给出上半球交线，
+且 $xy$ 投影随 $t$ 增大为逆时针。
+有
+$dx=-\sin t\,dt$，
+$dy=\cos t\,dt$，
+$dz=-\sin(t/2)\,dt$。
+在 $[-\pi,\pi]$ 上，
+$(y^2+z^2)dx$ 是奇函数积分为0；
+$(x^2+y^2)dz$ 也是奇函数积分为0。
+剩下
+\[
+\begin{aligned}
+I
+&=\int_{-\pi}^{\pi}(z^2+x^2)\cos t\,dt\\
+&=\int_{-\pi}^{\pi}
+\bigl[2+2\cos t+(1+\cos t)^2\bigr]\cos t\,dt\\
+&=\int_{-\pi}^{\pi}(3\cos t+4\cos^2t+\cos^3t)dt\\
+&=\boxed{4\pi}.
+\end{aligned}
+\]
+该解直接核查方向，避免在交点原点附近
+对不光滑的图面误用Stokes公式。
+
+
 \part{查卷说明与资料汇总}
 \chapter{公开试卷收录进度}
 % THU-SIX-ROUND-AUDIT-20261029: year-to-exam-slot matrix, not an official exam completion certificate.
