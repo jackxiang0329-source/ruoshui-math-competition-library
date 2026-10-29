@@ -373,7 +373,7 @@ assert _first_2007 < _first_2008 < _first_2009final < _first_2010 < _first_2010a
 _2007 = body[_first_2007:_first_2008]
 _2008 = body[_first_2008:_first_2009final]
 _2010 = body[_first_2010:_first_2010a1final]
-_paper_2009a1final = body[_first_2009final:_first_2010a1final]
+_paper_2009a1final = body[_first_2009final:_first_2010]
 _paper_2010a1final = body[_first_2010a1final:_first_2011a1mid]
 _paper_2011a1mid = body[_first_2011a1mid:_first_2012a2mid]
 _paper_2012a2mid = body[_first_2012a2mid:_first_2013a1mid]
