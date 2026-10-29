@@ -1516,3 +1516,29 @@ assert len([x for x in items if x.get("pdf_source_qc_2026_10_29", {}).get("round
 assert len([x for x in _audit26["items"] if x.get("duplicate_of_source_id")]) == 1
 assert _audit26["items"][10]["original_ivp_existence"] == "fail"
 print("PASS: round26 42 source-linked exam parts / 41 unique topic records / 1 original IVP issue")
+
+
+# Round 27: direct anthology PDF physical pp.4--7; 2007/2008 A1 midterms.
+_a27=json.loads((root/"meta"/"source_audit_2026-10-29.json").read_text(encoding="utf-8"))["round27_pdf_source_qc_43"]
+assert _a27["new_paperbox_count"]==0 and len(_a27["items"])==43
+assert len({x["source_id"] for x in _a27["items"]})==43
+assert sum(x["cohort_year"]==2007 for x in _a27["items"])==21
+assert sum(x["cohort_year"]==2008 for x in _a27["items"])==22
+assert sum(x["source_semantic_qa"]=="pass" for x in _a27["items"])==41
+assert sum(x["mathematical_first_pass"]=="pass" for x in _a27["items"])==42
+assert sum(x["independent_second_pass"]=="pass" for x in _a27["items"])==17
+assert sum(not x["record_ids"] for x in _a27["items"])==2
+assert len([x for x in items if x.get("pdf_source_qc_2026_10_29",{}).get("round")=="round27_pdf_source_qc_43"])==42
+for _year,_label,_n in ((2007,r"\label{paper:thu2007-a1mid}",21),(2008,r"\label{paper:thu2008-a1mid}",22)):
+    _ch=_single_paper_after_label(tex,_label)
+    assert _ch.count(r"\begin{paperbox}")==_n
+    assert len(re.findall(r"\\ans\b",_ch))==_n
+    for _e in (x for x in _a27["items"] if x["cohort_year"]==_year):
+        _found=[line for line in _ch.splitlines() if line.startswith("% SOURCE-ID "+_e["source_id"]+" |")]
+        assert len(_found)==1,(_e["source_id"],len(_found))
+        assert f'printed_p={_e["printed_page"]}' in _found[0]
+        assert f'pdf_physical_p={_e["pdf_physical_page"]}' in _found[0]
+        assert "independent_second_pass="+_e["independent_second_pass"] in _found[0]
+assert "在 $t=2k\\pi$ 为尖点" in tex
+print("PASS: round27 43 exam boxes / 17 second math checks / 42 metadata records")
+
