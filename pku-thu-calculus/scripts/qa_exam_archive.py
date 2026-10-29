@@ -54,7 +54,7 @@ assert "official_original_unverified" in _hcb2008[0]["status"]
 assert r"\label{paper:thu2008-hcbfinal-A-scanned}" in tex
 assert r"\label{paper:thu2013-a1final-sample}" in tex
 assert sum(r["school"] == "THU" and r["course"] == "微积分A1" and r["variant"] == "not_official_exam" for r in catalog) == 1
-assert all(r["coverage_status"] in {"indexed_university_course_material", "not_located_not_proof_absent", "indexed_third_party_recall_original_unverified", "indexed_third_party_exam_scan_original_unverified"} for r in coverage)
+assert all(r["coverage_status"] in {"indexed_university_course_material", "not_located_not_proof_absent", "indexed_third_party_recall_original_unverified", "indexed_third_party_exam_scan_original_unverified", "indexed_third_party_folk_anthology_original_unverified"} for r in coverage)
 
 assert len(practice) >= 114, "original practice items dropped"
 assert len({r["record_id"] for r in practice}) == len(practice)
@@ -134,3 +134,13 @@ print(json.dumps({
     "mathematics_review": "not performed by this script",
     "pdf_compilation": "not performed by this script"
 }, ensure_ascii=False, indent=2))
+
+
+# Explicit provenance guard: two checked folk-anthology papers are not university originals.
+for _year in ("2013", "2016"):
+    _catalog = [r for r in catalog if r["school"] == "THU" and r["year"] == _year and r["course"] == "微积分A1" and r["exam_type"] == "final" and not r["variant"]]
+    _cover = [r for r in coverage if r["school"] == "THU" and r["year"] == _year and r["course"] == "微积分A1" and r["exam_type"] == "final"]
+    assert len(_catalog) == len(_cover) == 1
+    assert _catalog[0]["source_host"] == "third_party_folk_compilation"
+    assert _catalog[0]["status"].startswith("third_party_folk_anthology_21_parts")
+    assert _cover[0]["coverage_status"] == "indexed_third_party_folk_anthology_original_unverified"
