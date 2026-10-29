@@ -41,7 +41,7 @@ assert all(p["assignment_url"].endswith(f"/HW{i}.pdf") and
 assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert r"\chapter{资料与引用}" in tex, "aggregate source appendix was dropped"
-assert tex.count(r"\begin{paperbox}") == 381, "eighteen collated papers must contain 381 worked parts"
+assert tex.count(r"\begin{paperbox}") == 625, "twenty-nine complete paper sections contain 625 worked parts"
 # One volume only: the 2007 exam must exist as a full chapter in the canonical book.
 _2007_begin = r"\chapter{清华 2007 年一元微积分期中考试（11 月）}"
 assert tex.count(_2007_begin) == 1, "2007 exam chapter must be included once"
@@ -57,7 +57,7 @@ assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
 assert len(set(x["record_id"] for x in items)) == n, "duplicate record IDs"
-assert len(chapters) == 33 and len(set(chapters)) == 33, "duplicate or missing chapter heading"
+assert len(chapters) == 44 and len(set(chapters)) == 44, "duplicate or missing chapter heading"
 assert sum(x["source_id"] == "PKU-2017-HW03-Q05" for x in items) == 1
 assert sum(x["source_id"] == "PKU-2017-HW06-Q03" for x in items) == 1
 assert all(x.get("chapter") and x.get("source_status") and x.get("source_id") for x in items)
@@ -353,38 +353,94 @@ assert r"\label{paper:thu2020-hc1}" in tex
 assert r"\label{paper:thu2021-a1mid}" in tex
 assert r"\label{paper:thu2021-a1final-reprint}" in tex
 assert r"\label{paper:thu2022-a2}" in tex
-_first_2007 = body.index(r"\chapter{清华 2007 年")
-_first_2008 = body.index(r"\chapter{清华 2008 年")
-_first_2010 = body.index(r"\chapter{清华 2010 年")
-_first_2009final = body.index(r"\chapter{清华 2009 级一元微积分期末")
-_first_2020 = body.index(r"\chapter{清华 2020 年")
+_first_2005a2final = body.index(r"\chapter{清华 2005 级多元微积分期末（2006 年 6 月）}")
+_first_2006a1final = body.index(r"\chapter{清华 2006 级一元微积分期末（2007 年 1 月）}")
+_first_2006a2mid = body.index(r"\chapter{清华 2006 级多元微积分期中（2007 年 4 月）}")
+_first_2006a2final = body.index(r"\chapter{清华 2006 级多元微积分期末（2007 年 6 月）}")
+_first_2007 = body.index(r"\chapter{清华 2007 年一元微积分期中考试（11 月）}")
+_first_2008 = body.index(r"\chapter{清华 2008 年一元微积分期中考试（11 月 7 日）}")
+_first_2008a2mid = body.index(r"\chapter{清华 2008 级多元微积分期中（2009 年 4 月）}")
+_first_2008a2final = body.index(r"\chapter{清华 2008 级多元微积分期末（2009 年 6 月）}")
+_first_2009a1final = body.index(r"\chapter{清华 2009 级一元微积分期末（年份待核）}")
+_first_2009a2mid = body.index(r"\chapter{清华 2009 级多元微积分期中（2010 年 4 月）}")
+_first_2009a2final = body.index(r"\chapter{清华 2009 级多元微积分期末（2010 年 6 月）}")
+_first_2010 = body.index(r"\chapter{清华 2010 年微积分 A(1) 期中考试（11 月）}")
 _first_2010a1final = body.index(r"\chapter{清华 2010 级微积分 A(1) 期末（2011 年 1 月）}")
+_first_2010a2mid = body.index(r"\chapter{清华 2010 级微积分 A(2) 期中（2011 年 4 月）}")
+_first_2010a2final = body.index(r"\chapter{清华 2010 级微积分 A(2) 期末（2011 年 6 月）}")
 _first_2011a1mid = body.index(r"\chapter{清华 2011 级微积分 A(1) 期中（11 月 12 日）}")
 _first_2012a2mid = body.index(r"\chapter{清华 2012 级微积分 A(2) 期中（2013 年 4 月）}")
 _first_2013a1mid = body.index(r"\chapter{清华 2013 级微积分 A(1) 期中（11 月 17 日）}")
 _first_2013a1final = body.index(r"\chapter{清华 2013 级微积分 A(1) 期末（2014 年 1 月 8 日）}")
 _first_2015a1mid = body.index(r"\chapter{清华 2015 级微积分 A(1) 期中（11 月 15 日）}")
 _first_2016a1mid = body.index(r"\chapter{清华 2016 级微积分 A(1) 期中（11 月 13 日）}")
-_first_2021 = body.index(r"\chapter{清华 2021 年")
-_first_2021final = body.index(r"\chapter{清华 2021—2022 学年")
-_first_2022 = body.index(r"\chapter{清华 2022 年")
+_first_2018a2mid = body.index(r"\chapter{清华 2018 级微积分 A(2) 期中（2019 年 4 月）}")
+_first_2020 = body.index(r"\chapter{清华 2020 年《高等微积分 1》期末（12 月 30 日）}")
+_first_2021 = body.index(r"\chapter{清华 2021 年《微积分 A(1)》期中 A 卷整理}")
+_first_2021final = body.index(r"\chapter{清华 2021—2022 学年《微积分 A(1)》期末 · 第三方整理版}")
+_first_2022 = body.index(r"\chapter{清华 2022 年《微积分 A(2)》期末整理卷}")
 _first_2023 = body.index(r"\chapter{清华微积分 A(2) · 2023 学年期末}")
-assert _first_2007 < _first_2008 < _first_2009final < _first_2010 < _first_2010a1final < _first_2011a1mid < _first_2012a2mid < _first_2013a1mid < _first_2013a1final < _first_2015a1mid < _first_2016a1mid < _first_2020 < _first_2021 < _first_2021final < _first_2022 < _first_2023, "Exam chapters must be chronological"
+assert _first_2005a2final < _first_2006a1final < _first_2006a2mid < _first_2006a2final < _first_2007 < _first_2008 < _first_2008a2mid < _first_2008a2final < _first_2009a1final < _first_2009a2mid < _first_2009a2final < _first_2010 < _first_2010a1final < _first_2010a2mid < _first_2010a2final < _first_2011a1mid < _first_2012a2mid < _first_2013a1mid < _first_2013a1final < _first_2015a1mid < _first_2016a1mid < _first_2018a2mid < _first_2020 < _first_2021 < _first_2021final < _first_2022 < _first_2023, "full source-paper sections are not ordered by cohort"
+_paper_2005a2final = body[_first_2005a2final:_first_2006a1final]
+_paper_2006a1final = body[_first_2006a1final:_first_2006a2mid]
+_paper_2006a2mid = body[_first_2006a2mid:_first_2006a2final]
+_paper_2006a2final = body[_first_2006a2final:_first_2007]
 _2007 = body[_first_2007:_first_2008]
-_2008 = body[_first_2008:_first_2009final]
+_2008 = body[_first_2008:_first_2008a2mid]
+_paper_2008a2mid = body[_first_2008a2mid:_first_2008a2final]
+_paper_2008a2final = body[_first_2008a2final:_first_2009a1final]
+_paper_2009a1final = body[_first_2009a1final:_first_2009a2mid]
+_paper_2009a2mid = body[_first_2009a2mid:_first_2009a2final]
+_paper_2009a2final = body[_first_2009a2final:_first_2010]
 _2010 = body[_first_2010:_first_2010a1final]
-_paper_2009a1final = body[_first_2009final:_first_2010]
-_paper_2010a1final = body[_first_2010a1final:_first_2011a1mid]
+_paper_2010a1final = body[_first_2010a1final:_first_2010a2mid]
+_paper_2010a2mid = body[_first_2010a2mid:_first_2010a2final]
+_paper_2010a2final = body[_first_2010a2final:_first_2011a1mid]
 _paper_2011a1mid = body[_first_2011a1mid:_first_2012a2mid]
 _paper_2012a2mid = body[_first_2012a2mid:_first_2013a1mid]
 _paper_2013a1mid = body[_first_2013a1mid:_first_2013a1final]
 _paper_2013a1final = body[_first_2013a1final:_first_2015a1mid]
 _paper_2015a1mid = body[_first_2015a1mid:_first_2016a1mid]
-_paper_2016a1mid = body[_first_2016a1mid:_first_2020]
+_paper_2016a1mid = body[_first_2016a1mid:_first_2018a2mid]
+_paper_2018a2mid = body[_first_2018a2mid:_first_2020]
 _2020 = body[_first_2020:_first_2021]
 _2021 = body[_first_2021:_first_2021final]
 _2021final = body[_first_2021final:_first_2022]
 _2022 = body[_first_2022:_first_2023]
+assert _paper_2005a2final.count(r"\begin{paperbox}") == 21, "2005a2final problems missing"
+assert _paper_2005a2final.count(r"\ans") == 21, "2005a2final worked solutions missing"
+assert all("THU-2005-MULTI-FINAL-FOLK-" + x in _paper_2005a2final for x in ["F01","F02","F03a","F03b","F04a","F04b","F05","F06","F07","F08","F09","F10","F11","F12","Q01","Q02","Q03","Q04","P01","P02a","P02b"]), "2005a2final source IDs incomplete"
+assert _paper_2006a1final.count(r"\begin{paperbox}") == 21, "2006a1final problems missing"
+assert _paper_2006a1final.count(r"\ans") == 21, "2006a1final worked solutions missing"
+assert all("THU-2006-CALC-FINAL-FOLK-" + x in _paper_2006a1final for x in ["F01","F02","F03","F04","F05","F06","F07","F08","F09","F10","F11","F12","F13","F14","F15","Q01","Q02","Q03","Q04","P01","P02"]), "2006a1final source IDs incomplete"
+assert _paper_2006a2mid.count(r"\begin{paperbox}") == 22, "2006a2mid problems missing"
+assert _paper_2006a2mid.count(r"\ans") == 22, "2006a2mid worked solutions missing"
+assert all("THU-2006-MULTI-MID-FOLK-" + x in _paper_2006a2mid for x in ["F01","F02","F03","F04","F05","F06","F07","F08","F09","F10","F11","F12","F13a","F13b","F14","Q01","Q02a","Q02b","Q03","Q04","P01","P02"]), "2006a2mid source IDs incomplete"
+assert _paper_2006a2final.count(r"\begin{paperbox}") == 22, "2006a2final problems missing"
+assert _paper_2006a2final.count(r"\ans") == 22, "2006a2final worked solutions missing"
+assert all("THU-2006-MULTI-FINAL-FOLK-" + x in _paper_2006a2final for x in ["F01","F02","F03","F04","F05","F06","F07","F08","F09","F10","F11","F12","F13","F14","Q01","Q02","Q03","Q04","P01a","P01b","P02a","P02b"]), "2006a2final source IDs incomplete"
+assert _paper_2008a2mid.count(r"\begin{paperbox}") == 21, "2008a2mid problems missing"
+assert _paper_2008a2mid.count(r"\ans") == 21, "2008a2mid worked solutions missing"
+assert all("THU-2008-MULTI-MID-FOLK-" + x in _paper_2008a2mid for x in ["F01","F02","F03","F04","F05","F06","F07","F08","F09","F10","F11","F12","F13","F14","F15","Q01","Q02","Q03","Q04","P01","P02"]), "2008a2mid source IDs incomplete"
+assert _paper_2008a2final.count(r"\begin{paperbox}") == 21, "2008a2final problems missing"
+assert _paper_2008a2final.count(r"\ans") == 21, "2008a2final worked solutions missing"
+assert all("THU-2008-MULTI-FINAL-FOLK-" + x in _paper_2008a2final for x in ["F01","F02","F03","F04","F05","F06","F07","F08","F09","F10","F11","F12","F13","F14","F15","Q01","Q02","Q03","Q04","P01","P02"]), "2008a2final source IDs incomplete"
+assert _paper_2009a2mid.count(r"\begin{paperbox}") == 24, "2009a2mid problems missing"
+assert _paper_2009a2mid.count(r"\ans") == 24, "2009a2mid worked solutions missing"
+assert all("THU-2009-MULTI-MID-FOLK-" + x in _paper_2009a2mid for x in ["F01","F02","F03","F04","F05","F06","F07","F08","F09","F10","F11","F12","F13","F14","F15","Q01","Q02a","Q02b","Q02c","Q03","Q04","P01","P02a","P02b"]), "2009a2mid source IDs incomplete"
+assert _paper_2009a2final.count(r"\begin{paperbox}") == 22, "2009a2final problems missing"
+assert _paper_2009a2final.count(r"\ans") == 22, "2009a2final worked solutions missing"
+assert all("THU-2009-MULTI-FINAL-FOLK-" + x in _paper_2009a2final for x in ["F01","F02","F03","F04","F05","F06","F07","F08","F09","F10","F11","F12","F13","F14","F15","Q01","Q02","Q03","Q04","P01","P02a","P02b"]), "2009a2final source IDs incomplete"
+assert _paper_2010a2mid.count(r"\begin{paperbox}") == 24, "2010a2mid problems missing"
+assert _paper_2010a2mid.count(r"\ans") == 24, "2010a2mid worked solutions missing"
+assert all("THU-2010-A2-MID-FOLK-" + x in _paper_2010a2mid for x in ["F01","F02","F03","F04","F05","F06","F07","F08","F09","F10","F11","F12","F13","F14","F15","Q01a","Q01b","Q02","Q03a","Q03b","Q03c","Q04","P01","P02"]), "2010a2mid source IDs incomplete"
+assert _paper_2010a2final.count(r"\begin{paperbox}") == 21, "2010a2final problems missing"
+assert _paper_2010a2final.count(r"\ans") == 21, "2010a2final worked solutions missing"
+assert all("THU-2010-A2-FINAL-FOLK-" + x in _paper_2010a2final for x in ["F01","F02","F03","F04","F05","F06","F07","F08","F09","F10","F11","F12","F13","F14","Q01","Q02","Q03","Q04","P01","P02a","P02b"]), "2010a2final source IDs incomplete"
+assert _paper_2018a2mid.count(r"\begin{paperbox}") == 25, "2018a2mid problems missing"
+assert _paper_2018a2mid.count(r"\ans") == 25, "2018a2mid worked solutions missing"
+assert all("THU-2018-A2-MID-FOLK-" + x in _paper_2018a2mid for x in ["F01","F02","F03","F04","F05","F06","F07","F08","F09","F10","F11","F12","F13","F14","F15","Q01a","Q01b","Q01c","Q02","Q03","Q04a","Q04b","P01a","P01b","P02"]), "2018a2mid source IDs incomplete"
+
 assert _2007.count(r"\begin{paperbox}") == 21, "2007 A1 midterm must include 21 fully solved exam questions"
 assert _2007.count(r"\ans") == 21, "2007 A1 midterm answers missing"
 assert _paper_2009a1final.count(r"\begin{paperbox}") == 21, "2009a1final item count"
@@ -462,7 +518,7 @@ assert len({row["source_path"] for row in source_rows}) == 72, "Duplicate source
 assert all(row["latex_complete_verified"] == "false" for row in source_rows), "Do not silently promote sources to full transcriptions"
 a_rows = [row for row in source_rows if "/微积分A/" in row["source_path"]]
 h_rows = [row for row in source_rows if "/高等微积分/" in row["source_path"]]
-assert len(a_rows) == 39 and len(h_rows) == 33, (len(a_rows), len(h_rows))
+assert len(a_rows) == 39 and len(h_rows) == 44, (len(a_rows), len(h_rows))
 assert len([row for row in a_rows if int(row["year_start"]) >= 2019]) == 38
 
 # 2026-10-28: semantic placement checks for revised original-practice chapters.
@@ -478,7 +534,7 @@ for _id, _chapter in _topic_moves.items():
     _segment = body[_start:min(_ends)] if _ends else body[_start:]
     assert _record_id in _segment, (_record_id, "TeX placement")
 assert "2025 年夏" in tex
-assert tex.count(r"\begin{paperbox}") == 381
+assert tex.count(r"\begin{paperbox}") == 625
 
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
