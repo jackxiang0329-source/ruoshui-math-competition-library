@@ -518,7 +518,6 @@ assert all(_thu_2022_web.count("SOURCE-ID THU-2022-CALC-FINAL-"+key) == 1
 assert _thu_2022_web.count("existing topic PKUTHU-") == 23, "original topic numbering reused"
 assert _thu_2022_web.count("new proof; third-party site statement has malformed derivative") == 1
 assert r"F'(\xi)=f(\xi)+\xi f'(\xi)" in _thu_2022_web
-assert "不等于" not in _thu_2022_web[:1]  # no-op excluded; next two assertions are substantive
 assert "不能再对常数" in _thu_2022_web and "未经校方原卷核准" in _thu_2022_web
 assert "四十五份来源等级不同的试卷数学重述" in tex
 
