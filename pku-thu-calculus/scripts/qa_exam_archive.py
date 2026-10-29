@@ -41,11 +41,17 @@ assert len([r for r in coverage if r["exam_type"] == "quiz"]) == 100
 tracked_courses = {(r["school"], r["course"]) for r in coverage}
 tracked_catalog = [r for r in catalog if (r["school"], r["course"]) in tracked_courses]
 assert sum(int(r["located_source_count"]) for r in coverage) == len(tracked_catalog), "tracked coverage count mismatch"
-assert len(catalog) == len(tracked_catalog) + 5, "five separately catalogued sources outside five tracked courses: four PKU A and one THU unclassified calculus"
+assert len(catalog) == len(tracked_catalog) + 6, "six separately catalogued sources: four PKU A, one THU unclassified, one 2008 Higher Calculus B partial scan"
 assert sum(r["school"] == "PKU" and r["course"] == "高等数学A" for r in catalog) == 2
 assert sum(r["school"] == "PKU" and r["course"] == "高等数学A下" for r in catalog) == 1
 assert sum(r["school"] == "PKU" and r["course"] == "高等数学A上" for r in catalog) == 1
 assert sum(r["school"] == "THU" and r["course"] == "微积分(课程型别未核)" for r in catalog) == 1
+_hcb2008 = [r for r in catalog if r["school"] == "THU" and
+            r["year"] == "2008" and r["course"] == "高等微积分B" and
+            r["exam_type"] == "final"]
+assert len(_hcb2008) == 1 and _hcb2008[0]["variant"] == "A_partial_10_items"
+assert "NOT_full_paper" in _hcb2008[0]["status"]
+assert r"\label{paper:thu2008-hcbfinal-A-partial}" in tex
 assert all(r["coverage_status"] in {"indexed_university_course_material", "not_located_not_proof_absent", "indexed_third_party_recall_original_unverified", "indexed_third_party_exam_scan_original_unverified"} for r in coverage)
 
 assert len(practice) >= 114, "original practice items dropped"
@@ -71,7 +77,7 @@ an = len(re.findall(r"\ans\b|\solution\b", topic))
 assert qn == an == len(items) == 1500, (qn, an, len(items))
 paper_chapters = len(re.findall(r"\chapter\{", papers))
 paper_boxes = len(re.findall(r"\begin\{paperbox\}", papers))
-assert (paper_chapters, paper_boxes) == (51, 1067), (paper_chapters, paper_boxes)
+assert (paper_chapters, paper_boxes) == (52, 1077), (paper_chapters, paper_boxes)
 undated_path = EXAMS / "undated_source_exams.csv"
 assert undated_path.exists(), "Undated source evidence table is missing"
 with undated_path.open(encoding="utf-8-sig", newline="") as fh:
@@ -113,6 +119,8 @@ print(json.dumps({
     "metadata_problems": len(items),
     "paper_chapters_including_samples": paper_chapters,
     "sample_chapters": 1,
+    "complete_or_previously_collated_exam_chapters": 50,
+    "partial_source_chapters": 1,
     "collated_exam_chapters_not_counting_sample": 50,
     "worked_paper_parts": paper_boxes,
     "tex_problems": qn,
