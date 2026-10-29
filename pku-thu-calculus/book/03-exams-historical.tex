@@ -1610,6 +1610,79 @@ $T_{2N}=\sum_{n=1}^{2N}u_n$。
 \]
 这里“交错级数”采用其正项大小为 $u_n>0$ 的通常定义。
 
+% SOURCE-ID THU-2008-HCB-FINAL-A-F01b | source JPG 0017, original fill 1(2)
+\begin{paperbox}{填空 1（2）}
+讨论反常积分
+\[
+\int_{10}^{+\infty}\frac{dx}
+{x^p(\ln x)^q(\ln\ln x)^r}
+\]
+的敛散性，其中 $p,q,r\in\mathbb R$。
+\end{paperbox}
+\ans 因下限 $10>e$，分母对任意实参数均正且连续，
+只需考察无穷远端。置 $t=\ln x$，$dx=e^t\,dt$，得
+\[
+\int_{\ln10}^{\infty}
+ e^{(1-p)t}t^{-q}(\ln t)^{-r}\,dt.
+\]
+若 $p>1$，指数衰减压倒任意对数幂与多项式，故收敛；
+若 $p<1$，指数增长使积分发散。
+$p=1$ 时变为
+$\int_{\ln10}^{\infty}t^{-q}(\ln t)^{-r}dt$：
+$q>1$ 收敛、$q<1$ 发散；$q=1$ 再置 $s=\ln t$，
+化为 $\int^{\infty}s^{-r}ds$，当且仅当 $r>1$ 收敛。
+所以收敛条件是
+\[
+\boxed{p>1\quad\text{或}\quad
+(p=1,\ q>1)\quad\text{或}\quad
+(p=q=1,\ r>1).}
+\]
+
+% SOURCE-ID THU-2008-HCB-FINAL-A-F01c | source JPG 0017, original fill 1(3)
+\begin{paperbox}{填空 1（3）}
+设 $A_n=\{k\in\mathbb Z^+:k<n,\ \gcd(k,n)=1\}$，
+$\varphi(n)=|A_n|$ 为 Euler 函数。求
+$\displaystyle\lim_{n\to\infty}\sqrt[n]{\varphi(n)}$。
+\end{paperbox}
+\ans 由 Euler 乘积公式，$n=\prod_{p^a\parallel n}p^a$ 时
+\[
+\varphi(n)=\prod_{p^a\parallel n}p^{a-1}(p-1).
+\]
+对于奇素数 $p\ge3$，有 $p-1\ge\sqrt p$，且
+$p^{a-1}\ge p^{(a-1)/2}$，故
+$p^{a-1}(p-1)\ge\sqrt{p^a}$。
+对素数 $2$，$2^{a-1}\ge\sqrt{2^a/2}$。
+因此所有 $n\ge2$ 均满足
+\[
+\sqrt{\frac n2}\le\varphi(n)\le n.
+\]
+开 $n$ 次方并取极限，
+\[
+1\leftarrow\left(\frac n2\right)^{1/(2n)}
+\le\sqrt[n]{\varphi(n)}\le n^{1/n}\to1,
+\]
+故 $\boxed{\lim_{n\to\infty}\sqrt[n]{\varphi(n)}=1}$。
+
+% SOURCE-ID THU-2008-HCB-FINAL-A-F01d | source JPG 0017, original fill 1(4)
+\begin{paperbox}{填空 1（4）}
+写出函数 $f$ 在闭区间 $[a,b]$ 上 Riemann 可积的
+$\varepsilon$--$\delta$ 定义（用任意分割及任意标签的 Riemann 和叙述）。
+\end{paperbox}
+\ans 存在实数 $I$，使得
+\[
+\boxed{\begin{aligned}
+&\forall\varepsilon>0\ \exists\delta>0,\
+\forall P:\ a=x_0<x_1<\cdots<x_m=b,\\
+&\forall\,\xi_i\in[x_{i-1},x_i]\ (1\le i\le m),\\
+&\quad\max_i(x_i-x_{i-1})<\delta
+\Longrightarrow
+\left|\sum_{i=1}^{m}f(\xi_i)(x_i-x_{i-1})-I\right|<\varepsilon.
+\end{aligned}}
+\]
+此时 $I=\int_a^bf(x)\,dx$。
+定义中的 $\delta$ 仅依赖 $\varepsilon$，并须对
+\textbf{所有}足够细的分割与全部标签选取成立。
+
 % SOURCE-ID THU-2008-HCB-FINAL-A-MC01 | source JPG 0017, original choice 2(1)
 \begin{paperbox}{选择 2（1）}
 若 $\sum_{n=1}^{\infty}u_n$ 绝对收敛，$\sum_{n=1}^{\infty}v_n$
@@ -1654,6 +1727,25 @@ x^2-1,&0<x\le\pi
 \boxed{\frac{\pi^2-1+2}{2}=\frac{\pi^2+1}{2}}.
 \]
 这里不能直接代入 $f(\pi)=\pi^2-1$。
+
+% SOURCE-ID THU-2008-HCB-FINAL-A-TF01 | source JPG 0017, original true/false 3(1)
+\begin{paperbox}{判断 3（1）}
+判断：若 $f$ 分别在 $[a,b]$ 与 $[b,c]$ 上一致连续
+（$a<b<c$），则 $f$ 在 $[a,c]$ 上也一致连续。
+\end{paperbox}
+\ans \textbf{正确。}
+由于两区间上分别一致连续，所以分别连续，且在公共端点
+$b$ 的函数值相同；由此 $f$ 在整个闭区间 $[a,c]$ 连续。
+按 Heine--Cantor 定理，紧区间上的连续函数一致连续。
+亦可直接给出 $\varepsilon$--$\delta$ 论证：
+对 $\varepsilon/2$ 分别选取两区间的一致连续模量
+$\delta_1,\delta_2$，令 $\delta=\min(\delta_1,\delta_2)$。
+若 $x\le b\le y$ 且 $|x-y|<\delta$，则
+$|x-b|,|y-b|<\delta$，故
+\[
+|f(x)-f(y)|\le|f(x)-f(b)|+|f(b)-f(y)|<\varepsilon.
+\]
+同一区间内的两点直接使用相应 $\delta_i$ 即可。
 
 \section{证明、级数与 Fourier 展开（已辨认题目）}
 
