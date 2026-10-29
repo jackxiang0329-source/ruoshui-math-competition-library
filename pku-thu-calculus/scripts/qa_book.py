@@ -502,6 +502,23 @@ with (root / "exams" / "2007-2026" / "leads.csv").open(encoding="utf-8", newline
 assert len(_new_2007_lead) == 1
 assert _new_2007_lead[0]["status"].endswith("no_latex_completion")
 
+# A second public course-materials repository has several 2006--2012 source copies.
+# Distinguish validated file existence, duplicate scan, and an actually transcribed exam.
+with (root / "exams" / "2007-2026" / "leads.csv").open(encoding="utf-8", newline="") as fh:
+    _all_leads = list(csv.DictReader(fh))
+assert len(_all_leads) == 26, "THU archival lead inventory changed; inspect before updating counts"
+assert len({r["url"] for r in _all_leads}) == len(_all_leads), "Duplicate archival lead URL"
+assert sum("INVALID_2BYTE_NOT_PDF" in r["status"] for r in _all_leads) == 1
+assert sum("all22_questions_match_existing_2008cohort_A1final_NO_NEW_PAPER" in r["status"]
+           for r in _all_leads) == 1, "2009-01-09 A1 answer scans are not another 2009-cohort paper"
+assert sum("2008_01_11_higher_calculus_B_not_A1_untranscribed" in r["status"]
+           for r in _all_leads) == 1, "2008 High Calculus B finals must not be confused with calculus A1"
+assert len([r for r in _all_leads if
+            r["status"].startswith("pdf_magic_checked_")]) == 6, "Historical independently located PDFs changed"
+assert "2009年1月9日" in tex and "高等微积分B" in tex
+assert "本章同一场考试的答案扫描存档" in tex
+
+
 assert "二十九份完整数学重述" not in tex and "三十九份完整数学重述" in tex
 
 
