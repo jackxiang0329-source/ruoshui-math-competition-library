@@ -534,7 +534,7 @@ assert _new_2007_lead[0]["status"].endswith("no_latex_completion")
 # Distinguish validated file existence, duplicate scan, and an actually transcribed exam.
 with (root / "exams" / "2007-2026" / "leads.csv").open(encoding="utf-8", newline="") as fh:
     _all_leads = list(csv.DictReader(fh))
-assert len(_all_leads) == 26, "THU archival lead inventory changed; inspect before updating counts"
+assert len(_all_leads) == 33, "THU archival lead inventory changed; 7 distinct round-2 source leads were added"
 assert len({(r["school"], r["year"], r["course"], r["exam_type"], r["url"]) for r in _all_leads}) == len(_all_leads), "Duplicate archival source record"
 # Four previous leads legitimately share the same non-file-level information portal.
 assert sum("daxuedao.zscampus.com/information-library" in r["url"] for r in _all_leads) == 4
