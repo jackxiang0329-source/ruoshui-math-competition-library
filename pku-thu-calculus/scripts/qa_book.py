@@ -1234,6 +1234,53 @@ assert "函数示意图（按原题补画）" in _p2013
 assert r"\begin{tikzpicture}" in _p2013 and r"\end{tikzpicture}" in _p2013
 assert "x=0$ 有定义" in _p2013
 
+
+# Round 21: 2016/2018 THU A(1) midterms: 42 PDF-page-tagged solved parts.
+for _label, _prefix, _year in (
+    (r"\label{paper:thu2016-a1mid}", "THU-2016-A1-MID-FOLK-", 2016),
+    (r"\label{paper:thu-2018a1mid}", "THU-2018-A1-MID-FOLK-", 2018),
+):
+    _chapter = _single_paper_after_label(tex, _label)
+    _lines = [ln for ln in _chapter.splitlines()
+              if ln.startswith("% ") and _prefix in ln and "SOURCE-ID" in ln]
+    assert len(_lines) == 21 and _chapter.count(r"\begin{paperbox}") == 21
+    assert len(re.findall(r"\\ans\b", _chapter)) == 21
+    _ids = [re.search(re.escape(_prefix) + r"(?:F|Q|P)\d{2}", ln).group(0)
+            for ln in _lines]
+    assert len(set(_ids)) == 21
+    for _line, _id in zip(_lines, _ids):
+        _part = _id.removeprefix(_prefix)
+        if _year == 2016:
+            _p = 17 if _part.startswith("F") or _part in ("Q01", "Q02") else 18
+            if _part == "Q03":
+                assert "printed_p=17-18" in _line
+                assert "pdf_physical_p=18-19" in _line
+                continue
+        else:
+            _p = 20 if _part.startswith("P") else 19
+        assert f"printed_p={_p}" in _line, _id
+        assert f"pdf_physical_p={_p+1}" in _line, _id
+    for _line in _lines:
+        assert all(_tag in _line for _tag in (
+            "source_semantic_qa=pass", "math_first_qa=pass",
+            "independent_second_pass=needs-review", "xelatex_pdf=needs-review"))
+_thu18 = _single_paper_after_label(tex, r"\label{paper:thu-2018a1mid}")
+_thu16 = _single_paper_after_label(tex, r"\label{paper:thu2016-a1mid}")
+_topic1 = (root / "book" / "01-topics-foundations.tex").read_text(encoding="utf-8")
+_correct_q = r"\frac{xe^{(1-x)t}+x^{2t}}{e^{(1-x)t}+x^{2t+1}}"
+assert _correct_q in _thu18 and _correct_q in _topic1
+assert r"\frac{xe^{(1-x)t}+x^2t}" not in _thu18
+assert r"\frac{xe^{(1-x)t}+x^2t}" not in _topic1
+assert r"1/x,&x>1" in _thu18 and r"1/x,&x>1" in _topic1
+assert r"设 $f\in C^2[0,1]$" not in _thu18
+assert "严格单调" in _thu16 and "原汇编参考答案勘误" in _thu16
+_audit21 = json.loads((root / "meta" / "source_audit_2026-10-29.json").read_text(encoding="utf-8"))["round21_pdf_source_qc_42"]
+assert len(_audit21["items"]) == 42
+assert len(set(x["source_id"] for x in _audit21["items"])) == 42
+assert all(x["final_status"] == "needs-review" for x in _audit21["items"])
+assert len([x for x in items if x.get("pdf_source_qc_2026_10_29", {}).get("round") == "round21_pdf_source_qc_42"]) == 41
+assert any(x.get("duplicate_of_source_id") == "THU-2016-A1-MID-FOLK-F05" for x in _audit21["items"])
+
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
 
