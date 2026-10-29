@@ -425,6 +425,11 @@ for _year, _paper, _fill, _comp, _proof in (
 assert all(f"THU-2008-CALC-MID-FOLK-Q{k:02d}" in _2008 for k in range(1,6))
 assert all(f"THU-2010-CALC-MID-FOLK-Q{k:02d}" in _2010 for k in range(1,5))
 assert all(f"THU-2008-CALC-MID-FOLK-P{k:02d}" in _2008 for k in range(1,3))
+# Cross-check the 2012 A(2) F01 correction in both topic and paper parts.
+assert r"\\lim_{\\substack{x\\to0" not in tex, "unexpected double-escaped LaTeX"
+assert tex.count(r"\\displaystyle\\lim_{\\substack{x\\to0") == 0
+assert tex.count(r"\displaystyle\lim_{\substack{x\to0") == 2, "2012 A2 F01 question must be corrected twice"
+assert "x\\to+\\infty,y\\to+\\infty" not in tex, "old wrong double-infinite limit remains"
 assert "THU-2010-CALC-MID-FOLK-P01" in _2010
 assert "THU-2010-CALC-MID-FOLK-P02a" in _2010 and "THU-2010-CALC-MID-FOLK-P02b" in _2010
 
