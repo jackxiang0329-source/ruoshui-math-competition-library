@@ -1542,3 +1542,25 @@ for _year,_label,_n in ((2007,r"\label{paper:thu2007-a1mid}",21),(2008,r"\label{
 assert "在 $t=2k\\pi$ 为尖点" in tex
 print("PASS: round27 43 exam boxes / 17 second math checks / 42 metadata records")
 
+
+# Round28: 47 existing THU A(2) midterm source IDs, no duplicate additions.
+_a28=json.loads((root/"meta"/"source_audit_2026-10-29.json").read_text(encoding="utf-8"))["round28_pdf_source_qc_47"]
+assert _a28["new_paperbox_count"]==0 and len(_a28["items"])==47
+assert len({e["source_id"] for e in _a28["items"]})==47
+assert sum(e["cohort_year"]==2010 for e in _a28["items"])==24
+assert sum(e["cohort_year"]==2011 for e in _a28["items"])==23
+assert sum(e["independent_second_pass"]=="pass" for e in _a28["items"])==16
+assert all(e["source_semantic_qa"]=="pass" and e["mathematical_first_pass"]=="pass" and e["xelatex_pdf"]=="needs-review" for e in _a28["items"])
+for _y,_label,_n in ((2010,r"\label{paper:thu-2010a2mid}",24),(2011,r"\label{paper:thu-2011a2mid}",23)):
+    _part=_single_paper_after_label(tex,_label)
+    assert _part.count(r"\begin{paperbox}")==_n
+    assert len(re.findall(r"\\ans\b",_part))==_n
+    for _e in (e for e in _a28["items"] if e["cohort_year"]==_y):
+        _found=[ln for ln in _part.splitlines() if ln.startswith("% SOURCE-ID "+_e["source_id"]+" |")]
+        assert len(_found)==1,(_e["source_id"],len(_found))
+        assert f'printed_p={_e["printed_page"]}' in _found[0]
+        assert f'pdf_physical_p={_e["pdf_physical_page"]}' in _found[0]
+        assert "independent_second_pass="+_e["independent_second_pass"] in _found[0]
+assert "分母符号冲突”判断不成立" in tex
+assert "额外说明其必要性（不属于原题要求）" in tex
+print("PASS: round28 47 THU A2 source-linked parts / 16 symbolic checks")
