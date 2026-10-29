@@ -709,6 +709,13 @@ assert "并画出其图像" in _thu_2006_a1mid, "Original 2006 midterm Q3 also r
 assert _thu_2006_a1mid.count(r"\begin{axis}") == 2, "Odd/even-n representative graphs lost"
 assert "原参考答案校勘" in _thu_2006_a1mid and "(x-2)(x+1)" in _thu_2006_a1mid, "2006 source-answer denominator erratum lost"
 
+# 2008 A1 midterm Q3 also requires a curve sketch in the printed source.
+_thu_2008_a1mid = _single_paper_after_label(tex, r"\label{paper:thu2008-a1mid}")
+assert _thu_2008_a1mid.count(r"\begin{paperbox}") == 22
+assert "并画出该函数曲线的草图" in _thu_2008_a1mid
+assert _thu_2008_a1mid.count(r"\begin{axis}") >= 1, "2008 graph sketch was not typeset"
+
+
 
 # All 18 displayed groups of the unverified 2024–2025 THU A(1) online reprint
 # have exactly one independently explained paperbox in the canonical book.
