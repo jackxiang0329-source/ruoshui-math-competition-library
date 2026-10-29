@@ -41,13 +41,13 @@ assert all(p["assignment_url"].endswith(f"/HW{i}.pdf") and
 assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert r"\chapter{资料与引用}" in tex, "aggregate source appendix was dropped"
-assert tex.count(r"\begin{paperbox}") == 896, "forty-two collated paper sections contain 896 worked answers"
+assert tex.count(r"\begin{paperbox}") == 909, "forty-three collated paper chapters contain 909 worked answers"
 
-# All 42 collated papers must provide one solution/proof for every printed paperbox.
+# All 43 collated papers must provide one solution/proof for every printed paperbox.
 # 2023 and 2024 legacy sections use \noindent\textbf{解/证明} rather than \ans.
 _full_paper_text = body.split(r"\part{历年试卷", 1)[1].split(r"\part{查卷说明", 1)[0]
 _paper_offsets = [m.start() for m in re.finditer(r"\\chapter\{", _full_paper_text)]
-assert len(_paper_offsets) == 42, "unexpected number of complete-paper chapters"
+assert len(_paper_offsets) == 43, "unexpected number of complete-paper chapters"
 for _i, _st in enumerate(_paper_offsets):
     _en = _paper_offsets[_i + 1] if _i + 1 < len(_paper_offsets) else len(_full_paper_text)
     _seg = _full_paper_text[_st:_en]
@@ -71,7 +71,7 @@ assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
 assert len(set(x["record_id"] for x in items)) == n, "duplicate record IDs"
-assert len(chapters) == 57 and len(set(chapters)) == 57, "duplicate or missing chapter heading"
+assert len(chapters) == 58 and len(set(chapters)) == 58, "duplicate or missing chapter heading"
 assert sum(x["source_id"] == "PKU-2017-HW03-Q05" for x in items) == 1
 assert sum(x["source_id"] == "PKU-2017-HW06-Q03" for x in items) == 1
 assert all(x.get("chapter") and x.get("source_status") and x.get("source_id") for x in items)
@@ -480,11 +480,13 @@ assert "二十九份完整数学重述" not in tex and "三十九份完整数学
 # Round 6: public PKU faculty-posted source scans, 2021 midterm and final.
 _pku_mid_st = body.index(r"\chapter{北京大学 2021—2022 学年高等数学 A 期中（2021 年 11 月 9 日）}")
 _pku_fin_st = body.index(r"\chapter{北京大学 2021—2022 学年高等数学 A 期末（2021 年 12 月 30 日）}")
+_pku_2025upper_st = body.index(r"\chapter{北京大学 2025 年《高等数学 A（上）》期末 · 第三方参考解答版}")
 _pku_2025_st = body.index(r"\chapter{北京大学 2024—2025 学年高等数学 A（下）期末 · 第三方整理版}")
 _pku_end_st = body.index(r"\part{查卷说明与资料汇总}")
-assert _first_2023 < _pku_mid_st < _pku_fin_st < _pku_2025_st < _pku_end_st
+assert _first_2023 < _pku_mid_st < _pku_fin_st < _pku_2025upper_st < _pku_2025_st < _pku_end_st
 _pku_mid = body[_pku_mid_st:_pku_fin_st]
-_pku_fin = body[_pku_fin_st:_pku_2025_st]
+_pku_fin = body[_pku_fin_st:_pku_2025upper_st]
+_pku_2025upper = body[_pku_2025upper_st:_pku_2025_st]
 _pku_2025 = body[_pku_2025_st:_pku_end_st]
 assert _pku_mid.count(r"\begin{paperbox}") == _pku_mid.count(r"\ans") == 15
 assert _pku_fin.count(r"\begin{paperbox}") == _pku_fin.count(r"\ans") == 13
@@ -498,6 +500,12 @@ for _prefix, _seg, _keys in (
 ):
     assert all(_seg.count("SOURCE-ID "+_prefix+k) == 1 for k in _keys), "PKU exam part missing"
     assert len(re.findall(r"% SOURCE-ID "+re.escape(_prefix), _seg)) == len(_keys)
+# Third-party 2025 PKU Advanced Mathematics A(upper) final: 9 web groups / 13 worked subparts.
+assert _pku_2025upper.count(r"\begin{paperbox}") == _pku_2025upper.count(r"\ans") == 13
+assert all(_pku_2025upper.count("SOURCE-ID PKU-2025-A1-FINAL-RECALL-"+k) == 1 for k in
+           ["Q01","Q02","Q03","Q04","Q05a","Q05b","Q05c","Q06","Q07a","Q07b","Q07c","Q08","Q09"])
+assert _pku_2025upper.count("third-party online source https://kmath.cn/math/papername.aspx?paperid=1739") == 13
+assert "原校方试卷尚未认证" in _pku_2025upper
 # Third-party 2024-2025 PKU A(lower) final: 9 display groups, 15 solved components.
 assert _pku_2025.count(r"\begin{paperbox}") == _pku_2025.count(r"\ans") == 15
 assert all(_pku_2025.count("SOURCE-ID PKU-2025-A2-FINAL-" + _k) == 1 for _k in
@@ -638,7 +646,7 @@ for _id, _chapter in _topic_moves.items():
     _segment = body[_start:min(_ends)] if _ends else body[_start:]
     assert _record_id in _segment, (_record_id, "TeX placement")
 assert "2025 年夏" in tex
-assert tex.count(r"\begin{paperbox}") == 896
+assert tex.count(r"\begin{paperbox}") == 909
 
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
