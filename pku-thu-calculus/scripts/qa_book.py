@@ -42,7 +42,7 @@ assert all(p["assignment_url"].endswith(f"/HW{i}.pdf") and
 assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert r"\chapter{资料与引用}" in tex, "aggregate source appendix was dropped"
-assert tex.count(r"\begin{paperbox}") == 1374, "66 physical archive source chapters (incl contest/review), 1374 worked parts"
+assert tex.count(r"\begin{paperbox}") == 1415, "68 physical archive source chapters (incl contest/review), 1415 worked parts"
 
 # 2022-04-16 Tsinghua calculus A(2) B variant: scanned paper, 22 derived parts.
 _thu2022B_marker = r"\label{paper:thu2022-a2mid-B-20220416}"
@@ -227,6 +227,40 @@ assert all(f"THU-2021-0610-REVIEW-Q0{i}{suffix}" in _rev for i in (6,7) for suff
 assert "不是任何一年的清华期中或期末考试卷" in _rev
 assert "2021年6月10日" in _rev
 
+
+# 2008-06-17 Tsinghua Calculus II A historical dated original: 6 numbered
+# fill-ins with two split doubles, 7 long questions split where pedagogical
+# subparts are meaningful: 18 boxes, 18 derived answers, 18 source IDs.
+# Undated A2 final "appendix 2" is NOT authenticated as a formal exam:
+# 15 fills + four calculations with Q4 split + proof 1 and proof 2 split =
+# 23 boxes, 23 answers, 23 source IDs. It must not be conflated with 2014
+# A-variant sample (which starts with changed-integration-order exercise).
+_two_oct29_papers = (
+    ("paper:thu2008-june17-calculusII-A", "THU-2008-JUN-CALC2A-", 18),
+    ("paper:thu-undated-a2-final-appendix-reference-13to16", "THU-UNDATED-A2-APPENDIX-", 23),
+)
+for _tag, _prefix, _cnt in _two_oct29_papers:
+    _needle = r"\label{" + _tag + "}"
+    assert tex.count(_needle) == 1, f"{_tag}: duplicate or missing source"
+    _ch = tex.split(_needle,1)[1].split(r"\chapter{",1)[0]
+    assert _ch.count(r"\begin{paperbox}") == _cnt, f"{_tag}: box count"
+    assert len(re.findall(r"\\ans\b",_ch)) == _cnt, f"{_tag}: answer count"
+    assert len(re.findall(r"% SOURCE-ID " + _prefix,_ch)) == _cnt, f"{_tag}: source-ID count"
+_p2008=tex.split(r"\label{paper:thu2008-june17-calculusII-A}",1)[1].split(r"\chapter{",1)[0]
+assert all(f"THU-2008-JUN-CALC2A-F{i:02d}" in _p2008 for i in (1,2,3,6))
+assert all(f"THU-2008-JUN-CALC2A-F{i:02d}{sub}" in _p2008 for i in (4,5) for sub in ("I","II"))
+assert all(f"THU-2008-JUN-CALC2A-Q{i}" in _p2008 for i in (7,11,12,13))
+assert all(f"THU-2008-JUN-CALC2A-Q{i}{sub}" in _p2008 for i in (8,9,10) for sub in ("I","II"))
+assert "2008年6月17日" in _p2008
+_a2appendix=tex.split(r"\label{paper:thu-undated-a2-final-appendix-reference-13to16}",1)[1].split(r"\chapter{",1)[0]
+assert all(f"THU-UNDATED-A2-APPENDIX-F{i:02d}" in _a2appendix for i in range(1,16))
+assert all(f"THU-UNDATED-A2-APPENDIX-Q{i:02d}" in _a2appendix for i in (1,2,3))
+assert all(f"THU-UNDATED-A2-APPENDIX-Q04{sub}" in _a2appendix for sub in ("I","II"))
+assert "THU-UNDATED-A2-APPENDIX-P01" in _a2appendix
+assert all(f"THU-UNDATED-A2-APPENDIX-P02{sub}" in _a2appendix for sub in ("I","II"))
+assert "原附录勘误" in _a2appendix
+assert "卷面无明确考试年份" in _a2appendix
+
 # Batch 2 newly entered 2017 autumn A(1) final is distinct from Jan 2017.
 assert tex.count("SOURCE-ID THU-2017FALL-A1-FINAL-") == 22, \
     "2017 autumn A(1) final must retain 22 stable source references"
@@ -239,7 +273,7 @@ assert r"\label{paper:thu-2017fall-a1final-answer}" in tex, \
 # 2023 and 2024 legacy sections use \noindent\textbf{解/证明} rather than \ans.
 _full_paper_text = body.split(r"\part{历年试卷", 1)[1].split(r"\part{查卷说明", 1)[0]
 _paper_offsets = [m.start() for m in re.finditer(r"\\chapter\{", _full_paper_text)]
-assert len(_paper_offsets) == 66, "expected 66 exam, contest, sample and auxiliary review chapters"
+assert len(_paper_offsets) == 68, "expected 68 exam, contest, sample and auxiliary review chapters"
 for _i, _st in enumerate(_paper_offsets):
     _en = _paper_offsets[_i + 1] if _i + 1 < len(_paper_offsets) else len(_full_paper_text)
     _seg = _full_paper_text[_st:_en]
@@ -263,7 +297,7 @@ assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
 assert len(set(x["record_id"] for x in items)) == n, "duplicate record IDs"
-assert len(chapters) == 81 and len(set(chapters)) == 69, "duplicate or missing chapter heading"
+assert len(chapters) == 83 and len(set(chapters)) == 69, "duplicate or missing chapter heading"
 assert sum(x["source_id"] == "PKU-2017-HW03-Q05" for x in items) == 1
 assert sum(x["source_id"] == "PKU-2017-HW06-Q03" for x in items) == 1
 assert all(x.get("chapter") and x.get("source_status") and x.get("source_id") for x in items)
@@ -1048,7 +1082,7 @@ assert all(_thu_2024_a1.count("THU-2024-A1-FINAL-KMATH1398-" + ("F" + str(k).zfi
 assert all(_thu_2024_a1.count("THU-2024-A1-FINAL-KMATH1398-" + ("Q" + str(k).zfill(2))) == 1 for k in range(1,9))
 assert "第三方" in _thu_2024_a1 and "未经清华大学校方原卷认证" in _thu_2024_a1
 assert "2025 年夏" in tex
-assert tex.count(r"\begin{paperbox}") == 1374
+assert tex.count(r"\begin{paperbox}") == 1415
 
 # Undated online paper: its 2025-12-18 posting is not evidence of exam year.
 _undated_label = r"\label{paper:thu-a1final-kmath2216-undated}"
