@@ -507,7 +507,9 @@ assert _new_2007_lead[0]["status"].endswith("no_latex_completion")
 with (root / "exams" / "2007-2026" / "leads.csv").open(encoding="utf-8", newline="") as fh:
     _all_leads = list(csv.DictReader(fh))
 assert len(_all_leads) == 26, "THU archival lead inventory changed; inspect before updating counts"
-assert len({r["url"] for r in _all_leads}) == len(_all_leads), "Duplicate archival lead URL"
+assert len({(r["school"], r["year"], r["course"], r["exam_type"], r["url"]) for r in _all_leads}) == len(_all_leads), "Duplicate archival source record"
+# Four previous leads legitimately share the same non-file-level information portal.
+assert sum("daxuedao.zscampus.com/information-library" in r["url"] for r in _all_leads) == 4
 assert sum("INVALID_2BYTE_NOT_PDF" in r["status"] for r in _all_leads) == 1
 assert sum("all22_questions_match_existing_2008cohort_A1final_NO_NEW_PAPER" in r["status"]
            for r in _all_leads) == 1, "2009-01-09 A1 answer scans are not another 2009-cohort paper"
