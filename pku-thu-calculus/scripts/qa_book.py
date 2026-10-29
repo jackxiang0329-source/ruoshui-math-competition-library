@@ -715,6 +715,15 @@ assert _thu_2008_a1mid.count(r"\begin{paperbox}") == 22
 assert "并画出该函数曲线的草图" in _thu_2008_a1mid
 assert _thu_2008_a1mid.count(r"\begin{axis}") >= 1, "2008 graph sketch was not typeset"
 
+# Restore omitted figures in two more printed historical calculus exams.
+_thu_2010_a1mid = _single_paper_after_label(tex, r"\label{paper:thu2010-a1mid}")
+assert "并画出 $y=f(x)$ 的图像示意图" in _thu_2010_a1mid
+assert _thu_2010_a1mid.count(r"\begin{axis}") >= 1
+_thu_2011_a1mid = _single_paper_after_label(tex, r"\label{paper:thu2011-a1mid}")
+assert "并画出函数图像的草图" in _thu_2011_a1mid
+assert _thu_2011_a1mid.count(r"\begin{axis}") >= 1
+
+
 
 
 # All 18 displayed groups of the unverified 2024–2025 THU A(1) online reprint
