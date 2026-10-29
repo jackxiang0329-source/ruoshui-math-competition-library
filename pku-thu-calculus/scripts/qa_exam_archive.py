@@ -53,13 +53,20 @@ for p in practice:
     assert rec["official_exam"] is False
     assert rec["chapter"] == p["chapter"]
 
-assert len(re.findall(r"\\chapter\{", tex)) == 13
 body = tex.split(r"\begin{document}", 1)[1].split(r"\end{document}", 1)[0]
-qn = len(re.findall(r"\\begin\{taskbox\}|\\problem\{HW", body))
-an = len(re.findall(r"\\ans\b|\\solution\b", body))
-assert qn == an == len(items), (qn, an, len(items))
+topic = body.split(r"\part{专题习题与证明}", 1)[1].split(r"\part{历年试卷", 1)[0]
+papers = body.split(r"\part{历年试卷", 1)[1].split(r"\part{查卷说明", 1)[0]
+assert len(re.findall(r"\chapter\{", topic)) == 13, "topic chapter count"
+qn = len(re.findall(r"\begin\{taskbox\}|\problem\{HW", topic))
+an = len(re.findall(r"\ans\b|\solution\b", topic))
+assert qn == an == len(items) == 1500, (qn, an, len(items))
+paper_chapters = len(re.findall(r"\chapter\{", papers))
+paper_boxes = len(re.findall(r"\begin\{paperbox\}", papers))
+assert (paper_chapters, paper_boxes) == (41, 881), (paper_chapters, paper_boxes)
 print(json.dumps({
     "metadata_problems": len(items),
+    "paper_chapters": paper_chapters,
+    "worked_paper_parts": paper_boxes,
     "tex_problems": qn,
     "tex_solutions": an,
     "historical_source_records": len(catalog),
