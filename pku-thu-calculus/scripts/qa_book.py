@@ -41,13 +41,13 @@ assert all(p["assignment_url"].endswith(f"/HW{i}.pdf") and
 assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert r"\chapter{资料与引用}" in tex, "aggregate source appendix was dropped"
-assert tex.count(r"\begin{paperbox}") == 625, "twenty-nine complete paper sections contain 625 worked parts"
+assert tex.count(r"\begin{paperbox}") == 736, "thirty-four complete paper sections contain 736 worked parts"
 
 # All 29 collated papers must provide one solution/proof for every printed paperbox.
 # 2023 and 2024 legacy sections use \noindent\textbf{解/证明} rather than \ans.
 _full_paper_text = body.split(r"\part{历年试卷", 1)[1].split(r"\part{查卷说明", 1)[0]
 _paper_offsets = [m.start() for m in re.finditer(r"\\chapter\{", _full_paper_text)]
-assert len(_paper_offsets) == 29, "unexpected number of complete-paper chapters"
+assert len(_paper_offsets) == 34, "unexpected number of complete-paper chapters"
 for _i, _st in enumerate(_paper_offsets):
     _en = _paper_offsets[_i + 1] if _i + 1 < len(_paper_offsets) else len(_full_paper_text)
     _seg = _full_paper_text[_st:_en]
@@ -71,7 +71,7 @@ assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
 assert len(set(x["record_id"] for x in items)) == n, "duplicate record IDs"
-assert len(chapters) == 44 and len(set(chapters)) == 44, "duplicate or missing chapter heading"
+assert len(chapters) == 49 and len(set(chapters)) == 49, "duplicate or missing chapter heading"
 assert sum(x["source_id"] == "PKU-2017-HW03-Q05" for x in items) == 1
 assert sum(x["source_id"] == "PKU-2017-HW06-Q03" for x in items) == 1
 assert all(x.get("chapter") and x.get("source_status") and x.get("source_id") for x in items)
@@ -373,6 +373,7 @@ _first_2006a2mid = body.index(r"\chapter{清华 2006 级多元微积分期中（
 _first_2006a2final = body.index(r"\chapter{清华 2006 级多元微积分期末（2007 年 6 月）}")
 _first_2007 = body.index(r"\chapter{清华 2007 年一元微积分期中考试（11 月）}")
 _first_2008 = body.index(r"\chapter{清华 2008 年一元微积分期中考试（11 月 7 日）}")
+_first_2008a1final = body.index(r"\chapter{清华 2008 级一元微积分期末（2009 年 1 月 9 日）}")
 _first_2008a2mid = body.index(r"\chapter{清华 2008 级多元微积分期中（2009 年 4 月）}")
 _first_2008a2final = body.index(r"\chapter{清华 2008 级多元微积分期末（2009 年 6 月）}")
 _first_2009a1final = body.index(r"\chapter{清华 2009 级一元微积分期末（年份待核）}")
@@ -384,23 +385,28 @@ _first_2010a2mid = body.index(r"\chapter{清华 2010 级微积分 A(2) 期中（
 _first_2010a2final = body.index(r"\chapter{清华 2010 级微积分 A(2) 期末（2011 年 6 月）}")
 _first_2011a1mid = body.index(r"\chapter{清华 2011 级微积分 A(1) 期中（11 月 12 日）}")
 _first_2012a2mid = body.index(r"\chapter{清华 2012 级微积分 A(2) 期中（2013 年 4 月）}")
+_first_2012a2final = body.index(r"\chapter{清华 2012 级微积分 A(2) 期末（2013 年 6 月）}")
 _first_2013a1mid = body.index(r"\chapter{清华 2013 级微积分 A(1) 期中（11 月 17 日）}")
 _first_2013a1final = body.index(r"\chapter{清华 2013 级微积分 A(1) 期末（2014 年 1 月 8 日）}")
+_first_2013a2mid = body.index(r"\chapter{清华 2013 级微积分 A(2) 期中（2014 年 4 月）}")
 _first_2015a1mid = body.index(r"\chapter{清华 2015 级微积分 A(1) 期中（11 月 15 日）}")
 _first_2016a1mid = body.index(r"\chapter{清华 2016 级微积分 A(1) 期中（11 月 13 日）}")
+_first_2016a1final = body.index(r"\chapter{清华 2016 级微积分 A(1) 期末（2017 年 1 月 11 日）}")
+_first_2018a1mid = body.index(r"\chapter{清华 2018 级微积分 A(1) 期中（11 月 17 日）}")
 _first_2018a2mid = body.index(r"\chapter{清华 2018 级微积分 A(2) 期中（2019 年 4 月）}")
 _first_2020 = body.index(r"\chapter{清华 2020 年《高等微积分 1》期末（12 月 30 日）}")
 _first_2021 = body.index(r"\chapter{清华 2021 年《微积分 A(1)》期中 A 卷整理}")
 _first_2021final = body.index(r"\chapter{清华 2021—2022 学年《微积分 A(1)》期末 · 第三方整理版}")
 _first_2022 = body.index(r"\chapter{清华 2022 年《微积分 A(2)》期末整理卷}")
 _first_2023 = body.index(r"\chapter{清华微积分 A(2) · 2023 学年期末}")
-assert _first_2005a2final < _first_2006a1final < _first_2006a2mid < _first_2006a2final < _first_2007 < _first_2008 < _first_2008a2mid < _first_2008a2final < _first_2009a1final < _first_2009a2mid < _first_2009a2final < _first_2010 < _first_2010a1final < _first_2010a2mid < _first_2010a2final < _first_2011a1mid < _first_2012a2mid < _first_2013a1mid < _first_2013a1final < _first_2015a1mid < _first_2016a1mid < _first_2018a2mid < _first_2020 < _first_2021 < _first_2021final < _first_2022 < _first_2023, "full source-paper sections are not ordered by cohort"
+assert _first_2005a2final < _first_2006a1final < _first_2006a2mid < _first_2006a2final < _first_2007 < _first_2008 < _first_2008a1final < _first_2008a2mid < _first_2008a2final < _first_2009a1final < _first_2009a2mid < _first_2009a2final < _first_2010 < _first_2010a1final < _first_2010a2mid < _first_2010a2final < _first_2011a1mid < _first_2012a2mid < _first_2012a2final < _first_2013a1mid < _first_2013a1final < _first_2013a2mid < _first_2015a1mid < _first_2016a1mid < _first_2016a1final < _first_2018a1mid < _first_2018a2mid < _first_2020 < _first_2021 < _first_2021final < _first_2022 < _first_2023, "full source-paper sections are not ordered by cohort"
 _paper_2005a2final = body[_first_2005a2final:_first_2006a1final]
 _paper_2006a1final = body[_first_2006a1final:_first_2006a2mid]
 _paper_2006a2mid = body[_first_2006a2mid:_first_2006a2final]
 _paper_2006a2final = body[_first_2006a2final:_first_2007]
 _2007 = body[_first_2007:_first_2008]
-_2008 = body[_first_2008:_first_2008a2mid]
+_2008 = body[_first_2008:_first_2008a1final]
+_paper_2008a1final = body[_first_2008a1final:_first_2008a2mid]
 _paper_2008a2mid = body[_first_2008a2mid:_first_2008a2final]
 _paper_2008a2final = body[_first_2008a2final:_first_2009a1final]
 _paper_2009a1final = body[_first_2009a1final:_first_2009a2mid]
@@ -411,16 +417,35 @@ _paper_2010a1final = body[_first_2010a1final:_first_2010a2mid]
 _paper_2010a2mid = body[_first_2010a2mid:_first_2010a2final]
 _paper_2010a2final = body[_first_2010a2final:_first_2011a1mid]
 _paper_2011a1mid = body[_first_2011a1mid:_first_2012a2mid]
-_paper_2012a2mid = body[_first_2012a2mid:_first_2013a1mid]
+_paper_2012a2mid = body[_first_2012a2mid:_first_2012a2final]
+_paper_2012a2final = body[_first_2012a2final:_first_2013a1mid]
 _paper_2013a1mid = body[_first_2013a1mid:_first_2013a1final]
-_paper_2013a1final = body[_first_2013a1final:_first_2015a1mid]
+_paper_2013a1final = body[_first_2013a1final:_first_2013a2mid]
+_paper_2013a2mid = body[_first_2013a2mid:_first_2015a1mid]
 _paper_2015a1mid = body[_first_2015a1mid:_first_2016a1mid]
-_paper_2016a1mid = body[_first_2016a1mid:_first_2018a2mid]
+_paper_2016a1mid = body[_first_2016a1mid:_first_2016a1final]
+_paper_2016a1final = body[_first_2016a1final:_first_2018a1mid]
+_paper_2018a1mid = body[_first_2018a1mid:_first_2018a2mid]
 _paper_2018a2mid = body[_first_2018a2mid:_first_2020]
 _2020 = body[_first_2020:_first_2021]
 _2021 = body[_first_2021:_first_2021final]
 _2021final = body[_first_2021final:_first_2022]
 _2022 = body[_first_2022:_first_2023]
+# Round 4/6: each source paper must have 15 ordered original fills and all solved subdivisions.
+for _slug, _seg, _n, _q, _p, _src in (
+    ("2008a1final", _paper_2008a1final, 22, 5, 2, "THU-2008-CALC-FINAL-FOLK-"),
+    ("2012a2final", _paper_2012a2final, 23, 4, 4, "THU-2012-A2-FINAL-FOLK-"),
+    ("2013a2mid", _paper_2013a2mid, 24, 6, 3, "THU-2013-A2-MID-FOLK-"),
+    ("2016a1final", _paper_2016a1final, 21, 4, 2, "THU-2016-CALC-FINAL-FOLK-"),
+    ("2018a1mid", _paper_2018a1mid, 21, 4, 2, "THU-2018-A1-MID-FOLK-"),
+):
+    assert _seg.count(r"\begin{paperbox}") == _seg.count(r"\ans") == _n, (_slug, "incomplete worked paper")
+    assert all(_src + f"F{k:02d}" in _seg for k in range(1, 16)), (_slug, "missing original F number")
+    assert len(re.findall(r"\\begin\{paperbox\}\{填空 ", _seg)) == 15, (_slug, "fill count")
+    assert len(re.findall(r"\\begin\{paperbox\}\{计算 ", _seg)) == _q, (_slug, "calculation part count")
+    assert len(re.findall(r"\\begin\{paperbox\}\{证明 ", _seg)) == _p, (_slug, "proof part count")
+assert tex.count("round4 independent new solution") == 5, "five independently supplied missing fills required"
+
 assert _paper_2005a2final.count(r"\begin{paperbox}") == 21, "2005a2final problems missing"
 assert _paper_2005a2final.count(r"\ans") == 21, "2005a2final worked solutions missing"
 assert all("THU-2005-MULTI-FINAL-FOLK-" + x in _paper_2005a2final for x in ["F01","F02","F03a","F03b","F04a","F04b","F05","F06","F07","F08","F09","F10","F11","F12","Q01","Q02","Q03","Q04","P01","P02a","P02b"]), "2005a2final source IDs incomplete"
@@ -548,7 +573,7 @@ for _id, _chapter in _topic_moves.items():
     _segment = body[_start:min(_ends)] if _ends else body[_start:]
     assert _record_id in _segment, (_record_id, "TeX placement")
 assert "2025 年夏" in tex
-assert tex.count(r"\begin{paperbox}") == 625
+assert tex.count(r"\begin{paperbox}") == 736
 
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
