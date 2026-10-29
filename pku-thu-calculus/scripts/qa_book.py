@@ -41,7 +41,7 @@ assert all(p["assignment_url"].endswith(f"/HW{i}.pdf") and
 assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert r"\chapter{资料与引用}" in tex, "aggregate source appendix was dropped"
-assert tex.count(r"\begin{paperbox}") == 120, "six collated papers must contain 120 solved subparts"
+assert tex.count(r"\begin{paperbox}") == 141, "seven collated papers must contain 141 worked parts"
 assert tex.count(r"\part{") == 3, "three book parts required"
 assert tex.count(r"\section{本章原创强化题}") == 13, "original task regrouping incomplete"
 
@@ -50,7 +50,7 @@ assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
 assert len(set(x["record_id"] for x in items)) == n, "duplicate record IDs"
-assert len(chapters) == 21 and len(set(chapters)) == 21, "duplicate or missing chapter heading"
+assert len(chapters) == 22 and len(set(chapters)) == 22, "duplicate or missing chapter heading"
 assert sum(x["source_id"] == "PKU-2017-HW03-Q05" for x in items) == 1
 assert sum(x["source_id"] == "PKU-2017-HW06-Q03" for x in items) == 1
 assert all(x.get("chapter") and x.get("source_status") and x.get("source_id") for x in items)
@@ -320,21 +320,30 @@ assert not re.search(r"\\begin\{taskbox\}\{清华2020《高等微积分1》期�
 
 
 
-# 2020, 2021, and 2022 source-paper mathematical restatements, in exam order.
+# 2020–2022 source-paper mathematical restatements, in exam order.
 # Reprinted earlier topic-body solutions are not added to the 1500 independently numbered archive items.
 assert r"\label{paper:thu2020-hc1}" in tex
 assert r"\label{paper:thu2021-a1mid}" in tex
+assert r"\label{paper:thu2021-a1final-reprint}" in tex
 assert r"\label{paper:thu2022-a2}" in tex
 _first_2020 = body.index(r"\chapter{清华 2020 年")
 _first_2021 = body.index(r"\chapter{清华 2021 年")
+_first_2021final = body.index(r"\chapter{清华 2021—2022 学年")
 _first_2022 = body.index(r"\chapter{清华 2022 年")
 _first_2023 = body.index(r"\chapter{清华微积分 A(2) · 2023 学年期末}")
-assert _first_2020 < _first_2021 < _first_2022 < _first_2023, "Exam chapters must be chronological"
+assert _first_2020 < _first_2021 < _first_2021final < _first_2022 < _first_2023, "Exam chapters must be chronological"
 _2020 = body[_first_2020:_first_2021]
-_2021 = body[_first_2021:_first_2022]
+_2021 = body[_first_2021:_first_2021final]
+_2021final = body[_first_2021final:_first_2022]
 _2022 = body[_first_2022:_first_2023]
 assert _2020.count(r"\begin{paperbox}") == 16, "2020 HC1 Q1--Q7 incomplete"
 assert _2021.count(r"\begin{paperbox}") == 19, "2021 A1 A midterm F01--F10 and Q11--Q17 incomplete"
+assert _2021final.count(r"\begin{paperbox}") == 21, "2021 A1 final reprint must contain 10 filling, 7 problems and bonus"
+assert all(f"THU-2021-A1-FINAL-REPRINT-{_key}" in _2021final for _key in (
+    [f"F{i:02d}" for i in range(1,11)] +
+    ["Q11","Q12","Q13","Q14a","Q14b","Q15","Q16a","Q16b","Q17a","Q17b","BONUS"]
+)), "2021 A1 final source item missing"
+
 for _key in ([f"F{i:02d}" for i in range(1, 11)] +
              ["Q11", "Q12", "Q13", "Q14", "Q15", "Q16a", "Q16b", "Q17a", "Q17b"]):
     assert f"THU-2021-VA1-MID-A-{_key}" in _2021, (_key, "2021 exam item missing")
@@ -371,7 +380,7 @@ for _id, _chapter in _topic_moves.items():
     _segment = body[_start:min(_ends)] if _ends else body[_start:]
     assert _record_id in _segment, (_record_id, "TeX placement")
 assert "2025 年夏" in tex
-assert tex.count(r"\begin{paperbox}") == 120
+assert tex.count(r"\begin{paperbox}") == 141
 
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
