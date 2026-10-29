@@ -41,7 +41,7 @@ assert all(p["assignment_url"].endswith(f"/HW{i}.pdf") and
 assert all(p["transcription"] == "not_started" for p in pairs), \
     "Source status must only change after individual PDF verification"
 assert r"\chapter{资料与引用}" in tex, "aggregate source appendix was dropped"
-assert tex.count(r"\begin{paperbox}") == 162, "eight collated papers must contain 162 worked parts"
+assert tex.count(r"\begin{paperbox}") == 206, "ten collated papers must contain 206 worked parts"
 # One volume only: the 2007 exam must exist as a full chapter in the canonical book.
 _2007_begin = r"\chapter{清华 2007 年一元微积分期中考试（11 月）}"
 assert tex.count(_2007_begin) == 1, "2007 exam chapter must be included once"
@@ -57,7 +57,7 @@ assert num_problems + num_boxes == num_answers == n, (
     num_problems, num_boxes, num_answers, n
 )
 assert len(set(x["record_id"] for x in items)) == n, "duplicate record IDs"
-assert len(chapters) == 23 and len(set(chapters)) == 23, "duplicate or missing chapter heading"
+assert len(chapters) == 25 and len(set(chapters)) == 25, "duplicate or missing chapter heading"
 assert sum(x["source_id"] == "PKU-2017-HW03-Q05" for x in items) == 1
 assert sum(x["source_id"] == "PKU-2017-HW06-Q03" for x in items) == 1
 assert all(x.get("chapter") and x.get("source_status") and x.get("source_id") for x in items)
@@ -354,19 +354,40 @@ assert r"\label{paper:thu2021-a1mid}" in tex
 assert r"\label{paper:thu2021-a1final-reprint}" in tex
 assert r"\label{paper:thu2022-a2}" in tex
 _first_2007 = body.index(r"\chapter{清华 2007 年")
+_first_2008 = body.index(r"\chapter{清华 2008 年")
+_first_2010 = body.index(r"\chapter{清华 2010 年")
 _first_2020 = body.index(r"\chapter{清华 2020 年")
 _first_2021 = body.index(r"\chapter{清华 2021 年")
 _first_2021final = body.index(r"\chapter{清华 2021—2022 学年")
 _first_2022 = body.index(r"\chapter{清华 2022 年")
 _first_2023 = body.index(r"\chapter{清华微积分 A(2) · 2023 学年期末}")
-assert _first_2007 < _first_2020 < _first_2021 < _first_2021final < _first_2022 < _first_2023, "Exam chapters must be chronological"
-_2007 = body[_first_2007:_first_2020]
+assert _first_2007 < _first_2008 < _first_2010 < _first_2020 < _first_2021 < _first_2021final < _first_2022 < _first_2023, "Exam chapters must be chronological"
+_2007 = body[_first_2007:_first_2008]
+_2008 = body[_first_2008:_first_2010]
+_2010 = body[_first_2010:_first_2020]
 _2020 = body[_first_2020:_first_2021]
 _2021 = body[_first_2021:_first_2021final]
 _2021final = body[_first_2021final:_first_2022]
 _2022 = body[_first_2022:_first_2023]
 assert _2007.count(r"\begin{paperbox}") == 21, "2007 A1 midterm must include 21 fully solved exam questions"
 assert _2007.count(r"\ans") == 21, "2007 A1 midterm answers missing"
+for _year, _paper, _fill, _comp, _proof in (
+    (2008, _2008, 15, 5, 2),
+    (2010, _2010, 15, 4, 3),
+):
+    assert _paper.count(r"\begin{paperbox}") == 22, (_year, "missing complete source problem")
+    assert _paper.count(r"\ans") == 22, (_year, "missing full independent solution")
+    assert len(re.findall(r"\\begin\{paperbox\}\{填空 \d+\}", _paper)) == _fill
+    assert len(re.findall(r"\\begin\{paperbox\}\{计算 \d+\}", _paper)) == _comp
+    assert len(re.findall(r"\\begin\{paperbox\}\{证明 ", _paper)) == _proof
+    assert all(f"THU-{_year}-CALC-MID-FOLK-F{k:02d}" in _paper for k in range(1,16))
+assert all(f"THU-2008-CALC-MID-FOLK-Q{k:02d}" in _2008 for k in range(1,6))
+assert all(f"THU-2010-CALC-MID-FOLK-Q{k:02d}" in _2010 for k in range(1,5))
+assert all(f"THU-2008-CALC-MID-FOLK-P{k:02d}" in _2008 for k in range(1,3))
+assert "THU-2010-CALC-MID-FOLK-P01" in _2010
+assert "THU-2010-CALC-MID-FOLK-P02a" in _2010 and "THU-2010-CALC-MID-FOLK-P02b" in _2010
+
+
 assert _2020.count(r"\begin{paperbox}") == 16, "2020 HC1 Q1--Q7 incomplete"
 assert _2021.count(r"\begin{paperbox}") == 19, "2021 A1 A midterm F01--F10 and Q11--Q17 incomplete"
 assert _2021final.count(r"\begin{paperbox}") == 21, "2021 A1 final reprint must contain 10 filling, 7 problems and bonus"
@@ -411,7 +432,7 @@ for _id, _chapter in _topic_moves.items():
     _segment = body[_start:min(_ends)] if _ends else body[_start:]
     assert _record_id in _segment, (_record_id, "TeX placement")
 assert "2025 年夏" in tex
-assert tex.count(r"\begin{paperbox}") == 162
+assert tex.count(r"\begin{paperbox}") == 206
 
 print(f"PASS: {n} exercises, {num_answers} solutions, {len(chapters)} chapters "
       + ("[source]" if args.source_only else "[PDF]"))
