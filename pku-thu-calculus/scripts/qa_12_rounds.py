@@ -24,7 +24,33 @@ def count_exams():
                for s in [(PROJECT / 'book' / n).read_text(encoding='utf8')])
 
 
+def check_unified_topic_numbering():
+    """Count both topic macros in actual source order; never taskbox-only."""
+    files = (('01-topics-foundations.tex', 808, 73),
+             ('02-topics-advanced.tex', 692, 7))
+    ordinal, problem_slots = 0, []
+    for name, expected_total, expected_problem in files:
+        source = (PROJECT / 'book' / name).read_text(encoding='utf8')
+        matches = list(re.finditer(r'\\problem\{|\\begin\{taskbox\}\{', source))
+        assert len(matches) == expected_total, f'{name}: topic count changed'
+        count_problem = 0
+        for match in matches:
+            ordinal += 1
+            if match.group() == r'\problem{':
+                count_problem += 1
+                problem_slots.append(ordinal)
+        assert count_problem == expected_problem, f'{name}: mixed macro count changed'
+    # The first-file homework macros are 73; only the seven interleaved
+    # second-file macro positions are fixed anchors for the QA index.
+    assert problem_slots[-7:] == [862, 990, 1386, 1387, 1485, 1486, 1487], (
+        'advanced topics mixed-macro position drift; remap QA slots before acceptance'
+    )
+    assert ordinal == 1500
+    return problem_slots
+
+
 def main():
+    check_unified_topic_numbering()
     d = json.loads((PROJECT / 'meta' / 'qa_12_rounds_2026-10-30.json').read_text(encoding='utf8'))
     assert count_topics() == d['scope']['topical_slots'] == 1500
     assert count_exams() == d['scope']['exam_slots'] == 1531
@@ -89,6 +115,12 @@ def main():
         reports.append(f'{key}: {len(block)}/{row["count"]}')
     assert offset == len(extra), 'QA entries outside current round or out of order'
     assert len({r['slot'] for r in records}) == len(records)
+    actual_defects = ('T1110', 'T1200', 'T1218', 'T1436')
+    by_slot = {r['slot']: r for r in records}
+    assert all(by_slot[k]['qa'] == 'original-question-fail' for k in actual_defects), (
+        'historical taskbox-only indexing has returned: original question defects shifted'
+    )
+    assert by_slot['E1435']['qa'] == 'archive-question-incomplete-geometric-side'
     print(f'PASS: 12 disjoint batches, 3031 slots; round 1: '
           f'{passes} math pass, {errors} source failures, {pending} pending; '
           + '; '.join(reports) + '. This is NOT final math or source acceptance.')
