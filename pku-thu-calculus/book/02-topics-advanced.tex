@@ -3809,9 +3809,13 @@ z_{xy}=\varphi' z_x^2+\varphi z_{xx}.\]
 \begin{taskbox}{清华2008级多元微积分期中·含参数被积函数的 Leibniz 求导（F14）}
 设 $F(y)=\int_y^{y^2}\frac{\sin(y^2x)}x\,dx$，求 $F'(y)$。
 \end{taskbox}
-\ans Leibniz 法则给出两端点项 $2\sin(y^4)/y-\sin(y^3)/y$，内部项
-\[2y\int_y^{y^2}\cos(y^2x)dx=\frac2y[\sin(y^4)-\sin(y^3)].\]
-故 $\boxed{F'(y)=[4\sin(y^4)-3\sin(y^3)]/y}$。
+\ans \textbf{先说明定义域。}当 $y\ne0$ 时，原式被积函数沿积分区间连续（在必要时可将 $\sin(y^2x)/x$ 在 $x=0$ 作可去奇点延拓）。令 $u=y^2x$，可写为
+\[F(y)=\int_{y^3}^{y^4}\frac{\sin u}{u}\,du,\qquad y\ne0,\]
+其中 $\sin u/u$ 在 $u=0$ 处取连续延拓值 $1$。利用变上、下限求导得到
+\[\boxed{F'(y)=\frac{4\sin(y^4)-3\sin(y^3)}{y}}\qquad(y\ne0).\]
+\textbf{若另约定 $F(0)=0$，}则上式的变限积分对所有实数 $y$ 有意义，且由
+\[|F(y)|\le |y^4-y^3|=O(|y|^3)\quad(y\to0)\]
+得 $F'(0)=\lim_{y\to0}F(y)/y=0$，所以这时完整分段答案还应列出 $\boxed{F'(0)=0}$。原题在 $y=0$ 处被积核的形式 $0/0$ 未直接定义；上述零点结论\emph{依赖这一自然连续延拓约定}，不应无条件视作原题明确给定的函数值。
 
 
 
