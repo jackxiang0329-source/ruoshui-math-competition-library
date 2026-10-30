@@ -1618,9 +1618,9 @@ assert _a30["new_paperbox_count"]==0 and len(_a30["items"])==43
 assert len({e["source_id"] for e in _a30["items"]})==43
 assert sum(e["cohort_year"]==2006 for e in _a30["items"])==22
 assert sum(e["cohort_year"]==2008 for e in _a30["items"])==21
-assert sum(e["mathematical_first_pass"]=="pass" for e in _a30["items"])==41
+assert sum(e["mathematical_first_pass"]=="pass" for e in _a30["items"])==39
 assert sum(e["mathematical_first_pass"]=="fail" for e in _a30["items"])==1
-assert sum(e["mathematical_first_pass"]=="needs-review" for e in _a30["items"])==1
+assert sum(e["mathematical_first_pass"]=="needs-review" for e in _a30["items"])==3
 assert sum(e["independent_second_pass"]=="pass" for e in _a30["items"])==21
 assert len(_a30["second_pass_symbolic_ids"])==21
 assert all(e["source_semantic_qa"]=="pass" and e["final_status"]=="needs-review" and e["xelatex_pdf"]=="needs-review" for e in _a30["items"])
@@ -1641,4 +1641,4 @@ assert r"设 $f(x,y,z)$ 存在连续偏导数" in tex
 assert r"$1/2\le x\le1$" in tex and "原卷瑕疵" in tex
 assert "原卷条件缺陷" in tex
 assert "参考答案给出 $1$" in tex
-print("PASS: round30 43 existing THU A2 midterm parts; 41 math pass, 1 fail, 1 review; 21 symbolic checks")
+print("PASS: round30 43 existing THU A2 midterm parts; 39 math pass, 1 fail, 3 review; 21 symbolic checks")
