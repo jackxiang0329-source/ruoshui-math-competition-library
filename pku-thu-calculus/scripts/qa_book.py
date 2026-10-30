@@ -1610,3 +1610,35 @@ assert "民间汇编参考答案勘误" in _p2013
 assert "同一题" in _p2013 or "数学命题相同" in _p2013
 assert _a29["items"][24]["source_reference_qa"]=="fail"
 print("PASS: round29 48 source-linked existing exam parts / 47 math first-pass / 1 invalid source theorem / 30 symbolic checks")
+
+
+# Round 30: 2006/2008 THU A(2) midterms, source-fidelity and conditional-theorem guards.
+_a30=json.loads((root/"meta"/"source_audit_2026-10-29.json").read_text(encoding="utf-8"))["round30_pdf_source_qc_43"]
+assert _a30["new_paperbox_count"]==0 and len(_a30["items"])==43
+assert len({e["source_id"] for e in _a30["items"]})==43
+assert sum(e["cohort_year"]==2006 for e in _a30["items"])==22
+assert sum(e["cohort_year"]==2008 for e in _a30["items"])==21
+assert sum(e["mathematical_first_pass"]=="pass" for e in _a30["items"])==41
+assert sum(e["mathematical_first_pass"]=="fail" for e in _a30["items"])==1
+assert sum(e["mathematical_first_pass"]=="needs-review" for e in _a30["items"])==1
+assert sum(e["independent_second_pass"]=="pass" for e in _a30["items"])==21
+assert len(_a30["second_pass_symbolic_ids"])==21
+assert all(e["source_semantic_qa"]=="pass" and e["final_status"]=="needs-review" and e["xelatex_pdf"]=="needs-review" for e in _a30["items"])
+assert all(e["pdf_physical_page"]==e["printed_page"]+1 for e in _a30["items"])
+assert all(e["source_id"] in tex for e in _a30["items"])
+for _e in _a30["items"]:
+    _id=_e["source_id"]
+    _lines=[ln for ln in tex.splitlines() if ln.startswith("% SOURCE-ID "+_id+" |")]
+    assert len(_lines)==1,(_id,len(_lines))
+    _ln=_lines[0]
+    assert "source_semantic_qa=pass" in _ln
+    assert "math_first_qa="+_e["mathematical_first_pass"] in _ln
+    assert "independent_second_pass="+_e["independent_second_pass"] in _ln
+    _printed="-".join(map(str,_e.get("printed_pages",[_e["printed_page"]])))
+    _physical="-".join(map(str,_e.get("pdf_physical_pages",[_e["pdf_physical_page"]])))
+    assert "printed_p="+_printed in _ln and "pdf_physical_p="+_physical in _ln
+assert r"设 $f(x,y,z)$ 存在连续偏导数" in tex
+assert r"$1/2\le x\le1$" in tex and "原卷瑕疵" in tex
+assert "原卷条件缺陷" in tex
+assert "参考答案给出 $1$" in tex
+print("PASS: round30 43 existing THU A2 midterm parts; 41 math pass, 1 fail, 1 review; 21 symbolic checks")
