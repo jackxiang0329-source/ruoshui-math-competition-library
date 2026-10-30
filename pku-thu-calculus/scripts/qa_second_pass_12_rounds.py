@@ -75,8 +75,8 @@ def main() -> None:
     start = block.index(r'\hyperlink{QT1_3}{\textbf{选择 3}}')
     end = block.index(r'\hyperlink{QT1_4}{\textbf{选择 4}}', start)
     e3 = block[start:end]
-    assert r'\boxed{\mathrm C,\mathrm D}' in e3
-    assert '强迫数列为常数列' in e3
+    assert r'\boxed{\mathrm A,\mathrm C,\mathrm D}' in e3
+    assert '倍增分段法' in e3 and '强迫常数列' in e3
     print('PASS: second-pass QA ledger covers '
           f'{len(entries)}/3031 mathematics rechecks, with 12 disjoint plans; '
           'source/PDF acceptance remains independent.')
