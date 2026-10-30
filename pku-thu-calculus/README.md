@@ -1,3 +1,9 @@
+## 2026-10-30｜QA28：24个新题槽独立验算，累计965/3031
+
+从QA27的941个唯一题槽接续，实际核读24组原生LaTeX题面及归档解答，独立复算原12轮各1专题、1试卷，共新增**24个历史未复核唯一题槽**，累计**965/3031**，剩余**2066**。数学结论24项与归档吻合；10槽跨源精确同文候选、1槽明确原创训练，学校原卷PDF新打开0页，本批来源标记仍为needs-review。四份源TeX的Git blob SHA、3031题答结构与快照已核对，未改原书。未取得本次整书XeLaTeX成功编译凭证。见[逐题验算](docs/qa28_24_independent_math_review_2026-10-30.md)、[题答快照](meta/qa28_24_full_question_answer_snapshot_2026-10-30.json)、[JSON台账](meta/qa28_24_strict_math_checks_2026-10-30.json)、[结构守卫](scripts/qa28_incremental_guard.py)。
+
+---
+
 ## 2026-10-30｜QA27：24个新题槽独立验算，累计941/3031
 
 从QA26的917个唯一题槽接续，实际核读四份原生LaTeX及归档解析，12轮各1专题+1试卷，共新增**24个不重复的第三遍独立数学验算题槽**，累计 **941/3031**、剩余 **2090**。本批24项数学结论吻合；8槽跨源精确同文候选、4槽明确原创训练，不能计作不同校方真题。校方原卷PDF本轮重开0页，整书XeLaTeX编译未取得成功凭证。已实际执行3031题答结构计数、源Git blob SHA、历史918条/917唯一ID去重与题答快照原文对照；结构守卫脚本已归档但不代替数学证明。见[逐题验算](docs/qa27_24_independent_math_review_2026-10-30.md)、[完整题答快照](meta/qa27_24_full_question_answer_snapshot_2026-10-30.json)、[JSON台账](meta/qa27_24_strict_math_checks_2026-10-30.json)、[结构守卫](scripts/qa27_incremental_guard.py)。
