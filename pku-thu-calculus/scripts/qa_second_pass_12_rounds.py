@@ -45,10 +45,14 @@ def main() -> None:
 
     entries = d['entries']
     assert len({r['slot'] for r in entries}) == len(entries)
-    assert [r['slot'] for r in entries] == (
-        [f'T{i:04d}' for i in range(1,39)]
-        + [f'E{i:04d}' for i in range(1,21)]
-    ) if d['progress']['reviewed_slots'] == 58 else True
+    topic_slots = [r['slot'] for r in entries if r['slot'].startswith('T')]
+    exam_slots = [r['slot'] for r in entries if r['slot'].startswith('E')]
+    assert topic_slots == [f'T{i:04d}' for i in range(1,len(topic_slots)+1)], (
+        'Topic second-pass log must be a contiguous original-order prefix')
+    assert exam_slots == [f'E{i:04d}' for i in range(1,len(exam_slots)+1)], (
+        'Exam second-pass log must be a contiguous original-order prefix')
+    assert [r['slot'] for r in entries] == topic_slots + exam_slots
+    assert d['rounds'][0]['reviewed_math_slots'] == len(entries)
     assert d['progress']['reviewed_slots'] == len(entries)
     assert all(r['source_pdf_status'] != 'verified-official'
                for r in entries) if not d['progress']['official_pdf_pages_reopened'] else True
