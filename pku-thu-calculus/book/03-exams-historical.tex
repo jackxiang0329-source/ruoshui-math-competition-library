@@ -1956,17 +1956,27 @@ z_{xy}=\varphi' z_x^2+\varphi z_{xx}.\]
 仅给出球半径而不指定曲面块的面积时，不能得到固定数值；若取整个球面还会遇到分母在坐标平面为零的定义问题。
 
 \par\medskip\noindent\hyperlink{QT7_9}{\textbf{填空 9}}\quad
-\ans 记 $r^2=x^2+y^2$，$P=x(r^2)^\lambda/y$、$Q=-x^2(r^2)^\lambda/y^2$。由直接微分
-\[\partial_xQ-\partial_yP
-=-(1+2\lambda)\frac{x(r^2)^\lambda}{y^2}
--2\lambda\frac{x(x^2+y^2)(r^2)^{\lambda-1}}{y^2}
+\ans 记 $r^2=x^2+y^2>0$，则在 $y>0$ 上
+\[P=\frac{x(r^2)^\lambda}{y},\qquad Q=-\frac{x^2(r^2)^\lambda}{y^2}.\]
+分别求交叉偏导：
+\[
+P_y=-\frac{x(r^2)^\lambda}{y^2}
+     +2\lambda x(r^2)^{\lambda-1},\qquad
+Q_x=-\frac{2x(r^2)^\lambda}{y^2}
+     -\frac{2\lambda x^3(r^2)^{\lambda-1}}{y^2}.
 \]
-这一未完全合并形式不适于直接判断。重新逐项计算：
-\[P_y=-\frac{x(r^2)^\lambda}{y^2}+2\lambda x(r^2)^{\lambda-1},\quad
-Q_x=-\frac{2x(r^2)^\lambda}{y^2}-\frac{2\lambda x^3(r^2)^{\lambda-1}}{y^2}.\]
-因此
-\[Q_x-P_y=-(1+2\lambda)\frac{x(r^2)^\lambda}{y^2}.\]
-半平面单连通，故恰当当且仅当 $\boxed{\lambda=-1/2}$。
+故
+\[
+Q_x-P_y
+=-\frac{x(r^2)^\lambda}{y^2}
+-2\lambda x(r^2)^{\lambda-1}
+ \left(1+\frac{x^2}{y^2}\right)
+=-(1+2\lambda)\frac{x(r^2)^\lambda}{y^2}.
+\]
+由于 $y>0$、$r^2>0$，取任意 $x\ne0$ 可知旋度恒为零的必要条件
+是 $\lambda=-\tfrac12$；此时旋度确实恒为零。
+上半平面为凸的单连通区域，故该条件亦充分。
+答案为 $\boxed{\lambda=-\tfrac12}$。
 
 \par\medskip\noindent\hyperlink{QT7_10}{\textbf{填空 10}}\quad
 \ans 逐分量偏导得到
@@ -2008,10 +2018,20 @@ Q_x=-\frac{2x(r^2)^\lambda}{y^2}-\frac{2\lambda x^3(r^2)^{\lambda-1}}{y^2}.\]
 % THU 2009 multivariable final: independently checked source and orientation
 
 \par\medskip\noindent\hyperlink{QT7_17}{\textbf{计算 3}}\quad
-\ans 向上的面积向量为 $(-2x,-2y,1)dxdy$，投影区域 $D=\{r\le1\}$。所以积分
-\[\iint_D[-2y(2y+r^2)+r^2]dA
-=\iint_D(x^2-3y^2)dA,\]
-其中奇项 $-2yr^2$ 消失。用 $\int_Dx^2=\int_Dy^2=\pi/4$，结果为 $\boxed{-\pi/2}$。
+\ans 由 $z=x^2+y^2$ 和向上定向知有向面积向量为
+\[
+(-z_x,-z_y,1)\,dx\,dy=(-2x,-2y,1)\,dx\,dy.
+\]
+投影区域为单位圆盘 $D=\{x^2+y^2\le1\}$，设 $r^2=x^2+y^2$。
+由于 $dz\wedge dx$ 对应向量场的 $y$ 分量，
+\[
+I=\iint_D\bigl[(2y+r^2)(-2y)+r^2\bigr]\,dx\,dy
+=\iint_D(x^2-3y^2-2yr^2)\,dx\,dy.
+\]
+圆盘关于 $y=0$ 对称，$yr^2$ 关于 $y$ 为奇函数，
+故 $\iint_D yr^2\,dx\,dy=0$。由圆盘旋转对称性
+$\iint_D x^2\,dA=\iint_Dy^2\,dA=\pi/4$。
+因此 $\boxed{I=-\pi/2}$。
 
 \par\medskip\noindent\hyperlink{QT7_18}{\textbf{计算 4}}\quad
 \ans 由任意闭曲线积分为零及 Green 定理，可知对应形式闭合，故
