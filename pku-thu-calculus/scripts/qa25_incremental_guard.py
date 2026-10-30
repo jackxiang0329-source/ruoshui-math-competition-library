@@ -28,7 +28,7 @@ for f,(nq,na) in expected.items():
     t=b.decode("utf-8")
     topic=f.startswith(("01-","02-"))
     nquestions=len(re.findall(r"\\problem\{|\\begin\{taskbox\}\{",t)) if topic else len(re.findall(r"\\begin\{paperbox\}\{",t))
-    nanswers=len(re.findall(r"\\solution(?:\s|\)|\\ans(?:\s|\)",t)) if topic else len(re.findall(r"\\ans(?:\s|\)",t))
+    nanswers=len(re.findall(r"\\solution\b|\\ans\b",t)) if topic else len(re.findall(r"\\ans\b",t))
     assert (nquestions,nanswers)==(nq,na),(f,nquestions,nanswers)
     for p in snapshot["pairs"]:
         if p["source_file"]==f:

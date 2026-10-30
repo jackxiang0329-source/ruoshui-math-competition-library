@@ -23,7 +23,7 @@ for f,(nq,na) in expected.items():
     t=b.decode("utf-8")
     topic=f.startswith(("01-","02-"))
     nq2=len(re.findall(r"\\problem\{|\\begin\{taskbox\}\{",t)) if topic else len(re.findall(r"\\begin\{paperbox\}\{",t))
-    na2=len(re.findall(r"\\solution(?:\s|\)|\\ans(?:\s|\)",t)) if topic else len(re.findall(r"\\ans(?:\s|\)",t))
+    na2=len(re.findall(r"\\solution\b|\\ans\b",t)) if topic else len(re.findall(r"\\ans\b",t))
     assert (nq2,na2)==(nq,na)
     for p in s["pairs"]:
         if p["source_file"]==f:
