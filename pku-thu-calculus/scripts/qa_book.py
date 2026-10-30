@@ -1564,3 +1564,49 @@ for _y,_label,_n in ((2010,r"\label{paper:thu-2010a2mid}",24),(2011,r"\label{pap
 assert "分母符号冲突”判断不成立" in tex
 assert "额外说明其必要性（不属于原题要求）" in tex
 print("PASS: round28 47 THU A2 source-linked parts / 16 symbolic checks")
+
+
+# Round29: direct original anthology PDF pp45-48 (printed pp44-47).
+# 2012 P01 source is false as printed (one-sided inequality); 2013 F01
+# reference answer differentiates a different equation. Do not conceal either.
+_a29=json.loads((root/"meta"/"source_audit_2026-10-29.json").read_text(encoding="utf-8"))["round29_pdf_source_qc_48"]
+assert _a29["new_paperbox_count"]==0 and len(_a29["items"])==48
+assert len({e["source_id"] for e in _a29["items"]})==48
+assert sum(e["cohort_year"]==2012 for e in _a29["items"])==24
+assert sum(e["cohort_year"]==2013 for e in _a29["items"])==24
+assert sum(e["source_semantic_qa"]=="pass" for e in _a29["items"])==48
+assert sum(e["mathematical_first_pass"]=="pass" for e in _a29["items"])==47
+assert sum(e["mathematical_first_pass"]=="fail" for e in _a29["items"])==1
+assert sum(e["independent_second_pass"]=="pass" for e in _a29["items"])==30
+assert len(_a29["second_pass_symbolic_ids"])==30
+assert all(e["xelatex_pdf"]=="needs-review" and
+           e["verbatim_chinese_punctuation_qa"]=="needs-review" and
+           e["final_status"]=="needs-review" for e in _a29["items"])
+assert all(e["pdf_physical_page"]==e["printed_page"]+1 for e in _a29["items"])
+assert all(e["original_source"]=="THU-CALC-A-ANTHOLOGY-69P" for e in _a29["items"])
+assert all(e["source_id"] in tex for e in _a29["items"])
+assert [e["source_id"] for e in _a29["items"] if not e["record_ids"]]==["THU-2013-A2-MID-FOLK-F01"]
+assert len([e for e in _a29["items"] if e.get("same_math_as_source_id")])==1
+assert _a29["items"][21]["source_id"]=="THU-2012-A2-MID-FOLK-P01"
+assert _a29["items"][21]["original_theorem_validity"]=="fail"
+_p2012=_single_paper_after_label(tex,r"\label{paper:thu2012-a2mid}")
+_p2013=_single_paper_after_label(tex,r"\label{paper:thu-2013a2mid}")
+for _p,_year in ((_p2012,2012),(_p2013,2013)):
+    assert _p.count(r"\begin{paperbox}")==24
+    assert len(re.findall(r"\\ans\b",_p))==24
+    _sub=[e for e in _a29["items"] if e["cohort_year"]==_year]
+    for _e in _sub:
+        _lines=[ln for ln in _p.splitlines() if ln.startswith("% SOURCE-ID "+_e["source_id"]+" |")]
+        assert len(_lines)==1,(_e["source_id"],len(_lines))
+        _line=_lines[0]
+        assert f'printed_p={_e["printed_page"]}' in _line
+        assert f'pdf_physical_p={_e["pdf_physical_page"]}' in _line
+        assert "source_semantic_qa=pass" in _line
+        assert "math_first_qa="+_e["mathematical_first_pass"] in _line
+        assert "independent_second_pass="+_e["independent_second_pass"] in _line
+assert r"$[f(x,y)-\varphi(y)]\le\psi(x)$" in _p2012
+assert "原题命题不成立" in _p2012 and "反例" in _p2012
+assert "民间汇编参考答案勘误" in _p2013
+assert "同一题" in _p2013 or "数学命题相同" in _p2013
+assert _a29["items"][24]["source_reference_qa"]=="fail"
+print("PASS: round29 48 source-linked existing exam parts / 47 math first-pass / 1 invalid source theorem / 30 symbolic checks")
