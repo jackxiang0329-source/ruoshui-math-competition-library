@@ -53,27 +53,45 @@ def main():
                                         d['round01']['original_question_fail'],
                                         d['round01']['strict_pending'])
     extra = records[253:]
-    round2_allowed = ([f'T{i:04d}' for i in range(126, 251)]
-                      + [f'E{i:04d}' for i in range(129, 257)])
-    extra_slots = [r['slot'] for r in extra]
-    assert len(set(extra_slots)) == len(extra_slots), 'duplicate round 2 QA slot'
-    assert set(extra_slots) <= set(round2_allowed), 'QA entry outside round 2'
-    assert extra_slots == sorted(extra_slots, key=lambda s: (s[0] != 'T', int(s[1:])))
-    if 'round02' in d:
-        r2 = d['round02']
-        assert r2['covered_qa_rows'] == len(extra)
-        assert r2['independently_math_pass'] == sum(r['qa'].startswith('math-pass') for r in extra)
-        assert r2['original_question_fail'] == sum(r['qa'] == 'original-question-fail' for r in extra)
-        assert r2['strict_pending'] == d['rounds'][1]['count'] - len(extra)
-        assert all(r.get('source_semantic') for r in extra)
-        assert all(r.get('independent_math_check') for r in extra if r['qa'].startswith('math-pass'))
-    else:
-        assert not extra, 'round 2 entries without round02 summary'
+    offset = 0
+    reports = []
+    for i in range(2, 13):
+        row = d['rounds'][i - 1]
+        ta, tb = (int(v[1:]) for v in row['topic_slots'].split('-'))
+        ea, eb = (int(v[1:]) for v in row['exam_slots'].split('-'))
+        all_t = [f'T{k:04d}' for k in range(ta, tb + 1)]
+        all_e = [f'E{k:04d}' for k in range(ea, eb + 1)]
+        allowed = set(all_t + all_e)
+        block = []
+        while offset < len(extra) and extra[offset]['slot'] in allowed:
+            block.append(extra[offset])
+            offset += 1
+        key = f'round{i:02d}'
+        if key not in d:
+            assert not block, f'{key} rows without summary'
+            continue
+        m = d[key]
+        slots = [x['slot'] for x in block]
+        t_slots = [s for s in slots if s.startswith('T')]
+        e_slots = [s for s in slots if s.startswith('E')]
+        assert t_slots == all_t[:len(t_slots)], f'{key}: topic prefix/order'
+        assert e_slots == all_e[:len(e_slots)], f'{key}: exam prefix/order'
+        assert slots == t_slots + e_slots, f'{key}: topic before exams'
+        assert len(block) == m['covered_qa_rows'] <= row['count']
+        assert m['independently_math_pass'] == sum(
+            x['qa'].startswith('math-pass') for x in block)
+        assert m['original_question_fail'] == sum(
+            x['qa'] == 'original-question-fail' for x in block)
+        assert m['strict_pending'] == row['count'] - len(block)
+        assert all(x.get('source_semantic') for x in block)
+        assert all(x.get('independent_math_check') for x in block
+                   if x['qa'].startswith('math-pass'))
+        reports.append(f'{key}: {len(block)}/{row["count"]}')
+    assert offset == len(extra), 'QA entries outside current round or out of order'
     assert len({r['slot'] for r in records}) == len(records)
-    print(f'PASS: 12 disjoint batches, 3031 slots; round 1: {passes} math pass, '
-          f'{errors} source failures, {pending} pending; round 2: '
-          f'{len(extra)} indexed, {sum(r["qa"].startswith("math-pass") for r in extra)} math pass, '
-          f'{253-len(extra)} unreviewed. This is NOT final math or source acceptance.')
+    print(f'PASS: 12 disjoint batches, 3031 slots; round 1: '
+          f'{passes} math pass, {errors} source failures, {pending} pending; '
+          + '; '.join(reports) + '. This is NOT final math or source acceptance.')
 
 
 if __name__ == '__main__':
