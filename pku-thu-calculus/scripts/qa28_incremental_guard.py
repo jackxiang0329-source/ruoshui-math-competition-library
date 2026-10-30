@@ -26,7 +26,7 @@ for f,n in expected.items():
     sha=hashlib.sha1(b"blob "+str(len(b)).encode()+bytes([0])+b).hexdigest()
     assert sha==q["source_git_blob_sha"][f],(f,sha)
     t=b.decode("utf-8")
-    nq=len(re.findall(r"\\problem\\{|\\begin\\{taskbox\\}\\{",t)) if f.startswith(("01-","02-")) else len(re.findall(r"\\begin\\{paperbox\\}\\{",t))
+    nq=len(re.findall(r"\\problem\{|\\begin\{taskbox\}\{",t)) if f.startswith(("01-","02-")) else len(re.findall(r"\\begin\{paperbox\}\{",t))
     na=len(re.findall(r"\\solution\\b|\\ans\\b",t)) if f.startswith(("01-","02-")) else len(re.findall(r"\\ans\\b",t))
     assert (nq,na)==(n,n),(f,nq,na)
     for p in snap["pairs"]:
