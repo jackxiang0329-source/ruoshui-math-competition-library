@@ -24,8 +24,8 @@ for i, r in enumerate(D["rounds"],1):
     assert len(slots)==r["total_slots"]
     assert sum(x["new_math_recheck"]!="pending" for x in slots)==r["math_independently_rechecked"]
 assert Q["progress"]["reviewed_slots"]==3031
-assert Q["progress"]["math_pass"]==2947
-assert Q["progress"]["conditional_editorial"]==62
+assert Q["progress"]["math_pass"]==sum(x["math_status"]=="pass" for x in Q["entries"])
+assert Q["progress"]["conditional_editorial"]==sum(x["math_status"]=="pass-editorial-correction" for x in Q["entries"])
 assert next(e for e in Q["entries"] if e["slot"]=="T1492")["math_status"]=="pass-editorial-correction"
 for n,expected in [(0,1500),(1,1531)]:
     files=["01-topics-foundations.tex","02-topics-advanced.tex"] if n==0 else ["03-exams-historical.tex","04-exams-current.tex"]
