@@ -45,14 +45,33 @@ def main() -> None:
 
     entries = d['entries']
     assert len({r['slot'] for r in entries}) == len(entries)
-    topic_slots = [r['slot'] for r in entries if r['slot'].startswith('T')]
-    exam_slots = [r['slot'] for r in entries if r['slot'].startswith('E')]
-    assert topic_slots == [f'T{i:04d}' for i in range(1,len(topic_slots)+1)], (
-        'Topic second-pass log must be a contiguous original-order prefix')
-    assert exam_slots == [f'E{i:04d}' for i in range(1,len(exam_slots)+1)], (
-        'Exam second-pass log must be a contiguous original-order prefix')
-    assert [r['slot'] for r in entries] == topic_slots + exam_slots
-    assert d['rounds'][0]['reviewed_math_slots'] == len(entries)
+    seen_topics, seen_exams = [], []
+    offset = 0
+    total_reviewed = 0
+    for rnd in d['rounds']:
+        count = rnd.get('reviewed_math_slots', 0)
+        assert 0 <= count <= rnd['planned_count']
+        block = entries[offset:offset + count]
+        start_t, end_t = rnd['topics']
+        start_e, end_e = rnd['exams']
+        ts = [v['slot'] for v in block if v['slot'].startswith('T')]
+        es = [v['slot'] for v in block if v['slot'].startswith('E')]
+        assert [v['slot'] for v in block] == ts + es
+        assert ts == [f'T{i:04d}' for i in range(start_t, start_t + len(ts))]
+        assert es == [f'E{i:04d}' for i in range(start_e, start_e + len(es))]
+        assert len(ts) <= end_t-start_t+1 and len(es) <= end_e-start_e+1
+        assert count == len(ts) + len(es)
+        # Round N+1 may begin only after all planned slots in round N are registered.
+        if rnd['round'] > 1 and count:
+            assert all(x.get('reviewed_math_slots',0)==x['planned_count']
+                       for x in d['rounds'][:rnd['round']-1])
+        seen_topics.extend(ts)
+        seen_exams.extend(es)
+        offset += count
+        total_reviewed += count
+    assert offset == total_reviewed == len(entries)
+    assert len(set(seen_topics)) == len(seen_topics)
+    assert len(set(seen_exams)) == len(seen_exams)
     assert d['progress']['reviewed_slots'] == len(entries)
     assert all(r['source_pdf_status'] != 'verified-official'
                for r in entries) if not d['progress']['official_pdf_pages_reopened'] else True
@@ -70,6 +89,7 @@ def main() -> None:
     assert d['progress']['math_pass'] == statuses.count('pass')
     assert d['progress']['conditional_editorial'] == statuses.count('pass-editorial-correction')
     assert d['progress']['corrected_multiple_valid_choices'] == statuses.count('corrected-nonunique-option')
+    assert d['progress'].get('source_defects',0) == statuses.count('source-defect')
     assert d['snapshots']['topics_01_blob_sha'] == git_blob_sha(
         (BOOK / '01-topics-foundations.tex').read_bytes())
     assert d['snapshots']['exam_03_after_E0003_patch_blob_sha'] == git_blob_sha(
