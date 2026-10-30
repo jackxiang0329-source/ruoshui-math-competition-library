@@ -6,6 +6,8 @@
 
 **可核查QA：**43条来源语义首审`pass`；数学首审39`pass`、1`fail`、3`needs-review`；21个不同SOURCE-ID经SymPy独立代数复算通过，其余22条二审待核。逐字符标点、校方认证与整书XeLaTeX仍为`needs-review`。更新`book/03-exams-historical.tex`及对应专题TeX、`meta/source_audit_2026-10-29.json`的`round30_pdf_source_qc_43`、民间汇编manifest、QA脚本。大文件`meta/items.json`连接器返回空正文，未覆盖。累计仍为专题1500、卷内辅助1531、90章。
 
+**构建前置QA脚本修复：**检查发现`qa_exam_archive.py`仍把覆盖表断言为300行、目录只允许2007—2026数字年份、把卷内题解写死为1107，已与真实仓库数据不符。现按300个核心课程网格+1个独立T(3)记录、2005及undated独立来源、45个实际核心试卷条目和全部1531条卷内题解修正断言，未通过删题或修改统计凑数。此为源码静态一致性修订，GitHub Actions在runner_id=0且无steps的情况下仍失败，尚不能宣称运行了整套QA或XeLaTeX。
+
 ## 2026-10-29｜第29轮：2012、2013级 A(2) 期中48道原PDF来源与数学核对
 
 本轮直接读取原仓库最新 `main` 的 README、四份专题/试卷 TeX、两份来源 CSV、民间汇编 manifest、`meta/source_audit_2026-10-29.json`、`meta/items.json`（后者因连接器大小限制返回空文本，故不写回）及最新 CI；对照此前上传的 **69 物理页**《清华大学微积分 A 历年考试真题集.pdf》（SHA256 `a014ddb44ad20356ddbecd37b6071f180ab76e3118016110ed2d9be5a7591047`），逐题复核：
