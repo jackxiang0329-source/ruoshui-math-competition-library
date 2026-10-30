@@ -1,3 +1,9 @@
+## 2026-10-30｜QA29：24题槽第三遍独立复算，T0806原命题条件勘误
+
+接续QA28的965个唯一题槽，本批12轮各1专题+1试卷，逐题核读完整LaTeX题面、归档解析并独立复算**24个历史未验题槽**；累计**989/3031**，剩余**2042**。发现原创训练题T0806漏写$a<b$：当$a=b$时“零积分推出恒零”不成立，已在原书题面补条件并于解析留下反例与日期勘误。另T0606、E0491、E0811依赖前题，已独立复算但保留上下文依赖标记。本批8槽跨来源精确同文候选、1槽明确原创训练；原学校PDF新打开0页，来源认证均保留needs-review。已核对QA10—QA28历史966条/965唯一ID、四份原TeX共3031题答槽、源Git blob SHA与12轮分配。整书XeLaTeX成功编译未验收。详见[逐题报告](docs/qa29_24_independent_math_review_2026-10-30.md)、[完整题答与勘误快照](meta/qa29_24_full_question_answer_snapshot_2026-10-30.json)、[JSON台账](meta/qa29_24_strict_math_checks_2026-10-30.json)、[结构守卫](scripts/qa29_incremental_guard.py)。
+
+---
+
 ## 2026-10-30｜QA28：24个新题槽独立验算，累计965/3031
 
 从QA27的941个唯一题槽接续，实际核读24组原生LaTeX题面及归档解答，独立复算原12轮各1专题、1试卷，共新增**24个历史未复核唯一题槽**，累计**965/3031**，剩余**2066**。数学结论24项与归档吻合；10槽跨源精确同文候选、1槽明确原创训练，学校原卷PDF新打开0页，本批来源标记仍为needs-review。四份源TeX的Git blob SHA、3031题答结构与快照已核对，未改原书。未取得本次整书XeLaTeX成功编译凭证。见[逐题验算](docs/qa28_24_independent_math_review_2026-10-30.md)、[题答快照](meta/qa28_24_full_question_answer_snapshot_2026-10-30.json)、[JSON台账](meta/qa28_24_strict_math_checks_2026-10-30.json)、[结构守卫](scripts/qa28_incremental_guard.py)。
