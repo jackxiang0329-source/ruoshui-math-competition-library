@@ -1538,17 +1538,40 @@ $L(c+L)=c(1+L)$，即 $L^2=c$；由于 $L>0$，有 $\boxed{L=\sqrt c}$。
 \sqrt{7-\sqrt{7+\sqrt{7-\sqrt7}}},\ldots\]
 收敛，并求极限。
 \end{taskbox}
-\ans 设 $T_+(x)=\sqrt{7+x}$、$T_-(x)=\sqrt{7-x}$，取区间 $I=[0,3]$。两映射均把 $I$ 映入 $I$；并且在 $I$ 上对任意 $u,v$ 有
-\[|T_\pm(u)-T_\pm(v)|=\frac{|u-v|}{\sqrt{7\pm u}+\sqrt{7\pm v}}\le\frac{|u-v|}{4},\]
-因为平方根分母中各项至少为 $2$（$7-u\ge4$）。将逐层增加内端根式所得的两项作差，外侧的 $n-1$ 层映射均压缩距离至多 $4^{-(n-1)}$ 倍，而最里层差至多 $3$。所以相邻两项的差至多 $3\cdot4^{-(n-1)}$，级数 $\sum|a_{n+1}-a_n|$ 收敛，故 $\{a_n\}$ 是 Cauchy 序列。
-设极限 $L$；把最外两层分离，并按交替结构逐层应用同样收缩性，可知
-\[L=\sqrt{7-\sqrt{7+L}},\]
-于是 $7-L^2=\sqrt{7+L}$、$0\le L\le\sqrt7$，平方化得
-\[(7-L^2)^2=7+L,\quad
-(L-2)(L+3)(L^2-L-7)=0.\]
-在 $[0,\sqrt7]$ 中唯一可行根是 $L=2$，故 $\boxed{\lim a_n=2}$。
+\ans 记 $T_+(x)=\sqrt{7+x}$、$T_-(x)=\sqrt{7-x}$，取闭区间
+$I=[0,4]$。当 $x\in I$ 时，
+\[
+\sqrt7\le T_+(x)\le\sqrt{11}<4,\qquad
+\sqrt3\le T_-(x)\le\sqrt7<4,
+\]
+因此两个映射都把 $I$ 映入自身。对任意 $u,v\in I$，
+\[
+|T_\pm(u)-T_\pm(v)|
+=\frac{|u-v|}{\sqrt{7\pm u}+\sqrt{7\pm v}}
+\le\frac{|u-v|}{2\sqrt3}\le\frac{|u-v|}{3}.
+\]
+设题设各项依次为 $a_1,a_2,\ldots$。$a_{n+1}$ 与 $a_n$ 的嵌套式具有
+相同的最外侧 $n-1$ 层（符号依次为 $-,+,-,+,\ldots$）；内层所比较的
+两个数都在 $I$ 内，距离至多为 $4$。利用上面的压缩估计，
+\[
+|a_{n+1}-a_n|\le4\cdot3^{-(n-1)}.
+\]
+因右端对 $n\ge1$ 可求和，故 $\sum_{n\ge1}|a_{n+1}-a_n|<\infty$，
+即 $\{a_n\}$ 为 Cauchy 数列，存在极限 $L$。
 
-
+又直接从嵌套结构可见 $a_{n+2}=T_-\bigl(T_+(a_n)\bigr)$。
+利用连续性取极限，
+\[
+L=\sqrt{7-\sqrt{7+L}},\qquad 0\le L\le\sqrt7.
+\]
+于是 $7-L^2=\sqrt{7+L}$，从而
+\[
+(7-L^2)^2=7+L
+\quad\Longleftrightarrow\quad
+(L-2)(L+3)(L^2-L-7)=0.
+\]
+上述多项式在 $[0,\sqrt7]$ 中的唯一根为 $L=2$，
+且满足未平方前的等式。故 $\boxed{\lim_{n\to\infty}a_n=2}$。
 
 
 % PKUTHU-1312 | THU-A1-FINAL-SAMPLE-UNYEAR-F14 | third-party mirrored sample PDF, pp. 1-2 checked

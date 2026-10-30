@@ -43,18 +43,37 @@ def main():
     assert tt == list(range(1, 1501)), 'topic slots overlap or missing'
     assert ee == list(range(1, 1532)), 'exam slots overlap or missing'
     records = d['entries']
-    assert len(records) == d['round01']['covered_qa_rows'] == 253
-    assert len({r['slot'] for r in records}) == 253
-    assert [r['slot'] for r in records] == [f'T{i:04d}' for i in range(1,126)] + [f'E{i:04d}' for i in range(1,129)]
-    passes = sum(r['qa'].startswith('math-pass') for r in records)
-    errors = sum(r['qa'] == 'original-question-fail' for r in records)
-    pending = len(records) - passes - errors
+    first = records[:253]
+    expected_first = [f'T{i:04d}' for i in range(1, 126)] + [f'E{i:04d}' for i in range(1, 129)]
+    assert [r['slot'] for r in first] == expected_first
+    passes = sum(r['qa'].startswith('math-pass') for r in first)
+    errors = sum(r['qa'] == 'original-question-fail' for r in first)
+    pending = len(first) - passes - errors
     assert (passes, errors, pending) == (d['round01']['independently_math_pass'],
                                         d['round01']['original_question_fail'],
                                         d['round01']['strict_pending'])
-    print(f'PASS: 12 disjoint batches; 1500 topic records + 1531 exam records; '
-          f'round 1 {passes} mathematical checks, {errors} false source questions, '
-          f'{pending} pending. This is NOT math final acceptance.')
+    extra = records[253:]
+    round2_allowed = ([f'T{i:04d}' for i in range(126, 251)]
+                      + [f'E{i:04d}' for i in range(129, 257)])
+    extra_slots = [r['slot'] for r in extra]
+    assert len(set(extra_slots)) == len(extra_slots), 'duplicate round 2 QA slot'
+    assert set(extra_slots) <= set(round2_allowed), 'QA entry outside round 2'
+    assert extra_slots == sorted(extra_slots, key=lambda s: (s[0] != 'T', int(s[1:])))
+    if 'round02' in d:
+        r2 = d['round02']
+        assert r2['covered_qa_rows'] == len(extra)
+        assert r2['independently_math_pass'] == sum(r['qa'].startswith('math-pass') for r in extra)
+        assert r2['original_question_fail'] == sum(r['qa'] == 'original-question-fail' for r in extra)
+        assert r2['strict_pending'] == d['rounds'][1]['count'] - len(extra)
+        assert all(r.get('source_semantic') for r in extra)
+        assert all(r.get('independent_math_check') for r in extra if r['qa'].startswith('math-pass'))
+    else:
+        assert not extra, 'round 2 entries without round02 summary'
+    assert len({r['slot'] for r in records}) == len(records)
+    print(f'PASS: 12 disjoint batches, 3031 slots; round 1: {passes} math pass, '
+          f'{errors} source failures, {pending} pending; round 2: '
+          f'{len(extra)} indexed, {sum(r["qa"].startswith("math-pass") for r in extra)} math pass, '
+          f'{253-len(extra)} unreviewed. This is NOT final math or source acceptance.')
 
 
 if __name__ == '__main__':
