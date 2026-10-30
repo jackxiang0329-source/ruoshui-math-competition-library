@@ -2328,8 +2328,12 @@ $x=y$ 时结论显然。
 \[g(x)=\begin{cases}x/[f(x)-f(0)],&x\ne0,\\a,&x=0.\end{cases}\]
 求使 $g$ 在零点连续的 $a$（默认 $f$ 在零点附近可微）。
 \end{taskbox}
-\ans 由微积分基本定理或积分型 Taylor 展开，
-\[f(x)-f(0)=\int_0^xf'(t)dt=x+\frac{x^3}3+\frac{x^4}4+o(x^4).\]
+\ans 这里不能未经说明就把可能不连续的 $f'$ 当作 Riemann 可积函数积分。令
+\[R(x)=f(x)-f(0)-x-\frac{x^3}{3}-\frac{x^4}{4}.\]
+已知导数的渐近式保证 $R'(t)=o(t^3)$。给定 $\varepsilon>0$，充分靠近零时有 $|R'(t)|\le\varepsilon|t|^3$（$t\ne0$）。对 $0$ 与 $x$ 之间的区间应用 Lagrange 中值定理，
+\[|R(x)|=|xR'(\xi_x)|\le\varepsilon|x|^4,\]
+故 $R(x)=o(x^4)$，严格得到
+\[f(x)-f(0)=x+\frac{x^3}3+\frac{x^4}4+o(x^4).\]
 所以对非零 $x$ 充分接近零有
 \[g(x)=\frac1{1+x^2/3+x^3/4+o(x^3)}\to1.\]
 因此使 $g$ 连续的唯一参数为 $\boxed{a=1}$。
