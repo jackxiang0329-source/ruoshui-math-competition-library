@@ -36,8 +36,12 @@ def check_file(filename):
         assert nq > 0 and nq == na, (title, nq, na)
         assert r'\ans' not in q, f'{title}: answer leaked into question section'
         assert r'\begin{paperbox}' not in a, f'{title}: problem box leaked into solutions'
-        assert q.count(r'\hypertarget{') == nq, title
-        assert a.count(r'\hyperlink{') == na, title
+        q_targets = re.findall(r'\\hypertarget\{([^}]+)\}', q)
+        answer_links = re.findall(r'\\hyperlink\{([^}]+)\}', a)
+        assert len(q_targets) == nq and len(answer_links) == na, title
+        assert len(set(q_targets)) == nq, f'{title}: duplicate question anchor'
+        assert set(q_targets) == set(answer_links), f'{title}: broken answer backlink'
+        assert '原卷正确项' not in q, f'{title}: answer leaks into question'
         problems += nq
         answers += na
         yearmatch = re.search(r'(20\d\d)年', title)
