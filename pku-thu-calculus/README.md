@@ -1,3 +1,8 @@
+## 2026-10-30｜QA12：第三遍累计82题（本批新增44题），E1511三维解释澄清
+
+按QA10原12轮区间继续第三遍独立数学复核：本批新增44个未重复的数学核算槽，累计**82/3031**，仍有**2949**个槽尚待第三遍数学复核。E1511原式写二维变量却给三维点和方向，已保留原题并追加“编者澄清”，按照与z无关的三元函数求导为1；其2025夏季整理卷**院校待核**身份未变。本批未重开学校原PDF，**GitHub Actions XeLaTeX仍无成功验收凭证**。详见[QA12逐题报告](docs/qa12_third_pass_44_checks_2026-10-30.md)和[44槽逐题记录](meta/qa12_third_pass_44_checks_2026-10-30.json)。
+
+---
 ## 2026-10-30｜第四阶段QA：GitHub自动编译工作流 + 68组公式近重复候选
 
 新增[GitHub Actions整书XeLaTeX流程](../.github/workflows/pku-thu-calculus-pdf.yml)和[源码结构预检脚本](scripts/preflight_book.py)：执行3031槽位结构回归、A4 XeLaTeX/latexmk编译、GitHub Actions PDF与日志附件保存。对现有仓库源文件独立静态回读核对通过（1500专题题+解、1531试卷题+解、卷内逐章平衡、88个独一标签、1531个独一超链接锚点）。**尚未取得Github Actions实际运行成功的构建日志与PDF附件，不能宣称PDF已成功编译；`tex_compile_verified`继续为false。**
