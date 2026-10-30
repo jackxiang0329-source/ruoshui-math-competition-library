@@ -109,6 +109,18 @@ all_exam_body = body.split(r"\part{历年试卷", 1)[1]
 all_paper_chapters = len(re.findall(r"\chapter\{", all_exam_body))
 all_paper_boxes = len(re.findall(r"\begin\{paperbox\}", all_exam_body))
 assert (all_paper_chapters, all_paper_boxes) == (77, 1531), (all_paper_chapters, all_paper_boxes)
+# 36 previously imported answers use explicit bold '解/证明' instead of the \ans macro.
+assert len(re.findall(r"\\ans\b", all_exam_body)) == 1495
+assert len(re.findall(r"\\noindent\\textbf\{解\}", all_exam_body)) == 34
+assert len(re.findall(r"\\noindent\\textbf\{证明\}", all_exam_body)) == 2
+# Every one of the 1531 paper boxes must have a following answer before the next box.
+_paper_positions = [m.start() for m in re.finditer(r"\\begin\{paperbox\}", all_exam_body)]
+for _idx, _start in enumerate(_paper_positions):
+    _end = all_exam_body.find(r"\end{paperbox}", _start)
+    assert _end >= 0
+    _next = _paper_positions[_idx+1] if _idx+1 < len(_paper_positions) else len(all_exam_body)
+    _between = all_exam_body[_end+len(r"\end{paperbox}"):_next]
+    assert re.search(r"\\ans\b|\\noindent\\textbf\{(?:解|证明)\}", _between), _idx
 assert len(re.findall(r"\chapter\{", body)) == 90
 undated_path = EXAMS / "undated_source_exams.csv"
 assert undated_path.exists(), "Undated source evidence table is missing"
