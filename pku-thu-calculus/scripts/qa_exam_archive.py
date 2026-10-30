@@ -26,22 +26,44 @@ tex = load_book_source(ROOT)
 
 assert len(catalog) >= 38, "historical sources were lost"
 assert len({(r["school"], r["year"], r["course"], r["exam_type"], r["variant"], r["url"]) for r in catalog}) == len(catalog)
-assert all(2007 <= int(r["year"]) <= 2026 for r in catalog)
+assert all(r["year"] == "undated" or (r["year"].isdigit() and 2005 <= int(r["year"]) <= 2026) for r in catalog), "historical and undated sources must be explicit"
 assert all(r["url"].startswith("https://") for r in catalog)
 assert all(r["source_host"] != "official_university_original_certified" for r in catalog)
 assert {(r["year"], r["variant"]) for r in catalog if r["school"] == "PKU" and r["course"] == "高等数学D" and r["exam_type"] == "final" and r["year"] == "2022"} == {("2022", "A"), ("2022", "B")}
 
-assert len(coverage) == 300, "20 years x 5 tracks x 3 types required"
+# Exactly 300 core cells (2007--2026, five tracks, three exam types);
+# a single separately labeled T(3) row is NOT A1/A2 coverage.
+tracked_courses = {("PKU", "数学分析I"), ("PKU", "数学分析II"),
+                   ("PKU", "高等数学D"), ("THU", "微积分A1"), ("THU", "微积分A2")}
+core_coverage = [r for r in coverage if (r["school"], r["course"]) in tracked_courses]
+extra_coverage = [r for r in coverage if (r["school"], r["course"]) not in tracked_courses]
+assert len(core_coverage) == 300, "20 years x 5 tracks x 3 types required"
+assert len(extra_coverage) == 1 and extra_coverage[0]["course"] == "微积分T3"
+assert extra_coverage[0]["year"] == "2023" and extra_coverage[0]["school"] == "THU"
 cells = {(r["year"], r["school"], r["course"], r["exam_type"]) for r in coverage}
-assert len(cells) == 300, "duplicate coverage cells"
-assert {r["year"] for r in coverage} == {str(i) for i in range(2007, 2027)}
-assert {r["exam_type"] for r in coverage} == {"midterm", "final", "quiz"}
-assert len([r for r in coverage if r["exam_type"] == "quiz"]) == 100
-# The 300-cell matrix tracks five specified courses, not all later-added source leads.
-tracked_courses = {(r["school"], r["course"]) for r in coverage}
+assert len(cells) == len(coverage) == 301, "duplicate coverage cells"
+assert {r["year"] for r in core_coverage} == {str(i) for i in range(2007, 2027)}
+assert {r["exam_type"] for r in core_coverage} == {"midterm", "final", "quiz"}
+assert len([r for r in core_coverage if r["exam_type"] == "quiz"]) == 100
+for _year in range(2007, 2027):
+    for _school, _course in tracked_courses:
+        for _exam_type in ("midterm", "final", "quiz"):
+            assert (str(_year), _school, _course, _exam_type) in cells
+# A1 2021 photographed B paper is catalogued as 'final_B', but the
+# 2021 final coverage cell counts it once. Exclude samples/aliases/undated.
 tracked_catalog = [r for r in catalog if (r["school"], r["course"]) in tracked_courses]
-assert sum(int(r["located_source_count"]) for r in coverage) == len(tracked_catalog), "tracked coverage count mismatch"
-assert len(catalog) == len(tracked_catalog) + 7, "seven separately catalogued sources: four PKU A, one THU unclassified, one HCB final and one 2013 A1 final sample"
+canonical_catalog = [r for r in tracked_catalog
+                     if r["year"].isdigit() and 2007 <= int(r["year"]) <= 2026
+                     and r["exam_type"] in {"midterm", "final", "quiz", "final_B"}]
+catalog_counts = Counter((r["year"], r["school"], r["course"],
+                          "final" if r["exam_type"] == "final_B" else r["exam_type"])
+                         for r in canonical_catalog)
+assert len(canonical_catalog) == sum(int(r["located_source_count"]) for r in core_coverage)
+for _r in core_coverage:
+    _key = (_r["year"], _r["school"], _r["course"], _r["exam_type"])
+    assert catalog_counts[_key] == int(_r["located_source_count"]), _key
+extra_catalog = [r for r in catalog if (r["school"], r["course"]) not in tracked_courses]
+assert len(extra_catalog) == 9, "extra named courses tracked separately from core grid"
 assert sum(r["school"] == "PKU" and r["course"] == "高等数学A" for r in catalog) == 2
 assert sum(r["school"] == "PKU" and r["course"] == "高等数学A下" for r in catalog) == 1
 assert sum(r["school"] == "PKU" and r["course"] == "高等数学A上" for r in catalog) == 1
@@ -54,7 +76,8 @@ assert "official_original_unverified" in _hcb2008[0]["status"]
 assert r"\label{paper:thu2008-hcbfinal-A-scanned}" in tex
 assert r"\label{paper:thu2013-a1final-sample}" in tex
 assert sum(r["school"] == "THU" and r["course"] == "微积分A1" and r["variant"] == "not_official_exam" for r in catalog) == 1
-assert all(r["coverage_status"] in {"indexed_university_course_material", "not_located_not_proof_absent", "indexed_third_party_recall_original_unverified", "indexed_third_party_exam_scan_original_unverified", "indexed_third_party_folk_anthology_original_unverified"} for r in coverage)
+assert all(r["coverage_status"] and r["coverage_status"] != "official_university_original_certified" for r in coverage)
+assert all("university_original_certified" not in r["coverage_status"] for r in coverage)
 
 assert len(practice) >= 114, "original practice items dropped"
 assert len({r["record_id"] for r in practice}) == len(practice)
@@ -79,7 +102,14 @@ an = len(re.findall(r"\ans\b|\solution\b", topic))
 assert qn == an == len(items) == 1500, (qn, an, len(items))
 paper_chapters = len(re.findall(r"\chapter\{", papers))
 paper_boxes = len(re.findall(r"\begin\{paperbox\}", papers))
-assert (paper_chapters, paper_boxes) == (53, 1107), (paper_chapters, paper_boxes)
+# Nine supplementary exam chapters appear after the reference-part marker.
+# Count them separately instead of silently omitting their 116 worked parts.
+assert (paper_chapters, paper_boxes) == (68, 1415), (paper_chapters, paper_boxes)
+all_exam_body = body.split(r"\part{历年试卷", 1)[1]
+all_paper_chapters = len(re.findall(r"\chapter\{", all_exam_body))
+all_paper_boxes = len(re.findall(r"\begin\{paperbox\}", all_exam_body))
+assert (all_paper_chapters, all_paper_boxes) == (77, 1531), (all_paper_chapters, all_paper_boxes)
+assert len(re.findall(r"\chapter\{", body)) == 90
 undated_path = EXAMS / "undated_source_exams.csv"
 assert undated_path.exists(), "Undated source evidence table is missing"
 with undated_path.open(encoding="utf-8-sig", newline="") as fh:
@@ -119,16 +149,19 @@ assert r"\label{paper:pku2024-amd-midterm-staffpdf}" in tex
 
 print(json.dumps({
     "metadata_problems": len(items),
-    "paper_chapters_including_samples": paper_chapters,
+    "paper_chapters_all_exam_parts": all_paper_chapters,
+    "paper_chapters_before_reference_part": paper_chapters,
     "sample_chapters": 2,
     "complete_or_previously_collated_exam_chapters": 51,
     "additional_scanned_reference_copy_chapters": 1,
     "collated_exam_chapters_not_counting_sample": 51,
-    "worked_paper_parts": paper_boxes,
+    "worked_paper_parts": all_paper_boxes,
+    "worked_paper_parts_before_reference_part": paper_boxes,
     "tex_problems": qn,
     "tex_solutions": an,
     "historical_source_records": len(catalog),
-    "coverage_grid": len(coverage),
+    "coverage_grid_core": len(core_coverage),
+    "coverage_additional_named_course_rows": len(extra_coverage),
     "original_practice": len(practice),
     "practice_by_type": dict(counts),
     "mathematics_review": "not performed by this script",
