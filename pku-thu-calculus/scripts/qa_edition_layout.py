@@ -21,9 +21,17 @@ def check_file(filename):
     chapters = list(re.finditer(r'(?m)^\\chapter\[([^\n]*)\]\{([^\n]*)\}', source))
     assert chapters, f'{filename}: no exam chapters'
     exam_titles = []
+    title_lengths = []
     problems = answers = 0
     for i, m in enumerate(chapters):
-        title = m.group(2)
+        short, title = m.groups()
+        # Edition rule: one consistent main-title shape; keep long grade/source metadata below it.
+        assert short == title.split(' · ', 1)[1], f'Mismatched TOC title: {title}'
+        assert re.match(r'^(清华大学|北京大学|院校待核) · (?:20\d{2}年|年份待核) · .+ · '
+                        r'(?:期中考试|期末考试|期中样卷|期末样卷|小测验|样卷|讲座练习|竞赛试题|练习卷|试卷)'
+                        r'(?:（(?:资料\d+|[AB]文件)）)?$', title), f'Bad chapter title: {title}'
+        assert not re.search(r'（[^）]*(?:学年|\d{4}级|第三方整理|回忆版|参考答案整理)', title), title
+        title_lengths.append(len(title))
         end = chapters[i + 1].start() if i + 1 < len(chapters) else len(source)
         chunk = source[m.end():end]
         if r'\chapter*{资料说明与来源索引}' in chunk:
@@ -51,14 +59,17 @@ def check_file(filename):
                   'UNKNOWN' if '院校待核' in title else None)
         assert school is not None, f'Unclassified university: {title}'
         exam_titles.append((school, year, title))
-    return exam_titles, problems, answers
+    assert len(set(t for _,_,t in exam_titles)) == len(exam_titles), f'Duplicate titles in {filename}'
+    return exam_titles, problems, answers, title_lengths
 
 
 def main():
     all_titles = []
     count_p = count_a = 0
+    lengths = []
     for f in FILES:
-        titles, p, a = check_file(f)
+        titles, p, a, L = check_file(f)
+        lengths.extend(L)
         all_titles.extend(titles)
         count_p += p
         count_a += a
@@ -69,6 +80,8 @@ def main():
         assert key >= previous, f'University/year misordered: {title}'
         previous = key
     assert len(all_titles) == 75, len(all_titles)
+    assert len(set(t for _,_,t in all_titles)) == len(all_titles), 'Cross-file duplicate titles'
+    assert 23 <= min(lengths) and max(lengths) <= 36 and max(lengths)-min(lengths) <= 12, (min(lengths),max(lengths))
     assert count_p == count_a == 1531, (count_p, count_a)
     mainfile = (BOOK / 'main.tex').read_text(encoding='utf-8')
     assert mainfile.count(r'\tableofcontents') == 1
@@ -76,7 +89,8 @@ def main():
     assert r'\input{03-exams-historical.tex}' in mainfile
     assert r'\input{04-exams-current.tex}' in mainfile
     print(f'PASS: {len(all_titles)} source papers, {count_p} question boxes, '
-          f'{count_a} answer blocks; THU -> PKU -> unknown; calendar years ordered.')
+          f'{count_a} answer blocks; THU -> PKU -> unknown; calendar years ordered; '
+          f'heading lengths {min(lengths)}-{max(lengths)} chars.')
 
 
 if __name__ == '__main__':
