@@ -1,0 +1,75 @@
+name: PKU-THU calculus book - XeLaTeX PDF
+
+on:
+  push:
+    paths:
+      - 'pku-thu-calculus/book/**'
+      - 'pku-thu-calculus/scripts/**'
+      - 'pku-thu-calculus/meta/qa_second_pass_12_rounds_2026-10-30.json'
+      - 'pku-thu-calculus/meta/qa3_pku_course_staff_source_pdf_audit_2026-10-30.json'
+      - '.github/workflows/pku-thu-calculus-pdf.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  book-qa-and-pdf:
+    name: Structural QA and XeLaTeX
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Assert exactly 3031 aligned archived question and answer slots
+        run: |
+          set -euo pipefail
+          python3 pku-thu-calculus/scripts/preflight_book.py
+          python3 pku-thu-calculus/scripts/qa_second_pass_12_rounds.py
+
+      - name: Build A4 Chinese calculus book using XeLaTeX and latexmk
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          working_directory: pku-thu-calculus/book
+          work_in_root_file_dir: true
+          os: debian
+          texlive_version: '2026'
+          extra_system_packages: fonts-noto-cjk
+          latexmk_use_xelatex: true
+          args: '-file-line-error -halt-on-error -interaction=nonstopmode'
+
+      - name: Validate PDF signature and nonempty output
+        run: |
+          set -euo pipefail
+          test -s pku-thu-calculus/book/main.pdf
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("pku-thu-calculus/book/main.pdf")
+          with p.open("rb") as fh:
+              signature = fh.read(5)
+          assert signature == b"%PDF-", "output does not have PDF header"
+          assert p.stat().st_size > 100_000, "PDF unexpectedly small"
+          print(f"PASS: generated nonempty PDF ({p.stat().st_size:,} bytes).")
+          PY
+
+      - name: Keep book PDF in this GitHub Actions run
+        uses: actions/upload-artifact@v4
+        with:
+          name: pku-thu-calculus-full-book-pdf
+          path: pku-thu-calculus/book/main.pdf
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Keep TeX log for diagnosing failed compilations
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pku-thu-calculus-latex-log
+          path: |
+            pku-thu-calculus/book/main.log
+            pku-thu-calculus/book/main.fls
+            pku-thu-calculus/book/main.aux
+          if-no-files-found: ignore
+          retention-days: 14
