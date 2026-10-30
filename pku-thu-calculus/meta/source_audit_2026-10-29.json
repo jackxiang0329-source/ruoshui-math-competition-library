@@ -11376,14 +11376,24 @@
         "original_question_group": "fill",
         "original_major_number": 12,
         "original_subpart": null,
-        "source_semantic_qa": "pass",
-        "mathematical_first_pass": "pass",
-        "independent_second_pass": "pass",
+        "source_semantic_qa": "pass_after_correction",
+        "mathematical_first_pass": "pass_after_correction",
+        "independent_second_pass": "pass_after_correction",
         "verbatim_chinese_punctuation_qa": "needs-review",
         "xelatex_pdf": "needs-review",
         "final_status": "needs-review",
         "source_reference_qa": "fail",
-        "source_issue": "Printed reference 1+(x-1)y is not first-order Taylor polynomial; correct T1=1"
+        "source_issue": "Printed reference 1+(x-1)y is not first-order Taylor polynomial; correct T1=1",
+        "prior_round30_verdict_invalidated": true,
+        "correction": {
+          "finding": "Printed p33, physical PDF p34 requires a SECOND-order Taylor polynomial of x^y at (1,0); earlier first-order transcription and critique of original reference were wrong.",
+          "correct_statement": "求函数 x^y 在 (1,0) 处的二阶 Taylor 多项式",
+          "correct_answer": "T_2(x,y)=1+(x-1)y",
+          "exams_commit": "8b8a652edd437bb483d2b14f003dba27fa7c3795",
+          "topic_record": "PKUTHU-0938",
+          "topic_commit": "432a869c1b0fdbb4d948decf8986107ba8ae142b",
+          "math_crosscheck": "SymPy f_xy(1,0)=1; f_xx=f_yy=0"
+        }
       },
       {
         "source_id": "THU-2006-MULTI-MID-FOLK-F13a",
@@ -13103,5 +13113,51 @@
       "meta/items.json connector returns empty; file untouched.",
       "Latest checked GitHub Actions run 40984772567 failed before job steps."
     ]
+  },
+  "round32_qa12_round01_corrections": {
+    "date": "2026-10-30",
+    "kind": "12_round_strict_source_math_quality_review_batch_1",
+    "scope": "First 125 topical entries and first 128 historical exam answer entries; 253 distinct record slots (some duplicated mathematics)",
+    "math_strict_pass": 36,
+    "math_second_pending": 216,
+    "original_question_false": 1,
+    "source_semantic_visual_checked_42": 42,
+    "source_character_exact": "needs-review",
+    "fullbook_xelatex": "needs-review; targeted proof TeX compiled successfully",
+    "corrections": [
+      {
+        "source_id": "THU-2006-MULTI-MID-FOLK-F12",
+        "record": "PKUTHU-0938 / E0119",
+        "original_pdf_printed_page": 33,
+        "physical_page": 34,
+        "issue": "Wrong first-versus-second Taylor order. Corrected source and answer, earlier claim original reference was wrong withdrawn.",
+        "answer": "1+(x-1)y",
+        "commit": "8b8a652edd437bb483d2b14f003dba27fa7c3795"
+      },
+      {
+        "source_id": "THU-2005-MULTI-FINAL-FOLK-F12",
+        "record": "PKUTHU-1155 / E0058",
+        "original_pdf_printed_page": 53,
+        "physical_page": 54,
+        "issue": "Missing ODE regularity/domain caveat; Wronskian e^x x(x-2) zero at 0,2.",
+        "commit": "69126caf86128221d092ed00449b14015d979331"
+      },
+      {
+        "source_id": "THU-2007-CALC-MID-FOLK-Q04",
+        "record": "PKUTHU-0626 / E0083",
+        "issue": "Unjustified derivative integral; replaced by MVT o(x^4) bound.",
+        "commit": "51f98a62197dd6091da95ea88c26d87b3edad9da"
+      },
+      {
+        "source_id": "THU-2006-MULTI-MID-FOLK-F14",
+        "record": "PKUTHU-0941 / E0122",
+        "original_pdf_printed_page": 33,
+        "physical_page": 34,
+        "issue": "Taylor Lagrange remainder only locally near (0,0), avoid y=-1.",
+        "commit": "69126caf86128221d092ed00449b14015d979331"
+      }
+    ],
+    "tracking": "meta/qa_12_rounds_2026-10-30.json",
+    "notes": "F12 previous round30 pass flags before correction were not valid; old QA success cannot be assumed. All unverified remain needs-review."
   }
 }
