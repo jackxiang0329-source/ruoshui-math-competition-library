@@ -19,6 +19,12 @@ assert len(new)==len(set(new))==48
 assert not set(prior)&set(new)
 assert len(set(prior+new))==e["reviewed_total"]==178
 assert e["still_pending"]==3031-178==2853
+qa2=load("qa_second_pass_12_rounds_2026-10-30.json")
+qa2_status={x["slot"]:x["math_status"] for x in qa2["entries"]}
+for row in e["checks"]:
+    expected="pass-editorial-correction" if row["slot"]=="E0732" else "pass"
+    assert qa2_status[row["slot"]]==expected, (row["slot"],qa2_status[row["slot"]])
+assert e["historical_qa2_status_alignment"]["E0732"]=="pass-editorial-correction"
 slots={x["slot"]:x for x in a["slots"]}
 for x in e["checks"]:
     assert slots[x["slot"]]["round"]==x["round"]
