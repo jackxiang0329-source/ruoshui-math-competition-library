@@ -1,3 +1,9 @@
+## 2026-10-31｜QA42：严格复算新增100题槽，累计1595/3031
+
+从main QA41（**1495/3031**）最新原版读取README、四份原书TeX和QA10—QA41历史质检ID（1506记录、1495唯一槽），本次**真正独立数学复算100个无历史重号的新题槽**，专题50、试卷50；12轮均衡覆盖（前2轮各5+5，其余各4+4）。逐题核读完整原题、现归档解答、定义域与数学条件，复算100项与原答案一致，本批无原书TeX数学勘误；累计**1595/3031（52.62%）**，剩余**1436**。实际核对四份TeX的3031题答结构、100组题面/解答原文匹配、Git blob SHA、历史ID和轮次；59题槽跨来源精确同文候选，6题槽标题提示来源尚需证实。原校试卷PDF本批打开0页，100题仍留来源`needs-review`；结构守卫执行及整书XeLaTeX/PDF编译成功待CI凭据确认。[100题逐题复算报告](docs/qa42_100_independent_math_review_2026-10-31.md) · [完整LaTeX题答快照](meta/qa42_100_full_question_answer_snapshot_2026-10-31.json) · [JSON台账](meta/qa42_100_strict_math_checks_2026-10-31.json) · [结构回归守卫](scripts/qa42_incremental_guard.py) · [合包](meta/qa42_100_math_review_bundle_2026-10-31.json)。
+
+---
+
 ## 2026-10-31｜QA41：第三遍独立数学验算新增100个题槽，累计1495/3031
 
 基于最新`main`已重新核读README、四份原生TeX和QA10—QA40历史台账：历史**1406条复核记录、1395个唯一题槽**。本批逐题独立复算**100个与历史不重号**的题槽（专题50、试卷50；前2轮每轮5+5，后10轮每轮4+4），均核读完整原题、已归档解答及条件/定义域，100项数学结论与归档一致，无新增数学TeX修订；累计**1495/3031（49.32%）**，仍待**1536**。四份TeX合计3031组题答及Git blob SHA、100组题面/解答原文快照、ID去重和分轮结构已实际检查；本轮62题槽为跨源同文候选，9题槽有未认证样卷/回忆/第三方等来源标题，100题来源均保留`needs-review`（实际打开学校原始PDF 0页）。新结构Python守卫是否独立运行与Github Actions整书XeLaTeX/PDF编译成功仍需确认，不能由结构扫描推断。[逐题复算报告](docs/qa41_100_independent_math_review_2026-10-31.md) · [原生LaTeX快照](meta/qa41_100_full_question_answer_snapshot_2026-10-31.json) · [JSON台账](meta/qa41_100_strict_math_checks_2026-10-31.json) · [结构守卫](scripts/qa41_incremental_guard.py) · [合包](meta/qa41_100_full_review_bundle_2026-10-31.json)。
