@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 META = ROOT / "meta"
 def main():
     paths = sorted(META.glob("*.json"))
+    assert 5 <= len(paths) <= 32, "Audit records should stay curated; see archive branch for historical rounds."
     assert paths, "missing source metadata"
     for path in paths:
         with path.open(encoding="utf-8") as fh:

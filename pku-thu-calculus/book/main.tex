@@ -17,7 +17,9 @@
 \definecolor{muted}{HTML}{667889}
 \linespread{1.12}
 \setlength{\parindent}{2em}
-\setlength{\parskip}{0.18em}
+\setlength{\parskip}{0.15em}
+\setlength{\jot}{4pt}
+\setlength{\arraystretch}{1.14}
 \setlength{\emergencystretch}{4em}
 \clubpenalty=10000
 \widowpenalty=10000
@@ -32,6 +34,15 @@
  section={format=\Large\bfseries\color{ink},beforeskip=18pt,afterskip=9pt},
  subsection={format=\large\bfseries\color{ocean}}
 }
+% 目录：只呈现编次与章节；每道题不进入目录。
+\makeatletter
+\renewcommand*\l@part[2]{%
+  \addpenalty{-\@highpenalty}\addvspace{1.15em}%
+  \noindent{\large\bfseries\color{ocean}#1}\par\nobreak
+  \vspace{.28em}}
+\renewcommand*\l@chapter[2]{%
+  \@dottedtocline{0}{1.4em}{2.6em}{#1}{#2}}
+\makeatother
 \setcounter{tocdepth}{0}
 \renewcommand{\contentsname}{目录}
 \pagestyle{fancy}
@@ -109,12 +120,20 @@
 \frontmatter
 \pagestyle{fancy}
 \chapter*{编写说明}
+\phantomsection
 \addcontentsline{toc}{chapter}{编写说明}
 本书编选微积分与数学分析专题习题1500道，以及北京大学、清华大学相关课程的历年试卷题目条目1531个，并附解答。两类条目可能存在同题或异文，数量并非去重后的独立题目数。专题习题按知识点组织；历年试卷按\textbf{学校—考试年份—课程—考核类型}排列。每套试卷的\textbf{题面集中在前，解答集中在后}，可直接用于自测与复习。
 
 所收材料包括教师公开资料、原卷扫描及第三方整理稿，来源属性各不相同。本书不是两校官方出版物，不把原创练习或未经核实的试卷归作学校真题。需要辨认版本差异、出处页码和数学勘误时，请参阅文末来源说明和仓库内逐题核验资料。原卷身份、文字校勘及全书出版验收仍以具体证据为准。
-\setcounter{tocdepth}{0}
+\noindent{\color{ocean}\textbf{阅读导航}}\quad
+第一编按数学知识顺序编排专题习题；
+第二编与第三编依学校、考试年份列出相关试卷；
+附编保存院校信息未确认的材料。试卷章内固定为“试题—参考解答与提示”两部分。
+\par\bigskip
+\begingroup
+\setlength{\parskip}{0pt}
 \tableofcontents
+\endgroup
 \mainmatter
 \input{01-topics-foundations.tex}
 \input{02-topics-advanced.tex}
