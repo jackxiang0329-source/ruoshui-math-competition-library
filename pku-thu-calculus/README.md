@@ -14,7 +14,7 @@
 | [scripts/](scripts/) | 必需的结构、目录、来源和审核检查 |
 | [docs/](docs/) | 出版规范与重要数学勘误 |
 
-正文从 [**main.tex**](book/main.tex) 编译，目录仅展示各编与章节；每套试卷按“试题 → 参考解答与提示”排列。封面、公式和题框均使用 LaTeX；建议 XeLaTeX 两遍以上以生成目录、页码与链接。
+正文从 [**main.tex**](book/main.tex) 编译，目录提供四编快速跳转，并列出各章、试卷名称及页码；每套试卷按“试题 → 参考解答与提示”排列。封面、公式和题框均使用 LaTeX；建议 XeLaTeX 两遍以上以生成目录、页码与链接。
 
 详细规范：[出版排印与核验说明](docs/PUBLICATION.md)；[数学勘误](docs/ERRATA.md)；[来源目录](exams/README.md)。
 
@@ -22,6 +22,6 @@
 
 2026-10-31 的 QA56 机器记录标注第三遍数学审核覆盖率为 **3031/3031 题槽**，其中包含缺条件、异文、改正答案等事项，不表示所有题目经学校认证或已完成语义去重。源码调整后的数学证明需以更新后的正文为准。
 
-为避免阶段文件挤占工作目录，以前各轮 QA 报告、工作快照和审查脚本已固定在 [**完整审计归档分支**](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pku-thu-calculus-evidence-2026-10-31/pku-thu-calculus)；当前主分支只保留选定的来源台账与近一轮的复核证据。Git 历史可恢复删去的文件。
+为避免阶段文件挤占工作目录，以前各轮 QA 报告、工作快照和审查脚本已固定在 [**完整审计归档分支**](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pku-thu-calculus-evidence-2026-10-31/pku-thu-calculus)；当前主分支仅保留 7 份必要的来源台账与最终复核证据。Git 历史可恢复删去的文件。
 
 **PDF 出版验收另行认定**：实际构建状态、整页渲染、字体与版心、目录跳转、公式断行、孤行寡行及来源真伪均须经核查；不能把静态题数检查当作最终印刷验收。

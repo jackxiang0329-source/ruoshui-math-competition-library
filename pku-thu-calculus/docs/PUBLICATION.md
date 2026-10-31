@@ -49,4 +49,12 @@ xelatex -halt-on-error -interaction=nonstopmode main.tex
 
 ## 五、精简与历史归档
 
-主分支仅保留可工作的书稿、来源数据、核心校验和精选数学核查证据。**完整 2026-10-31 QA 历史快照**已固定在独立的 [审计归档分支](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pku-thu-calculus-evidence-2026-10-31/pku-thu-calculus)。清理现行目录不会改写 Git 历史；本次实际数学公式修订则通过新的 Git 提交记录，与旧审计 blob SHA 明确分开。
+主分支仅保留正式书稿、来源数据、核心校验和 7 份必要的数学核查证据；历史分批证明存放在审计归档分支中。**完整 2026-10-31 QA 历史快照**已固定在独立的 [审计归档分支](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pku-thu-calculus-evidence-2026-10-31/pku-thu-calculus)。清理现行目录不会改写 Git 历史；本次实际数学公式修订则通过新的 Git 提交记录，与旧审计 blob SHA 明确分开。
+
+## 六、目录导航与正式版文件边界
+
+封面、书名和图形全部由 `book/main.tex` 排印。目录设置四个可点击的快速跳转入口（专题、清华、北大、来源附编），并采用“编次—章节—页码”的清晰层级。试卷章中“试题”“参考解答与提示”等二级标题不挤占总目录。
+
+原始审计文件完整保存在 [2026-10-31 冻结归档](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pku-thu-calculus-evidence-2026-10-31/pku-thu-calculus/meta)。主分支压缩为 7 份必要的数学及来源证据，历史记录仍可通过 Git 逐一查阅。
+
+封面与目录样式已用独立样张进行 XeLaTeX 双遍编译和图像检查，但这并非全书 PDF 编译成功证明。完整出版验收需以 GitHub Actions 实际报告和逐页视觉检查为准。

@@ -59,7 +59,7 @@
  title={\refstepcounter{qn}\textbf{第 \arabic{qn} 题}\quad\footnotesize #1},
  colbacktitle=pale,coltitle=ink,fonttitle=\bfseries,
  before skip=11pt,after skip=7pt,left=9pt,right=9pt,top=6pt,bottom=6pt}
-\newcommand{\problem}[3]{\begin{exbox}{北大 #1\quad #2}#3\end{exbox}}
+\newcommand{\problem}[3]{\begin{exbox}{专题 #1\quad #2}#3\end{exbox}}
 \newenvironment{taskbox}[1]{\begin{exbox}{#1}}{\end{exbox}}
 \newcommand{\solution}{\par\noindent{\color{ocean}\textbf{解答}}\quad}
 \newcommand{\ans}{\par\noindent{\color{ocean}\textbf{解答}}\quad}
@@ -73,43 +73,40 @@
 \thispagestyle{empty}
 \begin{tikzpicture}[remember picture,overlay]
   \fill[ink] (current page.south west) rectangle (current page.north east);
-  \fill[ocean!65!black] ([yshift=-172mm]current page.north west)
-    rectangle (current page.south east);
-  \draw[gold,line width=1.1pt]
-    ([xshift=23mm,yshift=-49mm]current page.north west) --
-    ([xshift=185mm,yshift=-49mm]current page.north west);
-  \draw[gold!65,line width=.45pt]
-    ([xshift=23mm,yshift=46mm]current page.south west) --
-    ([xshift=185mm,yshift=46mm]current page.south west);
-  \begin{scope}[shift={([xshift=106mm,yshift=105mm]current page.south west)},xscale=1.05,yscale=1.6]
-    \fill[gold,opacity=.10] plot[domain=-4.6:4.6,samples=120]
-      (\x,{0.55*sin(\x r)*exp(-.13*\x*\x)}) --
-      (4.6,-1.25) -- (-4.6,-1.25) -- cycle;
-    \foreach \a in {0,0.36,0.72} {
-      \draw[gold,opacity=.30,line width=.6pt,domain=-4.4:4.4,samples=100]
-         plot (\x,{0.55*sin((\x+\a) r)*exp(-.13*\x*\x)+\a*0.50});
-    }
-    \draw[white,opacity=.7,line width=.85pt,domain=-4.5:4.5,samples=120]
-      plot (\x,{0.55*sin(\x r)*exp(-.13*\x*\x)});
-  \end{scope}
-  \node[anchor=north west,text=gold,font=\sffamily\fontsize{10}{14}\selectfont]
-    at ([xshift=24mm,yshift=-38mm]current page.north west)
-    {MATHEMATICAL ANALYSIS \quad / \quad CALCULUS};
-  \node[anchor=north west,text=white,font=\bfseries\fontsize{31}{43}\selectfont]
-    at ([xshift=23mm,yshift=-69mm]current page.north west)
+  \fill[ocean!60!black] (current page.south west) rectangle
+    ([yshift=87mm]current page.south east);
+  \fill[gold] ([xshift=22mm,yshift=-44mm]current page.north west)
+    rectangle ([xshift=24mm,yshift=-119mm]current page.north west);
+  \draw[gold!80,line width=.75pt]
+    ([xshift=25mm,yshift=-43mm]current page.north west) --
+    ([xshift=186mm,yshift=-43mm]current page.north west);
+  \node[anchor=north west,text=gold,font=\sffamily\fontsize{11}{15}\selectfont]
+    at ([xshift=30mm,yshift=-56mm]current page.north west)
+    {MATHEMATICAL ANALYSIS / CALCULUS};
+  \node[anchor=north west,text=white,font=\bfseries\fontsize{32}{44}\selectfont]
+    at ([xshift=29mm,yshift=-83mm]current page.north west)
     {微积分与数学分析};
-  \node[anchor=north west,text=white!93,font=\sffamily\fontsize{18}{27}\selectfont]
-    at ([xshift=24mm,yshift=-107mm]current page.north west)
+  \node[anchor=north west,text=white!88,font=\sffamily\fontsize{18}{27}\selectfont]
+    at ([xshift=30mm,yshift=-115mm]current page.north west)
     {专题习题与历年试卷题解};
-  \node[anchor=north west,text=white!75,font=\sffamily\fontsize{11}{18}\selectfont]
-    at ([xshift=24mm,yshift=-135mm]current page.north west)
-    {1500 道专题习题 \,·\, 1531 个试卷题目条目};
-  \node[anchor=west,text=white!88,font=\sffamily\fontsize{11}{16}\selectfont]
-    at ([xshift=24mm,yshift=31mm]current page.south west)
-    {北京大学、清华大学相关资料 \,·\, 独立选编};
-  \node[anchor=west,text=white!60,font=\sffamily\small]
-    at ([xshift=24mm,yshift=22mm]current page.south west)
-    {非两校官方出版物 \qquad 2026};
+  \begin{scope}[shift={([xshift=111mm,yshift=112mm]current page.south west)},
+    xscale=1.25,yscale=1.5]
+    \foreach \a in {-2,-1,0,1,2}{
+      \draw[gold,opacity=.19,line width=.45pt,domain=-4.4:4.4,samples=100]
+        plot (\x,{.8*sin((\x+\a*.40) r)*exp(-.08*\x*\x)+\a*.3});
+    }
+    \draw[white,opacity=.72,line width=1.2pt,domain=-4.4:4.4,samples=100]
+      plot (\x,{.8*sin(\x r)*exp(-.08*\x*\x)});
+  \end{scope}
+  \draw[gold,line width=.8pt]
+    ([xshift=25mm,yshift=49mm]current page.south west) --
+    ([xshift=183mm,yshift=49mm]current page.south west);
+  \node[anchor=west,text=white!90,font=\sffamily\fontsize{11}{15}\selectfont]
+    at ([xshift=26mm,yshift=33mm]current page.south west)
+    {1500 道专题习题 \quad / \quad 1531 个试卷题目条目};
+  \node[anchor=west,text=white!70,font=\sffamily\fontsize{9}{12}\selectfont]
+    at ([xshift=26mm,yshift=22mm]current page.south west)
+    {独立选编 · 非北京大学、清华大学官方出版物};
 \end{tikzpicture}
 \end{titlepage}
 \clearpage
@@ -125,11 +122,19 @@
 本书编选微积分与数学分析专题习题1500道，以及北京大学、清华大学相关课程的历年试卷题目条目1531个，并附解答。两类条目可能存在同题或异文，数量并非去重后的独立题目数。专题习题按知识点组织；历年试卷按\textbf{学校—考试年份—课程—考核类型}排列。每套试卷的\textbf{题面集中在前，解答集中在后}，可直接用于自测与复习。
 
 所收材料包括教师公开资料、原卷扫描及第三方整理稿，来源属性各不相同。本书不是两校官方出版物，不把原创练习或未经核实的试卷归作学校真题。需要辨认版本差异、出处页码和数学勘误时，请参阅文末来源说明和仓库内逐题核验资料。原卷身份、文字校勘及全书出版验收仍以具体证据为准。
-\noindent{\color{ocean}\textbf{阅读导航}}\quad
-第一编按数学知识顺序编排专题习题；
-第二编与第三编依学校、考试年份列出相关试卷；
-附编保存院校信息未确认的材料。试卷章内固定为“试题—参考解答与提示”两部分。
-\par\bigskip
+\noindent\textcolor{muted}{专题按知识结构编排；试卷依学校、年份和课程排列。
+每套试卷集中呈现试题，再给出相同顺序的参考解答。}\par\medskip
+\begin{tcolorbox}[colback=pale,colframe=ocean!26,boxrule=.45pt,
+  arc=0mm,left=10pt,right=10pt,top=9pt,bottom=8pt]
+\noindent\textbf{快速导航}\par\medskip
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\hyperlink{bk-topics}{\textcolor{ocean}{第一编\quad 专题习题与解析}} &
+\hyperlink{bk-thu}{\textcolor{ocean}{第二编\quad 清华大学历年试卷}} \\[9pt]
+\hyperlink{bk-pku}{\textcolor{ocean}{第三编\quad 北京大学历年试卷}} &
+\hyperlink{bk-appendix}{\textcolor{ocean}{附编\quad 院校待核与来源索引}}\\
+\end{tabularx}
+\end{tcolorbox}
+\par\medskip
 \begingroup
 \setlength{\parskip}{0pt}
 \tableofcontents

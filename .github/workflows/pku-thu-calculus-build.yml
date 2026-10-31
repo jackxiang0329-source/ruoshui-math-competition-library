@@ -50,6 +50,39 @@ jobs:
               print("Overfull vboxes:", s.count("Overfull \\vbox"))
           print("PDF size:", pdf.stat().st_size)
           PY
+      - name: Verify A4 pages, font embedding and text layer
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import subprocess
+          pdf = Path("pku-thu-calculus/book/main.pdf")
+          info = subprocess.run(["pdfinfo", str(pdf)], check=True,
+                                capture_output=True, text=True).stdout
+          assert re.search(r"Page size:\s+[\d.]+\s+x\s+[\d.]+\s+pts\s+\(A4\)", info), "PDF is not A4"
+          fonts = subprocess.run(["pdffonts", str(pdf)], check=True,
+                                 capture_output=True, text=True).stdout.splitlines()
+          assert len(fonts) >= 3, "empty PDF font inventory"
+          for line in fonts[2:]:
+              match = re.search(r"\s+(yes|no)\s+(yes|no)\s+(yes|no)\s+\d+\s+\d+\s*$", line)
+              assert match and match.group(1) == "yes", f"font not embedded: {line}"
+          txt = subprocess.run(["pdftotext", "-f", "1", "-l", "12", str(pdf), "-"],
+                               check=True, capture_output=True, text=True).stdout
+          assert "微积分与数学分析" in txt and "目录" in txt, "title or table of contents missing"
+          log = Path("pku-thu-calculus/book/main.log")
+          if log.exists():
+              raw = log.read_text(encoding="utf-8", errors="replace")
+              assert "Missing character:" not in raw, "LaTeX reports missing glyphs"
+              widths = [float(x) for x in re.findall(
+                  r"Overfull \\hbox \(([\d.]+)pt too wide\)", raw)]
+              print("Overfull hbox widths (pt), first ten:", widths[:10])
+              assert not any(x > 8 for x in widths), "overfull line > 8pt needs correction"
+          print("PASS: A4 dimensions, embedded fonts, searchable title and contents")
+          PY
+
       - name: Publish PDF
         uses: actions/upload-artifact@v4
         with:

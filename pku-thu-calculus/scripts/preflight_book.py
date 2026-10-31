@@ -85,6 +85,18 @@ def main() -> None:
     main_tex = clean["main.tex"]
     require(count(r"\\begin\{document\}", main_tex) == 1, "missing document")
     require(count(r"\\end\{document\}", main_tex) == 1, "missing document end")
+    require(r"\newcommand{\problem}[3]{\begin{exbox}{专题 #1" in main_tex,
+            "topic labels must not imply unverifiable PKU authorship")
+    require(all(r"\hypertarget{" + anchor + "}{}" in clean[name]
+                for name, anchor in (("01-topics-foundations.tex", "bk-topics"),
+                                      ("03-exams-historical.tex", "bk-thu"),
+                                      ("04-exams-current.tex", "bk-pku"),
+                                      ("04-exams-current.tex", "bk-appendix"))),
+            "missing division navigation destination")
+    require(all(r"\hyperlink{" + anchor + "}" in main_tex for anchor in
+                ("bk-topics", "bk-thu", "bk-pku", "bk-appendix")),
+            "missing quick-navigation link")
+
     inputs = re.findall(r"\\input\{([^}]+)\}", main_tex)
     require(inputs == SOURCES[1:],
             f"main.tex must include exactly four books in order: {inputs}")
