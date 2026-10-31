@@ -25,7 +25,7 @@ for i in range(1,13):
 names=["01-topics-foundations.tex","02-topics-advanced.tex","03-exams-historical.tex","04-exams-current.tex"]
 for i,n in enumerate(names):
     raw=(ROOT/"book"/n).read_bytes()
-    sha=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\\0"+raw).hexdigest()
+    sha=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
     assert sha==d["source_git_blob_sha"][n],(n,sha)
     t=raw.decode("utf-8")
     if i<2:
