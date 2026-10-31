@@ -25,15 +25,15 @@ for r in range(1,13):
 names=["01-topics-foundations.tex","02-topics-advanced.tex","03-exams-historical.tex","04-exams-current.tex"]
 for i,name in enumerate(names):
     raw=(root/"book"/name).read_bytes()
-    sha=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\\0"+raw).hexdigest()
+    sha=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
     assert sha==ledger["source_git_blob_sha"][name]
     data=raw.decode("utf-8")
     if i<2:
-        nq=data.count(r"\\problem{")+data.count(r"\\begin{taskbox}{")
-        na=len(re.findall(r"\\\\(?:ans|solution)\\b",data))
+        nq=data.count(r"\problem{")+data.count(r"\begin{taskbox}{")
+        na=len(re.findall(r"\\(?:ans|solution)\b",data))
     else:
-        nq=data.count(r"\\begin{paperbox}{")
-        na=len(re.findall(r"\\\\ans\\b",data))
+        nq=data.count(r"\begin{paperbox}{")
+        na=len(re.findall(r"\\ans\b",data))
     assert nq==na==[808,692,1273,258][i]
     for pair in snap["pairs"]+snap["context_pairs"]:
         if pair["source_file"]==name:
