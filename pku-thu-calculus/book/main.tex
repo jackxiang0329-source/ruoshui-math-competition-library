@@ -1,74 +1,104 @@
 % !TeX program = xelatex
-% 唯一编译入口；正文严格由四个分卷通过 \input 加载，整体恰好五份 TeX 文件。
-\IfFileExists{elegantbook.cls}{\documentclass[lang=cn,11pt]{elegantbook}}{\documentclass[UTF8,a4paper,11pt,oneside,openany]{ctexbook}}
-\usepackage{fontspec,xeCJK,amsmath,amssymb,mathtools,amsthm,booktabs,tabularx,pgfplots,tikz}
-\usepackage{geometry,xcolor,enumitem,hyperref}
+% 正式出版排印入口：仅本文件作为 XeLaTeX 主文档。
+\documentclass[UTF8,a4paper,11pt,twoside,openany]{ctexbook}
+\usepackage{fontspec,xeCJK,amsmath,amssymb,mathtools,amsthm,booktabs,tabularx}
+\usepackage{pgfplots,tikz,geometry,xcolor,enumitem,hyperref,xurl,fancyhdr,microtype}
 \usepackage[most]{tcolorbox}
-\usetikzlibrary{calc,decorations.pathmorphing,patterns,positioning}
+\usetikzlibrary{calc,patterns,positioning}
 \IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}[AutoFakeBold=2]}{\setCJKmainfont{FandolSong-Regular}}
 \IfFontExistsTF{Noto Sans CJK SC}{\setCJKsansfont{Noto Sans CJK SC}}{}
-\geometry{a4paper,top=21mm,bottom=22mm,left=21mm,right=21mm}
+\IfFontExistsTF{TeX Gyre Pagella}{\setmainfont{TeX Gyre Pagella}}{}
+\geometry{a4paper,inner=25mm,outer=20mm,top=23mm,bottom=24mm,headheight=15pt,headsep=6mm,footskip=11mm,bindingoffset=3mm}
 \pgfplotsset{compat=1.18}
-\definecolor{ink}{HTML}{142940}
-\definecolor{ocean}{HTML}{155A78}
-\definecolor{gold}{HTML}{B39258}
-\definecolor{pale}{HTML}{F3F7F8}
-\setlength{\parskip}{.26em}
-\setlength{\emergencystretch}{4em}
-\allowdisplaybreaks[1]
-\hypersetup{colorlinks=true,linkcolor=ocean,urlcolor=ocean,pdfauthor={大学数学资料整理},pdftitle={北大清华高等数学微积分历年习题与解答}}
-\newcounter{qn}
-\newtcolorbox{exbox}[1]{enhanced,breakable,arc=.7mm,boxrule=.45pt,colback=pale,colframe=ink!48,
-    borderline west={2pt}{0pt}{ocean},title={\refstepcounter{qn}\textbf{第 \arabic{qn} 题}\quad\footnotesize #1},
-    fonttitle=\color{ink},before skip=12pt,after skip=6pt,left=9pt,right=9pt}
-\newcommand{\problem}[3]{\begin{exbox}{北大 #1\quad #2}#3\end{exbox}}
-\newcommand{\solution}{\par\noindent{\color{ocean}\textbf{解答}}\quad}
-\newenvironment{taskbox}[1]{\begin{exbox}{#1}}{\end{exbox}}
-\newcommand{\ans}{\par\noindent{\color{ocean}\textbf{解答}}\quad}
-\ctexset{chapter={format=\LARGE\bfseries\color{ink}},section={format=\large\bfseries\color{ink}}}
-\pagestyle{plain}
-\usepackage{xurl}
-\usepackage{fancyhdr}
-\setlength{\headheight}{15pt}
+\definecolor{ink}{HTML}{182D43}
+\definecolor{ocean}{HTML}{16627D}
+\definecolor{gold}{HTML}{B79A62}
+\definecolor{pale}{HTML}{F4F8FA}
+\definecolor{muted}{HTML}{667889}
+\linespread{1.12}
 \setlength{\parindent}{2em}
-\setlength{\parskip}{.35em}
+\setlength{\parskip}{0.18em}
+\setlength{\emergencystretch}{4em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\interlinepenalty=150
+\allowdisplaybreaks[1]
+\raggedbottom
 \Urlmuskip=0mu plus 2mu
-\hypersetup{breaklinks=true,colorlinks=true,linkcolor=ocean,urlcolor=ocean,citecolor=ocean,pdftitle={微积分与数学分析：1500题及题解},pdfsubject={教学资料整理·2005至2026历史试卷索引}}
-\ctexset{part={format=\Huge\bfseries\color{ink}}}
-\fancypagestyle{fancy}{\fancyhf{}\fancyhead[LE,RO]{\small\color{ink} 微积分与数学分析}\fancyhead[LO,RE]{\small\color{ocean} 专题与历年试卷}\fancyfoot[C]{\small\color{ink}\thepage}\renewcommand{\headrulewidth}{.35pt}}
-
-
-
-\newtcolorbox{paperbox}[1]{enhanced,breakable,arc=.5mm,boxrule=.4pt,colback=white,colframe=ocean!43,
- title={\textsf{#1}},colbacktitle=pale,coltitle=ink,fonttitle=\bfseries,
- before skip=10pt,after skip=5pt,left=8pt,right=8pt,top=5pt,bottom=5pt}
+\hypersetup{unicode=true,breaklinks=true,colorlinks=true,linkcolor=ocean,urlcolor=ocean,citecolor=ocean,pdfauthor={独立数学资料选编},pdftitle={微积分与数学分析：专题习题及北大清华相关历年试卷},pdfsubject={非官方教学资料；附来源及勘误索引}}
+\ctexset{
+ chapter={format=\huge\bfseries\color{ink},beforeskip=12pt,afterskip=23pt},
+ section={format=\Large\bfseries\color{ink},beforeskip=18pt,afterskip=9pt},
+ subsection={format=\large\bfseries\color{ocean}}
+}
 \setcounter{tocdepth}{0}
 \renewcommand{\contentsname}{目录}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\footnotesize\color{ink} 微积分与数学分析}
+\fancyhead[RO]{\footnotesize\color{ink} 专题习题与历年试卷}
+\fancyfoot[LE,RO]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\color{muted}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\newcounter{qn}
+\newtcolorbox{exbox}[1]{enhanced,breakable,arc=0mm,boxrule=0.4pt,
+ colback=pale,colframe=ocean!38,borderline west={1.6pt}{0pt}{ocean},
+ title={\refstepcounter{qn}\textbf{第 \arabic{qn} 题}\quad\footnotesize #1},
+ colbacktitle=pale,coltitle=ink,fonttitle=\bfseries,
+ before skip=11pt,after skip=7pt,left=9pt,right=9pt,top=6pt,bottom=6pt}
+\newcommand{\problem}[3]{\begin{exbox}{北大 #1\quad #2}#3\end{exbox}}
+\newenvironment{taskbox}[1]{\begin{exbox}{#1}}{\end{exbox}}
+\newcommand{\solution}{\par\noindent{\color{ocean}\textbf{解答}}\quad}
+\newcommand{\ans}{\par\noindent{\color{ocean}\textbf{解答}}\quad}
+\newtcolorbox{paperbox}[1]{enhanced,breakable,arc=0mm,boxrule=0.4pt,
+ colback=white,colframe=ocean!34,borderline west={1.5pt}{0pt}{ocean},
+ title={\textsf{#1}},colbacktitle=pale,coltitle=ink,fonttitle=\bfseries,
+ before skip=10pt,after skip=6pt,left=8pt,right=8pt,top=5pt,bottom=5pt}
 
 \begin{document}
-% Original vector cover; titles do not imply university endorsement.
 \begin{titlepage}
 \thispagestyle{empty}
 \begin{tikzpicture}[remember picture,overlay]
-\fill[ink] (current page.south west) rectangle (current page.north east);
-\fill[ocean!80!black] ([yshift=-145mm]current page.north west) rectangle ([yshift=-150mm]current page.north east);
-\draw[gold,line width=1.25pt] ([xshift=24mm,yshift=-59mm]current page.north west)--([xshift=185mm,yshift=-59mm]current page.north west);
-\draw[gold!50,opacity=.5,line width=.7pt] ([xshift=24mm,yshift=48mm]current page.south west)--([xshift=185mm,yshift=48mm]current page.south west);
-\begin{scope}[shift={([xshift=103mm,yshift=108mm]current page.south west)},scale=1.0]
-\foreach \a in {0,0.35,0.7} {
- \draw[gold,opacity=.22,line width=.8pt,domain=-4.5:4.5,samples=120] plot(\x,{1.15*sin((\x+\a*5) r)*exp(-.12*\x*\x)+\a*1.4});
-}
-\draw[white,opacity=.48,line width=1.1pt,domain=-4.5:4.5,samples=120] plot(\x,{1.15*sin(\x r)*exp(-.12*\x*\x)});
-\end{scope}
-\node[anchor=north west,text=gold,font=\sffamily\small] at ([xshift=25mm,yshift=-43mm]current page.north west){PEKING UNIVERSITY \quad / \quad TSINGHUA UNIVERSITY};
-\node[anchor=north west,text=white,font=\bfseries\fontsize{30}{44}\selectfont,align=left] at
- ([xshift=24mm,yshift=-77mm]current page.north west){微积分与数学分析};
-\node[anchor=north west,text=white!92,font=\sffamily\fontsize{21}{30}\selectfont] at
- ([xshift=25mm,yshift=-109mm]current page.north west){1500 题与解答};
-\node[anchor=north west,text=white!74,font=\sffamily\normalsize] at
- ([xshift=25mm,yshift=-132mm]current page.north west){历年试卷资源 \,·\, 2005—2026};
-\node[anchor=west,text=white!70,font=\sffamily\small] at
- ([xshift=25mm,yshift=31mm]current page.south west){独立选编 \,·\, 修订版 2026};
+  \fill[ink] (current page.south west) rectangle (current page.north east);
+  \fill[ocean!65!black] ([yshift=-172mm]current page.north west)
+    rectangle (current page.south east);
+  \draw[gold,line width=1.1pt]
+    ([xshift=23mm,yshift=-49mm]current page.north west) --
+    ([xshift=185mm,yshift=-49mm]current page.north west);
+  \draw[gold!65,line width=.45pt]
+    ([xshift=23mm,yshift=46mm]current page.south west) --
+    ([xshift=185mm,yshift=46mm]current page.south west);
+  \begin{scope}[shift={([xshift=106mm,yshift=105mm]current page.south west)},xscale=1.05,yscale=1.6]
+    \fill[gold,opacity=.10] plot[domain=-4.6:4.6,samples=120]
+      (\x,{0.55*sin(\x r)*exp(-.13*\x*\x)}) --
+      (4.6,-1.25) -- (-4.6,-1.25) -- cycle;
+    \foreach \a in {0,0.36,0.72} {
+      \draw[gold,opacity=.30,line width=.6pt,domain=-4.4:4.4,samples=100]
+         plot (\x,{0.55*sin((\x+\a) r)*exp(-.13*\x*\x)+\a*0.50});
+    }
+    \draw[white,opacity=.7,line width=.85pt,domain=-4.5:4.5,samples=120]
+      plot (\x,{0.55*sin(\x r)*exp(-.13*\x*\x)});
+  \end{scope}
+  \node[anchor=north west,text=gold,font=\sffamily\fontsize{10}{14}\selectfont]
+    at ([xshift=24mm,yshift=-38mm]current page.north west)
+    {MATHEMATICAL ANALYSIS \quad / \quad CALCULUS};
+  \node[anchor=north west,text=white,font=\bfseries\fontsize{31}{43}\selectfont]
+    at ([xshift=23mm,yshift=-69mm]current page.north west)
+    {微积分与数学分析};
+  \node[anchor=north west,text=white!93,font=\sffamily\fontsize{18}{27}\selectfont]
+    at ([xshift=24mm,yshift=-107mm]current page.north west)
+    {专题习题与历年试卷题解};
+  \node[anchor=north west,text=white!75,font=\sffamily\fontsize{11}{18}\selectfont]
+    at ([xshift=24mm,yshift=-135mm]current page.north west)
+    {1500 道专题习题 \,·\, 1531 个试卷题目条目};
+  \node[anchor=west,text=white!88,font=\sffamily\fontsize{11}{16}\selectfont]
+    at ([xshift=24mm,yshift=31mm]current page.south west)
+    {北京大学、清华大学相关资料 \,·\, 独立选编};
+  \node[anchor=west,text=white!60,font=\sffamily\small]
+    at ([xshift=24mm,yshift=22mm]current page.south west)
+    {非两校官方出版物 \qquad 2026};
 \end{tikzpicture}
 \end{titlepage}
 \clearpage
@@ -80,9 +110,9 @@
 \pagestyle{fancy}
 \chapter*{编写说明}
 \addcontentsline{toc}{chapter}{编写说明}
-本书汇集微积分与数学分析专题习题，以及北京大学、清华大学相关课程的历年试卷与独立解答。专题习题按知识点组织；历年试卷按\textbf{学校—考试年份—课程—考核类型}排列。每套试卷的\textbf{题面集中在前，解答集中在后}，可直接用于自测与复习。
+本书编选微积分与数学分析专题习题1500道，以及北京大学、清华大学相关课程的历年试卷题目条目1531个，并附解答。两类条目可能存在同题或异文，数量并非去重后的独立题目数。专题习题按知识点组织；历年试卷按\textbf{学校—考试年份—课程—考核类型}排列。每套试卷的\textbf{题面集中在前，解答集中在后}，可直接用于自测与复习。
 
-所收材料包括教师公开资料、原卷扫描及第三方整理稿，来源属性各不相同。本书不是两校官方出版物，不把原创练习或未经核实的试卷归作学校真题。需要辨认版本差异、出处页码和数学勘误时，请参阅文末来源说明及仓库内逐题审计记录。
+所收材料包括教师公开资料、原卷扫描及第三方整理稿，来源属性各不相同。本书不是两校官方出版物，不把原创练习或未经核实的试卷归作学校真题。需要辨认版本差异、出处页码和数学勘误时，请参阅文末来源说明和仓库内逐题核验资料。原卷身份、文字校勘及全书出版验收仍以具体证据为准。
 \setcounter{tocdepth}{0}
 \tableofcontents
 \mainmatter
