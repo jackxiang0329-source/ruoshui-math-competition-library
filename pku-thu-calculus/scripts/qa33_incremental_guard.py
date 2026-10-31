@@ -75,6 +75,6 @@ for k in range(1, 13):
     slots = ledger["per_round_distribution"][f"round{k}"]
     assert len(slots) == 2 and {s[0] for s in slots} == {"T", "E"}
     assert set(slots) == {c["slot"] for c in checks if c["round"] == k}
-assert ledger["third_pass_cumulative"] == len(set(history) | set(ids)) == 1061
+assert ledger["third_pass_cumulative"] == len(set(history) | set(ids)) == 1085
 assert ledger["pending_math_recheck"] == 3031 - 1085 == 1946
 print("QA33 structural guard PASS: 3031 pairs; history 1062/1061; new 24; cumulative 1085; SHA and snapshots match.")
