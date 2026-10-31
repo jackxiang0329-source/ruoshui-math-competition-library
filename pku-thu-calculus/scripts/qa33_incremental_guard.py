@@ -68,7 +68,7 @@ for n in range(10, 33):
     assert len(valid) == 1, (n, valid)
     j = json.loads(valid[0].read_text(encoding="utf-8"))
     history.extend(c["slot"] for c in j["checks"])
-assert len(history) == 1062 and len(set(history)) == 1085
+assert len(history) == 1062 and len(set(history)) == 1061
 assert {k for k, v in Counter(history).items() if v > 1} == {"T1188"}
 assert set(ids).isdisjoint(history)
 for k in range(1, 13):
