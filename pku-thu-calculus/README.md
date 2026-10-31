@@ -1,3 +1,9 @@
+## 2026-10-31｜QA41：第三遍独立数学验算新增100个题槽，累计1495/3031
+
+基于最新`main`已重新核读README、四份原生TeX和QA10—QA40历史台账：历史**1406条复核记录、1395个唯一题槽**。本批逐题独立复算**100个与历史不重号**的题槽（专题50、试卷50；前2轮每轮5+5，后10轮每轮4+4），均核读完整原题、已归档解答及条件/定义域，100项数学结论与归档一致，无新增数学TeX修订；累计**1495/3031（49.32%）**，仍待**1536**。四份TeX合计3031组题答及Git blob SHA、100组题面/解答原文快照、ID去重和分轮结构已实际检查；本轮62题槽为跨源同文候选，9题槽有未认证样卷/回忆/第三方等来源标题，100题来源均保留`needs-review`（实际打开学校原始PDF 0页）。新结构Python守卫是否独立运行与Github Actions整书XeLaTeX/PDF编译成功仍需确认，不能由结构扫描推断。[逐题复算报告](docs/qa41_100_independent_math_review_2026-10-31.md) · [原生LaTeX快照](meta/qa41_100_full_question_answer_snapshot_2026-10-31.json) · [JSON台账](meta/qa41_100_strict_math_checks_2026-10-31.json) · [结构守卫](scripts/qa41_incremental_guard.py) · [合包](meta/qa41_100_full_review_bundle_2026-10-31.json)。
+
+---
+
 ## 2026-10-31｜QA40：第三遍独立严格验算新增100题槽，累计1395/3031
 
 从main的QA39**1295/3031**接续，重新读取四份原书原生LaTeX及QA10—QA39第三遍历史台账（1306条/1295个唯一ID），本轮**独立数学验算100个此前未验题槽**，专题50、试卷50，原12轮均衡覆盖（前两轮每轮5+5，后十轮每轮4+4）。逐题核读完整原题、现归档解析、定义域与条件，记录独立证明/计算；100项数学结论与原解吻合、无新增原TeX勘误。真实累计**1395/3031**，剩余**1636**。四份原书3031组题答、题答快照原文匹配、源Git blob SHA和历史ID去重已核查；69题槽有跨源严格同文候选；本批学校原卷PDF打开0页，100题均保留来源`needs-review`。整书PDF/CI成功编译未验收。[逐题严格验算报告](docs/qa40_100_independent_math_review_2026-10-31.md) · [完整题答快照](meta/qa40_100_full_question_answer_snapshot_2026-10-31.json) · [JSON台账](meta/qa40_100_strict_math_checks_2026-10-31.json) · [结构一致性守卫](scripts/qa40_incremental_guard.py) · [完整数据包](meta/qa40_100_full_review_bundle_2026-10-31.json)。
