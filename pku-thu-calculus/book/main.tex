@@ -4,7 +4,7 @@
 \usepackage{fontspec,xeCJK,amsmath,amssymb,mathtools,amsthm,booktabs,tabularx,longtable}
 \usepackage{pgfplots,tikz,geometry,xcolor,enumitem,hyperref,xurl,fancyhdr,microtype}
 \usepackage[most]{tcolorbox}
-\usepackage{emptypage}
+\usepackage{emptypage,eso-pic}
 \usetikzlibrary{calc,patterns,positioning}
 \IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}[AutoFakeBold=2]}{\setCJKmainfont{FandolSong-Regular}}
 \IfFontExistsTF{Noto Sans CJK SC}{\setCJKsansfont{Noto Sans CJK SC}}{}
@@ -35,7 +35,7 @@
  section={format=\Large\bfseries\color{ink},beforeskip=18pt,afterskip=9pt},
  subsection={format=\large\bfseries\color{ocean}}
 }
-% 目录：只呈现编次与章节；每道题不进入目录。
+% 总目录采用四个分编与必要导航；专题细目和试卷明细由 PDF 书签及速查表检索。
 \newif\ifcalcexamintoc
 \calcexamintoctrue
 \makeatletter
@@ -114,6 +114,14 @@
     {独立选编 · 非北京大学、清华大学官方出版物};
 \end{tikzpicture}
 \end{titlepage}
+% 版权标识从内页起生效；置于页面背景，不覆盖封面且不遮挡公式。
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=32,text=muted,opacity=0.105,
+          font=\sffamily\fontsize{26}{32}\selectfont]
+      at (current page.center) {公众号：三千弱水杂谈};
+  \end{tikzpicture}%
+}
 \clearpage
 
 
