@@ -1,0 +1,209 @@
+{
+  "schema": "qa56_stage03_14_independent_math_proofs_v1",
+  "date": "2026-10-31",
+  "reviewed_baseline": 2810,
+  "added": 14,
+  "reviewed_after": 2824,
+  "pending_after": 207,
+  "source_tex_changes": 0,
+  "school_pdf_opened_pages": 0,
+  "pdf_ci_verified": false,
+  "records": [
+    {
+      "slot": "T0488",
+      "source_file": "book/01-topics-foundations.tex",
+      "source_git_blob_sha": "0da52b9560510b01f81976b51374838a85fe46de",
+      "exact_question_body_other_slots": [
+        "E0829"
+      ],
+      "question_latex": "\\begin{taskbox}{清华2021微积分期中分析·两种指数函数二阶相切极限（THU-2021-A1-MID-ANALYSIS-Q12）}\n求\n\\[\\lim_{x\\to e}\\frac{(x^x-e^e)^2}{e^x-x^e}.\\]\n\\end{taskbox}",
+      "archived_solution_latex": "\\ans 令 $h=x-e$。因 $(x^x)'=x^x(\\ln x+1)$，在 $x=e$ 有导数 $2e^e$，故\n\\[(x^x-e^e)^2=4e^{2e}h^2+o(h^2).\\]\n令 $g(x)=e^x-x^e$，则 $g(e)=g'(e)=0$，而\n\\[g''(e)=e^e-e(e-1)e^{e-2}=e^{e-1}.\\]\n因此 $e^x-x^e=\\frac12e^{e-1}h^2+o(h^2)$，极限为\n\\[\\boxed{\\frac{4e^{2e}}{\\frac12e^{e-1}}=8e^{e+1}}.\\]",
+      "independent_math_proof": "令h=x-e。由(x^x)'=x^x(ln x+1)，分子=(2e^e h+o(h))²=4e^(2e)h²+o(h²)。g(x)=e^x-x^e满足g(e)=g'(e)=0，g''(e)=e^e-e(e-1)e^(e-2)=e^(e-1)>0。分母=(e^(e-1)/2)h²+o(h²)，故比值极限8e^(e+1)。",
+      "math_qa_status": "independent_math_correct_given_archived_statement",
+      "original_official_pdf_opened": false,
+      "tex_ci_verified": false
+    },
+    {
+      "slot": "T0489",
+      "source_file": "book/01-topics-foundations.tex",
+      "source_git_blob_sha": "0da52b9560510b01f81976b51374838a85fe46de",
+      "exact_question_body_other_slots": [
+        "E0832"
+      ],
+      "question_latex": "\\begin{taskbox}{清华2021微积分期中分析·分式有理函数的最佳余弦逼近阶（THU-2021-A1-MID-ANALYSIS-Q15）}\n求常数 $a,b$，使\n\\[F(x)=\\cos x-\\frac{1+ax^2}{1+bx^2}\\]\n在 $x\\to0$ 时成为尽可能高阶的无穷小，并写出该阶的等价无穷小。\n\\end{taskbox}",
+      "archived_solution_latex": "\\ans 将分式作 Taylor 展开：\n\\[\\frac{1+ax^2}{1+bx^2}=1+(a-b)x^2-b(a-b)x^4+b^2(a-b)x^6+O(x^8).\\]\n而 $\\cos x=1-x^2/2+x^4/24-x^6/720+O(x^8)$。为使二次和四次系数消失，须\n$a-b=-1/2$ 且 $-b(a-b)=1/24$，解得\n\\[\\boxed{a=-\\frac5{12},\\quad b=\\frac1{12}}.\\]\n此时六次项系数为 $-1/720-[-(1/2)(1/12)^2]=1/480$，即\n\\[\\boxed{F(x)\\sim x^6/480},\\]\n其消失阶数恰为 $6$，因该系数非零。",
+      "independent_math_proof": "令t=x²，(1+at)/(1+bt)=1+(a-b)t-b(a-b)t²+b²(a-b)t³+O(t⁴)。cos x=1-x²/2+x⁴/24-x⁶/720+O(x⁸)。消二、四次系数条件a-b=-1/2、-b(a-b)=1/24，解b=1/12,a=-5/12。六次系数=-1/720-b²(a-b)=-1/720+1/288=1/480非零，故F(x)~x⁶/480，是两参数可达到的最高阶。",
+      "math_qa_status": "independent_math_correct_given_archived_statement",
+      "original_official_pdf_opened": false,
+      "tex_ci_verified": false
+    },
+    {
+      "slot": "T0564",
+      "source_file": "book/01-topics-foundations.tex",
+      "source_git_blob_sha": "0da52b9560510b01f81976b51374838a85fe46de",
+      "exact_question_body_other_slots": [
+        "E1493"
+      ],
+      "question_latex": "\\begin{taskbox}{北大高数上 A 期末整理·全部直线方向极小并不保证二维极小（PKU-2025-A1-FINAL-RECALL-Q07c）}\n判断下述逆命题：若对每个固定方向 $\\ell$，函数 $t\\mapsto g(t\\ell)$ 都在 $t=0$ 局部极小，则 $g$ 在 $(0,0)$ 必局部极小。要求给出严格证明或反例。\n\\end{taskbox}",
+      "archived_solution_latex": "\\ans 命题为假。取多项式\n\\[g(x,y)=(y-x^2)(y-2x^2)=y^2-3x^2y+2x^4.\\]\n沿任意固定非竖直或竖直方向 $(x,y)=(ta,tb)$，有\n\\[g(ta,tb)=t^2b^2-3t^3a^2b+2t^4a^4.\\]\n若 $b\\ne0$，二阶正项主导，故足够小的 $t$ 有 $g(ta,tb)\\ge0$；若 $b=0$，则 $g(ta,0)=2t^4a^4\\ge0$。因此每条固定直线在零点都局部极小。可是沿抛物线 $y=3x^2/2$，\n\\[g(x,3x^2/2)=(-x^2/2)(x^2/2)=-x^4/4<0\\quad(x\\ne0),\\]\n所以原点不是二维局部极小。关键在于直线邻域大小不能对方向统一选取。",
+      "independent_math_proof": "反例g(x,y)=(y-x²)(y-2x²)。每个固定直线方向(ta,tb)有g=t²b²-3t³a²b+2t⁴a⁴。若b≠0，正二次项在t→0主导；若b=0，则g=2t⁴a⁴≥0，因此各方向均在0有局部最小。但沿抛物线y=3x²/2，g=-x⁴/4<0，故二维原点不是局部最小。不同直线的邻域尺寸不统一。",
+      "math_qa_status": "independent_math_correct_given_archived_statement",
+      "original_official_pdf_opened": false,
+      "tex_ci_verified": false
+    },
+    {
+      "slot": "T0565",
+      "source_file": "book/01-topics-foundations.tex",
+      "source_git_blob_sha": "0da52b9560510b01f81976b51374838a85fe46de",
+      "exact_question_body_other_slots": [
+        "E1494"
+      ],
+      "question_latex": "\\begin{taskbox}{北大高数上 A 期末整理·对数隐函数的唯一全局极大（PKU-2025-A1-FINAL-RECALL-Q08）}\n设 $z=z(x,y)>0$ 由\n\\[(x^2+y^2)z+\\ln z+2(x+y+1)=0\\]\n确定。求 $z$ 的全局最大值及取值点，并判断有无全局最小值。\n\\end{taskbox}",
+      "archived_solution_latex": "\\ans 对任意固定 $(x,y)$，函数\n$F_{x,y}(z)=(x^2+y^2)z+\\ln z+2(x+y+1)$ 在 $z>0$ 的导数为 $x^2+y^2+1/z>0$，且两端极限分别为 $-\\infty,+\\infty$，故有唯一正根，且由隐函数定理光滑依赖于 $(x,y)$。注意\n\\[F_{x,y}(1)=x^2+y^2+2x+2y+2=(x+1)^2+(y+1)^2\\ge0.\\]\n由于对 $z$ 严格递增，零点必满足 $0<z\\le1$，等号仅在 $(x,y)=(-1,-1)$ 成立。因此 $\\boxed{\\max z=1}$。又取 $x=y=t\\to+\\infty$ 时，$F_{t,t}(\\varepsilon)\\to+\\infty$ 对每个固定 $\\varepsilon>0$ 成立，故 $z(t,t)\\to0$。由于 $z$ 始终正，$\\inf z=0$ 不达到，故无全局最小值。",
+      "independent_math_proof": "对固定(x,y)，H(z)=(x²+y²)z+ln z+2(x+y+1)，z>0，严格增因H'=x²+y²+1/z>0，且z→0+时H→-∞、z→∞时H→∞，故有唯一正根。H(1)=(x+1)²+(y+1)²≥0，所以根z≤1且仅(x,y)=(-1,-1)等号，最大1。沿x=y=t→∞，每个ε>0固定时H(ε)→∞，故根z(t,t)<ε最终，表明inf z=0未取到，无全局最小。",
+      "math_qa_status": "independent_math_correct_given_archived_statement",
+      "original_official_pdf_opened": false,
+      "tex_ci_verified": false
+    },
+    {
+      "slot": "T0604",
+      "source_file": "book/01-topics-foundations.tex",
+      "source_git_blob_sha": "0da52b9560510b01f81976b51374838a85fe46de",
+      "exact_question_body_other_slots": [
+        "E0538"
+      ],
+      "question_latex": "\\begin{taskbox}{清华2012级微积分A(2)期中·单位圆盘上二元二次函数的极值（Q03）}\n求 $f=x^2-xy+y^2-x-y$ 在 $D=\\{(x,y):x^2+y^2\\le1\\}$ 上的最大值及最小值。\n\\end{taskbox}",
+      "archived_solution_latex": "\\ans 内部驻点条件 $2x-y-1=-x+2y-1=0$ 只给 $(1,1)$，不在圆盘内。边界上 $s=x+y\\in[-\\sqrt2,\\sqrt2]$，且 $xy=(s^2-1)/2$，所以 $f=\\frac32-s-\\frac12s^2$。该凹二次函数在 $s=-1$ 取最大值 $2$，在 $s=\\sqrt2$ 取最小值 $\\frac12-\\sqrt2$。故\n\\[\\boxed{\\max_Df=2,\\quad \\min_Df=\\frac12-\\sqrt2}.\\]\n最大值点 $(0,-1),(-1,0)$；最小值点 $(1/\\sqrt2,1/\\sqrt2)$。\n\n\n% THU 2017 A2 midterm, 20 new tasks + 4 cross-year links\n\n\n% PKUTHU-1110 | THU-2017-A2-MID-FOLK-Q01a | third-party historical PDF page 48",
+      "independent_math_proof": "内部驻点由2x-y-1=0、2y-x-1=0解为(1,1)，不在单位圆盘，极值须在圆周。设s=x+y∈[-√2,√2]，圆上xy=(s²-1)/2，故f=3/2-s-s²/2。最大在s=-1为2，点(0,-1)、(-1,0)。两端比较最小为s=√2处1/2-√2，点(1/√2,1/√2)。",
+      "math_qa_status": "independent_math_correct_given_archived_statement",
+      "original_official_pdf_opened": false,
+      "tex_ci_verified": false
+    },
+    {
+      "slot": "T0732",
+      "source_file": "book/01-topics-foundations.tex",
+      "source_git_blob_sha": "0da52b9560510b01f81976b51374838a85fe46de",
+      "exact_question_body_other_slots": [
+        "E1048"
+      ],
+      "question_latex": "\\begin{taskbox}{清华2009级一元微积分期末·反正切广义积分（F03）}\n计算\n\\[\\int_1^\\infty\\frac{\\arctan x}{x^2}\\,dx.\\]\n\\end{taskbox}",
+      "archived_solution_latex": "\\ans 分部积分取 $u=\\arctan x,\\ dv=x^{-2}dx$，则\n\\[\\int_1^\\infty\\frac{\\arctan x}{x^2}dx\n=\\left[-\\frac{\\arctan x}{x}\\right]_1^\\infty+\n\\int_1^\\infty\\frac{dx}{x(1+x^2)}.\\]\n第一项为 $\\pi/4$，第二项由 $\\frac1{x(1+x^2)}=\\frac1x-\\frac{x}{1+x^2}$ 积分得 $\\frac12\\ln2$。结果为 $\\boxed{\\frac\\pi4+\\frac12\\ln2}$。",
+      "independent_math_proof": "先由0≤arctan x≤π/2可比较x^-2证明绝对收敛。取u=arctan x，dv=dx/x²，分部得I=[-arctan x/x]_1^∞+∫_1^∞dx/[x(1+x²)]。首项π/4，后一积分=∫(1/x-x/(1+x²))dx=[ln x-1/2 ln(1+x²)]_1^∞=(ln 2)/2，故I=π/4+(ln2)/2。",
+      "math_qa_status": "independent_math_correct_given_archived_statement",
+      "original_official_pdf_opened": false,
+      "tex_ci_verified": false
+    },
+    {
+      "slot": "T0747",
+      "source_file": "book/01-topics-foundations.tex",
+      "source_git_blob_sha": "0da52b9560510b01f81976b51374838a85fe46de",
+      "exact_question_body_other_slots": [
+        "E0575"
+      ],
+      "question_latex": "\\begin{taskbox}{清华2013级微积分A(1)期末·非负振荡广义积分的参数（F10）}\n确定实数 $p$，使 $\\int_1^\\infty(1-\\cos x^{-p})\\,dx$ 收敛。\n\\end{taskbox}",
+      "archived_solution_latex": "\\ans 当 $p>0$，$x^{-p}\\to0$，$1-\\cos(x^{-p})\\sim\\frac12x^{-2p}$，故收敛当且仅当 $2p>1$。$p=0$ 被积函数为正的常数，发散；$p<0$ 时，令 $q=-p>0$ 和 $u=x^q$，积分变为 $\\frac1q\\int_1^\\infty(1-\\cos u)u^{1/q-1}du$。在每段 $[2k\\pi+\\pi/2,2k\\pi+3\\pi/2]$ 上 $1-\\cos u\\ge1$，相应正项积分总和发散（$1/q-1>-1$）。因此 $\\boxed{p>1/2}$。",
+      "independent_math_proof": "p>0时1-cos(x^-p)~x^(-2p)/2，尾积分可积当且仅当2p>1。p=0时被积函数常正，发散。p<0时设q=-p>0、u=x^q，化为q^-1∫_1^∞(1-cos u)u^(1/q-1)du。在每段[2πk+π/2,2πk+3π/2]被积余弦因子≥1，积分和与∑k^(1/q-1)同阶且指数>-1，故发散。条件p>1/2。",
+      "math_qa_status": "independent_math_correct_given_archived_statement",
+      "original_official_pdf_opened": false,
+      "tex_ci_verified": false
+    },
+    {
+      "slot": "T0818",
+      "source_file": "book/02-topics-advanced.tex",
+      "source_git_blob_sha": "4913fbbfe34031706234a9960169abce655c1473",
+      "exact_question_body_other_slots": [
+        "E0955"
+      ],
+      "question_latex": "\\begin{taskbox}{清华微积分·经过原点的对数切线围成区域（THU-2022-CALC-FINAL-Q10）}\n从原点作曲线 $y=\\ln x$ 的切线，以该切线、曲线和 $x$ 轴围成有界区域 $D$，求其面积及绕 $x$ 轴旋转的体积。\n\\end{taskbox}",
+      "archived_solution_latex": "\\ans 在 $x=a$ 处切线为 $y=x/a+\\ln a-1$；过原点推出 $a=e$，切线为 $y=x/e$。区域上缘在 $0\\le x\\le e$ 为 $x/e$，下缘在 $0\\le x\\le1$ 为 $0$、在 $1\\le x\\le e$ 为 $\\ln x$。故\n\\[A=\\int_0^e\\frac xe\\,dx-\\int_1^e\\ln x\\,dx=\\boxed{\\frac e2-1}.\\]\n圆盘垫片法得\n\\[V=\\pi\\left(\\int_0^e\\frac{x^2}{e^2}dx-\\int_1^e(\\ln x)^2dx\\right)\n=\\boxed{\\pi\\left(2-\\frac{2e}{3}\\right)}.\\]",
+      "independent_math_proof": "y=ln x在x=a切线y=x/a+ln a-1，过原点需ln a=1故a=e，切线y=x/e。围域为0≤x≤1时0≤y≤x/e，1≤x≤e时ln x≤y≤x/e。面积A=∫_0^e x/e dx-∫_1^e ln x dx=e/2-1。旋转体积V=π[∫_0^e x²/e² dx-∫_1^e(ln x)²dx]=π[e/3-(e-2)]=π(2-2e/3)。",
+      "math_qa_status": "independent_math_correct_given_archived_statement",
+      "original_official_pdf_opened": false,
+      "tex_ci_verified": false
+    },
+    {
+      "slot": "T0827",
+      "source_file": "book/02-topics-advanced.tex",
+      "source_git_blob_sha": "4913fbbfe34031706234a9960169abce655c1473",
+      "exact_question_body_other_slots": [
+        "E0715"
+      ],
+      "question_latex": "\\begin{taskbox}{清华2018微积分A(1)期中·反幂函数切线所围三角形面积的参数极限（Q03）}\n设 $\\lambda>0$、$a>0$，曲线 $y=x^{-\\lambda}$ 在 $x=a$ 的切线与坐标轴围成三角形。求切线、面积以及 $a\\to+\\infty$ 时面积的变化趋势。\n\\end{taskbox}",
+      "archived_solution_latex": "\\ans 切线斜率为 $-\\lambda a^{-\\lambda-1}$，所以\n\\[\\boxed{y=-\\lambda a^{-\\lambda-1}x+(1+\\lambda)a^{-\\lambda}}.\\]\n两轴截距分别为 $a(1+\\lambda)/\\lambda$ 和 $(1+\\lambda)a^{-\\lambda}$，故\n\\[\\boxed{S(a)=\\frac{(1+\\lambda)^2}{2\\lambda}a^{1-\\lambda}}.\\]\n当 $0<\\lambda<1$ 时 $S\\to+\\infty$；当 $\\lambda=1$ 时恒为 $2$；当 $\\lambda>1$ 时 $S\\to0$。\n\n\n% === THU 2006 final: independently verified; P01 source symbol corrected ===\n\n\n% PKUTHU-0818 | THU-2006-CALC-FINAL-FOLK-Q02 | printed page 21, independent re-solution",
+      "independent_math_proof": "y=x^-λ在a处切线y=-λa^(-λ-1)x+(1+λ)a^-λ。正轴截距a(1+λ)/λ、(1+λ)a^-λ，面积S=(1+λ)²a^(1-λ)/(2λ)。a→∞时0<λ<1面积∞，λ=1恒2，λ>1趋0。",
+      "math_qa_status": "independent_math_correct_given_archived_statement",
+      "original_official_pdf_opened": false,
+      "tex_ci_verified": false
+    },
+    {
+      "slot": "T0835",
+      "source_file": "book/02-topics-advanced.tex",
+      "source_git_blob_sha": "4913fbbfe34031706234a9960169abce655c1473",
+      "exact_question_body_other_slots": [
+        "E0379"
+      ],
+      "question_latex": "\\begin{taskbox}{清华2010级微积分A(1)期末·圆弧旋转体体积和表面积（Q02）}\n曲线 $x=1+\\sqrt2\\cos t,\\ y=-1+\\sqrt2\\sin t$，$t\\in[\\pi/4,3\\pi/4]$，与 $x$ 轴围成的区域绕 $x$ 轴旋转。求体积和旋转曲面面积。\n\\end{taskbox}",
+      "archived_solution_latex": "\\ans 曲线在此参数区间 $y\\ge0,\\ x'=-\\sqrt2\\sin t<0$，因此\n\\[V=\\pi\\sqrt2\\int_{\\pi/4}^{3\\pi/4}(-1+\\sqrt2\\sin t)^2\\sin t\\,dt\n=\\boxed{2\\pi\\left(\\frac53-\\frac\\pi2\\right)}.\\]\n弧长元为 $ds=\\sqrt2\\,dt$，故\n\\[S=2\\pi\\sqrt2\\int_{\\pi/4}^{3\\pi/4}(-1+\\sqrt2\\sin t)\\,dt\n=\\boxed{2\\sqrt2\\pi\\left(2-\\frac\\pi2\\right)}.\\]\n\n\n% THU 2013 A1 final sample: corrected implicit IVP caveat\n\n\n% PKUTHU-0892 | THU-2013-CALC-FINAL-FOLK-F07 | third-party PDF screenshot p.29",
+      "independent_math_proof": "参数t∈[π/4,3π/4]，y=-1+√2 sin t≥0，x'=-√2 sin t<0，弧速√2。圆盘法V=π√2∫y² sin t dt（相同区间）=π(10/3-π)。曲面面积S=2π√2∫y dt=√2π(4-π)。归档的两个分解形式代数等价，且T0821/E1251同数学主题。",
+      "math_qa_status": "independent_math_correct_given_archived_statement",
+      "original_official_pdf_opened": false,
+      "tex_ci_verified": false
+    },
+    {
+      "slot": "T0838",
+      "source_file": "book/02-topics-advanced.tex",
+      "source_git_blob_sha": "4913fbbfe34031706234a9960169abce655c1473",
+      "exact_question_body_other_slots": [
+        "E0584"
+      ],
+      "question_latex": "\\begin{taskbox}{清华2013级微积分A(1)期末·指数螺旋旋转曲面面积（Q04）}\n参数曲线 $x=e^t\\cos t,\\ y=e^t\\sin t$，$0\\le t\\le\\pi/2$ 绕 $x$ 轴旋转所得曲面面积是多少？\n\\end{taskbox}",
+      "archived_solution_latex": "\\ans 速度 $\\sqrt{x'^2+y'^2}=\\sqrt2e^t$，且 $y\\ge0$。旋转曲面面积\n\\[S=2\\pi\\int_0^{\\pi/2}y\\sqrt{x'^2+y'^2}\\,dt\n=2\\sqrt2\\pi\\int_0^{\\pi/2}e^{2t}\\sin t\\,dt.\\]\n因原函数为 $e^{2t}(2\\sin t-\\cos t)/5$，可得\n\\[\\boxed{S=\\frac{2\\sqrt2\\pi}{5}(2e^\\pi+1)}.\\]\n\n\n% THU 2016 A1 final: one duplicated 2013 rotation linked, not recounted\n\n\n% PKUTHU-0916 | THU-2016-CALC-FINAL-FOLK-F10 | third-party PDF screenshot page 31, verified independent solution",
+      "independent_math_proof": "x=e^t cos t,y=e^t sin t导数分别e^t(cos t-sin t)、e^t(sin t+cos t)，速度√2e^t，y≥0。面积S=2π∫y ds=2√2π∫_0^(π/2)e^(2t) sin t dt。原函数e^(2t)(2sin t-cos t)/5，端点给(2e^π+1)/5，所以S=(2√2π/5)(2e^π+1)。",
+      "math_qa_status": "independent_math_correct_given_archived_statement",
+      "original_official_pdf_opened": false,
+      "tex_ci_verified": false
+    },
+    {
+      "slot": "T0893",
+      "source_file": "book/02-topics-advanced.tex",
+      "source_git_blob_sha": "4913fbbfe34031706234a9960169abce655c1473",
+      "exact_question_body_other_slots": [
+        "E0921"
+      ],
+      "question_latex": "\\begin{taskbox}{清华微积分 A(2)·跳跃奇函数的 Fourier 正弦级数求和（C02）}\n令 $f$ 为 $2\\pi$ 周期函数，在 $0<x<\\pi$ 上等于 $1$，在 $-\\pi<x<0$ 上等于 $-1$，在跳点定义为 $0$。求\n\\[\\frac11+\\frac13-\\frac15-\\frac17+\\frac19+\\frac1{11}-\\cdots.\\]\n\\end{taskbox}",
+      "archived_solution_latex": "\\ans 奇函数的 Fourier 级数为\n\\[f(x)=\\frac4\\pi\\sum_{k=0}^\\infty\\frac{\\sin((2k+1)x)}{2k+1}\\quad(0<x<\\pi).\\]\n令 $x=\\pi/4$，则各正弦值依次为 $\\sqrt2/2,\\sqrt2/2,-\\sqrt2/2,-\\sqrt2/2,\\dots$。因此\n\\[1=\\frac{2\\sqrt2}\\pi\\left(1+\\frac13-\\frac15-\\frac17+\\cdots\\right),\\]\n所求为 $\\boxed{\\pi/(2\\sqrt2)}$。",
+      "independent_math_proof": "给定奇方波的Fourier正弦系数b_n=2/π∫_0^πsin(nx)dx=2(1-(-1)^n)/(πn)，只有奇数系数4/(πn)。在连续点x=π/4，傅立叶级数和为1，因此1=(4/π)∑sin((2k+1)π/4)/(2k+1)。正弦符号依次++--循环，绝对值√2/2，故目标分组交错奇倒数级数为π/(2√2)。",
+      "math_qa_status": "independent_math_correct_given_archived_statement",
+      "original_official_pdf_opened": false,
+      "tex_ci_verified": false
+    },
+    {
+      "slot": "T0933",
+      "source_file": "book/02-topics-advanced.tex",
+      "source_git_blob_sha": "4913fbbfe34031706234a9960169abce655c1473",
+      "exact_question_body_other_slots": [
+        "E0233"
+      ],
+      "question_latex": "\\begin{taskbox}{清华2008级多元微积分期中·奇延拓级数在跳跃点的纠错（F02）}\n设函数 $f(x)=x^2$（$0\\le x\\le1/2$），$f(x)=-2x$（$1/2\\le x\\le1$），将 $f(x)$ 展开成周期为 $T=2$ 的正弦 Fourier 级数 $S(x)$，求 $S(-5/2)$。\n\\end{taskbox}",
+      "archived_solution_latex": "\\ans 由周期性将 $-5/2$ 移至 $-1/2$。在 $x=1/2$，左右极限为 $1/4,-1$，故 Fourier 和为 $(1/4-1)/2=-3/8$。正弦级数为奇函数，故在 $x=-1/2$ 的和是 $\\boxed{3/8}$。\\textbf{原卷瑕疵：}印页35两个分段在 $x=1/2$ 均取等号，函数值有冲突；修改单个端点取值不改变 Fourier 系数和跳跃点的级数和。民间参考答案写 $7/8$，与原题两侧极限的平均不符，正确为 $3/8$。",
+      "independent_math_proof": "周期2使S(-5/2)=S(-1/2)，纯正弦级数是奇函数，故等于-S(1/2)。右侧x=1/2两段左右极限为1/4与-1，Dirichlet收敛定理给S(1/2)=(1/4-1)/2=-3/8，故答案3/8。题面x=1/2两段均有等号造成点值不一致，但单点修改不影响系数；民间7/8与极限平均不符。",
+      "math_qa_status": "original_reference_error_flag_with_correct_conditional_solution",
+      "original_official_pdf_opened": false,
+      "tex_ci_verified": false
+    },
+    {
+      "slot": "T0971",
+      "source_file": "book/02-topics-advanced.tex",
+      "source_git_blob_sha": "4913fbbfe34031706234a9960169abce655c1473",
+      "exact_question_body_other_slots": [
+        "E0814"
+      ],
+      "question_latex": "\\begin{taskbox}{清华2020《高等微积分1》期末·交错对数级数的负无穷发散与原卷定义域修正（Q05b）}\n讨论\n\\[\\sum_{n=2}^\\infty\\ln\\left(1+\\frac{(-1)^n}{\\sqrt n}\\right)\\]\n的敛散性，并解释原试卷写成从 $n=1$ 起求和的问题。\n\\end{taskbox}",
+      "archived_solution_latex": "\\ans 先注意 $n=1$ 时对数内是 $1-1=0$，$\\ln0$ 在实数域\\emph{无定义}，所以原式从 $n=1$ 起并不是定义良好的实数级数。将起点改为 $n=2$ 才可讨论收敛性。\n\n\n对 $n\\ge4$ 令 $u_n=(-1)^n/\\sqrt n$，$|u_n|\\le1/2$。Taylor 公式及统一余项界给出\n\\[\\ln(1+u_n)=u_n-\\frac{u_n^2}{2}+O(|u_n|^3)\n=\\frac{(-1)^n}{\\sqrt n}-\\frac1{2n}+O(n^{-3/2}).\\]\nLeibniz 判别法说明 $\\sum_{n\\ge2}(-1)^n/\\sqrt n$ 收敛，$\\sum n^{-3/2}$ 也绝对收敛，而调和级数 $\\sum 1/n$ 发散。因此\n\\[\\sum_{n=2}^N\\ln\\left(1+\\frac{(-1)^n}{\\sqrt n}\\right)\n=-\\frac12\\ln N+O(1)\\xrightarrow[N\\to\\infty]{}-\\infty.\\]\n所以修正后的级数 $\\boxed{\\text{发散到 }-\\infty}$，且原试卷的 $n=1$ 首项错误需在正式解答中标记。\n\n\n% PKUTHU-1386 | THU-2020-HC1-FINAL-Q07a | 2-page THU 2020-12-30 examination, independent proof",
+      "independent_math_proof": "若原始从n=1起，首项ln(1-1)=ln0无实数定义，必须区分原卷无定义与修订从n=2开始的级数。对n≥4令u_n=(-1)^n/√n，ln(1+u_n)=(-1)^n/√n-1/(2n)+O(n^-3/2)。交错项总和收敛，余项绝对收敛，负调和项部分和=-1/2 ln N+O(1)→-∞。故校正首项后的级数负无穷发散。",
+      "math_qa_status": "original_reference_error_flag_with_correct_conditional_solution",
+      "original_official_pdf_opened": false,
+      "tex_ci_verified": false
+    }
+  ]
+}
