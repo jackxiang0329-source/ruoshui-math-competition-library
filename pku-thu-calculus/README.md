@@ -1,3 +1,9 @@
+## 2026-10-31｜QA49：100题槽严格独立数学质检，累计2195/3031
+
+从最新main的QA48基线**2095/3031**继续，新增100个历史未计数题槽（专题50、试卷50；原12轮均衡覆盖，前两轮各5+5，其余每轮4+4），逐题核读原题完整LaTeX、当前归档解答及定义域条件，并给出独立计算证明。100题数学结果与归档一致，本批未发现新的TeX数学勘误。四份原书的3031题答结构、源Git blob SHA、100个快照包含性、历史掩码去重与轮次分布均已实际执行断言。累计**2195/3031（72.42%）**、尚余**836**。全部100题学校原始PDF本轮打开**0页**，来源均为needs-review；学校原卷认证、跨源语义去重及整书XeLaTeX/PDF成功CI均**未确认**。[逐题复算报告](docs/qa49_100_independent_math_review_2026-10-31.md) · [原题及完整归档解析LaTeX快照](meta/qa49_100_full_question_answer_snapshot_2026-10-31.json) · [100题独立数学证明及JSON台账](meta/qa49_100_strict_math_checks_2026-10-31.json)。
+
+---
+
 ## 2026-10-31｜QA48：100题槽独立数学严格质检，累计2095/3031
 
 在main的QA47基线**1995/3031**上，读取QA10—QA47历史**2006条复核记录、1995个唯一题槽**构建防重位图，选取**100个未复核题槽**（专题50、试卷50；前两轮各5+5，余十轮各4+4）。独立重算100份数学推导，对齐四份原生TeX原题、原答案及源Git blob SHA；撤换了两个依赖上问题意的候选E0984、E1510，改选可独立审查的E0986、E1490。本批数学结论均与当前归档一致，**没有发现需要重新修改原书TeX的数学错误**；累计 **2095/3031（69.12%）**，**剩余936**。四份TeX题答计数808+692+1273+258=3031；100题历史ID无重号，**46个精确同文候选**尚待语义去重，题槽数不等于学校真题数。重点标注E0068、E0119的历史转录问题，E0344右侧定义域，E1047的反正切分支，E1202/T1300整球面S⁺的原卷条件以及E1252既存源参考答案纠错；四个数学结果执行独立数值一致性抽查并通过（不代替证明）。学校原始PDF本轮打开**0页**，全部100题题源仍需核验；**Python结构守卫尚未单独执行，整书XeLaTeX/PDF编译无成功CI凭据**。所有结果已直接推送GitHub，无本地交付文件。[100题逐题严格复算报告](docs/qa48_100_independent_math_review_2026-10-31.md) · [完整原题及原解LaTeX快照](meta/qa48_100_full_question_answer_snapshot_2026-10-31.json) · [QA48质检台账](meta/qa48_100_strict_math_checks_2026-10-31.json) · [预选及历史防重位图](meta/qa48_100_preselection_source_snapshot_2026-10-31.json) · [QA48结构回归守卫](scripts/qa48_incremental_guard.py) · [独立推导1/5](meta/qa48_independent_derivations_part01_20_2026-10-31.json) · [独立推导2/5](meta/qa48_independent_derivations_part02_20_2026-10-31.json) · [独立推导3/5](meta/qa48_independent_derivations_part03_20_2026-10-31.json) · [独立推导4/5](meta/qa48_independent_derivations_part04_20_2026-10-31.json) · [独立推导5/5](meta/qa48_independent_derivations_part05_20_2026-10-31.json)。
