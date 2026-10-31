@@ -1,3 +1,9 @@
+## 2026-10-31｜QA36：新验24题，历史重复计数勘误，真实累计1147/3031
+
+本次从main 5b789faefb9a2c7e78d84ea115c9ad08a6e47c04 读取四份原书及QA10—QA35历史第三遍复核台账，严格逐题重新验算24个未计入历史唯一集合的题槽（12轮各1专题、1试卷），题面及解析快照与原生TeX对应。**历史累计纠错：**历史1134条记录实际仅1123个唯一ID（QA23—QA35内部有10条重复，另T1188与QA16重叠），不是此前公告的1133。QA36新增24个互异且不重号题槽后，累计**1147/3031**，剩余**1884**；原历史记录不删除，保持追溯。四份原书源Git blob SHA、3031题答结构、题答快照对应检查本轮实际执行通过，原书TeX未修改。学校原始试卷PDF本轮打开0页、来源仍needs-review，尚未取得整书XeLaTeX/PDF成功CI凭证。详见[逐题独立数学验算](docs/qa36_24_independent_math_review_2026-10-31.md)、[完整题答快照](meta/qa36_24_full_question_answer_snapshot_2026-10-31.json)、[JSON台账](meta/qa36_24_strict_math_checks_2026-10-31.json)、[结构守卫](scripts/qa36_incremental_guard.py)。
+
+---
+
 ## 2026-10-30｜QA35：24题槽第三遍独立验算，累计1133/3031
 
 从QA34的1109个唯一题槽接续，核对QA10—QA34历史1110条记录/1109唯一（T1188历史重复），本轮新增**24个历史未复核题槽**，原12轮每轮1专题+1试卷，累计**1133/3031**，剩余**1898**。24题逐题核读完整原生LaTeX题面与归档解析，重新推导结论均吻合；无新TeX勘误。跨源精确同文候选10槽，明确原创训练2槽；原学校PDF新核0页，24槽均保留来源needs-review。实际检查四份TeX的3031题答结构、题答原文快照、源Git blob SHA及历史ID去重；结构检查不等于数学证明，整书PDF构建成功仍未验收。见[逐题报告](docs/qa35_24_independent_math_review_2026-10-30.md)、[完整题答快照](meta/qa35_24_full_question_answer_snapshot_2026-10-30.json)、[JSON台账](meta/qa35_24_strict_math_checks_2026-10-30.json)、[结构守卫](scripts/qa35_incremental_guard.py)。
