@@ -2,7 +2,7 @@
 
 - 仓库：https://github.com/jackxiang0329-source/ruoshui-math-problem-archive
 - 目录：runs/2026-11-07/run-43/
-- 最新主分支 HEAD（本记录更新后）：待回读确认。
+- 本记录更新后已重新读取 main HEAD 和本文件，确认主分支指向本记录的最新提交。
 
 ## 已推送内容
 - Hypatia Grade 11：TeX、README、12分问逐题CSV、进度CSV、编译审计JSON、来源版权日志。
