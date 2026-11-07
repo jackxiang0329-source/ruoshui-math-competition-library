@@ -1,29 +1,23 @@
 # 第46轮 GitHub 提交与回读记录
 
-仓库：jackxiang0329-source/ruoshui-math-problem-archive
+仓库：jackxiang0329-source/ruoshui-math-problem-archive  
 目录：runs/2026-11-07/run-46/
 
-实际推送并逐文件回读的文本文件：
-- 2026_CEMC_CTMC_个人赛段_10题中文译录.tex
-- 2026_CEMC_CTMC_个人赛段_10题逐题质检.csv
-- 第46轮_来源版权与范围日志.md
-- 第46轮_实际工作摘要.md
-- 第46轮_编译与完整性审计.json
-- README.md
+## 实际推送并回读
+- CTMC个人赛段可编辑TeX：已推送并回读，含10题并以 \end{document} 结束。
+- CTMC逐题CSV：已推送并回读，10条逐题记录。
+- 来源版权日志、工作摘要、编译审计JSON、README：已推送并回读。
+- 第46轮全球实际进度与遗留台账CSV：已推送并回读。
+- 意大利女子数学团体赛进度更新：仅推送元数据，不含译文正文；已回读确认累计5/21、剩余16题。
+- 意大利Q1—Q5中文TeX/PDF未上传GitHub，因为Q4—Q5未取得中文译文公开再版许可；仅作为本轮个人学习/内部核验交付。
+- CTMC PDF二进制及两份PDF视觉总览留在本轮交付包，未声称上传GitHub。
 
-逐文件回读结果：
-- TeX：非空，含10道题，且以 \end{document} 结束。
-- CSV：非空，10条逐题记录。
-- 来源日志、工作摘要、审计JSON及README：均非空。
-- PDF二进制和视觉总览留在本轮交付包，没有声称上传GitHub。
+## 关键提交
+- CTMC TeX：0244e8d757a79b071c507f28ee0dde33dd9dd36d
+- CTMC逐题CSV：2ff7568990f78892b7fdd2791508ca46020d5378
+- 工作摘要更新：5738f3fdcaa33a17f0f018ef0f6d7143b5ca7b77
+- 编译审计更新：6074be3e8fd90498fffea8efc2252acfeb2e70d2
+- 全球进度CSV：2c7e087c2b5740051c13b3f0adc5b843231ea73d
+- 意大利进度元数据：ae34f49b28741a68331966b7015aa93740e0c634
 
-写入上述六个文件的连续提交：
-- TeX：0244e8d757a79b071c507f28ee0dde33dd9dd36d
-- CSV：2ff7568990f78892b7fdd2791508ca46020d5378
-- 来源版权日志：eb144cba9870b3654cc4dd7a1241edb423aafa7d
-- 工作摘要：52acd3e8fbf682c89b76c892a3c423828f37fad7
-- 审计JSON：13b94c36bf18677cbd341cd07d754e55fb851136
-- README：9d011115d794109e413910a65f261ab0ae836e7
-
-PDF本地SHA256：
-68c32c77733c18d6f2a75b86a1ec092d29788d32a73f1b5b373f5abb6af7811c
+本记录写入前，最后一个已验证提交为：ae34f49b28741a68331966b7015aa93740e0c634。
