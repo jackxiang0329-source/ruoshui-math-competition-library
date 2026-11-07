@@ -1,24 +1,26 @@
 # 第43轮 GitHub 推送与回读记录
 
-- 仓库：https://github.com/jackxiang0329-source/ruoshui-math-problem-archive
-- 本轮目录：runs/2026-11-07/run-43/
-- 最新主分支 HEAD：4cc1bc2019753e843518fd7195826fa28895642e
+仓库：https://github.com/jackxiang0329-source/ruoshui-math-problem-archive
+目录：runs/2026-11-07/run-43/
 
-## 已推送的文件与提交
-- 可编辑 TeX：2026_CEMC_Hypatia_Grade11_中文忠实译录.tex — 795a55b641befe264f7ad2cd3e37c4696712ba91
-- README：README.md — 856015b994beb6e3ebe0bcca35e05cf69ee95630
-- 12分问逐题质检 CSV：2026_CEMC_Hypatia_12个分问_逐题翻译与质检.csv — e222a2739a21a6fff20eb329a208441d75053c90
-- 全球进度摘要 CSV：第43轮_全球竞赛实际进度摘要.csv — 2cbf5c9339a54d20f5f1dd534915aaeb2fa88cc0
-- 编译与完整性审计 JSON：第43轮_编译与逐题完整性审计.json — be507961c2a8346508378209716d547415e9df21
-- 来源版权及疑题日志：2026_CEMC_Hypatia_来源版权与疑题日志.md — 4cc1bc2019753e843518fd7195826fa28895642e
+## 已推送内容
+- Hypatia：TeX、README、12分问逐题CSV、进度CSV、编译审计JSON、来源版权日志。
+- Galois：TeX、README、13分问逐题CSV、进度CSV、编译审计JSON、来源版权日志。
+- 两套CEMC补充卷合并进度摘要。
 
-## 回读核验
-通过 GitHub 远端 raw 文件接口重新读取以上 6 个文件，均返回非空内容；远端 main HEAD 回读为 4cc1bc2019753e843518fd7195826fa28895642e。
-- TeX 回读字符数：7002
-- README 回读字符数：519
-- 逐题 CSV 回读字符数：1089
-- 进度 CSV 回读字符数：211
-- 审计 JSON 回读字符数：1650
-- 来源日志回读字符数：1231
+## 已验证的提交
+- Hypatia TeX：795a55b641befe264f7ad2cd3e37c4696712ba91
+- Hypatia README：856015b994beb6e3ebe0bcca35e05cf69ee95630
+- Hypatia QA CSV：e222a2739a21a6fff20eb329a208441d75053c90
+- Hypatia 进度 CSV：2cbf5c9339a54d20f5f1dd534915aaeb2fa88cc0
+- Hypatia 审计 JSON：be507961c2a8346508378209716d547415e9df21
+- Hypatia 来源日志：4cc1bc2019753e843518fd7195826fa28895642e
+- Galois TeX：9112b3a0aca9bfaba5a3118b8c3afd0f894f02b3
+- Galois README：3afe599116acf6920370b1afc2ba7477626d7b26
+- Galois QA CSV：cd18057da8bc993f838e8058f838cd43e1455685
+- Galois 进度 CSV：4c577763c84fc256c1209ff5d8772cf6d40747ae
+- Galois 审计 JSON：1693d28feeb0d829cbc2e58bf6c0e803c214f19a
+- Galois 来源日志：0ba36ea00c3e1d74b41012bd7ee6fb2d13c5f6d8
+- 合并摘要：66df3ce4ed3f2a5f9334739987077970d134f1ca
 
-PDF 是二进制交付文件，本轮保留在可下载交付包；本次 GitHub 内容接口仅推送文本源文件及元数据，没有声称 PDF 已上传。
+PDF是二进制交付文件，本轮保留在可下载交付包；本次GitHub文本内容接口推送TeX与元数据，没有声称PDF已上传。
