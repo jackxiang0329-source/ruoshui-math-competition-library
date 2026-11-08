@@ -1,0 +1,115 @@
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+\usepackage[a4paper,margin=18mm,top=17mm,bottom=17mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,enumitem,xcolor,tikz,hyperref,fancyhdr,array}
+\usetikzlibrary{arrows.meta,calc}
+\hypersetup{colorlinks=true,urlcolor=blue!55!black,linkcolor=black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[itemize]{leftmargin=2em,itemsep=2pt,topsep=2pt}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\itemp}[2]{\par\medskip\noindent{\bfseries\color{blue!55!black}第 #1 题}\hfill{\scriptsize\color{gray}原卷PDF第 #2 页}\par\smallskip}
+\newcommand{\choices}[5]{\par\smallskip{\small (A) #1\qquad (B) #2\qquad (C) #3\qquad (D) #4\qquad (E) #5}\par}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 2026年墨西哥数学奥林匹克邀请赛}\par\vspace{3pt}
+{\Large\bfseries 第4级（Nivel 4）}\par\vspace{3pt}
+{\small 全部15道原题｜完整中文题面与原印选项｜仅习题，不含解答}\par
+\end{center}
+\vspace{3pt}
+\noindent\textbf{官方来源：}\url{https://examen.ommenlinea.org/api/examen/file/uoy1NO/invitacionOmm2026_4.pdf}\par
+\noindent\textbf{官方索引：}\url{https://examen.ommenlinea.org/2026}\par
+\noindent\textbf{原卷页码：}第1页Q1—Q4；第2页Q5—Q9；第3页Q10—Q14；第4页Q15。题号与(A)—(E)选项均按原卷保留。\par
+\noindent\textbf{版权与使用：}官方页面标示版权为©2026 Olimpiada Mexicana de Matemáticas。当前未发现允许本中文译稿公开再版的明确授权；本文件仅供私人学习与内部核对，未经权利人许可不公开传播或商业使用。\par
+\vspace{3pt}\hrule\vspace{3pt}
+\itemp{1}{1} 有16块完全相同的正方形瓷砖。每块瓷砖上有两条连接相邻边中点的线段，图示的每条线段长 $1\,\mathrm{cm}$。把这些瓷砖拼成一个正方形，使一些图案线段连成路径。能够形成的最长路径有多长？\par
+\begin{center}\begin{tikzpicture}[rotate=-13,scale=.75]
+ \draw[thick] (0,0) rectangle (2,2);\draw[blue,very thick] (0,1)--(1,2) (1,0)--(2,1);
+ \end{tikzpicture}\end{center}\par
+\choices{7 cm}{12 cm}{16 cm}{20 cm}{28 cm}
+\itemp{2}{1} 莱奥依次对他喜欢的一个两位数作出六个陈述：(1) 小于30；(2) 是3的倍数；(3) 是偶数；(4) 至少有一位数字是2；(5) 它的两倍是三位数；(6) 至少有一位数字是7。他说话时总是每两句真话后接一句假话，周期如此重复，但不知道是否从真话开始。这个两位数的数字之和是多少？\par
+\choices{3}{6}{11}{12}{15}
+\itemp{3}{1} 如图，在平行四边形 $ABCD$ 中，$P$ 在对角线 $AC$ 上。图中标出了 $25^\circ,47^\circ,108^\circ$ 等角。求 $x=\angle BPA$ 的度数。\par
+\begin{center}\begin{tikzpicture}[scale=.76]
+ \coordinate (A) at (0,0);\coordinate (D) at (3.8,0);\coordinate (B) at (.82,2.1);\coordinate (C) at (4.62,2.1);\coordinate (P) at (2.72,1.24);
+ \draw[thick] (A)--(B)--(C)--(D)--cycle;\draw (A)--(C) (B)--(P);
+ \foreach \z/\pos in {A/below left,B/above left,C/above right,D/below right,P/below right}{\node[\pos] at (\z){$\z$};}
+ \node at (1.55,1.92){$25^\circ$};\node at (4.16,1.77){$47^\circ$};\node at (3.47,.38){$108^\circ$};\node at (2.33,1.48){$x$};
+ \end{tikzpicture}\end{center}\par
+\choices{$40^\circ$}{$74^\circ$}{$45^\circ$}{$48^\circ$}{$50^\circ$}
+\itemp{4}{1} 计算器的数字键 $5$ 已失灵，按下时不会显示该数字。拉萨罗输入了一个六位数，但计算器显示的是 $2026$。他原来输入的六位数一共有多少种可能？\par
+\choices{15}{16}{18}{20}{21}
+\itemp{5}{2} 九只袋鼠按图中箭头所示的朝向排成一行。每当有两只面对面相向的袋鼠，它们就互换位置。不断进行所有可能的交换，直到再也没有互相面对的一对为止。总共发生多少次交换？\par
+\begin{center}\begin{tikzpicture}[scale=.74]
+ \foreach \x/\orient in {0/R,1/L,2/L,3/R,4/R,5/L,6/R,7/R,8/L}{
+ \if\orient R \draw[thick,->,>=stealth] (\x*.78,0)--++(.58,0);\else\draw[thick,->,>=stealth] (\x*.78+.58,0)--++(-.58,0);\fi }
+ \end{tikzpicture}\end{center}\par
+\choices{5}{9}{10}{12}{15}
+\itemp{6}{2} 实数 $a\ne1$（不要求为整数）满足 $a\le a^4\le a^2$。下列哪个结论必然成立？\par
+\choices{$a\le-1$}{$-1\le a\le0$}{$0\le a<1$}{$a>1$}{$a=0$ 或 $a=-1$}
+\itemp{7}{2} 一个直径为1的圆盘沿边长为1的正五边形的外围滚动一圈（如图）。圆盘圆心所经过的轨迹长度是多少？\par
+\begin{center}\begin{tikzpicture}[scale=1.05,line cap=round,line join=round]
+ % Regular pentagon of side 1; rolling disk has diameter 1.
+ \def\R{0.8506508}
+ \draw[thick] (90:\R)--(18:\R)--(-54:\R)--(-126:\R)--(162:\R)--cycle;
+ \draw[thick] (0,-1.188) circle (.5);
+ \fill (0,-1.188) circle (1.2pt);
+ \draw[->,thick] (.55,-1.18) .. controls (.95,-1.02) and (1.02,-.70) .. (.82,-.48);
+ \end{tikzpicture}\end{center}\par
+\choices{$\frac{5\pi}{2}$}{$5+\frac\pi2$}{$10\pi$}{$5+5\pi$}{$5+\pi$}
+\itemp{8}{2} 在2000年，一棵树的树龄是另一棵树的4倍。到2026年，较老的那棵树的树龄恰是较年轻的两倍。2026年两棵树树龄之和是多少？\par
+\choices{78}{104}{117}{156}{169}
+\itemp{9}{2} 矩形 $ABCD$ 的周长是 $92\,\mathrm{cm}$。它被划分成若干小矩形，如图，其中某些小矩形内部标注了各自的周长：45、10、31、28。求绿色阴影小矩形的周长。\par
+\begin{center}\begin{tikzpicture}[x=.95cm,y=.95cm]
+ \draw[thick] (0,0) rectangle(6,3.3);
+ \draw (1.1,0)--(1.1,3.3) (3.0,0)--(3.0,3.3);
+ \draw (0,.55)--(6,.55) (0,.88)--(6,.88);
+ \fill[green!45] (1.1,.55) rectangle(3,.88);
+ \node at (2.05,2.12){$45$};\node at (.55,.70){$10$};\node at (4.55,.70){$31$};\node at (2.05,.26){$28$};
+ \foreach \n/\p in {A/{(-.2,3.45)},B/{(6.2,3.45)},C/{(6.2,-.15)},D/{(-.2,-.15)}}\node at \p{$\n$};
+ \end{tikzpicture}\end{center}\par
+\choices{20}{21}{22}{23}{24}
+\itemp{10}{3} 一个小组有5名女生和5名男生。女生组成所有可能的两人组合，男生同样组成所有可能的两人组合。每个女生双打组合与每个男生双打组合打一场网球赛。问每名女生一共参加多少场比赛？\par
+\choices{5}{10}{20}{40}{50}
+\itemp{11}{3} 一个直角三角形周长为 $30\,\mathrm{cm}$，其中一条直角边长 $5\,\mathrm{cm}$。另一条直角边长多少厘米？\par
+\choices{3}{4}{10}{12}{13}
+\itemp{12}{3} 五个连续整数的平方和是 $990$。这五个整数的和是多少？\par
+\choices{50}{55}{60}{65}{70}
+\itemp{13}{3} 九张卡片分别写有 $4,5,6,7,9,13,17,21,24$。奥马尔随机得到4张，劳尔得到另外4张。已知劳尔4张卡片的数字和恰好是奥马尔的3倍。最后一张没有分出的卡片上写的数字是什么？\par
+\choices{6}{7}{9}{13}{17}
+\itemp{14}{3} 梅赛德斯从家出发，先走过平地再爬上一座山，然后沿原路返回，总共用时2小时。平地往返速度均为 $4\,\mathrm{km/h}$，上山速度为 $3\,\mathrm{km/h}$，下山速度为 $6\,\mathrm{km/h}$。问往返共走了多少千米？\par
+\choices{4 km}{6 km}{8 km}{10 km}{12 km}
+\itemp{15}{4} 如图为一个“蜘蛛网”形几何图案，若干线段长度已在图中标出，且图中 $x$ 是整数，求 $x$ 的值。\par
+\begin{center}\begin{tikzpicture}[scale=.88,line cap=round,line join=round]
+ % Outer web boundary and all internal strands checked against the official PDF, p.4.
+ \coordinate (A) at (0,4.1);
+ \coordinate (B) at (4.8,4.48);
+ \coordinate (C) at (5.9,3.2);
+ \coordinate (D) at (5.24,-.55);
+ \coordinate (E) at (1.57,-.78);
+ \coordinate (F) at (.10,0);
+ \coordinate (G) at (1.78,2.15);
+ \coordinate (H) at (1.85,-.02);
+ \coordinate (I) at (3.73,-.01);
+ \coordinate (J) at (4.55,2.42);
+ \draw[thick] (A)--(B)--(C)--(D)--(E)--(F)--cycle;
+ \draw[thick] (A)--(G)--(I);
+ \draw[thick] (G)--(H)--(F);
+ \draw[thick] (G)--(J) (B)--(I) (C)--(J) (J)--(I) (I)--(D) (E)--(I) (H)--(I) (F)--(I);
+ % Length labels and the two occurrences of x retain the positions in the source figure.
+ \node[anchor=east] at (-.08,1.95) {$18$};
+ \node at (.65,3.2) {$14$};
+ \node[anchor=east] at (1.48,1.14) {$9$};
+ \node at (2.78,1.07) {$14$};
+ \node at (4.17,2.55) {$16$};
+ \node at (4.75,1.25) {$9$};
+ \node at (3.93,1.42) {$x$};
+ \node at (.85,.10) {$x$};
+ \node at (.65,-.53) {$8$};
+ \node at (2.70,-.42) {$5$};
+ \node at (3.45,-.46) {$7$};
+ \node at (4.52,-.44) {$5$};
+ \end{tikzpicture}\end{center}\par
+\choices{7}{8}{9}{10}{11}
+\noindent{\footnotesize（第15题蜘蛛网的外轮廓、内部连线、两处 $x$ 及全部数字标注已对照官方原卷第4页逐项核对；TikZ为矢量重绘，不是原始绘图源码。）}\par
+\end{document}
