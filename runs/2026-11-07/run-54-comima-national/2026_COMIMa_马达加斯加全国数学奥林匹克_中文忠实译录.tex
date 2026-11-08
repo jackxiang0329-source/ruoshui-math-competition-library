@@ -1,0 +1,293 @@
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+\usepackage[margin=17mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,patterns,positioning}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{needspace}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
+\definecolor{contestgreen}{HTML}{159B55}
+\definecolor{contestblue}{HTML}{164BDE}
+\definecolor{palegold}{HTML}{FFF18A}
+\definecolor{palegray}{HTML}{D0D0D0}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{2026 马达加斯加全国数学奥林匹克}
+\rhead{中文题面｜不含解答}
+\cfoot{\thepage}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\setlist[itemize]{leftmargin=2em,itemsep=2pt,topsep=2pt}
+\newcommand{\Q}[1]{\par\Needspace{4\baselineskip}\noindent\textbf{#1}\quad}
+\newcommand{\subq}[1]{\par\noindent\textbf{#1}\quad}
+\newcommand{\exhead}[2]{\Needspace{5\baselineskip}\vspace{7pt}\noindent{\Large\bfseries\color{contestgreen} 第#1题组：#2}\par\vspace{2pt}\hrule\vspace{5pt}}
+\newcommand{\origpage}[1]{\hfill{\small\color{gray}（原卷物理第#1页）}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 2026年马达加斯加全国数学奥林匹克}\par\vspace{3pt}
+{\large 三组试题完整中文忠实译录}\par\vspace{4pt}
+{\small 原卷标题：National Mathematics Olympiad 2026 / Olympiade nationale 2026}\par
+{\small 赛事原卷共6个物理页面；第6页为空白页。}
+\end{center}
+\hrule
+\vspace{7pt}
+\noindent\textbf{录入说明：}以下仅录入原卷题目、全部分问、原印符号与必要图形，不附解答。原卷法文中的数学符号、量词、变量范围及问句结构均按原意保留；图形使用TikZ重绘。题目页码按原PDF物理页码标注。
+
+\exhead{1}{更强者！\;（Plus fort!）}\origpage{1--2}
+\noindent 本题组中，各问题及其小问在很大程度上彼此独立，部分问题的难度逐步增加。所有答案都必须给出论证。
+
+\Q{1. 爱情之火（Les feux de l’amour）}
+如果爱丽丝不喜欢乔丹，那么布伦达就不喜欢丹。如果布伦达喜欢乔丹，那么爱丽丝就不喜欢乔丹。如果布伦达不喜欢乔丹，那么布伦达就不喜欢丹。问：布伦达喜欢丹吗？
+
+\Q{2. 回到未来（Retour vers le futur）}
+你的叔叔今年54岁。把年龄的个位数字与十位数字交换后，他的年龄就变成45岁。这个把数字交换的做法使他“年轻”了9岁。更一般地，考虑一位年龄写作两位数 $\overline{ab}$ 的人，其中允许 $a=0$（上例中 $a=5$、$b=4$）。
+
+\subq{Q1：}通过这种交换数字的方式，这个人最多能够“年轻”多少岁？
+\subq{Q2：}这个人能否恰好“年轻”30岁？
+
+\Q{3. 行政智慧（Intelligence Administrative）}
+有4人参加某委员会的选举。所有选票均有效且均已计入。计票结果如下：Johanna 获得选票的 $\dfrac14$，Jason 获得 $\dfrac4{15}$，Jasmine 获得 $\dfrac3{20}$，Julie 获得 $\dfrac13$。谁赢得选举？投票人数可能是多少？
+
+\Q{4. 半桶水并不简单（Une moitié de seau pas si bête）}
+一个水桶呈圆锥台形，其小底面半径为 $r$，大底面半径为 $R$，且 $R>r$；水桶总高度为 $h$。
+
+\subq{Q1：}证明水桶的总体积为
+\[
+V=\frac{\pi h}{3}\left(r^2+Rr+R^2\right).
+\]
+\subq{Q2：}将水桶注水至高度 $x$，其中 $x$ 为区间 $[0,h]$ 内的实数。在该高度处，水面是一个半径为 $\rho$ 的圆盘。用 $x,r,R,h$ 表示 $\rho$。
+\begin{center}
+\begin{tikzpicture}[scale=0.86,>=Stealth,line cap=round,line join=round]
+  % frustum cross-section: water shading first, then all outlines
+  \coordinate (BL) at (0,0); \coordinate (BR) at (3.2,0);
+  \coordinate (TL) at (-0.45,3.0); \coordinate (TR) at (3.65,3.0);
+  \coordinate (C) at (1.6,0); \coordinate (CT) at (1.6,3.0);
+  \fill[contestblue!10] (BL)--(BR)--(3.41,1.55)--(-0.21,1.55)--cycle;
+  \fill[pattern=north east lines,pattern color=contestblue!55] (BL)--(BR)--(3.41,1.55)--(-0.21,1.55)--cycle;
+  \draw[thick] (TL)--(BL) (TR)--(BR) (TL)--(TR) (BL)--(BR);
+  \draw[contestblue,thick] (-0.21,1.55)--(3.41,1.55);
+  \draw[densely dashed,gray] (C)--(CT);
+  \draw[<->,gray] (1.6,3.22)--(3.65,3.22) node[midway,above] {$R$};
+  \draw[<->,gray] (1.6,1.72)--(3.41,1.72) node[midway,above] {$\rho$};
+  \draw[<->,gray] (1.6,-0.22)--(3.2,-0.22) node[midway,below] {$r$};
+  \draw[<->,gray] (4.0,0)--(4.0,3.0) node[midway,right] {$h$};
+  \draw[<->,gray] (3.72,0)--(3.72,1.55) node[midway,right] {$x$};
+\end{tikzpicture}
+\end{center}
+\subq{Q3：}设 $r=1$、$R=1.2$、$h=2$。借助计算器，给出一个 $x$ 的近似值，使水桶恰好装到其容量的一半。为什么可以把搜索范围限制在 $x=1$ 附近及其上方？
+
+\Q{5. 三格骨牌（Triominos）}\origpage{1--2}
+由三个正方形组成的多边形称为三格骨牌（triomino）。
+\begin{center}
+\begin{tikzpicture}[scale=0.48,line width=1.1pt,line join=round]
+  % four orientations of an L triomino
+  \foreach \x/\y/\a in {0/0/0,4/0/1,8/0/2,12/0/3}{
+    \begin{scope}[shift={(\x,\y)}]
+      \ifnum\a=0
+        \draw (0,0) rectangle (1,1); \draw (0,1) rectangle (1,2); \draw (1,0) rectangle (2,1);
+      \fi
+      \ifnum\a=1
+        \draw (0,0) rectangle (1,1); \draw (1,0) rectangle (2,1); \draw (1,1) rectangle (2,2);
+      \fi
+      \ifnum\a=2
+        \draw (0,1) rectangle (1,2); \draw (1,1) rectangle (2,2); \draw (0,0) rectangle (1,1);
+      \fi
+      \ifnum\a=3
+        \draw (0,0) rectangle (1,1); \draw (0,1) rectangle (1,2); \draw (1,1) rectangle (2,2);
+      \fi
+    \end{scope}
+  }
+\end{tikzpicture}
+\end{center}
+我们研究用三格骨牌铺砌 $a\times b$ 的网格（在第2、3问中，也可能是网格的一部分）。其中 $a$ 表示行数，$b$ 表示列数。下图给出了 $a=2$、$b=6$ 时铺砌一个网格的例子。
+\begin{center}
+\begin{tikzpicture}[scale=0.54]
+  % Four L-triominoes; cell colors distinguish the four pieces
+  \foreach \i/\j in {0/0,0/1,1/0}{\fill[blue!18] (\i,\j) rectangle +(1,1);}
+  \foreach \i/\j in {1/1,2/0,2/1}{\fill[red!18] (\i,\j) rectangle +(1,1);}
+  \foreach \i/\j in {3/0,3/1,4/0}{\fill[green!18] (\i,\j) rectangle +(1,1);}
+  \foreach \i/\j in {4/1,5/0,5/1}{\fill[orange!25] (\i,\j) rectangle +(1,1);}
+  \draw[gray!65,thin] (0,0) grid (6,2);
+  \draw[very thick] (0,0) rectangle (6,2);
+  \draw[very thick] (1,0)--(1,1)--(2,1)--(2,0);
+  \draw[very thick] (1,1)--(1,2)--(3,2)--(3,0);
+  \draw[very thick] (3,0)--(3,2)--(4,2)--(4,1)--(5,1)--(5,0);
+  \draw[very thick] (4,1)--(4,0)--(6,0)--(6,2)--(5,2);
+  \node[below] at (3,-0.18) {$a=2,\ b=6$};
+\end{tikzpicture}
+\end{center}
+设 $n$ 为正整数。
+
+\subq{Q1：}能否用三格骨牌铺砌一个尺寸为 $2^n\times 2^n$ 的网格？
+\subq{Q2：}从这样的网格中去掉左上角的那个小正方形（例如下图中的 $n=2$ 情形）。证明此时仍然可以铺砌修改后的网格（先从 $n=1$ 和 $n=2$ 的情形开始，再推广到一般情形）。
+\begin{center}
+\begin{tikzpicture}[scale=0.52]
+  % 4x4 grid with the upper-left unit square removed
+  \foreach \x in {1,2,3}{\draw[gray!55,thin] (\x,0)--(\x,4);}
+  \draw[gray!55,thin] (0,0)--(0,3) (4,0)--(4,4);
+  \foreach \y in {1,2,3}{\draw[gray!55,thin] (0,\y)--(4,\y);}
+  \draw[gray!55,thin] (1,4)--(4,4) (0,0)--(4,0);
+  \node[below] at (2,-0.18) {$2^2\times2^2$ 网格去掉左上角一格};
+\end{tikzpicture}
+\end{center}
+\subq{Q3：}证明：如果从最初完整的 $2^n\times2^n$ 网格中去掉任意一个小方格，上述结论仍然成立。
+
+\Q{6. 调和和（Sommes harmoniques）}\origpage{2}
+对整数 $n\geq1$，定义（称为调和和）
+\[
+H_n=1+\frac12+\frac13+\cdots+\frac1n.
+\]
+例如，
+\[
+H_1=1,\qquad H_2=1+\frac12=\frac32,\qquad
+H_3=1+\frac12+\frac13=\frac{11}{6}.
+\]
+\subq{Q1：}证明
+\[
+H_4=\frac{25}{12}.
+\]
+\subq{Q2：}给出一段 Python 代码，使其能够对任意整数 $n\geq1$ 计算 $H_n$。
+\subq{Q3：}称 $H_n$ 的“二进位项”为参与求和的各项中，最大的二的幂的倒数。例如，$H_2$ 的二进位项是 $\frac12$，$H_3$ 的二进位项也是 $\frac12$；$H_8$ 的二进位项是 $\frac18$，$H_9,H_{10},\ldots,H_{15}$ 的二进位项也都是 $\frac18$，依此类推。求 $H_3$、$H_5$ 和 $H_{20}$ 的二进位项。
+\subq{Q4：}经过若干次尝试后，人们注意到：当 $n\geq2$ 时，$H_n$ 的值似乎从来不是整数。利用 $H_n$ 的二进位项等信息，证明这一结论。
+
+\exhead{2}{超素数（Nombres super premiers）}\origpage{3}
+回忆：素数是一个正自然数，它恰好有两个不同的正因数：$1$ 和它本身。因此，$0$ 和 $1$ 都不是素数。
+
+还要回忆：素数有无穷多个，因而可以按从小到大的顺序排列。最小的素数是 $2$，记作 $p_1$；下一个是 $3$，记作 $p_2$，依此类推。于是 $p_n$ 表示第 $n$ 个素数。下面列出前15个素数：
+\[
+\begin{aligned}
+&p_1=2,\ p_2=3,\ p_3=5,\ p_4=7,\ p_5=11,\ p_6=13,\ p_7=17,\ p_8=19,\\
+&p_9=23,\ p_{10}=29,\ p_{11}=31,\ p_{12}=37,\ p_{13}=41,\ p_{14}=43,\ p_{15}=47.
+\end{aligned}
+\]
+对任意自然数 $n$，记 $\pi(n)$（或简写为 $\pi_n$）为不超过 $n$ 的素数个数。这里的记号 $\pi(n)$ 或 $\pi_n$ 是数论中的常用记号，与圆周率 $\pi$ 无关。
+
+\noindent\textbf{数列 $(\pi_n)_{n\geq0}$ 的研究}
+\subq{Q1：}证明 $\pi_0=0$ 且 $\pi_5=3$。求 $\pi_1,\pi_2,\pi_6,\pi_{29},\pi_{47},\pi_{46}$。
+\subq{Q2：}证明数列 $(\pi_n)_{n\geq0}$ 单调不减，即对任意自然数 $n$，都有
+\[
+\pi_n\leq\pi_{n+1}.
+\]
+\subq{Q3：}证明：如果 $p$ 和 $q$ 是满足 $p<q$ 的两个素数，那么
+\[
+\pi_p<\pi_q.
+\]
+\subq{Q4：}证明对任意自然数 $n$，都有 $\pi_n\leq n$。对于哪些整数 $n$，等式 $\pi_n=n$ 成立？
+
+\noindent\textbf{整数 $m$ 在 $\pi$ 下的迭代数列}
+
+对自然数 $m$，称由 $\pi$ 对 $m$ 进行迭代所得的数列为：先写出 $m$；再写出不超过 $m$ 的素数个数；再写出不超过前一项的素数个数；如此继续。因此，该迭代数列为
+\[
+\bigl(m,\ \pi(m),\ \pi(\pi(m)),\ \pi(\pi(\pi(m))),\ldots\bigr).
+\]
+\subq{Q1：}分别在 $m=5$ 和 $m=11$ 的情形下，计算相应迭代数列的前7项。
+\subq{Q2：}证明：一般而言，任意自然数 $m$ 的迭代数列总是单调不增的，并且从某一项开始恒为 $0$。
+
+\noindent\textbf{超素数}
+
+称满足 $m\geq2$ 的自然数 $m$ 为超素数，如果在 $m$ 的上述 $\pi$ 迭代数列中，所有不等于 $0$ 或 $1$ 的项都是素数。特别地，超素数本身也是素数。
+\subq{Q1：}在 $2,3,5,7,11$ 中，哪些是超素数？
+\subq{Q2：}设 $n$ 为正整数。假设已经构造出最小的 $n$ 个超素数
+\[
+s_1<\cdots<s_n.
+\]
+证明：下一个超素数是满足
+\[
+\pi(p)=s_n
+\]
+的那个素数 $p$。
+\subq{Q3：}给出第五小的超素数。
+
+\exhead{3}{三格骨牌（续）（Triominos bis）}\origpage{4--5}
+\noindent\textbf{用三格骨牌铺砌}
+
+回到用三格骨牌铺砌网格的问题。这里考虑完整的 $a\times b$ 矩形网格，随后也考虑正方形网格，并研究一些补充问题。
+
+建议在答题纸上用钢笔画网格、用铅笔画三格骨牌。可以把题目中已经画出的网格作为草稿辅助。
+\begin{center}
+\begin{tikzpicture}[scale=0.44]
+  \foreach \x/\w/\lab in {0/3/{3\times3},5/4/{3\times4},11/6/{3\times6}}{
+    \draw[gray!65,thin] (\x,0) grid (\x+\w,3);
+    \draw[contestblue,very thick] (\x,0) rectangle (\x+\w,3);
+    \node[blue,fill=white,inner sep=1pt] at (\x+\w/2,3.38) {$\lab$};
+  }
+\end{tikzpicture}
+\end{center}
+\subq{Q1：}当 $a=3$、$b=4$ 时，画出一种铺砌该网格的方式。
+\subq{Q2：}假设可以铺砌一个尺寸为 $a\times b$ 的网格（称其为“可铺砌”）。
+\begin{enumerate}[label=(\alph*),leftmargin=2.4em]
+  \item 证明整数 $ab$ 能被 $3$ 整除。
+  \item 求能够铺砌的最小正方形网格的尺寸 $a\times a$。
+  \item “$ab$ 能被 $3$ 整除”这一条件，是否足以保证尺寸为 $a\times b$ 的网格可以铺砌？
+\end{enumerate}
+\subq{Q3：}假设 $a=2$。对于 $2\times b$ 网格可铺砌，$b$ 必须满足什么充要条件？
+\subq{Q4：手工操作。}
+下面其中一条 $2\times16$ 的长条网格中，将黑色三格骨牌关于轴 $\Delta_1$ 作轴对称，得到位于另一端的浅色三格骨牌。再将这个新的三格骨牌关于轴 $\Delta_2$ 作轴对称，随后将再次得到的三格骨牌关于轴 $\Delta_3$ 作轴对称。
+\begin{center}
+\begin{tikzpicture}[x=0.36cm,y=0.36cm,line join=round]
+  % strip 1: 2 x 16, original black triomino, intermediate band, reflected triomino
+  \foreach \i in {0,...,15}{\foreach \j in {0,1}{\fill[palegold] (\i,\j) rectangle +(1,1);}}
+  \foreach \i/\j in {0/0,0/1,1/0}{\fill[black!88] (\i,\j) rectangle +(1,1);}
+  \foreach \i/\j in {14/1,15/0,15/1}{\fill[gray!48] (\i,\j) rectangle +(1,1);}
+  \draw[gray!70,thin] (0,0) grid (16,2);
+  \draw[contestblue,very thick] (0,0) rectangle (16,2);
+  \foreach \x/\lab in {5/{\Delta_3},7/{\Delta_1},12/{\Delta_2}}{
+    \draw[black,very thick] (\x,-0.35)--(\x,2.35);
+    \node[below] at (\x,-0.38) {$\lab$};
+  }
+  \node[blue,fill=white,inner sep=1pt] at (8,2.38) {$2\times16$};
+  \node[below=12pt] at (8,-0.7) {第一条长带：黑色起始骨牌与另一端的浅色骨牌};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=(\alph*),leftmargin=2.4em]
+  \item 按比例尺 $1/2$，在答题纸上画出长条以及其中的4个三格骨牌（包括最初的那个）。
+  \item 按原卷的 $1:1$ 比例剪下一条长带。用折叠代替每一次轴对称操作，并确保黑色三格骨牌始终可见。最后沿其边线剪开。这样会得到由8个全等三格骨牌组成的一串。为什么？第二条长带也会得到8个。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[x=0.36cm,y=0.36cm,line join=round]
+  \foreach \i in {0,...,15}{\foreach \j in {0,1}{\fill[palegold] (\i,\j) rectangle +(1,1);}}
+  \foreach \i/\j in {0/0,0/1,1/0}{\fill[black!88] (\i,\j) rectangle +(1,1);}
+  \draw[gray!70,thin] (0,0) grid (16,2);
+  \draw[contestblue,very thick] (0,0) rectangle (16,2);
+  \foreach \x/\lab in {5/{\Delta_3},7/{\Delta_1},12/{\Delta_2}}{
+    \draw[black,very thick] (\x,-0.35)--(\x,2.35);
+    \node[below] at (\x,-0.38) {$\lab$};
+  }
+  \node[blue,fill=white,inner sep=1pt] at (8,2.38) {$2\times16$};
+  \node[below=12pt] at (8,-0.7) {第二条长带};
+\end{tikzpicture}
+\end{center}
+\subq{Q5：}本题中设 $a=5$。如有需要，可使用16个小三格骨牌，并把它们放在相应网格上进行试验。
+\begin{enumerate}[label=(\alph*),leftmargin=2.4em]
+  \item 当 $b=6$ 时，画出一种合适的网格铺砌方式。
+  \item 当 $b=9$ 时，画出一种合适的网格铺砌方式。
+  \item 假设 $b$ 能被3整除且 $b\geq6$。证明尺寸为 $5\times b$ 的网格可以铺砌。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.34]
+  \draw[gray!65,thin] (0,0) grid (6,5); \draw[contestblue,very thick] (0,0) rectangle (6,5);
+  \node[blue,fill=white,inner sep=1pt] at (3,5.35) {$5\times6$};
+  \draw[gray!65,thin] (8,0) grid (17,5); \draw[contestblue,very thick] (8,0) rectangle (17,5);
+  \node[blue,fill=white,inner sep=1pt] at (12.5,5.35) {$5\times9$};
+\end{tikzpicture}
+\end{center}
+\subq{Q6：}假设 $b$ 能被3整除，并且可以铺砌尺寸为 $a\times b$ 的网格。证明此时也可以铺砌尺寸为
+\[
+(a+2)\times b
+\]
+的网格。
+\subq{Q7：}假设 $a\geq4$ 且 $b\geq4$。证明：尺寸为 $a\times b$ 的网格可以铺砌，当且仅当 $ab$ 能被3整除。由此推导哪些正方形网格可以铺砌。
+
+\vspace{8pt}\hrule\vspace{5pt}
+\noindent\textbf{原卷来源与许可：}COMIMa（马达加斯加数学与计算机科学奥林匹克俱乐部）提供的2026年全国数学奥林匹克训练用试题；原卷由APMEP协助排版。官方网页注明网站内容可为教育用途自由再利用，并说明题面用于非商业教学目的。本中文文件为教育用途译编，保留原赛事与排版来源署名；不代表主办方认可本译文。\par
+\textbf{官方原卷：}\url{https://www.comima.mg/pdfs/sujets/om-national-2026/epreuve.pdf}\par
+\textbf{官方赛事说明及教育再利用声明：}\url{https://www.comima.mg/en/papers/om-national-2026/}\par
+\textbf{原卷物理页码对应：}第1页：第1题组Q1--Q5及三格骨牌定义；第2页：第1题组Q5续、Q6；第3页：第2题组；第4页：第3题组Q1--Q4；第5页：第3题组Q5--Q7；第6页：空白页。\par
+\textbf{忠实性说明：}原卷中出现的数学题干印刷内容按原文翻译；如原文有可疑措辞或数学条件，不以推测替换原文。本文件不含解答、答案或额外条件。
+\end{document}
