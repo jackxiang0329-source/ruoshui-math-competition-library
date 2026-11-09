@@ -8,7 +8,7 @@
 - **Actual new content in this round:** 9 major research problems, all 67 separately numbered source subquestions, with nested a/b/etc. components. One complete Chinese text transcription of one examination booklet, no answers.
 - **Question groups:** 1 Circle necklaces (7); 2 Lost in dungeon (7); 3 Garlands and draperies (6); 4 Rubber band artwork (9); 5 Exploring randomness (9); 6 Squirrels on tree (7); 7 Factor and conquer (7); 8 The pen ultimate problem (7); 9 Magic crosses (8).
 - **Source-page range:** major1 pp2–3; major2 pp3–4; major3 pp4–6; major4 pp6–7; major5 pp7–8; major6 pp8–9; major7 pp9–11; major8 pp11–12; major9 pp12–13.
-- **TeX/PDF generated:** `2026_ETEAM_九大题_整卷中文译稿.tex` and `2026_ETEAM_九大题_整卷中文译稿.pdf` (14pp). Both available as conversation download attachments; **these two binaries/source files are NOT hosted by this metadata commit.**
+- **TeX/PDF generated:** `2026_ETEAM_九大题_整卷中文译稿.tex` and `2026_ETEAM_九大题_整卷中文译稿.pdf` (14pp). Both available as conversation download attachments. **TeX source has also been pushed and read back byte-for-byte as UTF-8 text** at `2026/ETEAM/round87/ETEAM2026_all9_chinese.tex`; **the PDF is provided only as a conversation download, not hosted in GitHub**.
 - **Local TeX sha256:** a0121796999ab0e875057be2969586304fef613837e88354e2cfebe1f79c0efe
 - **Local PDF sha256:** 73d5ab4c53878d6adc333335e0df913d41d09b1e9096c4f5dd3f28af6b798111
 - **Compilation and QA:** XeLaTeX two successful passes, zero Overfull or Underfull hboxes, 14/14 pages rendered, zero page-boundary overflow text spans; continuous original numbering of all 67 source subquestions checked.
@@ -20,4 +20,4 @@
 - **Source byte caveat:** official source inspected in browser and page screenshots, not downloaded into local runtime, therefore no official PDF byte hash.
 - **No action on other scheduled math project automations.**
 
-This repository file is *provenance/QA metadata only*; claiming the full TeX/PDF was pushed would be inaccurate.
+The repository now contains the **complete editable TeX source**, the **67-item QA metadata CSV**, and the **round87_50sets_progress.csv**. The compiled PDF is available as a conversation download and is **not** in GitHub.
