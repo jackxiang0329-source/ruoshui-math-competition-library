@@ -1,0 +1,598 @@
+\documentclass[UTF8,fontset=none,openany,11pt,a4paper]{ctexbook}
+% 中文正文字体。
+\usepackage{fontspec}
+\setCJKmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC},ItalicFont={Noto Serif CJK SC}]
+\setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC}]
+\setCJKmonofont{Noto Sans Mono CJK SC}
+
+\usepackage[margin=24mm,headheight=16pt,footskip=15mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array,enumitem,multicol}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,xcolor,hyperref,microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc,patterns.meta,decorations.pathreplacing}
+\usepackage{needspace}
+\usepackage{eso-pic}
+% 全书内页浅灰水印，位于正文下层，不遮盖数学符号。
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=34,text=black,opacity=0.070,
+          font=\bfseries\fontsize{38}{46}\selectfont]
+      at (current page.center) {三千弱水杂谈};
+  \end{tikzpicture}%
+}
+
+\definecolor{navy}{HTML}{12263F}\definecolor{teal}{HTML}{166F77}\definecolor{cream}{HTML}{F8F6F0}\definecolor{muted}{HTML}{526477}
+\definecolor{gold}{HTML}{D6B676}
+\definecolor{pale}{HTML}{DBE8EA}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={清华大学2027年丘成桐数学领军计划一试（数学一）与学科能力测试（数学二）：试题详解},pdfauthor={三千弱水杂谈}}
+\ctexset{chapter={format=\huge\bfseries\color{navy},number=\chinese{chapter},beforeskip=12pt,afterskip=20pt},section={format=\Large\bfseries\color{teal},beforeskip=15pt,afterskip=8pt},subsection={format=\large\bfseries\color{navy},beforeskip=10pt,afterskip=5pt}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[LE,RO]{\small\color{muted}数学专题讲义}\fancyhead[LO,RE]{\small\color{muted}\leftmark}\fancyfoot[C]{\color{muted}\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}\linespread{1.18}
+\setlist[enumerate]{leftmargin=2.5em,itemsep=4pt}
+\newtcolorbox{problem}[1]{enhanced,breakable,colback=cream,colframe=teal!55!white,boxrule=.5pt,arc=1.3mm,title={\bfseries #1},coltitle=white,colbacktitle=teal,fonttitle=\bfseries,before skip=8pt,after skip=10pt}
+\newtcolorbox{notice}[1]{enhanced,breakable,colback=orange!4!white,colframe=orange!60!black,boxrule=.6pt,title={\bfseries #1},coltitle=black,colbacktitle=orange!20!white,before skip=8pt,after skip=10pt}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\F}{\mathbb F}\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}\newcommand{\dd}{\,\mathrm d}\newcommand{\supp}{\operatorname{supp}}\newcommand{\im}{\operatorname{Im}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\rank}{\operatorname{rank}}\newcommand{\diag}{\operatorname{diag}}\newcommand{\sinc}{\operatorname{sinc}}\newcommand{\arsinh}{\operatorname{arsinh}}\newcommand{\argmin}{\operatorname*{arg\,min}}\newcommand{\cl}{\overline}
+\begin{document}
+\let\cleardoublepage\clearpage % 封面采用单页排版
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\definecolor{paper}{HTML}{FAF9F5}
+\definecolor{ink}{HTML}{233E38}
+\definecolor{accent}{HTML}{55736B}
+\definecolor{ochre}{HTML}{A98C58}
+\definecolor{rulegray}{HTML}{D8D8CE}
+\fill[paper] (current page.south west) rectangle (current page.north east);
+% 封面纸色底层上同样以极浅字样标注讲义归属。
+\node[rotate=34,text=ink,opacity=.055,
+      font=\bfseries\fontsize{37}{44}\selectfont]
+    at ([yshift=-7mm]current page.center) {三千弱水杂谈};
+\draw[ink,line width=1.0pt] ([xshift=17mm,yshift=-16mm]current page.north west) rectangle ([xshift=-17mm,yshift=16mm]current page.south east);
+\draw[ochre,line width=1.3pt] ([xshift=20mm,yshift=-19mm]current page.north west) -- ([xshift=20mm,yshift=19mm]current page.south west);
+\node[anchor=north west,inner sep=0,text=accent,font=\sffamily\fontsize{11}{16}\selectfont] at ([xshift=27mm,yshift=-28mm]current page.north west) {数 学 专 题 讲 义};
+\node[anchor=north east,inner sep=0,text=ochre,font=\sffamily\fontsize{10}{16}\selectfont] at ([xshift=-27mm,yshift=-28mm]current page.north east) {试题与详解};
+\draw[ochre,line width=.9pt] ([xshift=27mm,yshift=-47mm]current page.north west) -- ([xshift=-27mm,yshift=-47mm]current page.north east);
+% 第一卷正式名称。
+\node[anchor=north,inner sep=0,text=ochre,font=\sffamily\fontsize{11}{16}\selectfont\bfseries] at ([yshift=-67mm]current page.north) {第 一 卷};
+\node[anchor=north,inner sep=0,text=ink,font=\fontsize{18}{26}\selectfont] at ([yshift=-87mm]current page.north) {清华大学 2027 年};
+\node[anchor=north,inner sep=0,text=ink,font=\bfseries\fontsize{24}{36}\selectfont] at ([yshift=-108mm]current page.north) {丘成桐数学领军计划一试};
+\node[anchor=north,inner sep=0,text=ink,font=\fontsize{19}{28}\selectfont] at ([yshift=-134mm]current page.north) {（数学一）};
+\draw[rulegray,line width=.65pt] ([xshift=36mm,yshift=-160mm]current page.north west) -- ([xshift=-36mm,yshift=-160mm]current page.north east);
+% 第二卷名称。
+\node[anchor=north,inner sep=0,text=ochre,font=\sffamily\fontsize{11}{16}\selectfont\bfseries] at ([yshift=-170mm]current page.north) {第 二 卷};
+\node[anchor=north,inner sep=0,text=ink,font=\bfseries\fontsize{23}{34}\selectfont] at ([yshift=-190mm]current page.north) {学科能力测试};
+\node[anchor=north,inner sep=0,text=ink,font=\fontsize{19}{27}\selectfont] at ([yshift=-215mm]current page.north) {数学二};
+\draw[ochre,line width=.9pt] ([xshift=76mm,yshift=-242mm]current page.north west) -- ([xshift=-76mm,yshift=-242mm]current page.north east);
+\node[anchor=north,inner sep=0,text=accent,font=\fontsize{12}{19}\selectfont] at ([yshift=-251mm]current page.north) {逐题解答 · 数据分析 · 解题要点};
+\node[anchor=south,inner sep=0,text=accent,font=\fontsize{9.2}{14}\selectfont] at ([yshift=25mm]current page.south) {三千弱水杂谈 · 数学专题讲义};
+\end{tikzpicture}
+\mbox{}
+\end{titlepage}
+
+\frontmatter
+\chapter*{前言}\addcontentsline{toc}{chapter}{前言}
+数学学习不仅在于掌握结论，更在于理解结论成立的条件、论证的关键环节以及不同知识之间的联系。一份好的解题讲义，应当使读者既能看清问题如何解决，也能理解为什么采用这样的思路，以及哪些方法可以迁移到其他问题中。
+
+本讲义以《清华大学 2027 年丘成桐数学领军计划一试（数学一）》与《学科能力测试（数学二）》的试题为线索，贯通数学分析、偏微分方程、傅里叶分析、代数结构、几何、概率统计和数值优化等专题。两卷的考查内容各有侧重：前者更注重抽象结构、论证能力与综合运用，后者兼顾概率模型、统计推断和应用数学中的基本方法。将两卷合订，旨在为读者提供一个由具体问题进入相关理论的学习路径。
+
+各题沿用原试卷的编号与顺序。解答坚持先明确题意与必要条件，再展开推导；在使用定理、构造辅助对象或作极限交换时，尽可能交代其适用依据。对于选做题，分别给出完整解析；对于题面中可能引起不同理解的数学约定，则在相应位置作出说明，以确保推理对象与所得结论一致。讲义末附试卷结构与数据分析、专题知识梳理及解题要点索引，便于回顾和查阅。
+
+本讲义在题目整理、解题思路梳理、公式核对和文字润色过程中使用了 GPT 与 DeepSeek 等人工智能工具辅助。人工智能生成的推导与表述不能代替数学证明，也不构成对答案正确性的独立认证。因此，所有结论应以所列假设、逐步推演和可核验的计算为依据；对原题存在信息不足或约定不明确之处，均在对应解答中说明采用的解释及其适用范围。使用本讲义时，建议结合原题自行复算关键步骤，并保持对证明细节的独立判断。
+
+建议阅读时先独立尝试解题，再与正文中的证明比较，重点辨认决定性的观察、估计或构造。对较长的推导，可以先概括证明主线，再逐步补全细节；对计算型问题，则宜反向检查边界情形、参数范围与结果的量纲或数量级。如此反复，方能把一道题的解法转化为可反复使用的数学能力。
+
+\begin{flushright}
+\small\color{muted}三千弱水杂谈
+\end{flushright}
+
+\tableofcontents
+\mainmatter
+\setcounter{secnumdepth}{0} % 试题标题采用原卷题号
+\chapter[清华大学 2027 年丘成桐数学领军计划一试（数学一）]{清华大学 2027 年\\丘成桐数学领军计划一试（数学一）}
+\noindent\textbf{试卷信息：}考试日期为 2026 年 11 月 6 日，满分 150 分，共十道大题；第 3 题与第 6 题各选答一题。以下按题号依次解答，并给出全部选做题的解析。
+\section{第一题：椭圆型偏微分方程（20 分）}
+\begin{problem}{题目}
+（1）$f,g$ 为 $\R^2$ 上光滑实值函数，$\Delta f=g$。若 $g=f^3$，证明满足此方程且具有紧支集的 $f$ 必为零。
+
+（2）设 $f\in C^2(B_R(0))$，满足 $\Delta f=f^2$、$f(0)=1$。证明存在与 $f,R$ 无关的常数 $c>0$，使得对每个 $0<r<R/2$，
+\[\int_{r<|x|<2r}f(x)^2\dd x\ge cr^2.\]
+\end{problem}
+\subsection*{（1）解答}
+由于 $f$ 具有紧支集，可在足够大的圆盘上分部积分，边界项为零：
+\[\int_{\R^2}f\Delta f\dd x=-\int_{\R^2}|\nabla f|^2\dd x.\]
+由 $\Delta f=f^3$，左边又是 $\int f^4\dd x$，从而
+\[\int_{\R^2}f^4\dd x+\int_{\R^2}|\nabla f|^2\dd x=0.\]
+两个被积函数均非负，故 $f^4\equiv0$，即 $f\equiv0$。注意只需利用紧支集及实值性，不需额外假设 $f\ge0$。
+\subsection*{（2）解答}
+$\Delta f=f^2\ge0$，所以 $f$ 是次调和函数。对于每个 $0<\rho<R$，圆周平均值满足
+\[\frac1{2\pi}\int_0^{2\pi}f(\rho\cos\theta,\rho\sin\theta)\dd\theta\ge f(0)=1.\]
+由柯西—施瓦茨不等式，
+\[\frac1{2\pi}\int_0^{2\pi}f(\rho e^{i\theta})^2\dd\theta\ge \left(\frac1{2\pi}\int_0^{2\pi}f(\rho e^{i\theta})\dd\theta\right)^2\ge1.\]
+用极坐标积分，且 $2r<R$，得到
+\[\int_{r<|x|<2r}f(x)^2\dd x\ge\int_r^{2r}2\pi\rho\dd\rho=3\pi r^2.\]
+因此可取\(\boxed{c=3\pi}\)，它甚至不依赖 $R$。
+
+\section{第二题：傅里叶分析与 Sobolev 估计（20 分）}
+\begin{problem}{题目}
+$f:\R\to\C$ 光滑，且在 $[-\pi/2,\pi/2]$ 外恒为零。
+
+（1）若对所有正整数 $n$，$\int_\R f(x)e^{-inx}\dd x=0$，证明对所有正整数 $n$，$\int_\R f(x)^2e^{-inx}\dd x=0$。
+
+（2）证明存在与 $f$ 无关的 $C>0$，使得
+\[\left(\int_\R |f(x)|^{2026}\dd x\right)^{1/2026}\le C\left(\int_\R |f'(x)|^2\dd x\right)^{1/2}.\]
+\end{problem}
+\subsection*{（1）解答}
+将 $f$ 在 $[-\pi,\pi]$ 上视作 $2\pi$ 周期函数。因其在区间端点附近为零，周期延拓仍然光滑，其傅里叶系数
+\[\widehat f(k)=\frac1{2\pi}\int_{-\pi}^{\pi}f(x)e^{-ikx}\dd x\]
+对每个 $k>0$ 为零。光滑性保证傅里叶级数及其乘积所涉及的系数序列绝对可和。于是
+\[\widehat{f^2}(n)=\sum_{k\in\mathbb Z}\widehat f(k)\widehat f(n-k).\]
+当 $n>0$ 时，不可能同时有 $k\le0$ 与 $n-k\le0$；因此每个乘积至少有一个因子为零。故 $\widehat{f^2}(n)=0$，即为所求。
+
+\subsection*{（2）解答}
+设 $a=-\pi/2$、$b=\pi/2$。由端点处 $f(a)=f(b)=0$，对任何 $x\in[a,b]$，
+\[f(x)=\int_a^x f'(t)\dd t=-\int_x^b f'(t)\dd t.\]
+分别使用柯西—施瓦茨不等式，得
+\[|f(x)|\le\min\{\sqrt{x-a},\sqrt{b-x}\}\,\|f'\|_{L^2(a,b)}\le\sqrt{\frac\pi2}\,\|f'\|_2.\]
+因此
+\[\|f\|_{L^{2026}(\R)}\le\pi^{1/2026}\|f\|_{\infty}\le \boxed{\pi^{1/2026}\sqrt{\frac\pi2}\,\|f'\|_2}.\]
+题目仅要求存在常数，并不要求求得最优常数。
+
+\section{第三题 A：积分渐近与多项式（选做，10 分）}
+\begin{problem}{题目}
+设 $f(x)=\displaystyle\int_0^x\frac{t^2+3}{\sqrt{t^2+1}}\dd t$。
+
+（1）求 $f$ 的显式表达式。
+
+（2）实系数多项式 $g$ 满足 $\lim_{x\to+\infty}f(x)/g(x)=1$、$\lim_{x\to0}(f(x)-g(x))=0$。判断 $\inf_{x\in\R}g(x)$ 在所有此类 $g$ 中是否具有统一下界。
+\end{problem}
+\subsection*{解答}
+利用 $t^2+3=(t^2+1)+2$，得到
+\[\boxed{f(x)=\frac12x\sqrt{1+x^2}+\frac52\arsinh x}
+=\frac12x\sqrt{1+x^2}+\frac52\log\bigl(x+\sqrt{1+x^2}\bigr).\]
+当 $x\to+\infty$ 时，$f(x)/x^2\to1/2$，故多项式 $g$ 必为二次、首项系数为 $1/2$。又 $f(0)=0$ 且多项式连续，第二条件等价于 $g(0)=0$。所以恰好有
+\[g(x)=\frac{x^2}{2}+bx,\qquad b\in\R.\]
+配方得
+\[\inf_{x\in\R}g(x)=\inf_x\left\{\frac12(x+b)^2-\frac{b^2}{2}\right\}=-\frac{b^2}{2}.\]
+令 $|b|\to\infty$，上述下确界趋向 $-\infty$，因此\textbf{不存在对所有合格多项式都成立的有限统一下界}。
+
+\section{第三题 B：无穷乘积与幂级数（选做，10 分）}
+\begin{problem}{题目}
+对 $x>0$、$n\ge1$，设
+\[a_n(x)=\prod_{k=n+1}^{\infty}\left[\cos\frac{x}{2^k}\left(1-\frac{n^2}{k^2}\right)\right].\]
+（1）求显式表达式。（2）对 $S=\{x>0:\sum_{n=1}^\infty a_n(x)x^n<\infty\}$，判断是否有上界，并求 $\sup S$。
+\end{problem}
+\subsection*{（1）解答}
+先拆成两个收敛的乘积。利用二倍角恒等式 $\sin(2u)=2\sin u\cos u$，
+\[\prod_{k=n+1}^{\infty}\cos\frac{x}{2^k}=\frac{\sin(x/2^n)}{x/2^n}.\]
+对另一个乘积，部分乘积为
+\[\prod_{k=n+1}^{N}\left(1-\frac{n^2}{k^2}\right)=\frac{(N-n)!(N+n)!}{(N!)^2}\frac{(n!)^2}{(2n)!}.\]
+当 $N\to\infty$，第一因子趋于 $1$。所以
+\[\boxed{a_n(x)=\frac{(n!)^2}{(2n)!}\,\frac{\sin(x/2^n)}{x/2^n}=\binom{2n}{n}^{-1}\sinc(x/2^n)},\qquad\sinc u:=\begin{cases}\dfrac{\sin u}{u},&u\ne0,\\1,&u=0.\end{cases}\]
+\subsection*{（2）解答}
+对固定的 $x>0$，$\sinc(x/2^n)\to1$，且最终严格为正。由中心二项式系数渐近式
+\[\binom{2n}{n}\sim \frac{4^n}{\sqrt{\pi n}},\]
+可得
+\[a_n(x)x^n\sim\sqrt{\pi n}\left(\frac{x}{4}\right)^n.\]
+故 $0<x<4$ 时级数收敛；$x>4$ 时通项不趋于零；$x=4$ 时通项渐近于 $\sqrt{\pi n}$，仍然发散。因此
+\[\boxed{S=(0,4),\qquad \sup S=4}.\]
+
+\section{第四题：置换群（20 分）}
+\begin{problem}{题目}
+置换群 $S_n$ 按坐标置换作用于 $\C^n$。若由 $\sigma z=z$ 可推出 $z_1=\cdots=z_n$，称 $\sigma$ 为“椭圆元素”。
+
+（1）求椭圆元素个数。
+
+（2）令 $\sigma_i=(i\ i+1)$。若一个置换可以表示为每个 $\sigma_i$ 恰出现一次的乘积，称其具有性质 $P$。证明具有性质 $P$ 的元素两两共轭。
+\end{problem}
+\subsection*{（1）解答}
+$\sigma z=z$ 当且仅当向量的坐标在 $\sigma$ 的每个循环上取相同值。因此其不动子空间维数恰为 $\sigma$ 的循环数（固定点视为长度为 $1$ 的循环）。条件要求该维数为 $1$，即 $\sigma$ 是一个 $n$-循环。其个数为
+\[\boxed{(n-1)!}.\]
+\subsection*{（2）解答}
+乘积 $\sigma_{i_1}\cdots\sigma_{i_{n-1}}$ 中每个相邻换位恰出现一次。考虑相应图：顶点为 $1,\ldots,n$，第 $i$ 个换位对应边 $\{i,i+1\}$。这是连通的路径图，且每条边恰使用一次。由单位置换开始，每乘入一个换位，两端原本属于不同循环：否则在已经使用过的边形成的森林内，两端已有路径相连，加入新边会形成环，与该图是一棵树矛盾。因此每一步把两个循环合并为一个，最终得到一个 $n$-循环。任意两个 $n$-循环在 $S_n$ 中共轭，故性质 $P$ 的置换两两共轭。
+
+\noindent\textbf{附注：}性质 $P$ 的不同元素实际上共有 $2^{n-2}$ 个（$n\ge2$）：相邻生成元间仅有 $\sigma_i,\sigma_{i+1}$ 的相对顺序会影响乘积，其顺序选择对应路径图上的 $n-2$ 条边各自定向，且不同定向给出不同的 Coxeter 元素。这一计数并非题目所必需。
+
+\section{第五题：有限域上的不变完全旗（20 分）}
+\begin{problem}{题目}
+设 $V=\F_q^n$（$n\ge2$），$\mathcal B$ 为全部完全旗
+\[0=V_0\subsetneq V_1\subsetneq\cdots\subsetneq V_n=V,\qquad\dim V_i=i\]
+的集合。（1）求 $|\mathcal B|$。（2）设 $\mathcal B_T$ 为每个 $V_i$ 都是 $T$ 的不变子空间的完全旗。分别计算 $T=J_n$ 与 $T=J_{n-1}\oplus0$ 时的 $|\mathcal B_T|$，其中 $J_r$ 为对角线为 $0$、上副对角线为 $1$ 的 Jordan 块。
+\end{problem}
+\subsection*{（1）解答}
+先选一条一维子空间，有 $(q^n-1)/(q-1)$ 种；在商空间中依次选下一层的一维子空间。归纳得到
+\[\boxed{|\mathcal B|=\prod_{j=1}^n\frac{q^j-1}{q-1}}.\]
+\subsection*{（2）解答}
+对于 $T=J_n$，每个维数 $i$ 的不变子空间唯一，恰为 $\ker T^i$。因此
+\[\boxed{|\mathcal B_{J_n}|=1}.\]
+
+令 $F_m$ 表示尺寸为 $m$ 的块型 $J_{m-1}\oplus0$ 对应的不变完全旗数。其核为二维，因此第一层 $V_1$ 有 $q+1$ 种选法；固定第一层后，余下的旗与商空间 $V/V_1$ 上诱导的变换的不变旗一一对应。
+
+当 $m=2$ 时，$J_{m-1}\oplus0$ 是二维零算子，所有 $q+1$ 条一维子空间均可作旗的第一层，故 $F_2=q+1$。
+
+当 $m\ge3$ 时，取 Jordan 链 $Te_j=e_{j-1}$（$2\le j\le m-1$）及额外零向量 $u$。若 $V_1=\langle e_1\rangle$，商空间块型为 $J_{m-2}\oplus0$，贡献 $F_{m-1}$；另外 $q$ 条核内直线都不同于 $\langle e_1\rangle$，可写成 $\langle u+ce_1\rangle$，商空间在诱导变换下是单块 $J_{m-1}$，各贡献 $1$。由此
+\[F_m=F_{m-1}+q,\qquad F_2=q+1.\]
+解得
+\[\boxed{|\mathcal B_{J_{n-1}\oplus0}|=(n-1)q+1}.\]
+
+\section{第六题 C：反对易对合矩阵（选做，10 分）}
+\begin{problem}{题目}
+实矩阵 $R,S\in M_n(\R)$ 满足 $R^2=S^2=I_n$、$RS+SR=0$。（1）证明 $n$ 为偶数。（2）求实数 $a,b$ 对应的 $\det(aI_n+bRS)$。
+\end{problem}
+\subsection*{解答}
+因 $R^2=I$，$R$ 可对角化且特征值只可能为 $\pm1$。记 $E_\pm=\ker(R\mp I)$。由 $RS=-SR$，对 $v\in E_+$ 有 $R(Sv)=-Sv$，故 $S(E_+)\subset E_-$。又 $S^2=I$，$S$ 可逆，因而 $S:E_+\to E_-$ 是同构，得 $\dim E_+=\dim E_-=:m$。故 $n=2m$。
+
+记 $K=RS$，则
+\[K^2=RSRS=-R^2S^2=-I.\]
+在适当的实基下，$K$ 是 $m$ 个 $\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$ 的直和。因此
+\[\boxed{\det(aI_n+bRS)=(a^2+b^2)^{n/2}}.\]
+当 $a=b=0$ 时公式同样成立。
+
+\section{第六题 D：幂等算子分解（选做，10 分）}
+\begin{problem}{题目}
+设 $E_1,\ldots,E_n\in M_m(\R)$ 满足 $E_i^2=E_i$，且 $\sum_{i=1}^nE_i=I_m$。（1）证明 $\R^m=\im E_1\oplus\cdots\oplus\im E_n$。（2）证明 $E_iE_j=0$（$i\ne j$）。
+\end{problem}
+\subsection*{解答}
+由 $\sum_i E_i=I$ 可得任意 $v=\sum_iE_iv$，故各像空间的和等于 $V=\R^m$。每个幂等算子可对角化，其秩等于迹，于是
+\[\sum_{i=1}^n\dim(\im E_i)=\sum_i\rank E_i=\sum_i\tr E_i=\tr I_m=m.\]
+各像空间的和已经是维数为 $m$ 的 $V$，且维数之和也为 $m$，故该和必为直和。这就证明（1）。
+
+对于 $v\in\im E_j$，有 $E_jv=v$，所以
+\[v=\sum_iE_iv\]
+给出向上述直和的一个分解；而 $v$ 自身已经位于第 $j$ 个直和项。由直和分解的唯一性，$E_iv=0$（$i\ne j$）。将 $v$ 换为 $E_jw$，即得
+\[\boxed{E_iE_j=0\quad(i\ne j)}.\]
+
+\section{第七题：积分几何与不透明屏障（15 分）}
+\begin{problem}{题目}
+（1）周长为 $L$ 的多边形位于半径为 $R$、圆心在原点的圆盘内。独立均匀取 $p\in[-R,R]$、$\theta\in[0,\pi]$，直线 $\ell:x\cos\theta+y\sin\theta=p$，设其与多边形边界交点数为 $N$。求 $\E N$。
+
+（2）一座城市是平面上连通的多边形区域。围墙由有限条线段组成，使从任意方向射向城市的光线均在进入城市前被围墙挡住。证明墙的总长度\textbf{不小于城市凸包的周长}。
+\end{problem}
+\subsection*{（1）解答}
+先固定长度为 $s$、方向角为 $\varphi$ 的一条边。在给定 $\theta$ 下，该边两端沿法向量 $(\cos\theta,\sin\theta)$ 的投影差为 $s|\cos(\theta-\varphi)|$。由于整条边位于圆盘内，能使直线与该边相交的 $p$ 的取值区间都在 $[-R,R]$ 内，故条件概率是 $s|\cos(\theta-\varphi)|/(2R)$。积分得
+\[\PP(\ell\text{ 交该边})=\frac{s}{2\pi R}\int_0^\pi|\cos(\theta-\varphi)|\dd\theta=\frac{s}{\pi R}.\]
+对所有边的交点数求和（过顶点的重合计数事件概率为零），由期望线性性
+\[\boxed{\E N=\frac{L}{\pi R}}.\]
+\subsection*{（2）解答——必须计算双向遮挡}
+记城市区域为 $\Omega$，其凸包为 $H=\operatorname{conv}\Omega$；围墙由有限条线段 $W_1,\ldots,W_s$ 构成，第 $j$ 段长度为 $\ell_j$，方向角为 $\varphi_j$，总长度 $T=\sum_j\ell_j$。
+
+固定法向量 $u_\theta=(\cos\theta,\sin\theta)$，考虑直线族
+\[\ell_{\theta,p}=\{x\in\R^2:x\cdot u_\theta=p\},\qquad p\in\R.\]
+由于城市连通，其在 $u_\theta$ 方向上的投影是一个区间；该区间的长度正好等于凸包 $H$ 在该方向上的宽度 $w_H(\theta)$。对位于该区间内部的几乎每个 $p$，直线 $\ell_{\theta,p}$ 与城市内部相交。
+
+\textbf{关键是必须从直线的两个无穷远端分别考虑入射。}沿 $\ell_{\theta,p}$ 从两个相反方向射向城市的两束光，均须\emph{在进入城市之前}遇到墙段。两个拦截点分处城市在该直线上的最前与最后入口的外侧，故必不相同。因此，除去通过墙段端点或与某段共线等零测度例外位置，墙体与该直线按墙段计数的交点数 $N_W(\theta,p)$ 至少为 $2$：
+\[N_W(\theta,p)\ge2\quad\text{对几乎所有满足 }\ell_{\theta,p}\cap\operatorname{int}\Omega\ne\varnothing\text{ 的 }p.\]
+另一方面，对几乎所有方向 $\theta$，每一墙段与直线族的交点数可按 $p$ 积分：
+\[\int_{\R}N_W(\theta,p)\dd p
+ =\sum_{j=1}^s\ell_j\,|\cos(\theta-\varphi_j)|.\]
+于是
+\[2w_H(\theta)\le\sum_{j=1}^s\ell_j|\cos(\theta-\varphi_j)|.\]
+对 $\theta\in[0,\pi]$ 积分。柯西投影公式及三角积分恒等式分别给出
+\[\int_0^\pi w_H(\theta)\dd\theta=\operatorname{Per}(H),\qquad
+ \int_0^\pi|\cos(\theta-\varphi_j)|\dd\theta=2.\]
+因此
+\[2\operatorname{Per}(H)\le2\sum_{j=1}^s\ell_j=2T,\qquad
+ \boxed{T\ge\operatorname{Per}(H)}.\]
+从上述论证可见，必须计入沿同一条直线的两个相反入射方向；仅使用单向遮挡条件，不足以得到所求下界。
+
+\section{第八题：三股辫群（15 分）}
+\begin{problem}{题目}
+三股辫群 $B_3=\langle a,b\mid aba=bab\rangle$，其中 $a$ 表示第 1、2 股的正交叉，$b$ 表示第 2、3 股的正交叉，逆元表示反向交叉，乘法表示自上而下依次连接。定义 $\beta=(ab^{-1})^3$。（1）删去 $\beta$ 的任意一股线，证明剩余两股可以在端点固定、互不穿越的前提下变为两股竖直线。（2）证明 $\beta^k\ne1$，对所有正整数 $k$ 成立。
+\end{problem}
+\subsection*{（1）解答}
+把三股线按起点依次标为 $1,2,3$。一组 $ab^{-1}$ 导致线序从 $(1,2,3)$ 变成 $(2,3,1)$，重复三次恢复原线序，所以 $\beta$ 是纯辫。
+
+逐个记录 $ab^{-1}ab^{-1}ab^{-1}$ 的六次交叉，依次对应的原始线对为
+\[(1,2)^+,(1,3)^-,(2,3)^+,(1,2)^-,(1,3)^+,(2,3)^-.\]
+每一对原始线恰好有一次正交叉与一次负交叉。因此删除任何一股后，剩下两股的带符号交叉次数之和为零。两股辫群 $B_2\cong\mathbb Z$，其群元完全由带符号交叉次数决定，故删去任意一股后均为单位辫；由辫同位变形可化为两股竖直线。
+\subsection*{（2）解答}
+构造群同态 $\rho:B_3\to SL_2(\mathbb Z)$：
+\[\rho(a)=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad\rho(b)=\begin{pmatrix}1&0\\-1&1\end{pmatrix}.\]
+直接相乘可验证 $\rho(a)\rho(b)\rho(a)=\rho(b)\rho(a)\rho(b)$，故该映射符合辫群关系。于是
+\[M:=\rho(ab^{-1})=\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad \tr M=3,\quad\det M=1.\]
+$M$ 的特征值为 $\lambda_\pm=(3\pm\sqrt5)/2$，其中 $\lambda_+>1$。若 $\beta^k=1$，则 $M^{3k}=I$，然而 $M^{3k}$ 有特征值 $\lambda_+^{3k}>1$，不可能等于单位矩阵。故
+\[\boxed{\beta^k\ne1\quad\text{对所有 }k\in\mathbb Z_{>0}}.\]
+
+\section{第九题：零点集的拓扑边界（10 分）}
+\begin{problem}{题目}
+$f:\R\to\R$ 连续，$L_t=\{x:f(x)=t\}$；设
+\[P_n^+=\{x:0<f(x)<1/n\},\quad P_n^-=\{x:-1/n<f(x)<0\},\]
+并记 $\Lambda_+=\bigcap_{n\ge1}\overline{P_n^+}$、$\Lambda_-=\bigcap_{n\ge1}\overline{P_n^-}$。证明（1）$L_0\cap\overline{\{x:f(x)>0\}}=\Lambda_+$；（2）$\Lambda_+\cup\Lambda_-=\partial L_0$。
+\end{problem}
+\subsection*{（1）解答}
+若 $x\in\Lambda_+$，对每个 $n$ 都有任意接近 $x$ 的点取值位于 $(0,1/n)$，由连续性可知 $f(x)\in[0,1/n]$，故 $f(x)=0$。同时 $x\in\overline{\{f>0\}}$，所以右边包含于左边。
+
+反过来，设 $f(x)=0$ 且 $x\in\overline{\{f>0\}}$。给定 $n$ 和任意 $x$ 的邻域 $U$，由连续性，可在 $U$ 内取更小邻域 $V$，使 $|f(y)|<1/n$（$y\in V$）。由于 $x$ 在 $\{f>0\}$ 的闭包内，$V$ 中存在 $f(y)>0$ 的点。因此 $U\cap P_n^+\ne\varnothing$，从而 $x\in\overline{P_n^+}$。对每个 $n$ 都成立，得所需等式。
+\subsection*{（2）解答}
+连续性保证 $L_0$ 闭，故
+\[\partial L_0=L_0\cap\overline{\R\setminus L_0}=L_0\cap\overline{\{f>0\}\cup\{f<0\}}.\]
+有限并与闭包可交换，于是
+\[\partial L_0=\bigl(L_0\cap\overline{\{f>0\}}\bigr)\cup\bigl(L_0\cap\overline{\{f<0\}}\bigr)=\boxed{\Lambda_+\cup\Lambda_-},\]
+其中第二项用（1）的完全对称论证。
+
+\section{第十题：Vitali 覆盖型估计（10 分）}
+\begin{problem}{题目}
+$n$ 个圆盘 $D_i$ 的半径可以不同，平面区域 $\Omega$ 的面积为 $S$，且 $|D_i\cap\Omega|\ge\frac12|D_i|$。令 $A=\bigcup_i D_i$。（1）从圆盘中选出两两不相交的一组，将各自半径扩大到三倍，使扩大后的圆盘覆盖 $A$。（2）证明 $|A|\le18S$。
+\end{problem}
+\subsection*{（1）解答}
+按半径从大到小贪心选择：取剩余圆盘中半径最大者纳入选中集合，然后删去所有与其相交的圆盘，继续直至处理完毕。所选圆盘内部两两不交。任意未选圆盘 $D$ 都与某个先选的 $D'$ 相交，且 $r(D)\le r(D')$。若两者圆心为 $c,c'$，则 $|c-c'|\le r(D)+r(D')$，对任意 $x\in D$，
+\[|x-c'|\le |x-c|+|c-c'|\le 2r(D)+r(D')\le3r(D').\]
+所以 $D$ 被 $D'$ 的三倍扩张所覆盖；选中圆盘当然也被覆盖。这证明（1）。
+\subsection*{（2）解答}
+以 $D_{i_1},\ldots,D_{i_s}$ 表示选中的圆盘，它们的内部两两不交。因此
+\[\sum_{j=1}^s|D_{i_j}|\le2\sum_{j=1}^s|D_{i_j}\cap\Omega|\le2|\Omega|=2S.\]
+半径扩大三倍使面积扩大九倍，由（1）
+\[|A|\le\sum_{j=1}^s|3D_{i_j}|=9\sum_{j=1}^s|D_{i_j}|\le\boxed{18S}.\]
+\chapter{学科能力测试（数学二）}
+\noindent\textbf{试卷信息：}收录第一至第七题。所提供的试题资料未标明考试日期、满分及各题分值。
+\section{第一题：古典概率与换门问题}
+\begin{problem}{题目}
+（1）某家庭有两个孩子，已知至少有一个女孩，求另一个孩子也是女孩的概率。
+
+（2）五扇门中只有一扇门后有奖品。参与者先选一扇；主持人打开另外一扇没有奖品的门，再给参与者重新选择的机会。是否应该重新选择？
+\end{problem}
+\subsection*{（1）解答}
+作常规约定：两个孩子的性别相互独立，男、女各以概率 $1/2$ 出现；“至少有一个女孩”是对随机家庭的整体条件，而不是随机指定某个已知为女孩的孩子。按出生顺序，等可能样本为 （男，男）、（男，女）、（女，男）、（女，女）。已知至少一个女孩后，前三者中的 （男，男） 被排除，剩余三种等可能情况中只有 （女，女） 符合要求，故
+\[\boxed{\PP(\text{两个均为女孩}\mid\text{至少一个女孩})=\frac13}.\]
+若抽样方式改变（例如先随机指认某一个女孩），答案可能改变，因此抽样机制是必要条件。
+\subsection*{（2）概率模型与解答}
+\begin{notice}{题意不充分：需补充主持人规则}
+仅由“打开一扇没有奖品的门”无法确定主持人是否知道奖品位置，以及他在多个空门可选时怎样开门；“重新选择”也没有说具体选哪一扇。以下采用标准规则：主持人知道奖品位置，总能从未选的四扇门中开出恰好一扇空门；随后参与者可以保留原门，或者从剩余三扇未打开且非原选的门中\textbf{等概率随机选择一扇}。主持人可按任意预先约定的方式选择要打开的空门；只要总能打开一扇未选的空门，且参与者在其余三扇可换选的门中均匀随机选门，下述\emph{事前}中奖概率便成立。若条件在“主持人具体打开哪一扇门”这一观察结果上，后验概率还可能依赖他的开门策略。
+\end{notice}
+在这些规则下，原选门中奖的事前概率为 $1/5$。原选门没有奖品的概率为 $4/5$；此时奖品在其余三扇未开门中，若在三扇中对称随机换选，命中概率为 $1/3$。故
+\[\PP(\text{换门中奖})=\frac45\cdot\frac13=\boxed{\frac4{15}}>\frac15=\PP(\text{不换门中奖}).\]
+因此在上述规则下应该换门。如果主持人一次打开\emph{三扇}空门而只留下一个可换选的门，则换门中奖概率变为 $4/5$；这不是本题原文字面描述的操作。
+
+\section{第二题：筛查、贝叶斯公式与复检}
+\begin{problem}{题目}
+某病患病率 $1\%$；检测假阳性率 $0.03$、假阴性率 $0.05$。（1）随机抽一人做一次检测，结果阳性的概率是多少？（2）若结果阳性，真正患病的概率是多少？
+\end{problem}
+\subsection*{解答}
+记 $D$ 为患病，$+$ 为检测阳性。由题意
+\[\PP(D)=0.01,\quad\PP(+\mid D)=0.95,\quad\PP(+\mid D^c)=0.03.\]
+（1）全概率公式给出
+\[\boxed{\PP(+)=0.01\times0.95+0.99\times0.03=0.0392=3.92\%}.\]
+（2）贝叶斯公式给出
+\[\boxed{\PP(D\mid+)=\frac{0.01\times0.95}{0.0392}=\frac{95}{392}\approx24.23\%}.\]
+结果说明：低患病率会显著降低一次阳性结果的阳性预测值；不能把“灵敏度 $95\%$”误作“阳性后患病概率 $95\%$”。
+
+\section{第三题：均匀分布参数的极大似然估计}
+\begin{problem}{题目}
+设 $X_1,\ldots,X_n$ 独立同分布于 $U(0,\theta)$，其中 $\theta>0$ 未知。（1）求 $\theta$ 的极大似然估计；（2）求此估计量的分布函数。
+\end{problem}
+\subsection*{解答}
+记 $M=\max(X_1,\ldots,X_n)$。若观测值均在 $(0,\theta)$ 内，则联合密度为 $\theta^{-n}$；因此（忽略连续分布边界对密度定义的零测影响）似然函数为
+\[L(\theta)=\theta^{-n}\mathbf1_{\{\theta\ge M\}},\qquad\theta>0.\]
+按照通常将均匀分布的端点纳入似然函数的等价密度约定，在可行区间 $[M,\infty)$ 上它单调递减，于是极大似然估计为
+\[\boxed{\widehat\theta_{\mathrm{MLE}}=M=X_{(n)}}.\]
+对 $0\le t\le\theta$，独立性给出
+\[\PP(M\le t)=\prod_{i=1}^n\PP(X_i\le t)=\left(\frac t\theta\right)^n.\]
+故其分布函数为
+\[\boxed{F_M(t)=\begin{cases}0,&t<0,\\(t/\theta)^n,&0\le t\le\theta,\\1,&t>\theta.\end{cases}}\]
+进一步有：$\E M=n\theta/(n+1)$，故该极大似然估计存在向下偏差，但随着 $n\to\infty$ 是相合的。严格说来，若选择把密度的支持集定义为严格的开区间 $0<x<\theta$，则边界 $\theta=M$ 处的似然是否取到最大值取决于密度在零测集上的版本。统计学中标准地选用包含上端点的等价密度版本，得到上述估计量。
+
+\section{第四题：比例估计与单侧假设检验}
+\begin{problem}{题目}
+从很大的人群中随机抽取 $1000$ 人，询问是否喜欢某产品，$850$ 人回答喜欢。（1）给总体喜欢比例一个极大似然估计。（2）公司称喜欢率超过 $90\%$；根据样本进行恰当的假设检验。
+\end{problem}
+\subsection*{（1）解答}
+将每人的回答建模为相互独立的 Bernoulli$(p)$ 变量，样本中成功数 $X=850$。对数似然为
+\[\ell(p)=850\log p+150\log(1-p)+\text{常数},\]
+其导数 $850/p-150/(1-p)$ 在 $p=0.85$ 处为零，二阶导数为负。因此
+\[\boxed{\widehat p=\frac{850}{1000}=0.85}.\]
+\subsection*{（2）解答}
+这里的检验目标是判断样本是否提供足够证据\emph{反对}公司所称的高喜欢率。因此把“至少 $90\%$”作为保守的原假设，设置左尾检验
+\[H_0:p\ge0.9,\qquad H_1:p<0.9.\]
+在复合原假设中，$p=0.9$ 是左尾拒绝概率最大的边界点，故可用它计算有效的单侧 $p$ 值。这一做法是在检验数据能否\emph{否定}公司主张；若反过来以“证明超过 $90\%$”为目标，须设 $H_0:p\le0.9$、$H_1:p>0.9$，本样本并无支持右尾备择假设的证据。两种检验的研究目标不同，不宜混用。
+在原假设边界 $p_0=0.9$ 下，利用二项分布的正态近似，检验统计量
+\[Z=\frac{\widehat p-p_0}{\sqrt{p_0(1-p_0)/1000}}=\frac{-0.05}{\sqrt{0.09/1000}}\approx-5.2705.\]
+它显著小于单侧 $5\%$ 水平的临界值 $-1.645$，因此\textbf{拒绝“喜欢率至少为 $90\%$”的主张}。按该模型，证据不仅在 $5\%$ 水平显著，在 $0.1\%$ 水平也显著。严格的精确二项检验以 $\PP_{p=0.9}\{X\le850\}$ 作为 $p$ 值，计算得 $p\approx4.48944\times10^{-7}$；这与正态近似得到的拒绝结论一致。
+
+\noindent\textbf{补充区间估计：}Wald 型近似 $95\%$ 置信区间为
+\[\widehat p\pm1.96\sqrt{\frac{\widehat p(1-\widehat p)}{1000}}\approx[0.8279,0.8721],\]
+与“至少 $90\%$”明显不相容。此区间是补充分析，不是题目必答部分。
+
+\section{第五题：压缩映射与迭代误差}
+\begin{problem}{题目}
+$f(x)=2x-\varepsilon\cos(2x)-\gamma$，其中 $0<|\varepsilon|<1$、$\gamma\in\R$。（1）证明唯一零点 $\alpha(\varepsilon,\gamma)$ 存在，且
+\[\frac{\gamma-|\varepsilon|}{2}\le\alpha\le\frac{\gamma+|\varepsilon|}{2},\qquad
+|\alpha(\varepsilon,\gamma_1)-\alpha(\varepsilon,\gamma_2)|\le\frac{|\gamma_1-\gamma_2|}{2(1-|\varepsilon|)}.\]
+（2）令 $\phi(x)=\frac{\gamma+\varepsilon\cos(2x)}2$，$x_{k+1}=\phi(x_k)$，$q=|\varepsilon|$。证明对任意初始点 $x_0$，$x_k\to\alpha$，且
+\[|x_k-\alpha|\le q^k|x_0-\alpha|,\qquad |x_k-\alpha|\le\frac q{1-q}|x_k-x_{k-1}|\quad(k\ge1).\]
+\end{problem}
+\subsection*{（1）解答}
+令 $\phi_\gamma(x)=(\gamma+\varepsilon\cos2x)/2$。由中值定理，
+\[|\phi_\gamma(x)-\phi_\gamma(y)|\le|\varepsilon||x-y|=q|x-y|,\qquad0<q<1.\]
+所以 $\phi_\gamma:\R\to\R$ 是压缩映射。实数轴完备，由 Banach 不动点定理存在唯一不动点 $\alpha$，等价于 $f(\alpha)=0$。在不动点方程中利用 $|\cos2\alpha|\le1$，直接得到题设上下界。
+
+令 $\alpha_i=\phi_{\gamma_i}(\alpha_i)$，则
+\[|\alpha_1-\alpha_2|\le\frac{|\gamma_1-\gamma_2|}{2}+q|\alpha_1-\alpha_2|.\]
+移项即得
+\[\boxed{|\alpha_1-\alpha_2|\le\frac{|\gamma_1-\gamma_2|}{2(1-q)}}.\]
+\subsection*{（2）解答}
+由压缩性
+\[|x_{k+1}-\alpha|=|\phi(x_k)-\phi(\alpha)|\le q|x_k-\alpha|,\]
+归纳便得第一条误差界及收敛性。又对任意 $m\ge1$，
+\[|x_{k+m}-x_k|\le\sum_{j=0}^{m-1}|x_{k+j+1}-x_{k+j}|\le\sum_{j=0}^{m-1}q^{j+1}|x_k-x_{k-1}|.\]
+令 $m\to\infty$，左端趋于 $|\alpha-x_k|$，右端收敛于几何级数，得
+\[\boxed{|x_k-\alpha|\le\frac q{1-q}|x_k-x_{k-1}|}.\]
+第二条称为\emph{后验误差估计}，可用于迭代停止准则。
+
+\section{第六题：对称正定矩阵与 SOR 迭代}
+\begin{problem}{题目}
+$A\in\R^{n\times n}$ 为对称正定矩阵，分解 $A=D-L-U$，其中 $D$ 为对角部分，$L$、$U$ 分别为严格下、上三角部分。（1）证明 $D$ 的对角元素均正，对任意实数 $\omega$，$D-\omega L$ 可逆。（2）将
+\[Dx^{k+1}=\omega Lx^{k+1}+(\omega U+(1-\omega)D)x^k+\omega b\]
+写成 $x^{k+1}=x^k+B_\omega(b-Ax^k)$，求 $B_\omega$。
+\end{problem}
+\subsection*{（1）解答}
+设 $e_i$ 为标准基向量。由于 $A$ 正定，
+\[d_{ii}=e_i^{\mathsf T}Ae_i>0.\]
+$D-\omega L$ 是下三角矩阵，且其对角元素仍是 $d_{11},\ldots,d_{nn}$，因此
+\[\det(D-\omega L)=\prod_i d_{ii}>0,\]
+对每个实数 $\omega$ 都可逆。
+\subsection*{（2）解答}
+将迭代方程移项：
+\[(D-\omega L)x^{k+1}=((1-\omega)D+\omega U)x^k+\omega b.\]
+减去 $(D-\omega L)x^k$，有
+\[(D-\omega L)(x^{k+1}-x^k)=\omega[-D+L+U]x^k+\omega b=\omega(b-Ax^k).\]
+由（1）可逆，故
+\[\boxed{B_\omega=\omega(D-\omega L)^{-1}}.\]
+通常的 SOR 收敛性还涉及 $0<\omega<2$ 等条件；本题只要求代数改写，因此不必在此假定 $\omega$ 的取值范围。
+
+\section{第七题：最速下降法与精确线搜索}
+\begin{problem}{题目（记号规范化）}
+设 $A\in\R^{n\times n}$ 对称，$b\in\R^n$，考虑
+\[f(x)=\frac12x^{\mathsf T}Ax-b^{\mathsf T}x.\]
+（1）求极小值存在的条件，并说明何时唯一。（2）假设存在唯一极小值点 $x^*$。从任意 $x^0$ 出发，按
+\[x^{k+1}=x^k-\alpha_k\nabla f(x^k),\qquad
+\alpha_k=\argmin_{\alpha\in\R}f(x^k-\alpha\nabla f(x^k))\]
+迭代。求精确线搜索步长，并证明存在 $q<1$，使
+\[\|x^{k+1}-x^*\|_A\le q\|x^k-x^*\|_A,\qquad\|x\|_A=\sqrt{x^{\mathsf T}Ax}.\]
+给出 $q$ 的表达式。下文采用标准能量范数 $\|x\|_A=\sqrt{x^{\mathsf T}Ax}$，相应的二次型为 $\|x\|_A^2=x^{\mathsf T}Ax$。
+\end{problem}
+\subsection*{（1）解答}
+若 $A$ 存在负特征值，则沿其特征向量 $v$，$f(tv)\to-\infty$（至少在一端），故无极小值。因而有限极小值存在的必要条件是 $A\succeq0$。
+
+若 $A\succeq0$，由于 $A$ 为实对称矩阵，$\im A=(\ker A)^\perp$。若存在 $v\in\ker A$ 使 $b^{\mathsf T}v\ne0$，则 $f(tv)=-t b^{\mathsf T}v$ 无下界。因此还必须 $b\in\im A$。反之，若 $A\succeq0$ 且 $b\in\im A$，存在 $x_0$ 使 $Ax_0=b$，完成平方可得
+\[f(x)=f(x_0)+\frac12(x-x_0)^{\mathsf T}A(x-x_0)\ge f(x_0).\]
+故\textbf{极小值存在当且仅当} $A\succeq0$ 且 $b\in\im A$。所有极小值点为 $x_0+\ker A$，所以\textbf{极小值点唯一当且仅当} $A\succ0$；此时自动有 $x^*=A^{-1}b$。
+\subsection*{（2）精确步长}
+现设 $A\succ0$，写 $g_k=\nabla f(x^k)=Ax^k-b$。沿负梯度方向，
+\[h(\alpha)=f(x^k-\alpha g_k),\quad h'(\alpha)=-g_k^{\mathsf T}g_k+\alpha g_k^{\mathsf T}Ag_k.\]
+若 $g_k\ne0$，由于 $g_k^{\mathsf T}Ag_k>0$，唯一极小点是
+\[\boxed{\alpha_k=\frac{g_k^{\mathsf T}g_k}{g_k^{\mathsf T}Ag_k}}.\]
+若 $g_k=0$，已到达最优点，令迭代停止即可；此时“最佳步长”不唯一。
+\subsection*{（2）收敛因子与证明}
+设 $e_k=x^k-x^*$，则 $g_k=Ae_k$。精确线搜索与展开平方得
+\[\begin{aligned}
+\|e_{k+1}\|_A^2&=(e_k-\alpha_k g_k)^{\mathsf T}A(e_k-\alpha_k g_k)\\
+&=\|e_k\|_A^2-\frac{(g_k^{\mathsf T}g_k)^2}{g_k^{\mathsf T}Ag_k}.
+\end{aligned}\]
+又 $\|e_k\|_A^2=g_k^{\mathsf T}A^{-1}g_k$。令 $\lambda_{\min}$、$\lambda_{\max}$ 分别为 $A$ 的最小、最大特征值，$\kappa=\lambda_{\max}/\lambda_{\min}$。Kantorovich 不等式给出
+\[\frac{(g^{\mathsf T}Ag)(g^{\mathsf T}A^{-1}g)}{(g^{\mathsf T}g)^2}\le\frac{(\lambda_{\max}+\lambda_{\min})^2}{4\lambda_{\max}\lambda_{\min}}.\]
+因此
+\[\begin{aligned}
+\frac{\|e_{k+1}\|_A^2}{\|e_k\|_A^2}&=1-\frac{(g_k^{\mathsf T}g_k)^2}{(g_k^{\mathsf T}Ag_k)(g_k^{\mathsf T}A^{-1}g_k)}\\
+&\le1-\frac{4\lambda_{\min}\lambda_{\max}}{(\lambda_{\min}+\lambda_{\max})^2}
+=\left(\frac{\kappa-1}{\kappa+1}\right)^2.
+\end{aligned}\]
+取平方根可得
+\[\boxed{\|x^{k+1}-x^*\|_A\le q\|x^k-x^*\|_A,\qquad q=\frac{\kappa(A)-1}{\kappa(A)+1}<1}.\]
+当 $\kappa=1$ 时 $q=0$，一次迭代便到达最优点。
+
+\setcounter{secnumdepth}{1}
+\chapter{试卷结构与数据分析}
+\section{试卷构成与分值}
+\begin{center}\small
+\begin{tabular}{p{32mm}p{24mm}p{28mm}p{60mm}}\toprule
+试卷&收录大题&标注总分&计分说明\\\midrule
+领军计划一试&10 题&150 分&第 3、6 题各二选一；两题的选做分支均附解答\\
+\shortstack[l]{学科能力测试\\数学二}&7 题&未载明&收录资料中的第一至第七题\\\bottomrule
+\end{tabular}
+\end{center}
+第一份试卷按大题分值统计：$20$ 分题共 $4$ 道（第 1、2、4、5 题），$15$ 分题共 $2$ 道（第 7、8 题），$10$ 分题共 $4$ 道（第 3、6、9、10 题），故
+\[4\times20+2\times15+4\times10=150\text{ 分}.\]
+按分值计算，20 分题占 $53.33\%$、15 分题占 $20.00\%$、10 分题占 $26.67\%$。上述统计按各大题的计分规则计算，选做分支不重复计分。
+
+\section{知识点分布与难度评估}
+\begin{longtable}{p{21mm}p{53mm}p{52mm}p{17mm}}
+\toprule 试卷题号&核心领域&关键方法&教学难度\\\midrule\endhead
+领军 1&偏微分方程、次调和函数&分部积分、圆周平均、Jensen 不等式&中\\
+领军 2&调和分析、函数空间&傅里叶卷积、Sobolev 控制&中高\\
+领军 3A&微积分与渐近分析&原函数、最高次项比较&中\\
+领军 3B&特殊乘积与级数&二倍角乘积、阶乘、Stirling 公式&高\\
+领军 4&有限群、置换&循环分解、生成元图论解释&中高\\
+领军 5&有限域线性代数&旗计数、Jordan 模与商空间&高\\
+领军 6C&矩阵代数&反对易、复结构&中高\\
+领军 6D&线性代数&幂等矩阵、秩与迹&中\\
+领军 7&积分几何与凸几何&投影、Cauchy 公式&高\\
+领军 8&拓扑与辫群&纯辫、$SL_2(\mathbb Z)$ 表示&高\\
+领军 9&点集拓扑&闭包、连续性、边界&中\\
+领军 10&测度与覆盖&贪心选择、三倍圆盘引理&中高\\\midrule
+数学二 1&概率模型&条件概率、信息披露机制&基础—中\\
+数学二 2&医学筛查概率&全概率、贝叶斯公式&基础—中\\
+数学二 3&数理统计&似然函数、次序统计量&中\\
+数学二 4&数理统计&Bernoulli MLE、单侧检验&中\\
+数学二 5&数值分析&压缩映射、先验及后验误差&中\\
+数学二 6&数值线性代数&SPD、三角矩阵、SOR&中\\
+数学二 7&优化理论&凸二次函数、最速下降与条件数&中高\\\bottomrule
+\end{longtable}
+教学难度依据所涉知识、运算复杂程度与证明层次作定性划分，不代表试卷官方评定。由于缺少考生成绩及评分数据，不能据此计算得分率、区分度或信度。
+
+\section{主要计算结果汇总}
+\begin{center}\small
+\begin{tabular}{p{65mm}p{64mm}}\toprule 题目或指标&计算结果\\\midrule
+领军题 1（2）环形积分的统一常数&$c=3\pi$\\
+领军题 3B 级数收敛集合&$S=(0,4)$，$\sup S=4$\\
+领军题 5，$J_{n-1}\oplus0$ 不变完全旗数&$(n-1)q+1$\\
+领军题 6C 行列式&$(a^2+b^2)^{n/2}$\\
+领军题 10 覆盖面积常数&$18$\\
+数学二 1，至少一女条件下两女概率&$1/3$\\
+数学二 1，按所述规则换门中奖概率&$4/15$；不换门为 $1/5$\\
+数学二 2，一次检测阳性概率&$3.92\%$\\
+数学二 2，一次阳性后患病概率&$95/392\approx24.23\%$\\
+数学二 4，喜欢率估计&$85\%$\\
+数学二 4，单侧检验统计量与精确 $p$ 值&$z\approx-5.2705$，$p\approx4.49\times10^{-7}$\\
+数学二 7，能量范数线性收敛因子&$(\kappa-1)/(\kappa+1)$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{题目条件与解答适用范围}
+\begin{enumerate}
+\item \textbf{第一卷第 7 题第（2）问：}围墙长度的下界是城市凸包的周长。对同一直线，两个相反方向的入射各要求一次遮挡，这是积分几何证明中不可省略的条件。
+\item \textbf{第二卷第 1 题第（2）问：}换门问题的概率取决于主持人开门的规则及换门的选择方式。正文在明确规则后计算中奖概率。
+\item \textbf{第二卷第 7 题：}能量范数为 $\|x\|_A=\sqrt{x^{\mathsf T}Ax}$；二次型 $x^{\mathsf T}Ax$ 是该范数的平方。
+\item \textbf{第一卷第 3A 题：}渐近条件仅涉及 $x\to+\infty$，不应擅自改为 $|x|\to\infty$。第 9 题中的上横线表示集合闭包。
+\item \textbf{第一卷第 1 题与第 6D 题：}第 1 题无须假设 $f\ge0$；第 6D 题无须预先要求各 $E_i$ 两两可交换。
+\end{enumerate}
+\section{解题要点索引}
+以下按题号归纳各小问的关键论证。索引用于辅助查阅；完整计算和证明均见对应题目。
+
+
+\small
+\begin{longtable}{p{30mm}p{115mm}}
+\toprule 题号&主要方法及注意事项\\\midrule\endhead
+领军 1（1）&紧支集消去边界积分；实值性确保 $f^4\ge0$；推出恒零。\\
+领军 1（2）&次调和性、圆周平均、柯西—施瓦茨与极坐标计算给出 $3\pi r^2$；用 $2r<R$。\\
+领军 2（1）&周期延拓光滑；正频傅里叶系数为零；卷积中至少一个指标为正。\\
+领军 2（2）&端点为零；对导数应用柯西—施瓦茨；$L^\infty$ 到 $L^{2026}$ 的控制。\\
+领军 3A（1）&原函数分解及 $x=0$ 处积分常数；对负 $x$ 使用 $\arsinh x$。\\
+领军 3A（2）&渐近条件仅在 $+\infty$；$g(0)=0$；线性系数任意导致统一下界不存在。\\
+领军 3B（1）&余弦二倍角乘积及阶乘乘积均有极限；$\sinc$ 在零点由连续延拓定义。\\
+领军 3B（2）&固定 $x$ 时 $\sinc(x/2^n)\to1$；$x=4$ 的端点发散；得到 $S=(0,4)$。\\
+领军 4（1）&坐标不动空间维数等于循环数，包含长度一的循环；计数 $(n-1)!$。\\
+领军 4（2）&相邻换位对应树的不同边；每次合并循环；最终为 $n$-循环。\\
+领军 5（1）&依次在商空间选一维子空间，得完全旗总数的乘积公式。\\
+领军 5（2）&单 Jordan 块不变旗唯一；二维核内的 $q+1$ 条线及商算子分类；特别检查 $n=2$。\\
+领军 6C（1）&$R$ 的 $\pm1$ 特征子空间由可逆的 $S$ 交换，故 $n$ 偶。\\
+领军 6C（2）&$(RS)^2=-I$；实二维复结构块给出 $(a^2+b^2)^{n/2}$，包含 $a=b=0$。\\
+领军 6D（1）&像空间之和为全空间；幂等矩阵的秩等于迹；维数和正好为 $m$。\\
+领军 6D（2）&直和分解唯一性给出 $E_i|_{\operatorname{Im}E_j}=0$。\\
+领军 7（1）&线段的法向投影长度；对 $p,\theta$ 积分；顶点重合事件概率零。\\
+领军 7（2）&从相反的两个方向入射，各至少需要一次遮挡；用柯西投影公式推出 $T\ge\operatorname{Per}(H)$。\\
+领军 8（1）&记录六次交叉的原始线对及正负号；删除任意一股后指数和为零。\\
+领军 8（2）&两个 $SL_2(\mathbb Z)$ 矩阵满足辫关系；特征值大于一排除有限阶。\\
+领军 9（1）&两向包含分别利用连续性、零点条件与闭包邻域刻画。\\
+领军 9（2）&零点集闭；有限并的闭包恒等式；正负两侧对称。\\
+领军 10（1）&按半径降序贪心选盘；相交圆盘由三倍半径覆盖。\\
+领军 10（2）&两两不交使交集面积相加；面积因子 $3^2=9$ 与半面积假设合成常数 $18$。\\
+数学二 1（1）&明确样本为两个孩子独立、等概率性别的家庭；排除两个男孩后得 $1/3$。\\
+数学二 1（2）&开门总为空门；从剩下三扇可换门均匀随机选择；若开门规则变动则需重新建模。\\
+数学二 2（1）&按患病与未患病两种情况使用全概率公式，得 $0.0392$。\\
+数学二 2（2）&贝叶斯公式分子 $0.0095$，分母 $0.0392$，结果 $95/392$。\\
+数学二 3（1）&联合似然在可行区间递减；说明开区间密度的边界版本约定。\\
+数学二 3（2）&样本最大值的累积分布含 $t<0$、$0\le t\le\theta$、$t>\theta$ 三段。\\
+数学二 4（1）&Bernoulli 对数似然求极值得 $850/1000=0.85$。\\
+数学二 4（2）&左尾检验 $H_0:p\ge0.9$ 对 $H_1:p<0.9$；标准误使用 $p_0$。\\
+数学二 5（1）&$\phi$ 的 Lipschitz 常数 $|\varepsilon|<1$；不动点唯一；参数扰动界。\\
+数学二 5（2）&先验界由压缩归纳得出；后验界由迭代差值的几何级数得出。\\
+数学二 6（1）&SPD 对角元正；$D-\omega L$ 是非零对角的三角矩阵。\\
+数学二 6（2）&两侧减去同一量，得到 $B_\omega=\omega(D-\omega L)^{-1}$。\\
+数学二 7（1）&极小值存在当且仅当 $A\succeq0$ 且 $b\in\operatorname{Im}A$；唯一当且仅当 $A\succ0$。\\
+数学二 7（2）&对非驻点求精确步长；由 Kantorovich 不等式证明能量\emph{范数}收缩；驻点另行处理。\\
+\bottomrule
+\end{longtable}
+\normalsize
+\paragraph{补充说明。}第二卷第一题的换门问题必须先约定主持人的行动规则与换门方式；相应概率均以正文给出的规则为前提。
+
+\end{document}
