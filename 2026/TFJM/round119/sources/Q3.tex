@@ -1,0 +1,67 @@
+% !TeX program = xelatex
+% 2026 edition of 16th TFJM²: source version 1 released 2025-11-05
+% Official source: https://tfjm.org/wp-content/uploads/2026/01/index.pdf
+% V2 official printed pp.4-5 checked; existing V1 Chinese translation reviewed.
+% Original Animath/TFJM² CC BY-SA 4.0; translation under CC BY-SA 4.0.
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=20mm,top=24mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,enumitem,fancyhdr,xcolor,hyperref,microtype}
+\setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}\setmainfont{DejaVu Serif}
+\definecolor{navy}{RGB}{35,69,93}\definecolor{muted}{RGB}{100,105,110}
+\hypersetup{colorlinks=true,urlcolor=navy}\pagestyle{fancy}\fancyhf{}\lhead{\small 2026 TFJM\textsuperscript{2} · 官方V2 中文译录}\rhead{\small 第3研究大题}\cfoot{\thepage}
+\setlength{\parindent}{2em}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{3em}
+\setlist[enumerate]{leftmargin=2.25em,itemsep=.38em,topsep=.35em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 2026年法国TFJM\textsuperscript{2} 高中数学研究竞赛}\par\vspace{5pt}
+{\large 第3题｜饮料中的毒物（Poison dans les boissons）}\par\vspace{4pt}
+{\small 2026届官方题册 V2；原卷印刷第4—5页}\par
+\end{center}
+\hrule\vspace{7pt}
+{\small\textbf{版本声明：}官方 V2 题面经逐页图像核对；2026年1月8日的 V2 修订版尚未取得，\textbf{不是最新版本的严格终审稿}。\textbf{授权：}TFJM\textsuperscript{2}／Animath 原题 CC BY-SA 4.0，本中文译稿同许可证，仅含题面不附解答。}\par
+\vspace{5pt}
+题设一种（虚构的）染料，法文全名为 \emph{Teinture Fumigée de Jais Mauve et Mauvaise}，简称 TFJM\textsuperscript{2}。它无色、无味，但即使摄入极微量也会致命。一次运货过程中，Nicolas 的一些葡萄汁桶中混入了极微量的这种物质。他想找出哪些桶遭到了污染。
+
+设 $N\in\mathbb N$。Nicolas 拥有编号为 $1,2,\ldots,N$ 的 $N$ 个桶，并且他知道\textbf{恰好有} $k\le N$ 个桶受到了污染。
+
+一种\textbf{检测策略} $S$ 是指选取一个或若干待测桶，将来自这些桶的液体（可以混合，也可以不混合）倒入容量为1的杯子，再使用检测器检测。若对任何可能的恰有 $k$ 个受污染桶的初始配置，策略都能\textbf{准确识别全部且仅有}那些受污染的桶，则称策略成功；否则称失败。
+
+对于策略 $S$，以 $D_{N,k}(S)$ 表示该策略使用的检测器数量。当 $D_{N,k}(S)$ 取得可能的最小值时，称策略 $S$ 为\textbf{最优策略}。
+
+在本题所有问题中，都可以先考虑 $k=1$ 的情形。
+\par\noindent{\footnotesize\color{muted}【第119轮官方原图复核】第二问原印为 $s\in]0,1[$，对应 $0<s<1$，不包括 $s=1$。撤销第112轮将其改为闭右端点的误判。}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item 本问假设检测器是\textbf{完美的}：在任何混合液中，只要有 TFJM\textsuperscript{2} 存在，无论含量多么微小，它都能够检测出来。
+
+确定一种最优检测策略 $S$，并求 $D_{N,k}(S)$。
+
+\item 固定 $s\in(0,1)$。本问假设检测器是\textbf{有灵敏度阈值的}：当且仅当被测样本中毒物的浓度大于或等于 $s$ 时，检测器才能检出毒物。
+
+确定一种最优检测策略 $S$，并求 $D_{N,k}(S)$。
+
+\item 本问假设检测器不再是确定性的。固定 $p\in(0,1)$ 和 $q\in[0,1]$，并假设在样本中\textbf{有毒物}的条件下，检测结果为阳性的概率是 $p$；在样本中\textbf{无毒物}的条件下，检测结果为阳性的概率是 $q$（即误报概率）：
+\[
+\mathbb P(\text{阳性}\mid\text{有毒物})=p,
+\qquad
+\mathbb P(\text{阳性}\mid\text{无毒物})=q.
+\]
+固定 $\varepsilon>0$。在所有失败概率\textbf{小于} $\varepsilon$ 的策略中，若 $D_{N,k}(S)$ 尽可能小，则称 $S$ 为\textbf{$\varepsilon$-最优策略}。
+\begin{enumerate}[label=\alph*)]
+\item 在本问及下一小问中假设 $q=0$。构造一种失败概率小于 $\varepsilon$ 的检测策略。
+\item 确定一种 $\varepsilon$-最优检测策略 $S$，并求 $D_{N,k}(S)$。
+\item 当 $q\ne0$ 时，重新回答前两个小问。
+\end{enumerate}
+
+\item 本问假设检测器是\textbf{随机且动态的}：只要样本含毒物，检测为阳性的概率\textbf{恰好等于}样本中毒物的浓度。假设不存在误报。固定 $\varepsilon>0$。
+\begin{enumerate}[label=\alph*)]
+\item 构造一种失败概率小于 $\varepsilon$ 的检测策略。
+\item 确定一种 $\varepsilon$-最优检测策略 $S$，并求 $D_{N,k}(S)$。
+\end{enumerate}
+
+\item 允许采用 $\varepsilon$-最优策略时，重新研究第1问和第2问。
+\item 提出并研究其他研究方向。
+\end{enumerate}
+\vfill\hrule\vspace{4pt}
+{\footnotesize\color{muted}原题来源：\url{https://tfjm.org/wp-content/uploads/2026/01/index.pdf}，2026届TFJM\textsuperscript{2}官方V2题册印刷第4—5页。作者：TFJM\textsuperscript{2}命题委员会；许可 CC BY-SA 4.0。本中文翻译为改编，同许可。原卷 V2（2026-01-08）已页面核对，未经修改的原题疑义不视作已解决。}
+\end{document}
