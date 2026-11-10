@@ -8,8 +8,8 @@
 | --- | ---: | --- |
 | 1981 | 7 | 第一届联赛选择题 1–7 |
 | 2002 | 18 | 一试 1–15、二试 16–18 |
-| 2003 | 17 | 一试 1–15、二试 16–17；第18题未录入 |
-| **合计** | **42** | 其中 36 项数学核验、2 项来源歧义、4 项待图形复核 |
+| 2003 | 18 | 一试 1–15、二试 16–18（全套题目与解答） |
+| **合计** | **43** | 其中 37 项数学核验、2 项来源歧义、4 项待图形复核 |
 
 **注意：**这里的“录入”表示题干及解析已存储，未核验项不等于数学或版式上完全通过。全书其他年份尚未录入，不允许虚构进度。
 
@@ -43,11 +43,12 @@ main.tex                       书籍主入口
 tex/style.tex                  统一版式与题/解框
 tex/years/1981.tex             1981 年（7 题）
 tex/years/2002.tex             2002 年（18 题）
-tex/years/2003.tex             2003 年（17 题）
+tex/years/2003.tex             2003 年（18 题）
 data/sources.csv               原书档案
 data/problems.csv              题目 ID、页码、质检状态
 qa/verification.md             核查证据、勘误与后续工作
 scripts/check_manifest.py      索引—源码一致性校验
+scripts/check_math.py          几何、组合、数论可重复精确检查
 scripts/build.sh               XeLaTeX 构建
 .github/workflows/build.yml    GitHub Actions 测试及 PDF 产物
 ```
@@ -58,6 +59,7 @@ scripts/build.sh               XeLaTeX 构建
 
 ```bash
 python3 scripts/check_manifest.py
+python3 scripts/check_math.py
 bash scripts/build.sh
 ```
 
