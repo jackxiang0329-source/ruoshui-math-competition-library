@@ -1,0 +1,11 @@
+# Round 119 — TFJM² 2026 V2 official parameter correction + FEMSSISA Grade12 archive audit
+
+- Baseline main at start: `c7bf127ad469d83eaefd65a985314d49e347aa59`.
+- **Critical official-source correction:** TFJM² V2 printed p.4 `s ∈ ]0,1[`, meaning **0<s<1**. The R112 claim of a closed right endpoint was erroneous. Chinese Q3 now restores the original open interval in both body and errata note.
+- Official PDF: https://tfjm.org/wp-content/uploads/2026/01/index.pdf (11 image pages viewed), author TFJM²/Animath, **CC BY-SA 4.0**; Chinese adaptation same license. No solutions.
+- [Corrected full Q3 XeLaTeX](sources/Q3.tex); [eight-research-problem working master](TFJM2026_V2_full_working_corrected.tex); [65 historic leaf records](round119_TFJM65_question_QA.csv); [Grade12 20-item history/source status](round119_FEMSSISA_G12_20question_evidence.csv); [full 50-target tracker](round119_50sets_progress.csv); [issues and copyright](round119_issues_license.md).
+- Grade12 historical complete translated TeX was located in existing repo under `竞赛试题/2026全球高中数学竞赛/南非FEMSSISA2026_第26轮/`, but the official Grade12 PDF could not be directly checked and permission to reprint publicly in Chinese was not established. No Grade12 full text copied here.
+- Local verified deliverables in chat ZIP: corrected **20-page** TFJM² compiled working draft PDF, **2-page** original audit report PDF, all nine section XeLaTeX sources, 65+20 historical QA records, 50 slots, source log, SHA256 and zero out-of-page text blocks on all 22 rendered pages.
+- Local compile **22 XeLaTeX passes**: nine source sections twice (18), master twice (2), report twice (2); final logs zero Overfull/Missing character/LaTeX errors. ZIP is the byte-verified source of local compilation; this GitHub master uses the equivalent previous round112 structure and patched Q3, rather than claiming byte-identical build of the ZIP. Binary PDF not pushed by text-only connector.
+- Counts: net-new questions **0**; newly complete translated papers **0**; newly full strict-certified papers **0**; traceable historical strict-full papers **3/50**, remaining **47 slots not equivalently certified**.
+- Existing math/postgraduate scheduled tasks remain untouched.
