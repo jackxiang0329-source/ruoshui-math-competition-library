@@ -1,0 +1,94 @@
+% !TeX program = xelatex
+% TFJM2 2026 V2 official p.6-7, https://tfjm.org/wp-content/uploads/2026/01/index.pdf
+% Original CC BY-SA 4.0; Chinese adaptation CC BY-SA 4.0, attribution TFJM2/Animath.
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,xcolor,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=2.4em,itemsep=5pt}
+\setlist[enumerate,2]{label=\alph*),leftmargin=2em,itemsep=4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 第5题\quad 攀岩路线}\par
+\small 2026年第16届法国青年数学家竞赛 TFJM$^2$\quad 官方 V2（2026-01-08）\par
+\small 原卷印刷第6—7页；\url{https://tfjm.org/wp-content/uploads/2026/01/index.pdf}\par
+\small 原作：TFJM$^2$/Animath 组委会；中文翻译与改编：CC BY-SA 4.0\par
+\end{center}
+为了筹备下一届TFJM$^2$竞赛中的杂技活动，马蒂斯希望建造一面攀岩墙，让每个人都能依照自己的能力享受攀岩。
+
+把平面中的任意\textbf{有限点集}称为一个\textbf{配置}，其中的点称为\textbf{岩点}。这些点表示攀岩墙上可用岩点的位置。因此，一个配置刻画了岩点在墙面上的固定几何布局。
+
+固定实数 $\alpha\in[0,\pi/2]$。对任意 $l\in\mathbb R_{>0}$，称一个\textbf{大小为 $n\geq1$ 的 $l$-路线}为一列 $n+1$ 个点 $A_0,A_1,\ldots,A_n$，满足：
+\begin{itemize}[leftmargin=2em]
+\item 起点 $A_0$ 可位于地面（横轴）上的任意位置，其他每个点都是岩点；
+\item 对所有 $i\in\{0,\ldots,n-1\}$，相邻两点的距离为 $A_iA_{i+1}=l$；
+\item 对所有 $i\in\{0,\ldots,n-1\}$，$A_{i+1}$ 严格高于 $A_i$，并且直线 $(A_iA_{i+1})$ 与竖直方向的夹角不超过 $\alpha$。
+\end{itemize}
+换言之，攀岩者从地面任意位置出发，以长度 $l$、偏离竖直方向至多 $\alpha$ 的动作抓住第一个岩点，再按同样要求逐点向上攀爬，总共经过 $n$ 个岩点。图6展示了同一配置中的两种不同路线。
+
+\begin{enumerate}
+\item 首先，马蒂斯希望配置岩点，使两种不同类型的路线均可实现。
+\begin{enumerate}
+\item 在本问中，马蒂斯只能在墙上放置\textbf{一个岩点}。确定 $l_1,l_2\in\mathbb R_{>0}$ 与 $\alpha\in[0,\pi/2]$ 应满足什么关系，才能同时实现一条大小为1的 $l_1$-路线和一条大小为1的 $l_2$-路线。
+\item 设 $n>1$。在本问中，马蒂斯只能放置 $n$ 个岩点。确定 $l_1,l_2\in\mathbb R_{>0}$ 与 $\alpha\in[0,\pi/2]$ 应满足什么关系，才能同时实现一条大小为 $n$ 的 $l_1$-路线，以及 $n$ 条大小为1、且各自使用不同岩点的 $l_2$-路线。
+\end{enumerate}
+\item 在本问中，假设 $\alpha<\pi/2$。马蒂斯希望某个配置同时容纳两条特征不同的路线：一条大小为 $t_1$ 的 $l_1$-路线，以及一条大小为 $t_2$ 的 $l_2$-路线。
+求实现这两条路线所需岩点的\textbf{最小数量} $N(l_1,l_2,t_1,t_2,\alpha)$。
+\begin{enumerate}
+\item 研究步长接近的情形，更确切地说 $\dfrac{l_2}{2}\leq l_1<l_2$。
+\item 研究步长相差很大的情形，更确切地说 $l_1<\dfrac{l_2}{2}$。
+\end{enumerate}
+\end{enumerate}
+\newpage
+\begin{center}
+\begin{tikzpicture}[scale=.80,>=stealth,line cap=round,line join=round]
+\definecolor{climbblue}{HTML}{10A5E7}
+\definecolor{climborange}{HTML}{F57935}
+\coordinate (B0) at (0,0);\coordinate (B1) at (.42,1.7);
+\coordinate (B2) at (1.26,3.35);\coordinate (Top) at (1.85,5.02);
+\coordinate (R0) at (3.35,0);\coordinate (R1) at (2.12,2.45);
+\newcommand{\bluecone}[1]{%
+ \begin{scope}[shift={(#1)}]
+ \fill[climbblue!15] (0,0)--(-.62,1.48) arc[start angle=113,end angle=67,radius=1.60]--cycle;
+ \draw[climbblue!70,line width=.4pt] (-.28,.70) arc[start angle=111,end angle=69,radius=.75];
+ \node[climbblue!90!black,scale=.65] at (-.44,.75){$\alpha$};
+ \node[climbblue!90!black,scale=.65] at (.44,.75){$\alpha$};
+ \end{scope}}
+\newcommand{\orangecone}[1]{%
+ \begin{scope}[shift={(#1)}]
+ \fill[climborange!17] (0,0)--(-.74,1.42) arc[start angle=117,end angle=63,radius=1.61]--cycle;
+ \draw[climborange!85,line width=.4pt] (-.30,.69) arc[start angle=115,end angle=65,radius=.75];
+ \node[climborange!85!black,scale=.65] at (-.44,.80){$\alpha$};
+ \node[climborange!85!black,scale=.65] at (.44,.80){$\alpha$};
+ \end{scope}}
+\bluecone{B0}\bluecone{B1}\bluecone{B2}
+\orangecone{R0}\orangecone{R1}
+\draw[black!55,line width=.45pt] (-2.0,0)--(4.85,0);
+\draw[black!30,line width=.5pt] (3.35,0)--(3.35,4.0);
+\draw[climbblue,line width=1.35pt] (B0)--(B1)--(B2)--(Top);
+\draw[climborange,line width=1.35pt] (R0)--(R1)--(Top);
+\foreach \p in {B0,B1,B2,Top,R0,R1}{\fill[black] (\p) circle (2.6pt);}
+\node at (.8,.65){$l_1$};\node at (2.65,1.25){$l_2$};
+\end{tikzpicture}
+\par\small 图6：依据官方V2第7页两种步长路线重绘。蓝色为$l_1$路线、橙色为$l_2$路线；半透明扇形为竖直轴两侧的$\alpha$角可达范围，黑点为岩点及地面起点。\par
+\end{center}
+\begin{enumerate}[start=3]
+\item 在本问中，可以只考虑 $\alpha=\pi/2$ 的情形。为了体现某些动作比另一些动作更费力，马蒂斯希望攀岩者在路线的每一步都能选择不同类型的动作，例如在 $l_1<l_2$ 时，选择步长为 $l_1$ 的\textbf{简单动作}或步长为 $l_2$ 的\textbf{困难动作}。
+\begin{enumerate}
+\item 设 $n>0$。从某个固定起点 $A_0$ 出发，要求每一步都能在简单动作和困难动作之间作出选择，并保证能够完成 $n$ 步。求为此所需岩点的\textbf{最小数量}，将其表示为 $n,l_1,l_2$ 的函数。
+\item 将上一问推广到更多种动作类型。先从\textbf{三种动作类型}开始研究。
+\end{enumerate}
+\item 马蒂斯打开一个旧箱子，发现里面有 $n$ 个攀岩岩点。他希望将它们布置在墙上，使可实现的不同路线数量尽可能大。
+\begin{enumerate}
+\item 固定角度 $\alpha$ 与步长 $l>0$。求一种 $n$ 个岩点的布置方式，使不同 $l$-路线的数量\textbf{最大}。如果两条路线经过的岩点集合不完全相同，则视为不同路线（地面起点不计入比较）。
+\item 讨论允许多种动作长度（例如 $l_1<l_2$）时的情形，并提出能够同时实现大量不同类型路线的配置。
+\end{enumerate}
+\end{enumerate}
+\textbf{补充研究问题：}提出并研究其他可能的研究方向。
+
+\vfill\hrule\smallskip
+{\footnotesize \textbf{版本与质检说明：}题面据2026-01-08官方V2印刷第6—7页翻译。原卷图6含蓝、橙两种路线、各步长与 $\alpha$ 半角标记；本轮按V2第7页重绘两条路线、公共顶端岩点和每段角度扇形，坐标仅供TikZ示意，图形几何不作为新条件。原文第1问的 $\alpha\in[0,\pi/2]$ 与第2问的严格 $\alpha<\pi/2$ 已分别保留；第3问允许 $\alpha=\pi/2$。不含解答。}
+\end{document}
