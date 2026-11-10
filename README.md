@@ -1,6 +1,6 @@
 # 三千弱水 · 高中数学竞赛 LaTeX 资料库
 
-整理全国高中数学联赛和高中数学竞赛的**原题、严格解析、来源索引与质检勘误**。以 XeLaTeX 排版，检测到 \`elegantbook.cls\` 时使用 ElegantBook，否则回退至 \`ctexbook\` 兼容排版。数学公式统一使用 LaTeX，较简单的插图由 TikZ 绘制。
+整理全国高中数学联赛和高中数学竞赛的**原题、严格解析、来源索引与质检勘误**。以 XeLaTeX 排版，检测到 `elegantbook.cls` 时使用 ElegantBook，否则回退至 `ctexbook` 兼容排版。数学公式统一使用 LaTeX，较简单的插图由 TikZ 绘制。
 
 ## 当前实际进度（2026-11-10）
 
@@ -22,23 +22,23 @@
 
 ## 质量控制
 
-正式计数见 \`data/problems.csv\`，允许三种状态：
+正式计数见 `data/problems.csv`，允许三种状态：
 
-- \`verified\`：原题已对照扫描页、推导或答案经过核验。
-- \`source_ambiguity\`：原文或选项存在明确歧义，已解释而非强行纠正。
-- \`needs_review\`：题干或证明依赖未完整重绘的原图，后续复查。
+- `verified`：原题已对照扫描页、推导或答案经过核验。
+- `source_ambiguity`：原文或选项存在明确歧义，已解释而非强行纠正。
+- `needs_review`：题干或证明依赖未完整重绘的原图，后续复查。
 
 特别勘误：
 1. **2002-05**：选项 B、D 为相等的组合数，原书亦提到重复正确选项。
 2. **2002-09**：按题解配图 **P₁ 为顶点**时共有 33 组；若 P₁ 为棱中点则为 24 组，不可删去图示前提。
 3. **1981-07**：题目问“哪些结论错误”，答案为 **C 与 D**，不可误作单选。
-4. **2003-12**：统计对象是二进制取值的十进制**纯小数**，非自然数；极限为 \`1/18\`。
+4. **2003-12**：统计对象是二进制取值的十进制**纯小数**，非自然数；极限为 `1/18`。
 
-更多细节与待查资料见 \`qa/verification.md\`。
+更多细节与待查资料见 `qa/verification.md`。
 
 ## 文件结构
 
-\`\`\`text
+```text
 main.tex                       书籍主入口
 tex/style.tex                  统一版式与题/解框
 tex/years/1981.tex             1981 年（7 题）
@@ -50,18 +50,18 @@ qa/verification.md             核查证据、勘误与后续工作
 scripts/check_manifest.py      索引—源码一致性校验
 scripts/build.sh               XeLaTeX 构建
 .github/workflows/build.yml    GitHub Actions 测试及 PDF 产物
-\`\`\`
+```
 
 ## 编译
 
 安装 TeX Live、XeLaTeX、latexmk、CTeX、tcolorbox、TikZ、amsmath 等必要包，可另行安装 ElegantBook：
 
-\`\`\`bash
+```bash
 python3 scripts/check_manifest.py
 bash scripts/build.sh
-\`\`\`
+```
 
-输出为 \`build/main.pdf\`。
+输出为 `build/main.pdf`。
 
 **持续集成状态：**仓库首次 GitHub Actions 构建连续失败，运行步骤没有暴露可用日志，因此尚不能保证云端构建通过。源码提交成功与 PDF 构建验证是两回事。请在 Actions 页查看最新运行状态；不应宣称全部已编译成功。
 
