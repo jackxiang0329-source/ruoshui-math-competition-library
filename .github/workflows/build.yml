@@ -7,13 +7,17 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Validate source records
+      - name: Validate source records and TeX pairs
         run: python3 scripts/check_manifest.py
+      - name: Check independent mathematical invariants
+        run: python3 scripts/check_math.py
       - name: Compile ElegantBook XeLaTeX
         uses: xu-cheng/latex-action@v3
         with:
@@ -21,6 +25,7 @@ jobs:
           latexmk_use_xelatex: true
           args: -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error
       - uses: actions/upload-artifact@v4
+        if: success()
         with:
           name: highschool-olympiad-pdf
           path: main.pdf
