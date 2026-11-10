@@ -1,4 +1,11 @@
 
+## 第25轮（2026-11-10）：修复A2九题CSV列错位与验证器兼容
+
+实时复核远端索引872个ID全部唯一（1981—2021年734、2022—2026年138），180预设题位缺42。发现第23轮新增的9个A2题位CSV行列错位：`source_url` 被误填 `original_image_opened`，`source_status` 被误填 `math_restatement_added`，`transcription_status` 误填QA字符串，`qa_status` 误填待录状态。这导致正式题虽存在于TeX与索引，却无法被来源校验器正确认定为已录。现将9行恢复为合法来源URL、`original_image_opened`、`math_restatement_added`、`original_image_visual_checked_needs_highres_final`，并让校验器兼容第23轮 `original_image_math_restatement`/`23` 的真实来源批次，不篡改其原始来源属性。此轮新增题0、修复元数据9行及验证器1处；B1题数仍未核定。
+
+CI进一步调查：运行42908353434的作业130152158394仍为failure；步骤API返回空数组，日志下载返回404 BlobNotFound。未获得可用于定位具体编译错误的日志，不能声称XeLaTeX已通过。A2-03现有正文写“等差数列各项之和为1、绝对值之和为2”但未明确有限项数，数学表述可能不完整，列为**待高清原卷核实**，不擅自补写项数。其余图形、符号风险仍保留。此轮未执行实际PDF编译。
+
+
 ## 第24轮（2026-11-10）：CI真实状态复核及A2源码抽检
 
 远端 main 基线 `9925f9ae07cc5ca55e65d72de7fd6e6956cc80e7`。逐项读取 README、题目索引、预设题位、外部来源、sources、主入口及 `tex/questions/2022-A2.tex`；A2已录题号01/03/04/07/08/09/10/12/14，共9题；02/05/06/11/13/15仍缺，不能从OCR补齐。近五年仍为138/180，预设缺42，历史734题不动；2022 B1卷题量不明。
