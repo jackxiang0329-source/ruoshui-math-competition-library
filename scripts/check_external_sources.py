@@ -68,7 +68,7 @@ for r in slots:
         entry=actual.get(sid)
         if entry is None:
             errors.append(f"Restated source slot lacks corresponding TeX index: {sid}")
-        elif entry["origin"]!="math_equivalent_rewording" or entry["batch"]!="11":
+        elif (entry["origin"],entry["batch"]) not in {("math_equivalent_rewording","11"),("original_image_math_restatement","23")}:
             errors.append(f"Source-index origin/batch incorrect: {sid}")
         elif entry["qa_status"]!=r["qa_status"]:
             errors.append(f"Source-index QA differs from slot QA: {sid}")
