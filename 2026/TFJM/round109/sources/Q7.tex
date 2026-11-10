@@ -1,0 +1,145 @@
+% !TeX program = xelatex
+% Round 108: official 2026 V2 source p.9 verified; all Figure 9 arrow mappings visually audited; derived from previous V1 translation.
+% Source: https://tfjm.org/wp-content/uploads/2026/01/index.pdf
+% V2 official printed p.9 Figure 9 checked arrow-by-arrow; rest of paper source checked previously, other complete-paper QA remains pending.
+% Original TFJM^2 / Animath problem committee, CC BY-SA 4.0. Chinese translation/adaptation CC BY-SA 4.0.
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=19mm,top=23mm,bottom=21mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,enumitem,tikz,fancyhdr,xcolor,hyperref,microtype}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setmainfont{DejaVu Serif}
+\definecolor{bluea}{RGB}{35,69,93}
+\definecolor{graytext}{RGB}{95,107,117}
+\hypersetup{colorlinks=true,urlcolor=bluea,linkcolor=bluea}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{graytext}2026 TFJM\textsuperscript{2} · 官方 V2 题面中文译录}\rhead{\small\color{graytext}原题 7—8}\cfoot{\color{graytext}\thepage}
+\setlength{\parindent}{1.7em}\setlength{\parskip}{4pt}\setlength{\emergencystretch}{3em}
+\renewcommand{\headrulewidth}{.4pt}
+\setlist[enumerate]{leftmargin=2.1em,itemsep=.4em,topsep=.4em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 2026 年法国青年数学研究团体竞赛}\par\vspace{5pt}
+{\large 16\textsuperscript{e} TFJM\textsuperscript{2} · 第7、8研究大题中文完整译录}\par\vspace{6pt}
+{\small\color{graytext}来源：2026年1月8日更新的官方题册 V2；原卷印刷页9—11}
+\end{center}
+\noindent\rule{\linewidth}{.6pt}
+\small
+\textbf{版本状态：}已依据官方 V2 第9—11印刷页的页面图像完成逐题、全部分问及公式核对。图9全部三幅子图箭头已直接对照官方 V2 第9页核对；本轮未完成其他研究大题的全部终审，\textbf{因此不能认定整套试卷已终审}，暂不列为严格终审完成整套。\par
+\textbf{来源与授权：}TFJM\textsuperscript{2}／Animath 官方题册，\href{https://tfjm.org/wp-content/uploads/2026/01/index.pdf}{原版 V2 PDF}；官方明确标为 \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}。本文件为中文翻译改编，同样采用 CC BY-SA 4.0，保留署名和版本信息。仅含题干，无答案。
+\normalsize\par\vspace{4pt}\hrule\vspace{8pt}
+
+\section*{第7题　倍数与数字（Double et chiffres）}
+\noindent\textcolor{graytext}{\small 原卷第9—10印刷页；本题原编号1—4及全部子问。}\par
+
+称一个正整数为\textbf{置换数}，如果将它乘以 $2$ 后，所得数字由原数各位数字重新排列而成，但\textbf{恰好有一个数字}（可为 $0,1,2,3,4$ 中任意一个）被替换为它的两倍，其余数字保持相同的多重集合。
+
+例如，$2\times163=326$：数字 $1$ 被替换为 $2$，其余两个数字仅改变顺序。反之，$11$ 不是置换数，因为要由 $11$ 得到 $2\times11=22$，必须同时将它的两个数字都加倍。
+
+在置换数中，进一步定义：
+\begin{enumerate}[label=\textemdash,leftmargin=1.8em]
+\item \textbf{首位轮转数（rotatif）}：倍数的数字排列方式是将原数的首位数字移至最后一位，且\emph{被加倍的正是这一首位数字}。例如，\emph{如果} $253$ 的两倍等于 $534$，则 $253$ 就是首位轮转数。
+\item \textbf{末位前移数（fitator）}：倍数的数字排列方式是将原数的末位数字移至第一位，且\emph{被加倍的正是这一末位数字}。例如，\emph{如果} $253$ 的两倍等于 $625$，则 $253$ 就是末位前移数。
+\end{enumerate}
+$163$ 既不是首位轮转数，也不是末位前移数。原卷图9用数字连线展示了 $163\to326$，以及 $3471$ \emph{若}加倍分别得到 $4716$ 或 $2347$ 的两个假设示例；这些假设\textbf{不表示真正的乘法等式}。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,scale=.86]
+% exact digit-to-digit correspondence encoded by the original Figure 9.
+\foreach \x/\d in {0/1,1/6,2/3}{\node at (\x,.92){\d};}
+\foreach \x/\d in {0/3,1/2,2/6}{\node at (\x,-.14){\d};}
+\draw[->,thin] (0,.69)--(1,.08);\draw[->,thin] (1,.69)--(0,.08);\draw[->,thin] (2,.69)--(2,.08);
+\node[below,align=center,font=\footnotesize] at (1,-.47){163 $\longmapsto$ 326\\置换示例};
+\begin{scope}[xshift=5cm]
+\foreach \x/\d in {0/3,1/4,2/7,3/1}{\node at (\x,.92){\d};}
+\foreach \x/\d in {0/4,1/7,2/1,3/6}{\node at (\x,-.14){\d};}
+\draw[->,thin] (0,.69)--(3,.08);\draw[->,thin] (1,.69)--(0,.08);\draw[->,thin] (2,.69)--(1,.08);\draw[->,thin] (3,.69)--(2,.08);
+\node[below,align=center,font=\footnotesize] at (1.5,-.47){3471 $\longmapsto$ 4716\\假设首位轮转};
+\end{scope}
+\begin{scope}[xshift=10.7cm]
+\foreach \x/\d in {0/3,1/4,2/7,3/1}{\node at (\x,.92){\d};}
+\foreach \x/\d in {0/2,1/3,2/4,3/7}{\node at (\x,-.14){\d};}
+\draw[->,thin] (0,.69)--(1,.08);\draw[->,thin] (1,.69)--(2,.08);\draw[->,thin] (2,.69)--(3,.08);\draw[->,thin] (3,.69)--(0,.08);
+\node[below,align=center,font=\footnotesize] at (1.5,-.47){3471 $\longmapsto$ 2347\\假设末位前移};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+{\small\color{graytext}图9按原卷数字位置、对应箭头方向重绘；仅作置换类型示例，不作为额外条件。}\par
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item 设 $n\geq2$。
+  \begin{enumerate}[label=\alph*)]
+  \item 是否存在具有 $n$ 位数字的首位轮转数？
+  \item 求出具有 $n$ 位数字的首位轮转数的个数；若不能求出精确值，则尽可能给出精确的上下界。
+  \end{enumerate}
+\item 设 $n\geq2$。
+  \begin{enumerate}[label=\alph*)]
+  \item 是否存在具有 $n$ 位数字的末位前移数？
+  \item 求出具有 $n$ 位数字的末位前移数的个数；若不能求出精确值，则尽可能给出精确的上下界。
+  \end{enumerate}
+\item 设 $n\geq2$。
+  \begin{enumerate}[label=\alph*)]
+  \item 设 $c\in\{0,1,2,\ldots,9\}$。是否存在一个以数字 $c$ 结尾、具有 $n$ 位数字的置换数？
+  \item 求出具有 $n$ 位数字的置换数的个数；若不能求出精确值，则尽可能给出精确的上下界。特别地，求出这个个数除以 $9\times10^{n-1}$ 后，当 $n\to\infty$ 时的极限（如存在）。其中 $9\times10^{n-1}$ 是所有 $n$ 位正整数的个数。
+  \end{enumerate}
+\item 在其他进位制下重新研究上一问（第3题中紧前一个子问）的内容。\par
+{\small\color{graytext}说明：这里的“上一问”对应原卷第3题(b)；版本V2法文原文为「Reprendre la sous-question précédente」。}
+\end{enumerate}
+\noindent\textbf{补充研究问题：}提出并研究其他研究方向。
+
+\clearpage
+\section*{第8题　排序得太快（Tri trop rapide）}
+\noindent\textcolor{graytext}{\small 原卷印刷页10—11；原编号1—8（第5题后接续跨页条件）。}\par
+
+Gaston 想将一个长度为 $N\ge2$ 的列表按升序排列。列表由区间 $[0,1)$ 内的 $N$ 个\textbf{两两不同}的实数组成。他对计算机并不熟悉，于是提出如下算法：
+\begin{enumerate}[label=\textemdash,leftmargin=1.8em]
+\item 将初始列表记为 $[a_1;a_2;a_3;\ldots;a_N]$，开始时输出列表为空。
+\item 先把 $a_1$ 放入输出列表。
+\item 插入 $a_2$：若 $a_2\in[0,\tfrac12)$，将它放在第一位；若 $a_2\in[\tfrac12,1)$，将它放在第二位。
+\item 插入 $a_3$：若 $a_3\in[0,\tfrac13)$，将其放在第一位；若 $a_3\in[\tfrac13,\tfrac23)$，放在第二位；若 $a_3\in[\tfrac23,1)$，放在第三位。
+\item 一般地，依次将 $a_n$ 插入输出列表：选取唯一的整数 $k$ 满足 $a_n\in[(k-1)/n,k/n)$，把 $a_n$ 插入到列表第 $k$ 个位置。
+\end{enumerate}
+例如，由列表 $[0.1;0.8;0.7;0.2]$ 出发，依次得到
+\[
+[0.1],\quad [0.1;0.8],\quad[0.1;0.8;0.7],\quad [0.2;0.1;0.8;0.7].
+\]
+记该算法对应的函数为 $G$。上述例子说明
+\[
+G([0.1;0.8;0.7;0.2])=[0.2;0.1;0.8;0.7].
+\]
+显然这一算法不一定能将列表排序。本题旨在研究它在何种程度上有效。以下称一个列表\textbf{已排序}，是指其元素按\textbf{升序}排列。
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item 哪些已排序列表 $L$ 满足 $G(L)=L$？
+\end{enumerate}
+
+Gaston 发现算法的行为强烈依赖输入列表中元素的排列顺序，因此决定在使用算法前将列表打乱。
+
+对一个长度为 $n$ 的列表 $L$，记 $N(L)$ 为满足 $G(L')=L$ 的列表 $L'$ 的个数。注意，若 $G(L')=L$，则 $L'$ 是由 $L$ 的相同元素按某个顺序排列而成。前面的示例表明 $N([0.2;0.1;0.8;0.7])\geq1$，因为至少有一种输入排列会产生这个输出。
+
+\begin{enumerate}[label=\textbf{\arabic*.},start=2]
+\item 刻画满足如下条件的列表 $L$：对 $L$ 的\emph{每一种}排列 $L'$，都有 $N(L')=1$。
+\item 在长度为 $n$ 的所有已排序列表 $L$ 中，求出（或尽可能精确地界定）$N(L)$ 的最小值。特别地，讨论当 $n\to\infty$ 时，最小值除以 $n!$ 的极限是否存在，并求之。\emph{（换句话说：该算法最坏能有多差？）}
+\item 在长度为 $n$ 的所有已排序列表 $L$ 中，求出（或尽可能精确地界定）$N(L)$ 的最大值。\emph{（换句话说：该算法最好能有多好？）}
+\item 对一个已排序列表 $L$，是否可能存在它的一个排列 $L'$，使得 $N(L')>N(L)$？\emph{（换句话说：该算法是否总有将列表变得更有序的倾向？）}
+若可能，请给出使这一不等式显著成立的例子；若不可能，请刻画取等号的列表。
+\end{enumerate}
+
+Gaston 认为，既然一次排序并非总能成功，那么可以反复应用该算法，以增加排序成功的机会：先应用一次算法；若列表已排序则停止，否则以新的列表为输入再次应用同一算法。
+
+例如，前述输入的第一轮结果是 $[0.2;0.1;0.8;0.7]$，再应用一次后为 $[0.1;0.2;0.7;0.8]$，于是成功终止。
+
+对长度为 $n$ 的列表 $L$，记 $N'(L)$ 为 $L$ 的 $n!$ 种排列中，使该反复算法\textbf{最终成功排序}的排列数量。原卷举例：$N'([0.1;0.2;0.7;0.8])\ge2$，因为至少两种不同的输入排列经过反复应用算法后会排好序。
+
+\begin{enumerate}[label=\textbf{\arabic*.},start=6]
+\item 是否存在已排序列表 $L$，使得 $N(L)=N'(L)$？\emph{（换句话说：反复迭代是否可能毫无益处？）}
+若存在，刻画所有满足条件的列表；若不存在，确定 $N(L)$ 与 $N'(L)$ 之间差值的最小可能值。
+\item 在长度为 $n$ 的所有列表 $L$ 中，求出（或尽可能精确地界定）$N'(L)$ 的最大值。特别地，讨论当 $n\to\infty$ 时，最大值与 $n!$ 的比值的极限是否存在，并求之。\emph{（换句话说：该算法最好能有多好？）}
+\item 在长度为 $n$ 的所有列表 $L$ 中，求出（或尽可能精确地界定）以下统一步数上界：对任意列表，进行这么多轮之后，它要么已经排好序，要么今后永远也不会排好序。\emph{（换句话说：该算法有多慢？）}
+\end{enumerate}
+\noindent\textbf{补充研究问题：}提出并研究其他研究方向。
+
+\vfill
+\noindent\rule{\linewidth}{.4pt}\par
+{\footnotesize\color{graytext}版权及版本：原文作者为 16th TFJM\textsuperscript{2} 命题委员会，组织方 Animath；原题 V2（2026-01-08），许可证 CC BY-SA 4.0。本译稿为中文改编，同许可证。已核对 V2（2026-01-08）各编号分问、公式及跨页续文，图9三幅箭头已核验；不附解答。}
+\end{document}
