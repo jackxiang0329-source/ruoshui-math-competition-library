@@ -1,0 +1,54 @@
+% !TeX program = xelatex
+% 2026 TFJM2 V2 (2026-01-08), printed pp. 5--6, Problem 4
+% Source: https://tfjm.org/wp-content/uploads/2026/01/index.pdf
+% Translation/adaptation under CC BY-SA 4.0, attribution: TFJM2/Animath problem committee
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,tikz,enumitem,fancyhdr,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{2026 年第16届 TFJM² 数学竞赛}\fancyhead[R]{官方 V2 · 第4题}\fancyfoot[C]{\thepage}
+\setlength{\parindent}{2em}\setlength{\parskip}{5pt}
+\newcommand{\necklace}[2]{\begin{scope}[shift={(#1,0)}]\draw[thick] (0,0) circle (0.78);\foreach \a/\v in {#2}{\node[draw,circle,fill=white,inner sep=1.3pt,minimum size=6.3mm,font=\small] at (\a:0.78) {\v};}\end{scope}}
+\begin{document}
+\begin{center}{\Large\bfseries 第4题\quad 珍珠项链}\par\smallskip
+{\small 2026年法国第16届青年数学家锦标赛（TFJM²）· 官方题册V2，2026年1月8日修订}\end{center}
+在王宫里，一位珠宝匠专门为贵族制作珍珠项链。由于供货出现问题，他希望调整商品，以掩饰某些珍珠已经断货的事实。
+
+制作项链时，珠宝匠可以使用不同种类的珍珠：原卷文字规定每一种珍珠对应一个\textbf{正整数}，该数称为珍珠的\textbf{价值}（单位：金币）。一条项链由一圈珍珠的价值按顺序排列而成。项链的\textbf{长度} $\ell$ 定义为珍珠的颗数，\textbf{价格} $p$ 定义为各颗珍珠价值之和。如果两条项链能够通过旋转彼此重合，就认为它们是同一条项链。\par\noindent{\footnotesize\color{red!65!black}【原卷保真注】法文原句将价值说成“正整数”（entier positif），但紧接着的图5、题目第1、2、5、6问均涉及价值为0的珍珠。本译文原样保留“正整数”措辞，并单独记录矛盾；不得将“非负整数”冒充原卷原文。}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\necklace{0}{90/2,18/1,-54/1,-126/0,162/2}
+\necklace{3.0}{90/0,18/2,-54/2,-126/1,162/1}
+\necklace{6.0}{90/2,18/0,-54/0,-126/1,162/3}
+\node at (0,-1.12) {$A$};\node at (3,-1.12) {$B$};\node at (6,-1.12) {$C$};
+\end{tikzpicture}
+
+{\small 图5（按官方原卷重绘）：三条长度 $\ell=5$、价格 $p=6$ 的项链。$A$ 与 $B$ 视为同一条项链。}
+\end{center}
+
+一天，他最重要的顾客卡拉巴斯侯爵夫人订购了一条项链，要求有 $7$ 颗珍珠、价格为 $5$ 枚金币，并且不能出现连续两颗价值为 $0$ 的珍珠。
+
+\noindent\textbf{1.} 珠宝匠能够向她提供多少种不同的项链？
+
+珠宝匠希望提前应对侯爵夫人可能提出的各种要求。记 $C(\ell,p,m)$ 为所有长度为 $\ell$、价格为 $p$，且\textbf{不含连续 $m$ 颗价值为零的珍珠}的项链所构成的集合。
+
+\noindent\textbf{2.} 三元组 $(\ell,p,m)$ 满足什么条件时，珠宝匠至少能够向侯爵夫人提供一条项链？
+
+珠宝匠又遇到供货问题：目前只能买到价值属于某个集合 $D\subset\mathbb N$ 的珍珠。记 $C_D(\ell,p,m)$ 为 $C(\ell,p,m)$ 中所有珍珠价值均属于 $D$ 的项链所构成的集合。
+
+\noindent\textbf{3.} 如果 $D$ 是所有偶数的集合，那么 $(\ell,p,m)$ 满足什么条件时，$C_D(\ell,p,m)$ 非空？
+
+\noindent\textbf{4.} 对给定的 $D$，$(\ell,p,m)$ 满足什么条件时，有 $C(\ell,p,m)=C_D(\ell,p,m)$？
+
+\noindent\textbf{5.} 如果 $D=\{0,1\}$，那么 $C_D(\ell,p,m)$ 中有多少条不同的项链？可以按照 $d=\gcd(\ell,p)$ 的下列情形分别讨论：
+\begin{enumerate}[label=\alph*) ,leftmargin=3em,topsep=0pt,itemsep=0pt]
+\item $d=1$；\item $d$ 是素数；\item $d$ 为任意整数。
+\end{enumerate}
+\noindent\textbf{6.} 对 $D=\{0,1,\ldots,k\}$（其中 $k$ 为任意正整数）的情形，重新研究第5问。
+
+\noindent\textbf{补充研究问题.} 提出并研究其他值得探索的方向。
+
+\vfill\noindent\rule{\linewidth}{0.4pt}\par
+{\footnotesize 原卷：\url{https://tfjm.org/wp-content/uploads/2026/01/index.pdf}，印刷第5—6页，第4题。原题命题方：TFJM²/Animath。中文翻译与图形重绘为改编内容，遵循 CC BY-SA 4.0。仅收录题面，不附解答。}
+\end{document}
