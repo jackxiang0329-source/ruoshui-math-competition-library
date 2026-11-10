@@ -1,3 +1,10 @@
+
+## 第24轮（2026-11-10）：CI真实状态复核及A2源码抽检
+
+远端 main 基线 `9925f9ae07cc5ca55e65d72de7fd6e6956cc80e7`。逐项读取 README、题目索引、预设题位、外部来源、sources、主入口及 `tex/questions/2022-A2.tex`；A2已录题号01/03/04/07/08/09/10/12/14，共9题；02/05/06/11/13/15仍缺，不能从OCR补齐。近五年仍为138/180，预设缺42，历史734题不动；2022 B1卷题量不明。
+
+**新增CI核验事实（此前不能仅依据组合状态为空判断）：** GitHub Actions `Questions-only LaTeX QA and PDF` 在提交 `9925f9ae...` 上的运行 [42908353434](https://github.com/jackxiang0329-source/ruoshui-highschool-math/actions/runs/42908353434) 已于2026-11-10 21:47 UTC结束，结论明确为 **failure**，作业 `questions_only` 同为failure；API返回的job steps为空，尚不能断言失败发生在索引校验、LaTeX还是runner启动。须获取可用的job日志或重跑定位后才能修复；不能宣称PDF通过。本轮不更改尚未核实的题面或虚构新增题目。
+
 # 2022—2026 全国高中数学联赛 · 第11阶段正文扩充与核验记录
 
 ## 第23轮（2026-11-10）：A2原卷图像目视核查
