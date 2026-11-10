@@ -1,0 +1,203 @@
+% Round116: independent source-page audit for Q3-Q5 pp4-8, 29 leaf questions.
+% Figure5 Q4 first group vertex IDs restored to official a=(0,0),b=(1,0),c=(0,1).
+% ETEAM 2026 official V1 CC BY-SA 4.0; not a newly translated exam; whole exam not strict-final due Q1 Figure3.
+% Round 114: independently verified ETEAM official pp.3-4 and pp.8-9; Figure4 P4/C4/K4 and Figure6 8-leaf binary tree; CC BY-SA 4.0.
+% Round113: mathematically corrected ETEAM Figure3 (n=6,m=4) with TikZ; original figure spatial layout differs.
+% !TeX program = xelatex
+% ETEAM 2026 official source: https://eteam-tournament.org/wp-content/uploads/2026/04/Problem_ETEAM_2026-final-version-1.pdf
+% Original authors: ETEAM 2026 Problem Committee. License: CC BY-SA 4.0.
+% Chinese adaptation: 三千弱水杂谈 · 2026-11-09. Changed: full Chinese translation of all nine major problems and TikZ mathematical diagrams.
+% This adaptation is released under CC BY-SA 4.0; link: https://creativecommons.org/licenses/by-sa/4.0/
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+\usepackage[margin=21mm,headheight=17pt,footskip=14mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,enumitem,booktabs,microtype,tikz,fancyhdr,xcolor,hyperref,needspace,float}
+\usetikzlibrary{calc,arrows.meta}
+\hypersetup{colorlinks=true,urlcolor=blue!45!black}
+\definecolor{navy}{RGB}{29,58,87}
+\definecolor{teal}{RGB}{32,107,113}
+\definecolor{muted}{RGB}{87,104,119}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{muted}2026 ETEAM 第三届竞赛}\rhead{\small\color{muted}中文题面译录}\cfoot{\small\thepage}
+\setlength{\parindent}{2em}\setlength{\parskip}{2pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=2.35em,itemsep=.55em,topsep=.55em}
+\setlist[enumerate,2]{label=\alph*),leftmargin=2.3em,itemsep=.1em,topsep=.2em}
+\newcommand{\starhead}[2]{\Needspace{15\baselineskip}\section*{\color{navy}原卷第#1大题\quad #2}\addcontentsline{toc}{section}{原卷第#1大题：#2}}
+\newcommand{\sourcepage}[1]{\noindent\textcolor{muted}{\small 原卷印刷页码：#1。原卷题号与各分问编号保持不变。}\par\medskip}
+\begin{document}
+\starhead{3}{花环与帷幔（Garlands and draperies）}
+\sourcepage{第4--6页（PDF物理第4--6页）}
+为了让洛桑举办的 ETEAM 开幕式更有特色，地方组织委员会（LOC）打算悬挂一条装饰有数学元素的花环。设花环上有 $n+1$ 个装饰物，其水平位置由
+\[
+\boldsymbol{x}=(x_0,x_1,\ldots,x_n),\qquad x_i=\frac{i}{n}
+\]
+确定；装饰物的悬挂高度由函数 $f:[0,1]\to\mathbb R$ 在各 $x_i$ 处的取值 $f(x_i)$ 确定。下文所有量与问题均依赖于 $n$，这一依赖性通过 $\boldsymbol{x}$ 隐含表示。由于固定花环的挂钩位置受到限制，要求 $f(0)=0$、$f(1)=1$。
+
+为了寻找最佳布置，德扬提议最小化
+\[
+ E_{p,\boldsymbol{x}}(f):=\sum_{i=1}^{n}|f(x_i)-f(x_{i-1})|^p.
+\]
+\begin{enumerate}
+\item 德扬最喜欢的数字是 $2$，于是先取 $p=2$。求
+\[
+ E_{2,\boldsymbol{x}}:=\inf\bigl\{E_{2,\boldsymbol{x}}(f): f:[0,1]\to\mathbb R,\ f(0)=0,\ f(1)=1\bigr\}.
+\]
+该下确界能否达到？如果某个函数 $f$ 使下确界达到，那么数列取值组 $(f(x_0),f(x_1),\ldots,f(x_n))$ 是否唯一？
+\item 德扬还想尝试其他 $p$ 值。对一切 $p\in(0,+\infty)$，重新回答第1问的所有问题。
+\end{enumerate}
+伊斯梅尔建议在装饰物高度项前添加一个与位置有关的系数。具体地，给定 $V:[0,1]\to\mathbb R$，改为考虑
+\[
+ E_{p,\boldsymbol{x},V}(f):=\sum_{i=1}^{n}\bigl(|f(x_i)-f(x_{i-1})|^p+f(x_i)V(x_i)\bigr).
+\]
+\begin{enumerate}[start=3]
+\item 对
+\[
+ E_{p,\boldsymbol{x},V}:=\inf\bigl\{E_{p,\boldsymbol{x},V}(f):f:[0,1]\to\mathbb R,\ f(0)=0,\ f(1)=1\bigr\},
+\]
+重新回答第1、2问。
+\end{enumerate}
+泰奥觉得一维花环太单调，提议将花环改为由微小三角形布片拼成的帷幔。记 $S(a,b,c)$ 为边长分别为 $a,b,c$ 的三角形的面积（例如可用海伦公式）。对于 $f:[0,1]^2\to\mathbb R$，定义
+\begin{align*}
+ A_n(f):={}&\sum_{i,j=0}^{n-1} S\!\left(\ell_{i,j,i,j+1},\ell_{i,j,i+1,j},\ell_{i+1,j,i,j+1}\right)\\
+ &+\sum_{i,j=1}^{n} S\!\left(\ell_{i,j,i,j-1},\ell_{i,j,i-1,j},\ell_{i-1,j,i,j-1}\right),
+\end{align*}
+其中，为简化记号，记
+\[
+ f_{i,j}:=f(x_i,x_j),\qquad
+ \ell_{i,j,k,l}:=\sqrt{\frac{1}{n^2}+(f_{i,j}-f_{k,l})^2}.
+\]
+这表示由三角形布片组成的帷幔的总面积，其中网格点 $(x_i,x_j)$ 处布片的高度为 $f(x_i,x_j)$。泰奥建议最小化这一面积，以获得美观的图案。
+\begin{enumerate}[start=4]
+\item 地方组织委员会仍须考虑墙上挂钩的可用位置。设 $B$ 是下列表示帷幔边界的指标集合的一个子集：
+\[
+\begin{split}
+ B\subset{}&\bigl(\{0\}\times\{0,1,\ldots,n\}\bigr)\cup\bigl(\{n\}\times\{0,1,\ldots,n\}\bigr)\\
+ &\cup\bigl(\{0,1,\ldots,n\}\times\{0\}\bigr)\cup\bigl(\{0,1,\ldots,n\}\times\{n\}\bigr).
+\end{split}
+\]
+令 $\boldsymbol g_B=(g_{i,j})_{(i,j)\in B}$ 为对应于 $B$ 的预先指定的高度。下确界
+\[
+ A_{n,\boldsymbol g_B}:=\inf\bigl\{A_n(f): f:[0,1]^2\to\mathbb R,\ f_{i,j}=g_{i,j}\ \text{对每个 }(i,j)\in B\bigr\}
+\]
+能否达到？
+\item 在上一问的背景下，尽可能精确地计算或估计 $A_{n,\boldsymbol g_B}$，并在下确界能够达到时求出所有极小化函数。以下情形尤其值得研究：
+\begin{enumerate}
+\item $B=\varnothing$；
+\item $B=\{(0,0)\}$；
+\item $B=\{(0,0),(n,n)\}$；
+\item $B=\{(0,0),(0,n)\}$；
+\item $B=\{0\}\times\{0,1,\ldots,n\}$。
+\end{enumerate}
+无论是一般情形还是上述特殊情形，都特别关注 $n\to+\infty$ 时的极限行为。
+\item 提出并研究其他相关研究方向。
+\end{enumerate}
+
+\starhead{4}{橡皮筋艺术（Rubber band artwork）}
+\sourcepage{第6--7页（PDF物理第6--7页）}
+艺术家伊芙把钉子钉在木板上，再用橡皮筋围住它们，从而制作艺术装置。她想尽可能完整地布置橡皮筋：只要能保持\textbf{凸形}，她便希望用橡皮筋围住各个钉子子集。她的每条橡皮筋都标有一个整数。开始时，她在每颗单独的钉子外套上一条标号为 $1$ 的橡皮筋。对于其他橡皮筋，她规定：
+\begin{quote}
+\textbf{规则：}任意一条橡皮筋的标号，与它所包含的所有橡皮筋的标号之和，等于 $1$。
+\end{quote}
+此处称橡皮筋 $B_1$ \textbf{包含}橡皮筋 $B_2$，是指 $B_2$ 围住的每一颗钉子也都被 $B_1$ 围住。
+
+\textbf{例子：}假设三个钉子分别位于 $a=(0,0)$、$b=(1,0)$ 和 $c=(0,1)$。令围住 $\{a,b,c\}$ 的橡皮筋标号为 $1$，围住 $\{a,b\}$、$\{a,c\}$、$\{b,c\}$ 的三条橡皮筋标号均为 $-1$，则上述规则成立。另一种放置方式是取 $c=(2,0)$；若围住 $\{a,b\}$、$\{b,c\}$ 的橡皮筋仍标号为 $-1$，围住 $\{a,b,c\}$ 的橡皮筋标号为 $0$，规则同样成立。这时不存在一条仅围住 $\{a,c\}$ 而不围住 $b$ 的橡皮筋，因为 $b$ 位于 $a,c$ 之间。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.86,line width=.85pt]
+% First: three noncollinear nails; outer and inner convex hulls schematic
+\begin{scope}[xshift=-3.4cm]
+\coordinate (c) at (0,2);\coordinate (a) at (0,0);\coordinate (b) at (2,0);
+\draw[red,rounded corners=9pt,line width=1.2pt] (-.32,-.31)--(2.33,-.31)--(-.31,2.34)--cycle;
+\draw[blue,rounded corners=6pt] (-.18,-.15)--(2.2,-.15)--(2.2,.15)--(-.18,.15)--cycle;
+\draw[blue,rounded corners=6pt] (-.16,-.14)--(-.16,2.17)--(.16,2.17)--(.16,-.14)--cycle;
+\draw[blue,rounded corners=6pt] (-.12,2.08)--(2.1,-.12)--(2.27,.04)--(.04,2.27)--cycle;
+\foreach \p in {a,b,c}{\fill[black] (\p) circle (.105);\draw[red,line width=1.1pt] (\p) circle (.18);}
+\node[below] at (1,-.5){不共线的三颗钉子};
+\end{scope}
+% Second: three collinear nails
+\begin{scope}[xshift=2cm,yshift=.75cm]
+\draw[green!60!black,rounded corners=10pt,line width=1.1pt] (-.45,-.34) rectangle (3.0,.34);
+\draw[blue,rounded corners=8pt] (-.33,-.22) rectangle (1.48,.22);
+\draw[blue,rounded corners=8pt] (.94,-.22) rectangle (2.88,.22);
+\foreach \x in {0,1.27,2.54}{\fill[black] (\x,0) circle (.105);\draw[red,line width=1.1pt] (\x,0) circle (.18);}
+\node[below] at (1.27,-1.25){共线的三颗钉子};
+\end{scope}
+\end{tikzpicture}
+\caption{据原卷图5重绘的橡皮筋包含关系示意：红色标号为 $1$，绿色标号为 $0$，蓝色标号为 $-1$。几何距离仅为示意，不构成额外题设。}
+\end{figure}
+\begin{enumerate}
+\item 伊芙先制作两种原型。分别对以下钉子布局，求所有橡皮筋的一组可行标号：
+\begin{enumerate}
+\item 一条直线上排列的 $n$ 颗钉子：$L(n)=\{(i,0):i\in\{1,\ldots,n\}\}$；
+\item 正 $n$ 边形顶点处的钉子：
+\[
+R(n)=\left\{\left(\cos\frac{2\pi i}{n},\sin\frac{2\pi i}{n}\right):i\in\{0,\ldots,n-1\}\right\}.
+\]
+\end{enumerate}
+\item 对哪些有限集合 $X\subseteq\mathbb R^2$，伊芙可以给所有橡皮筋赋予满足规则的标号？何时标号唯一？
+\end{enumerate}
+原型获得成功后，伊芙开始制作系列装置。对每个 $n\in\mathbb N$，她把钉子放在
+\[
+C(n):=\{(i,0)\in\mathbb Z^2:0\le i\le n\}\cup\{(0,i)\in\mathbb Z^2:1\le i\le n\}.
+\]
+\begin{enumerate}[start=3]
+\item 2025年全球橡胶产量约为 $1.49\cdot10^{10}\,\mathrm{kg}$，每条橡皮筋质量约为 $1\,\mathrm g$。当钉子位于 $C(n)$ 时，求出或估计哪些 $n\in\mathbb N$ 会使伊芙的艺术装置所需橡皮筋数量超过这一产量限度。
+\end{enumerate}
+现在她增加钉子数，并把钉子改放在
+\[
+T(n):=\{(i,j)\in\mathbb Z^2:0\le i\le j\le n\}.
+\]
+\begin{enumerate}[start=4]
+\item 对 $T(n)$，重新研究第3问。
+\item 为节约橡皮筋，伊芙决定只使用\textbf{标号非零}的橡皮筋。尽可能准确地描述这类橡皮筋所形成的图形，以及实际出现的标号构成的集合 $A\subseteq\mathbb Z$。
+\item 对 $i\in\mathbb N$，令 $a_i$ 为标号非零且恰好围住 $i$ 颗钉子的橡皮筋数量。给定 $n$，尽可能准确地估计 $a_i$。如果只计算标号非零的橡皮筋，在达到全球橡胶产量上限以前，她能把装置做到多大？
+\item 当钉子改放在
+\[
+Q(n):=\{(i,j)\in\mathbb Z^2:0\le i\le n,\ 0\le j\le n\}
+\]
+时，重新研究第6问。
+\item 伊芙向木板投掷一枚飞镖。根据飞镖落点，求所有\textbf{围住该落点}的橡皮筋标号之和。分别对 $L(n)$、$R(n)$、$T(n)$、$Q(n)$，或者更一般的、由有限多颗钉子构成的任意艺术装置作答（钉子可具有整数坐标，也可位于任意实坐标位置）。
+\item 提出并研究其他相关研究方向。
+\end{enumerate}
+
+\starhead{5}{随机性探索（Exploring randomness）}
+\sourcepage{第7--8页（PDF物理第7--8页）}
+纳莉妮希望编写计算机程序，从字母表 $A=\{s_1,s_2,\ldots,s_N\}$（$N\ge 2$）中随机生成长度为 $n\ge 1$ 的字符串。为了评估这些程序，她需要构造一个取值在 $0$ 与 $1$ 之间的\textbf{随机性评分}，用于衡量生成的字符串与均匀分布的接近程度。这一评分不仅应考虑各符号的出现频率，还应考虑符号的排列次序。
+
+对满足 $1\le k\le n$ 的整数 $k,n$，记 $p(n,k)$ 为从 $A^n$ 中均匀随机抽取一个长度为 $n$ 的字符串时，存在至少 $k$ 个连续相同符号的概率。
+\begin{enumerate}
+\item 对任意给定整数 $n\ge 2$，求 $p(n,2)$。
+\item 当 $N=2$ 时，计算 $p(200,6)$。
+\item 设正整数序列 $(k_n)_{n\ge 1}$ 满足：存在 $\varepsilon>0$，使得对所有 $n$ 都有
+\[
+ 1\ge \frac{k_n}{n}>\varepsilon.
+\]
+分析当 $n\to+\infty$ 时，序列 $(p(n,k_n))_{n\ge1}$ 的变化行为。尝试将结论推广到 $(k_n)_{n\ge1}$ 的其他增长速度，例如 $k_n\sim\sqrt n$ 的情形。
+\item 求 $p(n,k)$ 的一般公式，或给出相应估计。当 $k$ 固定、$n\to+\infty$ 时，$p(n,k)$ 的极限是多少？
+\item 给定 $n\ge1$ 及 $\alpha\in[0,1]$，对满足 $p(n,k)\ge\alpha$ 的最大 $k$，分别给出下界与上界。
+\end{enumerate}
+任一长度为 $n$ 的字符串 $S$ 都可以划分成若干个由相同符号连续组成的\textbf{块}。记 $B_n(S)$ 为字符串 $S$ 的块数。例如，当 $A=\{0,1\}$ 且
+\[
+ S=1110011101010000=111\mid00\mid111\mid0\mid1\mid0\mid1\mid0000
+\]
+时，$S$ 长为 $16$，并且 $B_{16}(S)=8$。
+\begin{enumerate}[start=6]
+\item 求 $B_n$ 的期望，记作 $\mathbb E[B_n]$。
+\end{enumerate}
+对任意长度为 $n$ 的字符串 $S$，记 $L_n(S)$ 为 $S$ 中由连续相同符号组成的\textbf{最长块的长度}。
+\begin{enumerate}[start=7]
+\item 求出或估计 $L_n$ 的期望，并尽可能精确地分析当 $n\to+\infty$ 时序列 $(\mathbb E[L_n])_{n\ge1}$ 的增长速度。
+\end{enumerate}
+纳莉妮定义长度为 $n$ 的字符串 $S$ 的随机性评分为
+\begin{equation*}
+\begin{split}
+R_n(S)={}&\left[1-\frac{N}{N-1}\sum_{i=1}^{N}\left(p_i-\frac1N\right)^2\right]\\[-2pt]
+&\cdot\exp\left(-\frac{|L_n(S)-\mathbb E[L_n]|}{\mathbb E[L_n]}\right)
+\cdot\exp\left(-\frac{|B_n(S)-\mathbb E[B_n]|}{\mathbb E[B_n]}\right)\in[0,1],
+\end{split}
+\end{equation*}
+其中 $p_i$ 表示符号 $s_i$ 在字符串 $S$ 中的\textbf{相对频率}。该评分同时考虑符号频率、最长连续相同符号块的长度以及块的数量。
+\begin{enumerate}[start=8]
+\item 设计一个算法，对给定字符串 $S\in A^n$ 计算 $R_n(S)$。当 $n$ 很大（例如 $n=200$）时，能否确定 $A^n$ 中随机性评分至少为 $95\%$ 的字符串所占比例？
+\item 指出这一随机性评分函数在识别随机字符串时的局限性，并提出改进的定义。另提出并研究其他相关研究方向。
+\end{enumerate}
+
+\end{document}
