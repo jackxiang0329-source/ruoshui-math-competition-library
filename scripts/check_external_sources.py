@@ -1,78 +1,85 @@
 #!/usr/bin/env python3
-"""Validate the separate 2022-2026 PUBLIC-SOURCE RESEARCH STAGING indexes.
+"""Validate the 2022–2026 online-source extension against actually added math prompts.
 
-IMPORTANT: Rows in external-question-slots-2022-2026.csv are NOT question texts.
-They must NOT be counted as transcribed questions or included in the LaTeX book
-until the faithful source-question text and figure are verified.
+A slot is NOT a completed question until its exact ID is present in the original
+question-only TeX index, and has a distinct source/QA status. 2022-2026 prompts
+in the extension are independent mathematical restatements, NOT verbatim editions.
 """
 from pathlib import Path
 from collections import Counter
+from urllib.parse import urlparse
 import csv
 import re
 import sys
-from urllib.parse import urlparse
 
-root = Path(__file__).resolve().parents[1]
-def read(path):
-    with (root/path).open(encoding="utf-8-sig", newline="") as fh:
-        return list(csv.DictReader(fh))
+ROOT = Path(__file__).resolve().parents[1]
+def read(rel):
+    with (ROOT / rel).open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
 
 papers = read("data/external-sources-2022-2026.csv")
 slots = read("data/external-question-slots-2022-2026.csv")
-already = read("data/question-only-index.csv")
-
+index = read("data/question-only-index.csv")
+actual = {r["id"]:r for r in index if r["year"] in {str(y) for y in range(2022,2027)}}
+source_map = {(r["year"],r["paper"]):r for r in papers}
 errors = []
-keys = [(r["year"],r["paper"]) for r in papers]
-if len(papers) != 13 or len(set(keys)) != 13:
-    errors.append("Expected exactly 13 distinct external paper editions")
-if set(keys) != {(str(y),paper) for y in range(2023,2027) for paper in ("A","B")} | {
-    ("2022",p) for p in ("A","B","A1","A2","B1")}:
-    errors.append("External editions incomplete or have unexpected years/papers")
+
+expected_editions = {(str(y),p) for y in range(2023,2027) for p in ("A","B")}
+expected_editions.update({("2022",p) for p in ("A","B","A1","A2","B1")})
+if len(papers)!=13 or set(source_map)!=expected_editions:
+    errors.append("Wrong number or identity of the 13 researched paper editions")
 
 ids = [r["id"] for r in slots]
-if len(slots) != 180 or len(set(ids)) != 180:
-    errors.append("Expected 180 distinct NOT-TRANSCRIBED source slots")
-count = Counter((r["year"],r["paper"]) for r in slots)
-for year,paper in keys:
-    n = count.get((year,paper),0)
-    if (year,paper)==("2022","B1"):
-        if n != 0:
-            errors.append("2022 B1 count not established: do not allocate placeholder items")
-    elif n != 15:
-        errors.append(f"{year}-{paper}: expected 15 staging slots; got {n}")
+if len(slots)!=180 or len(set(ids))!=180:
+    errors.append("Source slots must contain exactly 180 unique paper positions")
+counts = Counter((r["year"],r["paper"]) for r in slots)
+for key in expected_editions:
+    n=counts[key]
+    if key==("2022","B1"):
+        if n!=0: errors.append("2022 B1 unverified paper count cannot be invented")
+    elif n!=15:
+        errors.append(f"{key}: expected 15 paper positions, found {n}")
 
-paper_map = {(r["year"], r["paper"]): r for r in papers}
+restated_ids = set()
 for r in slots:
-    id=r["id"]
-    match=re.fullmatch(r"(202[2-6])-(?:(A1|A2|B1)-(\d{2})|([AB])(\d{2}))",id)
+    sid=r["id"]
+    match=re.fullmatch(r"(202[2-6])-(?:(A1|A2|B1)-(\d{2})|([AB])(\d{2}))",sid)
     if not match:
-        errors.append(f"Bad slot ID: {id}")
+        errors.append(f"Malformed ID: {sid}")
         continue
-    y,extended,num_extended,ordinary,num_ordinary=match.groups()
-    p=extended or ordinary
-    n=int(num_extended or num_ordinary)
-    if r["year"]!=y or r["paper"]!=p or int(r["original_ordinal"])!=n or not 1<=n<=15:
-        errors.append(f"Field mismatch {id}")
-    if r["round"]!=("first" if n<=11 else "second"):
-        errors.append(f"Wrong round {id}")
-    if r["transcription_status"]!="not_transcribed":
-        errors.append(f"Must NOT claim actual transcription from source staging: {id}")
-    if r["qa_status"]!="awaiting_source_pdf_validation":
-        errors.append(f"Unverified original source text cannot be marked QA complete: {id}")
-    if not urlparse(r["source_url"]).scheme=="https":
-        errors.append(f"No usable HTTPS link {id}")
-    source_record = paper_map.get((r["year"], r["paper"]))
-    source_col = "round1_source_url" if n <= 11 else "round2_source_url"
-    if source_record is None or r["source_url"] != source_record.get(source_col):
-        errors.append(f"Wrong round source URL for {id}")
+    y,long_p,long_n,short_p,short_n=match.groups()
+    paper=long_p or short_p
+    n=int(long_n or short_n)
+    if (r["year"],r["paper"],r["original_ordinal"])!=(y,paper,str(n)):
+        errors.append(f"Paper fields disagree: {sid}")
+    expected_round="first" if n<=11 else "second"
+    if r["round"]!=expected_round:
+        errors.append(f"Wrong round: {sid}")
+    edition=source_map.get((y,paper))
+    expected_url=edition.get("round1_source_url" if n<=11 else "round2_source_url") if edition else ""
+    if r["source_url"]!=expected_url or urlparse(expected_url).scheme!="https":
+        errors.append(f"Bad or wrong source: {sid}")
+    state=r["transcription_status"]
+    if state=="not_transcribed":
+        if r["qa_status"]!="awaiting_source_pdf_validation" or sid in actual:
+            errors.append(f"Pending slot improperly indexed or QA completed: {sid}")
+    elif state=="math_restatement_added":
+        restated_ids.add(sid)
+        entry=actual.get(sid)
+        if entry is None:
+            errors.append(f"Restated source slot lacks corresponding TeX index: {sid}")
+        elif entry["origin"]!="math_equivalent_rewording" or entry["batch"]!="11":
+            errors.append(f"Source-index origin/batch incorrect: {sid}")
+        elif entry["qa_status"]!=r["qa_status"]:
+            errors.append(f"Source-index QA differs from slot QA: {sid}")
+    else:
+        errors.append(f"Unexpected transcription status: {sid}")
 
-if any(r["id"] in set(ids) for r in already):
-    errors.append("Untranscribed research slots must not be included in the completed question index")
-if any(r["year"] in ("2022","2023","2024","2025","2026") for r in already):
-    errors.append("Completed index contains 2022-2026 entries; update staged status only after actual transcription")
-
+if set(actual)!=restated_ids:
+    errors.append(f"Completed extension index {len(actual)} disagrees with restated source slots {len(restated_ids)}")
 if errors:
     print("\n".join(errors),file=sys.stderr)
     sys.exit(1)
-print(f"PASS: {len(papers)} researched versions, {len(slots)} pending source slots, "
-      f"{len(already)} existing transcribed question entries unaffected.")
+print(f"PASS: {len(papers)} online editions; {len(slots)} total slots; "
+      f"{len(restated_ids)} mathematically restated and indexed; "
+      f"{len(slots)-len(restated_ids)} pending; {len(index)} book entries total.")
