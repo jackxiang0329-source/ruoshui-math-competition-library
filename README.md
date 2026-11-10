@@ -2,6 +2,25 @@
 
 整理全国高中数学联赛和高中数学竞赛的**原题、严格解析、来源索引与质检勘误**。以 XeLaTeX 排版，检测到 `elegantbook.cls` 时使用 ElegantBook，否则回退至 `ctexbook` 兼容排版。数学公式统一使用 LaTeX，较简单的插图由 TikZ 绘制。
 
+## 2022—2026 年外部资料检索与待补全（2026-11-10）
+
+已核验 **13 种正式联赛试卷版本**的公开来源：2022 年 A/B/A1/A2/B1，及 2023—2026 年各 A/B。
+2022 年存在因延期形成的特殊卷别，需与原试题卷别独立编号；2026 年试卷已经在 2026-09-13 举行并公开了来源页面。
+
+- **来源清单**：[data/external-sources-2022-2026.csv](data/external-sources-2022-2026.csv) — 13 种卷别、日期、两试检索链接、验证状态。
+- **待录题号位**：[data/external-question-slots-2022-2026.csv](data/external-question-slots-2022-2026.csv) — 12 套普通两试卷的 **180 个待录位置**；2022 B1 为“单卷”，实际题数待对原卷确定。
+- **检索和质检**：[qa/research-2022-2026.md](qa/research-2022-2026.md) — 包括 2024 B卷/2025 A卷已核验的直接PDF原卷链接。
+- **独立校验脚本**：[scripts/check_external_sources.py](scripts/check_external_sources.py)。
+
+**注意：**上述180行是检索工作清单，字段 `transcription_status=not_transcribed`，
+**不代表180道新题已录完**。原来的 `main-questions.tex` 和
+`data/question-only-index.csv` 暂保持 **734条真实录入记录**，不掺入空题干或网页 OCR 错字。
+只有经原卷逐题复核、确定数学公式和必要图形、且具备适当使用依据的题目才能计入已录入数。
+
+```bash
+python3 scripts/check_external_sources.py
+```
+
 ## 纯试题专用版（10 批录入计划，2026-11-10）
 
 **入口：`main-questions.tex`。这套新书只包含原题和原图的重绘示意，不包含任何答案、解析或 `rssolution` 环境。** 原有的 43 道带解析文件保留在 `tex/years/`，仅作历史备份，不进入纯试题册。
@@ -70,7 +89,7 @@
 ④1993—1996；⑤1997—2000；⑥2001—2004；
 ⑦2005—2008；⑧2009—2012；⑨2013—2016；⑩2017—2021。
 S1 在 2004 年结束；S2 实际包含 2002—2021 年联赛试题，
-需处理重叠年份以免重复计数。用户提供的资料中不含 2022 年试题，不能臆造。
+需处理重叠年份以免重复计数。用户原有的两本PDF均不含2022年试题；已另外建立2022—2026年度公开来源检索表，题干尚待逐页完整核验。
 
 ```bash
 python3 scripts/check_questions_only.py
