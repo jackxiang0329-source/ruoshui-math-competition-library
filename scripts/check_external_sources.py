@@ -43,12 +43,13 @@ for year,paper in keys:
 
 for r in slots:
     id=r["id"]
-    match=re.fullmatch(r"(202[2-6])-(A1|A2|B1|A|B)-(\d{2})",id)
+    match=re.fullmatch(r"(202[2-6])-(?:(A1|A2|B1)-(\d{2})|([AB])(\d{2}))",id)
     if not match:
         errors.append(f"Bad slot ID: {id}")
         continue
-    y,p,n=match.groups()
-    n=int(n)
+    y,extended,num_extended,ordinary,num_ordinary=match.groups()
+    p=extended or ordinary
+    n=int(num_extended or num_ordinary)
     if r["year"]!=y or r["paper"]!=p or int(r["original_ordinal"])!=n or not 1<=n<=15:
         errors.append(f"Field mismatch {id}")
     if r["round"]!=("first" if n<=11 else "second"):
