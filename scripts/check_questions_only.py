@@ -40,16 +40,21 @@ for r in rows:
     if r.get('year')!=id[:4]:errors.append(f'{id}: year mismatch')
     if r.get('source_id') not in sources:errors.append(f'{id}: source not in sources.csv')
     else:
-        try:
-            p=int(r['pdf_page'].split('-')[0])
-            if not 1<=p<=sources[r['source_id']]:errors.append(f'{id}: page outside PDF')
-        except ValueError:
-            errors.append(f'{id}: invalid page')
-    if r.get('batch') not in {str(k) for k in range(1,11)}:
-        errors.append(f'{id}: batch not in [1,10]')
+        src_pages=sources[r['source_id']]
+        if src_pages == 0:
+            if r['pdf_page'] != 'web':
+                errors.append(f'{id}: web-only source must use pdf_page=web')
+        else:
+            try:
+                p=int(r['pdf_page'].split('-')[0])
+                if not 1<=p<=src_pages:errors.append(f'{id}: page outside PDF')
+            except ValueError:
+                errors.append(f'{id}: invalid PDF page')
+    if r.get('batch') not in {str(k) for k in range(1,12)}:
+        errors.append(f'{id}: batch not in [1,11]')
     if not r.get('qa_status'):errors.append(f'{id}: empty QA status')
-if [b['batch'] for b in batches] != [str(i) for i in range(1,11)]:
-    errors.append('10-batch plan is incomplete or unsorted')
+if [b['batch'] for b in batches] != [str(i) for i in range(1,12)]:
+    errors.append('Ten historical batches plus extension batch 11 are incomplete or unsorted')
 if errors:
     print('\n'.join(errors),file=sys.stderr)
     sys.exit(1)
