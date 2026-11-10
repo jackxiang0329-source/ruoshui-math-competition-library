@@ -29,16 +29,16 @@
 | 2006-16 | 78 | needs_figure_comparison | 椭圆与五段圆弧的交接次序，需以原书复绘 |
 | 2006-17 | 78 | needs_original_notation_check | 递推式在分母为零情况下的定义及题干“对于无论怎样”用语 |
 | 2007-01 | 89、92 | needs_figure_comparison | 正四棱锥角度题需依题解示意绘制原几何图 |
-| 2007-05 | 90 | needs_figure_comparison | **四幅图像选择项 A—D 尚未完整转为可编辑图，原图见第90页** |
-| 2007-12 | 90 | needs_figure_comparison | 4×4 空棋盘未随题绘出，仅保留了格子尺寸 |
+| 2007-05 | 90 | needs_figure_comparison | 四幅 A—D 曲线选项已补可编辑 TikZ 示意；**尚需与原书第90页逐曲线终校** |
+| 2007-12 | 90 | needs_figure_comparison | 4×4 空棋盘已按原图尺寸绘制 TikZ 方格，仍需版式对照 |
 | 2007-16 | 91 | needs_figure_comparison | 锐角三角形高线、垂足和两外心的位置图 |
-| 2007-17 | 91 | needs_figure_comparison | 7×8 棋盘仍需逐格 TikZ 绘制 |
+| 2007-17 | 91 | needs_figure_comparison | 7×8 棋盘已完成 TikZ 方格和行列编号，仍需排版细查 |
 | 2008-06 | 104 | needs_original_notation_check | 原书 cot 复合式排版、分母分子终校 |
 | 2008-15 | 105 | needs_figure_comparison | 抛物线、内切圆与三角形 PBC 的示意图 |
 | 2008-16 | 105 | needs_figure_comparison | 凸四边形、外接圆弧、两条切线与点 E 的顺序 |
 | 2008-18 | 105—106 | needs_original_notation_check | 跨页递推条件中 2008、2007 项之和的下标需逐符号复查 |
 
-未完成原图复刻的选择题，例如 **2007-05**，不是“有完整四项可独立作答”的最终排印；不得用自行猜测的图形取代原图。完整原扫描 PDF 未上传仓库，需使用用户提供的资料重新对照。
+2007-05 的四幅曲线选择示意已在源码中用 TikZ 绘制，但**仅为参照扫描页的可编辑草图，未完成逐曲线终校**；尚不能将它视为最终出版级原图复刻。完整原扫描 PDF 未上传仓库，需使用用户提供的资料重新对照。
 
 ## 当前完成的核验与后续
 
