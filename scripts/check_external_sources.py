@@ -41,6 +41,7 @@ for year,paper in keys:
     elif n != 15:
         errors.append(f"{year}-{paper}: expected 15 staging slots; got {n}")
 
+paper_map = {(r["year"], r["paper"]): r for r in papers}
 for r in slots:
     id=r["id"]
     match=re.fullmatch(r"(202[2-6])-(?:(A1|A2|B1)-(\d{2})|([AB])(\d{2}))",id)
@@ -60,6 +61,10 @@ for r in slots:
         errors.append(f"Unverified original source text cannot be marked QA complete: {id}")
     if not urlparse(r["source_url"]).scheme=="https":
         errors.append(f"No usable HTTPS link {id}")
+    source_record = paper_map.get((r["year"], r["paper"]))
+    source_col = "round1_source_url" if n <= 11 else "round2_source_url"
+    if source_record is None or r["source_url"] != source_record.get(source_col):
+        errors.append(f"Wrong round source URL for {id}")
 
 if any(r["id"] in set(ids) for r in already):
     errors.append("Untranscribed research slots must not be included in the completed question index")
