@@ -25,6 +25,8 @@
 结构的重叠，但这**并非表示 36 道题的逐符号复核已经完成**。
 它们仍保留题源通检状态。
 
+原纯试题册中 2003-02 和 2003-03 的章节排列曾颠倒，已在本轮按原卷 01—18 正确顺序重新排版，未更动题干。
+
 特别是 2002-08，S1 第61页扫描中分子、根号与分数横线
 和 S2 第17页的清晰排版可能有辨读差异，现沿用已有 S2 题干，
 状态改为 needs_cross_source_comparison，避免擅自改动旧题。
@@ -52,7 +54,7 @@
 ## 核验要求和边界
 
 1. 对 tex/questions/ 下的 2001—2004 四个年份，按原题次序检查每年 18 个 rsproblem，且没有任何 rssolution/rsanswer。
-2. CSV data/question-only-index.csv 中本次新增的 batch=6 条目为 36 个（2001 + 2004），2002/2003 的历史条目不重复计入新增。
+2. CSV data/question-only-index.csv 的 batch=6 包括 72 个条目：36 个 origin=new_source_transcription（2001、2004）与 36 个 origin=ported_from_prior_tex（2002、2003）；只有前者计算为本轮新增。
 3. 对原图尚未完整重绘的题目，保留原书图位置，不假设图片已复刻。
 4. GitHub 源码成功提交与 CI 自动 PDF 编译状态分开报告；如 CI 失败，不宣称已输出成功 PDF。
 
