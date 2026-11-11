@@ -1,8 +1,8 @@
 # 2026 全球高中数学竞赛 · 已录试题和终审总目录
 
-> **严格终审通过：14/50套**。**GitHub已有47份历史可编辑LaTeX文档**（部分重复、未认证或仅局部题）。**47份均有双遍XeLaTeX成功记录**。47是历史文件数，不等于47份不同的严格认证赛卷。
+> **严格终审通过：15/50套**。**GitHub已有47份历史可编辑LaTeX文档**（部分重复、未认证或仅局部题）。**47份均有双遍XeLaTeX成功记录**。47是历史文件数，不等于47份不同的严格认证赛卷。
 
-## 14份严格终审整卷
+## 15份严格终审整卷
 
 1. [NZMO 2026 第一轮（9题）](certified/NZMO/NZMO2026_R1_9questions.tex)
 2. [NZMO 2026 第二轮（5题）](certified/NZMO/NZMO2026_R2_5questions.tex)
@@ -33,11 +33,13 @@
 
 [法国整卷与国内联赛作业均未分配运行器的API证据](audits/round134_github_actions_runner_not_assigned.md)：最新两次失败的job `runner_id=0`、`steps=[]`。**这不是已执行过Python或XeLaTeX却未通过的日志**；GitHub账户用量、许可或平台问题需要在运行页面核查。历史20页PDF不等于当前源码成功构建。
 
-## 当前重点待核的国际整卷（不计入14份认证）
+15. **[法国TFJM² 2026官方V2八道研究题／65个末级题面](certified/TFJM2026_V2_8research.tex)** · [官方12页原卷](https://tfjm.org/wp-content/uploads/2026/01/index.pdf) · [独立SHA锁定构建脚本](certified/TFJM2026_V2_build.sh) · [65条逐问题面认证](qa/round135_TFJM2026_V2_65leaf_certification_QA.csv) · [19页真实XeLaTeX构建审计](audits/round135_TFJM2026_V2_SHA_locked_19page_strict_certification.md)。
+
+## 当前重点待核的国际整卷（不计入15份认证）
 
 | 国别 / 赛事 | 已有可编辑中文资料 | 主要待核事项 |
 |---|---|---|
-| 法国 TFJM² 2026 V2 | [完整8道研究题主稿](working/TFJM2026_V2/TFJM2026_V2_full_working_corrected.tex) · [全部9个章节源码](working/TFJM2026_V2/sources/) · [65个末级子问题质检表](qa/TFJM_round119_65_leaves_QA.csv) | 官方12页V2的数学边界和原图已复查；[GitHub Actions整卷XeLaTeX构建流程](https://github.com/jackxiang0329-source/ruoshui-highschool-math/actions/workflows/international-tfjm-v2.yml)已加入，**不能把“有构建流程”误说成已编译成功**，仍需成功运行证据和65项逐题终审 |
+| 法国 TFJM² 2026 V2 | [现已晋级正式认证稿](certified/TFJM2026_V2_8research.tex) | 第135轮已完成12页原卷／65项题面和九份最新源码加19页整卷的实际双遍构建；GitHub Actions仍失败但已由独立环境取得真实构建结果；**本行仅用于与历史待审稿对照，不再作为待核候选重复计数** |
 | 南非 FEMSSISA 10年级 | [完整20题中文稿](working/FEMSSISA_2026/FEMSSISA_G10_study_draft.tex) | 第16题按真实面积30和直角重绘，第17题保留原印异常，译文再版许可未明确 |
 | 南非 FEMSSISA 11年级 | [完整20题中文稿](working/library-restored/2026_FEMSSISA_G11_20q_draft.tex) | 第4题原条件允许无界n，第12题二次式首项未固定；版权许可待查 |
 | 罗马尼亚 ONM 2026 十一年级 | [完整4题中文学习稿](working/Romania_ONM_2026/ONM2026_G11_study_draft.tex) | 评分细则中原题已核，独立原题册及译稿公开授权待查 |
@@ -102,7 +104,7 @@
 
 ## 质量、构建及历史原卷
 
-- [最新50套严格终审进度（14/50）](tracking/round134_50sets_progress.csv)
+- [最新50套严格终审进度（15/50）](tracking/round135_50sets_progress.csv)
 - [47份已归档历史源稿与SHA](tracking/round125_47_restored_tex_inventory.csv)
 - [47份两遍XeLaTeX实测记录](tracking/round126_47_xelatex_build_qa.csv)
 - [CEMC 19幅图位置核验](qa/round126_19_diagram_locations.csv)

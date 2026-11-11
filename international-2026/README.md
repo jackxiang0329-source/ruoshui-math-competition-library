@@ -2,7 +2,7 @@
  
 本目录自 2026-11-11 起作为全球 50 套专项的 GitHub 续录位置；**不要把全球赛卷放进根目录的全国高中数学联赛纯试题汇编**，也不改动 `main-questions.tex` 与既有 CI 校验。
 
-## 已严格终审的完整中文赛卷（累计 14/50）
+## 已严格终审的完整中文赛卷（累计 15/50）
 - `certified/NZMO/NZMO2026_R1_9questions.tex`：新西兰 NZMO 2026 第一轮，9 题；CC BY 4.0；此前第111轮严格核验。
 - `certified/NZMO/NZMO2026_R2_5questions.tex`：新西兰 NZMO 2026 第二轮，5 题；CC BY 4.0；此前第111轮严格核验。
 - `certified/ETEAM/ETEAM2026_V1_9questions.tex`：ETEAM 2026 V1，9 道研究题（85个末级问题）；CC BY-SA 4.0；此前第117轮严格核验。
@@ -17,17 +17,18 @@
 - `certified/CEMC/CTMC2026_Team_25questions.tex`：**2026 CTMC 团队赛完整25题**；依据CEMC官方全部题面独立逐题核对，4张图、扇形角度和面积平分图精确修正；两遍XeLaTeX编译3页。
 - `certified/CEMC/CTMC2026_Relay_9questions.tex`：**2026 CTMC 接力赛三组9席完整题**；按官方原题与解答校正数轴、直线角度、矩形标签；两遍XeLaTeX编译2页。
 - `certified/CEMC/Pascal2026_25questions.tex`：**2026 Pascal 九年级25题**；全部25题原题、20组选项、Q10六幅阴影图数学等价分区、Q17五块拼图及其他解题相关图形对照CEMC官方原卷和无障碍说明；双遍XeLaTeX通过生成5页。署名CC BY-NC 4.0。
+- `certified/TFJM2026_V2_8research.tex`：**法国TFJM² 2026官方V2研究题册，全部8道研究大题／65个末级子问题**；12页法文原卷逐页核对、全部9份当前GitHub章节源码双遍XeLaTeX、19页合订本双遍构建并全页渲染查看。CC BY-SA 4.0 同许可证改编；不含解答。使用 `certified/TFJM2026_V2_build.sh` SHA锁定重建。
  
-以上十四份均为**已有译稿迁入或重新严格认证，净新增翻译题0**；不得误报为本轮新增三套。此前的部分题稿曾本地双遍编译和逐页检查，**迁入后的三份 GitHub 文件本轮尚未重新 XeLaTeX 编译，不声明其在本仓库已构建通过**。所有原作署名及改编许可均应保留。原题与授权来源见各 TeX 文件及 `qa/`。
+以上十五份均为**已有译稿迁入或重新严格认证，净新增翻译题0**；不得误报为本轮新增三套。此前的部分题稿曾本地双遍编译和逐页检查，**迁入后的三份 GitHub 文件本轮尚未重新 XeLaTeX 编译，不声明其在本仓库已构建通过**。所有原作署名及改编许可均应保留。原题与授权来源见各 TeX 文件及 `qa/`。
  
 ## 50套项目进度与待核
-- `tracking/50sets_strict_baseline_round120.csv` 为 2026-11-10 第120轮 50 个**目标槽位**严格质检表。当前已认证14套，其余36个槽位尚未获得同等级整卷终审；空槽**不等于没有历史题稿**。
+- `tracking/50sets_strict_baseline_round120.csv` 为 2026-11-10 第120轮 50 个**目标槽位**严格质检表。当前已认证15套，其余35个槽位尚未获得同等级整卷终审；空槽**不等于没有历史题稿**。
 - `qa/USAMTS_round120_10questions_source_only.csv` 仅为 2026 年两轮十题官方来源定位与图形条件审计；**没有上传受限制的原卷全文或图**。
 - `audits/USAMTS_round120_source_audit_from_library.tex` 从已有 ChatGPT 文件库原始 TeX 稿迁入，是原创来源审计，**不是新翻译的整卷**。
 - 早期“51份唯一卷/52套候选表”属于另一套历史候选清单，含未独立审核的完成标记，不能与此处 3/50 严格统计混算。更新时应去重并保留来源证据、版权状态、疑题日志。
  
 ## 下一步有来源的优先队列
-1. TFJM² 2026 V2：核实既有 8 题与 65 个末级部分的区间/图形勘误，完成整卷独立终审。
+1. TFJM² 2026 V2：**已在第135轮完整题面终审**，未来继续校订版式或研究题解答但不得把同套旧译稿重复计数。
 2. FEMSSISA Grade 10、11：各 20 题已有来源质检，仍有原印条件及许可待核；Grade 12 原卷待证。
 3. Romania ONM Grade 11、12：已有历史中文 TeX，继续原卷逐页独立核验与公开改编权限检查。
 4. 其他赛事：仅在真实 2026 官方原卷、题号、许可均可追踪时入库。USAMTS、BMO、Rennes/Asie、OMM 等不得拿索引冒充全文。
@@ -71,7 +72,7 @@
 
 ## 第127轮：GitHub首页可见47份题稿，新晋级2份完整认证
 
-- [直接打开全部47份旧译稿及14份严格整卷的总目录](CATALOG.md)。
+- [直接打开全部47份旧译稿及15份严格整卷的总目录](CATALOG.md)。
 - 最新目标表：[round127_50sets_progress.csv](tracking/round127_50sets_progress.csv) · **严格整卷14/50**。
 - UMO：完整6道正式题、官方2页原卷、3组图示、2遍XeLaTeX和3页中文译卷，证据见[完整终审报告](audits/round127_UMO2026_independent_final.md)；署名且仅限非商业教育。
 - 47份可编辑资料**不等于47套严格认证**；此前历史恢复进度、图形疑点、版权限制原样保留。
@@ -127,7 +128,7 @@ Hypatia、Euclid 两份旧中文译稿共 **14道大题、37个原卷小问**，
 - **已确认的自动化问题：** GitHub Actions 最近TFJM²整卷流程及国内联赛构建均快速失败，官方API没有执行步骤，日志下载404，**无法确认失败由XeLaTeX还是运行器引起**。[排错与旧轴误报修复](audits/round133_failed_actions_and_guard_fix.md)已提交。TFJM²流程不再拿南非的旧源码检查作为独立构建的门槛，改用[法国9源码+65子题独立回归](scripts/check_round133_tfjm_source_invariants.py)；只有实际成功的 Actions 执行才能证明整卷已重新编译。
 - **罗马尼亚ONM 2026 G11/G12：**[全部8题官方原文逐题核验表](qa/round133_ONM_G11_G12_8_official_source_QA.csv)与[官方来源、版权及排版审计](audits/round133_ONM2026_8_problems_source_and_rights.md)已补入。本人已核对SSMR完整解答评分PDF中8道题的原题部分及跨页条件。用户ChatGPT保存的**历史版本TeX**真实双遍编译：G11 2页、G12 1页、均零Overfull；这两份历史源的Git blob SHA与**当前GitHub文件不同**，故不能声称本轮已成功编译GitHub原版。新增[8题原文关键条件检查脚本](scripts/check_round133_onm_originals.py)。
 - SSMR官方[版权声明](https://ssmr.ro/node/463)强调商业使用需要书面授权，但不提供可直接认定中文译稿自由公开传播的许可证。罗马尼亚两卷仍放在研究稿，十二年级第3题“环是否有限”原印疑义未自作补充。法国TFJM²原卷有CC BY-SA 4.0，但整卷GitHub CI依旧未获成功证明。
-- [最新版50槽来源与严格认证表](tracking/round134_50sets_progress.csv)保持**14/50严格整卷通过、36套待核**，并分别刷新罗马尼亚第8、第9槽的证据。**没有虚报新翻译题数、新认证数或GitHub整卷成功编译数。**
+- [最新版50槽来源与严格认证表](tracking/round135_50sets_progress.csv)保持**14/50严格整卷通过、36套待核**，并分别刷新罗马尼亚第8、第9槽的证据。**没有虚报新翻译题数、新认证数或GitHub整卷成功编译数。**
 
 ## 第133轮：TFJM²已存20页PDF归档预检（不能代替新版GitHub源码构建）
 
@@ -141,6 +142,11 @@ Hypatia、Euclid 两份旧中文译稿共 **14道大题、37个原卷小问**，
 ## 第134轮：GitHub Actions 运行器未获分配（与LaTeX源码错误区分）
 
 GitHub 2026-11-11 的法国TFJM²和国内联赛两条不同工作流都在约2秒后失败：两份job JSON均给出 `runner_id=0`、运行器名称为空、`steps=[]`。这意味着**没有任何Python或XeLaTeX步骤被执行**，无法凭这两次失败推断源码错误。[GitHub API证据与零付费排障步骤](audits/round134_github_actions_runner_not_assigned.md)。**法国新版本仍未成功构建，认证仍14/50**。
+
+## 第135轮：TFJM² 2026 V2八道研究大题／65项题面完成最新源码真实双遍构建与严格认证
+
+- [整卷中文认证TeX](certified/TFJM2026_V2_8research.tex) · [无需GitHub Actions运行器的SHA锁定完整构建脚本](certified/TFJM2026_V2_build.sh) · [65条逐题源码与原卷核验表](qa/round135_TFJM2026_V2_65leaf_certification_QA.csv) · [19页实际双遍构建及整卷审计](audits/round135_TFJM2026_V2_SHA_locked_19page_strict_certification.md)。
+- 当前GitHub九份子章源TeX及认证主稿均使用真实XeLaTeX连续双遍成功，Q4末页孤立说明改排后总页数**19页**，19页全部渲染观察、没有Overfull警告；源码Git SHA逐项核对。GitHub Actions依旧没有分配runner，因此不能宣称Actions成功。历史47个TeX原稿保留，新翻译0，**题面认证总数从14/50升至15/50**；不包含开放问题的证明或答案。
 
 ## 编辑与构建
 各 `.tex` 是独立的 XeLaTeX 文档；使用含 `ctexart`、`Noto CJK`、`amsmath` 与 TikZ 的 TeX 环境，分别运行两遍 `xelatex -no-shell-escape 文件名.tex`，再人工检查 PDF 图形与页边界。不要声称未实际运行的构建通过。
