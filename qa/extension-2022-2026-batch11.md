@@ -1,3 +1,11 @@
+## 第26轮（2026-11-10）：A2加试独立原卷入口与CI复查
+
+本轮实时读取 main 的 README、完整题目索引、180题位CSV、外部来源CSV、sources、主书入口、A2题面与本QA日志。基线仍为历史734题、近五年138题、总计872题；预设42题待录，2022 B1实际题数未核定。新增正式题目0，未修改历史题面。
+
+新增独立可追溯的A2加试原题图片入口：武汉教育云卢琼名师工作室于2022-12-11 09:39发布《2022年全国高中数学联合竞赛加试(A2卷）试题及答案》，https://studio.wuhaneduyun.cn/index.php?id=38320&r=studio%2Fpost%2Fview&sid=347 。对应一试资料同站2022-12-11 09:38发布：https://studio.wuhaneduyun.cn/index.php?id=38319&r=studio%2Fpost%2Fview&sid=347 。2022-11-28公开的试题/评分标准汇编另见 https://www.10100.com/article/26414479 。这些页面可以证明卷别及图像入口，但本轮未获取可逐符号核实的高清图片，不能据网页标题、OCR或评分答案补录A2-11/13/15或A2-02/05/06；原有9题仍须高清终校，尤其A2-03有限项数的条件歧义。
+
+CI复查：此前运行 https://github.com/jackxiang0329-source/ruoshui-highschool-math/actions/runs/42908353434 的作业130152158394仍返回 completed/failure，job steps 与 logs_url 均为 null；不能将空组合状态当作构建成功，也不能在无日志情况下推断故障原因。本轮未运行XeLaTeX，不宣称PDF通过。下一步应优先取得上述图像并逐题核对，同时排查CI的runner及workflow权限/日志可用性。
+
 
 ## 第25轮（2026-11-10）：修复A2九题CSV列错位与验证器兼容
 
