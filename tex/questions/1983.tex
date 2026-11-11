@@ -122,14 +122,19 @@ $\triangle ABD,\triangle BCD,\triangle ABC$
 
 求证：$M$ 与 $N$ 分别是 $AC$ 与 $CD$ 的中点。
 \begin{center}
-\begin{tikzpicture}[scale=.72, every node/.style={font=\small}]
-\coordinate (A) at (0,0); \coordinate (B) at (2,-.8);
-\coordinate (C) at (6,0); \coordinate (D) at (3.9,3);
-\coordinate (M) at (3,0); \coordinate (N) at (4.95,1.5);
+\begin{tikzpicture}[scale=.78,line join=round]
+% 面积比例 ABD:BCD:ABC=3:4:1，且 B,M,N 精确共线
+% A=(0,0), B=(12/5,-3/5), C=(6,0), D=(18/5,18/5)
+\coordinate (A) at (0,0); \coordinate (B) at (2.4,-.6);
+\coordinate (C) at (6,0); \coordinate (D) at (3.6,3.6);
+\coordinate (E) at (2.57142857,0); \coordinate (M) at (3,0);
+\coordinate (N) at (4.8,1.8);
 \draw[thick] (A)--(B)--(C)--(D)--cycle;
 \draw (A)--(C) (B)--(D) (B)--(N);
-\foreach \p/\pos in {A/below left,B/below,C/below right,D/above,M/below,N/right}
-  \fill (\p) circle (1.5pt) node[\pos] {$\p$};
+\foreach \pt/\pos in {A/below left,B/below,C/below right,D/above,
+E/below left,M/below right,N/right}{
+ \fill (\pt) circle (1.3pt) node[\pos,inner sep=1.5pt] {$\pt$};
+}
 \end{tikzpicture}
 \end{center}
 \end{rsproblem}
