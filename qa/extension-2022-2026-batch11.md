@@ -1,3 +1,11 @@
+## 第27轮（2026-11-10）：Actions失败阶段定位与A2题面风险复核
+
+实时读取 main=d268401711b9f211cdccfeb1dde68d55fe72ec5a 的 README、完整索引、180题位表、来源CSV、sources、主入口、A2题面及本QA；仓库Git树列出历史QA和工作流。正式基线为历史734、近五年138、合计872，预设未录42，2022 B1题量仍未知。本轮新增正式题目0、修复正式题目0，未修改历史题目。
+
+关键CI新证据：最新失败运行 https://github.com/jackxiang0329-source/ruoshui-highschool-math/actions/runs/42933765855 （main=d2684017）于2026-11-11 00:44:54 UTC启动，00:44:57 UTC结束，conclusion=failure；其唯一job 130238642687在约1秒内失败，API返回 steps=[]、runner_id=0、runner_name=""。这表明该运行未记录任何可见步骤或已分配runner，不能归因为XeLaTeX源码编译错误，也不能认定已执行Python校验。需在GitHub Actions运行页检查作业注释、仓库Actions权限、计费/配额、runner可用性与组织策略；仅在有真实步骤日志后才针对具体脚本修复。现有 workflow .github/workflows/build.yml 包含 checkout、setup-python、check_questions_only.py、latex-action和上传PDF步骤；目前没有实际通过的PDF构建证据。
+
+抽检 tex/questions/2022-A2.tex 发现A2-03“等差数列各项之和为1，各项绝对值之和为2”未明确有限项数、求首项可能存在原题条件遗漏，继续保持高清终校风险，不自行补造。A2仍录01、03、04、07、08、09、10、12、14共9题，其余6题不计入已录。2022 A1剩余12、15；2026 B整卷尚未完成逐页高清核验。原卷来源图片仍未达到可严谨补录的质量，禁止以OCR猜测替代视觉核对。
+
 ## 第26轮（2026-11-10）：A2加试独立原卷入口与CI复查
 
 本轮实时读取 main 的 README、完整题目索引、180题位CSV、外部来源CSV、sources、主书入口、A2题面与本QA日志。基线仍为历史734题、近五年138题、总计872题；预设42题待录，2022 B1实际题数未核定。新增正式题目0，未修改历史题面。
