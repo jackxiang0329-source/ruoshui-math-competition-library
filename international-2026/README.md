@@ -127,12 +127,16 @@ Hypatia、Euclid 两份旧中文译稿共 **14道大题、37个原卷小问**，
 - **已确认的自动化问题：** GitHub Actions 最近TFJM²整卷流程及国内联赛构建均快速失败，官方API没有执行步骤，日志下载404，**无法确认失败由XeLaTeX还是运行器引起**。[排错与旧轴误报修复](audits/round133_failed_actions_and_guard_fix.md)已提交。TFJM²流程不再拿南非的旧源码检查作为独立构建的门槛，改用[法国9源码+65子题独立回归](scripts/check_round133_tfjm_source_invariants.py)；只有实际成功的 Actions 执行才能证明整卷已重新编译。
 - **罗马尼亚ONM 2026 G11/G12：**[全部8题官方原文逐题核验表](qa/round133_ONM_G11_G12_8_official_source_QA.csv)与[官方来源、版权及排版审计](audits/round133_ONM2026_8_problems_source_and_rights.md)已补入。本人已核对SSMR完整解答评分PDF中8道题的原题部分及跨页条件。用户ChatGPT保存的**历史版本TeX**真实双遍编译：G11 2页、G12 1页、均零Overfull；这两份历史源的Git blob SHA与**当前GitHub文件不同**，故不能声称本轮已成功编译GitHub原版。新增[8题原文关键条件检查脚本](scripts/check_round133_onm_originals.py)。
 - SSMR官方[版权声明](https://ssmr.ro/node/463)强调商业使用需要书面授权，但不提供可直接认定中文译稿自由公开传播的许可证。罗马尼亚两卷仍放在研究稿，十二年级第3题“环是否有限”原印疑义未自作补充。法国TFJM²原卷有CC BY-SA 4.0，但整卷GitHub CI依旧未获成功证明。
-- [最新版50槽来源与严格认证表](tracking/round133_50sets_progress.csv)保持**14/50严格整卷通过、36套待核**，并分别刷新罗马尼亚第8、第9槽的证据。**没有虚报新翻译题数、新认证数或GitHub整卷成功编译数。**
+- [最新版50槽来源与严格认证表](tracking/round134_50sets_progress.csv)保持**14/50严格整卷通过、36套待核**，并分别刷新罗马尼亚第8、第9槽的证据。**没有虚报新翻译题数、新认证数或GitHub整卷成功编译数。**
 
 ## 第133轮：TFJM²已存20页PDF归档预检（不能代替新版GitHub源码构建）
 
 - 在 ChatGPT 保存的老文件库找回**20物理页**的 TFJM² V2 历史中文合订PDF并做全页文本、矢量图形对象和低分辨率渲染盘点；所有页面都有文本，前言/研究Q1–Q8/附录均有对应页。[20页逐页预检](qa/round133_tfjm_20page_archived_pdf_preflight.csv) · [档案来源与当前版本差异报告](audits/round133_tfjm_20page_archive_preflight.md)。
 - 这份11月10日旧PDF**不是11月11日GitHub最新9份TFJM TeX的构建结果**，图4还有待复核旧版说明；新的TFJM GitHub Actions构建仍失败，没有可用日志。严格认证继续为**14/50**；不把老合订PDF冒充当前严格终审卷。
+
+## 第134轮：八道法国研究题源码数学结构独立回归（仍14/50）
+
+[原题组8项数学证明式回归登记](qa/round134_tfjm_8problem_exact_math_example_checks.csv) · [独立源证据与边界](audits/round134_tfjm_source_derived_math_examples.md) · [从实际TeX重建数学几何的Python测试](scripts/check_round134_tfjm_exact_math_examples.py)。本轮精确校核第1题7:2薯片分配、第2题24点16棒且点棒度数正确、第4题项链旋转等价、第5题攀岩路线等长、第6题4幅箭头喷泉表格、第7题真假数字示例、第8题算法两轮行为，另保留第3题灵敏度严格端点。**65条旧题位不是65道新翻译；最新GitHub Actions实际构建与全卷独立终审未完成，严格认证继续14/50。**
 
 ## 编辑与构建
 各 `.tex` 是独立的 XeLaTeX 文档；使用含 `ctexart`、`Noto CJK`、`amsmath` 与 TikZ 的 TeX 环境，分别运行两遍 `xelatex -no-shell-escape 文件名.tex`，再人工检查 PDF 图形与页边界。不要声称未实际运行的构建通过。
