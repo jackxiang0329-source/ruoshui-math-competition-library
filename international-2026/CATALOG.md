@@ -29,6 +29,18 @@
 
 - [原独立25题译稿](working/CEMC_2026/Pascal2026_25questions_study_draft.tex) 仍保留不覆盖；此前Q10图形分区、Q17凸起凹口的数学语义已于本轮按主办方描述完成独立核验，正式版在 `certified/CEMC/Pascal2026_25questions.tex`。历史同源译稿不得重复计算。
 
+## 当前重点待核的国际整卷（不计入14份认证）
+
+| 国别 / 赛事 | 已有可编辑中文资料 | 主要待核事项 |
+|---|---|---|
+| 法国 TFJM² 2026 V2 | [完整8道研究题主稿](working/TFJM2026_V2/TFJM2026_V2_full_working_corrected.tex) · [全部9个章节源码](working/TFJM2026_V2/sources/) · [65个末级子问题质检表](qa/TFJM_round119_65_leaves_QA.csv) | 官方12页V2的数学边界和原图已复查；[GitHub Actions整卷XeLaTeX构建流程](https://github.com/jackxiang0329-source/ruoshui-highschool-math/actions/workflows/international-tfjm-v2.yml)已加入，**不能把“有构建流程”误说成已编译成功**，仍需成功运行证据和65项逐题终审 |
+| 南非 FEMSSISA 10年级 | [完整20题中文稿](working/FEMSSISA_2026/FEMSSISA_G10_study_draft.tex) | 第16题按真实面积30和直角重绘，第17题保留原印异常，译文再版许可未明确 |
+| 南非 FEMSSISA 11年级 | [完整20题中文稿](working/library-restored/2026_FEMSSISA_G11_20q_draft.tex) | 第4题原条件允许无界n，第12题二次式首项未固定；版权许可待查 |
+| 罗马尼亚 ONM 2026 十一年级 | [完整4题中文学习稿](working/Romania_ONM_2026/ONM2026_G11_study_draft.tex) | 评分细则中原题已核，独立原题册及译稿公开授权待查 |
+| 罗马尼亚 ONM 2026 十二年级 | [完整4题中文学习稿](working/Romania_ONM_2026/ONM2026_G12_study_draft.tex) | 源题跨页复杂条件与译文出版授权待查 |
+
+[第131轮105个历史题位核验](qa/round131_TFJM65_FEM40_priority.csv) · [数学疑点审计](audits/round131_TFJM_FEM_source_math_reaudit.md) · [第132轮南非精确矩形验算脚本](scripts/check_round132_femssisa_q16_exact_geometry.py) · [最新50套严格目标进度（14/50）](tracking/round131_50sets_progress.csv)。题位核验数**不等于**新翻译题目数或严格终审整卷数。
+
 ## 47份历史LaTeX可编辑稿：按GitHub文件逐一列出
 
 以下文件为此前ChatGPT本地存档已迁入GitHub的原稿，含重叠题卷、工作版本和专题选题，**不都符合严格最终核验标准**。
@@ -83,7 +95,7 @@
 
 ## 质量、构建及历史原卷
 
-- [最新50套严格终审进度（4/50）](tracking/round127_50sets_progress.csv)
+- [最新50套严格终审进度（14/50）](tracking/round131_50sets_progress.csv)
 - [47份已归档历史源稿与SHA](tracking/round125_47_restored_tex_inventory.csv)
 - [47份两遍XeLaTeX实测记录](tracking/round126_47_xelatex_build_qa.csv)
 - [CEMC 19幅图位置核验](qa/round126_19_diagram_locations.csv)
