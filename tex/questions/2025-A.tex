@@ -110,8 +110,28 @@ AP+AQ=2.
 在三角形 $MPQ$ 中，
 $H$ 是从 $M$ 向边 $PQ$ 作垂线的垂足。
 求长度 $MH$ 的最小可能值。
-\par\noindent{\footnotesize\color{rsgray}原空间位置图位于2025 A卷公开PDF第2页；
-条件已按卷面核对，图形尚待独立 TikZ 精确重绘。}
+\begin{center}
+\begin{tikzpicture}[scale=.88,line join=round]
+% Faithful S1-style 2025 official A first-test p.2 structure.
+% In a regular tetrahedron of side 2, choose P at 2/5 AB and
+% Q at 3/5 AC, so AP+AQ=2. M is midpoint of AD.
+% 3D perpendicular-foot parameter H = P + 9/28 (Q-P).
+% 2D positions are an oblique projection; apparent right angles vary.
+\coordinate (A) at (0,3.8); \coordinate (B) at (-2.4,.65);
+\coordinate (C) at (-.2,-.5); \coordinate (D) at (2.6,.8);
+\coordinate (P) at ($(A)!2/5!(B)$);
+\coordinate (Q) at ($(A)!3/5!(C)$);
+\coordinate (M) at ($(A)!.5!(D)$);
+\coordinate (H) at ($(P)!9/28!(Q)$);
+\draw[thick] (A)--(B)--(C)--(D)--(A)--(C);
+\draw[dashed] (B)--(D);
+\draw[thick] (P)--(M)--(Q)--cycle;
+\draw[dashed] (M)--(H);
+\foreach \pt/\pos in {A/above,B/left,C/below,D/right,P/left,Q/left,M/right,H/below}{
+ \fill (\pt) circle (1.5pt) node[\pos,inner sep=2pt] {$\pt$};}
+\end{tikzpicture}
+\end{center}
+\par\noindent{\footnotesize\color{rsgray}参考2025 A卷原题PDF第2页独立绘制正四面体的斜投影。图取$AP/AB=2/5$、$AQ/AC=3/5$作为满足$AP+AQ=2$的一例，$M$为$AD$中点，$H$为三维中从$M$到$PQ$的精确垂足；作图参数不是题目额外限制，完整PDF终校仍待。}
 \end{rsproblem}
 \begin{rsproblem}{2025-A11}
 设 $\alpha\in\mathbb R$，$m,n\in\mathbb N^*$，
@@ -139,8 +159,30 @@ m\,|\sin(m\alpha)\sin(n\alpha)|
 作一个过 $B,P$ 的圆，使它与边 $AC$ 相切于 $E$；
 再作一个过 $C,P$ 的圆，使它与边 $AB$ 相切于 $F$。
 证明三条直线 $AD,BE,CF$ 共点。
-\par\noindent{\footnotesize\color{rsgray}原卷加试第1题的两圆与六点位置图见公开PDF第3页，
-题意已记录，仍须对照原图完成精确 TikZ 重绘。}
+\begin{center}
+\begin{tikzpicture}[scale=.82,line join=round]
+% Exact valid example matching 2025 official A second-test PDF p.3:
+% A=(0,3), B=(-3,0), C=(3,0), D=(0,0), P=(0,-3).
+% E=(3/2,3/2), F=(-3/2,3/2).
+% Circles BPE and CPF have respective centers (-3/8,-3/8),
+% (+3/8,-3/8) and common radius 15sqrt(2)/8.
+\coordinate (A) at (0,3); \coordinate (B) at (-3,0);
+\coordinate (C) at (3,0); \coordinate (D) at (0,0);
+\coordinate (P) at (0,-3); \coordinate (E) at (1.5,1.5);
+\coordinate (F) at (-1.5,1.5);
+\coordinate (Oone) at (-.375,-.375);
+\coordinate (Otwo) at (.375,-.375);
+\draw[thick] (0,0) circle (3);
+\draw[thick] (Oone) circle ({15*sqrt(2)/8});
+\draw[thick] (Otwo) circle ({15*sqrt(2)/8});
+\draw[very thick] (A)--(B)--(C)--cycle;
+\draw (A)--(P) (B)--(E) (C)--(F);
+\foreach \pt/\pos in {A/above,B/left,C/right,D/above right,
+ P/below,E/above right,F/above left}{
+ \fill (\pt) circle (1.6pt) node[\pos,inner sep=2pt] {$\pt$};}
+\end{tikzpicture}
+\end{center}
+\par\noindent{\footnotesize\color{rsgray}根据2025 A卷加试原题PDF第3页，采用严格满足题意的独立示例重绘外接圆及另外两切圆：$D$为$BC$中点、$P$为$AD$与外接圆的第二交点，圆$BPE$在$E$处切于$AC$，圆$CPF$在$F$处切于$AB$；并示意$AD,BE,CF$共点。此图不作为原题额外对称性条件，整册PDF与原图版式终校仍待。}
 \end{rsproblem}
 \begin{rsproblem}{2025-A13}
 正整数 $m,n,k$ 满足 $m\ge2$、$n\ge k\ge2$。
