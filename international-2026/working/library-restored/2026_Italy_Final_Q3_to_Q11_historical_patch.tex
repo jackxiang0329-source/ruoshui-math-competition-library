@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper,UTF8,fontset=none]{ctexart}
+\usepackage[margin=21mm,top=22mm,bottom=20mm,headheight=15pt,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,array,booktabs,enumitem,xcolor,fancyhdr,hyperref,needspace,tikz}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setmainfont{Liberation Serif}
+\definecolor{navy}{HTML}{17465A}
+\definecolor{muted}{HTML}{586777}
+\definecolor{pale}{HTML}{EDF4F5}
+\hypersetup{colorlinks=true,urlcolor=navy}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize 2026 意大利数学奥林匹克｜全国团体总决赛}
+\fancyhead[R]{\footnotesize 中文习题录入｜无答案与解析}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}\linespread{1.12}
+\newcommand{\prob}[3]{\Needspace{9\baselineskip}\subsection*{\color{navy}原题 #1\enspace #2}\noindent{\small\color{muted}#3}\par\smallskip}
+\begin{document}
+\begin{center}
+{\sffamily\LARGE\bfseries\color{navy}2026 意大利全国数学团体总决赛}\\[2mm]
+{\Large 中文习题册 · 仅题目}\\[2mm]
+{\small 2026 年 5 月 9 日 \quad XXVII Gara Nazionale a Squadre}
+\end{center}
+\vspace{2mm}\hrule height .65pt\vspace{3mm}
+\noindent\textbf{统一答题规则：}每题填写 $0000$ 至 $9999$ 的四位整数。若所求量不是整数，则填写其整数部分；若结果为负数或不存在符合要求的解，填写 $0000$；若结果超过 $9999$，填写其整数部分的末四位。\\
+\noindent\textbf{参考数值：}$\sqrt2\approx1.4142,\;\sqrt3\approx1.7321,\;\sqrt5\approx2.2361,\;\sqrt7\approx2.6458,\;\pi\approx3.1416$。\\
+\noindent{\small\color{muted}原卷出处：\href{https://olimpiadi.dm.unibo.it/wp-content/uploads/2026/05/Fgas26_ITA_tracce_soluzioni.pdf}{意大利数学奥林匹克主办方公布的 2026 年全国团体决赛试题及解答文件}。本册仅保留习题的数学条件和求问，并未录入解答。}
+\medskip
+
+\prob{3}{圆与切线的长度}{Francesco Laganà｜原卷第 3 题}
+给定线段 $AB$，其长度为 $108\,\mathrm{cm}$。以 $B$ 为圆心、$72\,\mathrm{cm}$ 为半径作圆 $\Gamma$，圆与线段 $AB$ 交于点 $K$。从 $A$ 向 $\Gamma$ 作一条切线，切点为 $P$。将点 $K$ 正交投影到直线 $AP$ 上，所得垂足记为 $Q$。直线 $QK$ 除 $K$ 外与圆 $\Gamma$ 的另一个交点为 $X$。\par
+求 $QX$ 的长度（单位：厘米）。
+\begin{center}
+\begin{tikzpicture}[scale=.58, every node/.style={font=\small}]
+ \coordinate (B) at (0,0); \coordinate (A) at (6,0);
+ \coordinate (K) at (4,0); \coordinate (P) at (2.667,-2.981);
+ \coordinate (Q) at (4.889,-.994); \coordinate (X) at (.444,3.975);
+ \draw[thick] (B) circle (4);
+ \draw[thick] (B)--(A)--(P)--cycle;
+ \draw[thick] (X)--(Q)--(K);
+ \fill (B) circle(2pt) node[above left] {$B$};
+ \fill (A) circle(2pt) node[right] {$A$};
+ \fill (K) circle(2pt) node[above right] {$K$};
+ \fill (P) circle(2pt) node[below] {$P$};
+ \fill (Q) circle(2pt) node[right] {$Q$};
+ \fill (X) circle(2pt) node[above] {$X$};
+ \node at (-3.2,2.1) {$\Gamma$};
+ \node at (3,-3.8) {\footnotesize 示意图（非按原卷比例）};
+\end{tikzpicture}
+\end{center}
+
+\prob{4}{梯形两底中点的距离}{Leonardo Franchi｜原卷第 4 题}
+梯形 $ABCD$ 满足 $AB\parallel CD$，且 $CD$ 为较长的底边，
+\[
+AB=20\,\mathrm{dm},\qquad CD=80\,\mathrm{dm},\qquad
+\angle BCD=55^\circ,\qquad \angle CDA=35^\circ.
+\]
+分别取 $M,N$ 为 $AB,CD$ 的中点，求线段 $MN$ 的长度（单位：分米）。
+\begin{center}
+\begin{tikzpicture}[scale=.075, every node/.style={font=\normalsize}]
+ \coordinate (C) at (0,0); \coordinate (D) at (80,0);
+ \coordinate (E) at (26.319,37.588); \coordinate (B) at (19.739,28.191);
+ \coordinate (A) at (39.739,28.191); \coordinate (M) at (29.739,28.191); \coordinate (N) at (40,0);
+ \fill[navy!6] (C)--(D)--(A)--(B)--cycle;
+ \draw[thick] (C)--(D)--(A)--(B)--cycle;
+ \draw[dashed,muted] (B)--(E)--(A);
+ \draw[thick,navy] (M)--(N);
+ \foreach \p/\pos in {C/below left,D/below right,A/right,B/left,M/above,N/below,E/above} {
+ \fill (\p) circle(1.4pt) node[\pos] {$\p$};}
+ \node[scale=.8] at (12,3.6) {$55^\circ$}; \node[scale=.8] at (68,3.6) {$35^\circ$};
+\end{tikzpicture}
+\end{center}
+
+\prob{5}{九个数字组成的三个自整除数}{Giuseppe Mascellani｜原卷第 5 题}
+称一个正整数为\textbf{自整除数}，若该数能被其十进制表示中出现的\emph{每一个数字}整除。现在把数字 $1,2,\ldots,9$ 各使用\textbf{恰好一次}，组成三个三位数，要求这三个数都为自整除数。\par
+在所有满足条件的三元组中，令三个数的和的最大值为 $S$、最小值为 $s$。求 $S+s$。
+
+\prob{6}{阶乘与指数丢番图方程}{Davide Averoldi｜原卷第 6 题}
+求出所有满足
+\[
+4m!+1=2^n+3^n
+\]
+的\textbf{非负整数}有序对 $(m,n)$。设全部解的第一坐标之和为 $a$，第二坐标之和为 $b$，即
+\[
+(a,b)=\sum_{(m,n)\text{为方程的解}}(m,n).
+\]
+求乘积 $ab$。这里约定 $0!=1$。
+
+\prob{7}{数字和与相邻年份}{Andrea Rossetti｜原卷第 7 题}
+令 $s(x)$ 表示非负整数 $x$ 的十进制数位和。在 $2000$ 年至 $2999$ 年（包含两端）之间，考虑所有满足
+\[
+s(y)=2s(y+1)
+\]
+的年份 $y$。求这些年份中\textbf{最早}的一年与\textbf{最晚}的一年的年份数字之和。
+
+\prob{8}{具有共同实根的两个二次多项式}{Gaia Fuselli｜原卷第 8 题}
+有两个实系数多项式
+\[
+p(x)=x^2+ax+1,\qquad q(x)=x^2+x+a,
+\]
+其中两个出现的 $a$ 是\textbf{同一个实数}。已知 $p,q$ 至少有一个\textbf{公共实根}。求 $[q(0)]^2$ 的\textbf{最大可能值}。
+
+\prob{9}{系数和根都不超过一位的三次多项式}{Fabio Lilliu｜原卷第 9 题}
+问有多少个\textbf{互不相同}的首一整系数三次多项式
+\[
+f(x)=x^3+ux^2+vx+w,
+\]
+满足下列条件：
+\begin{enumerate}[label=(\arabic*)]
+\item 其三个根（\textbf{按重数计算}）都是整数，且每个根都在 $-9$ 到 $9$ 之间；
+\item $u,v,w$ 都是 $-9$ 到 $9$ 之间的整数。
+\end{enumerate}
+求这样的多项式的总数。\textbf{允许负整数和零，也允许重根}。
+
+\prob{10}{按步数增长的水平或竖直飞行}{Marco Targia｜原卷第 10 题}
+从平面直角坐标系的原点 $(0,0)$ 出发，依次进行第 $1,2,3,\ldots$ 次移动。第 $k$ 次移动的长度\textbf{恰为 $k$ 个单位}，方向只能是\textbf{向右}或\textbf{向上}，且每次均沿某一坐标轴平行方向移动，不能斜行。移动起止点的坐标均为整数。\par
+有 $1501$ 个目标点，其坐标分别为
+\[
+(n,n),\qquad n=1500,1501,\ldots,3000.
+\]
+问其中有多少个目标点可以在若干次上述移动之后恰好到达？
+
+\prob{11}{折叠正方形纸张的可见黑色面积}{Giacomo Gallina｜原卷第 11 题}
+一张正方形纸 $ABCD$ 的边长为 $1\,\mathrm{dm}$，上表面为\textbf{白色}，下表面为\textbf{黑色}。在 $AB,BC,CD,DA$ 上分别取点 $E,F,G,H$，满足
+\[
+AE=BF=CG=DH=\frac13\,\mathrm{dm}.
+\]
+保持纸张中心不动，沿 $HE$ 将顶点 $A$ 向内翻折，再分别沿 $EF,FG,GH$ 将顶点 $B,C,D$ 向内翻折（每次相应顶点均折入原正方形内部）。问最终从\textbf{正上方}看到的黑色纸面面积有多少\textbf{平方毫米}？
+\begin{center}
+\begin{tikzpicture}[scale=4.2, every node/.style={font=\scriptsize}]
+ \coordinate (A) at (0,1);\coordinate (B) at (1,1);\coordinate (C) at (1,0);\coordinate (D) at (0,0);
+ \coordinate (E) at (.3333,1);\coordinate (F) at (1,.6667);\coordinate (G) at (.6667,0);\coordinate (H) at (0,.3333);
+ \coordinate (Ap) at (.5333,.7333);\coordinate (Bp) at (.7333,.4667);
+ \coordinate (Cp) at (.4667,.2667);\coordinate (Dp) at (.2667,.5333);
+ \fill[navy!9] (H)--(E)--(Ap)--cycle;
+ \fill[navy!9] (E)--(F)--(Bp)--cycle;
+ \fill[navy!9] (F)--(G)--(Cp)--cycle;
+ \fill[navy!9] (G)--(H)--(Dp)--cycle;
+ \draw[thick] (A)--(B)--(C)--(D)--cycle;
+ \draw[thick] (H)--(E)--(F)--(G)--cycle;
+ \draw[navy,thick] (H)--(Ap)--(E) (E)--(Bp)--(F) (F)--(Cp)--(G) (G)--(Dp)--(H);
+ \draw[dashed,muted] (A)--(E) (A)--(H) (B)--(E) (B)--(F) (C)--(F) (C)--(G) (D)--(G) (D)--(H);
+ \foreach \p/\pos in {A/above left,B/above right,C/below right,D/below left,E/above,F/right,G/below,H/left}
+ {\fill (\p) circle(.35pt) node[\pos] {$\p$};}
+ \fill (Ap) circle(.35pt) node[above] {$A'$};
+ \fill (Bp) circle(.35pt) node[right] {$B'$};
+ \fill (Cp) circle(.35pt) node[below] {$C'$};
+ \fill (Dp) circle(.35pt) node[left] {$D'$};
+ \node at (.15,1.10) {$\frac13$};\node at (1.09,.82) {$\frac13$};\node at (.85,-.10) {$\frac13$};\node at (-.10,.18) {$\frac13$};
+\end{tikzpicture}
+\end{center}
+\end{document}

@@ -1,0 +1,174 @@
+
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=19mm,top=22mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,enumitem,xcolor,hyperref,tikz,fancyhdr,microtype,needspace}
+\usetikzlibrary{calc,arrows.meta,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setmainfont{Noto Serif}
+\definecolor{inkblue}{HTML}{163B5A}
+\definecolor{slate}{HTML}{65778C}
+\definecolor{warm}{HTML}{9E512E}
+\hypersetup{colorlinks=true,linkcolor=inkblue,urlcolor=inkblue}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate]{itemsep=2pt,topsep=4pt,leftmargin=12mm}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{inkblue}2026 美国数学人才搜索｜原卷中文研读译录}
+\fancyhead[R]{\small\color{slate}Year 38 · Rounds 1--2}
+\fancyfoot[C]{\color{slate}\thepage}
+\newcommand{\qtitle}[3]{\Needspace{7\baselineskip}\par\vspace{9pt}{\large\bfseries\color{inkblue}原题 #1}\hfill{\footnotesize\color{slate}原卷 #2，PDF第 #3 页}\par\vspace{2pt}}
+\begin{document}
+\begin{center}
+{\small\bfseries\color{inkblue}USA Mathematical Talent Search}\\[2pt]
+{\huge\bfseries 2026年美国数学人才搜索}\\[5pt]
+{\Large 第38学年第一、二轮全10题中文译录}\\[7pt]
+{\color{slate}原卷逐页复核 · 原题编号与公式 · TikZ矢量图 · 不附答案}
+\end{center}
+\rule{\linewidth}{0.8pt}\vspace{5pt}
+\textbf{赛事与时间：}USAMTS 第38学年（2026—2027）。第一轮截至2026年10月13日；第二轮截至2026年11月30日。两卷各5题，每题5分。\par
+\textbf{原始来源：}\url{https://files.usamts.org/Problems_38_1.pdf}（4页）；\url{https://files.usamts.org/Problems_38_2.pdf}（3页）。\par
+\textbf{权利状态：}两卷版权均标注 ©2026 Art of Problem Solving Initiative, Inc.，未找到授予中文译本公开再版的许可。本译录限私人学习与内部校对；不附解答，也不声称为主办方官方中文版本。\par
+\textbf{标注规则：}每道题保留原题编号、源卷PDF物理页；图形以TikZ重绘。原题中的示例及子问完整保留。
+\section*{\color{inkblue}第一轮｜Round 1}
+\qtitle{1/1/38}{Round 1}{2}
+在下面的每个方格内填入两个数字，组成一个两位数。允许前导零，例如一个方格可以写成\(01\)。填写时须同时满足：
+\begin{enumerate}[label=\arabic*.]
+\item 每一行、每一列中，数字\(0,1,\ldots,9\)各恰好出现一次；所有方格中的两位数互不相同。
+\item 一个两位数为素数，当且仅当它所在的方格画有圆圈。
+\item 方格内预先给出的数字必须是该两位数的其中一位。例如某格已给出\(8\)，该格可以填\(18\)或\(81\)。
+\item 每行或每列外侧给出的数，是该行或该列的五个两位数之和的个位数字。
+\end{enumerate}
+题目存在唯一解，但不要求证明答案的唯一性；只须找到一个满足全部条件的填写方案。本题允许只给答案而不附论证；USAMTS的其他题目则要求完整证明。
+\begin{center}
+\begin{tikzpicture}[scale=0.92, every node/.style={font=\small}]
+\draw[very thick] (0,0) rectangle (5,5);
+\foreach \x in {1,2,3,4}{\draw (\x,0)--(\x,5);\draw (0,\x)--(5,\x);}
+% row 1 (top) to row 5 (bottom): preprinted digits
+\foreach \x/\y/\lab in {3.5/4.5/1,4.5/4.5/5,0.5/3.5/6,1.5/3.5/1,3.5/3.5/3,4.5/3.5/2,0.5/2.5/2,3.5/2.5/0,4.5/2.5/1,0.5/1.5/4,0.5/0.5/9,1.5/0.5/4,3.5/0.5/8}{\node at (\x,\y){\lab};}
+% circles including blank circles
+\foreach \x/\y in {3.5/4.5,0.5/3.5,1.5/3.5,3.5/3.5,0.5/2.5,2.5/1.5,4.5/0.5}{\draw[thick] (\x,\y) circle[radius=.37];}
+% row totals and column totals
+\foreach \y/\n in {4.5/5,3.5/4,2.5/2,1.5/3,0.5/8}{\node[right] at (5.28,\y){\n};}
+\foreach \x/\n in {0.5/7,1.5/4,3.5/6}{\node[below] at (\x,-.27){\n};}
+\end{tikzpicture}
+\end{center}
+\qtitle{2/1/38}{Round 1}{3}
+爱丽丝和鲍勃从整数\(1\)开始，同时依次写下连续的正整数。他们写数的速度相同，即对每个\(n\ge1\)，爱丽丝写下第\(n\)个数的时刻恰好也是鲍勃写下第\(n\)个数的时刻。
+
+爱丽丝使用一种称为\emph{卡克托维奇}（Kaktovic）的二十进制记数法，数字的写法依次为
+\[
+1,2,\ldots,19,\; 1\,0,\;1\,1,\ldots,19\,19,\ldots.
+\]
+鲍勃使用没有零位的二十六进制电子表格列标记：
+\[
+A,B,C,\ldots,Z,\;AA,AB,\ldots,ZZ,\ldots.
+\]
+当两人同时写出的数在\emph{各自所用记数法下}具有相同的位数时，他们就得到一个“\(20\text{--}26\)分点”（\(20\text{--}26\)-point）。
+\begin{enumerate}[label=\arabic*.]
+\item 两人各写出\(2026\)个数以后，共获得多少个\(20\text{--}26\)分点？
+\item 证明：两人总共只能得到有限个这样的分点；并求出最大的正整数\(n\)，使两人各自写下的第\(n\)个数能够得到一个分点。
+\end{enumerate}
+\qtitle{3/1/38}{Round 1}{3}
+一列无限多的睡莲叶片从左到右依次编号为\(0,1,2,\ldots\)。一只青蛙起初位于编号为\(0\)的叶片上。存在一组固定概率\(q_1,q_2,q_3,\ldots\)，使得每次青蛙向右跳过\(n\)个叶片位置的概率为\(q_n\)。已知\(q_1+q_2+q_3+\cdots=1\)，故青蛙每次都向右跳。
+
+已知青蛙落在任意编号为正整数\(n\)的叶片上的概率都是同一个常数\(p\)。
+\begin{enumerate}[label=\arabic*.]
+\item 用\(p\)表示\(q_n\)。
+\item 求青蛙第一次落在编号为\(n\)的叶片上或越过该叶片所需跳跃次数的期望值。
+\end{enumerate}
+\qtitle{4/1/38}{Round 1}{3}
+如图，半径分别为\(a\)和\(b\)的两个半圆内接于一个半径为\(r\)的半圆。证明\(a+b=r\)。
+\begin{center}
+\begin{tikzpicture}[scale=.62]
+% schematic three semicircles: exact curvilinear relationships are not metrically specified by source
+\draw[thick] (0,0) arc[start angle=180,end angle=0,radius=3.5];
+\draw[thick] (0,0)--(7,0);
+\draw (0,0) .. controls (0,1.55) and (1.1,2.0) .. (2.4,1.5) .. controls (3.65,0.85) and (5.6,0.3) .. (6.6,0);
+\draw (0.55,0) .. controls (1.7,1.2) and (3.2,2.7) .. (4.6,2.9) .. controls (6.2,3) and (6.65,1.3) .. (6.6,0);
+\end{tikzpicture}
+\end{center}
+{\footnotesize\color{warm}排版注：上图为对照原PDF的弧线结构示意重绘；原卷没有标出弧的半径和圆心位置，因此不从示意图读取额外几何约束。}
+\qtitle{5/1/38}{Round 1}{4}
+设\(n\ge3\)为正整数。在一个圆周上标出\(n\)个彼此可区分的点，每个点都标有一个正整数。所有\(n\)个标记数的和为\(2n+3\)，并且不存在一段圆弧，使位于该圆弧上的标记点的数字之和恰为\(n+1\)。问：用\(n\)表示，满足条件的标记方法有多少种？由于各点可区分，旋转或反射得到的排列也视为不同。
+
+例如，取\(n=3\)时，可以依次标上\(7,1,1\)。这时各段圆弧对应的数字之和可以是\(0,1,2,7,8,9\)。
+\vspace{8pt}\section*{\color{inkblue}第二轮｜Round 2}
+\qtitle{1/2/38}{Round 2}{2}
+在下图每个圆圈中填入\(1\)至\(9\)中的一个数字，要求每一行及每条对角线上的数字均不重复。每个小三角形内预先写出的数字等于该三角形三个顶点圆圈中数字的\emph{最小公倍数}。
+
+题目有唯一解，但不要求证明唯一性，只须找到一个满足全部条件的填法。本题与第一轮第1题一样，允许只给答案而不附论证；其他题目均须提供完整证明。
+\begin{center}
+\begin{tikzpicture}[scale=1.20]
+\def\dx{0.86}\def\dy{0.75}
+\foreach \r in {1,...,8}{
+  \foreach \c in {1,...,\r}{
+    \pgfmathsetmacro{\x}{(\c-(\r+1)/2)*\dx}
+    \pgfmathsetmacro{\y}{(8-\r)*\dy}
+    \coordinate (P\r-\c) at (\x,\y);
+  }
+}
+% draw triangular lattice
+\foreach \r in {1,...,7}{
+ \pgfmathtruncatemacro{\rp}{\r+1}
+ \foreach \c in {1,...,\r}{
+  \pgfmathtruncatemacro{\cp}{\c+1}
+  \draw[thin,gray] (P\r-\c)--(P\rp-\c);
+  \draw[thin,gray] (P\r-\c)--(P\rp-\cp);
+ }
+}
+\foreach \r in {2,...,8}{
+ \pgfmathtruncatemacro{\prev}{\r-1}
+ \foreach \c in {1,...,\prev}{
+  \pgfmathtruncatemacro{\cp}{\c+1}
+  \draw[thin,gray] (P\r-\c)--(P\r-\cp);
+ }
+}
+% triangular given LCMs, (r,c) indexes upward small triangles with r top vertex
+\foreach \r/\c/\value in {3/1/36,3/2/8,3/3/18,4/2/42,4/3/12,5/1/8,5/3/30,6/6/42,7/1/21,7/2/24,7/3/18,7/4/30,7/6/18,7/7/45}{
+ \pgfmathtruncatemacro{\rp}{\r+1}
+ \pgfmathtruncatemacro{\cp}{\c+1}
+ \node[font=\tiny,fill=white,inner sep=0.5pt] at ($(P\r-\c)!.665!($(P\rp-\c)!0.5!(P\rp-\cp)$)$) {\value};
+}
+% down-pointing triangles labels at centroids
+\node[font=\tiny,fill=white,inner sep=0.5pt] at (0.43,3.50) {24};
+\node[font=\tiny,fill=white,inner sep=0.5pt] at (1.72,1.25) {42};
+% 8-row circles, draw on top of all connections
+\foreach \r in {1,...,8}{
+  \foreach \c in {1,...,\r}{
+    \draw[fill=white,thick] (P\r-\c) circle[radius=.28];
+  }
+}
+\end{tikzpicture}
+\end{center}
+\qtitle{2/2/38}{Round 2}{3}
+设\(S\)是一个只含字母\(A\)和\(B\)的字符串。允许执行以下操作：
+\begin{enumerate}[label=\roman*.]
+\item 改变\(S\)的最后一个字母（\(A\)改成\(B\)，或\(B\)改成\(A\)）。
+\item 若\(S\)的末尾子串形如\(XABBB\cdots B\)，即末尾是一个字母\(X\)，后面紧跟恰好一个\(A\)，再后面是若干个\(B\)（也可以没有\(B\)），则可以把这个\(X\)从\(A\)改成\(B\)，或从\(B\)改成\(A\)。
+\end{enumerate}
+例如，可以把\(AABB\)变成\(AABA\)或\(BABB\)；也可以把\(BBAAA\)变成\(BBAAB\)或\(BBABA\)。
+
+求把由\(10\)个\(A\)组成的字符串变成由\(10\)个\(B\)组成的字符串所需的\emph{最少操作次数}，并给出证明。
+\qtitle{3/2/38}{Round 2}{3}
+给定正整数\(N\)，把它写成阶乘进制表示（省去\(0!\)位）：
+\[
+N=a_m m!+a_{m-1}(m-1)!+\cdots+a_2\,2!+a_1\,1!,
+\qquad 0\le a_i\le i,\quad a_m\ne0,
+\]
+其中各\(a_i\)都是整数。定义\(f(N)=a_m a_{m-1}\cdots a_1\)，这里右端不是乘积，而是\emph{按从左至右的顺序把阶乘进制各位数字拼接起来，再把拼接所得字符串按十进制读成整数}。
+
+例如，\(f(2)=10\)，\(f(3)=11\)，\(f(5)=21\)，\(f(7)=101\)。
+
+证明：存在无穷多个素数\(p\)，使得\(f(p)\)不是完全平方数。
+\qtitle{4/2/38}{Round 2}{3}
+设\(\omega\)是一个圆，\(P\)是平面上的一个点。求所有满足如下条件的点\(Q\)的集合：存在圆\(\omega\)上的两点\(A,B\)，使\(\angle APB=90^\circ\)，并且从\(P\)向直线\(AB\)所作垂线的垂足恰为\(Q\)。
+\qtitle{5/2/38}{Round 2}{3}
+对每个整数\(n\ge2\)，令
+\[
+A_n=\prod_{k=1}^{\infty}\left(0.\underbrace{99\cdots9}_{n^k\text{位数字}}\,\underbrace{00\cdots01}_{n^k\text{位数字}}\right).
+\]
+也就是说，乘积的第\(k\)个因子是一个十进制小数：小数点后先是连续\(n^k\)个数字\(9\)，然后是一个长度为\(n^k\)、末位为\(1\)且其余位均为\(0\)的数字串；乘积从\(k=1\)依次进行。证明：\(A_2\)和\(A_3\)是有理数，而对所有\(n\ge4\)，\(A_n\)都是无理数。
+
+\vspace{6pt}\rule{\linewidth}{.4pt}
+{\small\color{slate}注：题号格式为“题号/轮次/学年编号”；上述全部为中文题干和原图的矢量重绘，不包含答案。官方原卷并未提供任何中文公版授权。}
+\end{document}
