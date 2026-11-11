@@ -1,3 +1,11 @@
+## 2026-11-11 · 2026 B卷来源可达性复核及CI门禁、纯试题页眉修复
+
+起点main=2d9145b77d239f50a7960dc06ebb16eccf85289e，实时正式索引900（1981—2021年734，2022—2026年166），180预设题位已录166，B卷待14道（01—11/13—15）。B一试PDF资源 https://www.dimhok.com/upload/wenku/6aaad0f29f5a5.pdf 目前通过网页工具无法读取，容器DNS也无法下载；文件目录 https://www.dimhok.com/home/wenku/file/id/5c2470a379f113b3e2f4cb940b7740c9 仅证明PDF存在。B二试 https://m.21cnjy.com/H/26573810.shtml 的预览数学符号部分丢失、完整页须下载；新浪B卷图 https://www.sina.cn/news/detail/5344228814360909.html 对图像直链返回403。未把旧年份B卷、2026 A卷、预赛卷、模拟卷或不可靠的OCR猜测写入正式题干，本次新增0题；B12仍保留独立数学条件与原图点位待终校风险。2022 B1实际题量未核定，绝不强定15。
+
+已审阅scripts/check_questions_only.py、scripts/check_external_sources.py、data/external-source-aliases-2022-2026.csv及现有.github/workflows/build.yml。确证工作流仅调用前一个脚本，后一个包含卷别/主备用来源/题位状态/批次对齐的校验未执行；本轮在工作流添加第二脚本的独立步骤，顺序在XeLaTeX前。另tex/style.tex现用“严格解析”PDF元数据与页眉，与用户纯试题要求不符；已更正为“历届纯试题”而未删除供其它LaTeX入口可能复用的rssolution样式定义，避免意外破坏历史源码。这是CI覆盖及显示元数据实质修复，但不代表构建通过。
+
+最近GitHub Actions在实际runner分配前即返回failure，runner_id=0且steps=[]，没有获得包含Python或XeLaTeX执行步骤的成功或失败日志。本次提交后应再次读取远端main及Actions，如仍为该状态，则明确列为基础设施层阻碍，不能称CI或PDF已通过。后续仍以2026 B卷可靠逐页原卷为录入优先；最后14题完成且来源/使用依据符合要求后自动进入1981—2026全量严格质检。
+
 ## 2026-11-11 · B卷几何题B12交叉核对与严格风险登记
 
 实际起点main=d521c120d3fc0e0b4f8ee5a3b75257731fb80ab1，全书899、历史734、扩充165/180。来自程国根对2026年B卷加试几何首题的独立完整数学叙述 https://www.encifanggen.com/article/h_605d9b3d38946d60 与2026 B卷加试扫描文件 https://m.21cnjy.com/H/26573810.shtml 公开预览的题号、圆/直径/中点/垂线/切线结构交叉核对：半径1圆O、PR直径、H为PO中点、T在OR且TR=1/3，Q,S在圆周且TQ⊥PR,RS=TQ，M,N在PS且OM∥TN∥RS，K在圆且PK=PM，P处切线PL=MN，C在RK且RC=RH，D在RL且CD∥KL，求证RD=√(355/113)。与原卷高分辨率圆弧方位仍未完成逐线终校，不将第二来源含解答的文字整段复制进仓库，只保存独立中文数学条件，附独立TikZ示意并标 secondary_math_text_crosschecked_scan_preview_figure_final_pending。其他14个预设B卷题位未得到可靠完整原卷公式仍为not_transcribed，2022 B1实际题数另待核。索引更新为900=734+166，预设180中166已录，余14；实际编译及Actions未通过不宣称PDF成功。

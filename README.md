@@ -1,6 +1,12 @@
 # 三千弱水 · 高中数学竞赛 LaTeX 资料库
 
-整理全国高中数学联赛和高中数学竞赛的**原题、严格解析、来源索引与质检勘误**。以 XeLaTeX 排版，检测到 `elegantbook.cls` 时使用 ElegantBook，否则回退至 `ctexbook` 兼容排版。数学公式统一使用 LaTeX，较简单的插图由 TikZ 绘制。
+本仓库的 `main-questions.tex` 为**全国高中数学联赛纯试题汇编**：只载入原题数学条件、来源索引与质检勘误，**不附答案或解析**。以 XeLaTeX 排版，检测到 `elegantbook.cls` 时使用 ElegantBook，否则回退至 `ctexbook` 兼容排版。数学公式统一使用 LaTeX，较简单的插图由 TikZ 绘制。
+
+## 2026-11-11：CI增加独立来源全表检查，纯试题PDF标识更正
+
+本次修复 [GitHub Actions工作流](.github/workflows/build.yml) 的实际遗漏：原流程只执行 `scripts/check_questions_only.py`，未执行已存在的 `scripts/check_external_sources.py`，因此2022—2026年卷别、10组备用来源URL、180个题位状态和外部来源索引未进入CI门禁。现将独立来源检查放在XeLaTeX构建前，两种校验均通过才允许继续构建。同步更正 `tex/style.tex` 中错误标示“严格解析”的页眉与PDF元数据，改成“历届纯试题”。
+
+当前新增试题 **0题**；最新正式索引仍为 **900题**，历史734、近五年166/180、待14（仅2026 B卷一试01—11和加试13—15）。2022 B1仍未确定真实原卷题量。B卷[一试PDF目录](https://www.dimhok.com/home/wenku/file/id/5c2470a379f113b3e2f4cb940b7740c9)仍需可逐页获取的高清原题，[二试B卷扫描资料](https://m.21cnjy.com/H/26573810.shtml)仅有不完整在线预览。**GitHub Actions此前运行runner_id=0、steps=[]即失败，绝不能宣称这些新步骤已实际执行，或称XeLaTeX/PDF已通过。** 其余历史进度为快照。
 
 ## 2026-11-11：2026 B卷加试第12题入库（最新实时基线）
 
