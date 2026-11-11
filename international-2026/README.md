@@ -33,6 +33,12 @@
 
 最新50套可核查进度：[`tracking/round121_50sets_progress.csv`](tracking/round121_50sets_progress.csv)；新增槽位路径记录：[`tracking/round121_status_readme.md`](tracking/round121_status_readme.md)。严格完成数仍为 **3/50**。
 
+## 第122轮：TFJM² 几何与数学条件修正
+- 第2题图4：修正两处非精确共线节点及纵向连线的起点坐标，保留24节点/16直棒关系。
+- 第5题：按原印保留第1(b)问 \(\alpha\in[0,\pi/2]\)（全题总定义另为左开区间），图6用三角函数构造等步长路线与可行的30°示意锥。
+- 新增 `scripts/check_tfjm_round122.py`，新版 TFJM `build.sh` 在 XeLaTeX 前执行源码几何、源区间和50槽位校验；脚本存在不等于已执行构建或PDF逐页终审。
+- 质检数据见 `qa/round122_TFJM_targeted_QA.csv` 与 `audits/round122_TFJM_geometry_and_parameter_review.md`。最新表为 `tracking/round122_50sets_progress.csv`；严格认证仍是**3/50**。
+
 ## 编辑与构建
 各 `.tex` 是独立的 XeLaTeX 文档；使用含 `ctexart`、`Noto CJK`、`amsmath` 与 TikZ 的 TeX 环境，分别运行两遍 `xelatex -no-shell-escape 文件名.tex`，再人工检查 PDF 图形与页边界。不要声称未实际运行的构建通过。
  
