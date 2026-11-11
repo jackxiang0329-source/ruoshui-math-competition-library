@@ -117,7 +117,24 @@ $a_2-a_1\ge3$ 与 $a_3-a_2\ge3$，
 在 $AO'$ 上取一点 $P$，使得
 $\dfrac{AP}{PO'}=8$。
 求经过 $P$ 点且平行于底面的截面的面积。
-\par{\small\color{rsgray}原书的正三棱锥位置图见 S1 PDF 第25页。}
+\begin{center}
+\begin{tikzpicture}[scale=.73,line join=round]
+% Exact 3D: A=(0,-2sqrt3,0), B=(-3,sqrt3,0), C=(3,sqrt3,0),
+% O=(0,0,0), S=(0,0,3), foot O'=(0,sqrt3/4,9/4).
+% Oblique drawing projection (x,y,z)->(x+y/8,z+y/4).
+\coordinate (A) at ({-sqrt(3)/4},{-sqrt(3)/2});
+\coordinate (B) at ({-3+sqrt(3)/8},{sqrt(3)/4});
+\coordinate (C) at ({3+sqrt(3)/8},{sqrt(3)/4});
+\coordinate (O) at (0,0); \coordinate (S) at (0,3);
+\coordinate (Op) at ({sqrt(3)/32},{9/4+sqrt(3)/16});
+\coordinate (P) at ($(A)!8/9!(Op)$);
+\draw[thick] (S)--(B)--(A)--(C)--(S) (B)--(C);
+\draw[dashed] (A)--(Op) (S)--(O) (O)--(B) (O)--(C);
+\foreach \pt/\where/\nm in {S/above/S,A/below/A,B/left/B,C/right/C,O/below left/O,Op/right/{O'},P/left/P}{
+ \fill (\pt) circle (1.35pt) node[\where,inner sep=1.5pt] {$\nm$};}
+\end{tikzpicture}
+\end{center}
+\par{\footnotesize\color{rsgray}据S1第25页独立重绘：示例三维坐标严格满足底边长6、高3、$AO'\perp(SBC)$及$AP:PO'=8:1$。示例坐标非附加题设；整册PDF与图形终校待完成。}
 \end{rsproblem}
 \begin{rsproblem}{1989-15}
 已知对任意 $n\in\mathbb N$，有 $a_n>0$，且

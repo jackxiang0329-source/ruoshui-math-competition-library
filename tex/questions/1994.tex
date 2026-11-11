@@ -139,7 +139,25 @@ $\angle A$ 的外角平分线交圆 $O$ 于 $E$。
 \item $IO=AE$；
 \item $2R<IO+IA+IC<(1+\sqrt2)R$。
 \end{enumerate}
-\par{\footnotesize\color{rsgray}原图见 S1 PDF 第38页；涉及顶点及外角平分线，图形待按源页核对重绘。}
+\begin{center}
+\begin{tikzpicture}[scale=.9,line join=round]
+% A=60 deg, B=210 deg, C=300 deg: angles A=45,B=60,C=75 deg.
+% E=75 deg is exterior-angle bisector's second circle intersection.
+\pgfmathsetmacro{\wwa}{sqrt(2)}
+\pgfmathsetmacro{\wwb}{sqrt(3)}
+\pgfmathsetmacro{\wwc}{sqrt(2+sqrt(3))}
+\pgfmathsetmacro{\xxi}{2.35*(\wwa*cos(60)+\wwb*cos(210)+\wwc*cos(300))/(\wwa+\wwb+\wwc)}
+\pgfmathsetmacro{\yyi}{2.35*(\wwa*sin(60)+\wwb*sin(210)+\wwc*sin(300))/(\wwa+\wwb+\wwc)}
+\coordinate (O) at (0,0); \coordinate (A) at (60:2.35);
+\coordinate (B) at (210:2.35); \coordinate (C) at (300:2.35);
+\coordinate (E) at (75:2.35); \coordinate (I) at (\xxi,\yyi);
+\draw[thick] (O) circle (2.35); \draw[thick] (A)--(B)--(C)--cycle;
+\draw (A)--(E) (O)--(I);
+\foreach \pt/\where in {A/above right,B/below left,C/below right,E/above left,I/left,O/above left}{
+ \fill (\pt) circle (1.3pt) node[\where,inner sep=1.6pt] {$\pt$};}
+\end{tikzpicture}
+\end{center}
+\par{\footnotesize\color{rsgray}依据S1第38页独立可编辑示意，例取$\angle A=45^\circ,\angle B=60^\circ,\angle C=75^\circ$，$E$为$A$外角平分线与外接圆的第二交点；$I$用边长加权构造为内心。具体角度仅为示意，非原题追加条件。整册PDF待验。}
 \end{rsproblem}
 \begin{rsproblem}{1994-16}
 给定平面上的点集 $P=\{P_1,P_2,\ldots,P_{1994}\}$，

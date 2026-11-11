@@ -187,7 +187,22 @@ $\triangle A_4A_1A_2$、
 $\triangle A_1A_2A_3$ 的垂心。
 求证：$H_1,H_2,H_3,H_4$ 四点在同一个圆周上，
 并定出该圆的圆心位置。
-\par{\small\color{rsgray}原图见 S1 PDF 第33页。}
+\begin{center}
+\begin{tikzpicture}[scale=.9,line join=round]
+\coordinate (O) at (0,0); \coordinate (Aone) at (60:2.45);
+\coordinate (Atwo) at (130:2.45); \coordinate (Athree) at (215:2.45);
+\coordinate (Afour) at (330:2.45);
+% Orthocenter H1 of inscribed triangle A2 A3 A4 = vector sum.
+\coordinate (Hone) at ($(Atwo)+(Athree)+(Afour)$);
+\draw[thick] (O) circle (2.45);
+\draw[thick] (Aone)--(Atwo)--(Athree)--(Afour)--cycle;
+\draw (Atwo)--(Afour) (Aone)--(Athree);
+\draw[dashed] (Atwo)--(Hone) (Hone)--(Afour);
+\foreach \pt/\where/\nm in {Aone/above right/{A_1},Atwo/above left/{A_2},Athree/below left/{A_3},Afour/below right/{A_4},Hone/below/{H_1},O/above/O}{
+ \fill (\pt) circle (1.2pt) node[\where,inner sep=1.5pt] {$\nm$};}
+\end{tikzpicture}
+\end{center}
+\par{\footnotesize\color{rsgray}据S1第33页圆内接四边形独立重绘；$H_1$按三角形$A_2A_3A_4$垂心的精确向量关系构造。图示样例非额外条件，其他垂心的证明及整册PDF终校仍待完成。}
 \end{rsproblem}
 \begin{rsproblem}{1992-17}
 设集合 $S_n=\{1,2,\ldots,n\}$。

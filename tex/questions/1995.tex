@@ -153,7 +153,32 @@ $\theta$ 为参数。
 交 $AB$ 于 $M$，交 $BC$ 于 $N$，
 交 $CD$ 于 $P$，交 $DA$ 于 $Q$。
 求证：$MQ\parallel NP$。
-\par{\footnotesize\color{rsgray}菱形、内切圆及两条新切线的原图见 S1 PDF 第41页下方；几何点序需对图复核。}
+\begin{center}
+\begin{tikzpicture}[scale=.72,line join=round]
+% Rhombus A=(0,a), B=(-b,0), C=(0,-a), D=(b,0), a=2.6,b=3.5.
+% Inradius r=ab/sqrt(a^2+b^2); E F G H are exact contact points.
+\pgfmathsetmacro{\ra}{2.6} \pgfmathsetmacro{\rb}{3.5}
+\pgfmathsetmacro{\rr}{\ra*\rb/sqrt(\ra*\ra+\rb*\rb)}
+\pgfmathsetmacro{\uu}{\ra*\ra*\rb/(\ra*\ra+\rb*\rb)}
+\pgfmathsetmacro{\vv}{\ra*\rb*\rb/(\ra*\ra+\rb*\rb)}
+\pgfmathsetmacro{\mm}{\ra*(1-\rr/\rb)}
+\coordinate (O) at (0,0); \coordinate (A) at (0,\ra);
+\coordinate (B) at (-\rb,0); \coordinate (C) at (0,-\ra);
+\coordinate (D) at (\rb,0);
+\coordinate (E) at (-\uu,\vv); \coordinate (F) at (-\uu,-\vv);
+\coordinate (G) at (\uu,-\vv); \coordinate (H) at (\uu,\vv);
+% Two valid example tangents at midpoints of arcs EF and GH.
+\coordinate (M) at (-\rr,\mm); \coordinate (N) at (-\rr,-\mm);
+\coordinate (P) at (\rr,-\mm); \coordinate (Q) at (\rr,\mm);
+\draw[thick] (A)--(B)--(C)--(D)--cycle;
+\draw[thick] (O) circle (\rr);
+\draw[thick] (M)--(N) (P)--(Q);
+\draw[dashed] (M)--(Q) (N)--(P);
+\foreach \pt/\where in {A/above,B/left,C/below,D/right,E/above left,F/below left,G/below right,H/above right,M/left,N/left,P/right,Q/right,O/below}{
+ \fill (\pt) circle (1pt) node[\where,inner sep=1.5pt] {$\pt$};}
+\end{tikzpicture}
+\end{center}
+\par{\footnotesize\color{rsgray}对照S1第41页独立重绘，菱形内切圆与四处切点均由同一坐标与半径严格构造，新增两条切线示意选取弧中点，未限制原题允许的其他切点；整册原图/成品PDF终校待办。}
 \end{rsproblem}
 \begin{rsproblem}{1995-16}
 将平面上的每个点都以红、蓝两色之一着色。

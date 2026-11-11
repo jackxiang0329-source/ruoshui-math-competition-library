@@ -123,7 +123,36 @@ $b_{k+1}=a_k+b_k$（$k=1,2,\ldots$）。
 所在的三条直线都相切，$E,F,G,H$ 为切点，
 并且 $EG,FH$ 的延长线交于 $P$ 点。
 求证：直线 $PA$ 与 $BC$ 垂直。
-\par{\footnotesize\color{rsgray}原图见 S1 PDF 第43页，外切圆与切点的位置、点序待精确重绘。}
+\begin{center}
+\begin{tikzpicture}[scale=.55,line join=round]
+% Triangle A=(0,2.3), B=(-3.5,0), C=(1,0).
+% O1 is excenter opposite C; O2 is excenter opposite B.
+\pgfmathsetmacro{\alen}{4.5}
+\pgfmathsetmacro{\blen}{sqrt(1+2.3*2.3)}
+\pgfmathsetmacro{\clen}{sqrt(3.5*3.5+2.3*2.3)}
+\pgfmathsetmacro{\oxone}{(-3.5*\blen-\clen)/(\alen+\blen-\clen)}
+\pgfmathsetmacro{\ryone}{(2.3*\alen)/(\alen+\blen-\clen)}
+\pgfmathsetmacro{\oxtwo}{(3.5*\blen+\clen)/(\alen-\blen+\clen)}
+\pgfmathsetmacro{\rytwo}{(2.3*\alen)/(\alen-\blen+\clen)}
+\coordinate (A) at (0,2.3); \coordinate (B) at (-3.5,0); \coordinate (C) at (1,0);
+\coordinate (Oone) at (\oxone,\ryone); \coordinate (Otwo) at (\oxtwo,\rytwo);
+\coordinate (E) at (\oxone,0); \coordinate (F) at (\oxtwo,0);
+\coordinate (G) at ($(A)!(Oone)!(C)$);
+\coordinate (H) at ($(A)!(Otwo)!(B)$);
+% Intersection of EG with x=0; algebra also yields H,F,P collinear.
+\pgfmathsetmacro{\ttg}{(\oxone-2.3*(\ryone-2.3))/(1+2.3*2.3)}
+\pgfmathsetmacro{\gy}{2.3*(1-\ttg)}
+\pgfmathsetmacro{\ppy}{(-\oxone)*\gy/(\ttg-\oxone)}
+\coordinate (P) at (0,\ppy);
+\draw[thick] (Oone) circle (\ryone) (Otwo) circle (\rytwo);
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw[thick] (E)--(P)--(F);
+\draw[dashed] (P)--(0,0);
+\foreach \pt/\where/\nm in {A/right/A,B/below/B,C/below/C,E/below/E,F/below/F,G/above right/G,H/above left/H,P/above/P,Oone/left/{O_1},Otwo/right/{O_2}}{
+ \fill (\pt) circle (1.5pt) node[\where,inner sep=1.5pt] {$\nm$};}
+\end{tikzpicture}
+\end{center}
+\par{\footnotesize\color{rsgray}依据S1第43页独立绘制：两旁切圆分别取三角形关于$C$及$B$的旁心圆，$E,F,G,H$均为严格垂足切点，$P=EG\cap FH$；所示坐标满足$PA\perp BC$。示例不代替原题证明及整册PDF终审。}
 \end{rsproblem}
 \begin{rsproblem}{1996-16}
 有 $n$（$n\ge6$）个人聚会。已知：
