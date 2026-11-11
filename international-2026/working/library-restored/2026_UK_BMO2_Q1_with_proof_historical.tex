@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper,UTF8,fontset=none]{ctexart}
+\usepackage[margin=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,fancyhdr,hyperref,microtype}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setmainfont{Liberation Serif}
+\definecolor{navy}{HTML}{173A54}
+\hypersetup{colorlinks=true,urlcolor=navy}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 2026 全球高中数学竞赛}\fancyhead[R]{\small BMO2 2026 · 单题译解}\fancyfoot[C]{\thepage}
+\setlength{\parindent}{2em}\setlength{\parskip}{5pt}\linespread{1.10}
+\begin{document}
+\begin{center}
+{\sffamily\Large\bfseries\color{navy}2026 英国数学奥林匹克 BMO2}\par\vspace{1mm}
+{\large 第 1 题 · 完整中文题干与独立证明}\par\vspace{2mm}
+\rule{.92\linewidth}{.6pt}
+\end{center}
+\noindent\textbf{试卷：}British Mathematical Olympiad Round 2，2026 年 1 月 21 日。此文件只涉及\textbf{一题}，不代表整卷已完成。
+
+\section*{一、中文题目}
+对于任意两个正整数 $m,n$，分别用 $L(m,n)$、$H(m,n)$ 表示它们的\textbf{最小公倍数}与\textbf{最大公约数}。
+
+给定一个素数 $p>3$，记 $k$ 为满足
+\[
+L(m,n)+H(m,n)=p^4
+\]
+的正整数\textbf{有序对} $(m,n)$ 的个数。
+
+当 $p$ 在所有大于 $3$ 的素数中取值时，求 $k$ 可能达到的\textbf{最小值}。
+
+\section*{二、独立严格解答}
+\noindent\textbf{结论：}\boxed{18}。
+
+\paragraph{第一步：化为互素因子的分配。}
+设 $d=\gcd(m,n)$，写成
+\[m=da,\qquad n=db,\qquad \gcd(a,b)=1.\]
+因为 $\operatorname{lcm}(m,n)=dab$，原方程化为
+\[d(ab+1)=p^4.\]
+由于 $d$ 是 $p^4$ 的正因子，必为 $d=p^j$，其中 $0\le j\le 4$。若 $j=4$，则 $ab+1=1$，与 $a,b\ge 1$ 矛盾。所以 $0\le j\le 3$，并且
+\[ab=p^{4-j}-1.\]
+
+令 $\omega(t)$ 表示正整数 $t$ 的\emph{不同素因子个数}。由 $\gcd(a,b)=1$，在固定乘积 $ab=t$ 时，$t$ 的每个素数幂因子须完整地分配给 $a$ 或 $b$；各个不同素因子有两种归属选择。因此，正整数\textbf{有序对} $(a,b)$ 的个数为 $2^{\omega(t)}$。故
+\[
+\boxed{k(p)=\sum_{r=1}^{4}2^{\omega(p^r-1)}}.\tag{1}
+\]
+
+\paragraph{第二步：证明统一下界。}
+因为 $p>3$ 是奇素数，逐项考察式 (1)：
+\begin{itemize}
+\item $p-1\ge 4$，必有素因子 $2$，故 $2^{\omega(p-1)}\ge 2$。
+\item $p^2-1$ 同时被 $8$ 和 $3$ 整除（奇数平方模 $8$ 余 $1$，且 $p\not\equiv0\pmod3$）。所以它至少有不同素因子 $2,3$，贡献不小于 $4$。
+\item $p^3-1=(p-1)(p^2+p+1)$。其中 $p-1$ 为偶数，$p^2+p+1>1$ 为奇数，后者必有奇素因子。因此至少含两种不同素因子，贡献不小于 $4$。
+\item $p^4-1=(p^2-1)(p^2+1)$。前一因子含 $2,3$。后一因子满足 $p^2+1\equiv2\pmod8$，且 $p^2+1>2$，所以含一个奇素因子 $q$；又 $p^2+1\equiv2\pmod3$，故 $q\ne3$。于是 $p^4-1$ 至少含 $2,3,q$ 三种不同素因子，贡献不小于 $8$。
+\end{itemize}
+因此对一切素数 $p>3$，
+\[k(p)\ge 2+4+4+8=18.\]
+
+\paragraph{第三步：给出达到下界的例子。}
+取 $p=5$。直接分解：
+\[
+\begin{aligned}
+5-1&=2^2, &5^2-1&=2^3\cdot3,\\
+5^3-1&=2^2\cdot31, &5^4-1&=2^4\cdot3\cdot13.
+\end{aligned}
+\]
+对应的不同素因子数分别为 $1,2,2,3$，故
+\[k(5)=2^1+2^2+2^2+2^3=18.\]
+与统一下界相同。于是所求的最小值确为 $\boxed{18}$。\hfill $\square$
+
+\section*{三、质检记录}
+\begin{itemize}
+\item 已核实 ``ordered pairs'' 为\textbf{有序对}；不能将 $(m,n)$ 与 $(n,m)$ 合并。
+\item 已核实 $p>3$ 为\textbf{素数}，不是任意正整数。
+\item $j=4$ 的情形因 $ab=0$ 不合法而排除，没有漏算。
+\item 证明下界时，每次使用的是\textbf{不同}素因子数量，素数幂次不增加分配选择数。
+\end{itemize}
+\noindent\textbf{原卷：}\href{https://bmos.ukmt.org.uk/home/bmo2-2026.pdf}{UKMT 2026 BMO2 官方 PDF，第 1 题}。
+\par\noindent\textbf{使用说明：}题目版权属于 UK Mathematics Trust。UKMT 的公开政策允许讨论单道题目及其解答；系统性使用整套试卷仍需取得许可：\href{https://bmos.ukmt.org.uk/home/usage.shtml}{Use of BMO material}。本文为独立中文译述与证明，非官方解答。
+\end{document}
