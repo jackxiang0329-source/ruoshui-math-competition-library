@@ -57,13 +57,16 @@ $mx^2+ny^2=1$（$m\ne0,\ n\ne0$）在同一坐标系中的示意图，它应是
  \draw[->,thin] (-1.55,0)--(1.6,0) node[right]{$x$};
  \draw[->,thin] (0,-1.35)--(0,1.5) node[above]{$y$};
  \draw[thick] (0,0) ellipse (1.28 and .68);
- \draw[thick] (0,0)..controls (-.22,.38) and (-.43,.9)..(-.85,1.15);
- \draw[thick] (0,0)..controls (-.22,-.38) and (-.43,-.9)..(-.85,-1.15);
+ % Exact shared parameterization: m=1/(1.28)^2, n=1/(.68)^2.
+ % The ellipse is (x/1.28)^2+(y/.68)^2=1 and the parabola
+ % is x=-1.28*(y/.68)^2; their intersections obey both equations.
+ \draw[thick,domain=-.85:.85,samples=70,smooth,variable=\t]
+  plot ({-1.28*(\t/.68)^2},{\t});
  \node[below left] at (0,0){$O$}; \node at (0,-1.85){(D)};
 \end{scope}
 \end{tikzpicture}
 \end{center}
-\par\noindent{\footnotesize\color{rsgray}四图按S1原书第15页原图独立重绘为可编辑TikZ：保留坐标轴、曲线开口、椭圆与双曲线类型、渐近线及四图标签；交点比例仍为示意，尚待原图终校及整册PDF验收。}
+\par\noindent{\footnotesize\color{rsgray}四图按S1原书第15页原图独立重绘为可编辑TikZ：保留坐标轴、曲线开口、椭圆与双曲线类型、渐近线及四图标签；其中(D)已改用同一组正系数所确定的椭圆及左开口抛物线精确方程，交点自动一致；其他三图比例仍为示意，尚待原图终校及整册PDF验收。}
 \end{rsproblem}
 \begin{rsproblem}{1985-05}
 设 $Z,W,\lambda$ 为复数，$|\lambda|\ne1$，关于 $Z$ 的方程
