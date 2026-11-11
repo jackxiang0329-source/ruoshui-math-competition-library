@@ -1,3 +1,7 @@
+## 2026-11-11 · B卷几何题B12交叉核对与严格风险登记
+
+实际起点main=d521c120d3fc0e0b4f8ee5a3b75257731fb80ab1，全书899、历史734、扩充165/180。来自程国根对2026年B卷加试几何首题的独立完整数学叙述 https://www.encifanggen.com/article/h_605d9b3d38946d60 与2026 B卷加试扫描文件 https://m.21cnjy.com/H/26573810.shtml 公开预览的题号、圆/直径/中点/垂线/切线结构交叉核对：半径1圆O、PR直径、H为PO中点、T在OR且TR=1/3，Q,S在圆周且TQ⊥PR,RS=TQ，M,N在PS且OM∥TN∥RS，K在圆且PK=PM，P处切线PL=MN，C在RK且RC=RH，D在RL且CD∥KL，求证RD=√(355/113)。与原卷高分辨率圆弧方位仍未完成逐线终校，不将第二来源含解答的文字整段复制进仓库，只保存独立中文数学条件，附独立TikZ示意并标 secondary_math_text_crosschecked_scan_preview_figure_final_pending。其他14个预设B卷题位未得到可靠完整原卷公式仍为not_transcribed，2022 B1实际题数另待核。索引更新为900=734+166，预设180中166已录，余14；实际编译及Actions未通过不宣称PDF成功。
+
 ## 2026-11-11 · B卷可靠原卷访问路径调查与57条来源别名/批次校验修复
 
 起点 main=34d1d67765a18b9dcf36950e69c798aff6062725，正式索引899题（历史734、近五年165），180个预设题位已录165、2026 B卷未录15/15。读取 README、tex/questions Git树、main-questions.tex、索引、题位表、来源表、sources、质检日志、独立脚本、Actions配置，并查找可逐页核实的2026 B卷原卷。
