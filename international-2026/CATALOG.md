@@ -1,0 +1,72 @@
+# 2026 全球高中数学竞赛 · 已录试题和终审总目录
+
+> **严格终审通过：4/50套**。**GitHub已有47份历史可编辑LaTeX文档**（部分重复、未认证或仅局部题）。**47份均有双遍XeLaTeX成功记录**。47是历史文件数，不等于47份不同的严格认证赛卷。
+
+## 4份严格终审整卷
+
+1. [NZMO 2026 第一轮（9题）](certified/NZMO/NZMO2026_R1_9questions.tex)
+2. [NZMO 2026 第二轮（5题）](certified/NZMO/NZMO2026_R2_5questions.tex)
+3. [ETEAM 2026 V1（9道研究大题）](certified/ETEAM/ETEAM2026_V1_9questions.tex)
+4. **[UMO 美国犹他数学奥林匹克2026（6题）](certified/UMO/UMO2026_6questions.tex)** · [主办方原卷](https://utahmath.org/doc/2026UtahMathOlympiad.pdf) · [独立质检](audits/round127_UMO2026_independent_final.md)
+
+## 47份历史LaTeX可编辑稿：按GitHub文件逐一列出
+
+以下文件为此前ChatGPT本地存档已迁入GitHub的原稿，含重叠题卷、工作版本和专题选题，**不都符合严格最终核验标准**。
+
+1. [2026_50_source_index_and_NZMO_14q_legacy.tex](working/library-restored/2026_50_source_index_and_NZMO_14q_legacy.tex) — NZMO rounds previously strict-certified; copies overlap；*待独立整卷终审*
+2. [2026_AIME_I_II_30q.tex](working/library-restored/2026_AIME_I_II_30q.tex) — AIME II appears in standalone and combined files；*待独立整卷终审*
+3. [2026_Additional_30q_study_draft.tex](working/library-restored/2026_Additional_30q_study_draft.tex) — Keep provenance and independent official-source/copyright check pending；*待独立整卷终审*
+4. [2026_CEMC_Euclid_10q.tex](working/library-restored/2026_CEMC_Euclid_10q.tex) — Euclid Galois Hypatia Pascal Cayley Fermat are distinct; figures require independent QA；*待独立整卷终审*
+5. [2026_CEMC_Galois_Hypatia_8q.tex](working/library-restored/2026_CEMC_Galois_Hypatia_8q.tex) — Euclid Galois Hypatia Pascal Cayley Fermat are distinct; figures require independent QA；*待独立整卷终审*
+6. [2026_CEMC_Pascal_Cayley_Fermat_75q_illustrated.tex](working/library-restored/2026_CEMC_Pascal_Cayley_Fermat_75q_illustrated.tex) — Euclid Galois Hypatia Pascal Cayley Fermat are distinct; figures require independent QA；*待独立整卷终审*
+7. [2026_CMO_CJMO_HMMT_6sets_50q.tex](working/library-restored/2026_CMO_CJMO_HMMT_6sets_50q.tex) — several versions/4 rounds/Guts; do not sum all question counts；*待独立整卷终审*
+8. [2026_COMIMa_22_training_problems.tex](working/library-restored/2026_COMIMa_22_training_problems.tex) — Keep provenance and independent official-source/copyright check pending；*待独立整卷终审*
+9. [2026_CTMC_Individual_Fryer_14q_from_zip.tex](working/library-restored/2026_CTMC_Individual_Fryer_14q_from_zip.tex) — team relay 34 plus individual/Fryer14 overlap CTMC44；*待独立整卷终审*
+10. [2026_CTMC_Individual_Team_Relay_44q.tex](working/library-restored/2026_CTMC_Individual_Team_Relay_44q.tex) — team relay 34 plus individual/Fryer14 overlap CTMC44；*待独立整卷终审*
+11. [2026_CTMC_Team_Relay_34q_historical_supplement.tex](working/library-restored/2026_CTMC_Team_Relay_34q_historical_supplement.tex) — team relay 34 plus individual/Fryer14 overlap CTMC44；*待独立整卷终审*
+12. [2026_CTMC_Team_Relay_34q_illustrated_from_zip.tex](working/library-restored/2026_CTMC_Team_Relay_34q_illustrated_from_zip.tex) — team relay 34 plus individual/Fryer14 overlap CTMC44；*待独立整卷终审*
+13. [2026_China_Iran_Training_35q.tex](working/library-restored/2026_China_Iran_Training_35q.tex) — Keep provenance and independent official-source/copyright check pending；*待独立整卷终审*
+14. [2026_FEMSSISA_G11_20q_draft.tex](working/library-restored/2026_FEMSSISA_G11_20q_draft.tex) — overlaps historic G10/G11/G12 42/44/52 alternatives；*待独立整卷终审*
+15. [2026_FEMSSISA_Grade10_20q_historical_full.tex](working/library-restored/2026_FEMSSISA_Grade10_20q_historical_full.tex) — overlaps historic G10/G11/G12 42/44/52 alternatives；*待独立整卷终审*
+16. [2026_FEMSSISA_Grades10_11_12_44_recheck_draft.tex](working/library-restored/2026_FEMSSISA_Grades10_11_12_44_recheck_draft.tex) — overlaps historic G10/G11/G12 42/44/52 alternatives；*待独立整卷终审*
+17. [2026_FEMSSISA_Grades10_11_12_52position_uncertified.tex](working/library-restored/2026_FEMSSISA_Grades10_11_12_52position_uncertified.tex) — overlaps historic G10/G11/G12 42/44/52 alternatives；*待独立整卷终审*
+18. [2026_FEMSSISA_threegrades_42q_historical_review.tex](working/library-restored/2026_FEMSSISA_threegrades_42q_historical_review.tex) — overlaps historic G10/G11/G12 42/44/52 alternatives；*待独立整卷终审*
+19. [2026_Five_Nations_Olympiad_30q.tex](working/library-restored/2026_Five_Nations_Olympiad_30q.tex) — Keep provenance and independent official-source/copyright check pending；*待独立整卷终审*
+20. [2026_France_District_Olympiad_2q_partial.tex](working/library-restored/2026_France_District_Olympiad_2q_partial.tex) — Keep provenance and independent official-source/copyright check pending；*待独立整卷终审*
+21. [2026_French_Olympiad_National_full_from_zip.tex](working/library-restored/2026_French_Olympiad_National_full_from_zip.tex) — Keep provenance and independent official-source/copyright check pending；*待独立整卷终审*
+22. [2026_Germany_BWM_Rounds1_2_8q.tex](working/library-restored/2026_Germany_BWM_Rounds1_2_8q.tex) — Keep provenance and independent official-source/copyright check pending；*待独立整卷终审*
+23. [2026_Global_8sets_33q.tex](working/library-restored/2026_Global_8sets_33q.tex) — Keep provenance and independent official-source/copyright check pending；*待独立整卷终审*
+24. [2026_HMMT_Feb_Four_Rounds_40q_alt_master.tex](working/library-restored/2026_HMMT_Feb_Four_Rounds_40q_alt_master.tex) — several versions/4 rounds/Guts; do not sum all question counts；*待独立整卷终审*
+25. [2026_HMMT_Guts_36q_draft.tex](working/library-restored/2026_HMMT_Guts_36q_draft.tex) — several versions/4 rounds/Guts; do not sum all question counts；*待独立整卷终审*
+26. [2026_HMMT_Guts_36q_earlier_revision.tex](working/library-restored/2026_HMMT_Guts_36q_earlier_revision.tex) — several versions/4 rounds/Guts; do not sum all question counts；*待独立整卷终审*
+27. [2026_Italy_Final_Q3_to_Q11_historical_patch.tex](working/library-restored/2026_Italy_Final_Q3_to_Q11_historical_patch.tex) — regional/individual/semifinal/final copies overlap；*待独立整卷终审*
+28. [2026_Italy_Individual_Semifinal_2papers_22q.tex](working/library-restored/2026_Italy_Individual_Semifinal_2papers_22q.tex) — regional/individual/semifinal/final copies overlap；*待独立整卷终审*
+29. [2026_Italy_Regional_9q_historical_partial.tex](working/library-restored/2026_Italy_Regional_9q_historical_partial.tex) — regional/individual/semifinal/final copies overlap；*待独立整卷终审*
+30. [2026_Italy_Team_Final_21q.tex](working/library-restored/2026_Italy_Team_Final_21q.tex) — regional/individual/semifinal/final copies overlap；*待独立整卷终审*
+31. [2026_Italy_US_55_positions_excerpt.tex](working/library-restored/2026_Italy_US_55_positions_excerpt.tex) — regional/individual/semifinal/final copies overlap；*待独立整卷终审*
+32. [2026_Japan_JMO_JGMO_UK_BMO2_14q_draft.tex](working/library-restored/2026_Japan_JMO_JGMO_UK_BMO2_14q_draft.tex) — Japanese and British fragments overlap partial mixed volumes；*待独立整卷终审*
+33. [2026_Japan_UK_4q_historical_fragment.tex](working/library-restored/2026_Japan_UK_4q_historical_fragment.tex) — Keep provenance and independent official-source/copyright check pending；*待独立整卷终审*
+34. [2026_Lehigh_25q.tex](working/library-restored/2026_Lehigh_25q.tex) — Keep provenance and independent official-source/copyright check pending；*待独立整卷终审*
+35. [2026_Mexico_OMM_Grades3_4_30q_QA_draft.tex](working/library-restored/2026_Mexico_OMM_Grades3_4_30q_QA_draft.tex) — Keep provenance and independent official-source/copyright check pending；*待独立整卷终审*
+36. [2026_NZMO_UMO_3papers_20q_legacy.tex](working/library-restored/2026_NZMO_UMO_3papers_20q_legacy.tex) — NZMO rounds previously strict-certified; copies overlap；*待独立整卷终审*
+37. [2026_New_Five_Batches_R2_14q_tryout.tex](working/library-restored/2026_New_Five_Batches_R2_14q_tryout.tex) — Keep provenance and independent official-source/copyright check pending；*待独立整卷终审*
+38. [2026_New_Five_Batches_R3_14q_across_7papers.tex](working/library-restored/2026_New_Five_Batches_R3_14q_across_7papers.tex) — Keep provenance and independent official-source/copyright check pending；*待独立整卷终审*
+39. [2026_Russia_Olympiad_21q_draft.tex](working/library-restored/2026_Russia_Olympiad_21q_draft.tex) — Keep provenance and independent official-source/copyright check pending；*待独立整卷终审*
+40. [2026_Second_Batch_8_question_partial_draft.tex](working/library-restored/2026_Second_Batch_8_question_partial_draft.tex) — Keep provenance and independent official-source/copyright check pending；*待独立整卷终审*
+41. [2026_Second_Batch_8sources_81index_partial_translation.tex](working/library-restored/2026_Second_Batch_8sources_81index_partial_translation.tex) — Keep provenance and independent official-source/copyright check pending；*待独立整卷终审*
+42. [2026_Three_Competitions_23q_excerpt.tex](working/library-restored/2026_Three_Competitions_23q_excerpt.tex) — Keep provenance and independent official-source/copyright check pending；*待独立整卷终审*
+43. [2026_UK_BMO2_Q1_with_proof_historical.tex](working/library-restored/2026_UK_BMO2_Q1_with_proof_historical.tex) — Keep provenance and independent official-source/copyright check pending；*待独立整卷终审*
+44. [2026_USAMO_USAJMO_12q_from_zip.tex](working/library-restored/2026_USAMO_USAJMO_12q_from_zip.tex) — USAMO/USAJMO originals also in AIMEII27 combined source；*待独立整卷终审*
+45. [2026_USAMO_USAJMO_AIMEII_27q_legacy.tex](working/library-restored/2026_USAMO_USAJMO_AIMEII_27q_legacy.tex) — AIME II appears in standalone and combined files；*待独立整卷终审*
+46. [2026_USAMTS_Year37_Round3_5q_private_study.tex](working/library-restored/2026_USAMTS_Year37_Round3_5q_private_study.tex) — Keep provenance and independent official-source/copyright check pending；*待独立整卷终审*
+47. [2026_USAMTS_Year38_Rounds1_2_10q_private_study.tex](working/library-restored/2026_USAMTS_Year38_Rounds1_2_10q_private_study.tex) — Keep provenance and independent official-source/copyright check pending；*待独立整卷终审*
+
+## 质量、构建及历史原卷
+
+- [最新50套严格终审进度（4/50）](tracking/round127_50sets_progress.csv)
+- [47份已归档历史源稿与SHA](tracking/round125_47_restored_tex_inventory.csv)
+- [47份两遍XeLaTeX实测记录](tracking/round126_47_xelatex_build_qa.csv)
+- [CEMC 19幅图位置核验](qa/round126_19_diagram_locations.csv)
+- [UMO 6题原卷逐题质检](qa/round127_UMO2026_6question_official_QA.csv)
+
+原50组来源表与2026年严格质检目标50槽表**名单不同**，不可混算。历史题面也不代表已获公开再版许可；UMO需保留署名、仅限非商业教育用途。
