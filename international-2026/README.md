@@ -105,6 +105,14 @@ Hypatia、Euclid 两份旧中文译稿共 **14道大题、37个原卷小问**，
 - 原[25题已翻译工作稿](working/CEMC_2026/Pascal2026_25questions_study_draft.tex)数学条件复核后正式保留[完整终审版](certified/CEMC/Pascal2026_25questions.tex)，[25条逐题原卷QA](qa/round130_Pascal_2026_25q_official_QA.csv)、[原图数学等价性及编译质检报告](audits/round130_Pascal_2026_independent_final.md)可查。
 - Q10六图阴影比例与Q17五种凸起/凹口类型依据主办方可访问的图形描述逐图验证，独立TikZ只要求数学等价，不声称原图像素相同。双遍XeLaTeX通过，5页无溢出，**严格整卷14/50、净新翻译0**。
 
+## 第131轮：法国TFJM²65项与南非FEMSSISA40题原卷复核（严格总数仍14/50）
+
+- 官方资料复核与题位风险归档：[105条原始题位核对](qa/round131_TFJM65_FEM40_priority.csv)（TFJM²既有65项，南非G10/G11各20题），[来源与数学条件审计](audits/round131_TFJM_FEM_source_math_reaudit.md)。此为旧稿质检，不计新翻译。
+- 实际修复南非十年级第16题TikZ：原 `%...` 注释行里的字面 `\n` 吞掉坐标轴绘制；现放到真实新行。通过**独立一页复现样例**的 XeLaTeX 双遍编译、PDF渲染查看，0 overfull；这不是对整份20题PDF的全页终审。
+- G11题4原条件可取无界 `n=623+495t`，题12两根仅推出 `a+b+c=20a`；两道原卷印刷歧义均保留，不编造隐含假设。
+- 法国原卷Q2 `k≥3,ℓ≥2`（按**PDF图像**，不可按损坏文本层理解为大于号）；Q3 `s∈(0,1)`、Q5两处角度端点差异、Q6图8编号疑义均保持；TFJM原卷**12物理页**全部查看，尚缺当前完整整卷实际重编译及65末级逐题终审，不晋级。
+- [可复跑的零依赖数学／来源回归脚本](scripts/check_round131_international_source_guards.py)，最新[50套目标表](tracking/round131_50sets_progress.csv)：**14/50 严格认证未发生变化，剩余36套**。国际专项文件与国内联赛定时任务隔离。
+
 ## 编辑与构建
 各 `.tex` 是独立的 XeLaTeX 文档；使用含 `ctexart`、`Noto CJK`、`amsmath` 与 TikZ 的 TeX 环境，分别运行两遍 `xelatex -no-shell-escape 文件名.tex`，再人工检查 PDF 图形与页边界。不要声称未实际运行的构建通过。
  
