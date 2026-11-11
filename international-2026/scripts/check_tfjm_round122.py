@@ -16,7 +16,7 @@ def require(test, message):
         raise AssertionError(message)
 
 # Read the actual TikZ coordinates instead of accepting a hard-coded theoretical diagram.
-point_re = re.compile(r"\\coordinate \\((\w+)\\) at \\((-?[0-9.]+),(-?[0-9.]+)\\);")
+point_re = re.compile(r"\\coordinate \((\w+)\) at \((-?[0-9.]+),(-?[0-9.]+)\);")
 points = {name: (F(x), F(y)) for name, x, y in point_re.findall(Q2)}
 require(all(n in points for n in ("L", "Mone", "Mtwo", "Mthree", "T", "Mfour", "R", "H")), "Q2 expected node missing")
 def cross(a, b, c):
@@ -25,10 +25,10 @@ def cross(a, b, c):
 for triple in (("L","Mone","Mtwo"),("Mtwo","Mthree","T"),
                ("T","Mfour","R"),("L","H","R")):
     require(cross(*triple) == 0, f"Q2 three-node stick is not straight: {triple}")
-require(r"\\foreach \\shift in {0,2.25,4.5}" in Q2, "Q2 no longer has three levels")
-vertical = re.search(r"\\foreach \\x/\\y in \\{([^}]*)\\}", Q2)
-require(vertical is not None, "Q2 vertical stick list missing")
-members = vertical.group(1).split(",")
+require(r"\foreach \shift in {0,2.25,4.5}" in Q2, "Q2 no longer has three levels")
+vertical_matches = re.findall(r"\\foreach \\x/\\y in \{([^}]*)\}", Q2)
+require(len(vertical_matches) >= 2, "Q2 vertical stick list missing")
+members = vertical_matches[-1].split(",")
 require(len(members) == 4, "Q2 must have exactly four vertical triple-node sticks")
 for x, y in (member.split("/") for member in members):
     require((F(x), F(y)) in (points[n] for n in ("Mone","H","Mthree","Mfour")),
@@ -36,10 +36,10 @@ for x, y in (member.split("/") for member in members):
 # 3 levels x 8 nodes; 4 coplanar triples per level + 4 vertical triples.
 require(3*8 == 24 and 3*4+4 == 16, "Q2 counts no longer match")
 
-require(r"\\alpha\\in[0,\\pi/2]" in Q5, "Q5 1(b) official closed endpoint lost")
-require(r"\\alpha\\in(0,\\pi/2]" in Q5, "Q5 outer/1(a) source endpoint lost")
+require(r"\alpha\in[0,\pi/2]" in Q5, "Q5 1(b) official closed endpoint lost")
+require(r"\alpha\in(0,\pi/2]" in Q5, "Q5 outer/1(a) source endpoint lost")
 require("第1(b)问独立印" in Q5, "Q5 original source inconsistency note lost")
-for value in ("\\pgfmathsetmacro{\\lone}{1.7}", "\\pgfmathsetmacro{\\ltwo}",
+for value in (r"\pgfmathsetmacro{\lone}{1.7}", r"\pgfmathsetmacro{\ltwo}",
               "cos(10)+cos(25)+cos(20)", "cos(25)+cos(3)",
               "sin(25)-sin(3)"):
     require(value in Q5, "Q5 exact-length vector construction missing: "+value)
