@@ -182,7 +182,29 @@ $\odot O_1,\odot O_2$ 分别与 $\odot O$ 内切于
 $S,T$ 两点。
 求证：$OM\perp MN$ 的充分必要条件是
 $S,N,T$ 三点共线。
-\par\noindent{\footnotesize\color{rsgray}三个圆、内切点及公共弦位置图见 S1 PDF 第47页，待按原图重绘。}
+\begin{center}
+\begin{tikzpicture}[scale=.76,line join=round]
+% Original S1 PDF p.47 three internally tangent circles:
+% outer center O=(0,0), radius4, inner centers (-1.2,-1.6), (1.5,-2),
+% radii2,1.5 respectively. Exact inner tangency S=(-2.4,-3.2), T=(2.4,-3.2).
+\coordinate (O) at (0,0);
+\coordinate (Oone) at (-1.2,-1.6); \coordinate (Otwo) at (1.5,-2);
+\coordinate (S) at (-2.4,-3.2); \coordinate (T) at (2.4,-3.2);
+\pgfmathsetmacro{\dd}{sqrt(2.7*2.7+.4*.4)}
+\pgfmathsetmacro{\aa}{(4-2.25+\dd*\dd)/(2*\dd)}
+\pgfmathsetmacro{\hh}{sqrt(4-\aa*\aa)}
+\pgfmathsetmacro{\xxmid}{-1.2+\aa*2.7/\dd}
+\pgfmathsetmacro{\yymid}{-1.6-\aa*.4/\dd}
+\coordinate (M) at ({\xxmid+\hh*.4/\dd},{\yymid+\hh*2.7/\dd});
+\coordinate (N) at ({\xxmid-\hh*.4/\dd},{\yymid-\hh*2.7/\dd});
+\draw[thick] (O) circle (4) (Oone) circle (2) (Otwo) circle (1.5);
+\draw[dashed] (O)--(S) (O)--(T) (M)--(N);
+\foreach \point/\placement/\lab in {O/above/O,Oone/below/{O_1},Otwo/below/{O_2},
+ S/below/S,T/below/T,M/above/M,N/below/N}{
+ \fill (\point) circle (1.6pt) node[\placement] {$\lab$};}
+\end{tikzpicture}
+\end{center}
+\par{\footnotesize\color{rsgray}按S1原书物理第47页三圆结构独立绘制：大圆与两不等半径小圆分别内切于S、T，两小圆相交于M、N，圆心及切点全部满足精确方程。图为满足题设的独立实例，不预设待证共线/垂直命题；来源版次与整册PDF仍待终审。}
 \end{rsproblem}
 \begin{rsproblem}{1997-17}
 试问：当且仅当实数
