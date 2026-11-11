@@ -128,7 +128,7 @@ Hypatia、Euclid 两份旧中文译稿共 **14道大题、37个原卷小问**，
 - **已确认的自动化问题：** GitHub Actions 最近TFJM²整卷流程及国内联赛构建均快速失败，官方API没有执行步骤，日志下载404，**无法确认失败由XeLaTeX还是运行器引起**。[排错与旧轴误报修复](audits/round133_failed_actions_and_guard_fix.md)已提交。TFJM²流程不再拿南非的旧源码检查作为独立构建的门槛，改用[法国9源码+65子题独立回归](scripts/check_round133_tfjm_source_invariants.py)；只有实际成功的 Actions 执行才能证明整卷已重新编译。
 - **罗马尼亚ONM 2026 G11/G12：**[全部8题官方原文逐题核验表](qa/round133_ONM_G11_G12_8_official_source_QA.csv)与[官方来源、版权及排版审计](audits/round133_ONM2026_8_problems_source_and_rights.md)已补入。本人已核对SSMR完整解答评分PDF中8道题的原题部分及跨页条件。用户ChatGPT保存的**历史版本TeX**真实双遍编译：G11 2页、G12 1页、均零Overfull；这两份历史源的Git blob SHA与**当前GitHub文件不同**，故不能声称本轮已成功编译GitHub原版。新增[8题原文关键条件检查脚本](scripts/check_round133_onm_originals.py)。
 - SSMR官方[版权声明](https://ssmr.ro/node/463)强调商业使用需要书面授权，但不提供可直接认定中文译稿自由公开传播的许可证。罗马尼亚两卷仍放在研究稿，十二年级第3题“环是否有限”原印疑义未自作补充。法国TFJM²原卷有CC BY-SA 4.0，但整卷GitHub CI依旧未获成功证明。
-- [最新版50槽来源与严格认证表](tracking/round135_50sets_progress.csv)保持**14/50严格整卷通过、36套待核**，并分别刷新罗马尼亚第8、第9槽的证据。**没有虚报新翻译题数、新认证数或GitHub整卷成功编译数。**
+- [最新版50槽来源与严格认证表](tracking/round135_50sets_progress_BWM_audit.csv)保持**14/50严格整卷通过、36套待核**，并分别刷新罗马尼亚第8、第9槽的证据。**没有虚报新翻译题数、新认证数或GitHub整卷成功编译数。**
 
 ## 第133轮：TFJM²已存20页PDF归档预检（不能代替新版GitHub源码构建）
 
@@ -147,6 +147,10 @@ GitHub 2026-11-11 的法国TFJM²和国内联赛两条不同工作流都在约2�
 
 - [整卷中文认证TeX](certified/TFJM2026_V2_8research.tex) · [无需GitHub Actions运行器的SHA锁定完整构建脚本](certified/TFJM2026_V2_build.sh) · [65条逐题源码与原卷核验表](qa/round135_TFJM2026_V2_65leaf_certification_QA.csv) · [19页实际双遍构建及整卷审计](audits/round135_TFJM2026_V2_SHA_locked_19page_strict_certification.md)。
 - 当前GitHub九份子章源TeX及认证主稿均使用真实XeLaTeX连续双遍成功，Q4末页孤立说明改排后总页数**19页**，19页全部渲染观察、没有Overfull警告；源码Git SHA逐项核对。GitHub Actions依旧没有分配runner，因此不能宣称Actions成功。历史47个TeX原稿保留，新翻译0，**题面认证总数从14/50升至15/50**；不包含开放问题的证明或答案。
+
+## 第135轮续批：德国BWM两轮8题来源QA（不计入15套）
+
+[8道原卷德文题面核验](qa/round135_BWM_2026_8_official_source_QA.csv) · [来源、数学敏感条件与许可报告](audits/round135_BWM_2026_8_official_source_and_rights.md) · [复算检查脚本](scripts/check_round135_BWM_originals.py)。第一、二轮每轮4题，实际对照主办方官方PDF图像；2026第一轮3月2日及第二轮8月24日截止已过。虽然原题条件与已存中文旧稿一致，**未取得可核证的中文公开再版开放许可**，故仅增加两个完整待核候选槽位26、27，原有严格**15/50**不变，净新翻译0。
 
 ## 编辑与构建
 各 `.tex` 是独立的 XeLaTeX 文档；使用含 `ctexart`、`Noto CJK`、`amsmath` 与 TikZ 的 TeX 环境，分别运行两遍 `xelatex -no-shell-escape 文件名.tex`，再人工检查 PDF 图形与页边界。不要声称未实际运行的构建通过。

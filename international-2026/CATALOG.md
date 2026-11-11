@@ -50,6 +50,9 @@
 ## 罗马尼亚官方8题复核（未晋级）
 - [十一年级4题中文工作稿](working/Romania_ONM_2026/ONM2026_G11_study_draft.tex)、[十二年级4题中文工作稿](working/Romania_ONM_2026/ONM2026_G12_study_draft.tex)已经逐题比对SSMR官方2026年6页／7页原始评分文档内完整题干，[8题质检表](qa/round133_ONM_G11_G12_8_official_source_QA.csv)、[核验与版权报告](audits/round133_ONM2026_8_problems_source_and_rights.md)可查。历史ChatGPT源码生成的3页PDF技术测试不等于本仓库当前SHA构建通过；SSMR版权明确商业使用需书面同意，非商业译稿公开许可未明，故**不增加严格认证数**。
 
+## 德国 BWM 2026第一、二轮（8题原文已核，许可仍待核）
+- [已有两卷8题中文研究稿](working/library-restored/2026_Germany_BWM_Rounds1_2_8q.tex) · [2026官方原卷](https://www.mathe-wettbewerbe.de/aufgaben) · [8题原文QA](qa/round135_BWM_2026_8_official_source_QA.csv) · [版权风险报告](audits/round135_BWM_2026_8_official_source_and_rights.md)。未确认自由公开改编许可，**不能纳入15份认证整卷**。
+
 ## 47份历史LaTeX可编辑稿：按GitHub文件逐一列出
 
 以下文件为此前ChatGPT本地存档已迁入GitHub的原稿，含重叠题卷、工作版本和专题选题，**不都符合严格最终核验标准**。
@@ -104,7 +107,7 @@
 
 ## 质量、构建及历史原卷
 
-- [最新50套严格终审进度（15/50）](tracking/round135_50sets_progress.csv)
+- [最新50套严格终审进度（15/50）](tracking/round135_50sets_progress_BWM_audit.csv)
 - [47份已归档历史源稿与SHA](tracking/round125_47_restored_tex_inventory.csv)
 - [47份两遍XeLaTeX实测记录](tracking/round126_47_xelatex_build_qa.csv)
 - [CEMC 19幅图位置核验](qa/round126_19_diagram_locations.csv)
