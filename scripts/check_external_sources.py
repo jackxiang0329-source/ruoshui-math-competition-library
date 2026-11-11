@@ -122,6 +122,39 @@ for row in slots:
     else:
         errors.append(f"{sid}: unknown transcription state {state!r}")
 
+
+# Pin the official A1 second-round ordinal-to-topic mapping after a source
+# audit found a 3-cycle of incorrectly assigned 2022-A1-13/14/15 IDs.
+# This checks both TeX ordering and content, not merely that 15 IDs exist.
+a1_tex = (ROOT / "tex/questions/2022-A1.tex").read_text(encoding="utf-8")
+a1_blocks = re.findall(
+    r"\\begin\{rsproblem\}\{(2022-A1-\d{2})\}([\s\S]*?)\\end\{rsproblem\}",
+    a1_tex,
+)
+a1_ids = [sid for sid, _ in a1_blocks]
+if a1_ids != [f"2022-A1-{i:02d}" for i in range(1, 16)]:
+    errors.append("2022 A1 TeX source ordinal ordering is not 01..15")
+a1_topics = {
+    "2022-A1-12": ("P=(a-b)(b-c)(c-d)",),
+    "2022-A1-13": ("锐角三角形", "直线 $QM$"),
+    "2022-A1-14": ("无限的正整数集合", r"\gcd(xy+2022"),
+    "2022-A1-15": ("六回合填数游戏", r"T\ge r"),
+}
+a1_by_id = dict(a1_blocks)
+for aid, phrases in a1_topics.items():
+    if aid not in a1_by_id or any(phrase not in a1_by_id[aid] for phrase in phrases):
+        errors.append(f"{aid}: source problem content mismatches official A1 ordinal")
+a1_meta = {
+    "2022-A1-13": "original_grading_image_checked_figure_pending_tikz",
+    "2022-A1-14": "math_restatement_grading_crosschecked_needs_original_visual",
+    "2022-A1-15": "math_restatement_grading_crosschecked_needs_original_visual",
+}
+for sid, qa in a1_meta.items():
+    indexed = actual.get(sid)
+    if indexed is None or indexed.get("qa_status") != qa:
+        errors.append(f"{sid}: audit provenance not attached to official source ordinal")
+
+
 for key in sorted(allowed_aliases - used_aliases):
     errors.append(f"Registered source alias is unused; remove obsolete alias: {key}")
 if set(actual) != restated:
