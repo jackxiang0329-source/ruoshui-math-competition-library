@@ -31,6 +31,8 @@
 - `working/FEMSSISA_2026/`：十年级20题旧学习稿，十/十一年级40题原印定位及十二年级20项历史证据；数学疑义待查。
 - 源码及风险见 `audits/round121_migration_evidence.md`，轮次工作表见 `tracking/round121_migrated_working_status.csv`。**新终审0、既有可追溯终审3/50**。不把历史草稿重复记为新完成套卷。
 
+最新50套可核查进度：[`tracking/round121_50sets_progress.csv`](tracking/round121_50sets_progress.csv)；新增槽位路径记录：[`tracking/round121_status_readme.md`](tracking/round121_status_readme.md)。严格完成数仍为 **3/50**。
+
 ## 编辑与构建
 各 `.tex` 是独立的 XeLaTeX 文档；使用含 `ctexart`、`Noto CJK`、`amsmath` 与 TikZ 的 TeX 环境，分别运行两遍 `xelatex -no-shell-escape 文件名.tex`，再人工检查 PDF 图形与页边界。不要声称未实际运行的构建通过。
  
