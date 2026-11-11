@@ -115,3 +115,7 @@ XeLaTeX整册、GitHub Actions和成品PDF都已经验证。
 最终严格批准**0**。开放专项风险4条。
 
 **2026-11-11已接入持续自动检查**：纯题库的GitHub Actions `build.yml`静态QA步骤增加 `python3 scripts/check_round12_2026B_independent_math.py`，对2026 B03/B07离散计数及B12精确圆几何和12条`source_image_first_pass=no`标记建立防回归约束。该脚本与现有题库完整性/来源校验在同一CI工作流中执行，**GitHub托管执行器当前仍存在未启动作业的问题，不能宣称新CI已实际成功运行或整册XeLaTeX PDF通过**。
+
+## 2026-11-12：B12示意图从近似小数改为精确坐标
+
+原独立TikZ图使用Q/S/K/M/N/L/C/D多处小数近似，不能严格满足圆方程、平行与共点关系。以三倍绘图单位（绘图圆半径3，对应题设圆半径1）设置P=(-3,0)、R=(3,0)、T=(2,0)，重构Q=(2,-sqrt(5))、S=(13/6,sqrt(155)/6)、K=(-41/24,sqrt(3503)/24)、M=(-5/12,sqrt(155)/12)、N=(47/36,5sqrt(155)/36)、L=(-3,-sqrt(31)/3)、C=(3-3sqrt(113)/8,3sqrt(31)/8)、D=(3-54/sqrt(113),-3sqrt(31)/sqrt(113))。以SymPy对圆周、垂直、平行、等长、切线、点位及最终RD平方值等19项约束作精确符号验证，所有等式残差为0，C及D的分点比例均为9/sqrt(113)，介于0与1之间。修改后的TikZ单页XeLaTeX编译退出码0、生成1页PDF并实际目视检查。回归脚本另含可在Python标准库运行的同构数值防回归检查。原卷高清图来源、点位选侧、整册编译及许可终验仍不通过；不改变任何source_image_first_pass或final_approved标记。参考原题数学文字独立核对：https://www.encifanggen.com/article/h_605d9b3d38946d60 。

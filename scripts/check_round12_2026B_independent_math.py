@@ -51,5 +51,43 @@ assert all(r["independent_math_checked"] == "yes" for r in audit)
 assert all(r["source_image_first_pass"] == "no" for r in audit)
 assert all(r["final_approved"] == "no" for r in audit)
 
+
+# B12 scaled diagram, exact radicals evaluated for independent regression.
+# This only checks mathematical construction, never official source images.
+def check_2026_B12_figure():
+    from math import sqrt,isclose
+    P=(-3.,0.); R=(3.,0.); O=(0.,0.); H=(-1.5,0.); T=(2.,0.)
+    Q=(2.,-sqrt(5)); S=(13/6,sqrt(155)/6)
+    K=(-41/24,sqrt(3503)/24)
+    M=(-5/12,sqrt(155)/12); N=(47/36,5*sqrt(155)/36)
+    L=(-3.,-sqrt(31)/3)
+    C=(3-3*sqrt(113)/8,3*sqrt(31)/8)
+    D=(3-54/sqrt(113),-3*sqrt(31)/sqrt(113))
+    def v(a,b): return (a[0]-b[0],a[1]-b[1])
+    def dot(a,b): return a[0]*b[0]+a[1]*b[1]
+    def cross(a,b): return a[0]*b[1]-a[1]*b[0]
+    def q(a,b): return dot(v(a,b),v(a,b))
+    def zero(x): assert isclose(x,0,abs_tol=2e-11),x
+    for x in (Q,S,K): zero(q(x,O)-9)
+    zero(dot(v(Q,T),v(R,P)))
+    zero(q(T,R)-1)
+    zero(q(R,S)-q(T,Q))
+    zero(cross(v(M,P),v(S,P)))
+    zero(cross(v(N,P),v(S,P)))
+    zero(cross(v(M,O),v(N,T)))
+    zero(cross(v(M,O),v(S,R)))
+    zero(q(P,K)-q(P,M))
+    zero(dot(v(L,P),v(P,O)))
+    zero(q(P,L)-q(M,N))
+    zero(q(R,C)-q(R,H))
+    zero(cross(v(C,R),v(K,R)))
+    zero(cross(v(D,R),v(L,R)))
+    zero(cross(v(D,C),v(L,K)))
+    zero(q(R,D)-9*355/113)
+    assert 0<sqrt(q(R,C)/q(R,K))<1
+    assert 0<sqrt(q(R,D)/q(R,L))<1
+
+check_2026_B12_figure()
+
 print("PASS: 2026 B03/B07 arithmetic, B12 exact rational geometry, "
       "12 math checks; no source image or final approvals")
