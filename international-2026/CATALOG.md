@@ -1,8 +1,8 @@
 # 2026 全球高中数学竞赛 · 已录试题和终审总目录
 
-> **严格终审通过：10/50套**。**GitHub已有47份历史可编辑LaTeX文档**（部分重复、未认证或仅局部题）。**47份均有双遍XeLaTeX成功记录**。47是历史文件数，不等于47份不同的严格认证赛卷。
+> **严格终审通过：11/50套**。**GitHub已有47份历史可编辑LaTeX文档**（部分重复、未认证或仅局部题）。**47份均有双遍XeLaTeX成功记录**。47是历史文件数，不等于47份不同的严格认证赛卷。
 
-## 10份严格终审整卷
+## 11份严格终审整卷
 
 1. [NZMO 2026 第一轮（9题）](certified/NZMO/NZMO2026_R1_9questions.tex)
 2. [NZMO 2026 第二轮（5题）](certified/NZMO/NZMO2026_R2_5questions.tex)
@@ -17,6 +17,8 @@
 
 9. **[CEMC Cayley 2026（十年级，25题）](certified/CEMC/Cayley2026_25questions.tex)** · [官方原卷](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026Cayley%28E%29FINAL.pdf) · [逐卷图形／来源核验](audits/round129_CEMC_PC_F_full_original_review.md)
 10. **[CEMC Fermat 2026（十一年级，25题）](certified/CEMC/Fermat2026_25questions.tex)** · [官方原卷](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026Fermat%28E%29FINAL.pdf) · [逐卷图形／来源核验](audits/round129_CEMC_PC_F_full_original_review.md)
+
+11. **[CEMC CTMC 2026个人赛（10题）](certified/CEMC/CTMC2026_Individual_10questions.tex)** · [CEMC官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026CTMCProblems.html) · [全部10题终审](audits/round130_CTMC_individual_independent_final.md)
 
 ## Pascal 2026（25题）当前明确为工作稿，**不计入严格终审**
 
