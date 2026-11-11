@@ -1,3 +1,13 @@
+## 2026-11-11 · B卷可靠原卷访问路径调查与57条来源别名/批次校验修复
+
+起点 main=34d1d67765a18b9dcf36950e69c798aff6062725，正式索引899题（历史734、近五年165），180个预设题位已录165、2026 B卷未录15/15。读取 README、tex/questions Git树、main-questions.tex、索引、题位表、来源表、sources、质检日志、独立脚本、Actions配置，并查找可逐页核实的2026 B卷原卷。
+
+**2026 B一试源链接突破但仍非图像核验完成**：点学网公开资料页 https://www.dimhok.com/home/wenku/file/id/5c2470a379f113b3e2f4cb940b7740c9 内部PDF.js iframe链接 https://www.dimhok.com/static/libs/pdfjs-5.4.54/web/viewer.html?file=/upload/wenku/6aaad0f29f5a5.pdf ，揭示实际PDF文件路径 https://www.dimhok.com/upload/wenku/6aaad0f29f5a5.pdf 。本轮PDF本体通过web返回不可访问，容器直取因DNS无法解析，故**没有取得可供逐页截图查看的完整数学原卷**。二试来源 https://m.21cnjy.com/H/26573810.shtml 的免费资源预览显示原题扫描但OCR将第1题关键根式、数值及第2题下标损坏，后续两页需下载；新浪 https://www.sina.cn/news/detail/5344228814360909.html 图片链接请求403。另来源合集 https://www.yeyulingfeng.com/a/1192750.html 的公开二试图明确标作A卷，**绝不能错录为B卷**。因此本轮新增正式2026 B题0，不制造假题，不创建空TeX题号，15个题位保持not_transcribed且B1实际题数仍未知。关于2022 B1卷的公开整理清单 https://suenen.com/thread-70388.htm 展示1.7MB原卷与评分PDF的文件名，但未核实页内实际原题数，故继续单列待核。
+
+**找到并实质修复外部来源验证器过时缺陷**：原scripts/check_external_sources.py只允许origin/batch=math_equivalent_rewording/11或original_image_math_restatement/23，但实际较早已按17、18、19、31—38批合法录入；此逻辑对后续真实条目将错误报错。它还强制每个slot.source_url等于卷级唯一主来源，但真实登记有**57个题位使用经登记的10种不同备选来源URL**（例如A1武汉教育云、A2的10100原图、2025 B的21cnjy镜像等）。本次新增data/external-source-aliases-2022-2026.csv精确键登记10个备用来源，修复校验程序以接受卷别+轮次+完整URL匹配的已登记备用来源、合法历史批号及来源类别；仍拒绝非法URL、未知别名、重复别名、不匹配QA、虚假completed、2022 B1虚构题号，并将没用到的别名标为错误。**来源别名合法只说明引用来源有记录，不代表题面、图形已获高清终校或具有转载许可。**
+
+同时修复data/external-sources-2022-2026.csv中2024 B卷仍写partial且仅9道一试的过时记录，统一为一试11道加试4道题面已录15/15；明确保留B06/B11和B13图形未终审风险，不改该卷任何TeX、index或历史734道题。该修改属于来源元数据修复，不算新增试题。原GitHub Actions在runner_id=0、steps=[]时快速failure，无法据此断言Python/XeLaTeX真的执行过，仍要实际CI成功记录才能PDF验收。
+
 ## 2026-11-11 · 2025 B卷一试06/07原卷高清双题补录并整卷对齐
 
 本轮起点main=37877ee89a48dd470bed4ae1146fbea4bb044b0b，历史734题、2022—2026共163题，全书897条，预设缺17。已访问2025年全国高中数学联赛一试B卷完整版高清原卷 https://cdn.zizzs.com/zixunzhan/1757900305354B%E5%8D%B7%E4%B8%80%E8%AF%95.jpg （来源 https://www.zizzs.com/gk/shitiku/207122.html），直接清晰辨认B06：椭圆Γ:x²/a²+y²/b²=1(a>b>0)，左/右焦点F1,F2，存在椭圆点P使直线F1P、F2P斜率分别为1/2、2，求椭圆离心率；B07：三个单位向量a,b,c满足a·b≥1/2，b·c≤−1/2，求|a+b+c|的最大和最小值之和。已同一试资料 https://zy.21cnjy.com/23902603 与评分文字层做互核，但评分OCR数学式缺损，最终高清符号二校仍保留风险。仅独立中文LaTeX重述，无答案步骤与第三方原图转载。
