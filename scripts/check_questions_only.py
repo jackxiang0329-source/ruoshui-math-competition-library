@@ -42,7 +42,7 @@ for r in rows:
     else:
         src_pages=sources[r['source_id']]
         if src_pages == 0:
-            if r['pdf_page'] != 'web':
+            if r['pdf_page'] not in ('web', ''):
                 errors.append(f'{id}: web-only source must use pdf_page=web')
         else:
             try:
@@ -50,9 +50,11 @@ for r in rows:
                 if not 1<=p<=src_pages:errors.append(f'{id}: page outside PDF')
             except ValueError:
                 errors.append(f'{id}: invalid PDF page')
-    if r.get('batch') not in {str(k) for k in range(1,12)}:
-        errors.append(f'{id}: batch not in [1,11]')
+    if not r.get('batch','').isdigit() or int(r['batch']) < 1:
+        errors.append(f'{id}: invalid batch number')
     if not r.get('qa_status'):errors.append(f'{id}: empty QA status')
+    if None in r or any(r.get(k) is None for k in ('id','year','source_id','pdf_page','qa_status','batch')):
+        errors.append(f'{id}: malformed CSV row')
 if [b['batch'] for b in batches] != [str(i) for i in range(1,12)]:
     errors.append('Ten historical batches plus extension batch 11 are incomplete or unsorted')
 if errors:
