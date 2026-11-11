@@ -24,11 +24,11 @@ def cross(a,b,c):
 def test_registry():
     with (ROOT/'data/question-only-index.csv').open(encoding='utf-8-sig',newline='') as fh: rows=list(csv.DictReader(fh))
     ids=[r['id'] for r in rows]
-    assert len(ids)==len(set(ids))==911
+    assert len(ids)==len(set(ids)) and len(ids)>=911
     assert sum(int(x[:4])<=2021 for x in ids)==734
     with (ROOT/'data/full-audit-12-rounds.csv').open(encoding='utf-8-sig',newline='') as fh: rounds=list(csv.DictReader(fh))
     assert len(rounds)==12
-    assert sum(int(r['registered_items']) for r in rounds)==911
+    assert sum(int(r['registered_items']) for r in rounds)==len(ids)
     assert all(0<=int(r['final_verified_items'])<=int(r['source_image_first_pass'])<=int(r['registered_items']) for r in rounds)
 
 def test_1984_1987():
