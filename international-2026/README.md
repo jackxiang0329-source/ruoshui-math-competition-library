@@ -122,6 +122,13 @@ Hypatia、Euclid 两份旧中文译稿共 **14道大题、37个原卷小问**，
 - 主仓库原有全国高中数学联赛的构建流程不改动版式，仅附加两项快速国际专项Python数学回归检查。**严格总数仍14/50**，版权未核实的南非与尚待当前完整构建的法国仍不冒充已终审。
 
 
+## 第133轮：法国TFJM构建回归与罗马尼亚两卷8道原题逐题复核
+
+- **已确认的自动化问题：** GitHub Actions 最近TFJM²整卷流程及国内联赛构建均快速失败，官方API没有执行步骤，日志下载404，**无法确认失败由XeLaTeX还是运行器引起**。[排错与旧轴误报修复](audits/round133_failed_actions_and_guard_fix.md)已提交。TFJM²流程不再拿南非的旧源码检查作为独立构建的门槛，改用[法国9源码+65子题独立回归](scripts/check_round133_tfjm_source_invariants.py)；只有实际成功的 Actions 执行才能证明整卷已重新编译。
+- **罗马尼亚ONM 2026 G11/G12：**[全部8题官方原文逐题核验表](qa/round133_ONM_G11_G12_8_official_source_QA.csv)与[官方来源、版权及排版审计](audits/round133_ONM2026_8_problems_source_and_rights.md)已补入。本人已核对SSMR完整解答评分PDF中8道题的原题部分及跨页条件。用户ChatGPT保存的**历史版本TeX**真实双遍编译：G11 2页、G12 1页、均零Overfull；这两份历史源的Git blob SHA与**当前GitHub文件不同**，故不能声称本轮已成功编译GitHub原版。新增[8题原文关键条件检查脚本](scripts/check_round133_onm_originals.py)。
+- SSMR官方[版权声明](https://ssmr.ro/node/463)强调商业使用需要书面授权，但不提供可直接认定中文译稿自由公开传播的许可证。罗马尼亚两卷仍放在研究稿，十二年级第3题“环是否有限”原印疑义未自作补充。法国TFJM²原卷有CC BY-SA 4.0，但整卷GitHub CI依旧未获成功证明。
+- [最新版50槽来源与严格认证表](tracking/round133_50sets_progress.csv)保持**14/50严格整卷通过、36套待核**，并分别刷新罗马尼亚第8、第9槽的证据。**没有虚报新翻译题数、新认证数或GitHub整卷成功编译数。**
+
 ## 编辑与构建
 各 `.tex` 是独立的 XeLaTeX 文档；使用含 `ctexart`、`Noto CJK`、`amsmath` 与 TikZ 的 TeX 环境，分别运行两遍 `xelatex -no-shell-escape 文件名.tex`，再人工检查 PDF 图形与页边界。不要声称未实际运行的构建通过。
  

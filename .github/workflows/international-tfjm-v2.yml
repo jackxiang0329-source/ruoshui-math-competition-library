@@ -6,6 +6,8 @@ on:
       - ".github/workflows/international-tfjm-v2.yml"
       - "international-2026/working/TFJM2026_V2/**"
       - "international-2026/scripts/check_tfjm_round122.py"
+      - "international-2026/scripts/check_round133_tfjm_source_invariants.py"
+      - "international-2026/qa/TFJM_round119_65_leaves_QA.csv"
   workflow_dispatch:
 jobs:
   tfjm_source_and_pdf:
@@ -17,7 +19,7 @@ jobs:
       - name: Verify V2 mathematical source guards
         run: |
           python3 international-2026/scripts/check_tfjm_round122.py
-          python3 international-2026/scripts/check_round131_international_source_guards.py
+          python3 international-2026/scripts/check_round133_tfjm_source_invariants.py
       - name: Build all nine source sections and merged TFJM V2 PDF with XeLaTeX
         uses: xu-cheng/latex-action@v4
         with:
