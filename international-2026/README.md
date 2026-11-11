@@ -52,6 +52,12 @@
 - 从原ChatGPT ZIP恢复**229条历史逐题/图形质检行**至`qa/library-restored/`，有历史重叠与待核状态；不得视为229道新增题或严格通过。
 - 原50组与现有文件路径对照见 [第125轮更新表](tracking/round125_original50_crosswalk_refreshed.csv)，具体口径见 [本轮审计](audits/round125_recovery_and_build_qa_summary.md)。**严格终审仍3/50，新增终审0；PDF编译文件仅临时检测，未同步GitHub。**
 
+## 第126轮：历史47份TeX全量真实双遍编译与19幅图形结构审计
+- 已对 `working/library-restored/` 的**全部47份历史TeX文档**进行实际XeLaTeX两遍构建（合计94次通过），本轮新完成32份。详见 [47份编译记录](tracking/round126_47_xelatex_build_qa.csv) 与 [第126轮排版修复报告](audits/round126_all47_double_xelatex_and_11_overfull_fixes.md)。这是编译通过，不是47套竞赛严格认证。
+- 四份老题稿的11个原版行溢出已修复并重编，**全47份最终overfull=0**；不修改数学条件。
+- CEMC Pascal/Cayley/Fermat 75道题的13幅图与CTMC团队25题/接力9席的6幅图，合计**19幅**均已由标准库脚本验证存在于正确题号下；[结构核验脚本](scripts/check_round126_cemc_figures.py) 可独立运行，明细见 [19幅图结构结果](qa/round126_19_diagram_locations.csv)。**尚未逐图比对官方原图，不能算数学图形终审。**
+- 严格整卷完成数仍为**3/50**，暂存PDF尚未推送仓库；全球专项的工作目录与国内联赛持续任务完全隔离。
+
 ## 编辑与构建
 各 `.tex` 是独立的 XeLaTeX 文档；使用含 `ctexart`、`Noto CJK`、`amsmath` 与 TikZ 的 TeX 环境，分别运行两遍 `xelatex -no-shell-escape 文件名.tex`，再人工检查 PDF 图形与页边界。不要声称未实际运行的构建通过。
  
