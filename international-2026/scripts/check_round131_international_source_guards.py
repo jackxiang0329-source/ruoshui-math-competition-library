@@ -28,10 +28,12 @@ ledger = "tracking/round131_50sets_progress.csv"
 # and swallowed the two intended drawing commands on that same physical line.
 must(not any(line.lstrip().startswith("%") and r"\n\draw" in line for line in g10.splitlines()),
      "A literal backslash-n still swallows axes in a percent-comment line")
-must("\n" + r"\draw[->] (-.6,0)--(5.8,0);" in g10,
-     "G10 Q16 x axis is missing as an independently drawn real TeX line")
-must("\n" + r"\draw[->] (0,-1)--(0,5.8);" in g10,
-     "G10 Q16 y axis missing")
+# Round132 corrected Q16 geometry from the old area-12 illustration to
+# an area-30 rectangle; these coordinates also require expanded axes.
+must("\n" + r"\draw[->] (-.6,0)--(9.3,0)" in g10,
+     "G10 Q16 corrected x axis is absent from real TeX source line")
+must("\n" + r"\draw[->] (0,-.6)--(0,9.3)" in g10,
+     "G10 Q16 corrected y axis is absent from real TeX source line")
 must("D(0,3)" in g10 and "C(3,0)" in g10 and "30" in g10,
      "Original G10 Q16 mathematical givens lost")
 must(r"\prob{4}{2}" in g11 and r"\prob{12}{3}" in g11,
