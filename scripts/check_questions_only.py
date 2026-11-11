@@ -57,6 +57,31 @@ for r in rows:
         errors.append(f'{id}: malformed CSV row')
 if [b['batch'] for b in batches] != [str(i) for i in range(1,12)]:
     errors.append('Ten historical batches plus extension batch 11 are incomplete or unsorted')
+# Keep the 2022--2026 source-slot ledger synchronized with the actual TeX index.
+slots=read('data/external-question-slots-2022-2026.csv')
+slot_ids=[r.get('id','') for r in slots]
+slot_set=set(slot_ids)
+if len(slot_ids)!=len(slot_set):
+    errors.append('Duplicate IDs in external source slots')
+if len(slots)!=180:
+    errors.append(f'Expected 180 registered source slots; found {len(slots)} (B1 count is still unknown)')
+recent={id for id in expected if 2022<=int(id[:4])<=2026}
+if not recent.issubset(slot_set):
+    errors.append(f'Recent TeX/index IDs missing from slots: {sorted(recent-slot_set)}')
+for slot in slots:
+    id=slot.get('id','')
+    recorded=slot.get('transcription_status','')=='math_restatement_added'
+    actual=id in recent
+    if recorded!=actual:
+        errors.append(f'{id}: slot transcription status disagrees with TeX/index')
+    if slot.get('year')!=id[:4]:
+        errors.append(f'{id}: slot year mismatch')
+    if not slot.get('source_url','').startswith('https://'):
+        errors.append(f'{id}: missing HTTPS source URL')
+    if actual:
+        index_qa=next(r['qa_status'] for r in rows if r['id']==id)
+        if slot.get('qa_status')!=index_qa:
+            errors.append(f'{id}: slot QA status disagrees with index')
 if errors:
     print('\n'.join(errors),file=sys.stderr)
     sys.exit(1)
