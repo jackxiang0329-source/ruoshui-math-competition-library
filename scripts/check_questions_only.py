@@ -26,11 +26,26 @@ for path in paths:
         errors.append(f'{path}: control character in TeX source')
     if s.count(r'\begin{rsproblem}')!=s.count(r'\end{rsproblem}'):
         errors.append(f'{path}: unbalanced question environments')
+    # Count every opening environment, including malformed IDs that the strict regex misses.
+    all_openings=re.findall(r'\\begin\{rsproblem\}(?:\{([^{}]*)\})?',s)
+    if len(all_openings)!=len(ids):
+        errors.append(f'{path}: malformed or unrecognized rsproblem ID (openings={len(all_openings)}, recognized={len(ids)})')
+    if len(ids)!=len(set(ids)):
+        errors.append(f'{path}: duplicate rsproblem IDs')
+    for match in re.finditer(r'\\begin\{rsproblem\}\{[^{}]*\}(.*?)\\end\{rsproblem\}',s,re.S):
+        if not match.group(1).strip():
+            errors.append(f'{path}: empty rsproblem environment')
     if not all(id.startswith(path.stem) for id in ids):
         errors.append(f'{path}: question ID does not match filename year')
     if (r'\input{tex/questions/'+path.stem+'}') not in main:
         errors.append(f'{path}: not included in main-questions.tex')
     found+=ids
+if len(found)!=len(set(found)):
+    errors.append('Duplicate rsproblem IDs across TeX files')
+# Every referenced question file must exist, even when absent from the glob above.
+for stem in re.findall(r'\\input\{tex/questions/([^{}]+)\}',main):
+    if not (tex_dir/(stem+'.tex')).is_file():
+        errors.append(f'main-questions.tex: missing input tex/questions/{stem}.tex')
 if sorted(found)!=expected:
     errors.append(f'TeX and manifest question IDs differ: TeX={len(found)}, CSV={len(expected)}')
 if len(expected)!=len(set(expected)):
