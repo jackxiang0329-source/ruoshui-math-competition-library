@@ -39,6 +39,12 @@
 - 新增 `scripts/check_tfjm_round122.py`，新版 TFJM `build.sh` 在 XeLaTeX 前执行源码几何、源区间和50槽位校验；脚本存在不等于已执行构建或PDF逐页终审。
 - 质检数据见 `qa/round122_TFJM_targeted_QA.csv` 与 `audits/round122_TFJM_geometry_and_parameter_review.md`。最新表为 `tracking/round122_50sets_progress.csv`；严格认证仍是**3/50**。
 
+## 第123—124轮：ChatGPT 文件库已有题稿集中恢复
+- 已从 ChatGPT 已保存文件恢复 **22 份可编辑 LaTeX 文档**至 `working/library-restored/`，覆盖 IMO/EGMO/APMO、BWM、AIME、HMMT、CEMC、CTMC、CMO/CJMO、意大利、俄罗斯、墨西哥、南非等已有译稿与训练选题。存在交叉复用，**不能叠加卷内题号计算净新题数**。
+- 每份文件及 Git blob 见 [round124_22_tex_inventory.csv](tracking/round124_22_tex_inventory.csv)；历史初始50组对照表见 [round124_original_50_catalog_crosswalk.csv](tracking/round124_original_50_catalog_crosswalk.csv)，对应 [质检与计数说明](audits/round124_library_recovery_coverage.md)。
+- 此前保存在ChatGPT的 `2026全球高中数学竞赛_累计40套376题_仅习题_含待官方复核卷.pdf` 是历史合订稿，**PDF仍在ChatGPT Library，未上传GitHub**。其中部分卷待官方原图和版权复核。第123—124轮是恢复旧译题，新增严格终审仍为0；当前可追溯严格整卷证据总数 **3/50**。
+- 历史原始50组、51/52卷候选表与第122轮严格50槽目标表并非同一名单，不可混淆。
+
 ## 编辑与构建
 各 `.tex` 是独立的 XeLaTeX 文档；使用含 `ctexart`、`Noto CJK`、`amsmath` 与 TikZ 的 TeX 环境，分别运行两遍 `xelatex -no-shell-escape 文件名.tex`，再人工检查 PDF 图形与页边界。不要声称未实际运行的构建通过。
  
