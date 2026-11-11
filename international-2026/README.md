@@ -21,6 +21,10 @@
 3. Romania ONM Grade 11、12：已有历史中文 TeX，继续原卷逐页独立核验与公开改编权限检查。
 4. 其他赛事：仅在真实 2026 官方原卷、题号、许可均可追踪时入库。USAMTS、BMO、Rennes/Asie、OMM 等不得拿索引冒充全文。
  
+## 已从历史文件库接入的 51 卷候选清单
+- `tracking/legacy_51_unique_2026-11-04.csv`：2026-11-04 既有 51 卷去重候选表，**历史草稿状态**，不是 51 套严格认证。
+- `tracking/legacy_51_southafrica_2026-11-05.csv`：2026-11-05 南非卷补录更新后的 51 行候选总表。两表均从既有文件库内容迁移；不能重复计数、不能以早期“完整”自动抵消第120轮终审缺口。
+ 
 ## 编辑与构建
 各 `.tex` 是独立的 XeLaTeX 文档；使用含 `ctexart`、`Noto CJK`、`amsmath` 与 TikZ 的 TeX 环境，分别运行两遍 `xelatex -no-shell-escape 文件名.tex`，再人工检查 PDF 图形与页边界。不要声称未实际运行的构建通过。
  
