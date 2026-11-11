@@ -50,15 +50,30 @@ $\Gamma$。求 $\Gamma$ 在顶点 $D$ 处的内角余弦。
 \coordinate (D1) at (1.5,1.4);
 \coordinate (M) at (1.5,0);
 \coordinate (N) at (3,1);
+\coordinate (P) at (0.5,.466667);
+\coordinate (Q) at (3.5,2.466667);
+% P=A_1+(D_1-A_1)/3; Q=B+(C-B)/3.
+% In 3D with A_1=(0,0,0), B_1=(1,0,0), D_1=(0,1,0):
+% D=(0,1,1), M=(1/2,0,0), N=(1,0,1/2).
+% The section plane is 2x+3y-2z=1.
+% The complete planar section in cube is D-Q-N-M-P-D.
 \draw[thick] (A)--(B)--(C)--(D)--cycle
-(A)--(A1)--(B1)--(B)--(B1)--(C1)--(C)
-(D)--(D1);
-\draw[densely dashed] (A1)--(D1)--(C1);
-\foreach \p/\pos in {A/left,B/left,C/right,D/above,A1/left,B1/below,C1/right,D1/above,M/below,N/right}
- {\fill (\p) circle (1.2pt) node[\pos,inner sep=1.5pt] {$\p$};}
+ (A)--(A1)--(B1)--(B)--(B1)--(C1)--(C);
+\draw[densely dashed] (A1)--(D1)--(D)
+ (D1)--(C1);
+\fill[gray!18] (D)--(Q)--(N)--(M)--(P)--cycle;
+\draw[very thick] (D)--(Q)--(N)--(M)--(P)--cycle;
+\foreach \pt/\pos/\label in {
+ A/left/A,B/left/B,C/right/C,D/above/D,
+ A1/left/A_1,B1/below/B_1,C1/right/C_1,D1/above/D_1,
+ M/below/M,N/right/N,P/left/P,Q/right/Q
+} {
+  \fill (\pt) circle (1.2pt)
+    node[\pos,inner sep=1.5pt] {$\label$};
+}
 \end{tikzpicture}
 \end{center}
-\par\noindent{\footnotesize\color{rsgray}结构示意图为可编辑 TikZ，非原卷图形摹本；截面由三点唯一确定，截面边界与视角仍待高清终校。}
+\par\noindent{\footnotesize\color{rsgray}灰色五边形 $DQNMP$ 是按三个截面给定点严格算出的独立 TikZ 截面；投影外形并非原卷原图，整册 XeLaTeX 与原卷视觉终验仍待完成。}
 \end{rsproblem}
 \begin{rsproblem}{2022-A2-07}
 从 $1,2,\ldots,10$ 中任取三个不同的数，求它们两两互素的概率。
