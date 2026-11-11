@@ -29,6 +29,10 @@
 
 - [原独立25题译稿](working/CEMC_2026/Pascal2026_25questions_study_draft.tex) 仍保留不覆盖；此前Q10图形分区、Q17凸起凹口的数学语义已于本轮按主办方描述完成独立核验，正式版在 `certified/CEMC/Pascal2026_25questions.tex`。历史同源译稿不得重复计算。
 
+## GitHub构建阻塞说明（2026-11-11）
+
+[法国整卷与国内联赛作业均未分配运行器的API证据](audits/round134_github_actions_runner_not_assigned.md)：最新两次失败的job `runner_id=0`、`steps=[]`。**这不是已执行过Python或XeLaTeX却未通过的日志**；GitHub账户用量、许可或平台问题需要在运行页面核查。历史20页PDF不等于当前源码成功构建。
+
 ## 当前重点待核的国际整卷（不计入14份认证）
 
 | 国别 / 赛事 | 已有可编辑中文资料 | 主要待核事项 |

@@ -138,6 +138,10 @@ Hypatia、Euclid 两份旧中文译稿共 **14道大题、37个原卷小问**，
 
 [原题组8项数学证明式回归登记](qa/round134_tfjm_8problem_exact_math_example_checks.csv) · [独立源证据与边界](audits/round134_tfjm_source_derived_math_examples.md) · [从实际TeX重建数学几何的Python测试](scripts/check_round134_tfjm_exact_math_examples.py)。本轮精确校核第1题7:2薯片分配、第2题24点16棒且点棒度数正确、第4题项链旋转等价、第5题攀岩路线等长、第6题4幅箭头喷泉表格、第7题真假数字示例、第8题算法两轮行为，另保留第3题灵敏度严格端点。**65条旧题位不是65道新翻译；最新GitHub Actions实际构建与全卷独立终审未完成，严格认证继续14/50。**
 
+## 第134轮：GitHub Actions 运行器未获分配（与LaTeX源码错误区分）
+
+GitHub 2026-11-11 的法国TFJM²和国内联赛两条不同工作流都在约2秒后失败：两份job JSON均给出 `runner_id=0`、运行器名称为空、`steps=[]`。这意味着**没有任何Python或XeLaTeX步骤被执行**，无法凭这两次失败推断源码错误。[GitHub API证据与零付费排障步骤](audits/round134_github_actions_runner_not_assigned.md)。**法国新版本仍未成功构建，认证仍14/50**。
+
 ## 编辑与构建
 各 `.tex` 是独立的 XeLaTeX 文档；使用含 `ctexart`、`Noto CJK`、`amsmath` 与 TikZ 的 TeX 环境，分别运行两遍 `xelatex -no-shell-escape 文件名.tex`，再人工检查 PDF 图形与页边界。不要声称未实际运行的构建通过。
  
