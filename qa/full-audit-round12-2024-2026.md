@@ -113,3 +113,5 @@ XeLaTeX整册、GitHub Actions和成品PDF都已经验证。
 第12轮**30/87**，余**57**；全库来源首核
 **809/911**，待**102**（第11轮尚45题+第12轮尚57题）；
 最终严格批准**0**。开放专项风险4条。
+
+**2026-11-11已接入持续自动检查**：纯题库的GitHub Actions `build.yml`静态QA步骤增加 `python3 scripts/check_round12_2026B_independent_math.py`，对2026 B03/B07离散计数及B12精确圆几何和12条`source_image_first_pass=no`标记建立防回归约束。该脚本与现有题库完整性/来源校验在同一CI工作流中执行，**GitHub托管执行器当前仍存在未启动作业的问题，不能宣称新CI已实际成功运行或整册XeLaTeX PDF通过**。
