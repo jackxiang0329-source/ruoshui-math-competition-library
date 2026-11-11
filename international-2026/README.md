@@ -113,6 +113,15 @@ Hypatia、Euclid 两份旧中文译稿共 **14道大题、37个原卷小问**，
 - 法国原卷Q2 `k≥3,ℓ≥2`（按**PDF图像**，不可按损坏文本层理解为大于号）；Q3 `s∈(0,1)`、Q5两处角度端点差异、Q6图8编号疑义均保持；TFJM原卷**12物理页**全部查看，尚缺当前完整整卷实际重编译及65末级逐题终审，不晋级。
 - [可复跑的零依赖数学／来源回归脚本](scripts/check_round131_international_source_guards.py)，最新[50套目标表](tracking/round131_50sets_progress.csv)：**14/50 严格认证未发生变化，剩余36套**。国际专项文件与国内联赛定时任务隔离。
 
+
+## 第132轮：南非十年级第16题精确几何修图与法国TFJM自动构建
+
+- [FEMSSISA十年级研究稿](working/FEMSSISA_2026/FEMSSISA_G10_study_draft.tex) 的第16题在第131轮恢复坐标轴之后，**本轮进一步修正旧图不满足面积30**的错误。新图原样保留 $D(0,3)$、$C(3,0)$，采用 $A(5,8)$、$B(8,5)$，即 $\vec{DA}\cdot\vec{DC}=0$ 且 $|\det(\vec{DA},\vec{DC})|=30$。这些坐标只是可行几何图，并不向官方题干增加条件；原卷明确说明示意图不必按比例。
+- [自动几何回归脚本](scripts/check_round132_femssisa_q16_exact_geometry.py) 从**实际TeX源码坐标**直接计算垂直和面积，不接受只在审计文字里声称正确。精确重绘已做**真实XeLaTeX双遍、1页PDF渲染与人工查看**，无Overfull；这一技术复核并不等于FEMSSISA整套20题已终审。
+- 新增独立GitHub Actions [TFJM2026 V2整卷PDF编译流程](../.github/workflows/international-tfjm-v2.yml)，按正确的来源次序依次构建前言、Q1–Q7（其中Q7文件含第7、8两道研究题）、附录与主合订本。只在相关工作区变更或手动触发，成功时PDF保存为**14天GitHub Actions构建工件**，不声称刚提交即已编译成功，须以后续Actions结果为准。
+- 主仓库原有全国高中数学联赛的构建流程不改动版式，仅附加两项快速国际专项Python数学回归检查。**严格总数仍14/50**，版权未核实的南非与尚待当前完整构建的法国仍不冒充已终审。
+
+
 ## 编辑与构建
 各 `.tex` 是独立的 XeLaTeX 文档；使用含 `ctexart`、`Noto CJK`、`amsmath` 与 TikZ 的 TeX 环境，分别运行两遍 `xelatex -no-shell-escape 文件名.tex`，再人工检查 PDF 图形与页边界。不要声称未实际运行的构建通过。
  

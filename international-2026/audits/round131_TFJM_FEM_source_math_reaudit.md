@@ -32,3 +32,6 @@ The characters `\n` are literal backslash+n, **NOT** a line break. Because a per
 - TFJM has clear CC BY-SA 4.0.
 - Public availability of FEMSSISA PDF does not prove publisher grants translation republication. These remain private study drafts / source audits. Neither G10 nor G11 is newly strict-final.
 - This round is mathematically substantive QA and a repaired original drawing, **not 105 new translation questions or 3 newly certified papers**. Independent certified whole-paper tally remains **14/50**.
+
+## Round132 follow-up: exact figure mathematics, source is still a study draft
+The G10 Q16 coordinate-axes bug was corrected in round131. The formerly illustrative rectangle A(2,5),B(5,2),C(3,0),D(0,3) was orthogonal but area only 12; that could visually contradict the official stated area30. Round132 changes the illustration to A(5,8), B(8,5), C(3,0), D(0,3). Dot product DA·DC=0, determinant absolute value30; all textual givens unchanged. Independent small XeLaTeX test two passes, 1-page PDF rendered and inspected. `scripts/check_round132_femssisa_q16_exact_geometry.py` parses the exact source numbers. Still not a license to publish and not a full-paper certification.

@@ -18,6 +18,10 @@ jobs:
         run: python3 scripts/check_questions_only.py
       - name: Validate 2022–2026 paper provenance, aliases and source-slot statuses
         run: python3 scripts/check_external_sources.py
+      - name: Validate international source/math guards (does not certify source rights)
+        run: |
+          python3 international-2026/scripts/check_round131_international_source_guards.py
+          python3 international-2026/scripts/check_round132_femssisa_q16_exact_geometry.py
       - name: Build question-only ElegantBook PDF with XeLaTeX
         uses: xu-cheng/latex-action@v3
         with:
