@@ -19,7 +19,7 @@ main=(ROOT/'main-questions.tex').read_text(encoding='utf-8')
 found=[]
 for path in paths:
     s=path.read_text(encoding='utf-8')
-    ids=re.findall(r'\\begin\{rsproblem\}\{(\d{4}-(?:\d{2}|[AB]\d{2}|A1-\d{2}))\}',s)
+    ids=re.findall(r'\\begin\{rsproblem\}\{(\d{4}-(?:(?:A1|A2|B1|A|B)-?)?\d{2})\}',s)
     if re.search(r'\\begin\{rssolution\}|\\rsanswer|\\begin\{solution\}',s):
         errors.append(f'{path}: contains forbidden solution/answer macro')
     if re.search(r'[\x00-\x08\x0b\x0c\x0e-\x1f]',s):
