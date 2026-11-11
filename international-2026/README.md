@@ -25,6 +25,12 @@
 - `tracking/legacy_51_unique_2026-11-04.csv`：2026-11-04 既有 51 卷去重候选表，**历史草稿状态**，不是 51 套严格认证。
 - `tracking/legacy_51_southafrica_2026-11-05.csv`：2026-11-05 南非卷补录更新后的 51 行候选总表。两表均从既有文件库内容迁移；不能重复计数、不能以早期“完整”自动抵消第120轮终审缺口。
  
+## 第121轮补录与跨库迁移（2026-11-11）
+- `working/TFJM2026_V2/`：8 道研究大题、9 份可单独编译的 TeX 源稿、整卷拼版主文件及无需旧轮目录的 `build.sh`；官方 2026-01-08 V2 确认第3题 (0<s<1)，历史65个末级问题的QA见 `qa/TFJM_round119_65_leaves_QA.csv`。
+- `working/Romania_ONM_2026/`：11/12年级各4题，旧译稿暂存，公开再版许可和独立原题卷终核待确认。
+- `working/FEMSSISA_2026/`：十年级20题旧学习稿，十/十一年级40题原印定位及十二年级20项历史证据；数学疑义待查。
+- 源码及风险见 `audits/round121_migration_evidence.md`，轮次工作表见 `tracking/round121_migrated_working_status.csv`。**新终审0、既有可追溯终审3/50**。不把历史草稿重复记为新完成套卷。
+
 ## 编辑与构建
 各 `.tex` 是独立的 XeLaTeX 文档；使用含 `ctexart`、`Noto CJK`、`amsmath` 与 TikZ 的 TeX 环境，分别运行两遍 `xelatex -no-shell-escape 文件名.tex`，再人工检查 PDF 图形与页边界。不要声称未实际运行的构建通过。
  
