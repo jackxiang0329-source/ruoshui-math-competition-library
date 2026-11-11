@@ -129,6 +129,11 @@ Hypatia、Euclid 两份旧中文译稿共 **14道大题、37个原卷小问**，
 - SSMR官方[版权声明](https://ssmr.ro/node/463)强调商业使用需要书面授权，但不提供可直接认定中文译稿自由公开传播的许可证。罗马尼亚两卷仍放在研究稿，十二年级第3题“环是否有限”原印疑义未自作补充。法国TFJM²原卷有CC BY-SA 4.0，但整卷GitHub CI依旧未获成功证明。
 - [最新版50槽来源与严格认证表](tracking/round133_50sets_progress.csv)保持**14/50严格整卷通过、36套待核**，并分别刷新罗马尼亚第8、第9槽的证据。**没有虚报新翻译题数、新认证数或GitHub整卷成功编译数。**
 
+## 第133轮：TFJM²已存20页PDF归档预检（不能代替新版GitHub源码构建）
+
+- 在 ChatGPT 保存的老文件库找回**20物理页**的 TFJM² V2 历史中文合订PDF并做全页文本、矢量图形对象和低分辨率渲染盘点；所有页面都有文本，前言/研究Q1–Q8/附录均有对应页。[20页逐页预检](qa/round133_tfjm_20page_archived_pdf_preflight.csv) · [档案来源与当前版本差异报告](audits/round133_tfjm_20page_archive_preflight.md)。
+- 这份11月10日旧PDF**不是11月11日GitHub最新9份TFJM TeX的构建结果**，图4还有待复核旧版说明；新的TFJM GitHub Actions构建仍失败，没有可用日志。严格认证继续为**14/50**；不把老合订PDF冒充当前严格终审卷。
+
 ## 编辑与构建
 各 `.tex` 是独立的 XeLaTeX 文档；使用含 `ctexart`、`Noto CJK`、`amsmath` 与 TikZ 的 TeX 环境，分别运行两遍 `xelatex -no-shell-escape 文件名.tex`，再人工检查 PDF 图形与页边界。不要声称未实际运行的构建通过。
  
