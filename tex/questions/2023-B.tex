@@ -135,7 +135,39 @@ ab+c=1.
 OD=2,\quad AD=3,\quad BD=4,\quad CD=5.
 \]
 证明三角形 $ABE$ 与三角形 $CDE$ 的周长相等。
-\par\noindent{\footnotesize\color{rsgray}原卷配图尚待绘制；点序须与清晰原卷再次对照。}
+\begin{center}
+\begin{tikzpicture}[scale=.51,line join=round]
+% Exact representative of the source conditions; not a facsimile.
+% D=(0,0), A=(-3,0), B=(4,0), O=(1/2,sqrt(15)/2).
+% C=((13-3sqrt(385))/16,(13sqrt(15)+sqrt(231))/16).
+% E=(-3/2,-3sqrt(15)/2), so O,D,E are collinear in order.
+\coordinate (A) at (-3,0);
+\coordinate (D) at (0,0);
+\coordinate (B) at (4,0);
+\coordinate (O) at (.5,{sqrt(15)/2});
+\coordinate (E) at (-1.5,{-3*sqrt(15)/2});
+\coordinate (C) at ({(13-3*sqrt(385))/16},
+                   {(13*sqrt(15)+sqrt(231))/16});
+\coordinate (U) at (.5,{-17/(2*sqrt(15))});
+% Omega is the circumcircle of ABC, and the dashed circle is (AOBE).
+\draw[gray!70,thin] (O) circle (4);
+\draw[gray!65,densely dashed,thin] (U) circle ({16/sqrt(15)});
+\draw[thick] (A)--(B)--(C)--cycle
+  (O)--(E)
+  (A)--(E)--(B)
+  (C)--(D)--(E)
+  (C)--(O);
+\foreach \p/\position in
+ {A/left,B/right,C/above,D/below,O/right,E/below}
+ {\fill (\p) circle (1.4pt)
+  node[\position,inner sep=2pt] {$\p$};}
+\end{tikzpicture}
+\end{center}
+\par\noindent{\footnotesize\color{rsgray}
+独立数值构型而非原卷原图：$AB=7$、$OD=2$、$AD=3$、
+$BD=4$、$CD=5$，$O$为$\triangle ABC$外心，
+且$A,O,B,E$共圆；$DE=6$。图已按这些条件验证，
+原卷视觉版式和整册XeLaTeX终校仍待完成。}
 \end{rsproblem}
 
 \begin{rsproblem}{2023-B13}
