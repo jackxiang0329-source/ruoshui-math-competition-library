@@ -24,33 +24,32 @@ $mx^2+ny^2=1$（$m\ne0,\ n\ne0$）在同一坐标系中的示意图，它应是
 \begin{center}
 \begin{tikzpicture}[scale=.72, line cap=round, line join=round]
 % Four independently redrawn alternatives based on S1 original scan p.15.
-% Topology is retained; intersection locations are schematic, not exact.
+% Topology is sourced from S1 p.15; curve equations in all four options are exact.
 \begin{scope}[shift={(0,0)}]
  \draw[->,thin] (-1.55,0)--(1.6,0) node[right]{$x$};
  \draw[->,thin] (0,-1.35)--(0,1.5) node[above]{$y$};
  \draw[dashed,gray] (-1.1,-1.2)--(1.25,1.25) (-1.1,1.2)--(1.25,-1.25);
- \draw[thick] (-1.1,1.17)..controls (-.5,.61) and (-.23,.54)..(0,.53)..controls (.5,.53) and (.85,.89)..(1.2,1.28);
- \draw[thick] (-1.1,-1.17)..controls (-.5,-.61) and (-.23,-.54)..(0,-.53)..controls (.5,-.53) and (.85,-.89)..(1.2,-1.28);
- \draw[thick] (0,0)..controls (.34,.23) and (.68,.88)..(1.05,1.3);
- \draw[thick] (0,0)..controls (.34,-.23) and (.68,-.88)..(1.05,-1.3);
+ % Exact candidate (A): m=-20/3, n=4. Both conics share m,n.
+ \draw[thick,domain=-1.1:1.1,samples=80] plot (\x,{sqrt(.25+(5/3)*\x*\x)}) plot[domain=1.1:-1.1] (\x,{-sqrt(.25+(5/3)*\x*\x)});
+ \draw[thick,domain=-1.3:1.3,samples=80,variable=\t] plot ({(3/5)*\t*\t},{\t});
  \node[below left] at (0,0){$O$}; \node at (0,-1.85){(A)};
 \end{scope}
 \begin{scope}[shift={(4.25,0)}]
  \draw[->,thin] (-1.55,0)--(1.6,0) node[right]{$x$};
  \draw[->,thin] (0,-1.35)--(0,1.5) node[above]{$y$};
  \draw[dashed,gray] (-1.1,-1.2)--(1.25,1.25) (-1.1,1.2)--(1.25,-1.25);
- \draw[thick] (-1.1,.98)..controls (-.45,.41) and (-.15,.35)..(0,.35)..controls (.6,.35) and (.88,.84)..(1.2,1.14);
- \draw[thick] (-1.1,-.98)..controls (-.45,-.41) and (-.15,-.35)..(0,-.35)..controls (.6,-.35) and (.88,-.84)..(1.2,-1.14);
- \draw[thick] (0,0)..controls (-.4,.3) and (-.77,.9)..(-1.03,1.26);
- \draw[thick] (0,0)..controls (-.4,-.3) and (-.77,-.9)..(-1.03,-1.26);
+ % Exact separate conics in candidate (B); left-opening parabola cannot
+ % share signs of m,n with a vertically opening hyperbola.
+ \draw[thick,domain=-1.1:1.1,samples=80] plot (\x,{sqrt(.35*.35+.8*.8*\x*\x)}) plot[domain=1.1:-1.1] (\x,{-sqrt(.35*.35+.8*.8*\x*\x)});
+ \draw[thick,domain=-1.3:1.3,samples=80,variable=\t] plot ({-.62*\t*\t},{\t});
  \node[below left] at (0,0){$O$}; \node at (0,-1.85){(B)};
 \end{scope}
 \begin{scope}[shift={(8.5,0)}]
  \draw[->,thin] (-1.55,0)--(1.6,0) node[right]{$x$};
  \draw[->,thin] (0,-1.35)--(0,1.5) node[above]{$y$};
  \draw[thick] (0,0) ellipse (1.28 and .68);
- \draw[thick] (0,0)..controls (.3,.1) and (.53,.73)..(1.25,1.0);
- \draw[thick] (0,0)..controls (.3,-.1) and (.53,-.73)..(1.25,-1.0);
+ % Exact separate conics in candidate (C), right-opening parabola.
+ \draw[thick,domain=-1:1,samples=80,variable=\t] plot ({1.25*\t*\t},{\t});
  \node[below left] at (0,0){$O$}; \node at (0,-1.85){(C)};
 \end{scope}
 \begin{scope}[shift={(12.75,0)}]
@@ -66,7 +65,7 @@ $mx^2+ny^2=1$（$m\ne0,\ n\ne0$）在同一坐标系中的示意图，它应是
 \end{scope}
 \end{tikzpicture}
 \end{center}
-\par\noindent{\footnotesize\color{rsgray}四图按S1原书第15页原图独立重绘为可编辑TikZ：保留坐标轴、曲线开口、椭圆与双曲线类型、渐近线及四图标签；其中(D)已改用同一组正系数所确定的椭圆及左开口抛物线精确方程，交点自动一致；其他三图比例仍为示意，尚待原图终校及整册PDF验收。}
+\par\noindent{\footnotesize\color{rsgray}四图按S1原书第15页原图独立重绘为可编辑TikZ：保留坐标轴、曲线开口、椭圆与双曲线类型、渐近线及四图标签；其中(A)用同一组负/正系数精确画出竖开双曲线和右开抛物线；(B)(C)各自的两条曲线也改为精确参数曲线，但它们不应被误当成共享同一组$m,n$的有效解；(D)沿用已复核的同系数椭圆及左开抛物线。四图的示意比例、原版和整册PDF仍待终审。}
 \end{rsproblem}
 \begin{rsproblem}{1985-05}
 设 $Z,W,\lambda$ 为复数，$|\lambda|\ne1$，关于 $Z$ 的方程
