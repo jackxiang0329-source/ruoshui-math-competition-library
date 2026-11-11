@@ -1,8 +1,8 @@
 # 2026 全球高中数学竞赛 · 已录试题和终审总目录
 
-> **严格终审通过：7/50套**。**GitHub已有47份历史可编辑LaTeX文档**（部分重复、未认证或仅局部题）。**47份均有双遍XeLaTeX成功记录**。47是历史文件数，不等于47份不同的严格认证赛卷。
+> **严格终审通过：8/50套**。**GitHub已有47份历史可编辑LaTeX文档**（部分重复、未认证或仅局部题）。**47份均有双遍XeLaTeX成功记录**。47是历史文件数，不等于47份不同的严格认证赛卷。
 
-## 7份严格终审整卷
+## 8份严格终审整卷
 
 1. [NZMO 2026 第一轮（9题）](certified/NZMO/NZMO2026_R1_9questions.tex)
 2. [NZMO 2026 第二轮（5题）](certified/NZMO/NZMO2026_R2_5questions.tex)
@@ -12,6 +12,8 @@
 
 6. **[CEMC Hypatia 2026（4题／12小问）](certified/CEMC/Hypatia2026_4questions.tex)** · [官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026HypatiaContest.html) · [整卷核验](audits/round128_Hypatia_Euclid_independent_final.md)
 7. **[CEMC Euclid 2026（10题／25小问）](certified/CEMC/Euclid2026_10questions.tex)** · [官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026EuclidContest.html) · [整卷核验](audits/round128_Hypatia_Euclid_independent_final.md)
+
+8. **[CEMC Fryer 2026（4题／12小问）](certified/CEMC/Fryer2026_4questions.tex)** · [官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026FryerContest.html) · [全部12小问核验](audits/round128_Fryer2026_independent_final.md)
 
 ## 47份历史LaTeX可编辑稿：按GitHub文件逐一列出
 

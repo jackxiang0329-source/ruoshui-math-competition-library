@@ -2,7 +2,7 @@
  
 本目录自 2026-11-11 起作为全球 50 套专项的 GitHub 续录位置；**不要把全球赛卷放进根目录的全国高中数学联赛纯试题汇编**，也不改动 `main-questions.tex` 与既有 CI 校验。
 
-## 已严格终审的完整中文赛卷（累计 7/50）
+## 已严格终审的完整中文赛卷（累计 8/50）
 - `certified/NZMO/NZMO2026_R1_9questions.tex`：新西兰 NZMO 2026 第一轮，9 题；CC BY 4.0；此前第111轮严格核验。
 - `certified/NZMO/NZMO2026_R2_5questions.tex`：新西兰 NZMO 2026 第二轮，5 题；CC BY 4.0；此前第111轮严格核验。
 - `certified/ETEAM/ETEAM2026_V1_9questions.tex`：ETEAM 2026 V1，9 道研究题（85个末级问题）；CC BY-SA 4.0；此前第117轮严格核验。
@@ -10,11 +10,12 @@
 - `certified/CEMC/Galois2026_4questions.tex`：**加拿大 CEMC Galois 2026 十年级完整4大题（全部13小问）**；官方HTML逐小问核对、精确坐标图可编辑TikZ补绘；双遍XeLaTeX编译生成2页中文PDF并全部视觉查看，CC BY-NC 4.0署名非商业；历史旧稿重新终审晋级。
 - `certified/CEMC/Hypatia2026_4questions.tex`：**2026 Hypatia 十一年级4题／12小问**；官方PDF和网页逐题核对，四组圆相切图补绘，双遍XeLaTeX生成3页并全页查验，CC BY-NC 4.0署名非商业。
 - `certified/CEMC/Euclid2026_10questions.tex`：**2026 Euclid 10题／25小问**；官方原卷核验、四张精确几何示意和两条原印闭式备注，双遍XeLaTeX生成3页全页检查，CC BY-NC 4.0署名非商业。
+- `certified/CEMC/Fryer2026_4questions.tex`：**2026 Fryer 九年级4题／12小问**；官方2页正文核验、3幅点阵与2幅圆柱图全部补绘，双遍XeLaTeX生成3页并全页视觉复查；CC BY-NC 4.0署名非商业。
  
-以上七份均为**已有译稿迁入或重新严格认证，净新增翻译题0**；不得误报为本轮新增三套。此前的部分题稿曾本地双遍编译和逐页检查，**迁入后的三份 GitHub 文件本轮尚未重新 XeLaTeX 编译，不声明其在本仓库已构建通过**。所有原作署名及改编许可均应保留。原题与授权来源见各 TeX 文件及 `qa/`。
+以上八份均为**已有译稿迁入或重新严格认证，净新增翻译题0**；不得误报为本轮新增三套。此前的部分题稿曾本地双遍编译和逐页检查，**迁入后的三份 GitHub 文件本轮尚未重新 XeLaTeX 编译，不声明其在本仓库已构建通过**。所有原作署名及改编许可均应保留。原题与授权来源见各 TeX 文件及 `qa/`。
  
 ## 50套项目进度与待核
-- `tracking/50sets_strict_baseline_round120.csv` 为 2026-11-10 第120轮 50 个**目标槽位**严格质检表。当前已认证7套，其余43个槽位尚未获得同等级整卷终审；空槽**不等于没有历史题稿**。
+- `tracking/50sets_strict_baseline_round120.csv` 为 2026-11-10 第120轮 50 个**目标槽位**严格质检表。当前已认证8套，其余42个槽位尚未获得同等级整卷终审；空槽**不等于没有历史题稿**。
 - `qa/USAMTS_round120_10questions_source_only.csv` 仅为 2026 年两轮十题官方来源定位与图形条件审计；**没有上传受限制的原卷全文或图**。
 - `audits/USAMTS_round120_source_audit_from_library.tex` 从已有 ChatGPT 文件库原始 TeX 稿迁入，是原创来源审计，**不是新翻译的整卷**。
 - 早期“51份唯一卷/52套候选表”属于另一套历史候选清单，含未独立审核的完成标记，不能与此处 3/50 严格统计混算。更新时应去重并保留来源证据、版权状态、疑题日志。
@@ -64,8 +65,8 @@
 
 ## 第127轮：GitHub首页可见47份题稿，新晋级2份完整认证
 
-- [直接打开全部47份旧译稿及7份严格整卷的总目录](CATALOG.md)。
-- 最新目标表：[round127_50sets_progress.csv](tracking/round127_50sets_progress.csv) · **严格整卷7/50**。
+- [直接打开全部47份旧译稿及8份严格整卷的总目录](CATALOG.md)。
+- 最新目标表：[round127_50sets_progress.csv](tracking/round127_50sets_progress.csv) · **严格整卷8/50**。
 - UMO：完整6道正式题、官方2页原卷、3组图示、2遍XeLaTeX和3页中文译卷，证据见[完整终审报告](audits/round127_UMO2026_independent_final.md)；署名且仅限非商业教育。
 - 47份可编辑资料**不等于47套严格认证**；此前历史恢复进度、图形疑点、版权限制原样保留。
 
@@ -74,6 +75,8 @@
 ## 第128轮：另两份CEMC全卷严格晋级
 
 Hypatia、Euclid 两份旧中文译稿共 **14道大题、37个原卷小问**，本轮独立对照CEMC官方2026年完整题面和原卷PDF，8幅示意图依据数学条件精确构造，所有页面双遍XeLaTeX及全页渲染通过，源文件在GitHub的blob SHA与真实编译稿完全一致。证据见 [37条逐小问QA](qa/round128_Hypatia_Euclid_37parts_official_QA.csv) 和 [整卷严格终审报告](audits/round128_Hypatia_Euclid_independent_final.md)。**严格整卷现为7/50，历史47份可编辑稿仍在working，不重复算净新翻译。**
+
+- Fryer 2026：新增第8份完整赛卷 [正式TeX](certified/CEMC/Fryer2026_4questions.tex)，[12小问QA表](qa/round128_Fryer2026_12parts_official_QA.csv)，[完整审计](audits/round128_Fryer2026_independent_final.md)。本轮3份新认证全是旧译稿晋级，净新增翻译0。
 
 ## 编辑与构建
 各 `.tex` 是独立的 XeLaTeX 文档；使用含 `ctexart`、`Noto CJK`、`amsmath` 与 TikZ 的 TeX 环境，分别运行两遍 `xelatex -no-shell-escape 文件名.tex`，再人工检查 PDF 图形与页边界。不要声称未实际运行的构建通过。
