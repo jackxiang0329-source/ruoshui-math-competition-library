@@ -2,7 +2,7 @@
  
 本目录自 2026-11-11 起作为全球 50 套专项的 GitHub 续录位置；**不要把全球赛卷放进根目录的全国高中数学联赛纯试题汇编**，也不改动 `main-questions.tex` 与既有 CI 校验。
 
-## 已严格终审的完整中文赛卷（累计 11/50）
+## 已严格终审的完整中文赛卷（累计 13/50）
 - `certified/NZMO/NZMO2026_R1_9questions.tex`：新西兰 NZMO 2026 第一轮，9 题；CC BY 4.0；此前第111轮严格核验。
 - `certified/NZMO/NZMO2026_R2_5questions.tex`：新西兰 NZMO 2026 第二轮，5 题；CC BY 4.0；此前第111轮严格核验。
 - `certified/ETEAM/ETEAM2026_V1_9questions.tex`：ETEAM 2026 V1，9 道研究题（85个末级问题）；CC BY-SA 4.0；此前第117轮严格核验。
@@ -14,11 +14,13 @@
 - `certified/CEMC/Cayley2026_25questions.tex`：**2026 Cayley十年级25题**；全卷原PDF文本及选项核验，精确重构三段半圆、四切圆和三维切割交点，XeLaTeX双遍生成5页，2026-11-11晋级。
 - `certified/CEMC/Fermat2026_25questions.tex`：**2026 Fermat十一年级25题**；全卷核验，修正矩形所有8/10长度并补全正方形内等边三角形，XeLaTeX双遍生成4页，2026-11-11晋级。
 - `certified/CEMC/CTMC2026_Individual_10questions.tex`：**2026 CTMC 加拿大团体赛个人赛完整10题**；官方全部10题独立逐条核对，第7题正规六边形及GHJ等边三角形精确重绘，双遍XeLaTeX生成2页并逐页检查，许可CC BY-NC 4.0。
+- `certified/CEMC/CTMC2026_Team_25questions.tex`：**2026 CTMC 团队赛完整25题**；依据CEMC官方全部题面独立逐题核对，4张图、扇形角度和面积平分图精确修正；两遍XeLaTeX编译3页。
+- `certified/CEMC/CTMC2026_Relay_9questions.tex`：**2026 CTMC 接力赛三组9席完整题**；按官方原题与解答校正数轴、直线角度、矩形标签；两遍XeLaTeX编译2页。
  
-以上十一份均为**已有译稿迁入或重新严格认证，净新增翻译题0**；不得误报为本轮新增三套。此前的部分题稿曾本地双遍编译和逐页检查，**迁入后的三份 GitHub 文件本轮尚未重新 XeLaTeX 编译，不声明其在本仓库已构建通过**。所有原作署名及改编许可均应保留。原题与授权来源见各 TeX 文件及 `qa/`。
+以上十三份均为**已有译稿迁入或重新严格认证，净新增翻译题0**；不得误报为本轮新增三套。此前的部分题稿曾本地双遍编译和逐页检查，**迁入后的三份 GitHub 文件本轮尚未重新 XeLaTeX 编译，不声明其在本仓库已构建通过**。所有原作署名及改编许可均应保留。原题与授权来源见各 TeX 文件及 `qa/`。
  
 ## 50套项目进度与待核
-- `tracking/50sets_strict_baseline_round120.csv` 为 2026-11-10 第120轮 50 个**目标槽位**严格质检表。当前已认证11套，其余39个槽位尚未获得同等级整卷终审；空槽**不等于没有历史题稿**。
+- `tracking/50sets_strict_baseline_round120.csv` 为 2026-11-10 第120轮 50 个**目标槽位**严格质检表。当前已认证13套，其余37个槽位尚未获得同等级整卷终审；空槽**不等于没有历史题稿**。
 - `qa/USAMTS_round120_10questions_source_only.csv` 仅为 2026 年两轮十题官方来源定位与图形条件审计；**没有上传受限制的原卷全文或图**。
 - `audits/USAMTS_round120_source_audit_from_library.tex` 从已有 ChatGPT 文件库原始 TeX 稿迁入，是原创来源审计，**不是新翻译的整卷**。
 - 早期“51份唯一卷/52套候选表”属于另一套历史候选清单，含未独立审核的完成标记，不能与此处 3/50 严格统计混算。更新时应去重并保留来源证据、版权状态、疑题日志。
@@ -68,8 +70,8 @@
 
 ## 第127轮：GitHub首页可见47份题稿，新晋级2份完整认证
 
-- [直接打开全部47份旧译稿及11份严格整卷的总目录](CATALOG.md)。
-- 最新目标表：[round127_50sets_progress.csv](tracking/round127_50sets_progress.csv) · **严格整卷11/50**。
+- [直接打开全部47份旧译稿及13份严格整卷的总目录](CATALOG.md)。
+- 最新目标表：[round127_50sets_progress.csv](tracking/round127_50sets_progress.csv) · **严格整卷13/50**。
 - UMO：完整6道正式题、官方2页原卷、3组图示、2遍XeLaTeX和3页中文译卷，证据见[完整终审报告](audits/round127_UMO2026_independent_final.md)；署名且仅限非商业教育。
 - 47份可编辑资料**不等于47套严格认证**；此前历史恢复进度、图形疑点、版权限制原样保留。
 
@@ -90,7 +92,12 @@ Hypatia、Euclid 两份旧中文译稿共 **14道大题、37个原卷小问**，
 ## 第130轮：CTMC个人赛10题晋级第11份严格整卷
 
 - [完整10题TeX](certified/CEMC/CTMC2026_Individual_10questions.tex) · [10题独立原文QA](qa/round130_CTMC_individual_10q.csv) · [官方来源和精确六边形图数学复核](audits/round130_CTMC_individual_independent_final.md)。
-- CTMC团队赛25题与接力9席目前仍保留在工作区，且部分原图、相切/坐标条件尚未完成同等级核查，**不能当作已认证**；本轮净新增翻译0。
+- CTMC团队赛25题和接力9席已于同轮完成官方2026题面全量数学条件质检、原图等价重绘和双遍XeLaTeX构建，并独立晋级 certified；本轮净新增翻译0。
+
+## 第130轮续批：CTMC团队和接力全量34题完成严格核查
+
+- [团队赛25题TeX](certified/CEMC/CTMC2026_Team_25questions.tex)、[接力9席TeX](certified/CEMC/CTMC2026_Relay_9questions.tex)；[34条逐题独立原文QA](qa/round130_CTMC_team_relay_34q.csv)、[精确图形修复审计](audits/round130_CTMC_team_relay_independent_review.md)。
+- 两份各双遍XeLaTeX均通过，合计生成5页PDF并逐页抽检，修复团队题13图面积误差与接力题2A数轴错误。**严格总数13/50，净新翻译0，PDF二进制尚未提交**。
 
 ## 编辑与构建
 各 `.tex` 是独立的 XeLaTeX 文档；使用含 `ctexart`、`Noto CJK`、`amsmath` 与 TikZ 的 TeX 环境，分别运行两遍 `xelatex -no-shell-escape 文件名.tex`，再人工检查 PDF 图形与页边界。不要声称未实际运行的构建通过。

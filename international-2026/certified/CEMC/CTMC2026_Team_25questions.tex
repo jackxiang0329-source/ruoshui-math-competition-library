@@ -1,0 +1,124 @@
+\documentclass[UTF8,10.5pt,a4paper,fontset=none]{ctexart}
+\usepackage{amsmath,amssymb,geometry,enumitem,fancyhdr,xurl,hyperref,xcolor,booktabs,tikz,array,needspace}
+\setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}
+\geometry{left=21mm,right=21mm,top=24mm,bottom=21mm}
+\definecolor{navy}{HTML}{174265}\hypersetup{colorlinks=true,urlcolor=navy}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{2026 CTMC 题目·非官方中文学习本}\fancyfoot[C]{\thepage}\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}\setlist[enumerate,1]{label=\textbf{第\arabic*题},leftmargin=*,itemsep=10pt}
+\newcommand{\imgnote}{\par\small\textcolor{gray}{【图形题：具体标点／角度／网格结构须参阅官方题目中的原始示意图；文字条件已翻译，当前不作图形已完整复原的声明。】}\normalsize}
+\begin{document}
+\begin{center}{\LARGE\bfseries 2026 加拿大团体数学竞赛 CTMC}\par
+{\large 团队赛25题完整中文题面}\par\small 45分钟 · 不允许使用计算设备\end{center}
+\noindent\textbf{2026 官方原题：}\url{https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026CTMCProblems.html}。\par
+\noindent\textbf{版权：} © University of Waterloo CEMC；依 CC BY-NC 4.0 署名、非商业条件中文改编，不代表主办方官方译本。只含原题，不附解答。\par\medskip
+\section*{一、团队赛（25 道题，45 分钟）}
+\begin{enumerate}
+\item 若用长、宽、高为 $1\times1\times2$ 的长方体积木完全堆成图示长方体，一共用了多少块积木？原图的正面是 $3\times3$ 正方形：上、下行分别由一个 $1\times1$ 正方形与一个 $1\times2$ 矩形组成，中行顺序相反；侧面按原图由 $1\times1$ 与 $1\times2$ 的砖面拼成。
+\begin{center}
+\begin{tikzpicture}[scale=0.95,line cap=round,line join=round,>=stealth]
+
+\begin{scope}[scale=.66]
+ \node[above] at (1.5,3.25) {正面：$3\times3$};
+ \draw[thick] (0,0) rectangle (3,3);
+ \draw (0,1)--(3,1) (0,2)--(3,2);
+ \draw (1,0)--(1,1) (2,1)--(2,2) (1,2)--(1,3);
+ \foreach \x/\y in {.5/.5,2/.5,1/1.5,2.5/1.5,.5/2.5,2/2.5}{\fill (\x,\y) circle(.02);}
+\end{scope}
+\begin{scope}[shift={(3.25,0)},scale=.66]
+ \node[above] at (2,3.25) {右侧面：$4\times3$};
+ \draw[thick] (0,0) rectangle (4,3);
+ \draw (0,1)--(4,1) (0,2)--(4,2);
+ \draw (1,0)--(1,1) (3,0)--(3,1);
+ \draw (2,1)--(2,2);
+ \draw (1,2)--(1,3) (3,2)--(3,3);
+\end{scope}
+\node[below] at (3.2,-.25) {两面拼缝正投影视图；每块积木为 $1\times1\times2$};
+\end{tikzpicture}
+\end{center}
+
+\item 若 $4\le a\le20$，求 $\dfrac{100}{a}$ 的最大值。
+\item 一个正方形和一个圆的面积相等。若圆的半径为 $2$，求正方形的边长。
+\item 图示给出了四个角，分别标记为 $x^\circ,2x^\circ,3x^\circ,y^\circ$。若 $x+y=60$，求 $y$。
+\begin{center}
+\begin{tikzpicture}[scale=0.85,line cap=round,line join=round,>=stealth]
+
+\draw[thick] (0,0) circle (1.7);
+\foreach \ang in {0,90,108,192,234}{\draw (0,0)--(\ang:1.7);}
+\node at (45:0.7) {$90^\circ$};
+\node at (99:1.0) {$y^\circ$};
+\node at (160:1.05) {$2x^\circ$};
+\node at (215:1.1) {$x^\circ$};
+\node at (298:.87) {$3x^\circ$};
+\draw (.19,0)--(.19,.19)--(0,.19);
+\node[below] at (0,-2.1) {$x+y=60$，按扇区示意（角度不按比例）};
+\end{tikzpicture}
+\end{center}
+
+\item 一个三位正整数 $N$ 的十位数字是 $0$，百位与个位数字之和为 $11$。把三个数字颠倒顺序后形成的新整数比 $N$ 大 $495$。求 $N$。
+\item Zendaya 在方格纸上，从 $(0,0)$ 出发用红笔反复画“沿网格线向右走 $1$ 单位、向上走 $1$ 单位”的折线；另从 $(0,0)$ 出发用蓝笔反复画“向上走 $2$ 单位、向右走 $2$ 单位”的折线。不计原点，红蓝折线恰好在 $2026$ 处相接触。求红线与蓝线围成的区域面积。
+\item 若 $\dfrac{65}{49}=1+\dfrac{1}{a+\frac1b}$，其中 $a,b$ 为正整数，求 $a,b$。
+\item 四个圆轮 $A,B,C,D$ 均绕各自圆心旋转，半径依次为 $1,5,2,3\,\mathrm{cm}$。转动 $A$ 会带动 $B$，再带动 $C$，继而带动 $D$；运动中各接触处均无滑动。若 $D$ 每秒转 $1$ 圈，$A$ 每秒转多少圈？
+\item 素数 $a,b,c$ 满足 $2a+5b+10c=155$ 且 $c-b=4$。求 $a,b,c$。
+\item 原卷给出标准键盘布局；从字母 $Q$ 出发，到字母 $M$ 结束，每一步只能走到键盘上当前字母\emph{正下方}或\emph{正右方}紧邻的一个字母。例如 $D$ 后面只能接 $F$ 或 $X$。可以形成多少个这样的字母序列？\par\small 键盘三行依次为 \texttt{QWERTYUIOP}、\texttt{ASDFGHJKL}、\texttt{ZXCVBNM}。\normalsize
+\begin{center}\begin{tikzpicture}[x=.59cm,y=.59cm]
+\foreach \i/\letter in {0/Q,1/W,2/E,3/R,4/T,5/Y,6/U,7/I,8/O,9/P}{
+\draw[thick,rounded corners=1pt] (\i,0) rectangle ++(.88,.88);
+\node at ({\i+.44},.44){\textsf{\letter}};}
+\foreach \i/\letter in {0/A,1/S,2/D,3/F,4/G,5/H,6/J,7/K,8/L}{
+\draw[thick,rounded corners=1pt] ({\i+.5},-1) rectangle ++(.88,.88);
+\node at ({\i+.94},-.56){\textsf{\letter}};}
+\foreach \i/\letter in {0/Z,1/X,2/C,3/V,4/B,5/N,6/M}{
+\draw[thick,rounded corners=1pt] ({\i+1.5},-2) rectangle ++(.88,.88);
+\node at ({\i+1.94},-1.56){\textsf{\letter}};}
+\end{tikzpicture}\par\small 按原键盘行位错开：D正下方为X，正右方为F。
+\end{center}
+
+\item 定义命令 $\operatorname{swap}(i,j)$：交换某单词中第 $i$ 和第 $j$ 个字母。例如对 \texttt{TABLE} 执行 $\operatorname{swap}(1,4)$ 得到 \texttt{LABTE}。初始单词为 \texttt{CANDY}，执行如下程序，求最终输出单词：
+\begin{quote}\ttfamily 输入单词；重复2026次：交换(1,2)，交换(3,5)，交换(2,4)；输出最终单词。\end{quote}
+请注意，每一种交换命令都总共执行 $2026$ 次。
+\item 对正整数 $n$，设 $S_n$ 为它的十进制各位数字之和。恰有一个正整数 $c$ 满足 $c=11S_c$。求 $c$。
+\item 正方形 $ABCD$ 的边长为 $12$，$FG\parallel BC$，$EF=\frac12 AB$，且对角线 $BD$ 把 $\triangle GEF$ 分成面积相同的两块。求 $\dfrac{AB}{AE}$ 的精确值。
+\begin{center}
+\begin{tikzpicture}[scale=0.79,line cap=round,line join=round,>=stealth]
+
+\coordinate (A) at (0,0);\coordinate (B) at (4,0);\coordinate (C) at (4,4);\coordinate (D) at (0,4);
+\pgfmathsetmacro{\fx}{2*sqrt(3)}
+\coordinate (E) at ({\fx-2},0);
+\coordinate (F) at (\fx,0);
+\coordinate (G) at (\fx,4);
+% BD: x+y=4; M=EG cap BD and N=FG cap BD.
+\coordinate (M) at ({2*\fx/3},{4-2*\fx/3});
+\coordinate (N) at (\fx,{4-\fx});
+\draw[thick] (A)--(B)--(C)--(D)--cycle (E)--(G)--(F) (D)--(B);
+\fill (M) circle (1.6pt);\fill (N) circle (1.6pt);
+\foreach \p/\dir in {A/below left,B/below right,C/above right,D/above left,E/below,F/below,G/above,M/above,N/right}{\fill (\p) circle (1.2pt) node[\dir,font=\small] {$\p$};}
+\node[below] at (2,-.56) {$AB=12,\ FG\parallel BC,\ EF=6$};
+\end{tikzpicture}
+\end{center}
+
+\item 大于 $1$ 的整数 $d$ 使 $332,456,549$ 被 $d$ 除的余数相同。求 $d$。
+\item 化学家有三个烧杯，每杯均为均匀混合的酸和水：$A$ 杯共 $40\,\mathrm{mL}$，酸占 $10\%$；$B$ 杯共 $50\,\mathrm{mL}$，酸占 $20\%$；$C$ 杯共 $50\,\mathrm{mL}$，酸占 $30\%$。他从三杯各取出一定体积，混合成共 $60\,\mathrm{mL}$、酸占 $25\%$ 的溶液。再把三杯剩余液体全部混合，新液体中酸的百分比是多少？
+\item 一个有 $n$ 项的等比数列 $t_1,\ldots,t_n$ 满足 $t_1t_n=3$，全部 $n$ 项的乘积为 $6561$。求 $n$。说明：等比数列的相邻项之比是非零常数。
+\item 从整数集合 $0\le x<360$ 中等可能随机选取一个整数 $x$。求不等式
+\[4\sin x\cos x+2\sin x>2\sqrt3\cos x+\sqrt3\]
+成立的概率。\textbf{注意：本题 $x$ 的角度单位是度，不是弧度。}
+\item 对两两不同的正整数 $x,y,z$，令
+\[N=42xyz+21yz+14xz+6xy+2x+3y+7z+1.\]
+在可写成\textbf{两两不同的素数之积}的整数 $N$ 中，求最小的 $N$。例如 $30=2\cdot3\cdot5$ 符合，$20=2\cdot2\cdot5$ 不符合。
+\item 等腰三角形 $ABC$ 满足 $AB=AC$，$M$ 为 $BC$ 的中点，点 $D$ 在 $AM$ 上且 $MD=1$、$AD=10$、$\angle BDC=3\angle BAC$。求 $\triangle ABC$ 的周长。
+\item 若
+\[(\log_2 3)(\log_{3^2}2)+(\log_{2^2}3)(\log_{3^3}2)+\cdots+(\log_{2^n}3)(\log_{3^{n+1}}2)=\frac78,\]
+（共 $n$ 项），求 $n$。
+\item 两只蚂蚁分别从 $(1,2)$、$(6,5)$ 出发，每分钟各走 $1$ 个单位，二者同时行动。第一只每步向右或向上，概率各 $\frac12$；第二只每步向左或向下，概率各 $\frac12$。两只各走 $4$ 步后，恰好位于同一点的概率是多少？
+\item Paula 写下一串 $n$ 个连续的正整数，和为 $475$，其中 $n>1$。问 $n$ 有多少种可能？
+\item 求全部正实数 $k$ 的范围，使方程
+\[x^2+2x+y^2=(k-1)(k+1),\qquad x^2-2x+y^2=\left(\frac1k-1\right)\left(\frac1k+1\right)\]
+有共同的实数解 $(x,y)$。
+\item 在 $4\times4$ 的 $16$ 个单位方格中，把其中 $4$ 格涂红，其余 $12$ 格涂白。若一种涂色可经若干次 $90^\circ$ 旋转变成另一种，则认为二者等价。问有多少种不等价的涂色？
+\item 对使下式有定义的所有实数 $x$，求其最大值：
+\[\begin{aligned}1&-\frac{32}{(1+\sqrt{1+\sqrt{1+x}})^3}-\frac{32}{(1-\sqrt{1+\sqrt{1+x}})^3}\\ &-\frac{16}{(1+\sqrt{1+\sqrt{1+x}})^4}-\frac{16}{(1-\sqrt{1+\sqrt{1+x}})^4}.\end{aligned}\]
+\end{enumerate}
+
+\section*{图形与几何校核说明}
+团队赛第4题各角依据官方解答的$(y,2x,x,3x)=(18^\circ,84^\circ,42^\circ,126^\circ)$进行有尺度绘图；第13题正方形和面积平分线满足精确面积比$1/2$；第10题键盘按原始三行位移构造。其他题按照官方2026年完整文本列示。
+\end{document}
