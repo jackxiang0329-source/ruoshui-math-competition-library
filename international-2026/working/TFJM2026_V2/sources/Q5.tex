@@ -33,7 +33,7 @@
 \item 首先，马蒂斯希望配置岩点，使两种不同类型的路线均可实现。
 \begin{enumerate}
 \item 在本问中，马蒂斯只能在墙上放置\textbf{一个岩点}。确定 $l_1,l_2\in\mathbb R_{>0}$ 与 $\alpha\in(0,\pi/2]$ 应满足什么关系，才能同时实现一条大小为1的 $l_1$-路线和一条大小为1的 $l_2$-路线。
-\item 设 $n>1$。在本问中，马蒂斯只能放置 $n$ 个岩点。确定 $l_1,l_2\in\mathbb R_{>0}$ 与 $\alpha\in(0,\pi/2]$ 应满足什么关系，才能同时实现一条大小为 $n$ 的 $l_1$-路线，以及 $n$ 条大小为1、且各自使用不同岩点的 $l_2$-路线。
+\item 设 $n>1$。在本问中，马蒂斯只能放置 $n$ 个岩点。确定 $l_1,l_2\in\mathbb R_{>0}$ 与 $\alpha\in[0,\pi/2]$ 应满足什么关系，才能同时实现一条大小为 $n$ 的 $l_1$-路线，以及 $n$ 条大小为1、且各自使用不同岩点的 $l_2$-路线。
 \end{enumerate}
 \item 在本问中，假设 $\alpha<\pi/2$。马蒂斯希望某个配置同时容纳两条特征不同的路线：一条大小为 $t_1$ 的 $l_1$-路线，以及一条大小为 $t_2$ 的 $l_2$-路线。
 求实现这两条路线所需岩点的\textbf{最小数量} $N(l_1,l_2,t_1,t_2,\alpha)$。
@@ -47,20 +47,29 @@
 \begin{tikzpicture}[scale=.80,>=stealth,line cap=round,line join=round]
 \definecolor{climbblue}{HTML}{10A5E7}
 \definecolor{climborange}{HTML}{F57935}
-\coordinate (B0) at (0,0);\coordinate (B1) at (.40,1.66);
-\coordinate (B2) at (1.15,3.20);\coordinate (Top) at (1.78,4.78);
-\coordinate (R0) at (3.35,0);\coordinate (R1) at (1.68,2.08);
+% Round122: exact equal-length paths, constructed by trigonometric coordinates.
+% Three blue steps have length l1=1.7; two orange steps share the exact
+% length l2=Top_y/(cos(25)+cos(3)). Angles (10,25,20; 25,3) are
+% drawing choices, not problem conditions. Both paths meet at Top.
+\pgfmathsetmacro{\lone}{1.7}
+\pgfmathsetmacro{\ltwo}{\lone*(cos(10)+cos(25)+cos(20))/(cos(25)+cos(3))}
+\coordinate (B0) at (0,0);
+\coordinate (B1) at ({\lone*sin(10)},{\lone*cos(10)});
+\coordinate (B2) at ({\lone*(sin(10)+sin(25))},{\lone*(cos(10)+cos(25))});
+\coordinate (Top) at ({\lone*(sin(10)+sin(25)+sin(20))},{\lone*(cos(10)+cos(25)+cos(20))});
+\coordinate (R0) at ({\lone*(sin(10)+sin(25)+sin(20))+\ltwo*(sin(25)-sin(3))},0);
+\coordinate (R1) at ({\lone*(sin(10)+sin(25)+sin(20))-\ltwo*sin(3)},{\ltwo*cos(25)});
 \newcommand{\bluecone}[1]{%
  \begin{scope}[shift={(#1)}]
- \fill[climbblue!15] (0,0)--(-.62,1.48) arc[start angle=113,end angle=67,radius=1.60]--cycle;
- \draw[climbblue!70,line width=.4pt] (-.28,.70) arc[start angle=111,end angle=69,radius=.75];
+ \fill[climbblue!15] (0,0)--({1.55*cos(120)},{1.55*sin(120)}) arc[start angle=120,end angle=60,radius=1.55]--cycle;
+ \draw[climbblue!70,line width=.4pt] ({.75*cos(120)},{.75*sin(120)}) arc[start angle=120,end angle=60,radius=.75];
  \node[climbblue!90!black,scale=.65] at (-.44,.75){$\alpha$};
  \node[climbblue!90!black,scale=.65] at (.44,.75){$\alpha$};
  \end{scope}}
 \newcommand{\orangecone}[1]{%
  \begin{scope}[shift={(#1)}]
- \fill[climborange!17] (0,0)--(-.74,1.42) arc[start angle=117,end angle=63,radius=1.61]--cycle;
- \draw[climborange!85,line width=.4pt] (-.30,.69) arc[start angle=115,end angle=65,radius=.75];
+ \fill[climborange!17] (0,0)--({1.55*cos(120)},{1.55*sin(120)}) arc[start angle=120,end angle=60,radius=1.55]--cycle;
+ \draw[climborange!85,line width=.4pt] ({.75*cos(120)},{.75*sin(120)}) arc[start angle=120,end angle=60,radius=.75];
  \node[climborange!85!black,scale=.65] at (-.44,.80){$\alpha$};
  \node[climborange!85!black,scale=.65] at (.44,.80){$\alpha$};
  \end{scope}}
@@ -90,5 +99,5 @@
 \textbf{补充研究问题：}提出并研究其他可能的研究方向。
 
 \vfill\hrule\smallskip
-{\footnotesize \textbf{版本与质检说明：}题面据2026-01-08官方V2印刷第6—7页翻译。原卷图6含蓝、橙两种路线、各步长与 $\alpha$ 半角标记；本轮按V2第7页重绘两条路线、公共顶端岩点和每段角度扇形，坐标仅供TikZ示意，图形几何不作为新条件。原卷的定义及第1问均要求 $\alpha\in(0,\pi/2]$（不允许 $\alpha=0$）；第2问另外要求 $\alpha<\pi/2$，故应理解为 $0<\alpha<\pi/2$。此处纠正了历史译稿将左端写为闭区间的错误；第3问允许 $\alpha=\pi/2$。不含解答。}
+{\footnotesize \textbf{版本与质检说明：}题面据2026-01-08官方V2印刷第6—7页翻译。原卷图6含蓝、橙两种路线、各步长与 $\alpha$ 半角标记；本轮按V2第7页重绘两条路线、公共顶端岩点和每段角度扇形，本轮重建两条路径的等步长条件：蓝线三段严格同长、橙线两段严格同长，扇形用 $\alpha=30^\circ$ 的可行样例绘制；所选角度和长度都只是绘图参数，绝非官方题设条件。原卷的总定义和第1(a)问印 $\alpha\in(0,\pi/2]$，但第1(b)问独立印 $\alpha\in[0,\pi/2]$，即该局部问法允许 $\alpha=0$，与总定义不完全一致；本译稿忠实保留两处不同区间并标记原印歧义，不擅自合并。第2问在总定义下另要求 $\alpha<\pi/2$；第3问允许 $\alpha=\pi/2$。不含解答。}
 \end{document}
