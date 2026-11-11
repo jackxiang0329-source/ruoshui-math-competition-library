@@ -1,0 +1,124 @@
+% !TeX program = xelatex
+% Round120: original authorial source-audit report, no translated contest paper.
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=20mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,enumitem,tikz,hyperref,xurl,fancyhdr,xcolor,microtype}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setmainfont{DejaVu Serif}
+\definecolor{navy}{RGB}{31,55,78}
+\definecolor{slate}{RGB}{80,96,110}
+\definecolor{teal}{RGB}{19,102,105}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}第120轮 · 2026数学竞赛源卷技术审计}
+\fancyhead[R]{\small\color{slate}USAMTS Year 38}
+\fancyfoot[C]{\small\color{slate}\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{.4em}
+\setlist[itemize]{leftmargin=1.8em,itemsep=3pt,topsep=2pt}
+\setlength{\tabcolsep}{3pt}
+\newcommand{\secx}[1]{\section*{\color{navy}#1}}
+\newcommand{\sourcelink}[2]{\noindent\textbf{#1}\par\noindent{\small\url{#2}}\par}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\Large\bfseries\color{navy}第120轮｜2026年全球高中数学竞赛档案}\par\vspace{3mm}
+{\huge\bfseries USAMTS 官方题册溯源与图形质检}\par\vspace{3mm}
+{\large 第38届 · 2026—2027学年 · Round 1 / Round 2}\par\vspace{4mm}
+{\small 2026年11月10日 · 原创技术审计报告 · 不包含试卷原题全文、答案或官方图像}
+\end{center}
+\noindent\rule{\linewidth}{.7pt}
+\secx{核验对象与交付边界}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{30mm}X X@{}}
+\toprule
+维度 & 第一轮 & 第二轮\\\midrule
+官方年份 & 第38届／2026—2027 & 第38届／2026—2027\\
+题册物理页数 & 4页 & 3页\\
+题号 & 1/1/38至5/1/38 & 1/2/38至5/2/38\\
+题目数 & 5大题 & 5大题\\
+题面所在页 & 第2—4页 & 第2—3页\\
+封面所列截止 & 2026-10-13 & 2026-11-30\\
+授权状态 & 未见中文公开再版许可 & 未见中文公开再版许可\\\bottomrule
+\end{tabularx}
+\vspace{4mm}
+\sourcelink{第一轮官方PDF}{https://files.usamts.org/Problems_38_1.pdf}
+\sourcelink{第二轮官方PDF}{https://files.usamts.org/Problems_38_2.pdf}
+\sourcelink{主办方题册索引}{https://www.usamts.org/contest/problems/}
+\noindent\textbf{版权注意。}两份原卷署名 Aidan Deshong 与 USAMTS Staff，末页有 \textcopyright{} 2026 Art of Problem Solving Initiative, Inc.。
+官方公开下载并不构成许可翻译后再公开上传，故本报告只写\textbf{独立摘要、技术图形检查结论和可追溯索引}，不复刻题册、解答或原图。
+\secx{去重和终审计数}
+检索专用GitHub仓库最新主分支的2026目录及含USAMTS的文件名，未见可指认的该轮完整公开授权译卷；但文件名检索不能替代全仓库正文穷尽去重。此报告也\textbf{没有生成完整中文试卷}，所以净新增题目为0、完整译稿为0套、整卷终审为0套。
+\vfill\noindent{\small\color{slate}说明：该报告的图为原创\textbf{质检结构示意}，不用于替代作者原图，也不能被当作原题附图。}
+\clearpage
+\secx{第一轮｜原卷第2—4页的5题核对}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{19mm}p{13mm}X@{}}
+\toprule
+官方题号 & PDF页 & 审计主题（非题干转载）\\\midrule
+1/1/38 & 2 & $5\times5$ 两位数方格拼填；需保留圈线与预填数字，未擅自重新排题\\
+2/1/38 & 3 & 二十进制写数与无零的26字母列编码对照，两独立小问\\
+3/1/38 & 3 & 青蛙向右跳的固定概率及期望，两独立小问\\
+4/1/38 & 3 & \textbf{两小半圆与大半圆的几何图}，须以官方图像确定其相切／端点关系\\
+5/1/38 & 4 & 圆周可区分顶点、正整数标注与连续弧和的计数\\\bottomrule
+\end{tabularx}
+\secx{半圆图（4/1/38）｜问题核验}
+官方PDF\textbf{第3物理页}的题名记号是\textbf{4/1/38}：图中一个大半圆与两个位于其内的较小半圆相交织，题面使用三个半径符号 $a,b,r$。证明目标采用半径关系
+\[
+\boxed{\;a+b=r\;}
+\]
+\noindent\textbf{禁止补造的条件：}\emph{不能}仅根据这条目标等式，把图擅改为两个直径在大半圆同一水平底边上首尾拼接的小半圆。那种画法会直接把待证结论变成直径的算术相加，损失官方图的几何信息。本轮也不宣称尚未得到原始矢量坐标的图已完成点级保真复刻。
+\begin{center}
+\fcolorbox{navy!35}{navy!4}{\begin{minipage}{.86\linewidth}
+\textbf{图形来源核验定位}\quad
+题册 \texttt{Problems\_38\_1.pdf} 第3页；\textbf{4/1/38} 题干正下方，图像边界与直径端点需要逐点记录；本报告\textbf{刻意不构造一个不确定的替代TikZ图}。
+\end{minipage}}
+\end{center}
+该题待核仍是\textbf{可公开授权的图形复刻}，不是题号或原卷是否存在。独立质检记录可先归档，版权许可和源图工程图获得后再推进译稿。
+\clearpage
+\secx{第二轮｜新发现的2026年官方题册}
+第二轮官方PDF于2026年11月已可访问。第2页的首题是三角点阵数字题，\textbf{八行共36个空圆点}；所有印刷三角小区域数字须在许可确认后逐一核验，不能只凭题目文本图层推断。
+\begin{center}
+\begin{tikzpicture}[scale=.56]
+ \foreach \row in {1,...,8}{
+  \pgfmathtruncatemacro{\n}{\row-1}
+  \foreach \j in {0,...,\n}{
+   \pgfmathsetmacro{\xp}{1.18*(\j-(\row-1)/2)}
+   \pgfmathsetmacro{\yp}{(8-\row)*.97}
+   \draw[navy!70,line width=.8pt] (\xp,\yp) circle (.30);
+   \ifnum\j>0
+    \draw[navy!25] (\xp-1.18,\yp)--(\xp-.6,\yp);
+   \fi
+  }
+ }
+\end{tikzpicture}
+\end{center}
+\noindent\small\emph{原创结构核验图：8行空圆点，仅展示36个顶点的行数统计，不含官方原卷所印任何数字、三角格规则线或最终解答，不能代替官方图。}\normalsize
+\secx{第二轮五题：逐题的检查对象}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{20mm}p{14mm}X@{}}
+\toprule
+原印题号 & 页 & 结构检查点（非原题复写）\\\midrule
+1/2/38 & 2 & 8行三角数字网；若录原题须完整转录全部局部最小公倍数数字\\
+2/2/38 & 3 & 二字符局部变换，10字母序列，末端条件与示例必须完整\\
+3/2/38 & 3 & 阶乘进位展开，$0\le a_i\le i$、略去$0!$位、拼接示例\\
+4/2/38 & 3 & 圆上点形成直角，定点向弦所在直线作垂线的足点轨迹\\
+5/2/38 & 3 & 各层重复数字块长度为$n^k$的无穷乘积，分类阈值$n=2,3$及$n\ge4$\\\bottomrule
+\end{tabularx}
+\clearpage
+\secx{法国2026 Rennes / Asie的可核状况}
+APMEP竞赛档案网页明确列出\textbf{2026年 Rennes、Asie、全国卷}，但网页文本层目前没有可核的各卷直接PDF题面链接；官网声明部分转载须权利人同意，不能据“目录可访问”就将其当成可翻译再版的完整原卷。
+\noindent 官方档案：\url{https://www.apmep.fr/Olympiades-2026}\par
+\noindent 版权声明：\url{https://www.apmep.fr/Mentions-legales}
+\secx{质检状态和下一步门槛}
+\begin{itemize}
+ \item \textbf{来源已核}：USAMTS第一轮4页、第二轮3页已查看页面图像，10个官方题号及对应页码已建证据行；第一轮半圆图已定位，尚不声称精确重绘。
+ \item \textbf{禁止计新}：不存在本轮全译稿；仅一份来源核验报告和50套进度管理表。第二轮新发布不等于本轮新翻译。
+ \item \textbf{仍待许可}：USAMTS/OMM/南非FEMSSISA及法国Rennes、Asie尚缺适合公开再版的确认。无需猜测题干或图形细节。
+ \item \textbf{可延续已认证}：此前可追溯的NZMO第一、二轮和ETEAM 2026共3套。其余47个50套目标槽位尚未获得同强度独立终审，历史37/43或南非44/60仅作未经整体核验基线。
+\end{itemize}
+\vfill
+\noindent\rule{\linewidth}{.5pt}\par
+{\small\color{slate}本报告为原创版权核验和数学题源索引，不附完整原卷文字、未获得许可的图形或任何解答；相关已有数学／考研定时任务不作修改。}
+\end{document}

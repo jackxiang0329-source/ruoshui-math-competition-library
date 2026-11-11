@@ -1,0 +1,28 @@
+# 2026 全球高中数学竞赛 50 套专项（独立于全国联赛）
+ 
+本目录自 2026-11-11 起作为全球 50 套专项的 GitHub 续录位置；**不要把全球赛卷放进根目录的全国高中数学联赛纯试题汇编**，也不改动 `main-questions.tex` 与既有 CI 校验。
+
+## 已直接迁入的正式中文试卷（累计严格核验 3/50）
+- `certified/NZMO/NZMO2026_R1_9questions.tex`：新西兰 NZMO 2026 第一轮，9 题；CC BY 4.0；此前第111轮严格核验。
+- `certified/NZMO/NZMO2026_R2_5questions.tex`：新西兰 NZMO 2026 第二轮，5 题；CC BY 4.0；此前第111轮严格核验。
+- `certified/ETEAM/ETEAM2026_V1_9questions.tex`：ETEAM 2026 V1，9 道研究题（85个末级问题）；CC BY-SA 4.0；此前第117轮严格核验。
+ 
+这些是**既有题稿迁移，净新增译题 0**；不得误报为本轮新增三套。此前的部分题稿曾本地双遍编译和逐页检查，**迁入后的三份 GitHub 文件本轮尚未重新 XeLaTeX 编译，不声明其在本仓库已构建通过**。所有原作署名及改编许可均应保留。原题与授权来源见各 TeX 文件及 `qa/`。
+ 
+## 50套项目进度与待核
+- `tracking/50sets_strict_baseline_round120.csv` 为 2026-11-10 第120轮 50 个**目标槽位**严格质检表。只认证 3 套，另外 47 个槽位尚未获得同等级整卷终审；空槽**不等于没有历史题稿**。
+- `qa/USAMTS_round120_10questions_source_only.csv` 仅为 2026 年两轮十题官方来源定位与图形条件审计；**没有上传受限制的原卷全文或图**。
+- `audits/USAMTS_round120_source_audit_from_library.tex` 从已有 ChatGPT 文件库原始 TeX 稿迁入，是原创来源审计，**不是新翻译的整卷**。
+- 早期“51份唯一卷/52套候选表”属于另一套历史候选清单，含未独立审核的完成标记，不能与此处 3/50 严格统计混算。更新时应去重并保留来源证据、版权状态、疑题日志。
+ 
+## 下一步有来源的优先队列
+1. TFJM² 2026 V2：核实既有 8 题与 65 个末级部分的区间/图形勘误，完成整卷独立终审。
+2. FEMSSISA Grade 10、11：各 20 题已有来源质检，仍有原印条件及许可待核；Grade 12 原卷待证。
+3. Romania ONM Grade 11、12：已有历史中文 TeX，继续原卷逐页独立核验与公开改编权限检查。
+4. 其他赛事：仅在真实 2026 官方原卷、题号、许可均可追踪时入库。USAMTS、BMO、Rennes/Asie、OMM 等不得拿索引冒充全文。
+ 
+## 编辑与构建
+各 `.tex` 是独立的 XeLaTeX 文档；使用含 `ctexart`、`Noto CJK`、`amsmath` 与 TikZ 的 TeX 环境，分别运行两遍 `xelatex -no-shell-escape 文件名.tex`，再人工检查 PDF 图形与页边界。不要声称未实际运行的构建通过。
+ 
+## 迁移来源
+旧位置为 `jackxiang0329-source/ruoshui-math-problem-archive/2026/` 下 ETEAM/round117、NZMO/round111、USAMTS/round120。保留旧仓库存档不删除；未来全球 50 套专项优先提交**本仓库此目录**，与国内联赛题目及其持续定时任务互不干扰。
