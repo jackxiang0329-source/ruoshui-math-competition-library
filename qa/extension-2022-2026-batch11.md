@@ -1,3 +1,9 @@
+## 2026-11-11 · 2025 B卷加试完整原卷独立重述及二校风险
+
+起点main=da8705b395014c9c09d1ebe00155848f53a51249，全书891、历史734、近五年157/180。已打开2025全国高中数学联赛加试(B卷)高清原题图 https://cdn.gaokzx.com/zixunzhan/1757988242121_1757988246127_1.jpg ，权威竞赛资料汇总页 https://www.gaokzx.com/gk/gaozhongjingsai/146749.html 。清晰图显示四道加试：12题a,b,c>0，a+b+c=3，S=a+ab+abc+bc+c，两问分别S<=5与S=3时b取值；13题D为三角形ABC的BC中点，E,F在∠BAC内角平分线上，∠AEB=∠AFC=180°−∠BAC，△AFB及△AEC两外接圆另交P，证A,P,D共线；14题n个不同正整数的A集合，B={x+yz|x,y,z∈A}，m=|B|>=n²+n−1且可达等号；15题求n，使存在n的整数倍数N十进制含0—9全部十个数字，逐个数码i均可删去一位使所得仍被n整除。只存独立中文数学条件，不录答案步骤，不上传原卷扫描。
+
+本轮新增4道2025-B12—B15，2025 B卷题干从9升13/15，一试06/07公式有图片OCR上下标失真不猜。13题原卷图有双圆、P/E/F点序，本轮暂不嵌入第三方原图，标 original_paper_visual_checked_highres_final_pending_figure_tikz_pending，待准确TikZ复绘及严格原图二校。B15需核对删去首位或前导零的十进制规范解释，作为正式全量质检关注项。改后索引应为895=历史734+近五年161，180预设剩19，B1另待核。2026 B原卷另有资料入口但未取得逐页可读版，不根据OCR凑数；GitHub Actions/XeLaTeX未见真实通过，不宣称PDF成功。
+
 ## 2026-11-11 · 2023 B07原卷与评分图交叉核对及其他缺题获取风险
 
 实时main起点a67da15c3b23fc16b4a4c345086b424c35ac15de；读取README、全部tex/questions Git目录、main-questions.tex、正式索引、180题位CSV、来源CSV、sources及历史QA、最近Actions。2023 B一试公开题面 https://www.zizzs.com/c/202309/120306.html （图像来源 https://cdn.zizzs.com/zixunzhan/202310/9d4b4361-dbab-4188-a68a-eac297d23c74.png）及同卷官方评分标准图像转发 https://www.gaokzx.com/c/202309/80446.html （https://cdn.gaokzx.com/zixunzhan/202403/a8df51c3-fec0-4d89-8c4e-c38c9341cf3d.jpg）交叉核对2023-B07：两个共底面正四棱锥P-ABCD/Q-ABCD，∠PAQ=90°，M在线段AC且CM=3AM，异面直线PM和QB所成角余弦最大值。新增独立中文数学条件，不存答案及原卷图，待高清原卷最终终校。B02指数式在公开图像中上下标分辨率不足，B08七张卡片具体摆放图未获高清，均不录入。
