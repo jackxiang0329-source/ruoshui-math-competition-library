@@ -1,0 +1,9 @@
+# 2026 UMO Full-Paper Independent Source QA — 2026-11-11
+
+Official source: https://utahmath.org/doc/2026UtahMathOlympiad.pdf ; 2026-04-11, 2 physical PDF pages, **all 6 questions directly compared using rendered PDF page screenshots**. Copyright and noncommercial educational use with attribution: https://utahmath.org/problems/ (UMO committee). This is **NOT** a CC or commercial-use blanket license.
+
+Reused previously saved ChatGPT Library Chinese manuscript `working/library-restored/2026_NZMO_UMO_3papers_20q_legacy.tex`, extracting UMO only. Source page 1 problems 1–4, page 2 problems 5–6; each equation, domain restriction, quantifier, proof instruction, all Q6 (a)/(b), and all visual dependencies individually verified. Q2 dog vs James legal arrows and turn order, Q3 front/top/left 3x3 orange projection silhouettes and labels, and Q5 radial/left-turn n=2 diagram matched source at the structural level. No unauthorized copied original source images; TikZ redraw credited as independent figures.
+
+Technical check: local TeX Live XeLaTeX `-no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error` run twice (PASS/PASS), output 3 A4 PDF pages, **0 overfull boxes**, all 3 pages rendered to PNG and visually reviewed. Four harmless underfull hbox and one CJK monospace fallback warning; no clipped diagrams. **Generated PDF not committed into GitHub as binary**, reproducible from this TeX.
+
+This **promotes ONE EXISTING translated full paper** to independent strict source-and-typesetting certification, moving strict target count 3/50 -> 4/50; it adds 0 newly authored translations. Strict target slot 15 had been unassigned and is reserved for UMO. Per-question checks: `qa/round127_UMO2026_6question_official_QA.csv`.
