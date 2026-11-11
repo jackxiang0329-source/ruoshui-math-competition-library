@@ -1,8 +1,8 @@
 # 2026 全球高中数学竞赛 · 已录试题和终审总目录
 
-> **严格终审通过：13/50套**。**GitHub已有47份历史可编辑LaTeX文档**（部分重复、未认证或仅局部题）。**47份均有双遍XeLaTeX成功记录**。47是历史文件数，不等于47份不同的严格认证赛卷。
+> **严格终审通过：14/50套**。**GitHub已有47份历史可编辑LaTeX文档**（部分重复、未认证或仅局部题）。**47份均有双遍XeLaTeX成功记录**。47是历史文件数，不等于47份不同的严格认证赛卷。
 
-## 13份严格终审整卷
+## 14份严格终审整卷
 
 1. [NZMO 2026 第一轮（9题）](certified/NZMO/NZMO2026_R1_9questions.tex)
 2. [NZMO 2026 第二轮（5题）](certified/NZMO/NZMO2026_R2_5questions.tex)
@@ -23,9 +23,11 @@
 12. **[CEMC CTMC 2026团队赛（25题）](certified/CEMC/CTMC2026_Team_25questions.tex)** · [官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026CTMCProblems.html) · [数学图形质检](audits/round130_CTMC_team_relay_independent_review.md)
 13. **[CEMC CTMC 2026接力赛（3组9席）](certified/CEMC/CTMC2026_Relay_9questions.tex)** · [官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026CTMCProblems.html) · [34题逐题审核](qa/round130_CTMC_team_relay_34q.csv)
 
-## Pascal 2026（25题）当前明确为工作稿，**不计入严格终审**
+14. **[CEMC Pascal 2026（九年级，25题）](certified/CEMC/Pascal2026_25questions.tex)** · [官方2026题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026PascalContest.html) · [25题独立原图数学核验](audits/round130_Pascal_2026_independent_final.md)
 
-- [完整25题独立LaTeX](working/CEMC_2026/Pascal2026_25questions_study_draft.tex) · [高风险插图问题及75题核验表](qa/round129_CEMC_75question_original_QA.csv)；第129轮已增加正方体、坐标系、精确正方形、五片拼图、四瓣花和三阶段剪角图，完成双遍XeLaTeX生成5页；**Q10分区外形、Q17拼块轮廓等仍需官方图形最终人工比对**，故暂不晋级certified。
+## Pascal 历史工作稿（供版本溯源，不另计一套）
+
+- [原独立25题译稿](working/CEMC_2026/Pascal2026_25questions_study_draft.tex) 仍保留不覆盖；此前Q10图形分区、Q17凸起凹口的数学语义已于本轮按主办方描述完成独立核验，正式版在 `certified/CEMC/Pascal2026_25questions.tex`。历史同源译稿不得重复计算。
 
 ## 47份历史LaTeX可编辑稿：按GitHub文件逐一列出
 

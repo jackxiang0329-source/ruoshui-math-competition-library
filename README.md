@@ -2,9 +2,9 @@
 
 ## 2026 全球高中数学竞赛专题 · 已入库
 
-**不是只有3份！** GitHub 现在有 **47份历史LaTeX可编辑资料**（包括重复版本及待核稿），另外有 **13份已经严格终审通过的完整正式中文试卷**：NZMO两轮、ETEAM、UMO、CEMC Galois／Hypatia／Euclid／Fryer／Cayley／Fermat／CTMC个人赛／团队赛／接力赛。此前3/50只是当时的“严格终审”状态，不是录入总量。
+**不是只有3份！** GitHub 现在有 **47份历史LaTeX可编辑资料**（包括重复版本及待核稿），另外有 **14份已经严格终审通过的完整正式中文试卷**：NZMO两轮、ETEAM、UMO、CEMC Galois／Hypatia／Euclid／Fryer／Cayley／Fermat／CTMC个人赛／团队赛／接力赛／Pascal。此前3/50只是当时的“严格终审”状态，不是录入总量。
 
-**📚 [点击查看全球2026竞赛全部47份文件＋13份终审整卷](international-2026/CATALOG.md)** · [专题说明](international-2026/README.md) · [50套目标最新严格进度表](international-2026/tracking/round130_50sets_progress_after_team_relay.csv)
+**📚 [点击查看全球2026竞赛全部47份文件＋14份终审整卷](international-2026/CATALOG.md)** · [专题说明](international-2026/README.md) · [50套目标最新严格进度表](international-2026/tracking/round130_50sets_progress_after_Pascal.csv)
 
 国际专题与下方1981—2026全国高中数学联赛资料独立，国内联赛既有正文及定时质检不受影响。
 
