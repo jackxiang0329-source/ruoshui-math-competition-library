@@ -20,7 +20,7 @@
 
 ## Pascal 2026（25题）当前明确为工作稿，**不计入严格终审**
 
-- [完整25题独立LaTeX](working/CEMC_2026/Pascal2026_25questions_study_draft.tex) · [高风险插图问题及75题核验表](qa/round129_CEMC_75question_original_QA.csv)；需要重绘官方原图Q10的阴影分块、Q17拼图、Q23花形、Q25六边形等才能正式认证。
+- [完整25题独立LaTeX](working/CEMC_2026/Pascal2026_25questions_study_draft.tex) · [高风险插图问题及75题核验表](qa/round129_CEMC_75question_original_QA.csv)；第129轮已增加正方体、坐标系、精确正方形、五片拼图、四瓣花和三阶段剪角图，完成双遍XeLaTeX生成6页；**Q10分区外形、Q17拼块轮廓等仍需官方图形最终人工比对**，故暂不晋级certified。
 
 ## 47份历史LaTeX可编辑稿：按GitHub文件逐一列出
 

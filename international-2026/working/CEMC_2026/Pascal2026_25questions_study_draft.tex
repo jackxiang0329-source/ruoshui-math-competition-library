@@ -14,7 +14,7 @@
 \begin{center}{\LARGE\bfseries 2026 CEMC Pascal Contest}\par\large 九年级 | 原卷25道题（1–20选择，21–25填空）\end{center}
 \noindent\textbf{官方原题：}\url{https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026PascalContest.html}\par
 \noindent\textbf{版权：}CEMC University of Waterloo，CC BY-NC 4.0。此译稿属于署名非商业学习改编。\par
-\noindent\textbf{核验状态：}此为历史译稿抽取；未通过独立图形/文字全题终审之前，请勿标为 certified。\par\medskip
+\noindent\textbf{核验状态：}已按官方题面复核25题的条件与选择项，并用等面积构造更新Q10六个4×4阴影分区；仍须最终复查插图原图的形状细节，不得标记严格终审。\par\medskip
 \sectionlead{第一卷：2026 Pascal 数学竞赛（九年级）}{2026年2月25日（美洲），其他地区2月26日；考试60分钟}
 \noindent 官方原卷：\url{https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026PascalContest.html}
 \subsection*{A 部分：每题5分（第1—10题）}
@@ -24,6 +24,15 @@
 \item 若 $2+2+2+2=2^x$，求 $x$。\opts{$6$}{$4$}{$3$}{$5$}{$2$}
 \item 将 $2\frac34,\ 2.3,\ 2\frac14,\ 2.45,\ 2\frac9{10}$ 从小到大排列，位于中间的数是哪一个？\opts{$2\frac34$}{$2.45$}{$2\frac14$}{$2.3$}{$2\frac9{10}$}
 \item 图中的立方体有 $9$ 条棱可见。还有多少条棱不可见？\opts{$0$}{$1$}{$2$}{$3$}{$4$}
+\begin{center}
+\begin{tikzpicture}[scale=.65,line join=round]
+\fill[gray!35] (0,0) rectangle (2,2);
+\fill[gray!22] (2,0)--(2.65,.65)--(2.65,2.65)--(2,2)--cycle;
+\fill[gray!48] (0,2)--(.65,2.65)--(2.65,2.65)--(2,2)--cycle;
+\draw[thick] (0,0)--(2,0)--(2.65,.65)--(2.65,2.65)--(.65,2.65)--(0,2)--cycle;
+\draw[thick] (2,0)--(2,2)--(0,2) (2,2)--(2.65,2.65);
+\end{tikzpicture}\par\footnotesize 正方体三面可见，共9条可见棱（独立绘制）
+\end{center}
 \item 原卷图示给出了从 $A$ 到 $B$ 的五条不同路径。哪一幅图中的路径最短？\opts{图1}{图2}{图3}{图4}{图5}
 \begin{center}
 \begin{tikzpicture}[scale=0.98,line cap=round,line join=round,>=stealth]
@@ -95,9 +104,11 @@
  \foreach \p in {(0,0),(0,4),(4,0),(4,4)} {\draw \p -- (2,2);}
  \draw (0,2)--(4,2) (2,0)--(2,4);
 \end{scope}
-% figure 3: diagonally divided, central band
+% figure 3: two larger equal regions (area 6 each), two smaller equal (area 2 each)
+% shade one large (area 6) and one small (area 2): 8/16=50%.
 \begin{scope}[shift={(6,3)},scale=.55]
- \fill[gray!55] (0,0)--(0,4)--(4,4)--cycle;
+ \fill[gray!55] (0,0)--(0,2)--(2,4)--(4,4)--cycle;
+ \fill[gray!55] (2,0)--(4,0)--(4,2)--cycle;
  \draw (0,0)--(4,4) (0,2)--(2,4) (2,0)--(4,2);
 \end{scope}
 % figure 4: five out of 16
@@ -105,12 +116,18 @@
  \foreach \x/\y in {0/0,1/1,2/2,3/3,0/3}{\fill[gray!55] (\x,\y) rectangle ++(1,1);}
  \draw[thin] (0,0) grid (4,4);
 \end{scope}
-% figure 5: larger and smaller pieces / central diamond
+% figure 5: four congruent outer trapezoids (area 3 each), four inner squares (area 1 each)
+% shade opposite outer pieces and two inner cells = 2*3+2*1 =8/16=50%.
 \begin{scope}[shift={(3,0)},scale=.55]
- \fill[gray!55] (0,0)--(2,2)--(4,0)--cycle;
- \fill[gray!55] (0,4)--(2,2)--(4,4)--cycle;
- \draw (0,0)--(4,4) (0,4)--(4,0);
- \draw (1,1)--(1,3)--(3,3)--(3,1)--cycle;
+ \fill[gray!55] (0,4)--(4,4)--(3,3)--(1,3)--cycle;
+ \fill[gray!55] (0,0)--(4,0)--(3,1)--(1,1)--cycle;
+ \fill[gray!55] (1,1) rectangle (2,2);
+ \fill[gray!55] (2,2) rectangle (3,3);
+ \draw (0,4)--(1,3)--(3,3)--(4,4);
+ \draw (0,0)--(1,1)--(3,1)--(4,0);
+ \draw (0,4)--(1,3)--(1,1)--(0,0);
+ \draw (4,4)--(3,3)--(3,1)--(4,0);
+ \draw (1,2)--(3,2) (2,1)--(2,3);
 \end{scope}
 % figure 6: triangle as part of square
 \begin{scope}[shift={(6,0)},scale=.55]
@@ -142,11 +159,54 @@
 \end{center}
 
 \item 点 $P(2,3)$ 先关于 $x$ 轴对称，再向左平移 $3$ 个单位。所得点的坐标为多少？\opts{$(-1,-3)$}{$(-5,3)$}{$(1,3)$}{$(5,-3)$}{$(2,-6)$}
+\begin{center}\begin{tikzpicture}[scale=.43,>=latex]
+\draw[->] (-1,0)--(6,0) node[right]{$x$};\draw[->] (0,-4.5)--(0,5) node[above]{$y$};
+\foreach \x in {-1,...,5}{\draw[gray!35] (\x,-4.3)--(\x,4.3);}
+\foreach \y in {-4,...,4}{\draw[gray!35] (-.8,\y)--(5.4,\y);}
+\fill (2,3) circle(3.6pt) node[above right]{$P(2,3)$};
+\end{tikzpicture}\end{center}
 \item Max 有 $b$ 本书，三月读完其中的 $\frac13$，四月又读了另外 $5$ 本，此后还剩 $7$ 本未读。他从未重复读同一本书。求 $b$。\opts{$18$}{$15$}{$27$}{$21$}{$24$}
 \item 正方形 $WXYZ$ 边长为 $15$。点 $V$ 在边 $WX$ 上且 $VZ=17$。求梯形 $VXYZ$ 的面积。\opts{$97.5$}{$157$}{$161.5$}{$165$}{$229$}
+\begin{center}\begin{tikzpicture}[scale=.61]
+\coordinate (W) at (0,3);\coordinate (X) at (0,0);\coordinate (Y) at (3,0);\coordinate (Z) at (3,3);
+% WV=8 and side 15, so V lies at y=3-3*(8/15)=1.4.
+\coordinate (V) at (0,1.4);
+\draw[thick] (W)--(X)--(Y)--(Z)--cycle (V)--(Z);
+\foreach \p/\where in {W/above left,X/below left,Y/below right,Z/above right,V/left}{\fill (\p) circle(2pt) node[\where] {$\p$};}
+\end{tikzpicture}\par\footnotesize $WX=15$、$VZ=17$ 的面积题方位示意
+\end{center}
 \item Peter 的汽车每行驶 $100\,\mathrm{km}$ 耗油 $10.2\,\mathrm L$；Mike 的混合动力汽车每 $100\,\mathrm{km}$ 耗油 $6.6\,\mathrm L$。每升油价为 $\$1.40$。二人都行驶 $200\,\mathrm{km}$，Mike 比 Peter 少花多少钱？\opts{$\$3.96$}{$\$5.32$}{$\$7.36$}{$\$8.63$}{$\$10.08$}
 \item 线段上有四个不同点，按顺序为 $P,Q,R,S$。已知 $PR=8$、$QS=15$，求 $PS$ 可能的最小整数长度。\opts{$22$}{$21$}{$18$}{$16$}{$23$}
 \item 图中给出五块拼图，恰有四块可在不重叠的条件下拼成一个正方形。每块上方有一种凸起（梯形、半圆或三角形），右侧有一种对应凹口；拼块可以旋转但不可以翻面。五块的凸起和凹口依次为：①梯形凸起/三角凹口；②半圆凸起/半圆凹口；③三角凸起/半圆凹口；④三角凸起/梯形凹口；⑤半圆凸起/梯形凹口。哪一块没有被用到？\opts{第1块}{第2块}{第3块}{第4块}{第5块}
+\begin{center}\begin{tikzpicture}[scale=.62,line join=round]
+\foreach \x/\lab in {0/1,2/2,4/3,6/4,8/5}{\begin{scope}[xshift=\x cm]
+\fill[gray!48] (0,0) rectangle (1.4,1.2);
+\draw[thick] (0,0)--(0,1.2) (0,0)--(1.4,0) (0,1.2)--(.36,1.2) (1.04,1.2)--(1.4,1.2) (1.4,0)--(1.4,.42) (1.4,.78)--(1.4,1.2);
+\node[below] at (.7,-.2){\lab};\end{scope}}
+% Tabs at the top: trapezoid, semicircle, triangle, triangle, semicircle.
+\fill[gray!48] (.36,1.2)--(.46,1.52)--(.94,1.52)--(1.04,1.2)--cycle;
+\draw[thick] (.36,1.2)--(.46,1.52)--(.94,1.52)--(1.04,1.2);
+\fill[gray!48] (2.36,1.2) arc[start angle=180,end angle=0,radius=.34]--cycle;
+\draw[thick] (2.36,1.2) arc[start angle=180,end angle=0,radius=.34];
+\fill[gray!48] (4.36,1.2)--(4.7,1.59)--(5.04,1.2)--cycle;
+\draw[thick] (4.36,1.2)--(4.7,1.59)--(5.04,1.2);
+\fill[gray!48] (6.36,1.2)--(6.7,1.59)--(7.04,1.2)--cycle;
+\draw[thick] (6.36,1.2)--(6.7,1.59)--(7.04,1.2);
+\fill[gray!48] (8.36,1.2) arc[start angle=180,end angle=0,radius=.34]--cycle;
+\draw[thick] (8.36,1.2) arc[start angle=180,end angle=0,radius=.34];
+% Right-side cutouts: triangular / semicircle / semicircle / trapezoidal / trapezoidal.
+\fill[white] (1.41,.42)--(1.12,.6)--(1.41,.78)--cycle;
+\draw[thick] (1.4,.42)--(1.12,.6)--(1.4,.78);
+\fill[white] (3.4,.78) arc[start angle=90,end angle=270,radius=.18]--cycle;
+\draw[thick] (3.4,.78) arc[start angle=90,end angle=270,radius=.18];
+\fill[white] (5.4,.78) arc[start angle=90,end angle=270,radius=.18]--cycle;
+\draw[thick] (5.4,.78) arc[start angle=90,end angle=270,radius=.18];
+\fill[white] (7.4,.42)--(7.12,.5)--(7.12,.70)--(7.4,.78)--cycle;
+\draw[thick] (7.4,.42)--(7.12,.5)--(7.12,.70)--(7.4,.78);
+\fill[white] (9.4,.42)--(9.12,.5)--(9.12,.70)--(9.4,.78)--cycle;
+\draw[thick] (9.4,.42)--(9.12,.5)--(9.12,.70)--(9.4,.78);
+\end{tikzpicture}\par\footnotesize 拼图凸起／凹口类型按原卷依次重绘；不能翻面，可旋转
+\end{center}
 \item 已知 $17+18+\cdots+352=61992$。若 $20+21+\cdots+355=x$，求 $x$。\opts{$61995$}{$63003$}{$62040$}{$62997$}{$63000$}
 \item 原卷图形由 $34$ 个单位正方形组成。仅沿已有网格线，可以数出多少个各种大小的正方形？\opts{$71$}{$70$}{$72$}{$69$}{$68$}
 \begin{center}
@@ -168,8 +228,46 @@
 \item 一个三位数密码满足：每位数字都在 $1$ 至 $9$；三位数字互不相同且严格递增；第三位是前两位之和。符合条件的密码共有多少个？
 \item 五个互不相同的整数 $16,x,8,17,11$ 的平均数与中位数相等。求所有可能的 $x$ 之和。
 \item 边长为 $10$ 的正方形内，以每条边为直径向正方形内部画半圆，四个半圆两两交叠，形成四瓣花状阴影区域。若该阴影面积最接近的整数为 $n$，求 $n$。
+\begin{center}\begin{tikzpicture}[scale=.73]
+% Square of side 4; each inward semicircle has radius 2.
+% The four shaded petals are pairwise intersections of adjacent semicircles.
+\begin{scope}\clip (0,0) rectangle (4,4);
+\begin{scope}\clip (2,4) circle(2);\fill[gray!50] (0,2) circle (2);\end{scope}
+\begin{scope}\clip (2,4) circle(2);\fill[gray!50] (4,2) circle (2);\end{scope}
+\begin{scope}\clip (2,0) circle(2);\fill[gray!50] (0,2) circle (2);\end{scope}
+\begin{scope}\clip (2,0) circle(2);\fill[gray!50] (4,2) circle (2);\end{scope}
+\draw[thick] (2,4) circle (2) (2,0) circle (2) (0,2) circle (2) (4,2) circle (2);
+\end{scope}\draw[thick] (0,0) rectangle (4,4);
+\end{tikzpicture}\par\footnotesize 正方形边长10，以各边为直径的四个内向半圆；灰色为相邻半圆相交的四瓣区域
+\end{center}
 \item 数字串 $123451234551234555\cdots$ 是这样生成的：按顺序写下 $1234$，再写若干连续的 $5$；第 $k$ 次出现 $1234$ 后紧跟恰好 $k$ 个连续的 $5$。设该数字串前 $2026$ 个数字的和为 $S$，求 $S$ 的各位数字之和。
 \item 等边三角形 $ABC$ 的边长为 $6$。从其三个顶角分别去掉边长为正整数 $a\le b\le c$ 的小等边三角形，且 $a+b<6$、$a+c<6$、$b+c<6$，得到六边形 $PQRSTU$。设该六边形可恰好分割为 $n$ 个全等、边长为正整数的等边三角形。若 $M$ 为所有可能的 $n$ 的和，求 $M$ 的末两位数字。
+\begin{center}\begin{tikzpicture}[scale=.55,>=latex]
+\pgfmathsetmacro{\hh}{3*sqrt(3)}
+% Original 6-side equilateral, example cut lengths a=1,b=1,c=2 only for illustration.
+\foreach \shift/\panel in {0/1,7/2,14/3}{\begin{scope}[xshift=\shift cm]
+ \coordinate (A) at (0,\hh);\coordinate (B) at (-3,0);\coordinate (C) at (3,0);
+ \ifnum\panel=1
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \node[above] at (A){$A$};\node[below left] at (B){$B$};\node[below right] at (C){$C$};
+  \node at (0,-.8){图1};
+ \else
+  \coordinate (P) at ({-3/6},{\hh*5/6});\coordinate (U) at ({3/6},{\hh*5/6});
+  \coordinate (Q) at ({-3+3/6},{\hh/6});\coordinate (R) at (-2,0);
+  \coordinate (S) at (1,0);\coordinate (T) at ({3-3*2/6},{\hh*2/6});
+  \draw[thick] (P)--(U)--(T)--(S)--(R)--(Q)--cycle;
+  \ifnum\panel=2
+    \draw[densely dashed,gray] (A)--(B)--(C)--cycle;
+    \node[above] at (A){$a$};\node[left] at (B){$b$};\node[right] at (C){$c$};
+    \node at (0,-.8){图2：切除三角形};
+  \else
+    \foreach \v/\pos in {P/above left,Q/left,R/below left,S/below right,T/right,U/above right}{\node[\pos] at (\v){$\v$};}
+    \node at (0,-.8){图3：$PQRSTU$};
+  \fi
+ \fi
+ \end{scope}}
+\end{tikzpicture}\par\footnotesize 图2仅以 $a=b=1,c=2$ 示意剪角拓扑，不给定原题中变量取值
+\end{center}
 \end{enumerate}
 \clearpage
 \par\noindent\small 图形均系非官方重绘；请据原卷检查阴影、标签、位置和空间关系。\end{document}
