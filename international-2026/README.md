@@ -45,6 +45,13 @@
 - 此前保存在ChatGPT的 `2026全球高中数学竞赛_累计40套376题_仅习题_含待官方复核卷.pdf` 是历史合订稿，**PDF仍在ChatGPT Library，未上传GitHub**。其中部分卷待官方原图和版权复核。第123—124轮是恢复旧译题，新增严格终审仍为0；当前可追溯严格整卷证据总数 **3/50**。
 - 历史原始50组、51/52卷候选表与第122轮严格50槽目标表并非同一名单，不可混淆。
 
+## 第125轮：ChatGPT历史 TeX + ZIP 内原稿最大量恢复和实际排版质检
+- `working/library-restored/` 由22份增至**47份可编辑TeX**（本轮**净增25份文件**，不是新增25套不重复原题）；源文件Git SHA、字节及去重备注见 [47份文件清单](tracking/round125_47_restored_tex_inventory.csv)。
+- 找回压缩包中未单独入库的 **CEMC Pascal/Cayley/Fermat 共75题带13个TikZ图**、法国全国卷、USAMO/USAJMO 12题及CTMC/Fryer等源稿；CEMC的19个图形仍标“需视觉复核”。
+- 已对**15份LaTeX源稿双遍实测XeLaTeX**，均成功；对3个文件修复长URL排版溢出4处；详见 [实测编译表](tracking/round125_15_xelatex_build_qa.csv)。
+- 从原ChatGPT ZIP恢复**229条历史逐题/图形质检行**至`qa/library-restored/`，有历史重叠与待核状态；不得视为229道新增题或严格通过。
+- 原50组与现有文件路径对照见 [第125轮更新表](tracking/round125_original50_crosswalk_refreshed.csv)，具体口径见 [本轮审计](audits/round125_recovery_and_build_qa_summary.md)。**严格终审仍3/50，新增终审0；PDF编译文件仅临时检测，未同步GitHub。**
+
 ## 编辑与构建
 各 `.tex` 是独立的 XeLaTeX 文档；使用含 `ctexart`、`Noto CJK`、`amsmath` 与 TikZ 的 TeX 环境，分别运行两遍 `xelatex -no-shell-escape 文件名.tex`，再人工检查 PDF 图形与页边界。不要声称未实际运行的构建通过。
  
