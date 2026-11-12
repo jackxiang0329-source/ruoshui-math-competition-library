@@ -43,7 +43,7 @@ bash scripts/build_questions_only.sh
 ## 历史记录与约定
 
 - [原 README 完整流水日志（2026-11-12存档）](docs/history/README-archive-2026-11-12.md)
-- [12轮逐题质检详报合订](qa/full-audit-rounds-1981-2026.md) · [几何补图三批计划与第一批17图](qa/geometry-figure-three-stage-plan.md)
+- [12轮逐题质检详报合订](qa/full-audit-rounds-1981-2026.md) · [几何补图三批计划（第一批17图、第二批25图）](qa/geometry-figure-three-stage-plan.md)
 - [编辑与质检规范](qa/verification.md) · [整理记录](docs/REORGANIZATION-2026-11-12.md)
 
 **整理原则**：合并重复报告、保留独立数学证明、保留原文证据和所有未关闭的风险。历史源稿不因合并文件夹而自动晋级为正式题目。
