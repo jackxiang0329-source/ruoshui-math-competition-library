@@ -11,3 +11,5 @@
 - [2019 B14 环上共圆误判纠正](2019-B14-false-negative-correction-2026-11-12.md) · [CI 问题记录](ci-failure-triage-2026-11-11.md)。
 
 所有合并前的报告仍保留在 Git 历史中。**首核通过、数学复核、来源可核与授权终审不是同一件事。**
+
+- [几何缺图三批推进清单](geometry-figure-three-stage-plan.md)：第一批新增12图；第二、三批未开始，不计为完成。

@@ -64,7 +64,12 @@ def check_repository_stage1_figure_coverage():
    if '\\begin{tikzpicture}' in body or '\\input{tex/diagrams/' in body:figures.append(qid)
   assert set(qid for qid,_ in blocks if qid in expected)==set(expected)
  assert len(ids)==110 and len(ids)==len(set(ids))
- assert set(figures)=={p for subset in FIG_IDS.values() for p in subset},sorted(figures)
+ # The original ten printed figures remain the historic snapshot. New supplemental
+ # figures are registered separately and must not change the original-source count.
+ with (ROOT/'data/geometry-figures-stage1.csv').open(encoding='utf8',newline='') as f:
+  supplemental={x['problem_id'] for x in csv.DictReader(f) if int(x['year'])<=1988}
+ original={p for subset in FIG_IDS.values() for p in subset}
+ assert set(figures)==original|supplemental,sorted(figures)
  with (ROOT/'data/tikz-six-chronological-stages.csv').open(encoding='utf8',newline='') as f:
   stages=list(csv.DictReader(f))
  assert len(stages)==6 and sum(int(s['registered_items']) for s in stages)==911
@@ -73,7 +78,7 @@ def check_repository_stage1_figure_coverage():
  assert stages[0]['whole_book_xelatex']=='no' and stages[0]['final_approved']=='no'
  with (ROOT/'data/tikz-stage01-1981-1988.csv').open(encoding='utf8',newline='') as f:
   figs=list(csv.DictReader(f))
- assert len(figs)==10 and {f['question_id'] for f in figs}==set(figures)
+ assert len(figs)==10 and {f['question_id'] for f in figs}==original
  assert all(f['figure_present']=='yes' and f['final_approved']=='no' for f in figs)
  tex=(ROOT/'tex/questions/1984.tex').read_text(encoding='utf8')
  d=next(body for q,body in re.findall(r'\\begin\{rsproblem\}\{([^}]*)\}([\s\S]*?)\\end\{rsproblem\}',tex) if q=='1984-02')
