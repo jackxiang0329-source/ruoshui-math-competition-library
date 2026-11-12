@@ -1,0 +1,13 @@
+% Sample ellipse a=2, e=(sqrt5-1)/2, b=2sqrt(1-e²).
+\begin{tikzpicture}[scale=1.1,line join=round,line cap=round]
+\pgfmathsetmacro{\ee}{(sqrt(5)-1)/2}
+\pgfmathsetmacro{\bb}{2*sqrt(1-\ee*\ee)}
+\coordinate (O) at (0,0);\coordinate (F) at ({-2*\ee},0);
+\coordinate (A) at (2,0);\coordinate (B) at (0,\bb);
+\draw[->,rsgray] (-2.4,0)--(2.5,0) node[right] {$x$};
+\draw[->,rsgray] (0,-1.95)--(0,2.05) node[above] {$y$};
+\draw[rsblue,very thick] (O) ellipse (2 and \bb);
+\draw[rsdark,thick] (A)--(B)--(F)--(A);
+\foreach \v/\pos in {F/below,A/right,B/above,O/below right}
+ {\fill[rsdark] (\v) circle (1pt) node[\pos,inner sep=1.6pt] {$\v$};}
+\end{tikzpicture}

@@ -1,0 +1,18 @@
+% Focus F=(0,0) of y²=8(x+2). The 60-degree chord has
+% ends A=(4,4sqrt3), B=(-4/3,-4sqrt3/3). The perpendicular
+% bisector meets the x-axis at P=(16/3,0).
+\begin{tikzpicture}[scale=.67,line join=round,line cap=round]
+\coordinate (F) at (0,0);\coordinate (A) at (4,{4*sqrt(3)});
+\coordinate (B) at ({-4/3},{-4*sqrt(3)/3});
+\coordinate (T) at ({4/3},{4*sqrt(3)/3});
+\coordinate (P) at ({16/3},0);
+\draw[->,rsgray] (-2.55,0)--(5.95,0) node[right] {$x$};
+\draw[->,rsgray] (0,-3)--(0,7.55) node[above] {$y$};
+\draw[rsblue,very thick,domain=-2.65:7.3,samples=100,variable=\t]
+ plot ({\t*\t/8-2},{\t});
+\draw[rsdark,very thick] (A)--(B);
+\draw[rsblue,dashed,thick] (T)--(P);
+\foreach \v/\pos in {F/above left,A/above right,B/below left,
+ T/above left,P/below right}
+ {\fill[rsdark] (\v) circle (1.1pt) node[\pos,inner sep=1.7pt] {$\v$};}
+\end{tikzpicture}
