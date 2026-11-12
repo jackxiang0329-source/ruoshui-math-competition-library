@@ -27,7 +27,7 @@ for r in rows:
     assert not any(c in tex for c in ('\ufffd','\ufeff')),q
     pieces=q.split('-')
     stem='-'.join(pieces[:-1])
-    if len(pieces)==2 and re.fullmatch(r'[AB]\\d\\d',pieces[1]):
+    if len(pieces)==2 and re.fullmatch(r'[AB]\d\d',pieces[1]):
         stem=pieces[0]+'-'+pieces[1][0]
     doc=(ROOT/'tex/questions'/f'{stem}.tex').read_text(encoding='utf8')
     match=re.search(r'\\begin\{rsproblem\}\{'+re.escape(q)
