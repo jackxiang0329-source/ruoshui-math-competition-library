@@ -62,6 +62,12 @@ jobs:
           root_file: main-questions.tex
           latexmk_use_xelatex: true
           args: -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Inspect compiled PDF for missing/garbled glyphs and draft notes
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+          fi
+          python3 scripts/check_publication_pdf.py main-questions.pdf
       - uses: actions/upload-artifact@v4
         if: success()
         with:
