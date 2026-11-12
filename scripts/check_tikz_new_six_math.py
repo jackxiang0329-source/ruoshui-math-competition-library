@@ -31,10 +31,13 @@ def check_2015_two_circles():
  eq(abs(col(K,B,A))/dist(A,B),K[1])
  eq(angle(A,B,C),2*angle(F,C,B))
 def check_2017_tangent_midpoints():
- A=(7/8,31/8);B=(-3,0);C=(3,0);D=(0,-9/4);O=(0,7/8)
- P=(-225/292,-558/73);Q=(-9/4,-18)
- X=(-1317/377,4464/377);Y=(3333/377,4464/377);T=(-504/199,-2232/199)
+ # S2 original image p.254: D is the UPPER arc midpoint, not lower one.
+ A=(7/8,31/8);B=(-3,0);C=(3,0);D=(0,4);O=(0,7/8)
+ P=(-100/23,744/161);Q=(4,24/7)
+ X=(3333/1927,4464/1927);Y=(-1317/1927,4464/1927)
+ T=(72/193,2232/1351)
  for W in (A,B,C,D):eq(dist(W,O),25/8)
+ assert D[1]>A[1]
  for W in (P,Q):eq(col(W,A,D),0)
  eq(dot(sub(P,B),sub(B,O)),0);eq(dot(sub(Q,C),sub(C,O)),0)
  for W,a,b in ((X,B,Q),(X,A,C),(Y,C,P),(Y,A,B),(T,B,Q),(T,C,P)):eq(col(W,a,b),0)
