@@ -1,0 +1,17 @@
+% Square A=(-1,-1,0),B=(1,-1,0),C=(1,1,0),D=(-1,1,0);
+% P=(0,0,sqrt2),Q=(0,0,-sqrt2), so PA·QA=2-2=0.
+% M=A+(C-A)/4=(-1/2,-1/2,0), so CM=3 AM.
+% Affine projection (x,y,z)->(x+.4y,.35y+.85z).
+\begin{tikzpicture}[scale=1.10,line cap=round,line join=round]
+\coordinate (A) at (-1.4,-.35);\coordinate (B) at (.6,-.35);
+\coordinate (C) at (1.4,.35);\coordinate (D) at (-.6,.35);
+\coordinate (P) at (0,1.20);\coordinate (Q) at (0,-1.20);
+\coordinate (M) at (-.7,-.175);
+\draw[rsdark,thick] (A)--(B)--(C)--(P)--(A) (P)--(B);
+\draw[rsgray,dashed] (A)--(D)--(C) (P)--(D);
+\draw[rsdark,thick] (Q)--(A) (Q)--(B) (Q)--(C);
+\draw[rsgray,dashed] (Q)--(D) (A)--(C);
+\draw[rsblue,very thick] (P)--(M) (Q)--(B);
+\foreach \v/\pos in {A/left,B/right,C/right,D/above left,P/above,Q/below,M/below}
+ {\fill[rsdark] (\v) circle (1pt) node[\pos,inner sep=1.4pt] {$\v$};}
+\end{tikzpicture}

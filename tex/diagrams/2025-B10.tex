@@ -1,0 +1,20 @@
+% Gamma has x=y²/4 for x>=0, x=-y²/2 for x<=0.
+% Line y=x/2+1 intersects each branch twice:
+% right x=6±4sqrt2; left x=-6±4sqrt2.
+\begin{tikzpicture}[scale=.39,line cap=round,line join=round]
+\draw[->,rsgray] (-15.5,0)--(13.6,0) node[right] {$x$};
+\draw[->,rsgray] (0,-5.8)--(0,7.4) node[above] {$y$};
+\draw[rsblue,very thick,domain=-5.5:7.1,samples=120,variable=\t]
+ plot ({\t*\t/4},{\t});
+\draw[rsdark,very thick,domain=-5.3:2.0,samples=110,variable=\t]
+ plot ({-\t*\t/2},{\t});
+\draw[rsgray,thick] (-13,-5.5)--(12,7);
+\foreach \x/\y in {
+ {6-4*sqrt(2)}/{4-2*sqrt(2)},
+ {6+4*sqrt(2)}/{4+2*sqrt(2)},
+ {-6+4*sqrt(2)}/{-2+2*sqrt(2)},
+ {-6-4*sqrt(2)}/{-2-2*sqrt(2)}}{
+  \fill[rsblue] (\x,\y) circle (2.2pt);
+}
+\fill[rsdark] (0,1) circle (1.3pt) node[left] {$(0,1)$};
+\end{tikzpicture}
