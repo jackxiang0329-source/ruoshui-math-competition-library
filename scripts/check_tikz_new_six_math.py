@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Six new R9/R10 exact figures and a counterexample: geometry only, NOT source/PDF certification."""
+"""Six R9/R10 figures, with a corrected TRUE 2019-B14 cyclicity guard; not full PDF/rights certification."""
 import math
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -67,7 +67,8 @@ def check_2019_two_circumcircles():
  for H in (A,B,P,D):eq(dist(H,V),dist(A,V))
  for H in (A,C,P,E):eq(dist(H,W),dist(A,W))
  eq(col(D,P,M),0);eq(col(E,P,M),0)
-def check_2019_source_counterexample():
+def check_2019_source_cyclicity():
+ # S2 printed theorem is correct; former difference-of-powers test was invalid.
  A=(0,0);B=(1,0);C=(3,0);D=(5,0);E=(9,0);P=(3,3)
  t=(6*math.sqrt(3)-2)/13;u=10/13
  K=(1+2*t,3*t);L=(5-2*u,3*u)
@@ -77,9 +78,12 @@ def check_2019_source_counterexample():
  eq(col(K,B,P),0);eq(col(L,D,P),0)
  eq(dist(B,K)/dist(K,E),dist(B,C)/dist(C,E))
  eq(dist(A,L)/dist(L,D),dist(A,C)/dist(C,D))
- discrepancy=K[0]*(K[0]-9)+K[1]**2-L[0]*(L[0]-9)-L[1]**2
- eq(discrepancy,108*(2-math.sqrt(3))/13)
- assert discrepancy>2,"Existing transcription cannot conclude four concyclic points"
+ for W in (A,K,L,E):
+  eq(W[0]**2+W[1]**2-9*W[0]+6*W[1],0)
+ # Old check compared the following raw values and falsely claimed a counterexample:
+ def old_proxy(W):return W[0]*(W[0]-9)+W[1]**2
+ assert old_proxy(K)!=old_proxy(L)
+ eq(old_proxy(K)/K[1],old_proxy(L)/L[1])
 def check_source_links():
  refs={'2014-13':'2014','2015-14':'2015','2017-B14':'2017-B',
        '2018-A13':'2018-A','2019-A12':'2019-A','2019-B14':'2019-B'}

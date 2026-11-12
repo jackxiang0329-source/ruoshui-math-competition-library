@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""S2 physical pages 78/105/254/301/353; 4 figures, 1 source-claim risk.
+"""S2 physical pages 78/105/254/301/353; 4 figures, 1 corrected false-positive source-claim guard.
 Independent geometry and reproducible source-reference checks, NOT whole-book PDF approval.
 """
 import math,csv
@@ -74,8 +74,10 @@ def check_2021_two_circles_original_conditions():
  for W in (B,P,Y,Q):eq(dist(O1,W),R1)
  for W in (C,P,X,Q):eq(dist(O2,W),R2)
  eq(col(Q,A,P),0)
-def check_2019_printed_counterexample():
- # Original S2 p.301 visibly has KC bisects BKE and LC bisects ALD.
+def check_2019_printed_cyclicity():
+ # S2 p.301 angles exactly as transcribed, and the conclusion is TRUE.
+ # Prior false positive used F(K)-F(L) for F=x^2+y^2-9x;
+ # points on one circle need F(K)/yK=F(L)/yL, not F(K)=F(L).
  A=(0,0);B=(1,0);C=(3,0);D=(5,0);E=(9,0);P=(3,3)
  t=(6*math.sqrt(3)-2)/13;u=10/13
  K=(1+2*t,3*t);L=(5-2*u,3*u)
@@ -84,9 +86,14 @@ def check_2019_printed_counterexample():
  assert 0<t<1 and 0<u<1
  eq(dist(B,K)/dist(K,E),dist(B,C)/dist(C,E))
  eq(dist(A,L)/dist(L,D),dist(A,C)/dist(C,D))
- failure=K[0]*(K[0]-9)+K[1]**2-L[0]*(L[0]-9)-L[1]**2
- eq(failure,108*(2-math.sqrt(3))/13)
- assert failure>2
+ eq(cyclic(A,K,L,E),0)
+ for W in (A,K,L,E):
+  eq(W[0]**2+W[1]**2-9*W[0]+6*W[1],0)
+ # This nonzero quantity was INCORRECTLY interpreted as non-concyclicity.
+ def old_proxy(W):return W[0]*(W[0]-9)+W[1]**2
+ eq(old_proxy(K)-old_proxy(L),108*(2-math.sqrt(3))/13)
+ assert old_proxy(K)-old_proxy(L)>2
+ eq(old_proxy(K)/K[1],old_proxy(L)/L[1])
 def check_repo_figure_wiring_and_ledger():
  for q,year in (("2006-16","2006"),("2008-16","2008"),("2017-B14","2017-B"),("2021-A1-12","2021-A1")):
   source=(R/"tex/questions"/f"{year}.tex").read_text(encoding="utf8")
