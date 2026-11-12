@@ -31,10 +31,21 @@
  boxed title style={colback=rsgreen,arc=1mm},title={解析 #1}}
 \newtcolorbox{rsnote}[1]{enhanced,breakable,colback=white,colframe=rsgray,coltitle=rsdark,
  fonttitle=\bfseries,boxrule=.55pt,arc=1.3mm,title={#1}}
+% Four stacked choices: a fixed label box and a single hanging-indent grid.
+% Do not typeset long formula choices in a two-column table: they must wrap freely.
 \newcommand{\rschoice}[4]{%
-\begin{enumerate}[label=(\Alph*),leftmargin=4em,itemsep=0pt,parsep=0pt]
- \item #1 \item #2 \item #3 \item #4
-\end{enumerate}}
+\par\begingroup
+\begin{enumerate}[
+  label=(\Alph*),align=left,
+  labelwidth=2.0em,labelsep=.60em,leftmargin=3.1em,
+  labelindent=0pt,itemindent=0pt,
+  itemsep=.32em,parsep=0pt,partopsep=0pt,topsep=.4em]
+ \item #1
+ \item #2
+ \item #3
+ \item #4
+\end{enumerate}
+\endgroup\par}
 \newcommand{\rsorigin}[1]{\par\noindent{\footnotesize\color{rsgray}来源：#1}\par}
 \newcommand{\rsanswer}[1]{\par\noindent\textbf{\color{rsgreen}答案：#1}\par}
 \pagestyle{fancy}
