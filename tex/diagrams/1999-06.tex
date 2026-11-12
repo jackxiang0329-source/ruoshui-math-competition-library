@@ -1,0 +1,16 @@
+% y²=4x: A=(1,2). A valid line through (5,-2) is x=5,
+% with B=(5,2sqrt5), C=(5,-2sqrt5). AB·AC=0 in this example.
+\begin{tikzpicture}[scale=.78,line join=round,line cap=round]
+\coordinate (A) at (1,2);\coordinate (B) at (5,{2*sqrt(5)});
+\coordinate (C) at (5,{-2*sqrt(5)});
+\coordinate (T) at (5,-2);
+\draw[->,rsgray] (-.4,0)--(6,0) node[right] {$x$};
+\draw[->,rsgray] (0,-5)--(0,5) node[above] {$y$};
+\draw[rsblue,very thick,domain=-4.9:4.9,samples=90,variable=\t]
+ plot ({\t*\t/4},{\t});
+\draw[rsgray,dashed] (5,-4.8)--(5,4.8);
+\fill[rsblue!10] (A)--(B)--(C)--cycle;
+\draw[rsdark,thick] (A)--(B)--(C)--cycle;
+\foreach \v/\pos in {A/above left,B/above right,C/below right,T/left}
+ {\fill[rsdark] (\v) circle (1pt) node[\pos,inner sep=1.6pt] {$\v$};}
+\end{tikzpicture}

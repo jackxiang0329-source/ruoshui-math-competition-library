@@ -1,0 +1,23 @@
+% Exact 3D four-ball packing: cylinder radius 1, ball radius 1/2.
+% Bottom centers (±1/2,0,1/2), top (0,±1/2,1/2+1/sqrt2).
+% All six pairwise center distances equal 1; each ball touches lateral
+% cylinder; the two bottom balls touch z=0. Projection is illustrative.
+\begin{tikzpicture}[scale=2.10,line join=round,line cap=round]
+\pgfmathsetmacro{\height}{1+1/sqrt(2)}
+\draw[rsgray,thick] (-1,0) arc[start angle=180,end angle=360,
+ x radius=1,y radius=.24];
+\draw[rsgray,dashed] (1,0) arc[start angle=0,end angle=180,
+ x radius=1,y radius=.24];
+\draw[rsgray] (-1,0)--(-1,\height) (1,0)--(1,\height);
+\draw[rsblue,thick] (0,\height) ellipse (1 and .24);
+\foreach \x/\y in {-.5/.5,.5/.5}{
+ \fill[rsblue!11] (\x,\y) circle (.5);
+ \draw[rsdark,thick] (\x,\y) circle (.5);
+}
+\foreach \x/\y in {-.19/1.19,.19/1.19}{
+ \fill[rsblue!7] (\x,\y) circle (.5);
+ \draw[rsblue,thick] (\x,\y) circle (.5);
+}
+\draw[rsgray,dashed] (0,0)--(0,{\height+.2});
+\node[rsgray,right] at (1,\height) {$h$};
+\end{tikzpicture}

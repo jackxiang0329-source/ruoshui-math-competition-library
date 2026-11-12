@@ -1,0 +1,16 @@
+% y²=4x and l:x-2y-1=0 meet at A,B:
+% y=4±2sqrt5, x=9±4sqrt5. A valid right-angle point on
+% the parabola is C=(1,-2), since (A-C)·(B-C)=0.
+\begin{tikzpicture}[scale=.46,line join=round,line cap=round]
+\coordinate (A) at ({9+4*sqrt(5)},{4+2*sqrt(5)});
+\coordinate (B) at ({9-4*sqrt(5)},{4-2*sqrt(5)});
+\coordinate (C) at (1,-2);
+\draw[->,rsgray] (-1,0)--(20.6,0) node[right] {$x$};
+\draw[->,rsgray] (0,-6.5)--(0,9.7) node[above] {$y$};
+\draw[rsblue,very thick,domain=-6.2:9.05,samples=110,variable=\t]
+ plot ({\t*\t/4},{\t});
+\fill[rsblue!12] (A)--(B)--(C)--cycle;
+\draw[rsdark,thick] (A)--(B)--(C)--cycle;
+\foreach \v/\pos in {A/above left,B/above left,C/below right}
+ {\fill[rsdark] (\v) circle (1.3pt) node[\pos,inner sep=2pt] {$\v$};}
+\end{tikzpicture}
