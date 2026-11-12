@@ -8,3 +8,7 @@ This round creates two previously absent figures. These are independent exact ma
 Local standalone XeLaTeX compiled the two exact TikZ pictures together to a two-page PDF (exit 0); both pages were rendered and visually checked. This is not the whole-book PDF, and does not substitute source-image review. The original 391-page S2 source PDF was not reopened in this round.
 
 See data/tikz-qa-ledger.csv for the new explicit distinction between mathematically constructed and source-image/full-book/final approved. No original scans or answers were uploaded. Historical identifiers and source first-pass counts are unchanged; final approved stays zero.
+
+## 同日追加2022-A2-13
+
+在原两页局部合并测试之外，另对2022-A2-13作一页独立XeLaTeX成功编译和图页目视检查；解析圆周点角度0,100,180,200,260度满足全部等弦条件，反射及共圆条件通过数值交叉验证，原卷高清对照仍待。净新增1幅、累计台账22幅；终审数不变。
