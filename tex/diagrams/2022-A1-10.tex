@@ -1,0 +1,20 @@
+% y²=4x tangent at T=(4,4) has x=2y-4.
+% This line cuts both branches x²-y²=1 at
+% x=(4±2sqrt19)/3, y=(8±sqrt19)/3.
+\begin{tikzpicture}[scale=.71,line cap=round,line join=round]
+\coordinate (O) at (0,0);\coordinate (T) at (4,4);
+\coordinate (A) at ({(4-2*sqrt(19))/3},{(8-sqrt(19))/3});
+\coordinate (B) at ({(4+2*sqrt(19))/3},{(8+sqrt(19))/3});
+\draw[->,rsgray] (-4.6,0)--(5.6,0) node[right] {$x$};
+\draw[->,rsgray] (0,-4.5)--(0,5.1) node[above] {$y$};
+\draw[rsblue,thick,domain=-3.8:4.6,samples=95,variable=\t] plot ({\t*\t/4},{\t});
+\foreach \sx in {-1,1}{
+ \foreach \sy in {-1,1}{
+  \draw[rsgray,thick,domain=1.01:4.5,samples=90,variable=\t]
+    plot ({\sx*\t},{\sy*sqrt(\t*\t-1)});
+ }
+}
+\draw[rsdark,very thick] (A)--(B);
+\foreach \v/\pos in {O/below left,T/above left,A/above left,B/above right}
+ {\fill[rsdark] (\v) circle (1.1pt) node[\pos,inner sep=1.5pt] {$\v$};}
+\end{tikzpicture}

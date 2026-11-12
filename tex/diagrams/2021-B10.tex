@@ -1,0 +1,15 @@
+% Gamma y=1/|x|. Q=(-1,1); tangent there has slope +1:
+% y=x+2. Its intersection with right branch is
+% P=(sqrt2-1,sqrt2+1). P in quadrant I, Q in quadrant II.
+\begin{tikzpicture}[scale=.88,line cap=round,line join=round]
+\coordinate (Q) at (-1,1);
+\coordinate (P) at ({sqrt(2)-1},{sqrt(2)+1});
+\draw[->,rsgray] (-3.1,0)--(2.4,0) node[right] {$x$};
+\draw[->,rsgray] (0,-.3)--(0,4.1) node[above] {$y$};
+\draw[rsblue,very thick,domain=.28:2.35,samples=100,variable=\t] plot ({\t},{1/\t});
+\draw[rsblue,very thick,domain=.28:3,samples=100,variable=\t] plot ({-\t},{1/\t});
+\draw[rsdark,very thick] (-2,.0)--(1.65,3.65);
+\draw[rsgray,dashed] (Q)--(P);
+\foreach \v/\pos in {Q/above left,P/above right}
+ {\fill[rsdark] (\v) circle (1.1pt) node[\pos,inner sep=1.6pt] {$\v$};}
+\end{tikzpicture}
