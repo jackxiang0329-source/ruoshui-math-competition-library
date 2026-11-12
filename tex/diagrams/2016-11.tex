@@ -1,0 +1,28 @@
+% Independent exact example; not original S2 drawing. p=16/15, P=(3/5,8/5), Q=(-3/5,0)
+% Circle centers P+u(-8,3), where u=(3 +/- sqrt(73))/40.
+\begin{center}
+\begin{tikzpicture}[scale=.82,line cap=round,line join=round]
+\pgfmathsetmacro{\uLarge}{(3+sqrt(73))/40}
+\pgfmathsetmacro{\uSmall}{(3-sqrt(73))/40}
+\coordinate (O) at (0,0);
+\coordinate (F) at ({16/15},0);
+\coordinate (Q) at (-.6,0);
+\coordinate (P) at (.6,1.6);
+\coordinate (L) at ({.6-8*\uLarge},{1.6+3*\uLarge});
+\coordinate (S) at ({.6-8*\uSmall},{1.6+3*\uSmall});
+\draw[->,thin] (-4.6,0)--(3.75,0) node[below] {$x$};
+\draw[->,thin] (0,-.25)--(0,5.25) node[left] {$y$};
+\draw[thick,domain=-1.47:1.47,samples=100,smooth,variable=\t]
+  plot ({(16/15)*(\t)^2},{(32/15)*(\t)});
+\draw[thick] (L) circle ({sqrt(73)*\uLarge});
+\draw[thick] (S) circle ({-sqrt(73)*\uSmall});
+\draw[densely dashed] (O)--(P);
+\draw[thick] (Q)--(P);
+\foreach \X/\where/\lab in {O/below right/O,F/below right/F,Q/below left/Q,P/above right/P}{
+ \fill (\X) circle (1.25pt) node[\where] {$\lab$};
+}
+\node at (-3.3,3.75) {$C_1$};
+\node at (2.7,2.0) {$C_2$};
+\node at (2.15,3.55) {$C$};
+\end{tikzpicture}
+\end{center}
