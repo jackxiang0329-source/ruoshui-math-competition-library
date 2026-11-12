@@ -33,20 +33,23 @@
 {$\dfrac{67}{3}\pi$}
 {$33\pi-66\alpha$}
 \begin{center}
-\begin{tikzpicture}[scale=.85, line join=round]
+\begin{tikzpicture}[scale=1.65,line join=round]
+% A strict UNIT circle. In the valid example sin(alpha)=7/20.
+% Circle radius 1, A and C have norm exactly 1; angle ABC=2*asin(7/20).
 \coordinate (B) at (0,0);
-\coordinate (A) at (-.7,{-sqrt(4-.49)});
-\coordinate (C) at (.7,{-sqrt(4-.49)});
-\draw[thick] (B) circle (2);
+\coordinate (A) at (-.35,{-sqrt(1-.35*.35)});
+\coordinate (C) at (.35,{-sqrt(1-.35*.35)});
+\draw[thick] (B) circle (1);
 \draw[thick] (A)--(B)--(C)--cycle;
-\fill (A) circle (1.3pt) node[below left]{$A$};
-\fill (B) circle (1.3pt) node[above]{$B$};
-\fill (C) circle (1.3pt) node[below right]{$C$};
-\draw (.16,-.4) arc[start angle=-68,end angle=-112,radius=.43];
-\node[below] at (0,-.58){$2\alpha$};
+\fill (A) circle (0.8pt) node[below left]{$A$};
+\fill (B) circle (0.8pt) node[above]{$B$};
+\fill (C) circle (0.8pt) node[below right]{$C$};
+\draw ({.3*.35},{-.3*sqrt(1-.35*.35)})
+ arc[start angle={-90+asin(.35)},end angle={-90-asin(.35)},radius=.3];
+\node[below] at (0,-.45){$2\alpha$};
 \end{tikzpicture}
 \end{center}
-\par\noindent{\footnotesize\color{rsgray}据S1原书第19页独立重绘初始图：$B$ 为单位圆圆心，$A,C$ 在圆周且圆心角为 $2\alpha$；不把图中示意角度视为附加数值条件，旋转后的逐步位置仍待最终图形审查。}
+\par\noindent{\footnotesize\color{rsgray}据S1原书第19页独立重绘初始图：$B$ 为单位圆圆心，本图已纠正旧稿误用半径$2$的错误；$A,C$严格在半径$1$圆周，示例取$\sin\alpha=7/20$，仅为可视化比例，不能作为原卷的附加条件。百次旋转路径与整册PDF终校仍待办。}
 \end{rsproblem}
 \section{第一试：填空题}
 \begin{rsproblem}{1987-05}
@@ -97,18 +100,33 @@ $\dfrac56\sqrt2,4,5$ 的三角形六个。
 试证：不论 $\triangle ADE$ 旋转到什么位置，线段 $EC$ 上必存在点 $M$，
 使 $\triangle BMD$ 为等腰直角三角形。
 \begin{center}
-\begin{tikzpicture}[scale=.85,line join=round]
-\coordinate (A) at (0,0); \coordinate (B) at (2,2);
-\coordinate (C) at (4,0); \coordinate (D) at (.75,-.75);
-\coordinate (E) at (1.5,0);
-\draw[thick] (A)--(B)--(C)--cycle;
-\draw[thick] (A)--(D)--(E)--cycle;
-\foreach \pt/\pos in {A/left,B/above,C/right,D/below,E/above}{
-\fill (\pt) circle (1.4pt) node[\pos,inner sep=1.8pt] {$\pt$};
+\begin{tikzpicture}[scale=.88,line join=round,font=\small]
+% The left panel follows S1 physical p.20 initial orientation.
+% The right panel is an independent 50-degree rotation illustration.
+% For any theta: A=0, B=(u,u), C=(2u,0),
+% D=R_theta(v,-v), E=R_theta(2v,0), M=(E+C)/2.
+% Algebra proves MB.MD=0 and |MB|=|MD| for ALL theta.
+\foreach \xshift/\ang in {0/0,6.4/50}{
+\begin{scope}[xshift=\xshift cm]
+\coordinate (A) at (0,0); \coordinate (B) at (2,2); \coordinate (C) at (4,0);
+\coordinate (D) at ({.75*(cos(\ang)+sin(\ang))},{.75*(sin(\ang)-cos(\ang))});
+\coordinate (E) at ({1.5*cos(\ang)},{1.5*sin(\ang)});
+\coordinate (M) at ($(E)!.5!(C)$);
+\draw[thick] (A)--(B)--(C)--cycle (A)--(D)--(E)--cycle;
+\draw[very thick] (B)--(M)--(D)--cycle;
+\draw[dashed] (E)--(C);
+\foreach \pt/\pos in {A/left,B/above,C/right,D/below,E/above,M/below}
+ {\fill (\pt) circle (1.5pt) node[\pos,inner sep=1.8pt] {$\pt$};}
+\node[below] at (2,-1.5) {$\theta=\ang^\circ$};
+\end{scope}
 }
 \end{tikzpicture}
 \end{center}
-\par\noindent{\footnotesize\color{rsgray}独立TikZ示意与S1第20页原图对应：ABC在B处为直角、ADE在D处为直角、初始位置E在AC上；整册PDF视觉终校尚待完成。}
+\par\noindent{\footnotesize\color{rsgray}
+左图忠实保留S1第20页两不全等的等腰直角三角形初始构型；
+右图为额外的$50^\circ$旋转示意，非原卷原图。取$M$为$EC$的中点，
+对任意旋转角$\theta$均有$BM\perp DM$且$BM=DM$（见第2轮数学质检记录）。
+全部位置均由同一旋转公式生成，完整PDF原图终校仍待。}
 \end{rsproblem}
 \begin{rsproblem}{1987-11}
 在坐标平面上，纵横坐标都是整数的点称为整点。

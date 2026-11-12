@@ -33,7 +33,31 @@ def test_registry():
 
 def test_1984_1987():
     eq(.65**2+(1-.65**2),1)
-    eq(.7**2+(4-.7**2),4)
+    # The 1987-04 source states UNIT circle; previous regression wrongly used radius=2.
+    eq(.35**2+(1-.35**2),1)
+
+def test_1987_two_right_isosceles_rotations():
+    # S1 p.20 source orientation, plus rotations. M is midpoint of E,C.
+    # All angles yield the same right-isosceles BMD construction.
+    u,v=2.,.75
+    A=(0.,0.); B=(u,u); C=(2*u,0.)
+    for deg in [0,50,110,205,350]:
+        theta=math.radians(deg); c=math.cos(theta);s=math.sin(theta)
+        D=(v*(c+s),v*(s-c))
+        E=(2*v*c,2*v*s)
+        M=((E[0]+C[0])/2,(E[1]+C[1])/2)
+        eq(dot(sub(B,M),sub(D,M)),0)
+        eq(dist(B,M),dist(D,M))
+        # Two independent right isosceles triangles with right angles at B,D.
+        eq(dot(sub(A,B),sub(C,B)),0)
+        eq(dist(A,B),dist(C,B))
+        eq(dot(sub(A,D),sub(E,D)),0)
+        eq(dist(A,D),dist(E,D))
+        assert abs(dist(A,B)-dist(A,D))>1
+    # 1987-04: actual radius 1 and included angle 2 asin(7/20).
+    yy=-math.sqrt(1-.35*.35); left=(-.35,yy); right=(.35,yy)
+    eq(norm(left),1);eq(norm(right),1)
+    eq(angle(left,(0.,0.),right),2*math.asin(.35))
 
 def test_1985_conics():
     m,n=-20/3,4
