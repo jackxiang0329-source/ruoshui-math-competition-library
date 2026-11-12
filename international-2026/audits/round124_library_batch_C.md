@@ -1,9 +1,0 @@
-# Round124 C · further historical ChatGPT Library TeX recovery
-
-- `2026_HMMT_2月_四卷40题中文原题汇编.tex` archived as `international-2026/working/library-restored/2026_HMMT_Feb_Four_Rounds_40q_alt_master.tex`. Alternative source copy of 40 questions overlapping earlier CMO/CJMO/HMMT batch; original Library file ID `file_000000004e9081fd86a327e239d1169d`.
-- `2026_南非三年级_正式可核44题_中文.tex` archived as `international-2026/working/library-restored/2026_FEMSSISA_Grades10_11_12_44_recheck_draft.tex`. Older 44 question cleaned archive, still not certified as whole papers; original Library file ID `file_00000000d21481fd8be3c31c6811e191`.
-- `2026_全球高中数学竞赛_第2批续录_德国BWM两轮8题.tex` archived as `international-2026/working/library-restored/2026_Germany_BWM_Rounds1_2_8q.tex`. Germany BWM rounds 1 and 2, 8 total positions; original Library file ID `file_00000000086481fd88afa7cac1d475de`.
-- `2026_全球高中数学竞赛_第2批续录_意大利2套22题.tex` archived as `international-2026/working/library-restored/2026_Italy_Individual_Semifinal_2papers_22q.tex`. Italy individual final and team semifinal, 22 positions; original Library file ID `file_00000000c52481fdae6a7ec6467b604a`.
-- `2026_全球高中竞赛_续录_JMO_JGMO_BMO2_14题.tex` archived as `international-2026/working/library-restored/2026_Japan_JMO_JGMO_UK_BMO2_14q_draft.tex`. Japan JMO JGMO and UK BMO2, historic translated questions; original Library file ID `file_00000000e87c81fda0f4e83bc749e09f`.
-
-Overlaps with other restored documents are expected. For example the 2026 HMMT 40-question four-round text is also included in the CMO/CJMO/HMMT 50-question six-paper volume. The FEMSSISA 44-question historic cleaned TeX and 52-position historic combined TeX are separate drafts of **the same underlying South African contests**, not 96 novel or certified questions. German, Italian, Japanese and British copyright for public reprinting not independently verified. No new strict-final papers; 3/50 remains baseline. No PDF compilation claimed.

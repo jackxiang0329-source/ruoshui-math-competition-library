@@ -1,9 +1,0 @@
-# Round124 / ChatGPT Library archived LaTeX, batch A
-
-- 2026_AIME_I_II_完整30题_纯中文.tex → `international-2026/working/library-restored/2026_AIME_I_II_30q.tex`; AIME I and II; 30 paper question positions; from ChatGPT persistent Library file `file_0000000060ec81fda79d450ec0152245`. **Existing draft, not new translation; independent strict audit NOT performed**.
-- 2026_CEMC_Euclid_10题_纯中文习题.tex → `international-2026/working/library-restored/2026_CEMC_Euclid_10q.tex`; CEMC Euclid; 10 questions; from ChatGPT persistent Library file `file_000000002c3481fd9b6c7a9a5be87da5`. **Existing draft, not new translation; independent strict audit NOT performed**.
-- 2026_CEMC_Galois_Hypatia_8题_纯中文习题.tex → `international-2026/working/library-restored/2026_CEMC_Galois_Hypatia_8q.tex`; CEMC Galois/Hypatia; 4+4 questions; from ChatGPT persistent Library file `file_00000000c60481fdb3fc9d89772d98a8`. **Existing draft, not new translation; independent strict audit NOT performed**.
-- 2026_CTMC_个人10_团队25_接力9_全44题中文终核.tex → `international-2026/working/library-restored/2026_CTMC_Individual_Team_Relay_44q.tex`; CTMC 10+25+9 positions; from ChatGPT persistent Library file `file_000000009fa881fd86df373af479d276`. **Existing draft, not new translation; independent strict audit NOT performed**.
-- 2026_五国数学奥赛_5套30题_纯中文习题.tex → `international-2026/working/library-restored/2026_Five_Nations_Olympiad_30q.tex`; Five national olympiads; 30 positions, original source verification required; from ChatGPT persistent Library file `file_00000000125481fd91b62cf9ef9f881e`. **Existing draft, not new translation; independent strict audit NOT performed**.
-
-CEMC permissions may differ from other competition publishers (e.g. noncommercial conditions); do not publish these files before checking respective terms. AIME original paper rights also require review. The presence of complete TeX does not certify a full official original-source QA.
