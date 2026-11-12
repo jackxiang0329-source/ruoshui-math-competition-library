@@ -43,12 +43,12 @@ uT^2z^2+2s^3z-s^2(2s+u)=0.
 \Phi(K)=\frac{vT^2t^2+2s^3t-s^2(2s+v)}v=0,\quad
 \Phi(L)=\frac{uT^2z^2+2s^3z-s^2(2s+u)}u=0.
 \]
-因此 $A,K,L,E$ 严格共圆。可编译版见 \`tex/proofs/2019-B14-cyclicity.tex\`，XeLaTeX本地已实际退出0，1页PDF渲染检查通过。
+因此 $A,K,L,E$ 严格共圆。可编译版见 `tex/proofs/2019-B14-cyclicity.tex`，XeLaTeX本地已实际退出0，1页PDF渲染检查通过。
 
 ## 本轮真实代码修复、测试与边界
 
-- 修正 \`scripts/check_tikz_s2_reopened_20261112.py\`、\`scripts/check_tikz_new_six_math.py\` 中的错误断言，替换为正确圆方程/共圆行列式与旧代理量反向测试
-- 增设 \`scripts/check_2019_B14_cyclicity.py\`，包含7组独立几何参数及旧样本的反误报守卫；本地执行全部PASS，并加入GitHub Actions工作流
-- 修订 \`tex/questions/2019-B.tex\` 的错误题下注释、\`tex/diagrams/2019-B14.tex\` 的数学说明并增加单页编译实测正确的灰虚线辅助圆弧
+- 修正 `scripts/check_tikz_s2_reopened_20261112.py`、`scripts/check_tikz_new_six_math.py` 中的错误断言，替换为正确圆方程/共圆行列式与旧代理量反向测试
+- 增设 `scripts/check_2019_B14_cyclicity.py`，包含7组独立几何参数及旧样本的反误报守卫；本地执行全部PASS，并加入GitHub Actions工作流
+- 修订 `tex/questions/2019-B.tex` 的错误题下注释、`tex/diagrams/2019-B14.tex` 的数学说明并增加单页编译实测正确的灰虚线辅助圆弧
 - 更新所有主要风险记录并保留审计痕迹，杜绝旧假“反例”下游传播；题干完全未改、911题号与独立TikZ 74题号数不变
 - **仍未完成**整册XeLaTeX、版权与出版验收；不会把本轮的数学严格证明自动升级为全书final approved
