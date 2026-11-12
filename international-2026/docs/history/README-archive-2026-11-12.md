@@ -47,7 +47,7 @@
 - `working/FEMSSISA_2026/`：十年级20题旧学习稿，十/十一年级40题原印定位及十二年级20项历史证据；数学疑义待查。
 - 源码及风险见 `audits/round121_migration_evidence.md`，轮次工作表见 `tracking/round121_migrated_working_status.csv`。**新终审0、既有可追溯终审3/50**。不把历史草稿重复记为新完成套卷。
 
-最新50套可核查进度：[`tracking/round121_50sets_progress.csv`](../../tracking/round121_50sets_progress.csv)；新增槽位路径记录：[`tracking/round121_status_readme.md`](../../tracking/round121_status_readme.md)。严格完成数仍为 **3/50**。
+最新50套可核查进度：[`tracking/round121_50sets_progress.csv`](../../tracking/history/round121_50sets_progress.csv)；新增槽位路径记录：[`tracking/round121_status_readme.md`](../../tracking/history/round121_status_readme.md)。严格完成数仍为 **3/50**。
 
 ## 第122轮：TFJM² 几何与数学条件修正
 - 第2题图4：修正两处非精确共线节点及纵向连线的起点坐标，保留24节点/16直棒关系。
@@ -77,7 +77,7 @@
 ## 第127轮：GitHub首页可见47份题稿，新晋级2份完整认证
 
 - [直接打开全部47份旧译稿及15份严格整卷的总目录](../../CATALOG.md)。
-- 最新目标表：[round127_50sets_progress.csv](../../tracking/round127_50sets_progress.csv) · **严格整卷14/50**。
+- 最新目标表：[round127_50sets_progress.csv](../../tracking/history/round127_50sets_progress.csv) · **严格整卷14/50**。
 - UMO：完整6道正式题、官方2页原卷、3组图示、2遍XeLaTeX和3页中文译卷，证据见[完整终审报告](../../audits/history-certification-127-130.md#record-round127-umo2026-independent-final)；署名且仅限非商业教育。
 - 47份可编辑资料**不等于47套严格认证**；此前历史恢复进度、图形疑点、版权限制原样保留。
 

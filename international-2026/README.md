@@ -10,7 +10,8 @@
 | 待核学习稿 | [working/](working/) | 包括历史迁移件、部分题卷或待独立审核的文本，不计入认证套数 |
 | 结构化质检 | [qa/](qa/) | 数学、图形、来源、版权、分问题号和重印问题 |
 | 审计报告 | [audits/](audits/) | 分四册归并旧轮次报告；原报告 Git 历史可追溯 |
-| 进度及版本 | [tracking/](tracking/) | **最新记录**：[第135轮补核表](tracking/round135_50sets_progress_BWM_audit.csv)；历次进度不代表当前认证 |
+| 进度及版本 | [tracking/](tracking/)
+- 历史进度快照集中于 [tracking/history/](tracking/history/)。 | **最新记录**：[第135轮补核表](tracking/round135_50sets_progress_BWM_audit.csv)；历次进度不代表当前认证 |
 | 审核程序 | [scripts/](scripts/) | 来源一致性、几何构造和独立数学回归脚本 |
 
 ## 四册归档报告
