@@ -1,0 +1,17 @@
+% Independent analytic auxiliary, absent from S2 original question figure.
+% secant y=(13/16)x+1 intersects y=x+1/x at x=4/3 and x=4.
+% Tangent slopes 7/16 and 15/16; intersect at T=(2,19/8).
+\begin{center}\begin{tikzpicture}[scale=.98,line join=round]
+\draw[->] (-.2,0)--(5.45,0) node[right]{$x$};
+\draw[->] (0,-.2)--(0,5.7) node[above]{$y$};
+\draw[very thick,domain=.3:4.8,samples=90] plot (\x,{\x+1/\x});
+\draw[thick,densely dashed,domain=0:5.1] plot (\x,{13*\x/16+1});
+\draw[thin,domain=.3:4.7] plot (\x,{25/12+7/16*(\x-4/3)});
+\draw[thin,domain=.3:4.7] plot (\x,{17/4+15/16*(\x-4)});
+\coordinate (M) at ({4/3},{25/12});\coordinate (N) at (4,{17/4});
+\coordinate (T) at (2,{19/8});
+\fill (0,1) circle (1.2pt) node[left]{$(0,1)$};
+\foreach \n/\loc in {M/below right,N/above left,T/above left}
+ {\fill (\n) circle (1.55pt) node[\loc]{$\n$};}
+\node[right] at (4.1,5.2){$C$};\node[right] at (4.75,4.8){$l$};
+\end{tikzpicture}\end{center}
