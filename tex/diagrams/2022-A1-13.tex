@@ -1,0 +1,22 @@
+% Exact analytic instance: A=(2,5),B=(0,0),C=(6,0),H=(2,8/5),M=(3,0),P=(1,0).
+% D=(150/41,120/41) and E=(24/29,60/29) are the altitude feet.
+% Q=E+(D-E)/6; PR/QR=BP/EQ=CP/DQ=6/|DE|; L orthocenter of AHR.
+\begin{center}
+\begin{tikzpicture}[scale=.77,line cap=round,line join=round]
+\pgfmathsetmacro{\qx}{(5*24/29+150/41)/6}
+\pgfmathsetmacro{\qy}{(5*60/29+120/41)/6}
+\pgfmathsetmacro{\lenDE}{sqrt((150/41-24/29)^2+(120/41-60/29)^2)}
+\pgfmathsetmacro{\rx}{1+6/(6+\lenDE)*(\qx-1)}
+\pgfmathsetmacro{\ry}{6/(6+\lenDE)*\qy}
+\pgfmathsetmacro{\lx}{2-(\ry-5)*(\ry-8/5)/(\rx-2)}
+\coordinate (A) at (2,5);\coordinate (B) at (0,0);\coordinate (C) at (6,0);
+\coordinate (D) at ({150/41},{120/41});\coordinate (E) at ({24/29},{60/29});
+\coordinate (H) at (2,{8/5});\coordinate (M) at (3,0);\coordinate (P) at (1,0);
+\coordinate (Q) at (\qx,\qy);\coordinate (R) at (\rx,\ry);\coordinate (L) at (\lx,\ry);
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw[thin] (B)--(D) (C)--(E) (E)--(D) (M)--(Q) (P)--(Q);
+\draw[densely dashed] (A)--(H)--(R)--(A) (R)--(L);
+\foreach \n/\pos in {A/above,B/below left,C/below right,D/right,E/left,H/above right,M/below right,P/below,Q/above,R/left,L/right}
+ {\fill (\n) circle (1.5pt) node[\pos] {$\n$};}
+\end{tikzpicture}
+\end{center}
