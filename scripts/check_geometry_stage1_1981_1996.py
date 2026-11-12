@@ -16,7 +16,8 @@ with manifest.open(encoding="utf-8",newline="") as f:
     rows=list(csv.DictReader(f))
 ids=[r["problem_id"] for r in rows]
 expected=("1981-09","1981-11","1982-10","1982-11","1984-14","1986-12",
-          "1988-10","1989-16","1990-15","1991-14","1994-09","1995-08")
+          "1988-10","1989-16","1990-15","1991-14","1994-09","1995-08",
+          "1990-16","1991-13","1992-14","1993-14","1993-18")
 assert tuple(ids)==expected,(ids,expected)
 assert len(ids)==len(set(ids))
 for r in rows:
@@ -133,4 +134,56 @@ assert close(2.5**2,6.25)
 
 # 1995-08: the plane section of a radius-2 sphere at y=-0.7.
 assert close((math.sqrt(4-.7**2))**2+.7**2,4)
-print(f"PASS: {len(ids)} first-round diagram source links and 12 independent math guards.")
+
+# 1990-16: four correct circumcenters of cyclic quadrilateral ABCD.
+A=(1,0);B=(0,1);C=(-1,0);D=(3/5,-4/5);P=(1/3,0)
+centers=[
+  ((2/3,2/3),(A,B,P)),
+  ((-1/3,1/3),(B,C,P)),
+  ((-1/3,-2/3),(C,D,P)),
+  ((2/3,-1/3),(D,A,P)),
+]
+for o,triangle in centers:
+    distances=[norm(sub(p,o)) for p in triangle]
+    assert max(distances)-min(distances)<1e-10
+K=(1/6,0)
+assert close(cross(sub(K,centers[0][0]),sub(centers[2][0],centers[0][0])),0)
+assert close(cross(sub(K,centers[1][0]),sub(centers[3][0],centers[1][0])),0)
+
+# 1991-13: the plane section through A and M is parallel BC.
+V=(0,0,3);A3=(0,2,0);B3=(-2,-1,0);C3=(2,-1,0)
+M3=(0,0,1.5)
+E3=tuple(V[i]+2/5*(B3[i]-V[i]) for i in range(3))
+F3=tuple(V[i]+2/5*(C3[i]-V[i]) for i in range(3))
+assert close(E3[1],F3[1]) and close(E3[2],F3[2])
+# A, M and the midpoint of EF are collinear.
+middle=tuple((E3[i]+F3[i])/2 for i in range(3))
+assert all(close(M3[i],A3[i]+(5/6)*(middle[i]-A3[i])) for i in range(3))
+
+# 1992-14: the three true 3D perpendicular distances and AB=BC.
+ell=[(-1,-3,math.sqrt(6)),(0,-2.5,math.sqrt(6)),(1,-2,math.sqrt(6))]
+feet=[(-1,0,0),(0,0,0),(1,0,0)]
+distance3=lambda a,b:math.sqrt(sum((a[i]-b[i])**2 for i in range(3)))
+lengths=[distance3(a,b) for a,b in zip(ell,feet)]
+for got,want in zip(lengths,[math.sqrt(15),3.5,math.sqrt(10)]):
+    assert close(got,want)
+assert close(distance3(ell[0],ell[1]),distance3(ell[1],ell[2]))
+
+# 1993-14: all four parabola points lie on the same exact circle.
+for x,y in ((.25,.5),(1,-1),(2.25,-1.5),(4,2)):
+    assert close(y*y,x)
+    assert close(x*x+y*y-19*x/4-5*y/4+1.5,0)
+# The lines through A=(1/2,0),B=(3,0) meet at (7/4,-5/2).
+assert close(-2*(1.75-.5),2*(1.75-3))
+
+# 1993-18: each of nine contact points belongs to the unit circle,
+# and its radius is perpendicular to the indicated external tangent.
+for k in (.7,1,1.4):
+    for y in (2.25,1.85,1.45):
+        denominator=k*k+y*y; q=math.sqrt(denominator-1)
+        tangency=((k-y*q)/denominator,(y+k*q)/denominator)
+        assert close(dot(tangency,tangency),1)
+        assert close(dot(sub((k,y),tangency),tangency),0)
+
+print(f"PASS: {len(ids)} first-round diagram references and exact math guards.")
+
