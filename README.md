@@ -8,14 +8,14 @@
 |---|---|---|
 | 全国高中数学联赛（1981—2026） | [纯试题合订本](main-questions.tex) | [58份分年／分卷试题](tex/questions/) · [图形](tex/diagrams/) · [六编划分依据](docs/highschool-competition-periodization.md) |
 | 全国联赛部分解析 | [解析册主文件](main.tex) | [已录解析](tex/years/)；不表示已完成全年度解析 |
-| 中国数学奥林匹克（CMO） | [CMO 专项](tex/cmo-1986-2026-zh/README.md) | [独立题册源码](tex/cmo-1986-2026-zh/) |
+| 中国数学奥林匹克（CMO） | [CMO 专项](cmo/README.md) | [独立题册源码](cmo/) |
 | 2026 全球高中数学竞赛 | [项目说明](international-2026/README.md) | [严格认证目录](international-2026/CATALOG.md) · [认证稿](international-2026/certified/) · [待核稿](international-2026/working/) |
 
 ## 仓库目录
 
 - `main-questions.tex`：国内联赛纯试题主入口；六编结构、LaTeX 封面／前言、水印
 - `main.tex`：少量年度的试题与解析独立入口
-- `tex/`：试题、数学图、样式与独立 CMO 题册
+- `tex/`：国内联赛试题、数学图与样式
 - `data/`：题号、来源、批次、数学质检和绘图台账
 - `qa/`：来源核验、12轮逐题报告和图形质检档案
 - `scripts/`：自动核验与本地编译工具
