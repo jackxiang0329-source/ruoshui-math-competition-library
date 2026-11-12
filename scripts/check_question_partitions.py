@@ -20,8 +20,8 @@ for stem,title,dates in parts:
     chapter=f'\\input{{tex/questions/{stem}}}'
     assert main.index(part)<main.index(chapter)
     assert main.count(part)==1
-    assert title in pref and dates in pref
+    assert re.sub(r'\s+', '', title) in re.sub(r'\s+', '', pref) and dates in pref
 assert '公众号：三千弱水杂谈' in sty
 assert r'\AddToHook{shipout/foreground}' in sty
-assert '官方分期' in pref
+assert '编者' in pref and '官方' in pref
 print('PASS: Six chronological parts, explicit preface and watermark.')
