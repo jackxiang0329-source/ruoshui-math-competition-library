@@ -1,12 +1,12 @@
 # 全国高中数学联赛 · 几何题补图（计划三批）
 
-本轮为 **第 1／3 批：1981—1996 年**。只在题设足以支持构图时加入独立 TikZ 辅助图；不改题面、不添加隐含数学条件。补图不等于恢复官方原卷图，也不等于已完成全文来源／数学／版式终审。
+已分三批完成新增辅助图的源码入库：1981—1996年、1997—2011年、2012—2026年。只在题设足以支持构图时加入独立 TikZ 辅助图；不改题面、不添加隐含数学条件。补图不等于恢复官方原卷图，也不等于已完成全文来源／数学／版式终审。
 
 | 批次 | 年代 | 状态 |
 |---|---|---|
 | 1／3 | 1981—1996 | 本批新增17幅，源文件见 `tex/diagrams/` |
 | 2／3 | 1997—2011 | 本轮新增25幅独立TikZ辅助图；数学与版式终审仍需复核 |
-| 3／3 | 2012—2026 | 待逐题检查与补图 |
+| 3／3 | 2012—2026 | 新增39处题目配图、38份独立TikZ文件；原卷及整册视觉复核待完成 |
 
 ## 第1／3批新增图形
 
@@ -24,7 +24,6 @@
 | 1991-14 | 抛物线的焦点弦与三角形 | y²=4x，焦点(1,0)，以解析交点构造PQ |
 | 1994-09 | 双圆盘集合交域 | 精确中心与半径；阴影表示闭圆盘减去第二闭盘 |
 | 1995-08 | 球内接圆锥的轴截面 | 球半径2，示例底面交圆、顶点在球面上 |
-
 | 1990-16 | 圆内接四边形、四个三角形外接圆圆心 | 选择单位圆上的有理坐标，四个圆心与三线共点关系精确验证 |
 | 1991-13 | 正三棱锥与过AM、平行BC的截面 | 真三维构造与仿射投影，截面在PB、PC上取2/5 |
 | 1992-14 | 异面直线与三条公垂型线段 | 三维解析取点使三长度平方严格为15、49/4、10 |
@@ -80,3 +79,56 @@
 - **其他涉及“圆”“三角形”等词的纯代数或计数题**：不一律强制配图，避免冗余和把未知解答偷画成已知。
 
 当前本批状态为**25份图形源码已加入、静态和数值几何检查进行中，整册PDF仍未通过云端编译**。出处、版权及原卷图像是否相符还需要独立终审。
+
+## 第3／3批（2012—2026）新增配图清单
+
+本批按题目统计 **39 处新增图形引用**，但只新增 **38 个独立TikZ源文件**：2023-A07和2023-B10具有相同的圆与椭圆相切条件，合用一份 `2023-ellipse-circle.tex`。图形为按题设构造的示例，不代表官方原卷图片或最终答案。图形源文件中的注释明确给出坐标、参数或示意的使用限制。
+
+| 题号 | 独立图形源码 |
+|---|---|
+| 2012-04 | [tex/diagrams/2012-04.tex](../tex/diagrams/2012-04.tex) |
+| 2012-05 | [tex/diagrams/2012-05.tex](../tex/diagrams/2012-05.tex) |
+| 2013-10 | [tex/diagrams/2013-10.tex](../tex/diagrams/2013-10.tex) |
+| 2014-07 | [tex/diagrams/2014-07.tex](../tex/diagrams/2014-07.tex) |
+| 2015-04 | [tex/diagrams/2015-04.tex](../tex/diagrams/2015-04.tex) |
+| 2015-05 | [tex/diagrams/2015-05.tex](../tex/diagrams/2015-05.tex) |
+| 2016-14 | [tex/diagrams/2016-14.tex](../tex/diagrams/2016-14.tex) |
+| 2017-A05 | [tex/diagrams/2017-A05.tex](../tex/diagrams/2017-A05.tex) |
+| 2017-A06 | [tex/diagrams/2017-A06.tex](../tex/diagrams/2017-A06.tex) |
+| 2017-A07 | [tex/diagrams/2017-A07.tex](../tex/diagrams/2017-A07.tex) |
+| 2017-B05 | [tex/diagrams/2017-B05.tex](../tex/diagrams/2017-B05.tex) |
+| 2017-B06 | [tex/diagrams/2017-B06.tex](../tex/diagrams/2017-B06.tex) |
+| 2018-A04 | [tex/diagrams/2018-A04.tex](../tex/diagrams/2018-A04.tex) |
+| 2018-B02 | [tex/diagrams/2018-B02.tex](../tex/diagrams/2018-B02.tex) |
+| 2019-A04 | [tex/diagrams/2019-A04.tex](../tex/diagrams/2019-A04.tex) |
+| 2019-B04 | [tex/diagrams/2019-B04.tex](../tex/diagrams/2019-B04.tex) |
+| 2019-B07 | [tex/diagrams/2019-B07.tex](../tex/diagrams/2019-B07.tex) |
+| 2020-A06 | [tex/diagrams/2020-A06.tex](../tex/diagrams/2020-A06.tex) |
+| 2020-B02 | [tex/diagrams/2020-B02.tex](../tex/diagrams/2020-B02.tex) |
+| 2020-B06 | [tex/diagrams/2020-B06.tex](../tex/diagrams/2020-B06.tex) |
+| 2020-B07 | [tex/diagrams/2020-B07.tex](../tex/diagrams/2020-B07.tex) |
+| 2021-B10 | [tex/diagrams/2021-B10.tex](../tex/diagrams/2021-B10.tex) |
+| 2022-A05 | [tex/diagrams/2022-A05.tex](../tex/diagrams/2022-A05.tex) |
+| 2022-A07 | [tex/diagrams/2022-A07.tex](../tex/diagrams/2022-A07.tex) |
+| 2022-A1-10 | [tex/diagrams/2022-A1-10.tex](../tex/diagrams/2022-A1-10.tex) |
+| 2022-A2-05 | [tex/diagrams/2022-A2-05.tex](../tex/diagrams/2022-A2-05.tex) |
+| 2022-A2-09 | [tex/diagrams/2022-A2-09.tex](../tex/diagrams/2022-A2-09.tex) |
+| 2022-B06 | [tex/diagrams/2022-B06.tex](../tex/diagrams/2022-B06.tex) |
+| 2023-A07 | [tex/diagrams/2023-ellipse-circle.tex](../tex/diagrams/2023-ellipse-circle.tex) |
+| 2023-B07 | [tex/diagrams/2023-B07.tex](../tex/diagrams/2023-B07.tex) |
+| 2023-B10 | [tex/diagrams/2023-ellipse-circle.tex](../tex/diagrams/2023-ellipse-circle.tex) |
+| 2024-A10 | [tex/diagrams/2024-A10.tex](../tex/diagrams/2024-A10.tex) |
+| 2024-B05 | [tex/diagrams/2024-B05.tex](../tex/diagrams/2024-B05.tex) |
+| 2024-B07 | [tex/diagrams/2024-B07.tex](../tex/diagrams/2024-B07.tex) |
+| 2024-B11 | [tex/diagrams/2024-B11.tex](../tex/diagrams/2024-B11.tex) |
+| 2025-A03 | [tex/diagrams/2025-A03.tex](../tex/diagrams/2025-A03.tex) |
+| 2025-B10 | [tex/diagrams/2025-B10.tex](../tex/diagrams/2025-B10.tex) |
+| 2026-A10 | [tex/diagrams/2026-A10.tex](../tex/diagrams/2026-A10.tex) |
+| 2026-B06 | [tex/diagrams/2026-B06.tex](../tex/diagrams/2026-B06.tex) |
+
+### 未关闭的图形／来源问题
+
+- 部分仅在计数、证明文字中提到几何名词的题目，不必为装饰而强行添图。
+- 1998-16、2004-06、2022-A11 等题的原卷图形或条件有质检疑点，须先查到可靠版本，不能用猜测图掩盖。
+- 部分条件涉及未知极值或多解构型的题，只展示满足题设的一个可行例子，不能从图面推断唯一性。
+- 三次补录的源码与题号引用已集中登记；**数学抽查不等于每幅图的官方原卷一致性检查**。整册PDF仍需重新编译并逐页检查图形标签、溢出和遮挡，不能将“文件已提交”当作出版终审完成。
