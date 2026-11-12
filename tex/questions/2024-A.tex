@@ -136,8 +136,36 @@ $AC$ 平分 $\angle BAD$。
 与经过 $A,D,Q$ 的圆 $\omega_2$
 均在各自的一点与直线 $AC$ 相切。
 证明：$B,P,Q,D$ 四点位于同一圆上。
-\par\noindent{\footnotesize\color{rsgray}原加试A卷第2题包含四边形及双圆几何示意，
-须依原卷精确复绘；射线延长与切点位置属于终校项目。}
+\begin{center}
+\begin{tikzpicture}[scale=.93,line join=round]
+% 2024-A13: exact illustrative configuration, not additional exam conditions.
+% A=(0,5), B=(-3,0), C=(0,-2), D=(3,0) is a convex quadrilateral;
+% E=(-3/2,-1), F=(3/2,-1) imply EF parallel BD.
+% P=(-2/3,23/3) lies beyond A on ray FA, Q=(2/3,23/3) beyond A on EA.
+% Circles ABP and ADQ are tangent to AC at A (x=0);
+% centers (-17/3,5), (+17/3,5), radii 17/3.
+% B P Q D are strictly concyclic: center=(0,226/69), r^2=93925/4761.
+\coordinate (A) at (0,5); \coordinate (B) at (-3,0);
+\coordinate (C) at (0,-2); \coordinate (D) at (3,0);
+\coordinate (E) at (-1.5,-1); \coordinate (F) at (1.5,-1);
+\coordinate (P) at ({-2/3},{23/3}); \coordinate (Q) at ({2/3},{23/3});
+\coordinate (Oone) at ({-17/3},5); \coordinate (Otwo) at ({17/3},5);
+\begin{scope}
+ \clip (-5,-2.45) rectangle (5,8.8);
+ \draw[thick,rsblue] (Oone) circle ({17/3});
+ \draw[thick,rsgreen] (Otwo) circle ({17/3});
+\end{scope}
+\draw[thick] (A)--(B)--(C)--(D)--cycle;
+\draw (A)--(C) (F)--(P) (E)--(Q);
+\draw[dashed] (E)--(F) (B)--(D);
+\foreach \pt/\pos in {A/left,B/left,C/below,D/right,E/below left,
+ F/below right,P/above left,Q/above right}{
+ \fill (\pt) circle(1.5pt) node[\pos,inner sep=1.6pt] {$\pt$};}
+\node[rsblue] at (-3.5,7.9) {$\omega_1$};
+\node[rsgreen] at (3.5,7.9) {$\omega_2$};
+\end{tikzpicture}
+\end{center}
+\par\noindent{\footnotesize\color{rsgray}本图是据2024年A卷加试原题构造的数学严格可编辑TikZ例图。圆弧为便于阅读而裁剪，两个圆均过$A$且在$A$处切于$AC$；具体坐标仅用于示意，不对原题额外设定等腰、等边或圆半径。完整原卷图像版式与整册PDF终校仍待。}
 \end{rsproblem}
 \begin{rsproblem}{2024-A14}
 给定正整数 $n$，将一个 $3\times n$ 的单位方格表中
