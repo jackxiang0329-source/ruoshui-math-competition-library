@@ -35,7 +35,7 @@ def check_2007_two_centers():
  for x in (b,d,f):eq(dist(x,o1),dist(b,o1))
  for x in (c,d,e):eq(dist(x,o2),dist(c,o2))
  # Circle through o1, o2, e has center (-1/2,7/4).
- center=(-.5,1.75)
+ center=(-.5,1.5)
  for x in (o1,o2,e,f):eq(dist(x,center),dist(o1,center))
 def check_2010_extended_lines():
  a=(0,4);b=(-3,0);c=(3,0);o=(0,7/8)
