@@ -1,0 +1,14 @@
+% y^2=4x, O=(0,0), F=(1,0); line PQ through F has y=2(x-1).
+% Its exact intersections are at y=1±sqrt5 and x=1+y/2.
+\begin{tikzpicture}[scale=.98,line cap=round,line join=round]
+\coordinate (O) at (0,0);\coordinate (F) at (1,0);
+\coordinate (P) at ({1+(1+sqrt(5))/2},{1+sqrt(5)});
+\coordinate (Q) at ({1+(1-sqrt(5))/2},{1-sqrt(5)});
+\draw[->,rsgray] (-.3,0)--(3.6,0) node[right] {$x$};
+\draw[->,rsgray] (0,-1.6)--(0,4.0) node[above] {$y$};
+\draw[rsblue,very thick,domain=-1.5:3.7,samples=85,variable=\t]
+ plot ({\t*\t/4},{\t});
+\draw[rsdark,thick] (O)--(P)--(Q)--cycle;
+\foreach \v/\pos in {O/below left,F/below,P/above right,Q/below left}
+ {\fill[rsdark] (\v) circle (1pt) node[\pos,inner sep=2pt] {$\v$};}
+\end{tikzpicture}

@@ -1,0 +1,21 @@
+% A physically valid regular-hexagon billiard trajectory:
+% the midpoints of six consecutive sides form a closed reflection path.
+% This is one admissible sample path, not a restriction on Q.
+\begin{tikzpicture}[scale=1.25,line join=round,line cap=round]
+\foreach \i/\name in {0/A,1/B,2/C,3/D,4/E,5/F}{
+  \coordinate (\name) at ({2*cos(60*\i)},{2*sin(60*\i)});
+}
+\coordinate (P) at ($(A)!.5!(B)$);
+\coordinate (Q) at ($(B)!.5!(C)$);
+\coordinate (R) at ($(C)!.5!(D)$);
+\coordinate (S) at ($(D)!.5!(E)$);
+\coordinate (T) at ($(E)!.5!(F)$);
+\coordinate (U) at ($(F)!.5!(A)$);
+\draw[rsdark,very thick] (A)--(B)--(C)--(D)--(E)--(F)--cycle;
+\draw[rsblue,very thick] (P)--(Q)--(R)--(S)--(T)--(U)--cycle;
+\foreach \v/\pos in {A/right,B/above right,C/above left,D/left,E/below left,F/below right}{
+ \fill[rsdark] (\v) circle (1pt) node[\pos,inner sep=2pt] {$\v$};
+}
+\fill[rsblue] (P) circle (1.4pt) node[right] {$P$};
+\fill[rsblue] (Q) circle (1.4pt) node[above] {$Q$};
+\end{tikzpicture}

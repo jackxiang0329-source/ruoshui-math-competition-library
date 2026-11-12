@@ -1,0 +1,21 @@
+% r=1, 2a=1/5. Both arc points solve |XM|=|AM| with l:x=-6/5.
+% Their x-coordinates are -1/5 ± sqrt(3/5), with y=sqrt(1-x^2).
+\begin{tikzpicture}[scale=2.2,line cap=round,line join=round]
+\pgfmathsetmacro{\xxm}{-.2-sqrt(.6)}
+\pgfmathsetmacro{\xxn}{-.2+sqrt(.6)}
+\pgfmathsetmacro{\yym}{sqrt(1-\xxm*\xxm)}
+\pgfmathsetmacro{\yyn}{sqrt(1-\xxn*\xxn)}
+\coordinate (O) at (0,0);
+\coordinate (A) at (-1,0); \coordinate (B) at (1,0); \coordinate (T) at (-1.2,0);
+\coordinate (M) at (\xxm,\yym); \coordinate (N) at (\xxn,\yyn);
+\coordinate (P) at (-1.2,\yym); \coordinate (Q) at (-1.2,\yyn);
+\draw[rsblue,thick] (A) arc[start angle=180,end angle=0,radius=1];
+\draw[rsdark,thick] (A)--(B);
+\draw[rsgray,thick] (-1.2,-.1)--(-1.2,1.14) node[above] {$l$};
+\draw[rsdark] (A)--(M) (A)--(N);
+\draw[rsblue,thick] (M)--(P) (N)--(Q);
+\foreach \v/\pos in {O/below,A/below right,B/below,T/below left,
+ M/above left,N/above right,P/left,Q/left}{
+ \fill[rsdark] (\v) circle (.75pt) node[\pos,inner sep=1.5pt,font=\scriptsize] {$\v$};
+}
+\end{tikzpicture}
