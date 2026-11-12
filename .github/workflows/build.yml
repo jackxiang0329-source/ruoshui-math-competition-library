@@ -54,6 +54,8 @@ jobs:
         run: |
           python3 international-2026/scripts/check_round131_international_source_guards.py
           python3 international-2026/scripts/check_round132_femssisa_q16_exact_geometry.py
+      - name: Prepare clean reader-facing edition, unify headings and audit characters
+        run: python3 scripts/prepare_questions_publication.py --in-place --report build/publication_notes.json
       - name: Build question-only ElegantBook PDF with XeLaTeX
         uses: xu-cheng/latex-action@v3
         with:
@@ -65,3 +67,9 @@ jobs:
         with:
           name: highschool-questions-only-pdf
           path: main-questions.pdf
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: highschool-questions-publication-notes
+          path: build/publication_notes.json
+          if-no-files-found: ignore
