@@ -1,0 +1,16 @@
+% Independent helper drawing; original S1 p.43 has no graph.
+% Cardioid rho=1+cos(theta) with A=(2,0); 2 positions only, no swept-area answer shown.
+\begin{center}
+\begin{tikzpicture}[scale=.82,line cap=round,line join=round]
+\draw[->,gray] (-.85,0)--(4.8,0) node[right] {$x$};
+\draw[->,gray] (0,-2.5)--(0,2.55) node[above] {$y$};
+\begin{scope}[shift={(2,0)},rotate=75,shift={(-2,0)}]
+  \draw[thick,densely dashed,gray!65,domain=0:360,samples=130,smooth,variable=\t]
+     plot ({(1+cos(\t))*cos(\t)},{(1+cos(\t))*sin(\t)});
+\end{scope}
+\draw[very thick,domain=0:360,samples=130,smooth,variable=\t]
+ plot ({(1+cos(\t))*cos(\t)},{(1+cos(\t))*sin(\t)});
+\fill (2,0) circle (1.5pt) node[below right] {$A$};
+\node[above left] at (-.1,1) {$\rho=1+\cos\theta$};
+\end{tikzpicture}
+\end{center}
