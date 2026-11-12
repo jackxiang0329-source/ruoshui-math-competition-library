@@ -105,7 +105,33 @@ $H$ 为垂心，$O$ 为外心，$N$ 是线段 $HO$ 的中点。
 \angle PND=2\angle PAD.
 \]
 证明 $BC$ 与三角形 $AOP$ 的外接圆相切。
-\par\noindent{\footnotesize\color{rsgray}原卷几何辅助图尚待高清逐线核对及独立可编辑 TikZ 复刻。}
+\begin{center}
+\begin{tikzpicture}[scale=1.07,line join=round]
+% 2026 A13 exact illustrative example, not imposed exam coordinates.
+% A=(2,4), B=(0,0), C=(5,0), D=(2,0), P=(5/11,0).
+% Orthocenter H=(2,3/2); circumcenter O=(5/2,5/4);
+% N=midpoint(H,O)=(9/4,11/8).
+% Circle(A,O,P) center W=(5/11,2225/968), radius=2225/968,
+% so it is strictly tangent to BC at P. Angle check:
+% tan(angle PND)=1496/1647=tan(2 angle PAD).
+\coordinate (A) at (2,4); \coordinate (B) at (0,0);
+\coordinate (C) at (5,0); \coordinate (D) at (2,0);
+\coordinate (P) at ({5/11},0);
+\coordinate (H) at (2,{3/2}); \coordinate (O) at ({5/2},{5/4});
+\coordinate (N) at ({9/4},{11/8});
+\coordinate (W) at ({5/11},{2225/968});
+\draw[thick,rsblue] (W) circle ({2225/968});
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw (A)--(D) (H)--(O) (A)--(O) (A)--(P) (N)--(P) (N)--(D);
+\draw[dashed] (W)--(P);
+\foreach \pt/\pos in {A/above,B/below left,C/below right,D/below right,
+ P/below left,H/left,O/right}{
+ \fill (\pt) circle(1.35pt) node[\pos,inner sep=1.6pt] {$\pt$};}
+\fill (N) circle (1.35pt);
+\draw[thin,rsgray] (N)--++(.62,.58) node[right,text=black] {$N$};
+\end{tikzpicture}
+\end{center}
+\par\noindent{\footnotesize\color{rsgray}依据2026年A卷加试第2题原图重绘独立可编辑TikZ。图中选取的具体有理数坐标严格满足锐角、$AB<AC$、高线、垂心、外心、倍角及切线全部题设关系；仅作为有效例图，不对原题添加特殊坐标条件。原卷图形版式及整册PDF仍待终验。}
 \end{rsproblem}
 
 \begin{rsproblem}{2026-A14}
