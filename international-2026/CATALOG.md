@@ -7,23 +7,23 @@
 1. [NZMO 2026 第一轮（9题）](certified/NZMO/NZMO2026_R1_9questions.tex)
 2. [NZMO 2026 第二轮（5题）](certified/NZMO/NZMO2026_R2_5questions.tex)
 3. [ETEAM 2026 V1（9道研究大题）](certified/ETEAM/ETEAM2026_V1_9questions.tex)
-4. **[UMO 美国犹他数学奥林匹克2026（6题）](certified/UMO/UMO2026_6questions.tex)** · [主办方原卷](https://utahmath.org/doc/2026UtahMathOlympiad.pdf) · [独立质检](audits/round127_UMO2026_independent_final.md)
-5. **[CEMC Galois 2026 十年级（4道大题、13小问）](certified/CEMC/Galois2026_4questions.tex)** · [官方原题](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026GaloisContest.html) · [13小问终审](audits/round127_Galois2026_independent_final.md)
+4. **[UMO 美国犹他数学奥林匹克2026（6题）](certified/UMO/UMO2026_6questions.tex)** · [主办方原卷](https://utahmath.org/doc/2026UtahMathOlympiad.pdf) · [独立质检](audits/history-certification-127-130.md#record-round127-umo2026-independent-final)
+5. **[CEMC Galois 2026 十年级（4道大题、13小问）](certified/CEMC/Galois2026_4questions.tex)** · [官方原题](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026GaloisContest.html) · [13小问终审](audits/history-certification-127-130.md#record-round127-galois2026-independent-final)
 
-6. **[CEMC Hypatia 2026（4题／12小问）](certified/CEMC/Hypatia2026_4questions.tex)** · [官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026HypatiaContest.html) · [整卷核验](audits/round128_Hypatia_Euclid_independent_final.md)
-7. **[CEMC Euclid 2026（10题／25小问）](certified/CEMC/Euclid2026_10questions.tex)** · [官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026EuclidContest.html) · [整卷核验](audits/round128_Hypatia_Euclid_independent_final.md)
+6. **[CEMC Hypatia 2026（4题／12小问）](certified/CEMC/Hypatia2026_4questions.tex)** · [官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026HypatiaContest.html) · [整卷核验](audits/history-certification-127-130.md#record-round128-hypatia-euclid-independent-final)
+7. **[CEMC Euclid 2026（10题／25小问）](certified/CEMC/Euclid2026_10questions.tex)** · [官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026EuclidContest.html) · [整卷核验](audits/history-certification-127-130.md#record-round128-hypatia-euclid-independent-final)
 
-8. **[CEMC Fryer 2026（4题／12小问）](certified/CEMC/Fryer2026_4questions.tex)** · [官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026FryerContest.html) · [全部12小问核验](audits/round128_Fryer2026_independent_final.md)
+8. **[CEMC Fryer 2026（4题／12小问）](certified/CEMC/Fryer2026_4questions.tex)** · [官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026FryerContest.html) · [全部12小问核验](audits/history-certification-127-130.md#record-round128-fryer2026-independent-final)
 
-9. **[CEMC Cayley 2026（十年级，25题）](certified/CEMC/Cayley2026_25questions.tex)** · [官方原卷](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026Cayley%28E%29FINAL.pdf) · [逐卷图形／来源核验](audits/round129_CEMC_PC_F_full_original_review.md)
-10. **[CEMC Fermat 2026（十一年级，25题）](certified/CEMC/Fermat2026_25questions.tex)** · [官方原卷](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026Fermat%28E%29FINAL.pdf) · [逐卷图形／来源核验](audits/round129_CEMC_PC_F_full_original_review.md)
+9. **[CEMC Cayley 2026（十年级，25题）](certified/CEMC/Cayley2026_25questions.tex)** · [官方原卷](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026Cayley%28E%29FINAL.pdf) · [逐卷图形／来源核验](audits/history-certification-127-130.md#record-round129-cemc-pc-f-full-original-review)
+10. **[CEMC Fermat 2026（十一年级，25题）](certified/CEMC/Fermat2026_25questions.tex)** · [官方原卷](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026Fermat%28E%29FINAL.pdf) · [逐卷图形／来源核验](audits/history-certification-127-130.md#record-round129-cemc-pc-f-full-original-review)
 
-11. **[CEMC CTMC 2026个人赛（10题）](certified/CEMC/CTMC2026_Individual_10questions.tex)** · [CEMC官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026CTMCProblems.html) · [全部10题终审](audits/round130_CTMC_individual_independent_final.md)
+11. **[CEMC CTMC 2026个人赛（10题）](certified/CEMC/CTMC2026_Individual_10questions.tex)** · [CEMC官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026CTMCProblems.html) · [全部10题终审](audits/history-certification-127-130.md#record-round130-ctmc-individual-independent-final)
 
-12. **[CEMC CTMC 2026团队赛（25题）](certified/CEMC/CTMC2026_Team_25questions.tex)** · [官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026CTMCProblems.html) · [数学图形质检](audits/round130_CTMC_team_relay_independent_review.md)
+12. **[CEMC CTMC 2026团队赛（25题）](certified/CEMC/CTMC2026_Team_25questions.tex)** · [官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026CTMCProblems.html) · [数学图形质检](audits/history-certification-127-130.md#record-round130-ctmc-team-relay-independent-review)
 13. **[CEMC CTMC 2026接力赛（3组9席）](certified/CEMC/CTMC2026_Relay_9questions.tex)** · [官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026CTMCProblems.html) · [34题逐题审核](qa/round130_CTMC_team_relay_34q.csv)
 
-14. **[CEMC Pascal 2026（九年级，25题）](certified/CEMC/Pascal2026_25questions.tex)** · [官方2026题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026PascalContest.html) · [25题独立原图数学核验](audits/round130_Pascal_2026_independent_final.md)
+14. **[CEMC Pascal 2026（九年级，25题）](certified/CEMC/Pascal2026_25questions.tex)** · [官方2026题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026PascalContest.html) · [25题独立原图数学核验](audits/history-certification-127-130.md#record-round130-pascal-2026-independent-final)
 
 ## Pascal 历史工作稿（供版本溯源，不另计一套）
 
@@ -31,9 +31,9 @@
 
 ## GitHub构建阻塞说明（2026-11-11）
 
-[法国整卷与国内联赛作业均未分配运行器的API证据](audits/round134_github_actions_runner_not_assigned.md)：最新两次失败的job `runner_id=0`、`steps=[]`。**这不是已执行过Python或XeLaTeX却未通过的日志**；GitHub账户用量、许可或平台问题需要在运行页面核查。历史20页PDF不等于当前源码成功构建。
+[法国整卷与国内联赛作业均未分配运行器的API证据](audits/history-audits-131-135.md#record-round134-github-actions-runner-not-assigned)：最新两次失败的job `runner_id=0`、`steps=[]`。**这不是已执行过Python或XeLaTeX却未通过的日志**；GitHub账户用量、许可或平台问题需要在运行页面核查。历史20页PDF不等于当前源码成功构建。
 
-15. **[法国TFJM² 2026官方V2八道研究题／65个末级题面](certified/TFJM2026_V2_8research.tex)** · [官方12页原卷](https://tfjm.org/wp-content/uploads/2026/01/index.pdf) · [独立SHA锁定构建脚本](certified/TFJM2026_V2_build.sh) · [65条逐问题面认证](qa/round135_TFJM2026_V2_65leaf_certification_QA.csv) · [19页真实XeLaTeX构建审计](audits/round135_TFJM2026_V2_SHA_locked_19page_strict_certification.md)。
+15. **[法国TFJM² 2026官方V2八道研究题／65个末级题面](certified/TFJM2026_V2_8research.tex)** · [官方12页原卷](https://tfjm.org/wp-content/uploads/2026/01/index.pdf) · [独立SHA锁定构建脚本](certified/TFJM2026_V2_build.sh) · [65条逐问题面认证](qa/round135_TFJM2026_V2_65leaf_certification_QA.csv) · [19页真实XeLaTeX构建审计](audits/history-audits-131-135.md#record-round135-tfjm2026-v2-sha-locked-19page-strict-certification)。
 
 ## 当前重点待核的国际整卷（不计入15份认证）
 
@@ -45,13 +45,13 @@
 | 罗马尼亚 ONM 2026 十一年级 | [完整4题中文学习稿](working/Romania_ONM_2026/ONM2026_G11_study_draft.tex) | 评分细则中原题已核，独立原题册及译稿公开授权待查 |
 | 罗马尼亚 ONM 2026 十二年级 | [完整4题中文学习稿](working/Romania_ONM_2026/ONM2026_G12_study_draft.tex) | 源题跨页复杂条件与译文出版授权待查 |
 
-[第131轮105个历史题位核验](qa/round131_TFJM65_FEM40_priority.csv) · [数学疑点审计](audits/round131_TFJM_FEM_source_math_reaudit.md) · [第132轮南非精确矩形验算脚本](scripts/check_round132_femssisa_q16_exact_geometry.py) · [最新50套严格目标进度（14/50）](tracking/round131_50sets_progress.csv)。题位核验数**不等于**新翻译题目数或严格终审整卷数。
+[第131轮105个历史题位核验](qa/round131_TFJM65_FEM40_priority.csv) · [数学疑点审计](audits/history-audits-131-135.md#record-round131-tfjm-fem-source-math-reaudit) · [第132轮南非精确矩形验算脚本](scripts/check_round132_femssisa_q16_exact_geometry.py) · [最新50套严格目标进度（14/50）](tracking/round131_50sets_progress.csv)。题位核验数**不等于**新翻译题目数或严格终审整卷数。
 
 ## 罗马尼亚官方8题复核（未晋级）
-- [十一年级4题中文工作稿](working/Romania_ONM_2026/ONM2026_G11_study_draft.tex)、[十二年级4题中文工作稿](working/Romania_ONM_2026/ONM2026_G12_study_draft.tex)已经逐题比对SSMR官方2026年6页／7页原始评分文档内完整题干，[8题质检表](qa/round133_ONM_G11_G12_8_official_source_QA.csv)、[核验与版权报告](audits/round133_ONM2026_8_problems_source_and_rights.md)可查。历史ChatGPT源码生成的3页PDF技术测试不等于本仓库当前SHA构建通过；SSMR版权明确商业使用需书面同意，非商业译稿公开许可未明，故**不增加严格认证数**。
+- [十一年级4题中文工作稿](working/Romania_ONM_2026/ONM2026_G11_study_draft.tex)、[十二年级4题中文工作稿](working/Romania_ONM_2026/ONM2026_G12_study_draft.tex)已经逐题比对SSMR官方2026年6页／7页原始评分文档内完整题干，[8题质检表](qa/round133_ONM_G11_G12_8_official_source_QA.csv)、[核验与版权报告](audits/history-audits-131-135.md#record-round133-onm2026-8-problems-source-and-rights)可查。历史ChatGPT源码生成的3页PDF技术测试不等于本仓库当前SHA构建通过；SSMR版权明确商业使用需书面同意，非商业译稿公开许可未明，故**不增加严格认证数**。
 
 ## 德国 BWM 2026第一、二轮（8题原文已核，许可仍待核）
-- [已有两卷8题中文研究稿](working/library-restored/2026_Germany_BWM_Rounds1_2_8q.tex) · [2026官方原卷](https://www.mathe-wettbewerbe.de/aufgaben) · [8题原文QA](qa/round135_BWM_2026_8_official_source_QA.csv) · [版权风险报告](audits/round135_BWM_2026_8_official_source_and_rights.md)。未确认自由公开改编许可，**不能纳入15份认证整卷**。
+- [已有两卷8题中文研究稿](working/library-restored/2026_Germany_BWM_Rounds1_2_8q.tex) · [2026官方原卷](https://www.mathe-wettbewerbe.de/aufgaben) · [8题原文QA](qa/round135_BWM_2026_8_official_source_QA.csv) · [版权风险报告](audits/history-audits-131-135.md#record-round135-bwm-2026-8-official-source-and-rights)。未确认自由公开改编许可，**不能纳入15份认证整卷**。
 
 ## 47份历史LaTeX可编辑稿：按GitHub文件逐一列出
 
