@@ -48,8 +48,29 @@ def test_2020_circle():
  assert 0<(P[0]-C[0])/(Q[0]-C[0])<1
  def angle(x,y):return math.acos(max(-1,min(1,dot(x,y)/(norm(x)*norm(y)))))
  eq(angle(sub(P,A),sub(Q,A)),angle(sub(P,E),sub(Q,E)))
+def test_2017_three_circles():
+ A=(0.,4.);B=(-3.,0.);C=(3.,0.);I=(0.,1.5)
+ P=(-60/13,27/13);Q=(-1.5,4.5);R=(-2.4,1.8);N=(-2.25,2.25)
+ eq(norm(sub(A,B)),norm(sub(A,C)))
+ eq(norm(sub(A,P)),5)
+ eq(norm(sub(I,B)),norm(sub(I,Q)))
+ eq(norm(sub(N,B)),norm(sub(N,I)));eq(norm(sub(N,B)),norm(sub(N,P)))
+ eq(norm(sub(N,B)),norm(sub(N,Q)))
+ eq(col(R,I,P),0);eq(col(R,B,Q),0)
+ eq(dot(sub(B,R),sub(C,R)),0)
+def test_2020_incenter_arc():
+ A=(-3.,0.);B=(0.,4.);C=(3.,0.);I=(0.,1.5)
+ M=(0.,2.75);P=(1.5,0.);H=(-.625,2.125);Q=(-2.5,2.75)
+ eq(norm(sub(A,B)),norm(sub(C,B)))
+ eq(norm(sub(A,P))/norm(sub(P,C)),3)
+ eq(M[1],(B[1]+I[1])/2)
+ eq(col(P,I,H),0);assert H[1]>I[1]
+ eq(dot(sub(M,H),sub(P,H)),0)
+ center=(0.,.875)
+ for X in (A,B,C,Q):eq(sq(sub(X,center)),(25/8)**2)
+ eq(dot(sub(B,H),sub(Q,H)),0)
 def test_source_links():
- for qid,file in (('2016-11','2016'),('2018-B11','2018-B'),('2018-B13','2018-B'),('2019-A07','2019-A'),('2020-B12','2020-B')):
+ for qid,file in (('2016-11','2016'),('2018-B11','2018-B'),('2018-B13','2018-B'),('2019-A07','2019-A'),('2020-B12','2020-B'),('2017-A12','2017-A'),('2020-A12','2020-A')):
   tex=(ROOT/'tex/questions'/f'{file}.tex').read_text()
   dia=(ROOT/'tex/diagrams'/f'{qid}.tex').read_text()
   assert f'\\begin{{rsproblem}}{{{qid}}}' in tex
