@@ -25,7 +25,10 @@ for r in rows:
     assert tex.count(r'\begin{tikzpicture}')==1,q
     assert tex.count(r'\end{tikzpicture}')==1,q
     assert not any(c in tex for c in ('\ufffd','\ufeff')),q
-    stem='-'.join(q.split('-')[:-1])
+    pieces=q.split('-')
+    stem='-'.join(pieces[:-1])
+    if len(pieces)==2 and re.fullmatch(r'[AB]\\d\\d',pieces[1]):
+        stem=pieces[0]+'-'+pieces[1][0]
     doc=(ROOT/'tex/questions'/f'{stem}.tex').read_text(encoding='utf8')
     match=re.search(r'\\begin\{rsproblem\}\{'+re.escape(q)
                     +r'\}([\s\S]*?)\\end\{rsproblem\}',doc)
