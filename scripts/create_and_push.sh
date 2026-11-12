@@ -8,7 +8,7 @@ gh auth status >/dev/null
 if [[ ! -d .git ]]; then
   git init -b main
 fi
-git add README.md .gitignore main.tex tex data qa scripts .github
+git add -A
 if ! git diff --cached --quiet; then
   git commit -m 'Update ElegantBook high-school competition archive with QA-checked problems'
 fi
