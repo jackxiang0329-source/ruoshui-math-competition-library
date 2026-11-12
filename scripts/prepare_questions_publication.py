@@ -61,11 +61,21 @@ def standard_chapter(stem: str) -> str:
     return f'{year} 年全国高中数学联赛' + (f'（{paper} 卷）' if paper else '')
 
 def standard_section(value: str) -> str:
-    s = re.sub(r'（\s*\d+\s*(?:道|题)\s*）', '', value.strip())
-    s = s.replace('第一试：', '第一试·').replace('第二试：', '第二试·')
-    s = s.replace('一试：', '第一试·').replace('二试：', '第二试·')
-    s = s.replace('加试：', '加试·')
-    return re.sub(r'\s*·\s*', '·', s)
+    s = value.strip()
+    m = re.match(r'^(一试|二试|第一试|第二试|加试)(?:[:：·\s]*)(.*)$', s)
+    if not m:
+        return s
+    stage = {'一试': '第一试', '二试': '第二试'}.get(m.group(1), m.group(1))
+    detail = m.group(2).strip()
+    detail = re.sub(r'^已(?:核对|录入|校对)的?', '', detail)
+    detail = re.sub(r'^(?:[一二三四五六七八九十]|\d+)道', '', detail)
+    detail = re.sub(r'[、，](?:[一二三四五六七八九十]|\d+)道', '、', detail)
+    detail = re.sub(r'（\s*\d+\s*(?:道|题)\s*）', '', detail)
+    detail = {'选择': '选择题', '填空': '填空题', '解答': '解答题',
+              '证明': '证明题', '综合': '综合题', '几何': '几何题',
+              '组合': '组合题', '图论': '图论题', '数论': '数论题',
+              '填空、解答': '填空与解答题', '综合证明': '综合证明题'}.get(detail, detail)
+    return stage + (('·' + detail) if detail else '')
 
 def remove_tex_comments(s: str) -> str:
     return re.sub(r'(?m)(?<!\\)%[^\n]*', '', s)
