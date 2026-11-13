@@ -1,0 +1,48 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 2026 年冰岛高中数学竞赛决赛}\par\medskip
+{\small 2026-02-28\quad 2025–2026 赛季，240 分钟，不可使用计算器}
+\end{center}
+\href{https://stae.is/sites/default/files/contest.pdf}{官方原卷}\quad\href{https://www.stae.is/sites/default/files/solutions_1.pdf}{官方题解}
+
+\section*{题面}
+
+\statement{1} 一个十进制整数从左向右与从右向左读相同，就称为回文数。若 $x$ 为四位回文数且 $x+852$ 为五位回文数，求 $x$。
+
+\statement{2} 给定一个非空有限数列，每次把它替换成其各不相同的数值的出现次数所组成的数列。例如 $[7,1,1,1,4,5,4]$ 可换成 $[1,1,2,3]$，顺序无关。证明反复操作后最终只剩一项 $1$。
+
+\statement{3} 一个浴池有红、绿、蓝三个水龙头，每个的流量和水温固定。红绿同时放水需 $70$ 分钟装满，混合水温 $41^\circ\mathrm C$；红蓝需 $42$ 分钟，水温 $35^\circ\mathrm C$；绿蓝需 $35$ 分钟，水温 $39^\circ\mathrm C$。三个一起放水，装满时的水温是多少？按水量作加权平均，例如一升 $20^\circ\mathrm C$ 水与两升 $29^\circ\mathrm C$ 水混合为三升 $26^\circ\mathrm C$ 水。
+
+\statement{4} 一个直角三角形的三边长均为正整数，周长为 $1000$。求所有可能的边长。
+
+\statement{5} 玛格内娅、米娅和弗里德芬努尔围坐，每个人额头上都有一个正整数，只能看到另外两人的数。三人知道其中两数之和等于第三数。依次问三人各自的数，他们都说不知道。再次问玛格内娅，她说自己的数是 $65$。求三人的数。
+
+\statement{6} 设 $p$ 为质数，$S$ 初始为 $\{0,1,\ldots,p-1\}$。反复将 $S$ 替换成 $\{x^2\bmod p:x\in S\}$，直到稳定。求最终的元素个数。
+
+\statement{7} 设 $P$ 在圆 $\Gamma$ 外，过 $P$ 的两条切线分别切圆于 $A,B$。证明三角形 $ABP$ 的内心在 $\Gamma$ 上。
+
+\statement{8} 在 $N$ 维超立方体的 $2^N$ 个顶点上玩追逃游戏，顶点用 $N$ 位二进制串表示，恰有一位不同的顶点相邻。逃者与 $K$ 名追者从任意顶点出发，交替行动。每人可留在原地或沿一条边走一步。各方始终知道所有人的位置，并采用最优策略。求能保证有限步内至少一名追者与逃者同顶点的最小 $K$。
+
+\section*{选题解答}
+
+\solution{1} 因为 $10000\le x+852\le10851$，该回文数形如 $10a01$，故 $x$ 的末两位为 $49$。$x$ 自身回文，因而只能是 $9449$，代回得 $10301$。
+
+\solution{2} 每次替换后长度等于原数列中不同数值的个数，故不增。若长度 $m>1$ 的数列在某步保持长度不变，则原 $m$ 项互异，替换后成为 $m$ 个 $1$，再下一步长度降为 $1$。到达单项后至多再一步成为 $[1]$。
+
+\solution{3} 把池容量取为 $210$ 单位，则红绿、红蓝、绿蓝每分钟的合计流量分别为 $3,5,6$。三对中每个水龙头恰计两次，故混合温度是 $(3\cdot41+5\cdot35+6\cdot39)/(3+5+6)=38^\circ\mathrm C$。
+\end{document}

@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 13 日，本目录收录 **86 份独立 TeX、442 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 13 日，本目录收录 **110 份独立 TeX、551 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 | 赛卷 | 日期 | 题位 | 中文稿内容 | 原卷 |
 |---|---|---:|---|---|
@@ -124,3 +124,34 @@
 | [第 39 届爱尔兰数学奥林匹克（第二场）](IE-IRMO39-PAPER2-2026.tex) | 2026-01-24 | 5 | 1 道选题解答 | [都柏林大学学院合订本第 85 页](https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf#page=85) |
 | [第 18 届比荷卢数学奥林匹克](BXMO18-2026.tex) | 2026-04-24 至 04-26 | 4 | 1 道选题解答 | [官方原卷](https://bxmo.org/problems/bxmo-problems-2026-en.pdf) |
 | [2026 年马达加斯加全国数学奥林匹克](MG-COMIMA-NATIONAL-2026.tex) | 2026 年 | 3 | 1 道选题解答 | [官方原卷](https://www.comima.mg/pdfs/sujets/om-national-2026/epreuve.pdf) |
+
+## 2026 年 11 月 13 日欧洲数学奥赛与各国赛卷续录
+
+本批新增 24 套、109 个题位，含 23 个题位的中文选题解答。逐卷来源、编译结果和原卷间共用题说明见[本批质检记录](../../qa/batch-2026-11-13-emo-and-national-rounds.md)。
+
+| 赛卷 | 日期 | 题位 | 中文稿内容 | 原卷 |
+|---|---|---:|---|---|
+| [第 1 届欧洲数学奥林匹克 · 第一场](EMO1-DAY1-2026.tex) | 2026-04-25 | 4 | 1 道选题解答，附官方题解链接 | [原卷](https://assets.zyrosite.com/YZ9EgGrO5OHoMeN7/day1_english-5WXrf2vjmiSflhxS.pdf) |
+| [第 1 届欧洲数学奥林匹克 · 第二场](EMO1-DAY2-2026.tex) | 2026-04-26 | 4 | 完整题面，附官方题解链接 | [原卷](https://assets.zyrosite.com/YZ9EgGrO5OHoMeN7/day2_english-VLxmGwKb8MeAb0WN.pdf) |
+| [第 51 届比利时数学奥林匹克决赛 · MAXI 组](BE-OMB51-FINAL-MAXI-2026.tex) | 2026-04-22 | 4 | 完整题面 | [原卷](https://omb.sbpm.be/modules/news/visit.php?fileid=64) |
+| [第 51 届比利时数学奥林匹克决赛 · MIDI 组](BE-OMB51-FINAL-MIDI-2026.tex) | 2026-04-22 | 4 | 2 道选题解答 | [原卷](https://omb.sbpm.be/modules/news/visit.php?fileid=64) |
+| [2026 年保加利亚奥林匹克数学周 · 代数正式卷](BG-SOM-AL-MAIN-2026.tex) | 2026-01-03 | 3 | 完整题面，附官方题解链接 | [原卷](https://zanayamath.com/wp-content/uploads/sastezania/sedmitsa-na-olimpiyskata-matematika/sedmitsa-na-olimpiyskata-matematika-2026-algebra-zadachi.pdf) |
+| [2026 年保加利亚奥林匹克数学周 · 代数训练卷](BG-SOM-AL-TRAIN-2026.tex) | 2026-01-03 | 3 | 1 道选题解答，附官方题解链接 | [原卷](https://zanayamath.com/wp-content/uploads/sastezania/sedmitsa-na-olimpiyskata-matematika/sedmitsa-na-olimpiyskata-matematika-2026-algebra-zadachi.pdf) |
+| [2026 年保加利亚奥林匹克数学周 · 组合正式卷](BG-SOM-CO-MAIN-2026.tex) | 2026-01-04 | 3 | 完整题面，附官方题解链接 | [原卷](https://zanayamath.com/wp-content/uploads/sastezania/sedmitsa-na-olimpiyskata-matematika/sedmitsa-na-olimpiyskata-matematika-2026-kombinatorika-zadachi.pdf) |
+| [2026 年保加利亚奥林匹克数学周 · 组合训练卷](BG-SOM-CO-TRAIN-2026.tex) | 2026-01-04 | 3 | 完整题面，附官方题解链接 | [原卷](https://zanayamath.com/wp-content/uploads/sastezania/sedmitsa-na-olimpiyskata-matematika/sedmitsa-na-olimpiyskata-matematika-2026-kombinatorika-zadachi.pdf) |
+| [2026 年保加利亚奥林匹克数学周 · 几何正式卷](BG-SOM-GE-MAIN-2026.tex) | 2026-01-06 | 3 | 完整题面，附官方题解链接 | [原卷](https://zanayamath.com/wp-content/uploads/sastezania/sedmitsa-na-olimpiyskata-matematika/sedmitsa-na-olimpiyskata-matematika-2026-geometriya-zadachi.pdf) |
+| [2026 年保加利亚奥林匹克数学周 · 几何训练卷](BG-SOM-GE-TRAIN-2026.tex) | 2026-01-06 | 3 | 完整题面，附官方题解链接 | [原卷](https://zanayamath.com/wp-content/uploads/sastezania/sedmitsa-na-olimpiyskata-matematika/sedmitsa-na-olimpiyskata-matematika-2026-geometriya-zadachi.pdf) |
+| [2026 年保加利亚奥林匹克数学周 · 数论正式卷](BG-SOM-NT-MAIN-2026.tex) | 2026-01-07 | 3 | 完整题面，附官方题解链接 | [原卷](https://zanayamath.com/wp-content/uploads/sastezania/sedmitsa-na-olimpiyskata-matematika/sedmitsa-na-olimpiyskata-matematika-2026-teoriya-na-chislata-zadachi.pdf) |
+| [2026 年保加利亚奥林匹克数学周 · 数论训练卷](BG-SOM-NT-TRAIN-2026.tex) | 2026-01-07 | 3 | 1 道选题解答，附官方题解链接 | [原卷](https://zanayamath.com/wp-content/uploads/sastezania/sedmitsa-na-olimpiyskata-matematika/sedmitsa-na-olimpiyskata-matematika-2026-teoriya-na-chislata-zadachi.pdf) |
+| [保加利亚春季数学竞赛 · 8 年级](BG-PMS-G8-2026.tex) | 2026-03-28 | 4 | 完整题面，附官方题解链接 | [原卷](https://zanayamath.com/wp-content/uploads/sastezania/proletni-matematicheski-sastezania/proletni-matematicheski-sastezania-2026-8-klas-zadachi.pdf) |
+| [保加利亚春季数学竞赛 · 9 年级](BG-PMS-G9-2026.tex) | 2026-03-28 | 4 | 1 道选题解答，附官方题解链接 | [原卷](https://zanayamath.com/wp-content/uploads/sastezania/proletni-matematicheski-sastezania/proletni-matematicheski-sastezania-2026-9-klas-zadachi.pdf) |
+| [保加利亚春季数学竞赛 · 10 年级](BG-PMS-G10-2026.tex) | 2026-03-28 | 4 | 1 道选题解答，附官方题解链接 | [原卷](https://zanayamath.com/wp-content/uploads/sastezania/proletni-matematicheski-sastezania/proletni-matematicheski-sastezania-2026-10-klas-zadachi.pdf) |
+| [保加利亚春季数学竞赛 · 11 年级](BG-PMS-G11-2026.tex) | 2026-03-28 | 4 | 1 道选题解答，附官方题解链接 | [原卷](https://zanayamath.com/wp-content/uploads/sastezania/proletni-matematicheski-sastezania/proletni-matematicheski-sastezania-2026-11-klas-zadachi.pdf) |
+| [保加利亚春季数学竞赛 · 12 年级](BG-PMS-G12-2026.tex) | 2026-03-28 | 4 | 1 道选题解答，附官方题解链接 | [原卷](https://zanayamath.com/wp-content/uploads/sastezania/proletni-matematicheski-sastezania/proletni-matematicheski-sastezania-2026-12-klas-zadachi.pdf) |
+| [2026 年冰岛高中数学竞赛决赛](IS-STAK-FINAL-2026.tex) | 2026-02-28 | 8 | 3 道选题解答，附官方题解链接 | [原卷](https://stae.is/sites/default/files/contest.pdf) |
+| [2026 年冰岛高中数学竞赛预赛](IS-STAK-PRELIM-2026.tex) | 2026-09-29 | 19 | 4 道选题解答，附官方题解链接 | [原卷](https://m.stae.is/sites/default/files/Forkeppni%202026.pdf) |
+| [第 62 届西班牙数学奥林匹克 · 埃斯特雷马杜拉初赛](ES-OME62-EXTREMADURA-2026.tex) | 2026-01-16 | 6 | 4 道选题解答，附官方题解链接 | [原卷](https://matematicas.unex.es/wp-content/uploads/2026/01/Enunciados-y-soluciones-OME-2026.pdf) |
+| [第 62 届西班牙数学奥林匹克全国决赛 · 第一场](ES-OME62-FINAL-D1-2026.tex) | 2026-03-13 | 3 | 完整题面 | [原卷](https://drive.google.com/uc?export=download&id=11bRCMxnvbI_6y9XSEGULJ1Hd2K2jf9lf) |
+| [第 62 届西班牙数学奥林匹克全国决赛 · 第二场](ES-OME62-FINAL-D2-2026.tex) | 2026-03-14 | 3 | 1 道选题解答 | [原卷](https://drive.google.com/uc?export=download&id=1AYUtObArz8DCdKk_fN38c8CXB2j13S3f) |
+| [第 74 届立陶宛学生数学奥林匹克市镇赛 · 9–10 年级](LT-LMO74-MUNICIPAL-G9-10-2026.tex) | 2026-02-12 | 5 | 1 道选题解答，附官方题解链接 | [原卷](https://svietimas.test.samaninis.lm.lt/TVS/images/stories/2026_olimpiados/uzduotys/lietuvos%20mokiniu%20matematikos%20olimpiados%20uzduotys%20prendimai_2026.pdf) |
+| [第 74 届立陶宛学生数学奥林匹克市镇赛 · 11–12 年级](LT-LMO74-MUNICIPAL-G11-12-2026.tex) | 2026-02-12 | 5 | 1 道选题解答，附官方题解链接 | [原卷](https://svietimas.test.samaninis.lm.lt/TVS/images/stories/2026_olimpiados/uzduotys/lietuvos%20mokiniu%20matematikos%20olimpiados%20uzduotys%20prendimai_2026.pdf) |
