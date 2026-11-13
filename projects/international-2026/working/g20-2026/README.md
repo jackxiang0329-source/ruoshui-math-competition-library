@@ -2,7 +2,7 @@
 
 截至 2026 年 11 月 13 日。按 [G20 的 19 个国家成员](https://www.g20.org.za/about-g20/g20-members/) 建档。每国选一套有代表性的 2026 年高中竞赛或选拔赛。赛季跨年时以所选试卷的实际举行日期为准。欧盟和非盟作为地区组织单列于成员来源，国家覆盖率的分母为 19。
 
-**六批目录覆盖 19/19 国，均有 2026 年高中竞赛中文材料。** 其中 18 国已有对应赛卷的全部题面，印度尼西亚有县市选拔全部 20 道题干，基础部分 10 道选择题的官方选项待收。目录包含 10 份独立工作稿（116 个题位）和 9 国的既有材料。地区赛、选拔赛和决赛的级别见各国条目。本页另收 40 份独立补充 TeX（351 个题位），另有已收国际卷、墨西哥 OMM 邀请赛及加拿大 COMC 官方中文版链接。同卷不同版本只计一次。
+**六批目录覆盖 19/19 国，均有 2026 年高中竞赛中文材料。** 其中 18 国已有对应赛卷的全部题面，印度尼西亚有县市选拔全部 20 道题干，基础部分 10 道选择题的官方选项待收。目录包含 10 份独立工作稿（116 个题位）和 9 国的既有材料。地区赛、选拔赛和决赛的级别见各国条目。本页另收 42 份独立补充 TeX（382 个题位），另有已收国际卷、墨西哥 OMM 邀请赛及加拿大 COMC 官方中文版链接。同卷不同版本只计一次。
 
 ## 第 1 批 · 南美洲与墨西哥
 
@@ -76,6 +76,8 @@
 | 第 5 批 · 英国 | [UKMOG 女子数学奥赛，5 道大题](GB-UKMOG-2026.tex)，9 月 22 日 | [UKMT 原卷](https://bmos.ukmt.org.uk/home/ukmog-2026.pdf) · [官方解答与评分报告](https://bmos.ukmt.org.uk/home/ukmog-2026-solutions.pdf) |
 | 第 5 批 · 英国 | [英国女子数学竞赛 MCG，5 道大题](GB-UKMT-MCG-2026.tex)，9 月 22 日，保留数字填答规则、原卷分值与官方参考答案。第 4 题与 UKMOG 第 3 题同题。 | [UKMT 原卷](https://bmos.ukmt.org.uk/home/mcg-2026.pdf) · [官方题解](https://bmos.ukmt.org.uk/home/mcg-2026-solutions.pdf) |
 | 第 5 批 · 英国 | [英国高级数学挑战赛 SMC，25 题](GB-UKMT-SMC-2026.tex)，10 月 7 日。前 22 题单选，末 3 题三位数字填答，卷末附官方答案。 | [UKMT 原卷](https://ukmt.org.uk/wp-content/uploads/2026/07/SMC_2026_Paper-2.pdf) · [官方题解](https://ukmt.org.uk/wp-content/uploads/2026/07/SMC_2026_Solutions.pdf) · [题图核对副本](https://www.problems.cc/papers/ukmt/senior-mathematical-challenge/2026) |
+| 第 5 批 · 英国 | [英国中级数学挑战赛 IMC，25 题](GB-UKMT-IMC-2026.tex)，1 月 28 日。保留单选计分规则与全部选项，附官方答案。 | [UKMT 原卷及题解](https://ukmt.org.uk/free-past-papers/intermediate-mathematical-challenge-2026) · [题图核对副本](https://www.problems.cc/papers/ukmt/intermediate-mathematical-challenge/2026) |
+| 第 5 批 · 英国 | [英国中级数学奥赛 Cayley 卷，6 题](GB-UKMT-CAYLEY-2026.tex)，3 月 19 日，低年级组补充材料，与 Hamilton、Maclaurin 同日。 | [UKMT 原卷及题解](https://ukmt.org.uk/free-past-papers/cayley-olympiad-2026) |
 | 第 5 批 · 英国 | [英国中级数学奥赛 Maclaurin 卷，6 题](GB-UKMT-MACLAURIN-2026.tex)，3 月 19 日。第 2、5 题配有 TikZ 图。 | [UKMT 原卷](https://ukmt.org.uk/wp-content/uploads/2026/03/Maclaurin_Paper_2026.pdf) · [官方解答](https://ukmt.org.uk/wp-content/uploads/2026/05/Maclaurin_Solutions_2026.pdf) |
 | 第 5 批 · 英国 | [英国中级数学奥赛 Hamilton 卷，6 题](GB-UKMT-HAMILTON-2026.tex)，3 月 19 日，原卷面向英格兰与威尔士 Year 10 等同年级。 | [UKMT 原卷](https://ukmt.org.uk/wp-content/uploads/2026/03/Hamilton_Paper_2026.pdf) · [官方题解](https://ukmt.org.uk/wp-content/uploads/2026/03/Hamilton_Solutions_2026-2.pdf) |
 | 第 5 批 · 法国 | [全国高中数学奥赛统一卷，3 道大题](FR-ONM-NATIONAL-EUROPE-2026.tex)，3 月 18 日 | [斯特拉斯堡学区所载原卷](https://pedagogie.ac-strasbourg.fr/fileadmin/pedagogie/mathematiques/Competitions/Olympiades/Palmares-Sujets-Corriges/2026_Olympiades_Nat_Europe_.pdf)，含第 1 题通用部分及第 2、3 题两种分流，考生各作答两题 |
@@ -111,7 +113,7 @@
 
 ## 统计口径
 
-六批主目录的 10 份独立 TeX 共 116 个题位，其中俄罗斯 8 题复用旧混合稿，重新核源并按官方题号成卷。另有 40 份补充 TeX、351 个题位，目录内合计 50 份独立 TeX、467 个题位。德国全国决赛按十二年级卷的 6 个主编号统计，十一年级的两道异文随对应题附录。法国全国统一卷、斯特拉斯堡、诺曼底、雷恩与图卢兹学区卷、法国高中综合竞赛数学卷及英国 UKMOG、MCG 各按原卷大题计数。MCG 第 4 题与同日 UKMOG 第 3 题同题，保留各自题号，计入各自卷内题位。诺曼底学区两组共用第 3 题计 1 题，两种第 4 题各计 1 题。既有合订稿（含墨西哥 OMM 全国邀请赛第四级）和 COMC 官方中文版的链接不增加独立 TeX 或题位统计。G20 目录按国家覆盖统计，国际项目严格认证按赛卷统计。除有明确许可的材料外，中文学习稿的公开再版许可仍待核实。
+六批主目录的 10 份独立 TeX 共 116 个题位，其中俄罗斯 8 题复用旧混合稿，重新核源并按官方题号成卷。另有 42 份补充 TeX、382 个题位，目录内合计 52 份独立 TeX、498 个题位。德国全国决赛按十二年级卷的 6 个主编号统计，十一年级的两道异文随对应题附录。法国全国统一卷、斯特拉斯堡、诺曼底、雷恩与图卢兹学区卷、法国高中综合竞赛数学卷及英国 UKMOG、MCG 各按原卷大题计数。MCG 第 4 题与同日 UKMOG 第 3 题同题，保留各自题号，计入各自卷内题位。诺曼底学区两组共用第 3 题计 1 题，两种第 4 题各计 1 题。既有合订稿（含墨西哥 OMM 全国邀请赛第四级）和 COMC 官方中文版的链接不增加独立 TeX 或题位统计。G20 目录按国家覆盖统计，国际项目严格认证按赛卷统计。除有明确许可的材料外，中文学习稿的公开再版许可仍待核实。
 
 阿根廷、韩国、印度尼西亚和澳大利亚四份 TeX 均经两遍 XeLaTeX 构建与 PDF 逐页检查。韩国 A 卷的 20 个答案、题 2 图和题 9 交点定义均据官方题纸核对。
 
@@ -142,3 +144,5 @@ Jacob Palis 高中三级卷核对 15 道题和官方答案，第 2、8、9 题�
 莫斯科数学奥赛十、十一年级按三张俄文题纸核对，十一年级第二天第 1 题按原图保留四种六格阶梯。国际城市数学锦标赛按两份原卷第 2 页核对高中组题面与分值，进阶卷第 6 题的据点位置依初版官方题解明确为岛上。日本代表选拔集训复核第 7 题，注明 $P,Q$ 均异于 $A$ 和 $D$。四份 TeX 均经 XeLaTeX 编译和逐页检查。
 
 第 47 届国际城市数学锦标赛春季高中组对照两份原卷第 2 页，核对 12 个题位及分值，进阶卷第 1 题按原题重绘正八面体。该卷第 2、4 题分别与莫斯科数学奥赛十年级第 3、5 题同题，第 7 题与莫斯科十一年级第一天第 5 题同题，三处均保留原卷题号并计入各卷题位。另按单页原卷核对十一年级口试 6 题。两份 TeX 均经 XeLaTeX 编译和逐页检查。
+
+英国 IMC 逐题比对 UKMT 原卷与官方题解，核对全部 125 个选项及 25 个答案。第 5、8、12、15、17、18、20、22、24 题重绘 TikZ 图。Cayley 卷对照原卷及题解核验 6 道题，第 2、3、4 题重绘方格和几何图。两份 TeX 均经 XeLaTeX 编译和逐页检查。
