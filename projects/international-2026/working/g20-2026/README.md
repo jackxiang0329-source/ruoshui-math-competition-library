@@ -2,13 +2,13 @@
 
 截至 2026 年 11 月 13 日。按 [G20 的 19 个国家成员](https://www.g20.org.za/about-g20/g20-members/) 建档。每国选一套有代表性的 2026 年高中竞赛或选拔赛。赛季跨年时以所选试卷的实际举行日期为准。欧盟和非盟作为地区组织单列于成员来源，国家覆盖率的分母为 19。
 
-**19 个国家均有至少一份 2026 年高中竞赛整卷中文材料。** 六批目录包含 10 份独立工作稿（116 个题位）和 9 国的仓库既有材料。题数按表中所选试卷统计，同卷不同版本只计一次。地区赛、全国选拔和决赛的级别见各行。
+**六批目录覆盖 19/19 国，均有 2026 年高中竞赛中文材料。** 其中 18 国已有对应赛卷的全部题面，印度尼西亚有县市选拔全部 20 道题干，基础部分 10 道选择题的官方选项待收。目录包含 10 份独立工作稿（116 个题位）和 9 国的既有材料。地区赛、选拔赛和决赛的级别见各国条目。同卷不同版本只计一次。
 
 ## 第 1 批 · 南美洲与墨西哥
 
 | 国家 | 主办方及原卷 | 中文稿与核对结果 |
 |---|---|---|
-| 阿根廷 | [OMA 官网](https://www.oma.org.ar/) · [OMA 论坛地区赛题档](https://omaforos.com.ar/archivo.php?id=9956) | [第 43 届 OMA 地区赛第三级，3 题](AR-OMA-REGIONAL-N3-2026.tex)。按 9 月 10 日发布的三个题帖整理，第 3 题按题设绘图。全国决赛安排在 11 月 15—19 日，整卷待收。 |
+| 阿根廷 | [OMA 官网](https://www.oma.org.ar/) · [OMA 论坛地区赛题档](https://omaforos.com.ar/archivo.php?id=9956) | [第 43 届 OMA 地区赛第三级，3 题](AR-OMA-REGIONAL-N3-2026.tex)。按 9 月 10 日发布的三个题帖整理，第 3 题按题设绘图。[全国决赛](https://www.omacordoba.com.ar/)安排在 11 月 15—19 日，笔试为 11 月 16、17 日，整卷待收。 |
 | 巴西 | [OBM 高中三级赛事说明](https://www.obm.org.br/2026/10/05/45a-obm-tudo-o-que-voce-precisa-saber-sobre-a-prova/) · [GEPEMA 所收带 OBM 抬头的原卷](https://gepema.net/provas/documento/956feadf-11cb-45bf-8cfe-63ea5e3b2fad/) | [第 48 届 OBM 高中三级，6 题](BR-OBM-N3-2026.tex)。原卷两天各 3 题。第 5 题棋盘初始格位置按原卷图转写。原卷正文及官方规程均写第 48 届。 |
 | 墨西哥 | [全国女子 OMM](https://nacionales.ommenlinea.org/femenil26/) · [第二级第一天](https://nacionales.ommenlinea.org/api/examen/file/g8QZLP/CNFOMM26-D1N2.pdf) · [第二级第二天](https://nacionales.ommenlinea.org/api/examen/file/pIVAHS/CNFOMM26-D2N2.pdf) | [全国女子 OMM 第二级，6 题](MX-OMM-FEM-N2-2026.tex)。保留官方原编号 2、3、4、6、7、8，按第二级的两张原卷整理。另一个 [全国预大学组 OMM](https://nacionales.ommenlinea.org/) 于 11 月 16—21 日举行，届时可另收。 |
 
@@ -32,8 +32,8 @@
 | 国家 | 主办方及原卷 | 中文稿与核对结果 |
 |---|---|---|
 | 印度 | [HBCSE 原卷](https://olympiads.hbcse.tifr.res.in/wp-content/uploads/2026/01/INMO-2026.pdf) · [含题干的官方终版解答](https://olympiads.hbcse.tifr.res.in/wp-content/uploads/2026/10/INMO_2026.pdf) | [INMO，6 题](IN-INMO-2026.tex)。已核第 3 题劣弧与垂直条件、第 5 题三次反射顺序、第 6 题三种对决结果及 356 小时。 |
-| 印度尼西亚 | [教育部 OSN 高中组公告](https://www.kemendikdasmen.go.id/siaran-pers/16165-osn-dikmen-2026-resmi-dibuka-dorong-pengembangan-talenta-sains-berkelanjutan) · [Blog Koma／LPC 底本](https://id.scribd.com/document/1060151791/2026-Solusi-OSNK-Mat-SMA-by-Blog-Koma-dan-LPC) | [高中 OSN-K 县市选拔，20 题](ID-OSNK-SMA-2026.tex)。保持底本题序，卷末记录另一转载的编号与条件差异。全国轮整卷待收。 |
-| 澳大利亚 | [墨尔本大学竞赛网站](https://mathscomp.ms.unimelb.edu.au/) · [高中组官方原卷](https://mathscomp.ms.unimelb.edu.au/documents/359/Senior_2026.pdf) | [墨尔本大学中学生数学竞赛高中组，7 题](AU-MELBOURNE-SENIOR-2026.tex)，面向维多利亚州 11—12 年级。第 1 题奖金顺序按官方原文，第 3 题重绘过棱示意。[全国 AMO](https://amt.edu.au/amo) 决赛卷待收。 |
+| 印度尼西亚 | [教育部 OSN 高中组公告](https://www.kemendikdasmen.go.id/siaran-pers/16165-osn-dikmen-2026-resmi-dibuka-dorong-pengembangan-talenta-sains-berkelanjutan) · [Blog Koma／LPC 底本](https://id.scribd.com/document/1060151791/2026-Solusi-OSNK-Mat-SMA-by-Blog-Koma-dan-LPC) | [6 月 18 日高中 OSN-K 县市选拔，20 道题干](ID-OSNK-SMA-2026.tex)。依 Blog Koma／LPC 题序，卷末记录编号与条件异文。基础部分 10 道选择题的官方选项、全国决赛整卷待收。 |
+| 澳大利亚 | [墨尔本大学竞赛网站](https://mathscomp.ms.unimelb.edu.au/) · [高中组官方原卷](https://mathscomp.ms.unimelb.edu.au/documents/359/Senior_2026.pdf) | [墨尔本大学中学生数学竞赛高中组，7 题](AU-MELBOURNE-SENIOR-2026.tex)，面向维多利亚州 11—12 年级。第 1 题奖金顺序按官方原文，第 3 题按原卷重绘跨棱等角图，第 4 题核对 $a_m^2\le 2a_{m^2}$。[全国 AMO](https://amt.edu.au/amo) 决赛卷待收。 |
 | 沙特阿拉伯 | [KAUST 赛事官网](https://academy.kaust.edu.sa/program/pre-university/kaust-mathematics-competition/) · [官方题解册](https://academy.kaust.edu.sa/wp-content/uploads/2026/10/KMC-Booklet-First-Round.pdf) | [KAUST 高中组第二轮，8 题](SA-KMC-SENIORS-R2-2026.tex)。按官方册第 33—35 页核对。第 1 题正十边形与正七边形按单位共边重绘，第 8 题由页图核清各分式方向。 |
 
 ## 第 5 批 · 西欧与南欧
@@ -56,3 +56,5 @@
 ## 统计口径
 
 本轮补入阿根廷、韩国、印度尼西亚、澳大利亚四卷，共 50 题。两轮累计形成 10 份独立 TeX、116 个题位，其中俄罗斯 8 题复用旧混合稿，重新核源并按官方题号成卷。G20 目录按国家覆盖统计，国际项目严格认证按赛卷统计。除有明确许可的材料外，中文学习稿的公开再版许可仍待核实。
+
+阿根廷、韩国、印度尼西亚和澳大利亚四份 TeX 均经两遍 XeLaTeX 构建与 PDF 逐页检查。韩国 A 卷的 20 个答案、题 2 图和题 9 交点定义均据官方题纸核对。
