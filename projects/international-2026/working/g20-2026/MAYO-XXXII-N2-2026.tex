@@ -1,0 +1,65 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,xurl,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{itemsep=6pt,leftmargin=2.5em}
+\newcommand{\problem}[1]{\subsection*{第 #1 题}}
+\newcommand{\choices}[5]{\par\noindent (A) #1\quad (B) #2\quad (C) #3\quad (D) #4\quad (E) #5\par}
+\begin{document}
+\begin{center}{\Large\sffamily\bfseries 2026 年第 32 届五月数学奥赛第二级}\par\medskip {\small Olimpíada de Mayo \quad 2026 年 5 月 9 日 \quad 3 小时 \quad 5 题，每题 10 分}\end{center}
+\noindent 原卷：\url{https://www.obm.org.br/content/uploads/2026/08/provas_maio_2026.pdf}\par
+\noindent 中文学习稿，依原卷独立重述数学条件。原题权利归相应主办方或作者。\par
+\noindent 本卷为原卷第 2 页的第二级，面向 2011 年 1 月 1 日及以后出生的参赛者。每题均须说明理由。禁止使用计算器、查阅书籍或笔记。
+
+\renewcommand{\problem}[1]{\par\medskip\noindent\textbf{第 #1 题}\quad\ignorespaces}
+
+\problem{1}
+费尔南多从 $1$ 到 $9$ 中秘密选出一个数。达妮埃尔选择一个十进制表示中没有数字 $0$ 的正整数 $n$，将 $n$ 及其各位数字重排得到的所有数都写在黑板上。$n$ 的数字可以重复。随后费尔南多公开自己选的数。如果黑板上至少有一个数能被它整除，达妮埃尔获胜，否则费尔南多获胜。求能保证达妮埃尔获胜的最小 $n$。
+
+例如，$1123$ 重排后可以得到 $2311$ 和 $1231$，但不能得到 $231$ 或 $1223$。
+
+\problem{2}
+设 $n\ge3$ 为整数。把一个正 $n$ 边形的每个顶点涂成红色或蓝色。求所有可以使任意三个同色顶点都不构成等腰三角形的 $n$。
+
+\problem{3}
+给 $1$ 到 $9$ 的每个整数涂一种颜色，可选红、蓝、绿，三色都至少使用一次。对每一组红数 $a$、蓝数 $b$ 和绿数 $c$，记录乘积 $abc$。使所有记录的乘积之和为 $555$ 的涂色方案有多少种？
+
+\problem{4}
+在平行四边形 $ABCD$ 的对角线 $AC$ 上取点 $E$、$F$，使 $A,E,F,C$ 依次排列。射线 $BE$、$BF$ 分别交边 $AD$、$CD$ 于 $G$、$H$。已知三角形 $AEG$、$BFE$、$CHF$ 面积相等，证明三角形 $ABE$、$BCF$ 和四边形 $EFHG$ 的面积相等。
+
+\begin{center}
+\begin{tikzpicture}[x={(4.4cm,0cm)},y={(1.1cm,2.4cm)}]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (1,0);
+ \coordinate (C) at (1,1);
+ \coordinate (D) at (0,1);
+ \pgfmathsetmacro{\eparam}{(3-sqrt(5))/2}
+ \pgfmathsetmacro{\fparam}{1-\eparam}
+ \coordinate (E) at (\eparam,\eparam);
+ \coordinate (F) at (\fparam,\fparam);
+ \coordinate (G) at (0,{\eparam/\fparam});
+ \coordinate (H) at ({2-1/\fparam},1);
+ \draw (A)--(B)--(C)--(D)--cycle (A)--(C) (B)--(G) (B)--(H);
+ \node[below left] at (A) {$A$};
+ \node[below right] at (B) {$B$};
+ \node[above right] at (C) {$C$};
+ \node[above left] at (D) {$D$};
+ \node[below left] at (E) {$E$};
+ \node[below right] at (F) {$F$};
+ \node[left] at (G) {$G$};
+ \node[above] at (H) {$H$};
+\end{tikzpicture}
+\end{center}
+
+\problem{5}
+安娜在黑板上写下 $100$ 个正整数。每过一分钟，她把黑板上的每个数加 $1$，随后贝托立即求这 $100$ 个新数的最小公倍数，并把其中从未在笔记本上记过的素因子全部记下。安娜能否选择初始的 $100$ 个数，使贝托每分钟都能记下至少一个新素数？
+
+\noindent OMA 西班牙语题档：\url{https://omaforos.com.ar/archivo.php?id=9875}。
+
+\end{document}
