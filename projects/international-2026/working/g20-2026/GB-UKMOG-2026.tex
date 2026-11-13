@@ -1,0 +1,94 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,xurl,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{itemsep=6pt,leftmargin=2.5em}
+\newcommand{\problem}[1]{\subsection*{第 #1 题}}
+\newcommand{\choices}[5]{\par\noindent (A) #1\quad (B) #2\quad (C) #3\quad (D) #4\quad (E) #5\par}
+\begin{document}
+\begin{center}{\Large\sffamily\bfseries 英国 · 2026 年女子数学奥林匹克}\par\medskip {\small 9 月 22 日\quad 2 小时 30 分钟\quad 5 题，每题 10 分}\end{center}
+\noindent 原卷：\url{https://bmos.ukmt.org.uk/home/ukmog-2026.pdf}\par
+\noindent 中文学习稿，依原卷独立重述数学条件。原题权利归相应主办方或作者。\par
+\noindent 第 1、3 题只填答案。第 2、4、5 题需写出完整推理。可用直尺、圆规，禁止使用计算器、量角器。
+另见 \href{https://bmos.ukmt.org.uk/home/ukmog-2026-solutions.pdf}{UKMT 官方解答与评分报告}。
+\newcommand{\partscore}[1]{\hfill\mbox{[#1 分]}}
+
+\problem{1}
+一套长方形公寓用两道与外墙平行的直墙隔成四间长方形房间，面积如图，单位为平方米。
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+  \draw (0,0) rectangle (3,1.85);
+  \draw (2,0)--(2,1.85) (0,.65)--(3,.65);
+  \node at (1,1.25) {$A$}; \node at (2.5,1.25) {$B$};
+  \node at (1,.325) {$C$}; \node at (2.5,.325) {$D$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=(\alph*)]
+\item 若 $A=8$、$B=4$、$C=12$，求 $D$。\partscore{1}
+\item 若 $A=7.5$、$B=6.5$、$D=26$，求 $C$。\partscore{2}
+\item 用 $A,B,D$ 表示 $C$。\partscore{2}
+\item 取 (a) 中的四个面积，并要求各房间长和宽的米数均为整数。求公寓周长 $P$ 的所有可能值。\partscore{5}
+\end{enumerate}
+
+\problem{2}
+\begin{enumerate}[label=(\alph*)]
+\item 三角形 $PQR$ 在 $Q$ 处为直角，$W$ 为 $PR$ 的中点。利用下图证明 $QW=RW$。\partscore{2}
+\begin{center}
+\begin{tikzpicture}[scale=.76]
+  \coordinate (P) at (0,2);
+  \coordinate (Q) at (0,0);
+  \coordinate (R) at (3.35,0);
+  \coordinate (S) at (3.35,2);
+  \coordinate (W) at ($(P)!.5!(R)$);
+  \draw (P)--(Q)--(R)--cycle (Q)--(W);
+  \draw[dotted] (P)--(S)--(R) (W)--(S);
+  \draw (0,.22)--(.22,.22)--(.22,0);
+  \foreach \p/\place in {P/left,Q/below left,R/below right,S/right,W/above}
+    \node[\place] at (\p) {$\p$};
+\end{tikzpicture}
+\end{center}
+\item 三角形 $ABC$ 在 $B$ 处为直角，且 $AB<BC$。令 $M$ 为 $AC$ 的中点，$D$ 为 $C$ 关于直线 $BM$ 的对称点，必要时将 $BM$ 越过 $M$ 延长。已知 $\angle DAC=x^\circ$，用 $x$ 表示 $\angle BAC$ 的度数。写出每步计算及所依据的几何结论。\partscore{8}
+\end{enumerate}
+
+\problem{3}
+\begin{enumerate}[label=(\alph*)]
+\item 有三个红色立方体和四个蓝色立方体，同色的无法区分。把这七个立方体全部分到若干有区别的盒中，允许空盒，也允许所有立方体同在一盒。
+\begin{enumerate}[label=(\roman*)]
+\item 分到两个盒中有多少种方法？\partscore{2}
+\item 分到三个盒中，且任一种颜色都没有同时出现在三个盒中，有多少种方法？\partscore{3}
+\end{enumerate}
+\item 对正整数 $n$，定义 $n!=1\cdot2\cdots n$，如 $3!=6$。问有多少个正整数有序三元组 $(a,b,c)$ 满足 $abc=10!$，且三数没有大于 $1$ 的共同因子？例如 $(120,54,560)$ 不合条件，$(640,162,35)$ 合条件，并与 $(162,640,35)$ 分开计数。\partscore{5}
+\end{enumerate}
+
+\problem{4}
+若一名玩家不论对手怎样走都能取胜，就说该玩家有必胜策略。
+\begin{enumerate}[label=(\alph*)]
+\item 甲、乙面对一堆 $100$ 枚筹码，甲先手，两人轮流拿走 $2$ 或 $3$ 枚。拿走最后一枚者获胜；如果只剩一枚，则和局。给出乙的必胜策略并证明。\partscore{2}
+\item 现在初始筹码为 $700$ 枚，甲仍先手。两人每次拿走 $1,3$ 或 $4$ 枚，拿走最后一枚者获胜。只剩两枚时，轮到的人必须拿走一枚。
+\begin{enumerate}[label=(\roman*)]
+\item 证明乙可以保证自己第一步走完时，恰剩 $693$ 或 $695$ 枚。\partscore{1}
+\item 证明若乙走完某一步时恰剩 $7$ 或 $9$ 枚，乙可以取胜。\partscore{1}
+\item 判断谁有必胜策略，说明此人应怎样应对，并证明此策略保证他拿走最后一枚。\partscore{6}
+\end{enumerate}
+\end{enumerate}
+
+\problem{5}
+设长方体的三条边长为 $a-x,a,a+x$，其中 $a,x$ 是正整数且 $a>x$。其连接一对相对顶点的体对角线长为 $d$。本题要求证明 $d$ 不可能为整数。
+\begin{enumerate}[label=(\alph*)]
+\item 写出并化简 $a,x,d$ 所满足的等式。\partscore{1}
+\item 求完全平方数除以 $8$ 所有可能的余数，并据此证明 $d$ 不可能为奇整数。\partscore{3}
+\item 现在假定 $d$ 为偶整数。
+\begin{enumerate}[label=(\roman*)]
+\item 证明 $a,x$ 都是偶数。\partscore{1}
+\item 令 $a=2a_1$、$x=2x_1$、$d=2d_1$，求并化简 $a_1,x_1,d_1$ 满足的等式。\partscore{1}
+\end{enumerate}
+\item 完成 $d$ 不可能为整数的证明。\partscore{4}
+\end{enumerate}
+
+\end{document}
