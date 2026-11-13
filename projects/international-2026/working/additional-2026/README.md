@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 13 日，本目录收录 **62 份独立 TeX、338 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 13 日，本目录收录 **86 份独立 TeX、442 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 | 赛卷 | 日期 | 题位 | 中文稿内容 | 原卷 |
 |---|---|---:|---|---|
@@ -93,3 +93,34 @@
 | [2026 年塞尔维亚高中数学竞赛地区赛（B2 卷）](RS-REGIONAL-B2-2026.tex) | 2026-02-28 | 5 | 1 道选题解答 | [原卷第 6 页](https://dms.rs/wp-content/uploads/2026/02/SRPSKI_OKRUZNO_2026_AB_SVE.pdf) |
 | [2026 年塞尔维亚高中数学竞赛地区赛（B3 卷）](RS-REGIONAL-B3-2026.tex) | 2026-02-28 | 5 | 1 道选题解答 | [原卷第 7 页](https://dms.rs/wp-content/uploads/2026/02/SRPSKI_OKRUZNO_2026_AB_SVE.pdf) |
 | [2026 年塞尔维亚高中数学竞赛地区赛（B4 卷）](RS-REGIONAL-B4-2026.tex) | 2026-02-28 | 5 | 1 道选题解答 | [原卷第 8 页](https://dms.rs/wp-content/uploads/2026/02/SRPSKI_OKRUZNO_2026_AB_SVE.pdf) |
+
+## 2026 年 11 月 13 日葡萄牙、希腊、荷兰、爱尔兰、比荷卢和马达加斯加赛卷
+
+本批新增 24 份完整中文 TeX，按各原卷计 104 个题位，其中 32 个题位附中文选题解答。原卷和题解的可用情况见下表，逐卷构建和共用题见[本批质检](../../qa/batch-2026-11-13-western-europe-and-madagascar.md)。
+
+| 赛卷 | 日期 | 题位 | 中文稿附录 | 来源 |
+|---|---|---:|---|---|
+| [第 44 届葡萄牙数学奥林匹克（全国决赛第一场 A 组）](PT-OPM44-FINAL-D1-A-2026.tex) | 2026-03-27 | 3 | 1 道选题解答 | [官方原卷](https://olimpiadas.spm.pt/Downloads/Ficheiros/Provas/XLIV%20OPM%282025-26%29/XLIV_f1a.pdf) |
+| [第 44 届葡萄牙数学奥林匹克（全国决赛第一场 B 组）](PT-OPM44-FINAL-D1-B-2026.tex) | 2026-03-27 | 3 | 1 道选题解答 | [官方原卷](https://olimpiadas.spm.pt/Downloads/Ficheiros/Provas/XLIV%20OPM%282025-26%29/XLIV_f1b.pdf) |
+| [第 44 届葡萄牙数学奥林匹克（全国决赛第二场 A 组）](PT-OPM44-FINAL-D2-A-2026.tex) | 2026-03-28 | 3 | 1 道选题解答 | [官方原卷](https://olimpiadas.spm.pt/Downloads/Ficheiros/Provas/XLIV%20OPM%282025-26%29/XLIV_f2a.pdf) |
+| [第 44 届葡萄牙数学奥林匹克（全国决赛第二场 B 组）](PT-OPM44-FINAL-D2-B-2026.tex) | 2026-03-28 | 3 | 中文题面 | [官方原卷](https://olimpiadas.spm.pt/Downloads/Ficheiros/Provas/XLIV%20OPM%282025-26%29/XLIV_f2b.pdf) |
+| [第 44 届葡萄牙数学奥林匹克（第二轮 A 组）](PT-OPM44-R2-A-2026.tex) | 2026-01-14 | 4 | 2 道选题解答、官方题解 | [官方原卷](https://olimpiadas.spm.pt/Downloads/Ficheiros/Provas/XLIV%20OPM%282025-26%29/XLIV_2a.pdf) |
+| [第 44 届葡萄牙数学奥林匹克（第二轮 B 组）](PT-OPM44-R2-B-2026.tex) | 2026-01-14 | 4 | 1 道选题解答、官方题解 | [官方原卷](https://olimpiadas.spm.pt/Downloads/Ficheiros/Provas/XLIV%20OPM%282025-26%29/XLIV_2b.pdf) |
+| [第 45 届葡萄牙数学奥林匹克（第一轮 A 组）](PT-OPM45-R1-A-2026.tex) | 2026-11-04 | 4 | 2 道选题解答、官方题解 | [官方原卷](https://olimpiadas.spm.pt/Downloads/Ficheiros/Provas/XLV%20OPM%282026-27%29/XLV_1a.pdf) |
+| [第 45 届葡萄牙数学奥林匹克（第一轮 B 组）](PT-OPM45-R1-B-2026.tex) | 2026-11-04 | 4 | 1 道选题解答、官方题解 | [官方原卷](https://olimpiadas.spm.pt/Downloads/Ficheiros/Provas/XLV%20OPM%282026-27%29/XLV_1b.pdf) |
+| [第 43 届希腊阿基米德数学奥林匹克](GR-ARCHIMEDES43-LYCEUM-2026.tex) | 2026-02-28 | 4 | 官方题解 | [官方原卷第 2 页](https://hms.gr/wp-content/uploads/2026/02/THEMATA-%CE%91%CE%A1%CE%A7%CE%99%CE%9C%CE%97%CE%94%CE%97_28_02_2026.pdf#page=2) |
+| [第 86 届希腊欧几里得数学竞赛（高中 1 年级）](GR-EUCLID86-LYCEUM-G1-2026.tex) | 2026-01-17 | 4 | 2 道选题解答、官方题解 | [官方原卷第 3 页](https://hms.gr/wp-content/uploads/2026/01/%CE%98%CE%95%CE%9C%CE%91%CE%A4%CE%91_%CE%95%CE%A5%CE%9A%CE%9B%CE%95%CE%99%CE%94%CE%97_17_01_2026.pdf#page=3) |
+| [第 86 届希腊欧几里得数学竞赛（高中 2 年级）](GR-EUCLID86-LYCEUM-G2-2026.tex) | 2026-01-17 | 4 | 1 道选题解答、官方题解 | [官方原卷第 4 页](https://hms.gr/wp-content/uploads/2026/01/%CE%98%CE%95%CE%9C%CE%91%CE%A4%CE%91_%CE%95%CE%A5%CE%9A%CE%9B%CE%95%CE%99%CE%94%CE%97_17_01_2026.pdf#page=4) |
+| [第 86 届希腊欧几里得数学竞赛（高中 3 年级）](GR-EUCLID86-LYCEUM-G3-2026.tex) | 2026-01-17 | 4 | 2 道选题解答、官方题解 | [官方原卷第 5 页](https://hms.gr/wp-content/uploads/2026/01/%CE%98%CE%95%CE%9C%CE%91%CE%A4%CE%91_%CE%95%CE%A5%CE%9A%CE%9B%CE%95%CE%99%CE%94%CE%97_17_01_2026.pdf#page=5) |
+| [第 87 届希腊泰勒斯数学竞赛（高中 1 年级）](GR-THALES87-LYCEUM-G1-2026.tex) | 2026-11-06 | 3 | 1 道选题解答、官方题解 | [官方原卷第 3 页](https://hms.gr/wp-content/uploads/2026/11/%CE%98%CE%91%CE%9B%CE%97%CE%A3_2026_ekfoniseis.pdf#page=3) |
+| [第 87 届希腊泰勒斯数学竞赛（高中 2 年级）](GR-THALES87-LYCEUM-G2-2026.tex) | 2026-11-06 | 3 | 1 道选题解答、官方题解 | [官方原卷第 4 页](https://hms.gr/wp-content/uploads/2026/11/%CE%98%CE%91%CE%9B%CE%97%CE%A3_2026_ekfoniseis.pdf#page=4) |
+| [第 87 届希腊泰勒斯数学竞赛（高中 3 年级）](GR-THALES87-LYCEUM-G3-2026.tex) | 2026-11-06 | 3 | 1 道选题解答、官方题解 | [官方原卷第 5 页](https://hms.gr/wp-content/uploads/2026/11/%CE%98%CE%91%CE%9B%CE%97%CE%A3_2026_ekfoniseis.pdf#page=5) |
+| [2026 年荷兰数学奥林匹克决赛（四年级及以下）](NL-NWO-FINAL-KLAS4-2026.tex) | 2026-09-11 | 5 | 2 道选题解答、官方题解 | [官方原卷](https://wiskundeolympiade.nl/phocadownload/opgaven/finale/2026/ProblemsKlas4.pdf) |
+| [2026 年荷兰数学奥林匹克决赛（5 年级）](NL-NWO-FINAL-KLAS5-2026.tex) | 2026-09-11 | 5 | 2 道选题解答、官方题解 | [官方原卷](https://wiskundeolympiade.nl/phocadownload/opgaven/finale/2026/ProblemsKlas5.pdf) |
+| [2026 年荷兰数学奥林匹克决赛（6 年级）](NL-NWO-FINAL-KLAS6-2026.tex) | 2026-09-11 | 5 | 2 道选题解答、官方题解 | [官方原卷](https://wiskundeolympiade.nl/phocadownload/opgaven/finale/2026/ProblemsKlas6.pdf) |
+| [2026 年荷兰数学奥林匹克第一轮](NL-NWO-ROUND1-2026.tex) | 2026-01-19 至 01-30 | 12 | 3 道选题解答、官方题解 | [官方原卷](https://wiskundeolympiade.nl/phocadownload/opgaven/1e-ronde/2026/Problems.pdf) |
+| [2026 年荷兰数学奥林匹克第二轮](NL-NWO-ROUND2-2026.tex) | 2026-03-13 | 7 | 2 道选题解答、官方题解 | [官方原卷](https://wiskundeolympiade.nl/phocadownload/opgaven/2e-ronde/2026/Problems.pdf) |
+| [第 39 届爱尔兰数学奥林匹克（第一场）](IE-IRMO39-PAPER1-2026.tex) | 2026-01-24 | 5 | 1 道选题解答 | [都柏林大学学院合订本第 84 页](https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf#page=84) |
+| [第 39 届爱尔兰数学奥林匹克（第二场）](IE-IRMO39-PAPER2-2026.tex) | 2026-01-24 | 5 | 1 道选题解答 | [都柏林大学学院合订本第 85 页](https://maths.ucd.ie/~dukes/Irish_Maths_Olympiad_Compendium.pdf#page=85) |
+| [第 18 届比荷卢数学奥林匹克](BXMO18-2026.tex) | 2026-04-24 至 04-26 | 4 | 1 道选题解答 | [官方原卷](https://bxmo.org/problems/bxmo-problems-2026-en.pdf) |
+| [2026 年马达加斯加全国数学奥林匹克](MG-COMIMA-NATIONAL-2026.tex) | 2026 年 | 3 | 1 道选题解答 | [官方原卷](https://www.comima.mg/pdfs/sujets/om-national-2026/epreuve.pdf) |
