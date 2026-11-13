@@ -2,7 +2,7 @@
 
 截至 2026 年 11 月 13 日。按 [G20 的 19 个国家成员](https://www.g20.org.za/about-g20/g20-members/) 建档。每国选一套有代表性的 2026 年高中竞赛或选拔赛。赛季跨年时以所选试卷的实际举行日期为准。欧盟和非盟作为地区组织单列于成员来源，国家覆盖率的分母为 19。
 
-**六批目录覆盖 19/19 国，均有 2026 年高中竞赛中文材料。** 其中 18 国已有对应赛卷的全部题面，印度尼西亚有县市选拔全部 20 道题干，基础部分 10 道选择题的官方选项待收。目录包含 10 份独立工作稿（116 个题位）和 9 国的既有材料。地区赛、选拔赛和决赛的级别见各国条目。本页另收 6 套独立补充卷（38 个题位），并链接 2 套已收国际卷。同卷不同版本只计一次。
+**六批目录覆盖 19/19 国，均有 2026 年高中竞赛中文材料。** 其中 18 国已有对应赛卷的全部题面，印度尼西亚有县市选拔全部 20 道题干，基础部分 10 道选择题的官方选项待收。目录包含 10 份独立工作稿（116 个题位）和 9 国的既有材料。地区赛、选拔赛和决赛的级别见各国条目。本页另收 8 套独立补充卷（74 个题位），另有 2 套已收国际卷及加拿大 COMC 官方中文版链接。同卷不同版本只计一次。
 
 ## 第 1 批 · 南美洲与墨西哥
 
@@ -59,8 +59,11 @@
 |---|---|---|
 | 第 1 批 · 阿根廷 | [第 41 届 OIM 阿根廷代表队选拔，6 题](AR-OIM-SELECT-2026.tex)，8 月 12—13 日 | [OMA 选拔公告](https://www.oma.org.ar/news/news.html) · [OMA 论坛题档](https://www.omaforos.com.ar/archivo.php?id=9905) |
 | 第 1 批 · 阿根廷主办 | [第 41 届 OIM 国际正式赛，6 题](OIM-XLI-2026.tex)，9 月 9—10 日 | [OBM 题库所载葡萄牙语原卷](https://www.obm.org.br/content/uploads/2026/09/prova_ibero_2026.pdf) · [西班牙语题档](https://www.omaforos.com.ar/archivo.php?id=9946) · [官方日程](https://ibero2026.oma.org.ar/es/programa/) |
+| 第 1 批 · 阿根廷、巴西参赛 | [第 37 届南锥体国家数学奥赛，6 题](CONO-SUR-XXXVII-2026.tex)，8 月 5—6 日，每天 3 题 | [OBM 题库所载葡萄牙语原卷](https://www.obm.org.br/content/uploads/2026/08/Prova_Cone_Sul_2026.pdf) · [OMA 西班牙语题档](https://www.omaforos.com.ar/archivo.php?id=9884) |
+| 第 2 批 · 加拿大 | [加拿大开放数学挑战赛 COMC 官方中文版，12 道大题](https://cms.math.ca/wp-content/uploads/2026/11/COMC-2026-Problems-zh.pdf)，10 月 29—30 日 | [加拿大数学会赛事页](https://cms.math.ca/competitions/comc/comc2026/) · [英文原卷](https://cms.math.ca/wp-content/uploads/2026/11/COMC-2026-Problems-en.pdf) |
 | 第 3 批 · 韩国 | [第 39 届 KMO 最终试，6 题](KR-KMO-FINAL-2026.tex)，3 月 28—29 日 | [韩国数学会历年题库](https://www.kmo.or.kr/kmo/sub07.html) · [第一日](https://www.kms.or.kr/file/fileboard/3068357271_6070d09f_2026_KMOECB59CECA285EC8B9CED9798_day1.pdf) · [第二日](https://www.kms.or.kr/file/fileboard//3068357271_de79de06_2026_KMOECB59CECA285EC8B9CED9798_day2.pdf) |
 | 第 3 批 · 日本 | [第 36 届 JMO 代表选拔集训，12 题](JP-JMO-SELECTION-CAMP-2026.tex)，3 月 21—24 日 | [日本数学奥林匹克财团四日原卷](https://www.imojp.org/archive/mo2026/selection_camp/problems/2026.pdf)，每日 3 题 |
+| 第 4 批 · 印度 | [IOQM 资格赛英语 M1 卷，30 题](IN-IOQM-M1-2026.tex)，9 月 6 日。第 24 题保留原题及暂定给分说明。 | [主办方发布页](https://www.mtai.org.in/ioqm-2026/) · [官方 M1 卷](https://drive.google.com/file/d/1hsMur26mwpHcZeEv82KyBhsvo_HLbR7i/view) · [暂定答案表公开副本](https://studydesk.fun/news/downloads/ioqm-2026/ioqm-2026-provisional-answer-key.pdf) |
 | 第 5 批 · 英国 | [UKMOG 女子数学奥赛，5 道大题](GB-UKMOG-2026.tex)，9 月 22 日 | [UKMT 原卷](https://bmos.ukmt.org.uk/home/ukmog-2026.pdf) · [官方解答与评分报告](https://bmos.ukmt.org.uk/home/ukmog-2026-solutions.pdf) |
 | 第 5 批 · 法国 | [全国高中数学奥赛统一卷，3 道大题](FR-ONM-NATIONAL-EUROPE-2026.tex)，3 月 18 日 | [斯特拉斯堡学区所载原卷](https://pedagogie.ac-strasbourg.fr/fileadmin/pedagogie/mathematiques/Competitions/Olympiades/Palmares-Sujets-Corriges/2026_Olympiades_Nat_Europe_.pdf)，含第 1 题通用部分及第 2、3 题两种分流，考生各作答两题 |
 
@@ -76,6 +79,8 @@
 
 ## 统计口径
 
-六批主目录的 10 份独立 TeX 共 116 个题位，其中俄罗斯 8 题复用旧混合稿，重新核源并按官方题号成卷。另有 6 份补充 TeX、38 个题位，目录内合计 16 份独立 TeX、154 个题位。法国全国统一卷及英国 UKMOG 各按原卷大题计数。既有合订稿的链接不增加独立 TeX 或题位统计。G20 目录按国家覆盖统计，国际项目严格认证按赛卷统计。除有明确许可的材料外，中文学习稿的公开再版许可仍待核实。
+六批主目录的 10 份独立 TeX 共 116 个题位，其中俄罗斯 8 题复用旧混合稿，重新核源并按官方题号成卷。另有 8 份补充 TeX、74 个题位，目录内合计 18 份独立 TeX、190 个题位。法国全国统一卷及英国 UKMOG 各按原卷大题计数。既有合订稿和 COMC 官方中文版的链接不增加独立 TeX 或题位统计。G20 目录按国家覆盖统计，国际项目严格认证按赛卷统计。除有明确许可的材料外，中文学习稿的公开再版许可仍待核实。
 
 阿根廷、韩国、印度尼西亚和澳大利亚四份 TeX 均经两遍 XeLaTeX 构建与 PDF 逐页检查。韩国 A 卷的 20 个答案、题 2 图和题 9 交点定义均据官方题纸核对。
+
+南锥体奥赛按 OBM 葡萄牙语原卷核对两天共 6 题。IOQM 按主办方所发英语 M1 原卷核对 30 道题及 2／3／5 分分档，第 8、19、30 题补绘 TikZ 图。两份 TeX 均经 XeLaTeX 编译及分页检查。
