@@ -1,0 +1,78 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,array,enumitem,tikz,xcolor,hyperref,needspace}
+\usetikzlibrary{calc,intersections,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\ctexset{subsection={beforeskip=1.4ex,afterskip=.6ex}}
+\newcommand{\problem}[2]{\Needspace{4\baselineskip}\subsection*{第 #1 题\quad #2}}
+\definecolor{navy}{HTML}{17465A}
+\definecolor{muted}{HTML}{586777}
+\begin{document}
+\begin{center}
+ {\Large\sffamily\bfseries 2026 年意大利数学奥赛全国个人决赛}\par\medskip
+ {\small 第 42 届\quad 切塞纳蒂科\quad 5 月 8 日\quad 6 道题，每题 7 分}
+\end{center}
+\href{https://olimpiadi.dm.unibo.it/2026/04/28/cesenatico-2026-informazioni-utili/}{主办方发布页}
+\quad\href{https://olimpiadi.dm.unibo.it/wp-content/uploads/2026/05/Soluzioni2026.pdf}{意大利语题面及官方题解}\quad\href{https://olimpiadi.dm.unibo.it/wp-content/uploads/2026/05/MS_Cesenatico2026.pdf}{官方评分细则}
+
+中文学习稿，依原卷独立重述数学条件。原题权利归相应主办方或作者。
+
+\problem{1}{无找零售货机}
+某种货币仅有面值 $3$、$5$、$7$ 的硬币。一人凭手中的硬币，若购买售价为 $29$ 的商品，最少只能投入 $32$（售货机不找零）。现在有售价 $24$ 的商品，问用她现有的这些硬币购买时，最少须投入多少？
+\problem{2}{圆锥与球}
+一个高为 $10\,\mathrm{cm}$ 的空心正圆锥内放入一球，球心 $O$ 位于圆锥的轴线上，球在圆锥底面的圆周处与圆锥侧面相切。记圆锥顶点为 $V$，线段 $VO$ 与球面在靠近 $V$ 的位置交于 $K$。证明 $VK>5\,\mathrm{cm}$。
+\begin{center}
+\begin{tikzpicture}[scale=.69]
+ \coordinate (V) at (0,0); \coordinate (H) at (0,3);
+ \coordinate (A) at (-1.5,3); \coordinate (B) at (1.5,3);
+ \coordinate (O) at (0,3.75); \coordinate (K) at (0,{3.75-sqrt(45)/4});
+ \draw (O) circle[radius={sqrt(45)/4}];
+ \draw[thick] (A)--(V)--(B);
+ \draw[dashed] (A)--(B) (V)--(O);
+ \foreach \pt/\pos in {V/below,O/above,K/right}
+  \fill (\pt) circle[radius=1.25pt] node[\pos] {$\pt$};
+\end{tikzpicture}
+\end{center}
+
+\problem{3}{极端素因子}
+设 $n,m$ 为正整数且 $n>m$。分别求出满足下述条件的所有有序对 $(n,m)$：
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item 存在正整数 $a$，使 $n+a$ 与 $m+a$ 的\textbf{最小素因子相同}；
+\item 存在正整数 $a$，使 $n+a$ 的\textbf{最小素因子}等于 $m+a$ 的\textbf{最大素因子}。
+\end{enumerate}
+\problem{4}{三角形中的垂线}
+三角形 $ABC$ 满足 $AC>AB$。其外接圆上，不含点 $A$ 的弧 $BC$ 的中点是 $D$。过 $B$ 作 $AD$ 的垂线，过 $C$ 作 $AD$ 的平行线，两直线交于 $E$。再过 $E$ 作 $AB$ 的平行线，与直线 $AC$ 交于 $F$。证明 $\angle AFD=90^\circ$。
+\begin{center}
+\begin{tikzpicture}[scale=.7]
+ \coordinate (A) at (0,0); \coordinate (B) at (2.4,1.8);
+ \coordinate (C) at (4,-3); \coordinate (D) at (5,0);
+ \coordinate (E) at (2.4,-3); \coordinate (F) at ({16/5},{-12/5});
+ \draw[gray] ({5/2},{-5/6}) circle[radius={sqrt((5/2)^2+(5/6)^2)}];
+ \draw[thick] (A)--(B)--(C)--cycle;
+ \draw (A)--(D)--(F) (B)--(E)--(C) (E)--(F);
+ \foreach \pt/\pos in {A/left,B/above,C/right,D/above,E/below,F/below left}
+  \fill (\pt) circle[radius=1.2pt] node[\pos] {$\pt$};
+\end{tikzpicture}
+\end{center}
+
+\problem{5}{限制差值的整数集}
+若正整数集合 $S$ 中任意两个不同元素之差的绝对值都不在 $\{5,10,12,17\}$ 中，就称 $S$ 为\textbf{间隔集合}。例如 $\{1,2,3,10,30\}$ 合格，而 $\{1,2,3,11\}$ 不合格。求 $\{1,2,\ldots,2026\}$ 的间隔子集最大可能有多少个元素。
+\problem{6}{九人队列}
+九人按固定先后次序排成一列，起初任意相邻两人间隔恰为 $1$ 米。每次鼓声响起时，依次执行如下过程：
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item 第 $1$ 人向前移动 $1$ 米；
+\item 然后依次轮到第 $2,3,\ldots,8$ 人，每人移动到其前一人\textbf{当前的位置}与后一人\textbf{当前的位置}的中点；
+\item 最后，第 $9$ 人移动到第 $8$ 人身后恰好 $1$ 米处。
+\end{enumerate}
+问：鼓声次数足够多以后，整列队伍的总长度是否会超过 $42$ 米？需说明理由。
+
+\subsection*{参考结论}
+第 1 题为 $25$。第 3(a) 题要求 $n,m$ 同奇偶，第 3(b) 题要求 $n-m\ge2$。第 5 题为 $646$。第 6 题不会超过 $42$ 米，每轮移动全部结束时队列长度至多为 $36$ 米。
+
+\end{document}

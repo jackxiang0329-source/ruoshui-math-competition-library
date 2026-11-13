@@ -1,0 +1,281 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,array,enumitem,tikz,xcolor,hyperref,needspace}
+\usetikzlibrary{calc,intersections,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\ctexset{subsection={beforeskip=1.4ex,afterskip=.6ex}}
+\newcommand{\problem}[2]{\Needspace{4\baselineskip}\subsection*{第 #1 题\quad #2}}
+\definecolor{navy}{HTML}{17465A}
+\definecolor{muted}{HTML}{586777}
+\begin{document}
+\begin{center}
+ {\Large\sffamily\bfseries 2026 年意大利数学奥赛混合团体全国决赛}\par\medskip
+ {\small 第 27 届\quad 切塞纳蒂科\quad 5 月 9 日\quad 120 分钟\quad 21 题}
+\end{center}
+\href{https://olimpiadi.dm.unibo.it/2026/04/28/cesenatico-2026-informazioni-utili/}{主办方发布页}
+\quad\href{https://olimpiadi.dm.unibo.it/wp-content/uploads/2026/05/Fgas26_ITA_tracce_soluzioni.pdf}{意大利语题面及官方题解}\quad\href{https://olimpiadi.dm.unibo.it/wp-content/uploads/2026/05/finale2026.pdf}{比赛发布版}
+
+中文学习稿，依原卷独立重述数学条件。原题权利归相应主办方或作者。
+
+每题填四位数字，不足四位补前导零。除非题目另有说明，非整数结果取整数部分。所求值为负数或题目无解时填 $0000$，超过 $9999$ 时填写整数部分的末四位。比赛开始后 $10$ 分钟内选定加倍计分题，逾时默认第 $1$ 题。有关题意的提问须在开赛后 $30$ 分钟内提出。
+
+可用近似值
+\[
+ \sqrt2\approx1.4142,\quad \sqrt3\approx1.7321,\quad
+ \sqrt5\approx2.2361,\quad \sqrt7\approx2.6458,\quad \pi\approx3.1416.
+\]
+
+\problem{1}{圆桌上的维京人}
+$1000$ 人围坐在一张圆桌旁。每人要么总说真话，要么总说假话。每个人都作出同一个陈述：\emph{“我左边紧邻的两个人以及右边紧邻的两个人，这四人之中，说真话的人数为偶数。”}\par
+求这 $1000$ 人中，总说真话者的\textbf{最少可能人数}。
+
+\problem{2}{最小正整数参数}
+求最小的正整数 $k$，使得存在正整数 $t$ 满足不等式
+\[
+  (k+1-t)t\geq 3\left(\frac{k(k+1)}2+t\right).
+\]
+若不存在这样的 $k$，按统一答题规则处理。
+
+\problem{3}{圆与切线的长度}
+给定线段 $AB$，其长度为 $108\,\mathrm{cm}$。以 $B$ 为圆心、$72\,\mathrm{cm}$ 为半径作圆 $\Gamma$，圆与线段 $AB$ 交于点 $K$。从 $A$ 向 $\Gamma$ 作一条切线，切点为 $P$。将点 $K$ 正交投影到直线 $AP$ 上，所得垂足记为 $Q$。直线 $QK$ 除 $K$ 外与圆 $\Gamma$ 的另一个交点为 $X$。\par
+求 $QX$ 的长度（单位：厘米）。
+\begin{center}
+\begin{tikzpicture}[scale=.58, every node/.style={font=\small}]
+ \coordinate (B) at (0,0); \coordinate (A) at (6,0);
+ \coordinate (K) at (4,0); \coordinate (P) at ({8/3},{-4*sqrt(5)/3});
+ \coordinate (Q) at ({44/9},{-4*sqrt(5)/9}); \coordinate (X) at ({4/9},{16*sqrt(5)/9});
+ \draw[thick] (B) circle (4);
+ \draw[thick] (B)--(A)--(P)--cycle;
+ \draw[thick] (X)--(Q);
+ \fill (B) circle(2pt) node[above left] {$B$};
+ \fill (A) circle(2pt) node[right] {$A$};
+ \fill (K) circle(2pt) node[above right] {$K$};
+ \fill (P) circle(2pt) node[below] {$P$};
+ \fill (Q) circle(2pt) node[right] {$Q$};
+ \fill (X) circle(2pt) node[above] {$X$};
+ \node at (-3.2,2.1) {$\Gamma$};
+\end{tikzpicture}
+\end{center}
+
+\problem{4}{梯形两底中点的距离}
+梯形 $ABCD$ 满足 $AB\parallel CD$，且 $CD$ 为较长的底边，
+\[
+AB=20\,\mathrm{dm},\qquad CD=80\,\mathrm{dm},\qquad
+\angle BCD=55^\circ,\qquad \angle CDA=35^\circ.
+\]
+分别取 $M,N$ 为 $AB,CD$ 的中点，求线段 $MN$ 的长度（单位：分米）。
+\begin{center}
+\begin{tikzpicture}[scale=.075, every node/.style={font=\normalsize}]
+ \coordinate (C) at (0,0); \coordinate (D) at (80,0);
+ \coordinate (E) at (26.319,37.588); \coordinate (B) at (19.739,28.191);
+ \coordinate (A) at (39.739,28.191); \coordinate (M) at (29.739,28.191); \coordinate (N) at (40,0);
+ \fill[navy!6] (C)--(D)--(A)--(B)--cycle;
+ \draw[thick] (C)--(D)--(A)--(B)--cycle;
+ \draw[dashed,muted] (B)--(E)--(A);
+ \draw[thick,navy] (M)--(N);
+ \foreach \p/\pos in {C/below left,D/below right,A/right,B/left,M/above,N/below,E/above} {
+ \fill (\p) circle(1.4pt) node[\pos] {$\p$};}
+ \node[scale=.8] at (12,3.6) {$55^\circ$}; \node[scale=.8] at (68,3.6) {$35^\circ$};
+\end{tikzpicture}
+\end{center}
+
+\problem{5}{九个数字组成的三个自整除数}
+称一个正整数为\textbf{自整除数}，若该数能被其十进制表示中出现的\emph{每一个数字}整除。现在把数字 $1,2,\ldots,9$ 各使用\textbf{恰好一次}，组成三个三位数，要求这三个数都为自整除数。\par
+在所有满足条件的三元组中，令三个数的和的最大值为 $S$、最小值为 $s$。求 $S+s$。
+
+\problem{6}{阶乘与指数丢番图方程}
+求出所有满足
+\[
+4m!+1=2^n+3^n
+\]
+的\textbf{非负整数}有序对 $(m,n)$。设全部解的第一坐标之和为 $a$，第二坐标之和为 $b$，即
+\[
+(a,b)=\sum_{(m,n)\text{为方程的解}}(m,n).
+\]
+求乘积 $ab$。这里约定 $0!=1$。
+
+\problem{7}{数字和与相邻年份}
+令 $s(x)$ 表示非负整数 $x$ 的十进制数位和。在 $2000$ 年至 $2999$ 年（包含两端）之间，考虑所有满足
+\[
+s(y)=2s(y+1)
+\]
+的年份 $y$。求其中最早和最晚两个年份的数值之和。
+
+\problem{8}{具有共同实根的两个二次多项式}
+有两个实系数多项式
+\[
+p(x)=x^2+ax+1,\qquad q(x)=x^2+x+a,
+\]
+其中两个出现的 $a$ 是\textbf{同一个实数}。已知 $p,q$ 至少有一个\textbf{公共实根}。求 $[q(0)]^2$ 的\textbf{最大可能值}。
+
+\problem{9}{系数和根都不超过一位的三次多项式}
+问有多少个\textbf{互不相同}的首一整系数三次多项式
+\[
+f(x)=x^3+ux^2+vx+w,
+\]
+满足下列条件：
+\begin{enumerate}[label=(\arabic*)]
+\item 其三个根（\textbf{按重数计算}）都是整数，且每个根都在 $-9$ 到 $9$ 之间；
+\item $u,v,w$ 都是 $-9$ 到 $9$ 之间的整数。
+\end{enumerate}
+求这样的多项式的总数。\textbf{允许负整数和零，也允许重根}。
+
+\problem{10}{按步数增长的水平或竖直飞行}
+从平面直角坐标系的原点 $(0,0)$ 出发，依次进行第 $1,2,3,\ldots$ 次移动。第 $k$ 次移动的长度\textbf{恰为 $k$ 个单位}，方向只能是\textbf{向右}或\textbf{向上}，且每次均沿某一坐标轴平行方向移动，不能斜行。移动起止点的坐标均为整数。\par
+有 $1501$ 个目标点，其坐标分别为
+\[
+(n,n),\qquad n=1500,1501,\ldots,3000.
+\]
+问其中有多少个目标点可以在若干次上述移动之后恰好到达？
+
+\problem{11}{折叠正方形纸张的可见黑色面积}
+一张正方形纸 $ABCD$ 的边长为 $1\,\mathrm{dm}$，上表面为\textbf{白色}，下表面为\textbf{黑色}。在 $AB,BC,CD,DA$ 上分别取点 $E,F,G,H$，满足
+\[
+AE=BF=CG=DH=\frac13\,\mathrm{dm}.
+\]
+保持纸张中心不动，沿 $HE$ 将顶点 $A$ 向内翻折，再分别沿 $EF,FG,GH$ 将顶点 $B,C,D$ 向内翻折（每次相应顶点均折入原正方形内部）。问最终从\textbf{正上方}看到的黑色纸面面积有多少\textbf{平方毫米}？
+\begin{center}
+\begin{tikzpicture}[scale=4.2, every node/.style={font=\scriptsize}]
+ \coordinate (A) at (0,1);\coordinate (B) at (1,1);\coordinate (C) at (1,0);\coordinate (D) at (0,0);
+ \coordinate (E) at (.3333,1);\coordinate (F) at (1,.6667);\coordinate (G) at (.6667,0);\coordinate (H) at (0,.3333);
+ \coordinate (Ap) at (.5333,.7333);\coordinate (Bp) at (.7333,.4667);
+ \coordinate (Cp) at (.4667,.2667);\coordinate (Dp) at (.2667,.5333);
+ \fill[navy!9] (H)--(E)--(Ap)--cycle;
+ \fill[navy!9] (E)--(F)--(Bp)--cycle;
+ \fill[navy!9] (F)--(G)--(Cp)--cycle;
+ \fill[navy!9] (G)--(H)--(Dp)--cycle;
+ \draw[thick] (A)--(B)--(C)--(D)--cycle;
+ \draw[thick] (H)--(E)--(F)--(G)--cycle;
+ \draw[navy,thick] (H)--(Ap)--(E) (E)--(Bp)--(F) (F)--(Cp)--(G) (G)--(Dp)--(H);
+ \draw[dashed,muted] (A)--(E) (A)--(H) (B)--(E) (B)--(F) (C)--(F) (C)--(G) (D)--(G) (D)--(H);
+ \foreach \p/\pos in {A/above left,B/above right,C/below right,D/below left,E/above,F/right,G/below,H/left}
+ {\fill (\p) circle(.35pt) node[\pos] {$\p$};}
+ \fill (Ap) circle(.35pt) node[above] {$A'$};
+ \fill (Bp) circle(.35pt) node[right] {$B'$};
+ \fill (Cp) circle(.35pt) node[below] {$C'$};
+ \fill (Dp) circle(.35pt) node[left] {$D'$};
+ \node at (.15,1.10) {$\frac13$};\node at (1.09,.82) {$\frac13$};\node at (.85,-.10) {$\frac13$};\node at (-.10,.18) {$\frac13$};
+\end{tikzpicture}
+\end{center}
+
+\problem{12}{九艘船的队列排列}
+将编号 $1,2,\ldots,9$ 的九艘船排成一列。要求：每艘编号能被 $3$ 整除的船，其\textbf{正前方紧挨着}的那艘船的编号必须比它小。
+\par
+求满足条件的船只排列总数。这里“正前方”指队列中\textbf{紧前一个位置}，而不是前方任意位置。
+
+\problem{13}{五局赛制的得分记录}
+两队进行 $5$ 局比赛。每局放出 $5$ 只羊，全部由两队分别捕获；捕获羊数较多的一队取得该局的 $1$ 分。五局结束后，获得局分较多的队伍赢得比赛。
+\par
+已知 N 队最终\textbf{赢得比赛}，但 M 队在五局中捕获的\textbf{羊的总数反而更多}。每局两队捕获的羊数都要分别记入记录表，且五局的\textbf{先后顺序有区别}。
+\par
+问满足上述条件的五局比赛完整记录表共有多少种？
+
+\problem{14}{三名工作人员的接待分配}
+现有依次编号 $1,2,\ldots,25$ 的 $25$ 位居民，以及 $A,B,C$ 三名工作人员。每位居民必须由三人中的\textbf{至少一人、至多两人}接待。某种接待方案须同时满足：
+\begin{enumerate}[label=(\arabic*)]
+\item $A,B,C$ 各自接待的居民人数均为\textbf{偶数}；
+\item 对任一工作人员，其所接待居民的编号集合与该集合在 $\{1,\ldots,25\}$ 中的\textbf{补集}之中，\textbf{至少有一个是由一段非空的连续整数构成}；
+\item 任取两名不同的工作人员，两人\textbf{共同接待}的居民人数均为\textbf{奇数}。
+\end{enumerate}
+求符合条件的不同接待分配方案总数。$A,B,C$ 是\textbf{三个不同的人}，各人的接待对象须分别计入。
+
+\problem{15}{只能进行二元运算的计算器}
+给定六个输入数 $a,b,c,x,y,z$，使用一台仅能对两个已输入的数执行\textbf{加法、减法或乘法}的计算器，最终要求同时计算出
+\[
+P=2ay+2bx+2cy+2bz,\qquad Q=az+bz+cz+cy+cx.
+\]
+计算器每次执行一项运算；\textbf{加法或减法各耗费 $4$ 个能量单位}，\textbf{乘法耗费 $23$ 个能量单位}。此前得到的任何中间计算结果都可以\textbf{保存并重复使用}，无需再次计算。
+\par
+求为算出上述\textbf{两个表达式的值}所需的能量单位总数的\textbf{最小值}。
+
+\problem{16}{整数格点的最大着色数}
+给平面上的\textbf{所有整数坐标点} $(u,v)\in\mathbb Z^2$ 着色，使任意两个欧氏距离\textbf{恰为}
+\[
+N=6767\times 7676
+\]
+的整数格点必须具有\textbf{相同颜色}。
+\par
+在这一条件下，整个整数格点平面\textbf{至多能使用多少种不同的颜色}？
+
+\problem{17}{圆台在斜射阳光下的影子}
+一个正圆台的高为 $6\sqrt2\,\mathrm m$，\textbf{下底面半径}为 $7\sqrt3\,\mathrm m$，\textbf{上底面半径}为 $\sqrt3\,\mathrm m$。圆台的轴线\textbf{垂直}于水平地面，且其\textbf{上底面距地面 $180\,\mathrm{dm}$}，整个圆台均悬在空中。
+\par
+设太阳光线互相平行，并与水平地面成 $30^\circ$ 角。求圆台在水平地面上的\textbf{阴影面积}，单位为平方米。
+\begin{center}
+\begin{tikzpicture}[scale=.18,>=stealth]
+ \pgfmathsetmacro{\bottomheight}{18-6*sqrt(2)}
+ \pgfmathsetmacro{\largerad}{7*sqrt(3)}
+ \pgfmathsetmacro{\smallrad}{sqrt(3)}
+ \draw[thick] (-15,0)--(34,0) node[right]{地面};
+ \draw[fill=navy!8] (-\largerad,\bottomheight)--(\largerad,\bottomheight)
+   --(\smallrad,18)--(-\smallrad,18)--cycle;
+ \draw[dashed,muted] (0,0)--(0,20);
+ \draw[orange!85!black,->,thick] (-\smallrad,18)--++(-30:36);
+ \draw[orange!85!black,->,thick] (\largerad,\bottomheight)--++(-30:{2*\bottomheight});
+ \draw[<->] (-14,\bottomheight)--(-14,18) node[midway,left] {$6\sqrt2$ m};
+ \node[above] at (0,20) {$r=\sqrt3$ m};
+ \node[below left] at (-2,\bottomheight) {$R=7\sqrt3$ m};
+ \draw ({17*sqrt(3)-5},0) arc[start angle=180,end angle=150,radius=5];
+ \node at (22,3) {$30^\circ$};
+\end{tikzpicture}
+\end{center}
+
+\problem{18}{十五次多项式根的十六次幂和}
+考虑多项式
+\[
+\begin{aligned}
+p(x)={}&x^{15}-2x^{14}+2x^{13}-x^{12}+x^{11}-2x^{10}+2x^9-x^8\\
+       &+x^7-2x^6+2x^5-x^4+x^3-2x^2+2x-1.
+\end{aligned}
+\]
+求 $p(x)$ 的\textbf{全部复根}（包括实根，并按重数计）的\textbf{十六次幂之和}。
+
+\problem{19}{按照依赖顺序铺满 $6\times10$ 方格}
+有一个由 $6$ 行、$10$ 列单位正方形构成的矩形网格。准备若干\textbf{三连方块}，每块由三个共边相连的单位方格组成，形状只能为\textbf{直条形}或\textbf{直角形}，允许旋转但不得改变其形状：
+\begin{center}
+\begin{tikzpicture}[scale=.46]
+ \foreach \x in {0,1,2} {\fill[navy!15] (\x,0) rectangle +(1,1);\draw (\x,0) rectangle +(1,1);}
+ \foreach \x/\y in {5/0,6/0,5/1} {\fill[navy!15] (\x,\y) rectangle +(1,1);\draw (\x,\y) rectangle +(1,1);}
+ \node at (1.5,-.6){\small 直条形};\node at (6,-.6){\small 直角形};
+\end{tikzpicture}
+\end{center}
+从矩形\textbf{左下角}开始，每次放置一块，要求块与块\textbf{不重叠}并恰好覆盖全部 $60$ 个单位方格。每次放置新块时，对于其覆盖的\textbf{每一个}方格：如果该方格存在下邻格或左邻格，那么这些邻格必须已经被\textbf{先前放置的方块}覆盖，或者是\textbf{本次放置的同一块}覆盖。
+\par
+计入\textbf{方块的放置先后顺序}，求合法覆盖方法数 $T$。\textbf{最终并不直接填写 $T$}，而应对 $T$ 进行素因数分解，将其\textbf{全部素因子按重数相加}，把该和作为本题所求值。例如若 $T=12=2^2\cdot3$，所求值为 $2+2+3=7$。
+
+\problem{20}{三角形、两外接圆与重心的面积}
+在三角形 $ABC$ 中，$AC>AB$，并且
+\[
+\angle ABC=\angle BCA+30^\circ.
+\]
+设 $N$ 为 $BC$ 的中点，$Z$ 为 $A$ 关于 $N$ 的\textbf{中心对称点}；令 $\omega$ 为三角形 $BCZ$ 的外接圆。直线 $AB$ 与 $\omega$ 除 $B$ 以外的另一交点为 $P$；直线 $AC$ 与 $\omega$ 除 $C$ 以外的另一交点为 $Q$。设 $X$ 为圆 $\omega$ 的圆心，$Y$ 为三角形 $APQ$ 的外心，$M$ 为 $AX$ 的中点，$G$ 为三角形 $ABC$ 的重心。
+\par
+已知 $XB=488\,\mathrm{km}$，$YP=423\,\mathrm{km}$。求\textbf{三角形 $AGM$ 的面积}，单位为平方千米。
+
+\problem{21}{具有相同约数个数的四个连续整数}
+求出四个\textbf{连续正整数} $n,n+1,n+2,n+3$，使它们的\textbf{正约数个数全部相同}。在所有这样的四元组中，求这四个整数之和
+\[
+n+(n+1)+(n+2)+(n+3)
+\]
+的\textbf{最小可能值}。
+
+\subsection*{官方答案}
+\begin{center}
+\begin{tabular}{l|*{7}{c}}
+ 题号 & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+ 填答 & \texttt{0200} & \texttt{0000} & \texttt{0120} & \texttt{0030} & \texttt{2754} & \texttt{0030} & \texttt{4568}\\\hline
+ 题号 & 8 & 9 & 10 & 11 & 12 & 13 & 14\\
+ 填答 & \texttt{0004} & \texttt{0122} & \texttt{0016} & \texttt{4444} & \texttt{4560} & \texttt{0515} & \texttt{8400}\\\hline
+ 题号 & 15 & 16 & 17 & 18 & 19 & 20 & 21\\
+ 填答 & \texttt{0109} & \texttt{8464} & \texttt{0492} & \texttt{0012} & \texttt{0103} & \texttt{8601} & \texttt{0974}\\
+\end{tabular}
+\end{center}
+\noindent\textbf{题解勘误。}第 17 题题解的十进制近似值误印为 $482.72\ldots$。按题解给出的精确式 $111\pi+144$ 计算约为 $492.72$，与答案表 \texttt{0492} 一致。第 18 题题解将 $x^2-x+1$ 的根误称为三次单位根。实际有 $z^3=-1$、$z^{16}=z^4=-z$，这两根的十六次幂之和仍为 $-1$，官方填答 \texttt{0012} 正确。
+
+\end{document}
