@@ -2,7 +2,7 @@
 
 截至 2026 年 11 月 13 日。按 [G20 的 19 个国家成员](https://www.g20.org.za/about-g20/g20-members/) 建档。每国选一套有代表性的 2026 年高中竞赛或选拔赛。赛季跨年时以所选试卷的实际举行日期为准。欧盟和非盟作为地区组织单列于成员来源，国家覆盖率的分母为 19。
 
-**六批目录覆盖 19/19 国，均有 2026 年高中竞赛中文材料。** 19 国均已有至少一份覆盖全卷题号的中文题面。印度尼西亚的省级选拔和全国半决赛题面据赛后整理，县市选拔基础部分的 10 道选择题仍待官方选项。目录包含 10 份独立工作稿（116 个题位）和 9 国的既有材料。地区赛、选拔赛和决赛的级别见各国条目。本页另收 52 份独立补充 TeX（559 个题位），另有已收国际卷、墨西哥 OMM 邀请赛及加拿大 COMC 官方中文版链接。同卷不同版本只计一次。
+**六批目录覆盖 19/19 国，均有 2026 年高中竞赛中文材料。** 19 国均已有至少一份覆盖全卷题号的中文题面。印度尼西亚的省级选拔和全国半决赛题面据赛后整理，县市选拔基础部分的 10 道选择题仍待官方选项。目录包含 10 份独立工作稿（116 个题位）和 9 国的既有材料。地区赛、选拔赛和决赛的级别见各国条目。本页另收 56 份独立补充 TeX（601 个题位），另有已收国际卷、墨西哥 OMM 邀请赛及加拿大 COMC 官方中文版链接。同卷不同版本只计一次。
 
 ## 第 1 批 · 南美洲与墨西哥
 
@@ -97,9 +97,12 @@
 | 第 5 批 · 意大利 | [第 11 届高一组全国赛，18 题](IT-ODMAT-CLASSI-PRIME-2026.tex)，1 月 26 日。采用第 1 卷题序及全部选项，重绘两幅原卷图，附官方答案。 | [主办方发布页](https://olimpiadi.dm.unibo.it/2026/01/27/gara-delle-prime-2026/) · [官方原卷](https://olimpiadi.dm.unibo.it/wp-content/uploads/2026/01/Testo-gara-prime-2026.pdf) · [官方题解](https://olimpiadi.dm.unibo.it/wp-content/uploads/2026/01/Soluzioni-gara-prime-2026.pdf) |
 | 第 5 批 · 意大利 | [混合团体地区赛，21 题](IT-ODMAT-TEAM-LOCAL-2026.tex)，3 月 6 日。合并此前三份稿件中分散的 14 题，补齐第 14—19、21 题，附官方四位答案。 | [主办方发布页](https://olimpiadi.dm.unibo.it/2026/03/07/gara-a-squadre-2026-fase-locale/) · [官方原题及题解](https://olimpiadi.dm.unibo.it/wp-content/uploads/2026/03/gmsm_26.pdf) |
 | 第 5 批 · 意大利 | [数学奥赛二月地区选拔，17 题](IT-ODMAT-DISTRETTUALE-2026.tex)，2 月 11 日。保留 12 道单选、2 道填空和 3 道证明题，附官方答案链接及前 14 题答案。 | [主办方题库](https://olimpiadi.dm.unibo.it/le-gare/gare-distrettuali/) · [含原卷与评分的官方题解册](https://olimpiadi.dm.unibo.it/wp-content/uploads/2026/03/Soluzioni2026.pdf) |
+| 第 5 批 · 意大利 | [全国团体半决赛 A/B 组，16 题](IT-ODMAT-TEAM-SEMIFINAL-AB-2026.tex)，5 月 8 日，切塞纳蒂科。保留两道星号题及四位填答规则，附官方答案。C/D 组见[既有合订稿的团体半决赛分卷](../library-restored/2026_Italy_Individual_Semifinal_2papers_22q.tex)，本轮据原卷补正第 10 题落子条件与第 13 题最少天数。 | [主办方发布页](https://olimpiadi.dm.unibo.it/2026/04/28/cesenatico-2026-informazioni-utili/) · [A/B 组题面及官方题解](https://olimpiadi.dm.unibo.it/wp-content/uploads/2026/05/ABgas26_ITA_tracce_soluzioni.pdf) |
 | 第 5 批 · 意大利 | [第九届女子团体全国决赛，21 题](IT-ODMAT-TEAM-WOMEN-FINAL-2026.tex)，5 月 9 日，切塞纳蒂科。保留四位填答规则，附官方答案。 | [主办方发布页](https://olimpiadi.dm.unibo.it/2026/04/28/cesenatico-2026-informazioni-utili/) · [意大利语原卷](https://olimpiadi.dm.unibo.it/wp-content/uploads/2026/05/finale2026F.pdf) · [官方题解](https://www.fairmath.it/public/2026/cesenatico/soluzionifinale2026F.pdf) |
 | 第 6 批 · 南非参赛 | [第 33 届泛非数学奥赛 PAMO，6 题](PAMO-XXXIII-2026.tex)，科特迪瓦亚穆苏克罗，6 月 30 日—7 月 1 日。 | [主办方两日题面](https://www.pamoofficial.org/problems/#pamo-2026) · [南非数学基金会赛事记录](https://samf.ac.za/en/pan-african-mathematics-olympiad) |
 | 第 6 批 · 南非 | [开普敦大学数学竞赛十二年级，30 题](ZA-UCT-G12-2026.tex)，4 月 23 日。附原卷数字选项、官方答案和五幅重绘题图。 | [主办方年鉴入口](https://www.uctmathscompetition.org.za/trainingmaterials) · [2026 年鉴，印刷页 45—54](https://drive.google.com/file/d/118ssMBrhsyyEmVT1Q47UdcFqwJA349HC/view) |
+| 第 6 批 · 俄罗斯 | [第 52 届全俄奥赛九年级决赛，8 题](RU-VSOS-FINAL-G09-2026.tex) · [十年级决赛，8 题](RU-VSOS-FINAL-G10-2026.tex)。按原卷分日、分年级，重新核对旧混合稿。九年级 9.4 与十一年级 11.3、十年级 10.1 与十一年级 11.1、九年级 9.8 与十年级 10.8 为同题。 | [第一天官方题卷](https://olympiads.mccme.ru/vmo/2026/final/day1.pdf) · [第二天官方题卷](https://olympiads.mccme.ru/vmo/2026/final/day2.pdf) · [莫斯科决赛赛程与题卷](https://vos.olimpiada.ru/team/results) |
+| 第 6 批 · 俄罗斯 | [第 52 届全俄奥赛十一年级地区赛，10 题](RU-VSOS-REGIONAL-G11-2026.tex)，2 月 2—3 日，两天各 5 题。 | [官方赛事档案](https://vserosolimp.edsoo.ru/matematika) · [官方原卷、题解及评分 ZIP](https://vso.edsoo.ru/public.php/dav/files/QyStAcPbTwCFbGB/?accept=zip) |
 | 第 6 批 · 俄罗斯参赛 | [第 22 届扎乌特科夫国际奥赛数学卷，6 题](IZHO-XXII-2026.tex)，哈萨克斯坦阿拉木图，1 月 11—12 日。 | [主办方赛事及赛程](https://izho.kz/press-release-2026/) · [第一天题纸存档](https://files.k12mathcontests.com/izho_2026_day1.pdf) · [第二天题纸存档](https://files.k12mathcontests.com/izho_2026_day2.pdf) |
 | 第 6 批 · 俄罗斯 | [第 89 届莫斯科数学奥赛十年级，6 题](RU-MMO89-G10-2026.tex)，3 月 15 日。 | [主办方档案](https://mmo.mccme.ru/2026/) · [俄文原卷](https://mmo.mccme.ru/2026/mmo2026-var10.pdf) · [主办方题解](https://mmo.mccme.ru/2026/10-sol.pdf) |
 | 第 6 批 · 俄罗斯 | [第 89 届莫斯科数学奥赛十一年级，11 题](RU-MMO89-G11-2026.tex)，3 月 15、28 日，分别为 6、5 题。第二天第 1 题保留四种阶梯图。 | [主办方档案](https://mmo.mccme.ru/2026/) · [第一天原卷](https://mmo.mccme.ru/2026/mmo2026-var11.pdf) · [第二天原卷](https://mmo.mccme.ru/2026/mmo2026-var11-2.pdf) |
@@ -121,7 +124,7 @@
 
 ## 统计口径
 
-六批主目录的 10 份独立 TeX 共 116 个题位，其中俄罗斯 8 题复用旧混合稿，重新核源并按官方题号成卷。另有 52 份补充 TeX、559 个题位，目录内合计 62 份独立 TeX、675 个题位。意大利高一组四种原卷的题目相同，采用第 1 卷的题号和选项顺序，计 18 个题位。德国全国决赛按十二年级卷的 6 个主编号统计，十一年级的两道异文随对应题附录。法国全国统一卷、斯特拉斯堡、诺曼底、雷恩与图卢兹学区卷、法国高中综合竞赛数学卷及英国 UKMOG、MCG 各按原卷大题计数。MCG 第 4 题与同日 UKMOG 第 3 题同题，保留各自题号，计入各自卷内题位。诺曼底学区两组共用第 3 题计 1 题，两种第 4 题各计 1 题。既有合订稿（含墨西哥 OMM 全国邀请赛第四级）和 COMC 官方中文版的链接不增加独立 TeX 或题位统计。G20 目录按国家覆盖统计，国际项目严格认证按赛卷统计。除有明确许可的材料外，中文学习稿的公开再版许可仍待核实。
+六批主目录的 10 份独立 TeX 共 116 个题位，其中俄罗斯 8 题复用旧混合稿，重新核源并按官方题号成卷。另有 56 份补充 TeX、601 个题位，目录内合计 66 份独立 TeX、717 个题位。全俄决赛三组共有三道跨年级同题，按各卷原题号分别计入题位。意大利高一组四种原卷的题目相同，采用第 1 卷的题号和选项顺序，计 18 个题位。德国全国决赛按十二年级卷的 6 个主编号统计，十一年级的两道异文随对应题附录。法国全国统一卷、斯特拉斯堡、诺曼底、雷恩与图卢兹学区卷、法国高中综合竞赛数学卷及英国 UKMOG、MCG 各按原卷大题计数。MCG 第 4 题与同日 UKMOG 第 3 题同题，保留各自题号，计入各自卷内题位。诺曼底学区两组共用第 3 题计 1 题，两种第 4 题各计 1 题。既有合订稿（含墨西哥 OMM 全国邀请赛第四级）和 COMC 官方中文版的链接不增加独立 TeX 或题位统计。G20 目录按国家覆盖统计，国际项目严格认证按赛卷统计。除有明确许可的材料外，中文学习稿的公开再版许可仍待核实。
 
 阿根廷、韩国、印度尼西亚和澳大利亚四份 TeX 均经两遍 XeLaTeX 构建与 PDF 逐页检查。韩国 A 卷的 20 个答案、题 2 图和题 9 交点定义均据官方题纸核对。
 

@@ -1,0 +1,136 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,array,tikz,hyperref}
+\usetikzlibrary{intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\ctexset{subsection={beforeskip=1.4ex,afterskip=.6ex}}
+\newcommand{\problem}[2]{\subsection*{第 #1 题\quad #2}}
+\begin{document}
+\begin{center}
+ {\Large\sffamily\bfseries 2026 年意大利数学奥赛全国团体半决赛}\par\medskip
+ {\small 第 27 届\quad 切塞纳蒂科\quad 5 月 8 日\quad A/B 组\quad 90 分钟\quad 16 题}
+\end{center}
+\href{https://olimpiadi.dm.unibo.it/2026/04/28/cesenatico-2026-informazioni-utili/}{主办方发布页}
+\quad\href{https://olimpiadi.dm.unibo.it/wp-content/uploads/2026/05/ABgas26_ITA_tracce_soluzioni.pdf}{意大利语题面及官方题解}
+
+中文学习稿，依原卷独立重述数学条件。原题权利归相应主办方或作者。每题填四位数字，不足四位补前导零。若所求值为负数或题目无解，填 $0000$。除非题目另有说明，非整数结果向下取整，超过 $9999$ 时填写整数部分的末四位。星号沿用原卷，表示主办方认为较难的题。
+
+\problem{1}{四面骰子}
+公平的正四面体骰子四个面分别标有 $1,2,3,4$。独立掷四次，依次得到 $a,b,c,d$。求 $ad+bcd+d^2$ 为奇数的概率，将其化为最简分数后，填写分子与分母之和。
+
+\problem{2}{进位制}
+在底数为 $B>6$ 的整数进位制中，两位数 $61$ 能被两位数 $16$ 整除。求 $B$。
+
+\problem{3}{正十二边形}
+$A,B,C,D,E$ 为正十二边形的五个连续顶点。令 $P$ 为直线 $AC,BD$ 的交点，$S$ 为直线 $BD,CE$ 的交点。已知 $PC=1000$，求 $PS$。
+\begin{center}
+\begin{tikzpicture}[scale=.87]
+\foreach \point/\ang in {A/150,B/120,C/90,D/60,E/30}
+ \coordinate (\point) at (\ang:2.2);
+\path[name path=AC] (A)--(C);
+\path[name path=BD] (B)--(D);
+\path[name path=CE] (C)--(E);
+\path[name intersections={of=AC and BD,by=P}];
+\path[name intersections={of=BD and CE,by=S}];
+\draw[gray] (A)--(B)--(C)--(D)--(E);
+\draw (A)--(C)--(E) (B)--(D);
+\foreach \point/\pos in {A/left,B/above left,C/above,D/above right,E/right,P/below,S/below}
+ \fill (\point) circle (1.15pt) node[\pos] {$\point$};
+\end{tikzpicture}
+\end{center}
+
+\problem{4}{单向通道}
+学校编号为 $1$，其他地点编号为 $0$ 或 $2$ 至 $100$。从学校可沿单向通道直接前往其他地点。从 $2$ 至 $9$ 号地点均可返回学校，从 $0$ 号地点无法离开。对其余地点，若编号 $x$ 是质数或末位为 $0$，则没有通往其他地点的通道。否则设 $u$ 是 $x$ 的个位数字，从 $x$ 有一条通道通往 $x-2u-2$。有多少个地点可以到达学校？学校本身也计入。
+
+\problem{5}{交错和}
+求下式的值，将结果化为最简分数后，填写分子与分母之和。
+\[
+ \sum_{j=1}^{10}(-1)^{j-1}\left(\frac{j}{9}-\left(\frac{j}{9}\right)^2\right).
+\]
+
+\problem{6}{方格填数}
+对 $i=1,\ldots,11$，画一个边长为 $i$ 的方格正方形，并在其中每个单位格内填入同一个数 $12-i$。求所填的全部数字之和。
+
+\clearpage
+\problem{7}{正方形与三个等边三角形}
+正方形 $ABCD$ 的边长为 $10$。作等边三角形 $ABE$，使 $E$ 在正方形内部，再作等边三角形 $BCF$，使 $F$ 在正方形外部。作等边三角形 $EFG$，使 $G$ 与 $B$ 位于直线 $EF$ 的异侧。求 $AG^2$。
+\begin{center}
+\begin{tikzpicture}[scale=.82,line join=round]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2,0);
+\coordinate (C) at (2,2);
+\coordinate (D) at (0,2);
+\coordinate (E) at (1,{sqrt(3)});
+\coordinate (F) at ({2+sqrt(3)},1);
+\coordinate (G) at (3,{2+sqrt(3)});
+\fill[blue!7] (A)--(B)--(E)--cycle (B)--(C)--(F)--cycle (E)--(F)--(G)--cycle;
+\draw (A)--(B)--(C)--(D)--cycle (A)--(E)--(B)--(F)--(C) (E)--(F)--(G)--cycle;
+\foreach \point/\pos in {A/below left,B/below right,C/above left,D/above left,E/above left,F/right,G/above}
+ \fill (\point) circle (1.25pt) node[\pos] {$\point$};
+\end{tikzpicture}
+\end{center}
+
+\problem{8}{递推数列}
+对于给定的正整数 $a$，令 $K_0=1$，且对每个整数 $n\ge0$ 定义
+\[
+ K_{n+1}=\sum_{j=0}^{n} a^j K_{n-j}.
+\]
+求所有使得存在某个正整数 $a$ 满足 $K_n=729$ 的正整数 $n$，并填写这些 $n$ 的和。
+
+\problem{9}{落子}
+竖直棋盘有 $6$ 列，每列可从下到上堆放至多 $7$ 枚相同棋子。左下角已有一枚棋子。每次投入一枚新棋子，棋子落到所选列最低的空位。向第一列投子总是合法，向其他列投子时，新棋子正左边的格子必须已有棋子。任意时刻都可以停止。共有多少种可达的棋盘状态？
+
+\problem{10}{纸杯}
+以边长 $9$ 厘米的正方形为底面，在它的每条边外侧作一个正六边形，得到杯子的平面展开图。把原本共一个顶点的相邻六边形边两两对齐，并沿各六边形与底边平行的长对角线向内折，得到顶端有正方形开口的杯子。求它的容积，以立方厘米为单位。
+
+\problem{11}{四个平方}
+求区间 $[-256,256]$ 内能写成 $a^2+b^2-c^2-d^2$ 的不同整数的个数，其中 $a,b,c,d$ 为任意整数，可以相等。
+
+\clearpage
+\problem{12}{盾牌着色}
+把 $18$ 面盾牌排成一列，每面涂成红色或黄色，且黄色盾牌比红色盾牌多。在所有相邻盾牌对中，恰有 $13$ 对同色。求不同的着色数。
+
+\problem{13}{三角形中的角 \texorpdfstring{$\star$}{*}}
+三角形 $ABC$ 满足 $\angle A=100^\circ$、$\angle B=48^\circ$、$\angle C=32^\circ$。在 $BC$ 上取点 $E$，使 $\angle AEB=112^\circ$。从 $B$ 引出的内角平分线交 $AC$ 于 $D$。求 $\angle AED$ 的度数。
+
+\problem{14}{植物高度}
+$2025$ 株植物的初始高度均为 $10^9$。每天恰给 $101$ 株不同的植物浇水。每天结束时，当天浇水的植物各长高 $1$，其余各降低 $1$。某天浇水前，将这些植物按高度从低到高排列，发现高度两两不同且成等差数列。此前最少已经过了多少天？
+
+\problem{15}{多项式的实根 \texorpdfstring{$\star$}{*}}
+令 $p_0(x)=x$，且对每个整数 $n\ge0$ 有 $p_{n+1}(x)=1-p_n(x)^2$。求 $p_{20}(x)$ 的实根个数，按重数计。
+
+\problem{16}{两个投篮组合}
+点 $A,B,C,D$ 使得 $ACD,BCD$ 是以 $CD$ 为公共边的两个不同的等边三角形。两名投篮者分别位于 $E,G$，各自的搭档分别位于 $F,H$。其中 $E,F,B$ 共线，$G,H,B$ 共线，且 $AEF,AGH$ 都是等边三角形。投篮者各自比自己的搭档更靠近 $C$。已知 $\angle ABE=45^\circ$、$\angle ABH=75^\circ$，且 $E,G$ 与 $C$ 在直线 $AB$ 同侧。若 $EF=300$，求 $GC+FC$。
+\begin{center}
+\begin{tikzpicture}[scale=.78,line join=round]
+\coordinate (A) at ({-sqrt(3)},0);
+\coordinate (B) at ({sqrt(3)},0);
+\coordinate (C) at (0,1);
+\coordinate (D) at (0,-1);
+\coordinate (E) at (1,{sqrt(3)-1});
+\coordinate (F) at (-1,{sqrt(3)+1});
+\coordinate (G) at (2,1);
+\coordinate (H) at (1,{-1-sqrt(3)});
+\draw[gray] (A)--(C)--(B)--(D)--cycle (C)--(D) (A)--(B);
+\draw[blue!65!black] (A)--(E)--(F)--cycle (A)--(G)--(H)--cycle;
+\foreach \point/\pos in {A/left,B/right,C/above left,D/below left,E/above right,F/above,G/above right,H/below}
+ \fill (\point) circle (1.15pt) node[\pos] {$\point$};
+\end{tikzpicture}
+\end{center}
+
+\section*{官方参考答案}
+\begin{center}
+\begin{tabular}{c|*{8}{c}}
+题号 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+答案 & 0005 & 0029 & 1732 & 0037 & 0091 & 1716 & 0573 & 0016\\\hline
+题号 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16\\
+答案 & 1715 & 2405 & 0513 & 2156 & 0034 & 2275 & 3070 & 0424
+\end{tabular}
+\end{center}
+\end{document}
