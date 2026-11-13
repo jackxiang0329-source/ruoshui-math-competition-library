@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 13 日，本目录收录 **143 份独立 TeX、685 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 13 日，本目录收录 **161 份独立 TeX、829 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 | 赛卷 | 日期 | 题位 | 中文稿内容 | 原卷 |
 |---|---|---:|---|---|
@@ -195,3 +195,21 @@
 | [第 75 届斯洛伐克数学奥林匹克 · B 组校级赛](SK-MO75-SCHOOL-B-2026.tex) | 2026-01-27 | 3 | 1 道选题解答，附官方题解链接 | [原卷](https://www.skmo.sk/dokument.php?id=5851) |
 | [第 75 届斯洛伐克数学奥林匹克 · C 组校级赛](SK-MO75-SCHOOL-C-2026.tex) | 2026-01-27 | 3 | 1 道选题解答，附官方题解链接 | [原卷](https://www.skmo.sk/dokument.php?id=5848) |
 | [2026 年 CAPS 数学竞赛](CAPS-MATCH-2026.tex) | 2026-06-21 至 24 | 6 | 1 道选题解答，附官方题解链接 | [原卷](https://www.skmo.sk/dokument.php?id=6300) |
+| [第 27 届塞浦路斯数学奥林匹克 · 9–10 年级](CY-KMO27-G9-10-2026.tex) | 2026-04-26 | 25 | 官方答案，1 道中文解答 | [原卷](https://cdn.b3web.xyz/web/cms/optimizedOLYMPIAD_2026_C_Gymnasium_A_Lyceum_Final.pdf1777297511.pdf) |
+| [第 27 届塞浦路斯数学奥林匹克 · 11–12 年级](CY-KMO27-G11-12-2026.tex) | 2026-04-26 | 25 | 官方答案，1 道中文解答 | [原卷](https://cdn.b3web.xyz/web/cms/optimizedOLYMPIAD_2026_B_C_Lyceum_Final.pdf1777297510.pdf) |
+| [哈萨克斯坦数学奥林匹克 · 州级赛 9 年级](KZ-OMO-REGIONAL-G9-2026.tex) | 2026 年 1 月 | 6 | 2 道中文解答 | [Matol 档案](https://matol.kz/olympiads/1214) |
+| [哈萨克斯坦数学奥林匹克 · 州级赛 10 年级](KZ-OMO-REGIONAL-G10-2026.tex) | 2026 年 1 月 | 6 | 1 道中文解答 | [Matol 档案](https://matol.kz/olympiads/1215) |
+| [哈萨克斯坦数学奥林匹克 · 州级赛 11 年级](KZ-OMO-REGIONAL-G11-2026.tex) | 2026 年 1 月 | 6 | 1 道中文解答 | [Matol 档案](https://www.matol.kz/olympiads/1216) |
+| [哈萨克斯坦数学奥林匹克 · 全国决赛 9 年级](KZ-OMO-FINAL-G9-2026.tex) | 2026 年 3 月 | 6 | 1 道中文解答 | [Matol 档案](https://www.matol.kz/olympiads/1228) |
+| [哈萨克斯坦数学奥林匹克 · 全国决赛 10–11 年级](KZ-OMO-FINAL-G10-11-2026.tex) | 2026 年 3 月 | 6 | 完整题面 | [Matol 档案](https://www.matol.kz/olympiads/1229) |
+| [第 7 届法语数学奥林匹克 · 青年组](OFM7-JUNIOR-2026.tex) | 2026-03-28 | 4 | 1 道中文解答，附官方题解链接 | [原卷](https://ofm-officiel.org/media/problemes/2026/sujet%20junior.pdf) |
+| [第 7 届法语数学奥林匹克 · 高年级组](OFM7-SENIOR-2026.tex) | 2026-03-28 | 4 | 1 道中文解答，附官方题解链接 | [原卷](https://ofm-officiel.org/media/problemes/2026/sujet%20senior.pdf) |
+| [第 11 届高加索数学奥林匹克 · 青年组第 1 场](CAUCASUS11-JUNIOR-D1-2026.tex) | 2026-03-14 | 4 | 1 道中文解答，附官方题解链接 | [原卷](https://cmo.adygmath.ru/images/cmo26/cmo26-day1-eng.pdf) |
+| [第 11 届高加索数学奥林匹克 · 青年组第 2 场](CAUCASUS11-JUNIOR-D2-2026.tex) | 2026-03-15 | 4 | 完整题面，附官方题解链接 | [原卷](https://cmo.adygmath.ru/images/cmo26/cmo26-day2-eng.pdf) |
+| [第 11 届高加索数学奥林匹克 · 高年级组第 1 场](CAUCASUS11-SENIOR-D1-2026.tex) | 2026-03-14 | 4 | 1 道中文解答，附官方题解链接 | [原卷](https://cmo.adygmath.ru/images/cmo26/cmo26-day1-eng.pdf) |
+| [第 11 届高加索数学奥林匹克 · 高年级组第 2 场](CAUCASUS11-SENIOR-D2-2026.tex) | 2026-03-15 | 4 | 1 道中文解答，附官方题解链接 | [原卷](https://cmo.adygmath.ru/images/cmo26/cmo26-day2-eng.pdf) |
+| [第 22 届沙雷金几何奥林匹克 · 通讯赛](RU-SHARYGIN22-CORRESPONDENCE-2026.tex) | 2025-12-01 至 2026-03-01 | 24 | 完整题面，附官方题解链接 | [原卷](https://www.geometry.ru/olimp/2026/2026_zaoch_eng.pdf) |
+| [第 22 届沙雷金几何奥林匹克 · 8 年级决赛第 1 场](RU-SHARYGIN22-FINAL-G8-D1-2026.tex) | 2026-07-31 | 4 | 完整题面，附官方题解链接 | [官方题面与题解](https://www.geometry.ru/olimp/2026/2026_final_sol_eng.pdf) |
+| [第 22 届沙雷金几何奥林匹克 · 8 年级决赛第 2 场](RU-SHARYGIN22-FINAL-G8-D2-2026.tex) | 2026-08-01 | 4 | 完整题面，附官方题解链接 | [官方题面与题解](https://www.geometry.ru/olimp/2026/2026_final_sol_eng.pdf) |
+| [第 22 届沙雷金几何奥林匹克 · 9 年级决赛第 1 场](RU-SHARYGIN22-FINAL-G9-D1-2026.tex) | 2026-07-31 | 4 | 完整题面，附官方题解链接 | [官方题面与题解](https://www.geometry.ru/olimp/2026/2026_final_sol_eng.pdf) |
+| [第 22 届沙雷金几何奥林匹克 · 9 年级决赛第 2 场](RU-SHARYGIN22-FINAL-G9-D2-2026.tex) | 2026-08-01 | 4 | 完整题面，附官方题解链接 | [官方题面与题解](https://www.geometry.ru/olimp/2026/2026_final_sol_eng.pdf) |
