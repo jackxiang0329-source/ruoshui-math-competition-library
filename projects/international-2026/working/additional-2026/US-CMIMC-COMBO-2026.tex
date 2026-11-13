@@ -1,0 +1,66 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 卡内基梅隆大学数学竞赛 CMIMC · 组合}\par\medskip
+{\small 2026-03-28\quad 50 分钟，简答及加赛估算题}
+\end{center}
+\href{https://cmimc.com/archive/cmimc2026/combo_problems.pdf}{官方原卷第 2 页}\quad\href{https://cmimc.com/archive/cmimc2026/combo_sol.pdf}{官方题解}
+
+\section*{题面}
+
+\statement{1} 从不超过 $2025$ 的全部正完全平方数中随机抽取两个不同的数，求其差为 $3$ 的倍数的概率。
+
+\statement{2} 按图给 $25\times25$ 方格染黑白两色。由左上角出发，在黑格只能移向左右相邻格，在白格只能移向上下相邻格。求总共能到达多少格（含起点）。
+\begin{center}\begin{tikzpicture}[x=.15cm,y=-.15cm]
+\foreach \i in {0,2,...,24}{
+  \fill (\i,0) rectangle (\i+1,\i+1);
+  \fill (0,\i) rectangle (\i+1,\i+1);
+}
+\draw[step=.15cm,gray!80,very thin] (0,0) grid (25,25);
+\draw (0,0) rectangle (25,25);
+\end{tikzpicture}\end{center}
+
+\statement{3} 爱丽丝在圆周上的六个固定位置各写 $0$ 或 $1$。旋转或翻转得到的排法仍按不同位置区分。小丑等可能地选两个位置，把这两个数由 $0$ 改为 $1$ 或由 $1$ 改为 $0$。鲍勃可反复查询连续的三个位置，每次只得到其中被改动的位置数。求他能唯一确定改动位置的概率。
+
+\statement{4} 独立、等可能地从 $0,1,\ldots,6$ 中选 $a_1,\ldots,a_6$。对 $i>6$，令 $a_i$ 为没有出现在 $a_{i-1},\ldots,a_{i-6}$ 中的最小非负整数。若 $a_{100}=6$ 的概率为既约分数 $m/n$，求 $m+n$。
+
+\statement{5} 对所有满足 $a+b+c=100$ 的非负整数有序三元组 $(a,b,c)$，求 $abc$ 的平均值。
+
+\clearpage
+\statement{6} 三家航空公司在 $2026$ 座城市之间运营航线。每条航线连接两座城市，双向运行，由一家航空公司经营。要求任一家停运后，仍可只乘其余两家的航班在任意城市之间中转往返。三家总共至少要开通多少条航线？
+
+\statement{7} 在无向简单图 $G$ 中，一次操作选择三个不同顶点，把它们的三对顶点之间的边同时翻转，即有边则删、无边则添。求最大整数 $E$，使任意有 $2025$ 个顶点的 $G$ 都能经有限次操作变成至少有 $E$ 条边的图。
+
+\statement{8} 设 $S=\{1,2,\ldots,2027^2\}$。求恰含 $2026$ 个元素且元素之积模 $2027$ 余 $1$ 的子集个数。
+
+\statement{9} （加赛估算题）在二维整数格上从原点作简单随机游走，每步等可能地走向上下左右之一。求前 $1000$ 步内至少一次到达 $(2,2)$ 的概率，以六位小数作答。
+
+\section*{选题解答}
+
+\solution{1} $45$ 个平方数中，$15$ 个模 $3$ 余 $0$，另外 $30$ 个模 $3$ 余 $1$。差为 $3$ 的倍数恰在同一余数类内发生，故概率为 $[\binom{15}{2}+\binom{30}{2}]/\binom{45}{2}=6/11$。
+\section*{参考答案}
+\par 1. $6/11$\quad 2. $325$\quad 3. $4/5$\quad 4. $18607$
+\par 5. $16170$\quad 6. $3038$\quad 7. $2048288$\quad 8. 见下式
+\par 9. $0.454034$
+
+第 8 题的官方答案为
+\[
+\frac{\binom{2026\cdot2027}{2026}-\binom{1013\cdot2027}{1013}
++1012\binom{4054}{2}-1012\cdot2027}{2026}.
+\]
+第 9 题按四邻等概率游走补算。记 $p_t$ 为第 $t$ 步在 $(2,2)$ 的概率，$q_t$ 为第 $t$ 步回到原点的概率。先用坐标变换 $(u,v)=(x+y,x-y)$ 把每步写成两个独立的正负号，再以二项分布计算 $p_t,q_t$。设 $h_t$ 为第 $t$ 步首次到达 $(2,2)$ 的概率，由 $p_t=\sum_{j\le t}h_jq_{t-j}$ 递推，$\sum_{t=1}^{1000}h_t\approx0.4540342868$。官方题解未列该题。
+\end{document}

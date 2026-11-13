@@ -1,0 +1,50 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第 18 届欧拉数学奥林匹克 · 地区赛第 2 场}\par\medskip
+{\small 2026-02-03\quad 面向八年级，保留原卷题号}
+\end{center}
+\href{https://matol.ru/files/8_klass2026_2_etap.pdf}{官方原卷第 2 页}\quad\href{https://matol.ru/files/8_klass2026_2_etap_day2_sol.pdf}{官方题解}
+
+\section*{题面}
+
+\statement{6} 如何把一个正方形切成 $12$ 个三角形，使它们的面积之比为 $1:2:\cdots:12$？
+
+\statement{7} 瓦夏有蓝、黄、绿三种颜料。给从 $100$ 到 $1000000$ 的每个整数染其中一种颜色，要求任意三个两两互素的数都同色。证明所有整数都必须染成同一颜色。
+
+\statement{8} 图为赛车场，点是路口，相邻两点之间的线段是道路，汽车走完任一条道路恰需一分钟。汽车到达路口后立即沿一条道路离开，唯独不能沿刚走过的道路返回。若干辆车从各路口同时出发。求最大的车数，使它们有可能无限行驶而从不相遇，无论是在路口还是道路上。
+\begin{center}\begin{tikzpicture}[scale=.6]
+\draw (0,0) rectangle (6,6);
+\draw (0,6)--(3,5)--(6,6) (0,0)--(3,1)--(6,0) (3,1)--(3,5);
+\foreach \i in {0,...,6}{
+ \fill (\i,0) circle (.055); \fill (\i,6) circle (.055);
+ \fill (0,\i) circle (.055); \fill (6,\i) circle (.055);
+ \fill (\i/2,\i/6) circle (.055); \fill (6-\i/2,\i/6) circle (.055);
+ \fill (\i/2,6-\i/6) circle (.055); \fill (6-\i/2,6-\i/6) circle (.055);
+ 
+}
+\foreach \j in {0,...,6} {\fill (3,1+2*\j/3) circle (.055);}
+\end{tikzpicture}\end{center}
+
+\statement{9} 求所有正整数 $n$，使得存在均大于 $10^{2026}$ 的整数 $a,b,c,d$，满足 $a^2+b^2=c^2+d^2$ 且 $a+b-c-d=n$。
+
+\statement{10} 在三角形 $ABC$ 中，$\angle B=60^\circ$。在 $AB$ 过 $B$ 的延长线上取 $D$，在边 $BC$ 上取 $E$，使 $AD=CE$。在 $AE$ 过 $E$ 的延长线上有一点 $F$，使 $AC=CF$ 且 $DE=EF$。求三角形 $DEF$ 的三个角，列出全部可能。
+
+\section*{选题解答}
+
+\solution{6} 在正方形的一条边上按 $1:2:\cdots:12$ 分成十二段，取对边上的一点，连接该点和分点及两端点。十二个三角形的高都等于正方形边长，面积与各底边段成正比。
+\end{document}

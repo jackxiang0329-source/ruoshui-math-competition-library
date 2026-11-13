@@ -8,7 +8,7 @@
 |---|---|
 | 赛卷 | [认证目录](#contest-catalog) · [认证稿](certified/) · [待核稿](working/) |
 | G20 国家 | [2026 年 19 国、六批收集与翻译目录](working/g20-2026/README.md) |
-| 补充赛卷 | [全球补充赛卷（186 套、932 个题位）](working/additional-2026/README.md) · [本批逐卷质检](qa/batch-2026-11-14-vietnam-bulgaria-tuymaada.md) · [上一批逐卷质检](qa/batch-2026-11-13-cyprus-kazakhstan-geometry.md) |
+| 补充赛卷 | [全球补充赛卷（205 套、1,044 个题位）](working/additional-2026/README.md) · [本批逐卷质检](qa/batch-2026-11-14-poland-russia-cmimc.md) · [上一批逐卷质检](qa/batch-2026-11-14-vietnam-bulgaria-tuymaada.md) |
 | 质检 | [第 121—135 轮审计报告](qa/reports.md) · [来源、勘误与授权](qa/source-and-rights.md) · [逐题记录](qa/) |
 | 进度 | [当前 50 套](tracking/progress.csv) · [历轮快照](#tracking) |
 | 工具 | [编译与校验说明](#操作指引) · [校验脚本](scripts/) |

@@ -1,0 +1,42 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\renewcommand{\statement}[1]{\par\medskip\noindent\textbf{第 11.#1 题}\enspace\ignorespaces}
+\renewcommand{\solution}[1]{\par\medskip\noindent\textbf{第 11.#1 题}\enspace\ignorespaces}
+\begin{center}
+{\Large\sffamily\bfseries 俄罗斯高等经济大学数学奥林匹克决赛 · 11 年级}\par\medskip
+{\small 2026-02\quad Vysshaya Proba，240 分钟，满分 100 分}
+\end{center}
+\href{https://olymp.hse.ru/mirror/pubs/share/1128468514.pdf}{官方原卷第 1 页}\quad\href{https://olymp.hse.ru/mirror/pubs/share/1141575728.pdf}{官方题解}
+
+\section*{题面}
+
+\statement{1} （13 分）魔术师和助手有 $2026$ 张互不相同的卡片。他们向观众公布正整数 $k\le1013$。观众任选 $k$ 张卡放进信封。助手从余下的卡中选 $k$ 张交给观众，观众可任意洗乱顺序，再交给魔术师。求所有这样的 $k$，使两人能约定策略，保证魔术师猜出信封中的全部卡片。
+
+\statement{2} （14 分）求所有有理系数多项式 $P(x)$，使存在无穷整数集 $S$，对每个 $n\in S$，数 $1/P(1/n)$ 都是整数。
+
+\statement{3} （14 分）给定一个凸多面体，对它的每组不共面的四个顶点计算相应四面体的体积。发现所有算出的体积都相等。求该凸多面体顶点数的所有可能值，并证明没有其他值。
+
+\statement{4} （17 分）给定整数 $n\ge4$。在三维直角坐标系中，把棱长为 $n$、棱平行于坐标轴的正方体分成单位小立方体。起初把 $1,\ldots,n$ 各写一次，分别写在 $n$ 个小立方体中。小立方体的坐标指其中心坐标。每次操作可选一个标有 $k$ 的小立方体，再选一个与它共用一个面、且至少一个对应坐标较大的空小立方体，在空处写上 $k+1$，并擦去原来写有 $k+1$ 的地方。若某数曾写在某个小立方体内，就不能再次把该数写在那里。求最小的 $M$，使任何合法过程都不超过 $M$ 步。
+
+\statement{5} （19 分）平面上有 $800$ 个点，任意三点不共线。证明存在两个不同的、以这些点为顶点的三角形，使其周长之比与 $1$ 的差的绝对值小于 $1/3800000$。
+
+\statement{6} （23 分）在 $2026\times2026$ 方格表中，每格写一个 $1$ 至 $2026$ 的整数，每行各数不同，每列各数也不同。各格都被卡片遮住。只能选择一次若干张卡片并同时揭开。至少揭开多少张才能保证推知每一格里的数？
+
+\section*{选题解答}
+
+\solution{1} 构造二分图，两侧各为全体 $k$ 元子集，两个子集不相交时连边。因 $2k\le2026$，此图两侧每点度数均为同一正整数 $d=\binom{2026-k}{k}$。对左侧任意点集 $U$，从 $U$ 出发的 $d|U|$ 条边终止在邻集 $N(U)$，故 $d|U|\le d|N(U)|$。由霍尔定理存在完美匹配，助手选择与信封集合匹配的集合，魔术师用逆匹配解码。故所有 $1\le k\le1013$ 均可行。
+\end{document}

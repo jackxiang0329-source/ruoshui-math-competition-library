@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 14 日，本目录收录 **186 份独立 TeX、932 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 14 日，本目录收录 **205 份独立 TeX、1,044 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 | 赛卷 | 日期 | 题位 | 中文稿内容 | 原卷 |
 |---|---|---:|---|---|
@@ -238,3 +238,29 @@
 | [越南全国高中数学奥林匹克 · 第 1 场](VN-VMO-D1-2026.tex) | 2025-12-25 | 4 | 1 道中文选题解答，附官方题解入口 | [原卷](https://cdn.nhandan.vn/files/_f8Rw1Efnw5mHFnqfeCpoU1Fuzb-ohfWnJC5CR5zMX4/01toan.pdf) |
 | [越南全国高中数学奥林匹克 · 第 2 场](VN-VMO-D2-2026.tex) | 2025-12-26 | 3 | 1 道中文选题解答，附官方题解入口 | [原卷](https://cdn.nhandan.vn/files/_f8Rw1Efnw5mHFnqfeCpoU1Fuzb-ohfWnJC5CR5zMX4/01toan.pdf) |
 | [第 30 届青少年巴尔干数学奥林匹克](JBMO30-2026.tex) | 2026-06-17 | 4 | 1 道中文选题解答 | [原卷](https://jbmo2026.ssmr.ro/wp-content/uploads/2026/06/English_JBMO2026.pdf) |
+
+## 奥地利、波兰、俄罗斯与美国 · 2026 年 11 月 14 日补录
+
+| 赛卷 | 日期 | 题位 | 中文稿内容 | 原卷 |
+|---|---|---:|---|---|
+| [第 57 届奥地利数学奥林匹克 · 青年组地区赛](AT-OEMO57-JUNIOR-REGIONAL-2026.tex) | 2026-06-16 | 4 | 2 道中文选题解答，附官方题解入口 | [原卷](https://www.oemo.at/OeMO/problems/LWA/2026) |
+| [第 77 届波兰数学奥林匹克 · 全国决赛第 1 场](PL-OM77-FINAL-D1-2026.tex) | 2026-03-25 | 3 | 1 道中文选题解答，附官方题解入口 | [原卷](https://om.sem.edu.pl/static/app_main/problems/om77_3.pdf) |
+| [第 77 届波兰数学奥林匹克 · 全国决赛第 2 场](PL-OM77-FINAL-D2-2026.tex) | 2026-03-26 | 3 | 1 道中文选题解答，附官方题解入口 | [原卷](https://om.sem.edu.pl/static/app_main/problems/om77_3.pdf) |
+| [第 21 届波兰青少年数学奥林匹克 · 第二阶段](PL-OMJ21-STAGE2-2026.tex) | 2026-01-10 | 5 | 1 道中文选题解答，附官方题解入口 | [原卷](https://www.omj.edu.pl/uploads/attachments/21omj-2etap.pdf) |
+| [第 21 届波兰青少年数学奥林匹克 · 全国决赛](PL-OMJ21-FINAL-2026.tex) | 2026-03-14 | 5 | 2 道中文选题解答，附官方题解入口 | [原卷](https://omj.edu.pl/uploads/attachments/21omj-3r.pdf) |
+| [第 18 届欧拉数学奥林匹克 · 地区赛第 1 场](RU-EULER18-REGIONAL-D1-2026.tex) | 2026-02-02 | 5 | 2 道中文选题解答，附官方题解入口 | [原卷](https://matol.ru/files/8_klass2026_2_etap.pdf) |
+| [第 18 届欧拉数学奥林匹克 · 地区赛第 2 场](RU-EULER18-REGIONAL-D2-2026.tex) | 2026-02-03 | 5 | 1 道中文选题解答，附官方题解入口 | [原卷](https://matol.ru/files/8_klass2026_2_etap.pdf) |
+| [第 18 届欧拉数学奥林匹克 · 决赛第 1 场](RU-EULER18-FINAL-D1-2026.tex) | 2026-03（决赛周 24–27 日） | 4 | 1 道中文选题解答，附官方题解入口 | [原卷](https://matol.ru/files/3etap2026day1.pdf) |
+| [第 18 届欧拉数学奥林匹克 · 决赛第 2 场](RU-EULER18-FINAL-D2-2026.tex) | 2026-03-26 | 4 | 完整中文题面，附官方题解入口 | [原卷](https://matol.ru/files/3etap2026day2.pdf) |
+| [俄罗斯高等经济大学数学奥林匹克决赛 · 8 年级](RU-HSE-VP-FINAL-G8-2026.tex) | 2026-02 | 6 | 1 道中文选题解答，附官方题解入口 | [原卷](https://olymp.hse.ru/mirror/pubs/share/1128468445.pdf) |
+| [俄罗斯高等经济大学数学奥林匹克决赛 · 9 年级](RU-HSE-VP-FINAL-G9-2026.tex) | 2026-02 | 6 | 1 道中文选题解答，附官方题解入口 | [原卷](https://olymp.hse.ru/mirror/pubs/share/1128468447.pdf) |
+| [俄罗斯高等经济大学数学奥林匹克决赛 · 10 年级](RU-HSE-VP-FINAL-G10-2026.tex) | 2026-02 | 6 | 1 道中文选题解答，附官方题解入口 | [原卷](https://olymp.hse.ru/mirror/pubs/share/1128468475.pdf) |
+| [俄罗斯高等经济大学数学奥林匹克决赛 · 11 年级](RU-HSE-VP-FINAL-G11-2026.tex) | 2026-02 | 6 | 1 道中文选题解答，附官方题解入口 | [原卷](https://olymp.hse.ru/mirror/pubs/share/1128468514.pdf) |
+| [第 89 届莫斯科数学奥林匹克 · 8 年级](RU-MMO89-G8-2026.tex) | 2026-03-15 | 6 | 1 道中文选题解答，附官方题解入口 | [原卷](https://mmo.mccme.ru/2026/mmo2026-var08.pdf) |
+| [第 89 届莫斯科数学奥林匹克 · 9 年级](RU-MMO89-G9-2026.tex) | 2026-03-15 | 6 | 1 道中文选题解答，附官方题解入口 | [原卷](https://mmo.mccme.ru/2026/mmo2026-var09.pdf) |
+| [卡内基梅隆大学数学竞赛 CMIMC · 代数与数论](US-CMIMC-ALGNT-2026.tex) | 2026-03-28 | 9 | 2 道中文选题解答，全卷参考答案，附官方题解入口 | [原卷](https://cmimc.com/archive/cmimc2026/algnt_problems.pdf) |
+| [卡内基梅隆大学数学竞赛 CMIMC · 组合](US-CMIMC-COMBO-2026.tex) | 2026-03-28 | 9 | 1 道中文选题解答，全卷参考答案，附官方题解入口 | [原卷](https://cmimc.com/archive/cmimc2026/combo_problems.pdf) |
+| [卡内基梅隆大学数学竞赛 CMIMC · 几何](US-CMIMC-GEO-2026.tex) | 2026-03-28 | 9 | 1 道中文选题解答，全卷参考答案，附官方题解入口 | [原卷](https://cmimc.com/archive/cmimc2026/geo_problems.pdf) |
+| [卡内基梅隆大学数学竞赛 CMIMC · 团体赛](US-CMIMC-TEAM-2026.tex) | 2026-03-28 | 11 | 1 道中文选题解答，全卷参考答案，附官方题解入口 | [原卷](https://cmimc.com/archive/cmimc2026/team_problems.pdf) |
+
+本批 19 份中文 TeX，共 112 个题位，含 22 道中文选题解答。原卷页码、图形复核与重复赛卷的处理见[逐卷质检记录](../../qa/batch-2026-11-14-poland-russia-cmimc.md)。
