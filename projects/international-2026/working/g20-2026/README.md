@@ -2,7 +2,7 @@
 
 截至 2026 年 11 月 13 日。按 [G20 的 19 个国家成员](https://www.g20.org.za/about-g20/g20-members/) 建档。每国选一套有代表性的 2026 年高中竞赛或选拔赛。赛季跨年时以所选试卷的实际举行日期为准。欧盟和非盟作为地区组织单列于成员来源，国家覆盖率的分母为 19。
 
-**六批目录覆盖 19/19 国，均有 2026 年高中竞赛中文材料。** 19 国均已有至少一份覆盖全卷题号的中文题面。印度尼西亚的省级选拔和全国半决赛题面据赛后整理，县市选拔基础部分的 10 道选择题仍待官方选项。目录包含 11 份独立工作稿（122 个题位）和 8 国的既有材料。地区赛、选拔赛和决赛的级别见各国条目。本页另收 63 份独立补充 TeX（748 个题位），另有已收国际卷、墨西哥 OMM 邀请赛及加拿大 COMC 官方中文版链接。同卷不同版本只计一次。
+**六批目录覆盖 19/19 国，均有 2026 年高中竞赛中文材料。** 19 国均已有至少一份覆盖全卷题号的中文题面。印度尼西亚的省级选拔和全国半决赛题面据赛后整理，县市选拔基础部分的 10 道选择题仍待官方选项。目录包含 11 份独立工作稿（122 个题位）和 8 国的既有材料。地区赛、选拔赛和决赛的级别见各国条目。本页另收 66 份独立补充 TeX（793 个题位），另有已收国际卷、墨西哥 OMM 邀请赛及加拿大 COMC 官方中文版链接。同卷不同版本只计一次。
 
 ## 第 1 批 · 南美洲与墨西哥
 
@@ -73,6 +73,7 @@
 | 第 2 批 · 美国 | [Purple Comet! 数学团体赛高中组，30 题](US-PURPLE-COMET-HS-2026.tex)，4 月。旧摘录 19 题，补齐其余 11 题，重绘三幅原题图并附 30 个官方答案。 | [英文原卷](https://purplecomet.org/files/2026HS_English.pdf) · [官方题解](https://purplecomet.org/files/2026HSSolutions.pdf) |
 | 第 2 批 · 美国 | [第 18 届美国女子数学奖 A 卷，20 题](US-MPFG-A-2026.tex)，10 月 11 日。旧摘录 15 题，补齐第 2、7、13、17、20 题，核对第 12 题路网。 | [主办方档案](https://mathprize.atfoundation.org/resources) · [A 卷原卷](https://mathprize.atfoundation.org/resources/past-tests/2026/mathprize2026problems.pdf) |
 | 第 2 批 · 美国 | HMMT 11 月赛，11 月 7 日，共 66 题。[个人赛综合卷和主题卷，各 10 题](US-HMMT-NOV-INDIVIDUAL-2026.tex) · [团体卷，10 题](US-HMMT-NOV-TEAM-2026.tex) · [接力卷，36 题](US-HMMT-NOV-GUTS-2026.tex)。 | [主办方四轮原卷及题解](https://www.hmmt.org/www/archive/301) |
+| 第 2 批 · 美国 | [HMMT 二月赛接力卷，36 题](US-HMMT-FEB-GUTS-2026.tex)，2 月 14 日，保留九组分值及第 33—36 题评分公式。附官方参考答案，第 34—36 题以近似值标注。 | [主办方档案](https://www.hmmt.org/www/archive/292) · [英文原卷](https://hmmt-archive.s3.amazonaws.com/tournaments/2026/feb/guts/problems.pdf) · [官方题解](https://hmmt-archive.s3.amazonaws.com/tournaments/2026/feb/guts/solutions.pdf) |
 | 第 2 批 · 美国 | [USEMO 东区，6 题](US-USEMO-EAST-2026.tex) · [USEMO 西区，6 题](US-USEMO-WEST-2026.tex)，10 月 24—25 日，各区两天各 3 题，题目独立。 | [Mathelots 四张英语原卷](https://mathelots.global/usemo-2026/) · [赛事说明](https://web.evanchen.cc/usemo.html) |
 | 第 3 批 · 韩国 | [第 39 届 KMO 最终试，6 题](KR-KMO-FINAL-2026.tex)，3 月 28—29 日 | [韩国数学会历年题库](https://www.kmo.or.kr/kmo/sub07.html) · [第一日](https://www.kms.or.kr/file/fileboard/3068357271_6070d09f_2026_KMOECB59CECA285EC8B9CED9798_day1.pdf) · [第二日](https://www.kms.or.kr/file/fileboard//3068357271_de79de06_2026_KMOECB59CECA285EC8B9CED9798_day2.pdf) |
 | 第 3 批 · 日本 | [第 36 届 JMO 代表选拔集训，12 题](JP-JMO-SELECTION-CAMP-2026.tex)，3 月 21—24 日 | [日本数学奥林匹克财团四日原卷](https://www.imojp.org/archive/mo2026/selection_camp/problems/2026.pdf)，每日 3 题 |
@@ -117,7 +118,7 @@
 | 第 6 批 · 俄罗斯 | [第 23 届沙雷金几何口试十至十一年级，6 题](RU-SHARYGIN-ORAL-G10-11-2026.tex)，4 月 12 日。 | [主办方发布页](https://olympiads.mccme.ru/ustn/) · [俄文原卷](https://olympiads.mccme.ru/ustn/usl26ge.pdf) · [官方解答](https://olympiads.mccme.ru/ustn/resh26ge.pdf) |
 | 第 6 批 · 俄罗斯 | [第 22 届沙雷金几何奥赛决赛十年级，8 题](RU-SHARYGIN-FINAL-G10-2026.tex)，决赛活动日程为 7 月 30 日至 8 月 2 日，试题分两天，每天 4 题。 | [主办方公告](https://geomolymp.ru/en/news/17-cpisok-priglashyonnyh-na-final-olimpiady-sharygina-2025-2026.html) · [官方俄文题解册](https://www.geometry.ru/olimp/2026/2026_final_sol_rus.pdf) · [官方英文题解册](https://www.geometry.ru/olimp/2026/2026_final_sol_eng.pdf) |
 
-[亚太 APMO（5 题）与巴尔干 BMO（4 题）](../library-restored/2026_Global_8sets_33q.tex)可在既有合订稿中查阅，对应第 4、5 套。[APMO 原卷](https://www.apmo-official.org/static/problems/apmo2026_prb.pdf) · [BMO 原卷](https://hms.gr/43bmo2026/pdf/BMO2026_Problems_All_Languages_Country_Order.pdf)
+[第 38 届亚太数学奥赛 APMO，5 题](APMO-XXXVIII-2026.tex) · [第 43 届巴尔干数学奥赛 BMO，4 题](BMO-XLIII-2026.tex)。均据主办方原卷与题解独立成卷。旧译见[既有合订稿](../library-restored/2026_Global_8sets_33q.tex)第 4、5 套。[APMO 题面与题解](https://www.apmo-official.org/problems) · [BMO 题面与题解](https://www.hms.gr/43bmo2026/problems.html)
 
 ## 全国决赛原卷待收
 
@@ -129,7 +130,7 @@
 
 ## 统计口径
 
-六批主目录的 11 份独立 TeX 共 122 个题位，其中俄罗斯 8 题复用旧混合稿，重新核源并按官方题号成卷。另有 63 份补充 TeX、748 个题位，目录内合计 74 份独立 TeX、870 个题位。全俄决赛三组有三道跨年级同题，地区赛三组也有三道跨年级同题。开普敦大学竞赛九至十二年级的同题见下表。这些题均按各卷原题号分别计入题位。意大利高一组四种原卷的题目相同，采用第 1 卷的题号和选项顺序，计 18 个题位。德国全国决赛按十二年级卷的 6 个主编号统计，十一年级的两道异文随对应题附录。法国全国统一卷、斯特拉斯堡、诺曼底、雷恩与图卢兹学区卷、法国高中综合竞赛数学卷及英国 UKMOG、MCG 各按原卷大题计数。MCG 第 4 题与同日 UKMOG 第 3 题同题，保留各自题号，计入各自卷内题位。诺曼底学区两组共用第 3 题计 1 题，两种第 4 题各计 1 题。既有合订稿（含墨西哥 OMM 全国邀请赛第四级）和 COMC 官方中文版的链接不增加独立 TeX 或题位统计。意大利个人决赛、团体半决赛 C/D 组和混合团体决赛共 43 个题位均见历史稿，本次核源后纳入本目录的独立卷统计。G20 目录按国家覆盖统计，国际项目严格认证按赛卷统计。除有明确许可的材料外，中文学习稿的公开再版许可仍待核实。
+六批主目录的 11 份独立 TeX 共 122 个题位，其中俄罗斯 8 题复用旧混合稿，重新核源并按官方题号成卷。另有 66 份补充 TeX、793 个题位，目录内合计 77 份独立 TeX、915 个题位。全俄决赛三组有三道跨年级同题，地区赛三组也有三道跨年级同题。开普敦大学竞赛九至十二年级的同题见下表。这些题均按各卷原题号分别计入题位。意大利高一组四种原卷的题目相同，采用第 1 卷的题号和选项顺序，计 18 个题位。德国全国决赛按十二年级卷的 6 个主编号统计，十一年级的两道异文随对应题附录。法国全国统一卷、斯特拉斯堡、诺曼底、雷恩与图卢兹学区卷、法国高中综合竞赛数学卷及英国 UKMOG、MCG 各按原卷大题计数。MCG 第 4 题与同日 UKMOG 第 3 题同题，保留各自题号，计入各自卷内题位。诺曼底学区两组共用第 3 题计 1 题，两种第 4 题各计 1 题。既有合订稿（含墨西哥 OMM 全国邀请赛第四级）和 COMC 官方中文版的链接不增加独立 TeX 或题位统计。意大利个人决赛、团体半决赛 C/D 组和混合团体决赛共 43 个题位均见历史稿，经核源后纳入本目录的独立卷统计。HMMT 二月接力赛、APMO 和巴尔干 BMO 合计 45 个题位亦由历史稿核源后纳入独立卷统计。G20 目录按国家覆盖统计，国际项目严格认证按赛卷统计。除有明确许可的材料外，中文学习稿的公开再版许可仍待核实。
 
 阿根廷、韩国、印度尼西亚和澳大利亚四份 TeX 均经两遍 XeLaTeX 构建与 PDF 逐页检查。韩国 A 卷的 20 个答案、题 2 图和题 9 交点定义均据官方题纸核对。
 
@@ -170,6 +171,8 @@ HMIC、Purple Comet! 高中组和美国女子数学奖 A 卷共新增 55 个独�
 开普敦大学九、十年级卷核对年鉴的 60 个题位、选项及答案，两卷均经 XeLaTeX 编译和逐页检查。九年级第 15 题按递推核得 25，第 18 题按六面翻转核对五个选项。十年级第 27 题对照原印核查三处指数，并独立验证最小值 26。
 
 意大利个人决赛、团体半决赛 C/D 组及混合团体决赛逐题对照官方原卷，校正混合决赛第 7 题所求为两个年份的数值之和。混合决赛第 17 题的精确面积 $111\pi+144$ 对应填答 0492，第 18 题按六次单位根校验仍为 0012。两份团体卷的 37 个填答均据官方答案表核对。三卷均经 XeLaTeX 编译和逐页检查。
+
+HMMT 二月接力卷对照八页原卷核对全部 36 道题的分值、题图和末四题评分公式，并逐项核对答案。第 22 题重绘例图的切线经过 7 块小三角形，与原卷的 32 块结果相符。APMO 第 1、2、5 题核对指数和网格行列，第 4 题保留射线延长条件。巴尔干 BMO 第 2 题保留三种允许转角和同时旋转要求，第 3 题核对交点顺序。三卷均经 XeLaTeX 编译和版面检查。
 
 ### 开普敦大学竞赛九至十二年级同题对照
 
