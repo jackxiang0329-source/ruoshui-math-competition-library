@@ -1,0 +1,79 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第 57 届奥地利数学奥林匹克 · 高阶组地区赛}\par\medskip
+{\small 2026 年 3 月 26 日 \quad 240 分钟 \quad 4 题，每题 8 分}
+\end{center}
+\href{https://www.oemo.at/OeMO/problems/}{主办方档案}
+\quad\href{https://www.oemo.at/OeMO/problems/GWF/2026}{官方英文原卷}
+\quad\href{https://www.oemo.at/OeMO/solutions/GWF/2026}{官方英文题解}
+
+中文学习稿按原题号重述，题面及官方题解权利归各权利人。
+
+\section*{题面}
+
+\statement{1}
+正实数 $a,b$ 满足 $(a+4)(b+1)=24$。证明 $a^2+b^2\ge13$，并求等号条件。
+
+\statement{2}
+设正方形 $ABCD$ 的外接圆为 $\Gamma$。
+点 $P$ 在 $\Gamma$ 的劣弧 $CD$ 上且不为端点。
+设直线 $BP$ 与 $AC$ 交于 $Q$，直线 $CP$ 与 $AD$ 交于 $R$。证明 $RQ\perp AC$。
+
+\statement{3}
+设 $n$ 为正整数。对 $\{1,2,\ldots,n\}$ 的每个不含相邻整数的子集，
+求其元素之积的平方，再将这些平方全部相加。空集的乘积按 $1$ 计。
+求所得和 $s_n$。例如 $n=3$ 时，五个子集是
+$\varnothing,\{1\},\{2\},\{3\},\{1,3\}$，故 $s_3=1+1+4+9+9=24$。
+
+\statement{4}
+证明以下两条结论。
+\begin{enumerate}[label=(\alph*)]
+\item 能写成 $3^k+3^n$（$k,n$ 为正整数）的完全平方数有无穷多个。
+\item 能写成 $7^k+7^n$（$k,n$ 为正整数）的完全平方数不存在。
+\end{enumerate}
+
+\section*{解答}
+
+\solution{1}
+由 $(a-2)^2+(b-3)^2\ge0$ 得
+\[
+a^2+b^2\ge4a+6b-13
+=4(a+4)+6(b+1)-35
+\ge 2\sqrt{24(a+4)(b+1)}-35=13.
+\]
+等号须有 $a=2,b=3$，这组数也满足原条件。上式根号中的 $b+1$ 按约束式写出，
+官方英文题解的对应行印成了 $b+6$。
+
+\solution{2}
+设 $H=AP\cap CD$。因 $AC$ 是外接圆直径，$AH\perp CR$；
+且 $CH\perp AR$，故 $H$ 为三角形 $ACR$ 的垂心。
+用模 $180^\circ$ 的有向角，
+$\angle HPQ=\angle APB=\angle ACB=\angle DCA=\angle HCQ$。
+其中中间的两个圆周角等式分别来自同弦 $AB$ 及正方形对角线 $AC$ 的角平分性质。
+因此 $H,P,Q,C$ 共圆，由 $HP\perp CP$ 可知 $HQ\perp CQ$。
+由于 $RH$ 是三角形 $ACR$ 的第三条高，$H,Q,R$ 共线，结论成立。
+
+\solution{3}
+令 $s_0=1$、$s_1=2$。按子集是否含 $n$ 分类，
+$s_n=s_{n-1}+n^2s_{n-2}$（$n\ge2$）。
+代入归纳假设，得 $s_n=n!+n^2(n-1)!=(n+1)!$。
+
+\solution{4}
+(a) 取 $k=2j,n=2j+1$，得到 $(2\cdot3^j)^2$，随正整数 $j$ 增大而严格增大。
+(b) $7\equiv1\pmod3$，故给定的和模 $3$ 为 $2$，而平方数模 $3$ 只能为 $0$ 或 $1$。
+\end{document}

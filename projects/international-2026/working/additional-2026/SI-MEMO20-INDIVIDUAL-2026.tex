@@ -1,0 +1,71 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第 20 届中欧数学奥林匹克 · 个人卷}\par\medskip
+{\small 斯洛文尼亚采列 \quad 2026 年 8 月 25 日 \quad 300 分钟 \quad 4 题}
+\end{center}
+\href{https://memo2026.dmfa.si/?page_id=76}{主办方发布页}
+\quad\href{https://memo2026.dmfa.si/wp-content/uploads/2026/08/MEMO_2026_Individual_en.pdf}{官方英文原卷}
+
+前 $60$ 分钟可就题意提问，每题 $8$ 分，题序与难度无关。
+中文学习稿保留原卷编号，题面权利归各权利人。
+
+\section*{题面}
+
+\statement{I--1}
+求所有函数 $f:\mathbb R\to\mathbb R$，使对任意实数 $x,y$，
+\[
+f\bigl(x+yf(x+y)\bigr)=f(x)f(y)+y^2.
+\]
+
+\statement{I--2}
+有限数列 $A=(a_1,\ldots,a_n)$ 的连续段和集定义为
+\[
+M(A)=\left\{\sum_{k=i}^j a_k:1\le i\le j\le n\right\}.
+\]
+例如，$A=(2,3,2)$ 时，$M(A)=\{2,3,5,7\}$。
+给定正整数 $n$，取两个长度均为 $n$ 的正整数数列 $A=(a_1,\ldots,a_n)$、$B=(b_1,\ldots,b_n)$，
+要求 $M(A)\cap M(B)=\varnothing$。设此时 $\sum_i a_i+\sum_i b_i$ 的最小值为 $k(n)$。
+求 $k(n)$。
+
+\statement{I--3}
+设 $ABC$ 为锐角三角形且 $AB<AC$，其外心为 $O$。
+点 $P,Q$ 均在过 $A$ 且垂直于 $BC$ 的直线上，并满足 $PA=PB$、$QA=QC$。
+记 $M,N$ 分别为 $PQ,BC$ 的中点。直线 $AN$ 与三角形 $ABC$ 的外接圆再交于 $R\ne A$。
+证明线段 $BC,MO,NR$ 的三条垂直平分线共点。
+
+\statement{I--4}
+设 $a_1,a_2,\ldots$ 为正有理数列。若 $a_n$ 的最简分数形式为 $p_n/q_n$
+（$p_n,q_n$ 为互素正整数），则
+\[
+a_{n+1}=\frac{p_n+1}{q_n+1}\qquad(n\ge1).
+\]
+求所有可能的 $a_1$，使得对某个正整数 $k$，乘积 $a_1a_2\cdots a_k$ 为整数。
+
+\section*{选题解答}
+
+\solution{I--2}
+把 $A,B$ 的前缀和分别记为 $s_0=0<s_1<\cdots<s_n$ 与 $t_0=0<t_1<\cdots<t_n$。
+若两对不同下标满足 $s_i+t_j=s_{i'}+t_{j'}$，则两对下标都不相等。
+交换两组下标后可设 $i>i'$。由等式及前缀和严格递增，必有 $j'>j$，
+且 $s_i-s_{i'}=t_{j'}-t_j$ 同时属于两个连续段和集，矛盾。
+因此全部 $(n+1)^2$ 个前缀和之和互异，且均为 $[0,s_n+t_n]$ 内的整数。
+故 $s_n+t_n\ge(n+1)^2-1$。
+取 $A$ 的每项为 $1$、$B$ 的每项为 $n+1$，则 $M(A)=\{1,\ldots,n\}$，
+而 $M(B)$ 中每项都是 $n+1$ 的正倍数，两集确实不交。
+此时总和为 $n+n(n+1)=(n+1)^2-1$，即所求最小值。
+\end{document}
