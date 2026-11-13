@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 13 日，本目录收录 **110 份独立 TeX、551 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 13 日，本目录收录 **143 份独立 TeX、685 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 | 赛卷 | 日期 | 题位 | 中文稿内容 | 原卷 |
 |---|---|---:|---|---|
@@ -155,3 +155,43 @@
 | [第 62 届西班牙数学奥林匹克全国决赛 · 第二场](ES-OME62-FINAL-D2-2026.tex) | 2026-03-14 | 3 | 1 道选题解答 | [原卷](https://drive.google.com/uc?export=download&id=1AYUtObArz8DCdKk_fN38c8CXB2j13S3f) |
 | [第 74 届立陶宛学生数学奥林匹克市镇赛 · 9–10 年级](LT-LMO74-MUNICIPAL-G9-10-2026.tex) | 2026-02-12 | 5 | 1 道选题解答，附官方题解链接 | [原卷](https://svietimas.test.samaninis.lm.lt/TVS/images/stories/2026_olimpiados/uzduotys/lietuvos%20mokiniu%20matematikos%20olimpiados%20uzduotys%20prendimai_2026.pdf) |
 | [第 74 届立陶宛学生数学奥林匹克市镇赛 · 11–12 年级](LT-LMO74-MUNICIPAL-G11-12-2026.tex) | 2026-02-12 | 5 | 1 道选题解答，附官方题解链接 | [原卷](https://svietimas.test.samaninis.lm.lt/TVS/images/stories/2026_olimpiados/uzduotys/lietuvos%20mokiniu%20matematikos%20olimpiados%20uzduotys%20prendimai_2026.pdf) |
+
+## 2026 年 11 月 13 日摩尔多瓦、罗马尼亚与中欧赛卷续录
+
+本批新增 33 套、134 个题位，含 37 道中文选题解答。原卷指纹、语言版本勘误、联合决赛去重和双遍编译结果见[本批质检记录](../../qa/batch-2026-11-13-central-europe-moldova-romania.md)。
+
+| 赛卷 | 日期 | 题位 | 中文稿内容 | 来源 |
+|---|---|---:|---|---|
+| [罗马尼亚数学奥林匹克 · 县级赛／布加勒斯特分区赛 9 年级](RO-ONM-COUNTY-G9-2026.tex) | 2026-03-07 | 4 | 1 道选题解答，附官方题解链接 | [原卷](https://colegiulnegruzzi.ro/_multimedia/_uploads2026/olimpiadaMatematica/subiecteOJM/Cl_9_a_subiecte_OJM_2026_RO.pdf) |
+| [罗马尼亚数学奥林匹克 · 县级赛／布加勒斯特分区赛 10 年级](RO-ONM-COUNTY-G10-2026.tex) | 2026-03-07 | 4 | 1 道选题解答，附官方题解链接 | [原卷](https://colegiulnegruzzi.ro/_multimedia/_uploads2026/olimpiadaMatematica/subiecteOJM/Cl_10_a_subiecte_OJM_2026_RO.pdf) |
+| [罗马尼亚数学奥林匹克 · 县级赛／布加勒斯特分区赛 11 年级](RO-ONM-COUNTY-G11-2026.tex) | 2026-03-07 | 4 | 1 道选题解答，附官方题解链接 | [原卷](https://colegiulnegruzzi.ro/_multimedia/_uploads2026/olimpiadaMatematica/subiecteOJM/Cl_11_a_subiecte_OJM_2026_RO.pdf) |
+| [罗马尼亚数学奥林匹克 · 县级赛／布加勒斯特分区赛 12 年级](RO-ONM-COUNTY-G12-2026.tex) | 2026-03-07 | 4 | 1 道选题解答，附官方题解链接 | [原卷](https://colegiulnegruzzi.ro/_multimedia/_uploads2026/olimpiadaMatematica/subiecteOJM/Cl_12_a_subiecte_OJM_2026_RO.pdf) |
+| [罗马尼亚数学奥林匹克 · 第 76 届全国决赛 9 年级](RO-ONM-FINAL-G9-2026.tex) | 2026-03-31 | 4 | 1 道选题解答，附官方题解链接 | [官方题面及题解](https://www.concurs.imclain.ro/docs/9_solutii_bareme_ONM_2026_de_afisaj.pdf) |
+| [罗马尼亚数学奥林匹克 · 第 76 届全国决赛 10 年级](RO-ONM-FINAL-G10-2026.tex) | 2026-03-31 | 4 | 1 道选题解答，附官方题解链接 | [官方题面及题解](https://www.concurs.imclain.ro/docs/10_solutii_bareme_ONM_2026%20-%20afisaj.pdf) |
+| [罗马尼亚数学奥林匹克 · 第 76 届全国决赛 11 年级](RO-ONM-FINAL-G11-2026.tex) | 2026-03-31 | 4 | 1 道选题解答，附官方题解链接 | [官方题面及题解](https://www.concurs.imclain.ro/docs/11_solutii_bareme_ONM_2026%20-%20afisaj.pdf) |
+| [罗马尼亚数学奥林匹克 · 第 76 届全国决赛 12 年级](RO-ONM-FINAL-G12-2026.tex) | 2026-03-31 | 4 | 1 道选题解答，附官方题解链接 | [官方题面及题解](https://www.concurs.imclain.ro/docs/12_solutii_bareme_ONM_2026%20-%20afisaj.pdf) |
+| [罗马尼亚数学奥林匹克 · 加拉茨地方赛 9 年级](RO-ONM-GALATI-LOCAL-G9-2026.tex) | 2026-02-07 | 4 | 1 道选题解答，附官方题解链接 | [原卷](https://cdn.edupedu.ro/wp-content/uploads/2026/02/subiecte-ONM-etapa-locala.pdf) |
+| [罗马尼亚数学奥林匹克 · 加拉茨地方赛 10 年级](RO-ONM-GALATI-LOCAL-G10-2026.tex) | 2026-02-07 | 4 | 1 道选题解答，附官方题解链接 | [原卷](https://cdn.edupedu.ro/wp-content/uploads/2026/02/subiecte-ONM-etapa-locala.pdf) |
+| [罗马尼亚数学奥林匹克 · 加拉茨地方赛 11 年级](RO-ONM-GALATI-LOCAL-G11-2026.tex) | 2026-02-07 | 4 | 1 道选题解答，附官方题解链接 | [原卷](https://cdn.edupedu.ro/wp-content/uploads/2026/02/subiecte-ONM-etapa-locala.pdf) |
+| [罗马尼亚数学奥林匹克 · 加拉茨地方赛 12 年级](RO-ONM-GALATI-LOCAL-G12-2026.tex) | 2026-02-07 | 4 | 1 道选题解答，附官方题解链接 | [原卷](https://cdn.edupedu.ro/wp-content/uploads/2026/02/subiecte-ONM-etapa-locala.pdf) |
+| [罗马尼亚数学奥林匹克 · 马拉穆列什地方赛 9 年级](RO-ONM-MARAMURES-LOCAL-G9-2026.tex) | 2026-02-07 | 4 | 1 道选题解答，附官方题解链接 | [原卷](https://ssmr.cunbm.utcluj.ro/wp-content/uploads/2026/02/a09_subiect_matematica_locala-MM_2026.pdf) |
+| [罗马尼亚数学奥林匹克 · 马拉穆列什地方赛 10 年级](RO-ONM-MARAMURES-LOCAL-G10-2026.tex) | 2026-02-07 | 4 | 1 道选题解答，附官方题解链接 | [原卷](https://ssmr.cunbm.utcluj.ro/wp-content/uploads/2026/02/a10_subiect_matematica_locala-MM_2026.pdf) |
+| [罗马尼亚数学奥林匹克 · 马拉穆列什地方赛 11 年级](RO-ONM-MARAMURES-LOCAL-G11-2026.tex) | 2026-02-07 | 4 | 1 道选题解答，附官方题解链接 | [原卷](https://ssmr.cunbm.utcluj.ro/wp-content/uploads/2026/02/a11_subiect_matematica_locala-MM_2026.pdf) |
+| [罗马尼亚数学奥林匹克 · 马拉穆列什地方赛 12 年级](RO-ONM-MARAMURES-LOCAL-G12-2026.tex) | 2026-02-07 | 4 | 1 道选题解答，附官方题解链接 | [原卷](https://ssmr.cunbm.utcluj.ro/wp-content/uploads/2026/02/a12_subiect_matematica_locala-MM_2026.pdf) |
+| [摩尔多瓦数学奥林匹克区／市赛 · 9 年级](MD-OM-DISTRICT-G9-2026.tex) | 2026-02-07 | 5 | 2 道选题解答，附官方题解链接 | [原卷](https://ance.gov.md/sites/default/files/or_matem_9_subiecte_rom_2026.pdf) |
+| [摩尔多瓦数学奥林匹克区／市赛 · 10 年级](MD-OM-DISTRICT-G10-2026.tex) | 2026-02-07 | 5 | 1 道选题解答，附官方题解链接 | [原卷](https://ance.gov.md/sites/default/files/or_matem_10_subiecte_rom_2026.pdf) |
+| [摩尔多瓦数学奥林匹克区／市赛 · 11 年级](MD-OM-DISTRICT-G11-2026.tex) | 2026-02-07 | 5 | 1 道选题解答，附官方题解链接 | [原卷](https://ance.gov.md/sites/default/files/or_matem_11_subiecte_rom_2026.pdf) |
+| [摩尔多瓦数学奥林匹克区／市赛 · 12 年级](MD-OM-DISTRICT-G12-2026.tex) | 2026-02-07 | 5 | 1 道选题解答，附官方题解链接 | [原卷](https://ance.gov.md/sites/default/files/or_matem_12_subiecte_rom_2026.pdf) |
+| [第 69 届摩尔多瓦全国数学奥林匹克 · 9 年级第 2 场](MD-ORM69-FINAL-G9-D2-2026.tex) | 2026-03-01 | 4 | 2 道选题解答，附官方题解链接 | [原卷](https://ance.gov.md/sites/default/files/omrm_matem_9_subiecte_rom_ziua_2_2026final.pdf) |
+| [第 69 届摩尔多瓦全国数学奥林匹克 · 10 年级第 1 场](MD-ORM69-FINAL-G10-D1-2026.tex) | 2026-02-28 | 4 | 2 道选题解答，附官方题解链接 | [原卷](https://ance.gov.md/sites/default/files/omrm_matem_10_subiecte_rom_ziua_1_2026.pdf) |
+| [第 69 届摩尔多瓦全国数学奥林匹克 · 10 年级第 2 场](MD-ORM69-FINAL-G10-D2-2026.tex) | 2026-03-01 | 4 | 1 道选题解答，附官方题解链接 | [原卷](https://ance.gov.md/sites/default/files/omrm_matem_10_subiecte_rom_ziua_2_2026.pdf) |
+| [第 69 届摩尔多瓦全国数学奥林匹克 · 11 年级第 1 场](MD-ORM69-FINAL-G11-D1-2026.tex) | 2026-02-28 | 4 | 1 道选题解答，附官方题解链接 | [原卷](https://ance.gov.md/sites/default/files/omrm_2026_cl_xi_subiecte1_ro.pdf) |
+| [第 69 届摩尔多瓦全国数学奥林匹克 · 11 年级第 2 场](MD-ORM69-FINAL-G11-D2-2026.tex) | 2026-03-01 | 4 | 2 道选题解答，附官方题解链接 | [原卷](https://ance.gov.md/sites/default/files/omrm_2026_cl_xi_subiecte2_ro.pdf) |
+| [第 69 届摩尔多瓦全国数学奥林匹克 · 12 年级第 1 场](MD-ORM69-FINAL-G12-D1-2026.tex) | 2026-02-28 | 4 | 2 道选题解答，附官方题解链接 | [原卷](https://ance.gov.md/sites/default/files/orm_matem_12_subiecte_rus_ziua_1_0.pdf) |
+| [第 69 届摩尔多瓦全国数学奥林匹克 · 12 年级第 2 场](MD-ORM69-FINAL-G12-D2-2026.tex) | 2026-03-01 | 4 | 1 道选题解答，附官方题解链接 | [原卷](https://ance.gov.md/sites/default/files/orm_matem_12_subiecte_rus_ziua_2_0.pdf) |
+| [第 75 届捷克、斯洛伐克数学奥林匹克 · A 组决赛第 1 场](CZ-SK-MO75-FINAL-A-D1-2026.tex) | 2026-03-16 | 3 | 1 道选题解答，附官方题解链接 | [原卷](https://www.skmo.sk/dokument.php?id=5863) |
+| [第 75 届捷克、斯洛伐克数学奥林匹克 · A 组决赛第 2 场](CZ-SK-MO75-FINAL-A-D2-2026.tex) | 2026-03-17 | 3 | 完整题面，附官方题解链接 | [原卷](https://www.skmo.sk/dokument.php?id=5863) |
+| [第 75 届斯洛伐克数学奥林匹克 · Z9 组地区赛](SK-MO75-REGIONAL-Z9-2026.tex) | 2026-03-27 | 4 | 1 道选题解答，附官方题解链接 | [原卷](https://www.skmo.sk/dokument.php?id=5869) |
+| [第 75 届斯洛伐克数学奥林匹克 · B 组校级赛](SK-MO75-SCHOOL-B-2026.tex) | 2026-01-27 | 3 | 1 道选题解答，附官方题解链接 | [原卷](https://www.skmo.sk/dokument.php?id=5851) |
+| [第 75 届斯洛伐克数学奥林匹克 · C 组校级赛](SK-MO75-SCHOOL-C-2026.tex) | 2026-01-27 | 3 | 1 道选题解答，附官方题解链接 | [原卷](https://www.skmo.sk/dokument.php?id=5848) |
+| [2026 年 CAPS 数学竞赛](CAPS-MATCH-2026.tex) | 2026-06-21 至 24 | 6 | 1 道选题解答，附官方题解链接 | [原卷](https://www.skmo.sk/dokument.php?id=6300) |
