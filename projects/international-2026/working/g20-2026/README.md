@@ -2,7 +2,7 @@
 
 截至 2026 年 11 月 13 日。按 [G20 的 19 个国家成员](https://www.g20.org.za/about-g20/g20-members/) 建档。每国选一套有代表性的 2026 年高中竞赛或选拔赛。赛季跨年时以所选试卷的实际举行日期为准。欧盟和非盟作为地区组织单列于成员来源，国家覆盖率的分母为 19。
 
-**六批目录覆盖 19/19 国，均有 2026 年高中竞赛中文材料。** 其中 18 国已有对应赛卷的全部题面，印度尼西亚有县市选拔全部 20 道题干，基础部分 10 道选择题的官方选项待收。目录包含 10 份独立工作稿（116 个题位）和 9 国的既有材料。地区赛、选拔赛和决赛的级别见各国条目。本页另收 25 套独立补充卷（217 个题位），另有已收国际卷、墨西哥 OMM 邀请赛及加拿大 COMC 官方中文版链接。同卷不同版本只计一次。
+**六批目录覆盖 19/19 国，均有 2026 年高中竞赛中文材料。** 其中 18 国已有对应赛卷的全部题面，印度尼西亚有县市选拔全部 20 道题干，基础部分 10 道选择题的官方选项待收。目录包含 10 份独立工作稿（116 个题位）和 9 国的既有材料。地区赛、选拔赛和决赛的级别见各国条目。本页另收 28 套独立补充卷（234 个题位），另有已收国际卷、墨西哥 OMM 邀请赛及加拿大 COMC 官方中文版链接。同卷不同版本只计一次。
 
 ## 第 1 批 · 南美洲与墨西哥
 
@@ -34,7 +34,7 @@
 | 印度 | [HBCSE 原卷](https://olympiads.hbcse.tifr.res.in/wp-content/uploads/2026/01/INMO-2026.pdf) · [含题干的官方终版解答](https://olympiads.hbcse.tifr.res.in/wp-content/uploads/2026/10/INMO_2026.pdf) | [INMO，6 题](IN-INMO-2026.tex)。已核第 3 题劣弧与垂直条件、第 5 题三次反射顺序、第 6 题三种对决结果及 356 小时。 |
 | 印度尼西亚 | [教育部 OSN 高中组公告](https://www.kemendikdasmen.go.id/siaran-pers/16165-osn-dikmen-2026-resmi-dibuka-dorong-pengembangan-talenta-sains-berkelanjutan) · [Blog Koma／LPC 底本](https://id.scribd.com/document/1060151791/2026-Solusi-OSNK-Mat-SMA-by-Blog-Koma-dan-LPC) | [6 月 18 日高中 OSN-K 县市选拔，20 道题干](ID-OSNK-SMA-2026.tex)。依 Blog Koma／LPC 题序，卷末记录编号与条件异文。[Folder OSN 的三页 PDF](https://drive.google.com/file/d/1qqlXUmxlcfr0E7TSbQ0mfU_o6HkY9No2/view)也仅列题干。基础部分 10 道选择题的官方选项、全国决赛整卷待收。 |
 | 澳大利亚 | [墨尔本大学竞赛网站](https://mathscomp.ms.unimelb.edu.au/) · [高中组官方原卷](https://mathscomp.ms.unimelb.edu.au/documents/359/Senior_2026.pdf) | [墨尔本大学中学生数学竞赛高中组，7 题](AU-MELBOURNE-SENIOR-2026.tex)，面向维多利亚州 11—12 年级。第 1 题奖金顺序按官方原文，第 3 题按原卷重绘跨棱等角图，第 4 题核对 $a_m^2\le 2a_{m^2}$。[全国 AMO](https://amt.edu.au/amo) 决赛卷待收。 |
-| 沙特阿拉伯 | [KAUST 赛事官网](https://academy.kaust.edu.sa/program/pre-university/kaust-mathematics-competition/) · [官方题解册](https://academy.kaust.edu.sa/wp-content/uploads/2026/10/KMC-Booklet-First-Round.pdf) | [KAUST 高中组第二轮，8 题](SA-KMC-SENIORS-R2-2026.tex)。按官方册第 33—35 页核对。第 1 题正十边形与正七边形按单位共边重绘，第 8 题由页图核清各分式方向。 |
+| 沙特阿拉伯 | [KAUST 赛事官网](https://academy.kaust.edu.sa/program/pre-university/kaust-mathematics-competition/) · [官方题解册](https://academy.kaust.edu.sa/wp-content/uploads/2026/10/KMC-Booklet-First-Round.pdf) | [KAUST 高中组第二轮，8 题](SA-KMC-SENIORS-R2-2026.tex)。按官方册第 33—35 页核对。第 1 题正十边形与正七边形按单位共边重绘，第 8 题由页图核清各分式方向。[KAUST 公告](https://www.kaust.edu.sa/en/news/kaust-launches-national-mathematics-competition-for-young-saudi-talent)将第一轮列在 2025 年 12 月 13 日，按开考日期归入 2025 年。 |
 
 ## 第 5 批 · 西欧与南欧
 
@@ -78,11 +78,14 @@
 | 第 5 批 · 法国 | [法国高中综合竞赛数学卷，3 道大题、36 个小问](FR-CGL-MATH-2026.tex)，3 月 17 日，普通高中毕业年级数学专修组。 | [试卷 26-CGLMATH 存档](https://www.vmaths.fr/wp-content/uploads/CG/Concours_General_2026_enonce.pdf) · [法国教育部日程](https://www.education.gouv.fr/bo/2025/Hebdo40/MENE2524695N) |
 | 第 5 批 · 德国 | [第 65 届德国数学奥赛全国决赛十二年级，6 题，附十一年级两道异文](DE-MO65-FINAL-G12-2026.tex)，汉堡，6 月 8—9 日。十一年级另有 4 道同题，均附原题号。 | [主办方按年级分日的原卷档案](https://www.mathematik-olympiaden.de/moev/aufgaben/aufgabenarchiv-2?view=aufgabenarchiv) · [赛程](https://mo2026.de/) |
 | 第 5 批 · 法国 | [斯特拉斯堡学区卷，3 道大题及 2 份附页](FR-ONM-STRASBOURG-2026.tex)，3 月 18 日，通用题、数学专修题和其他组题各 1 道。 | [斯特拉斯堡学区 10 页原卷](https://pedagogie.ac-strasbourg.fr/fileadmin/pedagogie/mathematiques/Competitions/Olympiades/Palmares-Sujets-Corriges/2026_Olympiades_Acad_Sujet.pdf) |
+| 第 5 批 · 法国 | [诺曼底学区团队卷，3 道大题](FR-ONM-NORMANDIE-2026.tex)，3 月 18 日。合并共用第 3 题，保留两组各自的第 4 题。 | [诺曼底学区发布页](https://mathematiques.ac-normandie.fr/O1?id_evenement=26) · [数学专修组原卷](https://mathematiques.ac-normandie.fr/docrestreint.api/1379/19d386a05949a863ff3d00805fa73dff5f0fa013d0b3f80d1fbbd4374f012497/pdf/oly26_eds_academique.pdf) · [非数学专修组原卷](https://mathematiques.ac-normandie.fr/docrestreint.api/1381/36a7cdcef9d803bef2733eddde785e61d9741d5f98ec49fa1c0b04dc1213048c/pdf/oly26_non_eds_academique.pdf) |
 | 第 5 批 · 德国 | [第 66 届德国数学奥赛校内轮十一年级及以上，4 题](DE-MO66-SCHOOL-G11PLUS-2026.tex)，2026/27 赛季，2026 年 9 月起举行。 | [主办方德语原卷](https://www.mathematik-olympiaden.de/moev/index.php?datei=A66121.pdf&format=raw&option=com_download&thema=a) · [历届档案](https://www.mathematik-olympiaden.de/moev/aufgaben/aufgabenarchiv-2?view=aufgabenarchiv) |
 | 第 5 批 · 意大利 | [数学奥赛二月地区选拔，17 题](IT-ODMAT-DISTRETTUALE-2026.tex)，2 月 11 日。保留 12 道单选、2 道填空和 3 道证明题，附官方答案链接及前 14 题答案。 | [主办方题库](https://olimpiadi.dm.unibo.it/le-gare/gare-distrettuali/) · [含原卷与评分的官方题解册](https://olimpiadi.dm.unibo.it/wp-content/uploads/2026/03/Soluzioni2026.pdf) |
 | 第 6 批 · 南非参赛 | [第 33 届泛非数学奥赛 PAMO，6 题](PAMO-XXXIII-2026.tex)，科特迪瓦亚穆苏克罗，6 月 30 日—7 月 1 日。 | [主办方两日题面](https://www.pamoofficial.org/problems/#pamo-2026) · [南非数学基金会赛事记录](https://samf.ac.za/en/pan-african-mathematics-olympiad) |
 | 第 6 批 · 南非 | [开普敦大学数学竞赛十二年级，30 题](ZA-UCT-G12-2026.tex)，4 月 23 日。附原卷数字选项、官方答案和五幅重绘题图。 | [主办方年鉴入口](https://www.uctmathscompetition.org.za/trainingmaterials) · [2026 年鉴，印刷页 45—54](https://drive.google.com/file/d/118ssMBrhsyyEmVT1Q47UdcFqwJA349HC/view) |
 | 第 6 批 · 俄罗斯参赛 | [第 22 届扎乌特科夫国际奥赛数学卷，6 题](IZHO-XXII-2026.tex)，哈萨克斯坦阿拉木图，1 月 11—12 日。 | [主办方赛事及赛程](https://izho.kz/press-release-2026/) · [第一天题纸存档](https://files.k12mathcontests.com/izho_2026_day1.pdf) · [第二天题纸存档](https://files.k12mathcontests.com/izho_2026_day2.pdf) |
+| 第 6 批 · 俄罗斯 | [第 23 届沙雷金几何口试十至十一年级，6 题](RU-SHARYGIN-ORAL-G10-11-2026.tex)，4 月 12 日。 | [主办方发布页](https://olympiads.mccme.ru/ustn/) · [俄文原卷](https://olympiads.mccme.ru/ustn/usl26ge.pdf) · [官方解答](https://olympiads.mccme.ru/ustn/resh26ge.pdf) |
+| 第 6 批 · 俄罗斯 | [第 22 届沙雷金几何奥赛决赛十年级，8 题](RU-SHARYGIN-FINAL-G10-2026.tex)，决赛活动日程为 7 月 30 日至 8 月 2 日，试题分两天，每天 4 题。 | [主办方公告](https://geomolymp.ru/en/news/17-cpisok-priglashyonnyh-na-final-olimpiady-sharygina-2025-2026.html) · [官方俄文题解册](https://www.geometry.ru/olimp/2026/2026_final_sol_rus.pdf) · [官方英文题解册](https://www.geometry.ru/olimp/2026/2026_final_sol_eng.pdf) |
 
 [亚太 APMO（5 题）与巴尔干 BMO（4 题）](../library-restored/2026_Global_8sets_33q.tex)可在既有合订稿中查阅，对应第 4、5 套。[APMO 原卷](https://www.apmo-official.org/static/problems/apmo2026_prb.pdf) · [BMO 原卷](https://hms.gr/43bmo2026/pdf/BMO2026_Problems_All_Languages_Country_Order.pdf)
 
@@ -96,7 +99,7 @@
 
 ## 统计口径
 
-六批主目录的 10 份独立 TeX 共 116 个题位，其中俄罗斯 8 题复用旧混合稿，重新核源并按官方题号成卷。另有 25 份补充 TeX、217 个题位，目录内合计 35 份独立 TeX、333 个题位。德国全国决赛按十二年级卷的 6 个主编号统计，十一年级的两道异文随对应题附录。法国全国统一卷、斯特拉斯堡学区卷、法国高中综合竞赛数学卷及英国 UKMOG 各按原卷大题计数。既有合订稿（含墨西哥 OMM 全国邀请赛第四级）和 COMC 官方中文版的链接不增加独立 TeX 或题位统计。G20 目录按国家覆盖统计，国际项目严格认证按赛卷统计。除有明确许可的材料外，中文学习稿的公开再版许可仍待核实。
+六批主目录的 10 份独立 TeX 共 116 个题位，其中俄罗斯 8 题复用旧混合稿，重新核源并按官方题号成卷。另有 28 份补充 TeX、234 个题位，目录内合计 38 份独立 TeX、350 个题位。德国全国决赛按十二年级卷的 6 个主编号统计，十一年级的两道异文随对应题附录。法国全国统一卷、斯特拉斯堡与诺曼底学区卷、法国高中综合竞赛数学卷及英国 UKMOG 各按原卷大题计数。诺曼底学区两组共用第 3 题计 1 题，两种第 4 题各计 1 题。既有合订稿（含墨西哥 OMM 全国邀请赛第四级）和 COMC 官方中文版的链接不增加独立 TeX 或题位统计。G20 目录按国家覆盖统计，国际项目严格认证按赛卷统计。除有明确许可的材料外，中文学习稿的公开再版许可仍待核实。
 
 阿根廷、韩国、印度尼西亚和澳大利亚四份 TeX 均经两遍 XeLaTeX 构建与 PDF 逐页检查。韩国 A 卷的 20 个答案、题 2 图和题 9 交点定义均据官方题纸核对。
 
@@ -115,3 +118,5 @@ Jacob Palis 高中三级卷核对 15 道题和官方答案，第 2、8、9 题�
 意大利二月地区选拔卷以官方原卷与题解为底本，核对第 4、12 题的根式、分数选项及前 14 题答案。加拿大 CLMC 按原卷页图核对全部 15 道选择题并用官方解答交叉检查。五月奥赛第二级与阿根廷 OMA 分区赛第三级分别按双语原卷和三道题帖整理。四份 TeX 均经 XeLaTeX 编译及逐页检查。
 
 阿根廷 IMO 选拔卷核对 3 月 26、27 日的六道分题档案。开普敦大学十二年级卷对照年鉴核对 30 道题及答案，第 12、18、19、27、29 题以 TikZ 重绘，图形题保留原题图的拓扑关系和数据。两份 TeX 均经 XeLaTeX 编译和逐页检查。
+
+沙雷金口试与决赛分别按各自官方原卷核对题号及几何条件。诺曼底学区卷对照两个分组的原卷，复核卡片阴影、递推式和表格原有的空格。三份 TeX 均经 XeLaTeX 编译和逐页检查。

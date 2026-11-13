@@ -1,0 +1,84 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,xurl,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{itemsep=6pt,leftmargin=2.5em}
+\newcommand{\problem}[1]{\subsection*{第 #1 题}}
+\begin{document}
+\begin{center}{\Large\sffamily\bfseries 2026 年沙雷金几何奥赛口试 · 十至十一年级}\par\medskip {\small 第 22 届沙雷金几何奥赛 \quad 第 23 届几何口试 \quad 2026 年 4 月 12 日}\end{center}
+\noindent 原卷：\url{https://olympiads.mccme.ru/ustn/usl26ge.pdf}\par
+\noindent 中文学习稿，依原卷独立重述数学条件。原题权利归相应主办方或作者。\par
+\noindent 莫斯科口试共六题。原 PDF 将同组题面重复排印以供分发，本稿按原题号各录一次。
+
+\problem{1}
+用两个大小相同的圆盘完全覆盖一个边长为 $3,4,5$ 的三角形。求圆盘直径的最小值。
+
+\problem{2}
+已画出三角形 $ABC$ 及其外接圆，并标出了内心 $I$。仅用直尺，且至多画四条直线，作出一条平行于边 $AB$ 的直线。
+\begin{center}
+\begin{tikzpicture}[scale=.70]
+ \coordinate (A) at (210:2.1);
+ \coordinate (B) at (333:2.1);
+ \coordinate (C) at (76:2.1);
+ \pgfmathsetmacro{\a}{4.2*sin(103/2)}
+ \pgfmathsetmacro{\b}{4.2*sin(134/2)}
+ \pgfmathsetmacro{\c}{4.2*sin(123/2)}
+ \path let \p1=(A),\p2=(B),\p3=(C) in
+  coordinate (I) at ({(\a*\x1+\b*\x2+\c*\x3)/(\a+\b+\c)},{(\a*\y1+\b*\y2+\c*\y3)/(\a+\b+\c)});
+ \draw (0,0) circle[radius=2.1];
+ \draw (A)--(B)--(C)--cycle;
+ \fill (I) circle[radius=1.7pt] node[above left] {$I$};
+ \node[below left] at (A) {$A$};
+ \node[below right] at (B) {$B$};
+ \node[above] at (C) {$C$};
+\end{tikzpicture}
+\end{center}
+
+\problem{3}
+空间四边形 $ABCD$ 的四条边依次与一个球面相切，切点为 $K,L,M,N$。证明线段 $AC$ 与 $BD$ 的中点、球心以及四边形 $KLMN$ 的外接圆圆心共面。
+
+\problem{4}
+给定两点 $A,B$ 以及以 $AB$ 为弦的一个固定圆。点 $C$ 在该圆上运动。设 $AA_1$、$BB_1$ 为三角形 $ABC$ 的两条高，它们所在的直线交于 $H$。三角形 $A_1CB_1$ 从 $C$ 引出的中线与三角形 $AHB$ 从 $H$ 引出的中线所在直线交于 $Q$。求点 $Q$ 的轨迹。
+
+\clearpage
+\problem{5}
+三角形 $ABC$ 的内切圆与边 $BC$ 相切于 $D$，其外心和内心分别为 $O$ 和 $I$。在线段 $AD$ 上取点 $X$，满足 $AX:XD=2:1$。证明
+\[
+ \angle DIX+\angle AIO=180^\circ.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.68]
+ \coordinate (B) at (0,0);
+ \coordinate (C) at (6,0);
+ \coordinate (A) at (2,4);
+ \coordinate (O) at (3,1);
+ \pgfmathsetmacro{\pa}{6}
+ \pgfmathsetmacro{\pb}{sqrt(32)}
+ \pgfmathsetmacro{\pc}{sqrt(20)}
+ \pgfmathsetmacro{\ix}{(2*\pa+6*\pc)/(\pa+\pb+\pc)}
+ \pgfmathsetmacro{\iy}{4*\pa/(\pa+\pb+\pc)}
+ \coordinate (I) at (\ix,\iy);
+ \coordinate (D) at (\ix,0);
+ \coordinate (X) at ($(A)!{2/3}!(D)$);
+ \draw[blue!55!black] (I) circle[radius=\iy];
+ \draw (A)--(B)--(C)--cycle (A)--(D);
+ \draw[dashed] (I)--(D) (I)--(X) (A)--(I)--(O);
+ \foreach \pt/\pos in {A/above,B/below left,C/below right,D/below,I/above right,X/left,O/right}{
+  \fill (\pt) circle[radius=1.6pt] node[\pos] {$\pt$};
+ }
+\end{tikzpicture}
+\end{center}
+
+\problem{6}
+在三角形 $ABC$ 中，$\angle B=60^\circ$。记外心为 $O$，内心为 $I$，与边 $AC$ 相切的旁切圆圆心为 $I_b$。直线 $OI$ 分别交直线 $AB$、$BC$ 于 $C_1$、$A_1$，直线 $OI_b$ 分别交直线 $AB$、$BC$ 于 $C_2$、$A_2$。令 $B_1=AA_1\cap CC_1$，$B_2=AA_2\cap CC_2$。证明线段 $B_1B_2$ 的中点到 $A$、$C$ 等距。
+
+\noindent \href{https://olympiads.mccme.ru/ustn/resh26ge.pdf}{官方俄文解答}。
+
+\end{document}
