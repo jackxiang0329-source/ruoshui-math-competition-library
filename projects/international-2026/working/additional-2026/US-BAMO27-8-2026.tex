@@ -1,0 +1,68 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\renewcommand{\statement}[1]{\par\medskip\noindent\textbf{第 \Alph{bamoproblem} 题}\enspace\stepcounter{bamoproblem}\ignorespaces}
+\renewcommand{\solution}[1]{\par\medskip\noindent\setcounter{bamoproblem}{#1}\textbf{第 \Alph{bamoproblem} 题}\enspace\ignorespaces}
+\newcounter{bamoproblem}\setcounter{bamoproblem}{1}
+\begin{center}
+{\Large\sffamily\bfseries 第 27 届旧金山湾区数学奥林匹克 · BAMO-8}\par\medskip
+{\small 2026-02-25\quad 原题编号 A 至 E}
+\end{center}
+\href{https://www.bamo.org/archives/examfiles/bamo2026-prob-sol260225.pdf}{官方题面及题解第 1–2 页}
+
+\section*{题面}
+
+\statement{1} 如图，$T=ABCD$ 是边长分别为 $1,1,1,2$ 的等腰梯形，底角 $A,B$ 相等。
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+\draw (0,0) node[below]{$A$} -- (2,0) node[below]{$B$} --
+(1.5,.866) node[above]{$C$} -- (.5,.866) node[above]{$D$} -- cycle;
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=(\alph*)]
+\item 画图把 $T$ 分成四块全等梯形，每块均与 $T$ 相似，且各块互不重叠，恰好铺满 $T$。
+\item 改成分成九块全等梯形，其余要求相同。两问均须画清切割方式。
+\end{enumerate}
+
+\statement{2} 设 $a>0$ 为实数，$b$ 为不超过 $a$ 的最大整数，$c$ 为不超过 $ab$ 的最大整数，且 $ac=42$。求所有满足这些条件的 $a$，并说明没有其他解。等价地，求解 $a\lfloor a\lfloor a\rfloor\rfloor=42$。
+
+\statement{3} 有一块长方体砖。它能用一次切割分成两块全等的长方体砖，且每一小块均与原砖相似。求原砖一组可能的长、宽、高，并说明理由。
+
+\statement{4} 两个不同的正方形边长均为 $4$，且中心重合。按图叠放后，公共部分为八边形，外侧有八个直角三角形。若其中一个直角三角形的两条直角边长为 $a,b$，斜边长为 $c$，证明它的面积等于 $a+b-c$。
+\begin{center}
+\begin{tikzpicture}[scale=.58]
+\draw (-2,-2) rectangle (2,2);
+\begin{scope}[rotate=38]
+\draw (-2,-2) rectangle (2,2);
+\end{scope}
+\coordinate (T) at ({2*cos(38)-2*sin(38)},{2*sin(38)+2*cos(38)});
+\path[name path=left] (T)--({-2*cos(38)-2*sin(38)},{-2*sin(38)+2*cos(38)});
+\path[name path=right] (T)--({2*cos(38)+2*sin(38)},{2*sin(38)-2*cos(38)});
+\path[name path=top] (-2,2)--(2,2);
+\path[name intersections={of=left and top,by=L}];
+\path[name intersections={of=right and top,by=R}];
+\filldraw[fill=gray!28] (L)--node[above left] {$a$} (T)--node[above right] {$b$} (R)--node[below] {$c$} cycle;
+\end{tikzpicture}
+\end{center}
+
+\statement{5} 露和另外六名同学上逻辑课。老师给每人指定一个身份，说真话者只能说真话，说谎者只能说假话。除了走神的露，其他同学都知道每个人的身份。七人围坐成一圈。老师逐一问每个人「坐在你左边的人是说真话者吗」，每个人必须依其身份回答「是」或「否」。露最后被问。她听到之前的六人恰好回答了三次「是」和三次「否」，顺序任意。她突然发现，即使不知道自己的身份，也能按规则回答。她应答什么，为什么？
+
+\section*{选题解答}
+
+\solution{2} 令 $c(a)=\lfloor a\lfloor a\rfloor\rfloor$。当 $a<1$ 时左边为 $0$，而在 $a\ge1$ 时 $c(a)$ 为正且不减，所以 $ac(a)$ 严格递增。又 $3c(3)=27<42<64=4c(4)$，故 $3<a<4$，从而 $b=3$，$c\in\{9,10,11\}$。由于 $a<4$，只有 $c=11$ 可能。取 $a=42/11$，确有 $b=3,c=11$，故为唯一解。
+
+\solution{5} 某人的回答为「是」当且仅当他与左邻身份相同。因此每次「否」代表一次身份变换，沿一整圈变换次数必为偶数。前六次有三次「否」，所以露必须回答「否」，使总数为四。
+\end{document}

@@ -1,0 +1,49 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第 67 届国际数学奥林匹克 · 第 2 场}\par\medskip
+{\small 2026-07-16\quad 中国上海，270 分钟，每题 7 分}
+\end{center}
+\href{https://www.imo-official.org/assets/documents/problems/2026/2026_chs.pdf}{官方原卷第 2 页}
+
+\section*{题面}
+
+\statement{4} 取定双方都知道的角度 $0^\circ<\theta<180^\circ$。单于先任意剪出一个三角形 $T$。重复下列过程。
+\begin{itemize}
+\item 若 $T$ 的某个内角等于 $\theta$，游戏结束，木兰获胜。
+\item 否则，木兰在 $T$ 的边界上选一个非顶点 $P$，沿 $P$ 与其对面顶点的连线剪开，得到两个三角形。
+\item 单于丢掉其中一个三角形，剩下的作为新的 $T$。
+\end{itemize}
+求所有 $\theta$，使木兰无论遇到单于怎样的选择，都能在有限步内获胜。
+
+\statement{5} 求所有函数 $f:\mathbb R_{>0}\to\mathbb R_{>0}$，使任意 $x,y>0$ 均满足
+\[
+ \sqrt{\frac{x^2+f(y)^2}{2}}\ge \frac{f(x)+y}{2}\ge \sqrt{x f(y)}.
+\]
+
+\statement{6} 设无穷序列 $a_1,a_2,\ldots$ 的各项均为大于 $1$ 的整数。对每个正整数 $n$，$a_{n+1}$ 是所有大于 $a_n$ 且与 $a_1,\ldots,a_n$ 的最大公约数分别都大于 $1$ 的正整数中最小的一个。证明存在正整数 $T,L$，使每个正整数 $n$ 都有 $a_{n+T}=a_n+L$。
+
+\section*{选题解答}
+
+\solution{5} 所有解为 $f(x)=x+c$，其中 $c\ge0$。代入后，两侧分别由平方平均不小于算术平均、算术平均不小于几何平均成立。
+\par 证明必要性。取 $x=f(y)$ 得 $f(f(y))=2f(y)-y$。于是对任意 $u>0$，反复作用 $f$ 生成的序列为 $u,u+A,u+2A,\ldots$，其中 $A=f(u)-u\ge0$，因为各项均为正数。设从 $v$ 出发的公差为 $B$。若 $A,B>0$，题设右侧不等式等价于
+\[
+ (\sqrt x-\sqrt{f(y)})^2\ge (f(y)-y)-(f(x)-x).
+\]
+取 $x=u+mA$，并在轨道 $v+(n+1)B=f(v+nB)$ 中选距离 $x$ 至多 $B$ 的项。令 $m\to\infty$，左侧趋于 $0$，故 $B\le A$，交换两条轨道得到 $A=B$。
+\par 若有正公差 $D$，任一点 $t$ 的公差只能为 $0$ 或 $D$。设 $f(x)=x+D$、$f(y)=y$。若 $x>y$，题设左边给出 $(x+D+y)/2\le\sqrt{(x^2+y^2)/2}<x$，故 $x-y>D$。若 $x<y$，交换输入后由右边得 $\sqrt{y(x+D)}\le(x+y)/2<y$，故 $y-x>D$。因此以任一公差为 $D$ 的点为中心、半径为 $D$ 的正实数区间内，所有点的公差均为 $D$。用步长至多 $D$ 的有限链连接任意两点，可知全部公差为 $D$。若无正公差则 $f(x)=x$。
+\end{document}

@@ -1,0 +1,47 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\renewcommand{\statement}[1]{\par\medskip\noindent\textbf{第 9.#1 题}\enspace\ignorespaces}
+\renewcommand{\solution}[1]{\par\medskip\noindent\textbf{第 9.#1 题}\enspace\ignorespaces}
+\begin{center}
+{\Large\sffamily\bfseries 第 65 届乌克兰数学奥林匹克 · 9 年级第 1 场}\par\medskip
+{\small 2026-03-17\quad 乌克兰卢茨克，全国阶段第 1 场}
+\end{center}
+\href{https://drive.google.com/file/d/1GfqiPfCp00qsDODs7Sms5w6F0JZgTXHv/view}{官方题面及题解第 3–5 页}
+
+\section*{题面}
+
+\statement{1} 给定四个数 $a,b,c,d$，每个数的小数点后恰有 $2026$ 个非零数字。用 $x^{(n)}$ 表示将 $x$ 按四舍五入保留到小数点后第 $n$ 位的结果，$1\le n\le2026$。以下情形能否发生？
+\begin{enumerate}[label=(\alph*)]
+\item $a^{(n)}+b^{(n)}$ 与 $c^{(n)}+d^{(n)}$ 的大小关系，在 $n=1,2,3$ 时依次为 $>,<,>$。
+\item 对每个偶数 $n$ 均有 $a^{(n)}+b^{(n)}<c^{(n)}+d^{(n)}$，对每个奇数 $n$ 均有 $a^{(n)}+b^{(n)}>c^{(n)}+d^{(n)}$。
+\end{enumerate}
+
+\statement{2} 在梯形 $ABCD$ 中，底边为 $AD,BC$。两条对角线交于 $Q$，$M,N$ 分别是 $AB,CD$ 的中点。底边 $AD$ 上有一点 $P$，使 $PB=PC$。证明三角形 $PMN$ 与 $QBC$ 相似。
+
+\statement{3} 罗斯季克与斯拉夫科轮流操作，罗斯季克先手。黑板上起初写着 $3$。一步中，玩家把当前的数 $a$ 擦掉，换成 $a+1,a+2,ka$ 中的一个，其中 $k$ 可由当步玩家任选为不小于 $2$ 的整数。谁第一次写出大于 $2026$ 的数，谁就输。谁有必胜策略？
+
+\statement{4} 给定正整数 $c$。考虑所有满足
+\[
+ a_{n+2}=\gcd(a_{n+1},a_n)+c\quad(n\ge1)
+\]
+的正整数数列 $(a_n)$。求所有正整数 $a$，使存在一个这样的数列，其中 $a$ 出现无穷多次。
+
+\section*{选题解答}
+
+\solution{3} 罗斯季克先写 $504$。若对方写 $505$，他写 $2020$；若对方写 $506$，他写 $508$；若对方写不超过 $2026$ 的 $504k$，他写 $504k+1$。每种情况下，他写下的数至少为 $508$，且模 $3$ 余 $1$。
+\par 此后，对方若要保留余数 $1$，只能乘以模 $3$ 余 $1$ 且至少为 $4$ 的数，这会使结果超过 $2026$。因此对方在合法范围内所得的数只能模 $3$ 余 $0$ 或 $2$，罗斯季克加 $1$ 或 $2$ 即可重新得到余数 $1$，且不超过 $2026$。数严格上升，终将到达 $2026$ 或由对方提前越界。
+\end{document}

@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 14 日，本目录收录 **205 份独立 TeX、1,044 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 14 日，本目录收录 **232 份独立 TeX、1,158 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 | 赛卷 | 日期 | 题位 | 中文稿内容 | 原卷 |
 |---|---|---:|---|---|
@@ -264,3 +264,37 @@
 | [卡内基梅隆大学数学竞赛 CMIMC · 团体赛](US-CMIMC-TEAM-2026.tex) | 2026-03-28 | 11 | 1 道中文选题解答，全卷参考答案，附官方题解入口 | [原卷](https://cmimc.com/archive/cmimc2026/team_problems.pdf) |
 
 本批 19 份中文 TeX，共 112 个题位，含 22 道中文选题解答。原卷页码、图形复核与重复赛卷的处理见[逐卷质检记录](../../qa/batch-2026-11-14-poland-russia-cmimc.md)。
+
+## 亚美尼亚、日本、乌克兰及其他赛事 · 2026 年 11 月 14 日补录
+
+| 赛卷 | 日期 | 题位 | 中文稿内容 | 原卷 |
+|---|---|---:|---|---|
+| [亚美尼亚全国数学奥林匹克决赛 · 8 年级第 1 场](AM-NMO-FINAL-G8-D1-2026.tex) | 2026-02-14 | 3 | 本批补录，1 道中文选题解答，附官方题解入口 | [原卷](https://olymp.am/sites/default/file/problems/Ar-Math-1or-8das-HP26.pdf) |
+| [亚美尼亚全国数学奥林匹克决赛 · 8 年级第 2 场](AM-NMO-FINAL-G8-D2-2026.tex) | 2026-02-15 | 3 | 本批补录，2 道中文选题解答，附官方题解入口 | [原卷](https://olymp.am/sites/default/file/problems/Ar-Math-2or-8das-HP26.pdf) |
+| [亚美尼亚全国数学奥林匹克决赛 · 9 年级第 1 场](AM-NMO-FINAL-G9-D1-2026.tex) | 2026-02-14 | 3 | 本批补录，1 道中文选题解答，附官方题解入口 | [原卷](https://olymp.am/sites/default/file/problems/Ar-Math-1or-9das-HP26.pdf) |
+| [亚美尼亚全国数学奥林匹克决赛 · 9 年级第 2 场](AM-NMO-FINAL-G9-D2-2026.tex) | 2026-02-15 | 3 | 本批补录，1 道中文选题解答，附官方题解入口 | [原卷](https://olymp.am/sites/default/file/problems/Ar-Math-2or-9das-HP26.pdf) |
+| [亚美尼亚全国数学奥林匹克决赛 · 10 年级第 1 场](AM-NMO-FINAL-G10-D1-2026.tex) | 2026-02-14 | 3 | 本批补录，2 道中文选题解答，附官方题解入口 | [原卷](https://olymp.am/sites/default/file/problems/Ar-Math-1or-10das-HP26.pdf) |
+| [亚美尼亚全国数学奥林匹克决赛 · 10 年级第 2 场](AM-NMO-FINAL-G10-D2-2026.tex) | 2026-02-15 | 3 | 本批补录，完整中文题面，附官方题解入口 | [原卷](https://olymp.am/sites/default/file/problems/Ar-Math-2or-10das-HP26.pdf) |
+| [亚美尼亚全国数学奥林匹克决赛 · 11–12 年级第 1 场](AM-NMO-FINAL-G11-12-D1-2026.tex) | 2026-02-14 | 3 | 本批补录，1 道中文选题解答，附官方题解入口 | [原卷](https://olymp.am/sites/default/file/problems/Ar-Math-1or-11-12das-HP26.pdf) |
+| [亚美尼亚全国数学奥林匹克决赛 · 11–12 年级第 2 场](AM-NMO-FINAL-G11-12-D2-2026.tex) | 2026-02-15 | 3 | 本批补录，1 道中文选题解答，附官方题解入口 | [原卷](https://olymp.am/sites/default/file/problems/Ar-Math-2or-11-12das-HP26.pdf) |
+| [第 48 届巴西数学奥林匹克 · 二级第 1 场](BR-OBM48-N2-D1-2026.tex) | 2026-10-08 | 3 | 本批补录，2 道中文选题解答 | [原卷](https://www.obm.org.br/content/uploads/2026/10/Prova_2026_Nivel_2.pdf) |
+| [第 48 届巴西数学奥林匹克 · 二级第 2 场](BR-OBM48-N2-D2-2026.tex) | 2026-10-09 | 3 | 本批补录，2 道中文选题解答 | [原卷](https://www.obm.org.br/content/uploads/2026/10/Prova_2026_Nivel_2.pdf) |
+| [加拿大阿尔伯塔高中数学竞赛 · 第 2 轮](CA-AHSMC-PART2-2026.tex) | 2026-02-04 | 5 | 本批补录，3 道中文选题解答，附官方题解入口 | [原卷](https://drive.google.com/file/d/1sciz6YHhx091FQdrIR8noReWmO9PWJZb/view) |
+| [瑞士数学奥林匹克 · 2026 赛季第二轮](CH-SMO-ROUND2-2026.tex) | 2025-12-13 | 6 | 本批补录，2 道中文选题解答，附官方题解入口 | [原卷](https://imosuisse.github.io/files/exams/second-round-2026-english.pdf) |
+| [第 15 届欧洲女子数学奥林匹克 · 第 1 场](EGMO15-D1-2026.tex) | 2026-04-11 | 3 | 历史合订稿拆卷复核，1 道中文选题解答，附官方题解入口 | [原卷](https://www.egmo.org/egmos/egmo15/paper-day1-English.pdf) |
+| [第 15 届欧洲女子数学奥林匹克 · 第 2 场](EGMO15-D2-2026.tex) | 2026-04-12 | 3 | 历史合订稿拆卷复核，1 道中文选题解答，附官方题解入口 | [原卷](https://www.egmo.org/egmos/egmo15/paper-day2-English.pdf) |
+| [第 67 届国际数学奥林匹克 · 第 1 场](IMO67-D1-2026.tex) | 2026-07-15 | 3 | 历史合订稿拆卷复核，1 道中文选题解答 | [原卷](https://www.imo-official.org/assets/documents/problems/2026/2026_chs.pdf) |
+| [第 67 届国际数学奥林匹克 · 第 2 场](IMO67-D2-2026.tex) | 2026-07-16 | 3 | 历史合订稿拆卷复核，1 道中文选题解答 | [原卷](https://www.imo-official.org/assets/documents/problems/2026/2026_chs.pdf) |
+| [第 24 届日本青少年数学奥林匹克 · 本选](JP-JJMO24-FINAL-2026.tex) | 2026-02-11 | 5 | 本批补录，1 道中文选题解答 | [原卷](https://www.imojp.org/archive/mo2026/jjmo/problems/jjmo24hq.pdf) |
+| [第 24 届日本青少年数学奥林匹克 · 预选](JP-JJMO24-PRELIM-2026.tex) | 2025-11-16 | 12 | 本批补录，1 道中文选题解答，附官方答案 | [原卷](https://www.imojp.org/archive/mo2026/jjmo/problems/jjmo24yqa.pdf) |
+| [第 36 届日本数学奥林匹克 · 预选](JP-JMO36-PRELIM-2026.tex) | 2025-11-16 | 12 | 本批补录，3 道中文选题解答，附官方答案 | [原卷](https://www.imojp.org/archive/mo2026/jmo/problems/jmo36yqa.pdf) |
+| [第 17 届罗马尼亚数学大师赛 · 第 1 场](RMM17-D1-2026.tex) | 2026-02-25 | 3 | 历史合订稿拆卷复核，1 道中文选题解答 | [原卷](https://rmms.lbi.ro/rmm2026/pr1/RMM2026-Day1-English.pdf) |
+| [第 17 届罗马尼亚数学大师赛 · 第 2 场](RMM17-D2-2026.tex) | 2026-02-26 | 3 | 历史合订稿拆卷复核，1 道中文选题解答 | [原卷](https://rmms.lbi.ro/rmm2026/pr2/RMM2026-Day2-English.pdf) |
+| [第 65 届乌克兰数学奥林匹克 · 8 年级第 1 场](UA-UMO65-D1-G8-2026.tex) | 2026-03-17 | 4 | 本批补录，2 道中文选题解答，附官方题解入口 | [原卷](https://drive.google.com/file/d/1GfqiPfCp00qsDODs7Sms5w6F0JZgTXHv/view) |
+| [第 65 届乌克兰数学奥林匹克 · 9 年级第 1 场](UA-UMO65-D1-G9-2026.tex) | 2026-03-17 | 4 | 本批补录，1 道中文选题解答，附官方题解入口 | [原卷](https://drive.google.com/file/d/1GfqiPfCp00qsDODs7Sms5w6F0JZgTXHv/view) |
+| [第 65 届乌克兰数学奥林匹克 · 10 年级第 1 场](UA-UMO65-D1-G10-2026.tex) | 2026-03-17 | 4 | 本批补录，1 道中文选题解答，附官方题解入口 | [原卷](https://drive.google.com/file/d/1GfqiPfCp00qsDODs7Sms5w6F0JZgTXHv/view) |
+| [第 65 届乌克兰数学奥林匹克 · 11 年级第 1 场](UA-UMO65-D1-G11-2026.tex) | 2026-03-17 | 4 | 本批补录，1 道中文选题解答，附官方题解入口 | [原卷](https://drive.google.com/file/d/1GfqiPfCp00qsDODs7Sms5w6F0JZgTXHv/view) |
+| [第 27 届旧金山湾区数学奥林匹克 · BAMO-8](US-BAMO27-8-2026.tex) | 2026-02-25 | 5 | 本批补录，2 道中文选题解答，附官方题解入口 | [原卷](https://www.bamo.org/archives/examfiles/bamo2026-prob-sol260225.pdf) |
+| [第 27 届旧金山湾区数学奥林匹克 · BAMO-12](US-BAMO27-12-2026.tex) | 2026-02-25 | 5 | 本批补录，2 道中文选题解答，附官方题解入口 | [原卷](https://www.bamo.org/archives/examfiles/bamo2026-prob-sol260225.pdf) |
+
+本批入目录 27 份独立 TeX、114 个题位，附 38 道中文选题解答。其中 21 份、96 个题位为本轮补录，另有 IMO、EGMO、RMM 的 6 个场次、18 个题位来自历史合订稿拆卷复核。题位按原卷各自编号统计，跨卷共题见[逐卷质检记录](../../qa/batch-2026-11-14-armenia-japan-ukraine-imo.md)。

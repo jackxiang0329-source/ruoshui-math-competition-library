@@ -1,0 +1,61 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第 27 届旧金山湾区数学奥林匹克 · BAMO-12}\par\medskip
+{\small 2026-02-25\quad 原题编号 1 至 5}
+\end{center}
+\href{https://www.bamo.org/archives/examfiles/bamo2026-prob-sol260225.pdf}{官方题面及题解第 1–3 页}
+
+\section*{题面}
+
+\statement{1} 有一块长方体砖。它能用一次切割分成两块全等的长方体砖，且每一小块均与原砖相似。求原砖一组可能的长、宽、高，并说明理由。
+
+\statement{2} 两个不同的正方形边长均为 $4$，且中心重合。按图叠放后，公共部分为八边形，外侧有八个直角三角形。若其中一个直角三角形的两条直角边长为 $a,b$，斜边长为 $c$，证明它的面积等于 $a+b-c$。
+\begin{center}
+\begin{tikzpicture}[scale=.58]
+\draw (-2,-2) rectangle (2,2);
+\begin{scope}[rotate=38]
+\draw (-2,-2) rectangle (2,2);
+\end{scope}
+\coordinate (T) at ({2*cos(38)-2*sin(38)},{2*sin(38)+2*cos(38)});
+\path[name path=left] (T)--({-2*cos(38)-2*sin(38)},{-2*sin(38)+2*cos(38)});
+\path[name path=right] (T)--({2*cos(38)+2*sin(38)},{2*sin(38)-2*cos(38)});
+\path[name path=top] (-2,2)--(2,2);
+\path[name intersections={of=left and top,by=L}];
+\path[name intersections={of=right and top,by=R}];
+\filldraw[fill=gray!28] (L)--node[above left] {$a$} (T)--node[above right] {$b$} (R)--node[below] {$c$} cycle;
+\end{tikzpicture}
+\end{center}
+
+\statement{3} 露和另外六名同学上逻辑课。老师给每人指定一个身份，说真话者只能说真话，说谎者只能说假话。除了走神的露，其他同学都知道每个人的身份。七人围坐成一圈。老师逐一问每个人「坐在你左边的人是说真话者吗」，每个人必须依其身份回答「是」或「否」。露最后被问。她听到之前的六人恰好回答了三次「是」和三次「否」，顺序任意。她突然发现，即使不知道自己的身份，也能按规则回答。她应答什么，为什么？
+
+\statement{4} 黑板上起初只有 $2026$。弗兰按下列两条规则添加数。
+\begin{itemize}
+\item 若板上已有形如 $a^2+b^2$ 的数，其中 $a,b$ 是不同的正整数，就可以把 $a^2,b^2$ 都写上。
+\item 若板上已有两个不同的正整数平方 $a^2,b^2$，就可以把 $a^2+b^2$ 写上。
+\end{itemize}
+按这些规则，最终能否写出 $2026^2$？能否写出 $2026^{2026}$？
+
+\statement{5} 一副牌共有 $N>1$ 张，牌面编号为 $1$ 至 $N$，顺序任意。定义一次「大交换」为依次对 $1,2,\ldots,N$ 各做一步。处理 $k$ 时，把牌 $k$ 上方的一叠与下方的一叠互换，两叠内部顺序各自保持。若有一叠为空，这一步等价于把顶牌移到底部或把底牌移到顶部。
+\par 例如，从上到下初始为 $1,2,4,3$，各步后依次为 $2,4,3,1$、$4,3,1,2$、$1,2,3,4$、$4,1,2,3$。证明连续进行 $N+1$ 次大交换后，牌序总是恢复原状。
+
+\section*{选题解答}
+
+\solution{1} 可取三边长为 $2^{2/3},2^{1/3},1$。把最长边沿中点截半，两块均为长方体。将小砖的边按从大到小排列，得 $2^{1/3},1,2^{-1/3}$，恰为原砖三个对应边长各乘 $2^{-1/3}$。
+
+\solution{5} 加一张标为 $0$ 的虚拟牌作为读牌的分界，把全副牌看成一个有方向的圆排列。若处理 $k$ 前从 $0$ 读为 $0,A,k,B$，处理后为 $0,B,k,A$；它与 $k,A,0,B$ 是同一个圆排列。因此该步等价于保留位置、交换标签 $0,k$。依次进行 $k=1,\ldots,N$ 后，各标签统一加 $1$（模 $N+1$）。进行 $N+1$ 次大交换后，每个标签回到原值；从 $0$ 之后读出的牌序也恢复原状。
+\end{document}

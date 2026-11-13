@@ -1,0 +1,41 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第 15 届欧洲女子数学奥林匹克 · 第 2 场}\par\medskip
+{\small 2026-04-12\quad 法国波尔多，270 分钟，每题 7 分}
+\end{center}
+\href{https://www.egmo.org/egmos/egmo15/paper-day2-English.pdf}{官方原卷第 1 页}\quad\href{https://www.egmo.org/egmos/egmo15/solutions.pdf}{官方题解}
+
+\section*{题面}
+
+\statement{4} 设 $1=a_1\ge a_2\ge a_3\ge\cdots$ 为无穷实数列，并且对每个正整数 $n$，都有 $a_n=a_{2n}+a_{2n+1}$。令 $r=2026^{2026}$，证明 $\dfrac{1}{r}\le a_r\le\dfrac{2}{r+1}$。
+
+\statement{5} 设 $ABC$ 为锐角三角形，且 $AC>AB$。其外接圆为 $\omega$，圆心为 $O$。圆 $\omega$ 在 $B,C$ 处的两条切线交于 $K$。圆 $ABK$ 再次与直线 $BC$ 交于 $Z\ne B$。令 $L$ 为 $KZ$ 的中点，$X$ 为直线 $KZ$ 与 $AB$ 的交点。取圆 $ABL$ 上一点 $V$，使 $V$ 与 $A$ 位于直线 $BC$ 的同侧，且 $OV\perp KZ$。证明 $LV\perp CX$。
+
+\statement{6} 设 $p$ 为素数，$n$ 为不被 $p$ 整除的正整数。将 $n$ 的正因数依次记为 $1=d_1<d_2<\cdots<d_k=n$。对每个 $i=1,\ldots,k$，令 $c_i$ 为满足 $p\mid d_i-\ell$ 的 $d_i^2$ 的正因数 $\ell$ 的个数。证明
+\[
+ (p-1)(c_1+\cdots+c_k)\ge k^2.
+\]
+
+\section*{选题解答}
+
+\solution{6} 令 $N_s$ 为模 $p$ 余数为 $s$ 的 $n$ 的正因数个数（$1\le s\le p-1$）。同余的有序因数对共有 $\sum_s N_s^2\ge k^2/(p-1)$ 个。对任一这样的因数对 $(u,v)$，令 $g=\gcd(u,v)$ 并设
+\[
+ d=uv/g,\qquad \ell=v^2/g.
+\]
+则 $d\mid n$，$\ell\mid d^2$，且 $d-\ell=(v/g)(u-v)$ 被 $p$ 整除，因此 $(d,\ell)$ 被计入某个 $c_i$。从输出可恢复 $v=\gcd(d,\ell)$，继而恢复 $u=dv/\ell$，所以这是单射。故 $\sum_i c_i\ge\sum_s N_s^2$，结论成立。
+\end{document}

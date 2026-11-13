@@ -1,0 +1,44 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第 17 届罗马尼亚数学大师赛 · 第 1 场}\par\medskip
+{\small 2026-02-25\quad 罗马尼亚布加勒斯特，270 分钟，每题 7 分}
+\end{center}
+\href{https://rmms.lbi.ro/rmm2026/pr1/RMM2026-Day1-English.pdf}{官方原卷第 1 页}
+
+\section*{题面}
+
+\statement{1} 设 $n$ 为正整数。爱丽丝先在黑板上画一个面积为 $1$ 的三角形。接着她连续操作 $n$ 次。每次选取一个内部没有标记点的已画三角形 $\Delta$，在其内部标记一点 $P$，并连接 $P$ 与 $\Delta$ 的三个顶点，得到三个较小的三角形。
+\par 全部操作后，鲍勃选三个互不相同且内部没有标记点的已画三角形 $\Delta_1,\Delta_2,\Delta_3$，要求 $\Delta_2$ 与 $\Delta_1$ 共一边、与 $\Delta_3$ 共另一边。用 $n$ 表示鲍勃能保证三个三角形面积之和至少达到的最大常数 $c$。
+
+\statement{2} 设 $p\ge11$ 为素数。若对任意满足 $1\le a<b\le p-3$ 的整数 $a,b$，均有 $p\nmid(b!-a!)$，证明 $8\mid(p-5)$。
+
+\statement{3} 设 $S$ 是 $\mathbb R^3$ 的有限子集。证明存在三个实系数多项式 $P(x,y,z),Q(x,y,z),R(x,y,z)$，使得实数三元组 $(a,b,c)$ 属于 $S$ 当且仅当方程组
+\[
+ P(x,y,z)=a,\qquad Q(x,y,z)=b,\qquad R(x,y,z)=c
+\]
+没有实数解 $(x,y,z)$。
+
+\section*{选题解答}
+
+\solution{3} 若 $S$ 为空，可直接用恒等映射。否则，先作可逆线性坐标变换，使 $S$ 中各点的第一坐标两两不同。这是可行的，因为只需避免有限多个使两点第一坐标相同的线性条件。再用插值多项式 $U,V$，作变换 $(a,b,c)\mapsto(a,b-U(a),c-V(a))$，把 $S$ 化为 $\{(s_i,0,0)\}$。这两类变换及其逆都是多项式映射。
+\par 令 $h(x)=\prod_i(x-s_i)$。构造映射 $(x,y,z)\mapsto(x,F,G)$，其中
+\[
+ G=yz-1,\qquad F=y-(G^2+h(x)^2)(G+1)z.
+\]
+固定输出的首坐标 $x=a$ 及末坐标 $G=g$。若 $g=-1$，可取 $z=0$、任意 $y$，故 $F$ 可取任意实数。若 $g\ne-1$，必有 $y\ne0$，且 $F=y-K/y$，其中 $K=(g^2+h(a)^2)(g+1)^2$。当 $K>0$ 时，对任意实数 $F=b$，方程 $y^2-by-K=0$ 有非零实根；当 $K=0$ 时，$F$ 可取且只能取任意非零实数。后一情形恰是 $g=0,h(a)=0$。因此像集恰好漏掉所需的有限点集。最后复合前述坐标变换的逆，即得到所求三个多项式。
+\end{document}

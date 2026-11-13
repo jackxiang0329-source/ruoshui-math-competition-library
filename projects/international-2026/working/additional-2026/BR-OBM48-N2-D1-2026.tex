@@ -1,0 +1,71 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第 48 届巴西数学奥林匹克 · 二级第 1 场}\par\medskip
+{\small 2026-10-08\quad 八、九年级，单阶段比赛}
+\end{center}
+\href{https://www.obm.org.br/content/uploads/2026/10/Prova_2026_Nivel_2.pdf}{官方原卷第 1 页}
+
+\section*{题面}
+
+\statement{1} 玛丽亚有 $n$ 个岛。有些不同岛屿之间有双向航线。每个岛恰好属于两条航线，每对岛之间至多有一条航线。一条环路从某岛出发回到该岛，除起终点外不重复经过任何岛或航线。只改变起点或方向的环路视为同一条。图中航线的交叉处没有岛屿。图中有三条环路 $F-G-K-F$、$A-B-J-D-A$ 和 $C-E-H-I-C$。
+\begin{center}
+\begin{tikzpicture}[x=7mm,y=7mm, every node/.style={circle,fill=white,inner sep=1.3pt,font=\small}]
+\node (F) at (1,1.2) {$F$}; \node (G) at (1,0) {$G$}; \node (K) at (0,0.65) {$K$};
+\node (A) at (4.1,1.8) {$A$}; \node (B) at (5.2,1.55) {$B$};
+\node (J) at (6.3,1.8) {$J$}; \node (D) at (5.4,0.2) {$D$};
+\node (C) at (7.6,0.95) {$C$}; \node (E) at (3,-.15) {$E$};
+\node (H) at (2.5,1.12) {$H$}; \node (I) at (4.45,.65) {$I$};
+\draw[blue!65!black,densely dashed] (F)--(G)--(K)--cycle (A)--(B)--(J)--(D)--cycle;
+\draw[blue!65!black,densely dashed] (E)--(H)--(I)
+  to[out=18,in=166] (C) to[out=212,in=-9] (E);
+\end{tikzpicture}
+\end{center}
+玛丽亚希望调整航线，使任意两岛之间均可乘船到达。每个月，她选出互不相同的岛 $X,Y,Z,W$，要求有航线 $X-Y$ 和 $Z-W$，而 $X-Z$ 和 $Y-W$ 不存在。随后删除前两条航线并添加后两条。
+\begin{enumerate}[label=(\alph*)]
+\item 当 $n=11$ 且初始航线如图时，玛丽亚依次进行下列替换。求每个月操作后的环路数量。
+\begin{center}
+\begin{tabular}{c|ccc}
+&第 1 月&第 2 月&第 3 月\\\hline
+删除&$F-G,\ H-E$&$I-C,\ G-K$&$A-B,\ F-H$\\
+添加&$F-H,\ G-E$&$I-G,\ C-K$&$A-F,\ B-H$
+\end{tabular}
+\end{center}
+\item 对任意 $n$，解释为何调整过程中每个月都能把航线分解成若干条环路，使每个岛和每条航线恰属于一条环路。
+\item 若初始图有 $2026$ 个岛、$314$ 条环路，求实现目标所需的最少月数。证明该月数可以达到，且不能更少。
+\end{enumerate}
+
+\statement{2} 设锐角三角形 $ABC$ 的垂心为 $H$。点 $P,Q$ 分别位于边 $AB,AC$ 的内部，且 $\angle PHQ=90^\circ$。设点 $X$ 满足 $BX\parallel PH$、$CX\parallel QH$。证明 $HX\perp PQ$。
+
+\statement{3} 设 $n$ 为正整数。用 $n$ 表示满足下列条件的最小实数 $c$。对于每个实数 $x\ge c$，均有
+\[
+ \lfloor x\sqrt n\rfloor>\lfloor x\sqrt{n-1}\rfloor>\cdots>
+ \lfloor x\sqrt2\rfloor>\lfloor x\sqrt1\rfloor.
+\]
+这里 $\lfloor y\rfloor$ 为不超过 $y$ 的最大整数。例如 $\lfloor2\rfloor=2$、$\lfloor\sqrt5\rfloor=2$、$\lfloor-\pi\rfloor=-4$。\par\emph{译注：原卷允许 $n=1$。此时没有相邻项需要比较，故任意 $c$ 都满足要求，最小实数 $c$ 不存在。}
+
+\section*{选题解答}
+
+\solution{1} 第 1 月把 $FGK$ 环与 $CEHI$ 环合并，余下两条环路。第 2 月在合并后的一条环路中删除 $IC,GK$，得到路径 $K-F-H-I$ 和 $G-E-C$。加上 $IG,CK$ 后，这两条路径仍连成一条环路，所以总数仍为两条。第 3 月将含 $AB$ 的环路与含 $FH$ 的环路合并，只剩一条环路。
+\par 每次替换使四个端点各失去一条航线又各得一条，其他顶点的度数不变。有限简单图中每个度为 $2$ 的连通分量是一条环路，故得到所求分解。一次替换最多把两条环路并为一条，环路数最多减少 $1$。反过来，从任意两条不同环路各取一条边，删去后留下两条路径，按照题设交叉连边即可拼成一条环路。新边原来都不存在，因为它们连接不同的连通分量。重复合并，最少需 $314-1=313$ 个月。
+
+\solution{3} 当 $n=1$ 时最小实数不存在。设 $n\ge2$。对 $k=1,\ldots,n-1$，在 $x\ge0$ 时两相邻取整值相等，当且仅当对某个整数 $m\ge0$，
+\[
+ \frac m{\sqrt{k}}\le x<\frac{m+1}{\sqrt{k+1}}.
+\]
+该区间非空当且仅当 $m<k+\sqrt{k(k+1)}$，而右端严格介于 $2k$ 与 $2k+1$，所以最大的此类 $m$ 为 $2k$。于是使第 $k$ 对相邻项以后一直严格递增的最小阈值为 $(2k+1)/\sqrt{k+1}$。这些阈值随 $k$ 严格增加，因为它们可写成 $2\sqrt{k+1}-1/\sqrt{k+1}$。所以 $c=(2n-1)/\sqrt n$；最后一对的相等区间任意接近该端点，保证最小性。
+\end{document}
