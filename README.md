@@ -6,7 +6,7 @@
 |---|---|---|
 | 全国高中数学联赛（1981—2026） | [项目说明](projects/national-high-school-math-league/README.md) · [纯试题合订本](projects/national-high-school-math-league/main-questions.tex) | [分年试题](projects/national-high-school-math-league/league-tex/questions/) · [图形](projects/national-high-school-math-league/league-tex/diagrams/) · [六编划分依据](projects/national-high-school-math-league/README.md#periodization) · [部分解析](projects/national-high-school-math-league/main.tex) |
 | 中国数学奥林匹克（CMO） | [项目说明](projects/cmo/README.md) | [独立题册源码](projects/cmo/) |
-| 2026 全球高中数学竞赛 | [项目说明](projects/international-2026/README.md) | [严格认证目录](projects/international-2026/README.md#contest-catalog) · [认证稿](projects/international-2026/certified/) · [待核稿](projects/international-2026/working/) |
+| 2026 全球高中数学竞赛 | [项目说明](projects/international-2026/README.md) | [严格认证目录](projects/international-2026/README.md#contest-catalog) · [认证稿](projects/international-2026/certified/) · [国别与区域合订卷](projects/international-2026/working/collections/README.md) |
 
 ## 构建与检查
 

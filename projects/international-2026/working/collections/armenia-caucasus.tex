@@ -1,0 +1,639 @@
+% 亚美尼亚与高加索
+% 2026 年高中数学竞赛。单卷以分隔行开始，保留完整独立 LaTeX。
+% 提取和合订 PDF 见本目录 README.md。
+% === AM-NMO-FINAL-G10-D1-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 亚美尼亚全国数学奥林匹克决赛 · 10 年级第 1 场}\par\medskip
+{\small 2026-02-14\quad 240 分钟，每题 7 分}
+\end{center}
+\href{https://olymp.am/sites/default/file/problems/Ar-Math-1or-10das-HP26.pdf}{官方原卷第 1 页}\quad\href{https://olymp.am/sites/default/file/problems/Lucumner-Math-1or-10das-HP26.pdf}{官方题解}
+
+\section*{题面}
+
+\statement{1} 以 $O$ 为圆心的圆 $\omega$ 和以 $A$ 为圆心的圆 $\alpha$ 相交于不同的两点 $C,D$，且 $\angle OCA=90^\circ$。任取 $\omega$ 上且在 $\alpha$ 内部的点 $E$，令 $F$ 为 $E$ 关于 $O$ 的对称点。直线 $CE$ 再次交 $\alpha$ 于 $G\ne C$。证明 $G,D,F$ 共线。
+
+\statement{2} 实系数多项式 $P(x)=a_nx^n+\cdots+a_1x+a_0$ 满足 $a_n\ne0$，且 $a_i=a_{n-i}$（$0\le i\le n$）。将其互不相同的全部实根记作 $x_1,\ldots,x_k$。证明 $|x_1|+\cdots+|x_k|\ge k$。
+
+\statement{3} 在 $n\times n$ 棋盘中，将 $1,2,\ldots,n^2$ 各填入一格，每格恰填一个数。一步可选任意一行或一列，并将该行或列里的数循环移一格：第一格的数移到第二格，依此类推，第 $n$ 格的数移回第一格。目标排法是在第 $k$ 行从左到右依次填有 $(k-1)n+1,(k-1)n+2,\ldots,kn$（$1\le k\le n$）。求所有大于 $1$ 的奇整数 $n$，使无论初始排法如何，总能在有限步内达到目标。
+
+\section*{选题解答}
+
+\solution{2} 由 $a_0=a_n\ne0$，根均非零。系数对称给出 $P(x)=x^nP(1/x)$，故取倒数是实根集合上的对合。自成一组的实根为 $1$ 或 $-1$，绝对值为 $1$；其余每对根 $x,1/x$ 的绝对值之和至少为 $2$。对各组相加即得结论。
+
+\solution{3} 当 $n$ 为奇数时，每次操作都是一个长度为 $n$ 的循环置换，因而是偶置换。若初始排法由目标排法恰交换两个位置得到，则它与目标之间相差奇置换，有限次这样的操作无法到达目标。所以没有符合条件的奇数 $n$。
+\end{document}
+% === AM-NMO-FINAL-G10-D2-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 亚美尼亚全国数学奥林匹克决赛 · 10 年级第 2 场}\par\medskip
+{\small 2026-02-15\quad 240 分钟，每题 7 分}
+\end{center}
+\href{https://olymp.am/sites/default/file/problems/Ar-Math-2or-10das-HP26.pdf}{官方原卷第 1 页}\quad\href{https://olymp.am/sites/default/file/problems/Lucumner-Math-2or-10das-HP26.pdf}{官方题解}
+
+\section*{题面}
+
+\statement{4} 设 $k$ 为正整数，$n_1,\ldots,n_k$ 为两两不同且大于 $1$ 的整数。若对某个整数 $a$，
+\[
+ n_1!+n_2!+\cdots+n_k!=a^{n_1},
+\]
+证明 $n_1,\ldots,n_k$ 至少有一个是素数。对正整数 $x$，阶乘满足 $x!=x(x-1)!$，且 $0!=1$。
+
+\statement{5} 一个国家有 $2026$ 座城市，部分城市对之间修有道路。两家公司承建，每条道路恰由一家公司修建。一次旅行是从某城出发，途经若干其他城市后返回起点，途中不重复访问城市。任意一次旅行中，每两条连续道路均由不同的公司修建。道路条数的最大可能值是多少？
+
+\statement{6} 给定正实数 $a,b,c$，证明
+\[
+ \left(\frac{a^2}{b}+\frac{b^2}{c}+\frac{c^2}{a}\right)
+ \left(\frac{a^2+b^2}{a+b}+\frac{b^2+c^2}{b+c}+\frac{c^2+a^2}{c+a}\right)
+ \ge 3(a^2+b^2+c^2).
+\]
+\end{document}
+% === AM-NMO-FINAL-G11-12-D1-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 亚美尼亚全国数学奥林匹克决赛 · 11–12 年级第 1 场}\par\medskip
+{\small 2026-02-14\quad 240 分钟，每题 7 分}
+\end{center}
+\href{https://olymp.am/sites/default/file/problems/Ar-Math-1or-11-12das-HP26.pdf}{官方原卷第 1 页}\quad\href{https://olymp.am/sites/default/file/problems/Lucumner-Math-1or-11-12das-HP26.pdf}{官方题解}
+
+\section*{题面}
+
+\statement{1} 求所有函数 $f:\mathbb R\to\mathbb R$，使对任意实数 $x,y$，均有 $f(x+f(y))\le y f(x)-x$。
+
+\statement{2} 在三角形 $ABC$ 中，$B,C$ 的内角平分线交于 $I$，并分别与边 $CA,AB$ 交于 $E,F$。令 $M,N$ 分别为 $BI,CI$ 的中点。直线 $FM$ 交 $B$ 的外角平分线于 $K$，直线 $EN$ 交 $C$ 的外角平分线于 $L$。证明 $K,B,C,L$ 共圆。
+
+\statement{3} 在 $n\times n$ 棋盘中，将 $1,2,\ldots,n^2$ 各填入一格，每格恰填一个数。一步可选任意一行或一列，并将该行或列里的数循环移一格：第一格的数移到第二格，依此类推，第 $n$ 格的数移回第一格。目标排法是在第 $k$ 行从左到右依次填有 $(k-1)n+1,(k-1)n+2,\ldots,kn$（$1\le k\le n$）。求所有大于 $1$ 的整数 $n$，使无论初始排法如何，总能在有限步内达到目标。
+
+\section*{选题解答}
+
+\solution{1} 取 $y=0$，再平移自变量，得到 $f(t)\le f(0)-t$ 对所有实数 $t$ 成立。故 $y\to+\infty$ 时 $f(y)\to-\infty$。固定任一实数 $u$，在原式取 $x=u-f(y)$，得
+\[
+ f(u)\le y f(u-f(y))-u+f(y).
+\]
+当 $y\to+\infty$ 时，$u-f(y)\to+\infty$，因而 $f(u-f(y))\to-\infty$，右侧趋于 $-\infty$，矛盾。所以没有这样的函数。
+\end{document}
+% === AM-NMO-FINAL-G11-12-D2-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 亚美尼亚全国数学奥林匹克决赛 · 11–12 年级第 2 场}\par\medskip
+{\small 2026-02-15\quad 240 分钟，每题 7 分}
+\end{center}
+\href{https://olymp.am/sites/default/file/problems/Ar-Math-2or-11-12das-HP26.pdf}{官方原卷第 1 页}\quad\href{https://olymp.am/sites/default/file/problems/Lucumner-Math-2or-11-12das-HP26.pdf}{官方题解}
+
+\section*{题面}
+
+\statement{4} 求所有大于 $2$ 的整数 $n$，使能把 $1,2,\ldots,n$ 各用一次排在圆周上，让任何隔着恰好一个数的两个数互素。等价地，两数从另一侧数，中间隔 $n-3$ 个数。
+
+\statement{5} 给定正整数 $k$。若正整数对 $(a,b)$ 满足 $b\mid a^k+1$ 且 $a\mid b^k+1$，称其为 $k$-好数对。求所有能产生无穷多组不同好数对的正整数 $k$。
+
+\statement{6} 给定整数 $n\ge1$。证明多项式
+\[
+ P(x)=2n+\sum_{k=1}^n (3(n-k)+1)x^k
+\]
+的任意复根的模都大于 $1$。
+
+\section*{选题解答}
+
+\solution{4} 在圆周位置之间按「前进两格」连边。若 $n$ 为奇数，这些边形成一个长度为 $n$ 的环，沿环依次填 $1,\ldots,n$ 即可。若 $n=2m$，则形成两个长为 $m$ 的环（$m=2$ 时每环对应同一对位置）。若 $m$ 为偶数，沿两环分别顺次填 $1,\ldots,m$ 和 $m+1,\ldots,2m$。首尾两对中，$\gcd(1,m)=1$，且 $\gcd(m+1,2m)=\gcd(m+1,2)=1$，其余为相邻整数，均互素。
+\par 若 $m$ 为奇数，为避免偶数相邻，每个环至多能放 $(m-1)/2$ 个偶数，两个环共放不下 $m$ 个偶数。因此答案为所有大于 $2$ 的奇数及所有 $4$ 的正倍数。
+\end{document}
+% === AM-NMO-FINAL-G8-D1-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 亚美尼亚全国数学奥林匹克决赛 · 8 年级第 1 场}\par\medskip
+{\small 2026-02-14\quad 240 分钟，每题 7 分}
+\end{center}
+\href{https://olymp.am/sites/default/file/problems/Ar-Math-1or-8das-HP26.pdf}{官方原卷第 1 页}\quad\href{https://olymp.am/sites/default/file/problems/Lucumner-Math-1or-8das-HP26.pdf}{官方题解}
+
+\section*{题面}
+
+\statement{1} 已知 $a,b,c,(a+b)/c,(a+c)/b,(b+c)/a$ 都是正整数。求 $(a+b)/c+(a+c)/b+(b+c)/a$ 的所有可能值。
+
+\statement{2} 在三角形 $AEB$ 的边 $EB$ 上取点 $C$，使 $AB=CE=8$ 厘米。在射线 $AC$ 上取点 $D$，使 $AE=CD$。已知三角形 $CDE$ 的周长为 $35$ 厘米，且 $\angle BAC=\angle AEC$。求五边形 $ABCDE$ 的周长。
+
+\statement{3} 在 $n\times n$ 棋盘中，将 $1,2,\ldots,n^2$ 各填入一格，每格恰填一个数。一步可选任意一行或一列，并将该行或列里的数循环移一格：第一格的数移到第二格，依此类推，第 $n$ 格的数移回第一格。目标排法是在第 $k$ 行从左到右依次填有 $(k-1)n+1,(k-1)n+2,\ldots,kn$（$1\le k\le n$）。证明当 $n=2026$ 时，无论初始排法如何，总能在有限步内达到目标。
+
+\section*{选题解答}
+
+\solution{1} 记 $s=a+b+c$，并把 $s/a,s/b,s/c$ 从小到大记为 $x,y,z$。它们是正整数，满足 $1/x+1/y+1/z=1$，所以 $2\le x\le3$。若 $x=3$，只能 $y=z=3$；若 $x=2$，则 $1/y+1/z=1/2$，于是 $3\le y\le4$，得到 $(x,y,z)=(2,3,6)$ 或 $(2,4,4)$。每组都可取 $s$ 为三个分母的公倍数并还原 $a,b,c$。原式等于 $x+y+z-3$，可能值为 $6,7,8$。
+\end{document}
+% === AM-NMO-FINAL-G8-D2-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 亚美尼亚全国数学奥林匹克决赛 · 8 年级第 2 场}\par\medskip
+{\small 2026-02-15\quad 240 分钟，每题 7 分}
+\end{center}
+\href{https://olymp.am/sites/default/file/problems/Ar-Math-2or-8das-HP26.pdf}{官方原卷第 1 页}\quad\href{https://olymp.am/sites/default/file/problems/Lucumner-Math-2or-8das-HP26.pdf}{官方题解}
+
+\section*{题面}
+
+\statement{4} 称正整数 $k$ 为好数，若存在正整数 $n$，使得 $n^2+1$ 和 $2n$ 从个位起的最后 $k$ 位逐位相同，而从个位起第 $k+1$ 位不同。求所有好数。
+
+\statement{5} 在 $10\times10$ 棋盘上放置 $k$ 块 $1\times4$ 长条砖。每块恰盖住四格，每格至多被盖一次。若两个格子分别被不同的砖盖住，则两格既不共边，也不共顶点。求 $k$ 的最大可能值。
+
+\statement{6} 给定正实数 $a,b,c$，证明
+\[
+ \frac{b^3}{a^2}+\frac{c^3}{b^2}+\frac{a^3}{c^2}\ge\frac{b^2}{a}+\frac{c^2}{b}+\frac{a^2}{c}.
+\]
+
+\section*{选题解答}
+
+\solution{4} 末 $k$ 位相同而再高一位不同，等价于 $10^k\mid(n-1)^2$ 且 $10^{k+1}\nmid(n-1)^2$，因为两数之差是 $(n-1)^2$。当 $n>1$ 时，$(n-1)^2$ 的末尾零数为 $2\min\{v_2(n-1),v_5(n-1)\}$，必为偶数；$n=1$ 时两数相等，不能满足。反过来，给定任一正偶数 $k$，取 $n=10^{k+1}+10^{k/2}+1$，则 $n-1=10^{k/2}(10^{k/2+1}+1)$，使差恰有 $k$ 个末尾零，而且两数的位数都大于 $k$。
+
+\solution{6} 将左边减去右边，并加上 $(a-b)+(b-c)+(c-a)=0$。整理后恰为
+\[
+ \frac{(a-b)^2(a+b)}{a^2}+\frac{(b-c)^2(b+c)}{b^2}+\frac{(c-a)^2(c+a)}{c^2}\ge0.
+\]
+等号恰在 $a=b=c$ 时成立。
+\end{document}
+% === AM-NMO-FINAL-G9-D1-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 亚美尼亚全国数学奥林匹克决赛 · 9 年级第 1 场}\par\medskip
+{\small 2026-02-14\quad 240 分钟，每题 7 分}
+\end{center}
+\href{https://olymp.am/sites/default/file/problems/Ar-Math-1or-9das-HP26.pdf}{官方原卷第 1 页}\quad\href{https://olymp.am/sites/default/file/problems/Lucumner-Math-1or-9das-HP26.pdf}{官方题解}
+
+\section*{题面}
+
+\statement{1} 锐角三角形 $ABC$ 满足 $AC>AB$。边 $BC$ 的中垂线分别交直线 $AC,AB$ 于 $D,E$。以 $DE$ 为直径的圆分别再次交这两条直线于 $K\ne D,L\ne E$。令 $M$ 为 $BC$ 的中点。证明 $K,L,M$ 共线。
+
+\statement{2} 设非零实数 $x,y,z$ 满足 $\dfrac1x+\dfrac1y+\dfrac1z=\dfrac1{x+y+z}$。证明
+\[
+ \frac1{x^{1013}}+\frac1{y^{1013}}+\frac1{z^{1013}}
+ =\frac1{x^{1013}+y^{1013}+z^{1013}}.
+\]
+
+\statement{3} 在 $n\times n$ 棋盘中，将 $1,2,\ldots,n^2$ 各填入一格，每格恰填一个数。一步可选任意一行或一列，并将该行或列里的数循环移一格：第一格的数移到第二格，依此类推，第 $n$ 格的数移回第一格。目标排法是在第 $k$ 行从左到右依次填有 $(k-1)n+1,(k-1)n+2,\ldots,kn$（$1\le k\le n$）。求所有大于 $1$ 的偶整数 $n$，使无论初始排法如何，总能在有限步内达到目标。
+
+\section*{选题解答}
+
+\solution{2} 原等式同乘 $xyz(x+y+z)$ 后，得到
+\[
+ (x+y+z)(xy+yz+zx)-xyz=(x+y)(y+z)(z+x)=0.
+\]
+因此有一对数互为相反数；设为 $x,y$。由于 $1013$ 为奇数，$x^{1013}+y^{1013}=0$，它们倒数的和也为 $0$。两边均等于 $1/z^{1013}$，且分母非零。
+\end{document}
+% === AM-NMO-FINAL-G9-D2-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 亚美尼亚全国数学奥林匹克决赛 · 9 年级第 2 场}\par\medskip
+{\small 2026-02-15\quad 240 分钟，每题 7 分}
+\end{center}
+\href{https://olymp.am/sites/default/file/problems/Ar-Math-2or-9das-HP26.pdf}{官方原卷第 1 页}\quad\href{https://olymp.am/sites/default/file/problems/Lucumner-Math-2or-9das-HP26.pdf}{官方题解}
+
+\section*{题面}
+
+\statement{4} 在 $10\times10$ 棋盘上放置 $k$ 块 $1\times4$ 长条砖。每块恰盖住四格，每格至多被盖一次。若两个格子分别被不同的砖盖住，则两格既不共边，也不共顶点。求 $k$ 的最大可能值。
+
+\statement{5} 设 $k$ 为正整数，$n_1,\ldots,n_k$ 为两两不同且大于 $1$ 的整数。若对某个整数 $a$，
+\[
+ n_1!+n_2!+\cdots+n_k!=a^{n_1},
+\]
+证明 $n_1,\ldots,n_k$ 至少有一个是素数。对正整数 $x$，阶乘满足 $x!=x(x-1)!$，且 $0!=1$。
+
+\statement{6} 给定正实数 $a,b,c$，证明
+\[
+ \left(\frac{a^2+b^2}{a+b}\right)^3+
+ \left(\frac{b^2+c^2}{b+c}\right)^3+
+ \left(\frac{c^2+a^2}{c+a}\right)^3\ge a^3+b^3+c^3.
+\]
+
+\section*{选题解答}
+
+\solution{6} 对任意 $a,b>0$，令 $u=(a+b)/2$、$v=(a-b)/2$，则
+\[
+ \frac{a^2+b^2}{a+b}=u+\frac{v^2}{u},\qquad
+ \frac{a^3+b^3}{2}=u^3+3uv^2 .
+\]
+将前式立方得 $u^3+3uv^2+3v^4/u+v^6/u^3$，不小于后式。对三对变量求和即得结论。
+\end{document}
+% === AM-NMO-REGIONAL-G10-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 亚美尼亚数学奥林匹克地区赛 · 10 年级}\par\medskip
+{\small 2026 年\quad 180 分钟}
+\end{center}
+\href{https://olymp.am/sites/default/file/problems/Ar-Math-10das-2026-MP.pdf}{官方原卷第 1 页}\quad\href{https://olymp.am/sites/default/file/problems/Solutions-Math-10das-2026MP.pdf}{官方题解}
+
+\section*{题面}
+
+\statement{1} 求最大的正整数 $n$，使可以选取两两不同的正整数 $a_1,\ldots,a_n$，并且对每个 $1\le i\le n-1$ 均有 $a_i a_{i+1}<2026$。
+
+\statement{2} 求所有素数对 $(p,q)$，使存在正整数 $n$ 满足 $p^n=q^2+8$。
+
+\statement{3} 锐角三角形 $ABC$ 的三条高交于 $H$。直线 $AH$ 再次与三角形 $ABC$ 的外接圆交于 $F$。圆 $BHC$ 在 $H$ 处的切线分别与线段 $AB,AC$ 交于 $D,E$。证明三角形 $DEF$ 与 $ABC$ 的外接圆相切。
+
+\statement{4} 给定正整数 $n$ 和一个 $3\times3$ 的表格，每格写有一个整数。一次操作可以选一格，把该格及所有与它共边的格子中的数各加 $1$。问对任意 $n$ 及任意初始表格，阿尔曼是否总能通过有限步操作使各格的数模 $n$ 的余数相同？
+\end{document}
+% === AM-NMO-REGIONAL-G11-12-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 亚美尼亚数学奥林匹克地区赛 · 11–12 年级}\par\medskip
+{\small 2026 年\quad 180 分钟}
+\end{center}
+\href{https://olymp.am/sites/default/file/problems/Ar-Math-11-12das-2026-MP.pdf}{官方原卷第 1 页}\quad\href{https://olymp.am/sites/default/file/problems/Solutions-Math-11-12das-2026MP.pdf}{官方题解}
+
+\section*{题面}
+
+\statement{1} 阿妮在黑板上写下四个正整数，求每一对数的最大公约数，得到 $1,2,3,4,5,N$，其中 $N>5$。求 $N$ 的最小可能值。
+
+\statement{2} 给定正整数 $n$ 和 $n$ 条线段，长度 $a_1,\ldots,a_n$ 为实数，且 $1\le a_i\le100$。求最大的整数 $k$，使任意符合条件的这组线段都能拼成 $k$ 个三角形，每条线段至多用一次。
+
+\statement{3} 设锐角三角形 $ABC$ 满足 $AB<AC$。从 $A,B,C$ 向对边所作高的垂足分别为 $D,E,F$，垂心为 $H$。令 $M$ 为 $BC$ 的中点，直线 $EF,BC$ 交于 $K$。在直线 $KH$ 上取点 $T$，使 $\angle ATH=90^\circ$。令 $R$ 为 $A$ 关于直线 $BC$ 的对称点，直线 $TD,KR$ 交于 $P$。证明 $D,P,R,M$ 四点共圆。
+
+\statement{4} 给定正整数 $n$ 和满足 $abc=1$ 的正实数 $a,b,c$。证明
+\[
+ \frac{1+a^n}{1+b}+\frac{1+b^n}{1+c}+\frac{1+c^n}{1+a}\ge3.
+\]
+
+\section*{选题解答}
+
+\solution{4} 柯西不等式给出
+\[
+ \sum_{\rm cyc}\frac{1+a^n}{1+b}\ge
+ \frac{9}{3+a+b+c}+\frac{(a^{n/2}+b^{n/2}+c^{n/2})^2}{3+a+b+c}.
+\]
+对于 $n\ge2$，由凸性和 $a+b+c\ge3$ 有
+$a^{n/2}+b^{n/2}+c^{n/2}\ge a+b+c$，故右端至少为 $3$，因为 $(a+b+c)^2\ge3(a+b+c)$。对于 $n=1$，直接对三项 $\frac{1+a}{1+b},\frac{1+b}{1+c},\frac{1+c}{1+a}$ 用算术平均与几何平均不等式，三项乘积为 $1$。
+\end{document}
+% === AM-NMO-REGIONAL-G8-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 亚美尼亚数学奥林匹克地区赛 · 8 年级}\par\medskip
+{\small 2026 年\quad 180 分钟}
+\end{center}
+\href{https://olymp.am/sites/default/file/problems/Ar-Math-8das-2026-MP.pdf}{官方原卷第 1 页}\quad\href{https://olymp.am/sites/default/file/problems/Solutions-Math-8das-2026MP.pdf}{官方题解}
+
+\section*{题面}
+
+\statement{1} 实数 $a,b,c$ 满足 $abc\ge0$ 和 $a+b+c=1$。证明
+\[
+ ab(a+b)+ac(a+c)+bc(b+c)\le a^2+b^2+c^2.
+\]
+
+\statement{2} 正整数 $a,b$ 满足 $ab\mid a^2+b^2$。证明 $a=b$。
+
+\statement{3} 在梯形 $ABCD$ 中，$BC\parallel AD$，$\angle A=50^\circ$，$\angle D=80^\circ$。分别在射线 $CB,CD$ 上取点 $E,F$，使其位于线段 $CB,CD$ 之外且 $BE=CD,\ DF=BC$。线段 $EF,AD$ 交于 $K$。证明四边形 $AEBK$ 是菱形。
+
+\statement{4} 给定正整数 $n$。在 $2n\times2n$ 的方格表中，每格填入一个 $1$ 到 $10$ 的整数。有公共顶点的任意两格所填的数互素。证明存在一个数在表中至少出现 $2n^2/3$ 次。
+
+\section*{选题解答}
+
+\solution{1} 由 $a+b+c=1$，左边等于 $ab+ac+bc-3abc$，不超过 $ab+ac+bc$。又
+$a^2+b^2+c^2-ab-ac-bc=\tfrac12((a-b)^2+(a-c)^2+(b-c)^2)\ge0$，故结论成立。
+
+\solution{2} 约去最大公约数后，得到互素正整数 $u,v$，满足 $uv\mid u^2+v^2$。于是 $u\mid v^2$、$v\mid u^2$，互素性迫使 $u=v=1$。还原得 $a=b$。
+\end{document}
+% === AM-NMO-REGIONAL-G9-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 亚美尼亚数学奥林匹克地区赛 · 9 年级}\par\medskip
+{\small 2026 年\quad 180 分钟}
+\end{center}
+\href{https://olymp.am/sites/default/file/problems/Ar-Math-9das-2026-MP.pdf}{官方原卷第 1 页}\quad\href{https://olymp.am/sites/default/file/problems/Solutions-Math-9das-2026MP.pdf}{官方题解}
+
+\section*{题面}
+
+\statement{1} 设正整数 $a,b,c$ 满足 $a+b+c=999$ 和 $6a>3b>2c$。求 $a+2b+3c$ 的最大可能值。
+
+\statement{2} 求所有素数对 $(p,q)$，使 $pq\mid p^3+q^3+1$，且 $q<\sqrt{2p}+1$。
+
+\statement{3} 圆 $\omega$ 的圆心为 $O$，$A,B,C$ 为圆上三点，其中 $AB$ 是直径。令 $D$ 为 $C$ 关于直线 $AB$ 的对称点。三角形 $AOC$ 从 $A$ 引出的中线再次与 $\omega$ 交于 $K$。证明直线 $DK$ 经过线段 $BC$ 的中点。
+
+\statement{4} 纸上写有 $1,2,\ldots,2026$。阿妮有 $100$ 种不同颜色的铅笔。她给其中一些数着色，要求任意两个颜色不同的数之和不被 $5$ 整除，任意两个颜色相同的数之差被 $7$ 整除。她最多能给多少个数着色？
+\end{document}
+% === CAUCASUS11-JUNIOR-D1-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第 11 届高加索数学奥林匹克 · 青年组第 1 场}\par\medskip
+{\small 2026-03-14\quad 迈科普，8–9 年级}
+\end{center}
+\href{https://cmo.adygmath.ru/images/cmo26/cmo26-day1-eng.pdf}{官方原卷第 1 页}\quad\href{https://cmo.adygmath.ru/images/cmo26/cmo26-day1-rus-sol-2.pdf}{官方题解}
+
+\section*{题面}
+
+\statement{1} 有 $50$ 个孩子排成一列。是否可能使任意连续 $5$ 人中男孩都比女孩少 $1$ 人，同时任意连续 $7$ 人中男孩也都比女孩少 $1$ 人？
+
+\statement{2} 在梯形 $ABCD$ 中，$AD\parallel BC$ 且对角线 $AC,BD$ 垂直。设 $K$ 在线段 $AD$ 上且 $AK+KC=AD+BC$。证明 $KA=KC$。
+
+\statement{3} 求最小的正整数 $k$，使得 $100^{100}$ 可以表示为 $99$ 个不超过 $k$ 的正整数的乘积。
+
+\statement{4} 两人在 $12\times12$ 方格棋盘上轮流行动。先手每次选两个共边且均无硬币的格，各放一枚正面向上的硬币；后手每次可选两个仅共顶点的对角相邻格，把这两格中已有的硬币都置为反面向上。某次后手行动后，若先手无合法行动，游戏结束。求先手能保证在游戏结束时留下的正面向上硬币的最大数目。
+
+\section*{选题解答}
+
+\solution{1} 把男孩和女孩分别记为 $-1,+1$。任意连续 $5$ 项及任意连续 $7$ 项的和都为 $1$，前 $35$ 项的和按五项一组是 $7$，按七项一组却是 $5$，矛盾。
+\end{document}
+% === CAUCASUS11-JUNIOR-D2-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第 11 届高加索数学奥林匹克 · 青年组第 2 场}\par\medskip
+{\small 2026-03-15\quad 迈科普，8–9 年级}
+\end{center}
+\href{https://cmo.adygmath.ru/images/cmo26/cmo26-day2-eng.pdf}{官方原卷第 1 页}\quad\href{https://cmo.adygmath.ru/images/cmo26/cmo26-day2-rus-sol-2.pdf}{官方题解}
+
+\section*{题面}
+
+\statement{5} 求由互不相同的非零数字组成的最大正整数，使任意相邻两位数字的乘积都是合数。
+
+\statement{6} 给定 $2026$ 个互不相同的正实数。若其中一对数 $a,b$ 满足 $(2026-ab)/(a+b)$ 等于其余 $2024$ 个数中的某一个，就称这对数为好数对。是否可能恰有 $2026$ 个好数对？
+
+\statement{7} 在 $8\times8$ 方格正方形上标出全部 $81$ 个格点。用线段连接部分点对，使这些点构成一个 $81$ 边形。证明至少有一个单位格的中心位于该多边形的边界上。
+
+\statement{8} 给定边长为 $1$ 的正 $111$ 边形。证明它有两条长度之差恰为 $1$ 的对角线。
+\end{document}
+% === CAUCASUS11-SENIOR-D1-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第 11 届高加索数学奥林匹克 · 高年级组第 1 场}\par\medskip
+{\small 2026-03-14\quad 迈科普，10–11 年级}
+\end{center}
+\href{https://cmo.adygmath.ru/images/cmo26/cmo26-day1-eng.pdf}{官方原卷第 2 页}\quad\href{https://cmo.adygmath.ru/images/cmo26/cmo26-day1-rus-sol-2.pdf}{官方题解}
+
+\section*{题面}
+
+\statement{1} 设三角形 $ABC$ 的面积为 $1$，在三边外侧分别作正方形。在每个顶点处，取相邻两正方形中从该顶点引出的两条非三角形边，把它们的另一端点用红色线段相连。
+\begin{center}\begin{tikzpicture}[scale=.65]
+\coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (1,2);
+\coordinate (U) at (0,-3); \coordinate (V) at (3,-3);
+\coordinate (W) at (5,2); \coordinate (X) at (3,4);
+\coordinate (Y) at (-1,3); \coordinate (Z) at (-2,1);
+\draw (A)--(B)--(C)--cycle (A)--(U)--(V)--(B) (B)--(W)--(X)--(C) (C)--(Y)--(Z)--(A);
+\draw[red,thick] (U)--(Z) (V)--(W) (X)--(Y);
+\node[above right] at (A) {$A$};\node[above left] at (B) {$B$};\node[below] at (C) {$C$};
+\end{tikzpicture}\end{center}
+(a) 证明三条红色线段可以组成一个三角形。(b) 证明该三角形的面积等于 $3$。
+
+\statement{2} 把 $n$ 个正整数排成一圈。对每个数，计算它与顺时针紧随其后的两个数的最大公因数的乘积。所得 $n$ 个乘积都相等。原来的 $n$ 个数是否必然全部相等？分别讨论 (a) $n=15$；(b) $n=16$。
+
+\statement{3} 设 $a,b,c>0$，且 $\sqrt{a^2+ab}+b+c=\sqrt{b^2+bc}+c+a=\sqrt{c^2+ca}+a+b$。是否必有 $a=b=c$？
+
+\statement{4} 给定一列正整数 $a_1,\ldots,a_n$。每一步同时把第 $i$ 项换成满足 $a_j=a_i$ 的下标 $j$ 的个数再加 $i$。例如 $(1,1,4,1,4,2,1,3)$ 一步后变为 $(5,6,5,8,7,7,11,9)$。证明经过有限步后，数列不再变化。
+
+\section*{选题解答}
+
+\solution{3} 从三式减去 $a+b+c$，得 $\sqrt{a^2+ab}-a=\sqrt{b^2+bc}-b=\sqrt{c^2+ca}-c=t>0$。平方整理得 $b=2t+t^2/a$，另外两式循环类推。函数 $s\mapsto2t+t^2/s$ 在正数上严格递减，其三次复合也严格递减，因而至多有一个不动点。$a,b,c$ 都是该复合函数的不动点，故相等。
+\end{document}
+% === CAUCASUS11-SENIOR-D2-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第 11 届高加索数学奥林匹克 · 高年级组第 2 场}\par\medskip
+{\small 2026-03-15\quad 迈科普，10–11 年级}
+\end{center}
+\href{https://cmo.adygmath.ru/images/cmo26/cmo26-day2-eng.pdf}{官方原卷第 2 页}\quad\href{https://cmo.adygmath.ru/images/cmo26/cmo26-day2-rus-sol-2.pdf}{官方题解}
+
+\section*{题面}
+
+\statement{5} 是否存在两个非常数一次函数 $f,g$，使方程 $f(x)g(x+1)+f(x+1)g(x)=0$ 没有实根？
+
+\statement{6} 在三角形 $ABC$ 中，$\angle BAC=30^\circ$。设 $N$ 是经过 $AB,BC,CA$ 中点的圆的圆心。证明 $\angle BNC=90^\circ$。
+
+\statement{7} 正整数 $a_1<a_2<\cdots<a_{120}$ 成等差数列。求满足 $1\le i<j\le120$ 且 $a_i\mid a_j$ 的下标对数的最大值。
+
+\statement{8} 标出一个正方形的四个顶点及其内部的 $2026$ 个点，任意三点不共线。证明存在两个顶点都从所标各点中选出的 $1015$ 边形，且其中一个严格位于另一个内部。
+
+\section*{选题解答}
+
+\solution{5} 设 $f(x)=a(x-u)$、$g(x)=b(x-v)$，其中 $ab\ne0$。左边除以 $2ab$ 等于 $(x+\tfrac12-u)(x+\tfrac12-v)-\tfrac14$。取 $x=u-\tfrac12$ 时为负，且 $x\to+\infty$ 时趋于正无穷，故必有实根。
+\end{document}

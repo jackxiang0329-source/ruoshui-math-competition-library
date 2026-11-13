@@ -6,6 +6,7 @@
 
 | 资料 | 入口 |
 |---|---|
+| 合订卷 | [按国家和区域查阅](working/collections/README.md) |
 | 赛卷 | [认证目录](#contest-catalog) · [认证稿](certified/) · [待核稿](working/) |
 | G20 国家 | [2026 年 19 国、六批收集与翻译目录](working/g20-2026/README.md) |
 | 补充赛卷 | [全球补充赛卷（296 份、1,479 个题位）](working/additional-2026/README.md) · [本批逐卷质检](qa/batch-2026-11-14-ommo-final.md) · [上一批逐卷质检](qa/batch-2026-11-14-croatia-serbia-animath.md) |
@@ -23,6 +24,19 @@ python3 projects/international-2026/scripts/check_round132_femssisa_q16_exact_ge
 ```
 
 独立赛卷使用 XeLaTeX 双遍编译，并检查数学图形；相关工作流见 `.github/workflows/international-tfjm-v2.yml`。以上命令为运行入口，不是本次 CI 已通过的声明。
+
+
+### 合订卷编译
+
+补充赛卷与 G20 工作稿统一收在[合订卷目录](working/collections/README.md)。每个合订 TeX 内用分隔行保存完整单卷源码，包括原有导言区。用脚本提取单卷，或双遍编译各卷后合成带书签的 PDF。各卷沿用自己的字体、题号、几何图和版式。
+
+~~~bash
+python3 projects/international-2026/scripts/contest_collections.py list
+python3 projects/international-2026/scripts/contest_collections.py extract RU-OMMO-FINAL-V1-2026 build/contest
+python3 projects/international-2026/scripts/contest_collections.py build russia build/contest
+~~~
+
+单卷提取只需 Python 3.10 或更新版本。合订 PDF 还需 pypdf、XeLaTeX、原卷使用的 TeX 宏包和 Noto CJK 字体。新增赛卷先在临时目录完成独立 TeX 和双遍质检，再用 `add 单卷.tex 合订卷名 additional-2026` 写入合订卷并刷新目录。G20 主目录用 `g20-2026`。题位累计仍按原卷计数。
 
 [旧 README 全文（只读存档）](tracking/history/work-log.md)
 

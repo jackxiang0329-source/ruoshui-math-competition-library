@@ -11,10 +11,10 @@
 
 | 中文 TeX | 原卷 PDF 页 | 官方题解 PDF 页 | 题位 | 中文解答 | 双遍 XeLaTeX / 校样 |
 |---|---:|---:|---:|---|---|
-| [V1](../working/additional-2026/RU-OMMO-FINAL-V1-2026.tex) | 1 | 1–6 | 10 | 1、3、5、9、10 | 通过 / 2 页 |
-| [V2](../working/additional-2026/RU-OMMO-FINAL-V2-2026.tex) | 2 | 7–12 | 10 | 1、3、5、9、10 | 通过 / 2 页 |
-| [V3](../working/additional-2026/RU-OMMO-FINAL-V3-2026.tex) | 3 | 13–18 | 10 | 1、3、5、9、10 | 通过 / 2 页 |
-| [V4](../working/additional-2026/RU-OMMO-FINAL-V4-2026.tex) | 4 | 19–24 | 10 | 1、3、5、9、10 | 通过 / 2 页 |
+| [V1](https://github.com/jackxiang0329-source/ruoshui-highschool-math/blob/89113013bf1f766285964e82a4a6549b97c05ab8/projects/international-2026/working/additional-2026/RU-OMMO-FINAL-V1-2026.tex) | 1 | 1–6 | 10 | 1、3、5、9、10 | 通过 / 2 页 |
+| [V2](https://github.com/jackxiang0329-source/ruoshui-highschool-math/blob/89113013bf1f766285964e82a4a6549b97c05ab8/projects/international-2026/working/additional-2026/RU-OMMO-FINAL-V2-2026.tex) | 2 | 7–12 | 10 | 1、3、5、9、10 | 通过 / 2 页 |
+| [V3](https://github.com/jackxiang0329-source/ruoshui-highschool-math/blob/89113013bf1f766285964e82a4a6549b97c05ab8/projects/international-2026/working/additional-2026/RU-OMMO-FINAL-V3-2026.tex) | 3 | 13–18 | 10 | 1、3、5、9、10 | 通过 / 2 页 |
+| [V4](https://github.com/jackxiang0329-source/ruoshui-highschool-math/blob/89113013bf1f766285964e82a4a6549b97c05ab8/projects/international-2026/working/additional-2026/RU-OMMO-FINAL-V4-2026.tex) | 4 | 19–24 | 10 | 1、3、5、9、10 | 通过 / 2 页 |
 
 | 原题号 | 对照四页原卷检查点 | 跨版本关系 |
 |---|---|---|

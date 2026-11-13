@@ -1,0 +1,548 @@
+# 2026 高中数学竞赛 · TeX 合订卷
+
+按国家和区域查阅。下表的卷号与各原卷编号独立。点击赛卷代码可定位合订源码中的完整单卷。
+
+单卷提取和合订 PDF 的命令见[编译说明](../../README.md#合订卷编译)。
+
+| 合订卷 | 赛卷数 |
+|---|---:|
+| [亚美尼亚与高加索](#armenia-caucasus) | 16 |
+| [波罗的海三国](#baltics) | 23 |
+| [比荷卢](#benelux) | 12 |
+| [保加利亚](#bulgaria) | 25 |
+| [中欧](#central-europe) | 24 |
+| [克罗地亚](#croatia) | 32 |
+| [东亚与东南亚](#east-southeast-asia) | 11 |
+| [东欧](#eastern-europe) | 39 |
+| [法国](#france) | 22 |
+| [国际奥赛与跨国赛](#global) | 10 |
+| [伊比利亚与意大利](#iberia-italy) | 19 |
+| [拉丁美洲](#latin-america) | 16 |
+| [中东与非洲](#middle-east-africa) | 8 |
+| [美国与加拿大](#north-america) | 23 |
+| [北欧](#northern-europe) | 6 |
+| [俄罗斯](#russia) | 36 |
+| [塞尔维亚](#serbia) | 28 |
+| [南亚、中亚与大洋洲](#south-central-asia-oceania) | 8 |
+| [东南欧](#southeast-europe) | 13 |
+| [英国与爱尔兰](#uk-ireland) | 9 |
+
+<a id="armenia-caucasus"></a>
+
+## 亚美尼亚与高加索
+
+| 赛卷代码 | 目录 |
+|---|---|
+| <a id="am-nmo-final-g10-d1-2026"></a>[AM-NMO-FINAL-G10-D1-2026](armenia-caucasus.tex#L5) | [全球补充](../additional-2026/README.md) |
+| <a id="am-nmo-final-g10-d2-2026"></a>[AM-NMO-FINAL-G10-D2-2026](armenia-caucasus.tex#L42) | [全球补充](../additional-2026/README.md) |
+| <a id="am-nmo-final-g11-12-d1-2026"></a>[AM-NMO-FINAL-G11-12-D1-2026](armenia-caucasus.tex#L82) | [全球补充](../additional-2026/README.md) |
+| <a id="am-nmo-final-g11-12-d2-2026"></a>[AM-NMO-FINAL-G11-12-D2-2026](armenia-caucasus.tex#L121) | [全球补充](../additional-2026/README.md) |
+| <a id="am-nmo-final-g8-d1-2026"></a>[AM-NMO-FINAL-G8-D1-2026](armenia-caucasus.tex#L161) | [全球补充](../additional-2026/README.md) |
+| <a id="am-nmo-final-g8-d2-2026"></a>[AM-NMO-FINAL-G8-D2-2026](armenia-caucasus.tex#L196) | [全球补充](../additional-2026/README.md) |
+| <a id="am-nmo-final-g9-d1-2026"></a>[AM-NMO-FINAL-G9-D1-2026](armenia-caucasus.tex#L240) | [全球补充](../additional-2026/README.md) |
+| <a id="am-nmo-final-g9-d2-2026"></a>[AM-NMO-FINAL-G9-D2-2026](armenia-caucasus.tex#L283) | [全球补充](../additional-2026/README.md) |
+| <a id="am-nmo-regional-g10-2026"></a>[AM-NMO-REGIONAL-G10-2026](armenia-caucasus.tex#L332) | [全球补充](../additional-2026/README.md) |
+| <a id="am-nmo-regional-g11-12-2026"></a>[AM-NMO-REGIONAL-G11-12-2026](armenia-caucasus.tex#L365) | [全球补充](../additional-2026/README.md) |
+| <a id="am-nmo-regional-g8-2026"></a>[AM-NMO-REGIONAL-G8-2026](armenia-caucasus.tex#L411) | [全球补充](../additional-2026/README.md) |
+| <a id="am-nmo-regional-g9-2026"></a>[AM-NMO-REGIONAL-G9-2026](armenia-caucasus.tex#L454) | [全球补充](../additional-2026/README.md) |
+| <a id="caucasus11-junior-d1-2026"></a>[CAUCASUS11-JUNIOR-D1-2026](armenia-caucasus.tex#L487) | [全球补充](../additional-2026/README.md) |
+| <a id="caucasus11-junior-d2-2026"></a>[CAUCASUS11-JUNIOR-D2-2026](armenia-caucasus.tex#L524) | [全球补充](../additional-2026/README.md) |
+| <a id="caucasus11-senior-d1-2026"></a>[CAUCASUS11-SENIOR-D1-2026](armenia-caucasus.tex#L557) | [全球补充](../additional-2026/README.md) |
+| <a id="caucasus11-senior-d2-2026"></a>[CAUCASUS11-SENIOR-D2-2026](armenia-caucasus.tex#L604) | [全球补充](../additional-2026/README.md) |
+
+<a id="baltics"></a>
+
+## 波罗的海三国
+
+| 赛卷代码 | 目录 |
+|---|---|
+| <a id="ee-emo73-final-g10-2026"></a>[EE-EMO73-FINAL-G10-2026](baltics.tex#L5) | [全球补充](../additional-2026/README.md) |
+| <a id="ee-emo73-final-g11-2026"></a>[EE-EMO73-FINAL-G11-2026](baltics.tex#L50) | [全球补充](../additional-2026/README.md) |
+| <a id="ee-emo73-final-g12-2026"></a>[EE-EMO73-FINAL-G12-2026](baltics.tex#L93) | [全球补充](../additional-2026/README.md) |
+| <a id="ee-emo73-final-g9-2026"></a>[EE-EMO73-FINAL-G9-2026](baltics.tex#L136) | [全球补充](../additional-2026/README.md) |
+| <a id="ee-emo73-regional-g10-2026"></a>[EE-EMO73-REGIONAL-G10-2026](baltics.tex#L175) | [全球补充](../additional-2026/README.md) |
+| <a id="ee-emo73-regional-g11-2026"></a>[EE-EMO73-REGIONAL-G11-2026](baltics.tex#L235) | [全球补充](../additional-2026/README.md) |
+| <a id="ee-emo73-regional-g12-2026"></a>[EE-EMO73-REGIONAL-G12-2026](baltics.tex#L294) | [全球补充](../additional-2026/README.md) |
+| <a id="lt-egmo-selection-2026"></a>[LT-EGMO-SELECTION-2026](baltics.tex#L357) | [全球补充](../additional-2026/README.md) |
+| <a id="lt-lkmmo40-team-2026"></a>[LT-LKMMO40-TEAM-2026](baltics.tex#L396) | [全球补充](../additional-2026/README.md) |
+| <a id="lt-lmo74-final-g11-12-2026"></a>[LT-LMO74-FINAL-G11-12-2026](baltics.tex#L495) | [全球补充](../additional-2026/README.md) |
+| <a id="lt-lmo74-final-g9-10-2026"></a>[LT-LMO74-FINAL-G9-10-2026](baltics.tex#L532) | [全球补充](../additional-2026/README.md) |
+| <a id="lt-lmo74-municipal-g11-12-2026"></a>[LT-LMO74-MUNICIPAL-G11-12-2026](baltics.tex#L569) | [全球补充](../additional-2026/README.md) |
+| <a id="lt-lmo74-municipal-g9-10-2026"></a>[LT-LMO74-MUNICIPAL-G9-10-2026](baltics.tex#L612) | [全球补充](../additional-2026/README.md) |
+| <a id="lt-memo-selection-d1-2026"></a>[LT-MEMO-SELECTION-D1-2026](baltics.tex#L651) | [全球补充](../additional-2026/README.md) |
+| <a id="lt-memo-selection-d2-2026"></a>[LT-MEMO-SELECTION-D2-2026](baltics.tex#L688) | [全球补充](../additional-2026/README.md) |
+| <a id="lv-lmo76-final-g10-2026"></a>[LV-LMO76-FINAL-G10-2026](baltics.tex#L727) | [全球补充](../additional-2026/README.md) |
+| <a id="lv-lmo76-final-g11-2026"></a>[LV-LMO76-FINAL-G11-2026](baltics.tex#L768) | [全球补充](../additional-2026/README.md) |
+| <a id="lv-lmo76-final-g12-2026"></a>[LV-LMO76-FINAL-G12-2026](baltics.tex#L809) | [全球补充](../additional-2026/README.md) |
+| <a id="lv-lmo76-final-g9-2026"></a>[LV-LMO76-FINAL-G9-2026](baltics.tex#L850) | [全球补充](../additional-2026/README.md) |
+| <a id="lv-lmo76-regional-g10-2026"></a>[LV-LMO76-REGIONAL-G10-2026](baltics.tex#L889) | [全球补充](../additional-2026/README.md) |
+| <a id="lv-lmo76-regional-g11-2026"></a>[LV-LMO76-REGIONAL-G11-2026](baltics.tex#L928) | [全球补充](../additional-2026/README.md) |
+| <a id="lv-lmo76-regional-g12-2026"></a>[LV-LMO76-REGIONAL-G12-2026](baltics.tex#L969) | [全球补充](../additional-2026/README.md) |
+| <a id="lv-lmo76-regional-g9-2026"></a>[LV-LMO76-REGIONAL-G9-2026](baltics.tex#L1008) | [全球补充](../additional-2026/README.md) |
+
+<a id="benelux"></a>
+
+## 比荷卢
+
+| 赛卷代码 | 目录 |
+|---|---|
+| <a id="be-omb51-final-maxi-2026"></a>[BE-OMB51-FINAL-MAXI-2026](benelux.tex#L5) | [全球补充](../additional-2026/README.md) |
+| <a id="be-omb51-final-midi-2026"></a>[BE-OMB51-FINAL-MIDI-2026](benelux.tex#L47) | [全球补充](../additional-2026/README.md) |
+| <a id="bxmo18-2026"></a>[BXMO18-2026](benelux.tex#L95) | [全球补充](../additional-2026/README.md) |
+| <a id="nl-nwo-final-klas4-2026"></a>[NL-NWO-FINAL-KLAS4-2026](benelux.tex#L136) | [全球补充](../additional-2026/README.md) |
+| <a id="nl-nwo-final-klas5-2026"></a>[NL-NWO-FINAL-KLAS5-2026](benelux.tex#L177) | [全球补充](../additional-2026/README.md) |
+| <a id="nl-nwo-final-klas6-2026"></a>[NL-NWO-FINAL-KLAS6-2026](benelux.tex#L218) | [全球补充](../additional-2026/README.md) |
+| <a id="nl-nwo-round1-2026"></a>[NL-NWO-ROUND1-2026](benelux.tex#L259) | [全球补充](../additional-2026/README.md) |
+| <a id="nl-nwo-round2-2026"></a>[NL-NWO-ROUND2-2026](benelux.tex#L330) | [全球补充](../additional-2026/README.md) |
+| <a id="nl-nwo-team-b-2026"></a>[NL-NWO-TEAM-B-2026](benelux.tex#L387) | [全球补充](../additional-2026/README.md) |
+| <a id="nl-nwo-team-c-2026"></a>[NL-NWO-TEAM-C-2026](benelux.tex#L426) | [全球补充](../additional-2026/README.md) |
+| <a id="nl-nwo-team-d-2026"></a>[NL-NWO-TEAM-D-2026](benelux.tex#L463) | [全球补充](../additional-2026/README.md) |
+| <a id="nl-nwo-team-e-2026"></a>[NL-NWO-TEAM-E-2026](benelux.tex#L496) | [全球补充](../additional-2026/README.md) |
+
+<a id="bulgaria"></a>
+
+## 保加利亚
+
+| 赛卷代码 | 目录 |
+|---|---|
+| <a id="bg-nom-final-g8-2026"></a>[BG-NOM-FINAL-G8-2026](bulgaria.tex#L5) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-nom-final-g9-2026"></a>[BG-NOM-FINAL-G9-2026](bulgaria.tex#L36) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-nom-regional-g10-2026"></a>[BG-NOM-REGIONAL-G10-2026](bulgaria.tex#L77) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-nom-regional-g11-2026"></a>[BG-NOM-REGIONAL-G11-2026](bulgaria.tex#L119) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-nom-regional-g12-2026"></a>[BG-NOM-REGIONAL-G12-2026](bulgaria.tex#L159) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-nom-regional-g8-2026"></a>[BG-NOM-REGIONAL-G8-2026](bulgaria.tex#L196) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-nom-regional-g9-2026"></a>[BG-NOM-REGIONAL-G9-2026](bulgaria.tex#L233) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-pms-g10-2026"></a>[BG-PMS-G10-2026](bulgaria.tex#L270) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-pms-g11-2026"></a>[BG-PMS-G11-2026](bulgaria.tex#L313) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-pms-g12-2026"></a>[BG-PMS-G12-2026](bulgaria.tex#L350) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-pms-g8-2026"></a>[BG-PMS-G8-2026](bulgaria.tex#L388) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-pms-g9-2026"></a>[BG-PMS-G9-2026](bulgaria.tex#L428) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-som-al-main-2026"></a>[BG-SOM-AL-MAIN-2026](bulgaria.tex#L475) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-som-al-train-2026"></a>[BG-SOM-AL-TRAIN-2026](bulgaria.tex#L509) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-som-co-main-2026"></a>[BG-SOM-CO-MAIN-2026](bulgaria.tex#L547) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-som-co-train-2026"></a>[BG-SOM-CO-TRAIN-2026](bulgaria.tex#L578) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-som-ge-main-2026"></a>[BG-SOM-GE-MAIN-2026](bulgaria.tex#L609) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-som-ge-train-2026"></a>[BG-SOM-GE-TRAIN-2026](bulgaria.tex#L640) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-som-nt-main-2026"></a>[BG-SOM-NT-MAIN-2026](bulgaria.tex#L671) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-som-nt-train-2026"></a>[BG-SOM-NT-TRAIN-2026](bulgaria.tex#L702) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-zms-g10-2026"></a>[BG-ZMS-G10-2026](bulgaria.tex#L737) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-zms-g11-2026"></a>[BG-ZMS-G11-2026](bulgaria.tex#L774) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-zms-g12-2026"></a>[BG-ZMS-G12-2026](bulgaria.tex#L811) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-zms-g8-2026"></a>[BG-ZMS-G8-2026](bulgaria.tex#L848) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-zms-g9-2026"></a>[BG-ZMS-G9-2026](bulgaria.tex#L881) | [全球补充](../additional-2026/README.md) |
+
+<a id="central-europe"></a>
+
+## 中欧
+
+| 赛卷代码 | 目录 |
+|---|---|
+| <a id="at-oemo57-junior-regional-2026"></a>[AT-OEMO57-JUNIOR-REGIONAL-2026](central-europe.tex#L5) | [全球补充](../additional-2026/README.md) |
+| <a id="at-oemo57-national-final-2026"></a>[AT-OEMO57-NATIONAL-FINAL-2026](central-europe.tex#L44) | [全球补充](../additional-2026/README.md) |
+| <a id="at-oemo57-national-prelim-2026"></a>[AT-OEMO57-NATIONAL-PRELIM-2026](central-europe.tex#L148) | [全球补充](../additional-2026/README.md) |
+| <a id="at-oemo57-regional-2026"></a>[AT-OEMO57-REGIONAL-2026](central-europe.tex#L232) | [全球补充](../additional-2026/README.md) |
+| <a id="ch-smo-final-2026"></a>[CH-SMO-FINAL-2026](central-europe.tex#L312) | [全球补充](../additional-2026/README.md) |
+| <a id="ch-smo-imo-selection-2026"></a>[CH-SMO-IMO-SELECTION-2026](central-europe.tex#L397) | [全球补充](../additional-2026/README.md) |
+| <a id="ch-smo-round2-2026"></a>[CH-SMO-ROUND2-2026](central-europe.tex#L524) | [全球补充](../additional-2026/README.md) |
+| <a id="cz-mo75-regional-a-2026"></a>[CZ-MO75-REGIONAL-A-2026](central-europe.tex#L570) | [全球补充](../additional-2026/README.md) |
+| <a id="cz-mo75-regional-b-2026"></a>[CZ-MO75-REGIONAL-B-2026](central-europe.tex#L649) | [全球补充](../additional-2026/README.md) |
+| <a id="cz-mo75-regional-c-2026"></a>[CZ-MO75-REGIONAL-C-2026](central-europe.tex#L751) | [全球补充](../additional-2026/README.md) |
+| <a id="cz-sk-mo75-final-a-d1-2026"></a>[CZ-SK-MO75-FINAL-A-D1-2026](central-europe.tex#L850) | [全球补充](../additional-2026/README.md) |
+| <a id="cz-sk-mo75-final-a-d2-2026"></a>[CZ-SK-MO75-FINAL-A-D2-2026](central-europe.tex#L885) | [全球补充](../additional-2026/README.md) |
+| <a id="de-mo65-final-g12-2026"></a>[DE-MO65-FINAL-G12-2026](central-europe.tex#L916) | [G20](../g20-2026/README.md) |
+| <a id="de-mo66-school-g11plus-2026"></a>[DE-MO66-SCHOOL-G11PLUS-2026](central-europe.tex#L996) | [G20](../g20-2026/README.md) |
+| <a id="pl-om77-final-d1-2026"></a>[PL-OM77-FINAL-D1-2026](central-europe.tex#L1055) | [全球补充](../additional-2026/README.md) |
+| <a id="pl-om77-final-d2-2026"></a>[PL-OM77-FINAL-D2-2026](central-europe.tex#L1095) | [全球补充](../additional-2026/README.md) |
+| <a id="pl-om77-stage2-2026"></a>[PL-OM77-STAGE2-2026](central-europe.tex#L1133) | [全球补充](../additional-2026/README.md) |
+| <a id="pl-om78-stage1-open-2026"></a>[PL-OM78-STAGE1-OPEN-2026](central-europe.tex#L1258) | [全球补充](../additional-2026/README.md) |
+| <a id="pl-om78-stage1-test-2026"></a>[PL-OM78-STAGE1-TEST-2026](central-europe.tex#L1340) | [全球补充](../additional-2026/README.md) |
+| <a id="pl-omj21-final-2026"></a>[PL-OMJ21-FINAL-2026](central-europe.tex#L1467) | [全球补充](../additional-2026/README.md) |
+| <a id="pl-omj21-stage2-2026"></a>[PL-OMJ21-STAGE2-2026](central-europe.tex#L1508) | [全球补充](../additional-2026/README.md) |
+| <a id="sk-mo75-regional-z9-2026"></a>[SK-MO75-REGIONAL-Z9-2026](central-europe.tex#L1547) | [全球补充](../additional-2026/README.md) |
+| <a id="sk-mo75-school-b-2026"></a>[SK-MO75-SCHOOL-B-2026](central-europe.tex#L1584) | [全球补充](../additional-2026/README.md) |
+| <a id="sk-mo75-school-c-2026"></a>[SK-MO75-SCHOOL-C-2026](central-europe.tex#L1619) | [全球补充](../additional-2026/README.md) |
+
+<a id="croatia"></a>
+
+## 克罗地亚
+
+| 赛卷代码 | 目录 |
+|---|---|
+| <a id="hr-county-a1-2026"></a>[HR-COUNTY-A1-2026](croatia.tex#L5) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-county-a2-2026"></a>[HR-COUNTY-A2-2026](croatia.tex#L53) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-county-a3-2026"></a>[HR-COUNTY-A3-2026](croatia.tex#L101) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-county-a4-2026"></a>[HR-COUNTY-A4-2026](croatia.tex#L158) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-county-b1-2026"></a>[HR-COUNTY-B1-2026](croatia.tex#L202) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-county-b2-2026"></a>[HR-COUNTY-B2-2026](croatia.tex#L248) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-county-b3-2026"></a>[HR-COUNTY-B3-2026](croatia.tex#L292) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-county-b4-2026"></a>[HR-COUNTY-B4-2026](croatia.tex#L342) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-hjmo-d1-2026"></a>[HR-HJMO-D1-2026](croatia.tex#L383) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-hjmo-d2-2026"></a>[HR-HJMO-D2-2026](croatia.tex#L429) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-hmo-d1-2026"></a>[HR-HMO-D1-2026](croatia.tex#L473) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-hmo-d2-2026"></a>[HR-HMO-D2-2026](croatia.tex#L504) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-hmo-d3-2026"></a>[HR-HMO-D3-2026](croatia.tex#L543) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-hmo-d4-2026"></a>[HR-HMO-D4-2026](croatia.tex#L579) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-hmod-d1-2026"></a>[HR-HMOD-D1-2026](croatia.tex#L618) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-hmod-d2-2026"></a>[HR-HMOD-D2-2026](croatia.tex#L659) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-national-a1-2026"></a>[HR-NATIONAL-A1-2026](croatia.tex#L699) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-national-a2-2026"></a>[HR-NATIONAL-A2-2026](croatia.tex#L753) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-national-a3-2026"></a>[HR-NATIONAL-A3-2026](croatia.tex#L811) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-national-a4-2026"></a>[HR-NATIONAL-A4-2026](croatia.tex#L866) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-national-b1-2026"></a>[HR-NATIONAL-B1-2026](croatia.tex#L921) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-national-b2-2026"></a>[HR-NATIONAL-B2-2026](croatia.tex#L972) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-national-b3-2026"></a>[HR-NATIONAL-B3-2026](croatia.tex#L1025) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-national-b4-2026"></a>[HR-NATIONAL-B4-2026](croatia.tex#L1074) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-school-a1-2026"></a>[HR-SCHOOL-A1-2026](croatia.tex#L1128) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-school-a2-2026"></a>[HR-SCHOOL-A2-2026](croatia.tex#L1177) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-school-a3-2026"></a>[HR-SCHOOL-A3-2026](croatia.tex#L1230) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-school-a4-2026"></a>[HR-SCHOOL-A4-2026](croatia.tex#L1289) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-school-b1-2026"></a>[HR-SCHOOL-B1-2026](croatia.tex#L1339) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-school-b2-2026"></a>[HR-SCHOOL-B2-2026](croatia.tex#L1399) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-school-b3-2026"></a>[HR-SCHOOL-B3-2026](croatia.tex#L1449) | [全球补充](../additional-2026/README.md) |
+| <a id="hr-school-b4-2026"></a>[HR-SCHOOL-B4-2026](croatia.tex#L1500) | [全球补充](../additional-2026/README.md) |
+
+<a id="east-southeast-asia"></a>
+
+## 东亚与东南亚
+
+| 赛卷代码 | 目录 |
+|---|---|
+| <a id="id-osn-semifinal-sma-2026"></a>[ID-OSN-SEMIFINAL-SMA-2026](east-southeast-asia.tex#L5) | [G20](../g20-2026/README.md) |
+| <a id="id-osnk-sma-2026"></a>[ID-OSNK-SMA-2026](east-southeast-asia.tex#L52) | [G20](../g20-2026/README.md) |
+| <a id="id-osnp-sma-2026"></a>[ID-OSNP-SMA-2026](east-southeast-asia.tex#L173) | [G20](../g20-2026/README.md) |
+| <a id="jp-jjmo24-final-2026"></a>[JP-JJMO24-FINAL-2026](east-southeast-asia.tex#L244) | [全球补充](../additional-2026/README.md) |
+| <a id="jp-jjmo24-prelim-2026"></a>[JP-JJMO24-PRELIM-2026](east-southeast-asia.tex#L288) | [全球补充](../additional-2026/README.md) |
+| <a id="jp-jmo-selection-camp-2026"></a>[JP-JMO-SELECTION-CAMP-2026](east-southeast-asia.tex#L391) | [G20](../g20-2026/README.md) |
+| <a id="jp-jmo36-prelim-2026"></a>[JP-JMO36-PRELIM-2026](east-southeast-asia.tex#L472) | [全球补充](../additional-2026/README.md) |
+| <a id="kr-kmo-final-2026"></a>[KR-KMO-FINAL-2026](east-southeast-asia.tex#L558) | [G20](../g20-2026/README.md) |
+| <a id="kr-kmo-r1-high-a-2026"></a>[KR-KMO-R1-HIGH-A-2026](east-southeast-asia.tex#L620) | [G20](../g20-2026/README.md) |
+| <a id="vn-vmo-d1-2026"></a>[VN-VMO-D1-2026](east-southeast-asia.tex#L751) | [全球补充](../additional-2026/README.md) |
+| <a id="vn-vmo-d2-2026"></a>[VN-VMO-D2-2026](east-southeast-asia.tex#L803) | [全球补充](../additional-2026/README.md) |
+
+<a id="eastern-europe"></a>
+
+## 东欧
+
+| 赛卷代码 | 目录 |
+|---|---|
+| <a id="md-om-district-g10-2026"></a>[MD-OM-DISTRICT-G10-2026](eastern-europe.tex#L5) | [全球补充](../additional-2026/README.md) |
+| <a id="md-om-district-g11-2026"></a>[MD-OM-DISTRICT-G11-2026](eastern-europe.tex#L44) | [全球补充](../additional-2026/README.md) |
+| <a id="md-om-district-g12-2026"></a>[MD-OM-DISTRICT-G12-2026](eastern-europe.tex#L83) | [全球补充](../additional-2026/README.md) |
+| <a id="md-om-district-g9-2026"></a>[MD-OM-DISTRICT-G9-2026](eastern-europe.tex#L122) | [全球补充](../additional-2026/README.md) |
+| <a id="md-orm69-final-g10-d1-2026"></a>[MD-ORM69-FINAL-G10-D1-2026](eastern-europe.tex#L163) | [全球补充](../additional-2026/README.md) |
+| <a id="md-orm69-final-g10-d2-2026"></a>[MD-ORM69-FINAL-G10-D2-2026](eastern-europe.tex#L202) | [全球补充](../additional-2026/README.md) |
+| <a id="md-orm69-final-g11-d1-2026"></a>[MD-ORM69-FINAL-G11-D1-2026](eastern-europe.tex#L243) | [全球补充](../additional-2026/README.md) |
+| <a id="md-orm69-final-g11-d2-2026"></a>[MD-ORM69-FINAL-G11-D2-2026](eastern-europe.tex#L280) | [全球补充](../additional-2026/README.md) |
+| <a id="md-orm69-final-g12-d1-2026"></a>[MD-ORM69-FINAL-G12-D1-2026](eastern-europe.tex#L319) | [全球补充](../additional-2026/README.md) |
+| <a id="md-orm69-final-g12-d2-2026"></a>[MD-ORM69-FINAL-G12-D2-2026](eastern-europe.tex#L358) | [全球补充](../additional-2026/README.md) |
+| <a id="md-orm69-final-g8-d1-2026"></a>[MD-ORM69-FINAL-G8-D1-2026](eastern-europe.tex#L395) | [全球补充](../additional-2026/README.md) |
+| <a id="md-orm69-final-g8-d2-2026"></a>[MD-ORM69-FINAL-G8-D2-2026](eastern-europe.tex#L443) | [全球补充](../additional-2026/README.md) |
+| <a id="md-orm69-final-g9-d2-2026"></a>[MD-ORM69-FINAL-G9-D2-2026](eastern-europe.tex#L492) | [全球补充](../additional-2026/README.md) |
+| <a id="rmm17-d1-2026"></a>[RMM17-D1-2026](eastern-europe.tex#L531) | [全球补充](../additional-2026/README.md) |
+| <a id="rmm17-d2-2026"></a>[RMM17-D2-2026](eastern-europe.tex#L576) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-onm-county-g10-2026"></a>[RO-ONM-COUNTY-G10-2026](eastern-europe.tex#L634) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-onm-county-g11-2026"></a>[RO-ONM-COUNTY-G11-2026](eastern-europe.tex#L674) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-onm-county-g12-2026"></a>[RO-ONM-COUNTY-G12-2026](eastern-europe.tex#L711) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-onm-county-g9-2026"></a>[RO-ONM-COUNTY-G9-2026](eastern-europe.tex#L749) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-onm-final-g10-2026"></a>[RO-ONM-FINAL-G10-2026](eastern-europe.tex#L787) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-onm-final-g11-2026"></a>[RO-ONM-FINAL-G11-2026](eastern-europe.tex#L824) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-onm-final-g12-2026"></a>[RO-ONM-FINAL-G12-2026](eastern-europe.tex#L861) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-onm-final-g9-2026"></a>[RO-ONM-FINAL-G9-2026](eastern-europe.tex#L898) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-onm-galati-local-g10-2026"></a>[RO-ONM-GALATI-LOCAL-G10-2026](eastern-europe.tex#L936) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-onm-galati-local-g11-2026"></a>[RO-ONM-GALATI-LOCAL-G11-2026](eastern-europe.tex#L973) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-onm-galati-local-g12-2026"></a>[RO-ONM-GALATI-LOCAL-G12-2026](eastern-europe.tex#L1012) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-onm-galati-local-g9-2026"></a>[RO-ONM-GALATI-LOCAL-G9-2026](eastern-europe.tex#L1051) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-onm-maramures-local-g10-2026"></a>[RO-ONM-MARAMURES-LOCAL-G10-2026](eastern-europe.tex#L1088) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-onm-maramures-local-g11-2026"></a>[RO-ONM-MARAMURES-LOCAL-G11-2026](eastern-europe.tex#L1125) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-onm-maramures-local-g12-2026"></a>[RO-ONM-MARAMURES-LOCAL-G12-2026](eastern-europe.tex#L1166) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-onm-maramures-local-g9-2026"></a>[RO-ONM-MARAMURES-LOCAL-G9-2026](eastern-europe.tex#L1203) | [全球补充](../additional-2026/README.md) |
+| <a id="ua-umo65-d1-g10-2026"></a>[UA-UMO65-D1-G10-2026](eastern-europe.tex#L1240) | [全球补充](../additional-2026/README.md) |
+| <a id="ua-umo65-d1-g11-2026"></a>[UA-UMO65-D1-G11-2026](eastern-europe.tex#L1287) | [全球补充](../additional-2026/README.md) |
+| <a id="ua-umo65-d1-g8-2026"></a>[UA-UMO65-D1-G8-2026](eastern-europe.tex#L1330) | [全球补充](../additional-2026/README.md) |
+| <a id="ua-umo65-d1-g9-2026"></a>[UA-UMO65-D1-G9-2026](eastern-europe.tex#L1375) | [全球补充](../additional-2026/README.md) |
+| <a id="ua-umo65-d2-g10-2026"></a>[UA-UMO65-D2-G10-2026](eastern-europe.tex#L1423) | [全球补充](../additional-2026/README.md) |
+| <a id="ua-umo65-d2-g11-2026"></a>[UA-UMO65-D2-G11-2026](eastern-europe.tex#L1466) | [全球补充](../additional-2026/README.md) |
+| <a id="ua-umo65-d2-g8-2026"></a>[UA-UMO65-D2-G8-2026](eastern-europe.tex#L1527) | [全球补充](../additional-2026/README.md) |
+| <a id="ua-umo65-d2-g9-2026"></a>[UA-UMO65-D2-G9-2026](eastern-europe.tex#L1575) | [全球补充](../additional-2026/README.md) |
+
+<a id="france"></a>
+
+## 法国
+
+| 赛卷代码 | 目录 |
+|---|---|
+| <a id="fr-animath-autumn-r2-college-2026"></a>[FR-ANIMATH-AUTUMN-R2-COLLEGE-2026](france.tex#L5) | [全球补充](../additional-2026/README.md) |
+| <a id="fr-animath-autumn-r2-lycee-2026"></a>[FR-ANIMATH-AUTUMN-R2-LYCEE-2026](france.tex#L65) | [全球补充](../additional-2026/README.md) |
+| <a id="fr-animath-spring-college-2026"></a>[FR-ANIMATH-SPRING-COLLEGE-2026](france.tex#L127) | [全球补充](../additional-2026/README.md) |
+| <a id="fr-animath-spring-lycee-2026"></a>[FR-ANIMATH-SPRING-LYCEE-2026](france.tex#L190) | [全球补充](../additional-2026/README.md) |
+| <a id="fr-cgl-math-2026"></a>[FR-CGL-MATH-2026](france.tex#L253) | [G20](../g20-2026/README.md) |
+| <a id="fr-onm-bordeaux-2026"></a>[FR-ONM-BORDEAUX-2026](france.tex#L424) | [G20](../g20-2026/README.md) |
+| <a id="fr-onm-montpellier-2026"></a>[FR-ONM-MONTPELLIER-2026](france.tex#L721) | [G20](../g20-2026/README.md) |
+| <a id="fr-onm-national-europe-2026"></a>[FR-ONM-NATIONAL-EUROPE-2026](france.tex#L1063) | [G20](../g20-2026/README.md) |
+| <a id="fr-onm-normandie-2026"></a>[FR-ONM-NORMANDIE-2026](france.tex#L1248) | [G20](../g20-2026/README.md) |
+| <a id="fr-onm-rennes-2026"></a>[FR-ONM-RENNES-2026](france.tex#L1420) | [G20](../g20-2026/README.md) |
+| <a id="fr-onm-strasbourg-2026"></a>[FR-ONM-STRASBOURG-2026](france.tex#L1684) | [G20](../g20-2026/README.md) |
+| <a id="fr-onm-toulouse-2026"></a>[FR-ONM-TOULOUSE-2026](france.tex#L1922) | [G20](../g20-2026/README.md) |
+| <a id="fr-pofm-t1-senior-2026"></a>[FR-POFM-T1-SENIOR-2026](france.tex#L2129) | [全球补充](../additional-2026/README.md) |
+| <a id="fr-pofm-t2-junior-2026"></a>[FR-POFM-T2-JUNIOR-2026](france.tex#L2162) | [全球补充](../additional-2026/README.md) |
+| <a id="fr-pofm-t2-senior-2026"></a>[FR-POFM-T2-SENIOR-2026](france.tex#L2204) | [全球补充](../additional-2026/README.md) |
+| <a id="fr-pofm-t3-egmo-2026"></a>[FR-POFM-T3-EGMO-2026](france.tex#L2236) | [全球补充](../additional-2026/README.md) |
+| <a id="fr-pofm-t3-junior-2026"></a>[FR-POFM-T3-JUNIOR-2026](france.tex#L2268) | [全球补充](../additional-2026/README.md) |
+| <a id="fr-pofm-t3-senior-2026"></a>[FR-POFM-T3-SENIOR-2026](france.tex#L2321) | [全球补充](../additional-2026/README.md) |
+| <a id="fr-pofm-t4-junior-2026"></a>[FR-POFM-T4-JUNIOR-2026](france.tex#L2356) | [全球补充](../additional-2026/README.md) |
+| <a id="fr-pofm-t4-senior-2026"></a>[FR-POFM-T4-SENIOR-2026](france.tex#L2394) | [全球补充](../additional-2026/README.md) |
+| <a id="fr-pofm-t5-junior-2026"></a>[FR-POFM-T5-JUNIOR-2026](france.tex#L2430) | [全球补充](../additional-2026/README.md) |
+| <a id="fr-pofm-t5-senior-2026"></a>[FR-POFM-T5-SENIOR-2026](france.tex#L2474) | [全球补充](../additional-2026/README.md) |
+
+<a id="global"></a>
+
+## 国际奥赛与跨国赛
+
+| 赛卷代码 | 目录 |
+|---|---|
+| <a id="apmo-xxxviii-2026"></a>[APMO-XXXVIII-2026](global.tex#L5) | [G20](../g20-2026/README.md) |
+| <a id="bmo-xliii-2026"></a>[BMO-XLIII-2026](global.tex#L54) | [G20](../g20-2026/README.md) |
+| <a id="egmo15-d1-2026"></a>[EGMO15-D1-2026](global.tex#L94) | [全球补充](../additional-2026/README.md) |
+| <a id="egmo15-d2-2026"></a>[EGMO15-D2-2026](global.tex#L137) | [全球补充](../additional-2026/README.md) |
+| <a id="emo1-day1-2026"></a>[EMO1-DAY1-2026](global.tex#L179) | [全球补充](../additional-2026/README.md) |
+| <a id="emo1-day2-2026"></a>[EMO1-DAY2-2026](global.tex#L221) | [全球补充](../additional-2026/README.md) |
+| <a id="imo67-d1-2026"></a>[IMO67-D1-2026](global.tex#L254) | [全球补充](../additional-2026/README.md) |
+| <a id="imo67-d2-2026"></a>[IMO67-D2-2026](global.tex#L302) | [全球补充](../additional-2026/README.md) |
+| <a id="izho-xxii-2026"></a>[IZHO-XXII-2026](global.tex#L352) | [G20](../g20-2026/README.md) |
+| <a id="jbmo30-2026"></a>[JBMO30-2026](global.tex#L406) | [全球补充](../additional-2026/README.md) |
+
+<a id="iberia-italy"></a>
+
+## 伊比利亚与意大利
+
+| 赛卷代码 | 目录 |
+|---|---|
+| <a id="es-ome62-extremadura-2026"></a>[ES-OME62-EXTREMADURA-2026](iberia-italy.tex#L5) | [全球补充](../additional-2026/README.md) |
+| <a id="es-ome62-final-d1-2026"></a>[ES-OME62-FINAL-D1-2026](iberia-italy.tex#L60) | [全球补充](../additional-2026/README.md) |
+| <a id="es-ome62-final-d2-2026"></a>[ES-OME62-FINAL-D2-2026](iberia-italy.tex#L91) | [全球补充](../additional-2026/README.md) |
+| <a id="it-odmat-classi-prime-2026"></a>[IT-ODMAT-CLASSI-PRIME-2026](iberia-italy.tex#L127) | [G20](../g20-2026/README.md) |
+| <a id="it-odmat-distrettuale-2026"></a>[IT-ODMAT-DISTRETTUALE-2026](iberia-italy.tex#L245) | [G20](../g20-2026/README.md) |
+| <a id="it-odmat-individual-final-2026"></a>[IT-ODMAT-INDIVIDUAL-FINAL-2026](iberia-italy.tex#L389) | [G20](../g20-2026/README.md) |
+| <a id="it-odmat-team-local-2026"></a>[IT-ODMAT-TEAM-LOCAL-2026](iberia-italy.tex#L468) | [G20](../g20-2026/README.md) |
+| <a id="it-odmat-team-mixed-final-2026"></a>[IT-ODMAT-TEAM-MIXED-FINAL-2026](iberia-italy.tex#L594) | [G20](../g20-2026/README.md) |
+| <a id="it-odmat-team-semifinal-ab-2026"></a>[IT-ODMAT-TEAM-SEMIFINAL-AB-2026](iberia-italy.tex#L876) | [G20](../g20-2026/README.md) |
+| <a id="it-odmat-team-semifinal-cd-2026"></a>[IT-ODMAT-TEAM-SEMIFINAL-CD-2026](iberia-italy.tex#L1013) | [G20](../g20-2026/README.md) |
+| <a id="it-odmat-team-women-final-2026"></a>[IT-ODMAT-TEAM-WOMEN-FINAL-2026](iberia-italy.tex#L1167) | [G20](../g20-2026/README.md) |
+| <a id="pt-opm44-final-d1-a-2026"></a>[PT-OPM44-FINAL-D1-A-2026](iberia-italy.tex#L1299) | [全球补充](../additional-2026/README.md) |
+| <a id="pt-opm44-final-d1-b-2026"></a>[PT-OPM44-FINAL-D1-B-2026](iberia-italy.tex#L1339) | [全球补充](../additional-2026/README.md) |
+| <a id="pt-opm44-final-d2-a-2026"></a>[PT-OPM44-FINAL-D2-A-2026](iberia-italy.tex#L1374) | [全球补充](../additional-2026/README.md) |
+| <a id="pt-opm44-final-d2-b-2026"></a>[PT-OPM44-FINAL-D2-B-2026](iberia-italy.tex#L1430) | [全球补充](../additional-2026/README.md) |
+| <a id="pt-opm44-r2-a-2026"></a>[PT-OPM44-R2-A-2026](iberia-italy.tex#L1473) | [全球补充](../additional-2026/README.md) |
+| <a id="pt-opm44-r2-b-2026"></a>[PT-OPM44-R2-B-2026](iberia-italy.tex#L1520) | [全球补充](../additional-2026/README.md) |
+| <a id="pt-opm45-r1-a-2026"></a>[PT-OPM45-R1-A-2026](iberia-italy.tex#L1565) | [全球补充](../additional-2026/README.md) |
+| <a id="pt-opm45-r1-b-2026"></a>[PT-OPM45-R1-B-2026](iberia-italy.tex#L1609) | [全球补充](../additional-2026/README.md) |
+
+<a id="latin-america"></a>
+
+## 拉丁美洲
+
+| 赛卷代码 | 目录 |
+|---|---|
+| <a id="ar-imo-select-2026"></a>[AR-IMO-SELECT-2026](latin-america.tex#L5) | [G20](../g20-2026/README.md) |
+| <a id="ar-oim-select-2026"></a>[AR-OIM-SELECT-2026](latin-america.tex#L83) | [G20](../g20-2026/README.md) |
+| <a id="ar-oma-regional-n3-2026"></a>[AR-OMA-REGIONAL-N3-2026](latin-america.tex#L153) | [G20](../g20-2026/README.md) |
+| <a id="ar-oma-zonal-n3-2026"></a>[AR-OMA-ZONAL-N3-2026](latin-america.tex#L210) | [G20](../g20-2026/README.md) |
+| <a id="br-jacob-palis-n3-2026"></a>[BR-JACOB-PALIS-N3-2026](latin-america.tex#L263) | [G20](../g20-2026/README.md) |
+| <a id="br-obm-n3-2026"></a>[BR-OBM-N3-2026](latin-america.tex#L425) | [G20](../g20-2026/README.md) |
+| <a id="br-obm48-n2-d1-2026"></a>[BR-OBM48-N2-D1-2026](latin-america.tex#L486) | [全球补充](../additional-2026/README.md) |
+| <a id="br-obm48-n2-d2-2026"></a>[BR-OBM48-N2-D2-2026](latin-america.tex#L558) | [全球补充](../additional-2026/README.md) |
+| <a id="cono-sur-xxxvii-2026"></a>[CONO-SUR-XXXVII-2026](latin-america.tex#L616) | [G20](../g20-2026/README.md) |
+| <a id="mayo-xxxii-n2-2026"></a>[MAYO-XXXII-N2-2026](latin-america.tex#L663) | [G20](../g20-2026/README.md) |
+| <a id="mx-omm-fem-n2-2026"></a>[MX-OMM-FEM-N2-2026](latin-america.tex#L729) | [G20](../g20-2026/README.md) |
+| <a id="oim-xli-2026"></a>[OIM-XLI-2026](latin-america.tex#L795) | [G20](../g20-2026/README.md) |
+| <a id="pagmo-vi-2026"></a>[PAGMO-VI-2026](latin-america.tex#L879) | [G20](../g20-2026/README.md) |
+| <a id="pamo-xxxiii-2026"></a>[PAMO-XXXIII-2026](latin-america.tex#L938) | [G20](../g20-2026/README.md) |
+| <a id="py-onj38-final-n2-2026"></a>[PY-ONJ38-FINAL-N2-2026](latin-america.tex#L1020) | [全球补充](../additional-2026/README.md) |
+| <a id="py-onj38-final-n3-2026"></a>[PY-ONJ38-FINAL-N3-2026](latin-america.tex#L1096) | [全球补充](../additional-2026/README.md) |
+
+<a id="middle-east-africa"></a>
+
+## 中东与非洲
+
+| 赛卷代码 | 目录 |
+|---|---|
+| <a id="caps-match-2026"></a>[CAPS-MATCH-2026](middle-east-africa.tex#L5) | [全球补充](../additional-2026/README.md) |
+| <a id="mg-comima-national-2026"></a>[MG-COMIMA-NATIONAL-2026](middle-east-africa.tex#L50) | [全球补充](../additional-2026/README.md) |
+| <a id="sa-kmc-seniors-r2-2026"></a>[SA-KMC-SENIORS-R2-2026](middle-east-africa.tex#L130) | [G20](../g20-2026/README.md) |
+| <a id="tr-tubitak-math-a-2026"></a>[TR-TUBITAK-MATH-A-2026](middle-east-africa.tex#L219) | [G20](../g20-2026/README.md) |
+| <a id="za-uct-g09-2026"></a>[ZA-UCT-G09-2026](middle-east-africa.tex#L368) | [G20](../g20-2026/README.md) |
+| <a id="za-uct-g10-2026"></a>[ZA-UCT-G10-2026](middle-east-africa.tex#L692) | [G20](../g20-2026/README.md) |
+| <a id="za-uct-g11-2026"></a>[ZA-UCT-G11-2026](middle-east-africa.tex#L990) | [G20](../g20-2026/README.md) |
+| <a id="za-uct-g12-2026"></a>[ZA-UCT-G12-2026](middle-east-africa.tex#L1300) | [G20](../g20-2026/README.md) |
+
+<a id="north-america"></a>
+
+## 美国与加拿大
+
+| 赛卷代码 | 目录 |
+|---|---|
+| <a id="ca-ahsmc-part2-2026"></a>[CA-AHSMC-PART2-2026](north-america.tex#L5) | [全球补充](../additional-2026/README.md) |
+| <a id="ca-clmc-2026"></a>[CA-CLMC-2026](north-america.tex#L59) | [G20](../g20-2026/README.md) |
+| <a id="ca-cmo-repechage-2026"></a>[CA-CMO-REPECHAGE-2026](north-america.tex#L184) | [G20](../g20-2026/README.md) |
+| <a id="us-amc10a-2026"></a>[US-AMC10A-2026](north-america.tex#L263) | [G20](../g20-2026/README.md) |
+| <a id="us-amc12a-2026"></a>[US-AMC12A-2026](north-america.tex#L582) | [G20](../g20-2026/README.md) |
+| <a id="us-bamo27-12-2026"></a>[US-BAMO27-12-2026](north-america.tex#L897) | [全球补充](../additional-2026/README.md) |
+| <a id="us-bamo27-8-2026"></a>[US-BAMO27-8-2026](north-america.tex#L959) | [全球补充](../additional-2026/README.md) |
+| <a id="us-cmimc-algnt-2026"></a>[US-CMIMC-ALGNT-2026](north-america.tex#L1028) | [全球补充](../additional-2026/README.md) |
+| <a id="us-cmimc-combo-2026"></a>[US-CMIMC-COMBO-2026](north-america.tex#L1085) | [全球补充](../additional-2026/README.md) |
+| <a id="us-cmimc-geo-2026"></a>[US-CMIMC-GEO-2026](north-america.tex#L1152) | [全球补充](../additional-2026/README.md) |
+| <a id="us-cmimc-team-2026"></a>[US-CMIMC-TEAM-2026](north-america.tex#L1218) | [全球补充](../additional-2026/README.md) |
+| <a id="us-cmm-individual-2026"></a>[US-CMM-INDIVIDUAL-2026](north-america.tex#L1276) | [G20](../g20-2026/README.md) |
+| <a id="us-cmm-team-2026"></a>[US-CMM-TEAM-2026](north-america.tex#L1426) | [G20](../g20-2026/README.md) |
+| <a id="us-cmm-tiebreaker-2026"></a>[US-CMM-TIEBREAKER-2026](north-america.tex#L1543) | [G20](../g20-2026/README.md) |
+| <a id="us-hmic-2026"></a>[US-HMIC-2026](north-america.tex#L1630) | [G20](../g20-2026/README.md) |
+| <a id="us-hmmt-feb-guts-2026"></a>[US-HMMT-FEB-GUTS-2026](north-america.tex#L1682) | [G20](../g20-2026/README.md) |
+| <a id="us-hmmt-nov-guts-2026"></a>[US-HMMT-NOV-GUTS-2026](north-america.tex#L1851) | [G20](../g20-2026/README.md) |
+| <a id="us-hmmt-nov-individual-2026"></a>[US-HMMT-NOV-INDIVIDUAL-2026](north-america.tex#L2101) | [G20](../g20-2026/README.md) |
+| <a id="us-hmmt-nov-team-2026"></a>[US-HMMT-NOV-TEAM-2026](north-america.tex#L2274) | [G20](../g20-2026/README.md) |
+| <a id="us-mpfg-a-2026"></a>[US-MPFG-A-2026](north-america.tex#L2379) | [G20](../g20-2026/README.md) |
+| <a id="us-purple-comet-hs-2026"></a>[US-PURPLE-COMET-HS-2026](north-america.tex#L2495) | [G20](../g20-2026/README.md) |
+| <a id="us-usemo-east-2026"></a>[US-USEMO-EAST-2026](north-america.tex#L2634) | [G20](../g20-2026/README.md) |
+| <a id="us-usemo-west-2026"></a>[US-USEMO-WEST-2026](north-america.tex#L2717) | [G20](../g20-2026/README.md) |
+
+<a id="northern-europe"></a>
+
+## 北欧
+
+| 赛卷代码 | 目录 |
+|---|---|
+| <a id="dk-georg-mohr-r2-2026"></a>[DK-GEORG-MOHR-R2-2026](northern-europe.tex#L5) | [全球补充](../additional-2026/README.md) |
+| <a id="is-stak-final-2026"></a>[IS-STAK-FINAL-2026](northern-europe.tex#L99) | [全球补充](../additional-2026/README.md) |
+| <a id="is-stak-prelim-2026"></a>[IS-STAK-PRELIM-2026](northern-europe.tex#L148) | [全球补充](../additional-2026/README.md) |
+| <a id="nmc-xl-2026"></a>[NMC-XL-2026](northern-europe.tex#L231) | [全球补充](../additional-2026/README.md) |
+| <a id="no-abel-final-2026"></a>[NO-ABEL-FINAL-2026](northern-europe.tex#L311) | [全球补充](../additional-2026/README.md) |
+| <a id="no-abel-r2-2026"></a>[NO-ABEL-R2-2026](northern-europe.tex#L410) | [全球补充](../additional-2026/README.md) |
+
+<a id="russia"></a>
+
+## 俄罗斯
+
+| 赛卷代码 | 目录 |
+|---|---|
+| <a id="ru-euler18-final-d1-2026"></a>[RU-EULER18-FINAL-D1-2026](russia.tex#L5) | [全球补充](../additional-2026/README.md) |
+| <a id="ru-euler18-final-d2-2026"></a>[RU-EULER18-FINAL-D2-2026](russia.tex#L45) | [全球补充](../additional-2026/README.md) |
+| <a id="ru-euler18-regional-d1-2026"></a>[RU-EULER18-REGIONAL-D1-2026](russia.tex#L78) | [全球补充](../additional-2026/README.md) |
+| <a id="ru-euler18-regional-d2-2026"></a>[RU-EULER18-REGIONAL-D2-2026](russia.tex#L119) | [全球补充](../additional-2026/README.md) |
+| <a id="ru-hse-vp-final-g10-2026"></a>[RU-HSE-VP-FINAL-G10-2026](russia.tex#L170) | [全球补充](../additional-2026/README.md) |
+| <a id="ru-hse-vp-final-g11-2026"></a>[RU-HSE-VP-FINAL-G11-2026](russia.tex#L217) | [全球补充](../additional-2026/README.md) |
+| <a id="ru-hse-vp-final-g8-2026"></a>[RU-HSE-VP-FINAL-G8-2026](russia.tex#L260) | [全球补充](../additional-2026/README.md) |
+| <a id="ru-hse-vp-final-g9-2026"></a>[RU-HSE-VP-FINAL-G9-2026](russia.tex#L303) | [全球补充](../additional-2026/README.md) |
+| <a id="ru-mmo89-g10-2026"></a>[RU-MMO89-G10-2026](russia.tex#L346) | [G20](../g20-2026/README.md) |
+| <a id="ru-mmo89-g11-2026"></a>[RU-MMO89-G11-2026](russia.tex#L400) | [G20](../g20-2026/README.md) |
+| <a id="ru-mmo89-g8-2026"></a>[RU-MMO89-G8-2026](russia.tex#L489) | [全球补充](../additional-2026/README.md) |
+| <a id="ru-mmo89-g9-2026"></a>[RU-MMO89-G9-2026](russia.tex#L530) | [全球补充](../additional-2026/README.md) |
+| <a id="ru-ommo-final-v1-2026"></a>[RU-OMMO-FINAL-V1-2026](russia.tex#L571) | [全球补充](../additional-2026/README.md) |
+| <a id="ru-ommo-final-v2-2026"></a>[RU-OMMO-FINAL-V2-2026](russia.tex#L666) | [全球补充](../additional-2026/README.md) |
+| <a id="ru-ommo-final-v3-2026"></a>[RU-OMMO-FINAL-V3-2026](russia.tex#L761) | [全球补充](../additional-2026/README.md) |
+| <a id="ru-ommo-final-v4-2026"></a>[RU-OMMO-FINAL-V4-2026](russia.tex#L856) | [全球补充](../additional-2026/README.md) |
+| <a id="ru-sharygin-final-g10-2026"></a>[RU-SHARYGIN-FINAL-G10-2026](russia.tex#L951) | [G20](../g20-2026/README.md) |
+| <a id="ru-sharygin-oral-g10-11-2026"></a>[RU-SHARYGIN-ORAL-G10-11-2026](russia.tex#L1022) | [G20](../g20-2026/README.md) |
+| <a id="ru-sharygin22-correspondence-2026"></a>[RU-SHARYGIN22-CORRESPONDENCE-2026](russia.tex#L1107) | [全球补充](../additional-2026/README.md) |
+| <a id="ru-sharygin22-final-g8-d1-2026"></a>[RU-SHARYGIN22-FINAL-G8-D1-2026](russia.tex#L1180) | [全球补充](../additional-2026/README.md) |
+| <a id="ru-sharygin22-final-g8-d2-2026"></a>[RU-SHARYGIN22-FINAL-G8-D2-2026](russia.tex#L1213) | [全球补充](../additional-2026/README.md) |
+| <a id="ru-sharygin22-final-g9-d1-2026"></a>[RU-SHARYGIN22-FINAL-G9-D1-2026](russia.tex#L1246) | [全球补充](../additional-2026/README.md) |
+| <a id="ru-sharygin22-final-g9-d2-2026"></a>[RU-SHARYGIN22-FINAL-G9-D2-2026](russia.tex#L1279) | [全球补充](../additional-2026/README.md) |
+| <a id="ru-vsos-final-g09-2026"></a>[RU-VSOS-FINAL-G09-2026](russia.tex#L1312) | [G20](../g20-2026/README.md) |
+| <a id="ru-vsos-final-g10-2026"></a>[RU-VSOS-FINAL-G10-2026](russia.tex#L1375) | [G20](../g20-2026/README.md) |
+| <a id="ru-vsos-final-g11-2026"></a>[RU-VSOS-FINAL-G11-2026](russia.tex#L1437) | [G20](../g20-2026/README.md) |
+| <a id="ru-vsos-regional-g09-2026"></a>[RU-VSOS-REGIONAL-G09-2026](russia.tex#L1485) | [G20](../g20-2026/README.md) |
+| <a id="ru-vsos-regional-g10-2026"></a>[RU-VSOS-REGIONAL-G10-2026](russia.tex#L1552) | [G20](../g20-2026/README.md) |
+| <a id="ru-vsos-regional-g11-2026"></a>[RU-VSOS-REGIONAL-G11-2026](russia.tex#L1616) | [G20](../g20-2026/README.md) |
+| <a id="tot47-oral-g11-2026"></a>[TOT47-ORAL-G11-2026](russia.tex#L1686) | [G20](../g20-2026/README.md) |
+| <a id="tot47-spring-senior-2026"></a>[TOT47-SPRING-SENIOR-2026](russia.tex#L1738) | [G20](../g20-2026/README.md) |
+| <a id="tot48-autumn-senior-2026"></a>[TOT48-AUTUMN-SENIOR-2026](russia.tex#L1841) | [G20](../g20-2026/README.md) |
+| <a id="tuymaada33-junior-d1-2026"></a>[TUYMAADA33-JUNIOR-D1-2026](russia.tex#L1930) | [全球补充](../additional-2026/README.md) |
+| <a id="tuymaada33-junior-d2-2026"></a>[TUYMAADA33-JUNIOR-D2-2026](russia.tex#L1967) | [全球补充](../additional-2026/README.md) |
+| <a id="tuymaada33-senior-d1-2026"></a>[TUYMAADA33-SENIOR-D1-2026](russia.tex#L2000) | [全球补充](../additional-2026/README.md) |
+| <a id="tuymaada33-senior-d2-2026"></a>[TUYMAADA33-SENIOR-D2-2026](russia.tex#L2037) | [全球补充](../additional-2026/README.md) |
+
+<a id="serbia"></a>
+
+## 塞尔维亚
+
+| 赛卷代码 | 目录 |
+|---|---|
+| <a id="rs-municipal-a1-2026"></a>[RS-MUNICIPAL-A1-2026](serbia.tex#L5) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-municipal-a2-2026"></a>[RS-MUNICIPAL-A2-2026](serbia.tex#L48) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-municipal-a3-2026"></a>[RS-MUNICIPAL-A3-2026](serbia.tex#L95) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-municipal-a4-2026"></a>[RS-MUNICIPAL-A4-2026](serbia.tex#L138) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-municipal-b1-2026"></a>[RS-MUNICIPAL-B1-2026](serbia.tex#L177) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-municipal-b2-2026"></a>[RS-MUNICIPAL-B2-2026](serbia.tex#L220) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-municipal-b3-2026"></a>[RS-MUNICIPAL-B3-2026](serbia.tex#L259) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-municipal-b4-2026"></a>[RS-MUNICIPAL-B4-2026](serbia.tex#L306) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-national-a1-2026"></a>[RS-NATIONAL-A1-2026](serbia.tex#L351) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-national-a2-2026"></a>[RS-NATIONAL-A2-2026](serbia.tex#L388) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-national-a3-2026"></a>[RS-NATIONAL-A3-2026](serbia.tex#L425) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-national-a4-2026"></a>[RS-NATIONAL-A4-2026](serbia.tex#L465) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-national-b1-2026"></a>[RS-NATIONAL-B1-2026](serbia.tex#L498) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-national-b2-2026"></a>[RS-NATIONAL-B2-2026](serbia.tex#L552) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-national-b3-2026"></a>[RS-NATIONAL-B3-2026](serbia.tex#L597) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-national-b4-2026"></a>[RS-NATIONAL-B4-2026](serbia.tex#L636) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-regional-a1-2026"></a>[RS-REGIONAL-A1-2026](serbia.tex#L675) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-regional-a2-2026"></a>[RS-REGIONAL-A2-2026](serbia.tex#L714) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-regional-a3-2026"></a>[RS-REGIONAL-A3-2026](serbia.tex#L757) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-regional-a4-2026"></a>[RS-REGIONAL-A4-2026](serbia.tex#L796) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-regional-b1-2026"></a>[RS-REGIONAL-B1-2026](serbia.tex#L841) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-regional-b2-2026"></a>[RS-REGIONAL-B2-2026](serbia.tex#L886) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-regional-b3-2026"></a>[RS-REGIONAL-B3-2026](serbia.tex#L930) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-regional-b4-2026"></a>[RS-REGIONAL-B4-2026](serbia.tex#L969) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-smo-d1-2026"></a>[RS-SMO-D1-2026](serbia.tex#L1008) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-smo-d2-2026"></a>[RS-SMO-D2-2026](serbia.tex#L1039) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-tst-d1-2026"></a>[RS-TST-D1-2026](serbia.tex#L1077) | [全球补充](../additional-2026/README.md) |
+| <a id="rs-tst-d2-2026"></a>[RS-TST-D2-2026](serbia.tex#L1116) | [全球补充](../additional-2026/README.md) |
+
+<a id="south-central-asia-oceania"></a>
+
+## 南亚、中亚与大洋洲
+
+| 赛卷代码 | 目录 |
+|---|---|
+| <a id="au-melbourne-senior-2026"></a>[AU-MELBOURNE-SENIOR-2026](south-central-asia-oceania.tex#L5) | [G20](../g20-2026/README.md) |
+| <a id="in-inmo-2026"></a>[IN-INMO-2026](south-central-asia-oceania.tex#L79) | [G20](../g20-2026/README.md) |
+| <a id="in-ioqm-m1-2026"></a>[IN-IOQM-M1-2026](south-central-asia-oceania.tex#L122) | [G20](../g20-2026/README.md) |
+| <a id="kz-omo-final-g10-11-2026"></a>[KZ-OMO-FINAL-G10-11-2026](south-central-asia-oceania.tex#L328) | [全球补充](../additional-2026/README.md) |
+| <a id="kz-omo-final-g9-2026"></a>[KZ-OMO-FINAL-G9-2026](south-central-asia-oceania.tex#L369) | [全球补充](../additional-2026/README.md) |
+| <a id="kz-omo-regional-g10-2026"></a>[KZ-OMO-REGIONAL-G10-2026](south-central-asia-oceania.tex#L410) | [全球补充](../additional-2026/README.md) |
+| <a id="kz-omo-regional-g11-2026"></a>[KZ-OMO-REGIONAL-G11-2026](south-central-asia-oceania.tex#L451) | [全球补充](../additional-2026/README.md) |
+| <a id="kz-omo-regional-g9-2026"></a>[KZ-OMO-REGIONAL-G9-2026](south-central-asia-oceania.tex#L496) | [全球补充](../additional-2026/README.md) |
+
+<a id="southeast-europe"></a>
+
+## 东南欧
+
+| 赛卷代码 | 目录 |
+|---|---|
+| <a id="cy-kmo27-g11-12-2026"></a>[CY-KMO27-G11-12-2026](southeast-europe.tex#L5) | [全球补充](../additional-2026/README.md) |
+| <a id="cy-kmo27-g9-10-2026"></a>[CY-KMO27-G9-10-2026](southeast-europe.tex#L93) | [全球补充](../additional-2026/README.md) |
+| <a id="gr-archimedes43-lyceum-2026"></a>[GR-ARCHIMEDES43-LYCEUM-2026](southeast-europe.tex#L186) | [全球补充](../additional-2026/README.md) |
+| <a id="gr-euclid86-lyceum-g1-2026"></a>[GR-EUCLID86-LYCEUM-G1-2026](southeast-europe.tex#L219) | [全球补充](../additional-2026/README.md) |
+| <a id="gr-euclid86-lyceum-g2-2026"></a>[GR-EUCLID86-LYCEUM-G2-2026](southeast-europe.tex#L258) | [全球补充](../additional-2026/README.md) |
+| <a id="gr-euclid86-lyceum-g3-2026"></a>[GR-EUCLID86-LYCEUM-G3-2026](southeast-europe.tex#L295) | [全球补充](../additional-2026/README.md) |
+| <a id="gr-thales87-lyceum-g1-2026"></a>[GR-THALES87-LYCEUM-G1-2026](southeast-europe.tex#L334) | [全球补充](../additional-2026/README.md) |
+| <a id="gr-thales87-lyceum-g2-2026"></a>[GR-THALES87-LYCEUM-G2-2026](southeast-europe.tex#L369) | [全球补充](../additional-2026/README.md) |
+| <a id="gr-thales87-lyceum-g3-2026"></a>[GR-THALES87-LYCEUM-G3-2026](southeast-europe.tex#L404) | [全球补充](../additional-2026/README.md) |
+| <a id="ofm7-junior-2026"></a>[OFM7-JUNIOR-2026](southeast-europe.tex#L439) | [全球补充](../additional-2026/README.md) |
+| <a id="ofm7-senior-2026"></a>[OFM7-SENIOR-2026](southeast-europe.tex#L482) | [全球补充](../additional-2026/README.md) |
+| <a id="si-memo20-individual-2026"></a>[SI-MEMO20-INDIVIDUAL-2026](southeast-europe.tex#L519) | [全球补充](../additional-2026/README.md) |
+| <a id="si-memo20-team-2026"></a>[SI-MEMO20-TEAM-2026](southeast-europe.tex#L591) | [全球补充](../additional-2026/README.md) |
+
+<a id="uk-ireland"></a>
+
+## 英国与爱尔兰
+
+| 赛卷代码 | 目录 |
+|---|---|
+| <a id="gb-ukmog-2026"></a>[GB-UKMOG-2026](uk-ireland.tex#L5) | [G20](../g20-2026/README.md) |
+| <a id="gb-ukmt-cayley-2026"></a>[GB-UKMT-CAYLEY-2026](uk-ireland.tex#L100) | [G20](../g20-2026/README.md) |
+| <a id="gb-ukmt-hamilton-2026"></a>[GB-UKMT-HAMILTON-2026](uk-ireland.tex#L181) | [G20](../g20-2026/README.md) |
+| <a id="gb-ukmt-imc-2026"></a>[GB-UKMT-IMC-2026](uk-ireland.tex#L249) | [G20](../g20-2026/README.md) |
+| <a id="gb-ukmt-maclaurin-2026"></a>[GB-UKMT-MACLAURIN-2026](uk-ireland.tex#L474) | [G20](../g20-2026/README.md) |
+| <a id="gb-ukmt-mcg-2026"></a>[GB-UKMT-MCG-2026](uk-ireland.tex#L560) | [G20](../g20-2026/README.md) |
+| <a id="gb-ukmt-smc-2026"></a>[GB-UKMT-SMC-2026](uk-ireland.tex#L690) | [G20](../g20-2026/README.md) |
+| <a id="ie-irmo39-paper1-2026"></a>[IE-IRMO39-PAPER1-2026](uk-ireland.tex#L1023) | [全球补充](../additional-2026/README.md) |
+| <a id="ie-irmo39-paper2-2026"></a>[IE-IRMO39-PAPER2-2026](uk-ireland.tex#L1062) | [全球补充](../additional-2026/README.md) |
