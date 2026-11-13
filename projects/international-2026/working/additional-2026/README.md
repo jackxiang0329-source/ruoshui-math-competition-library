@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 13 日，本目录收录 **28 份独立 TeX、162 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 13 日，本目录收录 **62 份独立 TeX、338 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 | 赛卷 | 日期 | 题位 | 中文稿内容 | 原卷 |
 |---|---|---:|---|---|
@@ -52,3 +52,44 @@
 | 地区赛 B 组 | [斯洛伐克主办方](https://skmo.sk/dokument.php?id=5875) | [中文题面](CZ-MO75-REGIONAL-B-2026.tex) |
 | 地区赛 C 组 | [斯洛伐克主办方](https://skmo.sk/dokument.php?id=5872) | [中文题面](CZ-MO75-REGIONAL-C-2026.tex) |
 | 全国赛 A 组 | [斯洛伐克主办方](https://skmo.sk/dokument.php?id=5863) | [中文题面](../library-restored/2026_Five_Nations_Olympiad_30q.tex) |
+
+## 2026 年 11 月 13 日波罗的海三国与塞尔维亚赛卷
+
+新增 34 套、176 个题位，包括爱沙尼亚、拉脱维亚、立陶宛与塞尔维亚的全国赛、地区赛、选拔赛及团体赛。每份文件含完整中文题面，并附官方题解来源。逐卷页码、源文件指纹和共用题记录见[本批质检](../../qa/batch-2026-11-13-baltic-serbia-source-and-build.md)。
+
+| 赛卷 | 日期 | 题位 | 解答 | 原卷 |
+|---|---|---:|---|---|
+| [第 73 届爱沙尼亚数学奥林匹克全国决赛（9 年级）](EE-EMO73-FINAL-G9-2026.tex) | 2026-03-21 | 5 | 1 道选题解答 | [原卷第 2 页](https://teaduskool.ut.ee/sites/default/files/2026-03/TK_EMO_LV_ylesanded%2C%20lahendused%2C%20hindamisskeemid_2025_26.pdf) |
+| [第 73 届爱沙尼亚数学奥林匹克全国决赛（10 年级）](EE-EMO73-FINAL-G10-2026.tex) | 2026-03-21 | 5 | 1 道选题解答 | [原卷第 3 页](https://teaduskool.ut.ee/sites/default/files/2026-03/TK_EMO_LV_ylesanded%2C%20lahendused%2C%20hindamisskeemid_2025_26.pdf) |
+| [第 73 届爱沙尼亚数学奥林匹克全国决赛（11 年级）](EE-EMO73-FINAL-G11-2026.tex) | 2026-03-21 | 5 | 1 道选题解答 | [原卷第 4 页](https://teaduskool.ut.ee/sites/default/files/2026-03/TK_EMO_LV_ylesanded%2C%20lahendused%2C%20hindamisskeemid_2025_26.pdf) |
+| [第 73 届爱沙尼亚数学奥林匹克全国决赛（12 年级）](EE-EMO73-FINAL-G12-2026.tex) | 2026-03-21 | 5 | 1 道选题解答 | [原卷第 5 页](https://teaduskool.ut.ee/sites/default/files/2026-03/TK_EMO_LV_ylesanded%2C%20lahendused%2C%20hindamisskeemid_2025_26.pdf) |
+| [2026 年立陶宛 EGMO 代表队选拔赛](LT-EGMO-SELECTION-2026.tex) | 2026-01-17 | 4 | 2 道选题解答 | [原卷及题解](https://www.moakademija.lt/_files/ugd/10991d_29241af359bb4f3fb496ae07215dc810.pdf) |
+| [第 40 届立陶宛学生数学奥林匹克团体赛](LT-LKMMO40-TEAM-2026.tex) | 2026-09-26 | 20 | 5 道选题解答 | [原卷第 1–2 页](https://www4352.vu.lt/matematikos-olimpiados/wp-content/uploads/2026/09/komandine_2026.pdf) |
+| [第 74 届立陶宛学生数学奥林匹克全国赛（9–10 年级）](LT-LMO74-FINAL-G9-10-2026.tex) | 2026-04-03 | 4 | 1 道选题解答 | [原卷第 1 页](https://www4352.vu.lt/matematikos-olimpiados/wp-content/uploads/2026/04/LMMO2026.pdf) |
+| [第 74 届立陶宛学生数学奥林匹克全国赛（11–12 年级）](LT-LMO74-FINAL-G11-12-2026.tex) | 2026-04-03 | 4 | 1 道选题解答 | [原卷第 2 页](https://www4352.vu.lt/matematikos-olimpiados/wp-content/uploads/2026/04/LMMO2026.pdf) |
+| [2026 年立陶宛 MEMO 代表队选拔赛（第 1 场）](LT-MEMO-SELECTION-D1-2026.tex) | 2026-06-20 | 4 | 1 道选题解答 | [原卷及题解第 1–4 页](https://www.moakademija.lt/_files/ugd/10991d_ee9bfe21e4e2475ab63bec65fe928ef9.pdf) |
+| [2026 年立陶宛 MEMO 代表队选拔赛（第 2 场）](LT-MEMO-SELECTION-D2-2026.tex) | 2026-06-21 | 4 | 2 道选题解答 | [原卷及题解第 5–6 页](https://www.moakademija.lt/_files/ugd/10991d_ee9bfe21e4e2475ab63bec65fe928ef9.pdf) |
+| [第 76 届拉脱维亚数学奥林匹克全国赛（9 年级）](LV-LMO76-FINAL-G9-2026.tex) | 2026-03-30 | 5 | 1 道选题解答 | [原卷第 5 页](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/VOL/2020-2030/VO_76_uzd.pdf) |
+| [第 76 届拉脱维亚数学奥林匹克全国赛（10 年级）](LV-LMO76-FINAL-G10-2026.tex) | 2026-03-30 | 5 | 2 道选题解答 | [原卷第 6 页](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/VOL/2020-2030/VO_76_uzd.pdf) |
+| [第 76 届拉脱维亚数学奥林匹克全国赛（11 年级）](LV-LMO76-FINAL-G11-2026.tex) | 2026-03-30 | 5 | 2 道选题解答 | [原卷第 7 页](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/VOL/2020-2030/VO_76_uzd.pdf) |
+| [第 76 届拉脱维亚数学奥林匹克全国赛（12 年级）](LV-LMO76-FINAL-G12-2026.tex) | 2026-03-30 | 5 | 2 道选题解答 | [原卷第 8 页](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/VOL/2020-2030/VO_76_uzd.pdf) |
+| [第 76 届拉脱维亚数学奥林匹克地区赛（9 年级）](LV-LMO76-REGIONAL-G9-2026.tex) | 2026-01-30 | 5 | 2 道选题解答 | [原卷第 6 页](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/NOL/NOL76_uzd.pdf) |
+| [第 76 届拉脱维亚数学奥林匹克地区赛（10 年级）](LV-LMO76-REGIONAL-G10-2026.tex) | 2026-01-30 | 5 | 1 道选题解答 | [原卷第 7 页](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/NOL/NOL76_uzd.pdf) |
+| [第 76 届拉脱维亚数学奥林匹克地区赛（11 年级）](LV-LMO76-REGIONAL-G11-2026.tex) | 2026-01-30 | 5 | 2 道选题解答 | [原卷第 8 页](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/NOL/NOL76_uzd.pdf) |
+| [第 76 届拉脱维亚数学奥林匹克地区赛（12 年级）](LV-LMO76-REGIONAL-G12-2026.tex) | 2026-01-30 | 5 | 1 道选题解答 | [原卷第 9 页](https://www.nms.lu.lv/fileadmin/user_upload/lu_portal/projekti/nms.lu.lv/Arhivs/Olimpiades/NOL/NOL76_uzd.pdf) |
+| [2026 年塞尔维亚全国高中数学竞赛（A1 卷）](RS-NATIONAL-A1-2026.tex) | 2026-03-28 | 4 | 1 道选题解答 | [原卷第 1 页](https://dms.rs/wp-content/uploads/2026/03/DRZAVNO_A_2026_SVE.pdf) |
+| [2026 年塞尔维亚全国高中数学竞赛（A2 卷）](RS-NATIONAL-A2-2026.tex) | 2026-03-28 | 4 | 官方题解链接 | [原卷第 2 页](https://dms.rs/wp-content/uploads/2026/03/DRZAVNO_A_2026_SVE.pdf) |
+| [2026 年塞尔维亚全国高中数学竞赛（A3 卷）](RS-NATIONAL-A3-2026.tex) | 2026-03-28 | 4 | 官方题解链接 | [原卷第 3 页](https://dms.rs/wp-content/uploads/2026/03/DRZAVNO_A_2026_SVE.pdf) |
+| [2026 年塞尔维亚全国高中数学竞赛（A4 卷）](RS-NATIONAL-A4-2026.tex) | 2026-03-28 | 4 | 官方题解链接 | [原卷第 4 页](https://dms.rs/wp-content/uploads/2026/03/DRZAVNO_A_2026_SVE.pdf) |
+| [2026 年塞尔维亚全国高中数学竞赛（B1 卷）](RS-NATIONAL-B1-2026.tex) | 2026-04-26 | 5 | 1 道选题解答 | [原卷第 1 页](https://dms.rs/wp-content/uploads/2026/04/DRZAVNO_B_2026_FIN.pdf) |
+| [2026 年塞尔维亚全国高中数学竞赛（B2 卷）](RS-NATIONAL-B2-2026.tex) | 2026-04-26 | 5 | 2 道选题解答 | [原卷第 2 页](https://dms.rs/wp-content/uploads/2026/04/DRZAVNO_B_2026_FIN.pdf) |
+| [2026 年塞尔维亚全国高中数学竞赛（B3 卷）](RS-NATIONAL-B3-2026.tex) | 2026-04-26 | 5 | 1 道选题解答 | [原卷第 3 页](https://dms.rs/wp-content/uploads/2026/04/DRZAVNO_B_2026_FIN.pdf) |
+| [2026 年塞尔维亚全国高中数学竞赛（B4 卷）](RS-NATIONAL-B4-2026.tex) | 2026-04-26 | 5 | 1 道选题解答 | [原卷第 4 页](https://dms.rs/wp-content/uploads/2026/04/DRZAVNO_B_2026_FIN.pdf) |
+| [2026 年塞尔维亚高中数学竞赛地区赛（A1 卷）](RS-REGIONAL-A1-2026.tex) | 2026-02-28 | 5 | 1 道选题解答 | [原卷第 1 页](https://dms.rs/wp-content/uploads/2026/02/SRPSKI_OKRUZNO_2026_AB_SVE.pdf) |
+| [2026 年塞尔维亚高中数学竞赛地区赛（A2 卷）](RS-REGIONAL-A2-2026.tex) | 2026-02-28 | 5 | 1 道选题解答 | [原卷第 2 页](https://dms.rs/wp-content/uploads/2026/02/SRPSKI_OKRUZNO_2026_AB_SVE.pdf) |
+| [2026 年塞尔维亚高中数学竞赛地区赛（A3 卷）](RS-REGIONAL-A3-2026.tex) | 2026-02-28 | 5 | 1 道选题解答 | [原卷第 3 页](https://dms.rs/wp-content/uploads/2026/02/SRPSKI_OKRUZNO_2026_AB_SVE.pdf) |
+| [2026 年塞尔维亚高中数学竞赛地区赛（A4 卷）](RS-REGIONAL-A4-2026.tex) | 2026-02-28 | 5 | 1 道选题解答 | [原卷第 4 页](https://dms.rs/wp-content/uploads/2026/02/SRPSKI_OKRUZNO_2026_AB_SVE.pdf) |
+| [2026 年塞尔维亚高中数学竞赛地区赛（B1 卷）](RS-REGIONAL-B1-2026.tex) | 2026-02-28 | 5 | 2 道选题解答 | [原卷第 5 页](https://dms.rs/wp-content/uploads/2026/02/SRPSKI_OKRUZNO_2026_AB_SVE.pdf) |
+| [2026 年塞尔维亚高中数学竞赛地区赛（B2 卷）](RS-REGIONAL-B2-2026.tex) | 2026-02-28 | 5 | 1 道选题解答 | [原卷第 6 页](https://dms.rs/wp-content/uploads/2026/02/SRPSKI_OKRUZNO_2026_AB_SVE.pdf) |
+| [2026 年塞尔维亚高中数学竞赛地区赛（B3 卷）](RS-REGIONAL-B3-2026.tex) | 2026-02-28 | 5 | 1 道选题解答 | [原卷第 7 页](https://dms.rs/wp-content/uploads/2026/02/SRPSKI_OKRUZNO_2026_AB_SVE.pdf) |
+| [2026 年塞尔维亚高中数学竞赛地区赛（B4 卷）](RS-REGIONAL-B4-2026.tex) | 2026-02-28 | 5 | 1 道选题解答 | [原卷第 8 页](https://dms.rs/wp-content/uploads/2026/02/SRPSKI_OKRUZNO_2026_AB_SVE.pdf) |
