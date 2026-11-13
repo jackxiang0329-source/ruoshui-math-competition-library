@@ -1,0 +1,82 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,xurl,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{itemsep=6pt,leftmargin=2.5em}
+\newcommand{\problem}[1]{\subsection*{第 #1 题}}
+\newcommand{\choices}[5]{\par\noindent (A) #1\quad (B) #2\quad (C) #3\quad (D) #4\quad (E) #5\par}
+\begin{document}
+\begin{center}{\Large\sffamily\bfseries 2026 年 USEMO 数学奥林匹克 · 东区}\par\medskip {\small 10 月 24—25 日 · 新加坡时间 · 每天 4 小时 30 分钟 · 每题 7 分}\end{center}
+\noindent 原卷：\url{https://mathelots.global/usemo-2026/}\par
+\noindent 中文学习稿，依原卷独立重述数学条件。原题权利归相应主办方或作者。\par
+\section*{第一天 · 10 月 24 日}
+\noindent\href{https://mathelots.global/wp-content/uploads/2026/10/lCiCGhROx9luhttQ8GA8ER4IWup5uvUtEastDay1.pdf}{第一天英语原卷}
+
+\problem{1}
+设 \(n\) 为一个不等于任何整数立方的正整数，\(a,b,c\) 为非零整数，且 \(a+b+c=0\)。证明
+\[
+n(a^3-n)(b^3-n)(c^3-n)
+\]
+也不等于任何整数的立方。
+
+\problem{2}
+一个 \(2026\times2026\) 方格阵列的每个格子颜色各不相同。一次操作可选定一行或一列，将该行或该列的颜色循环平移任意格。求使整个着色图案逆时针旋转 \(90^\circ\) 所需的最少操作次数。
+
+\begin{center}
+\begin{tikzpicture}[x=.51cm,y=.51cm,>=stealth]
+\newcommand{\samplegrid}[2]{%
+  \begin{scope}[shift={(#1,0)}]
+  \foreach \shade [count=\j from 0] in {#2} {
+    \pgfmathtruncatemacro{\col}{mod(\j,3)}
+    \pgfmathtruncatemacro{\row}{2-int(\j/3)}
+    \fill[\shade] (\col,\row) rectangle ++(1,1);
+  }
+  \draw[step=1,black!70] (0,0) grid (3,3);
+  \end{scope}}
+\samplegrid{0}{red!60,blue!55,green!57,orange!70,violet!55,teal!55,magenta!55,yellow!78,brown!60}
+\samplegrid{4.3}{red!60,blue!55,green!57,teal!55,orange!70,violet!55,magenta!55,yellow!78,brown!60}
+\samplegrid{8.6}{red!60,blue!55,green!57,orange!70,violet!55,teal!55,magenta!55,yellow!78,brown!60}
+\samplegrid{12.9}{green!57,teal!55,brown!60,blue!55,violet!55,yellow!78,red!60,orange!70,magenta!55}
+\draw[->] (3.2,1.5)--(4.1,1.5);
+\draw[->] (11.8,1.5)--(12.7,1.5);
+\node[below,font=\small] at (3.65,-.25) {中间一行循环平移};
+\node[below,font=\small] at (12.25,-.25) {整体逆时针旋转 \(90^\circ\)};
+\end{tikzpicture}
+\end{center}
+
+\problem{3}
+设 \(I\) 和 \(\Gamma\) 分别为三角形 \(ABC\) 的内心和外接圆，其内切圆分别与 \(AC,AB\) 相切于 \(E,F\)。设圆 \((AEF)\) 与 \(\Gamma\) 除 \(A\) 以外的另一个交点为 \(S\)。直线 \(SI\) 关于直线 \(EF\) 的对称直线与直线 \(AC,AB\) 分别交于 \(P,Q\)。在直线 \(EF\) 上取点 \(X,Y\)，使 \(PX\perp AC\)、\(QY\perp AB\)。证明以 \(CX\) 和 \(BY\) 为直径的两个圆，在直线 \(PQ\) 上有一个公共点，在 \(\Gamma\) 上也有一个公共点。
+
+\newpage
+\section*{第二天 · 10 月 25 日}
+\noindent\href{https://mathelots.global/wp-content/uploads/2026/10/East-Day-2.pdf}{第二天英语原卷}
+
+\problem{4}
+设 \(B,C\) 是圆 \(\omega\) 内部的两个定点。直线 \(BC\) 与 \(\omega\) 交于 \(A,D\)，四点沿直线依次为 \(A,B,C,D\)。取 \(P\in\omega\)，且 \(P\ne A,D\)。直线 \(PB,PC\) 分别与 \(\omega\) 再交于 \(X,Y\)。设三角形 \(ABX\) 和 \(CDY\) 的外接圆的两条公外切线相交于 \(S\)。证明当 \(P\) 变化时，\(S\) 总在两条定直线之一上。
+
+\problem{5}
+设 \(\mathbb R_{>0}\) 为正实数集。求所有严格递增的函数 \(f\colon\mathbb R_{>0}\to\mathbb R_{>0}\)，使得对任意 \(x,z>0\)，方程
+\[
+f(x^2-xy+y^2)+f(y^2-yz+z^2)=f(x^2+xz+z^2)
+\]
+恰有一个实数解 \(y\)。
+
+\problem{6}
+将每个正整数染成天蓝色或米色，每个数只用一种颜色，且每种颜色均使用无穷次。将两种颜色的数分别按递增顺序记为
+\[
+a_1<a_2<\cdots,\qquad b_1<b_2<\cdots.
+\]
+把各整数的通常十进制表示依次拼接在小数点之后，构造
+\[
+\alpha=0.a_{b_1}a_{b_2}a_{b_3}\cdots,\qquad
+\beta=0.b_{a_1}b_{a_2}b_{a_3}\cdots.
+\]
+问 \(\alpha,\beta\) 能否同时为有理数？
+
+\end{document}
