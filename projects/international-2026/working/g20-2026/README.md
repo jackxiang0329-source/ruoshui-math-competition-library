@@ -2,7 +2,7 @@
 
 截至 2026 年 11 月 13 日。按 [G20 的 19 个国家成员](https://www.g20.org.za/about-g20/g20-members/) 建档。每国选一套有代表性的 2026 年高中竞赛或选拔赛。赛季跨年时以所选试卷的实际举行日期为准。欧盟和非盟作为地区组织单列于成员来源，国家覆盖率的分母为 19。
 
-**六批目录覆盖 19/19 国，均有 2026 年高中竞赛中文材料。** 其中 18 国已有对应赛卷的全部题面，印度尼西亚有县市选拔全部 20 道题干，基础部分 10 道选择题的官方选项待收。目录包含 10 份独立工作稿（116 个题位）和 9 国的既有材料。地区赛、选拔赛和决赛的级别见各国条目。本页另收 45 份独立补充 TeX（448 个题位），另有已收国际卷、墨西哥 OMM 邀请赛及加拿大 COMC 官方中文版链接。同卷不同版本只计一次。
+**六批目录覆盖 19/19 国，均有 2026 年高中竞赛中文材料。** 其中 18 国已有对应赛卷的全部题面，印度尼西亚有县市选拔全部 20 道题干，基础部分 10 道选择题的官方选项待收。目录包含 10 份独立工作稿（116 个题位）和 9 国的既有材料。地区赛、选拔赛和决赛的级别见各国条目。本页另收 48 份独立补充 TeX（503 个题位），另有已收国际卷、墨西哥 OMM 邀请赛及加拿大 COMC 官方中文版链接。同卷不同版本只计一次。
 
 ## 第 1 批 · 南美洲与墨西哥
 
@@ -69,6 +69,9 @@
 | 第 2 批 · 加拿大 | [加拿大开放数学挑战赛 COMC 官方中文版，12 道大题](https://cms.math.ca/wp-content/uploads/2026/11/COMC-2026-Problems-zh.pdf)，10 月 29—30 日 | [加拿大数学会赛事页](https://cms.math.ca/competitions/comc/comc2026/) · [英文原卷](https://cms.math.ca/wp-content/uploads/2026/11/COMC-2026-Problems-en.pdf) |
 | 第 2 批 · 加拿大 | [加拿大猞猁数学竞赛 CLMC，15 题](CA-CLMC-2026.tex)，10 月 1—2 日，面向七至十二年级的分级补充材料，附官方答案。 | [加拿大数学会赛事页](https://cms.math.ca/competitions/clmc/clmc2026/) · [官方英语原卷](https://cms.math.ca/wp-content/uploads/2026/10/CLMC2026-Booklet-en.pdf) · [官方解答](https://cms.math.ca/wp-content/uploads/2026/10/CLMC2026-Official-Solutions.pdf) |
 | 第 2 批 · 加拿大 | [CMO 补选赛，7 题](CA-CMO-REPECHAGE-2026.tex)，2 月 9 日，保留原卷各题分值及第 6(b) 题的赛中勘误。 | [加拿大数学会档案](https://cms.math.ca/competitions/repechage/) · [官方英文原卷](https://cms.math.ca/wp-content/uploads/2026/02/repechage-2026-problems_en.pdf) · [官方题解](https://cms.math.ca/wp-content/uploads/2026/02/2026CMOQR_solutions_en.pdf) |
+| 第 2 批 · 美国 | [哈佛—麻省理工数学邀请赛 HMIC，5 题](US-HMIC-2026.tex)，原卷日期 4 月 8 日。保留分值，附两道求值题的官方参考答案。 | [主办方原卷及题解](https://www.hmmt.org/www/archive/294) |
+| 第 2 批 · 美国 | [Purple Comet! 数学团体赛高中组，30 题](US-PURPLE-COMET-HS-2026.tex)，4 月。旧摘录 19 题，补齐其余 11 题，重绘三幅原题图并附 30 个官方答案。 | [英文原卷](https://purplecomet.org/files/2026HS_English.pdf) · [官方题解](https://purplecomet.org/files/2026HSSolutions.pdf) |
+| 第 2 批 · 美国 | [第 18 届美国女子数学奖 A 卷，20 题](US-MPFG-A-2026.tex)，10 月 11 日。旧摘录 15 题，补齐第 2、7、13、17、20 题，核对第 12 题路网。 | [主办方档案](https://mathprize.atfoundation.org/resources) · [A 卷原卷](https://mathprize.atfoundation.org/resources/past-tests/2026/mathprize2026problems.pdf) |
 | 第 2 批 · 美国 | HMMT 11 月赛，11 月 7 日，共 66 题。[个人赛综合卷和主题卷，各 10 题](US-HMMT-NOV-INDIVIDUAL-2026.tex) · [团体卷，10 题](US-HMMT-NOV-TEAM-2026.tex) · [接力卷，36 题](US-HMMT-NOV-GUTS-2026.tex)。 | [主办方四轮原卷及题解](https://www.hmmt.org/www/archive/301) |
 | 第 2 批 · 美国 | [USEMO 东区，6 题](US-USEMO-EAST-2026.tex) · [USEMO 西区，6 题](US-USEMO-WEST-2026.tex)，10 月 24—25 日，各区两天各 3 题，题目独立。 | [Mathelots 四张英语原卷](https://mathelots.global/usemo-2026/) · [赛事说明](https://web.evanchen.cc/usemo.html) |
 | 第 3 批 · 韩国 | [第 39 届 KMO 最终试，6 题](KR-KMO-FINAL-2026.tex)，3 月 28—29 日 | [韩国数学会历年题库](https://www.kmo.or.kr/kmo/sub07.html) · [第一日](https://www.kms.or.kr/file/fileboard/3068357271_6070d09f_2026_KMOECB59CECA285EC8B9CED9798_day1.pdf) · [第二日](https://www.kms.or.kr/file/fileboard//3068357271_de79de06_2026_KMOECB59CECA285EC8B9CED9798_day2.pdf) |
@@ -114,7 +117,7 @@
 
 ## 统计口径
 
-六批主目录的 10 份独立 TeX 共 116 个题位，其中俄罗斯 8 题复用旧混合稿，重新核源并按官方题号成卷。另有 45 份补充 TeX、448 个题位，目录内合计 55 份独立 TeX、564 个题位。德国全国决赛按十二年级卷的 6 个主编号统计，十一年级的两道异文随对应题附录。法国全国统一卷、斯特拉斯堡、诺曼底、雷恩与图卢兹学区卷、法国高中综合竞赛数学卷及英国 UKMOG、MCG 各按原卷大题计数。MCG 第 4 题与同日 UKMOG 第 3 题同题，保留各自题号，计入各自卷内题位。诺曼底学区两组共用第 3 题计 1 题，两种第 4 题各计 1 题。既有合订稿（含墨西哥 OMM 全国邀请赛第四级）和 COMC 官方中文版的链接不增加独立 TeX 或题位统计。G20 目录按国家覆盖统计，国际项目严格认证按赛卷统计。除有明确许可的材料外，中文学习稿的公开再版许可仍待核实。
+六批主目录的 10 份独立 TeX 共 116 个题位，其中俄罗斯 8 题复用旧混合稿，重新核源并按官方题号成卷。另有 48 份补充 TeX、503 个题位，目录内合计 58 份独立 TeX、619 个题位。德国全国决赛按十二年级卷的 6 个主编号统计，十一年级的两道异文随对应题附录。法国全国统一卷、斯特拉斯堡、诺曼底、雷恩与图卢兹学区卷、法国高中综合竞赛数学卷及英国 UKMOG、MCG 各按原卷大题计数。MCG 第 4 题与同日 UKMOG 第 3 题同题，保留各自题号，计入各自卷内题位。诺曼底学区两组共用第 3 题计 1 题，两种第 4 题各计 1 题。既有合订稿（含墨西哥 OMM 全国邀请赛第四级）和 COMC 官方中文版的链接不增加独立 TeX 或题位统计。G20 目录按国家覆盖统计，国际项目严格认证按赛卷统计。除有明确许可的材料外，中文学习稿的公开再版许可仍待核实。
 
 阿根廷、韩国、印度尼西亚和澳大利亚四份 TeX 均经两遍 XeLaTeX 构建与 PDF 逐页检查。韩国 A 卷的 20 个答案、题 2 图和题 9 交点定义均据官方题纸核对。
 
@@ -149,3 +152,5 @@ Jacob Palis 高中三级卷核对 15 道题和官方答案，第 2、8、9 题�
 英国 IMC 逐题比对 UKMT 原卷与官方题解，核对全部 125 个选项及 25 个答案。第 5、8、12、15、17、18、20、22、24 题重绘 TikZ 图。Cayley 卷对照原卷及题解核验 6 道题，第 2、3、4 题重绘方格和几何图。两份 TeX 均经 XeLaTeX 编译和逐页检查。
 
 HMMT 11 月赛对照四轮原卷及官方题解，核对 66 道题与参考答案。团体卷保留各题分值，接力卷保留十二组三题的原编号、分值及末三题估计给分规则。第 34 题按官方题解标为近似值。三份 TeX 均经 XeLaTeX 编译与逐页检查。
+
+HMIC、Purple Comet! 高中组和美国女子数学奖 A 卷共新增 55 个独立卷内题位。其中 34 题曾见旧摘录，补录的 21 道新题为 HMIC 5 题、Purple Comet! 11 题和女子数学奖 A 卷 5 题。女子数学奖的主办方档案暂仅公开 2026 年 A 卷，未列当年题解。三份 TeX 均经 XeLaTeX 编译和逐页检查。
