@@ -2,11 +2,12 @@
 """BWM 2026 source-math regression against the already-existing GitHub Chinese study text.
 Does NOT grant translation/republishing permission or certify independent round PDFs.
 """
-from pathlib import Path
 from math import comb
 import csv
-R=Path(__file__).resolve().parents[1]
-s=(R/"working/library-restored/2026_Germany_BWM_Rounds1_2_8q.tex").read_text(encoding="utf-8")
+
+from read_archive import open_text
+with open_text("working/library-restored/2026_Germany_BWM_Rounds1_2_8q.tex") as source:
+    s = source.read()
 a,b=s.split("试卷 12｜德国联邦数学竞赛 BWM 2026 · 第二轮",1)
 for n in range(1,5):
     assert r"\problem{"+str(n)+"}" in a
@@ -28,7 +29,7 @@ assert digits=="2210001" and pow(2026,2026,3**len(digits))==2026
 for n in range(1,8):
     for k in range(1,10):
         assert sum(comb(n,j) if j<=n else 0 for j in range(k+1))==sum(comb(n,j) for j in range(min(n,k)+1))
-with (R/"qa/round135_BWM_2026_8_official_source_QA.csv").open(encoding="utf-8-sig",newline="") as f:
+with open_text("qa/round135_BWM_2026_8_official_source_QA.csv", encoding="utf-8-sig") as f:
     items=list(csv.DictReader(f))
 assert len(items)==8 and set((x["round"],x["official_question"]) for x in items)=={(r,str(n)) for r in ("I","II") for n in range(1,5)}
 assert all(x["strict_full_paper"]=="NO_RIGHTS_PENDING" for x in items)

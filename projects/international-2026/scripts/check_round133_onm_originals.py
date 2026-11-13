@@ -4,6 +4,8 @@ from __future__ import annotations
 from pathlib import Path
 import csv
 
+from read_archive import open_text
+
 R=Path(__file__).resolve().parents[1]
 D=R/"working"
 src={
@@ -43,7 +45,7 @@ for item,desc in [
 ]:
     need(src["XII"],item,"G12 "+desc)
 
-with (R/"qa/round133_ONM_G11_G12_8_official_source_QA.csv").open(encoding="utf-8-sig",newline="") as f:
+with open_text("qa/round133_ONM_G11_G12_8_official_source_QA.csv", encoding="utf-8-sig") as f:
     qa=list(csv.DictReader(f))
 assert len(qa)==8 and len({(x["grade"],x["question"]) for x in qa})==8
 assert all("CURRENT_GITHUB_SHA_NOT_COMPILED" in x["tex_current_git_build_status"] for x in qa)

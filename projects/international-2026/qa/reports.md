@@ -1025,7 +1025,7 @@ SSMR's own statement https://ssmr.ro/node/463 confirms that the society owns cop
 
 - Size: **1,200,684 bytes**, file SHA256 `f88c63abafb47793f0eedc4bac44897e5966b68607c8e6a1b85986dd7a162212`.
 - File `pdfinfo`: 20 physical A4 pages; creator LaTeX/hyperref, producer xdvipdfmx, CreationDate **2026-11-10 06:42:56 UTC**; not the new 2026-11-11 Github workflow.
-- PyMuPDF extracted **at least 172 Unicode characters from each of the 20 pages**, no wholly blank text page. Per-page counts, text blocks and vector drawings in [preflight CSV](round133_tfjm_20page_archived_pdf_preflight.csv).
+- PyMuPDF extracted **at least 172 Unicode characters from each of the 20 pages**, no wholly blank text page. Per-page counts, text blocks and vector drawings in [preflight CSV](https://github.com/jackxiang0329-source/ruoshui-highschool-math/blob/d6ede6e33df6d5041e5906fb3a567562a592eeb0/projects/international-2026/qa/round133_tfjm_20page_archived_pdf_preflight.csv).
 - All 20 pages rendered as small thumbnails and visually compared in one contact sheet for presence of cover, preface, Q1 to Q8, source-linked mathematical figures, and appendix. This is a **low-resolution structural spot check, not a high-resolution 20-page math/sign-off inspection**.
 
 ## Actual source section spans

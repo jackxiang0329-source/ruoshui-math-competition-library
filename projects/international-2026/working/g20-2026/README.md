@@ -18,15 +18,15 @@
 
 | 国家 | 主办方及原卷 | 中文稿与核对结果 |
 |---|---|---|
-| 加拿大 | [加拿大数学会官方卷](https://cms.math.ca/wp-content/uploads/2026/03/CMO2026-problems.pdf) | [加拿大 CMO，5 题](../library-restored/2026_CMO_CJMO_HMMT_6sets_50q.tex) 的首卷。已按官方终稿核对 5 题，CJMO 和 HMMT 另有卷号。 |
-| 美国 | [MAA 赛事公告](https://maa.org/news/maa-introduces-official-competition-sites-for-the-2026-usamo-and-usajmo/) · [Evan Chen 题面与解答](https://web.evanchen.cc/exams/USAMO-2026-notes.pdf) | [USAMO，6 题](../library-restored/2026_USAMO_USAJMO_12q_from_zip.tex) 的 USAMO 分卷。MAA 公告核赛事和题数，题面来自公开交叉来源。USAMO 第 4 题与同文件的 USAJMO 第 5 题重复。 |
+| 加拿大 | [加拿大数学会官方卷](https://cms.math.ca/wp-content/uploads/2026/03/CMO2026-problems.pdf) | [加拿大 CMO，5 题](../../archive/README.md#2026-cmo-cjmo-hmmt-6sets-50q) 的首卷。已按官方终稿核对 5 题，CJMO 和 HMMT 另有卷号。 |
+| 美国 | [MAA 赛事公告](https://maa.org/news/maa-introduces-official-competition-sites-for-the-2026-usamo-and-usajmo/) · [Evan Chen 题面与解答](https://web.evanchen.cc/exams/USAMO-2026-notes.pdf) | [USAMO，6 题](../../archive/README.md#2026-usamo-usajmo-12q-from-zip) 的 USAMO 分卷。MAA 公告核赛事和题数，题面来自公开交叉来源。USAMO 第 4 题与同文件的 USAJMO 第 5 题重复。 |
 
 ## 第 3 批 · 东亚
 
 | 国家 | 主办方及原卷 | 中文稿与核对结果 |
 |---|---|---|
 | 中国 | [中国数学会赛事与决赛名单公示](https://www.cms.org.cn/article/1526.html) | [2026 年全国高中数学联赛 A 卷，15 题](../../../national-high-school-math-league/league-tex/questions/2026-A.tex)，沿用联赛项目现有题面、来源及质检记录。第 42 届冬令营决赛单独追踪。 |
-| 日本 | [日本数学奥林匹克财团决赛原卷](https://www.imojp.org/archive/mo2026/jmo/problems/jmo36hq.pdf) | [第 36 届 JMO 本选，5 题](../library-restored/2026_Japan_JMO_JGMO_UK_BMO2_14q_draft.tex) 的首卷。对照官方 3 页原卷，包含第三页的空间几何第 5 题。 |
+| 日本 | [日本数学奥林匹克财团决赛原卷](https://www.imojp.org/archive/mo2026/jmo/problems/jmo36hq.pdf) | [第 36 届 JMO 本选，5 题](../../archive/README.md#2026-japan-jmo-jgmo-uk-bmo2-14q-draft) 的首卷。对照官方 3 页原卷，包含第三页的空间几何第 5 题。 |
 | 韩国 | [韩国数学会历年题库](https://www.kmo.or.kr/kmo/sub07.html) · [官方 A 卷及答案](https://www.kms.or.kr/file/fileboard/3068357271_36bf4238_kmo_2026_EAB3A0EB93B1A.pdf) | [第 40 届 KMO 高中组第一试 A 卷，20 题](../collections/README.md#kr-kmo-r1-high-a-2026)。对照 3 页官方卷，第 2 题按 5、3、1 三行方格和 18 个点重绘，第 9 题以官方交点定义为准。第二试安排在 11 月 14 日，见 [公告](https://www.kmo.or.kr/board/view.html?cate=45&code=kmo_notice01&num=26197&zleft=kmo&ztitle=01)。 |
 
 ## 第 4 批 · 南亚、东南亚、大洋洲与西亚
@@ -42,18 +42,18 @@
 
 | 国家 | 主办方及原卷 | 中文稿与核对结果 |
 |---|---|---|
-| 英国 | [UKMT BMO 第二轮原卷](https://bmos.ukmt.org.uk/home/bmo2-2026.pdf) | [BMO 第二轮，4 题](../library-restored/2026_Japan_JMO_JGMO_UK_BMO2_14q_draft.tex) 的英国分卷，按 2026 年 1 月 21 日卷。 |
-| 法国 | [TFJM 官方历届页](https://tfjm.org/editions-precedentes/) · [2026 V2 原卷](https://tfjm.org/wp-content/uploads/2026/01/index.pdf) | [TFJM² V2，8 道研究题、65 个末级小问](../../certified/TFJM2026_V2_8research.tex) · [逐问题面证据](../../qa/round135_TFJM2026_V2_65leaf_certification_QA.csv)。沿用既有 CC BY-SA 4.0 认证稿。 |
-| 德国 | [BWM 两轮官方试卷入口](https://www.mathe-wettbewerbe.de/aufgaben) | [2026 第一、二轮，合计 8 题](../library-restored/2026_Germany_BWM_Rounds1_2_8q.tex) · [逐题原文核对](../../qa/round135_BWM_2026_8_official_source_QA.csv)。复用既有译稿及题位核对。 |
+| 英国 | [UKMT BMO 第二轮原卷](https://bmos.ukmt.org.uk/home/bmo2-2026.pdf) | [BMO 第二轮，4 题](../../archive/README.md#2026-japan-jmo-jgmo-uk-bmo2-14q-draft) 的英国分卷，按 2026 年 1 月 21 日卷。 |
+| 法国 | [TFJM 官方历届页](https://tfjm.org/editions-precedentes/) · [2026 V2 原卷](https://tfjm.org/wp-content/uploads/2026/01/index.pdf) | [TFJM² V2，8 道研究题、65 个末级小问](../../certified/TFJM2026_V2_8research.tex) · [逐问题面证据](https://github.com/jackxiang0329-source/ruoshui-highschool-math/blob/d6ede6e33df6d5041e5906fb3a567562a592eeb0/projects/international-2026/qa/round135_TFJM2026_V2_65leaf_certification_QA.csv)。沿用既有 CC BY-SA 4.0 认证稿。 |
+| 德国 | [BWM 两轮官方试卷入口](https://www.mathe-wettbewerbe.de/aufgaben) | [2026 第一、二轮，合计 8 题](../../archive/README.md#2026-germany-bwm-rounds1-2-8q) · [逐题原文核对](https://github.com/jackxiang0329-source/ruoshui-highschool-math/blob/d6ede6e33df6d5041e5906fb3a567562a592eeb0/projects/international-2026/qa/round135_BWM_2026_8_official_source_QA.csv)。复用既有译稿及题位核对。 |
 | 意大利 | [主办方公告](https://olimpiadi.dm.unibo.it/2026/04/28/cesenatico-2026-informazioni-utili/) · [全国个人决赛题解册](https://olimpiadi.dm.unibo.it/wp-content/uploads/2026/05/Soluzioni2026.pdf) | [第 42 届全国个人决赛，6 题](../collections/README.md#it-odmat-individual-final-2026)，5 月 8 日，切塞纳蒂科。第 3 题的两小问分别核对，并附官方评分细则。 |
 
 ## 第 6 批 · 俄罗斯、土耳其与南非
 
 | 国家 | 主办方及原卷 | 中文稿与核对结果 |
 |---|---|---|
-| 俄罗斯 | [全俄奥赛数学官方档案](https://vserosolimp.edsoo.ru/matematika) · [官方 2025/26 决赛原题与评分 ZIP](https://vso.edsoo.ru/public.php/dav/files/Bd7SgNdKDgrT8Eq/?accept=zip) | [十一年级全国决赛两天，8 题](../collections/README.md#ru-vsos-final-g11-2026)。按官方 11.1–11.8 排列，复核旧译中相同的 8 题。旧 [21 题混合稿](../library-restored/2026_Russia_Olympiad_21q_draft.tex) 的 9、16、4、17、18、19、20、21 分别对应本卷 11.1 至 11.8。 |
+| 俄罗斯 | [全俄奥赛数学官方档案](https://vserosolimp.edsoo.ru/matematika) · [官方 2025/26 决赛原题与评分 ZIP](https://vso.edsoo.ru/public.php/dav/files/Bd7SgNdKDgrT8Eq/?accept=zip) | [十一年级全国决赛两天，8 题](../collections/README.md#ru-vsos-final-g11-2026)。按官方 11.1–11.8 排列，复核旧译中相同的 8 题。旧 [21 题混合稿](../../archive/README.md#2026-russia-olympiad-21q-draft) 的 9、16、4、17、18、19、20、21 分别对应本卷 11.1 至 11.8。 |
 | 土耳其 | [TÜBİTAK 题库](https://bilimolimpiyatlari.tubitak.gov.tr/tr/gecmis-sinav-sorulari) · [官方高中数学 A 卷与答案](https://bilimolimpiyatlari.tubitak.gov.tr/files/khDllcT0OHUfpQtZkbUQRqcswNe3ncsMoFyT7jLP.pdf) | [全国科学奥赛数学第一阶段 A 卷，32 题](../collections/README.md#tr-tubitak-math-a-2026)。按官方题解册录入全部选项，已用页图核对第 10 题的 $10^8$。 |
-| 南非 | [FEMSSISA 高中十年级原卷](https://saolympiads.co.za/wp-content/uploads/2026/10/FEMSSISA_Grade_10_Mathematics_Olympiads-2026.pdf) · [SA Olympiads 档案](https://saolympiads.co.za/past-papers/) | [FEMSSISA 十年级，20 题](../FEMSSISA_G10_study_draft.tex) · [十、十一年级来源核对](../../qa/FEMSSISA_round118_40question_source_QA.csv)。已登记第 17 题原印疑点及第 16 题重绘。SAMO 与 FEMSSISA 为不同赛事。 |
+| 南非 | [FEMSSISA 高中十年级原卷](https://saolympiads.co.za/wp-content/uploads/2026/10/FEMSSISA_Grade_10_Mathematics_Olympiads-2026.pdf) · [SA Olympiads 档案](https://saolympiads.co.za/past-papers/) | [FEMSSISA 十年级，20 题](../FEMSSISA_G10_study_draft.tex) · [十、十一年级来源核对](https://github.com/jackxiang0329-source/ruoshui-highschool-math/blob/d6ede6e33df6d5041e5906fb3a567562a592eeb0/projects/international-2026/qa/FEMSSISA_round118_40question_source_QA.csv)。已登记第 17 题原印疑点及第 16 题重绘。SAMO 与 FEMSSISA 为不同赛事。 |
 
 ## 补充赛卷
 
@@ -67,7 +67,7 @@
 | 第 1 批 · 阿根廷、巴西参赛 | [第 37 届南锥体国家数学奥赛，6 题](../collections/README.md#cono-sur-xxxvii-2026)，8 月 5—6 日，每天 3 题 | [OBM 题库所载葡萄牙语原卷](https://www.obm.org.br/content/uploads/2026/08/Prova_Cone_Sul_2026.pdf) · [OMA 西班牙语题档](https://www.omaforos.com.ar/archivo.php?id=9884) |
 | 第 1 批 · 阿根廷、巴西、墨西哥参赛 | [第 6 届泛美女子数学奥赛 PAGMO，6 题](../collections/README.md#pagmo-vi-2026)，哥伦比亚桑坦德省弗洛里达布兰卡，10 月 20—21 日。 | [OBM 题库所载葡萄牙语扫描件](https://www.obm.org.br/content/uploads/2026/11/Prova_PAGMO_2026.pdf) · [主办方两日赛程](https://uan.edu.co/noticias/notiuan/la-uan-impulsa-el-talento-femenino-con-la-sexta-olimpiada-matematica-panamericana-femenina) |
 | 第 1 批 · 巴西 | [第 5 届 Jacob Palis 青少年数学竞赛高中三级，15 题](../collections/README.md#br-jacob-palis-n3-2026)，5 月 29 日，保留全部选项及官方答案。 | [OBM 官方题解册，第 5—6 页为高中三级原卷](https://www.obm.org.br/content/uploads/2026/06/prova_jacob_palis_2026_solucoes.pdf) |
-| 第 1 批 · 墨西哥 | [OMM 全国邀请赛第四级，15 题](../library-restored/2026_Mexico_OMM_Grades3_4_30q_QA_draft.tex)，2 月 12—15 日。使用合订稿中的第四级分卷。 | [主办方赛事与各级试卷](https://examen.ommenlinea.org/2026) · [第四级原卷](https://examen.ommenlinea.org/api/examen/file/uoy1NO/invitacionOmm2026_4.pdf) · [既有来源与图形记录](../../qa/source-and-rights.md) |
+| 第 1 批 · 墨西哥 | [OMM 全国邀请赛第四级，15 题](../../archive/README.md#2026-mexico-omm-grades3-4-30q-qa-draft)，2 月 12—15 日。使用合订稿中的第四级分卷。 | [主办方赛事与各级试卷](https://examen.ommenlinea.org/2026) · [第四级原卷](https://examen.ommenlinea.org/api/examen/file/uoy1NO/invitacionOmm2026_4.pdf) · [既有来源与图形记录](../../qa/source-and-rights.md) |
 | 第 2 批 · 加拿大 | [加拿大开放数学挑战赛 COMC 官方中文版，12 道大题](https://cms.math.ca/wp-content/uploads/2026/11/COMC-2026-Problems-zh.pdf)，10 月 29—30 日 | [加拿大数学会赛事页](https://cms.math.ca/competitions/comc/comc2026/) · [英文原卷](https://cms.math.ca/wp-content/uploads/2026/11/COMC-2026-Problems-en.pdf) |
 | 第 2 批 · 加拿大 | [加拿大猞猁数学竞赛 CLMC，15 题](../collections/README.md#ca-clmc-2026)，10 月 1—2 日，面向七至十二年级的分级补充材料，附官方答案。 | [加拿大数学会赛事页](https://cms.math.ca/competitions/clmc/clmc2026/) · [官方英语原卷](https://cms.math.ca/wp-content/uploads/2026/10/CLMC2026-Booklet-en.pdf) · [官方解答](https://cms.math.ca/wp-content/uploads/2026/10/CLMC2026-Official-Solutions.pdf) |
 | 第 2 批 · 加拿大 | [CMO 补选赛，7 题](../collections/README.md#ca-cmo-repechage-2026)，2 月 9 日，保留原卷各题分值及第 6(b) 题的赛中勘误。 | [加拿大数学会档案](https://cms.math.ca/competitions/repechage/) · [官方英文原卷](https://cms.math.ca/wp-content/uploads/2026/02/repechage-2026-problems_en.pdf) · [官方题解](https://cms.math.ca/wp-content/uploads/2026/02/2026CMOQR_solutions_en.pdf) |
@@ -127,7 +127,7 @@
 | 第 6 批 · 俄罗斯 | [第 23 届沙雷金几何口试十至十一年级，6 题](../collections/README.md#ru-sharygin-oral-g10-11-2026)，4 月 12 日。 | [主办方发布页](https://olympiads.mccme.ru/ustn/) · [俄文原卷](https://olympiads.mccme.ru/ustn/usl26ge.pdf) · [官方解答](https://olympiads.mccme.ru/ustn/resh26ge.pdf) |
 | 第 6 批 · 俄罗斯 | [第 22 届沙雷金几何奥赛决赛十年级，8 题](../collections/README.md#ru-sharygin-final-g10-2026)，决赛活动日程为 7 月 30 日至 8 月 2 日，试题分两天，每天 4 题。 | [主办方公告](https://geomolymp.ru/en/news/17-cpisok-priglashyonnyh-na-final-olimpiady-sharygina-2025-2026.html) · [官方俄文题解册](https://www.geometry.ru/olimp/2026/2026_final_sol_rus.pdf) · [官方英文题解册](https://www.geometry.ru/olimp/2026/2026_final_sol_eng.pdf) |
 
-[第 38 届亚太数学奥赛 APMO，5 题](../collections/README.md#apmo-xxxviii-2026) · [第 43 届巴尔干数学奥赛 BMO，4 题](../collections/README.md#bmo-xliii-2026)。均据主办方原卷与题解独立成卷。旧译见[既有合订稿](../library-restored/2026_Global_8sets_33q.tex)第 4、5 套。[APMO 题面与题解](https://www.apmo-official.org/problems) · [BMO 题面与题解](https://www.hms.gr/43bmo2026/problems.html)
+[第 38 届亚太数学奥赛 APMO，5 题](../collections/README.md#apmo-xxxviii-2026) · [第 43 届巴尔干数学奥赛 BMO，4 题](../collections/README.md#bmo-xliii-2026)。均据主办方原卷与题解独立成卷。旧译见[既有合订稿](../../archive/README.md#2026-global-8sets-33q)第 4、5 套。[APMO 题面与题解](https://www.apmo-official.org/problems) · [BMO 题面与题解](https://www.hms.gr/43bmo2026/problems.html)
 
 ## 全国决赛原卷待收
 

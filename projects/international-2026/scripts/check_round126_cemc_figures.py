@@ -3,14 +3,14 @@
 from __future__ import annotations
 
 import csv
-import re
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-WORK = ROOT / "working" / "library-restored"
-PCF = (WORK / "2026_CEMC_Pascal_Cayley_Fermat_75q_illustrated.tex").read_text(encoding="utf-8")
-CTMC = (WORK / "2026_CTMC_Team_Relay_34q_illustrated_from_zip.tex").read_text(encoding="utf-8")
-AUDIT = ROOT / "qa" / "round126_19_diagram_locations.csv"
+from read_archive import open_text
+import re
+
+with open_text("working/library-restored/2026_CEMC_Pascal_Cayley_Fermat_75q_illustrated.tex") as source:
+    PCF = source.read()
+with open_text("working/library-restored/2026_CTMC_Team_Relay_34q_illustrated_from_zip.tex") as source:
+    CTMC = source.read()
 
 
 def check(condition: bool, context: str) -> None:
@@ -58,7 +58,7 @@ for idx in (1, 3, 5):
             check(item.count(r"\begin{tikzpicture}") == 1, f"Relay slot {slot} has duplicate figures")
             observed.add(("CTMC接力", slot))
 
-with AUDIT.open(encoding="utf-8-sig", newline="") as handle:
+with open_text("qa/round126_19_diagram_locations.csv", encoding="utf-8-sig") as handle:
     rows = list(csv.DictReader(handle))
 check(len(rows) == 19, f"Historic audit must contain 19 rows, found {len(rows)}")
 expected = {(row["赛卷"], int(row["题号或接力席位全局序号"])) for row in rows}

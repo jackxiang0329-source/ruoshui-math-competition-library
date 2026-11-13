@@ -3,6 +3,8 @@
 from __future__ import annotations
 from pathlib import Path
 import csv
+
+from read_archive import open_text
 import re
 
 R = Path(__file__).resolve().parents[1]
@@ -13,7 +15,8 @@ def must(cond, why):
         raise AssertionError(why)
 
 g10 = read("working/FEMSSISA_G10_study_draft.tex")
-g11 = read("working/library-restored/2026_FEMSSISA_G11_20q_draft.tex")
+with open_text("working/library-restored/2026_FEMSSISA_G11_20q_draft.tex") as source:
+    g11 = source.read()
 q2 = read("working/TFJM2026_V2/sources/Q2.tex")
 q3 = read("working/TFJM2026_V2/sources/Q3.tex")
 q4 = read("working/TFJM2026_V2/sources/Q4.tex")
@@ -60,7 +63,7 @@ for a in (-2,-1,1,2):
 
 with (R/tf).open(encoding="utf-8-sig",newline="") as f:
     prior = list(csv.DictReader(f))
-with (R/fem).open(encoding="utf-8-sig",newline="") as f:
+with open_text(fem, encoding="utf-8-sig") as f:
     south = list(csv.DictReader(f))
 with (R/ledger).open(encoding="utf-8-sig",newline="") as f:
     progress = [row for row in csv.DictReader(f) if row["snapshot"] == "131"]
