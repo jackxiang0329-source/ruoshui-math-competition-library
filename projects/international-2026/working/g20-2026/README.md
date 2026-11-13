@@ -2,14 +2,14 @@
 
 截至 2026 年 11 月 13 日。按 [G20 的 19 个国家成员](https://www.g20.org.za/about-g20/g20-members/) 建档。每国选一套有代表性的 2026 年高中竞赛或选拔赛。赛季跨年时以所选试卷的实际举行日期为准。欧盟和非盟作为地区组织单列于成员来源，国家覆盖率的分母为 19。
 
-**六批目录覆盖 19/19 国，均有 2026 年高中竞赛中文材料。** 其中 18 国已有对应赛卷的全部题面，印度尼西亚有县市选拔全部 20 道题干，基础部分 10 道选择题的官方选项待收。目录包含 10 份独立工作稿（116 个题位）和 9 国的既有材料。地区赛、选拔赛和决赛的级别见各国条目。本页另收 11 套独立补充卷（92 个题位），另有 2 套已收国际卷及加拿大 COMC 官方中文版链接。同卷不同版本只计一次。
+**六批目录覆盖 19/19 国，均有 2026 年高中竞赛中文材料。** 其中 18 国已有对应赛卷的全部题面，印度尼西亚有县市选拔全部 20 道题干，基础部分 10 道选择题的官方选项待收。目录包含 10 份独立工作稿（116 个题位）和 9 国的既有材料。地区赛、选拔赛和决赛的级别见各国条目。本页另收 14 套独立补充卷（107 个题位），另有 2 套已收国际卷及加拿大 COMC 官方中文版链接。同卷不同版本只计一次。
 
 ## 第 1 批 · 南美洲与墨西哥
 
 | 国家 | 主办方及原卷 | 中文稿与核对结果 |
 |---|---|---|
 | 阿根廷 | [OMA 官网](https://www.oma.org.ar/) · [OMA 论坛地区赛题档](https://omaforos.com.ar/archivo.php?id=9956) | [第 43 届 OMA 地区赛第三级，3 题](AR-OMA-REGIONAL-N3-2026.tex)。按 9 月 10 日发布的三个题帖整理，第 3 题按题设绘图。[全国决赛](https://www.omacordoba.com.ar/)安排在 11 月 15—19 日，笔试为 11 月 16、17 日，整卷待收。 |
-| 巴西 | [OBM 高中三级赛事说明](https://www.obm.org.br/2026/10/05/45a-obm-tudo-o-que-voce-precisa-saber-sobre-a-prova/) · [GEPEMA 所收带 OBM 抬头的原卷](https://gepema.net/provas/documento/956feadf-11cb-45bf-8cfe-63ea5e3b2fad/) | [第 48 届 OBM 高中三级，6 题](BR-OBM-N3-2026.tex)。原卷两天各 3 题。第 5 题棋盘初始格位置按原卷图转写。原卷正文及官方规程均写第 48 届。 |
+| 巴西 | [OBM 高中三级赛事说明](https://www.obm.org.br/2026/10/05/45a-obm-tudo-o-que-voce-precisa-saber-sobre-a-prova/) · [OBM 官方高中三级原卷](https://www.obm.org.br/content/uploads/2026/10/prova_2026_nivel_3.pdf) · [GEPEMA 存档](https://gepema.net/provas/documento/956feadf-11cb-45bf-8cfe-63ea5e3b2fad/) | [第 48 届 OBM 高中三级，6 题](BR-OBM-N3-2026.tex)。原卷两天各 3 题。第 5 题棋盘初始格位置按原卷图转写。原卷正文及官方规程均写第 48 届。 |
 | 墨西哥 | [全国女子 OMM](https://nacionales.ommenlinea.org/femenil26/) · [第二级第一天](https://nacionales.ommenlinea.org/api/examen/file/g8QZLP/CNFOMM26-D1N2.pdf) · [第二级第二天](https://nacionales.ommenlinea.org/api/examen/file/pIVAHS/CNFOMM26-D2N2.pdf) | [全国女子 OMM 第二级，6 题](MX-OMM-FEM-N2-2026.tex)。保留官方原编号 2、3、4、6、7、8，按第二级的两张原卷整理。另一个 [全国预大学组 OMM](https://nacionales.ommenlinea.org/) 于 11 月 16—21 日举行，届时可另收。 |
 
 ## 第 2 批 · 北美洲
@@ -60,6 +60,7 @@
 | 第 1 批 · 阿根廷 | [第 41 届 OIM 阿根廷代表队选拔，6 题](AR-OIM-SELECT-2026.tex)，8 月 12—13 日 | [OMA 选拔公告](https://www.oma.org.ar/news/news.html) · [OMA 论坛题档](https://www.omaforos.com.ar/archivo.php?id=9905) |
 | 第 1 批 · 阿根廷主办 | [第 41 届 OIM 国际正式赛，6 题](OIM-XLI-2026.tex)，9 月 9—10 日 | [OBM 题库所载葡萄牙语原卷](https://www.obm.org.br/content/uploads/2026/09/prova_ibero_2026.pdf) · [西班牙语题档](https://www.omaforos.com.ar/archivo.php?id=9946) · [官方日程](https://ibero2026.oma.org.ar/es/programa/) |
 | 第 1 批 · 阿根廷、巴西参赛 | [第 37 届南锥体国家数学奥赛，6 题](CONO-SUR-XXXVII-2026.tex)，8 月 5—6 日，每天 3 题 | [OBM 题库所载葡萄牙语原卷](https://www.obm.org.br/content/uploads/2026/08/Prova_Cone_Sul_2026.pdf) · [OMA 西班牙语题档](https://www.omaforos.com.ar/archivo.php?id=9884) |
+| 第 1 批 · 阿根廷、巴西、墨西哥参赛 | [第 6 届泛美女子数学奥赛 PAGMO，6 题](PAGMO-VI-2026.tex)，哥伦比亚桑坦德省弗洛里达布兰卡，10 月 20—21 日。 | [OBM 题库所载葡萄牙语扫描件](https://www.obm.org.br/content/uploads/2026/11/Prova_PAGMO_2026.pdf) · [主办方两日赛程](https://uan.edu.co/noticias/notiuan/la-uan-impulsa-el-talento-femenino-con-la-sexta-olimpiada-matematica-panamericana-femenina) |
 | 第 2 批 · 加拿大 | [加拿大开放数学挑战赛 COMC 官方中文版，12 道大题](https://cms.math.ca/wp-content/uploads/2026/11/COMC-2026-Problems-zh.pdf)，10 月 29—30 日 | [加拿大数学会赛事页](https://cms.math.ca/competitions/comc/comc2026/) · [英文原卷](https://cms.math.ca/wp-content/uploads/2026/11/COMC-2026-Problems-en.pdf) |
 | 第 2 批 · 美国 | [USEMO 东区，6 题](US-USEMO-EAST-2026.tex) · [USEMO 西区，6 题](US-USEMO-WEST-2026.tex)，10 月 24—25 日，各区两天各 3 题，题目独立。 | [Mathelots 四张英语原卷](https://mathelots.global/usemo-2026/) · [赛事说明](https://web.evanchen.cc/usemo.html) |
 | 第 3 批 · 韩国 | [第 39 届 KMO 最终试，6 题](KR-KMO-FINAL-2026.tex)，3 月 28—29 日 | [韩国数学会历年题库](https://www.kmo.or.kr/kmo/sub07.html) · [第一日](https://www.kms.or.kr/file/fileboard/3068357271_6070d09f_2026_KMOECB59CECA285EC8B9CED9798_day1.pdf) · [第二日](https://www.kms.or.kr/file/fileboard//3068357271_de79de06_2026_KMOECB59CECA285EC8B9CED9798_day2.pdf) |
@@ -68,6 +69,8 @@
 | 第 5 批 · 英国 | [UKMOG 女子数学奥赛，5 道大题](GB-UKMOG-2026.tex)，9 月 22 日 | [UKMT 原卷](https://bmos.ukmt.org.uk/home/ukmog-2026.pdf) · [官方解答与评分报告](https://bmos.ukmt.org.uk/home/ukmog-2026-solutions.pdf) |
 | 第 5 批 · 法国 | [全国高中数学奥赛统一卷，3 道大题](FR-ONM-NATIONAL-EUROPE-2026.tex)，3 月 18 日 | [斯特拉斯堡学区所载原卷](https://pedagogie.ac-strasbourg.fr/fileadmin/pedagogie/mathematiques/Competitions/Olympiades/Palmares-Sujets-Corriges/2026_Olympiades_Nat_Europe_.pdf)，含第 1 题通用部分及第 2、3 题两种分流，考生各作答两题 |
 | 第 5 批 · 德国 | [第 65 届德国数学奥赛全国决赛十二年级，6 题，附十一年级两道异文](DE-MO65-FINAL-G12-2026.tex)，汉堡，6 月 8—9 日。十一年级另有 4 道同题，均附原题号。 | [主办方按年级分日的原卷档案](https://www.mathematik-olympiaden.de/moev/aufgaben/aufgabenarchiv-2?view=aufgabenarchiv) · [赛程](https://mo2026.de/) |
+| 第 5 批 · 法国 | [斯特拉斯堡学区卷，3 道大题及 2 份附页](FR-ONM-STRASBOURG-2026.tex)，3 月 18 日，通用题、数学专修题和其他组题各 1 道。 | [斯特拉斯堡学区 10 页原卷](https://pedagogie.ac-strasbourg.fr/fileadmin/pedagogie/mathematiques/Competitions/Olympiades/Palmares-Sujets-Corriges/2026_Olympiades_Acad_Sujet.pdf) |
+| 第 6 批 · 南非参赛 | [第 33 届泛非数学奥赛 PAMO，6 题](PAMO-XXXIII-2026.tex)，科特迪瓦亚穆苏克罗，6 月 30 日—7 月 1 日。 | [主办方两日题面](https://www.pamoofficial.org/problems/#pamo-2026) · [南非数学基金会赛事记录](https://samf.ac.za/en/pan-african-mathematics-olympiad) |
 
 [亚太 APMO（5 题）与巴尔干 BMO（4 题）](../library-restored/2026_Global_8sets_33q.tex)可在既有合订稿中查阅，对应第 4、5 套。[APMO 原卷](https://www.apmo-official.org/static/problems/apmo2026_prb.pdf) · [BMO 原卷](https://hms.gr/43bmo2026/pdf/BMO2026_Problems_All_Languages_Country_Order.pdf)
 
@@ -81,10 +84,14 @@
 
 ## 统计口径
 
-六批主目录的 10 份独立 TeX 共 116 个题位，其中俄罗斯 8 题复用旧混合稿，重新核源并按官方题号成卷。另有 11 份补充 TeX、92 个题位，目录内合计 21 份独立 TeX、208 个题位。德国全国决赛按十二年级卷的 6 个主编号统计，十一年级的两道异文随对应题附录。法国全国统一卷及英国 UKMOG 各按原卷大题计数。既有合订稿和 COMC 官方中文版的链接不增加独立 TeX 或题位统计。G20 目录按国家覆盖统计，国际项目严格认证按赛卷统计。除有明确许可的材料外，中文学习稿的公开再版许可仍待核实。
+六批主目录的 10 份独立 TeX 共 116 个题位，其中俄罗斯 8 题复用旧混合稿，重新核源并按官方题号成卷。另有 14 份补充 TeX、107 个题位，目录内合计 24 份独立 TeX、223 个题位。德国全国决赛按十二年级卷的 6 个主编号统计，十一年级的两道异文随对应题附录。法国全国统一卷、斯特拉斯堡学区卷及英国 UKMOG 各按原卷大题计数。既有合订稿和 COMC 官方中文版的链接不增加独立 TeX 或题位统计。G20 目录按国家覆盖统计，国际项目严格认证按赛卷统计。除有明确许可的材料外，中文学习稿的公开再版许可仍待核实。
 
 阿根廷、韩国、印度尼西亚和澳大利亚四份 TeX 均经两遍 XeLaTeX 构建与 PDF 逐页检查。韩国 A 卷的 20 个答案、题 2 图和题 9 交点定义均据官方题纸核对。
 
 南锥体奥赛按 OBM 葡萄牙语原卷核对两天共 6 题。IOQM 按主办方所发英语 M1 原卷核对 30 道题及 2／3／5 分分档，第 8、19、30 题补绘 TikZ 图。两份 TeX 均经 XeLaTeX 编译及分页检查。
 
 USEMO 东、西区分别按主办方两日原卷译录，东区第 2 题、西区第 1 题的示例按原图用 TikZ 重绘。德国决赛十二年级卷核对 651242 的指数、651243 的绝对值和 651244 的周期定义，并对照十一年级卷标明四道同题与两道异文。三份 TeX 均经 XeLaTeX 编译及逐页检查。
+
+PAMO 依据主办方两日题目档案核对 6 题，第 2 题按题设补绘图。斯特拉斯堡学区卷依 10 页原卷录入，重绘第 2 题图与两份附页，标记原卷第 4 页除数和第 6 页附页号两处疑似误印。两份 TeX 均经 XeLaTeX 编译及逐页检查。
+
+PAGMO 按 OBM 公布的两页葡萄牙语扫描件核对 6 道题。第二页日期重复印为 10 月 20 日，中文稿按主办方日程标为 10 月 21 日并注明原印。巴西 OBM 高中三级旧译与新增的官方档案直链对照核查，第 5 题按官方图重绘。
