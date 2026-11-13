@@ -1,0 +1,60 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\renewcommand{\statement}[1]{\par\medskip\noindent\textbf{第 11.#1 题}\enspace\ignorespaces}
+\renewcommand{\solution}[1]{\par\medskip\noindent\textbf{第 11.#1 题}\enspace\ignorespaces}
+\begin{center}
+{\Large\sffamily\bfseries 第 65 届乌克兰数学奥林匹克 · 11 年级第 2 场}\par\medskip
+{\small 2026-03-18\quad 乌克兰卢茨克，全国阶段第 2 场}
+\end{center}
+\href{https://www.scribd.com/document/1067225075}{第二场题面及题解（公开转录，第 7–9 页）}\quad\href{https://docs.google.com/document/d/1qjo8CXF0eWsy2wy39f3vv1E-dH2YT3jZCw01cZ2gCZs/edit}{主办方评分标准}
+
+\section*{题面}
+
+\statement{5} 把 $1,2,\ldots,2026$ 划分为若干组，每组中所有数的最小公倍数不超过 $2026$，允许单元素组。最少需要多少组？
+
+\statement{6} 在 $2026\times2026$ 的方格表中，每个单位格内有一支箭头，指向上、下、左、右之一。棋子可从当前格沿该格箭头所指方向走到有公共边的邻格。瓦季姆要把棋子从格 $A$ 移到格 $B$。每按一次按钮，他可任选一格，将该格箭头顺时针或逆时针旋转 $90^\circ$。图示为一个 $6\times6$ 棋盘上通往 $B$ 的例子，$B$ 格箭头的方向无关。求能保证从 $A$ 到达 $B$ 所需的最少按键次数，无论 $A,B$ 的位置和初始箭头怎样。
+\begin{center}
+\begin{tikzpicture}[scale=.49]
+\fill[blue!12] (1,1) rectangle (2,2);
+\fill[blue!12] (5,3) rectangle (6,4);
+\draw[gray] (0,0) grid (6,6);
+\foreach \r/\angles in {0/{0,90,90,180,270,0},1/{90,90,180,0,90,270},2/{0,90,0,180,90,180},3/{270,0,0,0,0,180},4/{0,0,90,90,180,90},5/{90,180,270,0,90,270}}{
+  \foreach \ang [count=\c from 0] in \angles{
+    \ifnum\r=1\relax\ifnum\c=1\relax\node at (1.5,1.5) {\scriptsize $A$};\else
+       \draw[->] ([shift={(\c+.5,\r+.5)}]\ang+180:.22)--([shift={(\c+.5,\r+.5)}]\ang:.22);\fi
+    \else\ifnum\r=3\relax\ifnum\c=5\relax\node at (5.5,3.5) {\scriptsize $B$};\else
+       \draw[->] ([shift={(\c+.5,\r+.5)}]\ang+180:.22)--([shift={(\c+.5,\r+.5)}]\ang:.22);\fi
+    \else\draw[->] ([shift={(\c+.5,\r+.5)}]\ang+180:.22)--([shift={(\c+.5,\r+.5)}]\ang:.22);\fi\fi
+  }
+}
+\draw[blue!70!black,very thick,->] (1.5,1.72)--(1.5,3.26);
+\draw[blue!70!black,very thick,->] (1.73,3.5)--(5.28,3.5);
+\end{tikzpicture}
+\end{center}
+\emph{示意图按题意重绘，路径为先向上两格，再向右四格。}
+
+\statement{7} 设 $O$ 为锐角三角形 $ABC$ 的外心，$N$ 为外接圆上优弧 $BC$ 的中点。令 $AL$ 为三角形 $ABC$ 的内角平分线，在其越过 $L$ 的延长线上取点 $P$，使直线 $BO$ 与三角形 $BCP$ 的外接圆相切。点 $Q$ 在直线 $PN$ 上，与 $A$ 位于直线 $BC$ 同侧，且 $\angle BQC=90^\circ$。证明直线 $BC$ 包含 $\angle PLQ$ 的角平分线。
+
+\statement{8} 求所有函数 $f:(0,\infty)\to(0,\infty)$，使任意正实数 $x,y$ 均满足
+\[
+ y f(xf(x))+x f(yf(y))=f(f(x+y)).
+\]
+
+\section*{选题解答}
+
+\solution{5} 大于 $1013$ 的两个不同数不可能同组，因为其最小公倍数至少是较小者的两倍，已超过 $2026$。故至少需要 $1013$ 组。按奇数部分分组，每组内的数形成整除链，其最小公倍数就是该组的最大数，不超过 $2026$。可能的奇数部分恰为 $1,3,\ldots,2025$，共 $1013$ 个，故恰需要 $1013$ 组。
+\end{document}

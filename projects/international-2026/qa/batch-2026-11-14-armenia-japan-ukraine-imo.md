@@ -78,3 +78,5 @@
 | `UA-UMO65-D1-G11-2026` | `fabd576c638fe631163019e33ba9050b93cd16c4eca1775eec220c88a2a1158d` |
 | `US-BAMO27-8-2026` | `6e48043ec4c00c5cdc4af2bab1a04116586560c827a928f2c062fff80df28571` |
 | `US-BAMO27-12-2026` | `6e48043ec4c00c5cdc4af2bab1a04116586560c827a928f2c062fff80df28571` |
+
+后续更新：乌克兰第二场 8 至 11 年级题面已根据公开转录与主办方评分标准补录，见[续录质检](./batch-2026-11-14-armenia-croatia-france-moldova-ukraine.md)。

@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 14 日，本目录收录 **232 份独立 TeX、1,158 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 14 日，本目录收录 **260 份独立 TeX、1,261 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 | 赛卷 | 日期 | 题位 | 中文稿内容 | 原卷 |
 |---|---|---:|---|---|
@@ -298,3 +298,38 @@
 | [第 27 届旧金山湾区数学奥林匹克 · BAMO-12](US-BAMO27-12-2026.tex) | 2026-02-25 | 5 | 本批补录，2 道中文选题解答，附官方题解入口 | [原卷](https://www.bamo.org/archives/examfiles/bamo2026-prob-sol260225.pdf) |
 
 本批入目录 27 份独立 TeX、114 个题位，附 38 道中文选题解答。其中 21 份、96 个题位为本轮补录，另有 IMO、EGMO、RMM 的 6 个场次、18 个题位来自历史合订稿拆卷复核。题位按原卷各自编号统计，跨卷共题见[逐卷质检记录](../../qa/batch-2026-11-14-armenia-japan-ukraine-imo.md)。
+
+## 2026 年 11 月 14 日续录 · 亚美尼亚、克罗地亚、法国、摩尔多瓦、乌克兰
+
+本批新增 28 份独立 TeX、103 个原卷题位，附 27 道中文选题解答。乌克兰全国赛第二场补齐 8 至 11 年级；法国 POFM 赛季测试按原卷组别拆分。来源、跨卷共题与勘误见[本批逐卷质检](../../qa/batch-2026-11-14-armenia-croatia-france-moldova-ukraine.md)。
+
+| 赛卷 | 日期 | 题位 | 中文稿内容 | 原卷 |
+|---|---|---:|---|---|
+| [亚美尼亚数学奥林匹克地区赛 · 8 年级](AM-NMO-REGIONAL-G8-2026.tex) | 2026 年 | 4 | 2 道中文选题解答，附官方题解入口 | [官方原卷](https://olymp.am/sites/default/file/problems/Ar-Math-8das-2026-MP.pdf) |
+| [亚美尼亚数学奥林匹克地区赛 · 9 年级](AM-NMO-REGIONAL-G9-2026.tex) | 2026 年 | 4 | 完整中文题面，附官方题解入口 | [官方原卷](https://olymp.am/sites/default/file/problems/Ar-Math-9das-2026-MP.pdf) |
+| [亚美尼亚数学奥林匹克地区赛 · 10 年级](AM-NMO-REGIONAL-G10-2026.tex) | 2026 年 | 4 | 完整中文题面，附官方题解入口 | [官方原卷](https://olymp.am/sites/default/file/problems/Ar-Math-10das-2026-MP.pdf) |
+| [亚美尼亚数学奥林匹克地区赛 · 11–12 年级](AM-NMO-REGIONAL-G11-12-2026.tex) | 2026 年 | 4 | 1 道中文选题解答，附官方题解入口 | [官方原卷](https://olymp.am/sites/default/file/problems/Ar-Math-11-12das-2026-MP.pdf) |
+| [法国数学奥林匹克预备项目（POFM）· 测试 1 · 高级组](FR-POFM-T1-SENIOR-2026.tex) | 2025-11-19 | 4 | 完整中文题面，附官方题解入口 | [官方原卷](https://maths-olympiques.fr/wp-content/uploads/2026/10/Sujet-Test-1-2025-2026.pdf) |
+| [法国数学奥林匹克预备项目（POFM）· 测试 2 · 初级组](FR-POFM-T2-JUNIOR-2026.tex) | 2026-01-14 | 4 | 1 道中文选题解答，附官方题解入口 | [官方原卷](https://maths-olympiques.fr/wp-content/uploads/2026/10/Sujet-Test-2-2025-2026.pdf) |
+| [法国数学奥林匹克预备项目（POFM）· 测试 2 · 高级组](FR-POFM-T2-SENIOR-2026.tex) | 2026-01-14 | 3 | 完整中文题面，附官方题解入口 | [官方原卷](https://maths-olympiques.fr/wp-content/uploads/2026/10/Sujet-Test-2-2025-2026.pdf) |
+| [法国数学奥林匹克预备项目（POFM）· 测试 3 · EGMO 组](FR-POFM-T3-EGMO-2026.tex) | 2026-02-18 | 3 | 完整中文题面，附官方题解入口 | [官方原卷](https://maths-olympiques.fr/wp-content/uploads/2026/10/Sujet-Test-3-2025-2026.pdf) |
+| [法国数学奥林匹克预备项目（POFM）· 测试 3 · 初级组](FR-POFM-T3-JUNIOR-2026.tex) | 2026-02-18 | 4 | 1 道中文选题解答，附官方题解入口 | [官方原卷](https://maths-olympiques.fr/wp-content/uploads/2026/10/Sujet-Test-3-2025-2026.pdf) |
+| [法国数学奥林匹克预备项目（POFM）· 测试 3 · 高级组](FR-POFM-T3-SENIOR-2026.tex) | 2026-02-18 | 3 | 完整中文题面，附官方题解入口 | [官方原卷](https://maths-olympiques.fr/wp-content/uploads/2026/10/Sujet-Test-3-2025-2026.pdf) |
+| [法国数学奥林匹克预备项目（POFM）· 测试 4 · 初级组](FR-POFM-T4-JUNIOR-2026.tex) | 2026-03-25 | 4 | 1 道中文选题解答，附官方题解入口 | [官方原卷](https://maths-olympiques.fr/wp-content/uploads/2026/10/Sujet-Test-4-2025-2026.pdf) |
+| [法国数学奥林匹克预备项目（POFM）· 测试 4 · 高级组](FR-POFM-T4-SENIOR-2026.tex) | 2026-03-25 | 3 | 完整中文题面，附官方题解入口 | [官方原卷](https://maths-olympiques.fr/wp-content/uploads/2026/10/Sujet-Test-4-2025-2026.pdf) |
+| [法国数学奥林匹克预备项目（POFM）· 测试 5 · 初级组](FR-POFM-T5-JUNIOR-2026.tex) | 2026-05-12 | 4 | 2 道中文选题解答，附官方题解入口 | [官方原卷](https://maths-olympiques.fr/wp-content/uploads/2026/10/Sujet-Test-5-2025-2026.pdf) |
+| [法国数学奥林匹克预备项目（POFM）· 测试 5 · 高级组](FR-POFM-T5-SENIOR-2026.tex) | 2026-05-12 | 3 | 完整中文题面，附官方题解入口 | [官方原卷](https://maths-olympiques.fr/wp-content/uploads/2026/10/Sujet-Test-5-2025-2026.pdf) |
+| [克罗地亚青少年数学奥林匹克与 JBMO 选拔 · 第 1 场](HR-HJMO-D1-2026.tex) | 2026-05-18 | 4 | 1 道中文选题解答，附官方题解入口 | [官方原卷](https://natjecanja.math.hr/wp-content/uploads/2026/06/2026_HJMO-zad.pdf) |
+| [克罗地亚青少年数学奥林匹克与 JBMO 选拔 · 第 2 场](HR-HJMO-D2-2026.tex) | 2026-05-19 | 4 | 2 道中文选题解答，附官方题解入口 | [官方原卷](https://natjecanja.math.hr/wp-content/uploads/2026/06/2026_HJMO-zad.pdf) |
+| [克罗地亚数学奥林匹克及国家队选拔 · 第 1 场](HR-HMO-D1-2026.tex) | 2026-05-05 | 3 | 完整中文题面，附官方题解入口 | [官方原卷](https://natjecanja.math.hr/wp-content/uploads/2026/07/2026_HMO.pdf) |
+| [克罗地亚数学奥林匹克及国家队选拔 · 第 2 场](HR-HMO-D2-2026.tex) | 2026-05-06 | 3 | 1 道中文选题解答，附官方题解入口 | [官方原卷](https://natjecanja.math.hr/wp-content/uploads/2026/07/2026_HMO.pdf) |
+| [克罗地亚数学奥林匹克及国家队选拔 · 第 3 场](HR-HMO-D3-2026.tex) | 2026-05-16 | 3 | 1 道中文选题解答，附官方题解入口 | [官方原卷](https://natjecanja.math.hr/wp-content/uploads/2026/07/2026_HMO.pdf) |
+| [克罗地亚数学奥林匹克及国家队选拔 · 第 4 场](HR-HMO-D4-2026.tex) | 2026-05-17 | 3 | 1 道中文选题解答，附官方题解入口 | [官方原卷](https://natjecanja.math.hr/wp-content/uploads/2026/07/2026_HMO.pdf) |
+| [第 7 届克罗地亚女子数学奥林匹克 · 第 1 场](HR-HMOD-D1-2026.tex) | 2026-02-14 | 4 | 1 道中文选题解答，附官方题解入口 | [官方原卷](https://natjecanja.math.hr/wp-content/uploads/2026/08/2026_HMOD.pdf) |
+| [第 7 届克罗地亚女子数学奥林匹克 · 第 2 场](HR-HMOD-D2-2026.tex) | 2026-02-15 | 4 | 1 道中文选题解答，附官方题解入口 | [官方原卷](https://natjecanja.math.hr/wp-content/uploads/2026/08/2026_HMOD.pdf) |
+| [第 69 届摩尔多瓦全国数学奥林匹克 · 八年级第 1 场](MD-ORM69-FINAL-G8-D1-2026.tex) | 2026-02-28 | 4 | 2 道中文选题解答，附官方题解入口 | [官方原卷](https://ance.gov.md/sites/default/files/omrm_matem_8_subiecte_rom_ziua_1_2026.pdf) |
+| [第 69 届摩尔多瓦全国数学奥林匹克 · 八年级第 2 场](MD-ORM69-FINAL-G8-D2-2026.tex) | 2026-03-01 | 4 | 2 道中文选题解答，附官方题解入口 | [官方原卷](https://ance.gov.md/sites/default/files/omrm_matem_8_subiecte_rom_ziua_2_2026.pdf) |
+| [第 65 届乌克兰数学奥林匹克 · 8 年级第 2 场](UA-UMO65-D2-G8-2026.tex) | 2026-03-18 | 4 | 3 道中文选题解答，附主办方评分标准 | [公开题面转录](https://www.scribd.com/document/1067225075) |
+| [第 65 届乌克兰数学奥林匹克 · 9 年级第 2 场](UA-UMO65-D2-G9-2026.tex) | 2026-03-18 | 4 | 2 道中文选题解答，附主办方评分标准 | [公开题面转录](https://www.scribd.com/document/1067225075) |
+| [第 65 届乌克兰数学奥林匹克 · 10 年级第 2 场](UA-UMO65-D2-G10-2026.tex) | 2026-03-18 | 4 | 1 道中文选题解答，附主办方评分标准 | [公开题面转录](https://www.scribd.com/document/1067225075) |
+| [第 65 届乌克兰数学奥林匹克 · 11 年级第 2 场](UA-UMO65-D2-G11-2026.tex) | 2026-03-18 | 4 | 1 道中文选题解答，附主办方评分标准，重绘棋盘示意图 | [公开题面转录](https://www.scribd.com/document/1067225075) |
