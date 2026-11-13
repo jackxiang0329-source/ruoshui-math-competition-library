@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 14 日，本目录收录 **292 份独立 TeX、1,439 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 14 日，本目录收录 **296 份独立 TeX、1,479 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 | 赛卷 | 日期 | 题位 | 中文稿内容 | 原卷 |
 |---|---|---:|---|---|
@@ -372,3 +372,14 @@
 | [第 19 届塞尔维亚高中数学奥林匹克 · 第 2 场](RS-SMO-D2-2026.tex) | 2026-04-08 | 3 | 完整中文题面，附官方题解入口 | [官方原卷第 1 页](https://dms.rs/wp-content/uploads/2026/04/SMO_2026_DRUGI_DAN.pdf) |
 | [塞尔维亚 IMO 国家队选拔赛 · 第 1 场](RS-TST-D1-2026.tex) | 2026-05-20 | 3 | 1 道中文选题解答，附官方题解入口 | [官方原卷第 1 页](https://dms.rs/wp-content/uploads/2026/05/IZBORNO_TAKMICENJE_ZA_IMO_2026_PRVI_DAN_548de761-5d3a-4119-8c77-0d9af89f23e6.pdf) |
 | [塞尔维亚 IMO 国家队选拔赛 · 第 2 场](RS-TST-D2-2026.tex) | 2026-05-21 | 3 | 完整中文题面，附官方题解入口 | [官方原卷第 1 页](https://dms.rs/wp-content/uploads/2026/05/IZBORNO_TAKMICENJE_ZA_IMO_2026_DRUGI_DAN.pdf) |
+
+## 2026 年 11 月 14 日续录 · 俄罗斯 OMMO 决赛
+
+11 年级赛事。本批净新增 4 份独立版本、40 个题位，附 20 道中文选题解答。四版同号题为不同参数或条件的变式，按官方卷各自的原编号计题位。详见[逐卷质检](../../qa/batch-2026-11-14-ommo-final.md)。
+
+| 赛卷 | 日期 | 题位 | 中文选题解答 | 原卷 |
+|---|---|---:|---|---|
+| [俄罗斯 OMMO 决赛 · 第 1 版本](RU-OMMO-FINAL-V1-2026.tex) | 2026-02-01 | 10 | 第 1、3、5、9、10 题 | [官方原卷第 1 页](https://olympiads.mccme.ru/ommo/26/ommo2026-var.pdf#page=1) |
+| [俄罗斯 OMMO 决赛 · 第 2 版本](RU-OMMO-FINAL-V2-2026.tex) | 2026-02-01 | 10 | 第 1、3、5、9、10 题 | [官方原卷第 2 页](https://olympiads.mccme.ru/ommo/26/ommo2026-var.pdf#page=2) |
+| [俄罗斯 OMMO 决赛 · 第 3 版本](RU-OMMO-FINAL-V3-2026.tex) | 2026-02-01 | 10 | 第 1、3、5、9、10 题 | [官方原卷第 3 页](https://olympiads.mccme.ru/ommo/26/ommo2026-var.pdf#page=3) |
+| [俄罗斯 OMMO 决赛 · 第 4 版本](RU-OMMO-FINAL-V4-2026.tex) | 2026-02-01 | 10 | 第 1、3、5、9、10 题 | [官方原卷第 4 页](https://olympiads.mccme.ru/ommo/26/ommo2026-var.pdf#page=4) |

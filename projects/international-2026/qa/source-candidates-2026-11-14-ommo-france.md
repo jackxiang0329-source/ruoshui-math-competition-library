@@ -4,6 +4,8 @@
 
 ## 俄罗斯 OMMO 2026
 
+2026 年 11 月 14 日续录已完成，见[四个版本与逐卷质检](batch-2026-11-14-ommo-final.md)。以下保留首次来源预审记录。
+
 - 主办方页面：https://olympiads.mccme.ru/ommo/26/index.html （页面标示更新于 2026-04-13）。
 - 2026-02-01 决赛官方题面：https://olympiads.mccme.ru/ommo/26/ommo2026-var.pdf
 - 官方题解：从主办方页面“решения”链接进入，尚未逐题核验。
