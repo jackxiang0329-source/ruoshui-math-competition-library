@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 14 日，本目录收录 **260 份独立 TeX、1,261 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 14 日，本目录收录 **292 份独立 TeX、1,439 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 | 赛卷 | 日期 | 题位 | 中文稿内容 | 原卷 |
 |---|---|---:|---|---|
@@ -333,3 +333,42 @@
 | [第 65 届乌克兰数学奥林匹克 · 9 年级第 2 场](UA-UMO65-D2-G9-2026.tex) | 2026-03-18 | 4 | 2 道中文选题解答，附主办方评分标准 | [公开题面转录](https://www.scribd.com/document/1067225075) |
 | [第 65 届乌克兰数学奥林匹克 · 10 年级第 2 场](UA-UMO65-D2-G10-2026.tex) | 2026-03-18 | 4 | 1 道中文选题解答，附主办方评分标准 | [公开题面转录](https://www.scribd.com/document/1067225075) |
 | [第 65 届乌克兰数学奥林匹克 · 11 年级第 2 场](UA-UMO65-D2-G11-2026.tex) | 2026-03-18 | 4 | 1 道中文选题解答，附主办方评分标准，重绘棋盘示意图 | [公开题面转录](https://www.scribd.com/document/1067225075) |
+
+## 2026 年 11 月 14 日续录 · 克罗地亚、塞尔维亚和法国 Animath 杯
+
+本批新增 32 份完整中文 TeX、178 个原卷题位，附 62 道中文选题解答。校级赛、地区赛和各组选拔均按原卷分册。原题页、跨卷共题、编译结果和勘误见[本批逐卷质检](../../qa/batch-2026-11-14-croatia-serbia-animath.md)。
+
+| 赛卷 | 日期 | 题位 | 中文稿内容 | 原卷 |
+|---|---|---:|---|---|
+| [法国 Animath 秋季杯第二轮 · 初中组](FR-ANIMATH-AUTUMN-R2-COLLEGE-2026.tex) | 2025-10-01 | 7 | 4 道中文选题解答，附官方题解入口 | [官方原卷第 3 页](https://maths-olympiques.fr/wp-content/uploads/2025/10/Sujet-coupe-Animath-Automne-2025.pdf) |
+| [法国 Animath 秋季杯第二轮 · 高中组](FR-ANIMATH-AUTUMN-R2-LYCEE-2026.tex) | 2025-10-01 | 8 | 4 道中文选题解答，附官方题解入口 | [官方原卷第 4 页](https://maths-olympiques.fr/wp-content/uploads/2025/10/Sujet-coupe-Animath-Automne-2025.pdf) |
+| [法国 Animath 春季杯 · 初中组](FR-ANIMATH-SPRING-COLLEGE-2026.tex) | 2026-06-03 | 7 | 3 道中文选题解答，附官方题解入口 | [官方原卷第 3 页](https://maths-olympiques.fr/wp-content/uploads/2026/06/Sujet-Coupe-Animath-Printemps-2026.pdf) |
+| [法国 Animath 春季杯 · 高中组](FR-ANIMATH-SPRING-LYCEE-2026.tex) | 2026-06-03 | 8 | 2 道中文选题解答，附官方题解入口 | [官方原卷第 4 页](https://maths-olympiques.fr/wp-content/uploads/2026/06/Sujet-Coupe-Animath-Printemps-2026.pdf) |
+| [克罗地亚高中数学竞赛地区赛 · A1 卷](HR-COUNTY-A1-2026.tex) | 2026-02-24 | 5 | 2 道中文选题解答，附官方题解入口 | [官方原卷第 1 页](https://natjecanja.math.hr/wp-content/uploads/2026/02/zup2026_zad_Avar.pdf) |
+| [克罗地亚高中数学竞赛地区赛 · A2 卷](HR-COUNTY-A2-2026.tex) | 2026-02-24 | 5 | 2 道中文选题解答，附官方题解入口 | [官方原卷第 2 页](https://natjecanja.math.hr/wp-content/uploads/2026/02/zup2026_zad_Avar.pdf) |
+| [克罗地亚高中数学竞赛地区赛 · A3 卷](HR-COUNTY-A3-2026.tex) | 2026-02-24 | 5 | 1 道中文选题解答，附官方题解入口 | [官方原卷第 3 页](https://natjecanja.math.hr/wp-content/uploads/2026/02/zup2026_zad_Avar.pdf) |
+| [克罗地亚高中数学竞赛地区赛 · A4 卷](HR-COUNTY-A4-2026.tex) | 2026-02-24 | 5 | 1 道中文选题解答，附官方题解入口 | [官方原卷第 4 页](https://natjecanja.math.hr/wp-content/uploads/2026/02/zup2026_zad_Avar.pdf) |
+| [克罗地亚高中数学竞赛地区赛 · B1 卷](HR-COUNTY-B1-2026.tex) | 2026-02-24 | 5 | 1 道中文选题解答，附官方题解入口 | [官方原卷第 1 页](https://natjecanja.math.hr/wp-content/uploads/2026/02/zup2026_zad_Bvar.pdf) |
+| [克罗地亚高中数学竞赛地区赛 · B2 卷](HR-COUNTY-B2-2026.tex) | 2026-02-24 | 5 | 1 道中文选题解答，附官方题解入口 | [官方原卷第 2 页](https://natjecanja.math.hr/wp-content/uploads/2026/02/zup2026_zad_Bvar.pdf) |
+| [克罗地亚高中数学竞赛地区赛 · B3 卷](HR-COUNTY-B3-2026.tex) | 2026-02-24 | 5 | 2 道中文选题解答，附官方题解入口 | [官方原卷第 3 页](https://natjecanja.math.hr/wp-content/uploads/2026/02/zup2026_zad_Bvar.pdf) |
+| [克罗地亚高中数学竞赛地区赛 · B4 卷](HR-COUNTY-B4-2026.tex) | 2026-02-24 | 5 | 2 道中文选题解答，附官方题解入口 | [官方原卷第 4 页](https://natjecanja.math.hr/wp-content/uploads/2026/02/zup2026_zad_Bvar.pdf) |
+| [克罗地亚高中数学竞赛校级赛 · A1 卷](HR-SCHOOL-A1-2026.tex) | 2026-01-26 | 7 | 2 道中文选题解答，附官方题解入口 | [官方原卷第 1 页](https://natjecanja.math.hr/wp-content/uploads/2026/01/ssA-zadatci_2026_Avar.pdf) |
+| [克罗地亚高中数学竞赛校级赛 · A2 卷](HR-SCHOOL-A2-2026.tex) | 2026-01-26 | 7 | 2 道中文选题解答，附官方题解入口 | [官方原卷第 2 页](https://natjecanja.math.hr/wp-content/uploads/2026/01/ssA-zadatci_2026_Avar.pdf) |
+| [克罗地亚高中数学竞赛校级赛 · A3 卷](HR-SCHOOL-A3-2026.tex) | 2026-01-26 | 7 | 3 道中文选题解答，附官方题解入口 | [官方原卷第 3 页](https://natjecanja.math.hr/wp-content/uploads/2026/01/ssA-zadatci_2026_Avar.pdf) |
+| [克罗地亚高中数学竞赛校级赛 · A4 卷](HR-SCHOOL-A4-2026.tex) | 2026-01-26 | 7 | 2 道中文选题解答，附官方题解入口 | [官方原卷第 4 页](https://natjecanja.math.hr/wp-content/uploads/2026/01/ssA-zadatci_2026_Avar.pdf) |
+| [克罗地亚高中数学竞赛校级赛 · B1 卷](HR-SCHOOL-B1-2026.tex) | 2026-01-26 | 7 | 2 道中文选题解答，附官方题解入口 | [官方原卷第 1 页](https://natjecanja.math.hr/wp-content/uploads/2026/01/skolsko_zad_Bvar_2026.pdf) |
+| [克罗地亚高中数学竞赛校级赛 · B2 卷](HR-SCHOOL-B2-2026.tex) | 2026-01-26 | 7 | 2 道中文选题解答，附官方题解入口 | [官方原卷第 2 页](https://natjecanja.math.hr/wp-content/uploads/2026/01/skolsko_zad_Bvar_2026.pdf) |
+| [克罗地亚高中数学竞赛校级赛 · B3 卷](HR-SCHOOL-B3-2026.tex) | 2026-01-26 | 7 | 2 道中文选题解答，附官方题解入口 | [官方原卷第 3 页](https://natjecanja.math.hr/wp-content/uploads/2026/01/skolsko_zad_Bvar_2026.pdf) |
+| [克罗地亚高中数学竞赛校级赛 · B4 卷](HR-SCHOOL-B4-2026.tex) | 2026-01-26 | 7 | 2 道中文选题解答，附官方题解入口 | [官方原卷第 4 页](https://natjecanja.math.hr/wp-content/uploads/2026/01/skolsko_zad_Bvar_2026.pdf) |
+| [塞尔维亚高中数学竞赛市级赛 · A1 卷](RS-MUNICIPAL-A1-2026.tex) | 2026-01-31 | 5 | 3 道中文选题解答，附官方题解入口 | [官方原卷第 1 页](https://dms.rs/wp-content/uploads/2026/01/SRB_OPSTINSKO_2026_SVE.pdf) |
+| [塞尔维亚高中数学竞赛市级赛 · A2 卷](RS-MUNICIPAL-A2-2026.tex) | 2026-01-31 | 5 | 3 道中文选题解答，附官方题解入口 | [官方原卷第 2 页](https://dms.rs/wp-content/uploads/2026/01/SRB_OPSTINSKO_2026_SVE.pdf) |
+| [塞尔维亚高中数学竞赛市级赛 · A3 卷](RS-MUNICIPAL-A3-2026.tex) | 2026-01-31 | 5 | 3 道中文选题解答，附官方题解入口 | [官方原卷第 3 页](https://dms.rs/wp-content/uploads/2026/01/SRB_OPSTINSKO_2026_SVE.pdf) |
+| [塞尔维亚高中数学竞赛市级赛 · A4 卷](RS-MUNICIPAL-A4-2026.tex) | 2026-01-31 | 5 | 1 道中文选题解答，附官方题解入口 | [官方原卷第 4 页](https://dms.rs/wp-content/uploads/2026/01/SRB_OPSTINSKO_2026_SVE.pdf) |
+| [塞尔维亚高中数学竞赛市级赛 · B1 卷](RS-MUNICIPAL-B1-2026.tex) | 2026-01-31 | 5 | 3 道中文选题解答，附官方题解入口 | [官方原卷第 5 页](https://dms.rs/wp-content/uploads/2026/01/SRB_OPSTINSKO_2026_SVE.pdf) |
+| [塞尔维亚高中数学竞赛市级赛 · B2 卷](RS-MUNICIPAL-B2-2026.tex) | 2026-01-31 | 5 | 1 道中文选题解答，附官方题解入口 | [官方原卷第 6 页](https://dms.rs/wp-content/uploads/2026/01/SRB_OPSTINSKO_2026_SVE.pdf) |
+| [塞尔维亚高中数学竞赛市级赛 · B3 卷](RS-MUNICIPAL-B3-2026.tex) | 2026-01-31 | 5 | 3 道中文选题解答，附官方题解入口 | [官方原卷第 7 页](https://dms.rs/wp-content/uploads/2026/01/SRB_OPSTINSKO_2026_SVE.pdf) |
+| [塞尔维亚高中数学竞赛市级赛 · B4 卷](RS-MUNICIPAL-B4-2026.tex) | 2026-01-31 | 5 | 2 道中文选题解答，附官方题解入口 | [官方原卷第 8 页](https://dms.rs/wp-content/uploads/2026/01/SRB_OPSTINSKO_2026_SVE.pdf) |
+| [第 19 届塞尔维亚高中数学奥林匹克 · 第 1 场](RS-SMO-D1-2026.tex) | 2026-04-07 | 3 | 完整中文题面，附官方题解入口 | [官方原卷第 1 页](https://dms.rs/wp-content/uploads/2026/04/SMO_2026_PRVI_DAN.pdf) |
+| [第 19 届塞尔维亚高中数学奥林匹克 · 第 2 场](RS-SMO-D2-2026.tex) | 2026-04-08 | 3 | 完整中文题面，附官方题解入口 | [官方原卷第 1 页](https://dms.rs/wp-content/uploads/2026/04/SMO_2026_DRUGI_DAN.pdf) |
+| [塞尔维亚 IMO 国家队选拔赛 · 第 1 场](RS-TST-D1-2026.tex) | 2026-05-20 | 3 | 1 道中文选题解答，附官方题解入口 | [官方原卷第 1 页](https://dms.rs/wp-content/uploads/2026/05/IZBORNO_TAKMICENJE_ZA_IMO_2026_PRVI_DAN_548de761-5d3a-4119-8c77-0d9af89f23e6.pdf) |
+| [塞尔维亚 IMO 国家队选拔赛 · 第 2 场](RS-TST-D2-2026.tex) | 2026-05-21 | 3 | 完整中文题面，附官方题解入口 | [官方原卷第 1 页](https://dms.rs/wp-content/uploads/2026/05/IZBORNO_TAKMICENJE_ZA_IMO_2026_DRUGI_DAN.pdf) |
