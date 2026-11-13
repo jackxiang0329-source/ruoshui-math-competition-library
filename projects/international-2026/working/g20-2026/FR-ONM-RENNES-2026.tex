@@ -1,0 +1,263 @@
+% !TeX program = xelatex
+\documentclass[UTF8,10pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=2.5em,itemsep=4pt,topsep=4pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.4em,itemsep=2pt,topsep=2pt}
+\newcommand{\targetboard}[2]{%
+ \begin{tikzpicture}[scale=.48]
+  \fill[gray!30] (#1,#2) circle[radius=3];
+  \draw[step=1,gray!35,very thin] (-1,-1) grid (16,13);
+  \draw (0,0) rectangle (15,12);
+  \draw (#1,#2) circle[radius=3];
+  \fill (#1,#2) circle[radius=2.8pt] node[above right] {$O$};
+  \foreach \x/\y/\point/\pos in {0/12/E/above left,15/12/F/above right,0/0/H/below left,15/0/G/below right}
+   \node[\pos] at (\x,\y) {$\point$};
+ \end{tikzpicture}}
+\begin{document}
+\begin{center}
+ {\Large\sffamily\bfseries 2026 年法国高中数学奥赛 · 雷恩学区卷}\par\medskip
+ {\small 2026 年 3 月 18 日 \quad 3 道大题}
+\end{center}
+资料：\href{https://www.apmep.fr/IMG/pdf/OM2026RennesMain.pdf}{APMEP 所载题面及题解}
+\quad\href{https://www.apmep.fr/Olympiades-2026}{APMEP 发布页}。\par
+中文学习稿，依原卷独立重述数学条件。原题权利归相应主办方或作者。
+
+\section*{第 1 题 \quad 概率游园会}
+莱奥妮参加四个互相独立的投掷游戏。她每次都能投中投掷板，但不一定获胜。板内某个区域被击中的概率与该区域的面积成正比。第 1、2 个游戏使用圆柱形投掷盘，以底面圆心作为盘心，且每次盘心均落在板上。
+
+\subsection*{游戏 1 \quad 投掷盘完全落入方板}
+板为边长 $8\,\mathrm{dm}$ 的正方形 $ABCD$。投掷盘完全在板内时获胜，盘可以碰到板边。
+\begin{enumerate}
+\item 投掷盘底面半径为 $1\,\mathrm{dm}$。
+ \begin{enumerate}
+ \item 在附图 1 上用斜线标出盘心落入后能获胜的区域。
+ \item 证明获胜概率为 $0.5625$。
+ \end{enumerate}
+\item 令投掷盘半径为 $r$，其中 $0<r<4$。
+ \begin{enumerate}
+ \item 设获胜概率为 $p(r)$，证明 $p(r)=\dfrac{(4-r)^2}{16}$。
+ \item 证明 $r<0.1$ 时 $p(r)>0.95$，并结合游戏解释这一结论。
+ \end{enumerate}
+\end{enumerate}
+
+\subsection*{游戏 2 \quad 投掷盘碰到靶区}
+投掷盘底面半径为 $3\,\mathrm{dm}$，板 $EFGH$ 为长 $15\,\mathrm{dm}$、宽 $12\,\mathrm{dm}$ 的长方形。盘心在板内且盘碰到靶区时获胜。
+\begin{enumerate}
+\item 第一块板上的靶区为半径 $3\,\mathrm{dm}$ 的圆盘，圆心 $O$ 到短边 $EH$、长边 $EF$ 的距离分别为 $7\,\mathrm{dm}$、$6\,\mathrm{dm}$。见附图 2。
+ \begin{enumerate}
+ \item 用斜线标出获胜时盘心可落入的区域。
+ \item 原题要求证明获胜概率为 $\frac59$。APMEP 题解算得 $\frac{\pi}{5}$，与题面数值不一致。按题设计算实际概率。
+ \end{enumerate}
+\item 第二块板的长、宽及靶区半径与第一块相同，$O$ 到短边 $EH$、长边 $EF$ 的距离分别为 $6\,\mathrm{dm}$、$3\,\mathrm{dm}$。见附图 3。
+ \begin{enumerate}
+ \item 用斜线标出获胜时盘心可落入的区域。
+ \item 求获胜概率。
+ \end{enumerate}
+\end{enumerate}
+
+\clearpage
+\subsection*{游戏 3 \quad 正六边形板上的飞镖}
+第 3、4 个游戏中的飞镖都视为点。第 3 个游戏的板为边长 $4\,\mathrm{dm}$ 的正六边形 $ABCDEF$，以中心 $O$ 为圆心、$2\,\mathrm{dm}$ 为半径的圆盘为靶区。玩家独立投掷三次，击中靶区算一次成功，至少成功两次才算获胜。
+\begin{center}
+\begin{tikzpicture}[scale=.48]
+ \fill[gray!35] (0,0) circle[radius=2];
+ \draw[step=1,gray!35,very thin] (-5,-4) grid (5,4);
+ \draw (0,0) circle[radius=2];
+ \draw (240:4)--(300:4)--(0:4)--(60:4)--(120:4)--(180:4)--cycle;
+ \fill (0,0) circle[radius=2.6pt] node[below right] {$O$};
+ \foreach \a/\point in {240/A,300/B,0/C,60/D,120/E,180/F}
+  \node at (\a:4.55) {$\point$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item 正六边形可分成六个等边三角形。
+ \begin{enumerate}
+ \item 证明边长为 $4$ 的等边三角形的高为 $2\sqrt3$。
+ \item 由此求六边形 $ABCDEF$ 的面积。
+ \end{enumerate}
+\item 莱奥妮每次均击中投掷板。
+ \begin{enumerate}
+ \item 证明她一次投掷成功的概率为 $\frac{\pi\sqrt3}{18}$。
+ \item 求三次投掷都成功的概率。
+ \item 求她获胜的概率，精确到 $10^{-3}$。
+ \end{enumerate}
+\end{enumerate}
+
+\subsection*{游戏 4 \quad 神秘飞镖靶}
+莱奥妮每次均击中投掷板。下面的程序用于估计获胜概率。Python 中 \texttt{uniform(a,b)} 在给定区间内均匀抽取实数，\texttt{sqrt(a)} 返回 $a$ 的平方根。
+\begin{verbatim}
+from math import *
+from random import *
+def p(n):
+    s = 0
+    for i in range(n):
+        x = uniform(-5, 5)
+        y = uniform(-5, 5)
+        if sqrt(x*x + y*y) < 1:
+            s = s + 1
+    return s/n
+\end{verbatim}
+\begin{enumerate}
+\item 在附图 4 上画出投掷板和靶区的示意图。
+\item 求莱奥妮获胜的概率。
+\item 在计算器上输入并执行程序，再运行 \texttt{p(10000)}。重复模拟数次，记录结果并结合游戏解释。
+\end{enumerate}
+
+\clearpage
+\section*{第 1 题附图}
+每个小方格的边长为 $1\,\mathrm{dm}$。
+
+\begin{center}
+{\bfseries 附图 1 \quad 游戏 1 的正方形板}\par\medskip
+\begin{tikzpicture}[scale=.45]
+ \fill[gray!16] (0,0) rectangle (8,8);
+ \draw[step=1,gray!45,very thin] (-1,-1) grid (9,9);
+ \draw (0,0) rectangle (8,8);
+ \node[below left] at (0,0) {$A$};
+ \node[below right] at (8,0) {$B$};
+ \node[above right] at (8,8) {$C$};
+ \node[above left] at (0,8) {$D$};
+\end{tikzpicture}\par\bigskip
+{\bfseries 附图 2 \quad 游戏 2 的第一块板}\par\medskip
+\targetboard{7}{6}\par\bigskip
+{\bfseries 附图 3 \quad 游戏 2 的第二块板}\par\medskip
+\targetboard{6}{9}
+\end{center}
+
+\clearpage
+\begin{center}
+{\bfseries 附图 4 \quad 神秘飞镖靶作图区}\par\medskip
+\begin{tikzpicture}[scale=.48]
+ \draw[step=1,gray!45,very thin] (-5.5,-5.5) grid (5.5,5.5);
+ \draw (-6,0)--(6,0) (0,-6)--(0,6);
+ \node[below left] at (0,0) {$O$};
+ \foreach \n in {-5,5}{
+  \draw (\n,-.10)--(\n,.10) (-.10,\n)--(.10,\n);
+  \node[below] at (\n,0) {$\n$};
+  \node[left] at (0,\n) {$\n$};
+ }
+\end{tikzpicture}
+\end{center}
+
+\section*{第 2 题 \quad 自然数上的运算}
+设有一种运算，将每个自然数 $a$ 映成唯一的自然数 $f(a)$，并满足以下条件。这里自然数包含 $0$。
+\begin{itemize}
+\item $f(2)=0$，$f(3)>0$，$f(9999)=3333$。
+\item 对任意自然数 $a,b$，$f(a+b)$ 等于 $f(a)+f(b)$ 或 $f(a)+f(b)+1$。
+\end{itemize}
+例如，对 $0=0+0$ 应用第二条，得到 $f(0)=2f(0)$ 或 $f(0)=2f(0)+1$。两式分别给出 $f(0)=0$ 和 $f(0)=-1$，由取值范围可知 $f(0)=0$。
+
+\subsection*{第一部分 \quad 初步结果}
+\begin{enumerate}
+\item 用 $f(2)=0$ 和 $2=1+1$ 说明 $f(1)=0$。
+\item 证明 $f(3)=1$。
+\item 用 $4=2+2=3+1$ 求 $f(4)$ 的唯一可能值。
+\item 求 $f(6)$。
+\item 说明单凭 $5=4+1=3+2$ 这两种分拆无法确定 $f(5)$。
+\end{enumerate}
+
+\subsection*{第二部分 \quad 进一步研究}
+\begin{enumerate}
+\item 证明对任意自然数 $a$，$f(3a)=3f(a)+C$，其中 $C\in\{0,1,2\}$。
+\item 利用 $f(9999)$ 说明 $f(3333)=1111$。下文可直接使用以下性质：对自然数 $a$ 和正整数 $n$，有 $f(na)=nf(a)+C$，其中整数 $C$ 满足 $0\le C\le n-1$。原刊写「自然数 $n$」，此处按不等式要求明确为 $n\ge1$。
+\item 接下来确定 $f(5)$。
+ \begin{enumerate}
+ \item 由 $f(3333)$ 说明 $f(101)=33$。
+ \item 推出 $f(100)$ 的两个可能值。
+ \item 由此求 $f(10)$ 和 $f(5)$。
+ \end{enumerate}
+\end{enumerate}
+
+\subsection*{第三部分 \quad 最终计算}
+求 $f(2026)$。可以使用上述结果。写出推理过程，若无法得到精确值，可给出估计范围。
+
+\clearpage
+\section*{第 3 题 \quad 真因数}
+本题的数均为正整数。恰有两个不同正因数的数称为素数，例如 $2$ 和 $23$。正整数 $a$ 的真因数是小于 $a$ 的正因数。例如 $10$ 的真因数是 $1,2,5$。
+
+\subsection*{第一部分 \quad 初步结果}
+\begin{enumerate}
+\item 分别列出 $4$、$18$、$25$ 的所有真因数。
+\item 素数只有一个真因数。它是什么？为什么？
+\item 哪个正整数没有真因数？
+\item 判断并说明理由。若正整数 $b>c$，则 $b$ 的真因数个数比 $c$ 多。
+\end{enumerate}
+
+\subsection*{第二部分 \quad 真因数的个数}
+\begin{enumerate}
+\item 抄写并填写下表，无须说明理由。
+\begin{center}
+\begin{tabular}{l|*{12}{c}}
+$a$ &5&6&7&8&9&10&11&12&13&14&15&16\\ \hline
+真因数个数 &&&&&&&&&&&&\\
+\end{tabular}
+\end{center}
+\item 恰有两个真因数的最小正整数是多少？恰有四个真因数的最小正整数是多少？
+\item 设 $n$ 是正整数，求 $2^n$ 的真因数个数。可使用幂的运算规则，例如由 $2^{10}=2^3\cdot2^7$ 可知 $2^3$ 是 $2^{10}$ 的因数。
+\item 判断并说明理由。若 $a$ 的真因数个数为偶数，则 $a$ 必为完全平方数。
+\end{enumerate}
+
+\subsection*{第三部分 \quad 最大的三个真因数}
+\begin{enumerate}
+\item $12$ 的三个最大真因数之和大于 $12$。再举一个具有这一性质的数。
+\item 下列程序在输入 $12$ 和 $16$ 时分别显示 \texttt{S = 13} 和 \texttt{S = 14}。在 Python 中，\texttt{a \% b} 给出 $a$ 除以 $b$ 的余数。解释程序做了什么，并说明其中的 $k$ 表示什么。
+\begin{verbatim}
+n = int(input("nombre entier choisi = "))
+k = n - 1
+S = 0
+c = 0
+while k > 0:
+    if n % k == 0 and c < 3:
+        c = c + 1
+        S = S + k
+        k = k - 1
+    else:
+        k = k - 1
+print("S =", S)
+\end{verbatim}
+\end{enumerate}
+
+\clearpage
+\subsection*{第三部分 \quad 最大的三个真因数（续）}
+\begin{enumerate}[start=3]
+\item \begin{enumerate}
+ \item 证明 $2^{10}$ 的三个最大真因数之和小于 $2^{10}$。
+ \item 设整数 $n\ge3$，证明 $2^n$ 的三个最大真因数之和小于 $2^n$。
+ \end{enumerate}
+\item 按下列规则生成整数列表。取一个正整数作为当前数。若它没有至少三个真因数，停止。否则把当前数记入列表，求它的三个最大真因数之和，并以这个和作为新的当前数继续。若新数触发停止，将它作为最后一项记入。参见下图。
+
+\begin{center}
+\begin{tikzpicture}[
+ node distance=8mm and 7mm,
+ box/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+ decide/.style={draw,diamond,aspect=2.2,align=center,inner sep=1.5pt},
+ >={Stealth[length=2mm]},font=\small]
+ \node[box] (current) {选定起始数，令其为当前数};
+ \node[decide,below=of current] (test) {当前数至少有\\三个真因数吗？};
+ \node[box,right=of test] (stop) {停止};
+ \node[box,below=of test] (sum) {首次通过时，记入起始数\\求当前数的三个最大真因数之和};
+ \node[box,below=of sum] (next) {将该和记入列表，作为新的当前数};
+ \draw[->] (current)--(test);
+ \draw[->] (test)--node[above]{否}(stop);
+ \draw[->] (test)--node[right]{是}(sum);
+ \draw[->] (sum)--(next);
+ \draw[->] (next.west)--++(-12mm,0) |- (test.west);
+\end{tikzpicture}
+\end{center}
+
+所得列表可能为空、有限或无限。
+\begin{enumerate}
+ \item 以 $6$ 为起始数，证明得到无限列表，且每一项都是 $6$。
+ \item 以 $10$ 为起始数，写出所得列表。
+ \item 证明无论选哪个正的 $12$ 的倍数为起始数，列表第二项都严格大于第一项。
+\end{enumerate}
+\end{enumerate}
+\end{document}

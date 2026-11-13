@@ -2,7 +2,7 @@
 
 截至 2026 年 11 月 13 日。按 [G20 的 19 个国家成员](https://www.g20.org.za/about-g20/g20-members/) 建档。每国选一套有代表性的 2026 年高中竞赛或选拔赛。赛季跨年时以所选试卷的实际举行日期为准。欧盟和非盟作为地区组织单列于成员来源，国家覆盖率的分母为 19。
 
-**六批目录覆盖 19/19 国，均有 2026 年高中竞赛中文材料。** 其中 18 国已有对应赛卷的全部题面，印度尼西亚有县市选拔全部 20 道题干，基础部分 10 道选择题的官方选项待收。目录包含 10 份独立工作稿（116 个题位）和 9 国的既有材料。地区赛、选拔赛和决赛的级别见各国条目。本页另收 31 套独立补充卷（252 个题位），另有已收国际卷、墨西哥 OMM 邀请赛及加拿大 COMC 官方中文版链接。同卷不同版本只计一次。
+**六批目录覆盖 19/19 国，均有 2026 年高中竞赛中文材料。** 其中 18 国已有对应赛卷的全部题面，印度尼西亚有县市选拔全部 20 道题干，基础部分 10 道选择题的官方选项待收。目录包含 10 份独立工作稿（116 个题位）和 9 国的既有材料。地区赛、选拔赛和决赛的级别见各国条目。本页另收 33 套独立补充卷（280 个题位），另有已收国际卷、墨西哥 OMM 邀请赛及加拿大 COMC 官方中文版链接。同卷不同版本只计一次。
 
 ## 第 1 批 · 南美洲与墨西哥
 
@@ -75,6 +75,7 @@
 | 第 4 批 · 印度 | [IOQM 资格赛英语 M1 卷，30 题](IN-IOQM-M1-2026.tex)，9 月 6 日。第 24 题保留原题及暂定给分说明。 | [主办方发布页](https://www.mtai.org.in/ioqm-2026/) · [官方 M1 卷](https://drive.google.com/file/d/1hsMur26mwpHcZeEv82KyBhsvo_HLbR7i/view) · [暂定答案表公开副本](https://studydesk.fun/news/downloads/ioqm-2026/ioqm-2026-provisional-answer-key.pdf) |
 | 第 5 批 · 英国 | [UKMOG 女子数学奥赛，5 道大题](GB-UKMOG-2026.tex)，9 月 22 日 | [UKMT 原卷](https://bmos.ukmt.org.uk/home/ukmog-2026.pdf) · [官方解答与评分报告](https://bmos.ukmt.org.uk/home/ukmog-2026-solutions.pdf) |
 | 第 5 批 · 英国 | [英国女子数学竞赛 MCG，5 道大题](GB-UKMT-MCG-2026.tex)，9 月 22 日，保留数字填答规则、原卷分值与官方参考答案。第 4 题与 UKMOG 第 3 题同题。 | [UKMT 原卷](https://bmos.ukmt.org.uk/home/mcg-2026.pdf) · [官方题解](https://bmos.ukmt.org.uk/home/mcg-2026-solutions.pdf) |
+| 第 5 批 · 英国 | [英国高级数学挑战赛 SMC，25 题](GB-UKMT-SMC-2026.tex)，10 月 7 日。前 22 题单选，末 3 题三位数字填答，卷末附官方答案。 | [UKMT 原卷](https://ukmt.org.uk/wp-content/uploads/2026/07/SMC_2026_Paper-2.pdf) · [官方题解](https://ukmt.org.uk/wp-content/uploads/2026/07/SMC_2026_Solutions.pdf) · [题图核对副本](https://www.problems.cc/papers/ukmt/senior-mathematical-challenge/2026) |
 | 第 5 批 · 英国 | [英国中级数学奥赛 Maclaurin 卷，6 题](GB-UKMT-MACLAURIN-2026.tex)，3 月 19 日。第 2、5 题配有 TikZ 图。 | [UKMT 原卷](https://ukmt.org.uk/wp-content/uploads/2026/03/Maclaurin_Paper_2026.pdf) · [官方解答](https://ukmt.org.uk/wp-content/uploads/2026/05/Maclaurin_Solutions_2026.pdf) |
 | 第 5 批 · 英国 | [英国中级数学奥赛 Hamilton 卷，6 题](GB-UKMT-HAMILTON-2026.tex)，3 月 19 日，原卷面向英格兰与威尔士 Year 10 等同年级。 | [UKMT 原卷](https://ukmt.org.uk/wp-content/uploads/2026/03/Hamilton_Paper_2026.pdf) · [官方题解](https://ukmt.org.uk/wp-content/uploads/2026/03/Hamilton_Solutions_2026-2.pdf) |
 | 第 5 批 · 法国 | [全国高中数学奥赛统一卷，3 道大题](FR-ONM-NATIONAL-EUROPE-2026.tex)，3 月 18 日 | [斯特拉斯堡学区所载原卷](https://pedagogie.ac-strasbourg.fr/fileadmin/pedagogie/mathematiques/Competitions/Olympiades/Palmares-Sujets-Corriges/2026_Olympiades_Nat_Europe_.pdf)，含第 1 题通用部分及第 2、3 题两种分流，考生各作答两题 |
@@ -82,6 +83,7 @@
 | 第 5 批 · 德国 | [第 65 届德国数学奥赛全国决赛十二年级，6 题，附十一年级两道异文](DE-MO65-FINAL-G12-2026.tex)，汉堡，6 月 8—9 日。十一年级另有 4 道同题，均附原题号。 | [主办方按年级分日的原卷档案](https://www.mathematik-olympiaden.de/moev/aufgaben/aufgabenarchiv-2?view=aufgabenarchiv) · [赛程](https://mo2026.de/) |
 | 第 5 批 · 法国 | [斯特拉斯堡学区卷，3 道大题及 2 份附页](FR-ONM-STRASBOURG-2026.tex)，3 月 18 日，通用题、数学专修题和其他组题各 1 道。 | [斯特拉斯堡学区 10 页原卷](https://pedagogie.ac-strasbourg.fr/fileadmin/pedagogie/mathematiques/Competitions/Olympiades/Palmares-Sujets-Corriges/2026_Olympiades_Acad_Sujet.pdf) |
 | 第 5 批 · 法国 | [诺曼底学区团队卷，3 道大题](FR-ONM-NORMANDIE-2026.tex)，3 月 18 日。合并共用第 3 题，保留两组各自的第 4 题。 | [诺曼底学区发布页](https://mathematiques.ac-normandie.fr/O1?id_evenement=26) · [数学专修组原卷](https://mathematiques.ac-normandie.fr/docrestreint.api/1379/19d386a05949a863ff3d00805fa73dff5f0fa013d0b3f80d1fbbd4374f012497/pdf/oly26_eds_academique.pdf) · [非数学专修组原卷](https://mathematiques.ac-normandie.fr/docrestreint.api/1381/36a7cdcef9d803bef2733eddde785e61d9741d5f98ec49fa1c0b04dc1213048c/pdf/oly26_non_eds_academique.pdf) |
+| 第 5 批 · 法国 | [雷恩学区卷，3 道大题](FR-ONM-RENNES-2026.tex)，3 月 18 日。保留四幅作图附图与程序题，标记第 1 题的题面与题解差异。 | [APMEP 发布页](https://www.apmep.fr/Olympiades-2026) · [题面及题解 PDF](https://www.apmep.fr/IMG/pdf/OM2026RennesMain.pdf) |
 | 第 5 批 · 德国 | [第 66 届德国数学奥赛校内轮十一年级及以上，4 题](DE-MO66-SCHOOL-G11PLUS-2026.tex)，2026/27 赛季，2026 年 9 月起举行。 | [主办方德语原卷](https://www.mathematik-olympiaden.de/moev/index.php?datei=A66121.pdf&format=raw&option=com_download&thema=a) · [历届档案](https://www.mathematik-olympiaden.de/moev/aufgaben/aufgabenarchiv-2?view=aufgabenarchiv) |
 | 第 5 批 · 意大利 | [数学奥赛二月地区选拔，17 题](IT-ODMAT-DISTRETTUALE-2026.tex)，2 月 11 日。保留 12 道单选、2 道填空和 3 道证明题，附官方答案链接及前 14 题答案。 | [主办方题库](https://olimpiadi.dm.unibo.it/le-gare/gare-distrettuali/) · [含原卷与评分的官方题解册](https://olimpiadi.dm.unibo.it/wp-content/uploads/2026/03/Soluzioni2026.pdf) |
 | 第 6 批 · 南非参赛 | [第 33 届泛非数学奥赛 PAMO，6 题](PAMO-XXXIII-2026.tex)，科特迪瓦亚穆苏克罗，6 月 30 日—7 月 1 日。 | [主办方两日题面](https://www.pamoofficial.org/problems/#pamo-2026) · [南非数学基金会赛事记录](https://samf.ac.za/en/pan-african-mathematics-olympiad) |
@@ -102,7 +104,7 @@
 
 ## 统计口径
 
-六批主目录的 10 份独立 TeX 共 116 个题位，其中俄罗斯 8 题复用旧混合稿，重新核源并按官方题号成卷。另有 31 份补充 TeX、252 个题位，目录内合计 41 份独立 TeX、368 个题位。德国全国决赛按十二年级卷的 6 个主编号统计，十一年级的两道异文随对应题附录。法国全国统一卷、斯特拉斯堡与诺曼底学区卷、法国高中综合竞赛数学卷及英国 UKMOG、MCG 各按原卷大题计数。MCG 第 4 题与同日 UKMOG 第 3 题同题，保留各自题号，计入各自卷内题位。诺曼底学区两组共用第 3 题计 1 题，两种第 4 题各计 1 题。既有合订稿（含墨西哥 OMM 全国邀请赛第四级）和 COMC 官方中文版的链接不增加独立 TeX 或题位统计。G20 目录按国家覆盖统计，国际项目严格认证按赛卷统计。除有明确许可的材料外，中文学习稿的公开再版许可仍待核实。
+六批主目录的 10 份独立 TeX 共 116 个题位，其中俄罗斯 8 题复用旧混合稿，重新核源并按官方题号成卷。另有 33 份补充 TeX、280 个题位，目录内合计 43 份独立 TeX、396 个题位。德国全国决赛按十二年级卷的 6 个主编号统计，十一年级的两道异文随对应题附录。法国全国统一卷、斯特拉斯堡、诺曼底与雷恩学区卷、法国高中综合竞赛数学卷及英国 UKMOG、MCG 各按原卷大题计数。MCG 第 4 题与同日 UKMOG 第 3 题同题，保留各自题号，计入各自卷内题位。诺曼底学区两组共用第 3 题计 1 题，两种第 4 题各计 1 题。既有合订稿（含墨西哥 OMM 全国邀请赛第四级）和 COMC 官方中文版的链接不增加独立 TeX 或题位统计。G20 目录按国家覆盖统计，国际项目严格认证按赛卷统计。除有明确许可的材料外，中文学习稿的公开再版许可仍待核实。
 
 阿根廷、韩国、印度尼西亚和澳大利亚四份 TeX 均经两遍 XeLaTeX 构建与 PDF 逐页检查。韩国 A 卷的 20 个答案、题 2 图和题 9 交点定义均据官方题纸核对。
 
@@ -125,3 +127,5 @@ Jacob Palis 高中三级卷核对 15 道题和官方答案，第 2、8、9 题�
 沙雷金口试与决赛分别按各自官方原卷核对题号及几何条件。诺曼底学区卷对照两个分组的原卷，复核卡片阴影、递推式和表格原有的空格。三份 TeX 均经 XeLaTeX 编译和逐页检查。
 
 加拿大 CMO 补选赛对照官方原卷核验分值、生成整数格的定义及第 6(b) 题赛中勘误。英国 MCG 核对各小问分值、两幅原题图与答题编码。Hamilton 第 4 题用满足全部角度关系的构型绘图。三份 TeX 均经 XeLaTeX 编译和逐页检查。
+
+英国 SMC 对照原卷及图像副本复核第 4 题嵌套平方根、题图与第 20 题五幅选项图，附官方答案。雷恩学区卷对照 APMEP 题面及题解，标记游戏 2 首问原印的 $5/9$ 与题解 $\pi/5$ 的差异，并保留附图和流程规则。两份 TeX 均经 XeLaTeX 编译和逐页检查。

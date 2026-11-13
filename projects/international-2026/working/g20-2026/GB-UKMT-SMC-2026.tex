@@ -1,0 +1,332 @@
+% !TeX program = xelatex
+\documentclass[UTF8,10pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=19mm]{geometry}
+\usepackage{amsmath,amssymb,array,tikz,hyperref,needspace}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\ctexset{subsection={beforeskip=1.1ex,afterskip=.5ex}}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\problem}[1]{\Needspace{5\baselineskip}\subsection*{第 #1 题}}
+\newcommand{\choices}[5]{%
+ \par\smallskip
+ \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}*{5}{>{\centering\arraybackslash}p{.18\linewidth}}@{}}
+ (A) $#1$ & (B) $#2$ & (C) $#3$ & (D) $#4$ & (E) $#5$
+ \end{tabular*}\par}
+\tikzset{every picture/.style={line cap=round,line join=round}}
+\newcommand{\graphchoice}[2]{%
+ \begin{tikzpicture}[x=8mm,y=9mm,baseline=(current bounding box.center)]
+  \draw[->] (0,0)--(3.5,0) node[right] {$x$};
+  \draw[->] (0,0)--(0,1.6) node[above] {$y$};
+  \node[above right] at (-.45,1.6) {\small (#1)};
+  \draw[semithick] #2;
+ \end{tikzpicture}}
+\begin{document}
+\begin{center}
+ {\Large\sffamily\bfseries 2026 年英国高级数学挑战赛（SMC）}\par\medskip
+ {\small 2026 年 10 月 7 日 \quad 90 分钟 \quad 25 题}
+\end{center}
+资料：\href{https://ukmt.org.uk/wp-content/uploads/2026/07/SMC_2026_Paper-2.pdf}{UKMT 原卷}
+\quad\href{https://ukmt.org.uk/wp-content/uploads/2026/07/SMC_2026_Solutions.pdf}{官方题解}
+\quad\href{https://www.problems.cc/papers/ukmt/senior-mathematical-challenge/2026}{题图核对副本}。\par
+中文学习稿，依原卷独立重述数学条件。原题权利归相应主办方或作者。\par
+第 1 至 22 题为单项选择，第 23 至 25 题须填写三位数字，位数不足时在前面补零。初始分为 25 分，答对一题加 4 分，答错一题扣 1 分，空答不加减分。可用白纸打草稿，不可用方格纸、计算器或测量工具。
+
+\problem{1}
+两个数的和是 $20$，差是 $26$。求这两个数的积。
+\choices{6}{46}{12}{-46}{-69}
+
+\problem{2}
+买 4 个苹果和 5 个梨需 3.20 英镑。按同样的单价，5 个苹果和 4 个梨需 3.10 英镑。买一个苹果加一个梨共需多少便士？
+\choices{50}{60}{70}{80}{90}
+
+\problem{3}
+一个正方形与一个内角为 $30^\circ$ 的菱形面积相同。求正方形与菱形的边长之比。
+\begin{center}
+\begin{tikzpicture}[scale=.69]
+ \draw (.27,1.22) rectangle ++({1.85/sqrt(2)},{1.85/sqrt(2)});
+ \coordinate (L) at (0,0);
+ \coordinate (B) at (1.85,0);
+ \coordinate (T) at ($(L)+(30:1.85)$);
+ \coordinate (R) at ($(B)+(30:1.85)$);
+ \draw (L)--(B)--(R)--(T)--cycle;
+ \pic[draw,"$30^\circ$",angle radius=4mm,angle eccentricity=2.5] {angle=B--L--T};
+\end{tikzpicture}
+\end{center}
+\choices{1:1}{1:\sqrt2}{\sqrt3:2}{2:3}{1:2}
+
+\problem{4}
+若 $2^x=\sqrt{4\sqrt{4\sqrt{4}}}$，求 $x$。
+\choices{3}{\tfrac52}{2}{\tfrac74}{\tfrac32}
+
+\problem{5}
+一个数列的前 $n$ 项平均值为 $1/n$，其中 $n$ 可为任意正整数。这个数列的第 $1000$ 项是什么？
+\choices{0}{\tfrac1{999}}{\tfrac1{1000}}{\tfrac1{1001}}{\tfrac1{1000000}}
+
+\clearpage
+\problem{6}
+如图，长方形 $PQRS$ 由 8 个单位正方形拼成，其中 4 个小正方形在点 $O$ 相会。长方形绕 $O$ 旋转 $180^\circ$。若在旋转过程中，点 $P$ 走过的距离是点 $R$ 走过的距离的 $k$ 倍，求 $k$。
+\begin{center}
+\begin{tikzpicture}[scale=.63]
+ \draw[thin] (0,0) grid (4,2);
+ \draw[semithick] (0,0) rectangle (4,2);
+ \node[above left] at (0,2) {$P$};
+ \node[below left] at (0,0) {$Q$};
+ \node[below right] at (4,0) {$R$};
+ \node[above right] at (4,2) {$S$};
+ \fill (3,1) circle[radius=2.2pt] node[above left,inner sep=1.5pt] {$O$};
+\end{tikzpicture}
+\end{center}
+\choices{\sqrt2}{\sqrt3}{2}{\sqrt5}{\sqrt6}
+
+\problem{7}
+把 50 颗黄色珠子和 25 颗紫色珠子分成 5 组，每组 15 颗。紫珠多于黄珠的组最多有几组？
+\choices{0}{1}{2}{3}{4}
+
+\problem{8}
+在能被 $7$ 整除且各位数字互不相同的十位正整数中，令 $N$ 为最大者。求 $N$ 除以 $10$ 的余数。
+\choices{0}{1}{2}{3}{4}
+
+\problem{9}
+从第一行的字母 $a$ 出发，每次把上一行中所有的 $a$ 同时替换为 $ab$，所有的 $b$ 同时替换为 $a$，得到下一行。第二行为 $ab$，第三行为 $aba$。第十行有多少个 $a$？
+\choices{34}{55}{64}{89}{128}
+
+\problem{10}
+有多少个七位数只使用数字 $4,5,6$，且每对相邻数字的差的绝对值都等于 $1$？
+\choices{12}{18}{24}{30}{32}
+
+\clearpage
+\problem{11}
+七个单位正方形按图沿边拼接。在线段 $MN$ 上取点 $Q$ 并连接 $PQ$，使阴影面积等于七个正方形总面积的一半。求 $MQ:QN$。
+\begin{center}
+\begin{tikzpicture}[scale=.52]
+ \coordinate (M) at (0,0);
+ \coordinate (Q) at (.75,0);
+ \coordinate (N) at (2,0);
+ \coordinate (P) at (4,4);
+ \begin{scope}
+  \clip (0,0)--(2,0)--(2,1)--(3,1)--(3,2)--(4,2)--(4,4)
+    --(3,4)--(3,3)--(2,3)--(2,2)--(1,2)--(1,1)--(0,1)--cycle;
+  \fill[gray!40] (Q)--(P)--(4,0)--cycle;
+ \end{scope}
+ \foreach \x/\y in {0/0,1/0,1/1,2/1,2/2,3/2,3/3}
+  \draw (\x,\y) rectangle ++(1,1);
+ \draw[semithick] (Q)--(P);
+ \node[below left] at (M) {$M$};
+ \node[below] at (Q) {$Q$};
+ \node[below right] at (N) {$N$};
+ \node[above right] at (P) {$P$};
+\end{tikzpicture}
+\end{center}
+\choices{1:2}{2:3}{3:5}{5:8}{8:13}
+
+\problem{12}
+在正方体的每个顶点、每条棱的中点以及每个面的中心各标一点。有多少条直线恰好经过其中三点？
+\choices{24}{36}{48}{60}{72}
+
+\problem{13}
+$JKL$ 和 $KMN$ 是等边三角形，边长依次为 $20$ 和 $26$，且 $J,K,M$ 共线。点 $P$ 在 $NM$ 上，点 $Q$ 在 $JK$ 上，满足 $JQ=NP$ 且 $\angle QPM=90^\circ$。若 $PQ=t\sqrt3$，求 $t$。
+\begin{center}
+\begin{tikzpicture}[x=1.7mm,y=1.7mm]
+ \coordinate (J) at (0,0);
+ \coordinate (K) at (20,0);
+ \coordinate (M) at (46,0);
+ \coordinate (L) at (10,{10*sqrt(3)});
+ \coordinate (N) at (33,{13*sqrt(3)});
+ \coordinate (P) at (36,{10*sqrt(3)});
+ \coordinate (Q) at (6,0);
+ \draw (J)--(L)--(K)--(N)--(M)--cycle (Q)--(P);
+ \pic[draw,angle radius=2mm] {right angle=Q--P--M};
+ \foreach \point/\pos in {J/below left,K/below,L/above,M/below right,N/above,P/right,Q/below}
+  \node[\pos] at (\point) {$\point$};
+\end{tikzpicture}
+\end{center}
+\choices{24}{23}{22}{21}{20}
+
+\problem{14}
+给下式的每个方格分别填入加号或减号。
+\[
+ \square\frac11\ \square\frac12\ \square\frac13\
+ \square\frac14\ \square\frac15\ \square\frac16 .
+\]
+例如，$-\frac11+\frac12-\frac13-\frac14+\frac15+\frac16=-\frac{43}{60}$。在 $2^6$ 种填法得到的数值中，最小的正值是多少？
+\choices{\tfrac1{60}}{\tfrac1{30}}{\tfrac1{20}}{\tfrac1{10}}{\tfrac15}
+
+\problem{15}
+$n$ 个数的平均值为 $n$，其中 $n>2$。已知其中两个数分别为 $4n$ 和 $n-6$，其余各数均为 $k$。用 $n$ 表示 $k$。
+\choices{n-3}{n-\tfrac52}{n-2}{n-\tfrac32}{n-1}
+
+\clearpage
+\problem{16}
+三角形 $PQR$ 在 $R$ 处为直角，且 $QR=3\sqrt5$、$RP=2\sqrt5$。如图，点 $S$ 在线段 $PQ$ 上，满足 $\angle QRS=45^\circ$。求三角形 $PSR$ 的面积。
+\begin{center}
+\begin{tikzpicture}[scale=.7]
+ \coordinate (Q) at (0,0);
+ \coordinate (R) at (3,0);
+ \coordinate (P) at (3,2);
+ \coordinate (S) at (1.8,1.2);
+ \draw (Q)--(R)--(P)--cycle (S)--(R);
+ \foreach \point/\pos in {P/above right,Q/below left,R/below right,S/above left}
+  \node[\pos] at (\point) {$\point$};
+\end{tikzpicture}
+\end{center}
+\choices{5}{6}{3\sqrt5}{7.5}{7\sqrt2}
+
+\problem{17}
+把 $2,3,4,5,6,7,8$ 分别填入图中的七个空圆，每个圆只填一个数，要求相邻圆中的两数之和都是素数。图中标为 $x$ 的圆内可以填入多少种数？
+\begin{center}
+\begin{tikzpicture}[scale=.67]
+ \draw (0,0) circle[radius=1.4];
+ \foreach \a in {0,45,...,315}
+  \draw[fill=white] (\a:1.4) circle[radius=.43];
+ \node at (90:1.4) {$1$};
+ \node at (270:1.4) {$x$};
+\end{tikzpicture}
+\end{center}
+\choices{0}{1}{2}{3}{4}
+
+\problem{18}
+令 $g(x)=x^{1/n}$，其中 $x,a,b$ 为正实数，$n$ 为正整数。化简
+\[
+ g(a)g(b^2)g(a^3)g(b^4)\cdots g(a^{2n-1})g(b^{2n}).
+\]
+\choices{a^nb^{n+1}}{a^nb^{n+2}}{a^{n+1}b^{n+2}}{a^{2n}b^{2n+2}}{a^{2n+1}b^{2n+2}}
+
+\problem{19}
+用 $\lfloor x\rfloor$ 表示不超过 $x$ 的最大整数，例如 $\lfloor5.8\rfloor=5$，$\lfloor3\rfloor=3$。有多少个正整数 $x$ 满足
+\[
+  \lfloor\sqrt{x}\rfloor+\lfloor\sqrt[3]{x}\rfloor=8?
+\]
+\choices{9}{10}{11}{12}{13}
+
+\problem{20}
+当角度 $x$ 从 $0^\circ$ 变化到 $360^\circ$ 时，下列哪幅图是 $y=1+\sin x\cos x-\sin x-\cos x$ 的图像示意？
+\begin{center}
+\begin{tabular}{ccc}
+ \graphchoice{A}{(0,0) .. controls (.48,0) and (.84,1.38) .. (1.27,1.38)
+  .. controls (1.70,1.38) and (2.10,0) .. (2.56,0)
+  .. controls (2.72,0) and (2.89,.21) .. (3.00,.21)
+  .. controls (3.13,.21) and (3.22,0) .. (3.36,0)}
+ &
+ \graphchoice{B}{(0,.94) .. controls (.17,1.32) and (.26,1.36) .. (.39,1.36)
+  .. controls (.80,1.36) and (1.12,0) .. (1.72,0)
+  .. controls (1.93,0) and (1.95,.20) .. (2.14,.20)
+  .. controls (2.32,.20) and (2.34,0) .. (2.54,0)
+  .. controls (2.84,0) and (3.03,.48) .. (3.28,.93)}
+ &
+ \graphchoice{C}{(0,0) .. controls (.48,0) and (.67,0) .. (.85,.20)
+  .. controls (1.17,.60) and (1.40,1.54) .. (1.68,1.54)
+  .. controls (2.11,1.54) and (2.38,.36) .. (2.72,.10)
+  .. controls (2.90,0) and (3.04,0) .. (3.33,0)}
+ \\[1ex]
+ \graphchoice{D}{(0,.95) .. controls (.23,.36) and (.49,0) .. (.79,0)
+  .. controls (.97,0) and (1.06,.20) .. (1.25,.20)
+  .. controls (1.42,.20) and (1.53,0) .. (1.72,0)
+  .. controls (2.18,0) and (2.52,1.37) .. (2.95,1.37)
+  .. controls (3.11,1.37) and (3.22,1.17) .. (3.31,.94)}
+ &
+ \graphchoice{E}{(0,0) .. controls (.14,0) and (.24,.21) .. (.42,.21)
+  .. controls (.59,.21) and (.68,0) .. (.86,0)
+  .. controls (1.31,0) and (1.61,1.37) .. (2.08,1.37)
+  .. controls (2.55,1.37) and (2.88,0) .. (3.31,0)}
+\end{tabular}
+\end{center}
+
+\clearpage
+\problem{21}
+图中正方体的八个顶点标为 $P,Q,R,S,T,U,V,W$。一只蚂蚁从顶点 $S$ 出发，始终沿这个透明实心塑料正方体的表面走直线段，先走一条面对角线，再走一条棱，此后交替。第一步可走向 $Q,U,W$，一条五段路线的例子为 $S\to Q\to R\to T\to S\to W$。走完 $81$ 段时，它不可能到达下列哪个顶点？
+\begin{center}
+\begin{tikzpicture}[scale=.67]
+ \coordinate (U) at (0,0);
+ \coordinate (V) at (2,0);
+ \coordinate (Q) at (2,2);
+ \coordinate (P) at (0,2);
+ \coordinate (T) at (.95,.62);
+ \coordinate (W) at (2.95,.62);
+ \coordinate (R) at (2.95,2.62);
+ \coordinate (S) at (.95,2.62);
+ \draw (U)--(V)--(Q)--(P)--cycle (P)--(S)--(R)--(Q) (R)--(W)--(V);
+ \draw[dashed] (S)--(T)--(U) (T)--(W);
+ \foreach \point/\pos in {P/left,Q/right,R/right,S/above,T/below,U/below left,V/below,W/right}
+  \node[\pos] at (\point) {$\point$};
+\end{tikzpicture}
+\end{center}
+\choices{S}{Q}{U}{W}{V}
+
+\problem{22}
+一个正五边形操场的边长为 $10\,\mathrm m$，中央有一个较小的正五边形。从小五边形每个顶点分别作其两条邻边的垂线，延伸至操场边界，如图所示。全图的旋转对称阶数为 $5$，且 $PQ=RS=2\,\mathrm m$。阴影占操场面积的几分之几？
+\begin{center}
+\begin{tikzpicture}[scale=.31]
+ \pgfmathsetmacro{\outerheight}{5/tan(36)}
+ \pgfmathsetmacro{\innerheight}{2/tan(36)}
+ \pgfmathsetmacro{\outerradius}{5/sin(36)}
+ \path[fill=gray!40] (54:\outerradius)
+  \foreach \a in {126,198,270,342}{--(\a:\outerradius)} --cycle;
+ \foreach \a in {0,72,144,216,288}{
+  \begin{scope}[rotate=\a]
+   \path[fill=white] (-3,\outerheight)--(0,\innerheight)--(3,\outerheight)--cycle;
+   \draw (-3,\outerheight)--(0,\innerheight)--(3,\outerheight);
+   \draw (-5,\outerheight)--(5,\outerheight);
+  \end{scope}
+ }
+ \draw (90:\innerheight)
+  \foreach \a in {162,234,306,378}{--(\a:\innerheight)} --cycle;
+ \coordinate (I) at (0,\innerheight);
+ \coordinate (J) at (162:\innerheight);
+ \coordinate (K) at (18:\innerheight);
+ \coordinate (L) at (-3,\outerheight);
+ \coordinate (M) at (3,\outerheight);
+ \pic[draw,angle radius=1.5mm] {right angle=J--I--L};
+ \pic[draw,angle radius=1.5mm] {right angle=M--I--K};
+ \foreach \x/\point in {-5/P,-3/Q,3/R,5/S}
+  \node[above] at (\x,\outerheight) {$\point$};
+\end{tikzpicture}
+\end{center}
+\choices{\tfrac35}{\tfrac58}{\tfrac9{25}}{\tfrac{16}{25}}{\tfrac{81}{125}}
+
+\problem{23}
+梯形 $PQRS$ 中，$QP\parallel RS$、$QP=20$、$RS=26$，两腰长为 $PS=QR=n$，其中 $n$ 为正整数。若对角线 $QS$ 的长度也是正整数，求 $n$ 的最大可能值。
+
+\clearpage
+\problem{24}
+在正方形 $OPQR$ 的边 $PQ$ 上取点 $S$，使 $PS:SQ=1:2$。点 $S,R,T$ 共线，且 $\angle TOS=90^\circ$。若三角形 $ORT$ 的面积为 $30$，求正方形 $OPQR$ 的面积。
+\begin{center}
+\begin{tikzpicture}[scale=.55]
+ \coordinate (O) at (0,0);
+ \coordinate (P) at (3,0);
+ \coordinate (Q) at (3,3);
+ \coordinate (R) at (0,3);
+ \coordinate (S) at (3,1);
+ \coordinate (T) at ({-9/7},{27/7});
+ \fill[gray!40] (O)--(R)--(T)--cycle;
+ \draw (O)--(P)--(Q)--(R)--cycle (O)--(S)--(T)--cycle;
+ \foreach \point/\pos in {O/below left,P/below right,Q/above right,R/above right,S/right,T/above left}
+  \node[\pos] at (\point) {$\point$};
+\end{tikzpicture}
+\end{center}
+
+\problem{25}
+如图，用边长为 $1$ 的等边三角形拼出一个图案，其中共有 $18$ 条长为 $1$ 的线段。每条线段都涂成红、白、蓝中的一种颜色，且每个边长为 $1$ 的等边三角形的三条边各为一种颜色。可以通过旋转或翻转重合的涂法仍分别计数。共有多少种涂法？
+\begin{center}
+\begin{tikzpicture}[x={(9mm,0mm)},y={(4.5mm,7.794mm)}]
+ \foreach \i in {0,1,2}{
+  \draw (0,\i)--({3-\i},\i);
+  \draw (\i,0)--(\i,{3-\i});
+  \draw ({3-\i},0)--(0,{3-\i});
+ }
+\end{tikzpicture}
+\end{center}
+
+\section*{官方参考答案}
+\begin{tabular}{@{}*{11}{c}@{}}
+题号 & 1&2&3&4&5&6&7&8&9&10\\
+答案 & E&C&B&D&A&D&D&B&B&C\\[.4ex]
+题号 & 11&12&13&14&15&16&17&18&19&20\\
+答案 & C&B&E&C&A&B&C&A&A&E\\[.4ex]
+题号 & 21&22&23&24&25\\
+答案 & E&D&129&140&528
+\end{tabular}
+\end{document}
