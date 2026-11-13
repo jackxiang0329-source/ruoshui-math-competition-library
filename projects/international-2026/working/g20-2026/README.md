@@ -2,7 +2,7 @@
 
 截至 2026 年 11 月 13 日。按 [G20 的 19 个国家成员](https://www.g20.org.za/about-g20/g20-members/) 建档。每国选一套有代表性的 2026 年高中竞赛或选拔赛。赛季跨年时以所选试卷的实际举行日期为准。欧盟和非盟作为地区组织单列于成员来源，国家覆盖率的分母为 19。
 
-**六批目录覆盖 19/19 国，均有 2026 年高中竞赛中文材料。** 其中 18 国已有对应赛卷的全部题面，印度尼西亚有县市选拔全部 20 道题干，基础部分 10 道选择题的官方选项待收。目录包含 10 份独立工作稿（116 个题位）和 9 国的既有材料。地区赛、选拔赛和决赛的级别见各国条目。同卷不同版本只计一次。
+**六批目录覆盖 19/19 国，均有 2026 年高中竞赛中文材料。** 其中 18 国已有对应赛卷的全部题面，印度尼西亚有县市选拔全部 20 道题干，基础部分 10 道选择题的官方选项待收。目录包含 10 份独立工作稿（116 个题位）和 9 国的既有材料。地区赛、选拔赛和决赛的级别见各国条目。本页另收 3 套补充卷（18 题）。同卷不同版本只计一次。
 
 ## 第 1 批 · 南美洲与墨西哥
 
@@ -53,8 +53,24 @@
 | 土耳其 | [TÜBİTAK 题库](https://bilimolimpiyatlari.tubitak.gov.tr/tr/gecmis-sinav-sorulari) · [官方高中数学 A 卷与答案](https://bilimolimpiyatlari.tubitak.gov.tr/files/khDllcT0OHUfpQtZkbUQRqcswNe3ncsMoFyT7jLP.pdf) | [全国科学奥赛数学第一阶段 A 卷，32 题](TR-TUBITAK-MATH-A-2026.tex)。按官方题解册录入全部选项，已用页图核对第 10 题的 $10^8$。 |
 | 南非 | [FEMSSISA 高中十年级原卷](https://saolympiads.co.za/wp-content/uploads/2026/10/FEMSSISA_Grade_10_Mathematics_Olympiads-2026.pdf) · [SA Olympiads 档案](https://saolympiads.co.za/past-papers/) | [FEMSSISA 十年级，20 题](../FEMSSISA_G10_study_draft.tex) · [十、十一年级来源核对](../../qa/FEMSSISA_round118_40question_source_QA.csv)。已登记第 17 题原印疑点及第 16 题重绘。SAMO 与 FEMSSISA 为不同赛事。 |
 
+## 补充赛卷
+
+| 批次 | 中文稿 | 题面底本 |
+|---|---|---|
+| 第 1 批 · 阿根廷 | [第 41 届 OIM 阿根廷代表队选拔，6 题](AR-OIM-SELECT-2026.tex)，8 月 12—13 日 | [OMA 选拔公告](https://www.oma.org.ar/news/news.html) · [OMA 论坛题档](https://www.omaforos.com.ar/archivo.php?id=9905) |
+| 第 1 批 · 阿根廷主办 | [第 41 届 OIM 国际正式赛，6 题](OIM-XLI-2026.tex)，9 月 9—10 日 | [OBM 题库所载葡萄牙语原卷](https://www.obm.org.br/content/uploads/2026/09/prova_ibero_2026.pdf) · [西班牙语题档](https://www.omaforos.com.ar/archivo.php?id=9946) · [官方日程](https://ibero2026.oma.org.ar/es/programa/) |
+| 第 3 批 · 韩国 | [第 39 届 KMO 最终试，6 题](KR-KMO-FINAL-2026.tex)，3 月 28—29 日 | [韩国数学会历年题库](https://www.kmo.or.kr/kmo/sub07.html) · [第一日](https://www.kms.or.kr/file/fileboard/3068357271_6070d09f_2026_KMOECB59CECA285EC8B9CED9798_day1.pdf) · [第二日](https://www.kms.or.kr/file/fileboard//3068357271_de79de06_2026_KMOECB59CECA285EC8B9CED9798_day2.pdf) |
+
+## 全国决赛原卷待收
+
+| 国家 | 已核实的比赛信息 | 题面核对进度 |
+|---|---|---|
+| 阿根廷 | [OMA 第 43 届全国赛](https://www.omacordoba.com.ar/)，11 月 16、17 日笔试 | 等赛后原卷。 |
+| 澳大利亚 | [AMT 的 AMO 决赛](https://amt.edu.au/amo)，9 月 1、2 日每天 4 题、4 小时 | [AMT 往届题库](https://amt.edu.au/department/past-papers)及决赛页面暂未查到当年整卷。 |
+| 印度尼西亚 | [全国 OSN 高中决赛日程](https://osn2026.umm.ac.id/)，9 月 16、17 日笔试。[官方补充规程](https://pusatprestasinasional.kemendikdasmen.go.id/uploads/lampiran/Adendum%20Panduan%20OSN%202026%20Jenjang%20DIKMEN.pdf)列明数学每天 4 道解答题、4 小时。 | 主办方赛程、[公开题库](https://pusatprestasinasional.kemendikdasmen.go.id/bank-soal-OSN)及已查到的第三方目录暂未提供可逐题对照的 2026 高中数学决赛整卷。 |
+
 ## 统计口径
 
-本轮补入阿根廷、韩国、印度尼西亚、澳大利亚四卷，共 50 题。两轮累计形成 10 份独立 TeX、116 个题位，其中俄罗斯 8 题复用旧混合稿，重新核源并按官方题号成卷。G20 目录按国家覆盖统计，国际项目严格认证按赛卷统计。除有明确许可的材料外，中文学习稿的公开再版许可仍待核实。
+六批主目录的 10 份独立 TeX 共 116 个题位，其中俄罗斯 8 题复用旧混合稿，重新核源并按官方题号成卷。另有 3 份补充 TeX、18 题，目录内合计 13 份独立 TeX、134 个题位。G20 目录按国家覆盖统计，国际项目严格认证按赛卷统计。除有明确许可的材料外，中文学习稿的公开再版许可仍待核实。
 
 阿根廷、韩国、印度尼西亚和澳大利亚四份 TeX 均经两遍 XeLaTeX 构建与 PDF 逐页检查。韩国 A 卷的 20 个答案、题 2 图和题 9 交点定义均据官方题纸核对。
