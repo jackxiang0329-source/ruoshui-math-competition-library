@@ -91,7 +91,7 @@ def check_files_and_stage4_ledger():
   fig=(ROOT/"league-tex/diagrams"/(q+".tex")).read_text(encoding="utf8")
   assert "\\begin{tikzpicture}" in fig and "\\end{tikzpicture}" in fig
   assert "Independent" in fig or "independent" in fig or "Auxiliary" in fig
- with (ROOT/"data/tikz-stage04-2005-2012.csv").open(encoding="utf8") as f:rows=list(csv.DictReader(f))
+ with (ROOT/"data/tikz-period-audit.csv").open(encoding="utf8") as f:rows=[row for row in csv.DictReader(f) if row["stage"] == "4"]
  assert len(rows)==25 and {x["question_id"] for x in rows}==set(AUX+PRINTED)
  assert all(x["final_approved"]=="no" and x["whole_book_pdf"]=="no" for x in rows)
  with (ROOT/"data/tikz-six-chronological-stages.csv").open(encoding="utf8") as f:stages=list(csv.DictReader(f))

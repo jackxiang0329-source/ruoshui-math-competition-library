@@ -11,9 +11,9 @@ import re
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-manifest=ROOT/"data/geometry-figures-stage1.csv"
+manifest=ROOT/"data/geometry-figures.csv"
 with manifest.open(encoding="utf-8",newline="") as f:
-    rows=list(csv.DictReader(f))
+    rows=[row for row in csv.DictReader(f) if row["stage"] == "1"]
 ids=[r["problem_id"] for r in rows]
 expected=("1981-09","1981-11","1982-10","1982-11","1984-14","1986-12",
           "1988-10","1989-16","1990-15","1991-14","1994-09","1995-08",

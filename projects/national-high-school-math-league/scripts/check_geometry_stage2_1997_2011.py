@@ -37,8 +37,8 @@ def cross3(a, b):
             a[2]*b[0]-a[0]*b[2],
             a[0]*b[1]-a[1]*b[0])
 
-with (ROOT/"data/geometry-figures-stage2.csv").open(encoding="utf8", newline="") as f:
-    rows = list(csv.DictReader(f))
+with (ROOT/"data/geometry-figures.csv").open(encoding="utf8", newline="") as f:
+    rows = [row for row in csv.DictReader(f) if row["stage"] == "2"]
 ids = [r["problem_id"] for r in rows]
 assert sorted(ids) == sorted(EXPECTED)
 assert len(ids) == len(set(ids)) == 25

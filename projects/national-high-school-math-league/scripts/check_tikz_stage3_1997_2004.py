@@ -53,8 +53,8 @@ def check_1997_to_2004_links_and_ledger():
  for q in ADDED:
   s=(R/"league-tex/diagrams"/(q+".tex")).read_text(encoding="utf8")
   assert "\\begin{tikzpicture}" in s and "\\end{tikzpicture}" in s
- with (R/"data/tikz-stage03-1997-2004.csv").open(encoding="utf8",newline="") as f:
-  rows=list(csv.DictReader(f))
+ with (R/"data/tikz-period-audit.csv").open(encoding="utf8",newline="") as f:
+  rows=[row for row in csv.DictReader(f) if row["stage"] == "3"]
  assert len(rows)==22 and {x["question_id"] for x in rows}==ORIGINAL|ADDED
  assert all(x["final_approved"]=="no" and x["whole_book_pdf"]=="no" for x in rows)
  with (R/"data/tikz-six-chronological-stages.csv").open(encoding="utf8",newline="") as f:

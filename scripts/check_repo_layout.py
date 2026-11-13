@@ -28,16 +28,15 @@ require_files(LEAGUE, [
     "league-tex/style.tex", "league-tex/frontmatter/questions-cover.tex",
     "league-tex/frontmatter/questions-preface.tex",
     "data/question-only-index.csv", "data/sources.csv",
+    "data/full-audit-items.csv", "data/geometry-figures.csv", "data/tikz-period-audit.csv",
     "qa/full-audit-12-rounds.md", "qa/full-audit-rounds-1981-2026.md",
     "qa/questions-only-batches.md", "qa/tikz-chronological-stages.md",
     "scripts/build.sh", "scripts/build_questions_only.sh",
 ])
 require_files(CMO, ["README.md", "build.sh"])
 require_files(INTERNATIONAL, [
-    "README.md", "CATALOG.md",
-    "tracking/round122_50sets_progress.csv",
-    "tracking/round131_50sets_progress.csv",
-    "tracking/round135_50sets_progress_BWM_audit.csv",
+    "README.md", "qa/reports.md", "qa/source-and-rights.md",
+    "tracking/progress.csv", "tracking/progress-history.csv",
 ])
 for old_path in ["main.tex", "main-questions.tex", "tex", "cmo", "international-2026"]:
     require(not (ROOT / old_path).exists(), f"Old project path still exists: {old_path}")

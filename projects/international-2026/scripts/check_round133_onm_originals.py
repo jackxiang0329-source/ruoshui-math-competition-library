@@ -5,7 +5,7 @@ from pathlib import Path
 import csv
 
 R=Path(__file__).resolve().parents[1]
-D=R/"working"/"Romania_ONM_2026"
+D=R/"working"
 src={
  "XI":(D/"ONM2026_G11_study_draft.tex").read_text(encoding="utf-8"),
  "XII":(D/"ONM2026_G12_study_draft.tex").read_text(encoding="utf-8"),

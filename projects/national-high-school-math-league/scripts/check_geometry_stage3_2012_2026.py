@@ -6,9 +6,9 @@ ROOT=Path(__file__).resolve().parents[1]
 def csv_rows(p):
     with (ROOT/p).open(encoding='utf8',newline='') as f:
         return list(csv.DictReader(f))
-stages=[csv_rows(f'data/geometry-figures-stage{i}.csv') for i in (1,2,3)]
+rows=csv_rows('data/geometry-figures.csv')
+stages=[[row for row in rows if row['stage']==i] for i in ('1','2','3')]
 assert [len(s) for s in stages]==[17,25,39]
-rows=[item for stage in stages for item in stage]
 ids=[r['problem_id'] for r in rows]
 assert len(set(ids))==len(ids)==81
 assert len({r['diagram'] for r in rows})==80

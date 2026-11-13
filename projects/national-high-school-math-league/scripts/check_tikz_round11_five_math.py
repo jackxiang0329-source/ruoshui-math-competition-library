@@ -67,8 +67,9 @@ def check_repo_links():
  ids={"2021-B12":"2021-B","2022-A12":"2022-A","2022-A1-13":"2022-A1","2022-B12":"2022-B","2023-A12":"2023-A"}
  for q,year in ids.items():
   t=(R/"league-tex/questions"/f"{year}.tex").read_text(encoding="utf-8")
-  d=(R/"league-tex/diagrams"/f"{q}.tex").read_text(encoding="utf-8")
-  assert f"\\begin{{rsproblem}}{{{q}}}" in t and f"\\input{{league-tex/diagrams/{q}.tex}}" in t
+  diagram = "2022-AB12-circle.tex" if q in {"2022-A12", "2022-B12"} else f"{q}.tex"
+  d=(R/"league-tex/diagrams"/diagram).read_text(encoding="utf-8")
+  assert f"\\begin{{rsproblem}}{{{q}}}" in t and f"\\input{{league-tex/diagrams/{diagram}}}" in t
   assert "\\begin{tikzpicture}" in d and "\\end{tikzpicture}" in d
  with (R/"data/tikz-qa-ledger.csv").open(encoding="utf8") as f:rows=list(csv.DictReader(f))
  ids=[x["question_id"] for x in rows]

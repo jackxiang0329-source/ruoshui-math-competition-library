@@ -89,8 +89,8 @@ def check_repository_wiring_and_provenance():
  assert len(stages)==6 and sum(int(x["registered_items"]) for x in stages)==911
  assert stages[5]["new_tikz_this_stage"]=="14"
  assert stages[5]["final_approved"]=="no" and stages[5]["whole_book_xelatex"]=="no"
- with (R/"data/tikz-stage06-2021-2026.csv").open(encoding="utf8",newline="") as f:
-  rows=list(csv.DictReader(f))
+ with (R/"data/tikz-period-audit.csv").open(encoding="utf8",newline="") as f:
+  rows=[row for row in csv.DictReader(f) if row["stage"] == "6"]
  assert len(rows)==36 and len({x["question_id"] for x in rows})==36
  assert all(x["final_approved"]=="no" and x["whole_book_pdf"]=="no" for x in rows)
 if __name__=="__main__":

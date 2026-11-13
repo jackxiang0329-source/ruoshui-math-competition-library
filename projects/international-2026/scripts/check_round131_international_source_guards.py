@@ -12,7 +12,7 @@ def must(cond, why):
     if not cond:
         raise AssertionError(why)
 
-g10 = read("working/FEMSSISA_2026/FEMSSISA_G10_study_draft.tex")
+g10 = read("working/FEMSSISA_G10_study_draft.tex")
 g11 = read("working/library-restored/2026_FEMSSISA_G11_20q_draft.tex")
 q2 = read("working/TFJM2026_V2/sources/Q2.tex")
 q3 = read("working/TFJM2026_V2/sources/Q3.tex")
@@ -22,7 +22,7 @@ q6 = read("working/TFJM2026_V2/sources/Q6.tex")
 q7 = read("working/TFJM2026_V2/sources/Q7.tex")
 tf = "qa/TFJM_round119_65_leaves_QA.csv"
 fem = "qa/FEMSSISA_round118_40question_source_QA.csv"
-ledger = "tracking/round131_50sets_progress.csv"
+ledger = "tracking/progress-history.csv"
 
 # The original bug: a TeX comment line contained the *literal* characters "\n"
 # and swallowed the two intended drawing commands on that same physical line.
@@ -63,7 +63,7 @@ with (R/tf).open(encoding="utf-8-sig",newline="") as f:
 with (R/fem).open(encoding="utf-8-sig",newline="") as f:
     south = list(csv.DictReader(f))
 with (R/ledger).open(encoding="utf-8-sig",newline="") as f:
-    progress = list(csv.DictReader(f))
+    progress = [row for row in csv.DictReader(f) if row["snapshot"] == "131"]
 must(len(prior) == 65, "TFJM 65 historic leaf question identifiers altered")
 must(len(south) == 40, "FEM 40 historic question positions altered")
 must(len(progress) == 50, "50 target slots altered")

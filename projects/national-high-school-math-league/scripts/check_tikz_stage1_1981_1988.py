@@ -66,8 +66,8 @@ def check_repository_stage1_figure_coverage():
  assert len(ids)==110 and len(ids)==len(set(ids))
  # The original ten printed figures remain the historic snapshot. New supplemental
  # figures are registered separately and must not change the original-source count.
- with (ROOT/'data/geometry-figures-stage1.csv').open(encoding='utf8',newline='') as f:
-  supplemental={x['problem_id'] for x in csv.DictReader(f) if int(x['year'])<=1988}
+ with (ROOT/'data/geometry-figures.csv').open(encoding='utf8',newline='') as f:
+  supplemental={x['problem_id'] for x in csv.DictReader(f) if x['stage']=='1' and int(x['year'])<=1988}
  original={p for subset in FIG_IDS.values() for p in subset}
  assert set(figures)==original|supplemental,sorted(figures)
  with (ROOT/'data/tikz-six-chronological-stages.csv').open(encoding='utf8',newline='') as f:
@@ -76,8 +76,8 @@ def check_repository_stage1_figure_coverage():
  assert stages[0]['figure_source_presence']=='10/10'
  assert stages[0]['original_image_reopened']=='10/10'
  assert stages[0]['whole_book_xelatex']=='no' and stages[0]['final_approved']=='no'
- with (ROOT/'data/tikz-stage01-1981-1988.csv').open(encoding='utf8',newline='') as f:
-  figs=list(csv.DictReader(f))
+ with (ROOT/'data/tikz-period-audit.csv').open(encoding='utf8',newline='') as f:
+  figs=[row for row in csv.DictReader(f) if row['stage']=='1']
  assert len(figs)==10 and {f['question_id'] for f in figs}==original
  assert all(f['figure_present']=='yes' and f['final_approved']=='no' for f in figs)
  tex=(ROOT/'league-tex/questions/1984.tex').read_text(encoding='utf8')

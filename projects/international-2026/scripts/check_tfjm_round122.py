@@ -9,7 +9,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 Q2 = (ROOT / "working/TFJM2026_V2/sources/Q2.tex").read_text(encoding="utf-8")
 Q5 = (ROOT / "working/TFJM2026_V2/sources/Q5.tex").read_text(encoding="utf-8")
-P = ROOT / "tracking/round122_50sets_progress.csv"
+P = ROOT / "tracking/progress-history.csv"
 
 def require(test, message):
     if not test:
@@ -58,7 +58,7 @@ for a,b,target in ((b0,b1,l1),(b1,b2,l1),(b2,top,l1),(o0,o1,l2),(o1,top,l2)):
     require(b[1]>a[1], "Q5 route not strictly increasing in height")
 
 with P.open(encoding="utf-8",newline="") as stream:
-    records=list(csv.DictReader(stream))
+    records = [row for row in csv.DictReader(stream) if row["snapshot"] == "122"]
 require(len(records)==50, f"Expected 50 tracker targets, found {len(records)}")
 require(len(set(x["target_slot"] for x in records))==50, "Duplicated tracker slots")
 strict=[r for r in records if r["strict_final"].startswith("YES")]

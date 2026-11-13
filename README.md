@@ -4,9 +4,9 @@
 
 | 项目 | 主入口 | 更多资料 |
 |---|---|---|
-| 全国高中数学联赛（1981—2026） | [项目说明](projects/national-high-school-math-league/README.md) · [纯试题合订本](projects/national-high-school-math-league/main-questions.tex) | [分年试题](projects/national-high-school-math-league/league-tex/questions/) · [图形](projects/national-high-school-math-league/league-tex/diagrams/) · [六编划分依据](projects/national-high-school-math-league/docs/highschool-competition-periodization.md) · [部分解析](projects/national-high-school-math-league/main.tex) |
+| 全国高中数学联赛（1981—2026） | [项目说明](projects/national-high-school-math-league/README.md) · [纯试题合订本](projects/national-high-school-math-league/main-questions.tex) | [分年试题](projects/national-high-school-math-league/league-tex/questions/) · [图形](projects/national-high-school-math-league/league-tex/diagrams/) · [六编划分依据](projects/national-high-school-math-league/README.md#periodization) · [部分解析](projects/national-high-school-math-league/main.tex) |
 | 中国数学奥林匹克（CMO） | [项目说明](projects/cmo/README.md) | [独立题册源码](projects/cmo/) |
-| 2026 全球高中数学竞赛 | [项目说明](projects/international-2026/README.md) | [严格认证目录](projects/international-2026/CATALOG.md) · [认证稿](projects/international-2026/certified/) · [待核稿](projects/international-2026/working/) |
+| 2026 全球高中数学竞赛 | [项目说明](projects/international-2026/README.md) | [严格认证目录](projects/international-2026/README.md#contest-catalog) · [认证稿](projects/international-2026/certified/) · [待核稿](projects/international-2026/working/) |
 
 ## 构建与检查
 
@@ -23,5 +23,5 @@ bash projects/cmo/build.sh
 
 ## 历史记录
 
-- [原 README 完整流水日志（2026-11-12 存档）](docs/history/README-archive-2026-11-12.md)
-- [2026-11-12 仓库整理记录](docs/REORGANIZATION-2026-11-12.md)
+- [原 README 完整流水日志（2026-11-12 存档）](docs/history.md#league-work-log)
+- [2026-11-12 仓库整理记录](docs/history.md#reorganization-2026-11-12)

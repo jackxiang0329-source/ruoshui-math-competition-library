@@ -8,6 +8,9 @@
 - [阶段4](#stage-4)
 - [阶段5](#stage-5)
 - [阶段6](#stage-6)
+- [R7／R8 六幅历史图](#tikz-historical-r7-r8) · [解析构图](#tikz-analytic-pair-round)
+- [R9／R10 精确构图](#tikz-exact-batch) · [来源风险](#tikz-pending-rounds)
+- [R11 五幅缺图](#tikz-round11-five) · [S2 原扫描回查](#tikz-s2-reopened-math)
 
 ---
 
@@ -31,7 +34,7 @@
 
 ## 六批状态与原则
 
-本批**图形存在性与本印次原图结构检查已覆盖10/10**；但1984-02印次疑点尚未关闭，整书PDF/版权与跨版本终审未通过，故只称“第一阶段原图与缺图覆盖完成，终审待办”。后续依次：2/6 1989—1996；3/6 1997—2004；4/6 2005—2012；5/6 2013—2020；6/6 2021—2026。每批先数历史源图与已画图，只有确定的缺图/错图才实际修改TeX并记新增/修正，不能将重看与QA-only反复算成新图。真实逐页记录data/tikz-stage01-1981-1988.csv与六批主断点data/tikz-six-chronological-stages.csv。
+本批**图形存在性与本印次原图结构检查已覆盖10/10**；但1984-02印次疑点尚未关闭，整书PDF/版权与跨版本终审未通过，故只称“第一阶段原图与缺图覆盖完成，终审待办”。后续依次：2/6 1989—1996；3/6 1997—2004；4/6 2005—2012；5/6 2013—2020；6/6 2021—2026。每批先数历史源图与已画图，只有确定的缺图/错图才实际修改TeX并记新增/修正，不能将重看与QA-only反复算成新图。真实逐页记录data/tikz-period-audit.csv与六批主断点data/tikz-six-chronological-stages.csv。
 
 
 ---
@@ -57,7 +60,7 @@
 
 全部新图为**附加数学示意**，源印该题原本无图，显式标注来源；保留原卷十图正确的独立基线。数学四组独立检查本地真正PASS，临时ctexart合并XeLaTeX退出码0，得到4页PDF并全部渲染目检；未运行整个书籍的XeLaTeX。此批实绩：原卷带图覆盖10/10，新增辅助图4、确证旧图错误修复0，正式终审0。
 
-本次同步data/tikz-stage02-1989-1996.csv与六阶段主CSV，S1原文件不上传，原版图跨印本和许可仍有风险，第三阶段应继续1997—2004，不得反复从1981重启。
+本次同步data/tikz-period-audit.csv与六阶段主CSV，S1原文件不上传，原版图跨印本和许可仍有风险，第三阶段应继续1997—2004，不得反复从1981重启。
 
 ---
 
@@ -196,3 +199,123 @@
 
 **六批逐年首次TikZ增量巡查至此均实际提交到仓库，但原印与出版终审尚未完成。后续应按明确未结清单做真实错误纠正与整册QA，而非回到第一批重复审已有74图或把QA-only当图修复。**
 
+<a id="tikz-historical-r7-r8"></a>
+
+## R7／R8 六幅历史图
+
+2026-11-12 R7/R8 六幅历史 TikZ 新增专项
+全部独立数学构造，未取得本轮 S2 原扫描原图外观复核，不代表整册PDF或来源许可最终批准。
+
+- 2005-10：3D坐标C=(0,0,0)、A=(sqrt(2),0,0)、B=(1/sqrt(2),1/sqrt(2),0)、D=(sqrt(2),0,1)。ABC平面面积1/2，高1，体积1/6；角ACB=45°，AD=1、BC=1、AC/sqrt(2)=1，三项和3。TikZ为上述构型的二维仿射投影。
+- 2005-16：A=(0,0)、B=(5,0)、C=(0,3)，原外接圆圆心(5/2,3/2)、半径sqrt(34)/2。D=(3,0)，切线l与A为圆心、半径3的圆交E=(9/sqrt(34),-15/sqrt(34))和F=(-9/sqrt(34),15/sqrt(34))。三角形内心I=(15/(8+sqrt(34)),同纵坐标)，A旁心J=(15/(8-sqrt(34)),同纵坐标)分别与DF、DE共线。
+- 2007-16：A=(-1,4)、B=(-3,0)、C=(3,0)、D=(-1,0)，垂心P=(-1,2)位于AD内；E=(0,3)和F=(-9/5,12/5)分别为P到AC和AB垂足。BDF与CDE外心分别O1=(-2,1)、O2=(1,1)，两外心与E/F的圆周共点行列式严格为0。只绘示例，不证明命题充要性。
+- 2010-12：A=(0,4),B=(-3,0),C=(3,0),外心O=(0,7/8)，K=(-1/2,0)非BC中点，D=(-11/20,-2/5)在AK的K外延长线上；M=(-231/65,-48/65)=CD∩AB，N=(165/43,-48/43)=BD∩AC。本例不预设题中OK垂直MN的附加前提。
+- 2011-12：单位圆A=(1,0)、B=(1/2,sqrt(3)/2)、C=(-1,0)、D=(1/2,-sqrt(3)/2)，对角线中点P=(0,0)、Q=(1/2,0)，从而两组角均关于对应轴对称。
+- 2012-12：A=(0,0)、B=(6,8)、C=(-3,4)构成锐角三角形且AB=10>AC=5，M=(12/5,32/5)、N=(-12/7,32/7)均在BC内部。AM、AN射线关于角平分线对称，外心O1=(25/12,75/16)、O2=(146/105,219/70)，两外心是A起同一直线上的584/875倍关系。
+
+本批恢复图形可编辑性，但不更改911唯一题号、来源首核899/911、最终批准0。
+
+新增纯Python独立数学回归脚本 scripts/check_tikz_historical_r7_r8_math.py 并接入 GitHub Actions；脚本仅防止独立示例坐标/关联源码回退，运行器故障或源卷未重开时不得宣称CI、原图或全书验收通过。
+
+<a id="tikz-analytic-pair-round"></a>
+
+## R7／R8 解析构图与 2022 A2-13
+
+2026-11-12 R7/R8 two new analytic TikZ repairs and anti-repeat evidence
+
+This round creates two previously absent figures. These are independent exact mathematical constructions, not claimed to duplicate the original S2 print image.
+
+- 2005-04 (S2 p.57): Take the unit cube [0,1]^3 with A=(0,0,0), B=(1,0,0), C=(1,1,0), D=(0,1,0) and corresponding primed top vertices. Any plane perpendicular to AC is x+y=c. To intersect every cube face, one must have c>=1 (on x=1/y=1 faces) and c<=1 (on x=0/y=0 faces), hence c=1. Its polygon is B-D-D'-B', a rectangle with side lengths sqrt(2) and 1. This gives the mathematical exact drawable section, not a new source condition.
+- 2009-12 (S2 pp.126-127): On the unit circumcircle choose polar angles A=110°, B=210°, C=330°, M=270° (BC arc midpoint), N=40° (AC arc midpoint), Q=140° (AB arc excluding C). The acute triangle has angles 60°<70°, 70°, 50°. Define v=N−M, P=C−2(C·v)v/(v·v); define I by side-length-weighted coordinates, w=I−P, T=P−2(P·w)w/(w·w). Let I1 and I2 be the standard incenters of AQC and QCB. The Python guard independently verifies all circle/parallel/incenter conditions, MP·MT=NP·NT and the exact cyclic determinant Q,I1,I2,T=0 within numerical tolerance. The drawing itself computes coordinates analytically via PGF math rather than tracing freehand.
+
+Local standalone XeLaTeX compiled the two exact TikZ pictures together to a two-page PDF (exit 0); both pages were rendered and visually checked. This is not the whole-book PDF, and does not substitute source-image review. The original 391-page S2 source PDF was not reopened in this round.
+
+See data/tikz-qa-ledger.csv for the new explicit distinction between mathematically constructed and source-image/full-book/final approved. No original scans or answers were uploaded. Historical identifiers and source first-pass counts are unchanged; final approved stays zero.
+
+## 同日追加2022-A2-13
+
+在原两页局部合并测试之外，另对2022-A2-13作一页独立XeLaTeX成功编译和图页目视检查；解析圆周点角度0,100,180,200,260度满足全部等弦条件，反射及共圆条件通过数值交叉验证，原卷高清对照仍待。净新增1幅、累计台账22幅；终审数不变。
+
+<a id="tikz-exact-batch"></a>
+
+## R9／R10 精确构图
+
+2026-11-12 R9/R10 五幅精确 TikZ 专项批修
+
+本轮直接修改原有试题 TeX，并将五幅数学精确的可编辑 TikZ 分离到 league-tex/diagrams。五幅局部合并 XeLaTeX 实测 exit=0、输出5页PDF并目视检查，非整册终验。本轮未重新取得 S2 原扫描，所以以下均为严格满足题设条件的独立数学示意，而非原卷原图逐像素复制。
+
+|题号|准确构造及数学约束|未关闭风险|
+|---|---|---|
+|2016-11|p=16/15、P=(3/5,8/5)、Q=(-3/5,0)，圆心 P+u(-8,3)，u=(3±√73)/40；满足抛物线方程、切线PQ、PQ=2、两圆切OP和x轴|S2第223页原图与整册PDF|
+|2018-B11|a=3,b=2，P=(12/5,6/5)、Q=(9√10/10,√10/5)、R=(-3/√10,6/√10)；OQ∥AP、M为AP中点、R在OM射线且OQ²+OR²=BC²|S2第276页原图与整册PDF|
+|2018-B13|A=(0,6)、B=(-3,0)、C=(3,0)、D=(3/5,24/5)、E=(15,0)、F=(3/2,9/2)；AD/DC=BC/(2CE)=1/4，F在DE和直径AB圆上，B,C,D,F共圆|S2第277页原图与整册PDF|
+|2019-A07|单位立方体截面平面x−y−tz=0，t=(3−√3)/2，K=(t,0,1)、L=(1,1−t,1)，体积比1:3、EK/KF=√3|S2第284页透视外观与整册PDF|
+|2020-B12|A,B,C,D,E依次为0°、45°、90°、135°、180°圆周点，Q取BE中点，P=AD∩CQ；三段两弧等长、P在线段AD和CQ上、∠PAQ=∠PEQ|S2第329页原图与整册PDF|
+
+各题原有文字、题号、来源首核计数不更改；所有源图外观、许可、独立版次和整册 XeLaTeX 仍待终审。检查脚本 scripts/check_tikz_geometry_batch_20261112.py 防止今后同题反复误改，自动构图数值检查不能替代原书视觉首核。全库911个唯一题号、历史734项、原来源首核899/911、最终批准0均不变。
+
+## 同日追加2幅（共7幅）
+
+- 2017-A12：A=(0,4),B=(-3,0),C=(3,0),I=(0,3/2)，三圆交点P=(-60/13,27/13)、Q=(-3/2,9/2)，IP与BQ交点R=(-12/5,9/5)，严格验证BR·CR=0。第三圆心(-9/4,9/4)，半径3√10/4，确实经过B、I、P、Q中的B/I及对应交点；圆心半径均按精确条件绘出。S2第238页原图视觉终审仍待完成。
+- 2020-A12：A=(-3,0),B=(0,4),C=(3,0)，内心I=(0,3/2)，M=(0,11/4)，P=(3/2,0)，H=(-5/8,17/8)，劣弧AB中点Q=(-5/2,11/4)，严格验证PIH共线、MH⊥PH、BH⊥QH及Q在外接圆。S2第311页原图视觉终审仍待完成。
+
+两幅采用独立合并XeLaTeX生成2页并实际查看；新图不修改题目条件，不增加来源首核，不改最终批准数。
+
+第二批追加2014-13、2015-14、2017-B14、2018-A13、2019-A12、2019-B14六份独立TikZ；2019-B14此前曾误报数学反例，2026-11-12已证明原题四点共圆并修复回归脚本。详见tikz-pending-rounds-2026-11-12.md。
+
+<a id="tikz-pending-rounds"></a>
+
+## R9／R10 构图与来源风险
+
+2026-11-12 R9/R10 六题集中构图与来源风险
+
+新增六个独立可编辑TikZ：2014-13、2015-14、2017-B14、2018-A13、2019-A12、2019-B14。
+原S2扫描本轮未重新取得；不得把示意图误作原卷外观认证，也没有本轮全册XeLaTeX完成证据。
+2014-13：取A=(1,4),B=(-3,0),C=(3,0)，外心(0,1)，切线长度均为6，M,N交点验证AM=AN。
+2015-14：圆O圆心(0,7/8)、半径25/8；圆Omega圆心(15/16,-3/8)、半径15sqrt(5)/16；图中D=(15/8,3/2),E=(-33/37,24/37),F=(-15/11,24/11)均由题设求得。
+2017-B14：圆O圆心(0,7/8)，D=(0,-9/4)为BC对应弧中点，P/Q/X/Y/T都是有理直线交点，AT通过XY中点。
+2018-A13：取A=(-1,4),B=(-3,0),C=(3,0)，由内心和垂足构造F, N；N在EF内部且NB垂直AB；不强行使附加前提BN=EM成立。
+2019-A12：取A=(0,0),B=(3,4),C=(-6,8),M=(-3/2,6),P=(0,8/3)，ABP/ACP圆心分别(43/18,4/3)、(-59/9,4/3)，与MP第二交点分别D=(867/481,-644/481),E=(-582/481,2576/481)。不强行使附加前提DE=MP成立。
+**2019-B14数学误报已纠正（2026-11-12）**：原S2物理第301页题干与现TeX一致，原先的点A=(0,0)、B=(1,0)、C=(3,0)、D=(5,0)、E=(9,0)、P=(3,3)，K=B+t(P−B)，t=(6√3−2)/13，L=D+(10/13)(P−D)，**实际上满足同一圆 x²+y²−9x+6y=0**。过去“非共圆反例”比较了 x(x−9)+y² 在K、L两点的值，却忘记圆的一次项6y；数值不同完全不构成反例。已新增严格通用证明 league-tex/proofs/2019-B14-cyclicity.tex 及七组参数自动数学回归，原卷命题成立。整册PDF/版权许可仍非最终批准。
+
+保持911道题号、899/911来源首核、0终审。图形数增加不等于源图/许可/全册PDF验收。
+
+本轮六题独立 Python 数学约束已经在构图时分别验证，仓库新增 check_tikz_new_six_math.py 并接入 GitHub Actions；CI 在运行器恢复前不能声称通过。2019-B14 的旧反例已经被证伪，严格通用共圆证明和数学回归已补入仓库；原文不需擅改，整册/版权终审仍待完成。
+
+同日下一批继续加入R7/R8六道题的数学独立TikZ；参见tikz-historical-r7-r8-2026-11-12.md，不增加来源首核与最终批准数。
+
+<a id="tikz-round11-five"></a>
+
+## R11 五幅缺图
+
+2026-11-12 R11 五幅缺图净新增与数学质检
+
+本轮**净新增5幅独立可编辑TikZ**，文件均位于tex/diagrams/，已真正接入相应题目。没有给此前25幅旧图重复计数；累计30个不同题号独立图。该计数是“独立构图数”而不是“终审合格数”。
+
+- 2021-B12：实看用户Library的S2原扫描物理376页。取直角等腰三角形A=(0,3)、B=(-3,0)、C=(3,0)，内心I=(0,3(√2−1))，垂足P=(3/√2−3,3/√2)、Q=(3−3/√2,3/√2)。与外接圆交X=(-3/√2,3/√2)、Y=(3/√2,3/√2)，严格验证P在X和Q之间、B/I/P/X以及C/I/Q/Y分别共圆。本图用一组满足附加条件的特殊构型展示，不替代对任意三角形的证明。
+- 2022-A12：取A=(-1,0)、B=(4/5,3/5)、C=(1,0)、D=(3/5,-4/5)，O=(0,0)、P=(3/4,1/4)、X=(2/5,1/5)、Y=(-3/10,1/10)。A/B/C/D在以AC为直径单位圆上，P在BD内，X/Y在AP内。逐项验证∠APB=2∠CPD、∠AXB=2∠ADB、∠AYD=2∠ABD及BD=2XY=√2。2022 A原卷图此轮未再次高清打开，故只宣称条件独立构图。
+- 2022-B12：使用与2022-A12相同的有理数构型，满足A/B/C/D按圆周顺序、AC为直径、P在BD、∠APC=∠BPC、A/O/X/B及A/Y/O/D两组共圆、BD=2XY；该题另独立接入league-tex/diagrams/2022-AB12-circle.tex，题目原卷高清外观仍待二校。
+- 2022-A1-13：取锐角三角形A=(2,5)、B=(0,0)、C=(6,0)，垂心H=(2,8/5)，两垂足D=(150/41,120/41)、E=(24/29,60/29)，M=(3,0)，P=(1,0)，Q=E+(D−E)/6，k=6/|DE|，R=P+k/(k+1)(Q−P)。由三角形AHR的两条高线求L后，逐项验证BP/EQ=CP/DQ=PR/QR及QM经过RL中点。图为独立题设构造，不是官方图像摹写。
+- 2023-A12：重新打开[2023 A卷加试原卷PDF第一页](https://cdn.gaokzx.com/zixunzhan/202403/d45d7e38-0084-4dcb-a7ba-3e6b4e1077c5.pdf)并目视核对拓扑。取大半圆直径A=(-1,0)、B=(1,0)，T=(0,1)、P=(3/5,4/5)，小圆心O=(-1/4,1/4)、半径√10/4，C=(2/5,7/10)、D=(2/5,-1/5)，K=(3/4,1/4)。C在AP段内、CD⊥AB、K为CDP外心且T/D/P/K共圆；原卷全题动态性不能仅凭单个构图替代严格证明。
+
+**已真实测试**：合并ctexart TikZ，XeLaTeX退出码0，生成5页并渲染查看五幅图；独立数值数学回归4组PASS，内含5题，直接运行脚本不等于整册构建或官方图片终审。2021B的S2物理376页和2023A官方PDF第一页已重新目视查看；2022三道题原卷图本轮未重新高清打开，保持source image reopening为no。无题号新增、原印题干条件无改、来源首核总计与最终批准数不因新图而更改。全部五道原图跨版/许可/整册PDF/最终批准继续待办。
+
+<a id="tikz-s2-reopened-math"></a>
+
+## S2 原扫描回查
+
+2026-11-12 S2原扫描回查：3幅净新增、1幅反向纠错、1项2019-B14旧共圆误判纠正
+
+本轮真实从Library原件《2003-2022年全国高中数学联赛.pdf》（391物理页）重新读取并目视检查物理页59、78、105、197、211、254、263、301、353，共9页。未上传扫描件至GitHub。
+
+1. **2006-16，S2第78页**：以椭圆x^2/2+y^2=1、焦点B0=(1,0),B1=(-1,0)、A=(0,3)构造。C0=(t,3-3t),C1=(-t,3-3t)，t=(18-2sqrt5)/19。P0在AB0的B0外延长线取A+7/5(B0−A)；依四段圆弧与延长线精确计算Q0、P1、Q1和P0'。数学回归确认P0'=P0、四点P0,Q0,Q1,P1共圆；各弧端点与圆心半径关系通过。TikZ保留12位小数渲染坐标、独立脚本精确公式校验。
+2. **2008-16，S2第105页**：取外接圆x²+y²=9，A=(0,3)、B=(0,-3)、C=(3,0)、D=(3,3)、E=(-3sqrt3/2,-3/2)、P=(2,1)为图示位置。DA与DC均为切线，AC=3sqrt2仅为绘图尺度，对应题设AC=sqrt2应缩放为1/sqrt3。比例AE/AB=sqrt3/2、BC/EC=sqrt3−1、角ECB=1/2角ECA全精确满足。此例P为可视化示意点，不暗示最优点。
+3. **2017-B14，S2第254页纠错**：旧独立图错将D放在下方较短弧BC的中点，原卷D在上方弧。保持A=(7/8,31/8)、B=(-3,0)、C=(3,0)，现更正D=(0,4)、P=(-100/23,744/161)、Q=(4,24/7)、X=(3333/1927,4464/1927)、Y=(-1317/1927,4464/1927)、T=(72/193,2232/1351)。所有切线、交线、AT平分XY均重新求解。不是旧图简单换位置。
+4. **2021-A1-12，S2第353页**：选A=(0,12),B=(-9,0),C=(5,0)、X=(-9/10,24/5)、Y=(-39/50,144/25)，计算P=(-171/775,4032/775)、Q=(-65493/146120,-66051/36530)。三角形ABP? 题中外接圆为BPY和CPX，双圆的中心半径与A,P,Q共线均独立验证。TikZ的圆心半径取12位小数规避PGF超大整数表达式，严格原坐标留于注释及测试代码。
+5. **2019-B14，S2第301页数学误判纠正**：原扫描的KC/LC角平分线条件与TeX一致。此前“不共圆反例”采用了错误的圆判据：仅比较x²+y²−9x的值，而K、L纵坐标不等；两点均严格满足x²+y²−9x+6y=0。现已补全角平分线定理推导的普遍性证明tex/proofs/2019-B14-cyclicity.tex；原印数学命题无错误，仍需整册编译/许可终审。
+
+已对照S2第59、197、211、263页其余4幅老图的主要点序和相关原始题面；仅记录本轮原页已重读，不声称其所有细节已达最终终审。
+
+**验证**：4幅TikZ在临时测试工程中合并XeLaTeX实际exit=0，形成4页A4 PDF并渲染检查；新数学防回归5组在本轮本地执行通过；这不是GitHub Actions或整册PDF。原题文本、source first pass、911题号、历史734题及最终批准0保持不变，任何来源许可/跨版二校未由本轮完成。
+
+二次精确化：2008-16绘图半径由3统一缩为1，AC由3sqrt(2)严格对应原题sqrt(2)，将TikZ视觉scale从0.75调为2.25保持印刷版面大小。数学5组本地回归重新运行通过，4页合并XeLaTeX再次exit=0。此举不改变数学相似形状，但消除了数值长度误解。

@@ -49,7 +49,7 @@ def check_source_coverage_and_ledger():
   txt=(R/"league-tex/diagrams"/f"{id}.tex").read_text(encoding="utf8")
   assert any(s in txt for s in ("not printed", "original S1", "no printed graphic"))
   assert "\\begin{tikzpicture}" in txt and "\\end{tikzpicture}" in txt
- with (R/"data/tikz-stage02-1989-1996.csv").open(encoding="utf8",newline="") as f:d=list(csv.DictReader(f))
+ with (R/"data/tikz-period-audit.csv").open(encoding="utf8",newline="") as f:d=[row for row in csv.DictReader(f) if row["stage"] == "2"]
  assert len(d)==14 and {r["question_id"] for r in d}==ORIGINAL|AUXILIARY
  assert all(r["final_approved"]=="no" and r["full_book_xelatex"]=="no" for r in d)
  with (R/"data/tikz-six-chronological-stages.csv").open(encoding="utf8",newline="") as f:

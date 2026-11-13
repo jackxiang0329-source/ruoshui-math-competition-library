@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "working" / "library-restored"
 PCF = (WORK / "2026_CEMC_Pascal_Cayley_Fermat_75q_illustrated.tex").read_text(encoding="utf-8")
 CTMC = (WORK / "2026_CTMC_Team_Relay_34q_illustrated_from_zip.tex").read_text(encoding="utf-8")
-AUDIT = ROOT / "qa" / "library-restored" / "2026_CEMC_19_figure_audit_from_zip.csv"
+AUDIT = ROOT / "qa" / "round126_19_diagram_locations.csv"
 
 
 def check(condition: bool, context: str) -> None:

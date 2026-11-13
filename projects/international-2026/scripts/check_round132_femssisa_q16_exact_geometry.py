@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-tex = (ROOT / "working/FEMSSISA_2026/FEMSSISA_G10_study_draft.tex").read_text(encoding="utf-8")
+tex = (ROOT / "working/FEMSSISA_G10_study_draft.tex").read_text(encoding="utf-8")
 needle = r"\subsection*{原题第16题"
 block = tex.split(needle,1)[1].split(r"\subsection*{原题第17题",1)[0]
 matches = re.findall(r"\\coordinate \((\w)\) at \((-?[0-9.]+),(-?[0-9.]+)\);", block)
