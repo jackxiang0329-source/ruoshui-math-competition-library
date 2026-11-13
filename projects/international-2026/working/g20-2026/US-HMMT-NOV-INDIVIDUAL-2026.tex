@@ -1,0 +1,172 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,enumitem,tikz,hyperref}
+\usetikzlibrary{calc,arrows.meta}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{label=\arabic*.,leftmargin=2.2em,itemsep=7pt}
+\newcommand{\hmmtround}[2]{%
+ \section*{#2}
+ \href{https://hmmt-archive.s3.amazonaws.com/tournaments/2026/nov/#1/problems.pdf}{英文原卷}
+ \quad\href{https://hmmt-archive.s3.amazonaws.com/tournaments/2026/nov/#1/solutions.pdf}{主办方题解}\par}
+\begin{document}
+\begin{center}
+ {\Large\sffamily\bfseries 2026 年哈佛—麻省理工数学竞赛 · 11 月个人赛}\par\medskip
+ {\small 2026 年 11 月 7 日\quad 综合卷、主题卷各 10 题}
+\end{center}
+\href{https://www.hmmt.org/www/archive/301}{主办方档案}。
+中文学习稿，按原卷独立重述数学条件，题图重绘。原题权利归主办方或作者。
+
+\hmmtround{gen}{综合卷（General）}
+\begin{enumerate}
+\item 下列一行八格中，每格是一个正整数数码，任意两相邻格的数之差的绝对值为 $3$ 或 $5$。求八格数的总和。
+\[
+\begin{array}{|c|c|c|c|c|c|c|c|}\hline
+6&?&8&?&?&7&?&5\\\hline
+\end{array}
+\]
+
+\item 正实数 $m,b$ 使直线 $y=mx+b$ 与抛物线 $y=x^2$ 交于两点。两点的横坐标相差 $4$，纵坐标相差 $12$。求 $b$。
+
+\item 一只猴子起初没有香蕉。每个早晨，它可以去一次超市，也可以不去。每次去只买 $5$ 根香蕉，最多去三次。每晚必须吃一根。它能撑过连续 $15$ 晚的不同购物日期安排有多少种？
+
+\item 直角三角形 $ABC$ 的直角在 $B$，面积为 $13$ 的正方形 $AXYZ$ 如图放置，其中 $Z$ 在线段 $AC$ 上。点 $X,Y$ 到直线 $BC$ 的距离分别为 $10,8$。求 $BC$。
+\begin{center}
+\begin{tikzpicture}[scale=.28,>=Latex]
+ \coordinate (A) at (0,7); \coordinate (B) at (0,0);
+ \coordinate (C) at (10.5,0); \coordinate (X) at (2,10);
+ \coordinate (Y) at (5,8); \coordinate (Z) at (3,5);
+ \draw (A)node[left]{$A$}--(B)node[below]{$B$}--(C)node[below]{$C$}--cycle;
+ \draw[fill=gray!15] (A)--(X)node[above]{$X$}--(Y)node[above right]{$Y$}--(Z)node[below]{$Z$}--cycle;
+ \draw (.6,0)--(.6,.6)--(0,.6);
+ \node at (2.5,7.5) {$13$};
+ \draw[dotted] (X)--(13,10) (Y)--(11.7,8);
+ \draw[<->] (11.7,0)--node[right]{$8$}(11.7,8);
+ \draw[<->] (13,0)--node[right]{$10$}(13,10);
+\end{tikzpicture}
+\end{center}
+
+\item 实数 $\alpha$ 是使 $\alpha+\sqrt{11/12}$ 与 $\alpha^3+\sqrt{11/12}$ 都为正有理数的唯一实数。求 $\alpha^3+\sqrt{11/12}$。
+
+\item 锐角三角形 $ABC$ 的外心为 $O$。边 $BC$ 上的点 $D,E$ 分别满足 $OD\parallel AB$ 与 $OE\parallel AC$。若 $BD=7,\ DE=6,\ EC=5$，求 $AO$。
+\end{enumerate}
+
+\clearpage
+\begin{enumerate}[start=7]
+\item 在 $11\times11$ 的单位方格中，行和列各用 $1$ 到 $11$ 顺次编号。删去行号与列号均为偶数的格。用边长均为整数的长方形把余下图形分割，有多少种分法？
+
+\item 如图，六个半径为 $3$ 的圆围成一圈，每个圆与相邻的两个圆相切。六个切点依次组成一个外接圆半径为 $5$ 的六边形。求六边形的面积。
+\begin{center}
+\begin{tikzpicture}[scale=.34]
+ \foreach \i in {0,...,5}{
+  \pgfmathsetmacro{\r}{sqrt(33)+(-1)^(\i)}
+  \coordinate (O\i) at ({90-60*\i}:\r);
+ }
+ \foreach \i in {0,...,5}{
+  \pgfmathtruncatemacro{\j}{mod(\i+1,6)}
+  \coordinate (T\i) at ($(O\i)!.5!(O\j)$);
+ }
+ \fill[gray!18] (T0)--(T1)--(T2)--(T3)--(T4)--(T5)--cycle;
+ \draw[dashed,gray] (0,0) circle (5);
+ \foreach \i in {0,...,5}{\draw (O\i) circle (3);}
+ \draw[thick] (T0)--(T1)--(T2)--(T3)--(T4)--(T5)--cycle;
+\end{tikzpicture}
+\end{center}
+
+\item 正整数数列满足 $a_1=\cdots=a_7=1$，且当 $n\ge8$ 时，
+\[
+ a_n=a_{n-1}+10a_{n-7}.
+\]
+求 $a_{2026}$ 除以 $10000$ 所得的余数。
+
+\item 有 $100$ 座城市，每对城市之间都拟建一条隧道。将造价 $1,2,\ldots,\binom{100}{2}$ 随机一一分配给这些隧道，每种分配等可能。每座城市只资助与它相连的最便宜的一条。获至少一城资助的隧道才会建成，且每条只建一次。求建成网络的连通分支数的期望。连通分支是城市的非空极大集合，其中任意两城都能沿已建隧道相互到达。
+\end{enumerate}
+
+\clearpage
+\hmmtround{thm}{主题卷（Theme）}
+\begin{enumerate}
+\item 如图，四块边长为整数的长方形木板拼成一个正方形。三块的面积标在图内，求第四块的面积。
+\begin{center}
+\begin{tikzpicture}[scale=.22]
+ \draw (0,0) rectangle (15,15);
+ \draw (4,0)--(4,15) (4,7)--(15,7) (8,0)--(8,7);
+ \node at (2,7.5) {$60$}; \node at (6,3.5) {$28$};
+ \node at (11.5,3.5) {$49$}; \node at (9.5,11) {$?$};
+\end{tikzpicture}
+\end{center}
+
+\item 两类藏品分别可以每 $102$ 件、每 $103$ 件分成整组。混在一起后又能每 $100$ 件分成整组。求藏品总件数的最小正值。
+
+\item 第一张草图只有一个正方形。由第 $n$ 张得到第 $n+1$ 张的方法是，对第 $n$ 张中每个由线段围成的多边形区域，依次连接相邻两边的中点。前三张如图，依次有 $1,5,21$ 个多边形区域。求第六张的区域数。
+\begin{center}
+\begin{tikzpicture}[scale=.63]
+ \foreach \k in {1,2,3}{
+  \begin{scope}[xshift={(\k-1)*2.9cm}]
+   \draw (0,0) rectangle (2,2);
+   \node[below] at (1,0) {第 \k\ 张};
+   \ifnum\k>1
+    \draw (0,1)--(1,2)--(2,1)--(1,0)--cycle;
+   \fi
+   \ifnum\k=3
+    \draw (.5,.5) rectangle (1.5,1.5);
+    \foreach \a in {0,90,180,270}{
+     \begin{scope}[rotate around={\a:(1,1)}]
+      \draw (0,.5)--(.5,0)--(.5,.5)--cycle;
+     \end{scope}
+    }
+   \fi
+  \end{scope}
+ }
+\end{tikzpicture}
+\end{center}
+
+\item 第一天吃 $1$ 个苹果。从第二天起，第 $n$ 天吃的苹果数是此前所有天合计的 $n$ 倍。求第 $2026$ 天吃的个数。
+
+\item 第一天开始时，长发公主的头发长 $2026$ 英尺。她先选一个正整数 $m$。接下来六天中，第 $n$ 天先剪掉 $m/n$ 英尺，再剪去剩余长度的 $1/(n+1)$。头发不长长，每天结束时的长度都是整数英尺。求最小的 $m$。
+\end{enumerate}
+
+\clearpage
+\begin{enumerate}[start=6]
+\item 飞行者从 $(0,0)$ 的正上方出发，目标是到达圆盘 $(x-4)^2+(y-6)^2\le1$ 上任一点的正上方。无风时可沿任意方向以每小时 $2$ 单位的速度飞行，风另给飞行者沿 $x$ 轴正向每小时 $1$ 单位的恒定速度分量。全程高度不变。求所需的最短时间（小时）。
+
+\item $10$ 名士兵排成一列。每人独立地从自己的相邻士兵中等概率选一人并指向他。求恰有三对相邻士兵互指的概率。
+
+\item 马车的两个圆形轮子半径分别为 $3,4$，圆形南瓜车厢和两轮都与同一线段相切。在水平地面上，南瓜最左端在左轮最右端的正上方，南瓜最右端在右轮最左端的正上方。整辆车高 $30$。求南瓜车厢的半径。
+\begin{center}
+\begin{tikzpicture}[scale=.13,>=Latex]
+ \coordinate (L) at (0,3);
+ \coordinate (R) at (30,4);
+ \coordinate (P) at (14.5,18.5);
+ \draw (-5,0)--(36,0);
+ \draw (L) circle (3) (R) circle (4) (P) circle (11.5);
+ \draw[dashed] (3,3)--(3,18.5) (26,4)--(26,18.5);
+ \draw (-4,{(5400-4*60)/899})--(34,{(5400+34*60)/899});
+ \draw[<->] (37,0)--node[right]{$30$}(37,30);
+\end{tikzpicture}
+\end{center}
+
+\item 求满足下列两式的唯一正整数有序三元组 $(b,e,\ell)$。
+\[
+ be\ell+\ell+e=6886,\qquad be+\ell+\ell e=586.
+\]
+
+\item 正三角形 $ABC$ 的边长为 $4$。点 $D,E,F$ 分别距 $A,B,C$ 为 $1,2,3$，且三角形 $DEF$ 与 $ABC$ 的重心重合。求三角形 $DEF$ 面积的最大值。
+\end{enumerate}
+
+\section*{官方参考答案}
+\begin{center}
+\begin{tabular}{c|ccccc}
+ &1&2&3&4&5\\\hline
+综合&$38$&$\frac74$&$35$&$\frac{21}{2}$&$\frac{25}{54}$\\
+主题&$88$&$3500$&$1365$&$1013\cdot2026!$&$74$\\[4pt]
+ &6&7&8&9&10\\\hline
+综合&$\sqrt{105}$&$3^4\cdot5^{16}\cdot7^{16}$&$\frac{147\sqrt3}{4}$&$2991$&$\frac{4950}{197}$\\
+主题&$\sqrt{21}-2$&$\frac{63}{128}$&$\frac{23}{2}$&$(19,10,36)$&$4\sqrt3+2\sqrt{21}$
+\end{tabular}
+\end{center}
+\end{document}
