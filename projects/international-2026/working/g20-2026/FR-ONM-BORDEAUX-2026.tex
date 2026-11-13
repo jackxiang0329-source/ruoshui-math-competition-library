@@ -1,0 +1,296 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,fancyvrb,hyperref}
+\usetikzlibrary{arrows.meta,calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.3em,itemsep=3pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\vertex}[3]{\coordinate (A#1) at (#2:1.26);
+  \fill (A#1) circle[radius=1.25pt] node[#3]{$A_{#1}$};}
+\begin{document}
+\begin{center}
+ {\Large\sffamily\bfseries 2026 年法国高中数学奥赛 · 波尔多学区卷}\par\medskip
+ {\small 2026 年 3 月 18 日 \quad 学区部分 \quad 120 分钟}
+\end{center}
+\href{https://ent2d.ac-bordeaux.fr/disciplines/mathematiques/inscription-aux-olympiades-academiques-2026/}{学区赛程}
+\quad\href{https://ent2d.ac-bordeaux.fr/disciplines/mathematiques/wp-content/uploads/sites/3/2026/05/Olympiades26MAths_Academique.pdf}{学区发布的 7 页法文原卷}\par
+数学专修组作答第 1、2 题，其余普通组及技术组作答第 1、3 题。中文学习稿依原卷独立重述，图形重绘，附独立解答。原题权利归相应主办方或作者。
+
+\section*{第 1 题（所有考生）\quad 折线}
+设 $n\ge2$，点 $A_1,\ldots,A_n$ 按逆时针次序排列在圆上。按任意顺序恰好经过每个点一次，并依次以线段连接，所得为开放折线。无向折线把互为逆序的两种走法视为同一条；有向折线按行进方向区分。折线与自身相交处称为交点，连续两边的公共端点除外。下图中前两幅展示 $A_5A_1A_4A_2A_3$，第三幅展示有两个交点的折线。
+\begin{center}
+\begin{tikzpicture}[scale=1,>=Latex]
+ \foreach \offset/\kind in {0/1,4.3/2,8.6/3}{
+  \begin{scope}[shift={(\offset,0)}]
+   \draw[gray] (0,0)circle[radius=1.26];
+   \vertex{1}{-47}{below right}\vertex{2}{25}{right}\vertex{3}{97}{above}
+   \vertex{4}{169}{left}\vertex{5}{241}{below left}
+   \ifnum\kind=3
+    \draw (A4)--(A1)--(A3)--(A2)--(A5);
+    \path[name path=first] (A4)--(A1)--(A3);
+    \path[name path=second] (A2)--(A5);
+    \fill[name intersections={of=first and second,total=\crosscount}]
+     \foreach \j in {1,...,\crosscount}{(intersection-\j)circle[radius=1.7pt]};
+   \else
+    \draw (A5)--(A1)--(A4)--(A2)--(A3);
+    \ifnum\kind=2\draw[->] ($(A1)!.42!(A4)$)--($(A1)!.58!(A4)$);\fi
+   \fi
+   \node at (0,-1.85) {图 \kind};
+  \end{scope}
+ }
+\end{tikzpicture}
+\end{center}
+\subsection*{第一部分\quad 例子}
+\begin{enumerate}
+ \item $n=4$ 时，画出并写出两条无交点的无向开放折线。
+ \item $n=4$ 时，画出并写出一条恰有一个交点的有向开放折线。
+ \item 当 $n\ge4$ 时，是否存在从 $A_1A_3$ 开始的无交点开放折线？
+ \item $n=5$ 时，作出一条恰有三个交点的开放折线。
+\end{enumerate}
+\subsection*{第二部分\quad 无交点折线的计数}
+记 $L_n$ 为无交点的无向开放折线数，$M_n$ 为从 $A_1$ 出发的无交点有向开放折线数。
+\begin{enumerate}
+ \item \begin{enumerate}
+  \item 说明 $n=2,3$ 时为何不可能有交点。
+  \item 求 $L_2,L_3$。
+  \item 求 $L_4$，可参考第一部分第 3 问。
+ \end{enumerate}
+ \item \begin{enumerate}
+  \item 求 $M_2,M_3,M_4$。
+  \item 建立 $L_n$ 与 $M_n$ 的关系。
+  \item 建立 $M_n$ 与 $M_{n-1}$ 的关系。
+  \item 求 $L_n$ 的通式。
+ \end{enumerate}
+\end{enumerate}
+\subsection*{第三部分\quad 闭合折线的交点}
+本部分中，圆上的点可任意编号。取闭合折线 $A_1A_2\cdots A_nA_1$，记其可能的最多交点数为 $D_n$。图示 $n=5$ 的一个例子，空心点为交点。
+\begin{center}
+\begin{tikzpicture}[scale=1.12]
+ \draw[gray] (0,0)circle[radius=1.26];
+ \vertex{1}{-90}{below}\vertex{2}{140}{above left}\vertex{3}{-18}{right}
+ \vertex{4}{-158}{left}\vertex{5}{70}{above right}
+ \draw (A1)--(A2)--(A3)--(A4)--(A5)--cycle;
+ \path[name path=edge1] (A1)--(A2);
+ \path[name path=edge2] (A2)--(A3);
+ \path[name path=edge3] (A3)--(A4);
+ \path[name path=edge4] (A4)--(A5);
+ \path[name path=edge5] (A5)--(A1);
+ \draw[fill=white,name intersections={of=edge1 and edge3}] (intersection-1)circle[radius=1.5pt];
+ \draw[fill=white,name intersections={of=edge1 and edge4}] (intersection-1)circle[radius=1.5pt];
+ \draw[fill=white,name intersections={of=edge2 and edge4}] (intersection-1)circle[radius=1.5pt];
+ \draw[fill=white,name intersections={of=edge2 and edge5}] (intersection-1)circle[radius=1.5pt];
+ \draw[fill=white,name intersections={of=edge3 and edge5}] (intersection-1)circle[radius=1.5pt];
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+ \item 对固定的 $i$（循环下标，$A_0=A_n$），线段 $A_iA_{i+1}$ 最多能与几条折线边相交？两端点不计。
+ \item 推出 $D_n\le n(n-3)/2$。
+ \item 是否总有 $D_n=n(n-3)/2$？
+\end{enumerate}
+
+\clearpage
+\section*{第 2 题（数学专修组）\quad 开普勒–布温坎普常数}
+从半径 $r_1=1$ 的圆 $\mathcal C_1$ 开始，先画其内接正三角形，再画三角形的内切圆 $\mathcal C_2$。接着在 $\mathcal C_2$ 中画内接正方形，并画其内切圆 $\mathcal C_3$。一般地，在 $\mathcal C_n$ 中内接正 $(n+2)$ 边形，再画其内切圆 $\mathcal C_{n+1}$。令 $r_n$ 为 $\mathcal C_n$ 的半径，$u_n=r_{n+1}/r_n$。各圆半径的极限称为开普勒–布温坎普常数。
+\begin{center}
+\begin{tikzpicture}[scale=2.15]
+ \draw[gray!60,->] (-1.12,0)--(1.13,0);
+ \draw[gray!60,->] (0,-1.12)--(0,1.13);
+ \def\outerrad{1}
+ \foreach \sides in {3,...,8}{
+  \draw[blue!50!black] (0,0) circle[radius=\outerrad];
+  \pgfmathtruncatemacro{\lastvertex}{\sides-1}
+  \draw[orange!74!black] (0:\outerrad)
+   \foreach \j in {1,...,\lastvertex}{--({360*\j/\sides}:\outerrad)} --cycle;
+  \pgfmathparse{\outerrad*cos(180/\sides)}
+  \xdef\outerrad{\pgfmathresult}
+ }
+ \draw[blue!50!black] (0,0) circle[radius=\outerrad];
+ \node[above right] at (68:1) {$\mathcal C_1$};
+ \node[above left] at (121:.5) {$\mathcal C_2$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+ \item 证明 $u_1=1/2$。
+ \item 求 $u_2$。
+ \item 在半径为 $a$ 的圆内画内接正八边形，再画其内切圆。第 3、4 问建议用正的弧度数表示所用角度。
+ \begin{enumerate}
+  \item 自选 $a$ 画出此图。
+  \item 用 $a$ 与适当角的余弦表示内切圆半径。
+ \end{enumerate}
+ \item 设正多边形有 $p\ge3$ 条边。
+ \begin{enumerate}
+  \item 用 $p,a$ 表示内切圆的半径。
+  \item 写出 $u_n$ 的表达式。
+  \item 验证前两问的 $u_1,u_2$ 与此表达式一致。
+ \end{enumerate}
+ \item 令 $v_n\ge0$ 且 $v_n^2=1-u_n^2$。
+ \begin{enumerate}
+  \item 写出 $v_n$ 的表达式。
+  \item 可用恒等式 $\sin5t=16\sin^5t-20\sin^3t+5\sin t$。证明 $v_3$ 满足 $16x^5-20x^3+5x=0$。
+  \item 解该方程并确定 $v_3$ 的精确值。
+  \item 推出 $u_3=(\sqrt5+1)/4$。
+ \end{enumerate}
+ \item \begin{enumerate}
+  \item 用 $n$ 表示 $r_n$。
+  \item 用 Python 编写函数 \texttt{rayon(n)}，计算给定 $n$ 的 $r_n$。
+  \item 将该常数近似到小数点后三位，可使用上问的算法。
+ \end{enumerate}
+\end{enumerate}
+原卷补充说明，此常数的有理性尚未确定。
+
+\clearpage
+\section*{第 3 题（非数学专修组及技术组）\quad 平均数与不等式}
+\subsection*{第一部分\quad 实例}
+\begin{enumerate}
+ \item 第一次测验得 $9/20$，第二次测验与第一次等权。两次平均分最高是多少（满分为 $20$）？
+ \item 两块正方形金属板厚度均为 $10\,\mathrm{cm}$，边长分别为 $30\,\mathrm{cm}$ 和 $50\,\mathrm{cm}$。无损熔铸成两块同样厚、同样大的正方形板。求新板边长的精确值。
+ \item 骑车者以 $20\,\mathrm{km/h}$ 匀速上坡，以 $60\,\mathrm{km/h}$ 沿原路匀速下坡。求往返平均速度。
+ \item 据法国国家统计与经济研究所的数据，消费价格在 2023 年上涨 $5.0\%$，2024 年上涨 $2.0\%$。求两年的等效年平均涨幅。
+\end{enumerate}
+\subsection*{第二部分\quad 四种平均数的顺序}
+对正实数 $a,b$，定义正数 $h,g,m,q$ 分别为调和、几何、算术及平方平均数，即
+\[
+ \frac2h=\frac1a+\frac1b,\qquad g^2=ab,\qquad 2m=a+b,\qquad 2q^2=a^2+b^2.
+\]
+\begin{enumerate}
+ \item 用 $a,b$ 表示这四种平均数。
+ \item 证明 $2ab\le a^2+b^2$，且等号当且仅当 $a=b$。
+ \item 证明 $h\le g\le m\le q$。
+ \item 将第一部分的四个问题分别与一种平均数对应。
+ \item 如图，$E,F,G,O,H$ 共线。取 $EH=a$、$EF=b$。通过计算，把 $EA,EG,EK,EO$ 各与一种平均数对应。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=1.12]
+ \coordinate (O) at (0,0);
+ \coordinate (F) at (1.35,0);
+ \coordinate (H) at (-1.35,0);
+ \coordinate (E) at (3.2,0);
+ \coordinate (A) at (0,-1.35);
+ \coordinate (G) at ({1.35^2/3.2},0);
+ \coordinate (K) at ({1.35^2/3.2},{sqrt(1.35^2-(1.35^2/3.2)^2)});
+ \draw[gray!80!black] (O)circle[radius=1.35];
+ \draw (H)--(E)--(K)--(O)--(A)--(E) (G)--(K);
+ \draw (0,-.10)--(.10,-.10)--(.10,0);
+ \draw ([xshift=-3pt]G)--++(0,3pt)--++(3pt,0);
+ \node[above left] at (H) {$H$};
+ \node[above left] at (O) {$O$};
+ \node[below] at (G) {$G$};
+ \node[above right] at (F) {$F$};
+ \node[right] at (E) {$E$};
+ \node[above] at (K) {$K$};
+ \node[below] at (A) {$A$};
+\end{tikzpicture}
+\end{center}
+\clearpage
+\subsection*{第三部分\quad 若干不等式}
+\begin{enumerate}
+ \item 三科成绩分别为 $18,12,15$，可自行分配权重 $2,4,7$。怎样分配才能使加权平均分最大？
+ \item 设 $n\ge1$，实数列 $a_1\le\cdots\le a_n$、$b_1\le\cdots\le b_n$。
+ \begin{enumerate}
+  \item 对 $b_1,\ldots,b_n$ 的任意重排 $c_1,\ldots,c_n$，证明
+  \[
+    \sum_{i=1}^n a_i b_{n+1-i}\le\sum_{i=1}^n a_ic_i\le\sum_{i=1}^n a_ib_i.
+  \]
+  \item 用宽 $b_1,\ldots,b_n$、高 $a_1,\ldots,a_n$ 分割一个大矩形，得到 $n^2$ 个小矩形。每行、每列各选一个小矩形，怎样使所选总面积最大？
+ \end{enumerate}
+ \item 利用前面的结论证明下列不等式，并回答最后一问。
+ \begin{enumerate}
+  \item Nesbitt 不等式。对正实数 $a,b,c$，
+  \[
+   \frac32\le\frac a{b+c}+\frac b{a+c}+\frac c{a+b}.
+  \]
+  \item 切比雪夫不等式。对上面两个同向排序的实数列，
+  \[
+   \frac{a_1+\cdots+a_n}{n}\cdot\frac{b_1+\cdots+b_n}{n}
+   \le\frac{a_1b_1+\cdots+a_nb_n}{n}.
+  \]
+  \item 用平均数解释切比雪夫不等式。
+ \end{enumerate}
+\end{enumerate}
+\textbf{编排说明。} 第 1 题第三部分按闭合多边形处理（$n\ge3$），并明确循环下标。第 3 题第三部分第 2 问原卷两小问均印为 (b)，此处依次排为 (a)、(b)。
+
+\clearpage
+\section*{第 1 题解答}
+\textbf{第一部分。}
+前两问可分别取 $A_1A_2A_3A_4$、$A_2A_3A_4A_1$，以及 $A_1A_3A_2A_4$。前两条只走圆内接四边形的边，第三条的两条对角线相交。
+第三问不能。弦 $A_1A_3$ 两侧各有待访问的点，一侧为 $A_2$，另一侧至少有 $A_4$。离开 $A_3$ 后，余下的折线必从一侧走到另一侧，所用的弦必与 $A_1A_3$ 相交。
+第四问可取 $A_1A_3A_5A_2A_4$。利用两弦的端点在圆周上交错当且仅当两弦内部相交，可验三对非连续边都相交。这三个交点互异，因为四条边中任取三条，必有两条连续边。
+
+\textbf{第二部分。}
+当 $n=2,3$ 时任意两条折线边至多有公共端点，故 $L_2=2!/2=1$、$L_3=3!/2=3$。
+从任一点出发，第一条弦必须连向圆周上的两个邻点之一，否则余下各点分布在弦的两侧，必产生交点。任选一邻点后，删去起点；余下的任何无交点折线都可接在这条弦后，因为该弦位于这组点原凸包的边界上。
+所以 $M_2=1$，且对 $n\ge3$ 有 $M_n=2M_{n-1}$，即 $M_n=2^{n-2}$，特别地 $M_3=2,M_4=4$。计数只取决于圆周次序，从任意顶点出发都有 $M_n$ 种。每条无向折线对应两个方向，因此 $L_n=nM_n/2=n2^{n-3}$，特别地 $L_4=8$。
+
+\textbf{第三部分。}
+一条边至多和不与它邻接的 $n-3$ 条边相交。对一条指定边，此数可达到：把其余 $n-2$ 点在该弦两侧交替布置，并按闭合折线中它们的出现次序分配。每个内部交点至少对应一对相交边，按边对计数得 $D_n\le n(n-3)/2$。
+等号并非总能达到。若 $n\ge4$ 为偶数且取等号，则每条边都必须与其余 $n-3$ 条非邻接边相交。沿闭合折线略去指定边的两端点，其余 $n-2$ 点必须在该边两侧严格交替，故两侧点数相等。因此每条边都必须连向圆周次序中的对顶位置，每个顶点却只有一个这种位置，不能形成闭合折线。例如 $n=4$ 时至多一个交点，小于上界 $2$。
+
+\section*{第 2 题解答}
+\begin{enumerate}
+ \item 正三角形圆心到一条边的垂足与该边两端构成角平分图形，圆心处半个顶点间圆心角为 $\pi/3$。内切圆半径与外接圆半径的比值为 $\cos(\pi/3)=1/2$。
+ \item 正方形的对应半圆心角为 $\pi/4$，故 $u_2=\sqrt2/2$。
+ \item 自选 $a=1$。下图 $OM$ 为边 $AB$ 的垂线，$\angle AOM=\pi/8$。取一般的 $a=OA$ 时，$OM=a\cos(\pi/8)$。
+ \begin{center}
+ \begin{tikzpicture}[scale=1.25]
+  \draw[gray] (0,0)circle[radius=1];
+  \draw[blue!65!black] (0,0)circle[radius={cos(22.5)}];
+  \draw (0:1) \foreach \j in {1,...,7}{--({45*\j}:1)} --cycle;
+  \draw (0:1)node[right]{$A$} -- (0,0)node[left]{$O$}
+   --(22.5:{cos(22.5)})node[right]{$M$};
+  \node[above right] at (45:1) {$B$};
+ \end{tikzpicture}
+ \end{center}
+ \item 正 $p$ 边形的一边对圆心张角 $2\pi/p$，从圆心向该边作垂线平分此角，故内切圆半径为 $a\cos(\pi/p)$。由 $p=n+2$ 得 $u_n=\cos(\pi/(n+2))$，代入 $n=1,2$ 正得前两问的值。
+ \item $v_n=\sin(\pi/(n+2))$，故 $\sin(5\pi/5)=0$ 给出所列方程。因式分解为 $x(16x^4-20x^2+5)=0$，根为 $0$ 与 $\pm\sqrt{(5\pm\sqrt5)/8}$。由 $0<\pi/5<\pi/4$，取 $v_3=\sqrt{(5-\sqrt5)/8}$。因此 $u_3=\sqrt{(3+\sqrt5)/8}=(1+\sqrt5)/4$。
+ \item 有 $r_n=\prod_{k=3}^{n+1}\cos(\pi/k)$，其中 $n=1$ 为空积。函数如下。
+\begin{Verbatim}[xleftmargin=2em]
+from math import cos, pi
+
+def rayon(n):
+    result = 1.0
+    for k in range(3, n + 2):
+        result *= cos(pi / k)
+    return result
+\end{Verbatim}
+各因子在 $(0,1)$ 内，故 $r_n$ 递减有极限 $K$。对尾积使用 $1-\prod(1-t_k)\le\sum t_k$ 及 $1-\cos t\le t^2/2$，得到
+\[
+ r_n\left(1-\frac{\pi^2}{2(n+1)}\right)\le K\le r_n,
+\]
+其中用到 $\sum_{k=n+2}^\infty k^{-2}\le1/(n+1)$。取 $n=20000$，上下界分别约为 $0.11494204$ 和 $0.11497041$，故千分位近似为 $0.115$。
+\end{enumerate}
+
+\section*{第 3 题解答}
+\textbf{第一部分。}
+(1) 第二次得满分时，平均分最高为 $(9+20)/2=14.5$。
+(2) 由体积守恒及厚度相同，新边长为 $\sqrt{(30^2+50^2)/2}=10\sqrt{17}\,\mathrm{cm}$。
+(3) 若单程距离为 $d$，平均速度是 $2d/(d/20+d/60)=30\,\mathrm{km/h}$。
+(4) 等效年增长因子为 $\sqrt{1.05\cdot1.02}$，故等效年涨幅约 $3.489\%$。
+
+\textbf{第二部分。}
+四式依次为
+\[
+ h=\frac{2ab}{a+b},\qquad g=\sqrt{ab},\qquad m=\frac{a+b}{2},\qquad q=\sqrt{\frac{a^2+b^2}{2}}.
+\]
+由 $(a-b)^2\ge0$ 得 $2ab\le a^2+b^2$，等号当且仅当 $a=b$。又 $m^2-g^2=(a-b)^2/4=q^2-m^2$，故 $g\le m\le q$；由 $h=g^2/m$ 得 $h\le g$。四个实例依次是算术、平方、调和、几何平均（最后取的是增长因子）。
+图中 $EO=m$，半径 $R=OF=OA=(a-b)/2$。直角三角形 $EOA$ 给出 $EA=\sqrt{m^2+R^2}=q$。由切线 $EK$ 与半径 $OK$ 垂直，$EK=\sqrt{m^2-R^2}=g$。$G$ 为 $K$ 在 $EO$ 上的垂足，由射影定理有 $EG=EK^2/EO=h$。
+
+\textbf{第三部分。}
+(1) 给 $18,15,12$ 分别配 $7,4,2$，最高加权平均为 $210/13$。
+(2a) 若 $i<j$ 且 $c_i>c_j$，交换二者使加权和增加 $(a_j-a_i)(c_i-c_j)\ge0$，不断消除逆序得到上界。反向排序则用相反的交换得到下界。
+(2b) 行高与列宽从小到大一一配对，所选总面积最大。
+(3b) 把 $b_1,\ldots,b_n$ 的全部 $n$ 种循环移位代入重排不等式的上界并求平均，每个位置上的 $b$ 的平均为 $\bar b$，即得 $\overline{ab}\ge\bar a\bar b$。
+(3a) 设 $S=a+b+c$，将 $a,b,c$ 排序时，$1/(S-a),1/(S-b),1/(S-c)$ 同向有序。用 (3b) 与柯西不等式，得到
+\[
+ \sum_{t=a,b,c}\frac{t}{S-t}
+ \;\ge\;\frac S3\sum_{t=a,b,c}\frac1{S-t}
+ \;\ge\;\frac S3\cdot\frac9{2S}=\frac32.
+\]
+这里的三项求和按 $a,b,c$ 的三个位置计，即使数值相同也分别计入。
+(3c) 对两列同向有序数据，对应项乘积的算术平均数至少为各列算术平均数的乘积。
+\end{document}
