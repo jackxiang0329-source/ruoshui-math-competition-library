@@ -2,7 +2,7 @@
 
 截至 2026 年 11 月 13 日。按 [G20 的 19 个国家成员](https://www.g20.org.za/about-g20/g20-members/) 建档。每国选一套有代表性的 2026 年高中竞赛或选拔赛。赛季跨年时以所选试卷的实际举行日期为准。欧盟和非盟作为地区组织单列于成员来源，国家覆盖率的分母为 19。
 
-**六批目录覆盖 19/19 国，均有 2026 年高中竞赛中文材料。** 其中 18 国已有对应赛卷的全部题面，印度尼西亚有县市选拔全部 20 道题干，基础部分 10 道选择题的官方选项待收。目录包含 10 份独立工作稿（116 个题位）和 9 国的既有材料。地区赛、选拔赛和决赛的级别见各国条目。本页另收 17 套独立补充卷（132 个题位），另有 2 套已收国际卷及加拿大 COMC 官方中文版链接。同卷不同版本只计一次。
+**六批目录覆盖 19/19 国，均有 2026 年高中竞赛中文材料。** 其中 18 国已有对应赛卷的全部题面，印度尼西亚有县市选拔全部 20 道题干，基础部分 10 道选择题的官方选项待收。目录包含 10 份独立工作稿（116 个题位）和 9 国的既有材料。地区赛、选拔赛和决赛的级别见各国条目。本页另收 19 套独立补充卷（141 个题位），另有 2 套已收国际卷及加拿大 COMC 官方中文版链接。同卷不同版本只计一次。
 
 ## 第 1 批 · 南美洲与墨西哥
 
@@ -68,7 +68,9 @@
 | 第 3 批 · 日本 | [第 36 届 JMO 代表选拔集训，12 题](JP-JMO-SELECTION-CAMP-2026.tex)，3 月 21—24 日 | [日本数学奥林匹克财团四日原卷](https://www.imojp.org/archive/mo2026/selection_camp/problems/2026.pdf)，每日 3 题 |
 | 第 4 批 · 印度 | [IOQM 资格赛英语 M1 卷，30 题](IN-IOQM-M1-2026.tex)，9 月 6 日。第 24 题保留原题及暂定给分说明。 | [主办方发布页](https://www.mtai.org.in/ioqm-2026/) · [官方 M1 卷](https://drive.google.com/file/d/1hsMur26mwpHcZeEv82KyBhsvo_HLbR7i/view) · [暂定答案表公开副本](https://studydesk.fun/news/downloads/ioqm-2026/ioqm-2026-provisional-answer-key.pdf) |
 | 第 5 批 · 英国 | [UKMOG 女子数学奥赛，5 道大题](GB-UKMOG-2026.tex)，9 月 22 日 | [UKMT 原卷](https://bmos.ukmt.org.uk/home/ukmog-2026.pdf) · [官方解答与评分报告](https://bmos.ukmt.org.uk/home/ukmog-2026-solutions.pdf) |
+| 第 5 批 · 英国 | [英国中级数学奥赛 Maclaurin 卷，6 题](GB-UKMT-MACLAURIN-2026.tex)，3 月 19 日。第 2、5 题配有 TikZ 图。 | [UKMT 原卷](https://ukmt.org.uk/wp-content/uploads/2026/03/Maclaurin_Paper_2026.pdf) · [官方解答](https://ukmt.org.uk/wp-content/uploads/2026/05/Maclaurin_Solutions_2026.pdf) |
 | 第 5 批 · 法国 | [全国高中数学奥赛统一卷，3 道大题](FR-ONM-NATIONAL-EUROPE-2026.tex)，3 月 18 日 | [斯特拉斯堡学区所载原卷](https://pedagogie.ac-strasbourg.fr/fileadmin/pedagogie/mathematiques/Competitions/Olympiades/Palmares-Sujets-Corriges/2026_Olympiades_Nat_Europe_.pdf)，含第 1 题通用部分及第 2、3 题两种分流，考生各作答两题 |
+| 第 5 批 · 法国 | [法国高中综合竞赛数学卷，3 道大题、36 个小问](FR-CGL-MATH-2026.tex)，3 月 17 日，普通高中毕业年级数学专修组。 | [试卷 26-CGLMATH 存档](https://www.vmaths.fr/wp-content/uploads/CG/Concours_General_2026_enonce.pdf) · [法国教育部日程](https://www.education.gouv.fr/bo/2025/Hebdo40/MENE2524695N) |
 | 第 5 批 · 德国 | [第 65 届德国数学奥赛全国决赛十二年级，6 题，附十一年级两道异文](DE-MO65-FINAL-G12-2026.tex)，汉堡，6 月 8—9 日。十一年级另有 4 道同题，均附原题号。 | [主办方按年级分日的原卷档案](https://www.mathematik-olympiaden.de/moev/aufgaben/aufgabenarchiv-2?view=aufgabenarchiv) · [赛程](https://mo2026.de/) |
 | 第 5 批 · 法国 | [斯特拉斯堡学区卷，3 道大题及 2 份附页](FR-ONM-STRASBOURG-2026.tex)，3 月 18 日，通用题、数学专修题和其他组题各 1 道。 | [斯特拉斯堡学区 10 页原卷](https://pedagogie.ac-strasbourg.fr/fileadmin/pedagogie/mathematiques/Competitions/Olympiades/Palmares-Sujets-Corriges/2026_Olympiades_Acad_Sujet.pdf) |
 | 第 5 批 · 德国 | [第 66 届德国数学奥赛校内轮十一年级及以上，4 题](DE-MO66-SCHOOL-G11PLUS-2026.tex)，2026/27 赛季，2026 年 9 月起举行。 | [主办方德语原卷](https://www.mathematik-olympiaden.de/moev/index.php?datei=A66121.pdf&format=raw&option=com_download&thema=a) · [历届档案](https://www.mathematik-olympiaden.de/moev/aufgaben/aufgabenarchiv-2?view=aufgabenarchiv) |
@@ -87,7 +89,7 @@
 
 ## 统计口径
 
-六批主目录的 10 份独立 TeX 共 116 个题位，其中俄罗斯 8 题复用旧混合稿，重新核源并按官方题号成卷。另有 17 份补充 TeX、132 个题位，目录内合计 27 份独立 TeX、248 个题位。德国全国决赛按十二年级卷的 6 个主编号统计，十一年级的两道异文随对应题附录。法国全国统一卷、斯特拉斯堡学区卷及英国 UKMOG 各按原卷大题计数。既有合订稿和 COMC 官方中文版的链接不增加独立 TeX 或题位统计。G20 目录按国家覆盖统计，国际项目严格认证按赛卷统计。除有明确许可的材料外，中文学习稿的公开再版许可仍待核实。
+六批主目录的 10 份独立 TeX 共 116 个题位，其中俄罗斯 8 题复用旧混合稿，重新核源并按官方题号成卷。另有 19 份补充 TeX、141 个题位，目录内合计 29 份独立 TeX、257 个题位。德国全国决赛按十二年级卷的 6 个主编号统计，十一年级的两道异文随对应题附录。法国全国统一卷、斯特拉斯堡学区卷、法国高中综合竞赛数学卷及英国 UKMOG 各按原卷大题计数。既有合订稿和 COMC 官方中文版的链接不增加独立 TeX 或题位统计。G20 目录按国家覆盖统计，国际项目严格认证按赛卷统计。除有明确许可的材料外，中文学习稿的公开再版许可仍待核实。
 
 阿根廷、韩国、印度尼西亚和澳大利亚四份 TeX 均经两遍 XeLaTeX 构建与 PDF 逐页检查。韩国 A 卷的 20 个答案、题 2 图和题 9 交点定义均据官方题纸核对。
 
@@ -100,3 +102,5 @@ PAMO 依据主办方两日题目档案核对 6 题，第 2 题按题设补绘图
 PAGMO 按 OBM 公布的两页葡萄牙语扫描件核对 6 道题。第二页日期重复印为 10 月 20 日，中文稿按主办方日程标为 10 月 21 日并注明原印。巴西 OBM 高中三级旧译与新增的官方档案直链对照核查，第 5 题按官方图重绘。
 
 Jacob Palis 高中三级卷核对 15 道题和官方答案，第 2、8、9 题以 TikZ 重绘。第 66 届德国数学奥赛校内轮按原题号 661211–661214 收录。扎乌特科夫国际赛以 K12 Math Contests 保存的两日题纸为核对底本，比赛日期据主办方赛程。三份 TeX 均经 XeLaTeX 编译和逐页检查。
+
+英国 Maclaurin 卷依据 UKMT 原卷核对 6 道题，第 2、5 题按题设重绘。法国高中综合竞赛数学卷按 26-CGLMATH 核对 3 道大题及 36 个小问，保留原有分段与编号。两份 TeX 均经 XeLaTeX 编译和逐页检查。

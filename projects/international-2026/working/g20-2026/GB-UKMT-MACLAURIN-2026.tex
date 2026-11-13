@@ -1,0 +1,85 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,xurl,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{itemsep=6pt,leftmargin=2.5em}
+\newcommand{\problem}[1]{\subsection*{第 #1 题}}
+\newcommand{\choices}[5]{\par\noindent (A) #1\quad (B) #2\quad (C) #3\quad (D) #4\quad (E) #5\par}
+\begin{document}
+\begin{center}{\Large\sffamily\bfseries 2026 年英国中级数学奥赛 Maclaurin 卷}\par\medskip {\small 2026 年 3 月 19 日 \quad 2 小时 \quad 6 题，每题 10 分}\end{center}
+\noindent 原卷：\url{https://ukmt.org.uk/wp-content/uploads/2026/03/Maclaurin_Paper_2026.pdf}\par
+\noindent 中文学习稿，依原卷独立重述数学条件。原题权利归相应主办方或作者。\par
+\noindent 本卷面向英格兰和威尔士 Year 11、苏格兰 S4、北爱尔兰 Year 12。每题须写出完整论证，答案用精确值。可用直尺、三角尺和圆规，禁止使用计算器和量角器。\par
+
+\problem{1}
+从 $\{1,2,\ldots,n\}$ 中选出六个互不相同的整数 $A,B,C,D,E,F$，要求下式对所有 $x$ 成立。
+\[
+ A\bigl(x+B(x+C)\bigr)=D\bigl(x+E(x+F)\bigr).
+\]
+\begin{enumerate}[label=(\alph*)]
+ \item 证明当 $n=9$ 时可以选出这样的六个整数。
+ \item 证明当 $n=8$ 时无法选出这样的六个整数。
+\end{enumerate}
+
+\problem{2}
+正方形 $ABCD$ 的边长为 $1$。点 $X$、$Y$ 分别在线段 $AB$、$AD$ 上，记 $AX=x$、$AY=y$，其中 $x<y$。从正方形剪去三角形 $AXY$ 后，余下五边形 $BCDYX$ 的周长与面积分别为正方形原周长与原面积的 $\frac{29}{30}$。求 $AX$。
+\begin{center}
+\begin{tikzpicture}[scale=3]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (1,0);
+ \coordinate (C) at (1,-1);
+ \coordinate (D) at (0,-1);
+ \coordinate (X) at (.24,0);
+ \coordinate (Y) at (0,-.47);
+ \draw[fill=blue!6] (B)--(C)--(D)--(Y)--(X)--cycle;
+ \draw[dashed] (X)--node[above]{$x$}(A)--node[left]{$y$}(Y);
+ \node[above left] at (A) {$A$};
+ \node[above right] at (B) {$B$};
+ \node[below right] at (C) {$C$};
+ \node[below left] at (D) {$D$};
+ \node[above right] at (X) {$X$};
+ \node[left] at (Y) {$Y$};
+\end{tikzpicture}
+\end{center}
+
+\problem{3}
+若一个数能写为 $2^a+2^b$，其中 $a,b$ 为不同的非负整数，就称它为好数。若一个好数还可以写成两个不同好数的乘积，就称它为优数。小于 $10^6$ 的优数有多少个？
+
+\problem{4}
+一个 $5\times5$ 方格板起初全为白色。每次操作可任选一整行或一整列，将这一行或列全部涂成红色或黑色，新颜色覆盖原色。操作次数不限。恰含 $3$ 个红格和 $22$ 个黑格的最终图案共有多少种？
+
+\problem{5}
+在等腰梯形 $ABCD$ 中，$AD\parallel BC$，且 $\angle BAD=\angle CDA$。在线段 $AD$ 上取点 $E$，使得
+\[
+ AE:EB:AB:ED:BC=1:3:k:7:9.
+\]
+求 $k$。
+\begin{center}
+\begin{tikzpicture}[scale=.56]
+ \coordinate (A) at (0,0);
+ \coordinate (D) at (8,0);
+ \coordinate (E) at (1,0);
+ \coordinate (B) at (-.5,-3.15);
+ \coordinate (C) at (8.5,-3.15);
+ \draw (A)--(B)--(C)--(D)--cycle (E)--(B);
+ \fill (E) circle[radius=1.4pt];
+ \node[above left] at (A) {$A$};
+ \node[above] at (E) {$E$};
+ \node[above right] at (D) {$D$};
+ \node[below left] at (B) {$B$};
+ \node[below right] at (C) {$C$};
+\end{tikzpicture}
+\end{center}
+
+\problem{6}
+把 $100$ 个点等间距排成 $10$ 行、$10$ 列的方阵。选取 $10$ 个点，每行、每列恰选一个。要求其中 $7$ 个点都严格位于另 $3$ 个点构成的三角形内部。共有多少种选法？
+
+\noindent UKMT 官方解答：\url{https://ukmt.org.uk/wp-content/uploads/2026/05/Maclaurin_Solutions_2026.pdf}。
+
+\end{document}
