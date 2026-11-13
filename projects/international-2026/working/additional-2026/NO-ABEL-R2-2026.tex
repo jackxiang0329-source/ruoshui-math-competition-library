@@ -1,0 +1,105 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 2026 年挪威阿贝尔数学竞赛 · 第二轮}\par\medskip
+{\small 2025/26 赛季 \quad 2026 年 1 月 8 日 \quad 100 分钟 \quad 10 题}
+\end{center}
+\href{https://www.matematikksenteret.no/sites/default/files/images/Abelkonkurransen/Abelkonkurransen2526/Abel2025_2_en.pdf}{官方英文原卷}
+\quad\href{https://www.matematikksenteret.no/sites/default/files/images/Abelkonkurransen/Abelkonkurransen2526/Abel2025_2l.pdf}{官方挪威语题解}
+
+每题答案为 $0$ 至 $999$ 的整数。正确得 10 分，错答或空白得 0 分。
+允许使用草稿纸及书写、作图工具，包括圆规和直尺。
+
+\section*{题面}
+
+\statement{1} 某数学赛原定入围决赛的女生人数是男生人数的 $25\%$。
+一位女生无法参赛，由一位男生递补，此时女生人数是男生人数的 $20\%$。
+最终有多少人参加决赛？
+
+\statement{2} $2025$ 有多少个不同的正因数？
+
+\statement{3} 半径分别为 $20,30,100$ 的三个圆两两外切。求通过三个圆心的圆的半径。
+
+\statement{4} 给 $4\times4$ 棋盘的十个格子涂色，使四行分别有 $1,2,3,4$ 格涂色，
+四列的涂色格数也分别为 $1,2,3,4$。求涂法数。即使只相差旋转或反射，也分别计数。
+下图两种涂法相差 $90^\circ$ 旋转，因此计为两种。
+
+\begin{center}
+\begin{tikzpicture}[scale=.44]
+\foreach \x/\y in {0/3,2/3,0/2,1/2,2/2,3/2,0/1,2/1,3/1,2/0}
+  \fill[orange!78] (\x,\y) rectangle ++(1,1);
+\draw (0,0) grid (4,4);
+\begin{scope}[xshift=5cm]
+\foreach \x/\y in {1/3,2/3,0/2,1/2,2/2,3/2,1/1,0/0,1/0,2/0}
+  \fill[orange!78] (\x,\y) rectangle ++(1,1);
+\draw (0,0) grid (4,4);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\statement{5} 对十进制整数 $n$，从个位起向左，依次用系数 $1,10,1,10,\ldots$
+乘各位数字并相加，所得为 $f(n)$。例如 $f(6789)=9+80+7+60$。
+在 $f(f(1)),f(f(2)),\ldots,f(f(9999))$ 中，$99$ 出现多少次？
+
+\clearpage
+\statement{6} 图中两条虚线平行。左侧三角形的面积为 $196$，中间四边形的面积为 $539$。
+求右侧三角形的面积。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1.05cm]
+\coordinate(A) at (0,0); \coordinate(B) at (3,0); \coordinate(C) at (5.25,0);
+\coordinate(D) at (.15,2); \coordinate(E) at (1.35,2); \coordinate(F) at (5.8,2);
+\coordinate(G) at (intersection of A--E and D--B);
+\coordinate(H) at (intersection of E--C and B--F);
+\fill[orange!23] (A)--(D)--(G)--cycle;
+\fill[orange!23] (G)--(E)--(H)--(B)--cycle;
+\fill[orange!66] (H)--(F)--(C)--cycle;
+\draw[densely dashed] (-.2,0)--(6,0) (-.2,2)--(6,2);
+\draw (A)--(D)--(B)--(F)--(C)--(E)--(A);
+\node at (.46,1.25){$196$}; \node at (2.35,1.05){$539$};
+\end{tikzpicture}
+\end{center}
+
+\statement{7} 设 $g:\{1,2,\ldots,7\}\to\{1,2,\ldots,7\}$，满足对每个 $n$，
+$g$ 连续作用七次后仍得到 $n$。将 $g(1),\ldots,g(7)$ 按序拼成七位数。
+例如 $g(1)=3,\ g(2)=2,\ g(7)=5$ 时，所得形如 $32{*}{*}{*}{*}5$。能得到多少个不同七位数？
+
+\statement{8} 整系数多项式 $Q(x)$ 的次数至多为 $2025$，
+且 $xQ(x)+Q(x)$ 的各项系数均不超过 $2026$。在这些限制下使 $Q(1)$ 最大，
+求该最大值除以 $1000$ 的余数。
+
+\statement{9} 有多少个两两不全等的直角三角形，其三边均为整数且有一条边长为 $2025$？
+
+\statement{10} 正方形 $ABCD$ 内一点 $P$ 满足 $AP=17,\ BP=11,\ CP=5$。求正方形面积。
+
+\section*{官方答案与选题解答}
+
+\begin{center}
+\begin{tabular}{c|rrrrrrrrrr}
+题号 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\\hline
+答案 & 30 & 15 & 65 & 576 & 101 & 343 & 721 & 338 & 24 & 234
+\end{tabular}
+\end{center}
+
+\solution{7}
+$g^7$ 是恒等映射，故 $g$ 是置换，其循环长度只可能为 $1$ 或 $7$。
+恒等置换有一个，七循环有 $6!$ 个，每个对应不同的七位数。
+
+\solution{8}
+记 $P=(1+x)Q$。$P(-1)=0$ 说明奇次系数之和等于偶次系数之和，
+两者均为 $Q(1)$。奇次系数至多有 $1013$ 项，故 $Q(1)\le1013\cdot2026$。
+取 $Q=2026(1+x^2+\cdots+x^{2024})$ 即可取等。
+\end{document}

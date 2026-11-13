@@ -1,0 +1,81 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第 78 届波兰数学奥林匹克 · 第一阶段解答卷}\par\medskip
+{\small 2026 年 11 月 6 日 \quad 240 分钟 \quad 5 题}
+\end{center}
+\href{https://om.sem.edu.pl/static/app_main/problems/om78_1.pdf?v=1}{官方原卷}
+\quad\href{https://om.sem.edu.pl/static/app_main/problems/om78_1r.pdf?v=1}{官方题解}
+\quad\href{https://om.sem.edu.pl/post/232}{赛程}
+\section*{题面}
+
+\statement{1} 设 $n\ge6$ 为整数，合数 $k,\ell$ 满足
+$n\le k<\ell\le n+\sqrt n$。证明 $k,\ell$ 的最大真因数不相等。
+这里真因数指小于该数本身的正因数。
+
+\statement{2} 设三角形 $ABC$ 满足 $AB<AC$，$M,N$ 分别为 $AB,AC$ 的中点。
+$\triangle CMN$ 的外接圆 $\Omega$ 与直线 $BC$ 再交于 $P\ne C$。
+过 $P,N$ 的两条 $\Omega$ 的切线交于 $Q$。证明 $AQ=QM$。
+
+\statement{3} 设 $x$ 是非零实数，且 $x+1/x$ 为整数。
+证明对任意整系数多项式 $W$，数 $W(x)W(1/x)$ 都是整数。
+
+\statement{4} 在 $m\times n$ 方格棋盘上摆放 $1\times2$ 骨牌，每张横放或竖放，
+恰覆盖两个格子，不得重叠或越界。
+\begin{enumerate}
+\item[(a)] 设 $m=n=100$。不同骨牌覆盖的格子不得共边，但可共顶点。求最多能摆多少张。
+\item[(b)] 设 $m=99,\ n=101$。不同骨牌覆盖的格子既不得共边也不得共顶点。求最多能摆多少张。
+\end{enumerate}
+
+\statement{5} 设整数 $n\ge2$，$p_1,\ldots,p_n$ 为互异素数。
+若 $\sum_{i=1}^n1/p_i=a/b$ 是最简正分数，证明 $a^n\ge n^n b^{n-1}$。
+
+\section*{解答}
+
+\solution{1}
+合数 $\ell$ 有一个不小于 $\sqrt\ell$ 的真因数。
+若最大真因数 $d$ 也整除 $k$，则 $d\mid\ell-k$，进而
+$\sqrt n<\sqrt\ell\le d\le\ell-k\le\sqrt n$，矛盾。
+
+\solution{2}
+$MN\parallel PC$，故圆内接梯形 $PMNC$ 为等腰梯形，
+从而 $MP=NC=AN$。同一外点的切线长相等，故 $QP=QN$。
+由切线与弦所成的角和平行线关系，
+$\angle MPQ=\angle MNP=\angle CPN=\angle ANQ$。
+于是 $\triangle MPQ\cong\triangle ANQ$，得到 $QM=QA$。
+
+\solution{3}
+置 $S_j=x^j+x^{-j}$。由 $S_0=2,\ S_1=x+x^{-1}$ 和
+$S_{j+1}=S_1S_j-S_{j-1}$，各 $S_j$ 均为整数。
+展开 $W(x)W(1/x)$，将指数差为 $j$ 与 $-j$ 的项配对，
+得到整数常数加上若干 $S_j$ 的整系数线性组合。
+
+\solution{4}
+(a) 将棋盘分成 $2500$ 个 $2\times2$ 区块。
+一块若覆盖三格或四格，至少有一对不同骨牌的格子共边。
+故每块至多覆盖两格，最多摆 $2500$ 张。把每行分成 $50$ 对相邻列，
+第 $r$ 行第 $j$ 对仅在 $r+j$ 为偶数时摆一张横骨牌，达到上界。
+(b) 给每张骨牌外扩半格。扩大后的 $2\times3$ 矩形内部两两不交，
+且都在扩大后的 $100\times102$ 棋盘内。面积比给上界 $1700$。
+在第 $1,3,\ldots,99$ 行各摆 $34$ 张横骨牌，起始列为
+$1,4,\ldots,100$，恰达上界。
+
+\solution{5}
+令 $B=\prod_i p_i$。通分后分子 $\sum_i B/p_i$ 对每个 $p_j$ 均非零模 $p_j$，
+所以 $b=B$。对 $1/p_1,\ldots,1/p_n$ 用算术平均与几何平均不等式，
+有 $a/b\ge n b^{-1/n}$，取 $n$ 次幂即得结论。
+\end{document}
