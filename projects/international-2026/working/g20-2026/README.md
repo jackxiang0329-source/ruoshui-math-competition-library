@@ -2,13 +2,13 @@
 
 截至 2026 年 11 月 13 日。按 [G20 的 19 个国家成员](https://www.g20.org.za/about-g20/g20-members/) 建档。每国选一套有代表性的 2026 年高中竞赛或选拔赛。赛季跨年时以所选试卷的实际举行日期为准。欧盟和非盟作为地区组织单列于成员来源，国家覆盖率的分母为 19。
 
-**19 国均已登记来源，15 国已有可查的中文赛卷或工作稿，4 国的整卷仍缺。** 本轮新增 6 份独立整卷 TeX、66 个题位，另有 9 国引用仓库中的既有材料。题数以表中所选卷为准；同一试卷的不同版本不重复计数。
+**19 个国家均有至少一份 2026 年高中竞赛整卷中文材料。** 六批目录包含 10 份独立工作稿（116 个题位）和 9 国的仓库既有材料。题数按表中所选试卷统计，同卷不同版本只计一次。地区赛、全国选拔和决赛的级别见各行。
 
 ## 第 1 批 · 南美洲与墨西哥
 
 | 国家 | 主办方及原卷 | 中文稿与核对结果 |
 |---|---|---|
-| 阿根廷 | [OMA 公告](https://www.oma.org.ar/) · [原题档案](https://oma.org.ar/enunciados/) | 待收第 43 届全国赛高中组。全国赛已由 11 月 9—13 日改为 11 月 15—19 日。本次查阅的官方档案未见该届高中组整卷。 |
+| 阿根廷 | [OMA 官网](https://www.oma.org.ar/) · [OMA 论坛地区赛题档](https://omaforos.com.ar/archivo.php?id=9956) | [第 43 届 OMA 地区赛第三级，3 题](AR-OMA-REGIONAL-N3-2026.tex)。按 9 月 10 日发布的三个题帖整理，第 3 题按题设绘图。全国决赛安排在 11 月 15—19 日，整卷待收。 |
 | 巴西 | [OBM 高中三级赛事说明](https://www.obm.org.br/2026/10/05/45a-obm-tudo-o-que-voce-precisa-saber-sobre-a-prova/) · [GEPEMA 所收带 OBM 抬头的原卷](https://gepema.net/provas/documento/956feadf-11cb-45bf-8cfe-63ea5e3b2fad/) | [第 48 届 OBM 高中三级，6 题](BR-OBM-N3-2026.tex)。原卷两天各 3 题。第 5 题棋盘初始格位置按原卷图转写。原卷正文及官方规程均写第 48 届。 |
 | 墨西哥 | [全国女子 OMM](https://nacionales.ommenlinea.org/femenil26/) · [第二级第一天](https://nacionales.ommenlinea.org/api/examen/file/g8QZLP/CNFOMM26-D1N2.pdf) · [第二级第二天](https://nacionales.ommenlinea.org/api/examen/file/pIVAHS/CNFOMM26-D2N2.pdf) | [全国女子 OMM 第二级，6 题](MX-OMM-FEM-N2-2026.tex)。保留官方原编号 2、3、4、6、7、8，按第二级的两张原卷整理。另一个 [全国预大学组 OMM](https://nacionales.ommenlinea.org/) 于 11 月 16—21 日举行，届时可另收。 |
 
@@ -25,15 +25,15 @@
 |---|---|---|
 | 中国 | [中国数学会赛事与决赛名单公示](https://www.cms.org.cn/article/1526.html) | [2026 年全国高中数学联赛 A 卷，15 题](../../../national-high-school-math-league/league-tex/questions/2026-A.tex)，沿用联赛项目现有题面、来源及质检记录。第 42 届冬令营决赛单独追踪。 |
 | 日本 | [日本数学奥林匹克财团决赛原卷](https://www.imojp.org/archive/mo2026/jmo/problems/jmo36hq.pdf) | [第 36 届 JMO 本选，5 题](../library-restored/2026_Japan_JMO_JGMO_UK_BMO2_14q_draft.tex) 的首卷。对照官方 3 页原卷，包含第三页的空间几何第 5 题。 |
-| 韩国 | [韩国数学会第 40 届 KMO 通知](https://www.kmo.or.kr/board/list.html?cate=45&code=kmo_notice01&num=25756&zleft=kmo&ztitle=01) · [第二试日期公告](https://www.kmo.or.kr/board/view.html?cate=45&code=kmo_notice01&num=26197&zleft=kmo&ztitle=01) | 高中组第二试安排在 11 月 14 日。已核第一试公告与结果入口，尚未核到可逐题对照的 2026 高中组整卷。 |
+| 韩国 | [韩国数学会历年题库](https://www.kmo.or.kr/kmo/sub07.html) · [官方 A 卷及答案](https://www.kms.or.kr/file/fileboard/3068357271_36bf4238_kmo_2026_EAB3A0EB93B1A.pdf) | [第 40 届 KMO 高中组第一试 A 卷，20 题](KR-KMO-R1-HIGH-A-2026.tex)。对照 3 页官方卷，第 2 题按 5、3、1 三行方格和 18 个点重绘，第 9 题以官方交点定义为准。第二试安排在 11 月 14 日，见 [公告](https://www.kmo.or.kr/board/view.html?cate=45&code=kmo_notice01&num=26197&zleft=kmo&ztitle=01)。 |
 
 ## 第 4 批 · 南亚、东南亚、大洋洲与西亚
 
 | 国家 | 主办方及原卷 | 中文稿与核对结果 |
 |---|---|---|
 | 印度 | [HBCSE 原卷](https://olympiads.hbcse.tifr.res.in/wp-content/uploads/2026/01/INMO-2026.pdf) · [含题干的官方终版解答](https://olympiads.hbcse.tifr.res.in/wp-content/uploads/2026/10/INMO_2026.pdf) | [INMO，6 题](IN-INMO-2026.tex)。已核第 3 题劣弧与垂直条件、第 5 题三次反射顺序、第 6 题三种对决结果及 356 小时。 |
-| 印度尼西亚 | [教育部 OSN 高中组公告](https://www.kemendikdasmen.go.id/siaran-pers/16165-osn-dikmen-2026-resmi-dibuka-dorong-pengembangan-talenta-sains-berkelanjutan) · [主办方题库](https://pusatprestasinasional.kemendikdasmen.go.id/bank-soal-OSN) | 已确认全国高中组赛事。可访问的 [数学转载](https://www.catatanmatematika.com/2026/06/soal-osn-k-sma-2026.html) 是县市级 OSN-K，且有若干题文缺条件或转录歧义。全国轮整卷待收。 |
-| 澳大利亚 | [AMT 的 AMO 高中选拔赛安排与结果](https://amt.edu.au/amo) · [官方往年试题库](https://amt.edu.au/department/past-papers) | 2026 年新制下有夏季、冬季和决赛。已核决赛为 9 月 1—2 日两卷各 4 题，尚未取得 AMO 2026 完整原卷。另有 [英澳联合训练卷](https://bmos.ukmt.org.uk/home/ashes-2026.pdf)，其页脚明示不得公开发表。 |
+| 印度尼西亚 | [教育部 OSN 高中组公告](https://www.kemendikdasmen.go.id/siaran-pers/16165-osn-dikmen-2026-resmi-dibuka-dorong-pengembangan-talenta-sains-berkelanjutan) · [Blog Koma／LPC 底本](https://id.scribd.com/document/1060151791/2026-Solusi-OSNK-Mat-SMA-by-Blog-Koma-dan-LPC) | [高中 OSN-K 县市选拔，20 题](ID-OSNK-SMA-2026.tex)。保持底本题序，卷末记录另一转载的编号与条件差异。全国轮整卷待收。 |
+| 澳大利亚 | [墨尔本大学竞赛网站](https://mathscomp.ms.unimelb.edu.au/) · [高中组官方原卷](https://mathscomp.ms.unimelb.edu.au/documents/359/Senior_2026.pdf) | [墨尔本大学中学生数学竞赛高中组，7 题](AU-MELBOURNE-SENIOR-2026.tex)，面向维多利亚州 11—12 年级。第 1 题奖金顺序按官方原文，第 3 题重绘过棱示意。[全国 AMO](https://amt.edu.au/amo) 决赛卷待收。 |
 | 沙特阿拉伯 | [KAUST 赛事官网](https://academy.kaust.edu.sa/program/pre-university/kaust-mathematics-competition/) · [官方题解册](https://academy.kaust.edu.sa/wp-content/uploads/2026/10/KMC-Booklet-First-Round.pdf) | [KAUST 高中组第二轮，8 题](SA-KMC-SENIORS-R2-2026.tex)。按官方册第 33—35 页核对。第 1 题正十边形与正七边形按单位共边重绘，第 8 题由页图核清各分式方向。 |
 
 ## 第 5 批 · 西欧与南欧
@@ -55,4 +55,4 @@
 
 ## 统计口径
 
-新增 66 题是六份新独立 TeX 的题位总数。俄罗斯 8 题在旧混合稿中已有译文，因此这 8 题计为重新核源、按官方题号成卷。其余五套含 58 个本轮新整理的题位。G20 收录和本仓库已有的严格认证 50 套是两套统计口径。除已有明确许可的材料外，新增中文工作稿的公开再版许可尚未核实。
+本轮补入阿根廷、韩国、印度尼西亚、澳大利亚四卷，共 50 题。两轮累计形成 10 份独立 TeX、116 个题位，其中俄罗斯 8 题复用旧混合稿，重新核源并按官方题号成卷。G20 目录按国家覆盖统计，国际项目严格认证按赛卷统计。除有明确许可的材料外，中文学习稿的公开再版许可仍待核实。
