@@ -7,57 +7,71 @@ from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
+PROJECTS = ROOT / "projects"
+LEAGUE = PROJECTS / "national-high-school-math-league"
+LEAGUE_TEX = LEAGUE / "league-tex"
+CMO = PROJECTS / "cmo"
+INTERNATIONAL = PROJECTS / "international-2026"
 errors: list[str] = []
 
 def require(condition: bool, message: str) -> None:
     if not condition:
         errors.append(message)
 
-def file_exists(path: str) -> bool:
-    return (ROOT / path).is_file()
+def require_files(project: Path, files: list[str]) -> None:
+    for name in files:
+        path = project / name
+        require(path.is_file(), f"Missing required file: {path.relative_to(ROOT)}")
 
-required = [
-    "main.tex", "main-questions.tex",
-    "tex/style.tex", "tex/frontmatter/questions-cover.tex",
-    "tex/frontmatter/questions-preface.tex",
+require_files(LEAGUE, [
+    "README.md", "main.tex", "main-questions.tex",
+    "league-tex/style.tex", "league-tex/frontmatter/questions-cover.tex",
+    "league-tex/frontmatter/questions-preface.tex",
     "data/question-only-index.csv", "data/sources.csv",
     "qa/full-audit-12-rounds.md", "qa/full-audit-rounds-1981-2026.md",
     "qa/questions-only-batches.md", "qa/tikz-chronological-stages.md",
-    "international-2026/README.md", "international-2026/CATALOG.md",
-    "international-2026/tracking/round122_50sets_progress.csv",
-    "international-2026/tracking/round131_50sets_progress.csv",
-    "international-2026/tracking/round135_50sets_progress_BWM_audit.csv",
-]
-for p in required:
-    require(file_exists(p), f"Missing required file: {p}")
+    "scripts/build.sh", "scripts/build_questions_only.sh",
+])
+require_files(CMO, ["README.md", "build.sh"])
+require_files(INTERNATIONAL, [
+    "README.md", "CATALOG.md",
+    "tracking/round122_50sets_progress.csv",
+    "tracking/round131_50sets_progress.csv",
+    "tracking/round135_50sets_progress_BWM_audit.csv",
+])
+for old_path in ["main.tex", "main-questions.tex", "tex", "cmo", "international-2026"]:
+    require(not (ROOT / old_path).exists(), f"Old project path still exists: {old_path}")
 
-league_files = sorted((ROOT / "tex/questions").glob("*.tex"))
+league_files = sorted((LEAGUE_TEX / "questions").glob("*.tex"))
 require(len(league_files) == 58, f"Expected 58 national-paper files; found {len(league_files)}")
-figure_files = sorted((ROOT / "tex/diagrams").glob("*.tex"))
+figure_files = sorted((LEAGUE_TEX / "diagrams").glob("*.tex"))
 require(len(figure_files) >= 74, f"Missing national TikZ figure sources: {len(figure_files)}")
-cmo_figures = sorted((ROOT / "cmo/figures").glob("*.tex"))
+cmo_figures = sorted((CMO / "figures").glob("*.tex"))
 require(len(cmo_figures) == 65, f"CMO figure count changed: {len(cmo_figures)}")
-require(file_exists("cmo/build.sh"), "CMO build entry point missing")
-require(not (ROOT / "tex/cmo-1986-2026-zh").exists(), "Old CMO folder still exists")
-certified = sorted((ROOT / "international-2026/certified").rglob("*.tex"))
+certified = sorted((INTERNATIONAL / "certified").rglob("*.tex"))
 require(len(certified) >= 15, f"Lost international certified source files: {len(certified)}")
 
-main = (ROOT / "main-questions.tex").read_text(encoding="utf-8")
-included = re.findall(r"\\input\{tex/questions/([^{}]+)\}", main)
+def check_league_inputs(source: Path) -> list[str]:
+    if not source.is_file():
+        return []
+    body = source.read_text(encoding="utf-8")
+    for name in re.findall(r"\\input\{([^{}]+)\}", body):
+        target = LEAGUE / name
+        if not target.suffix:
+            target = target.with_suffix(".tex")
+        require(target.is_file(), f"{source.relative_to(ROOT)}: missing input {name}")
+    return re.findall(r"\\input\{league-tex/questions/([^{}]+)\}", body)
+
+question_book = LEAGUE / "main-questions.tex"
+included = check_league_inputs(question_book)
 require(len(included) == 58, f"Expected 58 question inputs; got {len(included)}")
 require(len(included) == len(set(included)), "Repeated question input")
-require(len(re.findall(r"\\part\{", main)) == 6, "Six editorial parts not preserved")
-for stem in included:
-    require(file_exists(f"tex/questions/{stem}.tex"), f"Missing included year {stem}")
+if question_book.is_file():
+    require(len(re.findall(r"\\part\{", question_book.read_text(encoding="utf-8"))) == 6,
+            "Six editorial parts not preserved")
 
-for p in league_files:
-    source = p.read_text(encoding="utf-8")
-    for figure in re.findall(r"\\input\{(tex/diagrams/[^{}]+\.tex)\}", source):
-        require(file_exists(figure), f"{p.relative_to(ROOT)}: missing {figure}")
-for source in [ROOT / "main.tex", ROOT / "main-questions.tex"]:
-    for tex in re.findall(r"\\input\{(tex/[^{}]+)\}", source.read_text(encoding="utf-8")):
-        require(file_exists(tex if tex.endswith(".tex") else tex + ".tex"),
-                f"{source.name}: missing source {tex}")
+for source in [LEAGUE / "main.tex", *league_files]:
+    check_league_inputs(source)
 
 # Validates every repo-local Markdown link. External URLs and same-page anchors are excluded.
 md_count, link_count = 0, 0
