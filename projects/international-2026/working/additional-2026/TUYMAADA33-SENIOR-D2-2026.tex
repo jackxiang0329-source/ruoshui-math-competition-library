@@ -1,0 +1,47 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.25em,itemsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=2pt}
+\newcommand{\statement}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第 33 届图伊马达国际奥林匹克数学赛 · 高年级组第 2 场}\par\medskip
+{\small 2026-07（赛事 2–10 日）\quad 雅库茨克，300 分钟，每题 7 分}
+\end{center}
+\href{https://tuymaada.lensky-kray.ru/wp-content/uploads/2026/07/T26-booklet-day2-eng.pdf}{官方题面及题解第 3 页}
+
+\section*{题面}
+
+\statement{5} 若实数无穷数列 $(a_n)_{n\ge1}$ 满足对每个正整数 $n$ 都存在正整数 $k$ 使 $a_n+a_k=a_{n+k}$，就称其为可加延伸数列。证明任意实数 $a_1,\ldots,a_m$ 按所列顺序，都能作为某个可加延伸数列的前 $m$ 项。
+
+\statement{6} 若正数的小数部分可写为 $1/m$，其中 $m$ 为整数，则称它为单位分数型数。设 $q$ 为有理数。证明若每个正整数 $k$ 都使 $q^k$ 为单位分数型数，则 $q=1/n$，其中 $n$ 是正整数。
+
+\statement{7} 苍蝇停在立方体各面的内部。两只蜘蛛轮流行动，斯派克先行。每轮选立方体一个顶点，从与之相接的三个面合计吃掉至少一只苍蝇，可以自由选择各面吃几只。无合法行动者输。各面初始苍蝇数按下方展开图所示，哪只蜘蛛有必胜策略？
+\begin{center}\begin{tikzpicture}[scale=.55]
+\draw (0,0) grid (4,1); \draw (2,-1) rectangle (3,0); \draw (2,1) rectangle (3,2);
+\foreach \x/\y/\n in {.5/.5/20,1.5/.5/21,2.5/.5/22,3.5/.5/25,2.5/1.5/27,2.5/-.5/29} {\node at (\x,\y) {\n};}
+\end{tikzpicture}\end{center}
+
+\statement{8} 向量 $\mathbf{x},\mathbf{y},\mathbf{z}\in\mathbb R^3$ 满足
+\[
+\|\mathbf{x}\|\|\mathbf{y}\|+\|\mathbf{z}\|\|\mathbf{x}+\mathbf{y}+\mathbf{z}\|
+=\|\mathbf{x}+\mathbf{z}\|\|\mathbf{y}+\mathbf{z}\|.
+\]
+证明这三个向量都平行于同一个平面。
+
+\section*{选题解答}
+
+\solution{5} 递推定义 $a_{m+n}=a_n+a_m$（$n\ge1$）。对每个 $n$ 都可以取 $k=m$，所需等式随即成立。
+
+\solution{7} 把每一对相对面中苍蝇较多的一面减到与对面一样多。所选三个面来自三个不同的相对面配对，交于同一顶点，故斯派克首步可以完成。以后第二只蜘蛛每吃掉一些苍蝇，斯派克就在中心对称位置的面上吃掉相同数目。每次均能合法回应，苍蝇总数有限，因此先手胜。
+\end{document}

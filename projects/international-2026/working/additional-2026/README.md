@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 13 日，本目录收录 **161 份独立 TeX、829 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 14 日，本目录收录 **186 份独立 TeX、932 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 | 赛卷 | 日期 | 题位 | 中文稿内容 | 原卷 |
 |---|---|---:|---|---|
@@ -213,3 +213,28 @@
 | [第 22 届沙雷金几何奥林匹克 · 8 年级决赛第 2 场](RU-SHARYGIN22-FINAL-G8-D2-2026.tex) | 2026-08-01 | 4 | 完整题面，附官方题解链接 | [官方题面与题解](https://www.geometry.ru/olimp/2026/2026_final_sol_eng.pdf) |
 | [第 22 届沙雷金几何奥林匹克 · 9 年级决赛第 1 场](RU-SHARYGIN22-FINAL-G9-D1-2026.tex) | 2026-07-31 | 4 | 完整题面，附官方题解链接 | [官方题面与题解](https://www.geometry.ru/olimp/2026/2026_final_sol_eng.pdf) |
 | [第 22 届沙雷金几何奥林匹克 · 9 年级决赛第 2 场](RU-SHARYGIN22-FINAL-G9-D2-2026.tex) | 2026-08-01 | 4 | 完整题面，附官方题解链接 | [官方题面与题解](https://www.geometry.ru/olimp/2026/2026_final_sol_eng.pdf) |
+| [保加利亚全国数学奥林匹克决赛 · 8 年级](BG-NOM-FINAL-G8-2026.tex) | 2026-04-04 | 3 | 完整中文题面 | [题库档案](https://maths.bg/archive/olinat-2026) |
+| [保加利亚全国数学奥林匹克决赛 · 9 年级](BG-NOM-FINAL-G9-2026.tex) | 2026-04-04 至 05 | 6 | 1 道中文选题解答 | [题库档案](https://maths.bg/archive/olinat-2026) |
+| [保加利亚全国数学奥林匹克地区赛 · 8 年级](BG-NOM-REGIONAL-G8-2026.tex) | 2026-02-08 | 4 | 1 道中文选题解答 | [题库档案](https://maths.bg/archive/oliobl-2026) |
+| [保加利亚全国数学奥林匹克地区赛 · 9 年级](BG-NOM-REGIONAL-G9-2026.tex) | 2026-02-08 | 4 | 1 道中文选题解答 | [题库档案](https://maths.bg/archive/oliobl-2026) |
+| [保加利亚全国数学奥林匹克地区赛 · 10 年级](BG-NOM-REGIONAL-G10-2026.tex) | 2026-02-08 | 4 | 1 道中文选题解答 | [题库档案](https://maths.bg/archive/oliobl-2026) |
+| [保加利亚全国数学奥林匹克地区赛 · 11 年级](BG-NOM-REGIONAL-G11-2026.tex) | 2026-02-08 | 4 | 1 道中文选题解答 | [题库档案](https://maths.bg/archive/oliobl-2026) |
+| [保加利亚全国数学奥林匹克地区赛 · 12 年级](BG-NOM-REGIONAL-G12-2026.tex) | 2026-02-08 | 4 | 1 道中文选题解答 | [题库档案](https://maths.bg/archive/oliobl-2026) |
+| [保加利亚冬季数学竞赛 · 8 年级](BG-ZMS-G8-2026.tex) | 2026 年 | 4 | 完整中文题面 | [题库档案](https://maths.bg/archive/zms-2026) |
+| [保加利亚冬季数学竞赛 · 9 年级](BG-ZMS-G9-2026.tex) | 2026 年 | 4 | 1 道中文选题解答 | [题库档案](https://maths.bg/archive/zms-2026) |
+| [保加利亚冬季数学竞赛 · 10 年级](BG-ZMS-G10-2026.tex) | 2026 年 | 4 | 1 道中文选题解答 | [题库档案](https://maths.bg/archive/zms-2026) |
+| [保加利亚冬季数学竞赛 · 11 年级](BG-ZMS-G11-2026.tex) | 2026 年 | 4 | 1 道中文选题解答 | [题库档案](https://maths.bg/archive/zms-2026) |
+| [保加利亚冬季数学竞赛 · 12 年级](BG-ZMS-G12-2026.tex) | 2026 年 | 4 | 1 道中文选题解答 | [题库档案](https://maths.bg/archive/zms-2026) |
+| [荷兰数学奥林匹克 · 国家队三月选拔](NL-NWO-TEAM-B-2026.tex) | 2026-03-06 | 5 | 1 道中文选题解答，附官方题解入口 | [原卷](https://www.wiskundeolympiade.nl/phocadownload/opgaven/teamselectie/2026/B2026_opgaven.pdf) |
+| [荷兰数学奥林匹克 · IMO 国家队选拔第 1 场](NL-NWO-TEAM-C-2026.tex) | 2026-06-03 | 4 | 1 道中文选题解答，附官方题解入口 | [原卷](https://www.wiskundeolympiade.nl/phocadownload/opgaven/teamselectie/2026/C2026_opgaven.pdf) |
+| [荷兰数学奥林匹克 · IMO 国家队选拔第 2 场](NL-NWO-TEAM-D-2026.tex) | 2026-06-04 | 4 | 完整中文题面，附官方题解入口 | [原卷](https://www.wiskundeolympiade.nl/phocadownload/opgaven/teamselectie/2026/D2026_opgaven.pdf) |
+| [荷兰数学奥林匹克 · IMO 国家队选拔第 3 场](NL-NWO-TEAM-E-2026.tex) | 2026-06-05 | 4 | 完整中文题面，附官方题解入口 | [原卷](https://www.wiskundeolympiade.nl/phocadownload/opgaven/teamselectie/2026/E2026_opgaven.pdf) |
+| [第 33 届图伊马达国际奥林匹克数学赛 · 青年组第 1 场](TUYMAADA33-JUNIOR-D1-2026.tex) | 2026-07（赛事 2–10 日） | 4 | 1 道中文选题解答，附官方题解入口 | [原卷](https://tuymaada.lensky-kray.ru/wp-content/uploads/2026/07/T26-booklet-day1-eng.pdf) |
+| [第 33 届图伊马达国际奥林匹克数学赛 · 青年组第 2 场](TUYMAADA33-JUNIOR-D2-2026.tex) | 2026-07（赛事 2–10 日） | 4 | 完整中文题面，附官方题解入口 | [原卷](https://tuymaada.lensky-kray.ru/wp-content/uploads/2026/07/T26-booklet-day2-eng.pdf) |
+| [第 33 届图伊马达国际奥林匹克数学赛 · 高年级组第 1 场](TUYMAADA33-SENIOR-D1-2026.tex) | 2026-07（赛事 2–10 日） | 4 | 1 道中文选题解答，附官方题解入口 | [原卷](https://tuymaada.lensky-kray.ru/wp-content/uploads/2026/07/T26-booklet-day1-eng.pdf) |
+| [第 33 届图伊马达国际奥林匹克数学赛 · 高年级组第 2 场](TUYMAADA33-SENIOR-D2-2026.tex) | 2026-07（赛事 2–10 日） | 4 | 2 道中文选题解答，附官方题解入口 | [原卷](https://tuymaada.lensky-kray.ru/wp-content/uploads/2026/07/T26-booklet-day2-eng.pdf) |
+| [第 38 届巴拉圭全国青少年数学奥林匹克决赛 · 第 2 级](PY-ONJ38-FINAL-N2-2026.tex) | 2026-10-10 | 5 | 3 道中文选题解答，附官方题解入口 | [原卷](https://drive.google.com/file/d/1V9Ci6XpyT_VDaTgh-1wKa6e2NK635v5c/view) |
+| [第 38 届巴拉圭全国青少年数学奥林匹克决赛 · 第 3 级](PY-ONJ38-FINAL-N3-2026.tex) | 2026-10-10 | 5 | 3 道中文选题解答，附官方题解入口 | [原卷](https://drive.google.com/file/d/1o7Xb6TrkI-bUjOSP1397zcG9y24o4vcs/view) |
+| [越南全国高中数学奥林匹克 · 第 1 场](VN-VMO-D1-2026.tex) | 2025-12-25 | 4 | 1 道中文选题解答，附官方题解入口 | [原卷](https://cdn.nhandan.vn/files/_f8Rw1Efnw5mHFnqfeCpoU1Fuzb-ohfWnJC5CR5zMX4/01toan.pdf) |
+| [越南全国高中数学奥林匹克 · 第 2 场](VN-VMO-D2-2026.tex) | 2025-12-26 | 3 | 1 道中文选题解答，附官方题解入口 | [原卷](https://cdn.nhandan.vn/files/_f8Rw1Efnw5mHFnqfeCpoU1Fuzb-ohfWnJC5CR5zMX4/01toan.pdf) |
+| [第 30 届青少年巴尔干数学奥林匹克](JBMO30-2026.tex) | 2026-06-17 | 4 | 1 道中文选题解答 | [原卷](https://jbmo2026.ssmr.ro/wp-content/uploads/2026/06/English_JBMO2026.pdf) |
