@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 14 日，本目录收录 **478 份赛卷、2,682 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 14 日，本目录收录 **481 份赛卷、2,795 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -689,3 +689,14 @@
 | [休斯敦大学高中数学竞赛 · 代数一卷](../collections/README.md#us-uh-hsmc-algebra1-2026) | 2026-01-31 | 40 | [大学官网试卷](https://mathcontest.uh.edu/Exams2026/UH_Algebra_1_Contest_2026.pdf) | 全 40 题 |
 | [休斯敦大学高中数学竞赛 · 代数二卷](../collections/README.md#us-uh-hsmc-algebra2-2026) | 2026-01-31 | 26 | [大学官网试卷](https://mathcontest.uh.edu/Exams2026/UH_Algebra_2_Contest_2026.pdf) | 全 26 题 |
 | [休斯敦大学高中数学竞赛 · 计算卷](../collections/README.md#us-uh-hsmc-calculation-2026) | 2026-01-31 | 29 | [大学官网试卷](https://mathcontest.uh.edu/Exams2026/UH_Calculation_Contest_2026.pdf) | 全 29 题 |
+
+
+## 2026 年 11 月 14 日续录 · 休斯敦大学高中数学竞赛微积分预备、统计与几何
+
+本批录入 3 份赛卷、113 个原卷题位和 113 道中文解答。三卷均按大学官网原卷新译，附逐题解答或原题条件分析。原题位保留各卷编号，本批有 5 个跨卷重复题位。[逐卷质检与勘误](../../qa/batches-2026-11-14.md#batch-2026-11-14-houston-precalculus-statistics-geometry)
+
+| 赛卷 | 考试或提交日期 | 题位 | 题面与评分资料 | 中文解答题号 |
+|---|---|---:|---|---|
+| [休斯敦大学高中数学竞赛 · 微积分预备卷](../collections/README.md#us-uh-hsmc-precalculus-2026) | 2026-01-31 | 39 | [大学官网试卷](https://mathcontest.uh.edu/Exams2026/UH_Precalculus_Contest_2026.pdf) | 全 39 题 |
+| [休斯敦大学高中数学竞赛 · 统计卷](../collections/README.md#us-uh-hsmc-statistics-2026) | 2026-01-31 | 42 | [大学官网试卷](https://mathcontest.uh.edu/Exams2026/UH_Statistics_Contest_2026.pdf) | 全 42 题 |
+| [休斯敦大学高中数学竞赛 · 几何卷](../collections/README.md#us-uh-hsmc-geometry-2026) | 2026-01-31 | 32 | [大学官网试卷](https://mathcontest.uh.edu/Exams2026/UH_Geometry_Contest_2026.pdf) | 全 32 题 |
