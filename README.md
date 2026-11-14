@@ -26,4 +26,4 @@
 - [Git 历史包](_history/)保存三个原独立仓库的 `.bundle`。
 ## 相关仓库
 
-[数学翻译](https://github.com/jackxiang0329-source/ruoshui_math_tran) · [数学专题笔记](https://github.com/jackxiang0329-source/ruoshui-math-notes) · [QQ 群试题](https://github.com/jackxiang0329-source/ruoshui-math-qq-problems)
+[全部仓库索引](https://github.com/jackxiang0329-source/math-delivery-packs/blob/main/MATH_REPOSITORIES.md) · [数学翻译](https://github.com/jackxiang0329-source/ruoshui_math_tran) · [数学专题笔记](https://github.com/jackxiang0329-source/ruoshui-math-notes) · [QQ 群试题](https://github.com/jackxiang0329-source/ruoshui-math-qq-problems)
