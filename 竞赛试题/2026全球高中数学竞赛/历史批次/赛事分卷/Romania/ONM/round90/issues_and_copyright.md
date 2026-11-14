@@ -25,3 +25,10 @@
 - 50套目标，历史37/43与南非44/60均为未经完整审核的基线；两套可记为完整中文题面草稿，但新增严格独立终审整卷为0。
 - 本地网络不能下载官方PDF原始字节，因此没有官方源PDF哈希，不能冒称完成离线逐字字节交叉校验。
 - 南非Grade12、G10题17印刷风险、墨西哥蜘蛛网图、USAMTS半圆图及法国原卷仍待处理。
+
+## 中文 TeX 查阅
+
+两份整卷 TeX 与高中数学竞赛工作库的对应稿逐文件核对，Git blob SHA 一致。以下链接保留工作稿入口和第 90 轮快照。
+
+- 11 年级：[高中数学竞赛工作库 TeX](https://github.com/jackxiang0329-source/ruoshui-highschool-math/blob/main/projects/international-2026/working/ONM2026_G11_study_draft.tex) · [本轮原文件快照](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/dd884df51f3b279bf418a64c07fdffb7d6954db5/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E8%B5%9B%E4%BA%8B%E5%88%86%E5%8D%B7/Romania/ONM/round90/ONM2026_G11_full_chinese.tex)。
+- 12 年级：[高中数学竞赛工作库 TeX](https://github.com/jackxiang0329-source/ruoshui-highschool-math/blob/main/projects/international-2026/working/ONM2026_G12_study_draft.tex) · [本轮原文件快照](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/dd884df51f3b279bf418a64c07fdffb7d6954db5/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E8%B5%9B%E4%BA%8B%E5%88%86%E5%8D%B7/Romania/ONM/round90/ONM2026_G12_full_chinese.tex)。
