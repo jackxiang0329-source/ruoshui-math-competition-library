@@ -19,7 +19,7 @@
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲](#latin-america) | 21 |
 | [中东与非洲](#middle-east-africa) | 10 |
-| [美国与加拿大](#north-america) | 42 |
+| [美国与加拿大](#north-america) | 47 |
 | [北欧](#northern-europe) | 11 |
 | [俄罗斯](#russia) | 42 |
 | [塞尔维亚](#serbia) | 28 |
@@ -523,6 +523,11 @@
 | <a id="us-uh-hsmc-precalculus-2026"></a>[US-UH-HSMC-PRECALCULUS-2026](north-america.tex#L4955) | [全球补充](../additional-2026/README.md) |
 | <a id="us-uh-hsmc-statistics-2026"></a>[US-UH-HSMC-STATISTICS-2026](north-america.tex#L5183) | [全球补充](../additional-2026/README.md) |
 | <a id="us-uh-hsmc-geometry-2026"></a>[US-UH-HSMC-GEOMETRY-2026](north-america.tex#L5455) | [全球补充](../additional-2026/README.md) |
+| <a id="us-gatech-hsmd-competitive-2026"></a>[US-GATECH-HSMD-COMPETITIVE-2026](north-america.tex#L5630) | [全球补充](../additional-2026/README.md) |
+| <a id="us-gatech-hsmd-exploratory-2026"></a>[US-GATECH-HSMD-EXPLORATORY-2026](north-america.tex#L5775) | [全球补充](../additional-2026/README.md) |
+| <a id="us-gatech-hsmd-proof-2026"></a>[US-GATECH-HSMD-PROOF-2026](north-america.tex#L5967) | [全球补充](../additional-2026/README.md) |
+| <a id="us-gatech-hsmd-team-2026"></a>[US-GATECH-HSMD-TEAM-2026](north-america.tex#L6038) | [全球补充](../additional-2026/README.md) |
+| <a id="us-arml-power-spring-2026"></a>[US-ARML-POWER-SPRING-2026](north-america.tex#L6150) | [全球补充](../additional-2026/README.md) |
 
 <a id="northern-europe"></a>
 

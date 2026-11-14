@@ -5626,3 +5626,662 @@ print(total/1001)
 \sol{32} 圆心为 $(1,5/2)$，半径为 $\sqrt{6^2+9^2}/2=3\sqrt{13}/2$，所以和为 $\boxed{(7+3\sqrt{13})/2}$。
 
 \end{document}
+% === US-GATECH-HSMD-COMPETITIVE-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+
+\newcommand{\two}[2]{\par{\small (A)~#1\qquad(B)~#2}\par}
+\newcommand{\three}[3]{\par{\small (A)~#1\qquad(B)~#2\qquad(C)~#3}\par}
+\newcommand{\four}[4]{\par{\small (A)~#1\qquad(B)~#2\qquad(C)~#3\qquad(D)~#4}\par}
+\newcommand{\five}[5]{\par{\small (A)~#1\quad(B)~#2\quad(C)~#3\quad(D)~#4\quad(E)~#5}\par}
+\newcommand{\pick}[1]{\textbf{选 #1。}\enspace}
+\begin{document}
+
+
+\begin{center}
+{\Large\sffamily\bfseries 佐治亚理工学院高中数学日}\par\smallskip
+竞技轮\par {\small 2026-03-07}
+\end{center}
+\href{https://drive.google.com/file/d/1c5vCzwvUKxQVVMd2MsuZXiH1MzM4qASn/view}{主办方原卷}\quad \href{https://drive.google.com/file/d/1tRItZKbMAHfRe0ebYuAe7wP3yMGm5WYS/view}{主办方题解}\par
+\href{https://hsmd.math.gatech.edu/solutions/}{Georgia Tech 赛事档案}\par
+\section*{题面}
+\q{1}{2} 若 $\ell=2/a$、$b=3/u$，求乘积 $\ell abubu$。
+\four{$3$}{$6$}{$12$}{$18$}
+
+\q{2}{2} 把 $15$ 块相同的巧克力装进若干袋，每袋数量相同且至少一块。有多少种分法？
+\four{$2$}{$4$}{$5$}{$6$}
+
+\q{3}{2} 一盏灯由八个开关控制，拨动任意一个都会让灯在亮与灭之间切换。起初五个开关向上、三个向下，灯亮。每个开关都拨一次后，灯是什么状态？
+\three{亮}{灭}{无法确定}
+
+\q{4}{3} 有人声称能用恰好 $100$ 张面额为 $1,3,5$ 美元的钞票凑出 $123$ 美元。这可能吗？
+\two{可能}{不可能}
+
+\q{5}{3} 丹每年长高一英寸，胡须每月长长一英寸。每次理发师剪去一英寸。为了让胡须末端到地面的距离长期保持不变，他平均每年应修剪几次？
+\four{零次}{$11$ 次}{$12$ 次}{$13$ 次}
+
+\q{6}{3} 下列五句话恰有一句为真。哪一句？
+\five{本句为真}{E 句为假}{A 句为真}{前面各句均为假}{本句为真}
+
+\q{7}{3} 一个有 $17$ 支球队的联赛，要让每队在一季中与恰好 $9$ 支其他球队交手。这样的对阵关系存在吗？
+\two{存在}{不存在}
+
+\q{8}{3} 求 $\log_{\sqrt{2026}}(2026\sqrt{2026})$。
+\four{$1$}{$3/2$}{$3$}{$2026$}
+
+\q{9}{4} 均匀二十面骰取值为 $1$ 至 $20$，结果至少为 $11$ 才算击中。方式一是掷一枚后加整数 $y$，方式二是独立掷两枚、取较大值。使方式一的击中概率严格更大的最小整数 $y$ 为多少？
+\four{$2$}{$4$}{$6$}{$8$}
+
+\q{10}{4} 把四个等重且相同的鸡蛋放进两行四列的蛋盒，每格至多放一个。若要求四蛋重心在盒中心，有多少种放法？
+\four{$6$}{$7$}{$8$}{$9$}
+
+\q{11}{4} 独立掷七枚均匀骰子，面数依次为 $4,6,8,10,10,12,20$，每枚标号从 $1$ 开始。求点数和为偶数的概率。
+\four{$2/5$}{$3/7$}{$5/8$}{$1/2$}
+
+\q{12}{5} 七个盒中两个有奖。均匀随机排列成一圈，求两个有奖盒相邻的概率。
+\four{$1/6$}{$1/7$}{$1/3$}{$2/5$}
+
+\q{13}{5} 五个土豆分别重 $100,440,230,150,360$ 克。每刀只把一块平分。若要最重的一块至多是最轻一块的两倍，最少切几刀？
+\four{$2$}{$3$}{$4$}{$5$}
+
+\q{14}{5} 二十人各戴红帽或蓝帽，人人能看见其他人的帽子。看见至少十二顶红帽的人举手。若有人举手但也有人未举手，共有几顶红帽？
+\four{$11$}{$12$}{$13$}{无法确定}
+
+\q{15}{5} 十二片花瓣围成一圈。每种颜色恰染以某一花瓣为起点、绕圈每隔 $k$ 个位置形成的整组等距花瓣，其中 $1\le k\le6$。不同颜色染的片数互异，每片至多一种颜色。最多能用多少种颜色？
+\four{$1$}{$2$}{$3$}{$6$}
+
+\q{16}{6} 设 Walsh 矩阵 $A_0=(1)$，$A_{n+1}=\left(\begin{smallmatrix} A_n&A_n\\ A_n&-A_n\end{smallmatrix}\right)$。哪个选项最接近 $A_{2026}$ 所有元素的平均值？
+\four{$0$}{$1/4$}{$-1/4$}{$1/2$}
+
+\q{17}{6} 一副牌含点数 $1$ 至 $13$ 各四张。自己持有 $4,7$，已翻开的三张公共牌为 $8,10,12$。从余下 $47$ 张随机翻开两张。最终七张牌的点数含五个连续整数的概率是多少？
+\four{$64/1081$}{$16/1081$}{$48/1081$}{$1/7$}
+
+\q{18}{7} 从边长为 $1$ 的等边三角形开始，反复连接当前三角形的三个边中点得到下一三角形。求所有三角形的周长之和。
+\four{$3\sqrt3$}{$6$}{$12$}{$\infty$}
+
+\q{19}{7} 不同字母代表不同数字，$SIX$ 为三位整数且 $SEVEN$ 为五位整数。若 $SIX\times67=SEVEN$，求 $S$。
+\four{$1$}{$2$}{$3$}{$4$}
+
+\q{20}{8} 从边长 $1$ 的正方形开始，作内切圆，再作圆的内接正方形，如此循环。每层都将方形内、对应内切圆外的部分涂色。求涂色总面积。
+\four{$2-\pi/2$}{$3-3\pi/4$}{$\pi/4$}{$1/2-\pi/8$}
+
+\q{21}{8} 数列满足 $a_0=0,a_1=3$，且 $a_{n+1}=4a_n-3a_{n-1}$。求 $a_{100}$。
+\four{$300$}{$3(3^{100}-1)/2$}{$3^{100}$}{$(3^{101}-1)/2$}
+
+\q{22}{8} 多少个由三个不同整数组成的集合 $\{a,b,c\}$ 满足 $\log_{10}a+\log_{10}b+\log_{10}c=\log_{10}(a+b+c)+\log_{10}2$？
+\four{$0$}{$1$}{$2$}{$3$}
+
+\Needspace{10\baselineskip}
+\section*{中文解答}
+\sol{1} \pick{D} 重新分组为 $(\ell a)(bu)^2=2\cdot3^2=18$。
+
+\sol{2} \pick{B} 每袋的块数可以是 $15$ 的任一正因数，即 $1,3,5,15$。按原题解计入只用一袋的情况。
+
+\sol{3} \pick{A} 每拨一次状态翻转，八次是偶数次，故回到初态。
+
+\sol{4} \pick{B} 偶数张奇数面额的和为偶数。
+
+\sol{5} \pick{B} 身高每年增加 $1$ 英寸，所以胡须净增长也应为 $1$。原本增长 $12$，需剪去 $11$。
+
+\sol{6} \pick{B} A 与 C 同真同假，不能同真，故都为假。若 B 为假，则 E 为真，且 A、B、C 都假会使 D 也真，矛盾。因此 B 为真，其他均为假。
+
+\sol{7} \pick{B} 用无向边表示交手关系。度数和 $17\cdot9=153$ 为奇数，但每条边贡献 $2$。
+
+\sol{8} \pick{C} 真数是底数的三次方。
+
+\sol{9} \pick{C} 方式二失败概率为 $(10/20)^2=1/4$。加 $5$ 时击中率恰为 $15/20$，加 $6$ 后更高；击中率随 $y$ 不减。
+
+\sol{10} \pick{C} 每行恰两蛋，四个列号之和为 $10$。单行从 $1,2,3,4$ 选二的列和频数，按和 $3,4,5,6,7$ 为 $1,1,2,1,1$。上下行配对共有 $1+1+4+1+1=8$ 种。
+
+\sol{11} \pick{D} 固定其余骰子的点数后，四面骰恰有一半结果给出所需奇偶性。
+
+\sol{12} \pick{C} 固定第一个有奖盒，第二个在另外六处等可能，其中两处相邻。
+
+\sol{13} \pick{D} 最轻的一块至多 $100$ 克，所以终态每块至多 $200$。$440$ 必先一切为二，再分别切两个 $220$；$230$ 和 $360$ 各至少一刀，故至少五刀。照此切得新块重 $110,115,180$，其余仍为 $100,150$，满足要求。
+
+\sol{14} \pick{B} 若红帽数为 $r$，红帽者看见 $r-1$ 顶，蓝帽者看见 $r$ 顶。举手门槛必须恰夹在这两个数之间，故 $r=12$。
+
+\sol{15} \pick{B} 环上允许的实际间隔为 $1,2,3,4,6$，因闭合后间隔须整除 $12$。两颜色若间隔互素，其剩余类必有交点，故 $2$ 不能与 $3$ 同用，$3$ 不能与 $4$ 同用。若要三种，只能尝试 $2,4,6$。间隔 $2$ 先占一种奇偶性，另两组只能占另一种奇偶性，但同奇偶性的模 $4$ 与模 $6$ 剩余类有交点。两种可达，例如分别用奇数位置和 $0\bmod 4$ 的位置。
+
+\sol{16} \pick{A} 递推一步元素总和乘 $2$，元素总数乘 $4$，所以平均值是 $2^{-2026}$。
+
+\sol{17} \pick{C} 检查从 $1$ 到 $9$ 开始的五连号，只有 $4$ 至 $8$、$6$ 至 $10$、$7$ 至 $11$、$8$ 至 $12$ 缺至多两种牌。分别须补 $\{5,6\},\{6,9\},\{9,11\},\{9,11\}$，共三种不同补牌对。每个点数仍有四张，故概率为 $3\cdot16/\binom{47}{2}=48/1081$。
+
+\sol{18} \pick{B} 周长首项为 $3$，公比 $1/2$，和为 $3/(1-1/2)=6$。
+
+\sol{19} \pick{A} 对 $S\ge3$，$SIX\times67<6700(S+1)\le10000S$，矛盾。若 $S=2$，最大积为 $299\cdot67=20033$，要达到 $20000$ 只能用 $299$，但 $I,X$ 不能相等。$187\cdot67=12529$ 给出合法实例。
+
+\sol{20} \pick{A} 每层方形面积是上层的 $1/2$，圆占同层方形面积的 $\pi/4$。各涂色区域除边界外互不交，总面积为 $(1-\pi/4)\sum_{k\ge0}2^{-k}=2-\pi/2$。
+
+\sol{21} \pick{B} 差分 $d_n=a_n-a_{n-1}$ 满足 $d_{n+1}=3d_n$ 且 $d_1=3$，于是 $a_{100}=\sum_{n=1}^{100}3^n=3(3^{100}-1)/2$。
+
+\sol{22} \pick{C} 等式要求三数为正且 $abc=2(a+b+c)$。令 $a<b<c$。若 $a\ge2$，则 $2=abc/(a+b+c)\ge 2\cdot3\cdot4/(2+3+4)=8/3$，因为比值随各变量严格递增，矛盾。故 $a=1$，等式化为 $(b-2)(c-2)=6$，由 $1<b<c$ 得 $(b,c)=(3,8),(4,5)$。
+
+\end{document}
+% === US-GATECH-HSMD-EXPLORATORY-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+
+\newcommand{\two}[2]{\par{\small (A)~#1\qquad(B)~#2}\par}
+\newcommand{\three}[3]{\par{\small (A)~#1\qquad(B)~#2\qquad(C)~#3}\par}
+\newcommand{\four}[4]{\par{\small (A)~#1\qquad(B)~#2\qquad(C)~#3\qquad(D)~#4}\par}
+\newcommand{\five}[5]{\par{\small (A)~#1\quad(B)~#2\quad(C)~#3\quad(D)~#4\quad(E)~#5}\par}
+\newcommand{\pick}[1]{\textbf{选 #1。}\enspace}
+\begin{document}
+
+
+\begin{center}
+{\Large\sffamily\bfseries 佐治亚理工学院高中数学日}\par\smallskip
+探索轮\par {\small 2026-03-07}
+\end{center}
+\href{https://drive.google.com/file/d/1FO5pkpo6_XTu0Byji4hKNqAPfnyyKEoB/view}{主办方原卷}\quad \href{https://drive.google.com/file/d/13l9Bq0CWO9v2EKBpnU2DSf0poUlHyEyJ/view}{主办方题解}\par
+\href{https://hsmd.math.gatech.edu/solutions/}{Georgia Tech 赛事档案}\par
+\section*{题面}
+\q{1}{2} 三个偶数相加，所得是偶数还是奇数？
+\two{偶数}{奇数}
+
+\q{2}{2} 三个奇数相加，所得是偶数还是奇数？
+\two{偶数}{奇数}
+
+\q{3}{2} 判断 $22\cdot33+45+15\cdot7$ 的奇偶性。
+\two{偶数}{奇数}
+
+\q{4}{2} 能否用 $1\times2$ 骨牌完整覆盖 $3\times3$ 棋盘，每块对齐两个单位格且互不重叠？
+\two{能}{不能}
+
+\q{5}{2} 有人声称能用恰好 $100$ 张面额为 $1,3,5$ 美元的钞票凑出 $123$ 美元。这可能吗？
+\two{可能}{不可能}
+
+\q{6}{3} 图中的森林步道连接各座小屋。暴风雨会阻断一条步道，只能保护一条使其绝不受阻。保护哪条才能保证任意两小屋仍可互通？
+\begin{center}\begin{tikzpicture}[scale=.8]
+\coordinate (L) at (0,0);\coordinate (U) at (1,1);\coordinate (V) at (1,-1);
+\coordinate (M) at (2,0);\coordinate (N) at (3,0);\coordinate (R) at (4,1);\coordinate (S) at (4,-1);
+\draw (L)--node[above left]{A}(U)--(M)--node[below right]{B}(V)--(L);
+\draw (M)--node[above]{C}(N)--(R)--node[right]{D}(S)--(N);
+\foreach \p in {L,U,V,M,N,R,S}{\fill(\p)circle(2pt);}
+\end{tikzpicture}\end{center}
+\four{A}{B}{C}{D}
+
+\q{7}{3} 若 $\ell=2/a$、$b=3/u$，求乘积 $\ell abubu$。
+\four{$3$}{$6$}{$12$}{$18$}
+
+\q{8}{4} 一盏灯由八个开关控制，拨动任意一个都会让灯在亮与灭之间切换。起初五个开关向上、三个向下，灯亮。每个开关都拨一次后，灯是什么状态？
+\three{亮}{灭}{无法确定}
+
+\q{9}{4} 包括你在内二十名同学坐五张四人桌，座位由别人安排。要保证同桌至少有一位朋友，你在其余十九人中至少要有多少朋友？
+\four{$16$}{$17$}{$18$}{$19$}
+
+\q{10}{4} 丹每年长高一英寸，胡须每月长长一英寸。每次理发师剪去一英寸。为了让胡须末端到地面的距离长期保持不变，他平均每年应修剪几次？
+\four{零次}{$11$ 次}{$12$ 次}{$13$ 次}
+
+\q{11}{4} 下列五句话恰有一句为真。哪一句？
+\five{本句为真}{E 句为假}{A 句为真}{前面各句均为假}{本句为真}
+
+\q{12}{5} 风扇每拉一次按关、高、中、低、关的顺序切换。开始时关闭，拉 $100$ 次后处于哪一档？
+\four{关}{高}{中}{低}
+
+\q{13}{5} 一枚棋子从 $8\times8$ 棋盘中央四格中的一格出发，每步只能上下左右走一格。恰走 $2026$ 步后，有多少格可能成为终点？
+\four{$4$}{$32$}{$62$}{$64$}
+
+\q{14}{5} 冰淇淋有六种口味，汤姆和凯莉各独立均匀选一种。求至少一人选到巧克力或香草的概率。
+\four{$1/9$}{$1/3$}{$1/2$}{$5/9$}
+
+\q{15}{5} 四人各寄一封情书，正确收件人各不相同。四封信被均匀随机分派，每人正好一封。所有信都寄对的概率是多少？
+\four{$1/6$}{$1/9$}{$1/12$}{$1/24$}
+
+\q{16}{6} 一个矩形被一条横线和一条竖线分为四个小矩形。左上、左下、右下的面积依次为 $12,9,15$。求右上面积。
+\four{$15$}{$17$}{$20$}{$25$}
+
+\q{17}{6} 将编号 $1$ 至 $99$ 的帽子随机打乱，分成三堆，每堆 $33$ 顶。每天随机从尚非空的一堆顶部选一顶戴。问先戴到 $1$ 号而后戴到 $99$ 号的概率。
+\four{$1/4$}{$1/3$}{$1/2$}{$2/3$}
+
+\q{18}{6} 把 $15$ 块相同的巧克力装进若干袋，每袋数量相同且至少一块。有多少种分法？
+\four{$2$}{$4$}{$5$}{$6$}
+
+\q{19}{6} 一份报纸价值 $1$ 美元。某人有一分、五分、十分和二十五分硬币，手里的硬币足够按这些面值的任意可行配法凑出 $1$ 美元。问他至少有多少枚硬币？
+\four{$41$}{$118$}{$126$}{$134$}
+
+\q{20}{7} 二十人各戴红帽或蓝帽，人人能看见其他人的帽子。看见至少十二顶红帽的人举手。若有人举手但也有人未举手，共有几顶红帽？
+\four{$11$}{$12$}{$13$}{无法确定}
+
+\q{21}{7} 独立掷二十枚均匀六面骰，求点数和能被 $3$ 整除的概率。
+\four{$1/3$}{$1/6$}{$(1/3)^{20}$}{$(1/6)^{20}$}
+
+\q{22}{7} 红、黄、蓝、绿四袋糖排成一列，共 $40$ 颗。蓝袋最右，红袋右边共 $27$ 颗，黄袋右边共 $32$ 颗，蓝袋左边共 $27$ 颗。哪袋糖最多？
+\four{红}{黄}{蓝}{绿}
+
+\q{23}{8} 两张卡片朝上一面分别为字母 B 和空白。有人声称两张卡都满足“若一面写有数字，另一面就空白”。已知此断言为假。至少翻哪张卡可以证伪？
+\four{只翻 B 卡}{只翻空白卡}{两张都要翻}{无法证伪}
+
+\q{24}{8} 用 $27$ 枚标准六面骰拼成 $3\times3\times3$ 大立方体。相对面点数和为 $7$。外露面点数总和的最小值是多少？
+\four{$72$}{$90$}{$96$}{$108$}
+
+\q{25}{8} 学校在前方 $150$ 步处。约翰每次先前进 $10$ 步，再退 $3$ 步，抵达学校后立即停止。问总共走了多少步，含后退？
+\four{$270$}{$273$}{$276$}{$279$}
+
+\q{26}{9} 长 $31$ 米的栅栏，两人分别从左右两端向中间涂两种颜色。两段已涂部分的中点相距 $22$ 米。求未涂长度。
+\four{$10$ 米}{$13$ 米}{$18$ 米}{$22$ 米}
+
+\q{27}{9} 平面上有 $2026$ 人，位置各不相同。若两人之间的线段上有第三人，则这两人互相看不见。求最大整数 $k$，使任意排布中总有人至少能看到 $k$ 人。
+\four{$0$}{$1$}{$2$}{$3$}
+
+\q{28}{9} 从边长为 $1$ 的等边三角形开始，反复连接当前三角形的三个边中点得到下一三角形。求所有三角形的周长之和。
+\four{$3\sqrt3$}{$6$}{$12$}{$\infty$}
+
+\q{29}{10} 互不相同的数字 $A,B,C$ 都介于 $1$ 和 $9$。两位数 $\overline{AB}$ 能被 $9$ 整除，且 $A=2C+1,\ B+C<A$。求 $A+B+C$。
+\four{$10$}{$11$}{$12$}{$13$}
+
+\q{30}{10} 不同字母代表不同数字，$SIX$ 为三位整数且 $SEVEN$ 为五位整数。若 $SIX\times67=SEVEN$，求 $S$。
+\four{$1$}{$2$}{$3$}{$4$}
+
+\Needspace{10\baselineskip}
+\section*{中文解答}
+\sol{1} \pick{A} 每项模 $2$ 都为零，和也为零。
+
+\sol{2} \pick{B} 三个余数 $1$ 之和模 $2$ 为 $1$。
+
+\sol{3} \pick{A} 第一项偶，后两项奇，合计为偶。
+
+\sol{4} \pick{B} 覆盖总格数必须为偶数，棋盘有九格。
+
+\sol{5} \pick{B} 偶数张奇数面额的和为偶数。
+
+\sol{6} \pick{C} C 是连接两个圈的唯一边，去掉它会断开。每个圈上去掉任意一边仍连通。
+
+\sol{7} \pick{D} 重新分组为 $(\ell a)(bu)^2=2\cdot3^2=18$。
+
+\sol{8} \pick{A} 每拨一次状态翻转，八次是偶数次，故回到初态。
+
+\sol{9} \pick{B} 同桌还有三席。若有 $17$ 位朋友，非朋友至多两人；若只有 $16$ 位，三个非朋友可全部坐到同桌。
+
+\sol{10} \pick{B} 身高每年增加 $1$ 英寸，所以胡须净增长也应为 $1$。原本增长 $12$，需剪去 $11$。
+
+\sol{11} \pick{B} A 与 C 同真同假，不能同真，故都为假。若 B 为假，则 E 为真，且 A、B、C 都假会使 D 也真，矛盾。因此 B 为真，其他均为假。
+
+\sol{12} \pick{A} 每四次回到关档，$100$ 是 $4$ 的倍数。
+
+\sol{13} \pick{B} 每步换色，终点必须同色。任一同色格可先沿最短路到达，其步数为不超过 $14$ 的偶数，再反复沿相邻边往返，补到 $2026$ 步。
+
+\sol{14} \pick{D} 两人都没选这两种的概率为 $(4/6)^2$，取补集。
+
+\sol{15} \pick{D} $4!$ 个等可能的分配中只有一个全对。
+
+\sol{16} \pick{C} 两行的右、左面积比均等于两列宽度比，故右上面积为 $12\cdot15/9=20$。
+
+\sol{17} \pick{C} 交换编号 $1,99$ 保持随机分配和取帽过程的概率不变，同时交换两个互斥且穷尽的先后事件。
+
+\sol{18} \pick{B} 每袋的块数可以是 $15$ 的任一正因数，即 $1,3,5,15$。按原题解计入只用一袋的情况。
+
+\sol{19} \pick{D} 单一面值的四种凑法分别要求至少 $100,20,10,4$ 枚。这些上限储量也足够覆盖任何混合凑法，所以共 $134$ 枚。
+
+\sol{20} \pick{B} 若红帽数为 $r$，红帽者看见 $r-1$ 顶，蓝帽者看见 $r$ 顶。举手门槛必须恰夹在这两个数之间，故 $r=12$。
+
+\sol{21} \pick{A} 固定前十九枚点数，最后一枚恰有两个面属于所需的余数类。
+
+\sol{22} \pick{D} 从左起至黄袋累计 $8$ 颗、至红袋累计 $13$ 颗。蓝袋有 $13$ 颗，蓝袋左侧共 $27$ 颗，故夹在红袋和蓝袋之间的绿袋有 $27-13=14$ 颗。黄色 $8$，红色 $5$。
+
+\sol{23} \pick{A} 空白面所在的卡不可能是反例。反例必须是 B 卡且背面有数字，翻它即可。
+
+\sol{24} \pick{B} 八个顶角的三面可各取 $1,2,3$；十二个棱中点的两面可各取 $1,2$；六个面心的一面可取 $1$。每块独立选择朝向且每类都达到下界，总计 $8\cdot6+12\cdot3+6=90$。
+
+\sol{25} \pick{A} 前二十轮每轮净前进 $7$ 步、实际走 $13$ 步。此时离校 $10$ 步，走完最后一次前进即到，共 $20\cdot13+10=270$。
+
+\sol{26} \pick{B} 设两段涂色长为 $a,b$，中点间距为 $31-(a+b)/2=22$，所以未涂长为 $31-18=13$ 米。
+
+\sol{27} \pick{C} 若共线，任选一位非端点者可看到左右相邻两人，且无人能看见更多。若不共线，取凸包一个顶点，在两条相邻边上各看见最近的一人。因此保证值为 $2$。
+
+\sol{28} \pick{B} 周长首项为 $3$，公比 $1/2$，和为 $3/(1-1/2)=6$。
+
+\sol{29} \pick{C} $A+B=9$，从而 $B=8-2C$。正性要求 $C\le3$，不等式给出 $8-C<2C+1$，即 $C>7/3$。因此 $C=3$，得到 $A=7,B=2$，所求为 $12$。
+
+\sol{30} \pick{A} 对 $S\ge3$，$SIX\times67<6700(S+1)\le10000S$，矛盾。若 $S=2$，最大积为 $299\cdot67=20033$，要达到 $20000$ 只能用 $299$，但 $I,X$ 不能相等。$187\cdot67=12529$ 给出合法实例。
+
+\end{document}
+% === US-GATECH-HSMD-PROOF-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+
+\newcommand{\two}[2]{\par{\small (A)~#1\qquad(B)~#2}\par}
+\newcommand{\three}[3]{\par{\small (A)~#1\qquad(B)~#2\qquad(C)~#3}\par}
+\newcommand{\four}[4]{\par{\small (A)~#1\qquad(B)~#2\qquad(C)~#3\qquad(D)~#4}\par}
+\newcommand{\five}[5]{\par{\small (A)~#1\quad(B)~#2\quad(C)~#3\quad(D)~#4\quad(E)~#5}\par}
+\newcommand{\pick}[1]{\textbf{选 #1。}\enspace}
+\begin{document}
+
+
+\begin{center}
+{\Large\sffamily\bfseries 佐治亚理工学院高中数学日}\par\smallskip
+证明轮\par {\small 2026-03-07}
+\end{center}
+\href{https://drive.google.com/file/d/16UMiOUskwRliazgONxc4-pFTUXjJV0wM/view}{主办方原卷}\quad \href{https://drive.google.com/file/d/16VxHzAF5aeFyr2U-SZHO_x3eNDT-9nYP/view}{主办方题解}\par
+\href{https://hsmd.math.gatech.edu/solutions/}{Georgia Tech 赛事档案}\par
+\section*{题面}
+\q{1}{2} 正整数 $a_1,a_2,\ldots$ 是 $\alpha=(1+\sqrt3)/2$ 的简单连分数各项，即 $\alpha=a_1+1/(a_2+1/(a_3+\cdots))$。求 $a_{2026}$。
+
+\q{2}{2} 圆内接四边形 $ABCD$ 的四段弧 $\alpha_i$ 取相邻顶点之间不含其他顶点的一段。分别将它们关于对应的弦反射。给出判别这些反射弧除共同端点外两两不相交的充要条件，并证明。
+
+\q{3}{2} 从 $8\times8$ 棋盘移走两个单位格。若余下部分须用可旋转的 $1\times2$ 骨牌无重叠、无外伸地盖满，有多少种移法？
+
+\q{4}{3} $n$ 人围坐圆桌，重新入座后每人报出从原座顺时针到新座的位移格数，取 $0,\ldots,n-1$。若所有报数不同，证明 $n$ 为奇数；并对每个奇数 $n$ 给出安排。
+
+\q{5}{3} 三角形 $ABC$ 的外接圆在 $C$ 处的切线与直线 $AB$ 交于 $D$。证明由 $\angle CAB,\angle CBA,\angle CDA$ 的角平分线两两相交构成的三角形，其外接圆与 $CD$ 相切。
+
+\q{6}{3} $2026$ 人围坐圆桌，每人是只说真话的骑士或只说假话的说谎者，所持卡片上的数两两不同。所有人都说自己的数大于两个邻座的数，随后有 $k$ 人又说自己的数小于两个邻座的数。求 $k$ 的最大值。
+
+\Needspace{10\baselineskip}
+\section*{中文解答}
+\sol{1} 第一项为 $\lfloor\alpha\rfloor=1$。取余数的倒数，得到 $\beta=1/(\alpha-1)=1+\sqrt3$，故第二项为 $2$。而 $1/(\beta-2)=1/(\sqrt3-1)=\alpha$。因此两项循环，$a_{2026}=\boxed2$。
+
+\sol{2} 下面给出一个适用于所有四边形（包括直径边和相切情形）的显式充要条件。令外接圆圆心 $O$ 为原点，半径为 $R$。第 $i$ 条弦的两端位置向量为 $P_i,P_{i+1}$，取指向该弧一侧的单位法向量 $n_i$，并置 $b_i=n_i\cdot P_i$、$c_i=P_i+P_{i+1}$。弦的直线为 $n_i\cdot x=b_i$。反射弧恰由以下两式刻画：
+\[
+ |x-c_i|=R,\qquad n_i\cdot x\le b_i.
+\]
+事实上，原圆心关于这条弦的反射就是 $c_i$（弦中点是圆心在弦上的垂足），且反射交换弦的两侧。
+\par 对每对 $i<j$，令 $v=c_j-c_i$、$d=|v|$。若 $d>2R$，这对弧自动通过检查；若 $d\le2R$，令 $J$ 为逆时针转 $90^\circ$，计算
+\[
+ x_\pm=\frac{c_i+c_j}{2}\ \pm\ \frac{\sqrt{R^2-d^2/4}}{d}\,Jv.
+\]
+判别条件是：对每一个不是两弧共同端点的 $x_\pm$，必须有 $n_i\cdot x_\pm>b_i$ 或 $n_j\cdot x_\pm>b_j$。四边形不同边的弦线不同，反射圆心也不同：若两弦中点相同且非 $O$，弦线都垂直于同一非零半径；若同为 $O$，两条不相邻的边均为直径会使顶点循环次序交错，相邻边也不能同为直径。因此 $d>0$。两等半径圆的交点只能是上述两点，等号时合为一点，逐一代入反射弧的半平面条件即得充要性。
+\par 例如对以原点为中心、边长 $2a\ge2b$ 的矩形，此判据给出 $a<\sqrt3\,b$。相邻反射圆除矩形顶点 $(a,b)$ 外仅可能交于 $(a,b)$ 关于两圆心连线的镜像；矩形顶点恰是两圆心的中点且相距 $2R$，所以没有第二点。上下两反射弧相交当且仅当 $2b\le R$，因为其交点若存在都在横轴，且落在两半平面内；左右两弧因 $2a>R$ 不相交。于是等号时上下两弧在圆心相切，确有一个额外交点。
+
+\sol{3} 棋盘黑白相间，每块骨牌跨一黑一白，故必须各移一格。反过来，在偶阶棋盘上先构造经过所有格的闭合路：从左上角沿第一列走到左下角，右移一格后在第 $2$ 至 $8$ 列、底部七行逐行蛇形。七行是奇数行，蛇形终点在第八列第二行；向上一步并沿顶行返回起点。闭合路交替经过黑白格。删去一黑一白后，两段剩余路径各含偶数个格，沿每段相邻配对即可铺满。故答案为 $\boxed{32^2=1024}$。
+
+\sol{4} 用 $\mathbb Z/n\mathbb Z$ 标号。新座是原座的一个置换，所以位移之和模 $n$ 为 $0$。若各位移互异，其和为 $n(n-1)/2$，偶数 $n$ 时余数为 $n/2$，故 $n$ 必为奇数。奇数时令原在 $i$ 的人到 $2i\bmod n$，乘 $2$ 是置换，且位移恰为 $i$。
+
+\sol{5} 有限的切线交点 $D$ 在 $AB$ 的外部。先设顺序为 $D,A,B$，且 $C$ 在 $AB$ 上方；另一种顺序可交换 $A,B$，因为此时 $DA$ 与 $DB$ 是同一射线。记 $\angle CAB=2\alpha,\angle CBA=2\beta$。弦切角定理给出 $\angle CDA=2(\alpha-\beta)$。令 $E$ 为 $A,B$ 两内角平分线的交点，令 $F,G$ 分别为 $D$ 处的内角平分线与 $B,A$ 两处平分线的交点。
+\par 直线 $BF$ 的方向角为 $-\beta$（模 $180^\circ$），直线 $FG$ 的方向角为 $\alpha-\beta$。因此有向角 $\angle BFG=\alpha=\angle BAG$，故 $A,B,F,G$ 共圆，且 $\angle EGF=\angle AGF=\angle ABF=-\beta$（有向角模 $180^\circ$）。
+\par $E$ 是 $\triangle ABC$ 的内心，$F$ 是 $\triangle DBC$ 的内心，因此 $CE,CF$ 分别平分在 $C$ 处的两个角。由弦切角定理，$\angle ACD=2\beta$，从而两内角平分线在 $C$ 的有向夹角 $\angle ECF=-\beta$，于是 $C,E,F,G$ 共圆。对先前的圆应用点幂得 $DF\cdot DG=DA\cdot DB=DC^2$，其中最后一个等号来自原外接圆的切割线定理。对圆 $CEFG$，由点幂等于 $DC^2$ 即知 $DC$ 在 $C$ 处相切。
+
+\sol{6} 最大数持有者第一句为真、第二句为假；最小数持有者第一句为假、第二句为真。两人均不能同时说两句，故 $k\le2024$。按 $1,2,\ldots,2026$ 循环入座，仅令 $2026$ 号为骑士。其余除最小数外均有一大一小两个邻座，可以说两句假话，故最大值为 $\boxed{2024}$。
+
+\end{document}
+% === US-GATECH-HSMD-TEAM-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+
+\newcommand{\two}[2]{\par{\small (A)~#1\qquad(B)~#2}\par}
+\newcommand{\three}[3]{\par{\small (A)~#1\qquad(B)~#2\qquad(C)~#3}\par}
+\newcommand{\four}[4]{\par{\small (A)~#1\qquad(B)~#2\qquad(C)~#3\qquad(D)~#4}\par}
+\newcommand{\five}[5]{\par{\small (A)~#1\quad(B)~#2\quad(C)~#3\quad(D)~#4\quad(E)~#5}\par}
+\newcommand{\pick}[1]{\textbf{选 #1。}\enspace}
+\begin{document}
+
+
+\begin{center}
+{\Large\sffamily\bfseries 佐治亚理工学院高中数学日}\par\smallskip
+团体轮\par {\small 2026-03-07}
+\end{center}
+\href{https://drive.google.com/file/d/14_wi_OZUyIh0qUPiMxFznmMBJyCgUZGC/view}{主办方原卷}\quad \href{https://drive.google.com/file/d/1rR5kega29Wy6qCArQS3KilmTAzCq__2l/view}{主办方题解}\par
+\href{https://hsmd.math.gatech.edu/solutions/}{Georgia Tech 赛事档案}\par
+\section*{题面}
+\q{1}{2} \textbf{分形。} Koch 雪花第 $0$ 轮是边长为 $1$ 的等边三角形。每轮把每条线段三等分，把中间一段替换为向外凸起的等边三角形的另外两边。
+\par(a)--(b) 求第 $0,1,2$ 轮和第 $n$ 轮的线段数与单段长度。\quad(c)--(d) 求第 $n$ 轮周长和极限。
+\par 改以面积为 $1$ 的等边三角形作初始图形。\quad(e)--(g) 求构造第 $1,2,n$ 轮时新增三角形的个数及单块面积。\quad(h)--(i) 求第 $n$ 轮面积以及极限。
+\par(j)--(k) Sierpiński 三角形从面积 $1$ 的等边三角形出发，每轮把每个现存等边三角形的三个边中点连接起来，挖掉中间小三角形。求第 $1,2,n$ 轮总面积及其极限。
+\par(l) 自创一种分形，给出明确迭代规则，画出头三轮；还可求其面积或周长。
+
+\Needspace{11\baselineskip}
+\q{2}{4} \textbf{公平分蛋糕。} 一个三角形被剖分为小三角形。三大顶点分别染红、蓝、绿，每条大边的点只能用该边两端的颜色，内部点可用任一色。这叫 Sperner 染色。
+\par(a) 原图从顶到底五行的颜色依次为「绿」「蓝绿」「蓝蓝红」「绿绿蓝红」「蓝红红蓝红」，每行从左到右。找出一个三色小三角形。
+\par(b) 把每条红蓝边视为门。内部门两侧各放一枚石子，边界门仅内侧一枚。分别求边界门、内部门和总石子数的奇偶性。
+\par(c)--(d) 每间三角形房间可能有几枚石子？何时恰有一枚？由此证明三色小三角形的数量为奇数。
+\par 用非负坐标 $x,y,z$ 表示按从左到右切出的三份蛋糕长度比例，$x+y+z=1$。将比例三角形细分，并把每个顶点指派给三人之一，使每个小三角形三顶点分属不同人。
+\par 附加题：证明任意细度的等边三角网格都可作这样的指派。
+\par(e) 让所指派的人在该顶点选最喜欢的一份；颜色按所选份号决定。若没人优先选择空份，为什么这给出 Sperner 染色？
+\par(f) 依原卷假设，细分足够细时，每个人在同一小三角形各处的偏好一致。证明存在一种切法，使三人各得到自己最喜欢的一份。
+
+\Needspace{11\baselineskip}
+\q{3}{8} \textbf{SET 卡牌。} 每张卡有颜色、形状、填充样式、图案个数四个属性，每个属性取三种值，每种组合恰有一张卡。三张不同的卡组成一个 SET，当且仅当对每个属性三张卡的取值全同或全异。
+\par(a) 求牌数，并举一个 SET。\quad(b) 均匀不放回抽三张，求构成 SET 的概率。\quad(c) 求不同 SET 的总数。
+\par 将卡编码为四元组，颜色按红、紫、绿，形状按椭圆、波形、菱形，填充按实心、条纹、空心，图案数按一、二、三，依次编码 $0,1,2$。
+\par(d) 求 $x=(1,1,0,2)$ 与 $y=(2,0,0,2)$ 的逐坐标整数和。\quad(e) 求 $7$ 与 $4+8$ 模 $3$ 的余数。\quad(f) 求 $x+y\bmod3$ 并描述这三张卡。
+\par(g)--(h) 证明三张不同卡构成 SET 当且仅当三元组逐坐标和为 $0\bmod3$。
+\par(i) 求全副牌的编码和模 $3$。\quad(j) 若游戏中每次拿走一个 SET，证明若最终只剩三张卡，它们构成 SET。
+
+\Needspace{11\baselineskip}
+\q{4}{10} \textbf{跳石子。} 用 $(i,j)$ 表示从最下行向上 $i$ 格、从最右列向左 $j$ 格。粗线圈出右下角 $2\times2$ 的目标区；非目标区是其左边的无限象限 $i\ge0,j\ge2$。起初只在非目标区放石子，每格至多一枚。一步可沿行或列跳过紧邻的一枚石子，落到下一空格，并移去被跳过的石子。
+\par(a) 给出填满目标区下排两格的初态和步序；附加题问能否再多填一格。
+\par(b)--(c) 对有限例子，把左侧 $4\times4$ 的格子按从左上角 $F_1=1$ 起向右或向下每步增加一个 Fibonacci 下标，目标区从上至下、从左至右标 $F_7,F_8,F_8,F_9$。填出 $F_5$ 至 $F_9$，证明向下或右跳总权重不变，向上或左跳时下降；比较左侧初始区和目标区总权重。
+\par(d)--(e) 令 $\varphi=(1+\sqrt5)/2$，证明 $\varphi^n=\varphi^{n-1}+\varphi^{n-2}$。给全棋盘格 $(i,j)$ 赋权 $\varphi^{-(i+j)}$，分别求目标区和全部非目标区的总权重。
+\par(f) 能否获胜且留下一枚非目标区石子？唯一还可能获胜的初态是什么？能否在有限步中获胜？
+
+\Needspace{10\baselineskip}
+\section*{中文解答}
+\sol{1} (a)--(d) 每段分成四段，每段长变为 $1/3$。段数依次为 $3,12,48$，一般为 $3\cdot4^n$；段长依次为 $1,1/3,1/9$，一般为 $3^{-n}$。周长为 $3(4/3)^n$，趋向无穷。
+\par(e)--(i) 第 $n$ 轮新增 $3\cdot4^{n-1}$ 块，单块面积 $9^{-n}$。前两轮依次为 $3$ 块、每块 $1/9$，以及 $12$ 块、每块 $1/81$。总面积
+\[
+ A_n=1+\frac13\sum_{j=0}^{n-1}(4/9)^j
+      =\frac85-\frac35(4/9)^n,\qquad \lim A_n=\frac85 .
+\]
+(j)--(k) 每块保留其面积的 $3/4$，所以三项分别为 $3/4,9/16,(3/4)^n$，极限为 $0$。
+\par(l) 例：取单位正方形，每步把剩余的每个小正方形分成四块等大的小正方形，挖掉各块的右上角小正方形。下图从左至右为第 $0$ 至 $3$ 轮。每轮保留前一轮面积的 $3/4$，极限面积为 $0$。
+\begin{center}\begin{tikzpicture}[scale=1.25]
+\foreach \n in {0,...,3}{
+ \begin{scope}[xshift=\n*1.26cm]
+ \pgfmathtruncatemacro{\s}{2^\n}
+ \pgfmathtruncatemacro{\m}{\s-1}
+ \foreach \a in {0,...,\m}{\foreach \b in {0,...,\m}{
+ \pgfmathtruncatemacro{\keep}{int(mod(floor(\a/1),2)*mod(floor(\b/1),2)+mod(floor(\a/2),2)*mod(floor(\b/2),2)+mod(floor(\a/4),2)*mod(floor(\b/4),2))}
+ \ifnum\keep=0
+ \fill[blue!40] ({\a/\s},{\b/\s}) rectangle ({(\a+1)/\s},{(\b+1)/\s});
+ \fi
+ }}
+ \end{scope}
+}
+\end{tikzpicture}\end{center}
+
+\sol{2} (a) 底行左侧前两个点为蓝、红，上一行最左点为绿，组成一个三色小三角形。
+\par(b) 红蓝大边上的颜色从红变到蓝，变色次数为奇数。每个内部红蓝边贡献二枚，所以内部门贡献为偶数，总数为奇数。
+\par(c)--(d) 小三角形的红蓝边数可为 $0,1,2$。恰有一条红蓝边当且仅当三顶点分别为红蓝绿。因此贡献奇数石子的房间数为奇数，至少一间。
+\par 附加题：以两条夹角 $60^\circ$ 的边方向为网格基向量，用整数坐标 $(i,j)$ 标网格点。按 $i-j\bmod3$ 指派所有顶点，两个方向及第三个边方向上的坐标差模 $3$ 都非零，故每个小三角形的三顶点分给不同人。
+\par(e) 在大边上一份为空，只允许另两色；在大顶点两份为空，颜色唯一，正好符合边界规则。
+\par(f) 三色小三角形的三位所有者互异，且他们在各自顶点选的份号也互异。由偏好在这个小三角形内一致的假设，取该小三角形内一点即可同时满足三人的选择。若采用更常见的连续估值模型，可以取越来越细的网格，在三色小三角形中固定同一分配的子列，再取极限；每人对自己份额的估值不低于另两份，这些闭不等式在极限中仍成立。
+
+\sol{3} (a) 有 $3^4=81$ 张。例为 $(0,0,0,0),(1,0,0,0),(2,0,0,0)$。
+\par(b)--(c) 任取前两张，逐坐标唯一决定第三张，且因前两张不同，第三张不会与它们重合。概率为 $1/79$。每个 SET 对应三个无序卡对，总数为 $\binom{81}{2}/3=1080$。
+\par(d)--(f) 整数和为 $(3,1,0,4)$，两个余数为 $1,0$，模三和为 $(0,1,0,1)$。这三张分别是三枚紫色实心波形、三枚绿色实心椭圆、两枚红色实心波形。
+\par(g)--(h) 单一坐标全相同时和是 $3r$，全异时和为 $0+1+2$，均模三为零。若恰有两个同为 $r$，第三个为 $s\ne r$，则和模三为 $s-r\ne0$。
+\par(i)--(j) 每一坐标的每个取值出现 $27$ 次，故全副牌和为零向量。每拿走一个 SET 仍保持此和，故最后三张也满足 (h) 的条件。
+
+\sol{4} (a) 下表坐标按 $(i,j)$，上排起初放编号 $1,2,3$，中排 $4,5,6$，下排 $7,8,9$，三个列号从左至右为 $4,3,2$；另在 $(0,5)$ 放第 $10$ 枚。按顺序让编号
+\[
+ 8/9,\quad 2/5,\quad 7/2,\quad 7/8,\quad
+ 3/6,\quad 1/4,\quad 10/1,\quad 10/3
+\]
+中的前者跳过后者。最后 $7$ 和 $10$ 分别在目标区的 $(0,0),(0,1)$。附加的第三格构造留待求解，主办方题解亦未给出构造。
+\par(b)--(c) $F_5,\ldots,F_9=5,8,13,21,34$。向右或向下跳是用 $F_{k+2}$ 取代 $F_k+F_{k+1}$；反向跳后只剩 $F_k$，总权重下降。左区总权重为 $65$，目标区为 $13+21+21+34=89$，故在这个有限例子中无法填满目标区。
+\par(d)--(e) 由 $\varphi^2=\varphi+1$ 乘 $\varphi^{n-2}$ 即得递推，故相同的跳法权重不增。令 $q=1/\varphi$，则 $1+q=\varphi$、$1-q=q^2$。目标区重 $(1+q)^2=\varphi^2$；非目标区总重为 $\sum_{i\ge0,j\ge2}q^{i+j}=q^2/(1-q)^2=\varphi^2$。
+\par(f) 若最终还有任何非目标格的石子，终态权重就超过初态上界。达到上界又要求起初每个非目标格都放石子，因为每格权重均正。这样初始石子无穷多，每步只减少一枚，有限步后仍有非目标区石子，故不能获胜。
+
+\end{document}
+% === US-ARML-POWER-SPRING-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+
+\newcommand{\two}[2]{\par{\small (A)~#1\qquad(B)~#2}\par}
+\newcommand{\three}[3]{\par{\small (A)~#1\qquad(B)~#2\qquad(C)~#3}\par}
+\newcommand{\four}[4]{\par{\small (A)~#1\qquad(B)~#2\qquad(C)~#3\qquad(D)~#4}\par}
+\newcommand{\five}[5]{\par{\small (A)~#1\quad(B)~#2\quad(C)~#3\quad(D)~#4\quad(E)~#5}\par}
+\newcommand{\pick}[1]{\textbf{选 #1。}\enspace}
+\begin{document}
+
+
+\begin{center}
+{\Large\sffamily\bfseries 美国地区数学联赛专题赛}\par\smallskip
+春季第 2 轮 · 平面点集的距离\par {\small 2026-02-21 至 03-08}
+\end{center}
+\href{https://www.arml.com/ARML/arml_2019/public_power_contest/contest_archive/Spring_2026/ARMLPower_Spring_2026.pdf}{主办方原卷}\quad \href{https://www.arml.com/ARML/arml_2019/public_power_contest/contest_archive/Spring_2026/ARMLPower_Spring_2026_Solutions.pdf}{主办方题解}\quad \href{https://www.arml.com/ARML/arml_2019/public_power_contest/contest_archive/Spring_2026/ARMLPower_Spring_2026_Administrivia.pdf}{官方赛务说明}\par
+{\bfseries 约定}\quad 把平面点集在平移、旋转、反射和统一缩放下视为同一构型。将最短点间距离归一为 $1$，并把全部无序点对的距离按非降序排列，得到\textbf{距离谱}。记 $d_{(s)}$ 表示距离 $d$ 出现 $s$ 次。类型 $(n,m)$ 表示有 $n$ 个点和 $m$ 种不同距离。
+\par\textbf{背景示例。} 边长为 $1$ 和 $4/3$ 的矩形的距离谱为 $(1_{(2)},(4/3)_{(2)},(5/3)_{(2)})$；边长为 $1$ 的等边三角形的谱为 $(1_{(3)})$。构型可用坐标、图形或无歧义的几何描述指定。
+\par 取圆上一段总张角小于 $\pi$ 的等角步进扇形，沿弧布置 $P_0,\ldots,P_n$，再加圆心 $Q$。圆周点的弦长有 $n$ 种；避开与弦长相同的半径，即得到 $(n+2,n+1)$ 型。改变步进角通常给出无穷多构型。
+\section*{题面}
+\q{1}{2} 写出下列各点集的距离谱：正方形顶点；内角为 $60^\circ,120^\circ$ 的菱形顶点；正五边形顶点；正六边形顶点。
+
+\q{2}{2} 给出第 1 题四个构型的类型。
+
+\q{3}{2} 证明由 $n$ 个点组成的构型，其距离谱按重数计有 $n(n-1)/2$ 项。
+
+\q{4}{2} (a) 证明类型 $(n,m)$ 必有 $m\le n(n-1)/2$。\quad
+(b) 明确构造 $n$ 个共线点，使不重复的距离达到这个上界。
+
+\q{5}{2} 类型 $(3,1)$ 只有等边三角形顶点这一种构型。给出无穷多个互不相似的 $(3,2)$ 构型。
+
+\q{6}{2} 证明平面上不存在类型 $(4,1)$ 的构型。
+
+\q{7}{2} 给出无穷多个互不相似的 $(4,3)$ 构型。
+
+\q{8}{2} 分类所有类型 $(4,2)$ 的构型。\par
+(a) 先求含三个等边三角形顶点、第四点位于一条中线所在直线上的所有构型，并证明完备性。\par
+(b) 证明若含等边三角形三个顶点，第四点必在某条中线所在直线上。\par
+(c) 求余下的构型，并证明分类完备。
+
+\q{9}{2} 设 $n=2j+1$、$j\ge1$。证明正 $n$ 边形顶点构成类型 $(n,j)$ 的构型。
+
+\q{10}{3} 设 $n=2k$、$k\ge2$。给出三个互不相似的类型 $(n,k)$ 的构型。
+
+\q{11}{3} 设 $n=2k$。把两个大小不同的正 $k$ 边形同心放置，并令对应顶点位于从圆心出发的同一条射线上。假设内圈、外圈和两圈之间的距离不会意外相等。求这 $n$ 个顶点构型的类型。原卷图以 $k=9$ 为例。
+
+\q{12}{4} 证明类型 $(5,2)$ 只有一个构型。
+
+\q{13}{4} 尽可能多地画出互不相似的类型 $(5,3)$ 构型。每找出六种得一分，证明找全可得附加分。
+
+\q{14}{4} 证明不存在类型 $(6,2)$ 的平面构型。
+
+\q{15}{4} 正十九边形是 $(19,9)$ 型。给出一个 $(19,8)$ 型构型。
+
+\Needspace{10\baselineskip}
+\section*{中文解答}
+\sol{1} 四个点集分别把边长定为 $1$。正方形有四边与两条长 $\sqrt2$ 的对角线；所给菱形有一条长 $1$ 的短对角线和一条长 $\sqrt3$ 的长对角线；正五边形每条对角线与边长之比为 $2\cos36^\circ=(1+\sqrt5)/2=\varphi$；正六边形的短、长对角线分别为 $\sqrt3,2$。所以四谱依次为
+\[
+ (1_{(4)},\sqrt2_{(2)}),\quad(1_{(5)},\sqrt3_{(1)}),\quad
+ (1_{(5)},\varphi_{(5)}),\quad(1_{(6)},\sqrt3_{(6)},2_{(3)}).
+\]
+
+\sol{2} 从谱中读取不同距离的数目，依次为 $(4,2),(4,2),(5,2),(6,3)$。
+
+\sol{3} 每个无序点对贡献一项，共有 $\binom n2=n(n-1)/2$ 对。
+
+\sol{4} (a) 不同距离数不超过全部点对数。
+\par(b) 取横坐标 $2^0,2^1,\ldots,2^{n-1}$。若 $i<j$，则 $2^j-2^i=2^i(2^{j-i}-1)$，其中括号内为奇数。距离的二进赋值唯一确定 $i$，再由距离本身唯一确定 $j$。
+
+\sol{5} 取边长 $(1,t,t)$ 的等腰三角形，$t>1$。三角不等式成立，最短边总为 $1$，故不同 $t$ 给出不同的归一化距离谱。
+
+\sol{6} 若所有距离为 $1$，任取三点成边长 $1$ 的等边三角形。平面上与这三点等距的点只有外心，距每个顶点为 $1/\sqrt3$，无法作为第四点。
+
+\sol{7} 取边长为 $1,t$ 的矩形顶点，$t>1$。距离恰为 $1,t,\sqrt{1+t^2}$，不同 $t$ 给出不同的归一化距离谱。
+
+\sol{8} (a) 设 $X=(-1/2,0),Y=(1/2,0),Z=(0,h)$，其中 $h=\sqrt3/2$。令第四点为 $(0,t)$。三个可能的距离是 $1,\sqrt{t^2+1/4},|t-h|$。后两者必须至少有一项等于 $1$，或彼此相等。依次解得 $t=\pm h,\ t=h\pm1,\ t=h/3$。去掉已占用的 $t=h$，余四值均成立，其第二距离的平方为 $3,2-\sqrt3,2+\sqrt3,1/3$，故互不相似。
+\par(b) 第四点到三个顶点的距离至少有两个相等，所以在等边三角形某边的垂直平分线上。
+\par(c) 按距离给完全图 $K_4$ 的边染两色。无等边三角形意味着无单色三角形。把较多的一色记作红，红边至少三条，至多四条；四条时只能形成四环，蓝边为两条对角线。红边等长使四点成菱形，蓝边等长使它成为正方形。三条时红边只能是四点路径 $P_4$，因为星的补图有三角形，且蓝色也是四点路径。把红边长度归一为 $1$，设蓝边长平方为 $u$。以红色路径端点为原点，向另三点所作向量的 Gram 矩阵为
+\[
+ \begin{pmatrix}1&u/2&1/2\\u/2&u&u-1/2\\1/2&u-1/2&u\end{pmatrix}.
+\]
+其行列式为 $-(u+1)(u^2-3u+1)/4$，平面条件令其为零。两正根互为倒数，交换颜色即互换二者。正五边形去掉一个顶点得到的梯形实现这个距离图样。给定所有点对距离即确定全等类，所以除正方形和该梯形外没有别的构型。
+
+\sol{9} 短弧隔 $r$ 步的弦长为 $2R\sin(\pi r/n)$，$r$ 取 $1,\ldots,j$。这些角都小于 $\pi/2$，弦长严格递增，且包含全部距离。
+
+\sol{10} 取正 $n$ 边形；正 $(n-1)$ 边形加圆心；正 $(n+1)$ 边形删一顶点。第一种弦长按隔步数为 $k$ 种；第二种有 $k-1$ 种弦长与一个半径，奇边形弦长不等于半径，因为这要求隔步占总边数的 $1/6$；第三种每种隔步数在原多边形中各有 $n+1$ 对，删一点至多失去两对，故仍有 $k$ 种。第二种有内点，其他两种点全在凸包边界；第一种是正多边形，第三种存在两倍隔步的缺口，非正多边形。
+
+\sol{11} 两圈内部各有 $\lfloor k/2\rfloor$ 种弦长。对异圈点，若半径为 $R,r$，夹角按短弧取 $2\pi j/k$，其中 $0\le j\le\lfloor k/2\rfloor$，距离平方为 $R^2+r^2-2Rr\cos(2\pi j/k)$，严格递增。故类型为 $\boxed{(n,3\lfloor n/4\rfloor+1)}$。
+
+\sol{12} 若含边长为 $1$ 的等边三角形，用第 8 题的 $t$ 表示两个额外点。它们必须选相同的第二距离，因而只能对应同一 $t$。$t=h/3$ 只给唯一圆心；其余 $t$ 的两个不同对称位置之间，距离平方为 $3(t-h/3)^2$，依次为 $4,4-2\sqrt3,4+2\sqrt3$，均不同于各自允许的两种距离平方。
+\par 若有正方形，归一化其边长为 $1$，令顶点为 $(\pm1/2,\pm1/2)$。第五点到每个顶点距离平方只能是 $1$ 或 $2$。比较相邻顶点的距离平方，知其坐标各在 $\{-1/2,0,1/2\}$。除已占的四顶点外，中心和边中点都离某顶点不足 $1$，亦不可能。
+\par 剩下的情况无单色三角形。给五点间的边按两种距离染色；每点每色至多连两边，否则该点的三个同色邻点必须彼此用另一色连接。于是每点每色度数恰为 $2$，较短边形成一个五环。取其中四个连续顶点，第 8(c) 题给出长短距离之比为 $\varphi$。沿短边五环走，每个内侧夹角为 $\arccos(1-\varphi^2/2)=108^\circ$，故每步有向转角为 $\pm72^\circ$。五个转角之和必须是 $360^\circ$ 的整数倍，五个符号的和为奇数且绝对值不超过 $5$，只可能为 $\pm5$。所以五环是正五边形，而它确有两种距离。
+
+\sol{13} 下列参数法给出多种构型。先取正方形四点 $(\pm1/2,\pm1/2)$。第五点取 $(0,0)$，或取 $(0,\frac12\pm\frac{\sqrt3}2)$、$(0,\frac12\pm\frac{\sqrt7}2)$。后四种中，到上方两个顶点的距离分别固定为 $1$ 或 $\sqrt2$，到下方两个顶点的距离平方分别为 $2\pm\sqrt3$ 或 $3\pm\sqrt7$，各引入一种新距离。这五种两两不相似，因为五点中至多能有一个正方形：两个不同正方形须共用至少三个顶点，而三个正方形顶点已唯一确定第四个顶点。固定正方形后，所列第五点离正方形中心的五个距离不同。
+\par 再在第 15 题所用的三角格坐标中取以下五个点集。表中每一行是一个构型，最短距离出现次数及另两个距离的重数各不相同。把所有点对的坐标差 $(a,b)$ 代入 $a^2+ab+b^2$ 即可复算。
+\[
+\begin{array}{l|c}
+\text{五个点的格坐标} & \text{距离 }(1,\sqrt3,2)\text{ 的重数}\\ \hline
+(-2,0),(-2,1),(-1,-1),(-1,1),(0,-1)&(4,4,2)\\
+(-2,0),(-2,1),(-2,2),(-1,0),(0,0)&(5,2,3)\\
+(-2,0),(-2,1),(-1,0),(0,-1),(0,0)&(6,2,2)\\
+(-2,0),(-2,1),(-1,-1),(-1,0),(0,0)&(6,3,1)\\
+(-2,0),(-2,1),(-2,2),(-1,0),(-1,1)&(7,2,1)
+\end{array}
+\]
+这五种都没有正方形，因为三个距离的任意比值都不是 $\sqrt2$。
+\par 最后，取单位圆的正五边形去掉顶端一个顶点，余下四点形成等腰梯形。记 $u=\sin36^\circ$、$v=\sin72^\circ$，四点是 $(\pm u,-\cos36^\circ)$ 与 $(\pm v,\cos72^\circ)$。第五点可取圆心，也可取短底外侧的等边三角形顶点 $(0,-\cos36^\circ-\sqrt3u)$。设 $s=2u,d=2v=\varphi s$，原四点间只有 $s,d$ 两种距离。第一种加入的距离为 $1$，是最短距离且出现四次，距离谱重数为 $(4,3,3)$；第二种加入到长底两端的距离
+\[
+ \sqrt{v^2+(\cos36^\circ+\cos72^\circ+\sqrt3u)^2}>d
+\]
+到短底两端的距离仍为 $s$，重数为 $(5,3,2)$，故两者互不相似。两者任意两种距离之比均非 $\sqrt2$ 或 $\sqrt3$：除 $d/s=\varphi$ 外，第一种比值为 $s$ 与 $d$（分别约 $1.176,1.902$），第二种新距离与 $s,d$ 的比值分别约 $1.989,1.229$；这些范围也可从上述三角式直接界定。故两种都不同于前十种。
+\par 以上得到十二种。主办方附录给出更多构型，未证明分类完备。
+
+\sol{14} 任取五点，按第 6 题不可能只剩一种距离，故由第 12 题必为正五边形。再把其中一点换成第六点，新五点也必为正五边形，且共用四点。这些点已确定原圆及边长，故第五点的位置唯一，矛盾。
+
+\sol{15} 用三角格点 $(a,b)\mapsto(a+b/2,\sqrt3\,b/2)$，取 $\max(|a|,|b|,|a+b|)\le2$ 的整点。三层点数为 $1,6,12$，共 $19$。点对之差的三项绝对值均不超过 $4$；反过来该区域的格点差值全部可实现，可用下面的双循环直接验算距离平方集合。
+\begin{verbatim}
+S = [(a,b) for a in range(-2,3) for b in range(-2,3)
+     if abs(a+b)<=2]
+D = {(a-c)**2+(a-c)*(b-d)+(b-d)**2
+     for a,b in S for c,d in S if (a,b)!=(c,d)}
+\end{verbatim}
+得到 $\{1,3,4,7,9,12,13,16\}$，恰有八种不同距离。
+
+\end{document}

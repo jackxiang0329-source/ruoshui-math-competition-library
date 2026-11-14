@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 14 日，本目录收录 **481 份赛卷、2,795 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 14 日，本目录收录 **486 份赛卷、2,872 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -700,3 +700,16 @@
 | [休斯敦大学高中数学竞赛 · 微积分预备卷](../collections/README.md#us-uh-hsmc-precalculus-2026) | 2026-01-31 | 39 | [大学官网试卷](https://mathcontest.uh.edu/Exams2026/UH_Precalculus_Contest_2026.pdf) | 全 39 题 |
 | [休斯敦大学高中数学竞赛 · 统计卷](../collections/README.md#us-uh-hsmc-statistics-2026) | 2026-01-31 | 42 | [大学官网试卷](https://mathcontest.uh.edu/Exams2026/UH_Statistics_Contest_2026.pdf) | 全 42 题 |
 | [休斯敦大学高中数学竞赛 · 几何卷](../collections/README.md#us-uh-hsmc-geometry-2026) | 2026-01-31 | 32 | [大学官网试卷](https://mathcontest.uh.edu/Exams2026/UH_Geometry_Contest_2026.pdf) | 全 32 题 |
+
+
+## 2026 年 11 月 14 日续录 · 佐治亚理工学院高中数学日及 ARML 春季专题赛
+
+本批录入 5 份赛卷、77 个原卷题位和 77 道中文解答。本批按主办方原卷新译。佐治亚理工竞技轮与探索轮共题 9 道，按各卷保留题号。[逐卷质检与勘误](../../qa/batches-2026-11-14.md#batch-2026-11-14-georgia-tech-arml-power)
+
+| 赛卷 | 考试或提交日期 | 题位 | 题面与评分资料 | 中文解答题号 |
+|---|---|---:|---|---|
+| [佐治亚理工学院高中数学日 · 竞技轮](../collections/README.md#us-gatech-hsmd-competitive-2026) | 2026-03-07 | 22 | [主办方原卷](https://drive.google.com/file/d/1c5vCzwvUKxQVVMd2MsuZXiH1MzM4qASn/view) · [主办方题解](https://drive.google.com/file/d/1tRItZKbMAHfRe0ebYuAe7wP3yMGm5WYS/view) | 全 22 题 |
+| [佐治亚理工学院高中数学日 · 探索轮](../collections/README.md#us-gatech-hsmd-exploratory-2026) | 2026-03-07 | 30 | [主办方原卷](https://drive.google.com/file/d/1FO5pkpo6_XTu0Byji4hKNqAPfnyyKEoB/view) · [主办方题解](https://drive.google.com/file/d/13l9Bq0CWO9v2EKBpnU2DSf0poUlHyEyJ/view) | 全 30 题 |
+| [佐治亚理工学院高中数学日 · 证明轮](../collections/README.md#us-gatech-hsmd-proof-2026) | 2026-03-07 | 6 | [主办方原卷](https://drive.google.com/file/d/16UMiOUskwRliazgONxc4-pFTUXjJV0wM/view) · [主办方题解](https://drive.google.com/file/d/16VxHzAF5aeFyr2U-SZHO_x3eNDT-9nYP/view) | 全 6 题 |
+| [佐治亚理工学院高中数学日 · 团体轮](../collections/README.md#us-gatech-hsmd-team-2026) | 2026-03-07 | 4 | [主办方原卷](https://drive.google.com/file/d/14_wi_OZUyIh0qUPiMxFznmMBJyCgUZGC/view) · [主办方题解](https://drive.google.com/file/d/1rR5kega29Wy6qCArQS3KilmTAzCq__2l/view) | 全 4 题 |
+| [美国地区数学联赛专题赛 · 春季第 2 轮 · 平面点集的距离](../collections/README.md#us-arml-power-spring-2026) | 2026-02-21 至 03-08 | 15 | [主办方原卷](https://www.arml.com/ARML/arml_2019/public_power_contest/contest_archive/Spring_2026/ARMLPower_Spring_2026.pdf) · [主办方题解](https://www.arml.com/ARML/arml_2019/public_power_contest/contest_archive/Spring_2026/ARMLPower_Spring_2026_Solutions.pdf) · [官方赛务说明](https://www.arml.com/ARML/arml_2019/public_power_contest/contest_archive/Spring_2026/ARMLPower_Spring_2026_Administrivia.pdf) | 全 15 题 |
