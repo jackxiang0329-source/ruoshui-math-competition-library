@@ -13,7 +13,7 @@
 | [中欧](#central-europe) | 58 |
 | [克罗地亚](#croatia) | 32 |
 | [东亚与东南亚](#east-southeast-asia) | 13 |
-| [东欧](#eastern-europe) | 37 |
+| [东欧](#eastern-europe) | 53 |
 | [法国](#france) | 22 |
 | [国际奥赛与跨国赛](#global) | 21 |
 | [伊比利亚与意大利](#iberia-italy) | 19 |
@@ -307,6 +307,22 @@
 | <a id="ua-umo65-d2-g11-2026"></a>[UA-UMO65-D2-G11-2026](eastern-europe.tex#L1363) | [全球补充](../additional-2026/README.md) |
 | <a id="ua-umo65-d2-g8-2026"></a>[UA-UMO65-D2-G8-2026](eastern-europe.tex#L1424) | [全球补充](../additional-2026/README.md) |
 | <a id="ua-umo65-d2-g9-2026"></a>[UA-UMO65-D2-G9-2026](eastern-europe.tex#L1472) | [全球补充](../additional-2026/README.md) |
+| <a id="ua-kyiv-district-g8-2025"></a>[UA-KYIV-DISTRICT-G8-2025](eastern-europe.tex#L1523) | [全球补充](../additional-2026/README.md) |
+| <a id="ua-kyiv-district-g9-2025"></a>[UA-KYIV-DISTRICT-G9-2025](eastern-europe.tex#L1574) | [全球补充](../additional-2026/README.md) |
+| <a id="ua-kyiv-district-g10-2025"></a>[UA-KYIV-DISTRICT-G10-2025](eastern-europe.tex#L1624) | [全球补充](../additional-2026/README.md) |
+| <a id="ua-kyiv-district-g11-2025"></a>[UA-KYIV-DISTRICT-G11-2025](eastern-europe.tex#L1676) | [全球补充](../additional-2026/README.md) |
+| <a id="ua-umo65-stage2-r1-g8-2026"></a>[UA-UMO65-STAGE2-R1-G8-2026](eastern-europe.tex#L1725) | [全球补充](../additional-2026/README.md) |
+| <a id="ua-umo65-stage2-r1-g9-2026"></a>[UA-UMO65-STAGE2-R1-G9-2026](eastern-europe.tex#L1770) | [全球补充](../additional-2026/README.md) |
+| <a id="ua-umo65-stage2-r1-g10-2026"></a>[UA-UMO65-STAGE2-R1-G10-2026](eastern-europe.tex#L1823) | [全球补充](../additional-2026/README.md) |
+| <a id="ua-umo65-stage2-r1-g11-2026"></a>[UA-UMO65-STAGE2-R1-G11-2026](eastern-europe.tex#L1875) | [全球补充](../additional-2026/README.md) |
+| <a id="ua-umo65-stage2-r2-g8-2026"></a>[UA-UMO65-STAGE2-R2-G8-2026](eastern-europe.tex#L1918) | [全球补充](../additional-2026/README.md) |
+| <a id="ua-umo65-stage2-r2-g9-2026"></a>[UA-UMO65-STAGE2-R2-G9-2026](eastern-europe.tex#L1962) | [全球补充](../additional-2026/README.md) |
+| <a id="ua-umo65-stage2-r2-g10-2026"></a>[UA-UMO65-STAGE2-R2-G10-2026](eastern-europe.tex#L2008) | [全球补充](../additional-2026/README.md) |
+| <a id="ua-umo65-stage2-r2-g11-2026"></a>[UA-UMO65-STAGE2-R2-G11-2026](eastern-europe.tex#L2057) | [全球补充](../additional-2026/README.md) |
+| <a id="ua-kyiv-district-g8-2026"></a>[UA-KYIV-DISTRICT-G8-2026](eastern-europe.tex#L2112) | [全球补充](../additional-2026/README.md) |
+| <a id="ua-kyiv-district-g9-2026"></a>[UA-KYIV-DISTRICT-G9-2026](eastern-europe.tex#L2167) | [全球补充](../additional-2026/README.md) |
+| <a id="ua-kyiv-district-g10-2026"></a>[UA-KYIV-DISTRICT-G10-2026](eastern-europe.tex#L2227) | [全球补充](../additional-2026/README.md) |
+| <a id="ua-kyiv-district-g11-2026"></a>[UA-KYIV-DISTRICT-G11-2026](eastern-europe.tex#L2295) | [全球补充](../additional-2026/README.md) |
 
 <a id="france"></a>
 
