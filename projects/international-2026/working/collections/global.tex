@@ -109,25 +109,31 @@
 \begin{document}
 \begin{center}
 {\Large\sffamily\bfseries 2026 年 CAPS 数学竞赛}\par\medskip
-{\small 2026-06-21 至 24\quad 六道题，每题 7 分}
+{\small 2026-06-21 至 24\quad 两场，各 270 分钟，每题 7 分}
 \end{center}
-\href{https://www.skmo.sk/dokument.php?id=6300}{官方原卷第 1 页}\quad\href{https://www.skmo.sk/dokument.php?id=6301}{官方题解}
+\href{https://caps.ista.ac.at/pdfs/CAPS_2026/2026_problems.pdf}{主办方英文原卷}\quad\href{https://www.skmo.sk/dokument.php?id=6300}{斯洛伐克语汇编}\quad\href{https://caps.ista.ac.at/pdfs/CAPS_2026/2026_solutions.pdf}{主办方题解}
 
-\section*{题面}
+\section*{第 1 场}
 
 \statement{1} 实数数列 $a_1,\ldots,a_{100}$ 的各项两两不同。若下标 $i\in\{2,\ldots,99\}$ 满足 $\sum_{j<i}a_j=\sum_{j>i}a_j$，就称其为好下标。求好下标个数的最大值。
 
-\statement{2} 若满足 $x^2+y^2+z^2+w^2=xyzw$ 且 $k\mid x^2+y^2+z^2+w^2$ 的正整数四元组 $(x,y,z,w)$ 只有有限多个，就称正整数 $k$ 为分隔数。求所有分隔数。
+\statement{2} 若满足 $x^2+y^2+z^2+w^2=xyzw$ 且 $k\nmid x^2+y^2+z^2+w^2$ 的正整数四元组 $(x,y,z,w)$ 只有有限多个，就称正整数 $k$ 为分隔数。求所有分隔数。
 
 \statement{3} 设四边形 $ABCD$ 的内切圆圆心为 $I$。分别在 $IA,IC$ 上取点 $K,L$，使 $CK\perp ID$、$AL\perp IB$。分别在 $AD,BC$ 上取点 $P,Q$，使 $\angle AKP=\angle ICD$、$\angle CLQ=\angle IAB$。证明 $IP=IQ$。
 
+\section*{第 2 场}
+
 \statement{4} 在 $16\times16$ 棋盘上，杰里先在一些但非全部方格中各放一枚红棋子。汤姆再在一个空格放一枚黑棋子，并选择自己当追捕方还是逃跑方。接着杰里先动，两人交替。每步移动己方一枚棋子到一个共边格。越过棋盘边缘时，从同一行或列的对边进入。若追捕方的一枚棋子与逃跑方的一枚棋子同格，追捕方立刻获胜。若游戏无限继续，逃跑方获胜。双方均采用最优策略，谁会获胜？
 
-\statement{5} 设 $M$ 是圆内接四边形 $ABCD$ 的边 $AD$ 的中点。分别在射线 $MB,MC$ 上取点 $K,L$，使 $\angle DAK+\angle MCA=\angle MBA$、$\angle ADL+\angle MBD=\angle MCD$。证明 $B,C,K,L$ 共圆。
+\statement{5} 设 $M$ 是圆内接四边形 $ABCD$ 的边 $AD$ 的中点。分别在射线 $MB,MC$ 上取点 $K,L$，使 $\angle DAK+\angle ACM=\angle ABM$、$\angle LDA+\angle MBD=\angle MCD$。证明 $B,C,K,L$ 共圆。
 
 \statement{6} 设 $n\ge2$，$a_1,\ldots,a_n$ 为非零实数，且 $a_1+1/a_2,\ldots,a_{n-1}+1/a_n,a_n+1/a_1$ 都是整数。证明 $a_1\cdots a_n+1/(a_1\cdots a_n)$ 是整数。
 
-\section*{选题解答}
+\clearpage\section*{选题解答}
+
+\solution{2} 答案为 $1,2,4,8,16$。对任一满足 $x^2+y^2+z^2+w^2=xyzw$ 的正整数四元组，四数不可能全为奇数，因为此时左偶右奇。右边为偶数后，左边说明奇数个数为偶数。若恰有两个奇数，左边模 $4$ 为 $2$，右边因有两个偶因子而模 $4$ 为 $0$，也不可能。所以四数均为偶数，乘积必为 $16$ 的倍数，$16$ 的所有正因数都符合要求。
+
+若 $k\nmid16$，从 $(u_0,v_0)=(2,2)$ 出发，递推 $(u_{j+1},v_{j+1})=(4u_j-v_j,u_j)$。该变换保持 $u^2+v^2+8=4uv$，且由 $u_j\ge v_j\ge2$ 得 $u_{j+1}>u_j$，故产生无穷多个不同的正整数解 $(u_j,v_j,2,2)$。同一变换在模 $k$ 的数对上是一个置换，逆变换为 $(u,v)\mapsto(v,4v-u)$。因此有无穷多个下标回到 $(2,2)\pmod k$，对应的乘积恒为 $16\pmod k$，均不能被 $k$ 整除。故这样的 $k$ 不符合要求。
 
 \solution{6} 记 $a_{n+1}=a_1$，$P=\prod_{i=1}^na_i$。令
 \[
@@ -905,4 +911,139 @@ P(f_1(x))P(f_2(x))=P(f_3(x))P(f_4(x)),
 
 
 \sol{第 6 题} 将四个取值点从小到大排序，必要时以 $1-P$ 代替 $P$，使第一个值为 $0$。若次序为 $0,1,1,0$ 或 $0,1,0,1$，在一段从 $0$ 到 $1$ 和一段从 $1$ 到 $0$ 的区间中分别由中值定理找到导数大于 $1$ 和小于 $-1$ 的两点。两点距离小于 $1$，再对 $P'$ 用中值定理，结论成立。若次序为 $0,0,1,1$，三段各由中值定理取一点，三处导数依次为 $0$、大于 $1$、$0$。中间一点到左右两点至少有一段距离小于 $1/2$。在这一段对 $P'$ 用中值定理，即得 $|P''(a)|>2$。
+\end{document}
+% === CPSJ14-INDIVIDUAL-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 第 14 届捷克—波兰—斯洛伐克青年数学竞赛}\par\smallskip
+个人赛\par
+{\small 2026-05-23\quad 210 分钟，每题 5 分}
+\end{center}
+\href{https://webcentrum.muni.cz/media/4160982/cpsj_2026_cze.pdf}{捷克原卷}\quad \href{https://webcentrum.muni.cz/media/4160984/sol_ind.pdf}{官方参考解答}\par
+\section*{题面}
+\q{I-1}{1} 把集合 $\{1,2,\ldots,2n\}$ 中的数分成 $n$ 对，使每对之和都比 $2$ 的某个正整数次幂大 $1$。共有多少种配对方式？
+
+\q{I-2}{1} 正十二边形 $ABCDEFGHIJKL$ 的对角线 $AH$、$EK$ 相交于 $P$。证明 $AC+KP=AE$。
+
+\q{I-3}{1} 实数 $a,b,c$ 使三个分式
+\[
+\frac{bc+1}{a},\qquad \frac{ca+1}{b},\qquad \frac{ab+1}{c}
+\]
+都有定义且取值相同。求这个公共值的所有可能。
+
+\q{I-4}{1} 在 $100\times100$ 方格表的每个小方格内，画零条、一条或两条对角线。任意两条画出的对角线不得有公共端点。求最多能画多少条。
+
+\q{I-5}{1} $ABC$ 是在 $A$ 点为直角的三角形，$\angle BAC$ 的内角平分线与 $BC$ 交于 $D$。已知 $AD$ 长度为有理数。三角形 $ABC$ 最多有几条边长是有理数？
+
+\Needspace{8\baselineskip}\section*{选题解答}
+\sol{I-1} 恰有一种。对 $n$ 归纳，$n=1$ 显然。令 $2^k$ 是严格小于 $4n$ 的最大 $2$ 的幂，则 $2n\le2^k<4n$。对区间 $[2^{k-1}+1,2n]$ 中的每个数 $x$，它与任何数之和大于 $2^{k-1}+1$，并小于 $2^{k+1}+1$，所以必须与 $2^k+1-x$ 配对。该反射把此区间映到 $[2^k+1-2n,2^{k-1}]$，故去掉这些唯一确定的数对后，留下 $1,\ldots,2^k-2n$。后者是一个较小的偶数长区间，可用归纳假设，空区间也只有一种配对。
+
+\sol{I-2} 令外接圆半径为 $R$，由圆心角可知 $AC=AK=R,\ AE=\sqrt3R,\ EK=2R$。弧 $EH$、$HK$ 各跨三边，故 $AH$ 平分 $\angle EAK$。在 $\triangle AEK$ 中，角平分线定理给出 $KP=2R/(1+\sqrt3)=(\sqrt3-1)R$。加上 $AC=R$ 即得结论。
+
+\sol{I-3} 设公共值为 $s$。若 $s=0$，则 $ab=bc=ca=-1$，三式相乘得 $(abc)^2=-1$，不可能。给定任意 $s\ne0$，取 $t=-s$、$a=b=t$、$c=-(t^2+1)/t$。前三个变量均非零，三个分式代入后均为 $-t=s$。故公共值恰可取所有非零实数。
+
+\sol{I-4} 令格点坐标为 $(x,y)$，其中 $0\le x,y\le100$。每条对角线恰占用一个 $x$ 为奇数的端点，因此至多有 $50\cdot101=5050$ 条。为达到上界，对每列 $x=2k+1$（$0\le k\le49$）作如下配对。将奇数行格点 $(2k+1,2j+1)$ 连到 $(2k,2j)$。将偶数行格点 $(2k+1,2j)$ 连到
+\[
+\begin{cases}
+(2k,2j+1),&j<50-k,\\
+(2k+2,2j-1),&j\ge50-k.
+\end{cases}
+\]
+这些均为单位格的对角线。偶数列上，前一类的终点行号为偶数，后一类的终点行号为奇数。在内部偶数列 $2k$，来自右侧的奇数行终点对应 $0\le j<50-k$；来自左侧的奇数行终点写成 $2i+1$ 时有 $i\ge50-k$。两组互不相交，边界偶数列只有单侧来线。故所有奇数列格点均配对成功，上界可达。
+
+\sol{I-5} 设直角边长为 $b,c$，斜边长为 $a$。取 $A=(0,0)$，两直角边沿坐标轴，斜边截距式为 $x/b+y/c=1$。角平分线 $y=x$ 与其相交，故 $d=AD=\sqrt2bc/(b+c)$。若 $b,c$ 都是有理数，则 $d$ 无理。若 $a,b$ 为有理数，则 $c^2=a^2-b^2$ 为有理数。由 $d^2(b+c)^2=2b^2c^2$ 得 $(b+c)^2$ 为有理数，进而 $2bc$、$c$ 为有理数，与前一种情形矛盾。对 $a,c$ 的情形同理。取 $b=c=\sqrt2$，则 $a=2,d=1$，故最多一条边长为有理数。
+
+\end{document}
+% === CPSJ14-TEAM-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 第 14 届捷克—波兰—斯洛伐克青年数学竞赛}\par\smallskip
+团体赛\par
+{\small 2026-05-24\quad 300 分钟，每题 5 分}
+\end{center}
+\href{https://webcentrum.muni.cz/media/4160983/cpsj_2026_team.pdf}{多语官方原卷}\quad \href{https://www.skmo.sk/dokument.php?id=6082}{斯洛伐克官方汇编}\par
+\section*{题面}
+\q{T-1}{1} 正整数 $a,b,c$ 满足
+\[
+a^2+b^2+c^2+1=abc+\frac{bc}{a}+\frac{ca}{b}+\frac{ab}{c}.
+\]
+证明 $abc$ 是正整数的平方。原卷要求用波兰语作答。
+
+\q{T-2}{1} 有一把可过任意两个不同点作直线的直尺，以及一种可对任意三角形作出其外接圆和圆心的工具。给定三角形 $ABC$，只用这两种工具作出
+\begin{enumerate}
+\item 三角形 $ABC$ 的重心。
+\item 三角形 $ABC$ 的内心。
+\end{enumerate}
+原卷要求用斯洛伐克语作答。
+
+\q{T-3}{1} 取遍分量均不超过 $100$ 的正整数有序三元组 $(x,y,z)$。对每个三元组记下
+\[
+|x-y|+|y-z|+|z-x|.
+\]
+哪个值出现次数最多？出现了多少次？原卷要求用捷克语作答。
+
+\q{T-4}{1} 若两个不同整数可按某个先后顺序把它们的十进制写法直接拼在一起，使得到的数字序列非递减，则称它们为一对递增拼接数。已知 $S\subseteq\{1,2,\ldots,99\}$ 不包含这样的一对数。求 $S$ 的最大元素个数。原卷要求用斯洛伐克语作答。
+
+\q{T-5}{1} 边长为 $10$ 的正方形每边有九个内分点，把边等分成十段。克里沃什与多米尼克交替行动，克里沃什先手。每步选一条从未选过的边，把该边上的九个内分点之一涂红。最终把四个红点连成凸四边形。若四边形面积等于给定实数 $S$，多米尼克获胜，否则克里沃什获胜。对于不同的 $S$，分别确定谁有必胜策略。原卷要求用捷克语作答。
+\begin{center}
+\begin{tikzpicture}[scale=.23]
+\draw[thick] (0,0) rectangle (10,10);
+\foreach \i in {1,...,9}{
+\foreach \p in {(\i,0),(\i,10),(0,\i),(10,\i)}{\filldraw[fill=white] \p circle (1.25pt);}
+}
+\draw[red,thick] (0,5)--(3,10)--(10,7)--(4,0)--cycle;
+\foreach \p in {(0,5),(3,10),(10,7),(4,0)}{\filldraw[red,fill=white] \p circle (1.65pt);}
+\end{tikzpicture}
+\end{center}
+
+\q{T-6}{1} 设 $a,b,c,d,e$ 为整数，其中任意两个位置上的数之和都大于它们的积。证明 $a+b+c+d+e>abcde$。原卷要求用波兰语作答。
+
+\Needspace{8\baselineskip}\section*{选题解答}
+\sol{T-1} 令 $P=abc$。原式可改写为
+\[
+a^2+b^2+c^2+1=P+\frac{a^2b^2+b^2c^2+c^2a^2}{P}.
+\]
+又 $a^2b^2c^2=P^2$，将等式乘以 $P^2$ 并整理，得到
+\[
+(a^2-P)(b^2-P)(c^2-P)=0.
+\]
+所以 $P$ 至少等于 $a^2,b^2,c^2$ 中的一个，必为正整数的平方。
+
+\sol{T-3} 记 $d=\max(x,y,z)-\min(x,y,z)$，所记数等于 $2d$。当 $d=0$ 时有 $100$ 组。若 $1\le d\le99$，则最小值可取 $100-d$ 种。固定最小、最大值后，从 $d+1$ 个数取三次，且两个端点都至少出现一次，容斥给出 $(d+1)^3-2d^3+(d-1)^3=6d$ 种。因此频数为 $6d(100-d)$，在 $d=50$ 唯一最大，所得值是 $100$，出现 $15000$ 次。
+
+\sol{T-6} 由任意两项 $u+v>uv$，知整数 $(u-1)(v-1)\le0$，故至多一项大于 $1$，也至多一项小于 $1$。至少三项等于 $1$。把剩下两项写成 $x,y$，则
+\[
+a+b+c+d+e-abcde=3+x+y-xy=4-(x-1)(y-1)\ge4>0.
+\]
+
 \end{document}

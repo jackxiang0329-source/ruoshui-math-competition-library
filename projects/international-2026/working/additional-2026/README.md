@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 14 日，本目录收录 **393 份赛卷、2,104 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 14 日，本目录收录 **414 份赛卷、2,189 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -196,7 +196,7 @@
 | [第 75 届斯洛伐克数学奥林匹克 · Z9 组地区赛](../collections/README.md#sk-mo75-regional-z9-2026) | 2026-03-27 | 4 | 1 道选题解答，附官方题解链接 | [原卷](https://www.skmo.sk/dokument.php?id=5869) |
 | [第 75 届捷克／斯洛伐克数学奥林匹克 · B 组校级赛](../collections/README.md#sk-mo75-school-b-2026) | 2026-01-27 | 3 | 1 道选题解答，附官方题解链接 | [斯洛伐克原卷](https://www.skmo.sk/dokument.php?id=5851) · [捷克原卷第 1 页](https://www.matematickaolympiada.cz/media/4081492/b75ii.pdf#page=1) |
 | [第 75 届捷克／斯洛伐克数学奥林匹克 · C 组校级赛](../collections/README.md#sk-mo75-school-c-2026) | 2026-01-27 | 3 | 1 道选题解答，附官方题解链接 | [斯洛伐克原卷](https://www.skmo.sk/dokument.php?id=5848) · [捷克原卷第 1 页](https://www.matematickaolympiada.cz/media/4093740/c75ii.pdf#page=1) |
-| [2026 年 CAPS 数学竞赛](../collections/README.md#caps-match-2026) | 2026-06-21 至 24 | 6 | 1 道选题解答，附官方题解链接 | [原卷](https://www.skmo.sk/dokument.php?id=6300) |
+| [2026 年 CAPS 数学竞赛](../collections/README.md#caps-match-2026) | 2026-06-21 至 24 | 6 | 第 2、6 题解答，第 2 题整除符号已勘正 | [主办方英文原卷](https://caps.ista.ac.at/pdfs/CAPS_2026/2026_problems.pdf) · [斯洛伐克语汇编](https://www.skmo.sk/dokument.php?id=6300) |
 | [第 27 届塞浦路斯数学奥林匹克 · 9–10 年级](../collections/README.md#cy-kmo27-g9-10-2026) | 2026-04-26 | 25 | 官方答案，1 道中文解答 | [原卷](https://cdn.b3web.xyz/web/cms/optimizedOLYMPIAD_2026_C_Gymnasium_A_Lyceum_Final.pdf1777297511.pdf) |
 | [第 27 届塞浦路斯数学奥林匹克 · 11–12 年级](../collections/README.md#cy-kmo27-g11-12-2026) | 2026-04-26 | 25 | 官方答案，1 道中文解答 | [原卷](https://cdn.b3web.xyz/web/cms/optimizedOLYMPIAD_2026_B_C_Lyceum_Final.pdf1777297510.pdf) |
 | [哈萨克斯坦数学奥林匹克 · 州级赛 9 年级](../collections/README.md#kz-omo-regional-g9-2026) | 2026 年 1 月 | 6 | 2 道中文解答 | [Matol 档案](https://matol.kz/olympiads/1214) |
@@ -540,3 +540,32 @@
 | [瑞典高中学校数学竞赛 · 2025--2026 赛季 · 全国决赛 · 乌普萨拉 · 2025 年 11 月 22 日](../collections/README.md#se-smt-final-2526-2026) | 2025-11-22 | 6 | [官方原卷](https://www.mattetavling.se/s/Final_2526.pdf) · [官方题解](https://www.mattetavling.se/s/Finalloesningar_2526_fig.pdf) | 3 |
 | [挪威阿贝尔数学竞赛 · 2025--2026 赛季 · 第一轮 · 2025 年 11 月 6 日](../collections/README.md#no-abel-r1-2026) | 2025-11-06 | 20 | [官方英文题面](https://www.matematikksenteret.no/sites/default/files/images/Abelkonkurransen/Abelkonkurransen2526/Abel2025_1_en.pdf) · [官方挪威文题面](https://www.matematikksenteret.no/sites/default/files/images/Abelkonkurransen/Abelkonkurransen2526/Abel2025_1_nb.pdf) · [官方题解](https://www.matematikksenteret.no/sites/default/files/images/Abelkonkurransen/Abelkonkurransen2526/Abel2025_1l.pdf) | 14、19、20 |
 | [丹麦格奥尔格·莫尔数学竞赛 · 2026 届 · 第一轮 · 2025 年 11 月 25 日](../collections/README.md#dk-georg-mohr-r1-2026) | 2025-11-25 | 20 | [官方英文原卷](https://www.georgmohr.dk/mc/mc26pben.pdf) · [官方丹麦文原卷](https://www.georgmohr.dk/mc/mc26opg.pdf) · [官方答案](https://www.georgmohr.dk/mc/mc26svar.pdf) | 10、14、18、20 |
+
+
+## 2026 年 11 月 14 日续录 · 德国校内轮、地区赛、州赛与捷波斯青年赛及 Z9
+
+本批净新增 21 份独立卷、85 个原卷题位，附 42 道中文选题解答。德国校内轮和地区赛按学年补齐 2025–2026 届的缺卷，保留实际举行年份。州赛按原卷分场。另修正既有 CAPS 第 2 题并补写中文解答，卷数不变。[逐卷质检与勘误](../../qa/batches-2026-11-14.md#batch-2026-11-14-germany-school-regional-state-cpsj-z9)
+
+| 赛卷 | 实考日期或交卷截止日 | 题位 | 官方原卷 | 中文选题解答 |
+|---|---|---:|---|---|
+| [第 66 届德国数学奥林匹克 · 校内轮 · 8 年级](../collections/README.md#de-mo66-school-g08-2026) | 2026 年 9 月起 | 4 | [德国数学奥赛委员会原卷](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&format=raw&datei=A66081.pdf) | 660811 |
+| [第 66 届德国数学奥林匹克 · 校内轮 · 9–10 年级](../collections/README.md#de-mo66-school-g09-10-2026) | 2026 年 9 月起 | 6 | [德国数学奥赛委员会原卷](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&datei=A66101.pdf&format=raw) | 661012、661013、661016 |
+| [第 65 届德国数学奥林匹克 · 校内轮 · 8 年级](../collections/README.md#de-mo65-school-g08-2026) | 2025 年 9 月起 | 4 | [德国数学奥赛委员会原卷](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&format=raw&datei=A65081.pdf) | 650811、650813 |
+| [第 65 届德国数学奥林匹克 · 校内轮 · 9–10 年级](../collections/README.md#de-mo65-school-g09-10-2026) | 2025 年 9 月起 | 6 | [德国数学奥赛委员会原卷](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&datei=A65101.pdf&format=raw) | 651011、651012 |
+| [第 65 届德国数学奥林匹克 · 校内轮 · 11–12 年级](../collections/README.md#de-mo65-school-g11-12-2026) | 2025 年 9 月起 | 4 | [德国数学奥赛委员会原卷](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&datei=A65121.pdf&format=raw) | 651211、651213 |
+| [第 65 届德国数学奥林匹克 · 地区赛 · 8 年级](../collections/README.md#de-mo65-regional-g08-2026) | 2025 年 11 月 | 4 | [德国数学奥赛委员会原卷](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&format=raw&datei=A65082.pdf) | 650821、650823、650824 |
+| [第 65 届德国数学奥林匹克 · 地区赛 · 9 年级](../collections/README.md#de-mo65-regional-g09-2026) | 2025 年 11 月 | 4 | [德国数学奥赛委员会原卷](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&format=raw&datei=A65092.pdf) | 650921、650924 |
+| [第 65 届德国数学奥林匹克 · 地区赛 · 10 年级](../collections/README.md#de-mo65-regional-g10-2026) | 2025 年 11 月 | 4 | [德国数学奥赛委员会原卷](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&format=raw&datei=A65102.pdf) | 651022、651024 |
+| [第 65 届德国数学奥林匹克 · 地区赛 · 11–12 年级](../collections/README.md#de-mo65-regional-g11-12-2026) | 2025 年 11 月 | 4 | [德国数学奥赛委员会原卷](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&datei=A65122.pdf&format=raw) | 651221、651223 |
+| [第 65 届德国数学奥林匹克 · 州赛 · 8 年级 · 第 1 场](../collections/README.md#de-mo65-state-g08-d1-2026) | 2026 年 2 月 | 3 | [德国数学奥赛委员会原卷](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&format=raw&datei=A65083a.pdf) | 650832 |
+| [第 65 届德国数学奥林匹克 · 州赛 · 8 年级 · 第 2 场](../collections/README.md#de-mo65-state-g08-d2-2026) | 2026 年 2 月 | 3 | [德国数学奥赛委员会原卷](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&format=raw&datei=A65083b.pdf) | 650834、650835 |
+| [第 65 届德国数学奥林匹克 · 州赛 · 9 年级 · 第 1 场](../collections/README.md#de-mo65-state-g09-d1-2026) | 2026 年 2 月 | 3 | [德国数学奥赛委员会原卷](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&format=raw&datei=A65093a.pdf) | 650931 |
+| [第 65 届德国数学奥林匹克 · 州赛 · 9 年级 · 第 2 场](../collections/README.md#de-mo65-state-g09-d2-2026) | 2026 年 2 月 | 3 | [德国数学奥赛委员会原卷](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&format=raw&datei=A65093b.pdf) | 650934 |
+| [第 65 届德国数学奥林匹克 · 州赛 · 10 年级 · 第 1 场](../collections/README.md#de-mo65-state-g10-d1-2026) | 2026 年 2 月 | 3 | [德国数学奥赛委员会原卷](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&format=raw&datei=A65103a.pdf) | 651031 |
+| [第 65 届德国数学奥林匹克 · 州赛 · 10 年级 · 第 2 场](../collections/README.md#de-mo65-state-g10-d2-2026) | 2026 年 2 月 | 3 | [德国数学奥赛委员会原卷](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&format=raw&datei=A65103b.pdf) | 651036 |
+| [第 65 届德国数学奥林匹克 · 州赛 · 11 年级及以上 · 第 1 场](../collections/README.md#de-mo65-state-g11plus-d1-2026) | 2026 年 2 月 | 3 | [德国数学奥赛委员会原卷](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&datei=A65123a.pdf&format=raw) | 651232 |
+| [第 65 届德国数学奥林匹克 · 州赛 · 11 年级及以上 · 第 2 场](../collections/README.md#de-mo65-state-g11plus-d2-2026) | 2026 年 2 月 | 3 | [德国数学奥赛委员会原卷](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&datei=A65123b.pdf&format=raw) | 651234 |
+| [第 75 届捷克／斯洛伐克数学奥林匹克 · Z9 组居家轮](../collections/README.md#cz-sk-mo75-home-z9-2026) | 2025 年 11–12 月（斯洛伐克交卷） | 6 | [捷克原卷](https://www.matematickaolympiada.cz/media/3917177/z75i-zadani.pdf#page=8) · [斯洛伐克原卷](https://www.skmo.sk/dokument.php?id=5429) | Z9–I–4、Z9–I–5、Z9–I–6 |
+| [第 75 届斯洛伐克数学奥林匹克 · Z9 组全国交流赛](../collections/README.md#sk-mo75-z9-meeting-2026) | 2026-04-23 | 4 | [官方原卷](https://www.skmo.sk/dokument.php?id=6062) | 1、2、3 |
+| [第 14 届捷克—波兰—斯洛伐克青年数学竞赛 · 个人赛](../collections/README.md#cpsj14-individual-2026) | 2026-05-23 | 5 | [捷克原卷](https://webcentrum.muni.cz/media/4160982/cpsj_2026_cze.pdf) | I-1、I-2、I-3、I-4、I-5 |
+| [第 14 届捷克—波兰—斯洛伐克青年数学竞赛 · 团体赛](../collections/README.md#cpsj14-team-2026) | 2026-05-24 | 6 | [多语官方原卷](https://webcentrum.muni.cz/media/4160983/cpsj_2026_team.pdf) | T-1、T-3、T-6 |
