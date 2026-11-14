@@ -2287,3 +2287,154 @@ $200$ 个球有 $100$ 种颜色，每种两个。主持人将它们任意放入 
 \section*{选题解答}
 \sol{1} 可以。取圆环内半径为 $R$，外半径为 $R+1$。在坐标平面取高为 $1/2$ 的矩形，令其底边在 $y=R$，顶边在 $y=R+1/2$，并关于 $y$ 轴对称。令半宽 $w=\sqrt{(R+1)^2-(R+1/2)^2}=\sqrt{R+3/4}$，四角及内部都在外圆盘内，并且每点到原点的距离至少为 $R$。面积为 $w$，取 $R=10^6$ 即可。
 \end{document}
+% === RU-MSU-MMT-MAU-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 莫斯科大学国际高中数学建模赛}\par\smallskip
+第 9 届 · 身边的数学（MAU）\par
+{\small 2026-10-27}
+\end{center}
+\href{https://internat.msu.ru/wp-content/uploads/2026/10/1-mau26.pdf}{官方第 1 题与解答}\quad \href{https://internat.msu.ru/wp-content/uploads/2026/10/2-mau26.pdf}{官方第 2 题与解答}\quad \href{https://internat.msu.ru/wp-content/uploads/2026/10/3-mau26.pdf}{官方第 3 题与解答}\quad \href{https://internat.msu.ru/en/educational-projects-en/turnir-mm-en/turnir-mm-9-en/}{赛事档案}\par
+\section*{题面}
+\par{\small 第 1 题单独发布，见该题来源链接。}
+\q{1}{1} 容器中初始溶液的浓度为 $x\%$。每次取出一杯当前均匀溶液，并补入同体积的水。第一次后为 $y\%$，第二次后为 $z\%$。已知 $x-y=18$、$y-z=12$，第几次操作后浓度首次低于 $10\%$？
+
+\par{\small 第 2 题单独发布，见该题来源链接。}
+\q{2}{1} 一种人工语言使用 $30$ 个字母，每个词由七个不同字母组成。任取八个不同的词，在任一固定位置上，这八个词的字母不得全相同。问最多可以有多少个不同的词？
+
+\par{\small 第 3 题单独发布，见该题来源链接。}
+\q{3}{1} 从面积为 $10$ 的四边形纸片 $ABCD$ 剪下平行四边形 $KLMN$，其中 $K,L,M,N$ 分别在线段 $AB,BC,CD,AD$ 的内部，且 $AK<KB$、$AN<ND$。平行四边形的面积能否大于 $5$？
+
+\Needspace{9\baselineskip}
+\section*{中文解答}
+\sol{1} 设每次浓度乘以 $r$，则相邻两次浓度差之比为 $r=(y-z)/(x-y)=2/3$，故 $x=18/(1-r)=54$。第 $4$ 次为 $54(2/3)^4=32/3>10$，第 $5$ 次为 $64/9<10$，首次达标为 $\boxed{5}$。
+
+\sol{2} 第一位的每种字母至多用于七个词，故至多 $210$ 个。将字母记为模 $30$ 的剩余类，对每个 $a$ 与每个 $1\le j\le7$ 取词
+\[
+ (a,a+j,a+j+1,\ldots,a+j+5)\pmod{30}.
+\]
+每个词内七个字母互异。固定 $j$ 后，每一位置上各字母恰出现一次，故全部词中各位置的各字母恰出现七次，达到 $\boxed{210}$。
+
+\sol{3} 可以。取 $K=(1,0),L=(1,1),M=(0,1),N=(0,0)$。依次取过四点的直线
+\[
+ y=(x-1)/100,\quad y=(5-2x)/3,\quad
+ y=1+x/25,\quad y=-10x.
+\]
+令 $A,B,C,D$ 为相邻两线的交点（$A$ 为最后一线与第一线之交）。依次得到
+\[
+ A=(1,-10)/1001,\quad B=(503,3)/203,\quad
+ C=(50,55)/53,\quad D=(-25,250)/251 .
+\]
+由横坐标及纵坐标的严格介于关系，四个内点分居相应四边，且 $K,N$ 分别比相应边的中点更靠近 $A$。外四边形为四条向内半平面的交，面积用鞋带公式得 $199991161/110335082<2$。内正方形面积为 $1$。把两者按同一比例放大至外面积 $10$，则内面积大于 $5$。
+
+\end{document}
+% === RU-MSU-MMT-MATS-SENIOR-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 莫斯科大学国际高中数学建模赛}\par\smallskip
+第 9 届 · 数学应用于科学（MATS）高中组\par
+{\small 2026-10-30}
+\end{center}
+\href{https://internat.msu.ru/wp-content/uploads/2026/10/olympiad-primat-senior-league-2026.pdf}{主办方题面与解答}\quad \href{https://internat.msu.ru/en/educational-projects-en/turnir-mm-en/turnir-mm-9-en/}{赛事档案}\par
+\section*{题面}
+\q{1}{1} 有 $12$ 个文件，需要分成若干非空组，每个文件恰属一组且不能拆分。每组的提交固定消耗 $100$ 个词元，读取文件消耗的词元数等于文件大小。同组的每对文件还要比较恰好一次，消耗的词元数等于两文件大小之积。异组文件无需比较。分别求最优分组和最小总消耗：(a) 所有文件的大小均为 $4$；(b) 文件大小依次为 $1,2,\ldots,12$。
+
+\q{2}{3} 电烤箱与带恒压阀的压力锅各盛 $1\,\mathrm{kg}$ 汤，内部容积分别为 $60\,\mathrm L$、$5\,\mathrm L$。器壁材质相同，厚 $1\,\mathrm{mm}$，密度 $7800\,\mathrm{kg/m^3}$，比热容 $500\,\mathrm{J/(kg\cdot K)}$。汤与器壁初温均为 $20^\circ\mathrm C$，两台设备的加热功率均为 $1000\,\mathrm W$，忽略其余部件的热容及散热。烤箱通气，内部维持大气压，汤的容器热容忽略。压力锅中的汤与器壁均升至 $120^\circ\mathrm C$，此时蒸汽经阀门排出以维持工作压强。设沸腾前蒸发可忽略，水的比热容为 $4200\,\mathrm{J/(kg\cdot K)}$，在 $100^\circ\mathrm C$、$120^\circ\mathrm C$ 的汽化潜热分别为 $2257$、$2202\,\mathrm{kJ/kg}$，水的摩尔质量为 $0.018\,\mathrm{kg/mol}$，$R=8.314\,\mathrm{J/(mol\cdot K)}$。
+\begin{enumerate}
+\item 估算加热两台设备器壁所需的能量。
+\item 估算压力锅在 $120^\circ\mathrm C$ 建立 $2\,\mathrm{bar}$ 压强所需的蒸汽生成能量。假设气相空间只有水蒸气。
+\item 若蒸发相同质量 $m$ 的水，压力锅能否更快？给出相应条件。
+\end{enumerate}
+
+\q{3}{6} 研究燃气轮机中轴对称腔体及其外缘迷宫密封的气流。空气在半径 $R_0=0.10\,\mathrm m$ 处进入腔体，质量流率为 $G=0.020\,\mathrm{kg/s}$，总压 $P_0^*=200\,\mathrm{kPa}$，旋转角速度 $\omega_0=200\,\mathrm{rad/s}$，径向外流至密封入口 $R_1=0.40\,\mathrm m$。腔内壁面对旋转的影响、摩擦和重力均忽略。空气视为不可压缩，密度 $\rho=1.2\,\mathrm{kg/m^3}$。密封缝隙为宽 $h=1\,\mathrm{mm}$ 的窄环，静压损失估计式为
+\[
+ \Delta P=\frac{\zeta\rho V^2}{2},\qquad \zeta=4,
+\]
+其中 $V$ 是通过密封的轴向流速，周向分量不计入 $V$。
+\begin{enumerate}
+\item 若采用进、出口半径同为 $R_1$ 的轴向密封，求静压损失。
+\item 改用出口半径为 $R_2>R_1$ 的阶梯密封，并以平均半径 $(R_1+R_2)/2$ 估计过流截面积。把半径增大导致的旋转静压变化和密封损失分别估计，求前者的大小不超过后者 $10\%$ 时，$R_2$ 的最大值。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=.64cm]
+\foreach \dy/\h/\caption in {3.6/2.15/轴向密封,0/2.8/阶梯密封}{
+ \begin{scope}[yshift=\dy cm]
+ \draw[gray,dashed] (0,0)--(10,0);
+ \fill[blue!9] (2,.62)--(7.5,.62)--(8,.9)--(8,2.4)--(2,2.4)--cycle;
+ \draw[thick] (1,1)--(2,1)--(2,2.4)--(7.5,2.4)--(7.5,2.32);
+ \draw[thick] (1,.75)--(2,.75)--(2,.62)--(7.5,.62)--(8,.9);
+ \draw[thick] (7.5,2.32)--(8,2.32)--(8.4,\h+.17)--(9,\h+.17);
+ \draw[thick] (7.5,1.98)--(8,1.98)--(8.4,\h-.17)--(9,\h-.17);
+ \draw[->,blue!70!black,thick] (.6,.87)--(2.5,.87);
+ \draw[->,blue!70!black,thick] (7.5,2.15)--(8,2.15)--(8.4,\h)--(9.2,\h);
+ \draw[<->] (1.1,0)--(1.1,.87) node[midway,left] {$R_0$};
+ \draw[<->] (7.25,0)--(7.25,2.15) node[midway,left] {$R_1$};
+ \ifdim\dy pt=0pt
+ \draw[<->] (9.45,0)--(9.45,\h) node[midway,right] {$R_2$};
+ \fi
+ \node[above] at (4.8,2.4) {\caption};
+ \node[below] at (4.8,0) {旋转轴};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+
+\Needspace{9\baselineskip}
+\section*{中文解答}
+\sol{1} 设共有 $s$ 组，第 $j$ 组文件大小之和为 $L_j$，全部文件的大小之和、平方和分别为 $M,Q$。每对大小的乘积可由平方差展开，所以总耗费
+\[
+ 100s+M-\tfrac12Q+\tfrac12\sum_jL_j^2
+ \ge 100s+M-\tfrac12Q+\frac{M^2}{2s},
+\]
+等号恰在各组总大小相等时取得。(a) 下界为 $100s-48+1152/s$，比较连续最小点 $\sqrt{11.52}$ 两侧的相邻整数 $3,4$，最小值为 $636$，以三组每组四个文件达到。(b) 下界为 $100s-247+3042/s$，比较 $\sqrt{30.42}$ 两侧的 $5,6$，最小值为 $860$，以六组 $(1,12),(2,11),\ldots,(6,7)$ 达到。
+
+\sol{2} (a) 器壁面积无法由容积唯一确定。沿用主办方题解的立方体估算，取 $S=6V^{2/3}$、壁质量 $\rho dS$，加热能量为 $\rho dS c\Delta T$。取 $V=0.060,0.005\,\mathrm{m^3}$ 与温差 $80,100\,\mathrm K$，分别得约 $287,68.4\,\mathrm{kJ}$。
+\par (b) 近似视汤为水，气相容积约为 $0.004\,\mathrm{m^3}$。按理想气体模型，蒸汽质量为
+\[
+ \frac{pV\mu}{RT}
+ =\frac{2\cdot10^5\cdot0.004\cdot0.018}{8.314\cdot393.15}
+ \simeq0.0044\,\mathrm{kg}.
+\]
+额外汽化热约为 $9.7\,\mathrm{kJ}$。
+\par (c) 以 $m$ 为最终排出的水的质量，计入器壁升温及锅内滞留蒸汽，则两者总能量分别约为 $623+2257m$、$498.1+2202m$（单位 $\mathrm{kJ}$）。功率相同，故立方体估算下，对任何可实现的 $m$，压力锅都更快。若把设备器壁的预热排除在计时外，忽略滞留蒸汽则需 $m>84/55\,\mathrm{kg}$，计入则阈值更高，均超出可用水量。一般器型下，应把 $287,68.4$ 换成对应实际的壁升温能量后比较。
+
+\sol{3} (a) 用过流面积 $2\pi R_1h$，由质量守恒得 $V=G/(\rho\,2\pi R_1h)$，故 $\Delta P_1=\zeta G^2/(8\pi^2\rho R_1^2h^2)\simeq105.54\,\mathrm{Pa}$。
+\par (b) 无力矩近似下 $u_\theta(r)=\omega_0R_0^2/r$。只比较周向运动的贡献，静压升高量为
+\[
+ \Delta P_{\rm rot}=\tfrac12\rho\omega_0^2R_0^4(R_1^{-2}-R_2^{-2}).
+\]
+以平均半径估计的损失为 $\Delta P_{\rm h}=\zeta G^2/[2\pi^2\rho h^2(R_1+R_2)^2]$。令 $k=R_2/R_1-1$，两者比值为 $Ck(k+2)^3/(k+1)^2$，其中 $C=\pi^2\rho^2\omega_0^2R_0^4h^2/(\zeta G^2)\simeq0.0355306$。由于分子形式也可写成 $(k+2)^2(1-1/(k+1)^2)$，该比值在 $k\ge0$ 单调递增。二分求等于 $0.10$ 的根，得 $k\simeq0.398970$，从而 $\boxed{R_2\simeq0.559588\,\mathrm m}$。
+
+\end{document}

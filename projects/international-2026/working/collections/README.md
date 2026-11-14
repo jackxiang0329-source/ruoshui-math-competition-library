@@ -17,11 +17,11 @@
 | [法国](#france) | 22 |
 | [国际奥赛与跨国赛](#global) | 21 |
 | [伊比利亚与意大利](#iberia-italy) | 19 |
-| [拉丁美洲](#latin-america) | 16 |
+| [拉丁美洲](#latin-america) | 21 |
 | [中东与非洲](#middle-east-africa) | 10 |
 | [美国与加拿大](#north-america) | 33 |
 | [北欧](#northern-europe) | 11 |
-| [俄罗斯](#russia) | 40 |
+| [俄罗斯](#russia) | 42 |
 | [塞尔维亚](#serbia) | 28 |
 | [南亚、中亚与大洋洲](#south-central-asia-oceania) | 20 |
 | [东南欧](#southeast-europe) | 55 |
@@ -452,6 +452,11 @@
 | <a id="pamo-xxxiii-2026"></a>[PAMO-XXXIII-2026](latin-america.tex#L938) | [G20](../g20-2026/README.md) |
 | <a id="py-onj38-final-n2-2026"></a>[PY-ONJ38-FINAL-N2-2026](latin-america.tex#L1020) | [全球补充](../additional-2026/README.md) |
 | <a id="py-onj38-final-n3-2026"></a>[PY-ONJ38-FINAL-N3-2026](latin-america.tex#L1096) | [全球补充](../additional-2026/README.md) |
+| <a id="pe-onem-aa-nat-n1-2026"></a>[PE-ONEM-AA-NAT-N1-2026](latin-america.tex#L1149) | [全球补充](../additional-2026/README.md) |
+| <a id="pe-onem-aa-nat-n2-2026"></a>[PE-ONEM-AA-NAT-N2-2026](latin-america.tex#L1245) | [全球补充](../additional-2026/README.md) |
+| <a id="pe-onem-aa-nat-n3-2026"></a>[PE-ONEM-AA-NAT-N3-2026](latin-america.tex#L1319) | [全球补充](../additional-2026/README.md) |
+| <a id="omcc-xxviii-d1-2026"></a>[OMCC-XXVIII-D1-2026](latin-america.tex#L1402) | [全球补充](../additional-2026/README.md) |
+| <a id="omcc-xxviii-d2-2026"></a>[OMCC-XXVIII-D2-2026](latin-america.tex#L1460) | [全球补充](../additional-2026/README.md) |
 
 <a id="middle-east-africa"></a>
 
@@ -574,6 +579,8 @@
 | <a id="tot47-spring-junior-advanced-2026"></a>[TOT47-SPRING-JUNIOR-ADVANCED-2026](russia.tex#L2140) | [全球补充](../additional-2026/README.md) |
 | <a id="tot48-autumn-junior-basic-2026"></a>[TOT48-AUTUMN-JUNIOR-BASIC-2026](russia.tex#L2185) | [全球补充](../additional-2026/README.md) |
 | <a id="tot48-autumn-junior-advanced-2026"></a>[TOT48-AUTUMN-JUNIOR-ADVANCED-2026](russia.tex#L2236) | [全球补充](../additional-2026/README.md) |
+| <a id="ru-msu-mmt-mau-2026"></a>[RU-MSU-MMT-MAU-2026](russia.tex#L2291) | [全球补充](../additional-2026/README.md) |
+| <a id="ru-msu-mmt-mats-senior-2026"></a>[RU-MSU-MMT-MATS-SENIOR-2026](russia.tex#L2348) | [全球补充](../additional-2026/README.md) |
 
 <a id="serbia"></a>
 

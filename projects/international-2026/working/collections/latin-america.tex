@@ -1145,3 +1145,359 @@ x+y=n,\qquad \frac1x+\frac1y=\frac2{1013}.
 
 \solution{5} 取坐标 $P=(0,0),Q=(8,0),R=(0,8)$，则 $Y=(-4,4),Z=(4,-4),X=(8,8)$。由行列式计算，面积为 $\tfrac12|8\cdot4-(-8)\cdot12|=64$。
 \end{document}
+% === PE-ONEM-AA-NAT-N1-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 秘鲁全国中学生数学奥林匹克}\par\smallskip
+第 22 届 ONEM–AA · 全国决赛第 1 级\par
+{\small 2026-10-11}
+\end{center}
+\href{https://grupo-mate.com/wp-content/uploads/2026/10/2026f4n1.pdf}{赛事原卷（Grupo Mate 归档）}\quad \href{https://grupo-mate.com/onem/}{赛事档案}\par
+\section*{题面}
+\q{1}{1} 若一个四位数的某一位数字等于其余三位数字之和，就称该数为平衡数。例如 $1614$ 为平衡数，因为 $6=1+1+4$。分别判断是否存在两个平衡数，其差为 (a) $2026$，(b) $1000$。
+
+\q{2}{1} 将 $7\times7$ 棋盘的每个格子染成红色或蓝色。若一行含蓝格，则该行恰有三个蓝格。若一列至少含两个红格，则该列的红格数为偶数。求全棋盘蓝格数的最小值。
+
+\q{3}{2} 正十二边形 $ABCDEFGHIJKL$ 的边长为 $1$，且 $AB$ 水平、$A$ 在 $B$ 左侧。将该多边形向右平移一个单位，得到 $A'B'C'D'E'F'G'H'I'J'K'L'$。证明 $B',D,F'$ 共线。
+\begin{center}
+\begin{tikzpicture}[scale=.8,font=\scriptsize]
+\foreach \s/\sty in {0/black,1/blue}{
+\begin{scope}[xshift=\s cm]
+\coordinate (P0) at (0,0);
+\foreach \i in {1,...,12}{
+ \pgfmathtruncatemacro{\j}{\i-1}
+ \coordinate (P\i) at ($(P\j)+({30*\j}:1)$);
+ \draw[\sty] (P\j)--(P\i);
+}
+\end{scope}
+}
+\node[below] at (0,0) {$A$};
+\node[below] at (1,0) {$B=A'$};
+\node[below] at (2,0) {$B'$};
+\node[above left] at ({1.5+sqrt(3)/2},{.5+sqrt(3)/2}) {$D$};
+\node[right] at ({2+sqrt(3)/2},{1.5+sqrt(3)}) {$F'$};
+\end{tikzpicture}
+\end{center}
+
+\q{4}{2} 初始序列为 $0000000000$。每次可选择和为偶数的三个或四个连续项，将所选的 $0$ 同时改成 $1$、所选的 $1$ 同时改成 $0$。问是否能得到任意长度为十的二进制序列？约定 $0$ 是偶数。
+
+\Needspace{9\baselineskip}
+\section*{中文解答}
+\sol{1} (a) 有。$1010$ 和 $3036$ 均为平衡数，且 $3036-1010=2026$。(b) 没有。平衡数各位数字之和等于其中一位的两倍，必为偶数。两个四位数若相差 $1000$，末三位相同、千位相差 $1$，各位数字和奇偶性相反。
+
+\sol{2} 若有 $r$ 行含蓝格，则蓝格总数为 $3r$。每列都至少有一个蓝格（全红则有七个红格）。一列的蓝格数只能是 $1,3,5,6,7$。因此 $r\ge3$。若 $r=3$，设三蓝列有 $t$ 个，则总数为 $7+2t=9$，故 $t=1$。这可以实现：取三行各染第 $1$ 列为蓝，并把第 $2$ 至第 $7$ 列分成三对，每行独占一对。所求最小值为 $\boxed{9}$。
+
+\sol{3} 取 $A=(0,0)$，依图以逆时针顺序沿边走。令 $s=\sqrt3/2$，由各边方向相差 $30^\circ$ 得
+\[
+ B'=(2,0),\qquad D=(\tfrac32+s,\tfrac12+s),\qquad
+ F'=(2+s,\tfrac32+2s).
+\]
+两向量的行列式为 $(s-\tfrac12)(\tfrac32+2s)-s(\tfrac12+s)=s^2-\tfrac34=0$，故三点共线。
+
+\sol{4} 可以。下面给出可复算的有限递推。将第 $i+1$ 项放在整数的第 $i$ 个二进制位（$0\le i<10$）。令 $E_0=\{0\}$，对 $j\ge0$ 令
+\[
+ \begin{aligned}
+ \mathcal M&=\{(2^\ell-1)2^i:\ell\in\{3,4\},\ 0\le i\le10-\ell\},\\
+ E_{j+1}&=\{v\mathbin{\mathrm{xor}}m:\ v\in E_j,\ m\in\mathcal M,\
+ \operatorname{popcount}(v\mathbin{\mathrm{and}}m)\equiv0\pmod2\}
+ \setminus\bigcup_{t=0}^jE_t .
+ \end{aligned}
+\]
+归纳可知 $E_j$ 恰含最少操作次数为 $j$ 的状态。下列伪代码逐层计算，表中共 $1024$ 个状态，覆盖所有序列。
+\begin{verbatim}
+seen = {0}; layer = {0}
+repeat 7 times:
+    new = empty set
+    for v in layer:
+        for length in (3,4):
+            for i from 0 to 10-length:
+                mask = (2^length-1) * 2^i
+                if popcount(v AND mask) is even:
+                    put (v XOR mask) in new
+    layer = new minus seen
+    seen = seen union layer
+\end{verbatim}
+\[
+\begin{array}{c|rrrrrrrr}
+j&0&1&2&3&4&5&6&7\\\hline
+|E_j|&1&15&61&167&332&332&106&10
+\end{array}
+\]
+
+\end{document}
+% === PE-ONEM-AA-NAT-N2-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 秘鲁全国中学生数学奥林匹克}\par\smallskip
+第 22 届 ONEM–AA · 全国决赛第 2 级\par
+{\small 2026-10-11}
+\end{center}
+\href{https://grupo-mate.com/wp-content/uploads/2026/10/2026f4n2.pdf}{赛事原卷（Grupo Mate 归档）}\quad \href{https://grupo-mate.com/onem/}{赛事档案}\par
+\section*{题面}
+\q{1}{1} 若一个正整数的十进制数字从左到右严格递增，就称它为上升数；若严格递减，就称为下降数。例如 $1578$ 上升，$980$ 下降。分别判断是否存在一个三位上升数，使其 (a) 三倍为下降数，(b) 两倍为下降数。
+
+\q{2}{1} $a,b$ 为正偶数。用 $1\times2$ 多米诺骨牌无重叠地铺满一个 $a$ 行 $b$ 列的棋盘，骨牌可横放或竖放。对每一行，甲数出与该行至少一格相交的竖骨牌数；对每一列，乙数出与该列至少一格相交的横骨牌数，数不到记为 $0$。
+\begin{enumerate}
+\item 构造一例使甲所得的各个数两两不同，并说明 $a,b$。
+\item 能否选择 $a,b$ 和铺法，使甲所得各数两两不同，同时乙所得各数也两两不同？
+\end{enumerate}
+
+\q{3}{2} 设 $a_1,\ldots,a_9$ 为和等于 $1$ 的正实数。证明
+\[
+ \sum_{i=1}^9 a_i^3 < 2\left(\sum_{i=1}^9 a_i^2\right)^2.
+\]
+
+\q{4}{2} 在正五边形 $ABCDE$ 中，对角线 $BD,CE$ 交于 $O$。以 $O$ 为圆心的圆与直线 $AE$ 交于 $P,Q$，四点顺序为 $P,A,E,Q$。点 $X$ 在线段 $DE$ 上且 $X\ne E$，满足
+\[
+ \angle PXO=\angle PXE=\angle QXE-18^\circ .
+\]
+求 $\angle PXE$。
+
+\Needspace{9\baselineskip}
+\section*{中文解答}
+\sol{1} (a) 有，$247\cdot3=741$。(b) 若三位数 $\overline{abc}$ 严格上升，而两倍是下降数，则两倍最多四位。设末两位倍乘时个位向十位的进位为 $v=\lfloor2c/10\rfloor$，十位向百位的进位为 $u=\lfloor(2b+v)/10\rfloor$。四位的两倍以 $1$ 开头，无法跟上三个严格递减的非负数字，故两倍必须三位，$a\le4$。若 $b\ge5$，则 $u=v=1$，十位和个位分别为 $2b-9$、$2c-10$，后者较大。若 $b\le4$，要使百位大于十位，须 $u=1$，因为 $2a<2b$。但 $2b+v\le9$，进位为 $0$，矛盾。
+
+\sol{2} (a) 取 $a=4,b=6$。在第 $2,3$ 行之间的前两列竖放；在第 $3,4$ 行之间的后四列竖放；其余格均按行横放。各行的竖骨牌数为 $0,2,6,4$。(b) 不可能。每行竖骨牌数为偶数，因为该行余下的格子由成对的横骨牌覆盖。同理每列横骨牌数为偶数。若两组计数分别互异，则有 $a\le b/2+1,\ b\le a/2+1$，故 $a+b\le4$，只能 $a=b=2$。但 $2\times2$ 棋盘的两块牌必同向，两行计数相等。
+
+\sol{3} 令 $S=\sum a_i^2,\ M=\max a_i$。由柯西不等式，
+\[
+ S\ge M^2+\frac{(1-M)^2}{8}
+   =\frac M2+\frac{(3M-1)^2}{8}\ge \frac M2.
+\]
+若各项不全相等，则 $\sum a_i^3<MS\le2S^2$，因为至少一项小于 $M$ 且为正。若全相等，则 $\sum a_i^3=S^2<2S^2$。
+
+\sol{4} 取 $E=(0,0),D=(1,0)$，并使其余顶点在横轴上方。正五边形的对角线给出 $O=(\cos36^\circ,\sin36^\circ)$，可由 $CE$ 的方向角为 $36^\circ$、$DB$ 的方向角为 $108^\circ$ 直接验证。记 $c=\cos72^\circ,s=\sin72^\circ,C=\cos36^\circ,S=\sin36^\circ$，$x=EX\in(0,1]$。写 $P=p(-c,s),Q=q(c,-s)$，其中 $p>1,q>0$。$P,Q$ 到 $O$ 等距，沿 $EA$ 投影即得 $p-q=2c$。
+\par 设 $\beta=\arg(O-X)$、$t=\angle PXE$。由于 $XP$ 在左上方且 $\angle PXO=\angle PXE$，有 $\beta=180^\circ-2t$。设 $z=\tan t$。从两个三角形 $XEP,XEQ$ 的正弦定理，以及 $\angle QXE=t+18^\circ$，得到
+\[
+ \frac p x=\frac{z}{s-cz},\qquad
+ \frac q x=sz+c,\qquad x=C-\frac{S(z^2-1)}{2z}.
+\]
+令 $y=1/z$，并记 $y_0=c/s$。由 $x=C+S(y-1/y)/2$ 可写为
+\[
+ x=\frac{S}{2y}(y-y_0)(y+1/y_0).
+\]
+因 $S/(2s)=c$、$c/y_0=s$，所以 $p=x/(sy-c)=c+s/y$。再代入 $q=x(s/y+c)$ 及 $p-q=2c$，得到
+\[
+ y=\frac{s(1-x)}{c(1+x)} .
+\]
+左边 $y=\tan(\beta/2)$ 随 $x$ 严格递增，右边随 $x$ 严格递减，故至多有一解。由五边形恒等式，取 $x=2c=(\sqrt5-1)/2$，有 $C-x=S\cot72^\circ$，故 $\beta=72^\circ$。此时 $t=54^\circ$，两正弦关系给出 $p=(1+\sqrt5)/2,q=1$，满足所有条件。故所求为 $\boxed{54^\circ}$。
+
+\end{document}
+% === PE-ONEM-AA-NAT-N3-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 秘鲁全国中学生数学奥林匹克}\par\smallskip
+第 22 届 ONEM–AA · 全国决赛第 3 级\par
+{\small 2026-10-11}
+\end{center}
+\href{https://grupo-mate.com/wp-content/uploads/2026/10/2026f4n3.pdf}{赛事原卷（Grupo Mate 归档）}\quad \href{https://grupo-mate.com/onem/}{赛事档案}\par
+\section*{题面}
+\q{1}{1} 安娜和贝托在空白的 $n\times n$ 棋盘上游戏。安娜先任选 $k$ 格，每格写入 $\{\mathrm{O,N,E,M}\}$ 中的一个字母，允许重复。贝托用同样的字母表填满余格，不得改动安娜所写的字母。若完工后能沿一行或一列的四个连续格，在任一方向读出 \texttt{ONEM}，则贝托胜，否则安娜胜。
+\begin{enumerate}
+\item 证明 $n=5,k=5$ 时，无论安娜如何下笔，贝托都能赢。
+\item 证明 $n=6,k=12$ 时，安娜可以保证获胜。
+\end{enumerate}
+
+\q{2}{1} 证明对每个整数 $2\le n\le60$，$3^n-3n$ 都不是完全平方数。
+
+\q{3}{1} 设三角形 $ABC$ 的内心为 $I$、外接圆为 $\omega$。点 $L$ 在 $\omega$ 上不含 $A$ 的开弧 $BC$ 上，直线 $LI$ 与 $\omega$ 再交于 $D$。设 $D\ne A$，以 $D$ 为圆心、$DA$ 为半径的圆与 $\omega$ 交于 $A$ 和另一点 $X$，且 $X\ne L$。设 $Y=LX\cap BC$，$M$ 为 $I$ 关于 $L$ 的对称点。证明 $Y,I,A,M$ 共圆。
+
+\q{4}{2} 设 $f\colon\mathbb R_{>0}\to\mathbb R_{>0}$，且对任意正实数 $x,y$，
+\[
+ xy(x+y)\le f(xy)f(x+y)\le x^2f(x)+y^3.
+\]
+(a) 证明 $f(1)=1$。(b) 证明对任意 $x>0$，$f(x)=x$。
+
+\Needspace{9\baselineskip}
+\section*{中文解答}
+\sol{1} (a) 若某一行或列没有安娜的字母，则贝托能在其中写出所求单词。因此只需处理恰好每行、每列各有一个预填字母的情形。看第 $1$ 行。若其预填字母不在第 $3$ 列，则它或者可置于四格窗口之外，或者能用正反两向及窗口的两种位置匹配任一字母；例如第 $2$ 列四种候选的要求恰好遍历全部四个字母，第 $4$ 列对称。若预填字母在第 $3$ 列，则看第 $3$ 列，其中唯一预填字母在第 $1$ 格，避开它即可。
+\par (b) 在每行预填两个 $\mathrm O$，所选列依次为 $(2,5),(1,4),(3,6),(2,5),(1,4),(3,6)$。每行每列都有两个 $\mathrm O$，其位置恰相差 $3$，故各是某个 $i,i+3$（$1\le i\le3$）。任意正向四格窗口的后三区间与任意反向窗口的前三区间，都是三格连续段，并至少包含这两个位置之一（正向可能的三段是 $2$--$4$、$3$--$5$、$4$--$6$，反向是 $1$--$3$、$2$--$4$、$3$--$5$；逐个检查 $i=1,2,3$）。这些位置本应为非 $\mathrm O$，故所有窗口都被阻断。
+
+\sol{2} 模 $9$ 有 $3^n-3n\equiv-3n$，而能被 $3$ 整除的平方数必被 $9$ 整除，故 $3\mid n$。模 $16$ 的平方剩余为 $0,1,4,9$；根据 $3^n$ 以 $4$ 为周期，代入得 $n\bmod16$ 只能为 $0,1,5,8$。与 $3\mid n$ 联立，在指定范围内只剩 $21,24,33,48$。模 $17$ 时对应值分别为 $10,12,6,10$，而平方剩余为 $0,1,2,4,8,9,13,15,16$，均不符合。
+
+\sol{3} 把 $\omega$ 取为复平面的单位圆，令 $L=1$。选单位复数 $u,v,w$ 使 $A=u^2,B=v^2,C=w^2$，同时 $-vw,-wu,-uv$ 分别为不含对面顶点的弧 $BC,CA,AB$ 的中点。记 $s=v+w,\ p=vw$。这样的符号可取：若三顶点的辐角依次为 $\theta_A<\theta_B<\theta_C<\theta_A+360^\circ$，取 $u=e^{i\theta_A/2},v=-e^{i\theta_B/2},w=e^{i\theta_C/2}$。
+\par 内心的复数为 $i=-uv-uw-vw=-us-p$。为验证它在 $A$ 的内角平分线上，注意 $i+vw=-u(v+w)$ 与 $u^2+vw$ 的比值为实数，后两条内角平分线循环同理。于是 $\bar i=-(u+s)/(up)$。
+\par 过单位圆上两点 $z_1,z_2$ 的直线方程是 $z+z_1z_2\bar z=z_1+z_2$，所以 $D$ 的复数 $d=(i-1)/(1-\bar i)$。由 $DA=DX$，$X$ 与 $A$ 关于过原点和 $D$ 的直线对称，因此 $X$ 的复数为
+\[
+ x=\frac{d^2}{u^2}=\frac{p^2(p+us+1)^2}{(pu+s+u)^2}.
+\]
+联立 $LX$ 与 $BC$ 的直线方程，得
+\[
+ y+x\bar y=1+x,\qquad y+p^2\bar y=s^2-2p.
+\]
+消去 $\bar y$ 并代入 $x$，可化简为
+\[
+ y=1+\frac{(p+us+1)^2}{u^2-1}
+   =1+\frac{(i-1)^2}{A-1}.
+\]
+例如化简时用 $x-p^2=-p^2(u^2-1)((p+1)^2-s^2)/(pu+s+u)^2$。分母非零，因为 $A\ne L$、$B,C\ne L$，且 $(p+1)^2-s^2=(v^2-1)(w^2-1)$。
+\par 在相似变换 $z\mapsto(z-1)/(i-1)$ 下，$I,M$ 分别变为 $1,-1$，$A,Y$ 变为互为倒数的两个复数。若其中一个为 $z$, 则交比
+\[
+ \frac{(z-1)(1/z+1)}{(z+1)(1/z-1)}=-1.
+\]
+实交比给出共圆或共线；原构型中 $A$ 不在 $IM=LI$ 上，因为 $LI$ 与 $\omega$ 的交点为 $L,D$，而 $A\ne D,L$。因此四点共圆。
+
+\sol{4} 由 $x=y=t$ 时的左右界得 $2t^3\le t^2f(t)+t^3$，故 $g(t):=f(t)-t\ge0$。把上界用 $g$ 展开并移项，得到
+\[
+ xy\,g(x+y)+(x+y)g(xy)+g(xy)g(x+y)
+ \le (x+y)(x-y)^2+x^2g(x).
+\]
+取 $x=y=t$，由于左边各项非负，有 $g(t^2)\le t\,g(t)/2$。取 $t=1$ 即得 $g(1)=0$，完成 (a)。再在展开式中取 $x=1$，得 $g(y)\le(1-y)^2$。对任意 $t>0$ 反复开平方可得
+\[
+ 0\le g(t)\le 2^{-k}t^{1-2^{-k}}g(t^{2^{-k}})
+ \le 2^{-k}t^{1-2^{-k}}(1-t^{2^{-k}})^2.
+\]
+令 $k\to\infty$ 得 $g(t)=0$，完成 (b)。$f(t)=t$ 确实满足原式，因为 $x^3+y^3-xy(x+y)=(x+y)(x-y)^2$。
+
+\end{document}
+% === OMCC-XXVIII-D1-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 中美洲与加勒比数学奥林匹克}\par\smallskip
+第 28 届 · 第 1 天\par
+{\small 2026-08-10}
+\end{center}
+\href{https://omcc.ommenlinea.org/api/examen/file/wDRrEA/OMCC_2026_D1.pdf}{组委会原卷}\quad \href{https://omcc.ommenlinea.org/}{赛事档案}\par
+\section*{题面}
+\q{1}{1} 求所有素数对 $(p,q)$，使存在正整数 $n$ 满足
+\[
+ \frac1{p+q+2}-\frac1{pq+p+q+2}=\frac1n.
+\]
+
+\q{2}{1} 用 $2\times2$ 正方形拼块及可横放或竖放的 $1\times3$ 长方形拼块无重叠地铺满 $2025\times2027$ 棋盘。至少需要多少块 $1\times3$ 拼块？
+
+\q{3}{1} 三角形 $ABC$ 的内切圆与 $BC$ 切于 $D$。点 $P\in AB$、$Q\in AC$ 满足 $AP=AQ$。圆 $\Gamma_1$ 与线段 $AB,BC$ 分别切于 $P,R$，圆 $\Gamma_2$ 与线段 $AC,BC$ 分别切于 $Q,S$。三角形 $APR$ 与 $AQS$ 的外接圆另交于 $T$。证明 $A,D,T$ 共线。
+
+\Needspace{9\baselineskip}
+\section*{中文解答}
+\sol{1} 令 $s=p+q+2$，原式等价于 $pq\mid s(s+pq)$，亦即 $pq\mid s^2$。若 $p=q$，须 $p\mid2$，给出 $(2,2)$。若 $p<q$，则 $q\mid p+2$，且 $0<p+2\le q+1<2q$，故 $q=p+2$。同理 $p\mid q+2=p+4$，故 $p=2$，但 $q=4$ 非素数。由对称性仅 $(2,2)$，此时 $n=15$。
+
+\sol{2} 给行、列均为偶数的格赋权 $-3$，其余各格赋权 $1$，行列均从 $1$ 开始。每个 $2\times2$ 拼块的权和为 $0$，每个长拼块的权和至多为 $3$。全棋盘总权为
+\[
+ 2025\cdot2027-4\cdot1012\cdot1013=4051,
+\]
+故长拼块至少有 $1351$ 个。按面积模 $4$，长拼块数须模 $4$ 余 $1$，所以至少 $1353$ 个。
+\par 构造从 $3\times5$ 棋盘开始，以五块竖长块铺满。每次加六行时，新条带宽为奇数，把其中一列用两块竖长块覆盖，其余偶数列全部用方块。每次加六列时类似，把新条带的一行用两块横长块覆盖，其余偶数行全部用方块。两方向各扩展 $337$ 次即可达到指定大小，长块总数为 $5+2(337+337)=\boxed{1353}$。
+
+\sol{3} 设 $D$ 为横轴原点，$B=(-b,0),C=(c,0),A=(u,v)$。设 $t=AP=AQ$，内切圆从 $A$ 出发的切线长为 $a$，则 $AB=a+b,\ AC=a+c$。令 $k=a-t$。由同一点引出的两切线等长，$R=(k,0)$、$S=(-k,0)$（从 $B$、$C$ 分别沿 $BC$ 量取）。若 $k=0$，两个圆都过 $D$，结论即得。以下设 $k\ne0$。
+\par 从 $A$ 沿 $AB$ 的单位向量为 $\mathbf e_B=(B-A)/(a+b)$。将过 $A,P,R$ 的圆写成 $|Z-A|^2-\mathbf w_R\cdot(Z-A)=0$，则 $\mathbf w_R\cdot\mathbf e_B=t$；$S$ 对应的 $\mathbf w_S$ 满足 $\mathbf w_S\cdot\mathbf e_C=t$。由于 $R-A=(B-A)+(k+b)(1,0)$，
+\[
+ (k+b)(\mathbf w_R)_x=|R-A|^2-t(a+b).
+\]
+代入 $|R-A|^2=(a+b)^2+2(k+b)(-b-u)+(k+b)^2$，并利用 $a+b-t=k+b$，得 $(\mathbf w_R)_x=a+k-2u$。同理由 $S-A=(C-A)-(k+c)(1,0)$ 得 $(\mathbf w_S)_x=-a-k-2u$。从两式分别算出 $\mathbf w_R\cdot(D-A)=|R-A|^2-k(\mathbf w_R)_x$ 与 $\mathbf w_S\cdot(D-A)=|S-A|^2+k(\mathbf w_S)_x$，其差为
+\[
+ |R-A|^2-|S-A|^2-k\bigl((\mathbf w_R)_x+(\mathbf w_S)_x\bigr)
+ =-4ku+4ku=0.
+\]
+因此 $D$ 在两圆的根轴 $AT$ 上。若 $k+b=0$ 或 $k+c=0$，会导致 $P=R=B$ 或 $Q=S=C$，相应外接圆无定义，故题设已排除。
+
+\end{document}
+% === OMCC-XXVIII-D2-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 中美洲与加勒比数学奥林匹克}\par\smallskip
+第 28 届 · 第 2 天\par
+{\small 2026-08-11}
+\end{center}
+\href{https://omcc.ommenlinea.org/api/examen/file/MT0ofH/OMCC_2026_D2.pdf}{组委会原卷}\quad \href{https://omcc.ommenlinea.org/}{赛事档案}\par
+\section*{题面}
+\q{4}{1} $2026$ 名学生围圆桌就座，每人有一支铅笔。听到信号时，每人同时把自己的铅笔交给左邻或右邻。求信号后没有铅笔的学生人数的最大值。
+
+\q{5}{1} 对正整数 $n$，记 $T_n=1+2+\cdots+n$。求所有非负整数 $c$，使存在非负整数 $r$，对每个正整数 $n$ 均有
+\[
+ T_{n+r}\le cn+T_n<T_{n+r+1}.
+\]
+
+\q{6}{1} 有 $n\ge2$ 张编号为 $1,2,\ldots,n$ 的卡片。求所有满足下述性质的 $n$：对任意满足 $1\le k<n$ 的因数 $k\mid n$，无论怎样把卡片分成 $k$ 堆、每堆 $n/k$ 张，都至少有一堆含两张编号之和为 $k$ 的倍数的卡片。
+
+\Needspace{9\baselineskip}
+\section*{中文解答}
+\sol{4} 每名学生至多收到两支铅笔，因此至少 $1013$ 人收到，至多 $1013$ 人空手。但若恰有 $1013$ 人收到，每人都须收两支，意味着对每名学生 $i$，其左右邻居必须同时把铅笔给 $i$ 或同时不给。记 $s_i=1$ 表示向右，$s_i=0$ 表示向左；这要求 $s_{i-1}=1-s_{i+1}$，即 $s_{i+2}=1-s_i$，在长度 $2026$ 的环上不可能，因为沿步长 $2$ 的循环长度为奇数 $1013$。故上界为 $1012$。令方向按 $1100$ 重复 $506$ 次，再接 $11$。收到零支当且仅当 $s_{i-1}=0,s_{i+1}=1$；直接数两步相隔的 $0,1$ 对有 $1012$ 对，达到上界。
+
+\sol{5} 化简为 $rn+T_r\le cn<(r+1)n+T_{r+1}$。令 $n$ 趋于无穷可知 $r\le c\le r+1$。若 $c=r$，必有 $T_r=0$，故 $r=c=0$。若 $c=r+1$，严格上界自动满足，下界等价于所有 $n\ge1$ 都有 $T_r\le n$，即 $r=0$ 或 $1$。答案为 $\boxed{\{0,1,2\}}$。
+
+\sol{6} 答案为所有素数以及 $9$。素数只有真因数 $k=1$，显然满足。对 $9$，只需再看 $k=3$。若三堆都无所求数对，则每堆恰有一张余数 $0$ 的卡，两张其他卡的余数必须相同。这样余数 $1$ 的总数必为偶数，与恰有三张矛盾。
+\par 对其余合数，取最小素因数 $m$ 及 $k=n/m$。模 $k$ 每一余数恰有 $m$ 张卡。先给每个余数一堆，每堆均为同余卡。如果 $m=2$、$k$ 为偶数，只需将两个自补余数 $0,k/2$ 的两堆互换各一张；若 $m=2$、$k$ 为奇数，则将余数 $0$ 的堆与任一其他堆交换各一张。此后没有任意一堆含相加为 $0\bmod k$ 的两张卡。
+\par 若 $m$ 为奇素数，$k$ 也为奇数。若 $m=3,\ k\ge5$，从两对不同的非零互补余数中各选一类，令它们所在的两堆分别与余数 $0$ 的堆互换一张。改动过的三堆都无所求数对。最后若 $m\ge5$，从非零余数中选取 $t=(m-1)/2\ge2$ 对互补余数 $\pm a_1,\ldots,\pm a_t$，并把下标循环。安排 $2t+1=m$ 堆如下：对每个 $i$，一堆放一个 $0$ 和 $m-1$ 个 $a_i$；另一堆放一个 $0$、$m-2$ 个 $-a_i$ 和一个 $a_{i+1}$；最后一堆放一个 $0$ 和每种 $-a_i$ 各两个。每堆恰有 $m$ 张，每种参与的余数用完，未参与的余数各仍占一堆。没有一堆包含互补余数对，构成反例。
+
+\end{document}

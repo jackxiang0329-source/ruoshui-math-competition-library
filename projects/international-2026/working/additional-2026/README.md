@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 14 日，本目录收录 **465 份赛卷、2,503 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 14 日，本目录收录 **472 份赛卷、2,527 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -652,3 +652,18 @@
 | [美国数学人才选拔赛 · 第 37 学年第三轮](../collections/README.md#us-usamts-y37-r3-2026) | 2026-01-05 | 5 | [官方原卷](https://files.usamts.org/Problems_37_3.pdf) · [官方题解](https://files.usamts.org/Solutions_37_3.pdf) | 全 5 题 |
 | [美国数学人才选拔赛 · 第 38 学年第一轮](../collections/README.md#us-usamts-y38-r1-2026) | 2026-10-13 | 5 | [官方原卷](https://files.usamts.org/Problems_38_1.pdf) · [官方题解](https://files.usamts.org/Solutions_38_1.pdf) | 全 5 题 |
 | [利哈伊大学高中数学竞赛 · 第 45 届选拔赛](../collections/README.md#us-lehigh-hsmc-2026) | 2026-03-01 | 25 | [官方原卷](https://www.lehigh.edu/~dmd1/hscontest26-1.pdf) · [官方题解](https://www.lehigh.edu/~dmd1/hscontest26-2.pdf) | 全 25 题 |
+
+
+## 2026 年 11 月 14 日续录 · 秘鲁全国决赛、中美洲与加勒比奥赛及莫斯科大学高中建模赛
+
+本批新录 7 份赛卷、24 个原卷题位、24 道中文解答。[逐卷质检与勘误](../../qa/batches-2026-11-14.md#batch-2026-11-14-onem-omcc-msu)
+
+| 赛卷 | 考试或提交日期 | 题位 | 题面与评分资料 | 中文解答题号 |
+|---|---|---:|---|---|
+| [秘鲁全国中学生数学奥林匹克 · 第 22 届 ONEM–AA · 全国决赛第 1 级](../collections/README.md#pe-onem-aa-nat-n1-2026) | 2026-10-11 | 4 | [赛事原卷（Grupo Mate 归档）](https://grupo-mate.com/wp-content/uploads/2026/10/2026f4n1.pdf) | 全 4 题 |
+| [秘鲁全国中学生数学奥林匹克 · 第 22 届 ONEM–AA · 全国决赛第 2 级](../collections/README.md#pe-onem-aa-nat-n2-2026) | 2026-10-11 | 4 | [赛事原卷（Grupo Mate 归档）](https://grupo-mate.com/wp-content/uploads/2026/10/2026f4n2.pdf) | 全 4 题 |
+| [秘鲁全国中学生数学奥林匹克 · 第 22 届 ONEM–AA · 全国决赛第 3 级](../collections/README.md#pe-onem-aa-nat-n3-2026) | 2026-10-11 | 4 | [赛事原卷（Grupo Mate 归档）](https://grupo-mate.com/wp-content/uploads/2026/10/2026f4n3.pdf) | 全 4 题 |
+| [中美洲与加勒比数学奥林匹克 · 第 28 届 · 第 1 天](../collections/README.md#omcc-xxviii-d1-2026) | 2026-08-10 | 3 | [组委会原卷](https://omcc.ommenlinea.org/api/examen/file/wDRrEA/OMCC_2026_D1.pdf) | 全 3 题 |
+| [中美洲与加勒比数学奥林匹克 · 第 28 届 · 第 2 天](../collections/README.md#omcc-xxviii-d2-2026) | 2026-08-11 | 3 | [组委会原卷](https://omcc.ommenlinea.org/api/examen/file/MT0ofH/OMCC_2026_D2.pdf) | 全 3 题 |
+| [莫斯科大学国际高中数学建模赛 · 第 9 届 · 身边的数学（MAU）](../collections/README.md#ru-msu-mmt-mau-2026) | 2026-10-27 | 3 | [官方第 1 题与解答](https://internat.msu.ru/wp-content/uploads/2026/10/1-mau26.pdf) · [官方第 2 题与解答](https://internat.msu.ru/wp-content/uploads/2026/10/2-mau26.pdf) · [官方第 3 题与解答](https://internat.msu.ru/wp-content/uploads/2026/10/3-mau26.pdf) | 全 3 题 |
+| [莫斯科大学国际高中数学建模赛 · 第 9 届 · 数学应用于科学（MATS）高中组](../collections/README.md#ru-msu-mmt-mats-senior-2026) | 2026-10-30 | 3 | [主办方题面与解答](https://internat.msu.ru/wp-content/uploads/2026/10/olympiad-primat-senior-league-2026.pdf) | 全 3 题 |
