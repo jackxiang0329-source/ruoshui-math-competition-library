@@ -5,7 +5,7 @@
 **实际工作**：对照官方PDF逐页修复研究大题Q1的图1/图2全部六阶段、Q2图4的24节点/16棒、Q5图6的两条路线及角度标记；撤销Q4“entier positif正整数排除零”的历史错误判断。Q3、Q6、Q7/Q8沿用既有中文译稿，保留未决终核。
 
 **文件**：
-- 完整修订TeX：`TFJM2026_V2_Q{1,2,4,5}_*.tex`
+- 修订稿入口 · [Q1](sources/Q1.tex)、[Q2](sources/Q2.tex)、[Q4](sources/Q4.tex)、[Q5](sources/Q5.tex)。同内容的四份旧文件名可在[归档分支](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-round3-consolidation/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E8%B5%9B%E4%BA%8B%E5%88%86%E5%8D%B7/TFJM/round109)查找。
 - `sources/` 含9份完整可编辑分题/前言附录TeX：Preamble、Q1、Q2、Q3、Q4、Q5、Q6、Q7（含Q8）、Appendix
 - `TFJM2026_V2_full_working.tex` 与 `build.sh`：按两次XeLaTeX编译各分题，再编译整卷（需Noto CJK字体和XeLaTeX）
 - 逐题65行去重QA：`round109_question_QA.csv`
