@@ -19,7 +19,7 @@
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲](#latin-america) | 21 |
 | [中东与非洲](#middle-east-africa) | 10 |
-| [美国与加拿大](#north-america) | 54 |
+| [美国与加拿大](#north-america) | 63 |
 | [北欧](#northern-europe) | 11 |
 | [俄罗斯](#russia) | 42 |
 | [塞尔维亚](#serbia) | 28 |
@@ -535,6 +535,15 @@
 | <a id="us-arml-final-relay-2026"></a>[US-ARML-FINAL-RELAY-2026](north-america.tex#L6669) | [全球补充](../additional-2026/README.md) |
 | <a id="us-arml-final-super-relay-2026"></a>[US-ARML-FINAL-SUPER-RELAY-2026](north-america.tex#L6728) | [全球补充](../additional-2026/README.md) |
 | <a id="us-arml-final-tiebreak-2026"></a>[US-ARML-FINAL-TIEBREAK-2026](north-america.tex#L6816) | [全球补充](../additional-2026/README.md) |
+| <a id="us-csaml-state-individual-2026"></a>[US-CSAML-STATE-INDIVIDUAL-2026](north-america.tex#L6859) | [全球补充](../additional-2026/README.md) |
+| <a id="us-csaml-state-team-2026"></a>[US-CSAML-STATE-TEAM-2026](north-america.tex#L6967) | [全球补充](../additional-2026/README.md) |
+| <a id="us-arml-connecticut-qualification-2026"></a>[US-ARML-CONNECTICUT-QUALIFICATION-2026](north-america.tex#L7034) | [全球补充](../additional-2026/README.md) |
+| <a id="us-unm-pnm-lviii-round2-2026"></a>[US-UNM-PNM-LVIII-ROUND2-2026](north-america.tex#L7194) | [全球补充](../additional-2026/README.md) |
+| <a id="us-nysml-team-2026"></a>[US-NYSML-TEAM-2026](north-america.tex#L7352) | [全球补充](../additional-2026/README.md) |
+| <a id="us-nysml-power-2026"></a>[US-NYSML-POWER-2026](north-america.tex#L7448) | [全球补充](../additional-2026/README.md) |
+| <a id="us-nysml-individual-2026"></a>[US-NYSML-INDIVIDUAL-2026](north-america.tex#L7583) | [全球补充](../additional-2026/README.md) |
+| <a id="us-nysml-relay-2026"></a>[US-NYSML-RELAY-2026](north-america.tex#L7650) | [全球补充](../additional-2026/README.md) |
+| <a id="us-nysml-tiebreak-2026"></a>[US-NYSML-TIEBREAK-2026](north-america.tex#L7706) | [全球补充](../additional-2026/README.md) |
 
 <a id="northern-europe"></a>
 

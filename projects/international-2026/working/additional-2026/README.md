@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 14 日，本目录收录 **493 份赛卷、2,950 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 14 日，本目录收录 **502 份赛卷、3,046 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -728,3 +728,20 @@
 | [美国地区数学联赛全国赛 · 接力赛](../collections/README.md#us-arml-final-relay-2026) | 2026-05-29 至 30 | 6 | [主办方原卷与题解](https://drive.google.com/file/d/1gbzNHYosUnOFgIbG5exss3TLvi8c_S1r/view?usp=sharing) | 全 6 席 |
 | [美国地区数学联赛全国赛 · 超级接力赛](../collections/README.md#us-arml-final-super-relay-2026) | 2026-05-29 至 30 | 15 | [主办方原卷与题解](https://drive.google.com/file/d/1gbzNHYosUnOFgIbG5exss3TLvi8c_S1r/view?usp=sharing) | 全 15 席 |
 | [美国地区数学联赛全国赛 · 加赛](../collections/README.md#us-arml-final-tiebreak-2026) | 2026-05-29 至 30 | 3 | [主办方原卷与题解](https://drive.google.com/file/d/1gbzNHYosUnOFgIbG5exss3TLvi8c_S1r/view?usp=sharing) | 全 3 题 |
+
+
+## 2026 年 11 月 14 日续录 · 康涅狄格州赛、ARML 资格考试、新墨西哥州赛及纽约州赛
+
+本批录入 9 份赛卷、96 个原卷题位和 96 道中文解答。各卷题号沿用原卷。康涅狄格州赛按个人赛和团体赛编成两卷，新墨西哥州赛按 8 道大题计，保留全部 17 个小问或独立作答项。纽约州高中数学联赛按官方五个赛段编为五卷，专题赛小问保留在所属大题下，接力按席位计数。[逐卷质检与勘误](../../qa/batches-2026-11-14.md#batch-2026-11-14-csaml-qualification-unm-nysml)
+
+| 赛卷 | 考试或提交日期 | 题位 | 题面与评分资料 | 中文解答题号 |
+|---|---|---:|---|---|
+| [康涅狄格州高中数学联赛州赛 · 个人赛 · 六轮](../collections/README.md#us-csaml-state-individual-2026) | 2026-03-31 | 18 | [主办方原卷与答案](https://www.ctstatemath.org/wp-content/uploads/2026/04/CSAML_2026_QnsAndAns.pdf) · [主办方题解](https://www.ctstatemath.org/wp-content/uploads/2026/04/CSAML_2026_Solns.pdf) | 全 18 题 |
+| [康涅狄格州高中数学联赛州赛 · 团体赛](../collections/README.md#us-csaml-state-team-2026) | 2026-03-31 | 6 | [主办方原卷与答案](https://www.ctstatemath.org/wp-content/uploads/2026/04/CSAML_2026_QnsAndAns.pdf) · [主办方题解](https://www.ctstatemath.org/wp-content/uploads/2026/04/CSAML_2026_Solns.pdf) | 全 6 题 |
+| [康涅狄格州 ARML 代表队资格考试 · 资格考试](../collections/README.md#us-arml-connecticut-qualification-2026) | 2026-03-05 | 25 | [主办方原卷](https://www.ctstatemath.org/wp-content/uploads/2026/03/ARMLQual_2026.pdf) · [主办方答案](https://www.ctstatemath.org/wp-content/uploads/2026/03/ARMLQualicationTest2026_WithAnswers.pdf) · [主办方选题题解](https://www.ctstatemath.org/wp-content/uploads/2026/03/ARMLQual_2026_Solutions1.pdf) | 全 25 题 |
+| [第 58 届新墨西哥州高中数学竞赛 · 第二轮](../collections/README.md#us-unm-pnm-lviii-round2-2026) | 2026-02-14 | 8 | [主办方原卷](https://mathcontest.unm.edu/PastContests/2025-2026/2025-2026_Problems2.pdf) · [主办方题解](https://mathcontest.unm.edu/PastContests/2025-2026/2025-2026_Solutions2.pdf) | 全 8 题 |
+| [纽约州高中数学联赛 · 团体赛](../collections/README.md#us-nysml-team-2026) | 2026-04-18 | 10 | [主办方原卷与题解](https://nysml.com/wp-content/uploads/2026/04/NYSML2026_PRINT_2026_04_12.pdf) | 全 10 题 |
+| [纽约州高中数学联赛 · 专题赛 · 海伦三角形](../collections/README.md#us-nysml-power-2026) | 2026-04-18 | 10 | [主办方原卷与题解](https://nysml.com/wp-content/uploads/2026/04/NYSML2026_PRINT_2026_04_12.pdf) | 全 10 题 |
+| [纽约州高中数学联赛 · 个人赛](../collections/README.md#us-nysml-individual-2026) | 2026-04-18 | 10 | [主办方原卷与题解](https://nysml.com/wp-content/uploads/2026/04/NYSML2026_PRINT_2026_04_12.pdf) | 全 10 题 |
+| [纽约州高中数学联赛 · 接力赛](../collections/README.md#us-nysml-relay-2026) | 2026-04-18 | 6 | [主办方原卷与题解](https://nysml.com/wp-content/uploads/2026/04/NYSML2026_PRINT_2026_04_12.pdf) | 全 6 席 |
+| [纽约州高中数学联赛 · 加赛](../collections/README.md#us-nysml-tiebreak-2026) | 2026-04-18 | 3 | [主办方原卷与题解](https://nysml.com/wp-content/uploads/2026/04/NYSML2026_PRINT_2026_04_12.pdf) | 全 3 题 |
