@@ -14,3 +14,9 @@
 
 - [原 OCR 缓存（3,456 个文件）](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-file-consolidation/%E7%BD%91%E7%BB%9C%E6%95%B0%E5%AD%A6/%E6%95%B0%E5%AD%A6%E7%A4%BE%E4%BA%A4%E5%B9%B3%E5%8F%B0/X%E6%95%B0%E5%AD%A6%E5%B8%96%E5%AD%90%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/X_Images/_xtools/_ocr_cache)保存在归档分支。同名且内容一致的正文有 3,210 份，其余 246 份缓存也可从归档恢复。
 - OCR 旧脚本需要缓存时，在仓库根目录先执行 `git fetch origin refs/heads/archive/pre-file-consolidation`，再执行 `git restore --source=FETCH_HEAD --worktree -- '网络数学/数学社交平台/X数学帖子翻译汇总/X_Images/_xtools/_ocr_cache'`。
+
+## 旧项目和生成日志
+
+- [三个 Git 历史包](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-round2-consolidation/_history)保存原独立仓库的提交历史，按原文件名下载。
+- [大学物理 24 题样板](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-round2-consolidation/university-physics)与[当时的构建工作流](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/archive/pre-round2-consolidation/.github/workflows/ruoshui-physics.yml)一并归档。现行题库见[大学物理题库](https://github.com/jackxiang0329-source/ruoshui-physics-bank)。
+- 网络数学的 `_cache_sync.txt` 与 `_cache_vs_images.txt` 由扫描工具输出，旧结果见[归档分支](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-round2-consolidation/%E7%BD%91%E7%BB%9C%E6%95%B0%E5%AD%A6/%E6%95%B0%E5%AD%A6%E7%A4%BE%E4%BA%A4%E5%B9%B3%E5%8F%B0/X%E6%95%B0%E5%AD%A6%E5%B8%96%E5%AD%90%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/X_Images/_xtools)。

@@ -10,4 +10,4 @@
 | `竞赛试题/入学试题` | `资格考试/大学入学考试` | 10 | `ce2a4911be57a832d23a2b22dd4467dcbc1f404f` |
 | `竞赛试题/大学竞赛/四本习题合集（合并文件）` | `专题习题/四本习题合集（合并文件）` | 70 | `494f14de996fa07e5625f0d5baae8def62ebefee` |
 
-备份分支：`backup/pre-classification-2026-10-24`。原有 3 个 Git 历史包保留在 `_history/`，且与数学资料 ZIP 不同。下次同步本地 Windows 资料前，必须先应用此目录映射，避免旧路径重新出现。
+备份分支：`backup/pre-classification-2026-10-24`。原有 3 个 Git 历史包可在[归档分支的 `_history/`](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-round2-consolidation/_history)获取。下次同步本地 Windows 资料前，必须先应用此目录映射，避免旧路径重新出现。

@@ -17,13 +17,13 @@
 - [杂志试题](%E6%9D%82%E5%BF%97%E8%AF%95%E9%A2%98/) · 期刊征解及数学杂志资料。
 - [研究与文献](%E7%A0%94%E7%A9%B6%E4%B8%8E%E6%96%87%E7%8C%AE/) · 数学文献及选译。
 - [网络数学](%E7%BD%91%E7%BB%9C%E6%95%B0%E5%AD%A6/) · X 等平台的数学帖子整理。
-- [大学物理样板项目](university-physics/README.md) · 本仓库的早期样板。[大学物理题库](https://github.com/jackxiang0329-source/ruoshui-physics-bank)另有独立入口。
+- [大学物理题库](https://github.com/jackxiang0329-source/ruoshui-physics-bank) · [24 题早期样板](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-round2-consolidation/university-physics)。
 
 ## 归档与同步
 
 - 2026 高中竞赛批次已汇入[高中竞赛目录](%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/README.md)。旧目录映射与 OCR 缓存位置见[本次整理记录](FILE_CONSOLIDATION.md)。
 - [数学交付包](https://github.com/jackxiang0329-source/math-delivery-packs)保存历届汇编的 PDF 与 ZIP。[目录迁移记录](MIGRATION_2026-10-24.md)说明旧本地镜像的路径映射，重同步前请核对。
-- [Git 历史包](_history/)保存三个原独立仓库的 `.bundle`。
+- [三个原独立仓库的 Git 历史包](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-round2-consolidation/_history)保留在归档分支。
 
 ## 相关仓库
 
