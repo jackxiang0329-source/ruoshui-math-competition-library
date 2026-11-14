@@ -24,7 +24,7 @@
 | [俄罗斯](#russia) | 40 |
 | [塞尔维亚](#serbia) | 28 |
 | [南亚、中亚与大洋洲](#south-central-asia-oceania) | 8 |
-| [东南欧](#southeast-europe) | 11 |
+| [东南欧](#southeast-europe) | 32 |
 | [英国与爱尔兰](#uk-ireland) | 10 |
 
 <a id="armenia-caucasus"></a>
@@ -557,6 +557,27 @@
 | <a id="gr-thales87-lyceum-g3-2026"></a>[GR-THALES87-LYCEUM-G3-2026](southeast-europe.tex#L404) | [全球补充](../additional-2026/README.md) |
 | <a id="si-memo20-individual-2026"></a>[SI-MEMO20-INDIVIDUAL-2026](southeast-europe.tex#L439) | [全球补充](../additional-2026/README.md) |
 | <a id="si-memo20-team-2026"></a>[SI-MEMO20-TEAM-2026](southeast-europe.tex#L511) | [全球补充](../additional-2026/README.md) |
+| <a id="mk-smm-national-y1-2026"></a>[MK-SMM-NATIONAL-Y1-2026](southeast-europe.tex#L610) | [全球补充](../additional-2026/README.md) |
+| <a id="mk-smm-national-y2-2026"></a>[MK-SMM-NATIONAL-Y2-2026](southeast-europe.tex#L669) | [全球补充](../additional-2026/README.md) |
+| <a id="mk-smm-national-y3-2026"></a>[MK-SMM-NATIONAL-Y3-2026](southeast-europe.tex#L730) | [全球补充](../additional-2026/README.md) |
+| <a id="mk-smm-national-y4-2026"></a>[MK-SMM-NATIONAL-Y4-2026](southeast-europe.tex#L777) | [全球补充](../additional-2026/README.md) |
+| <a id="mk-mmo33-2026"></a>[MK-MMO33-2026](southeast-europe.tex#L843) | [全球补充](../additional-2026/README.md) |
+| <a id="mk-smm-regional-a1-2026"></a>[MK-SMM-REGIONAL-A1-2026](southeast-europe.tex#L900) | [全球补充](../additional-2026/README.md) |
+| <a id="mk-smm-regional-b1-2026"></a>[MK-SMM-REGIONAL-B1-2026](southeast-europe.tex#L958) | [全球补充](../additional-2026/README.md) |
+| <a id="mk-smm-regional-a2-2026"></a>[MK-SMM-REGIONAL-A2-2026](southeast-europe.tex#L1019) | [全球补充](../additional-2026/README.md) |
+| <a id="mk-smm-regional-b2-2026"></a>[MK-SMM-REGIONAL-B2-2026](southeast-europe.tex#L1079) | [全球补充](../additional-2026/README.md) |
+| <a id="mk-smm-regional-a3-2026"></a>[MK-SMM-REGIONAL-A3-2026](southeast-europe.tex#L1127) | [全球补充](../additional-2026/README.md) |
+| <a id="mk-smm-regional-b3-2026"></a>[MK-SMM-REGIONAL-B3-2026](southeast-europe.tex#L1173) | [全球补充](../additional-2026/README.md) |
+| <a id="mk-smm-regional-a4-2026"></a>[MK-SMM-REGIONAL-A4-2026](southeast-europe.tex#L1218) | [全球补充](../additional-2026/README.md) |
+| <a id="mk-smm-regional-b4-2026"></a>[MK-SMM-REGIONAL-B4-2026](southeast-europe.tex#L1265) | [全球补充](../additional-2026/README.md) |
+| <a id="mk-smm-municipal-a1-2026"></a>[MK-SMM-MUNICIPAL-A1-2026](southeast-europe.tex#L1312) | [全球补充](../additional-2026/README.md) |
+| <a id="mk-smm-municipal-b1-2026"></a>[MK-SMM-MUNICIPAL-B1-2026](southeast-europe.tex#L1358) | [全球补充](../additional-2026/README.md) |
+| <a id="mk-smm-municipal-a2-2026"></a>[MK-SMM-MUNICIPAL-A2-2026](southeast-europe.tex#L1414) | [全球补充](../additional-2026/README.md) |
+| <a id="mk-smm-municipal-b2-2026"></a>[MK-SMM-MUNICIPAL-B2-2026](southeast-europe.tex#L1461) | [全球补充](../additional-2026/README.md) |
+| <a id="mk-smm-municipal-a3-2026"></a>[MK-SMM-MUNICIPAL-A3-2026](southeast-europe.tex#L1513) | [全球补充](../additional-2026/README.md) |
+| <a id="mk-smm-municipal-b3-2026"></a>[MK-SMM-MUNICIPAL-B3-2026](southeast-europe.tex#L1563) | [全球补充](../additional-2026/README.md) |
+| <a id="mk-smm-municipal-a4-2026"></a>[MK-SMM-MUNICIPAL-A4-2026](southeast-europe.tex#L1611) | [全球补充](../additional-2026/README.md) |
+| <a id="mk-smm-municipal-b4-2026"></a>[MK-SMM-MUNICIPAL-B4-2026](southeast-europe.tex#L1659) | [全球补充](../additional-2026/README.md) |
 
 <a id="uk-ireland"></a>
 
