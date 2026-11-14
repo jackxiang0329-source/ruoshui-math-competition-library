@@ -6285,3 +6285,573 @@ D = {(a-c)**2+(a-c)*(b-d)+(b-d)**2
 得到 $\{1,3,4,7,9,12,13,16\}$，恰有八种不同距离。
 
 \end{document}
+% === US-ARML-CHICAGO-TRYOUT-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm,top=19mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 芝加哥地区数学明星队选拔赛}\par\smallskip
+选拔卷\par {\small 2026}
+\end{center}
+\href{https://www.paleproductions.com/ARML/Tryouts%202026%20Formatted.pdf}{主办方原卷}\quad \href{https://www.paleproductions.com/ARML/Tryout%20Solutions%202026.pdf}{主办方题解}\quad\href{https://chicagoarml.org/}{主办方赛事资料}\par
+原卷每两题为一组，每组限时 10 分钟。\par
+\section*{题面}
+\q{1}{1} 正整数 $a,b$ 满足 $20^a400^b=20^{26}$。求有序对 $(a,b)$ 的个数。
+
+\q{2}{1} 正方形纸片 $ABCD$ 边长为 $6$ 英寸，$M$ 为 $CD$ 的中点。把 $A$ 折到 $M$ 后展开，求折痕在纸片内的长度。
+
+\q{3}{2} 设 $x>0$。若 $6,24,x$ 的算术平均数比几何平均数大 $10$，求 $x$。
+
+\q{4}{2} 若 $x^3+20x^2-26x-a$ 和 $x^3-20x^2+26x-a$ 有公共根，求唯一可行的非零实数 $a$。
+
+\q{5}{3} 求最小的正整数 $n$，使得某列 $n$ 个数的平均数、中位数、唯一众数、极差依次为 $n-1,n-2,n-3,n-4$。
+
+\q{6}{3} 求所有正整数有序对 $(a,b)$，使 $b!+20$ 整除 $2a!+2026$。
+
+\q{7}{4} 在十三进制中，数码 $a,b$ 不同。求有多少有序对 $(a,b)$，使 $0.\overline{ab}_{(13)}$ 可写成有限小数（十进制）。
+
+\q{8}{4} 直角三角形 $ABC$ 的直角在 $C$，三边为 $30,40,50$。圆经过 $A,B$，圆心距直线 $AB$ 为 $1$，且 $C$ 在圆外。若 $C$ 到圆的距离为 $\sqrt a-\sqrt b$（$a,b$ 为整数），求 $a+b$。
+
+\q{9}{5} 在 $\triangle ABC$ 中，$\angle A=2\angle B$，$AC:BC=3:5$，周长为 $35$。求 $AB$。
+
+\q{10}{5} 设 $\sum_{n=1}^{12}n(n+1)(n+2)(n+3)=2^a3^b5^c7^d11^e13^f$。求 $a+b+c+d+e+f$。
+
+\q{11}{6} 若 $\log_8(\sin x)+\log_8(\cos x)=-1$，求 $\sin^2x\cos x+\cos^2x\sin x$。
+
+\q{12}{6} 平行四边形 $ABCD$ 中，$AB=8,AD=6$，$\angle A$ 为锐角。$\angle A$ 的平分线交 $CD$ 于 $E$，$\angle AEC$ 的平分线交 $BC$ 于 $F$。若 $BF=2$，求平行四边形的面积。
+
+\q{13}{7} 三次多项式 $x^3+ax^2+bx+c$ 的三个根是互不相同的整数，可排成等比数列。求 $a$ 的最小正值。
+
+\q{14}{7} 斐波那契数列从 $1,1$ 开始。在前 $2026$ 项中，有多少项被 $17$ 整除？
+
+\q{15}{8} 将 $2026$ 写为至少两个连续正整数之和。设首末项为 $a,b$，求 $b-a$。
+
+\q{16}{8} 两个全等的等边三角形共用外心，其中一个相对另一个旋转 $30^\circ$。第一个三角形在第二个三角形一条边上截得长为 $\sqrt3$ 的线段。求两三角形公共六边形的面积。
+
+\q{17}{9} 四人分别站在正方形的四个顶点。每人独立、等概率地指向另外三人中的一人。求至少有一对互相指向的概率。
+
+\q{18}{9} 在下表每格填一个数字。各行、各列分别从左向右、从上向下读数，首位均非零。
+\[
+\begin{array}{c|cccc}
+ &1&2&3&4\\\hline
+1&\square&\square&\square&\square\\
+5&\square&\square&\square&\square\\
+6&\square&\square&\square&\square
+\end{array}
+\]
+横向 1 是回文数，5 是 $20^{26}$ 的正因数个数，6 是 $52$ 的倍数。纵向 1 比某个 $26$ 的倍数小 $11$，2 是数字各异的平方数，3 是 $26$ 的倍数，4 是斐波那契数。求填好的表。
+
+\q{19}{10} 求最大的 $x<1$，使 $\displaystyle\sum_{k=2}^{100}\log_{100}\frac{k^2-1}{k^2}+\log_{100}x$ 为整数。
+
+\q{20}{10} 从正八边形的对角线中等概率地选两条不同的线段。求它们在八边形内部相交的概率。
+
+\q{21}{11} 求使下式成立的最小正角 $\theta$，以度数表示。
+\[
+\sin(\theta-10^\circ)+\sin(\theta+20^\circ)+\sin(\theta+25^\circ)+\sin160^\circ=0.
+\]
+
+\q{22}{11} 独立掷三枚公平骰子，面数为 $6,8,10$，各枚从 $1$ 起连续编号。求出现的不同点数个数的期望。
+
+\q{23}{12} 在四行五列的方格中每列标记一格，且相邻两列的标记行号之差不超过 $1$。求标记方法数。
+
+\q{24}{12} 等腰三角形 $ABC$ 中，$AB=AC$。点 $D\in AB,E\in AC$ 满足 $AD=1,AE=2$。圆 $ADE$ 与 $BC$ 交于 $P,Q$，顺序为 $B,P,Q,C$，且 $BP:PQ:QC=4:1:2$。求 $BC$。
+
+\clearpage
+\section*{中文解答}
+\sol{1} $400=20^2$，故 $a+2b=26$。$b=1,\ldots,12$ 各对应唯一的正整数 $a=26-2b$，共 $\boxed{12}$ 对。
+
+\sol{2} 设 $A=(0,0)$、$B=(6,0)$、$D=(0,6)$，则 $M=(3,6)$。折痕是 $AM$ 的垂直平分线 $x+2y=15/2$，与 $AD,BC$ 的交点分别为 $(0,15/4),(6,3/4)$。长度为 $\sqrt{6^2+3^2}=\boxed{3\sqrt5}$ 英寸。
+
+\sol{3} $(30+x)/3-(144x)^{1/3}=10$，所以 $x/3=(144x)^{1/3}$。立方并除以 $x>0$，得 $x^2=3888$，因此 $x=\boxed{36\sqrt3}$。
+
+\sol{4} 公共根 $\xi$ 使两式的差 $4\xi(10\xi-13)$ 和和 $2(\xi^3-a)$ 同时为零。这两个条件也充分。$a\ne0$ 排除 $\xi=0$，故 $a=(13/10)^3=\boxed{2197/1000}$。
+
+\sol{5} 众数出现且低于平均数，所以最大项大于 $n-1$，极差大于 $2$，即 $n\ge7$。若 $n=7$，最大项至多 $7$，排序后前四项至多 $5$，总和至多 $41<42$。若 $n=8$，最大项至多 $9$，记排序后中间两项为 $u,v$，则 $u+v=12$、$u\le6\le v$。若 $u\le5$，前三项之和至多 $15$，总和至多 $54$。若 $u>5$，至少两个 $5$ 在前三项（唯一众数至少出现两次），故前三项之和至多 $10+u\le16$，总和至多 $55$。两种情形都达不到 $56$。$n=9$ 时，$6,6,6,6,7,9,10,11,11$ 满足条件，故答案 $\boxed{9}$。
+
+\sol{6} 若 $b\ge4$，模 $4$ 迫使 $a=1$。$44$ 不整除 $2028$，而 $b\ge5$ 时 $5\mid b!+20$，也不可能。若 $b=1$，模 $3$ 排除 $a\ge3$，余下的 $a=1,2$ 直接代入均失败。若 $b=2$，条件是 $a!\equiv10\pmod{11}$，只需查 $1\le a\le10$。若 $b=3$，条件是 $a!\equiv1\pmod{13}$，只需查 $1\le a\le12$。两行余数表为
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+a&1&2&3&4&5&6&7&8&9&10&11&12\\\hline
+a!\bmod11&1&2&6&2&10&5&2&5&1&10&-&-\\
+a!\bmod13&1&2&6&11&3&5&9&7&11&6&1&12
+\end{array}
+\]
+故为 $\boxed{(1,3),(5,2),(10,2),(11,3)}$。
+
+\sol{7} 该数为 $(13a+b)/168$，$168=2^3\cdot21$。有限小数条件是 $21\mid13a+b$。$0$ 到 $168$ 内共有九个 $21$ 的倍数，其中 $a=b$ 对应 $14a$ 为 $21$ 的倍数，即 $a=0,3,6,9,12$。余下 $\boxed4$ 对。
+
+\sol{8} 令 $H$ 为斜边中点，$C$ 到 $AB$ 的高为 $30\cdot40/50=24$，高足到 $H$ 的距离为 $7$。圆心 $O$ 在 $AB$ 的垂直平分线上，半径为 $\sqrt{25^2+1}=\sqrt{626}$。当 $O,C$ 同侧时 $OC^2=7^2+23^2<626$，因此异侧，$OC^2=7^2+25^2=674$。所求为 $674+626=\boxed{1300}$。
+
+\clearpage
+\sol{9} 令 $\angle A$ 的平分线交 $BC$ 于 $D$。因 $\angle BAD=\angle ABD$，有 $AD=BD$。设 $AC=3u,BC=5u$。$\triangle DAC\sim\triangle ABC$（$\angle ADC=2\angle B$），故 $CD=9u/5$，$BD=16u/5$。由角平分线定理，$AB/AC=BD/CD=16/9$，故 $AB=16u/3$。代入周长得 $AB=\boxed{14}$。
+
+\sol{10} 和为 $4!\sum_{k=4}^{15}\binom{k}{4}=24\binom{16}{5}=16\cdot15\cdot14\cdot13\cdot12/5=2^7 3^2\cdot7\cdot13$。指数和 $\boxed{11}$。
+
+\sol{11} 定义域给出 $\sin x,\cos x>0$。由对数性质，$\sin x\cos x=1/8$，故 $\sin x+\cos x=\sqrt{1+1/4}=\sqrt5/2$。所求为两者之积 $\boxed{\sqrt5/16}$。
+
+\sol{12} 由 $AB\parallel DE$ 及角平分线得 $DE=AD=6$，从而 $EC=2$。延长 $EF$ 交射线 $AB$ 于 $G$，由 $\triangle FBG\sim\triangle FCE$，得 $BG=EC\cdot BF/FC=1$。$\angle AGE=\angle CEG=\angle AEG$，故 $AE=AG=9$。$\triangle ADE$ 的三边为 $6,6,9$，其 $DE$ 上的高为 $9\sqrt7/4$。平行四边形与该三角形同高，面积为 $8\cdot9\sqrt7/4=\boxed{18\sqrt7}$。
+
+\sol{13} 设等比数列为 $s,sr,sr^2$。三根互异，故 $s,r\ne0$、$|r|\ne1$，倒序后可设 $|r|>1$。$a=-s(1+r+r^2)$ 为正，故 $s<0$。若 $|s|\ge2$，因 $r^2+r>0$，有整数 $a>2$。若 $s=-1$，则 $r$ 为整数，$1+r+r^2$ 在 $|r|\ge2$ 时的最小值为 $3$，在 $r=-2$ 取到。故答案 $\boxed3$。
+
+\sol{14} 前九项模 $17$ 依次为 $1,1,2,3,5,8,13,4,0$。随后两项同余于 $4,4$，由递推得 $F_{n+9}\equiv4F_n\pmod{17}$ 对每个 $n\ge1$ 成立。故零余数恰在下标 $9$ 的倍数处，共 $\lfloor2026/9\rfloor=\boxed{225}$ 项。
+
+\sol{15} 若项数为 $k>1$，则 $4052=k(2a+k-1)$。因为 $a\ge1$，$k(k+1)\le4052$，即 $k\le63$。$4052=4\cdot1013$ 且 $1013$ 是质数，故 $k$ 只可能为 $2,4$。$k=2$ 时两项和为奇数，故 $k=4$，取 $505,506,507,508$。答案 $\boxed3$。
+
+\sol{16} 公共六边形是六条切线所围成的外切多边形，内切圆半径 $r$ 等于原三角形的内切圆半径。六条外法线的相邻夹角交替为 $30^\circ,90^\circ$，故每条边的长为 $r(\tan15^\circ+\tan45^\circ)=r(3-\sqrt3)$，都等于已知边长 $\sqrt3$。于是 $r=(1+\sqrt3)/2$。由面积等于半周长乘内切圆半径，得 $\boxed{(9+3\sqrt3)/2}$。
+
+\clearpage
+\sol{17} 每一对互指的概率为 $1/9$，共有六对。共享顶点的两个互指事件互斥，互不相交的两对有三种配法，每种同时发生的概率为 $1/81$。容斥得 $6/9-3/81=\boxed{17/27}$。
+
+\sol{18} $20^{26}=2^{52}5^{26}$，中行为 $53\cdot27=1431$。纵 2 的十位是 $4$，在 $144,441,841$ 中只有 $841$ 数字互异。纵 4 十位为 $1$，唯一相应的三位斐波那契数是 $610$。由回文得首行 $6886$。纵 1 和纵 3 由同余唯一确定为 $613,832$。于是
+\[
+\boxed{\begin{array}{cccc}6&8&8&6\\1&4&3&1\\3&1&2&0\end{array}}
+\]
+末行为 $3120=52\cdot60$，满足最后一条横向条件。
+
+\sol{19} 连乘积 $\prod_{k=2}^{100}(k-1)(k+1)/k^2=(1/100)(101/2)=101/200$。故 $x=(200/101)100^j$，$j$ 为整数。约束 $x<1$ 使最大可行 $j=-1$，所以 $\boxed{2/101}$。
+
+\sol{20} 八边形有 $\binom82-8=20$ 条对角线。每组选定的四个顶点形成一个凸四边形，恰有一对交叉对角线。反之相交的两条线段有四个不同端点，故概率为 $\binom84/\binom{20}2=\boxed{7/19}$。
+
+\sol{21} $\theta=175^\circ$ 时，四个角为 $165^\circ,195^\circ,200^\circ,160^\circ$，正弦两两抵消。前三项之和为 $P\sin\theta+Q\cos\theta=R\sin(\theta+\phi)$，其中 $P=\cos10^\circ+\cos20^\circ+\cos25^\circ>0$，$Q=\sin20^\circ+\sin25^\circ-\sin10^\circ>0$，所以 $R>0,\,0<\phi<90^\circ$。当 $0<\theta\le175^\circ$ 时，$\theta+\phi$ 在 $(0,265^\circ)$ 内。该区间内正弦为负的部分是 $(180^\circ,265^\circ)$，在此严格递减。因此等式至多成立一次，答案 $\boxed{175^\circ}$。
+
+\sol{22} 由期望的线性性，只需求各点数出现概率之和。点数 $1$ 至 $6$ 的概率相同，点数 $7$ 和 $8$ 的概率相同，点数 $9$ 和 $10$ 只能由十面骰掷出。因此期望为
+\[
+6\left(1-\frac56\cdot\frac78\cdot\frac9{10}\right)
++2\left(1-\frac78\cdot\frac9{10}\right)
++\frac2{10}=\boxed{\frac{43}{16}}.
+\]
+
+\sol{23} 记第 $j$ 列结束于外侧一行或内侧一行的方法数分别为 $u_j,v_j$（同类两行的计数各自相等）。$(u_1,v_1)=(1,1)$，$(u_{j+1},v_{j+1})=(u_j+v_j,u_j+2v_j)$，依次为 $(2,3),(5,8),(13,21),(34,55)$，故答案 $\boxed{178}$。
+
+\sol{24} 设 $AB=AC=s$，$PQ=u$。由两端点的圆幂得 $s(s-1)=20u^2$ 与 $s(s-2)=6u^2$。作差得 $s=14u^2$，代回第二式得 $s=17/7$，故 $BC=7u=\boxed{\sqrt{34}/2}$。
+
+\end{document}
+% === US-ARML-CONNECTICUT-TST1-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 康涅狄格州 ARML 代表队选拔赛}\par\smallskip
+第一轮\par {\small 2026}
+\end{center}
+\href{https://www.ctstatemath.org/wp-content/uploads/2026/05/TST1_Packet_2026.pdf}{主办方原卷与题解}\quad\href{https://www.ctstatemath.org/arml-team-practice-problems/}{主办方赛事资料}\par
+\section*{题面}
+\q{1}{1} 设 $A=\{1,2,\ldots,100\}$，$B=\{a^2+2a:a\in A\}$。求 $|A\cup B|$。
+
+\q{2}{1} 将 $2026$ 写成至少两个连续正整数之和，首项为 $a$、末项为 $b$。求 $b-a$。
+
+\q{3}{1} 设 $P=(\log_2 9)(\log_3 16)(\log_4 25)\cdots(\log_{999}1000000)$。求 $\lfloor\log_2P\rfloor$。
+
+\q{4}{1} 定义在 $\mathbb R$ 上的函数 $f$ 的最小正周期为 $5$。设 $g(x)=f(2^x)$，已知 $g$ 在 $[0,5)$ 内恰有 $25$ 个零点。求 $g$ 在 $[1,4)$ 内的零点个数。
+
+\q{5}{1} 设 $\displaystyle S_n=\sum_{k=0}^n\arctan\frac{1}{k^2+k+1}$，求 $\tan S_{2026}$。
+
+\q{6}{1} 在 $\triangle ABD$ 中，$C$ 在 $B,D$ 之间，$BC=2,CD=1,AC/AD=3/4$，且 $\cos\angle ACD=-3/5$。若 $AB=p/q$，$p,q$ 为互质正整数，求 $p+q$。
+
+\q{7}{1} 时间旅行者从 $1183$ 年出发，每次可向前或向后跳过若干年，跳跃的年数必须是 $1183$ 的正因数。到达 $1059$ 年至少跳几次？
+
+\q{8}{1} 平行四边形 $ABCD$ 中，$E$ 在射线 $AD$ 上且 $D$ 在 $A,E$ 之间。$BE$ 与 $AC,CD$ 分别交于 $F,G$。若 $BF=EG$ 且 $BC=3$，并把 $AE$ 写成 $(p+\sqrt q)/r$（$p,q,r$ 为正整数且 $\gcd(p,r)=1$），求 $p+q+r$。
+
+\q{9}{1} 设 $\displaystyle z=\sum_{k=1}^{13}(1-e^{ki\pi/7})^{-1}$。若 $|z|=p/q$，$p,q$ 为互质正整数，求 $p+q$。
+
+\q{10}{2} 正整数 $a_1,\ldots,a_{35}$ 满足对每个 $k$ 都有 $\displaystyle a_k=\sum_{i=1}^{35}|a_k-a_i|$。求 $\sum_{i=1}^{35}a_i$ 的最小值。
+
+\clearpage
+\section*{中文解答}
+\sol{1} $a^2+2a=(a+1)^2-1$ 随 $a\in A$ 严格递增，因此 $|B|=100$。同时 $a^2+2a\le100$ 当且仅当 $1\le a\le9$。故 $|A\cup B|=200-9=\boxed{191}$。官方答案表列 $194$，但第 $7,8,9$ 个值分别为 $63,80,99$，也都在 $A$ 中。
+
+\sol{2} 设 $n=b-a+1>1$，则 $(a+b)n=4052=4\cdot1013$，其中 $1013$ 为质数。由于 $a+b>n$，且两因子奇偶性相反，必有 $(a+b,n)=(1013,4)$。由此得 $a=505,b=508$，答案 $\boxed3$。
+
+\sol{3} 共有 $998$ 项。每项 $\log_k\big((k+1)^2\big)$ 等于 $2\log_k(k+1)$，换底后对数连乘相消，得 $P=2^{998}\log_2 1000$。因为 $8<\log_2 1000<16$，故 $1001<\log_2P<1002$，答案 $\boxed{1001}$。
+
+\sol{4} 按 $y=2^x$ 换元，两个区间分别对应 $[1,32)$ 和 $[2,16)$。设 $f$ 在 $[1,6)$ 内有 $u$ 个零点，在 $[1,2)$ 内有 $v$ 个。周期性给出 $6u+v=25$ 且 $0\le v\le u$，所以 $u=4,v=1$。$[2,16)$ 去掉的是前三个整周期中的 $[1,2)$，故答案为 $3u-v=\boxed{11}$。
+
+\sol{5} 对 $k\ge0$，角差 $\arctan(k+1)-\arctan k$ 在 $(0,\pi/2)$ 内，其正切为 $1/(1+k(k+1))$。所以求和相消得 $S_n=\arctan(n+1)$，答案 $\boxed{2027}$。
+
+\sol{6} 写成 $AC=3t,AD=4t$，在 $\triangle ACD$ 中用余弦定理得 $35t^2-18t-5=(7t-5)(5t+1)=0$，取 $t=5/7$。$\cos\angle ACB=3/5$，再用余弦定理得 $AB^2=4+(15/7)^2-4(15/7)(3/5)=169/49$，故 $p+q=\boxed{20}$。
+
+\sol{7} 等价于用 $\pm1,\pm7,\pm13,\pm91,\pm169,\pm1183$ 凑出 $124$。$124=91+13+13+7$，四步可达。若至多三步，相反的两步可相消，剩下的 $1183$ 步同号且其量级过大。称 $91,169$ 为大步。零个大步时绝对值至多 $39$；一个大步时 $124$ 距任何带符号的大步至少 $33>26$；两个大步之和的绝对值只能为 $0,78,182,260,338$，离 $124$ 均大于 $13$；三个大步的总和被 $13$ 整除。故至少 $\boxed4$ 步。
+
+\sol{8} 令 $ED=\ell$，故 $AE=3+\ell$。由 $\triangle EDG\sim\triangle BCG$、$\triangle EAF\sim\triangle BCF$，有
+\[
+\frac{EG}{GB}=\frac{\ell}{3},\qquad
+\frac{BF}{FE}=\frac3{3+\ell}.
+\]
+$BF=EG$ 且两点在线段 $BE$ 上，故 $GB=FE$。由此 $\ell(3+\ell)=9$。取正根后得 $AE=(3+\sqrt{45})/2$，故 $\boxed{50}$。
+
+\sol{9} 对每个 $w=e^{ki\pi/7}\ne1$，有 $(1-w)^{-1}+(1-w^{-1})^{-1}=1$。将 $k$ 与 $14-k$ 配成六对，另有 $k=7$ 的项等于 $1/2$。因此 $z=13/2$，答案 $\boxed{15}$。
+
+\sol{10} 所有数不可能相同。设最小值 $a$ 出现 $m$ 次，次小的不同值为 $b>a$。取 $a,b$ 代入等式分别得 $a\ge(35-m)(b-a)$、$b\ge m(b-a)$，相加得 $a+b\ge35(b-a)$，即 $a\ge17(b-a)\ge17$。若 $a\ge18$，总和至少 $630$。若 $a=17$，则 $b=18$ 且两条不等式均为等式，于是 $m=18$，其余 $17$ 个数全为 $18$。这组数满足全部等式，总和为 $\boxed{612}$。
+
+\end{document}
+% === US-ARML-CONNECTICUT-TST2-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 康涅狄格州 ARML 代表队选拔赛}\par\smallskip
+第二轮\par {\small 2026}
+\end{center}
+\href{https://www.ctstatemath.org/wp-content/uploads/2026/05/TST2_Packet_2026.pdf}{主办方原卷与题解}\quad\href{https://www.ctstatemath.org/arml-team-practice-problems/}{主办方赛事资料}\par
+\section*{题面}
+\q{1}{1} 在 $\triangle ABC$ 中，$AB=6,AC=4,BC=5$，$\angle A$ 的平分线交 $BC$ 于 $D$。求 $AD^2$。
+
+\q{2}{1} 随机整数 $X$ 取 $1$ 至 $99$，且 $\Pr(X=x)=\log_{100}(1+1/x)$。若 $\Pr(81\le X\le99)=2\Pr(X=n)$，求 $n$。
+
+\q{3}{1} 等腰三角形 $ABC$ 中，$AB=AC=1$，$\angle A=30^\circ$。在直线 $BC$ 的另一侧作等腰直角三角形 $BCD$，直角在 $C$。若 $AD^2=p+(-1)^n\sqrt q$，其中 $p,q$ 是正整数，$n=0$ 或 $1$，求 $p+q+n$。
+
+\q{4}{1} 四行五列的方格每列标记一格，相邻两列的标记须在同一行或相邻行。求符合条件的标记数。
+
+\q{5}{1} 求恰好有 $26$ 个正合数因数的最小正整数。
+
+\q{6}{1} 把 $1,2,\ldots,13$ 等概率随机排列，求所有非空前缀的和都不能被 $3$ 整除的概率。若概率是最简分数 $p/q$，求 $p+q$。
+
+\q{7}{1} 求最小正整数 $k$，使 $\displaystyle\left(\frac{\sin20^\circ}{\cos25^\circ}+i\,\frac{\sin25^\circ}{\cos20^\circ}\right)^k$ 是实数。
+
+\q{8}{1} 求对所有大于 $3$ 的素数 $p$ 都整除 $p^2-1$ 的最大正整数。
+
+\q{9}{2} $\log_3(6x),\log_9(18x),\log_{27}(12x)$ 依次构成等差数列。若 $x=p/q$，其中 $p,q$ 为互质正整数，求 $p+q$。
+
+\q{10}{2} 锐角三角形 $ABC$ 中，高 $CE\perp AB$、$BD\perp AC$ 交于 $H$。以 $DE$ 为直径的圆再交 $AB,AC$ 于 $F,G$。$FG$ 与 $AH$ 交于 $K$。已知 $BC=25,BD=20,BE=7$，且 $AK=p/q$（$p,q$ 为互质正整数），求 $p+q$。
+
+\clearpage
+\section*{中文解答}
+\sol{1} 由角平分线定理，$BD=3,DC=2$。斯图尔特定理给出 $5(AD^2+6)=6^2\cdot2+4^2\cdot3=120$，所以 $AD^2=\boxed{18}$。
+
+\sol{2} $\Pr(81\le X\le99)=\log_{100}\prod_{x=81}^{99}(x+1)/x=\log_{100}(100/81)$。于是 $(1+1/n)^2=100/81$，取正平方根得 $n=\boxed9$。
+
+\sol{3} 取 $BC$ 的中点为 $M$，记 $s=\sin15^\circ,c=\cos15^\circ$，则 $MC=s,AM=c,CD=2s$。于是
+\[
+AD^2=s^2+(c+2s)^2=1+4sc+4s^2=4-\sqrt3.
+\]
+最后用 $2sc=\sin30^\circ$ 与 $2s^2=1-\cos30^\circ$。答案 $4+3+1=\boxed8$。
+
+\sol{4} 按末格行号计数。第一列为 $(1,1,1,1)$，之后每一行的新计数是旧计数中本行与相邻行之和。因此各列依次为 $(2,3,3,2)$、$(5,8,8,5)$、$(13,21,21,13)$、$(34,55,55,34)$。最后一列总计 $\boxed{178}$。
+
+\sol{5} 若有 $k$ 个不同素因子、指数为 $e_1,\ldots,e_k$，则 $\prod_i(e_i+1)=27+k$。$k=1$ 时至少为 $2^{27}$。$k=2,4$ 时右端为质数，不可能。$k=3$ 时 $30=5\cdot3\cdot2$ 是唯一三个大于 $1$ 的整数因子分解（不计顺序），把较大指数给较小素数，最小为 $2^4 3^2 5=\boxed{720}$。$k\ge5$ 时至少为 $2\cdot3\cdot5\cdot7\cdot11>720$。
+
+\sol{6} 余数 $0,1,2$ 的个数为 $4,5,4$。首位不能为 $0$。除去 $0$ 后，一旦前缀余数为 $1$，下一个非零余数只能是 $1$；若为 $2$，只能是 $2$。因此首位为 $1$ 时，非零序列为 $1,1,2,1,2,1,2,1,2$；首位为 $2$ 会用到五个 $2$，排除。选四个零余数位置并排列同类数字，概率为 $\binom{12}{4}4!5!4!/13!=1/182$，故答案 $\boxed{183}$。
+
+\sol{7} 通分后，括号内为 $(\sin40^\circ+i\sin50^\circ)/(2\cos20^\circ\cos25^\circ)$，辐角是 $50^\circ$。实数条件为 $180\mid50k$，等价于 $18\mid k$，故最小值 $\boxed{18}$。
+
+\sol{8} $p$ 是奇数，$p-1,p+1$ 是连续偶数，其中一个是 $4$ 的倍数，故其积被 $8$ 整除。$p\equiv\pm1\pmod3$ 又给出整除 $3$。于是 $24$ 满足条件，而 $p=5$ 使 $p^2-1=24$，故答案 $\boxed{24}$。
+
+\sol{9} 定义域为 $x>0$。等差条件换底后为 $\log_3(18x)=\log_3(6x)+\tfrac13\log_3(12x)$。化简得 $12x=27$，所以 $x=9/4$，答案 $\boxed{13}$。
+
+\sol{10} 由勾股定理，$CE=24$。取 $A=(0,0)$、$E=(e,0)$，则 $B=(e+7,0),C=(e,24)$，其中 $e>0$。面积等式给出 $AC=\tfrac65 AB$，即 $25(e^2+576)=36(e+7)^2$，唯一正根为 $e=18$。于是 $B=(25,0),C=(18,24)$。向 $AC$ 投影得 $D=(9,12)$。由直径所对圆周角为直角，$F$ 为 $D$ 在 $AB$ 上的投影，$G$ 为 $E$ 在 $AC$ 上的投影，故 $F=(9,0),G=(162/25,216/25)$。$FG$ 的斜率为 $-24/7$，与 $BC$ 平行，故 $AK$ 是 $AF$ 在 $AH$ 上的投影长度。$AH$ 方向的单位向量可取 $(24/25,7/25)$，故 $AK=216/25$，答案 $\boxed{241}$。
+
+\end{document}
+% === US-ARML-FINAL-INDIVIDUAL-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm,top=19mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 美国地区数学联赛全国赛}\par\smallskip
+个人赛\par {\small 2026-05-29 至 30}
+\end{center}
+\href{https://drive.google.com/file/d/1gbzNHYosUnOFgIbG5exss3TLvi8c_S1r/view?usp=sharing}{主办方原卷与题解}\quad\href{https://arml3.com/}{主办方赛事资料}\par
+\section*{题面}
+\q{1}{16} 实数 $x,y$ 满足 $x^2+y^2=202$、$x-y=6$。求 $|x+y|$。
+
+\q{2}{16} 多项式 $P$ 的各项系数属于 $\{0,2,6\}$，且 $P(4)=2026$。求 $P(10)$。
+
+\q{3}{16} 独立掷两枚公平六面骰子，把两点数的积告知猜测者。猜测者据此选择条件概率最大的两点数之和。求猜中的概率。
+
+\q{4}{16} 求 $\sin^242^\circ+\sin^278^\circ-\sin42^\circ\sin78^\circ$。
+
+\q{5}{16} 某凸多边形的内角度数恰好是一组连续的不同整数。求其边数的最大值。
+
+\q{6}{16} $\triangle PQR$ 满足 $PQ=QR=2026,PR=4051$。若 $\triangle ABC$ 各边长均为整数且 $\angle C\le\angle R$，求 $\triangle ABC$ 的最小周长。
+
+\q{7}{16} 在 $\triangle ABC$ 中，圆与线段 $BC$ 相切。它与 $AB$ 依次交于 $P,Q$，与 $AC$ 依次交于 $R,S$，顺序均从 $A$ 开始。已知 $AB=13,AC=15,AP=4,AQ=9,AR=3$，求 $BC$。
+
+\q{8}{16} 西队 $60$ 人、东队 $120$ 人参加聚会。两队成员之间共握手 $1800$ 次，每对跨队成员至多握手一次，同队不握手。对所有 $\binom{180}{2}$ 对人分别记录其共同握过手的人数。求这些记录的最小平均值。
+
+\q{9}{16} 求第二小的正整数 $n$，使 $n+1$ 和 $5n+1$ 都是完全平方数。
+
+\q{10}{16} 在 $\triangle ABC$ 中，内心为 $I$，内切圆分别切 $BC,CA,AB$ 于 $D,E,F$。$TD$ 为内切圆直径，长为 $4$。$\angle A$ 的平分线把 $\triangle ABC$ 分成两个三角形，其中一个以 $A$ 为顶角顶点的等腰三角形。已知 $[FIT]-[TIE]=35/27$，求 $AI\cdot[FIE]$，其中方括号表示面积。
+
+\clearpage
+\section*{中文解答}
+\sol{1} 由 $(x+y)^2+(x-y)^2=2(x^2+y^2)$，得 $(x+y)^2=368$，故 $\boxed{4\sqrt{23}}$。
+
+\sol{2} $P/2$ 的系数属于 $\{0,1,3\}$，在 $x=4$ 处的值 $1013=(33311)_4$。由四进制展开的唯一性，$P(10)=2(33311)=\boxed{66622}$。
+
+\sol{3} 只在积为 $4,6,12$ 时，有多于一种无序点数组合。积为 $4$ 的三个有序结果中，猜 $5$ 仅错一个。积为 $6$ 或 $12$ 时，各有四个有序结果，两个可能的和各占两个，均错两个。其余结果全猜中，故成功率为 $(36-1-2-2)/36=\boxed{31/36}$。
+
+\sol{4} 设 $u=42^\circ,v=78^\circ$，则 $u+v=120^\circ$。两平方之和是 $1-\cos(u+v)\cos(u-v)=1+\tfrac12\cos(u-v)$，而 $\sin u\sin v=\tfrac12\cos(u-v)+\tfrac14$，故差为 $\boxed{3/4}$。
+
+\sol{5} 若有 $n$ 条边，则平均角是 $180^\circ-360^\circ/n$，最大角比它大 $(n-1)/2$ 度。最大角小于 $180^\circ$，故 $n(n-1)<720$，即 $n\le27$。奇数 $n$ 时平均角度数为整数，故 $n$ 是 $360$ 的奇因数，最大为 $15$。偶数 $n$ 时 $720/n$ 是奇整数，故 $n$ 是 $16$ 的倍数，只有 $16$ 符合范围。$n=16$ 时度数为 $150,151,\ldots,165$，可按顺序取这些补角作相邻外法线的夹角，画出单位圆的切线。补角均在 $(0^\circ,180^\circ)$ 内且总和 $360^\circ$，相邻切线的交点形成所需凸多边形，故答案 $\boxed{16}$。
+
+\sol{6} 为求下界，可将最小角标作 $C$，再令其对边为 $c$，其余边为 $a\ge b\ge c$。固定 $a,b$ 时，最小可行的 $c$ 为 $a-b+1$，此时角 $C$ 最小。由余弦定理，
+\[
+\cos C\le 1+\frac1a-\frac1b-\frac1{2ab}\le1-\frac1{2a^2}.
+\]
+而 $\cos R=4051/4052$，故 $a^2\ge2026$，即 $a\ge46$。周长至少 $2a+1\ge93$。边长 $46,46,1$ 的三角形对边 $1$ 所张的角满足条件，故 $\boxed{93}$。
+
+\sol{7} 点 $A$ 的圆幂给出 $AR\cdot AS=AP\cdot AQ=36$，故 $AS=12$。若切点为 $D$，则 $BD^2=BP\cdot BQ=9\cdot4$，$CD^2=CR\cdot CS=12\cdot3$，故 $BC=BD+CD=\boxed{12}$。
+
+\sol{8} 把握手画成二部图，度数为 $d_v$ 的人对总记录贡献 $\binom{d_v}{2}$。两队度数各自的和均为 $1800$。由平方和下界，总记录至少为
+\[
+60\binom{30}2+120\binom{15}2=38700.
+\]
+将两队各分成四组，每对对应组之间完全握手，即可令两队度数分别恒为 $30,15$。所以最小平均值为 $38700/\binom{180}2=\boxed{430/179}$。
+
+\sol{9} 写 $n=k^2-1$，$k\ge2$。$k=2,3,4,5$ 分别给出 $5n+1=16,41,76,121$。前两次为平方数的是 $k=2,5$，故答案 $\boxed{24}$。
+
+\sol{10} 令 $A,B,C$ 也表示对应角度。切线垂直于半径，故 $\angle FIT=B,\angle TIE=C$。面积差等于 $2(\sin B-\sin C)=4\sin(A/2)\sin((B-C)/2)$，故 $B>C$。由平分线所分出的等腰三角形的两个底角相等，得 $|B-C|=A/2$，所以 $B-C=A/2$。令 $z=\cos(A/4)$，则 $\sin(A/2)\sin(A/4)=2z(1-z^2)=35/108$，即
+\[
+(z-\tfrac16)(z^2+\tfrac z6-\tfrac{35}{36})=0 .
+\]
+因 $z>\cos45^\circ$，唯一可行根为 $(\sqrt{141}-1)/12$。由 $AI=2/\sin(A/2)$、$[FIE]=2\sin A$，得所求
+\[
+8\cos(A/2)=8(2z^2-1)=\boxed{\frac{70-2\sqrt{141}}9}.
+\]
+
+\end{document}
+% === US-ARML-FINAL-RELAY-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 美国地区数学联赛全国赛}\par\smallskip
+接力赛\par {\small 2026-05-29 至 30}
+\end{center}
+\href{https://drive.google.com/file/d/1gbzNHYosUnOFgIbG5exss3TLvi8c_S1r/view?usp=sharing}{主办方原卷与题解}\quad\href{https://arml3.com/}{主办方赛事资料}\par
+每组按席位顺序解题，后两席中的 $T$ 为本组上一席传来的答案。\par
+\section*{题面}
+\q{1-1}{23} 求最小的正整数 $n$，使 $6400$ 整除 $n!$。
+
+\q{1-2}{23} 设 $T$ 为上一席的答案。若 $\tan\theta=1/T$，求 $\sin(2\theta)$。
+
+\q{1-3}{23} 设 $T$ 为上一席的答案。若 $0^\circ<\theta<90^\circ$ 且 $\sin\theta=\sqrt{|T|}$，求 $\displaystyle\sum_{j=0}^{\infty}(1-\cos\theta)^j$。
+
+\q{2-1}{23} 求满足 $\sqrt{m^2+n}=20\sqrt{26}$ 的正整数有序对 $(m,n)$ 个数。
+
+\q{2-2}{23} 设 $T$ 为上一席的答案。求方程 $|3x+2|+|2x+3|=\lfloor T/2\rfloor$ 两实根之差的绝对值。
+
+\q{2-3}{23} 设 $T$ 为上一席的答案。求有多少个由非零整数组成的无限等比数列，使其中某一项比紧邻的前一项大 $T$。
+
+\clearpage
+\section*{中文解答}
+\sol{1-1} $6400=2^8\cdot5^2$。$9!$ 只有一个因子 $5$，而 $10!$ 中 $5$ 的指数为 $2$、$2$ 的指数为 $5+2+1=8$，故最小值 $\boxed{10}$。
+
+\sol{1-2} $\sin(2\theta)=2\tan\theta/(1+\tan^2\theta)=2T/(T^2+1)$。代入 $T=10$，得 $\boxed{20/101}$。
+
+\sol{1-3} 公比在 $(0,1)$，和为 $1/\cos\theta=1/\sqrt{1-|T|}$。取 $T=20/101$，得 $\boxed{\sqrt{101}/9}$。
+
+\sol{2-1} 等式等价于 $m^2+n=10400$。因 $101^2<10400<102^2$，$m=1,\ldots,101$ 各对应唯一正整数 $n$，故答案 $\boxed{101}$。
+
+\sol{2-2} 取 $T=101$，右端为 $50$。两个折点是 $-3/2,-2/3$，中间一段左端式为 $1-x\le5/2$，没有根。左侧一段为 $-5x-5$，右侧一段为 $5x+5$，分别得 $x=-11,9$，答案 $\boxed{20}$。
+
+\sol{2-3} 设首项为 $a$，公比为 $r$。由前两项得 $r$ 为有理数，若其既约分母 $q>1$，则 $ar^j$ 要为整数将迫使 $q^j\mid a$ 对每个 $j$ 成立，矛盾。故 $r$ 是非零整数。条件为 $ar^j(r-1)=20$，其中 $j\ge0$，故 $r-1$ 是 $20$ 的带符号因数，且 $r\ne0,1$。
+\[
+\begin{array}{c|rrrrrrrrrr}
+r&2&3&5&6&11&21&-3&-4&-9&-19\\\hline
+\#\{j\ge0:r^j\mid20/(r-1)\}&3&1&2&1&1&1&1&2&1&1
+\end{array}
+\]
+这些公比满足 $|r|>1$，不同的可行 $j$ 给出不同的首项，共 $14$ 个数列。$r=-1$ 时，首项只能为 $10$ 或 $-10$，另有两个。合计 $\boxed{16}$。
+
+\end{document}
+% === US-ARML-FINAL-SUPER-RELAY-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 美国地区数学联赛全国赛}\par\smallskip
+超级接力赛\par {\small 2026-05-29 至 30}
+\end{center}
+\href{https://drive.google.com/file/d/1gbzNHYosUnOFgIbG5exss3TLvi8c_S1r/view?usp=sharing}{主办方原卷与题解}\quad\href{https://arml3.com/}{主办方赛事资料}\par
+两路答题顺序为第 1 至 7 席及第 15 至 9 席。$T$ 为本路前一席传来的答案；第 8 席接收两路答案。\par
+\section*{题面}
+\q{1}{27} 求 $|x-20|+|x-26|$ 在实数范围内的最小值。
+
+\q{2}{27} 求 $2026^{T-6}$ 的个位数字。
+
+\q{3}{27} 若 $x^2-y^2=-3T^2$ 且 $x+y=T$，求 $y$。
+
+\q{4}{27} 盒中有 $25$ 个红球和 $25$ 个蓝球。有放回地等概率抽取 $T$ 次。求两种颜色都出现的概率。
+
+\q{5}{27} 若 $\sin\theta=T$，求 $\sum_{j=1}^\infty\sin^j\theta$。
+
+\q{6}{27} 正方形内切圆的面积为 $T\pi$。求正方形边长。
+
+\q{7}{27} 设 $b=T^3$，求满足 $\log_b(x+T)=\log_T(T+1)$ 的 $x$。
+
+\q{15}{27} 非退化三角形的三边为 $20,26,x$，且 $x$ 为正整数。求 $x$ 的可能取值数。
+
+\q{14}{27} 求 $20,26,T$ 的最小公倍数。
+
+\q{13}{27} 等腰梯形 $ABCD$ 的周长为 $T/10$，两底 $AB=20,CD=26$。$M,N$ 分别为 $AD,BC$ 的中点，求 $AM+MN-NC$。
+
+\q{12}{27} 令 $i^2=-1$ 且 $S_k=1+2+\cdots+k$。求 $1\le k\le50$ 中满足 $i^{S_k}=i^T$ 的整数 $k$ 的个数。
+
+\q{11}{27} 求方程 $\sqrt{x+T+4}=x-T$ 的所有实根之和。
+
+\q{10}{27} 设 $J=10T-10$。在直角三角形 $LEO$ 中，直角在 $E$，$EO=J,LO=J+1$。求 $LE$。
+
+\q{9}{27} 某人每 $5$ 分钟读 $T$ 页。求能读完至少 $2026$ 页所需的最小整小时数。
+
+\q{8}{27} 从第 7 席和第 9 席分别收到 $A,B$。两球的半径为 $\sqrt A,\sqrt B$。两球相切时，求球心距最大值与最小值的乘积。
+
+\clearpage
+\section*{中文解答}
+\sol{1} 三角不等式给出下界 $|26-20|=6$。$20\le x\le26$ 时等号成立，答案 $\boxed6$。
+
+\sol{2} 收到 $T=6$，故指数为零，个位数字是 $\boxed1$。
+
+\sol{3} 收到 $T=1$。由平方差分解及 $T\ne0$，得 $x-y=-3T$，故 $y=2T=\boxed2$。
+
+\sol{4} 其补事件为全红或全蓝，概率之和为 $2(1/2)^T$。收到 $T=2$，所求为 $\boxed{1/2}$。
+
+\sol{5} 收到 $T=1/2$，满足 $|T|<1$。等比级数之和为 $T/(1-T)=\boxed1$。
+
+\sol{6} 边长等于直径 $2\sqrt{T}$。代入 $T=1$，得 $\boxed2$。
+
+\sol{7} 收到 $T=2$，底数和真数的约束可在换底后核验。等式给出 $\log_T(x+T)=3\log_T(T+1)$，即 $x+T=(T+1)^3$。所以 $x=27-2=\boxed{25}$。
+
+\sol{15} 三角不等式等价于 $6<x<46$，可取 $7$ 至 $45$，共 $\boxed{39}$ 个。
+
+\sol{14} $\operatorname{lcm}(20,26)=260$，收到 $T=39=3\cdot13$。只需再乘因子 $3$，答案 $\boxed{780}$。
+
+\sol{13} 收到 $T=780$，周长为 $78$。因两腰相等，$AM=NC$。梯形中位线长为 $(20+26)/2=\boxed{23}$。
+
+\sol{12} 收到 $T=23$，条件等价于 $S_k\equiv3\pmod4$。$S_{k+8}-S_k=8k+36$ 被 $4$ 整除。检查模 $8$ 的八类，只在 $k\equiv2,5\pmod8$ 时成立，分别有 $7,6$ 个，合计 $\boxed{13}$。
+
+\sol{11} 收到 $T=13$，故 $x\ge13$。平方得 $(x-8)(x-19)=0$，只有 $19$ 满足约束并通过代入，答案 $\boxed{19}$。
+
+\sol{10} 收到 $T=19$，于是 $J=180$。勾股定理给出 $LE=\sqrt{(J+1)^2-J^2}=\sqrt{361}=\boxed{19}$。
+
+\sol{9} 收到 $T=19$，每小时读 $228$ 页。因此需 $\lceil2026/228\rceil=\boxed9$ 小时。
+
+\sol{8} 外切时距离为半径之和，内切时为半径之差的绝对值，故乘积为 $|A-B|$。代入 $A=25,B=9$，得 $\boxed{16}$。
+
+\end{document}
+% === US-ARML-FINAL-TIEBREAK-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 美国地区数学联赛全国赛}\par\smallskip
+加赛\par {\small 2026-05-29 至 30}
+\end{center}
+\href{https://drive.google.com/file/d/1gbzNHYosUnOFgIbG5exss3TLvi8c_S1r/view?usp=sharing}{主办方原卷与题解}\quad\href{https://arml3.com/}{主办方赛事资料}\par
+\section*{题面}
+\q{1}{32} 正整数 $m,n$ 满足 $99$ 整除 $\gcd(20m+26n+73,17m+76n+12)$。求 $mn$ 的最小值。
+
+\q{2}{32} 正实数 $a,b,c$ 满足
+\[
+\frac a{b+c+4}=\frac b{c+a+8}=\frac c{a+b+12}=\frac{a+b+c}{4}-4.
+\]
+求 $a+b+c$。
+
+\q{3}{32} 设 $\displaystyle S_n=\sum_{k=1}^n(-1)^{\lfloor(k-1)/2\rfloor} k^2$。求使 $S_n>2026$ 的最小正整数 $n$。
+
+\clearpage
+\section*{中文解答}
+\sol{1} 模 $9$ 消元得 $m,n\equiv-1\pmod9$。设 $m=9a-1,n=9b-1$，代回两条模 $99$ 同余并除以 $9$，均化为 $a-2b+4\equiv0\pmod{11}$。若 $a\ge2,b\ge3$，则乘积至少为 $17\cdot26=442$，且 $(a,b)=(2,3)$ 达到。若 $b=1$ 或 $2$，最小正 $a$ 分别为 $9,11$，相应乘积至少为 $640,1666$。若 $a=1$，最小正 $b=8$，乘积至少为 $568$。故答案 $\boxed{442}$。
+
+\sol{2} 设 $s=a+b+c$，公共比值为 $t>0$。把前三个分数的分子、分母分别相加，得 $t=s/(2s+24)$，故 $s^2-6s-192=0$。唯一正根 $s=3+\sqrt{201}$。取 $a=t(s+4)/(1+t)$、$b=t(s+8)/(1+t)$、$c=t(s+12)/(1+t)$，三数正且和为 $s$，满足原式。因此 $\boxed{3+\sqrt{201}}$。
+
+\sol{3} 对 $j\ge0$，$(4j+2)^2-(4j+3)^2-(4j+4)^2+(4j+5)^2=4$，故 $S_{4j+1}=4j+1$。每组 $4j+1$ 至 $4j+4$ 内的最大值在 $n=4j+2$ 取得，此时 $S_n=n(n+1)-1$，随组号严格递增。$42\cdot43-1=1805$，$46\cdot47-1=2161$，所以最小 $n=\boxed{46}$。
+
+\end{document}

@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 14 日，本目录收录 **486 份赛卷、2,872 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 14 日，本目录收录 **493 份赛卷、2,950 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -713,3 +713,18 @@
 | [佐治亚理工学院高中数学日 · 证明轮](../collections/README.md#us-gatech-hsmd-proof-2026) | 2026-03-07 | 6 | [主办方原卷](https://drive.google.com/file/d/16UMiOUskwRliazgONxc4-pFTUXjJV0wM/view) · [主办方题解](https://drive.google.com/file/d/16VxHzAF5aeFyr2U-SZHO_x3eNDT-9nYP/view) | 全 6 题 |
 | [佐治亚理工学院高中数学日 · 团体轮](../collections/README.md#us-gatech-hsmd-team-2026) | 2026-03-07 | 4 | [主办方原卷](https://drive.google.com/file/d/14_wi_OZUyIh0qUPiMxFznmMBJyCgUZGC/view) · [主办方题解](https://drive.google.com/file/d/1rR5kega29Wy6qCArQS3KilmTAzCq__2l/view) | 全 4 题 |
 | [美国地区数学联赛专题赛 · 春季第 2 轮 · 平面点集的距离](../collections/README.md#us-arml-power-spring-2026) | 2026-02-21 至 03-08 | 15 | [主办方原卷](https://www.arml.com/ARML/arml_2019/public_power_contest/contest_archive/Spring_2026/ARMLPower_Spring_2026.pdf) · [主办方题解](https://www.arml.com/ARML/arml_2019/public_power_contest/contest_archive/Spring_2026/ARMLPower_Spring_2026_Solutions.pdf) · [官方赛务说明](https://www.arml.com/ARML/arml_2019/public_power_contest/contest_archive/Spring_2026/ARMLPower_Spring_2026_Administrivia.pdf) | 全 15 题 |
+
+
+## 2026 年 11 月 14 日续录 · ARML 全国赛四轮及芝加哥、康涅狄格州选拔赛
+
+本批录入 7 份赛卷、78 个原卷题位和 78 道中文解答。各卷题号沿用原卷，接力赛按席位计题。芝加哥与康涅狄格州选拔赛共题 2 道，合计 76 道互异题。[逐卷质检与勘误](../../qa/batches-2026-11-14.md#batch-2026-11-14-arml-finals-and-tryouts)
+
+| 赛卷 | 考试或提交日期 | 题位 | 题面与评分资料 | 中文解答题号 |
+|---|---|---:|---|---|
+| [芝加哥地区数学明星队选拔赛 · 选拔卷](../collections/README.md#us-arml-chicago-tryout-2026) | 2026 | 24 | [主办方原卷](https://www.paleproductions.com/ARML/Tryouts%202026%20Formatted.pdf) · [主办方题解](https://www.paleproductions.com/ARML/Tryout%20Solutions%202026.pdf) | 全 24 题 |
+| [康涅狄格州 ARML 代表队选拔赛 · 第一轮](../collections/README.md#us-arml-connecticut-tst1-2026) | 2026 | 10 | [主办方原卷与题解](https://www.ctstatemath.org/wp-content/uploads/2026/05/TST1_Packet_2026.pdf) | 全 10 题 |
+| [康涅狄格州 ARML 代表队选拔赛 · 第二轮](../collections/README.md#us-arml-connecticut-tst2-2026) | 2026 | 10 | [主办方原卷与题解](https://www.ctstatemath.org/wp-content/uploads/2026/05/TST2_Packet_2026.pdf) | 全 10 题 |
+| [美国地区数学联赛全国赛 · 个人赛](../collections/README.md#us-arml-final-individual-2026) | 2026-05-29 至 30 | 10 | [主办方原卷与题解](https://drive.google.com/file/d/1gbzNHYosUnOFgIbG5exss3TLvi8c_S1r/view?usp=sharing) | 全 10 题 |
+| [美国地区数学联赛全国赛 · 接力赛](../collections/README.md#us-arml-final-relay-2026) | 2026-05-29 至 30 | 6 | [主办方原卷与题解](https://drive.google.com/file/d/1gbzNHYosUnOFgIbG5exss3TLvi8c_S1r/view?usp=sharing) | 全 6 席 |
+| [美国地区数学联赛全国赛 · 超级接力赛](../collections/README.md#us-arml-final-super-relay-2026) | 2026-05-29 至 30 | 15 | [主办方原卷与题解](https://drive.google.com/file/d/1gbzNHYosUnOFgIbG5exss3TLvi8c_S1r/view?usp=sharing) | 全 15 席 |
+| [美国地区数学联赛全国赛 · 加赛](../collections/README.md#us-arml-final-tiebreak-2026) | 2026-05-29 至 30 | 3 | [主办方原卷与题解](https://drive.google.com/file/d/1gbzNHYosUnOFgIbG5exss3TLvi8c_S1r/view?usp=sharing) | 全 3 题 |

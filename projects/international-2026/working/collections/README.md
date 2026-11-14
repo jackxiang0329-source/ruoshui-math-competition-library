@@ -19,7 +19,7 @@
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲](#latin-america) | 21 |
 | [中东与非洲](#middle-east-africa) | 10 |
-| [美国与加拿大](#north-america) | 47 |
+| [美国与加拿大](#north-america) | 54 |
 | [北欧](#northern-europe) | 11 |
 | [俄罗斯](#russia) | 42 |
 | [塞尔维亚](#serbia) | 28 |
@@ -528,6 +528,13 @@
 | <a id="us-gatech-hsmd-proof-2026"></a>[US-GATECH-HSMD-PROOF-2026](north-america.tex#L5967) | [全球补充](../additional-2026/README.md) |
 | <a id="us-gatech-hsmd-team-2026"></a>[US-GATECH-HSMD-TEAM-2026](north-america.tex#L6038) | [全球补充](../additional-2026/README.md) |
 | <a id="us-arml-power-spring-2026"></a>[US-ARML-POWER-SPRING-2026](north-america.tex#L6150) | [全球补充](../additional-2026/README.md) |
+| <a id="us-arml-chicago-tryout-2026"></a>[US-ARML-CHICAGO-TRYOUT-2026](north-america.tex#L6289) | [全球补充](../additional-2026/README.md) |
+| <a id="us-arml-connecticut-tst1-2026"></a>[US-ARML-CONNECTICUT-TST1-2026](north-america.tex#L6444) | [全球补充](../additional-2026/README.md) |
+| <a id="us-arml-connecticut-tst2-2026"></a>[US-ARML-CONNECTICUT-TST2-2026](north-america.tex#L6516) | [全球补充](../additional-2026/README.md) |
+| <a id="us-arml-final-individual-2026"></a>[US-ARML-FINAL-INDIVIDUAL-2026](north-america.tex#L6587) | [全球补充](../additional-2026/README.md) |
+| <a id="us-arml-final-relay-2026"></a>[US-ARML-FINAL-RELAY-2026](north-america.tex#L6669) | [全球补充](../additional-2026/README.md) |
+| <a id="us-arml-final-super-relay-2026"></a>[US-ARML-FINAL-SUPER-RELAY-2026](north-america.tex#L6728) | [全球补充](../additional-2026/README.md) |
+| <a id="us-arml-final-tiebreak-2026"></a>[US-ARML-FINAL-TIEBREAK-2026](north-america.tex#L6816) | [全球补充](../additional-2026/README.md) |
 
 <a id="northern-europe"></a>
 
