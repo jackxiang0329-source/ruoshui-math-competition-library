@@ -6,7 +6,7 @@
 
 | 合订卷 | 赛卷数 |
 |---|---:|
-| [亚美尼亚与高加索](#armenia-caucasus) | 16 |
+| [亚美尼亚与高加索](#armenia-caucasus) | 22 |
 | [波罗的海三国](#baltics) | 23 |
 | [比荷卢](#benelux) | 12 |
 | [保加利亚](#bulgaria) | 25 |
@@ -49,6 +49,12 @@
 | <a id="caucasus11-junior-d2-2026"></a>[CAUCASUS11-JUNIOR-D2-2026](armenia-caucasus.tex#L524) | [全球补充](../additional-2026/README.md) |
 | <a id="caucasus11-senior-d1-2026"></a>[CAUCASUS11-SENIOR-D1-2026](armenia-caucasus.tex#L557) | [全球补充](../additional-2026/README.md) |
 | <a id="caucasus11-senior-d2-2026"></a>[CAUCASUS11-SENIOR-D2-2026](armenia-caucasus.tex#L604) | [全球补充](../additional-2026/README.md) |
+| <a id="am-nmo-school-g8-2026"></a>[AM-NMO-SCHOOL-G8-2026](armenia-caucasus.tex#L641) | [全球补充](../additional-2026/README.md) |
+| <a id="am-nmo-school-g9-2026"></a>[AM-NMO-SCHOOL-G9-2026](armenia-caucasus.tex#L770) | [全球补充](../additional-2026/README.md) |
+| <a id="am-nmo-school-g10-2026"></a>[AM-NMO-SCHOOL-G10-2026](armenia-caucasus.tex#L885) | [全球补充](../additional-2026/README.md) |
+| <a id="am-nmo-school-g11-12-2026"></a>[AM-NMO-SCHOOL-G11-12-2026](armenia-caucasus.tex#L1020) | [全球补充](../additional-2026/README.md) |
+| <a id="ge-nmo-r2-g10-2026"></a>[GE-NMO-R2-G10-2026](armenia-caucasus.tex#L1174) | [全球补充](../additional-2026/README.md) |
+| <a id="ge-nmo-r2-g11-12-2026"></a>[GE-NMO-R2-G11-12-2026](armenia-caucasus.tex#L1222) | [全球补充](../additional-2026/README.md) |
 
 <a id="baltics"></a>
 
