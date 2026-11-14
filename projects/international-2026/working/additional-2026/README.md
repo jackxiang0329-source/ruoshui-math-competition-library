@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 15 日，本目录收录 **527 份赛卷、3,299 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 15 日，本目录收录 **531 份赛卷、3,374 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -812,3 +812,14 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [佛罗里达学生数学协会 HMMT 选拔赛 · 代数与数论卷](../collections/README.md#us-flsam-hmmt-tryout-algebra-number-theory-2026) | 2026 年 1 月 | 6 | [原卷](https://flsam.org/downloads/2025-2026/hmmt-tryout-algebra-number-theory.pdf) · [题解](https://flsam.org/downloads/2025-2026/hmmt-tryout-solutions.pdf) | 全 6 题 |
 | [佛罗里达学生数学协会 HMMT 选拔赛 · 几何卷](../collections/README.md#us-flsam-hmmt-tryout-geometry-2026) | 2026 年 1 月 | 6 | [原卷](https://flsam.org/downloads/2025-2026/hmmt-tryout-geometry.pdf) · [题解](https://flsam.org/downloads/2025-2026/hmmt-tryout-solutions.pdf) | 全 6 题 |
 | [佛罗里达学生数学协会 HMMT 选拔赛 · 组合卷](../collections/README.md#us-flsam-hmmt-tryout-combinatorics-2026) | 2026 年 1 月 | 6 | [原卷](https://flsam.org/downloads/2025-2026/hmmt-tryout-combinatorics.pdf) · [题解](https://flsam.org/downloads/2025-2026/hmmt-tryout-solutions.pdf) | 全 6 题 |
+
+## 2026 年 11 月 15 日续录 · 牙买加高年级数学奥林匹克
+
+本批新增西印度大学莫纳分校主办的牙买加数学奥林匹克 9–11 年级组赛卷 4 份，共 75 个题位和 75 份中文解答。资格赛按 2025–2026 赛季收录并注明实际截稿日。第二轮的 A、B 两部分共用一份原卷。决赛原卷未注明日历日期，目录保留赛季标识。[主办方赛卷档案](https://www.mona.uwi.edu/mathematics/olympiad-resource-centre) · [第一、二轮日期公告](https://www.mona.uwi.edu/fst/senior-jamaican-mathematical-olympiad-2025-2026) · [逐卷质检](../../qa/batches-2026-11-15.md#batch-2026-11-15-jamaica-smo)
+
+| 赛卷 | 举办或截稿时间 | 题位 | 主办方材料 | 中文解答 |
+|---|---|---:|---|---|
+| [牙买加高年级数学奥林匹克 · 资格赛](../collections/README.md#jm-smo-g9-11-qual-2026) | 2025-12-19 截稿 | 25 | [原卷](https://www.mona.uwi.edu/mathematics/sites/default/files/mathematics/srjmo2025qual9to11questions.pdf) · [题解](https://www.mona.uwi.edu/mathematics/sites/default/files/mathematics/srjmo2025qual9to11questionssoln.pdf) | 全 25 题 |
+| [牙买加高年级数学奥林匹克 · 第一轮](../collections/README.md#jm-smo-g9-11-r1-2026) | 2026-02-14 | 25 | [原卷](https://www.mona.uwi.edu/mathematics/sites/default/files/mathematics/srjmo2025roundoneg9g10g11questions.pdf) · [题解](https://www.mona.uwi.edu/mathematics/sites/default/files/mathematics/srjmo2025roundoneg9g10g11solutions.pdf) | 全 25 题 |
+| [牙买加高年级数学奥林匹克 · 第二轮](../collections/README.md#jm-smo-g9-11-r2-2026) | 2026-03-05 | 15 | [原卷](https://www.mona.uwi.edu/mathematics/sites/default/files/mathematics/srjmo2025roundtwog9g10g11.pdf) · [题解](https://www.mona.uwi.edu/mathematics/sites/default/files/mathematics/srjmo2025roundtwog9g10g11solutions.pdf) | 全 15 题 |
+| [牙买加高年级数学奥林匹克 · 决赛](../collections/README.md#jm-smo-g9-11-final-2026) | 2025–2026 赛季 | 10 | [原卷](https://www.mona.uwi.edu/mathematics/sites/default/files/mathematics/srjmo2025roundfinalg9g10g11.pdf) · [题解](https://www.mona.uwi.edu/mathematics/sites/default/files/mathematics/srjmo2025roundfinalg9g10g11solutions.pdf) | 全 10 题 |

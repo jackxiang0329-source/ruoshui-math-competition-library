@@ -17,7 +17,7 @@
 | [法国](#france) | 22 |
 | [国际奥赛与跨国赛](#global) | 21 |
 | [伊比利亚与意大利](#iberia-italy) | 19 |
-| [拉丁美洲](#latin-america) | 21 |
+| [拉丁美洲与加勒比](#latin-america) | 25 |
 | [中东与非洲](#middle-east-africa) | 10 |
 | [美国与加拿大](#north-america) | 83 |
 | [北欧](#northern-europe) | 11 |
@@ -436,7 +436,7 @@
 
 <a id="latin-america"></a>
 
-## 拉丁美洲
+## 拉丁美洲与加勒比
 
 | 赛卷代码 | 目录 |
 |---|---|
@@ -461,6 +461,10 @@
 | <a id="pe-onem-aa-nat-n3-2026"></a>[PE-ONEM-AA-NAT-N3-2026](latin-america.tex#L1319) | [全球补充](../additional-2026/README.md) |
 | <a id="omcc-xxviii-d1-2026"></a>[OMCC-XXVIII-D1-2026](latin-america.tex#L1402) | [全球补充](../additional-2026/README.md) |
 | <a id="omcc-xxviii-d2-2026"></a>[OMCC-XXVIII-D2-2026](latin-america.tex#L1460) | [全球补充](../additional-2026/README.md) |
+| <a id="jm-smo-g9-11-qual-2026"></a>[JM-SMO-G9-11-QUAL-2026](latin-america.tex#L1505) | [全球补充](../additional-2026/README.md) |
+| <a id="jm-smo-g9-11-r1-2026"></a>[JM-SMO-G9-11-R1-2026](latin-america.tex#L1692) | [全球补充](../additional-2026/README.md) |
+| <a id="jm-smo-g9-11-r2-2026"></a>[JM-SMO-G9-11-R2-2026](latin-america.tex#L1826) | [全球补充](../additional-2026/README.md) |
+| <a id="jm-smo-g9-11-final-2026"></a>[JM-SMO-G9-11-FINAL-2026](latin-america.tex#L1939) | [全球补充](../additional-2026/README.md) |
 
 <a id="middle-east-africa"></a>
 

@@ -1,4 +1,4 @@
-% 拉丁美洲
+% 拉丁美洲与加勒比
 % 2026 年高中数学竞赛。单卷以分隔行开始，保留完整独立 LaTeX。
 % 提取和合订 PDF 见本目录 README.md。
 % === AR-IMO-SELECT-2026 [g20-2026] ===
@@ -1499,5 +1499,520 @@ j&0&1&2&3&4&5&6&7\\\hline
 \sol{6} 答案为所有素数以及 $9$。素数只有真因数 $k=1$，显然满足。对 $9$，只需再看 $k=3$。若三堆都无所求数对，则每堆恰有一张余数 $0$ 的卡，两张其他卡的余数必须相同。这样余数 $1$ 的总数必为偶数，与恰有三张矛盾。
 \par 对其余合数，取最小素因数 $m$ 及 $k=n/m$。模 $k$ 每一余数恰有 $m$ 张卡。先给每个余数一堆，每堆均为同余卡。如果 $m=2$、$k$ 为偶数，只需将两个自补余数 $0,k/2$ 的两堆互换各一张；若 $m=2$、$k$ 为奇数，则将余数 $0$ 的堆与任一其他堆交换各一张。此后没有任意一堆含相加为 $0\bmod k$ 的两张卡。
 \par 若 $m$ 为奇素数，$k$ 也为奇数。若 $m=3,\ k\ge5$，从两对不同的非零互补余数中各选一类，令它们所在的两堆分别与余数 $0$ 的堆互换一张。改动过的三堆都无所求数对。最后若 $m\ge5$，从非零余数中选取 $t=(m-1)/2\ge2$ 对互补余数 $\pm a_1,\ldots,\pm a_t$，并把下标循环。安排 $2t+1=m$ 堆如下：对每个 $i$，一堆放一个 $0$ 和 $m-1$ 个 $a_i$；另一堆放一个 $0$、$m-2$ 个 $-a_i$ 和一个 $a_{i+1}$；最后一堆放一个 $0$ 和每种 $-a_i$ 各两个。每堆恰有 $m$ 张，每种参与的余数用完，未参与的余数各仍占一堆。没有一堆包含互补余数对，构成反例。
+
+\end{document}
+% === JM-SMO-G9-11-QUAL-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\opts}[5]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\quad (E) $#5$\par}
+\newcommand{\ans}[2]{\q{#1}\textbf{(#2)}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\q{#1}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 牙买加高年级数学奥林匹克 · 资格赛}\par\medskip
+{\small 9–11 年级\quad 2025-12-19 截稿\quad 25 题}
+\end{center}
+\href{https://www.mona.uwi.edu/mathematics/sites/default/files/mathematics/srjmo2025qual9to11questions.pdf}{官方原卷}\quad\href{https://www.mona.uwi.edu/mathematics/sites/default/files/mathematics/srjmo2025qual9to11questionssoln.pdf}{官方题解}\quad\href{https://www.mona.uwi.edu/mathematics/olympiad-resource-centre}{主办方档案}
+
+\section*{题面}
+\q{1} 下表中八只鸟各占一格。鸟可以飞入任意空格。要使每行、每列都恰有两只鸟，至少要移动几只？
+\[
+\begin{array}{|c|c|c|c|}\hline
+ B_1&B_2&&\\\hline B_3&&B_4&B_5\\\hline &&B_6&B_7\\\hline &&B_8&\\\hline
+\end{array}
+\]
+\opts{1}{2}{3}{4}{5}
+\q{2} 正方体的棱长为 $12\,\mathrm{cm}$。蚂蚁按箭头由 $A$ 爬到 $B$。求总路程，单位为厘米。
+\begin{center}
+\begin{tikzpicture}[scale=.7,>=stealth]
+\draw (0,0) rectangle (2,2); \draw (0,2)--(1.2,3.2)--(3.2,3.2)--(3.2,1.2)--(2,0) (2,2)--(3.2,3.2);
+\draw[thick,->] (0,2) node[left]{$A$}--(0,0);
+\draw[thick,->] (0,0)--(1.35,0);
+\draw[thick,->] (1.35,0)--(1.35,2);
+\draw[thick,->] (1.35,2)--(2,2);
+\draw[thick,->] (2,2)--(3.2,3.2);
+\draw[thick,->] (3.2,3.2)--(3.2,1.2) node[right]{$B$};
+\end{tikzpicture}
+\end{center}
+\opts{48}{54}{60}{64}{72}
+\q{3} 图中有 $x$ 个三角形、$y$ 个正方形。求 $x+y$。
+\begin{center}
+\begin{tikzpicture}[scale=.55]
+\draw (0,0)--(4,0)--(0,4)--cycle;
+\foreach \k in {1,2,3}{\draw (0,\k)--({4-\k},\k) (\k,0)--(\k,{4-\k});}
+\end{tikzpicture}
+\end{center}
+\opts{17}{16}{15}{14}{13}
+\q{4} 求 $2^{\left(0^{(2^5)}\right)}+\left((2^0)^2\right)^5$。
+\opts{0}{1}{2}{3}{4}
+\needspace{11\baselineskip}
+\q{5} 房间平面图如下，各相邻墙面互相垂直。求房间面积。
+\begin{center}
+\begin{tikzpicture}[scale=.73]
+\draw (0,0)--node[below]{$a$}(1,0)--node[left]{$a$}(1,1)--node[above]{$a$}(2,1)--(2,0)--node[below]{$a$}(3,0)--(3,3)--(2,3)--node[left]{$a$}(2,2)--(0,2)--node[left]{$b$}cycle;
+\end{tikzpicture}
+\end{center}
+\opts{2ab+a(b-a)}{3a(a+b)+a^2}{3a(b-a)+a^2}{3a(a+b)-a^2}{3ab}
+\q{6} 一群鸟每根杆停一只时，多出一只鸟。每根杆停两只时，恰有一根空杆。共有几根杆？
+\opts{1}{2}{3}{4}{5}
+\q{7} 一个 $5\times5\times5$ 正方体由黑白单位小立方体拼成，共面相邻的两块颜色不同，八个角上的小立方体全为黑色。白色小立方体有多少块？
+\opts{61}{62}{63}{64}{65}
+\q{8} 在 $2025$ 颗玻璃珠中，蓝色占 $2/5$，红色占 $1/5$，绿色占 $1/15$。其余颜色的珠子有多少颗？
+\opts{675}{750}{810}{945}{1080}
+\q{9} 圆内有两条互相垂直的直径。以圆心为一个顶点、直径为邻边作如下矩形，右下顶点在圆上。图示斜线段长 $5\,\mathrm{cm}$、矩形下边长 $4\,\mathrm{cm}$。求圆的直径，单位为厘米。
+\begin{center}
+\begin{tikzpicture}[scale=.43]
+\draw (0,0) circle (5); \draw (-5,0)--(5,0) (0,-5)--(0,5);
+\draw (0,0)--(4,0)--(4,-3)--node[below]{$4\,\mathrm{cm}$}(0,-3)--cycle (0,-3)--node[above,sloped]{$5\,\mathrm{cm}$}(4,0);
+\end{tikzpicture}
+\end{center}
+\opts{18}{12}{10}{12.5}{14}
+\q{10} 一群朋友平摊旅行费。每人交 $1400$ 元还差 $400$ 元，每人交 $1600$ 元则多 $600$ 元。恰好付清时，每人交多少元？
+\opts{1420}{1440}{1460}{1480}{1520}
+\q{11} 每三分钟吹好 $8$ 个气球，每吹好的第十个气球会立即爆掉。两小时后有多少个充好气并且完好的气球？
+\opts{320}{288}{216}{240}{160}
+\q{12} 订购的长方体积木尺寸为 $10\times12\times14$，实物尺寸为 $12\times14\times16$，尺寸单位均为厘米。体积增加了百分之几？
+\opts{20\%}{30\%}{40\%}{50\%}{60\%}
+\needspace{8\baselineskip}
+\q{13} 下表为乘法表，左栏数乘顶栏数得到交叉格，如 $6\times7=42$。哪两个字母表示相同的数？
+\[
+\begin{array}{c|rrrr}
+\times&&&&7\\\hline
+ &J&K&L&56\\ &M&36&8&N\\ &O&27&6&P\\6&18&R&S&42
+\end{array}
+\]
+\opts{L,M}{M,S}{R,P}{O,N}{L,S}
+\q{14} 如图，正五边形和等边三角形的底边共线，求标出的钝角 $x$。
+\begin{center}
+\begin{tikzpicture}[scale=.88]
+\coordinate (A) at (0,0); \coordinate (B) at (1.65,0);
+\coordinate (C) at ($(B)+(72:1.65)$); \coordinate (D) at ($(C)+(144:1.65)$);
+\coordinate (E) at ($(D)+(216:1.65)$);
+\draw (A)--(B)--(C)--(D)--(E)--cycle;
+\coordinate (T) at (-1.04,0); \coordinate (U) at (.825,{1.865*sqrt(3)});
+\draw (T)--(2.69,0)--(U)--cycle;
+\coordinate (I) at (intersection of A--E and T--U);
+\draw (I)++(-72:.43) arc[start angle=-72,end angle=60,radius=.43];
+\node at ($(I)+(.66,-.06)$) {$x$};
+\end{tikzpicture}
+\end{center}
+\opts{108^\circ}{120^\circ}{132^\circ}{136^\circ}{140^\circ}
+\q{15} 一只毛毛虫从家出发，从上午 9 时走到下午 4 时。第 $k$ 小时沿直线走 $k$ 米，每到整点转向左或向右 $90^\circ$。它到家的最短直线距离可以是多少米？
+\opts{0}{1}{1.5}{2.5}{3.5}
+\q{16} 两人的生日同月同日，出生年份相差 $m$ 年。去年年长者的年龄是另一人的五倍，今年是另一人年龄的平方。求 $m$。
+\opts{3}{5}{9}{12}{15}
+\q{17} 图中五个三角形共顶点，十条射线两两方向相反。十个以点标出的、位于外侧顶点的内角之和等于多少？
+\begin{center}
+\begin{tikzpicture}[scale=.66]
+\foreach \a/\b in {0/30,55/95,140/180,210/235,275/320}{
+\draw (0,0)--(\a:1.85)--(\b:1.85)--cycle;
+\pgfmathsetmacro\t{(\a+\b)/2}
+\foreach \c in {\a,\b}{\fill ({.87*\c+.13*\t}:1.66) circle (1.25pt);}
+}
+\end{tikzpicture}
+\end{center}
+\opts{300^\circ}{360^\circ}{480^\circ}{600^\circ}{720^\circ}
+\q{18} 盒中有红、蓝、白珠共 $60$ 颗。把红珠全换成蓝珠，蓝珠变为白珠的两倍；把原盒中的白珠全换成蓝珠，蓝珠变为红珠的三倍。原有蓝珠多少颗？
+\opts{10}{15}{20}{25}{30}
+\needspace{9\baselineskip}
+\q{19} 矩形 $ABEF$ 的边 $FE$ 上有点 $C$，$FC=6\,\mathrm{cm}$，$CE=2\,\mathrm{cm}$，且 $\angle ACF=\angle CBE$。求 $\triangle ABC$ 的面积，单位为平方厘米。
+\begin{center}
+\begin{tikzpicture}[scale=.66]
+\draw (0,0)node[below left]{$A$}--(4,0)node[below right]{$B$}--(4,1.732)node[above right]{$E$}--(0,1.732)node[above left]{$F$}--cycle;
+\fill[gray!22] (0,0)--(3,1.732)--(4,0)--cycle;
+\draw (0,0)--(3,1.732)node[above]{$C$}--(4,0);
+\end{tikzpicture}
+\end{center}
+\opts{12}{8\sqrt3}{8\sqrt2}{16}{24}
+\q{20} 两瓶等体积的混合液中，水和果汁的体积比分别为 $2:1$ 和 $4:1$。两瓶倒在一起后，水与果汁的体积比是多少？
+\opts{3:1}{6:1}{11:4}{5:1}{8:1}
+\needspace{9\baselineskip}
+\q{21} 在凸四边形 $ABCD$ 中，$BD$ 平分 $\angle ABC$，$AC=BC$，$\angle BDC=80^\circ$，$\angle ACB=20^\circ$。求 $\angle BAD$。
+\begin{center}
+\begin{tikzpicture}[scale=.66]
+\coordinate (B) at (0,0); \coordinate (C) at (3.4,0);
+\coordinate (a) at (80:1); \coordinate (d) at (40:1);
+\coordinate (u) at ($(C)+(160:1)$); \coordinate (v) at ($(C)+(120:1)$);
+\coordinate (A) at (intersection of B--a and C--u);
+\coordinate (D) at (intersection of B--d and C--v);
+\draw (A)node[above left]{$A$}--(B)node[below left]{$B$}--(C)node[below right]{$C$}--(D)node[above right]{$D$}--cycle (A)--(C) (B)--(D);
+\end{tikzpicture}
+\end{center}
+\opts{90^\circ}{100^\circ}{110^\circ}{120^\circ}{135^\circ}
+\q{22} 一辆车以 $90\,\mathrm{km/h}$ 匀速行驶。21:00 时累计行程为 $116\,\mathrm{km}$。之后的某时刻，行程千米数与 24 小时制四位时刻的前三个数字组成的整数相同。求该时刻。
+\opts{21{:}30}{21{:}50}{22{:}00}{22{:}10}{22{:}30}
+\q{23} 下列哪个数可以写成五个连续整数的和？
+\opts{2025}{2024}{2023}{2022}{2021}
+\q{24} 从家到海滩，若比计划快 $5\,\mathrm{km/h}$，会早到 $5$ 小时；若比计划快 $10\,\mathrm{km/h}$，会早到 $8$ 小时。计划速度是多少千米每小时？
+\opts{10}{15}{20}{25}{30}
+\q{25} 对正整数 $n$，记 $n!=1\cdot2\cdots n$。求 $20!-15!$ 的百位数字。
+\opts{0}{1}{2}{4}{5}
+
+\clearpage
+\section*{解答}
+\ans{1}{A} 第二行与第三列各多一只，第四行与第二列各少一只。将 $B_4$ 移到第四行第二列即可。初始分布不合要求，故至少移动一只。
+\ans{2}{C} 图中三段竖向各长 $12$，前面的两段横向合为一条棱长，向后的一段亦为一条棱长。总长 $5\times12=60\,\mathrm{cm}$。原卷开头概称沿棱，路径中段实际画在前表面，按箭头轨迹计算。
+\ans{3}{A} 三角形必须以斜边为一边，四种直角边长分别给出 $4,3,2,1$ 个。正方形只能轴向放置，边长为 $1$ 的有 $6$ 个，边长为 $2$ 的有 $1$ 个，合计 $10+7=17$。
+\ans{4}{C} $2^5>0$，故 $2^{0^{(2^5)}}=2^0=1$；另一项也是 $1$。
+\ans{5}{E} 中间高 $b$ 的横向部分宽 $3a$。右上凸出与下方缺口均为 $a$ 为边长的正方形，面积抵消，得 $3ab$。
+\ans{6}{C} 设有 $p$ 根杆，鸟数同时为 $p+1$ 和 $2(p-1)$。解得 $p=3$。
+\ans{7}{B} 坐标取 $0,1,2,3,4$，白格对应三坐标之和为奇数。每维有两奇三偶，计数为 $3\cdot2\cdot3^2+2^3=62$。
+\ans{8}{A} 其余占 $1-2/5-1/5-1/15=1/3$，共有 $675$ 颗。
+\ans{9}{C} 图示斜线是矩形的一条对角线；另一条连接圆心和圆上的右下顶点，因此半径为 $5\,\mathrm{cm}$。
+\ans{10}{D} 每人多交 $200$ 元，全体多交 $1000$ 元，因此有五人。每人在 $1400$ 元基础上补 $400/5=80$ 元。
+\ans{11}{B} 两小时有 $40$ 个三分钟，吹好 $320$ 个，其中 $32$ 个爆掉，剩 $288$ 个。
+\ans{12}{E} 新旧体积比为 $(12\cdot14\cdot16)/(10\cdot12\cdot14)=1.6$，增加 $60\%$。
+\ans{13}{B} 按官方题解采用正整数表头。第二个数据行的行头记为 $u$，它同时整除 $36$ 和 $8$，故 $u\mid4$。第三个数据行的行头为 $3u/4$，故 $4\mid u$。于是 $u=4$，第一、第三数据列的列头为 $3,2$，所以 $M=S=12$。
+\par\textbf{题面说明。} 原卷未写明表头为正整数。若允许非整数，行头可取 $8,2,1.5,6$，列头相应为 $3,18,4,7$。所有已知乘积均相符，但五个选项都不成立。
+\ans{14}{C} 等边三角形左边与水平线夹 $60^\circ$，五边形左下侧边从交点朝底边的方向与水平向右夹顺时针 $72^\circ$。标出的钝角为 $60^\circ+72^\circ=132^\circ$。
+\ans{15}{A} 要使横向位移为零，取东、西符号使 $1+7=3+5$；纵向取 $2+4=6$。可走东、南、西、南、西、北、东，恰好回家。
+\ans{16}{D} 设年幼者今年 $b$ 岁，则 $b+m-1=5(b-1)$ 且 $b+m=b^2$，所以 $(b-1)(b-4)=0$。因 $m>0$，取 $b=4$，得 $m=12$。
+\ans{17}{E} 五个共顶点的三角形在中心占据交替的五个角，它们与其余五个角一一互为对顶角，故和为 $180^\circ$。十个所求角之和是 $5\times180^\circ-180^\circ=720^\circ$。
+\ans{18}{D} 设红、蓝、白分别为 $r,b,w$。$60=r+b+w=3w=4r$，从而 $w=20,r=15,b=25$。
+\ans{19}{B} 设高为 $h$。由两个直角三角形的相等锐角得 $h/6=2/h$，于是 $h=2\sqrt3$。三角形面积为 $\frac12\cdot8\cdot2\sqrt3=8\sqrt3\,\mathrm{cm}^2$。
+\ans{20}{C} 每瓶取 $15$ 个体积单位，则水为 $10+12=22$，果汁为 $5+3=8$，比为 $11:4$。
+\ans{21}{D} 由等腰三角形得 $\angle BAC=\angle ABC=80^\circ$，故 $\angle DBC=40^\circ$。又 $\angle BAC=\angle BDC$，凸四边形 $ABCD$ 共圆。在 $\triangle BCD$ 中得 $\angle BCD=60^\circ$，故 $\angle BAD=120^\circ$。
+\ans{22}{D} 距 21:00 过 $t$ 分钟时，累计里程为 $116+1.5t$。五个备选时刻的里程依次为 $161$、$191$、$206$、$221$、$251$，而时刻前三位依次为 $213$、$215$、$220$、$221$、$223$。仅 22:10 匹配。
+\ans{23}{A} 五个连续整数的和是中间数的五倍。只有 $2025$ 是 $5$ 的倍数，且对应的中间数是 $405$。
+\ans{24}{B} 设计划用时 $T$、速度 $v$。由 $vT=(v+5)(T-5)=(v+10)(T-8)$ 得 $T=v+5$ 及 $10T=8v+80$，所以 $v=15$。
+\ans{25}{A} $15!$ 至少各含三个因子 $2$ 和 $5$，所以 $15!$ 与 $20!$ 均是 $1000$ 的倍数。差的百位为 $0$。
+
+\end{document}
+% === JM-SMO-G9-11-R1-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\opts}[5]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\quad (E) $#5$\par}
+\newcommand{\ans}[2]{\q{#1}\textbf{(#2)}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\q{#1}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 牙买加高年级数学奥林匹克 · 第一轮}\par\medskip
+{\small 9–11 年级\quad 2026-02-14\quad 25 题}
+\end{center}
+\href{https://www.mona.uwi.edu/mathematics/sites/default/files/mathematics/srjmo2025roundoneg9g10g11questions.pdf}{官方原卷}\quad\href{https://www.mona.uwi.edu/mathematics/sites/default/files/mathematics/srjmo2025roundoneg9g10g11solutions.pdf}{官方题解}\quad\href{https://www.mona.uwi.edu/mathematics/olympiad-resource-centre}{主办方档案}
+
+\section*{题面}
+\q{1} 求 $\dfrac{1013^2+2026^2+3039^2}{2026}$。
+\opts{7091}{6078}{4052}{3039}{2026}
+\q{2} 求 $1+\dfrac{1}{1+\dfrac{1}{1+\frac12}}$。
+\opts{2}{3}{4}{\frac85}{\frac43}
+\q{3} 一个长方体底面长 $8$、宽 $6$，高 $3$。从底部中央挖去半圆柱，开口如图，圆柱轴与底面的长为 $6$ 的边平行。挖去的体积为原长方体体积的 $15\%$，求半圆柱的直径。
+\begin{center}
+\begin{tikzpicture}[scale=.44]
+\draw (0,0)--(2.5,0) arc[start angle=180,end angle=0,radius=1.5]--(8,0)--(8,3)--(0,3)--cycle;
+\draw (0,3)--node[above left]{$6$}(3.5,5.5)--node[above]{$8$}(11.5,5.5)--(8,3) (8,0)--(11.5,2.5)--(11.5,5.5);
+\node[left] at (0,1.5) {$3$};
+\end{tikzpicture}
+\end{center}
+\opts{\frac{12}{\sqrt{5\pi}}}{\frac6{\pi\sqrt5}}{\frac3{\sqrt{5\pi}}}{\frac{24}{\sqrt{5\pi}}}{\frac{24}{\pi\sqrt5}}
+\q{4} 有多少个整数等于其平方？
+\opts{0}{1}{2}{3}{4}
+\q{5} 货车上午 9 时离站，客车上午 11 时从同站同向出发，速度分别为 $54$ 和 $72\,\mathrm{km/h}$。客车在距车站多少千米处追上货车？
+\opts{156}{283}{432}{516}{371}
+\q{6} 将一笔钱分给四人。前两人以 $4:3$ 分掉总额的一半，第三人所得是第二人的两倍，第四人所得为 $500$ 元。求总额。
+\opts{7000}{7500}{6500}{3500}{5500}
+\q{7} 黑板开始写有 $23$。每过一分钟，将当前数替换为其各位数字的乘积再乘以 $12$。过一小时黑板上的数为 $x$，下列哪项成立？
+\opts{x<10}{10<x<100}{100<x<1000}{1000<x<10000}{x>10000}
+\q{8} 三名学生的平均成绩等于班级平均分。第一人低于班级平均分 $3$ 分，第二人高于平均分 $5$ 分，第三人得 $67$ 分。第二人得多少分？
+\opts{71}{72}{73}{74}{75}
+\q{9} 十一个连续整数的和是 $154$。其中最大的是多少？
+\opts{15}{16}{18}{19}{20}
+\q{10} 徒步者先走 $1\,\mathrm{km}$，再走当时剩余路程的一半，到达休息站。休息站到终点的距离等于全程的三分之一再加 $1\,\mathrm{km}$。求全程千米数。
+\opts{4}{9}{8}{11}{5}
+\q{11} 有多少个周长为 $13$、三边长度为互不相等的正整数的三角形？边长组相同的三角形按同一种计。
+\opts{2}{3}{4}{5}{6}
+\q{12} 一个等腰三角形有两条边分别长 $22\,\mathrm{cm}$ 和 $61\,\mathrm{cm}$。求面积，单位为平方厘米。
+\opts{620}{638}{649}{652}{660}
+\q{13} 两个半径为 $2$ 的圆外切，圆心为 $A,B$。点 $P$ 满足 $PA=PB$ 且 $PA\perp PB$。求三角形 $PAB$ 中位于两圆外部的区域面积。
+\begin{center}
+\begin{tikzpicture}[scale=.58]
+\fill[gray!25] (-2,0)--(0,2)--(2,0)--cycle;
+\fill[white] (-2,0) circle (2) (2,0) circle (2);
+\draw (-2,0) circle (2) (2,0) circle (2);
+\draw (-2,0) node[below left]{$A$}--(0,2) node[above]{$P$}--(2,0) node[below right]{$B$}--cycle;
+\end{tikzpicture}
+\end{center}
+\opts{24-4\pi}{8-\pi}{6-\pi}{4\sqrt2-\pi}{4-\pi}
+\q{14} 笔有八种颜色，每包十支。至少买几包才能保证有 $12$ 支笔颜色相同？
+\opts{6}{7}{8}{9}{10}
+\q{15} 甲乙合做一份工作需要 $2$ 天，乙丙合做需要 $4$ 天，甲丙合做需要 $2.4$ 天。三人各自效率固定，甲独做需要几天？
+\opts{1}{2.8}{3}{3.2}{3.5}
+\q{16} 整数 $a,b,c$ 满足 $1\le a\le b\le c$ 和 $abc=1\,000\,000$。求 $b$ 的最大值。
+\opts{1000}{250}{500}{100}{2000}
+\needspace{9\baselineskip}
+\q{17} 在正方形 $ABCD$ 内作以 $BC$ 为边的等边三角形 $EBC$。求 $\angle AED$。
+\begin{center}
+\begin{tikzpicture}[scale=.66]
+\draw (0,2.4)node[above left]{$A$}--(2.4,2.4)node[above right]{$B$}--(2.4,0)node[below right]{$C$}--(0,0)node[below left]{$D$}--cycle;
+\draw (2.4,2.4)--({2.4-1.2*sqrt(3)},1.2)node[right]{$E$}--(2.4,0);
+\end{tikzpicture}
+\end{center}
+\opts{90^\circ}{120^\circ}{135^\circ}{150^\circ}{\text{其余各项均不对}}
+\q{18} 一只山羊相当于一只狗和一只绵羊的价格；一只山羊加一只狗相当于一只猪；两只猪相当于三只绵羊。一只山羊相当于几只狗？
+\opts{2}{3}{5}{6}{9}
+\q{19} $d$ 只狗重 $k$ 千克，$e$ 头象和 $m$ 只狗等重。在同一物种内每只取等重，求一头象的千克数。
+\opts{dkem}{\frac{dk}{em}}{\frac{ke}{dm}}{\frac{km}{de}}{\frac{dm}{ke}}
+\q{20} $a,b,c$ 为整数。下列哪个数不能是 $(a-b)^2+(b-c)^2+(c-a)^2$ 的值？
+\opts{0}{1}{2}{6}{8}
+\q{21} 混合物甲中面粉和糖的体积比为 $5:1$，混合物乙中为 $8:1$。乙的体积是甲的三倍。将两者混合后，面粉和糖的体积比是多少？
+\opts{6:1}{7:1}{47:7}{13:2}{29:4}
+\q{22} 小于 $100$ 的正整数中，能被 $3$ 或 $7$ 整除的有多少个？同时被二者整除的数计一次。
+\opts{39}{40}{43}{45}{47}
+\q{23} 求 $7^{2026}$ 的个位数字。
+\opts{1}{3}{5}{7}{9}
+\needspace{9\baselineskip}
+\q{24} 两个半径为 $r$ 的圆交于 $A,B$，每个圆都通过另一个圆的圆心。求 $AB$。
+\begin{center}
+\begin{tikzpicture}[scale=.66]
+\draw (-.65,0) circle (1.3) (.65,0) circle (1.3);
+\node[above] at (0,{.65*sqrt(3)}) {$A$};
+\node[below] at (0,{-.65*sqrt(3)}) {$B$};
+\end{tikzpicture}
+\end{center}
+\opts{r}{r\sqrt3}{r\sqrt2}{2r}{\frac{r\sqrt3}{2}}
+\q{25} 从边长为 $x$ 的正方形切去四角，留下一个正八边形。求正八边形的边长。
+\opts{\frac{\sqrt2}{2}x}{(2\sqrt2+2)x}{\frac{x}{\sqrt2-1}}{(\sqrt2+1)x}{(\sqrt2-1)x}
+
+\clearpage
+\section*{解答}
+\ans{1}{A} 设 $k=1013$，则分子为 $(1+4+9)k^2$，分母为 $2k$，结果为 $7k=7091$。
+\ans{2}{D} 从里往外计算，$1+\frac12=\frac32$，再得 $1+\frac23=\frac53$，最终为 $1+\frac35=\frac85$。
+\ans{3}{A} 设半圆柱半径为 $r$，则 $6\pi r^2/2=0.15\cdot6\cdot8\cdot3$，故 $r^2=36/(5\pi)$，直径为 $12/\sqrt{5\pi}$。
+\ans{4}{C} $x^2=x$ 等价于 $x(x-1)=0$，恰有 $0,1$ 两解。
+\ans{5}{C} 货车先行 $108\,\mathrm{km}$，客车每小时追近 $18\,\mathrm{km}$，故需 $6$ 小时，走 $432\,\mathrm{km}$。
+\ans{6}{A} 设总额 $T$，第二人分得 $3T/14$，第三人分得 $3T/7$，第四人分得 $T/2-3T/7=T/14$。于是 $T=7000$。
+\ans{7}{A} 数列依次出现 $23,72,168,576,2520,0$，此后恒为 $0$。
+\ans{8}{D} 设平均分是 $s$，则 $(s-3)+(s+5)+67=3s$，得 $s=69$，所求为 $74$。
+\ans{9}{D} 中间数为 $154/11=14$，最大数为 $14+5=19$。
+\ans{10}{B} 设全程 $D$ 千米，则休息站到终点为 $(D-1)/2=D/3+1$，故 $D=9$。
+\ans{11}{A} 设 $a<b<c$，三角形不等式给 $c\le6$。若 $c\le5$，总和至多 $3+4+5=12$，故 $c=6$。剩余两边和为 $7$，可取 $(2,5),(3,4)$，均满足三角形不等式。
+\ans{12}{E} $22+22<61$，所以底边为 $22$、腰为 $61$。半底长为 $11$，高是 $\sqrt{61^2-11^2}=60$，面积为 $660\,\mathrm{cm}^2$。
+\ans{13}{E} 斜边 $AB$ 长 $4$，等腰直角三角形的面积为 $4$。两圆各在三角形内占一个圆心角 $45^\circ$ 的扇形，总面积为 $\pi$，故阴影面积为 $4-\pi$。
+\ans{14}{D} 八包可以让八种颜色各有十支；九包共有 $90>8\cdot11$ 支，因此无论包内怎样配色，某种颜色至少有 $12$ 支。原卷未规定每包是否同色，所给反例及上界兼容两种常见规格。
+\ans{15}{C} 记日效率为 $a,b,c$，则 $2a=(a+b)+(a+c)-(b+c)=\tfrac12+\tfrac5{12}-\tfrac14=\tfrac23$，甲独做需 $3$ 天。
+\ans{16}{A} $b^2\le bc\le abc=10^6$，所以 $b\le1000$。$(1,1000,1000)$ 取得等号。
+\ans{17}{D} $AB=BE$ 且 $\angle ABE=30^\circ$，故 $\angle AEB=75^\circ$。同理 $\angle CED=75^\circ$。加上 $\angle BEC=60^\circ$，剩下的角为 $360^\circ-210^\circ=150^\circ$。
+\ans{18}{C} 令狗、山羊、绵羊、猪的价格为 $d,g,s,p$。由 $g=d+s$、$p=g+d$、$2p=3s$ 得 $s=4d$，故 $g=5d$。
+\ans{19}{D} 每只狗重 $k/d$ 千克，$m$ 只狗与 $e$ 头象共重 $km/d$ 千克，所以一头象重 $km/(de)$ 千克。
+\ans{20}{B} 模 $2$ 有 $x^2\equiv x$，故三项之和恒偶。取 $a=0$，当 $(b,c)$ 依次为 $(0,0)$、$(0,1)$、$(1,2)$、$(0,2)$ 时，得到其余四项。
+\ans{21}{B} 可设甲、乙总体积为 $6,18$，则面粉为 $5+16=21$，糖为 $1+2=3$，比为 $7:1$。
+\ans{22}{C} 用容斥原理计数，$\lfloor99/3\rfloor+\lfloor99/7\rfloor-\lfloor99/21\rfloor=33+14-4=43$。
+\ans{23}{E} $7$ 的正整数次幂的个位按 $7,9,3,1$ 循环，$2026\equiv2\pmod4$，故为 $9$。
+\ans{24}{B} 两圆心相距 $r$，连心线垂直平分公弦。由勾股定理，$AB=2\sqrt{r^2-(r/2)^2}=r\sqrt3$。
+\ans{25}{E} 各角切去等腰直角三角形，设其直角边为 $t$。八边形相邻的两类边长为 $x-2t$ 和 $\sqrt2t$。令二者相等，得边长 $\sqrt2x/(2+\sqrt2)=(\sqrt2-1)x$。
+
+\end{document}
+% === JM-SMO-G9-11-R2-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\opts}[5]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\quad (E) $#5$\par}
+\newcommand{\ans}[2]{\q{#1}\textbf{(#2)}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\q{#1}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 牙买加高年级数学奥林匹克 · 第二轮}\par\medskip
+{\small 9–11 年级\quad 2026-03-05\quad 15 题}
+\end{center}
+\href{https://www.mona.uwi.edu/mathematics/sites/default/files/mathematics/srjmo2025roundtwog9g10g11.pdf}{官方原卷}\quad\href{https://www.mona.uwi.edu/mathematics/sites/default/files/mathematics/srjmo2025roundtwog9g10g11solutions.pdf}{官方题解}\quad\href{https://www.mona.uwi.edu/mathematics/olympiad-resource-centre}{主办方档案}
+
+\section*{题面 · A 部分选择题}
+\q{A1} 下列哪个数不是完全平方数？
+\opts{1^{2024}}{2^{2025}}{3^{2026}}{4^{2027}}{5^{2028}}
+\q{A2} 某社区里，每一只狗对应三个人，每一头牛对应四只山羊，每个人对应三头猪。以下哪个数不可能是上述五类数量的总和？
+\opts{47}{66}{59}{61}{41}
+\q{A3} 如图有三对互相平行的线段。图中共有多少个三角形？
+\begin{center}
+\begin{tikzpicture}[scale=.75]
+\coordinate (A) at (0,2.65); \coordinate (B) at (0,0); \coordinate (C) at (4.6,0);
+\coordinate (D) at (0,1.8); \coordinate (E) at ({4.6*1.8/2.65},0);
+\coordinate (F) at (0,.9); \coordinate (K) at (.9,0);
+\coordinate (F1) at (1,.9); \coordinate (K1) at (.9,1);
+\coordinate (G) at (intersection of A--C and F--F1);
+\coordinate (H) at (intersection of A--C and K--K1);
+\draw (A)--(B)--(C)--cycle (D)--(E) (F)--(G) (K)--(H);
+\end{tikzpicture}
+\end{center}
+\opts{4}{5}{6}{7}{8}
+\q{A4} 求乘积
+\[
+\frac{1\cdot3}{2^2}\cdot\frac{2\cdot4}{3^2}\cdot\frac{3\cdot5}{4^2}\cdots
+\frac{97\cdot99}{98^2}\cdot\frac{98\cdot100}{99^2}.
+\]
+\opts{\frac12}{50}{\frac{9800}{9801}}{\frac{100}{99}}{\frac{50}{99}}
+\q{A5} 四点 $P,Q,R,S$ 依次在一条直线上。已知 $PR=6\,\mathrm{cm}$，$QS=4\,\mathrm{cm}$，点 $R$ 到 $S$ 比到 $Q$ 近 $1\,\mathrm{cm}$。求 $PS$，单位为厘米。
+\opts{7}{7.5}{8}{8.5}{9}
+\q{A6} 狐狸和鸡参加 $5\,\mathrm{km}$ 直线赛跑，狐狸的速度为鸡的五倍。鸡沿赛道跑，狐狸起初却沿与赛道垂直的方向跑，发现后立即转向直奔终点。两者同时抵达终点。求狐狸转向处到终点的距离，单位为千米。
+\opts{11}{12}{13}{14}{15}
+\needspace{9\baselineskip}
+\q{A7} 两同心圆中，大圆的弦 $ST$ 与小圆相切，$ST=36\,\mathrm{cm}$。求两圆之间圆环的面积，单位为平方厘米。
+\begin{center}
+\begin{tikzpicture}[scale=.66]
+\fill[gray!25,even odd rule] (0,0) circle (1.6) (0,0) circle (.8);
+\draw (0,0) circle (1.6) (0,0) circle (.8);
+\draw (.8,{.8*sqrt(3)})node[above right]{$S$}--(.8,{-.8*sqrt(3)})node[below right]{$T$};
+\end{tikzpicture}
+\end{center}
+\opts{324\pi}{81\pi}{1296\pi}{162\pi}{\text{条件不足}}
+\q{A8} 一个两位数 $m$ 的二分之一比其三分之一大，差恰等于 $m$ 的两位数字之和。求两位数字之和。
+\opts{4}{6}{9}{12}{15}
+\q{A9} 实数 $x,y$ 满足 $x^2+y^2=10x-6y-34$。求 $x+y$。
+\opts{1}{2}{3}{6}{8}
+\q{A10} 银行卡密码由四个数字组成，数字可重复，也可用 $0$ 开头。若禁止前三位依次为 $1,1,9$，则共有多少种密码？
+\opts{30}{7290}{9000}{9990}{9999}
+
+\section*{题面 · B 部分解答题}
+\q{B1} 把从 $1$ 到 $2026$ 的正整数按顺序连写成 $123456789101112\cdots20252026$。从左向右数，第 $2026$ 位是什么数字？
+\q{B2} 如图，$PQRS$ 和 $JKLM$ 为正方形，$J,K,L,M$ 依次为沿 $P\to Q\to R\to S\to P$ 各边前进三分之一处的点。求两正方形 $JKLM$ 与 $PQRS$ 的面积之比。
+\begin{center}
+\begin{tikzpicture}[scale=.67]
+\draw (0,0)node[below left]{$P$}--(3,0)node[below right]{$Q$}--(3,3)node[above right]{$R$}--(0,3)node[above left]{$S$}--cycle;
+\draw (1,0)node[below]{$J$}--(3,1)node[right]{$K$}--(2,3)node[above]{$L$}--(0,2)node[left]{$M$}--cycle;
+\end{tikzpicture}
+\end{center}
+\q{B3} 用单位正方形瓷砖从房间中央往外铺。第一天铺中央一块；第二天添一圈，得到 $3\times3$ 方形；第三天再添一圈，得到 $5\times5$ 方形。以后每天按同样规则向外铺一圈。第 $21$ 天新铺多少块？
+\par\textbf{题面勘误。} 原卷误把第四天也写成 $5\times5$，与每日添一圈的规律冲突。依官方题解采用第四天铺成 $7\times7$ 的解释。
+\q{B4} $a,b,c,d$ 是十进制数字，以 $\overline{ab}$ 等表示两位数。若 $\overline{ab}+\overline{cd}=97$，求
+\[
+\overline{ad}+\overline{cd}+\overline{ab}+\overline{cb}.
+\]
+\needspace{10\baselineskip}
+\q{B5} 两同心圆半径比为 $1:3$。$AC$ 为大圆直径，$B$ 在大圆上，弦 $BC$ 与小圆相切。已知 $AB=12\,\mathrm{cm}$，求大圆半径。
+\begin{center}
+\begin{tikzpicture}[scale=.66]
+\draw (0,0) circle (1.7) (0,0) circle ({1.7/3});
+\draw (-1.7,0)node[below left]{$A$}--(1.7,0)node[below right]{$C$}--({-1.7*7/9},{1.7*4*sqrt(2)/9})node[above left]{$B$}--cycle;
+\end{tikzpicture}
+\end{center}
+\par\textbf{原题提示。} $\angle ABC=90^\circ$，圆心到切点的连线垂直于切线 $BC$。
+
+\section*{解答 · A 部分}
+\ans{A1}{B} $2^{2025}$ 的质因数 $2$ 的指数为奇数。其余依次可写成 $1^2,(3^{1013})^2,(2^{2027})^2,(5^{1014})^2$。
+\ans{A2}{A} 设狗有 $d$ 只、牛有 $c$ 头，则总数为 $13d+5c$。若等于 $47$，模 $5$ 得 $d\equiv4\pmod5$，而 $13\cdot4>47$。其余四项 $66,59,61,41$ 分别由 $(d,c)=(2,8),(3,4),(2,7),(2,3)$ 得到。
+\ans{A3}{E} 每个三角形需从两个竖向、两个横向、两个斜向线段中各取一条。图中每种选取的三对交点都在所选线段上且互异，故共有 $2^3=8$ 个。
+\ans{A4}{E} 从 $k=2$ 到 $99$，每项分解为 $(k-1)/k$ 与 $(k+1)/k$。前一列连乘为 $1/99$，后一列为 $100/2$，积为 $50/99$。
+\ans{A5}{B} $QR+RS=4$、$QR-RS=1$，解得 $RS=1.5$，故 $PS=6+1.5=7.5\,\mathrm{cm}$。
+\ans{A6}{C} 狐狸共跑 $25\,\mathrm{km}$。若去程偏离 $x$、转向后跑 $y$，则 $x+y=25$ 且 $y^2-x^2=5^2$。得 $y-x=1$，故 $y=13\,\mathrm{km}$。
+\ans{A7}{A} 切点是弦中点。以 $R,r$ 表示外、内半径，由直角三角形得 $R^2-r^2=18^2$，所求面积为 $324\pi\,\mathrm{cm}^2$。
+\ans{A8}{C} 设十位、个位是 $a,b$。由 $(10a+b)/6=a+b$ 得 $4a=5b$，唯一数位解为 $(5,4)$，和为 $9$。
+\ans{A9}{B} 配方得 $(x-5)^2+(y+3)^2=0$，所以 $x=5,y=-3$，和为 $2$。
+\ans{A10}{D} 四位共有 $10^4$ 种，被禁情形只余末位任选，故有 $10$ 种。相减为 $9990$。
+
+\section*{解答 · B 部分}
+\sol{B1} 一位数和两位数共占 $9+90\cdot2=189$ 位。余下 $1837=3\cdot612+1$，即第 $613$ 个三位数的首位。这个三位数为 $100+612=712$，首位是 $7$。
+\sol{B2} 令大正方形边长为 $3a$。在直角三角形 $SML$ 中，$SM=a$、$SL=2a$，故 $ML^2=5a^2$。两正方形面积比为 $5a^2:9a^2=5:9$。
+\sol{B3} 第 $k$ 天铺完后为边长 $2k-1$ 的正方形。当天新增 $(2k-1)^2-(2k-3)^2=8(k-1)$ 块。代入 $k=21$ 得 $160$。
+\sol{B4} 四项中数位 $a,c$ 各作为十位出现两次，$b,d$ 各作为个位出现两次，故结果为 $2[10(a+c)+b+d]=2\cdot97=194$。官方题解首行将 $97$ 误排为 $79$，原卷和题解末行均为 $97$。
+\sol{B5} 设圆心为 $O$、切点为 $E$。直角三角形 $OEC$ 和 $ABC$ 有共同的 $C$ 处锐角，故 $OE/AB=OC/AC=1/2$。于是 $OE=6\,\mathrm{cm}$，大圆半径为 $3OE=18\,\mathrm{cm}$。
+
+\end{document}
+% === JM-SMO-G9-11-FINAL-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,intersections}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\opts}[5]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\quad (E) $#5$\par}
+\newcommand{\ans}[2]{\q{#1}\textbf{(#2)}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\q{#1}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 牙买加高年级数学奥林匹克 · 决赛}\par\medskip
+{\small 9–11 年级\quad 2025–2026 赛季\quad 10 题}
+\end{center}
+\href{https://www.mona.uwi.edu/mathematics/sites/default/files/mathematics/srjmo2025roundfinalg9g10g11.pdf}{官方原卷}\quad\href{https://www.mona.uwi.edu/mathematics/sites/default/files/mathematics/srjmo2025roundfinalg9g10g11solutions.pdf}{官方题解}\quad\href{https://www.mona.uwi.edu/mathematics/olympiad-resource-centre}{主办方档案}
+
+\section*{题面}
+原卷限时 $2$ 小时 $30$ 分钟，十题均需写出完整解答。
+\q{1} 求
+\[
+\frac{2026^2+2\cdot2026\cdot2024+2024^2}{2026^2-2024^2}.
+\]
+\q{2} 化简
+\[
+\frac{\displaystyle\prod_{k=2}^{2026}\left(1-\frac{1}{k^2}\right)}
+{\displaystyle\prod_{k=2}^{2026}\left(1-\frac{1}{k}\right)}.
+\]
+\q{3} 将前 $n$ 个正整数用十进制写出。若它们一共用去 $2025$ 个数字，求 $n$。
+\q{4} 如图，长方形中三个圆两两外切。左侧圆与左、上、下三边相切；右上圆与右、上两边相切，右下圆与右、下两边相切。长方形宽 $w=4$，长 $\ell>w$。说明 $\ell$ 可写成 $m+n\sqrt p$，并给出一组整数 $m,n,p$。
+\begin{center}
+\begin{tikzpicture}[scale=.67]
+\draw (0,0) rectangle ({3+2*sqrt(2)},4);
+\draw (2,2) circle (2) ({2+2*sqrt(2)},3) circle (1) ({2+2*sqrt(2)},1) circle (1);
+\end{tikzpicture}
+\end{center}
+\q{5} 从 $1,2,3,4,5$ 中取四个不同的数字排成四位数。求所有所得四位数的和。
+\q{6} $a,b$ 为整数，且 $23\mid(3a+2b)$。证明 $23\mid(17a+19b)$。
+\q{7} 由于 $3^6=729$，其末两位为 $29$。分别求下列三个数的末两位。
+\begin{enumerate}[label=(\alph*),nosep]
+\item $3^{10}$
+\item $3^{20}$
+\item $3^{2026}$
+\end{enumerate}
+\par\textbf{编号说明。} 原卷最后一问重复标为 (b)，此处顺序编为 (c)。
+\q{8} 地面是 $135\,\mathrm{cm}\times210\,\mathrm{cm}$ 的长方形。用相同大小的整块正方形瓷砖恰好铺满，砖间无缝隙且互不重叠。最少需要多少块？
+\q{9} 从左到右和从右到左读起来一样的数称为回文数。例如，$282$ 与 $53335$ 是回文数。五位回文数有多少个？
+\q{10} 实数数列 $\{a_n\}$ 满足 $a_1=1$，且对所有 $n\ge1$ 有
+\[
+a_{n+1}=\frac{a_n}{1+na_n}.
+\]
+求 $1/a_{2026}$。
+
+\section*{解答}
+\sol{1} 设 $u=2026,v=2024$。原式为 $(u+v)^2/[(u+v)(u-v)]=(u+v)/(u-v)=2025$。
+\sol{2} 每项以 $1-1/k$ 相除后剩下 $1+1/k=(k+1)/k$。连乘首尾相消得 $2027/2$。
+\sol{3} 一位、两位正整数共占 $189$ 个数字。$2025$ 介于写到 $99$ 与写到 $999$ 的总位数之间，因此末项为三位数，应有 $(2025-189)/3=612$ 个三位数，故 $n=711$。
+\sol{4} 左圆半径为 $2$。设右上、右下圆半径为 $u,v$。两者均与左圆外切。若长方形长为 $\ell$，以左下角为原点，左圆心为 $(2,2)$，右上圆心为 $(\ell-u,4-u)$，右下圆心为 $(\ell-v,v)$，因此
+\[
+(\ell-2-u)^2+(2-u)^2=(2+u)^2,
+\qquad
+(\ell-2-v)^2+(2-v)^2=(2+v)^2.
+\]
+由图示左右位置，两式分别给 $\ell-2=u+\sqrt{8u}=v+\sqrt{8v}$。右侧函数在正数上严格递增，故 $u=v$。右边两圆上下相切，因而 $4u=4$，得 $u=v=1$。此时两不同大小圆心的竖直差为 $1$，距离为 $3$，水平差为 $\sqrt{3^2-1^2}=2\sqrt2$。故 $\ell=2+2\sqrt2+1=3+2\sqrt2$，可取 $(m,n,p)=(3,2,2)$。
+\sol{5} 固定任一数位及该数位上的数字，其余三位有 $4\cdot3\cdot2=24$ 种排法。每一数位的数字贡献为 $24(1+2+3+4+5)=360$，乘位权之和得 $360\cdot1111=399960$。
+\sol{6} 恒等式 $17a+19b=23(a+b)-2(3a+2b)$ 的右边两项均为 $23$ 的倍数。
+\sol{7} 以下同余均以 $100$ 为模。$3^{10}\equiv29\cdot81\equiv49$，$3^{20}\equiv49^2\equiv1$，对应末两位为 $01$。因 $2026=20\cdot101+6$，有 $3^{2026}\equiv3^6\equiv29$。
+\sol{8} 地面的任一边由与其重合的整条砖边拼成，故砖边长 $s$ 满足 $135=ms$、$210=ns$，其中 $m,n$ 为正整数。于是 $m:n=9:14$，最小取 $m=9,n=14$，对应 $s=15\,\mathrm{cm}$。以此尺寸作 $9\times14$ 铺法即可，最少 $126$ 块。
+\sol{9} 五位回文数由前三位唯一决定。首位有 $9$ 种选择，第二、三位各有 $10$ 种，合计 $900$。
+\sol{10} 递推可见每个 $a_n>0$，故可取倒数，得 $1/a_{n+1}=1/a_n+n$。累加得到
+\[
+\frac1{a_{2026}}=1+\sum_{n=1}^{2025} n=1+\frac{2025\cdot2026}{2}=2051326.
+\]
 
 \end{document}
