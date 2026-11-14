@@ -3087,3 +3087,266 @@ P=(a/2,\sqrt3 a/2,h/2),\quad F'=(av,0,h).
 \]
 
 \end{document}
+% === RO-JBMO-TST-R1-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 2026 年罗马尼亚青少年数学国家队选拔}\par\smallskip
+第 1 场 · 德罗贝塔-塞维林堡\par
+{\small 2026-04-03\quad 240 分钟，每题 7 分}
+\end{center}
+\href{https://ssmr.ro/files/onm2026/faza_nationala/baraj1_juniori.pdf}{数学学会官方原卷}\quad \href{https://ssmr.ro/onm2026}{主办方档案}\par
+\section*{题面}
+\q{1}{1} 在直角三角形 $ABC$ 中，$\angle BAC=90^\circ$。取 $AC$ 内部一点 $D$ 和 $BD$ 内部一点 $E$，使 $\angle ABC=\angle ECD=\angle CED$。证明 $BE=2AD$。
+
+\q{2}{1} 设 $n$ 为正整数，$S$ 为由 $2n$ 个不同实数组成的集合，元素之和为零。证明可将 $S$ 分成各含 $n$ 个元素的两部分 $A,B$，使任取 $A$ 的排列 $a_1,\ldots,a_n$ 与 $B$ 的排列 $b_1,\ldots,b_n$，均有 $\sum_{i=1}^n a_i b_i<0$。
+
+\q{3}{1} 设 $n\ge5$。在 $n\times n$ 表格内填入 $n^2$ 个两两不同的自然数。要求任取若干个格子，若这些格子两两不同列也不同行，则所选数的算术平均数是自然数。求表中最大数的最小可能值。
+
+\q{4}{1} 设 $ABC$ 为不等边三角形，$D,M$ 分别在线段 $BC,AD$ 的内部。令 $\omega,\omega_1,\omega_2$ 分别为三角形 $ABC,BDM,CDM$ 的外接圆。$\omega$ 与 $\omega_1$ 再交于 $E\ne B$，$\omega$ 与 $\omega_2$ 再交于 $F\ne C$。直线 $AB,AC$ 分别再交 $\omega_1,\omega_2$ 于 $S,R$。直线 $EF$ 与 $\omega_1$ 再交于 $Q\ne E$，与 $\omega_2$ 再交于 $P\ne F$。证明 $P,Q,R,S$ 共圆。
+
+\q{5}{1} 若两个正整数 $a,b$ 各有相同数目的真因数，至少各有两个，并且这些真因数分别按 $a_1,\ldots,a_n$ 和 $b_1,\ldots,b_n$ 编号后满足
+\[
+a_1<b_1<a_2<b_2<\cdots<a_n<b_n,
+\]
+则称 $a,b$ 交错。这里的真因数依罗马尼亚原题的约定，不含 $1$ 和该数本身。
+\begin{enumerate}
+\item 举例说明存在交错的 $a,b$，各恰有 $2026$ 个正因数。
+\item 若 $a,b$ 交错，$a+b$ 与 $ab$ 有可能交错吗？
+\end{enumerate}
+
+\clearpage
+\Needspace{7\baselineskip}\section*{选题解答}
+\sol{1} 令 $\theta=\angle ABC$。由 $\angle ECD=\angle CED=\theta$ 得 $DE=DC$，且 $\angle EDC=180^\circ-2\theta$。因 $E$ 在线段 $BD$ 内，$D$ 在线段 $AC$ 内，故 $\angle BDA=2\theta$。在两个直角三角形中，
+\[
+BD-AD=BD(1-\cos 2\theta)=BD\sin 2\theta\,\tan\theta
+=AB\tan\theta=AC.
+\]
+于是 $BE=BD-DE=BD-DC=AD+AC-DC=2AD$。
+
+\sol{2} 令 $A$ 为最小的 $n$ 个数，$B$ 为最大的 $n$ 个数，并在两组之间取实数 $t$，使每个 $a<t<b$。任意配对均有 $\sum_i(a_i-t)(b_i-t)<0$。因所有元素之和为零，左边等于 $\sum_i a_i b_i+nt^2$，故所求和严格为负。
+
+\sol{3} 令 $L=\operatorname{lcm}(1,2,\ldots,n-1)$。对每个 $2\le k\le n-1$，同一行任意两格的数模 $k$ 同余：在另外 $k-1$ 行中选 $k-1$ 格，列各异且避开这两格所在的两列。分别加上原来两格之一，比较两个 $k$ 项和即可。对同一列同理。因此整表的数模 $L$ 同余。按原卷自然数可含 $0$ 的约定，最大数至少为 $L(n^2-1)$。
+\par
+用行列指标 $i,j=0,\ldots,n-1$，填入 $L(ni+j)$。选取少于 $n$ 项时，项数整除 $L$。选取 $n$ 项时，每行、每列恰取一项，和为 $Ln(n-1)(n+1)/2$。若 $n$ 为奇数，该和显然被 $n$ 整除。若 $n$ 为偶数，因 $2\mid L$，也被 $n$ 整除。故下界能取到。
+
+\end{document}
+% === RO-JBMO-TST-R2-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 2026 年罗马尼亚青少年数学国家队选拔}\par\smallskip
+第 2 场 · 布加勒斯特\par
+{\small 2026-05-02\quad 240 分钟，每题 7 分}
+\end{center}
+\href{https://ssmr.ro/files/onm2026/faza_nationala/baraj2_juniori.pdf}{数学学会官方原卷}\quad \href{https://ssmr.ro/onm2026}{主办方档案}\par
+\section*{题面}
+\q{1}{1} 设 $ABCD$ 为平行四边形，$\angle ABC<90^\circ$ 且 $AB<BC$。三角形 $ABC$ 的外接圆在 $E,F$ 两点的切线交于 $D$。若 $\angle EDA=\angle FDC$，求 $\angle ABC$。
+
+\q{2}{1} 求所有非素数的正整数 $n$，使对 $n$ 的每个正因数 $d$，$d+n/d$ 都是 $2$ 的自然数次幂。
+
+\q{3}{1} 对给定的正整数 $n$ 和实数 $a_1,\ldots,a_n$，令
+\[
+A_k=\max_{1\le j\le k}\frac{a_j+\cdots+a_k}{k-j+1}
+\qquad(1\le k\le n).
+\]
+证明 $\min(A_1,\ldots,A_n)\le (a_1+\cdots+a_n)/n$。
+
+\q{4}{1} 把整数 $1$ 至 $2026$ 按任意顺序排在圆周上，再按数字由小到大的次序着色。若某数的两个邻居都未着色，给它涂红色；若恰有一个邻居已着色，涂蓝色；若两个邻居均已着色，涂绿色。证明最终的蓝色数字个数是偶数。
+
+\q{5}{1} 点 $A$ 在以 $B$ 为圆心的圆 $\omega$ 上，另有以 $A$ 为圆心的圆 $\gamma$。对 $i=1,2,3$，圆 $\omega$ 的弦 $P_iQ_i$ 与 $\gamma$ 相切于 $S_i$，另一条弦 $P_iR_i$ 在 $M_i$ 处垂直于 $AB$。从 $Q_i$ 向 $\gamma$ 作另一条切线，切点为 $T_i$。设 $N_i=AQ_i\cap M_iT_i$。证明 $N_1,N_2,N_3$ 共线。
+
+\clearpage
+\Needspace{7\baselineskip}\section*{选题解答}
+\sol{2} 答案为 $1,15$，均直接满足条件。反过来，由 $d=1$ 得 $n=2^k-1$。设 $n>1$ 为合数，取其最小素因数 $p$，令 $e=n/p\ge p$。则 $p+e=2^j<n+1$，故 $j<k$，且 $j\ge3$。模 $2^j$ 有 $pe\equiv-1$、$e\equiv-p$，所以 $p^2\equiv1$。
+\par
+在 $p-1,p+1$ 中，恰有一个只含一个因子 $2$，所以另一个被 $2^{j-1}$ 整除。因 $3\le p\le2^{j-1}$，只能 $p=2^{j-1}-1$，于是 $e=2^{j-1}+1$。写 $h=j-1\ge2$。$2^h-1$ 为素数要求 $h$ 为素数。若 $h\ge3$，则 $h$ 为奇数，$3\mid 2^h+1$，与 $p$ 是最小素因数矛盾。因此 $h=2$、$n=15$。
+
+\sol{3} 令 $\mu=(a_1+\cdots+a_n)/n$，置 $S_0=0$，$S_k=\sum_{i=1}^k(a_i-\mu)$。有 $S_n=0$，故可在 $1,\ldots,n$ 中取到全部 $S_0,\ldots,S_n$ 的最小值，设取到于 $k$。于是 $S_k-S_{j-1}\le0$ 对每个 $1\le j\le k$ 成立，即每个以 $a_k$ 结尾的连续段平均值至多为 $\mu$，故 $A_k\le\mu$。
+
+\sol{4} 每条相邻边恰在其中较大的数着色时贡献一次“已有邻居”。记蓝、绿的个数为 $B,G$，则 $B+2G=2026$，所以 $B$ 为偶数。
+
+\end{document}
+% === RO-JBMO-TST-R3-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 2026 年罗马尼亚青少年数学国家队选拔}\par\smallskip
+第 3 场 · 布加勒斯特\par
+{\small 2026-05-03\quad 240 分钟，每题 7 分}
+\end{center}
+\href{https://ssmr.ro/files/onm2026/faza_nationala/baraj3_juniori.pdf}{数学学会官方原卷}\quad \href{https://ssmr.ro/onm2026}{主办方档案}\par
+\section*{题面}
+\q{1}{1} 设 $n\ge2$ 为整数。若 $\gcd(n,3)=1$，且 $d_1\cdots d_k+1$ 对每个 $1\le k\le s$ 都为素数，其中 $d_1<\cdots<d_s$ 是 $n$ 的全部真因数（不含 $1$ 和 $n$），则称 $n$ 为超素数。证明超素数 $n$ 满足 $n+1$ 为素数。
+
+\q{2}{1} 正方形 $ABCD$ 中，$\angle CDB$ 的平分线交 $AC$ 于 $M$。三角形 $DAM$ 的外接圆再交边 $DC$ 于 $E$、再交边 $AB$ 于 $F$。令 $P,Q,R$ 分别为三角形 $CEM,DAM,BFM$ 的外心。证明 $PQ=PR$。
+
+\q{3}{1} 设 $n\ge3$ 为整数，固定实数 $c$，且 $x_1,\ldots,x_n\in[0,1]$、$\sum_{i=1}^n x_i=c$。证明
+\[
+\sum_{i=1}^n x_i^2\le c-\{c\}(1-\{c\}),
+\]
+其中 $\{c\}$ 是 $c$ 的小数部分。
+
+\q{4}{1} 平面内四点中任意三点不共线。证明这四点是一个凸四边形的顶点，当且仅当无论怎样将它们记作 $A,B,C,D$，都存在直线 $\ell$，使
+\[
+d(A,\ell)\le d(B,\ell)\le d(C,\ell)\le d(D,\ell),
+\]
+其中 $d(X,\ell)$ 是点 $X$ 到直线 $\ell$ 的距离。
+
+\clearpage
+\Needspace{7\baselineskip}\section*{选题解答}
+\sol{1} \textbf{原题条件需补充。}若按原印只要求 $n\ge2$，则素数 $n=5$ 没有真因数，关于所有前缀积的条件空泛成立，但 $n+1=6$ 不是素数。即使将 $1$ 纳入真因数，唯一前缀也只给出 $1+1=2$，仍是反例。
+\par
+若补充 $n$ 为合数，结论成立。设 $p$ 为 $n$ 的最小素因数。$p+1$ 必为素数，故 $p=2$。若 $4$ 是真因数，则因 $3\nmid n$，最小两个真因数为 $2,4$，对应 $2\cdot4+1=9$，矛盾。$n=4$ 时结论成立。其余情形写 $n=2m$，其中 $m>1$ 为奇数。令 $q$ 为 $m$ 的最小素因数，则第二个真因数为 $q$，且 $2q+1$ 为素数，故 $q\equiv2\pmod3$。此前缀积模 $3$ 为 $1$。往后每个真因数都必须模 $3$ 余 $1$，否则第一个模 $3$ 余 $2$ 的真因数会使相应的前缀积加一成为大于 $3$ 的三的倍数。
+\par
+若 $m$ 有另一素因数 $r>q$，则 $r$ 和 $2r$ 都是 $n$ 的真因数，但它们模 $3$ 不可能都余 $1$。故 $m=q^h$。若 $h\ge3$，真因数 $2q^2$ 模 $3$ 余 $2$，仍矛盾。若 $h=2$，所有真因数之积加一为 $4q^4+1=(2q^2-2q+1)(2q^2+2q+1)$，不是素数。因此 $h=1$，而第二个前缀积加一恰为 $n+1$。
+
+\sol{3} 若两个分量 $x,y$ 都在 $(0,1)$，可保持两者之和，把较小的减去 $\varepsilon=\min(x,1-y)$、较大的加上 $\varepsilon$（设 $x\le y$）。平方和增加 $2\varepsilon(y-x)+2\varepsilon^2$，且至少一项到达 $0$ 或 $1$。重复后最多一个分量在 $(0,1)$。此时有 $\lfloor c\rfloor$ 个 $1$，余下的非整数部分为 $\{c\}$，所以原平方和至多为 $\lfloor c\rfloor+\{c\}^2=c-\{c\}(1-\{c\})$。
+
+\end{document}
+% === RO-JBMO-TST-R4-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 2026 年罗马尼亚青少年数学国家队选拔}\par\smallskip
+第 4 场 · 皮特什蒂\par
+{\small 2026-05-23\quad 240 分钟，每题 7 分}
+\end{center}
+\href{https://ssmr.ro/files/onm2026/faza_nationala/baraj4_juniori.pdf}{数学学会官方原卷}\quad \href{https://ssmr.ro/onm2026}{主办方档案}\par
+\section*{题面}
+\q{1}{1} 设正数 $a,b,c,d$ 的和为 $1$。证明
+\begin{align*}
+&\frac{a^2+b^2+c^2+d}{(a+b+c)^3}+\frac{b^2+c^2+d^2+a}{(b+c+d)^3}\\
+&+\frac{c^2+d^2+a^2+b}{(c+d+a)^3}+\frac{d^2+a^2+b^2+c}{(d+a+b)^3}\ge\frac{112}{27}.
+\end{align*}
+
+\q{2}{1} 在凸四边形 $ABCD$ 中，$E,F$ 分别为 $BC,CD$ 的中点。线段 $AE,AF,EF$ 将四边形分成四个三角形，面积为四个连续的自然数。求三角形 $ABD$ 面积的所有可能值。
+
+\q{3}{1} 设 $m,n$ 为正整数。在 $m\times n$ 方格的每个单位正方形内画出两条对角线，将其分成四个三角形。将所得 $4mn$ 个三角形染成黑白两色，使每个白色三角形至少与一个黑色三角形共一条边。求黑色三角形个数的最小值。
+
+\q{4}{1} 设 $n\ge2$，并将它的全部正因数从小到大写为 $1=d_1<d_2<\cdots<d_k=n$。证明
+\[
+\sum_{i=1}^{k-1}d_id_{i+1}\le n^2-n,
+\]
+并确定何时取等号。
+
+\clearpage
+\Needspace{7\baselineskip}\section*{选题解答}
+\sol{1} 以漏掉的变量 $t$ 为索引。其余三个变量之和为 $1-t$，平方和至少为 $(1-t)^2/3$。所以对应分式至少为
+\[
+g(t)=\frac1{3(1-t)}+\frac{t}{(1-t)^3}.
+\]
+函数 $g$ 在 $(0,1)$ 上凸，因为两项的二阶导数均为正。由 Jensen 不等式，四项之和至少为 $4g(1/4)=112/27$，且四个变量均为 $1/4$ 时取等。
+
+\sol{2} 置 $t=[CEF]$、$r=[ABE]$、$s=[AFD]$、$w=[AEF]$。以 $C$ 为原点，写 $\overrightarrow{CE}=e$、$\overrightarrow{CF}=f$、$\overrightarrow{CA}=ue+vf$。由凸性，$u,v>0$ 且 $u+v>2$，后一条件来自 $A,C$ 位于直线 $BD$ 两侧。计算面积得
+\[
+r=vt,\qquad s=ut,\qquad w=(u+v-1)t,\qquad [ABD]=2(w-t).
+\]
+因此 $t+w=r+s$，且 $w>t$。四个连续整数分成和相同的两对时，只有最外两数配对、居中两数配对。故 $w-t=1$ 或 $3$，所求为 $2$ 或 $6$。
+\par
+两值均可实现。分别取 $(t,w,r,s)=(2,3,1,4)$ 或 $(1,4,2,3)$，选取独立向量 $e,f$ 使 $[CEF]=t$，令 $u=s/t,v=r/t$，取 $A=ue+vf$、$B=2e$、$D=2f$。两组均满足 $u,v>0$、$u+v>2$，从而所得四边形为凸四边形，并具有给出的面积。
+
+\sol{4} 利用因数按 $d\mapsto n/d$ 成对，$d_i d_{i+1}=n^2/(d_{k-i+1}d_{k-i})$。又因 $d_{i+1}-d_i\ge1$，
+\[
+\sum_{i=1}^{k-1}\frac1{d_i d_{i+1}}
+\le\sum_{i=1}^{k-1}\left(\frac1{d_i}-\frac1{d_{i+1}}\right)=1-\frac1n.
+\]
+乘以 $n^2$ 得结论。取等要求因数从 $1$ 到 $n$ 逐个相差 $1$。当 $n\ge3$ 时 $n-1$ 不整除 $n$，故仅 $n=2$ 时取等。
+
+\end{document}
+% === RO-JBMO-TST-R5-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 2026 年罗马尼亚青少年数学国家队选拔}\par\smallskip
+第 5 场 · 皮特什蒂\par
+{\small 2026-05-24\quad 240 分钟，每题 7 分}
+\end{center}
+\href{https://ssmr.ro/files/onm2026/faza_nationala/baraj5_juniori.pdf}{数学学会官方原卷}\quad \href{https://ssmr.ro/onm2026}{主办方档案}\par
+\section*{题面}
+\q{1}{1} 设 $n\ge3$。对一个由 $n$ 个正实数组成且总和为 $2026$ 的数列，若可以选出恰好 $k$ 项使其和为 $1013$，就称 $k$ 为特殊数。求特殊数个数的最大可能值。
+
+\q{2}{1} 设 $p,q$ 为不同的素数，且 $p<2q$、$q<2p$。证明存在两个连续的自然数，其中一个的最大素因数为 $p$，另一个的最大素因数为 $q$。
+
+\q{3}{1} 令 $n\ge2$、$N=n(n+1)/2$。将 $1,2,\ldots,N$ 按连续整数分成长为 $1,2,\ldots,n$ 的块，块按从小到大排列，每块内逆序，得到 $1\mid3,2\mid6,5,4\mid10,9,8,7\mid\cdots$。爱丽丝、鲍勃、查理依此次序循环操作。每步可交换左边的数 $x$ 和右边的数 $y<x$，但处在这两个位置之间且值严格介于 $y,x$ 之间的元素个数必须是 $3$ 的倍数，允许为 $0$。序列变为严格递增时游戏结束，最后操作的人获胜。用 $n$ 确定获胜者。
+
+\q{4}{1} 设 $\omega$ 为三角形 $ABC$ 的外接圆。一条与 $BC$ 平行的直线交线段 $AB,AC$ 的内部于 $E,F$，交 $\omega$ 于 $U,V$。设 $M$ 为 $BC$ 的中点，$\gamma$ 为三角形 $UMV$ 的外接圆。直线 $ME$ 与 $\gamma$ 再交于 $T$，直线 $FT$ 与 $\gamma$ 再交于 $S$。已知 $\omega,\gamma$ 半径相同，证明 $EF$ 与三角形 $MCS$ 的外接圆相切。
+
+\Needspace{7\baselineskip}\section*{选题解答}
+\sol{2} 不妨令 $p<q<2p$。由 $p,q$ 互素，可取 $1\le a\le q-1$，使 $pa\equiv1\pmod q$，写为 $pa-qb=1$，其中 $1\le b<p$。另一对正倍数满足 $q(p-b)-p(q-a)=1$。$a,q-a$ 中至少一个小于 $p$，因为两者之和为 $q<2p$；同时 $b,p-b$ 均小于 $p$。选取使 $p$ 的乘数小于 $p$ 的那一对，两个倍数的最大素因数分别为 $p,q$，且恰差 $1$。
+
+\sol{3} 一次合法交换使逆序数减少 $1+2r$，其中 $r$ 是处于两位置之间且值严格介于两交换数之间的元素数：被交换的两数本身贡献一项，每个这样的中间数另外贡献两项，其余贡献不变。由规则 $3\mid r$，故每步逆序数减少量模 $3$ 为 $1$。未排好时总有相邻逆序可交换，且逆序数严格递减，所以必能结束。
+\par
+起始只有块内逆序，总数为 $\sum_{j=1}^n\binom j2=\binom{n+1}3$。总步数与该数模 $3$ 同余。若余 $1,2,0$，获胜者分别为爱丽丝、鲍勃、查理。
+
+\end{document}

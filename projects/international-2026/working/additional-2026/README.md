@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 14 日，本目录收录 **446 份赛卷、2,350 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 14 日，本目录收录 **458 份赛卷、2,428 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -617,3 +617,23 @@
 | [第 13 届伊朗几何奥林匹克 · 初级组](../collections/README.md#ir-igo13-e-2026) | 2026-10-16 | 5 | [巴西国家数学奥赛机构发布的葡语原卷](https://www.obm.org.br/content/uploads/2026/11/Prova_IGO_2026.pdf) | 1、2、3、4 |
 | [第 13 届伊朗几何奥林匹克 · 中级组](../collections/README.md#ir-igo13-i-2026) | 2026-10-16 | 5 | [巴西国家数学奥赛机构发布的葡语原卷](https://www.obm.org.br/content/uploads/2026/11/Prova_IGO_2026.pdf) | 4 |
 | [第 13 届伊朗几何奥林匹克 · 高级组](../collections/README.md#ir-igo13-a-2026) | 2026-10-16 | 5 | [巴西国家数学奥赛机构发布的葡语原卷](https://www.obm.org.br/content/uploads/2026/11/Prova_IGO_2026.pdf) | 1 |
+
+
+## 2026 年 11 月 14 日续录 · 波兰奥赛第一阶段与罗马尼亚青少年国家队选拔
+
+新增 12 份赛卷、78 个原卷题位，附 37 道中文解答和 90 项官方判断答案。波兰第 77 届及青少年第 21 届第一阶段属于 2025–2026 学年，按实际日期著录。[逐卷质检与勘误](../../qa/batches-2026-11-14.md#batch-2026-11-14-poland-first-rounds-romania-jbmo)
+
+| 赛卷 | 考试或提交日期 | 题位 | 题面与评分资料 | 中文解答题号 |
+|---|---|---:|---|---|
+| [第 77 届波兰数学奥林匹克 · 第一阶段 · 第 1 组](../collections/README.md#pl-om77-stage1-series1-2026) | 2025-10-13（截止） | 4 | [官方原卷](https://om.sem.edu.pl/static/app_main/problems/om77_1.pdf?series=3) · [官方题解](https://om.sem.edu.pl/static/app_main/problems/om77_1r.pdf?series=3.5) | 1、3、4 |
+| [第 77 届波兰数学奥林匹克 · 第一阶段 · 第 2 组](../collections/README.md#pl-om77-stage1-series2-2026) | 2025-11-12（截止） | 4 | [官方原卷](https://om.sem.edu.pl/static/app_main/problems/om77_1.pdf?series=3) · [官方题解](https://om.sem.edu.pl/static/app_main/problems/om77_1r.pdf?series=3.5) | 5、6、7、8 |
+| [第 77 届波兰数学奥林匹克 · 第一阶段 · 第 3 组](../collections/README.md#pl-om77-stage1-series3-2026) | 2025-12-01（截止） | 4 | [官方原卷](https://om.sem.edu.pl/static/app_main/problems/om77_1.pdf?series=3) · [官方题解](https://om.sem.edu.pl/static/app_main/problems/om77_1r.pdf?series=3.5) | 9、11、12 |
+| [第 21 届波兰青少年数学奥林匹克 · 第一阶段 · 判断卷](../collections/README.md#pl-omj21-stage1-test-2026) | 2025-09-25 | 15 | [官方原卷](https://omj.edu.pl/uploads/attachments/21omj-test.pdf) · [官方题解](https://omj.edu.pl/uploads/attachments/21omj-test-rr.pdf) | 45 项官方判断答案 |
+| [第 21 届波兰青少年数学奥林匹克 · 第一阶段 · 解答卷](../collections/README.md#pl-omj21-stage1-proof-2026) | 2025-10-08 | 7 | [官方原卷](https://omj.edu.pl/uploads/attachments/21omj-1etap-zad.pdf) · [官方题解](https://omj.edu.pl/uploads/attachments/21omj-1etap-r.pdf) | 1、2、3、4、5、6、7 |
+| [第 22 届波兰青少年数学奥林匹克 · 第一阶段 · 判断卷](../collections/README.md#pl-omj22-stage1-test-2026) | 2026-09-24 | 15 | [官方原卷](https://omj.edu.pl/uploads/attachments/22omj-test.pdf) · [官方题解](https://omj.edu.pl/uploads/attachments/22omj-test-r.pdf) | 45 项官方判断答案 |
+| [第 22 届波兰青少年数学奥林匹克 · 第一阶段 · 解答卷](../collections/README.md#pl-omj22-stage1-proof-2026) | 2026-10-07 | 7 | [官方原卷](https://omj.edu.pl/uploads/attachments/22omj-1etap-zad.pdf) · [官方题解](https://omj.edu.pl/uploads/attachments/22omj-1etap-r.pdf) | 1、2、3、4、5、6、7 |
+| [2026 年罗马尼亚青少年数学国家队选拔 · 第 1 场 · 德罗贝塔-塞维林堡](../collections/README.md#ro-jbmo-tst-r1-2026) | 2026-04-03 | 5 | [数学学会官方原卷](https://ssmr.ro/files/onm2026/faza_nationala/baraj1_juniori.pdf) | 1、2、3 |
+| [2026 年罗马尼亚青少年数学国家队选拔 · 第 2 场 · 布加勒斯特](../collections/README.md#ro-jbmo-tst-r2-2026) | 2026-05-02 | 5 | [数学学会官方原卷](https://ssmr.ro/files/onm2026/faza_nationala/baraj2_juniori.pdf) | 2、3、4 |
+| [2026 年罗马尼亚青少年数学国家队选拔 · 第 3 场 · 布加勒斯特](../collections/README.md#ro-jbmo-tst-r3-2026) | 2026-05-03 | 4 | [数学学会官方原卷](https://ssmr.ro/files/onm2026/faza_nationala/baraj3_juniori.pdf) | 1、3 |
+| [2026 年罗马尼亚青少年数学国家队选拔 · 第 4 场 · 皮特什蒂](../collections/README.md#ro-jbmo-tst-r4-2026) | 2026-05-23 | 4 | [数学学会官方原卷](https://ssmr.ro/files/onm2026/faza_nationala/baraj4_juniori.pdf) | 1、2、4 |
+| [2026 年罗马尼亚青少年数学国家队选拔 · 第 5 场 · 皮特什蒂](../collections/README.md#ro-jbmo-tst-r5-2026) | 2026-05-24 | 4 | [数学学会官方原卷](https://ssmr.ro/files/onm2026/faza_nationala/baraj5_juniori.pdf) | 2、3 |

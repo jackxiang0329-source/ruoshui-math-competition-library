@@ -10,10 +10,10 @@
 | [波罗的海三国](#baltics) | 26 |
 | [比荷卢](#benelux) | 12 |
 | [保加利亚](#bulgaria) | 25 |
-| [中欧](#central-europe) | 58 |
+| [中欧](#central-europe) | 65 |
 | [克罗地亚](#croatia) | 32 |
 | [东亚与东南亚](#east-southeast-asia) | 13 |
-| [东欧](#eastern-europe) | 64 |
+| [东欧](#eastern-europe) | 69 |
 | [法国](#france) | 22 |
 | [国际奥赛与跨国赛](#global) | 21 |
 | [伊比利亚与意大利](#iberia-italy) | 19 |
@@ -204,6 +204,13 @@
 | <a id="de-mo65-state-g11plus-d2-2026"></a>[DE-MO65-STATE-G11PLUS-D2-2026](central-europe.tex#L3474) | [全球补充](../additional-2026/README.md) |
 | <a id="cz-sk-mo75-home-z9-2026"></a>[CZ-SK-MO75-HOME-Z9-2026](central-europe.tex#L3533) | [全球补充](../additional-2026/README.md) |
 | <a id="sk-mo75-z9-meeting-2026"></a>[SK-MO75-Z9-MEETING-2026](central-europe.tex#L3593) | [全球补充](../additional-2026/README.md) |
+| <a id="pl-om77-stage1-series1-2026"></a>[PL-OM77-STAGE1-SERIES1-2026](central-europe.tex#L3637) | [全球补充](../additional-2026/README.md) |
+| <a id="pl-om77-stage1-series2-2026"></a>[PL-OM77-STAGE1-SERIES2-2026](central-europe.tex#L3684) | [全球补充](../additional-2026/README.md) |
+| <a id="pl-om77-stage1-series3-2026"></a>[PL-OM77-STAGE1-SERIES3-2026](central-europe.tex#L3732) | [全球补充](../additional-2026/README.md) |
+| <a id="pl-omj21-stage1-test-2026"></a>[PL-OMJ21-STAGE1-TEST-2026](central-europe.tex#L3781) | [全球补充](../additional-2026/README.md) |
+| <a id="pl-omj21-stage1-proof-2026"></a>[PL-OMJ21-STAGE1-PROOF-2026](central-europe.tex#L3921) | [全球补充](../additional-2026/README.md) |
+| <a id="pl-omj22-stage1-test-2026"></a>[PL-OMJ22-STAGE1-TEST-2026](central-europe.tex#L3980) | [全球补充](../additional-2026/README.md) |
+| <a id="pl-omj22-stage1-proof-2026"></a>[PL-OMJ22-STAGE1-PROOF-2026](central-europe.tex#L4120) | [全球补充](../additional-2026/README.md) |
 
 <a id="croatia"></a>
 
@@ -334,6 +341,11 @@
 | <a id="ro-haimovici28-iasi-local-h2-g12-2026"></a>[RO-HAIMOVICI28-IASI-LOCAL-H2-G12-2026](eastern-europe.tex#L2904) | [全球补充](../additional-2026/README.md) |
 | <a id="ro-onm-county-g8-2026"></a>[RO-ONM-COUNTY-G8-2026](eastern-europe.tex#L2969) | [全球补充](../additional-2026/README.md) |
 | <a id="ro-onm-final-g8-2026"></a>[RO-ONM-FINAL-G8-2026](eastern-europe.tex#L3027) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-jbmo-tst-r1-2026"></a>[RO-JBMO-TST-R1-2026](eastern-europe.tex#L3091) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-jbmo-tst-r2-2026"></a>[RO-JBMO-TST-R2-2026](eastern-europe.tex#L3149) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-jbmo-tst-r3-2026"></a>[RO-JBMO-TST-R3-2026](eastern-europe.tex#L3199) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-jbmo-tst-r4-2026"></a>[RO-JBMO-TST-R4-2026](eastern-europe.tex#L3250) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-jbmo-tst-r5-2026"></a>[RO-JBMO-TST-R5-2026](eastern-europe.tex#L3314) | [全球补充](../additional-2026/README.md) |
 
 <a id="france"></a>
 
