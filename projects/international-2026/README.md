@@ -72,7 +72,7 @@ python3 projects/international-2026/scripts/contest_collections.py build russia 
 
 ## Pascal 历史工作稿（供版本溯源，不另计一套）
 
-- [原独立25题译稿](working/Pascal2026_25questions_study_draft.tex) 仍保留不覆盖；此前Q10图形分区、Q17凸起凹口的数学语义已于本轮按主办方描述完成独立核验，正式版在 `certified/CEMC/Pascal2026_25questions.tex`。历史同源译稿不得重复计算。
+- [Pascal 25 题认证稿](certified/CEMC/Pascal2026_25questions.tex)含已核验的 Q10 图形分区和 Q17 凸起凹口。[早期译稿](https://github.com/jackxiang0329-source/ruoshui-highschool-math/blob/archive/pre-round2-consolidation/projects/international-2026/working/Pascal2026_25questions_study_draft.tex)可供版本对照。
 
 ## GitHub构建阻塞说明（2026-11-11）
 

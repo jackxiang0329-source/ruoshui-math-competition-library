@@ -174,3 +174,6 @@ python3 projects/international-2026/scripts/read_archive.py qa/round135_BWM_2026
 46. [2026_USAMTS_Year37_Round3_5q_private_study.tex](https://github.com/jackxiang0329-source/ruoshui-highschool-math/blob/d6ede6e33df6d5041e5906fb3a567562a592eeb0/projects/international-2026/working/library-restored/2026_USAMTS_Year37_Round3_5q_private_study.tex) — Keep provenance and independent official-source/copyright check pending；*待独立整卷终审*
 47. [2026_USAMTS_Year38_Rounds1_2_10q_private_study.tex](https://github.com/jackxiang0329-source/ruoshui-highschool-math/blob/d6ede6e33df6d5041e5906fb3a567562a592eeb0/projects/international-2026/working/library-restored/2026_USAMTS_Year38_Rounds1_2_10q_private_study.tex) — Keep provenance and independent official-source/copyright check pending；*待独立整卷终审*
 
+## 后续归档
+
+- [Pascal 2026 九年级 25 题早期译稿](https://github.com/jackxiang0329-source/ruoshui-highschool-math/blob/archive/pre-round2-consolidation/projects/international-2026/working/Pascal2026_25questions_study_draft.tex)，现行译稿见[认证版](../certified/CEMC/Pascal2026_25questions.tex)。
