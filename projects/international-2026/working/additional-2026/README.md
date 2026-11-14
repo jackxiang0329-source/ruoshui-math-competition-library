@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 14 日，本目录收录 **458 份赛卷、2,428 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 14 日，本目录收录 **465 份赛卷、2,503 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -637,3 +637,18 @@
 | [2026 年罗马尼亚青少年数学国家队选拔 · 第 3 场 · 布加勒斯特](../collections/README.md#ro-jbmo-tst-r3-2026) | 2026-05-03 | 4 | [数学学会官方原卷](https://ssmr.ro/files/onm2026/faza_nationala/baraj3_juniori.pdf) | 1、3 |
 | [2026 年罗马尼亚青少年数学国家队选拔 · 第 4 场 · 皮特什蒂](../collections/README.md#ro-jbmo-tst-r4-2026) | 2026-05-23 | 4 | [数学学会官方原卷](https://ssmr.ro/files/onm2026/faza_nationala/baraj4_juniori.pdf) | 1、2、4 |
 | [2026 年罗马尼亚青少年数学国家队选拔 · 第 5 场 · 皮特什蒂](../collections/README.md#ro-jbmo-tst-r5-2026) | 2026-05-24 | 4 | [数学学会官方原卷](https://ssmr.ro/files/onm2026/faza_nationala/baraj5_juniori.pdf) | 2、3 |
+
+
+## 2026 年 11 月 14 日续录 · 美国 HMMT 二月赛、USAMTS 与利哈伊大学高中选拔
+
+本批合订索引增加 7 份、75 个原卷题位，均附中文解答。利哈伊大学卷首次入库，其余六卷从历史题面稿复核后拆入合订卷。[逐卷质检与勘误](../../qa/batches-2026-11-14.md#batch-2026-11-14-hmmt-usamts-lehigh)
+
+| 赛卷 | 考试或提交日期 | 题位 | 题面与评分资料 | 中文解答题号 |
+|---|---|---:|---|---|
+| [哈佛—麻省理工数学竞赛 · 团队赛](../collections/README.md#us-hmmt-feb-team-2026) | 2026-02-14 | 10 | [官方原卷](https://hmmt-archive.s3.amazonaws.com/tournaments/2026/feb/team/problems.pdf) · [官方题解](https://hmmt-archive.s3.amazonaws.com/tournaments/2026/feb/team/solutions.pdf) | 全 10 题 |
+| [哈佛—麻省理工数学竞赛 · 个人赛 · 代数与数论](../collections/README.md#us-hmmt-feb-algnt-2026) | 2026-02-14 | 10 | [官方原卷](https://hmmt-archive.s3.amazonaws.com/tournaments/2026/feb/algnt/problems.pdf) · [官方题解](https://hmmt-archive.s3.amazonaws.com/tournaments/2026/feb/algnt/solutions.pdf) | 全 10 题 |
+| [哈佛—麻省理工数学竞赛 · 个人赛 · 组合](../collections/README.md#us-hmmt-feb-comb-2026) | 2026-02-14 | 10 | [官方原卷](https://hmmt-archive.s3.amazonaws.com/tournaments/2026/feb/comb/problems.pdf) · [官方题解](https://hmmt-archive.s3.amazonaws.com/tournaments/2026/feb/comb/solutions.pdf) | 全 10 题 |
+| [哈佛—麻省理工数学竞赛 · 个人赛 · 几何](../collections/README.md#us-hmmt-feb-geo-2026) | 2026-02-14 | 10 | [官方原卷](https://hmmt-archive.s3.amazonaws.com/tournaments/2026/feb/geo/problems.pdf) · [官方题解](https://hmmt-archive.s3.amazonaws.com/tournaments/2026/feb/geo/solutions.pdf) | 全 10 题 |
+| [美国数学人才选拔赛 · 第 37 学年第三轮](../collections/README.md#us-usamts-y37-r3-2026) | 2026-01-05 | 5 | [官方原卷](https://files.usamts.org/Problems_37_3.pdf) · [官方题解](https://files.usamts.org/Solutions_37_3.pdf) | 全 5 题 |
+| [美国数学人才选拔赛 · 第 38 学年第一轮](../collections/README.md#us-usamts-y38-r1-2026) | 2026-10-13 | 5 | [官方原卷](https://files.usamts.org/Problems_38_1.pdf) · [官方题解](https://files.usamts.org/Solutions_38_1.pdf) | 全 5 题 |
+| [利哈伊大学高中数学竞赛 · 第 45 届选拔赛](../collections/README.md#us-lehigh-hsmc-2026) | 2026-03-01 | 25 | [官方原卷](https://www.lehigh.edu/~dmd1/hscontest26-1.pdf) · [官方题解](https://www.lehigh.edu/~dmd1/hscontest26-2.pdf) | 全 25 题 |

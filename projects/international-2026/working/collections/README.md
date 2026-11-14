@@ -19,7 +19,7 @@
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲](#latin-america) | 16 |
 | [中东与非洲](#middle-east-africa) | 10 |
-| [美国与加拿大](#north-america) | 26 |
+| [美国与加拿大](#north-america) | 33 |
 | [北欧](#northern-europe) | 11 |
 | [俄罗斯](#russia) | 40 |
 | [塞尔维亚](#serbia) | 28 |
@@ -502,6 +502,13 @@
 | <a id="ca-cmo-2026"></a>[CA-CMO-2026](north-america.tex#L2788) | [全球补充](../additional-2026/README.md) |
 | <a id="ca-cjmo-2026"></a>[CA-CJMO-2026](north-america.tex#L2833) | [全球补充](../additional-2026/README.md) |
 | <a id="ca-comc-2026"></a>[CA-COMC-2026](north-america.tex#L2877) | [全球补充](../additional-2026/README.md) |
+| <a id="us-hmmt-feb-team-2026"></a>[US-HMMT-FEB-TEAM-2026](north-america.tex#L3016) | [全球补充](../additional-2026/README.md) |
+| <a id="us-hmmt-feb-algnt-2026"></a>[US-HMMT-FEB-ALGNT-2026](north-america.tex#L3128) | [全球补充](../additional-2026/README.md) |
+| <a id="us-hmmt-feb-comb-2026"></a>[US-HMMT-FEB-COMB-2026](north-america.tex#L3213) | [全球补充](../additional-2026/README.md) |
+| <a id="us-hmmt-feb-geo-2026"></a>[US-HMMT-FEB-GEO-2026](north-america.tex#L3311) | [全球补充](../additional-2026/README.md) |
+| <a id="us-usamts-y37-r3-2026"></a>[US-USAMTS-Y37-R3-2026](north-america.tex#L3407) | [全球补充](../additional-2026/README.md) |
+| <a id="us-usamts-y38-r1-2026"></a>[US-USAMTS-Y38-R1-2026](north-america.tex#L3567) | [全球补充](../additional-2026/README.md) |
+| <a id="us-lehigh-hsmc-2026"></a>[US-LEHIGH-HSMC-2026](north-america.tex#L3720) | [全球补充](../additional-2026/README.md) |
 
 <a id="northern-europe"></a>
 

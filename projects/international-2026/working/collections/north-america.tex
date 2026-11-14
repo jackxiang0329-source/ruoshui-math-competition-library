@@ -3012,3 +3012,853 @@ $(n+1)^\dagger=(n+1)(n^\dagger/p)$，其中 $p$ 为 $n^\dagger$ 的最小质因�
 
 \sol{C4(a)} 因 $f$ 是对合，$g\circ f=f\circ(f\circ g)\circ f$。它是对合 $f\circ g$ 经 $f$ 共轭所得，故自身平方为恒等函数。
 \end{document}
+% === US-HMMT-FEB-TEAM-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 哈佛—麻省理工数学竞赛}\par\smallskip
+团队赛\par
+{\small 比赛日期 2026-02-14}
+\end{center}
+\href{https://hmmt-archive.s3.amazonaws.com/tournaments/2026/feb/team/problems.pdf}{官方原卷}\quad \href{https://hmmt-archive.s3.amazonaws.com/tournaments/2026/feb/team/solutions.pdf}{官方题解}\quad \href{https://www.hmmt.org/www/archive/292}{主办方档案}\par
+原卷版权归主办方，中文学习稿供个人研习。
+\section*{题面}
+\q{1}{1} （20 分）正六边形 $P$ 的中心为 $O$，边界上有两个不同的点 $A,B$。线段 $OA,OB$ 将 $P$ 的内部划分为两个多边形 $R_1,R_2$，它们的面积和周长分别为 $a_1,a_2$ 和 $p_1,p_2$。若 $a_1/p_1=a_2/p_2$，证明 $a_1=a_2$。
+
+\q{2}{1} （25 分）一面墙从上到下有 $2026$ 层，各层同宽。自上而下第 $n$ 层由 $2^n-1$ 块大小相同的长方形砖并排铺成。一只长耳兔从第一层唯一的砖出发，每次向下走到与当前砖有公共边段的下一层砖上。求到达第 $2026$ 层的不同走法总数，并证明。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.43cm]
+\foreach \n [count=\i from 0] in {1,3,7}{
+ \pgfmathsetmacro{\level}{-\i}
+ \draw (0,\level) rectangle (6,\level-1);
+ \foreach \k in {1,...,\n}{\draw ({6*\k/\n},\level)--({6*\k/\n},\level-1);}
+}
+\node[above] at (3,0) {出发};
+\node at (3,-3.65) {$\vdots$};
+\end{tikzpicture}
+\end{center}
+
+\q{3}{1} （30 分）复数 $\alpha,\beta$ 满足 $\alpha\beta+\alpha+\beta+100=0$。设 $|\alpha|=|\beta|=M$，其中 $M$ 是非负实数。求 $M$ 的所有可能值，并证明。
+
+\q{4}{1} （35 分）若有理数集合 $S$ 不含 $0$，且任取 $x,y,z\in S$（允许相同）都有 $xy+z\in S$，则称 $S$ 为包容集。求所有能属于某个包容集的有理数 $a$，并证明。
+
+\q{5}{1} （40 分）黑板上写有 $1,2,\ldots,2026$。每次操作可以把其中任一数替换为黑板上当前最大数与最小数的正差。求使黑板上所有数相同所需的最少操作次数，并证明。
+
+\q{6}{1} （40 分）四边形 $ABCD$ 内接于以 $O$ 为圆心的圆，$M$ 为 $AB$ 的中点。已知 $\angle CMD=90^\circ$ 且 $AD\perp BC$。证明 $O$ 关于直线 $AB$ 的对称点在直线 $CD$ 上。
+
+\q{7}{1} （50 分）设 $r\ge0$。若整数无穷序列 $(a_n)_{n\ge1}$ 中每个整数恰出现一次，且对每个 $n\ge1$ 都有
+\[
+ |a_{n+2}-a_{n+1}|\ge r|a_{n+1}-a_n|,
+\]
+则称该序列为 $r$-接近序列。求存在 $r$-接近序列的全部 $r$，并证明。
+
+\q{8}{1} （50 分）给定整数 $n\ge2$，从 $1,2,\ldots,n$ 的任一排列 $(a_1,\ldots,a_n)$ 出发。一次操作选取 $1\le k\le\lfloor n/2\rfloor$ 及互不相交的下标集 $\{i_1<\cdots<i_k\}$、$\{j_1<\cdots<j_k\}$，同时交换每对 $a_{i_s},a_{j_s}$（$1\le s\le k$）。每次操作可以改变 $k$。设 $f(n)$ 为保证任一初始排列都能在至多 $f(n)$ 次操作内排成 $(1,\ldots,n)$ 的最小正整数。证明
+\[
+ \lceil\log_3 n\rceil\le f(n)\le\lceil\log_2 n\rceil .
+\]
+
+\q{9}{1} （55 分）$ABC$ 为三边互异的锐角三角形，$D$ 为 $A$ 到 $BC$ 的垂足，$M$ 为 $BC$ 的中点。三角形内部恰有一点 $P$ 满足 $\angle DPM=90^\circ$ 及 $PB/PC=AB/AC$。证明
+\[
+ \angle BPC=180^\circ-\left|\angle ABC-\angle ACB\right|.
+\]
+
+\q{10}{1} （55 分）证明存在实常数 $M$，使得对任一素数 $p\ge M$ 以及任一整数 $2\le m\le p-1$，都存在正整数 $a,b$ 满足
+\[
+ m\le a\le1.01m,\qquad p^{0.99}\le b\le p,\qquad p\mid ab-1.
+\]
+
+\Needspace{9\baselineskip}
+\section*{中文解答}
+\sol{1} 设 $r$ 是六边形的内切圆半径，$\ell_i$ 是 $R_i$ 在六边形边界上所占的长度。沿六边形各边所在直线把外边界分段，并分别与 $O$ 连成三角形，得 $a_i=r\ell_i/2$。又 $p_i=\ell_i+k$，其中 $k=OA+OB>0$。交叉相乘给出 $k(\ell_1-\ell_2)=0$，故 $\ell_1=\ell_2$，即 $a_1=a_2$。
+
+\sol{2} 把整墙的宽设为 $1$。某层有 $N=2^n-1$ 块砖，下一层有 $2N+1$ 块砖。对内部的分界 $i/N$（$1\le i<N$），有
+\[
+ 2i<(2N+1)i/N<2i+1.
+\]
+因此第 $i$ 块上层砖恰好与下层第 $2i-1,2i,2i+1$ 块有正长度重叠。两侧边界 $0,1$ 也给出同一编号规则。每一步独立于此前路径都有三种选择，共有 $\boxed{3^{2025}}$ 种走法。
+
+\sol{3} $M=0$ 显然不满足方程。取 $\alpha=Me^{i(u+v)},\ \beta=Me^{i(u-v)}$，将原式乘以 $e^{-iu}$，得
+\[
+ (M^2+100)\cos u + 2M\cos v+i(M^2-100)\sin u=0.
+\]
+若 $M\ne10$，虚部给出 $\sin u=0$，而实部要求 $M^2+100\le2M$，与 $(M-1)^2+99>0$ 矛盾。$M=10$ 由 $\alpha=-10,\beta=10$ 取得。
+
+\sol{4} $0$ 按定义排除。若 $a=-1/n$（$n$ 为正整数），反复施用 $z\mapsto a^2+z$，从 $a$ 出发经 $n$ 步得到 $0$。正有理数可取全体正有理数为包容集。若 $a=-m/n$ 为既约分数且 $m>1$，取环 $R=\mathbb Z[1/n]$ 及陪集 $S=a+m^2R$。对 $x,y,z\in S$，有 $xy+z\equiv a^2+a\equiv a\pmod{m^2R}$，故封闭。若 $0\in S$，则 $1/m\in R$，与 $\gcd(m,n)=1$、$m>1$ 矛盾。答案为 $\mathbb Q\setminus(\{0\}\cup\{-1/n:n\ge1\})$。
+
+\sol{5} 令 $2026=2n$。设终值为 $k$，最后一步前，板上保留的 $2n-1$ 个数均为 $k$，另一个数必须是 $2k$，因为两数的正差须等于 $k$ 且全程各数为正。最大数从不增加，故 $k\le n$。在极差第一次等于 $k$ 时，板上至多有 $k+1$ 种数，因而已经至少替换 $2n-k-1$ 次。在这一时刻以前没有任何操作产生 $k$，因此板上至多有一个 $k$，还需至少 $2n-1$ 次替换。总数至少 $4n-k-2\ge3n-2$。先依次替换原来的 $1,2,\ldots,n-1$，第 $i$ 次把 $i$ 换成 $2n-i$。现在最小数为 $n$，最大数仍为 $2n$。接着把其余的 $2n-1$ 个数都换成 $n$，最后才替换 $2n$，恰用 $\boxed{3037}$ 次。
+
+\sol{6} 取 $AD,BC$ 的交点为原点，并以二者为坐标轴。设 $A=(a,0),D=(d,0),B=(0,b),C=(0,c)$。圆的方程给出 $ad=bc$，外心为 $O=((a+d)/2,(b+c)/2)$。因 $M=(a/2,b/2)$，条件 $(C-M)\cdot(D-M)=0$ 给出 $a^2+b^2=2(ad+bc)$。两条弦 $AB,CD$ 的方程分别为 $bx+ay=ab$ 与 $cx+dy=cd$。令 $O'$ 为 $O$ 关于 $AB$ 的反射，由
+\[
+ O'=O-\frac{bd+ac}{a^2+b^2}(b,a)
+\]
+可得 $(c,d)\cdot O'=cd+(ac+bd)/2-(ac+bd)(bc+ad)/(a^2+b^2)=cd$，故 $O'\in CD$。
+
+\sol{7} 记 $d_j=|a_{j+1}-a_j|$。若 $r\ge2$，则 $d_2\ge2$，且对 $n\ge3$ 有
+\[
+ |a_n-a_2|\ge d_{n-1}-\sum_{j=2}^{n-2}d_j\ge d_2,
+\]
+最后一个不等式可用 $d_{j+1}\ge2d_j$ 逐项向前推得。$a_2$ 的两个相邻整数中至少有一个不同于 $a_1$，却不可能在后面出现。若 $0\le r<2$，取 $k$ 使 $2-2^{-k}>r$。按 $0,1,-1,2,-2,\ldots$ 枚举待收录整数。从当前尾项 $u$ 到任一尚未出现的目标 $m$，先朝背离 $m$ 的方向走 $d,2d,\ldots,2^kd$，其中整数 $d$ 大于当前序列的极差且大于上一跳长度的两倍。新增中间点全在当前范围外；最后一步折回 $m$，长度大于 $(2^{k+1}-1)d$，故也满足倍率要求。跳过已出现的目标，即可恰好遍历所有整数。所求范围为 $\boxed{[0,2)}$。
+
+\sol{8} 把位置区间尽量均分。左段中属于右段的数与右段中属于左段的数一样多，可各按位置升序配对，一次交换归位。对子区间递归操作，同一层的各段互不相交，所有交换可以合并为一次合法操作。因此至多 $\lceil\log_2n\rceil$ 次。另一方面，一次操作把任一递减子序列按位置是否在 $I,J$ 或其补集分成三组。每组内的数在操作后仍保持原先相对次序，因为 $I$、$J$ 之间的配对保序，补集元素不动。故最长递减子序列的长度每步至少保留原长的三分之一。由逆序排列出发要把该长度从 $n$ 降到 $1$，至少需要 $\lceil\log_3n\rceil$ 步。
+
+\sol{9} 取 $B=(-1,0),C=(1,0),M=(0,0),A=(d,h)$，其中 $-1<d<1$、$d\ne0$、$h>0$。设 $P=(u,v)$。由 $\angle DPM=90^\circ$ 得 $u^2+v^2=du$；将其代入 $PB^2/PC^2=AB^2/AC^2$ 并交叉相乘，得到 $u=d/(1+h^2)$，继而 $v=|d|h/(1+h^2)$。向量 $PB,PC$ 的内积为 $du-1<0$，叉积的绝对值为 $2v$。于是 $\angle BPC$ 的补角为锐角，其正切是
+\[
+ \frac{2v}{1-du}=\frac{2|d|h}{1+h^2-d^2}.
+\]
+同一比值由 $\tan B=h/(1+d)$、$\tan C=h/(1-d)$ 和正切差公式得到，等于 $\tan|B-C|$。两锐角相同，结论成立。
+
+\sol{10} 记 $\bar a$ 为 $a$ 模 $p$ 的最小正逆元。若 $m\le p^{0.01}$，则 $m\bar m\ge p+1$，取 $a=m$ 即可。若 $1.01m\ge p-1$，可取 $a=b=p-1$（$p$ 充分大）。其余情形，区间 $[m,1.01m]$ 中至少有 $0.01m$ 个整数，且均小于 $p$。反设它们的逆元全小于 $p^{0.99}$，则整数 $k=(a\bar a-1)/p$ 满足 $1\le k<1.01m p^{-0.01}$。鸽巢原理给出某个 $k$，使 $pk+1<p^2$ 有至少 $(0.01/1.01)p^{0.01}$ 个因数 $a$。但对任意 $\varepsilon>0$ 存在常数 $C_\varepsilon$ 使 $\tau(N)\le C_\varepsilon N^\varepsilon$：对充分大的素数 $q$，$e+1\le2^e\le q^{\varepsilon e}$，其余有限个素数的 $(e+1)/q^{\varepsilon e}$ 一致有界。取 $\varepsilon=1/300$，便与上述下界矛盾。
+
+\end{document}
+% === US-HMMT-FEB-ALGNT-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 哈佛—麻省理工数学竞赛}\par\smallskip
+个人赛 · 代数与数论\par
+{\small 比赛日期 2026-02-14}
+\end{center}
+\href{https://hmmt-archive.s3.amazonaws.com/tournaments/2026/feb/algnt/problems.pdf}{官方原卷}\quad \href{https://hmmt-archive.s3.amazonaws.com/tournaments/2026/feb/algnt/solutions.pdf}{官方题解}\quad \href{https://www.hmmt.org/www/archive/292}{主办方档案}\par
+原卷版权归主办方，中文学习稿供个人研习。
+\section*{题面}
+\q{1}{1} 一条直线与曲线 $y=x^2+\dfrac{2}{x}$ 交于三个不同的点，其中两点的横坐标为 $6,7$。求第三个交点的横坐标。
+
+\q{2}{1} 在所有能被 $101$ 整除且十进制表示中含有连续数字串 $2026$ 的正整数中，求第二小的数。
+
+\q{3}{1} 求所有满足下述条件的正整数 $n$ 之和：$n$ 至少有六个正因数，且从大到小排列时第六个正因数为 $6$。
+
+\q{4}{1} 两两不同的复数 $a,b,c$ 满足
+\[
+ a^2+ab+b^2=3(a+b),\qquad a^2+ac+c^2=3(a+c),
+ \qquad b^2+bc+c^2=5(b+c)+1.
+\]
+求 $a$。
+
+\q{5}{1} 求使 $n\mid\bigl(\lfloor\sqrt n\rfloor!\bigr)^{n!}+450$ 成立的最大正整数 $n$。
+
+\q{6}{1} 黑板上写有 $1,2,\ldots,2100$。每秒取出板上两数 $a,b$，用 $\gcd(a,b),\operatorname{lcm}(a,b)$ 替换。若每一种选择都不会改变板上的数及其重数，过程便停止。求终态中从小到大数第 $2026$ 个数的正因数个数。
+
+\q{7}{1} 正实数 $x,y,z$ 满足
+\[
+ xyz=3,\qquad (x-y)(y-z)(z-x)=4,\qquad (x+y)(y+z)(z+x)=40 .
+\]
+求 $x$ 的最小可能值。
+
+\q{8}{1} 整数序列 $(a_n)_{n\ge0}$ 的各项在 $0$ 至 $396$ 之间，且 $a_0=1$。对每个非负整数 $n$，有
+\[
+ a_{n+1}(a_n+1)^2\equiv a_n\pmod{397}.
+\]
+该序列唯一。已知 $a_{2026}=9$，求 $\sum_{n=0}^{2026}a_n$ 除以 $397$ 的余数。
+
+\q{9}{1} 计算无穷级数 $\displaystyle\sum_{k=1}^{\infty}\sum_{j=1}^{100}2^{-\lfloor101k/j\rfloor}$。
+
+\q{10}{1} 设 $\displaystyle S=\sum_{k=0}^{2026} k\binom{2k}{k}2^k$。求 $S$ 除以素数 $2027$ 的余数。
+
+\Needspace{9\baselineskip}
+\section*{中文解答}
+\sol{1} 设直线为 $y=ux+v$。交点的横坐标满足 $x^3-ux^2-vx+2=0$；根均非零且乘积为 $-2$。第三根为 $\boxed{-1/21}$。
+
+\sol{2} 只需考察至多六位的数。在 $2026$ 后补零位时，写为 $10^4q+2026$，则模 $101$ 需 $q+6\equiv0$，最小者为 $952026$。补一位时写为 $10^5q+20260+d$，需 $10q+d+60\equiv0$，最小者为 $420261$，下一可能的 $10q+d$ 是 $142$，超过六位限制。补两位时只能是 $202600+d$，$0\le d\le99$，需 $d-6\equiv0$，得到 $202606$。补三位以上必为七位以上。因此第二小为 $\boxed{420261}$。
+
+\sol{3} 设 $t$ 为不超过 $6$ 的因数个数，则总因数数目为 $t+5$。由于 $6\mid n$，$t$ 取决于 $4,5$ 是否为因数。若两者均非因数，$t=4$ 使因数数目为奇数，$n$ 应为完全平方数，却有 $v_2(n)=1$。若恰有其一，因数总数为 $10$，且 $n$ 已含两个素因数，因此其指数为 $4,1$。当 $5\mid n$ 时已有三个素因数，矛盾；当 $4\mid n$ 时只能是 $2^4\cdot3=48$。若两者均为因数，则因数总数为 $11$，与含至少两个素因数矛盾。$48$ 的六个最大因数为 $48,24,16,12,8,6$，故所求和为 $\boxed{48}$。
+
+\sol{4} 前两式分别乘 $a-b,a-c$，得到 $F(a)=F(b)=F(c)$，其中 $F(t)=t^3-3t^2$。韦达定理给出 $a+b+c=3$。由 $F(b)=F(c)$ 及 $b\ne c$ 得 $b^2+bc+c^2=3(b+c)$。与第三式比较可得 $b+c=-1/2$，故 $a=\boxed{7/2}$。此时取 $bc=7/4$，二次式 $t^2+t/2+7/4$ 的两个根不同且均不等于 $7/2$，代回满足条件。
+
+\sol{5} 设 $B=\lfloor\sqrt n\rfloor!$。对任意素数 $q\le\sqrt n$，若 $q^e\mid n$，则 $q^e\mid B^{n!}$，所以要求 $q^e\mid450$。至多有一个素因数 $p>\sqrt n$，且其指数为 $1$。若无此素因数，则 $n\mid450$。若有，令 $n=pd$，则 $d<p$ 且 $d\mid450$。此时 $B^{n!}\equiv1\pmod p$，因为 $p\nmid B$ 且 $p-1\mid n!$。于是 $p\mid451=11\cdot41$。反之，这些整除条件亦充分。$p=11$ 时 $n\le110$，$p=41$ 时小于 $41$ 的最大 $450$ 的因数为 $30$，故最大值为 $\boxed{1230}$。
+
+\sol{6} 每个素数 $p$ 的估值多重集不变，因为对两项取最小值和最大值只改变顺序。终态升序数列是整除链，否则仍能改变一对数；因此每个素数的估值已按升序排列。实际可达终态：改变任一不可整除的对 $(a,b)$ 时，若 $g=\gcd(a,b),a=gu,b=gv$，则两项之和增量为 $g(u-1)(v-1)>0$，而全板乘积固定，所以改变状态的次数有限。第 $2026$ 项是倒数第 $75$ 项，故 $p^e$ 整除它当且仅当 $\lfloor2100/p^e\rfloor\ge75$，即 $p^e\le28$。相应最高幂为 $2^4,3^3,5^2,7,11,13,17,19,23$，因数个数为 $\boxed{3840}$。
+
+\sol{7} 把后两式展开并除以 $xyz$，令 $u=x/y,\ v=y/z,\ w=z/x$，得 $u+v+w=19/3$、$uv+vw+wu=5$、$uvw=1$。三数因而是 $(t-\tfrac13)(t^2-6t+3)=0$ 的根，即 $\tfrac13,3-\sqrt6,3+\sqrt6$。反过来，对根的任一排列，取正数 $x^3=3u/w$、$y=x/u$、$z=wx$，即可恢复原条件。选 $u=\tfrac13,\ w=3+\sqrt6$ 得 $\boxed{(3+\sqrt6)^{-1/3}}$。
+
+\sol{8} 模 $397$ 运算。递推保证各 $a_n$ 非零，因为 $a_0=1$ 且 $a_{n+1}=0$ 将推出 $a_n=0$。由已知序列存在，$a_n=-1$ 也不可能。故可写成 $a_n=1/a_{n+1}-1/a_n-2$。求和后余 $1/a_{2027}-1-2\cdot2027$；由 $a_{2026}=9$ 得 $1/a_{2027}=100/9\equiv364$，所以答案为 $\boxed{279}$。
+
+\sol{9} 令 $f(n)$ 为满足 $nj/101\le k<(n+1)j/101$ 的整数对 $(j,k)$ 数目，其中 $1\le j\le100,\ k\ge1$。若 $101\mid n$，左端是整数，故 $f(n)=100$；若 $101\mid n+1$，右端为不取到的整数，故 $f(n)=0$。其余情形，两端均非整数，$j$ 对应的区间与 $101-j$ 对应的区间，可拼成一个长度为 $1$、端点非整数的区间：将第二个区间用 $k\mapsto n+1-k$ 反射后，其两端为 $(n+1)j/101$ 与 $1+nj/101$。每对恰贡献一次，故 $f(n)=50$。从 $\sum_{n\ge1}50\,2^{-n}$ 出发，在每个 $n=101t$ 加 $50\,2^{-101t}$，在 $n=101t-1$ 减 $50\,2^{1-101t}$，结果为 $\boxed{50(1-1/(2^{101}-1))}$。
+
+\sol{10} 设 $p=2027,\ m=(p-1)/2$。当 $m<k<p$ 时 $\binom{2k}{k}\equiv0\pmod p$。对 $k\le m$，由 $m\equiv-1/2$ 和二项系数的乘积公式，有 $\binom{m}{k}(-4)^k\equiv\binom{2k}{k}$。因此在模 $p$ 意义下，对 $(1-4x)^m$ 求导后乘 $x$，并代入 $x=2$，得到
+\[
+ S\equiv-8m(-7)^{m-1}\equiv4(-7)^{1012}\equiv\boxed{289}.
+\]
+末步可用逐次平方计算。
+
+\end{document}
+% === US-HMMT-FEB-COMB-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 哈佛—麻省理工数学竞赛}\par\smallskip
+个人赛 · 组合\par
+{\small 比赛日期 2026-02-14}
+\end{center}
+\href{https://hmmt-archive.s3.amazonaws.com/tournaments/2026/feb/comb/problems.pdf}{官方原卷}\quad \href{https://hmmt-archive.s3.amazonaws.com/tournaments/2026/feb/comb/solutions.pdf}{官方题解}\quad \href{https://www.hmmt.org/www/archive/292}{主办方档案}\par
+原卷版权归主办方，中文学习稿供个人研习。
+\section*{题面}
+\q{1}{1} 某试卷有四题，每题的类别独立且等概率地从代数、组合、几何、数论中抽取。已知代数、组合、几何都至少出现一次，求数论也至少出现一次的条件概率。
+
+\q{2}{1} 一枚公平四面骰的初始标签为 $1,2,3,4$。每掷到标签为 $i$ 的一面，得 $i$ 分，并把该面的标签改为 $0$。初始得分为 $0$，求掷四次后的期望得分。
+
+\q{3}{1} 黑板上写着 $1,2,\ldots,7$ 的一个排列。允许反复交换相邻两项，直至排列升序。求有多少个初始排列能在数字 $4$ 参与至多一次交换的条件下完成排序。
+
+\q{4}{1} 一根长为 $1$ 的木条一端有红色标记。每分钟从当时所有木条中等概率选一根，将其折成等长两段。求五分钟后带红色标记的木条长度的期望。
+
+\q{5}{1} 设 $S$ 为 $10^9$ 的正因数集合。求满足下列两条件的子集 $T$ 的个数。
+\begin{enumerate}
+\item 对任一 $s\in S$，$s$ 与 $10^9/s$ 恰有一个属于 $T$。
+\item 对任一 $t\in T$，$t$ 的每个正因数都属于 $T$。
+\end{enumerate}
+
+\q{6}{1} 某人起初欠 $\pi$ 单位的货币。每天掷一枚公平硬币，正面偿还 $1$ 单位，反面偿还 $2$ 单位。若余额已不为正，债务结清，否则当天偿还后的余额翻倍。余额取实数且从不取整。求最终结清的概率。
+
+\q{7}{1} 一直棱柱的两个底面为正十边形 $A_1\cdots A_{10}$ 和 $B_1\cdots B_{10}$。记其全体顶点为 $S$。用不经过任何顶点的平面把 $S$ 按所在的两个开半空间分组，任选一侧得到顶点集 $M$。求不同的 $M$ 的个数。
+
+\q{8}{1} 边长为 $4$ 的正六边形被分成 $96$ 个边长为 $1$ 的等边小三角形，所得三角格点集记作 $S$。求以 $S$ 中三点为顶点、且正六边形中心严格位于内部的非退化三角形个数。
+
+\q{9}{1} 设 $(A_i)_{i\ge1}$ 为有限非空正整数集的序列。对任意正整数 $i,j$（允许相同），有 $|A_i\cap A_j|=\gcd(i,j)$。求 $\sum_{d\mid250}\max A_d$ 的最小可能值，求和取遍 $250$ 的正因数 $d$。
+
+\q{10}{1} 设 $S=\{(x,y)\in\mathbb Z^2:0\le x\le19,\ 0\le y\le2\}$。求 $S$ 的排列 $(x_i,y_i)_{i=1}^{60}$ 的个数，使得 $y_1=2,\ y_{60}=0$，且对 $1\le i\le59$，下列两条件恰成立其一（本题在原卷第 2 页续完）。
+\begin{enumerate}
+\item $x_i=x_{i+1}$ 且 $|y_i-y_{i+1}|=1$。
+\item $y_i=y_{i+1}$ 且 $x_i-x_{i+1}\in\{-1,19\}$。
+\end{enumerate}
+
+\Needspace{9\baselineskip}
+\section*{中文解答}
+\sol{1} 在满足已知条件的序列中，四类各出现一次有 $4!$ 种；三类均出现、数论缺席的序列有 $3\cdot4!/2!$ 种。故条件概率为 $\boxed{2/5}$。
+
+\sol{2} 标签 $i$ 贡献 $i$ 分当且仅当该面在四次中至少掷到一次，概率为 $1-(3/4)^4$。四面相加得到 $\boxed{875/128}$。
+
+\sol{3} $4$ 左侧大于 $4$ 或右侧小于 $4$ 的每个数都必须越过它。若无错侧数，两侧各有 $3!$ 种顺序。若有且仅有一个错侧数，选该数有 $6$ 种，两侧各有四个及两个数，任意顺序均可先把错侧数移到 $4$ 旁，再让它越过 $4$ 一次，最后分别整理两侧。因此共 $(3!)^2+6\cdot4!\cdot2!=\boxed{324}$。
+
+\sol{4} 第 $j$ 分钟开始时共有 $j$ 根木条。若红端所在一根长为 $x$，折断的概率为 $1/j$，故其长度的条件期望为 $x(1-1/(2j))$。五轮相乘得到 $\prod_{j=1}^5(2j-1)/(2j)=\boxed{63/256}$。
+
+\sol{5} 把因数 $2^i5^j$ 画为 $10\times10$ 格点中的格子，取入的格子对左下方向封闭。各列高度 $h_0,\ldots,h_9$ 非增，互补条件恰为 $h_i+h_{9-i}=10$。因此任选 $10\ge h_0\ge\cdots\ge h_4\ge5$ 即决定全体，反之亦然。从六种高度中可重复选五项，答案为 $\binom{10}{5}=\boxed{252}$。
+
+\sol{6} 把第 $j$ 天（从 $j=0$ 起）的支付额折回初始单位，可写成 $(1+\xi_j)2^{-j}$，其中 $\xi_j$ 为独立公平的二值变量。无限支付额为 $2+\sum_{j\ge0}\xi_j2^{-j}$，在 $[2,4]$ 上均匀分布，这由任意二进制前缀等概率得到。它超过 $\pi$ 时有限天内便能付清，相等事件概率为零。因此答案为 $\boxed{(4-\pi)/2}$。
+
+\sol{7} 投影到底面后，两层所选顶点集都可看作同一方向上最大的若干投影，阈值可独立指定。每层若选 $1$ 至 $9$ 个，则所选顶点形成连续块。设块的角中心为 $\phi$，其被某方向选中当且仅当该方向与 $\phi$ 的角距离小于 $18^\circ$。这是因为与两侧相邻未选顶点交换次序的临界方向正是中心两旁 $18^\circ$，端点对应相同投影。两块的可用方向区间须有交集。两个块长同奇偶时，角中心必须重合；异奇偶时，角中心可相差 $\pm18^\circ$。于是两层都选部分顶点时，有 $10(41+2\cdot40)=1210$ 种。其余有 $4$ 种两层皆全选或全不选的组合，以及 $2\cdot2\cdot90$ 种恰一层选部分的组合。共 $\boxed{1574}$ 种。
+
+\sol{8} 除去中心后，有 $60$ 个格点，可配成 $30$ 对相反点。三对若在三条不同的过心直线上，则恰有两种选法（互为中心对称）使中心在三角形内部：把三条线的代表射线按半圆中的次序记为 $u,v,w$，应选 $u,-v,w$ 或同时反号。若选出的三对含同一直线上的两对，则无法围住中心。用坐标 $|i|,|j|,|i+j|\le4$ 描述格点，过心直线对应原始方向 $(i,j)$ 除以整体符号。一条线有多于一对点当且仅当原始方向满足 $\max(|i|,|j|,|i+j|)\le2$。其中范数为 $1$、$2$ 的方向各有三条，分别含四对、两对。故答案是
+\[
+ 2\left(\binom{30}{3}-3\left(\binom42\cdot26+\binom43\right)
+                    -3\cdot28\right)=\boxed{6992}.
+\]
+
+\sol{9} 令 $B_k$ 为首次在 $A_k$ 中出现的元素集。由 $|A_i|=i$ 得整除时 $A_i\subset A_j$，并进一步得 $A_i\cap A_j=A_{\gcd(i,j)}$。因此 $B_k$ 与 $A_i$ 相交必有 $k\mid i$，且 $A_i=\bigsqcup_{k\mid i}B_k$，继而 $|B_k|=\varphi(k)$。对 $250$ 的八个因数，块大小按升序为 $1,1,4,4,20,20,100,100$。把八个块按最大元素升序排，每个最大值至少为到该块为止的大小总和。将最小的块放在最前面使这些前缀和逐个最小，故八个最大值之和至少为 $1+2+6+10+30+50+150+250=499$。按 $1,2,5,10,25,50,125,250$ 的顺序把 $1$ 至 $250$ 连续分给这些块，所有真因数块均较早，因而每个 $\max A_d=\max B_d$。其他块任取互不相交、大小为相应 $\varphi(k)$ 的新整数集即可。最小值为 $\boxed{499}$。
+
+\sol{10} 将横坐标视为模 $20$。固定起点为 $(0,2)$，设终点为 $(e,0)$，再设全程跨越 $19\to0$ 的次数为 $k$。每列有三点且每次跨越后都回到第 $0$ 列，故 $0\le k\le2$。每列按访问次序分成 $t=k+\mathbf 1_{x\le e}$ 个连续纵向段。每段不重复、相邻高度差为 $1$，同列各段合起来恰覆盖 $0,1,2$。可以逐列递推计数，所需的全部段型如下。串中的数字是同一次访问的高度顺序，竖线分隔访问。
+\[
+\begin{array}{c|l}
+t&\text{段型}\\\hline
+1&012,\ 210\\
+2&01|2,\ 10|2,\ 2|01,\ 2|10,\ 12|0,\ 21|0,\ 0|12,\ 0|21\\
+3&\text{三个单点段的六种排列}
+\end{array}
+\]
+对每个 $e=0,\ldots,19$ 和每个 $w\in\{0,1,2\}^k$，用字串 $(2,w)$ 初始化第 $0$ 列的进入高度，计数为 $1$。第 $x$ 列枚举上表每个段型，将进入字串（各段首高度）的计数加到离开字串（各段末高度）。当 $x=e$ 时只允许最后一段末高度为 $0$，并从离开字串删去该末高度，因为最后一次访问已在此结束。第 $19$ 列之后取字串 $w$ 的计数，即最后一列各次跨越回到第 $0$ 列时高度必须与 $w$ 一致。每条路径唯一确定 $k,e,w$ 和所有段型；反之这些数据通过按次序连接各段恢复路径。依上述转移，对各 $w$ 求和得到
+\[
+\begin{array}{c|c|c}
+k & e\text{ 的非零项} & \text{计数}\\\hline
+0&\text{无}&0\\
+1&19&512\\
+2&1,3,5,7,9,11,13,15,17&256,128,64,32,16,8,4,2,1
+\end{array}
+\]
+起点的横坐标有 $20$ 种平移，故答案为 $20(512+511)=\boxed{20460}$。
+
+\end{document}
+% === US-HMMT-FEB-GEO-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 哈佛—麻省理工数学竞赛}\par\smallskip
+个人赛 · 几何\par
+{\small 比赛日期 2026-02-14}
+\end{center}
+\href{https://hmmt-archive.s3.amazonaws.com/tournaments/2026/feb/geo/problems.pdf}{官方原卷}\quad \href{https://hmmt-archive.s3.amazonaws.com/tournaments/2026/feb/geo/solutions.pdf}{官方题解}\quad \href{https://www.hmmt.org/www/archive/292}{主办方档案}\par
+原卷版权归主办方，中文学习稿供个人研习。
+\section*{题面}
+\q{1}{1} $ABCD,WXYZ$ 均为正方形，$W\in AD$，$X\in AB$，而 $Y,Z$ 严格位于 $ABCD$ 内部。已知 $AW=4,\ AX=5,\ AB=12$，求三角形 $BCY$ 的面积。
+
+\q{2}{1} 凸五边形 $HORSE$ 满足 $\angle EHO=\angle ORS=\angle SEH=90^\circ$，$\angle HOR=\angle RSE=135^\circ$。已知 $HO=20,\ SE=26,\ OS=10$，求其面积。
+
+\q{3}{1} 矩形 $ABCD$ 中，$AB=12,\ BC=16$。点 $W,X,Y,Z$ 分别在 $AB,BC,CD,DA$ 上，且 $WXYZ$ 为面积 $120$ 的菱形。求 $XY$。
+
+\q{4}{1} 三角形 $ABC$ 满足 $\angle BAC=90^\circ$。在 $BC$ 上依次有 $B,X,Y,C$，并且 $BX=4,\ XY=5,\ YC=3$。点 $T$ 在线段 $AC$ 上，且 $TA=TX=TY=\ell$。求 $\ell$。
+
+\q{5}{1} 三个半径均为 $2$ 的小圆与以 $O$ 为圆心、半径为 $11$ 的圆 $\Omega$ 内切。如下图，$\Omega$ 的三条弦各与其中两个小圆相切，且 $O$ 在三条弦所围的三角形内部。两条弦的长度均为 $4\sqrt{30}$，求第三条弦的长度。
+\begin{center}
+\begin{tikzpicture}[scale=.16]
+\clip (0,0) circle (11);
+\draw (0,0) circle (11);
+\draw (90:9) circle (2);
+\draw ({-4*sqrt(2)},-7) circle (2);
+\draw ({4*sqrt(2)},-7) circle (2);
+\draw (-6,{3-12*sqrt(2)})--(6,{3+12*sqrt(2)});
+\draw (-6,{3+12*sqrt(2)})--(6,{3-12*sqrt(2)});
+\draw (-11,-5)--(11,-5);
+\fill (0,0) circle (.23) node[below left] {$O$};
+\end{tikzpicture}
+\end{center}
+
+\q{6}{1} $M$ 是三角形 $ABC$ 的边 $BC$ 的中点，$P\in AB,\ Q\in AC$，且 $\angle PMB=\angle QMC=\tfrac12\angle BAC$。已知 $AP=1,\ AQ=3,\ BC=8$，求 $BP$。
+
+\q{7}{1} 在等腰三角形 $ABC$ 中，$AB=AC$。内部两点 $P,Q$ 满足 $BP=PQ=QC$，并且 $\angle BAP=20^\circ,\ \angle PAQ=46^\circ,\ \angle QAC=26^\circ$。求 $\angle APC$。
+
+\q{8}{1} 三角形 $ABC$ 的垂心为 $H$。$\angle BAC$ 的内角平分线与 $ABH,ACH,ABC$ 三个三角形的外接圆再次相交于 $P,Q,M$，且四个不同的点 $A,P,Q,M$ 在该平分线上依此顺序排列。已知 $AP=4,\ AQ=5,\ BC=7$，求 $AM$。
+
+\q{9}{1} 三角形 $ABC$ 的内心为 $I$，内切圆为 $\omega$。三角形 $BIC$ 的外接圆与 $\omega$ 交于 $E,F$。另一圆 $\Gamma\ne\omega$ 过 $E,F$，与直线 $AB,AC$ 均相切，且半径是 $\omega$ 的两倍。已知 $AB=5,\ AC=7$，求 $BC$。
+
+\q{10}{1} 三角形 $ABC$ 的重心为 $G$，外心为 $O$。三角形 $AGO$ 的垂心在直线 $BC$ 上。已知 $AB=11,\ AC=13$，求 $BC$。
+
+\Needspace{9\baselineskip}
+\section*{中文解答}
+\sol{1} 令 $A=(0,0),B=(12,0),C=(12,12),D=(0,12)$，则 $W=(0,4),X=(5,0)$。把向量 $WX=(5,-4)$ 旋转 $90^\circ$ 到正方形内部一侧，得 $XY=(4,5)$，故 $Y=(9,5)$。所求面积为 $12(12-9)/2=\boxed{18}$。
+
+\sol{2} 设 $H=(0,h), E=(0,0)$，则 $O=(20,h), S=(26,0)$，由 $OS=10$ 得 $h=8$。从 $O$ 沿 $OR$、从 $S$ 沿 $SR$ 作射线，两个 $135^\circ$ 角和凸性给出 $R=(20+a,8-a)=(26+b,b)$。联立 $a-b=6,\ a+b=8$ 得 $a=7,\ b=1$。梯形 $HOSE$ 的面积为 $184$，直角三角形 $ORS$ 的面积为 $ab=7$，总面积为 $\boxed{191}$。
+
+\sol{3} 菱形两条对角线的交点 $O$ 是其对称中心，故 $O$ 同时是两对矩形对边之间的中点，亦即矩形中心。设 $OW=s,OZ=t$。两条对角线正交，从 $O$ 到 $AB$、$DA$ 的垂距分别为 $8,6$，而这两个投影所取的余弦相同，故 $s:t=4:3$。写 $s=4k,t=3k$，则面积 $2st=24k^2=120$，边长为 $\sqrt{s^2+t^2}=\boxed{5\sqrt5}$。
+
+\sol{4} 过 $A,X,Y$、圆心为 $T$ 的圆与 $BA$ 在 $A$ 相切。由 $B$ 的圆幂得 $BA^2=BX\cdot BY=36$，从而 $AC=6\sqrt3$。直线 $AC$ 与该圆的另一交点在距 $A$ 为 $2\ell$ 处。由 $C$ 的圆幂得 $24=CY\cdot CX=6\sqrt3(6\sqrt3-2\ell)$，故 $\ell=\boxed{7\sqrt3/3}$。
+
+\sol{5} 如原图，三条弦分别是两小圆位于同一侧的公切线，分别平行于圆心三角形的三边。两条已知弦距 $O$ 都为 $\sqrt{11^2-(2\sqrt{30})^2}=1$，故对应圆心连线距 $O$ 为 $3$。取两边公共顶点为 $A=(0,9)$，令 $O=(0,0)$。过 $A$、距 $O$ 为 $3$ 的两线为 $y=9\pm2\sqrt2\,x$；与半径 $9$ 的同心圆再相交，得到另外两圆心 $B,C=(\mp4\sqrt2,-7)$。因此第三条弦在 $y=-5$（同图，向着 $O$ 一侧距 $BC$ 两单位），其长为 $2\sqrt{121-25}=\boxed{8\sqrt6}$。
+
+\sol{6} 记 $\theta=\angle BAC/2$。在 $BPM,CQM$ 中，两角 $\angle BPM,\angle CQM$ 互补。结合 $BM=CM$ 及两三角形的正弦定理，得 $BP=CQ=x$。又 $\angle PMQ=180^\circ-2\theta$，故 $A,P,M,Q$ 共圆。令该圆在直线 $BC$ 上的另一交点为 $T$。从 $B,C$ 作有向圆幂并相加，可得
+\[
+ x(x+1)+x(x+3)=4(\overline{BT}+\overline{CT})=32,
+\]
+其中两段分别沿 $B$ 至 $C$、$C$ 至 $B$ 的方向取有向长。取正根得 $BP=\boxed{\sqrt{17}-1}$。
+
+\sol{7} 令 $X$ 是 $B$ 关于 $AP$ 的对称点。因 $AB=AC$ 且 $\angle XAQ=46^\circ-20^\circ=26^\circ$，$X$ 同时是 $C$ 关于 $AQ$ 的对称点。因此 $PX=PB=PQ=QC=QX$，三角形 $PQX$ 为等边三角形。以 $Q$ 为圆心的圆经过 $P,C,X$，由 $\angle PQX=60^\circ$ 得 $\angle PCX$ 为 $30^\circ$ 或 $150^\circ$。而 $\angle ACX=64^\circ$，$\angle ACP$ 在 $0^\circ$ 与底角 $44^\circ$ 之间，因此只有 $\angle PCX=30^\circ,\angle ACP=34^\circ$ 可能。最后 $\angle PAC=72^\circ$，故 $\angle APC=\boxed{74^\circ}$。
+
+\sol{8} 在原外接圆上取 $P'$ 为 $P$ 关于 $AB$ 中点的反射，$Q'$ 为 $Q$ 关于 $AC$ 中点的反射。它们确在原外接圆上：以外心为向量原点，垂心向量为 $A+B+C$，关于 $AB$ 中点反射后为 $-C$，关于 $AC$ 中点反射后为 $-B$。令 $AM$ 为横轴，$A$ 的横坐标为 $0$，$M$ 为 $m$。由 $BP'$、$CQ'$ 均平行横轴且向左长度分别为 $4,5$，知 $P',Q'$ 恰为 $B,C$ 关于直线 $x=m/2$ 的反射，于是 $B_x=(m+4)/2,\ C_x=(m+5)/2$。再由 $BC=7$ 得 $(B_y-C_y)^2=49-1/4$。因此
+\[
+ BQ'^2=(B_x+C_x-m)^2+(B_y-C_y)^2=69.
+\]
+设 $\angle BAM=\angle MAC=\theta$，圆心为 $(m/2,t)$。把两射线代入外接圆方程，得 $AB=m\cos\theta+2t\sin\theta$、$AC=m\cos\theta-2t\sin\theta$（上下方互换只改变 $t$ 的符号）。于是 $B_x+C_x=2m\cos^2\theta$，且 $|B_y-C_y|=2m\sin\theta\cos\theta$，代入可得 $BQ'^2=m^2$。故 $AM=\boxed{\sqrt{69}}$。
+
+\sol{9} 设 $\omega$ 与 $BC,AC,AB$ 分别相切于 $P,Q,R$。由于 $C,P,I,Q$ 共圆，且其圆与 $\omega$ 的根轴为 $PQ$，与 $(BIC)$ 的根轴为 $CI$，所以 $PQ$ 中点在 $EF$ 上。同理 $PR$ 中点在 $EF$ 上。于是 $EF$ 平行于 $QR$，垂直于 $AI$，而 $\Gamma$ 的圆心也在 $AI$ 上。沿 $AI$ 以 $A$ 为原点，设 $I$ 的坐标为 $t$、$\omega$ 半径为 $r$。$\Gamma$ 的圆心候选坐标为 $\pm2t$；若为 $-2t$，根轴的横坐标为 $(r^2-t^2)/(2t)<0$，与 $EF$ 经过 $PQ$ 中点矛盾。故圆心坐标为 $2t$。$\Gamma$ 在 $AC,AB$ 上的切点 $Q',R'$ 分别为 $Q,R$ 关于 $A$ 放大两倍所得。$QQ'$ 中点亦在根轴上（沿 $AC$ 的圆幂分别为到 $Q,Q'$ 的距离平方），所以 $P$ 与 $Q'$ 的横坐标相同，即 $P,Q',R'$ 共线。令 $BC=x$，则 $BP=(x-2)/2,\ CP=(x+2)/2$，$AQ'=AR'=12-x$。切点线段 $Q'R'$ 交 $BC$ 于内部，故 $5<12-x<7$。由梅涅劳斯定理，
+\[
+ \frac{(x-2)(x-5)}{(x+2)(7-x)}=1 .
+\]
+解得 $x=\boxed{3+\sqrt{11}}$。
+
+\sol{10} 取 $BC$ 的中点为原点，$B=(-s,0),C=(s,0),A=(u,v)$，记 $L=u^2+v^2$。设 $O=(0,t)$，由 $OA=OB$ 得 $2tv=L-s^2$。又 $G=(u/3,v/3)$。若 $AGO$ 的垂心为 $H=(w,0)$，则 $OH\perp AG$ 给出 $uw=tv$，$GH\perp AO$ 给出 $3uw=L-tv$。故 $4tv=L$，继而 $L=2s^2$。由 $AB^2+AC^2=2(L+s^2)=6s^2$ 得
+\[
+ BC=2s=\boxed{\sqrt{580/3}}.
+\]
+
+\end{document}
+% === US-USAMTS-Y37-R3-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 美国数学人才选拔赛}\par\smallskip
+第 37 学年第三轮\par
+{\small 交卷截止 2026-01-05}
+\end{center}
+\href{https://files.usamts.org/Problems_37_3.pdf}{官方原卷}\quad \href{https://files.usamts.org/Solutions_37_3.pdf}{官方题解}\quad \href{https://www.usamts.org/contest/past-problems/}{主办方档案}\par
+原卷版权归主办方，中文学习稿供个人研习。
+\section*{题面}
+\q{1~(1/3/37)}{2} 给下图 $4$--$6$--$12$ 镶嵌的一部分填数，每个正方形、六边形、十二边形内填一个正整数。除 $1$ 外，其他整数均不能重复。每个十二边形的数等于所有与它共边的正方形的数之积，每个六边形的数等于与它共边的三个正方形的数的最小公倍数。图中还有条件 $U+S+A+M+T+S=57$。给出一组满足要求的填法，无须证明唯一性。
+\begin{center}
+\begin{tikzpicture}[x=.61cm,y=.61cm,font=\small]
+\draw (-0.500,1.870)--(-1.366,1.369)--(-1.866,0.501)--(-1.866,-0.501)--(-1.366,-1.369)--(-0.500,-1.870)--(0.500,-1.870)--(1.366,-1.369)--(1.866,-0.501)--(1.866,0.501)--(1.366,1.369)--(0.500,1.870)--(-0.500,1.870)--cycle;
+\draw (0.500,1.870)--(1.000,2.737)--(0.500,3.605)--(-0.500,3.605)--(-1.000,2.737)--(-0.500,1.870)--(0.500,1.870)--cycle;
+\draw (-0.500,1.870)--(-1.366,1.369)--(-1.866,2.236)--(-1.000,2.737)--cycle;
+\draw (-1.366,1.369)--(-1.866,2.236)--(-2.866,2.236)--(-3.366,1.369)--(-2.866,0.501)--(-1.866,0.501)--(-1.366,1.369)--cycle;
+\draw (-2.866,0.501)--(-1.866,0.501)--(-1.866,-0.501)--(-2.866,-0.501)--cycle;
+\draw (-1.866,-0.501)--(-2.866,-0.501)--(-3.366,-1.369)--(-2.866,-2.236)--(-1.866,-2.236)--(-1.366,-1.369)--(-1.866,-0.501)--cycle;
+\draw (-1.366,-1.369)--(-0.500,-1.870)--(-1.000,-2.737)--(-1.866,-2.236)--cycle;
+\draw (-0.500,-1.870)--(-1.000,-2.737)--(-0.500,-3.605)--(0.500,-3.605)--(1.000,-2.737)--(0.500,-1.870)--(-0.500,-1.870)--cycle;
+\draw (0.500,-1.870)--(1.366,-1.369)--(1.866,-2.236)--(1.000,-2.737)--cycle;
+\draw (1.366,-1.369)--(1.866,-2.236)--(2.866,-2.236)--(3.366,-1.369)--(2.866,-0.501)--(1.866,-0.501)--(1.366,-1.369)--cycle;
+\draw (1.866,0.501)--(2.866,0.501)--(2.866,-0.501)--(1.866,-0.501)--cycle;
+\draw (1.866,0.501)--(2.866,0.501)--(3.366,1.369)--(2.866,2.236)--(1.866,2.236)--(1.366,1.369)--(1.866,0.501)--cycle;
+\draw (1.366,1.369)--(0.500,1.870)--(1.000,2.737)--(1.866,2.236)--cycle;
+\draw (1.000,2.737)--(1.866,2.236)--(2.866,2.236)--(3.732,2.737)--(4.232,3.605)--(4.232,4.607)--(3.732,5.475)--(2.866,5.976)--(1.866,5.976)--(1.000,5.475)--(0.500,4.607)--(0.500,3.605)--(1.000,2.737)--cycle;
+\draw (-0.500,4.607)--(0.500,4.607)--(0.500,3.605)--(-0.500,3.605)--cycle;
+\draw (-0.500,3.605)--(-0.500,4.607)--(-1.000,5.475)--(-1.866,5.976)--(-2.866,5.976)--(-3.732,5.475)--(-4.232,4.607)--(-4.232,3.605)--(-3.732,2.737)--(-2.866,2.236)--(-1.866,2.236)--(-1.000,2.737)--(-0.500,3.605)--cycle;
+\draw (-2.866,2.236)--(-3.366,1.369)--(-4.232,1.870)--(-3.732,2.737)--cycle;
+\draw (-3.366,1.369)--(-4.232,1.870)--(-5.232,1.870)--(-6.098,1.369)--(-6.598,0.501)--(-6.598,-0.501)--(-6.098,-1.369)--(-5.232,-1.870)--(-4.232,-1.870)--(-3.366,-1.369)--(-2.866,-0.501)--(-2.866,0.501)--(-3.366,1.369)--cycle;
+\draw (-3.366,-1.369)--(-2.866,-2.236)--(-3.732,-2.737)--(-4.232,-1.870)--cycle;
+\draw (-2.866,-2.236)--(-3.732,-2.737)--(-4.232,-3.605)--(-4.232,-4.607)--(-3.732,-5.475)--(-2.866,-5.976)--(-1.866,-5.976)--(-1.000,-5.475)--(-0.500,-4.607)--(-0.500,-3.605)--(-1.000,-2.737)--(-1.866,-2.236)--(-2.866,-2.236)--cycle;
+\draw (-0.500,-3.605)--(0.500,-3.605)--(0.500,-4.607)--(-0.500,-4.607)--cycle;
+\draw (0.500,-3.605)--(0.500,-4.607)--(1.000,-5.475)--(1.866,-5.976)--(2.866,-5.976)--(3.732,-5.475)--(4.232,-4.607)--(4.232,-3.605)--(3.732,-2.737)--(2.866,-2.236)--(1.866,-2.236)--(1.000,-2.737)--(0.500,-3.605)--cycle;
+\draw (2.866,-2.236)--(3.366,-1.369)--(4.232,-1.870)--(3.732,-2.737)--cycle;
+\draw (3.366,-1.369)--(4.232,-1.870)--(5.232,-1.870)--(6.098,-1.369)--(6.598,-0.501)--(6.598,0.501)--(6.098,1.369)--(5.232,1.870)--(4.232,1.870)--(3.366,1.369)--(2.866,0.501)--(2.866,-0.501)--(3.366,-1.369)--cycle;
+\draw (3.366,1.369)--(2.866,2.236)--(3.732,2.737)--(4.232,1.870)--cycle;
+\node at (0.000,0.000) {$2025$};
+\node at (-1.183,-2.053) {$A^3$};
+\node at (1.183,-2.053) {$S^2$};
+\node at (1.183,2.053) {$S$};
+\node at (0.000,4.106) {$2A$};
+\node at (-3.549,2.053) {$U$};
+\node at (-4.732,0.000) {$225$};
+\node at (-3.549,-2.053) {$M$};
+\node at (0.000,-4.106) {$T$};
+\node at (3.549,-2.053) {$A+1$};
+\node at (3.549,2.053) {$A-1$};
+\end{tikzpicture}
+\end{center}
+
+\q{2~(2/3/37)}{3} 将编号 $1$ 至 $101$ 的牌均匀随机洗牌，逐张翻开。每张牌若比此前所有翻开的牌都大，就把其编号计入总分，否则不计分。第一张牌必计分。求最后总分为偶数的概率。
+
+\q{3~(3/3/37)}{3} 证明对每个正整数 $m$，都存在由 $2m$ 个连续正整数组成的集合 $S$，满足对任意非负整数 $k,n$，$S$ 若包含 $3^k(3n+1)$ 与 $3^k(3n+2)$ 之一，就也包含另一个。
+
+\q{4~(4/3/37)}{3} 设 $O,H$ 分别为三角形 $ABC$ 的外心与垂心。设 $O_A$ 为三角形 $BOC$ 的外心，循环定义 $O_B,O_C$。设 $H_A$ 为三角形 $OO_BO_C$ 的外心，循环定义 $H_B,H_C$。证明直线 $AH_A,BH_B,CH_C,HO$ 共点。
+
+\q{5~(5/3/37)}{3} 设整数 $N>1$ 的素因数分解为 $N=\prod_{i=1}^n p_i^{e_i}$，其中 $p_1>\cdots>p_n$。定义
+\[
+ A(N)=\frac{\sum_i e_ip_i}{\sum_i e_i}.
+\]
+将 $p_1$ 重复 $e_1$ 次，再将 $p_2$ 重复 $e_2$ 次，以此类推，得到列表 $(q_1,\ldots,q_s)$。以 $F_s=q_s$、$F_i=q_i-1/F_{i+1}$（$i=s-1,\ldots,1$）定义 $B(N)=F_1$。例如 $B(3^3\cdot5^2)=5-1/(5-1/(3-1/(3-1/3)))$。求所有满足 $A(N)=B(N)$ 的 $N$。
+
+\Needspace{9\baselineskip}
+\section*{中文解答}
+\sol{1~(1/3/37)} 如下填法中，$A=3,\ U=9,\ S=1,\ M=25,\ T=18$，字母和为 $57$。逐格按相邻正方形验证，六边形填的是最小公倍数，十二边形填的是乘积，重复值只有 $1$。
+\begin{center}
+\begin{tikzpicture}[x=.61cm,y=.61cm,font=\small]
+\draw (-0.500,1.867)--(-1.366,1.367)--(-1.866,0.500)--(-1.866,-0.500)--(-1.366,-1.367)--(-0.500,-1.867)--(0.500,-1.867)--(1.366,-1.367)--(1.866,-0.500)--(1.866,0.500)--(1.366,1.367)--(0.500,1.867)--(-0.500,1.867)--cycle;
+\draw (0.500,1.867)--(1.000,2.734)--(0.500,3.601)--(-0.500,3.601)--(-1.000,2.734)--(-0.500,1.867)--(0.500,1.867)--cycle;
+\draw (-0.500,1.867)--(-1.366,1.367)--(-1.866,2.234)--(-1.000,2.734)--cycle;
+\draw (-1.366,1.367)--(-1.866,2.234)--(-2.866,2.234)--(-3.366,1.367)--(-2.866,0.500)--(-1.866,0.500)--(-1.366,1.367)--cycle;
+\draw (-2.866,0.500)--(-1.866,0.500)--(-1.866,-0.500)--(-2.866,-0.500)--cycle;
+\draw (-1.866,-0.500)--(-2.866,-0.500)--(-3.366,-1.367)--(-2.866,-2.234)--(-1.866,-2.234)--(-1.366,-1.367)--(-1.866,-0.500)--cycle;
+\draw (-1.366,-1.367)--(-0.500,-1.867)--(-1.000,-2.734)--(-1.866,-2.234)--cycle;
+\draw (-0.500,-1.867)--(-1.000,-2.734)--(-0.500,-3.601)--(0.500,-3.601)--(1.000,-2.734)--(0.500,-1.867)--(-0.500,-1.867)--cycle;
+\draw (0.500,-1.867)--(1.366,-1.367)--(1.866,-2.234)--(1.000,-2.734)--cycle;
+\draw (1.366,-1.367)--(1.866,-2.234)--(2.866,-2.234)--(3.366,-1.367)--(2.866,-0.500)--(1.866,-0.500)--(1.366,-1.367)--cycle;
+\draw (1.866,0.500)--(2.866,0.500)--(2.866,-0.500)--(1.866,-0.500)--cycle;
+\draw (1.866,0.500)--(2.866,0.500)--(3.366,1.367)--(2.866,2.234)--(1.866,2.234)--(1.366,1.367)--(1.866,0.500)--cycle;
+\draw (1.366,1.367)--(0.500,1.867)--(1.000,2.734)--(1.866,2.234)--cycle;
+\draw (1.000,2.734)--(1.866,2.234)--(2.866,2.234)--(3.732,2.734)--(4.232,3.601)--(4.232,4.601)--(3.732,5.468)--(2.866,5.968)--(1.866,5.968)--(1.000,5.468)--(0.500,4.601)--(0.500,3.601)--(1.000,2.734)--cycle;
+\draw (-0.500,4.601)--(0.500,4.601)--(0.500,3.601)--(-0.500,3.601)--cycle;
+\draw (-0.500,3.601)--(-0.500,4.601)--(-1.000,5.468)--(-1.866,5.968)--(-2.866,5.968)--(-3.732,5.468)--(-4.232,4.601)--(-4.232,3.601)--(-3.732,2.734)--(-2.866,2.234)--(-1.866,2.234)--(-1.000,2.734)--(-0.500,3.601)--cycle;
+\draw (-2.866,2.234)--(-3.366,1.367)--(-4.232,1.867)--(-3.732,2.734)--cycle;
+\draw (-3.366,1.367)--(-4.232,1.867)--(-5.232,1.867)--(-6.098,1.367)--(-6.598,0.500)--(-6.598,-0.500)--(-6.098,-1.367)--(-5.232,-1.867)--(-4.232,-1.867)--(-3.366,-1.367)--(-2.866,-0.500)--(-2.866,0.500)--(-3.366,1.367)--cycle;
+\draw (-3.366,-1.367)--(-2.866,-2.234)--(-3.732,-2.734)--(-4.232,-1.867)--cycle;
+\draw (-2.866,-2.234)--(-3.732,-2.734)--(-4.232,-3.601)--(-4.232,-4.601)--(-3.732,-5.468)--(-2.866,-5.968)--(-1.866,-5.968)--(-1.000,-5.468)--(-0.500,-4.601)--(-0.500,-3.601)--(-1.000,-2.734)--(-1.866,-2.234)--(-2.866,-2.234)--cycle;
+\draw (-0.500,-3.601)--(0.500,-3.601)--(0.500,-4.601)--(-0.500,-4.601)--cycle;
+\draw (0.500,-3.601)--(0.500,-4.601)--(1.000,-5.468)--(1.866,-5.968)--(2.866,-5.968)--(3.732,-5.468)--(4.232,-4.601)--(4.232,-3.601)--(3.732,-2.734)--(2.866,-2.234)--(1.866,-2.234)--(1.000,-2.734)--(0.500,-3.601)--cycle;
+\draw (2.866,-2.234)--(3.366,-1.367)--(4.232,-1.867)--(3.732,-2.734)--cycle;
+\draw (3.366,-1.367)--(4.232,-1.867)--(5.232,-1.867)--(6.098,-1.367)--(6.598,-0.500)--(6.598,0.500)--(6.098,1.367)--(5.232,1.867)--(4.232,1.867)--(3.366,1.367)--(2.866,0.500)--(2.866,-0.500)--(3.366,-1.367)--cycle;
+\draw (3.366,1.367)--(2.866,2.234)--(3.732,2.734)--(4.232,1.867)--cycle;
+\node at (0.000,0.000) {$2025$};
+\node at (0.000,2.734) {$30$};
+\node at (-1.183,2.050) {$15$};
+\node at (-2.366,1.367) {$45$};
+\node at (-2.366,-0.000) {$1$};
+\node at (-2.366,-1.367) {$675$};
+\node at (-1.183,-2.050) {$27$};
+\node at (0.000,-2.734) {$54$};
+\node at (1.183,-2.050) {$1$};
+\node at (2.366,-1.367) {$20$};
+\node at (2.366,-0.000) {$5$};
+\node at (2.366,1.367) {$10$};
+\node at (1.183,2.050) {$1$};
+\node at (2.366,4.101) {$12$};
+\node at (-0.000,4.101) {$6$};
+\node at (-2.366,4.101) {$810$};
+\node at (-3.549,2.050) {$9$};
+\node at (-4.732,0.000) {$225$};
+\node at (-3.549,-2.050) {$25$};
+\node at (-2.366,-4.101) {$12150$};
+\node at (-0.000,-4.101) {$18$};
+\node at (2.366,-4.101) {$72$};
+\node at (3.549,-2.050) {$4$};
+\node at (4.732,0.000) {$40$};
+\node at (3.549,2.050) {$2$};
+\end{tikzpicture}
+\end{center}
+
+\sol{2~(2/3/37)} 令 $I_j$ 表示牌 $j$ 是一次新纪录。恰当且仅当 $j$ 在 $\{j,j+1,\ldots,101\}$ 中最先出现。逐步把 $j$ 均匀插入由较大的牌组成的排列，就能生成随机排列；各步插入位置独立，因此 $I_j$ 独立且 $\Pr(I_j=1)=1/(102-j)$。记总分为 $T$，则
+\[
+ \mathbb E((-1)^T)=\prod_{\substack{1\le j\le101\\ j\text{ 奇}}}
+  \left(1-\frac{2}{102-j}\right)=-\frac1{101}.
+\]
+乘积按 $j=101,99,\ldots,1$ 排列为 $(-1)(1/3)(3/5)\cdots(99/101)$。所求概率为 $(1-1/101)/2=\boxed{50/101}$。
+
+\sol{3~(3/3/37)} 称集合成对封闭，若题述每一对数均同时属于或同时不属于该集合。若 $a$ 的三进制数码只有 $0,1$，则区间 $[1,2a]$ 成对封闭。对此作归纳：当 $a=3q$ 时，不被 $3$ 整除的数在区间中已经组成相邻对，被 $3$ 整除的数除以 $3$ 后归约到 $[1,2q]$；当 $a=3q+1$ 时，只比 $[1,6q]$ 多出完整的一对 $6q+1,6q+2$。空区间亦满足。任意正整数 $m$ 有数码为 $-1,0,1$ 的平衡三进制表示（每次取模 $3$ 的这三个代表元之一，再除以 $3$）。把正、负数码分别移到两边，可写成 $m=b-a$，其中 $a,b$ 的普通三进制数码都只有 $0,1$。两个成对封闭前缀之差 $[2a+1,2b]$ 就是所求区间。
+
+\sol{4~(4/3/37)} 取 $O$ 为原点，外接圆半径归一为 $1$，用粗体字母表示相应向量。由 $O_A$ 到 $O,B,C$ 等距，得 $\mathbf o_A=(\mathbf b+\mathbf c)/|\mathbf b+\mathbf c|^2$，其余循环成立。于是 $\mathbf h_A$ 满足
+\[
+ 2\mathbf h_A\cdot(\mathbf a+\mathbf c)
+ =2\mathbf h_A\cdot(\mathbf a+\mathbf b)=1.
+\]
+两式相减知 $\mathbf h_A$ 与 $\mathbf b+\mathbf c$ 平行。令 $D=1+\mathbf a\cdot\mathbf b+\mathbf b\cdot\mathbf c+\mathbf c\cdot\mathbf a$，代回得 $\mathbf h_A=(\mathbf b+\mathbf c)/(2D)$，并有另外两条循环式。只考虑题设外心和直线均有定义的构型，故 $D\ne0$。原垂心向量 $\mathbf h=\mathbf a+\mathbf b+\mathbf c$，满足 $|\mathbf h|^2=1+2D$。向量 $\mathbf h/|\mathbf h|^2$ 同时在 $AH_A,BH_B,CH_C$ 上（分别取端点向量按 $1:2D$ 加权），也在 $HO$ 上。
+
+\sol{5~(5/3/37)} 记列表长度为 $s=\sum e_i$，定义负连分数从尾到头递推。若某个后缀的最简值为 $P/Q$，在前面添一个整数 $q\ge2$ 后得到最简分数 $(qP-Q)/P$。长度为 $t$ 的后缀总满足 $Q\ge t$、$P\ge Q+1$；用上式归纳即得。$P=Q+1$ 仅在该后缀全是 $2$ 时成立，因为 $qP-Q-P=(q-2)P+(P-Q)$。于是当 $s\ge2$ 时，$B(N)$ 的最简分母为第二项起的后缀分子，至少为 $s$，且等号仅当该后缀全为 $2$。由于 $A(N)$ 的最简分母不超过 $s$，只需考虑列表 $(q,2,\ldots,2)$，其中 $2$ 出现 $m=s-1\ge1$ 次。$m$ 个 $2$ 的值为 $(m+1)/m$（直接归纳）。所以等式化为
+\[
+ \frac{q+2m}{m+1}=q-\frac{m}{m+1},
+\]
+即 $q=3$。单项列表恒成立。所有解是素数和 $3\cdot2^m$（$m\ge1$）。
+
+\end{document}
+% === US-USAMTS-Y38-R1-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 美国数学人才选拔赛}\par\smallskip
+第 38 学年第一轮\par
+{\small 交卷截止 2026-10-13}
+\end{center}
+\href{https://files.usamts.org/Problems_38_1.pdf}{官方原卷}\quad \href{https://files.usamts.org/Solutions_38_1.pdf}{官方题解}\quad \href{https://usamts.org/contest/problems/}{主办方档案}\par
+原卷版权归主办方，中文学习稿供个人研习。
+\section*{题面}
+\q{1~(1/1/38)}{2} 在每格填两个数字组成一个数，允许前导 $0$。每行和每列中，数字 $0$ 至 $9$ 各出现一次，且 $25$ 个两位表示两两不同。一个格中的数为素数当且仅当该格画有圆圈。若格内给出一个数字，则它必须出现在所填数的十位或个位。方格外给出的数字是对应行或列的五个数之和的个位。给出一个满足条件的填法，无须证明唯一性。
+\begin{center}
+\begin{tikzpicture}[x=.59cm,y=.59cm]
+\draw (0,0) grid (5,5);
+\draw[thick] (0,0) rectangle (5,5);
+\node at (3.5,4.5) {$1$};
+\draw (3.5,4.5) circle (.34);
+\node at (4.5,4.5) {$5$};
+\node at (0.5,3.5) {$6$};
+\draw (0.5,3.5) circle (.34);
+\node at (1.5,3.5) {$1$};
+\draw (1.5,3.5) circle (.34);
+\node at (3.5,3.5) {$3$};
+\draw (3.5,3.5) circle (.34);
+\node at (4.5,3.5) {$2$};
+\node at (0.5,2.5) {$2$};
+\draw (0.5,2.5) circle (.34);
+\node at (3.5,2.5) {$0$};
+\node at (4.5,2.5) {$1$};
+\node at (0.5,1.5) {$4$};
+\draw (2.5,1.5) circle (.34);
+\node at (0.5,0.5) {$9$};
+\node at (1.5,0.5) {$4$};
+\node at (3.5,0.5) {$8$};
+\draw (4.5,0.5) circle (.34);
+\node at (5.7,4.5) {$5$};
+\node at (5.7,3.5) {$4$};
+\node at (5.7,2.5) {$2$};
+\node at (5.7,1.5) {$3$};
+\node at (5.7,0.5) {$8$};
+\node at (0.5,-.55) {$7$};
+\node at (1.5,-.55) {$4$};
+\node at (3.5,-.55) {$6$};
+\end{tikzpicture}
+\end{center}
+
+\q{2~(2/1/38)}{3} 甲、乙以相同速率从第 $1$ 个正整数开始依次书写。甲写通常的二十进制数，乙用电子表格列名记数：$A,\ldots,Z,AA,AB,\ldots,ZZ,AAA,\ldots$。两人同一时刻所写的表示位数相同时，得一分。
+\begin{enumerate}
+\item 两人各写了 $2026$ 个数时，共得多少分？
+\item 证明得分次数有限，并求最后一次得分所对应的序号 $n$。
+\end{enumerate}
+
+\q{3~(3/1/38)}{3} 睡莲从左至右编号 $0,1,2,\ldots$，青蛙初始在 $0$ 号。每跳向右跨 $j$ 个编号的概率为 $q_j$，这一概率与当前位置无关，且 $\sum_{j\ge1}q_j=1$。已知对每个 $n\ge1$，青蛙曾落在 $n$ 号睡莲上的概率均为 $p$。
+\begin{enumerate}
+\item 用 $p$ 表示 $q_n$。
+\item 求青蛙首次到达或越过 $n$ 号睡莲所需跳数的期望。
+\end{enumerate}
+
+\q{4~(4/1/38)}{3} 如图，两个半径为 $a,b$ 的半圆内接于半径为 $r$ 的大半圆内。两小半圆的直径共用一个端点，另两个端点在大半圆的直径上，各小半圆的弧与大半圆的弧相切。证明 $a+b=r$。
+\begin{center}
+\begin{tikzpicture}[scale=.88]
+\draw (-2.5,0) arc[start angle=180,end angle=0,radius=2.5] -- cycle;
+\draw (-1.98872,0) arc[start angle=-137.53067,end angle=-317.53067,radius=1.11079] -- cycle;
+\draw (1.98872,0) arc[start angle=-32.67513,end angle=147.32487,radius=1.38921] -- cycle;
+\end{tikzpicture}
+\end{center}
+
+\q{5~(5/1/38)}{4} 圆周上有 $n\ge3$ 个可区分的点，每点标一个正整数，标签总和为 $2n+3$。任何圆弧所含各点的标签之和都不等于 $n+1$。问共有多少种标法？旋转或反射后的标法按各点的标签区分。例如 $n=3$ 时，$7,1,1$ 对应的圆弧和可能为 $0,1,2,7,8,9$。
+
+\Needspace{9\baselineskip}
+\section*{中文解答}
+\sol{1~(1/1/38)} 下图给出一组解。逐行逐列检查，均使用数字 $0$ 至 $9$ 各一次。七个带圈数为 $71,67,19,13,23,07,73$，其余为合数，所有提示的末位与行列和一致。
+\begin{center}
+\begin{tikzpicture}[x=.59cm,y=.59cm]
+\draw (0,0) grid (5,5);
+\draw[thick] (0,0) rectangle (5,5);
+\node at (0.5,4.5) {$08$};
+\node at (1.5,4.5) {$62$};
+\node at (2.5,4.5) {$39$};
+\node at (3.5,4.5) {$71$};
+\draw (3.5,4.5) circle (.34);
+\node at (4.5,4.5) {$45$};
+\node at (0.5,3.5) {$67$};
+\draw (0.5,3.5) circle (.34);
+\node at (1.5,3.5) {$19$};
+\draw (1.5,3.5) circle (.34);
+\node at (2.5,3.5) {$85$};
+\node at (3.5,3.5) {$13$};
+\draw (3.5,3.5) circle (.34);
+\node at (4.5,3.5) {$20$};
+\node at (0.5,2.5) {$23$};
+\draw (0.5,2.5) circle (.34);
+\node at (1.5,2.5) {$75$};
+\node at (2.5,2.5) {$64$};
+\node at (3.5,2.5) {$09$};
+\node at (4.5,2.5) {$81$};
+\node at (0.5,1.5) {$14$};
+\node at (1.5,1.5) {$38$};
+\node at (2.5,1.5) {$07$};
+\draw (2.5,1.5) circle (.34);
+\node at (3.5,1.5) {$25$};
+\node at (4.5,1.5) {$69$};
+\node at (0.5,0.5) {$95$};
+\node at (1.5,0.5) {$40$};
+\node at (2.5,0.5) {$12$};
+\node at (3.5,0.5) {$68$};
+\node at (4.5,0.5) {$73$};
+\draw (4.5,0.5) circle (.34);
+\node at (5.7,4.5) {$5$};
+\node at (5.7,3.5) {$4$};
+\node at (5.7,2.5) {$2$};
+\node at (5.7,1.5) {$3$};
+\node at (5.7,0.5) {$8$};
+\node at (0.5,-.55) {$7$};
+\node at (1.5,-.55) {$4$};
+\node at (3.5,-.55) {$6$};
+\end{tikzpicture}
+\end{center}
+
+\sol{2~(2/1/38)} 恰有 $k$ 位时，甲的序号范围为 $[20^{k-1},20^k-1]$，乙的范围为 $[(26^k-1)/25,(26^{k+1}-26)/25]$。分别与 $[1,2026]$ 取交，$k=1,2,3$ 贡献 $19,373,1324$，故得 $\boxed{1716}$ 分。由于 $26^{13}>25\cdot20^{13}$ 且 $(26/20)^k$ 递增，$k\ge13$ 时乙的下界总大于甲的上界。$k=12$ 时直接比较整数幂得
+\[
+ \frac{26^{12}-1}{25}\le20^{12}-1\le\frac{26^{13}-26}{25},
+\]
+故最后一次得分的序号为 $\boxed{20^{12}-1=4\,095\,999\,999\,999\,999}$。
+
+\sol{3~(3/1/38)} 由到达 $n$ 前的最后一片睡莲编号，得 $p=q_n+p\sum_{j=1}^{n-1}q_j$。令 $n=1$ 得 $q_1=p$；相邻两式相减得 $q_{n+1}=(1-p)q_n$，故 $q_n=p(1-p)^{n-1}$。在首次到达或越过 $n$ 前，每次起跳对应一个曾落脚且小于 $n$ 的编号，包括起点 $0$。各编号最多落脚一次，因此用指标变量求和，期望跳数为 $\boxed{1+(n-1)p}$。
+
+\sol{4~(4/1/38)} 以大半圆圆心为原点，直径在横轴上。设两小半圆直径的共端点为 $P=(x,y)$，其余两个端点为 $(u,0),(v,0)$。第一个小半圆圆心为 $((x+u)/2,y/2)$；由内切和半径公式，
+\[
+ (x+u)^2+y^2=4(r-a)^2,\qquad (x-u)^2+y^2=4a^2.
+\]
+相减得 $2ra=r^2-xu$，代回得 $u^2(1-x^2/r^2)=r^2-x^2-y^2$。第二个半圆同理给出 $2rb=r^2-xv$，以及 $v^2(1-x^2/r^2)=r^2-x^2-y^2$。图示构型中 $|x|<r$ 且 $u\ne v$，所以 $u+v=0$。两式相加得 $2r(a+b)=2r^2$，即 $a+b=r$。
+
+\sol{5~(5/1/38)} 令 $L=2n+3$，把 $n$ 个循环前缀和看成模 $L$ 的不同余数，组成集合 $S$。由禁止和为 $n+1$ 的弧及其补弧，$S$ 中无两元素的差为 $n+1$ 或 $n+2$。遍历全部 $L$ 个三元组 $\{a,a+1,a+n+2\}$，每个 $S$ 元素出现三次，每组至多含两个 $S$ 元素，且若含两个，只能是相邻的 $a,a+1$。故至少 $3n-L=n-3$ 对相邻余数同时在 $S$，即至少 $n-3$ 个标签为 $1$。
+\par 若仅一个标签大于 $1$，它是 $n+4$，有 $n$ 种。若有两个较大标签 $b,c$，只包含 $b$ 的弧可取 $b,b+1,\ldots,b+n-2$，$c$ 同理。避开 $n+1,n+2$ 要求每个较大标签不超过 $2$ 或不小于 $n+3$。由 $b+c=n+5$，它们恰为 $2,n+3$，位置任取，共 $n(n-1)$ 种。
+\par 若有三个较大标签 $b_i$，设 $w_i$ 为其余两个较大标签之间、不经过 $b_i$ 的那段上 $1$ 的个数。此时每个 $b_i\le n+2$ 且不能为 $n+1,n+2$，所以 $b_i\le n$。只含 $b_i$ 的弧最大可到 $b_i+n-3-w_i$，故 $b_i\le3+w_i$。由于 $\sum b_i=n+6$、$\sum w_i=n-3$，三个不等式都须取等。反之按此定值，含至多一个较大标签的弧和不超过 $n$，其余弧用补弧可知和至少为 $n+3$。每选三个位置恰有一解。总数为 $n^2+\binom n3=\boxed{\binom{n+2}3}$。
+
+\end{document}
+% === US-LEHIGH-HSMC-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 利哈伊大学高中数学竞赛}\par\smallskip
+第 45 届选拔赛\par
+{\small 比赛日期 2026-03-01}
+\end{center}
+\href{https://www.lehigh.edu/~dmd1/hscontest26-1.pdf}{官方原卷}\quad \href{https://www.lehigh.edu/~dmd1/hscontest26-2.pdf}{官方题解}\quad \href{https://www.lehigh.edu/~dmd1/hs.html}{主办方档案}\par
+按学校公开原卷核对。
+\section*{题面}
+\q{1}{1} （2 分）等差数列 $a_0,a_1,a_2,a_3,a_4$ 的和为 $30$。其中必有哪一个数？
+
+\q{2}{1} （2 分）求最大的正整数 $k$，使对所有整数 $n\ge2$ 都有 $k\mid n^3-n$。
+
+\q{3}{1} （2 分）五位数 $\overline{ABCDE}$ 的各位数字满足 $A>0,\ C=A+B,\ D=B+C,\ E=C+D$。求这类五位数的个数。
+
+\q{4}{1} （2 分）计算 $\sqrt{11112^2-44444}$，答案不用根号。
+
+\q{5}{1} （2 分）$2026!$ 的十进制表示末尾共有多少个连续的 $0$？
+
+\q{6}{1} （3 分）求所有素数 $p$，使得存在整数 $n$，令 $n+p$、$n+7p$ 均为完全平方数。
+
+\q{7}{1} （3 分）求多项式 $x^3-7x^2+13x-7$ 各根的倒数之和，按重数计。
+
+\q{8}{1} （3 分）设 $a_0=1$，且 $a_k=7a_{k-1}+4$（$k\ge1$）。求 $\lim_{k\to\infty}a_k/7^k$。
+
+\q{9}{1} （3 分）求所有边长为整数、周长等于面积的矩形的面积之和，全等矩形只计一次。
+
+\q{10}{1} （3 分）按下列方法作尼泊尔国旗的外框。取水平线段 $AB$，在 $A$ 处向上作垂线 $AC$，其中 $AC=\tfrac43 AB$，并在 $AC$ 上取 $D$ 使 $AD=AB$。连接 $BD$，在其上取 $E$ 使 $BE=AB$。过 $E$ 作 $AB$ 的平行线交 $AC$ 于 $F$，再沿 $FE$ 越过 $E$ 取 $G$ 使 $FG=AB$，连接 $CG$。若 $AB=1$，求外框所围面积。
+
+\q{11}{2} （4 分）一袋糖超过 $400$ 颗。平均分给亚历克斯和他的 $20$ 个朋友，余 $5$ 颗。另一个朋友到来后，把同一袋糖重新均分给 $22$ 人，余 $3$ 颗。袋中原来最少有多少颗糖？
+
+\q{12}{2} （4 分）有两枚公平六面骰，一枚面值为 $1$ 至 $6$，另一枚为 $3$ 至 $8$。独立地做两次试验，每次等概率选一枚并掷出。已知两次面值之和为 $9$，求两次选中同一枚骰的概率。
+
+\q{13}{2} （4 分）对每个 $n=0,\ldots,6$，各有三个重量为 $2^n$ 且不可区分的砝码。从中选若干个，使总重量为 $263$，共有多少种选法？
+
+\q{14}{2} （4 分）求满足 $0<c<b<a$ 且 $a+b+c=100$ 的整数有序三元组 $(a,b,c)$ 的个数。
+
+\q{15}{2} （4 分）正方形 $ABCD$ 的边长为 $4$，$P,Q$ 分别在 $BC,CD$ 上，$BP=DQ=1$。若 $AQ$ 与 $DP$ 交于 $X$，求三角形 $PQX$ 的面积。
+
+\q{16}{2} （5 分）求使 $\left|\sqrt{x^2+4x+8}-\sqrt{x^2+2x+10}\right|$ 取得最大值的实数 $x$。
+
+\q{17}{2} （5 分）一袋有 $10$ 个颜色各异的球。有放回地等概率抽球四次，求抽到的不同颜色数的期望。
+
+\q{18}{2} （5 分）三角形 $ABC$ 中 $AB=5,\ BC=7,\ AC=8$。$E,F$ 在 $AC$ 上，$G,H$ 在 $CB$ 上，$D,J$ 在 $AB$ 上。$DE,FG,HJ$ 各与内切圆相切，且分别平行于 $BC,AB,AC$。求六边形 $DEFGHJ$ 的面积。
+
+\q{19}{3} （5 分）在 $xyz=1$ 且 $x,y,z\ge0$ 的条件下，求 $x^3+4y^2+9z$ 的最小值。
+
+\q{20}{3} （5 分）求从 $(0,0)$ 到 $(14,14)$ 的格路数。每步向量只能为 $(1,0),(0,1),(1,1)$，起点除外，路径不得经过满足 $3\mid m+n$ 的格点 $(m,n)$。
+
+\q{21}{3} （6 分）复平面上 $C_1,C_2,C_3$ 分别为以 $0,4-2i,2+8i$ 为圆心、以 $1,2,4$ 为半径的圆周。求 $\{z_1+z_2+z_3:z_i\in C_i\}$ 的面积。
+
+\q{22}{3} （6 分）在面积为 $1$ 的正五边形中，将每个顶点与距它最远的两个顶点相连。求这些连线围成的内部小正五边形的面积，答案不用三角函数。
+
+\q{23}{3} （6 分）求恰能以 $13$ 种方式写成 $a^2-b^2$ 的最小正整数，其中 $a,b$ 为整数且 $0\le b\le a$。
+
+\q{24}{3} （6 分）设二进制字符串 $X_1=1$。把 $X_n$ 的每个 $0$ 替换成 $1$，每个 $1$ 替换成 $11000$，得到 $X_{n+1}$。例如 $X_2=11000$、$X_3=1100011000111$。求子串 $01$ 在 $X_{2026}$ 中出现的次数。
+
+\q{25}{3} （6 分）黑板上依次写着 $503$ 个有序对
+\[
+ (1007,2),(1006,3),(1005,4),\ldots,(506,503),(505,504).
+\]
+每分钟选出相邻两项，设从左到右为 $(x,y),(x',y')$，用 $\bigl(xyx'/y',xyy'/x'\bigr)$ 替换它们。经过 $502$ 分钟后只剩一项。最终有序对有多少种可能？
+
+\Needspace{9\baselineskip}
+\section*{中文解答}
+\sol{1} 五项的平均数等于居中的 $a_2$，所以 $a_2=30/5=\boxed{6}$。
+
+\sol{2} $n^3-n=(n-1)n(n+1)$，连续三个整数的积必被 $6$ 整除；取 $n=2$ 时积恰为 $6$。
+
+\sol{3} $E=2A+3B$。因各数非负，$E\le9$ 即可保证中间数字合法。$A=1,2,3,4$ 时，$B$ 分别有 $3,2,2,1$ 种，合计 $\boxed{8}$。
+
+\sol{4} $11112^2-11110^2=(11112-11110)(11112+11110)=44444$，所以答案为 $\boxed{11110}$。
+
+\sol{5} 因子 $2$ 比因子 $5$ 多，末尾零数为 $\lfloor2026/5\rfloor+\lfloor2026/25\rfloor+\lfloor2026/125\rfloor+\lfloor2026/625\rfloor=405+81+16+3=\boxed{505}$。
+
+\sol{6} 若 $a^2-b^2=6p$，则 $a,b$ 同奇偶，故 $a-b,a+b$ 均为偶数，$4\mid6p$，推出 $p=2$。取 $n=2$ 时两个平方为 $4,16$，所以 $2$ 确实可行。
+
+\sol{7} 由韦达定理，根的两两乘积之和为 $13$，三根乘积为 $7$，所求为 $\boxed{13/7}$。
+
+\sol{8} 递推除以 $7^k$ 得 $a_k/7^k=1+\sum_{j=1}^k4/7^j$，故极限为 $\boxed{5/3}$。
+
+\sol{9} 若边长为 $u,v$，则 $(u-2)(v-2)=4$ 且 $u,v>2$。不计交换，只有边长 $3,6$ 或 $4,4$ 两种，面积和为 $\boxed{34}$。
+
+\sol{10} 取 $A=(0,0),B=(1,0),D=(0,1),C=(0,4/3)$。令 $h=1/\sqrt2$，因 $BE=1$，$E=(1-h,h)$，从而 $F=(0,h),G=(1,h)$。所求是梯形 $ABEF$ 与三角形 $FCG$ 的面积和，
+\[
+ \tfrac12 h(2-h)+\tfrac12(4/3-h)
+ =\boxed{5/12+\sqrt2/4}.
+\]
+
+\sol{11} 设糖数为 $21k+5$。模 $22$ 时需 $5-k\equiv3$，故 $k\equiv2\pmod{22}$。糖数为 $47+462t$，大于 $400$ 的最小值为 $\boxed{509}$。
+
+\sol{12} 四种有序选骰方案等概率。两种同骰方案各有四种有序面值组合使和为 $9$，两种异骰方案各有六种，故条件概率为 $8/(8+12)=\boxed{2/5}$。
+
+\sol{13} 每个重量的用量 $0,1,2,3$ 唯一写成 $\epsilon+2\eta$，其中 $\epsilon,\eta\in\{0,1\}$。由二进制唯一性，所求等于 $u+2v=263$ 的解数，其中 $0\le u,v\le127$。这要求 $68\le v\le127$，共 $\boxed{60}$ 种。
+
+\sol{14} 允许任意次序和相等时有 $\binom{99}{2}$ 个正整数三元组。恰有两个相等时，相等项可以是 $1$ 至 $49$，单独一项的位置有三种。无三项全相等的解。余下每六种排列恰有一种符合严格大小顺序，答案为 $(\binom{99}{2}-147)/6=\boxed{784}$。
+
+\sol{15} 取 $A=(0,0),B=(4,0),C=(4,4),D=(0,4)$，则 $P=(4,1),Q=(1,4)$。联立 $AQ:y=4x$、$DP:y=4-3x/4$ 得 $X=(16/19,64/19)$。$\triangle PQD$ 面积为 $3/2$，$\triangle QDX$ 面积为 $(4-64/19)/2=6/19$，相减得 $\boxed{45/38}$。
+
+\sol{16} 取 $P=(x,0),U=(-2,2),V=(-1,3)$，表达式即 $|PU-PV|$。由反三角不等式，至多为 $UV=\sqrt2$。等号要求 $P,U,V$ 共线且 $P$ 在 $UV$ 的延长线上。直线 $UV$ 与横轴唯一相交于 $(-4,0)$，此时 $U$ 在 $PV$ 上，确能取等。故 $x=\boxed{-4}$。
+
+\sol{17} 每一种颜色被抽到至少一次的概率为 $1-(9/10)^4$。对十种颜色的出现指标求和，期望为 $\boxed{3439/1000}$。
+
+\sol{18} 由海伦公式，原三角形面积为 $10\sqrt3$，内切圆半径为 $\sqrt3$。三条平行切线各距对应平行边 $2\sqrt3$。若对应边长为 $s$，则从该边对顶点切去的小三角形与原三角形相似，比例为 $1-s/10$。三角形面积各为原面积的 $(1-7/10)^2,(1-8/10)^2,(1-5/10)^2$，所以六边形面积为 $\boxed{31\sqrt3/5}$。
+
+\sol{19} 把 $x^3/2,4y^2/3,9z/6$ 各重复 $2,3,6$ 次应用均值不等式。因 $xyz=1$，得到
+\[
+ x^3+4y^2+9z\ge 11\sqrt[11]{(1/2)^2(4/3)^3(9/6)^6}
+ =\boxed{11\sqrt[11]{27/4}} .
+\]
+当三组数相等时可取等：以该正公共值反解 $x,y,z$，所得乘积为 $1$。
+
+\sol{20} 以 $S$ 表示水平或竖直的一步，以 $D$ 表示对角一步。坐标和模 $3$ 为 $1$ 时只能走 $S$，为 $2$ 时只能走 $D$。若先走 $D$，到和为 $28$ 的唯一型式为 $D(DS)^8D$；若先走 $S$，则为 $SS(DS)^8D$。两种型式分别有 $8$ 和 $10$ 个 $S$，其中恰一半水平，故总数为 $\binom84+\binom{10}5=\boxed{322}$。
+
+\sol{21} 平移后只需研究模分别为 $1,2,4$ 的三个向量之和。最小模为 $4-2-1=1$，最大模为 $7$，两端可取。把前两个向量同向固定并旋转第三个向量，连续取得其间的所有模。整体旋转可得所有辐角，因此区域为圆环，面积为 $\boxed{48\pi}$。
+
+\sol{22} 设外五边形边长 $s$，对角线长 $d$。对连续四点用托勒密定理得 $d^2=s^2+sd$，故 $\phi=d/s=(1+\sqrt5)/2$。任一对角线两端由相交对角线各截去一段长 $s/\phi$：例如 $AC$ 与 $BE$ 交于 $P$，$\triangle ABP$ 的两个底角均为 $36^\circ$，故 $AP=s/(2\cos36^\circ)$；而由相邻三顶点组成的等腰三角形给出 $d=2s\cos36^\circ$，所以 $AP=s^2/d$。因此内边长为 $d-2s/\phi=(2-\phi)s$。面积比为 $(2-\phi)^2=\boxed{(7-3\sqrt5)/2}$。
+
+\sol{23} 对应因子对 $(a-b,a+b)$ 必须同奇偶。若 $N$ 为奇数，解数为 $\lceil\tau(N)/2\rceil$；若 $4\mid N$，两因子各除以 $2$ 后得解数 $\lceil\tau(N/4)/2\rceil$；若 $N\equiv2\pmod4$ 无解。故相应因数数目必须为 $25$ 或 $26$。对任意正整数，$\tau=25$ 的最小值由指数分解 $25=5\cdot5$ 或 $25$ 得到，为 $2^4 3^4=1296$；$\tau=26$ 的最小值为 $2^{12}3=12288$（另一型为素数的 $25$ 次方）。对奇数则把最小素数 $2,3$ 改成 $3,5$，两个下界都大于 $4\cdot1296$。所以最小值为 $\boxed{5184}$。
+
+\sol{24} 记 $v_n,u_n$ 分别为 $X_n$ 中 $1,0$ 的个数，则 $v_{n+1}=2v_n+u_n,\ u_{n+1}=3v_n$，从 $v_1=1,v_2=2$ 得 $v_n=(3^n-(-1)^n)/4$。每个旧的 $1$ 产生一个末尾为 $0$ 的块，且每个新块都以 $1$ 开头，所以一个旧的 $1$ 产生一个跨块的 $01$，但最后一块没有下一块。因末位按 $1,0$ 交替，$X_{2025}$ 以 $1$ 结尾，所求为 $v_{2025}-1=\boxed{(3^{2025}-3)/4}$。
+
+\sol{25} 将 $(x,y)$ 改记为 $[xy,x/y]$，这在正实数上是一一对应。相邻项的合并变成 $[a,b],[c,d]\mapsto[a^2,d^2]$。设左端、右端元素所在的块分别参加 $\ell,r$ 次合并，末态即
+\[
+ \left[2014^{2^\ell},(505/504)^{2^r}\right].
+\]
+因此不同 $(\ell,r)$ 对应不同答案。它们满足 $\ell,r\ge1,\ \ell+r\le503$，因为最后一次之外每次至多触及一个端块，且 $(1,1)$ 不可能（否则末次合并前两端仍是两个单独的端元素）。
+\par 反过来，令 $a=\ell-1,b=r-1$。其中 $1\le a+b\le501$。先只合并内部的 $501$ 项，留下恰好 $a+b$ 个内部块，再让左端吸收前 $a$ 块、右端吸收后 $b$ 块，最后合并两端。故答案为 $\binom{503}{2}-1=\boxed{126252}$。
+
+\end{document}
