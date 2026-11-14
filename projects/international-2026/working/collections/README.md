@@ -12,14 +12,14 @@
 | [保加利亚](#bulgaria) | 25 |
 | [中欧](#central-europe) | 65 |
 | [克罗地亚](#croatia) | 32 |
-| [东亚与东南亚](#east-southeast-asia) | 13 |
+| [东亚与东南亚](#east-southeast-asia) | 17 |
 | [东欧](#eastern-europe) | 69 |
 | [法国](#france) | 22 |
 | [国际奥赛与跨国赛](#global) | 21 |
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲](#latin-america) | 21 |
 | [中东与非洲](#middle-east-africa) | 10 |
-| [美国与加拿大](#north-america) | 63 |
+| [美国与加拿大](#north-america) | 72 |
 | [北欧](#northern-europe) | 11 |
 | [俄罗斯](#russia) | 42 |
 | [塞尔维亚](#serbia) | 28 |
@@ -270,6 +270,10 @@
 | <a id="vn-vmo-d2-2026"></a>[VN-VMO-D2-2026](east-southeast-asia.tex#L803) | [全球补充](../additional-2026/README.md) |
 | <a id="jp-jmo36-final-2026"></a>[JP-JMO36-FINAL-2026](east-southeast-asia.tex#L852) | [全球补充](../additional-2026/README.md) |
 | <a id="jp-jgmo1-final-2026"></a>[JP-JGMO1-FINAL-2026](east-southeast-asia.tex#L899) | [全球补充](../additional-2026/README.md) |
+| <a id="jp-hokkaido-44-2026"></a>[JP-HOKKAIDO-44-2026](east-southeast-asia.tex#L946) | [全球补充](../additional-2026/README.md) |
+| <a id="jp-pilame-prelim-2026"></a>[JP-PILAME-PRELIM-2026](east-southeast-asia.tex#L1053) | [全球补充](../additional-2026/README.md) |
+| <a id="jp-pilame-final-part1-2026"></a>[JP-PILAME-FINAL-PART1-2026](east-southeast-asia.tex#L1208) | [全球补充](../additional-2026/README.md) |
+| <a id="jp-pilame-final-part2-2026"></a>[JP-PILAME-FINAL-PART2-2026](east-southeast-asia.tex#L1278) | [全球补充](../additional-2026/README.md) |
 
 <a id="eastern-europe"></a>
 
@@ -544,6 +548,15 @@
 | <a id="us-nysml-individual-2026"></a>[US-NYSML-INDIVIDUAL-2026](north-america.tex#L7583) | [全球补充](../additional-2026/README.md) |
 | <a id="us-nysml-relay-2026"></a>[US-NYSML-RELAY-2026](north-america.tex#L7650) | [全球补充](../additional-2026/README.md) |
 | <a id="us-nysml-tiebreak-2026"></a>[US-NYSML-TIEBREAK-2026](north-america.tex#L7706) | [全球补充](../additional-2026/README.md) |
+| <a id="us-mmm-power-2026"></a>[US-MMM-POWER-2026](north-america.tex#L7745) | [全球补充](../additional-2026/README.md) |
+| <a id="us-mmm-team-2026"></a>[US-MMM-TEAM-2026](north-america.tex#L7841) | [全球补充](../additional-2026/README.md) |
+| <a id="us-mmm-individual-2026"></a>[US-MMM-INDIVIDUAL-2026](north-america.tex#L7923) | [全球补充](../additional-2026/README.md) |
+| <a id="us-mmm-wolverine-2026"></a>[US-MMM-WOLVERINE-2026](north-america.tex#L8009) | [全球补充](../additional-2026/README.md) |
+| <a id="us-mmm-tiebreak-2026"></a>[US-MMM-TIEBREAK-2026](north-america.tex#L8166) | [全球补充](../additional-2026/README.md) |
+| <a id="us-unco-34-round1-2025"></a>[US-UNCO-34-ROUND1-2025](north-america.tex#L8206) | [全球补充](../additional-2026/README.md) |
+| <a id="us-unco-34-final-2026"></a>[US-UNCO-34-FINAL-2026](north-america.tex#L8287) | [全球补充](../additional-2026/README.md) |
+| <a id="us-unco-35-round1-2026"></a>[US-UNCO-35-ROUND1-2026](north-america.tex#L8403) | [全球补充](../additional-2026/README.md) |
+| <a id="us-ithaca-math-exploration-team-2026"></a>[US-ITHACA-MATH-EXPLORATION-TEAM-2026](north-america.tex#L8496) | [全球补充](../additional-2026/README.md) |
 
 <a id="northern-europe"></a>
 

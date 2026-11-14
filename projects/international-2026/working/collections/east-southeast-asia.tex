@@ -942,3 +942,426 @@ P_n(x)=x^{3n}-3\cdot4^{n-1}x^n-2^{3n-3}.
 
 \sol{4} 将 $100$ 个变量任意分成 $50$ 对。各对内部按黑板所写的关系赋值，在满足它的两种赋值中独立等概率选一种。各对内部的 $50$ 条关系全成立，其他每条以概率 $1/2$ 成立。因此成立条数的期望为 $50+(4950-50)/2=2500$，至少存在一个赋值达到此数。若黑板上全写不等，设有 $t$ 个变量为 $0$，成立条数为 $t(100-t)\le2500$，故 $m=2500$。
 \end{document}
+% === JP-HOKKAIDO-44-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm,top=19mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 第 44 届北海道高中数学竞赛}\par\smallskip
+正赛\par {\small 2026-01-10}
+\end{center}
+\href{https://izumi-math.jp/contest/contest_44/contest_44.html}{赛事档案}\par
+标准赛程限时 210 分钟。主办方按题分发五份 PDF，各题均在相应题册的第 1 页。
+\section*{题面}
+\q{1}{1} 正五边形的顶点依次标有整数 $a,b,c,d,e$。
+\begin{enumerate}
+\item 若每个数都是其两个邻数的平均值，证明五数全相等。
+\item 把每段连续四个顶点的数相加，得到五个和。证明至少一个是偶数。
+\item 定义 $F=ab+bc+cd+de+ea$。求五元组 $(1,2,3,4,5)$、$(1,3,2,4,5)$、$(5,3,2,4,1)$ 对应的 $F$。
+\item 任取按逆时针排列的连续四数 $p,q,r,s$。若 $p<s$ 且 $q<r$，或 $p>s$ 且 $q>r$，就可以交换 $q,r$。证明反复任选可用的四数操作，必在有限步后停止。
+\end{enumerate}\par {\small\href{https://izumi-math.jp/contest/contest_44/44problem1.pdf}{本题原卷}\quad\href{https://izumi-math.jp/contest/contest_44/44solution1.pdf}{官方题解}}
+
+\q{2}{1} 设 $ABCD$ 为圆内接四边形。按以下步骤证明托勒密定理：在射线 $AB,AD$ 上分别取 $S,T$，使 $\triangle ABD\sim\triangle ATS$，相似比为 $1:k$，并使 $ST$ 位于四边形外侧。设直线 $AC$ 与 $ST$ 相交于 $P$。
+\begin{enumerate}
+\item 证明 $\triangle ASP\sim\triangle ACB$，从而求得 $SP=k\,AD\cdot BC/AC$。
+\item 证明 $AB\cdot CD+AD\cdot BC=AC\cdot BD$。
+\item 用托勒密定理求边长为 $1$ 的正五边形的对角线长。
+\item 正七边形边长为 $a$，两种对角线长分别为 $b,c$。用托勒密定理求 $a,b,c$ 的关系。
+\item 正九边形边长为 $1$，有三种对角线长。用方程 $x^3-3x-1=0$ 的正根 $k$ 表示它们。
+\end{enumerate}
+后三问的解答不得使用角的大小。\par {\small\href{https://izumi-math.jp/contest/contest_44/44problem2.pdf}{本题原卷}\quad\href{https://izumi-math.jp/contest/contest_44/44solution2.pdf}{官方题解}}
+
+\q{3}{1} 在平面直角坐标系中，$P$ 从 $A=(10,0)$ 沿与 $x$ 轴正向成 $\alpha$ 的方向以每秒 $3$ 单位出发。$1$ 秒后，$Q$ 从原点 $O$ 沿与 $x$ 轴正向成 $\theta$ 的方向以每秒 $5$ 单位出发。两点均匀直线运动，$0^\circ\le\theta\le\alpha\le180^\circ$，$t\ge0$ 为 $Q$ 从 $O$ 出发后经过的秒数。
+\begin{enumerate}
+\item 分别在 $(t,\theta,\alpha)=(2,45^\circ,90^\circ)$、$(1,60^\circ,120^\circ)$ 时求两点坐标。
+\item 用 $t,\theta,\alpha$ 表示两点坐标。
+\item 当两点重合时，求 $\cos\alpha$ 关于 $t$ 的表达式及 $t$ 的范围；比较 $t=4$ 时 $\theta$ 与 $45^\circ$ 的大小；分别求 $\alpha=60^\circ$、$OQ\perp AP$ 时的 $t$。
+\end{enumerate}\par {\small\href{https://izumi-math.jp/contest/contest_44/44problem3.pdf}{本题原卷}\quad\href{https://izumi-math.jp/contest/contest_44/44solution3.pdf}{官方题解}}
+
+\q{4}{1} 设 $N$ 为非完全平方的正整数，$b$ 为非负整数，$a=\lfloor\sqrt N\rfloor$。对非整数 $y$ 定义 $d(y)=1/(y-\lfloor y\rfloor)$，$d^{(n)}$ 表示迭代 $n$ 次。若 $\lfloor d(b+\sqrt N)\rfloor=\lfloor b+\sqrt N\rfloor$，称 $(N,b)$ 满足性质 P。
+\begin{enumerate}
+\item 求 $d(\sqrt2),d^{(3)}(\sqrt3+1),d^{(10)}(\sqrt{29})$。
+\item 若 $b=0,N=a^2+1$，证明不满足性质 P。
+\item 若 $b=0,N=a^2+2$，证明满足性质 P。
+\item 若 $b=0,N=a^2+k$，且 $2<k<2a+1$，证明不满足性质 P。
+\item 对 $b>0$，用 $a$ 表示满足性质 P 的全部 $(N,b)$。
+\item 证明 $d(b+\sqrt N)=b+\sqrt N$ 当且仅当 $(N,b)=(a^2+1,a)$。
+\item 若 $N=a^2+k$，$1\le k<2a+1$，证明 $d^{(2)}(b+\sqrt N)=b+\sqrt N$ 当且仅当 $b=a$ 且 $k\mid 2a$。
+\end{enumerate}\par {\small\href{https://izumi-math.jp/contest/contest_44/44problem4.pdf}{本题原卷}\quad\href{https://izumi-math.jp/contest/contest_44/44solution4.pdf}{官方题解}}
+
+\q{5}{1} 共有 $N$ 张奖券，其中若干张中奖。比较三种方案的中奖次数期望：同时抽 $k$ 张、逐张抽 $k$ 次且不放回、逐张抽 $k$ 次且每次放回。各次从当前奖券中均匀抽取，且 $k<N$。\par {\small\href{https://izumi-math.jp/contest/contest_44/44problem5.pdf}{本题原卷}\quad\href{https://izumi-math.jp/contest/contest_44/44solution5.pdf}{官方题解}}
+
+\clearpage
+\section*{中文解答}
+\sol{1} \begin{enumerate}
+\item 取最大值所在顶点。它是两个不超过它的数的平均值，故两个邻数也等于它。沿五边形继续得五数相等。
+\item 五个和相加为 $4(a+b+c+d+e)$，是偶数。若五个和都为奇数，总和会是奇数，矛盾。
+\item 逐项代入，分别得 $\boxed{45,42,38}$。
+\item 交换后减去交换前的 $F$，结果是 $pr+qs-pq-rs=(p-s)(r-q)<0$。而五个固定的整数只有有限种排列，故 $F$ 不可能无限下降。
+\end{enumerate}
+
+\sol{2} \begin{enumerate}
+\item $P$ 在 $ST$ 内部，因 $AC$ 位于角 $BAD$ 内。由给定相似和圆周角，$\angle ASP=\angle ADB=\angle ACB$；再用 $A$ 处的同一夹角即得相似。由 $AS=k\,AD$，得 $SP=k\,AD\cdot BC/AC$。
+\item 同理 $\triangle ATP\sim\triangle ACD$，从而 $TP=k\,AB\cdot CD/AC$。代入 $SP+TP=ST=k\,BD$，约去 $k$ 即得所证。
+\item 对四个连续顶点用定理，若对角线长为 $u$，有 $u^2=1+u$。正根为 $\boxed{(1+\sqrt5)/2}$。
+\item 依圆周顺序把顶点记为 $A,B,C,D,E,F,G$，并令 $b,c$ 分别是隔一个、两个顶点的弦长。对 $ABDG$ 用定理得 $ac+ab=bc$，即 $\boxed{1/b+1/c=1/a}$。
+\item 依次标为 $A$ 至 $I$，记三类对角线长为 $u=AC,v=AD,w=AE$。对 $ABCD,ABCF,ACEH$ 分别应用定理，得 $1+v=u^2$、$v+w=uw$、$uv+u=w^2$。由首式 $u>1$，前两式给 $w=u+1$；代入末式得 $u^3-3u-1=0$。该多项式在 $[0,1]$ 为负，在 $[1,\infty)$ 严格递增且趋于无穷，故所求为 $\boxed{k,k^2-1,k+1}$。
+\end{enumerate}
+
+\sol{3} \begin{enumerate}
+\item 第一组为 $P=(10,9),Q=(5\sqrt2,5\sqrt2)$；第二组为 $P=(7,3\sqrt3),Q=(5/2,5\sqrt3/2)$。
+\item $P=(10+3(t+1)\cos\alpha,3(t+1)\sin\alpha)$，$Q=(5t\cos\theta,5t\sin\theta)$。
+\item 重合要求 $|OP|=5t$。展开得 $\cos\alpha=(16t^2-18t-109)/(60(t+1))$。由 $-1\le\cos\alpha\le1$ 解得 $\boxed{7/8\le t\le13/2}$。反之，区间内先取相应的 $\alpha$，再取 $Q=P$ 的极角；向右平移不会增大位于上半平面的方向角，因此 $\theta\le\alpha$。
+\par $t=4$ 时 $\cos\alpha=1/4$，代入横坐标得 $\cos\theta=11/16<\sqrt2/2$，所以 $\theta>45^\circ$。若 $\alpha=60^\circ$，则 $16t^2-48t-139=0$，唯一正根 $\boxed{(6+5\sqrt7)/4}$ 在允许区间内。
+\par 若 $OQ\perp AP$，由角度次序有 $\alpha=\theta+90^\circ$。把 $\overrightarrow{OP}=\overrightarrow{OA}+\overrightarrow{AP}$ 投影到 $OQ$ 及垂直方向，得 $5t=10\cos\theta$、$3(t+1)=10\sin\theta$。消去 $\theta$ 得 $34t^2+18t-91=0$，唯一正根 $\boxed{(-9+5\sqrt{127})/34}$，对应正弦、余弦均为正，满足角度要求。
+\end{enumerate}
+\par 原卷更正本及官方解答的坐标等式确认 $P$ 从 $A$、$Q$ 从 $O$ 出发，计时起点是 $Q$ 离开 $O$。中文稿统一按此录入。
+
+\sol{4} 写 $s=\sqrt N=a+\varepsilon$，其中 $0<\varepsilon<1$，$k=N-a^2$。恒有 $d(b+s)=(s+a)/k$，其整数部分为 $q=\lfloor2a/k\rfloor$。
+\begin{enumerate}
+\item $d(\sqrt2)=1+\sqrt2$。$1+\sqrt3$ 与 $(1+\sqrt3)/2$ 经 $d$ 相互交换，故第三次是 $(1+\sqrt3)/2$。令 $u=\sqrt{29}$，从 $u$ 出发的前五次结果依次为
+\[
+(u+5)/4,\ (u+3)/5,\ (u+2)/5,\ (u+3)/4,\ u+5.
+\]
+这些数的整数部分依次为 $2,1,1,2,10$，故第六次返回第一项。第十次为 $\boxed{u+5}$。
+\item $k=1$ 时 $q=2a>a$，性质 P 不成立。
+\item $k=2$ 时 $q=a$，性质 P 成立。
+\item $k>2$ 时 $q<a$，性质 P 不成立。
+\item 性质 P 等价于 $q=a+b>a$，所以必须 $k=1$，且 $b=a$。反代可知这对确实可行。
+\item 固定点必满足性质 P。若 $b=0$，只可能 $k=2$，此时 $(s+a)/2\ne s$；若 $b>0$，上一问给 $k=1,b=a$，确为固定点。
+\item 二次迭代等式等价于 $(b+s)(s+a-kq)=k$。展开后用 $s$ 的无理性得 $b+a-kq=0$、$N+b(a-kq)=k$。故 $b^2=N-k=a^2$，即 $b=a$ 且 $kq=2a$。反之，这两个条件代回等式即可。
+\end{enumerate}
+
+\sol{5} 设中奖券有 $W$ 张。同时抽取时，每一张中奖券被选中的概率均为 $k/N$，由期望线性，中奖张数期望为 $kW/N$。不放回逐抽可看成先把 $N$ 张券均匀随机排列再取前 $k$ 张，所得无序样本与同时抽取相同。放回逐抽时，各次中奖的概率均为 $W/N$，再用期望线性，得到同一结果 $\boxed{kW/N}$。
+
+\end{document}
+% === JP-PILAME-PRELIM-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm,top=19mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 日本 PILAME 高中校际数学杯}\par\smallskip
+预选赛\par {\small 2026-06-21}
+\end{center}
+\href{https://pilame.jp/26yo_problem.pdf}{主办方原卷}\quad \href{https://pilame.jp/}{赛事档案}\par
+限时 180 分钟。第 1 至 20 题只写结果，第 21 至 24 题须写过程。
+\section*{题面}
+\q{1}{2} 对非负整数 $n$，记 $f(n)$ 为满足 $a+b+c+d+e=n$ 的非负整数五元组数，其中 $a\le2,b\le4,c\le8,d\le16,e\le32$。求使 $f(n)$ 最大的全部 $n$。
+
+\q{2}{2} 平行四边形 $ABCD$ 中，$M$ 是 $CD$ 中点。从 $A$ 向直线 $BM$ 作垂线，垂足为 $H$，且 $BH:HM=2:1$。已知 $BC=5,AH=6$，求 $AB$。
+
+\q{3}{2} 两位数 $a,b,c$ 与三位数 $d$ 满足 $a+b+c=d$，四数各位共使用 $1$ 至 $9$ 各一次。求 $d$ 的最小值。
+
+\q{4}{2} 求最小的非完全平方正整数 $n$，使 $\{\sqrt n\},\sqrt n,90/\{\sqrt n\}$ 依次构成等差数列，其中 $\{x\}=x-\lfloor x\rfloor$。
+
+\q{5}{2} $(a_1,\ldots,a_{100})$ 和 $(b_1,\ldots,b_{150})$ 分别是 $1$ 至 $100$、$1$ 至 $150$ 的排列。求满足 $a_i<b_i$ 对每个 $1\le i\le100$ 成立的有序对数。
+
+\q{6}{3} 凸四边形 $ABCD$ 满足 $AB:BC:CD=1:\sqrt3:2$、$\angle BAD=53^\circ$、$\angle ADC=67^\circ$。求 $\angle ABC$。
+
+\q{7}{3} 求最大的整数 $n\ge10$，使其各位非零，且由不同连续位区间截取的整数两两互素。整段也算一个区间，截得相同整数的不同区间仍分开检查。
+
+\q{8}{3} 将 $1$ 至 $9$ 各填一次到 $3\times3$ 方格。先取各行的中位数，再取它们的中位数 $M_R$。同理由各列得到 $M_C$。求满足 $M_R=M_C+2$ 的填法数，旋转、反射得到的不同填法分别计数。
+
+\q{9}{3} 锐角三角形 $ABC$ 中，$M$ 是 $BC$ 中点，$H$ 是 $A$ 在 $BC$ 上的垂足。在射线 $AH$ 上取 $P$ 使 $AP=BM$。在 $AC,AB$ 上分别取 $E,F$，使 $MEPF$ 为正方形。若 $MF=\sqrt5,AC=6$，求 $AB$。
+
+\q{10}{3} 每次操作同时删去数值恰好等于当前下标的所有项，下标从 $1$ 起。求长度为 $10$ 的正整数数列中，经过至多三次操作能删空的数列数。
+
+\q{11}{4} 函数 $f$ 从正有理数到正整数，满足 $f(1)=1$，$x>1$ 时 $f(x)=f(x-1)+\lfloor x\rfloor$，$0<x<1$ 时 $f(x)=f(1/x)$。求使 $f(x)=100$ 的最小正有理数。
+
+\q{12}{4} 正整数 $a_1,\ldots,a_{20}$ 满足 $m-n\mid a_m+a_n$ 对所有 $m\ne n$ 成立。求最小的 $a_1$。
+
+\q{13}{4} 三角形 $ABC$ 满足 $AB<AC$。内切圆圆心为 $I$，与 $BC,CA,AB$ 分别切于 $D,E,F$。$P$ 是 $D$ 关于 $I$ 的对称点。直线 $AD$ 与内切圆再交于 $Q$，直线 $PQ$ 与 $EF$ 交于 $X$。若 $AX=8,ID=3,PQ=1$，求 $AE$。
+
+\q{14}{4} 锐角三角形 $ABC$ 满足 $AB<AC$，外心为 $O$，垂心为 $H$，外接圆为 $\Gamma$。$\triangle AHO$ 的外接圆与 $\Gamma$ 再交于 $D$。设 $E$ 为 $A$ 到 $BC$ 的垂足，$\triangle ADE$ 的外接圆与直线 $BC$ 再交于 $F$。若 $\cos\angle BAC=\sqrt2/4,\cos\angle EHO=3/4,BC=8\sqrt7$，求 $DF$。
+
+\q{15}{5} 在 $9\times9$ 方格中选择一些格涂黑。对每个 $i$，第 $i$ 行与第 $i$ 列的并恰有 $3$ 个黑格。还要求存在 $0<a_1<\cdots<a_9$，使 $(i,j)$ 格为黑当且仅当 $a_j/a_i$ 为整数。求涂法数，旋转或翻转得到的不同涂法分别计数。
+
+\q{16}{5} 求 $1\le a,b,c\le20$ 的整数三元组数，使 $x^3-ax^2+bcx-c=0$ 有正整数根。
+
+\q{17}{5} 令 $S$ 是 $x^{1000}+x^{999}+\cdots+x+1=0$ 的全部复根。求有多少非空子集 $T=\{t_1,\ldots,t_k\}$，能取全为正实数的 $r_1,\ldots,r_k$，使 $\sum_j r_jt_j$ 为负实数。
+
+\q{18}{5} 设 $a$ 是正有理数的平方，$b,c$ 是正整数，且
+\[
+504+502(-ab-bc+ca+a-b+c)-abc=0.
+\]
+求 $bc$ 的最小值。
+
+\q{19}{6} 在 $S=\{1,\ldots,100\}$ 上取两个置换 $f,g$，使每个 $x\in S$ 都满足 $f(\min(f(x),g(x)))=g(\max(f(x),g(x)))$。求有序对 $(f,g)$ 的个数。
+
+\q{20}{6} 三角形 $ABC$ 满足 $AB<AC$，外接圆为 $\Gamma$。圆 $\Omega$ 与 $AB,AC$ 分别切于 $D,E$，并在 $T$ 与 $\Gamma$ 内切。$AT$ 与 $\Omega$ 的另一交点为 $S$。$\Omega$ 在 $S$ 处的切线与 $\Gamma$ 交于 $X,Y$，其中 $X$ 在不含 $C$ 的弧 $AB$ 上。设 $XD,YE$ 交于 $P$，且 $P$ 在 $BC$ 上、$\angle XPY=90^\circ$。求 $\cos(\angle BAC/2)$ 在有理数域上的最小多项式。
+
+\q{21}{7} 给定正整数 $n$。若正整数集合 $S$ 至少含两个数，且任取其中 $a<b$，与 $a,b$ 不同且满足 $b-a<c<b+a$ 的 $c\in S$ 恰有 $1$ 至 $n$ 个，则称 $S$ 合格。证明合格集合的基数存在最大值，并用 $n$ 表示。
+
+\q{22}{7} 两人在 $2026\times2026$ 方格中交替选择未填的格子。先手总填 $0$，后手总填 $1$，直到填满。求先手无论后手怎样操作都能保证的最大 $n$，使结束时各项和为偶数的行数与列数之和至少为 $n$。
+
+\q{23}{7} 锐角三角形 $ABC$ 满足 $AB<AC$，外心为 $O$，外接圆为 $\Gamma$。直线 $AO$ 与 $BC$ 交于 $D$，$\triangle BDO$ 的外接圆与 $\Gamma$ 再交于 $E$，直线 $AE$ 与 $\triangle BDO$ 的外接圆再交于 $P$。设 $\triangle AOP$ 的外接圆与 $\Gamma$ 再交于 $F$，直线 $FC$ 与 $\triangle AOP$ 的外接圆再交于 $X$。证明 $XD=XC$。
+
+\q{24}{7} 是否存在整数 $t\ge5$，使每个正整数 $a$ 对应的方程 $ax^2+x=(a+t)y^2+y$ 都有正整数解 $(x,y)$？
+
+\clearpage
+\section*{中文选题解答}
+\sol{1} 前四项的和 $s$ 可取 $0$ 至 $30$ 的每个整数。对每组前四项，恰有一个候选 $e=n-s$。当且仅当 $[n-32,n]$ 包含 $[0,30]$ 时，全部前四项都能配上 $e$，达到上界 $3\cdot5\cdot9\cdot17$。故为 $\boxed{30,31,32}$。
+
+\sol{2} 取 $H=(0,0),A=(0,6),B=(-2t,0),M=(t,0)$。由 $M=(C+D)/2$ 及 $D=A+C-B$，得 $C=M+(B-A)/2=(0,-3)$。于是 $BC^2=4t^2+9=25$，故 $AB^2=4t^2+36=52$，答案 $\boxed{2\sqrt{13}}$。
+
+\sol{3} 设三个加数十位之和为 $T$、个位之和为 $U$，$d$ 的数码和为 $S$。则 $T+U+S=45$，故 $d\equiv -S\equiv -d\pmod9$，从而 $9\mid d$。小于 $153$ 且各位非零互异的候选仅有 $126,135$。设 $d=100+10v+w$，则 $10T+U=d$、$T+U=45-1-v-w$，所以 $9T=56+11v+2w$。对 $126,135$，得 $T$ 分别为 $10,11$；未使用数码中的最小三个十位和分别至少为 $3+4+5=12$、$2+4+6=12$，均不可能。$26+48+79=153$ 可行，答案 $\boxed{153}$。
+
+\sol{4} 记 $m=\lfloor\sqrt n\rfloor$、$r=\sqrt n-m>0$。等差条件给 $r+90/r=2(m+r)$，即 $r^2+2mr=90$，等价于 $n=m^2+90$。要使 $m$ 是下取整，须 $90<2m+1$，故最小 $m=45$，答案 $\boxed{2115}$。
+
+\sol{5} 先定 $a$。依 $a_i$ 从大到小填相应的 $b_i$。当 $a_i=j$ 时，原有 $150-j$ 个更大的数，其中恰有 $100-j$ 个已经被使用，所以每步有 $50$ 个选择。其余 $50$ 项任排，结果为 $\boxed{100!\,50^{100}\,50!}$。
+
+\sol{6} 缩放使 $A=(0,0),B=(1,0)$，并取 $D$ 在 $AB$ 下方。设 $AD=t$，则 $D=(t\cos53^\circ,-t\sin53^\circ)$。由凸性和两角可知 $\overrightarrow{DC}$ 方向角为 $180^\circ-53^\circ-67^\circ=60^\circ$，故 $\overrightarrow{BC}=(t\cos53^\circ,\sqrt3-t\sin53^\circ)$。令其长度为 $\sqrt3$，得 $t=2\sqrt3\sin53^\circ$。因而 $\overrightarrow{BC}/\sqrt3=(\sin106^\circ,\cos106^\circ)$，方向角为 $-16^\circ$。与向左的 $BA$ 所成内角为 $\boxed{164^\circ}$。
+
+\sol{7} 逐位扩展合法前缀，每添一位只需检查新出现的全部后缀与既有区间及彼此之间的最大公因数。算法如下，其中 $C$ 是旧区间值的列表，重复值也保留：
+\[
+S_0=\{(\text{空串},[])\}.
+\]
+对 $S_k$ 中的 $(s,C)$ 及 $j=1,\ldots,9$，令 $T$ 为字符串 $sj$ 的全部非空后缀的整数值。仅在 $T$ 的任意两项及 $T,C$ 的任意跨组两项均互素时，把 $(sj,C+T)$ 加入 $S_{k+1}$。计算得长度 $1,2,3,4$ 的合法串数依次为 $9,29,37,0$，长度 $3$ 的最大串为 $971$。例如它的区间值为 $9,7,1,97,71,971$，两两互素。故答案 $\boxed{971}$。
+
+\sol{8} 定义 $m(a,b,c)=a+b+c-\max(a,b,c)-\min(a,b,c)$。按字典序遍历 $1$ 至 $9$ 的排列 $p$，依行填入。用零起始下标，对每个排列分别计算
+\[
+r=m\bigl(m(p_0,p_1,p_2),m(p_3,p_4,p_5),m(p_6,p_7,p_8)\bigr),\qquad
+c=m\bigl(m(p_0,p_3,p_6),m(p_1,p_4,p_7),m(p_2,p_5,p_8)\bigr).
+\]
+对 $c=1,\ldots,7$ 分别累计 $r=c+2$ 的次数，所得依次为 $0,0,0,10368,0,0,0$。遍历每种填法恰一次，所以答案 $\boxed{10368}$。
+
+\sol{9} 取 $A=(0,0),P=(0,t),M=(u,h)$，令 $C$ 在 $B$ 的右侧，则 $B=(u-t,h),C=(u+t,h)$ 且 $|u|<t$。旋转半条对角线 $MP$ 得
+\[
+E=\tfrac12(u+h-t,h+t-u),\qquad
+F=\tfrac12(u-h+t,h+t+u),
+\]
+或两点对换。若 $E$ 取后一坐标，由 $A,E,C$ 共线推出 $h^2+(u+t)^2=0$，不可能。因此取前者，共线给 $h^2-2ht-t^2+u^2=0$。结合 $MP^2=u^2+(h-t)^2=10$，得 $t^2=5$。又 $AC^2=10+2t(u+h)=36$，令 $v=tu$，则 $th=13-v$。代回 $MP^2=10$ 得 $v^2+(8-v)^2=50$，故 $v=1$ 或 $7$。因 $|u|<t$，取 $v=1$，所以 $AB^2=AC^2-4tu=32$，答案 $\boxed{4\sqrt2}$。
+
+\sol{10} 设原位置 $i$ 的项在第 $t_i\in\{1,2,3\}$ 轮被删。第 $r$ 轮开始时，若该项仍在，其下标为 $j_i(r)=1+\#\{h<i:t_h\ge r\}$。故原项必为 $j_i(t_i)$，且所有 $r<t_i$ 都须有 $j_i(r)\ne j_i(t_i)$。反之，对任一满足这些检验的删除轮次串，按此赋值，归纳每轮恰好删去预定项。遍历 $3^{10}$ 个轮次串，按最大轮次 $1,2,3$ 计得 $1,511,9330$，答案 $\boxed{9842}$。
+
+\sol{11} 若 $x=m+r$、$m\ge1,0<r<1$，则 $f(x)=m(m+1)/2+f(1/r)$，而 $f(m)=m(m+1)/2$。要找最小的 $x$，等价于找取值 $100$ 的最大 $x>1$ 再取倒数。最大可能整数部分是 $13$，其余数须为取值 $9$ 的最小 $u>1$ 的倒数。
+\par $f$ 仅在 $1$ 取 $1$，且不取 $2$。取值 $3$ 的唯一 $u>1$ 是 $2$，故取 $4,5$ 的唯一 $u>1$ 依次是 $3/2,5/3$（按三角数试整数部分）。对 $8$，整数部分 $3$ 要求余值 $2$，不可行；整数部分 $2$ 要求余值 $5$，得到最大 $u=2+3/5=13/5$。对 $9$，最小 $u>1$ 因此为 $1+5/13=18/13$。最后取值 $100$ 的最大自变量为 $13+13/18$，所求 $\boxed{18/247}$。
+
+\sol{12} 若三个下标模 $q$ 同余，任意两者的数之和都被 $q$ 整除，故各数的两倍被 $q$ 整除。对 $q=8,9,5,7$ 分别在下标 $1,1+q,1+2q$ 使用此性质，得到 $4,9,5,7$ 都整除 $a_1$，故 $1260\mid a_1$。
+\par 令 $a_1=1260$。为构造其余各项，只需对 $16,9,5,7,11,13,17,19$ 分别指定剩余类。模 $9,5,7$ 全取零。模 $16$ 令 $a_{17}\equiv-1260$、$a_9\equiv4$、$a_1\equiv1260$，其余全零。这三个非零项模 $8$ 同为 $4$，对应下标模 $8$ 同为 $1$，并且相差 $16$ 的唯一非零对满足相消。它们均为 $4$ 的倍数，故较低二次幂也满足约束。模每个 $p\in\{11,13,17,19\}$，令 $a_{1+p}\equiv-1260$、$a_1\equiv1260$，其他全零。由中国剩余定理可逐项取正整数。每个下标差的各素幂条件均成立，故最小值 $\boxed{1260}$。
+
+\sol{13} 取 $I=(0,0),D=(0,-3),P=(0,3)$。由 $PQ=1$ 及 $|IQ|=3$，可反射坐标系取 $Q=(\sqrt{35}/6,17/6)$。直线 $DQ$ 上的点 $A$ 写为 $(v,\sqrt{35}v-3)$，而 $PQ$ 上的 $X$ 写为 $(\sqrt{35}u,3-u)$。因 $E,F$ 为切点，直线 $EF$ 上任一点 $X$ 满足 $\overrightarrow{IA}\cdot\overrightarrow{IX}=9$，故 $u=6-\sqrt{35}v$。于是 $A,X$ 的纵坐标相同，且 $AX=|6\sqrt{35}-36v|=8$。
+\par 又 $AE^2=|IA|^2-9=v(36v-6\sqrt{35})>0$。两个候选 $v=(6\sqrt{35}\pm8)/36$ 都为正，只能取加号。故 $\boxed{AE=\sqrt{12\sqrt{35}+16}/3}$。
+
+\sol{15} 每个对角格为黑。把黑格 $(i,j)$（$i<j$）画成由 $i$ 指向 $j$ 的边，则每个顶点恰有两条边。若有两条连续有向边，整除的传递性会闭合一个三角形；该三角形已用尽三点的度。否则整个连通分量是一条偶环，边的方向交替，顶点按编号分成局部极大与局部极小。故 $9$ 点的分量大小只能是 $3+3+3$ 或 $3+6$。
+\par 反之，这些有向图都是传递关系。为每个顶点 $i$ 取不同素数 $p_i$，令 $a_i$ 为 $p_i$ 及所有能到达 $i$ 的顶点的素数之积。这样整除关系正好是所给偏序。可依次选取足够大的新素数，使 $a_i$ 递增。
+\par 三个三角形的分法有 $9!/(3!^3\,3!)=280$ 种。任选三角形的顶点有 $\binom93$ 种；其余六个点组成的交替六环，可按每个固定六环的交替排序计数。六个位置以最小元素为第一个低点，依次记 $1,H_1,L_2,H_2,L_3,H_3$，要求 $H_1>L_2$、$H_2>L_2,L_3$、$H_3>L_3$。枚举 $L_2,L_3$ 可取的无序对，其中 $\{2,3\}$ 有 $6$ 种高点排列，$\{2,4\}$ 有 $2$ 种，$\{3,4\}$ 有 $2$ 种，其余无解。对两个低点的两种顺序总数为 $20$，反向重复一遍，故有 $10$ 种。答案 $280+84\cdot10=\boxed{1120}$。
+
+\sol{16} 由整数根条件 $x\mid c$。写 $c=xh$，原式化为 $x(x-a+bh)=h$，故 $x\mid h$，记 $h=xk$。此时 $c=x^2k$、$a=x+bxk-k$。只需对 $1\le x\le4$、$1\le k\le\lfloor20/x^2\rfloor$、$1\le b\le20$ 依此生成三元组，保留 $1\le a\le20$ 并去重。按 $c=1,\ldots,20$ 分组得
+\[
+20,10,7,13,4,4,3,8,9,2,2,5,2,2,2,8,2,5,2,3.
+\]
+求和为 $\boxed{113}$。
+
+\sol{17} 根为 $1001$ 次单位根除去 $1$，上下半平面各 $500$ 个，没有负实根。把上半平面根按自正实轴逆时针的角编号 $i=1,\ldots,500$，下半平面根按顺时针角编号 $j=1,\ldots,500$。一对上下根用正系数消去虚部，结果的实部符号等于 $\sin(2\pi(i+j)/1001)$ 的符号。若 $i+j\ge501$，它为负，且可给其他根赋足够小的正权重，再微调这一对以消去虚部，仍为负。若全部上下对都不满足，任何消去虚部的正线性组合也不可能为负：把上下两边的虚部权重分别归一化成概率，再按两侧权重的乘积把组合写成二元消虚组合之和。
+\par 因而只需计最大上编号 $i$ 与最大下编号 $j$ 满足 $i+j\ge501$ 的子集。答案为
+\[
+\sum_{s=501}^{1000}(1001-s)2^{s-2}
+=\boxed{2^{1000}-502\cdot2^{499}}.
+\]
+
+\sol{18} 令 $N=bc$。整理得 $aD=U$，其中 $D=502(c-b+1)-N$、$U=502(N+b-c)-504$。取 $(b,c)=(5,14)$，得 $a=1369/225=(37/15)^2$，所以只需排查 $N\le70$。可按下列有限整数检验复算：对 $N=1,\ldots,70$，令 $b$ 遍历 $N$ 的正因数，置 $c=N/b$；若 $D=0$ 则只有 $U=0$ 可行，否则要求 $DU>0$。把 $|D|,|U|$ 同除以 $\gcd(|D|,|U|)$，检查所得两个整数是否都是完全平方。逐个检验后，唯一保留项为 $(N,b,c)=(70,5,14)$。因此最小值 $\boxed{70}$。
+
+\sol{19} 设置换 $h=g\circ f^{-1}$。把 $y=f(x)$ 代入，得到
+\[
+f(\min(y,h(y)))=h\bigl(f(\max(y,h(y)))\bigr).
+\]
+在 $h$ 的任一非平凡循环中取最小元素 $m$，令前驱 $u$、后继 $v$。由 $y=u,m$ 的两个式子，$h(f(u))=f(m)=h(f(v))$，故 $u=v$。所以 $h$ 只能由不动点和对换组成。若 $\{u,v\}$ 是一个对换，条件等价于 $\{f(u),f(v)\}$ 也是一个对换；不动点须被 $f$ 送到不动点。即 $f$ 在对换的集合及不动点的集合上分别作任意置换，每个对换内还能互换。
+\par 若 $h$ 有 $k$ 个对换，共有 $100!/[2^k k!(100-2k)!]$ 种 $h$，每种配有 $2^k k!(100-2k)!$ 种 $f$，而 $g=h\circ f$ 唯一。对 $k=0,\ldots,50$ 求和，答案 $\boxed{51\cdot100!}$。
+
+\sol{21} 设 $m=\min S$。若 $S$ 无穷，任取足够大的 $b\in S$，对 $(m,b)$ 用条件得某个 $c\ne m,b$ 与 $b$ 相距小于 $m$。把 $b,c$ 排序成 $u<v$，则 $v-u<m$，且 $u+v$ 随 $b$ 无界。因此可让区间 $(v-u,u+v)$ 包含 $S$ 的最小 $n+3$ 个元素，去掉 $u,v$ 后仍至少 $n+1$ 个，矛盾。
+\par 若 $S$ 有限，取 $b=\max S$。对 $(m,b)$ 取得 $c$ 后必有 $c<b$、$b-c<m$，因而区间 $(b-c,b+c)$ 包含整个 $S$。于是 $|S|-2\le n$。反之取 $S=\{n+2,n+3,\ldots,2n+3\}$，共 $n+2$ 项，任意三项都是非退化三角形的边长，所以每对恰有 $n$ 个可用第三项。最大基数为 $\boxed{n+2}$。
+
+\sol{24} 对任意 $t\ge5$，可写 $t=g(v^2-u^2)$，其中 $v>u\ge1$、$g\ge1$ 均为整数。若 $t$ 为奇数，取 $g=1,v=u+1,u=(t-1)/2$；若 $t\equiv2\pmod4$，取 $g=2,v=u+1,u=(t/2-1)/2$；若 $4\mid t$，取 $g=1,v=u+2,u=t/4-1$。取 $a=gu^2$，则 $a+t=gv^2$。
+\par 若有正整数解，原式先推出 $x>y$，再推出 $g(ux-vy)(ux+vy)=y-x<0$。由于 $ux-vy$ 为负整数，其绝对值至少为 $1$，所以 $x-y\ge g(ux+vy)\ge x+y$，矛盾。故 $\boxed{\text{不存在}}$。
+
+\end{document}
+% === JP-PILAME-FINAL-PART1-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm,top=19mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 日本 PILAME 高中校际数学杯}\par\smallskip
+决赛第一场\par {\small 2026-08-10}
+\end{center}
+\href{https://pilame.jp/problem-2026ke1.pdf}{主办方原卷}\quad \href{https://pilame.jp/}{赛事档案}\par
+限时 210 分钟。8 题均须写过程。
+\section*{题面}
+\q{1}{2} 给定正整数 $n$。从 $1$ 至 $m$ 取 $2n$ 项组成数列，要求任意两组不同的 $n$ 个下标按升序抽出的两个子数列都不同。求最小的 $m$。
+
+\Needspace{12\baselineskip}
+\q{2}{2} $m,n\ge2$。把若干边长 $1$ 的正方形砖放在 $m\times n$ 方格上。每块砖可旋转，沟槽连接两条相邻边的中点，在砖中央转直角。要求所有砖的沟槽连成唯一一条闭曲线，且任意两个空格不共边。砖不重叠、不越界。求所有可行的 $(m,n)$。
+\begin{center}
+\begin{tikzpicture}[scale=.46]
+\draw (0,0) rectangle (1,1);
+\draw[very thick] (.5,1)--(.5,.5)--(1,.5);
+\begin{scope}[xshift=3cm]
+\fill[gray!35] (0,0) rectangle (1,1) (0,3) rectangle (1,4) (3,0) rectangle (4,1) (3,3) rectangle (4,4);
+\draw[gray] (0,0) grid (4,4);
+\draw[very thick] (1.5,.5)--(2.5,.5)--(2.5,1.5)--(3.5,1.5)--(3.5,2.5)--(2.5,2.5)--(2.5,3.5)--(1.5,3.5)--(1.5,2.5)--(.5,2.5)--(.5,1.5)--(1.5,1.5)--cycle;
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\q{3}{3} 在 $\triangle ABC$ 的边 $BC$ 上依次取 $B,D,E,C$，其中 $D,E$ 为不同内点。记 $\triangle ABC,\triangle BAD,\triangle CAE$ 的内心为 $I,I_1,I_2$，后两三角形内切圆分别为 $\omega_1,\omega_2$。设 $\ell$ 是两圆除 $BC$ 外的公外切线，即两圆在切线同侧。若 $\triangle II_1I_2$ 的外接圆 $\Omega$ 与 $\ell$ 相切，证明 $\Omega$ 也与 $\triangle ABC$ 的外接圆相切。
+
+\q{4}{3} 求所有 $f:\mathbb Z_{>0}\to\mathbb Z_{>0}$，使任意正整数 $m,n$ 对应的 $f(m+f(n))^2-4f(m)n$ 都是整数的平方，允许为零。
+
+\q{5}{3} 设锐角三角形 $ABC$ 满足 $AB<AC$，外接圆为 $\Gamma$，外心为 $O$，垂心为 $H$。令 $M$ 为 $AH$ 的中点，$N$ 为 $\Gamma$ 上含 $A$ 的弧 $BC$ 的中点，$T$ 为 $\Gamma$ 在 $B,C$ 处的切线交点。以 $AH$ 为直径的圆与 $\Gamma$ 再交于 $P$，$\Gamma$ 在 $P$ 处的切线与 $HT$ 交于 $Q$，而 $MO$ 与 $NQ$ 交于 $R$。若 $N,Q,R$ 依次共线，证明 $\angle NPQ=\angle QPR$。
+
+\q{6}{3} 求使 $5^{2026}\mid4^n+3^n+2^n+1$ 的最小正整数 $n$。
+
+\q{7}{4} 把边长为 $n\ge3$ 的等边三角形按与三边平行的线分成 $n^2$ 个单位三角格。一开始在若干格放史莱姆。此后若一格有至少两个共边邻格已被占据，便被占据；若朝上的一格已被占据，共用其水平底边的朝下格也被占据。已占据的格不会清空。求最终占据所有格所需的最少初始格数。
+
+\q{8}{4} 求所有 $f:\mathbb Q\to\mathbb Q$，使任意 $x,y\in\mathbb Q$ 均满足 $f(f(x))f(f(y))+f(x+y)=f(x)f(y)$。
+
+\clearpage
+\section*{中文选题解答}
+\sol{1} 若相同数位于下标 $i<j$ 且 $j-i\le n$，区间 $[i,j]$ 之外至少有 $n-1$ 项。固定其中 $n-1$ 项，再在第 $i,j$ 项二选一，就得到相同的两个子数列，矛盾。因此相同值的下标之差至少为 $n+1$，前 $n+1$ 项互异，故 $m\ge n+1$。
+\par 取数列 $(1,\ldots,n-1,n,n+1,1,\ldots,n-1)$。若两组下标首次不同的位置分别使用 $i<j$，而对应数相等，则 $j=i+n+1$。在这一对之前，至多有 $i-1$ 个位置；在之后，使用 $j$ 的子数列至多再有 $2n-j$ 项。加上这对，总长至多 $i+2n-j=n-1$，矛盾。故最小值 $\boxed{n+1}$。
+
+\sol{8} 令 $c=f(0),d=f(c),g=f\circ f$。代入 $y=0$ 得 $(c-1)f(x)=d g(x)$，而 $d^2=c^2-c$。若 $d\ne0$，则 $g$ 为 $f$ 的常数倍，方程化为 $f(x+y)=f(x)f(y)/c$。于是 $f(x)/c$ 是从 $(\mathbb Q,+)$ 到 $(\mathbb Q^\times,\cdot)$ 的同态。它的每个值都是所有正整数次的有理数幂，只能为 $1$。这会使 $f\equiv c$，原方程再给 $c=0$，矛盾。
+\par 于是 $d=0$，且 $c=0$ 或 $1$。前者给 $f\equiv0$；后者有 $f(1)=0$。代入 $y=1$ 得 $g(x)=-f(x+1)$，故 $g(1)=1,f(2)=-1$。记 $e=f(-1)$，代入 $y=-1$ 得 $f(x-1)=ef(x)-f(x+1)$，从而
+\[
+g(x+y)=f(x)g(y)+g(x)f(y)+e g(x)g(y).
+\]
+令 $z$ 为 $Z^2-eZ+1=0$ 的任一根。上式与原式表明 $F(x)=f(x)+zg(x)$ 满足 $F(x+y)=F(x)F(y)$、$F(0)=1$，且 $F(1)=z$。
+\par 若 $z$ 非有理，数域的非平凡共轭把 $z$ 变为 $z^{-1}$。因此 $F(x)$ 的范数是有理数，且若 $x=a/b$，其 $b$ 次幂等于 $F(1)$ 的范数的 $a$ 次幂，即 $1$。又范数等于 $F(x/2)$ 的范数的平方，故恒为 $1$。这说明 $F(x)+F(x)^{-1}$ 为有理数；若 $z$ 有理，此结论也显然成立。
+\par 令 $T_m$ 为满足 $T_m(w+w^{-1})=w^m+w^{-m}$ 的整系数多项式。它由 $T_0=2,T_1=X,T_{m+1}=XT_m-T_{m-1}$ 得出，$m\ge1$ 时首一。若有理数的既约分母为 $q$，则经 $T_m$ 后的既约分母是 $q^m$，因为乘去分母后分子与 $q$ 互素。对 $F(x/m)+F(x/m)^{-1}$ 应用此结论，可知 $F(x)+F(x)^{-1}$ 的分母是任意 $m$ 次幂，只能为 $1$。
+\par 对固定 $x$，当 $m$ 变化时，$F(x/m)$ 是 $F(x)$ 的 $m$ 次根，故其绝对值及其逆的绝对值有统一上界。于是 $F(x/m)+F(x/m)^{-1}$ 只取有限个整数值，$F(x/m)$ 也只取有限个值。若 $F(x)$ 不是单位根，一个值就不能同时是它不同次数的根，矛盾。因此 $F(x)$ 是单位根。所有这样的值绝对值为 $1$，而 $F(x)+F(x)^{-1}$ 是 $[-2,2]$ 中的整数，所以整个像集有限。设该有限乘法群的阶为 $h$，则 $F(x)=F(x/h)^h=1$。特别地 $z=1$，故 $e=2$。
+\par 此时 $f+g=1$。代入 $g$ 的加法公式得 $g(x+y)=g(x)+g(y)$，且 $g(1)=1$，所以 $g(x)=x$、$f(x)=1-x$。直接代入验证，全部解为 $\boxed{f(x)\equiv0\ \text{或}\ f(x)=1-x}$。
+
+\end{document}
+% === JP-PILAME-FINAL-PART2-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm,top=19mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 日本 PILAME 高中校际数学杯}\par\smallskip
+决赛第二场\par {\small 2026-08-11}
+\end{center}
+\href{https://pilame.jp/problem-2026ke2.pdf}{主办方原卷}\quad \href{https://pilame.jp/}{赛事档案}\par
+限时 120 分钟。第 1、2 题须写过程，第 3 至 10 题只写结果。
+\section*{题面}
+\q{1}{3} 设 $d(m)$ 为正整数 $m$ 的正因数个数。证明对任意正整数 $a,N$，存在正整数 $n$ 使 $d(n+d(n^2+a))>N$。
+
+\q{2}{3} 求所有实数 $k$，使存在正实数 $a_1,\ldots,a_{2026}$，对每个 $1\le i\le2024$ 有 $a_i+a_{i+2}\le k a_{i+1}$。
+
+\q{3}{4} 设 $S=\{1,\ldots,n\}$。对每个函数 $f:S\to S$ 画出从 $(i,0)$ 到 $(f(i),1)$ 的线段。若线段对中有 $a$ 对在内点交叉、$b$ 对共端点，定义得分为 $2a+b$。求所有函数的得分之和。
+
+\q{4}{4} 求所有满足 $\gcd(a^4+1,b^4+1)=(b-3a)(b-4a)$ 的正整数对 $(a,b)$。
+
+\q{5}{4} 在横纵坐标都为 $0$ 至 $1013$ 的整数格点间，以桥连接所有相距 $1$ 的点。对任意从 $(0,0)$ 到 $(1013,1013)$ 的长度为 $2026$ 的路径 $P$，定义其得分为使 $P$ 成为唯一仍可走的最短路径所须拆去的最少桥数。求所有 $\binom{2026}{1013}$ 条最短路径的得分之和。
+
+\q{6}{5} 锐角三角形 $ABC$ 满足 $AB<AC$，$AP$ 为其外接圆的直径。取 $D\in BC,E\in BA$，使 $D$ 为 $PE$ 的中点。$\triangle CDE$ 的外接圆与 $\triangle ABC$ 的外接圆再交于 $F$。$\triangle AFE$ 的外接圆与 $AC$ 再交于 $G$。若 $AB\perp FG$、$FP=16$、$GE=7$，求 $BC$。
+
+\q{7}{5} 设 $S\subseteq\{1,\ldots,10000\}$，至少含四个元素。对任意 $a<b<c<d$ 属于 $S$，三个差 $b-a,c-b,d-c$ 都不能作为非退化三角形的边长。求 $|S|$ 的最大值。
+
+\q{8}{5} 锐角三角形 $ABC$ 满足 $AB<AC$，$M$ 是 $BC$ 的中点。取外接圆上不含 $C$ 的弧 $AB$ 的内点 $P$，令 $X=AM\cap BP$、$Y=AM\cap CP$。$\triangle BPY$ 与 $\triangle CPX$ 的外接圆再交于 $Q$。若 $AB=9,AC=10,PQ=6,XY=14$，求 $BC$。
+
+\q{9}{6} 在 $2026\times2026$ 的方格中，初始在若干格各放一枚棋子。每次可任取一枚棋子移动，行号、列号的绝对改变量按任意顺序为 $1253,773$，且目标仍在棋盘内。要求无论怎样连续操作，都不会有两枚棋子同格。求初始棋子数的最大值。
+
+\q{10}{6} 令 $p=23$、$S=\{0,\ldots,p-1\}$。求满足以下两条件的函数 $f:\mathbb Z\to S$ 的个数：对每个整数 $x$ 有 $f(x+p)=f(x)$；对任意整数 $x,y$ 有 $f(xf(y))=f(yf(x))$。
+
+\clearpage
+\section*{中文选题解答}
+\sol{1} 先证有无穷多个不整除 $2a$ 的素数 $p$，使 $-a$ 模 $p$ 有平方根。若只有有限多个，取 $M$ 为这些素数以及 $2a$ 的素因子的乘积。$aM^2+1>1$ 的任一素因数 $p$ 不整除 $M$，却整除 $(aM)^2+a$，矛盾。
+\par 取 $N$ 个这样的互异奇素数。对每个 $p$，选根 $r\pmod p$。因 $2r\not\equiv0\pmod p$，在 $r+tp$ 的 $p$ 个模 $p^2$ 提升中恰一个使平方加 $a$ 被 $p^2$ 整除。任取其余一个，保证 $v_p(n^2+a)=1$。将这些模 $p^2$ 的要求与 $n\equiv0\pmod{2^N}$ 同时用中国剩余定理实现。这样 $2^N\mid d(n^2+a)$，故 $2^N\mid n+d(n^2+a)$，后者至少有 $N+1$ 个正因数。
+
+\sol{2} 令 $m=2024,\ \theta=\pi/(m+1)$，取 $w_j=\sin(j\theta)$（$j=1,\ldots,m$），并令 $w_0=w_{m+1}=0$。乘以 $w_j$ 后把所有不等式相加，得到
+\[
+k\sum_{j=1}^m w_j a_{j+1}
+\ge 2\cos\theta\sum_{j=1}^m w_j a_{j+1}+w_1a_1+w_ma_{m+2}.
+\]
+故 $k>2\cos\theta$。反之若严格大于，令 $a_{j+1}=w_j$，把两个边界项都设为正数 $\varepsilon$，并取 $\varepsilon\le(k-2\cos\theta)\min(w_1,w_m)$。所有不等式成立。故范围为 $\boxed{(2\cos(\pi/2025),\infty)}$。
+
+\sol{3} 固定一对 $i<j$。其端点值对有 $n^2$ 种，其中 $\binom n2$ 种逆序，$n$ 种相等，贡献总和 $2\binom n2+n=n^2$。其余值任选，因此每个下标对贡献 $n^n$。答案为 $\boxed{\binom n2 n^n}$，$n=1$ 时亦为零。
+
+\sol{4} 记左端为 $D$，两因子均非零且同号。若奇素数 $p\mid D$，则 $a\bmod p$ 的乘法阶恰为 $8$，故 $p\equiv1\pmod8$。若 $p^e\mid\gcd(D,b-ka)$，则 $p^e\mid k^4-1$，因为 $b^4+1\equiv k^4a^4+1\equiv1-k^4\pmod{p^e}$。对 $k=3,4$，这两个差分别为 $80,255$。因此 $|b-3a|$ 只可能为 $1,2$，$|b-4a|$ 的奇部只可能为 $1,17$。这里也用到 $D$ 的二进赋值至多为 $1$，因为奇数的四次方模 $16$ 为 $1$。
+\par 若 $a$ 为偶数，$D$ 为奇数，$b$ 必奇。由 $b-3a$ 与 $b-4a$ 同号，且前者比后者大 $a>0$，只能是 $(-1,-17)$，即 $(16,47)$，却有 $17\nmid16^4+1$。若 $a$ 为奇数，则两因子必有一偶，$D$ 偶从而 $b$ 也奇。于是 $b-3a=\pm2$，$b-4a$ 为奇数，只有 $(2,1)$ 和 $(-2,-17)$ 两种可能。分别得 $\boxed{(1,5),(15,43)}$，代入最大公因数为 $2,34$，均成立。
+
+\sol{9} 把可一步相达的格子用无向边连接。一个连通分量若放了两枚棋子，就可沿路径移动其中一枚直到与另一枚相遇。不同分量的棋子永远不会相遇，故答案为连通分量数。
+\par 以下并查集枚举只取行增量为正的四种方向，恰遍历每条无向边一次。数组下标从 $0$ 起，$\operatorname{find}$ 给出集合代表元。
+\begin{verbatim}
+n = 2026
+start with n*n singleton sets
+count = n*n
+for x in range(n):
+    for y in range(n):
+        for dx, dy in [(1253,773),(1253,-773),(773,1253),(773,-1253)]:
+            u, v = x+dx, y+dy
+            if u < n and 0 <= v < n:
+                i = find(n*x+y)
+                j = find(n*u+v)
+                if i != j:
+                    union(i,j)
+                    count -= 1
+\end{verbatim}
+复算所得的分量大小与出现次数如下。第一组有 $480^2$ 个孤立格，因为其行、列都处在无法跨越 $773$ 的中段。所有分量的顶点总数为 $2026^2$。
+\[
+\begin{array}{r|rrrrr}
+\text{大小}&1&8&16&72&128\\
+\text{次数}&230400&230400&11236&11236&3136\\ \hline
+\text{大小}&1296&3176&5056&6936&24098\\
+\text{次数}&36&36&36&36&2
+\end{array}
+\]
+分量数为 $\boxed{486554}$。
+
+\end{document}

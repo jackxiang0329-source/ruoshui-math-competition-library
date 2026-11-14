@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 14 日，本目录收录 **502 份赛卷、3,046 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 15 日，本目录收录 **515 份赛卷、3,197 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -745,3 +745,40 @@
 | [纽约州高中数学联赛 · 个人赛](../collections/README.md#us-nysml-individual-2026) | 2026-04-18 | 10 | [主办方原卷与题解](https://nysml.com/wp-content/uploads/2026/04/NYSML2026_PRINT_2026_04_12.pdf) | 全 10 题 |
 | [纽约州高中数学联赛 · 接力赛](../collections/README.md#us-nysml-relay-2026) | 2026-04-18 | 6 | [主办方原卷与题解](https://nysml.com/wp-content/uploads/2026/04/NYSML2026_PRINT_2026_04_12.pdf) | 全 6 席 |
 | [纽约州高中数学联赛 · 加赛](../collections/README.md#us-nysml-tiebreak-2026) | 2026-04-18 | 3 | [主办方原卷与题解](https://nysml.com/wp-content/uploads/2026/04/NYSML2026_PRINT_2026_04_12.pdf) | 全 3 题 |
+
+
+## 2026 年 11 月 15 日续录 · 密歇根数学竞赛五个赛段
+
+本批录入 5 份赛卷、51 个原卷题位，均附中文解答或赛制分析。专题赛沿用原编号 1、2.1、2.2、2.3，含 19 个小问。Wolverine 赛保留 4 个互动题、4 个估算题和 1 个取消计分的题位。[逐卷质检与勘误](../../qa/batches-2026-11-15.md#batch-2026-11-15-michigan-math-meet)
+
+| 赛卷 | 考试或提交日期 | 题位 | 题面与评分资料 | 中文解答题号 |
+|---|---|---:|---|---|
+| [密歇根数学竞赛 · 专题赛 · 模递推与汉诺塔](../collections/README.md#us-mmm-power-2026) | 2026-04-12 | 4 | [主办方原卷](https://michiganmathmeet.org/material/2026/2026_Power_NoSol.pdf) | 全 4 个题位 |
+| [密歇根数学竞赛 · 团体赛](../collections/README.md#us-mmm-team-2026) | 2026-04-12 | 10 | [主办方原卷与题解](https://michiganmathmeet.org/material/2026/2026_Team_Round.pdf) | 全 10 个题位 |
+| [密歇根数学竞赛 · 个人赛](../collections/README.md#us-mmm-individual-2026) | 2026-04-12 | 10 | [主办方原卷与题解](https://michiganmathmeet.org/material/2026/2026_Individual_Round.pdf) | 全 10 个题位 |
+| [密歇根数学竞赛 · Wolverine 赛](../collections/README.md#us-mmm-wolverine-2026) | 2026-04-12 | 24 | [主办方原卷与题解](https://michiganmathmeet.org/material/2026/2026_Wolverine_Round.pdf) | 全 24 个题位 |
+| [密歇根数学竞赛 · 加赛](../collections/README.md#us-mmm-tiebreak-2026) | 2026-04-12 | 3 | [主办方原卷与题解](https://michiganmathmeet.org/material/2026/2026_Tiebreaker_Round.pdf) | 全 3 个题位 |
+
+
+## 2026 年 11 月 15 日续录 · 北科罗拉多大学数学竞赛第 34、35 届
+
+本批录入 3 份赛卷、33 个原卷题位，全部附中文解答。第 34 届第一轮与决赛属 2025–2026 学年，第一轮保留实际举办年份 2025；第 35 届第一轮属 2026–2027 学年，于 2026 年 10 月举行。[逐卷质检与勘误](../../qa/batches-2026-11-15.md#batch-2026-11-15-unco-34-35)
+
+| 赛卷 | 考试或提交日期 | 题位 | 题面与评分资料 | 中文解答题号 |
+|---|---|---:|---|---|
+| [第 34 届北科罗拉多大学数学竞赛 · 第一轮](../collections/README.md#us-unco-34-round1-2025) | 2025-10-29 | 10 | [主办方原卷](https://uncmathcontest.wordpress.com/wp-content/uploads/2025/11/round-1-contest-questions-25-26.pdf) · [赛事档案题解](https://uncmathcontest.wordpress.com/wp-content/uploads/2025/12/unc-mathematics-contest-2025-2026-first-round.pdf) | 全 10 个题位 |
+| [第 34 届北科罗拉多大学数学竞赛 · 决赛](../collections/README.md#us-unco-34-final-2026) | 2026-03-07 | 13 | [主办方原卷](https://uncmathcontest.wordpress.com/wp-content/uploads/2026/04/final-round-contest-questions-25-26.pdf) · [赛事档案题解](https://uncmathcontest.wordpress.com/wp-content/uploads/2026/04/final-round-contest-questions-with-solutions-25-26.pdf) | 全 13 个题位 |
+| [第 35 届北科罗拉多大学数学竞赛 · 第一轮](../collections/README.md#us-unco-35-round1-2026) | 2026-10-28 | 10 | [主办方原卷](https://uncmathcontest.wordpress.com/wp-content/uploads/2026/11/unc_math_contest_fall26.pdf) · [赛事档案题解](https://uncmathcontest.wordpress.com/wp-content/uploads/2026/11/unc-mathematics-contest-2026-2027-first-round_-solutions-_ming.pdf) | 全 10 个题位 |
+
+
+## 2026 年 11 月 15 日续录 · 日本 PILAME 杯、北海道高中赛及伊萨卡学院团体赛
+
+本批录入 5 份赛卷、67 个原卷题位，附 52 个题位的中文解答。PILAME 杯保留三场完整题面，待补题解列在质检记录中。北海道卷按 5 个原题编号计数，小问随题保留。[逐卷质检与勘误](../../qa/batches-2026-11-15.md#batch-2026-11-15-pilame-hokkaido-ithaca)
+
+| 赛卷 | 考试或提交日期 | 题位 | 题面与评分资料 | 中文解答题号 |
+|---|---|---:|---|---|
+| [伊萨卡学院数学探索日 · 团体赛](../collections/README.md#us-ithaca-math-exploration-team-2026) | 2026-03-12 | 20 | [主办方原卷](https://www.ithaca.edu/sites/default/files/2026-03/2026_ic_mathday_competition.pdf) · [主办方题解](https://www.ithaca.edu/sites/default/files/2026-03/2026_ic_mathday_competition_answers.pdf) | 全 20 个题位 |
+| [第 44 届北海道高中数学竞赛 · 正赛](../collections/README.md#jp-hokkaido-44-2026) | 2026-01-10 | 5 | [主办方逐题原卷及题解](https://izumi-math.jp/contest/contest_44/contest_44.html) | 全 5 个题位 |
+| [日本 PILAME 高中校际数学杯 · 预选赛](../collections/README.md#jp-pilame-prelim-2026) | 2026-06-21 | 24 | [主办方原卷](https://pilame.jp/26yo_problem.pdf) | 1、2、3、4、5、6、7、8、9、10、11、12、13、15、16、17、18、19、21、24 |
+| [日本 PILAME 高中校际数学杯 · 决赛第一场](../collections/README.md#jp-pilame-final-part1-2026) | 2026-08-10 | 8 | [主办方原卷](https://pilame.jp/problem-2026ke1.pdf) | 1、8 |
+| [日本 PILAME 高中校际数学杯 · 决赛第二场](../collections/README.md#jp-pilame-final-part2-2026) | 2026-08-11 | 10 | [主办方原卷](https://pilame.jp/problem-2026ke2.pdf) | 1、2、3、4、9 |
