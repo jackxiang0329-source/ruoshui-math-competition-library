@@ -41,6 +41,6 @@
 
 ## 结构与完整性边界
 
-中央目录可解析只证明这些 ZIP 具有可读的元数据索引；**并不意味着压缩流完整、文件 CRC 通过或数学内容正确**。另外，压缩包内出现的 `README`、`质检报告` 并不是外部独立数学核验。剩余大包由新增的 [ZIP 审计脚本](scripts/audit_zip_members.py) 与 [分类检查工作流](.github/workflows/classification-check.yml) 继续处理，并须以实际运行日志和 Artifact 作为验收凭据。
+中央目录可解析只证明这些 ZIP 具有可读的元数据索引；**并不意味着压缩流完整、文件 CRC 通过或数学内容正确**。另外，压缩包内出现的 `README`、`质检报告` 并不是外部独立数学核验。剩余大包由新增的 [ZIP 审计脚本](../../../scripts/audit_zip_members.py) 与 [分类检查工作流](../../../.github/workflows/classification-check.yml) 继续处理，并须以实际运行日志和 Artifact 作为验收凭据。
 
 回滚分支：`backup/pre-classification-qa5-2026-10-24`；本次变更保留前四轮迁移表不动，新增第五轮映射。
