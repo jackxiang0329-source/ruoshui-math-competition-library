@@ -10,12 +10,12 @@
 | [波罗的海三国](#baltics) | 23 |
 | [比荷卢](#benelux) | 12 |
 | [保加利亚](#bulgaria) | 25 |
-| [中欧](#central-europe) | 24 |
+| [中欧](#central-europe) | 25 |
 | [克罗地亚](#croatia) | 32 |
 | [东亚与东南亚](#east-southeast-asia) | 11 |
 | [东欧](#eastern-europe) | 37 |
 | [法国](#france) | 22 |
-| [国际奥赛与跨国赛](#global) | 15 |
+| [国际奥赛与跨国赛](#global) | 19 |
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲](#latin-america) | 16 |
 | [中东与非洲](#middle-east-africa) | 7 |
@@ -160,7 +160,8 @@
 | <a id="pl-omj21-stage2-2026"></a>[PL-OMJ21-STAGE2-2026](central-europe.tex#L1508) | [全球补充](../additional-2026/README.md) |
 | <a id="sk-mo75-regional-z9-2026"></a>[SK-MO75-REGIONAL-Z9-2026](central-europe.tex#L1547) | [全球补充](../additional-2026/README.md) |
 | <a id="sk-mo75-school-b-2026"></a>[SK-MO75-SCHOOL-B-2026](central-europe.tex#L1584) | [全球补充](../additional-2026/README.md) |
-| <a id="sk-mo75-school-c-2026"></a>[SK-MO75-SCHOOL-C-2026](central-europe.tex#L1619) | [全球补充](../additional-2026/README.md) |
+| <a id="sk-mo75-school-c-2026"></a>[SK-MO75-SCHOOL-C-2026](central-europe.tex#L1622) | [全球补充](../additional-2026/README.md) |
+| <a id="cz-sk-mo75-district-z9-2026"></a>[CZ-SK-MO75-DISTRICT-Z9-2026](central-europe.tex#L1660) | [全球补充](../additional-2026/README.md) |
 
 <a id="croatia"></a>
 
@@ -313,6 +314,10 @@
 | <a id="ofm7-senior-2026"></a>[OFM7-SENIOR-2026](global.tex#L534) | [全球补充](../additional-2026/README.md) |
 | <a id="rmm17-d1-2026"></a>[RMM17-D1-2026](global.tex#L571) | [全球补充](../additional-2026/README.md) |
 | <a id="rmm17-d2-2026"></a>[RMM17-D2-2026](global.tex#L616) | [全球补充](../additional-2026/README.md) |
+| <a id="int-fou-final-r8-2026"></a>[INT-FOU-FINAL-R8-2026](global.tex#L674) | [全球补充](../additional-2026/README.md) |
+| <a id="int-fou-final-r9-2026"></a>[INT-FOU-FINAL-R9-2026](global.tex#L733) | [全球补充](../additional-2026/README.md) |
+| <a id="int-fou-final-r10-2026"></a>[INT-FOU-FINAL-R10-2026](global.tex#L802) | [全球补充](../additional-2026/README.md) |
+| <a id="int-fou-final-r11-2026"></a>[INT-FOU-FINAL-R11-2026](global.tex#L865) | [全球补充](../additional-2026/README.md) |
 
 <a id="iberia-italy"></a>
 

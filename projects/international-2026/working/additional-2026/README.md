@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 14 日，本目录收录 **296 份赛卷、1,479 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 14 日，本目录收录 **301 份赛卷、1,507 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -194,8 +194,8 @@
 | [第 75 届捷克、斯洛伐克数学奥林匹克 · A 组决赛第 1 场](../collections/README.md#cz-sk-mo75-final-a-d1-2026) | 2026-03-16 | 3 | 1 道选题解答，附官方题解链接 | [原卷](https://www.skmo.sk/dokument.php?id=5863) |
 | [第 75 届捷克、斯洛伐克数学奥林匹克 · A 组决赛第 2 场](../collections/README.md#cz-sk-mo75-final-a-d2-2026) | 2026-03-17 | 3 | 完整题面，附官方题解链接 | [原卷](https://www.skmo.sk/dokument.php?id=5863) |
 | [第 75 届斯洛伐克数学奥林匹克 · Z9 组地区赛](../collections/README.md#sk-mo75-regional-z9-2026) | 2026-03-27 | 4 | 1 道选题解答，附官方题解链接 | [原卷](https://www.skmo.sk/dokument.php?id=5869) |
-| [第 75 届斯洛伐克数学奥林匹克 · B 组校级赛](../collections/README.md#sk-mo75-school-b-2026) | 2026-01-27 | 3 | 1 道选题解答，附官方题解链接 | [原卷](https://www.skmo.sk/dokument.php?id=5851) |
-| [第 75 届斯洛伐克数学奥林匹克 · C 组校级赛](../collections/README.md#sk-mo75-school-c-2026) | 2026-01-27 | 3 | 1 道选题解答，附官方题解链接 | [原卷](https://www.skmo.sk/dokument.php?id=5848) |
+| [第 75 届捷克／斯洛伐克数学奥林匹克 · B 组校级赛](../collections/README.md#sk-mo75-school-b-2026) | 2026-01-27 | 3 | 1 道选题解答，附官方题解链接 | [斯洛伐克原卷](https://www.skmo.sk/dokument.php?id=5851) · [捷克原卷第 1 页](https://www.matematickaolympiada.cz/media/4081492/b75ii.pdf#page=1) |
+| [第 75 届捷克／斯洛伐克数学奥林匹克 · C 组校级赛](../collections/README.md#sk-mo75-school-c-2026) | 2026-01-27 | 3 | 1 道选题解答，附官方题解链接 | [斯洛伐克原卷](https://www.skmo.sk/dokument.php?id=5848) · [捷克原卷第 1 页](https://www.matematickaolympiada.cz/media/4093740/c75ii.pdf#page=1) |
 | [2026 年 CAPS 数学竞赛](../collections/README.md#caps-match-2026) | 2026-06-21 至 24 | 6 | 1 道选题解答，附官方题解链接 | [原卷](https://www.skmo.sk/dokument.php?id=6300) |
 | [第 27 届塞浦路斯数学奥林匹克 · 9–10 年级](../collections/README.md#cy-kmo27-g9-10-2026) | 2026-04-26 | 25 | 官方答案，1 道中文解答 | [原卷](https://cdn.b3web.xyz/web/cms/optimizedOLYMPIAD_2026_C_Gymnasium_A_Lyceum_Final.pdf1777297511.pdf) |
 | [第 27 届塞浦路斯数学奥林匹克 · 11–12 年级](../collections/README.md#cy-kmo27-g11-12-2026) | 2026-04-26 | 25 | 官方答案，1 道中文解答 | [原卷](https://cdn.b3web.xyz/web/cms/optimizedOLYMPIAD_2026_B_C_Lyceum_Final.pdf1777297510.pdf) |
@@ -385,3 +385,15 @@
 | [俄罗斯 OMMO 决赛 · 第 2 版本](../collections/README.md#ru-ommo-final-v2-2026) | 2026-02-01 | 10 | 第 1、3、5、9、10 题 | [官方原卷第 2 页](https://olympiads.mccme.ru/ommo/26/ommo2026-var.pdf#page=2) |
 | [俄罗斯 OMMO 决赛 · 第 3 版本](../collections/README.md#ru-ommo-final-v3-2026) | 2026-02-01 | 10 | 第 1、3、5、9、10 题 | [官方原卷第 3 页](https://olympiads.mccme.ru/ommo/26/ommo2026-var.pdf#page=3) |
 | [俄罗斯 OMMO 决赛 · 第 4 版本](../collections/README.md#ru-ommo-final-v4-2026) | 2026-02-01 | 10 | 第 1、3、5、9、10 题 | [官方原卷第 4 页](https://olympiads.mccme.ru/ommo/26/ommo2026-var.pdf#page=4) |
+
+## 2026 年 11 月 14 日续录 · 团结公式与捷斯数学奥赛
+
+净新增 5 份赛卷、28 个题位，附 11 道中文选题解答。捷斯 B、C 组校级赛原有两卷补记捷克来源与赛制，计数沿用既有条目。[逐卷质检](../../qa/batches-2026-11-14.md#batch-2026-11-14-formula-unity-czech-slovak)
+
+| 赛卷 | 比赛日期 | 题位 | 中文选题解答 | 官方底本 |
+|---|---|---:|---|---|
+| [团结公式／第三千年国际数学奥赛决赛 R8](../collections/README.md#int-fou-final-r8-2026) | 2026-03-09 | 6 | 2、3 | [含原题官方题解册第 12–15 页](https://www.formulo.org/wp-content/uploads/2026/04/fdi_tm_25_26_math_f_sol_en.pdf#page=12) |
+| [团结公式／第三千年国际数学奥赛决赛 R9](../collections/README.md#int-fou-final-r9-2026) | 2026-03-09 | 6 | 1、6 | [含原题官方题解册第 16–18 页](https://www.formulo.org/wp-content/uploads/2026/04/fdi_tm_25_26_math_f_sol_en.pdf#page=16) |
+| [团结公式／第三千年国际数学奥赛决赛 R10](../collections/README.md#int-fou-final-r10-2026) | 2026-03-09 | 6 | 2、3 | [含原题官方题解册第 19–22 页](https://www.formulo.org/wp-content/uploads/2026/04/fdi_tm_25_26_math_f_sol_en.pdf#page=19) |
+| [团结公式／第三千年国际数学奥赛决赛 R11](../collections/README.md#int-fou-final-r11-2026) | 2026-03-09 | 6 | 1、2、6 | [含原题官方题解册第 23–26 页](https://www.formulo.org/wp-content/uploads/2026/04/fdi_tm_25_26_math_f_sol_en.pdf#page=23) |
+| [第 75 届捷克／斯洛伐克数学奥赛 Z9 区级赛](../collections/README.md#cz-sk-mo75-district-z9-2026) | 2026-01-26 | 4 | 1、2 | [捷克第 5 页](https://www.matematickaolympiada.cz/media/4129246/z75ii-zadani.pdf#page=5) · [斯洛伐克第 1 页](https://www.skmo.sk/dokument.php?id=5845) |
