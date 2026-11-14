@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 14 日，本目录收录 **317 份赛卷、1,662 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 14 日，本目录收录 **324 份赛卷、1,708 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -427,3 +427,17 @@
 | [第 36 届日本数学奥林匹克本选](../collections/README.md#jp-jmo36-final-2026) | 2026-02-11 | 5 | 旧稿拆分 · 3 | [PDF 第 2–3 页](https://www.imojp.org/archive/mo2026/jmo/problems/jmo36hq.pdf#page=2) |
 | [第 1 届日本女子数学奥林匹克本选](../collections/README.md#jp-jgmo1-final-2026) | 2026-01-12 | 5 | 旧稿拆分 · 1、4 | [PDF 第 1（原印 2） 页](https://www.imojp.org/archive/mo2026/jgmo/problems/jgmo1q.pdf#page=1) |
 | [英国数学奥林匹克第二轮](../collections/README.md#gb-bmo2-2026) | 2026-01-21 | 4 | 旧稿拆分 · 2 | [PDF 第 2 页](https://bmos.ukmt.org.uk/home/bmo2-2026.pdf#page=2) |
+
+## 2026 年 11 月 14 日续录 · 德国全国决赛与加拿大竞赛
+
+合订索引新增 7 份独立 TeX、46 个原题位。其中 4 份、30 个题位为首次录入 TeX，含此前只有官方链接的 COMC；3 份、16 个题位来自旧混合稿或既有附录、共题。两日德国决赛每年级合为一份独立卷，各日保留原编号。[逐卷质检](../../qa/batches-2026-11-14.md#batch-2026-11-14-germany-canada)
+
+| 赛卷 | 日期 | 题位 | 状态 | 中文选题解答 | 官方题面 |
+|---|---|---:|---|---|---|
+| [第 65 届德国数学奥林匹克全国决赛 · 8 年级](../collections/README.md#de-mo65-final-g08-2026) | 2026-06-08、09 | 6 | 新增 | 650841、650845 | [第 1 天 PDF 第 1 页](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&format=raw&datei=A65084a.pdf#page=1) · [第 2 天 PDF 第 1–2 页](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&format=raw&datei=A65084b.pdf#page=1) |
+| [第 65 届德国数学奥林匹克全国决赛 · 9 年级](../collections/README.md#de-mo65-final-g09-2026) | 2026-06-08、09 | 6 | 新增 | 650941、650943 | [第 1 天 PDF 第 1–2 页](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&format=raw&datei=A65094a.pdf#page=1) · [第 2 天 PDF 第 1 页](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&format=raw&datei=A65094b.pdf#page=1) |
+| [第 65 届德国数学奥林匹克全国决赛 · 10 年级](../collections/README.md#de-mo65-final-g10-2026) | 2026-06-08、09 | 6 | 新增 | 651044、651045 | [第 1 天 PDF 第 1–2 页](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&format=raw&datei=A65104a.pdf#page=1) · [第 2 天 PDF 第 1 页](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&format=raw&datei=A65104b.pdf#page=1) |
+| [第 65 届德国数学奥林匹克全国决赛 · 11 年级](../collections/README.md#de-mo65-final-g11-2026) | 2026-06-08、09 | 6 | 旧题位独立归档 | 651141 | [第 1 天 PDF 第 1–2 页](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&format=raw&datei=A65114a.pdf#page=1) · [第 2 天 PDF 第 1–2 页](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&format=raw&datei=A65114b.pdf#page=1) |
+| [加拿大数学奥林匹克](../collections/README.md#ca-cmo-2026) | 2026-03-11 | 5 | 旧稿拆分 | P1、P3 | [第 1 页](https://cms.math.ca/wp-content/uploads/2026/03/CMO2026-problems.pdf#page=1) · [官方题解](https://cms.math.ca/wp-content/uploads/2026/04/CMO2026-solutions.pdf) |
+| [加拿大青少年数学奥林匹克](../collections/README.md#ca-cjmo-2026) | 2026-03-11 | 5 | 旧稿拆分 | J1、J2、J3 | [第 1 页](https://cms.math.ca/wp-content/uploads/2026/03/CJMO2026-problems.pdf#page=1) · [官方题解](https://cms.math.ca/wp-content/uploads/2026/04/CJMO2026-solutions.pdf) |
+| [加拿大开放数学挑战赛（COMC）](../collections/README.md#ca-comc-2026) | 2026-10-29、30 | 12 | 新增 TeX，先前已有官方原卷链接 | A1–A4、B3、C1、C4(a) | [中文第 2–5 页](https://cms.math.ca/wp-content/uploads/2026/11/COMC-2026-Problems-zh.pdf#page=2) · [英文原卷](https://cms.math.ca/wp-content/uploads/2026/11/COMC-2026-Problems-en.pdf) |

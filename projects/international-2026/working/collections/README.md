@@ -10,7 +10,7 @@
 | [波罗的海三国](#baltics) | 26 |
 | [比荷卢](#benelux) | 12 |
 | [保加利亚](#bulgaria) | 25 |
-| [中欧](#central-europe) | 25 |
+| [中欧](#central-europe) | 29 |
 | [克罗地亚](#croatia) | 32 |
 | [东亚与东南亚](#east-southeast-asia) | 13 |
 | [东欧](#eastern-europe) | 37 |
@@ -19,7 +19,7 @@
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲](#latin-america) | 16 |
 | [中东与非洲](#middle-east-africa) | 7 |
-| [美国与加拿大](#north-america) | 23 |
+| [美国与加拿大](#north-america) | 26 |
 | [北欧](#northern-europe) | 6 |
 | [俄罗斯](#russia) | 40 |
 | [塞尔维亚](#serbia) | 28 |
@@ -171,6 +171,10 @@
 | <a id="sk-mo75-school-b-2026"></a>[SK-MO75-SCHOOL-B-2026](central-europe.tex#L1584) | [全球补充](../additional-2026/README.md) |
 | <a id="sk-mo75-school-c-2026"></a>[SK-MO75-SCHOOL-C-2026](central-europe.tex#L1622) | [全球补充](../additional-2026/README.md) |
 | <a id="cz-sk-mo75-district-z9-2026"></a>[CZ-SK-MO75-DISTRICT-Z9-2026](central-europe.tex#L1660) | [全球补充](../additional-2026/README.md) |
+| <a id="de-mo65-final-g08-2026"></a>[DE-MO65-FINAL-G08-2026](central-europe.tex#L1709) | [全球补充](../additional-2026/README.md) |
+| <a id="de-mo65-final-g09-2026"></a>[DE-MO65-FINAL-G09-2026](central-europe.tex#L1778) | [全球补充](../additional-2026/README.md) |
+| <a id="de-mo65-final-g10-2026"></a>[DE-MO65-FINAL-G10-2026](central-europe.tex#L1856) | [全球补充](../additional-2026/README.md) |
+| <a id="de-mo65-final-g11-2026"></a>[DE-MO65-FINAL-G11-2026](central-europe.tex#L1933) | [全球补充](../additional-2026/README.md) |
 
 <a id="croatia"></a>
 
@@ -422,6 +426,9 @@
 | <a id="us-purple-comet-hs-2026"></a>[US-PURPLE-COMET-HS-2026](north-america.tex#L2495) | [G20](../g20-2026/README.md) |
 | <a id="us-usemo-east-2026"></a>[US-USEMO-EAST-2026](north-america.tex#L2634) | [G20](../g20-2026/README.md) |
 | <a id="us-usemo-west-2026"></a>[US-USEMO-WEST-2026](north-america.tex#L2717) | [G20](../g20-2026/README.md) |
+| <a id="ca-cmo-2026"></a>[CA-CMO-2026](north-america.tex#L2788) | [全球补充](../additional-2026/README.md) |
+| <a id="ca-cjmo-2026"></a>[CA-CJMO-2026](north-america.tex#L2833) | [全球补充](../additional-2026/README.md) |
+| <a id="ca-comc-2026"></a>[CA-COMC-2026](north-america.tex#L2877) | [全球补充](../additional-2026/README.md) |
 
 <a id="northern-europe"></a>
 

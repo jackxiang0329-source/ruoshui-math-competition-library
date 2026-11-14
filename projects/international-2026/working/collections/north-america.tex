@@ -2784,3 +2784,231 @@ f^{\,f(n)+m}(n)=n+f(n+m).
 证明对一切充分大的 \(n\)，武藤游戏可以用少于 \(n/100\) 次操作判断整副牌中哪一类数量更多。原卷注明，若将 \(1/100\) 换成某个更大的常数 \(c_k<1\)（可依赖 \(k\)）并证明相应结论，可视 \(c_k\) 的取值获得部分分数。
 
 \end{document}
+% === CA-CMO-2026 [additional-2026] ===
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref,needspace}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\noindent\textbf{第 #1 题}\enspace{\small[原卷第 #2 页]}\enspace\ignorespaces}
+\newcommand{\opts}[4]{\par\noindent\makebox[.245\linewidth][l]{1) #1}\makebox[.245\linewidth][l]{2) #2}\makebox[.245\linewidth][l]{3) #3}\makebox[.245\linewidth][l]{4) #4}\par}
+\newcommand{\sol}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries 加拿大数学奥林匹克}\par
+2026 年 3 月 11 日 · 官方终稿
+\end{center}
+\href{https://cms.math.ca/wp-content/uploads/2026/03/CMO2026-problems.pdf#page=1}{原卷第 1 页}\quad
+\href{https://cms.math.ca/wp-content/uploads/2026/04/CMO2026-solutions.pdf}{官方题解}\quad
+\href{https://github.com/jackxiang0329-source/ruoshui-highschool-math/blob/d6ede6e33df6d5041e5906fb3a567562a592eeb0/projects/international-2026/working/library-restored/2026_CMO_CJMO_HMMT_6sets_50q.tex}{历史中文混合稿}
+\par 保留原编号 P1--P5。中文稿经原卷复核。
+\q{P1}{1} 设 $a,b\ge2$ 为互素整数。令 $S$ 为顶点为 $(0,0),(a,0),(0,b)$ 的三角形\textbf{严格内部}全部整点的集合。以 $a,b$ 表示并求出
+\[\sum_{(x,y)\in S}(a-2x)(b-2y),\]
+并证明结果。
+
+\q{P2}{1} 瓦里奥的金矿里有 $n$ 种硬币，第 $i$ 种的面值为 $d_i$ 分，其中 $d_1,\ldots,d_n$ 是互不相同的正整数。称正整数 $D$ 为\textbf{幸运数}，若对每个正整数 $k$，任意一批总面值恰为 $kD$ 分的硬币（每种硬币的数量均可任意）都能划分为 $k$ 组，使每组面值之和恰为 $D$ 分。问：幸运数是否一定存在？
+
+\q{P3}{1} 有一个 $2n\times2n$ 方格棋盘。$2n^2$ 只怪物先选取 $2n^2$ 个不同格子，各占一格；蜗牛可以知道它们的位置。然后蜗牛特博任选起点，将该格标为 $1$，接着每次只走向有公共边的、尚未到过的格子，依次标记 $2,3,\ldots,4n^2$，直至每格恰好走过一次。得分为全部有怪物的格子上的数字之和。怪物先布置位置以尽量提高得分，蜗牛随后选择路线以尽量降低得分。以 $n$ 表示怪物能够保证的最大得分。
+
+\q{P4}{1} 四面体 $ABCD$ 内切球的球心为 $I$。已知该四面体任意两面的夹角均为锐角，并且
+\[\frac{\operatorname{Vol}(IABC)}{BC}=\frac{\operatorname{Vol}(IACD)}{CD}=\frac{\operatorname{Vol}(IADB)}{DB},\]
+其中 $\operatorname{Vol}(PQRS)$ 表示四面体 $PQRS$ 的体积。证明 $AI\perp (BCD)$。
+
+\q{P5}{1} 对每个整数 $n\ge1$，确定最大的整数 $c_n$，使得存在一个次数为 $n$、系数全为有理数的多项式 $f$，一个无理数 $a$，以及 $c_n$ 个两两不同的有理数 $a_1,\ldots,a_{c_n}$，并且
+\[f(a+a_i)\in\mathbb Q\qquad(1\le i\le c_n).\]
+
+\section*{选题解答}
+
+\sol{P1}
+令 $R$ 为 $1\le x<a,1\le y<b$ 的整点集合。因 $a,b$ 互素，$bx+ay=ab$ 在 $R$ 中无解。中心对称 $(x,y)\mapsto(a-x,b-y)$ 把 $S$ 与 $R\setminus S$ 一一配对，且被加项不变。于是所求是 $R$ 上总和的一半，而总和分解成 $\bigl(\sum_{x=1}^{a-1}(a-2x)\bigr)\bigl(\sum_{y=1}^{b-1}(b-2y)\bigr)=0$。故所求为 $0$。
+
+\sol{P3} 把棋盘染为黑白相间。怪物若占据同一颜色的全部格子，蜗牛无论怎么走，怪物格的标号总是全奇数或全偶数，得分至少为前 $2n^2$ 个奇数之和，即 $4n^4$。反过来，棋盘上有一条遍历所有格子的闭路：第一列留作回程，沿第一行向右后在其余各行的第 $2$ 列至末列间逐行蛇形走，末行回到第一列后向上封闭。设 $M=4n^2$。任选一格有怪物的格子，以有怪物的那格为起点，沿两个方向走。起点两次都标 $1$，其余任一格的两个标号之和为 $M+2$。故两次得分之和是 $2+(M/2-1)(M+2)=M^2/2$，至少一次得分不超过 $M^2/4=4n^4$。上下界相同。
+\end{document}
+% === CA-CJMO-2026 [additional-2026] ===
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref,needspace}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\noindent\textbf{第 #1 题}\enspace{\small[原卷第 #2 页]}\enspace\ignorespaces}
+\newcommand{\opts}[4]{\par\noindent\makebox[.245\linewidth][l]{1) #1}\makebox[.245\linewidth][l]{2) #2}\makebox[.245\linewidth][l]{3) #3}\makebox[.245\linewidth][l]{4) #4}\par}
+\newcommand{\sol}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries 加拿大青少年数学奥林匹克}\par
+2026 年 3 月 11 日 · 官方终稿
+\end{center}
+\href{https://cms.math.ca/wp-content/uploads/2026/03/CJMO2026-problems.pdf#page=1}{原卷第 1 页}\quad
+\href{https://cms.math.ca/wp-content/uploads/2026/04/CJMO2026-solutions.pdf}{官方题解}\quad
+\href{https://github.com/jackxiang0329-source/ruoshui-highschool-math/blob/d6ede6e33df6d5041e5906fb3a567562a592eeb0/projects/international-2026/working/library-restored/2026_CMO_CJMO_HMMT_6sets_50q.tex}{历史中文混合稿}
+\par 保留原编号 J1--J5。中文稿经原卷复核。
+\q{J1}{1} 设 $a,b,c$ 是三个两两不同的正整数，且 $a+b+c=29$。求 $a^2+b^2+c^2$ 的最小可能值。
+
+\q{J2}{1} 在梯形 $ABCD$ 中，$AB\parallel CD$。取点 $W,X,Y,Z$，使四边形 $BCWX$、$ADYZ$ 均为菱形，并且这两个菱形及梯形 $ABCD$ 的\textbf{内部}两两不交。证明：两个菱形中心之间的距离不超过梯形 $ABCD$ 周长的一半。（菱形的中心指两条对角线的交点。）
+
+\q{J3}{1} 设 $a,b\ge2$ 为互素整数。令 $S$ 为顶点为 $(0,0),(a,0),(0,b)$ 的三角形\textbf{严格内部}全部整点的集合。以 $a,b$ 表示并求出
+\[\sum_{(x,y)\in S}(a-2x)(b-2y),\]
+并证明结果。
+
+\q{J4}{1} 瓦里奥的金矿里有 $n$ 种硬币，第 $i$ 种的面值为 $d_i$ 分，其中 $d_1,\ldots,d_n$ 是互不相同的正整数。称正整数 $D$ 为\textbf{幸运数}，若对每个正整数 $k$，任意一批总面值恰为 $kD$ 分的硬币（每种硬币的数量均可任意）都能划分为 $k$ 组，使每组面值之和恰为 $D$ 分。问：幸运数是否一定存在？
+
+\q{J5}{1} 有一个 $2n\times2n$ 方格棋盘。$2n^2$ 只怪物先选取 $2n^2$ 个不同格子，各占一格；蜗牛可以知道它们的位置。然后蜗牛特博任选起点，将该格标为 $1$，接着每次只走向有公共边的、尚未到过的格子，依次标记 $2,3,\ldots,4n^2$，直至每格恰好走过一次。得分为全部有怪物的格子上的数字之和。怪物先布置位置以尽量提高得分，蜗牛随后选择路线以尽量降低得分。以 $n$ 表示怪物能够保证的最大得分。
+
+\section*{选题解答}
+
+\sol{J1} 设 $a>b>c$。若 $a-b\ge3$，将 $a$ 减 $1$、$b$ 加 $1$ 会保持三数互异且降低平方和；若 $b-c\ge3$，同理调整 $b,c$。因此极小处两相邻差均为 $1$ 或 $2$。写成 $(a,b,c)=(c+u+v,c+v,c)$，其中 $u,v\in\{1,2\}$，由 $3c+u+2v=29$ 只得 $u=1,v=2,c=8$。最小值为 $11^2+10^2+8^2=285$。
+
+\sol{J2} 设两菱形中心为 $P,Q$，相邻梯形边 $BC,AD$ 的中点分别为 $M,N$。菱形的对角线垂直，所以 $\angle BPC=\angle AQD=90^\circ$，从而 $PM=BC/2$、$QN=AD/2$。梯形中位线给出 $MN=(AB+CD)/2$，故 $PQ\le PM+MN+NQ$，右端恰为梯形周长的一半。
+
+\sol{J3}
+令 $R$ 为 $1\le x<a,1\le y<b$ 的整点集合。因 $a,b$ 互素，$bx+ay=ab$ 在 $R$ 中无解。中心对称 $(x,y)\mapsto(a-x,b-y)$ 把 $S$ 与 $R\setminus S$ 一一配对，且被加项不变。于是所求是 $R$ 上总和的一半，而总和分解成 $\bigl(\sum_{x=1}^{a-1}(a-2x)\bigr)\bigl(\sum_{y=1}^{b-1}(b-2y)\bigr)=0$。故所求为 $0$。
+\end{document}
+% === CA-COMC-2026 [additional-2026] ===
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref,needspace}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\noindent\textbf{第 #1 题}\enspace{\small[原卷第 #2 页]}\enspace\ignorespaces}
+\newcommand{\opts}[4]{\par\noindent\makebox[.245\linewidth][l]{1) #1}\makebox[.245\linewidth][l]{2) #2}\makebox[.245\linewidth][l]{3) #3}\makebox[.245\linewidth][l]{4) #4}\par}
+\newcommand{\sol}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries 加拿大开放数学挑战赛（COMC）}\par
+2026 年 10 月 29--30 日 · 加拿大数学会
+\end{center}
+\href{https://cms.math.ca/competitions/comc/comc2026/}{赛事页}\quad
+\href{https://cms.math.ca/wp-content/uploads/2026/11/COMC-2026-Problems-zh.pdf#page=2}{官方中文题册}\quad
+\href{https://cms.math.ca/wp-content/uploads/2026/11/COMC-2026-Problems-en.pdf}{官方英文题册}
+\par 加拿大及相应美洲时区为 10 月 29 日，其余地区为 10 月 30 日。以下按官方题册整理，括注为中文 PDF 实体页。
+\section*{A 部分}
+每题 4 分。只写明确的正确答案即可得满分，部分正确过程可获部分分。
+
+\q{A1}{2} 一张正方形桌子的每边能坐一人，合计四人。将 $2026$ 张这样的桌子边与边拼成笔直的一排，所得长方形桌子周围一共能坐多少人？
+
+\q{A2}{2} 对整数 $n\ge2$，递归定义 $2^\dagger=2$，且
+$(n+1)^\dagger=(n+1)(n^\dagger/p)$，其中 $p$ 为 $n^\dagger$ 的最小质因数。例如 $3^\dagger=3(2^\dagger/2)=3$。求 $8^\dagger$。
+
+\q{A3}{2} 如图，在等边三角形 $ABC$ 的每条边上各作一个正方形。求 $\angle ABD$。
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\coordinate (C) at (-1,0); \coordinate (B) at (1,0); \coordinate (A) at (0,{sqrt(3)});
+\coordinate (D) at ({sqrt(3)}, {sqrt(3)-1});
+\filldraw[fill=blue!8] (C)--(B)--(1,2)--(-1,2)--cycle;
+\filldraw[fill=blue!13,fill opacity=.55] (A)--(C)--({sqrt(3)-1},-1)--(D)--cycle;
+\filldraw[fill=blue!13,fill opacity=.55] (A)--(B)--({1-sqrt(3)},-1)--({-sqrt(3)},{sqrt(3)-1})--cycle;
+\draw[thick] (A)--(B)--(C)--cycle (B)--(D);
+\draw[magenta,thick] (B) ++(45:.27) arc (45:120:.27);
+\node[magenta] at (1.10,.53) {$?^\circ$};
+\foreach \p/\pos in {A/above,B/below,C/below left,D/right} \fill (\p) circle (1.5pt) node[\pos] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\q{A4}{3} 艾丽丝、巴布和凯特各掷一枚公平硬币。正面记 $0$，反面记 $1$，三人的结果分别为 $a,b,c$。当 $1-a-b-c+ab+ac+bc-abc=0$ 时，她们就买冰淇淋。求买冰淇淋的概率。
+
+\section*{B 部分}
+每题 6 分。只写明确的正确答案即可得满分，部分正确过程可获部分分。
+
+\q{B1}{3} 图中 $5\times5$ 的正方形点阵相邻点距为 $1$，右上角的点已删去。用剩下的点作正方形的四个顶点，记其面积为 $A$。求 $A$ 的所有不同取值之和。位置、方向不同而面积相同的正方形只贡献一次。
+\begin{center}
+\begin{tikzpicture}[x=.37cm,y=.37cm]
+\foreach \i in {0,...,4} {\foreach \j in {0,...,4} {\ifnum\numexpr\i+\j\relax<8 \fill (\i,\j) circle (1.05pt);\fi}}
+\end{tikzpicture}
+\end{center}
+
+\q{B2}{3} 瓦尔多解了若干个形如 $x^2-ax+b=0$ 的二次方程，其中 $0<b<20$。每个方程都有两个不同的正整数根，且任意两个方程没有公共根。瓦尔多最多解了几个方程？
+
+\q{B3}{3} 在面积为 $10$ 平方单位的等边三角形内画三个同样大的圆，两两外切，每个圆还与三角形的两条边相切。如图，求三个圆心所成三角形的面积。
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\pgfmathsetmacro{\side}{2+2*sqrt(3)}
+\draw (-\side/2,0)--(\side/2,0)--(0,{\side*sqrt(3)/2})--cycle;
+\draw (-1,1) circle (1) (1,1) circle (1) (0,{1+sqrt(3)}) circle (1);
+\filldraw[fill=gray!30] (-1,1)--(1,1)--(0,{1+sqrt(3)})--cycle;
+\end{tikzpicture}
+\end{center}
+
+\q{B4}{4} 由 $N+1$ 个互不相同的正整数组成的集合，若删去任一元素后余下各数的和都不能被 $N$ 整除，便称为 $N$-重集合。例如，$\{2,3,5,6\}$ 是 $3$-重集合，因为 $2+3+5$、$2+3+6$、$2+5+6$、$3+5+6$ 都不能被 $3$ 整除。求 $110$-重集合中元素总和的最小可能值。
+
+\section*{C 部分}
+每题 10 分。须写出详细、清楚的解答过程。
+
+\q{C1}{4} 当 $n\ge1$ 时，第 $n$ 个三角数为 $T_n=1+2+\cdots+n$，如 $T_1=1,T_2=3,T_3=6$。
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+\item 证明对所有 $n\ge1$，$T_n=n(n+1)/2$。
+\item 证明 $2T_nT_{n-1}$ 是一个三角数 $T_k$，并用 $n$ 表示 $k$。
+\item 求 $\displaystyle\sum_{n=1}^{2026}\frac1{T_n}$。
+\item 若存在正实数 $a,b,c,d$，使对所有正整数 $n$ 有 $\sqrt{aT_n+b}=cn+d$，用 $d$ 表示 $a,b,c$。
+\end{enumerate}
+编校注：原题在开头只定义 $n\ge1$。第二问可取 $n\ge2$，或按空和约定补定义 $T_0=0$，此时 $n=1$ 对应 $k=0$。
+
+\q{C2}{4--5} 加拿大第一民族大学的中庭铺有如图的星毯图案，由边长为 $10$ 厘米的小菱形拼成。图案的两个角标为 $A,B$。在格点间移动时，只能沿小菱形的边行进。
+\begin{center}
+\begin{tikzpicture}[scale=.32]
+\foreach \theta in {0,90,180,270}{
+ \foreach \mirror in {1,-1}{
+  \begin{scope}[rotate=\theta,yscale=\mirror,x={(1cm,0cm)},y={(.7071068cm,.7071068cm)}]
+  \foreach \i in {0,...,5} {
+   \draw (\i,0)--(\i,5) (0,\i)--(5,\i);
+  }
+  \end{scope}
+ }
+}
+\fill (8.535534,3.535534) circle (5pt) node[right] {$B$};
+\fill (-8.535534,-3.535534) circle (5pt) node[left] {$A$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+\item 从 $A$ 到 $B$ 的最短路径有多长？
+\item 从 $A$ 到 $B$ 有多少条不同的最短路径？
+\item 有多少对图案格点 $P,Q$，使 $P$ 到 $Q$ 有一条经过图案中心的最短路径？
+\end{enumerate}
+
+\q{C3}{5} 正方形 $ABCD$ 的中心为 $K$，点 $P$ 在 $KB$ 的内部。点 $Q$ 在三角形 $APC$ 的外接圆上，$Q\ne A$，且 $AC=QC$。
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+\item 若 $\angle ACP=\theta$，用 $\theta$ 表示 $\angle QAP$。
+\item 若 $QP=4$ 厘米、$AC=3$ 厘米，求 $AP$ 的长度。
+\item 现在让 $P$ 在线段 $KB$ 内部任意移动。设 $QP$ 与 $AC$ 交于 $X$，求 $X$ 的轨迹。
+\end{enumerate}
+
+\q{C4}{5} 给定集合 $D$。若函数 $f:D\to D$ 满足对每个 $x\in D$ 均有 $f(f(x))=x$，称 $f$ 为对合。
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+\item 设 $g:D\to D$，且 $f$ 与 $f\circ g$ 都是对合。证明 $g\circ f$ 也是对合。
+\item 令 $D=\{1,2,\ldots,2025\}$，并定义 $g(2025)=1$，其余 $x$ 有 $g(x)=x+1$。求使 $f\circ g$ 也是对合的对合 $f$ 的个数。
+\item 令 $D=\{1,2,\ldots,2025\}$，$g:D\to D$。已知恰有 $2025$ 个对合 $f$ 使 $f\circ g$ 也是对合。求 $g$ 的不动点个数的最大值，即满足 $g(x)=x$ 的 $x\in D$ 的个数最大为多少。
+\end{enumerate}
+
+\section*{选题解答}
+
+\sol{A1} 长桌的两条长边各容纳 $2026$ 人，两端各容纳一人，合计 $4054$ 人。
+
+\sol{A2} 依次得到 $2^\dagger,3^\dagger,\ldots,8^\dagger=2,3,4,10,30,105,280$，其中 $105$ 的最小质因数为 $3$，故最后一步为 $8\cdot35$。
+
+\sol{A3} 在边 $AC$ 上的正方形中，$AD$ 垂直于 $AC$ 且 $AD=AC=AB$。从图中可见 $\angle BAD=90^\circ-60^\circ=30^\circ$。等腰三角形 $ABD$ 的两个底角都为 $(180^\circ-30^\circ)/2=75^\circ$。
+
+\sol{A4} 所给表达式等于 $(1-a)(1-b)(1-c)$。只有三枚硬币全为正面时它等于 $1$，其余七种等可能的结果都等于零，故概率为 $7/8$。
+
+\sol{B3} 设每个圆的半径为 $r$。每个角处的圆心在角平分线上，距相邻两边均为 $r$，故其在底边上的垂足距相应底角顶点 $r\cot30^\circ=\sqrt3r$。底边旁两圆的圆心距为 $2r$，所以大三角形的边长为 $2(1+\sqrt3)r$。圆心三角形的边长为 $2r$，所求面积为 $10/(1+\sqrt3)^2$。
+
+\sol{C1} (a) 把和式正写与倒写相加，每一对都等于 $n+1$，得到 $2T_n=n(n+1)$。
+(b) $2T_nT_{n-1}=n^2(n^2-1)/2=T_{n^2-1}$。
+(c) $1/T_n=2(1/n-1/(n+1))$，相消后得 $4052/2027$。
+(d) 两边平方并比较 $n$ 的系数，得到 $a/2=c^2=2cd$ 和 $b=d^2$。由 $c>0$，有 $c=2d$、$a=8d^2$。
+
+\sol{C4(a)} 因 $f$ 是对合，$g\circ f=f\circ(f\circ g)\circ f$。它是对合 $f\circ g$ 经 $f$ 共轭所得，故自身平方为恒等函数。
+\end{document}
