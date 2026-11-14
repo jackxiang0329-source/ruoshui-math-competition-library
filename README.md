@@ -21,9 +21,10 @@
 
 ## 归档与同步
 
-- `2026/`、`runs/`、`run40/` 和 `supplementary/` 的导航集中在[2026 高中竞赛索引](%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/README.md)。批次目录用于追溯阶段记录。
+- 2026 高中竞赛批次已汇入[高中竞赛目录](%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/README.md)。旧目录映射与 OCR 缓存位置见[本次整理记录](FILE_CONSOLIDATION.md)。
 - [数学交付包](https://github.com/jackxiang0329-source/math-delivery-packs)保存历届汇编的 PDF 与 ZIP。[目录迁移记录](MIGRATION_2026-10-24.md)说明旧本地镜像的路径映射，重同步前请核对。
 - [Git 历史包](_history/)保存三个原独立仓库的 `.bundle`。
+
 ## 相关仓库
 
 [全部仓库索引](https://github.com/jackxiang0329-source/math-delivery-packs/blob/main/MATH_REPOSITORIES.md) · [数学翻译](https://github.com/jackxiang0329-source/ruoshui_math_tran) · [数学专题笔记](https://github.com/jackxiang0329-source/ruoshui-math-notes) · [QQ 群试题](https://github.com/jackxiang0329-source/ruoshui-math-qq-problems)

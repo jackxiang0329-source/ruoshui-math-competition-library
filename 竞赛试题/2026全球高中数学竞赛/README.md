@@ -2,10 +2,10 @@
 
 ## 资料入口
 
-- [赛事分轮资料](../../2026/) · ETEAM、FEMSSISA、NZMO、罗马尼亚、TFJM、USAMTS。
-- [赛事与阶段台账](../2026/) · Math Prize for Girls、Purple Comet 及第 29–30 轮记录。
-- [分轮记录](../../runs/) · 按日期查看；[第 40 轮 AIME II 台账](../../run40/summary.md)有单独入口。
-- [补充卷](../../supplementary/) · 包括 CEMC Fermat。
+- [按赛事归档](%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E8%B5%9B%E4%BA%8B%E5%88%86%E5%8D%B7/) · ETEAM、FEMSSISA、NZMO、罗马尼亚、TFJM、USAMTS。
+- [早期赛事与台账](%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E6%97%A9%E6%9C%9F%E8%B5%9B%E4%BA%8B%E4%B8%8E%E5%8F%B0%E8%B4%A6/) · Math Prize for Girls、Purple Comet 和第 29–30 轮记录。
+- [按日期归档](%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E6%97%A5%E6%9C%9F%E6%89%B9%E6%AC%A1/) · 各轮记录。[第 40 轮 AIME II](%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/AIME-II-%E7%AC%AC40%E8%BD%AE/summary.md)单独存放。
+- [补充卷](%E8%A1%A5%E5%85%85%E5%8D%B7/) · CEMC Fermat。
 
 ## 本目录的后续记录
 
