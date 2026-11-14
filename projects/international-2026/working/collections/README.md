@@ -7,12 +7,12 @@
 | 合订卷 | 赛卷数 |
 |---|---:|
 | [亚美尼亚与高加索](#armenia-caucasus) | 22 |
-| [波罗的海三国](#baltics) | 23 |
+| [波罗的海三国](#baltics) | 26 |
 | [比荷卢](#benelux) | 12 |
 | [保加利亚](#bulgaria) | 25 |
 | [中欧](#central-europe) | 25 |
 | [克罗地亚](#croatia) | 32 |
-| [东亚与东南亚](#east-southeast-asia) | 11 |
+| [东亚与东南亚](#east-southeast-asia) | 13 |
 | [东欧](#eastern-europe) | 37 |
 | [法国](#france) | 22 |
 | [国际奥赛与跨国赛](#global) | 19 |
@@ -21,11 +21,11 @@
 | [中东与非洲](#middle-east-africa) | 7 |
 | [美国与加拿大](#north-america) | 23 |
 | [北欧](#northern-europe) | 6 |
-| [俄罗斯](#russia) | 36 |
+| [俄罗斯](#russia) | 40 |
 | [塞尔维亚](#serbia) | 28 |
 | [南亚、中亚与大洋洲](#south-central-asia-oceania) | 8 |
 | [东南欧](#southeast-europe) | 11 |
-| [英国与爱尔兰](#uk-ireland) | 9 |
+| [英国与爱尔兰](#uk-ireland) | 10 |
 
 <a id="armenia-caucasus"></a>
 
@@ -85,6 +85,9 @@
 | <a id="lv-lmo76-regional-g11-2026"></a>[LV-LMO76-REGIONAL-G11-2026](baltics.tex#L928) | [全球补充](../additional-2026/README.md) |
 | <a id="lv-lmo76-regional-g12-2026"></a>[LV-LMO76-REGIONAL-G12-2026](baltics.tex#L969) | [全球补充](../additional-2026/README.md) |
 | <a id="lv-lmo76-regional-g9-2026"></a>[LV-LMO76-REGIONAL-G9-2026](baltics.tex#L1008) | [全球补充](../additional-2026/README.md) |
+| <a id="ee-emo73-regional-g8-2026"></a>[EE-EMO73-REGIONAL-G8-2026](baltics.tex#L1049) | [全球补充](../additional-2026/README.md) |
+| <a id="ee-emo73-regional-g9-2026"></a>[EE-EMO73-REGIONAL-G9-2026](baltics.tex#L1171) | [全球补充](../additional-2026/README.md) |
+| <a id="ee-emo73-final-g8-2026"></a>[EE-EMO73-FINAL-G8-2026](baltics.tex#L1288) | [全球补充](../additional-2026/README.md) |
 
 <a id="benelux"></a>
 
@@ -225,6 +228,8 @@
 | <a id="kr-kmo-r1-high-a-2026"></a>[KR-KMO-R1-HIGH-A-2026](east-southeast-asia.tex#L620) | [G20](../g20-2026/README.md) |
 | <a id="vn-vmo-d1-2026"></a>[VN-VMO-D1-2026](east-southeast-asia.tex#L751) | [全球补充](../additional-2026/README.md) |
 | <a id="vn-vmo-d2-2026"></a>[VN-VMO-D2-2026](east-southeast-asia.tex#L803) | [全球补充](../additional-2026/README.md) |
+| <a id="jp-jmo36-final-2026"></a>[JP-JMO36-FINAL-2026](east-southeast-asia.tex#L852) | [全球补充](../additional-2026/README.md) |
+| <a id="jp-jgmo1-final-2026"></a>[JP-JGMO1-FINAL-2026](east-southeast-asia.tex#L899) | [全球补充](../additional-2026/README.md) |
 
 <a id="eastern-europe"></a>
 
@@ -473,6 +478,10 @@
 | <a id="tuymaada33-junior-d2-2026"></a>[TUYMAADA33-JUNIOR-D2-2026](russia.tex#L1967) | [全球补充](../additional-2026/README.md) |
 | <a id="tuymaada33-senior-d1-2026"></a>[TUYMAADA33-SENIOR-D1-2026](russia.tex#L2000) | [全球补充](../additional-2026/README.md) |
 | <a id="tuymaada33-senior-d2-2026"></a>[TUYMAADA33-SENIOR-D2-2026](russia.tex#L2037) | [全球补充](../additional-2026/README.md) |
+| <a id="tot47-spring-junior-basic-2026"></a>[TOT47-SPRING-JUNIOR-BASIC-2026](russia.tex#L2085) | [全球补充](../additional-2026/README.md) |
+| <a id="tot47-spring-junior-advanced-2026"></a>[TOT47-SPRING-JUNIOR-ADVANCED-2026](russia.tex#L2140) | [全球补充](../additional-2026/README.md) |
+| <a id="tot48-autumn-junior-basic-2026"></a>[TOT48-AUTUMN-JUNIOR-BASIC-2026](russia.tex#L2185) | [全球补充](../additional-2026/README.md) |
+| <a id="tot48-autumn-junior-advanced-2026"></a>[TOT48-AUTUMN-JUNIOR-ADVANCED-2026](russia.tex#L2236) | [全球补充](../additional-2026/README.md) |
 
 <a id="serbia"></a>
 
@@ -557,3 +566,4 @@
 | <a id="gb-ukmt-smc-2026"></a>[GB-UKMT-SMC-2026](uk-ireland.tex#L690) | [G20](../g20-2026/README.md) |
 | <a id="ie-irmo39-paper1-2026"></a>[IE-IRMO39-PAPER1-2026](uk-ireland.tex#L1023) | [全球补充](../additional-2026/README.md) |
 | <a id="ie-irmo39-paper2-2026"></a>[IE-IRMO39-PAPER2-2026](uk-ireland.tex#L1062) | [全球补充](../additional-2026/README.md) |
+| <a id="gb-bmo2-2026"></a>[GB-BMO2-2026](uk-ireland.tex#L1101) | [全球补充](../additional-2026/README.md) |

@@ -26,7 +26,7 @@
 | 国家 | 主办方及原卷 | 中文稿与核对结果 |
 |---|---|---|
 | 中国 | [中国数学会赛事与决赛名单公示](https://www.cms.org.cn/article/1526.html) | [2026 年全国高中数学联赛 A 卷，15 题](../../../national-high-school-math-league/league-tex/questions/2026-A.tex)，沿用联赛项目现有题面、来源及质检记录。第 42 届冬令营决赛单独追踪。 |
-| 日本 | [日本数学奥林匹克财团决赛原卷](https://www.imojp.org/archive/mo2026/jmo/problems/jmo36hq.pdf) | [第 36 届 JMO 本选，5 题](../../archive/README.md#2026-japan-jmo-jgmo-uk-bmo2-14q-draft) 的首卷。对照官方 3 页原卷，包含第三页的空间几何第 5 题。 |
+| 日本 | [日本数学奥林匹克财团决赛原卷](https://www.imojp.org/archive/mo2026/jmo/problems/jmo36hq.pdf) | [第 36 届 JMO 本选，5 题](../collections/README.md#jp-jmo36-final-2026)，独立卷。对照官方 3 页原卷，包含第三页的空间几何第 5 题。 |
 | 韩国 | [韩国数学会历年题库](https://www.kmo.or.kr/kmo/sub07.html) · [官方 A 卷及答案](https://www.kms.or.kr/file/fileboard/3068357271_36bf4238_kmo_2026_EAB3A0EB93B1A.pdf) | [第 40 届 KMO 高中组第一试 A 卷，20 题](../collections/README.md#kr-kmo-r1-high-a-2026)。对照 3 页官方卷，第 2 题按 5、3、1 三行方格和 18 个点重绘，第 9 题以官方交点定义为准。第二试安排在 11 月 14 日，见 [公告](https://www.kmo.or.kr/board/view.html?cate=45&code=kmo_notice01&num=26197&zleft=kmo&ztitle=01)。 |
 
 ## 第 4 批 · 南亚、东南亚、大洋洲与西亚
@@ -42,7 +42,7 @@
 
 | 国家 | 主办方及原卷 | 中文稿与核对结果 |
 |---|---|---|
-| 英国 | [UKMT BMO 第二轮原卷](https://bmos.ukmt.org.uk/home/bmo2-2026.pdf) | [BMO 第二轮，4 题](../../archive/README.md#2026-japan-jmo-jgmo-uk-bmo2-14q-draft) 的英国分卷，按 2026 年 1 月 21 日卷。 |
+| 英国 | [UKMT BMO 第二轮原卷](https://bmos.ukmt.org.uk/home/bmo2-2026.pdf) | [BMO 第二轮，4 题](../collections/README.md#gb-bmo2-2026)，独立卷，按 2026 年 1 月 21 日卷。 |
 | 法国 | [TFJM 官方历届页](https://tfjm.org/editions-precedentes/) · [2026 V2 原卷](https://tfjm.org/wp-content/uploads/2026/01/index.pdf) | [TFJM² V2，8 道研究题、65 个末级小问](../../certified/TFJM2026_V2_8research.tex) · [逐问题面证据](https://github.com/jackxiang0329-source/ruoshui-highschool-math/blob/d6ede6e33df6d5041e5906fb3a567562a592eeb0/projects/international-2026/qa/round135_TFJM2026_V2_65leaf_certification_QA.csv)。沿用既有 CC BY-SA 4.0 认证稿。 |
 | 德国 | [BWM 两轮官方试卷入口](https://www.mathe-wettbewerbe.de/aufgaben) | [2026 第一、二轮，合计 8 题](../../archive/README.md#2026-germany-bwm-rounds1-2-8q) · [逐题原文核对](https://github.com/jackxiang0329-source/ruoshui-highschool-math/blob/d6ede6e33df6d5041e5906fb3a567562a592eeb0/projects/international-2026/qa/round135_BWM_2026_8_official_source_QA.csv)。复用既有译稿及题位核对。 |
 | 意大利 | [主办方公告](https://olimpiadi.dm.unibo.it/2026/04/28/cesenatico-2026-informazioni-utili/) · [全国个人决赛题解册](https://olimpiadi.dm.unibo.it/wp-content/uploads/2026/05/Soluzioni2026.pdf) | [第 42 届全国个人决赛，6 题](../collections/README.md#it-odmat-individual-final-2026)，5 月 8 日，切塞纳蒂科。第 3 题的两小问分别核对，并附官方评分细则。 |

@@ -2081,3 +2081,209 @@ $200$ 个球有 $100$ 种颜色，每种两个。主持人将它们任意放入 
 
 \solution{7} 把每一对相对面中苍蝇较多的一面减到与对面一样多。所选三个面来自三个不同的相对面配对，交于同一顶点，故斯派克首步可以完成。以后第二只蜘蛛每吃掉一些苍蝇，斯派克就在中心对称位置的面上吃掉相同数目。每次均能合法回应，苍蝇总数有限，因此先手胜。
 \end{document}
+% === TOT47-SPRING-JUNIOR-BASIC-2026 [additional-2026] ===
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref,needspace}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\noindent\textbf{第 #1 题}\enspace{\small[原卷第 #2 页]}\enspace\ignorespaces}
+\newcommand{\opts}[4]{\par\noindent\makebox[.245\linewidth][l]{1) #1}\makebox[.245\linewidth][l]{2) #2}\makebox[.245\linewidth][l]{3) #3}\makebox[.245\linewidth][l]{4) #4}\par}
+\newcommand{\sol}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\usetikzlibrary{patterns}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries 第 47 届国际城市数学锦标赛}\par
+2026 年春季 · 8--9 年级组
+\end{center}
+\href{https://www.turgor.ru/problems/47/}{主办方档案}\quad
+\href{https://www.turgor.ru/problems/47/vs-47-baz-avt.pdf#page=1}{基础原卷第 1 页}\quad
+\href{https://www.turgor.ru/problems/47/vs-47-sl-avt.pdf#page=1}{进阶原卷第 1 页}\quad
+\href{https://www.turgor.ru/problems/47/vs-47-sol-fin.pdf}{官方题解}
+\par 本场取成绩最好的三题计分。同一题若有小问，先把各小问分数相加。分值见各题。
+\section*{基础场 · 3 月 1 日}
+
+\q{1}{1}（4 分）科利亚在黑板上写下由 $60$ 个 $1$ 组成的数。奥莉娅任取连续 $30$ 个 $1$，把它们都改成 $8$。证明所得六十位数能被由 $30$ 个 $9$ 组成的数整除。
+
+\q{2}{1}（4 分）老师给 $30$ 名学生做一张十题测验，每题恰有一个正确答案。每名学生恰答对五题、答错五题；任意两名学生对同一道题给出的错误答案都不同。最少查看多少份答卷，就能保证选出五道题并指出各题的正确答案？
+
+\q{3}{1}（5 分）如图，矩形 $ABCD$ 内有七个圆。两个半径为 $2$ 的圆彼此外切，且都与 $BC$ 相切，其中一个还与 $AB$ 相切，另一个与对角线 $AC$ 相切。其余五个圆的半径均为 $1$，都与 $AD$ 相切，排成一列，相邻的圆彼此外切。两端的圆一个还与 $CD$ 相切，另一个与 $AC$ 相切。求矩形的边长。
+\begin{center}
+\begin{tikzpicture}[scale=.39]
+\coordinate (A) at (0,0); \coordinate (B) at (0,9); \coordinate (C) at (12,9); \coordinate (D) at (12,0);
+\draw (A)--(B)--(C)--(D)--cycle (A)--(C);
+\foreach \x in {2,6} {\draw (\x,7) circle (2);\fill (\x,7) circle (1.8pt);\draw (\x,7)--(\x,9);\node[above right,font=\small] at (\x,7) {$2$};}
+\foreach \x in {3,5,7,9,11} {\draw (\x,1) circle (1);\fill (\x,1) circle (1.8pt);\draw (\x,1)--(\x,0);\node[right,font=\scriptsize] at (\x,1) {$1$};}
+\foreach \p/\pos in {A/below left,B/above left,C/above right,D/below right} \node[\pos] at (\p) {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\q{4}{1} 一个 $N\times N$ 的方格板上，每格都有一只小盒，其中一盒内放有奖品。空盒重 $100$ 克，装奖品的盒子总重恰等于所有与其所在格共边的格子中的盒重之和。主持人有一架无砝码的双盘天平，每盘可放任意多个盒子。每次可指定两盘各放哪些盒、哪些盒不称，主持人会告知是否平衡以及不平衡时哪盘较重。下列两种情形中，最少各称几次才能保证知道奖品有多重？
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+\item（2 分）$N=4$。
+\item（3 分）$N=7$。
+\end{enumerate}
+无需求出奖品所在的盒子。
+
+\q{5}{1}（5 分）$2026$ 名运动员围成一圈，按顺时针编号 $1$ 至 $2026$。每人朝向左邻或右邻。已知恰有 $100$ 对相邻运动员面对面。后来所有偶数号运动员转身朝向另一位邻居。此时有多少对相邻运动员面对面？
+\section*{选题解答}
+\sol{1} 令 $M=10^{30}-1$。原数为 $(10^{60}-1)/9=M(10^{30}+1)/9$，也可写作两个三十位全 $1$ 的数块，故模 $M$ 同余于 $2M/9$。改写连续三十位增加 $7\cdot10^k M/9$，其中 $k$ 是其后方的位数。因 $10^k\equiv1\pmod9$，改写后的数模 $M$ 同余于 $(2+7\cdot10^k)M/9$，为 $M$ 的倍数。
+
+\sol{5} 每条相邻边恰有一位偶数号运动员。转身后会面对面的边，正是原先偶数号运动员背向另一位、奇数号运动员面向偶数号运动员的边。共有 $1013$ 条边得到奇数号运动员的注视，其中 $100$ 条原先面对面，故转身后有 $1013-100=913$ 对。
+\end{document}
+% === TOT47-SPRING-JUNIOR-ADVANCED-2026 [additional-2026] ===
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref,needspace}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\noindent\textbf{第 #1 题}\enspace{\small[原卷第 #2 页]}\enspace\ignorespaces}
+\newcommand{\opts}[4]{\par\noindent\makebox[.245\linewidth][l]{1) #1}\makebox[.245\linewidth][l]{2) #2}\makebox[.245\linewidth][l]{3) #3}\makebox[.245\linewidth][l]{4) #4}\par}
+\newcommand{\sol}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\usetikzlibrary{patterns}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries 第 47 届国际城市数学锦标赛}\par
+2026 年春季 · 8--9 年级组
+\end{center}
+\href{https://www.turgor.ru/problems/47/}{主办方档案}\quad
+\href{https://www.turgor.ru/problems/47/vs-47-baz-avt.pdf#page=1}{基础原卷第 1 页}\quad
+\href{https://www.turgor.ru/problems/47/vs-47-sl-avt.pdf#page=1}{进阶原卷第 1 页}\quad
+\href{https://www.turgor.ru/problems/47/vs-47-sol-fin.pdf}{官方题解}
+\par 本场取成绩最好的三题计分。同一题若有小问，先把各小问分数相加。分值见各题。
+\section*{进阶场 · 3 月 15 日}
+
+\q{1}{1}（4 分）若干人在学校参加游泳、自行车竞速、跑步三项比赛。除各项目的普通排名外，另颁三项奖：“自行车前五名中游泳成绩最好者”“跑步前五名中自行车成绩最好者”“游泳前五名中跑步成绩最好者”。基里尔称他赢得了三个附加奖，但任何单项都没进前三。参赛人数最少可能是多少？
+
+\q{2}{1}（6 分）整系数二次方程 $ax^2+bx+c=0$ 有整数根，其中 $a,b,c$ 均非零。有没有可能，无论单独把哪个系数加 $1$，所得方程仍是有整数根的二次方程？
+
+\q{3}{1}（6 分）有 $11$ 个西瓜，重量分别为 $1,2,\ldots,11$ 千克。奥莉娅和科利亚轮流任选一个还没装袋的西瓜，放进四个袋子之一，每个袋子最多承重 $14$ 千克，任何一步都不得使袋子破裂。不能行动者输，奥莉娅先行。谁能无论对手怎样行动都保证获胜？
+
+\q{4}{1}（7 分）三角形 $ABC$ 中 $\angle B=45^\circ$。分别在 $AB,BC$ 上取点 $Q,P$，使 $\angle BAP=\frac13\angle A$、$\angle BCQ=\frac13\angle C$。线段 $AP,CQ$ 交于 $M$。三角形 $BPM,BQM$ 的外接圆分别与边 $AB,BC$ 再交于 $N,K$。证明长度为 $AN,AC,CK$ 的三条线段可构成三角形，并求这个三角形最大的角。
+
+\q{5}{1}（8 分）是否存在一个无限自然数集合 $S$，使得对 $S$ 中任意不同的 $x,y$，总有 $z\in S$（允许 $z$ 等于 $x$ 或 $y$），使 $x^2+y^2+z^2$ 为完全平方数？
+
+\q{6}{1}
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+\item（5 分）是否存在一个凸四边形，既不是平行四边形，又能对从 $2$ 到 $100$ 的每个整数 $k$ 分割成 $k$ 个全等凸四边形？
+\item（5 分）是否存在一个既无对称中心、又无对称轴的凸四边形，既能分割成 $2$ 个全等凸四边形，又能分割成 $47$ 个全等凸四边形？
+\end{enumerate}
+
+\q{7}{1}（12 分）$90\times90$ 棋盘的一条主对角线上的每个格子均放一枚国际象棋的马。最少总共走多少步，才能让这些马占据另一条主对角线上的全部格子？
+\end{document}
+% === TOT48-AUTUMN-JUNIOR-BASIC-2026 [additional-2026] ===
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref,needspace}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\noindent\textbf{第 #1 题}\enspace{\small[原卷第 #2 页]}\enspace\ignorespaces}
+\newcommand{\opts}[4]{\par\noindent\makebox[.245\linewidth][l]{1) #1}\makebox[.245\linewidth][l]{2) #2}\makebox[.245\linewidth][l]{3) #3}\makebox[.245\linewidth][l]{4) #4}\par}
+\newcommand{\sol}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\usetikzlibrary{patterns}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries 第 48 届国际城市数学锦标赛}\par
+2026 年秋季 · 8--9 年级组
+\end{center}
+\href{https://www.turgor.ru/problems/48/}{主办方档案}\quad
+\href{https://www.turgor.ru/problems/48/os-48-baz-avt.pdf#page=1}{基础原卷第 1 页}\quad
+\href{https://www.turgor.ru/problems/48/os-48-sl-avt.pdf#page=1}{进阶原卷第 1 页}\quad
+\href{https://www.turgor.ru/problems/48/os-48-sol-all.pdf}{官方题解（初版）}
+\par 本场取成绩最好的三题计分。同一题若有小问，先把各小问分数相加。分值见各题。
+\section*{基础场 · 10 月 4 日}
+
+\q{1}{1}（4 分）彼佳有 $25$ 个砝码，质量为 $a_1,a_2,\ldots,a_{25}$。瓦夏也有 $25$ 个，质量为 $a_1+a_2,a_2+a_3,\ldots,a_{25}+a_1$。瓦夏把自己的全部砝码分放在天平两盘，使天平平衡。证明彼佳能在两盘分别添上自己的一些砝码，每盘至少添一个，使天平再次平衡。
+
+\q{2}{1}（4 分）平行四边形 $ABCD$ 的两条对角线交于 $O$。在边 $BC$ 上取点 $M$，使 $AM=DM$。证明 $OM$ 的长等于平行四边形某一边长的一半。
+
+\q{3}{1} 彼佳求出一段 $n$ 个连续自然数的和，瓦夏求出紧接着的 $n$ 个连续自然数的和。瓦夏的和是否可能被彼佳的和整除？
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+\item（2 分）$n=2025$；
+\item（2 分）$n=2026$。
+\end{enumerate}
+
+\q{4}{1}（5 分）两人在 $5\times10$ 的方格矩形（$5$ 行、$10$ 列）上游戏。先手每步可以放一块竖直多米诺骨牌，后手每步可以放一块水平多米诺骨牌。骨牌须与方格对齐且彼此不重叠。不能行动者输。谁能无论对手怎样行动都保证获胜？
+
+\q{5}{1}
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+\item（3 分）两艘载重各 $12$ 吨的船运来若干箱子，每箱重不超过 $1$ 吨。证明能把这些箱子全部转装到七辆载重各 $4$ 吨的卡车。
+\item（3 分）七辆载重各 $4$ 吨的卡车运来若干箱子，每箱重不超过 $1$ 吨。现把它们全部转装到两艘载重各 $W$ 吨的船上。求保证总能装下的最小 $W$，允许 $W$ 为非整数。
+\end{enumerate}
+\section*{选题解答}
+\sol{1} 给瓦夏左盘的砝码标正号，右盘标负号。展开各砝码的质量后，每个 $a_i$ 的系数为 $2,0$ 或 $-2$。由于沿一个奇数长度的环不可能正负完全交替，至少有一个非零系数；而各质量为正，等式又要求两种非零系数都出现。消去系数为 $0$ 的项，再除以 $2$，得到两组非空且互不相交的彼佳砝码等重，可分别放到原天平两盘。
+
+\sol{2} 取 $AD$ 的中点 $K$，则 $MK\perp AD$。把 $M$ 关于 $O$ 对称得到 $M'$，此点在 $AD$ 所在直线上。故 $\triangle KMM'$ 在 $K$ 处为直角（若 $K=M'$ 则直接量长），其斜边中点为 $O$，所以 $OM=OK$。平行四边形的中心 $O$ 与 $AD$ 中点 $K$ 的距离等于 $AB/2$。
+
+\sol{3} 设首段从 $a\ge1$ 开始，其和为 $P=n(2a+n-1)/2$。后一段和为 $P+n^2$，整除条件等价于 $2a+n-1$ 整除 $2n$。此因子至少为 $n+1$，而 $2n$ 的任意真因数至多为 $n$，故它只能等于 $2n$，所以 $a=(n+1)/2$。$2025$ 为奇数，可以；$2026$ 为偶数，不可以。
+\end{document}
+% === TOT48-AUTUMN-JUNIOR-ADVANCED-2026 [additional-2026] ===
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref,needspace}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\noindent\textbf{第 #1 题}\enspace{\small[原卷第 #2 页]}\enspace\ignorespaces}
+\newcommand{\opts}[4]{\par\noindent\makebox[.245\linewidth][l]{1) #1}\makebox[.245\linewidth][l]{2) #2}\makebox[.245\linewidth][l]{3) #3}\makebox[.245\linewidth][l]{4) #4}\par}
+\newcommand{\sol}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\usetikzlibrary{patterns}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries 第 48 届国际城市数学锦标赛}\par
+2026 年秋季 · 8--9 年级组
+\end{center}
+\href{https://www.turgor.ru/problems/48/}{主办方档案}\quad
+\href{https://www.turgor.ru/problems/48/os-48-baz-avt.pdf#page=1}{基础原卷第 1 页}\quad
+\href{https://www.turgor.ru/problems/48/os-48-sl-avt.pdf#page=1}{进阶原卷第 1 页}\quad
+\href{https://www.turgor.ru/problems/48/os-48-sol-all.pdf}{官方题解（初版）}
+\par 本场取成绩最好的三题计分。同一题若有小问，先把各小问分数相加。分值见各题。
+\section*{进阶场 · 10 月 18 日}
+
+\q{1}{1}（5 分）两同心圆之间的圆环宽 $1$ 厘米。能否从该圆环中裁出面积至少为 $1000$ 平方厘米的矩形？
+
+\q{2}{1}（6 分）是否存在整数 $a>1$ 及某个矩形，使它不能分割成若干块 $1\times a$ 的长条，却能分割成 $1\times(a-1)$ 和 $1\times(a+1)$ 的长条，且两种长条的块数相同？
+
+\q{3}{1}（6 分）在正六边形 $ABCDEF$ 内取点 $I,J$，使 $AIDJ$ 为凸四边形。将其外侧、六边形内的区域分成六个三角形，其中三个以斜线标示，另外三个以点纹标示（见图）。证明两组三角形的面积之和相等。
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+\coordinate (A) at (240:1.6); \coordinate (B) at (300:1.6); \coordinate (C) at (0:1.6);
+\coordinate (D) at (60:1.6); \coordinate (E) at (120:1.6); \coordinate (F) at (180:1.6);
+\coordinate (I) at (-.89,-.70); \coordinate (J) at (.97,.07);
+\foreach \a/\b/\c in {F/E/I,A/B/J,C/D/J} \fill[pattern=north east lines] (\a)--(\b)--(\c)--cycle;
+\foreach \a/\b/\c in {E/D/I,F/A/I,B/C/J} \fill[pattern=dots] (\a)--(\b)--(\c)--cycle;
+\draw (A)--(B)--(C)--(D)--(E)--(F)--cycle (A)--(I)--(D)--(J)--cycle (F)--(I)--(E) (B)--(J)--(C);
+\foreach \p/\pos in {A/below,B/below,C/right,D/above,E/above,F/left,I/right,J/above left}
+  \fill (\p) circle (1.3pt) node[\pos] {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\q{4}{1}（7 分）是否存在 $100$ 个不同的自然数，使它们的和与积均为自然数的 $100$ 次幂？
+
+\q{5}{1}（8 分）两位智者接受挑战。可用的帽子有许多顶，颜色为红、黄、绿。每人戴一顶，能看见对方的帽子颜色，看不到自己的。正午两人被分别带进互不相通的房间，每间有一只钟以及红、黄、绿三个按钮。两人每次只按一个按钮，一小时内两人合计最多按两次。若有一人按中与自己帽子同色的按钮，挑战立即结束，两人获胜；若一小时内无人按中，两人都输。两人能否事先约定策略，保证通过挑战？
+
+\q{6}{1}（9 分）一座平坦的岛呈圆盘形。一艘海盗船靠岸后，海盗们分散在岛上休息。船长知道每人将在何处休息，再在岛上选择指挥所位置。这艘船开走后，下一艘船重复同样过程。证明船长们可以预先约定选址方法，使无论各船人数多少、海盗如何分布，各船指挥所到本船所有海盗的平均距离都相同。
+
+\q{7}{1}（9 分）$333$ 枚外观相同的硬币沿直线等距排成一列，三枚是假币。三枚假币等重且比真币轻，所有真币等重。已知一枚假币到另外两枚假币的距离相等。明希豪森男爵在空双盘天平的两盘各放同样多枚硬币。是否可能只凭这一次称量的结果就唯一确定三枚假币？
+\section*{选题解答}
+\sol{1} 可以。取圆环内半径为 $R$，外半径为 $R+1$。在坐标平面取高为 $1/2$ 的矩形，令其底边在 $y=R$，顶边在 $y=R+1/2$，并关于 $y$ 轴对称。令半宽 $w=\sqrt{(R+1)^2-(R+1/2)^2}=\sqrt{R+3/4}$，四角及内部都在外圆盘内，并且每点到原点的距离至少为 $R$。面积为 $w$，取 $R=10^6$ 即可。
+\end{document}
