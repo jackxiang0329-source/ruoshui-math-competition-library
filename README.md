@@ -1,19 +1,29 @@
-# math-problem-bank · 数学题库
+# 三千弱水 · 数学题库
 
-2026-10-24 已按资料实质更正分类，移动 5 个完整子项目（共 6,996 个文件），未修改任何项目的内部文件及 Git blob 内容。详见 [目录迁移记录](MIGRATION_2026-10-24.md)。
+按赛事、考试和资料来源查找试题、题解与可编译源码。
 
-| 类别 | 内容 |
-|---|---|
-| `竞赛试题/` | 高中、大学竞赛与模拟试题（IMC、Putnam 等） |
-| `资格考试/` | STEP、ENS 等入学或资格考试 |
-| `杂志试题/` | 期刊征解题、数学杂志文章 |
-| `网络数学/` | X 数学帖子及配套图片，不再误标为数学期刊 |
-| `专题习题/` | 个人习题整理、综合习题集 |
-| `研究与文献/` | 拉玛努金早期文章等数学文献选译 |
-| `_history/` | 3 个原独立仓库的历史 `.bundle`，请勿当普通 ZIP 删除 |
+## 竞赛与试卷
 
-**特别提醒**：仓库是由本地分类镜像建立。重新同步前要先按上述迁移表调整本地目录，否则原有错误分类可能再出现。完整回滚可从 `backup/pre-classification-2026-10-24` 分支恢复。
+- [全国大学生数学竞赛（CMC）](%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/README.md) · 第 1–17 届数学与非数学专业类汇编，第 18 届五类初赛题解。
+- [其他大学数学竞赛](%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/README.md) · IMC、普特南、丘成桐及各国院校竞赛。
+- [2026 全球高中数学竞赛](%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/README.md) · 整卷、补充卷、逐题核验与批次记录。
+- [竞赛试题总目录](%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/README.md) · 各级竞赛、模拟题及跨目录资料入口。
+- [资格与大学入学考试](%E8%B5%84%E6%A0%BC%E8%80%83%E8%AF%95/) · STEP、ENS 等。
 
-当前重点专题：[北京大学 × 清华大学高等数学与微积分题库（LaTeX单册、整卷整理与来源总表）](pku-thu-calculus/README.md)。
+## 专题与其他资料
 
-关联仓库：[数学交付包](https://github.com/jackxiang0329-source/math-delivery-packs) · [图书翻译](https://github.com/jackxiang0329-source/math-book-translations) · [翻译源码](https://github.com/jackxiang0329-source/math_tran) · [数学专题笔记](https://github.com/jackxiang0329-source/math-misc-notes) · [QQ 群试题专项](https://github.com/jackxiang0329-source/ruoshui-qq-mathproblems)
+- [北大、清华相关微积分与数学分析](pku-thu-calculus/README.md) · 专题习题、历年试卷和来源索引。
+- [专题习题](%E4%B8%93%E9%A2%98%E4%B9%A0%E9%A2%98/) · 个人整理与综合习题集。
+- [杂志试题](%E6%9D%82%E5%BF%97%E8%AF%95%E9%A2%98/) · 期刊征解及数学杂志资料。
+- [研究与文献](%E7%A0%94%E7%A9%B6%E4%B8%8E%E6%96%87%E7%8C%AE/) · 数学文献及选译。
+- [网络数学](%E7%BD%91%E7%BB%9C%E6%95%B0%E5%AD%A6/) · X 等平台的数学帖子整理。
+- [大学物理样板项目](university-physics/README.md) · 本仓库的早期样板。[大学物理题库](https://github.com/jackxiang0329-source/ruoshui-physics-bank)另有独立入口。
+
+## 归档与同步
+
+- `2026/`、`runs/`、`run40/` 和 `supplementary/` 的导航集中在[2026 高中竞赛索引](%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/README.md)。批次目录用于追溯阶段记录。
+- [数学交付包](https://github.com/jackxiang0329-source/math-delivery-packs)保存历届汇编的 PDF 与 ZIP。[目录迁移记录](MIGRATION_2026-10-24.md)说明旧本地镜像的路径映射，重同步前请核对。
+- [Git 历史包](_history/)保存三个原独立仓库的 `.bundle`。
+## 相关仓库
+
+[数学翻译](https://github.com/jackxiang0329-source/ruoshui_math_tran) · [数学专题笔记](https://github.com/jackxiang0329-source/ruoshui-math-notes) · [QQ 群试题](https://github.com/jackxiang0329-source/ruoshui-math-qq-problems)
