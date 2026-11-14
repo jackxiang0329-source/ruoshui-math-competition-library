@@ -540,3 +540,655 @@ x^2+x+1\mid xP(-x)+Q(-x)+x-1.
 
 \solution{6} 四次幂模 $16$ 只可能为 $0,1$。当 $n\ge6$ 时，右边模 $16$ 为 $10$。$n=1,2$ 时分别为 $11,12$，也排除。$n=3$ 时右边为 $2032$，两未知数都须为偶数；除以 $16$ 后得到两四次幂之和 $127\equiv15\pmod{16}$，矛盾。$n=4,5$ 时右边分别为 $2050,2146$，两未知数都须为奇数，且因 $7^4=2401$ 只能取 $1,3,5$；两四次幂之和至多 $1250$。故无解。
 \end{document}
+% === MN-MMO62-CAPITAL-REGIONAL-G11-12-2026 [additional-2026] ===
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref,needspace}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\noindent\textbf{第 #1 题}\enspace{\small[原卷第 #2 页]}\enspace\ignorespaces}
+\newcommand{\opts}[4]{\par\noindent\makebox[.245\linewidth][l]{1) #1}\makebox[.245\linewidth][l]{2) #2}\makebox[.245\linewidth][l]{3) #3}\makebox[.245\linewidth][l]{4) #4}\par}
+\newcommand{\sol}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries 第 62 届蒙古数学奥林匹克}\par
+2026-02-28 · 首都／地区赛共用卷 · F 组（11–12 年级）
+\end{center}
+\href{https://www.mmo.mn/olympiads/problems/?year=62}{主办方发布页}\quad\href{https://www.mmo.mn/olympiads/problems/209/}{官方题面}\par
+2025--2026 赛季。官方以网页发布题面，按原题号定位。同日\href{https://www.mmo.mn/olympiads/problems/214/}{地区赛官方题面}逐题与首都赛相同。
+
+\q{1}{网页} 设自然数 $n\ge2$。证明 $\{1,2,\ldots,n\}$ 的所有至少含两个元素的子集中，
+各子集第二小元素的算术平均数小于 $4$。
+例如 $n=3$ 时，$\{1,2\},\{1,3\},\{2,3\},\{1,2,3\}$ 的第二小元素依次为 $2,3,3,2$，
+平均数为 $2.5<4$。
+
+\q{2}{网页} 求所有使 $n!-n^d$ 为某个素数的正整数次幂的自然数有序对 $(n,d)$。
+
+\q{3}{网页} 在锐角三角形 $ABC$ 中，$AB<AC$。设其外接圆为 $\omega$，从 $A$ 所作高的垂足为 $D$。
+设 $M,N$ 分别是 $AB,AC$ 的中点，$H$ 为垂心，$G$ 为重心。射线 $MH,NH$ 分别交 $\omega$ 于 $P,Q$。
+设直线 $MN,PQ$ 交于 $R$，在 $\omega$ 上取异于 $A$ 的点 $T$，使 $RA=RT$。
+若三角形 $BMT$ 与 $CNT$ 的外接圆再交于 $S$，证明直线 $DG$ 经过 $S$。
+
+\q{4}{网页} 在三边长度两两不同的三角形 $ABC$ 中，$E,F$ 分别是从 $B,C$ 所作高的垂足，$H$ 是垂心。
+在直线 $BE,CF$ 上分别取点 $M,N$，使 $MA=MH$、$NA=NH$。
+以 $M$ 为圆心、$MA$ 为半径的圆与直线 $CF$ 再交于 $P\ne H$。
+以 $N$ 为圆心、$NA$ 为半径的圆与直线 $BE$ 再交于 $Q\ne H$。
+证明 $H$ 是三角形 $APQ$ 的内心。
+
+\q{5}{网页} 数列满足
+\[
+a_1=1,\quad a_{n+1}=\left\lfloor\sqrt{2a_n(a_n+1)}\right\rfloor\quad(n\ge1),
+\qquad b_1=1,\ b_2=2,\ b_3=3,\quad b_{n+1}=b_n+b_{n-2}\quad(n\ge3).
+\]
+证明对每个 $n\ge1$ 都有 $b_n\ge a_n$。$\lfloor x\rfloor$ 表示不超过 $x$ 的最大整数。
+
+\q{6}{网页} 设 $n\ge1$。在 $3n\times3n$ 方格板的 $N$ 个格子中填 $1$，其余格子填 $0$。
+对每一格，该格及其所有邻格内的数之和均至少为 $2$。求 $N$ 的最小可能值。
+两个不同方格有公共点即视为相邻，包括共边及仅共顶点。例如左上角格有三个邻格。
+
+\section*{中文选题解答}
+
+\sol{1} 第二小元素为 $k$ 时，须从前 $k-1$ 个数中恰选一个，从后 $n-k$ 个数中任选，
+因此有 $(k-1)2^{n-k}$ 个子集。记加权和为 $T=\sum_{k=2}^n(4-k)(k-1)2^{n-k}$。
+因为
+$(4-k)(k-1)=k(k-1)-2(k-1)(k-2)$，求和相消得 $T=n(n-1)>0$。
+故所有第二小元素的平均值小于 $4$。
+\end{document}
+% === MN-MMO62-CAPITAL-REGIONAL-G9-10-2026 [additional-2026] ===
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref,needspace}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\noindent\textbf{第 #1 题}\enspace{\small[原卷第 #2 页]}\enspace\ignorespaces}
+\newcommand{\opts}[4]{\par\noindent\makebox[.245\linewidth][l]{1) #1}\makebox[.245\linewidth][l]{2) #2}\makebox[.245\linewidth][l]{3) #3}\makebox[.245\linewidth][l]{4) #4}\par}
+\newcommand{\sol}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries 第 62 届蒙古数学奥林匹克}\par
+2026-02-28 · 首都／地区赛共用卷 · E 组（9–10 年级）
+\end{center}
+\href{https://www.mmo.mn/olympiads/problems/?year=62}{主办方发布页}\quad\href{https://www.mmo.mn/olympiads/problems/208/}{官方题面}\par
+2025--2026 赛季。官方以网页发布题面，按原题号定位。同日\href{https://www.mmo.mn/olympiads/problems/213/}{地区赛官方题面}逐题与首都赛相同。
+
+\q{1}{网页} 在 $(1,2,\ldots,7)$ 的排列 $(a_1,a_2,\ldots,a_7)$ 中，有多少个使
+$S=1a_1+2a_2+\cdots+7a_7$ 为奇数？
+这里排列指按任意顺序重新列出各项。例如 $(1,2,3)$ 的六个排列为
+
+\[
+\begin{array}{ccc}
+(1,2,3)&(1,3,2)&(2,1,3)\\
+(2,3,1)&(3,1,2)&(3,2,1)
+\end{array}
+\]
+
+
+\q{2}{网页} 求所有满足 $m>n\ge2$ 的自然数有序对 $(m,n)$，使 $m!-n!=pq^2$，其中 $p,q$ 是不同素数。
+
+\q{3}{网页} 在锐角三角形 $ABC$ 内，$AB\ne AC$，点 $D$ 位于 $\angle BAC$ 的内角平分线上。
+分别在三角形 $ADB$ 外接圆不含 $D$ 的弧 $AB$ 和三角形 $ADC$ 外接圆不含 $D$ 的弧 $AC$ 上取点 $E,F$，
+使 $\angle EAB=\angle FAC$。$BD$ 的垂直平分线与 $\angle BDE$ 的平分线交于 $K$；
+$CD$ 的垂直平分线与 $\angle CDF$ 的平分线交于 $L$。
+$KL$ 的垂直平分线与 $\angle BAC$ 的内角平分线交于 $P$。证明 $\angle KPL+\angle BAF=180^\circ$。
+
+\q{4}{网页} 在锐角三角形 $ABC$ 中，$D,E$ 分别是从 $B,C$ 作高的垂足。
+设 $P$ 为 $D$ 关于 $B$ 的中心对称点，$Q$ 为 $E$ 关于 $C$ 的中心对称点。
+若 $H$ 为三角形 $APQ$ 从 $A$ 所作高的垂足，证明 $\angle AHE=\angle AHD$。
+
+\q{5}{网页} 设 $a_1=1$，且对 $n\ge1$ 有 $a_{n+1}=\sqrt{2a_n(a_n+1)}$。
+证明对 $n\ge5$ 有 $2^{n+1}<a_n^2<2^{n+2}$。
+
+\q{6}{网页} 在 $9\times9$ 方格板中涂黑 $N$ 格，使每格至少与一格黑格相邻，
+且每个未涂黑格至少与两格黑格相邻。求 $N$ 的最小值。
+两个不同方格有公共点即视为相邻，包括共边及仅共顶点。例如左上角格有三个邻格。
+
+\section*{中文选题解答}
+
+\sol{1} $S$ 的奇偶性只取决于四个奇数位置上放了多少个奇数。要使 $S$ 为奇数，该数只能为 $1$ 或 $3$。
+选定放在奇数位置的四个值后，奇、偶位置分别有 $4!$ 与 $3!$ 种排法。
+故总数为
+$\bigl[\binom41\binom33+\binom43\binom31\bigr]4!3!=2304$。
+\end{document}
+% === MN-MMO62-DISTRICT-G11-12-2026 [additional-2026] ===
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref,needspace}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\noindent\textbf{第 #1 题}\enspace{\small[原卷第 #2 页]}\enspace\ignorespaces}
+\newcommand{\opts}[4]{\par\noindent\makebox[.245\linewidth][l]{1) #1}\makebox[.245\linewidth][l]{2) #2}\makebox[.245\linewidth][l]{3) #3}\makebox[.245\linewidth][l]{4) #4}\par}
+\newcommand{\sol}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries 第 62 届蒙古数学奥林匹克}\par
+2025-12-13 · 省／区赛 · F 组（11–12 年级）
+\end{center}
+\href{https://www.mmo.mn/olympiads/problems/?year=62}{主办方发布页}\quad\href{https://www.mmo.mn/olympiads/problems/202/}{官方题面}\par
+2025--2026 赛季。官方以网页发布题面，按原题号定位。
+
+\q{1}{网页} 求满足 $\overline{abcde}>\overline{edcba}$、末位非零的五位数 $\overline{abcde}$ 的个数。数字可以重复。
+
+\q{2}{网页} 求所有满足 $3(p^2-p)=q^6-q^2$ 的素数有序对 $(p,q)$。
+
+\q{3}{网页} 若 $xy+yz+zx=0$，证明
+\[
+(x^2+y^2)(y^2+z^2)(z^2+x^2)\ge \frac{25}{2}x^2y^2z^2.
+\]
+
+\q{4}{网页} 求同时满足下列两个等式的所有非零整数三元组 $(m,n,k)$。
+\[
+\frac{121}{m^2}=\frac{12}{n}+\frac1k,\qquad
+\frac{144}{n^2}=\frac{11}{m}+\frac1k.
+\]
+
+\q{5}{网页} 在满足 $AC>AB$ 的三角形 $ABC$ 中，直线 $\ell\perp BC$。
+它分别交射线 $BA$ 越过 $A$ 的部分、线段 $AC$、边 $BC$ 于 $E,F,D$。
+三角形 $ABC$ 与 $AEF$ 的外接圆再交于 $P$。证明 $DP$ 经过一个与 $\ell$ 的选取无关的定点 $Q$。
+
+\q{6}{网页}
+
+取如图所示的拼片。两个黑色单位正方形相隔一个单位，中间的空隙只用两条单位线段连起。
+问用这样的拼片无重叠地铺满 $6\times n$ 方格板有多少种方法？允许正方形的边和连接线段发生重合。
+例如，$4\times1$ 方格板恰有一种铺法。
+\begin{center}
+\begin{tikzpicture}[scale=.43]
+\fill (0,0) rectangle (1,1) (2,0) rectangle (3,1);
+\draw (1,0)--(2,0) (1,1)--(2,1);
+\fill (4,0) rectangle (5,1) (4,2) rectangle (5,3);
+\draw (4,1)--(4,2) (5,1)--(5,2);
+\end{tikzpicture}
+\end{center}
+
+\section*{中文选题解答}
+
+\sol{1} 先数首末位不同的情形。$a>e$ 有 $\binom92=36$ 种，中间三位任选，共 $36\,000$ 个。
+若 $a=e$，则须有 $b>d$，有 $9\binom{10}{2}\cdot10=4050$ 个。合计 $40\,050$ 个。
+
+\sol{3} 若某数为零，右边为零。否则除以 $xyz$ 得 $1/x+1/y+1/z=0$。
+把 E 组第 3 题的变量替换为 $1/x,1/y,1/z$，并乘以 $x^4y^4z^4$，恰得本题。
+这一变换说明两题互为倒数变式，完整证明见下式：
+令 $u+v+w=0$，记 $S=u^2+v^2+w^2$、$R=u^2v^2w^2$。此时
+$\sum u^2v^2=S^2/4$（循环求和），故
+$(u^2+v^2)(v^2+w^2)(w^2+u^2)=S^3/4-R$。
+由 $(u-v)^2(v-w)^2(w-u)^2=S^3/2-27R\ge0$ 得 $S^3/4-R\ge25R/2$。
+\end{document}
+% === MN-MMO62-DISTRICT-G9-10-2026 [additional-2026] ===
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref,needspace}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\noindent\textbf{第 #1 题}\enspace{\small[原卷第 #2 页]}\enspace\ignorespaces}
+\newcommand{\opts}[4]{\par\noindent\makebox[.245\linewidth][l]{1) #1}\makebox[.245\linewidth][l]{2) #2}\makebox[.245\linewidth][l]{3) #3}\makebox[.245\linewidth][l]{4) #4}\par}
+\newcommand{\sol}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries 第 62 届蒙古数学奥林匹克}\par
+2025-12-13 · 省／区赛 · E 组（9–10 年级）
+\end{center}
+\href{https://www.mmo.mn/olympiads/problems/?year=62}{主办方发布页}\quad\href{https://www.mmo.mn/olympiads/problems/201/}{官方题面}\par
+2025--2026 赛季。官方以网页发布题面，按原题号定位。
+
+\q{1}{网页} 求满足 $\overline{abc}>\overline{cba}$、末位非零的三位数 $\overline{abc}$ 的个数。数字可以重复。
+
+\q{2}{网页} 求所有满足 $3^n=m!+9$ 的自然数有序对 $(m,n)$，其中 $m!=1\cdot2\cdots m$。
+
+\q{3}{网页} 若 $x+y+z=0$，证明
+\[
+(x^2+y^2)(y^2+z^2)(z^2+x^2)\ge \frac{25}{2}x^2y^2z^2.
+\]
+
+\q{4}{网页} 证明不存在只有一个根的有理系数二次多项式 $f(x)=ax^2+bx+c$，
+满足 $a\ne0$、$f(1)=2$、$f(2)=6$。
+
+\q{5}{网页} 在三角形 $ABC$ 中作高 $BE,CF$。从 $A$ 作的高与三角形 $ABC$ 的外接圆再交于 $D$。
+三角形 $AED$ 与 $BEC$ 的外接圆相交于异于 $E$ 的点 $P$。证明 $FP\perp BC$。
+
+\q{6}{网页}
+
+取如图所示的拼片。两个黑色单位正方形相隔一个单位，中间的空隙只用两条单位线段连起。
+问用这样的拼片无重叠地铺满 $4\times n$ 方格板有多少种方法？允许正方形的边和连接线段发生重合。
+例如，$4\times1$ 方格板恰有一种铺法。
+\begin{center}
+\begin{tikzpicture}[scale=.43]
+\fill (0,0) rectangle (1,1) (2,0) rectangle (3,1);
+\draw (1,0)--(2,0) (1,1)--(2,1);
+\fill (4,0) rectangle (5,1) (4,2) rectangle (5,3);
+\draw (4,1)--(4,2) (5,1)--(5,2);
+\end{tikzpicture}
+\end{center}
+
+\section*{中文选题解答}
+
+\sol{1} 两端数字均在 $1$ 至 $9$，比较从高位开始，要求 $a>c$。
+两端有 $\binom92=36$ 种选择，中间的 $b$ 任取 $0$ 至 $9$，共 $360$ 个。
+
+\sol{4} 若只有一个根，则 $f(x)=a(x-r)^2$，且 $r=-b/(2a)\in\mathbb Q$。
+由 $f(2)/f(1)=3$ 可得 $((2-r)/(1-r))^2=3$，与 $\sqrt3$ 无理矛盾。
+\end{document}
+% === MN-MMO62-FINAL-G11-12-2026 [additional-2026] ===
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref,needspace}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\noindent\textbf{第 #1 题}\enspace{\small[原卷第 #2 页]}\enspace\ignorespaces}
+\newcommand{\opts}[4]{\par\noindent\makebox[.245\linewidth][l]{1) #1}\makebox[.245\linewidth][l]{2) #2}\makebox[.245\linewidth][l]{3) #3}\makebox[.245\linewidth][l]{4) #4}\par}
+\newcommand{\sol}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries 第 62 届蒙古数学奥林匹克}\par
+2026-03-28 · 全国决赛暨 IMO 第 2 次选拔 · F 组（11–12 年级）
+\end{center}
+\href{https://www.mmo.mn/olympiads/problems/?year=62}{主办方发布页}\quad\href{https://www.mmo.mn/olympiads/problems/219/}{官方题面}\par
+2025--2026 赛季。官方以网页发布题面，按原题号定位。
+
+\q{1}{网页} 取自然数 $a_1,a_2$，并对 $n\ge2$ 定义
+$a_{n+1}=(a_2/a_1)a_n-a_{n-1}$。若此无穷数列的每一项都是自然数，证明 $a_2/a_1$ 是整数。
+
+\q{2}{网页} 在三边长度两两不同的锐角三角形 $ABC$ 中，设 $\omega$ 为外接圆、$I$ 为内心。
+在边 $AB,AC$ 上分别取点 $F,E$，使 $I$ 为 $EF$ 的中点。
+直线 $BI,CI$ 分别再交 $\omega$ 于 $M_B\ne B,M_C\ne C$。
+三角形 $BFM_B,CEM_C$ 的外接圆分别再交直线 $BC$ 于 $X\ne B,Y\ne C$。证明 $BX=CY$。
+
+\q{3}{网页} 某国由 $62$ 个岛屿组成，一些岛屿之间有桥。若两岛有桥相连，则称其相邻。已知：
+\begin{enumerate}[nosep]
+\item 每个岛至少有三个邻岛；
+\item 任意两个相邻的岛至少有一个公共邻岛；
+\item 找不到四个两两相邻的岛。
+\end{enumerate}
+求桥的最少总数。
+
+\q{4}{网页} 给定实数 $a_1,a_2,a_3,b_1,b_2,b_3$，从 $x_1=0,y_1=1$ 出发，对 $n\ge1$ 定义
+\[
+\begin{cases}
+x_{n+1}=a_1x_n+a_2y_n+a_3,\\
+y_{n+1}=b_1x_n+b_2y_n+b_3.
+\end{cases}
+\]
+若对每个 $n$ 都有 $y_n=x_n^3+1$，证明数列 $\{x_n\}$ 只能取有限多个不同值。
+
+\q{5}{网页} 设 $\omega$ 是锐角三角形 $ABC$ 的外接圆。
+过 $B,C$ 的一个圆分别交线段 $AB,AC$ 于 $F,E$。在线段 $EF$ 上取点 $D$，
+令 $BD,CD$ 分别再交 $\omega$ 于 $K\ne B,L\ne C$。
+若三角形 $BFK,CEL$ 的外接圆交于不同的两点 $X,Y$，证明 $\omega$ 经过线段 $XY$ 的中点。
+
+\q{6}{网页} 设 $\mathbb N$ 为自然数集。若函数 $f\colon\mathbb N\to\mathbb N$ 满足 $f(1)=1$，且任意 $n,m\in\mathbb N$ 都有
+\[
+f(f(n)f(n+m))=f(f(n)f(m))+f(f(n))^2,
+\]
+称它为「亲和函数」。对这样的 $f$，若素数 $p$ 满足 $f(p)<p$，称 $p$ 为特殊素数。
+求前 $2026$ 个素数中，特殊素数的个数最多是多少。
+
+\section*{中文选题解答}
+
+\sol{1} 写 $a_2/a_1=u/v$，其中 $u,v$ 为互素正整数。令 $c=a_1$。
+递推可写为 $a_n=cP_{n-1}(u/v)$，其中 $P_0=1$、$P_1=t$、$P_j=tP_{j-1}-P_{j-2}$。
+$P_j$ 是首一整系数多项式，次数为 $j$。因而若素数 $p$ 整除 $v$，
+$v^jP_j(u/v)\equiv u^j\not\equiv0\pmod p$。
+对任意大的 $j$，分母中 $p$ 的幂无法被固定的 $c$ 消去，与每项为整数矛盾。故 $v=1$。
+\end{document}
+% === MN-MMO62-FINAL-G9-10-2026 [additional-2026] ===
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref,needspace}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\noindent\textbf{第 #1 题}\enspace{\small[原卷第 #2 页]}\enspace\ignorespaces}
+\newcommand{\opts}[4]{\par\noindent\makebox[.245\linewidth][l]{1) #1}\makebox[.245\linewidth][l]{2) #2}\makebox[.245\linewidth][l]{3) #3}\makebox[.245\linewidth][l]{4) #4}\par}
+\newcommand{\sol}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries 第 62 届蒙古数学奥林匹克}\par
+2026-03-28 · 全国决赛 · E 组（9–10 年级）
+\end{center}
+\href{https://www.mmo.mn/olympiads/problems/?year=62}{主办方发布页}\quad\href{https://www.mmo.mn/olympiads/problems/218/}{官方题面}\par
+2025--2026 赛季。官方以网页发布题面，按原题号定位。
+
+\q{1}{网页} 圆周上有 $64$ 个绿点。先选一个涂红，再反复执行下列操作，直至只剩一个绿点：
+从当前位置顺时针跳过第一个绿点，到达第二个绿点，将到达的点涂红，并用线段连起它和上一次涂红的点。
+任意三条线段都没有公共交点。除这些圆周点外，共有多少个交点？
+
+\q{2}{网页} 设 $O,H$ 分别为锐角三角形 $ABC$ 的外心和垂心。
+在边 $AC,AB$ 上分别取点 $M,N$，使四边形 $AMHN$ 为平行四边形。
+若其对角线交于 $P$，证明 $OP\perp MN$。
+
+\q{3}{网页} 设 $a,b,c$ 为非负数，其中任意两个的和都不超过 $1$。证明
+\begin{align*}
+\tfrac29\le{} &(1-a-b)(1-b-c)(1-c-a)+(1-a-b)c^2\\
+&+(1-b-c)a^2+(1-c-a)b^2+2abc\le1.
+\end{align*}
+
+\q{4}{网页} 若实数三元组 $(x,y,z)$ 满足
+$x^3+y+z=y^3+z+x=z^3+x+y=0$，称它为良好三元组。
+在所有良好三元组中，$x+y+z$ 有多少个不同的可能值？
+
+\q{5}{网页} 夏令营里有 $62$ 个孩子，分成若干组，每人恰属一组，每组人数为奇数。
+他们能围成一圈，使同一组的任意两个孩子之间至少隔着两名其他组的孩子。
+求组数最少是多少。
+
+\q{6}{网页} 无穷整数数列 $a_0,a_1,\ldots$ 满足 $3^k k!\mid a_k$（$k\ge0$）。
+定义
+\[
+b_0=a_0,\quad b_1=a_0+a_1,\quad b_2=a_0+2a_1+a_2,\quad
+b_3=a_0+3a_1+3a_2+a_3,
+\]
+一般地，$b_n=\sum_{k=0}^n\binom nk a_k$，其中
+$\binom nk=n!/[(n-k)!k!]$。若至少有 $m\ge1$ 个 $b_n$ 为零，证明每个 $b_n$ 都能被 $3^m$ 整除。
+
+\section*{中文选题解答}
+
+\sol{4} 若三数相同，设其值为 $t$，则 $t^3+2t=0$，只能 $t=0$。
+若三数两两不同，则是多项式 $T^3-T+(x+y+z)$ 的三个根，由韦达定理其和为零。
+其余情形可设 $x=y=a$，$z=b\ne a$。第一式给出 $b=-a(a^2+1)$，
+第三式给出 $b^3=-2a$。若 $a=0$ 则 $b=0$，矛盾。
+设 $u=a^2>0$，得到 $u(u+1)^3=2$，左端严格递增，从而恰有一个正根。
+对应的两种 $a$ 互为相反数，和为 $a(1-u)\ne0$，因为 $u=1$ 时左端为 $8$。
+这两个和互为相反数，连同零一共三种。
+\end{document}
+% === MN-MMO62-SCHOOL-G11-12-2026 [additional-2026] ===
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref,needspace}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\noindent\textbf{第 #1 题}\enspace{\small[原卷第 #2 页]}\enspace\ignorespaces}
+\newcommand{\opts}[4]{\par\noindent\makebox[.245\linewidth][l]{1) #1}\makebox[.245\linewidth][l]{2) #2}\makebox[.245\linewidth][l]{3) #3}\makebox[.245\linewidth][l]{4) #4}\par}
+\newcommand{\sol}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries 第 62 届蒙古数学奥林匹克}\par
+2025-11-14 · 校级赛 · F 组（11–12 年级）
+\end{center}
+\href{https://www.mmo.mn/olympiads/problems/?year=62}{主办方发布页}\quad\href{https://www.mmo.mn/olympiads/problems/194/}{官方题面}\par
+2025--2026 赛季。官方以网页发布题面，按原题号定位。
+
+\q{1}{网页} 求使 $62m^2+1$ 为完全平方数的最小正整数 $m$。
+
+\q{2}{网页} 求顶点为 $(-1,-1),(13,0),(0,11)$ 的三角形内部的整点个数。
+
+\q{3}{网页} 自然数 $x,y$ 满足 $x+y=338$、$\sqrt{x}+\sqrt{y}=24$。
+求 $\sqrt{(x+72)(y+72)}$ 的值。
+
+\q{4}{网页} 在半径为 $8\sqrt3$ 的圆中，一条弦与一条直径成 $60^\circ$ 角。
+若直径把该弦分成长度比为 $1:2$ 的两段，求弦长。
+
+\q{5}{网页} 若 $2^m3^n$ 整除 $\binom{2025}{1012}$，求 $m+n$ 的最大值。
+
+\q{6}{网页} 求最大的两位自然数 $n$，使 $2n(n+11)$ 等于某个自然数的阶乘。
+
+\q{7}{网页} 平行四边形 $ABCD$ 中 $\angle A=78^\circ$。在边 $AB$ 上取点 $M$，使 $CM=CD$；
+在边 $BC$ 上取点 $N$，使 $CN=MN$。若 $C,D,M,N$ 共圆，求 $\angle CDM$ 的度数。
+
+\q{8}{网页} 整数 $a,b$ 和整系数多项式 $P(x)$ 满足
+$x^{2026}+10x^{62}+ax+b=(x^2+x+1)P(x)$。求 $P(1)$。
+
+\q{9}{网页} 求整数 $10000002^7$ 的各位数字之和。
+
+\q{10}{网页} 设非负数 $a,b,c,d$ 满足 $a+b+c+d=4$ 且
+\[
+(3a+1)(3b+1)(3c+1)(3d+1)=131abcd+125.
+\]
+求 $3(a^2+b^2+c^2+d^2)$ 的最大可能值。
+
+\q{11}{网页} 从不超过 $12$ 的正整数中选取五个不同的数，要求它们的和不超过 $32$。问有多少种选法？
+
+\q{12}{网页} 三角形 $ABC$ 的内心为 $I$、内切圆半径为 $45$。设 $A$ 的内角平分线交 $BC$ 于 $D$。
+若三角形 $ADC$ 的内切圆半径为 $36$，求三角形 $IDC$ 的内切圆半径。
+\par\medskip\textbf{官方答案（1–12）}\quad $8,83,209,24,11,45,68,10,81,16,396,20$。
+
+\section*{中文选题解答}
+
+\sol{2} 两倍面积为 $\left|\det((14,1),(1,12))\right|=167$。
+三边的坐标差各自互素，所以边界整点共 $3$ 个。由皮克定理，内部整点有
+$167/2-3/2+1=83$ 个。
+
+\sol{3} 平方得到 $2\sqrt{xy}=576-338=238$，即 $xy=119^2$。
+于是 $(x+72)(y+72)=119^2+72\cdot338+72^2=209^2$。
+
+\sol{8} 模 $x^2+x+1$ 有 $x^3\equiv1$，故原式左边的余式为
+$x+10(-x-1)+ax+b=(a-9)x+b-10$。所以 $a=9,b=10$，取 $x=1$ 得 $P(1)=10$。
+\end{document}
+% === MN-MMO62-SCHOOL-G9-10-2026 [additional-2026] ===
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref,needspace}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\noindent\textbf{第 #1 题}\enspace{\small[原卷第 #2 页]}\enspace\ignorespaces}
+\newcommand{\opts}[4]{\par\noindent\makebox[.245\linewidth][l]{1) #1}\makebox[.245\linewidth][l]{2) #2}\makebox[.245\linewidth][l]{3) #3}\makebox[.245\linewidth][l]{4) #4}\par}
+\newcommand{\sol}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries 第 62 届蒙古数学奥林匹克}\par
+2025-11-14 · 校级赛 · E 组（9–10 年级）
+\end{center}
+\href{https://www.mmo.mn/olympiads/problems/?year=62}{主办方发布页}\quad\href{https://www.mmo.mn/olympiads/problems/193/}{官方题面}\par
+2025--2026 赛季。官方以网页发布题面，按原题号定位。
+
+\q{1}{网页} 求最小的自然数 $n$，使 $3^n$ 和 $n!$ 的首位数字相同。
+
+\q{2}{网页} 二次多项式 $f(x)=ax^2+bx+c$ 满足 $f(1)=2$、$f(2)=6$、$f(6)=2$。求 $f(5)$。
+
+\q{3}{网页} 求整除 $1000\times1002\times1004\times\cdots\times2026$ 的 $7$ 的最高幂的指数。
+
+\q{4}{网页} 如图，一个边长为 $19\sqrt3$ 的正方形内有大小两个等边三角形。求小等边三角形的边长。
+\begin{center}
+\begin{tikzpicture}[scale=.68]
+\draw (0,0) rectangle (4,4);
+\draw (0,0)--(2,{2*sqrt(3)})--(4,0);
+\draw ({4-4/sqrt(3)},4)--(4,0);
+\draw ({4-2/sqrt(3)},2)--(4,4);
+\end{tikzpicture}
+\end{center}
+
+\q{5}{网页} 自然数 $m,n$ 满足 $(2n+1)/m$ 和 $(2m+1)/n$ 都是整数。求 $mn$ 的最大值。
+
+\q{6}{网页} 在 $3\times3$ 方格表中填入自然数，使每行、每列各数之和均为 $6$。求填法数。
+
+\q{7}{网页} 矩形 $ABCD$ 的边长为 $AB=20$、$AD=26$。设 $M$ 为边 $CD$ 的中点，取 $N$ 使 $A$ 为 $NM$ 的中点。
+求三角形 $NBD$ 的面积。
+
+\q{8}{网页} 若 $a+2b=2$、$a^2+2b^2=3$，求 $29a^3+88b^3$ 的值。
+
+\q{9}{网页} 在 $\angle ABC=90^\circ$ 的三角形 $ABC$ 中，设 $I$ 为内心，直线 $BI$ 再交外接圆于 $D$。
+过 $I$ 作 $AC$ 的平行线，分别交边 $AB,BC$ 于 $M,N$。已知 $BM=3,BN=4$，求 $BD^2$。
+
+\q{10}{网页} 四位数 $\overline{abcd}$ 的倒序数 $\overline{dcba}$ 恰为它的偶数倍。求 $\overline{abcd}$。
+
+\q{11}{网页} 求恰有三种方式写成两个不同素数之和的最小自然数。交换两加数顺序视为同一种方式。
+
+\q{12}{网页} 数列满足 $F_1=F_2=1$，且 $n\ge3$ 时 $F_n=F_{n-1}+F_{n-2}$。
+求 $F_{1000}$ 除以 $991$ 的余数。
+\par\medskip\textbf{官方答案（1–12）}\quad $6,6,84,19,21,55,650,148,72,2178,24,55$。
+
+\section*{中文选题解答}
+
+\sol{2} $f(1)=f(6)$ 说明对称轴是 $x=(1+6)/2=7/2$。
+因此 $f(5)=f(2)=6$。
+
+\sol{3} 提取每项的因数 $2$ 后，只需计算 $500,501,\ldots,1013$ 连乘的 $7$ 进赋值。
+分别数出 $7,49,343$ 的倍数，得
+$(144-71)+(20-10)+(2-1)=84$。
+
+\sol{8} 消去 $a$ 得 $6b^2-8b+1=0$，故 $b=(4\pm\sqrt{10})/6$、$a=(2\mp\sqrt{10})/3$。
+两组代入均得到 $148$。
+\end{document}
+% === MN-MMO63-SCHOOL-G11-12-2026 [additional-2026] ===
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref,needspace}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\noindent\textbf{第 #1 题}\enspace{\small[原卷第 #2 页]}\enspace\ignorespaces}
+\newcommand{\opts}[4]{\par\noindent\makebox[.245\linewidth][l]{1) #1}\makebox[.245\linewidth][l]{2) #2}\makebox[.245\linewidth][l]{3) #3}\makebox[.245\linewidth][l]{4) #4}\par}
+\newcommand{\sol}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries 第 63 届蒙古数学奥林匹克}\par
+2026-10-28 · 校级赛 · 11-12 年级
+\end{center}
+\href{https://www.mmo.mn/olympiads/problems/?year=63}{主办方发布页}\quad\href{https://www.mmo.mn/olympiads/problems/282/}{官方题面}\par
+2026--2027 赛季。官方题面及答案以网页发布。
+
+\q{1}{网页} 求所有使 $(120-x^2)/(x+1)$ 为自然数的自然数 $x$ 的和。
+
+\q{2}{网页} 黑板上写着 $30$ 的所有正因数。从中选四个数，使任意两个的乘积都不等于 $30$，共有多少种选法？
+
+\q{3}{网页} 设实数 $a,b,c$ 定义函数 $f(x)=(ax+b)/(x+c)$。若
+$f(7)=7$、$f(13)=13$、$f(f(1))=1$，求 $a$。
+
+\q{4}{网页} 圆内接四边形 $ABCD$ 满足 $\angle BAD=45^\circ$、$\angle CBD=25^\circ$。
+外接圆在 $B$ 点的切线与直线 $CD$ 交于 $E$。求 $\angle BED$。
+
+\q{5}{网页} 自然数数列满足 $a_0=1$，且对 $n\ge1$，有 $a_n=a_{n-1}^2+2a_{n-1}$。
+求 $a_{2026}$ 除以 $63$ 的余数。
+
+\q{6}{网页} 三角形 $ABC$ 的垂心为 $H$、外心为 $O$。若 $AB=10,BC=14$ 且 $B,C,O,H$ 共圆，
+求边长 $AC$ 所有可能值之和。
+
+\q{7}{网页} 在 $6\times6$ 国际象棋棋盘第一列的每一格各放一枚象。每枚象都走一步并离开原格，
+使走完后任意两枚象都不能互相攻击。问能得到多少种不同的局面？
+
+\q{8}{网页} 设 $x$ 为无理数、$k$ 为自然数，且 $x^2+x,x^3+4x^2,x^6+kx$ 均为有理数。求 $k$。
+
+\q{9}{网页} 从 $1$ 到 $6$ 中选取 $a_1\le a_2\le\cdots\le a_{12}$，
+要求每个数至多出现三次且总和能被 $7$ 整除。共有多少种选法？
+
+\q{10}{网页} 设正实数 $a,b,c,d$ 满足
+$a+b+c+d=1/a+1/b+1/c+1/d=5$。求 $5(a+1/a)$ 的最大值。
+
+\q{11}{网页} 求最大的素数 $r$，使存在素数 $p,q$ 满足 $p^2+51q^2=4r^2$。
+
+\q{12}{网页} 三角形 $ABC$ 的边长为 $AB=13,BC=14,CA=15$。
+绕其外心旋转得到 $A'B'C'$，使 $A'C'\perp BC$，且 $A'$ 和 $B$ 分居直线 $B'C'$ 两侧。
+求六边形 $AA'CC'BB'$ 面积的上取整。上取整是指不小于该数的最小整数。
+\par\medskip\textbf{官方答案（1–12）}\quad $6,16,10,115,15,22,729,40,48,17,107,156$。
+
+\section*{中文选题解答}
+
+\sol{1} 因 $120-x^2=(x+1)(1-x)+119$，必须有 $x+1\mid119$。
+正因数为 $1,7,17,119$，而分式为正要求 $1\le x\le10$，只剩 $x=6$。
+
+\sol{2} 八个因数构成四对 $\{1,30\},\{2,15\},\{3,10\},\{5,6\}$。
+每对至多选一个，恰选四个时每对选一个，所以是 $2^4=16$。
+\end{document}
+% === MN-MMO63-SCHOOL-G9-10-2026 [additional-2026] ===
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,hyperref,needspace}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\noindent\textbf{第 #1 题}\enspace{\small[原卷第 #2 页]}\enspace\ignorespaces}
+\newcommand{\opts}[4]{\par\noindent\makebox[.245\linewidth][l]{1) #1}\makebox[.245\linewidth][l]{2) #2}\makebox[.245\linewidth][l]{3) #3}\makebox[.245\linewidth][l]{4) #4}\par}
+\newcommand{\sol}[1]{\par\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries 第 63 届蒙古数学奥林匹克}\par
+2026-10-28 · 校级赛 · 9-10 年级
+\end{center}
+\href{https://www.mmo.mn/olympiads/problems/?year=63}{主办方发布页}\quad\href{https://www.mmo.mn/olympiads/problems/281/}{官方题面}\par
+2026--2027 赛季。官方题面及答案以网页发布。
+
+\q{1}{网页} 画出正九边形的所有对角线。一条对角线最多与多少条其他对角线在九边形内部相交？
+
+\q{2}{网页} 自然数 $x,y,z$ 满足 $y/2,z/3$ 都不是整数，且
+$\dfrac1x+\dfrac2y+\dfrac3z=\dfrac72$。求 $x+y+z$。
+
+\q{3}{网页} 矩形 $ABCD$ 满足 $AB=40$。在线段 $AB$ 上取点 $E$，使 $\angle ACD=\angle BCE$。
+若三角形 $EBC$ 的面积为 $100$，求三角形 $AEC$ 的面积。
+
+\q{4}{网页} 设自然数 $a,b,c$ 的和为奇数，且 $8\mid abc$。
+求 $S=a^2+b^2+c^2$ 除以 $8$ 所有可能余数的和。
+
+\q{5}{网页} 一只刺猬位于 $3\times3$ 方格板的中心。每步走到共边邻格，并且不能立刻走回上一步出发的格。
+它恰走八步回到中心的不同走法有多少种？
+
+\q{6}{网页} 在锐角三角形 $ABC$ 中，$\angle ABC=63^\circ$。
+取三角形外且位于 $\angle ABC$ 内的点 $P$，使 $\angle APC=67^\circ$。
+从 $P$ 向 $AB,BC,CA$ 作垂线，垂足分别为 $Z,X,Y$。求 $\angle XYZ$。
+
+\q{7}{网页} 三个不同的自然数 $p,q,r$ 满足
+$pqr+51pq=2pqr+22pr=3pqr+7qr$。求这三个式子的公共值。
+
+\q{8}{网页} 对自然数 $k$，记 $f(k)$ 为最接近 $\sqrt{k}$ 的整数。
+求不超过 $2026$ 的最大自然数 $n$，使
+$\sum_{k=1}^{n}1/f(k)=1/f(1)+1/f(2)+\cdots+1/f(n)$ 为整数。
+
+\q{9}{网页} 在 $4\times4$ 方格板的每个格内放一枚硬币，初始均为有数字的一面朝上。
+每次选一个 $2\times2$ 子方格板并翻转其中四枚。经过任意多次操作，可以得到多少种不同的排列？
+计入初始排列。
+
+\q{10}{网页} 求所有同时满足
+$\lfloor\sqrt n\rfloor+1\mid n$、$\lfloor\sqrt n\rfloor+2\mid n+11$ 的自然数 $n$ 的和。
+其中 $\lfloor x\rfloor$ 表示不超过 $x$ 的最大整数，$m\mid n$ 表示 $m$ 整除 $n$。
+
+\q{11}{网页} 三角形 $ABC$ 的内心为 $I$，内切圆分别与边 $AB,AC$ 切于 $D,E$。
+已知 $AB=12,BC=5,CA=13$，且 $J=ED\cap BI$，其中交点在 $ED$ 上。求三角形 $JAB$ 的面积。
+
+\q{12}{网页} 求满足
+$A=\overline{a_1a_2\cdots a_n}=2^{a_1}+2^{a_2}+\cdots+2^{a_n}+1$
+的最大整数 $A$，其中 $a_1,\ldots,a_n$ 为其十进制各位数字。
+\par\medskip\textbf{官方答案（1–12）}\quad $12,16,300,6,56,130,5236,2025,512,132,15,897$。
+
+\section*{中文选题解答}
+
+\sol{1} 对角线把其余七个顶点分到两侧，设数目为 $r,7-r$。
+穿过这条对角线内部的对角线恰为从两侧各取一顶点连成的线段。
+乘积 $r(7-r)$ 在 $r=3$ 或 $4$ 时最大，等于 $12$。
+
+\sol{9} 每个 $2\times2$ 子板翻转两次等于未翻，因此只需记录九个子板的翻转奇偶。
+如果有非空的一组子板翻转后回到初始排列，取其中左上角按行优先最靠前的子板。
+其左上角格没有被组内任何更靠后的子板覆盖，最终必翻了一次，矛盾。
+故九个二元选择互相独立，共有 $2^9=512$ 种排列。
+\end{document}

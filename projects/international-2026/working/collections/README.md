@@ -23,8 +23,8 @@
 | [北欧](#northern-europe) | 6 |
 | [俄罗斯](#russia) | 40 |
 | [塞尔维亚](#serbia) | 28 |
-| [南亚、中亚与大洋洲](#south-central-asia-oceania) | 8 |
-| [东南欧](#southeast-europe) | 51 |
+| [南亚、中亚与大洋洲](#south-central-asia-oceania) | 18 |
+| [东南欧](#southeast-europe) | 55 |
 | [英国与爱尔兰](#uk-ireland) | 10 |
 
 <a id="armenia-caucasus"></a>
@@ -540,6 +540,16 @@
 | <a id="kz-omo-regional-g10-2026"></a>[KZ-OMO-REGIONAL-G10-2026](south-central-asia-oceania.tex#L410) | [全球补充](../additional-2026/README.md) |
 | <a id="kz-omo-regional-g11-2026"></a>[KZ-OMO-REGIONAL-G11-2026](south-central-asia-oceania.tex#L451) | [全球补充](../additional-2026/README.md) |
 | <a id="kz-omo-regional-g9-2026"></a>[KZ-OMO-REGIONAL-G9-2026](south-central-asia-oceania.tex#L496) | [全球补充](../additional-2026/README.md) |
+| <a id="mn-mmo62-capital-regional-g11-12-2026"></a>[MN-MMO62-CAPITAL-REGIONAL-G11-12-2026](south-central-asia-oceania.tex#L544) | [全球补充](../additional-2026/README.md) |
+| <a id="mn-mmo62-capital-regional-g9-10-2026"></a>[MN-MMO62-CAPITAL-REGIONAL-G9-10-2026](south-central-asia-oceania.tex#L603) | [全球补充](../additional-2026/README.md) |
+| <a id="mn-mmo62-district-g11-12-2026"></a>[MN-MMO62-DISTRICT-G11-12-2026](south-central-asia-oceania.tex#L663) | [全球补充](../additional-2026/README.md) |
+| <a id="mn-mmo62-district-g9-10-2026"></a>[MN-MMO62-DISTRICT-G9-10-2026](south-central-asia-oceania.tex#L731) | [全球补充](../additional-2026/README.md) |
+| <a id="mn-mmo62-final-g11-12-2026"></a>[MN-MMO62-FINAL-G11-12-2026](south-central-asia-oceania.tex#L790) | [全球补充](../additional-2026/README.md) |
+| <a id="mn-mmo62-final-g9-10-2026"></a>[MN-MMO62-FINAL-G9-10-2026](south-central-asia-oceania.tex#L857) | [全球补充](../additional-2026/README.md) |
+| <a id="mn-mmo62-school-g11-12-2026"></a>[MN-MMO62-SCHOOL-G11-12-2026](south-central-asia-oceania.tex#L920) | [全球补充](../additional-2026/README.md) |
+| <a id="mn-mmo62-school-g9-10-2026"></a>[MN-MMO62-SCHOOL-G9-10-2026](south-central-asia-oceania.tex#L988) | [全球补充](../additional-2026/README.md) |
+| <a id="mn-mmo63-school-g11-12-2026"></a>[MN-MMO63-SCHOOL-G11-12-2026](south-central-asia-oceania.tex#L1058) | [全球补充](../additional-2026/README.md) |
+| <a id="mn-mmo63-school-g9-10-2026"></a>[MN-MMO63-SCHOOL-G9-10-2026](south-central-asia-oceania.tex#L1122) | [全球补充](../additional-2026/README.md) |
 
 <a id="southeast-europe"></a>
 
@@ -598,6 +608,10 @@
 | <a id="me-iccg-national-y1-2-2026"></a>[ME-ICCG-NATIONAL-Y1-2-2026](southeast-europe.tex#L2543) | [全球补充](../additional-2026/README.md) |
 | <a id="me-iccg-national-y3-4-2026"></a>[ME-ICCG-NATIONAL-Y3-4-2026](southeast-europe.tex#L2594) | [全球补充](../additional-2026/README.md) |
 | <a id="xk-al-kamo7-g9-2026"></a>[XK-AL-KAMO7-G9-2026](southeast-europe.tex#L2641) | [全球补充](../additional-2026/README.md) |
+| <a id="xk-omk-national-g10-2026"></a>[XK-OMK-NATIONAL-G10-2026](southeast-europe.tex#L2737) | [全球补充](../additional-2026/README.md) |
+| <a id="xk-omk-national-g11-2026"></a>[XK-OMK-NATIONAL-G11-2026](southeast-europe.tex#L2782) | [全球补充](../additional-2026/README.md) |
+| <a id="xk-omk-national-g12-2026"></a>[XK-OMK-NATIONAL-G12-2026](southeast-europe.tex#L2834) | [全球补充](../additional-2026/README.md) |
+| <a id="xk-omk-national-g9-2026"></a>[XK-OMK-NATIONAL-G9-2026](southeast-europe.tex#L2886) | [全球补充](../additional-2026/README.md) |
 
 <a id="uk-ireland"></a>
 

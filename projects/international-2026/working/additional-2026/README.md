@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 14 日，本目录收录 **365 份赛卷、1,895 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 14 日，本目录收录 **379 份赛卷、1,995 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -496,3 +496,25 @@
 | [阿尔巴尼亚全国数学奥林匹克 · 地拉那地方赛 · 2026--2027 学年 · 11 年级](../collections/README.md#al-okm-tirana-stage1-g11-2026) | 2026-11-02 | 5 | [官方 PDF](https://www.ama.org.al/asset/3421e798-e4c1-4639-909a-fe556b0e0371/#page=5) | 1、3 |
 | [阿尔巴尼亚全国数学奥林匹克 · 罗戈日内地方赛 · 2026--2027 学年 · 12 年级](../collections/README.md#al-okm-rrogozhine-stage1-g12-2026) | 2026-11-02 | 5 | [官方 PDF](https://www.ama.org.al/asset/2a905e2b-a2dd-4d93-ba64-3f5e21abebf3/#page=4) | 1、4 |
 | [阿尔巴尼亚全国数学奥林匹克 · 地拉那地方赛 · 2026--2027 学年 · 12 年级](../collections/README.md#al-okm-tirana-stage1-g12-2026) | 2026-11-02 | 5 | [官方 PDF](https://www.ama.org.al/asset/2a905e2b-a2dd-4d93-ba64-3f5e21abebf3/#page=5) | 1、2 |
+
+
+## 2026 年 11 月 14 日续录 · 科索沃全国奥赛与蒙古第 62、63 届奥赛
+
+新增 14 卷、100 个原卷题位，旧稿拆分与归档均为 0。科索沃全国赛 9–12 年级各一卷。蒙古第 62 届高中组补齐校级赛、省／区赛、首都／地区赛和全国决赛，第 63 届补齐 2026 年 10 月校级赛。蒙古首都和地区官方档案按两个组别各合计一份共用卷，合计免重复 12 个题位。[逐卷质检](../../qa/batches-2026-11-14.md#batch-2026-11-14-kosovo-mongolia)
+
+| 赛卷 | 实考日期 | 题位 | 官方题面 | 中文选题解答 |
+|---|---|---:|---|---|
+| [科索沃全国数学奥林匹克 · 9 年级](../collections/README.md#xk-omk-national-g9-2026) | 2026-01-18 | 4 | [PDF 各题页码 1、2、2、3](https://kms-ks.org/wp-content/uploads/2026/01/Klasa-9-Skemat.pdf#page=1) | 2、3 |
+| [科索沃全国数学奥林匹克 · 10 年级](../collections/README.md#xk-omk-national-g10-2026) | 2026-01-18 | 4 | [PDF 各题页码 1、2、2、3](https://kms-ks.org/wp-content/uploads/2026/01/Klasa-10-Skemat.pdf#page=1) | 1、2 |
+| [科索沃全国数学奥林匹克 · 11 年级](../collections/README.md#xk-omk-national-g11-2026) | 2026-01-18 | 4 | [PDF 各题页码 1、2、2、3](https://kms-ks.org/wp-content/uploads/2026/01/Klasa-11-Skemat.pdf#page=1) | 2 |
+| [科索沃全国数学奥林匹克 · 12 年级](../collections/README.md#xk-omk-national-g12-2026) | 2026-01-18 | 4 | [PDF 各题页码 1、2、2、4](https://kms-ks.org/wp-content/uploads/2026/01/Klasa-12-Skemat.pdf#page=1) | 2 |
+| [第 62 届蒙古数学奥林匹克 · 校级赛 · E 组（9–10 年级）](../collections/README.md#mn-mmo62-school-g9-10-2026) | 2025-11-14 | 12 | [官方网页（按题号）](https://www.mmo.mn/olympiads/problems/193/) | 2、3、8，另附官方全卷答案 |
+| [第 62 届蒙古数学奥林匹克 · 校级赛 · F 组（11–12 年级）](../collections/README.md#mn-mmo62-school-g11-12-2026) | 2025-11-14 | 12 | [官方网页（按题号）](https://www.mmo.mn/olympiads/problems/194/) | 2、3、8，另附官方全卷答案 |
+| [第 62 届蒙古数学奥林匹克 · 省／区赛 · E 组（9–10 年级）](../collections/README.md#mn-mmo62-district-g9-10-2026) | 2025-12-13 | 6 | [官方网页（按题号）](https://www.mmo.mn/olympiads/problems/201/) | 1、4 |
+| [第 62 届蒙古数学奥林匹克 · 省／区赛 · F 组（11–12 年级）](../collections/README.md#mn-mmo62-district-g11-12-2026) | 2025-12-13 | 6 | [官方网页（按题号）](https://www.mmo.mn/olympiads/problems/202/) | 1、3 |
+| [第 62 届蒙古数学奥林匹克 · 首都／地区赛共用卷 · E 组（9–10 年级）](../collections/README.md#mn-mmo62-capital-regional-g9-10-2026) | 2026-02-28 | 6 | [官方网页（按题号）](https://www.mmo.mn/olympiads/problems/208/) · [地区赛同卷](https://www.mmo.mn/olympiads/problems/213/) | 1 |
+| [第 62 届蒙古数学奥林匹克 · 首都／地区赛共用卷 · F 组（11–12 年级）](../collections/README.md#mn-mmo62-capital-regional-g11-12-2026) | 2026-02-28 | 6 | [官方网页（按题号）](https://www.mmo.mn/olympiads/problems/209/) · [地区赛同卷](https://www.mmo.mn/olympiads/problems/214/) | 1 |
+| [第 62 届蒙古数学奥林匹克 · 全国决赛 · E 组（9–10 年级）](../collections/README.md#mn-mmo62-final-g9-10-2026) | 2026-03-28 | 6 | [官方网页（按题号）](https://www.mmo.mn/olympiads/problems/218/) | 4 |
+| [第 62 届蒙古数学奥林匹克 · 全国决赛暨 IMO 第 2 次选拔 · F 组（11–12 年级）](../collections/README.md#mn-mmo62-final-g11-12-2026) | 2026-03-28 | 6 | [官方网页（按题号）](https://www.mmo.mn/olympiads/problems/219/) | 1 |
+| [第 63 届蒙古数学奥林匹克 · 校级赛 · 9-10 年级](../collections/README.md#mn-mmo63-school-g9-10-2026) | 2026-10-28 | 12 | [官方网页（按题号）](https://www.mmo.mn/olympiads/problems/281/) | 1、9，另附官方全卷答案 |
+| [第 63 届蒙古数学奥林匹克 · 校级赛 · 11-12 年级](../collections/README.md#mn-mmo63-school-g11-12-2026) | 2026-10-28 | 12 | [官方网页（按题号）](https://www.mmo.mn/olympiads/problems/282/) | 1、2，另附官方全卷答案 |
