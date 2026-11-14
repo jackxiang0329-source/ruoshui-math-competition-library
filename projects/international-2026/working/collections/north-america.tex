@@ -8791,3 +8791,473 @@ assert len(records((0,)*4 + (1,2) + (3,)*4)) == 1764
 \sol{4} 给对称轴编号 $0,\ldots,11$。编号 $i,j$ 的两次反射之复合是旋转 $2(j-i)\pi/12$。因此选轴能生成完整二面体群，当且仅当所有编号差与 $12$ 的最大公因数为 $1$。若生成真子群，取一个不在任何对称轴上的非中心点，其轨道变小。故只须排除所有编号同余模 $2$ 或同余模 $3$ 的非空子集。容斥得 $(2^{12}-1)-2(2^6-1)-3(2^4-1)+6(2^2-1)=\boxed{3942}$。
 
 \end{document}
+% === US-FLSAM-FLOMO-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm,top=19mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 佛罗里达线上数学公开赛 · 团体卷}\par\smallskip
+2025-12-29 至 2026-01-05，2025--2026 冬季场
+\end{center}
+\href{https://flsam.org/downloads/2025-2026/flomo-problems.pdf}{原卷}\quad\href{https://flsam.org/downloads/2025-2026/flomo-solutions.pdf}{主办方题目与解析}
+\section*{题面}
+\q{1}{3} 矩形 $ABCD$ 中，$AB=24,BC=21$。点 $P\in BC,Q\in DA$ 满足 $AP=PQ=QC$，求 $PQ$。
+\q{2}{3} 反复抛掷一枚公平硬币，到第二次出现反面时停止。求抛掷次数的期望。
+\q{3}{3} 依次写出 $1$ 至 $2025$ 的十进制数字串，将所有整数首尾拼接。每两个相邻数码之间添一个加号或减号。如果算得的值为负，至少用了几个减号？
+\q{4}{3} 求同时满足下列条件的六位数个数：能被 $2$ 整除且恰好有两位是 $2$，能被 $3$ 整除且恰好有三位是 $3$。
+\q{5}{3} 从 $[2,5]$ 均匀随机选实数 $\alpha$。若 $17$ 出现在 $\lfloor\alpha\rfloor,\lfloor2\alpha\rfloor,\ldots$ 中的概率为既约分数 $m/n$，求 $100m+n$。
+\q{6}{3} 从 $0$ 开始，每秒从 $\{1,2,4,\ldots,512,1024\}$ 选一个数加到当前值，每个数的选择概率为 $1/11$。经过三秒若总和大于 $100$ 的概率为既约分数 $m/n$，求 $100m+n$。原卷与题解关于是否放回的表述见解答。
+\q{7}{3} 对由 $1013$ 段 $12$ 拼成的 $2026$ 位数，在某两个相邻数码之间插入一个 $0$。$2025$ 个插入位置中，多少个使新数是 $11$ 的倍数？
+\q{8}{3} 三角形 $ABC$ 的垂心为 $H$，$M,N$ 分别是 $AB,AC$ 的中点。若 $MH=4,BH=6,CH=8$，求 $HN^2$。
+\q{9}{3} $A,B,C$ 是十进制数码，$A\ne0$。把三位数字串 $ABC$ 分别按 $b=10,13,16$ 进制读取，所得整数均能被该进制中的 $31_b$ 整除。求所有可行的十进制三位数 $ABC$ 的和。
+\q{10}{3} 在 $5\times5$ 方格上放置 $10$ 枚黑白棋子，每格至多一枚，同色棋子不能同行或同列，同色棋子彼此无区别。求放法数。
+\q{11}{3} 求不能写成 $67a+68b+69c$（$a,b,c$ 为非负整数）的正整数个数。
+\q{12}{3} 求数码五元组 $(F,L,S,A,M)$ 的个数，使得 $FL,LS,SA,AM$ 四个乘积的个位均为 $6$。
+\q{13}{3} 正五边形 $ABCDE$ 的内部有一点 $P$，满足 $\angle APE=60^\circ$、$\angle BPA=66^\circ$。求 $\angle PDC$ 的度数。
+\q{14}{3} 非零实数 $a,b,c$ 满足
+\[
+\frac{a^2c+c^2b+b^2a}{7}=\frac{a^2b+b^2c+c^2a}{11}=abc.
+\]
+求 $a^3/b^3+b^3/c^3+c^3/a^3$。
+\q{15}{3} 三角形 $ABC$ 的内切圆与 $AB$ 的垂直平分线相切，且一个旁切圆在 $D$ 点与线段 $AB$ 相切。若 $AB=20,CD=25$，求三角形面积的平方。
+\q{16}{4} 对满足 $p\mid3q+4$、$q\mid4p+3$ 的素数 $p,q$，求所有不同的乘积 $pq$ 之和。
+\q{17}{4} 三角形 $ABC$ 的边 $BC$ 上，$B,P,Q,C$ 依次排列，并且 $\angle BAP=\angle PAQ=\angle QAC=45^\circ$。若 $BP=40,QC=60$，求三角形面积。
+\q{18}{4} 记 $f_3(n)$ 为整除 $n$ 的最大 $3$ 的幂，例如 $f_3(7)=1,f_3(54)=27$。令 $S=\sum_{n\ge1}f_3(n)/n^2$，求 $\lfloor1000S\rfloor$。
+\q{19}{4} 将 $\{1,\ldots,2025\}$ 的全部 $2^{2025}$ 个子集随机排为 $S_1,S_2,\ldots$。令 $A_1=S_1$，对每个 $k>1$，各以一半概率令 $A_k=A_{k-1}\cup S_k$ 或 $A_k=A_{k-1}\cap S_k$。若末项基数的期望为既约分数 $m/n$，求 $100m+n$。
+\q{20}{4} 桌上有 $20$ 枚硬币，开始时恰一枚反面朝上。每秒均匀随机选一枚硬币翻面。求首次全为正面时的时间期望。
+\q{21}{4} 梯形 $ABCD$ 的两底为 $AB=18,CD=90$。设 $M,N$ 分别为 $AD,BC$ 的中点。中位线上 $M,P,Q,N$ 依次排列，满足 $\angle ABQ=\angle PBC$ 与 $\angle CDP=\angle QDA$。若 $MP=4,QN=18$，求梯形面积的平方。
+\q{22}{4} 若整数 $n>1$，且不存在正整数 $a,b,c,d<n$ 使下式为 $n$ 的倍数，就称 $n$ 合格：
+\[
+ a^2b^4c^3d^5\gcd(a^2+b^4,c^3+d^5)\,2^a4^b3^c5^d
+ \operatorname{lcm}(2^a+4^b,3^c+5^d).
+\]
+求小于 $300$ 的所有合格整数之和。
+\q{23}{4} 正实数 $a_1,\ldots,a_6,d_1,d_2,d_3$ 满足
+\[
+\begin{aligned}
+(a_1+a_2)^2&=a_3^2+d_2^2=a_6^2+d_3^2=289,\\
+(a_3+a_4)^2&=a_5^2+d_3^2=a_2^2+d_1^2=625,\\
+(a_5+a_6)^2&=a_1^2+d_1^2=a_4^2+d_2^2=676.
+\end{aligned}
+\]
+若 $d_1+d_2+d_3=m/n$ 为既约分数，求 $100m+n$。
+\q{24}{4} 凸四边形 $ABCD$ 的对角线 $AC=72,BD=78$ 交于 $I$。设 $P,Q,R$ 分别为三角形 $BIC,CID,DIA$ 的外心。若 $QI\perp AB,PI=8,RI=32$，求四边形面积的平方。
+\q{25}{4} 设 $a_1=2$，且 $a_{n+1}=2-\sqrt{4-a_n}$。令 $P=\prod_{n=1}^\infty \sqrt{4-a_n}/2$，求 $\lfloor1000P\rfloor$。
+\q{26}{4} 同时掷 $3^{2026}$ 枚标准公平六面骰。以 $p(r)$ 表示点数总和模 $2026$ 余 $r$ 的概率。在 $0,2,\ldots,2024$ 中，取使 $p(a)$ 最小的 $a$ 和使 $p(b)$ 最大的 $b$，求 $a+b$。
+\q{27}{4} 五座城市 $A,B,C,D,E$ 中，每对城市都建一条独立、等概率定向的单向道路。允许经过中间城市，若从 $A$ 能到达 $B$ 的概率为既约分数 $m/n$，求 $100m+n$。
+\q{28}{5} 非零整系数多项式 $P$ 无整数根，且对任意整数 $n$，$25$ 都不能整除 $P(n+5)-P(n)$。令 $s_n=v_5(P(1)\cdots P(n))$，已知 $s_{15625}=7813$。求 $s_{1250}$ 的全部不同可能值之和。
+\q{29}{5} 设 $N=10^{10}$。整数 $a_0,\ldots,a_N$ 满足对所有正整数 $m,n$（$m\le1000$）均有 $\sum_{i=0}^{N} a_i m^i(n+i)^{2025}=0$。令 $s$ 为 $\bigl|\sum_{i=0}^{N}(-1)^i a_i\bigr|$ 的最小非零可能值。求 $v_2(s)$。
+\q{30}{5} 设 $I=\int_1^{\sqrt2}\frac{\arctan\sqrt{2-x^2}}{1+x^2}\,dx$。求 $\lfloor I^{-2}\rfloor$。
+
+\section*{中文解答}
+\sol{1} 以 $A,B$ 所在边为高度零，记 $P,Q$ 高度为 $p,q$。$AP=PQ$ 给出 $p^2=(p-q)^2$，故 $q=0$ 或 $q=2p$。$PQ=QC$ 给出 $(p-q)^2=(21-q)^2$，故 $p=21$ 或 $p=2q-21$。所以 $(p,q)=(7,14)$ 或 $(21,0)$。若要求 $P,Q$ 在边的内部，得到 $PQ=\boxed{25}$，与官方答案一致。若允许端点，则 $P=C,Q=A$ 也满足等式，给 $PQ=\sqrt{24^2+21^2}=\boxed{3\sqrt{113}}$。
+\sol{2} 等待一次反面的期望为 $1/(1/2)=2$。两段等待时间的期望相加，得 $\boxed{4}$。
+\sol{3} 全用加号时数码和为 $28179$，须将数码总和至少 $14090$ 的位置改为减号。用十进制逐位计数，$0$ 至 $9$ 的出现次数依次为 $528,1613,635,603,603,603,602,602,602,602$。最大的 $602$ 个 $9$、$602$ 个 $8$ 和 $550$ 个 $7$ 的和为 $14084$，再取一个 $7$ 达到 $14091$。首位是 $1$，无须改符号，答案 $602+602+551=\boxed{1755}$。
+\sol{4} 多重集为 $2,2,3,3,3,k$。数码和要求 $13+k\equiv0\pmod3$，故 $k=5$ 或 $8$。$k=5$ 时以 $2$ 结尾有 $20$ 种，$k=8$ 时以 $2$、$8$ 结尾分别有 $20,10$ 种，共 $\boxed{50}$。
+\sol{5} $\lfloor j\alpha\rfloor=17$ 等价于 $\alpha\in[17/j,18/j)$。与 $[2,5]$ 相交的只有 $j=4,\ldots,8$，这五段互不重叠，且完全落在区间内。概率 $\frac13\sum_{j=4}^{8}1/j=743/2520$，故 $\boxed{76820}$。
+\sol{6} 按原卷的每次概率均为 $1/11$，采用独立有放回模型。三次均在 $1$ 到 $64$ 的幂中有 $7^3$ 种有序结果。其中和大于 $100$ 的有 $34$ 种：至少两个 $64$ 有 $19$ 种，恰一个 $64$ 时，其余两项需和大于 $36$，每个 $64$ 的位置对应 $5$ 种，即 $(32,32)$、$(32,16)$、$(16,32)$、$(32,8)$、$(8,32)$。故成功数 $11^3-7^3+34=1022$，原卷读法给 $\boxed{103531}$。
+\par 官方题解明写每次移除所选数字，采用不放回模型。三元无序选法有 $\binom{11}{3}=165$ 种。若都不超过 $64$，成功的仅 $\{64,32,8\},\{64,32,16\}$，因此概率 $(165-\binom73+2)/165=4/5$，官方答案为 $\boxed{405}$。
+\sol{7} 原数模 $11$ 为 $1013\equiv1$。插入 $0$ 后，插入点左侧的交错符号反向，右侧不变。若右侧后缀值为 $T$，新数模 $11$ 为 $2T-1$，须 $T\equiv6$。右侧长 $2k$ 时 $T\equiv k$，$1\le k\le1012$，有 $92$ 个 $k\equiv6$。右侧长 $2k+1$ 时，后缀从 $2$ 起且以 $2$ 终结，$T\equiv k+2$，$0\le k\le1012$，有 $92$ 个 $k\equiv4$。合计 $\boxed{184}$。
+\sol{8} 以 $A$ 的高为纵轴，$B,C$ 的横坐标分别为 $b,c$，纵坐标相同。$CH^2-BH^2=c^2-b^2=64-36=28$。中点的横坐标分别为 $b/2,c/2$，纵坐标仍相同，所以 $HN^2-HM^2=28/4=7$，答案 $\boxed{23}$。
+\sol{9} 模 $3b+1$ 有 $3b\equiv-1$，且 $9$ 可逆。因而条件等价于 $3b+1\mid A-3B+9C$。$31,40,49$ 两两互素，而该式的绝对值远小于其乘积，故 $A-3B+9C=0$。写 $A=3j$，则 $j=1,2,3$ 且 $B=j+3C$，对每个 $j$ 有 $C=0,1,2$。九个数的平均值是 $651$，总和 $\boxed{5859}$。
+\sol{10} 每色至多五枚，故各五枚。白棋分布有 $5!$ 种。固定白棋，黑棋列指标是相对于白棋列指标的一个错排，有 $5!\sum_{j=0}^{5}(-1)^j/j!=44$ 种。总数 $\boxed{5280}$。
+\sol{11} 固定 $t=a+b+c$，所得数填满 $[67t,69t]$ 的所有整数，因为 $b+2c$ 可取 $0,1,\ldots,2t$。相邻区间的正空隙长为 $\max(66-2t,0)$，求和得 $66+64+\cdots+2=\boxed{1122}$。
+\sol{12} 以数码为顶点，对乘积模 $10$ 为 $6$ 的两数连边，允许自环。忽略孤立点，连通分量是 $1$--$6$（$6$ 有环）、$9$--$4$（$4$ 有环）及路径 $3$--$2$--$8$--$7$。从各顶点初值 $1$ 开始，把其邻点计数相加，每次增长一位。前两分量各给 $13$ 条五位串，后者端点各给 $5$、中间点各给 $8$。总计 $\boxed{52}$。
+\sol{13} 在 $AE$ 的五边形内侧作等边三角形 $AEP_0$。由 $\angle BAE=108^\circ$ 得 $\angle BAP_0=48^\circ$，且 $AB=AP_0$，故 $\angle BP_0A=66^\circ$。对弦 $AE$ 与 $AB$，在各自五边形内侧看这两弦的给定角，分别确定一条圆弧（圆心在垂直平分线上，半径由弦长与角确定）。两圆互异，因为若同圆则圆过 $A,B,E$，再由 $\angle ABE=36^\circ$，对弦 $AE$ 只能看到 $36^\circ$ 或 $144^\circ$。两圆交于 $A$ 与 $P_0$，故 $P=P_0$。由 $DE=EP$、$\angle DEP=108^\circ-60^\circ=48^\circ$ 得 $\angle EDP=66^\circ$，所以 $\angle PDC=\boxed{42^\circ}$。
+\sol{14} 令 $x=a/b,y=b/c,z=c/a$。条件给 $x+y+z=7,xy+yz+zx=11,xyz=1$。所求 $7(7^2-3\cdot11)+3=\boxed{115}$。
+\sol{15} 反射 $A,B$ 后可令内切点 $E$ 满足 $AE=x<BE=y$。令内切圆半径为 $r$，则 $x+y=20$ 且切线条件给 $y-x=2r$。等切线长给出 $AD=y$。取 $AB$ 为横轴，$A$ 为原点，设 $C=(u,h)$。两条非底边分别与底边成顶角的一半的两倍，且半角正切为 $r/x$、$r/y$，所以
+\[
+ u=h\frac{x^2-r^2}{2rx},\qquad 20-u=h\frac{y^2-r^2}{2ry}.
+\]
+两式相加并消去 $20$ 得 $u-y=h(x-y)/(2r)=-h$。故 $CD=\sqrt2 h$，面积平方为 $100\cdot625/2=\boxed{31250}$。
+\sol{16} $q\ne2$ 因 $4p+3$ 为奇数。若 $p=2$ 则 $q$ 必为偶数，矛盾。$p=3$ 不能整除 $3q+4$，而 $q=3$ 会迫使 $p=3$。两素数均至少为 $5$。若 $p\ge q$，则 $(3q+4)/p<4$，又为奇数且模 $3$ 非零，只能为 $1$。于是 $p=3q+4$，$q\mid19$，得到 $(61,19)$。若 $q>p$，则 $(4p+3)/q<5$ 且为奇数，只可能为 $1,3$。为 $3$ 时 $p=3$，为 $1$ 时 $q=4p+3$、$p\mid13$，推出 $q=55$。因此答案 $\boxed{1159}$。
+\sol{17} 设 $PQ=t$。在 $BC$ 上以 $P$ 为原点、向 $Q$ 为正，取 $A=(u,h)$。两直角条件给 $(u+40)(u-t)+h^2=0$ 与 $u(u-t-60)+h^2=0$，相减得 $u=2t/5$。再用 $\angle PAQ=45^\circ$，有 $ht=u(u-t)+h^2$，代入第二直角式得 $ht=60u$，故 $h=24$。代入得 $t^2+100t-2400=0$，故 $t=20$。因此面积为 $24(40+20+60)/2=\boxed{1440}$。
+\sol{18} 写 $n=3^k m$，其中 $3\nmid m$。则 $S=\sum_{k\ge0}3^{-k}\sum_{3\nmid m}m^{-2}=\frac32(1-1/9)\frac{\pi^2}{6}=2\pi^2/9$，故 $\boxed{2193}$。
+\sol{19} 将每个子集取补集并交换并、交选择，所得试验与原试验同分布。由德摩根律，末项集合互补，因此期望等于 $2025/2$，答案 $\boxed{202502}$。
+\sol{20} 设 $E_j$ 为从 $j$ 枚正面首次到 $j+1$ 枚正面的期望。有限状态链每 $20$ 步从任一配置达到全正面的概率有统一正下界，期望有限。首步分析给 $(20-j)E_j=20+jE_{j-1}$，其中 $E_0=1$。乘以 $\binom{20}{j}$，用 $(20-j)\binom{20}{j}=20\binom{19}{j}$ 得
+\[
+ \binom{19}{j} E_j=\binom{20}{j}+\binom{19}{j-1}E_{j-1}.
+\]
+求和得 $E_{19}=\sum_{j=0}^{19}\binom{20}{j}=\boxed{1048575}$。
+\sol{21} 因 $AB\parallel MN\parallel CD$，在 $B$ 处将 $\angle ABC$ 按射线 $BA,BP,BQ,BC$ 的顺序分解，可得 $\angle NBQ=\angle ABP=\angle BPN$。故 $BN$ 切圆 $(BPQ)$。同理 $DM$ 切圆 $(DPQ)$。中位线长 $54$，因此
+\[
+ BN^2=NQ\cdot NP=18\cdot50,\qquad DM^2=MP\cdot MQ=4\cdot36.
+\]
+两腰长 $60,24$。令 $x$ 为 $BC$ 朝下底右端的有向水平投影，则另一个朝下底左端的投影是 $72-x$。从 $h^2+x^2=60^2$、$h^2+(72-x)^2=24^2$ 得 $x=57,h^2=351$。面积平方 $54^2\cdot351=\boxed{1023516}$。
+\sol{22} 合数 $n=ab$ 可由第一部分的 $a^2b^4$ 整除，$2,3,5$ 则可由指数因子整除。设 $p>5$ 是素数。若 $p\equiv1\pmod4$，取 $a^2\equiv-1,b=c=1,d=p-1$，则最大公因数因子被 $p$ 整除。若 $p\equiv3\pmod4$，$a^2+b^4$ 不可能模 $p$ 为零，故只须考察最小公倍数因子。
+\par 对两个非零底数 $u,v$，若都为平方，则 $u^i+v^j\not\equiv0\pmod p$。若其中一个，例如 $u$，为非平方，则取 $i=(p-1)/2,j=p-1$，和为零。故还要求 $2,3,5$ 都是模 $p$ 的平方。二次互反律给出 $p\equiv7\pmod8$、$p\equiv2\pmod3$、$p\equiv1,4\pmod5$，合并为 $71,119\pmod{120}$。小于 $300$ 的相应素数恰为 $71,191,239$，答案 $\boxed{501}$。
+\sol{23} 构造边长 $17,25,26$ 的三角形。其三边对应的垂足分段确与方程一致，下面验证强制性。令边 $17$ 的两段为 $a_1,a_2$，第一高为 $d_1$，从其顶端到两端的距离由已知式分别为 $26,25$，所以 $a_1^2-a_2^2=26^2-25^2$ 且 $a_1+a_2=17$，唯一确定 $a_1,a_2,d_1$。同理，$a_3+a_4=25$、$a_4^2-a_3^2=26^2-17^2$ 确定第二高，而 $a_5+a_6=26$、$a_5^2-a_6^2=25^2-17^2$ 确定第三高。实际三角形为锐角，故三个垂足都在线段上。由海伦公式面积为 $\sqrt{34\cdot17\cdot9\cdot8}=204$，所以
+\[
+ d_1+d_2+d_3=408(1/17+1/25+1/26)=18204/325.
+\]
+答案 $\boxed{1820725}$。
+\sol{24} 以 $I$ 为原点，沿 $IC,ID$ 的单位向量分别为 $u,v$。写 $C=cu,D=dv,A=-au,B=-bv$，各字母系数为正。由 $Q$ 是圆心，$Q\cdot u=c/2,Q\cdot v=d/2$。由 $QI\perp AB$，有 $Q\cdot(au-bv)=0$，故 $ac=bd$，四点共圆。于是 $\triangle BIC\sim\triangle AID$，外接圆半径的比例说明 $a=4b,d=4c$。由 $a+c=72,b+d=78$ 得 $b=14,c=16$。因 $IC=2PI$，三角形 $BIC$ 在 $B$ 处为直角，故两条对角线夹角的正弦为 $\sqrt{16^2-14^2}/16=\sqrt{15}/8$。面积为 $72\cdot78\sqrt{15}/16=351\sqrt{15}$，平方为 $\boxed{1848015}$。
+\sol{25} 令 $\theta_n=\pi/2^{n+1}$。半角公式和递推给出 $a_n=4\sin^2\theta_n$，因此 $\sqrt{4-a_n}/2=\cos\theta_n$。反复用倍角公式得
+\[
+ \prod_{n=1}^{M}\cos\theta_n=\frac{1}{2^M\sin(\pi/2^{M+1})}\longrightarrow 2/\pi.
+\]
+故 $\boxed{636}$。
+\sol{26} 记 $L=2026$、$N=3^{2026}$、$\theta=\pi/L$。对单位根作离散傅里叶展开，除去和 $r$ 无关的常数并乘正因子，得
+\[
+ \sum_{k=1}^{1012} D(k)^N\cos((7N-2r)k\theta),\quad
+ D(k)=\frac{\sin(6k\theta)}{\sin(k\theta)}.
+\]
+第 $1013$ 模为零。$D(1)>0$。当 $k\theta\le\pi/6$，$D(k)=2(\cos k\theta+\cos3k\theta+\cos5k\theta)$ 随 $k\theta$ 严格减小，且为非负；超过 $\pi/6$ 时 $|D(k)|\le2$。故 $k\ge2$ 的幅值至多 $D(2)$。又
+\[
+ D(1)-D(2)\ge 2[\cos(5\theta)-\cos(10\theta)]
+ =4\sin(15\theta/2)\sin(5\theta/2)\ge 300/L^2,
+\]
+最后用 $\sin x\ge2x/\pi$。于是 $D(2)/D(1)\le1-50/L^2$。所有次项按 $D(1)^N$ 归一后的总误差不超过 $1011e^{-50N/L^2}$，小于 $L^{-2}$（例如 $N>10^9$，指数已大于 $10^4$）。
+\par 因 $3^2\equiv9\pmod{4052}$ 且 $3^{2024}\equiv1\pmod{4052}$，有 $7N\equiv63\pmod{4052}$。后一同余可由模 $4$ 与模素数 $1013$ 的费马小定理得到。首项的最大余弦在 $r=32$ 唯一取得，至 $0$ 的角距离为 $\theta$；第二近至少为 $3\theta$。最小余弦在 $r=1044$ 唯一取得，至 $\pi$ 的距离为 $\theta$；第二近也至少为 $3\theta$。两处差距均至少 $\cos\theta-\cos3\theta=2\sin2\theta\sin\theta\ge16/L^2$，大于两点的误差和。答案为 $\boxed{1076}$。
+\sol{27} 计算 $A$ 的可达集 $S$ 不含 $B$ 的情形。固定 $|S|=k$，从另外三个顶点选 $k-1$ 个。所有跨边必须指向 $S$，概率 $2^{-k(5-k)}$，且 $A$ 须在 $S$ 内到达每一点。设后一概率为 $r_k$，则 $r_1=1$、$r_2=1/2$、$r_3=1-1/4-2(1/2)(1/4)=1/2$，$r_4=1-1/8-3(1/2)(1/16)-3(1/2)(1/8)=19/32$。各项由更小的实际可达集同法得到。故未到达概率是 $\sum_{k=1}^4\binom3{k-1}2^{-k(5-k)}r_k=75/512$，答案为 $\boxed{44212}$。
+\sol{28} 二项展开给 $P'(x)\not\equiv0\pmod5$。每个模 $5$ 的根在每一层模 $5^j$ 唯一提升，因为 $P(r+5^jt)\equiv P(r)+5^jtP'(r)\pmod{5^{j+1}}$。每个根对 $s_n$ 的贡献，是其各层剩余类在区间 $[1,n]$ 中的出现次数之和。
+\par 对 $n=15625=5^6$，前六层每个根贡献 $5^5+\cdots+1=3906$。其后的额外层数记为 $t$：模 $5^{6+i}$ 的最小正代表若在 $[1,5^6]$，必须等于模 $5^6$ 的最小正代表 $r$，所以额外的 $t$ 层连续出现。因 $7813=2\cdot3906+1$，有一个根且 $t=3907$，或两个根且其 $t$ 分别是 $0,1$。
+\par 对 $n=1250=2\cdot5^4$，每个根的前四层固定贡献 $250+50+10+2=312$。第 $5,6$ 层在 $1250$ 以内只能贡献 $0,1,2$。恰有两层时，即 $r\le1250$，还必加上该根的 $t$ 层。因而单根给 $312,313,4221$；两根给 $624+\{0,1,2\}+\{0,1,3\}$，即 $624$ 至 $629$。
+\par 验证可达性：对任一指定的模 $5$ 根类，可在三个区间 $(1250,3125]$、$(3125,15625]$、$[1,1250]$ 中选取最小正代表 $r$，分别实现第 $5,6$ 层贡献 $0,1,2$，但中间区间同时要求 $r$ 模 $3125$ 的最小正代表在 $[1,1250]$，例如取该代表加 $3125$。取提升到模 $5^{7+t}$ 的根为 $r+5^{6+t}$，便恰好有 $t$ 个高层出现。两个根时可选不同模 $5$ 根类，互不干扰。
+\par 最后实现这些有限剩余条件。取整多项式 $R(x)=\prod_i(x-r_i)$，其中 $r_i$ 是已指定到所需精度的代表。对每个 $j\in\mathbb F_5$，给 $Q(j)$ 指定非零值，并选择 $Q'(j)$ 使 $(RQ)'(j)\ne0$。当 $R(j)=0$ 时，根互异已保证任意非零 $Q(j)$ 均可；其余点只禁一个导数值。由多项式中国剩余定理模各 $(x-j)^2$ 可同时实现。取整数系数的代表 $Q$，再向 $RQ$ 加足够高的 $5$ 的幂乘以 $x^{2d}+K$，取偶次 $2d>\deg(RQ)$ 和足够大的整数 $K$，使其在实轴上严格为正而保留所有有限同余。故所有列出的值可达，和为 $\boxed{8605}$。
+\sol{29} 写 $A(x)=\sum_i a_i x^i$。对每个 $m$，题设关于 $n$ 的多项式恒为零，等价于 $\sum_i a_i m^i i^k=0$ 对 $k=0,1,\ldots,2025$ 成立。用降幂乘积 $i(i-1)\cdots(i-k+1)$ 代替 $i^k$ 给同一组条件，因此等价于 $A^{(k)}(m)=0$。故 $T(x)=\prod_{m=1}^{1000}(x-m)^{2026}$ 整除 $A(x)$；$T$ 首一，商是整系数多项式。于是 $|T(-1)|=(1001!)^{2026}$ 是 $|A(-1)|$ 的最小非零值，取 $A=T$ 可达。所求为 $2026\sum_{j\ge1}\lfloor1001/2^j\rfloor=\boxed{2013844}$。
+\sol{30} 设 $F(x)=\arctan\sqrt{2-x^2}/(1+x^2)$，$J=\int_0^{\sqrt2}F(x)\,dx$。分部积分后用 $u=\sqrt{2-x^2}$ 替换，得 $I=-\pi^2/16+\int_0^1F(u)\,du$，故 $2I=J-\pi^2/16$。为求 $J$，写 $\arctan y=\int_0^y dt/(1+t^2)$。$J$ 是在第一象限圆盘 $x^2+t^2\le2$ 上对 $[(1+x^2)(1+t^2)]^{-1}$ 的二重积分。令 $x=\tan U,t=\tan V$，可将其看成正方形 $[0,\pi/2]^2$ 内满足 $\tan^2 U+\tan^2 V\le2$ 的面积。
+\par 直接计算时，把 $t=s\sqrt{2-x^2}$，再用 $x=\sqrt2\sin\theta$、$z=\tan\theta$，得到
+\[
+ J=\int_0^1\int_0^\infty\frac{2\,dz\,ds}{(1+3z^2)(1+z^2+2s^2)}.
+\]
+对 $z$ 作部分分式，积分后得
+\[
+ J=\frac\pi2\int_0^1\frac{\sqrt3-(1+2s^2)^{-1/2}}{1+3s^2}\,ds
+ =\frac\pi2\left[\arctan(\sqrt3s)-\arctan\frac{s}{\sqrt{1+2s^2}}\right]_0^1
+ =\frac{\pi^2}{12}.
+\]
+故 $I=\pi^2/96$，取整为 $\boxed{94}$。
+
+\end{document}
+% === US-FLSAM-ARML-TRYOUT-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm,top=19mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 佛罗里达学生数学协会 ARML 选拔赛}\par\smallskip
+2026 年 4 月，共七组，每组限时 10 分钟
+\end{center}
+\href{https://flsam.org/downloads/2025-2026/arml-tryout-problems.pdf}{原卷}\quad\href{https://flsam.org/downloads/2025-2026/arml-tryout-solutions.pdf}{主办方题目与解析}
+\section*{题面}
+\q{1}{2} 线段 $AB$ 的中点为 $M$。$AB$ 上的四个不同点 $X_1,X_2,X_3,X_4$ 满足 $AX_1=X_1X_2=X_2X_3=X_3X_4=X_4B$。若 $MX_2=2$，求 $AB$。
+\q{2}{2} 非负整数系数多项式 $A(x),B(x)$ 对任意实数 $x$ 满足 $A(x)B(x)-(x^2+1)=A(x)+xB(x)$。求所有不同的 $A(10)$ 值之和。
+\q{3}{3} 记 $s_{10}(n)$ 为 $n$ 的十进制数码和。$n$ 遍历两位正整数，求 $s_{10}(n+6)-s_{10}(n)$ 的所有不同值之积。
+\q{4}{3} 三角形 $ABC$ 的重心为 $G$。以 $G$ 为圆心并经过 $A$ 的圆与 $BC$ 交于 $P,Q$，且 $BP=6,PQ=10,QC=2$。求三角形面积。
+\q{5}{4} 实数等差数列 $(s_n)_{n\ge1}$ 满足 $s_1/2=s_{s_1}/11=s_{s_{s_1}}/53\ne0$，其中用作下标的量均为正整数。求 $s_{10}$。
+\q{6}{4} 把九枚相同的标准六面骰各放到 $3\times3$ 方格的一格中。任意共边相邻的两枚骰子，互相接触的两个面点数须相同。求骰子朝向的配置数。
+\q{7}{5} 菱形 $ABCD$ 的对角线 $BD$ 上有一点 $X$，满足 $\angle AXC=90^\circ$、$BX=20,DX=26$。求菱形面积。
+\q{8}{5} 记 $D_n$ 为正整数 $n$ 的正因数集合。求 $f:D_{2100}\to D_{2100}$ 的个数，使得只要 $a,b,ab\in D_{2100}$，便有 $f(ab)=f(a)f(b)$。
+\q{9}{6} 求唯一的正整数 $N$，恰有 $12$ 个正因数被 $12$ 整除，且恰有 $15$ 个正因数被 $15$ 整除。
+\q{10}{6} 锐角三角形 $ABC$ 的外心为 $O$，高 $BP,CQ$ 满足 $PQ=12,BC=20$。若 $AO$ 与 $PQ$ 交于 $R$ 且 $AR/AO=3/4$，求三角形面积。
+\q{11}{7} 求唯一的四位数 $ABCD$（$A\ne0$），使五位数 $A4BCD,AB4CD,ABC4D$ 都是 $39$ 的倍数。
+\q{12}{7} 四次多项式 $P(x)$ 的各项系数均为正实数。对任意正整数 $n$，$P(x)^n$ 中 $x^4$ 的系数为 $n^4$。求 $P(\sqrt[4]6)$。
+\q{13}{8} 将多重集 $\{1,1,1,1,2,2,2,3,3,4\}$ 排成长度 $10$ 的序列 $(a_i)$。以满足 $a_i\le a_{i+1}$ 的 $i\in\{1,\ldots,9\}$ 的个数为其分数。求取到最小分数的不同序列数。
+\q{14}{8} 求小于 $820\cdot10^6$、且无法写成 $2^a+820b+1435c$（$a,b,c$ 为非负整数）的非负整数个数。
+
+\clearpage
+\section*{中文解答}
+\sol{1} 五条小段总长度至少为 $AB$，若点的次序未明示，仍可由等长条件推出严格按 $A,X_1,\ldots,X_4,B$ 排列：在一维线段上，每步长度为同一个正数，一旦反向就会回到已访问点，与各点不同矛盾。于是 $MX_2=AB(1/2-2/5)$，得 $\boxed{20}$。
+\sol{2} 整理为 $(A-x)(B-1)=x^2+x+1$。右边在 $\mathbb Z[x]$ 中不可约，故因子 $A-x$ 只能是 $\pm1$ 或 $\pm(x^2+x+1)$。负号两种均违背 $A$ 的非负系数条件；正号两种均可构造对应的 $B$。结果 $11+121=\boxed{132}$。
+\sol{3} 每次进位使数码和比直接加 $6$ 少 $9$。进位次数 $0,1,2$ 均可取，例如 $11,15,95$。所求为 $6(-3)(-12)=\boxed{216}$。
+\sol{4} 取 $B,C$ 横坐标为 $0,18$，底边中点 $M$ 横坐标为 $9$，$G$ 的垂足横坐标为弦 $PQ$ 中点的 $11$。设 $GM=t$、$G$ 到底的距离为 $h$。重心给 $GA=2t$，于是 $t^2=4+h^2$、$4t^2=25+h^2$，解得 $h=\sqrt3$。顶点高度 $3h$，面积 $\boxed{27\sqrt3}$。
+\sol{5} 设三个分式的公共值为 $t$，则 $s_1=2t,s_{2t}=11t,s_{11t}=53t$，其中 $t>0$。公差 $d$ 满足 $(2t-1)d=9t$、$9td=42t$。故 $d=14/3,t=14$，所以 $s_{10}=28+9d=\boxed{70}$。
+\sol{6} 一行的东西两面点数互补，沿行传播后其对面组 $(1,6),(2,5),(3,4)$ 保持相同；列的南北两面亦然。因此每行选一个对面组、每列选一个对面组，任一行组都不能等于任一列组。若行只用一组，共 $3$ 种组别选法，各列可用余下两组，有 $3\cdot2^3=24$ 种。若行用两组，选择这两组有 $3$ 种，用满两组的行序列有 $2^3-2$ 种，列只能用第三组，共 $18$ 种。每行、每列各可独立选定首个边界面的方向，因骰子手性固定，四个侧面确定朝向。总数 $(24+18)2^6=\boxed{2688}$。
+\sol{7} 两对角线交于中点 $O$，$BD=46$ 且 $OX=3$。因 $\triangle AXC$ 在 $X$ 处直角，$O$ 到 $A,C,X$ 等距，故 $AC=6$。面积 $\boxed{138}$。
+\sol{8} $2100=2^2\cdot3\cdot5^2\cdot7$。函数由四个素因子的像唯一决定（$f(1)=1$）。充分必要条件是 $f(2)^2f(3)f(5)^2f(7)\mid2100$。对每个目标素因子分别计数：允许指数 $1$ 时，两个权重为 $1$ 的变量最多一个为 $1$，给 $3$ 种；允许指数 $2$ 时，两个权重为 $2$ 的变量可同时为零（有 $6$ 种），或者其中一个为 $1$（有 $2$ 种）。故 $3^2\cdot8^2=\boxed{576}$。
+\sol{9} 写 $N=2^a3^b5^cM$，$(M,30)=1$，令 $t=b\tau(M)$。题设给 $(a-1)(c+1)t=12$、$(a+1)ct=15$。$a+1\mid15$ 且 $a\ge2$，所以 $a=2,4,14$。第一式排除 $14$；若 $a=2$ 则 $t$ 同时整除 $5,12$，于是 $t=1,c=5$，仍违背第一式。令 $a=4$，相除或代入得 $c=3,t=1$，故 $b=1,M=1$，得到 $\boxed{6000}$。
+\sol{10} 以 $A$ 为原点，令 $AB,AC$ 的单位向量为 $u,v$，并写 $B=bu,C=cv$。置 $k=u\cdot v=\cos A>0$。垂足为 $P=bkv,Q=cku$，所以 $PQ=kBC$，给 $k=3/5$。又 $O\cdot u=b/2,O\cdot v=c/2$，从而 $O\cdot(P-Q)=0$，$AR$ 是到 $PQ$ 的高。$\triangle APQ$ 与 $\triangle ABC$ 两边及夹角对应相似，比例为 $k$。由正弦定理 $AO=20/(2\cdot4/5)=25/2$，于是 $ABC$ 的高为 $AR/k=(3/4)(25/2)/(3/5)=125/8$，面积 $\boxed{625/4}$。
+\sol{11} 第一、二数相减为 $900(4-B)$，第二、三数相减为 $90(4-C)$。模 $13$ 得 $B=C=4$。于是只需 $A444D$ 被 $39$ 整除，等价于 $3A+D\equiv6\pmod{13}$ 且 $A+D\equiv0\pmod3$。$3A+D$ 只能是 $6,19,32$，对应 $A\equiv0,2,1\pmod3$。结合 $0\le D\le9$，只有 $A=5,D=4$，所以 $\boxed{5444}$。
+\sol{12} 令 $P=\sum_{i=0}^4 a_i x^i$。当 $n\ge4$，目标系数是 $a_0^n$ 乘关于 $n$ 的四次多项式，四次首项为正，故按 $n$ 次方根取极限得 $a_0=1$。此时目标系数按 $\binom nk$（$k=1,2,3,4$）表示的系数为 $a_4,2a_1a_3+a_2^2,3a_1^2a_2,a_1^4$。而 $n^4=\binom n1+14\binom n2+36\binom n3+24\binom n4$。比较得 $a_4=1,a_1=\sqrt[4]{24},a_2=\sqrt6,a_3=4/\sqrt[4]{24}$，代入得到 $\boxed{13+6\sqrt3}$。
+\sol{13} 按所有弱上升处切开，得到若干严格递减段。四个 $1$ 必须在不同段，因此至少有三次弱上升。四段可实现：各放一个 $1$ 作为末项，再把其他数字分配到各段且同一数字每段至多一个，段内降序。段间因前段以 $1$ 结束而确为弱上升。故最优排列数为 $\binom43\binom42\binom41=\boxed{96}$。
+\sol{14} $820,1435$ 的最大公因数为 $205$。$2$ 模 $205$ 的阶是 $20$：$2^{10}\equiv-1$，而 $2^4\not\equiv1$，排除了 $20$ 的所有真因数。因上界是 $205$ 的倍数，未出现的 $185$ 个余类共排除 $740000000$ 个整数。其余 $20$ 类分别以 $2^i$（$0\le i<20$）为最小可达项，低于它的同余数共 $\sum_{i=0}^{19}\lfloor2^i/205\rfloor=5105$（将 $i$ 与 $i+10$ 配对，余数和为 $205$）。对同一余类更高的数，增量除 $205$ 后要能写成 $4b+7c$。$0$ 至 $17$ 内缺少 $1,2,3,5,6,9,10,13,17$，而 $18,19,20,21$ 都可达，往后连续可达。下一个同余的 $2$ 幂至少比 $2^i$ 大 $2^{20}-1$，不会填补这些小空隙。故总数 $740000000+5105+20\cdot9=\boxed{740005285}$。
+
+\end{document}
+% === US-IU-INDIANAPOLIS-INDIVIDUAL-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm,top=19mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 印第安纳大学印第安纳波利斯分校高中数学竞赛 · 个人卷}\par\smallskip
+2026-03-09 截稿，2026-04-24 颁奖
+\end{center}
+\href{https://penn.phmschools.org/wp-content/uploads/sites/32/2026/01/2026-IU-Indianapolis-Math-Contest.pdf}{原卷}\quad\href{https://drive.google.com/file/d/1lWvBiR7uS0ckGRNJjxFAA2dAvF9pWK92/view}{主办方题目与解析}
+\section*{题面}
+\q{1}{1} 圆盘 $R$ 的边界上有四边形 $ABCD$，其对角线 $AC$ 是 $R$ 的直径。以四条边为直径，分别在四边形外侧作四个半圆盘 $R_{AB},R_{BC},R_{CD},R_{DA}$。证明四个半圆盘的并集落在 $R$ 之外的部分与四边形等面积。
+\q{2}{1} 设 $p(x)=ax^2+bx+c$，且对所有 $x\in[-1,1]$ 有 $|p(x)|\le1$。令 $q(x)=cx^2+bx+a$。证明在同一区间 $|q(x)|\le2$，并判断是否可取等号。
+\q{3}{1} 用数学推理求 (a) 末两位都是 $9$ 的最小完全平方数，(b) 末两位都是 $9$ 的最小完全立方数。若不存在，说明理由。
+\q{4}{1} 一场问答擂台赛每个工作日举行一次，由同样三名选手 $A,B,C$ 参加。每场三人的胜率分别为 $40\%,35\%,25\%$。(a) 五场之后，$A$ 排名领先的概率是多少？(b) 二十场之后，$A$ 获胜的概率是多少？本题允许编程。按官方题解，场次独立，领先或获胜均按胜场数严格居首计算。
+\q{5}{1} 三角形 $ABC$ 的顶点 $A=(0,0)$、$B=(10,0)$，垂心 $H=(3,4)$。求内心坐标。
+
+\section*{中文解答}
+\sol{1} 对半个圆盘所在的直角三角形 $ABC$，垂直线 $AB,BC$ 分别是两个外半圆盘的界线。设 $B=(0,0),A=(a,0),C=(0,c)$，$a,c>0$。$AB$ 外半圆盘在 $x\ge0,y\le0$，$BC$ 外半圆盘在 $x\le0,y\ge0$，内点不交。它们还都在直线 $x/a+y/c\le1$ 一侧，因此也不与另一半圆的外半圆盘重合。半个 $R$ 的方程为 $x^2+y^2\le ax+cy$、$x/a+y/c\le1$。其在 $AB$ 外侧的圆弓形满足 $y\le0$，从而 $x^2+y^2\le ax$，包含在 $R_{AB}$；$BC$ 一侧同理。它不可能有 $x,y$ 同时为负。因此半个 $R$ 由三角形和两个这样的圆弓形组成。
+\par 两个小半圆的面积和是 $\pi(a^2+c^2)/8=\pi AC^2/8$，等于以 $AC$ 为直径的大半圆面积。扣去两个曲边弓形后，剩下的两个弯月面积和正好是 $[ABC]$。对 $AC$ 另一侧的 $ACD$ 同理。因两侧内部不交，结论成立。
+\sol{2} 由 $p(0),p(1),p(-1)$ 表示系数，得到
+\[
+ q(x)=p(0)(x^2-1)+\tfrac{1+x}2p(1)+\tfrac{1-x}2p(-1).
+\]
+在 $[-1,1]$，由三角不等式 $|q(x)|\le2-x^2\le2$。取 $p(x)=2x^2-1$，则 $q(0)=2$，所以可达。
+\sol{3} 完全平方数模 $4$ 只能余 $0,1$，而尾数 $99$ 的整数模 $4$ 余 $3$，故 (a) 不存在。若立方数尾数为 $99$，因为取三次幂在模 $10$ 的十个数码上是置换，底数个位只能是 $9$。写底数为 $10u+9$，立方模 $100$ 为 $30u+29$，故 $u\equiv9\pmod{10}$，最小正底数 $99$，答案 $\boxed{970299}$。
+\sol{4} 对 $N$ 场比赛，胜场为 $(a,b,N-a-b)$ 的概率由多项分布给出。严格领先概率精确等于
+\[
+ 20^{-N}\sum_{a=0}^N\ 
+ \sum_{\substack{0\le b\le N-a\\a>b,\ a>N-a-b}}
+ \binom Na\binom{N-a}{b}8^a7^b5^{N-a-b}.
+\]
+当 $N=5$ 时须且只须 $a\ge3$，得到 $\boxed{992/3125=0.31744}$。对 $N=20$，$a=8,9,10$ 分别要求 $b$ 在 $[5,7],[3,8],[1,9]$，$a\ge11$ 无额外限制，$a\le7$ 无解。代入得
+\[
+ \boxed{\frac{377442987920080699}{781250000000000000}}\approx0.4831270245.
+\]
+\sol{5} $C$ 的横坐标为 $3$。因 $AH$ 的斜率为 $4/3$，$BC$ 的斜率是 $-3/4$，故 $C=(3,21/4)$。三边 $BC,CA,AB$ 的长度是 $35/4,3\sqrt{65}/4,10$。用三边长度分别作对顶点的权，归一化得
+\[
+ \boxed{I=\left(\frac{5+3\sqrt{65}}8,\frac{25-\sqrt{65}}8\right)}.
+\]
+该加权式来自 $\triangle IBC,\triangle ICA,\triangle IAB$ 等高，面积比即对应边长比。
+
+\end{document}
+% === US-IU-INDIANAPOLIS-TEAM-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm,top=19mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 印第安纳大学印第安纳波利斯分校高中数学竞赛 · 团体研究}\par\smallskip
+2026-03-09 截稿，2026-04-24 颁奖
+\end{center}
+\href{https://penn.phmschools.org/wp-content/uploads/sites/32/2026/01/2026-IU-Indianapolis-Math-Contest.pdf}{原卷}\quad\href{https://drive.google.com/file/d/1lWvBiR7uS0ckGRNJjxFAA2dAvF9pWK92/view}{主办方题目与解析}
+\small
+\section*{题面}
+\q{团体研究题}{1} 设 $x_{n+1}=f(x_n)$，研究以下迭代，并说明能否推广。
+\begin{enumerate}
+\item 当 $f(x)=2x^2-1$、$x_0\in[-1,1]$ 时，先讨论指定的七个初值，再求任意初值对应的 $x_n$。指定初值为
+\[
+0,\quad1,\quad\frac12,\quad\frac{\sqrt2}2,\quad\frac{\sqrt3}2,
+\quad\frac{\sqrt6-\sqrt2}4,\quad\frac{\sqrt5-1}4.
+\]
+\item 对 $f(x)=3x-4x^3$、$x_0\in[-1,1]$，可用同一组初值来观察，进一步讨论任意初值。
+\item 还可研究 $2x\sqrt{1-x^2}$（$[-1,1]$）、$2x/(1-x^2)$（在分母有定义的实数处）、$4x-4x^2$（$[0,1]$）以及 $x^2+2x$（$(0,\infty)$）。可以另选初值来探索。
+\end{enumerate}
+
+\section*{中文解答}
+\sol{团体研究题}
+\textbf{(a)} 由 $2\cos^2\theta-1=\cos2\theta$，得到 $x_n=\cos(2^n\arccos x_0)$。用 $x\mapsto\cdots$ 表示迭代序列，给定初值的轨道如下，括号表示循环。
+\[
+\begin{array}{c|l}
+ x_0&\text{轨道}\\ \hline
+ 0&0,-1,(1)\\
+ 1&(1)\\
+ 1/2&1/2,(-1/2)\\
+ \sqrt2/2&\sqrt2/2,0,-1,(1)\\
+ \sqrt3/2&\sqrt3/2,1/2,(-1/2)\\
+ (\sqrt6-\sqrt2)/4&(\sqrt6-\sqrt2)/4,-\sqrt3/2,1/2,(-1/2)\\
+ (\sqrt5-1)/4&(u,-v),\quad u=(\sqrt5-1)/4,\ v=(\sqrt5+1)/4
+\end{array}
+\]
+其中 $u=\cos(2\pi/5)$、$-v=\cos(4\pi/5)$。官方团队解析表中把 $-v$ 误排为 $-u$，直接代入 $2u^2-1=-v$ 可核对。
+\par \textbf{(b)} 由三倍角公式，$x_n=\sin(3^n\arcsin x_0)$。按同一初值顺序，轨道分别为
+\[
+\begin{gathered}
+(0),\quad (1,-1),\quad 1/2,(1,-1),\quad (\sqrt2/2),\\
+\sqrt3/2,(0),\quad (\sqrt6-\sqrt2)/4,(\sqrt2/2),\quad (u,v).
+\end{gathered}
+\]
+第五项由 $3(\pi/3)=\pi$ 得到，第六项由 $3(\pi/12)=\pi/4$ 得到。若初始角除以 $\pi$ 为有理数，这两种迭代的角度模 $2\pi$ 都只在有限集合内，最终周期。若该比值无理，两个不同迭代的值相等将迫使两倍数角的和或差为 $\pi$ 的整数倍，矛盾。
+\par \textbf{(c)} 对第一个函数，令 $\theta=\arcsin|x_0|$。由 $|\sin2\theta|=2|\sin\theta|\sqrt{1-\sin^2\theta}$，且原映射保持非零迭代值的符号，得 $x_n=\operatorname{sgn}(x_0)|\sin(2^n\theta)|$。对第二个函数，令 $\theta=\arctan x_0$，得 $x_n=\tan(2^n\theta)$，仅在迭代可定义时有效。一旦某一步等于 $\pm1$，后续实数迭代停止。对第三个函数，写 $x_0=\sin^2\theta$，即有 $x_n=\sin^2(2^n\theta)$。最后一个函数满足 $1+f(x)=(1+x)^2$，因此 $x_n=(1+x_0)^{2^n}-1$。
+\par 一般地，若 $h(T(t))=f(h(t))$，则对任一表示成 $x_0=h(t_0)$ 的初值，都可用归纳法得到 $x_n=h(T^n(t_0))$，只需沿途各式有定义。以上分别把迭代化成角度倍乘或平方。
+
+\end{document}
+% === US-FLSAM-HMMT-TRYOUT-ALGEBRA-NUMBER-THEORY-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm,top=19mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 佛罗里达学生数学协会 HMMT 选拔赛 · 代数与数论卷}\par\smallskip
+2026 年 1 月，每轮限时 40 分钟
+\end{center}
+\href{https://flsam.org/downloads/2025-2026/hmmt-tryout-algebra-number-theory.pdf}{原卷}\quad\href{https://flsam.org/downloads/2025-2026/hmmt-tryout-solutions.pdf}{主办方题目与解析}
+\section*{题面}
+\q{1}{2} 恰有一个正整数 $n$ 的所有正因数的算术平均数为 $13$。求 $n$。
+\q{2}{2} 实系数二次多项式 $P(x),Q(x)$ 及 $P(x)+Q(x)$ 分别在 $x=20,26,25$ 唯一取得最小值。求使 $P(x)-Q(x)$ 最大的 $x$。
+\q{3}{2} 设 $a,b,c$ 是三个互不相同的实数。对 $t=a+b,b+c,c+a$，均有 $t=\sqrt[3]{3t-20}+7$。求 $ab+bc+ca$。
+\q{4}{2} 设 $S$ 是所有由非退化三角形的正整数边长 $a,b,c$ 及其周长 $p=a+b+c<200$ 组成的有序四元组集合。求 $\left\lfloor\sum_{(a,b,c,p)\in S}2^{p-200}\right\rfloor$。
+\q{5}{2} 令 $P$ 为小于 $20$ 的所有素数之积。从 $P^{99}$ 的正因数中均匀选取 $d$，求 $v_2(\sigma(d))$ 的期望，其中 $\sigma$ 为正因数和函数。
+\q{6}{2} 对恰有三个 $n\in\{1,\ldots,p\}$ 使 $p\mid n^4+n^3+n^2+n-1$ 的唯一素数 $p$，求其值。
+\section*{中文解答}
+\sol{1} $45$ 的正因数为 $1,3,5,9,15,45$，和为 $78$，平均数为 $13$，由题设唯一性得 $\boxed{45}$。也可独立验证唯一性：正因数按 $d,n/d$ 配对，算术平均数至少为 $\sqrt n$，故只需 $n\le169$。初值为零的数组 $s,t$ 各长 $170$，对每个 $d=1,\ldots,169$ 给它的每个倍数 $j\le169$ 分别加 $d,1$；扫描 $s_j=13t_j$ 得唯一正下标 $45$。
+\sol{2} 设 $P=a(x-20)^2+u,Q=b(x-26)^2+v$，其中 $a,b>0$。和的顶点给 $20a+26b=25(a+b)$，即 $b=5a$。差的二次系数为 $-4a$，最值位置为 $(20a-26b)/(a-b)=\boxed{55/2}$。
+\sol{3} 令 $x=t-7$，则三个不同值 $x,y,z$ 是 $x^3-3x-1=0$ 的三根。韦达给 $x+y+z=0,xy+yz+zx=-3$。因此 $a+b+c=21/2$，而 $(a+b)(b+c)+(b+c)(c+a)+(c+a)(a+b)=144$。左边为 $(a+b+c)^2+ab+bc+ca$，所求为 $144-441/4=\boxed{135/4}$。
+\sol{4} 令 $u=p-2a,v=p-2b,w=p-2c$，则三者为正、与 $p$ 同奇偶且和为 $p$，变换可逆。对 $p=2k$ 有 $\binom{k-1}{2}$ 组，对 $p=2k+1$ 有 $\binom{k+1}{2}$ 组（小于 $2$ 的非负上标给零）。合并两项，从 $k=1$ 至 $99$ 得
+\[
+ 4^{-100}\sum_{k=1}^{99}\frac{3k^2-k+2}{2}4^k.
+\]
+设 $G(k)=(k^2-3k+10)4^k/6$，直接相减得通项 $G(k+1)-G(k)$。故总值为 $4851+2/3-16/(3\cdot4^{100})$，向下取整得 $\boxed{4851}$。
+\sol{5} 各素因子的指数 $e$ 独立且均匀取 $0,\ldots,99$，而 $\sigma$ 可乘。$2^e$ 贡献零。对奇素数 $p$，指数提升引理给
+\[
+ v_2(\sigma(p^e))=v_2(e+1)+\mathbf 1_{2\mid e+1}\bigl(v_2(p+1)-1\bigr).
+\]
+第一项期望 $v_2(100!)/100=97/100$。第二项对 $p=3,5,7,11,13,17,19$ 的括号值总和为 $5$。所以总期望 $7\cdot97/100+5/2=\boxed{929/100}$。
+\sol{6} 四次首一式有三个不同根时，余下的线性因子必须重复其中一根。设重根为 $r$，则 $p\ne2$、$f(r)=f'(r)=0$。依次作线性组合得 $r^3+2r^2+3r-4\equiv0$、$5r^2+10r-17\equiv0$、$32r-20\equiv0\pmod p$。取 $r=5/8$ 代入二次式得 $-563/64\equiv0$，故 $p=563$。试除不超过 $23$ 的素数可验其为素数，且模该素数的分解为 $(x-71)^2(x-199)(x-221)$，恰有三个不同根。
+
+\end{document}
+% === US-FLSAM-HMMT-TRYOUT-GEOMETRY-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm,top=19mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 佛罗里达学生数学协会 HMMT 选拔赛 · 几何卷}\par\smallskip
+2026 年 1 月，每轮限时 40 分钟
+\end{center}
+\href{https://flsam.org/downloads/2025-2026/hmmt-tryout-geometry.pdf}{原卷}\quad\href{https://flsam.org/downloads/2025-2026/hmmt-tryout-solutions.pdf}{主办方题目与解析}
+\section*{题面}
+\q{1}{2} 正六边形 $ABCDEF$ 的边 $CD$ 上取点 $P$，使四边形 $PABC,PDEF$ 的面积分别为 $20,26$。求六边形面积。
+\q{2}{2} 等角六边形 $ABCDEF$ 的边长交替为 $8,10$。一个圆与三条长为 $8$ 的边相切，并在三条长为 $10$ 的边上共有六个不同交点。求依其顺序连成的六边形面积。
+\q{3}{2} 菱形 $ABCD$ 边长为 $18$。外部两点 $P,Q$ 满足 $\angle APB=\angle CQD=60^\circ$，$\angle AQB=\angle CPD=120^\circ$。若 $PQ=12$，求菱形面积。
+\q{4}{2} 锐角三角形 $ABC$ 的垂心、外心分别为 $H,O$。直线 $AO,AH$ 分别与 $BC$ 交于 $X,Y$。已知 $BX=3,XY=5,YC=2$，求三角形面积。
+\q{5}{2} 菱形 $ABCD$ 中 $\angle A<\angle B$。延长 $AC$ 过 $C$ 至 $P$。三角形 $ABP,BCP$ 的外接圆分别与直线 $AD,AB$ 再交于 $Q,R$。若 $BR=50,CP=7\sqrt5,DQ=40$，求 $P$ 到直线 $RQ$ 的距离。
+\q{6}{2} 三角形 $ABC$ 中 $AB=24$。点 $P,Q$ 分别在线段 $CA,CB$ 上，且 $PA=AB=BQ$。设 $AQ$ 与 $BP$ 交于 $R$。在 $ARP,BRQ$ 的外接圆上分别取异于 $A,B$ 的点 $S,T$，使 $AS\parallel CB$、$BT\parallel CA$。若 $SR=16,RT=20$，求三角形面积。
+
+\section*{中文解答}
+\sol{1} 设六边形边长为 $s$，面积为 $K=3\sqrt3s^2/2$。$P$ 到对边 $AF$ 的距离恒为 $\sqrt3s$，从而 $[PAF]=K/3$。余下两块面积和为 $46$，故 $K=\boxed{69}$。
+\sol{2} 不妨令 $AB,CD,EF$ 为三条短边。它们的支撑线围出边长 $28$ 的等边三角形，原六边形是从中切去三个边长 $10$ 的等边三角形。其面积为 $(28^2-3\cdot10^2)\sqrt3/4=121\sqrt3$。这三条切线围成的等边三角形内切圆是所需圆：圆心到三条直线等距，故是内心或旁心，旁切圆在两条边上的切点落在线段延长线上，无法切到三条短边。内切点是短边中点。圆在每条长边上截出的弦关于该边中点对称。由顶点到圆的幂，近交点距该顶点 $t$ 满足 $t(10-t)=4^2$，故 $t=2$。每条短边与相邻两个近交点形成一个梯形，其底长 $8,10$，高 $\sqrt3$，面积 $9\sqrt3$。三条长边上，每对远近交点间的线段本身是内六边形的边。因此内六边形面积为 $121\sqrt3-3\cdot9\sqrt3=\boxed{94\sqrt3}$。
+\sol{3} 令 $M,N$ 分别为 $AB,CD$ 的中点，$I$ 为菱形中心。以 $I$ 为原点，取沿 $AB$ 为横向、由 $AB$ 到 $CD$ 为向上，写 $M=(-u/2,-h/2),N=(u/2,h/2)$，可反射取 $u\ge0$。于是 $u^2+h^2=324$。设 $k=3\sqrt3$。对于长度为 $18$ 的弦，其 $60^\circ,120^\circ$ 视角弧所在圆半径都是 $2k$，圆心距相应边中点 $k$。若是 $60^\circ$ 弧，观察点与圆心在弦线同侧；若是 $120^\circ$ 弧，两者在异侧。
+\par 先判断 $P$ 的位置。若 $P$ 在两边支撑线下方，则两圆心为 $M-ke_y,N+ke_y$，其距离平方是 $324+4kh+4k^2>16k^2$，两圆不相交。若 $P$ 在两边之间，则圆心为 $M+ke_y,N+ke_y$。交点皆为
+\[
+ P=(\pm kh/18,\ k\mp ku/18),
+\]
+因为两中心距离 $18$，半弦长为 $\sqrt{4k^2-9^2}=k$，且半弦方向垂直于 $(u,h)$。若交点在两条支撑线之间，则 $0<P_y<h/2$，而这两个坐标各满足 $|P_x-uP_y/h|=18P_y/h<9$。这正是另两条菱形边之间的条件，所以交点在菱形内部。因给定角也排除了观察点在两弦支撑线上，$P$ 只能在 $CD$ 上方。对 $Q$ 中心对称，得其只能在 $AB$ 下方。
+\par 此时两点属于以 $M+ke_y,N-ke_y$ 为圆心、以 $2k$ 为半径的同一对圆。因为 $PQ=12$，圆心距平方等于 $4((2k)^2-6^2)=288$，而由坐标又等于 $324-4kh+4k^2$。故 $h=4\sqrt3$，面积 $\boxed{72\sqrt3}$。
+\sol{4} 以 $B=(0,0),C=(10,0)$，由于 $XY=5$，只能取 $X=(3,0),Y=(8,0)$，设 $A=(8,h)$。外心横坐标是 $5$，且在 $AX$ 上，所以 $O=(5,2h/5)$。由 $OA^2=OB^2$ 得 $9+9h^2/25=25+4h^2/25$，故 $h=4\sqrt5$，面积 $\boxed{20\sqrt5}$。
+\sol{5} 取 $A$ 为原点，以 $AB,AD$ 的单位向量分别为 $e,u$，设边长 $l$、$e\cdot u=c$。写 $B=le,D=lu,C=l(e+u),P=t(e+u)$，其中 $t>l$、$0<c<1$。设 $Q=qu,R=re$。因圆 $(ABP)$ 过原点，方程可写成 $Z\cdot Z=W\cdot Z$，其中 $W\cdot e=l$、$W\cdot(e+u)=2t(1+c)$，所以 $q=2t(1+c)-l$。对圆 $(BCP)$ 用点 $A$ 的幂，得 $lr=AC\cdot AP=2lt(1+c)$，故 $r=q+l$。
+\par 由 $BR=|r-l|=|q|=50$，而 $q>l>0$，故 $q=50$。再由 $DQ=q-l=40$，得 $l=10,r=60$。令 $s=|e+u|$，则 $CP=(t-10)s=7\sqrt5$，又 $ts^2=r=60$。联立得到 $s=4/\sqrt5,t=75/4$，从而 $c=3/5$。三角形 $ARQ$ 三边为 $60,50,50$，其面积是 $1200$。点 $P$ 的有向面积重心系数相对于 $R,Q$ 是 $t/60,t/50$，相对于 $A$ 是 $1-t/60-t/50=5/16$。因此 $P$ 到 $RQ$ 的距离为 $(5/16)(2\cdot1200/50)=\boxed{15}$。
+\sol{6} 取 $A=(0,0), B=(b,0)$（$b=24$）、$R=(x,h)$，令 $u,v$ 分别是 $AC,BC$ 指向 $C$ 的单位向量。因 $AP=AB$，$BP$ 的方向垂直于从 $A$ 发出的内角平分线，所以 $u$ 是横向单位向量关于垂直于 $BR$ 的直线的反射。类似地，$v$ 是从 $B$ 指向 $A$ 的单位向量关于垂直于 $AR$ 的直线的反射。因此 $v=((x^2-h^2),2xh)/(x^2+h^2)$，即 $v$ 也是从 $A$ 到 $B$ 的单位向量关于 $AR$ 的反射。由这个反射，把 $B$ 映为 $S'=bv$，有 $RS'=RB$。
+\par 验证 $S'=S$：圆 $(ARP)$ 的方程可写为 $Z\cdot Z=W\cdot Z$，其中未知向量 $W$ 满足 $W\cdot R=|R|^2$ 和 $W\cdot u=b$。把上述反射给出的 $u=(h^2-(x-b)^2,-2h(x-b))/((x-b)^2+h^2)$ 代入，可直接得到 $W\cdot v=b$。故 $bv$ 在圆上且 $AS'\parallel BC$，所以 $BR=SR=16$。交换 $A,B$ 得 $AR=RT=20$。
+\par 由 $x^2+h^2=400$、$(24-x)^2+h^2=256$，得 $x=15,h=5\sqrt7$。$ABC$ 内心 $I$ 是 $ABR$ 的垂心，因为 $AI\perp BR,BI\perp AR$。故 $I$ 到 $AB$ 的距离为 $15\cdot9/h=27/\sqrt7$。以 $r$ 为此半径，以 $t$ 为从 $C$ 出发的切线长，半周长为 $24+t$。海伦公式和面积式给 $r^2(24+t)=15\cdot9\cdot t$，故 $t=81$。面积为 $105r=\boxed{405\sqrt7}$。
+
+\end{document}
+% === US-FLSAM-HMMT-TRYOUT-COMBINATORICS-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm,top=19mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 佛罗里达学生数学协会 HMMT 选拔赛 · 组合卷}\par\smallskip
+2026 年 1 月，每轮限时 40 分钟
+\end{center}
+\href{https://flsam.org/downloads/2025-2026/hmmt-tryout-combinatorics.pdf}{原卷}\quad\href{https://flsam.org/downloads/2025-2026/hmmt-tryout-solutions.pdf}{主办方题目与解析}
+\section*{题面}
+\q{1}{2} 红、蓝、绿袜子各四只，十二只袜子都可区分。随机分入三个可区分的箱子，每箱放四只。求每个箱子恰有一对颜色相同的袜子的概率。
+\q{2}{2} 将十个大小互异的苹果随机排成一圈。短吻鳄先吃掉最小的苹果。随后每秒在左右两侧相邻的剩余苹果中吃掉较大的一个，只剩最后一个时也把它吃掉。求第二大苹果先于最大苹果被吃的概率。
+\q{3}{2} 把编号 $1$ 至 $100$ 的弹珠全部放入两个可区分的罐子，每罐至少一枚。求使两个罐内编号乘积互素的放法数。
+\q{4}{2} 一排 $14$ 把椅子上坐着十只不可区分的熊猫，每把椅子至多一只。每只熊猫必须向左或向右移动两把椅子，到达一把仍在这排中的椅子。求能让所有熊猫最终各占不同椅子的初始坐法数。
+\q{5}{2} 对五座岛屿的每一对，独立地以 $1/2$ 的概率建一座双向桥。尽量多拆桥，但保持原先一切可达关系。求剩余桥数的期望。
+\q{6}{2} 面积为 $1$ 的三角形 $ABC$ 中，分别在 $BC,AC,AB$ 上独立、均匀地选点 $D,E,F$。三条劈线 $AD,BE,CF$ 围成一个位于 $ABC$ 内部的小三角形。求该三角形面积的期望。
+\section*{中文解答}
+\sol{1} 每箱的三种颜色出现次数为 $(2,1,1)$ 的排列，所以重复的颜色必须各出现一次。先分配三个箱子的重复颜色，有 $3!$ 种。对每一颜色，从四只选两只给指定箱，另两只各放一个箱，有 $\binom42\cdot2$ 种。总放法 $\binom{12}4\binom84$，概率为 $\boxed{576/1925}$。
+\sol{2} 把苹果按大小编号。吃掉 $1$ 后，两个候选是已吃连续弧的两端外邻。若 $9,10$ 一开始就是两个候选，必先吃 $10$。否则在最早有其中之一成为候选时，另一个尚未成为候选：先前只吃编号不超过 $8$ 的苹果，每步至多替换一个候选。交换 $9,10$ 的位置即可在这一类排列中把两种胜负配成对。固定 $1$ 后，$9,10$ 的 $9\cdot8$ 种位置中恰 $2$ 种属于例外。故概率为 $\boxed{35/72}$。
+\sol{3} 所有含同一素因子的编号须同罐。对每个 $p\le50$ 的素数，$2p\le100$ 迫使 $p$ 和 $2$ 同罐。每个合数至多 $100$，不可能含超过 $50$ 的素因子。编号 $1$、小素数组、十个超过 $50$ 的素数可各自独立选罐。排除一罐为空，答案 $2^{12}-2=\boxed{4094}$。
+\sol{4} 奇、偶椅号各组成一个长为七的链，移动即跨一条链边。沿某链分别考察原位置的奇下标 $1,3,5,7$ 和偶下标 $2,4,6$，它们的终点奇偶相反，可独立选不同目标。三个偶下标可以都向右。任取三个奇下标，若遗漏第 $r$ 个，就把遗漏之前的那些向右、之后的向左，给三个不同偶下标；全取四个则无解。故在一条链里只禁原四个奇下标同时占据，放 $4,5,6$ 枚可分别有 $\binom74-1=34,\binom75-3=18,\binom76-3=4$ 个位置，放七个无解。合计 $2\cdot34\cdot4+18^2=\boxed{596}$。
+\sol{5} 每个连通分量保留一棵生成树，所以答案为 $5$ 减连通分量数的期望。记 $p_k$ 是 $k$ 点图连通的概率，依照包含固定顶点的分量大小，有
+\[
+ p_k=1-\sum_{j=1}^{k-1}\binom{k-1}{j-1}p_j2^{-j(k-j)},\qquad p_1=1.
+\]
+算得 $p_2=p_3=1/2,p_4=19/32,p_5=91/128$。指定一个 $k$ 点集合恰为分量的概率为 $p_k2^{-k(5-k)}$。用期望线性求和，答案 $5-\sum_{k=1}^5\binom5k p_k2^{-k(5-k)}=\boxed{1861/512}$。
+\sol{6} 取内部均匀随机点 $P$，设重心坐标为 $(x,y,z)$。三条过 $P$ 的顶点劈线把对边按 $y:z,z:x,x:y$ 分割。对固定 $P$，把三条实际劈线从对应顶点按同向环绕方向与过 $P$ 的劈线比较，$P$ 恰在小三角形内当且仅当三个偏向都同向（顺时针或逆时针）。可见于沿 $ABC$ 边界看每条劈线的左、右半平面：三条向内半平面要围成包含 $P$ 的有界区域，只可能由同一循环方向选择。两事件共给
+\[
+ \frac{2xyz}{(x+y)(y+z)(z+x)}.
+\]
+在 $x,y\ge0,x+y\le1$ 上以密度 $2$ 积分。置 $z=1-x-y$，用
+\[
+ \frac{y(1-x-y)}{(x+y)(1-y)}=1-\frac{x}{1+x}\left(\frac1{x+y}+\frac1{1-y}\right).
+\]
+先积 $y$，余下 $\int_0^1(4x+8x^2\log x/(1-x^2))\,dx$。写 $x^2/(1-x^2)=1/(1-x^2)-1$，级数逐项积分得 $10-8\sum_{j\ge0}(2j+1)^{-2}=\boxed{10-\pi^2}$。可对 $-\log x$ 的非负级数用单调收敛。
+
+\end{document}

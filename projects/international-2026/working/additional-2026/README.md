@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 15 日，本目录收录 **520 份赛卷、3,231 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 15 日，本目录收录 **527 份赛卷、3,299 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -797,3 +797,18 @@
 | [佛罗里达 FLSAM 选拔赛 · 数论卷](../collections/README.md#us-flsam-pumac-tryout-number-theory-2026) | 2026-10-10 至 11 | 4 | [原卷](https://flsam.org/downloads/2026-2027/pumac-and-bmt-tryout-number-theory.pdf) · [题解](https://flsam.org/downloads/2026-2027/pumac-and-bmt-tryout-solutions.pdf) | 全 4 题 |
 
 PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二场 8/10，合计 33/42 题。
+
+
+## 2026 年 11 月 15 日续录 · 佛罗里达公开赛与选拔赛、印第安纳大学高中赛
+
+本批新增 7 卷、68 个题位，全部附中文解答。FLOMO 冬季场跨年，官方截稿为 2026 年 1 月 5 日。FLSAM 的 HMMT 选拔三科各有独立原卷；ARML 选拔七个时段仍合为一册。印第安纳大学原文件含两种独立评审的赛制，分别录入个人五题与团体一道研究题，团体题的小问随原题保留。[逐卷质检](../../qa/batches-2026-11-15.md#batch-2026-11-15-flomo-flsam-iu)
+
+| 赛卷 | 举办或截稿时间 | 题位 | 主办方材料 | 中文解答 |
+|---|---|---:|---|---|
+| [佛罗里达线上数学公开赛 · 团体卷](../collections/README.md#us-flsam-flomo-2026) | 2025-12-29 至 2026-01-05 | 30 | [原卷](https://flsam.org/downloads/2025-2026/flomo-problems.pdf) · [题解](https://flsam.org/downloads/2025-2026/flomo-solutions.pdf) | 全 30 题 |
+| [佛罗里达学生数学协会 ARML 选拔赛](../collections/README.md#us-flsam-arml-tryout-2026) | 2026 年 4 月 | 14 | [原卷](https://flsam.org/downloads/2025-2026/arml-tryout-problems.pdf) · [题解](https://flsam.org/downloads/2025-2026/arml-tryout-solutions.pdf) | 全 14 题 |
+| [印第安纳大学印第安纳波利斯分校高中数学竞赛 · 个人卷](../collections/README.md#us-iu-indianapolis-individual-2026) | 2026-03-09 截稿 | 5 | [原卷](https://penn.phmschools.org/wp-content/uploads/sites/32/2026/01/2026-IU-Indianapolis-Math-Contest.pdf) · [题解](https://drive.google.com/file/d/1lWvBiR7uS0ckGRNJjxFAA2dAvF9pWK92/view) | 全 5 题 |
+| [印第安纳大学印第安纳波利斯分校高中数学竞赛 · 团体研究](../collections/README.md#us-iu-indianapolis-team-2026) | 2026-03-09 截稿 | 1 | [原卷](https://penn.phmschools.org/wp-content/uploads/sites/32/2026/01/2026-IU-Indianapolis-Math-Contest.pdf) · [题解](https://drive.google.com/file/d/1lWvBiR7uS0ckGRNJjxFAA2dAvF9pWK92/view) | 全 1 题 |
+| [佛罗里达学生数学协会 HMMT 选拔赛 · 代数与数论卷](../collections/README.md#us-flsam-hmmt-tryout-algebra-number-theory-2026) | 2026 年 1 月 | 6 | [原卷](https://flsam.org/downloads/2025-2026/hmmt-tryout-algebra-number-theory.pdf) · [题解](https://flsam.org/downloads/2025-2026/hmmt-tryout-solutions.pdf) | 全 6 题 |
+| [佛罗里达学生数学协会 HMMT 选拔赛 · 几何卷](../collections/README.md#us-flsam-hmmt-tryout-geometry-2026) | 2026 年 1 月 | 6 | [原卷](https://flsam.org/downloads/2025-2026/hmmt-tryout-geometry.pdf) · [题解](https://flsam.org/downloads/2025-2026/hmmt-tryout-solutions.pdf) | 全 6 题 |
+| [佛罗里达学生数学协会 HMMT 选拔赛 · 组合卷](../collections/README.md#us-flsam-hmmt-tryout-combinatorics-2026) | 2026 年 1 月 | 6 | [原卷](https://flsam.org/downloads/2025-2026/hmmt-tryout-combinatorics.pdf) · [题解](https://flsam.org/downloads/2025-2026/hmmt-tryout-solutions.pdf) | 全 6 题 |

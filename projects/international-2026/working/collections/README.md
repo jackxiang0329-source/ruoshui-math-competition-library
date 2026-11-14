@@ -19,7 +19,7 @@
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲](#latin-america) | 21 |
 | [中东与非洲](#middle-east-africa) | 10 |
-| [美国与加拿大](#north-america) | 76 |
+| [美国与加拿大](#north-america) | 83 |
 | [北欧](#northern-europe) | 11 |
 | [俄罗斯](#russia) | 42 |
 | [塞尔维亚](#serbia) | 28 |
@@ -561,6 +561,13 @@
 | <a id="us-flsam-pumac-tryout-geometry-2026"></a>[US-FLSAM-PUMAC-TRYOUT-GEOMETRY-2026](north-america.tex#L8647) | [全球补充](../additional-2026/README.md) |
 | <a id="us-flsam-pumac-tryout-combinatorics-2026"></a>[US-FLSAM-PUMAC-TRYOUT-COMBINATORICS-2026](north-america.tex#L8702) | [全球补充](../additional-2026/README.md) |
 | <a id="us-flsam-pumac-tryout-number-theory-2026"></a>[US-FLSAM-PUMAC-TRYOUT-NUMBER-THEORY-2026](north-america.tex#L8761) | [全球补充](../additional-2026/README.md) |
+| <a id="us-flsam-flomo-2026"></a>[US-FLSAM-FLOMO-2026](north-america.tex#L8795) | [全球补充](../additional-2026/README.md) |
+| <a id="us-flsam-arml-tryout-2026"></a>[US-FLSAM-ARML-TRYOUT-2026](north-america.tex#L8947) | [全球补充](../additional-2026/README.md) |
+| <a id="us-iu-indianapolis-individual-2026"></a>[US-IU-INDIANAPOLIS-INDIVIDUAL-2026](north-america.tex#L9003) | [全球补充](../additional-2026/README.md) |
+| <a id="us-iu-indianapolis-team-2026"></a>[US-IU-INDIANAPOLIS-TEAM-2026](north-america.tex#L9058) | [全球补充](../additional-2026/README.md) |
+| <a id="us-flsam-hmmt-tryout-algebra-number-theory-2026"></a>[US-FLSAM-HMMT-TRYOUT-ALGEBRA-NUMBER-THEORY-2026](north-america.tex#L9121) | [全球补充](../additional-2026/README.md) |
+| <a id="us-flsam-hmmt-tryout-geometry-2026"></a>[US-FLSAM-HMMT-TRYOUT-GEOMETRY-2026](north-america.tex#L9167) | [全球补充](../additional-2026/README.md) |
+| <a id="us-flsam-hmmt-tryout-combinatorics-2026"></a>[US-FLSAM-HMMT-TRYOUT-COMBINATORICS-2026](north-america.tex#L9215) | [全球补充](../additional-2026/README.md) |
 
 <a id="northern-europe"></a>
 
