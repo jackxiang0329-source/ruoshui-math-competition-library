@@ -8202,3 +8202,293 @@ Wolverine 赛\par {\small 2026-04-12}
 \sol{3} 先仅考虑模 $4$ 余数。左上 $7\times3$ 的格子任意填，前七行的末格各有两种选择，以保证行和为偶数。最后一行各格由列和条件唯一决定；全表和为偶数且前七行和为偶数，最后一行自动满足条件。每个余数又有两个原数可选。因此 $N=4^{21}2^7 2^{32}=2^{81}$，正因数个数 $\boxed{82}$。
 
 \end{document}
+% === US-UNCO-34-ROUND1-2025 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm,top=19mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 第 34 届北科罗拉多大学数学竞赛}\par\smallskip
+第一轮\par {\small 2025-10-29}
+\end{center}
+\href{https://uncmathcontest.wordpress.com/wp-content/uploads/2025/11/round-1-contest-questions-25-26.pdf}{主办方原卷}\quad \href{https://uncmathcontest.wordpress.com/wp-content/uploads/2025/12/unc-mathematics-contest-2025-2026-first-round.pdf}{赛事档案题解}\quad\href{https://uncmathcontest.wordpress.com/faq-3/}{赛事档案}\par
+限时 90 分钟，禁用电子设备。共 10 题，各题答正整数。
+\section*{题面}
+\q{1}{1} 一篮鸡蛋先后卖给四位顾客，每人买走当时鸡蛋数的一半再加半个。第四次卖完后篮子正好空了。起初有多少个鸡蛋？
+
+\q{2}{1} 四个人分别重 $200,150,110,90$ 磅，另有一只重 $20$ 磅的狗和可拆分的 $250$ 磅物资。一条船最初在他们所在岸，限载 $200$ 磅，每次航行必须有至少一人。把人、狗和物资运到对岸，至少要单程航行多少次？
+
+\q{3}{1} $AB=2$，以 $A,B$ 为圆心各作半径 $2$ 的圆，交于 $C,D$。再以 $C,D$ 为圆心各作半径 $CD$ 的圆。后两圆交叠区域的面积为 $n\pi+m\sqrt3$，其中 $n,m$ 为整数，求 $n+m$。
+
+\q{4}{1} 设 $A(n)=\sum_{i=0}^n\sum_{k=0}^i9\cdot10^k$，例如 $A(3)=9+99+999+9999$。求 $A(2025)$ 除以 $100$ 的余数。
+
+\q{5}{2} 从 $S=\{1,3,9,27,81,243,729\}$ 中取两个不相交的子集，元素和分别为 $a,b$。若 $a-b=500$，求 $a$。
+
+\q{6}{2} 下式在八进制下成立，八个字母分别代表数码 $0$ 至 $7$，各数首位非零。个位无借位，八位和六十四位均借位。已知 $X=3$，求三位八进制数 $TEN$。
+\[
+\begin{array}{r}BASE\\[-2pt]-\,TEN\\\hline SUX\end{array}
+\]
+
+\q{7}{2} 一袋魔法豆每天早上数量翻倍，随后吃掉 $5$ 颗。第七天早餐后剩 $1029$ 颗，最初有多少颗？
+
+\q{8}{2} 求满足 $0<a<b<10$ 和 $a+b>10$ 的正整数有序对 $(a,b)$ 的数目。
+
+\q{9}{2} 在一片圆形薄片上作七次直线切割，过程中不移动各片。最多能切成多少块？
+
+\q{10}{2} 把 $1$ 至 $8$ 各填一次到两行四列的表中，每行自左向右递增，每列自上向下递增。共有多少种填法？
+
+\clearpage
+\section*{中文解答}
+\sol{1} 若卖后剩 $r$ 个，卖前有 $2r+1$ 个。由 $0$ 逆推四次，依次得 $1,3,7,15$，故起初有 $\boxed{15}$ 个。
+
+\sol{2} 记去程次数为 $n$，则返程有 $n-1$ 次，每次至少载回 $90$ 磅。净运送量为 $820$ 磅，故 $200n-90(n-1)\ge820$，即 $n\ge7$。
+\par 四人按题面次序记为 $N,C,A,R$，狗记 $M$，物资重量直接写成数。下列可行航程中，奇数项去、偶数项回：
+\[
+AR,\ R,\ N,\ A,\ AR,\ R,\ C+50,\ A,\ R+110,\ R,\ AR,\ R,\ R+M+90.
+\]
+每步均满足载重，最后所有人、狗及 $250$ 磅物资都在对岸，所以最少 $\boxed{13}$ 次。
+
+\sol{3} 两个等边三角形 $ABC,ABD$ 在 $AB$ 两侧，故 $CD=2\sqrt3$。后两圆的公共弦在每个圆心处所张圆心角为 $120^\circ$。设 $r=CD$，两圆弓形面积合为
+\[
+2\left(\frac{\pi r^2}{3}-\frac12r^2\sin120^\circ\right)
+=8\pi-6\sqrt3.
+\]
+因此 $n+m=\boxed{2}$。
+
+\sol{4} 除第一项 $9$ 外，其余 $2025$ 项的末两位都是 $99$。因此 $A(2025)\equiv9-2025\equiv\boxed{84}\pmod{100}$。
+
+\sol{5} 给每个 $3^j$ 配系数 $-1,0,1$，分别表示归入第二组、未选、归入第一组。每步对 $3$ 取余可唯一确定最低位，再减去该位并除以 $3$。由 $500$ 逐步得到低到高的系数 $(-1,-1,-1,1,0,-1,1)$，因此 $a=27+729=\boxed{756}$。
+
+\sol{6} 最高位须借出恰好一个八进制单位，故 $B=1$。由个位 $E-N=3$ 及互异性，只有 $(E,N)=(5,2),(7,4)$。八位给 $U=S+8-E$。第一种只有 $(S,U)=(4,7)$，第二种只有 $(5,6)$，均按数码不重、$S>0$ 筛选。六十四位给 $A-1+8-T=S$。第一种剩 $\{A,T\}=\{0,6\}$，差无法为 $-3$；第二种剩 $\{0,2\}$，且 $T\ne0$，故 $A=0,T=2$。检验 $1057_8-274_8=563_8$，答案 $\boxed{274_8}$。
+
+\sol{7} 若早餐后剩 $b_n$ 颗，则 $b_n-5=2(b_{n-1}-5)$。所以 $1029-5=2^7(b_0-5)$，得到 $b_0=\boxed{13}$。
+
+\sol{8} 只有 $b=6,7,8,9$ 可能。相应的 $a$ 取 $11-b$ 至 $b-1$，分别有 $1,3,5,7$ 个值，合计 $\boxed{16}$。
+
+\sol{9} 第 $j$ 条线与前 $j-1$ 条至多交于 $j-1$ 个点，故最多新增 $j$ 块。取七条无平行、无三线共点的直线，再把它们的有限个交点随整个图形同比缩入圆内，就同时达到各步上界。总计 $1+\sum_{j=1}^7j=\boxed{29}$。
+
+\sol{10} 按数字从小到大记录它在上行或下行，记为 $U,D$。两行各出现四次，每个前缀的 $U$ 数不少于 $D$ 数恰好对应列递增。违反条件的序列在首次 $D$ 多于 $U$ 处反转前缀，得到恰有五个 $U$ 的序列，反变换唯一。因此有 $\binom84-\binom85=\boxed{14}$ 种。
+
+\end{document}
+% === US-UNCO-34-FINAL-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm,top=19mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 第 34 届北科罗拉多大学数学竞赛}\par\smallskip
+决赛\par {\small 2026-03-07}
+\end{center}
+\href{https://uncmathcontest.wordpress.com/wp-content/uploads/2026/04/final-round-contest-questions-25-26.pdf}{主办方原卷}\quad \href{https://uncmathcontest.wordpress.com/wp-content/uploads/2026/04/final-round-contest-questions-with-solutions-25-26.pdf}{赛事档案题解}\quad\href{https://uncmathcontest.wordpress.com/faq-3/}{赛事档案}\par
+限时 180 分钟，禁用电子设备。第 1 至 10 题为简答，第 11 至 13 题须书写证明。
+\section*{题面}
+\Needspace{9\baselineskip}
+\q{1}{1} 把 $1$ 至 $9$ 各填一次到从左至右的九格中。相邻两格间，白点要求两数相差 $1$，黑点要求一数为另一数的两倍，无点要求两种关系都不成立。下图是原卷标记，求最左格的数字。
+\begin{center}
+\begin{tikzpicture}[x=6mm,y=6mm]
+\draw (0,0) grid (9,1);
+\foreach \i in {2,5,7} {\fill (\i,.5) circle (1.5pt);}
+\foreach \i in {3,4,6} {\draw[fill=white] (\i,.5) circle (1.5pt);}
+\end{tikzpicture}
+\end{center}
+
+\q{2}{1} 三个边数互异的正多边形在同一顶点处恰好填满一周，内部不重叠。按边数从小到大，第一个边数整除第二个，第二个整除第三个。求三者边数之和。
+
+\q{3}{1} 求等差数列 $1,4,7,\ldots,1000$ 和 $11,21,31,\ldots,1001$ 的公共项之和。
+
+\q{4}{1} 有 $50$ 颗弹珠，碗起初为空。每步可以在余量允许时放入 $11$ 颗，或在碗中数量足够时取出 $8$ 颗。使碗内恰有 $49$ 颗至少要几步？无法达到则答 $0$。
+
+\q{5}{2} 偶骑士对答案为偶数的问题如实回答，若真值为 $2n+1$ 则答 $n$。奇骑士对答案为奇数的问题如实回答，若真值为 $2n$ 则答 $n$。一名类型未知的骑士想了一个小于 $150$ 的正整数。问它有多少个正因数，答 $6$。问其素因数分解中最大的指数，答 $5$。求该数。
+
+\q{6}{2} 求满足 $0<a<b<102$ 和 $a+b>102$ 的正整数有序对 $(a,b)$ 的数目。
+
+\q{7}{2} 在 $4\times4$ 方格中选格放棋子，每格至多一枚，每行、每列恰有两枚。求放法数。
+
+\clearpage
+\q{8}{2} 从全体正整数中删去平方数、立方数和五次方数。剩下的数按升序排列，求第 $1000000$ 项。
+
+\q{9}{3} 圆周上取 $n$ 个等距点，把每个点与沿圆周前后相距 $m$ 步的点相连，称为 $(n,m)$ 星形。两个星形若可通过平移、旋转、反射、缩放相互重合，则视为等价。例如 $(6,2)$ 分成两个三角形，$(8,4)$ 分成四条线段，而 $(5,2)$ 不能分解。求最小 $n$，使两种不等价的 $n$ 点星形都能分解，且分出的所有小星形具有同一顶点数。
+
+\q{10}{3} 蚂蚁沿三阶魔方表面小正方形的边爬行，从一个顶点到对角的顶点。求最短路径的条数。
+
+\q{11}{3} 沿用第 5 题的骑士回答规则。一名骑士想了一个非负整数，求保证查明它的最少提问数，并给出方法。
+
+\q{12}{3} 求 $A(n)=\sum_{i=0}^n\sum_{k=0}^i9\cdot10^k$ 的闭式。
+
+\q{13}{3} 关于第 9 题定义的 $(n,m)$ 星形，再提出一些猜想或证明一些性质。
+
+\clearpage
+\section*{中文解答}
+\sol{1} 按顺序扩展已填前缀，每步试用所有未使用数字，并检验刚加入的一条边。黑点允许的无序数对为 $\{1,2\},\{2,4\},\{3,6\},\{4,8\}$，白点用差为 $1$ 检验，无点用两条件的否定检验。完整递推可写为
+\[
+S_1=\{(1),\ldots,(9)\},\qquad
+S_{i+1}=\{(a_1,\ldots,a_i,b):(a_1,\ldots,a_i)\in S_i,\ 
+ b\notin\{a_1,\ldots,a_i\},\ R_i(a_i,b)\},
+\]
+其中 $b\in\{1,\ldots,9\}$，$R_i$ 按八条边的标记选取。逐步筛选后 $S_9=\{(9,4,8,7,6,3,2,1,5)\}$。故最左格为 $\boxed9$。
+
+\sol{2} 设边数为 $a,b,c$。内角和条件给 $1/a+1/b+1/c=1/2$。因 $b\ge2a,c\ge4a$，有 $a\le7/2$，故 $a=3$。于是 $1/b+1/c=1/6$。由 $c\ge2b$ 得 $b\le9$，又 $3\mid b$、$b>3$。$b=6$ 不可能，故 $b=9,c=18$。三种内角确能在一点拼满一周，边数和 $\boxed{30}$。
+
+\sol{3} 公共项模 $3$、模 $10$ 均为 $1$，即模 $30$ 为 $1$。在两列共同取值范围内，它们为 $31,61,\ldots,991$，共 $33$ 项。和为 $33(31+991)/2=\boxed{16863}$。
+
+\sol{4} 放入 $a$ 次、取出 $b$ 次须满足 $11a-8b=49$，所以 $b\equiv9\pmod{11}$。最小非负候选 $b=9$ 对应 $a=11$，至少 $20$ 步。依次放入四次、取出五次、放入四次、取出四次、放入三次，阶段端点为 $0,44,4,48,16,49$，均在 $[0,50]$ 内。每段单调，所有中间步都合法，故答案 $\boxed{20}$。
+
+\sol{5} 偶骑士若答 $5$，真实最大指数只能为 $11$，但 $2^{11}>150$。所以她是奇骑士。她答 $6$ 的真值必为 $12$；答 $5$ 的真值可为 $5$ 或 $10$，后者也超出范围。故某个素数指数恰为 $5$，只能是 $2$，因为 $3^5>150$。设所求数为 $2^5m$，其中 $m$ 为奇数，则 $\tau(m)=12/6=2$，即 $m$ 是奇素数。范围内仅 $m=3$，于是 $\boxed{96}$。
+
+\sol{6} $b$ 从 $52$ 至 $101$，固定 $b$ 时 $a$ 从 $103-b$ 至 $b-1$，共 $2b-103$ 个。总计 $1+3+\cdots+99=\boxed{2500}$。
+
+\sol{7} 以四列为四个顶点，每一行的两枚棋子对应一条带行号的边，允许不同的行产生重边。四个顶点的度均为 $2$。无重边时为四环，有 $3$ 个四环，每个可把四条边分配给四行，有 $4!$ 种。若有重边，其两个顶点的度已经用完，另两个顶点也只能以重边相连。这样的顶点配对有 $3$ 种，每种选择其中固定一对所占的两行，有 $\binom42$ 种。合计 $3\cdot24+3\cdot6=\boxed{90}$。
+
+\clearpage
+\sol{8} 在 $1$ 至 $10^6$ 中，三类分别有 $1000,100,15$ 个。两两交集分别为六次方、十次方、十五次方，有 $10,3,2$ 个，三者交集为三十次方，有 $1$ 个。容斥得共删 $1101$ 个。
+\par 严格大于 $10^6$ 的最小平方数、立方数、五次方数分别为 $1001^2,101^3,16^5$，均大于 $10^6+1101$。故应再数 $1101$ 个连续整数，所求为 $\boxed{1001101}$。
+
+\sol{9} 编号模 $n$，以加 $m$ 得到的轨道就是一个分支。令 $d=\gcd(n,m)$，每个分支恰有 $q=n/d$ 个顶点。对固定 $n,q$，写 $m=ds$，则 $\gcd(s,q)=1$。两步长只在 $s$ 相同或互为模 $q$ 的相反数时等价：取 $1\le m\le n/2$ 后，归一化弦长 $2\sin(\pi m/n)$ 严格递增，且相似变换保持该比值。这里归一化使用外接圆半径，圆周顶点就是图形凸包的顶点，因而外接圆由图形唯一确定。
+\par 当 $q=2,3,4$，互素步长在反向等同后均只有一种。要有两种，至少 $q=5$，且分解要求 $d\ge2$，故 $n\ge10$。$(10,2)$ 和 $(10,4)$ 分别分成两个五边形和两个五角星，均为五点分支且不等价。答案 $\boxed{10}$。
+
+\sol{10} 把格点标为 $(i,j,k)$，三个坐标取 $0,1,2,3$，起终点为 $(0,0,0),(3,3,3)$。每次只改一个坐标 $1$，因此最短长度至少为 $9$；先走完一个坐标、再走另外两个可达到。于是最短路只走坐标递增边。设 $F(i,j,k)$ 为到该点的递增路径数；内部点取 $0$，边界点的值为合法前驱的值之和，原点取 $1$。一条两端都在表面的单位坐标边也在表面。否则两个不动坐标都在内部，变动坐标的两个端点就必须分别为 $0$ 和 $3$，与边长 $1$ 矛盾。在面 $i=3$，按 $j,k=0,1,2,3$ 递推得到
+\[
+\begin{pmatrix}
+1&4&10&20\\
+4&8&18&56\\
+10&18&36&128\\
+20&56&128&384
+\end{pmatrix}.
+\]
+例如 $(3,2,2)$ 的两个合法前驱各为 $18$，内部前驱为 $0$。终点值为 $\boxed{384}$。
+
+\sol{11} 记骑士所想的数为 $x$，令 $t$ 为骑士类型的编码，偶骑士为 $0$，奇骑士为 $1$。问「$2x+t$ 等于多少？」真值的奇偶性恰与骑士的类型一致，两类都必须如实回答。若答 $y$，则 $x=\lfloor y/2\rfloor$。零次提问无法区分两个不同的数，故最少 $\boxed1$ 次。
+
+\sol{12} 内层和为 $10^{i+1}-1$。外层用等比数列公式化简：
+\[
+A(n)=10\frac{10^{n+1}-1}{9}-(n+1)
+=\boxed{\frac{10^{n+2}-9n-19}{9}}.
+\]
+
+\sol{13} 按模 $n$ 编号，设 $d=\gcd(n,m)$。从任一点反复走 $m$ 步，第一次回到该点恰走了 $n/d$ 步。因此图有 $d$ 个同余类分支，每个分支都是 $(n/d,m/d)$ 星形，且各分支互为旋转。
+\par 进一步，固定分支大小 $q=n/d$，原星形的相似类数为
+\[
+\boxed{\begin{cases}1,&q=2,\\ \varphi(q)/2,&q\ge3,\end{cases}}
+\]
+其中 $\varphi$ 是欧拉函数。这是因为化简步长与 $q$ 互素，步长互为相反数时边集相同，而其余步长的归一化弦长不同。分解成较小星形的充要条件是 $d>1$。
+
+\end{document}
+% === US-UNCO-35-ROUND1-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm,top=19mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 第 35 届北科罗拉多大学数学竞赛}\par\smallskip
+第一轮\par {\small 2026-10-28}
+\end{center}
+\href{https://uncmathcontest.wordpress.com/wp-content/uploads/2026/11/unc_math_contest_fall26.pdf}{主办方原卷}\quad \href{https://uncmathcontest.wordpress.com/wp-content/uploads/2026/11/unc-mathematics-contest-2026-2027-first-round_-solutions-_ming.pdf}{赛事档案题解}\quad\href{https://uncmathcontest.wordpress.com/faq-3/}{赛事档案}\par
+限时 90 分钟，禁用电子设备。共 10 题，各题答正整数。
+\section*{题面}
+\q{1}{1} 计算器只剩两个按键，分别把显示数乘 $2$ 或加 $1$。从 $1$ 变成 $2026$ 至少按多少次？
+
+\q{2}{1} 圆窗由中央一块玻璃和外围首尾相接的五块玻璃组成。每块从四种颜色中选一种，共边者颜色不同。旋转或镜像后得到的不同着色分别计数。求方案数。
+
+\q{3}{1} 把一个正整数的个位数字移到最前面，所得数正好等于原数的四倍。求最小的这样的整数。
+
+\Needspace{9\baselineskip}
+\q{4}{1} 哥特式窗顶以 $AB$ 为底边，$AB=160$ 厘米。$D$ 为 $AB$ 中点，$G,H$ 分别为 $AD,DB$ 的中点。以 $B,A$ 为圆心、$AB$ 为半径，分别作在底边上方相交于 $C$ 的弧 $AC,BC$。过 $G,H$ 作底边的垂线，分别与 $AC,BC$ 交于 $E,F$。把弧 $AE,BF$ 分别关于直线 $GE,HF$ 反射，得到弧 $DE,DF$。求位于四弧所围区域内、与四弧都相切的圆的半径。
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1.15cm]
+\draw (-1,0)--(1,0);
+\draw[gray] (-.5,0)--(-.5,{sqrt(1.75)}) (.5,0)--(.5,{sqrt(1.75)});
+\draw[thick] (-1,0) arc[start angle=180,end angle=120,radius=2] (1,0) arc[start angle=0,end angle=60,radius=2];
+\draw[thick] (0,0) arc[start angle=0,end angle=41.4096,radius=2] (0,0) arc[start angle=180,end angle=138.5904,radius=2];
+\draw (0,{sqrt(105)/8}) circle (.375);
+\fill (0,{sqrt(105)/8}) circle (1pt) node[right] {$K$};
+\node[below] at (-1,0) {$A$}; \node[below] at (-.5,0) {$G$};
+\node[below] at (0,0) {$D$}; \node[below] at (.5,0) {$H$}; \node[below] at (1,0) {$B$};
+\node[above] at (0,{sqrt(3)}) {$C$}; \node[above left] at (-.5,{sqrt(1.75)}) {$E$};
+\node[above right] at (.5,{sqrt(1.75)}) {$F$};
+\end{tikzpicture}
+\end{center}
+
+\q{5}{1} 求满足 $a\le b$、$ab=252$ 且 $\gcd(a,b)=1$ 的正整数对 $(a,b)$ 的数目。
+
+\clearpage
+\q{6}{2} 用围栏围住 $34$ 英尺乘 $64$ 英尺的长方形场地，四角必有柱，并须在某边留出一段 $3$ 英尺宽的门，门的两端均有柱。相邻柱间距不得超过 $74$ 英寸。最少需要多少根柱？
+
+\q{7}{2} 在四阶幻方中把 $1$ 至 $16$ 各填一次，四行、四列、两条主对角线的和均相等。左上、右上、左下角依次为 $1,8,12$，求右下角。
+
+\q{8}{2} 求正整数 $n$，使 $n^2+(n+1)^2+(n+2)^2+(n+3)^2=(n+4)^2+(n+5)^2+(n+6)^2$。
+
+\q{9}{2} 编号 $1$ 至 $20$ 的二十张卡片随机一一放入同样编号的二十个信封。从信封 $1$ 开始，每次打开刚抽出的卡片所指的信封，遇到已打开的就停止。能打开全部信封的概率是多少？用百分数表示。
+
+\q{10}{2} 边长 $24$ 的正方形纸片 $ABCD$ 沿直线折叠，使 $D$ 与边 $AB$ 的中点 $M$ 重合。原边 $DC$ 的折后像与 $BC$ 交于 $F$。求 $\triangle MBF$ 的周长。
+
+\clearpage
+\section*{中文解答}
+\sol{1} 设全过程有 $d$ 次倍增和 $s$ 次加一，则 $2026$ 可写成 $2^d$ 加上 $s$ 个指数不超过 $d$ 的 $2$ 的幂，因而 $d\le10$。在这样的和式中，把两项相同且低于 $2^d$ 的幂合并，可使项数不增，最终得到 $\lfloor2026/2^d\rfloor$ 个 $2^d$ 及低位的二进制展开。若 $d<10$，把上限提高到 $d+1$ 至少能再合并一对最高位，节省至少一次加一，同时只增加一次倍增。因此最少按键数在 $d=10$ 可达到。$2026=(11111101010)_2$，从最高位 $1$ 逐位读入，每位倍增，读到其余七个 $1$ 时加一，合计 $\boxed{17}$ 次。
+
+\sol{2} 中心有 $4$ 种颜色，外圈用其余 $3$ 种。固定外圈第一块，设长度为 $j$ 的合法串的末色不同于首色的数目为 $u_j$。合法串共 $2^{j-1}$ 个；扩展时末色与首色相同的恰来自原先异色的串，每串有一种，故 $u_{j+1}=2^j-u_j$。由 $u_1=0$ 得 $u_5=10$，于是总数为 $4\cdot3\cdot10=\boxed{120}$。
+
+\sol{3} 个位 $a$ 必非零。写原数为 $10M+a$，$M$ 有 $k$ 位，则 $a10^k+M=4(10M+a)$，即 $39M=a(10^k-4)$。因为 $13\nmid a$，须有 $10^k\equiv4\pmod{13}$。$10$ 的前五次幂模 $13$ 依次为 $10,9,12,3,4$，且 $k=0$ 不合，故 $k$ 最小为 $5$。此时 $M=2564a$，要有五位，最小 $a=4$，得到 $\boxed{102564}$，移位后为 $410256$。
+
+\sol{4} 以 $D$ 为原点，令 $A=(-80,0),B=(80,0)$。两外弧对应的等半径圆均与小圆内切，小圆圆心须到 $A,B$ 等距，故在纵轴上，记为 $(0,h)$。弧 $DE$ 的圆心是 $B$ 关于 $x=-40$ 的反射 $(-160,0)$，它与小圆外切。设小圆半径为 $r$，则 $h^2+80^2=(160-r)^2$、$h^2+160^2=(160+r)^2$。相减得 $160^2-80^2=640r$，所以 $r=\boxed{30}$ 厘米。
+\par 取正根 $h=10\sqrt{105}$。右外弧切点的横坐标为 $240/13$，左内弧切点的横坐标为 $-480/19$，分别落在 $(0,40)$ 和 $(-40,0)$，且纵坐标为正，故确实切在指定弧段上。另两处由对称性得到。
+
+\sol{5} $252=2^2\cdot3^2\cdot7$。每个素数的全部幂次必须归入同一个因数，共 $2^3$ 种有序分配；两个因数不能相等，按 $a\le b$ 取一半，得 $\boxed4$。
+
+\clearpage
+\sol{6} 边长为 $408,768$ 英寸，门宽为 $36$ 英寸。无门的短边至少分成 $6$ 段，长边至少 $11$ 段。门所在边至少分成 $1+\lceil(L-36)/74\rceil$ 段，其中一段是门。把门置于紧邻角柱处、把余长均分，即可实现下界。门在短边需总计 $6+11+11+7=35$ 段，在长边需 $6+6+11+11=34$ 段。封闭边界上段数等于柱数，答案 $\boxed{34}$。
+
+\sol{7} 共同和为 $34$。记四角、其余边格、中心四格的和为 $A,B,C$。全部四行给 $A+B+C=136$，两条对角线给 $A+C=68$，中间两行与中间两列给 $B+2C=136$。解得 $A=34$，故右下角为 $34-1-8-12=\boxed{13}$。例如可填
+\[
+\begin{pmatrix}1&9&16&8\\7&15&10&2\\14&4&5&11\\12&6&3&13\end{pmatrix}.
+\]
+
+\sol{8} 左侧减右侧，得 $n^2-18n-63=(n-21)(n+3)$。唯一的正整数解是 $\boxed{21}$。
+
+\sol{9} 放置方式对应二十个元素的置换。从 $1$ 出发恰遍历其所属循环。恰有一个二十元循环的置换可将其写作 $(1,a_2,\ldots,a_{20})$，有 $19!$ 个，故概率为 $19!/20!=\boxed{5\%}$。
+
+\sol{10} 取 $A=(0,0),B=(24,0),D=(0,-24)$，则 $M=(12,0)$。折痕垂直于 $\overrightarrow{DM}=(12,24)$，因此原边向右的单位向量 $(1,0)$ 经反射变为
+\[
+(1,0)-\frac{2\cdot12}{12^2+24^2}(12,24)=(3/5,-4/5).
+\]
+由 $M$ 沿该方向走 $20$ 单位到达 $BC$，确在长度 $24$ 的折后边上。于是 $MB=12,BF=16,MF=20$，周长 $\boxed{48}$。
+
+\end{document}

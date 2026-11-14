@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 15 日，本目录收录 **507 份赛卷、3,097 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 15 日，本目录收录 **510 份赛卷、3,130 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -758,3 +758,14 @@
 | [密歇根数学竞赛 · 个人赛](../collections/README.md#us-mmm-individual-2026) | 2026-04-12 | 10 | [主办方原卷与题解](https://michiganmathmeet.org/material/2026/2026_Individual_Round.pdf) | 全 10 个题位 |
 | [密歇根数学竞赛 · Wolverine 赛](../collections/README.md#us-mmm-wolverine-2026) | 2026-04-12 | 24 | [主办方原卷与题解](https://michiganmathmeet.org/material/2026/2026_Wolverine_Round.pdf) | 全 24 个题位 |
 | [密歇根数学竞赛 · 加赛](../collections/README.md#us-mmm-tiebreak-2026) | 2026-04-12 | 3 | [主办方原卷与题解](https://michiganmathmeet.org/material/2026/2026_Tiebreaker_Round.pdf) | 全 3 个题位 |
+
+
+## 2026 年 11 月 15 日续录 · 北科罗拉多大学数学竞赛第 34、35 届
+
+本批录入 3 份赛卷、33 个原卷题位，全部附中文解答。第 34 届第一轮与决赛属 2025–2026 学年，第一轮保留实际举办年份 2025；第 35 届第一轮属 2026–2027 学年，于 2026 年 10 月举行。[逐卷质检与勘误](../../qa/batches-2026-11-15.md#batch-2026-11-15-unco-34-35)
+
+| 赛卷 | 考试或提交日期 | 题位 | 题面与评分资料 | 中文解答题号 |
+|---|---|---:|---|---|
+| [第 34 届北科罗拉多大学数学竞赛 · 第一轮](../collections/README.md#us-unco-34-round1-2025) | 2025-10-29 | 10 | [主办方原卷](https://uncmathcontest.wordpress.com/wp-content/uploads/2025/11/round-1-contest-questions-25-26.pdf) · [赛事档案题解](https://uncmathcontest.wordpress.com/wp-content/uploads/2025/12/unc-mathematics-contest-2025-2026-first-round.pdf) | 全 10 个题位 |
+| [第 34 届北科罗拉多大学数学竞赛 · 决赛](../collections/README.md#us-unco-34-final-2026) | 2026-03-07 | 13 | [主办方原卷](https://uncmathcontest.wordpress.com/wp-content/uploads/2026/04/final-round-contest-questions-25-26.pdf) · [赛事档案题解](https://uncmathcontest.wordpress.com/wp-content/uploads/2026/04/final-round-contest-questions-with-solutions-25-26.pdf) | 全 13 个题位 |
+| [第 35 届北科罗拉多大学数学竞赛 · 第一轮](../collections/README.md#us-unco-35-round1-2026) | 2026-10-28 | 10 | [主办方原卷](https://uncmathcontest.wordpress.com/wp-content/uploads/2026/11/unc_math_contest_fall26.pdf) · [赛事档案题解](https://uncmathcontest.wordpress.com/wp-content/uploads/2026/11/unc-mathematics-contest-2026-2027-first-round_-solutions-_ming.pdf) | 全 10 个题位 |

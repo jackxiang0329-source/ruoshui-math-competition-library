@@ -19,7 +19,7 @@
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲](#latin-america) | 21 |
 | [中东与非洲](#middle-east-africa) | 10 |
-| [美国与加拿大](#north-america) | 68 |
+| [美国与加拿大](#north-america) | 71 |
 | [北欧](#northern-europe) | 11 |
 | [俄罗斯](#russia) | 42 |
 | [塞尔维亚](#serbia) | 28 |
@@ -549,6 +549,9 @@
 | <a id="us-mmm-individual-2026"></a>[US-MMM-INDIVIDUAL-2026](north-america.tex#L7923) | [全球补充](../additional-2026/README.md) |
 | <a id="us-mmm-wolverine-2026"></a>[US-MMM-WOLVERINE-2026](north-america.tex#L8009) | [全球补充](../additional-2026/README.md) |
 | <a id="us-mmm-tiebreak-2026"></a>[US-MMM-TIEBREAK-2026](north-america.tex#L8166) | [全球补充](../additional-2026/README.md) |
+| <a id="us-unco-34-round1-2025"></a>[US-UNCO-34-ROUND1-2025](north-america.tex#L8206) | [全球补充](../additional-2026/README.md) |
+| <a id="us-unco-34-final-2026"></a>[US-UNCO-34-FINAL-2026](north-america.tex#L8287) | [全球补充](../additional-2026/README.md) |
+| <a id="us-unco-35-round1-2026"></a>[US-UNCO-35-ROUND1-2026](north-america.tex#L8403) | [全球补充](../additional-2026/README.md) |
 
 <a id="northern-europe"></a>
 
