@@ -13,17 +13,17 @@
 | [中欧](#central-europe) | 58 |
 | [克罗地亚](#croatia) | 32 |
 | [东亚与东南亚](#east-southeast-asia) | 13 |
-| [东欧](#eastern-europe) | 53 |
+| [东欧](#eastern-europe) | 64 |
 | [法国](#france) | 22 |
 | [国际奥赛与跨国赛](#global) | 21 |
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲](#latin-america) | 16 |
-| [中东与非洲](#middle-east-africa) | 7 |
+| [中东与非洲](#middle-east-africa) | 10 |
 | [美国与加拿大](#north-america) | 26 |
 | [北欧](#northern-europe) | 11 |
 | [俄罗斯](#russia) | 40 |
 | [塞尔维亚](#serbia) | 28 |
-| [南亚、中亚与大洋洲](#south-central-asia-oceania) | 18 |
+| [南亚、中亚与大洋洲](#south-central-asia-oceania) | 20 |
 | [东南欧](#southeast-europe) | 55 |
 | [英国与爱尔兰](#uk-ireland) | 10 |
 
@@ -323,6 +323,17 @@
 | <a id="ua-kyiv-district-g9-2026"></a>[UA-KYIV-DISTRICT-G9-2026](eastern-europe.tex#L2167) | [全球补充](../additional-2026/README.md) |
 | <a id="ua-kyiv-district-g10-2026"></a>[UA-KYIV-DISTRICT-G10-2026](eastern-europe.tex#L2227) | [全球补充](../additional-2026/README.md) |
 | <a id="ua-kyiv-district-g11-2026"></a>[UA-KYIV-DISTRICT-G11-2026](eastern-europe.tex#L2295) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-onm-iasi-local-g8-2026"></a>[RO-ONM-IASI-LOCAL-G8-2026](eastern-europe.tex#L2380) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-onm-iasi-local-g9-2026"></a>[RO-ONM-IASI-LOCAL-G9-2026](eastern-europe.tex#L2441) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-onm-iasi-local-g10-2026"></a>[RO-ONM-IASI-LOCAL-G10-2026](eastern-europe.tex#L2506) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-onm-iasi-local-g11-2026"></a>[RO-ONM-IASI-LOCAL-G11-2026](eastern-europe.tex#L2562) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-onm-iasi-local-g12-2026"></a>[RO-ONM-IASI-LOCAL-G12-2026](eastern-europe.tex#L2627) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-haimovici28-iasi-local-h2-g9-2026"></a>[RO-HAIMOVICI28-IASI-LOCAL-H2-G9-2026](eastern-europe.tex#L2695) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-haimovici28-iasi-local-h2-g10-2026"></a>[RO-HAIMOVICI28-IASI-LOCAL-H2-G10-2026](eastern-europe.tex#L2760) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-haimovici28-iasi-local-h2-g11-2026"></a>[RO-HAIMOVICI28-IASI-LOCAL-H2-G11-2026](eastern-europe.tex#L2824) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-haimovici28-iasi-local-h2-g12-2026"></a>[RO-HAIMOVICI28-IASI-LOCAL-H2-G12-2026](eastern-europe.tex#L2904) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-onm-county-g8-2026"></a>[RO-ONM-COUNTY-G8-2026](eastern-europe.tex#L2969) | [全球补充](../additional-2026/README.md) |
+| <a id="ro-onm-final-g8-2026"></a>[RO-ONM-FINAL-G8-2026](eastern-europe.tex#L3027) | [全球补充](../additional-2026/README.md) |
 
 <a id="france"></a>
 
@@ -443,6 +454,9 @@
 | <a id="za-uct-g10-2026"></a>[ZA-UCT-G10-2026](middle-east-africa.tex#L647) | [G20](../g20-2026/README.md) |
 | <a id="za-uct-g11-2026"></a>[ZA-UCT-G11-2026](middle-east-africa.tex#L945) | [G20](../g20-2026/README.md) |
 | <a id="za-uct-g12-2026"></a>[ZA-UCT-G12-2026](middle-east-africa.tex#L1255) | [G20](../g20-2026/README.md) |
+| <a id="ir-igo13-e-2026"></a>[IR-IGO13-E-2026](middle-east-africa.tex#L1510) | [全球补充](../additional-2026/README.md) |
+| <a id="ir-igo13-i-2026"></a>[IR-IGO13-I-2026](middle-east-africa.tex#L1590) | [全球补充](../additional-2026/README.md) |
+| <a id="ir-igo13-a-2026"></a>[IR-IGO13-A-2026](middle-east-africa.tex#L1632) | [全球补充](../additional-2026/README.md) |
 
 <a id="north-america"></a>
 
@@ -601,6 +615,8 @@
 | <a id="mn-mmo62-school-g9-10-2026"></a>[MN-MMO62-SCHOOL-G9-10-2026](south-central-asia-oceania.tex#L988) | [全球补充](../additional-2026/README.md) |
 | <a id="mn-mmo63-school-g11-12-2026"></a>[MN-MMO63-SCHOOL-G11-12-2026](south-central-asia-oceania.tex#L1058) | [全球补充](../additional-2026/README.md) |
 | <a id="mn-mmo63-school-g9-10-2026"></a>[MN-MMO63-SCHOOL-G9-10-2026](south-central-asia-oceania.tex#L1122) | [全球补充](../additional-2026/README.md) |
+| <a id="nz-nzmo-r1-2026"></a>[NZ-NZMO-R1-2026](south-central-asia-oceania.tex#L1196) | [全球补充](../additional-2026/README.md) |
+| <a id="nz-nzmo-r2-2026"></a>[NZ-NZMO-R2-2026](south-central-asia-oceania.tex#L1309) | [全球补充](../additional-2026/README.md) |
 
 <a id="southeast-europe"></a>
 

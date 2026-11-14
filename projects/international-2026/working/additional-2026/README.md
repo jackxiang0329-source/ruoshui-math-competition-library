@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 14 日，本目录收录 **430 份赛卷、2,277 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 14 日，本目录收录 **446 份赛卷、2,350 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -593,3 +593,27 @@
 | [乌克兰数学奥林匹克 · 第一阶段 · 基辅区级赛 · 9 年级](../collections/README.md#ua-kyiv-district-g9-2026) | 2026-10-17 | 7 | [官方题面与题解](https://osvita.cv.ua/wp-content/uploads/2026/10/Umovy-ta-rozvyazky-8-11-kl..pdf) | 9–1、9–2、9–3、9–4、9–5、9–4.1、9–5.1 |
 | [乌克兰数学奥林匹克 · 第一阶段 · 基辅区级赛 · 10 年级](../collections/README.md#ua-kyiv-district-g10-2026) | 2026-10-17 | 7 | [官方题面与题解](https://osvita.cv.ua/wp-content/uploads/2026/10/Umovy-ta-rozvyazky-8-11-kl..pdf) | 10–1、10–2、10–3、10–4、10–5、10–4.1、10–5.1 |
 | [乌克兰数学奥林匹克 · 第一阶段 · 基辅区级赛 · 11 年级](../collections/README.md#ua-kyiv-district-g11-2026) | 2026-10-17 | 7 | [官方题面与题解](https://osvita.cv.ua/wp-content/uploads/2026/10/Umovy-ta-rozvyazky-8-11-kl..pdf) | 11–1、11–2、11–3、11–4、11–5、11–4.1、11–5.1 |
+
+
+## 2026 年 11 月 14 日续录 · 新西兰奥赛、罗马尼亚地方及全国赛与伊朗几何奥赛
+
+新增 16 份赛卷、73 个原卷题位，附 63 道中文解答。新西兰奥赛两轮完整收录。罗马尼亚雅西地区按两项赛事及年级收录，并补齐全国数学奥赛县级赛和全国决赛的八年级卷。伊朗几何奥赛收录葡语发布稿中的初、中、高三组。[逐卷质检与勘误](../../qa/batches-2026-11-14.md#batch-2026-11-14-new-zealand-romania-iran-geometry)
+
+| 赛卷 | 考试或提交日期 | 题位 | 题面与评分资料 | 中文解答题号 |
+|---|---|---:|---|---|
+| [2026 年新西兰数学奥林匹克 · 第一轮 · 居家赛](../collections/README.md#nz-nzmo-r1-2026) | 2026-07-22（截止） | 9 | [委员会原卷](https://www.mathsolympiad.org.nz/competitions/nzmo/files/problems.php?round=1&year=2026) · [委员会题解](https://www.mathsolympiad.org.nz/competitions/nzmo/files/problems.php?round=1&year=2026&type=solutions) | 1、2、3、4、5、6、7、8、9 |
+| [2026 年新西兰数学奥林匹克 · 第二轮 · 现场赛](../collections/README.md#nz-nzmo-r2-2026) | 2026-09-11 | 5 | [委员会原卷](https://www.mathsolympiad.org.nz/competitions/nzmo/files/problems.php?round=2&year=2026) · [委员会题解](https://www.mathsolympiad.org.nz/competitions/nzmo/files/problems.php?round=2&year=2026&type=solutions) | 1、2、3、4、5 |
+| [罗马尼亚全国数学奥林匹克 · 雅西地方赛 · 8 年级](../collections/README.md#ro-onm-iasi-local-g8-2026) | 2026-01-30 | 4 | [雅西官方原卷](https://colegiulnationaliasi.ro/wp-content/uploads/2026/02/subiecte-clasa-8-onm-locala-2026.pdf) · [官方评分标准](https://colegiulnationaliasi.ro/wp-content/uploads/2026/02/barem-clasa-8-onm-locala-2026.pdf) | 1、2、3、4 |
+| [罗马尼亚全国数学奥林匹克 · 雅西地方赛 · 9 年级](../collections/README.md#ro-onm-iasi-local-g9-2026) | 2026-01-30 | 4 | [雅西官方原卷](https://colegiulnationaliasi.ro/wp-content/uploads/2026/02/subiecte-clasa-9-onm-locala-2026.pdf) · [官方评分标准](https://colegiulnationaliasi.ro/wp-content/uploads/2026/02/barem-clasa-9-onm-locala-2026.pdf) | 1、2、3、4 |
+| [罗马尼亚全国数学奥林匹克 · 雅西地方赛 · 10 年级](../collections/README.md#ro-onm-iasi-local-g10-2026) | 2026-01-30 | 4 | [雅西官方原卷](https://colegiulnationaliasi.ro/wp-content/uploads/2026/02/subiecte-clasa-10-onm-locala-2026.pdf) · [官方评分标准](https://colegiulnationaliasi.ro/wp-content/uploads/2026/02/barem-clasa-10-onm-locala-2026.pdf) | 1、2、3、4 |
+| [罗马尼亚全国数学奥林匹克 · 雅西地方赛 · 11 年级](../collections/README.md#ro-onm-iasi-local-g11-2026) | 2026-01-30 | 4 | [雅西官方原卷](https://colegiulnationaliasi.ro/wp-content/uploads/2026/02/subiecte-clasa-11-onm-locala-2026.pdf) · [官方评分标准](https://colegiulnationaliasi.ro/wp-content/uploads/2026/02/barem-clasa-11-onm-locala-2026.pdf) | 1、2、3、4 |
+| [罗马尼亚全国数学奥林匹克 · 雅西地方赛 · 12 年级](../collections/README.md#ro-onm-iasi-local-g12-2026) | 2026-01 | 4 | [雅西官方原卷](https://colegiulnationaliasi.ro/wp-content/uploads/2026/02/subiecte-clasa-12-onm-locala-2026.pdf) · [官方评分标准](https://colegiulnationaliasi.ro/wp-content/uploads/2026/02/barem-clasa-12-onm-locala-2026.pdf) | 1、2、3、4 |
+| [第 28 届阿道夫·海莫维奇应用数学竞赛 · 雅西地方赛 · H2 自然科学组 · 9 年级](../collections/README.md#ro-haimovici28-iasi-local-h2-g9-2026) | 2026-01-30 | 4 | [雅西官方原卷](https://colegiulnationaliasi.ro/wp-content/uploads/2026/02/subiect-clasa-9-onm-haimovici-locala-2026.pdf) · [官方评分标准](https://colegiulnationaliasi.ro/wp-content/uploads/2026/02/bareme-clasa-9-onm-haimovici-locala-2026.pdf) | 1、2、3、4 |
+| [第 28 届阿道夫·海莫维奇应用数学竞赛 · 雅西地方赛 · H2 自然科学组 · 10 年级](../collections/README.md#ro-haimovici28-iasi-local-h2-g10-2026) | 2026-01-30 | 4 | [雅西官方原卷](https://colegiulnationaliasi.ro/wp-content/uploads/2026/02/subiect-clasa-10-onm-haimovici-locala-2026.pdf) · [官方评分标准](https://colegiulnationaliasi.ro/wp-content/uploads/2026/02/bareme-clasa-10-onm-haimovici-locala-2026.pdf) | 1、2、3、4 |
+| [第 28 届阿道夫·海莫维奇应用数学竞赛 · 雅西地方赛 · H2 自然科学组 · 11 年级](../collections/README.md#ro-haimovici28-iasi-local-h2-g11-2026) | 2026-01-30 | 4 | [雅西官方原卷](https://colegiulnationaliasi.ro/wp-content/uploads/2026/02/subiect-clasa-11-onm-haimovici-locala-2026.pdf) · [官方评分标准](https://colegiulnationaliasi.ro/wp-content/uploads/2026/02/bareme-clasa-11-onm-haimovici-locala-2026.pdf) | 1、2、3、4 |
+| [第 28 届阿道夫·海莫维奇应用数学竞赛 · 雅西地方赛 · H2 自然科学组 · 12 年级](../collections/README.md#ro-haimovici28-iasi-local-h2-g12-2026) | 2026-01-30 | 4 | [雅西官方原卷](https://colegiulnationaliasi.ro/wp-content/uploads/2026/02/subiect-clasa-12-onm-haimovici-locala-2026.pdf) · [官方评分标准](https://colegiulnationaliasi.ro/wp-content/uploads/2026/02/bareme-clasa-12-onm-haimovici-locala-2026.pdf) | 1、2、3、4 |
+| [罗马尼亚全国数学奥林匹克 · 县级赛／布加勒斯特分区赛 · 8 年级](../collections/README.md#ro-onm-county-g8-2026) | 2026-03-07 | 4 | [官方原卷](https://colegiulnegruzzi.ro/_multimedia/_uploads2026/olimpiadaMatematica/subiecteOJM/Cl_8_a_subiecte_OJM_2026_RO.pdf) · [官方题解](https://colegiulnegruzzi.ro/_multimedia/_uploads2026/olimpiadaMatematica/baremeOJM/Cl_8_a_solutii_bareme_OJM_2026.pdf) | 1、2、3 |
+| [第 76 届罗马尼亚全国数学奥林匹克 · 全国决赛 · 8 年级](../collections/README.md#ro-onm-final-g8-2026) | 2026-03-31 | 4 | [数学学会题面及评分稿](https://ssmr.ro/files/onm2026/faza_nationala/08_solutii_bareme_ONM_2026.pdf) | 1、2、3、4 |
+| [第 13 届伊朗几何奥林匹克 · 初级组](../collections/README.md#ir-igo13-e-2026) | 2026-10-16 | 5 | [巴西国家数学奥赛机构发布的葡语原卷](https://www.obm.org.br/content/uploads/2026/11/Prova_IGO_2026.pdf) | 1、2、3、4 |
+| [第 13 届伊朗几何奥林匹克 · 中级组](../collections/README.md#ir-igo13-i-2026) | 2026-10-16 | 5 | [巴西国家数学奥赛机构发布的葡语原卷](https://www.obm.org.br/content/uploads/2026/11/Prova_IGO_2026.pdf) | 4 |
+| [第 13 届伊朗几何奥林匹克 · 高级组](../collections/README.md#ir-igo13-a-2026) | 2026-10-16 | 5 | [巴西国家数学奥赛机构发布的葡语原卷](https://www.obm.org.br/content/uploads/2026/11/Prova_IGO_2026.pdf) | 1 |
