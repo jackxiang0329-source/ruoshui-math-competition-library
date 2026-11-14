@@ -19,11 +19,11 @@
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲](#latin-america) | 21 |
 | [中东与非洲](#middle-east-africa) | 10 |
-| [美国与加拿大](#north-america) | 72 |
+| [美国与加拿大](#north-america) | 76 |
 | [北欧](#northern-europe) | 11 |
 | [俄罗斯](#russia) | 42 |
 | [塞尔维亚](#serbia) | 28 |
-| [南亚、中亚与大洋洲](#south-central-asia-oceania) | 20 |
+| [南亚、中亚与大洋洲](#south-central-asia-oceania) | 21 |
 | [东南欧](#southeast-europe) | 55 |
 | [英国与爱尔兰](#uk-ireland) | 10 |
 
@@ -272,8 +272,8 @@
 | <a id="jp-jgmo1-final-2026"></a>[JP-JGMO1-FINAL-2026](east-southeast-asia.tex#L899) | [全球补充](../additional-2026/README.md) |
 | <a id="jp-hokkaido-44-2026"></a>[JP-HOKKAIDO-44-2026](east-southeast-asia.tex#L946) | [全球补充](../additional-2026/README.md) |
 | <a id="jp-pilame-prelim-2026"></a>[JP-PILAME-PRELIM-2026](east-southeast-asia.tex#L1053) | [全球补充](../additional-2026/README.md) |
-| <a id="jp-pilame-final-part1-2026"></a>[JP-PILAME-FINAL-PART1-2026](east-southeast-asia.tex#L1208) | [全球补充](../additional-2026/README.md) |
-| <a id="jp-pilame-final-part2-2026"></a>[JP-PILAME-FINAL-PART2-2026](east-southeast-asia.tex#L1278) | [全球补充](../additional-2026/README.md) |
+| <a id="jp-pilame-final-part1-2026"></a>[JP-PILAME-FINAL-PART1-2026](east-southeast-asia.tex#L1212) | [全球补充](../additional-2026/README.md) |
+| <a id="jp-pilame-final-part2-2026"></a>[JP-PILAME-FINAL-PART2-2026](east-southeast-asia.tex#L1294) | [全球补充](../additional-2026/README.md) |
 
 <a id="eastern-europe"></a>
 
@@ -557,6 +557,10 @@
 | <a id="us-unco-34-final-2026"></a>[US-UNCO-34-FINAL-2026](north-america.tex#L8287) | [全球补充](../additional-2026/README.md) |
 | <a id="us-unco-35-round1-2026"></a>[US-UNCO-35-ROUND1-2026](north-america.tex#L8403) | [全球补充](../additional-2026/README.md) |
 | <a id="us-ithaca-math-exploration-team-2026"></a>[US-ITHACA-MATH-EXPLORATION-TEAM-2026](north-america.tex#L8496) | [全球补充](../additional-2026/README.md) |
+| <a id="us-flsam-pumac-tryout-algebra-2026"></a>[US-FLSAM-PUMAC-TRYOUT-ALGEBRA-2026](north-america.tex#L8613) | [全球补充](../additional-2026/README.md) |
+| <a id="us-flsam-pumac-tryout-geometry-2026"></a>[US-FLSAM-PUMAC-TRYOUT-GEOMETRY-2026](north-america.tex#L8647) | [全球补充](../additional-2026/README.md) |
+| <a id="us-flsam-pumac-tryout-combinatorics-2026"></a>[US-FLSAM-PUMAC-TRYOUT-COMBINATORICS-2026](north-america.tex#L8702) | [全球补充](../additional-2026/README.md) |
+| <a id="us-flsam-pumac-tryout-number-theory-2026"></a>[US-FLSAM-PUMAC-TRYOUT-NUMBER-THEORY-2026](north-america.tex#L8761) | [全球补充](../additional-2026/README.md) |
 
 <a id="northern-europe"></a>
 
@@ -686,6 +690,7 @@
 | <a id="mn-mmo63-school-g9-10-2026"></a>[MN-MMO63-SCHOOL-G9-10-2026](south-central-asia-oceania.tex#L1122) | [全球补充](../additional-2026/README.md) |
 | <a id="nz-nzmo-r1-2026"></a>[NZ-NZMO-R1-2026](south-central-asia-oceania.tex#L1196) | [全球补充](../additional-2026/README.md) |
 | <a id="nz-nzmo-r2-2026"></a>[NZ-NZMO-R2-2026](south-central-asia-oceania.tex#L1309) | [全球补充](../additional-2026/README.md) |
+| <a id="nz-nzamt-senior-2026"></a>[NZ-NZAMT-SENIOR-2026](south-central-asia-oceania.tex#L1370) | [全球补充](../additional-2026/README.md) |
 
 <a id="southeast-europe"></a>
 

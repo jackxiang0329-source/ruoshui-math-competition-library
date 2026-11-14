@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 15 日，本目录收录 **515 份赛卷、3,197 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 15 日，本目录收录 **520 份赛卷、3,231 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -782,3 +782,18 @@
 | [日本 PILAME 高中校际数学杯 · 预选赛](../collections/README.md#jp-pilame-prelim-2026) | 2026-06-21 | 24 | [主办方原卷](https://pilame.jp/26yo_problem.pdf) | 1、2、3、4、5、6、7、8、9、10、11、12、13、15、16、17、18、19、21、24 |
 | [日本 PILAME 高中校际数学杯 · 决赛第一场](../collections/README.md#jp-pilame-final-part1-2026) | 2026-08-10 | 8 | [主办方原卷](https://pilame.jp/problem-2026ke1.pdf) | 1、8 |
 | [日本 PILAME 高中校际数学杯 · 决赛第二场](../collections/README.md#jp-pilame-final-part2-2026) | 2026-08-11 | 10 | [主办方原卷](https://pilame.jp/problem-2026ke2.pdf) | 1、2、3、4、9 |
+
+
+## 2026 年 11 月 15 日续录 · 新西兰 NZAMT 高中赛与佛罗里达 FLSAM 选拔赛
+
+本批新增 5 卷、34 个原卷题位，均附中文解答。新西兰试卷由个人与团队共用，按一份原卷计数。FLSAM 官网下载页把四卷合列为 PUMaC & BMT Tryout，原卷封面均题为 PUMaC Tryout。PILAME 三卷另补 6 题解答。[逐卷质检](../../qa/batches-2026-11-15.md#batch-2026-11-15-nzamt-flsam-pilame)
+
+| 赛卷 | 考试日期 | 题位 | 主办方材料 | 中文解答 |
+|---|---|---:|---|---|
+| [新西兰 NZAMT 高中数学竞赛](../collections/README.md#nz-nzamt-senior-2026) | 2026-07-28 | 18 | [原卷](https://drive.google.com/file/d/1auK9sBcxB6i3tlGWKY3EY0qVwGXrKPKN/view) · [题解](https://drive.google.com/file/d/1zoPmeLM7vJuHm2SiBl3H3XB9tCc33_WA/view) | 全 18 题 |
+| [佛罗里达 FLSAM 选拔赛 · 代数卷](../collections/README.md#us-flsam-pumac-tryout-algebra-2026) | 2026-10-10 至 11 | 4 | [原卷](https://flsam.org/downloads/2026-2027/pumac-and-bmt-tryout-algebra.pdf) · [题解](https://flsam.org/downloads/2026-2027/pumac-and-bmt-tryout-solutions.pdf) | 全 4 题 |
+| [佛罗里达 FLSAM 选拔赛 · 几何卷](../collections/README.md#us-flsam-pumac-tryout-geometry-2026) | 2026-10-10 至 11 | 4 | [原卷](https://flsam.org/downloads/2026-2027/pumac-and-bmt-tryout-geometry.pdf) · [题解](https://flsam.org/downloads/2026-2027/pumac-and-bmt-tryout-solutions.pdf) | 全 4 题 |
+| [佛罗里达 FLSAM 选拔赛 · 组合卷](../collections/README.md#us-flsam-pumac-tryout-combinatorics-2026) | 2026-10-10 至 11 | 4 | [原卷](https://flsam.org/downloads/2026-2027/pumac-and-bmt-tryout-combinatorics.pdf) · [题解](https://flsam.org/downloads/2026-2027/pumac-and-bmt-tryout-solutions.pdf) | 全 4 题 |
+| [佛罗里达 FLSAM 选拔赛 · 数论卷](../collections/README.md#us-flsam-pumac-tryout-number-theory-2026) | 2026-10-10 至 11 | 4 | [原卷](https://flsam.org/downloads/2026-2027/pumac-and-bmt-tryout-number-theory.pdf) · [题解](https://flsam.org/downloads/2026-2027/pumac-and-bmt-tryout-solutions.pdf) | 全 4 题 |
+
+PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二场 8/10，合计 33/42 题。

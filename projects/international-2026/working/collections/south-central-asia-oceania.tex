@@ -1366,3 +1366,131 @@ t^4+(t-2)^2-\tfrac74=(t^2-\tfrac12)^2+2(t-1)^2>0,
 记 $T_n=\sum_{i=1}^n a_i^2$，维持 $-T_n$ 为模 $p_{n+1}$ 的平方剩余。$T_0=0$ 满足条件。已选到 $n$ 时，取 $r^2\equiv-T_n\pmod{p_{n+1}}$，并取 $u,v$ 使 $u^2+v^2\equiv-T_n\pmod{p_{n+2}}$。由中国剩余定理可选正整数 $a_{n+1}$，模 $p_{n+1}$ 同余于 $r$，模 $p_{n+2}$ 同余于 $u$。这样 $p_{n+1}\mid T_{n+1}$，且 $-T_{n+1}\equiv v^2\pmod{p_{n+2}}$。归纳即得。
 
 \end{document}
+% === NZ-NZAMT-SENIOR-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm,top=19mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\smallskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 新西兰 NZAMT 高中数学竞赛}\par\smallskip
+2026-07-28，90 分钟，满分 50 分
+\end{center}
+\href{https://drive.google.com/file/d/1auK9sBcxB6i3tlGWKY3EY0qVwGXrKPKN/view}{主办方原卷}\quad \href{https://drive.google.com/file/d/1zoPmeLM7vJuHm2SiBl3H3XB9tCc33_WA/view}{主办方题解 v2}\quad \href{https://www.nzamt.org.nz/nzamt-senior-mathematics-competition}{主办方档案}
+\section*{题面}
+\q{1}{1} 比较 $99!$ 与 $50^{99}$ 的大小，并说明理由。（2 分）
+\q{2}{1} 求满足 $(n+1)!=n!+120n$ 的 $n$。（2 分）
+\q{3}{2} 化简 $\sqrt[n]{\dfrac{-12}{4^{n+1}-2^{2n+4}}}$，并说明 $n$ 的限制。（4 分）
+\q{4}{2} 解方程 $2^t=t^{32}$。（3 分）
+\q{5}{2} $J$ 在四边形 $ABCD$ 内。$E,F,G,H$ 依次为 $AD,DC,CB,BA$ 的中点。以四个顶点为角的四块区域面积如图，求 $x$。（3 分）
+\begin{center}
+\begin{tikzpicture}[scale=.7]
+\coordinate(A) at (0,0);\coordinate(B) at (5,0);\coordinate(C) at (4.2,3.15);\coordinate(D) at (.9,3.6);
+\coordinate(J) at (1.8,2.2);\coordinate(E) at ($(A)!.5!(D)$);\coordinate(F) at ($(D)!.5!(C)$);\coordinate(G) at ($(C)!.5!(B)$);\coordinate(H) at ($(B)!.5!(A)$);
+\fill[blue!15] (A)--(E)--(J)--(H)--cycle;\fill[green!18] (B)--(H)--(J)--(G)--cycle;\fill[yellow!25] (C)--(G)--(J)--(F)--cycle;\fill[magenta!14] (D)--(F)--(J)--(E)--cycle;
+\draw (A)--(B)--(C)--(D)--cycle (E)--(J)--(G) (F)--(J)--(H);
+\foreach \p/\where in {A/below left,B/below right,C/above right,D/above left,E/left,F/above,G/right,H/below,J/above left} {\fill (\p) circle (1.45pt) node[\where] {$\p$};}
+\node at (1.2,.86) {$19\frac14$};\node at (3.5,.84) {$23.5$};\node at (3.3,2.37) {$14.5$};\node at (1.35,2.85) {$x$};
+\end{tikzpicture}
+\end{center}
+面积单位为平方厘米。
+\q{6}{2} $50$ 人中有 $30$ 人喜欢数学、$25$ 人喜欢科学，另有 $10$ 人两科都不喜欢。求两科都喜欢的人数。（2 分）
+\q{7}{3} 从 $1$ 至 $30$ 的素数中随机选两个不同的数，求它们的和也是素数的概率。（2 分）
+\q{8}{3} 玻璃容器呈正四棱锥形，正方形底面边长 $10\,\mathrm m$，高 $12\,\mathrm m$，尖端朝上。从尖端注水，水深达到容器高度的一半时，求水体积占总容积的百分比。（2 分）
+\Needspace{12\baselineskip}
+\q{9}{3} 把一副面积为 $400\,\mathrm{cm}^2$ 的正方形七巧板拼成下图的海豹，求其周长。（3 分）
+\begin{center}
+\begin{tikzpicture}[scale=.65,line join=round,x={({sqrt(3)/2},-.5)},y={(.5,{sqrt(3)/2})}]
+\coordinate (G) at (0,0);\coordinate(J) at (2,0);\coordinate(C) at (0,2);
+\coordinate (F) at (0,1);\coordinate(E) at (-1,1);\coordinate(D) at (-1,2);
+\coordinate(A) at (-2,2);\coordinate(B) at (-1,3);\coordinate(H) at (0,-1);\coordinate(I) at (-1,0);
+\coordinate(K) at ({2-sqrt(2)},{sqrt(2)});\coordinate(L) at ({2+sqrt(2)},{sqrt(2)});
+\coordinate(M) at ({1+sqrt(2)},{sqrt(2)});\coordinate(N) at ({2+sqrt(2)},{1+sqrt(2)});
+\filldraw[fill=magenta!25] (A)--(B)--(C)--cycle;
+\filldraw[fill=green!28] (D)--(C)--(F)--(E)--cycle;
+\filldraw[fill=red!30] (E)--(F)--(G)--cycle;
+\filldraw[fill=yellow!45] (E)--(I)--(H)--(G)--cycle;
+\filldraw[fill=orange!45] (C)--(G)--(J)--cycle;
+\filldraw[fill=cyan!35] (J)--(K)--(L)--cycle;
+\filldraw[fill=violet!28] (M)--(L)--(N)--cycle;
+\begin{scope}[x={(1,0)},y={(0,1)},shift={(6cm,-1cm)}]
+\filldraw[fill=orange!45] (0,4)--(4,4)--(2,2)--cycle;
+\filldraw[fill=cyan!35] (4,4)--(4,0)--(2,2)--cycle;
+\filldraw[fill=violet!28] (0,4)--(1,3)--(0,2)--cycle;
+\filldraw[fill=green!28] (0,2)--(1,3)--(2,2)--(1,1)--cycle;
+\filldraw[fill=magenta!25] (0,2)--(0,0)--(2,0)--cycle;
+\filldraw[fill=red!30] (1,1)--(2,2)--(3,1)--cycle;
+\filldraw[fill=yellow!45] (1,1)--(3,1)--(4,0)--(2,0)--cycle;
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\q{10}{3} 求 $|x-3|+|x+2|=7$ 的所有实数解。（3 分）
+\q{11}{4} 数列满足 $a_1=2$、$a_{n+1}=1/(1-a_n)$。求 $a_{100}$。（2 分）
+\Needspace{9\baselineskip}
+\q{12}{4} 如图，三个依次外切的圆半径均为 $2\,\mathrm{cm}$，圆心依次为 $B,C,D$。$A$ 是第一个圆与直线 $BD$ 在最左侧的交点。过 $A$ 的直线在 $E$ 点与第三个圆相切，与中间圆交于 $J,K$。求 $JK$。（3 分）
+\begin{center}
+\begin{tikzpicture}[scale=.6]
+\draw[dashed] (-.3,0)--(6.6,0);
+\foreach \x/\n in {1/B,3/C,5/D}{\draw (\x,0) circle (1);\fill (\x,0) circle (1.6pt) node[below] {$\n$};}
+\draw (-.35,{-.35/sqrt(24)})--(6.6,{6.6/sqrt(24)});
+\coordinate(J) at ({(72-8*sqrt(6))/25},{(72-8*sqrt(6))/(25*sqrt(24))});
+\coordinate(K) at ({(72+8*sqrt(6))/25},{(72+8*sqrt(6))/(25*sqrt(24))});
+\coordinate(E) at (4.8,{4.8/sqrt(24)});\coordinate(A) at (0,0);
+\foreach \n in {A,J,K,E}{\fill (\n) circle (1.6pt) node[above] {$\n$};}
+\end{tikzpicture}
+\end{center}
+\Needspace{11\baselineskip}
+\q{13}{4} 下图的正方形被分成五个等面积矩形。已知图示矩形的高度为 $3\,\mathrm{cm}$，求整个正方形面积。（3 分）
+\begin{center}
+\begin{tikzpicture}[scale=.75]
+\filldraw[fill=red!20] (3.2,0) rectangle(4,4);\filldraw[fill=magenta!20] (0,3) rectangle(3.2,4);
+\filldraw[fill=orange!25] (0,0) rectangle(1.0667,3);\filldraw[fill=cyan!20] (1.0667,0) rectangle(3.2,1.5);\filldraw[fill=green!20] (1.0667,1.5) rectangle(3.2,3);
+\draw[<->] (-.22,3)--node[left] {$3\,\mathrm{cm}$} (-.22,4);
+\end{tikzpicture}
+\end{center}
+\q{14}{5} 半径待定的球内切于棱长 $a$ 的正四面体。证明正四面体的（a）表面积是 $\sqrt3a^2$，（b）体积是 $a^3/(6\sqrt2)$，以及（c）内切球体积是 $\sqrt6\pi a^3/216$。（5 分）
+\q{15}{5} 在直角三角形 $ABC$ 中，$\angle A=90^\circ$，另外两角为 $30^\circ,60^\circ$。从 $A$ 到斜边 $BC$ 的高 $AE$ 与中线 $CD$ 相交，将 $AE$ 分为长度为 $x<y$ 的两段。原卷图示 $AB$ 为较短直角边。求 $x/(x+y)$。（4 分）
+\begin{center}
+\begin{tikzpicture}[scale=.65]
+\coordinate(A) at (0,0);\coordinate(B) at (0,2);\coordinate(C) at ({2*sqrt(3)},0);\coordinate(D) at (0,1);\coordinate(E) at ($(B)!.25!(C)$);\coordinate(G) at ($(A)!4/7!(E)$);
+\draw (A)--(B)--(C)--cycle;\draw[dashed] (A)--(E) (C)--(D);
+\foreach \p/\where in {A/below left,B/above left,C/right,D/left,E/above,G/right} {\fill (\p) circle (1.4pt) node[\where] {$\p$};}
+\end{tikzpicture}
+\end{center}
+\q{16}{5} 求 $100!$ 末尾连续零的个数。（2 分）
+\q{17}{6} 平面挡风玻璃上，长 $1\,\mathrm m$ 的雨刷臂 $AB$ 绕点 $A$ 摆动，转角总计 $60^\circ$，并关于过 $A$ 的竖直线对称。长 $1.16\,\mathrm m$ 的刷片 $CD$ 以其中点接在 $B$，运动中始终竖直。求刷过的面积。（2 分）
+\q{18}{6} 标准 $8\times8$ 棋盘中，沿格线能选出的非正方形长方形有多少个？（3 分）
+
+\clearpage
+\section*{中文解答}
+\sol{1} $j(100-j)=2500-(j-50)^2<2500$ 对 $1\le j\le49$ 成立。把 $99!$ 中的 $49$ 对因子这样配对，再保留中央的 $50$，得 $99!<50^{99}$。
+\sol{2} 化为 $n(n!-120)=0$。按阶乘的非负整数定义域，解为 $\boxed{0,5}$，其中 $0!=1$。
+\sol{3} 分母为 $-12\cdot4^n$，根号下为 $4^{-n}>0$。按实指数定义，$n\ne0$ 时结果为 $\boxed{1/4}$。若采用只允许正整数根指数的约定，则相应要求 $n\in\mathbb Z_{>0}$。
+\sol{4} $t=0$ 不满足。令 $k=\log2/32$。当 $t<0$，设 $u=-t>0$，方程为 $\log u+ku=0$，左端严格递增且遍历实数，唯一根给出 $t\approx-0.97902$。当 $t>0$，方程为 $\log t-kt=0$。左端先严格递增后严格递减，且在 $t=1$ 为负、$t=2$ 为正并在无穷远趋于负无穷，恰两根。其中较小者约为 $1.02239$，较大者为精确值 $256$，因为 $256^{32}=2^{256}$。
+\sol{5} 连接 $J$ 与四个顶点。每条边的中点把以这条边为底、$J$ 为顶点的三角形平分。故四个角区域的交错和相等，即 $x+23.5=19.25+14.5$，面积为 $\boxed{10.25\,\mathrm{cm}^2}$。
+\sol{6} 至少喜欢一科的有 $40$ 人。容斥给出 $30+25-40=\boxed{15}$ 人。
+\sol{7} 共有 $10$ 个候选素数。两个奇素数之和为大于 $2$ 的偶数，所以必须选 $2$。其搭档可能是 $3,5,11,17,29$，共五种，概率为 $\boxed{5/\binom{10}{2}=1/9}$。
+\sol{8} 水面以上的空棱锥与原棱锥相似，线性比为 $1/2$，体积比为 $1/8$。所求为 $\boxed{87.5\%}$。
+\sol{9} 正方形边长为 $20$。令 $r=10\sqrt2$，大三角形的直角边为 $r$，小三角形的直角边为 $r/2$，中三角形的直角边为 $10$。以 $w=r/2=5\sqrt2$ 为单位，七块的周长总和为 $20+10\sqrt2$。图中拼接的公共边段共七条，按图中颜色识别：粉与绿、绿与红、绿与橙、红与橙、蓝与紫各长 $1$，橙与蓝长 $2$，红与黄长 $\sqrt2$，总长 $7+\sqrt2$。每条共享线段被计两次，故周长为 $(6+8\sqrt2)w=\boxed{(80+30\sqrt2)\,\mathrm{cm}}\approx122.43\,\mathrm{cm}$。
+\sol{10} 区间 $[-2,3]$ 上左端恒为 $5$。在 $x<-2$ 时为 $1-2x$，得 $x=-3$。在 $x>3$ 时为 $2x-1$，得 $x=4$。两者均在各自区间内。
+\sol{11} 开头三项为 $2,-1,1/2$，第四项回到 $2$，因此以 $3$ 为周期，$a_{100}=\boxed2$。
+\sol{12} 到直线 $AE$ 的垂距沿 $AD$ 成比例，故 $C$ 的垂距为 $2\cdot AC/AD=6/5$。半弦长为 $\sqrt{2^2-(6/5)^2}=8/5$，故 $JK=\boxed{16/5\,\mathrm{cm}}$。
+\sol{13} 设大正方形边长为 $s$。右侧通高矩形的宽为 $s/5$，上方的矩形为 $3\times(4s/5)$。令其面积为 $s^2/5$，解得 $s=12$，面积 $\boxed{144\,\mathrm{cm}^2}$。
+\sol{14} 每面面积为 $\sqrt3a^2/4$，四面求和即得（a）。顶点到底面的垂足是底面中心，距底面顶点 $a/\sqrt3$，故高为 $a\sqrt{2/3}$，体积为 $a^3/(6\sqrt2)$。设内切球半径为 $r$，以球心为顶点把四面体分成四个棱锥，得 $V=rS/3$，故 $r=a\sqrt6/12$。代入 $4\pi r^3/3$ 得（c）。
+\sol{15} 取 $A=(0,0),B=(0,b),C=(c,0)$，$D=(0,b/2)$。将 $G=AE\cap CD$ 与 $E$ 都写成沿向量 $(b,c)$ 的正倍数，$BC$ 为 $x/c+y/b=1$，$CD$ 为 $x/c+2y/b=1$，所以 $AG/AE=(b^2+c^2)/(b^2+2c^2)$，所求是 $c^2/(b^2+2c^2)=\boxed{3/7}$。若只读文字并交换长短直角边，比例为 $1/5$，因此图示给出的方向条件已写入题面。
+\sol{16} 因子 $2$ 足够，零的个数为 $v_5(100!)=\lfloor100/5\rfloor+\lfloor100/25\rfloor=\boxed{24}$。
+\sol{17} 取 $A$ 为原点，刷片中点的横坐标遍历 $[-1/2,1/2]$。在每个横坐标处，刷痕的竖截面都是长度 $1.16$ 的单一线段。由截面面积公式，扫过面积为 $1\cdot1.16=\boxed{1.16\,\mathrm m^2}$。
+\sol{18} 四条边界线的选法给出 $\binom92^2$ 个长方形（含正方形）。边长为 $j$ 格的正方形有 $(9-j)^2$ 个，因此所求为 $1296-\sum_{j=1}^8j^2=\boxed{1092}$。
+
+\end{document}
