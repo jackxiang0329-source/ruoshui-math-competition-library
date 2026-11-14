@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 14 日，本目录收录 **379 份赛卷、1,995 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 14 日，本目录收录 **393 份赛卷、2,104 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -518,3 +518,25 @@
 | [第 62 届蒙古数学奥林匹克 · 全国决赛暨 IMO 第 2 次选拔 · F 组（11–12 年级）](../collections/README.md#mn-mmo62-final-g11-12-2026) | 2026-03-28 | 6 | [官方网页（按题号）](https://www.mmo.mn/olympiads/problems/219/) | 1 |
 | [第 63 届蒙古数学奥林匹克 · 校级赛 · 9-10 年级](../collections/README.md#mn-mmo63-school-g9-10-2026) | 2026-10-28 | 12 | [官方网页（按题号）](https://www.mmo.mn/olympiads/problems/281/) | 1、9，另附官方全卷答案 |
 | [第 63 届蒙古数学奥林匹克 · 校级赛 · 11-12 年级](../collections/README.md#mn-mmo63-school-g11-12-2026) | 2026-10-28 | 12 | [官方网页（按题号）](https://www.mmo.mn/olympiads/problems/282/) | 1、2，另附官方全卷答案 |
+
+
+## 2026 年 11 月 14 日续录 · 捷克、斯洛伐克、瑞典、丹麦与挪威
+
+本批净新增 14 份独立赛卷、109 个原卷题位，旧稿拆分和归档均为 0。居家轮按主办方正式公开的竞赛题册收入，所列日期为交卷截止日；跨年赛季的现场卷列实际赛日。共用题与不同版本的对应关系见[逐卷质检](../../qa/batches-2026-11-14.md#batch-2026-11-14-czech-slovak-nordic)。
+
+| 赛卷 | 实考日期或交卷截止日 | 题位 | 官方原卷 | 中文选题解答 |
+|---|---|---:|---|---|
+| [第 76 届捷克／斯洛伐克数学奥林匹克 · 2026--2027 学年 · A 组居家轮](../collections/README.md#cz-sk-mo76-home-a-2026) | 2026-12-01 | 6 | [捷克官方题面](https://www.matematickaolympiada.cz/media/4213354/abc76.pdf#page=1) · [斯洛伐克官方题面](https://www.skmo.sk/dokument.php?id=6302) · [官方解题提示](https://www.skmo.sk/dokument.php?id=6318) | 3 |
+| [第 76 届捷克／斯洛伐克数学奥林匹克 · 2026--2027 学年 · B 组居家轮](../collections/README.md#cz-sk-mo76-home-b-2026) | 2027-01-19 | 6 | [捷克官方题面](https://www.matematickaolympiada.cz/media/4213354/abc76.pdf#page=2) · [斯洛伐克官方题面](https://www.skmo.sk/dokument.php?id=6303) · [官方解题提示](https://www.skmo.sk/dokument.php?id=6318) | 1 |
+| [第 76 届捷克／斯洛伐克数学奥林匹克 · 2026--2027 学年 · C 组居家轮](../collections/README.md#cz-sk-mo76-home-c-2026) | 2027-01-19 | 6 | [捷克官方题面](https://www.matematickaolympiada.cz/media/4213354/abc76.pdf#page=3) · [斯洛伐克官方题面](https://www.skmo.sk/dokument.php?id=6304) · [官方解题提示](https://www.skmo.sk/dokument.php?id=6318) | 1、4 |
+| [第 76 届捷克数学奥林匹克 · 2026--2027 学年 · Z9 组居家轮](../collections/README.md#cz-mo76-home-z9-2026) | 11 月 13 日、次年 1 月 6 日 | 6 | [捷克官方题面](https://www.matematickaolympiada.cz/media/4238595/z76i-zadani.pdf#page=8) | 2、4 |
+| [第 76 届斯洛伐克数学奥林匹克 · 2026--2027 学年 · Z9 组居家轮](../collections/README.md#sk-mo76-home-z9-2026) | 11 月 13 日、12 月 11 日 | 6 | [斯洛伐克官方题面](https://www.skmo.sk/dokument.php?id=6305) · [官方提示](https://www.skmo.sk/dokument.php?id=6321) | 2、4 |
+| [第 75 届捷克／斯洛伐克数学奥林匹克 · 2025--2026 学年 · A 组居家轮](../collections/README.md#cz-sk-mo75-home-a-2026) | 2025-12-02 | 6 | [捷克官方题面](https://www.matematickaolympiada.cz/media/3906355/abc75.pdf#page=1) · [斯洛伐克官方题面](https://www.skmo.sk/dokument.php?id=5423) · [官方题解](https://www.skmo.sk/dokument.php?id=5825) | 4 |
+| [第 75 届捷克／斯洛伐克数学奥林匹克 · 2025--2026 学年 · B 组居家轮](../collections/README.md#cz-sk-mo75-home-b-2026) | 2026-01-20 | 6 | [捷克官方题面](https://www.matematickaolympiada.cz/media/3906355/abc75.pdf#page=2) · [斯洛伐克官方题面](https://www.skmo.sk/dokument.php?id=5424) · [官方题解](https://www.skmo.sk/dokument.php?id=5838) | 2、4 |
+| [第 75 届捷克／斯洛伐克数学奥林匹克 · 2025--2026 学年 · C 组居家轮](../collections/README.md#cz-sk-mo75-home-c-2026) | 2026-01-20 | 6 | [捷克官方题面](https://www.matematickaolympiada.cz/media/3906355/abc75.pdf#page=3) · [斯洛伐克官方题面](https://www.skmo.sk/dokument.php?id=5425) · [官方题解](https://www.skmo.sk/dokument.php?id=5839) | 3 |
+| [第 75 届捷克／斯洛伐克数学奥林匹克 · 2025--2026 学年 · A 组校级赛](../collections/README.md#cz-sk-mo75-school-a-2026) | 2025-12-09 | 3 | [捷克官方题面](https://www.matematickaolympiada.cz/media/4020359/a75ii.pdf#page=1) · [斯洛伐克官方题面](https://www.skmo.sk/dokument.php?id=5826) · [官方题解](https://www.skmo.sk/dokument.php?id=5828) | 1 |
+| [瑞典高中学校数学竞赛 · 2026--2027 赛季 · 资格赛 · 2026 年 9 月 29 日](../collections/README.md#se-smt-qual-2627-2026) | 2026-09-29 | 6 | [官方原卷](https://www.mattetavling.se/s/Kval_2627.pdf) · [官方题解](https://www.mattetavling.se/s/Kvalloesningar_2627_fig.pdf) | 1、2、3 |
+| [瑞典高中学校数学竞赛 · 2025--2026 赛季 · 资格赛 · 2025 年 9 月 30 日](../collections/README.md#se-smt-qual-2526-2026) | 2025-09-30 | 6 | [官方原卷](https://www.mattetavling.se/s/Kval_2526.pdf) · [官方题解](https://www.mattetavling.se/s/Kvalloesningar_2526.pdf) | 3 |
+| [瑞典高中学校数学竞赛 · 2025--2026 赛季 · 全国决赛 · 乌普萨拉 · 2025 年 11 月 22 日](../collections/README.md#se-smt-final-2526-2026) | 2025-11-22 | 6 | [官方原卷](https://www.mattetavling.se/s/Final_2526.pdf) · [官方题解](https://www.mattetavling.se/s/Finalloesningar_2526_fig.pdf) | 3 |
+| [挪威阿贝尔数学竞赛 · 2025--2026 赛季 · 第一轮 · 2025 年 11 月 6 日](../collections/README.md#no-abel-r1-2026) | 2025-11-06 | 20 | [官方英文题面](https://www.matematikksenteret.no/sites/default/files/images/Abelkonkurransen/Abelkonkurransen2526/Abel2025_1_en.pdf) · [官方挪威文题面](https://www.matematikksenteret.no/sites/default/files/images/Abelkonkurransen/Abelkonkurransen2526/Abel2025_1_nb.pdf) · [官方题解](https://www.matematikksenteret.no/sites/default/files/images/Abelkonkurransen/Abelkonkurransen2526/Abel2025_1l.pdf) | 14、19、20 |
+| [丹麦格奥尔格·莫尔数学竞赛 · 2026 届 · 第一轮 · 2025 年 11 月 25 日](../collections/README.md#dk-georg-mohr-r1-2026) | 2025-11-25 | 20 | [官方英文原卷](https://www.georgmohr.dk/mc/mc26pben.pdf) · [官方丹麦文原卷](https://www.georgmohr.dk/mc/mc26opg.pdf) · [官方答案](https://www.georgmohr.dk/mc/mc26svar.pdf) | 10、14、18、20 |

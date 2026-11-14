@@ -10,7 +10,7 @@
 | [波罗的海三国](#baltics) | 26 |
 | [比荷卢](#benelux) | 12 |
 | [保加利亚](#bulgaria) | 25 |
-| [中欧](#central-europe) | 30 |
+| [中欧](#central-europe) | 39 |
 | [克罗地亚](#croatia) | 32 |
 | [东亚与东南亚](#east-southeast-asia) | 13 |
 | [东欧](#eastern-europe) | 37 |
@@ -20,7 +20,7 @@
 | [拉丁美洲](#latin-america) | 16 |
 | [中东与非洲](#middle-east-africa) | 7 |
 | [美国与加拿大](#north-america) | 26 |
-| [北欧](#northern-europe) | 6 |
+| [北欧](#northern-europe) | 11 |
 | [俄罗斯](#russia) | 40 |
 | [塞尔维亚](#serbia) | 28 |
 | [南亚、中亚与大洋洲](#south-central-asia-oceania) | 18 |
@@ -176,6 +176,15 @@
 | <a id="de-mo65-final-g10-2026"></a>[DE-MO65-FINAL-G10-2026](central-europe.tex#L1856) | [全球补充](../additional-2026/README.md) |
 | <a id="de-mo65-final-g11-2026"></a>[DE-MO65-FINAL-G11-2026](central-europe.tex#L1933) | [全球补充](../additional-2026/README.md) |
 | <a id="ch-smo-second-2026"></a>[CH-SMO-SECOND-2026](central-europe.tex#L1996) | [全球补充](../additional-2026/README.md) |
+| <a id="cz-mo76-home-z9-2026"></a>[CZ-MO76-HOME-Z9-2026](central-europe.tex#L2053) | [全球补充](../additional-2026/README.md) |
+| <a id="cz-sk-mo75-home-a-2026"></a>[CZ-SK-MO75-HOME-A-2026](central-europe.tex#L2098) | [全球补充](../additional-2026/README.md) |
+| <a id="cz-sk-mo75-home-b-2026"></a>[CZ-SK-MO75-HOME-B-2026](central-europe.tex#L2156) | [全球补充](../additional-2026/README.md) |
+| <a id="cz-sk-mo75-home-c-2026"></a>[CZ-SK-MO75-HOME-C-2026](central-europe.tex#L2213) | [全球补充](../additional-2026/README.md) |
+| <a id="cz-sk-mo75-school-a-2026"></a>[CZ-SK-MO75-SCHOOL-A-2026](central-europe.tex#L2266) | [全球补充](../additional-2026/README.md) |
+| <a id="cz-sk-mo76-home-a-2026"></a>[CZ-SK-MO76-HOME-A-2026](central-europe.tex#L2299) | [全球补充](../additional-2026/README.md) |
+| <a id="cz-sk-mo76-home-b-2026"></a>[CZ-SK-MO76-HOME-B-2026](central-europe.tex#L2357) | [全球补充](../additional-2026/README.md) |
+| <a id="cz-sk-mo76-home-c-2026"></a>[CZ-SK-MO76-HOME-C-2026](central-europe.tex#L2396) | [全球补充](../additional-2026/README.md) |
+| <a id="sk-mo76-home-z9-2026"></a>[SK-MO76-HOME-Z9-2026](central-europe.tex#L2440) | [全球补充](../additional-2026/README.md) |
 
 <a id="croatia"></a>
 
@@ -443,6 +452,11 @@
 | <a id="nmc-xl-2026"></a>[NMC-XL-2026](northern-europe.tex#L231) | [全球补充](../additional-2026/README.md) |
 | <a id="no-abel-final-2026"></a>[NO-ABEL-FINAL-2026](northern-europe.tex#L311) | [全球补充](../additional-2026/README.md) |
 | <a id="no-abel-r2-2026"></a>[NO-ABEL-R2-2026](northern-europe.tex#L410) | [全球补充](../additional-2026/README.md) |
+| <a id="dk-georg-mohr-r1-2026"></a>[DK-GEORG-MOHR-R1-2026](northern-europe.tex#L516) | [全球补充](../additional-2026/README.md) |
+| <a id="no-abel-r1-2026"></a>[NO-ABEL-R1-2026](northern-europe.tex#L690) | [全球补充](../additional-2026/README.md) |
+| <a id="se-smt-final-2526-2026"></a>[SE-SMT-FINAL-2526-2026](northern-europe.tex#L827) | [全球补充](../additional-2026/README.md) |
+| <a id="se-smt-qual-2526-2026"></a>[SE-SMT-QUAL-2526-2026](northern-europe.tex#L862) | [全球补充](../additional-2026/README.md) |
+| <a id="se-smt-qual-2627-2026"></a>[SE-SMT-QUAL-2627-2026](northern-europe.tex#L897) | [全球补充](../additional-2026/README.md) |
 
 <a id="russia"></a>
 
