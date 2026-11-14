@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 14 日，本目录收录 **345 份赛卷、1,793 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 14 日，本目录收录 **365 份赛卷、1,895 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -469,3 +469,30 @@
 | [北马其顿第 69 届高中数学全国赛 · 高中第 3 学年](../collections/README.md#mk-smm-national-y3-2026) | 2026-03-07 | 4 | [PDF 第 7、8 页](https://smm.org.mk/wp-content/uploads/2026/03/%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D1%98%D0%B0-drzaven.pdf#page=7) | 1、3 |
 | [北马其顿第 69 届高中数学全国赛 · 高中第 4 学年](../collections/README.md#mk-smm-national-y4-2026) | 2026-03-07 | 4 | [PDF 第 10、11 页](https://smm.org.mk/wp-content/uploads/2026/03/%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D1%98%D0%B0-drzaven.pdf#page=10) | 1、2、4 |
 | [北马其顿第 33 届数学奥林匹克 · 全国奥赛](../collections/README.md#mk-mmo33-2026) | 2026-04-05 | 5 | [PDF 第 1、2、3、4 页](https://smm.org.mk/wp-content/uploads/2026/04/%D1%80%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D1%98%D0%B0-%D0%B8-%D1%80%D0%B0%D1%81%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D0%B1%D0%B0-%D0%BD%D0%B0-%D0%BF%D0%BE%D0%B5%D0%BD%D0%B8.pdf#page=1) | 2 |
+
+## 2026 年 11 月 14 日续录 · 阿尔巴尼亚、黑山、波黑、科索沃—阿尔巴尼亚联合赛与瑞士
+
+新增 20 卷、102 个原卷题位。阿尔巴尼亚 2025–2026 学年第二阶段三卷与瑞士 2026 赛季第二轮一卷于 2025 年 12 月实考。阿尔巴尼亚 2026–2027 学年地方第一阶段八卷于 2026 年 11 月实考。原册注明利博霍韦与菲尼克—德罗普尔共用一卷。旧稿拆分及归档均为 0。[逐卷质检](../../qa/batches-2026-11-14.md#batch-2026-11-14-albania-montenegro-mostar-swiss)
+
+| 赛卷 | 实考日期 | 题位 | 官方题面 | 中文选题解答 |
+|---|---|---:|---|---|
+| [黑山高中数学全国赛 · 高中第 1–2 学年](../collections/README.md#me-iccg-national-y1-2-2026) | 2026-02-22 | 4 | [官方 PDF](https://api.iccg.me/storage/posts/attachments/Matematika%20I-II%2C%20Matematika%20I-II%20Alb-ecad9f7c-75fd-4dca-bf7b-db41eda34472.pdf#page=2) | 1、3 |
+| [黑山高中数学全国赛 · 高中第 3–4 学年](../collections/README.md#me-iccg-national-y3-4-2026) | 2026-02-22 | 4 | [官方 PDF](https://api.iccg.me/storage/posts/attachments/Matematika%20III-IV-59537893-65a8-44ff-995a-c3f51510d322.pdf#page=2) | 1 |
+| [阿尔巴尼亚全国数学奥林匹克 · 决赛 · 高中组（AML）](../collections/README.md#al-okm-final-aml-2026) | 2026-02-14 | 5 | [官方 PDF](https://qsha.gov.al/wp-content/uploads/2026/02/Olimp-Matematike-faza-3-zgjidhjet.pdf#page=2) | 2、5 |
+| [瑞士数学奥林匹克 · 第二轮 · 2026 赛季](../collections/README.md#ch-smo-second-2026) | 2025-12-13 | 6 | [官方 PDF](https://imosuisse.github.io/files/exams/second-round-2026-english.pdf#page=1) | C1、N1 |
+| [阿尔巴尼亚全国数学奥林匹克 · 第二阶段 · 2025--2026 学年 · 10 年级](../collections/README.md#al-okm-stage2-g10-2026) | 2025-12-06 | 5 | [官方 PDF](https://qsha.gov.al/wp-content/uploads/2026/02/ZGJIDHJE2_KL-10_2025.pdf#page=2) | 1、5 |
+| [阿尔巴尼亚全国数学奥林匹克 · 第二阶段 · 2025--2026 学年 · 11 年级](../collections/README.md#al-okm-stage2-g11-2026) | 2025-12-06 | 5 | [官方 PDF](https://qsha.gov.al/wp-content/uploads/2026/02/ZGJIDHJEF-2_kl-11_2025-.pdf#page=2) | 3、4、5 |
+| [阿尔巴尼亚全国数学奥林匹克 · 第二阶段 · 2025--2026 学年 · 12 年级](../collections/README.md#al-okm-stage2-g12-2026) | 2025-12-06 | 5 | [官方 PDF](https://qsha.gov.al/wp-content/uploads/2026/02/ZGJIDHJEF-2_KL-12_2025-.pdf#page=2) | 2、5 |
+| [第 7 届科索沃—阿尔巴尼亚数学奥林匹克 · 9 年级组](../collections/README.md#xk-al-kamo7-g9-2026) | 2026-06-28 | 12 | [官方 PDF](https://www.ama.org.al/asset/77c3129d-217a-42ce-8ddc-10dea1583b38/#page=6) | II.1、II.2；另附第一部分官方答案 |
+| [阿尔巴尼亚全国数学奥林匹克 · 都拉斯地方赛 · 2026--2027 学年 · 10 年级](../collections/README.md#al-okm-durres-stage1-g10-2026) | 2026-11-02 | 5 | [官方 PDF](https://www.ama.org.al/asset/de428c3b-9673-4951-be80-5d395ab80023/#page=2) | 1、2 |
+| [阿尔巴尼亚全国数学奥林匹克 · 都拉斯地方赛 · 2026--2027 学年 · 11 年级](../collections/README.md#al-okm-durres-stage1-g11-2026) | 2026-11-02 | 5 | [官方 PDF](https://www.ama.org.al/asset/3421e798-e4c1-4639-909a-fe556b0e0371/#page=2) | 5 |
+| [阿尔巴尼亚全国数学奥林匹克 · 都拉斯地方赛 · 2026--2027 学年 · 12 年级](../collections/README.md#al-okm-durres-stage1-g12-2026) | 2026-11-02 | 5 | [官方 PDF](https://www.ama.org.al/asset/2a905e2b-a2dd-4d93-ba64-3f5e21abebf3/#page=2) | 1、5 |
+| [波黑黑塞哥维那—涅雷特瓦州高中数学竞赛 · 莫斯塔尔 · 高中第 1 学年](../collections/README.md#ba-hnk-canton-y1-2026) | 2026-03-28 | 4 | [官方 PDF](https://umalgoritam.ba/wp-content/uploads/2026/03/Rjesenja-SS.pdf#page=1) | 1、2 |
+| [波黑黑塞哥维那—涅雷特瓦州高中数学竞赛 · 莫斯塔尔 · 高中第 2 学年](../collections/README.md#ba-hnk-canton-y2-2026) | 2026-03-28 | 4 | [官方 PDF](https://umalgoritam.ba/wp-content/uploads/2026/03/Rjesenja-SS.pdf#page=9) | II.3、II.4 |
+| [波黑黑塞哥维那—涅雷特瓦州高中数学竞赛 · 莫斯塔尔 · 高中第 3 学年](../collections/README.md#ba-hnk-canton-y3-2026) | 2026-03-28 | 4 | [官方 PDF](https://umalgoritam.ba/wp-content/uploads/2026/03/Rjesenja-SS.pdf#page=14) | 1 |
+| [波黑黑塞哥维那—涅雷特瓦州高中数学竞赛 · 莫斯塔尔 · 高中第 4 学年](../collections/README.md#ba-hnk-canton-y4-2026) | 2026-03-28 | 4 | [官方 PDF](https://umalgoritam.ba/wp-content/uploads/2026/03/Rjesenja-SS.pdf#page=24) | IV.2、IV.3 |
+| [阿尔巴尼亚全国数学奥林匹克 · 地拉那地方赛 · 2026--2027 学年 · 10 年级](../collections/README.md#al-okm-tirana-stage1-g10-2026) | 2026-11-02 | 5 | [官方 PDF](https://www.ama.org.al/asset/de428c3b-9673-4951-be80-5d395ab80023/#page=5) | 2、4 |
+| [阿尔巴尼亚全国数学奥林匹克 · 利博霍韦地方赛 · 2026--2027 学年 · 11 年级](../collections/README.md#al-okm-libohove-stage1-g11-2026) | 2026-11-02 | 5 | [官方 PDF](https://www.ama.org.al/asset/3421e798-e4c1-4639-909a-fe556b0e0371/#page=4) | 3、4 |
+| [阿尔巴尼亚全国数学奥林匹克 · 地拉那地方赛 · 2026--2027 学年 · 11 年级](../collections/README.md#al-okm-tirana-stage1-g11-2026) | 2026-11-02 | 5 | [官方 PDF](https://www.ama.org.al/asset/3421e798-e4c1-4639-909a-fe556b0e0371/#page=5) | 1、3 |
+| [阿尔巴尼亚全国数学奥林匹克 · 罗戈日内地方赛 · 2026--2027 学年 · 12 年级](../collections/README.md#al-okm-rrogozhine-stage1-g12-2026) | 2026-11-02 | 5 | [官方 PDF](https://www.ama.org.al/asset/2a905e2b-a2dd-4d93-ba64-3f5e21abebf3/#page=4) | 1、4 |
+| [阿尔巴尼亚全国数学奥林匹克 · 地拉那地方赛 · 2026--2027 学年 · 12 年级](../collections/README.md#al-okm-tirana-stage1-g12-2026) | 2026-11-02 | 5 | [官方 PDF](https://www.ama.org.al/asset/2a905e2b-a2dd-4d93-ba64-3f5e21abebf3/#page=5) | 1、2 |

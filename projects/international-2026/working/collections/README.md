@@ -10,7 +10,7 @@
 | [波罗的海三国](#baltics) | 26 |
 | [比荷卢](#benelux) | 12 |
 | [保加利亚](#bulgaria) | 25 |
-| [中欧](#central-europe) | 29 |
+| [中欧](#central-europe) | 30 |
 | [克罗地亚](#croatia) | 32 |
 | [东亚与东南亚](#east-southeast-asia) | 13 |
 | [东欧](#eastern-europe) | 37 |
@@ -24,7 +24,7 @@
 | [俄罗斯](#russia) | 40 |
 | [塞尔维亚](#serbia) | 28 |
 | [南亚、中亚与大洋洲](#south-central-asia-oceania) | 8 |
-| [东南欧](#southeast-europe) | 32 |
+| [东南欧](#southeast-europe) | 51 |
 | [英国与爱尔兰](#uk-ireland) | 10 |
 
 <a id="armenia-caucasus"></a>
@@ -175,6 +175,7 @@
 | <a id="de-mo65-final-g09-2026"></a>[DE-MO65-FINAL-G09-2026](central-europe.tex#L1778) | [全球补充](../additional-2026/README.md) |
 | <a id="de-mo65-final-g10-2026"></a>[DE-MO65-FINAL-G10-2026](central-europe.tex#L1856) | [全球补充](../additional-2026/README.md) |
 | <a id="de-mo65-final-g11-2026"></a>[DE-MO65-FINAL-G11-2026](central-europe.tex#L1933) | [全球补充](../additional-2026/README.md) |
+| <a id="ch-smo-second-2026"></a>[CH-SMO-SECOND-2026](central-europe.tex#L1996) | [全球补充](../additional-2026/README.md) |
 
 <a id="croatia"></a>
 
@@ -578,6 +579,25 @@
 | <a id="mk-smm-municipal-b3-2026"></a>[MK-SMM-MUNICIPAL-B3-2026](southeast-europe.tex#L1563) | [全球补充](../additional-2026/README.md) |
 | <a id="mk-smm-municipal-a4-2026"></a>[MK-SMM-MUNICIPAL-A4-2026](southeast-europe.tex#L1611) | [全球补充](../additional-2026/README.md) |
 | <a id="mk-smm-municipal-b4-2026"></a>[MK-SMM-MUNICIPAL-B4-2026](southeast-europe.tex#L1659) | [全球补充](../additional-2026/README.md) |
+| <a id="al-okm-durres-stage1-g10-2026"></a>[AL-OKM-DURRES-STAGE1-G10-2026](southeast-europe.tex#L1708) | [全球补充](../additional-2026/README.md) |
+| <a id="al-okm-durres-stage1-g11-2026"></a>[AL-OKM-DURRES-STAGE1-G11-2026](southeast-europe.tex#L1755) | [全球补充](../additional-2026/README.md) |
+| <a id="al-okm-durres-stage1-g12-2026"></a>[AL-OKM-DURRES-STAGE1-G12-2026](southeast-europe.tex#L1801) | [全球补充](../additional-2026/README.md) |
+| <a id="al-okm-final-aml-2026"></a>[AL-OKM-FINAL-AML-2026](southeast-europe.tex#L1854) | [全球补充](../additional-2026/README.md) |
+| <a id="al-okm-libohove-stage1-g11-2026"></a>[AL-OKM-LIBOHOVE-STAGE1-G11-2026](southeast-europe.tex#L1918) | [全球补充](../additional-2026/README.md) |
+| <a id="al-okm-rrogozhine-stage1-g12-2026"></a>[AL-OKM-RROGOZHINE-STAGE1-G12-2026](southeast-europe.tex#L1964) | [全球补充](../additional-2026/README.md) |
+| <a id="al-okm-stage2-g10-2026"></a>[AL-OKM-STAGE2-G10-2026](southeast-europe.tex#L2012) | [全球补充](../additional-2026/README.md) |
+| <a id="al-okm-stage2-g11-2026"></a>[AL-OKM-STAGE2-G11-2026](southeast-europe.tex#L2079) | [全球补充](../additional-2026/README.md) |
+| <a id="al-okm-stage2-g12-2026"></a>[AL-OKM-STAGE2-G12-2026](southeast-europe.tex#L2126) | [全球补充](../additional-2026/README.md) |
+| <a id="al-okm-tirana-stage1-g10-2026"></a>[AL-OKM-TIRANA-STAGE1-G10-2026](southeast-europe.tex#L2193) | [全球补充](../additional-2026/README.md) |
+| <a id="al-okm-tirana-stage1-g11-2026"></a>[AL-OKM-TIRANA-STAGE1-G11-2026](southeast-europe.tex#L2239) | [全球补充](../additional-2026/README.md) |
+| <a id="al-okm-tirana-stage1-g12-2026"></a>[AL-OKM-TIRANA-STAGE1-G12-2026](southeast-europe.tex#L2287) | [全球补充](../additional-2026/README.md) |
+| <a id="ba-hnk-canton-y1-2026"></a>[BA-HNK-CANTON-Y1-2026](southeast-europe.tex#L2334) | [全球补充](../additional-2026/README.md) |
+| <a id="ba-hnk-canton-y2-2026"></a>[BA-HNK-CANTON-Y2-2026](southeast-europe.tex#L2397) | [全球补充](../additional-2026/README.md) |
+| <a id="ba-hnk-canton-y3-2026"></a>[BA-HNK-CANTON-Y3-2026](southeast-europe.tex#L2445) | [全球补充](../additional-2026/README.md) |
+| <a id="ba-hnk-canton-y4-2026"></a>[BA-HNK-CANTON-Y4-2026](southeast-europe.tex#L2490) | [全球补充](../additional-2026/README.md) |
+| <a id="me-iccg-national-y1-2-2026"></a>[ME-ICCG-NATIONAL-Y1-2-2026](southeast-europe.tex#L2543) | [全球补充](../additional-2026/README.md) |
+| <a id="me-iccg-national-y3-4-2026"></a>[ME-ICCG-NATIONAL-Y3-4-2026](southeast-europe.tex#L2594) | [全球补充](../additional-2026/README.md) |
+| <a id="xk-al-kamo7-g9-2026"></a>[XK-AL-KAMO7-G9-2026](southeast-europe.tex#L2641) | [全球补充](../additional-2026/README.md) |
 
 <a id="uk-ireland"></a>
 
