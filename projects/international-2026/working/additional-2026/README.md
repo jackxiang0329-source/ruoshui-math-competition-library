@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 14 日，本目录收录 **475 份赛卷、2,587 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 14 日，本目录收录 **478 份赛卷、2,682 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -678,3 +678,14 @@
 | [美国数学邀请赛 · AIME I · 2026 年第 1 场](../collections/README.md#us-aime-i-2026) | 2026-02-05 | 15 | [授权排版试题](https://live.poshenloh.com/images/past-contests/pdf/aime-2026I-exam.pdf) · [授权排版答案](https://live.poshenloh.com/images/past-contests/pdf/aime-2026I-answers.pdf) | 全 15 题 |
 | [美国数学邀请赛 · AIME II · 2026 年第 2 场](../collections/README.md#us-aime-ii-2026) | 2026-02-11 | 15 | [授权排版试题](https://live.poshenloh.com/images/past-contests/pdf/aime-2026II-exam.pdf) · [授权排版答案](https://live.poshenloh.com/images/past-contests/pdf/aime-2026II-answers.pdf) | 全 15 题 |
 | [休斯敦大学高中数学竞赛 · 微积分卷](../collections/README.md#us-uh-hsmc-calculus-2026) | 2026-01-31 | 30 | [大学官网试卷](https://mathcontest.uh.edu/Exams2026/UH_Calculus_Contest_2026.pdf) | 全 30 题 |
+
+
+## 2026 年 11 月 14 日续录 · 休斯敦大学高中数学竞赛代数与计算
+
+本批录入 3 份赛卷、95 个原卷题位和 95 道中文解答。代数一、代数二与计算三卷均按大学官网原卷新译，附独立解答及原卷疑点说明。[逐卷质检与勘误](../../qa/batches-2026-11-14.md#batch-2026-11-14-houston-algebra-calculation)
+
+| 赛卷 | 考试或提交日期 | 题位 | 题面与评分资料 | 中文解答题号 |
+|---|---|---:|---|---|
+| [休斯敦大学高中数学竞赛 · 代数一卷](../collections/README.md#us-uh-hsmc-algebra1-2026) | 2026-01-31 | 40 | [大学官网试卷](https://mathcontest.uh.edu/Exams2026/UH_Algebra_1_Contest_2026.pdf) | 全 40 题 |
+| [休斯敦大学高中数学竞赛 · 代数二卷](../collections/README.md#us-uh-hsmc-algebra2-2026) | 2026-01-31 | 26 | [大学官网试卷](https://mathcontest.uh.edu/Exams2026/UH_Algebra_2_Contest_2026.pdf) | 全 26 题 |
+| [休斯敦大学高中数学竞赛 · 计算卷](../collections/README.md#us-uh-hsmc-calculation-2026) | 2026-01-31 | 29 | [大学官网试卷](https://mathcontest.uh.edu/Exams2026/UH_Calculation_Contest_2026.pdf) | 全 29 题 |
