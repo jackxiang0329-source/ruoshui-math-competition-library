@@ -19,7 +19,7 @@
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲](#latin-america) | 21 |
 | [中东与非洲](#middle-east-africa) | 10 |
-| [美国与加拿大](#north-america) | 33 |
+| [美国与加拿大](#north-america) | 36 |
 | [北欧](#northern-europe) | 11 |
 | [俄罗斯](#russia) | 42 |
 | [塞尔维亚](#serbia) | 28 |
@@ -514,6 +514,9 @@
 | <a id="us-usamts-y37-r3-2026"></a>[US-USAMTS-Y37-R3-2026](north-america.tex#L3407) | [全球补充](../additional-2026/README.md) |
 | <a id="us-usamts-y38-r1-2026"></a>[US-USAMTS-Y38-R1-2026](north-america.tex#L3567) | [全球补充](../additional-2026/README.md) |
 | <a id="us-lehigh-hsmc-2026"></a>[US-LEHIGH-HSMC-2026](north-america.tex#L3720) | [全球补充](../additional-2026/README.md) |
+| <a id="us-aime-i-2026"></a>[US-AIME-I-2026](north-america.tex#L3866) | [全球补充](../additional-2026/README.md) |
+| <a id="us-aime-ii-2026"></a>[US-AIME-II-2026](north-america.tex#L3982) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uh-hsmc-calculus-2026"></a>[US-UH-HSMC-CALCULUS-2026](north-america.tex#L4112) | [全球补充](../additional-2026/README.md) |
 
 <a id="northern-europe"></a>
 

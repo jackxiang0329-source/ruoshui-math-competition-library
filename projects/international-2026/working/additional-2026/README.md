@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 14 日，本目录收录 **472 份赛卷、2,527 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 14 日，本目录收录 **475 份赛卷、2,587 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -667,3 +667,14 @@
 | [中美洲与加勒比数学奥林匹克 · 第 28 届 · 第 2 天](../collections/README.md#omcc-xxviii-d2-2026) | 2026-08-11 | 3 | [组委会原卷](https://omcc.ommenlinea.org/api/examen/file/MT0ofH/OMCC_2026_D2.pdf) | 全 3 题 |
 | [莫斯科大学国际高中数学建模赛 · 第 9 届 · 身边的数学（MAU）](../collections/README.md#ru-msu-mmt-mau-2026) | 2026-10-27 | 3 | [官方第 1 题与解答](https://internat.msu.ru/wp-content/uploads/2026/10/1-mau26.pdf) · [官方第 2 题与解答](https://internat.msu.ru/wp-content/uploads/2026/10/2-mau26.pdf) · [官方第 3 题与解答](https://internat.msu.ru/wp-content/uploads/2026/10/3-mau26.pdf) | 全 3 题 |
 | [莫斯科大学国际高中数学建模赛 · 第 9 届 · 数学应用于科学（MATS）高中组](../collections/README.md#ru-msu-mmt-mats-senior-2026) | 2026-10-30 | 3 | [主办方题面与解答](https://internat.msu.ru/wp-content/uploads/2026/10/olympiad-primat-senior-league-2026.pdf) | 全 3 题 |
+
+
+## 2026 年 11 月 14 日续录 · 美国数学邀请赛与休斯敦大学高中微积分赛
+
+本批录入 3 份赛卷、60 个原卷题位和 60 道中文解答。美国数学邀请赛两卷的 30 道题面来自历史稿，休斯敦大学微积分卷的 30 道题面为本轮新译。[逐卷质检与勘误](../../qa/batches-2026-11-14.md#batch-2026-11-14-aime-houston-calculus)
+
+| 赛卷 | 考试或提交日期 | 题位 | 题面与评分资料 | 中文解答题号 |
+|---|---|---:|---|---|
+| [美国数学邀请赛 · AIME I · 2026 年第 1 场](../collections/README.md#us-aime-i-2026) | 2026-02-05 | 15 | [授权排版试题](https://live.poshenloh.com/images/past-contests/pdf/aime-2026I-exam.pdf) · [授权排版答案](https://live.poshenloh.com/images/past-contests/pdf/aime-2026I-answers.pdf) | 全 15 题 |
+| [美国数学邀请赛 · AIME II · 2026 年第 2 场](../collections/README.md#us-aime-ii-2026) | 2026-02-11 | 15 | [授权排版试题](https://live.poshenloh.com/images/past-contests/pdf/aime-2026II-exam.pdf) · [授权排版答案](https://live.poshenloh.com/images/past-contests/pdf/aime-2026II-answers.pdf) | 全 15 题 |
+| [休斯敦大学高中数学竞赛 · 微积分卷](../collections/README.md#us-uh-hsmc-calculus-2026) | 2026-01-31 | 30 | [大学官网试卷](https://mathcontest.uh.edu/Exams2026/UH_Calculus_Contest_2026.pdf) | 全 30 题 |

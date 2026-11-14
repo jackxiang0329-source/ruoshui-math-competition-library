@@ -9,7 +9,7 @@
 | 合订卷 | [按国家和区域查阅](working/collections/README.md) |
 | 赛卷 | [认证目录](#contest-catalog) · [认证稿](certified/) · [待核稿](working/) |
 | G20 国家 | [2026 年 19 国、六批收集与翻译目录](working/g20-2026/README.md) |
-| 补充赛卷 | [全球补充赛卷（472 份、2,527 个题位）](working/additional-2026/README.md) · [本批逐卷质检](qa/batches-2026-11-14.md#batch-2026-11-14-onem-omcc-msu) · [上一批逐卷质检](qa/batches-2026-11-14.md#batch-2026-11-14-hmmt-usamts-lehigh) |
+| 补充赛卷 | [全球补充赛卷（475 份、2,587 个题位）](working/additional-2026/README.md) · [本批逐卷质检](qa/batches-2026-11-14.md#batch-2026-11-14-aime-houston-calculus) · [上一批逐卷质检](qa/batches-2026-11-14.md#batch-2026-11-14-onem-omcc-msu) |
 | 质检 | [质检总入口](qa/README.md) · [来源、勘误与授权](qa/source-and-rights.md) |
 | 进度与归档 | [当前 50 套](tracking/progress.csv) · [历轮快照](#tracking) · [历史资料](archive/README.md) |
 | 工具 | [编译与校验说明](#操作指引) · [校验脚本](scripts/) |

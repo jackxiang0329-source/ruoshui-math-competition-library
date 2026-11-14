@@ -3862,3 +3862,455 @@ k & e\text{ 的非零项} & \text{计数}\\\hline
 \par 反过来，令 $a=\ell-1,b=r-1$。其中 $1\le a+b\le501$。先只合并内部的 $501$ 项，留下恰好 $a+b$ 个内部块，再让左端吸收前 $a$ 块、右端吸收后 $b$ 块，最后合并两端。故答案为 $\binom{503}{2}-1=\boxed{126252}$。
 
 \end{document}
+% === US-AIME-I-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\newcommand{\opts}[5]{\par{\small\textup{(A)}~#1\quad \textup{(B)}~#2\quad \textup{(C)}~#3\quad \textup{(D)}~#4\quad \textup{(E)}~#5\quad \textup{(F)}~以上皆非}\par}
+\newcommand{\pick}[1]{\textbf{选 #1。}\enspace}
+\newcommand{\calplot}[1]{\par\begin{center}\begin{tikzpicture}[x=.33cm,y=.33cm]
+ \draw[step=1,gray!25,very thin] (-3,-4) grid (7,6);
+ \draw[->] (-3,0)--(7.2,0) node[right]{$x$};
+ \draw[->] (0,-4)--(0,6.2) node[above]{$y$};
+ \foreach \i in {-2,1,2,3,4,5,6}{\draw (\i,.11)--(\i,-.11) node[below]{\scriptsize\i};}
+ \foreach \i in {-3,-2,-1,1,2,3,4,5}{\draw (.11,\i)--(-.11,\i) node[left]{\scriptsize\i};}
+ \foreach \name/\xx/\yy in {#1}{\fill (\xx,\yy) circle (2pt) node[above right]{$\name$};}
+\end{tikzpicture}\end{center}\par}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 美国数学邀请赛}\par\smallskip
+AIME I · 2026 年第 1 场\par
+{\small 2026-02-05}
+\end{center}
+\href{https://live.poshenloh.com/images/past-contests/pdf/aime-2026I-exam.pdf}{授权排版试题}\quad \href{https://live.poshenloh.com/images/past-contests/pdf/aime-2026I-answers.pdf}{授权排版答案}\quad \href{https://live.poshenloh.com/past-contests/aime/2026I}{赛事档案}\par
+每题答案为 $0$ 至 $999$ 的整数，填答时不足三位在前面补零。\par
+{\small 原题著作权归 Mathematical Association of America，底本由 LIVE by Po-Shen Loh 获授权排印。}\par
+\section*{题面}
+\q{1}{1} 帕特里克以恒定速度沿学校到公园的直路步行。出发 $1$ 小时后，坦娅从学校沿同一路线出发，以比帕特里克每小时快 $2$ 英里的恒定速度跑步。再过 $1$ 小时，何塞从学校出发，以比坦娅每小时快 $7$ 英里的恒定速度骑车。三人同时到达公园。若学校到公园的距离为 $\frac mn$ 英里，其中 $m,n$ 为互素正整数，求 $m+n$。
+
+\q{2}{1} 求满足以下条件的十进制正整数回文数的个数：每一位数字都不为 $0$，并且所有数位之和为 $13$。例如 $42124$ 符合条件。这里回文数是指正读、倒读的数字串完全相同。
+
+\q{3}{2} 一个半径为 $200$ 的半球放在同半径的水平圆盘上，两者的底面圆心重合。考虑圆盘上的所有点 $P$，使得可将一个半径为 $42$ 的球放在圆盘上，以 $P$ 为该球与圆盘的切点，且球完全位于半球内部。设这些点组成的区域为 $\mathcal T$。若 $\mathcal T$ 的面积与圆盘面积之比是最简分数 $\frac pq$，求 $p+q$。
+
+\q{4}{2} 求不超过 $100$ 的正整数中，有多少个可以表示成 $a+b+ab$，其中 $a,b$ 是两个互不相等的正整数。
+
+\q{5}{2} 在平面内有 $AB=1$。以 $B$ 为中心，将点 $A$ 逆时针旋转一个锐角 $\theta$ 得到 $A'$；接着以 $A'$ 为中心，将点 $B$ 顺时针旋转相同角度 $\theta$ 得到 $B'$。若 $AB'=\frac43$，并可将 $\cos\theta$ 写为最简分数 $\frac mn$，求 $m+n$。
+
+\q{6}{2} 正实数 $x$ 满足\[\sqrt[20]{x^{\log_{2026}x}}=26x.\]将所有符合条件的正实数 $x$ 相乘，设所得乘积为整数 $P$，求 $P$ 的正因数个数。
+
+\q{7}{3} 记 $A=\{1,2,3,4,5,6\}$。求从 $A$ 到 $A$ 的满射 $\pi$ 的个数，使得任意 $a\in A$ 均满足\[\underbrace{\pi\circ\pi\circ\cdots\circ\pi}_{6\text{ 次}}(a)=a.\]
+
+\q{8}{3} 设 $N$ 为 $17017^{17}$ 的所有正因数中，被 $12$ 除余 $5$ 的因数个数。求 $N$ 被 $1000$ 除的余数。
+
+\q{9}{3} 有一枚各面朝上概率相同的六面骰子，初始时六面均无标签。另有写着 $1,2,3,4,5,6$ 的六张贴纸。先掷骰子，把标号为 $1$ 的贴纸贴到朝上的面；再掷一次，贴上 $2$ 号；依次操作，直到 $6$ 号贴纸也贴完。如果某次朝上的面已经贴有纸，就用新纸覆盖旧纸。已知最终所有偶数标号的贴纸都能在骰子表面看见。在这一条件下，最终恰有一个面从未贴过纸的条件概率记为 $p$。若 $p=\frac mn$ 为最简分数，求 $m+n$。
+
+\q{10}{4} 三角形 $ABC$ 的边长为 $AB=13$、$BC=14$、$CA=15$。将该三角形绕外心旋转，得到三角形 $A'B'C'$，其中 $A'C'\perp BC$，并且 $A'$ 与 $B$ 位于直线 $B'C'$ 的异侧。求与六边形 $AA'CC'BB'$ 的面积最接近的整数。
+
+\q{11}{4} 把整数 $1,2,\ldots,64$ 依某种次序填入 $8\times8$ 方格表，每格恰填一个整数。令 $a_{i,j}$ 为第 $i$ 行第 $j$ 列的数，将有公共边的相邻两格所填数字之差的绝对值全部相加，得\[M=\sum_{i=1}^{8}\sum_{j=1}^{7}\bigl(\lvert a_{i,j+1}-a_{i,j}\rvert+\lvert a_{j+1,i}-a_{j,i}\rvert\bigr).\]求 $M$ 的最大可能值除以 $1000$ 的余数。
+
+\q{12}{4} 在平面 $\mathcal P$ 内，直角三角形 $ABC$ 满足 $AB=6$、$AC=4$ 且 $\angle BAC=90^\circ$。设 $D$ 是三角形 $ABC$ 的重心关于直线 $BC$ 的对称点。四个球分别与平面 $\mathcal P$ 相切于 $A,B,C,D$，半径依次为 $1,2,3,r$，并且全部位于 $\mathcal P$ 的同一侧。它们还分别与另一平面 $\mathcal T$ 相切，并全部处于 $\mathcal T$ 的同一侧。若 $r=\frac mn$ 是最简分数，求 $m+n$。
+
+\q{13}{5} 对每个整数 $r$（$0\le r<502$），定义\[S_r=\sum_{m\ge0}\binom{10000}{502m+r},\]其中当 $k>10000$ 时约定 $\binom{10000}{k}=0$。也就是说，$S_r$ 汇总了所有下标 $k\equiv r\pmod{502}$ 的 $\binom{10000}{k}$（$0\le k\le10000$）。在 $S_0,S_1,\ldots,S_{501}$ 中，有多少项是素数 $503$ 的倍数？
+
+\q{14}{5} 一个等角五边形的五条边长平方之和为 $308$，五条对角线长平方之和为 $800$。已知该五边形周长的平方可以表示成 $m\sqrt n$，其中 $m,n$ 为正整数，且 $n$ 不含任何大于 $1$ 的平方因子。求 $m+n$。
+
+\q{15}{6} 设 $a,b,n$ 为正整数，$2\le a,b\le2n$。在 $2n\times2n$ 方格棋盘中，称一个 $a\times b$ 的\emph{方格环}为一个 $a\times b$ 矩形外边一圈的 $2a+2b-4$ 个单位格；其中央空出的部分为 $(a-2)\times(b-2)$ 矩形，允许为空。图中给出一个将 $6\times6$ 方格表划分为四个方格环的例子。求把 $10\times10$ 棋盘恰好划分为 $5$ 个方格环、且每格恰属于一个环的不同划分方法数。\par\medskip\begin{center}\begin{tikzpicture}[scale=.43]\foreach \x in {0,...,5} {\foreach \y in {0,...,5} {\pgfmathtruncatemacro{\r}{5-\y}\ifnum\x<4\ifnum\r<4\ifnum\x=0\fill[cyan!25] (\x,\y) rectangle +(1,1);\else\ifnum\x=3\fill[cyan!25] (\x,\y) rectangle +(1,1);\else\ifnum\r=0\fill[cyan!25] (\x,\y) rectangle +(1,1);\else\ifnum\r=3\fill[cyan!25] (\x,\y) rectangle +(1,1);\else\fill[pink!30] (\x,\y) rectangle +(1,1);\fi\fi\fi\fi\else\fill[green!25] (\x,\y) rectangle +(1,1);\fi\else\fill[yellow!30] (\x,\y) rectangle +(1,1);\fi\draw[gray] (\x,\y) rectangle +(1,1);}}\end{tikzpicture}\end{center}
+
+\clearpage
+\section*{中文解答}
+\sol{1} 设步行速度为 $v$、时间为 $t$。等路程给出 $vt=(v+2)(t-1)=(v+9)(t-2)$，即 $v=2t-2,\ 2v=9t-18$。解得 $v=18/5,t=14/5$，距离为 $252/25$，答案 $\boxed{277}$。
+
+\sol{2} 数位和为奇数，所以位数为奇数。若中心数位为 $d=1,3,5,7,9$，左半各位的和为 $s=(13-d)/2\in\{2,3,4,5,6\}$。把 $s$ 个 $1$ 排成一列，在 $s-1$ 个间隙选断点，可得 $2^{s-1}$ 种正整数拆分，每一部分均是合法数字。所求为 $\sum_{s=2}^6 2^{s-1}=\boxed{62}$。
+
+\sol{3} 设切点 $P$ 距底盘中心为 $d$。小球球心在 $P$ 正上方 $42$，到大球球心的距离至多为 $200-42=158$，即 $d^2\le158^2-42^2=23200$。故面积比为 $23200/40000=29/50$，答案 $\boxed{79}$。
+
+\sol{4} 令 $N=a+b+ab$，则 $N+1=(a+1)(b+1)$。在 $2$ 至 $101$ 中，不能写成两个不同且大于 $1$ 的因子之积的数，恰是素数和素数的平方（合数最小素因数与其商相等时即为后一类）。两类各有 $26$ 和 $4$ 个，答案 $\boxed{70}$。
+
+\sol{5} 以 $B=0,A=1$ 建立复坐标。第一次旋转得到 $A'=e^{i\theta}$，第二次得到 $B'=A'-e^{-i\theta}A'=e^{i\theta}-1$。所以 $AB'^2=|e^{i\theta}-2|^2=5-4\cos\theta=16/9$，$\cos\theta=29/36$，答案 $\boxed{65}$。
+
+\sol{6} 令 $t=\log_{2026}x$，则 $t^2-20t-20\log_{2026}26=0$。两实根之和为 $20$，所以两解之积为 $2026^{20}=2^{20}1013^{20}$。试除不超过 $\sqrt{1013}$ 的素数知 $1013$ 为素数，因数数目为 $\boxed{441}$。
+
+\sol{7} 满射是置换，$\pi^6=\mathrm{id}$ 要求每个循环长度整除 $6$。不合格的置换含 $4$ 循环或 $5$ 循环，两类互斥。分别有 $\binom64 3!\cdot2!=180$ 和 $\binom65 4!=144$ 个，故有 $6!-180-144=\boxed{396}$ 个。
+
+\sol{8} $17017=7\cdot11\cdot13\cdot17$。模 $12$ 时 $13\equiv1$，而 $7,11,17$ 的平方均为 $1$。其指数奇偶的八种模式里，恰两种乘积为 $5$，因为 $7\cdot11\equiv17\equiv5$。每种指数奇偶有九种取值，$13$ 的指数有十八种。总数 $2\cdot9^3\cdot18=26244$，余数 $\boxed{244}$。
+
+\sol{9} 记第 $i$ 次掷出的面为 $f_i$。偶数贴纸均可见要求 $f_3,\ldots,f_6\ne f_2$，且 $f_5,f_6\ne f_4$，共有 $6^2\cdot5^2\cdot4^2=14400$ 种序列。恰好一个面空白时，六次中恰有一个重复对。十五个下标对中，以上条件排除了六个，余九个。每个允许的对与其余四个位置共同使用五个不同的面，有 $6\cdot5\cdot4\cdot3\cdot2$ 种赋值。条件概率为 $6480/14400=9/20$，答案 $\boxed{29}$。
+
+\sol{10} 取 $B=(0,0),C=(14,0),A=(5,12)$，外心 $O=(7,33/8)$。旋转必须将与 $(3,-4)$ 平行的 $AC$ 变成竖直方向，故 $(\cos\theta,\sin\theta)$ 只能为 $(4/5,-3/5)$ 或其相反数。以 $B'C'$ 为有向基线，$\overrightarrow{B'C'}\times\overrightarrow{B'A'}=168$；两种旋转下 $\overrightarrow{B'C'}\times\overrightarrow{B'B}$ 分别为 $-189/4$、$651/4$，故取第一种。计算得
+\[
+ A'=(81/8,93/8),\quad B'=(-43/40,201/40),\quad C'=(81/8,-27/8).
+\]
+按题给六点顺序用鞋带公式，面积为 $1557/10$，最接近的整数是 $\boxed{156}$。
+
+\sol{11} 对每条邻边的差用三角不等式 $|a-b|\le|a-32.5|+|b-32.5|$，总和至多为格点度数与偏差绝对值的乘积之和。重排不等式要求最大的 $36$ 个偏差放在内部（度数 $4$），最小的四个放四角（度数 $2$），其余放边缘（度数 $3$）。三个区域中黑白格各占一半，且每个偏差都有一正一负的两个数，故可同时让黑格均取正偏差、白格均取负偏差，使每条边取等。极值为
+\[
+ 2\left(4\sum_{j=14}^{31}(j+\tfrac12)+3\sum_{j=2}^{13}(j+\tfrac12)
+                 +2\sum_{j=0}^1(j+\tfrac12)\right)=3896.
+\]
+答案 $\boxed{896}$。
+
+\sol{12} 以 $\mathcal P$ 为 $xy$ 平面，一个球心为 $(x,y,\rho)$。令第二平面的单位法向量为 $(u,v,w)$，并朝向四球所在侧，则相切条件为 $ux+vy+w\rho-c=\rho$。若 $w=1$，两个平面重合（与题设为另一平面矛盾），故 $\rho$ 是 $(x,y)$ 的仿射函数。取 $A=(0,0),B=(6,0),C=(0,4)$，由前三个半径确定 $\rho=1+x/6+y/2$。重心 $(2,4/3)$ 关于 $2x+3y=12$ 的反射为 $(42/13,124/39)$。故 $r=122/39$，答案 $\boxed{161}$。
+
+\sol{13} 在 $\mathbb F_{503}[X]/(X^{502}-1)$ 中，$(1+X)^{10000}$ 的标准余式第 $r$ 项系数就是 $S_r$ 模 $503$。因为 $(1+X)^{503}=1+X^{503}=1+X$，且 $10000=19\cdot503+443$，该余式等于 $(1+X)^{462}$。从 $r=0$ 到 $462$ 的二项系数均不含因子 $503$，其余 $39$ 项是零。答案 $\boxed{39}$。
+
+\sol{14} 设边长为 $a_i$（下标循环），令 $U=\sum a_i a_{i+1},V=\sum a_i a_{i+2}$。对角线是相邻两个边向量的和，故 $800=2\cdot308+2U\cos72^\circ$。五个边向量之和为零，所以 $0=308+2U\cos72^\circ+2V\cos144^\circ$。代入 $\cos72^\circ=(\sqrt5-1)/4,\ \cos144^\circ=-(\sqrt5+1)/4$ 后，周长平方为
+\[
+ 308+2U+2V=308+184(\sqrt5+1)+492(\sqrt5-1)=676\sqrt5.
+\]
+答案 $\boxed{681}$。
+
+\sol{15} 若两个环的外矩形有公共格子，则它们在两轴上的坐标区间都相交。每一轴上至少有一个区间的端点落在另一个区间中。若两轴可分别选来自不同矩形的这类端点，组合所得格子同时在两个环的边界上，矛盾。否则两轴的这类端点都只来自同一个矩形，该矩形严格位于另一个矩形的内部。因此最外层矩形互不相交并铺满棋盘，每个环的内部也由环铺满。
+\par 对任何能铺满的非空矩形 $a\times b$，令 $e$ 为较短的偶边（只有一条偶边时取该边）。每个环面积为偶数，所以 $e$ 存在。若短边为奇，不妨设 $a$ 奇、$b$ 偶，对第 $i$ 行的每格赋权 $(-1)^i$。矩形的权和绝对值为 $b$；每个环的权和绝对值至多为 $2$，因为偶高时权和为零，奇高时外矩形和内矩形的宽度相差 $2$。故至少有 $b/2=e/2$ 个环。若短边为偶，也可按环数归纳证明至少有 $e/2$ 个环。只有一个最外层环时，剥去它，若余下矩形非空则较短偶边减 $2$，否则 $e=2$。有多个最外层矩形时，设各自的较短偶边为 $e_i$，归纳得环数至少为 $\sum e_i/2$，又有 $ab\le\max(a,b)\sum e_i$，故 $\sum e_i\ge e$。
+\par 因此在两边均为偶数的矩形中，若以恰好半条短边数目的环铺满，面积不等式必取等。最外层矩形必须都是平行的通长条，每条短边为偶，并以恰好宽度一半的环铺满；也可能只有整个矩形为一条。对于严格的非正方形，通长方向唯一。设 $B_j$ 为短边 $2j$、长边严格更长的最少环铺法数，$B_0=1$。从第一条的宽度 $2i$ 分解，第一条最外圈内部有 $B_{i-1}$ 种，其余有 $B_{j-i}$ 种，故 $B_j=\sum_{i=1}^j B_{i-1}B_{j-i}$。依次为 $B_1,\ldots,B_5=1,2,5,14,42$。
+\par 设 $C_j$ 为边长 $2j$ 的正方形最少环铺法数。取整个外环有 $C_{j-1}$ 种，横竖分成至少两条各有 $B_j-B_{j-1}$ 种，且两类互斥。于是 $C_1=1$，$C_j=C_{j-1}+2(B_j-B_{j-1})$，得到 $C_5=\boxed{83}$。
+
+\end{document}
+% === US-AIME-II-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\newcommand{\opts}[5]{\par{\small\textup{(A)}~#1\quad \textup{(B)}~#2\quad \textup{(C)}~#3\quad \textup{(D)}~#4\quad \textup{(E)}~#5\quad \textup{(F)}~以上皆非}\par}
+\newcommand{\pick}[1]{\textbf{选 #1。}\enspace}
+\newcommand{\calplot}[1]{\par\begin{center}\begin{tikzpicture}[x=.33cm,y=.33cm]
+ \draw[step=1,gray!25,very thin] (-3,-4) grid (7,6);
+ \draw[->] (-3,0)--(7.2,0) node[right]{$x$};
+ \draw[->] (0,-4)--(0,6.2) node[above]{$y$};
+ \foreach \i in {-2,1,2,3,4,5,6}{\draw (\i,.11)--(\i,-.11) node[below]{\scriptsize\i};}
+ \foreach \i in {-3,-2,-1,1,2,3,4,5}{\draw (.11,\i)--(-.11,\i) node[left]{\scriptsize\i};}
+ \foreach \name/\xx/\yy in {#1}{\fill (\xx,\yy) circle (2pt) node[above right]{$\name$};}
+\end{tikzpicture}\end{center}\par}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 美国数学邀请赛}\par\smallskip
+AIME II · 2026 年第 2 场\par
+{\small 2026-02-11}
+\end{center}
+\href{https://live.poshenloh.com/images/past-contests/pdf/aime-2026II-exam.pdf}{授权排版试题}\quad \href{https://live.poshenloh.com/images/past-contests/pdf/aime-2026II-answers.pdf}{授权排版答案}\quad \href{https://live.poshenloh.com/past-contests/aime/2026II}{赛事档案}\par
+每题答案为 $0$ 至 $999$ 的整数，填答时不足三位在前面补零。\par
+{\small 原题著作权归 Mathematical Association of America，底本由 LIVE by Po-Shen Loh 获授权排印。}\par
+\section*{题面}
+\q{1}{1} 考虑所有首项为 $4$、每一项都是整数的等差数列，并要求数列中同时出现 $24$ 与 $34$。求这些数列的第 $10$ 项之和。
+
+\q{2}{1} 如图，有 $10$ 个正方形从左至右排成一行，每个正方形都连出从左下角到右上角的对角线。一只虫子只能沿所画线段从一个顶点走到相邻顶点；任何线段最多走一次，并且沿水平线或对角线时不得从右往左走。设从整个图形左下端 $A$ 到右上端 $B$ 的不同路径共有 $N$ 条。图中的加粗线是一条符合规则的路径。求 $\sqrt N$。\par\smallskip\begin{center}\begin{tikzpicture}[x=.63cm,y=.63cm,line cap=round]\foreach \i in {0,...,9}{\draw[gray] (\i,0) rectangle ++(1,1);\draw[gray] (\i,0)--++(1,1);}\draw[blue!65!black,line width=1.45pt] (0,0)--(0,1)--(2,1)--(2,0)--(3,1)--(3,0)--(4,1)--(4,0)--(5,0)--(5,1)--(6,1)--(6,0)--(7,1)--(8,1)--(8,0)--(10,0)--(10,1);\node[below left] at (0,0) {$A$};\node[above right] at (10,1) {$B$};\end{tikzpicture}\end{center}
+
+\q{3}{2} 五边形 $ABCDE$ 是非凸的，其中内角满足 $\angle A=\angle E=90^\circ$、$\angle B=\angle D=45^\circ$。已知 $DE<AB$，$AE=20$，$BC=14\sqrt2$，并且 $B,C,D$ 位于直线 $AE$ 的同一侧。另要求 $AB$ 为小于 $2026$ 的正整数，且五边形面积是 $16$ 的整数倍。求 $AB$ 可能取值的个数。
+
+\q{4}{2} 对正整数 $n$，设 $b$ 为严格大于 $n$ 的十进制表示中所有数位的最小整数。把 $n$ 的十进制数字串当成 $b$ 进制表示所代表的数，记作 $f(n)$。例如 $n=72$ 时 $b=8$，所以 $f(72)=7\cdot8+2=58$。求所有小于 $1000$ 且满足 $f(n)=n$ 的正整数 $n$ 的个数。
+
+\q{5}{2} 袋中共有 $n$ 个球，每球为红色或蓝色，两种颜色都至少有 $7$ 个。不放回地随机抽取 $7$ 个球，恰有 $4$ 个红球的概率等于恰有 $5$ 个红球的概率。求使这一条件成立的 $n$ 的最小五个不同取值之和。
+
+\q{6}{3} 求满足下述条件的所有实数 $r$ 之和：以 $(4,39)$ 为圆心、$r$ 为半径的圆与抛物线\[2y=x^2-8x+12\]至少在一点相切。
+
+\q{7}{3} 反复掷一枚均匀六面骰子：掷出 $1$ 或 $2$ 时，爱丽丝得到一枚硬币；掷出 $3$ 或 $4$ 时，鲍勃得到一枚；掷出 $5$ 或 $6$ 时，卡罗尔得到一枚。求在卡罗尔第一次得到硬币之前，爱丽丝与鲍勃各已得到至少两枚硬币的概率。将其写成最简分数 $\frac mn$，求 $100m+n$。
+
+\q{8}{3} 等腰三角形 $ABC$ 满足 $AB=BC$，内心为 $I$。三角形 $ABC$ 与三角形 $AIC$ 的周长之比为 $125:6$，而且这两个三角形的全部边长都是整数。求 $AB$ 的最小可能值。
+
+\q{9}{3} 设\[S=\frac19+\frac1{99}+\frac1{999}+\frac1{9999}+\cdots.\]求 $\lfloor 10^{100}S\rfloor$ 被 $1000$ 除所得的余数。
+
+\q{10}{4} 在三角形 $ABC$ 中，$D\in BC$，且 $AD$ 平分 $\angle BAC$。圆 $\omega$ 经过点 $A$，并在 $D$ 处与线段 $BC$ 相切。圆 $\omega$ 与线段 $AB,AC$ 除 $A$ 外的另两个交点分别为 $E,F$。已知 $AB=200$、$AC=225$，且 $AE,AF,BD,CD$ 均为正整数。求 $BC$ 长度的最大可能值。
+
+\q{11}{4} 求最大的整数 $n$，使三次多项式\[x^3-\frac n6x^2+(n-11)x-400\]的三个根可以表示为 $\alpha^2,\beta^2,\gamma^2$，其中 $\alpha,\beta,\gamma$ 是复数，并且 $\alpha+\beta+\gamma$ 恰好有 $7$ 个不同的可能值。
+
+\q{12}{4} 一个四面体有两面为边长 $5\sqrt{10},5\sqrt{10},10$ 的等腰三角形，另两面为边长 $5\sqrt{10},5\sqrt{10},18$ 的等腰三角形。四面体的外接球球心为 $S$，内切球球心为 $R$。若 $RS=\frac mn$，其中 $m,n$ 为互素正整数，求 $m+n$。
+
+\q{13}{5} 把两个有限整数集合 $S,T$ 称为\emph{表亲集合}，若满足：（i）元素个数相等；（ii）$S\cap T=\varnothing$；（iii）可以将 $S$ 与 $T$ 的元素一一配对，使每对的两个整数相差恰好 $1$。例如 $\{1,2,5\}$ 与 $\{0,3,4\}$ 是表亲集合。已知某个整数集合 $S$ 恰有 $4040$ 个表亲集合，求 $S$ 的元素个数的最小可能值。
+
+\q{14}{5} 对整数 $a,b$ 定义运算\[a\circ b=\begin{cases}a-b,&a\text{ 为奇数且 }b\text{ 为偶数},\\a+b,&\text{其他情况} .\end{cases}\]求正整数有限数列 $a_1,a_2,\ldots,a_n$ 的个数，使得\[a_1+a_2+\cdots+a_n=12,\qquad a_1\circ a_2\circ\cdots\circ a_n=0.\]第二个式子的运算按从左到右依次进行，即 $a_1\circ a_2\circ a_3=(a_1\circ a_2)\circ a_3$。
+
+\q{15}{6} 求满足下列三个条件的有序七元组 $(a_1,a_2,\ldots,a_7)$ 的个数：\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]\item 对 $1\le k\le7$，$a_k\in\{1,2,3\}$；\item $a_1+a_2+\cdots+a_7$ 是 $3$ 的倍数；\item $a_1a_2a_4+a_2a_3a_5+a_3a_4a_6+a_4a_5a_7+a_5a_6a_1+a_6a_7a_2+a_7a_1a_3$ 是 $3$ 的倍数。\end{enumerate}
+
+\clearpage
+\section*{中文解答}
+\sol{1} 公差是 $20,30$ 的公因数，且必须为正，因此为 $1,2,5,10$。四个第十项之和为 $4\cdot4+9(1+2+5+10)=\boxed{178}$。
+
+\sol{2} 每个方格的左右两侧之间，虫子恰通过一次，且可选下边、上边或对角线。给定十次选线后，各竖线上的移动由上一条的终点和下一条的起点唯一决定，每条竖边至多走一次，两端也同理。因此 $N=3^{10}$，答案 $\boxed{243}$。
+
+\sol{3} 设 $A=(0,0),E=(20,0),B=(0,h)$。设 $DE=k<h$。由 $\angle B=45^\circ$，$C=(\pm14,h-14)$；由 $\angle D=45^\circ$，$C$ 的纵坐标为 $k-|20-x_C|$。若 $x_C=-14$，则 $k=h+20$，矛盾；所以 $C=(14,h-14)$ 且 $k=h-8$。由 $C$ 在横轴上方，$h>14$。可从顶边连 $BD$ 得到的梯形中扣除凹口三角形，或用鞋带公式，面积为 $20h-164$。被 $16$ 整除等价于 $h\equiv1\pmod4$。满足 $14<h<2026$ 的数为 $17,21,\ldots,2025$，共 $\boxed{503}$ 个。
+
+\sol{4} 一位数全部满足。多位数若 $b<10$，首位的位权严格减少，其他位权不增，故 $f(n)<n$；因此恰当且仅当含数字 $9$。用三位补零表示 $000,\ldots,999$，其中含 $9$ 的有 $1000-9^3=271$ 个。另加 $1,\ldots,8$，总数 $\boxed{279}$。
+
+\sol{5} 红、蓝球分别记 $r,b$。约去相同的组合因子，概率相等当且仅当 $(b-2)/3=(r-4)/5$，即 $5b=3r-2$。从 $r,b\ge7$ 出发，最小的五组红球数为 $14,19,24,29,34$，相应总数为 $22,30,38,46,54$，和为 $\boxed{190}$。
+
+\sol{6} 令 $u=x-4$，则抛物线点到圆心的距离平方为
+\[
+ u^2+(u^2/2-41)^2=81+\tfrac14(u^2-80)^2.
+\]
+相切等价于距离平方的导数为零（抛物线参数的切向量处处非零，且半径为正）。驻点为 $u=0,\pm\sqrt{80}$，半径分别为 $41,9,9$，不同半径之和 $\boxed{50}$。
+
+\sol{7} 设卡罗尔首次获币前发生 $k$ 次投掷。对 $k\ge4$，成功的爱丽丝、鲍勃次序有 $2^k-2(k+1)$ 个，每个连同随后卡罗尔出现的概率为 $3^{-(k+1)}$。因此
+\[
+ P=\frac13\sum_{k\ge4}\frac{2^k-2(k+1)}{3^k}
+  =\frac13\left(\frac{16}{27}-\frac{11}{54}\right)=\frac7{54}.
+\]
+所求 $\boxed{754}$。
+
+\sol{8} 记 $AB=BC=a,\ AC=b,\ AI=CI=d$。由海伦公式和 $d^2=r^2+b^2/4$ 得 $d^2=ab^2/(2a+b)$。设 $d/b=p/q$（既约），则可写 $a=mp^2,\ b=m(q^2-2p^2)$。周长比给出 $125(q^2-2p^2)(2p+q)=6q^3$，故 $5\mid q$，且奇数 $q$ 会使左端为奇数，故 $q=10w$。化为
+\[
+ (50w^2-p^2)(p+5w)=12w^3 .
+\]
+左端两因子均与 $w$ 互素，故 $w=1$。由 $p^2<50$，若 $p\le6$，左端至少 $14\cdot6>12$；故 $p=7$。于是 $a=49m,b=2m,d=7m/5$，最小 $m=5$ 确实给出两组三角形，答案 $\boxed{245}$。
+
+\sol{9} 将每项展开为几何级数后，$S=\sum_{n\ge1}\tau(n)10^{-n}$，其中 $\tau(n)$ 为正因数个数。乘 $10^{100}$ 后，小数尾项前四项和为 $0.2828$（$101$ 至 $104$ 的因数数目依次为 $2,8,2,8$）。从第 $5$ 项起用 $\tau(100+j)\le100+j$，尾和小于 $0.002$，因此不产生进位。整数部分末三位为 $100\tau(98)+10\tau(99)+\tau(100)=\boxed{669}$。
+
+\sol{10} 角平分线定理给出 $BD=8t,CD=9t$，其中 $t=CD-BD$ 为正整数。由两点圆幂，$BE=8t^2/25,\ CF=9t^2/25$，故整数条件要求 $t=5s$。又 $AE=200-8s^2>0$，所以 $s\le4$。取 $s=4$ 时，边长 $200,225,340$ 构成三角形，且 $BE=128<200,CF=144<225$。过 $A$ 在 $D$ 与 $BC$ 相切的圆存在（其圆心为 $D$ 处的法线与 $AD$ 的垂直平分线的交点），圆幂保证相应交点都在线段内。故最大值为 $\boxed{340}$。
+
+\sol{11} 选三根的平方根 $u,v,w$，均非零。八个带符号的和若有非相反符号组相等，则只能相差两个符号，推出某两个平方根相等或互为相反数，从而和至多有六个不同值。故恰七个不同值必有一对相反组均给出零。四个互为相反数的组中任选代表，其乘积（差一个整体符号）为 $4e_2-e_1^2$，其中 $e_1,e_2$ 是三根的前两个初等对称多项式。由韦达定理，$(n/6)^2=4(n-11)$，解得 $n=12,132$。当 $n=132$，原式为 $(x-16)(x^2-6x+25)$，取平方根 $4,2+i,2-i$。八个和为两次零及 $\pm8,\ \pm(4+2i),\ \pm(4-2i)$，符合条件。最大 $n=\boxed{132}$。
+
+\sol{12} 两条短边 $10$ 和 $18$ 不能同面，故为对棱，其余四棱等长。可置顶点为 $(\pm5,0,12)$ 和 $(0,\pm9,0)$。由对称性两球心在 $z$ 轴上。外心的高度 $s$ 满足 $25+(12-s)^2=81+s^2$，即 $s=11/3$。对内心高度 $t$，两类面可取平面 $4y-3z+36=0$ 和 $12x+5z=0$，由距离相等得 $(36-3t)/5=5t/13$，即 $t=117/16$。所以 $RS=175/48$，答案 $\boxed{223}$。
+
+\sol{13} 把 $S$ 分成连续块。长度至少三的块使中间元素没有可配对的邻居，故块长只可能是一或二。长度二的块强制使用两端外侧的邻点；单元素块可以向左或向右配。再把仅隔一个整数的相邻块组成一条链。一条只有 $k$ 个单元素块的链中，不能出现向右后紧接向左，故恰有 $k+1$ 种配法，并给出不同的目标集（链上唯一未选的邻点不同）。有一个双元素块的链强制左侧全向左、右侧全向右；有两个便无解。各链可用的邻点互不交，因此 $4040=\prod(k_i+1)$，且双元素块无法减小所需元素个数。拆开任何合数因子 $ab$ 会把代价 $ab-1$ 降为 $(a-1)+(b-1)$。于是用素因子 $2,2,2,5,101$，代价 $\boxed{107}$，把相应的五条隔位链充分分开即可达到。
+
+\sol{14} 按当前总和 $s$ 和当前运算值 $v$ 计数。令 $D(0,0)=1$，其余初值为零。依次遍历 $s=0,\ldots,11$，对所有 $v$ 和 $1\le a\le12-s$，把 $D(s,v)$ 加至 $D(s+a,v-a)$（$v$ 奇且 $a$ 偶），其余加至 $D(s+a,v+a)$。这正对应在有序拆分的末尾加一项，空拆分的首次转移也正确。可复算的对角值为
+\[
+\begin{array}{c|rrrrrrr}
+s&0&2&4&6&8&10&12\\\hline
+D(s,0)&1&0&1&0&13&0&157
+\end{array}
+\]
+因此答案为 $\boxed{157}$。
+
+\Needspace{14\baselineskip}
+\sol{15} 在模 $3$ 下把值 $1,2,3$ 编码为 $1,2,0$。可以枚举前六个值，然后第七个由线性同余唯一确定。下面是完整枚举，指标从 $0$ 起，七个乘积对应下标 $\{i,i+1,i+3\}$ 的循环平移。
+\begin{verbatim}
+from itertools import product
+count = [0] * 8
+for b in product(range(3), repeat=6):
+    a = b + (-sum(b) % 3,)
+    if sum(a[i]*a[(i+1)%7]*a[(i+3)%7] for i in range(7)) % 3 == 0:
+        count[a.count(0)] += 1
+\end{verbatim}
+按零的个数 $0,\ldots,7$ 分类，依次为 $0,84,168,42,56,42,0,1$，总数为 $\boxed{393}$。
+
+\end{document}
+% === US-UH-HSMC-CALCULUS-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc,angles,quotes}
+\setCJKmainfont[AutoFakeSlant=0.16]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist[enumerate]{label=(\alph*),leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\newcommand{\q}[2]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad{\small[原卷第 #2 页]}\quad\ignorespaces}
+\newcommand{\sol}[1]{\par\medskip\Needspace{4\baselineskip}\textbf{第 #1 题}\quad\ignorespaces}
+\newcommand{\opts}[5]{\par{\small\textup{(A)}~#1\quad \textup{(B)}~#2\quad \textup{(C)}~#3\quad \textup{(D)}~#4\quad \textup{(E)}~#5\quad \textup{(F)}~以上皆非}\par}
+\newcommand{\pick}[1]{\textbf{选 #1。}\enspace}
+\newcommand{\calplot}[1]{\par\begin{center}\begin{tikzpicture}[x=.33cm,y=.33cm]
+ \draw[step=1,gray!25,very thin] (-3,-4) grid (7,6);
+ \draw[->] (-3,0)--(7.2,0) node[right]{$x$};
+ \draw[->] (0,-4)--(0,6.2) node[above]{$y$};
+ \foreach \i in {-2,1,2,3,4,5,6}{\draw (\i,.11)--(\i,-.11) node[below]{\scriptsize\i};}
+ \foreach \i in {-3,-2,-1,1,2,3,4,5}{\draw (.11,\i)--(-.11,\i) node[left]{\scriptsize\i};}
+ \foreach \name/\xx/\yy in {#1}{\fill (\xx,\yy) circle (2pt) node[above right]{$\name$};}
+\end{tikzpicture}\end{center}\par}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 休斯敦大学高中数学竞赛}\par\smallskip
+微积分卷\par
+{\small 2026-01-31}
+\end{center}
+\href{https://mathcontest.uh.edu/Exams2026/UH_Calculus_Contest_2026.pdf}{大学官网试卷}\quad \href{https://mathcontest.uh.edu/Exams2026/index.html}{赛事档案}\par
+第 1--25 题为单项选择，第 26--30 题为填答。\par
+\section*{题面}
+\q{1}{1} 矩形的底边在 $x$ 轴上，两个上顶点在抛物线 $y=1-x^2$ 上。求矩形面积的最大值。
+\opts{$8\sqrt3/9$}{$4\sqrt3/9$}{$4/3$}{$2\sqrt6/9$}{$2\sqrt3/9$}
+
+\q{2}{1} 设 $f\colon\mathbb R\to\mathbb R$ 满足 $f(x)=10\cos(9x)$。求 $f^{(4)}(0)+f^{(5)}(0)+f^{(6)}(0)$。
+\opts{$10(9^4-9^5+9^6)$}{$10(9^4+9^6)$}{$10(-9^4+9^6)$}{$10(9^4-9^6)$}{$10(9^4+9^5+9^6)$}
+
+\q{3}{2} 求椭圆 $x^2+2xy+4y^2=12$ 在点 $(2,1)$ 处的切线斜率。
+\opts{$1/2$}{$2$}{$-2$}{$-1/2$}{$1/3$}
+
+\q{4}{2} 求极限 $\displaystyle\lim_{x\to0}\frac{\sin(x^2)(5-x)}{3x^2}$。
+\opts{$5/3$}{$3/5$}{$1$}{$0$}{极限在实数范围内不存在}
+
+\q{5}{2} 设常数 $a>0$。求 $\displaystyle\int_0^a\frac{x}{a^2+x^2}\,dx$。
+\opts{$a$}{$\ln(a)/2$}{$1$}{$\ln(2)/2$}{$\ln(2)$}
+
+\q{6}{3} 一种放射性物质按 $m(t)=m_0e^{-kt}$ 衰变，$t$ 以年计，$m$ 以克计，$k>0$。已知半衰期为 $50$ 年，求 $75$ 年后剩余质量（克）。
+\opts{$m_0\,2^{-2/3}$}{$m_0e^{-2/3}$}{$m_0\,2^{-3/2}$}{$m_0e^{-3/2}$}{$m_0/3$}
+
+\q{7}{3} 立方体的表面积以每小时 $600$ 平方英寸的速度增加。当棱长为 $10$ 英寸时，体积的变化率为多少立方英寸每小时？
+\opts{$1000$}{$1200$}{$1400$}{$1500$}{$1750$}
+
+\q{8}{3} 设 $f(x)=x^{x^2}$，定义域为 $(0,\infty)$。求 $f'(e)$。
+\opts{$e^{e^2}(4e)$}{$e^{e^2}(3e)$}{$e^{e^2}(2e)$}{$e^{2e}$}{$e^{e^2-1}e^2$}
+
+\Needspace{9\baselineskip}
+\q{9}{4} 设 $A,B$ 为常数，且
+\[
+ f(x)=\begin{cases}
+ A\ln x+e^2,&0<x<e,\\
+ B\cos(\pi x/e)+x^2,&x\ge e.
+ \end{cases}
+\]
+若 $f$ 在 $x=e$ 处可导，求 $B$。
+\opts{$-2e^2$}{$2e^2$}{$\pi e^2$}{$-\pi e^2$}{$-e^2$}
+
+\q{10}{4} 某发育中的人体器官在第 $t$ 个月的体积为 $G(t)=40\exp(-2e^{-t/10})$ 立方厘米。问在何时增长最快？
+\opts{$0$ 个月}{$\ln 2$ 个月}{$10\ln 2$ 个月}{$10$ 个月}{$10/\ln 2$ 个月}
+
+\q{11}{4} 把长为 $L>0$ 的绳子分成 $\gamma L$ 和 $(1-\gamma)L$ 两段，分别围成正方形和圆，其中 $0<\gamma<1$。求使两部分面积之和最小的 $\gamma$。
+\opts{$4/(\pi+4)$}{$1/2$}{$3/4$}{$2/(\pi+2)$}{$1/(\pi+1)$}
+
+\q{12}{5} 立体 $S$ 的底面是 $xy$ 平面上由 $x=3-y^2$ 与 $x=0$ 围成的区域。垂直于 $x$ 轴的截面均为正方形。求 $S$ 的体积。
+\opts{$9$}{$18$}{$9/2$}{$3$}{$9\pi/2$}
+
+\q{13}{5} 小球从高度 $H$ 在真空中自由下落至地面，其高度为 $z(t)=H-gt^2/2$，其中 $g>0$，长度以米计，时间以秒计。求整个下落过程中的平均速度。
+\opts{$-\sqrt{gH/2}$}{$-gH$}{$-\sqrt{gH}$}{$-2\sqrt{gH}$}{$-gH/\sqrt2$}
+
+\q{14}{5} 求 $\displaystyle\int_0^1 x\sqrt{1-x^4}\,dx$。
+\opts{$1$}{$2$}{$\pi/16$}{$\pi/8$}{$\pi^2/4$}
+
+\q{15}{6} 先对 $x$ 再对 $r$ 取极限，求 $\displaystyle\lim_{r\to\infty}\lim_{x\to\infty}\left(\frac{(\ln x)^r}{x}+\frac{\sin r}{r}\right)$。
+\opts{$-1$}{$1$}{$e$}{$1/e$}{$0$}
+
+\q{16}{6} 对一切非零实数 $x$，定义 $F(x)=\displaystyle\int_0^{1+1/x}xt\,dt$。求 $\displaystyle\lim_{x\to\infty}F'(x)$。
+\opts{$1/2$}{$1/4$}{$0$}{$-1/4$}{$-1/2$}
+
+\q{17}{6} 求 $\displaystyle\int_0^{\pi/6}\frac{\sin\theta+\sin\theta\tan^2\theta}{\sec^2\theta}\,d\theta$。
+\opts{$1-\sqrt3/2$}{$1/2$}{$1$}{$2$}{$1+2/\sqrt3$}
+
+\q{18}{7} 质点在数轴上的位置 $x(t)$ 满足 $\displaystyle\frac{dx}{dt}=\arctan(3-x^2)$。问在哪些位置 $x$，质点的加速度为正？
+\opts{$-\sqrt3<x<\sqrt3$}{$x<-\sqrt3$ 或 $x>\sqrt3$}{$-\sqrt3<x<0$ 或 $x>\sqrt3$}{$x<-\sqrt3$ 或 $0<x<\sqrt3$}{无此位置}
+
+\q{19}{7} 设 $N$ 为正整数，$f$ 在 $\mathbb R$ 上可导，且 $f'(x)=0$ 恰有 $N$ 个不同实根。求最小的正整数 $S$，使得满足这些条件的 $f$ 不可能拥有至少 $S$ 个不同的零点。
+\opts{$N+4$}{$N+3$}{$N+2$}{$N+1$}{$N$}
+
+\q{20}{7} 求 $\displaystyle\lim_{x\to\infty}(x^2\arctan x+\sin x)\frac{d}{dx}\arctan x$。
+\opts{$1$}{$\pi$}{$2/\pi$}{$\pi/2$}{$\pi/4$}
+
+\q{21}{8} 设 $f$ 在 $\mathbb R$ 上可导，$f(3)=5$，且对任意实数 $x$，$|f'(x)|\le M$，其中 $M>0$。求能保证 $f(7)\le37$ 的最大 $M$。
+\opts{$5$}{$6$}{$7$}{$8$}{$9$}
+
+\q{22}{8} 求 $a\in[0,\pi)$，使
+\[
+ \lim_{n\to\infty}\frac{\pi-a}{n}\sum_{i=1}^n
+ \sin\left(a+i\frac{\pi-a}{n}\right)=\frac32.
+\]
+\opts{$0$}{$\pi/6$}{$\pi/4$}{$\pi/3$}{$2\pi/3$}
+
+\q{23}{8} 某人从 $t=0$ 开始训练，技能水平 $S(t)$ 满足 $S(0)=0$，且对 $t\ge0$ 有 $0\le S(t)<L$，其中 $L>0$。若 $S'(t)=6(L-S(t))$，求 $\displaystyle\lim_{t\to\infty}S(t)$。
+\opts{$L$}{$0$}{$L/6$}{$L/3$}{$L/2$}
+
+\q{24}{9} 设 $f(x)=\ln(\ln(x^2))$，定义域为 $(1,\infty)$，$f^{-1}$ 为其反函数。求 $(f^{-1})'(\ln 2)$。
+\opts{$1/e$}{$1/e^2$}{$e^2$}{$e$}{$1/\ln 2$}
+
+\q{25}{9} 微分方程 $x'=x^2$ 满足初始条件 $x(0)=3$ 的特解，在某个 $T>0$ 满足 $\displaystyle\lim_{t\to T^-}x(t)=+\infty$。求 $T$。
+\opts{$3$}{$1/3$}{$1$}{$e$}{$1/e$}
+
+\Needspace{12\baselineskip}
+\q{26}{9} 原图各点中，$C=(5,3)$。设 $f(x)=5x^2+6x+p$，其图像经过 $C$。求该图像在 $C$ 处的切线斜率。
+\calplot{A/-2/3,B/1/4,C/5/3,D/6/1,E/3/5,F/2/-2}
+
+\Needspace{12\baselineskip}
+\q{27}{10} 原图各点中，$D=(4,2)$。函数 $g(x)=3x^2-8x$ 的一个原函数 $f$ 的图像经过 $D$。求 $f(1)$。
+\calplot{A/-2/1,B/1/5,C/6/3,D/4/2,E/3/4,F/3/-2}
+
+\Needspace{12\baselineskip}
+\q{28}{10} 原图各点中，$E=(5,3)$。设 $f(x)=px^2-30x+q$，其图像经过 $E$，在该点的切线水平。求 $p$。
+\calplot{A/-2/1,B/3/4,C/1/3,D/2/1,E/5/3,F/2/-2,G/6/-2,H/5/-3}
+
+\Needspace{12\baselineskip}
+\q{29}{11} 下图仅标出原图中本题所用的点 $D=(4,2)$。设 $f(x)=x^3-Mx+N$，其图像经过 $D$，在该点的法线斜率为 $-1/2$。求 $M$。
+\calplot{D/4/2}
+
+\Needspace{12\baselineskip}
+\q{30}{11} 下图仅标出原图中本题所用的点 $C=(2,3)$、$E=(5,4)$。已知 $f'(x)=2(x-m)(x-n)^3$，且 $f$ 在 $C$、$E$ 两点各有一个局部极值。求 $m+n$。
+\calplot{C/2/3,E/5/4}
+
+\clearpage
+\section*{中文解答}
+\sol{1} \pick{B} 对称的上顶点为 $(\pm x,1-x^2)$，其中 $0<x<1$。面积 $A(x)=2x(1-x^2)$，其导数 $2-6x^2$ 在 $x=1/\sqrt3$ 两侧分别为正、负，故最大值为 $4\sqrt3/9$。
+
+\sol{2} \pick{D} 每求导一次，余弦相位增加 $\pi/2$，振幅乘以 $9$。在 $x=0$ 处，四、五、六阶导数分别为 $10\cdot9^4,0,-10\cdot9^6$。
+
+\sol{3} \pick{D} 隐式求导得到 $(x+4y)y'=-(x+y)$。在 $(2,1)$ 处，分母 $x+4y=6\ne0$，故 $y'=-3/6=-1/2$。
+
+\sol{4} \pick{A} 把式子写成 $\frac{5-x}{3}\frac{\sin(x^2)}{x^2}$。两因子的极限分别是 $5/3$ 和 $1$。
+
+\sol{5} \pick{D} 作代换 $u=a^2+x^2$，则 $du=2x\,dx$，积分为 $\frac12\ln(2a^2/a^2)=\frac12\ln 2$。
+
+\sol{6} \pick{C} 由 $e^{-50k}=1/2$ 得 $e^{-75k}=(1/2)^{3/2}$，所以剩余 $m_0\,2^{-3/2}$ 克。
+
+\sol{7} \pick{D} 设棱长为 $s$。由 $S=6s^2$ 得 $s'=600/(12s)$。于是 $V'=3s^2s'=150s$，在 $s=10$ 时为 $1500$ 立方英寸每小时。
+
+\sol{8} \pick{B} 由 $\ln f=x^2\ln x$ 得 $f'=x^{x^2}(2x\ln x+x)$，代入 $x=e$ 得 $3e\cdot e^{e^2}$。
+
+\sol{9} \pick{A} 连续性要求 $A+e^2=-B+e^2$。右侧导数在 $e$ 处为 $2e$，左侧为 $A/e$，故 $A=2e^2$、$B=-2e^2$。这也满足可导的充分条件。
+
+\sol{10} \pick{C} 令 $u=e^{-t/10}$，则 $G'(t)=8u e^{-2u}$。在 $t\ge0$ 时 $0<u\le1$，$u e^{-2u}$ 的导数为 $e^{-2u}(1-2u)$，故最大值在 $u=1/2$ 取得，即 $t=10\ln 2$。
+
+\sol{11} \pick{A} 面积除以 $L^2$ 为 $\gamma^2/16+(1-\gamma)^2/(4\pi)$。这是严格凸二次函数，令导数 $\gamma/8-(1-\gamma)/(2\pi)$ 为零，得 $\gamma=4/(\pi+4)\in(0,1)$。
+
+\sol{12} \pick{B} 固定 $x\in[0,3]$，截面边长为 $2\sqrt{3-x}$。体积是 $\int_0^3 4(3-x)\,dx=18$。
+
+\sol{13} \pick{A} 落地时间 $T=\sqrt{2H/g}$，位移为 $-H$，平均速度为 $-H/T=-\sqrt{gH/2}$。
+
+\sol{14} \pick{D} 作代换 $u=x^2$，得到 $\frac12\int_0^1\sqrt{1-u^2}\,du$。积分等于单位圆面积的四分之一，乘以 $1/2$ 得 $\pi/8$。
+
+\sol{15} \pick{E} 固定 $r>0$，设 $u=\ln x$，则 $(\ln x)^r/x=u^r e^{-u}\to0$。内层极限为 $\sin r/r$，再令 $r\to\infty$ 得 $0$。
+
+\sol{16} \pick{A} $F(x)=\frac{x}{2}(1+1/x)^2=\frac12(x+2+x^{-1})$，所以 $F'(x)=\frac12(1-x^{-2})\to1/2$。
+
+\sol{17} \pick{A} 在积分区间上，由 $1+\tan^2\theta=\sec^2\theta$，被积函数化为 $\sin\theta$。积分为 $1-\cos(\pi/6)=1-\sqrt3/2$。
+
+\sol{18} \pick{C} 链式法则给出 $x''=-2x\,\arctan(3-x^2)/(1+(3-x^2)^2)$。反正切与自变量同号，故加速度为正当且仅当 $x(3-x^2)<0$，即 $-\sqrt3<x<0$ 或 $x>\sqrt3$。
+
+\sol{19} \pick{C} 若有 $N+2$ 个不同零点，逐对相邻零点用罗尔定理，会得到至少 $N+1$ 个不同的导数零点。界可达到，因为 $\prod_{j=0}^N(x-j)$ 有 $N+1$ 个不同零点，其一阶导数的次数为 $N$，由罗尔定理恰有 $N$ 个不同实根。所求为 $N+2$。
+
+\sol{20} \pick{D} 乘上导数 $1/(1+x^2)$，第一项变成 $[x^2/(1+x^2)]\arctan x\to\pi/2$，第二项 $\sin x/(1+x^2)\to0$。
+
+\sol{21} \pick{D} 中值定理给出 $f(7)\le5+4M$，故 $M=8$ 有效。若 $M>8$，取 $f(x)=5+M(x-3)$，则 $f(7)=5+4M>37$，从而 $8$ 最大。
+
+\sol{22} \pick{D} 这是 $\int_a^\pi\sin x\,dx=1+\cos a$ 的右端点黎曼和。等式等价于 $\cos a=1/2$，在 $[0,\pi)$ 中唯一解为 $\pi/3$。
+
+\sol{23} \pick{A} 令 $U(t)=L-S(t)$，则 $U'=-6U$ 且 $U(0)=L$，于是 $S(t)=L(1-e^{-6t})\to L$。
+
+\sol{24} \pick{D} $f(e)=\ln 2$，且 $f'(x)=1/(x\ln x)>0$。反函数求导公式给出 $(f^{-1})'(\ln 2)=1/f'(e)=e$。
+
+\sol{25} \pick{B} 在初值附近 $x>0$，从而 $(1/x)'=-1$，积分得 $x(t)=1/(1/3-t)$。该解在整个 $t<1/3$ 区间有效，且当 $t\to(1/3)^-$ 时发散至正无穷，故 $T=1/3$。
+
+\sol{26} $f'(x)=10x+6$，故切线斜率为 $f'(5)=\boxed{56}$。
+
+\sol{27} $f(x)=x^3-4x^2+K$。由 $f(4)=2$ 得 $K=2$，所以 $f(1)=1-4+2=\boxed{-1}$。
+
+\sol{28} 水平切线给出 $f'(5)=10p-30=0$，故 $p=\boxed{3}$。
+
+\sol{29} 切线与斜率为 $-1/2$ 的法线垂直，故切线斜率为 $2$。于是 $f'(4)=48-M=2$，得到 $M=\boxed{46}$。
+
+\sol{30} 两点处的导数均为零，横坐标互异，因此 $\{m,n\}=\{2,5\}$，于是 $m+n=\boxed{7}$。
+
+\end{document}
