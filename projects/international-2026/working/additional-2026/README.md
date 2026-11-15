@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 15 日，本目录收录 **574 份赛卷、4,086 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 15 日，本目录收录 **580 份赛卷、4,173 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -908,3 +908,16 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [圣迭戈 CCA Math Bonanza 数学竞赛 · 第 II 组 · 团体赛](../collections/README.md#us-ccamb-div2-team-2026) | 2026-04-11 | 10 | [官方题面](https://drive.google.com/file/d/1KJvwnNMCnz0jnJKhqRR6mttj8StRN2P_/view) · [官方题解](https://drive.google.com/file/d/146gDJo0nXQKz73DnYhOez7hZ4pNjmJvZ/view) |
 | [圣迭戈 CCA Math Bonanza 数学竞赛 · 第 II 组 · 闪电轮](../collections/README.md#us-ccamb-div2-lightning-2026) | 2026-04-11 | 20 | [官方题面](https://drive.google.com/file/d/1klJHa41ocklNd68kgRRv8nNk50ImT6BA/view) · [官方题解](https://drive.google.com/file/d/146gDJo0nXQKz73DnYhOez7hZ4pNjmJvZ/view) |
 | [圣迭戈 CCA Math Bonanza 数学竞赛 · 第 II 组 · 加赛](../collections/README.md#us-ccamb-div2-tiebreak-2026) | 2026-04-11 | 4 | [官方题面](https://drive.google.com/file/d/1-oMls_ZvjcVkHhSJc3OpZ59rrwKljq8G/view) · [官方题解](https://drive.google.com/file/d/146gDJo0nXQKz73DnYhOez7hZ4pNjmJvZ/view) |
+
+## 2026 年 11 月 15 日续录 · 宾大数学竞赛上海场与费城场
+
+本批共 6 卷、87 个原卷题位。上海场高中组收齐应用、理论、证明、接力和团体 5 卷；费城第 5 届宾大数学竞赛收录高级组个人卷。两场共用题按各原卷题位保留，上海接力保留六组及座次依赖，团体卷按六道大题统计，保留 15 个小问。[主办方档案](https://www.pennmathcontest.com/archive) · [逐卷质检](../../qa/batches-2026-11-15.md#batch-2026-11-15-penn)
+
+| 赛卷 | 比赛日期 | 题位 | 底本 |
+|---|---|---:|---|
+| [宾大数学竞赛上海场 · 高中组 · 应用卷](../collections/README.md#cn-pmc-aseeder-senior-applied-2026) | 2026-05-16 至 05-17 | 10 | [官方题面](https://drive.google.com/file/d/1lqKwTwJjcokwXCLYMO2T_6GTLUyN0YfM/view) · [官方题解](https://drive.google.com/file/d/1MMQXT2TqY1Rov3wOr0RcZcfLAPTU9gyo/view) |
+| [宾大数学竞赛上海场 · 高中组 · 理论卷](../collections/README.md#cn-pmc-aseeder-senior-theoretical-2026) | 2026-05-16 至 05-17 | 10 | [官方题面](https://drive.google.com/file/d/1fl8Dn9A4shdOPlZjg5xH7uM0qXu_BDFQ/view) · [官方题解](https://drive.google.com/file/d/1VDcBBhlQVvONcFSqRsFE3DRUDpFe3aWw/view) |
+| [宾大数学竞赛上海场 · 高中组 · 证明卷](../collections/README.md#cn-pmc-aseeder-senior-proof-2026) | 2026-05-16 至 05-17 | 10 | [官方题面](https://drive.google.com/file/d/1tw6bXXNFsUED8mwulVqOlETXB0gt2Gq3/view) · [官方题解](https://drive.google.com/file/d/18XeCgM9eWLMDzbNm3CX3kdui0zb68MIv/view) |
+| [宾大数学竞赛上海场 · 高中组 · 接力卷](../collections/README.md#cn-pmc-aseeder-senior-relay-2026) | 2026-05-16 至 05-17 | 36 | [官方题面](https://drive.google.com/file/d/1ovIx8l9R1L3PKvGBBud-Zun94C28bNfH/view) · [官方题解](https://drive.google.com/file/d/1eFbj78-SCO7LTjVU761lZ-OZwFS8aB8o/view) |
+| [第五届宾大数学竞赛（费城） · 高级组 · 个人卷](../collections/README.md#us-pmc-v-advanced-individual-2026) | 2026-04-18 | 15 | [官方题面](https://drive.google.com/file/d/1CP71TnQze0XnZaFkxGMOYYaFs3spu7et/view) · [官方题解](https://drive.google.com/file/d/16ukAj2XWTSkV_TqE1AoZ9jQxqqR_jmi2/view) |
+| [宾大数学竞赛上海场 · 高中组 · 团体卷](../collections/README.md#cn-pmc-aseeder-senior-team-2026) | 2026-05-16 至 05-17 | 6 | [官方题面](https://drive.google.com/file/d/1HrA__8H7uWlPrkfqaz7lE11tfCO7fRxf/view) · [官方题解](https://drive.google.com/file/d/1xhnUvJV1n45H_Zz-10t88V1M3qgyZYIR/view) |

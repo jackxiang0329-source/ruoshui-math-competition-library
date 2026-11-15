@@ -12,14 +12,14 @@
 | [保加利亚](#bulgaria) | 25 |
 | [中欧](#central-europe) | 65 |
 | [克罗地亚](#croatia) | 32 |
-| [东亚与东南亚](#east-southeast-asia) | 17 |
+| [东亚与东南亚](#east-southeast-asia) | 22 |
 | [东欧](#eastern-europe) | 69 |
 | [法国](#france) | 22 |
 | [国际奥赛与跨国赛](#global) | 21 |
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲与加勒比](#latin-america) | 34 |
 | [中东与非洲](#middle-east-africa) | 10 |
-| [美国与加拿大](#north-america) | 117 |
+| [美国与加拿大](#north-america) | 118 |
 | [北欧](#northern-europe) | 11 |
 | [俄罗斯](#russia) | 42 |
 | [塞尔维亚](#serbia) | 28 |
@@ -274,6 +274,11 @@
 | <a id="jp-pilame-prelim-2026"></a>[JP-PILAME-PRELIM-2026](east-southeast-asia.tex#L1053) | [全球补充](../additional-2026/README.md) |
 | <a id="jp-pilame-final-part1-2026"></a>[JP-PILAME-FINAL-PART1-2026](east-southeast-asia.tex#L1212) | [全球补充](../additional-2026/README.md) |
 | <a id="jp-pilame-final-part2-2026"></a>[JP-PILAME-FINAL-PART2-2026](east-southeast-asia.tex#L1294) | [全球补充](../additional-2026/README.md) |
+| <a id="cn-pmc-aseeder-senior-applied-2026"></a>[CN-PMC-ASEEDER-SENIOR-APPLIED-2026](east-southeast-asia.tex#L1431) | [全球补充](../additional-2026/README.md) |
+| <a id="cn-pmc-aseeder-senior-theoretical-2026"></a>[CN-PMC-ASEEDER-SENIOR-THEORETICAL-2026](east-southeast-asia.tex#L1503) | [全球补充](../additional-2026/README.md) |
+| <a id="cn-pmc-aseeder-senior-proof-2026"></a>[CN-PMC-ASEEDER-SENIOR-PROOF-2026](east-southeast-asia.tex#L1575) | [全球补充](../additional-2026/README.md) |
+| <a id="cn-pmc-aseeder-senior-relay-2026"></a>[CN-PMC-ASEEDER-SENIOR-RELAY-2026](east-southeast-asia.tex#L1647) | [全球补充](../additional-2026/README.md) |
+| <a id="cn-pmc-aseeder-senior-team-2026"></a>[CN-PMC-ASEEDER-SENIOR-TEAM-2026](east-southeast-asia.tex#L1847) | [全球补充](../additional-2026/README.md) |
 
 <a id="eastern-europe"></a>
 
@@ -615,6 +620,7 @@
 | <a id="us-ccamb-div2-team-2026"></a>[US-CCAMB-DIV2-TEAM-2026](north-america.tex#L13034) | [全球补充](../additional-2026/README.md) |
 | <a id="us-ccamb-div2-lightning-2026"></a>[US-CCAMB-DIV2-LIGHTNING-2026](north-america.tex#L13107) | [全球补充](../additional-2026/README.md) |
 | <a id="us-ccamb-div2-tiebreak-2026"></a>[US-CCAMB-DIV2-TIEBREAK-2026](north-america.tex#L13362) | [全球补充](../additional-2026/README.md) |
+| <a id="us-pmc-v-advanced-individual-2026"></a>[US-PMC-V-ADVANCED-INDIVIDUAL-2026](north-america.tex#L13411) | [全球补充](../additional-2026/README.md) |
 
 <a id="northern-europe"></a>
 

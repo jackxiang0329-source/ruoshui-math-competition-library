@@ -1427,3 +1427,475 @@ for x in range(n):
 各列贡献相加，再加上 $23$ 个常值函数，得 $\boxed{4396481}$。
 
 \end{document}
+% === CN-PMC-ASEEDER-SENIOR-APPLIED-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\four}[4]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\s{#1}{}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 宾大数学竞赛上海场}\par\medskip
+{\large 高中组 · 应用卷}\par\medskip
+{\small 2026-05-16 至 05-17\quad 10 题位}
+\end{center}
+\href{https://www.pennmathcontest.com/archive}{主办方档案}\quad \href{https://drive.google.com/file/d/1lqKwTwJjcokwXCLYMO2T_6GTLUyN0YfM/view}{官方题面}\quad \href{https://drive.google.com/file/d/1MMQXT2TqY1Rov3wOr0RcZcfLAPTU9gyo/view}{官方题解}
+
+
+
+\section*{题面}
+
+赛会日期按主办方档案。题目中的原有计算单位及答案编码保留。
+
+\q{1} 从原点沿正横轴走 $1$，以后每段逆时针转 $90^\circ$，长度减半。若极限点为 $(a,b)$、$ab=m/n$ 为最简正分数，求 $m+n$。
+
+\q{2} 二十名学生的原成绩互异。均匀选三人，把其中最高成绩调到满分，并将全班分数按同一规则上调、超过满分者截为满分。等概率抽一名学生，问其为满分的概率的最简分子与分母之和。
+
+\q{3} 边长 $3$ 英寸的正六边形 $ABCDEF$ 把 $A$ 对折到对顶点 $D$，折痕长为 $a\sqrt b$（最简根式）。求 $10a+b$。
+
+\q{4} 从标准 $52$ 张洗匀的牌顶逐张抽，不放回，直到出现第一张 J。所抽牌数的期望写为最简分数 $m/n$，求 $m+n$。
+
+\q{5} 每次投篮必进，且相互独立地等概率获得 $2$ 分或 $3$ 分。在投球过程恰好达到 $25$ 分的条件下，问三分球比两分球多的概率的最简分子与分母之和。
+
+\q{6} 总量 $91$ 加仑的冰品装满 $42$ 个相同圆台容器。上下直径分别为 $12,10$ 英寸，按高度相加堆叠。$1$ 加仑等于 $231$ 立方英寸，$1$ 英尺等于 $12$ 英寸。总高为 $a/(b\pi)$ 英尺，求互素的 $a,b$ 之和。
+
+\q{7} 三十一首歌中有五首进入榜单前五，其中一首为《Espresso》。在保证至少选一首前五歌曲的条件下，等概率选三首不同的歌并随机排序。听完首歌、知道它不是《Espresso》后离场，求之后两首有《Espresso》的条件概率的最简分子与分母之和。
+
+\q{8} 圆锥形蜡烛底半径 $3$ 英寸，从尖端到圆底分红、白、蓝三层，高 $3,2,1$ 英寸，燃烧体积速率分别为 $\pi/8,\pi/3,5\pi/12$ 立方英寸每分钟。点燃后从边长 $528$ 英尺的正方形东北角向南出发，沿南、西、北、东循环，速度分别为 $2,3,4,3$ 英里每小时。求燃尽时距起点多少英尺，取最接近的整数。
+
+\q{9} 冰品店有 $B$ 种口味。某口味若比 $A$ 种更畅销，且每小时总顾客数为 $x$，其每小时净利润为 $6(A+1)x/B-9$。固定 $x=10$，在所有口味的利润非负时使 $B$ 取最大。求总净利润。
+
+\q{10} 在 $x,y\ge0$ 且 $2x+\lvert x-4\rvert+2y+\lvert y-5\rvert\le30$ 下，$x^{3/2}y^{1/2}$ 的最大值写为最简 $a\sqrt b$。求 $\lfloor a+b\rfloor$。
+
+\clearpage\section*{参考解答}
+
+\sol{1} 用复数记位置，极限为 $\sum_{k\ge0}(i/2)^k=1/(1-i/2)=(4+2i)/5$，乘积 $8/25$，故 $33$。
+
+\sol{2} 被抽学生在原三人中概率为 $3/20$ 且其中最高概率为 $1/3$。若不在原三人中，四人中最高的概率为 $1/4$，恰是变满分的条件。合为 $(3/20)(1/3)+(17/20)(1/4)=21/80$，所求 $101$。
+
+\sol{3} 折痕为 $AD$ 的中垂线，通过另两条相对边的中点。内切圆半径为 $3\sqrt3/2$，折痕长为 $3\sqrt3$，得 $33$。
+
+\sol{4} 四张 J 将其余 $48$ 张分成五个空隙。对任一五元非负数组总和为 $48$，它对应唯一一组 J 的四个位置，故五个空隙各期望 $48/5$。首张 J 的位置期望 $53/5$，故 $58$。
+
+\sol{5} 两类进球数 $(x,y)$ 只能为 $(11,1),(8,3),(5,5),(2,7)$。正分步长使同一路径最多一次达到 $25$，因此可以直接按命中路径计概率。各权重为 $\binom{x+y}{y}2^{-x-y}$，乘 $2^{12}$ 后为 $12,330,1008,288$。仅末组满足条件，概率 $16/91$，故 $107$。若投球场次有外部停止规则，则需另外指定。
+
+\sol{6} 每桶体积为 $91\cdot231/42$。圆台上下半径为 $6,5$，故体积 $\pi h(36+30+25)/3=91\pi h/3$。解得 $h=33/(2\pi)$，总高 $42h/12=231/(4\pi)$，得 $235$。
+
+\sol{7} 任选有效的有序三首，共 $6(\binom{31}3-\binom{26}3)=11370$ 种。扣去它在第一位的 $30\cdot29$ 种，分母 $10500$。在后两位出现有 $2\cdot30\cdot29=1740$ 种，概率 $29/175$，编码 $204$。
+
+\sol{8} 距尖端高 $h$ 所截圆锥体积为 $\pi h^3/12$。逐层相减再除速率，时间依次为 $18,49/2,91/5$ 分钟，总 $607/10$。一圈 $3+2+3/2+2=17/2$ 分钟。七圈后余 $6/5$ 分钟，以 $176$ 英尺每分钟向南走 $1056/5$ 英尺，取整 $211$。
+
+\sol{9} 最不畅销的口味对应 $A=0$，故 $60/B-9\ge0$，最大取 $6$。利润求和为 $\sum_{A=0}^5(10A+1)=156$。
+
+\sol{10} 平方后最大化 $x^3y$。因单调，只考察上边界：$0\le x\le4$ 时 $y=(31-x)/3$；$4\le x\le8$ 时 $y=13-x$；$8\le x\le29/3$ 时 $y=29-3x$。导数分别与 $93-4x,39-4x,87-12x$ 同号，先增后减，故最大在 $(8,5)$，原目标 $16\sqrt{10}$，所求 $26$。
+
+\end{document}
+% === CN-PMC-ASEEDER-SENIOR-THEORETICAL-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\four}[4]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\s{#1}{}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 宾大数学竞赛上海场}\par\medskip
+{\large 高中组 · 理论卷}\par\medskip
+{\small 2026-05-16 至 05-17\quad 10 题位}
+\end{center}
+\href{https://www.pennmathcontest.com/archive}{主办方档案}\quad \href{https://drive.google.com/file/d/1fl8Dn9A4shdOPlZjg5xH7uM0qXu_BDFQ/view}{官方题面}\quad \href{https://drive.google.com/file/d/1VDcBBhlQVvONcFSqRsFE3DRUDpFe3aWw/view}{官方题解}
+
+
+
+\section*{题面}
+
+几何角度依题意使用度数。对于原题条件不足或矛盾之处，解答给出具体原因。
+
+\q{1} 复数 $x,y,z$ 对 $n=1,2,3$ 满足 $x^n+y^n+z^n=n$。求 $x^{-3}+y^{-3}+z^{-3}$。
+
+\q{2} 正十五边形 $ABCDEFGHIJKLMNO$ 的中心为 $Q$。$BL,DM$ 相交于 $P$，$PQ,DL$ 相交于 $R$，$IR,HP$ 相交于 $S$。角度用度数，求 $\lfloor\angle BPD+\angle DRP+10PQ/QK+\angle FQG\rfloor$。
+
+\q{3} 整数边三角形的一个角等于 $\arctan(1/2)+\arctan(1/3)+\arctan(7/23)$。求周长的最小值。
+
+\q{4} 检验是否存在复数 $z$ 满足 $\lvert z\rvert^2=\lvert z+1\rvert^2-\lvert z+2\rvert^2$。原题要求在此条件下求 $\lvert(z+1)(z+1)\rvert$。
+
+\q{5} 正实数 $D,F,U$ 满足 $D^2-F^2=13,\tan U=6/D,\tan(\pi/3-U)=7/F$。求 $\lfloor DF\rfloor$。
+
+\q{6} 设 $\operatorname{ReLU}(x)=\max(0,x)$，$\sigma(x)=(1+e^{-x})^{-1}$。在 $[-100,100]$ 上，方程 $\sin(\pi\,\operatorname{ReLU}(x))=\sigma(x)$ 有几个根？
+
+\q{7} 求最小整数 $n\ge100$，使 $(n+1)+\cdots+2n$ 是平方数。
+
+\q{8} 两列严格递增的正整数对满足 $a_k/b_k<5/12<(a_k+1)/(b_k+2)$。求 $b_{100}-a_{100}$，并说明所需的枚举约定。
+
+\q{9} 直角三角形两直角边 $a\le b$，贴直角作内接正方形，其面积是三角形面积的 $1/n$。设 $r_n=a/b$，求 $\lfloor\sum_{n=2}^{2026}\sqrt{r_n}\rfloor$。
+
+\q{10} 设 $F_i$ 为从 $F_1=F_2=1$ 起的斐波那契数。若 $\sum_{i,j,k\ge1} F_i j(F_i+F_j+F_k)/((F_i j+F_j k+F_k i)5^{i+j+k})=m/n$，求互素的 $m,n$ 之和。
+
+\clearpage\section*{参考解答}
+
+\sol{1} 牛顿恒等式给三阶初等对称量为 $1,-1/2,1/6$，故三个倒数的初等对称量为 $-3,6,6$。其立方和为 $(-3)^3-3(-3)6+3\cdot6=45$。
+
+\sol{2} 令 $Q$ 为原点、$A=(1,0)$，字母顺序每次转 $24^\circ$。两弦交角给 $\angle BPD=(48+24)/2=36^\circ$，$\angle FQG=24^\circ$。$BL$ 为 $x\cos36^\circ-y\sin36^\circ=1/2$，$DM$ 为 $x=\cos72^\circ$。由 $\cos36^\circ\cos72^\circ=1/4$，得到 $P=(\cos72^\circ,-\cos72^\circ\cot36^\circ)$，故 $QP$ 的方向角为 $-54^\circ$。$DL$ 为 $x\cos12^\circ-y\sin12^\circ=\cos84^\circ$，此式左边在 $Q$ 为零，在 $P$ 大于 $\cos72^\circ\cos12^\circ>\cos84^\circ$，所以 $R$ 在线段 $QP$ 内。$RD,RP$ 的方向角分别为 $78^\circ,-54^\circ$，夹角 $132^\circ$。又 $PQ/QK=\cos72^\circ/\cos54^\circ\in(0.52,0.53)$，因此取整得 $197$。
+
+\sol{3} $(2+i)(3+i)(23+7i)=80+150i$，所以该角余弦为 $8/17$。两夹边设为 $a,b$，对边 $c$。余弦定理模 $17$ 给 $ab\equiv0$，不妨 $17\mid a$。若 $a\ge34$，周长大于 $68$。若 $a=17$，则 $c^2=225+(b-8)^2$。当 $b<8$ 时增加的正平方至多 $49$，而区间 $(225,274]$ 唯一平方为 $256$，差 $31$ 不为平方；故 $b\ge8,c\ge15$。$(17,8,15)$ 达到 $40$。
+
+\sol{4} 把两边写成实部与模，化为 $\lvert z\rvert^2=-2\operatorname{Re}z-3$，即 $\lvert z+1\rvert^2=-2$。左边非负，故原题无解。官方答案把这个不可能的模平方再取绝对值，所得 $2$ 不能作为原题答案。
+
+\sol{5} 令 $\alpha,\beta$ 分别为两正切在 $(0,\pi/2)$ 的主值，则 $\alpha+\beta=\pi/3$。有共同斜边 $L=\sqrt{D^2+36}=\sqrt{F^2+49}$。由 $\sin\beta=\sin(\pi/3-\alpha)$ 得 $7=(\sqrt3/2)D-3$，即 $D=20/\sqrt3$。再算 $F=L\cos(\pi/3-\alpha)=19/\sqrt3$。故 $DF=380/3$，取整 $126$。
+
+\sol{6} $x\le0$ 或正弦非正处无解。每个 $(2k,2k+1)$（$k=0,\ldots,49$）可取对数，函数 $g=\log(\sin\pi x)-\log\sigma(x)$ 两端趋负无穷，中点为正，且 $g''=-\pi^2\csc^2(\pi x)+\sigma(x)(1-\sigma(x))<0$。故每段恰两根，总数 $100$。
+
+\sol{7} 设和为 $m^2$，得 $(6n+1)^2-24m^2=1$。佩尔方程基本正解为 $(5,1)$。例如对任一更大的正解 $(k,m)$，乘 $5-\sqrt{24}$ 得非负整数解 $(5k-24m,5m-k)$，第二坐标严格下降，故由 $(5+\sqrt{24})^j$ 生成。依次 $k=5,49,485,4801$。需 $k\equiv1\pmod6$ 且 $k\ge601$，首次是 $4801$，给 $n=800$。
+
+\sol{8} 交叉相乘给整数 $0<5b-12a<2$，所以 $5b-12a=1$。所有解为 $(2+5t,5+12t)$，$t\ge0$。若从最小对开始依次列出全部解，第 $100$ 对为 $(497,1193)$，差 $696$。原印题面只要求递增，可任取子列；按字面差不唯一。
+
+\sol{9} 正方形边长为 $ab/(a+b)$，于是 $(a+b)^2=2nab$，解得 $r_n=n-1-\sqrt{n(n-2)}$。故 $\sqrt{r_n}=\sqrt{n/2}-\sqrt{(n-2)/2}$，求和为 $(\sqrt{2026}+\sqrt{2025}-1)/\sqrt2$，由 $45<\sqrt{2026}<45.02$、$1.4142<\sqrt2<1.4143$，该值介于 $62$ 与 $63$，答案 $62$。
+
+\sol{10} 各项非负且被 $(F_i+F_j+F_k)/5^{i+j+k}$ 控制，后者总和有限。对循环置换取平均，得 $\sum_{i,j,k\ge1}(F_i+F_j+F_k)/(3\cdot5^{i+j+k})$，等于 $(1/4)^2\sum_{i\ge1}F_i/5^i$。生成函数 $z/(1-z-z^2)$ 在 $z=1/5$ 为 $5/19$，所以分数 $5/304$，得 $309$。
+
+\end{document}
+% === CN-PMC-ASEEDER-SENIOR-PROOF-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\four}[4]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\s{#1}{}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 宾大数学竞赛上海场}\par\medskip
+{\large 高中组 · 证明卷}\par\medskip
+{\small 2026-05-16 至 05-17\quad 10 题位}
+\end{center}
+\href{https://www.pennmathcontest.com/archive}{主办方档案}\quad \href{https://drive.google.com/file/d/1tw6bXXNFsUED8mwulVqOlETXB0gt2Gq3/view}{官方题面}\quad \href{https://drive.google.com/file/d/18XeCgM9eWLMDzbNm3CX3kdui0zb68MIv/view}{官方题解}
+
+
+
+\section*{题面}
+
+按原题号编排，各题附证明。
+
+\q{1} 证明不存在三个连续的正整数同时是完全平方数。
+
+\q{2} 把 $1,2,\dots,2026$ 写在黑板上。每次选两数 $a,b$，用 $\lvert a-b\rvert$ 替换它们。证明最后留下的数为奇数。
+
+\q{3} 用 $1\times2$ 骨牌铺满 $2\times n$ 长方形，求铺法数 $T(n)$ 的闭式。
+
+\q{4} 设 $P$ 为整系数多项式，$a,b$ 为整数。证明 $a-b$ 整除 $P(a)-P(b)$。
+
+\q{5} 对素数 $p$，证明 $\sum_{k=1}^{p-1}k^{p-1}\equiv-1\pmod p$。
+
+\q{6} 求正整数 $a,b$ 使 $a^2-ab+b^2=101$。
+
+\q{7} $P$ 是首项系数为正的整系数多项式，有 $n$ 个互异实根，均在 $(-1,1)$。按官方解答所取的情形，另设 $\deg P=n\ge1$，证明 $\lvert P(2)P(-2)\rvert\ge3^n+1$ 并确定等号。
+
+\q{8} 两不同圆相交于 $P,Q$。过 $P$ 作两条不同的割线，分别在两圆上截得 $A,B$ 与 $C,D$，均取异于 $P$ 的交点。检验原命题“$AC\parallel BD$ 当且仅当两圆半径相等”。
+
+\q{9} 求三角形外接圆半径 $R$ 与内切圆半径 $r$ 的比值 $R/r$ 的最小值。
+
+\q{10} 求所有满足 $f(x+y)+f(x-y)=2f(x)\cos y$ 的实函数 $f$，对任意实数 $x,y$ 成立。
+
+\clearpage\section*{参考解答}
+
+\sol{1} 正平方数 $k^2$ 的下一个平方数为 $(k+1)^2$，差为 $2k+1\ge3$。所以连两个连续的正平方数都不存在。
+
+\sol{2} 每次总和减少 $a+b-\lvert a-b\rvert=2\min(a,b)$，保持奇偶性。初始和 $1013\cdot2027$ 为奇数。
+
+\sol{3} 左端若放竖牌剩 $2\times(n-1)$，否则左端两格各引出一张横牌，剩 $2\times(n-2)$。因此 $T(0)=T(1)=1,\ T(n)=T(n-1)+T(n-2)$。解特征方程 $t^2-t-1=0$ 得 $T(n)=(\phi^{n+1}-\psi^{n+1})/\sqrt5$，其中 $\phi=(1+\sqrt5)/2,\psi=(1-\sqrt5)/2$。该式满足初值和递推，故唯一。
+
+\sol{4} 有 $a^j-b^j=(a-b)\sum_{k=0}^{j-1}a^{j-1-k}b^k$，逐项相加可得整倍数。若采用只允许非零除数的约定，应取 $a\ne b$；按整倍数定义则 $a=b$ 时也是 $0=0\cdot0$。
+
+\sol{5} 每个 $1\le k<p$ 都与 $p$ 互素，费马小定理给 $k^{p-1}\equiv1$，共 $p-1$ 项。
+
+\sol{6} 左边模 $3$ 等于 $(a+b)^2$，只能余 $0$ 或 $1$。但 $101\equiv2\pmod3$，故无解。
+
+\sol{7} 写成 $P=a\prod_{i=1}^n(x-r_i)$，则绝对值为 $a^2\prod_i(4-r_i^2)>a^2 3^n\ge3^n$，再用整数性。等号强制 $a=1$。若首一多项式的根全部在 $(-1,1)$，常数项为绝对值小于 $1$ 的整数，只能为零。反复除以 $x$ 得 $P=x^n$；互异性使 $n=1$，且 $P=x$ 确实取等。若不规定次数，原印条件不足：$P=x^2(x^2-4)^2+x^2-3$ 有恰两个实根，均在 $(-1,1)$，而 $P(2)=P(-2)=1$。令 $t=x^2$，对应的三次函数由 $t=0$ 至 $1$ 严格递增并变号，$t\ge1$ 时因 $t(t-4)^2+t-3\ge(t-4)^2+(t-4)+1>0$ 不再有根。
+
+\sol{8} 命题不成立。以 $P$ 为原点，圆心向量为 $c_1,c_2$，两条割线的单位方向为 $u,v$。由圆方程，$A=2uu^{\mathsf T}c_1,\ C=2vv^{\mathsf T}c_1$，另两个点同式换成 $c_2$。当割线方向不平行时，$uu^{\mathsf T}-vv^{\mathsf T}$ 的行列式为 $-\sin^2\angle(u,v)\ne0$。所以 $AC\parallel BD$ 当且仅当 $c_1,c_2$ 共线。而两圆在 $P$ 处有不同的切线，因为还在 $Q\ne P$ 相交，圆心向量不共线。因此非退化情形下，两半径即使相等，$AC,BD$ 也不平行。
+
+\sol{9} 设 $O,I$ 分别为外心、内心，内角平分线 $AI$ 续交外接圆于 $M$。由 $\angle MBI=\angle BIM$ 得 $MI=MB$，又弦长 $MB=2R\sin(A/2)$、$AI=r/\sin(A/2)$。点幂给 $OI^2=R^2-AI\cdot IM=R^2-2Rr$，故 $R/r\ge2$。等号须 $O=I$，此时同一圆的三条等距弦等长，三角形等边，且等边确实取等。
+
+\sol{10} 令 $A=f(0),B=f(\pi/2)$。取 $x=0$ 得偶部 $A\cos y$。把原式与交换 $x,y$ 的式子相减，再用偶部式，得 $f(y-x)=A\cos(y-x)+f(y)\cos x-f(x)\cos y$。代 $x=\pi/2$ 即得 $f(t)=A\cos t+B\sin t$。反代用和差公式验证，$A,B$ 任意，无需连续性假设。
+
+\end{document}
+% === CN-PMC-ASEEDER-SENIOR-RELAY-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\four}[4]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\s{#1}{}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 宾大数学竞赛上海场}\par\medskip
+{\large 高中组 · 接力卷}\par\medskip
+{\small 2026-05-16 至 05-17\quad 36 题位}
+\end{center}
+\href{https://www.pennmathcontest.com/archive}{主办方档案}\quad \href{https://drive.google.com/file/d/1ovIx8l9R1L3PKvGBBud-Zun94C28bNfH/view}{官方题面}\quad \href{https://drive.google.com/file/d/1eFbj78-SCO7LTjVU761lZ-OZwFS8aB8o/view}{官方题解}
+
+
+
+\section*{题面}
+
+六组接力各六个座次。使用前题结果处，以本组上一题的答案作为参数。
+
+\subsection*{第 1 组接力}
+
+\q{1a} 直角三角形斜边 $26$、内切圆半径 $5$，求面积。
+
+\q{1b} 令 $t$ 为上一题答案。小于 $t$ 且与之互素的正整数有几个？
+
+\q{1c} 令 $t$ 为上一题答案。$t!$ 末尾有几个零？
+
+\q{1d} 令 $t$ 为上一题答案。$\operatorname{lcm}(a,b)=t$ 有多少组正整数有序对 $(a,b)$？
+
+\q{1e} 令 $t$ 为上一题答案。$1/x+1/y=1/t$ 有多少组正整数有序解？
+
+\q{1f} 令 $t$ 为上一题答案。周长是 $t$ 的整数边三角形按全等分类共有几种？
+
+\subsection*{第 2 组接力}
+
+\q{2a} 求 $1!+2!+\cdots+2026!$ 除以 $12$ 的余数。
+
+\q{2b} 令 $t$ 为上一题答案。求 $t!$ 的正约数个数。
+
+\q{2c} 令 $t$ 为上一题答案。求与 $t$ 互素且小于 $t$ 的正整数个数。
+
+\q{2d} 令 $t$ 为上一题答案。$1$ 至 $t$ 中既非平方又非立方的整数有几个？
+
+\q{2e} 令 $t$ 为上一题答案。求 $t$ 的素因子之和，重数计入。
+
+\q{2f} 求满足 $p\le100$ 的孪生素数对 $(p,p+2)$ 个数。本题不使用上一题答案。
+
+\subsection*{第 3 组接力}
+
+\q{3a} $r,s,t$ 是 $x^3-3x^2-4x+12$ 的根。求 $r^2+s^2+t^2$。
+
+\q{3b} 令 $t$ 为上一题答案。求 $t^t$ 的个位数。
+
+\q{3c} 令 $t$ 为上一题答案。求 $x^2+y^2\le t$ 的整数点数。
+
+\q{3d} 令 $t$ 为上一题答案。求 $t$ 的正约数之和。
+
+\q{3e} 令 $t$ 为上一题答案。求最大的整数 $n$ 使 $n^2\le t^2-t$。
+
+\q{3f} 令 $t$ 为上一题答案。求 $t^2$ 除以 $1000$ 的余数。
+
+\subsection*{第 4 组接力}
+
+\q{4a} 求满足 $a+b+c+d=20$ 的正奇数有序四元组数。
+
+\q{4b} 令 $t$ 为上一题答案。小于 $t$ 的正整数中有几个与之互素？
+
+\q{4c} 令 $t$ 为上一题答案。求 $t$ 的正约数之和。
+
+\q{4d} 令 $t$ 为上一题答案。求 $t$ 的最大素因子。
+
+\q{4e} 令 $t$ 为上一题答案。求 $2^t$ 除以 $1000$ 的余数。
+
+\q{4f} 令 $t$ 为上一题答案。求 $\lfloor\sqrt t\rfloor$。
+
+\subsection*{第 5 组接力}
+
+\q{5a} 反复掷公平硬币，直到首次连续两次正面。求掷的次数的期望。
+
+\q{5b} 令 $t$ 为上一题答案。给 $1\times t$ 方格条用三种颜色着色，相邻异色，有几种方法？
+
+\q{5c} 令 $t$ 为上一题答案。小于 $t$ 的正整数中有几个与之互素？
+
+\q{5d} 令 $t$ 为上一题答案。求 $t^t$ 除以 $7$ 的余数。
+
+\q{5e} 令 $t$ 为上一题答案。$1$ 至 $100$ 中有几个能被 $2^t$ 整除？
+
+\q{5f} 令 $t$ 为上一题答案。$t!$ 末尾有几个零？
+
+\subsection*{第 6 组接力}
+
+\q{6a} $1$ 至 $500$ 中有几个能被 $3$ 整除且不能被 $5$ 或 $7$ 整除？
+
+\q{6b} 令 $t$ 为上一题答案。小于 $t$ 的正整数中有几个与之互素？
+
+\q{6c} 令 $t$ 为上一题答案。求使 $t^x=6^8$ 的实数 $x$。
+
+\q{6d} 令 $t$ 为上一题答案。$x_1+x_2+x_3+x_4=t$ 有几组非负整数有序解？
+
+\q{6e} 令 $t$ 为上一题答案。小于 $t$ 的正整数中有几个与之互素？
+
+\q{6f} 令 $t$ 为上一题答案。用 $1\times2$ 骨牌铺满 $2\times(t/2)$ 格，共多少种铺法？
+
+\clearpage\section*{参考解答}
+
+\subsection*{第 1 组接力}
+
+\sol{1a} 两直角边之和为 $26+2\cdot5=36$。面积是半周长乘内切圆半径，即 $31\cdot5=155$。
+
+\sol{1b} 用 $\varphi(155)=\varphi(5)\varphi(31)=4\cdot30=120$。
+
+\sol{1c} $v_5(120!)=24+4=28$。
+
+\sol{1d} $28=2^2\cdot7$。对每个素数，指数对最大值为 $e$ 的有 $(e+1)^2-e^2=2e+1$ 种，故 $5\cdot3=15$。
+
+\sol{1e} 必有 $x,y>t$，且 $(x-t)(y-t)=t^2$。故有 $\tau(225)=(2+1)^2=9$ 组。
+
+\sol{1f} 最大边小于 $9/2$，且至少为 $3$。无序边组是 $(3,3,3),(1,4,4),(2,3,4)$，故 $3$。
+
+\subsection*{第 2 组接力}
+
+\sol{2a} 从 $4!$ 开始全为 $12$ 的倍数，故余 $1+2+6=9$。
+
+\sol{2b} $9!=2^7 3^4 5\cdot7$，故 $8\cdot5\cdot2\cdot2=160$。
+
+\sol{2c} $160=2^5\cdot5$，故欧拉函数为 $160(1-1/2)(1-1/5)=64$。
+
+\sol{2d} 到 $64$ 有八个平方、四个立方、两个六次幂，故 $64-8-4+2=54$。
+
+\sol{2e} $54=2\cdot3^3$，和为 $11$。
+
+\sol{2f} 逐一用不超过 $\sqrt{102}$ 的素数试除，$p$ 可为 $3,5,11,17,29,41,59,71$，共 $8$。
+
+\subsection*{第 3 组接力}
+
+\sol{3a} 分解为 $(x-3)(x-2)(x+2)$，得 $9+4+4=17$。
+
+\sol{3b} $7$ 的正整数次幂个位周期为 $7,9,3,1$，$17\equiv1\pmod4$，故个位 $7$。
+
+\sol{3c} 按 $x=0,\pm1,\pm2$，可以取的 $y$ 分别有 $5,5,3$ 个，故 $5+2\cdot5+2\cdot3=21$。
+
+\sol{3d} $21=3\cdot7$，约数和 $(1+3)(1+7)=32$。
+
+\sol{3e} 对 $t=32$，$(t-1)^2\le t^2-t<t^2$，故 $31$。
+
+\sol{3f} $31^2=961$，余 $961$。
+
+\subsection*{第 4 组接力}
+
+\sol{4a} 各项写成 $2x+1$ 后，四个非负 $x$ 的和为 $8$，有 $\binom{11}{3}=165$ 组。
+
+\sol{4b} $165=3\cdot5\cdot11$，故 $\varphi(165)=2\cdot4\cdot10=80$。
+
+\sol{4c} $80=2^4\cdot5$，约数和 $(1+2+4+8+16)(1+5)=186$。
+
+\sol{4d} $186=2\cdot3\cdot31$，故为 $31$。
+
+\sol{4e} $2^{10}\equiv24$、$2^{20}\equiv576$、$2^{30}\equiv824\pmod{1000}$，故余 $648$。
+
+\sol{4f} $625\le648<676$，答案 $25$。
+
+\subsection*{第 5 组接力}
+
+\sol{5a} 设无连续正面和已有一次正面的剩余期望为 $E_0,E_1$。首步分解得 $E_0=1+(E_0+E_1)/2$、$E_1=1+E_0/2$，解得 $E_0=6$。每两个独立掷次有至少 $1/4$ 概率结束，因此期望有限。
+
+\sol{5b} 首格有三种，其余各两种，故 $3\cdot2^5=96$。
+
+\sol{5c} $96=2^5\cdot3$，故 $\varphi(96)=32$。
+
+\sol{5d} $t=32\equiv4\pmod7$，$4^3\equiv1$，故 $4^{32}\equiv4^2\equiv2$。
+
+\sol{5e} 此时 $2^t=4$，故有 $25$ 个。
+
+\sol{5f} $v_5(25!)=5+1=6$。
+
+\subsection*{第 6 组接力}
+
+\sol{6a} 容斥得 $\lfloor500/3\rfloor-\lfloor500/15\rfloor-\lfloor500/21\rfloor+\lfloor500/105\rfloor=166-33-23+4=114$。
+
+\sol{6b} $114=2\cdot3\cdot19$，故 $\varphi(114)=36$。
+
+\sol{6c} $36=6^2$，故 $2x=8$，$x=4$。
+
+\sol{6d} 隔板法给 $\binom{4+3}{3}=35$。
+
+\sol{6e} $\varphi(35)=(5-1)(7-1)=24$。
+
+\sol{6f} 令 $T(0)=T(1)=1$。左端要么一竖牌要么两横牌，故 $T(n)=T(n-1)+T(n-2)$。$t/2=12$，故 $T(12)=233$。
+
+\end{document}
+% === CN-PMC-ASEEDER-SENIOR-TEAM-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\four}[4]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\s{#1}{}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 宾大数学竞赛上海场}\par\medskip
+{\large 高中组 · 团体卷}\par\medskip
+{\small 2026-05-16 至 05-17\quad 6 题位}
+\end{center}
+\href{https://www.pennmathcontest.com/archive}{主办方档案}\quad \href{https://drive.google.com/file/d/1HrA__8H7uWlPrkfqaz7lE11tfCO7fRxf/view}{官方题面}\quad \href{https://drive.google.com/file/d/1xhnUvJV1n45H_Zz-10t88V1M3qgyZYIR/view}{官方题解}
+
+
+
+\section*{题面}
+
+按原卷的大题编号收录，各题保留原有小问。
+
+\q{1} 手牌区以 $n$ 张矩形卡的短边拼成正 $n$ 边形，卡片在外侧。卡牌红黑各半，从均匀随机顺序中逐张取牌，一种颜色取尽则停止。\par （1）红牌先取尽的概率化为最简 $P/Q$，求 $P+Q$。\par （2）当 $n=8$，求相邻卡片外侧两条长边的夹角。\par （3）当 $n=6$，卡片为 $1.5\times2.5$ 英寸，求能放下这六张卡片的最小凸桌面积，并写成 $(A+B\sqrt C)/D$ 的最简形式，求 $A+B+C+D$。
+
+\q{2} 两座楼每层按高 $15$ 英尺计，首层编号 $1$，编号递增。\par （1）楼高 $3000$ 英尺，不使用带数位 $4$ 的编号。问最高层的编号。\par （2）楼高 $3150$ 英尺，另禁用 $4$ 的倍数，问最高层的编号。
+
+\q{3} 喷口在 $(0,0)$，水流横截面轨迹是 $y=-x^2/5+4x$。盆的右端为 $(22.5,0)$，长方体水瓶横截面长 $20$、宽 $8$ 厘米。依原图让靠盆侧瓶壁通过盆右端，开口朝左上。按官方建模取与水流相交的最陡负斜率瓶壁，并取接触点作近侧瓶口边沿。\par （1）底边斜率为最简 $a/b$，求 $a+b$。\par （2）求按该摆放方式注水至近侧边沿所占容量百分比。
+
+\q{4} 在区间 $0\le t\le1$ 内，音量函数为 $\sin(\pi t/2),\cos(\pi t/2)$。\par （1）依预期取 $0\le a/b<2,c/d>0$，把余弦写为 $\sin(a\pi/b-c\pi t/d)$，两个分数均最简，求 $a+b+c+d$。\par （2）在 $t_*$ 处 $2t-t^2$ 与 $t$ 的差达到最大 $f_*$。若 $t_*+f_*=p/q$ 为最简，求 $10p+q$。\par （3）设 $h(t)=at^3+bt^2+ct$，其中 $c=\pi/2$，$h(1)=1,h(1/2)=\sin(\pi/4)$。依次取 $a=d_1\pi+d_2-d_3\sqrt{d_4}$、$b=d_5\sqrt{d_6}-(d_7/d_8)\pi-d_9$、$c=(d_{10}/d_{11})\pi$ 的标准简式，求 $\sum_{i=1}^{11}d_i^2$。
+
+\q{5} 三个独立小问。\par （1）十块拼图各有一个目标，两目标在 $(0,30)$，另八个按图示预期顺轴构成中心为 $(0,30)$、半径 $20$ 的正八边形。五块从 $(-50,30)$、五块从 $(50,30)$ 出发，求所有移动距离总和的最小值。写成 $a+b\sqrt c+d\sqrt{e-f\sqrt g}$，按根式化简后求七个数之和模 $1000$。\par （2）五个阶段的速度依次为粉 $15$、黄 $5$、绿 $6$、蓝 $7$、红 $10$ 英尺每秒。每秒末射击一次，每发独立以 $1/2$ 概率命中，命中即进下一阶段，红色命中即结束。求总路程期望的上取整。\par （3）单位上半圆内取 $0\le y\le\sin7.5^\circ$ 的水平带，面积占比为 $(a\sqrt b-c\sqrt d+\pi)/(e\pi)$。求 $a+b+c+d+e$。
+
+\q{6} 在锐角 $\angle ABC$ 中取 $D$ 于 $BA$，$BD<AD$，向 $BC$ 作垂足 $E$。取 $F$ 在 $ED$ 的延长线上且 $DF=DE$。过 $D,F$ 分别作平行于 $BC$ 的折线 $\ell_1,\ell_2$，过 $B$ 作 $BC$ 的垂线交 $\ell_2$ 于 $H$。按图示分支一次折叠，令 $H$ 落在射线 $BA$ 上的 $L$、$B$ 落在 $\ell_1$ 上的 $J$；下一折让 $L$ 与 $J$ 重合，所得中垂线交 $\ell_2$ 于 $I$。\par （1）若 $\angle ABC=67^\circ$，求 $\lfloor10\angle ABI\rfloor$。\par （2）设 $x=\tan\angle ABI,y=\tan\angle ABC$，在恒等式 $y=(\sum_{i=1}^{10}c_ix^i)/(1+\sum_{i=1}^{10}d_ix^i)$ 中系数均为整数。求 $\sum_{i=1}^{10}(c_i^2+d_i^2)$ 的最小值。
+
+\clearpage\section*{参考解答}
+
+\sol{1} （1）把未取的牌继续排入一个随机全排列，红牌先取尽当且仅当末牌为黑，概率 $1/2$，编码 $3$。\par （2）相邻卡片之间的夹角为多边形外角 $360^\circ/8=45^\circ$。\par （3）凸包由内六边形、六张卡片和六个由相邻长边夹成的三角形构成。三部分面积分别为 $90/4$、$75\sqrt3/8$ 和 $27\sqrt3/8$，合计 $(90+51\sqrt3)/4$，编码 $148$。
+
+\sol{2} （1）找第 $200$ 个合格正整数。$1$ 至 $199$ 有 $80+81=161$ 个；$200$ 至 $252$ 除 $204,214,224,234$ 和 $240$ 至 $249$ 外均合格，余 $53-14=39$ 个，终点 $252$。\par （2）每个完整的百数块 $0$ 至 $99$ 共 $81$ 个无 $4$ 数，去掉 $18$ 个被 $4$ 整除者，剩 $63$。后两位即可判定是否被 $4$ 整除；在三块 $000$ 至 $299$ 中有效编号为 $189$。$300$ 至 $329$ 的 $30$ 个中有 $8$ 个 $4$ 的倍数、有 $3$ 个含 $4$，重合 $2$ 个，故有效 $21$ 个，终点为 $329$。
+
+\sol{3} （1）近壁为 $y=m(x-22.5)$，联立二次方程的判别式为 $(m-4)^2+18m=(m+2)(m+8)$。$m<-8$ 时两根均大于 $22.5$（由顶点位置及在 $22.5$ 处二次式的正值），$m=-8$ 的接触点也越过盆边；$-8<m<-2$ 无交。$m=-2$ 在 $(15,15)$ 相切，故底边斜率 $1/2$、编码 $3$。\par （2）横向瓶口方向的单位向量为 $(2,1)/\sqrt5$，两边沿高差 $8/\sqrt5$。瓶壁单位方向的竖分量为 $2/\sqrt5$，所以远侧顶部有长 $4$ 的部分不浸水。浸水截面占 $(20+16)/(2\cdot20)=90\%$。\par 原题未单独规定近侧边沿与接触点重合，以上沿用官方图示和计算约定。
+
+\sol{4} （1）所求的正频率表示按 $\cos u=\sin(\pi/2-u)$ 取，得 $6$。原印只写 $a/b<2$ 且系数为整数，未固定相位下界或频率符号，因而允许额外表示。\par （2）$t(1-t)=1/4-(t-1/2)^2$，所以 $t_*+f_*=3/4$，得 $34$。\par （3）代入两个条件解线性方程得 $a=\pi+2-4\sqrt2,\ b=4\sqrt2-3\pi/2-1,\ c=\pi/2$。各系数平方和为 $64$。
+
+\sol{5} （1）左、右各有三个严格在对应半平面的点，分给同侧起点就使这些点各自距离最小；其余四点等距，任取两个分给左侧即可满足容量。总长 $2(30+50+\sqrt{2900}+2\sqrt{2900-1000\sqrt2})$，化为 $160+20\sqrt{29}+40\sqrt{29-10\sqrt2}$，编码 $290$。初始题面未指定八边形朝向，此处采用官方解答的轴向摆放。\par （2）每个阶段的等候期望是 $2$ 秒，线性相加得 $2(15+5+6+7+10)=86$。\par （3）令 $\theta=7.5^\circ$，面积为 $\int_0^{\sin\theta}2\sqrt{1-y^2}\,dy=\theta+\sin\theta\cos\theta$（弧度）。除以 $\pi/2$ 得 $(3\sqrt6-3\sqrt2+\pi)/(12\pi)$，编码 $26$。
+
+\sol{6} 设 $K$ 为 $JL$ 中点，$M$ 为 $J$ 到 $BC$ 的垂足。由于 $J$ 落在 $BH$ 的中垂线上，$BJ=HJ$；第一次折叠还给 $BL=HJ$，故第二折的中垂线确过 $B$。且 $JK=BH/2=JM$，直角三角形 $BJK,BJM$ 共斜边又有对应直角边相等。再由 $BI$ 平分 $\angle LBJ$，在图示位置得到三角均为 $\angle ABI$，故为三等分。\par （1）取整得 $223$。\par （2）三倍角给 $y=(3x-x^3)/(1-3x^2)$。分子分母互素，任一表示都需同乘 $H=1+h_1x+h_2x^2+\cdots$，其系数是整数（用分母常数 $1$ 逐项递推）。若平方和小于 $19$，前几项 $c_1=3,\ c_3=3h_2-1,\ d_2=h_2-3$ 已迫使 $h_2=1$；若 $h_2=0$ 已达 $19$，其余整数下界更大。$h_2=1$ 时这三项贡献 $17$，但 $c_5=3h_4-1,\ d_4=h_4-3$ 另至少贡献 $8$，矛盾。取 $H=1$ 恰得 $19$。
+
+\end{document}
