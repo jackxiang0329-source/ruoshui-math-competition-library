@@ -19,7 +19,7 @@
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲与加勒比](#latin-america) | 34 |
 | [中东与非洲](#middle-east-africa) | 10 |
-| [美国与加拿大](#north-america) | 123 |
+| [美国与加拿大](#north-america) | 131 |
 | [北欧](#northern-europe) | 11 |
 | [俄罗斯](#russia) | 42 |
 | [塞尔维亚](#serbia) | 28 |
@@ -626,6 +626,14 @@
 | <a id="us-pmc-v-intermediate-individual-2026"></a>[US-PMC-V-INTERMEDIATE-INDIVIDUAL-2026](north-america.tex#L13723) | [全球补充](../additional-2026/README.md) |
 | <a id="us-pmc-v-intermediate-team-2026"></a>[US-PMC-V-INTERMEDIATE-TEAM-2026](north-america.tex#L13862) | [全球补充](../additional-2026/README.md) |
 | <a id="us-pmc-v-advanced-team-2026"></a>[US-PMC-V-ADVANCED-TEAM-2026](north-america.tex#L13972) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uwec-math-meet-event1-2026"></a>[US-UWEC-MATH-MEET-EVENT1-2026](north-america.tex#L14092) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uwec-math-meet-event2-2026"></a>[US-UWEC-MATH-MEET-EVENT2-2026](north-america.tex#L14155) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uwec-math-meet-event3-2026"></a>[US-UWEC-MATH-MEET-EVENT3-2026](north-america.tex#L14212) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uwec-math-meet-event4-2026"></a>[US-UWEC-MATH-MEET-EVENT4-2026](north-america.tex#L14254) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uwec-math-meet-team-2026"></a>[US-UWEC-MATH-MEET-TEAM-2026](north-america.tex#L14290) | [全球补充](../additional-2026/README.md) |
+| <a id="us-amtnj-hs48-2026"></a>[US-AMTNJ-HS48-2026](north-america.tex#L14354) | [全球补充](../additional-2026/README.md) |
+| <a id="us-omega-amm-national-2026"></a>[US-OMEGA-AMM-NATIONAL-2026](north-america.tex#L14419) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uhmc-algebra2-2026"></a>[US-UHMC-ALGEBRA2-2026](north-america.tex#L14476) | [全球补充](../additional-2026/README.md) |
 
 <a id="northern-europe"></a>
 

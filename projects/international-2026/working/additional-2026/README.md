@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 15 日，本目录收录 **585 份赛卷、4,242 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 15 日，本目录收录 **593 份赛卷、4,300 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -934,3 +934,19 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [第五届宾大数学竞赛（费城） · 中级组 · 个人卷](../collections/README.md#us-pmc-v-intermediate-individual-2026) | 2026-04-18 | 20 | [官方题面](https://drive.google.com/file/d/1xG-7X5eLH9bB7XMzy0csP10y_4yBgfF5/view) · [官方题解](https://drive.google.com/file/d/1y01TcqnQCZsTOEHjWpVZCv_apsjzowz3/view) |
 | [第五届宾大数学竞赛（费城） · 中级组 · 团体卷](../collections/README.md#us-pmc-v-intermediate-team-2026) | 2026-04-18 | 8 | [官方题面](https://drive.google.com/file/d/10s4wxC8DgNj3JOc-R2W7ycSR3_LswOq2/view) · [官方题解](https://drive.google.com/file/d/1XTJQpED2oaVAnrOqkiXe4_83oBS7utaV/view) |
 | [第五届宾大数学竞赛（费城） · 高级组 · 团体卷](../collections/README.md#us-pmc-v-advanced-team-2026) | 2026-04-18 | 6 | [官方题面](https://drive.google.com/file/d/1tUVQgk_B_M6m9-hyS0iUHI9Bqn8AOgqy/view) · [官方题解](https://drive.google.com/file/d/1KuQpsCfV57yrCrVVnmEQXFKJM62G-Psm/view) |
+
+
+## 2026 年 11 月 15 日续录 · 美国四项高中数学竞赛
+
+新增 8 卷、58 个原卷题位，均附中文解答。欧克莱尔分校官方合本内分别标示四场个人赛与一场团体赛，按五个赛段收录。美国数学大师赛保留第 2、3 题各两个小问。休斯敦大学官网公开原卷，中文解答独立复算。[逐卷质检](../../qa/batches-2026-11-15.md#batch-2026-11-15-uwec-amtnj-amm-uhmc)
+
+| 赛卷 | 比赛日期 | 题位 | 底本 |
+|---|---|---:|---|
+| [威斯康星大学欧克莱尔分校数学赛 · 个人第 1 场 · 初等代数](../collections/README.md#us-uwec-math-meet-event1-2026) | 2026-02-21 | 3 | [官方题面与题解](https://www.uwec.edu/sites/default/files/2026-03/Solutions.pdf) |
+| [威斯康星大学欧克莱尔分校数学赛 · 个人第 2 场 · 几何](../collections/README.md#us-uwec-math-meet-event2-2026) | 2026-02-21 | 3 | [官方题面与题解](https://www.uwec.edu/sites/default/files/2026-03/Solutions.pdf) |
+| [威斯康星大学欧克莱尔分校数学赛 · 个人第 3 场 · 中级代数](../collections/README.md#us-uwec-math-meet-event3-2026) | 2026-02-21 | 3 | [官方题面与题解](https://www.uwec.edu/sites/default/files/2026-03/Solutions.pdf) |
+| [威斯康星大学欧克莱尔分校数学赛 · 个人第 4 场 · 高等数学](../collections/README.md#us-uwec-math-meet-event4-2026) | 2026-02-21 | 3 | [官方题面与题解](https://www.uwec.edu/sites/default/files/2026-03/Solutions.pdf) |
+| [威斯康星大学欧克莱尔分校数学赛 · 团体赛](../collections/README.md#us-uwec-math-meet-team-2026) | 2026-02-21 | 6 | [官方题面与题解](https://www.uwec.edu/sites/default/files/2026-03/Solutions.pdf) |
+| [第 48 届新泽西州高中数学赛 · 个人卷](../collections/README.md#us-amtnj-hs48-2026) | 2026-01-21 | 9 | [官方题面](https://amtnj.org/wp-content/uploads/2026/03/2.-AMTNJ-48th-Annual-HS-Contest-Problems.pdf) · [官方题解](https://amtnj.org/wp-content/uploads/2026/03/3.-AMTNJ-48th-Annual-HS-Contest-Answers-and-Solutions.pdf) |
+| [美国数学大师赛 · 全国赛 · 证明卷](../collections/README.md#us-omega-amm-national-2026) | 2026-05-23 | 5 | [官方题面](https://static.omegausa.org/docs/AMM2026-problem_set.pdf) · [官方题解](https://static.omegausa.org/docs/AMM2026-solutions.pdf) |
+| [休斯敦大学高中数学竞赛 · 代数 II 卷](../collections/README.md#us-uhmc-algebra2-2026) | 2026-01-31 | 26 | [官方题面](https://mathcontest.uh.edu/Exams2026/UH_Algebra_2_Contest_2026.pdf) · 中文独立题解 |
