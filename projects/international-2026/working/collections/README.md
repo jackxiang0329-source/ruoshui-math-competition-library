@@ -19,7 +19,7 @@
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲与加勒比](#latin-america) | 34 |
 | [中东与非洲](#middle-east-africa) | 10 |
-| [美国与加拿大](#north-america) | 131 |
+| [美国与加拿大](#north-america) | 135 |
 | [北欧](#northern-europe) | 11 |
 | [俄罗斯](#russia) | 42 |
 | [塞尔维亚](#serbia) | 28 |
@@ -634,6 +634,10 @@
 | <a id="us-amtnj-hs48-2026"></a>[US-AMTNJ-HS48-2026](north-america.tex#L14354) | [全球补充](../additional-2026/README.md) |
 | <a id="us-omega-amm-national-2026"></a>[US-OMEGA-AMM-NATIONAL-2026](north-america.tex#L14419) | [全球补充](../additional-2026/README.md) |
 | <a id="us-uhmc-algebra2-2026"></a>[US-UHMC-ALGEBRA2-2026](north-america.tex#L14476) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uhmc-algebra1-2026"></a>[US-UHMC-ALGEBRA1-2026](north-america.tex#L14568) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uhmc-precalculus-2026"></a>[US-UHMC-PRECALCULUS-2026](north-america.tex#L14736) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uhmc-calculus-2026"></a>[US-UHMC-CALCULUS-2026](north-america.tex#L14873) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uhmc-calculation-2026"></a>[US-UHMC-CALCULATION-2026](north-america.tex#L14990) | [全球补充](../additional-2026/README.md) |
 
 <a id="northern-europe"></a>
 

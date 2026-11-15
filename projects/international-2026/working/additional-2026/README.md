@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 15 日，本目录收录 **593 份赛卷、4,300 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 15 日，本目录收录 **597 份赛卷、4,438 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -950,3 +950,15 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [第 48 届新泽西州高中数学赛 · 个人卷](../collections/README.md#us-amtnj-hs48-2026) | 2026-01-21 | 9 | [官方题面](https://amtnj.org/wp-content/uploads/2026/03/2.-AMTNJ-48th-Annual-HS-Contest-Problems.pdf) · [官方题解](https://amtnj.org/wp-content/uploads/2026/03/3.-AMTNJ-48th-Annual-HS-Contest-Answers-and-Solutions.pdf) |
 | [美国数学大师赛 · 全国赛 · 证明卷](../collections/README.md#us-omega-amm-national-2026) | 2026-05-23 | 5 | [官方题面](https://static.omegausa.org/docs/AMM2026-problem_set.pdf) · [官方题解](https://static.omegausa.org/docs/AMM2026-solutions.pdf) |
 | [休斯敦大学高中数学竞赛 · 代数 II 卷](../collections/README.md#us-uhmc-algebra2-2026) | 2026-01-31 | 26 | [官方题面](https://mathcontest.uh.edu/Exams2026/UH_Algebra_2_Contest_2026.pdf) · 中文独立题解 |
+
+
+## 2026 年 11 月 15 日续录 · 休斯敦大学高中数学竞赛
+
+新增 4 卷、138 个原卷题位，逐题附中文解答。预备微积分第 35–38 题与已入库的同届代数 II 卷有同题，按各卷原号保留。[逐卷质检与原题勘误](../../qa/batches-2026-11-15.md#batch-2026-11-15-uhmc-mathematics)
+
+| 赛卷 | 比赛日期 | 题位 | 底本 |
+|---|---|---:|---|
+| [休斯敦大学高中数学竞赛 · 代数 I 卷](../collections/README.md#us-uhmc-algebra1-2026) | 2026-01-31 | 40 | [官方原卷](https://mathcontest.uh.edu/Exams2026/UH_Algebra_1_Contest_2026.pdf) · 中文独立解答 |
+| [休斯敦大学高中数学竞赛 · 预备微积分卷](../collections/README.md#us-uhmc-precalculus-2026) | 2026-01-31 | 39 | [官方原卷](https://mathcontest.uh.edu/Exams2026/UH_Precalculus_Contest_2026.pdf) · 中文独立解答 |
+| [休斯敦大学高中数学竞赛 · 微积分卷](../collections/README.md#us-uhmc-calculus-2026) | 2026-01-31 | 30 | [官方原卷](https://mathcontest.uh.edu/Exams2026/UH_Calculus_Contest_2026.pdf) · 中文独立解答 |
+| [休斯敦大学高中数学竞赛 · 数值计算卷](../collections/README.md#us-uhmc-calculation-2026) | 2026-01-31 | 29 | [官方原卷](https://mathcontest.uh.edu/Exams2026/UH_Calculation_Contest_2026.pdf) · 中文独立解答 |
