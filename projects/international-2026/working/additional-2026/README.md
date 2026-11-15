@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 16 日，本目录收录 **651 份赛卷、5,033 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
+截至 2026 年 11 月 16 日，本目录收录 **653 份赛卷、5,070 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -1143,3 +1143,12 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [越南太原省十二年级数学竞赛](../collections/README.md#vn-thainguyen-hsg12-2026) | 2026-10-31 | 7 | 全解 | [正式卷扫描](https://toanmath.com/toanmath-pdf/de-chon-hoc-sinh-gioi-tinh-toan-12-nam-2026-2027-so-gddt-thai-nguyen.pdf) |
 | [越南海防市高中数学竞赛（221 卷）](../collections/README.md#vn-haiphong-hsg-221-2026) | 2026-10-30 | 22 | 逐题解析；Ⅰ-10 核对答案表采用的概率模型 | [正式卷扫描](https://toanmath.com/toanmath-pdf/de-chon-hoc-sinh-gioi-toan-thpt-nam-2026-2027-so-gddt-hai-phong.pdf) |
 | [越南黎洁高中十二年级数学校队选拔赛](../collections/README.md#vn-lekhiet-hsg12-2026) | 2026-10-25 | 5 | 全解 | [正式卷扫描](https://toanmath.com/toanmath-pdf/de-chon-doi-tuyen-hsg-toan-12-nam-2026-2027-truong-chuyen-le-khiet-quang-ngai.pdf) |
+
+## 2026 年 11 月 16 日续录 · 越南谅山与清化
+
+新增两卷、37 个原卷题位，逐题附中文解析。清化第七场为高中联校选拔测评。[逐卷质检与随卷答案差异](../../qa/batches-2026-11-16.md#batch-2026-11-16-langson-thanhhoa)
+
+| 赛卷 | 日期 | 题位 | 底本 |
+|---|---|---:|---|
+| [越南谅山省黄文树高中十二年级校级数学竞赛](../collections/README.md#vn-langson-hoangvanthu-hsg12-2026) | 2026 年 11 月发布 | 5 | [原卷及随卷题解](https://toanmath.com/toanmath-pdf/de-chon-hoc-sinh-gioi-toan-12-nam-2026-2027-truong-thpt-hoang-van-thu-lang-son.pdf) |
+| [越南清化省高中联合数学选拔质量测评（第七场）](../collections/README.md#vn-thanhhoa-kscl7-hsg12-2026) | 2026-11-12 | 32 | [原卷及随卷题解](https://toanmath.com/toanmath-pdf/de-kscl-hsg-toan-12-lan-7-nam-2026-2027-cum-cac-truong-thpt-thanh-hoa.pdf) |
