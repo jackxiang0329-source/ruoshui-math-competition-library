@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 16 日，本目录收录 **616 份赛卷、4,711 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
+截至 2026 年 11 月 16 日，本目录收录 **619 份赛卷、4,731 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -1045,3 +1045,14 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [越南西宁省高中数学竞赛第二轮](../collections/README.md#vn-tayninh-r2-2026) | 2026-09-19–20 | 7 | [扫描正式卷及参考解](https://toanmath.com/toanmath-pdf/de-thi-hoc-sinh-gioi-toan-thpt-vong-2-nam-2026-so-gddt-tay-ninh.pdf) |
 | [越南广治省高中数学选拔赛](../collections/README.md#vn-quangtri-tst-2026) | 2026-09-21 | 7 | [扫描正式卷及参考解](https://toanmath.com/toanmath-pdf/de-chon-doi-tuyen-thi-hsg-qg-mon-toan-thpt-nam-2026-2027-so-gddt-quang-tri.pdf) |
 | [越南得乐省高中数学选拔赛](../collections/README.md#vn-daklak-tst-2026) | 2026-09-22–23 | 8 | [排印题面及参考解](https://toanmath.com/toanmath-pdf/de-lap-doi-tuyen-thi-hsg-qg-mon-toan-thpt-nam-2026-2027-so-gddt-dak-lak.pdf) |
+
+
+## 2026 年 11 月 16 日续录 · 越南海防、宁平与广义
+
+新增三卷、20 道解答题，各场保留底本题号。[质检与原题说明](../../qa/batches-2026-11-16.md#batch-2026-11-16-hai-phong-ninh-binh-quang-ngai)
+
+| 赛卷 | 比赛日期 | 题位 | 底本 |
+|---|---|---:|---|
+| [越南海防市高中数学选拔赛](../collections/README.md#vn-haiphong-tst-2026) | 2026-09-14–15 | 7 | [正式卷扫描及参考解](https://toanmath.com/toanmath-pdf/de-chon-doi-tuyen-thi-hsg-qg-mon-toan-thpt-nam-2026-2027-so-gddt-hai-phong.pdf) |
+| [越南宁平省高中数学选拔赛](../collections/README.md#vn-ninhbinh-tst-2026) | 2026-09-15–16 | 7 | [正式卷扫描及参考解](https://toanmath.com/toanmath-pdf/de-chon-doi-tuyen-thi-hsg-qg-mon-toan-thpt-nam-2026-2027-so-gddt-ninh-binh.pdf) |
+| [越南广义省高中数学选拔赛](../collections/README.md#vn-quangngai-tst-2026) | 2026-09-17–18 | 6 | [正式卷扫描及参考解](https://toanmath.com/toanmath-pdf/de-lap-doi-tuyen-thi-hsg-qg-mon-toan-thpt-nam-2026-2027-so-gddt-quang-ngai.pdf) |
