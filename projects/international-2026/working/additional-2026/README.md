@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 16 日，本目录收录 **634 份赛卷、4,865 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
+截至 2026 年 11 月 16 日，本目录收录 **640 份赛卷、4,895 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -1103,3 +1103,17 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [越南乂安省高中数学队选拔赛](../collections/README.md#vn-nghean-tst-2026) | 2026-09（赛日未核实） | 7 | [两页重排题面及参考解](https://toanmath.com/toanmath-pdf/de-chon-doi-tuyen-thi-hsg-qg-mon-toan-thpt-nam-2026-2027-so-gddt-nghe-an.pdf) |
 | [越南胡志明市高中数学队选拔赛](../collections/README.md#vn-hochiminh-tst-2026) | 2026-09-23–24 | 8 | [公开重排题面及参考解](https://toanmath.com/toanmath-pdf/de-chon-doi-tuyen-thi-hsg-qg-mon-toan-thpt-nam-2026-2027-so-gddt-tp-hcm.pdf) |
 | [越南荣市大学附属专业高中数学队选拔赛](../collections/README.md#vn-dhvinh-tst-2026) | 2026-09（赛日未核实） | 7 | [正式卷扫描及参考解](https://toanmath.com/toanmath-pdf/de-chon-dt-thi-hsg-qg-toan-thpt-nam-2026-2027-truong-chuyen-dh-vinh-nghe-an.pdf) |
+
+
+## 2026 年 11 月 16 日续录 · 越南雄王夏令营、河内自然科学附中、VIASM 与宣光省六卷
+
+新增六套、30 个题位，均配中文解析。[逐卷质检及两处重排题面疑点](../../qa/batches-2026-11-16.md#batch-2026-11-16-vietnam-hungvuong-viasm-tuyenquang)
+
+| 赛卷 | 比赛日期 | 题位 | 底本 |
+|---|---|---:|---|
+| [越南第 20 届雄王夏令营数学奥赛（十年级）](../collections/README.md#vn-hungvuong20-g10-2026) | 2026-08-05 | 4 | [正式卷第 1 页及官方评分稿](https://toanmath.com/toanmath-pdf/de-thi-olympic-mon-toan-10-trai-he-hung-vuong-lan-thu-20-nam-2026.pdf) |
+| [越南第 20 届雄王夏令营数学奥赛（十一年级）](../collections/README.md#vn-hungvuong20-g11-2026) | 2026-08-05 | 4 | [正式卷第 1 页及官方评分稿](https://toanmath.com/toanmath-pdf/de-thi-olympic-mon-toan-11-trai-he-hung-vuong-lan-thu-20-nam-2026.pdf) |
+| [越南河内自然科学附中十年级数学选拔赛](../collections/README.md#vn-hanoi-khtn-hsg10-2026) | 2026-08-13 | 5 | [第 1–2 页题面及 LIM Olympic 参考解](https://toanmath.com/toanmath-pdf/de-chon-hsg-toan-10-nam-2026-2027-truong-thpt-chuyen-khtn-ha-noi.pdf) |
+| [越南中部—西原扩展数学奥赛](../collections/README.md#vn-viasm-central-highlands-2026) | 2026-08-13 | 4 | [SMP 公开重排题面](https://smp-math.com/posts/math/vmo/mientrung-taynguyen-2026.html) |
+| [越南 VIASM IMO 新计划第一阶段测试（十年级）](../collections/README.md#vn-viasm-vimi-g10-stage1-2026) | 2026-06-06–07 | 6 | [SMP 两日公开重排题面](https://smp-math.com/posts/math/vmo/viasm-khoi-10-2026.html) |
+| [越南宣光省高中数学队选拔赛](../collections/README.md#vn-tuyenquang-tst-2026) | 2026-09-19–20 | 7 | [CMATH 两场重排题面的图像](https://cmath.edu.vn/tai-lieu/de-thi-chon-doi-tuyen-du-thi-hsgqg-tinh-tuyen-quang-nam-hoc-2026-2027-ngay-1-2/) |
