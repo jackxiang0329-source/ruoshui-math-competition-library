@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 15 日，本目录收录 **534 份赛卷、3,524 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 15 日，本目录收录 **543 份赛卷、3,603 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -833,3 +833,19 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [阿拉巴马州高中赛 · 几何卷](../collections/README.md#us-alabama-state-geo-2026) | 2026-02-28 | 50 | [试题与题解](https://my.una.edu/math/mathcontest/geometry_2026_solns.pdf) | 全 50 题位 |
 | [阿拉巴马州高中赛 · 代数 II卷](../collections/README.md#us-alabama-state-algebra-ii-2026) | 2026-02-28 | 50 | [试题与题解](https://my.una.edu/math/mathcontest/algebra_2026_solns.pdf) | 全 50 题位 |
 | [阿拉巴马州高中赛 · 综合卷](../collections/README.md#us-alabama-state-comp-2026) | 2026-02-28 | 50 | [试题与题解](https://my.una.edu/math/mathcontest/comprehensive_2026_solns.pdf) | 全 50 题位 |
+
+## 2026 年 11 月 15 日续录 · 玻利维亚拉巴斯数学奥林匹克
+
+第 23 届拉巴斯数学奥林匹克（OPMAT-UMSA）三个中学组各有两轮资格赛与一场决赛，共 9 份试卷、79 个题位。根据主办方的中学分组，Alfa、Beta、Gamma 依次为中学 1–2、3–4、5–6 年级。小学 Epsilon 组不纳入本次统计。各卷均附中文题面与解答。[主办方公告](https://opmat.fcpn.edu.bo/) · [逐卷质检](../../qa/batches-2026-11-15.md#batch-2026-11-15-bolivia-opmat)
+
+| 赛卷 | 日期 | 题位 | 主办方底本 |
+|---|---|---:|---|
+| [OPMAT · Alfa 组 · 资格赛第一轮](../collections/README.md#bo-opmat23-alfa-r1-2026) | 2026-08-09 | 10 | [原卷](https://opmat.fcpn.edu.bo/media/olimpiadas/23_Alfa_primera-prueba-de-clasificacion_2026_alfa_fase_1_preguntas.pdf) · [题面与解析](https://opmat.fcpn.edu.bo/media/olimpiadas/23_Alfa_primera-prueba-de-clasificacion_2026_solalfa1.pdf) |
+| [OPMAT · Alfa 组 · 资格赛第二轮](../collections/README.md#bo-opmat23-alfa-r2-2026) | 2026-09-13 | 8 | [题面与解析](https://opmat.fcpn.edu.bo/media/olimpiadas/23_Alfa_segunda-prueba-de-clasificacion_2026_solucion_alfa_fase_2.pdf) |
+| [OPMAT · Alfa 组 · 决赛](../collections/README.md#bo-opmat23-alfa-final-2026) | 2026-10-18 | 5 | [题面与解析](https://opmat.fcpn.edu.bo/media/olimpiadas/23_Alfa_final_2026_alfa_fase_final_2026_preguntas_soluciones.pdf) |
+| [OPMAT · Beta 组 · 资格赛第一轮](../collections/README.md#bo-opmat23-beta-r1-2026) | 2026-08-09 | 12 | [原卷](https://opmat.fcpn.edu.bo/media/olimpiadas/23_Beta_primera-prueba-de-clasificacion_2026_beta_fase_1_preguntas.pdf) · [题面与解析](https://opmat.fcpn.edu.bo/media/olimpiadas/23_Beta_primera-prueba-de-clasificacion_2026_solbeta1.pdf) |
+| [OPMAT · Beta 组 · 资格赛第二轮](../collections/README.md#bo-opmat23-beta-r2-2026) | 2026-09-13 | 10 | [题面与解析](https://opmat.fcpn.edu.bo/media/olimpiadas/23_Beta_segunda-prueba-de-clasificacion_2026_solucion_beta_fase_2.pdf) |
+| [OPMAT · Beta 组 · 决赛](../collections/README.md#bo-opmat23-beta-final-2026) | 2026-10-18 | 5 | [题面与解析](https://opmat.fcpn.edu.bo/media/olimpiadas/23_Beta_final_2026_beta_fase_final_2026_preguntas_soluciones.pdf) |
+| [OPMAT · Gamma 组 · 资格赛第一轮](../collections/README.md#bo-opmat23-gamma-r1-2026) | 2026-08-10 | 13 | [原卷](https://opmat.fcpn.edu.bo/media/olimpiadas/23_Gamma_primera-prueba-de-clasificacion_2026_gamma_fase_1_preguntas.pdf) · [题面与解析](https://opmat.fcpn.edu.bo/media/olimpiadas/23_Gamma_primera-prueba-de-clasificacion_2026_solgama1.pdf) |
+| [OPMAT · Gamma 组 · 资格赛第二轮](../collections/README.md#bo-opmat23-gamma-r2-2026) | 2026-09-14 | 11 | [原卷](https://opmat.fcpn.edu.bo/media/olimpiadas/23_Gamma_segunda-prueba-de-clasificacion_2026_gama_fase_2_preguntas.pdf) · [题面与解析](https://opmat.fcpn.edu.bo/media/olimpiadas/23_Gamma_segunda-prueba-de-clasificacion_2026_solucion_gama_fase_2.pdf) |
+| [OPMAT · Gamma 组 · 决赛](../collections/README.md#bo-opmat23-gamma-final-2026) | 2026-10-19 | 5 | [题面与解析](https://opmat.fcpn.edu.bo/media/olimpiadas/23_Gamma_final_2026_gama_fase_final_2026_preguntas_soluciones.pdf) |

@@ -2016,3 +2016,517 @@ a_{n+1}=\frac{a_n}{1+na_n}.
 \]
 
 \end{document}
+% === BO-OPMAT23-ALFA-R1-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\opts}[5]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\quad (E) $#5$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第 23 届拉巴斯数学奥林匹克}\par\medskip
+{\large Alfa 组 · 资格赛第一轮}\par\medskip
+{\small 中学一至二年级\quad 2026-08-09\quad 10 题}
+\end{center}
+\href{https://opmat.fcpn.edu.bo/}{主办方公告}\quad \href{https://opmat.fcpn.edu.bo/media/olimpiadas/23_Alfa_primera-prueba-de-clasificacion_2026_solalfa1.pdf}{官方题面与解析}\quad\href{https://opmat.fcpn.edu.bo/media/olimpiadas/23_Alfa_primera-prueba-de-clasificacion_2026_alfa_fase_1_preguntas.pdf}{官方原卷}
+
+\section*{题面}
+\q{1} 小马星期三做了 $18$ 道题，比星期一多 $4$ 道。星期二比星期一少 $2$ 道，星期四比星期二多 $3$ 道。星期四做了几道？
+\opts{5}{12}{15}{20}{30}
+\q{2} 水豚从正七边形的顶点 $A$ 出发，沿 $A,B,C,D,E,F,G$ 的方向不断绕行。走了 $137$ 米后到达 $FG$ 的中点。已知边长是偶数米，它走完了几圈？
+\opts{8}{9}{10}{6}{7}
+\q{3} 正方形 $ABCD$ 的边长为 $6u$。在其内部以 $AB$ 和 $CD$ 为边分别作等边三角形 $ABE,CDF$，将恰在其中一个三角形内的部分涂灰。求阴影与非阴影两部分的周长之差。
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+\coordinate (A) at (0,0); \coordinate (B) at (0,2.5); \coordinate (C) at (2.5,2.5); \coordinate (D) at (2.5,0);
+\coordinate (E) at ({1.25*sqrt(3)},1.25); \coordinate (F) at ({2.5-1.25*sqrt(3)},1.25);
+\fill[gray!42,even odd rule] (A)--(B)--(E)--cycle (C)--(D)--(F)--cycle;
+\draw (A)node[below left]{$A$}--(B)node[above left]{$B$}--(C)node[above right]{$C$}--(D)node[below right]{$D$}--cycle;
+\draw (A)--(E)node[right]{$E$}--(B) (C)--(F)node[left]{$F$}--(D);
+\end{tikzpicture}
+\end{center}
+\opts{4u}{3u}{2u}{1u}{0u}
+\q{4} 蚱蜢从一段 $11$ 级台阶的底部出发，每跳上升一级或两级。它有多少种跳法恰好到第 $4$ 级？
+\opts{4}{5}{6}{7}{8}
+\q{5} 用字母代替原卷中的各个图形符号。四个三位数 $XYZ$、$UVW$、$ZTU$、$YXW$ 依次编码四个数，对应于 $145$、$275$、$723$、$361$ 的某种排列。求 $U\cdot Y\cdot Z\cdot W\cdot X$。
+\opts{210}{252}{420}{840}{945}
+\q{6} 周长为 $180\,\mathrm{cm}$ 的六边形被分割成 $16$ 个周长相等的小三角形。原图的 $9$ 个白三角形与 $7$ 个灰三角形沿边交错，每条内部公共边的两侧颜色不同，外边全是白三角形的边。求任一小三角形的周长，单位为厘米。
+\opts{50}{60}{70}{80}{90}
+\q{7} $10\times10$ 黑白棋盘交替染色。从中各取一格白格、黑格，且它们不同行也不同列。有多少种选法？
+\opts{1250}{1500}{1750}{2000}{2250}
+\q{8} 算式 $742586+829430=1212016$ 是错的。把其中一个数字 $a$ 的每次出现全部替换为数字 $b$，即可使等式成立。求 $a^b-b^a$。
+\opts{24}{28}{84}{92}{100}
+\q{9} 对 $1\le k\le9$，令 $s_k$ 为由 $k$ 个数字 $6$ 组成的整数，设 $S=s_1-s_2+s_3-\cdots+s_9$。求 $S$ 的各位数字之和。
+\opts{18}{24}{42}{36}{30}
+\q{10} 设 $a=10^{50}$、$b=2^{175}$、$c=3^{100}$。下列哪一个大小关系正确？
+\opts{a<b<c}{b<a<c}{c<b<a}{c<a<b}{b<c<a}
+\section*{解答}
+\s{1}{C} 星期一、星期二、星期四分别做了 $14,12,15$ 道。
+\s{2}{B} 设边长为 $2x$ 米，走完 $n$ 圈后又走了五边半，故 $x(14n+11)=137$。$137$ 是质数，且 $14n+11\ge11$，故 $x=1,n=9$。
+\s{3}{E} 正方形内部的每条分界线各计入两种区域一次。外边界中仅 $AB,CD$ 属于阴影区域，$BC,AD$ 属于非阴影区域，两侧外边界的总长度均为 $12u$。因此差为 $0$。
+\s{4}{B} 分拆 $4$ 为 $1$ 与 $2$ 的有序和。按使用的 $2$ 的个数计，分别有 $1,3,1$ 种，共 $5$ 种。
+\s{5}{A} $UVW,YXW$ 的末位相同，必为 $145,275$，故 $W=5$。若 $YXW=145$，则 $XYZ$ 以 $41$ 开头，无可匹配；故 $YXW=275$，从而 $XYZ=723,UVW=145,ZTU=361$。所求为 $1\cdot2\cdot3\cdot5\cdot7=210$。
+\s{6}{E} 设共同周长为 $p$。从白三角形周长之和中减去灰三角形周长之和，内部边长全部抵消，余下外边界长。故 $9p-7p=180$，解得 $p=90\,\mathrm{cm}$。
+\s{7}{D} 白格有 $50$ 种选法。固定白格后同行和同列各排除 $5$ 个黑格，二者没有重叠，剩 $40$ 个黑格，乘得 $2000$。
+\s{8}{B} 原算式左边减右边为 $360000$。把 $a$ 换成 $b$ 后，差的变化为 $(b-a)w_a$，其中 $w_a$ 是两个加数中该数字的数位权之和减去等号右侧相应数位权之和。按 $a=0,1,\ldots,9$，各 $w_a$ 依次为 $-99$、$-1010010$、$-90000$、$10$、$10100$、$100$、$0$、$100000$、$100010$、$1000$。只有 $a=2$ 时可由数字 $b$ 使变化为 $-360000$，得 $b=6$。于是 $2^6-6^2=28$。
+\s{9}{E} $s_{2j+1}-s_{2j}=6\cdot10^{2j}$，故 $S=606060606$，数位和为 $30$。
+\s{10}{D} 写成公指数 $25$，三者底数依次为 $100,128,81$，故 $c<a<b$。
+
+\end{document}
+% === BO-OPMAT23-ALFA-R2-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\opts}[5]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\quad (E) $#5$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第 23 届拉巴斯数学奥林匹克}\par\medskip
+{\large Alfa 组 · 资格赛第二轮}\par\medskip
+{\small 中学一至二年级\quad 2026-09-13\quad 8 题}
+\end{center}
+\href{https://opmat.fcpn.edu.bo/}{主办方公告}\quad \href{https://opmat.fcpn.edu.bo/media/olimpiadas/23_Alfa_segunda-prueba-de-clasificacion_2026_solucion_alfa_fase_2.pdf}{官方题面与解析}
+
+\section*{题面}
+\q{1} 求 $1!+2!+\cdots+2026!$ 的个位数字。
+\opts{1}{2}{3}{4}{5}
+\q{2} 如图，折线不断按同一形状向右延伸，顶点依次编号。求从第 $2022$ 个编号到第 $2026$ 个编号所经过的四段依次朝向哪里。
+\begin{center}
+\begin{tikzpicture}[x=.65cm,y=.62cm]
+\draw (0,1)--(1,1)--(1,0)--(2,1)--(2,0)--(3,0)--(3,1)--(4,1)--(4,0)--(5,1)--(5,0)--(6,0)--(6,1)--(7,1)--(7,0)--(8,1)--(8,0);
+\foreach \i/\x in {0/0,1/1,3/2,6/3,7/4,9/5,12/6,13/7,15/8}{\fill (\x,1) circle (1.3pt) node[above]{$\i$};}
+\foreach \i/\x in {2/1,4/2,5/3,8/4,10/5,11/6,14/7,16/8}{\fill (\x,0) circle (1.3pt) node[below]{$\i$};}
+\node at (8.65,.5) {$\cdots$};
+\end{tikzpicture}
+\end{center}
+\opts{\downarrow,\nearrow,\downarrow,\rightarrow}{\nearrow,\downarrow,\rightarrow,\uparrow}{\downarrow,\rightarrow,\uparrow,\rightarrow}{\rightarrow,\downarrow,\nearrow,\downarrow}{\rightarrow,\uparrow,\rightarrow,\downarrow}
+\q{3} 把 $2026$ 表示为两个非负整数之和，竖式加法中各位都不进位。交换两个加数视为同一种。有几种表示？
+\opts{36}{31}{30}{64}{32}
+\q{4} ISO 216 的 A0 纸边长比为 $1:\sqrt2$。每次把上一规格的长边对半缩短得到下一规格。已知 A4 的尺寸为 $21.0\,\mathrm{cm}\times29.7\,\mathrm{cm}$，按这些给定数值推回 A0 的尺寸。
+\opts{21.0\times118.8}{84.0\times29.7}{84.0\times118.8}{168.0\times237.6}{336.0\times475.2}
+\q{5} 用 $1$ 到 $5$ 各一次填入 $A,B,C,D,E$，使 $8/A,9/B,10/C,6/D,7/E$ 都是整数。求五个分数之和。
+\q{6} 使用天平和 $2,9,12$ 千克砝码各一枚。把单个物体与砝码放在两盘平衡，可将砝码放在任一盘，也可不用。称过的物体不能当砝码。最多能称出多少种不同的正质量？
+\q{7} 如图，正三角形 $ABC$ 由 $36$ 个单位面积的全等小正三角形拼成。求四个阴影三角形的总面积。
+\begin{center}
+\begin{tikzpicture}[x={(.58cm,0cm)},y={(.29cm,.5023cm)}]
+\fill[gray!40] (0,4)--(2,4)--(1,5)--cycle (0,0)--(2,0)--(0,1)--cycle (4,0)--(5,1)--(3,2)--cycle (0,2)--(2,3)--(3,0)--cycle;
+\foreach \i in {0,...,6}{\draw[thin] (\i,0)--(\i,{6-\i}) (0,\i)--({6-\i},\i) (0,\i)--(\i,0);}
+\draw (0,4)--(2,4)--(1,5)--cycle (0,0)--(2,0)--(0,1)--cycle (4,0)--(5,1)--(3,2)--cycle (0,2)--(2,3)--(3,0)--cycle;
+\node[below left] at (0,0) {$A$}; \node[below right] at (6,0) {$B$}; \node[above] at (0,6) {$C$};
+\end{tikzpicture}
+\end{center}
+\q{8} 依次连写从 $1$ 到 $47$ 的所有正奇数，得到 $43$ 位数字。删去恰好 $33$ 位，余下数字的相对顺序不变。所得十位数最大是多少？
+\section*{解答}
+\s{1}{C} 从 $5!$ 起每项是 $10$ 的倍数，前四项之和为 $1+2+6+24=33$，个位是 $3$。
+\s{2}{D} 每六段重复一次，$2022$ 是 $6$ 的倍数。起始于周期的第一段，按图依次为右、下、右上、下。
+\s{3}{E} 有序选第一加数的各位，得到 $3\cdot1\cdot3\cdot7=63$ 种。只有 $1013+1013$ 在交换时不变，故无序数为 $(63+1)/2=32$。
+\s{4}{C} 每两次对折会把两条边各缩小一半。由 A4 回 A0，分别乘 $4$，得 $84.0\,\mathrm{cm}\times118.8\,\mathrm{cm}$（按题给尺寸计算）。
+\s{5}{} $7$ 只能由 $1$ 整除，故 $E=1$；$4$ 只可给 $A$，$5$ 只可给 $C$。剩下 $2$ 只可给 $D$，于是 $(A,B,C,D,E)=(4,3,5,2,1)$，总和为 $17$。
+\s{6}{} 每个砝码可取正、负或不用。用一枚所得为 $2,9,12$；两枚的正和或差为 $3,7,10,11,14,21$；三枚所得为 $1,5,19,23$。这些正质量各不相同，共 $13$ 种。
+\s{7}{} 以从 $A$ 沿 $AB,AC$ 走一个单位小边的两向量为基底。在这组坐标中，三角形面积（以单位小三角形为 $1$）是两边坐标差的行列式绝对值。图中四块的三顶点依次为
+\[
+\begin{gathered}
+(0,4),(2,4),(1,5);\quad (0,0),(2,0),(0,1);\\
+(4,0),(5,1),(3,2);\quad (0,2),(2,3),(3,0).
+\end{gathered}
+\]
+四个行列式绝对值为 $2,2,3,7$，总面积为 $14$。
+\s{8}{} 每一位尽量选能留足后续位数的最大数字。同值取最早位置，可以保留当前任何后缀选择。前四个 $9$ 来自 $9,19,29,39$。删至第四个 $9$ 后，剩余原串 $41434547$，从中取最大六位子序列 $444547$。结果为 $9999444547$。
+
+\end{document}
+% === BO-OPMAT23-ALFA-FINAL-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\opts}[5]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\quad (E) $#5$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第 23 届拉巴斯数学奥林匹克}\par\medskip
+{\large Alfa 组 · 决赛}\par\medskip
+{\small 中学一至二年级\quad 2026-10-18\quad 5 题}
+\end{center}
+\href{https://opmat.fcpn.edu.bo/}{主办方公告}\quad \href{https://opmat.fcpn.edu.bo/media/olimpiadas/23_Alfa_final_2026_alfa_fase_final_2026_preguntas_soluciones.pdf}{官方题面与解析}
+
+\section*{题面}
+\q{1} 求 $18$ 个连续正整数，使其中无一被 $19$ 整除，且总和是四位完全平方数。
+\q{2} 数列从 $25$ 开始，后项为前项各位数字的平方和。例如前三项为 $25,29,85$。
+\begin{enumerate}[label=(\alph*),nosep]
+\item 写出前 $12$ 项，指出首先重复的数以及循环长度。
+\item 求第 $2026$ 项。
+\end{enumerate}
+\q{3} 三角形 $ABC$ 中，$D$ 为 $AB$ 中点，$E,F$ 依次为 $AC$ 的两个三等分点。求四边形 $BDEF$ 占 $\triangle ABC$ 的面积比例。
+\q{4} 将 $1$ 至 $30$ 各用一次，分别填进 $15$ 个分数的分子和分母。请构造一种填法，使这 $15$ 个分数之和为整数。
+\q{5} 第一行写十个整数。每一行的下一行在相同位置写入该位置右边严格大于原数的个数，反复操作。
+\begin{enumerate}[label=(\alph*),nosep]
+\item 证明最终出现全零行。
+\item 求首次出现全零行之前最多有多少行。
+\end{enumerate}
+\section*{解答}
+\s{1}{} 十八数恰为相邻两个 $19$ 的倍数之间的 $19k+1,\ldots,19k+18$，$k\ge0$。其和为 $171(2k+1)$。若等于 $m^2$，则 $3,19$ 都整除 $m$。由于 $57^2=3249$ 而 $114^2>9999$，只有 $m=57$ 可取。解得 $k=9$，十八数从 $172$ 至 $189$。
+\s{2}{} （a）前十二项依次是 $25,29,85,89,145,42,20,4,16,37,58,89$。首次重复的是 $89$，周期为第 $4$ 至 $11$ 项的八项。（b）$2026=3+8\cdot252+7$，故对应循环内第七项 $37$。
+\s{3}{} 四边形是全三角形去掉 $ADE$ 与 $BCF$。$[ADE]/[ABC]=(AD/AB)(AE/AC)=1/6$，且 $[BCF]/[ABC]=CF/CA=1/3$，故比例为 $1/2$。
+\s{4}{} 一种填法如下，分为七组便于检验：
+\[
+\begin{aligned}
+&\left(\frac{29}{9}+\frac{14}{18}\right)+\left(\frac{23}{5}+\frac6{15}\right)
+ +\left(\frac{17}7+\frac{12}{21}\right)+\left(\frac{19}4+\frac{25}{20}\right)\\
+&\quad+\left(\frac{28}8+\frac{24}{16}\right)+\left(\frac{22}{11}+\frac{26}{13}\right)
+ +\left(\frac{27}3+\frac{30}{10}+\frac21\right).
+\end{aligned}
+\]
+整数 $1,\ldots,30$ 各出现一次。七组的和分别是 $4,5,3,6,5,4,14$，总和为 $41$。官方题解另给的第一种填法也符合要求，但其总和实为 $67$，题解误写成 $50$。
+\s{5}{} （a）从第二行起所有数非负，且第二行末位必为 $0$。当一行末尾已有 $k$ 个 $0$ 时，下一行末尾至少有 $k+1$ 个 $0$，因为这段零及紧靠它左侧的数的右边均无比它更大的数。故第 $11$ 行最迟全零。（b）取首行 $(0,3,1,5,2,7,4,9,6,8)$。第二行是 $(9,6,7,4,5,2,3,0,1,0)$，第三行是 $(0,1,0,1,0,1,0,1,0,0)$，第四行是 $(4,0,3,0,2,0,1,0,0,0)$。此后非零项在奇偶位置之间交替：从奇位上的 $k,k-1,\ldots,1$ 变为偶位上的 $k-1,\ldots,1$，再变为奇位上的 $k-1,\ldots,1$，其余为零。这由每个零右侧的正数个数直接得到。第 $10$ 行仍是 $(1,0,\ldots,0)$，故上界 $10$ 可达。
+
+\end{document}
+% === BO-OPMAT23-BETA-R1-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\opts}[5]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\quad (E) $#5$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第 23 届拉巴斯数学奥林匹克}\par\medskip
+{\large Beta 组 · 资格赛第一轮}\par\medskip
+{\small 中学三至四年级\quad 2026-08-09\quad 12 题}
+\end{center}
+\href{https://opmat.fcpn.edu.bo/}{主办方公告}\quad \href{https://opmat.fcpn.edu.bo/media/olimpiadas/23_Beta_primera-prueba-de-clasificacion_2026_solbeta1.pdf}{官方题面与解析}\quad\href{https://opmat.fcpn.edu.bo/media/olimpiadas/23_Beta_primera-prueba-de-clasificacion_2026_beta_fase_1_preguntas.pdf}{官方原卷}
+
+\section*{题面}
+\q{1} 拉巴斯缆车的车厢依次编号 $1$ 到 $100$。这些编号中数字 $7$ 共出现多少次？
+\opts{10}{11}{19}{20}{21}
+\q{2} 四位数 $\overline{4k8k}$ 中 $k$ 为数字。使该数被 $6$ 整除的 $k$ 有几个？
+\opts{1}{8}{2}{4}{6}
+\q{3} 网格街道上，某人只能向东或向南走，从起点到向东四条街、向南四条街的终点，并且必须经过向东两条街、向南两条街的市场。有几条路线？
+\opts{16}{24}{36}{60}{72}
+\q{4} 求 $\dfrac1{1\cdot3}+\dfrac1{3\cdot5}+\cdots+\dfrac1{19\cdot21}$。
+\opts{\frac9{19}}{\frac{10}{21}}{\frac{20}{21}}{\frac12}{\frac{21}{40}}
+\q{5} 正方形 $ABCD$ 边长为 $6$，$M,N$ 分别是 $AB,BC$ 的中点。求 $\triangle DMN$ 的面积。
+\opts{24}{\frac{27}{2}}{54}{15}{\frac{27}{8}}
+\q{6} 一批生菜不足 $8000$ 棵。按 $11$ 棵或 $7$ 棵一组分，每种分法都差一棵能补齐末组；按 $13$ 棵一组余 $12$ 棵，按 $12$ 棵一组恰好分完。问有多少棵？
+\opts{2502}{5006}{4800}{3000}{5004}
+\q{7} 一个半小时的秒数写成 $3^a4^b5^c6^d$，其中 $a,b,c,d$ 都是正整数。求 $a+b+c+d$。
+\opts{3}{5}{6}{7}{8}
+\q{8} 以 $BC$ 水平且 $C$ 处于 $B$ 之右的方向摆放图形，$\triangle ABC$ 满足 $AB=AC$、$\angle BCA=70^\circ$。$DEF$ 在 $D$ 处为直角，且 $DE\parallel AB$。$P$ 位于 $DF$ 上，$G,P,H$ 依次共线，$GH\parallel AC$，$H$ 和 $F$ 都在 $P$ 的右下方。直线 $DE$ 与 $AC$ 交于 $Q$。求 $\angle FPH$。
+\opts{60^\circ}{50^\circ}{70^\circ}{75^\circ}{100^\circ}
+\q{9} $72$ 名学生排成 $8$ 行 $9$ 列，每对水平、竖直或斜向紧邻的学生握一次手。一共握手多少次？
+\opts{239}{224}{356}{286}{478}
+\q{10} 面积恰为 $2024\,\mathrm m^2$ 的长方形，两边长度均为偶数米。不区分长宽排列，有多少种尺寸？
+\opts{3}{5}{7}{4}{6}
+\q{11} 桌上有 $2026$ 颗石子，两人交替各取 $1,2$ 或 $3$ 颗，取到最后一颗的人获胜。为保证获胜，先手第一步应拿几颗？
+\opts{2}{4}{1}{5}{3}
+\q{12} 有多少个三位数的各位数字从左到右构成严格递增的等差数列？
+\opts{14}{15}{16}{17}{18}
+\section*{解答}
+\s{1}{D} 个位有 $10$ 次，十位有 $10$ 次，编号 $77$ 的两个 $7$ 分别计入，总计 $20$。
+\s{2}{C} 被 $2$ 整除要求 $k$ 为偶数；被 $3$ 整除要求 $12+2k\equiv0\pmod3$。故 $k=0,6$。
+\s{3}{C} 两段各需两次向东和两次向南，各有 $\binom42=6$ 条路线，乘得 $36$。
+\s{4}{B} 由 $1/[k(k+2)]=(1/k-1/(k+2))/2$ 相消得 $(1-1/21)/2=10/21$。
+\s{5}{B} 取 $D=(0,0),C=(6,0),B=(6,6),A=(0,6)$。此时 $M=(3,6),N=(6,3)$，行列式绝对值的一半为 $27/2$。
+\s{6}{E} 设总数为 $x$，则 $x+1=1001k$，因 $7,11,13$ 两两互质。由 $12\mid x$ 得 $5k\equiv1\pmod{12}$，即 $k\equiv5\pmod{12}$。范围内唯 $k=5$，故 $x=5004$。
+\s{7}{C} $5400=2^3 3^3 5^2$。指数配对得 $2b+d=3,a+d=3,c=2$。正整数条件给出 $(a,b,c,d)=(2,1,2,1)$，和为 $6$。
+\s{8}{B} 以从 $B$ 指向 $C$ 的方向为 $0^\circ$，$BA$ 的方向为 $70^\circ$。因此右下方向的 $PF$ 与水平的有向夹角为 $-20^\circ$；$PH$ 平行于 $AC$ 且方向为 $-70^\circ$，差为 $50^\circ$。
+\s{9}{A} 水平邻对有 $8\cdot8$，竖直有 $7\cdot9$，两类斜对合计 $2\cdot7\cdot8$，和为 $239$。
+\s{10}{D} 将两边都除以 $2$，得到积 $506=2\cdot11\cdot23$。其八个正因数配成四对，因为 $506$ 不是平方数。
+\s{11}{A} 首次拿 $2$ 颗，把 $4$ 的倍数留给后手。此后总能和后手刚拿的颗数凑成 $4$。若首步拿 $1$ 或 $3$，后手就能先占据这一策略。
+\s{12}{C} 设首位为 $a$、公差为 $d>0$。要求 $a\ge1,a+2d\le9$；对于 $d=1,2,3,4$ 有 $7,5,3,1$ 种，和为 $16$。
+
+\end{document}
+% === BO-OPMAT23-BETA-R2-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\opts}[5]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\quad (E) $#5$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第 23 届拉巴斯数学奥林匹克}\par\medskip
+{\large Beta 组 · 资格赛第二轮}\par\medskip
+{\small 中学三至四年级\quad 2026-09-13\quad 10 题}
+\end{center}
+\href{https://opmat.fcpn.edu.bo/}{主办方公告}\quad \href{https://opmat.fcpn.edu.bo/media/olimpiadas/23_Beta_segunda-prueba-de-clasificacion_2026_solucion_beta_fase_2.pdf}{官方题面与解析}
+
+\section*{题面}
+\q{1} 实数 $a,b,c$ 满足 $a+b+c=0$、$abc=-810$。求 $(a+b)^3+(b+c)^3+(c+a)^3$。
+\opts{-2430}{-810}{810}{2430}{7290}
+\q{2} 六位数 $\overline{OPEMAT}$ 可被 $11$ 整除。以下哪个排列对应的整数一定也能被 $11$ 整除？
+\opts{\mathrm{TAMEPO}}{\mathrm{EPMATO}}{\mathrm{MATEOP}}{\mathrm{EPOTMA}}{\text{以上皆非}}
+\q{3} 现有 $2000$ 克大米、一架双盘天平和 $20,50$ 克砝码各一枚。一次称量指一次使天平平衡的操作。至少几次可以分出恰好 $110$ 克大米？
+\opts{1}{2}{3}{4}{\text{不可能}}
+\q{4} $S,O,M$ 三处地点满足 $SO=8\sqrt3\,\mathrm{km}$、$MS=MO=8\,\mathrm{km}$。一个圆形信号覆盖区要包含三处地点，最小覆盖半径是多少千米？
+\opts{8\sqrt3}{4\sqrt2}{4\sqrt3}{4\sqrt5}{8}
+\q{5} 将 $18\times24$ 的矩形沿两条对角线分成四个大三角形。按原图，每个大三角形三边各三等分，过分点作平行线，分为九个小三角形；左右两个大三角形涂灰，上下两个留白。求一个灰色小三角形与一个白色小三角形的周长之和。
+\opts{30}{32}{34}{36}{38}
+\q{6} 可写成两个质数（可相同）之积的数称为半素数。若一个数以及将它的十进制数字颠倒后所得的数都是半素数，则称该数为反转半素数。求各位数字之和为 $15$ 的最小三位反转半素数。
+\q{7} 求 $\sum_{k=1}^{2026}k^{2026}$ 的个位数字。
+\q{8} 求唯一的自然数 $n$，使 $3n-4,4n-5,5n-3$ 同时为质数。
+\q{9} 正整数 $a<b<c<d$ 中任意两个的最大公因数大于 $1$，但四数的最大公因数为 $1$。求 $d$ 的最小值。
+\q{10} 一直线上有 $20$ 个等距点。将至少三个点涂红，使相邻红点等距，且不能再向该等差点列加入任何一个红点而仍保持等距。有多少种涂法？
+\section*{解答}
+\s{1}{D} 原式为 $-(a^3+b^3+c^3)$。由 $a+b+c=0$ 时立方和等于 $3abc$，结果为 $2430$。
+\s{2}{A} $\mathrm{TAMEPO}$ 为原数倒序，交错数位和恰变号，仍被 $11$ 整除。取原数 $123475$，对应 B、C、D 分别是 $324751,475312,321547$，三者均不被 $11$ 整除。
+\s{3}{B} 一次平衡若只在一边使用大米，直接确定的重量或其补数来自 $20,30,50,70$ 克。若把全部大米分放两盘，称得的两份重量在 $965$ 至 $1035$ 克之间；若只取部分米分放两盘，只确定两份之差，不能确定一份为 $110$ 克。两次可达：先称 $70$ 克，再把这 $70$ 克与 $20$ 克砝码同盘，另一盘用 $50$ 克砝码加新米至平衡，得另 $40$ 克。
+\s{4}{C} 任一覆盖圆的直径至少为 $SO$。以 $SO$ 的中点为圆心时，到 $M$ 的距离为 $\sqrt{8^2-(4\sqrt3)^2}=4$，不超过半径 $4\sqrt3$，故此下界可达。
+\s{5}{C} 设对角线交于 $X$，则四个半对角线均长 $15$。灰色大三角形周长为 $18+15+15=48$，白色大三角形周长为 $24+15+15=54$。每个小三角形的边长都是所属大三角形对应边的三分之一，因此所求为 $16+18=34$。
+\s{6}{} 数位和为 $15$ 的最小三位数是 $159$：百位取 $1$ 后，个位至多为 $9$，十位至少为 $5$。又 $159=3\cdot53,951=3\cdot317$，其中 $53,317$ 试除至各自平方根可证为质数，故 $159$ 符合。
+\s{7}{} 对任意个位 $d$，因 $2026\equiv2\pmod4$，查模 $10$ 的幂循环即得 $d^{2026}\equiv d^2$。一整组十个余数之和为 $45$。有 $202$ 整组，余下 $1$ 至 $6$ 的平方个位之和为 $31$，故总和个位为 $1$。
+\s{8}{} $3n-4,5n-3$ 奇偶性相反。为使偶数项是质数，该项必须为 $2$。$3n-4=2$ 给出 $n=2$，此时三数为 $2,3,7$；$5n-3=2$ 给出 $n=1$，另一项为 $-1$，不合要求。
+\s{9}{} 四数中没有 $1$，也没有只含一种质因数的数，否则该质因数须整除全部四数。又四数不能全偶，因此至少一个是含两种不同质因数的奇数，最小为 $15$。$(6,10,12,15)$ 符合，故最小 $d=15$。
+\s{10}{} 把点编号为 $1$ 至 $20$。若公差为 $d$，首个红点 $a$ 满足 $1\le a\le d$、$a+2d\le20$。同余类中其后的所有点都要涂红。单加一个内部点也无法把至少两段原有间距一并细分，故条件充分。所求为 $\sum_{d=1}^{9}\min(d,20-2d)=33$。
+
+\end{document}
+% === BO-OPMAT23-BETA-FINAL-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\opts}[5]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\quad (E) $#5$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第 23 届拉巴斯数学奥林匹克}\par\medskip
+{\large Beta 组 · 决赛}\par\medskip
+{\small 中学三至四年级\quad 2026-10-18\quad 5 题}
+\end{center}
+\href{https://opmat.fcpn.edu.bo/}{主办方公告}\quad \href{https://opmat.fcpn.edu.bo/media/olimpiadas/23_Beta_final_2026_beta_fase_final_2026_preguntas_soluciones.pdf}{官方题面与解析}
+
+\section*{题面}
+\q{1} 一张正面白色、背面灰色的长方形纸连续折三次。每次从当前白色长方形划出一个边长等于其短边的正方形，并沿该正方形的一条对角线折起一半。三步各从图示标记的正方形 $A,B,C$ 折起，依次剩下白色长方形 $\alpha,\beta,\gamma$。$\alpha$ 的周长比 $\beta$ 多 $20$ 厘米，$\beta$ 的周长比 $\gamma$ 多 $16$ 厘米。求原纸面积。
+\begin{center}
+\begin{tikzpicture}[scale=.31]
+\draw (0,0) rectangle (28,18);
+\draw (18,0)--(18,18) (18,10)--(28,10) (20,10)--(20,18);
+\node at (9,9) {$A$}; \node at (23,5) {$B$}; \node at (24,14) {$C$}; \node at (19,14) {$\gamma$};
+\end{tikzpicture}
+\end{center}
+\q{2} 一列 $11$ 个正整数的头两项为 $a,b$，从第三项起，每项是上一项的两倍减上上项。第 $11$ 项为 $2026$，且 $a\le30$。求所有 $(a,b)$。
+\q{3} 将 $1,2,\ldots,8$ 各染成红或蓝。$4$ 是红色，至少有一个数是蓝色。任取异色的 $x,y$，若 $x+y\le8$，则其和为蓝；若 $xy\le8$，则其积为红。求所有合格染法。
+\q{4} 某个不含重复元素的质数集合的平均数为 $27$。其中的最大质数最多可以是多少？
+\q{5} 直角三角形 $ABC$ 在 $B$ 处为直角。罗莎先在斜边 $AC$ 内任选两个不同点，萨拉再在斜边内部另选一点。过三个点分别作平行于两直角边的线段，得到下面的棋盘式染色（紧贴斜边的四块小三角形均为白色，邻边的矩形交替涂灰和留白）。两色面积相等时萨拉胜，否则罗莎胜。谁有必胜策略？
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=.65cm]
+\fill[gray!45] (0,0) rectangle (1,1) (2,0) rectangle (3,1) (1,1) rectangle (2,2) (0,2) rectangle (1,3);
+\draw (0,4)node[above]{$A$}--(0,0)node[below left]{$B$}--(4,0)node[below right]{$C$}--cycle;
+\foreach \i in {1,2,3}{\draw (\i,0)--(\i,{4-\i})--(0,{4-\i});\fill (\i,{4-\i}) circle (1.3pt);}
+\end{tikzpicture}
+\end{center}
+\section*{解答}
+\s{1}{} 如重绘的分割图所示，依次用于折角的正方形 $A,B,C$ 边长记为 $a,b,c$。三块白色长方形的尺寸依次是 $b\times(b+c)$、$b\times c$、$(b-c)\times c$。相邻周长分别减少 $2b$、$2c$，故 $b=10,c=8$。原纸尺寸为 $(b+c)\times(2b+c)=18\times28$，面积为 $504\,\mathrm{cm}^2$。
+\s{2}{} 递推说明相邻差恒为 $b-a$，所以 $10b-9a=2026$。整数条件给 $a\equiv6\pmod{10}$，范围内只有 $6,16,26$，对应 $b=208,217,226$。这三列均递增且首项为正，故全部满足。
+\s{3}{} 若 $1$ 为红，以它乘任一蓝数就会使该数为红，矛盾。故 $1,5=1+4$ 为蓝。若 $2$ 为红，则 $3=1+2$ 为蓝、$6=2\cdot3$ 为红、$7=1+6$ 为蓝，$8$ 的两种颜色待定。若 $2$ 为蓝，则 $8=2\cdot4$ 为红、$6=2+4$ 为蓝，$3$ 不能为红（否则 $2\cdot3=6$ 为红）；故 $3,7=3+4$ 为蓝。候选红集为 $\{2,4,6\}$、$\{2,4,6,8\}$、$\{4,8\}$。直接验证时，每个异色积不超过 $8$ 的情形只有某个红数乘 $1$，或 $2\cdot3=6$（前两种），或 $4\cdot2=8$（第三种）。每个异色和不超过 $8$ 的值在前两种为 $3,5,7$ 的子集，在第三种为 $5,6,7$，均为蓝。故三种都成立。
+\s{4}{} 由总和与元素个数同奇偶可知 $2$ 不在集合中。小于 $27$ 的奇质数为 $3,5,7,11,13,17,19,23$，它们相对 $27$ 的亏额之和为 $8\cdot27-98=118$。若最大质数为 $q$，则 $q-27\le118$，故 $q\le145$，最大可能的质数为 $139$。集合 $\{3,5,7,11,13,17,19,29,139\}$ 的和为 $243$，达到该值。
+\s{5}{} 设从 $A$ 到 $C$ 的四段长度为 $a,b,c,d$，并把公共正比例因子 $\cos A\cos C$ 除掉。四块白色小三角形面积相应为 $a^2/2,b^2/2,c^2/2,d^2/2$。由横纵投影成比例，六个矩形面积相应为 $ab,ac,ad,bc,bd,cd$，其中 $ac,bd$ 留白，其余为灰。因此白色面积减灰色面积等于 $(a-b+c-d)^2/2$ 乘回公共因子。胜利条件即 $a+c=AC/2$。设两已标点距 $A$ 为 $u<v$，$L=AC$。若 $u<L/2<v$，选 $t=u+v-L/2$，它严格介于 $u,v$，且 $a+c=u+v-t=L/2$。若 $v\le L/2$，选 $t=L/2+v-u$，则 $v<t<L$、$a+c=u+t-v=L/2$。若 $u\ge L/2$，交换 $A,C$ 归入上一个情形，这只会互换两组和。故萨拉总能获胜。
+
+\end{document}
+% === BO-OPMAT23-GAMMA-R1-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\opts}[5]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\quad (E) $#5$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第 23 届拉巴斯数学奥林匹克}\par\medskip
+{\large Gamma 组 · 资格赛第一轮}\par\medskip
+{\small 中学五至六年级\quad 2026-08-10\quad 13 题}
+\end{center}
+\href{https://opmat.fcpn.edu.bo/}{主办方公告}\quad \href{https://opmat.fcpn.edu.bo/media/olimpiadas/23_Gamma_primera-prueba-de-clasificacion_2026_solgama1.pdf}{官方题面与解析}\quad\href{https://opmat.fcpn.edu.bo/media/olimpiadas/23_Gamma_primera-prueba-de-clasificacion_2026_gamma_fase_1_preguntas.pdf}{官方原卷}
+
+\section*{题面}
+\q{1} 小雨与爷爷的年龄之和是 $120$ 岁。十五年前爷爷的年龄是小雨的四倍。小雨现在几岁？
+\opts{36}{24}{33}{35}{30}
+\q{2} 使 $\sqrt[n]{2026}<5$ 的最小正整数 $n$ 是多少？
+\opts{4}{5}{6}{7}{8}
+\q{3} 各位数字之和为 $9$ 的三位数有多少个？
+\opts{55}{42}{38}{40}{45}
+\q{4} $a,b,c>0$ 且 $abc=8$。求 $a+b+c$ 的最小值。
+\opts{8}{7}{6}{5}{4}
+\q{5} 求 $7^{2026}$ 的个位数字。
+\opts{7}{9}{3}{1}{5}
+\q{6} 小于 $2026$ 的正整数中，各位数字严格递增或严格递减的有多少个？一位数也算。
+\opts{330}{340}{350}{359}{365}
+\q{7} 小费连续 $14$ 天每天吃一个香蕉、苹果或桃子，相邻两天水果不同。桃子的数目恰为香蕉的两倍。问吃了几个苹果？
+\opts{3}{4}{5}{6}{7}
+\q{8} 将 $1$ 到 $100$ 各用一次排成一圈。每一个大于其左右两邻数之和的数可赢得一枚金币。最多得几枚？
+\opts{99}{50}{49}{25}{55}
+\q{9} 直角三角形的两直角边长为 $9,12$，求内切圆半径。
+\opts{3}{3.5}{4}{4.5}{5}
+\q{10} 求 $1^2-2^2+3^2-4^2+\cdots+2025^2-2026^2$。
+\opts{4106702}{-5100000}{5535050}{-2053351}{-5050550}
+\q{11} 满足 $n+9\mid n^2+9$ 的正整数 $n$ 有多少个？
+\opts{9}{11}{7}{6}{5}
+\q{12} 设 $\varphi(n)$ 为 $1$ 到 $n$ 中与 $n$ 互质的数的个数。方程 $n+\varphi(n)=25$ 有几个正整数解？
+\opts{0}{1}{2}{4}{6}
+\q{13} 平行四边形 $ABCD$ 的边长 $AB=12,BC=8$。圆 $\omega_1,\omega_2$ 分别以 $A,C$ 为圆心且通过 $B$。以 $D$ 为圆心的圆分别与它们交于 $P_1,Q_1$ 和 $P_2,Q_2$。求 $P_1Q_1/P_2Q_2$。
+\opts{\frac32}{\frac53}{\frac76}{\frac67}{\frac23}
+\section*{解答}
+\s{1}{C} 设小雨现年 $x$ 岁，则 $105-x=4(x-15)$，解得 $x=33$。
+\s{2}{B} 等价于 $5^n>2026$，而 $5^4=625<2026<3125=5^5$，故 $n=5$。
+\s{3}{E} 百位先减去 $1$，剩下三个非负整数之和为 $8$，此时各位上限自动满足。隔板法给 $\binom{10}{2}=45$。
+\s{4}{C} 算术平均数与几何平均数不等式给出 $a+b+c\ge3\sqrt[3]8=6$，且 $(2,2,2)$ 取等。
+\s{5}{B} $7$ 的正整数次幂个位按 $7,9,3,1$ 循环，$2026\equiv2\pmod4$，故个位为 $9$。
+\s{6}{C} 一位数有 $9$ 个。$k=2,3$ 时，递增数字只能从 $1$ 到 $9$ 选，递减数字可从 $0$ 到 $9$ 选，共 $\binom9k+\binom{10}k$ 个。四位递增数必须以 $1$ 开头，有 $\binom83$ 个；最小的四位递减数 $3210$ 已超界。总数 $9+81+204+56=350$。
+\s{7}{C} 每种水果至多出现 $7$ 天。设香蕉有 $b$ 个，则桃子 $2b$ 个、苹果 $14-3b$ 个，由两者均不超过 $7$ 得 $b=3$，苹果有 $5$ 个。交替安排 $6$ 个桃子和其他水果即可实现，例如先列 $\mathrm{PAPAPAPAPBPB}$，末尾再接 $\mathrm{AB}$（P、A、B 分别指桃、苹果、香蕉）。
+\s{8}{B} 获奖数不能相邻，故至多 $50$ 个。令小数按 $1,50,2,49,\ldots,25,26$ 围成一圈，相邻和至多 $52$，最后与开头之和为 $27$。在这个空隙插入 $51$，在某个和为 $51$ 的空隙插入 $52$，其余空隙各插一个 $53$ 到 $100$，则 $50$ 个大数全部获奖。
+\s{9}{A} 斜边长 $15$，由面积除以半周长得 $r=54/18=3$。
+\s{10}{D} 每对 $(2j-1)^2-(2j)^2$ 等于 $-[(2j-1)+2j]$，所以原和为 $-2026\cdot2027/2=-2053351$。
+\s{11}{D} 模 $n+9$ 时 $n^2+9\equiv90$。$90$ 的大于 $9$ 的因数有 $10,15,18,30,45,90$，恰给出六解。
+\s{12}{B} $n=1,2$ 时不可能。$n>2$ 时由 $k\mapsto n-k$ 成对得 $\varphi(n)$ 为偶数，故 $n$ 为奇数，且 $13\le n\le23$。对应 $n=13,15,17,19,21,23$ 的 $n+\varphi(n)$ 分别为 $25,23,33,37,33,45$，仅一解。
+\s{13}{A} 设 $h_i$ 为 $P_i$ 到相应连心线 $AD,CD$ 的距离。公共弦长分别是 $2h_1,2h_2$。三角形 $ADP_1$ 与 $CDP_2$ 各有三边长 $8,12,r$，其中 $r$ 是所作圆的半径，故等面积。于是 $8h_1=12h_2$，比值为 $3/2$。
+
+\end{document}
+% === BO-OPMAT23-GAMMA-R2-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\opts}[5]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\quad (E) $#5$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第 23 届拉巴斯数学奥林匹克}\par\medskip
+{\large Gamma 组 · 资格赛第二轮}\par\medskip
+{\small 中学五至六年级\quad 2026-09-14\quad 11 题}
+\end{center}
+\href{https://opmat.fcpn.edu.bo/}{主办方公告}\quad \href{https://opmat.fcpn.edu.bo/media/olimpiadas/23_Gamma_segunda-prueba-de-clasificacion_2026_solucion_gama_fase_2.pdf}{官方题面与解析}\quad\href{https://opmat.fcpn.edu.bo/media/olimpiadas/23_Gamma_segunda-prueba-de-clasificacion_2026_gama_fase_2_preguntas.pdf}{官方原卷}
+
+\section*{题面}
+\q{1} 已知 $2026\log_{2^{2026}}\sqrt{2026}+\dfrac{2}{\log_{\sqrt{2026}}2}=\log_2 M$。求 $M$。
+\opts{3}{2026}{2026^2}{2026\sqrt{2026}}{\sqrt{2026}}
+\q{2} 实数 $x,y$ 满足 $(x^3-y)^{2024}+(x-y)^{2026}=0$。求 $\lvert x\rvert+\lvert y\rvert$ 的最大值。
+\opts{0}{1}{2}{3}{4}
+\q{3} 数列 $a_1=2$。对 $n\ge1$，$a_{n+1}$ 等于 $a_n$ 在前 $n$ 项中出现的次数。求 $a_{2026}$。
+\opts{1}{2}{507}{508}{509}
+\q{4} 三片全等叶仅在 $O$ 汇合，内部互不重叠。每片由一个正方形及其两条远离 $O$ 的边向外作的半圆组成。第一片正方形 $ABCO$ 的四边长均为 $2$。求三叶草面积。
+\q{5} $1000$ 人各坐在编号 $1$ 到 $1000$ 的椅子上。每个人恒说真话或恒说假话，并都声称同末位编号组里的其他人全是说假话者。问共有多少说真话者？
+\q{6} 求 $\sum_{k=1}^{2026}3^k$ 的个位数字。
+\q{7} 三村 $X=(0,0)$、$Y=(200,0)$、$Z=(0,300)$ 分别有 $100,200,300$ 名学生。选一个整点 $(x,y)$ 建校，让全部学生到校的直线距离总和最小。求 $x+y$。
+\q{8} 设 $f(x)=2^{x+2}/(2^x+1)$。求 $f(0)+\sum_{k=1}^{2026}[f(-1/k)+f(1/k)]$。
+\q{9} 使 $2026n/(2026+n)$ 为正整数的最小正整数 $n$ 是多少？
+\q{10} 一个五位数的各位均取自 $1$ 到 $9$，允许重复，但相邻位上的数字之差的绝对值必须为 $1$。有多少个这样的数？
+\q{11} 满足下列方程组的有序实数组 $(x,y,z)$ 有多少个？
+\[
+x+2y+4z=12,\qquad xy+4yz+2xz=22,\qquad xyz=6.
+\]
+\section*{解答}
+\s{1}{D} 换底后左侧两项分别是 $\log_2\sqrt{2026}$ 与 $2\log_2\sqrt{2026}$。故 $M=(\sqrt{2026})^3=2026\sqrt{2026}$。
+\s{2}{C} 两项都是非负数，因此都为零。由 $y=x=x^3$，解得 $x=-1,0,1$，最大值为 $2$。
+\s{3}{D} 初六项是 $(2,1,1,2,2,3)$，随后第 $7$ 至 $10$ 项为 $(1,3,2,4)$。归纳证明对每个 $m\ge3$，第 $4m-5$ 到 $4m-2$ 项依次为 $(1,m,2,m+1)$。假设已到第 $m$ 块末，末项 $m+1$ 首次出现，所以下一项为 $1$；此时数字 $1$ 已出现 $2+(m-2)+1=m+1$ 次，下一项为 $m+1$；它第二次出现，故再下一项是 $2$。此时数字 $2$ 已出现 $3+(m-2)+1=m+2$ 次，给出下一块末项 $m+2$。由于 $2026=4\cdot507-2$，所求为 $508$。
+\s{4}{} 每片由面积为 $4$ 的正方形和两个半径为 $1$ 的半圆构成，面积为 $4+\pi$。三片内部不相交，故总面积为 $12+3\pi$。
+\s{5}{} 对任一相同个位数组，若全说假话，则每人的陈述都为真，矛盾。若有两个说真话者，两人彼此的存在会使各自陈述为假，也矛盾。因此每组恰一人说真话，十组共 $10$ 人。每组取一人也确实满足所有陈述。
+\s{6}{} $3^k$ 的个位按 $3,9,7,1$ 循环，每个完整周期和为 $20$。$2026=4\cdot506+2$，故余下两项之和模 $10$ 为 $2$。
+\s{7}{} 对任一点 $P$，距离总和为 $100(PX+PZ)+200(PY+PZ)$，由三角不等式至少为 $100ZX+200ZY$。等号要求 $P$ 同时属于线段 $XZ$ 和 $YZ$，唯 $P=Z$，故 $x+y=300$。
+\s{8}{} 对任意 $u$，$f(u)+f(-u)=4$，且 $f(0)=2$，故所求为 $4\cdot2026+2=8106$。
+\s{9}{} 该分式为整数等价于 $2026+n\mid2026^2$。$2026=2\cdot1013$ 且 $1013$ 为质数；由因数形如 $2^i1013^j$（$0\le i,j\le2$），大于 $2026$ 的最小因数是 $4052$，故 $n=2026$，分式值为 $1013$。
+\s{10}{} 令 $u_r(j)$ 为首位 $j$ 的合格 $r$ 位串数。以 $u_1(j)=1$ 初始化，设边界 $u_r(0)=u_r(10)=0$，则 $u_{r+1}(j)=u_r(j-1)+u_r(j+1)$。第四次更新后得到 $u_5(j)$ 依次为 $6,10,14,15,16,15,14,10,6$，和为 $106$。
+\s{11}{} 令 $a=x,b=2y,c=4z$。三者的初等对称和为 $12,44,48$，因此恰是多项式 $t^3-12t^2+44t-48=(t-2)(t-4)(t-6)$ 的根。三根不同，六种排列经可逆代换各得一个不同解，故共有 $6$ 个。
+
+\end{document}
+% === BO-OPMAT23-GAMMA-FINAL-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\opts}[5]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\quad (E) $#5$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第 23 届拉巴斯数学奥林匹克}\par\medskip
+{\large Gamma 组 · 决赛}\par\medskip
+{\small 中学五至六年级\quad 2026-10-19\quad 5 题}
+\end{center}
+\href{https://opmat.fcpn.edu.bo/}{主办方公告}\quad \href{https://opmat.fcpn.edu.bo/media/olimpiadas/23_Gamma_final_2026_gama_fase_final_2026_preguntas_soluciones.pdf}{官方题面与解析}
+
+\section*{题面}
+\q{1} 甲、乙连续 $30$ 天做题。从第二天起，甲每天比前一天多做一道或少做一道，乙每天比前一天多做两道或少做两道。最终乙共比甲多做 $13$ 道。最多有多少天两人当天的做题数相同？
+\q{2} 使多项式 $2x^2+Nx+2026$ 的两个根均为整数的最大整数 $N$ 是多少？
+\q{3} 求所有质数 $p$，使 $p\mid\sum_{k=1}^{2026}k^p$。
+\q{4} 三角形 $ABC$ 的三边为 $BC=25,CA=26,AB=27$。点 $D,E,F$ 分别在 $BC,CA,AB$ 上，且 $AD,BE,CF$ 都经过外心。求 $1/AD+1/BE+1/CF$。
+\q{5} 函数 $f:\mathbb R^2\to\mathbb R$ 满足：对每一个非退化等边三角形 $ABC$，都有 $f(A)+f(B)+f(C)=0$。求 $f(2026,2026)$ 的所有可能值。
+\section*{解答}
+\s{1}{} 甲的当天题数奇偶交替，乙的奇偶始终不变，相同只能发生在同一奇偶性的日期，至多 $15$ 天。奇数日都取 $(10,10)$，第 $2$ 日取 $(9,8)$，其余偶数日取 $(11,12)$，同时满足逐日改变量，且乙比甲多 $-1+14=13$ 道，达到 $15$ 天。
+\s{2}{} 设两整数根为 $a,b$。韦达定理给出 $ab=1013$、$N=-2(a+b)$。$1013$ 是质数，试除不超过 $31$ 的全部质数可验证；故仅有根对 $\{1,1013\}$ 或 $\{-1,-1013\}$。较大的 $N$ 为 $2028$。
+\s{3}{} 费马小定理对所有整数 $k$ 给出 $k^p\equiv k\pmod p$，故题设等价于 $p\mid 1013\cdot2027$。两因数均为质数，可分别试除至 $31,43$。所求为 $1013,2027$。
+\s{4}{} 因最大边的平方 $27^2<25^2+26^2$，三角形为锐角，外心 $O$ 在其内部。设外接圆半径为 $R$。以 $BC$ 为公共底比较面积，有 $[OBC]/[ABC]=OD/AD$，故 $R/AD=1-[OBC]/[ABC]$。对三边循环相加，用三个小三角形面积和等于 $[ABC]$，得到所求为 $2/R$。海伦公式给出面积 $\sqrt{39\cdot14\cdot13\cdot12}=78\sqrt{14}$，因此 $R=25\cdot26\cdot27/(4\cdot78\sqrt{14})=225/(4\sqrt{14})$，所求为 $8\sqrt{14}/225$。
+\s{5}{} 以任意点 $O$ 为中心取正六边形 $ABCDEF$。交替顶点构成的两个等边三角形给出六个顶点的函数值之和为 $0$。对中心与相邻两顶点组成的六个等边三角形加总，给出 $6f(O)$ 加上两倍的顶点和等于 $0$，故 $f(O)=0$。恒零函数确实满足条件，因此唯一可能值为 $0$。
+
+\end{document}

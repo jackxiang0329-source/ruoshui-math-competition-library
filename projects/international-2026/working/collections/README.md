@@ -17,7 +17,7 @@
 | [法国](#france) | 22 |
 | [国际奥赛与跨国赛](#global) | 21 |
 | [伊比利亚与意大利](#iberia-italy) | 19 |
-| [拉丁美洲与加勒比](#latin-america) | 25 |
+| [拉丁美洲与加勒比](#latin-america) | 34 |
 | [中东与非洲](#middle-east-africa) | 10 |
 | [美国与加拿大](#north-america) | 86 |
 | [北欧](#northern-europe) | 11 |
@@ -465,6 +465,15 @@
 | <a id="jm-smo-g9-11-r1-2026"></a>[JM-SMO-G9-11-R1-2026](latin-america.tex#L1692) | [全球补充](../additional-2026/README.md) |
 | <a id="jm-smo-g9-11-r2-2026"></a>[JM-SMO-G9-11-R2-2026](latin-america.tex#L1826) | [全球补充](../additional-2026/README.md) |
 | <a id="jm-smo-g9-11-final-2026"></a>[JM-SMO-G9-11-FINAL-2026](latin-america.tex#L1939) | [全球补充](../additional-2026/README.md) |
+| <a id="bo-opmat23-alfa-r1-2026"></a>[BO-OPMAT23-ALFA-R1-2026](latin-america.tex#L2020) | [全球补充](../additional-2026/README.md) |
+| <a id="bo-opmat23-alfa-r2-2026"></a>[BO-OPMAT23-ALFA-R2-2026](latin-america.tex#L2086) | [全球补充](../additional-2026/README.md) |
+| <a id="bo-opmat23-alfa-final-2026"></a>[BO-OPMAT23-ALFA-FINAL-2026](latin-america.tex#L2156) | [全球补充](../additional-2026/README.md) |
+| <a id="bo-opmat23-beta-r1-2026"></a>[BO-OPMAT23-BETA-R1-2026](latin-america.tex#L2210) | [全球补充](../additional-2026/README.md) |
+| <a id="bo-opmat23-beta-r2-2026"></a>[BO-OPMAT23-BETA-R2-2026](latin-america.tex#L2273) | [全球补充](../additional-2026/README.md) |
+| <a id="bo-opmat23-beta-final-2026"></a>[BO-OPMAT23-BETA-FINAL-2026](latin-america.tex#L2325) | [全球补充](../additional-2026/README.md) |
+| <a id="bo-opmat23-gamma-r1-2026"></a>[BO-OPMAT23-GAMMA-R1-2026](latin-america.tex#L2376) | [全球补充](../additional-2026/README.md) |
+| <a id="bo-opmat23-gamma-r2-2026"></a>[BO-OPMAT23-GAMMA-R2-2026](latin-america.tex#L2442) | [全球补充](../additional-2026/README.md) |
+| <a id="bo-opmat23-gamma-final-2026"></a>[BO-OPMAT23-GAMMA-FINAL-2026](latin-america.tex#L2497) | [全球补充](../additional-2026/README.md) |
 
 <a id="middle-east-africa"></a>
 
