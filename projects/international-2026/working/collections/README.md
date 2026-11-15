@@ -19,7 +19,7 @@
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲与加勒比](#latin-america) | 34 |
 | [中东与非洲](#middle-east-africa) | 10 |
-| [美国与加拿大](#north-america) | 93 |
+| [美国与加拿大](#north-america) | 100 |
 | [北欧](#northern-europe) | 11 |
 | [俄罗斯](#russia) | 42 |
 | [塞尔维亚](#serbia) | 28 |
@@ -591,6 +591,13 @@
 | <a id="us-wsmc-state-topical-2026"></a>[US-WSMC-STATE-TOPICAL-2026](north-america.tex#L10750) | [全球补充](../additional-2026/README.md) |
 | <a id="us-wsmc-state-knowdown-2026"></a>[US-WSMC-STATE-KNOWDOWN-2026](north-america.tex#L10934) | [全球补充](../additional-2026/README.md) |
 | <a id="us-wsmc-state-team-2026"></a>[US-WSMC-STATE-TEAM-2026](north-america.tex#L11032) | [全球补充](../additional-2026/README.md) |
+| <a id="us-brumo-individual-a-2026"></a>[US-BRUMO-INDIVIDUAL-A-2026](north-america.tex#L11125) | [全球补充](../additional-2026/README.md) |
+| <a id="us-brumo-individual-b-2026"></a>[US-BRUMO-INDIVIDUAL-B-2026](north-america.tex#L11262) | [全球补充](../additional-2026/README.md) |
+| <a id="us-brumo-team-a-2026"></a>[US-BRUMO-TEAM-A-2026](north-america.tex#L11344) | [全球补充](../additional-2026/README.md) |
+| <a id="us-brumo-team-b-2026"></a>[US-BRUMO-TEAM-B-2026](north-america.tex#L11400) | [全球补充](../additional-2026/README.md) |
+| <a id="us-brumo-redpoint-2026"></a>[US-BRUMO-REDPOINT-2026](north-america.tex#L11451) | [全球补充](../additional-2026/README.md) |
+| <a id="us-brumo-guts-2026"></a>[US-BRUMO-GUTS-2026](north-america.tex#L11538) | [全球补充](../additional-2026/README.md) |
+| <a id="us-utah-math-olympiad-2026"></a>[US-UTAH-MATH-OLYMPIAD-2026](north-america.tex#L11720) | [全球补充](../additional-2026/README.md) |
 
 <a id="northern-europe"></a>
 
