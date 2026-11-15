@@ -2635,3 +2635,614 @@ T=\bigl(-d+x/2,h-\sqrt3\,x/2\bigr).
 
 反向从任意包含 \(n-2\) 项的序列开始。每一步取当前顶点中编号最小且未在剩余序列中出现者，把它和序列首项连接，然后删去该顶点及该首项；最后连接余下两个顶点。始终至少有两个当前编号不在剩余序列中，且序列首项一定还是当前编号。逆着构造的顺序看，得到的是从一条边开始、逐次添加叶子的一棵树。任一步的剩余树中，每个顶点的度等于 \(1\) 加上其在剩余序列中的出现次数：它脱离剩余树时有一条边（或在最后两个顶点间有一条边），而每次此前被记为邻居会增加一条关联边。因此每步选出的正是最小编号叶子，两个方向确实互逆。共有 \(n^{n-2}\) 个序列。
 \end{document}
+% === FR-RMAL-CLASSIC-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,needspace,xcolor,tikz,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\question}[2]{\par\needspace{4\baselineskip}\smallskip\noindent\textbf{第 #1 题 · #2}\enspace}
+\newcommand{\answer}[1]{\par\needspace{3\baselineskip}\smallskip\noindent\textbf{第 #1 题}\enspace}
+\begin{document}
+
+\begin{center}
+{\LARGE\sffamily\bfseries 2026 年法国里昂学区数学竞赛}\par\medskip
+{\large 笔试标准卷}\par
+{\small 2026 年 3 月 10 日\quad 34 道题}
+\end{center}
+\href{https://rallye-math.univ-lyon1.fr/les-sujets/}{主办方赛卷目录}\quad
+\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf}{原卷 PDF}\quad
+\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/solutions_classique_2026.pdf}{官方标准卷答案}
+
+班级赛，适用于法国初中毕业班和高中一年级等年级。这里收录编号数学题，星图、原画及部分图表直接链接到原卷。附录见
+\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf\#page=21}{星图}与\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf\#page=22}{黄道星座图}。
+
+\section*{中文题面}
+\question{1}{Kolam 拼图} 用附图中的基础块填满两张方格图。已画小圆的格子保持原样；其余格子各放一个包围中心点的闭合线形块，可旋转。线若到达某条边的中点，必须在邻格接续。任意两个待填格若共边，图线必须穿过该共边。左图以\(\bullet\)表示待填格，空格不属于棋盘；右图以 \(\circ\) 表示已给的小圆。
+\[
+\begin{array}{cccc@{\qquad\qquad}cccc}
+ &\bullet&\bullet& &\circ&\bullet&\bullet&\bullet\\
+ &\bullet&\bullet&\bullet&\bullet&\bullet&\bullet&\bullet\\
+ \bullet&\bullet&\bullet&&\bullet&\bullet&\circ&\bullet\\
+ &&\bullet&&\bullet&\bullet&\bullet&\bullet
+\end{array}
+\]
+五种基础块可按触及的边识别，分别触及四边、三边、两条对边、两条邻边、仅一边。（原卷印刷了可剪下使用的模板。）
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf\#page=8}{原题图（PDF 第 8 页）}
+
+\question{2}{科学家照片} 照片编号呈以下排列，空格无照片。
+\[
+\begin{array}{cccc}&1&&\\2&3&4&\\&5&6&7\\&&&8\end{array}
+\]
+已知科瓦列夫斯卡娅在沙尔帕克正下方一格；伽罗瓦在古道尔正左方一格；塔齐耶夫在圣雷蒙同列下方，中间至少隔一格；帕里斯–罗马斯凯维奇在某一行三张照片的正中间；阿斯佩在帕里斯–罗马斯凯维奇正上方一格。求八人的照片编号。
+
+\question{3}{铰接正方形} 按原卷纸面第 3 页图示，在中央固定正方形的四个角上各铰接一个透明正方形。转动四张透明片，与中央正方形完全重合。求最后的线条图案，并从原卷 A–J 中选出对应图。原图给定两条中线、一条离远边四分之一边长的平行线和一条对角线；转动时须保持各透明片原有正反面。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf\#page=9}{原题图（PDF 第 9 页）}
+
+\question{4}{星空拼字} 将原卷纸面第 4 页的十二块字母拼块拼成完整矩形，从左到右逐行读出一个法语问句，再用附录「星图」回答。保留字母块正面，点号表示该处无方块，下划线表示该方块留白；各拼块的行用斜杠隔开。
+\begin{quote}\ttfamily\small
+LE/.E/\_?;\quad S../CA./.OL;\quad ELL/..L/..T;\quad AN/\_C/T.;\quad SO./.I./.R\_;\\
+STEL/...N;\quad ST../.LUX;\quad .\_./ÉTO/..O;\quad .E./.\_./T\_P;\\
+S\_QU/.N..;\quad .O./ION/.\_.;\quad D/E/A/L/S.
+\end{quote}
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf\#page=10}{原题图（PDF 第 10 页）}
+
+\question{5}{天平} 图中三个立方体与一个球平衡，五枚火箭与两个球平衡。多少枚火箭与十二个立方体平衡？同一类物品质量相等。
+
+\question{6}{五连方} 用五块五连方铺满 \(5\times5\) 棋盘。其中 \(A\) 已放好，占第 1 行第 1 列、第 2 行第 1、2 列和第 3 行第 2、3 列。其余四块按下图形状剪下；同一小图中出现的字母格属于同一块，点号表示缺格。只准旋转和平移。
+\[
+\begin{array}{c@{\quad}c@{\quad}c@{\quad}c}
+ \texttt{.B}&\texttt{CC..}&\texttt{D..}&\texttt{.EE}\\
+ \texttt{BB}&\texttt{.CCC}&\texttt{D..}&\texttt{EEE}\\
+ \texttt{.B}&&\texttt{DDD}&\\
+ \texttt{.B}&&&
+\end{array}
+\]
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf\#page=10}{原题图（PDF 第 10 页）}
+
+\question{7}{圆柱的四个视点} 三个圆柱立在桌上。俯视图上，大白圆在右上，中灰圆在左下，小黑圆在右下；以原卷纸面第 5 页给出的具体位置及遮挡关系为准。从图中上、左、右、下方的 \(1,2,3,4\) 四个标记分别观察，为每个视点从 A–I 中找出对应图。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf\#page=11}{原题图（PDF 第 11 页）}
+
+\question{8}{拼成三棱锥} 两个相同立体的展开图各有五个面，分别标为 \(a,b,c,d,e\) 与 \(1,2,3,4,5\)。中央的面 \(c,3\) 是正方形，上下相邻的 \(a,e\) 与 \(1,5\) 为等边三角形，左右相邻的 \(b,d\) 与 \(2,4\) 为等腰梯形，梯形长底为短底的两倍。要把两个立体沿一对面粘合，得到一个三棱锥，应选哪两个面？尺寸及展开图见原卷纸面第 5 页。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf\#page=11}{原题图（PDF 第 11 页）}
+
+\question{9}{香水瓶} 用同样的恒定体积流率注液。瓶体 A 中间宽、近底和近顶都窄；B 的中部收腰；C 下段为直筒，上部逐渐变宽；D 为等截面直筒。原卷四条液面高度曲线依次为：1 直线；2 斜率先降后升；3 斜率先升后降；4 先为直线，随后斜率下降。把四个瓶体与曲线配对。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf\#page=11}{原题图（PDF 第 11 页）}
+
+\question{10}{黑白立方体} 一个大立方体由 \(4^3\) 个小立方体拼成。一条沿坐标轴贯穿的四格直线若两端标黑，则整条染黑，其余小立方体为白。根据原图，从观察者面前的上角出发，向左后、右后及下方三个方向依次记坐标 \(x,y,z\)，每轴从 0 到 3。已标黑的线为
+\[
+ (1,1,*),\quad(1,2,*),\quad(2,*,1),\quad(1,*,2),\quad(*,1,1),
+\]
+其中星号遍历 \(0,1,2,3\)。剥去大立方体六个外表面的各一层，不改变剩余小立方体的朝向。画出剩下的黑色方块。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf\#page=11}{原题图（PDF 第 11 页）}
+
+\question{11}{单败淘汰赛} 1938 年足球世界杯最初有 37 队报名。如果 37 支球队都参加单败淘汰赛，即每场恰淘汰败方，直到决出冠军，一共要举行多少场？
+
+\question{12}{缝制足球} Telstar 足球的外壳由 12 块黑色五边形和 20 块白色六边形组成。每条接缝长 \(4.5\) cm；所需线长为总接缝长的 4 至 5 倍。线有 \(10,15,20,22,25,30,80,133,350\) 米档。若只买一份，怎样既保证够用又尽量少买？
+
+\question{13}{星座与黄道} 结合原卷末两页「星图」和「黄道星座」附录，沿黄道读取国际天文学联合会划定的实际星座边界。（1）一年中太阳经过多少个星座？（2）法语原卷中的 Ophiucus 在附图上有何别名？（3）若占星历把 9 月 21 日至 10 月 22 日标成天秤座，该时段图示太阳实际上位于哪个星座？（4）按太阳进入与离开实际星座的时间计算，哪个星座所占日数最少，哪个最多？
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf\#page=12}{原题图（PDF 第 12 页）}
+
+\question{14}{两倍与三倍} 在 \(3\times3\) 方格中各用一次数字 \(1\) 到 \(9\)。各行从左向右读成三位数，第二行是第一行的两倍，第三行是第一行的三倍。第二行的个位已填 \(4\)。求第一行的两种可能取值。
+
+\question{15}{奥尔加的筹码} 编号 \(1\) 到 \(10\) 的十枚筹码中，移除尽量少的筹码，使留下的任意两枚编号之差的绝对值都不等于 \(3\) 或 \(5\)。给出一种最优保留方案。
+
+\question{16}{巨型 Kolam} 第一步的 Kolam 围住一个十字排列的五个点。每一步都用五份前一步的完整图样分别替代十字中的五个位置，五份之间不共用点。原卷图中画到了第四步。求第四步围住的点数。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf\#page=13}{原题图（PDF 第 13 页）}
+
+\question{17}{买卷心菜} 一棵卷心菜售价 \(1.82\) 欧元。顾客未付出恰好的金额，店主找零，付款与找零合计只用了三枚硬币。硬币面额为 \(0.01,0.02,0.05,0.10,0.20,0.50,1,2\) 欧元。找零是多少？
+
+\question{18}{生日蛋糕} 圆形蛋糕边缘均匀分布 \(15\) 根蜡烛。只作三刀直线切割，把蛋糕切成五块，每块至少有一根蜡烛，且五块蜡烛数两两不同。画出一种切法，三刀用不同的颜色。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf\#page=14}{原题图（PDF 第 14 页）}
+
+\question{19}{被盗的地图} 一张正方形地图被切成四个与原图边平行的矩形，其中一块被盗。余下三块尺寸为 \(11\times2,\ 9\times5,\ 6\times4\)，单位为分米。求被盗矩形的尺寸，必要时取整到分米。
+
+\question{20}{2026 的倍数} 把 \(2026\) 的前 \(100\) 个正倍数全部写成法语数词。字母顺序排序时忽略连接词间的连字符。排在首位的标签表示哪个数？答案以数字写出。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf\#page=15}{原题图（PDF 第 15 页）}
+
+\question{21}{燕子的造价} 在单位方格板上，用原卷纸面第 9 页的三种磁片拼成女孩、猫、火箭和燕子。三种磁片分别是两直角边为 \(1\) 的等腰直角三角形、底和高均为 \(1\) 的等腰三角形、半径为 \(1\) 的四分之一圆。女孩耗资 \(18.20\) 欧元，猫 \(7.80\) 欧元，火箭 \(15.00\) 欧元。求按图拼出燕子所需的费用。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf\#page=15}{原题图（PDF 第 15 页）}
+
+\question{22}{L 卡片背后的数} 七张卡片从左到右写着 \(\boxed4,\mathrm A,\mathrm V,\mathrm R,\mathrm I,\mathrm L,\boxed{2026}\)，组成 2026 年 4 月 4 日的日期。一面是数、另一面为字母。每张有两个邻居的卡片上所写的数，恰为左右邻居所写数的平均值。求 L 背面的数。
+
+\question{23}{神秘分数} 写出同时尽可能小的正整数 \(a,b\)，使
+\[
+ \frac23<\frac ab<\frac34.
+\]
+
+\question{24}{骑车的街区} 地图由每边长为 \(50\) m 的方格构成，只能沿街道骑行。沿原图从左至右、从上至下用整数坐标标记路口，左上角记作 \((0,0)\)，共有 \(0\le x\le9,\ 0\le y\le7\)。指定路口为 \(A=(8,6),\,B=(8,3),\,C=(4,1),\,D=(1,3)\)。约会路口到 \(B,C\) 的最短骑行距离相同，到 \(A,D\) 的最短骑行距离也相同。标出两个可能的约会路口，求两者之间的最短骑行距离。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf\#page=16}{原题图（PDF 第 16 页）}
+
+\question{25}{靶环} 三个同心圆半径之比为 \(1:2:3\)，最大圆盘面积为 \(1113\ {\rm cm}^2\)。中间圆与最内圆之间的圆环颜色最浅。求这一圆环的面积。
+
+\question{26}{整理骨牌} 把双六骨牌全部 \(28\) 枚放入 \(7\times8\) 矩形。每枚覆盖两个共边格，点数为 \(0\) 到 \(6\) 之间的无序对，每种无序对恰用一次。原卷格点数自上而下为
+\[
+\begin{array}{rrrrrrrr}
+2&3&4&3&6&3&0&5\\
+1&3&1&5&6&2&1&1\\
+4&0&5&4&4&5&2&5\\
+4&1&5&2&3&6&2&1\\
+6&0&0&6&0&4&2&6\\
+0&4&2&3&1&6&0&1\\
+2&0&3&5&6&3&5&4
+\end{array}
+\]
+画出每枚骨牌的边界。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf\#page=17}{原题图（PDF 第 17 页）}
+
+\question{27}{星座填字} 参照原卷附录「星图」，用二十个星座名称填入纸面图中的白格，其中 OURSE 和 CAPRICORNE 已给出。除 OURSE 以外，所填名称均为单个法语词，É 写成 E。格形及起始位置见原卷。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf\#page=18}{原题图（PDF 第 18 页）}
+
+\question{28}{星图坐标} 在原卷附录星图上建立坐标系，已知北极星为 \((0,0)\)，大熊座两星为 \((-10,0),(-8,0)\)，飞马座两星为 \((19,0),(23,0)\)，大角星为 \((-15,17)\)。辨识 \((-1,-14),(-2,-30),(-15,-30)\) 对应的恒星，再估计南河三（Procyon）和河鼓二（Altaïr）的坐标。四舍五入为整数，允许每个坐标误差 \(\pm2\)。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf\#page=18}{原题图（PDF 第 18 页）}
+
+\question{29}{水纹壁画} 共线各点按 \(A,C,D,E,B\) 排列，\(AB=18,\ AC=2,\ AD=6,\ AE=12\)，单位为厘米。图案的四条边界从 \(A\) 到 \(B\)。第一条为直径 \(AB\) 的上半圆；其余三条分别先沿直径 \(AC,AD,AE\) 的下半圆，再沿直径 \(CB,DB,EB\) 的上半圆。求从最浅到最深的三块带形区域的面积，精确到 \(0.01\ {\rm cm}^2\)。附加问要求给出用 \(\pi\) 表示的精确值。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf\#page=18}{原题图（PDF 第 18 页）}
+
+\question{30}{从拉萨飞往新奥尔良} 把地球看作半径 \(6370\) km 的球，飞行高度恒为 \(10\) km。拉萨在北纬 \(30^\circ\)、东经 \(90^\circ\)，新奥尔良在北纬 \(30^\circ\)、西经 \(90^\circ\)。此高度的北纬 \(30^\circ\) 纬线总长按同高度赤道周长的 \(86.6\%\) 计算。在原卷极区地图上标出两城，并分别画沿北纬 \(30^\circ\) 与经北极的路径。求两条航线长度。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf\#page=19}{原题图（PDF 第 19 页）}
+
+\question{31}{三角形面积} 如原卷纸面第 13 页所示，一块三边形的三条边分别标为 \(\sqrt{17},\sqrt{20},\sqrt{29}\)，单位为厘米。求它的面积。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf\#page=19}{原题图（PDF 第 19 页）}
+
+\question{32}{立方和的个位} 求 \(1^3+2^3+\cdots+2026^3\) 的个位数字。
+
+\question{33}{印度风格线形} 在每对固定点的中点，按原卷图示可选择一个交叉连接或一个断开连接。沿连接描线直到闭合；如果还有点未围住，就继续描下一条闭合线。（1）三个点构成三角形，画出恰有一次断开、两次交叉的三种图案。（2）四个点一共可构成多少种图案？（3）原卷纸面第 14 页的五点图案有多少次断开、多少次交叉？
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf\#page=20}{原题图（PDF 第 20 页）}
+
+\question{34}{八边形外的正方形} 两个图各以四条斜线切掉正方形的四角，得到四条边留在原正方形边上、另四条边斜放的八边形。每个八边形的八条边都长 \(10\) cm。（1）第一图八边形不规则，原正方形边长为整数，求其面积。（2）第二图八边形为正八边形，求相应正方形面积，结果四舍五入到整数。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf\#page=20}{原题图（PDF 第 20 页）}
+
+
+\clearpage
+\section*{中文解析}
+\answer{1} 每格只需按上下左右四向检查邻格。规定某边有线触及当且仅当该边的另一侧也是待填格，则一对相邻待填格的线必接通，已画小圆和棋盘外边界均不会出现断头。两张图每个待填格至少有一条此类边。在有两条时区分相邻与相对方向，恰对应原图的两种双触边块；有一、三、四条时，各取相应块转到所需方向。这已给出可逐格复现的填法。例如左图第一行两格分别触及「右、下」和「左、下」，第三行最左格仅触及右边。
+
+\answer{2} 圣雷蒙与塔齐耶夫只能是 \(1,5\)，这是唯一同列而相隔两行的编号对。帕里斯–罗马斯凯维奇只能是 \(3\) 或 \(6\)，取 \(3\) 会迫使阿斯佩为已占的 \(1\)，故她为 \(6\)，阿斯佩为 \(4\)。其余编号中唯一同列且上下紧邻的一对是 \(7,8\)，分别为沙尔帕克、科瓦列夫斯卡娅。余下的 \(2,3\) 从左到右分别是伽罗瓦、古道尔。
+
+\answer{3} 选 \(\boxed{\mathrm H}\)。以中央正方形顶边为起点向下量，右上与左下两片叠合后，原有的中线都落在水平中线。左上片的线平行于顶边和底边，叠合后距底边四分之一边长，即距顶边四分之三。右下片提供从左下角到右上角的对角线。三条不同的线正好构成 H。
+
+\answer{4} 矩形每行 10 格，从上到下如下，下划线对应空格。
+\begin{quote}\ttfamily
+DANS\_QUELL\\
+E\_CONSTELL\\
+ATION\_SONT\\
+LES\_ÉTOILE\\
+S\_CASTOR\_E\\
+T\_POLLUX\_?
+\end{quote}
+十二块按题目顺序放置，其左上包围框的位置用（行，列）表示，依次为
+\[
+ (4,9),(4,3),(1,8),(1,2),(3,7),(2,6),(5,5),(3,5),
+ (4,1),(1,4),(2,3),(1,1).
+\]
+把各块平移到这些位置即可逐格核对，问句询问北河二和北河三同属哪个星座。两星都位于星图的 GÉMEAUX 区域，故答 \(\boxed{\text{双子座}}\)。
+
+\answer{5} 两个天平的等式合并，五枚火箭等于两个球，即六个立方体。十二个立方体是其两倍，需 \(\boxed{10}\) 枚火箭。
+
+\answer{6} 每个字母标出一块五连方，可按以下布置铺满。
+\[
+\begin{array}{ccccc}
+A&B&B&B&B\\ A&A&B&E&E\\ D&A&A&E&E\\ D&C&C&C&E\\ D&D&D&C&C
+\end{array}
+\]
+\(A\) 的格位与预置相同。对题面给定的 \(B,C,D,E\)，按纸面顺时针依次旋转 \(270^\circ,180^\circ,0^\circ,270^\circ\)，再平移到相应区域即可逐格核对；五个区域不重叠且覆盖全部 25 格。
+
+\answer{7} \(\boxed{1\to I,\ 2\to E,\ 3\to C,\ 4\to G}\)。从上方看，小黑柱在大白柱后方且投影被完全挡住；白柱显示在左，灰柱在右。从左方看，白柱投影在左，灰柱距视点最近，黑柱在后方，仅在白柱与灰柱之间露出一部分。从右方看，顺序反过来，黑、灰、白依次出现。从下方看，灰在左，黑在右且在白柱前方，因此选 G。
+
+\answer{8} 粘合 \(\boxed{c\text{ 与 }3}\)。可从边长为 \(2s\) 的正四面体出发，选两条相对棱，把其他四条棱的中点用一个平面连成截面。各截面边都是三角形的中位线，长 \(s\)。把一对相对棱分别看成相对的两坐标方向（它们互相垂直），四边形的相邻中位线互相垂直，故截面为正方形。两块各有一个边长 \(s\) 的正方形、两个小等边三角形、两个等腰梯形，正是原网。拼合时对准截面，使上半块的三角形边接下半块的梯形边，即恢复正四面体。反过来，若选别的面粘合，则某个正方形外露，至多有一条边能因拼接而消失。其余三条连续边仍是棱，其中两条互相平行，因而不可能是同一个三角形面的边。
+
+\answer{9} \(\boxed{A\to2,\ B\to3,\ C\to4,\ D\to1}\)。设某一高度的水平截面积为 \(S(h)\)，体积流率为 \(q>0\)，则 \(dh/dt=q/S(h)\)。逐段比较即可：A 的截面先变大后变小，B 先缩小后变大；C 截面先恒定再变大；D 恒定。
+
+\answer{10} 只保留坐标各为 1 或 2 的小块。把这八个坐标代入题中的五条黑线。除 \((2,1,2),(2,2,2)\) 外，另外六块均染黑。换成原图朝向，上面四格全黑，面向观察者的左面仅最下、最左的一格白，右面四格全黑。另一块白色小方块在底层的后侧。
+
+\answer{11} \(\boxed{36}\)。每场使还在比赛中的球队数恰减少一支，从 \(37\) 支减为 \(1\) 支需要 \(36\) 场。
+
+\answer{12} 每条接缝被其两侧的皮块各计一次，共有 \((12\cdot5+20\cdot6)/2=90\) 条。总长为 \(4.05\) m，最坏需要 \(5(4.05)=20.25\) m，因此买 \(\boxed{22\text{ m}}\)。
+
+\answer{13} 顺着附录直线黄道经过的区域读出白羊、金牛、双子、巨蟹、狮子、室女、天秤、天蝎、蛇夫、人马、摩羯、宝瓶、双鱼，共 \(13\) 个。Ophiucus 在法语图上的别名是 \(\mathrm{SERPENTAIRE}\)（蛇夫座）。用黄道上的日期标记插读，9 月 21 日至 10 月 22 日对应室女座；黄道穿过天蝎座的一小段远短于其他各段，穿过室女座的一段最长，故所占日数最少的是天蝎座，最多的是室女座。
+
+\answer{14} \(\boxed{192,327}\)。设第一行是 \(n\)。因为 \(3n\le987\)，故 \(100\le n\le329\)。\(2n\equiv4\bmod 10\) 给出 \(n\equiv2,7\bmod10\)。下列枚举覆盖全部候选，验证表中恰有两行三位数拼起来是 \(1,\ldots,9\) 的排列。
+\begin{quote}\ttfamily\small
+for a in 1,2,3:\\
+\hspace*{1em}for b in 0,\ldots,9:\\
+\hspace*{2em}for c in 2,7:\\
+\hspace*{3em}n = 100*a + 10*b + c\\
+\hspace*{3em}if n <= 329 and sorted(digits(n,2*n,3*n)) == [1,\ldots,9]:\\
+\hspace*{4em}output (n,2*n,3*n)
+\end{quote}
+其中 \texttt{digits} 连接三个数的十进制数位。输出为 \((192,384,576),(327,654,981)\)。
+
+\answer{15} 最多保留 \(5\) 枚，可取 \(\boxed{\{2,4,6,8,10\}}\)，它们的差均为偶数。上界由五个互不相交的禁配对给出，例如 \((1,6),(3,8),(5,10),(2,7),(4,9)\)。每一对相差 \(5\)，至多留一枚。
+
+\answer{16} 每次用五份互不重叠的图样替代，点数乘 \(5\)。四步依次有 \(5,25,125,625\) 个点，所求为 \(\boxed{625}\)。
+
+\answer{17} 用分作为单位。若顾客用两枚、店主用一枚，付款额为 \(182+c\)。不使用 \(200\) 分硬币，两枚至多共 \(200\) 分；其中达到 \(183\) 分的只有 \(100+100=200\)，需找 \(18\) 分，单枚无法找出。若使用 \(200\) 分硬币，则找零 \(c=18+d\)，其中 \(d\) 为另一枚付款硬币。从给定面额检查，只有 \(d=2,\ c=20\) 成立。若付款仅用一枚，它只能是 \(200\) 分，须用两枚凑出 \(18\) 分；这无法实现。因此应找 \(\boxed{0.20\text{ 欧元}}\)。
+
+\answer{18} 从任一根蜡烛起逆时针编号 \(1,\ldots,15\)，把蜡烛 \(i\) 与下一根之间的边缘中点记作 \(P_i\)。三刀分别连 \(P_1P_4,\ P_2P_7,\ P_8P_{12}\)。前两条弦端点交错，恰交一次，第三条不与它们交于蛋糕内部，故切成五块。前两刀隔出的三个小区依次拥有蜡烛 \(\{2\},\{3,4\},\{5,6,7\}\)；第三刀再切出拥有 \(\{9,10,11,12\}\) 的一块。其余五根在最后一块。也可照下图画三刀。
+\begin{center}
+\begin{tikzpicture}[scale=1.20]
+\draw (0,0) circle (1.36);
+\foreach \i in {1,...,15}{
+ \fill ({24*(\i-1)}:1.12) circle (1.45pt);
+ \coordinate (P\i) at ({24*\i-12}:1.36);
+}
+\draw[blue!70!black,thick] (P1)--(P4);
+\draw[red!70!black,thick] (P2)--(P7);
+\draw[green!50!black,thick] (P8)--(P12);
+\end{tikzpicture}
+\end{center}
+
+\answer{19} 被盗块为 \(\boxed{5\times6\ {\rm dm}}\)。设正方形边长为 \(s\ge11\)。至少一块从一边横跨到相对边，否则四块矩形各占一角。此时上、下边的分割横坐标和左、右边的分割纵坐标中，至少有一对相等：若两对都不相等，则中央小矩形要么属于对角的两块，要么无块覆盖。一对相等就给出完整的水平或竖直分割线，同侧两块共享一个尺寸。在线两侧的两对中，至少有一对都是已知矩形，但已知的六个边长互不相同，矛盾。
+
+若被盗块跨边，把它沿水平方向放置。与它平行且不被它占据的一条正方形外边上，只有已知矩形的边，故 \(s\) 为整数且 \(s\le11+9+6=26\)。沿垂直的外边，三块已知矩形的边长之和就是被盗块以外的总厚度，记作整数 \(h\)。于是 \(sh=91\)，结合 \(11\le s\le26\)，只能取 \(s=13,h=7\)。此时 \(11\times2\) 块必沿水平方向长 \(11\)。穿过该块内部的水平线段只余 \(2\) 分米待填，而另两块的最短边都大于 \(2\)，矛盾。故跨边的是 \(11\times2\) 块，且 \(s=11\)。
+
+剩下一个 \(11\times9\) 矩形，被盗块面积为 \(121-91=30\)。若 \(9\times5\) 块在宽方向占 \(9\)，穿过该块的横断面只余 \(2\)，故只能由被盗块填满，此时被盗块另一边长达 \(15\)，放不进去。因此 \(9\times5\) 块跨满高度 \(9\)，须靠一侧放，否则另两块须分别跨满两侧各自的高度，而 \(6\times4\) 做不到。余下 \(6\times9\) 放入 \(6\times4\)，剩下 \(6\times5\)，构造可行。
+
+\answer{20} \(\boxed{105352=52\cdot2026}\)。最小的开头属于 \emph{cent}（百）：其余开头的候选数词首字母至少是 c，而以 c 开头的其余数词为 \emph{cinq} 及其派生，排序在 \emph{cent} 之后。数词以 \emph{cent} 开头的倍数在 \(100000\) 至 \(199999\) 内。若千位组超过 \(100\)，\emph{cent} 后的单词可能从 \emph{cinq}、\emph{cinquante}、\emph{deux} 等开始；其中按字母序最早的是 \emph{cinq}，后接 \emph{mille} 又早于 \emph{cinquante}。这对应千位组为 \(105\)，并存在倍数 \(105352\)。精确的 \(100000\) 至 \(100999\) 中也没有倍数，因为第 49、50 个倍数为 \(99274,101300\)。因此最早的是 \emph{cent-cinq-mille-trois-cent-cinquante-deux}。
+
+\answer{21} 按图中的单位网格分解。把三种单片价格分别记为 \(r,t,q\)，依次对应直角等腰三角片、底高为 \(1\) 的等腰三角片、四分之一圆片。每个轴对齐的满格拆成两个直角三角片，斜率绝对值为 \(1\) 的边切去半格，底为一格、顶点位于相对边中点的三角形计为 \(t\) 型。半圆分成两个 \(q\) 型。这样得到
+\[
+ \begin{array}{c|rrr}
+ &r&t&q\\\hline
+ \text{女孩}&22&4&6\\
+ \text{猫}&14&0&1\\
+ \text{火箭}&22&4&2\\
+ \text{燕子}&6&3&0
+ \end{array}
+\]
+例如燕子的双翼及中间的方格组成六个 \(r\) 型，头部、躯干右端和尾部各为一个 \(t\) 型。由女孩减去火箭得 \(4q=3.20\)，因此 \(q=0.80\)。猫给 \(r=0.50\)，火箭给 \(t=0.60\)，所以按上述分块的费用为 \(\boxed{4.80\text{ 欧元}}\)。官方答题纸填 \(14.80\) 欧元，与按所印网格及三种单位磁片得到的方程不符；原图没有标出内部拼缝，故保留官方值供复核，并明确本解所用分块。
+
+\answer{22} 相邻差相等，七个数是等差数列。首末分别为 \(4,2026\)，相差 \(2022\)，六步的公差为 \(337\)。L 位于倒数第二格，背面写 \(\boxed{1689}\)。
+
+\answer{23} \(\boxed{a=5,b=7}\)。令 \(u=3a-2b,\ v=3b-4a\)。两个严格不等式意味着 \(u,v\) 是正整数，反解得 \(a=3u+2v,\ b=4u+3v\)。二者同时在 \(u=v=1\) 时最小，且 \(2/3<5/7<3/4\)。
+
+\answer{24} 以街长 \(50\) m 为单位，距离为 \(d((x,y),(a,b))=|x-a|+|y-b|\)。对八条水平街逐一代入两组等距式，得到下表中各自允许的 \(x\)。
+\[
+\begin{array}{c|rrrrrrrr}
+ y&0&1&2&3&4&5&6&7\\\hline
+ d_B=d_C&7&7&6&5&5&5&5&5\\
+ d_A=d_D&6&6&6&6&5&4&3&3
+\end{array}
+\]
+例如第一条等式可写成 \(|x-8|-|x-4|=|y-1|-|y-3|\)，分 \(x\le4,\ 4\le x\le8,\ x\ge8\) 即得第一行；第二条同理。交点是 \((6,2),(5,4)\)，相距 \((1+2)\cdot50=\boxed{150\ \mathrm m}\)。
+
+\answer{25} 若最内侧半径为 \(r\)，最浅圆环面积为 \(3\pi r^2\)，最大圆盘面积为 \(9\pi r^2\)，故所求为 \(1113/3=\boxed{371\ \mathrm{cm}^2}\)。
+
+\answer{26} 下图中相同符号的两个相邻格合为一枚骨牌。
+\[
+\begin{array}{cccccccc}
+ A&F&I&I&P&S&V&V\\ A&F&J&J&P&S&W&W\\
+ B&B&K&M&M&T&X&X\\ C&C&K&N&Q&T&Y&0\\
+ D&G&G&N&Q&U&Y&0\\ D&H&H&O&O&U&Z&Z\\ E&E&L&L&R&R&1&1
+\end{array}
+\]
+可以用逐格回溯构造：任选尚未覆盖的一格，只允许用未用过的点数对覆盖它和共边且未覆盖的格，递归处理剩余格；无候选则回退。上表给出一个成功分支。为直接核对，从 A 到 Z 再到 0、1 的点数对依次为
+\[
+\begin{gathered}
+12,04,14,06,02,33,00,24,34,15,55,35,44,26,13,66,03,36,23,56,46,05,11,25,22,01,16,45 .
+\end{gathered}
+\]
+相同符号均恰成一对邻格，28 个点数对两两不同，故已用尽双六套装。
+
+\answer{27} 完成后的每一行如下，点表示原图灰格，空缺不占白格。核对时逐条在星图上查名称，并以交叉格相同字母为约束。例如第 5 行的长词 ANDROMEDE 与第 9 列的 OURSE 交于 E，第 7 行的 CASSIOPEE 与第 6 列的 CAPRICORNE 交于 C。
+\begin{quote}\ttfamily\small
+....D..COLOMBE.L\\
+.L..R...U...A..Y\\
+.I..A...R.BELIER\\
+.O..G...S...E..E\\
+ANDROMEDE.ORION.\\
+....N.......N...\\
+.A...CASSIOPEE..\\
+.I...A..C..E...V\\
+.G...P..O..G...E\\
+.LIEVRE.R..A.C.R\\
+.E...I..POISSONS\\
+.....C..I..E.R.E\\
+.....O..O....B.A\\
+...SERPENTAIRE.U\\
+.....N.......A..\\
+.....E.TAUREAU..
+\end{quote}
+
+\answer{28} 以大熊座、北极星和飞马座的给定点校正横轴，横轴正向由北极星指向飞马座。作垂直的纵轴，使大角星落在第二象限，再用给定坐标校正刻度。沿网格读数依次得五车二（Capella）、参宿七（Rigel）、天狼星（Sirius）。南河三约为 \(\boxed{(-17,-20)}\)，河鼓二约为 \(\boxed{(18,20)}\)。这是原图上的测读值。
+
+\answer{29} 令接合点到 \(A\) 的距离为 \(t\)。对应边界与 \(AB\) 间的带符号面积为
+\[
+ H(t)=\frac{\pi}{8}\bigl((18-t)^2-t^2\bigr)
+     =\frac{\pi}{8}(324-36t).
+\]
+这里上半圆对面积为正，下半圆为负。四条边界依次对应 \(t=0,2,6,12\) 且在每一横坐标上顺序一致。因此三块面积是相邻 \(H(t)\) 的差，依次为
+\(\boxed{9\pi,\ 18\pi,\ 27\pi\ \mathrm{cm}^2}\)，约为 \(28.27,56.55,84.82\ \mathrm{cm}^2\)。
+
+\answer{30} 两城在极区圆图的同一纬圈对径两端。沿纬圈画任一半圆；经北极的航线在该图是串联两条子午线半径的直线。飞行球面的半径是 \(6380\) km。沿纬圈航线长
+\[
+ \tfrac12(0.866)(2\pi\cdot6380)\approx\boxed{17358\ \mathrm{km}}.
+\]
+经北极在同一子午大圆上经过的总圆心角为 \(60^\circ+60^\circ=120^\circ\)，航线长
+\(2\pi\cdot6380/3\approx\boxed{13362\ \mathrm{km}}\)。
+
+\answer{31} 按官方答案所用的三角形解释，将这三个数理解为三条直边的长度。原图把轮廓画得略有弯曲；如果把标注解释为弧长，就还需要弧形数据才能确定面积。夹在 \(\sqrt{17},\sqrt{20}\) 两边之间的角记作 \(\theta\)。余弦定理给 \(2\sqrt{17}\sqrt{20}\cos\theta=17+20-29=8\)。面积 \(S=\sqrt{17}\sqrt{20}\sin\theta/2>0\)，故
+\[
+ 16S^2=4\cdot17\cdot20-8^2=1296,\qquad
+ S=\boxed{9\ \mathrm{cm}^2}.
+\]
+
+\answer{32} 由 \(\sum_{k=1}^n k^3=(n(n+1)/2)^2\)（两边关于 \(n\) 的相邻差都是 \(n^3\)，初值相同），和的个位等于 \((1013\cdot2027)^2\) 的个位。因为 \(3\cdot7\equiv1\bmod10\)，故为 \(\boxed{1}\)。
+
+\answer{33} 三点时把三条连接的位置标成 \(AB,BC,CA\)，分别选择其中 \(AB,BC,CA\) 作唯一的断开连接，各给出一幅图。按连接追踪时，两个交叉处连接成一条环绕三个点的闭曲线；具体断开位置在三幅图中轮换。下图依次绘出断开位置在底边、右边、左边的情形；点的摆放方向保持不变。
+\begin{center}
+\begin{tikzpicture}[scale=.90,line width=.65pt]
+\foreach \shift/\turn in {0/0,3.4/120,6.8/240}{
+\begin{scope}[shift={(\shift,0)}]
+\begin{scope}[rotate around={\turn:(1,.57735)}]
+\fill (0,0) circle (2pt) (2,0) circle (2pt) (1,1.732) circle (2pt);
+\draw (-.40,0)
+ .. controls (-.41,.30) and (.22,.57) .. (.50,.866)
+ .. controls (.79,1.16) and (1.21,1.16) .. (1.50,.866)
+ .. controls (1.78,.57) and (2.41,.30) .. (2.40,0)
+ .. controls (2.36,-.48) and (1.63,-.47) .. (1.61,.04)
+ .. controls (1.54,.34) and (1.34,.63) .. (1.50,.866)
+ .. controls (1.66,1.10) and (1.39,2.12) .. (1,2.12)
+ .. controls (.61,2.12) and (.34,1.10) .. (.50,.866)
+ .. controls (.66,.63) and (.46,.34) .. (.39,.04)
+ .. controls (.37,-.47) and (-.36,-.48) .. (-.40,0);
+\end{scope}
+\end{scope}}
+\end{tikzpicture}
+\end{center}四个固定点有 \(\binom42=6\) 个位置，各有两个独立选择，且局部连接方式不同便能在相应位置区分图案，故有 \(\boxed{64}\) 种。五点按周界编号后，图内可辨认出五条星形对角线对应的中点处为交叉连接，周边的五个位置为断开连接，各 \(\boxed{5}\) 处。
+
+\answer{34} 第一问仅按题面所写的「正方形边长为整数」，面积并不唯一。设相同的四个切角按四分之一转对称布置，各切去直角边长为 \(a,b>0\) 的直角三角形。则 \(a^2+b^2=100\)，外正方形边长为 \(10+a+b\)。官方值 \(\boxed{576}\) 来自 \(a=6,b=8\)，边长为 \(24\)。例如取 \(a=(13+\sqrt{31})/2,\ b=(13-\sqrt{31})/2\)，仍有 \(a^2+b^2=100\)，八边形各边仍为 \(10\) 且不规则，但正方形边长为 \(23\)，面积为 \(529\)。如另规定切角的两条直角边均为整数，则由 \(a^2+b^2=100\) 只得 \(6,8\)（顺序可交换），此时官方值唯一。
+
+第二问相邻边的外角为 \(45^\circ\)，切角为等腰直角三角形，斜边长 \(10\)，两直角边各为 \(5\sqrt2\)。正方形边长是 \(10+10\sqrt2\)，面积为 \(300+200\sqrt2\approx\boxed{583\ \mathrm{cm}^2}\)。
+
+\end{document}
+% === FR-RMAL-SHORT-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,needspace,xcolor,tikz,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\question}[2]{\par\needspace{4\baselineskip}\smallskip\noindent\textbf{第 #1 题 · #2}\enspace}
+\newcommand{\answer}[1]{\par\needspace{3\baselineskip}\smallskip\noindent\textbf{第 #1 题}\enspace}
+\begin{document}
+
+\begin{center}
+{\LARGE\sffamily\bfseries 2026 年法国里昂学区数学竞赛}\par\medskip
+{\large 笔试短卷}\par
+{\small 2026 年 3 月 10 日\quad 20 道题}
+\end{center}
+\href{https://rallye-math.univ-lyon1.fr/les-sujets/}{主办方赛卷目录}\quad
+\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_court_complet.pdf}{原卷 PDF}\quad
+\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/solutions_classique_2026.pdf}{官方标准卷答案}
+
+班级赛，适用于法国初中毕业班和高中一年级等年级。这里收录编号数学题，星图、原画及部分图表直接链接到原卷。附录见
+\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_court_complet.pdf\#page=15}{星图}与\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_court_complet.pdf\#page=16}{黄道星座图}。
+
+短卷第 1–15 题对应标准卷同号题，第 16–20 题依次对应标准卷第 26–30 题。
+
+\section*{中文题面}
+\question{1}{Kolam 拼图} 用附图中的基础块填满两张方格图。已画小圆的格子保持原样；其余格子各放一个包围中心点的闭合线形块，可旋转。线若到达某条边的中点，必须在邻格接续。任意两个待填格若共边，图线必须穿过该共边。左图以\(\bullet\)表示待填格，空格不属于棋盘；右图以 \(\circ\) 表示已给的小圆。
+\[
+\begin{array}{cccc@{\qquad\qquad}cccc}
+ &\bullet&\bullet& &\circ&\bullet&\bullet&\bullet\\
+ &\bullet&\bullet&\bullet&\bullet&\bullet&\bullet&\bullet\\
+ \bullet&\bullet&\bullet&&\bullet&\bullet&\circ&\bullet\\
+ &&\bullet&&\bullet&\bullet&\bullet&\bullet
+\end{array}
+\]
+五种基础块可按触及的边识别，分别触及四边、三边、两条对边、两条邻边、仅一边。（原卷印刷了可剪下使用的模板。）
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_court_complet.pdf\#page=7}{原题图（PDF 第 7 页）}
+
+\question{2}{科学家照片} 照片编号呈以下排列，空格无照片。
+\[
+\begin{array}{cccc}&1&&\\2&3&4&\\&5&6&7\\&&&8\end{array}
+\]
+已知科瓦列夫斯卡娅在沙尔帕克正下方一格；伽罗瓦在古道尔正左方一格；塔齐耶夫在圣雷蒙同列下方，中间至少隔一格；帕里斯–罗马斯凯维奇在某一行三张照片的正中间；阿斯佩在帕里斯–罗马斯凯维奇正上方一格。求八人的照片编号。
+
+\question{3}{铰接正方形} 按原卷纸面第 3 页图示，在中央固定正方形的四个角上各铰接一个透明正方形。转动四张透明片，与中央正方形完全重合。求最后的线条图案，并从原卷 A–J 中选出对应图。原图给定两条中线、一条离远边四分之一边长的平行线和一条对角线；转动时须保持各透明片原有正反面。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_court_complet.pdf\#page=8}{原题图（PDF 第 8 页）}
+
+\question{4}{星空拼字} 将原卷纸面第 4 页的十二块字母拼块拼成完整矩形，从左到右逐行读出一个法语问句，再用附录「星图」回答。保留字母块正面，点号表示该处无方块，下划线表示该方块留白；各拼块的行用斜杠隔开。
+\begin{quote}\ttfamily\small
+LE/.E/\_?;\quad S../CA./.OL;\quad ELL/..L/..T;\quad AN/\_C/T.;\quad SO./.I./.R\_;\\
+STEL/...N;\quad ST../.LUX;\quad .\_./ÉTO/..O;\quad .E./.\_./T\_P;\\
+S\_QU/.N..;\quad .O./ION/.\_.;\quad D/E/A/L/S.
+\end{quote}
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_court_complet.pdf\#page=9}{原题图（PDF 第 9 页）}
+
+\question{5}{天平} 图中三个立方体与一个球平衡，五枚火箭与两个球平衡。多少枚火箭与十二个立方体平衡？同一类物品质量相等。
+
+\question{6}{五连方} 用五块五连方铺满 \(5\times5\) 棋盘。其中 \(A\) 已放好，占第 1 行第 1 列、第 2 行第 1、2 列和第 3 行第 2、3 列。其余四块按下图形状剪下；同一小图中出现的字母格属于同一块，点号表示缺格。只准旋转和平移。
+\[
+\begin{array}{c@{\quad}c@{\quad}c@{\quad}c}
+ \texttt{.B}&\texttt{CC..}&\texttt{D..}&\texttt{.EE}\\
+ \texttt{BB}&\texttt{.CCC}&\texttt{D..}&\texttt{EEE}\\
+ \texttt{.B}&&\texttt{DDD}&\\
+ \texttt{.B}&&&
+\end{array}
+\]
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_court_complet.pdf\#page=9}{原题图（PDF 第 9 页）}
+
+\question{7}{圆柱的四个视点} 三个圆柱立在桌上。俯视图上，大白圆在右上，中灰圆在左下，小黑圆在右下；以原卷纸面第 5 页给出的具体位置及遮挡关系为准。从图中上、左、右、下方的 \(1,2,3,4\) 四个标记分别观察，为每个视点从 A–I 中找出对应图。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_court_complet.pdf\#page=10}{原题图（PDF 第 10 页）}
+
+\question{8}{拼成三棱锥} 两个相同立体的展开图各有五个面，分别标为 \(a,b,c,d,e\) 与 \(1,2,3,4,5\)。中央的面 \(c,3\) 是正方形，上下相邻的 \(a,e\) 与 \(1,5\) 为等边三角形，左右相邻的 \(b,d\) 与 \(2,4\) 为等腰梯形，梯形长底为短底的两倍。要把两个立体沿一对面粘合，得到一个三棱锥，应选哪两个面？尺寸及展开图见原卷纸面第 5 页。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_court_complet.pdf\#page=10}{原题图（PDF 第 10 页）}
+
+\question{9}{香水瓶} 用同样的恒定体积流率注液。瓶体 A 中间宽、近底和近顶都窄；B 的中部收腰；C 下段为直筒，上部逐渐变宽；D 为等截面直筒。原卷四条液面高度曲线依次为：1 直线；2 斜率先降后升；3 斜率先升后降；4 先为直线，随后斜率下降。把四个瓶体与曲线配对。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_court_complet.pdf\#page=10}{原题图（PDF 第 10 页）}
+
+\question{10}{黑白立方体} 一个大立方体由 \(4^3\) 个小立方体拼成。一条沿坐标轴贯穿的四格直线若两端标黑，则整条染黑，其余小立方体为白。根据原图，从观察者面前的上角出发，向左后、右后及下方三个方向依次记坐标 \(x,y,z\)，每轴从 0 到 3。已标黑的线为
+\[
+ (1,1,*),\quad(1,2,*),\quad(2,*,1),\quad(1,*,2),\quad(*,1,1),
+\]
+其中星号遍历 \(0,1,2,3\)。剥去大立方体六个外表面的各一层，不改变剩余小立方体的朝向。画出剩下的黑色方块。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_court_complet.pdf\#page=10}{原题图（PDF 第 10 页）}
+
+\question{11}{单败淘汰赛} 1938 年足球世界杯最初有 37 队报名。如果 37 支球队都参加单败淘汰赛，即每场恰淘汰败方，直到决出冠军，一共要举行多少场？
+
+\question{12}{缝制足球} Telstar 足球的外壳由 12 块黑色五边形和 20 块白色六边形组成。每条接缝长 \(4.5\) cm；所需线长为总接缝长的 4 至 5 倍。线有 \(10,15,20,22,25,30,80,133,350\) 米档。若只买一份，怎样既保证够用又尽量少买？
+
+\question{13}{星座与黄道} 结合原卷末两页「星图」和「黄道星座」附录，沿黄道读取国际天文学联合会划定的实际星座边界。（1）一年中太阳经过多少个星座？（2）法语原卷中的 Ophiucus 在附图上有何别名？（3）若占星历把 9 月 21 日至 10 月 22 日标成天秤座，该时段图示太阳实际上位于哪个星座？（4）按太阳进入与离开实际星座的时间计算，哪个星座所占日数最少，哪个最多？
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_court_complet.pdf\#page=11}{原题图（PDF 第 11 页）}
+
+\question{14}{两倍与三倍} 在 \(3\times3\) 方格中各用一次数字 \(1\) 到 \(9\)。各行从左向右读成三位数，第二行是第一行的两倍，第三行是第一行的三倍。第二行的个位已填 \(4\)。求第一行的两种可能取值。
+
+\question{15}{奥尔加的筹码} 编号 \(1\) 到 \(10\) 的十枚筹码中，移除尽量少的筹码，使留下的任意两枚编号之差的绝对值都不等于 \(3\) 或 \(5\)。给出一种最优保留方案。
+
+\question{16}{整理骨牌} 把双六骨牌全部 \(28\) 枚放入 \(7\times8\) 矩形。每枚覆盖两个共边格，点数为 \(0\) 到 \(6\) 之间的无序对，每种无序对恰用一次。原卷格点数自上而下为
+\[
+\begin{array}{rrrrrrrr}
+2&3&4&3&6&3&0&5\\
+1&3&1&5&6&2&1&1\\
+4&0&5&4&4&5&2&5\\
+4&1&5&2&3&6&2&1\\
+6&0&0&6&0&4&2&6\\
+0&4&2&3&1&6&0&1\\
+2&0&3&5&6&3&5&4
+\end{array}
+\]
+画出每枚骨牌的边界。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_court_complet.pdf\#page=12}{原题图（PDF 第 12 页）}
+
+\question{17}{星座填字} 参照原卷附录「星图」，用二十个星座名称填入纸面图中的白格，其中 OURSE 和 CAPRICORNE 已给出。除 OURSE 以外，所填名称均为单个法语词，É 写成 E。格形及起始位置见原卷。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_court_complet.pdf\#page=13}{原题图（PDF 第 13 页）}
+
+\question{18}{星图坐标} 在原卷附录星图上建立坐标系，已知北极星为 \((0,0)\)，大熊座两星为 \((-10,0),(-8,0)\)，飞马座两星为 \((19,0),(23,0)\)，大角星为 \((-15,17)\)。辨识 \((-1,-14),(-2,-30),(-15,-30)\) 对应的恒星，再估计南河三（Procyon）和河鼓二（Altaïr）的坐标。四舍五入为整数，允许每个坐标误差 \(\pm2\)。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_court_complet.pdf\#page=13}{原题图（PDF 第 13 页）}
+
+\question{19}{水纹壁画} 共线各点按 \(A,C,D,E,B\) 排列，\(AB=18,\ AC=2,\ AD=6,\ AE=12\)，单位为厘米。图案的四条边界从 \(A\) 到 \(B\)。第一条为直径 \(AB\) 的上半圆；其余三条分别先沿直径 \(AC,AD,AE\) 的下半圆，再沿直径 \(CB,DB,EB\) 的上半圆。求从最浅到最深的三块带形区域的面积，精确到 \(0.01\ {\rm cm}^2\)。附加问要求给出用 \(\pi\) 表示的精确值。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_court_complet.pdf\#page=13}{原题图（PDF 第 13 页）}
+
+\question{20}{从拉萨飞往新奥尔良} 把地球看作半径 \(6370\) km 的球，飞行高度恒为 \(10\) km。拉萨在北纬 \(30^\circ\)、东经 \(90^\circ\)，新奥尔良在北纬 \(30^\circ\)、西经 \(90^\circ\)。此高度的北纬 \(30^\circ\) 纬线总长按同高度赤道周长的 \(86.6\%\) 计算。在原卷极区地图上标出两城，并分别画沿北纬 \(30^\circ\) 与经北极的路径。求两条航线长度。
+\par\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_court_complet.pdf\#page=14}{原题图（PDF 第 14 页）}
+
+
+\clearpage
+\section*{中文解析}
+\answer{1} 每格只需按上下左右四向检查邻格。规定某边有线触及当且仅当该边的另一侧也是待填格，则一对相邻待填格的线必接通，已画小圆和棋盘外边界均不会出现断头。两张图每个待填格至少有一条此类边。在有两条时区分相邻与相对方向，恰对应原图的两种双触边块；有一、三、四条时，各取相应块转到所需方向。这已给出可逐格复现的填法。例如左图第一行两格分别触及「右、下」和「左、下」，第三行最左格仅触及右边。
+
+\answer{2} 圣雷蒙与塔齐耶夫只能是 \(1,5\)，这是唯一同列而相隔两行的编号对。帕里斯–罗马斯凯维奇只能是 \(3\) 或 \(6\)，取 \(3\) 会迫使阿斯佩为已占的 \(1\)，故她为 \(6\)，阿斯佩为 \(4\)。其余编号中唯一同列且上下紧邻的一对是 \(7,8\)，分别为沙尔帕克、科瓦列夫斯卡娅。余下的 \(2,3\) 从左到右分别是伽罗瓦、古道尔。
+
+\answer{3} 选 \(\boxed{\mathrm H}\)。以中央正方形顶边为起点向下量，右上与左下两片叠合后，原有的中线都落在水平中线。左上片的线平行于顶边和底边，叠合后距底边四分之一边长，即距顶边四分之三。右下片提供从左下角到右上角的对角线。三条不同的线正好构成 H。
+
+\answer{4} 矩形每行 10 格，从上到下如下，下划线对应空格。
+\begin{quote}\ttfamily
+DANS\_QUELL\\
+E\_CONSTELL\\
+ATION\_SONT\\
+LES\_ÉTOILE\\
+S\_CASTOR\_E\\
+T\_POLLUX\_?
+\end{quote}
+十二块按题目顺序放置，其左上包围框的位置用（行，列）表示，依次为
+\[
+ (4,9),(4,3),(1,8),(1,2),(3,7),(2,6),(5,5),(3,5),
+ (4,1),(1,4),(2,3),(1,1).
+\]
+把各块平移到这些位置即可逐格核对，问句询问北河二和北河三同属哪个星座。两星都位于星图的 GÉMEAUX 区域，故答 \(\boxed{\text{双子座}}\)。
+
+\answer{5} 两个天平的等式合并，五枚火箭等于两个球，即六个立方体。十二个立方体是其两倍，需 \(\boxed{10}\) 枚火箭。
+
+\answer{6} 每个字母标出一块五连方，可按以下布置铺满。
+\[
+\begin{array}{ccccc}
+A&B&B&B&B\\ A&A&B&E&E\\ D&A&A&E&E\\ D&C&C&C&E\\ D&D&D&C&C
+\end{array}
+\]
+\(A\) 的格位与预置相同。对题面给定的 \(B,C,D,E\)，按纸面顺时针依次旋转 \(270^\circ,180^\circ,0^\circ,270^\circ\)，再平移到相应区域即可逐格核对；五个区域不重叠且覆盖全部 25 格。
+
+\answer{7} \(\boxed{1\to I,\ 2\to E,\ 3\to C,\ 4\to G}\)。从上方看，小黑柱在大白柱后方且投影被完全挡住；白柱显示在左，灰柱在右。从左方看，白柱投影在左，灰柱距视点最近，黑柱在后方，仅在白柱与灰柱之间露出一部分。从右方看，顺序反过来，黑、灰、白依次出现。从下方看，灰在左，黑在右且在白柱前方，因此选 G。
+
+\answer{8} 粘合 \(\boxed{c\text{ 与 }3}\)。可从边长为 \(2s\) 的正四面体出发，选两条相对棱，把其他四条棱的中点用一个平面连成截面。各截面边都是三角形的中位线，长 \(s\)。把一对相对棱分别看成相对的两坐标方向（它们互相垂直），四边形的相邻中位线互相垂直，故截面为正方形。两块各有一个边长 \(s\) 的正方形、两个小等边三角形、两个等腰梯形，正是原网。拼合时对准截面，使上半块的三角形边接下半块的梯形边，即恢复正四面体。反过来，若选别的面粘合，则某个正方形外露，至多有一条边能因拼接而消失。其余三条连续边仍是棱，其中两条互相平行，因而不可能是同一个三角形面的边。
+
+\answer{9} \(\boxed{A\to2,\ B\to3,\ C\to4,\ D\to1}\)。设某一高度的水平截面积为 \(S(h)\)，体积流率为 \(q>0\)，则 \(dh/dt=q/S(h)\)。逐段比较即可：A 的截面先变大后变小，B 先缩小后变大；C 截面先恒定再变大；D 恒定。
+
+\answer{10} 只保留坐标各为 1 或 2 的小块。把这八个坐标代入题中的五条黑线。除 \((2,1,2),(2,2,2)\) 外，另外六块均染黑。换成原图朝向，上面四格全黑，面向观察者的左面仅最下、最左的一格白，右面四格全黑。另一块白色小方块在底层的后侧。
+
+\answer{11} \(\boxed{36}\)。每场使还在比赛中的球队数恰减少一支，从 \(37\) 支减为 \(1\) 支需要 \(36\) 场。
+
+\answer{12} 每条接缝被其两侧的皮块各计一次，共有 \((12\cdot5+20\cdot6)/2=90\) 条。总长为 \(4.05\) m，最坏需要 \(5(4.05)=20.25\) m，因此买 \(\boxed{22\text{ m}}\)。
+
+\answer{13} 顺着附录直线黄道经过的区域读出白羊、金牛、双子、巨蟹、狮子、室女、天秤、天蝎、蛇夫、人马、摩羯、宝瓶、双鱼，共 \(13\) 个。Ophiucus 在法语图上的别名是 \(\mathrm{SERPENTAIRE}\)（蛇夫座）。用黄道上的日期标记插读，9 月 21 日至 10 月 22 日对应室女座；黄道穿过天蝎座的一小段远短于其他各段，穿过室女座的一段最长，故所占日数最少的是天蝎座，最多的是室女座。
+
+\answer{14} \(\boxed{192,327}\)。设第一行是 \(n\)。因为 \(3n\le987\)，故 \(100\le n\le329\)。\(2n\equiv4\bmod 10\) 给出 \(n\equiv2,7\bmod10\)。下列枚举覆盖全部候选，验证表中恰有两行三位数拼起来是 \(1,\ldots,9\) 的排列。
+\begin{quote}\ttfamily\small
+for a in 1,2,3:\\
+\hspace*{1em}for b in 0,\ldots,9:\\
+\hspace*{2em}for c in 2,7:\\
+\hspace*{3em}n = 100*a + 10*b + c\\
+\hspace*{3em}if n <= 329 and sorted(digits(n,2*n,3*n)) == [1,\ldots,9]:\\
+\hspace*{4em}output (n,2*n,3*n)
+\end{quote}
+其中 \texttt{digits} 连接三个数的十进制数位。输出为 \((192,384,576),(327,654,981)\)。
+
+\answer{15} 最多保留 \(5\) 枚，可取 \(\boxed{\{2,4,6,8,10\}}\)，它们的差均为偶数。上界由五个互不相交的禁配对给出，例如 \((1,6),(3,8),(5,10),(2,7),(4,9)\)。每一对相差 \(5\)，至多留一枚。
+
+\answer{16} 下图中相同符号的两个相邻格合为一枚骨牌。
+\[
+\begin{array}{cccccccc}
+ A&F&I&I&P&S&V&V\\ A&F&J&J&P&S&W&W\\
+ B&B&K&M&M&T&X&X\\ C&C&K&N&Q&T&Y&0\\
+ D&G&G&N&Q&U&Y&0\\ D&H&H&O&O&U&Z&Z\\ E&E&L&L&R&R&1&1
+\end{array}
+\]
+可以用逐格回溯构造：任选尚未覆盖的一格，只允许用未用过的点数对覆盖它和共边且未覆盖的格，递归处理剩余格；无候选则回退。上表给出一个成功分支。为直接核对，从 A 到 Z 再到 0、1 的点数对依次为
+\[
+\begin{gathered}
+12,04,14,06,02,33,00,24,34,15,55,35,44,26,13,66,03,36,23,56,46,05,11,25,22,01,16,45 .
+\end{gathered}
+\]
+相同符号均恰成一对邻格，28 个点数对两两不同，故已用尽双六套装。
+
+\answer{17} 完成后的每一行如下，点表示原图灰格，空缺不占白格。核对时逐条在星图上查名称，并以交叉格相同字母为约束。例如第 5 行的长词 ANDROMEDE 与第 9 列的 OURSE 交于 E，第 7 行的 CASSIOPEE 与第 6 列的 CAPRICORNE 交于 C。
+\begin{quote}\ttfamily\small
+....D..COLOMBE.L\\
+.L..R...U...A..Y\\
+.I..A...R.BELIER\\
+.O..G...S...E..E\\
+ANDROMEDE.ORION.\\
+....N.......N...\\
+.A...CASSIOPEE..\\
+.I...A..C..E...V\\
+.G...P..O..G...E\\
+.LIEVRE.R..A.C.R\\
+.E...I..POISSONS\\
+.....C..I..E.R.E\\
+.....O..O....B.A\\
+...SERPENTAIRE.U\\
+.....N.......A..\\
+.....E.TAUREAU..
+\end{quote}
+
+\answer{18} 以大熊座、北极星和飞马座的给定点校正横轴，横轴正向由北极星指向飞马座。作垂直的纵轴，使大角星落在第二象限，再用给定坐标校正刻度。沿网格读数依次得五车二（Capella）、参宿七（Rigel）、天狼星（Sirius）。南河三约为 \(\boxed{(-17,-20)}\)，河鼓二约为 \(\boxed{(18,20)}\)。这是原图上的测读值。
+
+\answer{19} 令接合点到 \(A\) 的距离为 \(t\)。对应边界与 \(AB\) 间的带符号面积为
+\[
+ H(t)=\frac{\pi}{8}\bigl((18-t)^2-t^2\bigr)
+     =\frac{\pi}{8}(324-36t).
+\]
+这里上半圆对面积为正，下半圆为负。四条边界依次对应 \(t=0,2,6,12\) 且在每一横坐标上顺序一致。因此三块面积是相邻 \(H(t)\) 的差，依次为
+\(\boxed{9\pi,\ 18\pi,\ 27\pi\ \mathrm{cm}^2}\)，约为 \(28.27,56.55,84.82\ \mathrm{cm}^2\)。
+
+\answer{20} 两城在极区圆图的同一纬圈对径两端。沿纬圈画任一半圆；经北极的航线在该图是串联两条子午线半径的直线。飞行球面的半径是 \(6380\) km。沿纬圈航线长
+\[
+ \tfrac12(0.866)(2\pi\cdot6380)\approx\boxed{17358\ \mathrm{km}}.
+\]
+经北极在同一子午大圆上经过的总圆心角为 \(60^\circ+60^\circ=120^\circ\)，航线长
+\(2\pi\cdot6380/3\approx\boxed{13362\ \mathrm{km}}\)。
+
+\end{document}

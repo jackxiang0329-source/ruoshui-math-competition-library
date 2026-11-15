@@ -14,7 +14,7 @@
 | [克罗地亚](#croatia) | 32 |
 | [东亚与东南亚](#east-southeast-asia) | 22 |
 | [东欧](#eastern-europe) | 69 |
-| [法国](#france) | 23 |
+| [法国](#france) | 25 |
 | [国际奥赛与跨国赛](#global) | 21 |
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲与加勒比](#latin-america) | 34 |
@@ -385,6 +385,8 @@
 | <a id="fr-pofm-t5-junior-2026"></a>[FR-POFM-T5-JUNIOR-2026](france.tex#L2430) | [全球补充](../additional-2026/README.md) |
 | <a id="fr-pofm-t5-senior-2026"></a>[FR-POFM-T5-SENIOR-2026](france.tex#L2474) | [全球补充](../additional-2026/README.md) |
 | <a id="fr-rmal-open-2026"></a>[FR-RMAL-OPEN-2026](france.tex#L2523) | [全球补充](../additional-2026/README.md) |
+| <a id="fr-rmal-classic-2026"></a>[FR-RMAL-CLASSIC-2026](france.tex#L2639) | [全球补充](../additional-2026/README.md) |
+| <a id="fr-rmal-short-2026"></a>[FR-RMAL-SHORT-2026](france.tex#L3007) | [全球补充](../additional-2026/README.md) |
 
 <a id="global"></a>
 

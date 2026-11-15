@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 15 日，本目录收录 **602 份赛卷、4,562 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 15 日，本目录收录 **604 份赛卷、4,616 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -983,3 +983,13 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [法国里昂学区数学竞赛 · 开放题卷](../collections/README.md#fr-rmal-open-2026) | 2025–2026 | 5 | [官方题面 PDF](https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/01/problemes-ouverts-2026.pdf) |
 | [印度 BITS Pilani 年度国际数学奥林匹克 · 9–10 年级](../collections/README.md#in-bits-aimo-g9-10-2026) | 2026-10-24 | 20 | [官方题面 PDF](https://aimo.mathbitsp.com/question-papers/aimo-2026-question-paper-class-9-10.pdf) |
 | [印度 BITS Pilani 年度国际数学奥林匹克 · 11–12 年级](../collections/README.md#in-bits-aimo-g11-12-2026) | 2026-10-24 | 25 | [官方题面 PDF](https://aimo.mathbitsp.com/question-papers/aimo-2026-question-paper-class-11-12.pdf) |
+
+
+## 2026 年 11 月 15 日续录 · 法国里昂学区数学竞赛笔试
+
+录入两套正式卷和 54 个原卷题位，实际有 34 道不同的题。短卷第 1–15 题对应标准卷同号题，短卷第 16–20 题依次对应标准卷第 26–30 题。[逐卷质检与题面说明](../../qa/batches-2026-11-15.md#batch-2026-11-15-lyon-written)
+
+| 赛卷 | 比赛日期 | 题位 | 底本 |
+|---|---|---:|---|
+| [法国里昂学区数学竞赛 · 笔试标准卷](../collections/README.md#fr-rmal-classic-2026) | 2026-03-10 | 34 | [官方题面 PDF](https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf) |
+| [法国里昂学区数学竞赛 · 笔试短卷](../collections/README.md#fr-rmal-short-2026) | 2026-03-10 | 20 | [官方题面 PDF](https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_court_complet.pdf) |
