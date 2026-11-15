@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 16 日，本目录收录 **646 份赛卷、4,991 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
+截至 2026 年 11 月 16 日，本目录收录 **651 份赛卷、5,033 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -1131,3 +1131,15 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [美国得州农工大学高中数学竞赛 · DE 卷](../collections/README.md#us-tamu-hsmc-de-2026) | 2026-10-24 | 16 | [正式卷](https://artsci.tamu.edu/mathematics/outreach/programs/high-school-contest/exams/exams26/deexam2026.pdf) · [官方题解](https://artsci.tamu.edu/mathematics/outreach/programs/high-school-contest/exams/exams26/desolns2026.pdf) |
 | [美国得州农工大学高中数学竞赛 · EF 卷](../collections/README.md#us-tamu-hsmc-ef-2026) | 2026-10-24 | 16 | [正式卷](https://artsci.tamu.edu/mathematics/outreach/programs/high-school-contest/exams/exams26/efexam2026.pdf) · [官方题解](https://artsci.tamu.edu/mathematics/outreach/programs/high-school-contest/exams/exams26/efsolns2026.pdf) |
 | [美国得州农工大学高中数学竞赛 · Best Student 卷](../collections/README.md#us-tamu-hsmc-best-2026) | 2026-10-24 | 16 | [正式卷](https://artsci.tamu.edu/mathematics/outreach/programs/high-school-contest/exams/exams26/best2026.pdf) · [官方题解](https://artsci.tamu.edu/mathematics/outreach/programs/high-school-contest/exams/exams26/bestsolutions2026.pdf) |
+
+## 2026 年 11 月 16 日续录 · 越南北部沿海与红河三角洲、太原、海防和黎洁
+
+新增五卷、42 个原卷题位。海防 221 卷按单选、判断、简答三部分保留各自编号。[逐卷质检](../../qa/batches-2026-11-16.md#batch-2026-11-16-vietnam-dhdb-thainguyen-haiphong-lekhiet)
+
+| 赛卷 | 日期 | 题位 | 中文稿内容 | 原卷 |
+|---|---|---:|---|---|
+| [越南第 17 届北部沿海与红河三角洲数学竞赛（十年级）](../collections/README.md#vn-dhdb17-g10-2026) | 2026-04-23 | 4 | 第 1、4 题全解；第 2(a) 题反例、第 2(b) 与 3(a) 题有解 | [正式卷扫描](https://toanmath.com/toanmath-pdf/de-thi-hsg-toan-10-lan-17-nam-2026-hoi-cac-truong-thpt-chuyen-dhdb-bac-bo.pdf) |
+| [越南第 17 届北部沿海与红河三角洲数学竞赛（十一年级）](../collections/README.md#vn-dhdb17-g11-2026) | 2026-04-23 | 4 | 第 1、2、4 题全解 | [正式卷扫描](https://toanmath.com/toanmath-pdf/de-thi-hsg-toan-11-lan-17-nam-2026-hoi-cac-truong-thpt-chuyen-dhdb-bac-bo.pdf) |
+| [越南太原省十二年级数学竞赛](../collections/README.md#vn-thainguyen-hsg12-2026) | 2026-10-31 | 7 | 全解 | [正式卷扫描](https://toanmath.com/toanmath-pdf/de-chon-hoc-sinh-gioi-tinh-toan-12-nam-2026-2027-so-gddt-thai-nguyen.pdf) |
+| [越南海防市高中数学竞赛（221 卷）](../collections/README.md#vn-haiphong-hsg-221-2026) | 2026-10-30 | 22 | 逐题解析；Ⅰ-10 核对答案表采用的概率模型 | [正式卷扫描](https://toanmath.com/toanmath-pdf/de-chon-hoc-sinh-gioi-toan-thpt-nam-2026-2027-so-gddt-hai-phong.pdf) |
+| [越南黎洁高中十二年级数学校队选拔赛](../collections/README.md#vn-lekhiet-hsg12-2026) | 2026-10-25 | 5 | 全解 | [正式卷扫描](https://toanmath.com/toanmath-pdf/de-chon-doi-tuyen-hsg-toan-12-nam-2026-2027-truong-chuyen-le-khiet-quang-ngai.pdf) |

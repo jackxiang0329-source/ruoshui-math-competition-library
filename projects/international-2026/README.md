@@ -9,7 +9,7 @@
 | 合订卷 | [按国家和区域查阅](working/collections/README.md) |
 | 赛卷 | [认证目录](#contest-catalog) · [认证稿](certified/) · [待核稿](working/) |
 | G20 国家 | [2026 年 19 国、六批收集与翻译目录](working/g20-2026/README.md) |
-| 补充赛卷 | [全球补充赛卷（646 份、4,991 个题位）](working/additional-2026/README.md) · [本批逐卷质检](qa/batches-2026-11-16.md#batch-2026-11-16-tamu-hsmc) · [上一批逐卷质检](qa/batches-2026-11-16.md#batch-2026-11-16-vietnam-hungvuong-viasm-tuyenquang) |
+| 补充赛卷 | [全球补充赛卷（651 份、5,033 个题位）](working/additional-2026/README.md) · [本批逐卷质检](qa/batches-2026-11-16.md#batch-2026-11-16-vietnam-dhdb-thainguyen-haiphong-lekhiet) · [上一批逐卷质检](qa/batches-2026-11-16.md#batch-2026-11-16-tamu-hsmc) |
 | 质检 | [质检总入口](qa/README.md) · [来源、勘误与授权](qa/source-and-rights.md) |
 | 进度与归档 | [当前 50 套](tracking/progress.csv) · [历轮快照](#tracking) · [历史资料](archive/README.md) |
 | 工具 | [编译与校验说明](#操作指引) · [校验脚本](scripts/) |
