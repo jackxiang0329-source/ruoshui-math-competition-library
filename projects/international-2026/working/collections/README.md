@@ -12,7 +12,7 @@
 | [保加利亚](#bulgaria) | 25 |
 | [中欧](#central-europe) | 65 |
 | [克罗地亚](#croatia) | 32 |
-| [东亚与东南亚](#east-southeast-asia) | 22 |
+| [东亚与东南亚](#east-southeast-asia) | 24 |
 | [东欧](#eastern-europe) | 69 |
 | [法国](#france) | 25 |
 | [国际奥赛与跨国赛](#global) | 21 |
@@ -279,6 +279,8 @@
 | <a id="cn-pmc-aseeder-senior-proof-2026"></a>[CN-PMC-ASEEDER-SENIOR-PROOF-2026](east-southeast-asia.tex#L1575) | [全球补充](../additional-2026/README.md) |
 | <a id="cn-pmc-aseeder-senior-relay-2026"></a>[CN-PMC-ASEEDER-SENIOR-RELAY-2026](east-southeast-asia.tex#L1647) | [全球补充](../additional-2026/README.md) |
 | <a id="cn-pmc-aseeder-senior-team-2026"></a>[CN-PMC-ASEEDER-SENIOR-TEAM-2026](east-southeast-asia.tex#L1847) | [全球补充](../additional-2026/README.md) |
+| <a id="vn-hanoi-hsg-tst-a-2026"></a>[VN-HANOI-HSG-TST-A-2026](east-southeast-asia.tex#L1903) | [全球补充](../additional-2026/README.md) |
+| <a id="vn-hanoi-hsg-tst-b-2026"></a>[VN-HANOI-HSG-TST-B-2026](east-southeast-asia.tex#L2060) | [全球补充](../additional-2026/README.md) |
 
 <a id="eastern-europe"></a>
 

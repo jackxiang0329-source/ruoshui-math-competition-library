@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 15 日，本目录收录 **604 份赛卷、4,616 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 15 日，本目录收录 **606 份赛卷、4,644 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -993,3 +993,13 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 |---|---|---:|---|
 | [法国里昂学区数学竞赛 · 笔试标准卷](../collections/README.md#fr-rmal-classic-2026) | 2026-03-10 | 34 | [官方题面 PDF](https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_classique_complet.pdf) |
 | [法国里昂学区数学竞赛 · 笔试短卷](../collections/README.md#fr-rmal-short-2026) | 2026-03-10 | 20 | [官方题面 PDF](https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/04/2026_sujet_court_complet.pdf) |
+
+
+## 2026 年 11 月 15 日续录 · 越南河内市高中数学选拔赛
+
+录入 A、B 两组共 28 个原卷题位。A 组 20 题，B 组两天原卷连续编号，共 8 题。[逐卷质检与底本差异](../../qa/batches-2026-11-15.md#batch-2026-11-15-hanoi-selection)
+
+| 赛卷 | 比赛日期 | 题位 | 底本 |
+|---|---|---:|---|
+| [越南河内市高中数学选拔赛 · A 组](../collections/README.md#vn-hanoi-hsg-tst-a-2026) | 2026-09-14 | 20 | [底本 PDF](https://drive.google.com/file/d/1BU9cM7trYqmOvGcz0bNKGyNoxN320j6A/view) |
+| [越南河内市高中数学选拔赛 · B 组](../collections/README.md#vn-hanoi-hsg-tst-b-2026) | 2026-09-14–15 | 8 | [底本 PDF](https://toanmath.com/toanmath-pdf/de-chon-doi-tuyen-thi-hsg-qg-mon-toan-thpt-nam-2026-2027-so-gddt-ha-noi.pdf) |
