@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 15 日，本目录收录 **608 份赛卷、4,658 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
+截至 2026 年 11 月 15 日，本目录收录 **610 份赛卷、4,670 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -1013,3 +1013,13 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 |---|---|---:|---|
 | [越南永隆省高中数学选拔赛](../collections/README.md#vn-vinhlong-tst-2026) | 2026-09-11 | 8 | [扫描题面及参考解](https://drive.google.com/file/d/1EMogxXutD9LeG2yxc9VIYgQkKwwwAdkb/view) |
 | [越南老街省高中数学选拔赛](../collections/README.md#vn-laocai-tst-2026) | 2026-09-15–16 | 6 | [扫描题面及参考解](https://drive.google.com/file/d/1-yMNjgX2Dgz1RrTs91ooah8UH2nd1cLW/view) |
+
+
+## 2026 年 11 月 15 日续录 · 越南河静省与林同省
+
+新增两卷、12 道解答题。河静两日卷采用连续编号，林同卷为单场。[质检与原题说明](../../qa/batches-2026-11-15.md#batch-2026-11-15-ha-tinh-lam-dong)
+
+| 赛卷 | 比赛日期 | 题位 | 底本 |
+|---|---|---:|---|
+| [越南河静省高中数学选拔赛](../collections/README.md#vn-hatinh-tst-2026) | 2026-08-19–20 | 7 | [扫描题面及参考解](https://drive.google.com/file/d/1GCnE2N_Y0kHMTSZlXckDHS7yBWycH7me/view) |
+| [越南林同省高中数学选拔赛](../collections/README.md#vn-lamdong-tst-2026) | 2026-09-15 | 5 | [扫描题面及参考解](https://toanmath.com/toanmath-pdf/de-chon-doi-tuyen-thi-hsg-qg-mon-toan-thpt-nam-2026-2027-so-gddt-lam-dong.pdf?v=1) |
