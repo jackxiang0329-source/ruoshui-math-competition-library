@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 15 日，本目录收录 **597 份赛卷、4,438 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 15 日，本目录收录 **599 份赛卷、4,512 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -962,3 +962,13 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [休斯敦大学高中数学竞赛 · 预备微积分卷](../collections/README.md#us-uhmc-precalculus-2026) | 2026-01-31 | 39 | [官方原卷](https://mathcontest.uh.edu/Exams2026/UH_Precalculus_Contest_2026.pdf) · 中文独立解答 |
 | [休斯敦大学高中数学竞赛 · 微积分卷](../collections/README.md#us-uhmc-calculus-2026) | 2026-01-31 | 30 | [官方原卷](https://mathcontest.uh.edu/Exams2026/UH_Calculus_Contest_2026.pdf) · 中文独立解答 |
 | [休斯敦大学高中数学竞赛 · 数值计算卷](../collections/README.md#us-uhmc-calculation-2026) | 2026-01-31 | 29 | [官方原卷](https://mathcontest.uh.edu/Exams2026/UH_Calculation_Contest_2026.pdf) · 中文独立解答 |
+
+
+## 2026 年 11 月 15 日续录 · 休斯敦大学几何与统计
+
+新增 2 卷、74 个原卷题位，逐题附中文解答。几何第 30 题与同届预备微积分第 34 题相同，按各卷原号保留。[逐卷质检与原题勘误](../../qa/batches-2026-11-15.md#batch-2026-11-15-uhmc-geometry-statistics)
+
+| 赛卷 | 比赛日期 | 题位 | 底本 |
+|---|---|---:|---|
+| [休斯敦大学高中数学竞赛 · 几何卷](../collections/README.md#us-uhmc-geometry-2026) | 2026-01-31 | 32 | [官方原卷](https://mathcontest.uh.edu/Exams2026/UH_Geometry_Contest_2026.pdf) · 中文独立解答 |
+| [休斯敦大学高中数学竞赛 · 统计卷](../collections/README.md#us-uhmc-statistics-2026) | 2026-01-31 | 42 | [官方原卷](https://mathcontest.uh.edu/Exams2026/UH_Statistics_Contest_2026.pdf) · 中文独立解答 |
