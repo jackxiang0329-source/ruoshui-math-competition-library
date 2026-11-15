@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 15 日，本目录收录 **599 份赛卷、4,512 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 15 日，本目录收录 **602 份赛卷、4,562 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -972,3 +972,14 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 |---|---|---:|---|
 | [休斯敦大学高中数学竞赛 · 几何卷](../collections/README.md#us-uhmc-geometry-2026) | 2026-01-31 | 32 | [官方原卷](https://mathcontest.uh.edu/Exams2026/UH_Geometry_Contest_2026.pdf) · 中文独立解答 |
 | [休斯敦大学高中数学竞赛 · 统计卷](../collections/README.md#us-uhmc-statistics-2026) | 2026-01-31 | 42 | [官方原卷](https://mathcontest.uh.edu/Exams2026/UH_Statistics_Contest_2026.pdf) · 中文独立解答 |
+
+
+## 2026 年 11 月 15 日续录 · 法国里昂学区与印度 BITS Pilani
+
+新增 3 份，共 50 个原卷题位。三份均按原卷编号收录中文题面及逐题解析。[逐卷质检](../../qa/batches-2026-11-15.md#batch-2026-11-15-lyon-bits-aimo)
+
+| 赛卷 | 比赛日期或学年 | 题位 | 底本 |
+|---|---|---:|---|
+| [法国里昂学区数学竞赛 · 开放题卷](../collections/README.md#fr-rmal-open-2026) | 2025–2026 | 5 | [官方题面 PDF](https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/01/problemes-ouverts-2026.pdf) |
+| [印度 BITS Pilani 年度国际数学奥林匹克 · 9–10 年级](../collections/README.md#in-bits-aimo-g9-10-2026) | 2026-10-24 | 20 | [官方题面 PDF](https://aimo.mathbitsp.com/question-papers/aimo-2026-question-paper-class-9-10.pdf) |
+| [印度 BITS Pilani 年度国际数学奥林匹克 · 11–12 年级](../collections/README.md#in-bits-aimo-g11-12-2026) | 2026-10-24 | 25 | [官方题面 PDF](https://aimo.mathbitsp.com/question-papers/aimo-2026-question-paper-class-11-12.pdf) |

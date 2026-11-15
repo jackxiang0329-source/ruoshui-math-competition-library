@@ -2519,3 +2519,119 @@ $f_1(x)$&$\frac1{10}$&$\frac3{10}$&&$\frac6{10}$&&\\
 \]
 记 $O$ 为三角形 $BXY$ 的外心，且 $O$ 不在线段 $AC$ 的中垂线上。过 $O$ 作 $AC$ 的平行线，交 $AC$ 的中垂线于 $R$。证明直线 $OR$ 平分 $\angle DRB$。
 \end{document}
+% === FR-RMAL-OPEN-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,needspace,xcolor,tikz,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\question}[1]{\par\needspace{4\baselineskip}\smallskip\noindent\textbf{第 #1 题}\enspace}
+\newcommand{\answer}[1]{\par\needspace{3\baselineskip}\smallskip\noindent\textbf{第 #1 题}\enspace}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries 2026 年法国里昂学区数学竞赛}\par\medskip
+{\large 开放题卷}\par
+{\small 法国初中毕业班与高中一年级\quad 5 道开放题}
+\end{center}
+\href{https://rallye-math.univ-lyon1.fr/}{赛事官网}\quad
+\href{https://rallye-math.univ-lyon1.fr/wp-content/uploads/2026/01/problemes-ouverts-2026.pdf}{主办方原卷 PDF}
+
+主办方鼓励先尝试若干开放题，或深入研究一个问题。线段和点的标记见中文重绘图。
+
+\section*{中文题面}
+\question{1} 如图，大等边三角形的内切圆与一条平行于底边的直线交于 \(A,B\)。点 \(P\) 在线段 \(AB\) 上，\(APT\) 和 \(PBV\) 是向下的等边三角形，\(TP\) 与 \(VP\) 上分别取 \(Q,U\)，使 \(PQU\) 也是等边三角形。点 \(T,U\) 在圆上。三个小等边三角形的面积之和占大等边三角形面积的多少？
+\begin{center}
+\begin{tikzpicture}[scale=1.4, line join=round,font=\small]
+\pgfmathsetmacro{\hh}{0.155}
+\pgfmathsetmacro{\dd}{sqrt(1-\hh*\hh)}
+\pgfmathsetmacro{\xx}{\dd+sqrt(3)*\hh}
+\pgfmathsetmacro{\yy}{\dd-sqrt(3)*\hh}
+\pgfmathsetmacro{\zz}{sqrt(1-4*\hh*\hh)}
+\coordinate (A) at (-\dd,\hh);
+\coordinate (B) at (\dd,\hh);
+\coordinate (P) at ({sqrt(3)*\hh},\hh);
+\coordinate (T) at ({-\dd+\xx/2},{\hh-sqrt(3)*\xx/2});
+\coordinate (V) at ({\dd-\yy/2},{\hh-sqrt(3)*\yy/2});
+\coordinate (Q) at ({sqrt(3)*\hh-\zz/2},{\hh-sqrt(3)*\zz/2});
+\coordinate (U) at ({sqrt(3)*\hh+\zz/2},{\hh-sqrt(3)*\zz/2});
+\draw[fill=black!5] ({-sqrt(3)},-1)--({sqrt(3)},-1)--(0,2)--cycle;
+\draw (0,0) circle (1);
+\draw[fill=black!15] (A)--(P)--(T)--cycle (P)--(B)--(V)--cycle (P)--(Q)--(U)--cycle;
+\node[anchor=south east] at (A) {\(A\)};
+\node[anchor=south west] at (B) {\(B\)};
+\node[anchor=south] at (P) {\(P\)};
+\node[anchor=north] at (T) {\(T\)};
+\node[anchor=north east] at (Q) {\(Q\)};
+\node[anchor=west] at (V) {\(V\)};
+\node[anchor=west] at (U) {\(U\)};
+\end{tikzpicture}
+\end{center}
+
+\question{2} 设 \(E=\{1,2,\ldots,2026\}\)。求 \(E\) 的子集中，任意两个不同元素的差的绝对值都不等于 \(4\) 或 \(7\) 时，子集最多有多少个元素。可以先研究 \(\{1,\ldots,10\},\{1,\ldots,11\},\{1,\ldots,12\},\ldots\)。
+
+\question{3} 求自然数 \(a,b\) 各自的最小值，其中 \(b>0\) 且
+\[
+ \frac{2024}{2025}<\frac ab<\frac{2025}{2026}.
+\]
+
+\question{4} 凸六边形 \(ABCDEF\) 的三对对边分别平行。证明三角形 \(ACE\) 和 \(BDF\) 面积相等。
+
+\question{5} 图由顶点及连接顶点的边组成。若任意两顶点间都有一条路径，就称图连通。树是删去任一条边即不连通的连通图；叶子是只与另一个顶点相邻的顶点。若用 \(1,\ldots,n\) 分别给树的 \(n\) 个顶点编号，所得为一棵有标号树。分别求 \(n=2,3,4\) 时有标号树的棵数，再研究一般的 \(n\)。
+
+\section*{中文解析}
+\answer{1} 面积比为 \(\boxed{1/4}\)。将圆半径取作 \(1\)，圆心作原点，设 \(AB\) 在直线 \(y=h\) 上。记 \(d=\sqrt{1-h^2}\)，则 \(A=(-d,h),B=(d,h)\)。设 \(AP=x\)，等边三角形 \(APT\) 的第三个顶点为
+\[
+T=\bigl(-d+x/2,h-\sqrt3\,x/2\bigr).
+\]
+由 \(|T|^2=1=d^2+h^2\) 得 \(x(x-d-\sqrt3\,h)=0\)，故 \(x=d+\sqrt3\,h\)。于是 \(P=(\sqrt3\,h,h)\)，且 \(PB=2d-x=d-\sqrt3\,h\)。若 \(PQU\) 的边长为 \(z\)，则
+\[
+ U=(\sqrt3\,h+z/2,h-\sqrt3\,z/2),\qquad
+ |U|^2=4h^2+z^2=1.
+\]
+三个小边长的平方和因此为
+\[
+ (d+\sqrt3\,h)^2+(d-\sqrt3\,h)^2+1-4h^2=3.
+\]
+大等边三角形的边长为 \(2\sqrt3\)，等边三角形的面积均为边长平方乘 \(\sqrt3/4\)，故所求比值为 \(3/12\)。
+
+\answer{2} 最大值是 \(\boxed{922}\)。把前 \(2024\) 个整数分成 \(184\) 个连续的 \(11\) 元块。若给块内位置从 \(0\) 到 \(10\) 编号，把相差 \(4\) 或 \(7\) 的位置连边，得到一个 \(11\) 环。具体地说，每条边由 \(j\) 到 \(j+4\bmod 11\)，而 \(4\) 与 \(11\) 互素，逐步加 \(4\) 恰好走遍整环。取出的每个位置之后紧邻着一个未取位置，故每块最多取 \(5\) 个。末尾 \(2\) 个位置至多全取，给出上界 \(184\cdot5+2=922\)。
+
+取所有使 \(i-1\bmod 11\) 落在 \(\{0,1,3,6,9\}\) 的 \(i\)。这个集合与它平移 \(4\bmod 11\) 所得的 \(\{4,5,7,10,2\}\) 不交，因而任意两个所取的整数在全局都不会相差 \(4\) 或 \(7\)。每块取了 \(5\) 个，末尾两个均取到，上界达到。
+
+\answer{3} 最小值为 \(\boxed{a=4049,\ b=4051}\)。设
+\[
+ u=2025a-2024b,\qquad v=2025b-2026a.
+\]
+题设保证这两个整数都至少为 \(1\)。利用 \(2025^2-2024\cdot2026=1\)，解得
+\[
+ a=2025u+2024v,\qquad b=2026u+2025v.
+\]
+两式的系数均为正，故 \(u=v=1\) 同时给出两个下界，反代确实满足两个严格不等式。
+
+\answer{4} 按逆时针方向编号（必要时反射图形）。设 \(u=\overrightarrow{AB},v=\overrightarrow{BC},w=\overrightarrow{CD}\)，另三条有向边依次为 \(-pu,-qv,-rw\)。由闭合条件，
+\[
+ (1-p)u+(1-q)v+(1-r)w=0.
+\]
+写 \(U=u\wedge v,\ V=v\wedge w,\ W=u\wedge w\)，其中 \(\wedge\) 是平面向量的行列式。由相邻两边构成的三个角部三角形 \(ABC,CDE,EFA\)，其两倍面积之和为 \(U+pW+qrV\)。另三个角部三角形 \(BCD,DEF,FAB\) 的两倍面积之和为 \(V+pqU+rW\)。由于这两组三角形分别补足 \(ACE\) 与 \(BDF\) 成六边形，只须证明
+\[
+ (pq-1)U+(1-qr)V+(r-p)W=0.
+\]
+闭合式分别与 \(v,u,w\) 作行列式运算，得到
+\[
+ (1-p)U=(1-r)V,\qquad
+ (q-1)U=(1-r)W,\qquad
+ (1-q)V=-(1-p)W.
+\]
+将原式前两个系数分别展开为 \(p-1+p(q-1)\) 和 \(1-r+r(1-q)\)。代入上式，\(U,V\) 中的第一项相消，剩余为
+\(\bigl(p(1-r)-r(1-p)+r-p\bigr)W=0\)。
+
+\answer{5} 答案依次为 \(\boxed{1,3,16}\)，一般为 \(\boxed{n^{n-2}}\)（\(n\ge2\)）。用 Prüfer 序列编码：每一步删掉编号最小的叶子，把与其相邻的顶点编号写入序列，直到只剩两个顶点。输出长度为 \(n-2\) 的序列。
+
+反向从任意包含 \(n-2\) 项的序列开始。每一步取当前顶点中编号最小且未在剩余序列中出现者，把它和序列首项连接，然后删去该顶点及该首项；最后连接余下两个顶点。始终至少有两个当前编号不在剩余序列中，且序列首项一定还是当前编号。逆着构造的顺序看，得到的是从一条边开始、逐次添加叶子的一棵树。任一步的剩余树中，每个顶点的度等于 \(1\) 加上其在剩余序列中的出现次数：它脱离剩余树时有一条边（或在最后两个顶点间有一条边），而每次此前被记为邻居会增加一条关联边。因此每步选出的正是最小编号叶子，两个方向确实互逆。共有 \(n^{n-2}\) 个序列。
+\end{document}

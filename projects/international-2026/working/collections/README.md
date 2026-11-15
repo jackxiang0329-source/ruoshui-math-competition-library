@@ -14,7 +14,7 @@
 | [克罗地亚](#croatia) | 32 |
 | [东亚与东南亚](#east-southeast-asia) | 22 |
 | [东欧](#eastern-europe) | 69 |
-| [法国](#france) | 22 |
+| [法国](#france) | 23 |
 | [国际奥赛与跨国赛](#global) | 21 |
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲与加勒比](#latin-america) | 34 |
@@ -23,7 +23,7 @@
 | [北欧](#northern-europe) | 11 |
 | [俄罗斯](#russia) | 42 |
 | [塞尔维亚](#serbia) | 28 |
-| [南亚、中亚与大洋洲](#south-central-asia-oceania) | 21 |
+| [南亚、中亚与大洋洲](#south-central-asia-oceania) | 23 |
 | [东南欧](#southeast-europe) | 55 |
 | [英国与爱尔兰](#uk-ireland) | 10 |
 
@@ -384,6 +384,7 @@
 | <a id="fr-pofm-t4-senior-2026"></a>[FR-POFM-T4-SENIOR-2026](france.tex#L2394) | [全球补充](../additional-2026/README.md) |
 | <a id="fr-pofm-t5-junior-2026"></a>[FR-POFM-T5-JUNIOR-2026](france.tex#L2430) | [全球补充](../additional-2026/README.md) |
 | <a id="fr-pofm-t5-senior-2026"></a>[FR-POFM-T5-SENIOR-2026](france.tex#L2474) | [全球补充](../additional-2026/README.md) |
+| <a id="fr-rmal-open-2026"></a>[FR-RMAL-OPEN-2026](france.tex#L2523) | [全球补充](../additional-2026/README.md) |
 
 <a id="global"></a>
 
@@ -770,6 +771,8 @@
 | <a id="nz-nzmo-r1-2026"></a>[NZ-NZMO-R1-2026](south-central-asia-oceania.tex#L1196) | [全球补充](../additional-2026/README.md) |
 | <a id="nz-nzmo-r2-2026"></a>[NZ-NZMO-R2-2026](south-central-asia-oceania.tex#L1309) | [全球补充](../additional-2026/README.md) |
 | <a id="nz-nzamt-senior-2026"></a>[NZ-NZAMT-SENIOR-2026](south-central-asia-oceania.tex#L1370) | [全球补充](../additional-2026/README.md) |
+| <a id="in-bits-aimo-g9-10-2026"></a>[IN-BITS-AIMO-G9-10-2026](south-central-asia-oceania.tex#L1498) | [全球补充](../additional-2026/README.md) |
+| <a id="in-bits-aimo-g11-12-2026"></a>[IN-BITS-AIMO-G11-12-2026](south-central-asia-oceania.tex#L1664) | [全球补充](../additional-2026/README.md) |
 
 <a id="southeast-europe"></a>
 
