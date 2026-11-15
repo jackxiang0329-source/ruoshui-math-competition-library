@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 15 日，本目录收录 **610 份赛卷、4,670 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
+截至 2026 年 11 月 16 日，本目录收录 **613 份赛卷、4,689 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -1023,3 +1023,14 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 |---|---|---:|---|
 | [越南河静省高中数学选拔赛](../collections/README.md#vn-hatinh-tst-2026) | 2026-08-19–20 | 7 | [扫描题面及参考解](https://drive.google.com/file/d/1GCnE2N_Y0kHMTSZlXckDHS7yBWycH7me/view) |
 | [越南林同省高中数学选拔赛](../collections/README.md#vn-lamdong-tst-2026) | 2026-09-15 | 5 | [扫描题面及参考解](https://toanmath.com/toanmath-pdf/de-chon-doi-tuyen-thi-hsg-qg-mon-toan-thpt-nam-2026-2027-so-gddt-lam-dong.pdf?v=1) |
+
+
+## 2026 年 11 月 16 日续录 · 越南清化、富寿与岘港
+
+新增三卷、19 道解答题，均保留两日连续编号。[质检与原题说明](../../qa/batches-2026-11-16.md#batch-2026-11-16-vietnam-tst)
+
+| 赛卷 | 比赛日期 | 题位 | 底本 |
+|---|---|---:|---|
+| [越南清化省高中数学选拔赛](../collections/README.md#vn-thanhhoa-tst-2026) | 2026-09-11–12 | 6 | [正式卷扫描及参考解](https://toanmath.com/toanmath-pdf/de-chon-doi-tuyen-thi-hsg-qg-mon-toan-thpt-nam-2026-2027-so-gddt-thanh-hoa.pdf) |
+| [越南富寿省高中数学选拔赛](../collections/README.md#vn-phutho-tst-2026) | 2026-09-18–19 | 6 | [正式卷扫描及参考解](https://toanmath.com/toanmath-pdf/de-chon-doi-tuyen-thi-hsg-qg-mon-toan-thpt-nam-2026-2027-so-gddt-phu-tho.pdf) |
+| [越南岘港市高中数学选拔赛](../collections/README.md#vn-danang-tst-2026) | 2026-09-23–24 | 7 | [正式卷扫描及参考解](https://toanmath.com/toanmath-pdf/de-chon-doi-tuyen-thi-hsg-qg-mon-toan-thpt-nam-2026-2027-so-gddt-da-nang.pdf) |
