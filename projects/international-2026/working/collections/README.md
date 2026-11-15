@@ -19,7 +19,7 @@
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲与加勒比](#latin-america) | 34 |
 | [中东与非洲](#middle-east-africa) | 10 |
-| [美国与加拿大](#north-america) | 137 |
+| [美国与加拿大](#north-america) | 143 |
 | [北欧](#northern-europe) | 11 |
 | [俄罗斯](#russia) | 42 |
 | [塞尔维亚](#serbia) | 28 |
@@ -679,6 +679,12 @@
 | <a id="us-uhmc-calculation-2026"></a>[US-UHMC-CALCULATION-2026](north-america.tex#L15343) | [全球补充](../additional-2026/README.md) |
 | <a id="us-uhmc-geometry-2026"></a>[US-UHMC-GEOMETRY-2026](north-america.tex#L15464) | [全球补充](../additional-2026/README.md) |
 | <a id="us-uhmc-statistics-2026"></a>[US-UHMC-STATISTICS-2026](north-america.tex#L15576) | [全球补充](../additional-2026/README.md) |
+| <a id="us-tamu-hsmc-ab-2026"></a>[US-TAMU-HSMC-AB-2026](north-america.tex#L15721) | [全球补充](../additional-2026/README.md) |
+| <a id="us-tamu-hsmc-bc-2026"></a>[US-TAMU-HSMC-BC-2026](north-america.tex#L15777) | [全球补充](../additional-2026/README.md) |
+| <a id="us-tamu-hsmc-cd-2026"></a>[US-TAMU-HSMC-CD-2026](north-america.tex#L15858) | [全球补充](../additional-2026/README.md) |
+| <a id="us-tamu-hsmc-de-2026"></a>[US-TAMU-HSMC-DE-2026](north-america.tex#L15956) | [全球补充](../additional-2026/README.md) |
+| <a id="us-tamu-hsmc-ef-2026"></a>[US-TAMU-HSMC-EF-2026](north-america.tex#L16012) | [全球补充](../additional-2026/README.md) |
+| <a id="us-tamu-hsmc-best-2026"></a>[US-TAMU-HSMC-BEST-2026](north-america.tex#L16068) | [全球补充](../additional-2026/README.md) |
 
 <a id="northern-europe"></a>
 

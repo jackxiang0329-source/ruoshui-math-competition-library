@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 16 日，本目录收录 **640 份赛卷、4,895 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
+截至 2026 年 11 月 16 日，本目录收录 **646 份赛卷、4,991 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -1117,3 +1117,17 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [越南中部—西原扩展数学奥赛](../collections/README.md#vn-viasm-central-highlands-2026) | 2026-08-13 | 4 | [SMP 公开重排题面](https://smp-math.com/posts/math/vmo/mientrung-taynguyen-2026.html) |
 | [越南 VIASM IMO 新计划第一阶段测试（十年级）](../collections/README.md#vn-viasm-vimi-g10-stage1-2026) | 2026-06-06–07 | 6 | [SMP 两日公开重排题面](https://smp-math.com/posts/math/vmo/viasm-khoi-10-2026.html) |
 | [越南宣光省高中数学队选拔赛](../collections/README.md#vn-tuyenquang-tst-2026) | 2026-09-19–20 | 7 | [CMATH 两场重排题面的图像](https://cmath.edu.vn/tai-lieu/de-thi-chon-doi-tuyen-du-thi-hsgqg-tinh-tuyen-quang-nam-hoc-2026-2027-ngay-1-2/) |
+
+
+## 2026 年 11 月 16 日续录 · 美国得州农工大学高中数学竞赛六卷
+
+新增六卷、96 个原卷题位，逐题附中文解析。跨卷相同题保留原编号，合计 72 道不同题。[逐卷质检与官方答案差异](../../qa/batches-2026-11-16.md#batch-2026-11-16-tamu-hsmc)
+
+| 赛卷 | 日期 | 题位 | 原卷与题解 |
+|---|---|---:|---|
+| [美国得州农工大学高中数学竞赛 · AB 卷](../collections/README.md#us-tamu-hsmc-ab-2026) | 2026-10-24 | 16 | [正式卷](https://artsci.tamu.edu/mathematics/outreach/programs/high-school-contest/exams/exams26/abexam2026.pdf) · [官方题解](https://artsci.tamu.edu/mathematics/outreach/programs/high-school-contest/exams/exams26/absolns2026.pdf) |
+| [美国得州农工大学高中数学竞赛 · BC 卷](../collections/README.md#us-tamu-hsmc-bc-2026) | 2026-10-24 | 16 | [正式卷](https://artsci.tamu.edu/mathematics/outreach/programs/high-school-contest/exams/exams26/bcexam2026.pdf) · [官方题解](https://artsci.tamu.edu/mathematics/outreach/programs/high-school-contest/exams/exams26/bcsolns2026.pdf) |
+| [美国得州农工大学高中数学竞赛 · CD 卷](../collections/README.md#us-tamu-hsmc-cd-2026) | 2026-10-24 | 16 | [正式卷](https://artsci.tamu.edu/mathematics/outreach/programs/high-school-contest/exams/exams26/cdexam2026.pdf) · [官方题解](https://artsci.tamu.edu/mathematics/outreach/programs/high-school-contest/exams/exams26/cdsolns2026.pdf) |
+| [美国得州农工大学高中数学竞赛 · DE 卷](../collections/README.md#us-tamu-hsmc-de-2026) | 2026-10-24 | 16 | [正式卷](https://artsci.tamu.edu/mathematics/outreach/programs/high-school-contest/exams/exams26/deexam2026.pdf) · [官方题解](https://artsci.tamu.edu/mathematics/outreach/programs/high-school-contest/exams/exams26/desolns2026.pdf) |
+| [美国得州农工大学高中数学竞赛 · EF 卷](../collections/README.md#us-tamu-hsmc-ef-2026) | 2026-10-24 | 16 | [正式卷](https://artsci.tamu.edu/mathematics/outreach/programs/high-school-contest/exams/exams26/efexam2026.pdf) · [官方题解](https://artsci.tamu.edu/mathematics/outreach/programs/high-school-contest/exams/exams26/efsolns2026.pdf) |
+| [美国得州农工大学高中数学竞赛 · Best Student 卷](../collections/README.md#us-tamu-hsmc-best-2026) | 2026-10-24 | 16 | [正式卷](https://artsci.tamu.edu/mathematics/outreach/programs/high-school-contest/exams/exams26/best2026.pdf) · [官方题解](https://artsci.tamu.edu/mathematics/outreach/programs/high-school-contest/exams/exams26/bestsolutions2026.pdf) |
