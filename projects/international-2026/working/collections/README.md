@@ -19,7 +19,7 @@
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲与加勒比](#latin-america) | 34 |
 | [中东与非洲](#middle-east-africa) | 10 |
-| [美国与加拿大](#north-america) | 109 |
+| [美国与加拿大](#north-america) | 117 |
 | [北欧](#northern-europe) | 11 |
 | [俄罗斯](#russia) | 42 |
 | [塞尔维亚](#serbia) | 28 |
@@ -607,6 +607,14 @@
 | <a id="ca-cemc-euclid-2026"></a>[CA-CEMC-EUCLID-2026](north-america.tex#L12246) | [全球补充](../additional-2026/README.md) |
 | <a id="ca-cemc-fermat-2026"></a>[CA-CEMC-FERMAT-2026](north-america.tex#L12320) | [全球补充](../additional-2026/README.md) |
 | <a id="ca-ahsmc-part1-2025"></a>[CA-AHSMC-PART1-2025](north-america.tex#L12481) | [全球补充](../additional-2026/README.md) |
+| <a id="us-ccamb-div1-individual-2026"></a>[US-CCAMB-DIV1-INDIVIDUAL-2026](north-america.tex#L12579) | [全球补充](../additional-2026/README.md) |
+| <a id="us-ccamb-div1-team-2026"></a>[US-CCAMB-DIV1-TEAM-2026](north-america.tex#L12672) | [全球补充](../additional-2026/README.md) |
+| <a id="us-ccamb-div1-lightning-2026"></a>[US-CCAMB-DIV1-LIGHTNING-2026](north-america.tex#L12745) | [全球补充](../additional-2026/README.md) |
+| <a id="us-ccamb-div1-tiebreak-2026"></a>[US-CCAMB-DIV1-TIEBREAK-2026](north-america.tex#L12892) | [全球补充](../additional-2026/README.md) |
+| <a id="us-ccamb-div2-individual-2026"></a>[US-CCAMB-DIV2-INDIVIDUAL-2026](north-america.tex#L12941) | [全球补充](../additional-2026/README.md) |
+| <a id="us-ccamb-div2-team-2026"></a>[US-CCAMB-DIV2-TEAM-2026](north-america.tex#L13034) | [全球补充](../additional-2026/README.md) |
+| <a id="us-ccamb-div2-lightning-2026"></a>[US-CCAMB-DIV2-LIGHTNING-2026](north-america.tex#L13107) | [全球补充](../additional-2026/README.md) |
+| <a id="us-ccamb-div2-tiebreak-2026"></a>[US-CCAMB-DIV2-TIEBREAK-2026](north-america.tex#L13362) | [全球补充](../additional-2026/README.md) |
 
 <a id="northern-europe"></a>
 

@@ -12575,3 +12575,835 @@ print(count(frozenset(range(2, 11))))
 \sol{16} （B）设 $\angle BCP=x$，则 $\angle APC=110^\circ,\angle ABC=80^\circ-x$。分别在 $\triangle APC,\triangle ABC$ 用正弦定理，得 $AP/AC=\sin50^\circ/\sin110^\circ$ 和 $BC/AC=\sin50^\circ/\sin(80^\circ-x)$。由 $AP=BC$ 且 $0<80^\circ-x<80^\circ$，只能有 $80^\circ-x=70^\circ$，即 $x=10^\circ$。
 
 \end{document}
+% === US-CCAMB-DIV1-INDIVIDUAL-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\four}[4]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\s{#1}{}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 圣迭戈 CCA Math Bonanza 数学竞赛}\par\medskip
+{\large 第 I 组 · 个人赛}\par\medskip
+{\small 2026-04-11\quad 15 题位}
+\end{center}
+\href{https://ccamb.org/archive}{主办方档案}\quad \href{https://drive.google.com/file/d/1x-kfVEj1Q9rNp5XfFdBaIS64Bi01lNyf/view}{官方题面}\quad \href{https://drive.google.com/file/d/11sdnK4dgi1rWhVw1Af_ec2bReNfI1Fvr/view}{官方题解}
+
+
+
+\section*{题面}
+
+限时 75 分钟。题号沿用官方原卷。
+
+\q{I1} 正实数 $x$ 满足 $x+\sqrt{x^2+1}=2$。将 $x=m/n$ 化为最简分数，求 $100m+n$。
+
+\q{I2} 一个正整数的约数个数为奇数，且每个正约数均为奇数、十进制数位和也为奇数。求小于 $1000$ 的最大此类整数。
+
+\q{I3} 红、绿、蓝三色木棒各两根，同色等长，三种长度都是 $1$ 至 $30$ 的整数。用完六根拼成三角形，每边由两根异色棒首尾相接。三条边长均为质数时，有多少种互不全等的三角形？
+
+\q{I4} 锐角三角形 $ABC$ 面积为 $2026$。以 $AB$ 为矩形 $ABEF$ 的一边，矩形与 $C$ 在同侧，且矩形覆盖恰一半的三角形面积。若矩形未被三角形覆盖的面积是 $a-b\sqrt c$，其中 $c$ 无平方因子，求 $10000a+100b+c$。
+
+\q{I5} 从 $8\times8$ 方格巧克力去掉一个角格，然后逐格去掉与既已去掉的格共边的格。过程中剩余格始终共边连通，另外三个角格保留。最终周长仍为 $32$。按剩余格的位置计，共有多少种结果？
+
+\q{I6} 一个正整数的数位先严格上升到一个峰，再严格下降，峰两边均至少有一位。首尾数位相等的此类整数有 $N$ 个。求 $N$ 的末三位。
+
+\q{I7} 互异复数 $x,y,z$ 满足 $xy+7z=x+y+6,\ xz+12y=x+z+11,\ yz+13x=y+z+12$。求 $xyz-xy-xz-yz+x+y+z$。
+
+\q{I8} 集合包含两类正整数：数位全为素数且位数是合数，或数位全为合数且位数是素数。$0,1$ 两类均不作数位。按递增顺序求第 $2026$ 项。
+
+\q{I9} 素数 $p,q,r,s$ 满足 $pq+9r=s^2+2$。求所有互不相同的 $p+q+r+s$ 之和。
+
+\q{I10} 三角形 $ABC$ 的重心为 $G$、外心为 $O$。$AG=6,AO=11,\angle GAO=60^\circ$。求 $AB^2+AC^2$。
+
+\q{I11} 令 $u=\sqrt[3]2+\sqrt[3]4$。求 $\left\lfloor(u^9-108u^4-7\cdot6^3)/1296\right\rfloor$。
+
+\q{I12} $AB=5,AC=8,\angle BAC=60^\circ$。三角形的外接圆在 $B,C$ 处的切线相交于 $D$，$AD$ 再交圆于 $E$。若 $F$ 是 $AE$ 中点，求 $(AF+BF+CF)^2$。
+
+\q{I13} 从数轴 $0$ 出发，每步走一个单位，不离开 $[-6,7]$，共走 $27$ 步，期间到过 $-6$，最终在 $7$。每对相邻整数间有一个传感器，记录跨过该边的总次数。求不同读数组合数。
+
+\q{I14} $A=(6,7),B=(4,1)$。对 $k>0$，令 $\omega_k$ 为 $PA\cdot PB=k$ 的轨迹。汇集所有这些曲线上切线平行于 $AB$ 的点得 $\gamma$。过原点 $O$ 的直线须与 $\gamma$ 有至少两个交点。求 $O$ 到最近交点的距离平方的最大值。
+
+\q{I15} $f(x)=x^3+50x^2+8x+30$。某个三角形的三个边长是小于 $113$ 的不同整数 $a,b,c$，且 $113$ 整除 $f(a),f(b),f(c)$。求三角形的整数面积。
+
+\clearpage\section*{参考解答}
+
+\sol{I1} 移项平方得 $x^2+1=4-4x+x^2$，所以 $x=3/4$；代回成立，编码 $304$。
+
+\sol{I2} 约数个数为奇数等价于整数为完全平方数，故只查奇平方。大于或等于 $29^2$ 且小于 $1000$ 的仅 $31^2=961$ 与 $29^2=841$。前者有约数 $31$ 的数位和为偶数，后者三个约数 $1,29,841$ 均符合，故答案为 $841$。
+
+\sol{I3} 每种颜色出现两次，故三边必是 $a+b,a+c,b+c$。半周长为整数，因而质数边中至少一边为 $2$。设其为 $a+b$，则 $a=b=1$，其余两边均为 $c+1$。反之每个不超过 $31$ 的质数 $c+1$ 均可实现，共 $11$ 种。
+
+\sol{I4} 设三角形高为 $h$，剩在矩形外的小三角形面积减半，故其高为 $h/\sqrt2$。由于三角形锐角，平行截线以下全面包含在矩形内。矩形面积为 $4052(1-1/\sqrt2)$，减去 $1013$ 得 $3039-2026\sqrt2$，编码 $30592602$。
+
+\sol{I5} 三个保留角使每行每列非空。周长等于各行的连续段数之和与各列的连续段数之和的两倍，因此等于 $32$ 当且仅当每行每列只有一个连续段。不妨从左上角去掉，右列和下行因端点都保留而全保留。删格于是各行从左开始、各列从上开始，组成装在 $7\times7$ 中的左上角杨图。反之逐次从上到下、每行从左到右删去该杨图，始终符合连通条件。这样的图由单调边界决定，共 $\binom{14}{7}-1$ 个非空图，四角的结果不相交，答案 $13724$。
+
+\sol{I6} 首尾同为 $a\ge1$、峰值为 $b>a$ 时，数位 $a+1$ 至 $b-1$ 独立决定是否出现在上升段、是否出现在下降段，故有 $4^{b-a-1}$ 种。对 $1\le a<b\le9$ 求和，得 $\sum_{k=0}^{7}(8-k)4^k=29124$，末三位 $124$。
+
+\sol{I7} 置 $u=x-1,v=y-1,w=z-1$，则 $uv=-7w,uw=-12v,vw=-13u$。某一量为零会使另外两个也为零，违背互异性。相乘并除以 $uvw$ 给 $uvw=-1092$，原式等于 $uvw+1=-1091$。
+
+\sol{I8} 对每个位数 $d\ge2$，固定可用的四个数位，故有 $4^d$ 个。$d\le5$ 共 $1360$ 个。还要取六位数中的第 $666$ 个，其从零起编号为 $665=(22121)_4$，补齐成 $022121$。按 $0,1,2,3$ 对应 $2,3,5,7$ 得 $255353$。
+
+\sol{I9} $s=2$ 时右侧太小；奇偶性逼使 $r=2$ 或 $p,q$ 中之一为 $2$。若 $r=2$，则 $pq=(s-4)(s+4)$。$s=5$ 得 $p=q=3$；$s\ge7$ 时两因子都须为素数，而 $s-4,s,s+4$ 中一个为 $3$ 的倍数，故只剩 $s=7$。若 $q=2$，模 $3$ 得 $p=3$（$s=3$ 也不能成解）。有 $(s-2)(s+2)=9r$；两因子奇且互素，所以都大于 $1$ 时必有一因子为 $9$，另一个为 $r$，给 $s=7,11$。四个不同的和为 $13,17,23,29$，总和 $82$。
+
+\sol{I10} 设 $M$ 为 $BC$ 中点，则 $AM=9$。余弦定理给 $OM^2=81+121-99=103$，故 $BM^2=121-103=18$。中线公式得 $AB^2+AC^2=2(81+18)=198$。
+
+\sol{I11} 有 $u^3=6(u+1)$。展开 $u^9=216(u+1)^3=216(3u^2+9u+7)$，并用 $u^4=6u^2+6u$，分式恰为 $u$。由 $1.2<\sqrt[3]2<1.3$、$1.5<\sqrt[3]4<1.6$，结果为 $2$。
+
+\sol{I12} 余弦定理得 $BC=7$。切线交点所定的对称中线给 $BE/CE=AB/AC=5/8$。又 $\angle BEC=120^\circ$，故 $BE=35/\sqrt{129},CE=56/\sqrt{129}$。托勒密得 $AE=80/\sqrt{129}$。在 $\triangle ABE,\triangle ACE$ 用中线公式，分别得 $BF=25/\sqrt{129},CF=64/\sqrt{129}$，加上 $AF=40/\sqrt{129}$ 后平方为 $129$。
+
+\sol{I13} 六条负侧边每条至少两次且为偶数，七条正侧边每条至少一次且为奇数。路径 $0\to-6\to7$ 给出这 $19$ 次基线。其余 $8$ 次可为任意四组往返；每次到对应边时插入往返即可实现。故有 $\binom{16}{4}=1820$ 种。
+
+\sol{I14} 以中点为原点，横轴沿 $AB$，则平方等值函数为 $F(u,v)=(u^2+v^2+10)^2-40u^2$。平行于横轴的切线给 $F_u=4u(u^2+v^2-10)=0$，故轨迹落在中垂线和直径 $AB$ 的圆上（去掉梯度为零及 $k=0$ 的点）。原坐标中垂线为 $x+3y=17$，圆心 $K=(5,4)$，半径 $\sqrt{10}$。若直线多交，必与圆相交。割线上的圆交点在同一侧，近、远距离积为 $OK^2-10=31$，近者平方至多 $31$。取下方切线 $y=mx$；由 $(5m-4)^2=10(1+m^2)$，较小根 $m=(20-\sqrt{310})/15$ 在 $(0,1/6)$ 内。此时中垂线交点的距离至少为 $17/(1+3m)>34/3>\sqrt{31}$。切点既非 $A,B$ 也不在中垂线上（两特征方向均不同于此切线），故上界达到。
+
+\sol{I15} 在模 $113$ 下直接相乘验证 $f(x)=(x-34)(x-55)(x-87)$。模数为素数，三边只能是 $34,55,87$，确能成三角形。半周长 $88$，海伦公式给 $\sqrt{88\cdot54\cdot33\cdot1}=396$。
+
+\end{document}
+% === US-CCAMB-DIV1-TEAM-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\four}[4]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\s{#1}{}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 圣迭戈 CCA Math Bonanza 数学竞赛}\par\medskip
+{\large 第 I 组 · 团体赛}\par\medskip
+{\small 2026-04-11\quad 10 题位}
+\end{center}
+\href{https://ccamb.org/archive}{主办方档案}\quad \href{https://drive.google.com/file/d/1uBRMYRqP6SKO1yZ1tVM_0lXOI5SmHR9C/view}{官方题面}\quad \href{https://drive.google.com/file/d/11sdnK4dgi1rWhVw1Af_ec2bReNfI1Fvr/view}{官方题解}
+
+
+
+\section*{题面}
+
+限时 40 分钟。题号沿用官方原卷。
+
+\q{T1} 五人甲、乙、丙、丁、戊随机坐成一排。乙不与甲、丙任何一人相邻的概率化为最简分数 $m/n$，求 $100m+n$。
+
+\q{T2} $a,b,c$ 均为非零十进制数位，$b=a+c$，且三位数之比 $\overline{abc}/\overline{cba}=7/4$。求符合条件的分数个数。
+
+\q{T3} 在等腰三角形 $ABC$ 中，$AB=AC$，$M$ 为 $BC$ 中点，$X\in AB,Y\in AC$，且 $AY=CY=XY,\angle BAC=67^\circ$。取使各所求角有定义的构型，求 $2\angle BXM-\angle CYM$。
+
+\q{T4} 四人甲、乙、丙、丁以不同恒定速度直线行走，初始按此顺序等距排列，丁在最前。甲在第 $288$ 秒追上丁、第 $576$ 秒追上丙；乙在第 $96$ 秒追上丁。设丙、丁相遇时刻为 $x$，乙、丙相遇时刻为 $y$，求 $x+y$。
+
+\q{T5} 正整数 $m$ 固定，令 $P(m)$ 为满足 $xy=m$ 的正整数 $x,y$ 所能取到的不同 $\gcd(x,y)$ 之和。求使 $P(m)\ge24$ 的最小 $m$。
+
+\q{T6} 三角形 $ABC$ 满足 $AB=43,AC=57,\angle BAC=30^\circ$。过外心作 $BC$ 的平行线，交外接圆于 $P,Q$，其中 $P$ 在劣弧 $AB$、$Q$ 在劣弧 $AC$。若 $AP+AQ=a\sqrt b-c$，$b$ 无平方因子，求 $10000a+100b+c$。
+
+\q{T7} 某人选 $1\le n<200$，把 $n$ 的不同质因子集合告诉甲，把 $n$ 的非零数位乘积的正约数个数告诉乙。两人依次说：甲不知道 $n$，但能确定有至少八个约数；乙还不知道，但候选恰有四个；甲已确定；乙也已确定。求 $n$。
+
+\q{T8} 设 $x=(3+\sqrt5)/2$，求 $\sum_{i=-8}^{7}x^{2i+1}$ 除以 $2027$ 的余数。
+
+\q{T9} 甲、乙各有标了 $1$ 至 $N$ 的 $N$ 张牌。甲先，双方交替各打出自己尚未使用的一张。所出牌的累计和首次成为 $34$ 的倍数时，最后出牌者输；若全出完未触发，甲胜。双方最优时，在 $N=1,\ldots,14$ 中，有几个 $N$ 使甲赢？
+
+\q{T10} $AB=13,AC=15,BC=14$。$H$ 是垂心，$M$ 是 $BC$ 中点。过 $M$ 作 $HM$ 的垂线，交外接圆于 $X,Y$。$XY$ 的中垂线交 $AH$ 于 $A'$。若 $A'X^2=m/n$ 为最简分数，求 $100m+n$。
+
+\clearpage\section*{参考解答}
+
+\sol{T1} 乙坐边上的概率是 $2/5$，此时唯一邻座取丁、戊的概率为 $1/2$；坐内部的概率是 $3/5$，两个邻座恰为丁、戊的概率为 $1/6$。总概率 $3/10$，编码 $310$。
+
+\sol{T2} 交叉相乘得 $393a-30b-696c=0$，代入并化简得 $a=2c$。于是 $b=3c$，只可取 $c=1,2,3$。共 $3$ 组。
+
+\sol{T3} 中位线 $YM$ 平行于 $AB$，故 $YM=AY=XY$ 且 $\angle CYM=67^\circ$。$\triangle AXY$ 有两底角各 $67^\circ$，故 $\angle XYA=46^\circ$。结合 $YM\parallel AB$ 得 $\angle XYM=67^\circ$，于是 $\angle YXM=56.5^\circ$，从 $180^\circ$ 扣去 $\angle AXY$ 和 $\angle YXM$，得 $\angle BXM=56.5^\circ$，所求为 $46^\circ$。
+
+\sol{T4} 相邻初距取 $1$，丁的速度取为相对基准 $0$。甲为 $3/288=1/96$，丙为 $1/96-2/576=1/144$，乙为 $2/96=1/48$。故 $x=144$，$y=1/(1/48-1/144)=72$，相加为 $216$。
+
+\sol{T5} $d$ 能当作最大公约数当且仅当 $d^2\mid m$，充分性取 $x=d,y=m/d$。令 $v^2$ 为 $m$ 的最大平方因子，则 $P(m)=\sigma(v)$。当 $m<144$ 时 $v\le11$，相应各值为 $1,3,4,7,6,12,8,15,13,18,12$，均不足 $24$。$m=144$ 时 $v=12,\sigma(12)=28$，故答案为 $144$。
+
+\sol{T6} 外接圆半径为 $R=BC$。平行弦所对应的对称圆心角给 $BP=CQ=R$ 及 $BQ=CP=R\sqrt3$：相对直径两端看，靠近的圆心角为 $60^\circ$，远的为 $120^\circ$。对 $ABCQ$、$APBC$ 分别用托勒密，得 $AQ=\sqrt3\,AC-AB,\ AP=\sqrt3\,AB-AC$，和为 $100\sqrt3-100$，编码 $1000400$。
+
+\sol{T7} 甲的第一句话意味着质因数集合至少有三个元素，否则同组的无平方因子数只有至多四个约数；四个不同素数乘积至少 $210$。筛选各组三素数根基的 $n<200$，每组须有至少两项，保留根基 $30,42,66,78,70$ 五组。乙允许的数位统计值只有 $2,4$，对应候选各四个。再按根基筛掉组内仍不唯一者，余 $42,132,70$，其数位统计依次为 $4,4,2$，乙只能选 $70$。
+
+\sol{T8} 因 $x+x^{-1}=3$，令 $S_j=x^j+x^{-j}$，则 $S_0=2,S_1=3,S_{j+1}=3S_j-S_{j-1}$。所求包括 $j=1,3,\ldots,15$。迭代得精确和 $2178310$，余 $1311$。
+
+\sol{T9} 手上至少两张时，至多一张立即输。记总和余数 $X=N(N+1)\bmod34$。如果 $X$ 不在 $1,\ldots,N$，甲可一直安全出牌，在最后一次出牌后累计和为总和减去乙的末牌，故仍安全。若乙有牌 $X$，剩至少三张时可安全留它。乙余 $X,Y$ 两张、甲余 $Z$ 一张时，乙打 $Y$ 后累计和模 $34$ 为 $-Z\ne0$，所以仍能留住 $X$，让甲末次出牌触发失败。$X$ 存在恰对应 $N=8,10,13,14$，故甲赢 $10$ 局。
+
+\sol{T10} 取 $B=(-7,0),C=(7,0),A=(-2,12),M=(0,0)$，于是 $H=(-2,15/4)$，外心 $O=(0,33/8)$。弦的中垂线过 $O$ 且平行于 $HM$，在 $x=-2$ 处得 $A'=(-2,63/8)$。设 $J$ 是弦中点，也是 $O$ 在弦直线上的垂足。$A'X^2=R^2+|A'J|^2-|OJ|^2$。沿单位向量 $(-8,15)/17$ 投影，$O$ 的分量为 $495/136$，$A'$ 的分量为 $1073/136$。又 $R^2=49+(33/8)^2$，代入得 $7361/64$，编码 $736164$。
+
+\end{document}
+% === US-CCAMB-DIV1-LIGHTNING-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\four}[4]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\s{#1}{}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 圣迭戈 CCA Math Bonanza 数学竞赛}\par\medskip
+{\large 第 I 组 · 闪电轮}\par\medskip
+{\small 2026-04-11\quad 20 题位}
+\end{center}
+\href{https://ccamb.org/archive}{主办方档案}\quad \href{https://drive.google.com/file/d/1NikAAxSlVAFH8tbCzBiBuxTkkDrtpYzA/view}{官方题面}\quad \href{https://drive.google.com/file/d/11sdnK4dgi1rWhVw1Af_ec2bReNfI1Fvr/view}{官方题解}
+
+
+
+\section*{题面}
+
+限时 40 分钟。题号沿用官方原卷。
+
+前四组每题分别为 10、12、14 和 16 分。第五组为估算及计时题，题中保留原印规则和现场数据说明。
+
+\subsection*{第 1 组}
+
+\q{L1.1} 在同心圆中，半径分别为 $4,5$。小圆在 $A$ 处、大圆在 $B$ 处的切线交于 $C$，圆心 $O$ 与 $C$ 连线两侧分别是 $A,B$，且 $AC=12$。若四边形 $AOBC$ 面积为 $a+b\sqrt c/2$（$c$ 无平方因子），求 $10000a+100b+c$。
+
+\q{L1.2} 如果不存在非负整数 $n$ 使 $n!$ 末尾恰有 $z$ 个零，则称 $z$ 不可达。求最小的 $z\ge0$ 使 $z,z+1$ 均不可达。
+
+\q{L1.3} 四个开关均关闭，计数器初值为 $0$。每步翻动恰一个开关，并将计数器加 $1$ 后模 $4$。求可出现的（开关状态，计数器读数）对数。
+
+\q{L1.4} 设 $\sum_{i=0}^{1012}\binom{2026}{2i}/(1013-2i)=m/n$ 为最简正分数。求 $100m+n$。
+
+\subsection*{第 2 组}
+
+\q{L2.1} 设 $(a_0,a_1,a_2,a_3)=(2,0,2,6)$，求 $\sum_{i=1}^{20}\sum_{j=1}^{26}a_{(i+j)\bmod4}$。
+
+\q{L2.2} 把 $\{1,\ldots,9\}$ 分为三个非空无标号子集，要求每组极差不超过 $4$。求分法数。
+
+\q{L2.3} 圆柱容器底面直径 $14$、高 $34$，直立水深 $21$。逐渐倾斜至水刚要溢出，若最小倾角的正切为 $m/n$（最简），求 $100m+n$。
+
+\q{L2.4} 从 $n=2^a3^b5^c$（$0\le a,b,c\le20267$）的集合均匀选 $n$。把 $n$ 的正约数按递增顺序拼为一个十进制整数。若能被 $9$ 整除的概率为最简 $m/n_0$，求 $100m+n_0$。
+
+\subsection*{第 3 组}
+
+\q{L3.1} $AB=3,AC=5,\angle BAC=120^\circ$，其内角平分线再交外接圆于 $P$。把 $P$ 置于坐标原点。按官方解答的坐标约定，$BC$ 水平且在 $P$ 的上方。求经过 $B,C$、顶点为 $P$ 的函数抛物线 $y=kx^2$ 的系数，以最简 $a\sqrt b/c$ 表示并求 $10000a+100b+c$。
+
+\q{L3.2} 独立均匀在圆周选 $67$ 个标号点，按编号首尾相接形成闭合折线。求内部交叉至多一次的概率，并写成 $m/n!$，其中 $m,n$ 为正整数且 $m$ 不整除 $n$。
+
+\q{L3.3} $AB=4$，线段 $AB$ 上有 $AM_0=1$。以 $A$ 为中心作正七边形，顶点依次为 $M_0,\ldots,M_6$。若 $BM_1 BM_2 BM_3=\sqrt m$，求 $\sigma(\sigma(6m+1))$，其中 $\sigma$ 为正约数之和。
+
+\q{L3.4} 求 $\sum_{n=1}^{2026}(n^3+1)/\gcd(n^3+1,n^2+1)$ 除以 $100$ 的余数。
+
+\subsection*{第 4 组}
+
+\q{L4.1} 求最小三位正整数 $n$，满足 $n^{14}\equiv3\pmod{13}$、$n^3\equiv5\pmod{11}$、$n^4\equiv4\pmod7$。
+
+\q{L4.2} 单位圆盘 $C_1$、半径 $2$ 的圆盘 $C_2$ 同心。在 $C_2$ 内独立均匀选三个点，各作半径 $1$ 圆盘 $D_i$。若 $C_1\cap\bigcup_i D_i$ 的期望面积为最简倍数 $(m/n)\pi$，求 $100m+n$。
+
+\q{L4.3} 将 $\sum_{i=-675}^{675}1/((2025-3i)!(2025+3i)!)$ 化为最简分数 $m/n$，求 $v_2(n)$。
+
+\q{L4.4} $\angle BAC=60^\circ,BC=100$。$M$ 是 $BC$ 中点，$E,F$ 分别是从 $B,C$ 向 $AC,AB$ 所作高的垂足。$ME,MF$ 交过 $A$ 的 $BC$ 平行线于 $X,Y$。已知 $MX\cdot MY=4026$，若 $\triangle MXY$ 的周长为最简分数 $m/n$，求 $100m+n$。
+
+\subsection*{第 5 组}
+
+\q{L5.1} 估算 $2^{421}$ 的前四位。若提交值为 $X$、真值为 $Y$，得分为 $\operatorname{round}(20\min(X/Y,Y/X)^4)$。
+
+\q{L5.2} 按顺序写 $0$ 至 $99$，切成若干相邻区块。进制为 $b\ge2$ 的区块恰有 $b$ 项，将末项加 $1$ 时至少两位需改变。若合法写法数为 $K$，求 $\lfloor10\log K\rfloor$（自然对数）。答案偏差 $d$ 时得 $\lfloor20e^{-0.04d}\rfloor$ 分。
+
+\q{L5.3} 独立掷三颗和五颗公平八面骰，每颗标 $1$ 至 $8$。令 $p$ 为三骰之和大于五骰之和的概率，估算 $\lfloor1000\log_2 p\rfloor$。题面印的评分为 $\lfloor20\cdot0.996^{A-C}\rfloor$，其中 $A$ 是提交值、$C$ 是真值。
+
+\q{L5.4} 这是现场计时题。所有队伍提交此组时的平均剩余时间为 $t$ 秒，本队提交时剩 $x$ 秒。$x=0$ 得零分，$x>0$ 时得 $\operatorname{round}\bigl(20\min(x/(t+30),((t+30)/x)^2)\bigr)$ 分。
+
+\clearpage\section*{参考解答}
+
+\subsection*{第 1 组}
+
+\sol{L1.1} $OC^2=4^2+12^2=160$，故 $BC=\sqrt{160-25}=3\sqrt{15}$。两直角三角形的面积相加是 $24+15\sqrt{15}/2$，编码 $241515$。
+
+\sol{L1.2} 末尾零数为 $\sum_{i\ge1}\lfloor n/5^i\rfloor$，相邻 $n$ 的跳跃等于 $v_5(n)$。在 $125$ 以前跳跃至多 $2$，每次最多漏一值；$124!$ 到 $125!$ 跳过 $29,30$（零数从 $28$ 变为 $31$），所以答案为 $29$。
+
+\sol{L1.3} 开着的开关数与步数同奇偶。每种开关状态可先各翻一次到达，再连续两次翻同一开关，改变计数器 $2$ 且保持开关状态。因此每种状态有恰两个读数，共 $2^4\cdot2=32$。
+
+\sol{L1.4} 将 $i$ 与 $1013-i$ 配对，$i=1,\ldots,1012$ 的分子互等、分母互反，抵消。只剩 $i=0$ 的 $1/1013$，编码 $1113$。
+
+\subsection*{第 2 组}
+
+\sol{L2.1} 固定 $j$，每种余数出现 $5$ 次，内外求和可交换。总和 $26\cdot5(2+0+2+6)=1300$。
+
+\sol{L2.2} 把组按最小元素递增标成 $A,B,C$。从 $1$ 到 $9$ 依次分配，每项可加入已有组（若与组最小值之差至多 $4$），也可开一个尚未使用的组。令 $D(j,M)$ 统计已放完 $1,\ldots,j$ 且有序最小值表为 $M$ 的分法。初值 $D(0,())=1$；对每个合格旧组把 $D(j,M)$ 加到 $D(j+1,M)$，若组数未满则把它也加到 $D(j+1,M\mathbin{\Vert}(j+1))$。求第九层三组状态之和得 $94$，每种无标号分割恰有一路。
+
+\sol{L2.3} 在底面坐标内，水深是仿射函数，圆面中心对称，所以平均水深等于中心的 $21$。顶面低侧边缘恰触水面时，从底面中心到边缘的横向距离为 $7$，高差为 $13$，故 $\tan\theta=13/7$，编码 $1307$。此时最低水深仍为 $8$，故途中底部始终浸没。
+
+\sol{L2.4} 拼接与约数和同余模 $9$。$3$ 的幂和模 $9$ 是 $1$ 或 $4$，为单位。$2,5$ 的幂和随指数模 $6$ 循环，分别为 $(1,3,7,6,4,0)$、$(1,6,4,3,7,0)$。$20268$ 被 $6$ 整除，指数均匀。两个和之一为 $0$ 有 $11$ 种余数组合；两者都是非零的 $3$ 的倍数有 $4$ 种。概率为 $15/36=5/12$，编码 $512$。
+
+\subsection*{第 3 组}
+
+\sol{L3.1} 余弦定理给 $BC=7$，又 $PB=PC$ 且 $\angle BPC=60^\circ$，故 $\triangle PBC$ 等边。$B,C$ 横坐标为 $\pm7/2$，纵坐标为 $7\sqrt3/2$，故 $k=2\sqrt3/7$，编码 $20307$。公开原卷只规定 $P=(0,0)$，若把 $BC$ 置于 $P$ 下方也成立，却得到相反的系数，因此未补坐标方向时不能唯一推出官方编码。
+
+\sol{L3.2} 将圆周顺序固定。若有一条非边界弦，只要删掉这条边，路径必须在圆周两侧之间跨越才能覆盖所有点，所以它至少与另一条弦相交。故零交叉只能沿边界。恰一交叉时恰有两条非边界弦，删掉它们后，剩下的是从边界循环删掉一对不相邻边得到的两条路径，端点的唯一交叉配对重建一个循环。无向方式为 $1+\binom{67}{2}-67$，每种有 $2\cdot67$ 种标号循环。概率为 $(67^2\cdot64+134)/67!=1/64!$，故官方预期编码 $164$。但 $1$ 必定整除 $64$，故原题的附加条件实际排除了预期表示。若严格依该条件，$n\ge65$ 时 $m=n!/64!$，$n=65$ 时仍不合，$n\ge66$ 全合，答案并不唯一。
+
+\sol{L3.3} 把 $A$ 置于复平面原点、$B=4$，$M_j=\zeta^j$，其中 $\zeta=e^{2\pi i/7}$。共轭因子成对，故 $m=\prod_{j=1}^6(4-\zeta^j)=(4^7-1)/3=5461$。有 $6m+1=32767=7\cdot31\cdot151$，其约数和是 $19\cdot2^{11}$，再取约数和得 $20(2^{12}-1)=81900$。
+
+\sol{L3.4} 欧几里得算法将分母化为 $\gcd(1-n,n^2+1)=\gcd(n-1,2)$。对偶数用 $n^3+1$，奇数用 $(n^3+1)/2$。模 $100$ 的项值周期整除 $200$。逐项取余，$1$ 至 $200$ 一个区块的和模 $100$ 为 $50$，$1$ 至 $26$ 的和余 $44$，十个完整区块的和为 $500$ 模 $100$ 等于零，所以答案为 $44$。
+
+\subsection*{第 4 组}
+
+\sol{L4.1} 模 $13$ 用费马小定理化为平方；三组可用余数分别是 $\{4,9\}$、$\{3\}$、$\{3,4\}$。模 $1001$ 组合得最小非负代表 $256,542,641,927$，取 $256$。
+
+\sol{L4.2} 对 $C_1$ 中的任一点 $z$，使某个 $D_i$ 覆盖它的圆心可取域是以 $z$ 为心的单位圆盘，完整落在 $C_2$ 内。每次覆盖概率 $1/4$，所以并集覆盖概率 $1-(3/4)^3=37/64$。将指标函数对 $C_1$ 积分得 $37\pi/64$，编码 $3764$。
+
+\sol{L4.3} 乘 $4050!$ 后，是所有下标为 $3$ 倍数的 $\binom{4050}{j}$ 之和。用三次单位根滤子，得 $(2^{4050}+2)/3$，因为 $(1+e^{\pm2\pi i/3})^{4050}=1$。该和的 $2$ 进指数为 $1$；而 $v_2(4050!)=\sum_{j\ge1}\lfloor4050/2^j\rfloor=4042$，故答案 $4041$。
+
+\sol{L4.4} 原题允许钝角三角形，故不能沿用官方题解的内切圆假定。取 $B=(-50,0),C=(50,0),A=(u,v)$，其中 $v>0$。令 $q=100/\sqrt3$、$P=4026$，角度条件等价于 $u^2+v^2-2500=qv$。投影求两垂足后，$X,Y$ 的横坐标是 $\big((u\mp50)^2-v^2\big)/(2(u\mp50))$，纵坐标都是 $v$，故 $MX\cdot MY=(10000/3)v/\lvert q-v\rvert$。取 $v=qP/(P+10000/3)$、$u=\sqrt{2500+qv-v^2}>50$，即给出满足原题条件的反例。记 $W=u^2-2500$，据两横坐标可得 $XY=50(1+v^2/W)$，两斜边之和为 $u(1+v^2/W)$，周长为 $(u+50)(1+3P/10000)\approx237.716$，与官方给出的 $120.78$ 不同。事实上 $v>q$ 的另一方程根超过 $50\sqrt3$，使 $u^2<0$。故题设只给上述构型及其镜像。$u^2=2500+q^2\cdot P(10000/3)/(P+10000/3)^2$ 是有理数，且约分后分子不是完全平方数，故周长无理，原题的分数编码不成立。约分与坐标复核见附录。
+
+\subsection*{第 5 组}
+
+\sol{L5.1} 整数快速幂给 $2^{421}=5415370\ldots$，因此 $Y=5415$。也可先算 $421\log_{10}2$，去掉整数部分后取 $10$ 的该次方，得 $5.415370\ldots$。
+
+\sol{L5.2} 前 $n$ 个数的最后一块若用 $b$ 进制，进位条件等价于 $b\mid n$。于是 $K(0)=1,\ K(n)=\sum_{b\mid n,\ b\ge2}K(n-b)$。整数递推得 $K(100)=1801410690453$，所以取整值为 $282$。
+
+\sol{L5.3} 令 $D_j(s)$ 为 $j$ 颗骰子的和等于 $s$ 的方式数。以 $D_0(0)=1$ 递推 $D_{j+1}(s)=\sum_{a=1}^8D_j(s-a)$。分子为 $\sum_{s>t}D_3(s)D_5(t)=1213471$，分母 $8^8=16777216$，取整得 $-3790$。原印评分式在 $A<C$ 时随负偏差增加而可超过宣称的满分 $20$，此处保留原印式并标记。
+
+\sol{L5.4} 此题由现场 $t,x$ 决定。官方题解记赛事平均剩余时间约为 $40$ 秒；练习时若给定 $t$，未取整的得分在 $x=t+30$ 取到 $20$。答案表中的 $40$ 是当届统计数。
+
+\section*{第 L4.4 题的坐标复算}
+\begin{verbatim}
+from fractions import Fraction as F
+from math import isqrt, sqrt
+p = 4026
+q2 = F(10000, 3)
+u2 = 2500 + q2 * p * q2 / (p + q2)**2
+assert isqrt(u2.numerator)**2 != u2.numerator
+print(u2, (sqrt(u2) + 50) * (1 + 3*p/10000))
+\end{verbatim}
+
+
+\end{document}
+% === US-CCAMB-DIV1-TIEBREAK-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\four}[4]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\s{#1}{}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 圣迭戈 CCA Math Bonanza 数学竞赛}\par\medskip
+{\large 第 I 组 · 加赛}\par\medskip
+{\small 2026-04-11\quad 4 题位}
+\end{center}
+\href{https://ccamb.org/archive}{主办方档案}\quad \href{https://drive.google.com/file/d/1VJpGbZ7D-mMmPUZhsiodPyQLWF2XmtHW/view}{官方题面}\quad \href{https://drive.google.com/file/d/11sdnK4dgi1rWhVw1Af_ec2bReNfI1Fvr/view}{官方题解}
+
+
+
+\section*{题面}
+
+限时 15 分钟。题号沿用官方原卷。
+
+\q{TB1} 令 $f(x)$ 是 $x$ 除以 $1000$ 的最小非负余数。按原卷求和指标 $i$，求 $\sum_{i=1}^{125}f(i^{100})$。
+
+\q{TB2} 一个十五位正整数有如下无序相邻数位对：$(0,3)$ 出现三次，$(0,7)$ 三次，$(0,8)$ 一次，$(3,7)$ 四次，$(7,8)$ 两次。求所有可能整数的最大公约数。
+
+\q{TB3} 设 $f(x)=2-x^2$，对 $2026/45$ 反复施用 $f$ 共 $2025$ 次，将结果写成既约分数 $m/n$，要求 $m>0$（$n$ 可为负）。求 $m$ 的末三位。
+
+\q{TB4} 等边三角形 $ABC$ 边长 $8\sqrt3$。取 $E\in AB,D\in AC$ 且 $BE=AD=3$，令 $CE$ 与 $BD$ 交于 $F$。若 $O$ 是 $\triangle BFC$ 外心，求 $EO^2$。
+
+\clearpage\section*{参考解答}
+
+\sol{TB1} 验模 $8,125$。$i$ 的奇偶性给模 $8$ 的值分别为 $1,0$；是否被 $5$ 整除给模 $125$ 的值分别为 $0,1$。由中国剩余定理，奇且非 $5$ 倍数、奇且为 $5$ 倍数、偶且非 $5$ 倍数、偶且为 $5$ 倍数时余数依次为 $1,625,376,0$。数目依次为 $50,13,50,12$，总和 $26975$。题面求和项印成 $x$，此处按官方题解用 $i$。
+
+\sol{TB2} 将数位视为游走顶点，邻位视为边。已知十三条边在 $0,3,7,8$ 的度数均为奇数。补一条边后最多两个奇度顶点，所以必须在这四个点中连接两点；唯一未给次数的边是 $(3,8)$。于是端点为 $7,0$（首位非零）。从各度数得 $0,3,7,8$ 分别出现 $4,4,5,2$ 次，数位和 $63$，故总能被 $90$ 整除。$703870373730780$ 和 $703870373730870$ 皆符合，相差 $90$，故最大公约数为 $90$。
+
+\sol{TB3} 置 $v=45$，初值 $v+v^{-1}$。迭代一次得 $-(v^2+v^{-2})$，其后每步把正的绝对值所对应指数翻倍，且值仍为负。因此正分子为 $m=45^{2^{2026}}+1$，分母为负，二者互素。模 $125$ 有 $m\equiv1$，模 $8$ 有 $m\equiv2$，故末三位为 $626$。官方题解将迭代式的符号写反，正分子结果仍相同。
+
+\sol{TB4} $\triangle BAD\cong\triangle CBE$，所以 $\angle ABD=\angle ECB$。这给 $\angle FBC+\angle FCB=60^\circ$，从而 $\angle BFC=120^\circ$，外接圆半径 $8$。$F$ 位于 $BC$ 的小弧上，故 $O$ 与 $A$ 分处 $BC$ 两侧，而 $\angle OBC=30^\circ$，于是 $OB\perp BE$。得 $EO^2=8^2+3^2=73$。
+
+\end{document}
+% === US-CCAMB-DIV2-INDIVIDUAL-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\four}[4]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\s{#1}{}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 圣迭戈 CCA Math Bonanza 数学竞赛}\par\medskip
+{\large 第 II 组 · 个人赛}\par\medskip
+{\small 2026-04-11\quad 15 题位}
+\end{center}
+\href{https://ccamb.org/archive}{主办方档案}\quad \href{https://drive.google.com/file/d/1qA05iZvhBpz402q2oVfhBk4XPet7dhyX/view}{官方题面}\quad \href{https://drive.google.com/file/d/146gDJo0nXQKz73DnYhOez7hZ4pNjmJvZ/view}{官方题解}
+
+
+
+\section*{题面}
+
+限时 75 分钟。题号沿用官方原卷。
+
+\q{I1} 计算 $\dfrac{2^6-0^2-2^0+6^2}{2-0-2+6-(6/2+0^2)}$。
+
+\q{I2} 甲从 $1$ 开始逐次加 $6$；乙从某整数开始逐次减 $7$。两人的第 $12$ 项相同，求乙的首项。
+
+\q{I3} 求恰有 $12$ 个偶约数的最小正整数。
+
+\q{I4} 两个全等正方形边长均为 $\sqrt6$，对应边平行，各有一条对角线与另一正方形的一条对角线共线。若重叠面积等于两个正方形内恰属于其中一个的面积之和，求重叠面积。
+
+\q{I5} 求数位和为 $20$ 的最小回文数，要求它含有长度大于 $1$ 的连续回文段，删掉该段后留下的数位串不再回文。
+
+\q{I6} 若干整数评分均在 $1$ 至 $10$。平均数的最简十进制表示恰有两位小数，中位数不是整数，且众数唯一。求评分数的最小值。
+
+\q{I7} 直角三角形 $ABC$ 在 $C$ 处直角，$AC=3,BC=4$。以 $AB$ 为一边向 $C$ 一侧作矩形 $ABEF$，覆盖三角形一半的面积。矩形未覆盖于三角形的部分面积若为 $a-b\sqrt c$（$c$ 无平方因子），求 $10000a+100b+c$。
+
+\q{I8} 求最小正整数 $n$，使 $n=7\tau(n)$，其中 $\tau(n)$ 为正约数数目。
+
+\q{I9} 在 $-20\le x,y\le20$ 的整点中，$2x+7y<0$ 与 $3x+10y>0$ 有唯一公共解。求 $x+y$。
+
+\q{I10} 红、绿、蓝三种木棒各两根，同色等长，每根长度是 $1$ 至 $30$ 的整数。把六根棒每两根异色首尾相接作为一边，能拼得多少种三边长均为质数的互不全等三角形？
+
+\q{I11} 两个同心正方形对应边平行，小正方形边长为 $1$。在大正方形周界均匀选 $X$，连结 $X$ 与中心，交小正方形周界于 $Y$。若 $XY\ge4$ 的概率为 $2/3$，大边长写为 $1+a\sqrt c/b$（$a,b$ 互素，$c$ 无平方因子），求 $10000a+100b+c$。
+
+\q{I12} $AC=5,BC=9$，过 $A,B$ 的圆分别再交线段 $AC,BC$ 于 $D,E$。已知 $\angle CDE=\angle EAB$ 且 $BD=6$。把 $BE=m/n$ 化到最简，求 $100m+n$。
+
+\q{I13} 斐波那契数列满足 $F_1=F_2=1$，其后每项是前两项之和。求 $\gcd(304,F_n)$ 所有可能值的和。
+
+\q{I14} 取整数 $0\le a\le b\le c\le d<100$。把 $a,b,c,d,a+100,b+100,c+100,d+100$ 看作保留重数的数列。若任意半开区间 $[x,x+50)$ 至多含两项，求四元组数。
+
+\q{I15} 设 $f_0(x)=x^3-14x^2-39x+52$，$f_k$ 是以 $f_{k-1}$ 的三个非首项系数为根的首一三次多项式。求 $f_{2026}$ 的任意一个根。
+
+\clearpage\section*{参考解答}
+
+\sol{I1} 分子为 $99$，分母为 $3$，值为 $33$。
+
+\sol{I2} 乙首项为 $1+11\cdot6+11\cdot7=144$。
+
+\sol{I3} 偶约数数目为 $\tau(N/2)$。约数数目为 $12$ 的最小整数，可按指数型 $(11),(5,1),(3,2),(2,1,1)$ 分别试最小质数，得到最小值 $\min(2048,96,72,60)=60$，故 $N=120$。
+
+\sol{I4} 设重叠面积为 $A$，则恰属一个正方形的面积之和为 $12-2A$。故 $A=4$。
+
+\sol{I5} 删掉位于全串正中央的回文段会保留回文；删相邻相同数字的一对时，长度不超过四的回文也仍回文。五位串写成 $abcba$，检查长度 $2,3,4$ 的连续回文段可知，破坏回文只可能删左段或右段 $aba$，且必须 $c=a,b\ne a$。于是 $3a+2b=20$，最小正首位为 $a=2$，给 $b=7$；删左段 $272$ 后剩 $72$。所求 $27272$。
+
+\sol{I6} 奇数项的中位数为原来的整数，两项的均值至多一位小数，故至少四项。取 $2,5,6,6$，均值 $4.75$、中位数 $5.5$，众数 $6$，所以最少四项。
+
+\sol{I7} 三角形面积为 $6$，上方剩余的小三角形与原三角形相似，高之比为 $1/\sqrt2$。矩形面积 $12(1-1/\sqrt2)$，扣去三角形内的 $3$，得 $9-6\sqrt2$，编码 $90602$。
+
+\sol{I8} $n=7k$。对 $1\le k\le8$，$\tau(7k)$ 依次为 $2,4,4,6,4,8,3,8$，首次与 $k$ 相等在 $k=8$，故 $56$。
+
+\sol{I9} 需有 $-10y/3<x<-7y/2$，所以 $y<0$。令 $k=-y$，有 $10k/3<x<7k/2$ 且 $x\le20$，故 $k\le5$。$k=1,2,3,4$ 无整解，$k=5$ 得 $x=17$，答案 $12$。
+
+\sol{I10} 设棒长为 $a,b,c$。每色共出现两次，三边必为 $a+b,a+c,b+c$。周长为偶数，三条质数边不可能都是奇数，故某边为 $2$。对应两根棒长均为 $1$，另两边相等，取任意不超过 $31$ 的质数即可，共 $11$ 种。
+
+\sol{I11} 在一条边的半边上按离中点的距离排序，$XY$ 单调递增。阈值位置离中点为半边长度的 $1/3$，故相应射线的斜向长度是法向长度的 $\sqrt{10}/3$ 倍。设大边长 $s$，有 $4=(s-1)\sqrt{10}/6$，所以 $s=1+12\sqrt{10}/5$，编码 $121005$。
+
+\sol{I12} 设 $CD=x,CE=y$，点幂给 $5x=9y$。由共圆和已知等角，$DE$ 平分 $\angle BDC$，故 $BE=BD\cdot CE/CD=6\cdot5/9=10/3$，编码 $1003$。
+
+\sol{I13} 以 $(F_0,F_1)=(0,1)$ 同时在模 $304$ 下递推，直到状态回到 $(0,1)$。递推可逆，故周期涵盖所有状态。依次更新 $(a,b)\gets(b,(a+b)\bmod304)$，每步收集 $\gcd(304,a)$，得到 $\{1,2,8,16,152,304\}$，总和 $483$。
+
+\sol{I14} 任三个相邻数的头尾差均至少为 $50$。因此 $c-a\ge50$ 且 $a+100-c\ge50$，故 $c=a+50$；同理 $d=b+50$。反过来这两式保证所有相隔两位的差恰为 $50$。所以只需选 $0\le a\le b<50$，共有 $\binom{51}{2}=1275$。
+
+\sol{I15} 若 $f_k(1)=0$，则其三个非首项系数之和为 $-1$，因而由韦达定理，$f_{k+1}$ 的二次项系数为 $1$。这使 $f_{k+2}(1)=0$。由于 $f_0(1)=0$，得所求根为 $1$。
+
+\end{document}
+% === US-CCAMB-DIV2-TEAM-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\four}[4]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\s{#1}{}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 圣迭戈 CCA Math Bonanza 数学竞赛}\par\medskip
+{\large 第 II 组 · 团体赛}\par\medskip
+{\small 2026-04-11\quad 10 题位}
+\end{center}
+\href{https://ccamb.org/archive}{主办方档案}\quad \href{https://drive.google.com/file/d/1KJvwnNMCnz0jnJKhqRR6mttj8StRN2P_/view}{官方题面}\quad \href{https://drive.google.com/file/d/146gDJo0nXQKz73DnYhOez7hZ4pNjmJvZ/view}{官方题解}
+
+
+
+\section*{题面}
+
+限时 40 分钟。题号沿用官方原卷。
+
+\q{T1} 计算 $\dfrac{(2^0+2+6)(2+0+2^6)}{2+0^2+6+2^0+2\cdot6+2\cdot0\cdot2+6}$。
+
+\q{T2} 五人甲、乙、丙、丁、戊随机坐成一排。乙不与甲、丙任何一人相邻的概率化为最简分数 $m/n$，求 $100m+n$。
+
+\q{T3} 在等腰三角形 $ABC$ 中，$AB=AC$，$M$ 为 $BC$ 中点，$X\in AB,Y\in AC$，且 $AY=CY=XY,\angle BAC=67^\circ$。取使各所求角有定义的构型，求 $2\angle BXM-\angle CYM$。
+
+\q{T4} 两个正整数恰有六个公共正约数，而它们乘积恰有 $21$ 个正约数。求两数之和的最小值。
+
+\q{T5} 第 $n$ 行排列 $1,\ldots,n$：先按最大素因子从大到小分组，每组内递增，$1$ 最后。逐行连接后，求第 $2026$ 项。
+
+\q{T6} 等长两臂的 L 形共有 $4053$ 个单位方格。给每格指定红、蓝、绿之一，使用任意长的 $1\times k$ 对应颜色直条覆盖，同色的两条不得共边。令 $N$ 为不能实现的方格配色数，求 $N$ 的质因子之和（计重数）。
+
+\q{T7} 四人甲、乙、丙、丁以不同恒定速度直线行走，初始按此顺序等距排列，丁在最前。甲在第 $288$ 秒追上丁、第 $576$ 秒追上丙；乙在第 $96$ 秒追上丁。设丙、丁相遇时刻为 $x$，乙、丙相遇时刻为 $y$，求 $x+y$。
+
+\q{T8} 边长为 $2$ 的正方形 $ABCD$ 内有以 $A$ 为圆心的四分之一圆弧和以 $AB$ 为直径的半圆。在 $AD$ 上再取一个直径，向内作半圆，与前一半圆外切、与四分之一圆内切。按官方解图，轴平行小正方形位于两个半圆所夹的角部，两条相邻边分别与两半圆相切，对角顶点落在四分之一圆上。求小正方形边长，并按 $s=(\sqrt a-b)/c$、$a$ 无平方因子给出 $10000a+100b+c$。
+
+\q{T9} 某人选 $1\le n<200$，把 $n$ 的不同质因子集合告诉甲，把 $n$ 的非零数位乘积的正约数个数告诉乙。两人依次说：甲不知道 $n$，但能确定有至少八个约数；乙还不知道，但候选恰有四个；甲已确定；乙也已确定。求 $n$。
+
+\q{T10} 甲、乙各有标了 $1$ 至 $N$ 的 $N$ 张牌。甲先，双方交替各打出自己尚未使用的一张。所出牌的累计和首次成为 $34$ 的倍数时，最后出牌者输；若全出完未触发，甲胜。双方最优时，在 $N=1,\ldots,14$ 中，有几个 $N$ 使甲赢？
+
+\clearpage\section*{参考解答}
+
+\sol{T1} 直接化简为 $9\cdot66/27=22$。
+
+\sol{T2} 乙坐边上的概率是 $2/5$，此时唯一邻座取丁、戊的概率为 $1/2$；坐内部的概率是 $3/5$，两个邻座恰为丁、戊的概率为 $1/6$。总概率 $3/10$，编码 $310$。
+
+\sol{T3} 中位线 $YM$ 平行于 $AB$，故 $YM=AY=XY$ 且 $\angle CYM=67^\circ$。$\triangle AXY$ 有两底角各 $67^\circ$，故 $\angle XYA=46^\circ$。结合 $YM\parallel AB$ 得 $\angle XYM=67^\circ$，于是 $\angle YXM=56.5^\circ$，从 $180^\circ$ 扣去 $\angle AXY$ 和 $\angle YXM$，得 $\angle BXM=56.5^\circ$，所求为 $46^\circ$。
+
+\sol{T4} 乘积的指数型只能为 $(20)$ 或 $(6,2)$。第一型需两数的较小指数为 $5$，和至少 $2^5+2^{15}>60$。第二型设乘积 $p^6q^2$、最大公约数 $p^u q^v$，则 $u\le3,v\le1,(u+1)(v+1)=6$，所以 $u=2,v=1$。除掉公共因数后，两个互素商的乘积是 $p^2$，故原数之和为 $p^2q(1+p^2)$，最小由 $p=2,q=3$ 达到，是 $60$。
+
+\sol{T5} 前 $63$ 行恰有 $2016$ 项，故取第 $64$ 行第十项。前十项依次 $61,59,53,47,43,41,37,31,62,29$，答案 $29$。
+
+\sol{T6} 在同色连通块内，若有两条砖就会有同色共边，故每块必须恰由一条直砖覆盖。唯一可能不能直铺的块含拐角与它的两侧邻格；当且仅当这三格同色。余格任意，$N=3^{4051}$，所求 $12153$。
+
+\sol{T7} 相邻初距取 $1$，丁的速度取为相对基准 $0$。甲为 $3/288=1/96$，丙为 $1/96-2/576=1/144$，乙为 $2/96=1/48$。故 $x=144$，$y=1/(1/48-1/144)=72$，相加为 $216$。
+
+\sol{T8} 取 $B=(0,0),A=(0,2),D=(2,2)$。第二半圆半径 $r$ 满足 $1+(2-r)^2=(1+r)^2$，故 $r=2/3$。相切的两边为 $x=2/3$、$y=1$；圆弧上的顶点为 $(2/3+s,1-s)$。代入 $x^2+(y-2)^2=4$ 得 $18s^2+30s-23=0$，正根为 $(\sqrt{71}-5)/6$，编码 $710506$。原题把根号位置和无平方因子条件写得不一致，此处采用答案表的标准形式。
+
+\sol{T9} 甲的第一句话意味着质因数集合至少有三个元素，否则同组的无平方因子数只有至多四个约数；四个不同素数乘积至少 $210$。筛选各组三素数根基的 $n<200$，每组须有至少两项，保留根基 $30,42,66,78,70$ 五组。乙允许的数位统计值只有 $2,4$，对应候选各四个。再按根基筛掉组内仍不唯一者，余 $42,132,70$，其数位统计依次为 $4,4,2$，乙只能选 $70$。
+
+\sol{T10} 手上至少两张时，至多一张立即输。记总和余数 $X=N(N+1)\bmod34$。如果 $X$ 不在 $1,\ldots,N$，甲可一直安全出牌，在最后一次出牌后累计和为总和减去乙的末牌，故仍安全。若乙有牌 $X$，剩至少三张时可安全留它。乙余 $X,Y$ 两张、甲余 $Z$ 一张时，乙打 $Y$ 后累计和模 $34$ 为 $-Z\ne0$，所以仍能留住 $X$，让甲末次出牌触发失败。$X$ 存在恰对应 $N=8,10,13,14$，故甲赢 $10$ 局。
+
+\end{document}
+% === US-CCAMB-DIV2-LIGHTNING-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\four}[4]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\s{#1}{}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 圣迭戈 CCA Math Bonanza 数学竞赛}\par\medskip
+{\large 第 II 组 · 闪电轮}\par\medskip
+{\small 2026-04-11\quad 20 题位}
+\end{center}
+\href{https://ccamb.org/archive}{主办方档案}\quad \href{https://drive.google.com/file/d/1klJHa41ocklNd68kgRRv8nNk50ImT6BA/view}{官方题面}\quad \href{https://drive.google.com/file/d/146gDJo0nXQKz73DnYhOez7hZ4pNjmJvZ/view}{官方题解}
+
+
+
+\section*{题面}
+
+限时 40 分钟。题号沿用官方原卷。
+
+前四组每题分别为 10、12、14 和 16 分。第五组为估算及计时题，题中保留原印规则和现场数据说明。
+
+\subsection*{第 1 组}
+
+\q{L1.1} 在一个 $4\times4$ 外框内，画完整的两条中线 $x=2,y=2$（原点在左下角）。再画短线 $x=1$（$2\le y\le4$）、$y=3$（$2\le x\le4$）、$y=1$（$0\le x\le2$）及 $x=3$（$0\le y\le2$）。四边都在这些线上的非正方形矩形有几个？
+
+\q{L1.2} 求三个数位的乘积为 $36$ 的全部三位回文数之和。
+
+\q{L1.3} 三角形 $ABC$ 中 $AB=58,AC=41,BC=67$。过 $B$ 作 $\angle BAC$ 外角平分线的平行线，交直线 $AC$ 于 $D$。求 $CD$。
+
+\q{L1.4} 在数字 $2,0,2,6,2,0,2,6$ 的每对相邻数字之间填 $+,-,\times,\div$ 中之一。不添括号，按通常优先级，求所有可取整数值中的第二大。
+
+\subsection*{第 2 组}
+
+\q{L2.1} 以下七行十八列，$1$ 是挡视线的暗格，$0$ 是亮格。摄像头只能放亮格，看清自身与上下左右沿直线、直到最近暗格前的所有亮格。求最少摄像头数。\par \begin{center}\ttfamily 000000000000000000\\011101111011101110\\000101001000101000\\011101001011101110\\010001001010001010\\011101111011101110\\000000000000000000\end{center}
+
+\q{L2.2} 求唯一一个三位十进制完全平方数，在十进制与五进制下均为回文。
+
+\q{L2.3} 一个面积为 $100\pi$ 的圆内有五个轴平行正方形。正中正方形边长 $6$ 并与圆同心；四个全等外方块按图作旋转对称的风车排列，其中上方方块的一条边沿中央方块的上边，右下顶点是中央方块的右上顶点；其余三个依次旋转 $90^\circ$。四块各有一个角落在圆周。求每块面积。
+
+\q{L2.4} 白板已有 $1,3,5,8$。每分钟再写一个正整数，所加数字按书写顺序构成等差数列。五分钟后全体极差加倍，且众数唯一。求此时总和；另按官方解答采用的条件求最小可取总和。
+
+\subsection*{第 3 组}
+
+\q{L3.1} 在同心圆中，半径分别为 $4,5$。小圆在 $A$ 处、大圆在 $B$ 处的切线交于 $C$，圆心 $O$ 与 $C$ 连线两侧分别是 $A,B$，且 $AC=12$。若四边形 $AOBC$ 面积为 $a+b\sqrt c/2$（$c$ 无平方因子），求 $10000a+100b+c$。
+
+\q{L3.2} 函数 $r$ 在正整数上满足 $r(ab)=r(a)+r(b)$，并且对每个素数 $p$ 有 $r(p)=r(p+1)+1$。求 $r(100)$。
+
+\q{L3.3} 把 $b$ 进制整数 $(4258)_b$ 改写成 $2b$ 进制后，数位和为 $67$。求 $b$。
+
+\q{L3.4} 甲、乙独立均匀地从 $\{1,\ldots,10\}$ 各选一个二元素子集。两人各自的正差相同而甲所选的和更大，其概率为最简分数 $m/n$。求 $100m+n$。
+
+\subsection*{第 4 组}
+
+\q{L4.1} 把 $\{1,\ldots,9\}$ 分为三个非空无标号子集，要求每组极差不超过 $4$。求分法数。
+
+\q{L4.2} 在 $x$ 轴上取 $A=(1,0),B=(-1,0)$，在上方作边长 $2$ 的正六边形 $H_1$。在它内取一边落在顶边上的最大正方形 $S_1$，再在 $S_1$ 内取一边落在底边上的最大正六边形 $H_2$。逐次重复。若公共点为 $(0,p)$，且 $p=a\sqrt b-c$（$b$ 无平方因子），求 $10000a+100b+c$。
+
+\q{L4.3} 求 $\sum_{n=1}^{2026}(n^3+1)/\gcd(n^3+1,n^2+1)$ 除以 $100$ 的余数。
+
+\q{L4.4} 正整数 $a,b\le50$。求使 $\operatorname{lcm}(a,b)^{\gcd(a,b)}$ 恰有 $36$ 个正约数的有序对数。
+
+\subsection*{第 5 组}
+
+\q{L5.1} 把循环串 $20262026\ldots$ 截成恰 $2026$ 位。插入加号将其分成 $n$ 个非空十进制整数，允许前导零。求使和严格小于 $20262026$ 的最小 $n$。若提交值为 $X$、真值为 $Y$，得 $\lfloor20e^{-\lvert X-Y\rvert}\rfloor$ 分。
+
+\q{L5.2} 求 $1\le n\le20260$ 中满足 $\prod_{d\mid n}d^{n/d}$ 是 $n$ 的整数次幂的数目。题面按相对偏差给分，若真值为 $A$、提交值为 $T$，得 $20\exp(-67.410014340069420911((A-T)/A)^2)$ 分。
+
+\q{L5.3} 估算 $2^{421}$ 的前四位。若提交值为 $X$、真值为 $Y$，得分为 $\operatorname{round}(20\min(X/Y,Y/X)^4)$。
+
+\q{L5.4} 这是现场计时题。所有队伍提交此组时的平均剩余时间为 $t$ 秒，本队提交时剩 $x$ 秒。$x=0$ 得零分，$x>0$ 时得 $\operatorname{round}\bigl(20\min(x/(t+30),((t+30)/x)^2)\bigr)$ 分。
+
+\clearpage\section*{参考解答}
+
+\subsection*{第 1 组}
+
+\sol{L1.1} 逐对选两个横坐标与两个纵坐标并验四条边是否画全。非正方形按尺寸和旋转合并，$1\times2$ 有 $8$ 个，$2\times3$ 有 $4$ 个，$2\times4$ 有 $4$ 个，合计 $16$。外框分成的四象限各给两个最小矩形，中线与其延长线上对应边界分别给四个跨象限矩形。
+
+\sol{L1.2} 写成 $\overline{aba}$，则 $a^2b=36$，可用的 $(a,b)$ 为 $(2,9),(3,4),(6,1)$，故为 $292+343+616=1251$。
+
+\sol{L1.3} 等角给 $AB=AD$，且 $D$ 与 $C$ 位于以 $A$ 为端点的同一射线上。也可将 $AC$ 放在正横轴，沿与内角平分线垂直的方向过 $B$ 作线，交点横坐标等于 $58$。故 $CD=58-41=17$。
+
+\sol{L1.4} 精确穷举 $4^7$ 种符号串，忽略除零。递推状态 $(S,t)$ 表示已结束的加减项之和、当前带符号的乘除项。遇 $+$ 或 $-$ 更新为 $(S+t,\pm d)$，遇 $\times,\div$ 更新为 $(S,td)$ 或 $(S,t/d)$。起点 $(0,2)$，计算末状态的 $S+t$，最大的三个不同整数为 $38,36,34$，第二大 $36$。例如 $2\cdot0+2\cdot6\cdot2-0+2\cdot6=36$。附录给出完整核算。
+
+\subsection*{第 2 组}
+
+\sol{L2.1} 十个摄像头的一种布置（行、列从 $1$ 起）为 $(5,16)$、$(3,1)$、$(3,10)$、$(3,18)$、$(5,5)$、$(5,14)$、$(3,7)$、$(3,8)$、$(1,1)$、$(7,1)$。下界由有限递归复核：未覆盖集合为 $U$、剩余预算为 $j$。取任意 $u\in U$，对每个能见 $u$ 的合法格 $c$ 递归检查 $(U\setminus V_c,j-1)$，其中 $V_c$ 是从 $c$ 可见的格。空集成功，非空而预算为零失败。附录按亮格最少可见候选优先搜索，验证预算 $9$ 无解，故最小为 $10$。
+
+\sol{L2.2} 平方根介于 $10$ 与 $31$。十进制回文只留下 $121,484,676$，五进制表示依次为 $(441)_5$、$(3414)_5$、$(10201)_5$，故答案 $676$。
+
+\sol{L2.3} 若边长为 $s\ge6$，上方方块最远的顶点为 $(3-s,3+s)$（若 $s<6$，最远点为 $(3,3+s)$，到圆心距离至多 $\sqrt{90}<10$）。所以 $(3-s)^2+(3+s)^2=100$，得 $s^2=41$。
+
+\sol{L2.4} 全体最小值仍为 $1$，最大值为 $15$。新增五项若非全等，可倒序后写为 $15-4d,15-3d,\ldots,15$，其中 $d=1,2,3$。其中 $d=1,2$ 时与原数全不重合，众数不唯一；$d=3$ 时只重复 $3$，得到总和 $62$。若公差允许为零，则五项都为 $15$ 也合法，总和 $92$。因此按通常允许零公差的定义，有 $62,92$ 两个总和。公开比赛卷没有“最小”二字，不能唯一确定；官方解答版补有最小条件，答案 $62$。
+
+\subsection*{第 3 组}
+
+\sol{L3.1} $OC^2=4^2+12^2=160$，故 $BC=\sqrt{160-25}=3\sqrt{15}$。两直角三角形的面积相加是 $24+15\sqrt{15}/2$，编码 $241515$。
+
+\sol{L3.2} $r(2)=r(3)+1=r(4)+2=2r(2)+2$，故 $r(2)=-2,r(3)=-3$。又 $r(5)=r(6)+1=-4$，所以 $r(100)=2r(2)+2r(5)=-12$。
+
+\sol{L3.3} 因 $b\ge9$，恒等式 $4b^3+2b^2+5b+8=b(2b)^2+(b+2)(2b)+(b+8)$ 中三个系数都在 $0$ 至 $2b-1$。于是 $3b+10=67$，得 $b=19$。
+
+\sol{L3.4} 固定差 $d$，有 $10-d$ 个子集且其元素和互异。从中选两个，和大者归甲即可。故有 $\sum_{d=1}^9\binom{10-d}{2}=\binom{10}{3}=120$ 个成功结果；总结果 $45^2$，概率 $8/135$，编码 $935$。
+
+\subsection*{第 4 组}
+
+\sol{L4.1} 把组按最小元素递增标成 $A,B,C$。从 $1$ 到 $9$ 依次分配，每项可加入已有组（若与组最小值之差至多 $4$），也可开一个尚未使用的组。令 $D(j,M)$ 统计已放完 $1,\ldots,j$ 且有序最小值表为 $M$ 的分法。初值 $D(0,())=1$；对每个合格旧组把 $D(j,M)$ 加到 $D(j+1,M)$，若组数未满则把它也加到 $D(j+1,M\mathbin{\Vert}(j+1))$。求第九层三组状态之和得 $94$，每种无标号分割恰有一路。
+
+\sol{L4.2} 一般边长为 $h$ 的水平正六边形顶边长 $h$，该顶边起向下高 $h$ 的区域能容纳边长 $h$ 的正方形，故最大正方形正是该尺寸。正方形内以底为边的下一正六边形最大宽 $2h'$，取 $h'=h/2$ 即可容纳。设当前六边形顶高 $t$，下一轮顶高为 $t-h+\sqrt3h/2=t-h(1-\sqrt3/2)$。从 $t_1=2\sqrt3$ 起求等比和，极限为 $2\sqrt3-4(1-\sqrt3/2)=4\sqrt3-4$，编码 $40304$。
+
+\sol{L4.3} 欧几里得算法将分母化为 $\gcd(1-n,n^2+1)=\gcd(n-1,2)$。对偶数用 $n^3+1$，奇数用 $(n^3+1)/2$。模 $100$ 的项值周期整除 $200$。逐项取余，$1$ 至 $200$ 一个区块的和模 $100$ 为 $50$，$1$ 至 $26$ 的和余 $44$，十个完整区块的和为 $500$ 模 $100$ 等于零，所以答案为 $44$。
+
+\sol{L4.4} 设 $g=\gcd(a,b),L=\operatorname{lcm}(a,b)$。若 $L=\prod_p p^{e_p}$，条件是 $\prod_p(ge_p+1)=36$。按 $1\le a\le b\le50$ 穷举，并按试除整数质因数得出七组 $(5,10),(5,15),(5,35),(28,45),(32,45),(35,36),(44,45)$。无相等组，故共有 $14$；完整有限循环见附录。
+
+\subsection*{第 5 组}
+
+\sol{L5.1} 对前 $j$ 位分 $k$ 段的最小和 $D(k,j)$ 作动态规划。递推 $D(k,j)=\min_i(D(k-1,i)+\operatorname{val}(s_{i+1}\cdots s_j))$，初值 $D(0,0)=0$，其他不可达为无穷。任何十位连续块即使首位为 $0$ 仍至少九位，故达标只需考虑末段最长九位。算得 $371$ 段无法达到阈值，$372$ 段的最小和为 $20122078$。少段若达标，继续切割至 $371$ 段仍达标，故最少是 $372$。官方给 $394$ 并用位数粗估，附录给出可执行复核。
+
+\sol{L5.2} 设 $n=\prod_i p_i^{e_i}$。计算 $v_{p_i}$ 得 $w_i=\sum_{d\mid n}(n/d)v_{p_i}(d)$。判定条件是各有理数 $w_i/e_i$ 全相等且为整数；$n=1$ 单独计入。按 $1$ 至 $20260$ 完整枚举得 $2297$，附录保留精确算法。
+
+\sol{L5.3} 整数快速幂给 $2^{421}=5415370\ldots$，因此 $Y=5415$。也可先算 $421\log_{10}2$，去掉整数部分后取 $10$ 的该次方，得 $5.415370\ldots$。
+
+\sol{L5.4} 此题由现场 $t,x$ 决定。官方题解记赛事平均剩余时间约为 $40$ 秒；练习时若给定 $t$，未取整的得分在 $x=t+30$ 取到 $20$。答案表中的 $40$ 是当届统计数。
+
+\section*{有限枚举的复算代码}
+\begin{verbatim}
+from fractions import Fraction
+from functools import lru_cache
+from itertools import product
+from math import gcd, lcm, prod
+
+# L1.4
+values = set()
+for ops in product("+-*/", repeat=7):
+    complete, term = Fraction(0), Fraction(2)
+    for op, d in zip(ops, (0, 2, 6, 2, 0, 2, 6)):
+        if op in "+-":
+            complete += term
+            term = Fraction(d if op == "+" else -d)
+        elif op == "*":
+            term *= d
+        elif d:
+            term /= d
+        else:
+            break
+    else:
+        if (complete + term).denominator == 1:
+            values.add(int(complete + term))
+assert sorted(values)[-3:] == [34, 36, 38]
+
+# L2.1
+grid = (
+    "000000000000000000", "011101111011101110",
+    "000101001000101000", "011101001011101110",
+    "010001001010001010", "011101111011101110",
+    "000000000000000000",
+)
+free = {(r, c) for r, row in enumerate(grid, 1)
+        for c, val in enumerate(row, 1) if val == "0"}
+points = sorted(free)
+index = {cell: i for i, cell in enumerate(points)}
+views = []
+for r, c in points:
+    visible = {(r, c)}
+    for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+        y, x = r + dr, c + dc
+        while (y, x) in free:
+            visible.add((y, x))
+            y, x = y + dr, x + dc
+    views.append(sum(1 << index[cell] for cell in visible))
+
+choices = [[v for v in views if v >> i & 1]
+           for i in range(len(points))]
+
+@lru_cache(None)
+def covers(mask, budget):
+    if not mask:
+        return True
+    if not budget:
+        return False
+    i = min((i for i in range(len(points)) if mask >> i & 1),
+            key=lambda i: len(choices[i]))
+    return any(covers(mask & ~v, budget - 1) for v in choices[i])
+
+full = (1 << len(points)) - 1
+assert not covers(full, 9)
+layout = [(5,16), (3,1), (3,10), (3,18), (5,5),
+          (5,14), (3,7), (3,8), (1,1), (7,1)]
+total = 0
+for cell in layout:
+    total |= views[index[cell]]
+assert total == full
+
+# L4.4 and L5.2
+def factor(n):
+    exponents = {}
+    p = 2
+    while p*p <= n:
+        while n % p == 0:
+            exponents[p] = exponents.get(p, 0) + 1
+            n //= p
+        p += 1
+    if n > 1:
+        exponents[n] = 1
+    return exponents
+
+pairs = [(a, b) for a in range(1, 51) for b in range(1, 51)
+         if prod(1 + gcd(a, b)*e for e in
+                 factor(lcm(a, b)).values()) == 36]
+assert len(pairs) == 14
+
+def ornate(n):
+    f = factor(n)
+    divisors = [(1, ())]
+    for p, e in f.items():
+        divisors = [(d*p**a, exponents+(a,))
+                    for d, exponents in divisors for a in range(e+1)]
+    ratios = {Fraction(sum((n//d)*a[i] for d, a in divisors), e)
+              for i, e in enumerate(f.values())}
+    return not ratios or (len(ratios) == 1 and
+                          next(iter(ratios)).denominator == 1)
+
+assert sum(ornate(n) for n in range(1, 20261)) == 2297
+
+# L5.1: cap all unqualified partial sums at the threshold.
+s = ("2026"*507)[:2026]
+size = len(s)
+limit = 20262026
+old = [0] + [limit]*size
+for pieces in range(1, 373):
+    new = [limit]*(size+1)
+    for end in range(pieces, min(size, 9*pieces)+1):
+        new[end] = min([limit] + [
+            old[start] + int(s[start:end])
+            for start in range(max(pieces-1, end-9), end)
+            if old[start] < limit
+        ])
+    if pieces == 371:
+        assert new[-1] == limit
+    old = new
+assert old[-1] == 20122078
+\end{verbatim}
+
+
+\end{document}
+% === US-CCAMB-DIV2-TIEBREAK-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\four}[4]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\s{#1}{}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 圣迭戈 CCA Math Bonanza 数学竞赛}\par\medskip
+{\large 第 II 组 · 加赛}\par\medskip
+{\small 2026-04-11\quad 4 题位}
+\end{center}
+\href{https://ccamb.org/archive}{主办方档案}\quad \href{https://drive.google.com/file/d/1-oMls_ZvjcVkHhSJc3OpZ59rrwKljq8G/view}{官方题面}\quad \href{https://drive.google.com/file/d/146gDJo0nXQKz73DnYhOez7hZ4pNjmJvZ/view}{官方题解}
+
+
+
+\section*{题面}
+
+限时 15 分钟。题号沿用官方原卷。
+
+\q{TB1} 从 $\{1,2,\ldots,12\}$ 任选子集，要求所选的 $3$ 的倍数比所选的 $4$ 的倍数多。求符合条件的子集数。
+
+\q{TB2} 数位只含 $6,7$ 且位数为 $12$ 或 $13$ 的正整数中，有多少能被 $66$ 整除？
+
+\q{TB3} 实数 $x,y$ 满足 $(x+y)^2+(x-y)^2=10$ 及 $(x+y)^4+(x-y)^4=96$。设 $x^2y^2=m/n$ 为最简正分数，求 $100m+n$。
+
+\q{TB4} 一头牛用长 $12$ 的绳栓在边长 $6$ 的等边三角形围栏一角。绳可沿围栏绕角，牛只能到围栏外。若它能到达的面积为 $a\pi+b\sqrt c$（$c$ 无平方因子），求 $10000a+100b+c$。
+
+\clearpage\section*{参考解答}
+
+\sol{TB1} 共有的 $12$ 抵消且可任选。只对三项 $\{3,6,9\}$ 和两项 $\{4,8\}$ 比较所选个数，合格方法数为 $3\cdot1+3\cdot3+1\cdot4=16$。余七项自由，得 $16\cdot2^7=2048$。
+
+\sol{TB2} 末位须 $6$。若两种奇偶位置分别有 $u,v$ 个 $7$，模 $11$ 的交错和为 $u-v$（十二位）或 $6+u-v$（十三位，首尾均为奇位）。模 $3$ 则需 $u+v\equiv0$。十二位：$u=v$，可取 $0,3$，共 $1+\binom63\binom53=201$。十三位：两边可放 $7$ 的位置各六个，须 $u-v=-6$ 或 $5$；只有 $(0,6)$ 也合模 $3$，给一种，故 $202$。
+
+\sol{TB3} 令 $u=(x+y)^2,v=(x-y)^2$。有 $u+v=10,uv=(100-96)/2=2$，故 $16x^2y^2=(u-v)^2=100-8=92$。所求编码 $2304$。
+
+\sol{TB4} 从系绳角直接到达的面积为半径 $12$、角度 $300^\circ$ 的扇形，面积 $120\pi$。可绕其余两角后各剩 $6$；沿对边看，每个补区由半径 $6$、圆心角 $120^\circ$ 的扇形给出。两扇形在对边外有交叠，交叠是半径 $6$ 的两个圆在对边外的半个透镜，面积 $2(6\pi)-9\sqrt3=12\pi-9\sqrt3$。补区并为 $24\pi-(12\pi-9\sqrt3)=12\pi+9\sqrt3$，合计 $132\pi+9\sqrt3$，编码 $1320903$。
+
+\end{document}

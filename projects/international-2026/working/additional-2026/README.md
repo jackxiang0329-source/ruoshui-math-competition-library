@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 15 日，本目录收录 **566 份赛卷、3,988 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 15 日，本目录收录 **574 份赛卷、4,086 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -893,3 +893,18 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [加拿大 Euclid 数学竞赛 · 十二年级卷](../collections/README.md#ca-cemc-euclid-2026) | 2026-03-31 至 04-01 | 10 | [官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026EuclidContest.html) · [官方题解](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026EuclidSolution.html) |
 | [加拿大 Fermat 数学竞赛 · 十一年级卷](../collections/README.md#ca-cemc-fermat-2026) | 2026-02-25 至 02-26 | 25 | [官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026FermatContest.html) · [官方题解](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026FermatSolution.html) |
 | [阿尔伯塔高中数学竞赛 · 2025–2026 赛季 · 第一轮](../collections/README.md#ca-ahsmc-part1-2025) | 2025-11-18 | 16 | [官方题面](https://drive.google.com/file/d/1YO6AYqo4ow1yzO3I5ZGlne-kqTp7q6rX/view) · [官方题解](https://drive.google.com/file/d/1mryjV6s1GkoE7_N9HxpE3RXnuKy6xUaF/view) |
+
+## 2026 年 11 月 15 日续录 · 圣迭戈 CCA Math Bonanza
+
+本批录入 2026 年 4 月 11 日第 12 届 CCA Math Bonanza 的 I、II 两组，各含 15 道个人赛题、10 道团体赛题、20 个闪电轮题位及 4 道加赛题，共 8 份赛卷、98 个原卷题位。两组共享题分别保留在各自题号下。闪电轮的两个现场计时题保留评分函数和当届统计。中文稿按原题条件重述，公开 PDF 与对应题解由主办方提供。[官方档案](https://ccamb.org/archive) · [逐卷质检](../../qa/batches-2026-11-15.md#batch-2026-11-15-ccamb)
+
+| 赛卷 | 比赛日期 | 题位 | 底本 |
+|---|---|---:|---|
+| [圣迭戈 CCA Math Bonanza 数学竞赛 · 第 I 组 · 个人赛](../collections/README.md#us-ccamb-div1-individual-2026) | 2026-04-11 | 15 | [官方题面](https://drive.google.com/file/d/1x-kfVEj1Q9rNp5XfFdBaIS64Bi01lNyf/view) · [官方题解](https://drive.google.com/file/d/11sdnK4dgi1rWhVw1Af_ec2bReNfI1Fvr/view) |
+| [圣迭戈 CCA Math Bonanza 数学竞赛 · 第 I 组 · 团体赛](../collections/README.md#us-ccamb-div1-team-2026) | 2026-04-11 | 10 | [官方题面](https://drive.google.com/file/d/1uBRMYRqP6SKO1yZ1tVM_0lXOI5SmHR9C/view) · [官方题解](https://drive.google.com/file/d/11sdnK4dgi1rWhVw1Af_ec2bReNfI1Fvr/view) |
+| [圣迭戈 CCA Math Bonanza 数学竞赛 · 第 I 组 · 闪电轮](../collections/README.md#us-ccamb-div1-lightning-2026) | 2026-04-11 | 20 | [官方题面](https://drive.google.com/file/d/1NikAAxSlVAFH8tbCzBiBuxTkkDrtpYzA/view) · [官方题解](https://drive.google.com/file/d/11sdnK4dgi1rWhVw1Af_ec2bReNfI1Fvr/view) |
+| [圣迭戈 CCA Math Bonanza 数学竞赛 · 第 I 组 · 加赛](../collections/README.md#us-ccamb-div1-tiebreak-2026) | 2026-04-11 | 4 | [官方题面](https://drive.google.com/file/d/1VJpGbZ7D-mMmPUZhsiodPyQLWF2XmtHW/view) · [官方题解](https://drive.google.com/file/d/11sdnK4dgi1rWhVw1Af_ec2bReNfI1Fvr/view) |
+| [圣迭戈 CCA Math Bonanza 数学竞赛 · 第 II 组 · 个人赛](../collections/README.md#us-ccamb-div2-individual-2026) | 2026-04-11 | 15 | [官方题面](https://drive.google.com/file/d/1qA05iZvhBpz402q2oVfhBk4XPet7dhyX/view) · [官方题解](https://drive.google.com/file/d/146gDJo0nXQKz73DnYhOez7hZ4pNjmJvZ/view) |
+| [圣迭戈 CCA Math Bonanza 数学竞赛 · 第 II 组 · 团体赛](../collections/README.md#us-ccamb-div2-team-2026) | 2026-04-11 | 10 | [官方题面](https://drive.google.com/file/d/1KJvwnNMCnz0jnJKhqRR6mttj8StRN2P_/view) · [官方题解](https://drive.google.com/file/d/146gDJo0nXQKz73DnYhOez7hZ4pNjmJvZ/view) |
+| [圣迭戈 CCA Math Bonanza 数学竞赛 · 第 II 组 · 闪电轮](../collections/README.md#us-ccamb-div2-lightning-2026) | 2026-04-11 | 20 | [官方题面](https://drive.google.com/file/d/1klJHa41ocklNd68kgRRv8nNk50ImT6BA/view) · [官方题解](https://drive.google.com/file/d/146gDJo0nXQKz73DnYhOez7hZ4pNjmJvZ/view) |
+| [圣迭戈 CCA Math Bonanza 数学竞赛 · 第 II 组 · 加赛](../collections/README.md#us-ccamb-div2-tiebreak-2026) | 2026-04-11 | 4 | [官方题面](https://drive.google.com/file/d/1-oMls_ZvjcVkHhSJc3OpZ59rrwKljq8G/view) · [官方题解](https://drive.google.com/file/d/146gDJo0nXQKz73DnYhOez7hZ4pNjmJvZ/view) |
