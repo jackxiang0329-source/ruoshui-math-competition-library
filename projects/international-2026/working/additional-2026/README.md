@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 16 日，本目录收录 **622 份赛卷、4,751 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
+截至 2026 年 11 月 16 日，本目录收录 **625 份赛卷、4,805 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -1067,3 +1067,14 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [越南庆和省高中数学竞赛](../collections/README.md#vn-khanhhoa-hsg-2026) | 2026-09-22–23 | 9 | [正式卷扫描](https://toanmath.com/toanmath-pdf/de-chon-hoc-sinh-gioi-tinh-toan-thpt-nam-2026-2027-so-gddt-khanh-hoa.pdf) |
 | [越南嘉莱省十二年级数学竞赛](../collections/README.md#vn-gialai-hsg12-2026) | 2026-10-06–07 | 6 | [正式卷扫描及参考解](https://toanmath.com/toanmath-pdf/de-chon-hoc-sinh-gioi-tinh-toan-12-nam-2026-2027-so-gddt-gia-lai.pdf) |
 | [越南顺化市高中数学竞赛（专业组）](../collections/README.md#vn-hue-hsg-chuyen-2026) | 2026-10-10 | 5 | [正式卷扫描及参考解](https://toanmath.com/toanmath-pdf/de-chon-hoc-sinh-gioi-toan-thpt-chuyen-nam-2026-2027-so-gddt-hue.pdf) |
+
+
+## 2026 年 11 月 16 日续录 · 越南金瓯、顺化普通组与乂安 A 组
+
+新增三卷、54 个原卷题位，其中 16 道解答题。判断题四个小项为同一题位，保留各分册题号。[质检与原题说明](../../qa/batches-2026-11-16.md#batch-2026-11-16-ca-mau-hue-general-nghe-an)
+
+| 赛卷 | 比赛日期 | 题位 | 底本 |
+|---|---|---:|---|
+| [越南金瓯省高中数学竞赛](../collections/README.md#vn-camau-hsg-2026) | 2026-03-08 | 6 | [正式卷](https://toanmath.com/toanmath-pdf/de-chon-hoc-sinh-gioi-tinh-toan-thpt-nam-2025-2026-so-gddt-ca-mau.pdf) |
+| [越南顺化市高中数学竞赛（普通组）](../collections/README.md#vn-hue-hsg-general-2026) | 2026-10-09 | 27 | [正式卷扫描及发布页参考答案](https://toanmath.com/toanmath-pdf/de-chon-hoc-sinh-gioi-toan-thpt-nam-2026-2027-so-gddt-hue.pdf) |
+| [越南乂安省十二年级数学竞赛（A 组）](../collections/README.md#vn-nghean-hsg12-a-2026) | 2026-10-17 | 21 | [正式卷扫描](https://toanmath.com/toanmath-pdf/de-chon-hoc-sinh-gioi-tinh-toan-12-nam-2026-2027-so-gddt-nghe-an.pdf) |
