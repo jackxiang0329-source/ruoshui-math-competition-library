@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 15 日，本目录收录 **580 份赛卷、4,173 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 15 日，本目录收录 **585 份赛卷、4,242 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -921,3 +921,16 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [宾大数学竞赛上海场 · 高中组 · 接力卷](../collections/README.md#cn-pmc-aseeder-senior-relay-2026) | 2026-05-16 至 05-17 | 36 | [官方题面](https://drive.google.com/file/d/1ovIx8l9R1L3PKvGBBud-Zun94C28bNfH/view) · [官方题解](https://drive.google.com/file/d/1eFbj78-SCO7LTjVU761lZ-OZwFS8aB8o/view) |
 | [第五届宾大数学竞赛（费城） · 高级组 · 个人卷](../collections/README.md#us-pmc-v-advanced-individual-2026) | 2026-04-18 | 15 | [官方题面](https://drive.google.com/file/d/1CP71TnQze0XnZaFkxGMOYYaFs3spu7et/view) · [官方题解](https://drive.google.com/file/d/16ukAj2XWTSkV_TqE1AoZ9jQxqqR_jmi2/view) |
 | [宾大数学竞赛上海场 · 高中组 · 团体卷](../collections/README.md#cn-pmc-aseeder-senior-team-2026) | 2026-05-16 至 05-17 | 6 | [官方题面](https://drive.google.com/file/d/1HrA__8H7uWlPrkfqaz7lE11tfCO7fRxf/view) · [官方题解](https://drive.google.com/file/d/1xhnUvJV1n45H_Zz-10t88V1M3qgyZYIR/view) |
+
+
+## 2026 年 11 月 15 日续录 · 宾大数学竞赛费城场五卷
+
+本批新增 5 卷、69 个原卷题位，其中三份团体卷共 63 个小问。加上已录的高级组个人卷，费城场初级、中级、高级三个组别的个人卷和团体卷共六份，均已收录中文题面与解答。[主办方档案](https://www.pennmathcontest.com/archive) · [逐卷质检](../../qa/batches-2026-11-15.md#batch-2026-11-15-penn-v-completion)
+
+| 赛卷 | 比赛日期 | 题位 | 底本 |
+|---|---|---:|---|
+| [第五届宾大数学竞赛（费城） · 初级组 · 个人卷](../collections/README.md#us-pmc-v-beginners-individual-2026) | 2026-04-18 | 25 | [官方题面](https://drive.google.com/file/d/1baNT5OfMI75B6f8EV-PJ4DFWzyWWj9s_/view) · [官方题解](https://drive.google.com/file/d/1fPjNr8qrmmGH6t_N4xmhB53n0I8LjeVE/view) |
+| [第五届宾大数学竞赛（费城） · 初级组 · 团体卷](../collections/README.md#us-pmc-v-beginners-team-2026) | 2026-04-18 | 10 | [官方题面](https://drive.google.com/file/d/1JvSNhuuzgZbpXb21fub6LBUzK_pp4Ucl/view) · [官方题解](https://drive.google.com/file/d/18LPfbT21Bx0dhDYPeJRiodPL7DON5lBa/view) |
+| [第五届宾大数学竞赛（费城） · 中级组 · 个人卷](../collections/README.md#us-pmc-v-intermediate-individual-2026) | 2026-04-18 | 20 | [官方题面](https://drive.google.com/file/d/1xG-7X5eLH9bB7XMzy0csP10y_4yBgfF5/view) · [官方题解](https://drive.google.com/file/d/1y01TcqnQCZsTOEHjWpVZCv_apsjzowz3/view) |
+| [第五届宾大数学竞赛（费城） · 中级组 · 团体卷](../collections/README.md#us-pmc-v-intermediate-team-2026) | 2026-04-18 | 8 | [官方题面](https://drive.google.com/file/d/10s4wxC8DgNj3JOc-R2W7ycSR3_LswOq2/view) · [官方题解](https://drive.google.com/file/d/1XTJQpED2oaVAnrOqkiXe4_83oBS7utaV/view) |
+| [第五届宾大数学竞赛（费城） · 高级组 · 团体卷](../collections/README.md#us-pmc-v-advanced-team-2026) | 2026-04-18 | 6 | [官方题面](https://drive.google.com/file/d/1tUVQgk_B_M6m9-hyS0iUHI9Bqn8AOgqy/view) · [官方题解](https://drive.google.com/file/d/1KuQpsCfV57yrCrVVnmEQXFKJM62G-Psm/view) |

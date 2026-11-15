@@ -19,7 +19,7 @@
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲与加勒比](#latin-america) | 34 |
 | [中东与非洲](#middle-east-africa) | 10 |
-| [美国与加拿大](#north-america) | 118 |
+| [美国与加拿大](#north-america) | 123 |
 | [北欧](#northern-europe) | 11 |
 | [俄罗斯](#russia) | 42 |
 | [塞尔维亚](#serbia) | 28 |
@@ -621,6 +621,11 @@
 | <a id="us-ccamb-div2-lightning-2026"></a>[US-CCAMB-DIV2-LIGHTNING-2026](north-america.tex#L13107) | [全球补充](../additional-2026/README.md) |
 | <a id="us-ccamb-div2-tiebreak-2026"></a>[US-CCAMB-DIV2-TIEBREAK-2026](north-america.tex#L13362) | [全球补充](../additional-2026/README.md) |
 | <a id="us-pmc-v-advanced-individual-2026"></a>[US-PMC-V-ADVANCED-INDIVIDUAL-2026](north-america.tex#L13411) | [全球补充](../additional-2026/README.md) |
+| <a id="us-pmc-v-beginners-individual-2026"></a>[US-PMC-V-BEGINNERS-INDIVIDUAL-2026](north-america.tex#L13503) | [全球补充](../additional-2026/README.md) |
+| <a id="us-pmc-v-beginners-team-2026"></a>[US-PMC-V-BEGINNERS-TEAM-2026](north-america.tex#L13615) | [全球补充](../additional-2026/README.md) |
+| <a id="us-pmc-v-intermediate-individual-2026"></a>[US-PMC-V-INTERMEDIATE-INDIVIDUAL-2026](north-america.tex#L13723) | [全球补充](../additional-2026/README.md) |
+| <a id="us-pmc-v-intermediate-team-2026"></a>[US-PMC-V-INTERMEDIATE-TEAM-2026](north-america.tex#L13862) | [全球补充](../additional-2026/README.md) |
+| <a id="us-pmc-v-advanced-team-2026"></a>[US-PMC-V-ADVANCED-TEAM-2026](north-america.tex#L13972) | [全球补充](../additional-2026/README.md) |
 
 <a id="northern-europe"></a>
 

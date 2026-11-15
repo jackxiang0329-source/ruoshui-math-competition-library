@@ -13499,3 +13499,592 @@ assert old[-1] == 20122078
 \sol{15} 各项非负且被 $(F_i+F_j+F_k)/5^{i+j+k}$ 控制，后者总和有限。对循环置换取平均，得 $\sum_{i,j,k\ge1}(F_i+F_j+F_k)/(3\cdot5^{i+j+k})$，等于 $(1/4)^2\sum_{i\ge1}F_i/5^i$。生成函数 $z/(1-z-z^2)$ 在 $z=1/5$ 为 $5/19$，所以分数 $5/304$，得 $309$。
 
 \end{document}
+% === US-PMC-V-BEGINNERS-INDIVIDUAL-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\subq}[1]{\par\noindent（#1）\ignorespaces}
+\newcommand{\s}[1]{\par\needspace{3\baselineskip}\smallskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\ans}[1]{\ensuremath{\boxed{#1}}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第五届宾大数学竞赛（费城）}\par\medskip
+{\large 初级组 · 个人卷}\par\medskip
+{\small 2026-04-18\quad 25 个题位}
+\end{center}
+\href{https://www.pennmathcontest.com/archive}{主办方档案}\quad
+\href{https://drive.google.com/file/d/1baNT5OfMI75B6f8EV-PJ4DFWzyWWj9s_/view}{官方题面}\quad
+\href{https://drive.google.com/file/d/1fPjNr8qrmmGH6t_N4xmhB53n0I8LjeVE/view}{官方题解}
+
+\section*{题面}
+限时 90 分钟，共 25 题。答案填 $0$ 至 $999$ 的整数。每题答对得 4 分，空白得 1 分，答错得 0 分。
+
+\q{1} 教室已有 9 名学生，又进来 10 人。现在有多少人？
+\q{2} 求 $(2+2)+(2-2)+(2\times2)+(2\div2)+2^2$。
+\q{3} $6\times7$ 矩形里面能放下的最大正方形面积是多少？
+\q{4} 立方体奶酪边长半英尺。求其立方英寸体积。
+\q{5} 求 1610 的素因数之和。
+\q{6} 有 23 名助教、57 个烧杯、41 份样品。每组至少需要 1 名助教、3 个烧杯、2 份样品。最多可分多少组？
+\q{7} 摄像机位于白板的垂直平分线上，$28^\circ$ 的视场边界按图恰好经过白板两端。求一侧视场边界与白板的夹角。
+\begin{center}
+\begin{tikzpicture}[scale=.62]
+\fill[blue!12] (0,-.7)--(2.8,0)--(0,.7)--cycle;
+\draw[thick] (0,-1)--(0,1) node[above]{白板};
+\draw[densely dashed] (0,-.7)--(2.8,0)--(0,.7);
+\node[left] at (2.48,0) {$28^\circ$};
+\node[right] at (2.8,0) {摄像机};
+\end{tikzpicture}
+\end{center}
+\q{8} 球的体积与表面积分别是其最小外接直圆柱相应量的 $2/3$。若足球体积为 360 立方英寸，求恰好装下足球的直圆柱形罐的体积。
+\q{9} 读物共 250000 词，$45\%$ 是西班牙语，其余是英语。两种语言的词数相差 $1000k$，求 $k$。
+\q{10} 将 $8.5\times11$ 英寸的纸沿较短的对称轴对折，把两个自由端放在桌面上。两边与桌面夹角最初为 $30^\circ$，调至 $60^\circ$ 后高度为原来的 $N$ 倍。求 $N^2$。
+\begin{center}
+\begin{tikzpicture}[scale=.7]
+\draw (-.3,0)--(7.1,0);
+\draw (0,0)--({2*cos(30)},{2*sin(30)})--({4*cos(30)},0);
+\draw (4.75,0)--(5.75,{sqrt(3)})--(6.75,0);
+\draw[densely dashed] ({2*cos(30)},0)--({2*cos(30)},1) (5.75,0)--(5.75,{sqrt(3)});
+\node[anchor=south west] at (.43,0) {$30^\circ$};
+\node[anchor=south west] at (5.1,0) {$60^\circ$};
+\end{tikzpicture}
+\end{center}
+\q{11} 一条匀速步道长为戴维 100 步。他踏上步道时掉下一支冰淇淋，随后用 30 步顺着步道走完全程，走下步道后保持原来的步频与步长。此时冰淇淋的速度是戴维在地面步行速度的 $c$ 倍，求 $30c$。
+\q{12} 已知 $\sum_{k=1}^N k^2=N(N+1)(2N+1)/6$。求 $1^2+3^2+\cdots+21^2$ 的末三位。
+\q{13} 一场足球赛长 90 分钟，典型前锋平均每 180 分钟进一球。莱万多夫斯基在一场比赛中的 45 分钟内进了 5 球。以那场比赛为起点，他接下来可以踢多少场完整的 90 分钟比赛而一球未进，仍保持高于典型前锋的场均进球数？
+\q{14} 演戏、喜剧的周工时分别为 $x,y$，总共 40 小时，名气值为 $(x-5)(y+5)$。求名气最大值。
+\q{15} 5000 人参加调查，$35\%$ 支持第一个称呼，2148 人支持第二个，其余支持第三个。求第三个称呼支持人数的末三位。
+\q{16} 圆柱形奶酪半径 6 米、高 2 米。沿其顶面内接的正六边形竖切，再沿正六边形各边中点连成的内六边形竖切。若所得小六棱柱体积为 $a\sqrt b$ 立方米，求 $a+b$（根式化简）。
+\q{17} 班级期末分数互不相同，前 $30\%$ 得 A，接下来的两个 $30\%$ 依次得 B、C，最后 $10\%$ 得 D。贾斯汀没有得 A，若随机选一名学生，其原始分数高于贾斯汀的概率为最简分数 $X/Y$，求 $X+Y$。
+\q{18} $M$ 为 $1,2,\ldots,2026$ 的中位数。求 $\lfloor M\rfloor+\lceil M\rceil$ 的末三位。
+\q{19} 四根木条围住边长 12 英寸的正方形内框。按图沿一条对角线加装正交宽度为 1 英寸的斜木条；条的平面形状是以对角线为中轴的带形与内框的交。所有木条厚 1 英寸。若斜条体积为 $a\sqrt b-c/d$ 的标准简式，求 $a+b+c+d$。
+\begin{center}
+\begin{tikzpicture}[scale=.28]
+\fill[brown!27] (-1,-1) rectangle (13,13);
+\fill[white] (0,0) rectangle (12,12);
+\fill[brown!45] (0,0)--({sqrt(.5)},0)--(12,{12-sqrt(.5)})--(12,12)--({12-sqrt(.5)},12)--(0,{sqrt(.5)})--cycle;
+\draw (0,0) rectangle (12,12) (-1,-1) rectangle (13,13);
+\draw[<->] (0,-1.65)--node[below]{$12$}(12,-1.65);
+\draw[<->] (6, {6-sqrt(.5)})--node[below right]{$1$}({6-sqrt(.5)},6);
+\end{tikzpicture}
+\end{center}
+\q{20} 一道组合题的两位数答案为 $N=\binom n2$。康纳将 $N$ 的两位数字倒过来，再加上罐中剩的个位数个偶数块饼干，得到 56。罐中剩多少块？
+\q{21} 未来四学期各修一门课，修完 2100、2200、2300、2310。2200 要求先修 2100，2310 要求先修 2100 和 2300。共有几种顺序？
+\q{22} 连掷三次公平六面骰子。若第三次严格大于前两次，得 216 美元；否则得零。求期望收益。
+\q{23} 30 座岛可任意合并成 $x$ 个国家，总 GDP（百万美元）为 $-x^3+20x^2+300x$。求平均每国 GDP 的最大值。
+\q{24} 直线 $y=x+1,y=2x+4,y=cx+d$ 中，$c,d$ 是正的一位数。若随机等概率选取 $(c,d)$，三线共点的概率为最简分数 $a/b$，求 $a+b$。
+\q{25} 150 人各有一杯水，仅一杯含示踪剂。进行五轮两两配对混合，任一杯原先含示踪剂就会使两杯混合后均含示踪剂。任两人至多配对一轮。最终含示踪剂杯数的最小值为 $a$，最大值为 $b$，求 $b-a$。
+
+\section*{解答}
+\s{1} $9+10=\ans{19}$。
+\s{2} $4+0+4+1+4=\ans{13}$。
+\s{3} 边长为 $s$ 的正方形沿宽度方向的投影为 $s(|\cos\theta|+|\sin\theta|)\ge s$，故 $s\le6$。与矩形各边平行可达到，面积 \ans{36}。
+\s{4} 半英尺为 6 英寸，体积 $6^3=\ans{216}$。
+\s{5} $1610=2\cdot5\cdot7\cdot23$，和为 \ans{37}。
+\s{6} 对三项限额取最小值 $\min(23,19,20)=\ans{19}$，按最低要求分配可达到。
+\s{7} 两条视场边界与白板组成等腰三角形，底角为 $(180^\circ-28^\circ)/2=\ans{76}^\circ$。
+\s{8} 设球半径为 $r$，圆柱半径 $r$、高 $2r$，其体积是球的 $3/2$，答案 \ans{540}。
+\s{9} 词数差为 $(55\%-45\%)250000=25000$，$k=\ans{25}$。
+\s{10} 两次的斜边长度相等，高度比 $\sin60^\circ/\sin30^\circ=\sqrt3$，故为 \ans{3}。
+\s{11} 戴维在步道上走 30 步期间，步道本身前进 70 步长。步道与地面步行速度之比 $70/30$，得 \ans{70}。
+\s{12} 从前 21 个平方和减去偶数平方和，$3311-4\cdot385=1771$，末三位为 \ans{771}。
+\s{13} 若按题末的完整场次计算，$5/(1+n)>1/2$ 给 $n<9$，最大 \ans{8}。若按官方题解的有效出场时长计算，$5/(45+90n)>1/180$ 给 $n<9.5$，最大 \ans{9}。两种答案对应原卷的两种时间口径。
+\s{14} 两因子和为 40，乘积为 $400-(x-25)^2$，在 $(25,15)$ 达最大 \ans{400}。
+\s{15} $5000-1750-2148=1102$，末三位 \ans{102}。
+\s{16} 大六边形边长为 6，小六边形边长为大六边形的边心距 $3\sqrt3$。所以体积为 $2(3\sqrt3/2)(3\sqrt3)^2=81\sqrt3$，得 \ans{84}。
+\s{17} 固定贾斯汀在 $N$ 人班上的名次 $r$（从高到低），从其他人中抽取时，概率为 $(r-1)/(N-1)$，只知他无 A 不足以确定。若加上他在非 A 组中等可能占据各名次，而且另外从其余学生抽取，则条件概率为 $(13N-10)/(20(N-1))$，由严格排名的对称性可得。按官方采用的无平局对称模型，概率为 $0.3+0.7/2=13/20$，预期答案 \ans{33}。
+\s{18} 居中两项为 1013 和 1014，和为 2027，末三位 \ans{027}。
+\s{19} 带形截面的正交宽度为 1，沿对角线方向中央矩形长 $12\sqrt2-1$；两端直角等腰三角形合为对角线长 1 的正方形，面积 $1/2$。乘厚度 1 得 $12\sqrt2-1/2$，答案 \ans{17}。
+\s{20} 饼干数为 $0,2,4,6,8$ 时，倒过来的数分别为 $56,54,52,50,48$。只有对应原数 $45=\binom{10}2$ 合法，答案 \ans{2}。
+\s{21} 首门为 2100 时有 3 种（2300 先于 2310）；首门为 2300 时有 2 种（再修 2100，剩余任排），合为 \ans{5}。
+\s{22} 第三次掷出 $k$ 时，前两次各有 $k-1$ 种合格点数。216 个等可能结果中有 $0^2+1^2+\cdots+5^2=55$ 个中奖，期望 \ans{55} 美元。
+\s{23} 平均 GDP 为 $-x^2+20x+300=400-(x-10)^2$，可在 $x=10$ 达 \ans{400}。
+\s{24} 前两线交点为 $(-3,-2)$，第三线须满足 $d=3c-2$。合法的是 $c=1,2,3$，概率 $3/81=1/27$，得 \ans{28}。
+\s{25} 最初含示踪剂者依次接触五个不同的人，故最少 6 杯。将这六人单独配对，按完全图 $K_6$ 的循环编排取五个完美匹配，其余 144 人也可在组内循环配对。每轮至多翻倍。取 32 人用五位二进制串编号，第 $i$ 轮只翻转第 $i$ 位配对，则从一人出发恰好每轮翻倍，其余 118 人在组内循环配对。循环编排可固定一人、每轮旋转其余人并配对圆周对称位置，故重复配对不会出现。于是 $32-6=\ans{26}$。
+
+\end{document}
+% === US-PMC-V-BEGINNERS-TEAM-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\subq}[1]{\par\noindent（#1）\ignorespaces}
+\newcommand{\s}[1]{\par\needspace{3\baselineskip}\smallskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\ans}[1]{\ensuremath{\boxed{#1}}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第五届宾大数学竞赛（费城）}\par\medskip
+{\large 初级组 · 团体卷}\par\medskip
+{\small 2026-04-18\quad 10 个题位}
+\end{center}
+\href{https://www.pennmathcontest.com/archive}{主办方档案}\quad
+\href{https://drive.google.com/file/d/1JvSNhuuzgZbpXb21fub6LBUzK_pp4Ucl/view}{官方题面}\quad
+\href{https://drive.google.com/file/d/18LPfbT21Bx0dhDYPeJRiodPL7DON5lBa/view}{官方题解}
+
+\section*{题面}
+限时 90 分钟。共 10 道大题、25 个小问。答案通常填 $0$ 至 $999$ 的整数。
+
+\q{1} 某猜想认为任何样本中恰有一半的人低于均值。
+\subq{1} 900 人中有 200、250、250、200 人分别拥有 5、10、20、25 颗弹珠。低于平均数的有多少人？
+\subq{2} 又来一人带一百万颗弹珠，901 人中低于新平均数的有多少人？
+\subq{3} 若改用中位数，901 人中严格低于中位数的有多少人？
+
+\q{2} 矩形 $ABFE$ 中，$A,C,E$ 与 $B,D,F$ 分别依次共线，三条杆 $AB,CD,EF$ 平行。线段 $GH$ 依次与三杆相交于 $I,J,K$，$G$ 位于 $K$ 外侧。
+\subq{1} 若 $\angle GJD=67^\circ$，求 $\angle GIB+\angle GKF$。
+\subq{2} 若 $IJ=JK=0.5$ 英寸、$AB=CD=EF=12$ 英寸，求 $AC-CE$ 的最大值。
+\begin{center}
+\begin{tikzpicture}[scale=.64]
+\draw (0,0) node[left]{$E$} rectangle (4,2);
+\draw (0,1) node[left]{$C$}--(4,1) node[right]{$D$};
+\node[left] at (0,2) {$A$}; \node[right] at (4,2) {$B$};
+\node[right] at (4,0) {$F$};
+\draw[blue] (.75,2.55) node[above]{$H$}--(2.75,-.5) node[below]{$G$};
+\node[above right] at (1.11,2) {$I$};
+\node[above right] at (1.77,1) {$J$};
+\node[below left] at (2.42,0) {$K$};
+\end{tikzpicture}
+\end{center}
+
+\q{3} 两个关于数字的计数问题。
+\subq{1} 求 $0$ 至 $999$ 中最大的 67 的倍数。
+\subq{2} 将有一对相邻数位之差为 1 的正整数由小到大排列。例：10、12、954、332、67 合格；135、90、333、68、352、41 不合格。求第六和第七个合格数之和。
+
+\q{4} 一道直角路径问题。
+\subq{1} 一束光沿直线行进一段距离后折转 $90^\circ$，再行进 14 米到目标；起点离目标直线距离为 50 米。求转弯前的行进距离。
+\subq{2} 转弯前的距离为 $x^2-14x+16$ 米，输入 $x$ 为正整数。求符合上问距离的 $x$。
+
+\q{5} 共九部电影，依集数分为三组三部曲。
+\subq{1} 主题曲在第 5 部首现；之后可能出现，此前不会出现。最多几部电影没有这首曲子？
+\subq{2} 九部的序曲独立演奏，小号出错概率均为 $1/2$。至少一组三部曲的三首序曲中小号全出错的概率为最简分数 $a/b$。求 $(a+b)\bmod1000$。
+
+\q{6} 史料统计三问。
+\subq{1} 本地商船数 $M=2t-3000$，$t$ 为公历年份。1628 至 1776 年间船数增加多少？
+\subq{2} 25 艘船各漆成红、白、蓝之一。按不同颜色分别有 $x,y,z$ 艘计，求有序数组 $(x,y,z)$ 的个数。
+\subq{3} 旗帜降价 $40\%$，销售额相同。销量增加百分之几（取最近的整数百分数）？
+
+\q{7} 200 名学生。开课后的前 $k$ 分钟，每隔 20 秒出现一个签到码，首个在第 20 秒出现。每个群最多 15 人，含一名到课发送者；每个到课者只发送一次签到码，每码最多发给三个群。每人有一个有效码就可签到。
+\subq{1} 要使全员可签到，正整数 $k$ 最小是多少？
+\subq{2} 在此 $k$ 下，最少有几人实际到课？
+
+\q{8} 三个关于篮球的问题。
+\subq{1} 40 名学生各配给 18 位球员之一。人数最多的那位球员最少可分到几人？
+\subq{2} 三分球、两分球、罚球全中，次数 $(a,b,c)$ 成等差数列。若多投中 6 个三分球，则 $(a+6,b,c)$ 成等比数列。求原总分 $3a+2b+c$。
+\subq{3} 座位编号为 $1$ 至 $N$；若获胜总分为 $X$，编号为 $X$ 倍数的每位观众得一件衫。座无虚席且 103 人获衫。依上问所用的 $X$，求 $N$ 最大值的末三位。
+
+\q{9} $n$ 为偶数。$n$ 张矩形牌各以一条短边作正 $n$ 边形的一边，牌都向外摆放。一半红、一半黑。某色牌先被拿完时，剩牌随机分给余下的人。
+\subq{1} 红牌先取完的概率写成最简分数 $P/Q$，求 $P+Q$。
+\subq{2} $n=8$ 时，相邻两牌的长边夹锐角多少度？
+\subq{3} $n=6$，每牌 $1.5\times2.5$ 英寸。容纳排好牌的最小凸桌面面积为 $(A+B\sqrt C)/D$，求 $A+B+C+D$（根式与公分母化简）。
+
+\q{10} 沿用第 1 题的 900 人和后到者。
+\subq{1} 起初 900 人中只收到 450 份真实报告。最小、最大报告均值分别为 $A,B$，求 $9(B-A)$。
+\subq{2} 后到者加入后，从 901 人中等概率抽取 800 份报告。均值超过 26 的概率为最简分数 $C/D$，求 $(C+D)\bmod1000$。
+\subq{3} 从 901 人中等概率漏掉一份报告，用其余 900 份计算中位数。求全体 901 人中持有弹珠数不超过该中位数的人数的期望，向下取整。
+
+\section*{解答}
+\s{1} （1）对称数据均值 15，低于它的人数 $200+250=\ans{450}$。（2）新均值高于 25 而低于一百万，故为 \ans{900}。（3）第 451 个数为 20，严格低于它有 \ans{450} 人。
+
+\s{2} （1）平行线上的同位角相等，得 $2\cdot67^\circ=\ans{134}^\circ$。（2）三条平行线在任一截线上的截比相同，$IJ=JK$ 给 $AC=CE$，故为 \ans{0}。
+
+\s{3} （1）$67\cdot14=938\le999<67\cdot15$，得 \ans{938}。（2）从小到大前七个为 $10,12,21,23,32,34,43$，和为 \ans{77}。
+
+\s{4} （1）勾股定理给 $\sqrt{50^2-14^2}=\ans{48}$。（2）方程 $x^2-14x-32=0$ 的根为 $16,-2$，故输入 \ans{16}。
+
+\s{5} （1）只在第 5 部出现亦合法，最多 \ans{8} 部不出现。（2）每组三次全错的概率是 $1/8$，组间独立，补事件概率 $(7/8)^3$。故 $a/b=169/512$，得 \ans{681}。
+
+\s{6} （1）$2(1776-1628)=\ans{296}$。（2）非负整数方程 $x+y+z=25$ 有 $\binom{27}{2}=\ans{351}$ 解。（3）销量乘以 $1/0.6=5/3$，增幅约 \ans{67}\%。
+
+\s{7} 每名实际到课者凭自己的码最多覆盖含本人在内的 15 人，至少需 $\lceil200/15\rceil=14$ 人。每码至多发到 3 个群，至少需 5 个码，需 100 秒。分 13 个满群和 1 个 5 人群即可达到。（1）$k=\ans{2}$。（2）\ans{14} 人。
+
+\s{8} （1）$\lceil40/18\rceil=\ans{3}$，令四名球员各配 3 人、十四名各配 2 人可达到。（2）令 $d=b-a=c-b$。从 $b^2=(a+6)c$ 得 $d^2=6c$，于是 $d=6t,c=6t^2,b=6t(t-1),a=6t(t-2)$。合法例子有 $t=-1$，给 $(18,12,6)$ 和 \ans{84}；$t=3$ 给 $(18,36,54)$ 和 180。原卷没有确定公差符号或最小化，答案并不唯一。即使补上递减条件，$t=-2$ 也给另一组正次数 $(48,36,24)$。若增加正次数且总分最小的条件，$t\le-1$ 或 $t\ge3$，由 $3a+2b+c=36t^2-48t$ 可得 84。（3）一般地，$103X\le N<104X$，故 $N_{\max}=104X-1$。按官方答例 $X=84$，得 $8735$，原题所问末三位为 \ans{735}。若 $X$ 取 180 则给另一末三位 719。
+
+\s{9} （1）均匀随机拿牌时，红牌先取完等价于预先排好随机取牌顺序中的末张为黑；按颜色对称，概率为 $1/2$，得 \ans{3}。（2）相邻长边垂直于相邻正八边形边，所求为外角 $360^\circ/8=\ans{45}^\circ$。（3）凸包由中央正六边形、六张牌、六个缺口三角形组成。三项面积分别是 $(3\sqrt3/2)(3/2)^2$、$6(3/2)(5/2)$、$6(1/2)(5/2)^2\sin60^\circ$，总面积为 $(90+51\sqrt3)/4$，得 \ans{148}。
+
+\s{10} （1）取最低、最高的各 450 份使均值达到两端，$9(B-A)=9(10000-3500)/450=\ans{130}$。（2）仅当百万颗报告入选时均值超过 26，概率为 $800/901$，所得余数 \ans{701}。（3）漏去 5 颗或 10 颗的报告时，第 450、451 项都是 20，原来 901 人中共 700 人不超过中位数。否则中间两项为 10 和 20，原来共 450 人不超过中位数 15。期望为 $(450\cdot700+451\cdot450)/901=517950/901$，向下取整为 \ans{574}。官方解答的 699 只数收到报告者，与题目人群口径差 1，取整结果相同。
+
+\end{document}
+% === US-PMC-V-INTERMEDIATE-INDIVIDUAL-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\subq}[1]{\par\noindent（#1）\ignorespaces}
+\newcommand{\s}[1]{\par\needspace{3\baselineskip}\smallskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\ans}[1]{\ensuremath{\boxed{#1}}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第五届宾大数学竞赛（费城）}\par\medskip
+{\large 中级组 · 个人卷}\par\medskip
+{\small 2026-04-18\quad 20 个题位}
+\end{center}
+\href{https://www.pennmathcontest.com/archive}{主办方档案}\quad
+\href{https://drive.google.com/file/d/1xG-7X5eLH9bB7XMzy0csP10y_4yBgfF5/view}{官方题面}\quad
+\href{https://drive.google.com/file/d/1y01TcqnQCZsTOEHjWpVZCv_apsjzowz3/view}{官方题解}
+
+\section*{题面}
+限时 90 分钟，共 20 题。每题答案填 $0$ 至 $999$ 的整数。答对得 4 分，空白得 1 分，答错得 0 分。
+
+\q{1} 本尼迪克特有六摞书。前三摞书的数量相同，从第四摞起每摞的书数都是前一摞的一半。求书本总数的最小值。
+
+\q{2} 一组验证码由十个数字或大小写字母组成。克劳狄斯可能混淆 $5$ 与 S、s，A 与 $4$，$7$ 与 T，$4$ 与 $9$（但不会直接混淆 A 与 $9$），$0$ 与 O、o，以及 $1$、小写 l、大写 I。他读出的验证码是 \texttt{30rIo4Tdl7}。若猜中的概率为最简分数 $a/b$，求 $a+b$。
+
+\q{3} 袋里有切达、蓝纹与科尔比杰克三种方块奶酪，各有个位数个。单抽一块，抽到三种奶酪的概率依次为 $4/15,1/3,2/5$。随机不放回抽三块，若恰好各抽到一种的概率为最简分数 $a/b$，求 $a+b$。
+
+\q{4} 正六边形的边长是 $\log_2 3$，面积与周长之比为 $r$。若 $3^{\sqrt3}=a^r$，求 $a$。
+
+\q{5} 一座正四棱锥建筑的底面边界为 $|x+y|+|x-y|=900$（位于 $z=0$），塔尖为 $(0,0,600)$。长度单位为英尺。四个三角形侧面总面积的 $90\%$ 要装玻璃，每平方英尺 10 美元。若总价为 $k$ 千美元，求 $k\bmod1000$。
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=.83cm]
+\fill[blue!13] (-2,0)--(0,2.75)--(2.45,.44)--(1.2,0)--cycle;
+\draw (-2,0)--(1.2,0)--(2.45,.44)--(0,2.75)--(-2,0);
+\draw (0,2.75)--(1.2,0);
+\draw[dashed] (0,2.75)--(-.85,.44)--(2.45,.44) (-.85,.44)--(-2,0);
+\node[above] at (0,2.75) {$(0,0,600)$};
+\node[below left] at (-2,0) {$(-450,450,0)$};
+\node[below] at (1.2,0) {$(450,450,0)$};
+\node[right] at (2.45,.44) {$(450,-450,0)$};
+\node[above left] at (-.85,.44) {$(-450,-450,0)$};
+\end{tikzpicture}
+\end{center}
+
+\q{6} $6\times7$ 的方格中，每格独立等概率染红色或蓝色。没有同色 $4\times1$ 小长方形的概率为最简分数 $a/b$。只考虑沿长度为 6 的方向，求 $(a+b)\bmod1000$。
+
+\q{7} 整数 $b,c$ 都在 $2$ 至 $9$ 之间。若合法的 $b$ 进制数 $(23)_b$ 等于合法的 $c$ 进制数 $(15)_c$，求所有可能的 $b+c$ 之和。
+
+\q{8} 11 名社员各自从两位候选人中等概率随机选一人投票，票多者当选。若戴维恰投出决定胜负的一票的概率为最简分数 $p/q$，求 $p+q$。
+
+\q{9} 滑板车跃起时的高度为
+\[
+y=15-\frac{x^2}{4000}+\frac{x}{10}
+-\frac{(|x-200|+x-200)(x-200)}{8000}.
+\]
+它在 $x=a$ 进入高度为 20 的云层，在 $x=b$ 离开。求 $(b-a)(\sqrt2-1)$。
+
+\q{10} 随机洗匀 52 张牌，其中 26 张红色、26 张黑色。求颜色不同的相邻牌对数的期望。
+
+\q{11} 一只老鼠从原点向右走 1 个单位，此后每一步都较前一步逆时针转 $90^\circ$，距离减半。极限位置为 $(a,b)$；若 $ab=m/n$ 是最简分数，求 $m+n$。
+
+\q{12} 梯形 $ABCD$ 满足 $AB\parallel CD$、$AB=BC=DA=1$、$CD=2$。$E\in BC$ 使四边形 $DABE$ 与三角形 $DEC$ 的周长相同；$F\in DA$ 使三角形 $CDF$ 与四边形 $CFAB$ 的周长相同。$DE$ 与 $CF$ 交于 $G$。若 $\triangle EFG$ 面积写作既约的 $a\sqrt b/c$（$b$ 无平方因子），求 $a+b+c$。
+
+\q{13} 两个全等的 $t\times3t$ 矩形依图并排紧贴直角三角形 $ABC$ 的底边，竖放矩形的右上角平分斜边。
+\begin{center}
+\begin{tikzpicture}[scale=.5]
+\draw (0,6) node[above]{$A$}--(0,0) node[below left]{$B$}--(8,0) node[right]{$C$}--cycle;
+\draw (0,0) rectangle (3,1) (3,0) rectangle (4,3);
+\fill (4,3) circle (2.4pt);
+\node[right] at (4,1.6) {$3t$};
+\node[above left] at (3,1) {$t$};
+\end{tikzpicture}
+\end{center}
+已知 $\sum_{k\ge1}1/k^2=\pi^2/6$。若对正整数 $t$ 求 $\sum 1/[\triangle ABC]=\pi^2/D$，求 $D$（方括号表示面积）。
+
+\q{14} 20 名学生考试原始得分互不相同。随机抽三人，将三人中的最高分调到 $100\%$，对全班采用同样的上调方式并把超过 $100\%$ 的成绩截为 $100\%$。随机选一人，若其调整后得满分的概率是最简分数 $P/Q$，求 $P+Q$。
+
+\q{15} $AB=AC=7$，$BC=6$。$D$ 是 $A$ 在 $BC$ 上的垂足，$E$ 是 $D$ 在 $AC$ 上的垂足。过 $E$ 作 $BC$ 的平行线，与 $AB,AD$ 分别交于 $F,G$。求 $\lfloor10CG^2\rfloor$。
+
+\q{16} 求 $1/67$ 的最短十进制循环节长度。
+
+\q{17} 一块直角三角形奶酪的三边长为勾股数 $(a,b,c)$。按月/日/两位年份写，比赛日期之前最近的勾股平方日为 $a^2/b^2/c^2$。将斜边两端折至重合，若折痕长度为最简分数 $p/q$，求 $p+10q$。
+
+\q{18} $f(x)=(ax^2-b)/(cx^2+d)$，$a,b,c,d$ 都是 $1$ 至 $9$ 的整数。曲线与坐标轴的三个交点围成三角形。若面积最大值与最小值之差为最简分数 $p/q$，求 $p+q$。
+
+\q{19} 复数 $x,y,z$ 满足 $x^n+y^n+z^n=n$（$n=1,2,3$）。求 $1/x^3+1/y^3+1/z^3$。
+
+\q{20} 正六边形 $ABCDEF$ 的边长是 3 英寸。将 $A$ 折到 $D$，若折痕长度为 $a\sqrt b$ 英寸（$b$ 无平方因子），求 $10a+b$。
+
+\section*{解答}
+\s{1} 设末摞有 $n\ge1$ 本，六摞依次为 $8n,8n,8n,4n,2n,n$，最少 \ans{31} 本。
+
+\s{2} 从左到右的候选数为 $1,3,1,3,3,3,2,1,3,2$。例如读为 $4$ 的一位可为 A、$4$、$9$。按题意采用各码等可能的猜测模型，乘得 $972$ 种，故 $a+b=\ans{973}$。
+
+\s{3} 三种数量之比为 $4:5:6$。按官方解答将“个位数”理解为分别限制三种数量，只容许 $(4,5,6)$；若限制的是总数，则不存在满足三个比例的配置。所求概率为 $4\cdot5\cdot6/\binom{15}{3}=24/91$，得 \ans{115}。
+
+\s{4} 设边长为 $s$，则 $r=(3\sqrt3\,s^2/2)/(6s)=\sqrt3\,s/4$，所以 $3^{\sqrt3}=2^{4r}=16^r$。答案为 \ans{16}。
+
+\s{5} 等式左边是 $2\max(|x|,|y|)$，故底边长 $900$。斜高为 $\sqrt{600^2+450^2}=750$，造价为 $4(900\cdot750/2)\cdot0.9\cdot10=12150000$ 美元，所得余数为 \ans{150}。
+
+\s{6} 固定同色的一段长至少为 4。以红色为例，最左红四连起点为第 1、2、3 格时分别有 $4,2,2$ 种；蓝色同理。两种事件不可能同在六格内。因此一行合格的概率 $48/64=3/4$，七行概率 $2187/16384$，得 \ans{571}。
+
+\s{7} 由 $2b+3=c+5$ 得 $c=2b-2$。两进制的数字限制给出 $(b,c)=(4,6),(5,8)$，故为 \ans{23}。
+
+\s{8} 其余十人必需且只需各投五票，概率 $\binom{10}5/2^{10}=63/256$，得 \ans{319}。
+
+\s{9} 置 $t=x-200$，令 $y=20$ 得 $3t^2+t|t|=40000$。负半轴给 $t=-100\sqrt2$，正半轴给 $t=100$。两边到达云层的顺序与官方题解所写的左右根相反，间距均为 $100(1+\sqrt2)$，答案为 \ans{100}。
+
+\s{10} 51 个相邻位置对各以 $26/51$ 的概率异色。由期望线性性，结果为 \ans{26}。
+
+\s{11} 横、纵坐标分别为等比级数 $1/(1+1/4)=4/5$ 与 $(1/2)/(1+1/4)=2/5$，乘积 $8/25$，故为 \ans{33}。
+
+\s{12} 比较周长并约去公共边，得 $BE=EC$、$AF=FD$。中位线 $EF=3/2$，距 $CD$ 为 $\sqrt3/4$。两腰上的中点与对侧底顶点连线相交，故 $G$ 在 $EF$ 和 $CD$ 之间。由相似，$G$ 到两线距离之比为 $3:4$，面积为 $\tfrac12\cdot\tfrac32\cdot\tfrac37\cdot\tfrac{\sqrt3}{4}=9\sqrt3/112$，得 \ans{124}。
+
+\s{13} 中点距底和左直角边分别是 $3t,4t$，故两直角边长为 $6t,8t$，面积为 $24t^2$。代入给定级数得 $D=\ans{144}$。
+
+\s{14} 若随机挑出的学生在这三人内，其为三人最高者的条件概率是 $1/3$；若在三人外，其为四人最高者的条件概率是 $1/4$。原始成绩互异使两种情形均可按对称性计算。结果 $(3/20)(1/3)+(17/20)(1/4)=21/80$，得 \ans{101}。
+
+\s{15} 取 $D=(0,0),C=(3,0),A=(0,\sqrt{40})$。将 $\overrightarrow{CD}$ 投影到 $\overrightarrow{CA}$ 上，得 $E=C+(9/49)(A-C)$。于是 $CG^2=9+3240/2401$，取整得 \ans{103}。
+
+\s{16} 所求为 $10$ 模 $67$ 的乘法阶。计算 $10^3\equiv62$、$10^{11}\equiv29$、$10^{33}\equiv29^3\equiv1\pmod{67}$。$33$ 的真因子 $1,3,11$ 均不能给余数 $1$，故为 \ans{33}。
+
+\s{17} 比赛在 2026 年 4 月，最近符合条件的是 2025 年 9 月 16 日，即 $(3,4,5)$。因为 $a^2\le12$、$b^2\le31$，对 $1\le a\le3,1\le b\le5$ 枚举勾股组亦只有上述无序两直角边。取两直角边在坐标轴上，斜边两端 $(4,0),(0,3)$，中点 $(2,3/2)$；垂直平分线斜率为 $4/3$，在 $x$ 轴上的交点为 $(7/8,0)$。折痕长 $15/8$，答案 \ans{95}。
+
+\s{18} 分母恒正，零点为 $\pm\sqrt{b/a}$，纵截距为 $-b/d$。面积 $b^{3/2}/(d\sqrt a)$ 的两端分别为 $27,1/27$，差 $728/27$，得 \ans{755}。
+
+\s{19} 牛顿恒等式给出 $x+y+z=1$、$xy+yz+zx=-1/2$、$xyz=1/6$。故三个倒数的基本对称和分别是 $-3,6,6$，立方和为 $(-3)^3-3(-3)\cdot6+3\cdot6=\ans{45}$。
+
+\s{20} 折痕过中心且垂直于对角线 $AD$，在相对的两边中点截得一条长为两倍边心距的线段，即 $3\sqrt3$，得 \ans{33}。
+
+\end{document}
+% === US-PMC-V-INTERMEDIATE-TEAM-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\subq}[1]{\par\noindent（#1）\ignorespaces}
+\newcommand{\s}[1]{\par\needspace{3\baselineskip}\smallskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\ans}[1]{\ensuremath{\boxed{#1}}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第五届宾大数学竞赛（费城）}\par\medskip
+{\large 中级组 · 团体卷}\par\medskip
+{\small 2026-04-18\quad 8 个题位}
+\end{center}
+\href{https://www.pennmathcontest.com/archive}{主办方档案}\quad
+\href{https://drive.google.com/file/d/10s4wxC8DgNj3JOc-R2W7ycSR3_LswOq2/view}{官方题面}\quad
+\href{https://drive.google.com/file/d/1XTJQpED2oaVAnrOqkiXe4_83oBS7utaV/view}{官方题解}
+
+\section*{题面}
+限时 90 分钟，共 8 道大题、20 个小问。各小问答案为 $0$ 至 $999$ 的整数。第 8 题的三问可联立求解。
+
+\q{1} 讲堂座位为 $16\times20$ 的等距方格，320 人中只有 3 人专心听讲。
+\subq{1} 专心者占比的小数展开中，前三个非零数字依次为 $a,b,c$，求 $100a+10b+c$。
+\subq{2} 老师提问后，其他 317 人各跑向最近的一位专心者，同距时随机选择。三位专心者收到的人数为 $p>q>r$，求 $q$ 最小值。
+
+\q{2} 某银行有三种利息。
+\subq{1} 每日按原本金的 $1\%$ 加息。从 159 币开始，哪天余额首次超过 300 币？
+\subq{2} 每天将余额乘以 $1+k/1000$，其中 $k$ 为固定整数。从 100 币开始，两天后至少有 $101.1$ 币，求最小的 $k$。
+\subq{3} 若余额从 100 币开始，$t$ 天后为 $100+0.8t+t^2/20$，何时在第 0 天之后与单利选项的余额相同？
+
+\q{3} 第一问讨论资料分割，第二问讨论线段缩放。
+\subq{1} 数据要分为 $60:20:20$ 的训练、验证、测试集。每次只能二分，输入较小一部分的比例。若第一次输入 $0.2$，第二次应输入 $x$；若第一次输入 $0.4$，第二次应输入 $y$。求 $100(x+y)$。
+\subq{2} 初始线段长度为 1。先移动右端，使剩余长度为原来的 $0.8$，再移动左端，使剩余长度为上一步的 $1-x$。现在允许两次缩放因子分别取小于 1、最多有两位小数的正数；要求线段中点仍在原处。若所有不同的最终长度之和为 $k$，求 $\lfloor1000k\rfloor\bmod1000$。
+
+\q{4} 三个关于篮球的问题。
+\subq{1} 113 名学生分别配给 18 位球员之一。只统计按球员次序排列的十八个人数，求不同人数向量总数的末三位。
+\subq{2} $a,b,c$ 分别是全中时的三分球、两分球、罚球次数，按此顺序成等差数列且 $a>b>c$。少进 4 个两分球后，$(a,b-4,c)$ 成等比数列。求原总分 $3a+2b+c$ 的最小值。
+\subq{3} 8 开头的四位整数 $N$ 恰有 6 个正因数，$5N$ 恰有 8 个。求 $N$ 的最大素因数的可能最大值。
+
+\q{5} 边长 1 英尺的正方形纸 $ABCD$，将 $C$ 折至 $AB$ 中点，折痕与 $AD,BC$ 分别交于 $E,F$。
+\subq{1} 若 $FC=a/b$ 英寸，$a/b$ 为最简分数，求 $10a+b$。
+\subq{2} 求梯形 $AFCE$ 的平方英寸面积。
+
+\q{6} 递推数列满足 $c_0=1$、$c_n=c_{n-1}+2n-1$。
+\subq{1} $1\le i\le2026$ 时，多少个 $c_i$ 的个位为 6 或 7？
+\subq{2} 正整数 $j$ 变化时，求所有可能的 $\gcd(c_j,c_{j+1})$ 之和。
+\subq{3} 在 $1\le n\le4$ 和正整数 $j$ 中，求 $\gcd(c_j,c_{j+n})$ 的最大值。
+
+\q{7} 令 $f(x)=67-|x+6|-|x-7|$。
+\subq{1} 求 $-67\le x\le67$ 时 $f(x)$ 的最大值。
+\subq{2} 求 $f$ 的图象与 $x$ 轴所围梯形面积的末三位。
+
+\q{8} 设以下三问的未知量分别为 $A,B,C$。
+\subq{1} 求图中阴影面积 $A$，$E$ 为 $DF$ 中点。标记 $B,C$ 为长度，右角为直角。图按原标注示意，$D,E,F$ 共线。
+\begin{center}
+\begin{tikzpicture}[scale=.65]
+\coordinate (P) at (-1.2,3); \coordinate (Q) at (0,3);
+\coordinate (R) at (0,0); \coordinate (D) at (2,0);
+\coordinate (T) at (5,0); \coordinate (U) at (2,-1.8);
+\coordinate (F) at (2.75,-1.8); \coordinate (E) at (2.375,-.9);
+\fill[blue!16] (P)--(Q)--(T)--(E)--(F)--(U)--(D)--(R)--cycle;
+\draw (P)--(Q)--(T)--(E)--(F)--(U)--(D)--(R)--cycle;
+\draw (Q)--(D) (Q)--(R) (D)--(T) (D)--(E);
+\draw (Q) ++(-.23,0) |- ++(.23,-.23) (R) ++(0,.23) -| ++(.23,-.23);
+\draw (D) ++(0,-.23) -| ++(.23,.23) (U) ++(0,.23) -| ++(.23,-.23);
+\path (P)--node[above]{$18-C$}(Q) (Q)--node[right]{$B$}(R)
+(R)--node[below]{$C$}(D) (D)--node[above]{$2$}(T)
+(D)--node[left]{$C$}(U) (U)--node[below]{$1$}(F);
+\node[above left] at (D) {$D$}; \node[below right] at (E) {$E$};
+\node[right] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+\subq{2} 两条船各运来 $A$ 只铃，分别取走 $C$ 和 121 只，剩下 $B$ 只。求 $B$。
+\subq{3} 两种影院设计容量相同，一种有 7 排各 $B$ 座及 6 排各 $C$ 座，另一种有 17 个贵宾座及 $A$ 个普通座。求 $C$。
+
+\section*{解答}
+\s{1} （1）$3/320=0.009375$，得 \ans{937}。（2）显然 $q\ge1$。令三个专心者坐在 $(2,1),(0,0),(1,0)$。第一人与第三人的距离平方之差为 $4-2x-2y$，故除已占座位外，$x+y<2$ 的唯一点 $(0,1)$ 更近第二人，其余均无需选第三人。前两人的距离平方之差为 $5-4x-2y$，故第二人恰接收 $(0,1),(0,2)$，其余可选第一人。以下有限枚举排除 $q=1$。设收到 $q,r$ 人者在 $Q,R$，其余听讲者在 $P$。凡与 $Q,R$ 中至少一人相邻且距 $P$ 超过 1 的非听讲座位，必跑向 $Q,R$ 之一。令 $N(X)$ 为 $X$ 的上下左右邻位，$d^2$ 为欧氏距离平方。第一层集合测试把需进一步计算的三元组缩至 32 个，再用精确距离排除这 32 个：
+\begin{quote}\ttfamily
+for Q, R in unordered\_pairs(grid):\\
+\quad U = (N(Q) | N(R)) - \{Q, R\}\\
+\quad for P in grid - \{Q, R\}:\\
+\qquad if len(U - (N(P) | \{P\})) >= 2: continue\\
+\qquad assert sum(min(d2(X,Q),d2(X,R)) < d2(X,P)\\
+\hspace*{5em}for X in grid - \{P,Q,R\}) >= 2
+\end{quote}
+因此答案为 \ans{2}。
+
+\s{2} （1）$159+1.59t>300$，最小整数 $t=\ans{89}$。（2）按余额乘数为正的利息模型，$100(1+k/1000)^2\ge101.1$，代入相邻的 $k=5,6$ 得最小 \ans{6}。（3）$0.8t+t^2/20=t$ 的正根为 \ans{4}。
+
+\s{3} （1）$x=20/80=1/4,\ y=20/40=1/2$，得 \ans{75}。（2）设两因子为 $a/100,b/100$。两端内移量相等给出 $a(200-b)=10000$。由 $1\le a,b\le99$ 知 $101\le200-b\le199$，$10000=2^4 5^4$ 在此区间唯一因数是 125，故 $(a,b)=(80,75)$，$k=0.6$，得 \ans{600}。
+
+\s{4} （1）隔板法为 $\binom{130}{17}$，其 2、5 进赋值分别至少为 3，故末三位 \ans{000}。（2）公差绝对值为 $d=b-c>0$。有 $(b-4)^2=(b+d)(b-d)$，所以 $d^2=8(b-2)$。必有 $d=4k,b=2+2k^2$。若允许公比为零，$k=1$ 给出 $(8,4,0)$，原总分为 \ans{32}。若采用官方解答的正次数、公比非零约定，最小可行 $k=2$，给 $(18,10,2)$ 与 \ans{76}。因为总分 $6b+2d$ 随 $k$ 严格递增，两种约定的最小性都成立。（3）因数分解类型只能为 $p^5$ 或 $p^2q$。前者乘 $5$ 后有 7 或 12 个因数。后者必须 $p=5$ 才会变为 8 个，故 $N=25q$，最大可取素数 $q=\ans{359}$。
+
+\s{5} 取 $A=(0,0),B=(12,0),C=(12,12),D=(0,12)$，$AB$ 中点是 $(6,0)$。折痕经过 $(9,6)$ 且斜率为 $-1/2$，所以 $E=(0,21/2),F=(12,9/2)$。（1）$FC=15/2$，得 \ans{152}。（2）$[AFCE]=(AE+FC)\cdot12/2=\ans{108}$。
+
+\s{6} （1）$c_n=n^2+1$。个位要求 $n$ 末位为 $4,5,6$，三种各 203 个，得 \ans{609}。（2）公因数整除 $2j+1$ 与 $j^2+1$，从而整除 $4(j^2+1)-(2j+1)^2+2(2j+1)=5$。$j=1,2$ 分别实现 $1,5$，答案 \ans{6}。（3）设 $g=\gcd(j^2+1,(j+n)^2+1)$。对 $n=1,3$，$g$ 必为奇数；$n=3$ 时 $3\nmid j^2+1$，由 $g\mid n(2j+n)$ 得 $g\mid2j+n$，因而 $g\mid n^2+4$。$n=1,3$ 的上界分别为 5、13，$j=2,5$ 达到。对 $n=2,4$，令 $m=j+n/2$。有 $g\mid2nm$，而 $j^2+1$ 的 2 进赋值不超过 1，故 $g$ 的奇部整除 $m$，也整除 $(n/2)^2+1$。两种上界为 2、10，$j=1$ 均达到。总上界 \ans{13} 已实现。
+
+\s{7} （1）在 $[-6,7]$ 函数恒为 $54$，两侧向外减小，最大值 \ans{54}。（2）零点是 $-33,34$，梯形面积 $(67+13)\cdot54/2=2160$，末三位 \ans{160}。
+
+\s{8} （1）上方梯形为 $10B$；下方两个三角形分别以 $1$ 和 $2$ 为底，垂直高为 $C$ 与 $C/2$，总计 $C$。故 $A=10B+C$。（2）$B=2A-C-121$。（3）$7B+6C=17+A$。代入得 $19B+C=121$、$5C=17+3B$，所以依次为 $A=\ans{67}$、$B=\ans{6}$、$C=\ans{7}$。
+
+\end{document}
+% === US-PMC-V-ADVANCED-TEAM-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\subq}[1]{\par\noindent（#1）\ignorespaces}
+\newcommand{\s}[1]{\par\needspace{3\baselineskip}\smallskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\ans}[1]{\ensuremath{\boxed{#1}}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 第五届宾大数学竞赛（费城）}\par\medskip
+{\large 高级组 · 团体卷}\par\medskip
+{\small 2026-04-18\quad 6 个题位}
+\end{center}
+\href{https://www.pennmathcontest.com/archive}{主办方档案}\quad
+\href{https://drive.google.com/file/d/1tUVQgk_B_M6m9-hyS0iUHI9Bqn8AOgqy/view}{官方题面}\quad
+\href{https://drive.google.com/file/d/1KuQpsCfV57yrCrVVnmEQXFKJM62G-Psm/view}{官方题解}
+
+\section*{题面}
+限时 90 分钟。共 6 道大题、18 个小问。第 1 至 5 题的小问答案为 $0$ 至 $999$ 的整数，第 6 题按各问要求作答。
+
+\q{1} 两座建筑均以地面层为 1 楼，楼层间距为 15 英尺。
+\subq{1} 第一座规划高 3000 英尺，跳过所有十进制编号含 $4$ 的楼层。顶楼编号是多少？
+\subq{2} 第二座规划高 3150 英尺，跳过十进制编号含 $4$ 或为 $4$ 的倍数的楼层。顶楼编号是多少？
+
+\q{2} 喷水口为原点，距盆沿水平距离 22.5 厘米，水流为 $y=-x^2/5+4x$。水瓶横截面高 20 厘米、宽 8 厘米，斜靠在盆沿，如图。
+\begin{center}
+\begin{tikzpicture}[x=.19cm,y=.15cm]
+\draw[->] (0,0)--(0,27); \draw[thick] (0,0)--(22.5,0) node[above right]{盆沿};
+\draw[thick,domain=0:20,samples=80] plot (\x,{-\x*\x/5+4*\x});
+\draw[blue,very thick] (15,15)--(24,-3)--(31.16,.58)--(22.16,18.58);
+\node[below left] at (0,0) {$(0,0)$};
+\end{tikzpicture}
+\end{center}
+\subq{1} 以能装最多水的角度放置时，若瓶底斜率为最简分数 $a/b$，求 $a+b$。
+\subq{2} 若瓶身为长方体，求在此角度下装满的百分数 $x$。
+
+\q{3} 音轨交叉淡化，以 $0\le t\le1$ 为时间参数。
+\subq{1} 音量分别为 $\sin(\pi t/2)$ 和 $\cos(\pi t/2)$。把后者写成 $\sin(a\pi/b-c\pi t/d)$，两分数约至最简且 $a/b<2$。求 $a+b+c+d$。
+\subq{2} 近似函数 $f_s(t)=t$、$f_w(t)=2t-t^2$ 的最大差值为 $f^*$，取到时为 $t^*$。若 $t^*+f^*=p/q$ 为最简分数，求 $10p+q$。
+\subq{3} 另取 $h(t)=at^3+bt^2+ct$，满足 $h(0)=0,h(1)=1,h(1/2)=\sin(\pi/4)$。写成
+\[
+a=d_1\pi+d_2-d_3\sqrt{d_4},\quad
+b=d_5\sqrt{d_6}-\frac{d_7\pi}{d_8}-d_9,\quad
+c=\frac{d_{10}\pi}{d_{11}}=\frac{\pi}{2}.
+\]
+求 $\sum_{i=1}^{11} d_i^2$。
+
+\q{4} 电子游戏里的三个场景。
+\subq{1} 十块拼图各有一个指定落点，随机五块从 $(-50,30)$ 出发，另五块从 $(50,30)$ 出发。两个落点为 $(0,30)$，其余组成以该点为圆心、半径 20 的正八边形，四个顶点为 $(-20,30),(0,10),(0,50),(20,30)$。若所有拼图的最短总移动距离可写成 $a+b\sqrt c+d\sqrt{e-f\sqrt g}$，求 $(a+b+c+d+e+f+g)\bmod1000$。
+\subq{2} 史莱姆每被击中一次颜色便循粉、黄、绿、蓝、红的顺序改变，红色再中一次便消失。各阶段速度依次为 $15,5,6,7,10$ 英尺每秒。每秒射击一次，每次命中概率 $1/2$。求从粉色开始到消失前的移动距离期望，向上取整。
+\subq{3} 背景为 $x$ 轴与 $y=\sqrt{1-x^2}$ 围成的半圆，高度不超过 $\sin7.5^\circ$ 的区域占比可写成 $(a\sqrt b-c\sqrt d+\pi)/(e\pi)$，求 $a+b+c+d+e$。
+
+\q{5} 纸上有锐角 $\angle ABC=k^\circ$。取 $D\in AB$ 使 $BD<AD$，过 $D$ 向 $BC$ 作垂线交于 $E$。过 $D$ 作垂直于 $DE$ 的 $\ell_1$；在 $DE$ 的延长方向取图示 $F$ 使 $D$ 为 $EF$ 中点，过 $F$ 作垂直于 $DF$ 的 $\ell_2$。过 $B$ 作 $BG\perp BC$，与 $\ell_2$ 交于 $H$。折纸使 $H$ 落到射线 $BA$ 上的 $L$，同时 $B$ 落到 $\ell_1$ 上的 $J$，使 $H,B$ 在折层上方。保持折叠，再将 $L$ 折到 $J$，把下层产生的折痕记为 $\ell_3$。展开后延长 $\ell_3$，它经过 $B$，与 $\ell_2$ 交于 $I$。
+\begin{center}
+\begin{tikzpicture}[scale=.68]
+\pgfmathsetmacro{\slope}{tan(18)} \pgfmathsetmacro{\heightD}{tan(54)}
+\pgfmathsetmacro{\xJ}{\heightD/\slope}
+\pgfmathsetmacro{\xI}{2*\heightD/tan(36)}
+\draw (0,0) node[below left]{$B$}--(5.5,0) node[right]{$C$};
+\draw (0,0)--(2.3,{2.3*\heightD}) node[above]{$A$};
+\draw (0,0)--(\xJ,\heightD) node[below right]{$J$};
+\draw[blue] (0,0)--(\xI,{2*\heightD}) node[above right]{$I$} node[pos=.53,below right]{$\ell_3$};
+\draw (0,0)--(0,3.4) node[above]{$G$};
+\draw (1,0) node[below]{$E$}--(1,{2*\heightD}) node[above]{$F$};
+\node[left] at (1,\heightD) {$D$};
+\draw (-.25,\heightD)--(5.6,\heightD) node[right]{$\ell_1$};
+\draw (-.25,{2*\heightD})--(5.6,{2*\heightD}) node[right]{$\ell_2$};
+\node[left] at (0,{2*\heightD}) {$H$};
+% Intersect the perpendicular through J with BA.
+\pgfmathsetmacro{\xKref}{(\heightD+\xJ/tan(36))/(\heightD+1/tan(36))}
+\draw[densely dashed] (\xJ,\heightD)--(\xKref,{\xKref*\heightD}) node[above]{$L$};
+\draw[red!75!black] ({\xJ/2+\slope*\heightD*.8},{-.3*\heightD})--({\xJ/2-\slope*\heightD*1.8},{2.3*\heightD});
+\end{tikzpicture}
+\end{center}
+\subq{1} 若 $k=67$，求 $\lfloor10m\angle ABI\rfloor$，角度以度计。
+\subq{2} 设 $x=\tan\angle ABI$、$y=\tan\angle ABC$，写作
+$y=(\sum_{i=1}^{10}c_ix^i)/(1+\sum_{i=1}^{10}d_ix^i)$，系数为整数。求 $\sum_{i=1}^{10}(c_i^2+d_i^2)$ 的最小值。
+
+\q{6} 考虑下列连分数：
+\[
+\text{(1)}\quad 1+\cfrac{1}{1+\cfrac{1}{1+\ddots}},
+\qquad
+\text{(2)}\quad\cfrac4{1+\cfrac{1^2}{2+\cfrac{3^2}{2+\cfrac{5^2}{2+\ddots}}}} .
+\]
+单连分数用 $[a_0;a_1,\ldots,a_n]$ 表示，截断所得称为渐近分数。
+\subq{1} 已知 (2) 收敛于 $\pi$，观察按奇偶编号的渐近分数有何特点，无须证明。
+\subq{2} 计算 (1) 的前四个渐近分数。
+\subq{3} 求 (1) 的精确值。
+\subq{4} 将 $331/101$ 写为有限单连分数。
+\subq{5} 将 $\sqrt{41}$ 写为单连分数。
+\subq{6} 证明 $\displaystyle \sqrt6=5-\cfrac{19}{10-\cfrac{19}{10-\cfrac{19}{10-\ddots}}}$。
+
+\section*{解答}
+\s{1} 官方以楼高除以层间距作为实际层数。（1）在不含 $4$ 的编号中，把十进制的 $0,1,2,3,5,6,7,8,9$ 顺次对应到九进制数字。第 200 个正整数对应 $200=(242)_9$，所以编号为 \ans{252}。（2）每 100 个连续编号（取整百开头）有 $9^2=81$ 个不含 $4$，其中 18 个为 4 的倍数，因为对允许的每一个十位数字，个位恰有两个合法选择使末两位被 4 整除。编号从 1 到 299，共 189 层；$300$ 至 $329$ 之中恰有 21 个合格，且 329 合格。答案 \ans{329}。若所给高度改作顶层地板相对地面的高度，地面层须额外计入，答案分别为 253、330。
+
+\s{2} （1）按官方模型，瓶口近端须让水流越过，近壁绕盆沿 $(45/2,0)$ 转动；最大倾角是与下降段相切的极限。近壁斜率 $u<0$ 满足
+\[
+x^2-5(4-u)x-\frac{225}{2}u=0,\qquad
+(4-u)^2+18u=0.
+\]
+根 $u=-8$ 对应切点 $x=30$，在盆外；$u=-2$ 对应 $x=15$。瓶底垂直近壁，斜率 $1/2$，得 \ans{3}。（2）液面水平通过低端瓶口；高端瓶口相对低端升高 $8/\sqrt5$，沿侧壁斜率 $-2$ 补到同高需走 4 厘米，故两壁浸没长 20 与 16。等深瓶的体积占比 $(20+16)/(2\cdot20)=90\%$，得 \ans{90}。
+
+\s{3} （1）$t=0$ 要求 $\sin(a\pi/b)=1$，取常用的 $0\le a/b<2$ 及 $c/d>0$ 相位、频率约定，得 $a/b=c/d=1/2$，答案 \ans{6}。原卷只给 $a/b<2$，允许 $a/b=1/2-2m$（正整数 $m$）也满足恒等式；同时 $c/d$ 可取相反数。若分子、分母均要求正整数，官方预期答案成立。（2）$f_w-f_s=t(1-t)$ 在 $t^*=1/2$ 处最大，$f^*=1/4$，得 \ans{34}。（3）由 $a+b=1-\pi/2$、$a+2b=4\sqrt2-2\pi$ 得 $a=\pi+2-4\sqrt2$、$b=4\sqrt2-3\pi/2-1$。按官方采用的无平方因子根式、既约分数表示，平方和为 \ans{64}；允许约分前的写法时平方和不唯一。
+
+\s{4} （1）偏左的三个落点分给左边、偏右的三个分给右边，严格优于任意反向分配；其余四个关于起点等距，均分即可。把正八边形中心平移到原点，左边五段长依次是 $30,50,10\sqrt{29}$ 和两段 $10\sqrt{29-10\sqrt2}$。全部相加后为 $160+20\sqrt{29}+40\sqrt{29-10\sqrt2}$，取原卷预期的约简根式，得 \ans{290}。（2）独立射击的每个颜色阶段平均历经两秒，距离期望 $2(15+5+6+7+10)=\ans{86}$。（3）令 $\theta=7.5^\circ$，底部色带面积为两侧扇形面积加中间三角形面积，即 $\pi/24+\sin\theta\cos\theta$。以 $\pi/2$ 除之得 $(3\sqrt6-3\sqrt2+\pi)/(12\pi)$，得 \ans{26}。
+
+\s{5} （1）令第一次折叠的反射为 $T$，则 $T(B)=J$、$T(H)=L$。因 $J$ 在 $BH$ 的垂直平分线上，$|BJ|=|HJ|=|BL|$，最后一个等号由 $T(H)=L,\ T(J)=B$ 得到。故 $B$ 位于 $JL$ 的垂直平分线 $\ell_3$。若 $K$ 为 $JL$ 中点，$M$ 为 $J$ 在 $BC$ 上的垂足，则 $JK=BH/2=JM$。图示构型中，$\angle LBK=\angle KBJ=\angle JBM$，因为前两角由等腰三角形 $BJL$ 对称，后两角由共有斜边 $BJ$ 且直角边相等的两个直角三角形得出。故 $m\angle ABI=67/3$，取整为 \ans{223}。（2）三倍角给出 $(3x-x^3)/(1-3x^2)$。这两个整系数多项式在 $\mathbb Q[x]$ 互素。任何其他合规的分子、分母都是分别乘同一个 $S\in\mathbb Z[x]$，由分母常数项为 1 先得 $S(0)=1$，再按系数递推证得其整数性。若 $\deg S=m>0$，$x$ 项的分子系数仍是 3，且在分子的 $x^{m+3}$ 项、分母的 $x^{m+2}$ 项分别新增绝对值至少为 1、3 的最高次系数，平方和至少 $9+1+9=19$。取 $S=1$ 即达下界 \ans{19}。
+
+\s{6} （1）取 $p_0=4$，则偶号从上、奇号从下逼近 $\pi$。（2）$1,2,3/2,5/3$。（3）截断值是相邻斐波那契数的比值，由斐波那契数通项收敛于 \ans{\frac{1+\sqrt5}{2}}。（4）欧几里得算法依次得商 $3,3,1,1,1,1,5$，故为 $[3;3,1,1,1,1,5]$。（5）取整部 6，之后的完全商依次为 $(\sqrt{41}+6)/5,(\sqrt{41}+4)/5,\sqrt{41}+6$，再回到首个完全商，故为 $[6;\overline{2,2,12}]$。（6）令 $u_1=10,\ u_{n+1}=10-19/u_n$。函数 $g(u)=10-19/u$ 在正半轴递增，且固定 $5+\sqrt6$。$u_1>5+\sqrt6$ 且 $u_2<u_1$，归纳得 $u_n$ 递减并以较大根 $5+\sqrt6$ 为下界。极限解 $u^2-10u+19=0$，故为 $5+\sqrt6$，于是 $5-19/u=\sqrt6$。
+
+\end{document}
