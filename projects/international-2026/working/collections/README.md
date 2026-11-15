@@ -19,7 +19,7 @@
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲与加勒比](#latin-america) | 34 |
 | [中东与非洲](#middle-east-africa) | 10 |
-| [美国与加拿大](#north-america) | 86 |
+| [美国与加拿大](#north-america) | 93 |
 | [北欧](#northern-europe) | 11 |
 | [俄罗斯](#russia) | 42 |
 | [塞尔维亚](#serbia) | 28 |
@@ -584,6 +584,13 @@
 | <a id="us-alabama-state-geo-2026"></a>[US-ALABAMA-STATE-GEO-2026](north-america.tex#L9265) | [全球补充](../additional-2026/README.md) |
 | <a id="us-alabama-state-algebra-ii-2026"></a>[US-ALABAMA-STATE-ALGEBRA-II-2026](north-america.tex#L9625) | [全球补充](../additional-2026/README.md) |
 | <a id="us-alabama-state-comp-2026"></a>[US-ALABAMA-STATE-COMP-2026](north-america.tex#L9959) | [全球补充](../additional-2026/README.md) |
+| <a id="us-unm-pnm-lviii-round1-2025"></a>[US-UNM-PNM-LVIII-ROUND1-2025](north-america.tex#L10302) | [全球补充](../additional-2026/README.md) |
+| <a id="us-wsmc-regional-topical-2026"></a>[US-WSMC-REGIONAL-TOPICAL-2026](north-america.tex#L10363) | [全球补充](../additional-2026/README.md) |
+| <a id="us-wsmc-regional-knowdown-2026"></a>[US-WSMC-REGIONAL-KNOWDOWN-2026](north-america.tex#L10521) | [全球补充](../additional-2026/README.md) |
+| <a id="us-wsmc-regional-team-2026"></a>[US-WSMC-REGIONAL-TEAM-2026](north-america.tex#L10667) | [全球补充](../additional-2026/README.md) |
+| <a id="us-wsmc-state-topical-2026"></a>[US-WSMC-STATE-TOPICAL-2026](north-america.tex#L10750) | [全球补充](../additional-2026/README.md) |
+| <a id="us-wsmc-state-knowdown-2026"></a>[US-WSMC-STATE-KNOWDOWN-2026](north-america.tex#L10934) | [全球补充](../additional-2026/README.md) |
+| <a id="us-wsmc-state-team-2026"></a>[US-WSMC-STATE-TEAM-2026](north-america.tex#L11032) | [全球补充](../additional-2026/README.md) |
 
 <a id="northern-europe"></a>
 

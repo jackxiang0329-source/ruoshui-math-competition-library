@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 15 日，本目录收录 **543 份赛卷、3,603 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 15 日，本目录收录 **550 份赛卷、3,765 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -849,3 +849,17 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [OPMAT · Gamma 组 · 资格赛第一轮](../collections/README.md#bo-opmat23-gamma-r1-2026) | 2026-08-10 | 13 | [原卷](https://opmat.fcpn.edu.bo/media/olimpiadas/23_Gamma_primera-prueba-de-clasificacion_2026_gamma_fase_1_preguntas.pdf) · [题面与解析](https://opmat.fcpn.edu.bo/media/olimpiadas/23_Gamma_primera-prueba-de-clasificacion_2026_solgama1.pdf) |
 | [OPMAT · Gamma 组 · 资格赛第二轮](../collections/README.md#bo-opmat23-gamma-r2-2026) | 2026-09-14 | 11 | [原卷](https://opmat.fcpn.edu.bo/media/olimpiadas/23_Gamma_segunda-prueba-de-clasificacion_2026_gama_fase_2_preguntas.pdf) · [题面与解析](https://opmat.fcpn.edu.bo/media/olimpiadas/23_Gamma_segunda-prueba-de-clasificacion_2026_solucion_gama_fase_2.pdf) |
 | [OPMAT · Gamma 组 · 决赛](../collections/README.md#bo-opmat23-gamma-final-2026) | 2026-10-19 | 5 | [题面与解析](https://opmat.fcpn.edu.bo/media/olimpiadas/23_Gamma_final_2026_gama_fase_final_2026_preguntas_soluciones.pdf) |
+
+## 2026 年 11 月 15 日续录 · 美国华盛顿州与新墨西哥州
+
+本批新增 7 份赛卷、162 个题位，均有中文题面和解答。华盛顿州地区赛、州赛各纳入专题卷、快答卷和团体建模卷。两份快答卷各保留一道原卷热身题并计入题位，两份团体卷各按一道大题计，完整保留各自 A–K 的 11 个小问。新墨西哥州 UNM–PNM 第一轮属于 2025–2026 赛季，实际于 2025 年 11 月举行，与已收录的[第二轮](../collections/README.md#us-unm-pnm-lviii-round2-2026)配套。[逐卷质检](../../qa/batches-2026-11-15.md#batch-2026-11-15-wsmc-unm)
+
+| 赛卷 | 日期 | 题位 | 主办方底本 |
+|---|---|---:|---|
+| [新墨西哥州 UNM–PNM 高中数学竞赛 · 2025–2026 赛季 · 第一轮](../collections/README.md#us-unm-pnm-lviii-round1-2025) | 2025-11-07 至 11-10 | 10 | [官方题面](https://mathcontest.unm.edu/PastContests/2025-2026/2025-2026_Problems1.pdf) · [官方解答](https://mathcontest.unm.edu/PastContests/2025-2026/2025-2026_Solutions1.pdf) · [赛程](https://mathcontest.unm.edu/) |
+| [华盛顿州高中数学竞赛 · 地区赛 · 专题卷](../collections/README.md#us-wsmc-regional-topical-2026) | 2026-03-11 | 30 | [官方卷与答案](https://drive.google.com/file/d/1uBnmkXQ8G2O1XZlaKTz0_ptnQiwcmmn-/view) · [主办方档案](https://www.wsmc.net/hs-contest-events) |
+| [华盛顿州高中数学竞赛 · 地区赛 · 快答卷](../collections/README.md#us-wsmc-regional-knowdown-2026) | 2026-03-11 | 57 | [官方卷与答案](https://drive.google.com/file/d/1a0AGObtAY7nSN6-IrOlMUcvqHzAc00ZI/view) · [主办方档案](https://www.wsmc.net/hs-contest-events) |
+| [华盛顿州高中数学竞赛 · 地区赛 · 团体建模](../collections/README.md#us-wsmc-regional-team-2026) | 2026-03-11 | 1 | [官方卷与样解](https://drive.google.com/file/d/1welE3wh7BXeS7Ybk95KG19ImQLNwJZ1F/view) · [主办方档案](https://www.wsmc.net/hs-contest-events) |
+| [华盛顿州高中数学竞赛 · 州赛 · 专题卷](../collections/README.md#us-wsmc-state-topical-2026) | 2026-04-18 | 30 | [官方卷与答案](https://drive.google.com/file/d/1LH1XpCb8mn-FDApqIgW50ykNtKA_ABBh/view) · [主办方档案](https://www.wsmc.net/hs-contest-events) |
+| [华盛顿州高中数学竞赛 · 州赛 · 快答卷](../collections/README.md#us-wsmc-state-knowdown-2026) | 2026-04-18 | 33 | [官方卷与答案](https://drive.google.com/file/d/1LRzQqUuwfiBeyX9V6X-JUohoXc7pYox3/view) · [主办方档案](https://www.wsmc.net/hs-contest-events) |
+| [华盛顿州高中数学竞赛 · 州赛 · 团体建模](../collections/README.md#us-wsmc-state-team-2026) | 2026-04-18 | 1 | [官方卷与样解](https://drive.google.com/file/d/1XzOnBevVH4BNqBxrflzoILqm1MecjKxX/view) · [主办方档案](https://www.wsmc.net/hs-contest-events) |
