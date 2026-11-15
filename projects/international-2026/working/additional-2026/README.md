@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 15 日，本目录收录 **606 份赛卷、4,644 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 15 日，本目录收录 **608 份赛卷、4,658 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -1003,3 +1003,13 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 |---|---|---:|---|
 | [越南河内市高中数学选拔赛 · A 组](../collections/README.md#vn-hanoi-hsg-tst-a-2026) | 2026-09-14 | 20 | [底本 PDF](https://drive.google.com/file/d/1BU9cM7trYqmOvGcz0bNKGyNoxN320j6A/view) |
 | [越南河内市高中数学选拔赛 · B 组](../collections/README.md#vn-hanoi-hsg-tst-b-2026) | 2026-09-14–15 | 8 | [底本 PDF](https://toanmath.com/toanmath-pdf/de-chon-doi-tuyen-thi-hsg-qg-mon-toan-thpt-nam-2026-2027-so-gddt-ha-noi.pdf) |
+
+
+## 2026 年 11 月 15 日续录 · 越南永隆省与老街省
+
+新增两卷、14 道解答题。永隆卷的两场各自从第 1 题编号，老街卷两天采用连续编号。[质检与原题说明](../../qa/batches-2026-11-15.md#batch-2026-11-15-vinh-long-lao-cai)
+
+| 赛卷 | 比赛日期 | 题位 | 底本 |
+|---|---|---:|---|
+| [越南永隆省高中数学选拔赛](../collections/README.md#vn-vinhlong-tst-2026) | 2026-09-11 | 8 | [扫描题面及参考解](https://drive.google.com/file/d/1EMogxXutD9LeG2yxc9VIYgQkKwwwAdkb/view) |
+| [越南老街省高中数学选拔赛](../collections/README.md#vn-laocai-tst-2026) | 2026-09-15–16 | 6 | [扫描题面及参考解](https://drive.google.com/file/d/1-yMNjgX2Dgz1RrTs91ooah8UH2nd1cLW/view) |
