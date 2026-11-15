@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 15 日，本目录收录 **557 份赛卷、3,881 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 15 日，本目录收录 **566 份赛卷、3,988 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -877,3 +877,19 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [布朗大学数学奥林匹克 · Redpoint 谜题轮](../collections/README.md#us-brumo-redpoint-2026) | 2026-02-28 | 24 | [官方题面](https://www.brumo.org/s/mystery.pdf) · [官方题解](https://www.brumo.org/s/BrUMO-2026-Redpoint-Solutions.pdf) |
 | [布朗大学数学奥林匹克 · Guts 快答轮](../collections/README.md#us-brumo-guts-2026) | 2026-02-28 | 36 | [官方题面](https://www.brumo.org/s/guts-acmp.pdf) · [官方题解](https://www.brumo.org/s/BrUMO-2026-Guts-Solutions.pdf) |
 | [美国犹他州数学奥林匹克 · 正式赛卷](../collections/README.md#us-utah-math-olympiad-2026) | 2026-04-11 | 6 | [官方题面](https://utahmath.org/doc/2026UtahMathOlympiad.pdf) · [官方题解](https://utahmath.org/doc/2026UtahMathOlympiadSolutions.pdf) |
+
+## 2026 年 11 月 15 日续录 · 加拿大 CEMC 与阿尔伯塔高中数学竞赛
+
+本批新增 9 份中文赛卷、107 个题位，逐题附解答。加拿大团体数学竞赛接力轮保留三组、每组三座的传答顺序。阿尔伯塔第一轮属于 2025–2026 赛季，按原卷记为 2025 年 11 月 18 日，可与已收录的[第二轮](../collections/README.md#ca-ahsmc-part2-2026)配套使用。[CEMC 官方档案](https://cemc.uwaterloo.ca/resources/past-contests) · [阿尔伯塔官方档案](https://www.ualberta.ca/en/mathematical-and-statistical-sciences/outreach/alberta-high-school-math-competition/index.html) · [逐卷质检](../../qa/batches-2026-11-15.md#batch-2026-11-15-cemc-canada)
+
+| 赛卷 | 比赛日期 | 题位 | 底本 |
+|---|---|---:|---|
+| [加拿大团体数学竞赛 · 个人卷](../collections/README.md#ca-ctmc-individual-2026) | 2026-04-08（滑铁卢会场） | 10 | [官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026CTMCProblems.html) · [官方题解](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026CTMCSolutions.html) |
+| [加拿大团体数学竞赛 · 团体卷](../collections/README.md#ca-ctmc-team-2026) | 2026-04-08（滑铁卢会场） | 25 | [官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026CTMCProblems.html) · [官方题解](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026CTMCSolutions.html) |
+| [加拿大团体数学竞赛 · 接力卷](../collections/README.md#ca-ctmc-relay-2026) | 2026-04-08（滑铁卢会场） | 9 | [官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026CTMCProblems.html) · [官方题解](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026CTMCSolutions.html) |
+| [加拿大 Fryer 数学竞赛 · 九年级卷](../collections/README.md#ca-cemc-fryer-2026) | 2026-04-01 至 04-02 | 4 | [官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026FryerContest.html) · [官方题解](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026FryerSolution.html) |
+| [加拿大 Galois 数学竞赛 · 十年级卷](../collections/README.md#ca-cemc-galois-2026) | 2026-04-01 至 04-02 | 4 | [官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026GaloisContest.html) · [官方题解](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026GaloisSolution.html) |
+| [加拿大 Hypatia 数学竞赛 · 十一年级卷](../collections/README.md#ca-cemc-hypatia-2026) | 2026-04-01 至 04-02 | 4 | [官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026HypatiaContest.html) · [官方题解](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026HypatiaSolution.html) |
+| [加拿大 Euclid 数学竞赛 · 十二年级卷](../collections/README.md#ca-cemc-euclid-2026) | 2026-03-31 至 04-01 | 10 | [官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026EuclidContest.html) · [官方题解](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026EuclidSolution.html) |
+| [加拿大 Fermat 数学竞赛 · 十一年级卷](../collections/README.md#ca-cemc-fermat-2026) | 2026-02-25 至 02-26 | 25 | [官方题面](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026FermatContest.html) · [官方题解](https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026FermatSolution.html) |
+| [阿尔伯塔高中数学竞赛 · 2025–2026 赛季 · 第一轮](../collections/README.md#ca-ahsmc-part1-2025) | 2025-11-18 | 16 | [官方题面](https://drive.google.com/file/d/1YO6AYqo4ow1yzO3I5ZGlne-kqTp7q6rX/view) · [官方题解](https://drive.google.com/file/d/1mryjV6s1GkoE7_N9HxpE3RXnuKy6xUaF/view) |

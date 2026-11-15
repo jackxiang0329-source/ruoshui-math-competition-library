@@ -19,7 +19,7 @@
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲与加勒比](#latin-america) | 34 |
 | [中东与非洲](#middle-east-africa) | 10 |
-| [美国与加拿大](#north-america) | 100 |
+| [美国与加拿大](#north-america) | 109 |
 | [北欧](#northern-europe) | 11 |
 | [俄罗斯](#russia) | 42 |
 | [塞尔维亚](#serbia) | 28 |
@@ -598,6 +598,15 @@
 | <a id="us-brumo-redpoint-2026"></a>[US-BRUMO-REDPOINT-2026](north-america.tex#L11451) | [全球补充](../additional-2026/README.md) |
 | <a id="us-brumo-guts-2026"></a>[US-BRUMO-GUTS-2026](north-america.tex#L11538) | [全球补充](../additional-2026/README.md) |
 | <a id="us-utah-math-olympiad-2026"></a>[US-UTAH-MATH-OLYMPIAD-2026](north-america.tex#L11720) | [全球补充](../additional-2026/README.md) |
+| <a id="ca-ctmc-individual-2026"></a>[CA-CTMC-INDIVIDUAL-2026](north-america.tex#L11806) | [全球补充](../additional-2026/README.md) |
+| <a id="ca-ctmc-team-2026"></a>[CA-CTMC-TEAM-2026](north-america.tex#L11880) | [全球补充](../additional-2026/README.md) |
+| <a id="ca-ctmc-relay-2026"></a>[CA-CTMC-RELAY-2026](north-america.tex#L12014) | [全球补充](../additional-2026/README.md) |
+| <a id="ca-cemc-fryer-2026"></a>[CA-CEMC-FRYER-2026](north-america.tex#L12096) | [全球补充](../additional-2026/README.md) |
+| <a id="ca-cemc-galois-2026"></a>[CA-CEMC-GALOIS-2026](north-america.tex#L12146) | [全球补充](../additional-2026/README.md) |
+| <a id="ca-cemc-hypatia-2026"></a>[CA-CEMC-HYPATIA-2026](north-america.tex#L12196) | [全球补充](../additional-2026/README.md) |
+| <a id="ca-cemc-euclid-2026"></a>[CA-CEMC-EUCLID-2026](north-america.tex#L12246) | [全球补充](../additional-2026/README.md) |
+| <a id="ca-cemc-fermat-2026"></a>[CA-CEMC-FERMAT-2026](north-america.tex#L12320) | [全球补充](../additional-2026/README.md) |
+| <a id="ca-ahsmc-part1-2025"></a>[CA-AHSMC-PART1-2025](north-america.tex#L12481) | [全球补充](../additional-2026/README.md) |
 
 <a id="northern-europe"></a>
 

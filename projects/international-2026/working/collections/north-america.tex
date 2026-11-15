@@ -11802,3 +11802,776 @@ s(x^2+y^2)+ax+by+c=0.
 当 $s=0$ 且 $c=0$ 时，直线过原点，故相应变换仍保持该直线。若 $Q$ 正好是原点，后两组的条件令 $c=0$，且经 $Q$，于是 $s=0$，它们全为过反演中心的直线，在原图中也过反演中心。若对称反射固定 $Q$ 或正反演固定 $Q$，所有相应广义圆在 $Q$ 的切线相同：反射情形切线垂直于对称轴，正反演情形切线垂直于 $Q$ 的径向（可直接在已列方程取梯度）。逆回去后一组直线平行。于是四组均满足题意。
 
 \end{document}
+% === CA-CTMC-INDIVIDUAL-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\four}[4]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\s{#1}{}}
+\newcommand{\opts}[5]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\quad (E) $#5$\par}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 加拿大团体数学竞赛}\par\medskip
+{\large 个人卷}\par\medskip
+{\small 2026-04-08（滑铁卢会场）\quad 10 题位}
+\end{center}
+\href{https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026CTMCProblems.html}{官方题面}\quad \href{https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026CTMCSolutions.html}{官方题解}
+
+
+
+\section*{题面}
+
+限时 45 分钟。除非另有说明，答案用化简后的精确值。
+
+\q{1} 计算 $3^2+2^3$。
+
+\q{2} 用 $2026$ 的全部数位能组成多少个不同的四位正整数？
+
+\q{3} 某行星的一天有 $16$ 个当地小时，每个当地小时等于 $15$ 个地球分钟。一地球日相当于当地几天？
+
+\q{4} 若 $a^4=3$，求 $(a^2+1/a^2)^2$。
+
+\q{5} $900$ 的正约数中有多少个完全平方数？
+
+\q{6} 实数 $x,y,z$ 均非零，且 $x=11z-2y,z=2x-3y$。求 $x/y$。
+
+\q{7} 正六边形 $ABCDEF$ 中，$G,H,J$ 分别在 $AB,CD,EF$ 上。三个梯形 $AGJF,CHGB,EJHD$ 全等，且 $GH=HJ=JG=3$。求正六边形面积。
+
+\q{8} 抛物线 $y=-2x^2+16x+k$ 与直线 $y=kx+14$ 交于 $A,B$，中点为 $(7/2,21)$。求 $AB$。
+
+\q{9} 用 $A,B$ 组成长度为 $18$ 的字串，不能连续出现四个 $A$，且任意相邻两次出现的 $B$ 之间至少有两个 $A$。求字串数。
+
+\q{10} 等差数列首项 $8$、公差 $45$，另一等差数列首项 $233$、整数公差 $d$。大于 $2026$ 的公共项中，第二小是 $2258$。求所有可行 $d$ 的和。
+
+\clearpage\section*{参考解答}
+
+\sol{1} 两项分别为 $9,8$，和为 $17$。
+
+\sol{2} 首位取 $6$ 时余三位有 $3!/2!=3$ 种，首位取 $2$ 时有 $3!=6$ 种，共 $9$ 个。
+
+\sol{3} 每当地日等于 $16\cdot15=240$ 个地球分钟，故 $1440/240=6$ 天。
+
+\sol{4} 展开得 $a^4+2+a^{-4}=3+2+1/3=16/3$。
+
+\sol{5} $d^2\mid900$ 等价于 $d\mid30$，由 $30=2\cdot3\cdot5$ 得 $2^3=8$ 个。
+
+\sol{6} 消去 $z$ 得 $x=22x-35y$，故 $x/y=35/21=5/3$。
+
+\sol{7} 三个梯形的平行边分别是内三角形各边和正六边形原边。设六边形边长 $s$。在 $AGJF$ 中 $JG\parallel FA$，取垂直于 $FA$ 的投影，$AB,FE$ 与 $FA$ 夹角的正弦相等，因此 $AG=FJ$。同理 $BG=CH,\ DH=EJ$。又各梯形全等，且每个梯形的两腰等长，故所有这些短线段等长，$G,H,J$ 均为中点。正六边形内切圆半径为 $\sqrt3s/2$，三中点相隔 $120^\circ$，所以 $GH=3s/2=3$，$s=2$，六边形面积 $6\sqrt3$。
+
+\sol{8} 把中点代入直线得 $k=2$。消去 $y$ 得 $x^2-7x+6=0$，两点为 $(1,16),(6,26)$，距离 $5\sqrt5$。
+
+\sol{9} 若有 $b$ 个 $B$，中间各有 $2$ 或 $3$ 个 $A$，两端各有 $0$ 至 $3$ 个。总长度约束给 $4\le b\le6$。对固定 $b$，数为 $(1+x+x^2+x^3)^2(1+x)^{b-1}$ 的 $x^{20-3b}$ 系数。$b=4,5,6$ 时分别为 $5,52,23$，合计 $80$。
+
+\sol{10} 公差必须为正且整除 $2258-233=2025$。公共项的间隔是 $L=\operatorname{lcm}(45,d)$。因 $2258-L>2026$ 且 $2258-2L\le2026$，所以 $116\le L\le231$。检查 $d=3^a5^b$（$0\le a\le4,0\le b\le2$），可取 $27,135,25,75,225$，和为 $487$。
+
+\end{document}
+% === CA-CTMC-TEAM-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\four}[4]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\s{#1}{}}
+\newcommand{\opts}[5]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\quad (E) $#5$\par}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 加拿大团体数学竞赛}\par\medskip
+{\large 团体卷}\par\medskip
+{\small 2026-04-08（滑铁卢会场）\quad 25 题位}
+\end{center}
+\href{https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026CTMCProblems.html}{官方题面}\quad \href{https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026CTMCSolutions.html}{官方题解}
+
+
+
+\section*{题面}
+
+限时 45 分钟。除非另有说明，答案用化简后的精确值。
+
+\q{1} 用 $1\times1\times2$ 的砖拼实心长方体。图中正面三行，每行一格 $1\times1$ 和一格 $1\times2$；右侧三行，每行宽为 $4$、高为 $1$。要用多少块砖？
+
+\q{2} 若 $4\le a\le20$，求 $100/a$ 的最大值。
+
+\q{3} 一个正方形与半径为 $2$ 的圆等积。求正方形边长。
+
+\q{4} 圆心周围五个角分别为 $90^\circ,x^\circ,2x^\circ,3x^\circ,y^\circ$，且 $x+y=60$。求 $y$。
+
+\q{5} 一个三位数十位为零，首尾数字之和为 $11$。反转数位所得数比原数大 $495$。求原数。
+
+\q{6} 自 $(0,0)$ 出发，红折线重复向右 $1$ 再向上 $1$，蓝折线重复向上 $2$ 再向右 $2$。除起点外两线相遇 $2026$ 次。求围成的面积。
+
+\q{7} 若正整数 $a,b$ 满足 $65/49=1+1/(a+1/b)$，求 $(a,b)$。
+
+\q{8} 四个外切相接的固定中心圆轮 $A,B,C,D$ 半径依次为 $1,5,2,3$ 厘米，无滑动。若 $D$ 转速为每秒一转，求 $A$ 每秒转数。
+
+\q{9} 质数 $a,b,c$ 满足 $2a+5b+10c=155$ 与 $c-b=4$。求三数。
+
+\q{10} 键盘从上到下三行分别为 \texttt{QWERTYUIOP}、\texttt{ASDFGHJKL}、\texttt{ZXCVBNM}。前两行首字母对齐，第三行的 Z 在 S 正下方。从 Q 出发，每次向正右或正下方移到紧接的字母，求到 M 的路径数。
+
+\q{11} 从 \texttt{CANDY} 开始，每轮依次交换位置 $(1,2),(3,5),(2,4)$，重复 $2026$ 轮。求最终字符串。
+
+\q{12} 用 $S_n$ 表示 $n$ 的数位和。已知恰有一个正整数 $c$ 满足 $c=11S_c$。求 $c$。
+
+\q{13} 在边长为 $12$ 的正方形 $ABCD$ 中，$A,E,F,B$ 依序共线，$G$ 在 $DC$ 上，$FG\parallel BC$，且 $EF=6$。对角线 $BD$ 平分 $\triangle GEF$ 面积。求 $AB/AE$。
+
+\q{14} 整数 $d>1$，$332,456,549$ 除以 $d$ 的余数相同。求 $d$。
+
+\q{15} 三杯均匀液体体积为 $40,50,50$ 毫升，含酸率分别为 $10\%,20\%,30\%$。取出 $60$ 毫升配成含酸率 $25\%$ 的溶液后，将所有余液混合，求其含酸率。
+
+\q{16} 一个 $n$ 项等比数列 $t_1,\ldots,t_n$ 的首末项积为 $3$，全体项之积为 $6561$。求 $n$。
+
+\q{17} 角度整数 $x$ 在 $0,\ldots,359$ 上均匀随机。求 $4\sin x\cos x+2\sin x>2\sqrt3\cos x+\sqrt3$ 的概率。
+
+\q{18} 正整数 $x,y,z$ 两两不同。求 $42xyz+21yz+14xz+6xy+2x+3y+7z+1$ 的最小无平方因子取值。
+
+\q{19} 等腰三角形 $ABC$ 中 $AB=AC$，$M$ 是 $BC$ 中点，$D$ 在线段 $AM$ 上且 $MD=1,AD=10,\angle BDC=3\angle BAC$。求周长。
+
+\q{20} 若 $\sum_{k=1}^{n}(\log_{2^k}3)(\log_{3^{k+1}}2)=7/8$，求 $n$。
+
+\q{21} 两只蚂蚁从 $(1,2)$ 与 $(6,5)$ 出发，每步各独立随机向右或向上、向左或向下移动一格，每个可选方向等概率。求双方各走四步后同点的概率。
+
+\q{22} 把 $475$ 写成 $n>1$ 个连续正整数的和。$n$ 有多少种可能？
+
+\q{23} $k>0$，问何时 $x^2+2x+y^2=k^2-1$ 和 $x^2-2x+y^2=k^{-2}-1$ 有公共实解。
+
+\q{24} $4\times4$ 棋盘内选四格涂红，旋转 $90^\circ$ 的整数倍可重合者视为同一类。求不同类数。
+
+\q{25} 设 $u=\sqrt{1+\sqrt{1+x}}$。在原式有定义的实数 $x$ 中，求 $1-32/(1+u)^3-32/(1-u)^3-16/(1+u)^4-16/(1-u)^4$ 的最大值。
+
+\clearpage\section*{参考解答}
+
+\sol{1} 长方体体积 $3\cdot3\cdot4=36$，每砖体积 $2$，故有 $18$ 块。
+
+\sol{2} 正分母最小时分数最大，所以为 $25$。
+
+\sol{3} 面积为 $4\pi$，边长 $2\sqrt\pi$。
+
+\sol{4} 有 $6x+y=270$，减去 $x+y=60$ 得 $x=42$，故 $y=18$。
+
+\sol{5} 设首尾为 $a,b$。有 $99(b-a)=495$、$a+b=11$，所以 $a=3,b=8$，原数 $308$。
+
+\sol{6} 连续交点为 $(2j,2j)$，每相邻两点间围成一个边长 $2$ 的正方形去掉右下的一格。面积 $3$，故总面积 $6078$。
+
+\sol{7} 取倒数得 $a+1/b=49/16=3+1/16$。因 $1/b$ 在 $(0,1]$，且和不是整数，故 $a=3,b=16$。
+
+\sol{8} 各接触点的圆周线速度大小相同，故转速与半径成反比。$A$ 每秒 $3$ 转，与 $D$ 方向相反。
+
+\sol{9} 模 $5$ 得 $5\mid a$，故 $a=5$。代入有 $b+2c=29$，解得 $b=7,c=11$。
+
+\sol{10} 在矩形格坐标中需要七次向右、两次向下。只不能连续以下、下开始（A 正下方无键），故有 $\binom92-1=35$ 条。
+
+\sol{11} 单轮等效于一个三循环及一个二循环，周期 $6$。$2026\equiv4\pmod6$，执行四轮依次得到 \texttt{ADYCN, DCNAY, CAYDN, ADNCY}，故输出 \texttt{ADNCY}。
+
+\sol{12} $S_{198}=18$，故 $198$ 满足。也可证明唯一性：由模 $9$ 及 $11$ 整除，$99\mid c$。若位数至少四，则 $10^{k-1}>99k$，不可能等于 $11S_c$；至多三位时 $c\le297$，检验 $99,198,297$ 即可。
+
+\sol{13} 置 $A=(0,0),B=(12,0),D=(0,12),E=(e,0)$。$BD$ 与 $FG$、$EG$ 分别相交于 $N=(e+6,6-e)$、$M=(4+2e/3,8-2e/3)$。三角形 $GMN$ 的面积为 $(6+e)^2/6$，应等于 $36/2$。故 $e=6(\sqrt3-1)$，比值为 $\sqrt3+1$。
+
+\sol{14} $d$ 必须整除差 $124,93$。它们的最大公因数是质数 $31$，故 $d=31$。
+
+\sol{15} 原有酸 $4+10+15=29$ 毫升，取走 $15$ 毫升，余液 $80$ 毫升含酸 $14$ 毫升，故 $17.5\%$。
+
+\sol{16} 对任何 $i$ 都有 $t_i t_{n+1-i}=3$。连乘得 $(6561)^2=3^n$，故 $n=16$。
+
+\sol{17} 移项因式分解为 $(2\sin x-\sqrt3)(2\cos x+1)>0$。同时为正时 $60<x<120$，共 $59$ 个；同时为负时 $120<x<240$，共 $119$ 个。比率 $178/360=89/180$。
+
+\sol{18} 它等于 $(2x+1)(3y+1)(7z+1)$。$z=1$ 给因子 $8$，$y=1$ 给因子 $4$，皆排除。若 $x\ge2$，$y,z\ge2$ 且不同，仅用最粗下界 $5\cdot7\cdot15=525>462$。故只查 $x=1$。若 $z\ge3$，最小候选为 $(y,z)=(2,3)$ 得 $3\cdot7\cdot22=462$，而若 $z=2$，$y\ge3$ 时最小为 $3\cdot10\cdot15=450$，有平方因子；$y\ge4$ 时已达 $585$。所以最小取值为 $462=2\cdot3\cdot7\cdot11$，在 $(1,2,3)$ 达到。
+
+\sol{19} 令 $CM=x,\angle MAC=\theta$。得 $\angle MDC=3\theta$，$\angle DCA=2\theta$。在 $\triangle ADC$ 用正弦定理化为 $\cos\theta=5/\sqrt{1+x^2}$；又直角三角形 $AMC$ 给 $\cos\theta=11/\sqrt{121+x^2}$。平方求得 $x=11/2$，此时 $\tan\theta=1/2$，故 $0<3\theta<90^\circ$，且 $\tan(3\theta)=11/2=x$，确实满足原角度条件。周长为 $11(1+\sqrt5)$。
+
+\sol{20} 换底给乘积 $1/[k(k+1)]=1/k-1/(k+1)$。相消得 $1-1/(n+1)=7/8$，故 $n=7$。
+
+\sol{21} 令第二只路径倒向，从第一只终点接上，合成从 $(1,2)$ 到 $(6,5)$ 的八步路径。所有 $2^8$ 对走法等概率，合格者要五步向右、三步向上，共 $\binom85$ 条，故概率 $7/32$。
+
+\sol{22} 若首项为 $a$，则 $n(2a+n-1)=950$。因 $a\ge1$，$n(n+1)\le950$，故 $n\le30$；该范围内 $950$ 的大于 $1$ 的因数为 $2,5,10,19,25$。逐一得正整数首项，故有 $5$ 种。
+
+\sol{23} 配方可见两圆的半径为 $k,1/k$，圆心距 $2$。半径和总不小于 $2$，尚需 $\lvert k-1/k\rvert\le2$。解这两个不等式得 $\sqrt2-1\le k\le\sqrt2+1$。
+
+\sol{24} 恒等旋转固定 $\binom{16}{4}$ 种；半周固定 $\binom82$ 种；两个四分之一周旋转各固定 $4$ 种。取固定点数平均，得 $(1820+28+4+4)/4=464$。
+
+\sol{25} 实数定义域为 $x>-1$。通分并代入 $u^2=1+\sqrt{1+x}$，原式化为 $1-32(3-5x)/(1+x)^2$。令 $v=1/(1+x)>0$，得 $1+160v-256v^2=26-256(v-5/16)^2$。故最大值为 $26$，在 $x=11/5$ 达到。
+
+\end{document}
+% === CA-CTMC-RELAY-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\four}[4]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\s{#1}{}}
+\newcommand{\opts}[5]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\quad (E) $#5$\par}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 加拿大团体数学竞赛}\par\medskip
+{\large 接力卷}\par\medskip
+{\small 2026-04-08（滑铁卢会场）\quad 9 题位}
+\end{center}
+\href{https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026CTMCProblems.html}{官方题面}\quad \href{https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026CTMCSolutions.html}{官方题解}
+
+
+
+\section*{题面}
+
+三组接力各有三个座次。第二座接第一座的答案，第三座接第二座的答案。
+
+\subsection*{第一组接力}
+
+\q{1a} 若 $x+3=5$，求 $2x+4$。
+
+\q{1b} 令 $t$ 为上一座答案。三角形顶点为 $(-5,3),(3,3),(2,t)$，求面积。
+
+\q{1c} 令 $t$ 为上一座答案。二次函数 $f(x)=(x-b)(x-3)$ 满足 $f(1)=t$，求 $f(5)$。
+
+\subsection*{第二组接力}
+
+\q{2a} 数轴上依次为 $P,Q,R,S$，$P=4,R=32$，且 $PS=3PR/2,QR=RS$。求 $Q$ 的坐标。
+
+\q{2b} 令 $t$ 为上一座答案。两直线 $6x-3y+t=0$ 与 $ax-2y+24=0$ 的横截距相同。求第二条直线的斜率。
+
+\q{2c} 令 $t$ 为上一座答案。求 $2(x-3)\sqrt x=tx$ 的最大实数解。
+
+\subsection*{第三组接力}
+
+\q{3a} 一个平角由 $23^\circ,2x^\circ,61^\circ$ 三个相邻角组成。求 $x$。
+
+\q{3b} 令 $t$ 为上一座答案。某人起初有 $d$ 加元，把原数的一半借给亲人、五分之一捐出，剩 $t$ 加元。求 $d$。
+
+\q{3c} 令 $t$ 为上一座答案。周长为 $t$ 的矩形一边为 $17$，另外一对相对边分别写作 $5y-x$ 与 $2y+5x$。求 $x$。
+
+\clearpage\section*{参考解答}
+
+\subsection*{第一组接力}
+
+\sol{1a} $x=2$，所以结果是 $8$。
+
+\sol{1b} 水平底边长 $8$，高为 $\lvert t-3\rvert$，所以面积为 $4\lvert t-3\rvert=20$。
+
+\sol{1c} $2(b-1)=t$，因此 $f(5)=2(5-b)=8-t=-12$。
+
+\subsection*{第二组接力}
+
+\sol{2a} $PR=28,PS=42$，所以 $S=46$，$QR=14$，得 $Q=18$。
+
+\sol{2b} 两截距分别为 $-t/6,-24/a$，得 $a=144/t$，斜率为 $a/2=72/t=4$。
+
+\sol{2c} $x=0$ 为解。若 $x>0$，令 $u=\sqrt x$ 并除以 $2u$，得 $u^2-2u-3=0$，唯一正根 $u=3$，故最大解是 $9$。
+
+\subsection*{第三组接力}
+
+\sol{3a} $2x=180-23-61=96$，故 $x=48$。
+
+\sol{3b} $t=d(1-1/2-1/5)=3d/10$，所以 $d=10t/3=160$。
+
+\sol{3c} 相对边相等给 $y=2x$，则该边长 $9x$。周长 $18x+34=160$，故 $x=7$。
+
+\end{document}
+% === CA-CEMC-FRYER-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\four}[4]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\s{#1}{}}
+\newcommand{\opts}[5]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\quad (E) $#5$\par}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 加拿大 Fryer 数学竞赛}\par\medskip
+{\large 九年级卷}\par\medskip
+{\small 2026-04-01 至 04-02\quad 4 题位}
+\end{center}
+\href{https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026FryerContest.html}{官方题面}\quad \href{https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026FryerSolution.html}{官方题解}
+
+
+
+\section*{题面}
+
+限时 75 分钟。每道大题保留原卷的小问。
+
+\q{1} 方格的单位长度为 $1$。\par (a) 从 $8\times6$ 的矩形去掉一个单位正方形，求余下的面积。\par (b) 改为去掉一个底为 $6$、高为 $2$ 的三角形，求余面积。\par (c) 梯形 $ABCD$ 的竖直平行边为 $AD=5,BC=3$，横向边 $CD=8$。将 $C,D$ 分别竖直下移相等距离至 $G,H$，使梯形 $ABGH$ 面积加倍。求 $BG$。
+
+\q{2} 列表 $P$ 由从 $1$ 到 $2^{53}$ 的全部整数构成。\par (a) 其中有多少数能表示为 $2^k$（$k\ge1$ 整数）？\par (b) 有多少是 $4$ 的正整数次幂？\par (c) 有多少是 $4$ 的正整数次幂，却不是 $8$ 的正整数次幂？
+
+\q{3} 敞口圆柱容器的上端圆周有一对径向相对的点 $S,U$，下端对应点为 $T,V$。装满后倾斜，待不再流出，水面经过 $S$，在母线 $UV$ 上截得 $W$，其中 $0\le WV<UV$。\par (a) 若 $WV=WU$，求装水比例。\par (b) 若 $UV=1,WV=x$，把比例表示为 $x$ 的函数。\par (c) 圆柱半径 $8$ 厘米、高 $12$ 厘米、剩余水体积 $624\pi$ 立方厘米。求 $WV$。
+
+\q{4} Dunbar 数列各项是正整数，第二项大于第一项，自第三项起是前两项之和。\par (a) 第三项 $20$、第五项 $57$ 时，求首项。\par (b) 第六项为 $104$，求所有可行的前两项 $(a,b)$。\par (c) 第七、八项乘积为 $41440$，求所有可行的前两项 $(c,d)$。
+
+\clearpage\section*{参考解答}
+
+\sol{1}  (a) $48-1=47$。\par (b) $48-6\cdot2/2=42$。\par (c) 原面积为 $8(5+3)/2=32$。下移量为 $t$ 时增加矩形面积 $8t$，恰须增加 $32$，故 $t=4,BG=3+4=7$。
+
+\sol{2}  (a) 指数 $1\le k\le53$，共 $53$ 个。\par (b) 写成 $2^{2\ell}$，所以 $1\le\ell\le26$，共 $26$ 个。\par (c) 同时为 $4,8$ 的正整数次幂时，$2$ 的指数应是 $6$ 的正倍数，共 $\lfloor53/6\rfloor=8$ 个，因此有 $18$ 个。
+
+\sol{3} 令圆柱高为 $H$、$WV=h$。沿母线量取的深度在底盘上是仿射函数，极值为 $H,h$：$S$ 是倾斜后上口最低点（否则仍会溢水），故水面的梯度沿 $SU$。关于底盘中心对称的两个点的深度互补为 $H+h$，故平均水深为 $(H+h)/2$。所以 (a) 为 $3/4$，(b) 为 $(1+x)/2$。在 (c) 中装水比例为 $624/(64\cdot12)=13/16$，得 $h/H=5/8$，所求 $15/2$ 厘米。
+
+\sol{4}  (a) 逆推第四项 $37$、第二项 $17$、首项 $3$。\par (b) 第六项为 $3a+5b$。模 $5$ 得 $a\equiv3\pmod5$；由 $b>a$ 得 $8a<104$，只剩 $(3,19),(8,16)$。\par (c) 设第七、八项为 $s,t$，逆推 $c=13s-8t,d=5t-8s$。条件 $0<c<d$ 给 $8\cdot41440/13<s^2<13\cdot41440/21$，唯一整数 $s=160$，然后 $t=259$，故为 $(8,15)$。
+
+\end{document}
+% === CA-CEMC-GALOIS-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\four}[4]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\s{#1}{}}
+\newcommand{\opts}[5]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\quad (E) $#5$\par}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 加拿大 Galois 数学竞赛}\par\medskip
+{\large 十年级卷}\par\medskip
+{\small 2026-04-01 至 04-02\quad 4 题位}
+\end{center}
+\href{https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026GaloisContest.html}{官方题面}\quad \href{https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026GaloisSolution.html}{官方题解}
+
+
+
+\section*{题面}
+
+限时 75 分钟。每道大题保留原卷的小问。
+
+\q{1} (a) 求最小三个质数的乘积。\par (b) 在 $1\le c\le20$ 的整数中求使 $(c-3)/4$ 为质数的两个 $c$。\par (c) 求 $1\le d\le10$ 的所有整数 $d$，使 $21d-77$ 为质数。
+
+\q{2} 点 $A(3,4),B(2,1),C(6,1)$。\par (a) 求 $\triangle ABC$ 面积。\par (b) 将 $B$ 关于 $y$ 轴对称到 $D$，求 $\triangle ADC$ 面积。\par (c) 将 $A$ 关于 $y=-2$ 对称到 $E$，求 $\triangle EBC$ 面积。\par (d) 将 $A$ 关于 $y=k$ 对称到 $F$，若 $\triangle FBC$ 面积为 $12$，求两个 $k$。
+
+\q{3} 考察整数幂的个位数循环。\par (a) 求 $3^{43}$ 的个位。\par (b) 在 $1\le j\le2026$ 中，有多少个 $j$ 使 $4^j+8^j$ 被 $10$ 整除？\par (c) 在 $1\le k\le50$ 中，有多少个 $k$ 使 $2^k+3^k$ 与 $8^{2026k}+9^{2026k}$ 个位相同？
+
+\q{4} 只考虑相异两点连线的中点。\par (a) 对 $(0,0),(0,1),(0,4),(0,9),(0,16),(0,25)$，求不同中点数。\par (b) 对 $(n,n+2)$（$n=1,\ldots,20$），求不同中点数。\par (c) 一百个点的纵坐标各异，求其不同中点数的最小值，给出构造及下界。
+
+\clearpage\section*{参考解答}
+
+\sol{1}  (a) $2\cdot3\cdot5=30$。\par (b) 商最多是 $17/4$，可取 $2,3$，故 $c=11,15$。\par (c) $21d-77=7(3d-11)$，若为质数，只能等于 $7$。得 $d=4$，检验成立。
+
+\sol{2} 所有底边都在水平线 $y=1$ 上。(a) 底 $4$ 高 $3$，面积 $6$。(b) $D=(-2,1)$，底 $8$ 高 $3$，面积 $12$。(c) $E=(3,-8)$，底 $4$ 高 $9$，面积 $18$。(d) $F=(3,2k-4)$，有 $2\lvert2k-5\rvert=12$，得 $k=-1/2,11/2$。
+
+\sol{3}  (a) $3$ 的幂个位按 $3,9,7,1$ 循环，故为 $7$。\par (b) 指数模 $4$ 依次为 $1,2,3,0$ 时和的个位是 $2,0,6,2$。$j=2,6,\ldots,2026$，共 $507$ 个。\par (c) 同样顺序，左边个位为 $5,3,5,7$。因 $2026\equiv2\pmod4$，右边个位为 $5,7,5,7$。唯一不合的是 $k\equiv2\pmod4$，共 $13$ 个，合格数 $37$。
+
+\sol{4}  (a) 十五对纵坐标之和只有 $0+25=9+16$ 重复，故 $14$ 个。\par (b) 横坐标和 $i+j$ 取遍 $3,\ldots,39$：小于等于 $21$ 可用 $1+(s-1)$（端点 $21$ 可用 $1+20$），更大者用 $20+(s-20)$。纵坐标由横坐标唯一确定，故 $37$ 个。\par (c) 取 $(0,i)$（$i=1,\ldots,100$），和 $3$ 至 $199$ 全可取，得 $197$。反之将纵坐标排成 $y_1<\cdots<y_{100}$，交替排列 $y_i+y_{i+1}$ 与 $y_i+y_{i+2}$，夹在 $y_i+y_{i+1}<y_i+y_{i+2}<y_{i+1}+y_{i+2}$，严格递增，故至少 $99+98=197$。
+
+\end{document}
+% === CA-CEMC-HYPATIA-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\four}[4]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\s{#1}{}}
+\newcommand{\opts}[5]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\quad (E) $#5$\par}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 加拿大 Hypatia 数学竞赛}\par\medskip
+{\large 十一年级卷}\par\medskip
+{\small 2026-04-01 至 04-02\quad 4 题位}
+\end{center}
+\href{https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026HypatiaContest.html}{官方题面}\quad \href{https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026HypatiaSolution.html}{官方题解}
+
+
+
+\section*{题面}
+
+限时 75 分钟。每道大题保留原卷的小问。
+
+\q{1} (a) 若 $(1,2),(2,5),(3,c)$ 共线，求 $c$。\par (b) 不同的三点 $D(0,7),E,F(14,0)$ 共线，若 $E$ 的两个坐标均为正整数，求 $E$ 的可能位置数。\par (c) 求使 $(15,12),(6,n-4),(18,n)$ 共线的 $n$。
+
+\q{2} 形如 $\overline{ABCBA}$ 且 $0<A<B<C<10$ 的五位数称为峰数。\par (a) 最大与最小峰数之差是多少？\par (b) 严格介于 $36245$ 和 $45932$ 之间的峰数有多少个？\par (c) 求所有为 $15$ 的倍数的峰数。
+
+\q{3} (a) 半径 $10$ 的小圆内切于半径 $36$ 的大圆，切点为 $C$。大圆直径 $CD$ 经过小圆心，另交小圆于 $E$。求 $DE$。\par (b) 半径 $12$ 的小圆（圆心 $G$）内切于半径 $49$ 的大圆（圆心 $F$）。大圆的一条直径与小圆在 $J$ 相切。求 $FJ$。\par (c) 半径 $5$、圆心 $X$ 的小圆内切于半径 $18$、圆心 $Z$ 的大圆。大圆直径 $UV$ 在 $M$ 处与小圆相切，图中 $U,M,Z,V$ 依序共线。半径 $r$ 的圆在 $V$ 处内切于大圆，并外切小圆，圆心 $Y$ 位于该直径。求 $r$。
+
+\q{4} 若正整数 $S$ 有三种不同的表示 $m^2+x^2=(m+1)^2+y^2=(m+2)^2+z^2=S$，且 $m,x,y,z$ 都为正整数，称为 Sorensen 数。\par (a) 若 $y^2-z^2=x^2-y^2+k$，求 $k$。\par (b) 把 $y^2-z^2$ 和 $x^2-y^2$ 分别写为 $p,q$ 个连续正奇数之和，末项分别为 $2y-1,2x-1$，用 $p,q$ 表示 $y$。\par (c) 给出两个不同的 Sorensen 数。
+
+\clearpage\section*{参考解答}
+
+\sol{1}  (a) 斜率为 $3$，所以 $c=8$。\par (b) 直线为 $y=7-x/2$，正整数横坐标依次为 $2,4,\ldots,12$，有六点。\par (c) 两条斜率相等，即 $(n-16)/(-9)=(n-12)/3$，所以 $n=13$。
+
+\sol{2}  (a) 从首位起按大小比较，端值为 $78987,12321$，差 $66666$。\par (b) 首位为 $3$ 时，第二位为 $6,7,8$ 分别允许 $3,2,1$ 个中间位；首位为 $4$ 时只可第二位为 $5$ 且中间位为 $6,7,8$。共 $9$ 个。\par (c) 个位 $A=5$，另须 $10+2B+C\equiv0\pmod3$。$B=6,7,8$ 时分别得到 $C=8,9$ 和无解，故为 $56865,57975$。
+
+\sol{3}  (a) $DE=72-20=52$。\par (b) $FG=49-12=37$，且 $GJ\perp FJ$。故 $FJ=\sqrt{37^2-12^2}=35$。\par (c) $XZ=13,XM=5$，得 $ZM=12$。以 $Z$ 为原点、$V$ 在正轴，$M=-12,Y=18-r$，所以 $MY=30-r$。外切等价于 $25+(30-r)^2=(5+r)^2$，得 $r=90/7$；该值满足 $0<r<18$ 与各切距条件。
+
+\sol{4}  (a) 两差依次为 $2m+3,2m+1$，故 $k=2$。\par (b) 前 $n$ 个奇数和为 $n^2$，所给连续正奇数的个数唯一，故 $p=y-z,q=x-y$。有 $2yp-p^2=2yq+q^2+2$，所以 $y=(p^2+q^2+2)/(2(p-q))$；方程也给 $p>q$。\par (c) 取 $(p,q)=(5,3),(7,5)$，分别得 $(m,x,y,z)=(31,12,9,4),(107,24,19,12)$。代入得 $1105$ 和 $12025$，三种无序平方对在每例中都不同。
+
+\end{document}
+% === CA-CEMC-EUCLID-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\four}[4]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\s{#1}{}}
+\newcommand{\opts}[5]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\quad (E) $#5$\par}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 加拿大 Euclid 数学竞赛}\par\medskip
+{\large 十二年级卷}\par\medskip
+{\small 2026-03-31 至 04-01\quad 10 题位}
+\end{center}
+\href{https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026EuclidContest.html}{官方题面}\quad \href{https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026EuclidSolution.html}{官方题解}
+
+
+
+\section*{题面}
+
+限时 150 分钟。每道大题 10 分，并保留原卷的小问。
+
+\q{1} (a) 若 $2t/3+3t/2=26$，求整数 $t$。\par (b) 若 $(3+x)/4=(6+x)/8$，求整数 $x$。\par (c) $y>0$，且 $\sqrt{3^2+4^2+12^2}=\sqrt{3^2+4^2}+\sqrt{y^2}$，求 $y$。
+
+\q{2} (a) 求大于 $2026$ 且数位和为 $10$ 的最小整数。\par (b) 多少个三位正整数的数位积为 $9$？\par (c) $x+3x+4y=48$ 且 $x,y$ 的平均数为 $3x$，求 $(x,y)$。
+
+\q{3} (a) 求最小正整数 $n$，使 $(9\cdot8\cdot7\cdot6\cdot5\cdot4\cdot3)/n$ 为某整数的立方。\par (b) 求同时满足 $3^{a+b}=27,a-b=-5$ 的 $(a,b)$。\par (c) 抛物线 $y=-x^2+7x+c$ 与 $x$ 轴交于 $P(10,0)$ 和 $Q$，与 $y$ 轴交于 $R$。求 $\triangle PQR$ 面积。
+
+\q{4} (a) 一月 $31$ 天的每日定时气温平均为 $-20^\circ\mathrm C$，前 $21$ 天平均为 $-15^\circ\mathrm C$，求末十天的平均值。\par (b) 跑者沿长度共 $10$ 千米的路线先跑平路后上坡，再原路折返。平路、上坡、下坡速度为每小时 $12,10,15$ 千米。去程 $54$ 分钟，回程多少分钟？
+
+\q{5} (a) 两颗六面公平骰子独立掷出。一颗标 $1,\ldots,6$，另一颗的面只标 $1$ 或 $2$。若点数和为质数的概率是 $23/36$，第二颗有几个面标 $1$？\par (b) 正方形 $ABCD$ 的上边 $AB$ 在 $x$ 轴，下边端点 $C,D$ 在 $y=x^2-4$ 上。将其面积写为 $r-\sqrt t$，其中 $r,t$ 是正整数。
+
+\q{6} (a) 甲的绳长 $10$ 米，乙比甲长 $n\%$，丙比乙长 $2n\%$，丙比甲长 $3.14n\%$。$n>0$ 时求 $n$。\par (b) 四边形 $ABCD$ 满足 $AB=AD=4,\angle ABC=45^\circ,\angle CDA=135^\circ$。求 $BC-CD$ 的精确值。
+
+\q{7} (a) 花园只有玫瑰与康乃馨，每朵为黄或白。黄花中一半是玫瑰，玫瑰中四分之一为黄，全部花的四分之一为白色康乃馨。求黄色玫瑰占比。\par (b) 定义 $f(x)$：在 $0<x\le1$ 时为 $0$；在 $x>1$ 时为 $1+f(\log_2 x)$。问多少个正整数 $n$ 满足 $f(n)=4$。
+
+\q{8} (a) 半径 $2$ 的圆有直径 $AB,UV$。过 $A$ 的切线与从 $B$ 经 $U$ 的射线在圆外点 $C$ 相交，且 $BU=2UC$。求 $\triangle CUV$ 面积。\par (b) 哪些正整数 $k$ 恰对应 $100$ 个互不全等的钝角三角形，边长均为整数，某边长为 $k$，周长为 $3k$？
+
+\q{9} 等腰三角形两腰相等，底边长为 $b$。\par (a) 若周长 $32$、面积 $40$，给出以 $b$ 为根的整系数三次多项式。\par (b) 给定正周长 $P$ 和正面积 $A$，证明这种三角形按全等分类至多两种。\par (c) 给出一组正整数 $A,P$，使存在两种这样的三角形，边长都是小于 $300$ 的正整数，并恰有一个三角形的底边长是 $7$ 的倍数。
+
+\q{10} 排列 $a_1,\ldots,a_n$ 的内部峰指 $a_{t-1}<a_t>a_{t+1}$ 且 $2\le t\le n-1$。\par (a) 排列 $1,\ldots,5$ 且内部峰恰在位置 $3$，问有多少个？\par (b) 对 $n\ge5$，求仅在位置 $2$ 有内部峰的排列数的闭式。\par (c) 类似地求仅在位置 $3$ 有内部峰的排列数的闭式。
+
+\clearpage\section*{参考解答}
+
+\sol{1}  (a) 乘 $6$ 得 $13t=156$，故 $t=12$。\par (b) 乘 $8$ 得 $6+2x=6+x$，故 $x=0$。\par (c) $13=5+y$，故 $y=8$。
+
+\sol{2}  (a) $2027$ 至 $2029$ 数位和大于 $10$，$2030$ 至 $2034$ 小于 $10$，$2035$ 合格。\par (b) 数位多重集只能为 $\{1,1,9\}$ 或 $\{1,3,3\}$，各三种，共六种。\par (c) $x+y=12=6x$，所以 $(x,y)=(2,10)$。
+
+\sol{3}  (a) 分子是 $2^6 3^4 5\cdot7$，使各指数成为 $3$ 的倍数所需最少的除数为 $3\cdot5\cdot7=105$。\par (b) $a+b=3$，解得 $(-1,4)$。\par (c) 代入 $P$ 得 $c=30$，因式分解得到 $Q=(-3,0),R=(0,30)$，面积为 $195$。
+
+\sol{4}  (a) $[31(-20)-21(-15)]/10=-30.5^\circ\mathrm C$。\par (b) 设平路 $d$ 千米，$d/12+(10-d)/10=54/60$，故 $d=6$，回程 $60(6/12+4/15)=46$ 分钟。
+
+\sol{5}  (a) 第二颗若出 $1$，第一颗有四个合格面；若出 $2$，有三个。令第二颗的 $1$ 有 $k$ 面，则 $4k+3(6-k)=23$，故 $k=5$。\par (b) 由抛物线对称性设上下边端点横坐标为 $\pm s$。而高度 $2s$ 给 $s^2-4=-2s$，正根 $s=\sqrt5-1$。面积 $4s^2=24-\sqrt{320}$。
+
+\sol{6}  (a) 令 $u=n/100$，则 $(1+u)(1+2u)=1+3.14u$，解得 $u=0.07$，即 $n=7$。\par (b) 令 $x=BC,y=CD$，在两三角形对公共边 $AC$ 用余弦定理，得 $x^2-y^2=4\sqrt2(x+y)$。因 $x+y>0$，$x-y=4\sqrt2$。
+
+\sol{7}  (a) 设黄色玫瑰有 $r$ 朵，则黄色康乃馨也是 $r$、白色玫瑰有 $3r$，这三类共 $5r$，占总数的 $3/4$。所求 $3/20$。\par (b) 若 $b_0=1,b_{j+1}=2^{b_j}$，则 $f(x)=j$ 等价于 $b_{j-1}<x\le b_j$（$j\ge1$），逐次用指数与对数互反即可。$b_3=16,b_4=65536$，故答案 $65520$。
+
+\sol{8}  (a) 置 $t=UC$，则 $CB=3t$。$AU\perp BC$，且 $\triangle ABC$ 在 $A$ 处直角。投影关系 $AB^2=BU\cdot BC$ 得 $t^2=8/3$，$AU^2=BU\cdot UC=2t^2$。又 $UV$ 与 $AB$ 同过圆心，中心对称把 $B$ 送到 $A$、把 $U$ 送到 $V$，故 $V$ 到 $BU$ 的距离等于 $A$ 到 $BU$ 的距离，即 $AU$。面积为 $t\cdot AU/2=4\sqrt2/3$。\par (b) 三边必为 $k-d,k,k+d$，其中 $d$ 为正整数。三角不等式与钝角条件分别给 $d<k/2,d>k/4$，所以个数为 $\lceil k/2\rceil-1-\lfloor k/4\rfloor$。令 $k=4q+r$，$r=0,1,2,3$ 分别得到个数 $q-1,q,q,q+1$，故 $k=404,401,402,399$。
+
+\sol{9}  设腰长 $(P-b)/2$，平方后的高为 $P(P-2b)/4$，所以 $16A^2=P b^2(P-2b)$，且 $0<b<P/2$。\par (a) 代入得 $b^3-16b^2+400=0$。\par (b) $b^2(P-2b)$ 的导数为 $2b(P-3b)$，先严格增后严格减，给定正值最多两个解。\par (c) 使用三边 $210,233,233$ 与 $240,218,218$。二者周长皆 $676$，高分别为 $208,182$，面积皆 $21840$，且仅 $210$ 为 $7$ 的倍数。
+
+\sol{10}  无内部峰的序列先降后升：最小元素两侧各按规定方向排序，若有 $r$ 个元素则有 $2^{r-1}$ 种。\par (b) 固定 $a_2=m$。$a_1$ 可选 $m-1$ 个较小元素之一。大于 $m$ 的值必须在降势结束后出现在最右端且递增，否则会产生额外峰。余下的 $m-2$ 个较小值形成谷形，计 $2^{m-3}$ 种。累加 $m=3,\ldots,n$，化为 $(n-2)2^{n-2}$。\par (c) 删首项，位置 $3$ 的峰变成恰一处位置 $2$ 的峰；反过来任选首项 $j$ 并在剩余元素中取唯一内部峰在位置 $2$ 的排列，即可接回。因为次项严格小于第三项，新增的第二位置不可能是峰。按相对次序计算得 $n(n-3)2^{n-3}$。\par (a) 代入 $n=5$ 得 $40$。
+
+\end{document}
+% === CA-CEMC-FERMAT-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\four}[4]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\s{#1}{}}
+\newcommand{\opts}[5]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\quad (E) $#5$\par}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 加拿大 Fermat 数学竞赛}\par\medskip
+{\large 十一年级卷}\par\medskip
+{\small 2026-02-25 至 02-26\quad 25 题位}
+\end{center}
+\href{https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026FermatContest.html}{官方题面}\quad \href{https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026FermatSolution.html}{官方题解}
+
+
+
+\section*{题面}
+
+限时 60 分钟。前 20 题为单选，后 5 题填 00 至 99 的两位编码。
+
+\subsection*{A 部分}
+
+\q{1} 两台相同的计算器共 $30$ 加元，四台共多少加元？\par \opts{15}{45}{60}{75}{120}
+
+\q{2} 求 $(101^2-101)/100$。\par \opts{101}{1}{100}{0}{10200}
+
+\q{3} 数学社第一年有 $24$ 人，第二年增加了 $50\%$。问第二年人数。\par \opts{54}{48}{36}{42}{60}
+
+\q{4} 一排七格，任意连续三格的数之和是 $24$，前三格为 $3,5,16$。第七格填什么？\par \opts{3}{5}{8}{16}{24}
+
+\q{5} 将 $4^3$ 写成若干个 $4$ 相加，一共有多少个加数？\par \opts{12}{24}{8}{16}{3}
+
+\q{6} 八根香蕉和四个苹果共 $16$ 加元，每根香蕉价为每个苹果的一半。求苹果单价。\par \opts{0.50}{1.33}{4.00}{2.67}{2.00}
+
+\q{7} 柱状图三种鸟知更鸟、红雀、蓝松鸦的柱高比为 $6:3:1$，共观察到 $30$ 只。求知更鸟数。\par \opts{9}{12}{15}{18}{21}
+
+\q{8} $a<b<c<d$ 是连续四个正整数。求 $(a+d)-(b+c)$。\par \opts{-1}{0}{1}{2}{3}
+
+\q{9} 正方形面积为 $10$，将边长乘以同一正整数。下列何者可能是新面积？\par \opts{60}{70}{80}{90}{100}
+
+\q{10} 一颗公平六面骰和一颗公平八面骰分别标号 $1$ 至 $6$ 与 $1$ 至 $8$。独立各掷一次，点数相同的概率为多少？\par \opts{1/64}{1/6}{1/48}{1/36}{1/8}
+
+\subsection*{B 部分}
+
+\q{11} 甲驾车 $8$ 小时行驶 $500$ 千米。乙坐直升机飞行 $1500$ 千米，均速为甲的四倍。乙用时多少小时？\par \opts{1.5}{2}{4}{6}{8}
+
+\q{12} 小于 $100$ 的正整数中，有多少个可写为三项连续正整数之和？\par \opts{97}{98}{94}{32}{33}
+
+\q{13} 矩形 $ABCD$ 中 $E\in AD,F\in BC$，且 $BF=ED=AB=DC=8,EF=10$。如原图所示，$E$ 到直线 $DC$ 的距离小于 $F$ 到该直线的距离。求矩形面积。\par \opts{192}{176}{144}{208}{128}
+
+\q{14} 连续 $31$ 日每天画一张并按 $1$ 至 $31$ 编号。三张在星期日画成的画具有偶数编号。第 $25$ 张在星期几画成？\par \opts{\text{周一}}{\text{周二}}{\text{周三}}{\text{周四}}{\text{周五}}
+
+\q{15} 有多少个正整数有序对 $(x,y)$ 满足 $x:4=9:y$？\par \opts{6}{7}{8}{9}{10}
+
+\q{16} 点 $P$ 在正方形 $WXYZ$ 内且 $\triangle PXY$ 等边。求 $\angle WPZ$。\par \opts{150^\circ}{135^\circ}{90^\circ}{120^\circ}{160^\circ}
+
+\q{17} 如下三张展开图各折成一立方体。用相同坐标的单位方格表示，$x$ 向右、$y$ 向上，记每格为 $(x,y;\text{标号})$。\par 图 I 为 $(0,0;2),(1,0;3),(2,0;6),(2,1;4),(2,-1;5),(3,-1;3)$。\par 图 II 为 $(0,0;2),(1,0;4),(1,-1;6),(2,-1;8),(2,-2;10),(3,-2;12)$。\par 图 III 为 $(0,0;1),(1,0;1),(2,0;3),(2,-1;2),(3,-1;3),(4,-1;2)$。\par 若三个朝上的数依某种顺序为 $1,2,3$，求三个朝下的数之和。\par \opts{8}{10}{12}{14}{16}
+
+\q{18} 整数 $x,y$ 满足 $-4\le x\le11,9\le y\le17$。下列哪个区间总能包含 $x-y$？\par \opts{[-2,21]}{[6,13]}{[-13,-6]}{[5,28]}{[-21,2]}
+
+\q{19} 袋中 $28$ 个球遍及 $7$ 种颜色与 $4$ 种图案的每种组合，各一个。不放回抽三个，求后两球之一与首球同色、另一只与首球同图案的概率。\par \opts{1/14}{2/39}{28/351}{1/13}{4/39}
+
+\q{20} 一个 $3\times4$ 表格的每行和与每列和全相同。部分已知如下：$\left(\begin{smallmatrix}?&7&?&3\\4&?&c&?\\?&-1&?&d\end{smallmatrix}\right)$。求 $c-d$。\par \opts{-1}{0}{5}{10}{13}
+
+\subsection*{C 部分}
+
+\q{21} 抛物线 $y=-3x^2+4x+27$ 上两点 $P,Q$ 的中点为原点，且 $P$ 在 $x$ 轴上方。求 $P$ 的纵坐标。
+
+\q{22} 高 $20$、宽 $26$ 厘米的矩形上涂了 $n$ 条贯穿的竖条和 $n$ 条贯穿的横条，条宽都是 $2$ 厘米。同向条不重叠，每竖条都与每横条相交。涂色面积是全矩形的 $12/13$，求 $n$。
+
+\q{23} 无限数位串依次连接第 $k$ 段：先写 $1234$，再写 $k$ 个 $5$（$k=1,2,\ldots$）。前 $2026$ 个数位和为 $S$，求 $S$ 的数位和。
+
+\q{24} 共采集 $n$ 块石头，$100<n<300$，灰色块数与斑点块数之比为 $5:2$，两种特征都有的有 $m$ 块，均无两种特征的也有 $m$ 块。问可行 $(m,n)$ 个数的末两位。
+
+\q{25} 将 $1$ 至 $10$ 排成一列，每当不同的整数 $a$ 能被 $b$ 整除，$a$ 须在 $b$ 左边。求合法排列数的末两位。
+
+\clearpage\section*{参考解答}
+
+\subsection*{A 部分}
+
+\sol{1} （C）数量加倍，总价为 $60$ 加元。
+
+\sol{2} （A）分子为 $101(101-1)$，约得 $101$。
+
+\sol{3} （C）$24(1+1/2)=36$。
+
+\sol{4} （A）相邻两组三格之和相等，故相隔三格的数相同。第七格等于第一格，为 $3$。
+
+\sol{5} （D）$4^3/4=4^2=16$。
+
+\sol{6} （E）总价等于八个苹果的价格，故每个 $2$ 加元。
+
+\sol{7} （D）$30\cdot6/(6+3+1)=18$。
+
+\sol{8} （B）$d-c=1$ 与 $b-a=1$ 抵消，结果是 $0$。
+
+\sol{9} （D）新面积等于 $10k^2$，只有 $90/10=9$ 是平方数。
+
+\sol{10} （E）等可能结果 $48$ 个，其中 $6$ 对同号，概率 $1/8$。
+
+\subsection*{B 部分}
+
+\sol{11} （D）乙均速 $4(500/8)=250$ 千米/小时，故 $1500/250=6$ 小时。
+
+\sol{12} （D）和是中项的三倍，可能值为 $6,9,\ldots,99$，共 $32$ 个。
+
+\sol{13} （B）$EF$ 的水平分量为 $8$，沿 $AD$ 方向的差为 $\sqrt{10^2-8^2}=6$。故 $AD=16\pm6$，即 $22$ 或 $10$，面积为 $176$ 或 $80$。原图给出 $E$ 比 $F$ 更靠近 $DC$，选 $AD=22$。
+
+\sol{14} （B）偶数星期日相隔 $14$ 日，三次只能是 $2,16,30$ 日。第 $25$ 日比周日早五天，是周二。
+
+\sol{15} （D）等价于 $xy=36=2^2 3^2$。每个正约数 $x$ 对应唯一 $y$，共 $9$ 对。
+
+\sol{16} （A）因 $WX=PX$ 且 $\angle WXP=30^\circ$，$\angle PWX=75^\circ$，所以 $\angle PWZ=15^\circ$。由对称 $\angle PZW=15^\circ$，答案 $150^\circ$。
+
+\sol{17} （D）图 III 必须朝上 $1$，任一个 $1$ 的对面均为 $3$。图 I 必须朝上 $3$，两个 $3$ 恰为对面。图 II 朝上 $2$，对面为 $8$。可按相邻格每次旋转法向量 $90^\circ$ 验证，故和为 $3+3+8=14$。
+
+\sol{18} （E）最小值 $-4-17=-21$，最大值 $11-9=2$，且均可达到。
+
+\sol{19} （B）固定首球，剩下同色 $3$ 个、同图案 $6$ 个，两个集合不交。计两种顺序，概率 $2\cdot3\cdot6/(27\cdot26)=2/39$。
+
+\sol{20} （C）设公共行列和为 $S$，全表之和同时是 $3S,4S$，故 $S=0$。第二列缺项 $-6$，第二行末格 $2-c$，第四列给 $3+(2-c)+d=0$，故 $c-d=5$。
+
+\subsection*{C 部分}
+
+\sol{21} 两点横坐标为 $t,-t$，纵坐标之和为 $54-6t^2=0$，故 $t^2=9$。上方的一点取 $t=3$，得纵坐标 $12$。
+
+\sol{22} 涂色面积 $40n+52n-4n^2=480$。解得 $n=8$ 或 $15$，但竖向空间高度只允许十条横条，故填 $08$。
+
+\sol{23} 前 $60$ 段长度为 $4\cdot60+60\cdot61/2=2070$；前 $59$ 段长度 $2006$，所以另取第 $60$ 段的 $1234$ 与 $16$ 个 $5$。总和 $S=60\cdot10+5(59\cdot60/2+16)=9530$，数位和为 $17$。
+
+\sol{24} 灰色、斑点分别有 $5k,2k$ 块；交集与两者都未入者抵消，所以 $n=7k$。可取 $k=15,\ldots,42$，每个 $k$ 任取 $m=0,\ldots,2k$ 都能配出四类。总数为 $\sum_{15\le k\le42}(2k+1)=1624$，填 $24$。
+
+\sol{25} $1$ 必须最后。对剩余集合 $S$ 递推，首位能放且只可放那些在 $S$ 内没有非自身倍数的数 $a$。记 $F(\varnothing)=1$，$F(S)=\sum_aF(S\setminus\{a\})$，此式每个排列被计一次。计算 $F(\{2,\ldots,10\})=8154$，故填 $54$。卷末给出可复算代码。
+
+\section*{第 25 题的有限递推}
+\begin{verbatim}
+from functools import cache
+
+@cache
+def count(S):
+    if not S:
+        return 1
+    return sum(count(S - {a}) for a in S
+               if not any(b != a and b % a == 0 for b in S))
+
+print(count(frozenset(range(2, 11))))
+\end{verbatim}
+
+
+\end{document}
+% === CA-AHSMC-PART1-2025 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz,needspace,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\q}[1]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{第 #1 题}\enspace\ignorespaces}
+\newcommand{\four}[4]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\par}
+\newcommand{\s}[2]{\par\needspace{3\baselineskip}\medskip\noindent\textbf{第 #1 题\enspace #2}\enspace\ignorespaces}
+\newcommand{\sol}[1]{\s{#1}{}}
+\newcommand{\opts}[5]{\par\nopagebreak[4]\noindent (A) $#1$\quad (B) $#2$\quad (C) $#3$\quad (D) $#4$\quad (E) $#5$\par}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries 阿尔伯塔高中数学竞赛}\par\medskip
+{\large 2025–2026 赛季 · 第一轮}\par\medskip
+{\small 2025-11-18\quad 16 题位}
+\end{center}
+\href{https://drive.google.com/file/d/1YO6AYqo4ow1yzO3I5ZGlne-kqTp7q6rX/view}{官方题面}\quad \href{https://drive.google.com/file/d/1mryjV6s1GkoE7_N9HxpE3RXnuKy6xUaF/view}{官方题解}
+
+
+
+\section*{题面}
+
+限时 80 分钟，禁止使用计算器。全卷 16 道单选题。
+
+\q{1} 两班同考一份满分 $20$ 的试卷。第一班 $10$ 人、均分 $15$；第二班 $20$ 人、均分 $18$。求两班共 $30$ 人的均分。\par \opts{15.5}{16}{16.5}{17}{17.5}
+
+\q{2} 两块实心铁圆柱等高，均为 $4$ 厘米，直径分别为 $60$ 和 $25$ 厘米。将其熔铸成另一个等高圆柱。求新圆柱的直径（厘米）。\par \opts{65}{70}{75}{80}{85}
+
+\q{3} 同时掷一枚均匀的白骰和一枚有偏的红骰。红骰掷出 $1$ 的概率是掷出任一其他指定点数的两倍。两骰点数之和等于 $7$ 的概率是多少？\par \opts{\frac1{14}}{\frac1{12}}{\frac17}{\frac16}{\frac12}
+
+\q{4} 矩形台球桌顶点为 $(0,0),(5,0),(0,3),(5,3)$，仅四个角有球袋。球从原点沿 $y=x$ 发出，撞边按反射定律运动。问入袋前撞边几次。\par \opts{4}{5}{6}{7}{8}
+
+\q{5} 用 $1,3,5,7$ 各一次组成全部四位数，求这些数的总和。\par \opts{96656}{105556}{106656}{107656}{\text{以上均非}}
+
+\q{6} 设整数 $N\ge10$。删去末位所得整数小于 $N/11$ 的 $N$ 有多少个？\par \opts{30}{33}{34}{35}{36}
+
+\q{7} 满足 $n^2-15n=51-35(2+(-1)^n)$ 的正整数 $n$ 有几个？\par \opts{0}{1}{2}{3}{4}
+
+\q{8} 有多少个正整数 $n$ 能使方程组 $a+b=n,\ a^2+b^2=25$ 有实数解？\par \opts{1}{2}{3}{5}{7}
+
+\q{9} 正方形 $ABCD$ 的边长为 $1$。$M$ 是 $AB$ 中点，$N$ 在 $DC$ 上且 $DN=3NC$。线段 $AN,DM$ 交于 $P$，线段 $BN,CM$ 交于 $Q$。求四边形 $MPNQ$ 面积。\par \begin{center}\begin{tikzpicture}[scale=2.3]\coordinate (D) at (0,0);\coordinate (A) at (0,1);\coordinate (B) at (1,1);\coordinate (C) at (1,0);\coordinate (M) at (.5,1);\coordinate (N) at (.75,0);\coordinate (P) at (.3,.6);\coordinate (Q) at (.833333,.333333);\draw (A)--(B)--(C)--(D)--cycle (A)--(N)--(B) (D)--(M)--(C);\foreach \p/\d in {A/above left,B/above right,C/below right,D/below left,M/above,N/below,P/above left,Q/right}{\node[\d] at (\p) {$\p$};}\end{tikzpicture}\end{center}\opts{\frac15}{\frac7{30}}{\frac{11}{45}}{\frac14}{\frac4{15}}
+
+\q{10} 整数 $a,b$ 满足 $1<a,b\le30$。问有多少个有序对 $(a,b)$ 使 $\log_a b$ 为整数。\par \opts{29}{32}{33}{36}{38}
+
+\q{11} 求使 $y=x^2+10x+26$ 与 $y=\sin(kx)$ 有交点的最小正实数 $k$，其中正弦的自变量按度数计算。\par \opts{18}{36}{54}{72}{90}
+
+\q{12} 形如 $n(n+1)/2$（$n$ 为正整数）的数称为三角形数。问有多少个正整数 $k$ 使 $k+1$ 为完全平方数且 $2k+30$ 为三角形数。\par \opts{1}{2}{3}{4}{\text{至少 }5}
+
+\q{13} 正整数 $n,C$ 满足 $C\le50$ 且 $n^2+C$ 为完全平方数，求有序对 $(n,C)$ 的数目。\par \opts{24}{41}{45}{46}{48}
+
+\q{14} 令 $P(x)=x^2+bx+c$，其中 $b,c$ 为实数。若 $P(P(2))=P(P(3))=0$ 且 $P(2)\ne P(3)$，求 $P(1)$ 所在的区间。\par \opts{[-5,-3)}{[-3,-1)}{[-1,1)}{[1,3)}{[3,5)}
+
+\q{15} 集合 $S$ 由五个互异的正整数组成，每个非空子集的元素均值均为整数。问 $S$ 中最大值的最小可能值落在哪个范围内。\par \opts{\le20}{21\text{ 至 }30}{31\text{ 至 }40}{41\text{ 至 }50}{\ge51}
+
+\q{16} 在 $\triangle ABC$ 内取一点 $P$，满足 $\angle BAP=30^\circ,\angle CAP=20^\circ,\angle ACP=50^\circ$ 和 $AP=BC$。求 $\angle BCP$。\par \opts{8^\circ}{10^\circ}{12^\circ}{15^\circ}{\text{以上均非}}
+
+\clearpage\section*{参考解答}
+
+\sol{1} （D）总分 $10\cdot15+20\cdot18=510$，故均分 $510/30=17$。
+
+\sol{2} （A）体积与直径平方成正比，故新直径为 $\sqrt{60^2+25^2}=65$。
+
+\sol{3} （D）按通常的独立掷骰模型，红骰任意结果 $r$ 都恰对应白骰的一种结果 $7-r$。给定红骰点数，条件概率恒为 $1/6$，故总概率也是 $1/6$。
+
+\sol{4} （C）逐次镜像展开桌面，轨迹成为直线 $y=x$。最早碰到角的正坐标为 $\operatorname{lcm}(5,3)=15$；入袋前穿过竖线 $x=5,10$ 和横线 $y=3,6,9,12$，共 $6$ 次。
+
+\sol{5} （C）每个数位上每个数字出现 $3!=6$ 次，因此总和为 $6(1+3+5+7)(1000+100+10+1)=106656$。
+
+\sol{6} （E）写成 $N=10a+d$，则条件等价于 $11a<10a+d$，即 $1\le a<d\le9$，所以有 $\binom92=36$ 个。
+
+\sol{7} （B）奇数情形方程为 $(n+1)(n-16)=0$，无正奇根；偶数情形化为 $(n-6)(n-9)=0$，仅 $6$ 符合。
+
+\sol{8} （E）必须且只须存在实数 $a-b$ 使 $(a-b)^2=50-n^2$，因为任意和与差唯一确定 $a,b$。故 $n=1,\ldots,7$。
+
+\sol{9} （B）由平行底边上相似三角形的高之比，$P$ 到 $DC$ 的距离为 $DN/(DN+AM)=3/5$，$Q$ 到 $DC$ 的距离为 $NC/(NC+MB)=1/3$。从 $\triangle DMC$ 中扣去 $\triangle DPN$ 和 $\triangle CQN$，得 $1/2-9/40-1/24=7/30$。
+
+\sol{10} （D）写 $b=a^k$，其中 $k\ge1$。按 $k=1,2,3,4$ 分别有 $29,4,2,1$ 个，$k\ge5$ 时 $b\ge2^5>30$，故共 $36$。
+
+\sol{11} （C）抛物线 $(x+5)^2+1$ 的最小值为 $1$，正弦函数的最大值也是 $1$。故交点只能在 $x=-5$，需要 $\sin(5k)=-1$，最小正解为 $k=270/5=54$。
+
+\sol{12} （D）令 $k=m^2-1$，则 $(2n+1-4m)(2n+1+4m)=225$。两因子和为正、积为正，故皆正且前小后大。所有严格递增因子对为 $(1,225),(3,75),(5,45),(9,25)$。其差均可被 $8$ 整除，其和均模 $4$ 余 $2$，分别给出 $k=783,80,24,3$，且均符合条件。
+
+\sol{13} （E）设平方根为 $n+d$，则 $C=2dn+d^2$，且 $1\le d\le6$，因为 $d\ge7$ 时 $C\ge63$。每个 $d$ 可选的 $n$ 数为 $\lfloor(50-d^2)/(2d)\rfloor$，合计 $24+11+6+4+2+1=48$。给定 $(n,C)$ 时 $d$ 唯一。
+
+\sol{14} （A）$P(2)$、$P(3)$ 是两个根。由根和 $13+5b+2c=-b$ 得 $c=-13/2-3b$，因而 $P(2)=-5/2-b,P(3)=5/2$。由根积得 $-13/2-3b=(-5/2-b)(5/2)$，故 $b=-1/2,c=-5$，这确实给出两个不同的根，且 $P(1)=-9/2$。
+
+\sol{15} （D）固定两个元素，分别将其加入同一个两元素子集并比较总和，得它们模 $3$ 同余。比较省略这两个元素所得的两份四元素子集，得它们模 $4$ 同余。因此所有元素同余模 $12$，最大者至少为 $1+4\cdot12=49$。集合 $\{1,13,25,37,49\}$ 则使大小 $1$ 至 $4$ 的子集总和均可被其大小整除，而全集均值为 $25$。故最小值确为 $49$。
+
+\sol{16} （B）设 $\angle BCP=x$，则 $\angle APC=110^\circ,\angle ABC=80^\circ-x$。分别在 $\triangle APC,\triangle ABC$ 用正弦定理，得 $AP/AC=\sin50^\circ/\sin110^\circ$ 和 $BC/AC=\sin50^\circ/\sin(80^\circ-x)$。由 $AP=BC$ 且 $0<80^\circ-x<80^\circ$，只能有 $80^\circ-x=70^\circ$，即 $x=10^\circ$。
+
+\end{document}
