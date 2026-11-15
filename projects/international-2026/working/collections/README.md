@@ -19,7 +19,7 @@
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲与加勒比](#latin-america) | 25 |
 | [中东与非洲](#middle-east-africa) | 10 |
-| [美国与加拿大](#north-america) | 83 |
+| [美国与加拿大](#north-america) | 86 |
 | [北欧](#northern-europe) | 11 |
 | [俄罗斯](#russia) | 42 |
 | [塞尔维亚](#serbia) | 28 |
@@ -572,6 +572,9 @@
 | <a id="us-flsam-hmmt-tryout-algebra-number-theory-2026"></a>[US-FLSAM-HMMT-TRYOUT-ALGEBRA-NUMBER-THEORY-2026](north-america.tex#L9121) | [全球补充](../additional-2026/README.md) |
 | <a id="us-flsam-hmmt-tryout-geometry-2026"></a>[US-FLSAM-HMMT-TRYOUT-GEOMETRY-2026](north-america.tex#L9167) | [全球补充](../additional-2026/README.md) |
 | <a id="us-flsam-hmmt-tryout-combinatorics-2026"></a>[US-FLSAM-HMMT-TRYOUT-COMBINATORICS-2026](north-america.tex#L9215) | [全球补充](../additional-2026/README.md) |
+| <a id="us-alabama-state-geo-2026"></a>[US-ALABAMA-STATE-GEO-2026](north-america.tex#L9265) | [全球补充](../additional-2026/README.md) |
+| <a id="us-alabama-state-algebra-ii-2026"></a>[US-ALABAMA-STATE-ALGEBRA-II-2026](north-america.tex#L9625) | [全球补充](../additional-2026/README.md) |
+| <a id="us-alabama-state-comp-2026"></a>[US-ALABAMA-STATE-COMP-2026](north-america.tex#L9959) | [全球补充](../additional-2026/README.md) |
 
 <a id="northern-europe"></a>
 

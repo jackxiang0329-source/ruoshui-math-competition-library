@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 15 日，本目录收录 **531 份赛卷、3,374 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
+截至 2026 年 11 月 15 日，本目录收录 **534 份赛卷、3,524 个题位**。按原卷大题编号统计。两日赛卷沿用连续编号，各题小问随原题保留。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -823,3 +823,13 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [牙买加高年级数学奥林匹克 · 第一轮](../collections/README.md#jm-smo-g9-11-r1-2026) | 2026-02-14 | 25 | [原卷](https://www.mona.uwi.edu/mathematics/sites/default/files/mathematics/srjmo2025roundoneg9g10g11questions.pdf) · [题解](https://www.mona.uwi.edu/mathematics/sites/default/files/mathematics/srjmo2025roundoneg9g10g11solutions.pdf) | 全 25 题 |
 | [牙买加高年级数学奥林匹克 · 第二轮](../collections/README.md#jm-smo-g9-11-r2-2026) | 2026-03-05 | 15 | [原卷](https://www.mona.uwi.edu/mathematics/sites/default/files/mathematics/srjmo2025roundtwog9g10g11.pdf) · [题解](https://www.mona.uwi.edu/mathematics/sites/default/files/mathematics/srjmo2025roundtwog9g10g11solutions.pdf) | 全 15 题 |
 | [牙买加高年级数学奥林匹克 · 决赛](../collections/README.md#jm-smo-g9-11-final-2026) | 2025–2026 赛季 | 10 | [原卷](https://www.mona.uwi.edu/mathematics/sites/default/files/mathematics/srjmo2025roundfinalg9g10g11.pdf) · [题解](https://www.mona.uwi.edu/mathematics/sites/default/files/mathematics/srjmo2025roundfinalg9g10g11solutions.pdf) | 全 10 题 |
+
+## 2026 年 11 月 15 日续录 · 阿拉巴马州高中数学竞赛
+
+本批录入第 45 届阿拉巴马州高中数学竞赛的三份笔试，原卷每份 50 题，共 150 个题位。29 个题位复用了另一份原卷的同题内容。保留每份卷的原题号和选项。每个题位均有中文解答或题面勘误。[官方档案](https://my.una.edu/math/mathcontest/previous-exams.html) · [竞赛规程](https://www.una.edu/math/mathcontest/officialrules2026updated.pdf) · [逐卷质检](../../qa/batches-2026-11-15.md#batch-2026-11-15-alabama-state)
+
+| 赛卷 | 日期 | 题位 | 主办方资料 | 中文解答 |
+|---|---|---:|---|---|
+| [阿拉巴马州高中赛 · 几何卷](../collections/README.md#us-alabama-state-geo-2026) | 2026-02-28 | 50 | [试题与题解](https://my.una.edu/math/mathcontest/geometry_2026_solns.pdf) | 全 50 题位 |
+| [阿拉巴马州高中赛 · 代数 II卷](../collections/README.md#us-alabama-state-algebra-ii-2026) | 2026-02-28 | 50 | [试题与题解](https://my.una.edu/math/mathcontest/algebra_2026_solns.pdf) | 全 50 题位 |
+| [阿拉巴马州高中赛 · 综合卷](../collections/README.md#us-alabama-state-comp-2026) | 2026-02-28 | 50 | [试题与题解](https://my.una.edu/math/mathcontest/comprehensive_2026_solns.pdf) | 全 50 题位 |
