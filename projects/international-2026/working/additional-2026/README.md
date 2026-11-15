@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 16 日，本目录收录 **625 份赛卷、4,805 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
+截至 2026 年 11 月 16 日，本目录收录 **630 份赛卷、4,836 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -1078,3 +1078,16 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [越南金瓯省高中数学竞赛](../collections/README.md#vn-camau-hsg-2026) | 2026-03-08 | 6 | [正式卷](https://toanmath.com/toanmath-pdf/de-chon-hoc-sinh-gioi-tinh-toan-thpt-nam-2025-2026-so-gddt-ca-mau.pdf) |
 | [越南顺化市高中数学竞赛（普通组）](../collections/README.md#vn-hue-hsg-general-2026) | 2026-10-09 | 27 | [正式卷扫描及发布页参考答案](https://toanmath.com/toanmath-pdf/de-chon-hoc-sinh-gioi-toan-thpt-nam-2026-2027-so-gddt-hue.pdf) |
 | [越南乂安省十二年级数学竞赛（A 组）](../collections/README.md#vn-nghean-hsg12-a-2026) | 2026-10-17 | 21 | [正式卷扫描](https://toanmath.com/toanmath-pdf/de-chon-hoc-sinh-gioi-tinh-toan-12-nam-2026-2027-so-gddt-nghe-an.pdf) |
+
+
+## 2026 年 11 月 16 日续录 · 越南芹苴、兴安、同奈、太原与北宁
+
+新增五套选拔赛卷、31 道解答题。两日卷保留连续题号。[质检与原题说明](../../qa/batches-2026-11-16.md#batch-2026-11-16-vietnam-five-tst)
+
+| 赛卷 | 比赛日期 | 题位 | 底本 |
+|---|---|---:|---|
+| [越南芹苴市高中数学选拔赛](../collections/README.md#vn-cantho-tst-2026) | 2026-08-20 | 6 | [正式卷扫描及参考解](https://toanmath.com/toanmath-pdf/de-chon-doi-tuyen-thi-hsg-qg-mon-toan-thpt-nam-2026-2027-so-gddt-can-tho.pdf) |
+| [越南兴安省高中数学选拔赛](../collections/README.md#vn-hungyen-tst-2026) | 2026-08（日未注明） | 5 | [正式卷扫描及参考解](https://toanmath.com/toanmath-pdf/de-chon-doi-tuyen-thi-hsg-qg-mon-toan-thpt-nam-2026-2027-so-gddt-hung-yen.pdf) |
+| [越南同奈市高中数学选拔赛](../collections/README.md#vn-dongnai-tst-2026) | 2026-08-27–28 | 7 | [正式卷扫描及参考解](https://toanmath.com/toanmath-pdf/de-lap-doi-tuyen-thi-hsg-qg-mon-toan-thpt-nam-2026-2027-so-gddt-dong-nai.pdf) |
+| [越南太原省高中数学选拔赛](../collections/README.md#vn-thainguyen-tst-2026) | 2026-09-10 | 6 | [题面重排本及参考解](https://toanmath.com/toanmath-pdf/de-chon-doi-tuyen-thi-hsg-qg-mon-toan-thpt-nam-2026-2027-so-gddt-thai-nguyen.pdf) |
+| [越南北宁省高中数学选拔赛](../collections/README.md#vn-bacninh-tst-2026) | 2026-09-15–16 | 7 | [正式题面及评分参考](https://toanmath.com/toanmath-pdf/de-lap-doi-tuyen-thi-hsg-qg-mon-toan-thpt-nam-2026-2027-so-gddt-bac-ninh.pdf?v=1) |
