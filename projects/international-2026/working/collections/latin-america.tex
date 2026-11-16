@@ -2530,3 +2530,137 @@ x+2y+4z=12,\qquad xy+4yz+2xz=22,\qquad xyz=6.
 \s{5}{} 以任意点 $O$ 为中心取正六边形 $ABCDEF$。交替顶点构成的两个等边三角形给出六个顶点的函数值之和为 $0$。对中心与相邻两顶点组成的六个等边三角形加总，给出 $6f(O)$ 加上两倍的顶点和等于 $0$，故 $f(O)=0$。恒零函数确实满足条件，因此唯一可能值为 $0$。
 
 \end{document}
+% === BR-OBM48-N3-D1-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,needspace,xcolor,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\question}[1]{\par\needspace{4\baselineskip}\medskip\textbf{第 #1 题}\enspace}
+\newcommand{\answer}[1]{\par\needspace{4\baselineskip}\medskip\textbf{第 #1 题}\enspace}
+\begin{document}
+\begin{center}
+{\LARGE\sffamily\bfseries 第 48 届巴西数学奥赛 · 高中组\par（第 1 场）}\par\smallskip
+{\small 2026-10-08\quad 共 3 题}
+\end{center}
+\href{https://www.obm.org.br/content/uploads/2026/10/prova_2026_nivel_3.pdf#page=1}{主办方葡语原卷}
+
+\section*{试题}
+\question{1} 三角形 \(ABC\) 满足 \(\angle BAC=60^\circ\) 且 \(AB<AC\)。记 \(O,I\) 分别为其外心和内心，\(T\) 为三角形 \(BIC\) 的垂心。
+\par (a) 证明 \(B,C,O,I\) 共圆。
+\par (b) 证明直线 \(BC,OI,AT\) 有公共点。
+
+\question{2} 给定奇素数 \(p\)，求最小正整数 \(k\)，使得对某个正整数 \(n\)，\(\binom n0,\binom n1,\ldots,\binom nk\) 模 \(p\) 覆盖全部余数。约定 \(j>n\) 时 \(\binom nj=0\)。
+
+\question{3} 令 \(N=2026\)。对 \(1,\ldots,N\) 的任一排列 \(a_1,\ldots,a_N\)，将下标按模 \(N\) 循环，并令 \(S_j=\sum_{i=1}^N i\,a_{j+i-1}\)。求 \(S_1,\ldots,S_N\) 中互异值的个数的最小可能值。
+
+\section*{解析}
+\answer{1} \textbf{(a)} 因 \(\angle A=60^\circ\)，外心在 \(BC\) 与 \(A\) 同侧，且小的圆心角 \(\angle BOC=120^\circ\)。内心在同侧，\(\angle BIC=180^\circ-(\angle B+\angle C)/2=120^\circ\)。同弦同侧所对的角相等，故四点共圆。
+\par \textbf{(b)} 设原外接圆的半径为 \(R\)，内切圆的半径为 \(r\)。记 \(N\) 为 \(BC\) 中点、\(U\) 为不含 \(A\) 的弧 \(BC\) 的中点。三角形 \(OBU\) 是边长 \(R\) 的等边三角形，故 \(UB=UC=UO=R\)。由 (a)，\(U\) 也是三角形 \(BIC\) 的外心。又 \(O,N,U\) 依次共线，\(ON=R/2\)，所以 \(2N=O+U\)，这里将点视作位置向量。三角形的垂心向量满足 \(T=B+C+I-2U\)，代入得 \(T=O+I-U\)。这条垂心公式可通过点积验证，例如 \((T-B)\cdot(C-I)=0\)，因为 \(UC=UI\)。
+\par 点 \(U\) 位于角平分线 \(AI\) 上，并处于射线 \(AI\) 上且在 \(I\) 之后。由上式，\(\overrightarrow{TO}=\overrightarrow{IU}\)，故 \(\overrightarrow{TO}=\lambda\overrightarrow{AI}\)，其中
+\(\lambda=IU/AI=R/(2r)>1\)。末一步用外心距内心公式 \(OI^2=R(R-2r)\)；若等号成立，内外心相同，三边等长，与题设矛盾。
+\par 于是把 \(A\) 映到 \(T\)、把 \(I\) 映到 \(O\) 的位似中心 \(Z\) 存在且唯一，。先求其位置。若 \(d(X)\) 表示点 \(X\) 到直线 \(BC\) 的有向距离，取 \(A\) 一侧为正，则 \(d(O)=R/2=\lambda r=\lambda d(I)\)。将 \(O-Z=\lambda(I-Z)\) 代入仿射函数 \(d\) 得 \((\lambda-1)d(Z)=0\)，所以 \(Z\in BC\)。又 \(A,I\) 均不在 \(BC\) 上，故 \(T\ne A\)、\(O\ne I\)，且 \(AT,OI\) 都经过 \(Z\)。
+
+\answer{2} \textbf{\(k_{\min}=3(p-1)/2\)。}
+写 \(n=a+pb+p^2q\)，其中 \(0\le a,b<p\)。在模 \(p\) 的多项式环里 \((1+X)^p=1+X^p\)，所以在次数小于 \(2p\) 的范围，
+\[
+ \binom nj\equiv \binom aj \quad(0\le j<p),\qquad
+ \binom n{p+i}\equiv b\binom ai\quad(0\le i<p).
+\]
+这里 \(p^2\ge2p\)，更高位不影响上述系数。
+\par 证明下界时，\(k\ge2p\) 的情形直接满足所需下界。若 \(p=3\)，覆盖三个余数要求 \(k\ge2\)，而 \(k=2\) 时 \(a=0,1,2\) 对应的余数集合分别为 \(\{0,1\},\{0,1\},\{1,2\}\)，均不全。现设 \(p\ge5\) 且 \(k<2p\)。若 \(a=p-1\)，第一段只可能为 \(\pm1\)，第二段只可能为 \(\pm b\)，要出现 \(0\) 只能取 \(b=0\)，这又缺少其余非零余数。若 \(a\le p-2\)，第一段凭对称性 \(\binom aj=\binom a{a-j}\) 至多给出 \(\lfloor a/2\rfloor+1\le(p-1)/2\) 个不同非零余数。故 \(k\ge p\)，并且
+\((p-1)/2+(k-p+1)\ge p-1\)，即 \(k\ge3(p-1)/2\)。
+\par 构造取 \(n=p^2-2\)，即 \(a=p-2,b=p-1\)。对 \(0\le i\le p-2\)，有
+\(\binom{p-2}{i}\equiv(-1)^i(i+1)\pmod p\)。第一段取偶数 \(i\) 可得到全部奇数余数 \(1,3,\ldots,p-2\)，并在 \(j=p-1\) 得到 \(0\)。令 \(m=(p-1)/2\)。第二段取 \(i=0,\ldots,m-1\)；此范围内的 \(\binom{p-2}{i}\) 互异，因为 \(\binom{p-2}{i}\) 的代表元在偶 \(i\) 时为 \(i+1\le m\)，在奇 \(i\) 时为 \(p-1-i\ge m+1\)，各自严格变化。它们都是奇数代表元，所以乘 \(b\equiv-1\) 便得到全部 \(m\) 个非零偶数代表元。从而 \(k=p+m-1\) 可达。
+
+\answer{3} \textbf{\(64\)。} 令 \(e_j=2a_j-2027\)，则 \(S_{j+1}-S_j=1013e_j\)，所有 \(e_j\) 恰是 \(\pm1,\pm3,\ldots,\pm2025\)。因此所求等价于把这些步长排成闭合整数游走时的最少顶点数。设访问了 \(u\) 个偶数顶点、\(v\) 个奇数顶点。每个奇数绝对步长都要求一对奇偶顶点，且一个顶点对只能给出一种长度，故 \(uv\ge1013\)。于是 \(u+v\ge2\sqrt{1013}>63\)，至少需要 \(64\) 个顶点。
+\par 取偶顶点 \(E=\{0,2,\ldots,62\}\)、奇顶点 \(W=\{63+64j:0\le j\le31\}\)。每个 \(w-e\) 为正，且所有差恰好把 \(1,3,\ldots,2047\) 各表示一次，因为对固定 \(j\) 它们组成从 \(64j+1\) 到 \(64j+63\) 的一段。仅保留 \(w-e\le2025\) 的边。所得二部图连通：所有 \(e\) 都和 \(63\) 相连，所有 \(w\) 都和 \(62\) 相连。选一棵生成树并作深度优先的往返遍历，每条树边两个方向各用一次。对每条非树边，在首次到达其一端时加一个沿该边往返的两步游走。由此每条边正反各走一次，所产生的步长恰为要求的 \(2026\) 个。用 \(a_j=(e_j+2027)/2\) 还原排列，访问的顶点数为 \(64\)。
+\end{document}
+% === BR-OBM48-N3-D2-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,needspace,xcolor,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\question}[1]{\par\needspace{4\baselineskip}\medskip\textbf{第 #1 题}\enspace}
+\newcommand{\answer}[1]{\par\needspace{4\baselineskip}\medskip\textbf{第 #1 题}\enspace}
+\begin{document}
+\begin{center}
+{\LARGE\sffamily\bfseries 第 48 届巴西数学奥赛 · 高中组\par（第 2 场）}\par\smallskip
+{\small 2026-10-09\quad 共 3 题}
+\end{center}
+\href{https://www.obm.org.br/content/uploads/2026/10/prova_2026_nivel_3.pdf#page=2}{主办方葡语原卷}
+
+\section*{试题}
+\question{4} 对正整数 \(n\)，设 \(f(n)=\lfloor(n+1)^{3/2}\rfloor-\lfloor n^{3/2}\rfloor\)。证明 \(f(n+1)<f(n)\) 对无穷多个 \(n\) 成立。
+
+\question{5} 在一个 \(100\times100\) 的方格棋盘上，按原图从左下角 \((1,1)\) 起沿上升对角线，每隔一格预填一个数：对 \(1\le k\le50\)，格 \((2k-1,2k-1)\) 上已填 \(k\)。现在可以在其他格中填正整数。要求任意两个共边且都已填的格内数字相同。求最多还能填多少格。
+
+\question{6} 在锐角三角形 \(ABC\) 中，\(M\) 是 \(BC\) 的中点，\(D\in AB,E\in AC\) 满足 \(MD=ME\)。过 \(D\) 作 \(AB\) 的垂线，过 \(E\) 作 \(AC\) 的垂线，交于 \(P\)。将 \(P\) 分别关于 \(AB,AC\) 对称得到 \(R,S\)。直线 \(BR,CS\) 交于 \(Q\)。设 \(K,L\) 分别是 \(Q\) 在 \(AB,AC\) 上的垂足，证明 \(DL=EK\)。
+
+\section*{解析}
+\answer{4} 取任意奇整数 \(m\ge3\)，令 \(n=m^2-1\)。对 \(g(t)=t^{3/2}\)，在 \(m^2\) 处作一阶泰勒展开。由于
+\(0<g''(t)=3/(4\sqrt t)\le3/(4\sqrt{m^2-1})\) 对 \(|t-m^2|\le1\) 成立，故
+\[
+ (m^2\pm1)^{3/2}=m^3\pm\tfrac32m+\eta_\pm,\qquad
+ 0<\eta_\pm\le\frac{3}{8\sqrt{m^2-1}}<\tfrac12.
+\]
+由于 \(m\) 为奇数，两个线性近似值都是半整数。因此 \(f(m^2-1)=(3m+1)/2\)，而 \(f(m^2)=(3m-1)/2\)，每个所取 \(m\) 都给出严格下降。
+
+\answer{5} \textbf{\(9756\) 格。}
+\par 构造：把前 \(49\) 个预填格的所有共边邻格留空，其余未预填的格都写 \(50\)。这些邻格互不重叠：不同预填格的曼哈顿距离至少为 \(4\)。第一个预填格在角落，有两个邻格，其余这 \(48\) 个预填格各有四个邻格。因此留下 \(194\) 格空白，新增 \(10000-50-194=9756\) 格。
+\par 上界：只看半棋盘 \(\Lambda=\{(x,y):1\le y<x\le100\}\)。靠对角线的一串边界格记作 \(s_t=(t+1,t)\)（\(1\le t\le99\)）。其中 \(s_1\) 邻接第一个预填格，\(s_{2k-2},s_{2k-1}\) 邻接第 \(k\) 个预填格（\(2\le k\le50\)）。称它们属于该预填格。两个属于不同预填格的已填边界格之间，不能有已填格组成的共边路径。
+\par 相邻两格 \(s_t,s_{t+1}\) 的公共角点记为 \(z_t\)。把空白格按共边或共角连成若干分量。若一分量碰到至少一个 \(z_t\)，令 \(\alpha,\beta\) 为它碰到的最小和最大下标。如果该分量含 \(s_1\) 或 \(s_{99}\)，可分别把相应端点下标扩为 \(0\) 或 \(99\)。给这个分量分配下标区间
+\[
+ J=
+ \begin{cases}
+ \{\alpha+1,\ldots,99\}, &\text{若碰到第 }100\text{ 列},\\
+ \{1,\ldots,\beta\}, &\text{否则若碰到第 }1\text{ 行},\\
+ \{\alpha+1,\ldots,\beta\}, &\text{其余情况}.
+ \end{cases}
+\]
+每个这样的分量至少有 \(|J|\) 个空格：它沿每一行、列的投影都是连续整数区间。碰到 \(z_t\) 的格，其列号在 \(t+1,t+2\) 中，行号在 \(t,t+1\) 中；故第一、二、三种分别至少跨 \(99-\alpha,\ \beta,\ \beta-\alpha\) 列或行。端点 \(s_1,s_{99}\) 的行列号同样给出这些界。任何空闲的阶梯格 \(s_t\) 的两个端点都属于同一空格分量，因而 \(t\in J\)。
+\par 还需证明留在所有 \(J\) 之外的阶梯格都属于同一预填格。假设 \(s_a,s_b\) 是两个例外，且 \(a<b\)。把从 \(s_a\) 可沿已填格共边到达的格涂蓝，其余保持白色。沿半棋盘的外周从 \(s_a\) 边的内部走到 \(s_b\) 边的内部，蓝白颜色转换奇数次；沿互补外周也转换奇数次。画出蓝白格之间的公共边。在每个内部格点，界线的条数为偶数，可配对继续跟踪。边界颜色转换点是轨迹的端点。由于靠阶梯的这段边界上有奇数个端点，必有一条轨迹的一端在该段，另一端在补段。整条轨迹白侧的相邻方格都为空（否则会并入蓝区），且连续界线对应的白格至少共角。因此某个空白分量既碰到 \(z_u\)（\(a\le u<b\)），又碰到补段的某个 \(z_{u'}\) 或外侧的第 \(1\) 行或第 \(100\) 列。若 \(u'<a\)，则 \(a\in J\)；若 \(u'\ge b\)，则 \(b\in J\)。若碰到右边界，亦有 \(b\in J\)；若只碰到下边界，便有 \(a\in J\)。均矛盾。
+\par 因一个预填格至多对应两个 \(s_t\)，未被任何 \(J\) 覆盖的下标至多两个。各空白分量互不相交，故 \(\Lambda\) 至少有 \(99-2=97\) 个空格。对角线另一侧同理，总计至少 \(194\) 个，证明了上界。
+
+\answer{6}
+令 \(\rho=\cos A,\ p=AB-\rho AC,\ q=AC-\rho AB\)，由锐角条件 \(p,q>0\)。记 \(d=BD,e=CE\)，并令 \(X,Y\) 为从 \(B,C\) 向 \(A\) 测得的 \(K,L\) 的有向坐标。余弦定理给出
+\[
+ H=d^2-pd-e^2+qe=0.
+\]
+过 \(AB\) 的带符号垂距乘 \(\sin A\)，在 \(P,Q\) 处分别为 \(q-e+\rho d,\ q-Y+\rho X\)。反射改变垂距的符号，且 \(Q\in BR\)，用直线参数得到
+\(d(q-Y+\rho X)=-X(q-e+\rho d)\)。
+对 \(CS\) 同理。置 \(\Sigma=dY+eX\)，两式可以写成
+\[
+ q(d+X)+2\rho dX=\Sigma=p(e+Y)+2\rho eY.
+\]
+\par 先看端点。若 \(d=0,e>0\)，由 \(H=0\) 得 \(e=q\)，于是 \(P=B\)（\(E\) 正好是 \(B\) 在 \(AC\) 上的投影），此时直线 \(BR\) 无法定义。\(e=0,d>0\) 同理。若 \(d=e=0\)，两条有定义的直线分别在 \(B,C\) 处垂直于相应边，故 \(K=B,L=C\)，结论成立。以下只需 \(de>0\)。
+\par 记 \(F=X^2-pX-Y^2+qY\)。由上述两式直接代入可得
+\[
+ de F+XYH
+ =dX\{\Sigma-p(e+Y)\}-eY\{\Sigma-q(d+X)\}=0.
+\]
+所以 \(F=0\)。最后用余弦定理展开 \(DL^2-EK^2=H-F+T\)，其中
+\(T=p(X-d)-q(Y-e)-2\rho(dY-eX)\)。
+为核验 \(T=0\)，令 \(U=q+2\rho d-e,\ V=p+2\rho e-d,\ \Delta=UV-de\)。线性方程组为
+\(UX-dY=-qd,\ -eX+VY=-pe\)。
+由于两直线有唯一交点且两投影坐标唯一确定点，\(\Delta\ne0\)，故
+\[
+ \Delta X=-d(qV+pe),\qquad \Delta Y=-e(pU+qd).
+\]
+代入 \(\Delta T=(p+2\rho e)\Delta X-(q+2\rho d)\Delta Y+(qe-pd)\Delta\)，展开化简得
+\[
+ \Delta T=2H(pq+\rho pd+\rho qe)=0.
+\]
+于是 \(DL^2-EK^2=0\)，所证为 \(DL=EK\)。
+\end{document}
