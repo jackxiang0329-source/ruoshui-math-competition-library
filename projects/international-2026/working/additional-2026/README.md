@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 16 日，本目录收录 **698 份赛卷、5,763 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
+截至 2026 年 11 月 16 日，本目录收录 **705 份赛卷、5,817 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -1332,3 +1332,17 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [全俄学生数学奥赛校级赛（第 1 区域组，9 年级）](../collections/README.md#ru-vsosh-sirius-school-group1-g9-2026) | 8 | 32 | 完整题面与解析 | [讲解稿公开镜像](https://onlyege.ru/wp-content/uploads/2026/10/sirius-school26-ma-group1-kl9.pdf) |
 | [全俄学生数学奥赛校级赛（第 1 区域组，10 年级）](../collections/README.md#ru-vsosh-sirius-school-group1-g10-2026) | 8 | 32 | 完整题面与解析 | [讲解稿公开镜像](https://onlyege.ru/wp-content/uploads/2026/10/sirius-school26-ma-group1-kl10.pdf) |
 | [全俄学生数学奥赛校级赛（第 1 区域组，11 年级）](../collections/README.md#ru-vsosh-sirius-school-group1-g11-2026) | 8 | 32 | 完整题面与解析 | [讲解稿公开镜像](https://onlyege.ru/wp-content/uploads/2026/10/sirius-school26-ma-group1-kl11.pdf) |
+
+## 2026 年 11 月 16 日续录 · 匈牙利第 20 届 Dürer 高中数学竞赛
+
+本批七套，共 54 个原卷题位，其中 3 个是线上棋盘挑战。按官方各组原编号登记，共题仍保留在各自赛卷中。[现场赛发布页](https://durerinfo.hu/2026/11/06/helyi-fordulo-kozepiskola-feladatok-es-megoldasok-3/) · [线上赛发布页](https://durerinfo.hu/2026/10/20/xx-durer-online-fordulo-c-d-e/) · [逐卷质检](../../qa/batches-2026-11-16.md#batch-2026-11-16-hungary-durer20)
+
+| 组别 | 日期 | 原卷题位 | 中文稿 | 原卷与官方解答 |
+|---|---|---:|---|---|
+| [现场赛 C 组](../collections/README.md#hu-durer20-local-c-2026) | 2026-11-06 | 7 | 完整中文题面与解析 | [试题](https://durerinfo.hu/wp-content/uploads/2026/11/20HC.pdf) · [解答](https://durerinfo.hu/wp-content/uploads/2026/11/20HC_mo.pdf) |
+| [现场赛 D 组](../collections/README.md#hu-durer20-local-d-2026) | 2026-11-06 | 7 | 完整中文题面与解析 | [试题](https://durerinfo.hu/wp-content/uploads/2026/11/20HD.pdf) · [解答](https://durerinfo.hu/wp-content/uploads/2026/11/20HD_mo.pdf) |
+| [现场赛 E 组](../collections/README.md#hu-durer20-local-e-2026) | 2026-11-06 | 5 | 完整中文题面与解析 | [试题](https://durerinfo.hu/wp-content/uploads/2026/11/20HE-1.pdf) · [解答](https://durerinfo.hu/wp-content/uploads/2026/11/20HE_sols.pdf) |
+| [现场赛 E+ 组](../collections/README.md#hu-durer20-local-eplus-2026) | 2026-11-06 | 5 | 完整中文题面与解析 | [试题](https://durerinfo.hu/wp-content/uploads/2026/11/20HEp-1.pdf) · [解答](https://durerinfo.hu/wp-content/uploads/2026/11/20HEp_sols.pdf) |
+| [线上赛 C 组](../collections/README.md#hu-durer20-online-c-2026) | 2026-10-20 | 10 | 完整中文题面与解析 | [试题](https://durerinfo.hu/wp-content/uploads/2026/10/20OC.pdf) · [解答](https://durerinfo.hu/wp-content/uploads/2026/10/20OC_mo.pdf) |
+| [线上赛 D 组](../collections/README.md#hu-durer20-online-d-2026) | 2026-10-20 | 10 | 完整中文题面与解析 | [试题](https://durerinfo.hu/wp-content/uploads/2026/10/20OD.pdf) · [解答](https://durerinfo.hu/wp-content/uploads/2026/10/20OD_mo.pdf) |
+| [线上赛 E 组](../collections/README.md#hu-durer20-online-e-2026) | 2026-10-20 | 10 | 完整中文题面与解析 | [试题](https://durerinfo.hu/wp-content/uploads/2026/10/20OE.pdf) · [解答](https://durerinfo.hu/wp-content/uploads/2026/10/20OE_mo.pdf) |

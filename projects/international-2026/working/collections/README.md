@@ -10,7 +10,7 @@
 | [波罗的海三国](#baltics) | 26 |
 | [比荷卢](#benelux) | 12 |
 | [保加利亚](#bulgaria) | 45 |
-| [中欧](#central-europe) | 65 |
+| [中欧](#central-europe) | 72 |
 | [克罗地亚](#croatia) | 32 |
 | [东亚与东南亚](#east-southeast-asia) | 82 |
 | [东欧](#eastern-europe) | 69 |
@@ -231,6 +231,13 @@
 | <a id="pl-omj21-stage1-proof-2026"></a>[PL-OMJ21-STAGE1-PROOF-2026](central-europe.tex#L3921) | [全球补充](../additional-2026/README.md) |
 | <a id="pl-omj22-stage1-test-2026"></a>[PL-OMJ22-STAGE1-TEST-2026](central-europe.tex#L3980) | [全球补充](../additional-2026/README.md) |
 | <a id="pl-omj22-stage1-proof-2026"></a>[PL-OMJ22-STAGE1-PROOF-2026](central-europe.tex#L4120) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-durer20-local-c-2026"></a>[HU-DURER20-LOCAL-C-2026](central-europe.tex#L4178) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-durer20-local-d-2026"></a>[HU-DURER20-LOCAL-D-2026](central-europe.tex#L4249) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-durer20-local-e-2026"></a>[HU-DURER20-LOCAL-E-2026](central-europe.tex#L4326) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-durer20-local-eplus-2026"></a>[HU-DURER20-LOCAL-EPLUS-2026](central-europe.tex#L4381) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-durer20-online-c-2026"></a>[HU-DURER20-ONLINE-C-2026](central-europe.tex#L4458) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-durer20-online-d-2026"></a>[HU-DURER20-ONLINE-D-2026](central-europe.tex#L4573) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-durer20-online-e-2026"></a>[HU-DURER20-ONLINE-E-2026](central-europe.tex#L4708) | [全球补充](../additional-2026/README.md) |
 
 <a id="croatia"></a>
 
