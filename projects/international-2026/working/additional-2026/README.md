@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 16 日，本目录收录 **659 份赛卷、5,185 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
+截至 2026 年 11 月 16 日，本目录收录 **661 份赛卷、5,249 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -1179,3 +1179,12 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 |---|---|---:|---|
 | [越南安江省全国数学竞赛代表队选拔（第一轮）](../collections/README.md#vn-angiang-tst-2026) | 2026-08-13–14 | 7 | [SMP 公开重排题面](https://smp-math.com/posts/math/vmo/angiang-hsgqg-2026.html) |
 | [越南清化省高中联合数学选拔质量测评（第五场，1001 卷）](../collections/README.md#vn-thanhhoa-kscl5-1001-2026) | 2026-10-29 | 32 | [1001 原卷及随卷参考解](https://toanmath.com/toanmath-pdf/de-kscl-hsg-toan-12-lan-5-nam-2026-2027-cum-cac-truong-thpt-thanh-hoa.pdf) |
+
+## 2026 年 11 月 16 日续录 · 清化宋维新与安定第一高中
+
+新增两卷、64 个原卷题位，逐题附中文解析。[逐卷质检与题面核验](../../qa/batches-2026-11-16.md#batch-2026-11-16-tongduytan-yendinh1)
+
+| 赛卷 | 日期 | 题位 | 底本 |
+|---|---|---:|---|
+| [越南清化省宋维新高中数学队选拔测评（4048 卷）](../collections/README.md#vn-thanhhoa-tongduytan-hsg12-4048-2026) | 2026-11-07 发布 | 32 | [4048 原卷及随卷答案表](https://toanmath.com/toanmath-pdf/de-khao-sat-hsg-toan-12-nam-2026-2027-truong-thpt-tong-duy-tan-thanh-hoa.pdf) |
+| [越南清化省安定第一高中数学选拔测评（001 卷）](../collections/README.md#vn-thanhhoa-yendinh1-hsg12-001-2026) | 2026-11-08 发布 | 32 | [001 原卷及参考答案表](https://toanmath.com/toanmath-pdf/de-khao-sat-hsg-toan-12-nam-2026-2027-truong-thpt-yen-dinh-1-thanh-hoa.pdf) |
