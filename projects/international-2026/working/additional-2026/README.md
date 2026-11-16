@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 16 日，本目录收录 **679 份赛卷、5,599 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
+截至 2026 年 11 月 16 日，本目录收录 **680 份赛卷、5,619 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -1278,3 +1278,11 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [10 年级](../collections/README.md#bg-emt-g10-2026) | 2026-11-14 | 4 | [第 11 页起](https://drive.google.com/file/d/1ocp7rRqRVY39vQ3HsYAHExQa1ugxmmWP/view#page=11) |
 | [11 年级](../collections/README.md#bg-emt-g11-2026) | 2026-11-14 | 4 | [第 15 页起](https://drive.google.com/file/d/1ocp7rRqRVY39vQ3HsYAHExQa1ugxmmWP/view#page=15) |
 | [12 年级](../collections/README.md#bg-emt-g12-2026) | 2026-11-14 | 4 | [第 21 页起](https://drive.google.com/file/d/1ocp7rRqRVY39vQ3HsYAHExQa1ugxmmWP/view#page=21) |
+
+## 2026 年 11 月 16 日续录 · 波罗的海之路团体赛
+
+| 赛卷 | 比赛日期 | 题位 | 中文稿 | 原卷及题解 |
+|---|---|---:|---|---|
+| [第 37 届波罗的海之路数学团体赛](../collections/README.md#int-baltic-way-2026) | 2026-11-14 | 20 | 全题面、20 道解析与第 14 题重绘图 | [主办方英文原卷](https://assets.zyrosite.com/0lOkK2MiNb18Gln4/english-h93wYRWBcfxX7V9d.pdf) · [评审题解](https://assets.zyrosite.com/0lOkK2MiNb18Gln4/solutions-hwAWSUpBYOlvad1X.pdf) |
+
+[本批核验记录](../../qa/batches-2026-11-16.md#batch-2026-11-16-baltic-way)

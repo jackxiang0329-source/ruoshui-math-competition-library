@@ -15,7 +15,7 @@
 | [东亚与东南亚](#east-southeast-asia) | 82 |
 | [东欧](#eastern-europe) | 69 |
 | [法国](#france) | 26 |
-| [国际奥赛与跨国赛](#global) | 21 |
+| [国际奥赛与跨国赛](#global) | 22 |
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲与加勒比](#latin-america) | 36 |
 | [中东与非洲](#middle-east-africa) | 10 |
@@ -481,6 +481,7 @@
 | <a id="int-fou-final-r11-2026"></a>[INT-FOU-FINAL-R11-2026](global.tex#L871) | [全球补充](../additional-2026/README.md) |
 | <a id="cpsj14-individual-2026"></a>[CPSJ14-INDIVIDUAL-2026](global.tex#L916) | [全球补充](../additional-2026/README.md) |
 | <a id="cpsj14-team-2026"></a>[CPSJ14-TEAM-2026](global.tex#L973) | [全球补充](../additional-2026/README.md) |
+| <a id="int-baltic-way-2026"></a>[INT-BALTIC-WAY-2026](global.tex#L1051) | [全球补充](../additional-2026/README.md) |
 
 <a id="iberia-italy"></a>
 
