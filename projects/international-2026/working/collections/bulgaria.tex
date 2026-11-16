@@ -1574,3 +1574,379 @@
 \answer{8} 先考虑两交线夹角 \(\theta\in(0,\pi)\) 所围的扇形。两反射的乘积为转过 \(2\theta\) 的旋转。若 \(\theta/\pi\) 无理，重复旋转的方向稠密，能进入扇形；若 \(\theta/\pi=p/q\) 为最简分数，生成的旋转包括 \(2\pi/q\) 的旋转，再配合反射可把任何方向转到 \([0,\pi/q]\subset[0,\theta]\)。
 \par 回到三角形，令 \(I\) 为内心，\(\mathcal O\) 为 \(P\) 经有限次所许反射的像集。从其闭包选离 \(I\) 最近的 \(X\)，最小值存在，因为只需在含有一个像点的闭球内取最小值。闭包对各反射封闭。若 \(X\) 在某条边所在直线的外侧，关于此线反射会缩短到 \(I\) 的距离，矛盾。因此 \(X\) 在闭三角形内。若 \(X\) 在内部，则充分近的某个像点也在内部。若 \(X\) 在一条边的内部，先取足够近的像点，再视需要关于该边反射，便仍接近 \(X\) 且落在正确一侧。若 \(X\) 是顶点，用前述扇形结论把足够近的像点送入两相邻边之间；保持到顶点的距离不变，所以不会越过第三条边。
 \end{document}
+% === BG-IFYM15-G08-09-R1-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,needspace,tikz,xcolor,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\question}[1]{\par\needspace{4\baselineskip}\medskip\textbf{第 #1 题}\enspace}
+\newcommand{\answer}[1]{\par\needspace{4\baselineskip}\medskip\textbf{第 #1 题}\enspace}
+\begin{document}
+
+
+\begin{center}
+{\Large\sffamily\bfseries 第 15 届保加利亚青年数学节（8–9 年级）第一轮}\par\medskip
+{\small 2026 年 · 索佐波尔 \quad 共 8 题}
+\end{center}
+\href{https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-8-9-klas-den-1-zadachi.pdf}{保加利亚语原卷}\quad\href{https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-8-9-klas-den-1-reshenia.pdf}{参考解析与评分细则}
+\section*{试题}
+\question{1} 凸六边形 \(ABCDEF\) 满足 \(AC=DF,\ CE=FB,\ EA=BD\)。点 \(M,N,P,Q,R,S\) 依次为边 \(AB,BC,CD,DE,EF,FA\) 的中点。证明 \(MQ,NR,PS\) 共点。
+\question{2} 证明 \(\bigl(1^1 2^2 3^3\cdots2026^{2026}\bigr)^2>(1\cdot2\cdot3\cdots2026)^{2027}\)。
+\question{3} 求所有正整数 \(n\)，使 \(n,n+7,n+11\) 都是素数的正整数次幂（允许一次幂）。
+\question{4} 从有限多人中组成 \(k\) 个不同的三人小组，每人至少参加一组，同一个人可以参加多组。若无论怎样组队，都能给每人分配一件红色或蓝色上衣，使没有小组的三人同色，求这样的 \(k\) 的最大值。
+\question{5} 求所有整数 \(n\ge2\)，使把 \(n\) 的所有正因子递增排列后，相邻各对因子的最大公因数之和为 \(n-2\)。
+\question{6} 四边形 \(ABCD\) 的对角线 \(AC\) 中点为 \(P\)，且 \(BP=DP\)。点 \(M\) 满足 \(\angle ABM=\angle CDM=90^\circ\)，且相对于直线 \(AB\)，\(M\) 与 \(C,D\) 均在不同侧。证明 \(\angle AMB=\angle DBP\)。
+\question{7} 黑板上有一个由 \(1000\) 个零组成的数串。亚历山德拉（先手）与鲍里斯交替选择一位数字，将其加 \(1\) 或减 \(1\)，使它仍为 \(0,1,2\) 之一，并且整个数串以前从未出现过。无合法一步者输。谁有必胜策略？
+\question{8} 实数 \(a,b,c\) 满足 \(a^4-4ac=b^4-4bc=2c-c^2\)。求 \(a-b\) 的最大值。
+
+\needspace{6\baselineskip}
+\section*{解析}
+\answer{1} 设 \(X,Y,Z\) 分别是 \(AD,BE,CF\) 的中点。中位线性质及 \(AE=BD\) 给出 \(MX=MY,QX=QY\)，循环地有 \(NY=NZ,RY=RZ,PZ=PX,SZ=SX\)。三角形 \(ACE\) 与 \(DFB\) 对应边相等且顶点定向相同，故有保向等距变换 \(T\) 将 \(A,C,E\) 分别送到 \(D,F,B\)。取复坐标，\(T(z)=uz+v,\ |u|=1\)。中点变换 \(z\mapsto (z+T(z))/2\) 在 \(u\ne-1\) 时是非退化相似，故 \(X,Y,Z\) 不共线。于是三条所求直线就是三角形 \(XYZ\) 的三条垂直平分线。若 \(u=-1\)，则所有三对对应点中点相同，\(ABCDEF\) 中心对称，三条连线均过对称中心。
+
+\answer{2} 两边相除得 \(\prod_{j=1}^{2026}j^{2j-2027}\)。将 \(j\) 和 \(2027-j\) 配对，对每个 \(1\le j\le1013\) 得因子 \(((2027-j)/j)^{2027-2j}>1\)，故乘积大于 \(1\)。
+
+\answer{3} 答案是 \(2,16\)。若 \(n\) 为奇数，则 \(n+7,n+11\) 是两个相差 \(4\) 的 \(2\) 的幂，较小者至少 \(8\)，不可能。故 \(n=2^a\)。依次检查 \(a=1,2,3,4\)：\(9,13\) 与 \(23,27\) 合格，\(15\) 与 \(15\) 分别淘汰 \(a=2,3\)（前者为 \(n+11\)，后者为 \(n+7\)）。当 \(a\ge5\)，三个数模 \(3\) 的余数互异，所以 \(2^a+7\) 或 \(2^a+11\) 必为 \(3^b\)。前者模 \(8\) 同余于 \(7\)，不可能。后者模 \(32\) 同余于 \(11\)，查 \(3^1,\ldots,3^8\bmod32\) 为 \(3,9,27,17,19,25,11,1\)，故 \(b\equiv7\pmod8\)。但模 \(17\) 下 \(3^7\equiv11,3^8\equiv-1\)，故右侧为 \(6\) 或 \(11\)，左侧 \(2^a+11\) 的可能余数是 \(2,3,7,9,10,12,13,15\)。矛盾。
+
+\answer{4} 六组总可以染色。若有至多四人，均分为每色至多两人。若有五人，取一个未组队的三元组染红，其余染蓝。若有六人，十对互补的三元组中必有一对均未组队，将它们分别染两色。若人数至少七人，至多六组只覆盖至多 \(18\) 对同组的人，小于 \(\binom72=21\)，故可合并一对从未同组的人，按人数归纳后让两人同色。
+\par 七组反例取七人 \(A,B,C,M,N,P,O\)，组队为 \(ABP,BCM,CAN,AOM,BON,COP,MNP\)。若 \(A,B,C\) 同红，则 \(M,N,P\) 同蓝。否则不妨 \(A,B\) 红、\(C\) 蓝，于是 \(P\) 蓝、\(O\) 红、\(M,N\) 蓝，末组仍同色。更多组可在此基础上另添互不相交的三人组，仍不可染，故最大值为 \(6\)。
+
+\answer{5} 相邻因子 \(u<v\) 的差至少为 \(\gcd(u,v)\)。所有差的总和为 \(n-1\)，故恰有一对的差比其最大公因数大 \(1\)，其余相等。因最大公因数整除差，这对必为互素的奇数 \(u,v=u+2\)。取互补因子 \(n/v,n/u\)，仍相邻，差为 \(2n/(uv)\)，最大公因数为 \(n/(uv)\)，所以必须是同一对，且 \(n=uv\)。因此 \(n\) 是奇数。若 \(n\) 为合数，设最小素因子为 \(p\ge3\)。相邻对 \(1,p\) 也有亏量 \(p-2\ge1\)，故它必须等于 \(u,v\)，从而 \(u=1,v=3,n=3\)，矛盾。若 \(n\) 为素数，直接得 \(1=n-2\)，且 \(3\) 满足。
+
+\answer{6} 取 \(B=(-1,0),D=(1,0)\)，则 \(P=(0,(u+v)/2)\)，可写 \(A=(s,u),C=(-s,v)\)。令 \(h=u+v\)。先考虑 \(s\ne-1\)，也就是 \(AB,CD\) 不平行的情形。若 \(h=0\)，两条给定垂线平行而不重合，所以没有所给的 \(M\)。故 \(h\ne0\)。两垂直条件给 \(M=((u-v)/h,-2(s+1)/h)\)，从而
+\[
+ \frac{BM}{AB}=\frac{2}{|h|}=\frac{1}{|P_y|}.
+\]
+右三角形 \(ABM\) 中 \(\tan\angle AMB=AB/BM=|P_y|\)，而 \(\angle DBP\) 为锐角，正切也等于 \(|P_y|\)，故两角相等。
+\par \textbf{原题边界情形。} 若 \(AB\parallel CD\)，垂线 \(BM,DM\) 可以重合，原结论一般不成立。例如取 \(A=(-1,3), B=(-1,0), C=(1,-1), D=(1,0), M=(-2,0)\)。此时四边形凸，\(P=(0,1)\)，\(BP=DP=\sqrt2\)，两个直角和半平面条件均满足。但 \(\tan\angle AMB=3\)，\(\tan\angle DBP=1\)。在题设中加上 \(AB\nparallel CD\)，可由上面的证明得到结论。
+
+\answer{7} 后手鲍里斯获胜。除全零外，将每个状态与另一状态配对：找到最右边的非零数字，把它在 \(1\) 和 \(2\) 之间互换。这是互为逆的合法相邻变换。每次先手走进一个新状态，后手便进入它的配对状态。后者尚未出现，因为此前出现过的非零状态均以整对出现。状态数有限，故先手最先无法行动。
+
+\answer{8} 原等式等价于对 \(t=a,b\) 有 \((t^2+c)^2=2c(t+1)^2\)。若 \(c<0\)，则 \(t=-1\) 且 \(c=-1\)，差为零。若 \(c\ge0\)，置 \(s=\sqrt{2c}\)。\(t<-1\) 时等式要求 \(t^2+c=-s(t+1)\)，即 \((t+s/2)^2+c/2+s=0\)，不可能；故 \(t\ge-1\)。于是 \(a,b\) 均是 \(t^2-st+c-s=0\) 的根。若不同，两根之差的平方为判别式 \(4-(s-2)^2\le4\)。在 \(c=2,a=2,b=0\) 时取等，最大值为 \(2\)。
+\end{document}
+% === BG-IFYM15-G08-09-R2-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,needspace,tikz,xcolor,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\question}[1]{\par\needspace{4\baselineskip}\medskip\textbf{第 #1 题}\enspace}
+\newcommand{\answer}[1]{\par\needspace{4\baselineskip}\medskip\textbf{第 #1 题}\enspace}
+\begin{document}
+
+
+\begin{center}
+{\Large\sffamily\bfseries 第 15 届保加利亚青年数学节（8–9 年级）第二轮}\par\medskip
+{\small 2026 年 · 索佐波尔 \quad 共 8 题}
+\end{center}
+\href{https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-8-9-klas-den-2-zadachi.pdf}{保加利亚语原卷}\quad\href{https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-8-9-klas-den-2-reshenia.pdf}{参考解析与评分细则}
+\section*{试题}
+\question{1} 商家要购买编号 \(1,\ldots,n\) 的全部商品。若剩余商品为 \(1,\ldots,m\)，他可任选整数 \(1\le k\le m\)，一次买齐 \(k,\ldots,m\)，付 \(\lfloor m/k\rfloor\) 欧元。求最小总价。
+\question{2} 给定锐角三角形 \(ABC\)。依次令 \(D\) 为 \(A\) 关于 \(BC\) 的反射，\(E\) 为 \(B\) 关于 \(CD\) 的反射，\(F\) 为 \(C\) 关于 \(DE\) 的反射，\(G\) 为 \(D\) 关于 \(EF\) 的反射，\(H\) 为 \(E\) 关于 \(FG\) 的反射。证明 \(BH\) 与 \(ABC\) 的外接圆相切。
+\question{3} 证明对每个整数 \(a\)，都有无穷多个整数 \(b\)，使 \(x^2+ax=2y^2+2y+b\) 没有整数解。
+\question{4} 一个圆盘最初为白色。每步一人指定实数 \(r\in[0,360]\)，另一人选择圆心角为 \(r^\circ\) 的扇形，并把其中黑白互换。奇数步由亚历山德拉指定 \(r\)，偶数步由鲍里斯指定 \(r\)。两人分别希望最终黑色和白色面积尽量大。当总步数为 (a) \(2026\)；(b) \(2025\) 时，鲍里斯能保证的白色面积比例最大是多少？
+\question{5} 对任意满足 \(abc=1\) 的正实数 \(a,b,c\)，证明
+\[
+ \frac1{(a+1)^2+b^2+1}+\frac1{(b+1)^2+c^2+1}
+ +\frac1{(c+1)^2+a^2+1}\le\frac12 .
+\]
+\question{6} 梯形 \(ABCD\) 满足 \(AB\parallel CD,\ AB<CD,\ AD=AB+CD\)。点 \(P\) 使 \(ABPCD\) 为凸五边形，且 \(\angle BAD=\angle BPC\)。设 \(M\) 是 \(BC\) 的中点，\(O\) 是 \(ABP\) 的外心，并有 \(\angle OMP=90^\circ\)。证明 \(\angle BAD=2\angle APD\)。
+\question{7} 满足 \(a!+b!+c!+d!\) 没有大于 \(1000\) 的素因子的正整数四元组 \((a,b,c,d)\) 有有限多个还是无穷多个？
+\question{8} 将非负整数填入 \(n\times n\) 表格，其中 \(n\ge2\)，每行每列之和都是 \(n^2+1\)。证明对每行 \(i\)，可选出四个格，其中心是边与表格边平行的矩形的顶点，且其中两格在第 \(i\) 行，四数之和至少为 \(4n+2\)。
+
+\needspace{6\baselineskip}
+\section*{解析}
+\answer{1} 令 \(F(0)=0,F(m)=\lfloor\log_2 m\rfloor+1\)（\(m\ge1\)）。一次选 \(k\) 后，若 \(k=1\)，代价 \(m\ge F(m)\)。若 \(k>1\)，令 \(s=\lfloor\log_2 m\rfloor,t=\lfloor\log_2(k-1)\rfloor\)，则 \(s\ge t\)、\(k\le2^{t+1}\)。若 \(s=t\)，显然 \(\lfloor m/k\rfloor+F(k-1)\ge F(m)\)。否则 \(\lfloor m/k\rfloor\ge2^{s-t-1}\ge s-t\)，同样有此不等式。沿购买流程求和得总价至少 \(F(n)\)。每次取 \(k=\lfloor m/2\rfloor+1\)，仅付 \(1\)，余下 \(\lfloor m/2\rfloor\) 个，故恰付 \(F(n)\)。
+
+\answer{2} 取复坐标 \(B=0,C=1,A=z\)，记 \(w=\bar z\)。关于经过 \(u,v\) 的直线反射的公式是 \(U\mapsto u+\frac{v-u}{\bar v-\bar u}(\bar U-\bar u)\)。逐次代入得到
+\[
+ d=w,\quad e=\frac{z-w}{z-1},\quad
+ f=\frac{-w^2+2wz-z}{w(z-1)},\quad
+ g=\frac{-w^2+wz^2+wz-z^2}{w(z-1)},\quad
+ h=-\frac{(z-w)^2}{w(z-1)} .
+\]
+可用相邻线段 \(CD,DE,EF,FG\) 的长度分别等于 \(AC,AB,BC,AC\) 确认其均非零。于是 \(h/\bar h=z(w-1)/(w(z-1))\)，正是 \(z/(z-1)\) 除以其共轭所得。两个非零复数若有此商相同，则方向角模 \(180^\circ\) 相同，所以直线 \(BH\) 的方向角是 \(\arg(z/(z-1))\)。该值由弦切角定理就是 \((ABC)\) 在 \(B\) 处的切线方向。
+
+\answer{3} 若 \(a\) 奇，取任意奇数 \(b\)。平方 \((2x+a)^2=a^2+4b+8y(y+1)\) 模 \(8\) 应等于 \(5\)，矛盾。若 \(a=2c\)，选全部满足 \(c^2+b\equiv3\pmod4\) 的 \(b\)。因 \(2y(y+1)\equiv0\pmod4\)，从原式得到的平方 \((x+c)^2\) 模 \(4\) 等于 \(3\)，也不可能。
+
+\answer{4} 答案分别为 \(1/2,1/4\)。可把颜色看作圆周方向角上的颜色，有限条扇形边界不影响面积。偶数步结束时，鲍里斯最后指定 \(0\) 或 \(360\)，保证至少一半白。亚历山德拉第一步指定 \(180\)，此后奇数步全指定 \(0\)，每个偶数步选关于第一次翻转半圆的边界直径对称的扇形。关于该直径互为镜像的一对点始终异色，白色正好占一半。
+\par 奇数步情形，亚历山德拉第一步指定 \(90\)。以这块黑扇形的一条边界半径 \(R\) 为轴，含 \(R\) 的对称半圆内镜像两点异色，另一半圆为单色。以后奇数步先置 \(0\)，偶数步如 \(r\le180\) 则取以 \(R\) 为平分轴的扇形，否则取以反向半径为平分轴的扇形。这保持第一半圆镜像异色及另一半圆单色。最后用 \(0\) 或 \(360\) 确保黑色占 \(3/4\)。
+\par 反过来，鲍里斯记第一步两个单色扇形中较小的角为 \(x\)。若 \(x\ge90\)，以其边界半径为轴的对称 \(2x\) 度扇形内镜像点异色。此后偶数步都指定 \(0\)。奇数步所选扇形若 \(r\le2x\)，就以此轴平分，否则用反向半径平分，保持该 \(2x\) 度扇形内镜像异色，至少 \(90\) 度白色。若 \(x<90\)，第二步指定 \(180\)，记对方所翻半圆的边界直径为 \(d\)，初始较小单色扇形为 \(I\)，其关于 \(d\) 的像为 \(I'\)。在 \(I\cup I'\) 外，每对镜像点本来同色，第二步恰翻其中一半而使之异色。此后偶数步均指定 \(0\)，奇数步均选择关于 \(d\) 对称的扇形。白色角度至少 \((360-2x)/2>90\)，故保底四分之一。
+
+\answer{5} \((a+1)^2+b^2+1=2(ab+a+1)+(a-b)^2\)，循环同理。又 \(abc=1\) 使 \(1/(bc+b+1)=a/(ab+a+1)\)、\(1/(ca+c+1)=ab/(ab+a+1)\)。三个上界之和为 \(1/2\)，等号仅在 \(a=b=c=1\)。
+
+\answer{6} 设 \(K=AM\cap CD\)，则 \(ABKC\) 为平行四边形，\(M\) 也是 \(AK\) 中点，故 \(DK=CD+CK=AD\)。设 \(S,T\) 分别是 \(AP,BP\) 的中点。由 \(OS\perp AP,OT\perp BP,OM\perp MP\)，\(M,S,T\) 都在直径为 \(OP\) 的圆上（若点重合，可用同一圆的极线或连续极限理解有向角）。设 \(\alpha=\angle BPC=\angle BAD\)。则 \(MT\parallel PC,MS\parallel PK\)。用有向角模 \(180^\circ\) 得
+\[
+ \angle(MS,SP)\equiv\angle(MT,TP)\equiv\angle(CP,BP),
+\]
+即 \(\angle(PK,PA)\equiv\angle(PC,PB)\)。按凸五边形的点序，这给出 \(\angle APK=\alpha\)。而 \(\angle ADK=180^\circ-\alpha\)，故 \(ADKP\) 共圆。\(AD=DK\) 给出两弦在 \(P\) 所对角相等，且 \(PD\) 位于 \(\angle APK\) 内，故 \(\angle APD=\alpha/2\)。
+
+\answer{7} 有限。设 \(a\ge b\ge c\ge d\)。若 \(q>1000\) 为最小这样的素数，则 \(d<q\)，否则 \(q\) 整除全部四项。若 \(c\ge d+1000\)，总和除以 \(d!\) 得一个大于 \(1\) 的整数，它模每个 \(p\le1000\) 的素数都余 \(1\)，因为后三个乘积都含 \(d+1,\ldots,d+1000\)，矛盾。因此 \(c<d+1000\)。对固定的 \(c,d\)，令 \(m=c!+d!\)。若 \(b\ge m+1000\)，则 \(b!/m,a!/m\) 都是整数且均为每个 \(p\le1000\) 的倍数（从阶乘中去掉 \(m\) 后，区间 \(m+1,\ldots,m+1000\) 仍在）。总和除以 \(m\) 同样矛盾，故 \(b<m+1000\)。再以 \(b!+c!+d!\) 代入此论证，得 \(a<b!+c!+d!+1000\)，四个变量依次有界。
+
+\answer{8} 第 \(i\) 行两格的和在所有列对上的平均为 \(2(n^2+1)/n>2n\)，故存在一对，和为 \(x\ge2n+1\)。固定这两列，其余 \(n-1\) 行的两格和的平均为 \((2(n^2+1)-x)/(n-1)\)。取一行不少于此平均，则四数之和至少
+\[
+ \frac{2(n^2+1)+(n-2)x}{n-1}\ge 4n+1+\frac1{n-1},
+\]
+由整数性得至少 \(4n+2\)。
+\end{document}
+% === BG-IFYM15-G08-09-R3-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,needspace,tikz,xcolor,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\question}[1]{\par\needspace{4\baselineskip}\medskip\textbf{第 #1 题}\enspace}
+\newcommand{\answer}[1]{\par\needspace{4\baselineskip}\medskip\textbf{第 #1 题}\enspace}
+\begin{document}
+
+
+\begin{center}
+{\Large\sffamily\bfseries 第 15 届保加利亚青年数学节（8–9 年级）第三轮}\par\medskip
+{\small 2026 年 · 索佐波尔 \quad 共 8 题}
+\end{center}
+\href{https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-8-9-klas-den-3-zadachi.pdf}{保加利亚语原卷}\quad\href{https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-8-9-klas-den-3-reshenia.pdf}{参考解析与评分细则}
+\section*{试题}
+\question{1} 五十位数学家编号 \(1,\ldots,50\)，按约定顺序逐一进入餐厅庆祝。编号 \(j\) 的人在总账单不是 \(j\) 的正整数倍时不满意。只要有人不满意，就叫来服务员（若已在场则不再叫）。不满意的人按可以自行选择的顺序逐一加点，希望每次以最小的整数金额使自己满意。直到全员满意，服务员才离开。原题示例：\(3\) 号先到，点 \(3\) 欧元；\(1\) 号随后到，无需加点；\(4\) 号第三个到，此后 \(4,3,4,3,4\) 号依次加点 \(1,2,2,1,3\) 欧元，总价为 \(12\)，服务员共被叫两次。求五十人都到齐且全员满意时，叫服务员次数的最小值与最大值。
+\question{2} \(n\) 人按顺时针编号 \(1,\ldots,n\)，第 \(i\) 人原有 \(a_i\in\{0,\ldots,n-1\}\) 张牌。第 \(i\) 步，若 \(a_i>0\)，第 \(i\) 人从自己的原有牌中留一张，再顺时针给接下来的 \(a_i-1\) 人各一张。后来收到的牌不得转送，\(a_i=0\) 者该步不发牌。求使所有人最终牌数相同的初始 \(n\) 元组数。
+\question{3} \(x_1,\ldots,x_{10}\) 均为正实数。在乘积 \(x_1x_2\cdots x_{10}\) 中，单独将任一处乘号改为加号，按通常运算顺序计算，表达式值都会变大。证明把所有乘号同时改为加号也会使值变大。
+\question{4} 两条不同直线 \(\ell_1,\ell_2\) 相交，点 \(P\) 不在任一线上。证明可取 \(A\in\ell_1,B\in\ell_2\)，使 \(P,B,A\) 按此顺序共线，且 \(PA=1000\,PB\)。
+\question{5} 设 \(x,y,z,t\) 为实数且 \(x+y+z+t=8\)。求 \(20(x^2+y^2+z^2+t^2)-\sum_{u\ne w}u^3w\) 的最小值，其中和遍历这四个变量的全部十二个有序位置对，数值相同的变量也按不同位置计。
+\question{6} 求所有由素数 \(p\equiv3\pmod4\) 和正整数 \(n\) 组成的数对，使
+\[
+ \frac{(p-1)^{2^n-1}-1}{p-2}-(p-1)^n
+\]
+为素数的正整数次幂（允许一次幂）。
+\question{7} 锐角三角形 \(ABC\) 满足 \(AB<AC\)，外接圆 \(\omega\) 的圆心是 \(O\)。\(\omega\) 在 \(B,C\) 处的切线交于 \(K\)。\((ABK)\) 与直线 \(BC\) 再交于 \(T\)。直线 \(AC\) 与线段 \(KT\) 相交于 \(L\)，直线 \(KT,AB\) 交于 \(P\)。过 \(O\) 垂直于 \(KT\) 的直线与 \((ABL)\) 交于 \(Q\)，且 \(A,Q\) 在 \(BC\) 的同侧。证明 \(CP\perp LQ\)。
+\question{8} 无限方格纸上，一个边长为 \(n\) 的 \(n\times n\) 方形区域每格各放一枚棋子，其他格为空。一步选一枚棋子，沿水平或竖直方向跳过紧邻的一枚棋子，落到同方向上的下一空格，然后移走被跳过的棋子。求所有能最终只剩一枚棋子的正整数 \(n\)。
+
+\needspace{6\baselineskip}
+\section*{解析}
+\answer{1} 每次所有已到者满意时，账单正好是他们编号的最小公倍数 \(L\)。归纳证明：此前账单不超过新 \(L\)；对任何不满意者，\(L\) 本身就是可达到的正倍数，故加点后的最小正倍数不会越过 \(L\)。服务期间账单严格增长，最终停在 \(L\)。因此第一次必叫服务员，此后恰在 \(L\) 增大时才叫。
+\par \(1,\ldots,50\) 的最小公倍数含 \(32,27,25,49\) 以及 \(11,13,17,19,23,29,31,37,41,43,47\) 这 \(15\) 个最大素数幂。任意两个的乘积都大于 \(50\)，所以至少 \(15\) 次。让这 \(15\) 人先入场便取等。对上界，除最先到场的 \(1\) 号可能单独触发一次外，每次至少有某个素数赋值增加 \(1\)，累计至多 \(5+3+2+2+11=23\) 次。让 \(1\) 号先入，然后依次让每个素数的各次幂从小到大入场，可使每次刚好增加一个赋值单位，得 \(24\) 次。
+
+\answer{2} 第 \(i\) 人原有牌占据环形区间 \(i,\ldots,i+a_i-1\)（\(a_i=0\) 对应空区间）。记 \(c_j\) 为最后牌数，则 \(c_j-c_{j-1}\) 由区间在 \(j\) 开始的次数减去在 \(j\) 结束后第一位的次数。把空区间同时视为在 \(i\) 开始、在 \(i\) 结束，不改变差分。这样每位置有一次开始，故牌数相同当且仅当各结束位置 \(i+a_i\pmod n\) 各出现一次。每个位置排列唯一决定 \(a_i\in[0,n-1]\)，故答案为 \(n!\)。
+
+\answer{3} 按因子数归纳，两因子直接成立。若 \(x_1\le1\)，先合并 \(x_1,x_2\) 成一个因子 \(x_1x_2\)，剩余各切口满足同一假设，归纳后再用 \(x_1+x_2>x_1x_2\)。若 \(x_1>1\)，对每个其余切口，把原不等式 \(x_1U+V>x_1UV\) 除以 \(x_1\)，得到 \(U+V>UV\)。所以 \(x_2+\cdots+x_n>x_2\cdots x_n\)；又由第一处切口，\(x_1+x_2\cdots x_n>x_1\cdots x_n\)。两式合并即可。
+
+\answer{4} 以 \(P\) 为中心作比为 \(1/1000\) 的位似，把 \(\ell_1\) 映为其平行线 \(\ell'_1\)。它和 \(\ell_2\) 相交于唯一一点 \(B\ne P\)，取 \(B\) 的原像 \(A\) 即得。
+
+\answer{5} 由 \(x+y+z+t=8\)，原式化为四项 \(u^4-8u^3+20u^2\) 之和。每项等于 \((u^2-4u+2)^2+16u-4\)，故下界 \(16\cdot8-16=112\)。令两个变量等于 \(2+\sqrt2\)，另两个等于 \(2-\sqrt2\) 即取等。
+
+\answer{6} 设 \(b=p-1\equiv2\pmod4\)，把表达式写为 \((b^{2^n-1}-1)/(b-1)-b^n\)。\(n=1\) 为负数，\(n=2\) 时为 \(p\)。若 \(n\ge3\) 且等于 \(q^a\)，模 \(4\) 给 \(q\equiv3\pmod4\)、\(a\) 奇。若 \(n\) 偶，将等式乘 \(p-2\)，模 \(p\) 有 \(p\mid q^a\)，故 \(q=p\)；再模 \(8\)，左边余 \(7\)，右边 \((p-2)p^a\equiv3\pmod8\)，矛盾。
+\par 若 \(n\ge3\) 为奇数，令 \(r=v_2(n+1)\ge1\)。把原等式乘 \(b(b-1)\)，得
+\[
+ (b^{2^n}-1)-(b-1)(b^{n+1}+1)=b(b-1)q^a.
+\]
+此处 \(r<n\)，故 \(b^{2^r}+1\) 整除左边两部分。它与 \(b(b-1)\) 互质，因此必为 \(q\) 的正整数次幂。它模 \(4\) 余 \(1\)，指数必偶，却比平方 \((b^{2^{r-1}})^2\) 恰大 \(1\)，不可能。因此只剩 \(n=2\)。
+
+\answer{7} 记 \(D=OQ\cap KT\)。因 \(OB\perp BK,\ OC\perp CK,\ OD\perp DK\)，点 \(O,B,K,D,C\) 共圆，且 \(OK\) 平分 \(\angle BOC\)。以下均取模 \(180^\circ\) 的有向角。由圆周角和弦切角，
+\[
+ \angle BDL=\angle BDK=\angle BOK=\angle BAC,
+ \qquad \angle PDC=\angle KDC=\angle KOC=\angle BAC .
+\]
+第一式的 \(\angle BAC=\angle BAL\) 给出 \(A,B,D,L\) 共圆，故 \(D,Q,L,A\) 共圆。第二式的 \(\angle BAC=\angle PAC\) 给出 \(A,P,D,C\) 共圆。于是 \(\angle QLP\equiv90^\circ-\angle DQL\equiv90^\circ-\angle DAL\equiv90^\circ+\angle CAD\)，而由 \(A,P,D,C\) 共圆，\(\angle CPL\equiv\angle CPD\equiv\angle CAD\)。两式相减即得 \(PC\perp LQ\)。如某个圆周角因交点重合而未定义，可先用圆方程的连续性验证共圆关系，再对已存在的 \(CP,LQ\) 取极限。
+
+\answer{8} 恰为 \(3\nmid n\)。按 \(x+y\bmod3\) 染格。每一步三色的棋子数都改变奇偶性，所以三者最初同奇偶就永远同奇偶。若 \(3\mid n\)，初始三色棋子数相等，不可能剩一枚。
+\par 反向构造先说明可局部清掉三个连续的棋子。若 \((0,0),(0,1),(0,2),(1,0)\) 有棋，\((-1,0)\) 为空，依次走 \((1,0)\to(-1,0),(0,2)\to(0,0),(-1,0)\to(1,0)\)，清掉前三格而恢复辅助棋子与空格。此操作可平移、旋转或反射。
+\par 将 \((n+3)\) 阶格方从 \((0,0)\) 编到 \((n+2,n+2)\)。首先在 \(x=0,1,\ldots,n-2\) 各列依次清掉 \(y=n,n+1,n+2\) 的三子，每次用该列左右邻格的 \(y=n\) 作空格和辅助棋子。然后从 \(y=0\) 到 \(y=n-2\) 逐行清掉 \(x=n,n+1,n+2\) 的三子，用相邻行的 \(x=n\) 作空格和辅助棋子。剩下一个 \(n\) 阶满平方和右上 \(4\) 阶满平方，二者仅共享 \((n-1,n-1)\)。把右上 \(4\) 阶单独缩至其左下角即可，下面的走法只用该方块以及其右侧或下侧的一格空带，且不碰左下方保留块中除共享格外的格。
+\par 以下以 \(4\) 阶方块左下格为 \((0,0)\)，表中两格之间的棋子每次被吃掉。
+\[
+\begin{array}{c|c@{\quad}c|c@{\quad}c|c}
+1&(3,1)\to(3,-1)&6&(0,0)\to(0,2)&11&(2,1)\to(4,1)\\
+2&(1,0)\to(3,0)&7&(2,3)\to(2,1)&12&(3,-1)\to(3,1)\\
+3&(2,2)\to(2,0)&8&(0,3)\to(2,3)&13&(4,1)\to(2,1)\\
+4&(0,2)\to(2,2)&9&(2,0)\to(2,2)&14&(2,1)\to(0,1)\\
+5&(3,3)\to(3,1)&10&(2,3)\to(2,1)&15&(0,2)\to(0,0)
+\end{array}
+\]
+因此可每次把边长减少 \(3\)。\(n=1\) 已完成；\(n=2\) 时，先把两行左侧棋子各向右跳一次，再让右侧剩下的一枚向上跳过另一枚，即得到一枚。
+\end{document}
+% === BG-IFYM15-G08-09-R4-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,needspace,tikz,xcolor,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\question}[1]{\par\needspace{4\baselineskip}\medskip\textbf{第 #1 题}\enspace}
+\newcommand{\answer}[1]{\par\needspace{4\baselineskip}\medskip\textbf{第 #1 题}\enspace}
+\begin{document}
+
+
+\begin{center}
+{\Large\sffamily\bfseries 第 15 届保加利亚青年数学节（8–9 年级）第四轮}\par\medskip
+{\small 2026 年 · 索佐波尔 \quad 共 8 题}
+\end{center}
+\href{https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-8-9-klas-den-4-zadachi.pdf}{保加利亚语原卷}\quad\href{https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-8-9-klas-den-4-reshenia.pdf}{参考解析与评分细则}
+\section*{试题}
+\question{1} 给定正五边形 \(ABCDE\)。点 \(K,L,M,N,P\) 依次为 \(AB,BC,CD,DE,EA\) 的中点。点 \(V,W,X,Y,Z\) 依次为 \(KL,LM,MN,NP,PK\) 的中点。将十五点分别染红或蓝。证明有四个同色点在同一圆上。
+\question{2} 求所有最大公因数为 \(1\) 的正整数三元组 \((a,b,c)\)，满足
+\[
+ a+b\mid b^2+c^2,\qquad b+c\mid c^2+a^2,\qquad c+a\mid a^2+b^2.
+\]
+\question{3} 对互不相同的正整数 \(a_1,\ldots,a_n\)，证明
+\(\displaystyle \frac{\sum_{i=1}^n a_i^2}{\sum_{i=1}^n a_i}\ge(2n+1)/3\)。
+\question{4} 亚历山德拉秘密在 \(10\times10\) 棋盘的 \(50\) 个格子放陷阱。鲍里斯选一个格放棋子并编号为 \(1\)，接着每次走到与当前格共边的未访问格，依次编号 \(2,\ldots,100\)，遍历棋盘。亚历山德拉希望陷阱格编号和尽量大，鲍里斯希望尽量小。求亚历山德拉能保证的最大编号和。
+\question{5} 求所有非负整数元组 \((a_0,\ldots,a_{100})\)，满足
+\[
+ \sum_{i=0}^{100}a_i5^i=\left(\sum_{i=0}^{100}a_i(\sqrt5)^i\right)^2.
+\]
+\question{6} 求正整数 \(a,b,c\) 与素数 \(p\ge5\) 满足 \(a^a+b^b=p^{2c}\) 的所有解。
+\question{7} 锐角不等边三角形 \(ABC\) 的 \(BC\) 边中点为 \(M\)，高为 \(BD,CE\)，垂心为 \(H\)。过 \(M\) 分别作 \(AB,AC\) 的垂线，交 \(DE\) 于 \(K,L\)。线段 \(BC,KL\) 的垂直平分线交于 \(X\)。证明 \(AX\) 与 \(MH\) 在 \(ABC\) 的外接圆上相交。
+\question{8} 把 \(1,\ldots,2026\) 各染成 \(k\) 种颜色之一，每种颜色都使用。若 \(a,b\) 为正整数且 \(a+b\le2026\)，则 \(a,b,a+b\) 不得三色互异。求 \(k\) 的最大值。
+
+\clearpage
+\section*{解析}
+\answer{1} 这三组各为五边形，彼此同心。若一组有四点同色，已满足条件。否则每组颜色数为 \(3\) 和 \(2\)，有 \(\binom32+\binom22=4\) 条同色顶点连线，共十二条。每条连线的方向都属于正五边形外边的五个方向。可令顶点的幅角依次为 \(\theta+2j\pi/5\)。弦的方向是两端幅角的平均加 \(\pi/2\)（模 \(\pi\)），而取中点所成的下一组顶点幅角整体加 \(\pi/5\)，故方向集合相同。同一正五边形中，同方向的两条弦端点互不重叠，若它们同色便已有四点同色。由抽屉原理，十二条弦中有两条同方向同色（仅十种组合）。
+\par 它们的垂直平分线都过共同圆心，所以重合。还需确认两弦不共线：设外五边形半径是 \(R\)，置 \(d=\cos(\pi/5)\)、\(e=\cos(2\pi/5)\)，三组的弦距中心为 \(R\,d^j d\) 或 \(R\,d^j e\)，\(j=0,1,2\)。两组数内部各互异，且 \(d^3>e\)（由 \(d=(1+\sqrt5)/4,\ e=(\sqrt5-1)/4\)），故六种距离都不同。两条弦是一个等腰梯形的两底，四个端点共圆。
+
+\answer{2} 奇偶性迫使 \(a,b,c\) 均奇：若恰有两数偶或两数奇，取同奇偶的一对作除数，题给的相应平方和必为奇数；全偶违背互素条件。对 \(d=\gcd(a+b,b+c)\)，有 \(a\equiv c\equiv-b\pmod d\)，所以 \(d\mid2a^2\)。因 \(\gcd(a,d)=1\)，有 \(d=2\)，其余两对同理。循环换名可令 \(c\) 最大。\(a+c,b+c\) 都整除 \(a^2+b^2\)（对后一项用 \(c^2\equiv b^2\pmod{b+c}\)），故
+\[
+ (a+c)(b+c)\le2(a^2+b^2).
+\]
+若 \(a\ge b\)，左边至少 \(2a(a+b)\)，所以 \(ab\le b^2\)，得 \(a=b\)。若 \(b\ge a\)，交换这一步的 \(a,b\) 同样得到相等。继而 \((a+c)^2\le4a^2\) 给出 \(c=a\)。因最大公因数为 \(1\)，唯一解为 \((1,1,1)\)，直接验证成立。
+
+\answer{3} 排序使 \(a_1<\cdots<a_n\)，令 \(b_i=a_i-i\)，则 \(0=b_0\le b_1\le\cdots\le b_n\)。用 \(3\sum i^2=(2n+1)\sum i\)，有
+\[
+ 3\sum_i a_i^2-(2n+1)\sum_i a_i
+ =3\sum_i b_i^2+\sum_{j=1}^n(b_j-b_{j-1})(n-j+1)(n+3j-1)\ge0.
+\]
+第二项由把 \(b_i=\sum_{j\le i}(b_j-b_{j-1})\) 代入展开得到。等号恰在 \(a_i=i\) 时成立。
+
+\answer{4} 答案是 \(2500\)。若在棋盘染色的一种颜色全部放陷阱，任意走法中的陷阱号码都是全体奇数或全体偶数，至小为 \(1+3+\cdots+99=2500\)。
+\par 上界固定一个走遍全盘的环：先沿第一列走到底，在其余九列依次上下蛇行、只用第 \(2\) 至第 \(10\) 行，最后经第一行回到起点。以不同格为起点断开这个环，得 \(100\) 种方案。设所得编号和按环序为 \(S_1,\ldots,S_{100}\)，平均值为 \(50\cdot50.5=2525\)。起点前移一格时，旧起点由 \(1\) 变为 \(100\)，其他号均减 \(1\)，故相邻 \(S\) 之差的绝对值恒为 \(50\)。将 \(S_1,S_2\)，\(S_3,S_4\) 等成对，较小者的平均值为 \(2525-25=2500\)，至少一项不超过它。
+
+\answer{5} 展开右边并减去左边，得到 \(\sum_i(a_i^2-a_i)5^i+2\sum_{i<j}a_ia_j(\sqrt5)^{i+j}\)。全为非负项，等号要求各 \(a_i\) 为 \(0,1\) 且任意两项乘积为零。因此全零或恰一项为 \(1\)，这些也都可直接代入验证。
+
+\answer{6} 无解。先用一个赋值事实：若奇素数 \(p\mid u+v\) 且 \(p\nmid uv\)，则 \(v_p(u^p+v^p)=v_p(u+v)+1\)。写 \(v=-u+s\)、\(p\mid s\)，展开后一次项的赋值比其各余项严格低（末项 \(s^p\) 也如此），即证。
+\par 若 \(p\mid a\)，由方程得 \(p\mid b\)。于是左边可写作 \(x^p+y^p\)。约去 \(\gcd(x,y)^p\)，可设 \(x,y\) 互质，仍有 \(x^p+y^p=p^j>1\)（共同因数只含 \(p\)）。因为 \(x+y\mid x^p+y^p\)，可令 \(x+y=p^\ell\)，其中 \(\ell\ge1\)。赋值事实给 \(j=\ell+1\)。另一方面 \(x+y\ge p\ge5\)，由幂均值不等式，
+\[
+ x^p+y^p\ge2((x+y)/2)^p>(x+y)^2\ge p^{\ell+1},
+\]
+因为 \(p\ge5,\ x+y\ge5\)。矛盾。
+\par 若 \(p\nmid ab\)，两数奇偶相反，令 \(a\) 奇、\(b=2t\)。则
+\((p^c-b^t)(p^c+b^t)=a^a\)。两因子为互素正奇数：公因子同时整除 \(2p^c\)，但 \(p\nmid b\)。故写作 \(u^a,v^a\)，其中 \(v>u\ge1\) 皆奇，\(u^a+v^a=2p^c\)。若 \(a=1\)，原式是相邻两个正平方相差 \(1\)，不可能。若 \(a\ge3\) 奇，令 \(F=(u^a+v^a)/(u+v)\)。因 \((u+v)/2\) 及 \(F\) 都是 \(p\) 的幂，且 \(F\ge (u+v)/2\)（由 \(u^a+v^a\ge (u+v)^3/4\)），有 \((u+v)/2\mid F\)。但模 \((u+v)/2\) 下 \(F\equiv a u^{a-1}\)，所以 \((u+v)/2\mid a\)。因 \(p\nmid a\)，只能 \((u+v)/2=1\)，与 \(v>u\) 矛盾。
+
+\answer{7} 取 \(B=(-1,0),C=(1,0),A=(u,v)\)，令 \(v>0\)。锐角给 \(-1<u<1\) 和 \(u^2+v^2>1\)，不等边给 \(u\ne0\)。令 \(s_\pm=(u\pm1)^2+v^2\)。将 \(B\) 投影到 \(AC\)、\(C\) 投影到 \(AB\) 得 \(D,E\)，例如 \(D=C+(A-C)((A-C)\cdot(B-C))/s_-\)。再将 \(D+t(E-D)\) 分别代入 \(K\cdot(B-A)=0,L\cdot(C-A)=0\)，解得
+\[
+ K=\frac{2v}{(u-1)s_+}(v,-u-1),\qquad
+ L=\frac{2v}{(u+1)s_-}(v,1-u).
+\]
+因 \(X_x=0\)，设 \(X=(0,\xi)\)，由 \(XK=XL\) 得 \(\xi=(|K|^2-|L|^2)/(2(K_y-L_y))=v/(1-u^2)\)，其中 \(K_y-L_y= -8u v^3/((u^2-1)s_+s_-)\)。垂心为 \(H=(u,(1-u^2)/v)\)，故 \(X=(0,1/H_y)\)。
+\par 设 \(P=AX\cap MH\)，写 \(P=\lambda H\)。由 \(A=(u,v)\) 及 \(u\ne0\)，\(AX\) 上与 \(P\) 同横坐标的点是 \(X+\lambda(A-X)\)。比较纵坐标即 \(\lambda=(1/H_y)/(H_y-v+1/H_y)\)。于是 \(P=(u v^2,\ v(1-u^2))/D_0\)，其中 \(D_0=(1-u^2)^2+u^2v^2>0\)。代入过 \(A,B,C\) 的圆方程 \(x^2+y^2-1-(u^2+v^2-1)y/v=0\)，分子为 \(v^2-D_0-(u^2+v^2-1)(1-u^2)=0\)。故 \(P\) 在外接圆上。
+
+\answer{8} 以 \(v_2(m)\) 为颜色可用 \(0,\ldots,10\) 共十一种。两数颜色不同时，其和的 \(2\)-赋值等于较小者。反之，按各色最小出现值递增，记为 \(x_1<\cdots<x_k\)。对 \(i<k\)，\(x_{i+1}-x_i\) 不能是 \(x_{i+1}\) 的颜色（它更小），也不能是第三种颜色（与 \(x_i\) 相加），故是 \(x_i\) 的颜色。于是 \(x_{i+1}-x_i\ge x_i\)，所以 \(2^{k-1}\le x_k\le2026\)，得 \(k\le11\)。
+\end{document}
+% === BG-IFYM15-G08-09-FINAL-2026 [additional-2026] ===
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,needspace,tikz,xcolor,hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\question}[1]{\par\needspace{4\baselineskip}\medskip\textbf{第 #1 题}\enspace}
+\newcommand{\answer}[1]{\par\needspace{4\baselineskip}\medskip\textbf{第 #1 题}\enspace}
+\begin{document}
+
+
+\begin{center}
+{\Large\sffamily\bfseries 第 15 届保加利亚青年数学节（8–9 年级）决赛}\par\medskip
+{\small 2026 年 · 索佐波尔 \quad 共 8 题}
+\end{center}
+\href{https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-8-9-klas-final-zadachi.pdf}{保加利亚语原卷}\quad\href{https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-8-9-klas-final-reshenia.pdf}{参考解析与评分细则}
+\section*{试题}
+\question{1} 锐角三角形 \(ABC\) 的外心为 \(O\)，垂心为 \(H\)。点 \(D\) 在边 \(BC\) 上，满足 \(AH=HD\) 且 \(DO=OH\)。证明 \(D\) 在直线 \(AO\) 或 \(AH\) 上。
+\question{2} 求所有正整数对 \((a,b)\)，使 \(a(a+1)\cdots(a+b-1)-3\) 是正整数的平方。
+\question{3} 对 \(a,b,c\in[0,1]\)，且至少一个小于 \(1\)，求
+\[
+ \frac{3-(a+b+c)}{\sqrt3-\sqrt{a^4+b^4+c^4}}
+\]
+的最大值。
+\question{4} 亚历山德拉和鲍里斯在一个空的 \(12\times12\) 棋盘上轮流落子，亚历山德拉先行。她每次找两个空的共边格，各放一张面朝上的牌。鲍里斯每次选择两个恰共一个顶点的格，将这两个格里所有朝上的牌翻成朝下，空格与朝下牌不变。若鲍里斯一步之后亚历山德拉无处放牌，游戏结束。她能保证结束时最多有几张牌朝上？
+\question{5} 求所有素数 \(p\ge3\)，使得对每个小于 \(p\) 的素数 \(q\)，\(p\) 除以 \(q\) 的余数都不被任何素数的平方整除。
+\question{6} 学校有 \(2026\) 名学生。校长要尽可能多地将学生分成互不相交的两人组，并要求各组要么全由朋友组成，要么全由非朋友组成。求无论友谊关系如何，校长能保证安排任务的最大学生人数。
+\question{7} 直角三角形 \(ABC\) 中 \(\angle BAC=90^\circ\)，外接圆为 \(\omega\)。从 \(B,C\) 出发的中线再次交 \(\omega\) 于 \(D,E\)。圆在 \(D\) 的切线交直线 \(AC\) 于 \(X\)，在 \(E\) 的切线交直线 \(AB\) 于 \(Y\)。证明 \(XY\) 与 \(\omega\) 相切。
+\question{8} 设 \(n\) 为正整数，\(\sigma\) 遍历 \(1,\ldots,n\) 的全部排列。求 \(\sum_{i=1}^n|\sigma(\sigma(i))-i|\) 的所有可能值。
+
+\needspace{6\baselineskip}
+\section*{解析}
+\answer{1} 取 \(B=(-1,0),C=(1,0),A=(u,v)\)，其中 \(v>0\)。写 \(H=(u,h)\)，则从 \(B\) 作高得 \(h=(1-u^2)/v\)。外心 \(O=(0,o)\) 为 \(o=(u^2+v^2-1)/(2v)\)，故 \(v=h+2o\)。设 \(D=(d,0)\)。两项距离条件分别给出
+\[
+ (d-u)^2=(2o-h)(2o+h),\qquad (d-u)(d+u)=-h(2o-h).
+\]
+第一式乘 \(h\)、第二式乘 \(2o+h\)，相加得 \(2(d-u)((o+h)d+ou)=0\)。若 \(d=u\)，则 \(D\in AH\)。否则 \((o+h)d+ou=0\)，而 \(o+h=(v+h)/2>0\)，这正是直线 \(AO\) 在 \(y=0\) 处的方程。
+
+\answer{2} 若 \(b=1\)，得 \(a=m^2+3,\ m\) 为正整数。若 \(b=2\)，设平方为 \(m^2\)，则 \((2a+1-2m)(2a+1+2m)=13\)，两因子均为正，故 \(a=m=3\)，确实成立。若 \(b\ge4\)，四个连续整数的积被 \(8\) 整除，减 \(3\) 后模 \(8\) 余 \(5\)，不可能。
+\par 若 \(b=3\)，积为偶数，故 \(m\) 奇，积模 \(8\) 必余 \(4\)。三个数中若有两个偶数，则积被 \(8\) 整除；若只有一个偶数，它是 \(a+1\)，必须模 \(8\) 余 \(4\)。故 \(a=8k+3\)。令 \(m=2z+1\)，可得 \((2k+1)(8k+3)(8k+5)=z^2+z+1\)。按 \(k\equiv0,1,2\pmod3\)，左边分别有因子 \(8k+5,8k+3,2k+1\) 模 \(3\) 余 \(2\)，故某个素因子 \(q\equiv2\pmod3\)。但 \(q\mid z^2+z+1\) 意味着 \(z^3\equiv1\pmod q\)，且 \(z\not\equiv1\pmod q\)（否则 \(q\mid3\)），所以 \(3\mid q-1\)，矛盾。
+
+\answer{3} 最大值为 \(\sqrt3+\sqrt2\)，在任意排列的 \((1,1,0)\) 取得。固定 \(s=a+b+c\)，把两项中较小者向 \(0\) 移动、较大者向 \(1\) 移动相同的量，直到一项到端点。因为 \(x^4\) 在 \([0,1]\) 上凸，这使四次方之和不减。重复后有两项在端点，因此只需考察 \(s=j+t\)（\(j=0,1,2,\ 0\le t\le1\)）时的 \(\sqrt{j+t^4}\)。
+\par 在每段，函数 \(\sqrt{j+t^4}\) 为凸函数（\(j=0\) 为 \(t^2\)；对 \(j>0\) 直接求二阶导数）。故 \(\sqrt3-\sqrt{j+t^4}\) 至少为其两端值的线性插值。记 \(L=\sqrt3+\sqrt2\)。在 \(s=0,1,2,3\) 四端点处，\(3-s\le L(\sqrt3-\sqrt{s})\)：\(s=2,3\) 取等；\(s=0\) 只需 \(L\ge\sqrt3\)；\(s=1\) 则因 \(2/(\sqrt3-1)=\sqrt3+1<L\)。由线性插值，每段也成立，结论得证。
+
+\answer{4} 亚历山德拉先用横向多米诺铺完奇数行，共 \(36\) 步。这段时间鲍里斯每步至多翻一张，因为对角相邻的两格在相邻行。此时至少有 \(36\) 张朝上。再铺完偶数行，每轮增加两张朝上而至多损失两张，故可保证 \(36\) 张。
+\par 反向把棋盘染成黑白两色并划为 \(36\) 个 \(2\times2\) 块。每次放牌恰在一黑一白格。鲍里斯前 \(36\) 步每次翻刚放黑格所属块的两黑格，由归纳可知每轮后黑格均无朝上牌。若游戏在这阶段结束，朝上牌至多 \(36\)。否则第 \(36\) 轮后恰有 \(36\) 张白格朝上牌。之后只翻某块的两张朝上白牌。若已经这样做了 \(k\) 次，刚又放了一对白黑牌，在未用的 \(36-k\) 块里恰有 \(37-k\) 张朝上的白牌，必有一块能同时翻两张。之后每轮朝上牌总数至多保持原值，故鲍里斯可把结局限制在 \(36\) 张。
+
+\answer{5} 直接检查 \(p\le13\)，只有 \(3,5,7,13\) 合格，\(11\bmod7=4\) 不合格。设 \(p\ge17\) 合格。如果 \(p-4\) 有某素因子 \(q\ge5\)，则 \(p\bmod q=4\)，矛盾。于是 \(p-4=3^a,\ a\ge3\)。同理 \(p-8=5^b7^c\)，因它是奇数、模 \(3\) 余 \(2\)，且如有素因子 \(q>8\) 会使 \(p\bmod q=8\)。模 \(3\) 给 \(b\ge1\)，模 \(5\) 给 \(3^a\equiv4\pmod5\)，所以 \(a=2t\) 且 \(t\) 奇。因
+\[
+ (3^t-2)(3^t+2)=5^b7^c,
+\]
+两因子均为大于 \(1\) 的互素奇数，只能分别为 \(5,7\) 的幂。第二因子模 \(3\) 余 \(2\)，故它是 \(5\) 的幂。于是 \(7\mid3^t-2\)。模 \(7\) 下 \(3\) 的奇数次幂仅为 \(3,6,5\)，矛盾。
+
+\answer{6} 答案是 \(1350\)。视为给完全图边染两色。证明 \(3k+1\) 个点总有 \(k\) 条互不相接的同色边。\(k=0\) 平凡。若存在双色三角形，删去其三点，按归纳得到 \(k-1\) 条同色边，再从三角形中补同色的一条。若没有双色三角形，则共享端点的两条边颜色相同，进而全图同色，此时显然可取 \(k\) 条。故 \(k=675\) 可实现。
+\par 为证明最优，将点分为大小 \(2k+1\) 和 \(k\) 两部分。仅大部分内部用蓝色，其余边用红色。蓝色的匹配至多 \(k\) 条，红边每条都触及小部分，也至多 \(k\) 条。于是只能保证 \(2k=1350\) 人。
+
+\answer{7} 取 \(A=(0,0),B=(b,0),C=(0,a)\)，其中 \(a,b>0\)，外心为 \(O=(b/2,a/2)\)。把中线 \(C+t(B/2-C)\) 代入圆方程 \(x^2+y^2-bx-ay=0\)，除去根 \(t=0\)，得到
+\[
+ E=\left(\frac{b(2a^2+b^2)}{4a^2+b^2},
+          -\frac{ab^2}{4a^2+b^2}\right).
+\]
+由切线方程 \((Y-E)\cdot(E-O)=0\) 且 \(Y_y=0\)，解得 \(Y_x=(a^2+b^2)/b\)。对称地 \(X_y=(a^2+b^2)/a\)。因此 \(XY\) 的方程是 \(bx+ay=a^2+b^2\)。其上点 \((b,a)\) 是 \(A\) 的对径点，且 \(XY\) 垂直于该点的圆半径，故所求成立。
+
+\answer{8} 令
+\[
+ M_n=\begin{cases}
+ n^2/2 & n\equiv0\pmod4,\\
+ (n^2-1)/2 & n\text{ 为奇数},\\
+ (n^2-4)/2 & n\equiv2\pmod4.
+ \end{cases}
+\]
+答案是 \(0\) 及 \(4\) 至 \(M_n\) 的全部偶数。记和为 \(S(\sigma)\)。因 \(\sigma^2\) 是排列，\(\sum_i(\sigma^2(i)-i)=0\)，所求和是正差总和的两倍。若 \(S=2\)，\(\sigma^2\) 恰移动两个下标，且交换相邻两数。但 \(\sigma^2\) 是偶排列，单个对换为奇排列，所以不可能。
+\par 设 \(A=\{i:\sigma^2(i)>i\}\) 有 \(r\) 个元素，则半和 \(\sum_{i\in A}\sigma^2(i)-\sum_{i\in A}i\le r(n-r)\)，因为前一组最多取最大的 \(r\) 个数，后一组最少取最小的 \(r\) 个数。故 \(S\le2\lfloor n^2/4\rfloor\)。若 \(n\equiv2\pmod4\) 且此处取等，\(\sigma^2\) 必将整个下半与上半互换。沿 \(\sigma\) 的任一循环，隔一步（应用 \(\sigma^2\)）便换半区。这要求 \(\sigma^2\) 的每个循环长度为偶数，故 \(\sigma\) 的每个循环长度可被 \(4\) 整除，矛盾。因此应再减 \(2\)。
+\par 为实现全部值，先列各阶新出现的值及一个排列例证（在右端补固定点即可继续沿用）；零由恒等排列取得。记 \([a_1,\ldots,a_n]\) 表示 \(\sigma(i)=a_i\)。
+\[
+\begin{array}{c|l}
+n& S:\ \text{对应排列}\\\hline
+3&4:[2,3,1]\\
+4&6:[2,4,3,1],\quad8:[2,3,4,1]\\
+5&10:[2,3,5,4,1],\quad12:[2,3,4,5,1]\\
+6&14:[2,3,4,6,5,1],\quad16:[2,3,4,5,6,1]\\
+7&18:[2,3,4,5,7,6,1],\quad20:[2,3,4,5,6,7,1]\\
+ &22:[2,4,5,6,7,1,3],\quad24:[2,5,4,6,7,1,3]\\
+8&26:[2,3,5,6,7,8,1,4],\quad28:[2,3,6,5,7,8,1,4]\\
+ &30:[2,4,5,6,7,8,1,3],\quad32:[2,5,4,6,7,8,1,3]
+\end{array}
+\]
+当 \(n\ge9\)，在内部下标 \(3,\ldots,n-2\) 采用 \(n-4\) 阶排列平移后的副本，在外侧四个点用循环 \((1,2,n-1,n)\)。平方后的这个循环做两次对换，贡献 \(4(n-2)\)，恰有 \(M_n-M_{n-4}=4(n-2)\)。由归纳可以得到 \(4(n-2)\) 以及从 \(4(n-2)+4\) 起直到 \(M_n\) 的各偶数。又 \(M_{n-1}\ge ((n-1)^2-4)/2\ge4(n-2)+2\)（第二式在 \(n=9\) 取等，之后严格），故通过补一个固定点可覆盖前面全部偶数，完成归纳。
+\end{document}
