@@ -21,7 +21,7 @@
 | [中东与非洲](#middle-east-africa) | 10 |
 | [美国与加拿大](#north-america) | 143 |
 | [北欧](#northern-europe) | 11 |
-| [俄罗斯](#russia) | 42 |
+| [俄罗斯](#russia) | 45 |
 | [塞尔维亚](#serbia) | 28 |
 | [南亚、中亚与大洋洲](#south-central-asia-oceania) | 24 |
 | [东南欧](#southeast-europe) | 55 |
@@ -800,6 +800,9 @@
 | <a id="tot48-autumn-junior-advanced-2026"></a>[TOT48-AUTUMN-JUNIOR-ADVANCED-2026](russia.tex#L2236) | [全球补充](../additional-2026/README.md) |
 | <a id="ru-msu-mmt-mau-2026"></a>[RU-MSU-MMT-MAU-2026](russia.tex#L2291) | [全球补充](../additional-2026/README.md) |
 | <a id="ru-msu-mmt-mats-senior-2026"></a>[RU-MSU-MMT-MATS-SENIOR-2026](russia.tex#L2348) | [全球补充](../additional-2026/README.md) |
+| <a id="ru-vsosh-sirius-school-group1-g9-2026"></a>[RU-VSOSH-SIRIUS-SCHOOL-GROUP1-G9-2026](russia.tex#L2442) | [全球补充](../additional-2026/README.md) |
+| <a id="ru-vsosh-sirius-school-group1-g10-2026"></a>[RU-VSOSH-SIRIUS-SCHOOL-GROUP1-G10-2026](russia.tex#L2531) | [全球补充](../additional-2026/README.md) |
+| <a id="ru-vsosh-sirius-school-group1-g11-2026"></a>[RU-VSOSH-SIRIUS-SCHOOL-GROUP1-G11-2026](russia.tex#L2670) | [全球补充](../additional-2026/README.md) |
 
 <a id="serbia"></a>
 

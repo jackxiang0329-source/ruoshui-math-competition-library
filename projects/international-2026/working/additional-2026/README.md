@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 16 日，本目录收录 **690 份赛卷、5,699 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
+截至 2026 年 11 月 16 日，本目录收录 **698 份赛卷、5,763 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -1322,3 +1322,13 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [第三轮](../collections/README.md#bg-ifym15-g06-07-r3-2026) | 8 | [原卷（1 页）](https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-6-7-klas-den-3-zadachi.pdf) | [参考题解](https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-6-7-klas-den-3-reshenia.pdf) |
 | [第四轮](../collections/README.md#bg-ifym15-g06-07-r4-2026) | 8 | [原卷（2 页）](https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-6-7-klas-den-4-zadachi.pdf) | [参考题解](https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-6-7-klas-den-4-reshenia.pdf) |
 | [决赛](../collections/README.md#bg-ifym15-g06-07-final-2026) | 8 | [原卷（2 页）](https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-6-7-klas-final-zadachi.pdf) | [参考题解](https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-6-7-klas-final-reshenia.pdf) |
+
+## 2026 年 11 月 16 日续录 · 全俄学生数学奥赛校级赛第 1 区域组
+
+2026 年 10 月 14 日举行。各年级有 8 个正式题位，每个题位公开四个变式，合计 24 个题位、96 个变式。中文版在同一题号下列齐四份参数或选项，并给出通用推导和逐变式结果。[主办方讲解](https://siriusolymp.ru/school2026/mathematics) · [复核记录](../../qa/batches-2026-11-16.md#batch-2026-11-16-russia-sirius-school-group1)
+
+| 赛卷 | 原题位 | 变式 | 中文稿内容 | 俄文核对底本 |
+|---|---:|---:|---|---|
+| [全俄学生数学奥赛校级赛（第 1 区域组，9 年级）](../collections/README.md#ru-vsosh-sirius-school-group1-g9-2026) | 8 | 32 | 完整题面与解析 | [讲解稿公开镜像](https://onlyege.ru/wp-content/uploads/2026/10/sirius-school26-ma-group1-kl9.pdf) |
+| [全俄学生数学奥赛校级赛（第 1 区域组，10 年级）](../collections/README.md#ru-vsosh-sirius-school-group1-g10-2026) | 8 | 32 | 完整题面与解析 | [讲解稿公开镜像](https://onlyege.ru/wp-content/uploads/2026/10/sirius-school26-ma-group1-kl10.pdf) |
+| [全俄学生数学奥赛校级赛（第 1 区域组，11 年级）](../collections/README.md#ru-vsosh-sirius-school-group1-g11-2026) | 8 | 32 | 完整题面与解析 | [讲解稿公开镜像](https://onlyege.ru/wp-content/uploads/2026/10/sirius-school26-ma-group1-kl11.pdf) |
