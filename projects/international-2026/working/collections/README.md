@@ -12,7 +12,7 @@
 | [保加利亚](#bulgaria) | 25 |
 | [中欧](#central-europe) | 65 |
 | [克罗地亚](#croatia) | 32 |
-| [东亚与东南亚](#east-southeast-asia) | 73 |
+| [东亚与东南亚](#east-southeast-asia) | 75 |
 | [东欧](#eastern-europe) | 69 |
 | [法国](#france) | 25 |
 | [国际奥赛与跨国赛](#global) | 21 |
@@ -330,6 +330,8 @@
 | <a id="vn-thanhhoa-kscl5-1001-2026"></a>[VN-THANHHOA-KSCL5-1001-2026](east-southeast-asia.tex#L7557) | [全球补充](../additional-2026/README.md) |
 | <a id="vn-thanhhoa-tongduytan-hsg12-4048-2026"></a>[VN-THANHHOA-TONGDUYTAN-HSG12-4048-2026](east-southeast-asia.tex#L7721) | [全球补充](../additional-2026/README.md) |
 | <a id="vn-thanhhoa-yendinh1-hsg12-001-2026"></a>[VN-THANHHOA-YENDINH1-HSG12-001-2026](east-southeast-asia.tex#L7893) | [全球补充](../additional-2026/README.md) |
+| <a id="vn-thanhhoa-thoxuan-hsg12-0001-2026"></a>[VN-THANHHOA-THOXUAN-HSG12-0001-2026](east-southeast-asia.tex#L8087) | [全球补充](../additional-2026/README.md) |
+| <a id="vn-phutho-12schools-hsg12-r1-1001-2026"></a>[VN-PHUTHO-12SCHOOLS-HSG12-R1-1001-2026](east-southeast-asia.tex#L8233) | [全球补充](../additional-2026/README.md) |
 
 <a id="eastern-europe"></a>
 
