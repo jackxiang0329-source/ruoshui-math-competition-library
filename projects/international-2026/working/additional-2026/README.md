@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 16 日，本目录收录 **680 份赛卷、5,619 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
+截至 2026 年 11 月 16 日，本目录收录 **685 份赛卷、5,659 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -1286,3 +1286,15 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [第 37 届波罗的海之路数学团体赛](../collections/README.md#int-baltic-way-2026) | 2026-11-14 | 20 | 全题面、20 道解析与第 14 题重绘图 | [主办方英文原卷](https://assets.zyrosite.com/0lOkK2MiNb18Gln4/english-h93wYRWBcfxX7V9d.pdf) · [评审题解](https://assets.zyrosite.com/0lOkK2MiNb18Gln4/solutions-hwAWSUpBYOlvad1X.pdf) |
 
 [本批核验记录](../../qa/batches-2026-11-16.md#batch-2026-11-16-baltic-way)
+
+## 2026 年 11 月 16 日续录 · 保加利亚青年数学节
+
+第 15 届保加利亚青年数学节索佐波尔站 10–12 年级组，四轮及决赛均收录完整中文题面与逐题解析，共 5 份、40 个题位。[赛事资料页](https://zanayamath.com/zadachi-ot-sastezania/festival-na-mladite-matematitsi/) · [逐卷质检](../../qa/batches-2026-11-16.md#batch-2026-11-16-bulgaria-ifym)
+
+| 轮次 | 题位 | 底本 | 题解 |
+|---|---:|---|---|
+| [第一轮](../collections/README.md#bg-ifym15-g10-12-r1-2026) | 8 | [保加利亚语原卷](https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-10-12-klas-den-1-zadachi.pdf) | [参考题解](https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-10-12-klas-den-1-reshenia.pdf) |
+| [第二轮](../collections/README.md#bg-ifym15-g10-12-r2-2026) | 8 | [保加利亚语原卷](https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-10-12-klas-den-2-zadachi.pdf) | [参考题解](https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-10-12-klas-den-2-reshenia.pdf) |
+| [第三轮](../collections/README.md#bg-ifym15-g10-12-r3-2026) | 8 | [保加利亚语原卷](https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-10-12-klas-den-3-zadachi.pdf) | [参考题解](https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-10-12-klas-den-3-reshenia.pdf) |
+| [第四轮](../collections/README.md#bg-ifym15-g10-12-r4-2026) | 8 | [保加利亚语原卷](https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-10-12-klas-den-4-zadachi.pdf) | [参考题解](https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-10-12-klas-den-4-reshenia.pdf) |
+| [决赛](../collections/README.md#bg-ifym15-g10-12-final-2026) | 8 | [保加利亚语原卷](https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-10-12-klas-final-zadachi.pdf) | [参考题解](https://zanayamath.com/wp-content/uploads/sastezania/festival-na-mladite-matematitsi/festival-na-mladite-matematitsi-2026-10-12-klas-final-reshenia.pdf) |
