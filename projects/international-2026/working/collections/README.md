@@ -10,7 +10,7 @@
 | [波罗的海三国](#baltics) | 26 |
 | [比荷卢](#benelux) | 12 |
 | [保加利亚](#bulgaria) | 45 |
-| [中欧](#central-europe) | 72 |
+| [中欧](#central-europe) | 91 |
 | [克罗地亚](#croatia) | 32 |
 | [东亚与东南亚](#east-southeast-asia) | 82 |
 | [东欧](#eastern-europe) | 69 |
@@ -242,6 +242,21 @@
 | <a id="hu-bolyai-team-final-g10-2026"></a>[HU-BOLYAI-TEAM-FINAL-G10-2026](central-europe.tex#L4909) | [全球补充](../additional-2026/README.md) |
 | <a id="hu-bolyai-team-final-g11-2026"></a>[HU-BOLYAI-TEAM-FINAL-G11-2026](central-europe.tex#L5004) | [全球补充](../additional-2026/README.md) |
 | <a id="hu-bolyai-team-final-g12-2026"></a>[HU-BOLYAI-TEAM-FINAL-G12-2026](central-europe.tex#L5086) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-bolyai-team-regional-g9-2026"></a>[HU-BOLYAI-TEAM-REGIONAL-G9-2026](central-europe.tex#L5177) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-bolyai-team-regional-g10-2026"></a>[HU-BOLYAI-TEAM-REGIONAL-G10-2026](central-europe.tex#L5264) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-bolyai-team-regional-g11-2026"></a>[HU-BOLYAI-TEAM-REGIONAL-G11-2026](central-europe.tex#L5336) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-bolyai-team-regional-g12-2026"></a>[HU-BOLYAI-TEAM-REGIONAL-G12-2026](central-europe.tex#L5426) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-arany-beginner-12-r2-2026"></a>[HU-ARANY-BEGINNER-12-R2-2026](central-europe.tex#L5560) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-arany-advanced-1-r2-2026"></a>[HU-ARANY-ADVANCED-1-R2-2026](central-europe.tex#L5609) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-arany-advanced-2-r2-2026"></a>[HU-ARANY-ADVANCED-2-R2-2026](central-europe.tex#L5655) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-arany-beginner-3-r1-2026"></a>[HU-ARANY-BEGINNER-3-R1-2026](central-europe.tex#L5692) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-arany-advanced-3-r1-2026"></a>[HU-ARANY-ADVANCED-3-R1-2026](central-europe.tex#L5736) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-arany-beginner-1-final-2026"></a>[HU-ARANY-BEGINNER-1-FINAL-2026](central-europe.tex#L5787) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-arany-beginner-2-final-2026"></a>[HU-ARANY-BEGINNER-2-FINAL-2026](central-europe.tex#L5833) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-arany-beginner-3-final-2026"></a>[HU-ARANY-BEGINNER-3-FINAL-2026](central-europe.tex#L5872) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-arany-advanced-1-final-2026"></a>[HU-ARANY-ADVANCED-1-FINAL-2026](central-europe.tex#L5918) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-arany-advanced-2-final-2026"></a>[HU-ARANY-ADVANCED-2-FINAL-2026](central-europe.tex#L5960) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-arany-advanced-3-final-2026"></a>[HU-ARANY-ADVANCED-3-FINAL-2026](central-europe.tex#L5998) | [全球补充](../additional-2026/README.md) |
 
 <a id="croatia"></a>
 

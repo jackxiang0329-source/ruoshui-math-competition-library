@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 16 日，本目录收录 **709 份赛卷、5,857 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
+截至 2026 年 11 月 16 日，本目录收录 **724 份赛卷、5,950 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -1357,3 +1357,32 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [全国决赛 · 10 年级](../collections/README.md#hu-bolyai-team-final-g10-2026) | 2026-03-07 | 10 | 完整中文题面与解析 | [试题](https://matek912.bolyaiverseny.hu/feladatok/2025-26/202526_matek_10_donto.pdf) · [答案与评分](https://matek912.bolyaiverseny.hu/feladatok/2025-26/202526_matek_912_donto_megoldokulcs.pdf) |
 | [全国决赛 · 11 年级](../collections/README.md#hu-bolyai-team-final-g11-2026) | 2026-03-07 | 10 | 完整中文题面与解析 | [试题](https://matek912.bolyaiverseny.hu/feladatok/2025-26/202526_matek_11_donto.pdf) · [答案与评分](https://matek912.bolyaiverseny.hu/feladatok/2025-26/202526_matek_912_donto_megoldokulcs.pdf) |
 | [全国决赛 · 12 年级](../collections/README.md#hu-bolyai-team-final-g12-2026) | 2026-03-07 | 10 | 完整中文题面与解析 | [试题](https://matek912.bolyaiverseny.hu/feladatok/2025-26/202526_matek_12_donto.pdf) · [答案与评分](https://matek912.bolyaiverseny.hu/feladatok/2025-26/202526_matek_912_donto_megoldokulcs.pdf) |
+
+## 2026 年 11 月 16 日续录 · 匈牙利 Bolyai 高中数学团体赛地区赛
+
+收录 9–12 年级四份原卷及 52 题中文解析。11 年级第 12 题保留原选项并说明无正确项。[主办方题卷档案](https://matek912.bolyaiverseny.hu/verseny/feladatok.php) · [逐卷质检](../../qa/batches-2026-11-16.md#batch-2026-11-16-hungary-bolyai-arany)
+
+| 组别 | 日期 | 原卷题位 | 中文稿 | 原卷 |
+|---|---|---:|---|---|
+| [9 年级](../collections/README.md#hu-bolyai-team-regional-g9-2026) | 2026-01-13 | 13 | 完整中文题面与解析 | [官方试题](https://matek912.bolyaiverseny.hu/feladatok/2025-26/202526_matek_09.pdf) |
+| [10 年级](../collections/README.md#hu-bolyai-team-regional-g10-2026) | 2026-01-13 | 13 | 完整中文题面与解析 | [官方试题](https://matek912.bolyaiverseny.hu/feladatok/2025-26/202526_matek_10.pdf) |
+| [11 年级](../collections/README.md#hu-bolyai-team-regional-g11-2026) | 2026-01-13 | 13 | 完整中文题面与解析 | [官方试题](https://matek912.bolyaiverseny.hu/feladatok/2025-26/202526_matek_11.pdf) |
+| [12 年级](../collections/README.md#hu-bolyai-team-regional-g12-2026) | 2026-01-13 | 13 | 完整中文题面与解析 | [官方试题](https://matek912.bolyaiverseny.hu/feladatok/2025-26/202526_matek_12.pdf) |
+
+## 2026 年 11 月 16 日续录 · 匈牙利 Arany Dániel 高中数学竞赛
+
+收录 2025/26 赛季在 2026 年举行的全部 11 份不同赛卷，共 41 个原卷题位，均有中文题面与解析。初级 I、II 类共用的第二轮只计一卷。初级 III 类第一轮与初级 I–II 类第二轮有三道共题，初级 III 类第一轮与初级 II 类决赛还有一道共题，均保留原卷题号。[主办方发布](https://www.bolyai.hu/arany-daniel-matematikaverseny-2025-2026) · [逐卷质检](../../qa/batches-2026-11-16.md#batch-2026-11-16-hungary-bolyai-arany)
+
+| 组别 | 日期 | 原卷题位 | 原题及评分汇编 |
+|---|---|---:|---|
+| [初级 I–II 类 · 第二轮](../collections/README.md#hu-arany-beginner-12-r2-2026) | 2026-01-15 | 5 | [第 6–7 页](https://drive.google.com/file/d/1CzPU8za59zifUAFUS0fWZBCLfikddycl/view) |
+| [高级 I 类 · 第二轮](../collections/README.md#hu-arany-advanced-1-r2-2026) | 2026-01-15 | 4 | [第 27 页](https://drive.google.com/file/d/1CzPU8za59zifUAFUS0fWZBCLfikddycl/view) |
+| [高级 II 类 · 第二轮](../collections/README.md#hu-arany-advanced-2-r2-2026) | 2026-01-15 | 4 | [第 39 页](https://drive.google.com/file/d/1CzPU8za59zifUAFUS0fWZBCLfikddycl/view) |
+| [初级 III 类 · 第一轮](../collections/README.md#hu-arany-beginner-3-r1-2026) | 2026-01-15 | 5 | [第 16–17 页](https://drive.google.com/file/d/1CzPU8za59zifUAFUS0fWZBCLfikddycl/view) |
+| [高级 III 类 · 第一轮](../collections/README.md#hu-arany-advanced-3-r1-2026) | 2026-01-15 | 5 | [第 45–46 页](https://drive.google.com/file/d/1CzPU8za59zifUAFUS0fWZBCLfikddycl/view) |
+| [初级 I 类 · 决赛](../collections/README.md#hu-arany-beginner-1-final-2026) | 2026-03-26 | 3 | [第 10–11 页](https://drive.google.com/file/d/1CzPU8za59zifUAFUS0fWZBCLfikddycl/view) |
+| [初级 II 类 · 决赛](../collections/README.md#hu-arany-beginner-2-final-2026) | 2026-03-26 | 3 | [第 14 页](https://drive.google.com/file/d/1CzPU8za59zifUAFUS0fWZBCLfikddycl/view) |
+| [初级 III 类 · 决赛](../collections/README.md#hu-arany-beginner-3-final-2026) | 2026-03-26 | 3 | [第 20–21 页](https://drive.google.com/file/d/1CzPU8za59zifUAFUS0fWZBCLfikddycl/view) |
+| [高级 I 类 · 决赛](../collections/README.md#hu-arany-advanced-1-final-2026) | 2026-03-26 | 3 | [第 31 页](https://drive.google.com/file/d/1CzPU8za59zifUAFUS0fWZBCLfikddycl/view) |
+| [高级 II 类 · 决赛](../collections/README.md#hu-arany-advanced-2-final-2026) | 2026-03-26 | 3 | [第 42–43 页](https://drive.google.com/file/d/1CzPU8za59zifUAFUS0fWZBCLfikddycl/view) |
+| [高级 III 类 · 决赛](../collections/README.md#hu-arany-advanced-3-final-2026) | 2026-03-26 | 3 | [第 50–51 页](https://drive.google.com/file/d/1CzPU8za59zifUAFUS0fWZBCLfikddycl/view) |
