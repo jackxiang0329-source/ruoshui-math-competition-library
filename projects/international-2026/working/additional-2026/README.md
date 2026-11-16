@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 16 日，本目录收录 **705 份赛卷、5,817 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
+截至 2026 年 11 月 16 日，本目录收录 **709 份赛卷、5,857 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -1346,3 +1346,14 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [线上赛 C 组](../collections/README.md#hu-durer20-online-c-2026) | 2026-10-20 | 10 | 完整中文题面与解析 | [试题](https://durerinfo.hu/wp-content/uploads/2026/10/20OC.pdf) · [解答](https://durerinfo.hu/wp-content/uploads/2026/10/20OC_mo.pdf) |
 | [线上赛 D 组](../collections/README.md#hu-durer20-online-d-2026) | 2026-10-20 | 10 | 完整中文题面与解析 | [试题](https://durerinfo.hu/wp-content/uploads/2026/10/20OD.pdf) · [解答](https://durerinfo.hu/wp-content/uploads/2026/10/20OD_mo.pdf) |
 | [线上赛 E 组](../collections/README.md#hu-durer20-online-e-2026) | 2026-10-20 | 10 | 完整中文题面与解析 | [试题](https://durerinfo.hu/wp-content/uploads/2026/10/20OE.pdf) · [解答](https://durerinfo.hu/wp-content/uploads/2026/10/20OE_mo.pdf) |
+
+## 2026 年 11 月 16 日续录 · 匈牙利 Bolyai 高中数学团体赛全国决赛
+
+收录 9–12 年级共四套，每卷 9 道多选题和 1 道书面解答题。[主办方题卷档案](https://matek912.bolyaiverseny.hu/verseny/feladatok.php) · [逐卷质检](../../qa/batches-2026-11-16.md#batch-2026-11-16-hungary-bolyai-final)
+
+| 组别 | 日期 | 原卷题位 | 中文稿 | 官方底本 |
+|---|---|---:|---|---|
+| [全国决赛 · 9 年级](../collections/README.md#hu-bolyai-team-final-g9-2026) | 2026-03-07 | 10 | 完整中文题面与解析 | [试题](https://matek912.bolyaiverseny.hu/feladatok/2025-26/202526_matek_09_donto.pdf) · [答案与评分](https://matek912.bolyaiverseny.hu/feladatok/2025-26/202526_matek_912_donto_megoldokulcs.pdf) |
+| [全国决赛 · 10 年级](../collections/README.md#hu-bolyai-team-final-g10-2026) | 2026-03-07 | 10 | 完整中文题面与解析 | [试题](https://matek912.bolyaiverseny.hu/feladatok/2025-26/202526_matek_10_donto.pdf) · [答案与评分](https://matek912.bolyaiverseny.hu/feladatok/2025-26/202526_matek_912_donto_megoldokulcs.pdf) |
+| [全国决赛 · 11 年级](../collections/README.md#hu-bolyai-team-final-g11-2026) | 2026-03-07 | 10 | 完整中文题面与解析 | [试题](https://matek912.bolyaiverseny.hu/feladatok/2025-26/202526_matek_11_donto.pdf) · [答案与评分](https://matek912.bolyaiverseny.hu/feladatok/2025-26/202526_matek_912_donto_megoldokulcs.pdf) |
+| [全国决赛 · 12 年级](../collections/README.md#hu-bolyai-team-final-g12-2026) | 2026-03-07 | 10 | 完整中文题面与解析 | [试题](https://matek912.bolyaiverseny.hu/feladatok/2025-26/202526_matek_12_donto.pdf) · [答案与评分](https://matek912.bolyaiverseny.hu/feladatok/2025-26/202526_matek_912_donto_megoldokulcs.pdf) |

@@ -238,6 +238,10 @@
 | <a id="hu-durer20-online-c-2026"></a>[HU-DURER20-ONLINE-C-2026](central-europe.tex#L4458) | [全球补充](../additional-2026/README.md) |
 | <a id="hu-durer20-online-d-2026"></a>[HU-DURER20-ONLINE-D-2026](central-europe.tex#L4573) | [全球补充](../additional-2026/README.md) |
 | <a id="hu-durer20-online-e-2026"></a>[HU-DURER20-ONLINE-E-2026](central-europe.tex#L4708) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-bolyai-team-final-g9-2026"></a>[HU-BOLYAI-TEAM-FINAL-G9-2026](central-europe.tex#L4822) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-bolyai-team-final-g10-2026"></a>[HU-BOLYAI-TEAM-FINAL-G10-2026](central-europe.tex#L4909) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-bolyai-team-final-g11-2026"></a>[HU-BOLYAI-TEAM-FINAL-G11-2026](central-europe.tex#L5004) | [全球补充](../additional-2026/README.md) |
+| <a id="hu-bolyai-team-final-g12-2026"></a>[HU-BOLYAI-TEAM-FINAL-G12-2026](central-europe.tex#L5086) | [全球补充](../additional-2026/README.md) |
 
 <a id="croatia"></a>
 
