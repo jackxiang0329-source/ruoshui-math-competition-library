@@ -1,0 +1,23 @@
+# Konhauser Problemfest 历年试题中文题意与解答
+
+美国高校三人团体数学竞赛。每章按原卷保留题号，附中文题意和完整解答。
+
+| 年份 | 题数 | 源码 |
+| --- | ---: | --- |
+| 1993 | 10 | [1993.tex](years/1993.tex) |
+| 1994 | 10 | [1994.tex](years/1994.tex) |
+| 1995 | 10 | [1995.tex](years/1995.tex) |
+| 1996 | 10 | [1996.tex](years/1996.tex) |
+
+## 编译
+
+安装含 [ElegantBook](https://ctan.org/pkg/elegantbook) 和中文字体支持的 TeX Live。
+在本目录用 XeLaTeX 编译两次。第二次更新目录。
+
+```sh
+xelatex -interaction=nonstopmode -halt-on-error main.tex
+xelatex -interaction=nonstopmode -halt-on-error main.tex
+```
+
+[麦卡莱斯特学院历年试题档案](https://www.macalester.edu/mscs/studentopportunities/competitions/konhauserproblemfest/)。
+各章开头另有对应原卷链接。
