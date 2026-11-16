@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 16 日，本目录收录 **653 份赛卷、5,070 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
+截至 2026 年 11 月 16 日，本目录收录 **655 份赛卷、5,109 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -1152,3 +1152,12 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 |---|---|---:|---|
 | [越南谅山省黄文树高中十二年级校级数学竞赛](../collections/README.md#vn-langson-hoangvanthu-hsg12-2026) | 2026 年 11 月发布 | 5 | [原卷及随卷题解](https://toanmath.com/toanmath-pdf/de-chon-hoc-sinh-gioi-toan-12-nam-2026-2027-truong-thpt-hoang-van-thu-lang-son.pdf) |
 | [越南清化省高中联合数学选拔质量测评（第七场）](../collections/README.md#vn-thanhhoa-kscl7-hsg12-2026) | 2026-11-12 | 32 | [原卷及随卷题解](https://toanmath.com/toanmath-pdf/de-kscl-hsg-toan-12-lan-7-nam-2026-2027-cum-cac-truong-thpt-thanh-hoa.pdf) |
+
+## 2026 年 11 月 16 日续录 · 越南河静专门高中与清化蓝山联赛
+
+新增两卷、39 个原卷题位，逐题附中文解析。[逐卷质检](../../qa/batches-2026-11-16.md#batch-2026-11-16-hatinh-lamson)
+
+| 赛卷 | 赛日 | 题位 | 底本 |
+|---|---|---:|---|
+| [越南河静专门高中十二年级数学选拔测评](../collections/README.md#vn-hatinh-specialized-hsg12-2026) | 2026-11-05 | 7 | [正式卷扫描](https://toanmath.com/toanmath-pdf/de-khao-sat-hsg-toan-12-nam-2026-2027-truong-thpt-chuyen-ha-tinh.pdf) |
+| [越南清化蓝山等八校数学联赛第二场（1101 卷）](../collections/README.md#vn-thanhhoa-lamson-giaoluu2-1101-2026) | 2026-11-12 | 32 | [1101 原卷及随卷资料](https://toanmath.com/toanmath-pdf/de-giao-luu-hsg-toan-12-lan-2-nam-2026-2027-cum-cac-truong-thanh-hoa.pdf) |
