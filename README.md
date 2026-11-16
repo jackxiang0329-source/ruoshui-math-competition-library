@@ -3,7 +3,7 @@
 本仓库保存 **数学交付成品与压缩交付包**，不等同于正在开发的翻译源码库。2026-10-24 第一轮调整 **91 个文件（含 60 个 ZIP）**，第二轮又修正 **5 个错分位置**；不改变二进制字节，原 Git 历史和撤销备份分支保留。仓库内少量非数学资料隔离在 `非数学资料/`，不计入数学分类。
 
 - **[全部 15 个仓库总索引](MATH_REPOSITORIES.md)**：按用途查找题库、译稿、成品和软件。
-- **[查看数学交付完整目录](CATALOG.md)**：列出 99 个数学类文件（含 58 个数学 ZIP），不再把管理台账和计算机资料混入作品清单。
+- **[查看数学交付完整目录](CATALOG.md)**：列出 99 个数学作品条目，含已迁往数学分析仓库的成品。
 - **[归类与 ZIP 质检报告](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/_%E7%AE%A1%E7%90%86/%E8%B4%A8%E6%A3%80%E6%8A%A5%E5%91%8A/README.md)**：按轮次查看历次分类和压缩包核验记录。
 - `GPT翻译汇总/01_竞赛试题/`：中学竞赛、大学竞赛、竞赛训练。
 - `GPT翻译汇总/02_考研与考试/`：考研数学、其他考试。
@@ -21,7 +21,7 @@
 
 ## 数学分析资料
 
-11 项已迁至[数学分析仓库](https://github.com/jackxiang0329-source/ruoshui-math-analysis)，可从[本库目录](CATALOG.md)跳转。原始版本保留于[迁移前提交](https://github.com/jackxiang0329-source/math-delivery-packs/tree/8d6a9c8fece1cc0e1132d9e8d8993f2660846141)。
+16 项已迁至[数学分析仓库](https://github.com/jackxiang0329-source/ruoshui-math-analysis)，可从[本库目录](CATALOG.md)跳转。原始版本保留于[迁移前提交](https://github.com/jackxiang0329-source/math-delivery-packs/tree/8d6a9c8fece1cc0e1132d9e8d8993f2660846141)。
 
 ## 本地镜像迁移与验证
 

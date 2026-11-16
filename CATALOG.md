@@ -2,9 +2,9 @@
 
 2026-10-24 归类基线总计 **99** 个数学作品文件，其中 **58** 个数学 ZIP；另有 2 个非数学 ZIP（计算机与人工智能），全库共 60 个 ZIP。全部文件经 Git tree 路径、大小和 SHA 检查，**不等于压缩包 CRC 或数学正确性验收**。
 
-其中 11 项的当前下载入口已改为[数学分析仓库](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/resources)。[逐文件迁移表](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/_%E7%AE%A1%E7%90%86/%E8%BF%81%E5%BE%80%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%BB%93%E5%BA%93.tsv)保留旧路径、Git Blob SHA 与新入口。
+其中 16 项的当前下载入口已改为[数学分析仓库](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/resources)。[逐文件迁移表](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/_%E7%AE%A1%E7%90%86/%E8%BF%81%E5%BE%80%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E4%BB%93%E5%BA%93.tsv)保留旧路径、Git Blob SHA 与新入口。
 
-[第五轮 ZIP 实际内部清单抽检](QA_ZIP_CONTENTS_2026-10-24.md) · [第四轮质检](QA_CLASSIFICATION_ROUND4.md) · [第三轮质检](QA_CLASSIFICATION_ROUND3.md) · [数学仓库总导航](MATH_REPOSITORIES.md)
+[第五轮 ZIP 实际内部清单抽检](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/_%E7%AE%A1%E7%90%86/%E8%B4%A8%E6%A3%80%E6%8A%A5%E5%91%8A/QA_ZIP_CONTENTS_2026-10-24.md) · [第四轮质检](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/_%E7%AE%A1%E7%90%86/%E8%B4%A8%E6%A3%80%E6%8A%A5%E5%91%8A/QA_CLASSIFICATION_ROUND4.md) · [第三轮质检](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/_%E7%AE%A1%E7%90%86/%E8%B4%A8%E6%A3%80%E6%8A%A5%E5%91%8A/QA_CLASSIFICATION_ROUND3.md) · [数学仓库总导航](MATH_REPOSITORIES.md)
 
 [第一次迁移](GPT翻译汇总/_管理/归类对照_2026-10-24.tsv) · [第二次迁移](GPT翻译汇总/_管理/归类二次质检_2026-10-24.tsv) · [第四轮迁移](GPT翻译汇总/_管理/归类第四轮_2026-10-24.tsv) · [第五轮迁移](GPT翻译汇总/_管理/归类第五轮_2026-10-24.tsv)
 
@@ -57,7 +57,7 @@
 |---|---|---:|---|
 | [大学生竞赛试题拓展合集.zip](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/01_%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E7%AB%9E%E8%B5%9B%E8%AE%AD%E7%BB%83%E8%B5%84%E6%96%99/%E5%A4%A7%E5%AD%A6%E7%94%9F%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98%E6%8B%93%E5%B1%95%E5%90%88%E9%9B%86.zip) | ZIP | 729.4 KiB | `3abab0f5b219` |
 | [数学分析竞赛300题.zip](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/main/resources/contest-training/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E7%AB%9E%E8%B5%9B300%E9%A2%98.zip) | ZIP | 592.7 KiB | `81eb82595b78` |
-| [数学分析竞赛讲义.zip](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/01_%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E7%AB%9E%E8%B5%9B%E8%AE%AD%E7%BB%83%E8%B5%84%E6%96%99/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E7%AB%9E%E8%B5%9B%E8%AE%B2%E4%B9%89.zip) | ZIP | 1.51 MiB | `12c1a4e34068` |
+| [数学分析竞赛讲义.zip](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/main/resources/contest-training/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E7%AB%9E%E8%B5%9B%E8%AE%B2%E4%B9%89.zip) | ZIP | 1.51 MiB | `12c1a4e34068` |
 
 ## 01_竞赛试题 / 赛事层级待核实
 
@@ -141,15 +141,15 @@
 | [数学分析漫游_MAA中译.zip](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/04_%E6%95%99%E6%9D%90%E4%B8%8E%E8%AE%B2%E4%B9%89/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E6%BC%AB%E6%B8%B8_MAA%E4%B8%AD%E8%AF%91.zip) | ZIP | 1.77 MiB | `880848cdc122` |
 | [数学分析原理_Rudin.zip](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/04_%E6%95%99%E6%9D%90%E4%B8%8E%E8%AE%B2%E4%B9%89/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E5%8E%9F%E7%90%86_Rudin.zip) | ZIP | 2.86 MiB | `f2235c5f811a` |
 | [无穷乘积导论_中译.zip](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/main/resources/books/%E6%97%A0%E7%A9%B7%E4%B9%98%E7%A7%AF%E5%AF%BC%E8%AE%BA_%E4%B8%AD%E8%AF%91.zip) | ZIP | 991.4 KiB | `555ff79108ed` |
-| [Understanding_Analysis_中译.pdf](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/04_%E6%95%99%E6%9D%90%E4%B8%8E%E8%AE%B2%E4%B9%89/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90/Understanding_Analysis_%E4%B8%AD%E8%AF%91.pdf) | PDF | 1.86 MiB | `842b29de2ca2` |
+| [Understanding_Analysis_中译.pdf](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/main/resources/books/Understanding_Analysis_%E4%B8%AD%E8%AF%91.pdf) | PDF | 1.86 MiB | `842b29de2ca2` |
 
 ## 04_教材与讲义 / 习题专著
 
 | 作品 | 格式 | 大小 | Git blob SHA（前 12 位） |
 |---|---|---:|---|
-| [高等数学一题多解精选.zip](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/04_%E6%95%99%E6%9D%90%E4%B8%8E%E8%AE%B2%E4%B9%89/%E4%B9%A0%E9%A2%98%E4%B8%93%E8%91%97/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%E4%B8%80%E9%A2%98%E5%A4%9A%E8%A7%A3%E7%B2%BE%E9%80%89.zip) | ZIP | 1.72 MiB | `b72ed746aeb7` |
-| [高等数学应用题100例.pdf](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/04_%E6%95%99%E6%9D%90%E4%B8%8E%E8%AE%B2%E4%B9%89/%E4%B9%A0%E9%A2%98%E4%B8%93%E8%91%97/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%E5%BA%94%E7%94%A8%E9%A2%98100%E4%BE%8B.pdf) | PDF | 975.6 KiB | `e0273b126260` |
-| [数分习题与解析_自编.zip](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/04_%E6%95%99%E6%9D%90%E4%B8%8E%E8%AE%B2%E4%B9%89/%E4%B9%A0%E9%A2%98%E4%B8%93%E8%91%97/%E6%95%B0%E5%88%86%E4%B9%A0%E9%A2%98%E4%B8%8E%E8%A7%A3%E6%9E%90_%E8%87%AA%E7%BC%96.zip) | ZIP | 1.92 MiB | `2ec0b9b13e4a` |
+| [高等数学一题多解精选.zip](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/main/resources/books/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%E4%B8%80%E9%A2%98%E5%A4%9A%E8%A7%A3%E7%B2%BE%E9%80%89.zip) | ZIP | 1.72 MiB | `b72ed746aeb7` |
+| [高等数学应用题100例.pdf](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/main/resources/books/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%E5%BA%94%E7%94%A8%E9%A2%98100%E4%BE%8B.pdf) | PDF | 975.6 KiB | `e0273b126260` |
+| [数分习题与解析_自编.zip](https://github.com/jackxiang0329-source/ruoshui-math-analysis/blob/main/resources/books/%E6%95%B0%E5%88%86%E4%B9%A0%E9%A2%98%E4%B8%8E%E8%A7%A3%E6%9E%90_%E8%87%AA%E7%BC%96.zip) | ZIP | 1.92 MiB | `2ec0b9b13e4a` |
 | [线性代数证明题600例.zip](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/04_%E6%95%99%E6%9D%90%E4%B8%8E%E8%AE%B2%E4%B9%89/%E4%B9%A0%E9%A2%98%E4%B8%93%E8%91%97/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E8%AF%81%E6%98%8E%E9%A2%98600%E4%BE%8B.zip) | ZIP | 1.54 MiB | `31de9dde4cff` |
 
 ## 04_教材与讲义 / 综合数学
