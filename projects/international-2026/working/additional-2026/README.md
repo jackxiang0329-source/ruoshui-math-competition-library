@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 16 日，本目录收录 **663 份赛卷、5,331 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
+截至 2026 年 11 月 16 日，本目录收录 **665 份赛卷、5,415 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -1197,3 +1197,12 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 |---|---|---:|---|
 | [越南清化省寿春高中联校数学选拔赛（0001 卷）](../collections/README.md#vn-thanhhoa-thoxuan-hsg12-0001-2026) | 2026-11-11 发布 | 32 | [0001 原卷及参考解](https://toanmath.com/toanmath-pdf/de-giao-luu-hsg-toan-12-nam-2026-2027-cac-truong-thpt-tho-xuan-thanh-hoa.pdf) |
 | [越南富寿省十二校高中数学选拔测评（第一场 1001 卷）](../collections/README.md#vn-phutho-12schools-hsg12-r1-1001-2026) | 2026-11-07 发布 | 50 | [1001 原卷及参考解](https://toanmath.com/toanmath-pdf/de-khao-sat-hsg-toan-12-lan-1-nam-2026-2027-cum-12-truong-thpt-phu-tho.pdf) |
+
+## 2026 年 11 月 16 日续录 · 富寿第一竞赛组与北宁联校
+
+新增两卷、84 个原卷题位，逐题附中文解析。[逐卷质检与题面核验](../../qa/batches-2026-11-16.md#batch-2026-11-16-phutho-group1-bacninh)
+
+| 赛卷 | 日期 | 题位 | 底本 |
+|---|---|---:|---|
+| [越南富寿省第一竞赛组高中数学选拔测评（第一场 101 卷）](../collections/README.md#vn-phutho-group1-hsg12-r1-101-2026) | 2026-11-04 发布 | 50 | [101 原卷扫描](https://toanmath.com/toanmath-pdf/de-khao-sat-hsg-toan-12-lan-1-nam-2026-2027-khoi-thi-dua-so-1-phu-tho.pdf) |
+| [越南北宁省联校高中数学选拔测评（第一场 0101 卷）](../collections/README.md#vn-bacninh-interschool-hsg12-r1-0101-2026) | 2026-11-02 发布 | 34 | [0101、0102 原卷及答案表](https://toanmath.com/toanmath-pdf/de-khao-sat-hsg-toan-12-lan-1-nam-2026-2027-cum-lien-truong-thpt-bac-ninh.pdf) |
