@@ -12,7 +12,7 @@
 
 ## 专题与其他资料
 
-- [北大、清华相关微积分与数学分析](pku-thu-calculus/README.md) · 专题习题、历年试卷和来源索引。
+- [北大、清华相关微积分与数学分析](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/exams/pku-thu-calculus) · 专题习题、历年试卷和来源索引。
 - [专题习题](%E4%B8%93%E9%A2%98%E4%B9%A0%E9%A2%98/) · 个人整理与综合习题集。
 - [杂志试题](%E6%9D%82%E5%BF%97%E8%AF%95%E9%A2%98/) · 期刊征解及数学杂志资料。
 - [研究与文献](%E7%A0%94%E7%A9%B6%E4%B8%8E%E6%96%87%E7%8C%AE/) · 数学文献及选译。
