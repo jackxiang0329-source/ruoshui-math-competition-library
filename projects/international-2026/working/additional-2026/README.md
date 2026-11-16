@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 16 日，本目录收录 **674 份赛卷、5,579 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
+截至 2026 年 11 月 16 日，本目录收录 **679 份赛卷、5,599 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -1266,3 +1266,15 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | [法国高中数学奥赛（科西嘉学区卷）](../collections/README.md#fr-onm-corse-2026) | 2026-03-18 | 2 | [科西嘉学区官方法文卷](https://sites.ac-corse.fr/maths/wp-content/uploads/sites/18/2026/03/Olympiades-academiques-de-Mathematiques-2026.pdf) |
 
 [COMC](../collections/README.md#ca-comc-2026) 现已有全卷中文逐题解析，12 个题位沿用旧卷记录。
+
+## 2026 年 11 月 16 日续录 · 保加利亚秋季数学赛
+
+第十八届斯特凡·多杜涅科夫秋季数学赛于 11 月 13–15 日在索非亚举行，八至十二年级笔试在 11 月 14 日。本批分年级新增 5 卷、20 道题，保留原册分值，附中文解析。[逐卷质检](../../qa/batches-2026-11-16.md#batch-2026-11-16-bulgaria-emt)
+
+| 年级 | 日期 | 题位 | 题解册 |
+|---|---|---:|---|
+| [8 年级](../collections/README.md#bg-emt-g08-2026) | 2026-11-14 | 4 | [第 1 页起](https://drive.google.com/file/d/1ocp7rRqRVY39vQ3HsYAHExQa1ugxmmWP/view#page=1) |
+| [9 年级](../collections/README.md#bg-emt-g09-2026) | 2026-11-14 | 4 | [第 5 页起](https://drive.google.com/file/d/1ocp7rRqRVY39vQ3HsYAHExQa1ugxmmWP/view#page=5) |
+| [10 年级](../collections/README.md#bg-emt-g10-2026) | 2026-11-14 | 4 | [第 11 页起](https://drive.google.com/file/d/1ocp7rRqRVY39vQ3HsYAHExQa1ugxmmWP/view#page=11) |
+| [11 年级](../collections/README.md#bg-emt-g11-2026) | 2026-11-14 | 4 | [第 15 页起](https://drive.google.com/file/d/1ocp7rRqRVY39vQ3HsYAHExQa1ugxmmWP/view#page=15) |
+| [12 年级](../collections/README.md#bg-emt-g12-2026) | 2026-11-14 | 4 | [第 21 页起](https://drive.google.com/file/d/1ocp7rRqRVY39vQ3HsYAHExQa1ugxmmWP/view#page=21) |

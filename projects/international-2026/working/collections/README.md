@@ -9,7 +9,7 @@
 | [亚美尼亚与高加索](#armenia-caucasus) | 22 |
 | [波罗的海三国](#baltics) | 26 |
 | [比荷卢](#benelux) | 12 |
-| [保加利亚](#bulgaria) | 25 |
+| [保加利亚](#bulgaria) | 30 |
 | [中欧](#central-europe) | 65 |
 | [克罗地亚](#croatia) | 32 |
 | [东亚与东南亚](#east-southeast-asia) | 82 |
@@ -139,6 +139,11 @@
 | <a id="bg-zms-g12-2026"></a>[BG-ZMS-G12-2026](bulgaria.tex#L811) | [全球补充](../additional-2026/README.md) |
 | <a id="bg-zms-g8-2026"></a>[BG-ZMS-G8-2026](bulgaria.tex#L848) | [全球补充](../additional-2026/README.md) |
 | <a id="bg-zms-g9-2026"></a>[BG-ZMS-G9-2026](bulgaria.tex#L881) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-emt-g08-2026"></a>[BG-EMT-G08-2026](bulgaria.tex#L925) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-emt-g09-2026"></a>[BG-EMT-G09-2026](bulgaria.tex#L969) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-emt-g10-2026"></a>[BG-EMT-G10-2026](bulgaria.tex#L1016) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-emt-g11-2026"></a>[BG-EMT-G11-2026](bulgaria.tex#L1065) | [全球补充](../additional-2026/README.md) |
+| <a id="bg-emt-g12-2026"></a>[BG-EMT-G12-2026](bulgaria.tex#L1124) | [全球补充](../additional-2026/README.md) |
 
 <a id="central-europe"></a>
 
