@@ -14,7 +14,7 @@
 | [克罗地亚](#croatia) | 32 |
 | [东亚与东南亚](#east-southeast-asia) | 82 |
 | [东欧](#eastern-europe) | 69 |
-| [法国](#france) | 25 |
+| [法国](#france) | 26 |
 | [国际奥赛与跨国赛](#global) | 21 |
 | [伊比利亚与意大利](#iberia-italy) | 19 |
 | [拉丁美洲与加勒比](#latin-america) | 36 |
@@ -23,7 +23,7 @@
 | [北欧](#northern-europe) | 11 |
 | [俄罗斯](#russia) | 42 |
 | [塞尔维亚](#serbia) | 28 |
-| [南亚、中亚与大洋洲](#south-central-asia-oceania) | 23 |
+| [南亚、中亚与大洋洲](#south-central-asia-oceania) | 24 |
 | [东南欧](#southeast-europe) | 55 |
 | [英国与爱尔兰](#uk-ireland) | 10 |
 
@@ -447,6 +447,7 @@
 | <a id="fr-rmal-open-2026"></a>[FR-RMAL-OPEN-2026](france.tex#L2523) | [全球补充](../additional-2026/README.md) |
 | <a id="fr-rmal-classic-2026"></a>[FR-RMAL-CLASSIC-2026](france.tex#L2639) | [全球补充](../additional-2026/README.md) |
 | <a id="fr-rmal-short-2026"></a>[FR-RMAL-SHORT-2026](france.tex#L3007) | [全球补充](../additional-2026/README.md) |
+| <a id="fr-onm-corse-2026"></a>[FR-ONM-CORSE-2026](france.tex#L3251) | [全球补充](../additional-2026/README.md) |
 
 <a id="global"></a>
 
@@ -594,123 +595,123 @@
 | <a id="ca-cmo-2026"></a>[CA-CMO-2026](north-america.tex#L3141) | [全球补充](../additional-2026/README.md) |
 | <a id="ca-cjmo-2026"></a>[CA-CJMO-2026](north-america.tex#L3186) | [全球补充](../additional-2026/README.md) |
 | <a id="ca-comc-2026"></a>[CA-COMC-2026](north-america.tex#L3230) | [全球补充](../additional-2026/README.md) |
-| <a id="us-hmmt-feb-team-2026"></a>[US-HMMT-FEB-TEAM-2026](north-america.tex#L3369) | [全球补充](../additional-2026/README.md) |
-| <a id="us-hmmt-feb-algnt-2026"></a>[US-HMMT-FEB-ALGNT-2026](north-america.tex#L3481) | [全球补充](../additional-2026/README.md) |
-| <a id="us-hmmt-feb-comb-2026"></a>[US-HMMT-FEB-COMB-2026](north-america.tex#L3566) | [全球补充](../additional-2026/README.md) |
-| <a id="us-hmmt-feb-geo-2026"></a>[US-HMMT-FEB-GEO-2026](north-america.tex#L3664) | [全球补充](../additional-2026/README.md) |
-| <a id="us-usamts-y37-r3-2026"></a>[US-USAMTS-Y37-R3-2026](north-america.tex#L3760) | [全球补充](../additional-2026/README.md) |
-| <a id="us-usamts-y38-r1-2026"></a>[US-USAMTS-Y38-R1-2026](north-america.tex#L3920) | [全球补充](../additional-2026/README.md) |
-| <a id="us-lehigh-hsmc-2026"></a>[US-LEHIGH-HSMC-2026](north-america.tex#L4073) | [全球补充](../additional-2026/README.md) |
-| <a id="us-aime-i-2026"></a>[US-AIME-I-2026](north-america.tex#L4219) | [全球补充](../additional-2026/README.md) |
-| <a id="us-aime-ii-2026"></a>[US-AIME-II-2026](north-america.tex#L4335) | [全球补充](../additional-2026/README.md) |
-| <a id="us-uh-hsmc-calculus-2026"></a>[US-UH-HSMC-CALCULUS-2026](north-america.tex#L4465) | [全球补充](../additional-2026/README.md) |
-| <a id="us-uh-hsmc-algebra1-2026"></a>[US-UH-HSMC-ALGEBRA1-2026](north-america.tex#L4671) | [全球补充](../additional-2026/README.md) |
-| <a id="us-uh-hsmc-algebra2-2026"></a>[US-UH-HSMC-ALGEBRA2-2026](north-america.tex#L4930) | [全球补充](../additional-2026/README.md) |
-| <a id="us-uh-hsmc-calculation-2026"></a>[US-UH-HSMC-CALCULATION-2026](north-america.tex#L5082) | [全球补充](../additional-2026/README.md) |
-| <a id="us-uh-hsmc-precalculus-2026"></a>[US-UH-HSMC-PRECALCULUS-2026](north-america.tex#L5308) | [全球补充](../additional-2026/README.md) |
-| <a id="us-uh-hsmc-statistics-2026"></a>[US-UH-HSMC-STATISTICS-2026](north-america.tex#L5536) | [全球补充](../additional-2026/README.md) |
-| <a id="us-uh-hsmc-geometry-2026"></a>[US-UH-HSMC-GEOMETRY-2026](north-america.tex#L5808) | [全球补充](../additional-2026/README.md) |
-| <a id="us-gatech-hsmd-competitive-2026"></a>[US-GATECH-HSMD-COMPETITIVE-2026](north-america.tex#L5983) | [全球补充](../additional-2026/README.md) |
-| <a id="us-gatech-hsmd-exploratory-2026"></a>[US-GATECH-HSMD-EXPLORATORY-2026](north-america.tex#L6128) | [全球补充](../additional-2026/README.md) |
-| <a id="us-gatech-hsmd-proof-2026"></a>[US-GATECH-HSMD-PROOF-2026](north-america.tex#L6320) | [全球补充](../additional-2026/README.md) |
-| <a id="us-gatech-hsmd-team-2026"></a>[US-GATECH-HSMD-TEAM-2026](north-america.tex#L6391) | [全球补充](../additional-2026/README.md) |
-| <a id="us-arml-power-spring-2026"></a>[US-ARML-POWER-SPRING-2026](north-america.tex#L6503) | [全球补充](../additional-2026/README.md) |
-| <a id="us-arml-chicago-tryout-2026"></a>[US-ARML-CHICAGO-TRYOUT-2026](north-america.tex#L6642) | [全球补充](../additional-2026/README.md) |
-| <a id="us-arml-connecticut-tst1-2026"></a>[US-ARML-CONNECTICUT-TST1-2026](north-america.tex#L6797) | [全球补充](../additional-2026/README.md) |
-| <a id="us-arml-connecticut-tst2-2026"></a>[US-ARML-CONNECTICUT-TST2-2026](north-america.tex#L6869) | [全球补充](../additional-2026/README.md) |
-| <a id="us-arml-final-individual-2026"></a>[US-ARML-FINAL-INDIVIDUAL-2026](north-america.tex#L6940) | [全球补充](../additional-2026/README.md) |
-| <a id="us-arml-final-relay-2026"></a>[US-ARML-FINAL-RELAY-2026](north-america.tex#L7022) | [全球补充](../additional-2026/README.md) |
-| <a id="us-arml-final-super-relay-2026"></a>[US-ARML-FINAL-SUPER-RELAY-2026](north-america.tex#L7081) | [全球补充](../additional-2026/README.md) |
-| <a id="us-arml-final-tiebreak-2026"></a>[US-ARML-FINAL-TIEBREAK-2026](north-america.tex#L7169) | [全球补充](../additional-2026/README.md) |
-| <a id="us-csaml-state-individual-2026"></a>[US-CSAML-STATE-INDIVIDUAL-2026](north-america.tex#L7212) | [全球补充](../additional-2026/README.md) |
-| <a id="us-csaml-state-team-2026"></a>[US-CSAML-STATE-TEAM-2026](north-america.tex#L7320) | [全球补充](../additional-2026/README.md) |
-| <a id="us-arml-connecticut-qualification-2026"></a>[US-ARML-CONNECTICUT-QUALIFICATION-2026](north-america.tex#L7387) | [全球补充](../additional-2026/README.md) |
-| <a id="us-unm-pnm-lviii-round2-2026"></a>[US-UNM-PNM-LVIII-ROUND2-2026](north-america.tex#L7547) | [全球补充](../additional-2026/README.md) |
-| <a id="us-nysml-team-2026"></a>[US-NYSML-TEAM-2026](north-america.tex#L7705) | [全球补充](../additional-2026/README.md) |
-| <a id="us-nysml-power-2026"></a>[US-NYSML-POWER-2026](north-america.tex#L7801) | [全球补充](../additional-2026/README.md) |
-| <a id="us-nysml-individual-2026"></a>[US-NYSML-INDIVIDUAL-2026](north-america.tex#L7936) | [全球补充](../additional-2026/README.md) |
-| <a id="us-nysml-relay-2026"></a>[US-NYSML-RELAY-2026](north-america.tex#L8003) | [全球补充](../additional-2026/README.md) |
-| <a id="us-nysml-tiebreak-2026"></a>[US-NYSML-TIEBREAK-2026](north-america.tex#L8059) | [全球补充](../additional-2026/README.md) |
-| <a id="us-mmm-power-2026"></a>[US-MMM-POWER-2026](north-america.tex#L8098) | [全球补充](../additional-2026/README.md) |
-| <a id="us-mmm-team-2026"></a>[US-MMM-TEAM-2026](north-america.tex#L8194) | [全球补充](../additional-2026/README.md) |
-| <a id="us-mmm-individual-2026"></a>[US-MMM-INDIVIDUAL-2026](north-america.tex#L8276) | [全球补充](../additional-2026/README.md) |
-| <a id="us-mmm-wolverine-2026"></a>[US-MMM-WOLVERINE-2026](north-america.tex#L8362) | [全球补充](../additional-2026/README.md) |
-| <a id="us-mmm-tiebreak-2026"></a>[US-MMM-TIEBREAK-2026](north-america.tex#L8519) | [全球补充](../additional-2026/README.md) |
-| <a id="us-unco-34-round1-2025"></a>[US-UNCO-34-ROUND1-2025](north-america.tex#L8559) | [全球补充](../additional-2026/README.md) |
-| <a id="us-unco-34-final-2026"></a>[US-UNCO-34-FINAL-2026](north-america.tex#L8640) | [全球补充](../additional-2026/README.md) |
-| <a id="us-unco-35-round1-2026"></a>[US-UNCO-35-ROUND1-2026](north-america.tex#L8756) | [全球补充](../additional-2026/README.md) |
-| <a id="us-ithaca-math-exploration-team-2026"></a>[US-ITHACA-MATH-EXPLORATION-TEAM-2026](north-america.tex#L8849) | [全球补充](../additional-2026/README.md) |
-| <a id="us-flsam-pumac-tryout-algebra-2026"></a>[US-FLSAM-PUMAC-TRYOUT-ALGEBRA-2026](north-america.tex#L8966) | [全球补充](../additional-2026/README.md) |
-| <a id="us-flsam-pumac-tryout-geometry-2026"></a>[US-FLSAM-PUMAC-TRYOUT-GEOMETRY-2026](north-america.tex#L9000) | [全球补充](../additional-2026/README.md) |
-| <a id="us-flsam-pumac-tryout-combinatorics-2026"></a>[US-FLSAM-PUMAC-TRYOUT-COMBINATORICS-2026](north-america.tex#L9055) | [全球补充](../additional-2026/README.md) |
-| <a id="us-flsam-pumac-tryout-number-theory-2026"></a>[US-FLSAM-PUMAC-TRYOUT-NUMBER-THEORY-2026](north-america.tex#L9114) | [全球补充](../additional-2026/README.md) |
-| <a id="us-flsam-flomo-2026"></a>[US-FLSAM-FLOMO-2026](north-america.tex#L9148) | [全球补充](../additional-2026/README.md) |
-| <a id="us-flsam-arml-tryout-2026"></a>[US-FLSAM-ARML-TRYOUT-2026](north-america.tex#L9300) | [全球补充](../additional-2026/README.md) |
-| <a id="us-iu-indianapolis-individual-2026"></a>[US-IU-INDIANAPOLIS-INDIVIDUAL-2026](north-america.tex#L9356) | [全球补充](../additional-2026/README.md) |
-| <a id="us-iu-indianapolis-team-2026"></a>[US-IU-INDIANAPOLIS-TEAM-2026](north-america.tex#L9411) | [全球补充](../additional-2026/README.md) |
-| <a id="us-flsam-hmmt-tryout-algebra-number-theory-2026"></a>[US-FLSAM-HMMT-TRYOUT-ALGEBRA-NUMBER-THEORY-2026](north-america.tex#L9474) | [全球补充](../additional-2026/README.md) |
-| <a id="us-flsam-hmmt-tryout-geometry-2026"></a>[US-FLSAM-HMMT-TRYOUT-GEOMETRY-2026](north-america.tex#L9520) | [全球补充](../additional-2026/README.md) |
-| <a id="us-flsam-hmmt-tryout-combinatorics-2026"></a>[US-FLSAM-HMMT-TRYOUT-COMBINATORICS-2026](north-america.tex#L9568) | [全球补充](../additional-2026/README.md) |
-| <a id="us-alabama-state-geo-2026"></a>[US-ALABAMA-STATE-GEO-2026](north-america.tex#L9618) | [全球补充](../additional-2026/README.md) |
-| <a id="us-alabama-state-algebra-ii-2026"></a>[US-ALABAMA-STATE-ALGEBRA-II-2026](north-america.tex#L9978) | [全球补充](../additional-2026/README.md) |
-| <a id="us-alabama-state-comp-2026"></a>[US-ALABAMA-STATE-COMP-2026](north-america.tex#L10312) | [全球补充](../additional-2026/README.md) |
-| <a id="us-unm-pnm-lviii-round1-2025"></a>[US-UNM-PNM-LVIII-ROUND1-2025](north-america.tex#L10655) | [全球补充](../additional-2026/README.md) |
-| <a id="us-wsmc-regional-topical-2026"></a>[US-WSMC-REGIONAL-TOPICAL-2026](north-america.tex#L10716) | [全球补充](../additional-2026/README.md) |
-| <a id="us-wsmc-regional-knowdown-2026"></a>[US-WSMC-REGIONAL-KNOWDOWN-2026](north-america.tex#L10874) | [全球补充](../additional-2026/README.md) |
-| <a id="us-wsmc-regional-team-2026"></a>[US-WSMC-REGIONAL-TEAM-2026](north-america.tex#L11020) | [全球补充](../additional-2026/README.md) |
-| <a id="us-wsmc-state-topical-2026"></a>[US-WSMC-STATE-TOPICAL-2026](north-america.tex#L11103) | [全球补充](../additional-2026/README.md) |
-| <a id="us-wsmc-state-knowdown-2026"></a>[US-WSMC-STATE-KNOWDOWN-2026](north-america.tex#L11287) | [全球补充](../additional-2026/README.md) |
-| <a id="us-wsmc-state-team-2026"></a>[US-WSMC-STATE-TEAM-2026](north-america.tex#L11385) | [全球补充](../additional-2026/README.md) |
-| <a id="us-brumo-individual-a-2026"></a>[US-BRUMO-INDIVIDUAL-A-2026](north-america.tex#L11478) | [全球补充](../additional-2026/README.md) |
-| <a id="us-brumo-individual-b-2026"></a>[US-BRUMO-INDIVIDUAL-B-2026](north-america.tex#L11615) | [全球补充](../additional-2026/README.md) |
-| <a id="us-brumo-team-a-2026"></a>[US-BRUMO-TEAM-A-2026](north-america.tex#L11697) | [全球补充](../additional-2026/README.md) |
-| <a id="us-brumo-team-b-2026"></a>[US-BRUMO-TEAM-B-2026](north-america.tex#L11753) | [全球补充](../additional-2026/README.md) |
-| <a id="us-brumo-redpoint-2026"></a>[US-BRUMO-REDPOINT-2026](north-america.tex#L11804) | [全球补充](../additional-2026/README.md) |
-| <a id="us-brumo-guts-2026"></a>[US-BRUMO-GUTS-2026](north-america.tex#L11891) | [全球补充](../additional-2026/README.md) |
-| <a id="us-utah-math-olympiad-2026"></a>[US-UTAH-MATH-OLYMPIAD-2026](north-america.tex#L12073) | [全球补充](../additional-2026/README.md) |
-| <a id="ca-ctmc-individual-2026"></a>[CA-CTMC-INDIVIDUAL-2026](north-america.tex#L12159) | [全球补充](../additional-2026/README.md) |
-| <a id="ca-ctmc-team-2026"></a>[CA-CTMC-TEAM-2026](north-america.tex#L12233) | [全球补充](../additional-2026/README.md) |
-| <a id="ca-ctmc-relay-2026"></a>[CA-CTMC-RELAY-2026](north-america.tex#L12367) | [全球补充](../additional-2026/README.md) |
-| <a id="ca-cemc-fryer-2026"></a>[CA-CEMC-FRYER-2026](north-america.tex#L12449) | [全球补充](../additional-2026/README.md) |
-| <a id="ca-cemc-galois-2026"></a>[CA-CEMC-GALOIS-2026](north-america.tex#L12499) | [全球补充](../additional-2026/README.md) |
-| <a id="ca-cemc-hypatia-2026"></a>[CA-CEMC-HYPATIA-2026](north-america.tex#L12549) | [全球补充](../additional-2026/README.md) |
-| <a id="ca-cemc-euclid-2026"></a>[CA-CEMC-EUCLID-2026](north-america.tex#L12599) | [全球补充](../additional-2026/README.md) |
-| <a id="ca-cemc-fermat-2026"></a>[CA-CEMC-FERMAT-2026](north-america.tex#L12673) | [全球补充](../additional-2026/README.md) |
-| <a id="ca-ahsmc-part1-2025"></a>[CA-AHSMC-PART1-2025](north-america.tex#L12834) | [全球补充](../additional-2026/README.md) |
-| <a id="us-ccamb-div1-individual-2026"></a>[US-CCAMB-DIV1-INDIVIDUAL-2026](north-america.tex#L12932) | [全球补充](../additional-2026/README.md) |
-| <a id="us-ccamb-div1-team-2026"></a>[US-CCAMB-DIV1-TEAM-2026](north-america.tex#L13025) | [全球补充](../additional-2026/README.md) |
-| <a id="us-ccamb-div1-lightning-2026"></a>[US-CCAMB-DIV1-LIGHTNING-2026](north-america.tex#L13098) | [全球补充](../additional-2026/README.md) |
-| <a id="us-ccamb-div1-tiebreak-2026"></a>[US-CCAMB-DIV1-TIEBREAK-2026](north-america.tex#L13245) | [全球补充](../additional-2026/README.md) |
-| <a id="us-ccamb-div2-individual-2026"></a>[US-CCAMB-DIV2-INDIVIDUAL-2026](north-america.tex#L13294) | [全球补充](../additional-2026/README.md) |
-| <a id="us-ccamb-div2-team-2026"></a>[US-CCAMB-DIV2-TEAM-2026](north-america.tex#L13387) | [全球补充](../additional-2026/README.md) |
-| <a id="us-ccamb-div2-lightning-2026"></a>[US-CCAMB-DIV2-LIGHTNING-2026](north-america.tex#L13460) | [全球补充](../additional-2026/README.md) |
-| <a id="us-ccamb-div2-tiebreak-2026"></a>[US-CCAMB-DIV2-TIEBREAK-2026](north-america.tex#L13715) | [全球补充](../additional-2026/README.md) |
-| <a id="us-pmc-v-advanced-individual-2026"></a>[US-PMC-V-ADVANCED-INDIVIDUAL-2026](north-america.tex#L13764) | [全球补充](../additional-2026/README.md) |
-| <a id="us-pmc-v-beginners-individual-2026"></a>[US-PMC-V-BEGINNERS-INDIVIDUAL-2026](north-america.tex#L13856) | [全球补充](../additional-2026/README.md) |
-| <a id="us-pmc-v-beginners-team-2026"></a>[US-PMC-V-BEGINNERS-TEAM-2026](north-america.tex#L13968) | [全球补充](../additional-2026/README.md) |
-| <a id="us-pmc-v-intermediate-individual-2026"></a>[US-PMC-V-INTERMEDIATE-INDIVIDUAL-2026](north-america.tex#L14076) | [全球补充](../additional-2026/README.md) |
-| <a id="us-pmc-v-intermediate-team-2026"></a>[US-PMC-V-INTERMEDIATE-TEAM-2026](north-america.tex#L14215) | [全球补充](../additional-2026/README.md) |
-| <a id="us-pmc-v-advanced-team-2026"></a>[US-PMC-V-ADVANCED-TEAM-2026](north-america.tex#L14325) | [全球补充](../additional-2026/README.md) |
-| <a id="us-uwec-math-meet-event1-2026"></a>[US-UWEC-MATH-MEET-EVENT1-2026](north-america.tex#L14445) | [全球补充](../additional-2026/README.md) |
-| <a id="us-uwec-math-meet-event2-2026"></a>[US-UWEC-MATH-MEET-EVENT2-2026](north-america.tex#L14508) | [全球补充](../additional-2026/README.md) |
-| <a id="us-uwec-math-meet-event3-2026"></a>[US-UWEC-MATH-MEET-EVENT3-2026](north-america.tex#L14565) | [全球补充](../additional-2026/README.md) |
-| <a id="us-uwec-math-meet-event4-2026"></a>[US-UWEC-MATH-MEET-EVENT4-2026](north-america.tex#L14607) | [全球补充](../additional-2026/README.md) |
-| <a id="us-uwec-math-meet-team-2026"></a>[US-UWEC-MATH-MEET-TEAM-2026](north-america.tex#L14643) | [全球补充](../additional-2026/README.md) |
-| <a id="us-amtnj-hs48-2026"></a>[US-AMTNJ-HS48-2026](north-america.tex#L14707) | [全球补充](../additional-2026/README.md) |
-| <a id="us-omega-amm-national-2026"></a>[US-OMEGA-AMM-NATIONAL-2026](north-america.tex#L14772) | [全球补充](../additional-2026/README.md) |
-| <a id="us-uhmc-algebra2-2026"></a>[US-UHMC-ALGEBRA2-2026](north-america.tex#L14829) | [全球补充](../additional-2026/README.md) |
-| <a id="us-uhmc-algebra1-2026"></a>[US-UHMC-ALGEBRA1-2026](north-america.tex#L14921) | [全球补充](../additional-2026/README.md) |
-| <a id="us-uhmc-precalculus-2026"></a>[US-UHMC-PRECALCULUS-2026](north-america.tex#L15089) | [全球补充](../additional-2026/README.md) |
-| <a id="us-uhmc-calculus-2026"></a>[US-UHMC-CALCULUS-2026](north-america.tex#L15226) | [全球补充](../additional-2026/README.md) |
-| <a id="us-uhmc-calculation-2026"></a>[US-UHMC-CALCULATION-2026](north-america.tex#L15343) | [全球补充](../additional-2026/README.md) |
-| <a id="us-uhmc-geometry-2026"></a>[US-UHMC-GEOMETRY-2026](north-america.tex#L15464) | [全球补充](../additional-2026/README.md) |
-| <a id="us-uhmc-statistics-2026"></a>[US-UHMC-STATISTICS-2026](north-america.tex#L15576) | [全球补充](../additional-2026/README.md) |
-| <a id="us-tamu-hsmc-ab-2026"></a>[US-TAMU-HSMC-AB-2026](north-america.tex#L15721) | [全球补充](../additional-2026/README.md) |
-| <a id="us-tamu-hsmc-bc-2026"></a>[US-TAMU-HSMC-BC-2026](north-america.tex#L15777) | [全球补充](../additional-2026/README.md) |
-| <a id="us-tamu-hsmc-cd-2026"></a>[US-TAMU-HSMC-CD-2026](north-america.tex#L15858) | [全球补充](../additional-2026/README.md) |
-| <a id="us-tamu-hsmc-de-2026"></a>[US-TAMU-HSMC-DE-2026](north-america.tex#L15956) | [全球补充](../additional-2026/README.md) |
-| <a id="us-tamu-hsmc-ef-2026"></a>[US-TAMU-HSMC-EF-2026](north-america.tex#L16012) | [全球补充](../additional-2026/README.md) |
-| <a id="us-tamu-hsmc-best-2026"></a>[US-TAMU-HSMC-BEST-2026](north-america.tex#L16068) | [全球补充](../additional-2026/README.md) |
+| <a id="us-hmmt-feb-team-2026"></a>[US-HMMT-FEB-TEAM-2026](north-america.tex#L3412) | [全球补充](../additional-2026/README.md) |
+| <a id="us-hmmt-feb-algnt-2026"></a>[US-HMMT-FEB-ALGNT-2026](north-america.tex#L3524) | [全球补充](../additional-2026/README.md) |
+| <a id="us-hmmt-feb-comb-2026"></a>[US-HMMT-FEB-COMB-2026](north-america.tex#L3609) | [全球补充](../additional-2026/README.md) |
+| <a id="us-hmmt-feb-geo-2026"></a>[US-HMMT-FEB-GEO-2026](north-america.tex#L3707) | [全球补充](../additional-2026/README.md) |
+| <a id="us-usamts-y37-r3-2026"></a>[US-USAMTS-Y37-R3-2026](north-america.tex#L3803) | [全球补充](../additional-2026/README.md) |
+| <a id="us-usamts-y38-r1-2026"></a>[US-USAMTS-Y38-R1-2026](north-america.tex#L3963) | [全球补充](../additional-2026/README.md) |
+| <a id="us-lehigh-hsmc-2026"></a>[US-LEHIGH-HSMC-2026](north-america.tex#L4116) | [全球补充](../additional-2026/README.md) |
+| <a id="us-aime-i-2026"></a>[US-AIME-I-2026](north-america.tex#L4262) | [全球补充](../additional-2026/README.md) |
+| <a id="us-aime-ii-2026"></a>[US-AIME-II-2026](north-america.tex#L4378) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uh-hsmc-calculus-2026"></a>[US-UH-HSMC-CALCULUS-2026](north-america.tex#L4508) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uh-hsmc-algebra1-2026"></a>[US-UH-HSMC-ALGEBRA1-2026](north-america.tex#L4714) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uh-hsmc-algebra2-2026"></a>[US-UH-HSMC-ALGEBRA2-2026](north-america.tex#L4973) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uh-hsmc-calculation-2026"></a>[US-UH-HSMC-CALCULATION-2026](north-america.tex#L5125) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uh-hsmc-precalculus-2026"></a>[US-UH-HSMC-PRECALCULUS-2026](north-america.tex#L5351) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uh-hsmc-statistics-2026"></a>[US-UH-HSMC-STATISTICS-2026](north-america.tex#L5579) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uh-hsmc-geometry-2026"></a>[US-UH-HSMC-GEOMETRY-2026](north-america.tex#L5851) | [全球补充](../additional-2026/README.md) |
+| <a id="us-gatech-hsmd-competitive-2026"></a>[US-GATECH-HSMD-COMPETITIVE-2026](north-america.tex#L6026) | [全球补充](../additional-2026/README.md) |
+| <a id="us-gatech-hsmd-exploratory-2026"></a>[US-GATECH-HSMD-EXPLORATORY-2026](north-america.tex#L6171) | [全球补充](../additional-2026/README.md) |
+| <a id="us-gatech-hsmd-proof-2026"></a>[US-GATECH-HSMD-PROOF-2026](north-america.tex#L6363) | [全球补充](../additional-2026/README.md) |
+| <a id="us-gatech-hsmd-team-2026"></a>[US-GATECH-HSMD-TEAM-2026](north-america.tex#L6434) | [全球补充](../additional-2026/README.md) |
+| <a id="us-arml-power-spring-2026"></a>[US-ARML-POWER-SPRING-2026](north-america.tex#L6546) | [全球补充](../additional-2026/README.md) |
+| <a id="us-arml-chicago-tryout-2026"></a>[US-ARML-CHICAGO-TRYOUT-2026](north-america.tex#L6685) | [全球补充](../additional-2026/README.md) |
+| <a id="us-arml-connecticut-tst1-2026"></a>[US-ARML-CONNECTICUT-TST1-2026](north-america.tex#L6840) | [全球补充](../additional-2026/README.md) |
+| <a id="us-arml-connecticut-tst2-2026"></a>[US-ARML-CONNECTICUT-TST2-2026](north-america.tex#L6912) | [全球补充](../additional-2026/README.md) |
+| <a id="us-arml-final-individual-2026"></a>[US-ARML-FINAL-INDIVIDUAL-2026](north-america.tex#L6983) | [全球补充](../additional-2026/README.md) |
+| <a id="us-arml-final-relay-2026"></a>[US-ARML-FINAL-RELAY-2026](north-america.tex#L7065) | [全球补充](../additional-2026/README.md) |
+| <a id="us-arml-final-super-relay-2026"></a>[US-ARML-FINAL-SUPER-RELAY-2026](north-america.tex#L7124) | [全球补充](../additional-2026/README.md) |
+| <a id="us-arml-final-tiebreak-2026"></a>[US-ARML-FINAL-TIEBREAK-2026](north-america.tex#L7212) | [全球补充](../additional-2026/README.md) |
+| <a id="us-csaml-state-individual-2026"></a>[US-CSAML-STATE-INDIVIDUAL-2026](north-america.tex#L7255) | [全球补充](../additional-2026/README.md) |
+| <a id="us-csaml-state-team-2026"></a>[US-CSAML-STATE-TEAM-2026](north-america.tex#L7363) | [全球补充](../additional-2026/README.md) |
+| <a id="us-arml-connecticut-qualification-2026"></a>[US-ARML-CONNECTICUT-QUALIFICATION-2026](north-america.tex#L7430) | [全球补充](../additional-2026/README.md) |
+| <a id="us-unm-pnm-lviii-round2-2026"></a>[US-UNM-PNM-LVIII-ROUND2-2026](north-america.tex#L7590) | [全球补充](../additional-2026/README.md) |
+| <a id="us-nysml-team-2026"></a>[US-NYSML-TEAM-2026](north-america.tex#L7748) | [全球补充](../additional-2026/README.md) |
+| <a id="us-nysml-power-2026"></a>[US-NYSML-POWER-2026](north-america.tex#L7844) | [全球补充](../additional-2026/README.md) |
+| <a id="us-nysml-individual-2026"></a>[US-NYSML-INDIVIDUAL-2026](north-america.tex#L7979) | [全球补充](../additional-2026/README.md) |
+| <a id="us-nysml-relay-2026"></a>[US-NYSML-RELAY-2026](north-america.tex#L8046) | [全球补充](../additional-2026/README.md) |
+| <a id="us-nysml-tiebreak-2026"></a>[US-NYSML-TIEBREAK-2026](north-america.tex#L8102) | [全球补充](../additional-2026/README.md) |
+| <a id="us-mmm-power-2026"></a>[US-MMM-POWER-2026](north-america.tex#L8141) | [全球补充](../additional-2026/README.md) |
+| <a id="us-mmm-team-2026"></a>[US-MMM-TEAM-2026](north-america.tex#L8237) | [全球补充](../additional-2026/README.md) |
+| <a id="us-mmm-individual-2026"></a>[US-MMM-INDIVIDUAL-2026](north-america.tex#L8319) | [全球补充](../additional-2026/README.md) |
+| <a id="us-mmm-wolverine-2026"></a>[US-MMM-WOLVERINE-2026](north-america.tex#L8405) | [全球补充](../additional-2026/README.md) |
+| <a id="us-mmm-tiebreak-2026"></a>[US-MMM-TIEBREAK-2026](north-america.tex#L8562) | [全球补充](../additional-2026/README.md) |
+| <a id="us-unco-34-round1-2025"></a>[US-UNCO-34-ROUND1-2025](north-america.tex#L8602) | [全球补充](../additional-2026/README.md) |
+| <a id="us-unco-34-final-2026"></a>[US-UNCO-34-FINAL-2026](north-america.tex#L8683) | [全球补充](../additional-2026/README.md) |
+| <a id="us-unco-35-round1-2026"></a>[US-UNCO-35-ROUND1-2026](north-america.tex#L8799) | [全球补充](../additional-2026/README.md) |
+| <a id="us-ithaca-math-exploration-team-2026"></a>[US-ITHACA-MATH-EXPLORATION-TEAM-2026](north-america.tex#L8892) | [全球补充](../additional-2026/README.md) |
+| <a id="us-flsam-pumac-tryout-algebra-2026"></a>[US-FLSAM-PUMAC-TRYOUT-ALGEBRA-2026](north-america.tex#L9009) | [全球补充](../additional-2026/README.md) |
+| <a id="us-flsam-pumac-tryout-geometry-2026"></a>[US-FLSAM-PUMAC-TRYOUT-GEOMETRY-2026](north-america.tex#L9043) | [全球补充](../additional-2026/README.md) |
+| <a id="us-flsam-pumac-tryout-combinatorics-2026"></a>[US-FLSAM-PUMAC-TRYOUT-COMBINATORICS-2026](north-america.tex#L9098) | [全球补充](../additional-2026/README.md) |
+| <a id="us-flsam-pumac-tryout-number-theory-2026"></a>[US-FLSAM-PUMAC-TRYOUT-NUMBER-THEORY-2026](north-america.tex#L9157) | [全球补充](../additional-2026/README.md) |
+| <a id="us-flsam-flomo-2026"></a>[US-FLSAM-FLOMO-2026](north-america.tex#L9191) | [全球补充](../additional-2026/README.md) |
+| <a id="us-flsam-arml-tryout-2026"></a>[US-FLSAM-ARML-TRYOUT-2026](north-america.tex#L9343) | [全球补充](../additional-2026/README.md) |
+| <a id="us-iu-indianapolis-individual-2026"></a>[US-IU-INDIANAPOLIS-INDIVIDUAL-2026](north-america.tex#L9399) | [全球补充](../additional-2026/README.md) |
+| <a id="us-iu-indianapolis-team-2026"></a>[US-IU-INDIANAPOLIS-TEAM-2026](north-america.tex#L9454) | [全球补充](../additional-2026/README.md) |
+| <a id="us-flsam-hmmt-tryout-algebra-number-theory-2026"></a>[US-FLSAM-HMMT-TRYOUT-ALGEBRA-NUMBER-THEORY-2026](north-america.tex#L9517) | [全球补充](../additional-2026/README.md) |
+| <a id="us-flsam-hmmt-tryout-geometry-2026"></a>[US-FLSAM-HMMT-TRYOUT-GEOMETRY-2026](north-america.tex#L9563) | [全球补充](../additional-2026/README.md) |
+| <a id="us-flsam-hmmt-tryout-combinatorics-2026"></a>[US-FLSAM-HMMT-TRYOUT-COMBINATORICS-2026](north-america.tex#L9611) | [全球补充](../additional-2026/README.md) |
+| <a id="us-alabama-state-geo-2026"></a>[US-ALABAMA-STATE-GEO-2026](north-america.tex#L9661) | [全球补充](../additional-2026/README.md) |
+| <a id="us-alabama-state-algebra-ii-2026"></a>[US-ALABAMA-STATE-ALGEBRA-II-2026](north-america.tex#L10021) | [全球补充](../additional-2026/README.md) |
+| <a id="us-alabama-state-comp-2026"></a>[US-ALABAMA-STATE-COMP-2026](north-america.tex#L10355) | [全球补充](../additional-2026/README.md) |
+| <a id="us-unm-pnm-lviii-round1-2025"></a>[US-UNM-PNM-LVIII-ROUND1-2025](north-america.tex#L10698) | [全球补充](../additional-2026/README.md) |
+| <a id="us-wsmc-regional-topical-2026"></a>[US-WSMC-REGIONAL-TOPICAL-2026](north-america.tex#L10759) | [全球补充](../additional-2026/README.md) |
+| <a id="us-wsmc-regional-knowdown-2026"></a>[US-WSMC-REGIONAL-KNOWDOWN-2026](north-america.tex#L10917) | [全球补充](../additional-2026/README.md) |
+| <a id="us-wsmc-regional-team-2026"></a>[US-WSMC-REGIONAL-TEAM-2026](north-america.tex#L11063) | [全球补充](../additional-2026/README.md) |
+| <a id="us-wsmc-state-topical-2026"></a>[US-WSMC-STATE-TOPICAL-2026](north-america.tex#L11146) | [全球补充](../additional-2026/README.md) |
+| <a id="us-wsmc-state-knowdown-2026"></a>[US-WSMC-STATE-KNOWDOWN-2026](north-america.tex#L11330) | [全球补充](../additional-2026/README.md) |
+| <a id="us-wsmc-state-team-2026"></a>[US-WSMC-STATE-TEAM-2026](north-america.tex#L11428) | [全球补充](../additional-2026/README.md) |
+| <a id="us-brumo-individual-a-2026"></a>[US-BRUMO-INDIVIDUAL-A-2026](north-america.tex#L11521) | [全球补充](../additional-2026/README.md) |
+| <a id="us-brumo-individual-b-2026"></a>[US-BRUMO-INDIVIDUAL-B-2026](north-america.tex#L11658) | [全球补充](../additional-2026/README.md) |
+| <a id="us-brumo-team-a-2026"></a>[US-BRUMO-TEAM-A-2026](north-america.tex#L11740) | [全球补充](../additional-2026/README.md) |
+| <a id="us-brumo-team-b-2026"></a>[US-BRUMO-TEAM-B-2026](north-america.tex#L11796) | [全球补充](../additional-2026/README.md) |
+| <a id="us-brumo-redpoint-2026"></a>[US-BRUMO-REDPOINT-2026](north-america.tex#L11847) | [全球补充](../additional-2026/README.md) |
+| <a id="us-brumo-guts-2026"></a>[US-BRUMO-GUTS-2026](north-america.tex#L11934) | [全球补充](../additional-2026/README.md) |
+| <a id="us-utah-math-olympiad-2026"></a>[US-UTAH-MATH-OLYMPIAD-2026](north-america.tex#L12116) | [全球补充](../additional-2026/README.md) |
+| <a id="ca-ctmc-individual-2026"></a>[CA-CTMC-INDIVIDUAL-2026](north-america.tex#L12202) | [全球补充](../additional-2026/README.md) |
+| <a id="ca-ctmc-team-2026"></a>[CA-CTMC-TEAM-2026](north-america.tex#L12276) | [全球补充](../additional-2026/README.md) |
+| <a id="ca-ctmc-relay-2026"></a>[CA-CTMC-RELAY-2026](north-america.tex#L12410) | [全球补充](../additional-2026/README.md) |
+| <a id="ca-cemc-fryer-2026"></a>[CA-CEMC-FRYER-2026](north-america.tex#L12492) | [全球补充](../additional-2026/README.md) |
+| <a id="ca-cemc-galois-2026"></a>[CA-CEMC-GALOIS-2026](north-america.tex#L12542) | [全球补充](../additional-2026/README.md) |
+| <a id="ca-cemc-hypatia-2026"></a>[CA-CEMC-HYPATIA-2026](north-america.tex#L12592) | [全球补充](../additional-2026/README.md) |
+| <a id="ca-cemc-euclid-2026"></a>[CA-CEMC-EUCLID-2026](north-america.tex#L12642) | [全球补充](../additional-2026/README.md) |
+| <a id="ca-cemc-fermat-2026"></a>[CA-CEMC-FERMAT-2026](north-america.tex#L12716) | [全球补充](../additional-2026/README.md) |
+| <a id="ca-ahsmc-part1-2025"></a>[CA-AHSMC-PART1-2025](north-america.tex#L12877) | [全球补充](../additional-2026/README.md) |
+| <a id="us-ccamb-div1-individual-2026"></a>[US-CCAMB-DIV1-INDIVIDUAL-2026](north-america.tex#L12975) | [全球补充](../additional-2026/README.md) |
+| <a id="us-ccamb-div1-team-2026"></a>[US-CCAMB-DIV1-TEAM-2026](north-america.tex#L13068) | [全球补充](../additional-2026/README.md) |
+| <a id="us-ccamb-div1-lightning-2026"></a>[US-CCAMB-DIV1-LIGHTNING-2026](north-america.tex#L13141) | [全球补充](../additional-2026/README.md) |
+| <a id="us-ccamb-div1-tiebreak-2026"></a>[US-CCAMB-DIV1-TIEBREAK-2026](north-america.tex#L13288) | [全球补充](../additional-2026/README.md) |
+| <a id="us-ccamb-div2-individual-2026"></a>[US-CCAMB-DIV2-INDIVIDUAL-2026](north-america.tex#L13337) | [全球补充](../additional-2026/README.md) |
+| <a id="us-ccamb-div2-team-2026"></a>[US-CCAMB-DIV2-TEAM-2026](north-america.tex#L13430) | [全球补充](../additional-2026/README.md) |
+| <a id="us-ccamb-div2-lightning-2026"></a>[US-CCAMB-DIV2-LIGHTNING-2026](north-america.tex#L13503) | [全球补充](../additional-2026/README.md) |
+| <a id="us-ccamb-div2-tiebreak-2026"></a>[US-CCAMB-DIV2-TIEBREAK-2026](north-america.tex#L13758) | [全球补充](../additional-2026/README.md) |
+| <a id="us-pmc-v-advanced-individual-2026"></a>[US-PMC-V-ADVANCED-INDIVIDUAL-2026](north-america.tex#L13807) | [全球补充](../additional-2026/README.md) |
+| <a id="us-pmc-v-beginners-individual-2026"></a>[US-PMC-V-BEGINNERS-INDIVIDUAL-2026](north-america.tex#L13899) | [全球补充](../additional-2026/README.md) |
+| <a id="us-pmc-v-beginners-team-2026"></a>[US-PMC-V-BEGINNERS-TEAM-2026](north-america.tex#L14011) | [全球补充](../additional-2026/README.md) |
+| <a id="us-pmc-v-intermediate-individual-2026"></a>[US-PMC-V-INTERMEDIATE-INDIVIDUAL-2026](north-america.tex#L14119) | [全球补充](../additional-2026/README.md) |
+| <a id="us-pmc-v-intermediate-team-2026"></a>[US-PMC-V-INTERMEDIATE-TEAM-2026](north-america.tex#L14258) | [全球补充](../additional-2026/README.md) |
+| <a id="us-pmc-v-advanced-team-2026"></a>[US-PMC-V-ADVANCED-TEAM-2026](north-america.tex#L14368) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uwec-math-meet-event1-2026"></a>[US-UWEC-MATH-MEET-EVENT1-2026](north-america.tex#L14488) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uwec-math-meet-event2-2026"></a>[US-UWEC-MATH-MEET-EVENT2-2026](north-america.tex#L14551) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uwec-math-meet-event3-2026"></a>[US-UWEC-MATH-MEET-EVENT3-2026](north-america.tex#L14608) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uwec-math-meet-event4-2026"></a>[US-UWEC-MATH-MEET-EVENT4-2026](north-america.tex#L14650) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uwec-math-meet-team-2026"></a>[US-UWEC-MATH-MEET-TEAM-2026](north-america.tex#L14686) | [全球补充](../additional-2026/README.md) |
+| <a id="us-amtnj-hs48-2026"></a>[US-AMTNJ-HS48-2026](north-america.tex#L14750) | [全球补充](../additional-2026/README.md) |
+| <a id="us-omega-amm-national-2026"></a>[US-OMEGA-AMM-NATIONAL-2026](north-america.tex#L14815) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uhmc-algebra2-2026"></a>[US-UHMC-ALGEBRA2-2026](north-america.tex#L14872) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uhmc-algebra1-2026"></a>[US-UHMC-ALGEBRA1-2026](north-america.tex#L14964) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uhmc-precalculus-2026"></a>[US-UHMC-PRECALCULUS-2026](north-america.tex#L15132) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uhmc-calculus-2026"></a>[US-UHMC-CALCULUS-2026](north-america.tex#L15269) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uhmc-calculation-2026"></a>[US-UHMC-CALCULATION-2026](north-america.tex#L15386) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uhmc-geometry-2026"></a>[US-UHMC-GEOMETRY-2026](north-america.tex#L15507) | [全球补充](../additional-2026/README.md) |
+| <a id="us-uhmc-statistics-2026"></a>[US-UHMC-STATISTICS-2026](north-america.tex#L15619) | [全球补充](../additional-2026/README.md) |
+| <a id="us-tamu-hsmc-ab-2026"></a>[US-TAMU-HSMC-AB-2026](north-america.tex#L15764) | [全球补充](../additional-2026/README.md) |
+| <a id="us-tamu-hsmc-bc-2026"></a>[US-TAMU-HSMC-BC-2026](north-america.tex#L15820) | [全球补充](../additional-2026/README.md) |
+| <a id="us-tamu-hsmc-cd-2026"></a>[US-TAMU-HSMC-CD-2026](north-america.tex#L15901) | [全球补充](../additional-2026/README.md) |
+| <a id="us-tamu-hsmc-de-2026"></a>[US-TAMU-HSMC-DE-2026](north-america.tex#L15999) | [全球补充](../additional-2026/README.md) |
+| <a id="us-tamu-hsmc-ef-2026"></a>[US-TAMU-HSMC-EF-2026](north-america.tex#L16055) | [全球补充](../additional-2026/README.md) |
+| <a id="us-tamu-hsmc-best-2026"></a>[US-TAMU-HSMC-BEST-2026](north-america.tex#L16111) | [全球补充](../additional-2026/README.md) |
 
 <a id="northern-europe"></a>
 
@@ -843,6 +844,7 @@
 | <a id="nz-nzamt-senior-2026"></a>[NZ-NZAMT-SENIOR-2026](south-central-asia-oceania.tex#L1370) | [全球补充](../additional-2026/README.md) |
 | <a id="in-bits-aimo-g9-10-2026"></a>[IN-BITS-AIMO-G9-10-2026](south-central-asia-oceania.tex#L1498) | [全球补充](../additional-2026/README.md) |
 | <a id="in-bits-aimo-g11-12-2026"></a>[IN-BITS-AIMO-G11-12-2026](south-central-asia-oceania.tex#L1664) | [全球补充](../additional-2026/README.md) |
+| <a id="in-rmo-2026"></a>[IN-RMO-2026](south-central-asia-oceania.tex#L1887) | [全球补充](../additional-2026/README.md) |
 
 <a id="southeast-europe"></a>
 

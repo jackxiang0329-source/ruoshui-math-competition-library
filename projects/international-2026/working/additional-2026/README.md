@@ -1,6 +1,6 @@
 # 2026 年全球高中数学竞赛补充赛卷
 
-截至 2026 年 11 月 16 日，本目录收录 **672 份赛卷、5,571 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
+截至 2026 年 11 月 16 日，本目录收录 **674 份赛卷、5,579 个题位**。按原卷大题编号统计。多场赛卷按各卷原编号保留题目及小问。
 
 单卷 TeX 已归入[合订卷目录](../collections/README.md)，下方赛卷链接可定位到对应条目。
 
@@ -440,7 +440,7 @@
 | [第 65 届德国数学奥林匹克全国决赛 · 11 年级](../collections/README.md#de-mo65-final-g11-2026) | 2026-06-08、09 | 6 | 旧题位独立归档 | 651141 | [第 1 天 PDF 第 1–2 页](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&format=raw&datei=A65114a.pdf#page=1) · [第 2 天 PDF 第 1–2 页](https://www.mathematik-olympiaden.de/moev/index.php?option=com_download&thema=a&format=raw&datei=A65114b.pdf#page=1) |
 | [加拿大数学奥林匹克](../collections/README.md#ca-cmo-2026) | 2026-03-11 | 5 | 旧稿拆分 | P1、P3 | [第 1 页](https://cms.math.ca/wp-content/uploads/2026/03/CMO2026-problems.pdf#page=1) · [官方题解](https://cms.math.ca/wp-content/uploads/2026/04/CMO2026-solutions.pdf) |
 | [加拿大青少年数学奥林匹克](../collections/README.md#ca-cjmo-2026) | 2026-03-11 | 5 | 旧稿拆分 | J1、J2、J3 | [第 1 页](https://cms.math.ca/wp-content/uploads/2026/03/CJMO2026-problems.pdf#page=1) · [官方题解](https://cms.math.ca/wp-content/uploads/2026/04/CJMO2026-solutions.pdf) |
-| [加拿大开放数学挑战赛（COMC）](../collections/README.md#ca-comc-2026) | 2026-10-29、30 | 12 | 新增 TeX，先前已有官方原卷链接 | A1–A4、B3、C1、C4(a) | [中文第 2–5 页](https://cms.math.ca/wp-content/uploads/2026/11/COMC-2026-Problems-zh.pdf#page=2) · [英文原卷](https://cms.math.ca/wp-content/uploads/2026/11/COMC-2026-Problems-en.pdf) |
+| [加拿大开放数学挑战赛（COMC）](../collections/README.md#ca-comc-2026) | 2026-10-29、30 | 12 | 11 月 14 日录入题面，11 月 16 日补齐解析 | A1–C4 全 12 大题 | [中文第 2–5 页](https://cms.math.ca/wp-content/uploads/2026/11/COMC-2026-Problems-zh.pdf#page=2) · [英文原卷](https://cms.math.ca/wp-content/uploads/2026/11/COMC-2026-Problems-en.pdf) |
 
 ## 2026 年 11 月 14 日续录 · 北马其顿市级赛、地区赛、全国赛与全国奥赛
 
@@ -1255,3 +1255,14 @@ PILAME 当前中文解答覆盖预选 21/24、决赛第一场 4/8、决赛第二
 | 赛卷 | 日期 | 题位 | 底本 |
 |---|---|---:|---|
 | [越南海防市联校高三数学优生选拔调研（第 2 次，2601 卷）](../collections/README.md#vn-haiphong-interschool-kscl2-2601-2026) | 2026-10-16 | 22 | [越南语原卷与随卷答案](https://toanmath.com/toanmath-pdf/de-khao-sat-hsg-toan-12-lan-2-nam-2026-2027-cum-truong-thpt-hai-phong.pdf) |
+
+## 2026 年 11 月 16 日续录 · 印度 RMO、法国科西嘉学区与加拿大 COMC
+
+新增 2 份中文赛卷及 8 道大题的逐题解析，并补齐既有 COMC 卷的 5 道大题及 C4(b)(c)。[逐卷质检](../../qa/batches-2026-11-16.md#batch-2026-11-16-rmo-corse-comc)
+
+| 赛卷 | 日期 | 题位 | 题面来源 |
+|---|---|---:|---|
+| [印度地区数学奥林匹克（RMO）](../collections/README.md#in-rmo-2026) | 2026-11-15 | 6 | [Mathiit 英文整理版](https://www.ioqm.in/wp-content/uploads/2026/11/Mathiit_RMO_2026_Student_Copy_Two_Solutions.pdf) · [HBCSE 官方赛程](https://olympiads.hbcse.tifr.res.in/mathematical-olympiad-2026-2027/) |
+| [法国高中数学奥赛（科西嘉学区卷）](../collections/README.md#fr-onm-corse-2026) | 2026-03-18 | 2 | [科西嘉学区官方法文卷](https://sites.ac-corse.fr/maths/wp-content/uploads/sites/18/2026/03/Olympiades-academiques-de-Mathematiques-2026.pdf) |
+
+[COMC](../collections/README.md#ca-comc-2026) 现已有全卷中文逐题解析，12 个题位沿用旧卷记录。
