@@ -12,7 +12,7 @@
 | [保加利亚](#bulgaria) | 25 |
 | [中欧](#central-europe) | 65 |
 | [克罗地亚](#croatia) | 32 |
-| [东亚与东南亚](#east-southeast-asia) | 69 |
+| [东亚与东南亚](#east-southeast-asia) | 71 |
 | [东欧](#eastern-europe) | 69 |
 | [法国](#france) | 25 |
 | [国际奥赛与跨国赛](#global) | 21 |
@@ -326,6 +326,8 @@
 | <a id="vn-thanhhoa-lamson-giaoluu2-1101-2026"></a>[VN-THANHHOA-LAMSON-GIAOLUU2-1101-2026](east-southeast-asia.tex#L6997) | [全球补充](../additional-2026/README.md) |
 | <a id="vn-langson-tst-r1-2026"></a>[VN-LANGSON-TST-R1-2026](east-southeast-asia.tex#L7242) | [全球补充](../additional-2026/README.md) |
 | <a id="vn-thanhhoa-kscl6-1101-2026"></a>[VN-THANHHOA-KSCL6-1101-2026](east-southeast-asia.tex#L7301) | [全球补充](../additional-2026/README.md) |
+| <a id="vn-angiang-tst-2026"></a>[VN-ANGIANG-TST-2026](east-southeast-asia.tex#L7477) | [全球补充](../additional-2026/README.md) |
+| <a id="vn-thanhhoa-kscl5-1001-2026"></a>[VN-THANHHOA-KSCL5-1001-2026](east-southeast-asia.tex#L7557) | [全球补充](../additional-2026/README.md) |
 
 <a id="eastern-europe"></a>
 
