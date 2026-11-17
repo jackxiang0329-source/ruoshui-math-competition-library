@@ -15,7 +15,7 @@
 | 2001 | 10 | [2001.tex](years/2001.tex) |
 | 2002 | 10 | [2002.tex](years/2002.tex) |
 | 2003 | 10 | [2003.tex](years/2003.tex) |
-| 2004 | 3 | [2004.tex](years/2004.tex)（官网选录，第 1–3 题） |
+| 2004 | 10 | [2004.tex](years/2004.tex) |
 | 2005 | 10 | [2005.tex](years/2005.tex) |
 | 2006 | 10 | [2006.tex](years/2006.tex) |
 | 2007 | 10 | [2007.tex](years/2007.tex) |
@@ -23,7 +23,7 @@
 | 2009 | 10 | [2009.tex](years/2009.tex) |
 | 2010 | 10 | [2010.tex](years/2010.tex) |
 | 2011 | 10 | [2011.tex](years/2011.tex) |
-| 2012 | — | 官网档案未附原卷 |
+| 2012 | — | [旧版官网试卷索引](https://web.archive.org/web/20120426053039/http://www.macalester.edu/academics/mscs/competitions/konhauserproblemfest.html)有条目，附件未找到可访问的副本 |
 | 2013 | 10 | [2013.tex](years/2013.tex) |
 | 2014 | 10 | [2014.tex](years/2014.tex) |
 | 2015 | 10 | [2015.tex](years/2015.tex) |
@@ -49,7 +49,7 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-当前合订版收录 1993–2026 年已核验的 33 章共 323 题。2004 年收录官网选录的第 1–3 题，2012 年仍待补原卷。合订版已用 TeX Live 2025、ElegantBook 4.7 和 XeLaTeX 连续编译两次，生成 106 页 PDF，单页目录含 33 个年度条目。精简安装需补齐模板所用的中文字体、`newtx`、`tex-gyre`、`bbding`、`adforn`、`fixtounicode` 与 `biblatex` 等依赖。
+当前合订版收录 1993–2026 年已核验的 33 章共 330 题。2004 年 10 题已按学院留存的完整试卷收录，其中第 10 题末段取自原 PDF 的文字层。2012 年仍待补原卷。合订版已用 TeX Live 2025、ElegantBook 4.7 和 XeLaTeX 连续编译两次，生成 108 页 PDF，单页目录含 33 个年度条目。精简安装需补齐模板所用的中文字体、`newtx`、`tex-gyre`、`bbding`、`adforn`、`fixtounicode` 与 `biblatex` 等依赖。
 
 [麦卡莱斯特学院历年试题档案](https://www.macalester.edu/mscs/studentopportunities/competitions/konhauserproblemfest/)。
 各章开头另有对应原卷链接。
