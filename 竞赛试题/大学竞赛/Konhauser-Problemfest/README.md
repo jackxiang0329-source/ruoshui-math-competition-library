@@ -24,5 +24,7 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
+1993–2001 年合订版已用 TeX Live 2025、ElegantBook 4.7 和 XeLaTeX 连续编译两次，生成 31 页 PDF 和 9 个年度目录条目。精简安装需补齐模板所用的中文字体、`newtx`、`tex-gyre`、`bbding`、`adforn`、`fixtounicode` 与 `biblatex` 等依赖。
+
 [麦卡莱斯特学院历年试题档案](https://www.macalester.edu/mscs/studentopportunities/competitions/konhauserproblemfest/)。
 各章开头另有对应原卷链接。
