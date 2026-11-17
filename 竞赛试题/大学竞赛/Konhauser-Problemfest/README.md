@@ -32,6 +32,12 @@
 | 2018 | 10 | [2018.tex](years/2018.tex) |
 | 2019 | 10 | [2019.tex](years/2019.tex) |
 | 2020 | 10 | [2020.tex](years/2020.tex) |
+| 2021 | 10 | [2021.tex](years/2021.tex) |
+| 2022 | 10 | [2022.tex](years/2022.tex) |
+| 2023 | 10 | [2023.tex](years/2023.tex) |
+| 2024 | 10 | [2024.tex](years/2024.tex) |
+| 2025 | 10 | [2025.tex](years/2025.tex) |
+| 2026 | 10 | [2026.tex](years/2026.tex) |
 
 ## 编译
 
@@ -43,7 +49,7 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-当前合订版收录 1993–2020 年已核验的 27 章共 263 题。2004 年收录官网选录的第 1–3 题，2012 年仍待补原卷。合订版已用 TeX Live 2025、ElegantBook 4.7 和 XeLaTeX 连续编译两次，生成 88 页 PDF 和 27 个年度目录条目。精简安装需补齐模板所用的中文字体、`newtx`、`tex-gyre`、`bbding`、`adforn`、`fixtounicode` 与 `biblatex` 等依赖。
+当前合订版收录 1993–2026 年已核验的 33 章共 323 题。2004 年收录官网选录的第 1–3 题，2012 年仍待补原卷。合订版已用 TeX Live 2025、ElegantBook 4.7 和 XeLaTeX 连续编译两次，生成 106 页 PDF，单页目录含 33 个年度条目。精简安装需补齐模板所用的中文字体、`newtx`、`tex-gyre`、`bbding`、`adforn`、`fixtounicode` 与 `biblatex` 等依赖。
 
 [麦卡莱斯特学院历年试题档案](https://www.macalester.edu/mscs/studentopportunities/competitions/konhauserproblemfest/)。
 各章开头另有对应原卷链接。
