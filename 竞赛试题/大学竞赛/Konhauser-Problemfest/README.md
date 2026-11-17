@@ -49,7 +49,7 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-当前合订版收录 1993–2026 年的 34 章共 340 题。已对照原卷完成 1993–2011 年 190 题的逐题复核，核对题设、证明和计算。2004 年 10 题已按学院留存的完整试卷收录，其中第 10 题末段取自原 PDF 的文字层。2012 年依据麦卡莱斯特学院公开文件目录中找到的原卷及参考解答收录。合订版已用 TeX Live 2025、ElegantBook 4.7 和 XeLaTeX 连续编译两次，生成 112 页 PDF，单页目录含 34 个年度条目。精简安装需补齐模板所用的中文字体、`newtx`、`tex-gyre`、`bbding`、`adforn`、`fixtounicode` 与 `biblatex` 等依赖。
+当前合订版收录 1993–2026 年的 34 章共 340 题。已对照历年原卷完成全部 340 题的逐题复核，核对题设、证明、边界情形和计算。2004 年 10 题已按学院留存的完整试卷收录，其中第 10 题末段取自原 PDF 的文字层。2012 年依据麦卡莱斯特学院公开文件目录中找到的原卷及参考解答收录。合订版已用 TeX Live 2025、ElegantBook 4.7 和 XeLaTeX 连续编译两次，生成 112 页 PDF，单页目录含 34 个年度条目。精简安装需补齐模板所用的中文字体、`newtx`、`tex-gyre`、`bbding`、`adforn`、`fixtounicode` 与 `biblatex` 等依赖。
 
 [麦卡莱斯特学院历年试题档案](https://www.macalester.edu/mscs/studentopportunities/competitions/konhauserproblemfest/)。
 各章开头另有对应原卷链接。
