@@ -49,7 +49,7 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-当前合订版收录 1993–2026 年的 34 章共 340 题。已对照历年原卷完成全部 340 题的逐题复核，核对题设、证明、边界情形和计算。 后续复核新增 2001 年第 10 题的区块递推、2002 年第 9 题的列频计数和 2004 年第 8 题的容斥证明，并补充了部分题目的构造、模型条件与极限分类。2004 年 10 题已按学院留存的完整试卷收录，其中第 10 题末段取自原 PDF 的文字层。2012 年依据麦卡莱斯特学院公开文件目录中找到的原卷及参考解答收录。合订版已用 TeX Live 2025、ElegantBook 4.7 和 XeLaTeX 连续编译两次，生成 112 页 PDF，单页目录含 34 个年度条目。精简安装需补齐模板所用的中文字体、`newtx`、`tex-gyre`、`bbding`、`adforn`、`fixtounicode` 与 `biblatex` 等依赖。
+当前合订版收录 1993–2026 年的 34 章共 340 题。已对照历年原卷完成全部 340 题的逐题复核，核对题设、证明、边界情形和计算。后续复核补充了部分题目的构造、模型条件和极限分类，也给出了 2008 年第 9 题的全部解、2010 年第 7 题的最大公因数分类和 2023 年第 9 题的完整概率分布。2004 年 10 题已按学院留存的完整试卷收录，其中第 10 题末段取自原 PDF 的文字层。2012 年依据麦卡莱斯特学院公开文件目录中找到的原卷及参考解答收录。合订版已用 TeX Live 2025、ElegantBook 4.7 和 XeLaTeX 连续编译两次，生成 114 页 PDF，单页目录含 34 个年度条目。精简安装需补齐模板所用的中文字体、`newtx`、`tex-gyre`、`bbding`、`adforn`、`fixtounicode` 与 `biblatex` 等依赖。
 
 [麦卡莱斯特学院历年试题档案](https://www.macalester.edu/mscs/studentopportunities/competitions/konhauserproblemfest/)。
 各章开头另有对应原卷链接。
