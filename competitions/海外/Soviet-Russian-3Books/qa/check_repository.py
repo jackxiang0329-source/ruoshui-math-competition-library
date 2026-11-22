@@ -265,9 +265,50 @@ def main():
                 errors.append("continuation10 new solution total mismatch")
             if cont10.get("new_source_question_records") != 0:
                 errors.append("continuation10 cannot claim unseen new source entries")
-        if (legacy + actually_added + added8 + added9 + added10
+        added11 = 0
+        cont11 = progress.get("continuation_round_11", {})
+        if cont11:
+            for book, key in book_ids.items():
+                folder = ROOT / book
+                newfile = folder / "solutions/continuation11-backfill.tex"
+                if not newfile.is_file():
+                    errors.append(f"missing continuation11 file: {newfile}")
+                    continue
+                new_ids = SOLUTION.findall(check_tex(newfile, errors))
+                if len(new_ids) != len(set(new_ids)):
+                    errors.append(f"duplicate continuation11 IDs: {book}")
+                if len(new_ids) != cont11.get("per_book", {}).get(key):
+                    errors.append(f"continuation11 per-book count mismatch: {book}")
+                source_count = {}
+                for sf in (folder / "chapters").glob("*.tex"):
+                    for identifier in QUESTION.findall(source(sf)):
+                        source_count[identifier] = source_count.get(identifier, 0) + 1
+                prior_ids = set()
+                for older in (folder / "solutions").glob("*.tex"):
+                    if older != newfile:
+                        prior_ids.update(SOLUTION.findall(source(older)))
+                for identifier in new_ids:
+                    if source_count.get(identifier, 0) != 1:
+                        errors.append(
+                            f"continuation11 source ID missing or nonunique: {book}/{identifier}")
+                    if identifier in prior_ids:
+                        errors.append(
+                            f"continuation11 duplicate of older proof: {book}/{identifier}")
+                entry = source(folder / "main.tex")
+                ref = "solutions/continuation11-backfill.tex"
+                if f"\\input{{{ref}}}" not in entry:
+                    errors.append(f"continuation11 missing main input: {book}")
+                elif book == BOOKS[2] and entry.index(
+                        f"\\input{{{ref}}}") > entry.index("\\appendix"):
+                    errors.append("continuation11 Russian core entered after appendix")
+                added11 += len(new_ids)
+            if added11 != cont11.get("new_independent_solutions_or_refutations"):
+                errors.append("continuation11 overall count mismatch")
+            if cont11.get("new_source_question_records") != 0:
+                errors.append("continuation11 must not claim unseen PDF source questions")
+        if (legacy + actually_added + added8 + added9 + added10 + added11
                 != progress["total_solution_or_refutation_count"]):
-            errors.append("historic batches + continuation07/08/09/10 totals mismatch")
+            errors.append("historic batches + continuation07 through 11 totals mismatch")
         if progress.get("total_including_independent_appendix", {}).get(
                 "independent_solutions") != (
                 progress["total_solution_or_refutation_count"] + len(s_ids)):
