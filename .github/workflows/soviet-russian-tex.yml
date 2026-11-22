@@ -1,0 +1,71 @@
+name: Soviet-Russian three-volume XeLaTeX QA
+
+on:
+  pull_request:
+    paths:
+      - 'competitions/海外/Soviet-Russian-3Books/**'
+      - '.github/workflows/soviet-russian-tex.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    name: Static source linkage audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify all three books and appendices
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 'competitions/海外/Soviet-Russian-3Books/qa/check_repository.py' 2>&1 | tee static-qa-diagnostics.txt
+      - name: Archive static diagnostics even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Soviet-Russian-static-qa-diagnostics
+          path: static-qa-diagnostics.txt
+          if-no-files-found: warn
+          retention-days: 7
+
+  xelatex:
+    name: Compile all three ElegantBook main.tex files
+    needs: static
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XeLaTeX, CTeX and fonts
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            latexmk texlive-xetex texlive-lang-chinese \
+            texlive-latex-extra texlive-fonts-recommended fonts-noto-cjk
+      - name: Build all three TeX volumes
+        shell: bash
+        run: |
+          set -euo pipefail
+          base='competitions/海外/Soviet-Russian-3Books'
+          for vol in 'USSR-I-上编' 'USSR-II-下编' 'Russia-546-早期俄罗斯'; do
+            echo "Compiling $vol"
+            (
+              cd "$base/$vol"
+              mkdir -p build
+              latexmk -xelatex -interaction=nonstopmode -halt-on-error \
+                -file-line-error -outdir=build main.tex
+            )
+          done
+      - name: Archive built PDFs and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Soviet-Russian-sixth-round-TeX
+          path: |
+            competitions/海外/Soviet-Russian-3Books/**/build/*.pdf
+            competitions/海外/Soviet-Russian-3Books/**/build/*.log
+            competitions/海外/Soviet-Russian-3Books/**/build/*.fls
+          if-no-files-found: warn
+          retention-days: 7

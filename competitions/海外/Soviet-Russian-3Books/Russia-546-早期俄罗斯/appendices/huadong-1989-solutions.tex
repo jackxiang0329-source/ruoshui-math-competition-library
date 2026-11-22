@@ -1,0 +1,142 @@
+\chapter{附录：华东工学院八九级竞赛独立解析}
+
+\appsolproblem{ECI89-01}{几何平均极限与积分对数}
+令 \(g(x)=bx+a(1-x)\in[a,b]\)。
+因为 \(\ln g(x)\) 有界，
+\[
+ \int_0^1g(x)^t\,\mathrm dx
+ =\int_0^1e^{t\ln g(x)}\,\mathrm dx
+ =1+t\int_0^1\ln g(x)\,\mathrm dx+O(t^2).
+\]
+故所求为
+\[
+ \exp\left(\int_0^1\ln(a+(b-a)x)\,\mathrm dx\right)
+ =\exp\left(
+ \frac{b\ln b-a\ln a}{b-a}-1\right).
+\]
+即
+\[
+ \boxed{e^{-1}\left(\frac{b^b}{a^a}\right)^{1/(b-a)}}.
+\]
+
+\appsolproblem{ECI89-02}{完整实轴上的根数与印刷答案疑点}
+若 \(a\le0\)，右侧 \(ax^2\le0\)
+而 \(e^x>0\)，所以无实根。
+若 \(a>0\)，\(x=0\) 不可能为根。
+令 \(H(x)=e^x/x^2\)（\(x\ne0\)），
+\[
+ H'(x)=H(x)\left(1-\frac2x\right).
+\]
+在负半轴，\(H\) 严格递增，
+从 \(0\) 增至 \(+\infty\)，
+所以对每个 \(a>0\) 恰有一个负实根。
+在正半轴，\(H\) 于 \(x=2\) 取最小值 \(e^2/4\)，
+两侧分别严格下降、上升，
+所以非负半轴的正实根数依次为0、1、2。
+因此整个实轴上不同实根个数为
+\[
+ \boxed{
+ \begin{cases}
+ 0,&a\le0,\\
+ 1,&0<a<e^2/4,\\
+ 2,&a=e^2/4,\\
+ 3,&a>e^2/4.
+ \end{cases}}
+\]
+\qcflag{扫描PDF193提示对 \(a>0\) 给出的计数
+似乎忽略了必然存在的一个负根；
+此处明确给出严格理由，而不是照抄疑似错误的提示。}
+
+\appsolproblem{ECI89-03}{交错有理级数的积分和}
+在 \(0\le x<1\)，
+\[
+ \frac1{1+x^3}=\sum_{n=0}^\infty(-1)^nx^{3n}.
+\]
+先在 \([0,r]\)（\(r<1\)）一致积分，
+随后由交错级数积分判别或Abel定理取 \(r\uparrow1\)，
+得到
+\[
+ \sum_{n=0}^\infty\frac{(-1)^n}{3n+1}
+ =\int_0^1\frac{\mathrm dx}{1+x^3}.
+\]
+部分分式分解并积分可得
+\[
+ \boxed{\frac13\ln2+\frac{\pi}{3\sqrt3}}.
+\]
+
+\appsolproblem{ECI89-04}{中点积分误差的严格上界}
+在每个 \(x\in[0,1]\)，
+Taylor公式给出
+\[
+ f(x)=f(1/2)+f'(1/2)(x-1/2)
+ +\frac12 f''(\xi_x)(x-1/2)^2.
+\]
+积分后一次项抵消，由 \(|f''|\le1\)
+得到
+\[
+ \left|\int_0^1f(x)\,\mathrm dx-f(1/2)\right|
+ \le\frac12\int_0^1(x-\tfrac12)^2\,\mathrm dx
+ =\boxed{\frac1{24}<0.05}.
+\]
+
+\appsolproblem{ECI89-05}{原点差商控制三角多项式导数}
+因 \(f(0)=0\)，且
+\(|f(x)|\le|\sin x|\)，
+对任意 \(x\ne0\) 有
+\[
+ \left|\frac{f(x)-f(0)}x\right|
+ \le\left|\frac{\sin x}x\right|.
+\]
+令 \(x\to0\)，得到 \(|f'(0)|\le1\)。
+而直接求导
+\(f'(0)=\sum_{k=1}^n k a_k\)，
+结论成立。
+
+\appsolproblem{ECI89-06}{倒数代换的对称性}
+设 \(p=\sqrt2>0\)，令
+\[
+ I=\int_0^\infty\frac{\mathrm dx}{(1+x^2)(1+x^p)}.
+\]
+首先分别在 \((0,1)\)、\((1,\infty)\) 积分。
+在第二段作代换 \(x=1/t\)，则
+\[
+ \int_1^\infty\frac{\mathrm dx}{(1+x^2)(1+x^p)}
+ =\int_0^1\frac{t^p\,\mathrm dt}{(1+t^2)(1+t^p)}.
+\]
+加上第一段积分，得到
+\[
+ I=\int_0^1\frac{1+t^p}{(1+t^2)(1+t^p)}\,\mathrm dt
+ =\int_0^1\frac{\mathrm dt}{1+t^2}
+ =\boxed{\frac\pi4}.
+\]
+这与原书答案PDF194完全一致。
+
+\appsolproblem{ECI89-07}{法线斜率与Lagrange插值最高次项}
+记
+\(f(x)=c\prod_{j=1}^n(x-x_j)\)，\(c\ne0\)。
+每个零点是单根，所以 \(f'(x_i)\ne0\)，
+法线斜率为
+\[
+ m_i=-\frac1{f'(x_i)}.
+\]
+对常值多项式1应用Lagrange插值公式：
+\[
+ 1=\sum_{i=1}^n
+ \frac{f(x)}{(x-x_i)f'(x_i)}.
+\]
+因为 \(n\ge2\)，右侧每项是
+\(n-1\) 次多项式，而左侧次数0；
+比较 \(x^{n-1}\) 系数得到
+\(0=\sum_i c/f'(x_i)\)。
+因 \(c\ne0\)，有 \(\sum_i1/f'(x_i)=0\)，
+于是 \(\boxed{\sum_i m_i=0}\)。
+
+\appsolproblem{ECI89-08}{二阶线性齐次ODE的解唯一性}
+候选函数 \(y=x^2\sin x\)
+在0点满足 \(y(0)=0\) 与 \(y'(0)=0\)，
+但它并不是零函数。
+由于 \(a,b\) 在 \([-1,1]\) 连续，
+线性齐次二阶常微分方程
+对初值 \(y(0)=y'(0)=0\) 具有唯一解，
+即 \(y\equiv0\)。
+故该候选函数不可能满足题设微分方程。
