@@ -1,0 +1,328 @@
+\chapter{2012 年解答}
+
+第 73 届普特南数学竞赛于 2012 年 12 月 1 日（星期六）举行。
+
+\section*{A--1}\label{sol:2012A1}\qquad{\small（见试题第 \pageref{prob:2012A1} 页）}
+不失一般性设 $d_{1}\le d_{2}\le\cdots\le d_{12}$。若对某个 $i\le10$ 有 $d_{i+2}^{2}<d_{i}^{2}+d_{i+1}^{2}$，则 $d_{i},d_{i+1},d_{i+2}$ 是某锐角三角形的边长，因为此时 $d_{i}^{2}<d_{i+1}^{2}+d_{i+2}^{2}$ 且 $d_{i+1}^{2}<d_{i}^{2}+d_{i+2}^{2}$ 也成立。故可假设对所有 $i$ 有 $d_{i+2}^{2}\ge d_{i}^{2}+d_{i+1}^{2}$。但由归纳法，对所有 $i$ 有 $d_{i}^{2}\ge F_{i}d_{1}^{2}$，其中 $F_{i}$ 是第 $i$ 个斐波那契数（$F_{1}=F_{2}=1$）：$i=1$ 显然，$i=2$ 由 $d_{2}\ge d_{1}$ 得出，归纳步由所假设的不等式得出。令 $i=12$ 得 $d_{12}^{2}\ge144d_{1}^{2}$，与 $d_{1}>1$ 和 $d_{12}<12$ 矛盾。
+
+\noindent\textbf{注：}一个实质等价的题目出现在 2012 年美国数学奥林匹克与美国少年数学奥林匹克上。
+
+\section*{A--2}\label{sol:2012A2}\qquad{\small（见试题第 \pageref{prob:2012A2} 页）}
+写 $d$ 表示 $a*c=b*c\in S$。对某个 $e\in S$，$d*e=a$，故对 $f=c*e$，有 $a*f=a*c*e=d*e=a$ 且 $b*f=b*c*e=d*e=a$。设 $g\in S$ 满足 $g*a=b$；则 $b=g*a=g*(a*f)=(g*a)*f=b*f=a$，正是所求。
+
+\noindent\textbf{注：}稍加工作可证 $S$ 关于运算 $*$ 构成阿贝尔群。
+
+\section*{A--3}\label{sol:2012A3}\qquad{\small（见试题第 \pageref{prob:2012A3} 页）}
+我们将证明对所有 $x\in[-1,1]$ 有 $f(x)=\sqrt{1-x^{2}}$。定义 $g:(-1,1)\to\mathbb{R}$ 为 $g(x)=f(x)/\sqrt{1-x^{2}}$。把 $f(x)=g(x)\sqrt{1-x^{2}}$ 代入方程 (i) 并化简得
+\begin{equation}\label{eq:g}
+g(x)=g\left(\frac{x^{2}}{2-x^{2}}\right)
+\end{equation}
+对所有 $x\in(-1,1)$ 成立。现固定 $x\in(-1,1)$，定义序列 $\{a_{n}\}_{n=1}^{\infty}$：$a_{1}=x$，$a_{n+1}=\frac{a_{n}^{2}}{2-a_{n}^{2}}$。则 $a_{n}\in(-1,1)$，从而对所有 $n$ 有 $|a_{n+1}|\le|a_{n}|^{2}$。故 $\{|a_{n}|\}$ 是递减序列且对所有 $n$ 有 $|a_{n}|\le|x|^{n}$，于是 $\lim_{n\to\infty}a_{n}=0$。由于由 \eqref{eq:g} 对所有 $n$ 有 $g(a_{n})=g(x)$，且 $g$ 在 $0$ 处连续，得出 $g(x)=g(0)=f(0)=1$。这对所有 $x\in(-1,1)$ 成立，从而由连续性对 $x=\pm1$ 也成立。结果由此得出。
+
+\noindent\textbf{注：}如 Noam Elkies 所指出的，条件 (iii) 不必要。但可用它通过反向运行递推得到略有不同的解。
+
+\section*{A--4}\label{sol:2012A4}\qquad{\small（见试题第 \pageref{prob:2012A4} 页）}
+从一个容易的引理开始。
+
+\begin{lemma*}
+设 $S$ 是有限整数集，具有如下性质：对所有满足 $a\le b\le c$ 的 $a,b,c\in S$，也有 $a+c-b\in S$。则 $S$ 是等差数列。
+\end{lemma*}
+\begin{proof}
+可假设 $\#S\ge3$，否则 $S$ 平凡地是等差数列。设 $a_{1},a_{2}$ 分别是 $S$ 的最小与次小元素，令 $d=a_{2}-a_{1}$。设 $m$ 是使 $a_{1}+md\notin S$ 的最小正整数。假设存在整数 $n\in S$ 但 $n\notin\{a_{1},a_{1}+d,\dots,a_{1}+(m-1)d\}$，选最小的这样的 $n$。把假设用于 $(a,b,c)=(a_{1},a_{2},n)$，可见 $n-d$ 也具有该性质，矛盾。
+\end{proof}
+
+现在回到原题。必要时用 $B,q,r$ 除以 $\gcd(q,r)$，可化归到 $\gcd(q,r)=1$。可假设 $\#S\ge3$，否则 $S$ 平凡地是等差数列。设 $a_{1},a_{2},a_{3}$ 是 $S$ 的三个不同元素，标号使 $a_{1}<a_{2}<a_{3}$，写 $ra_{i}=b_{i}+m_{i}q$（$b_{i},m_{i}\in\mathbb{Z}$，$b_{i}\in B$）。注意 $b_{1},b_{2},b_{3}$ 也必互异，故差 $b_{2}-b_{1},b_{3}-b_{1},b_{3}-b_{2}$ 都非零；故其中有两个同号。若 $b_{i}-b_{j}$ 与 $b_{k}-b_{l}$ 同号，则必须有
+\[
+(a_{i}-a_{j})(b_{k}-b_{l})=(b_{i}-b_{j})(a_{k}-a_{l})
+\]
+因为两边同号、绝对值小于 $q$、且模 $q$ 同余。换言之，$\mathbb{R}^{2}$ 中的点 $(a_{1},b_{1}),(a_{2},b_{2}),(a_{3},b_{3})$ 共线。由此推出 $a_{4}=a_{1}+a_{3}-a_{2}$ 也属于 $S$（取 $b_{4}=b_{1}+b_{3}-b_{2}$），故 $S$ 满足引理的条件。因此它是等差数列。
+
+\noindent\textbf{重述：}此论证也可用叉积几何地解释（Noam Elkies 建议），或直接用同余解释（Karl Mahlburg 建议）。
+
+\noindent\textbf{注：}题目表述有些混乱：说``$S$ 是 $A$ 与一个等差数列的交''与说``$S$ 是空集或等差数列''是一回事，除非隐含等差数列必为无穷。但在那种解释下，题目变成假的；例如对
+\[
+q=5,\ r=1,\ A=[1,3],\ B=[0,2],
+\]
+有
+\[
+T=\{\cdots,0,1,2,5,6,7,\dots\},\quad S=\{1,2\}.
+\]
+
+\section*{A--5}\label{sol:2012A5}\qquad{\small（见试题第 \pageref{prob:2012A5} 页）}
+具有指定性质的 $(p,n)$ 是 $n=1$ 的那些对，连同单对 $(2,2)$。先验证这些确实有效。对 $n=1$，显然取 $v=(1)$、$M=(0)$ 具有所需效果。对 $(p,n)=(2,2)$，取 $v=\begin{pmatrix}0&1\end{pmatrix}$，$M=\begin{pmatrix}1&1\\0&1\end{pmatrix}$，然后观察
+\[
+G^{(k)}(0)=\begin{pmatrix}0\\0\end{pmatrix},\begin{pmatrix}0\\1\end{pmatrix},\begin{pmatrix}1\\0\end{pmatrix},\begin{pmatrix}1\\1\end{pmatrix}\quad(k=0,1,2,3).
+\]
+
+其次验证没有其他对有效，记住所需条件意味着 $G$ 在 $\mathbb{F}_{p}^{n}$ 上作为循环置换作用。反设 $(p,n)$ 具有所需性质但不在我们的列表中。特别地，$n\ge2$。
+
+设 $I$ 是 $\mathbb{F}_{p}$ 上的 $n\times n$ 单位矩阵。把 $\mathbb{F}_{p}^{n}$ 分解为两个子空间 $V,W$ 的直和，使 $M-I$ 在 $V$ 上幂零、在 $W$ 上可逆。假设 $W\ne0$。把 $v$ 分成 $v_{1}+v_{2}$（$v_{1}\in V$，$v_{2}\in W$）。由于 $M-I$ 在 $W$ 上可逆，存在唯一的 $w\in W$ 使 $(M-I)w=-v_{2}$。则对所有非负整数 $k$ 有 $G^{(k)}(w)-w\in V$。设 $k$ 是使 $G^{(k)}(w)=w$ 的最小正整数；则 $k$ 至多为 $V$ 的基数，后者因 $W\ne0$ 而严格小于 $p^{n}$。这给出矛盾，从而迫使 $W=0$。
+
+换言之，矩阵 $N=M-I$ 幂零；故 $N^{n}=0$。对任何正整数 $k$，
+\begin{align*}
+G^{(k)}(0)&=v+Mv+\cdots+M^{k-1}v\\
+&=\sum_{j=0}^{k-1}\sum_{i=0}^{n-1}\binom{j}{i}N^{i}v\\
+&=\sum_{i=0}^{n-1}\binom{k}{i+1}N^{i}v.
+\end{align*}
+若 $n\ge2$ 且 $(p,n)\ne(2,2)$，则 $p^{n-1}>n$，故对 $k=p^{n-1}$ 有 $G^{k}(0)=0$（因为所有二项式系数都被 $p$ 整除）。此矛盾完成证明。
+
+\section*{A--6}\label{sol:2012A6}\qquad{\small（见试题第 \pageref{prob:2012A6} 页）}
+\noindent\textbf{解法一：}是的，$f(x,y)$ 必恒为零。我们用一系列引理进行。
+
+\begin{lemma}
+设 $R$ 是面积 $1$ 的矩形区域，角 $A,B,C,D$ 按逆时针标号。则 $f(A)+f(C)=f(B)+f(D)$。
+\end{lemma}
+\begin{proof}
+可选坐标使对某个 $c>0$，
+\[
+A=(0,0),\ B=(c,0),\ C=(c,1/c),\ D=(0,1/c).
+\]
+定义函数
+\begin{align*}
+g(x,y)&=\int_{x}^{x+c}f(t,y)\,dt,\\
+h(x,y)&=\int_{0}^{y}g(x,u)\,du.
+\end{align*}
+对任意 $x,y\in\mathbb{R}$，
+\[
+h(x,y+1/c)-h(x,y)=\int_{x}^{x+c}\int_{y}^{y+1/c}f(t,u)\,dt\,du=0
+\]
+由假设，故 $h(x,y+1/c)=h(x,y)$。由微积分基本定理，可对此恒等式两边对 $y$ 求导推出 $g(x,y+1/c)=g(x,y)$。再对此新恒等式对 $x$ 求导即得所求等式。
+\end{proof}
+
+\begin{lemma}
+设 $C$ 是直径 $d\ge\sqrt2$ 的圆，$AB$ 与 $A'B'$ 是 $C$ 的两个直径。则 $f(A)+f(B)=f(A')+f(B')$。
+\end{lemma}
+\begin{proof}
+由连续性，只需验证 $\alpha=\arcsin\frac{2}{d^{2}}$ 是 $2\pi$ 的无理倍数的情形。设 $\beta$ 是从 $A$ 到 $A'$ 的逆时针弧的弧度测度。由引理 1，$\beta=\alpha$ 时断言成立。由归纳，对任何正整数 $n$，当 $\beta\equiv n\alpha\pmod{2\pi}$ 时断言也成立。由于 $\alpha$ 是 $2\pi$ 的无理倍数，$\alpha$ 的正倍数铺满模 $2\pi$ 的实数的一个稠密子集，故由连续性对所有 $\beta$ 断言成立。
+\end{proof}
+
+\begin{lemma}
+设 $R$ 是任意（正）面积的矩形区域，角 $A,B,C,D$ 按逆时针标号。则 $f(A)+f(C)=f(B)+f(D)$。
+\end{lemma}
+\begin{proof}
+设 $EF$ 是使 $AEFD$ 与 $BEFC$ 都是对角线长度至少为 $\sqrt2$ 的矩形的线段。由引理 2，
+\begin{align*}
+f(A)+f(F)&=f(D)+f(E),\\
+f(C)+f(E)&=f(B)+f(F),
+\end{align*}
+给出所求。
+\end{proof}
+
+\begin{lemma}
+$f$ 在任意直线上的限制是常数。
+\end{lemma}
+\begin{proof}
+可选坐标使所考虑的直线是 $x$ 轴。定义函数 $g(y)$ 为
+\[
+g(y)=f(0,y)-f(0,0).
+\]
+由引理 3，对所有 $x\in\mathbb{R}$，
+\[
+f(x,y)=f(x,0)+g(y).
+\]
+对任意 $c>0$，由原假设
+\begin{align*}
+0&=\int_{x}^{x+c}\int_{y}^{y+1/c}f(u,v)\,du\,dv\\
+&=\int_{x}^{x+c}\int_{y}^{y+1/c}(f(u,0)+g(v))\,du\,dv\\
+&=\frac1c\int_{x}^{x+c}f(u,0)\,du+c\int_{y}^{y+1/c}g(v)\,dv.
+\end{align*}
+特别地，函数 $F(x)=\int_{x}^{x+c}f(u,0)\,du$ 是常数。由微积分基本定理，可求导得出结论：对所有 $x\in\mathbb{R}$ 有 $f(x+c,0)=f(x,0)$。由于 $c$ 也是任意的，推出断言。
+\end{proof}
+
+为完成证明，注意由于 $\mathbb{R}^{2}$ 中任意两点由直线相连，引理 4 推出 $f$ 是常数。此常数等于 $f$ 在任何面积 $1$ 的矩形区域上的积分，故必为 $0$，正是所求。
+
+\noindent\textbf{解法二}（Eric Larson 给出，Noam Elkies 传达）：本解固定坐标，只假设二重积分在每个边平行于坐标轴的面积 $1$ 矩形区域上为零，仍能得出 $f$ 必恒为零。
+
+\begin{lemma*}
+设 $R$ 是边平行于坐标轴的面积 $1$ 矩形区域。则 $f$ 在 $R$ 的任意两条相邻边上的平均值相等。
+\end{lemma*}
+\begin{proof}
+不失一般性可取 $R$ 的角为 $(0,0),(c,0),(c,1/c),(0,1/c)$，考虑与 $(c,1/c)$ 相邻的两条边。对等式
+\[
+0=\int_{x}^{x+c}\int_{y}^{y+1/c}f(u,v)\,du\,dv
+\]
+关于 $c$ 求导得
+\[
+0=\int_{y}^{y+1/c}f(x+c,v)\,dv-\frac{1}{c^{2}}\int_{x}^{x+c}f(u,y+1/c)\,du.
+\]
+重排得
+\[
+c\int_{y}^{y+1/c}f(x+c,v)\,dv=\frac1c\int_{x}^{x+c}f(u,y+1/c)\,du,
+\]
+这正是所断。
+\end{proof}
+
+回到原题，给定任何 $c>0$，可用顶点在格 $\{(mc,n/c):m,n\in\mathbb{Z}\}$ 中的面积 $1$ 矩形铺满平面。反复应用引理，推出对任何正整数 $n$，
+\[
+\int_{0}^{c}f(u,0)\,du=\int_{nc}^{(n+1)c}f(u,0)\,du.
+\]
+把 $c$ 换成 $c/n$，得
+\[
+\int_{0}^{c/n}f(u,0)\,du=\int_{c}^{c+1/n}f(u,0)\,du.
+\]
+固定 $c$ 取 $n\to\infty$ 的极限，得 $f(0,0)=f(c,0)$。同理，$f$ 在任一水平线与任一竖直线上都为常数，于是与解法一相同，该常数值被迫等于 $0$。
+
+\noindent\textbf{解法三}（Sergei Artamoshin 给出）：保留第二解的较弱假设。反设 $f$ 不恒为零。
+
+先构造竖直线段 $PQ$ 使 $f(P)>0$、$f(Q)<0$。不可能对所有 $P$ 有 $f(P)\le0$，否则 $f$ 在任何矩形上的积分（为零）会迫使 $f$ 恒为零。由连续性，必存在开圆盘 $U$ 使对所有 $P\in U$ 有 $f(P)>0$。选面积 $1$、边平行于坐标轴、且一条水平边含于 $U$ 的矩形 $R$。由于 $f$ 在 $R$ 上的积分为零，必存在点 $Q\in R$ 使 $f(Q)<0$。取 $P$ 为 $Q$ 到 $R$ 中含于 $U$ 的边的竖直投影。
+
+通过平移坐标，可假设 $P=(0,0)$、$Q=(0,a)$（$a>0$）。对足够小的 $s$，$f$ 在以 $P$ 为中心、边长 $2s$ 的正方形 $S$ 上为正，在以 $Q$ 为中心、边长 $2s$ 的正方形 $S'$ 上为负。由于比值 $2s/(1-4s^{2})$ 随 $s$ 趋于 $0$，可选 $s$ 使 $2s/(1-4s^{2})=a/n$（$n$ 为某个正整数）。
+
+对 $i\in\mathbb{Z}$，设 $A_{i}$ 是矩形
+\begin{multline*}
+\left\{(x,y):s\le x\le s+\frac{1-4s^{2}}{2s},\right.\\
+\left.-s+i\frac{2s}{1-4s^{2}}\le y\le s+i\frac{2s}{1-4s^{2}}\right\}
+\end{multline*}
+设 $B_{i}$ 是矩形
+\begin{multline*}
+\left\{(x,y):s\le x\le s+\frac{1-4s^{2}}{2s},\right.\\
+\left.s+i\frac{2s}{1-4s^{2}}\le y\le-s+(i+1)\frac{2s}{1-4s^{2}}\right\}.
+\end{multline*}
+则对所有 $i\in\mathbb{Z}$，
+\[
+S\cup A_{0},\ A_{n}\cup S',\ A_{i}\cup B_{i},\ B_{i}\cup A_{i+1}
+\]
+都是边平行于坐标轴的面积 $1$ 矩形，故 $f$ 在这些矩形上每个的积分为零。由于 $f$ 在 $S$ 上的积分正，$f$ 在 $A_{0}$ 上的积分必为负；由归纳，对所有 $i\in\mathbb{Z}$，$f$ 在 $A_{i}$ 上的积分负、在 $B_{i}$ 上的积分正。但这迫使 $f$ 在 $S'$ 上的积分正，而 $f$ 在 $S'$ 上处处为负，矛盾。
+
+\section*{B--1}\label{sol:2012B1}\qquad{\small（见试题第 \pageref{prob:2012B1} 页）}
+下列每个函数属于 $S$，原因如所示。
+\begin{center}
+\begin{tabular}{ll}
+$f(x),g(x)$&给定\\
+$\ln(x+1)$&(i)\\
+$\ln(f(x)+1),\ln(g(x)+1)$&(ii) 加前两行\\
+$\ln(f(x)+1)+\ln(g(x)+1)$&(ii)\\
+$e^{x}-1$&(i)\\
+$(f(x)+1)(g(x)+1)-1$&(ii) 加前两行\\
+$f(x)g(x)+f(x)+g(x)$&前一行\\
+$f(x)+g(x)$&(ii) 加第一行\\
+$f(x)g(x)$&(iii) 加前两行
+\end{tabular}
+\end{center}
+
+\section*{B--2}\label{sol:2012B2}\qquad{\small（见试题第 \pageref{prob:2012B2} 页）}
+固定多面体的一个面 $F$，其面积为 $A$。假设 $F$ 被半径 $r_{1},\dots,r_{n}$、体积和为 $V$ 的球完全覆盖。则一方面
+\[
+\sum_{i=1}^{n}\frac43\pi r_{i}^{3}=V.
+\]
+另一方面，半径 $r$ 的球与含 $F$ 的平面的交是半径至多为 $r$ 的圆盘，它覆盖 $F$ 的面积至多为 $\pi r^{2}$；故
+\[
+\sum_{i=1}^{n}\pi r_{i}^{2}\ge A.
+\]
+把 $n$ 写成 $\sum_{i=1}^{n}1$ 并应用 H\"older 不等式，得
+\[
+nV^{2}\ge\left(\sum_{i=1}^{n}\left(\frac43\pi r_{i}^{3}\right)^{2/3}\right)^{3}\ge\frac{16}{9\pi}A^{3}.
+\]
+故任何小于 $\frac{16}{9\pi}A^{3}$ 的 $c(P)$ 值都有效。
+
+\section*{B--3}\label{sol:2012B3}\qquad{\small（见试题第 \pageref{prob:2012B3} 页）}
+答案是肯定的。先注意：对任何 $m$ 天（$1\le m\le2n-1$）的集合，至少有 $m$ 支不同的队伍在这些天中的某天赢了比赛。若不然，则那些在所有这些天都输掉比赛的队伍特别地输给了 $m$ 支其他队伍，矛盾。
+
+现构造二部图，其顶点是 $2n$ 支队伍与 $2n-1$ 天，若队伍在当天赢了比赛则把该天与该队伍相连。则任何 $m$ 天的集合总共连通至少 $m$ 支队伍。由 Hall 婚配定理，可把 $2n-1$ 天与 $2n-1$ 支分别在各自对应天赢过比赛的互异队伍配对，正是所求。
+
+\section*{B--4}\label{sol:2012B4}\qquad{\small（见试题第 \pageref{prob:2012B4} 页）}
+\noindent\textbf{解法一：}我们将证明答案是肯定的。先注意对所有 $x>-1$，$e^{x}\ge1+x$，从而
+\begin{equation}\label{eq:log}
+x\ge\log(1+x).
+\end{equation}
+其次断言对所有 $n$ 有 $a_{n}>\log(n+1)$（特别 $a_{n}-\log n>0$），对 $n$ 归纳。$n=0$ 由 $a_{0}=1$ 得出。现假设 $a_{n}>\log(n+1)$，定义 $f(x):=x+e^{-x}$，它是 $x>0$ 的递增函数；则
+\begin{align*}
+a_{n+1}&=f(a_{n})>f(\log(n+1))\\
+&=\log(n+1)+1/(n+1)\ge\log(n+2),
+\end{align*}
+最后一个不等式是把 $x=1/(n+1)$ 代入 \eqref{eq:log}。归纳步完成。
+
+由此 $a_{n}-\log n$ 关于 $n$ 递减：有
+\begin{align*}
+&(a_{n+1}-\log(n+1))-(a_{n}-\log n)\\
+&=e^{-a_{n}}+\log(n/(n+1))\\
+&<1/(n+1)+\log(n/(n+1))\le0,
+\end{align*}
+最后一个不等式是把 $x=-1/(n+1)$ 代入 \eqref{eq:log}。故 $\{a_{n}-\log n\}_{n=1}^{\infty}$ 是正数的递减序列，从而随 $n\to\infty$ 有极限。（译注：原文写成 $\{a_{n}-\log n\}_{n=0}^{\infty}$，但 $n=0$ 时 $\log n$ 无定义；该序列应从 $n=1$ 起算。这不影响结论，因为上文的归纳与单调性论证本就只对 $n\ge1$ 有效。）
+
+\noindent\textbf{解法二：}令 $b_{n}=e^{a_{n}}$，使 $b_{n+1}=b_{n}e^{1/b_{n}}$。用 $b_{n}$ 表示，问题是要证 $b_{n}/n$ 随 $n\to\infty$ 有极限；我们将证明极限事实上等于 $1$。
+
+把 $e^{1/b_{n}}$ 按 $1/b_{n}$ 展开成泰勒级数，
+\[
+b_{n+1}=b_{n}+1+R_{n}
+\]
+其中 $0\le R_{n}\le c/b_{n}$（$c>0$ 为某绝对常数）。写
+\[
+b_{n}=n+e+\sum_{i=0}^{n-1}R_{i},
+\]
+先看到 $b_{n}\ge n+e$。然后
+\begin{align*}
+0&\le\frac{b_{n}}{n}-1\\
+&\le\frac{e}{n}+\sum_{i=0}^{n-1}\frac{R_{i}}{n}\\
+&\le\frac{e}{n}+\sum_{i=0}^{n-1}\frac{c}{nb_{i}}\\
+&\le\frac{e}{n}+\sum_{i=0}^{n-1}\frac{c}{n(i+e)}\\
+&\le\frac{e}{n}+\frac{c\log n}{n}.
+\end{align*}
+故随 $n\to\infty$ 有 $b_{n}/n\to1$。
+
+\noindent\textbf{注：}本题是一般原理的例子：常可通过研究一个充分相似的微分方程的解来预测递推序列的渐近行为。本例从方程 $a_{n+1}-a_{n}=e^{-a_{n}}$ 出发，把 $a_{n}$ 换成函数 $y(x)$、把差 $a_{n+1}-a_{n}$ 换成导数 $y'(x)$，得到微分方程 $y'=e^{-y}$，它确实有解 $y=\log x$。
+
+\section*{B--5}\label{sol:2012B5}\qquad{\small（见试题第 \pageref{prob:2012B5} 页）}
+定义函数
+\[
+f(x)=\sup_{s\in\mathbb{R}}\{x\log g_{1}(s)+\log g_{2}(s)\}.
+\]
+作为 $x$ 的函数，$f$ 是一族仿射函数的上确界，故凸。函数 $e^{f(x)}$ 也凸，可直接由定义验证：对 $x_{1},x_{2}\in\mathbb{R}$ 与 $t\in[0,1]$，由加权 AM--GM 不等式
+\begin{align*}
+te^{f(x_{1})}+(1-t)e^{f(x_{2})}&\ge e^{tf(x_{1})+(1-t)f(x_{2})}\\
+&\ge e^{f(tx_{1}+(1-t)x_{2})}.
+\end{align*}
+对每个 $t\in\mathbb{R}$，在 $x=t$ 处给 $e^{f(x)}$ 的图像画一条支撑线；它形如 $y=xh_{1}(t)+h_{2}(t)$（$h_{1}(t),h_{2}(t)\in\mathbb{R}$）。则对所有 $x$，
+\[
+\sup_{s\in\mathbb{R}}\{g_{1}(s)^{x}g_{2}(s)\}\ge xh_{1}(t)+h_{2}(t)
+\]
+且在 $x=t$ 时取等。这证明所求等式（包括右边的最大值可达）。
+
+\noindent\textbf{注：}本题展示了凸函数的\textit{对偶性}的一个例子。
+
+\section*{B--6}\label{sol:2012B6}\qquad{\small（见试题第 \pageref{prob:2012B6} 页）}
+\noindent\textbf{解法一：}由于不动点不影响置换的符号，可忽略 $0$ 的剩余类，把 $\pi$ 看作模 $p$ 非零剩余类上的置换。它们构成 $p-1$ 阶循环群，故 $\pi$ 的符号也是模 $p-1$ 剩余类上、乘以 $3$ 的置换 $\sigma$ 的符号。若把这些类与整数 $0,\dots,p-2$ 等同，则符号等于\textit{逆序}数的奇偶性：这些是满足 $0\le i<j\le p-2$ 且 $\sigma(i)>\sigma(j)$ 的数对 $(i,j)$。可写
+\[
+\sigma(i)=3i-(p-1)\left\lfloor\frac{3i}{p-1}\right\rfloor
+\]
+由此看出 $(i,j)$ 只有 $\lfloor\frac{3j}{p-1}\rfloor>\lfloor\frac{3i}{p-1}\rfloor$ 时才能是逆序。特别地，只在 $i<2(p-1)/3$ 时得到逆序。
+
+若 $i<(p-1)/3$，则使 $(i,j)$ 为逆序的 $j\in\{0,\dots,p-2\}$ 对应 $\{0,\dots,3i\}$ 中不被 $3$ 整除的元素，共 $2i$ 个。这贡献总共 $0+2+\cdots+2(p-2)/3=(p-2)(p+1)/9$ 个逆序。
+
+若 $(p-1)/3<i<2(p-1)/3$，则使 $(i,j)$ 为逆序的 $j\in\{0,\dots,p-2\}$ 对应 $\{0,\dots,3i-p+1\}$ 中模 $3$ 同余于 $1$ 的元素，共 $(3i-p+2)/3=i-(p-2)/3$ 个。这贡献总共 $1+\cdots+(p-2)/3=(p-2)(p+1)/18$ 个逆序。
+
+求和，总逆序数为 $(p-2)(p+1)/6$，当且仅当 $p\equiv3\pmod4$ 时为偶数。这证明断言。
+
+\noindent\textbf{解法二}（Noam Elkies 给出）：回顾 $\pi$ 的符号（$\pi$ 为偶置换时是 $+1$，奇置换时是 $-1$）可算作
+\[
+\prod_{0\le x<y<p}\frac{\pi(x)-\pi(y)}{x-y}
+\]
+（因为用对换复合 $\pi$ 会改变乘积的符号）。模 $p$ 约化，得到与
+\[
+\prod_{0\le x<y<p}\frac{x^{3}-y^{3}}{x-y}=\prod_{0\le x<y<p}(x^{2}+xy+y^{2})
+\]
+的同余。故只需计数 $x^{2}+xy+y^{2}$ 的每个可能值出现多少次。模 $p$ 的每个非零值 $c$ 作为 $0\le x,y<p$ 的 $x^{2}+xy+y^{2}$ 出现 $p+1$ 次，故作为 $0\le x<y<p$ 的该值出现 $(p+\chi(c/3))/2$ 次，其中 $\chi$ 是模 $p$ 的二次特征。由于 $p\equiv2\pmod3$，由二次互反律 $\chi(-3)=+1$，故 $\chi(c/3)=\chi(-c)$。因此只需模 $p$ 求值乘积 $\prod_{c=1}^{p-1}c^{(p+\chi(-c))/2}$。
+
+若 $p\equiv3\pmod4$，这很容易：每个因子都是二次剩余（$c$ 是剩余时显然；否则 $\chi(-c)=+1$ 故 $p+\chi(-c)$ 被 $4$ 整除），而 $-1$ 不是，故必须模 $p$ 得 $+1$。
+
+若 $p\equiv1\pmod4$，需多做工作：选模 $p$ 的本原根 $g$，把乘积改写为
+\[
+\prod_{i=0}^{p-2}g^{i(p+(-1)^{i})/2}.
+\]
+把指数之和分成对奇数 $i$ 与偶数 $i$ 的和，得
+\[
+\sum_{j=0}^{(p-3)/2}\left(j(p+1)+\frac{(2j+1)(p-1)}{2}\right)
+\]
+化简为
+\[
+\frac{(p-3)(p-1)(p+1)}{8}+\frac{(p-1)^{3}}{8}=\frac{p-1}{2}\left(\frac{p^{2}-1}{2}-p\right).
+\]
+故所求乘积模 $p$ 同余于 $g^{(p-1)/2}\equiv-1$。
+
+\noindent\textbf{解法三}（Mark van Hoeij 给出）：把 $\pi$ 的奇偶性算作 $\pi$ 循环分解中偶长循环个数的奇偶性。对乘法阶为 $d$ 的模 $p$ 非零剩余类 $x$，$x$ 在 $\pi$ 下的轨道元素也有阶 $d$（因为 $d$ 整除 $p-1$、从而与 $3$ 互素）。由于模 $p$ 非零剩余类群是 $p-1$ 阶循环群，阶为 $d$ 的元素在 $\pi$ 下落入 $\varphi(d)/f(d)$ 个轨道，其中 $\varphi$ 是欧拉函数、$f(d)$ 是 $3$ 模 $d$ 的乘法阶。$\pi$ 的奇偶性于是是对所有使 $f(d)$ 为偶数的 $p-1$ 的因子 $d$，$\varphi(d)/f(d)$ 之和的奇偶性。
+
+若 $d$ 为奇数，则 $\varphi(d)/f(d)=\varphi(2d)/f(2d)$，故对应 $d$ 与 $2d$ 的求和项一致。故只需考虑被 $4$ 整除的 $d$。若 $p\equiv3\pmod4$，则没有这样的求和项，和显然为偶。
+
+若 $p\equiv1\pmod4$，则 $d=4$ 贡献求和项 $\varphi(4)/f(4)=2/2=1$。对每个是 $4$ 的更大倍数的 $d$，群 $(\mathbb{Z}/d\mathbb{Z})^{*}$ 同构于 $\mathbb{Z}/2\mathbb{Z}$ 与另一个偶阶群的乘积，故整除 $f(d)$ 的 $2$ 的最高次幂严格小于整除 $d$ 的 $2$ 的最高次幂。故 $\varphi(d)/f(d)$ 为偶数，从而总和为奇数。
+
+\noindent\textbf{注：}注意第二证明用二次互反律，而第一、第三证明类似二次互反律的若干经典证明。Abhinav Kumar 指出，本题本身是阿贝尔群的 Duke--Hopkins 二次互反律的一个特例，见 \textit{有限群中的二次互反}，\textit{Amer. Math. Monthly} \textbf{112} (2005), 251--256；亦见 \url{http://math.uga.edu/~pete/morequadrec.pdf}。

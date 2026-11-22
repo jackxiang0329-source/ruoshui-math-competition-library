@@ -1,0 +1,461 @@
+\chapter{2022 年解答}
+
+第 83 届普特南数学竞赛于 2022 年 12 月 3 日（星期六）举行。
+
+\section*{A--1}\label{sol:2022A1}\qquad{\small（见试题第 \pageref{prob:2022A1} 页）}
+写 $f(x)=\ln(1+x^{2})$。将证明直线 $y=ax+b$ 与 $y=f(x)$ 恰好交于一点当且仅当 $(a,b)$ 属于下列各组之一：
+\begin{itemize}
+\item $a=b=0$
+\item $|a|\ge1$，$b$ 任意
+\item $0<|a|<1$，且 $b<\ln(1+r_{-}^{2})-|a|r_{-}$ 或 $b>\ln(1+r_{+}^{2})-|a|r_{+}$，其中
+\[
+r_{\pm}=\frac{1\pm\sqrt{1-a^{2}}}{|a|}.
+\]
+\end{itemize}
+（译注：原文把两个临界值写作 $\ln(1-r_{\pm})^{2}-|a|r_{\pm}$，负号与平方的位置均有误，且 $r_{\pm}$ 的分母应为 $|a|$（否则 $a<0$ 时公式不成立）。由切线条件直接计算，$f(x)-ax$ 在 $x=r_{\pm}$ 处的值应为 $\ln(1+r_{\pm}^{2})-|a|r_{\pm}$，故订正。）
+
+由于 $y=f(x)$ 的图像关于 $y$ 轴对称，只需考虑 $a\ge0$ 的情形：$y=ax+b$ 与 $y=-ax+b$ 和 $y=f(x)$ 的交点个数相同。对 $a=0$，由 $y=f(x)$ 的对称性及 $f(x)>0$（对所有 $x\ne0$）推出：唯一与 $y=f(x)$ 恰好交于一点的直线 $y=b$ 是 $y=0$。
+
+其次观察在 $[0,\infty)$ 上，$f'(x)=\frac{2x}{1+x^{2}}$ 在 $[0,1]$ 上从 $f'(0)=0$ 增到 $f'(1)=1$ 处的最大值，然后在 $[1,\infty)$ 上递减且 $\lim_{x\to\infty}f'(x)=0$。特别地，对所有 $x$（包括 $x<0$，此时 $f'(x)<0$）有 $f'(x)\le1$，且 $f'(x)$ 在 $[0,\infty)$ 上恰取 $(0,1)$ 中每个值两次。
+
+对 $a\ge1$，断言任何直线 $y=ax+b$ 与 $y=f(x)$ 恰好交于一次。由介值定理它们至少交一次：对 $x\ll0$ 有 $ax+b<0<f(x)$，而对 $x\gg0$ 有 $ax+b>f(x)$，因为 $\lim_{x\to\infty}\frac{\ln(1+x^{2})}{x}=0$。另一方面，它们不可能交多于一次：对 $a>1$，由中值定理得出，因为对所有 $x$ 有 $f'(x)<a$。对 $a=1$，假设它们在两点 $(x_{0},y_{0})$ 与 $(x_{1},y_{1})$ 相交。则
+\[
+1=\frac{y_{1}-y_{0}}{x_{1}-x_{0}}=\frac{\int_{x_{0}}^{x_{1}}f'(x)\,dx}{x_{1}-x_{0}}<1
+\]
+因为 $f'(x)$ 连续且 $f'(x)\le1$、等号只在一个点成立。
+
+最后考虑 $0<a<1$。方程 $f'(x)=a$ 恰有两个解，在 $x=r_{-}$ 与 $x=r_{+}$（$r_{\pm}$ 如上定义）。定义 $g(x)=f(x)-ax$，则 $g'(r_{\pm})=0$；$g'$ 在 $(-\infty,r_{-})$ 上严格递减、在 $(r_{-},r_{+})$ 上严格递增、在 $(r_{+},\infty)$ 上严格递减；且 $\lim_{x\to-\infty}g(x)=\infty$、$\lim_{x\to\infty}g(x)=-\infty$。由此方程 $g(x)=b$ 对 $b<g(r_{-})$ 或 $b>g(r_{+})$ 恰有一个解、对 $g(r_{-})<b<g(r_{+})$ 恰有三个解、对 $b=g(r_{\pm})$ 恰有两个解。即直线 $y=ax+b$ 与 $y=f(x)$ 恰好交于一点当且仅当 $b<g(r_{-})$ 或 $b>g(r_{+})$。
+
+\section*{A--2}\label{sol:2022A2}\qquad{\small（见试题第 \pageref{prob:2022A2} 页）}
+答案为 $2n-2$。写 $p(x)=a_{n}x^{n}+\cdots+a_{1}x+a_{0}$ 与 $p(x)^{2}=b_{2n}x^{2n}+\cdots+b_{1}x+b_{0}$。注意 $b_{0}=a_{0}^{2}$、$b_{2n}=a_{n}^{2}$。断言：其余 $2n-1$ 个系数 $b_{1},\ldots,b_{2n-1}$ 不可能全为负，故负系数的最大可能数 $\le2n-2$。确实，假设对 $1\le i\le2n-1$ 有 $b_{i}<0$。由于 $b_{1}=2a_{0}a_{1}$，有 $a_{0}\ne0$。假设 $a_{0}>0$（否则把 $p(x)$ 换成 $-p(x)$）。对 $i$ 归纳断言对 $1\le i\le n$ 有 $a_{i}<0$。$i=1$ 由 $2a_{0}a_{1}=b_{1}<0$ 得出。若对 $1\le i\le k-1$ 有 $a_{i}<0$，则
+\[
+2a_{0}a_{k}=b_{k}-\sum_{i=1}^{k-1}a_{i}a_{k-i}<b_{k}<0
+\]
+故 $a_{k}<0$，归纳步完成。但现在 $b_{2n-1}=2a_{n-1}a_{n}>0$，矛盾。
+
+还需给出一个 $p(x)^{2}$ 有 $2n-2$ 个负系数的多项式 $p(x)$。例如可取
+\[
+p(x)=n(x^{n}+1)-2(x^{n-1}+\cdots+x),
+\]
+则
+\begin{align*}
+p(x)^{2}&=n^{2}(x^{2n}+x^{n}+1)-2n(x^{n}+1)(x^{n-1}+\cdots+x)\\
+&\qquad+(x^{n-1}+\cdots+x)^{2}.
+\end{align*}
+对 $i\in\{1,\dots,n-1,n+1,\dots,2n-1\}$，$p(x)^{2}$ 中 $x^{i}$ 的系数至多为 $-2n$（来自交叉项）加 $-2n+2$（来自展开 $(x^{n-1}+\cdots+x)^{2}$），故为负。
+
+\section*{A--3}\label{sol:2022A3}\qquad{\small（见试题第 \pageref{prob:2022A3} 页）}
+\noindent\textbf{解法一：}把序列 $a_{1},a_{2},\ldots$ 看作 $\mathbb{F}_{p}^{\times}\subset\mathbb{F}_{p}$ 中的元素。则序列由 $a_{1}$ 与 $a_{2}$ 的值经递推 $a_{n+2}=(1+a_{n+1})/a_{n}$ 确定。用此递推计算
+\begin{gather*}
+a_{3}=\frac{1+a_{2}}{a_{1}},\quad a_{4}=\frac{1+a_{1}+a_{2}}{a_{1}a_{2}},\\
+a_{5}=\frac{1+a_{1}}{a_{2}},\quad a_{6}=a_{1},\quad a_{7}=a_{2}
+\end{gather*}
+故序列以周期 $5$ 循环。$a_{1}$ 与 $a_{2}$ 的值从而可以是 $\mathbb{F}_{p}^{\times}$ 中的任何值，只要 $a_{1}\ne p-1$、$a_{2}\ne p-1$、$a_{1}+a_{2}\ne p-1$。故满足 $a_{1}+a_{2}\ne p-1$ 的 $a_{1},a_{2}\in\{1,\ldots,p-2\}$ 的选择数为 $(p-2)^{2}-(p-2)=(p-2)(p-3)$。
+
+由于 $p$ 不被 $5$ 整除，$(p-2)(p-3)$ 是两个连续整数 $a,a+1$ 之积，其中 $a\not\equiv2\pmod5$。而模 $5$ 有 $0\cdot1\equiv0$、$1\cdot2\equiv2$、$3\cdot4\equiv2$、$4\cdot0\equiv0$。故可能序列 $a_{1},a_{2},\ldots$ 的个数模 $5$ 为 $0$ 或 $2$，正如所求。
+
+\noindent\textbf{解法二：}称满足给定条件的序列为\textit{允许}的。如第一解，任何允许序列是 $5$ 周期的。
+
+现考虑允许序列 $\{a_{n}\}$ 给出的可能 $5$ 元组 $(a_{1},a_{2},a_{3},a_{4},a_{5})$ 的集合 $S$。$S$ 中每个 $5$ 元组来自唯一允许序列，且 $S$ 上有由循环置换 $(a,b,c,d,e)\to(b,c,d,e,a)$ 给出的 $5$ 周期作用。此作用把 $S$ 分成有限多个轨道，每个轨道要么由 $5$ 个不同元组构成（若 $a,b,c,d,e$ 不全相同）、要么由 $1$ 个元组 $(a,a,a,a,a)$ 构成。由此允许序列数是 $5$ 的倍数加常数允许序列的个数。
+
+常数允许序列对应满足 $a^{2}\equiv1+a\pmod p$ 的非零数 $a\pmod p$。由于二次式 $x^{2}-x-1$ 的判别式为 $5$，对 $p>5$ 它模 $p$ 有 $2$ 个根（若判别式是模 $p$ 的二次剩余）或 $0$ 个根。
+
+\section*{A--4}\label{sol:2022A4}\qquad{\small（见试题第 \pageref{prob:2022A4} 页）}
+期望值为 $2e^{1/2}-3$。
+
+把 $S$ 扩充为无穷和，对 $i>k$ 加入零求和项。则可将期望值算作所有 $i$ 的第 $i$ 个求和项期望值之和。此求和项当且仅当 $X_{1},\dots,X_{i-1}\in[X_{i},1]$ 且 $X_{1},\dots,X_{i-1}$ 按非增顺序出现时发生。这两个事件独立，分别以概率 $(1-X_{i})^{i-1}$ 与 $\frac1{(i-1)!}$ 发生；故此求和项的期望为
+\begin{align*}
+&\frac1{2^{i}(i-1)!}\int_{0}^{1}t(1-t)^{i-1}\,dt\\
+&=\frac1{2^{i}(i-1)!}\int_{0}^{1}((1-t)^{i-1}-(1-t)^{i})\,dt\\
+&=\frac1{2^{i}(i-1)!}\left(\frac1i-\frac1{i+1}\right)=\frac1{2^{i}(i+1)!}.
+\end{align*}
+对 $i$ 求和得
+\[
+\sum_{i=1}^{\infty}\frac1{2^{i}(i+1)!}
+=2\sum_{i=2}^{\infty}\frac1{2^{i}i!}
+=2\left(e^{1/2}-1-\frac12\right).
+\]
+
+\section*{A--5}\label{sol:2022A5}\qquad{\small（见试题第 \pageref{prob:2022A5} 页）}
+将证明所求数为 $290$。更一般地，设 $a(n)$（相应地 $b(n)$）是 $n$ 个连续方格位置上 Alice（相应地 Bob）先手时的最优最终得分。将证明
+\begin{align*}
+a(n)&=\left\lfloor\frac n7\right\rfloor+a\left(n-7\left\lfloor\frac n7\right\rfloor\right),\\
+b(n)&=\left\lfloor\frac n7\right\rfloor+b\left(n-7\left\lfloor\frac n7\right\rfloor\right),
+\end{align*}
+且 $n\le6$ 时的值为：
+\[
+\begin{array}{c|ccccccc}
+n&0&1&2&3&4&5&6\\\hline
+a(n)&0&1&0&1&2&1&2\\
+b(n)&0&1&0&1&0&1&0
+\end{array}
+\]
+由于 $2022\equiv6\pmod7$，这将给出 $a(2022)=2+\lfloor\frac{2022}{7}\rfloor=290$。
+
+用归纳法，从基情形 $n\le6$ 开始。由于奇数区间数永不减少，有 $a(n),b(n)\ge n-2\lfloor\frac n2\rfloor$；通过查看可能的最终位置，可见对 $n=0,1,2,3,5$ 等号成立。对 $n=4,6$，Alice 先手可把原区间分成两个奇数区间，保证最终位置至少有两个奇数区间；而 Bob 可走一步留下一个或两个长度为 $2$ 的区间，保证最终位置没有奇数区间。
+
+现进行归纳步。假设 $n\ge7$ 且断言对所有 $m<n$ 已知。特别地，这意味着 $a(m)\ge b(m)$；故允许玩家在第一步后跳过自己的回合不改变分析，因为两个玩家仍有永远不跳过的最优策略。
+
+只需验证
+\[
+a(n)=a(n-7)+1,\qquad b(n)=b(n-7)+1.
+\]
+先手 Alice 可留下两个长度为 $1$ 与 $n-3$ 的区间。这表明
+\[
+a(n)\ge1+b(n-3)=a(n-7)+1.
+\]
+另一方面，若 Alice 留下长度 $i$ 与 $n-2-i$ 的区间，Bob 可选择在这两个区间之一中走，然后此后跟 Alice 的招（若 Alice 在一个区间中走最后一步合法招，则行使跳过选项）。这表明
+\begin{align*}
+a(n)&\le\max\{\min\{a(i)+b(n-2-i),\\
+&\qquad b(i)+a(n-2-i)\}:i=0,1,\dots,n-2\}\\
+&=a(n-7)+1.
+\end{align*}
+
+先手 Bob 可留下两个长度为 $2$ 与 $n-4$ 的区间。这表明
+\[
+b(n)\le a(n-4)=b(n-7)+1.
+\]
+另一方面，若 Bob 留下长度 $i$ 与 $n-2-i$ 的区间，Alice 可选择在这两个区间之一中走，然后此后跟 Bob 的招（再次按需跳过）。这表明
+\begin{align*}
+b(n)&\ge\min\{\max\{a(i)+b(n-2-i),\\
+&\qquad b(i)+a(n-2-i)\}:i=0,1,\dots,n-2\}\\
+&=b(n-7)+1.
+\end{align*}
+归纳完成。
+
+\section*{A--6}\label{sol:2022A6}\qquad{\small（见试题第 \pageref{prob:2022A6} 页）}
+\noindent\textbf{解法一：}最大的这样的 $m$ 是 $n$。为证 $m\ge n$，取
+\[
+x_{j}=\cos\frac{(2n+1-j)\pi}{2n+1}\qquad(j=1,\dots,2n).
+\]
+显然 $-1<x_{1}<\cdots<x_{2n}<1$。各区间长度之和可解释为
+\begin{align*}
+&-\sum_{j=1}^{2n}((-1)^{2n+1-j}x_{j})^{2k-1}\\
+&=-\sum_{j=1}^{2n}\left(\cos(2n+1-j)\left(\pi+\frac{\pi}{2n+1}\right)\right)^{2k-1}\\
+&=-\sum_{j=1}^{2n}\left(\cos\frac{2\pi(n+1)j}{2n+1}\right)^{2k-1}.
+\end{align*}
+对 $\zeta=e^{2\pi i(n+1)/(2n+1)}$，这变为
+\begin{align*}
+&=-\sum_{j=1}^{2n}\left(\frac{\zeta^{j}+\zeta^{-j}}{2}\right)^{2k-1}\\
+&=-\frac1{2^{2k-1}}\sum_{j=1}^{2n}\sum_{l=0}^{2k-1}\binom{2k-1}{l}\zeta^{j(2k-1-2l)}\\
+&=-\frac1{2^{2k-1}}\sum_{l=0}^{2k-1}\binom{2k-1}{l}\sum_{j=1}^{2n}\zeta^{j(2k-1-2l)}\\
+&=-\frac1{2^{2k-1}}\sum_{l=0}^{2k-1}\binom{2k-1}{l}(-1)=1,
+\end{align*}
+其中用到 $\zeta^{2k-1-2l}$ 是阶整除 $2n+1$ 的\textit{非平凡}单位根。
+
+为证 $m\le n$，用如下引理。称复数多重集 $\{x_{1},\dots,x_{m}\}$ 为\textit{无逆}的，若不存在两个指标 $1\le i\le j\le m$ 使 $x_{i}+x_{j}=0$；这特别推出 $0$ 不出现。
+
+\begin{lemma*}
+设 $\{x_{1},\dots,x_{m}\}$、$\{y_{1},\dots,y_{n}\}$ 是两个无逆复数多重集，满足
+\[
+\sum_{i=1}^{m}x_{i}^{2k-1}=\sum_{i=1}^{n}y_{i}^{2k-1}\qquad(k=1,\dots,\max\{m,n\}).
+\]
+则这两个多重集相等。
+\end{lemma*}
+\begin{proof}
+可无损地假设 $m\le n$。构造有理函数
+\[
+f(z)=\sum_{i=1}^{m}\frac{x_{i}z}{1-x_{i}^{2}z^{2}},\quad
+g(z)=\sum_{i=1}^{n}\frac{y_{i}z}{1-y_{i}^{2}z^{2}};
+\]
+$f(z)$ 与 $g(z)$ 的极点总阶都至多为 $2n$。同时，在 $z=0$ 附近展开幂级数，可见 $f(z)-g(z)$ 被 $z^{2n+1}$ 整除。故两个级数相等。
+
+然而可唯一地从 $f(z)$ 恢复多重集 $\{x_{1},\dots,x_{m}\}$：$f$ 在 $\{1/x_{1}^{2},\dots,1/x_{m}^{2}\}$ 处有极点，且 $z=1/x_{i}^{2}$ 处极点的留数唯一确定 $x_{i}$（即其符号）及其重数。类似地可从 $g(z)$ 恢复 $\{y_{1},\dots,y_{n}\}$，故两个多重集必须重合。
+\end{proof}
+
+现用反证法，假设存在这样一个例子，它说明 $m\ge n+1$ 可以成立。则有
+\[
+1^{2k-1}+\sum_{i=1}^{n}x_{2i-1}^{2k-1}=\sum_{i=1}^{n}x_{2i}^{2k-1}\qquad(k=1,\dots,n+1).
+\]
+由引理，这意味着多重集 $\{1,x_{1},x_{3},\dots,x_{2n-1}\}$ 与 $\{x_{2},x_{4},\dots,x_{2n}\}$ 在反复去掉逆对直到无法继续之后相等。但在所得的两个多重集中，第一个含 $1$、第二个不含 $1$，给出所求矛盾。
+
+\noindent\textbf{注：}也可用 Vandermonde 矩阵
+\[
+(x_{i}^{j})_{i=0,\dots,n;\ j=0,\dots,n}
+\]
+在 $x_{0},\dots,x_{n}$ 两两不同时的可逆性来证明上述引理（该矩阵的行列式为 $\prod_{0\le i<j\le n}(x_{i}-x_{j})\ne0$）。关于类似的论证，可参见：M.~Bhargava，《Galois groups of random integer polynomials and van der Waerden's conjecture》，arXiv:2111.06507，命题 22。
+
+\noindent\textbf{注：}上面给出的 $m=n$ 的解并不唯一（见下文）。不过，若再加上假设 $x_{i}=-x_{2n+1-i}$（$i=1,\dots,2n$），即区间集合关于 $0$ 对称，则解是唯一的。
+
+\noindent\textbf{解法二：}（Evan Dummit 给出）定义多项式
+\[
+p(x)=(x-x_{1})(x+x_{2})\cdots(x-x_{2n-1})(x+x_{2n})(x+1);
+\]
+由假设，$p(x)$ 在区间 $[-1,1)$ 中有 $2n+1$ 个互异实根。设 $s_{k}$ 表示 $p(x)$ 的根的第 $k$ 次幂和；则对给定的 $m$，所求条件就是 $s_{2k-1}=0$（$k=1,\dots,m$）。设 $e_{k}$ 表示 $p(x)$ 的根的第 $k$ 个初等对称函数，即
+\[
+p(x)=x^{2n+1}+\sum_{k=1}^{2n+1}(-1)^{k}e_{k}x^{2n+1-k}.
+\]
+由 Girard--Newton 恒等式，
+\[
+(2k-1)e_{2k-1}=s_{1}e_{2k-2}-s_{2}e_{2k-3}+\cdots-s_{2k-2}e_{1}+s_{2k-1};
+\]
+故所求条件蕴含对 $k=1,\dots,m$ 有 $e_{2k-1}=0$（译注：原文该式的系数下标错乱，且求和式写为 $\sum_{i=k}^{2n+1}(-1)^{k}e_{k}x^{2n+1-k}$，已按 Newton 恒等式的正确形式订正。）
+
+若有 $m=n+1$ 的解，则 $e_{1},e_{3},\dots,e_{2n+1}$ 全为零会推出 $p(x)$ 是奇多项式（即对所有 $x$ 有 $p(-x)=-p(x)$），而这又推出 $x=1$ 也是 $p$ 的根。由于我们已找出 $p$ 的另外 $2n+1$ 个根，这就得到矛盾。
+
+同理，$m=n$ 的解对应于形如 $xq(x^{2})+a$ 的多项式 $p(x)$，其中 $q(x)$ 是某个 $n$ 次多项式、$a$ 是某个实数（必等于 $q(1)$）。故只需选取 $q(x)$，使所得 $p(x)$ 的根由 $-1$ 加上 $(-1,1)$ 中的 $2n$ 个互异值构成。为此，从任意一个有 $n$ 个互异正根的 $n$ 次多项式 $r(x)$（例如 $r(x)=(x-1)\cdots(x-n)$）出发。此时多项式 $xr(x^{2})$ 有 $2n+1$ 个互异实根；于是对充分小的 $\epsilon>0$，$xr(x^{2})+\epsilon$ 也有 $2n+1$ 个互异实根。设 $-\alpha$ 是其中最小的根（于是 $\alpha>0$）；则取 $q(x)=r(\alpha^{2}x)$ 即得所求结果。（译注：原文作 $q(x)=r(x\sqrt{\alpha})$。注意令 $y=\alpha x$ 可得 $p(x)=\frac1\alpha\bigl(yr(y^{2})+\alpha r(\alpha^{2})\bigr)$，而由 $-\alpha$ 是 $xr(x^{2})+\epsilon$ 的根知 $\epsilon=\alpha r(\alpha^{2})$，故此处应为 $\alpha^{2}$。）
+
+\noindent\textbf{注：}Brian Lawrence 指出，还可用如下办法构造 $m=n$ 的解：从退化解
+\[
+-a_{n-1},\ldots,-a_{1},0,a_{1},\ldots,a_{n-1},1
+\]
+（其中 $0<a_{1}<\cdots<a_{n-1}<1$，此外不加任何条件）出发，用隐函数定理把它形变为真正的解。更精确地说，存在可微的参数解 $x_{1}(t),\dots,x_{2n}(t)$，满足对 $i=1,\dots,n-1$ 有 $x_{i}(t)=x_{2n-i}(t)$，在 $t=0$ 时特化为上述退化解，且对 $i=n,\dots,2n$ 有 $x_{i}'(0)\ne0$；这是因为 Jacobi 矩阵
+\[
+J=((2k-1)x_{i}(0)^{2k-2})_{i=n,\dots,2n;\ k=1,\dots,n}
+\]
+（其中 $0^{0}$ 理解为 $1$）的每个极大子式都非零（这些子式都是缩放后的 Vandermonde 矩阵）。特别地，可归一化使 $x_{2n}'(0)<0$，于是取一个小的正值 $t$ 即得所需的例子。
+
+在证明 $m=n+1$ 不可能出现时，可类似地（稍加小心地）用隐函数定理化归到集合 $\{|x_{1}|,\dots,|x_{2n}|\}$ 的基数为 $n+1$ 的情形。这可以扩充为一个完整的解，但细节相当繁琐。
+
+\section*{B--1}\label{sol:2022B1}\qquad{\small（见试题第 \pageref{prob:2022B1} 页）}
+我们证明对所有 $k\ge0$，$b_{k}k!$ 是奇数。
+
+\noindent\textbf{解法一：}由于 $e^{P(x)}=\sum_{n=0}^{\infty}\frac{(P(x))^{n}}{n!}$，数 $k!\,b_{k}$ 是
+\[
+(P(x))^{k}+\sum_{n=0}^{k-1}\frac{k!}{n!}(P(x))^{n}
+\]
+中 $x^{k}$ 的系数。特别地，$b_{0}=1$、$b_{1}=a_{1}$ 都为奇数。
+
+现假设 $k\ge2$；要证 $b_{k}$ 为奇数。$(P(x))^{k}$ 中 $x^{k}$ 的系数是 $a_{1}^{k}$。只需证对任何 $n<k$，$\frac{k!}{n!}(P(x))^{n}$ 中 $x^{k}$ 的系数是偶数。对 $k$ 为偶或 $n\le k-2$，这由 $\frac{k!}{n!}$ 是偶数这一事实立即得出。对 $k$ 为奇且 $n=k-1$，有
+\begin{align*}
+\frac{k!}{(k-1)!}(P(x))^{k-1}&=k(a_{1}x+a_{2}x^{2}+\cdots)^{k-1}\\
+&=k(a_{1}^{k-1}x^{k-1}+(k-1)a_{1}^{k-2}a_{2}x^{k}+\cdots)
+\end{align*}
+其中 $x^{k}$ 的系数是 $k(k-1)a_{1}^{k-2}a_{2}$，它又是偶数。
+
+\noindent\textbf{解法二：}设 $G$ 是形如 $\sum_{n=0}^{\infty}c_{n}\frac{x^{n}}{n!}$（$c_{0}=1$，$c_{n}\in\ZZ$）的幂级数之集；则 $G$ 在形式级数乘法下构成群，因为
+\[
+\left(\sum_{n=0}^{\infty}c_{n}\frac{x^{n}}{n!}\right)\left(\sum_{n=0}^{\infty}d_{n}\frac{x^{n}}{n!}\right)=\sum_{n=0}^{\infty}e_{n}\frac{x^{n}}{n!}
+\]
+其中
+\[
+e_{n}=\sum_{m=0}^{n}\binom{n}{m}c_{m}d_{n-m}.
+\]
+由同样计算，对所有 $n\ge1$ 有 $c_{n}\in2\ZZ$ 的级数子集 $H$ 是 $G$ 的子群。
+
+有 $e^{2x}\in H$，因为对所有 $n\ge1$ 有 $\frac{2^{n}}{n!}\in2\ZZ$：$n!$ 素因数分解中 $2$ 的指数为
+\[
+\sum_{i=1}^{\infty}\left\lfloor\frac{n}{2^{i}}\right\rfloor<\sum_{i=1}^{\infty}\frac n{2^{i}}=n.
+\]
+对任何整数 $k\ge2$，有 $e^{x^{k}}\in H$，因为对所有 $n\ge1$ 有 $\frac{(nk)!}{n!}\in2\ZZ$：$k=2,n=1$ 时显然，其他情形该比值被 $(n+1)(n+2)$ 整除。
+
+推出 $e^{P(x)-x}\in H$。把 $e^{P(x)}$ 写成 $e^{x}=\sum_{n=0}^{\infty}\frac{x^{n}}{n!}$ 乘以 $H$ 的一个元素，推出对所有 $k\ge0$，$k!\,b_{k}$ 为奇数。（译注：原文还有 David Feldman 给出的第三种解法，用生成函数的指数公式把 $k!\,b_{k}$ 解释为集合划分的加权计数。但该处的计数漏掉了各块大小阶乘的权重因子，且所给对合存在不动点（例如划分 $\{\{1,2\},\{3\}\}$），故中译本未收录。）
+
+\section*{B--2}\label{sol:2022B2}\qquad{\small（见试题第 \pageref{prob:2022B2} 页）}
+$n$ 的可能值是 $1$ 与 $7$。
+
+显然集合 $S=\{0\}$ 有效。假设 $S\ne\{0\}$ 是满足给定条件的有限集；特别地，$S$ 不能由一组共线向量构成，否则 $\{v\times w:v,w\in S\}=\{0\}$。断言 $S$ 不能含任何范数 $\|v\|\ne1$ 的非零向量 $v$。反设不然，设 $w\in S$ 是与 $v$ 不共线的向量。则 $S$ 必含非零向量 $u_{1}=v\times w$，以及由 $u_{n}=v\times u_{n-1}$ 归纳定义的后继向量 $u_{n}$。由于由构造每个 $u_{n}$ 与 $v$ 正交，有 $\|u_{n}\|=\|v\|\|u_{n-1}\|$，故 $\|u_{n}\|=\|v\|^{n-1}\|u_{1}\|$。序列 $\|u_{n}\|$ 由互不相同的数构成，故 $S$ 无穷，矛盾。这证明断言，故 $S$ 中每个非零向量都是单位向量。
+
+其次注意 $S$ 中任何一对向量 $v,w$ 要么共线、要么正交：由断言 $v,w$ 都是单位向量，且若 $v,w$ 不共线则 $v\times w\in S$ 必是单位向量，故 $v\perp w$。现选 $S$ 中任何一对不共线向量 $v_{1},v_{2}$，写 $v_{3}=v_{1}\times v_{2}$。则 $\{v_{1},v_{2},v_{3}\}$ 是 $\RR^{3}$ 的标准正交基，且推出所有这些向量都在 $S$ 中：$0$、$v_{1}$、$v_{2}$、$v_{3}$、$-v_{1}=v_{3}\times v_{2}$、$-v_{2}=v_{1}\times v_{3}$、$-v_{3}=v_{2}\times v_{1}$。另一方面，$S$ 不能含这七个之外的任何向量，因为 $S$ 中任何其他向量 $w$ 必同时与 $v_{1},v_{2},v_{3}$ 都正交。
+
+故任何满足给定条件的集合 $S\ne\{0\}$ 必形如 $\{0,\pm v_{1},\pm v_{2},\pm v_{3}\}$，其中 $\{v_{1},v_{2},v_{3}\}$ 是 $\RR^{3}$ 的标准正交基。显然这种形式的任何集合满足给定条件。得出结论：答案为 $n=1$ 或 $n=7$。
+
+\section*{B--3}\label{sol:2022B3}\qquad{\small（见试题第 \pageref{prob:2022B3} 页）}
+答案为是。设 $R_{0},B_{0}\subset\RR^{+}$ 是过程开始时红、蓝数之集，$R_{n},B_{n}$ 是 $n$ 步后红、蓝数之集。断言 $R_{2}=\RR^{+}$。
+
+先注意若 $y\in B_{1}$，则 $y/2\in R_{1}$。即数 $y$ 与 $2y$ 在初始染色中必颜色相反，然后 $3y/2$ 必与 $y$ 或 $2y$ 之一同色。
+
+现用反证法假设 $x\in B_{2}$。则四个数 $x,2x,3x,4x$ 中，每隔一个的数必在 $R_{1}$、另外两个在 $B_{1}$。由前一观察，$2x$ 与 $4x$ 不能都在 $B_{1}$；推出 $2x,4x\in R_{1}$ 且 $x,3x\in B_{1}$。再由前一观察，$x/2$ 与 $3x/2$ 必都在 $R_{1}$，但那样 $x=3x/2-x/2$ 在 $R_{2}$，矛盾。得出结论 $R_{2}=\RR^{+}$，正如所求。
+
+\section*{B--4}\label{sol:2022B4}\qquad{\small（见试题第 \pageref{prob:2022B4} 页）}
+所求 $n$ 的值是从 $9$ 开始的 $3$ 的倍数。注意题中``不同''按``两两不同''（即没有两个相等）理解。见下面注记。
+
+先证这样的序列只可能在 $n$ 被 $3$ 整除时出现。若 $d_{1}$ 与 $d_{2}$ 是对某 $m$ 的等差数列 $\{x_{m},x_{m+1},x_{m+2}\}$ 与\allowbreak\ $\{x_{m+1},x_{m+2},x_{m+3}\}$ 的公共公差，则 $d_{2}\in\{d_{1},2d_{1},d_{1}/2\}$。通过缩放可假设出现的最小公公差是 $1$；此时所有公公差都是整数。通过平移，可假设 $x_{i}$ 本身都是整数。现观察序列中任何三个连续项模 $3$ 都有两两不同的余数，迫使 $n$ 被 $3$ 整除。
+
+其次观察对任何 $m\ge2$，通过拼接等差数列
+\begin{gather*}
+(1,3,\dots,4m-3,4m-1),\\
+4m-2,\ (4m,4m-4,\dots,4,0),\ 2
+\end{gather*}
+得到长度为 $3m+3=(2m-1)+1+(m+1)+2$ 的所需形式序列。看到没有重复项：第一个括号序列由奇数构成；第二个序列由 $4$ 的倍数构成；剩余的数 $2$ 与 $4m-2$ 不同（因为 $m\ge2$）但都模 $4$ 同余于 $2$。
+
+还需证 $n=6$ 时不存在这样的序列。可无损地假设各等差数列中的最小公公差为 $1$ 且对 $\{x_{1},x_{2},x_{3}\}$ 出现；按需缩放、平移与反转序列，可假设 $x_{1}=0$ 且 $(x_{2},x_{3})\in\{(1,2),(2,1)\}$。则有 $x_{4}=3$ 且
+\[
+(x_{5},x_{6})\in\{(4,5),(-1,-5),(-1,7),(5,4),(5,7)\}.
+\]
+这些情形中没有一个使 $\{x_{5},x_{6},0\}$ 构成等差数列。
+
+\noindent\textbf{注：}若把题中的``不同''理解为``不全相等''，问题会变得更简单：同样的论证表明 $n$ 必为 $3$ 的倍数，而此时适当重复序列 $-1,0,1$ 即可。
+
+\section*{B--5}\label{sol:2022B5}\qquad{\small（见试题第 \pageref{prob:2022B5} 页）}
+\noindent\textbf{解法一：}答案为 $p\le1/4$。先证 $p>1/4$ 不满足所需条件。对 $p>1/3$，$P(0,1)=1-2p<p=P(1,1)$。对 $p=1/3$，容易算出 $P(0,1,2)=1/9<2/9=P(1,1,2)$。现假设 $1/4<p<1/3$，考虑 $(b,a_{1},a_{2},a_{3},\ldots,a_{n})=(1,1,2,4,\ldots,2^{n-1})$。方程
+\[
+X_{1}+2X_{2}+\cdots+2^{n-1}X_{n}=0
+\]
+在 $X_{j}\in\{0,\pm1\}$ 下的唯一解是 $X_{1}=\cdots=X_{n}=0$；故 $P(0,1,2,\ldots,2^{n-1})=(1-2p)^{n}$。另一方面，方程
+\[
+X_{1}+2X_{2}+\cdots+2^{n-1}X_{n}=1
+\]
+在 $X_{j}\in\{0,\pm1\}$ 下的解为
+\begin{gather*}
+(X_{1},X_{2},\ldots,X_{n})=(1,0,\ldots,0),(-1,1,0,\ldots,0),\\
+(-1,-1,1,0,\ldots,0),\ldots,(-1,-1,\ldots,-1,1),
+\end{gather*}
+故
+\begin{align*}
+&P(1,1,2,\ldots,2^{n-1})\\
+&=p(1-2p)^{n-1}+p^{2}(1-2p)^{n-2}+\cdots+p^{n}\\
+&=p\frac{(1-2p)^{n}-p^{n}}{1-3p}.
+\end{align*}
+由此不等式 $P(0,1,2,\ldots,2^{n-1})\ge P(1,1,2,\ldots,2^{n-1})$ 等价于
+\[
+p^{n+1}\ge(4p-1)(1-2p)^{n},
+\]
+但这对足够大的 $n$ 不成立，因为 $4p-1>0$ 且 $p<1-2p$。
+
+现假设 $p\le1/4$；要证对任意 $a_{1},\ldots,a_{n}$ 与 $b\ne0$ 有 $P(0,a_{1},\ldots,a_{n})\ge P(b,a_{1},\ldots,a_{n})$。定义多项式
+\[
+f(x)=px+px^{-1}+1-2p,
+\]
+并观察 $P(b,a_{1},\ldots,a_{n})$ 是 $f(x^{a_{1}})f(x^{a_{2}})\cdots f(x^{a_{n}})$ 中 $x^{b}$ 的系数。可写
+\[
+f(x^{a_{1}})f(x^{a_{2}})\cdots f(x^{a_{n}})=g(x)g(x^{-1})
+\]
+对某个实多项式 $g$：确实，若定义 $\alpha=\frac{1-2p+\sqrt{1-4p}}{2p}>0$，则 $f(x)=\frac{p}{\alpha}(x+\alpha)(x^{-1}+\alpha)$，故可用
+\[
+g(x)=\left(\frac{p}{\alpha}\right)^{n/2}(x^{a_{1}}+\alpha)\cdots(x^{a_{n}}+\alpha).
+\]
+
+现只需证在 $g(x)g(x^{-1})$ 中，$x^{0}$ 的系数至少与任何 $b\ne0$ 的 $x^{b}$ 系数一样大。由于 $g(x)g(x^{-1})$ 在倒转 $x$ 下对称，可假设 $b>0$。若写 $g(x)=c_{0}x^{0}+\cdots+c_{m}x^{m}$，则 $g(x)g(x^{-1})$ 中 $x^{0}$ 与 $x^{b}$ 的系数分别是 $c_{0}^{2}+c_{1}^{2}+\cdots+c_{m}^{2}$ 与 $c_{0}c_{b}+c_{1}c_{b+1}+\cdots+c_{m-b}c_{m}$。但
+\begin{align*}
+&2(c_{0}c_{b}+c_{1}c_{b+1}+\cdots+c_{m-b}c_{m})\\
+&\le(c_{0}^{2}+c_{b}^{2})+(c_{1}^{2}+c_{b+1}^{2})+\cdots+(c_{m-b}^{2}+c_{m}^{2})\\
+&\le2(c_{0}^{2}+\cdots+c_{m}^{2}),
+\end{align*}
+结果由此得出。
+
+\noindent\textbf{解法二：}（Yuval Peres 给出）必要性 $p\le\frac14$ 同解法一。为证充分性，引入如下概念：对取有限多个整数值的随机变量 $X$，定义\emph{特征函数}
+\[
+\varphi_{X}(\theta)=\sum_{\ell\in\ZZ}P(X=\ell)e^{i\ell\theta}
+\]
+（即 $e^{iX\theta}$ 的期望值，或 $X$ 所对应的概率测度的 Fourier 变换）。我们用这些函数的两个明显性质：
+\begin{itemize}
+\item 若 $X$ 与 $Y$ 独立，则 $\varphi_{X+Y}(\theta)=\varphi_{X}(\theta)\varphi_{Y}(\theta)$。（译注：原文误作 $\varphi_{X}(\theta)+\varphi_{Y}(\theta)$。）
+\item 对任何 $b\in\ZZ$，
+\[
+P(X=b)=\frac1{2\pi}\int_{0}^{2\pi}e^{-ib\theta}\varphi_{X}(\theta)\,d\theta.
+\]
+（译注：原文积分号前的系数误作 $\frac12$，应为 $\frac1{2\pi}$。）特别地，若对所有 $\theta$ 有 $\varphi_{X}(\theta)\ge0$，则 $P(X=b)\le P(X=0)$。
+\end{itemize}
+
+对 $p\le\frac14$，有
+\[
+\varphi_{X_{k}}(\theta)=(1-2p)+2p\cos(\theta)\ge0.
+\]
+故对 $a_{1},\dots,a_{n}\in\ZZ$，随机变量 $S=a_{1}X_{1}+\cdots+a_{n}X_{n}$ 满足
+\[
+\varphi_{S}(\theta)=\prod_{k=1}^{n}\varphi_{a_{k}X_{k}}(\theta)=\prod_{k=1}^{n}\varphi_{X_{k}}(a_{k}\theta)\ge0.
+\]
+于是可推出对任何 $b\in\ZZ$ 有 $P(S=b)\le P(S=0)$，正如所求。
+
+\section*{B--6}\label{sol:2022B6}\qquad{\small（见试题第 \pageref{prob:2022B6} 页）}
+仅有的这样的函数是 $f(x)=\frac1{1+cx}$（$c\ge0$ 为某常数，$c=0$ 时给出常函数 $f(x)=1$）。注意题中 $\RR^{+}$ 指正实数集、不含 $0$。
+
+为方便，在此重现给定方程：
+\begin{equation}\label{eq:2022-1}
+f(xf(y))+f(yf(x))=1+f(x+y).
+\end{equation}
+
+先证
+\begin{equation}\label{eq:2022-2}
+\lim_{x\to0^{+}}f(x)=1.
+\end{equation}
+设
+\[
+L_{-}=\liminf_{x\to0^{+}}f(x),\quad
+L_{+}=\limsup_{x\to0^{+}}f(x).
+\]
+对任何固定 $y$，由 \eqref{eq:2022-1}
+\begin{align*}
+L_{+}&=\limsup_{x\to0^{+}}f(xf(y))\\
+&\le\limsup_{x\to0^{+}}(1+f(x+y))=1+f(y)<\infty.
+\end{align*}
+故 $x\to0^{+}$ 时 $xf(x)\to0$。在 \eqref{eq:2022-2} 中取 $y=x$，
+\begin{align*}
+2L_{+}&=\limsup_{x\to0^{+}}2f(xf(x))\\
+&=\limsup_{x\to0^{+}}(1+f(2x))=1+L_{+}\\
+2L_{-}&=\liminf_{x\to0^{+}}2f(xf(x))\\
+&=\liminf_{x\to0^{+}}(1+f(2x))=1+L_{-}
+\end{align*}
+故 $L_{-}=L_{+}=1$，确认 \eqref{eq:2022-2}。
+
+其次确认
+\begin{equation}\label{eq:2022-3}
+f(x)\ge1\text{ 对所有 }x>0\ \Longrightarrow\ f(x)=1\text{ 对所有 }x>0.
+\end{equation}
+假设对所有 $x>0$ 有 $f(x)\ge1$。对 $0<c\le\infty$，令 $S_{c}=\sup\{f(x):0<x\le c\}$；对 $c<\infty$，\eqref{eq:2022-2} 推出 $S_{c}<\infty$。若存在 $f(y)>1$ 的 $y>0$，则由 \eqref{eq:2022-1} 有 $f(x+y)-f(xf(y))=f(yf(x))-1\ge0$；故
+\[
+S_{c}=S_{(c-y)f(y)}\qquad\left(c\ge c_{0}=\frac{yf(y)}{f(y)-1}\right)
+\]
+且（因 $(c-y)f(y)-c_{0}=f(y)(c-c_{0})$）迭代此构造表明对任何 $c>c_{0}$ 有 $S_{\infty}=S_{c}$。任何情形都推出
+\begin{equation}\label{eq:2022-4}
+f(x)\ge1\text{ 对所有 }x>0\ \Longrightarrow\ S_{\infty}<\infty.
+\end{equation}
+仍假设对所有 $x>0$ 有 $f(x)\ge1$，注意由 \eqref{eq:2022-1} 取 $x=y$，
+\[
+f(xf(x))=\frac12(1+f(2x)).
+\]
+由于由 \eqref{eq:2022-2} 当 $x\to0^{+}$ 时 $xf(x)\to0$、当 $x\to\infty$ 时 $xf(x)\to\infty$，由介值定理 $xf(x)$ 取遍所有正实数值。推出 $2S_{\infty}\le1+S_{\infty}$，故 $S_{\infty}=1$；这证明 \eqref{eq:2022-3}。
+
+此后可假设对某个 $x>0$ 有 $f(x)<1$。其次检查
+\begin{equation}\label{eq:2022-5}
+\lim_{x\to\infty}f(x)=0.
+\end{equation}
+令 $I=\inf\{f(x):x>0\}<1$，选 $\epsilon\in(0,(1-I)/2)$ 与使 $f(y)<I+\epsilon$ 的 $y>0$。则对所有 $x$ 必须有 $xf(x)\ne y$，否则
+\[
+1+I\le1+f(2x)=2f(y)<2I+2\epsilon,
+\]
+矛盾。由于由 \eqref{eq:2022-2} 当 $x\to0^{+}$ 时 $xf(x)\to0$，由介值定理 $\sup\{xf(x):x>0\}<\infty$，给出 \eqref{eq:2022-5}。
+
+由 \eqref{eq:2022-2} 加 \eqref{eq:2022-5}，$f^{-1}(1/2)$ 非空且紧。现可简化：注意若 $f(x)$ 满足原方程，则对任何 $c>0$，$f(cx)$ 也满足；故可假设 $f^{-1}(1/2)$ 的最小元素为 $1$，此时需证 $f(x)=\frac1{1+x}$。
+
+其次证明
+\begin{equation}\label{eq:2022-8}
+\lim_{x\to\infty}xf(x)=1.
+\end{equation}
+对所有 $x>0$，由 \eqref{eq:2022-1} 取 $y=x$，
+\begin{equation}\label{eq:8a}
+f(xf(x))=\frac12(1+f(2x))>\frac12=f(1),
+\end{equation}
+故特别 $xf(x)\ne1$。如 \eqref{eq:2022-5} 的证明，这推出对所有 $x>0$ 有 $xf(x)<1$。然而由 \eqref{eq:2022-5} 与 \eqref{eq:8a} 有 $x\to\infty$ 时 $f(xf(x))\to\frac12$，给出 \eqref{eq:2022-8}。
+
+在 \eqref{eq:2022-1} 中作代换 $y\mapsto xy$，
+\[
+f(xf(xy))+f(xyf(x))=1+f(x+xy).
+\]
+取 $x\to\infty$ 的极限并应用 \eqref{eq:2022-8} 得
+\begin{equation}\label{eq:2022-9}
+f(1/y)+f(y)=1.
+\end{equation}
+把 \eqref{eq:2022-1} 与 \eqref{eq:2022-9} 结合得
+\[
+f(xf(y))=f(x+y)+f\left(\frac1{yf(x)}\right).
+\]
+两边乘以 $xf(y)$，再取 $x\to\infty$ 的极限得
+\begin{align*}
+1&=\lim_{x\to\infty}xf(y)f(x+y)+\lim_{x\to\infty}xf(y)f\left(\frac1{yf(x)}\right)\\
+&=f(y)+\lim_{x\to\infty}xf(y)\,yf(x)\\
+&=f(y)+yf(y)
+\end{align*}
+解出 $f(y)$ 得 $f(y)=\frac1{1+y}$，正如所求。
+
+\noindent\textbf{注：}上述方法还可有若干变体。例如，一旦有了 \eqref{eq:2022-5}（即 $\lim_{x\to\infty}f(x)=0$），就可如下确立 $f$ 单调递减。先验证
+\begin{equation}\label{eq:2022-6}
+f(x)<1\quad\text{对所有 }x>0.
+\end{equation}
+反设对某个 $x$ 有 $f(x)=1$。由 \eqref{eq:2022-1}，
+\[
+f(2x)+1=2f(xf(x))=2f(x)=2,
+\]
+故 $f(2x)=1$。由此 $f^{-1}(1)$ 是无限集，与 \eqref{eq:2022-5} 矛盾。
+
+接着验证
+\begin{equation}\label{eq:2022-7}
+x<y\ \Longrightarrow\ f(x)>f(y).
+\end{equation}
+对 $x<y$，在 \eqref{eq:2022-1} 中作代换 $x\mapsto y-x$，得
+\begin{align*}
+1+f(y)&=f(xf(y-x))+f((y-x)f(x))\\
+&<1+f((y-x)f(x)),
+\end{align*}
+故 $f((y-x)f(x))>f(y)$。由于当 $x\to y^{-}$ 时 $(y-x)f(x)\to0$、当 $x\to0^{+}$ 时 $(y-x)f(x)\to y$，当 $x$ 跑遍 $(0,y)$ 时 $(y-x)f(x)$ 取遍 $(0,y)$ 中的所有值；这证明 \eqref{eq:2022-7}。
