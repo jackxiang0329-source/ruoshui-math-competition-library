@@ -1,0 +1,220 @@
+\section*{一、二年级题目}
+
+\begin{enumerate}[label=\arabic*.]
+\item 由于
+\[
+x_{n+1}\le 2\sqrt{x_{n-1}x_n}-x_n\le(x_{n-1}+x_n)-x_n=x_{n-1},
+\]
+序列 $\{x_{2n},n\ge 1\}$ 和 $\{x_{2n-1},n\ge 1\}$ 递减且有下界，故它们收敛。设 $a=\displaystyle\lim_{n\to\infty}x_{2n}$，$b=\displaystyle\lim_{n\to\infty}x_{2n-1}$，$a,b\ge 0$。则 $a\le 2\sqrt{ab}-b$，即 $a+b\le 2\sqrt{ab}$。故 $a=b$ 是序列 $\{x_n\}$ 的唯一极限点，即 $\displaystyle\lim_{n\to\infty}x_n=a$。
+
+\item 显然 $\sum_{k=1}^{n}\tau(k)\ge n$。若 $\sigma=\begin{pmatrix}1&2&3&\ldots&n\\n&1&2&\ldots&n-1\end{pmatrix}$，则对所有 $1\le k\le n$ 有 $\tau(k)=1$。故值 $n$ 可达。
+
+对某 $k_0$ 有 $\sigma(k_0)=1$，故 $\tau(k_0)=1$。因此 $\sum_{k=1}^{n}\tau(k)\le 1+(n-1)\cdot n$。若 $\sigma=\begin{pmatrix}1&2&3&4&\ldots&n\\1&n&2&3&\ldots&n-1\end{pmatrix}$，则 $\tau(1)=1$ 且对 $2\le k\le n$ 有 $\tau(k)=n$。故值 $n^{2}-n+1$ 也可达。
+
+\textbf{答案：}最小值为 $n$，最大值为 $n^{2}-n+1$。
+
+\item 考虑坐标为 $\left(\cos\dfrac{2\pi k}{5},\sin\dfrac{2\pi k}{5},h_k\right)$（$1\le k\le 5$）的点 $A_k$。这些点在平面 $Oxy$ 上的投影是正五边形的顶点。设 $a=\sin\dfrac{2\pi}{5}$，$b=\sin\dfrac{4\pi}{5}$，$h_1=b$，$h_2=-a$，$h_3=a$，$h_4=-b$，$h_5=0$。则这些点在平面 $Oyz$ 上的投影坐标分别为 $(a,b)$、$(b,-a)$、$(-b,a)$、$(-a,-b)$、$(0,0)$，因此它们是正方形的顶点和中心。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  % 左图：正五边形（投影到平面 Oxy）
+  \draw[thick] (0,0) -- (1.176,0.809) -- (0.727,1.809) -- (-0.727,1.809) -- (-1.176,0.809) -- cycle;
+  \node[below] at (0,-0.3) {正五边形};
+  \node at (0,1.0) {平面 $Oxy$};
+  % 右图：正方形（投影到平面 Oyz）
+  \draw[thick] (3.5,0.5) -- (4.5,0.5) -- (4.5,-0.5) -- (3.5,-0.5) -- cycle;
+  \fill (4.0,0) circle (1.5pt);
+  \node[below] at (4.0,-0.8) {正方形和中心};
+  \node at (4.0,0.9) {平面 $Oyz$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{答案：}存在。
+
+\item 由于对所有 $x\in(a,b)$ 有 $f(a)<f(x)<f(b)$，点 $c$ 的条件可改写为
+\[
+\frac{f'(c)}{\sqrt{(f(c)-f(a))(f(b)-f(c))}}=\frac{1}{\sqrt{(c-a)(b-c)}}.
+\]
+设 $g(x)=\dfrac{2f(x)-f(a)-f(b)}{f(b)-f(a)}$，$h(x)=\dfrac{2x-a-b}{b-a}$（$x\in[a,b]$）。这两个函数在 $[a,b]$ 上递增，且 $g(a)=h(a)=-1$，$g(b)=h(b)=1$。故函数 $G(x)=\arcsin g(x)$ 和 $H(x)=\arcsin h(x)$ 在 $x\in[a,b]$ 上良定义。易验证 $G,H\in C([a,b])$，且存在导数
+\[
+G'(x)=\frac{f'(x)}{\sqrt{(f(x)-f(a))(f(b)-f(x))}},\qquad
+H'(x)=\frac{1}{\sqrt{(x-a)(b-x)}},\quad x\in(a,b).
+\]
+由于 $(G-H)(a)=(G-H)(b)=0$，由 Rolle 定理存在点 $c\in(a,b)$ 使 $(G-H)'(c)=0$，即 $G'(c)=H'(c)$，证明完成。
+
+\item 注意
+\[
+(A+2B-I)^{2}=(A^{2}+2BA)+2(2B^{2}+AB)-2A-4B+I
+=(3B-A+I)+2(3A-B-I)-2A-4B+I=3(A-B).
+\]
+因此 $\det\,3(A-B)=3^{n}\det(A-B)=(\det(A+2B-I))^{2}\ge 0$。
+
+还需证明 $\det(A+2B-I)\neq 0$。事实上，若 $\det(A+2B-I)=0$，则存在非零向量 $x$ 使 $(A+2B-I)x=0$，故 $(A-B)x=0$。于是 $Ax+2Bx=x$ 且 $Ax=Bx$，即 $Ax=Bx=\dfrac13x$。但此时
+\[
+(A^{2}+2BA)x=\frac13x\neq(3B-A+I)x=\frac53x,
+\]
+矛盾。因此 $\det(A+2B-I)\neq 0$ 且 $\det(A-B)>0$。
+
+\textbf{注 1} 条件由例如矩阵 $A=\dfrac89I$ 和 $B=\dfrac59I$ 满足。
+
+\item 注意
+\[
+\frac{\sin^{2}2\beta}{2\sin(\alpha+\beta)\sin(\beta-\alpha)}=\frac{1-\cos^{2}2\beta}{\cos2\alpha-\cos2\beta}.
+\]
+函数 $f_\alpha(x)=\dfrac{1-x^{2}}{\cos2\alpha-x}$ 在 $[-1,\cos2\alpha)$ 上递增，因为
+\[
+f'_\alpha(x)=\frac{x^{2}-2x\cos2\alpha+1}{(\cos2\alpha-x)^{2}}>0.
+\]
+由于 $2\alpha<2\alpha+2\delta\le 2\beta\le\pi$，有 $-1\le\cos2\beta\le\cos2(\alpha+\delta)<\cos2\alpha$，故
+\[
+\frac{\sin^{2}2\beta}{2\sin(\alpha+\beta)\sin(\beta-\alpha)}=f_\alpha(\cos2\beta)\le f_\alpha(\cos(2\alpha+2\delta))=\frac{\sin^{2}(2\alpha+2\delta)}{2\sin(2\alpha+\delta)\sin\delta}.
+\]
+因此
+\[
+\frac{\sin\delta\sin^{2}2\beta}{\sin2\alpha\sin(\alpha+\beta)\sin(\beta-\alpha)}\le\frac{\sin(2\alpha+2\delta)}{\sin2\alpha}\cdot\frac{\sin(2\alpha+2\delta)}{\sin(2\alpha+\delta)}.
+\]
+最后，由于函数 $\dfrac{\sin t}{t}$ 在 $(0,\pi]$ 上递减且 $\delta\le\alpha$，
+\[
+\frac{\sin(2\alpha+2\delta)}{\sin2\alpha}<\frac{2\alpha+2\delta}{2\alpha}\le 2
+\]
+且
+\[
+\frac{\sin(2\alpha+2\delta)}{\sin(2\alpha+\delta)}<\frac{2\alpha+2\delta}{2\alpha+\delta}\le\frac43.
+\]
+故
+\[
+\frac{\sin^{2}2\beta}{\sin(\alpha+\beta)\sin(\beta-\alpha)}<\frac83,
+\]
+即 $3\sin\delta\sin^{2}2\beta<8\sin2\alpha\sin(\alpha+\beta)\sin(\beta-\alpha)$，证明完成。
+
+\item 对 $n\ge 1$ 设 $e^{(n)}=(e^{(n)}_1,e^{(n)}_2,\ldots)$，其中 $e^{(n)}_k=1$（$k=n$），$e^{(n)}_k=0$（$k\neq n$）。固定任意 $m\ge 1$，证明存在数 $\alpha_m,\beta_m\in\R$，使对所有 $x\in\R^{\infty}$ 有 $f_m(x)=\alpha_mx_m+\beta_mx_{m+1}$。对任意 $x\in\R^{\infty}$ 和 $t\in\R$ 考虑
+\[
+y(t)=t\left(x-x_me^{(m)}-x_{m+1}e^{(m+1)}\right)+e^{(m+1)}=(tx_1,tx_2,\ldots,tx_{m-1},0,1,tx_{m+2},\ldots)\in\R^{\infty}.
+\]
+由条件 1)，$f(y(t))=tf\left(x-x_me^{(m)}-x_{m+1}e^{(m+1)}\right)+f(e^{(m+1)})$。由于 $y_m(t)=0<y_{m+1}(t)=1$，由条件 2) 有 $y_m(t)<f_m(y(t))$，即
+\[
+0<tf_m\left(x-x_me^{(m)}-x_{m+1}e^{(m+1)}\right)+f_m(e^{(m+1)})
+\]
+对所有 $t\in\R$ 成立。故 $f_m\left(x-x_me^{(m)}-x_{m+1}e^{(m+1)}\right)=0$，从而 $f_m(x)=x_mf_m(e^{(m)})+x_{m+1}f_m(e^{(m+1)})$，可取 $\alpha_m=f_m(e^{(m)})$、$\beta_m=f_m(e^{(m+1)})$。
+
+易验证不等式 $x_m<f_m(x)=\alpha_mx_m+\beta_mx_{m+1}$，即
+\[
+(1-\alpha_m-\beta_m)x_m<\beta_m(x_{m+1}-x_m),
+\]
+对所有 $x_m<x_{m+1}$ 成立，当且仅当 $\alpha_m+\beta_m=1$ 且 $\beta_m>0$。
+
+因此
+\[
+f(x)=\left((1-\beta_1)x_1+\beta_1x_2,(1-\beta_2)x_2+\beta_2x_3,\ldots,(1-\beta_m)x_m+\beta_mx_{m+1},\ldots\right),\quad x\in\R^{\infty},
+\]
+其中 $\beta_1,\beta_2,\ldots,\beta_m,\ldots$ 为正数。所有这些函数都满足题设条件。
+
+\textbf{答案：}
+\[
+f(x_1,x_2,\ldots)=\left(x_1+\beta_1(x_2-x_1),x_2+\beta_2(x_3-x_2),\ldots,x_m+\beta_m(x_{m+1}-x_m),\ldots\right),
+\]
+其中 $\beta_1,\beta_2,\ldots,\beta_m,\ldots$ 是任意正数。
+\end{enumerate}
+
+\section*{三、四年级题目}
+
+\begin{enumerate}[label=\arabic*.,start=1]
+\item 考虑 $2n$ 个形如 $\bigcap_{k=1}^{n}B_k$ 的集合，其中对每个 $1\le k\le n$，$B_k=A_k$ 或 $B_k=\R\setminus A_k$。这些集合两两不交且属于 $H$，而 $H$ 中的每个集合都是其中某些集合的并。因此，若其中有 $m$ 个非空集合，则 $H$ 恰好含 $2^m$ 个集合。条件 $A_i\subset\bigcup_{j\neq i}A_j$（$1\le i\le n$）当且仅当没有只属于 $A_1,\ldots,A_n$ 中某一个集合的元素时满足。因此 $m\le 2^n-n$，且显然可达到等号。
+
+\textbf{答案：}$2^{2^n-n}$ 个集合。
+
+\item 由于所有函数 $f_n$ 的周期为 $1$，只需证明存在一个在 $[0,1]$ 上对 Lebesgue 测度 $\lambda$ 几乎处处收敛到 $0$ 的子序列。若我们能证明在 $[0,1]$ 上当 $n\to\infty$ 时 $f_n\xrightarrow{\lambda}0$，则由 Riesz 定理可推出这一点。对任意 $0<\varepsilon<1$，
+\[
+\lambda(\{x\in[0,1]:|f_n(x)|>\varepsilon\})=a_n\lambda\left(\left\{x\in\left[0,\frac1{a_n}\right]:a_nx>\varepsilon^{1/n}\right\}\right)
+=\lambda(\{t\in[0,1]:t>\varepsilon^{1/n}\})=1-\varepsilon^{1/n}\to 0,\quad n\to\infty
+\]
+（这里用了代换 $t=a_nx$），证明完成。
+
+\textbf{答案：}是的。
+
+\item 注意当 $x\to+\infty$ 时 $\dfrac1{x^{3n-1}e^{x^{3}/3}}\to+\infty$。由 L'Hospital 法则，
+\[
+\begin{aligned}
+&\lim_{x\to+\infty}\frac{\int_{0}^{x}e^{t^{3}/3}\dd t-\left(\frac{c_1}{x^{2}}+\frac{c_2}{x^{5}}+\cdots+\frac{c_n}{x^{3n-1}}\right)e^{x^{3}/3}}{\frac1{x^{3n-1}}e^{x^{3}/3}}\\\\
+&=\lim_{x\to+\infty}\frac{\left(1+\frac{2c_1}{x^{3}}+\frac{5c_2}{x^{6}}+\cdots+\frac{(3n-1)c_n}{x^{3n}}\right)e^{x^{3}/3}-c_1-\frac{c_2}{x^{3}}-\cdots-\frac{c_n}{x^{3n-3}}}{\left(\frac1{x^{3n-3}}-\frac{3n-1}{x^{3n}}\right)e^{x^{3}/3}}.
+\end{aligned}
+\]
+\[
+=\lim_{x\to+\infty}\left((1-c_1)x^{3n-3}+(2c_1-c_2)x^{3n-6}+\cdots+((3n-4)c_{n-1}-c_n)+o(1)\right)=0,
+\]
+只要取 $c_1=1$ 且 $(3k-4)c_{k-1}=c_k$（$2\le k\le n$），即 $c_k=2\cdot5\cdot\ldots\cdot(3k-4)$（$2\le k\le n$）。
+
+\textbf{另一种解法} 对 $t>0$ 分部积分 $n$ 次：
+\[
+\int e^{t^{3}/3}\dd t=\int\frac1{t^{2}}\dd e^{t^{3}/3}=\frac{e^{t^{3}/3}}{t^{2}}+\int\frac{2}{t^{3}}e^{t^{3}/3}\dd t=\frac{e^{t^{3}/3}}{t^{2}}+\int\frac{2}{t^{5}}\dd e^{t^{3}/3}
+\]
+\[
+=\frac{e^{t^{3}/3}}{t^{2}}+\frac{2e^{t^{3}/3}}{t^{5}}+\int\frac{2\cdot5}{t^{6}}e^{t^{3}/3}\dd t=\cdots=\frac{c_1e^{t^{3}/3}}{t^{2}}+\frac{c_2e^{t^{3}/3}}{t^{5}}+\cdots+\frac{c_ne^{t^{3}/3}}{t^{3n-1}}+\int\frac{c_{n+1}}{t^{3n}}e^{t^{3}/3}\dd t,
+\]
+其中 $c_1=1$，$c_k=2\cdot5\cdot\ldots\cdot(3k-4)$（$k\ge 2$）。故对 $x>1$，
+\[
+\frac{e^{-x^{3}/3}}{x}\int_{0}^{x}e^{t^{3}/3}\dd t
+=\frac{e^{-x^{3}/3}}{x}\left(\int_{0}^{1}e^{t^{3}/3}\dd t+\sum_{k=1}^{n}\frac{c_ke^{t^{3}/3}}{t^{3k-1}}\Big|_{1}^{x}+\int_{1}^{x}\frac{c_{n+1}}{t^{3n}}e^{t^{3}/3}\dd t\right)
+\]
+\[
+=\sum_{k=1}^{n}\frac{c_k}{x^{3k-1}}+e^{-x^{3}/3}\left(\int_{0}^{1}e^{t^{3}/3}\dd t-\sum_{k=1}^{n}c_ke^{1/3}+\int_{1}^{x}\frac{c_{n+1}}{t^{3n}}e^{t^{3}/3}\dd t\right).
+\]
+由于当 $x\to+\infty$ 时 $e^{-x^{3}/3}=o\left(\dfrac1{x^{3n-1}}\right)$，只需证明 $e^{-x^{3}/3}\int_{1}^{x}\dfrac1{t^{3n}}e^{t^{3}/3}\dd t=o\left(\dfrac1{x^{3n-1}}\right)$（$x\to+\infty$）。确实，由 L'Hospital 法则，
+\[
+\lim_{x\to+\infty}\frac{\int_{1}^{x}\dfrac1{t^{3n}}e^{t^{3}/3}\dd t}{\dfrac1{x^{3n-1}}e^{x^{3}/3}}
+=\lim_{x\to+\infty}\frac{\dfrac1{x^{3n}}e^{x^{3}/3}}{\left(\dfrac1{x^{3n-3}}-\dfrac{3n-1}{x^{3n}}\right)e^{x^{3}/3}}=\lim_{x\to+\infty}\frac1{x^{3n-3}}=0.
+\]
+
+\item 考虑 $\R^{n}$ 中满足 $b=\|b\|\cdot f_1$ 和 $c=\|c\|\cdot f_2$ 的规范正交基 $f_1,\ldots,f_n$。若对应矩阵 $A$ 的算子在基 $\{f_k\}$ 下由矩阵 $\tilde A=(\tilde a_{ij})$ 确定，则 $\det(A+I)=\det(\tilde A+I)$。求矩阵 $\tilde A$ 的元素。由于 $A=bc^{T}+cb^{T}$，
+\[
+Af_1=\|b\|\cdot\|c\|\cdot(f_1f_2^{T}f_1+f_2f_1^{T}f_1)=\|b\|\cdot\|c\|\cdot f_2,
+\]
+类似地 $Af_2=\|b\|\cdot\|c\|\cdot f_1$，$Af_k=0$（$3\le k\le n$）。故 $\tilde a_{12}=\tilde a_{21}=\|b\|\cdot\|c\|$，其余 $\tilde a_{ij}=0$。因此 $\det(\tilde A+I)=1-\|b\|^{2}\cdot\|c\|^{2}$。
+
+\textbf{另一种解法} 由于 $A$ 是实对称矩阵，它有特征基。设 $\lambda_1,\lambda_2,\ldots,\lambda_n$ 是矩阵 $A$ 的特征值。则 $\det(A+I)=\prod_{k=1}^{n}(\lambda_k+1)$。矩阵 $bc^{T}$ 和 $cb^{T}$ 的秩都不超过 $1$，故 $\rk A\le\rk bc^{T}+\rk cb^{T}\le 2$。因此 $\lambda_1,\ldots,\lambda_n$ 中至多两个非零。可设 $\lambda_3=\cdots=\lambda_n=0$。注意 $c^{T}b=b^{T}c=0$，$c^{T}c=\|c\|^{2}$，$b^{T}b=\|b\|^{2}$。因此
+\[
+A^{2}=(bc^{T}+cb^{T})^{2}=b(c^{T}b)c^{T}+b(c^{T}c)b^{T}+c(b^{T}b)c^{T}+c(b^{T}c)b^{T}=\|c\|^{2}\cdot bb^{T}+\|b\|^{2}\cdot cc^{T}.
+\]
+数 $\lambda_1,\lambda_2$ 满足等式
+\[
+\lambda_1+\lambda_2=\tr A=b^{T}c+c^{T}b=0,\qquad
+\lambda_1^{2}+\lambda_2^{2}=\tr A^{2}=\|c\|^{2}\cdot b^{T}b+\|b\|^{2}\cdot c^{T}c=2\|b\|^{2}\cdot\|c\|^{2}.
+\]
+故 $\lambda_1=\|b\|\cdot\|c\|$，$\lambda_2=-\|b\|\cdot\|c\|$ 或反之。于是
+\[
+\det(A+I)=(\lambda_1+1)(\lambda_2+1)=1-\|b\|^{2}\cdot\|c\|^{2}.
+\]
+\textbf{答案：}$1-\|b\|^{2}\cdot\|c\|^{2}$。
+
+\item 见一、二年级第 5 题解答。
+
+\item 设 $P(\xi_1=i)=p_i$（$i\in\N\cup\{0\}$），$\eta_n=\min_{1\le k\le n}\xi_k$（$n\ge 1$）。则
+\[
+E\eta_n=\sum_{i\ge 0}i\,P(\eta_n=i)=\sum_{i\ge 1}P(\eta_n\ge i)=\sum_{i\ge 1}(1-p_0-p_1-\cdots-p_{i-1})^{n},
+\]
+因为 $P(\eta_n\ge i)=P(\xi_k>i-1,\ 1\le k\le n)=(1-p_0-p_1-\cdots-p_{i-1})^{n}$。
+
+由此
+\[
+(1-p_0)^{n}\le E\eta_n=\sum_{i\ge 1}(1-p_0-p_1-\cdots-p_{i-1})^{n}\le\sum_{i\ge 1}(1-p_0)^{n-1}(1-p_0-p_1-\cdots-p_{i-1})=(1-p_0)^{n-1}E\eta_1,
+\]
+故 $\displaystyle\lim_{n\to\infty}(E\eta_n)^{1/n}=1-p_0$。另一方面，
+\[
+\lim_{n\to\infty}(E\eta_n)^{1/n}=\lim_{n\to\infty}\left(\frac{q^n}{1-q^n}\right)^{1/n}=q.
+\]
+故 $1-p_0=q$，且
+\[
+E\eta_n-q^n=\frac{q^n}{1-q^n}-q^n=\frac{q^{2n}}{1-q^n}=\sum_{i\ge 2}(1-p_0-p_1-\cdots-p_{i-1})^{n}.
+\]
+与前面类似的推理得 $1-p_0-p_1=q^{2}$，且
+\[
+E\eta_n-q^n-q^{2n}=\sum_{i\ge 3}(1-p_0-p_1-\cdots-p_{i-1})^{n}.
+\]
+由归纳法得对每个 $i\ge 1$ 有 $1-p_0-p_1-\cdots-p_{i-1}=q^{i}$。故 $p_0=1-q$，$p_i=q^{i}-q^{i+1}=(1-q)q^{i}$（$i\ge 1$）。因此 $\xi_1$ 服从参数为 $1-q$ 的几何分布。
+
+\textbf{答案：}$P(\xi_1=i)=(1-q)q^{i}$（$i\ge 0$）。
+
+\item 设 $X=C([0,1])$，$L_n$ 为可被 $(t+1)^{n}$ 整除的多项式集合（$n\ge 1$）。显然 $L_{n+1}\subset L_n$（$n\ge 1$），且集合 $L=\bigcap_{n\ge 1}L_n=\{0\}$ 不在 $C([0,1])$ 中处处稠密。证明集合 $L_n$ 在 $C([0,1])$ 中处处稠密。由 Weierstrass 定理，对任意 $f\in C([0,1])$ 和 $\varepsilon>0$，存在多项式 $P$ 使 $\max_{t\in[0,1]}\left|P(t)-\dfrac{f(t)}{(t+1)^{n}}\right|<\dfrac{\varepsilon}{2^{n}}$，故 $\max_{t\in[0,1]}|(t+1)^{n}P(t)-f(t)|<\dfrac{\varepsilon}{2^{n}}\cdot\max_{t\in[0,1]}(t+1)^{n}=\varepsilon$。
+
+\textbf{答案：}不必。
+\end{enumerate}
