@@ -1,0 +1,478 @@
+\chapter{2025 年解答}
+
+第 86 届普特南数学竞赛于 2025 年 12 月 6 日（星期六）举行。
+
+\section*{A--1}\label{sol:2025A1}\qquad{\small（见试题第 \pageref{prob:2025A1} 页）}
+对每个 $k\ge0$，数 $2m_{k}+1$ 与 $2n_{k}+1$ 都是奇数，故其最大公因子 $d_{k}$ 必为奇数。对整数 $r$，记 $\mathrm{Odd}(r)$ 为 $r$ 的最大奇因子。则注意
+\begin{align*}
+\mathrm{Odd}(m_{k+1}-n_{k+1}) &= \mathrm{Odd}\left(\frac{2m_k+1}{d_k}-\frac{2n_k+1}{d_k}\right) \\
+  &= \mathrm{Odd}\left(\frac{m_k-n_k}{d_k}\right) \leq \mathrm{Odd}(m_k-n_k),
+\end{align*}
+当且仅当 $d_k=1$ 时取等号。
+
+故 $\mathrm{Odd}(m_k-n_k)$ 是正整数序列、非增、且仅在 $d_k>1$ 时减小。由此当 $k$ 超过某个 $K$ 后，序列 $\mathrm{Odd}(m_k-n_k)$ 必稳定，这蕴含对 $k>K$ 有 $d_k=1$；即对 $k>K$ 有 $2m_k+1$ 与 $2n_k+1$ 互素，正是所求。
+
+\section*{A--2}\label{sol:2025A2}\qquad{\small（见试题第 \pageref{prob:2025A2} 页）}
+答案为 $a=1/\pi$、$b=4/\pi^{2}$。
+
+\noindent\textbf{解法一：}把 $x$ 换成 $\pi-x$ 时给定不等式不变，故只需在 $x\in[0,\pi/2]$ 上考察。定义函数
+\[
+f(x)=\frac{\sin x}{x(\pi-x)},
+\]
+注意 $f$ 在 $(0,\pi/2]$ 上可微、且可由 $f(0)=1/\pi$ 连续延拓到 $x=0$。特别地，若 $a,b$ 满足所需条件，则 $a\le1/\pi$ 且 $b\ge f(\pi/2)=4/\pi^{2}$；故只需验证 $a=1/\pi$ 与 $b=4/\pi^{2}$ 满足条件。
+
+计算得 $f'(x)=\frac{g(x)}{x^{2}(\pi-x)^{2}}$，其中
+\[
+g(x)=x(\pi-x)\cos x-(\pi-2x)\sin x.
+\]
+断言对所有 $x\in(0,\pi/2)$ 有 $g(x)>0$。确实，注意 $g(0)=g(\pi/2)=0$ 且
+\[
+g'(x)=(x^{2}-\pi x+2)(\sin x).
+\]
+二次式 $x^{2}-\pi x+2$ 在 $x=0$ 处为正、在 $x=\pi/2$ 处为负，故它在 $(0,\pi/2)$ 内有根 $r$，在根前为正、根后为负。即对 $x\in(0,r)$ 有 $g'(x)>0$、对 $x\in(r,\pi/2)$ 有 $g'(x)<0$。若某个 $x_{0}\in(0,\pi/2)$ 满足 $g(x_{0})\le0$，则因 $g$ 在 $(0,r)$ 上递增且 $g(0)=0$ 而必有 $x_{0}>r$，又因 $g$ 在 $(r,\pi/2)$ 上递减且 $g(\pi/2)=0$ 而必有 $x_{0}<r$，矛盾。断言得证。
+
+由于 $f'(x)>0$ 在 $(0,\pi/2)$ 上成立，$f(x)$ 在 $[0,\pi/2]$ 上严格递增，故在 $f(0)=1/\pi$ 处取最小、在 $f(\pi/2)=4/\pi^{2}$ 处取最大。从而 $a=1/\pi$ 与 $b=4/\pi^{2}$ 如所断满足条件。
+
+\noindent\textbf{解法二：}如解法一，化归到对 $x\in[0,\frac{\pi}{2}]$ 验证 $a=\frac1\pi$ 与 $b=\frac4{\pi^{2}}$ 满足所给不等式。对下界，用如下事实：对 $x\in[0,\frac{\pi}{2}]$ 有
+\[
+\sin x\ge x-\frac16x^{3}
+\]
+（由带余项的泰勒定理或交错级数检验得出），以及 $\pi^{2}<12$。由此得
+\begin{align*}
+\sin x-\frac1\pi x(\pi-x)&\ge x-\frac16x^{3}-\frac1\pi x(\pi-x)\\
+&=x^{2}\left(\frac1\pi-\frac x6\right)\\
+&\ge x^{2}\left(\frac1\pi-\frac{\pi}{12}\right)\ge0.
+\end{align*}
+对上界，令
+\[
+f(x)=\frac4\pi x(\pi-x)-\sin x,
+\]
+使 $f(0)=f(\frac\pi2)=0$，再算出
+\[
+f'(x)=\frac4\pi-\frac8{\pi^{2}}x-\cos x,\qquad f''(x)=-\frac8{\pi^{2}}+\sin x.
+\]
+由于 $\pi^{2}>8$，$f''(x)$ 在 $[0,\frac\pi2]$ 中恰有一个根且 $f''(\frac\pi2)>0$。由于 $f'(0)>0$、$f'(\frac\pi2)=0$ 且 $f''(\frac\pi2)>0$，由 Rolle 定理，$f'$ 在 $[0,\frac\pi2)$ 中恰有一个根 $r$，且在该根处 $f''$ 为负。于是 $f$ 的绝对最小值在端点处取得，断言得证。
+
+\noindent\textbf{解法三：}（Catalin Zara 给出）如解法一化归到验证 $a=1/\pi$ 与 $b=4/\pi^{2}$。对下界，注意 $\cos t$ 在 $[0,\pi/2]$ 上凹，故 $\cos t\ge1-(2/\pi)t$，于是
+\[
+\sin x=\int_{0}^{x}\cos t\,dt\ge\int_{0}^{x}\left(1-\frac{2}{\pi}t\right)dt=\frac{1}{\pi}x(\pi-x).
+\]
+对上界，注意 $\sin t$ 在 $[0,\pi/4]$ 上凹，故 $\sin t\ge(2\sqrt2/\pi)t$，于是
+\begin{align*}
+\sin x&=\cos\left(\frac{\pi}{2}-x\right)=1-2\sin^{2}\left(\frac{\pi}{4}-\frac{x}{2}\right)\\
+&\le1-\frac{16}{\pi^{2}}\left(\frac{\pi}{4}-\frac{x}{2}\right)^{2}=\frac{4}{\pi^{2}}x(\pi-x).
+\end{align*}
+
+\section*{A--3}\label{sol:2025A3}\qquad{\small（见试题第 \pageref{prob:2025A3} 页）}
+对所有 $n\ge1$，Bob 有必胜策略。
+
+考虑顶点为 $\{0,1,2\}^{n}\setminus\{(0,\dots,0)\}$、两个串若在单个位置相差加或减 $1$ 则连边的图 $G$。$G$ 的\textit{完美匹配}是 $G$ 的边集 $P$，使 $G$ 的每个顶点恰被 $P$ 覆盖一次。每个完美匹配 $P$ 给出 Bob 的必胜策略：若 Alice 刚走到顶点 $v$，Bob 就走到满足 $\{v,w\}\in P$ 的顶点 $w$。这保持如下性质：在 Alice 每步之前，未用顶点仍含于 $P$ 的完美匹配；故 Bob 的下一步总是合法的。
+
+故只需在 $G$ 上构造一个完美匹配，方法很多。例如，对每个顶点 $v$ 找其第一个非零坐标，把该位置的 $1$ 与 $2$ 互换得 $w$，并把 $\{(v,w)\}$ 放入 $P$；由于对 $w$ 运行此过程会回到 $v$，可见 $P$ 是完美匹配。（对此匹配，Bob 的策略是总把第一个非零数字从 $1$ 改成 $2$ 或反之。）
+
+\section*{A--4}\label{sol:2025A4}\qquad{\small（见试题第 \pageref{prob:2025A4} 页）}
+$k$ 的最小值是 $3$。
+
+先构造一个 $k=3$ 的合适矩阵序列；为此把 $3\times3$ 矩阵与它们在 $\RR^{3}$ 上定义的线性变换混同。选取一般位置（没有两个共线、没有三个共面）的单位向量 $\mathbf{v}_{1},\dots,\mathbf{v}_{2025}\in\RR^{3}$，指标按循环解释使 $\mathbf{v}_{i}=\mathbf{v}_{2025+i}$。设 $A_{i}$ 是满足
+\[
+A_{i}(\mathbf{v}_{i})=\mathbf{v}_{i},\quad A_{i}(\mathbf{v}_{i-1})=A_{i}(\mathbf{v}_{i+1})=0
+\]
+的唯一线性变换。为验证 $A_{i}$ 与 $A_{i+1}$ 可交换，注意由 $\mathbf{v}_{i-1},\mathbf{v}_{i+1}$ 张成的平面与由 $\mathbf{v}_{i},\mathbf{v}_{i+2}$ 张成的平面交于一条直线；设 $\mathbf{w}_{i}$ 是此直线上非零向量。（可显式取 $\mathbf{w}_{i}=(\mathbf{v}_{i-1}\times\mathbf{v}_{i+1})\times(\mathbf{v}_{i}\times\mathbf{v}_{i+2})$。）则 $\mathbf{v}_{i},\mathbf{v}_{i+1},\mathbf{w}_{i}$ 构成 $\RR^{3}$ 的一组基，$A_{i}$ 与 $A_{i+1}$ 在这组基下都对角，故两者可交换。
+
+为验证当 $j-i\not\equiv0,1,-1\pmod{2025}$ 时 $A_{i}$ 与 $A_{j}$ 不可交换，注意 $A_{i}$ 的任何（复）特征向量要么是 $\mathbf{v}_{i}$ 的标量倍、要么是 $\mathbf{v}_{i-1}$ 与 $\mathbf{v}_{i+1}$ 的线性组合。特别地 $\mathbf{v}_{j}$ 不是 $A_{i}$ 的特征向量，而任何与 $A_{j}$ 可交换的矩阵都必须以 $\mathbf{v}_{j}$ 为特征向量。
+
+其次证明 $k=2$ 时不存在这样的序列。反设存在。则 $A_{i}$ 中没有一个是标量矩阵，否则它会与所有 $A_{j}$ 可交换。$A_{i}$ 也不能有两个不同复特征值：与 $A_{i}$ 可交换的任何矩阵都会与 $A_{i}$ 同时可对角化，故任意两个这样的矩阵互相可交换。故每个 $A_{i}$ 有唯一实特征值 $\lambda_{i}$ 与（至多差标量的）唯一特征向量 $\mathbf{v}_{i}$；可把每个 $A_{i}$ 换成 $A_{i}-\lambda_{i}I$（$I$ 是 $2\times2$ 单位矩阵）化归到每个 $A_{i}$ 幂零的情形。但此时 $A_{i}$ 只能在与 $A_{i+1}$ 可交换时成立，而这要求 $\mathbf{v}_{i}$ 与 $\mathbf{v}_{i+1}$ 平行，从而再次蕴含所有矩阵互相可交换。
+
+\noindent\textbf{注：}此构造的一个特例是取 $A_{i}:=\mathbf{u}_{i}\mathbf{u}_{i}^{T}$，其中单位向量 $\mathbf{u}_{i}$ 与 $\mathbf{u}_{j}$ 正交当且仅当 $|j-i|\in\{1,2024\}$。
+
+\section*{A--5}\label{sol:2025A5}\qquad{\small（见试题第 \pageref{prob:2025A5} 页）}
+使 $f(s)$ 达到最大的序列 $s$ 是交替序列
+\[
+((-1)^{i}:i=1,\dots,n-1),\qquad ((-1)^{i+1}:i=1,\dots,n-1).
+\]
+为方便允许 $n=1$ 的情形，此时两个序列都退化为空序列。
+
+\noindent\textbf{解法一：}对 $\{1,2,\dots,n\}$ 的置换 $(a_{1},\dots,a_{n})$，称满足对所有 $i$ 有 $s_{i}(a_{i+1}-a_{i})>0$ 的唯一序列 $(s_{1},\dots,s_{n-1})\in\{\pm1\}^{n-1}$ 为 $(a_{1},\dots,a_{n})$ 的\textit{下降型}。在此语言下，$f(s)$ 计数下降型为 $s$ 的置换数。
+
+对 $s\in\{\pm1\}^{n-1}$、$j\in\{1,\dots,n\}$，设 $f(s,j)$ 是 $a_{n}=j$、下降型为 $s$ 的置换 $(a_{1},\dots,a_{n})$ 的个数，使
+\[
+f(s)=\sum_{j=1}^{n}f(s,j).
+\]
+写 $-s$ 表示序列 $(-s_{1},\dots,-s_{n-1})$，由双射
+\[
+(a_{1},\dots,a_{n})\mapsto(n+1-a_{1},\dots,n+1-a_{n})
+\]
+有 $f(s,j)=f(-s,n+1-j)$。
+
+设 $s_{+}\in\{\pm1\}^{n}$ 是 $s$ 末尾加 $1$ 得到的序列。则有
+\[
+f(s_{+},j)=\sum_{i=1}^{j-1}f(s,i)\qquad(j=1,\dots,n+1):
+\]
+置换 $(a_{1},\dots,a_{n},j)$ 下降型为 $s_{+}$ 当且仅当 $a_{n}\in\{1,\dots,j-1\}$，且由 $(a_{1},\dots,a_{n})$ 把每个大于 $j$ 的项减 $1$ 得到的置换下降型为 $s$。特别地，
+\[
+f(s_{+},j)\le f(s_{+},j+1)\qquad(j=1,\dots,n).
+\]
+此外 $f(s_{+},n+1)=f(s)>0$。
+
+设 $s_{++},s_{+-}\in\{\pm1\}^{n+1}$ 分别是 $s_{+}$ 末尾加 $+1$ 或 $-1$ 得到的序列。由写
+\begin{align*}
+f(s_{++},j)&=\sum_{i=1}^{j-1}f(s_{+},i),\\
+f(s_{+-},n+3-j)&=\sum_{i=1}^{j-1}f(s_{+},n+2-j+i)
+\end{align*}
+（第二个等式用符号对称性）并注意 $f(s_{+},i)\le f(s_{+},n+2-j+i)$，推出
+\[
+f(s_{++},j)\le f(s_{+-},n+3-j)\qquad(j=1,\dots,n+2);
+\]
+且对 $1<j<n+2$ 该不等式严格。
+
+向前递推，推出对任何序列 $s\in\{\pm1\}^{n-1}$ 与满足 $s_{j-1}=s_{j}=1$ 的任何 $j\in\{1,\dots,n-1\}$，序列 $t\in\{\pm1\}^{n-1}$（定义为 $t_{i}=s_{i}$（$i<j$）、$t_{i}=-s_{i}$（$i\ge j$））满足 $f(s)<f(t)$。由于 $\{\pm1\}^{n-1}$ 中序列只有有限多个，最大序列必存在且不能含两个连续相同项，断言得证。
+
+\noindent\textbf{注：}也可用另一种方式重新解释不等式 $f(s)\le f(t)$ 的证明而不借助递推：显式构造一个从下降型为 $s$ 的置换到下降型为 $t$ 的置换的单射。
+
+\noindent\textbf{解法二：}（由普特南阅卷者传达）对序列 $s\in\{\pm1\}^{n-1}$，定义 $s$ 的\textit{峰}集 $P$ 为满足如下条件的 $i\in\{1,\dots,n\}$：$i>1$ 时 $s_{i-1}=1$，$i<n$ 时 $s_{i}=-1$。定义 $s$ 的\textit{谷}集 $V$ 为取负序列 $-s$ 的峰集。则
+\begin{align*}
+f(s)&=\sum_{i\in P}\binom{n-1}{i-1}f(s_{1},\dots,s_{i-2})f(s_{i+1},\dots,s_{n-1})\\
+&=\sum_{i\in V}\binom{n-1}{i-1}f(s_{1},\dots,s_{i-2})f(s_{i+1},\dots,s_{n-1}),
+\end{align*}
+（译注：原文第一式末尾误作 $f(s_{i+1},\dots,s_{n})$；因 $s$ 长为 $n-1$，下标只到 $n-1$。）故
+\begin{align*}
+2f(s)&=\sum_{i\in P\sqcup V}\binom{n-1}{i-1}f(s_{1},\dots,s_{i-2})f(s_{i+1},\dots,s_{n-1})\\
+&\le\sum_{i=1}^{n}\binom{n-1}{i-1}f(s_{1},\dots,s_{i-2})f(s_{i+1},\dots,s_{n-1}).
+\end{align*}
+设 $t_{n}$ 是长 $n-1$ 的交替序列 $(1,-1,\dots)$，定义 $E_{n}:=f(t_{n-1})=f(-t_{n-1})$；注意 $2E_{n}=\sum_{i=1}^{n}\binom{n-1}{i-1}E_{i-1}E_{n-i}$。现对 $n$ 归纳（仍以 $n=1$ 为基）。假设 $n\ge2$，且对任何长 $k\le n-2$ 的 $s\ne\pm t_{k}$ 有 $f(s)<E_{k+1}$。则对长 $n-1$ 的 $s$，
+\begin{align*}
+2f(s)&\le\sum_{i=1}^{n}\binom{n-1}{i-1}f(s_{1},\dots,s_{i-2})f(s_{i+1},\dots,s_{n-1})\\
+&\le\sum_{i=1}^{n}\binom{n-1}{i-1}E_{i-1}E_{n-i}=2E_{n},
+\end{align*}
+故 $f(s)\le E_{n}$。等号只在 $P\sqcup V=\{1,\dots,n\}$ 时发生，而这当且仅当 $s=\pm t_{n-1}$。
+
+\noindent\textbf{注：}这个结果是 Niven 的一条定理，他由 $f(s)$（对任意 $s$）的一个公式推出它；de Bruijn 也独立得到了它（《Permutations with given ups and downs》，\textit{Nieuw Archief voor Wiskunde}，3/18(1)（1970），61--65），他用的是解法一所述的递推方法。注意 de Bruijn 用术语\emph{signature}来指我们所说的下降型，但这有与群论中同样写作 signature 的置换符号混淆的风险。音乐理论中一个相关的概念是\emph{Parsons 码}。
+
+$f(s)$ 的最大值构成 OEIS 序列 A000111（又称\emph{之字形数}、\emph{升降数}或\emph{欧拉数}）。
+
+\section*{A--6}\label{sol:2025A6}\qquad{\small（见试题第 \pageref{prob:2025A6} 页）}
+\noindent\textbf{解法一：}如题设假设，全程 $k\ge1$。对偶数 $m\ge2$ 与非负整数 $n$，定义
+\[
+c_{m,n}:=b_{m+n}-b_{n},\qquad d_{m,n}:=2(b_{m+n}+b_{n})+1;
+\]
+由于 $b_{0}=0$，有
+\[
+b_{2^{k+1}}-2b_{2^{k}}=c_{2^{k},2^{k}}-c_{2^{k},0}.
+\]
+对 $n$ 归纳有 $b_{n}\equiv n\pmod2$；故 $d_{m,n}\equiv1\pmod4$（因 $m$ 为偶）。由写
+\[
+c_{m,n+1}=2b_{m+n}^{2}+b_{m+n}-2b_{n}^{2}-b_{n}=c_{m,n}d_{m,n},
+\]
+得 $c_{m,n}=c_{m,0}D_{m,n}$，其中 $D_{m,n}:=\prod_{i=0}^{n-1}d_{m,i}$。
+
+对正整数 $n$，记 $v_{2}(n)$ 为 $n$ 的 $2$-进赋值，即 $n$ 素因数分解中 $2$ 的指数。先证 $v_{2}(c_{2^{k},i})=k+1$：立刻化归到 $i=0$ 的情形，再对 $k$ 归纳。对 $k=1$ 算得 $c_{2,0}=4$。对 $k>1$，写
+\[
+c_{2^{k},0}=c_{2^{k-1},2^{k-1}}+c_{2^{k-1},0}=c_{2^{k-1},0}(D_{2^{k-1},0}+1);
+\]
+由于 $D_{2^{k-1},0}\equiv1\pmod4$，有 $v_{2}(D_{2^{k-1},0}+1)=1$。
+
+由于 $b_{2^{k+1}}-2b_{2^{k}}=c_{2^{k},0}(D_{2^{k},0}-1)$，只需验证 $v_{2}(D_{2^{k},0}-1)=k+1$。先注意因 $v_{2}(c_{2^{k},i})=v_{2}(c_{2^{k},0})=k+1$，有 $b_{2^{k}+i}-b_{i}\equiv0\pmod{2^{k+1}}$、从而 $d_{2^{k},i}\equiv4b_{i}+1\pmod{2^{k+2}}$。故对 $A_{n}:=\prod_{i=0}^{n-1}(4b_{i}+1)$，有 $D_{2^{k},0}\equiv A_{2^{k}}\pmod{2^{k+2}}$，于是
+\[
+v_{2}(D_{2^{k},0}-1)=k+1\ \Longleftrightarrow\ v_{2}(A_{2^{k}}-1)=k+1.
+\]
+对 $k$ 归纳证明 $v_{2}(A_{2^{k}}-1)=k+1$。$k=1$ 时算得 $A_{2}=5$。对 $k>1$，用同余 $b_{2^{k-1}+i}\equiv b_{i}\pmod{2^{k}}$ 论证
+\[
+A_{2^{k}}\equiv\prod_{i=0}^{2^{k-1}-1}(4b_{i}+1)^{2}=A_{2^{k-1}}^{2}\pmod{2^{k+2}}.
+\]
+（译注：原文把 $A_{2^{k}}$、$A_{2^{k-1}}$ 分别误作 $A_{k}$、$A_{k-1}$。）写 $A_{2^{k-1}}=1+2^{k}m$（$m$ 为某奇数），则 $A_{2^{k-1}}^{2}\equiv1+2^{k+1}m\pmod{2^{k+2}}$，断言得证。
+
+\noindent\textbf{注：}类似可证对任何偶数 $m$ 有 $v_{2}(c_{m,n})=v_{2}(m)+1$。
+
+\noindent\textbf{解法二：}（Victor Lie 建议）定义 $f(x)=2x^{2}+x+1$，使对 $n\ge0$ 有 $b_{n+1}=f(b_{n})$。设 $f_{n}$ 是 $f$ 的 $n$ 重复合，使 $f_{1}=f$、$f_{n+1}=f_{n}\circ f=f\circ f_{n}$，且 $b_{2^{k}}=f_{2^{k}}(0)$。
+
+先注意对 $k\ge1$ 有
+\[
+f_{2^{k}}(x)\equiv x\pmod{4,\ x^{3}}:
+\]
+对 $k=1$ 直接算得
+\[
+f_{2}(x)\equiv4+5x+12x^{2}\pmod{x^{3}},
+\]
+此后由归纳立得该断言。
+
+其次对 $k$ 归纳证明：对 $k\ge1$，
+\[
+f_{2^{k}}(x)\equiv2^{k+1}+(1+2^{k+1})x\pmod{2^{k+2},\ x^{2}}.
+\]
+$k=1$ 的情形同样清楚。为从 $k$ 推到 $k+1$，写 $f_{2^{k}}(x)=A+Bx+x^{2}Q(x)$，其中 $A,B-1\equiv2^{k+1}\pmod{2^{k+2}}$、$Q(x)\equiv0\pmod4$，再展开：
+\begin{align*}
+f_{2^{k+1}}(x)&=f_{2^{k}}(f_{2^{k}}(x))\\
+&\equiv f_{2^{k}}(A+Bx)\pmod{x^{2}}\\
+&=A+B(A+Bx)+(A+Bx)^{2}Q(x)\\
+&\equiv A(B+1)+B^{2}x+(A^{2}+2ABx)Q(x)\pmod{x^{2}}\\
+&\equiv2A+B^{2}x\pmod{2^{k+3}}\\
+&=2A+(1+(B-1))^{2}x\\
+&\equiv2A+(1+2(B-1))x\pmod{2^{k+3}}.
+\end{align*}
+归纳完成。用同一记号，
+\begin{align*}
+b_{2^{k+1}}-2b_{2^{k}}&=f_{2^{k+1}}(0)-2f_{2^{k}}(0)=f_{2^{k}}(A)-2A\\
+&=A+BA+A^{2}Q(A)-2A\\
+&=(B-1)A+A^{2}Q(A)\\
+&\equiv2^{2k+2}\pmod{2^{2k+3}}.
+\end{align*}
+
+\section*{B--1}\label{sol:2025B1}\qquad{\small（见试题第 \pageref{prob:2025B1} 页）}
+\noindent\textbf{解法一：}用反证法假设存在红点 $P_{1}$ 与绿点 $P_{2}$。设 $P_{3},P_{4}$ 是与 $P_{1},P_{2}$ 构成等边三角形的两个点。它们不可能都红（因 $P_{2}$ 是过 $P_{1},P_{3},P_{4}$ 的圆的圆心）也不可能都绿（因 $P_{1}$ 是过 $P_{2},P_{3},P_{4}$ 的圆的圆心）。不失一般性设 $P_{3}$ 为红、$P_{4}$ 为绿。
+
+现如下定义点 $P_{5},\dots,P_{8}$。
+\begin{itemize}
+\item 设 $P_{5}$ 是 $P_{2}$ 关于 $P_{1}P_{4}$ 的反射。它不可能是绿的，因为 $P_{1}$ 是过 $P_{2},P_{4},P_{5}$ 的圆的圆心，故必为红。
+\item 设 $P_{6}$ 是 $P_{1}$ 关于 $P_{4}P_{5}$ 的反射，$P_{7}$ 是 $P_{1}$ 关于 $P_{2}P_{4}$ 的反射。两者都不可能是红的，因为 $P_{4}$ 是过 $P_{1},P_{5},P_{6},P_{7}$ 的圆的圆心，故必为绿。
+\item 设 $P_{8}$ 是 $P_{1}$ 关于 $P_{2}P_{3}$ 的反射。$P_{8}$ 不可能是红的，因为 $P_{2}$ 是过 $P_{1},P_{3},P_{8}$ 的圆的圆心，故必为绿。
+\end{itemize}
+现在 $P_{1}$ 为红而 $P_{6},P_{7},P_{8}$ 为绿，矛盾。
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  % 坐标
+  \coordinate (P1) at (0,0);
+  \coordinate (P2) at (0.5,0.866);
+  \coordinate (P3) at (1,0);
+  \coordinate (P4) at (-0.5,0.866);
+  \coordinate (P5) at (-1,0);
+  \coordinate (P6) at (-1.5,0.866);
+  \coordinate (P7) at (0,1.732);
+  \coordinate (P8) at (1.5,0.866);
+  % 三圆（半径均为 1）
+  \draw[draw=red!45,line width=0.6pt,densely dashed] (P1) circle (1);
+  \draw[draw=green!45!black,line width=0.6pt,densely dashed] (P4) circle (1);
+  \draw[draw=green!45!black,line width=0.6pt,densely dashed] (P2) circle (1);
+  % 等边三角形骨架
+  \draw[figthin] (P5) -- (P6) -- (P4) -- (P5);
+  \draw[figthin] (P1) -- (P4) -- (P2) -- (P1);
+  \draw[figthin] (P1) -- (P2) -- (P3) -- (P1);
+  \draw[figthin] (P2) -- (P3) -- (P8) -- (P2);
+  \draw[figthin] (P4) -- (P7) -- (P2);
+  % 红点
+  \foreach \p in {P1,P3,P5}{
+    \filldraw[draw=red!70!black,fill=red] (\p) circle (2.4pt);}
+  % 绿点
+  \foreach \p in {P2,P4,P6,P7,P8}{
+    \filldraw[draw=green!40!black,fill=green!70!black] (\p) circle (2.4pt);}
+  % 标签
+  \node[anchor=north east,font=\scriptsize] at (P1) {$P_{1}$};
+  \node[anchor=south,font=\scriptsize] at (P2) {$P_{2}$};
+  \node[anchor=north west,font=\scriptsize] at (P3) {$P_{3}$};
+  \node[anchor=south east,font=\scriptsize] at (P4) {$P_{4}$};
+  \node[anchor=north east,font=\scriptsize] at (P5) {$P_{5}$};
+  \node[anchor=south east,font=\scriptsize] at (P6) {$P_{6}$};
+  \node[anchor=south,font=\scriptsize] at (P7) {$P_{7}$};
+  \node[anchor=south west,font=\scriptsize] at (P8) {$P_{8}$};
+\end{tikzpicture}
+\end{center}
+
+\noindent\textbf{解法二：}更一般地证明：对固定的正整数 $k,\ell$，若平面点用 $k$ 种颜色着色、且若 $\ell$ 个同色点在同一个圆上则圆心也同色，那么所有点必同色。
+
+用反证法假设存在两个异色点，设为 $P_{1}$（红）与 $P_{2}$（绿）。则每个以 $P_{i}$ 为圆心的圆至多含 $(k-1)\ell$ 个非 $P_{1}$ 颜色的点（即其余 $k-1$ 种颜色每种至多 $\ell$ 个）。现绕每个 $P_{i}$ 画 $m$ 个互异圆，半径都大于距离 $P_{1}P_{2}$；这些圆交于 $2m^{2}$ 个互异点。这些点中至少 $2m^{2}-m(k-1)\ell$ 个为红、至少 $2m^{2}-m(k-1)\ell$ 个为绿，但对足够大的 $m$ 这已超过 $2m^{2}$ 个点，矛盾。
+
+\section*{B--2}\label{sol:2025B2}\qquad{\small（见试题第 \pageref{prob:2025B2} 页）}
+\noindent\textbf{解法一：}由写
+\[
+x_{1}=\frac{\int_{0}^{1}xf(x)\,dx}{\int_{0}^{1}f(x)\,dx},\qquad
+x_{2}=\frac{\int_{0}^{1}xf(x)^{2}\,dx}{\int_{0}^{1}f(x)^{2}\,dx},
+\]
+可见只需证 $I_{1}<I_{2}$，其中
+\begin{align*}
+I_{1}&:=\left(\int_{0}^{1}xf(x)\,dx\right)\left(\int_{0}^{1}f(x)^{2}\,dx\right),\\
+I_{2}&:=\left(\int_{0}^{1}f(x)\,dx\right)\left(\int_{0}^{1}xf(x)^{2}\,dx\right).
+\end{align*}
+由 Fubini 定理，可把 $I_{1}$ 与 $I_{2}$ 写成二重积分：
+\begin{align*}
+I_{1}&=\iint_{[0,1]^{2}}xf(x)f(y)^{2}\,dy\,dx=\iint_{[0,1]^{2}}yf(y)f(x)^{2}\,dy\,dx\\
+I_{2}&=\iint_{[0,1]^{2}}f(x)yf(y)^{2}\,dy\,dx=\iint_{[0,1]^{2}}f(y)xf(x)^{2}\,dy\,dx,
+\end{align*}
+每个情形中第二个二重积分由交换 $x,y$ 的角色得到。把 $I_{2}$ 的两个表达式相加、$I_{1}$ 的两个表达式相减，得
+\[
+2(I_{2}-I_{1})=\iint_{[0,1]^{2}}f(x)f(y)(y-x)(f(y)-f(x))\,dy\,dx.
+\]
+由于 $f$ 严格递增，对所有 $x,y$ 有 $(y-x)(f(y)-f(x))\ge0$，仅当 $x=y$ 时取等。故最后的二重积分为正，$I_{1}<I_{2}$，正是所求。
+
+\noindent\textbf{解法二：}设 $S_{1}$ 是 $\RR^{3}$ 中由不等式
+\[
+0\le x\le1,\ 0\le y\le f(x),\ 0\le z\le f(x_{1})
+\]
+定义的区域。这是以 $R$ 为底的棱柱，故其质心的投影就是 $R$ 的质心。特别地，$S_{1}$ 的质心的 $x$ 坐标为 $x_{1}$。
+
+设 $S_{2}$ 是从 $S_{1}$ 中去掉子集
+\[
+0\le x<x_{1},\ 0\le y\le f(x),\ f(x)<z\le f(x_{1})
+\]
+并添上子集
+\[
+x_{1}<x\le1,\ 0\le y\le f(x),\ f(x_{1})<z\le f(x)
+\]
+所得的区域。由于我们去掉了平面 $x=x_{1}$ 左侧一个体积为正的区域、并在其右侧添上了一个体积为正的区域，$S_{2}$ 的质心的 $x$ 坐标严格大于 $x_{1}$。
+
+现注意 $S_{2}$ 可描述为
+\[
+0\le x\le1,\ 0\le y\le f(x),\ 0\le z\le f(x).
+\]
+$S_{2}$ 的每个平行于 $yz$ 平面的截面都是一个正方形，其面积等于 $R$ 绕 $x$ 轴旋转所得立体的相应截面面积的 $\frac1\pi$。于是 $S_{2}$ 的质心的 $x$ 坐标与旋转体的质心的 $x$ 坐标相同，即为 $x_{2}$。这说明 $x_{1}<x_{2}$。
+
+\section*{B--3}\label{sol:2025B3}\qquad{\small（见试题第 \pageref{prob:2025B3} 页）}
+是的，$S$ 必含所有正整数。
+
+\noindent\textbf{解法一：}对 $n$ 强归纳证明 $n\in S$。有 $1\in S$，因为 $S$ 非空且 $1$ 整除对每个 $n\in S$ 的 $2025^{n}-15^{n}$。现假设 $n>1$ 且 $1,\dots,n-1\in S$。写 $n=3^{a}5^{b}d$（$a,b\ge0$，$\gcd(15,d)=1$），定义 $c=\max(a,b)$。由于 $d$ 与 $135$ 互素，对任何被 $\phi(d)$（$\phi$ 为欧拉函数）整除的 $k$ 有 $135^{k}\equiv1\pmod d$。若 $c>0$，则 $(3^{c}-1)d>cd\ge c$，给出
+\[
+\phi(d)\le d<3^{c}d-c\le n-c
+\]
+故 $c<n-\phi(d)$；$c=0$ 时因 $\phi(d)\le\phi(n)<n$（$n>1$）也成立。于是对
+\[
+k:=\phi(d)\left\lfloor(n-1)/\phi(d)\right\rfloor>n-1-\phi(d)\ge c,
+\]
+$n$ 整除 $15^{k}(135^{k}-1)=2025^{k}-15^{k}$，故 $n\in S$。
+
+\noindent\textbf{解法二：}（Evan Dummit 建议）定义序列 $\{a_{i}\}$：
+\[
+a_{0}=1,\quad a_{i+1}=2025^{a_{i}}-15^{a_{i}}\quad(i\ge0).
+\]
+对 $i$ 归纳，$a_{i}$ 整除 $a_{i+1}$：$i=0$ 显然，归纳步应用恒等式
+\[
+x^{md}-y^{md}=(x^{m}-y^{m})(x^{m(d-1)}+\cdots+y^{m(d-1)})
+\]
+可见若 $a_{i}$ 整除 $a_{i+1}$，则 $2025^{a_{i}}-15^{a_{i}}$ 整除 $2025^{a_{i+1}}-15^{a_{i+1}}$。
+
+证明每个正整数整除某个 $a_{i}$。反设不然，设 $n$ 是不整除任何 $a_{i}$ 的最小正整数。$n$ 不可能等于 $1$。设 $p$ 是 $n$ 的最小素因子，写 $n=p^{e}m$（$m$ 与 $p$ 互素）；则 $m<n$ 故 $m$ 整除某个 $a_{i}$、从而（由前段）整除此后所有 $a_{i}$。若 $p^{e}<n$，则 $p^{e}$ 也整除所有足够大的 $a_{i}$，从而 $\mathrm{lcm}(p^{e},m)=n$ 也整除它们，矛盾；故 $n=p^{e}$ 是素数幂。不能有 $p=3$ 或 $p=5$，因为 $a_{i}$ 趋于 $\infty$ 且 $a_{i+1}$ 被 $15^{a_{i}}$ 整除；故 $n$ 与 $135$ 互素。由于 $\phi(n)<n$，$\phi(n)$ 必整除某个 $a_{i}$；但此时 $n$ 整除 $135^{a_{i}}-1$、从而也整除 $a_{i+1}$，再次矛盾。
+
+\section*{B--4}\label{sol:2025B4}\qquad{\small（见试题第 \pageref{prob:2025B4} 页）}
+\noindent\textbf{解法一：}对 $i,j\in\{1,\dots,n\}$，定义
+\[
+d_{i,j}=\min\{|i-i'|+|j-j'|:a_{i',j'}=0\};
+\]
+它度量 $(i,j)$ 到 $a_{i',j'}=0$ 的点集在\textit{出租车度量}下的距离。由条件 (b)(c) 推出 $a_{i,j}\le d_{i,j}$；且 $d_{i,j}$ 对同一个 $N$ 也满足条件 (a)--(c)。故只需在 $a_{i,j}=d_{i,j}$（对所有 $i,j$）、即 $A$ 是\textit{出租车矩阵}且满足 (a)--(c) 时证明 $S\le(n+2)N/3$。用对 $n$ 的归纳证明，基情形 $n=2$ 通过验证 $A$ 为
+\[
+\begin{pmatrix}0&0\\0&0\end{pmatrix},
+\begin{pmatrix}0&0\\0&1\end{pmatrix},
+\begin{pmatrix}0&0\\1&1\end{pmatrix},
+\begin{pmatrix}0&1\\0&1\end{pmatrix},
+\begin{pmatrix}0&1\\1&2\end{pmatrix}
+\]
+之一时 $S\le(n+2)N/3$ 完成。（另一种做法是：把问题扩展到 $n=1$，规定此时 $a_{1,1}\in\{0,1\}$，则归纳步也会涵盖 $n=2$ 的情形。）
+
+设 $c_{k}$ 表示 $A$ 中等于 $k$ 的项数。证明对任何满足 $c_{k}>0$ 的 $k>0$ 有 $c_{k}>c_{k+1}$，如下配方定义从 $a_{i,j}=k+1$ 的数对 $(i,j)$ 到 $a_{i,j}=k$ 的数对的单射而非满射：若 $a_{i-1,j}=k$ 则把 $(i,j)$ 映到 $(i-1,j)$，否则映到 $(i-1,j-1)$。为确认此映射良定义、单射且非满射，须检查四点。
+\begin{itemize}
+\item 指派的值属于 $\{1,\dots,n\}\times\{1,\dots,n\}$。这只在 $i=1$ 或 $j=1$ 时成问题，但此时条件 (a)--(c) 蕴含 $a_{i,j}\le1$，故不可能对 $k>0$ 有 $a_{i,j}=k+1$。
+\item 指派值 $(i',j')$ 满足 $a_{i',j'}=k$。$(i',j')=(i-1,j)$ 时显然。否则有 $a_{i-1,j}=k+1$ 且 $(i',j')=(i-1,j-1)$。与 $a_{i,j}$ 比较得 $a_{i,j-1}\in\{k,k+1\}$，但 $a_{i,j-1}=k+1$ 会因 $A$ 是出租车矩阵而迫使 $a_{i,j}=k+2$；故 $a_{i,j-1}=k$。最后与 $a_{i-1,j}$ 和 $a_{i,j-1}$ 比较得 $a_{i-1,j-1}=k$。
+\item 值 $(i,j)$（$a_{i,j}=k$）不可能同时作为 $(i+1,j)$ 与 $(i+1,j+1)$ 的像。这将首先蕴含 $a_{i+1,j}=k+1$，其次蕴含 $a_{i,j+1}=a_{i+1,j+1}=k+1$，但两者不能同时成立：因 $A$ 是出租车矩阵，$a_{i+1,j}=a_{i,j+1}=k+1$ 会迫使 $a_{i+1,j+1}=k+2$。
+\item 存在未被指派的 $a_{i,j}=k$ 的值。即，含 $k+1$ 的每行也含 $k$；故对使某 $j$ 有 $a_{i,j}=k+1$ 的最大 $i$，还存在 $a_{i,j}=k$ 的 $j$，且数对 $(i,j)$ 不可能被指派。
+\end{itemize}
+
+回到归纳步，把所有非零项减 $1$ 并删去第一行与第一列，得到另一个出租车矩阵。此操作把 $S,N,n$ 分别换成 $S-N,N-c_{1},n-1$，故归纳假设给出
+\[
+S-N\le\frac{n+1}{3}(N-c_{1}),
+\]
+于是只需证
+\[
+N\le\frac{N-c_{1}}{3}+\frac{n+2}{3}c_{1}\ \Longleftrightarrow\ 2N\le(n+1)c_{1}.
+\]
+若 $c_{1}\ge n$，因 $N\le\frac{n(n+1)}2$ 这显然。否则 $c_{k}$ 的非零值构成从 $c_{1}$ 开始的严格递减序列、和为 $N$，故
+\[
+N\le\frac{c_{1}(c_{1}+1)}2\le\frac{(n+1)c_{1}}2.
+\]
+
+\noindent\textbf{解法二：}（Art of Problem Solving，用户 hliu1）设 $B$（相应地 $C$）是由 $A$ 反转每行（相应地每列）非零项、保持零项位置得到的矩阵。由于 $B$ 与 $C$ 的项是 $A$ 的项的置换，$A+B+C$ 的项和为 $3S$。
+
+由于 $i+j\le n$ 时 $a_{i,j}=0$ 且 $a_{i,j+1},a_{i+1,j}\le a_{i,j}+1$，对 $i+j$ 归纳得
+\[
+a_{i,j}\ne0\ \Longrightarrow\ a_{i,j}\le i+j-n.
+\]
+其次注意 $A$ 每行的第一个非零项为 $1$，故 $b_{i,n}\le1$。由于 $j<n$ 时 $b_{i,j}\le b_{i,j+1}+1$，
+\[
+a_{i,j}\ne0\ \Longrightarrow\ b_{i,j}\le n+1-j.
+\]
+用类似逻辑反转行与列，
+\[
+a_{i,j}\ne0\ \Longrightarrow\ c_{i,j}\le n+1-i.
+\]
+求和得
+\[
+a_{i,j}\ne0\ \Longrightarrow\ a_{i,j}+b_{i,j}+c_{i,j}\le n+2.
+\]
+对 $A+B+C$ 的非零项求和即得 $3S\le(n+2)N$，正是所求。
+
+\noindent\textbf{注：}由解法二可推出关于任意 $k$ 维非负整数数组的类似命题。
+
+\section*{B--5}\label{sol:2025B5}\qquad{\small（见试题第 \pageref{prob:2025B5} 页）}
+记 $f(p)$ 为使 $I(k+1)<I(k)$ 的 $k\in\{1,\dots,p-2\}$ 的个数。通过推导 $f(p)$ 的精确公式证明对 $p>3$ 有 $f(p)>p/4-1$。
+
+在域 $\mathbb{F}_{p}$ 中有恒等式
+\[
+\frac{1}{k+1}+\frac{1}{1/k+1}=1\qquad(k\ne-1).
+\]
+这蕴含对 $k=1,\dots,p-2$，
+\[
+I(k+1)+I(I(k)+1)=p+1:
+\]
+左边模 $p$ 同余于 $1$，但每个加项都在 $\{1,\dots,p-1\}$ 中，故和严格介于 $1$ 与 $2p+1$ 之间。
+
+由于不可能有 $I(k+1)=I(k)$，可把 $f(p)$ 解释为使 $I(k+1)<I(k)+1$、即等价于
+\[
+I(k)+1+I(I(k)+1)>p+1
+\]
+的 $k\in\{1,\dots,p-2\}$ 的个数。设 $m:=I(k)+1$；当 $k$ 跑遍 $\{1,\dots,p-2\}$ 时，$I(k)$ 也跑遍 $\{1,\dots,p-2\}$（因 $I(p-1)=p-1$），故 $m$ 跑遍 $\{2,\dots,p-1\}$。从而 $f(p)$ 计数满足
+\[
+m+I(m)>p+1
+\]
+的 $m\in\{2,\dots,p-1\}$，等价地 $m\in\{1,\dots,p-1\}$（$m=1$ 从不满足条件）。
+
+由写 $I(p-m)=p-I(m)$，可见
+\[
+p-m+I(p-m)=2p-(m+I(m)).
+\]
+故除非 $m+I(m)\in\{p-1,p,p+1\}$，恰有 $m+I(m)>p+1$ 或 $p-m+I(p-m)>p+1$ 之一成立。由对称性，$f(p)$ 等于 $\frac{p-1}{2}$ 减 $m+I(m)\in\{p-1,p,p+1\}$ 的 $m\in\{1,\dots,p-1\}$ 个数的一半。
+
+由于 $p>3$，$m+I(m)=p\pm1$ 当且仅当 $m^{2}\pm m+1=0$ 在 $\mathbb{F}_{p}$ 中；对每个符号，$p\equiv1\pmod3$ 时有 2 个解、否则为 0。类似地，$m+I(m)=p$ 当且仅当 $m^{2}+1=0$ 在 $\mathbb{F}_{p}$ 中；$p\equiv1\pmod4$ 时有 2 个解、否则为 0。故 $f(p)$ 等于
+\[
+\frac{p-1}{2}-(p\equiv1\pmod3\text{ 时为 }2)-(p\equiv1\pmod4\text{ 时为 }1).
+\]
+特别地，
+\[
+f(p)-\left(\frac{p}{4}-1\right)\ge\frac{p-1}{2}-2-\frac{p}{4}=\frac{p-10}{4}.
+\]
+这对 $p\ge11$ 证明断言；对 $p=5,7$ 直接算出 $f(p)=1>p/4-1$。
+
+\section*{B--6}\label{sol:2025B6}\qquad{\small（见试题第 \pageref{prob:2025B6} 页）}
+最大的这样的常数为 $r=\frac14$。此值有效，因为可取 $g(n)=n^{2}$。
+
+用反证法假设对某个 $r>\frac14$ 存在这样的函数 $g$。由于 $g$ 取正整数值，对所有 $n$ 有 $g(n+1)-g(n)>g(g(n))^{r}>0$。
+
+其次注意对 $s\in[0,\infty)$，$rs^{2}+1-s$ 的最小值为 $1-\frac1{4r}>0$（在 $s=\frac1{2r}$ 处取得），故序列
+\[
+s_{0}=0,\qquad s_{n+1}=rs_{n}^{2}+1
+\]
+严格递增且无界。
+
+在下列论证中，我们对正整数 $n$ 与辅助实参数 $s\ge0$ 作若干陈述。为记号方便约定：$*$ 总表示依赖 $s$ 但不依赖 $n$ 的正常数，但 $*$ 的任意两次出现不必表示同一个正常数。
+
+下面证明对任何 $s\ge0$，对 $n\ge*$ 有 $g(n)\ge n^{s}$。$s=0$ 时显然；由于序列 $\{s_{n}\}$ 无界，只需``归纳''地由某个 $s$ 的断言推出对任何 $\epsilon>0$ 的 $rs^{2}+1-\epsilon$ 的断言。即若对 $n\ge*$ 有 $g(n)\ge*n^{s}$，则对 $n\ge*$ 由裂项与单调性
+\begin{align*}
+g(n)&\ge\sum_{m=*}^{n-1}g(g(m))^{r}\ge\sum_{m=*}^{n-1}g(\lfloor*m^{s}\rfloor)^{r}\\
+&\ge\sum_{m=*}^{n-1}(*m^{s^{2}})^{r}\ge*n^{rs^{2}+1}\ge n^{rs^{2}+1-\epsilon}.
+\end{align*}
+
+对某个 $s>4$ 应用上一段，对 $n\ge*$ 得
+\begin{align*}
+g(n)&>g(n)-g(n-1)\ge g(g(n-1))^{r}\\
+&>g((n-1)^{s})^{r}>g(n^{4})^{1/4}
+\end{align*}
+从而 $g(n^{4})<g(n)^{4}$。固定某个 $n\ge*$，选使 $g(n)<n^{M}$ 的 $M$；对 $k$ 归纳得 $g(n^{4^{k}})<(n^{4^{k}})^{M}$，与上一段矛盾。
+
+\noindent\textbf{注：}从界 $g(n)\ge n^{s}$ 到最终矛盾有众多路径。此处给出一条替代：对某个 $s>16$，对 $n\ge*$ 有
+\begin{align*}
+g(n)&>g(n)-g(n-1)\ge g(g(n-1))^{r}\\
+&\ge g(n-1)^{rs}\ge g(n-1)^{4s-1}g(n-1)\\
+&\ge3g(n-1),
+\end{align*}
+给出 $g(n)>2^{n}$，故（仍对 $n\ge*$）
+\begin{align*}
+g(n)&>g(n)-g(n-1)\ge g(g(n-1))^{r}\\
+&\ge g(2^{n})^{r}\ge g(2^{n}-1)^{r^{2}s}\\
+&\ge g(2^{n-1})^{16s-1}g(2^{n-1})\\
+&>2g(2^{n-1}-1)\ge2g(n),
+\end{align*}
+矛盾。
