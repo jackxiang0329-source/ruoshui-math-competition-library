@@ -684,7 +684,7 @@ def main():
                 errors.append("round16 independent analysis count mismatch")
             if cont16.get("new_source_question_records") != 0:
                 errors.append("round16 cannot claim new unverified source scans")
-        # Round 17: eight source-linked analyses or strict refutations.
+        # Round 17: nine source-linked analyses or strict refutations.
         added17 = 0
         cont17 = progress.get("continuation_round_17", {})
         if cont17:
@@ -693,6 +693,7 @@ def main():
                 "continuation17-six-rigorous-analyses.tex",
                 "continuation17-marked-blocks.tex",
                 "continuation17-skew-derivative-counterexample.tex",
+                "continuation17-q-functional-equation.tex",
             ]
             new_ids = []
             main_source = source(lower / "main.tex")
@@ -709,8 +710,8 @@ def main():
                 errors.append("round17 new IDs differ from progress ledger")
             if len(new_ids) != len(set(new_ids)):
                 errors.append("round17 repeats proof identifiers")
-            if len(new_ids) != 8:
-                errors.append("round17 expected eight analyses")
+            if len(new_ids) != 9:
+                errors.append("round17 expected nine analyses")
             src_counts = {}
             for chapter in (lower / "chapters").glob("*.tex"):
                 for label in QUESTION.findall(source(chapter)):
@@ -738,7 +739,7 @@ def main():
             if cont17.get("original_printed_answers_newly_verified") != 0:
                 errors.append("round17 must not claim printed answer checks")
             if cont17.get("per_book", {}) != {
-                    "USSR-I": 0, "USSR-II": 8, "RUS-546": 0}:
+                    "USSR-I": 0, "USSR-II": 9, "RUS-546": 0}:
                 errors.append("round17 per-book statistics mismatch")
         if (legacy + actually_added + added8 + added9 + added10 + added11 + added12 + added13 + added14 + added15 + added16 + added17
                 != progress["total_solution_or_refutation_count"]):
