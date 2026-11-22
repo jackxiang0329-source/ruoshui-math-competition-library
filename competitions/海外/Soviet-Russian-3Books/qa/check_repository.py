@@ -463,24 +463,119 @@ def main():
                     if identifier in existing_ids:
                         errors.append(
                             f"round14 duplicated previous solution: {book}/{identifier}")
-                # Ensure the remaining unresolved unique source IDs have not
-                # been silently counted as completed independent solutions.
-                all_solution_ids = existing_ids.union(latest_ids)
-                actual_pending = set(source_count).difference(all_solution_ids)
-                expected_pending = set(cont14.get(
-                    "pending_unique_source_ids_for_review", {}).get(key, []))
-                if actual_pending != expected_pending:
-                    errors.append(
-                        f"round14 remaining ID mismatch {book}: "
-                        f"got {sorted(actual_pending)}, expected {sorted(expected_pending)}")
+                # Historic round14 pending IDs are a snapshot, not a live
+                # invariant: later rounds legitimately solve them and may
+                # page-qualify older ambiguous source labels.
+                for historic_id in cont14.get(
+                        "pending_unique_source_ids_for_review", {}).get(key, []):
+                    if source_count.get(historic_id, 0) != 1:
+                        errors.append(
+                            f"round14 historic pending source lost: {book}/{historic_id}")
                 added14 += len(latest_ids)
             if added14 != cont14.get("new_independent_solutions_or_refutations"):
                 errors.append("round14 overall new solution count mismatch")
             if cont14.get("new_source_question_records") != 0:
                 errors.append("round14 may not invent new unseen book questions")
-        if (legacy + actually_added + added8 + added9 + added10 + added11 + added12 + added13 + added14
+        # Round 15: provenance-aware page keys and new conditional analyses.
+        added15 = 0
+        cont15 = progress.get("continuation_round_15", {})
+        if cont15:
+            new_by_book = {
+                BOOKS[0]: ["continuation15-ambiguous-hyperbola.tex"],
+                BOOKS[1]: [
+                    "continuation15-conditional-geometry.tex",
+                    "continuation15-page2-backfill.tex",
+                    "continuation15-page6-7-backfill.tex"],
+                BOOKS[2]: [],
+            }
+            for book, key in book_ids.items():
+                folder = ROOT / book
+                src_count = {}
+                for chapter in (folder / "chapters").glob("*.tex"):
+                    for identifier in QUESTION.findall(source(chapter)):
+                        src_count[identifier] = src_count.get(identifier, 0) + 1
+                new_ids = []
+                for name in new_by_book[book]:
+                    file = folder / "solutions" / name
+                    if not file.is_file():
+                        errors.append(f"round15 missing solution file: {file}")
+                        continue
+                    new_ids.extend(SOLUTION.findall(check_tex(file, errors)))
+                    main_file = source(folder / "main.tex")
+                    token = f"\\input{{solutions/{name}}}"
+                    if token not in main_file:
+                        errors.append(f"round15 missing main input: {book}/{name}")
+                    elif book == BOOKS[2] and main_file.index(
+                            token) > main_file.index("\\appendix"):
+                        errors.append(f"round15 Russian solution after appendix: {name}")
+                if len(new_ids) != len(set(new_ids)):
+                    errors.append(f"round15 repeats fresh IDs: {book}")
+                if len(new_ids) != cont15.get("per_book", {}).get(key):
+                    errors.append(f"round15 wrong per-book new count: {book}")
+                all_old_ids = set()
+                new_names = set(new_by_book[book])
+                for old in (folder / "solutions").glob("*.tex"):
+                    if old.name not in new_names:
+                        all_old_ids.update(SOLUTION.findall(source(old)))
+                for identifier in new_ids:
+                    if src_count.get(identifier) != 1:
+                        errors.append(
+                            f"round15 source missing or not unique: {book}/{identifier}")
+                    if identifier in all_old_ids:
+                        errors.append(
+                            f"round15 duplicate of existing answer: {book}/{identifier}")
+                added15 += len(new_ids)
+            lower = ROOT / BOOKS[1]
+            source_count = {}
+            for chapter in (lower / "chapters").glob("*.tex"):
+                for identifier in QUESTION.findall(source(chapter)):
+                    source_count[identifier] = source_count.get(identifier, 0) + 1
+            page_keys = [
+                f"{n}-p{page}"
+                for n in (1, 2, 6, 7)
+                for page in (11, 14, 16 if n in (1, 2) else 17, 21, 28)
+            ]
+            for identifier in page_keys:
+                if source_count.get(identifier) != 1:
+                    errors.append(f"round15 page key not unique: {identifier}")
+            for identifier in ("1", "2", "6", "7"):
+                if identifier in source_count:
+                    errors.append(f"round15 legacy ambiguous source ID: {identifier}")
+            if len(page_keys) != cont15.get("source_page_qualified_id_repairs"):
+                errors.append("round15 source key repair count mismatch")
+            # Preserve the historic solution-to-source mapping, including
+            # the page11 first subpart of original question 7.
+            required_old_solution_keys = [
+                "1-p11", "1-p14", "1-p16", "1-p21", "1-p28",
+                "2-p11", "2-p14", "2-p16",
+                "6-p11", "6-p14", "6-p21",
+                "7-p11(1)", "7-p21",
+            ]
+            old_label_count = {}
+            for file in (lower / "solutions").glob("*.tex"):
+                for identifier in SOLUTION.findall(source(file)):
+                    old_label_count[identifier] = old_label_count.get(identifier, 0) + 1
+            for identifier in required_old_solution_keys:
+                if old_label_count.get(identifier) != 1:
+                    errors.append(f"round15 repaired historical proof label missing: {identifier}")
+            for identifier in ("1", "2", "6", "7", "7(1)"):
+                if identifier in old_label_count:
+                    errors.append(f"round15 obsolete solution alias remains: {identifier}")
+            if len(required_old_solution_keys) != cont15.get("legacy_solution_id_repairs"):
+                errors.append("round15 historic solution-key repair count mismatch")
+            groups = sum(v > 1 for v in source_count.values())
+            excess = sum(v - 1 for v in source_count.values())
+            if groups != cont15.get("remaining_lower_ambiguous_source_id_groups"):
+                errors.append("round15 remaining duplicate group count mismatch")
+            if excess != cont15.get("remaining_lower_ambiguous_excess_source_records"):
+                errors.append("round15 remaining excess source count mismatch")
+            if added15 != cont15.get("new_independent_solutions_or_refutations"):
+                errors.append("round15 new solution total mismatch")
+            if cont15.get("new_source_question_records") != 0:
+                errors.append("round15 cannot invent unverified source PDF entries")
+        if (legacy + actually_added + added8 + added9 + added10 + added11 + added12 + added13 + added14 + added15
                 != progress["total_solution_or_refutation_count"]):
-            errors.append("historic batches + continuation07 through 14 totals mismatch")
+            errors.append("historic batches + continuation07 through 15 totals mismatch")
         if progress.get("total_including_independent_appendix", {}).get(
                 "independent_solutions") != (
                 progress["total_solution_or_refutation_count"] + len(s_ids)):
