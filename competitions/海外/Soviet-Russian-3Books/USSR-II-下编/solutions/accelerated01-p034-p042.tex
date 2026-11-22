@@ -1,0 +1,305 @@
+% PDF34—42页：以下为独立新编解析，不代表已与原书书后解答逐题核校。
+\chapter{六轮加速·第1轮：下编级数与方程解析}
+
+\solproblem{MV-47}{最小值内积的 Cauchy 界}
+因为对正数 \(a,b\) 有
+\(\min\{a,b\}\le\sqrt{ab}\)，
+\[
+ (x,y)=\sum_i\min\{x_i,y_i\}
+ \le\sum_i\sqrt{x_iy_i}
+ \le\sqrt{\left(\sum_i x_i\right)
+ \left(\sum_i y_i\right)}
+ =\sqrt{(x,x)(y,y)}.
+\]
+两边平方即得结论。
+
+\solproblem{MV-48}{所有位置都有最优匹配则所有排列均最优}
+将排列 \(\sigma\) 表示为其置换矩阵 \(P_\sigma\)，
+记线性泛函
+\(L(B)=\sum_{i,j}a_{ij}B_{ij}\)。
+题设说对每个位置 \((i,j)\) 都有某个
+\emph{最优}置换矩阵 \(P^{(ij)}\)，
+满足 \(P^{(ij)}_{ij}=1\) 且
+\(L(P^{(ij)})=M\)。
+取平均
+\[
+ B=\frac1{n^2}\sum_{i,j}P^{(ij)}.
+\]
+于是 \(B\) 是双随机矩阵，
+每个元素严格为正（至少 \(1/n^2\)），
+并且 \(L(B)=M\)。
+假设某个置换矩阵 \(P_\tau\) 满足
+\(L(P_\tau)<M\)。
+取足够小的 \(\varepsilon>0\)，
+使
+\(C=(B-\varepsilon P_\tau)/(1-\varepsilon)\)
+所有元素仍非负。
+因为 \(B\) 与 \(P_\tau\) 行列和均为1，
+故 \(C\) 也是双随机矩阵。
+由 Birkhoff--von Neumann 定理，
+\(C\) 是置换矩阵的凸组合，
+因此 \(L(C)\le M\)。
+然而
+\[
+ M=L(B)=\varepsilon L(P_\tau)
+ +(1-\varepsilon)L(C)<M,
+\]
+矛盾。
+所以对所有排列 \(\tau\) 必有
+\(\boxed{S(A,\tau)=M}\)。
+
+\solproblem{SER-1}{递推增长的有限时间翻倍}
+令 \(d_n=x_n-1>0\)。
+递推给出
+\[
+ d_{n+1}=d_n+d_n^2=d_n(1+d_n).
+\]
+于是 \(d_n\) 严格递增且不可能有有限正极限
+（有限极限必须满足 \(d=d+d^2\)，即 \(d=0\)）。
+故 \(d_n\to+\infty\)。
+自某个 \(N\) 起 \(d_n\ge1\)，
+此后 \(d_{n+1}\ge2d_n\)，
+故 \(x_n\ge d_n\ge2^{n-N}d_N\)，
+从而
+\(\sum_{n=1}^\infty1/x_n\) 收敛。
+
+\solproblem{SER-4}{分式裂项的精确和}
+有部分分式
+\[
+ \frac1{n(n+1)^2}
+ =\frac1n-\frac1{n+1}-\frac1{(n+1)^2}.
+\]
+求和得
+\[
+ \boxed{\sum_{n=1}^\infty\frac1{n(n+1)^2}
+ =1-\left(\frac{\pi^2}{6}-1\right)
+ =2-\frac{\pi^2}{6}}.
+\]
+
+\solproblem{SER-5}{Dilogarithm 互补参数恒等式}
+令
+\(F(z)=\sum_{n\ge1}z^n/n^2\)（\(0<z<1\)）。
+在开区间内逐项求导得
+\(F'(z)=-\ln(1-z)/z\)。
+因此
+\[
+\begin{aligned}
+\frac{\mathrm d}{\mathrm dz}
+ [F(z)+F(1-z)+\ln z\ln(1-z)]
+ &= -\frac{\ln(1-z)}z
+ +\frac{\ln z}{1-z}\\
+ &\quad+\frac{\ln(1-z)}z-\frac{\ln z}{1-z}=0.
+\end{aligned}
+\]
+常数由 \(z\to0^+\) 确定为
+\(F(0)+F(1)=\pi^2/6\)，
+故
+\[
+ \boxed{F(z)+F(1-z)=\frac{\pi^2}{6}
+ -\ln z\ln(1-z)}.
+\]
+
+\solproblem{SER-6}{指数生成函数的二阶求导}
+设 \(z=x/2\)。
+因
+\(\sum_{n\ge0}z^n/n!=e^z\)，
+\[
+ \sum_{n\ge0}n^2z^n/n!=(z^2+z)e^z.
+\]
+因此
+\[
+ \sum_{n=1}^\infty\frac{n^2+1}{2^nn!}x^n
+ =\boxed{\left(1+\frac x2+\frac{x^2}4\right)e^{x/2}-1}.
+\]
+
+\solproblem{SER-12}{二维级数的整数差值换元}
+由于被积项在 \(m,n\) 上对称，
+令 \(m=n+k\)、\(k\ge1\)，得到
+\[
+ \sum_{\substack{m,n\ge1\\m\ne n}}
+ \frac1{mn|m-n|}
+ =2\sum_{k=1}^\infty\sum_{n=1}^\infty
+ \frac1{n(n+k)k}.
+\]
+由
+\[
+ \frac1{n(n+k)k}
+ =\frac1{k^2}\left(\frac1n-\frac1{n+k}\right)
+\]
+知内层和为 \(H_k/k^2\)。
+因此原和为
+\(2\sum_{k\ge1}H_k/k^2\)，
+而 \(H_k=O(\ln k)\)，故收敛。
+
+\solproblem{SER-13}{非实格点的二维 p 级数估计}
+当 \(\Im\omega\ne0\)，映射
+\((m,n)\mapsto m+n\omega\)
+是从 \(\mathbb R^2\) 到 \(\mathbb C\) 的可逆实线性变换。
+因此存在 \(c>0\)，使
+\(|m+n\omega|\ge c\sqrt{m^2+n^2}\)。
+故
+\[
+\sum_{m,n\ge1}|m+n\omega|^{-3}
+\le c^{-3}\sum_{m,n\ge1}(m^2+n^2)^{-3/2}<\infty
+\]
+（按 \(r\le\sqrt{m^2+n^2}<r+1\)
+的格点环带，其点数 \(O(r)\)，贡献 \(O(r^{-2})\)）。
+所以绝对收敛。
+
+\solproblem{SER-14}{高斯截断的调和级数主项}
+记
+\(S(t)=\sum_{n\ge1}e^{-n^2t}/n\)。
+令 \(N=\lfloor t^{-1/2}\rfloor\)。
+对 \(n\le N\)，
+\(1-e^{-n^2t}\le n^2t\)，故
+\[
+ \sum_{n\le N}\frac{e^{-n^2t}}n
+ =H_N+O\left(t\sum_{n\le N}n\right)
+ =\ln N+O(1)
+ =\frac12\ln(1/t)+O(1).
+\]
+对 \(n>N\)，
+与积分
+\(\int_N^\infty e^{-x^2t}\,\mathrm dx/x\)
+比较可得尾和 \(O(1)\)。
+因此
+\[
+ \boxed{\lim_{t\to0^+}\frac{S(t)}{\ln(1/t)}
+ =\frac12}.
+\]
+
+\solproblem{ODE-1}{正导数确定解单调与全局性}
+由
+\(y'=1+\sin^2y\)，有 \(1\le y'\le2\)。
+右端在 \(y\) 上全局 Lipschitz，
+故解对全部 \(t\) 存在唯一且单调递增。
+以 \(y(0)=0\) 积分得
+\(t\le y(t)\le2t\) 对 \(t\ge0\) 成立，
+因而 \(y(t)\to+\infty\)，图像
+从原点上升且斜率处处在 \([1,2]\)。
+解可由分离变量隐式表示为
+\[
+ \boxed{t=\int_0^{y(t)}\frac{\mathrm ds}{1+\sin^2s}}.
+\]
+
+\solproblem{ODE-17}{严格递增的导数不能二次归零}
+若 \(f''(x)=e^{f(x)}\)，
+则 \(f''(x)>0\) 对所有实数成立，
+所以 \(f'(x)\) 严格递增。
+若 \(a<b\)，便不可能有
+\(f'(a)=f'(b)=0\)。
+故附带这两个端点条件的方程无解。
+
+\solproblem{ODE-19}{可积的速度上界}
+对于方程
+\(\dot x=(2+t^4+\cos x)^{-1}\)，
+因 \(2+t^4+\cos x\ge1+t^4\)，
+\[
+ |\dot x(t)|\le\frac1{1+t^4}.
+\]
+右端对 \(x\) 光滑且全局有界，
+所以初值解存在于整个实轴。
+并且对 \(t\ge0\)，
+\[
+ |x(t)-x(0)|\le\int_0^\infty\frac{\mathrm ds}{1+s^4}<\infty.
+\]
+负半轴同理，故所有解在整条实轴上有界。
+
+\solproblem{ODE-21}{带弱外力的一阶稳定系统}
+令 \(A(x)=\int_{x_0}^xa(t)\mathrm dt\to+\infty\)，
+方程 \(y'+a(x)y=f(x)\) 的通解为
+\[
+ y(x)=e^{-A(x)}y(x_0)+
+ \int_{x_0}^xe^{-[A(x)-A(t)]}f(t)\,\mathrm dt.
+\]
+因 \(f(t)/a(t)\to0\)，
+给定 \(\varepsilon>0\)，可选 \(T\)
+使 \(t\ge T\) 时 \(|f(t)|\le\varepsilon a(t)\)。
+于是尾部积分绝对值至多
+\[
+ \varepsilon\int_T^xe^{-[A(x)-A(t)]}a(t)\,\mathrm dt
+ \le\varepsilon.
+\]
+早期有限段的贡献因 \(A(x)\to\infty\) 趋零，
+齐次解也趋零。
+令 \(\varepsilon\to0\)，得 \(y(x)\to0\)。
+
+\solproblem{ODE-24}{正系数一阶方程解的显式界}
+因 \(\int_0^t\arctan s\,\mathrm ds
+=t\arctan t-\tfrac12\ln(1+t^2)\)，
+方程
+\(\dot x+\arctan t\cdot x=0\)
+的所有解为
+\[
+ \boxed{x(t)=C\sqrt{1+t^2}\,e^{-t\arctan t}}.
+\]
+当 \(t\ge0\)，该函数连续且趋于0，
+因此在整个正半轴有界。
+
+\solproblem{FE-1}{正弦迭代的吸引固定点}
+设 \(f\) 连续且 \(f(x)=f(\sin x)\)。
+反复迭代得
+\(f(x)=f(\sin^{\circ n}x)\)。
+对任意实数 \(x\)，
+一次正弦后位于 \([-1,1]\)，
+再迭代有
+\(|\sin t|<|t|\)（\(0<|t|\le1\)），
+故 \(\sin^{\circ n}x\to0\)。
+由连续性 \(f(x)=f(0)\)。
+所以全部连续解为常函数。
+
+\solproblem{FE-2}{去掉三次多项式的加法方程}
+因为
+\[
+ (x+y)^3-x^3-y^3=3xy(x+y),
+\]
+令 \(g(x)=f(x)-x^3/3\)，
+原函数方程转化为
+\(g(x+y)=g(x)+g(y)\)。
+由于 \(f\) 连续，\(g\) 也连续，
+由 Cauchy 函数方程的经典结论
+\(g(x)=cx\)。
+故
+\[
+ \boxed{f(x)=x^3/3+cx,\quad c\in\mathbb R}.
+\]
+
+\solproblem{FE-3}{齐次最高次项排除高次多项式}
+先令 \(y=0\)，原式给出
+\(P(0)^2=0\)，所以 \(P(0)=0\)。
+若 \(P\not\equiv0\)，设其次数 \(d\ge1\)，
+首项为 \(ax^d\)。
+比较原恒等式在 \((x,y)\) 的
+总次数 \(2d\) 的齐次最高项，
+得到
+\[
+ a^2(x^{2d}-y^{2d})
+ =a^2(x^2-y^2)^d.
+\]
+若 \(d>1\)，其混合项系数或
+二项式展开均与左侧矛盾。
+故 \(d=1\)，只能有 \(P(x)=cx\)。
+直接代入恒等式可验证任意 \(c\) 均成立；
+零多项式也包含在 \(c=0\) 内。
+
+\solproblem{FE-4}{三进均匀网格迭代逼近平均}
+定义
+\[
+(Tf)(x)=\frac13\sum_{j=0}^2
+ f\!\left(\frac{x+j}{3}\right).
+\]
+题设为 \(Tf=f\)。
+迭代 \(m\) 次，
+\[
+ (T^mf)(x)=\frac1{3^m}
+ \sum_{k=0}^{3^m-1}
+ f\!\left(\frac{x+k}{3^m}\right).
+\]
+因 \(f\) 在 \([0,1]\) 上黎曼可积，右侧是网格趋零的
+带标签黎曼和，且对 \(x\in[0,1]\) 一致趋于
+\(\int_0^1f(t)\,\mathrm dt\)。
+但 \(T^mf=f\) 对每个 \(m\)，
+所以 \(f(x)\) 必恒等于上述积分常数。
+题设给出 \(f(1/\pi)=1\)，故所求唯一函数为
+\(\boxed{f\equiv1}\)。
+反过来该常函数确实满足方程。
