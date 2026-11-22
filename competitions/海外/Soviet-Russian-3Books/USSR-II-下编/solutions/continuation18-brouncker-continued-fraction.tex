@@ -1,0 +1,115 @@
+% 第18轮：下编17-p12；仅使用可核对的经典Brouncker定理，不冒充其自包含新证明。
+\chapter{第18轮：Brouncker 连分数与两列递推的精确对应}
+\solproblem{17-p12}{分子分母递推给出Brouncker连分数的收敛分数}
+题设
+\[
+ p_{-1}=0,\ q_{-1}=1,\ p_0=q_0=1,
+\qquad
+ p_n=2p_{n-1}+(2n-1)^2p_{n-2},
+\quad
+ q_n=2q_{n-1}+(2n-1)^2q_{n-2}.
+\]
+我们证明
+\[
+ \boxed{\lim_{n\to\infty}\frac{p_n}{q_n}
+ =\frac{\pi}{4}}.
+\]
+
+\textbf{第一步：严格识别有限连分数。}
+令 \(a_n=(2n-1)^2\)（\(n\ge1\)），
+\(b_0=1\)，\(b_n=2\)（\(n\ge1\)）。
+一般有限广义连分数
+\[
+ C_n=b_0+
+ \cfrac{a_1}{b_1+
+ \cfrac{a_2}{b_2+\cdots+
+ \cfrac{a_n}{b_n}}}
+\]
+的分子 \(P_n\) 和分母 \(Q_n\)
+满足连续分数标准连 continuant 关系
+\[
+ P_{-1}=1,\ P_0=b_0,\quad
+ Q_{-1}=0,\ Q_0=1,
+\]
+\[
+ P_n=b_nP_{n-1}+a_nP_{n-2},\qquad
+ Q_n=b_nQ_{n-1}+a_nQ_{n-2}.
+\]
+它可以通过从最后一层向前做一次
+分式加法，并对 \(n\) 归纳得到。
+逐项对照题设初值和递推，
+可知 \(P_n=q_n\)、\(Q_n=p_n\)。
+因此\emph{对每一个有限 \(n\)}，
+\[
+ \boxed{\frac{q_n}{p_n}
+ =1+\cfrac{1^2}{2+
+ \cfrac{3^2}{2+
+ \cfrac{5^2}{2+\cdots+
+ \cfrac{(2n-1)^2}{2}}}}}.
+\]
+注意这里求的是 \(q_n/p_n\)，
+而原题要求其\emph{倒数}
+\(p_n/q_n\)。例如
+\(p_1/q_1=2/3\)、
+\(p_2/q_2=13/15\)，
+与前两级截断严格一致。
+
+\textbf{第二步：引用经典连分数定理。}
+Brouncker 连分数恒等式断言
+\[
+ \boxed{\frac4\pi=
+ 1+\cfrac{1^2}{2+
+ \cfrac{3^2}{2+
+ \cfrac{5^2}{2+
+ \cfrac{7^2}{2+\ddots}}}}}.
+\]
+这里“无限连分数”的数学定义
+就是上一步截断值 \(C_n\)
+的极限；该恒等式同时断言
+极限存在且等于 \(4/\pi\)。
+参考：
+J.~O'Connor 与 E.~Robertson，
+\emph{William Brouncker}，
+MacTutor History of Mathematics，
+\url{https://mathshistory.st-andrews.ac.uk/Biographies/Brouncker/}；
+另见 ProofWiki，
+\url{https://proofwiki.org/wiki/Brouncker%27s_Formula/Proof_2}。
+
+结合第一步已证明的逐项恒等式，
+\[
+ \lim_{n\to\infty}\frac{q_n}{p_n}
+ =\frac4\pi>0.
+\]
+因为 \(p_n,q_n\) 都为正，
+连续取倒数即得
+\[
+ \boxed{\lim_{n\to\infty}\frac{p_n}{q_n}
+ =\frac\pi4}.
+\]
+
+\textbf{附：可复核的有限逼近交替证书。}
+对每个 \(n\ge1\)，
+递推直接给
+\[
+ q_np_{n-1}-q_{n-1}p_n
+ =-(2n-1)^2
+ \bigl(q_{n-1}p_{n-2}
+       -q_{n-2}p_{n-1}\bigr).
+\]
+由第1步的初值计算，
+\[
+ \boxed{
+ q_np_{n-1}-q_{n-1}p_n
+ =(-1)^{n-1}
+   \prod_{k=1}^n(2k-1)^2}.
+\]
+这对每个有限 \(n\) 都是严格
+整数恒等式，也说明相邻截断
+两侧交替，不存在偷换递推初值。
+\qcflag{“有限分式=给定递推”的论证自包含；
+最后识别 \(\pi/4\) \emph{引用了已知
+Brouncker 连分数恒等式}，
+本文件\emph{没有重证该历史定理}。
+按质检等级应标记为
+“外部经典定理归约，待自包含补证”，
+不能宣称为零外部引理的独立证明。}
