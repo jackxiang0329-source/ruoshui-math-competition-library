@@ -22,12 +22,19 @@ jobs:
         run: |
           set -o pipefail
           python3 'competitions/海外/Soviet-Russian-3Books/qa/check_repository.py' 2>&1 | tee static-qa-diagnostics.txt
+      - name: Run independent math regression checks
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 'competitions/海外/Soviet-Russian-3Books/qa/test_math_regressions.py' 2>&1 | tee math-regressions-diagnostics.txt
       - name: Archive static diagnostics even on failure
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: Soviet-Russian-static-qa-diagnostics
-          path: static-qa-diagnostics.txt
+          path: |
+            static-qa-diagnostics.txt
+            math-regressions-diagnostics.txt
           if-no-files-found: warn
           retention-days: 7
 
