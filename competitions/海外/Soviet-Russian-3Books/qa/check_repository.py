@@ -306,9 +306,50 @@ def main():
                 errors.append("continuation11 overall count mismatch")
             if cont11.get("new_source_question_records") != 0:
                 errors.append("continuation11 must not claim unseen PDF source questions")
-        if (legacy + actually_added + added8 + added9 + added10 + added11
+        added12 = 0
+        cont12 = progress.get("continuation_round_12", {})
+        if cont12:
+            for book, key in book_ids.items():
+                folder = ROOT / book
+                newfile = folder / "solutions/continuation12-residual-analysis.tex"
+                if not newfile.is_file():
+                    errors.append(f"missing continuation12 file: {newfile}")
+                    continue
+                new_ids = SOLUTION.findall(check_tex(newfile, errors))
+                if len(new_ids) != len(set(new_ids)):
+                    errors.append(f"duplicate continuation12 proof IDs: {book}")
+                if len(new_ids) != cont12.get("per_book", {}).get(key):
+                    errors.append(f"continuation12 per-book count mismatch: {book}")
+                source_count = {}
+                for chapter in (folder / "chapters").glob("*.tex"):
+                    for identifier in QUESTION.findall(source(chapter)):
+                        source_count[identifier] = source_count.get(identifier, 0) + 1
+                previously_solved = set()
+                for older in (folder / "solutions").glob("*.tex"):
+                    if older != newfile:
+                        previously_solved.update(SOLUTION.findall(source(older)))
+                for identifier in new_ids:
+                    if source_count.get(identifier, 0) != 1:
+                        errors.append(
+                            f"continuation12 source missing/ambiguous: {book}/{identifier}")
+                    if identifier in previously_solved:
+                        errors.append(
+                            f"continuation12 repeats an older proof: {book}/{identifier}")
+                entry = source(folder / "main.tex")
+                ref = "solutions/continuation12-residual-analysis.tex"
+                if f"\\input{{{ref}}}" not in entry:
+                    errors.append(f"continuation12 not included in main: {book}")
+                elif book == BOOKS[2] and entry.index(
+                        f"\\input{{{ref}}}") > entry.index("\\appendix"):
+                    errors.append("continuation12 Russian core placed after appendix")
+                added12 += len(new_ids)
+            if added12 != cont12.get("new_independent_solutions_or_refutations"):
+                errors.append("continuation12 overall count mismatch")
+            if cont12.get("new_source_question_records") != 0:
+                errors.append("continuation12 may not claim unseen PDF source questions")
+        if (legacy + actually_added + added8 + added9 + added10 + added11 + added12
                 != progress["total_solution_or_refutation_count"]):
-            errors.append("historic batches + continuation07 through 11 totals mismatch")
+            errors.append("historic batches + continuation07 through 12 totals mismatch")
         if progress.get("total_including_independent_appendix", {}).get(
                 "independent_solutions") != (
                 progress["total_solution_or_refutation_count"] + len(s_ids)):
