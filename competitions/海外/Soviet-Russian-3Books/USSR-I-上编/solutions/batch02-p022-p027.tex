@@ -1,0 +1,670 @@
+% 上编 PDF 22—27页，以下均为独立核证的数学解析，非原书解答逐字转录。
+\chapter{第1批续录：微分与积分新编解析}
+\section{微分与凸性}
+\solproblem{127}{导数的 Darboux 性质}
+导数即使不连续，也具有介值性（Darboux 定理）。
+由 \(f'(0)f'(1)<0\) 可知两端导数异号，
+故存在 \(c\in(0,1)\)，\(f'(c)=0\)。
+
+\section*{原书第131题：行列式符号的数学质检记录}
+\qcflag{扫描原文如按
+\(\det\begin{psmallmatrix}x_1&x_2\\ f(x_1)&f(x_2)\end{psmallmatrix}
+/(x_2-x_1)=f(\xi)-\xi f'(\xi)\)
+理解，取 \(f\equiv1\) 左端为 \(-1\)，右端为 \(1\)，
+不成立。若将行列式两行互换则可由
+\(h(t)=t f(1/t)\) 的中值定理证明。原题符号待核，故此条不计作已完成解析。}
+
+\solproblem{133}{对微分方程逐次求导}
+已知 \(\varphi'=F\circ\varphi\)。
+若 \(\varphi\in C^k\) 且 \(F\in C^\infty\)，
+则复合函数 \(F\circ\varphi\in C^k\)，
+所以 \(\varphi'=F\circ\varphi\in C^k\)，
+即 \(\varphi\in C^{k+1}\)。
+从 \(C^1\) 出发归纳，得
+\(\varphi\in C^\infty\)。
+
+\solproblem{137}{原书不等号方向的 Jensen 不等式}
+写 \(f\) 为满足中点凹不等式的连续函数。
+反复应用中点条件可得对
+\(\lambda=m/2^k\)：
+\[
+ f(\lambda a+(1-\lambda)b)
+ \ge\lambda f(a)+(1-\lambda)f(b).
+\]
+因二进有理数在 \([0,1]\) 稠密，
+由连续性推广到任意 \(\lambda\in[0,1]\)。
+于是先对两个点成立，再逐次归纳，
+\[
+ f\!\left(\sum_{i=1}^np_i a_i\right)
+ \ge\sum_{i=1}^np_i f(a_i)
+\]
+对于 \(p_i\ge0,\sum p_i=1\) 均成立。
+取 \(p_i=1/n\) 即得第（1）问；
+取任意正权重即得第（2）问。
+\qcflag{原书称“凸”，证明采用题面写出的 \(\ge\) 条件；
+与部分教材术语方向相反。}
+
+\solproblem{139}{原书条件不能推出严格凹凸}
+对于任何在 \([x,y]\) 上连续、在 \((x,y)\) 可微的函数，
+题给条件就是 Lagrange 中值定理。
+例如 \(f(t)=t^3\) 在区间 \((-1,1)\) 上
+既不是全区间严格凸，也不是全区间严格凹，
+但对一切 \(x\ne y\) 均满足题设中值等式。
+所以问题答案是否定的，不可仅据此判定严格凸性。
+
+\solproblem{141}{有界各阶导数的解析性与恒等零}
+对任意 \(a,x\in\mathbb R\)，Taylor 余项估计给出
+\[
+\left|f(x)-\sum_{k=0}^{N-1}
+\frac{f^{(k)}(a)}{k!}(x-a)^k\right|
+\le L\,\frac{|x-a|^N}{N!}\longrightarrow0.
+\]
+故 \(f\) 由它在任意点的 Taylor 级数表示。
+因 \(f(1/n)=0\) 且 \(1/n\to0\)，Rolle 定理反复用于
+这些相邻零点，得到
+\(f^{(k)}(0)=0\) 对一切 \(k\ge0\) 成立
+（各阶导数连续，因存在更高阶导数）。
+于是以 \(0\) 展开的所有 Taylor 系数为零，
+故 \(\boxed{f\equiv0}\)。
+
+\solproblem{143}{复合函数在零处的导数}
+因 \(|\varphi(x)|\le x^2\)，有
+\(\varphi(x)\to0\) 且 \(\varphi(x)/x\to0\)。
+又 \(f\) 在零点可微，故
+\[
+ \frac{f(\varphi(x))-f(0)}x
+ =\frac{f(\varphi(x))-f(0)}{\varphi(x)}
+  \cdot\frac{\varphi(x)}x
+ \longrightarrow f'(0)\cdot0=0
+\]
+（当 \(\varphi(x)=0\) 时差商直接为零）。
+所以复合函数在零点的导数为 \(\boxed0\)。
+
+\solproblem{147}{极小值点与 Taylor 二阶余项}
+取 \(c\in(0,1)\) 满足 \(f(c)=-1\)；
+因为 \(f(0)=f(1)=0\)，最低点在内部，故 \(f'(c)=0\)。
+设 \(M=\max_{[0,1]} f''\)（若未保证 \(f''\) 连续，
+把“max”改作上确界；原文用 max，需留意）。
+对 \(0\) 和 \(1\) 分别使用 Taylor--Lagrange 余项：
+\[
+ 1=\frac{f''(\xi_0)c^2}{2},\qquad
+ 1=\frac{f''(\xi_1)(1-c)^2}{2}.
+\]
+因此 \(M\ge\max\{2/c^2,\,2/(1-c)^2\}\ge8\)，
+因为 \(\min\{c,1-c\}\le1/2\)。
+
+\solproblem{149}{最大加速度的最小可能值}
+假设运动的速度 \(v\) 可导、从静止出发并以零速停止，
+即 \(v(0)=v(T)=0\)。令 \(A=\sup_{0\le t\le T}|v'(t)|\)。
+由两端积分有
+\[
+ |v(t)|\le At,\qquad |v(t)|\le A(T-t).
+\]
+故位移
+\[
+ S=\int_0^Tv(t)\,\mathrm dt
+ \le A\int_0^T\min\{t,T-t\}\,\mathrm dt
+ =\frac{AT^2}4.
+\]
+因而 \(A\ge\boxed{4S/T^2}\)。
+\qcflag{此解答依赖题面“启动、停住”给出的端点速度为零约定。}
+
+\solproblem{151}{导数列的极限函数}
+记 \(g_n=f^{(n)}\)，题设 \(g_n\to g\) 一致。
+又 \(g_n'=g_{n+1}\to g\) 也一致，
+故可对极限求导，得到 \(g'=g\)。
+由 \(g(0)=\lim_n f^{(n)}(0)=1\)，
+唯一解为 \(\boxed{g(x)=e^x}\)。
+
+\solproblem{153}{完全单调函数的积分表示}
+因为 \(f([0,\infty))=(0,1]\)，且 \(f'\le0\)，
+故 \(f(0)=1\)。
+对 \(x>0\)，由微积分基本定理
+\[
+ g(x)=\frac{1-f(x)}x=-\int_0^1f'(tx)\,\mathrm dt.
+\]
+对积分逐次求导，
+\[
+ g^{(k)}(x)=-\int_0^1t^k f^{(k+1)}(tx)\,\mathrm dt.
+\]
+题设 \((-1)^{k+1}f^{(k+1)}\ge0\)，故
+\[
+ (-1)^kg^{(k)}(x)
+ =\int_0^1t^k(-1)^{k+1}f^{(k+1)}(tx)\,\mathrm dt
+ \ge0.
+\]
+在 \(x=0\) 以
+\(g(0)=-f'(0)\) 连续延拓，推导仍适用。
+
+\solproblem{155}{构造各阶严格循环的实函数}
+当 \(n=1\) 时取 \(p(x)=e^x\)。
+当 \(n=2\) 时取 \(p(x)=e^{-x}\)，则 \(p''=p\)、
+\(p'\not\equiv p\)。
+对 \(n\ge3\)，取复单位根
+\(\zeta=e^{2\pi i/n}\)，并定义实函数
+\[
+ p(x)=\operatorname{Re}e^{\zeta x}
+ =e^{x\cos(2\pi/n)}
+ \cos\bigl(x\sin(2\pi/n)\bigr).
+\]
+其 \(k\) 阶导数为
+\(p^{(k)}(x)=\operatorname{Re}(\zeta^k e^{\zeta x})\)，
+故 \(p^{(n)}=p\)。
+若 \(1\le k<n\) 且 \(p^{(k)}\equiv p\)，
+取 \(x=0\) 及一阶导数在 \(0\) 的值，
+分别得到
+\(\operatorname{Re}(\zeta^k)=1\)
+及 \(\operatorname{Re}((\zeta^k-1)\zeta)=0\)；
+前者因 \(|\zeta^k|=1\) 已推出 \(\zeta^k=1\)，
+与 \(\zeta\) 为本原 \(n\) 次单位根矛盾。
+所以 \(p\) 的最小导数周期确为 \(n\)。
+
+\solproblem{159}{指数积分因子与单调性的等价}
+只假设 \(f\) 可微，
+记 \(u(x)=e^{\lambda x}f'(x)\) 与
+\(v(x)=f'(x)+\lambda f(x)\)。
+令 \(a<b\)。由分部积分或
+Lebesgue--Stieltjes 积分（先假设 \(f\in C^2\)），有
+\[
+ v(b)-v(a)
+ =\int_a^b e^{-\lambda t}\,\mathrm d u(t).
+\]
+因权函数 \(e^{-\lambda t}>0\)，
+如果 \(u\) 不减，则 \(v\) 不减。
+反向亦由
+\[
+u(b)-u(a)=\int_a^b e^{\lambda t}\,\mathrm d v(t)
+\]
+成立。对仅可微且 \(u,v\) 单调的情形，
+两边均可取 Stieltjes 积分，并可用分部积分验证，
+故两个单调性充要等价。
+\qcflag{若不使用 Stieltjes 理论，可在
+\(f\in C^2\) 前提下直接由
+\(u'=e^{\lambda x}(f''+\lambda f')\)
+和 \(v'=f''+\lambda f'\) 判别；原文只写“可微”，
+本解析使用单调函数的测度型微分以覆盖该情形。}
+
+\solproblem{157}{Lagrange 余项点的极限}
+固定 \(n\)，由原式
+\[
+ f^{(n)}(\theta x)
+ =f^{(n)}(0)+\frac{f^{(n+1)}(0)}{n+1}x+o(x)
+\]
+（右边来自在 \(0\) 展开的 \(n+1\) 阶 Taylor 式）。
+另一方面
+\(f^{(n)}(\theta x)
+=f^{(n)}(0)+f^{(n+1)}(0)\theta x+o(x)\)，
+且 \(f^{(n+1)}(0)\ne0\)。
+比较一次项得
+\[
+ \boxed{\lim_{x\to0}\theta=\frac1{n+1}}.
+\]
+
+\solproblem{161}{有限维方向导数的均匀性}
+设 \(S=\{u:\|u\|=1\}\)，
+\[
+ h_t(u)=\frac{f(tu)-f(0)}{t},\qquad t>0.
+\]
+由 \(f\) 的 Lipschitz 性，
+\[
+ |h_t(u)-h_t(v)|\le M\|u-v\|
+\]
+对一切 \(t>0\) 成立。
+每个固定 \(u\in S\) 有 \(h_t(u)\to V(u)\)。
+因 \(S\) 紧致且上述族等度连续，
+其收敛在 \(S\) 上一致
+（有限 \(\varepsilon\)-网格证明）。
+所以
+\[
+\sup_{\|u\|=1}
+ |f(tu)-f(0)-tV(u)|/t\longrightarrow0.
+\]
+令任意 \(x=tu\)（\(t=\|x\|\)），由 \(V\) 线性得
+\(V(x)=tV(u)\)，所以
+\(f(x)=f(0)+V(x)+o(\|x\|)\)。
+
+\section{积分及几何}
+\solproblem{163}{变变量下的函数方程}
+令 \(\xi(x)=\int_0^x f(t)\,\mathrm dt\)。
+题设 \(f(x)=e^{-\xi(x)}\)，从而 \(f(0)=1\) 且
+\[
+ f'(x)=-\xi'(x)e^{-\xi(x)}=-f(x)^2.
+\]
+解初值问题得
+\[
+ \boxed{f(x)=\frac1{1+x}},\quad x\ge0.
+\]
+反代可知 \(\xi(x)=\ln(1+x)\)，
+所以 \(e^{-\xi}=1/(1+x)=f(x)\)。
+
+\solproblem{165}{可积函数的正值连续点}
+设 \(f\) 在 \([0,1]\) Riemann 可积且积分正，
+则 \(\{x:f(x)>0\}\) 必有正测度；
+否则 \(f\le0\) 几乎处处，将使积分不可能为正。
+Riemann 可积函数的间断点集测度为零，
+故存在一个 \(c\in(0,1)\)，
+\(f(c)>0\) 且 \(f\) 在 \(c\) 连续。
+取足够小的闭区间
+\([a,b]\subset(0,1)\) 包含 \(c\)，
+连续性保证
+\(f(x)>f(c)/2>0\) 对所有 \(x\in[a,b]\) 成立。
+
+\solproblem{167}{双纽线形状的极坐标面积}
+令 \(x=r\cos\theta,\ y=r\sin\theta\)。
+在曲线非零处
+\[
+ r^2=2a^2\cos2\theta.
+\]
+要满足 \(r^2\ge a^2\)，
+需 \(\cos2\theta\ge1/2\)。
+两个对称叶瓣的每个角区间为
+\(\theta\in[-\pi/6,\pi/6]\)（或平移 \(\pi\)）。
+面积因此为
+\[
+ 2\cdot\frac12\int_{-\pi/6}^{\pi/6}
+ (2a^2\cos2\theta-a^2)\,\mathrm d\theta
+ =\boxed{a^2\left(\sqrt3-\frac{\pi}{3}\right)}.
+\]
+
+\solproblem{171}{球壳分层积分}
+距地面高度为 \(h\) 的球壳半径为 \(R_0+h\)，
+体积元为 \(4\pi(R_0+h)^2\,\mathrm dh\)。
+总质量
+\[
+ M=4\pi\rho_0\int_0^\infty(R_0+h)^2e^{-kh}\,\mathrm dh.
+\]
+当 \(k>0\) 时，
+\(\int_0^\infty h^ne^{-kh}\,\mathrm dh=n!/k^{n+1}\)。
+展开并计算得到
+\[
+ \boxed{M=4\pi\rho_0
+ \left(\frac{R_0^2}{k}+\frac{2R_0}{k^2}+\frac2{k^3}\right)}.
+\]
+
+\solproblem{173}{圆盘旋转的体积}
+设圆盘半径为 \(R\)，圆心距旋转轴为 \(d>R\)。
+Pappus 第二重心定理给出
+体积等于生成面积乘其重心旋转路程：
+\[
+ \boxed{V=(\pi R^2)(2\pi d)=2\pi^2R^2d}.
+\]
+
+\solproblem{175}{大半径邻域的体积渐近}
+任取 \(s_0\in S\)。因凸多面体 \(S\) 有界，
+存在 \(R<\infty\) 使 \(S\subset B_R(s_0)\)。
+由 \(s_0\in S\) 可得
+\[
+ B_r(s_0)\subset T_r\subset B_{r+R}(s_0).
+\]
+因此
+\[
+ \frac{4\pi}{3}\le\frac{V(r)}{r^3}
+ \le\frac{4\pi}{3}(1+R/r)^3.
+\]
+夹逼即得 \(\boxed{4\pi/3}\)。
+
+\solproblem{177}{Frullani 型参数积分}
+记
+\[
+ F(t)=\int_0^1\frac{x^t-1}{\ln x}\,\mathrm dx,
+ \qquad t>-1.
+\]
+可在参数下求导，得
+\(F'(t)=\int_0^1x^t\,\mathrm dx=1/(t+1)\)。
+又 \(F(0)=0\)，所以 \(F(t)=\ln(t+1)\)。
+于是
+\[
+ \boxed{\int_0^1\frac{x^b-x^a}{\ln x}\,\mathrm dx
+ =\ln\frac{b+1}{a+1}}.
+\]
+
+\solproblem{181}{正弦积分的正性}
+以 \(t=x^2\) 代换，
+\[
+ I=\int_0^{\sqrt{2\pi}}\sin(x^2)\,\mathrm dx
+ =\frac12\int_0^{2\pi}\frac{\sin t}{\sqrt t}\,\mathrm dt.
+\]
+把 \(t\in[0,\pi]\) 与 \(t\in[\pi,2\pi]\) 配对：
+\[
+ I=\frac12\int_0^\pi
+ \sin t\left(\frac1{\sqrt t}-\frac1{\sqrt{t+\pi}}\right)
+ \,\mathrm dt>0,
+\]
+因被积函数在 \(t\in(0,\pi)\) 严格正。
+
+\solproblem{183}{Hermite--Hadamard 积分不等式}
+连续的中点凸函数即凸函数。
+令 \(m=(a+b)/2\)。
+对 \(t\in[a,b]\)，Jensen 不等式给出
+\[
+ f(m)\le \frac{f(t)+f(a+b-t)}2.
+\]
+积分得到 \((b-a)f(m)\le\int_a^b f(t)\,\mathrm dt\)。
+又凸性给出
+\(f(t)\le\frac{b-t}{b-a}f(a)+
+\frac{t-a}{b-a}f(b)\)。
+逐项积分，得到
+\[
+ \int_a^b f(t)\,\mathrm dt
+ \le\frac{b-a}2(f(a)+f(b)).
+\]
+
+\solproblem{185}{积分卷积的边界修正}
+令 \(K(t)=\int_\mathbb R e^{-|t-x|}f(x)\,\mathrm dx\le1\)。
+对任意 \(a<b\)，积分并在端点求值可得
+\[
+ \int_a^b K(t)\,\mathrm dt+K(a)+K(b)\le b-a+2.
+\]
+由 Tonelli 定理交换积分顺序，左侧为
+\[
+ \int_\mathbb R f(x)
+ \left(\int_a^be^{-|t-x|}\,\mathrm dt
+ +e^{-|a-x|}+e^{-|b-x|}\right)\mathrm dx.
+\]
+当 \(x\in[a,b]\) 时，括号恒等于 \(2\)；
+当 \(x\notin[a,b]\) 时括号非负。
+因 \(f\ge0\)，所以上式至少为
+\(2\int_a^bf(x)\,\mathrm dx\)。
+故
+\[
+ \boxed{\int_a^bf(x)\,\mathrm dx
+ \le\frac{b-a}2+1}.
+\]
+
+\solproblem{187}{导数上界与三角形面积}
+设 \(M=\max_{[a,b]}|f'|\)。
+因为 \(f(a)=f(b)=0\)，由中值定理
+\[
+ |f(x)|\le M(x-a),\qquad
+ |f(x)|\le M(b-x).
+\]
+故
+\[
+\int_a^b|f(x)|\,\mathrm dx
+\le M\int_a^b\min\{x-a,b-x\}\,\mathrm dx
+=\frac{M(b-a)^2}{4}.
+\]
+整理即得题设下界。
+
+\solproblem{189}{倒数代换消去参数}
+令
+\(I_\alpha=\int_0^\infty[(1+x^2)(1+x^\alpha)]^{-1}\mathrm dx\)。
+对任意实数 \(\alpha\)，被积函数正且由
+\(1/(1+x^2)\) 控制，故积分收敛。
+代换 \(x=1/t\)，得
+\[
+ I_\alpha=
+ \int_0^\infty\frac{t^\alpha}
+ {(1+t^2)(1+t^\alpha)}\,\mathrm dt.
+\]
+与原表达式相加，
+\[
+ 2I_\alpha=\int_0^\infty\frac{\mathrm dt}{1+t^2}
+ =\frac\pi2.
+\]
+故 \(\boxed{I_\alpha=\pi/4}\)，与 \(\alpha\) 无关。
+
+\solproblem{193}{连续窄峰反例}
+对每个正整数 \(n\)，在点 \(x=n\) 放一高度为 \(1\)、
+底宽为 \(2^{-n}\) 的三角形尖峰 \(h_n\)，
+各峰支撑区间不交。设
+\[
+ f(x)=e^{-x}+\sum_{n=1}^\infty h_n(x),\qquad x\ge0.
+\]
+尖峰局部有限，故 \(f\) 连续且严格正。
+其积分不超过
+\(1+\sum_{n\ge1}2^{-n-1}<\infty\)，
+但 \(f(n)\ge1\) 对所有 \(n\) 成立，
+所以 \(f(x)\not\to0\)。
+答案是：\(\boxed{\text{存在}}\)。
+
+\solproblem{199}{有限测度上的 \(L^p\) 极限}
+令 \(M=\max_{[0,1]}|f|\)。
+显然
+\(\bigl(\int_0^1|f|^p\bigr)^{1/p}\le M\)。
+若 \(M>0\)，取达到最大值的 \(x_0\)。
+对任意 \(\varepsilon\in(0,M)\)，连续性保证存在
+长度 \(m_\varepsilon>0\) 的子区间，
+使 \(|f(x)|\ge M-\varepsilon\)。
+因而
+\[
+ \left(\int_0^1|f(x)|^p\,\mathrm dx\right)^{1/p}
+ \ge (M-\varepsilon)m_\varepsilon^{1/p}
+ \longrightarrow M-\varepsilon.
+\]
+令 \(\varepsilon\to0\)；当 \(M=0\) 显然。
+故极限等于 \(\boxed M\)。
+
+\solproblem{203}{端点值与导数约束不相容}
+设这样的 \(f\) 存在。
+由 \(|f'|\le1\)，
+\[
+ f(x)\ge1-x,\quad f(x)\ge x-1
+ \quad(0\le x\le2).
+\]
+故 \(f(x)\ge|x-1|\ge0\)，
+从而 \(\int_0^2f(x)\,\mathrm dx\ge1\)。
+题设积分绝对值不超过 \(1\)，必须处处取等：
+\[
+ f(x)=|x-1|\qquad(0\le x\le2),
+\]
+因为二者连续且积分差为 \(0\)。
+但这个函数在 \(x=1\) 不可微，
+与 \(|f'|\le1\) 对全区间成立矛盾。
+故 \(\boxed{\text{不存在}}\)。
+
+\solproblem{205}{左端点黎曼和的一阶误差}
+设 \(h=1/n\)，由 \(f\in C^2\) 得
+\[
+ \int_{kh}^{(k+1)h}f(t)\,\mathrm dt
+ =h f(kh)+\frac{h^2}2f'(kh)+O(h^3)
+\]
+且 \(O(h^3)\) 对 \(k\) 一致。
+对 \(k=0,\ldots,n-1\) 求和并乘以 \(n\)，得
+\[
+ n\left[\int_0^1f(t)\,\mathrm dt
+ -\frac1n\sum_{k=0}^{n-1}f(k/n)\right]
+ =\frac1{2n}\sum_{k=0}^{n-1}f'(k/n)+O(n^{-1}).
+\]
+右端为 \(f'\) 的黎曼和的一半，极限
+\(\boxed{(f(1)-f(0))/2}\)。
+
+\solproblem{207}{局部平均迫使函数为零}
+对内点 \(x\in(a,b)\)，令 \(\alpha=x,\beta=x+h\)，
+其中 \(h>0\) 足够小。
+将题设除以 \(h\)：
+\[
+ \left|\frac1h\int_x^{x+h}f(t)\,\mathrm dt\right|
+ \le Mh^\delta\longrightarrow0.
+\]
+由 \(f\) 连续，左边趋于 \(|f(x)|\)，
+故所有内点 \(f(x)=0\)。
+由端点连续性，\(f(a)=f(b)=0\)，即
+\(\boxed{f\equiv0}\)。
+
+\chapter{第1批续录：级数新编解析}
+\solproblem{215}{稀疏但不为 \(o(1/n)\) 的项}
+定义
+\[
+ a_n=\frac1{n^2}+
+ \begin{cases}2^{-k},&n=2^k,\ k\ge1,\\0,&\text{其他 }n.\end{cases}
+\]
+则 \(a_n>0\) 且
+\(\sum a_n\le\sum n^{-2}+\sum2^{-k}<\infty\)；
+但在 \(n=2^k\) 上，\(na_n\ge1\)，
+故 \(a_n\ne o(1/n)\)。
+
+\solproblem{217}{三项分组造成三次方发散}
+对 \(k\ge1\)，设
+\[
+a_{3k-2}=k^{-1/3},\quad
+a_{3k-1}=k^{-1/3},\quad
+a_{3k}=-2k^{-1/3}.
+\]
+三项成组之和为 \(0\)，而未完成一组时
+绝对误差不超过 \(2k^{-1/3}\to0\)，
+故 \(\sum a_n\) 收敛（和为零）。
+但立方后的每组三项之和为
+\[
+a_{3k-2}^3+a_{3k-1}^3+a_{3k}^3
+=\frac{1+1-8}k=-\frac6k,
+\]
+所以 \(\sum a_n^3\) 发散到 \(-\infty\)。
+
+\solproblem{219}{择取大权重的稀疏子列}
+由于 \(b_n\to+\infty\)，可递增选 \(n_k\)
+使 \(b_{n_k}\ge k^2\)。
+取 \(a_{n_k}=k^{-2}\)，其他 \(a_n=0\)。
+那么
+\[
+\sum_n a_n=\sum_{k\ge1}\frac1{k^2}<\infty,\qquad
+\sum_n a_nb_n
+\ge\sum_{k\ge1}\frac{b_{n_k}}{k^2}\ge\sum_{k\ge1}1=\infty.
+\]
+
+\solproblem{221}{原书题面按字面无解}
+按原书明确给出的条件，
+自然数 \(n_k,n_{k+1}\ge1\)，所以
+\[
+ 0<\frac1{n_kn_{k+1}}\le\frac1{n_k}.
+\]
+若 \(\sum_k1/n_k<\infty\)，
+则由正项比较判别法必有
+\(\sum_k1/(n_kn_{k+1})<\infty\)，
+与原书要求其发散矛盾。
+\qcflag{这是一条对原扫描题面可行性的反证，不是原书的构造解答；
+疑似第二级数的排印有误。}
+
+\solproblem{223}{与 \(p=2\) 级数比较}
+因
+\[
+ \frac1{n^2-\ln n}\sim\frac1{n^2}
+ \qquad(n\to\infty),
+\]
+而 \(\sum_n1/n^2\) 收敛，极限比较判别法给出
+原级数 \(\boxed{\text{收敛}}\)。
+
+\solproblem{225}{余弦迭代的正固定点}
+在 \([0,1]\) 上映射 \(F(t)=\cos t\)
+将区间映到自身，且
+\(|F'(t)|=\sin t\le\sin1<1\)。
+所以从 \(a_1=1\) 开始，迭代收敛到
+唯一不动点 \(L=\cos L\in(0,1)\)。
+因 \(L>0\)，级数的通项不趋零，
+故 \(\sum_{n=1}^\infty a_n\boxed{\text{发散到 }+\infty}\)。
+
+\solproblem{227}{方程正根的粗下界}
+正根按递增顺序为 \(x_1,x_2,\ldots\)，
+且 \(x_n\in(n\pi,n\pi+\pi/2)\)（\(n\ge1\)）。
+因此
+\[
+ 0<\frac1{x_n^2}<\frac1{\pi^2n^2}.
+\]
+由正项比较判别法，
+\(\boxed{\sum_{n=1}^\infty x_n^{-2}\text{ 收敛}}\)。
+
+\solproblem{229}{正负部分的发散比值}
+由 Dirichlet 判别法，
+\(\sum_{n\ge1}\sin n/n\) 条件收敛；
+其中有界的部分和可由等比和计算
+\(\sum_{n=1}^Ne^{in}\) 得到。
+另一方面 \(|\sin n|\ge\sin^2n\)，而
+\[
+ \sum_{n=1}^N\frac{\sin^2n}{n}
+ =\frac12\sum_{n=1}^N\frac1n
+ -\frac12\sum_{n=1}^N\frac{\cos2n}{n}
+ \longrightarrow+\infty,
+\]
+其中余弦级数由 Dirichlet 判别法收敛。
+令 \(A_N=\sum_{n=1}^N|\sin n|/n\to\infty\)，
+\(B_N=\sum_{n=1}^N\sin n/n\to B\)。
+则
+\(S_N^+=(A_N+B_N)/2\)，
+\(S_N^-=(B_N-A_N)/2\)，因而
+\[
+ \boxed{\lim_{N\to\infty}\frac{S_N^+}{S_N^-}=-1}.
+\]
+
+\solproblem{231}{对数临界比较}
+假设 \(q>1\)，取 \(\varepsilon>0\) 使
+\(q-\varepsilon>1\)。
+对充分大 \(n\)，题设给出
+\(\ln(1/a_n)>(q-\varepsilon)\ln n\)，
+即 \(a_n<n^{-(q-\varepsilon)}\)，
+所以正项级数收敛。
+若 \(q<1\)，取 \(\varepsilon>0\) 使
+\(q+\varepsilon<1\)。
+充分大 \(n\) 有
+\(a_n>n^{-(q+\varepsilon)}\)，
+由 \(p\)-级数比较法原级数发散。
+\(q=1\) 不由此准则决定。
+
+\solproblem{235}{递推数列指数增长}
+由 \(u_1=1,u_2=2\) 和
+\(u_{n+2}=u_{n+1}+u_n\)，
+可知 \(u_n\) 递增且
+\(u_{n+2}\ge2u_n\)。
+故对固定奇偶性，\(u_n\) 至少几何增长，
+即存在 \(C>0\) 使 \(u_n\ge C(\sqrt2)^n\)。
+因此
+\[
+ \sum_{n=1}^\infty\frac1{u_n}
+ \le C^{-1}\sum_{n=1}^\infty2^{-n/2}<\infty,
+\]
+所以 \(\boxed{\text{收敛}}\)。
+
+\solproblem{237}{几何级数求二阶矩}
+对 \(|z|<1\)，有
+\(\sum_{n\ge1}n^2z^n=z(1+z)/(1-z)^3\)；
+可由 \(\sum z^n=z/(1-z)\) 连续两次求导得出。
+取 \(z=1/3\)，
+\[
+\boxed{\sum_{n=1}^\infty\frac{n^2}{3^n}
+ =\frac{(1/3)(4/3)}{(2/3)^3}=\frac32}.
+\]
+
+\solproblem{243}{逐项积分与 Gamma 积分}
+对 \(x\in(0,1]\)，
+\(x^{-x}=e^{-x\ln x}\)，且 \(-x\ln x\ge0\)。
+故各项非负，可由单调收敛定理逐项积分：
+\[
+\int_0^1x^{-x}\,\mathrm dx
+ =\sum_{k=0}^\infty\frac1{k!}
+ \int_0^1 x^k(-\ln x)^k\,\mathrm dx.
+\]
+置 \(x=e^{-t}\)，得
+\[
+\int_0^1x^k(-\ln x)^k\,\mathrm dx
+ =\int_0^\infty e^{-(k+1)t}t^k\,\mathrm dt
+ =\frac{k!}{(k+1)^{k+1}}.
+\]
+因此
+\[
+\boxed{\int_0^1x^{-x}\,\mathrm dx
+ =\sum_{k=0}^\infty\frac1{(k+1)^{k+1}}
+ =\sum_{n=1}^\infty n^{-n}}.
+\]
+
+\solproblem{247}{二进指数分解}
+利用
+\[
+ (1-x)\prod_{j=0}^3(1+x^{2^j})=1-x^{16},
+\]
+故当 \(|x|<1\) 时
+\[
+\frac1{(1+x)(1+x^2)(1+x^4)(1+x^8)}
+ =\frac{1-x}{1-x^{16}}
+ =\boxed{\sum_{k=0}^\infty(x^{16k}-x^{16k+1})}.
+\]
+
+\solproblem{249}{对数参数的端点判断}
+令 \(y=\ln x\)（因此 \(x>0\)）。
+考察 \(\sum_{n\ge1}(-y)^n/n\)：
+当 \(|y|<1\) 时绝对收敛；
+当 \(y=1\) 时为交错调和级数，条件收敛；
+当 \(y=-1\) 时为调和级数，发散；
+当 \(|y|>1\) 时通项不趋零。
+因此收敛域为
+\[
+ \boxed{e^{-1}<x\le e}.
+\]
