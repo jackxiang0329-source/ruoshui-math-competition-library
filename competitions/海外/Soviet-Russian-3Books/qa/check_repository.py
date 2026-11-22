@@ -684,56 +684,61 @@ def main():
                 errors.append("round16 independent analysis count mismatch")
             if cont16.get("new_source_question_records") != 0:
                 errors.append("round16 cannot claim new unverified source scans")
-        # Round 17: six complete analyses or explicit refutations, all with
-        # uniquely identified, previously transcribed lower-volume sources.
+        # Round 17: eight source-linked analyses or strict refutations.
         added17 = 0
         cont17 = progress.get("continuation_round_17", {})
         if cont17:
             lower = ROOT / BOOKS[1]
-            name = "continuation17-six-rigorous-analyses.tex"
-            newfile = lower / "solutions" / name
-            if not newfile.is_file():
-                errors.append(f"round17 missing TeX: {newfile}")
-            else:
-                new_ids = SOLUTION.findall(check_tex(newfile, errors))
-                ledger_ids = cont17.get("source_ids", [])
-                if sorted(new_ids) != sorted(ledger_ids):
-                    errors.append("round17 new proof IDs differ from progress ledger")
-                if len(new_ids) != len(set(new_ids)):
-                    errors.append("round17 duplicated new proof identifiers")
-                if len(new_ids) != 6:
-                    errors.append("round17 expected six analyses")
-                main_source = source(lower / "main.tex")
+            names = [
+                "continuation17-six-rigorous-analyses.tex",
+                "continuation17-marked-blocks.tex",
+                "continuation17-skew-derivative-counterexample.tex",
+            ]
+            new_ids = []
+            main_source = source(lower / "main.tex")
+            for name in names:
+                newfile = lower / "solutions" / name
+                if not newfile.is_file():
+                    errors.append(f"round17 missing TeX: {newfile}")
+                    continue
+                new_ids.extend(SOLUTION.findall(check_tex(newfile, errors)))
                 if main_source.count(f"\\input{{solutions/{name}}}") != 1:
-                    errors.append("round17 main.tex missing or repeats new input")
-                src_counts = {}
-                for chapter in (lower / "chapters").glob("*.tex"):
-                    for label in QUESTION.findall(source(chapter)):
-                        src_counts[label] = src_counts.get(label, 0) + 1
-                prior_solution_ids = set()
-                for prior in (lower / "solutions").glob("*.tex"):
-                    if prior.name != name:
-                        prior_solution_ids.update(SOLUTION.findall(source(prior)))
-                for label in new_ids:
-                    if src_counts.get(label) != 1:
-                        errors.append(
-                            f"round17 source identifier not unique: {label}")
-                    if label in prior_solution_ids:
-                        errors.append(
-                            f"round17 duplicates an earlier proof: {label}")
-                if src_counts.get("27-p13") != 1 or "27-p13" in new_ids:
-                    errors.append("round17 must not count the 27-p13 alias")
-                if "7-p11(1)" not in prior_solution_ids:
-                    errors.append("round17 historic first subpart missing")
-                added17 = len(new_ids)
+                    errors.append(f"round17 main.tex missing/repeats {name}")
+            ledger_ids = cont17.get("source_ids", [])
+            if sorted(new_ids) != sorted(ledger_ids):
+                errors.append("round17 new IDs differ from progress ledger")
+            if len(new_ids) != len(set(new_ids)):
+                errors.append("round17 repeats proof identifiers")
+            if len(new_ids) != 8:
+                errors.append("round17 expected eight analyses")
+            src_counts = {}
+            for chapter in (lower / "chapters").glob("*.tex"):
+                for label in QUESTION.findall(source(chapter)):
+                    src_counts[label] = src_counts.get(label, 0) + 1
+            prior_solution_ids = set()
+            for prior in (lower / "solutions").glob("*.tex"):
+                if prior.name not in names:
+                    prior_solution_ids.update(SOLUTION.findall(source(prior)))
+            for label in new_ids:
+                if src_counts.get(label) != 1:
+                    errors.append(
+                        f"round17 source identifier not unique: {label}")
+                if label in prior_solution_ids:
+                    errors.append(
+                        f"round17 duplicates older proof: {label}")
+            if src_counts.get("27-p13") != 1 or "27-p13" in new_ids:
+                errors.append("round17 must not count 27-p13 alias")
+            if "7-p11(1)" not in prior_solution_ids:
+                errors.append("round17 historic partial proof lost")
+            added17 = len(new_ids)
             if added17 != cont17.get("new_independent_solutions_or_refutations"):
-                errors.append("round17 independent analysis total mismatch")
+                errors.append("round17 new proof count mismatch")
             if cont17.get("new_source_question_records") != 0:
-                errors.append("round17 cannot claim unverified new source")
+                errors.append("round17 cannot add unverified source records")
             if cont17.get("original_printed_answers_newly_verified") != 0:
-                errors.append("round17 must not claim new printed-answer checks")
+                errors.append("round17 must not claim printed answer checks")
             if cont17.get("per_book", {}) != {
-                    "USSR-I": 0, "USSR-II": 6, "RUS-546": 0}:
+                    "USSR-I": 0, "USSR-II": 8, "RUS-546": 0}:
                 errors.append("round17 per-book statistics mismatch")
         if (legacy + actually_added + added8 + added9 + added10 + added11 + added12 + added13 + added14 + added15 + added16 + added17
                 != progress["total_solution_or_refutation_count"]):
