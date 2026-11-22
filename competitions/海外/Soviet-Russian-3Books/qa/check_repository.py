@@ -565,17 +565,128 @@ def main():
                 errors.append("round15 historic solution-key repair count mismatch")
             groups = sum(v > 1 for v in source_count.values())
             excess = sum(v - 1 for v in source_count.values())
-            if groups != cont15.get("remaining_lower_ambiguous_source_id_groups"):
-                errors.append("round15 remaining duplicate group count mismatch")
-            if excess != cont15.get("remaining_lower_ambiguous_excess_source_records"):
-                errors.append("round15 remaining excess source count mismatch")
+            # Historic round15 values are upper bounds after later rounds
+            # eliminate duplicates; they are not permanent live targets.
+            if groups > cont15.get("remaining_lower_ambiguous_source_id_groups"):
+                errors.append("round15 duplicate groups regressed beyond snapshot")
+            if excess > cont15.get("remaining_lower_ambiguous_excess_source_records"):
+                errors.append("round15 excess source aliases regressed beyond snapshot")
             if added15 != cont15.get("new_independent_solutions_or_refutations"):
                 errors.append("round15 new solution total mismatch")
             if cont15.get("new_source_question_records") != 0:
                 errors.append("round15 cannot invent unverified source PDF entries")
-        if (legacy + actually_added + added8 + added9 + added10 + added11 + added12 + added13 + added14 + added15
+        # Round 16: lower source IDs are now entirely page-qualified and unique.
+        cont16 = progress.get("continuation_round_16", {})
+        added16 = 0
+        if cont16:
+            fresh_names = {
+                BOOKS[0]: [],
+                BOOKS[1]: [
+                    "continuation16-rekeyed-analyses.tex",
+                    "continuation16-further-proofs.tex",
+                    "continuation16-counterexamples-and-analysis.tex",
+                    "continuation16-periodic-rearrangement.tex"],
+                BOOKS[2]: [],
+            }
+            for book, key in book_ids.items():
+                folder = ROOT / book
+                src_counts = {}
+                for chapter in (folder / "chapters").glob("*.tex"):
+                    for identifier in QUESTION.findall(source(chapter)):
+                        src_counts[identifier] = src_counts.get(identifier, 0) + 1
+                new_ids = []
+                for name in fresh_names[book]:
+                    newfile = folder / "solutions" / name
+                    if not newfile.is_file():
+                        errors.append(f"round16 missing new TeX: {newfile}")
+                        continue
+                    new_ids.extend(SOLUTION.findall(check_tex(newfile, errors)))
+                    main_file = source(folder / "main.tex")
+                    token = f"\\input{{solutions/{name}}}"
+                    if token not in main_file:
+                        errors.append(f"round16 missing main input: {book}/{name}")
+                    elif book == BOOKS[2] and main_file.index(
+                            token) > main_file.index("\\appendix"):
+                        errors.append("round16 Russian core after appendix")
+                if len(new_ids) != len(set(new_ids)):
+                    errors.append(f"round16 repeats its own solution IDs: {book}")
+                if len(new_ids) != cont16.get("per_book", {}).get(key):
+                    errors.append(f"round16 book count mismatch: {book}")
+                existing = set()
+                newfiles = set(fresh_names[book])
+                for older in (folder / "solutions").glob("*.tex"):
+                    if older.name not in newfiles:
+                        existing.update(SOLUTION.findall(source(older)))
+                for identifier in new_ids:
+                    if src_counts.get(identifier) != 1:
+                        errors.append(
+                            f"round16 source identifier not unique: {book}/{identifier}")
+                    if identifier in existing:
+                        errors.append(
+                            f"round16 repeated older proof: {book}/{identifier}")
+                added16 += len(new_ids)
+
+            lower = ROOT / BOOKS[1]
+            count = {}
+            for chapter in (lower / "chapters").glob("*.tex"):
+                for identifier in QUESTION.findall(source(chapter)):
+                    count[identifier] = count.get(identifier, 0) + 1
+            if sum(count.values()) != cont16.get("lower_book_source_record_count"):
+                errors.append("round16 lower source record count mismatch")
+            if len(count) != cont16.get("lower_book_unique_source_id_count"):
+                errors.append("round16 lower unique IDs mismatch")
+            if any(v != 1 for v in count.values()):
+                errors.append("round16 still has duplicate lower source identifiers")
+            former = set(str(i) for i in cont16.get(
+                "changed_original_number_values", []))
+            if any(raw in count for raw in former):
+                errors.append("round16 still has unqualified ambiguous numbers")
+            converted = [
+                label for label in count
+                if label.split("-p", 1)[0] in former
+                and re.fullmatch(r"[0-9]+-p[0-9]+", label)
+            ]
+            if len(converted) != cont16.get("source_page_qualified_id_repairs"):
+                errors.append("round16 converted source label count mismatch")
+            old_solution_keys = [
+                "5-p11", "9-p12", "11-p12", "13-p12",
+                "3-p14", "4-p14", "5-p14", "8-p14",
+                "12-p15", "12-p17", "15-p15", "4-p17", "5-p17",
+                "3-p21", "5-p21", "8-p21", "9-p22", "10-p22",
+                "3-p28", "4-p28", "5-p28",
+                "11-p22", "13-p22", "17-p22",
+                "18-p12", "21-p13", "22-p13", "24-p13",
+                "25-p13", "26-p13",
+                "20-p16", "21-p16", "28-p16", "21-p18", "22-p18",
+                "31-p19", "32-p19", "33-p19", "34-p19", "40-p20",
+                "19-p23", "20-p23", "22-p23", "23-p23",
+                "25-p23", "28-p24", "32-p24", "33-p24",
+                "34-p24", "30-p24", "38-p25", "26-p23",
+            ]
+            previous_counts = {}
+            for file in (lower / "solutions").glob("*.tex"):
+                for identifier in SOLUTION.findall(source(file)):
+                    previous_counts[identifier] = previous_counts.get(identifier, 0) + 1
+            if len(old_solution_keys) != cont16.get("legacy_solution_id_repairs"):
+                errors.append("round16 historical solution-rekey total mismatch")
+            for label in old_solution_keys:
+                if previous_counts.get(label) != 1:
+                    errors.append(f"round16 old proof page key missing/duplicated: {label}")
+                if count.get(label) != 1:
+                    errors.append(f"round16 old proof source not unique: {label}")
+            if sum(v > 1 for v in count.values()) != cont16.get(
+                    "remaining_lower_ambiguous_source_id_groups"):
+                errors.append("round16 duplicate source group target not reached")
+            if sum(v - 1 for v in count.values()) != cont16.get(
+                    "remaining_lower_ambiguous_excess_source_records"):
+                errors.append("round16 excess duplicate source count not zero")
+            if added16 != cont16.get("new_independent_solutions_or_refutations"):
+                errors.append("round16 independent analysis count mismatch")
+            if cont16.get("new_source_question_records") != 0:
+                errors.append("round16 cannot claim new unverified source scans")
+        if (legacy + actually_added + added8 + added9 + added10 + added11 + added12 + added13 + added14 + added15 + added16
                 != progress["total_solution_or_refutation_count"]):
-            errors.append("historic batches + continuation07 through 15 totals mismatch")
+            errors.append("historic batches + continuation07 through 16 totals mismatch")
         if progress.get("total_including_independent_appendix", {}).get(
                 "independent_solutions") != (
                 progress["total_solution_or_refutation_count"] + len(s_ids)):
