@@ -1,0 +1,88 @@
+\chapter{2004 年解答}
+
+第 39 届竞赛在印第安纳州立大学（Indiana State University）举行。
+
+2004 年的试卷由瓦巴学院的 Mike Axtell 教授和埃文斯维尔大学的 Joe Stickles 教授编写。
+
+\section*{S2004-1}
+我们试图把 $\{1,2,3,4,5\}$ 分成两个集合 $A$ 和 $B$，使得任何集合都不包含两个数以及它们的差。于是，$2$ 不能与 $1$ 或 $4$ 同在一个集合，否则会有 $2-1=1$ 或 $4-2=2$。所以把 $2$ 放进 $A$，把 $1$ 和 $4$ 放进 $B$。若把 $3$ 放进 $B$，则有 $4-3=1$。所以 $3$ 必须放进 $A$。类似地，把 $5$ 放进 $B$ 会导致 $5-4=1$；因此 $5$ 不能在 $B$。然而，$5$ 也不能在 $A$，因为 $5-3=2$。我们得到了矛盾。因此，无论这两个集合如何构造，两个集合中必有一个包含两个数以及它们的差。
+
+\textbf{编者注} 这个问题及其解答作为 1916 年匈牙利 Eötvös 竞赛的第 3 题出现 [K2]。
+
+\section*{S2004-2}
+(a) 由于
+\begin{align*}
+\lim_{n\to\infty}\left|\left(\frac{2^{n+1}}{a^{2^{n+1}}+1}\right)\middle/\left(\frac{2^{n}}{a^{2^{n}}+1}\right)\right|
+&=\lim_{n\to\infty}\left(\frac{2^{n+1}}{2^{n}}\cdot\frac{a^{2^{n}}+1}{a^{2^{n+1}}+1}\right)\\
+&=2\lim_{n\to\infty}\left[\frac{(1+\frac{1}{a^{2^{n}}})}{(a^{2^{n}}+\frac{1}{a^{2^{n}}})}\right]\\
+&=2(0)=0,
+\end{align*}
+由比值判别法，这个级数收敛。
+
+(b) 由于
+\begin{align*}
+\frac{2^{n}}{a^{2^{n}}+1}
+&=\frac{2^{n}(a^{2^{n}}-1)}{(a^{2^{n}}+1)(a^{2^{n}}-1)}\\
+&=\frac{2^{n}(a^{2^{n}}-1)+2^{n+1}-2^{n+1}}{(a^{2^{n}}+1)(a^{2^{n}}-1)}\\
+&=\frac{2^{n}(a^{2^{n}}+1)-2^{n+1}}{(a^{2^{n}}+1)(a^{2^{n}}-1)}\\
+&=\frac{2^{n}}{a^{2^{n}}-1}-\frac{2^{n+1}}{a^{2^{n+1}}-1},
+\end{align*}
+和
+\[
+\sum_{n=0}^{\infty}\frac{2^{n}}{a^{2^{n}}+1}=\sum_{n=0}^{\infty}\left(\frac{2^{n}}{a^{2^{n}}-1}-\frac{2^{n+1}}{a^{2^{n+1}}-1}\right)
+\]
+是望远镜式的（部分和的末项由 (a) 趋于 $0$）。因此
+\[
+\sum_{n=0}^{\infty}\frac{2^{n}}{a^{2^{n}}+1}=\frac{2^{0}}{a^{2^{0}}-1}=\frac{1}{a-1}.
+\]
+
+\section*{S2004-3}
+设 $B$ 是从 $A$ 中把 $A$ 的第一行从其他三行中各减去所得的矩阵。则 $\det A=\det B$。$B$ 的后三行的每个元素是 $-3$、$0$ 或 $3$，因此能被 $3$ 整除。现在设 $C$ 是从 $B$ 中把 $B$ 的后三行的每个元素除以 $3$ 所得的矩阵。$C$ 的所有元素都是整数，从而 $\det C$ 是整数；而且 $\det A=\det B=3^{3}\det C$。所以 $\det A$ 能被 $27$ 整除。
+
+\textbf{编者注} 这个问题及其解答作为 [GKL] 中的第 10 题出现。
+
+\section*{S2004-4}
+对长度 $n$ 归纳，从 $n=1$ 开始，此时序列为
+\[
+a_1=\frac{\sum_{i=0}^{1-1}\binom{1-1}{i}a_{i+1}}{2^{1-1}}.
+\]
+假设对任何长度 $k$（$k\le n$）的序列，末项为
+\[
+\frac{\sum_{i=0}^{k-1}\binom{k-1}{i}a_{i+1}}{2^{k-1}}.
+\]
+对 $k=n+1$，第一步之后得到序列
+\[
+\frac{a_1+a_2}{2},\,\frac{a_2+a_3}{2},\,\ldots,\,\frac{a_n+a_{n+1}}{2},
+\]
+它是长度为 $n$ 的序列。因此，由归纳假设，末项为
+\begin{align*}
+\frac{\sum_{i=0}^{n-1}\binom{n-1}{i}\left(\frac{a_{i+1}+a_{i+2}}{2}\right)}{2^{n-1}}
+&=\frac{\left(\sum_{i=0}^{n-1}\binom{n-1}{i}a_{i+1}\right)+\left(\sum_{i=0}^{n-1}\binom{n-1}{i}a_{i+2}\right)}{2^{n}}\\
+&=\frac{a_1+a_{n+1}+\left(\sum_{i=1}^{n-1}\binom{n-1}{i}a_{i+1}\right)+\left(\sum_{i=0}^{n-2}\binom{n-1}{i}a_{i+2}\right)}{2^{n}}\\
+&=\frac{a_1+a_{n+1}+\left(\sum_{i=0}^{n-2}\binom{n-1}{i+1}a_{i+2}\right)+\left(\sum_{i=0}^{n-2}\binom{n-1}{i}a_{i+2}\right)}{2^{n}}\\
+&=\frac{a_1+a_{n+1}+\sum_{i=0}^{n-2}\left(\binom{n-1}{i+1}+\binom{n-1}{i}\right)a_{i+2}}{2^{n}}\\
+&=\frac{a_1+a_{n+1}+\sum_{i=0}^{n-2}\binom{n}{i+1}a_{i+2}}{2^{n}}\\
+&=\frac{a_1+a_{n+1}+\sum_{i=1}^{n-1}\binom{n}{i}a_{i+1}}{2^{n}}\\
+&=\frac{\sum_{i=0}^{n}\binom{n}{i}a_{i+1}}{2^{n}}.
+\end{align*}
+
+\section*{S2004-5}
+由于 $P$ 是正方形的中心，$\triangle APC$ 也是直角三角形。构造以 $AC$ 为直径的圆；点 $B$ 和 $P$ 都在这个圆上。（这是因为外接一个直角三角形的圆以斜边中点为圆心。）由于 $AP$ 和 $PC$ 是这个圆的相等弦，弧 $AP$ 和 $PC$ 相等。因此 $\angle ABP=\angle CBP$。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (A) at (0,0);
+\coordinate (B) at (3,-0.5);
+\coordinate (C) at (2,2);
+\coordinate (P) at (1,1);
+\draw (A) -- (B) -- (C) -- cycle;
+\draw (A) -- (P) -- (C);
+\node[left] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[above] at (C) {$C$};
+\node[right] at (P) {$P$};
+\end{tikzpicture}
+\end{center}
+
+\section*{S2004-6}
+由于两艘船在同一泊位停留相同的时间，这个信息不会进入问题的解答。两艘船第一次相遇时，它们行驶的总距离等于河的宽度。两艘船到达对岸时，它们行驶的总距离等于两倍河宽。它们第二次相遇时，行驶的总距离等于三倍河宽。由于两船匀速行驶，每艘船行驶的距离都是第一次相遇时（此时总距离为一个河宽）的三倍。慢船第一次相遇时行驶了 $720$ 码。因此到第二次相遇时，慢船行驶了 $3\times720=2160$ 码。由于第二次相遇发生在慢船离远岸 $400$ 码处，故河宽由 $2160-400=1760$ 码给出。
