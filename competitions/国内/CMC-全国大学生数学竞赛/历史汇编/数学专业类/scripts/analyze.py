@@ -1,6 +1,6 @@
 from pathlib import Path
 import re,csv,collections,sys
-src=Path(sys.argv[1]) if len(sys.argv)>1 else next(Path('.').glob('*大纲与数据分析增强版.tex'))
+src=Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parents[1] / 'main.tex'
 w=src.parent
 s=src.read_text(encoding='utf-8')
 body=s[s.index('\\mainmatter'):]
@@ -41,7 +41,8 @@ for p in papers:
   content=p['text'][p['text'].find('}')+1:]
   p['themes']={k:int(bool(re.search(pattern,content))) for k,pattern in cats.items()}
 
-with (w/'逐卷统计与关键词覆盖.csv').open('w',newline='',encoding='utf-8-sig') as f:
+(w / 'stats').mkdir(exist_ok=True)
+with (w/'stats/round-topics.csv').open('w',newline='',encoding='utf-8-sig') as f:
  fields=['year','paper_title','type','group','level','ab','questions']+list(cats)
  wr=csv.writer(f);wr.writerow(['届次','卷别','类型','阶段','决赛组别','AB','大题数量']+list(cats))
  for p in papers:wr.writerow([p[k] for k in fields[:7]]+[p['themes'][c] for c in cats])
@@ -66,4 +67,4 @@ period_rows='\n'.join(f' {name} & {a:b} & {c} & {d} & {e} & {f} \\' for name,a,b
 def tabline(*vals):return ' & '.join(map(str,vals))+r' \\'+'\n'
 
 
-print(f"完成统计：{len(papers)}套试卷，{sum(p['questions'] for p in papers)}道大题；输出：{w / '逐卷统计与关键词覆盖.csv'}")
+print(f"完成统计：{len(papers)}套试卷，{sum(p['questions'] for p in papers)}道大题；输出：{w / 'stats/round-topics.csv'}")

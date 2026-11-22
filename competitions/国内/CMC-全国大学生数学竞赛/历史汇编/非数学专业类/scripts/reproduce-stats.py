@@ -3,7 +3,8 @@ The topic match counts are non-exclusive presence indicators, NOT manually valid
 """
 from pathlib import Path
 import re,csv,json,collections
-root=Path(__file__).resolve().parent
+root=Path(__file__).resolve().parents[1]
+(root / 'stats').mkdir(exist_ok=True)
 papers=[]
 for i in range(1,18):
     txt=(root/'chapters'/f'round{i:02}.tex').read_text(encoding='utf-8')
@@ -56,11 +57,11 @@ summary_data={
  'topics':{'all':summary(papers),'prelim_and_makeup':summary(prelim),'finals':summary(final)},
  'method':{'basis':'raw TeX strings, case sensitive regex, count binary hit by paper; multi-label results; not official difficulty or points','patterns':patterns},
 }
-(root/'DETAILED_STATS.json').write_text(json.dumps(summary_data,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
-with (root/'DETAILED_STATS_PAPERS.csv').open('w',encoding='utf-8-sig',newline='') as f:
+(root/'stats/detailed.json').write_text(json.dumps(summary_data,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+with (root/'stats/by-paper.csv').open('w',encoding='utf-8-sig',newline='') as f:
     w=csv.writer(f);w.writerow(['届次','试卷','阶段','卷别','阶段区间',*patterns.keys()]);
     for p in papers:w.writerow([p['round'],p['title'],p['stage'],p['AB'],p['period'],*(int(p['hits'][k]) for k in patterns)])
-with (root/'DETAILED_STATS_BY_YEAR.csv').open('w',encoding='utf-8-sig',newline='') as f:
+with (root/'stats/by-round.csv').open('w',encoding='utf-8-sig',newline='') as f:
     w=csv.DictWriter(f,fieldnames=['round','prelim','makeup','finals','A','B','total']);w.writeheader();w.writerows(by_year)
 # pre-made TeX tables for reproducibility
 rows=['\\begin{tabular}{c|rrrr|r}','\\hline','届次 & 初赛 & 补赛 & 决赛 & A/B标记卷 & 合计\\\\','\\hline']
