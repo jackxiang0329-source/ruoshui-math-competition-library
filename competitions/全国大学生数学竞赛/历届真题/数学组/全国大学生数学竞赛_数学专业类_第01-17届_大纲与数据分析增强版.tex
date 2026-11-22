@@ -1,0 +1,3339 @@
+\documentclass[UTF8,a4paper,11pt,openany]{ctexbook}
+\usepackage[top=24mm,bottom=25mm,left=27mm,right=24mm,headheight=23pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,booktabs,array,needspace}
+\usepackage{fontspec,xeCJK,microtype,xcolor,tikz,eso-pic,fancyhdr,enumitem,titlesec}
+\usepackage[unicode,hidelinks,bookmarksopen=true]{hyperref}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setmainfont{TeXGyreTermes}
+\setsansfont{TeXGyreHeros}
+\definecolor{Navy}{HTML}{19364E}
+\definecolor{Gold}{HTML}{A17D42}
+\definecolor{Muted}{HTML}{647587}
+\linespread{1.21}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt}
+\allowdisplaybreaks[2]
+\setlist[enumerate]{itemsep=3pt,topsep=3pt,leftmargin=2.6em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\color{Muted} 全国大学生数学竞赛·数学专业类}
+\fancyhead[RO]{\small\color{Muted}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\color{Muted}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Gold!65}\leaders\hrule height \headrulewidth\hfill}}
+\ctexset{chapter={format=\centering\Huge\bfseries\color{Navy},beforeskip=14pt,afterskip=24pt},section={format=\Large\bfseries\color{Navy},beforeskip=22pt,afterskip=13pt}}
+\newenvironment{problem}[2]{\par\vspace{8pt}\noindent{\bfseries\color{Navy}#1}\hspace{.4em}{\color{Gold}\bfseries（#2分）}\hspace{.5em}\ignorespaces}{\par\vspace{5pt}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{Id}}
+\newcommand{\Span}{\operatorname{span}}
+\AddToShipoutPictureBG{\AtPageCenter{\makebox(0,0){\rotatebox{45}{\color{black!6}\fontsize{24}{28}\selectfont 公众号：三千弱水杂谈}}}}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+ \fill[Navy] (current page.north west) rectangle ([yshift=-11cm]current page.north east);
+ \draw[Gold,line width=2.2pt] ([xshift=25mm,yshift=-11.7cm]current page.north west) -- ([xshift=-25mm,yshift=-11.7cm]current page.north east);
+ \draw[Gold!55,line width=.7pt] ([xshift=25mm,yshift=25mm]current page.south west) -- ([xshift=-25mm,yshift=25mm]current page.south east);
+ \draw[Gold!60,line width=.8pt] ([xshift=-20mm,yshift=-12mm]current page.north east) circle [radius=3.8cm];
+ \draw[Gold!40,line width=.6pt] ([xshift=-20mm,yshift=-12mm]current page.north east) circle [radius=3.1cm];
+\end{tikzpicture}
+\vspace*{2.6cm}
+\begin{center}
+ {\sffamily\color{Gold!85!white}\Large 第1—17届 · 数学专业类}\par\vspace{1.1cm}
+ {\color{white}\fontsize{29}{42}\bfseries 全国大学生数学竞赛}\par\vspace{.22cm}
+ {\color{white}\fontsize{26}{40}\bfseries 历年试题汇编}\par\vspace{3.2cm}
+ {\color{Navy}\LARGE 初赛 · 决赛 · 补赛}\par
+ \vfill
+ {\color{Muted}\small 2026年10月}\par
+\end{center}
+\end{titlepage}
+\let\cleardoublepage\clearpage
+\frontmatter
+\chapter*{前言与编排说明}
+\addcontentsline{toc}{chapter}{前言与编排说明}
+全国大学生数学竞赛由中国数学会主办，包含分赛区初赛与全国决赛。数学专业类试题既考查数学分析、高等代数和解析几何的基础理论，也重视严谨证明、综合推理和跨课程运用。本书汇集第一届至第十七届数学专业类初赛、决赛及所收录的补赛试卷，便于按届次研究命题特点与训练证明能力。
+
+全书按届次顺序编排。同一届的初赛 A、B 卷，决赛低年级组、高年级组及补赛卷分别列出；即使存在共同题目，也依试卷保留。填空题保留原卷小题结构；全书仅收录试题，不附解答。不同届次的卷别设置和分值方式并非完全相同，阅读时应以各卷所载说明为准。
+
+第一至十五届的主要整理底本为《全国大学生数学竞赛试题及解析（01—10届）》和《全国大学生数学竞赛试题及解析（11—15届）》；第十六、十七届依据公开试卷资料及原卷图像整理。所收试题及原始文献的相关权利归其权利人所有。本书为学习研究用途。
+\tableofcontents
+\cleardoublepage
+\chapter*{竞赛大纲与历届试题数据分析}
+\addcontentsline{toc}{chapter}{竞赛大纲与历届试题数据分析}
+\markboth{竞赛大纲与历届试题数据分析}{竞赛大纲与历届试题数据分析}
+\section*{一、竞赛大纲与适用范围}
+\noindent\textbf{官方依据与版本界限。}本章按中国数学会2026年《关于举办第十八届全国大学生数学竞赛的通知》中的数学专业类课程结构与比赛规则整理。该通知确定课程范围和参考分值比例；下文的具体知识点以公开的课程大纲与本科数学课程通行体系归纳。\textbf{官方课程比例不是本书逐题统计出来的频率，历史考纲细目也不等于2026年新公布的独立逐条细则。}
+\medskip
+\noindent\textbf{数学专业类初赛：}数学分析约占卷面总分的50\%，高等代数约35\%，解析几何约15\%；数学A类与数学B类属于数学专业类不同参赛类别，应依相应年度官方规定区分。
+\begin{center}\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{26mm}c>{\raggedright\arraybackslash}p{83mm}}
+\toprule 课程 & 参考分值比例 & 内容领域\\\midrule
+数学分析 & 约50\% & 极限、连续与一致连续；一元与多元微积分；级数和函数列；积分及其综合应用。\\
+高等代数 & 约35\% & 多项式、矩阵与行列式、线性空间、线性映射、二次型与正交理论。\\
+解析几何 & 约15\% & 空间直线与平面、向量代数、二次曲面、曲线曲面的几何与度量。\\
+\bottomrule\end{tabular}\end{center}
+\noindent\textbf{数学专业类决赛：}低年级组以初赛范围为基础，增加常微分方程，后者占总分约15\%；高年级组在低年级组范围基础上，还涉及实变函数、复变函数、抽象代数、数值分析、微分几何及概率论等六门课程的选考题，考生按该届规则从六门课程中选做三门，新增部分占卷面总分的比例不超过50\%。历史试卷的选答题数和分值应以原卷为准。
+\medskip
+\noindent\textbf{分科知识提要。}
+\begin{enumerate}[label=\arabic*.,leftmargin=2.0em,itemsep=3pt]
+\item \textbf{数学分析：}实数系和极限；数列与函数的连续性；导数、微分和中值定理；Taylor公式、函数极值；定积分与广义积分；多元微分与隐函数、条件极值；重积分与曲线曲面积分；Green、Gauss、Stokes公式；数项级数、函数项级数、幂级数与Fourier级数。
+\item \textbf{高等代数：}多项式的整除性、根与因式分解；行列式和线性方程组；矩阵的秩、逆和分块；线性空间与线性变换；特征值、相似与标准形；二次型及正定性；内积空间与正交变换。
+\item \textbf{解析几何：}空间向量和坐标变换；直线、平面的相互位置；球面、柱面、锥面、旋转面和二次曲面；空间曲线曲面的度量与几何参数。
+\item \textbf{常微分方程：}变量分离、线性微分方程、降阶方法、解的存在唯一性、线性方程组与周期解等。
+\item \textbf{高年级选考科目：}实变函数中的测度与积分；复变函数中的解析函数与积分公式；抽象代数中的群、环和域；数值分析中的误差、插值与迭代；微分几何中的曲率与曲面性质；概率论中的随机变量、分布和极限定理。
+\end{enumerate}
+\section*{二、样本规模和统计定义}
+本书实收\textbf{17届、60套独立试卷、428道大题}，其中普通初赛24套（150题）、补赛6套（36题）、决赛30套（242题）。试卷分类优先采用本书的章节和卷别；同年高低年级组的共同题因属于独立试卷，分别计数。
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule 类型 & 试卷数 & 大题数 & 每套平均大题数\\\midrule
+普通初赛 & 24 & 150 & 6.25\\
+补赛 & 6 & 36 & 6.00\\
+决赛 & 30 & 242 & 8.07\\\midrule
+\textbf{总计} & \textbf{60} & \textbf{428} & \textbf{7.13}\\\bottomrule\end{tabular}\end{center}
+\noindent\textbf{统计口径：}一套试卷是一个独立的初赛、补赛或决赛卷别；一道大题指卷面单独编号的一题，填空题包含多小问时仍记一道大题。高年级决赛的选答题全部属于\emph{卷面列出的大题}，不表示考生需要全部作答。\textbf{题数、卷数、分数和知识主题是不同的统计单位，不能互相换算。}
+\section*{三、历届收录数量及分卷结构}
+下表将初赛与补赛分列，以便辨识第十三、十四届增卷的来源；决赛同年低、高年级卷分别作为独立卷。\par
+\begin{center}\footnotesize\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{crrrrrr}\toprule
+届次 & 普通初赛 & 补赛 & 决赛 & 总试卷 & 初赛/补赛大题 & 决赛大题\\\midrule
+
+第1届 & 1 & 0 & 1 & 2 & 7 & 8 \\
+
+第2届 & 1 & 0 & 1 & 2 & 8 & 6 \\
+
+第3届 & 1 & 0 & 1 & 2 & 7 & 7 \\
+
+第4届 & 1 & 0 & 1 & 2 & 7 & 6 \\
+
+第5届 & 1 & 0 & 2 & 3 & 6 & 17 \\
+
+第6届 & 1 & 0 & 2 & 3 & 6 & 17 \\
+
+第7届 & 1 & 0 & 2 & 3 & 6 & 16 \\
+
+第8届 & 1 & 0 & 2 & 3 & 6 & 16 \\
+
+第9届 & 1 & 0 & 2 & 3 & 6 & 16 \\
+
+第10届 & 1 & 0 & 2 & 3 & 6 & 16 \\
+
+第11届 & 2 & 0 & 2 & 4 & 13 & 16 \\
+
+第12届 & 2 & 0 & 2 & 4 & 12 & 16 \\
+
+第13届 & 2 & 2 & 2 & 6 & 24 & 17 \\
+
+第14届 & 2 & 4 & 2 & 8 & 36 & 17 \\
+
+第15届 & 2 & 0 & 2 & 4 & 12 & 17 \\
+
+第16届 & 2 & 0 & 2 & 4 & 12 & 17 \\
+
+第17届 & 2 & 0 & 2 & 4 & 12 & 17 \\
+
+\midrule
+\textbf{合计} & \textbf{24} & \textbf{6} & \textbf{30} & \textbf{60} & \textbf{186} & \textbf{242}\\
+\bottomrule\end{tabular}\end{center}
+\section*{四、分阶段比较与卷别演变}
+按照与非数学专业类数据分析相同的四段（第1—5届、第6—10届、第11—15届、第16—17届）汇总，以保证时段划分可比较；但每段届数和试卷数量不同，不能仅凭原始数量比较出题难度。
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrr}\toprule
+阶段 & 普通初赛 & 补赛 & 决赛 & 试卷合计 & 大题合计\\\midrule
+
+第1—5届 & 5 & 0 & 6 & 11 & 79 \\
+
+第6—10届 & 5 & 0 & 10 & 15 & 111 \\
+
+第11—15届 & 10 & 6 & 10 & 26 & 180 \\
+
+第16—17届 & 4 & 0 & 4 & 8 & 58 \\
+
+\midrule \textbf{合计} & \textbf{24} & \textbf{6} & \textbf{30} & \textbf{60} & \textbf{428}\\\bottomrule\end{tabular}\end{center}
+\noindent\textbf{制度演变：}第一至四届每届各收录一套初赛和一套决赛；第五届起决赛逐渐形成低、高年级分组；第十一届起初赛分A、B卷；第十三、十四届另收录补赛，且第十四届有两轮补赛；第十五至十七届常规初赛保持A、B卷，决赛保持低、高年级组。第十七届的2025年初赛与2026年决赛属于同一届。
+\section*{五、历届试卷规模变化图}
+下图分别表示各届初赛（含补赛）与决赛的收录试卷数；纵轴单位为\emph{套}，而非题数、分值或参赛人数。
+\begin{center}
+\begin{tikzpicture}[x=.70cm,y=.54cm]
+ \draw[Muted!65] (0,0)--(18.2,0); \draw[Muted!65] (.25,0)--(.25,8.9);
+ \foreach \y in {2,4,6,8}{\draw[Muted!22] (.25,\y)--(18.05,\y) node[pos=0,left,color=Muted,font=\scriptsize]{\y};}
+ \fill[Navy] (3.0,9.45) rectangle (3.3,9.73) node[right,xshift=2pt,text=black,font=\scriptsize]{初赛及补赛};
+ \fill[Gold] (10.0,9.45) rectangle (10.3,9.73) node[right,xshift=2pt,text=black,font=\scriptsize]{决赛};
+
+ \fill[Navy] (1.20,0) rectangle (1.64,1); \fill[Gold] (1.20,1) rectangle (1.64,2);
+ \node[font=\tiny,below] at (1.42,-.12) {1};
+ \fill[Navy] (2.20,0) rectangle (2.64,1); \fill[Gold] (2.20,1) rectangle (2.64,2);
+ \node[font=\tiny,below] at (2.42,-.12) {2};
+ \fill[Navy] (3.20,0) rectangle (3.64,1); \fill[Gold] (3.20,1) rectangle (3.64,2);
+ \node[font=\tiny,below] at (3.42,-.12) {3};
+ \fill[Navy] (4.20,0) rectangle (4.64,1); \fill[Gold] (4.20,1) rectangle (4.64,2);
+ \node[font=\tiny,below] at (4.42,-.12) {4};
+ \fill[Navy] (5.20,0) rectangle (5.64,1); \fill[Gold] (5.20,1) rectangle (5.64,3);
+ \node[font=\tiny,below] at (5.42,-.12) {5};
+ \fill[Navy] (6.20,0) rectangle (6.64,1); \fill[Gold] (6.20,1) rectangle (6.64,3);
+ \node[font=\tiny,below] at (6.42,-.12) {6};
+ \fill[Navy] (7.20,0) rectangle (7.64,1); \fill[Gold] (7.20,1) rectangle (7.64,3);
+ \node[font=\tiny,below] at (7.42,-.12) {7};
+ \fill[Navy] (8.20,0) rectangle (8.64,1); \fill[Gold] (8.20,1) rectangle (8.64,3);
+ \node[font=\tiny,below] at (8.42,-.12) {8};
+ \fill[Navy] (9.20,0) rectangle (9.64,1); \fill[Gold] (9.20,1) rectangle (9.64,3);
+ \node[font=\tiny,below] at (9.42,-.12) {9};
+ \fill[Navy] (10.20,0) rectangle (10.64,1); \fill[Gold] (10.20,1) rectangle (10.64,3);
+ \node[font=\tiny,below] at (10.42,-.12) {10};
+ \fill[Navy] (11.20,0) rectangle (11.64,2); \fill[Gold] (11.20,2) rectangle (11.64,4);
+ \node[font=\tiny,below] at (11.42,-.12) {11};
+ \fill[Navy] (12.20,0) rectangle (12.64,2); \fill[Gold] (12.20,2) rectangle (12.64,4);
+ \node[font=\tiny,below] at (12.42,-.12) {12};
+ \fill[Navy] (13.20,0) rectangle (13.64,4); \fill[Gold] (13.20,4) rectangle (13.64,6);
+ \node[font=\tiny,below] at (13.42,-.12) {13};
+ \fill[Navy] (14.20,0) rectangle (14.64,6); \fill[Gold] (14.20,6) rectangle (14.64,8);
+ \node[font=\tiny,below] at (14.42,-.12) {14};
+ \fill[Navy] (15.20,0) rectangle (15.64,2); \fill[Gold] (15.20,2) rectangle (15.64,4);
+ \node[font=\tiny,below] at (15.42,-.12) {15};
+ \fill[Navy] (16.20,0) rectangle (16.64,2); \fill[Gold] (16.20,2) rectangle (16.64,4);
+ \node[font=\tiny,below] at (16.42,-.12) {16};
+ \fill[Navy] (17.20,0) rectangle (17.64,2); \fill[Gold] (17.20,2) rectangle (17.64,4);
+ \node[font=\tiny,below] at (17.42,-.12) {17};
+\end{tikzpicture}
+\end{center}
+\noindent 第1—4届每届收录2套，第5—10届每届3套，第11—12届与第15—17届每届4套，第13届6套，第14届8套；第13—14届的局部峰值主要来自额外收录的补赛卷。
+\section*{六、知识主题覆盖：初赛与决赛交叉统计}
+为了与非数学专业类的分析方式保持一致，采用\textbf{可复算的固定关键词与LaTeX命令检索}：每套独立试卷只要命中一个主题一次，就在该主题下计1套。主题可能交叉，一卷可计入多行；表格各行不能相加为60。\textbf{本表是文本检索覆盖，不是人工标注的知识点频率，更不是命题分值权重。}对于仅用纯数学符号表达、文字没有出现相应关键词的题目，可能存在漏检；对于词义跨学科的表述，也可能存在误检。
+\begin{center}\footnotesize\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lrrr}\toprule
+检索主题 & 初赛及补赛（30） & 决赛（30） & 全部（60）\\\midrule
+
+极限、连续 & 28 & 27 & 55 \\
+
+导数、微分 & 16 & 28 & 44 \\
+
+积分 & 24 & 28 & 52 \\
+
+级数与函数列 & 12 & 12 & 24 \\
+
+矩阵、行列式 & 30 & 30 & 60 \\
+
+解析几何 & 29 & 29 & 58 \\
+
+常微分方程 & 0 & 13 & 13 \\
+
+群、环、域 & 0 & 8 & 8 \\
+
+复变分析 & 5 & 12 & 17 \\
+
+测度、实变 & 0 & 11 & 11 \\
+
+概率、随机变量 & 0 & 13 & 13 \\
+
+数值方法 & 0 & 8 & 8 \\
+
+数列、递推 & 22 & 20 & 42 \\
+
+极值、最优化 & 30 & 29 & 59 \\
+
+\bottomrule\end{tabular}\end{center}
+\noindent 解释例：某主题在30套决赛中命中若干套，只表示相应卷面文本中出现过这一主题的触发词或公式，并不表示该主题的题量占比相同。数学分析、高等代数与解析几何之间的综合题尤其不适合用单一关键词自动定科。
+\section*{七、按时期观察知识主题变化}
+本节选取8类容易识别的主题，在四个时期分别统计覆盖的独立试卷数。各时段样本基数分别为11、15、26、8套，故\textbf{原始次数不可直接当作趋势强弱}；可按时段样本基数转换为“卷面命中率”，但仍不等同于真正的命题频率。
+\begin{center}\footnotesize\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{lrrrr}\toprule
+主题 & 第1—5届（11） & 第6—10届（15） & 第11—15届（26） & 第16—17届（8）\\\midrule
+
+矩阵、行列式 & 11 & 15 & 26 & 8 \\
+
+解析几何 & 11 & 15 & 25 & 7 \\
+
+常微分方程 & 1 & 3 & 7 & 2 \\
+
+群、环、域 & 1 & 2 & 3 & 2 \\
+
+复变分析 & 1 & 6 & 7 & 3 \\
+
+测度、实变 & 1 & 5 & 4 & 1 \\
+
+概率、随机变量 & 1 & 5 & 5 & 2 \\
+
+数值方法 & 1 & 5 & 1 & 1 \\
+
+\bottomrule\end{tabular}\end{center}
+\noindent 需要注意：决赛高年级组出现较多高等课程关键词，部分是由于其选答题的\emph{卷面列题机制}；这不表明每位考生实际完成了所有相关课程的题目。第14届补赛数量也会改变各时段的样本基数。
+\section*{八、与非数学专业类的收录结构对照}
+本书的分析体例参照同系列非数学专业类第1—17届的大纲与统计章节。按照\emph{各自汇编已收录的独立试卷}比较：
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+项目 & 数学专业类 & 非数学专业类\\\midrule
+涵盖届次 & 17届 & 17届\\
+普通初赛 & 24套 & 20套\\
+补赛 & 6套 & 3套\\
+决赛 & 30套 & 19套\\
+\textbf{全部试卷} & \textbf{60套} & \textbf{42套}\\\bottomrule\end{tabular}\end{center}
+\noindent 数学专业类试卷数量较多，主要缘于低、高年级组以及数学A/B卷的分设，而不是证明其难度更高或知识领域考试权重更大。两部汇编的基础课程不同，不能把同名关键词覆盖的套数直接比较为同一考试领域的命题密度。本对照仅用于说明两套汇编的\textbf{收录规模和组织结构}。
+\section*{九、复习使用与统计复算}
+按届练习时，可先做同届的初赛A/B卷，再以低、高年级决赛作综合训练；如需分专题练习，应根据题面与原卷人工判定每题主知识点及副知识点，而不是直接将第六、七节的关键词表当作逐题分类。若后续要进行可发表的命题研究，还需逐题记录年份、卷别、分值、考点、选答规则和难度，并交叉核验原卷版本。
+\par 本资料包提供\texttt{paper\_theme\_analysis.py}、\texttt{逐卷统计与关键词覆盖.csv}，既可追踪每套试卷的题目数量与关键词命中情况，也便于核算本章合计。为可复算起见，正文统计全部按\textbf{现有第1—17届数学专业类LaTeX试题正文}生成，不使用非数学专业类的试题数据代替。
+\medskip
+\noindent\textbf{主要参考：}中国数学会《关于举办第十八届全国大学生数学竞赛的通知》（2026）；《中国大学生数学竞赛竞赛大纲（初稿）》（2009年公开资料，作知识点参考）；同系列《非数学专业类第1—17届：竞赛大纲与历届数据分析》（统计框架参照，统计数值独立）。
+
+\clearpage
+\mainmatter
+\chapter{首届全国大学生数学竞赛}
+\section{初赛试题（数学专业类）}
+
+\begin{problem}{一}{15}
+求经过三平行直线
+\[
+ L_1:\ x=y=z,\qquad L_2:\ x-1=y=z+1,\qquad L_3:\ x=y+1=z-1
+\]
+的圆柱面的方程。
+\end{problem}
+\begin{problem}{二}{20}
+设 $\C^{n\times n}$ 是 $n\times n$ 复矩阵全体在通常的运算下所构成的复数域 $\C$ 上的线性空间，
+\[
+F=\begin{pmatrix}
+0&0&\cdots&0&-a_n\\
+1&0&\cdots&0&-a_{n-1}\\
+0&1&\cdots&0&-a_{n-2}\\
+\vdots&\vdots& &\vdots&\vdots\\
+0&0&\cdots&1&-a_1
+\end{pmatrix}.
+\]
+\begin{enumerate}[label=（\arabic*）]
+\item 假设
+\[
+A=\begin{pmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+a_{n1}&a_{n2}&\cdots&a_{nn}
+\end{pmatrix},
+\]
+若 $AF=FA$，证明
+\[
+ A=a_{n1}F^{n-1}+a_{n-1,1}F^{n-2}+\cdots+a_{21}F+a_{11}E.
+\]
+\item 求 $\C^{n\times n}$ 的子空间
+\[
+ C(F)=\bigl\{X\in\C^{n\times n}\mid FX=XF\bigr\}
+\]
+的维数。
+\end{enumerate}
+\end{problem}
+\begin{problem}{三}{15}
+假设 $V$ 是复数域 $\C$ 上 $n$ 维线性空间（$n>0$），$f,g$ 是 $V$ 上的线性变换。如果 $fg-gf=f$，证明：$f$ 的特征值都是 $0$，且 $f,g$ 有公共特征向量。
+\end{problem}
+\begin{problem}{四}{10}
+设 $\{f_n(x)\}$ 是定义在 $[a,b]$ 上的无穷阶可微的函数序列且逐点收敛，并在 $[a,b]$ 上满足 $|f_n'(x)|\le M$。
+\begin{enumerate}[label=（\arabic*）]
+\item 证明 $\{f_n(x)\}$ 在 $[a,b]$ 上一致收敛。
+\item 设 $f(x)=\lim_{n\to\infty}f_n(x)$，问 $f(x)$ 是否一定在 $[a,b]$ 上处处可导，为什么？
+\end{enumerate}
+\end{problem}
+\begin{problem}{五}{10}
+设
+\[
+ a_n=\int_0^{\frac{\pi}{2}} t\left|\frac{\sin nt}{\sin t}\right|^3\dd t,
+\]
+证明 $\displaystyle\sum_{n=1}^{\infty}\frac{1}{a_n}$ 发散。
+\end{problem}
+\begin{problem}{六}{15}
+设 $f(x,y)$ 是 $\{(x,y)\mid x^2+y^2\le1\}$ 上二阶连续可微函数，满足
+\[
+ \frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}=x^2y^2.
+\]
+计算积分
+\[
+ I=\iint_{x^2+y^2\le1}\left(\frac{x}{\sqrt{x^2+y^2}}\frac{\partial f}{\partial x}
+ +\frac{y}{\sqrt{x^2+y^2}}\frac{\partial f}{\partial y}\right)\dd x\dd y.
+\]
+\end{problem}
+\begin{problem}{七}{15}
+假设函数 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内二阶可导，过点 $A(0,f(0))$ 与点 $B(1,f(1))$ 的直线与曲线 $y=f(x)$ 相交于点 $C(c,f(c))$，其中 $0<c<1$。证明：在 $(0,1)$ 内至少存在一点 $\xi$，使得 $f''(\xi)=0$。
+\end{problem}
+
+\section{决赛试题（数学专业类）}
+
+\begin{problem}{一、填空题}{8，四小题各2}
+\begin{enumerate}[label=（\arabic*）]
+\item 设 $\beta>\alpha>0$，则
+\[
+\int_0^{+\infty}\frac{e^{-\alpha x^2}-e^{-\beta x^2}}{x^2}\dd x=\underline{\hspace{3cm}}.
+\]
+\item 若关于 $x$ 的方程 $kx+\dfrac{1}{x^2}=1$（$k>0$）在区间 $(0,+\infty)$ 中有唯一实数解，则常数 $k=\underline{\hspace{2.6cm}}$。
+\item 设函数 $f(x)$ 在区间 $[a,b]$ 上连续，由积分中值公式有
+\[
+\int_a^x f(t)\dd t=(x-a)f(\xi)\quad (a\le\xi\le x<b).
+\]
+若导数 $f_+'(a)$ 存在且非零，则
+$\displaystyle\lim_{x\to a^+}\frac{\xi-a}{x-a}$ 的值等于 $\underline{\hspace{2cm}}$。
+\item 设 $(\vec a\times\vec b)\cdot\vec c=6$，则
+\[
+\bigl[(\vec a+\vec b)\times(\vec b+\vec c)\bigr]\cdot(\vec a+\vec c)
+=\underline{\hspace{2.5cm}}.
+\]
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{10}
+设 $f(x)$ 在 $(-1,1)$ 内有定义，在 $x=0$ 处可导，且 $f(0)=0$。证明
+\[
+\lim_{n\to\infty}\sum_{k=1}^n f\left(\frac{k}{n^2}\right)=\frac{f'(0)}2.
+\]
+\end{problem}
+\begin{problem}{三}{12}
+设 $f(x)$ 在 $[0,+\infty)$ 上一致连续，且对于固定的 $x\in[0,+\infty)$，当自然数 $n\to+\infty$ 时，$f(x+n)\to0$。证明函数序列 $\{f(x+n):n=1,2,\ldots\}$ 在 $[0,1]$ 上一致收敛于 $0$。
+\end{problem}
+\begin{problem}{四}{12}
+设 $D=\{(x,y):x^2+y^2<1\}$，$f(x,y)$ 在 $D$ 内连续，$g(x,y)$ 在 $D$ 内连续有界，且满足条件：
+\begin{enumerate}[label=（\arabic*）]
+\item 当 $x^2+y^2\to1^-$ 时，$f(x,y)\to+\infty$；
+\item 在 $D$ 内 $f$ 与 $g$ 有二阶偏导数，
+\[
+\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}=e^f,
+\qquad
+\frac{\partial^2g}{\partial x^2}+\frac{\partial^2g}{\partial y^2}\ge e^g.
+\]
+\end{enumerate}
+证明：$f(x,y)\ge g(x,y)$ 在 $D$ 内处处成立。
+\end{problem}
+\begin{problem}{五}{10}
+分别设
+\[
+R=\{(x,y):0\le x\le1,\ 0\le y\le1\},\qquad
+R_{\eps}=\{(x,y):0\le x\le1-\eps,\ 0\le y\le1-\eps\}.
+\]
+令
+\[
+I=\iint_R\frac{\dd x\dd y}{1-xy},\qquad
+I_{\eps}=\iint_{R_{\eps}}\frac{\dd x\dd y}{1-xy},
+\]
+且定义 $I=\lim_{\eps\to0^+}I_{\eps}$。
+\begin{enumerate}[label=（\arabic*）]
+\item 证明 $\displaystyle I=\sum_{n=1}^{\infty}\frac1{n^2}$。
+\item 利用变量替换
+\[
+\begin{cases}
+u=\frac12(x+y),\\[3pt]
+v=\frac12(y-x)
+\end{cases}
+\]
+计算积分 $I$ 的值，并由此推出 $\displaystyle\frac{\pi^2}{6}=\sum_{n=1}^{\infty}\frac1{n^2}$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{六}{13}
+已知两直线的方程：
+\[
+L:\ x=y=z,\qquad L':\ \frac{x}{1}=\frac{y}{a}=\frac{z-b}{1}.
+\]
+\begin{enumerate}[label=（\arabic*）]
+\item 问：当参数 $a,b$ 满足什么条件时，$L$ 与 $L'$ 是异面直线？
+\item 当 $L$ 与 $L'$ 不重合时，求 $L'$ 绕 $L$ 旋转所生成的旋转曲面 $\pi$ 的方程，并指出曲面 $\pi$ 的类型。
+\end{enumerate}
+\end{problem}
+\begin{problem}{七}{20}
+设 $A,B$ 均为 $n$ 阶半正定实对称矩阵，且满足 $n-1\le\rank A\le n$。证明存在实可逆矩阵 $C$ 使得 $C^{\mathsf T}AC$、$C^{\mathsf T}BC$ 均为对角阵。
+\end{problem}
+\begin{problem}{八}{15}
+设 $V$ 是复数域 $\C$ 上的 $n$ 维线性空间，$f_j:V\to\C$ 是非零的线性函数，$j=1,2$。若不存在 $c\in\C$ 使得 $f_1=cf_2$，证明：任意的 $\alpha\in V$ 都可表示为 $\alpha=\alpha_1+\alpha_2$，使得
+\[
+f_1(\alpha)=f_1(\alpha_2),\qquad f_2(\alpha)=f_2(\alpha_1).
+\]
+\end{problem}
+
+\chapter{第二届全国大学生数学竞赛}
+\section{初赛试题（数学专业类）}
+
+\begin{problem}{一}{10}
+设 $\eps\in(0,1)$，$x_0=a$，$x_{n+1}=a+\eps\sin x_n$（$n=0,1,2,\ldots$）。证明：
+\[
+\xi=\lim_{n\to+\infty}x_n
+\]
+存在，且 $\xi$ 为方程 $x-\eps\sin x=a$ 的唯一根。
+\end{problem}
+\begin{problem}{二}{15}
+设
+\[
+B=\begin{pmatrix}0&10&30\\0&0&2010\\0&0&0\end{pmatrix}.
+\]
+证明 $X^2=B$ 无解，这里 $X$ 为三阶未知复方阵。
+\end{problem}
+\begin{problem}{三}{10}
+设 $D\subset\R^2$ 是凸区域，函数 $f(x,y)$ 是凸函数。证明或否定：$f(x,y)$ 在 $D$ 上连续。
+
+\noindent\textbf{注}\quad 函数 $f(x,y)$ 为凸函数的定义是：$\forall\alpha\in(0,1)$ 以及 $(x_1,y_1),(x_2,y_2)\in D$，有
+\[
+f\bigl(\alpha x_1+(1-\alpha)x_2,\alpha y_1+(1-\alpha)y_2\bigr)
+\le\alpha f(x_1,y_1)+(1-\alpha)f(x_2,y_2)
+\]
+成立。
+\end{problem}
+\begin{problem}{四}{10}
+设 $f(x)$ 在 $[0,1]$ 上 Riemann 可积，在 $x=1$ 可导，$f(1)=0$，$f'(1)=a$。证明：
+\[
+\lim_{n\to+\infty} n^2\int_0^1x^nf(x)\dd x=-a.
+\]
+\end{problem}
+\begin{problem}{五}{15}
+已知二次曲面 $\Sigma$（非退化）过以下九点：
+\begin{align*}
+&A(1,0,0),\ B(1,1,2),\ C(1,-1,-2),\ D(3,0,0),\ E(3,1,2),\\
+&F(3,-2,-4),\ G(0,1,4),\ H(3,-1,-2),\ I(5,2\sqrt2,8).
+\end{align*}
+问 $\Sigma$ 是哪一类曲面？
+\end{problem}
+\begin{problem}{六}{20}
+设 $A$ 为 $n\times n$ 实矩阵（未必对称），对任一 $n$ 维实向量 $\alpha=(a_1,a_2,\ldots,a_n)$，$\alpha A\alpha^{\mathsf T}\ge0$（这里 $\alpha^{\mathsf T}$ 表示 $\alpha$ 的转置），且存在 $n$ 维实向量 $\beta$ 使得 $\beta A\beta^{\mathsf T}=0$。若对任意 $n$ 维实向量 $x$ 和 $y$，当 $xAy^{\mathsf T}\ne0$ 时有 $xAy^{\mathsf T}+yAx^{\mathsf T}\ne0$。证明：对任意 $n$ 维实向量 $v$，都有 $vA\beta^{\mathsf T}=0$。
+\end{problem}
+\begin{problem}{七}{10}
+设 $f$ 在区间 $[0,1]$ 上 Riemann 可积，$0\le f\le1$。求证：对任何 $\eps>0$，存在只取值为 $0$ 和 $1$ 的分段（段数有限）常值函数 $g(x)$，使得对任意 $[\alpha,\beta]\subseteq[0,1]$，
+\[
+\left|\int_{\alpha}^{\beta}(f(x)-g(x))\dd x\right|<\eps.
+\]
+\end{problem}
+\begin{problem}{八}{10}
+已知 $\varphi:(0,+\infty)\to(0,+\infty)$ 是一个严格单调下降的连续函数，满足
+\[
+\lim_{t\to0^+}\varphi(t)=+\infty,
+\qquad \int_0^{+\infty}\varphi(t)\dd t
+=\int_0^{+\infty}\varphi^{-1}(t)\dd t=a<+\infty,
+\]
+其中 $\varphi^{-1}$ 表示 $\varphi$ 的反函数。求证：
+\[
+\int_0^{+\infty}[\varphi(t)]^2\dd t
++\int_0^{+\infty}[\varphi^{-1}(t)]^2\dd t
+\ge\frac12a^{3/2}.
+\]
+\end{problem}
+
+\section{决赛试题（数学专业类）}
+
+\begin{problem}{一}{15}
+求出过原点且和椭球面
+\[
+4x^2+5y^2+6z^2=1
+\]
+的交线为一个圆周的所有平面。
+\end{problem}
+\begin{problem}{二}{15}
+设 $0<f(x)<1$，无穷积分 $\displaystyle\int_0^{+\infty}f(x)\dd x$ 和 $\displaystyle\int_0^{+\infty}xf(x)\dd x$ 都收敛。求证：
+\[
+\int_0^{+\infty}xf(x)\dd x
+\ge\frac12\left(\int_0^{+\infty}f(x)\dd x\right)^2.
+\]
+\end{problem}
+\begin{problem}{三}{15}
+设 $\displaystyle\sum_{n=1}^{+\infty}na_n$ 收敛，
+\[
+t_n=a_{n+1}+2a_{n+2}+\cdots+ka_{n+k}+\cdots.
+\]
+证明：$\displaystyle\lim_{n\to+\infty}t_n=0$。
+\end{problem}
+\begin{problem}{四}{15}
+设 $A\in M_n(\C)$，定义线性变换
+\[
+\sigma_A:M_n(\C)\longrightarrow M_n(\C),\qquad \sigma_A(X)=AX-XA.
+\]
+证明：当 $A$ 可对角化时，$\sigma_A$ 也可对角化。这里 $M_n(\C)$ 是复数域 $\C$ 上 $n$ 阶方阵组成的复线性空间。
+\end{problem}
+\begin{problem}{五}{20}
+设连续函数 $f:\R\to\R$ 满足
+\[
+\sup_{x,y\in\R}|f(x+y)-f(x)-f(y)|<+\infty.
+\]
+证明：存在实常数 $a$ 满足
+\[
+\sup_{x\in\R}|f(x)-ax|<+\infty.
+\]
+\end{problem}
+\begin{problem}{六}{20}
+设 $\varphi:M_n(\R)\to\R$ 是非零线性映射，满足
+\[
+\varphi(XY)=\varphi(YX),\qquad \forall X,Y\in M_n(\R),
+\]
+这里 $M_n(\R)$ 是实数域 $\R$ 上 $n$ 阶方阵组成的实线性空间。在 $M_n(\R)$ 上定义双线性型
+\[
+(\text{--},\text{--}):M_n(\R)\times M_n(\R)\to\R,
+\qquad (X,Y)=\varphi(XY).
+\]
+\begin{enumerate}[label=（\arabic*）]
+\item 证明 $(\text{--},\text{--})$ 是非退化的，即若 $(X,Y)=0$，$\forall Y\in M_n(\R)$，则 $X=O$。
+\item 设 $A_1,A_2,\ldots,A_{n^2}$ 是 $M_n(\R)$ 的一组基，$B_1,B_2,\ldots,B_{n^2}$ 是其相应的对偶基，即
+\[
+(A_i,B_j)=\delta_{ij}=\begin{cases}0,&i\ne j,\\1,&i=j.\end{cases}
+\]
+证明 $\displaystyle\sum_{i=1}^{n^2}A_iB_i$ 是数量矩阵。
+\end{enumerate}
+\end{problem}
+\chapter{第三届全国大学生数学竞赛}
+\section{初赛试题（数学专业类）}
+
+\begin{problem}{一}{15}
+已知四点
+\[
+(1,2,7),\quad (4,3,3),\quad (5,-1,6),\quad (\sqrt7,\sqrt7,0).
+\]
+试求过这四点的球面方程。
+\end{problem}
+\begin{problem}{二}{10}
+设 $f_1,f_2,\ldots,f_n$ 为 $[0,1]$ 上的非负连续函数，求证：存在 $\xi\in[0,1]$，使得
+\[
+\prod_{k=1}^{n}f_k(\xi)\leqslant\prod_{k=1}^{n}\int_0^1f_k(x)\dd x.
+\]
+\end{problem}
+\begin{problem}{三}{15}
+设 $V=F^n$ 是数域 $F$ 上的 $n$ 维列空间，$\sigma:F^n\to F^n$ 是一个线性变换。若
+\[
+\forall A\in M_n(F),\qquad \sigma(A\alpha)=A\sigma(\alpha),\quad\forall\alpha\in F^n,
+\]
+其中 $M_n(F)$ 表示数域 $F$ 上的 $n$ 阶方阵全体，证明：$\sigma=\lambda\cdot\operatorname{Id}_{F^n}$，其中 $\lambda$ 是 $F$ 中的某个数，$\operatorname{Id}_{F^n}$ 表示恒等变换。
+\end{problem}
+\begin{problem}{四}{10}
+对于 $\triangle ABC$，求 $3\sin A+4\sin B+18\sin C$ 的最大值。
+\end{problem}
+\begin{problem}{五}{15}
+对于任何实数 $\alpha$，求证存在取值于 $\{-1,1\}$ 的数列 $\{a_n\}_{n\geqslant1}$，使得
+\[
+\lim_{n\to+\infty}\left(\sum_{k=1}^{n}\sqrt{n+a_k}-n^{3/2}\right)=\alpha.
+\]
+\end{problem}
+\begin{problem}{六}{20}
+设 $A$ 是数域 $F$ 上的 $n$ 阶方阵。证明：$A$ 在数域 $F$ 上相似于
+\[
+\begin{pmatrix}B&O\\O&C\end{pmatrix},
+\]
+其中 $B$ 是可逆矩阵，$C$ 是幂零矩阵（即存在 $m$ 使得 $C^m=O$）。
+\end{problem}
+\Needspace{10\baselineskip}
+\begin{problem}{七}{15}
+设 $F(x)$ 是 $[0,+\infty)$ 上的单调递减函数，$\lim_{x\to+\infty}F(x)=0$，且
+\[
+\lim_{n\to+\infty}\int_0^{+\infty}F(t)\sin\frac{t}{n}\dd t=0.
+\]
+证明：
+\begin{enumerate}[label=（\roman*）]
+\item $\displaystyle\lim_{x\to+\infty}xF(x)=0$；
+\item $\displaystyle\lim_{x\to0^+}\int_0^{+\infty}F(t)\sin(xt)\dd t=0$。
+\end{enumerate}
+\end{problem}
+
+\section{决赛试题（数学专业类）}
+
+\begin{problem}{一}{15}
+设有空间中五点
+\[
+A(1,0,1),\quad B(1,1,2),\quad C(1,-1,-2),\quad D(3,1,0),\quad E(3,1,2).
+\]
+试求过点 $E$ 且与 $A,B,C$ 所在平面 $\Sigma$ 平行而与直线 $AD$ 垂直的直线方程。
+\end{problem}
+\begin{problem}{二}{15}
+设 $f(x)$ 在 $[a,b]$ 上有二阶导数，且 $f''(x)$ 在 $[a,b]$ 上 Riemann 可积。证明：
+\[
+f(x)=f(a)+f'(a)(x-a)+\int_a^x(x-t)f''(t)\dd t,\qquad \forall x\in[a,b].
+\]
+\end{problem}
+\begin{problem}{三}{10}
+设 $k_0<k_1<\cdots<k_n$ 为给定的正整数，$A_1,A_2,\ldots,A_n$ 为实参数。指出函数
+\[
+f(x)=\sin k_0x+A_1\sin k_1x+\cdots+A_n\sin k_nx
+\]
+在 $[0,2\pi)$ 上零点的个数（当 $A_1,A_2,\ldots,A_n$ 变化时）的最小可能值并加以证明。
+\end{problem}
+\begin{problem}{四}{10}
+设正数列 $\{a_n\}$ 满足
+\[
+\liminf_{n\to\infty}a_n=1,\qquad
+\limsup_{n\to\infty}a_n<+\infty,\qquad
+\lim_{n\to\infty}\sqrt[n]{a_1a_2\cdots a_n}=1.
+\]
+求证：$\displaystyle\lim_{n\to\infty}\frac{a_1+a_2+\cdots+a_n}{n}=1$。
+\end{problem}
+\begin{problem}{五}{15}
+设 $A,B$ 分别是 $3\times2$、$2\times3$ 实矩阵，若有
+\[
+AB=\begin{pmatrix}
+8&0&-4\\ -\frac32&9&-6\\ -2&0&1
+\end{pmatrix},
+\]
+求 $BA$。
+\end{problem}
+\begin{problem}{六}{20}
+设 $\{A_i\}_{i\in I}$、$\{B_i\}_{i\in I}$ 是数域 $F$ 上两个矩阵集合，称它们在 $F$ 上相似，如果存在 $F$ 上与 $i\in I$ 无关的可逆矩阵 $P$，使得
+\[
+P^{-1}A_iP=B_i,\qquad\forall i\in I.
+\]
+证明：在有理数域 $\mathbb Q$ 上两个矩阵集合 $\{A_i\}_{i\in I}$、$\{B_i\}_{i\in I}$，如果它们在实数域 $\R$ 上相似，则它们在有理数域 $\mathbb Q$ 上也相似。
+\end{problem}
+\begin{problem}{七}{15}
+设 $F(x),G(x)$ 是 $[0,+\infty)$ 上的两个非负单调递减函数，
+\[
+\lim_{x\to\infty}x\bigl(F(x)+G(x)\bigr)=0.
+\]
+\begin{enumerate}[label=（\arabic*）]
+\item 证明：$\displaystyle \forall\eps>0,\quad
+\lim_{x\to\infty}\int_{\eps}^{+\infty}xF(xt)\cos t\dd t=0$。
+\item 若进一步有
+\[
+\lim_{n\to\infty}\int_0^{+\infty}\bigl(F(t)-G(t)\bigr)\cos\frac{t}{n}\dd t=0,
+\]
+证明：$\displaystyle\lim_{x\to0^+}\int_0^{+\infty}\bigl(F(t)-G(t)\bigr)\cos(xt)\dd t=0$。
+\end{enumerate}
+\end{problem}
+
+\chapter{第四届全国大学生数学竞赛}
+\section{初赛试题（数学专业类）}
+
+\begin{problem}{一}{15}
+设 $\Gamma$ 为椭圆抛物面 $z=3x^2+4y^2+1$。从原点作 $\Gamma$ 的切锥面，求切锥面的方程。
+\end{problem}
+\begin{problem}{二}{15}
+设 $\Gamma$ 为抛物线，$P$ 是与焦点位于抛物线同侧的一点。过 $P$ 的直线 $L$ 与 $\Gamma$ 围成的有界区域的面积记作 $A(L)$。证明：$A(L)$ 取最小值当且仅当 $P$ 恰为 $L$ 被 $\Gamma$ 所截出的线段的中点。
+\end{problem}
+\begin{problem}{三}{10}
+设 $f\in C^1[0,+\infty)$，$f(0)>0$，且 $\forall x\in[0,+\infty)$，$f'(x)\geqslant0$。已知
+\[
+\int_0^{+\infty}\frac{1}{f(x)+f'(x)}\dd x<+\infty,
+\]
+求证：$\displaystyle\int_0^{+\infty}\frac{1}{f(x)}\dd x<+\infty$。
+\end{problem}
+\begin{problem}{四}{15}
+设 $A,B,C$ 均为 $n$ 阶正定矩阵，$P(t)=At^2+Bt+C$，$f(t)=\det P(t)$，其中 $t$ 为未定元，$\det P(t)$ 表示 $P(t)$ 的行列式。若 $\lambda$ 是 $f(t)$ 的根，试证明：$\operatorname{Re}(\lambda)<0$，这里 $\operatorname{Re}(\lambda)$ 表示 $\lambda$ 的实部。
+\end{problem}
+\begin{problem}{五}{10}
+已知
+\[
+\frac{(1+x)^n}{(1-x)^3}=\sum_{i=0}^{\infty}a_ix^i,\qquad |x|<1,
+\]
+$n$ 为正整数，求 $\displaystyle\sum_{i=0}^{n-1}a_i$。
+\end{problem}
+\begin{problem}{六}{15}
+设 $f:[0,1]\to\R$ 可微，$f(0)=f(1)$，$\displaystyle\int_0^1f(x)\dd x=0$，且
+\[
+\forall x\in[0,1],\qquad f'(x)\ne1.
+\]
+求证：对于任意正整数 $n$，有
+\[
+\left|\sum_{k=0}^{n-1}f\left(\frac{k}{n}\right)\right|<\frac12.
+\]
+\end{problem}
+\Needspace{8\baselineskip}
+\begin{problem}{七}{20}
+已知实矩阵
+\[
+A=\begin{pmatrix}2&2\\2&a\end{pmatrix},\qquad
+B=\begin{pmatrix}4&b\\3&1\end{pmatrix}.
+\]
+证明：
+\begin{enumerate}[label=（\arabic*）]
+\item 矩阵方程 $AX=B$ 有解但 $BY=A$ 无解的充要条件是 $a\ne2$，$b=\dfrac43$；
+\item $A$ 相似于 $B$ 的充要条件是 $a=3$，$b=\dfrac23$；
+\item $A$ 合同于 $B$ 的充要条件是 $a<2$，$b=3$。
+\end{enumerate}
+\end{problem}
+
+\section{决赛试题（数学专业类）}
+
+\begin{problem}{一}{15}
+设 $A$ 为正常数，直线 $l$ 与双曲线 $x^2-y^2=2$（$x>0$）所围的有限部分的面积为 $A$。证明：
+\begin{enumerate}[label=（\arabic*）]
+\item 所有上述 $l$ 与双曲线 $x^2-y^2=2$（$x>0$）的截线段的中点的轨迹为双曲线；
+\item $l$ 总是（1）中的轨迹曲线的切线。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{15}
+设函数 $f(x)$ 满足条件：
+\begin{enumerate}[label=（\arabic*）]
+\item $-\infty<a\leqslant f(x)\leqslant b<+\infty$（$\forall x\in[a,b]$）；
+\item 对于任意不同的 $x,y\in[a,b]$，有 $|f(x)-f(y)|<L|x-y|$，其中 $L$ 是大于 $0$ 小于 $1$ 的常数。
+\end{enumerate}
+设 $x_1\in[a,b]$，令
+\[
+x_{n+1}=\frac12\bigl(x_n+f(x_n)\bigr),\qquad n=1,2,\ldots.
+\]
+证明：$\xi=\lim_{n\to\infty}x_n$ 存在，且 $f(\xi)=\xi$。
+\end{problem}
+\begin{problem}{三}{15}
+设 $n$ 阶实方阵 $A$ 的每个元素的绝对值为 $2$。证明：当 $n\geqslant3$ 时，
+\[
+|A|\leqslant\frac13\cdot2^{n+1}n!.
+\]
+\end{problem}
+\begin{problem}{四}{15}
+设 $f(x)$ 为区间 $(a,b)$ 上的可导函数。对于 $x_0\in(a,b)$，若存在 $x_0$ 的邻域 $U$，使得任意的 $x\in U\setminus\{x_0\}$，有
+\[
+f(x)>f(x_0)+f'(x_0)(x-x_0),
+\]
+则称 $x_0$ 为 $f(x)$ 的\textbf{凹点}。类似地，若存在 $x_0$ 的邻域 $U$，使得任意的 $x\in U\setminus\{x_0\}$，有
+\[
+f(x)<f(x_0)+f'(x_0)(x-x_0),
+\]
+则称 $x_0$ 为 $f(x)$ 的\textbf{凸点}。证明：若 $f(x)$ 为区间 $(a,b)$ 上的可导函数，且不是一次函数，则 $f(x)$ 一定存在凹点或凸点。
+\end{problem}
+\Needspace{9\baselineskip}
+\begin{problem}{五}{20}
+设
+\[
+A=\begin{pmatrix}
+a_{11}&a_{12}&a_{13}\\
+a_{12}&a_{22}&a_{23}\\
+a_{13}&a_{23}&a_{33}
+\end{pmatrix}
+\]
+为实对称矩阵，$A^*$ 为 $A$ 的伴随矩阵。又设 $|A|=-12$，$A$ 的特征值之和为 $1$，且 $(1,0,-2)^{\mathsf T}$ 为 $(A^*-4I)x=0$ 的一个解。记
+\[
+ f(x_1,x_2,x_3,x_4)=
+\begin{vmatrix}
+x_1^2&x_2&x_3&x_4\\
+-x_2&a_{11}&a_{12}&a_{13}\\
+-x_3&a_{12}&a_{22}&a_{23}\\
+-x_4&a_{13}&a_{23}&a_{33}
+\end{vmatrix}.
+\]
+试给出一正交变换
+\[
+\begin{pmatrix}x_1\\x_2\\x_3\\x_4\end{pmatrix}
+=Q\begin{pmatrix}y_1\\y_2\\y_3\\y_4\end{pmatrix},
+\]
+使得 $f(x_1,x_2,x_3,x_4)$ 化为标准形。
+\end{problem}
+\begin{problem}{六}{20}
+设 $\R$ 为实数域，$n$ 为给定的自然数，$\mathcal A$ 表示所有 $n$ 次首一实系数多项式组成的集合。证明：
+\[
+\inf_{\substack{b\in\R,\ a>0,\\ P(x)\in\mathcal A}}
+\frac{\displaystyle\int_b^{b+a}|P(x)|\dd x}{a^{n+1}}>0.
+\]
+\end{problem}
+
+\chapter{第五届全国大学生数学竞赛}
+\section{初赛试题（数学专业类）}
+
+\begin{problem}{一}{15}
+平面 $\R^2$ 上两个半径为 $r$ 的圆 $C_1,C_2$ 外切于 $P$ 点，将圆 $C_2$ 沿 $C_1$ 的圆周（无滑动）滚动一周，这时 $C_2$ 上的 $P$ 点也随 $C_2$ 的运动而运动。记 $\Gamma$ 为 $P$ 点的运动轨迹曲线，称为心脏线。现设 $C$ 为以 $P$ 的初始位置（切点）为圆心的圆，其半径为 $R$。记 $\gamma:\R^2\cup\{\infty\}\to\R^2\cup\{\infty\}$ 为圆 $C$ 的反演变换，它将 $Q\in\R^2\setminus\{P\}$ 映成射线 $PQ$ 上的点 $Q'$，满足 $\overrightarrow{PQ}\cdot\overrightarrow{PQ'}=R^2$。求证：$\gamma(\Gamma)$ 为抛物线。
+\end{problem}
+\begin{problem}{二}{10}
+设 $n$ 阶方阵 $B(t)$ 和 $n\times1$ 矩阵 $b(t)$ 分别为
+\[
+ B(t)=(b_{ij}(t)),\qquad b(t)=(b_1(t),b_2(t),\ldots,b_n(t))^{\mathrm T},
+\]
+其中 $b_{ij}(t),b_i(t)$ 均为关于 $t$ 的实系数多项式，$i,j=1,2,\ldots,n$。记 $d(t)$ 为 $B(t)$ 的行列式，$d_i(t)$ 为用 $b(t)$ 替代 $B(t)$ 的第 $i$ 列后所得的 $n$ 阶矩阵的行列式。若 $d(t)$ 有实根 $t_0$，使得 $B(t_0)x=b(t_0)$ 成为关于 $x$ 的相容线性方程组，试证明：$d(t),d_1(t),\ldots,d_n(t)$ 必有次数大于等于 $1$ 的公因式。
+\end{problem}
+\begin{problem}{三}{15}
+设 $f(x)$ 在区间 $[0,a]$ 上有一阶连续导数，$f'(0)=1$，$f''(0)\ne0$，且 $\forall x\in(0,a)$，$0<f(x)<x$。令 $x_1\in(0,a)$，$x_{n+1}=f(x_n)$（$n\ge1$）。
+\begin{enumerate}[label=（\arabic*）]
+\item 求证 $\{x_n\}$ 收敛并求极限。
+\item 试问 $\{nx_n\}$ 是否收敛？若不收敛，则说明理由；若收敛，则求其极限。
+\end{enumerate}
+\end{problem}
+\begin{problem}{四}{15}
+设 $a>1$，函数 $f:(0,+\infty)\to(0,+\infty)$ 可微。求证：存在趋于无穷的正数列 $\{x_n\}$，使得 $f'(x_n)<f(ax_n)$（$n=1,2,\ldots$）。
+\end{problem}
+\begin{problem}{五}{20}
+设 $f:[-1,1]\to\R$ 为偶函数，$f$ 在 $[0,1]$ 上单调递增，又设 $g$ 是 $[-1,1]$ 上的凸函数，即对任意 $x,y\in[-1,1]$ 及 $t\in(0,1)$ 有
+\[
+ g(tx+(1-t)y)\le tg(x)+(1-t)g(y).
+\]
+求证：
+\[
+ 2\int_{-1}^{1}f(x)g(x)\dd x\ge\int_{-1}^{1}f(x)\dd x\int_{-1}^{1}g(x)\dd x.
+\]
+\end{problem}
+\begin{problem}{六}{25}
+设 $\R^{n\times n}$ 为 $n$ 阶实方阵全体，$E_{ij}$ 为 $(i,j)$ 位置元素为 $1$、其余位置元素为 $0$ 的 $n$ 阶方阵，$i,j=1,2,\ldots,n$。令 $\Gamma_r$ 为秩等于 $r$ 的 $n$ 阶实方阵全体，$r=0,1,2,\ldots,n$，并让 $\phi:\R^{n\times n}\to\R^{n\times n}$ 为可乘映射，即满足 $\phi(AB)=\phi(A)\phi(B)$，$\forall A,B\in\R^{n\times n}$。试证明：
+\begin{enumerate}[label=（\arabic*）]
+\item $\forall A,B\in\Gamma_r$，$\operatorname{rank}\phi(A)=\operatorname{rank}\phi(B)$。
+\item 若 $\phi(0)=0$，且存在某个秩为 $1$ 的矩阵 $W$，使得 $\phi(W)\ne0$，则必存在可逆方阵 $R$ 使得 $\phi(E_{ij})=RE_{ij}R^{-1}$ 对于一切 $E_{ij}$ 皆成立，$i,j=1,2,\ldots,n$。
+\end{enumerate}
+\end{problem}
+
+\section{决赛低年级组试题（数学专业类）}
+
+\begin{problem}{一}{15}
+设 $S$ 为 $\R^3$ 中的抛物面 $z=\frac12(x^2+y^2)$，$P=(a,b,c)$ 为 $S$ 外一固定点，满足 $a^2+b^2>2c$。过 $P$ 作 $S$ 的所有切线。证明：这些切线的切点落在同一张平面上。
+\end{problem}
+\begin{problem}{二}{15}
+设实二次型 $f(x_1,x_2,x_3,x_4)=x^{\mathrm T}Ax$，其中
+\[
+ x=\begin{pmatrix}x_1\\x_2\\x_3\\x_4\end{pmatrix},\qquad
+ A=\begin{pmatrix}2&a_0&2&-2\\a&0&b&c\\d&e&0&f\\g&h&k&4\end{pmatrix},
+\]
+$a_0,a,b,c,d,e,f,g,h,k$ 皆为实数。已知 $\lambda_1=2$ 是 $A$ 的一个几何重数为 $3$ 的特征值。试回答以下问题：
+\begin{enumerate}[label=（\arabic*）]
+\item $A$ 能否相似于对角矩阵？若能，请给出证明；若不能，请给出例子。
+\item 当 $a_0=2$ 时，试求 $f(x_1,x_2,x_3,x_4)$ 在正交变换下的标准形。
+\end{enumerate}
+\end{problem}
+\begin{problem}{三}{15}
+设 $n$ 阶实方阵
+\[
+ A=\begin{pmatrix}
+ a_1&b_1&0&\cdots&0\\
+ *&*&b_2&\cdots&0\\
+ \vdots&\vdots&\vdots&\ddots&\vdots\\
+ *&*&*&\cdots&b_{n-1}\\
+ *&*&*&\cdots&a_n
+ \end{pmatrix}
+\]
+有 $n$ 个线性无关的特征向量，其中 $b_1,b_2,\ldots,b_{n-1}$ 均不为 $0$。记 $W=\{X\in\R^{n\times n}\mid XA=AX\}$。证明：$W$ 是实数域 $\R$ 上的向量空间，且 $I,A,\ldots,A^{n-1}$ 为其一组基，其中 $I$ 为 $n$ 阶单位阵。
+\end{problem}
+\begin{problem}{四}{15}
+设 $f(x,y)$ 为 $[a,b]\times\R$ 上关于 $y$ 单调下降的二元函数。设 $y=y(x),z=z(x)$ 是可微函数，且满足
+\[
+ y'=f(x,y),\qquad z'\le f(x,z),\qquad x\in[a,b].
+\]
+已知 $z(a)\le y(a)$。求证：$z(x)\le y(x)$，$x\in[a,b]$。
+\end{problem}
+\begin{problem}{五}{20}
+设 $f(x)$ 是 $[0,+\infty)$ 上非负可导函数，$f(0)=0$，$f'(x)\le\frac12$。假设 $\int_0^{+\infty}f(x)\dd x$ 收敛。求证：对于任意 $\alpha>1$，$\int_0^{+\infty}f^\alpha(x)\dd x$ 也收敛，并且
+\[
+ \int_0^{+\infty}f^\alpha(x)\dd x\le\left(\int_0^{+\infty}f(x)\dd x\right)^\beta,
+ \qquad\beta=\frac{\alpha+1}{2}.
+\]
+\end{problem}
+\begin{problem}{六}{20}
+对多项式 $f(x)$，记 $d(f)$ 为其最大实根和最小实根之间的距离。设 $n\ge2$ 为自然数。求最大实数 $C$，使得对任意所有根都是实数的 $n$ 次多项式 $f(x)$，都有
+\[
+ d(f')\ge C\,d(f).
+\]
+\end{problem}
+
+\section{决赛高年级组试题（数学专业类）}
+
+\begin{problem}{一}{15}
+设 $S$ 为 $\R^3$ 中的抛物面 $z=\frac12(x^2+y^2)$，$P=(a,b,c)$ 为 $S$ 外一固定点，满足 $a^2+b^2>2c$。过 $P$ 作 $S$ 的所有切线。证明：这些切线的切点落在同一张平面上。
+\end{problem}
+\begin{problem}{二}{15}
+设实二次型 $f(x_1,x_2,x_3,x_4)=x^{\mathrm T}Ax$，其中
+\[
+ x=\begin{pmatrix}x_1\\x_2\\x_3\\x_4\end{pmatrix},\qquad
+ A=\begin{pmatrix}2&a_0&2&-2\\a&0&b&c\\d&e&0&f\\g&h&k&4\end{pmatrix},
+\]
+$a_0,a,b,c,d,e,f,g,h,k$ 皆为实数。已知 $\lambda_1=2$ 是 $A$ 的一个几何重数为 $3$ 的特征值。试回答以下问题：
+\begin{enumerate}[label=（\arabic*）]
+\item $A$ 能否相似于对角矩阵？若能，请给出证明；若不能，请给出例子。
+\item 当 $a_0=2$ 时，试求 $f(x_1,x_2,x_3,x_4)$ 在正交变换下的标准形。
+\end{enumerate}
+\end{problem}
+\begin{problem}{三}{20}
+设 $f(x)$ 是 $[0,+\infty)$ 上非负可导函数，$f(0)=0$，$f'(x)\le\frac12$。假设 $\int_0^{+\infty}f(x)\dd x$ 收敛。求证：对于任意 $\alpha>1$，$\int_0^{+\infty}f^\alpha(x)\dd x$ 也收敛，并且
+\[
+ \int_0^{+\infty}f^\alpha(x)\dd x\le\left(\int_0^{+\infty}f(x)\dd x\right)^\beta,
+ \qquad\beta=\frac{\alpha+1}{2}.
+\]
+\end{problem}
+\begin{problem}{四}{20}
+对多项式 $f(x)$，记 $d(f)$ 为其最大实根和最小实根之间的距离。设 $n\ge2$ 为自然数。求最大实数 $C$，使得对任意所有根都是实数的 $n$ 次多项式 $f(x)$，都有 $d(f')\ge C\,d(f)$。
+\end{problem}
+\begin{problem}{五（常微分方程）}{15}
+设 $f(x,y)$ 为 $[a,b]\times\R$ 上关于 $y$ 单调下降的二元函数。设 $y=y(x),z=z(x)$ 是可微函数，且满足
+\[
+ y'=f(x,y),\qquad z'\le f(x,z),\qquad\forall x\in[a,b].
+\]
+已知 $z(a)\le y(a)$。求证：$z(x)\le y(x)$，$\forall x\in[a,b]$。
+\end{problem}
+\begin{problem}{六（复变函数）}{15}
+设 $D=\{z\in\C:|z|<1\}$ 是单位圆盘，非常数函数 $f(z)$ 在 $\overline D$ 上解析，且当 $|z|=1$ 时，$|f(z)|=1$。证明：$f(D)=D$。
+\end{problem}
+\begin{problem}{七（实变函数）}{15}
+设 $E_k$ 是一列可测集，$f\in L\bigl(\bigcup_{k=1}^{\infty}E_k\bigr)$。
+\begin{enumerate}[label=（\arabic*）]
+\item 令 $A=\overline{\lim\limits_{k\to\infty}}E_k$，证明：
+\[
+ \int_A f(x)\dd m=\lim_{n\to\infty}\int_{\bigcup_{k=n}^{\infty}E_k}f(x)\dd m.
+\]
+\item 令 $B=\underline{\lim\limits_{k\to\infty}}E_k$，证明：
+\[
+ \int_B f(x)\dd m=\lim_{n\to\infty}\int_{\bigcap_{k=n}^{\infty}E_k}f(x)\dd m.
+\]
+\item 如果 $\{E_k\}$ 是单调的，求证：$E=\lim_{k\to\infty}E_k$ 存在，且有
+\[
+ \int_E f(x)\dd m=\lim_{k\to\infty}\int_{E_k}f(x)\dd m.
+\]
+\end{enumerate}
+\end{problem}
+\begin{problem}{八（微分几何）}{15}
+设 $\Gamma$ 是三维欧氏空间中一张平面上的一条抛物线，$l$ 是 $\Gamma$ 的准线。将 $\Gamma$ 绕其准线 $l$ 旋转一周，得到旋转曲面 $S$。求 $S$ 的两个主曲率的比值。
+\end{problem}
+\begin{problem}{九（概率论）}{15}
+一只盒子中装有标上 $1$ 到 $N$ 的 $N$ 张彩票，有放回地一张一张地抽取，若我们想收集 $r$ 张不同的彩票，则要期望抽多少次才能得到它们？当然假设取得每张彩票是等可能的，各次抽取是独立的。
+\end{problem}
+\begin{problem}{十（抽象代数）}{15}
+设群 $G=AB$，其中 $A,B$ 均为 $G$ 的 Abel 子群，且 $AB=BA$。$\forall g_1,g_2\in G$，用 $[g_1,g_2]$ 表示换位子，即 $[g_1,g_2]=g_1g_2g_1^{-1}g_2^{-1}$，$G'$ 表示 $G$ 的换位子群（即由 $G$ 的换位子所生成的子群）。证明：
+\begin{enumerate}[label=（\arabic*）]
+\item $\forall a,x\in A$，$\forall b,y\in B$ 有下式成立：
+\[
+ [x^{-1},y^{-1}][a,b][x^{-1},y^{-1}]^{-1}=[a,b].
+\]
+\item $G'$ 为 Abel 群。
+\end{enumerate}
+\end{problem}
+\begin{problem}{十一（数值分析）}{15}
+给定多项式序列
+\[
+ T_0(x)=1,\qquad T_1(x)=x,\qquad T_{n+1}(x)=2xT_n(x)-T_{n-1}(x),\quad n=1,2,\ldots.
+\]
+\begin{enumerate}[label=（\arabic*）]
+\item 求证：当 $x\in[-1,1]$ 时，$T_n(x)=\cos(n\arccos x)$。
+\item 设 $C[-1,1]$ 是区间 $[-1,1]$ 上连续函数构成的内积空间，其中内积定义为
+\[
+ \langle f,g\rangle:=\int_{-1}^{1}\frac{f(x)g(x)}{\sqrt{1-x^2}}\dd x.
+\]
+求证：$T_n(x)$ 是该内积空间的正交多项式，即当 $n\ne m$ 时，$\langle T_n(x),T_m(x)\rangle=0$。
+\item 设 $P(x)$ 是次数为 $n$ 的首项系数为 $1$ 的多项式。求证：
+\[
+ \|P(x)\|_\infty\ge\frac{1}{2^{n-1}},
+\]
+且等号成立当且仅当 $P(x)=\frac{1}{2^{n-1}}T_n(x)$，这里 $\|P(x)\|_\infty=\max_{x\in[-1,1]}|P(x)|$。
+\end{enumerate}
+\end{problem}
+
+\chapter{第六届全国大学生数学竞赛}
+\section{初赛试题（数学专业类）}
+
+\begin{problem}{一}{15}
+已知空间的两条直线
+\[
+ l_1:\frac{x-4}{1}=\frac{y-3}{-2}=\frac{z-8}{1},\qquad
+ l_2:\frac{x+1}{7}=\frac{y+1}{-6}=\frac{z+1}{1}.
+\]
+\begin{enumerate}[label=（\arabic*）]
+\item 证明 $l_1$ 和 $l_2$ 异面。
+\item 求 $l_1$ 和 $l_2$ 公垂线的标准方程。
+\item 求连接 $l_1$ 上任一点和 $l_2$ 上任一点的线段中点的轨迹的一般方程。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{15}
+设 $f\in C[0,1]$ 是非负的严格单调递增函数。证明：
+\begin{enumerate}[label=（\arabic*）]
+\item 对于任意的 $n\in\N$，存在唯一的 $x_n\in[0,1]$，使得
+\[
+ (f(x_n))^n=\int_0^1(f(x))^n\dd x.
+\]
+\item $\displaystyle\lim_{n\to\infty}x_n=1$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{三}{15}
+设 $V$ 为闭区间 $[0,1]$ 上全体实函数构成的实向量空间，其中向量加法和纯量乘法均为通常的。又设 $f_1,f_2,\ldots,f_n\in V$，证明以下两条等价：
+\begin{enumerate}[label=（\arabic*）]
+\item $f_1,f_2,\ldots,f_n$ 线性无关；
+\item $\exists a_1,a_2,\ldots,a_n\in[0,1]$ 使得 $\det[f_i(a_j)]\ne0$，这里 $\det$ 表示行列式。
+\end{enumerate}
+\end{problem}
+\begin{problem}{四}{15}
+设 $f(x)$ 在 $\R$ 上有二阶导函数，$f(x),f'(x),f''(x)$ 均大于零。假设存在正数 $a,b$，使得 $f''(x)\le af(x)+bf'(x)$ 对于一切 $x\in\R$ 成立。
+\begin{enumerate}[label=（\arabic*）]
+\item 求证：$\displaystyle\lim_{x\to-\infty}f'(x)=0$。
+\item 求证：存在常数 $c$ 使得 $f'(x)\le cf(x)$。
+\item 求使上面不等式成立的最小常数 $c$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{五}{20}
+设 $m$ 为给定的正整数。证明：对于任何正整数 $n,l$，存在 $m$ 阶方阵 $X$ 使得
+\[
+ X^n+X^l=I+\begin{pmatrix}
+ 1&0&0&\cdots&0&0\\
+ 2&1&0&\cdots&0&0\\
+ 3&2&1&\cdots&0&0\\
+ \vdots&\vdots&\vdots&&\vdots&\vdots\\
+ m-1&m-2&m-3&\cdots&1&0\\
+ m&m-1&m-2&\cdots&2&1
+ \end{pmatrix}.
+\]
+\end{problem}
+\begin{problem}{六}{20}
+设 $\alpha\in(0,1)$，$\{a_n\}$ 是正数列且满足
+\[
+ \lim_{n\to\infty}n^\alpha\left(\frac{a_n}{a_{n+1}}-1\right)=\lambda\in(0,+\infty).
+\]
+求证：$\displaystyle\lim_{n\to\infty}n^k a_n=0$，其中 $k>0$。
+\end{problem}
+
+\section{决赛低年级组试题（数学专业类）}
+
+\begin{problem}{一、填空题（4小题，每小题5分）}{20}
+\begin{enumerate}[label=（\arabic*）]
+\item 实二次型 $2x_1x_2-x_1x_3+5x_2x_3$ 的规范形为\underline{\hspace{35mm}}。
+\item 级数 $\displaystyle\sum_{n=1}^{\infty}\frac{n}{3^n}$ 的和为\underline{\hspace{35mm}}。
+\item 计算 $\displaystyle I=\iint_{x^2+y^2+z^2=1}(x^2+2y^2+3z^2)\dd S=\underline{\hspace{25mm}}$。
+\item 设 $A=(a_{ij})$ 为 $n$ 阶实对称矩阵（$n>1$），$\operatorname{rank}(A)=n-1$，$A$ 的每行元素之和均为 $0$。又设 $2,3,\ldots,n$ 为 $A$ 的全部非零特征值。用 $A_{11}$ 表示 $A$ 的元素 $a_{11}$ 所对应的代数余子式，则有 $A_{11}=\underline{\hspace{25mm}}$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{15}
+设空间中定点 $P$ 到一定直线 $l$ 的距离为 $p$。一族球面中的每个球面都过点 $P$，且截直线 $l$ 得到的弦长都是定值 $a$。求该球面族的球心的轨迹。
+\end{problem}
+\begin{problem}{三}{15}
+设
+\[
+ \Gamma=\left\{\begin{pmatrix}z_1&z_2\\-\overline{z_2}&\overline{z_1}\end{pmatrix}\;\middle|\;z_1,z_2\in\C\right\},
+\]
+其中 $\C$ 表示复数域。试证明：$\forall A\in\Gamma$，$A$ 的 Jordan 标准形 $J_A$ 仍属于 $\Gamma$；进一步还存在可逆的矩阵 $P\in\Gamma$ 使得 $P^{-1}AP=J_A$。
+\end{problem}
+\begin{problem}{四}{20}
+设
+\[
+ f(x)=\begin{cases}x\sin\dfrac1x,&x\ne0,\\0,&x=0.\end{cases}
+\]
+求最大常数 $\alpha$ 满足
+\[
+ \sup_{x\ne y}\frac{|f(x)-f(y)|}{|x-y|^\alpha}<+\infty.
+\]
+\end{problem}
+\begin{problem}{五}{15}
+设 $a(t),f(t)$ 为实连续函数，$\forall t\in\R$，有 $f(t)>0$，$a(t)\ge1$，且
+\[
+ \int_0^\infty f(t)\dd t=+\infty.
+\]
+已知 $x(t)$ 满足 $x''(t)+a(t)f(x(t))\le0$（$\forall t\in\R$）。求证：$x(t)$ 在 $[0,+\infty)$ 有上界。
+\end{problem}
+\begin{problem}{六}{15}
+设 $f(x)$ 在区间 $[0,1]$ 上连续可导，且 $f(0)=f(1)=0$。求证：
+\[
+ \left[\int_0^1xf(x)\dd x\right]^2\le\frac1{45}\int_0^1(f'(x))^2\dd x,
+\]
+且等号当且仅当 $f(x)=A(x-x^3)$ 时成立，其中 $A$ 是常数。
+\end{problem}
+
+\section{决赛高年级组试题（数学专业类）}
+
+\begin{problem}{一、填空题（4小题，每小题5分）}{20}
+\begin{enumerate}[label=（\arabic*）]
+\item 实二次型 $2x_1x_2-x_1x_3+5x_2x_3$ 的规范形为\underline{\hspace{35mm}}。
+\item 级数 $\displaystyle\sum_{n=1}^{\infty}\frac{n}{3^n}$ 的和为\underline{\hspace{35mm}}。
+\item 计算 $\displaystyle I=\iint_{x^2+y^2+z^2=1}(x^2+2y^2+3z^2)\dd S=\underline{\hspace{25mm}}$。
+\item 设 $A=(a_{ij})$ 为 $n$ 阶实对称矩阵（$n>1$），$\operatorname{rank}(A)=n-1$，$A$ 的每行元素之和均为 $0$。又设 $2,3,\ldots,n$ 为 $A$ 的全部非零特征值。用 $A_{11}$ 表示 $A$ 的元素 $a_{11}$ 所对应的代数余子式，则有 $A_{11}=\underline{\hspace{25mm}}$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{15}
+设空间中定点 $P$ 到一定直线 $l$ 的距离为 $p$。一族球面中的每个球面都过点 $P$，且截直线 $l$ 得到的弦长都是定值 $a$。求该球面族的球心的轨迹。
+\end{problem}
+\begin{problem}{三}{15}
+设
+\[
+ \Gamma=\left\{\begin{pmatrix}z_1&z_2\\-\overline{z_2}&\overline{z_1}\end{pmatrix}\;\middle|\;z_1,z_2\in\C\right\},
+\]
+其中 $\C$ 表示复数域。试证明：$\forall A\in\Gamma$，$A$ 的 Jordan 标准形 $J_A$ 仍属于 $\Gamma$；进一步还存在可逆的矩阵 $P\in\Gamma$ 使得 $P^{-1}AP=J_A$。
+\end{problem}
+\begin{problem}{四}{20}
+设
+\[
+ f(x)=\begin{cases}x\sin\dfrac1x,&x\ne0,\\0,&x=0.\end{cases}
+\]
+求最大常数 $\alpha$ 满足
+\[
+ \sup_{x\ne y}\frac{|f(x)-f(y)|}{|x-y|^\alpha}<+\infty.
+\]
+\end{problem}
+\begin{problem}{五}{15}
+设 $a(t),f(t)$ 为实连续函数，$\forall t\in\R$，有 $f(t)>0$，$a(t)\ge1$，且
+\[
+ \int_0^\infty f(t)\dd t=+\infty.
+\]
+已知 $x(t)$ 满足 $x''(t)+a(t)f(x(t))\le0$（$\forall t\in\R$）。求证：$x(t)$ 在 $[0,+\infty)$ 有上界。
+\end{problem}
+\begin{problem}{六（复变函数）}{10}
+设 $a,b$ 是两个不同的复数，求满足方程
+\[
+ (f'(z))^2=(f(z)-a)(f(z)-b)
+\]
+的非常数整函数 $f(z)$。
+\end{problem}
+\begin{problem}{七（实变函数）}{10}
+设 $f(x)$ 是 $\R^1$ 上的 Lipschitz 函数，Lipschitz 常数为 $K$，则对任意的可测集 $E\subset\R^1$，均有 $m(f(E))\le K\cdot m(E)$。
+\end{problem}
+\begin{problem}{八（微分几何）}{10}
+设三维空间的曲面 $S$ 满足
+\begin{enumerate}[label=（\arabic*）]
+\item $P_0=(0,0,-1)\in S$；
+\item 对任意 $P\in S$，$|\overrightarrow{OP}|\le1$，其中 $O$ 是原点。
+\end{enumerate}
+证明：曲面 $S$ 在 $P_0$ 的 Gauss 曲率 $K(P_0)\ge1$。
+\end{problem}
+\begin{problem}{九（数值分析）}{10}
+考虑求解线性方程组 $Ax=b$ 的如下迭代格式：
+\[
+ (\alpha D-C)x^{(k+1)}=((\alpha-1)D+C^{\mathrm T})x^{(k)}+b,
+\]
+其中 $D$ 为实对称正定方阵，$C$ 是满足 $C+C^{\mathrm T}=D-A$ 的实方阵，$\alpha$ 为实数。设 $A$ 是实对称正定方阵，且 $\alpha D-C$ 可逆，$\alpha>\frac12$。证明：上述迭代格式对任何初始向量 $x^{(0)}$ 收敛。
+\end{problem}
+\begin{problem}{十（抽象代数）}{10}
+设 $R$ 为 $[0,1]$ 上的连续函数环，其加法为普通的函数加法，乘法为普通的函数乘法。又设 $I$ 为 $R$ 的一个极大左理想。证明：$\forall f,g\in I$，$f$ 与 $g$ 在 $[0,1]$ 上必有公共的零点。
+\end{problem}
+\begin{problem}{十一（概率论）}{10}
+设在国际市场上对我国某种出口商品每年的需求量 $X$（单位：吨）是随机变量，$X$ 服从 $[100,200]$ 上的均匀分布。每出售这种商品一吨，可以为国家挣得 $3$ 万元；若销售不出而积压在仓库，则每吨需要花费保养费用 $1$ 万元。求：应组织多少吨货源，才能使得国家的平均收益最大？
+\end{problem}
+
+\chapter{第七届全国大学生数学竞赛}
+\section{初赛试题（数学专业类）}
+
+\begin{problem}{一}{15}
+设 $l_1$ 和 $l_2$ 是空间中两异面直线。设在标准直角坐标系下直线 $l_1$ 过坐标为 $a$ 的点，以单位向量 $\vec v$ 为直线方向；直线 $l_2$ 过坐标为 $b$ 的点，以单位向量 $\vec w$ 为直线方向。
+\begin{enumerate}[label=（\arabic*）]
+\item 证明：存在唯一点 $P\in l_1$ 和 $Q\in l_2$，使得两点连线 $PQ$ 同时垂直于 $l_1$ 和 $l_2$。
+\item 求 $P$ 点和 $Q$ 点的坐标（用 $a,b,\vec v,\vec w$ 表示）。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{20}
+$A$ 为 $4$ 阶复方阵，它满足关于迹的关系式 $\operatorname{tr}(A^i)=i$，$i=1,2,3,4$。求 $A$ 的行列式。
+\end{problem}
+\begin{problem}{三}{15}
+设 $A$ 为 $n$ 阶方阵，其 $n$ 个特征值皆为偶数。试证明：关于 $X$ 的矩阵方程
+\[ X+AX-XA^2=O \]
+只有零解。
+\end{problem}
+\begin{problem}{四}{15}
+数列 $\{a_n\}$ 满足关系式 $a_1>0$，$a_{n+1}=a_n+\dfrac{n}{a_n}$（$n\ge1$）。求证：
+\[ \lim_{n\to\infty}n(a_n-n) \]
+存在。
+\end{problem}
+\begin{problem}{五}{15}
+设 $f(x)$ 是 $[0,+\infty)$ 上有界连续函数，$h(x)$ 是 $[0,+\infty)$ 上连续函数，且
+\[\int_0^{+\infty}|h(t)|\dd t=a<1.\]
+构造函数序列：
+\[g_0(x)=f(x),\qquad g_n(x)=f(x)+\int_0^x h(t)g_{n-1}(t)\dd t,\quad n=1,2,\ldots.\]
+求证：$\{g_n(x)\}$ 收敛于一个连续函数，并求极限函数。
+\end{problem}
+\begin{problem}{六}{20}
+设 $f(x)$ 是 $\R$ 上有下界或者有上界的连续函数，且存在正数 $a$ 使得
+\[f(x)+a\int_{x-1}^{x}f(t)\dd t\]
+为常数。求证：$f(x)$ 必为常数。
+\end{problem}
+
+\section{决赛低年级组试题（数学专业类）}
+
+\begin{problem}{一、填空题}{20}
+每小题 $5$ 分，共 $4$ 小题。
+\begin{enumerate}[label=（\arabic*）]
+\item 设 $\Gamma$ 为形如下列形式的 $2016$ 阶矩阵全体：矩阵的每行每列只有一个非零元素，且该非零元素为 $1$，则 $\displaystyle\sum_{A\in\Gamma}|A|=\underline{\hspace{3cm}}$。
+\item 令 $\displaystyle a_n=\int_0^{\pi/4}\tan^n x\dd x$。若 $\displaystyle\sum_{n=1}^{\infty}a_n^p$ 收敛，则 $p$ 的取值范围是\underline{\hspace{2cm}}。
+\item 设 $D:x^2+2y^2\le 2x+4y$，则积分 $\displaystyle I=\iint_D(x+y)\dd x\dd y=\underline{\hspace{2cm}}$。
+\item 若实向量 $X=(a,b,c)$ 的三个分量 $a,b,c$ 满足 $\displaystyle\begin{pmatrix}a&b\\0&c\end{pmatrix}^{2016}=I_2$，则 $X=\underline{\hspace{2cm}}$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{15}
+在空间直角坐标系中，设 $S$ 为椭圆柱面 $x^2+2y^2=1$，$\sigma$ 是空间中的平面，它与 $S$ 的交集为一个圆。求所有这样平面 $\sigma$ 的法向量。
+\end{problem}
+\begin{problem}{三}{15}
+设 $A,B$ 为 $n$ 阶实对称矩阵。证明 $\operatorname{tr}\bigl((AB)^2\bigr)\le\operatorname{tr}(A^2B^2)$。
+\end{problem}
+\begin{problem}{四}{20}
+设单位圆 $\Gamma$ 的外切 $n$ 边形 $A_1A_2\cdots A_n$ 各边与 $\Gamma$ 分别切于 $B_1,B_2,\ldots,B_n$。令 $P_A,P_B$ 分别表示多边形 $A_1A_2\cdots A_n$ 与 $B_1B_2\cdots B_n$ 的周长。求证：
+\[P_A^{\frac13}P_B^{\frac23}>2\pi.\]
+\end{problem}
+\begin{problem}{五}{15}
+设 $a(x),f(x)$ 为 $\R$ 上的连续函数，对任意 $x\in\R$ 有 $a(x)>0$。已知
+\[\int_0^{\infty}a(x)\dd x=+\infty,\qquad \lim_{x\to+\infty}\frac{f(x)}{a(x)}=0,\]
+且
+\[y'(x)+a(x)y(x)=f(x),\quad \forall x\in\R.\]
+求证：$\displaystyle\lim_{x\to+\infty}y(x)=0$。
+\end{problem}
+\begin{problem}{六}{15}
+设 $f(x)$ 是定义在 $\R$ 上的连续函数，且满足方程
+\[xf(x)=2\int_{x/2}^{x}f(t)\dd t+\frac{x^2}{4}.\]
+求 $f(x)$。
+\end{problem}
+
+\section{决赛高年级组试题（数学专业类）}
+
+\begin{problem}{一、填空题}{20}
+每小题 $5$ 分，共 $4$ 小题。
+\begin{enumerate}[label=（\arabic*）]
+\item 设 $\Gamma$ 为形如下列形式的 $2016$ 阶矩阵全体：矩阵的每行每列只有一个非零元素，且该非零元素为 $1$，则 $\displaystyle\sum_{A\in\Gamma}|A|=\underline{\hspace{3cm}}$。
+\item 令 $\displaystyle a_n=\int_0^{\pi/4}\tan^n x\dd x$。若 $\displaystyle\sum_{n=1}^{\infty}a_n^p$ 收敛，则 $p$ 的取值范围是\underline{\hspace{2cm}}。
+\item 设 $D:x^2+2y^2\le 2x+4y$，则积分 $\displaystyle I=\iint_D(x+y)\dd x\dd y=\underline{\hspace{2cm}}$。
+\item 若实向量 $X=(a,b,c)$ 的三个分量 $a,b,c$ 满足 $\displaystyle\begin{pmatrix}a&b\\0&c\end{pmatrix}^{2016}=I_2$，则 $X=\underline{\hspace{2cm}}$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{15}
+在空间直角坐标系中，设 $S$ 为椭圆柱面 $x^2+2y^2=1$，$\sigma$ 是空间中的平面，它与 $S$ 的交集为一个圆。求所有这样平面 $\sigma$ 的法向量。
+\end{problem}
+\begin{problem}{三}{15}
+设 $A,B$ 为 $n$ 阶实对称矩阵。证明 $\operatorname{tr}\bigl((AB)^2\bigr)\le\operatorname{tr}(A^2B^2)$。
+\end{problem}
+\begin{problem}{四}{20}
+设单位圆 $\Gamma$ 的外切 $n$ 边形 $A_1A_2\cdots A_n$ 各边与 $\Gamma$ 分别切于 $B_1,B_2,\ldots,B_n$。令 $P_A,P_B$ 分别表示多边形 $A_1A_2\cdots A_n$ 与 $B_1B_2\cdots B_n$ 的周长。求证：
+\[P_A^{\frac13}P_B^{\frac23}>2\pi.\]
+\end{problem}
+\begin{problem}{五（抽象代数）}{10}
+设 $u_1,v_1,u_2,v_2$ 为群 $G$ 中的元素，满足
+\[u_1v_1=v_1u_1=u_2v_2=v_2u_2.\]
+若 $u_1,u_2$ 的阶均为 $8$，$v_1,v_2$ 的阶均为 $13$，证明：$u_1u_2$ 的阶为 $4$ 及 $v_1v_2$ 的阶为 $13$。
+\end{problem}
+\begin{problem}{六（实变函数）}{10}
+设 $E\subset\R^1$，$E$ 是 $L$-可测的，若 $m(E)>a>0$，则存在无内点的有界闭集 $F\subset E$，使得 $m(F)=a$。
+\end{problem}
+\begin{problem}{七（微分几何）}{10}
+设 $\gamma(s)$（$s\in[0,l]$）是空间中一条光滑闭曲线，以弧长为参数，且曲率 $k>0$。设 $\beta:[0,l]\to S^2$ 为单位球面上由 $\gamma(s)$ 的单位主法向量构成的一条简单闭曲线 $B$。证明：$B$ 将球面分成面积相等的两个部分。
+\end{problem}
+\begin{problem}{八（数值分析）}{10}
+实系数多项式 $p(x)$ 的模 $1$ 范数定义为
+\[\|p\|_1:=\int_0^1|p(x)|\dd x.\]
+\begin{enumerate}[label=（\arabic*）]
+\item 求二次实系数多项式 $p(x)$，使得 $p(x)\le x^3$ 对任意 $x\in[0,1]$ 成立，且 $\|x^3-p(x)\|_1$ 达到最小。
+\item 求三次实系数多项式 $p(x)$，使得 $p(x)\le x^4$ 对任意 $x\in[0,1]$ 成立，且 $\|x^4-p(x)\|_1$ 达到最小。
+\end{enumerate}
+\end{problem}
+\begin{problem}{九（复变函数）}{10}
+设 $D=\{z\in\C:|z|<1\}$ 是单位圆盘，$f(z)$ 在 $D$ 内解析，$f(0)=0$，且在 $D$ 内有 $\operatorname{Re}f(z)\le1$。求证：在 $D$ 内有
+\[\operatorname{Re}f(z)\le\frac{2|z|}{1+|z|}.\]
+\end{problem}
+\begin{problem}{十（概率论）}{10}
+甲袋中有 $N-1$（$N>1$）个白球和 $1$ 个黑球，乙袋中有 $N$ 个白球，每次从甲乙两袋中分别取出一个球并交换放入另一袋中，这样经过了 $n$ 次，求黑球出现在甲袋中的概率 $p_n$，并计算 $\displaystyle\lim_{n\to\infty}p_n$。
+\end{problem}
+
+\chapter{第八届全国大学生数学竞赛}
+\section{初赛试题（数学专业类）}
+
+\begin{problem}{一}{15}
+设 $S$ 是空间中的一个椭球面。又设方向为常向量 $V$ 的一束平行光照射 $S$，其中部分光线与 $S$ 相切，它们的切点在 $S$ 上形成一条曲线 $\Gamma$。证明：$\Gamma$ 落在一张过椭球中心的平面上。
+\end{problem}
+\begin{problem}{二}{15}
+设 $n$ 为奇数，$A,B$ 为两个 $n$ 阶实方阵，且 $BA=O$。记 $A+J_A$ 的特征值集合为 $S_1$，$B+J_B$ 的特征值集合为 $S_2$，其中 $J_A,J_B$ 分别表示 $A,B$ 的 Jordan 标准形。求证：$0\in S_1\cup S_2$。
+\end{problem}
+\begin{problem}{三}{20}
+设 $A_1,A_2,\ldots,A_{2017}$ 为 $2016$ 阶实方阵。证明：关于 $x_1,x_2,\ldots,x_{2017}$ 的方程
+\[\det(x_1A_1+x_2A_2+\cdots+x_{2017}A_{2017})=0\]
+至少有一组非零实数解，其中 $\det$ 表示行列式。
+\end{problem}
+\begin{problem}{四}{20}
+设 $f_0(x),f_1(x)$ 是 $[0,1]$ 上正连续函数，满足
+\[\int_0^1 f_0(x)\dd x\le\int_0^1 f_1(x)\dd x.\]
+设
+\[f_{n+1}(x)=\frac{2f_n^2(x)}{f_n(x)+f_{n-1}(x)}\quad(n=1,2,\ldots).\]
+设
+\[a_n=\int_0^1f_n(x)\dd x\quad(n=1,2,\ldots),\]
+求证：数列 $\{a_n\}$ 单调递增且收敛。
+\end{problem}
+\begin{problem}{五}{15}
+设 $\alpha>1$。求证：不存在 $[0,+\infty)$ 上可导的正函数 $f(x)$ 满足
+\[f'(x)\ge f^{\alpha}(x),\qquad x\in[0,+\infty).\]
+\end{problem}
+\begin{problem}{六}{15}
+设 $f(x),g(x)$ 是 $[0,1]$ 区间上的单调递增函数，满足
+\[0\le f(x),g(x)\le1,\qquad \int_0^1f(x)\dd x=\int_0^1g(x)\dd x.\]
+求证：
+\[\int_0^1|f(x)-g(x)|\dd x\le\frac12.\]
+\end{problem}
+
+\section{决赛低年级组试题（数学专业类）}
+
+\begin{problem}{一、填空题}{20}
+每小题 $5$ 分，共 $4$ 小题。
+\begin{enumerate}[label=（\arabic*）]
+\item 设 $x^4+3x^2+2x+1=0$ 的 $4$ 个根为 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$，则
+\[\begin{vmatrix}
+\alpha_1&\alpha_2&\alpha_3&\alpha_4\\
+\alpha_2&\alpha_3&\alpha_4&\alpha_1\\
+\alpha_3&\alpha_4&\alpha_1&\alpha_2\\
+\alpha_4&\alpha_1&\alpha_2&\alpha_3
+\end{vmatrix}=\underline{\hspace{2cm}}.\]
+\item 设 $a$ 为实数，关于 $x$ 的方程 $3x^4-8x^3-30x^2+72x+a=0$ 有虚根的充分必要条件是 $a$ 满足\underline{\hspace{2cm}}。
+\item 记曲面积分
+\[I=\iint_S\frac{ax\dd y\dd z+(z+a)^2\dd x\dd y}{\sqrt{x^2+y^2+z^2}}\quad(a>0\text{ 为常数}),\]
+其中 $S:z=-\sqrt{a^2-x^2-y^2}$，取上侧，则 $I=\underline{\hspace{2cm}}$。
+\item 记特征值为 $1,2$ 的 $2$ 阶实对称矩阵的全体为 $\Gamma$。$\forall A\in\Gamma$，$a_{21}$ 表示 $A$ 的 $(2,1)$ 位置元素，则集合 $\displaystyle\bigcup_{A\in\Gamma}\{a_{21}\}$ 里的最小元等于\underline{\hspace{2cm}}。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{15}
+在空间直角坐标系中设旋转抛物面 $\Gamma$ 的方程为
+\[z=\frac12(x^2+y^2).\]
+设 $P$ 为空间中的平面，它交抛物面 $\Gamma$ 于交线 $C$。问：$C$ 是何种类型的曲线？证明你的结论。
+\end{problem}
+\begin{problem}{三}{15}
+设 $n$ 阶方阵 $A,B$ 满足 $\operatorname{rank}(ABA)=\operatorname{rank}(B)$。证明：$AB$ 与 $BA$ 相似。
+\end{problem}
+\begin{problem}{四}{20}
+对 $\R$ 上无穷次可微的（复值）函数 $\varphi(x)$，称 $\varphi\in\mathcal{S}$，如果 $\forall m,k\ge0$，
+\[\sup_{x\in\R}|x^m\varphi^{(k)}(x)|<+\infty\]
+成立。若 $f\in\mathcal{S}$，可定义
+\[\widehat f(x)=\int_{\R}f(y)e^{-2\pi ixy}\dd y\quad(\forall x\in\R).\]
+证明：$\widehat f\in\mathcal{S}$，且
+\[f(x)=\int_{\R}\widehat f(y)e^{2\pi ixy}\dd y\quad(\forall x\in\R).\]
+\end{problem}
+\begin{problem}{五}{15}
+设 $n>1$ 为正整数，令
+\[S_n=\left(\frac1n\right)^n+\left(\frac2n\right)^n+\cdots+\left(\frac{n-1}{n}\right)^n.\]
+\begin{enumerate}[label=（\arabic*）]
+\item 证明：数列 $\{S_n\}$ 单调增加且有界，从而极限 $\displaystyle\lim_{n\to\infty}S_n$ 存在。
+\item 求极限 $\displaystyle\lim_{n\to\infty}S_n$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{六}{15}
+求证：常微分方程
+\[\frac{\dd y}{\dd x}=-y^3+\sin x,\qquad x\in[0,2\pi]\]
+有唯一的满足 $y(0)=y(2\pi)$ 的解。
+\end{problem}
+
+\section{决赛高年级组试题（数学专业类）}
+
+\begin{problem}{一、填空题}{20}
+每小题 $5$ 分，共 $4$ 小题。
+\begin{enumerate}[label=（\arabic*）]
+\item 设 $x^4+3x^2+2x+1=0$ 的 $4$ 个根为 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$，则
+\[\begin{vmatrix}
+\alpha_1&\alpha_2&\alpha_3&\alpha_4\\
+\alpha_2&\alpha_3&\alpha_4&\alpha_1\\
+\alpha_3&\alpha_4&\alpha_1&\alpha_2\\
+\alpha_4&\alpha_1&\alpha_2&\alpha_3
+\end{vmatrix}=\underline{\hspace{2cm}}.\]
+\item 设 $a$ 为实数，关于 $x$ 的方程 $3x^4-8x^3-30x^2+72x+a=0$ 有虚根的充分必要条件是 $a$ 满足\underline{\hspace{2cm}}。
+\item 记曲面积分
+\[I=\iint_S\frac{ax\dd y\dd z+(z+a)^2\dd x\dd y}{\sqrt{x^2+y^2+z^2}}\quad(a>0\text{ 为常数}),\]
+其中 $S:z=-\sqrt{a^2-x^2-y^2}$，取上侧，则 $I=\underline{\hspace{2cm}}$。
+\item 记特征值为 $1,2$ 的 $2$ 阶实对称矩阵的全体为 $\Gamma$。$\forall A\in\Gamma$，$a_{21}$ 表示 $A$ 的 $(2,1)$ 位置元素，则集合 $\displaystyle\bigcup_{A\in\Gamma}\{a_{21}\}$ 里的最小元等于\underline{\hspace{2cm}}。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{15}
+在空间直角坐标系中设旋转抛物面 $\Gamma$ 的方程为
+\[z=\frac12(x^2+y^2).\]
+设 $P$ 为空间中的平面，它交抛物面 $\Gamma$ 于交线 $C$。问：$C$ 是何种类型的曲线？证明你的结论。
+\end{problem}
+\begin{problem}{三}{15}
+设 $n$ 阶方阵 $A,B$ 满足 $\operatorname{rank}(ABA)=\operatorname{rank}(B)$。证明：$AB$ 与 $BA$ 相似。
+\end{problem}
+\begin{problem}{四}{20}
+对 $\R$ 上无穷次可微的（复值）函数 $\varphi(x)$，称 $\varphi\in\mathcal{S}$，如果 $\forall m,k\ge0$，
+\[\sup_{x\in\R}|x^m\varphi^{(k)}(x)|<+\infty\]
+成立。若 $f\in\mathcal{S}$，可定义
+\[\widehat f(x)=\int_{\R}f(y)e^{-2\pi ixy}\dd y\quad(\forall x\in\R).\]
+证明：$\widehat f\in\mathcal{S}$，且
+\[f(x)=\int_{\R}\widehat f(y)e^{2\pi ixy}\dd y\quad(\forall x\in\R).\]
+\end{problem}
+\begin{problem}{五（抽象代数）}{10}
+设 $(F,+,\cdot)$ 是特征为 $p$（$p\ne0$）的域，$1$ 和 $0$ 分别为 $F$ 的单位元和零元。若 $\varphi$ 为其加群 $(F,+)$ 到其乘法半群 $(F,\cdot)$ 的同态，即 $\forall x,y\in F$ 有 $\varphi(x+y)=\varphi(x)\varphi(y)$。证明：$\varphi$ 要么将 $F$ 的所有元映照为 $0$，要么将 $F$ 的所有元映照为 $1$。
+\end{problem}
+\begin{problem}{六（实变函数）}{10}
+\begin{enumerate}[label=（\arabic*）]
+\item 设 $E$ 是三分 Cantor 集，证明 $\chi_E(x)$ 不是 $[0,1]$ 上的有界变差函数。
+\item 设 $E\subset[0,1]$，证明 $\chi_E(x)$ 在 $[0,1]$ 上有界变差的充要条件是 $E$ 的边界点集是有限集。
+\end{enumerate}
+\end{problem}
+\begin{problem}{七（微分几何）}{10}
+设 $S$ 为三维欧氏空间中的一张连通光滑的正则曲面，过 $S$ 上每一点都存在不同的三条直线落在曲面 $S$ 上。证明：$S$ 是平面的一部分。
+\end{problem}
+\begin{problem}{八（数值分析）}{10}
+考虑求解一阶常微分方程的初值问题
+\[\begin{cases}y'=f(x,y),\\y(x_0)=y_0\end{cases}\]
+的 Runge--Kutta 法。
+\begin{enumerate}[label=（\arabic*）]
+\item 确定下列三级三阶 Runge--Kutta 法中的所有待定参数
+\[y_{n+1}=y_n+h(c_1K_1+c_2K_2+c_3K_3),\]
+其中
+\[\begin{aligned}
+K_1&=f(x_n,y_n),\\
+K_2&=f(x_n+ah,y_n+b_{21}hK_1),\\
+K_3&=f(x_n+a_3h,y_n+b_{31}hK_1+b_{32}hK_2).
+\end{aligned}\]
+\item 讨论上述 Runge--Kutta 法格式的稳定性。
+\end{enumerate}
+\end{problem}
+\begin{problem}{九（复变函数）}{10}
+设函数 $f(z)$ 在 $\C$ 上有定义，在单位圆 $|z|<1$ 内解析，并且 $|f(z)|\le M$，$M$ 为正常数。证明：
+\[|f'(0)|\le M-\frac{|f(0)|^2}{M}.\]
+\end{problem}
+\begin{problem}{十（概率论）}{10}
+设 $\{X_n\}$ 是独立同分布的随机变量序列，且
+\[P(X_n=0)=P(X_n=a)=\frac12,\]
+其中常数 $a>0$。记 $Y_n=\displaystyle\sum_{k=1}^n\frac{X_k}{2^k}$，求 $Y_n$ 的特征函数，并证明其分布收敛于区间 $[0,a]$ 上的均匀分布。
+\end{problem}
+
+\chapter{第九届全国大学生数学竞赛}
+\section{初赛试题（数学专业类）}
+
+\begin{problem}{一}{15}
+在空间直角坐标系中，设单叶双曲面 $\Gamma$ 的方程为 $x^2+y^2-z^2=1$。又设 $P$ 为空间中的平面，它交 $\Gamma$ 于一抛物线 $C$。求该平面 $P$ 的法线与 $z$ 轴的夹角。
+\end{problem}
+\begin{problem}{二}{15}
+设 $\{a_n\}$ 是递增数列，$a_1>1$。求证：级数
+\[\sum_{n=1}^{\infty}\frac{a_{n+1}-a_n}{a_n\ln a_{n+1}}\]
+收敛的充分必要条件是 $\{a_n\}$ 有界。又问级数通项分母中的 $a_n$ 是否可以换成 $a_{n+1}$？
+\end{problem}
+\begin{problem}{三}{15}
+设 $\Gamma=\{W_1,W_2,\ldots,W_r\}$ 为 $r$ 个互不相同的可逆的 $n$ 阶复方阵构成的集合。若该集合关于矩阵乘法封闭（即 $\forall M,N\in\Gamma$，有 $MN\in\Gamma$），证明：
+\[\sum_{i=1}^{r}W_i=O\quad\text{当且仅当}\quad\sum_{i=1}^{r}\operatorname{tr}(W_i)=0,\]
+其中 $\operatorname{tr}(W_i)$ 表示 $W_i$ 的迹。
+\end{problem}
+\begin{problem}{四}{20}
+给定非零实数 $a$ 及实 $n$ 阶反对称矩阵 $A$（即 $A$ 满足 $A^{\mathsf T}=-A$）。记矩阵有序对集合 $T$ 为
+\[T=\bigl\{(X,Y)\mid X\in\R^{n\times n},\ Y\in\R^{n\times n},\ XY=aI+A\bigr\},\]
+其中 $I$ 为 $n$ 阶单位阵，$\R^{n\times n}$ 为所有实 $n$ 阶方阵构成的集合。证明：任取 $T$ 中的两元 $(X,Y)$ 和 $(M,N)$，必有
+\[XN+Y^{\mathsf T}M^{\mathsf T}\ne O.\]
+\end{problem}
+\begin{problem}{五}{15}
+设 $f(x)=\arctan x$，$A$ 为常数。若
+\[B=\lim_{n\to\infty}\left(\sum_{k=1}^{n}f\left(\frac{k}{n}\right)-An\right)\]
+存在，求 $A,B$。
+\end{problem}
+\begin{problem}{六}{20}
+设 $f(x)=1-x^2+x^3$（$x\in[0,1]$），计算以下极限并说明理由：
+\[\lim_{n\to\infty}\frac{\displaystyle\int_0^1\bigl(f(x)\bigr)^n\ln(x+2)\,\mathrm dx}{\displaystyle\int_0^1\bigl(f(x)\bigr)^n\,\mathrm dx}.\]
+\end{problem}
+
+\section{决赛低年级组试题（数学专业类）}
+
+\begin{problem}{一、填空题}{20}
+每小题 $5$ 分，共 $4$ 小题。
+\begin{enumerate}[label=（\arabic*）]
+\item 设实方阵
+\[H_1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad H_{n+1}=\begin{pmatrix}H_n&I\\I&H_n\end{pmatrix}\quad(n\ge1),\]
+其中 $I$ 是与 $H_n$ 同阶的单位方阵，则 $\operatorname{rank}(H_4)=\underline{\hspace{2cm}}$。
+\item $\displaystyle\lim_{x\to0}\frac{\ln(1+\tan x)-\ln(1+\sin x)}{x^3}=\underline{\hspace{2cm}}$。
+\item 设 $\Gamma$ 为空间曲线
+\[\begin{cases}x=\pi\sin(t/2),\\y=t-\sin t,\\z=\sin2t,\end{cases}\]
+从 $t=0$ 到 $t=\pi$ 的一段，则第二型曲线积分
+\[\int_{\Gamma}e^{\sin x}(\cos x\cos y\,\mathrm dx-\sin y\,\mathrm dy)+\cos z\,\mathrm dz=\underline{\hspace{2cm}}.\]
+\item 设二次型 $f(x_1,x_2,\ldots,x_n)=(x_1,x_2,\ldots,x_n)A(x_1,x_2,\ldots,x_n)^{\mathsf T}$ 的矩阵 $A$ 为
+\[A=\begin{pmatrix}1&a&a&\cdots&a\\a&1&a&\cdots&a\\\vdots&\ddots&\ddots&\ddots&\vdots\\a&\cdots&a&1&a\\a&a&\cdots&a&1\end{pmatrix},\]
+其中 $n>1$，$a\in\R$，则 $f$ 在正交变换下的标准形为 $\underline{\hspace{2cm}}$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{15}
+在空间直角坐标系下，设有椭球面
+\[S:\ \frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1,\qquad a,b,c>0,\]
+及 $S$ 外部一点 $A(x_0,y_0,z_0)$。过 $A$ 点且与 $S$ 相切的所有直线构成锥面 $\Sigma$。证明：存在平面 $\Pi$，使得交线 $S\cap\Sigma=S\cap\Pi$；同时求出平面 $\Pi$ 的方程。
+\end{problem}
+\begin{problem}{三}{15}
+设 $A,B,C$ 均为 $n$ 阶复方阵，且满足
+\[AB-BA=C,\qquad AC=CA,\qquad BC=CB.\]
+\begin{enumerate}[label=（\arabic*）]
+\item 证明：$C$ 是幂零方阵；
+\item 证明：$A,B,C$ 同时相似于上三角阵；
+\item 若 $C\ne O$，求 $n$ 的最小值（即求 $\min\{n\in\N\mid\exists A,B,C\in\C^{n\times n}$ 使得 $AB-BA=C,\ AC=CA,\ BC=CB,\ C\ne O\}$）。
+\end{enumerate}
+\end{problem}
+\begin{problem}{四}{20}
+设 $f(x)$ 在 $[0,1]$ 上有二阶连续导函数，且 $f(0)f(1)\ge0$。求证：
+\[\int_0^1|f'(x)|\,\mathrm dx\le2\int_0^1|f(x)|\,\mathrm dx+\int_0^1|f''(x)|\,\mathrm dx.\]
+\end{problem}
+
+\begin{problem}{五}{15}
+设 $\alpha\in(1,2)$，$(1-x)^\alpha$ 的 Maclaurin 级数为 $\sum_{k=0}^{\infty}a_kx^k$，$n\times n$ 实常数矩阵 $A$ 为幂零矩阵，$I$ 为单位阵。定义矩阵值函数 $G(x)$ 为
+\[G(x)\equiv(g_{ij}(x)):=\sum_{k=0}^{\infty}a_k(xI+A)^k,\qquad0\le x<1.\]
+试证对于 $1\le i,j\le n$，积分 $\displaystyle\int_0^1g_{ij}(x)\,\mathrm dx$ 均存在的充分必要条件是 $A^3=O$。
+\end{problem}
+\begin{problem}{六}{15}
+有界连续函数 $g(t):\R\to\R$ 满足 $1<g(t)<2$，$\forall t\in\R$。$x(t)$（$t\in\R$）是方程 $\ddot x(t)=g(t)x$ 的单调正解。求证：存在常数 $C_2>C_1>0$ 满足
+\[C_1x(t)<|\dot x(t)|<C_2x(t),\qquad\forall t\in\R.\]
+\end{problem}
+
+\section{决赛高年级组试题（数学专业类）}
+
+\begin{problem}{一、填空题}{20}
+每小题 $5$ 分，共 $4$ 小题。
+\begin{enumerate}[label=（\arabic*）]
+\item 设实方阵
+\[H_1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad H_{n+1}=\begin{pmatrix}H_n&I\\I&H_n\end{pmatrix}\quad(n\ge1),\]
+其中 $I$ 是与 $H_n$ 同阶的单位方阵，则 $\operatorname{rank}(H_4)=\underline{\hspace{2cm}}$。
+\item $\displaystyle\lim_{x\to0}\frac{\ln(1+\tan x)-\ln(1+\sin x)}{x^3}=\underline{\hspace{2cm}}$。
+\item 设 $\Gamma$ 为空间曲线
+\[\begin{cases}x=\pi\sin(t/2),\\y=t-\sin t,\\z=\sin2t,\end{cases}\]
+从 $t=0$ 到 $t=\pi$ 的一段，则第二型曲线积分
+\[\int_{\Gamma}e^{\sin x}(\cos x\cos y\,\mathrm dx-\sin y\,\mathrm dy)+\cos z\,\mathrm dz=\underline{\hspace{2cm}}.\]
+\item 设二次型 $f(x_1,x_2,\ldots,x_n)=(x_1,x_2,\ldots,x_n)A(x_1,x_2,\ldots,x_n)^{\mathsf T}$ 的矩阵 $A$ 为
+\[A=\begin{pmatrix}1&a&a&\cdots&a\\a&1&a&\cdots&a\\\vdots&\ddots&\ddots&\ddots&\vdots\\a&\cdots&a&1&a\\a&a&\cdots&a&1\end{pmatrix},\]
+其中 $n>1$，$a\in\R$，则 $f$ 在正交变换下的标准形为 $\underline{\hspace{2cm}}$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{15}
+在空间直角坐标系下，设有椭球面
+\[S:\ \frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1,\qquad a,b,c>0,\]
+及 $S$ 外部一点 $A(x_0,y_0,z_0)$。过 $A$ 点且与 $S$ 相切的所有直线构成锥面 $\Sigma$。证明：存在平面 $\Pi$，使得交线 $S\cap\Sigma=S\cap\Pi$；同时求出平面 $\Pi$ 的方程。
+\end{problem}
+\begin{problem}{三}{15}
+设 $A,B,C$ 均为 $n$ 阶复方阵，且满足
+\[AB-BA=C,\qquad AC=CA,\qquad BC=CB.\]
+\begin{enumerate}[label=（\arabic*）]
+\item 证明：$C$ 是幂零方阵；
+\item 证明：$A,B,C$ 同时相似于上三角阵；
+\item 若 $C\ne O$，求 $n$ 的最小值（即求 $\min\{n\in\N\mid\exists A,B,C\in\C^{n\times n}$ 使得 $AB-BA=C,\ AC=CA,\ BC=CB,\ C\ne O\}$）。
+\end{enumerate}
+\end{problem}
+\begin{problem}{四}{20}
+设 $f(x)$ 在 $[0,1]$ 上有二阶连续导函数，且 $f(0)f(1)\ge0$。求证：
+\[\int_0^1|f'(x)|\,\mathrm dx\le2\int_0^1|f(x)|\,\mathrm dx+\int_0^1|f''(x)|\,\mathrm dx.\]
+\end{problem}
+
+\begin{problem}{五（抽象代数）}{10}
+设 $G$ 为群，且满足 $\forall x,y\in G$，$(xy)^2=(yx)^2$。证明：$\forall x,y\in G$，元素 $xyx^{-1}y^{-1}$ 的阶不超过 $2$。
+\end{problem}
+\begin{problem}{六（实变函数）}{10}
+设 $E\subset\R^n$ 为可测集，满足 $m(E)<\infty$。又设 $f,f_k\in L^2(E)$，在 $E$ 上几乎处处有 $f_k\to f$，且
+\[\varlimsup_{k\to\infty}\int_E|f_k(t)|^2\,\mathrm dt\le\int_E|f(t)|^2\,\mathrm dt<\infty.\]
+求证：
+\[\lim_{k\to\infty}\int_E|f_k(t)-f(t)|^2\,\mathrm dt=0.\]
+\end{problem}
+\begin{problem}{七（微分几何）}{10}
+已知椭圆柱面 $S$：
+\[r(u,v)=(a\cos u,b\sin u,v),\qquad-\pi\le u\le\pi,\quad-\infty<v<+\infty.\]
+\begin{enumerate}[label=（\arabic*）]
+\item 求 $S$ 上任意测地线的方程。
+\item 设 $a=b$。取 $P=(a,0,0)$，$Q=(a\cos u_0,a\sin u_0,v_0)$（$-\pi<u_0<\pi$，$-\infty<v_0<+\infty$）。写出 $S$ 上连接 $P,Q$ 两点的最短曲线的方程。
+\end{enumerate}
+\end{problem}
+\begin{problem}{八（数值分析）}{10}
+推导求解线性方程组的共轭梯度法的计算格式，并证明该格式经有限步迭代后收敛。
+\end{problem}
+\begin{problem}{九（复变函数）}{10}
+设函数 $f(z)$ 在 $\C$ 上有定义，在单位圆 $|z|<1$ 内解析，在 $|z|\le1$ 上连续。若在 $|z|=1$ 上 $|f(z)|=1$，证明 $f(z)$ 为有理函数。
+\end{problem}
+\begin{problem}{十（概率论）}{10}
+设 $X_1,X_2,\ldots,X_n$ 是独立同分布的随机变量，其有共同的分布函数 $F(x)$ 和密度函数 $f(x)$。现对随机变量 $X_1,X_2,\ldots,X_n$ 按大小顺序重新排列为 $X_{n1}\le X_{n2}\le\cdots\le X_{nn}$。
+\begin{enumerate}[label=（\arabic*）]
+\item 求随机变量 $(X_{n1},X_{nn})$ 的联合概率密度函数 $f_{1n}(x,y)$。
+\item 如果 $X_i$（$i=1,2,\ldots,n$）服从区间 $[0,1]$ 上的均匀分布，求随机变量 $U=X_{nn}+X_{n1}$ 的密度函数 $f_U(u)$。
+\end{enumerate}
+\end{problem}
+
+\chapter{第十届全国大学生数学竞赛}
+\section{初赛试题（数学专业类）}
+
+\begin{problem}{一}{15}
+在空间直角坐标系中，设马鞍面 $S$ 的方程为 $x^2-y^2=2z$。又设 $\sigma$ 为平面 $z=\alpha x+\beta y+\gamma$，其中 $\alpha,\beta,\gamma$ 为给定常数。求马鞍面 $S$ 上点 $P$ 的坐标，使得过 $P$ 且落在马鞍面 $S$ 上的直线均平行于平面 $\sigma$。
+\end{problem}
+\begin{problem}{二}{15}
+$A=(a_{ij})_{n\times n}$ 为 $n$ 阶实方阵，满足
+\begin{enumerate}[label=（\arabic*）]
+\item $a_{11}=a_{22}=\cdots=a_{nn}=a>0$；
+\item 对每个 $i$（$i=1,2,\ldots,n$），有 $\displaystyle\sum_{j=1}^n|a_{ij}|+\sum_{j=1}^n|a_{ji}|<4a$。
+\end{enumerate}
+求 $f(x_1,\ldots,x_n)=(x_1,\ldots,x_n)A(x_1,\ldots,x_n)^{\mathsf T}$ 的规范形。
+\end{problem}
+\begin{problem}{三}{20}
+元素皆为整数的矩阵称为整矩阵。设 $n$ 阶方阵 $A,B$ 皆为整矩阵。
+\begin{enumerate}[label=（\arabic*）]
+\item 证明以下两条等价：（i）$A$ 可逆且 $A^{-1}$ 仍为整矩阵；（ii）$A$ 的行列式的绝对值为 $1$。
+\item 若又知 $A,A-2B,A-4B,\ldots,A-2nB,A-2(n+1)B,\ldots,A-2(n+n)B$ 皆可逆，且它们的逆矩阵皆为整矩阵。证明：$A+B$ 可逆。
+\end{enumerate}
+\end{problem}
+\begin{problem}{四}{15}
+设 $f(x)$ 在 $[0,1]$ 上连续可微，在 $x=0$ 处有任意阶导数，$f^{(n)}(0)=0$（$\forall n\ge0$），且存在常数 $C>0$ 使得
+\[|xf'(x)|\le C|f(x)|,\qquad\forall x\in[0,1].\]
+证明：
+\begin{enumerate}[label=（\arabic*）]
+\item $\displaystyle\lim_{x\to0^+}\frac{f(x)}{x^n}=0$（$\forall n\ge0$）；
+\item 在 $[0,1]$ 上 $f(x)\equiv0$ 成立。
+\end{enumerate}
+\end{problem}
+\begin{problem}{五}{15}
+设 $\{a_n\},\{b_n\}$ 是两个数列，$a_n>0$（$n\ge0$），$\sum_{n=1}^{\infty}b_n$ 绝对收敛，且
+\[\frac{a_n}{a_{n+1}}\le1+\frac1n+\frac1{n\ln n}+b_n,\qquad n\ge2.\]
+求证：
+\begin{enumerate}[label=（\arabic*）]
+\item $\displaystyle\frac{a_n}{a_{n+1}}<\frac{n+1}{n}\cdot\frac{\ln(n+1)}{\ln n}+b_n$（$n\ge2$）；
+\item $\displaystyle\sum_{n=1}^{\infty}a_n$ 发散。
+\end{enumerate}
+\end{problem}
+\begin{problem}{六}{20}
+设 $f:\R\to(0,+\infty)$ 是一可微函数，且对所有 $x,y\in\R$，有
+\[|f'(x)-f'(y)|\le|x-y|^{\alpha},\]
+其中 $\alpha\in(0,1]$ 是常数。求证：对所有 $x\in\R$，有
+\[|f'(x)|^{\frac{\alpha+1}{\alpha}}\le\frac{\alpha+1}{\alpha}f(x).\]
+\end{problem}
+
+\section{决赛低年级组试题（数学专业类）}
+
+\begin{problem}{一、填空题}{20}
+每小题 $5$ 分，共 $4$ 小题。
+\begin{enumerate}[label=（\arabic*）]
+\item 设 $A$ 为实对称方阵，$(1,0,1)$ 和 $(1,2,0)$ 构成其行向量的一个极大无关组。\par 则有 $A=\underline{\hspace{2cm}}$。
+\item 设 $y(x)\in C^1[0,1)$ 满足 $y(x)\in[0,\pi]$ 及
+\[x=\begin{cases}\dfrac{\sin y(x)}{y(x)},&y\in(0,\pi],\\[3pt]1,&y=0,\end{cases}\]
+则 $y'(0)=\underline{\hspace{2cm}}$。
+\item 设 $\displaystyle f(x)=\int_x^{+\infty}e^{-t^2}\,\mathrm dt$，则 $\displaystyle\int_0^{+\infty}xf(x)\,\mathrm dx=\underline{\hspace{2cm}}$。
+\item 设 $U$ 为 $8$ 阶实正交方阵，$U$ 中元素皆为 $\dfrac1{2\sqrt2}$ 的 $3\times3$ 子矩阵的个数记为 $t$，则 $t$ 最多为 $\underline{\hspace{2cm}}$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{15}
+给定空间直角坐标系中的两条直线：$l_1$ 为 $z$ 轴，$l_2$ 过 $(-1,0,0)$ 及 $(0,1,1)$ 两点。动直线 $l$ 分别与 $l_1,l_2$ 共面，且与平面 $z=0$ 平行。
+\begin{enumerate}[label=（\arabic*）]
+\item 求动直线 $l$ 全体构成的曲面 $S$ 的方程。
+\item 确定 $S$ 是什么曲面。
+\end{enumerate}
+\end{problem}
+\begin{problem}{三}{15}
+证明：任意 $n$ 阶实方阵 $A$ 可以分解成 $A=A_0+A_1+A_2$，其中 $A_0=aI_n$，$a$ 是实数，$A_1$ 与 $A_2$ 都是幂零方阵。
+\end{problem}
+\begin{problem}{四}{20}
+设 $\alpha>0$，$f(x)\in C^1[0,1]$，且对任何非负整数 $n$，$f^{(n)}(0)$ 均存在且为零。进一步存在常数 $C>0$ 使得
+\[|x^{\alpha}f'(x)|\le C|f(x)|\qquad(\forall x\in[0,1]).\]
+\begin{enumerate}[label=（\arabic*）]
+\item 证明：若 $\alpha=1$，则在 $[0,1]$ 上 $f(x)\equiv0$。
+\item 若 $\alpha>1$，举例说明在 $[0,1]$ 上 $f(x)\equiv0$ 可以不成立。
+\end{enumerate}
+\end{problem}
+
+\begin{problem}{五}{15}
+设 $c\in(0,1)$，$x_1\in(0,1)$ 且 $x_1\ne c(1-x_1^2)$，$x_{n+1}=c(1-x_n^2)$（$n\ge1$）。证明：$\{x_n\}$ 收敛当且仅当 $c\in\bigl(0,\frac{\sqrt3}{2}\bigr]$。
+\end{problem}
+\begin{problem}{六}{15}
+已知 $a(x),b(x),c(x)\in C(\R)$，方程
+\[\frac{\mathrm dy}{\mathrm dx}=a(x)y^2+b(x)y+c(x)\]
+只有有限个 $2\pi$ 周期解。求它的 $2\pi$ 周期解个数的最大值。
+\end{problem}
+
+\section{决赛高年级组试题（数学专业类）}
+
+\begin{problem}{一、填空题}{20}
+每小题 $5$ 分，共 $4$ 小题。
+\begin{enumerate}[label=（\arabic*）]
+\item 设 $A$ 为实对称方阵，$(1,0,1)$ 和 $(1,2,0)$ 构成其行向量的一个极大无关组。\par 则有 $A=\underline{\hspace{2cm}}$。
+\item 设 $y(x)\in C^1[0,1)$ 满足 $y(x)\in[0,\pi]$ 及
+\[x=\begin{cases}\dfrac{\sin y(x)}{y(x)},&y\in(0,\pi],\\[3pt]1,&y=0,\end{cases}\]
+则 $y'(0)=\underline{\hspace{2cm}}$。
+\item 设 $\displaystyle f(x)=\int_x^{+\infty}e^{-t^2}\,\mathrm dt$，则 $\displaystyle\int_0^{+\infty}xf(x)\,\mathrm dx=\underline{\hspace{2cm}}$。
+\item 设 $U$ 为 $8$ 阶实正交方阵，$U$ 中元素皆为 $\dfrac1{2\sqrt2}$ 的 $3\times3$ 子矩阵的个数记为 $t$，则 $t$ 最多为 $\underline{\hspace{2cm}}$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{15}
+给定空间直角坐标系中的两条直线：$l_1$ 为 $z$ 轴，$l_2$ 过 $(-1,0,0)$ 及 $(0,1,1)$ 两点。动直线 $l$ 分别与 $l_1,l_2$ 共面，且与平面 $z=0$ 平行。
+\begin{enumerate}[label=（\arabic*）]
+\item 求动直线 $l$ 全体构成的曲面 $S$ 的方程。
+\item 确定 $S$ 是什么曲面。
+\end{enumerate}
+\end{problem}
+\begin{problem}{三}{15}
+证明：任意 $n$ 阶实方阵 $A$ 可以分解成 $A=A_0+A_1+A_2$，其中 $A_0=aI_n$，$a$ 是实数，$A_1$ 与 $A_2$ 都是幂零方阵。
+\end{problem}
+\begin{problem}{四}{20}
+设 $\alpha>0$，$f(x)\in C^1[0,1]$，且对任何非负整数 $n$，$f^{(n)}(0)$ 均存在且为零。进一步存在常数 $C>0$ 使得
+\[|x^{\alpha}f'(x)|\le C|f(x)|\qquad(\forall x\in[0,1]).\]
+\begin{enumerate}[label=（\arabic*）]
+\item 证明：若 $\alpha=1$，则在 $[0,1]$ 上 $f(x)\equiv0$。
+\item 若 $\alpha>1$，举例说明在 $[0,1]$ 上 $f(x)\equiv0$ 可以不成立。
+\end{enumerate}
+\end{problem}
+
+\begin{problem}{五（抽象代数）}{10}
+设 $(R,+,\cdot)$ 为含 $1\ne0$ 的结合环，$a,b\in R$。若 $a+b=ba$，且关于 $x$ 的方程
+\[\begin{cases}
+x^2-(ax^2+x^2a)+ax^2a=1,\\
+x+a-(ax+xa)+axa=1
+\end{cases}\]
+在 $R$ 中有解。证明：$ab=ba$。
+\end{problem}
+\begin{problem}{六（实变函数）}{10}
+设 $f:\R\to\R$ 可测，则 $G=\{(x,f(x))\mid x\in\R\}$ 是 $2$ 维 Lebesgue 零测集。
+\end{problem}
+\begin{problem}{七（微分几何）}{10}
+在空间直角坐标系中设椭圆抛物面 $S$ 的方程为
+\[\gamma(u,v)=\left(u,v,u^2+\frac12v^2\right),\qquad(u,v)\in\R^2.\]
+\begin{enumerate}[label=（\arabic*）]
+\item 求 $S$ 的所有脐点。
+\item 设 $\sigma$ 为与脐点处切平面平行的平面，它截 $S$ 于曲线 $C$，证明 $C$ 是一个圆周。
+\end{enumerate}
+\end{problem}
+\begin{problem}{八（数值分析）}{10}
+设 $\Delta:a=x_0<x_1<\cdots<x_n=b$ 是 $[a,b]$ 区间的一个剖分。用 $S[a,b]$ 表示满足下列条件的分段实系数多项式全体构成的集合：对任意 $s(x)\in S[a,b]$，
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item $s(x)\big|_{[x_i,x_{i+1}]}$ 是三次多项式，$i=0,1,\ldots,n-1$；
+\item $s(x)$ 在区间 $[a,b]$ 上二阶连续可导。
+\end{itemize}
+那么
+\begin{enumerate}[label=（\arabic*）]
+\item 对区间 $[a,b]$ 的任意实函数 $f(x)$，存在唯一的 $s(x)\in S[a,b]$ 满足
+\[s(x_i)=f(x_i),\quad i=0,1,\ldots,n,\qquad s''(a)=s''(b)=0.\]
+\item 设 $f(x)\in C^2[a,b]$，则对满足（1）的函数 $s(x)$ 有
+\[\int_a^b\bigl(s''(x)\bigr)^2\,\mathrm dx\le\int_a^b\bigl(f''(x)\bigr)^2\,\mathrm dx,\]
+且等号成立当且仅当 $s(x)=f(x)$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{九（复变函数）}{10}
+设 $z_0$ 是函数 $w=f(z)$ 的 $n$ 阶极点。试证明：一定存在 $\rho>0$ 及 $R>0$，使得对任意 $w\in\{w\in\C:|w|>R\}$，函数 $f(z)-w$ 在 $|z-z_0|<\rho$ 中必有 $n$ 个零点。
+\end{problem}
+\begin{problem}{十（概率论）}{10}
+设独立随机变量序列 $\{X_n,n\ge1\}$ 满足 $P(X_n=\pm n^{\theta})=\frac12$，其中 $\theta>0$ 是常数。记 $S_n=\sum_{i=1}^nX_i$。
+\begin{enumerate}[label=（\arabic*）]
+\item 当 $\theta<\frac12$ 时，证明 $\frac{S_n}{n}$ 依概率收敛于 $0$，即对任意 $\varepsilon>0$，
+\[\lim_{n\to\infty}P\left(\frac{|S_n|}{n}\ge\varepsilon\right)=0.\]
+\item 证明：$\displaystyle\frac{S_n}{\sqrt{\operatorname{Var}(S_n)}}\xrightarrow{D}N(0,1)$，其中 $\operatorname{Var}(S_n)$ 是 $S_n$ 的方差，$\xrightarrow{D}$ 表示依分布收敛。
+\end{enumerate}
+\end{problem}
+
+\chapter{第十一届全国大学生数学竞赛}
+\section{初赛试题（数学专业类A卷）}
+
+\begin{problem}{一}{15}
+空间中有两个圆球面 $B_1$ 和 $B_2$，其中 $B_2$ 包含在 $B_1$ 所围球体的内部，且两球面之间的闭区域为 $D$。设 $B$ 是含在 $D$ 中的一个圆球，它与球面 $B_1$ 和 $B_2$ 均相切。问：
+\begin{enumerate}[label=（\arabic*）]
+\item $B$ 的球心轨迹构成的曲面 $S$ 是何种曲面？
+\item $B_1$ 的球心和 $B_2$ 的球心是曲面 $S$ 的何种点？
+\end{enumerate}
+证明你的论断。
+\end{problem}
+\begin{problem}{二}{15}
+设 $\alpha>0$，$f$ 在 $[0,1]$ 上非负，有二阶导函数，$f(0)=0$，且在 $[0,1]$ 上不恒为零。求证：存在 $\xi\in(0,1)$ 使得
+\[\xi f''(\xi)+(\alpha+1)f'(\xi)>\alpha f(\xi).\]
+\end{problem}
+\begin{problem}{三}{15}
+设 $A$ 为 $n$ 阶复方阵，$p(x)$ 为 $I-\overline A A$ 的特征多项式，其中 $\overline A$ 表示 $A$ 的共轭矩阵。证明：$p(x)$ 必为实系数多项式。
+\end{problem}
+\begin{problem}{四}{20}
+已知 $f_1$ 为实 $n$ 元正定二次型。令
+\[V=\{f\mid f\text{ 为实 }n\text{ 元二次型，满足：对任何实数 }k\text{，有 }kf+f_1\text{ 属于恒号二次型}\},\]
+其中恒号二次型为零二次型、正定二次型及负定二次型的总称。证明：$V$ 按照通常的二次型加法和数乘构成一个实向量空间，并求这个向量空间的维数。
+\end{problem}
+\begin{problem}{五}{15}
+设 $\delta>0$，$\alpha\in(0,1)$，实数列 $\{x_n\}$ 满足
+\[x_{n+1}=x_n\left(1-\frac{h_n}{n^{\alpha}}\right)+\frac{1}{n^{\alpha+\delta}},\qquad n\ge1,\]
+其中 $\{h_n\}$ 有正的上下界。证明：$\{n^{\delta}x_n\}$ 有界。
+\end{problem}
+\begin{problem}{六}{20}
+设 $f(x)=\dfrac{1}{1+e^x}$。
+\begin{enumerate}[label=（\arabic*）]
+\item 证明 $f$ 是 $[0,+\infty)$ 上的凸函数。进一步，证明当 $x,y\ge0$ 时，成立
+\[f(x)+f(y)\le f(0)+f(x+y).\]
+\item 设 $n\ge3$，试确定集合
+\[E=\left\{\sum_{k=1}^{n}f(x_k)\ \middle|\ \sum_{k=1}^{n}x_k=0,\ x_1,\ldots,x_n\in\R\right\}.\]
+\end{enumerate}
+\end{problem}
+
+\section{初赛试题（数学专业类B卷）}
+
+\begin{problem}{一}{15}
+设 $L_1$ 和 $L_2$ 是空间中的两条不垂直的异面直线，点 $B$ 是它们公垂线的中点。点 $A_1$ 和 $A_2$ 分别在 $L_1$ 和 $L_2$ 上滑动，使得 $A_1B\perp A_2B$。证明直线 $A_1A_2$ 的轨线是单叶双曲面。
+\end{problem}
+\begin{problem}{二}{10}
+计算
+\[\int_0^{+\infty}\frac{\dd x}{(1+x^2)(1+x^{2019})}.\]
+\end{problem}
+\begin{problem}{三}{15}
+设数列 $\{x_n\}$ 满足 $x_1>0$，$x_{n+1}=\ln(1+x_n)$，$n=1,2,\ldots$。证明：$\{x_n\}$ 收敛，并求其极限值。
+\end{problem}
+\begin{problem}{四}{15}
+设 $\varepsilon_1,\varepsilon_2,\ldots,\varepsilon_n$ 为 $n$ 维实线性空间 $V$ 的一组基，并设 $\varepsilon_{n+1}$ 满足 $\varepsilon_1+\varepsilon_2+\cdots+\varepsilon_n+\varepsilon_{n+1}=0$。证明：
+\begin{enumerate}[label=（\arabic*）]
+\item 对于任意 $i=1,2,\ldots,n+1$，$\{\varepsilon_1,\varepsilon_2,\ldots,\varepsilon_{i-1},\varepsilon_{i+1},\ldots,\varepsilon_{n+1}\}$ 都构成 $V$ 的一组基；
+\item $\forall\alpha\in V$，在（1）的 $n+1$ 组基中，必存在一组基使得 $\alpha$ 在此基的坐标分量均非负；
+\item 若 $\alpha=a_1\varepsilon_1+a_2\varepsilon_2+\cdots+a_n\varepsilon_n$，且 $|a_i|$（$i=1,2,\ldots,n$）互不相同，则在（1）的 $n+1$ 组基中，满足（2）的非负坐标表示的基是唯一的。
+\end{enumerate}
+\end{problem}
+\begin{problem}{五}{20}
+设 $A$ 是数域 $F$ 上的 $n$ 阶矩阵，若 $A^2=I_n$（$I_n$ 为单位矩阵），则称 $A$ 为对合矩阵。试证：
+\begin{enumerate}[label=（\arabic*）]
+\item 若 $A$ 是 $n$ 阶对合矩阵，则 $\operatorname{rank}(I_n+A)+\operatorname{rank}(I_n-A)=n$；
+\item $n$ 阶对合矩阵 $A$ 一定可以对角化，其相似对角形为
+\[\begin{pmatrix}I_r&O\\O&-I_{n-r}\end{pmatrix},\qquad r=\operatorname{rank}(I_n+A);\]
+\item 若 $A,B$ 均是 $n$ 阶对合矩阵，且 $AB=BA$，则存在可逆矩阵 $P$ 使得 $P^{-1}AP$ 和 $P^{-1}BP$ 同时为对角矩阵。
+\end{enumerate}
+\end{problem}
+\begin{problem}{六}{15}
+设函数 $f$ 为闭区间 $[a,b]$ 上的连续凹函数，满足 $f(a)=0$，$f(b)>0$，且 $f$ 在点 $a$ 处存在非零的右导数。对 $n\ge2$，记
+\[S_n=\left\{\sum_{k=1}^{n}kx_k\ \middle|\ \sum_{k=1}^{n}k f(x_k)=f(b),\ x_k\in[a,b]\right\}.\]
+\begin{enumerate}[label=（\arabic*）]
+\item 证明对任意的 $\alpha\in(0,f(b))$，存在唯一的 $x\in(a,b)$ 使得 $f(x)=\alpha$；
+\item 求 $\displaystyle\lim_{n\to\infty}(\sup S_n-\inf S_n)$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{七}{10}
+设正项级数 $\displaystyle\sum_{n=1}^{\infty}\frac1{a_n}$ 收敛。证明级数 $\displaystyle\sum_{n=1}^{\infty}\frac{na_n}{S_n^2}$ 收敛，其中 $S_n=\displaystyle\sum_{k=1}^{n}a_k$。
+\end{problem}
+
+\newcommand{\elevenfinalcommon}{%
+}
+\section{决赛低年级组试题（数学专业类）}
+
+\begin{problem}{一、填空题}{20}
+本题共 $4$ 小题，每小题 $5$ 分。
+\begin{enumerate}[label=（\arabic*）]
+\item $\displaystyle\lim_{n\to+\infty}\left(\prod_{k=n}^{3n-1}k\right)^{\!\frac1{2n}}\sin\frac1n=\underline{\hspace{2cm}}$。
+\item 已知 $f$ 在区间 $(-1,3)$ 内有二阶连续导数，$f(0)=12$，$f(2)=2f'(2)+8$，则
+\[\int_0^1 xf''(2x)\dd x=\underline{\hspace{2cm}}.\]
+\item 在三维空间的直角坐标系中，方程 $2x^2+y^2+z^2+2xy-2xz=1$ 表示的二次曲面类型是 $\underline{\hspace{2cm}}$。
+\item 在矩阵
+\[A=\begin{pmatrix}1&-2&0\\1&0&1\\0&2&1\end{pmatrix}\]
+的奇异值分解 $A=U\Lambda V$ 中（其中 $U,V$ 为正交方阵，$\Lambda$ 为对角阵），$\Lambda=\underline{\hspace{2cm}}$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{15}
+考虑单叶双曲面 $S:x^2-y^2+z^2=1$。
+\begin{enumerate}[label=（\arabic*）]
+\item 证明：$S$ 上同一族直母线中任意两条不同的直母线是异面直线。
+\item 设 $S$ 上同一族直母线中的两条直母线分别经过点 $M_1(1,1,1)$ 与点 $M_2(2,2,1)$。求这两条直母线的公垂线方程以及这两条直母线之间的距离。
+\end{enumerate}
+\end{problem}
+\begin{problem}{三}{15}
+设 $V$ 是有限维欧氏空间，$V_1,V_2$ 是 $V$ 的非平凡子空间且 $V=V_1\oplus V_2$。设 $p_1,p_2$ 分别是 $V$ 到 $V_1,V_2$ 的正交投影。令 $\varphi=p_1+p_2$，并用 $\det\varphi$ 表示线性变换 $\varphi$ 的行列式。证明：$0<\det\varphi\le1$，且 $\det\varphi=1$ 的充要条件是 $V_1$ 与 $V_2$ 正交。
+\end{problem}
+\begin{problem}{四}{20}
+\begin{enumerate}[label=（\arabic*）]
+\item 证明：函数方程 $x^3-3x=t$ 存在三个在闭区间 $[-2,2]$ 上连续、在开区间 $(-2,2)$ 内连续可微的解 $x=\varphi_1(t)$、$x=\varphi_2(t)$、$x=\varphi_3(t)$ 满足
+\[\varphi_1(-t)=-\varphi_3(t),\qquad\varphi_2(-t)=-\varphi_2(t),\qquad|t|\le2.\]
+\item 若 $f$ 是 $[-2,2]$ 上的连续偶函数，证明：
+\[\int_1^2f(x^3-3x)\dd x=\int_0^1 f(x^3-3x)\dd x.\]
+\end{enumerate}
+\end{problem}
+\elevenfinalcommon
+\begin{problem}{五}{15}
+设 $n\ge2$，对于 $A\in\R^{n\times n}$，规定 $A^0$ 为 $n$ 阶单位阵 $I$。形式定义
+\[\sin A=\sum_{k=0}^{\infty}\frac{(-1)^k}{(2k+1)!}A^{2k+1},\quad
+\cos A=\sum_{k=0}^{\infty}\frac{(-1)^k}{(2k)!}A^{2k},\quad
+\arctan A=\sum_{k=0}^{\infty}\frac{(-1)^k}{2k+1}A^{2k+1}.\]
+记 $\lVert A\rVert=\displaystyle\max_{x\in\R^n,\,\lVert x\rVert=1}\lVert Ax\rVert$，其中 $\lVert x\rVert=\sqrt{x^{\mathsf T}x}$。证明：
+\begin{enumerate}[label=（\arabic*）]
+\item $\forall A\in\R^{n\times n}$，$\sin A,\cos A$ 均有意义，且 $(\sin A)^2+(\cos A)^2=I$；
+\item 当 $\lVert A\rVert<1$ 时，$\arctan A$ 有意义，且 $\sin(\arctan A)=A\bigl(\cos(\arctan A)\bigr)$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{六}{15}
+设 $m,n$ 为正整数。证明：当参数 $k\ne0$ 时，微分方程
+\[y'(x)=k y^{2n}(x)+x^{2m-1}\]
+的所有解都不是全局解（全局解指定义在 $(-\infty,+\infty)$ 上的解）。
+\end{problem}
+
+\section{决赛高年级组试题（数学专业类）}
+\begin{problem}{一、填空题}{20}
+本题共 $4$ 小题，每小题 $5$ 分。
+\begin{enumerate}[label=（\arabic*）]
+\item $\displaystyle\lim_{n\to+\infty}\left(\prod_{k=n}^{3n-1}k\right)^{\!\frac1{2n}}\sin\frac1n=\underline{\hspace{2cm}}$。
+\item 已知 $f$ 在区间 $(-1,3)$ 内有二阶连续导数，$f(0)=12$，$f(2)=2f'(2)+8$，则
+\[\int_0^1 xf''(2x)\dd x=\underline{\hspace{2cm}}.\]
+\item 在三维空间的直角坐标系中，方程 $2x^2+y^2+z^2+2xy-2xz=1$ 表示的二次曲面类型是 $\underline{\hspace{2cm}}$。
+\item 在矩阵
+\[A=\begin{pmatrix}1&-2&0\\1&0&1\\0&2&1\end{pmatrix}\]
+的奇异值分解 $A=U\Lambda V$ 中（其中 $U,V$ 为正交方阵，$\Lambda$ 为对角阵），$\Lambda=\underline{\hspace{2cm}}$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{15}
+考虑单叶双曲面 $S:x^2-y^2+z^2=1$。
+\begin{enumerate}[label=（\arabic*）]
+\item 证明：$S$ 上同一族直母线中任意两条不同的直母线是异面直线。
+\item 设 $S$ 上同一族直母线中的两条直母线分别经过点 $M_1(1,1,1)$ 与点 $M_2(2,2,1)$。求这两条直母线的公垂线方程以及这两条直母线之间的距离。
+\end{enumerate}
+\end{problem}
+\begin{problem}{三}{15}
+设 $V$ 是有限维欧氏空间，$V_1,V_2$ 是 $V$ 的非平凡子空间且 $V=V_1\oplus V_2$。设 $p_1,p_2$ 分别是 $V$ 到 $V_1,V_2$ 的正交投影。令 $\varphi=p_1+p_2$，并用 $\det\varphi$ 表示线性变换 $\varphi$ 的行列式。证明：$0<\det\varphi\le1$，且 $\det\varphi=1$ 的充要条件是 $V_1$ 与 $V_2$ 正交。
+\end{problem}
+\begin{problem}{四}{20}
+\begin{enumerate}[label=（\arabic*）]
+\item 证明：函数方程 $x^3-3x=t$ 存在三个在闭区间 $[-2,2]$ 上连续、在开区间 $(-2,2)$ 内连续可微的解 $x=\varphi_1(t)$、$x=\varphi_2(t)$、$x=\varphi_3(t)$ 满足
+\[\varphi_1(-t)=-\varphi_3(t),\qquad\varphi_2(-t)=-\varphi_2(t),\qquad|t|\le2.\]
+\item 若 $f$ 是 $[-2,2]$ 上的连续偶函数，证明：
+\[\int_1^2f(x^3-3x)\dd x=\int_0^1 f(x^3-3x)\dd x.\]
+\end{enumerate}
+\end{problem}
+\elevenfinalcommon
+\begin{problem}{五}{10}
+设 $E\subset\R$ 是 $\mathcal L$-可测集，$\{f_n(x)\}_{n\ge1}$ 是 $E$ 上一致有界可测函数列。若
+\[\sum_{N=1}^{\infty}\frac1N\int_E\left|\frac1N\sum_{n=1}^{N}f_n(x)\right|^2\dd m<\infty,\]
+则 $\displaystyle\lim_{N\to\infty}\frac1N\sum_{n=1}^{N}f_n(x)=0$，$\mathcal L$-a.e.，$x\in E$。
+\end{problem}
+\begin{problem}{六}{10}
+设 $f(z)$ 在 $|z|\le R$（$R>0$）内解析且满足 $|f(z)|\le M$（$M>0$），$f(0)\ne0$。证明：$f(z)$ 在圆 $|z|\le R/3$ 内的零点个数（零点的重数计算在内）不超过
+\[\frac1{\ln2}\ln\frac{M}{|f(0)|}.\]
+\end{problem}
+\begin{problem}{七}{10}
+证明：$180$ 阶群不是单群。
+\end{problem}
+\begin{problem}{八}{10}
+设 $S:\boldsymbol r=\boldsymbol r(u,v)$ 为 $\R^3$ 中的光滑曲面，其第一基本形式为
+\[(\dd s)^2=E(\dd u)^2+2F\dd u\dd v+G(\dd v)^2,\]
+其中 $(u,v)$ 为曲面 $S$ 的参数，$\boldsymbol r_u=\dfrac{\partial\boldsymbol r}{\partial u}$，$\boldsymbol r_v=\dfrac{\partial\boldsymbol r}{\partial v}$，$E=\boldsymbol r_u\cdot\boldsymbol r_u$，$F=\boldsymbol r_u\cdot\boldsymbol r_v$，$G=\boldsymbol r_v\cdot\boldsymbol r_v$。证明：
+\begin{enumerate}[label=（\arabic*）]
+\item 存在新参数 $(u_1,v_1)$，使得 $S$ 的第一基本形式为 $(\dd s)^2=h(u_1,v_1)[(\dd u_1)^2+(\dd v_1)^2]$，其中 $h>0$ 为光滑函数。
+\item 如果曲面 $S$ 的第一基本形式满足 $(\dd s)^2=h(u,v)[(\dd u)^2+(\dd v)^2]$，则其 Gauss（高斯）曲率 $K$ 可以表示为
+\[K=-\frac1{2h}\Delta\log h,\qquad \Delta=\frac{\partial^2}{\partial u^2}+\frac{\partial^2}{\partial v^2},\]
+其中 $h>0$ 为光滑函数，$\Delta$ 表示拉普拉斯算子。
+\end{enumerate}
+\end{problem}
+\begin{problem}{九}{10}
+设 $\{X_i\}$ 是独立随机变量序列。
+\begin{enumerate}[label=（\arabic*）]
+\item 若 $\{X_i\}$ 服从大数定律且满足中心极限定理，即
+\[\frac1n\sum_{i=1}^{n}(X_i-EX_i)\xrightarrow{P}0,\quad
+\frac{\sum_{i=1}^{n}(X_i-EX_i)}{\sqrt{\sum_{k=1}^{n}\operatorname{Var}(X_k)}}\xrightarrow{D}N(0,1),\]
+则 $\displaystyle\lim_{n\to\infty}\frac1{n^2}\sum_{k=1}^{n}\operatorname{Var}(X_k)=0$。
+\item 若 $\{X_i\}$ 同分布且满足 $\displaystyle\lim_{n\to\infty}nP(|X_1|\ge n)=0$，则
+\[\frac1n\sum_{i=1}^{n}X_i-\mu_n\xrightarrow{P}0,\qquad\mu_n=E[X_1I(|X_1|\le n)],\]
+其中 $I(A)$ 表示事件 $A$ 的示性函数。
+\end{enumerate}
+\end{problem}
+\begin{problem}{十}{10}
+设 $A$ 是具有对称分布的非奇异对称矩阵。证明：若求解线性方程组 $Ax=b$ 的 Gauss-Seidel（高斯--赛德尔）迭代法对任意初始值都收敛，则 $A$ 为正定矩阵。
+\end{problem}
+\chapter{第十二届全国大学生数学竞赛}
+\section{初赛试题（数学专业类A卷）}
+
+\begin{problem}{一}{15}
+设 $N(0,0,1)$ 是球面 $S:x^2+y^2+z^2=1$ 的北极点。$A(a_1,a_2,0)$，$B(b_1,b_2,0)$，$C(c_1,c_2,0)$ 为 $xOy$ 平面上不同的三点。设连接 $N$ 与 $A,B,C$ 的三直线依次交球面 $S$ 于点 $A_1,B_1,C_1$。
+\begin{enumerate}[label=（\arabic*）]
+\item 求连接 $N$ 与 $A$ 两点的直线方程。
+\item 求点 $A_1,B_1,C_1$ 的坐标。
+\item 给定点 $A(1,-1,0)$，$B(-1,1,0)$，$C(1,1,0)$，求四面体 $NA_1B_1C_1$ 的体积。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{15}
+求极限
+\[\lim_{n\to\infty}\frac{\ln n}{\ln\bigl(1^{2020}+2^{2020}+\cdots+n^{2020}\bigr)}.\]
+\end{problem}
+\begin{problem}{三}{15}
+设 $A,B$ 均为 $2020$ 阶正交矩阵，齐次线性方程组 $Ax=Bx$（$x\in\R^{2020}$）的解空间维数为 $3$。问：矩阵 $A,B$ 是否相似？证明你的结论。
+\end{problem}
+\begin{problem}{四}{20}
+称非常值一元 $n$ 次多项式（合并同类项后）的 $n-1$ 次项（可能为 $0$）为第二项。求所有 $2020$ 次复系数首一多项式 $f(x)$，满足对 $f(x)$ 的每个复根 $x_k$，都存在非常值复系数首一多项式 $g_k(x)$ 和 $h_k(x)$，使得 $f(x)=(x-x_k)g_k(x)h_k(x)$，且 $g_k(x)$ 与 $h_k(x)$ 的第二项系数相等。
+\end{problem}
+\begin{problem}{五}{15}
+设 $\varphi$ 是 $\R$ 上严格单调增加的连续函数，$\psi$ 是 $\varphi$ 的反函数，实数列 $\{x_n\}$ 满足
+\[x_{n+2}=\psi\left(\left(1-\frac1{\sqrt n}\right)\varphi(x_n)+\frac1{\sqrt n}\varphi(x_{n+1})\right),\qquad n\ge2.\]
+证明 $\{x_n\}$ 收敛或举例说明 $\{x_n\}$ 有可能发散。
+\end{problem}
+\begin{problem}{六}{20}
+对于闭区间 $[a,b]$ 上的划分 $P:a=x_0<x_1<\cdots<x_{n+1}=b$，其范数定义为 $\lVert P\rVert=\max_{0\le k\le n}\{x_{k+1}-x_k\}$。现设 $[a,b]$ 上函数 $f$ 满足 Lipschitz 条件，即存在常数 $M>0$ 使得对于任意的 $x,y\in[a,b]$，成立 $|f(x)-f(y)|\le M|x-y|$。定义
+\[s(f;P)=\sum_{k=0}^{n}\sqrt{|x_{k+1}-x_k|^2+|f(x_{k+1})-f(x_k)|^2}.\]
+若 $\displaystyle\lim_{\lVert P\rVert\to0}s(f;P)$ 存在，则称曲线 $y=f(x)$ 可求长。记 $P_n$ 为 $[a,b]$ 的 $2^n$ 等分。证明：
+\begin{enumerate}[label=（\arabic*）]
+\item $\displaystyle\lim_{n\to\infty}s(f;P_n)$ 存在；
+\item 曲线 $y=f(x)$ 可求长。
+\end{enumerate}
+\end{problem}
+
+\section{初赛试题（数学专业类B卷）}
+
+\begin{problem}{一}{15}
+已知椭球面
+\[\Sigma_0:\quad\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1,\qquad a>b\]
+的外切柱面 $\Sigma_\varepsilon$（$\varepsilon=1$ 或 $-1$）平行于已知直线
+\[l_\varepsilon:\quad\frac{x-2}{0}=\frac{y-1}{\varepsilon\sqrt{a^2-b^2}}=\frac{z-3}{c}.\]
+试求与 $\Sigma_\varepsilon$ 交于一个圆周的平面的法方向。\par
+注：本题中的外切柱面指的是每一条直母线均与已知椭球面相切的柱面。
+\end{problem}
+\begin{problem}{二}{15}
+设 $f$ 在 $[0,1]$ 上连续，且 $1\le f\le3$。证明：
+\[1\le\int_0^1 f(x)\dd x\int_0^1\frac{\dd x}{f(x)}\le\frac43.\]
+\end{problem}
+\begin{problem}{三}{15}
+设 $A$ 为 $n$ 阶复方阵，$p(x)$ 为 $A$ 的特征多项式。又设 $g(x)$ 为 $m$ 次复系数多项式，$m\ge1$。证明：$g(A)$ 可逆当且仅当 $p(x)$ 与 $g(x)$ 互素。
+\end{problem}
+\begin{problem}{四}{20}
+设 $\sigma$ 为 $n$ 维复向量空间 $\C^n$ 的一个线性变换。$1$ 表示恒等变换。证明以下两条结论等价：
+\begin{enumerate}[label=（\arabic*）]
+\item $\sigma=k1$，$k\in\C$；
+\item 存在 $\sigma$ 的 $n+1$ 个特征向量：$v_1,v_2,\ldots,v_{n+1}$，这 $n+1$ 个向量中任何 $n$ 个向量均线性无关。
+\end{enumerate}
+\end{problem}
+\begin{problem}{五}{15}
+计算广义积分 $\displaystyle\int_1^{+\infty}\frac{\{x\}}{x^3}\dd x$，这里 $\{x\}$ 表示 $x$ 的小数部分（例如，当 $n$ 为正整数且 $x\in[n,n+1)$ 时，$\{x\}=x-n$）。
+\end{problem}
+\begin{problem}{六}{20}
+设函数 $f$ 在 $[0,1]$ 上连续，满足对任意的 $x\in[0,1]$，$\displaystyle\int_{x^2}^{x} f(t)\dd t\ge\frac{x^2-x^4}{2}$。证明：
+\[\int_0^1f^2(x)\dd x\ge\frac1{10}.\]
+\end{problem}
+\newcommand{\twelvefinalcommon}{%
+}
+\section{决赛低年级组试题（数学专业类）}
+
+\begin{problem}{一、填空题}{20}
+本题共 $4$ 小题，每小题 $5$ 分。
+\begin{enumerate}[label=（\arabic*）]
+\item 设 $\Omega:(x-2)^2+(y-3)^2+(z-4)^2\le1$，则积分
+\[\iiint_{\Omega}(x^2+2y^2+3z^2)\dd x\dd y\dd z=\underline{\hspace{2cm}}.\]
+\item 设 $\displaystyle x_n=\sum_{k=1}^{n}\frac{e^{k^2}}{k}$，$\displaystyle y_n=\int_0^n e^{x^2}\dd x$，则 $\displaystyle\lim_{n\to\infty}\frac{x_n}{y_n}=\underline{\hspace{2cm}}$。
+\item 矩阵
+\[\begin{pmatrix}
+1&0&1&0&0\\0&1&0&1&0\\0&0&1&0&1\\0&0&0&1&0\\0&0&0&0&1
+\end{pmatrix}\]
+的 Jordan 标准形为 $\underline{\hspace{2cm}}$。
+\item 设 $A$ 为 $2021$ 阶对称矩阵，$A$ 的每一行均为 $1,2,\ldots,2021$ 的一个排列，则 $A$ 的迹 $\operatorname{tr} A=\underline{\hspace{2cm}}$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{15}
+给定 $yOz$ 平面上的圆 $C:y=\sqrt3+\cos\theta$，$z=1+\sin\theta$（$\theta\in[0,2\pi]$）。
+\begin{enumerate}[label=（\arabic*）]
+\item 求 $C$ 绕 $z$ 轴旋转所得到的环面 $S$ 的隐式方程。
+\item 设 $t\ge0$，以 $M(0,0,t)$ 为顶点的两个锥面 $S_1$ 和 $S_2$ 的半顶角之差为 $\pi/3$，且均与环面 $S$ 相切（每条母线都与环面相切），求 $t$ 和 $S_1,S_2$ 的隐式方程。
+\end{enumerate}
+\end{problem}
+\begin{problem}{三}{15}
+设 $n$ 阶复方阵 $A_1,A_2,\ldots,A_{2n}$ 均相似于对角阵，$\C^n$ 表示复 $n$ 维列向量空间。证明：
+\begin{enumerate}[label=（\arabic*）]
+\item $\C^n=\operatorname{Ker}A_k\oplus\operatorname{Im}A_k$，这里 $\operatorname{Ker}A_k=\{\alpha\mid A_k\alpha=0,\alpha\in\C^n\}$，$\operatorname{Im}A_k=\{A_k\beta\mid\beta\in\C^n\}$（$k=1,2,\ldots,2n$）。
+\item 若对所有的 $k<j$ 皆有 $A_kA_j=O$（$k,j=1,2,\ldots,2n$），则 $A_1,A_2,\ldots,A_{2n}$ 中至少有 $n$ 个矩阵为零矩阵。
+\end{enumerate}
+\end{problem}
+\begin{problem}{四}{20}
+称实函数 $f$ 满足条件 $(P)$：若 $f$ 在 $[0,1]$ 上非负连续，$f(1)>f(0)=0$，$\displaystyle\int_0^1\frac1{f(x)}\dd x=+\infty$，且对任何 $x_1,x_2\in[0,1]$ 成立
+\[f\left(\frac{x_1+x_2}{2}\right)\ge\frac{f(x_1)+f(x_2)}2.\]
+\begin{enumerate}[label=（\arabic*）]
+\item 令 $c>0$，对于 $f_1(x)=cx$ 和 $f_2(x)=\sqrt{x}$，分别验证 $f_1,f_2$ 是否满足条件 $(P)$，并计算
+\[\lim_{x\to0^+}\bigl(f_1(x)-xf'_1(x)\bigr)e^{f'_1(x)}\quad\text{和}\quad
+\lim_{x\to0^+}\bigl(f_2(x)-xf'_2(x)\bigr)^m e^{f'_2(x)}.\]
+\item 证明：$\forall m\ge1$，存在满足条件 $(P)$ 的函数 $f$ 以及趋于零的正数列 $\{x_n\}$，使得 $f$ 在每一点 $x_n$ 可导，且
+\[\lim_{n\to+\infty}\bigl(f(x_n)-x_nf'(x_n)\bigr)^m e^{f'(x_n)}=+\infty.\]
+\end{enumerate}
+\end{problem}
+\twelvefinalcommon
+\begin{problem}{五}{15}
+设 $\alpha,\beta,\alpha_1,\alpha_2,\beta_1,\beta_2$ 和 $A$ 均为实数，回答以下问题：
+\begin{enumerate}[label=（\arabic*）]
+\item $\displaystyle\lim_{n\to\infty}\sin(n\alpha+\beta)=A$ 成立的充要条件是什么？
+\item $\displaystyle\lim_{n\to\infty}\bigl(\sin(n\alpha_1+\beta_1)+\sin(n\alpha_2+\beta_2)\bigr)=0$ 成立的充要条件是什么？
+\end{enumerate}
+\end{problem}
+\begin{problem}{六}{15}
+设 $g$ 为 $\R$ 上恒正的连续函数，对于正整数 $n$ 以及 $x_0,y_0\in\R$，考虑微分方程
+\[\begin{cases}
+y'(x)=y^{\frac1{2n+1}}(x)g(x),\\ y(x_0)=y_0.
+\end{cases}\tag{1}\]
+证明：
+\begin{enumerate}[label=（\arabic*）]
+\item 方程（1）有定义在整个 $\R$ 上的解（称为全局解）；
+\item 若 $y_0=0$，则方程（1）有无穷多个全局解；
+\item 若 $y=y(x)$ 是方程（1）的解，则 $y$ 在 $\R$ 上非负，或在 $\R$ 上非正。
+\end{enumerate}
+\end{problem}
+
+\section{决赛高年级组试题（数学专业类）}
+\begin{problem}{一、填空题}{20}
+本题共 $4$ 小题，每小题 $5$ 分。
+\begin{enumerate}[label=（\arabic*）]
+\item 设 $\Omega:(x-2)^2+(y-3)^2+(z-4)^2\le1$，则积分
+\[\iiint_{\Omega}(x^2+2y^2+3z^2)\dd x\dd y\dd z=\underline{\hspace{2cm}}.\]
+\item 设 $\displaystyle x_n=\sum_{k=1}^{n}\frac{e^{k^2}}{k}$，$\displaystyle y_n=\int_0^n e^{x^2}\dd x$，则 $\displaystyle\lim_{n\to\infty}\frac{x_n}{y_n}=\underline{\hspace{2cm}}$。
+\item 矩阵
+\[\begin{pmatrix}
+1&0&1&0&0\\0&1&0&1&0\\0&0&1&0&1\\0&0&0&1&0\\0&0&0&0&1
+\end{pmatrix}\]
+的 Jordan 标准形为 $\underline{\hspace{2cm}}$。
+\item 设 $A$ 为 $2021$ 阶对称矩阵，$A$ 的每一行均为 $1,2,\ldots,2021$ 的一个排列，则 $A$ 的迹 $\operatorname{tr} A=\underline{\hspace{2cm}}$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{15}
+给定 $yOz$ 平面上的圆 $C:y=\sqrt3+\cos\theta$，$z=1+\sin\theta$（$\theta\in[0,2\pi]$）。
+\begin{enumerate}[label=（\arabic*）]
+\item 求 $C$ 绕 $z$ 轴旋转所得到的环面 $S$ 的隐式方程。
+\item 设 $t\ge0$，以 $M(0,0,t)$ 为顶点的两个锥面 $S_1$ 和 $S_2$ 的半顶角之差为 $\pi/3$，且均与环面 $S$ 相切（每条母线都与环面相切），求 $t$ 和 $S_1,S_2$ 的隐式方程。
+\end{enumerate}
+\end{problem}
+\begin{problem}{三}{15}
+设 $n$ 阶复方阵 $A_1,A_2,\ldots,A_{2n}$ 均相似于对角阵，$\C^n$ 表示复 $n$ 维列向量空间。证明：
+\begin{enumerate}[label=（\arabic*）]
+\item $\C^n=\operatorname{Ker}A_k\oplus\operatorname{Im}A_k$，这里 $\operatorname{Ker}A_k=\{\alpha\mid A_k\alpha=0,\alpha\in\C^n\}$，$\operatorname{Im}A_k=\{A_k\beta\mid\beta\in\C^n\}$（$k=1,2,\ldots,2n$）。
+\item 若对所有的 $k<j$ 皆有 $A_kA_j=O$（$k,j=1,2,\ldots,2n$），则 $A_1,A_2,\ldots,A_{2n}$ 中至少有 $n$ 个矩阵为零矩阵。
+\end{enumerate}
+\end{problem}
+\begin{problem}{四}{20}
+称实函数 $f$ 满足条件 $(P)$：若 $f$ 在 $[0,1]$ 上非负连续，$f(1)>f(0)=0$，$\displaystyle\int_0^1\frac1{f(x)}\dd x=+\infty$，且对任何 $x_1,x_2\in[0,1]$ 成立
+\[f\left(\frac{x_1+x_2}{2}\right)\ge\frac{f(x_1)+f(x_2)}2.\]
+\begin{enumerate}[label=（\arabic*）]
+\item 令 $c>0$，对于 $f_1(x)=cx$ 和 $f_2(x)=\sqrt{x}$，分别验证 $f_1,f_2$ 是否满足条件 $(P)$，并计算
+\[\lim_{x\to0^+}\bigl(f_1(x)-xf'_1(x)\bigr)e^{f'_1(x)}\quad\text{和}\quad
+\lim_{x\to0^+}\bigl(f_2(x)-xf'_2(x)\bigr)^m e^{f'_2(x)}.\]
+\item 证明：$\forall m\ge1$，存在满足条件 $(P)$ 的函数 $f$ 以及趋于零的正数列 $\{x_n\}$，使得 $f$ 在每一点 $x_n$ 可导，且
+\[\lim_{n\to+\infty}\bigl(f(x_n)-x_nf'(x_n)\bigr)^m e^{f'(x_n)}=+\infty.\]
+\end{enumerate}
+\end{problem}
+\twelvefinalcommon
+\begin{problem}{五}{10}
+设 $\{f_n(x)\}_{n\ge1}$ 是 $\R$ 上可测函数列，$f_n^2,f^2\in\mathcal L(\R)$（$\forall n\ge1$），且对 $\mathcal L$-a.e. $x\in\R$，$\displaystyle\lim_{n\to\infty}f_n(x)=f(x)$。若
+\[\lim_{n\to\infty}\int_{\R}|f_n(x)|^2\dd m=\int_{\R}|f(x)|^2\dd m,\]
+则
+\[\lim_{n\to\infty}\int_{\R}|f_n(x)-f(x)|^2\dd m=0.\]
+\end{problem}
+\begin{problem}{六}{10}
+设函数列 $\{f_n(z)\}$ 在区域 $G$ 上解析，且在 $G$ 中内闭一致收敛于函数 $f(z)$。证明：
+\begin{enumerate}[label=（\arabic*）]
+\item 若 $f(z)$ 不恒为零，$l$ 是 $G$ 内可求长的简单闭曲线，其内部属于 $G$，且不经过 $f(z)$ 的零点，则存在正整数 $N$，使得当 $n\ge N$ 时，在 $l$ 的内部 $f_n(z)$ 和 $f(z)$ 有相同个数的零点；
+\item 若 $\{f_n(z)\}$ 在区域 $G$ 内还是单叶的，$f(z)$ 不为常数，则 $f(z)$ 在 $G$ 内单叶解析。
+\end{enumerate}
+\end{problem}
+\begin{problem}{七}{10}
+设 $R$ 为有单位元的交换环，$R[x]$ 是 $R$ 上的一元多项式环，
+\[f(x)=a_0+a_1x+\cdots+a_nx^n\in R[x].\]
+证明：$f(x)$ 在环 $R[x]$ 中可逆当且仅当 $a_0$ 在 $R$ 中可逆且 $a_1,a_2,\ldots,a_n$ 均为 $R$ 中的幂零元。
+\end{problem}
+\begin{problem}{八}{10}
+设 $S:\boldsymbol r=(x,y,h(x,y))$ 为三维欧氏空间中的光滑曲面，$h(x,y)$ 是关于 $x,y$ 的光滑函数。
+\begin{enumerate}[label=（\arabic*）]
+\item 求 $S$ 的平均曲率的表达式。
+\item 设 $S$ 为极小曲面，当 $h(x,y)=f(x)+g(y)$ 时，求 $h(x,y)$ 的表达式，其中函数 $f,g$ 均为光滑函数。
+\end{enumerate}
+\end{problem}
+\begin{problem}{九}{10}
+设有一列盒子，已知第 $k$ 个盒子中有 $k$ 个球，其中 $1$ 个是红球，另外 $k-1$ 个是白球。现从前 $n$ 个盒子中各取一球，记 $S_n$ 表示取出的 $n$ 个球中红球的个数。证明：
+\begin{enumerate}[label=（\arabic*）]
+\item $\displaystyle\frac{S_n}{\ln n}$ 依概率收敛于 $1$；
+\item $\displaystyle\frac{S_n-\ln n}{\sqrt{\ln n}}$ 依分布收敛于标准正态分布 $N(0,1)$；
+\item 对任意 $r>0$，$\displaystyle\lim_{n\to\infty}E\left(\frac{|S_n-\ln n|^r}{\ln^r(n)+|S_n-\ln n|^r}\right)=0$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{十}{10}
+考虑求解常微分方程初值问题
+\[\begin{cases}y'=f(x,y),\\y(x_0)=y_0\end{cases}\]
+的下列数值格式：
+\[y_n+a_1y_{n-1}+a_2y_{n-2}=h(b_0f_n+b_1f_{n-1}+b_2f_{n-2}),\]
+其中 $a_1,a_2,b_0,b_1,b_2$ 为常数，$f_j=f(x_j,y_j)$，$j=n-2,n-1,n$。
+\begin{enumerate}[label=（\arabic*）]
+\item 确定常数 $a_1,a_2,b_0,b_1,b_2$，使得上述数值格式具有尽可能高阶的精度；
+\item 分析（1）中得到的数值格式的稳定性与收敛性。
+\end{enumerate}
+\end{problem}
+\chapter{第十三届全国大学生数学竞赛}
+\section{初赛试题（数学专业类A卷）}
+
+\begin{problem}{一}{15}
+设 $a,b,c\in\mathbb R$ 不全为零，求直线 $\displaystyle\frac{x-1}{a}=\frac{y-1}{b}=\frac{z-1}{c}$ 绕 $z$ 轴旋转所得的旋转曲面方程。
+\end{problem}
+\begin{problem}{二}{15}
+设 $B\subset\mathbb R^n$（$n\ge2$）是单位开球，函数 $u,v$ 在 $\overline B$ 上连续，在 $B$ 内二阶连续可导，满足
+\[\begin{cases}-\Delta u-(1-u^2-v^2)u=0,&x\in B,\\-\Delta v-(1-u^2-v^2)v=0,&x\in B,\\u(x)=v(x)=0,&x\in\partial B.\end{cases}\]
+其中 $x=(x_1,\ldots,x_n)$，$\displaystyle\Delta u=\frac{\partial^2u}{\partial x_1^2}+\cdots+\frac{\partial^2u}{\partial x_n^2}$，$\partial B$ 表示 $B$ 的边界。证明：$u^2(x)+v^2(x)\le1$（$\forall x\in\overline B$）。
+\end{problem}
+\begin{problem}{三}{15}
+设 $f(x)=x^{2021}+a_{2020}x^{2020}+a_{2019}x^{2019}+\cdots+a_2x^2+a_1x+a_0$ 为整系数多项式，$a_0\ne0$。若对任意 $0\le k\le2020$ 有 $|a_k|\le40$，证明：$f(x)=0$ 的根不可能全为实数。
+\end{problem}
+\begin{problem}{四}{20}
+设 $P$ 为对称酉矩阵，证明：存在可逆复矩阵 $Q$ 使得 $P=\overline Q Q^{-1}$。
+\end{problem}
+\begin{problem}{五}{15}
+设 $\alpha>1$。（1）证明：
+\[\int_0^{+\infty}\dd x\int_0^{+\infty}e^{-t^\alpha x}\sin x\dd t=\int_0^{+\infty}\dd t\int_0^{+\infty}e^{-t^\alpha x}\sin x\dd x.\]
+（2）计算 $\displaystyle\int_0^{+\infty}\sin x^3\dd x\cdot\int_0^{+\infty}\sin x^{3/2}\dd x$。
+\end{problem}
+\begin{problem}{六}{20}
+设 $f,g$ 为 $\mathbb R$ 上的非负连续可微函数，满足对任何 $x\in\mathbb R$，成立 $f'(x)\ge6+f(x)-f^2(x)$，$g'(x)\le6+g(x)-g^2(x)$。证明：（1）对任何 $\varepsilon\in(0,1)$ 以及 $x\in\mathbb R$，存在 $\xi\in(-\infty,x)$ 使得 $f(\xi)\ge3-\varepsilon$；（2）对所有 $x\in\mathbb R$，$f(x)\ge3$；（3）对所有 $x\in\mathbb R$，存在 $\eta\in(-\infty,x)$ 使得 $g(\eta)\le3$；（4）对所有 $x\in\mathbb R$，$g(x)\le3$。
+\end{problem}
+\section{初赛试题（数学专业类B卷）}
+
+\begin{problem}{一}{15}
+设球面 $S:x^2+y^2+z^2=1$，求以点 $M_0(0,0,a)$（$a\in\mathbb R$，$|a|>1$）为顶点且与 $S$ 相切的锥面方程。
+\end{problem}
+\begin{problem}{二}{15}
+设 $B\subset\mathbb R^n$（$n\ge2$）是单位开球，函数 $u,v$ 在 $\overline B$ 上连续，在 $B$ 内二阶连续可导，满足
+\[\begin{cases}-\Delta u-(1-u^2-v^2)u=0,&x\in B,\\-\Delta v-(1-u^2-v^2)v=0,&x\in B,\\u(x)=v(x)=0,&x\in\partial B.\end{cases}\]
+其中 $x=(x_1,\ldots,x_n)$，$\displaystyle\Delta u=\frac{\partial^2u}{\partial x_1^2}+\cdots+\frac{\partial^2u}{\partial x_n^2}$，$\partial B$ 表示 $B$ 的边界。证明：$u^2(x)+v^2(x)\le1$（$\forall x\in\overline B$）。
+\end{problem}
+\begin{problem}{三}{15}
+设 $f(x)=x^{2021}+a_{2020}x^{2020}+a_{2019}x^{2019}+\cdots+a_2x^2+a_1x+a_0$ 为整系数多项式，$a_0\ne0$。若对任意 $0\le k\le2020$ 有 $|a_k|\le40$，证明：$f(x)=0$ 的根不可能全为实数。
+\end{problem}
+\begin{problem}{四}{20}
+设 $R=\{0,1,-1\}$，$S$ 为 $R$ 上的 $3$ 阶行列式全体，即 $S=\{\det(a_{ij})_{3\times3}\mid a_{ij}\in R\}$。证明：$S=\{-4,-3,-2,-1,0,1,2,3,4\}$。
+\end{problem}
+\begin{problem}{五}{15}
+设函数 $f$ 在 $[-1,1]$ 内有定义，在 $x=0$ 的某邻域内连续可导，且 $\displaystyle\lim_{x\to0}\frac{f(x)}x=a>0$。证明：级数 $\displaystyle\sum_{n=1}^{\infty}(-1)^nf\bigl(\frac1n\bigr)$ 收敛，$\displaystyle\sum_{n=1}^{\infty}f\bigl(\frac1n\bigr)$ 发散。
+\end{problem}
+\begin{problem}{六}{20}
+设 $\displaystyle f(x)=\ln\sum_{n=1}^{\infty}\frac{e^{nx}}{n^2}$。证明函数 $f$ 在 $(-\infty,0)$ 内为严格凸的，并且对任意 $\xi\in(-\infty,0)$，存在 $x_1,x_2\in(-\infty,0)$ 使得 $\displaystyle f'(\xi)=\frac{f(x_2)-f(x_1)}{x_2-x_1}$。（称 $(a,b)$ 内的函数 $S$ 为严格凸的，如果对任何 $\alpha\in(0,1)$ 以及 $x,y\in(a,b)$、$x\ne y$，成立 $S(\alpha x+(1-\alpha)y)<\alpha S(x)+(1-\alpha)S(y)$。）
+\end{problem}
+\section{初赛补赛试题（数学专业类A卷）}
+
+\begin{problem}{一}{15}
+设 $S$ 为三维欧氏空间中的一个椭球面，$P$ 为空间中的一个固定点，$P$ 不在 $S$ 上。对任意 $X\in S$，记 $X^*$ 为线段 $PX$ 的中点。问所有这样的点 $X^*$ 构成的轨迹是什么曲面？证明你的结论。
+\end{problem}
+\begin{problem}{二}{15}
+计算积分：\[\int_0^{+\infty}\frac{x-x^2+x^3-x^4+\cdots-x^{2018}}{(1+x)^{2021}}\dd x.\]
+\end{problem}
+\begin{problem}{三}{15}
+设 $R=\{0,1,4,9,16\}$，$U$ 为 $R$ 上的 $3$ 阶方阵全体：$U=\{(a_{ij})_{3\times3}\mid a_{ij}\in R\}$，例如
+\[\begin{pmatrix}1&1&0\\0&1&0\\0&0&0\end{pmatrix},\quad\begin{pmatrix}1&4&0\\0&1&0\\0&0&0\end{pmatrix}\]
+便为 $U$ 中的两元。现设 $S$ 为 $U$ 的一个子集。证明：若 $S$ 的元素个数多于 $5^9-5^3-18$，则必存在不同的 $A,B\in S$ 使得 $AB=BA$。
+\end{problem}
+\begin{problem}{四}{20}
+设 $a_1,a_2,a_3$ 为满足 $a_1^2+a_2^2+a_3^2=1$ 的一组实数，$b_1,b_2$ 为满足 $b_1^2+b_2^2=1$ 的一组实数。又设 $M_1$ 为 $5\times3$ 矩阵，其每一行为 $a_1,a_2,a_3$ 的一个排列；$M_2$ 为 $5\times2$ 矩阵，其每一行为 $b_1,b_2$ 的一个排列。令 $M=(M_1,M_2)$，它为 $5\times5$ 矩阵。证明：（1）$(\operatorname{tr}M)^2\le(5+2\sqrt6)\operatorname{rank}M$；（2）$M$ 必有绝对值小于或等于 $\sqrt2+\sqrt3$ 的实特征值 $\lambda$。其中 $\operatorname{tr}M$、$\operatorname{rank}M$ 分别表示 $M$ 的迹和秩。
+\end{problem}
+\begin{problem}{五}{15}
+设 $a_k\in(0,1)$（$1\le k\le2021$），且
+\[(a_{n+2021})^{2022}=a_n+a_{n+1}+\cdots+a_{n+2020},\quad n=1,2,\ldots.\]
+证明：$\displaystyle\lim_{n\to+\infty}a_n$ 存在。
+\end{problem}
+\begin{problem}{六}{20}
+（1）证明：$\displaystyle\lim_{\alpha\to0^+}\sum_{n=1}^{\infty}\frac{\cos(n+\frac12)}{n^{1+\alpha}}=\sum_{n=1}^{\infty}\frac{\cos(n+\frac12)}n$。
+（2）计算 $\displaystyle\lim_{\alpha\to0^+}\sum_{n=1}^{\infty}\frac{\sin n}{n^\alpha}$ 并说明理由。
+\end{problem}
+\section{初赛补赛试题（数学专业类B卷）}
+
+\begin{problem}{一}{15}
+在空间直角坐标系 $Oxyz$ 中，设 $P=(a,b,c)$ 为第一卦限中的点（即 $a,b,c>0$）。求过 $P$ 点的平面 $\sigma$ 的方程，它分别交 $x$ 轴、$y$ 轴和 $z$ 轴的正半轴于 $A,B,C$ 三点，并使得 $P$ 恰为三角形 $ABC$ 的重心。
+\end{problem}
+\begin{problem}{二}{15}
+计算积分：\[\int_0^{+\infty}\frac{x-x^2+x^3-x^4+\cdots-x^{2018}}{(1+x)^{2021}}\dd x.\]
+\end{problem}
+\begin{problem}{三}{15}
+设 $R=\{0,1,4,9,16\}$，$U$ 为 $R$ 上的 $3$ 阶方阵全体：$U=\{(a_{ij})_{3\times3}\mid a_{ij}\in R\}$，例如
+\[\begin{pmatrix}1&1&0\\0&1&0\\0&0&0\end{pmatrix},\quad\begin{pmatrix}1&4&0\\0&1&0\\0&0&0\end{pmatrix}\]
+便为 $U$ 中的两元。现设 $S$ 为 $U$ 的一个子集。证明：若 $S$ 的元素个数多于 $5^9-5^3-18$，则必存在不同的 $A,B\in S$ 使得 $AB=BA$。
+\end{problem}
+\begin{problem}{四}{20}
+设 $a_1,a_2,\ldots,a_n$ 为和为 $1$ 的 $n$ 个正数（$n\ge2$），$A=(a_{ij})_{n\times n}$ 为 $n$ 阶方阵，其每一行均是 $a_1,a_2,\ldots,a_n$ 的一个排列。（1）令 $V_1$ 表示 $A$ 关于特征值 $1$ 的复特征向量空间，试计算 $V_1$ 的维数，并给出 $V_1$ 的一组基。（2）证明：$1$ 作为 $A$ 的特征值，其代数重数也为 $1$。
+\end{problem}
+\begin{problem}{五}{15}
+设 $\displaystyle I(f)=\int_0^\pi(\sin x-f(x))f(x)\dd x$，求遍历 $[0,\pi]$ 上所有连续函数 $f$ 时 $I(f)$ 的最大值。
+\end{problem}
+\begin{problem}{六}{20}
+设 $\alpha>1$，$\displaystyle F_k=[k^\alpha,(k+\frac12)^\alpha)\cap\mathbb N$（$k\ge1$）。试判断级数 $\displaystyle\sum_{n=1}^{\infty}a_n$ 与 $\displaystyle\sum_{n=1}^{\infty}b_n$ 的敛散性，其中
+\[a_n=\begin{cases}\frac1n,&\text{存在 }k\text{ 使得 }n=\min\{F_k\},\\\frac1{n^\alpha},&\text{其他},\end{cases}\quad b_n=\begin{cases}\frac1n,&\text{存在 }k\text{ 使得 }n\in F_k,\\\frac1{n^\alpha},&\text{其他}.\end{cases}\]
+\end{problem}
+\section{决赛低年级组试题（数学专业类）}
+
+\begin{problem}{一}{20}
+填空题（每小题 $5$ 分，保留空格，不附答案）：
+\begin{enumerate}[label=（\arabic*）]
+\item 设函数 $y=y(x)$ 在 $x=0$ 附近由方程 $y+2y^2+y^3=e^{-x}+x-1$ 所确定，且 $y=Ax^2+Bx^3+o(x^3)$（$x\to0$），则 $(A,B)=\underline{\hspace{2cm}}$。
+\item 极限 $\displaystyle\lim_{(x,y)\to(0,0)}(|x|+|y|)^{|xy|}=\underline{\hspace{1.8cm}}$。
+\item 设 $A$ 为 $n\times n$ 实矩阵，$m$ 为正整数，$I$ 为 $n\times n$ 单位矩阵。若 $(I+A)^m=O$，则 $A$ 的行列式 $|A|=\underline{\hspace{1.8cm}}$。
+\item 常微分方程 $y'-\cos x\cdot\sin^2y=\frac12\sin2y$ 的通解为 $\underline{\hspace{2cm}}$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{10}
+空间中有不相交的固定球 $S$ 和固定平面 $\Sigma$，$S$ 的球心在 $P$ 点，半径为 $r$。设 $B$ 是一个球心在 $M$ 点的球，它与 $S$ 外切并和 $\Sigma$ 相切。问：（1）所有可能的 $M$ 构成何种曲面？（2）点 $P$ 与该曲面有何关系？证明你的结论。
+\end{problem}
+\begin{problem}{三}{14}
+给定 $n$ 阶复方阵 $A\ne O$ 及 $n$ 维列向量 $b\in\mathbb C^n$。复系数多项式 $f(x)$ 被称为向量 $b$ 关于 $A$ 的零化多项式是指 $f(A)b=0$ 且 $f(x)\ne0$。在向量 $b$ 关于 $A$ 的零化多项式中，次数最低的首 $1$ 多项式称为向量 $b$ 关于 $A$ 的最小多项式。现设 $p(\lambda)$ 为矩阵 $A$ 的最小多项式。证明：$p(\lambda)$ 必为 $\mathbb C^n$ 中某向量 $b$ 关于 $A$ 的最小多项式。
+\end{problem}
+\begin{problem}{四}{20}
+设 $\alpha>0$，$f$ 在 $[0,+\infty)$ 上二阶可导，且
+\[\lim_{x\to+\infty}\frac{|f(x)|}{x^\alpha}=0,\qquad\varlimsup_{x\to+\infty}x^\alpha|f''(x)|<+\infty.\]
+（1）若 $\alpha\in(0,1]$，证明：$\displaystyle\lim_{x\to+\infty}f'(x)=0$。
+（2）若 $\alpha>1$，试构造满足题设条件的函数 $f$，使得 $\displaystyle\lim_{x\to+\infty}f'(x)=0$ 不成立，且在 $[0,+\infty)$ 的任何子区间上，$f'$ 不恒等于常数。
+\end{problem}
+\begin{problem}{五}{10}
+设 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\mathbb R^{2\times2}$，二元函数 $p(X,Y)$ 被定义为
+\[p:\mathbb R^{2\times2}\times\mathbb R^{2\times2}\longrightarrow\mathbb R,\qquad(X,Y)\longmapsto\operatorname{tr}(XAY^{\mathrm T}),\]
+即 $p(X,Y)=\operatorname{tr}(XAY^{\mathrm T})$，其中 $X,Y\in\mathbb R^{2\times2}$ 为变量，$\operatorname{tr}$ 表示矩阵的迹。
+（1）证明：$p(X,Y)$ 成为实向量空间 $\mathbb R^{2\times2}$ 上的内积的充要条件是 $\displaystyle\begin{cases}a>0,\\4ad>(b+c)^2.\end{cases}$
+（2）进一步，若 $A$ 还使得变换
+\[\sigma:\mathbb R^{2\times2}\longrightarrow\mathbb R^{2\times2},\qquad X\longmapsto\begin{pmatrix}\frac{\sqrt3}2&\frac12\\-\frac12&\frac{\sqrt3}2\end{pmatrix}X\begin{pmatrix}0&1\\-1&0\end{pmatrix}\]
+成为（1）中内积空间 $(\mathbb R^{2\times2},p(X,Y))$ 上的一个正交变换，求 $A$。
+\end{problem}
+\begin{problem}{六}{16}
+证明：（1）函数方程 $e^y-y=e^x-x$ 唯一地确定了一个连续函数 $y=y(x)\in C(-\infty,0]$，满足 $y(0)=0$ 以及 $y(x)\ge0$。进一步，当 $x<0$ 时，成立 $y(x)>0$。
+（2）$y(x)\in C^1(-\infty,0]$，且 $y'(0)=-1$。
+（3）对于 $x<0$，成立 $x+y(x)<0$。进一步，$y(x)\in C^2(-\infty,0]$ 是凹函数，且 $y''(0)=-\frac23$。
+\end{problem}
+\begin{problem}{七}{10}
+设 $n$ 为正整数。证明微分方程
+\[y^{(2n)}-x^2y=|\sin x|\]
+满足初值条件 $y(0)=y''(0)=\cdots=y^{(2n-2)}(0)=1$，$y'(0)=y^{(3)}(0)=\cdots=y^{(2n-1)}(0)=0$ 的解为 $(-\infty,+\infty)$ 上的偶函数并且 $y(x)>1$（$x\ne0$）。
+\end{problem}
+\section{决赛高年级组试题（数学专业类）}
+
+\begin{problem}{一}{20}
+填空题（每小题 $5$ 分，保留空格，不附答案）：
+\begin{enumerate}[label=（\arabic*）]
+\item 设函数 $y=y(x)$ 在 $x=0$ 附近由方程 $y+2y^2+y^3=e^{-x}+x-1$ 所确定，且 $y=Ax^2+Bx^3+o(x^3)$（$x\to0$），则 $(A,B)=\underline{\hspace{2cm}}$。
+\item 极限 $\displaystyle\lim_{(x,y)\to(0,0)}(|x|+|y|)^{|xy|}=\underline{\hspace{1.8cm}}$。
+\item 设 $A$ 为 $n\times n$ 实矩阵，$m$ 为正整数，$I$ 为 $n\times n$ 单位矩阵。若 $(I+A)^m=O$，则 $A$ 的行列式 $|A|=\underline{\hspace{1.8cm}}$。
+\item 常微分方程 $y'-\cos x\cdot\sin^2y=\frac12\sin2y$ 的通解为 $\underline{\hspace{2cm}}$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{10}
+空间中有不相交的固定球 $S$ 和固定平面 $\Sigma$，$S$ 的球心在 $P$ 点，半径为 $r$。设 $B$ 是一个球心在 $M$ 点的球，它与 $S$ 外切并和 $\Sigma$ 相切。问：（1）所有可能的 $M$ 构成何种曲面？（2）点 $P$ 与该曲面有何关系？证明你的结论。
+\end{problem}
+\begin{problem}{三}{14}
+给定 $n$ 阶复方阵 $A\ne O$ 及 $n$ 维列向量 $b\in\mathbb C^n$。复系数多项式 $f(x)$ 被称为向量 $b$ 关于 $A$ 的零化多项式是指 $f(A)b=0$ 且 $f(x)\ne0$。在向量 $b$ 关于 $A$ 的零化多项式中，次数最低的首 $1$ 多项式称为向量 $b$ 关于 $A$ 的最小多项式。现设 $p(\lambda)$ 为矩阵 $A$ 的最小多项式。证明：$p(\lambda)$ 必为 $\mathbb C^n$ 中某向量 $b$ 关于 $A$ 的最小多项式。
+\end{problem}
+\begin{problem}{四}{20}
+设 $\alpha>0$，$f$ 在 $[0,+\infty)$ 上二阶可导，且
+\[\lim_{x\to+\infty}\frac{|f(x)|}{x^\alpha}=0,\qquad\varlimsup_{x\to+\infty}x^\alpha|f''(x)|<+\infty.\]
+（1）若 $\alpha\in(0,1]$，证明：$\displaystyle\lim_{x\to+\infty}f'(x)=0$。
+（2）若 $\alpha>1$，试构造满足题设条件的函数 $f$，使得 $\displaystyle\lim_{x\to+\infty}f'(x)=0$ 不成立，且在 $[0,+\infty)$ 的任何子区间上，$f'$ 不恒等于常数。
+\end{problem}
+\begin{problem}{五}{12}
+证明：在 $\mathbb R$ 上总存在 $2$ 个互不相交的 Borel（博雷尔）集 $A_1$ 和 $A_2$，使得对任意的非空开区间 $J$，成立 $|A_k\cap J|>0$（$k=1,2$），其中 $|E|$ 表示集合 $E$ 的 Lebesgue（勒贝格）测度。
+\end{problem}
+\begin{problem}{六}{12}
+设函数 $f(z)$ 在单位圆内解析，对所有的 $|z|<1$，其实部 $\operatorname{Re}f(z)\ge1$，且 $\operatorname{Re}f(0)=0$。证明：$|a_n|\le2$（$n=1,2,\ldots$），这里 $a_n$ 为 $f(z)$ 的 Taylor 展开式的系数。
+\end{problem}
+\begin{problem}{七}{12}
+设 $p$ 为素数，有限群 $G$ 的阶 $|G|=p^rm$，其中 $r$ 为正整数且 $p\nmid m$。对任意整数 $k$，$0<k\le r$，记 $G$ 的 $p^k$ 阶子群个数为 $N_k$。证明 $N_k\equiv1\pmod p$。
+\end{problem}
+\begin{problem}{八}{12}
+设 $\gamma(s)$，$s\in(0,1)$ 为空间中以弧长为参数的光滑曲线。一个球心在 $x_0$ 点、半径为 $R$ 的球面 $B_R(x_0)$ 称为该曲线在 $\gamma(s_0)$ 点处的密切球面，如果函数 $f(s)=|\gamma(s)-x_0|^2-R^2$ 满足 $f(s_0)=f'(s_0)=f''(s_0)=f^{(3)}(s_0)=0$。若 $\gamma(s)$ 的曲率和挠率均非零，证明该曲线在每一点处均存在唯一的密切球。
+\end{problem}
+\begin{problem}{九}{12}
+设 $p$ 是整数，$p\ge2$，$\beta_0$ 是 $p$ 维未知参数，$X$ 是 $p$ 维随机向量，服从正态分布 $N(0,\Sigma)$，其中 $\Sigma$ 是对称 $p$ 阶正定矩阵。随机误差 $\varepsilon$ 是 $1$ 维随机变量，服从正态分布 $N(0,\sigma^2)$，且与 $X$ 独立，其中 $\sigma^2>0$。记 $\operatorname{sgn}(\cdot)$ 为符号函数，$Y=\operatorname{sgn}(X^{\mathrm T}\beta_0+\varepsilon)$ 是 $1$ 维随机变量。定义
+\[\beta^*\triangleq\underset{\beta\in\mathbb R^p}{\operatorname{argmin}}\;E(Y-X^{\mathrm T}\beta)^2,\]
+其中 $\operatorname{argmin}$ 是使得目标函数达到最小值的点。
+（1）请给出 $\beta^*$ 的显式表示式。
+（2）证明：$\operatorname{cov}(X,Y)=-2\operatorname{cov}\bigl(X,F(-X^{\mathrm T}\beta_0)\bigr)$，其中 $F(\cdot)$ 表示 $\varepsilon$ 的分布函数。
+（3）对任意的 $p$ 维参数向量 $\alpha,\beta$，证明：
+\[E(\alpha^{\mathrm T}X\mid\beta^{\mathrm T}X)=\frac{(\alpha^{\mathrm T}\Sigma\beta)\beta^{\mathrm T}X}{\beta^{\mathrm T}\Sigma\beta}.\]
+（4）证明：$\beta^*$ 与 $\beta_0$ 成比例。要求找到比例因子的显式表达式。
+\end{problem}
+\begin{problem}{十}{12}
+给出 QR 方法求矩阵特征值的算法描述，并证明算法的收敛性。
+\end{problem}
+\chapter{第十四届全国大学生数学竞赛}
+\section{初赛试题（数学专业类A卷）}
+
+\begin{problem}{一}{15}
+在空间直角坐标系中已知单叶双曲面 $S$ 的方程为 $x^2+y^2-z^2=1$。求过点 $P=(1,1,1)$ 并落在单叶双曲面 $S$ 上的两条直线之间的夹角。
+\end{problem}
+\begin{problem}{二}{15}
+设 $\displaystyle\lim_{n\to+\infty}\frac{a_n}{n^2}=a$，$\displaystyle\lim_{n\to+\infty}\frac{b_n}{n^2}=b$。证明极限
+\[\lim_{n\to+\infty}\frac1{n^5}\sum_{k=0}^{n}a_kb_{n-k}\]
+存在并求其值。
+\end{problem}
+\begin{problem}{三}{15}
+设 $A=\begin{pmatrix}2&1\\1&1\end{pmatrix}$，矩阵 $B$ 与 $A$ 可交换，其元素均为正整数且行列式为 $1$。证明存在正整数 $k$ 使得 $B=A^k$。
+\end{problem}
+\begin{problem}{四}{20}
+设 $n\ge2$ 为正整数，证明多项式 $f(x)=x^n-x-1$ 在有理数域 $\mathbb Q$ 上不可约。
+\end{problem}
+\begin{problem}{五}{15}
+设 $\displaystyle\lim_{n\to+\infty}\beta_n=0$，函数 $f$ 在 $[-1,2]$ 上有界，在 $[0,1]$ 上 Riemann（黎曼）可积。证明：
+\[\lim_{n\to+\infty}\frac1n\sum_{k=1}^n f\left(\frac kn+\beta_n\right)=\int_0^1f(x)\dd x.\]
+\end{problem}
+\begin{problem}{六}{20}
+设 $f$ 在 $[0,+\infty)$ 的任意闭区间上 Riemann 可积。对于 $x\ge0$，定义 $\displaystyle F(x)=\int_0^x t^\alpha f(t+x)\dd t$。
+（1）若 $\alpha\in(-1,0)$ 且 $\displaystyle\lim_{x\to+\infty}f(x)=A$，证明：$F$ 在 $[0,+\infty)$ 上一致连续。
+（2）若 $\alpha\in(0,1)$，$f$ 以 $T>0$ 为周期，$\displaystyle\int_0^3 f(t)\dd t=2022$，证明：$F$ 在 $[0,+\infty)$ 上非一致连续。
+\end{problem}
+\section{初赛试题（数学专业类B卷）}
+
+\begin{problem}{一}{15}
+空间直角坐标系中两平面 $x+y+z-3=0$ 和 $x-2y-z+2=0$ 的交线为 $L$。求过点 $(1,2,3)$ 并与直线 $L$ 垂直的平面方程。
+\end{problem}
+\begin{problem}{二}{15}
+设 $\displaystyle\lim_{n\to+\infty}\frac{a_n}{n^2}=a$，$\displaystyle\lim_{n\to+\infty}\frac{b_n}{n^2}=b$。证明极限
+\[\lim_{n\to+\infty}\frac1{n^5}\sum_{k=0}^{n}a_kb_{n-k}\]
+存在并求其值。
+\end{problem}
+\begin{problem}{三}{15}
+设 $A=\begin{pmatrix}2&1\\1&1\end{pmatrix}$，矩阵 $B$ 与 $A$ 可交换，其元素均为正整数且行列式为 $1$。证明存在正整数 $k$ 使得 $B=A^k$。
+\end{problem}
+\begin{problem}{四}{20}
+设
+\[A=\begin{pmatrix}2&0&1\\4&1&x\\4&0&5\end{pmatrix},\qquad B=\begin{pmatrix}\frac83&y_1&y_2\\y_2&\frac83&y_1\\y_1&y_2&\frac83\end{pmatrix}\]
+为复数域上的两个 $3$ 阶方阵，其中 $x,y_1,y_2$ 为未知复数。若已知 $A$ 与 $B$ 有相同的 Jordan（若尔当）标准形，求 $x,y_1,y_2$。
+\end{problem}
+\begin{problem}{五}{15}
+设函数 $\displaystyle f(x)=\frac1{1-x-x^2}$，$\displaystyle a_n=\frac1{n!}f^{(n)}(0)$（$n\ge0$）。证明：级数 $\displaystyle\sum_{n=0}^{\infty}\frac{a_{n+1}}{a_na_{n+2}}$ 收敛，并求它的和。
+\end{problem}
+\begin{problem}{六}{20}
+证明：（1）对任意 $0<a<1$，存在唯一实数 $b>1$ 满足 $a-\ln a=b-\ln b$；（2）对于上述数对 $a,b$ 有 $ab<1$；（3）对于上述数对 $a,b$ 有 $b+\ln a>1$。
+\end{problem}
+\section{初赛补赛试题（数学专业类A卷）}
+
+\begin{problem}{一}{15}
+已知圆柱面经过一条母线 $L_1:\displaystyle\frac{x-1}{1}=\frac{y-1}{0}=\frac{z-1}{1}$，以及两点 $(0,0,2)$ 与 $(1,-1,-1)$。求该圆柱面的表达式。
+\end{problem}
+\begin{problem}{二}{15}
+设 $f$ 是 $[0,1]$ 上的凸函数，求证：
+\[\int_0^1t(1-t)f(t)\dd t\le\frac13\int_0^1\bigl(t^3+(1-t)^3\bigr)f(t)\dd t.\]
+\end{problem}
+\begin{problem}{三}{15}
+设 $n\ge2$，$A$ 为 $n$ 阶实对称阵，$v=(a_1,\ldots,a_n)^{\mathrm T}$ 和 $w=(b_1,\ldots,b_n)^{\mathrm T}$ 分别是 $A$ 关于其特征值 $\mu_1,\mu_2$ 的实特征向量，且 $\mu_1\ne\mu_2$。令
+\[B=\begin{pmatrix}a_1+b_1&a_1+b_2&\cdots&a_1+b_n\\a_2+b_1&a_2+b_2&\cdots&a_2+b_n\\\vdots&\vdots&&\vdots\\a_n+b_1&a_n+b_2&\cdots&a_n+b_n\end{pmatrix},\]
+求矩阵 $B$ 的所有特征值。
+\end{problem}
+\begin{problem}{四}{20}
+设 $A,B$ 为数域 $K$ 上的两个 $n$ 阶矩阵。若存在正整数 $m$ 使得 $AB-BA=A^m$，证明对任何正整数 $k$，矩阵 $A^k+E$ 的行列式等于 $1$，其中 $E$ 为 $n$ 阶单位矩阵。
+\end{problem}
+\begin{problem}{五}{15}
+设 $x_0,y_0\in\mathbb R$，对于 $n\ge0$，定义
+\[\begin{cases}x_{n+1}=\dfrac1{x_n^2+x_ny_n+2y_n^2+1},\\[6pt]y_{n+1}=\dfrac1{2x_n^2+x_ny_n+y_n^2+1}.\end{cases}\]
+证明：（1）$\displaystyle\lim_{n\to+\infty}(x_n-y_n)=0$；（2）点列 $\{x_n\}$ 收敛。
+\end{problem}
+\begin{problem}{六}{20}
+设 $\displaystyle\psi(s)=\int_0^{+\infty}\frac{\ln(1+sx)}{x(1+x)}\dd x$。证明：（1）$\displaystyle\psi(1)=\frac{\pi^2}{6}$；（2）对于 $s>0$，有 $\displaystyle\psi(s)+\psi(\frac1s)=\frac{\pi^2}{3}+\frac12\ln^2s$。
+\end{problem}
+\section{初赛补赛试题（数学专业类B卷）}
+
+\begin{problem}{一}{15}
+给定三个曲面
+\[\begin{cases}\pi_1:x+y+z+1=0,\\\pi_2:x+\lambda y+\mu z-1=0,\\\pi_3:x+\lambda^2y+\mu^2z=0,\end{cases}\]
+其中 $\lambda,\mu\in\mathbb R$。求 $\pi_1,\pi_2,\pi_3$ 交于一点的条件，并求该交点的坐标。
+\end{problem}
+\begin{problem}{二}{15}
+设 $f$ 是 $[0,1]$ 上的凸函数，求证：
+\[\int_0^1t(1-t)f(t)\dd t\le\frac13\int_0^1\bigl(t^3+(1-t)^3\bigr)f(t)\dd t.\]
+\end{problem}
+\begin{problem}{三}{15}
+设 $n\ge2$，$A$ 为 $n$ 阶实对称阵，$v=(a_1,\ldots,a_n)^{\mathrm T}$ 和 $w=(b_1,\ldots,b_n)^{\mathrm T}$ 分别是 $A$ 关于其特征值 $\mu_1,\mu_2$ 的实特征向量，且 $\mu_1\ne\mu_2$。令
+\[B=\begin{pmatrix}a_1+b_1&a_1+b_2&\cdots&a_1+b_n\\a_2+b_1&a_2+b_2&\cdots&a_2+b_n\\\vdots&\vdots&&\vdots\\a_n+b_1&a_n+b_2&\cdots&a_n+b_n\end{pmatrix},\]
+求矩阵 $B$ 的所有特征值。
+\end{problem}
+\begin{problem}{四}{20}
+设 $A=(a_{ij})$ 为 $n$ 阶实方阵，所有元素 $a_{ij}$ 皆非负，且对任意 $i=1,2,\ldots,n$ 有 $\displaystyle\sum_{\substack{1\le j\le n\\j\ne i}}a_{ij}<1$。证明：矩阵 $E+A$ 的行列式必大于 $0$，这里 $E$ 为 $n$ 阶单位矩阵。
+\end{problem}
+\begin{problem}{五}{15}
+设 $f$ 在 $[0,1]$ 上连续可微，在 $(0,1)$ 内三阶可导，$f(0)=2$，$f(1)=1$，$f'(0)=0$，$f'(1)=4$。证明：存在 $\xi\in(0,1)$ 使得 $f^{(3)}(\xi)=24+24\xi$。
+\end{problem}
+\begin{problem}{六}{20}
+设 $\displaystyle f_k(x)=\begin{cases}\sin^k\frac1x,&x\ne0,\\0,&x=0.\end{cases}$ 试问：$f_2,f_3$ 在 $(-\infty,+\infty)$ 上是否有原函数？请证明你的结论。
+\end{problem}
+\section{初赛第二次补赛试题（数学专业类A卷）}
+
+\begin{problem}{一}{15}
+在空间直角坐标系中设单叶双曲面 $S$ 的方程为 $x^2+y^2-z^2=1$。求 $S$ 上所有可能的点 $P=(a,b,c)$，使得过 $P$ 点且落在 $S$ 上的两条直线均平行于平面 $x+y-z=0$。
+\end{problem}
+\begin{problem}{二}{15}
+设 $\Gamma=\{\{x_n\}\mid x_n=0,2\}$，即 $\Gamma$ 为全体各项为 $0$ 或 $2$ 的数列构成的集合。对于任何 $x=\{x_n\}\in\Gamma$，令
+\[\Pi(x)=\sum_{n=1}^{\infty}\frac{x_n}{3^n},\qquad f(x)=\lim_{n\to+\infty}\frac{x_1+x_2+\cdots+x_n}{n}.\]
+证明：（1）$\Pi$ 是单射；（2）集合 $\Pi(\Gamma)$ 中的每一点均为 $\Pi(\Gamma)$ 的聚点；（3）$f(\Gamma)=[0,2]$。
+\end{problem}
+\begin{problem}{三}{15}
+设 $n\ge2$，$A_1,A_2,\ldots,A_n$ 为数域 $K$ 上的方阵，它们的极小多项式两两互素。证明：给定数域 $K$ 上的任意多项式 $f_1(x),\ldots,f_n(x)\in K[x]$，存在多项式 $f(x)\in K[x]$，使得对所有 $i=1,2,\ldots,n$ 有 $f(A_i)=f_i(A_i)$。
+\end{problem}
+\begin{problem}{四}{20}
+设 $A,B$ 都是秩为 $r$ 的 $n$ 阶不可逆实矩阵，$I$ 和 $J$ 是集合 $\{1,2,\ldots,n\}$ 的两个 $r+1$ 元子集。用 $\mathbb R^{n\times n}$ 表示所有 $n$ 阶实矩阵构成的集合，令
+\[V=\{C=(c_{ij})_{n\times n}\in\mathbb R^{n\times n}\mid c_{ij}=0,\ \text{若 }i\notin I\text{ 或 }j\notin J\}.\]
+证明：存在 $0\ne C\in V$ 使得 $ACB=O$。
+\end{problem}
+\begin{problem}{五}{15}
+设 $f$ 与 $g$ 在 $[a,b]$ 上可导，且对任何 $x\in[a,b]$，$g'(x)\ne0$。又 $\displaystyle\int_a^bf(x)\dd x=\int_a^bf(x)g(x)\dd x=0$。证明：存在 $\xi\in(a,b)$ 使得 $f'(\xi)=0$。
+\end{problem}
+\begin{problem}{六}{20}
+设 $\displaystyle A=\bigl\{\sqrt{m/n}\mid m,n\text{ 为正整数}\bigr\}\setminus\mathbb Q$，$\displaystyle x_0=\sum_{n=0}^{\infty}\frac1{10^{n!}}$。对于 $x>0$，定义
+\[f(x)=\begin{cases}0,&x\text{ 为无理数},\\\dfrac1{q^\alpha},&x=\dfrac pq\text{ 为既约分数}.\end{cases}\]
+证明：（1）对任何 $x\in A$，存在常数 $M_x>0$，使得对任何既约分数 $\frac pq$ 都有 $\displaystyle\bigl|x-\frac pq\bigr|\ge\frac{M_x}{q^2}$；（2）$f$ 在 $A$ 中每个点可微的充要条件是 $\alpha>2$；（3）对任何 $\alpha$，函数 $f$ 在 $x_0$ 处均不可微。
+\end{problem}
+\section{初赛第二次补赛试题（数学专业类B卷）}
+
+\begin{problem}{一}{15}
+设空间直角坐标系中三角形 $ABC$ 的三个顶点坐标为 $A=(1,2,3)$、$B=(2,3,1)$、$C=(3,1,2)$。又设 $M$ 为三角形 $ABC$ 的三个中线交点（重心）。求过点 $M$、与三角形 $ABC$ 垂直且与直线 $BC$ 平行的平面方程。
+\end{problem}
+\begin{problem}{二}{15}
+设 $\Gamma=\{\{x_n\}\mid x_n=0,2\}$，即 $\Gamma$ 为全体各项为 $0$ 或 $2$ 的数列构成的集合。对于任何 $x=\{x_n\}\in\Gamma$，令
+\[\Pi(x)=\sum_{n=1}^{\infty}\frac{x_n}{3^n},\qquad f(x)=\lim_{n\to+\infty}\frac{x_1+x_2+\cdots+x_n}{n}.\]
+证明：（1）$\Pi$ 是单射；（2）集合 $\Pi(\Gamma)$ 中的每一点均为 $\Pi(\Gamma)$ 的聚点；（3）$f(\Gamma)=[0,2]$。
+\end{problem}
+\begin{problem}{三}{15}
+设 $n\ge2$，$A_1,A_2,\ldots,A_n$ 为数域 $K$ 上的方阵，它们的极小多项式两两互素。证明：给定数域 $K$ 上的任意多项式 $f_1(x),\ldots,f_n(x)\in K[x]$，存在多项式 $f(x)\in K[x]$，使得对所有 $i=1,2,\ldots,n$ 有 $f(A_i)=f_i(A_i)$。
+\end{problem}
+\begin{problem}{四}{20}
+设 $3$ 阶实对称矩阵 $A$ 的三个特征值为 $-1,1,1$。又 $A$ 的与特征值 $-1$ 相对应的一个特征向量为 $p=(0,0,1)^{\mathrm T}$，求 $A$。
+\end{problem}
+\begin{problem}{五}{15}
+设 $x\in[0,1]$，$\displaystyle y_1=\frac x2$，$\displaystyle y_{n+1}=\frac{x-y_n^2}{2}$（$n\ge1$）。证明：$\displaystyle\lim_{n\to+\infty}y_n$ 存在，并求其值。
+\end{problem}
+\begin{problem}{六}{20}
+设 $a>1$，在 $[0,+\infty)$ 上定义函数 $f$：
+\[f(x)=\begin{cases}-1,&x\in[0,a),\\(-1)^{k+1},&x\in[a^k,a^{k+1}),\ k\ge1.\end{cases}\]
+定义 $\displaystyle a_n=\int_0^nf(x)\dd x$。求
+\[A=\bigl\{\beta\in\mathbb R\mid\sum_{n=1}^{\infty}\frac{a_n}{n^\beta}\text{ 绝对收敛}\bigr\},\qquad B=\bigl\{\beta\in\mathbb R\mid\sum_{n=1}^{\infty}\frac{a_n}{n^\beta}\text{ 收敛}\bigr\}.\]
+\end{problem}
+\section{决赛低年级组试题（数学专业类）}
+
+\begin{problem}{一}{20}
+填空题（每小题 $5$ 分，保留空格，不附答案）：
+\begin{enumerate}[label=（\arabic*）]
+\item 由方程 $\displaystyle\begin{cases}x+y=t,\\x^2-y^2=t\end{cases}$ 确定的曲线 $\displaystyle\begin{cases}x=x(t),\\y=y(t)\end{cases}$ 在 $(1,0)$ 处的切线方程为 $\underline{\hspace{2cm}}$。
+\item 记 $L$ 为曲线 $\displaystyle\begin{cases}x^2+y^2+z^2=1,\\x+2y+z=0\end{cases}$，则曲线积分 $\displaystyle\int_L(2x^2+x+y^2+y)\dd s=\underline{\hspace{2cm}}$。
+\item 设 $A$ 为 $n\times n$ 实矩阵。若 $A^n=O$ 但 $A^{n-1}\ne O$，则 $A$ 的秩为 $\underline{\hspace{2cm}}$。
+\item 设 $\mathbb R$ 上函数 $f$ 具有连续的一阶导数，且满足 $\displaystyle f(x)=\int_0^x(x-t)f'(t)\dd t+x^2$（$x\in\mathbb R$），则 $f(x)=\underline{\hspace{2cm}}$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{10}
+设二次曲线 $Ax^2+Bxy+Cy^2+Dx+Ey+F=0$，经过正交变换 $\displaystyle\begin{pmatrix}x\\y\end{pmatrix}=Q\begin{pmatrix}x'\\y'\end{pmatrix}$ 得此曲线的另一表达式。
+（1）求证 $B^2-4AC$ 与 $F$ 为上述正交变换的不变量；（2）给出在上述正交变换下，交叉项 $x'y'$ 系数为零的充要条件。
+\end{problem}
+\begin{problem}{三}{14}
+设实系数多项式 $f(x)=a_0+a_1x+\cdots+a_mx^m$，其中 $a_m\ne0$、$m\ge1$、$\displaystyle\sum_{k=0}^{m}a_k=a\ne0$、$\displaystyle\sum_{k=1}^{m}ka_k=b\ne0$。证明：对任意大于等于 $2$ 的自然数 $n$ 以及任意的 $\varepsilon\ne0$，必存在 $n$ 阶复方阵 $C$，使得
+\[f(C)=\begin{pmatrix}a&\varepsilon&&&\\&\ddots&\ddots&&\\&&a&\varepsilon\\&&&a\end{pmatrix}_{n\times n}.\]
+\end{problem}
+\begin{problem}{四}{20}
+设 $q_1,q_2,\ldots,q_n,\ldots$ 为有理数集 $\mathbb Q$ 的一个排列，满足 $|q_n|<n$（$\forall n\ge1$）。又设 $r\in(0,1)$，$\displaystyle g(x)=\sum_{n=1}^{\infty}r^n(x-q_n)^{1/3}$。证明：
+（1）$g$ 在 $\mathbb R$ 上连续且严格单增，集合 $E=\{g(q)\mid q\in\mathbb Q\}$ 的闭包为 $\mathbb R$；
+（2）$\displaystyle\lim_{x\to t}\frac{g(x)-g(t)}{x-t}=\sum_{n=1}^{\infty}\frac{r^n}{3(t-q_n)^{2/3}}$，这里我们规定 $\frac10=+\infty$；
+（3）$g$ 的反函数 $f$ 处处可导，且 $f'$ 在 $E$ 上为零；
+（4）对任意 $a<b$，存在不同的 $\xi,\eta\in(a,b)$，使得 $\displaystyle f'(\xi)=f'(\eta)=\frac{f(b)-f(a)}{b-a}$。
+\end{problem}
+\begin{problem}{五}{10}
+设 $A$ 为复数域上的 $4$ 阶幂等阵（即 $A^2=A$）。证明：存在复数 $c_0,c_1,c_2,c_3$ 使得 $A$ 相似于
+\[\begin{pmatrix}c_0&c_1&c_2&c_3\\c_3&c_0&c_1&c_2\\c_2&c_3&c_0&c_1\\c_1&c_2&c_3&c_0\end{pmatrix}.\]
+\end{problem}
+\begin{problem}{六}{16}
+设 $f$ 是 $[0,1]$ 上的可积函数，$\alpha>0$ 是常数。证明：
+\[\lim_{x\to0^+}\frac1x\int_0^x f(t)\dd t\]
+存在当且仅当 $\displaystyle\lim_{x\to0^+}\frac1{x^\alpha}\int_0^x t^{\alpha-1}f(t)\dd t$ 存在。
+\end{problem}
+\begin{problem}{七}{10}
+求在 $\mathbb R$ 上处处可微且满足 $\displaystyle\left(\frac{\dd y}{\dd x}\right)^2=4-y^2$ 的所有实函数 $y=y(x)$。
+\end{problem}
+\section{决赛高年级组试题（数学专业类）}
+
+\begin{problem}{一}{20}
+填空题（每小题 $5$ 分，保留空格，不附答案）：
+\begin{enumerate}[label=（\arabic*）]
+\item 由方程 $\displaystyle\begin{cases}x+y=t,\\x^2-y^2=t\end{cases}$ 确定的曲线 $\displaystyle\begin{cases}x=x(t),\\y=y(t)\end{cases}$ 在 $(1,0)$ 处的切线方程为 $\underline{\hspace{2cm}}$。
+\item 记 $L$ 为曲线 $\displaystyle\begin{cases}x^2+y^2+z^2=1,\\x+2y+z=0\end{cases}$，则曲线积分 $\displaystyle\int_L(2x^2+x+y^2+y)\dd s=\underline{\hspace{2cm}}$。
+\item 设 $A$ 为 $n\times n$ 实矩阵。若 $A^n=O$ 但 $A^{n-1}\ne O$，则 $A$ 的秩为 $\underline{\hspace{2cm}}$。
+\item 设 $\mathbb R$ 上函数 $f$ 具有连续的一阶导数，且满足 $\displaystyle f(x)=\int_0^x(x-t)f'(t)\dd t+x^2$（$x\in\mathbb R$），则 $f(x)=\underline{\hspace{2cm}}$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{10}
+设二次曲线 $Ax^2+Bxy+Cy^2+Dx+Ey+F=0$，经过正交变换 $\displaystyle\begin{pmatrix}x\\y\end{pmatrix}=Q\begin{pmatrix}x'\\y'\end{pmatrix}$ 得此曲线的另一表达式。
+（1）求证 $B^2-4AC$ 与 $F$ 为上述正交变换的不变量；（2）给出在上述正交变换下，交叉项 $x'y'$ 系数为零的充要条件。
+\end{problem}
+\begin{problem}{三}{14}
+设实系数多项式 $f(x)=a_0+a_1x+\cdots+a_mx^m$，其中 $a_m\ne0$、$m\ge1$、$\displaystyle\sum_{k=0}^{m}a_k=a\ne0$、$\displaystyle\sum_{k=1}^{m}ka_k=b\ne0$。证明：对任意大于等于 $2$ 的自然数 $n$ 以及任意的 $\varepsilon\ne0$，必存在 $n$ 阶复方阵 $C$，使得
+\[f(C)=\begin{pmatrix}a&\varepsilon&&&\\&\ddots&\ddots&&\\&&a&\varepsilon\\&&&a\end{pmatrix}_{n\times n}.\]
+\end{problem}
+\begin{problem}{四}{20}
+设 $q_1,q_2,\ldots,q_n,\ldots$ 为有理数集 $\mathbb Q$ 的一个排列，满足 $|q_n|<n$（$\forall n\ge1$）。又设 $r\in(0,1)$，$\displaystyle g(x)=\sum_{n=1}^{\infty}r^n(x-q_n)^{1/3}$。证明：
+（1）$g$ 在 $\mathbb R$ 上连续且严格单增，集合 $E=\{g(q)\mid q\in\mathbb Q\}$ 的闭包为 $\mathbb R$；
+（2）$\displaystyle\lim_{x\to t}\frac{g(x)-g(t)}{x-t}=\sum_{n=1}^{\infty}\frac{r^n}{3(t-q_n)^{2/3}}$，这里我们规定 $\frac10=+\infty$；
+（3）$g$ 的反函数 $f$ 处处可导，且 $f'$ 在 $E$ 上为零；
+（4）对任意 $a<b$，存在不同的 $\xi,\eta\in(a,b)$，使得 $\displaystyle f'(\xi)=f'(\eta)=\frac{f(b)-f(a)}{b-a}$。
+\end{problem}
+\begin{problem}{五}{12}
+设 $x\in\mathbb R$，记 $\displaystyle x=\sum_{n=0}^{\infty}\frac{x_n}{10^n}$，其中 $x_n$（$n\ge0$）为整数，当 $n\ge1$ 时，$0\le x_n\le9$。除一零测集外，各点的表示唯一。对于 $n\ge1$，定义
+\[\varphi_n(x)=\begin{cases}1,&x_n\text{ 为偶数},\\-1,&x_n\text{ 为奇数}.\end{cases}\]
+证明：若 $f\in L^1(\mathbb R)$，则 $\displaystyle\lim_{n\to\infty}\int_{\mathbb R}f(x)\varphi_n(x)\dd x=0$。
+\end{problem}
+\begin{problem}{六}{12}
+设 $a_0=1$，$a_1\ne0$，函数 $\displaystyle f(z)=\sum_{n=0}^{\infty}a_nz^n$ 在 $|z|<1$ 内解析。证明：（1）若 $\displaystyle\sum_{n=2}^{\infty}n|a_n|<|a_1|$，则 $f$ 在 $|z|<1$ 内单叶；（2）若在 $|z|<1$ 内，$\operatorname{Re}f(z)\ge0$，则 $|a_1|\le2$。
+\end{problem}
+\begin{problem}{七}{12}
+设环 $R$ 的任意理想都是有限生成的，证明：$R$ 到自身的满同态一定是同构。
+\end{problem}
+\begin{problem}{八}{12}
+（1）设庞加莱上半平面 $\mathbb H^2=\{(x,y)\in\mathbb R^2\mid y>0\}$ 带有 Riemann 度量 $\displaystyle\dd s^2=\frac{\dd x^2+\dd y^2}{y^2}$，证明 $\mathbb H^2$ 的测地线为圆心在 $x$ 轴上的上半圆或者为平行于 $y$ 轴的直线。
+（2）对于半径为 $r$ 的球面 $S^2=\{(x,y,z)\in\mathbb R^3\mid x^2+y^2+z^2=r^2\}$，称经过球心的平面与球面的交线为大圆。求球面上的测地线方程，并说明球面上的大圆是测地线。
+（3）阐明（1）和（2）的几何意义。
+\end{problem}
+\begin{problem}{九}{12}
+设 $(T_n)_{n\in\mathbb N}$ 为一列独立同分布随机变量且其共同分布为参数为 $1$ 的指数分布。定义
+\[S_0=0,\quad S_n=T_1+T_2+\cdots+T_n,\ n\ge1,\]
+以及 $\displaystyle N_t:=\max\{n\ge0\mid S_n\le t\}$（$t\ge0$）。
+（1）求 $S_n$ 的概率分布函数以及 $N_t$ 的概率分布列；
+（2）假定 $f\in L^1([0,1])$ 为一可积函数，试证明
+\[E\left(\int_0^1f(s)\dd N_s\right)=E\left(\sum_{n=1}^{\infty}f(S_n)\boldsymbol{1}_{\{S_n\le1\}}\right)=\int_0^1f(s)\dd s;\]
+（3）基于上述等式构造计算积分 $\displaystyle\int_0^1f(s)\dd s$ 的 Monte Carlo（蒙特卡罗）算法。
+\end{problem}
+\begin{problem}{十}{12}
+设 $A$ 是 $n$ 阶实方阵。（1）给出矩阵 $A$ 的 LU 分解的算法描述；（2）分析 LU 分解算法的运算量（复杂度）；（3）证明：$A$ 具有唯一的 LU 分解当且仅当 $A$ 的前 $n-1$ 阶顺序主子式均不为零。
+\end{problem}
+
+\chapter{第十五届全国大学生数学竞赛}
+\section{初赛试题（数学专业类A卷）}
+
+\begin{problem}{一}{15}
+在空间中给定直线 $L$ 及直线外定点 $P$。设 $M$ 是过 $P$ 点且与直线 $L$ 相切的球面的球心。问：所有可能的球心 $M$ 构成何种曲面？证明你的结论。
+\end{problem}
+\begin{problem}{二}{15}
+设 $f(x,y,z)=x^2+(y^2+z^2)(1-x)^3$。
+\begin{enumerate}[label=（\arabic*）]
+\item 计算 $f$ 的驻点。
+\item 求 $f$ 在 $\Sigma$ 上的最小值，其中 $\Sigma$ 是 $\{(x,y,z)\mid |x|\le2,\ y^2+z^2\le4\}$ 的边界。
+\item 求 $f$ 在椭球 $x^2+\dfrac{y^2}{2}+\dfrac{z^2}{3}\le1$ 上的最小值。
+\end{enumerate}
+\end{problem}
+\begin{problem}{三}{20}
+设 $V$ 是复数域 $\mathbb C$ 上的 $n$ 维线性空间，$A$ 是 $V$ 上的一个线性变换。证明：存在 $\alpha\in V$，使得 $\{\alpha,A\alpha,\ldots,A^{n-1}\alpha\}$ 成为 $V$ 的一组基，当且仅当对于 $A$ 的任一特征值 $\lambda$，$\lambda$ 的几何重数为 $1$。
+\end{problem}
+\begin{problem}{四}{15}
+设 $n\ge3$ 为自然数，$\theta=\dfrac{2\pi}{n}$。对任意 $1\le s,t\le n$，取 $a_{st}=\sin(s+t)\theta$。令矩阵 $A=(a_{st})_{n\times n}$，计算 $E+A^{2023}$ 的行列式，其中 $E$ 为 $n$ 阶单位矩阵。
+\end{problem}
+\begin{problem}{五}{15}
+设 $E\subset\mathbb R^n$ 非空有界，$c\in\mathbb R^n$，$c$ 非零。用 $\operatorname{diam}E=\sup\limits_{x,y\in E}\|x-y\|$ 表示 $E$ 的直径，记 $E+c=\{x+c\mid x\in E\}$。证明：
+\[\operatorname{diam}E<\operatorname{diam}\bigl(E\cup(E+c)\bigr).\]
+\end{problem}
+\begin{problem}{六}{20}
+设 $a=\sqrt[3]{3}$，$x_1=a$，$x_{n+1}=a^{x_n}$（$n=1,2,\ldots$）。证明：数列 $\{x_n\}_{n=1}^{\infty}$ 极限存在，但不是 $3$。
+\end{problem}
+\section{初赛试题（数学专业类B卷）}
+
+\begin{problem}{一}{15}
+在空间中给定两不同点 $P$ 和 $Q$。过 $P$ 点直线 $L(P)$ 和过 $Q$ 点直线 $L(Q)$ 正交于点 $M$。问：所有可能的正交点 $M$ 构成何种曲面？证明你的结论。
+\end{problem}
+\begin{problem}{二}{15}
+设 $f(x,y,z)=x^2+(y^2+z^2)(1-x)^3$。
+\begin{enumerate}[label=（\arabic*）]
+\item 计算 $f$ 的驻点。
+\item 求 $f$ 在 $\Sigma$ 上的最小值，其中 $\Sigma$ 是 $\{(x,y,z)\mid |x|\le2,\ y^2+z^2\le4\}$ 的边界。
+\item 求 $f$ 在椭球 $x^2+\dfrac{y^2}{2}+\dfrac{z^2}{3}\le1$ 上的最小值。
+\end{enumerate}
+\end{problem}
+\begin{problem}{三}{20}
+设 $V$ 是复数域 $\mathbb C$ 上的 $n$ 维线性空间，$A$ 是 $V$ 上的一个线性变换。证明：存在 $\alpha\in V$，使得 $\{\alpha,A\alpha,\ldots,A^{n-1}\alpha\}$ 成为 $V$ 的一组基，当且仅当对于 $A$ 的任一特征值 $\lambda$，$\lambda$ 的几何重数为 $1$。
+\end{problem}
+\begin{problem}{四}{15}
+证明对任意 $n$ 阶方阵 $A$，存在主对角线上元素为 $1$ 或 $-1$ 的 $n$ 阶对角矩阵 $J$，使得 $A+J$ 可逆。
+\end{problem}
+\begin{problem}{五}{15}
+设 $f(x)=x^n(1-x)^n$，
+\[F(x)=f(x)-f''(x)+f^{(4)}(x)-\cdots+(-1)^n f^{(2n)}(x).\]
+计算并化简 $\displaystyle\frac{\mathrm d}{\mathrm dx}\bigl(F'(x)\sin x-F(x)\cos x\bigr)$。
+\end{problem}
+\begin{problem}{六}{20}
+设非负函数 $f$ 在 $[0,+\infty)$ 上连续可微，无穷积分 $\displaystyle\int_0^{+\infty}f(x)\dd x$ 收敛，且存在 $[0,+\infty)$ 上的非负函数 $g$，使得
+\[f'(x)\le g(x),\quad x\ge0.\]
+分别就下列三种情形，证明 $\displaystyle\lim_{x\to+\infty}f(x)=0$。
+\begin{enumerate}[label=（\arabic*）]
+\item $\displaystyle\int_0^{+\infty}g(x)\dd x$ 收敛。
+\item $g(x)=C>0$，其中 $C$ 为常数。
+\item $g(x)=Cf^p(x)$，其中 $C>0$、$p>0$ 为常数。
+\end{enumerate}
+\end{problem}
+\section{决赛试题（数学专业类低年级组）}
+
+\begin{problem}{一}{20}
+填空题（每小题 $5$ 分）。
+\begin{enumerate}[label=（\arabic*）]
+\item 将 $24$ 阶实对称矩阵按合同关系进行分类，即两个 $24$ 阶实对称矩阵属于同一类当且仅当它们相互合同，则共有\underline{\hspace{2cm}}类。
+\item 设 $f(x)=e^{-x^2}$，则极限 $\displaystyle\lim_{n\to+\infty}\frac1n\sum_{k=1}^{n}(-1)^{k-1}f\!\left(\frac{k}{n}\right)=\underline{\hspace{2cm}}$。
+\item 设 $f$ 是 $[0,1]$ 上的连续函数，$\displaystyle\int_0^1 x^k f(x)\dd x=a_k$（$k=0,1,2$），则
+\[\int_0^1\dd x\int_0^x\dd y\int_0^y f(z)\dd z=\underline{\hspace{2cm}}.\]
+\item 微分方程 $xy'+y=\cos x$ 定义在 $(-\infty,+\infty)$ 上的全局解为\underline{\hspace{2cm}}。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{10}
+在空间直角坐标系中，设椭球面 $S$ 的方程为
+\[x^2+2y^2+3z^2=4.\]
+过动点 $P=(x,y,z)$ 存在三条互相垂直的射线与椭球面 $S$ 相切，求动点 $P$ 满足的方程。
+\end{problem}
+\begin{problem}{三}{14}
+设 $A\in\mathbb R^{n\times n}$，$E$ 为单位矩阵。求证 $A^4=E$ 当且仅当
+\[\rank(E-A)+\rank(E+A+A^2+A^3)=n.\]
+\end{problem}
+\begin{problem}{四}{20}
+设 $f,g$ 是 $[0,1]$ 上有正下界的 Riemann 可积函数。又设
+\[\int_0^1 f(x)\dd x=\int_0^1 g(x)\dd x,\qquad
+\delta=\int_0^1|f(x)-g(x)|\dd x>0.\]
+\begin{enumerate}[label=（\arabic*）]
+\item 证明：$\displaystyle\int_0^1f(x)\dd x<\int_0^1\frac{f^2(x)}{g(x)}\dd x$。
+\item 若进一步假设 $f,g$ 分段常值，$\displaystyle\int_0^1f(x)\dd x=1$，$\delta=\dfrac32$，试给出在此种条件下 $\displaystyle\int_0^1\frac{f^2(x)}{g(x)}\dd x$ 的下确界。
+\end{enumerate}
+\end{problem}
+\begin{problem}{五}{10}
+设 $A$ 为 $n$（$n\ge3$）阶实可逆矩阵，且 $A^k$ 相似于 $A$ 对 $k=1,2,\ldots,n!-1,n!$ 成立，证明：对一切正整数 $k$ 皆有 $A^k$ 相似于 $A$。
+\end{problem}
+\begin{problem}{六}{16}
+设 $0<a_1<a_2$，
+\[a_{n+1}=\ln\!\left(e^{a_n}+\frac{a_n-a_{n-1}}{a_{n-1}}\right),\qquad n=2,3,\ldots.\]
+求证：$\{a_n\}$ 单调递增且有界。
+\end{problem}
+\begin{problem}{七}{10}
+设 $f,g$ 为 $(-\infty,+\infty)$ 上的连续函数且当 $x\ne0$ 时，$xf(x)>0$。证明方程 $x''+f(x')+g(x)=0$ 没有非常数的周期解 $x(\cdot)$。
+\end{problem}
+\section{决赛试题（数学专业类高年级组）}
+
+\begin{problem}{一}{20}
+填空题（每小题 $5$ 分）。
+\begin{enumerate}[label=（\arabic*）]
+\item 将 $24$ 阶实对称矩阵按合同关系进行分类，即两个 $24$ 阶实对称矩阵属于同一类当且仅当它们相互合同，则共有\underline{\hspace{2cm}}类。
+\item 设 $f(x)=e^{-x^2}$，则极限 $\displaystyle\lim_{n\to+\infty}\frac1n\sum_{k=1}^{n}(-1)^{k-1}f\!\left(\frac{k}{n}\right)=\underline{\hspace{2cm}}$。
+\item 设 $f$ 是 $[0,1]$ 上的连续函数，$\displaystyle\int_0^1 x^k f(x)\dd x=a_k$（$k=0,1,2$），则
+\[\int_0^1\dd x\int_0^x\dd y\int_0^y f(z)\dd z=\underline{\hspace{2cm}}.\]
+\item 微分方程 $xy'+y=\cos x$ 定义在 $(-\infty,+\infty)$ 上的全局解为\underline{\hspace{2cm}}。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{10}
+在空间直角坐标系中，设椭球面 $S$ 的方程为
+\[x^2+2y^2+3z^2=4.\]
+过动点 $P=(x,y,z)$ 存在三条互相垂直的射线与椭球面 $S$ 相切，求动点 $P$ 满足的方程。
+\end{problem}
+\begin{problem}{三}{14}
+设 $A\in\mathbb R^{n\times n}$，$E$ 为单位矩阵。求证 $A^4=E$ 当且仅当
+\[\rank(E-A)+\rank(E+A+A^2+A^3)=n.\]
+\end{problem}
+\begin{problem}{四}{20}
+设 $f,g$ 是 $[0,1]$ 上有正下界的 Riemann 可积函数。又设
+\[\int_0^1 f(x)\dd x=\int_0^1 g(x)\dd x,\qquad
+\delta=\int_0^1|f(x)-g(x)|\dd x>0.\]
+\begin{enumerate}[label=（\arabic*）]
+\item 证明：$\displaystyle\int_0^1f(x)\dd x<\int_0^1\frac{f^2(x)}{g(x)}\dd x$。
+\item 若进一步假设 $f,g$ 分段常值，$\displaystyle\int_0^1f(x)\dd x=1$，$\delta=\dfrac32$，试给出在此种条件下 $\displaystyle\int_0^1\frac{f^2(x)}{g(x)}\dd x$ 的下确界。
+\end{enumerate}
+\end{problem}
+\begin{problem}{五}{12}
+设 $f$ 在 $[0,1]$ 上连续可微，$W=\{x\in[0,1]\mid f'(x)=0\}$，$E=\{f(x)\mid x\in W\}$。证明：$E$ 是零测度集。
+\end{problem}
+\begin{problem}{六}{12}
+\begin{enumerate}[label=（\arabic*）]
+\item 设 $n\ge3$，$f$ 是以 $a_1,a_2,\ldots,a_n$ 为简单零点的 $n$ 次多项式，$m$ 为整数（$0\le m\le n-2$），证明：
+\[\sum_{k=1}^n\frac{a_k^m}{f'(a_k)}=0.\]
+\item 若 $f$ 在 $|z|\le1$ 上解析，证明：当 $|z|<1$ 时，
+\[\int_0^{2\pi}\bigl|f(e^{\mathrm i\theta})\bigr|\dd\theta\ge(1-|z|^2)|f(z)|.\]
+\end{enumerate}
+\end{problem}
+\begin{problem}{七}{12}
+设 $p$ 为素数，$n$ 为正整数，有限群 $G$ 的阶为 $p^n$。证明对任意 $0\le k\le n$，群 $G$ 有 $p^k$ 阶正规子群。
+\end{problem}
+\begin{problem}{八}{12}
+在空间直角坐标系中，设悬链面 $S$ 的方程为
+\[x(u,v)=(\cosh u\cos v,\ \cosh u\sin v,\ u),\quad u\in\mathbb R,\ v\in[0,2\pi].\]
+\begin{enumerate}[label=（\arabic*）]
+\item 证明：悬链面是极小曲面；
+\item 求悬链面上 Gauss 曲率 $K$ 取到最大值的所有点。
+\end{enumerate}
+\end{problem}
+\begin{problem}{九}{12}
+考虑二维整数格点 $\mathbb Z^2=\{ke_1+je_2\mid k,j\in\mathbb Z\}$，其中 $e_1=(0,1)$，$e_2=(1,0)$。给定 $\varepsilon>0$，设 $(\xi_n^\varepsilon)_{n\in\mathbb N}$ 为一列取值于 $\varepsilon\mathbb Z^2$ 上的独立同分布随机变量，且其共同分布为
+\[\mathbb P\{\xi_n^\varepsilon=\varepsilon e_i\}=\mathbb P\{\xi_n^\varepsilon=-\varepsilon e_i\}=\frac14,\quad i=1,2.\]
+$(N_t)_{t\ge0}$ 为一独立标准 Poisson（泊松）过程，即 $\mathbb P(N_t=k)=t^ke^{-t}/k!$。定义 $S_0^\varepsilon=0$ 以及
+\[S_n^\varepsilon:=\xi_1^\varepsilon+\cdots+\xi_n^\varepsilon,\quad n\in\mathbb N,\qquad
+Z_t^\varepsilon:=S_{N_{t/\varepsilon^2}}^\varepsilon,\quad t>0.\]
+设 $\varphi:\mathbb R^2\to\mathbb R$ 为一有界连续函数，定义
+\[u_\varepsilon(t,z):=P_t^\varepsilon\varphi(z):=\mathbb E\varphi(Z_t^\varepsilon+z).\]
+\begin{enumerate}[label=（\arabic*）]
+\item 计算 $Z_t^\varepsilon$ 的特征函数。
+\item 证明：对任意 $t,s\ge0$ 以及 $z\in\varepsilon\mathbb Z^2$，$P_{t+s}^\varepsilon\varphi(z)=P_t^\varepsilon\circ P_s^\varepsilon\varphi(z)$。
+\item 验证 $\partial_tu_\varepsilon=\Delta_\varepsilon u_\varepsilon/4$，其中
+\[\Delta_\varepsilon f(z):=\sum_{i=1}^2\frac{f(z+\varepsilon e_i)+f(z-\varepsilon e_i)-2f(z)}{\varepsilon^2}.\]
+\item 证明：对任意 $t>0$ 以及 $z\in\mathbb R^2$，
+\[\lim_{\varepsilon\downarrow0}u_\varepsilon(t,z)=\mathbb E\varphi(B_{t/2}+z)=u(t,z),\]
+其中 $(B_t)_{t\ge0}$ 为二维标准布朗运动。从而 $\partial_tu=\Delta u/4$，其中 $\Delta$ 为 Laplace（拉普拉斯）算子。
+\end{enumerate}
+\end{problem}
+\begin{problem}{十}{12}
+设 $0=x_0<x_1<\cdots<x_N=1$ 是区间 $[0,1]$ 的等距剖分点，即 $x_j=jh$，$j=0,1,\ldots,N$，$h=1/N$。令
+\[V_h=\bigl\{v\mid \text{对于任何 }1\le j\le N,\ v|_{I_j}\in P_k(I_j)\bigr\},\]
+其中 $P_k(I_j)$ 是定义在区间 $I_j=[x_{j-1},x_j)$ 上次数不超过 $k$ 次的多项式全体。设函数 $u(x)\in C^{(k+2)}[0,1]$，$u(x)$ 在空间 $V_h$ 的 $L^2$ 投影 $u_h\in V_h$ 满足如下关系：
+\[\|u-u_h\|\le\|u-v\|,\qquad \forall v\in V_h,\]
+其中范数为通常的 $L^2$ 范数。
+\begin{enumerate}[label=（\arabic*）]
+\item 证明 $\|u-u_h\|\le Ch^{k+1}$，并给出常数 $C$ 与 $u(x)$ 导数的依赖关系。
+\item 假设函数 $\varphi(x)\in C^{(k+2)}[0,1]$，证明
+\[\left|\int_0^1\bigl(u(x)-u_h(x)\bigr)\varphi(x)\dd x\right|\le Ch^{2k+2},\]
+并给出常数 $C$ 与 $u(x)$ 及 $\varphi(x)$ 导数的依赖关系。
+\end{enumerate}
+\end{problem}
+
+\clearpage
+\chapter{第十六届全国大学生数学竞赛（2024—2025年）}
+\section{初赛试题（数学 A 类）}
+
+\begin{problem}{一}{15}
+双叶双曲面为 $S:\ x^2+y^2-z^2=-2$。以 $M_0(1,1,-1)$ 为顶点、与其上半叶
+\[S^+=\{(x,y,z)\in S\mid z\geq\sqrt2\}\]
+相切的直线构成锥面 $\Sigma$。确定 $\Sigma$ 的方程，并求 $S^+\cap\Sigma$ 所在的平面 $\pi$。
+\end{problem}
+\begin{problem}{二}{15}
+对 $s\geq0$，定义
+\[\varphi(s)=\int_0^{+\infty}\frac{\ln(1+sx^2)}{x(1+x^2)}\,\mathrm dx.\]
+计算 $\varphi(1)$、$\varphi(2)$。
+\end{problem}
+\begin{problem}{三}{20}
+实矩阵 $A=(a_{ij})_{3\times3}$ 不可逆，其伴随矩阵 $A^*$ 恰好为逐元平方组成的矩阵
+\[ A^*=(a_{ij}^2)_{3\times3}.\]
+确定所有可能的 $A$。
+\end{problem}
+\begin{problem}{四}{15}
+设 $f_1,\ldots,f_{2024}\in\mathbb R[x]$，$\deg f_i=n_i$（零多项式次数约定为 $-\infty$）。在
+\[\sum_{i=1}^{2024}n_i<2047276\]
+的条件下，证明这 $2024$ 个多项式在线性空间 $\mathbb R[x]$ 中线性相关。
+\end{problem}
+\begin{problem}{五}{15}
+分别判定以下级数的敛散性，其中 $[t]$ 表示 $t$ 的整数部分：
+\[\sum_{n=2}^{\infty}\frac{(-1)^n}{n+(-1)^{[\sqrt n]}},\qquad
+\sum_{n=2}^{\infty}\frac{(-1)^n}{\sqrt n+(-1)^{[\sqrt n]}}.\]
+\end{problem}
+\begin{problem}{六}{20}
+设 $\{n_k\}$ 是仅取值于 $\{1,2\}$ 的数列。给定
+\[f_1(t)=\frac{t+3}{2},\qquad f_2(t)=\frac{t+6}{3},\]
+递归定义 $F_1=f_{n_1}$、$F_{k+1}(t)=F_k(f_{n_{k+1}}(t))$。
+\begin{enumerate}[label=（\arabic*）]
+\item 对每个实数 $x$，证明 $\lim_{k\to\infty}F_k(x)$ 存在且不依赖于 $x$。
+\item 把两个映射改为 $f_1(t)=t-\arctan t$、$f_2(t)=2\arctan t-t$，判断上述结论是否仍然成立。
+\end{enumerate}
+\end{problem}
+\section{初赛试题（数学 B 类）}
+
+\begin{problem}{一}{15}
+单叶双曲面 $S:\ x^2+y^2-z^2=1$。
+\begin{enumerate}[label=（\arabic*）]
+\item 写出通过 $M_0(1,-1,1)$ 的、分属 $S$ 上两族的两条直母线的方程。
+\item 求 $S$ 上两条互相垂直的直母线的交点轨迹。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{15}
+定义 $\varphi(s)=\int_0^\infty\frac{\ln(1+sx^2)}{x(1+x^2)}\,\mathrm dx$（$s\geq0$）。求 $\varphi(1)$ 与 $\varphi(2)$。
+\end{problem}
+\begin{problem}{三}{20}
+一个不可逆的 $3\times3$ 实矩阵 $A=(a_{ij})$ 满足
+\[\operatorname{adj}(A)=(a_{ij}^2)_{3\times3}.\]
+求出满足条件的矩阵 $A$。
+\end{problem}
+\begin{problem}{四}{15}
+设 $f:\mathbb R\to\mathbb R$ 连续且处处非零，已知 $f(2023)+f(2024)=2025$。
+任选实数 $x_1,\ldots,x_n$，证明矩阵 $A=(\delta_{ij}+f(x_j))_{n\times n}$ 可逆，即
+\[
+A=\begin{pmatrix}
+1+f(x_1)&f(x_2)&\cdots&f(x_n)\\
+f(x_1)&1+f(x_2)&\cdots&f(x_n)\\
+\vdots&\vdots&\ddots&\vdots\\
+f(x_1)&f(x_2)&\cdots&1+f(x_n)
+\end{pmatrix}.
+\]
+\end{problem}
+\begin{problem}{五}{15}
+对 $n\geq2$，在自然数集 $\mathbb N$ 中考虑
+\[E_n=\{k\in\mathbb N:1\leq k^2\leq n\},\quad
+F_n=\{\sqrt{k}:1\leq k\leq n,\ k\in\mathbb N,\ \sqrt{k}\notin\mathbb N\}.\]
+令 $A_n$ 与 $B_n$ 分别为 $E_n$、$F_n$ 中各元素的和。求
+\[\lim_{n\to\infty}\frac{A_n}{n^{3/2}},\qquad
+\lim_{n\to\infty}\frac{B_n}{n^{3/2}}.\]
+\end{problem}
+\begin{problem}{六}{20}
+设常数 $\alpha>0$，两个正数列的初值为 $x_1=2024$、$y_1=20251109$，并满足
+\[x_{n+1}+x_{n+1}^{1+\alpha}=x_n,\qquad
+ y_{n+1}+2^{-\alpha}y_{n+1}^{1+\alpha}\leq y_n\quad(n\geq1).\]
+\begin{enumerate}[label=（\arabic*）]
+\item 证明 $\{n x_n^\alpha\}$ 收敛，求出极限。
+\item 证明 $\displaystyle\limsup_{n\to\infty}n y_n^\alpha\leq\frac{2^\alpha}{\alpha}$。
+\end{enumerate}
+\end{problem}
+\section{决赛试题（数学低年级组）}
+
+\begin{problem}{一}{20}
+四道填空小题，每小题 $5$ 分。
+\begin{enumerate}[label=（\arabic*）]
+\item 若 $A$ 为 $2025$ 阶实对称矩阵，$A^2=A$ 且 $\operatorname{rank}A=1012$，写出二次型 $x^\mathrm T A x$ 的规范型。
+\item 求 $f(x,y)=x^2+xy+y^2-3y$ 的极小值点。
+\item 把积分 $\displaystyle\int_0^1\mathrm dx\int_x^1f(x,y)\,\mathrm dy$ 改写为极坐标积分。
+\item 求一阶方程 $y'=1+xe^y$ 的通解。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{10}
+半径 $r$ 的球，其球心为 $(0,0,h)$（$h>r$）。
+\begin{enumerate}[label=（\arabic*）]
+\item 从原点引该球的切线，求这些切线形成的圆锥面方程。
+\item 写出以原点为顶点、分别含有三条正半坐标轴的圆锥曲面方程。
+\end{enumerate}
+\end{problem}
+\begin{problem}{三}{14}
+多项式 $p(x)=x^n+a_1x^{n-1}+\cdots+a_n$、$q(x)=x^m+b_1x^{m-1}+\cdots+b_m$ 都是实系数首一多项式，且 $q\mid p$。若对某个 $1\leq k\leq m$ 有
+\[|b_k|>2025^k\binom mk,\]
+证明至少存在一个 $1\leq j\leq n$，使 $|a_j|>2024$。
+\end{problem}
+\begin{problem}{四}{20}
+设 $f:[a,b]\to[a,b]$ 连续，初值 $x_0\in[a,b]$，递推 $x_{n+1}=f(x_n)$（$n\geq0$）。
+\begin{enumerate}[label=（\arabic*）]
+\item 已知 $x_{n+1}-x_n\to0$，证明 $\{x_n\}$ 收敛。
+\item 已知 $x_{n+2025}-x_n\to0$，证明序列 $\{x_n:n\geq1\}$ 的聚点数不大于 $2025$。
+\end{enumerate}
+\end{problem}
+
+\begin{problem}{五}{10}
+实数矩阵
+\[M=\begin{pmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\end{pmatrix},\quad
+N=\begin{pmatrix}a_{21}&a_{22}\\a_{31}&a_{32}\end{pmatrix},\quad
+P=\begin{pmatrix}a_{31}&a_{32}\\a_{11}&a_{12}\end{pmatrix},\quad
+Q=\begin{pmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{pmatrix}\]
+满足 $\det M=12,\ \det N=1,\ \det P=2,\ \det Q=3$。三条直线
+\[L_i:\ a_{i1}x+a_{i2}y+a_{i3}=0\quad(i=1,2,3)\]
+围出一个三角形，求其面积。
+\end{problem}
+\begin{problem}{六}{16}
+给定 $x_0>y_0>0$，对 $n\geq0$ 递推
+\[x_{n+1}=\frac1{2(n+1)}\sum_{k=0}^{n}(x_k+y_k),\qquad
+y_{n+1}=\left(\prod_{k=0}^{n}x_ky_k\right)^{\!1/(2n+2)}.\]
+证明 $x_n-y_n\to0$，以及数列 $\{n(x_n-y_n)\}$ 收敛到某个正实数。
+\end{problem}
+\begin{problem}{七}{10}
+验证 $\displaystyle\frac{\mathrm dy}{\sqrt{1-y^4}}=\pm\frac{\mathrm dx}{\sqrt{1-x^4}}$ 具有由下式刻画的通解族（参数 $c$）：
+\[x^2+y^2+c^2x^2y^2=c^2+2xy\sqrt{1-c^4}.\]
+并求 $\displaystyle\frac{\mathrm dy}{\sqrt{1+y^4}}=\pm\frac{\mathrm dx}{\sqrt{1+x^4}}$ 的通解。
+\end{problem}
+\section{决赛试题（数学高年级组）}
+
+\noindent\textbf{卷别规则：}第一至第四题必答，另在第五至第十题中任选三题，每道选答题12分。\par
+
+\begin{problem}{一}{20}
+四道填空小题，每小题 $5$ 分。
+\begin{enumerate}[label=（\arabic*）]
+\item 若 $A$ 为 $2025$ 阶实对称矩阵，$A^2=A$ 且 $\operatorname{rank}A=1012$，写出二次型 $x^\mathrm T A x$ 的规范型。
+\item 求 $f(x,y)=x^2+xy+y^2-3y$ 的极小值点。
+\item 把积分 $\displaystyle\int_0^1\mathrm dx\int_x^1f(x,y)\,\mathrm dy$ 改写为极坐标积分。
+\item 求一阶方程 $y'=1+xe^y$ 的通解。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{10}
+半径 $r$ 的球，其球心为 $(0,0,h)$（$h>r$）。
+\begin{enumerate}[label=（\arabic*）]
+\item 从原点引该球的切线，求这些切线形成的圆锥面方程。
+\item 写出以原点为顶点、分别含有三条正半坐标轴的圆锥曲面方程。
+\end{enumerate}
+\end{problem}
+\begin{problem}{三}{14}
+多项式 $p(x)=x^n+a_1x^{n-1}+\cdots+a_n$、$q(x)=x^m+b_1x^{m-1}+\cdots+b_m$ 都是实系数首一多项式，且 $q\mid p$。若对某个 $1\leq k\leq m$ 有
+\[|b_k|>2025^k\binom mk,\]
+证明至少存在一个 $1\leq j\leq n$，使 $|a_j|>2024$。
+\end{problem}
+\begin{problem}{四}{20}
+设 $f:[a,b]\to[a,b]$ 连续，初值 $x_0\in[a,b]$，递推 $x_{n+1}=f(x_n)$（$n\geq0$）。
+\begin{enumerate}[label=（\arabic*）]
+\item 已知 $x_{n+1}-x_n\to0$，证明 $\{x_n\}$ 收敛。
+\item 已知 $x_{n+2025}-x_n\to0$，证明序列 $\{x_n:n\geq1\}$ 的聚点数不大于 $2025$。
+\end{enumerate}
+\end{problem}
+
+\begin{problem}{五}{12}
+对任意连续函数 $g:\mathbb R^2\to\mathbb R$，记
+\[S_r=\{(x,y)\in\mathbb R^2:x^2+y^2=r^2\}\quad(r>0),\]
+并定义 $E_g$ 为那些使 $g$ 在 $S_r$ 上取得最小值的点的全体。
+\begin{enumerate}[label=（\arabic*）]
+\item 证明 $E_g$ 是闭集。
+\item 若闭集 $E\subset\mathbb R^2$ 与任意 $S_r$ 都相交，证明存在连续 $g$ 使 $E_g=E$。
+\item 构造使 $E_g$ 不连通的连续 $g$。
+\item 判断能否使 $E_g$ 的所有连通子集都是单点，并证明结论。
+\end{enumerate}
+\end{problem}
+\begin{problem}{六}{12}
+\begin{enumerate}[label=（\arabic*）]
+\item 设 $f$ 在 $|z|<1$ 内解析，且 $|f(z)|<1$。证明
+\[(1-|z|^2)|f'(z)|\leq1-|f(z)|^2.\]
+\item 若 $f,F$ 都在单位圆盘解析，$F$ 单叶，$f(0)=F(0)$，且 $f(\{|z|<1\})\subseteq F(\{|z|<1\})$，证明存在解析函数 $w$ 使 $f(z)=F(w(z))$、$|w(z)|\leq|z|$。
+\item 在上述条件下，证明 $|f'(0)|\leq|F'(0)|$，确定取等条件。
+\end{enumerate}
+\end{problem}
+\begin{problem}{七}{12}
+令 $p$ 为素数、$q=p^n$（$n\geq1$），证明：
+\begin{enumerate}[label=（\arabic*）]
+\item 存在含 $q$ 个元素的有限域 $\mathbb F_q$。
+\item 含 $q$ 个元素的任一域都与 $\mathbb F_q$ 同构。
+\item 对 $\mathbb F_q$ 的有限扩域 $L$，证明 $\eta_q:L\to L$、$x\mapsto x^q$ 是域自同构，且在 $\mathbb F_q$ 上恒等。
+\item 证明 $\operatorname{Gal}(L/\mathbb F_q)$ 为 $\eta_q$ 生成的循环群。
+\item 证明 $L^*=L\setminus\{0\}$ 关于乘法构成循环群，因而 $L=\mathbb F_q[\alpha]$ 对某个 $\alpha\in L$ 成立。
+\end{enumerate}
+\end{problem}
+\begin{problem}{八}{12}
+设曲线 $C$ 位于曲面 $S$ 上，$C$ 是渐近线、其法曲率恒为零，而 $S$ 的高斯曲率 $K$ 处处非零。以 $\tau$ 记 $C$ 的挠率，证明 $|\tau|=\sqrt{-K}$。
+\end{problem}
+\begin{problem}{九}{12}
+令 $X_1,\ldots,X_n$ 相互独立且同服从参数为 $1$ 的指数分布；记
+\[Y=\min(X_1,\ldots,X_n),\quad Z_i=X_i-Y,\quad S_n=\sum_{i=1}^{n}X_i.\]
+\begin{enumerate}[label=（\arabic*）]
+\item 计算 $Y$、$S_n$ 的概率密度及 $\mathbb P(Y=X_1)$。
+\item 在 $Y=X_1$ 的条件下，证明 $Z_2,\ldots,Z_n$ 相互独立且均服从参数为 $1$ 的指数分布。
+\item 定义 $T=S_n-nY$，证明 $T$ 与 $S_{n-1}$ 同分布，且 $T$ 与 $Y$ 独立。
+\item 求 $Y/S_n$ 的概率密度。
+\end{enumerate}
+\end{problem}
+\begin{problem}{十}{12}
+以 $L_0(x)=1$、$L_1(x)=x$ 为起点，定义 Legendre 多项式
+\[L_{n+1}(x)=\frac{2n+1}{n+1}xL_n(x)-\frac{n}{n+1}L_{n-1}(x)\quad(n\geq1).\]
+已知正交关系
+\[\int_{-1}^{1}L_m(x)L_n(x)\,\mathrm dx=\frac2{2n+1}\delta_{mn},\]
+以及 $L'_{n-1}=xL'_n-nL_n$、$L'_{n+1}=xL'_n+(n+1)L_n$。
+\begin{enumerate}[label=（\arabic*）]
+\item 推出 $(x^2-1)L'_n(x)=nxL_n(x)-nL_{n-1}(x)$。
+\item 证明 $\displaystyle\int_{-1}^{1}(1-x^2)L'_i(x)L'_j(x)\,\mathrm dx=\frac{2i(i+1)}{2i+1}\delta_{ij}$（$i,j\geq1$）。
+\item 设 $s_j$、$w_j$ 为区间 $[-1,1]$ 上 $n$ 点 Gauss 积分的节点及对应权重，定义
+\[A=(L'_i(s_j))_{n\times n},\quad
+W=\operatorname{diag}((1-s_1^2)w_1,\ldots,(1-s_n^2)w_n).\]
+证明 $A^\mathrm TWA$ 为对角矩阵。
+\end{enumerate}
+\end{problem}
+
+\chapter{第十七届全国大学生数学竞赛（2025—2026年）}
+\section{初赛试题（数学 A 类）}
+
+\begin{problem}{一}{15}
+四点 $A,B,C,D$ 不共面，其四面体内部取点 $O$。以 $V_A,V_B,V_C,V_D$ 分别记四面体 $OBCD,OACD,OABD,OABC$ 的体积。
+\begin{enumerate}[label=（\arabic*）]
+\item 证明混合积的乘积为负：
+\[(\overrightarrow{OA}\cdot(\overrightarrow{OC}\times\overrightarrow{OD}))
+(\overrightarrow{OB}\cdot(\overrightarrow{OC}\times\overrightarrow{OD}))<0.\]
+\item 证明体积加权的向量恒等式
+\[V_A\overrightarrow{OA}+V_B\overrightarrow{OB}+V_C\overrightarrow{OC}+V_D\overrightarrow{OD}=\overrightarrow0.\]
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{15}
+一个含 $N\geq1$ 个整数的集合 $\mathcal S$ 具有如下性质：若 $n_1+n_2=n_3+n_4$ 且 $n_j\in\mathcal S$，则 $n_1\in\{n_3,n_4\}$。令
+\[f(x)=\sum_{n\in\mathcal S}e^{2\pi\mathrm i n x}.\]
+\begin{enumerate}[label=（\arabic*）]
+\item 计算 $\displaystyle\int_0^1|f(x)|^2\mathrm dx$、$\displaystyle\int_0^1|f(x)|^4\mathrm dx$。
+\item 证明 $\displaystyle\int_0^1|f(x)|\mathrm dx\geq\frac1{2\sqrt N}$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{三}{20}
+取整数 $m,n>2$，任取 $m+1$ 个有理数 $a_1,\ldots,a_{m+1}$，$\mathbb Q^{n\times n}$ 表示 $n$ 阶有理矩阵的集合。
+\begin{enumerate}[label=（\arabic*）]
+\item 证明存在 $B_1,\ldots,B_m\in\mathbb Q^{n\times n}$，使 $\det B_j=j$（$1\leq j\leq m$）。
+\item 证明可取 $A_1,\ldots,A_m\in\mathbb Q^{n\times n}$，使
+\[\det A_j=a_j\quad(1\leq j\leq m),\qquad
+\det(A_1-A_2-\cdots-A_m)=a_{m+1}.\]
+\end{enumerate}
+\end{problem}
+\begin{problem}{四}{15}
+在 $n$ 维数域 $K$ 向量空间 $V$ 上考虑线性算子 $\mathcal A$。记其极小多项式、特征多项式分别为 $\mu_{\mathcal A}$、$\chi_{\mathcal A}$。
+\begin{enumerate}[label=（\arabic*）]
+\item 证明可以选择 $\alpha\in V$，使 $\mu_{\mathcal A,\alpha}=\mu_{\mathcal A}$，其中 $\mu_{\mathcal A,\alpha}$ 是零化 $\alpha$ 的首一、最低次数多项式。
+\item 证明 $K[\mathcal A]\alpha=\{g(\mathcal A)\alpha:g\in K[x]\}$ 是 $\mathcal A$ 不变子空间，维数为 $\deg\mu_{\mathcal A,\alpha}$。
+\item 对任意线性算子 $\mathcal B$，在 $\mu_{\mathcal A}=\chi_{\mathcal A}$ 的假设下，证明
+\[\mathcal A\mathcal B=\mathcal B\mathcal A\iff \mathcal B=g(\mathcal A)\quad\text{对某个 }g\in K[x].\]
+\end{enumerate}
+\end{problem}
+\begin{problem}{五}{15}
+已知 $f\in C[0,1]\cap C^2(0,1)$，且 $\sup_{x\in(0,1)}f''(x)=2$。
+证明存在唯一的 $P(x)=x^2+bx+c$，满足 $P(0)=f(0)$、$P(1)=f(1)$，并且要么
+$f(x)>P(x)$ 对所有 $0<x<1$ 成立，要么 $f=P$ 在 $[0,1]$ 恒成立。
+\end{problem}
+\begin{problem}{六}{20}
+设 $\mathcal A\subset\mathbb Z_+$。对于 $0\leq a\leq b\leq1$，以 $S_n(a,b)$ 表示
+$\{k\in\mathcal A:an\leq k\leq bn\}$ 的元素个数。假设
+\[p=\lim_{n\to\infty}\frac{S_n(0,1)}n\]
+存在。
+\begin{enumerate}[label=（\arabic*）]
+\item 若 $0<a<b<1$，证明 $S_n(a,b)/n$ 收敛并确定极限。
+\item 任取 $[0,1]$ 上 Riemann 可积的 $f$，证明
+\[\lim_{n\to\infty}\frac1n\sum_{\substack{k\leq n\\k\in\mathcal A}}f(k/n)=p\int_0^1f(x)\,\mathrm dx.\]
+\end{enumerate}
+\end{problem}
+\section{初赛试题（数学 B 类）}
+
+\begin{problem}{一}{15}
+四面体 $ABCD$ 中记 $\vec e_1=\overrightarrow{AB}$、$\vec e_2=\overrightarrow{AC}$、$\vec e_3=\overrightarrow{AD}$；$O_1,O_2,O_3$ 分别是三角形 $BCD,ACD,ABD$ 的重心。
+\begin{enumerate}[label=（\arabic*）]
+\item 在坐标系 $\{A,\vec e_1,\vec e_2,\vec e_3\}$ 下，计算 $O_1$ 的坐标 $(x,y,z)$，即 $\overrightarrow{AO_1}=x\vec e_1+y\vec e_2+z\vec e_3$。
+\item 证明 $AO_1,BO_2,CO_3$ 三条直线交于一点 $P$。
+\item 求该点 $P$ 在上述坐标系中的坐标。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{15}
+对于含 $N\geq1$ 个整数的集合 $\mathcal S$，假定
+\[n_1+n_2=n_3+n_4\quad(n_j\in\mathcal S)\quad\Longrightarrow\quad n_1=n_3\ \text{或}\ n_1=n_4.\]
+定义 $f(x)=\sum_{n\in\mathcal S}e^{2\pi\mathrm inx}$。分别求 $\int_0^1|f|^2\mathrm dx$、$\int_0^1|f|^4\mathrm dx$，并证明 $\int_0^1|f|\mathrm dx\geq(2\sqrt N)^{-1}$。
+\end{problem}
+\begin{problem}{三}{20}
+对整数 $m,n>2$ 与任意有理数 $a_1,\ldots,a_{m+1}$，证明有理矩阵空间 $\mathbb Q^{n\times n}$ 中：
+\begin{enumerate}[label=（\arabic*）]
+\item 能取到 $m$ 个矩阵 $B_j$，且 $\det B_j=j$；
+\item 也能取到 $m$ 个矩阵 $A_j$，满足 $\det A_j=a_j$（$1\leq j\leq m$）及 $\det(A_1-\cdots-A_m)=a_{m+1}$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{四}{15}
+方阵 $A\in\mathbb R^{n\times n}$ 的对角元均等于 $3$，其余元素只取 $2$ 或 $2029$。证明 $\operatorname{rank}(A)\in\{n-1,n\}$。
+\end{problem}
+\begin{problem}{五}{15}
+对每个正整数 $k$，在 $(0,1/2)$ 内研究方程
+\[x^{3k+1}+x^2-6x+1=0.\]
+证明其根 $x_k$ 存在且唯一；证明 $x_k$ 随 $k$ 严格递减；并确定 $\lim_{k\to\infty}x_k$。
+\end{problem}
+\begin{problem}{六}{20}
+设 $f\in C^1[0,1]$，对所有 $x\in(0,1)$ 满足
+\[f(x)\ln^2x+xf'(x)\leq0.\]
+证明下述结论中必有且仅有一种发生：或者
+\[\int_0^1f(t)\,\mathrm dt<\int_0^xf(t)\,\mathrm dt\leq0\qquad(0<x<1),\]
+或者 $f\equiv0$ 于 $[0,1]$。
+\end{problem}
+
+\section{决赛试题（数学低年级组）}
+
+\begin{problem}{一}{20}
+填空题共四小题，每小题 5 分。
+\begin{enumerate}[label=（\arabic*）]
+\item 设
+\[
+A=\begin{pmatrix}
+\sin\frac{\pi}{1013} & -\cos\frac{\pi}{1013}\\
+\cos\frac{\pi}{1013} & \sin\frac{\pi}{1013}
+\end{pmatrix}^{2026},
+\]
+则 $\operatorname{tr}A=\underline{\qquad\qquad}$。
+\item 设 $f(x,y)=x^2-y^2+9x^2y-3y^3$，$B_R=\{(x,y)\mid x^2+y^2\le R^2\}$，
+\[
+L_R=\max_{(x,y)\in B_R}f(x,y),\qquad \ell_R=\min_{(x,y)\in B_R}f(x,y),
+\]
+则 $\displaystyle\lim_{R\to+\infty}\frac{L_R+\ell_R}{R^2}=\underline{\qquad\qquad}$。
+\item 设
+\[
+f(x)=\int_0^x\frac{1}{1+t^4}\,\mathrm dt,\qquad g(x)=f(x)-f\!\left(\frac1x\right),
+\]
+则 $g(2)=\underline{\qquad\qquad}$。
+\item 微分方程 $tx''(t)-x'(t)-(4t-2)x(t)=0$ 的通解为 $\underline{\qquad\qquad}$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{10}
+在空间直角坐标系中，椭球面 $S$ 和 $T$ 的方程为
+\[
+S: x^2+2y^2+3z^2=4,\qquad T: x^2+2y^2+3z^2=1.
+\]
+设直线 $\ell$ 交椭球面 $S$ 于 $A,B$，交椭球面 $T$ 于 $C,D$。证明：
+\begin{enumerate}[label=\arabic*.]
+\item 线段 $AB$ 的中点和线段 $CD$ 的中点重合；
+\item 线段 $AC$ 和线段 $DB$ 的长度相等。
+\end{enumerate}
+\end{problem}
+\begin{problem}{三}{10}
+设 $A,B$ 分别为 $n$ 阶实矩阵，$E$ 为 $n$ 阶单位矩阵，$A^{2023}=E$，$B^{2026}=E$，且 $AB=BA$。证明：$A+B+E$ 可逆。
+\end{problem}
+\begin{problem}{四}{16}
+记 $f_1(x)=|(x-1)(x-2)|$，定义 $f_{n+1}(x)=f_1(f_n(x))$，并记
+\[
+E_n=\{x\mid f_n(x)=2\}\quad(n\ge1).
+\]
+设 $a_n=\min E_n$，$b_n=\max E_n$。
+\begin{enumerate}[label=\arabic*.]
+\item 求 $a_n,b_n$ 的递推式；
+\item 证明 $a_n,b_n$ 均存在极限并求其值。
+\end{enumerate}
+\end{problem}
+\begin{problem}{五}{14}
+设 $A,B$ 均为 $n(n\ge2)$ 阶实方阵，$E$ 为 $n$ 阶单位阵，行列式 $|A-B|=1$，$A^{\mathsf T}A-E$ 与 $BB^{\mathsf T}-E$ 均为正定矩阵。证明：
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{align*}
+ &(E-AB^{\mathsf T})(E-BB^{\mathsf T})^{-1}(E-AB^{\mathsf T})^{\mathsf T}-(E-AA^{\mathsf T})\\
+ &= (E-BB^{\mathsf T})^{-1}-E-AB^{\mathsf T}(E-BB^{\mathsf T})^{-1}\\
+ &\quad -(E-BB^{\mathsf T})^{-1}BA^{\mathsf T}+A\bigl(E+B^{\mathsf T}(E-BB^{\mathsf T})^{-1}B\bigr)A^{\mathsf T};
+\end{align*}
+\item $|E-AA^{\mathsf T}|\cdot|E-BB^{\mathsf T}|<|E-AB^{\mathsf T}|^2-1$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{六}{20}
+设在 $(-\infty,+\infty)$ 内可导，数列 $\{a_n\}$ 收敛，取 $x_1\in(-\infty,+\infty)$，递归地定义
+\[
+x_{n+1}=f(x_n)+a_n\qquad(n\ge1).
+\]
+\begin{enumerate}[label=\arabic*.]
+\item 若存在 $\alpha\in(0,1)$ 使得 $|f'(x)|\le\alpha$，证明：$\{x_n\}$ 收敛；
+\item 若存在 $M>0$ 使得
+\[
+|f'(x)|\le \frac{|x|+M}{|x|+M+1}\qquad(\forall x\in(-\infty,+\infty)),
+\]
+证明或举例否定：$\{x_n\}$ 收敛。
+\end{enumerate}
+\end{problem}
+\begin{problem}{七}{10}
+设常系数线性微分方程
+\[
+y''+py'+qy=f(x)
+\]
+有两个互异的非零实特征值 $\lambda<\mu$，$f$ 为 $(-\infty,+\infty)$ 上的连续函数。证明：该微分方程存在周期解的充分必要条件是 $f$ 为周期函数。
+\end{problem}
+
+\section{决赛试题（数学高年级组）}
+
+\noindent\textbf{说明：}第一至第四题必答；第五至第十题中任选三题作答，并注明题号。\par
+\begin{problem}{一}{20}
+填空题共四小题，每小题 5 分。
+\begin{enumerate}[label=（\arabic*）]
+\item 设
+\[
+A=\begin{pmatrix}
+\sin\frac{\pi}{1013} & -\cos\frac{\pi}{1013}\\
+\cos\frac{\pi}{1013} & \sin\frac{\pi}{1013}
+\end{pmatrix}^{2026},
+\]
+则 $\operatorname{tr}A=\underline{\qquad\qquad}$。
+\item 设 $f(x,y)=x^2-y^2+9x^2y-3y^3$，$B_R=\{(x,y)\mid x^2+y^2\le R^2\}$，
+\[
+L_R=\max_{(x,y)\in B_R}f(x,y),\qquad \ell_R=\min_{(x,y)\in B_R}f(x,y),
+\]
+则 $\displaystyle\lim_{R\to+\infty}\frac{L_R+\ell_R}{R^2}=\underline{\qquad\qquad}$。
+\item 设
+\[
+f(x)=\int_0^x\frac{1}{1+t^4}\,\mathrm dt,\qquad g(x)=f(x)-f\!\left(\frac1x\right),
+\]
+则 $g(2)=\underline{\qquad\qquad}$。
+\item 微分方程 $tx''(t)-x'(t)-(4t-2)x(t)=0$ 的通解为 $\underline{\qquad\qquad}$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{二}{10}
+在空间直角坐标系中，椭球面 $S$ 和 $T$ 的方程为
+\[
+S: x^2+2y^2+3z^2=4,\qquad T: x^2+2y^2+3z^2=1.
+\]
+设直线 $\ell$ 交椭球面 $S$ 于 $A,B$，交椭球面 $T$ 于 $C,D$。证明：
+\begin{enumerate}[label=\arabic*.]
+\item 线段 $AB$ 的中点和线段 $CD$ 的中点重合；
+\item 线段 $AC$ 和线段 $DB$ 的长度相等。
+\end{enumerate}
+\end{problem}
+\begin{problem}{三}{14}
+设 $A,B$ 均为 $n(n\ge2)$ 阶实方阵，$E$ 为 $n$ 阶单位阵，行列式 $|A-B|=1$，$A^{\mathsf T}A-E$ 与 $BB^{\mathsf T}-E$ 均为正定矩阵。证明：
+\begin{enumerate}[label=\arabic*.]
+\item
+\begin{align*}
+ &(E-AB^{\mathsf T})(E-BB^{\mathsf T})^{-1}(E-AB^{\mathsf T})^{\mathsf T}-(E-AA^{\mathsf T})\\
+ &= (E-BB^{\mathsf T})^{-1}-E-AB^{\mathsf T}(E-BB^{\mathsf T})^{-1}\\
+ &\quad -(E-BB^{\mathsf T})^{-1}BA^{\mathsf T}+A\bigl(E+B^{\mathsf T}(E-BB^{\mathsf T})^{-1}B\bigr)A^{\mathsf T};
+\end{align*}
+\item $|E-AA^{\mathsf T}|\cdot|E-BB^{\mathsf T}|<|E-AB^{\mathsf T}|^2-1$。
+\end{enumerate}
+\end{problem}
+\begin{problem}{四}{20}
+设在 $(-\infty,+\infty)$ 内可导，数列 $\{a_n\}$ 收敛，取 $x_1\in(-\infty,+\infty)$，递归地定义
+\[
+x_{n+1}=f(x_n)+a_n\qquad(n\ge1).
+\]
+\begin{enumerate}[label=\arabic*.]
+\item 若存在 $\alpha\in(0,1)$ 使得 $|f'(x)|\le\alpha$，证明：$\{x_n\}$ 收敛；
+\item 若存在 $M>0$ 使得
+\[
+|f'(x)|\le \frac{|x|+M}{|x|+M+1}\qquad(\forall x\in(-\infty,+\infty)),
+\]
+证明或举例否定：$\{x_n\}$ 收敛。
+\end{enumerate}
+\end{problem}
+\begin{problem}{五}{12}
+设 $h$ 是 $[0,1]$ 上非负的 Lebesgue 可积函数，
+\[
+A=\int_0^1 h(x)\,\mathrm dx.
+\]
+证明：
+\[
+(1+A^3)^{1/3}\le \int_0^1 \bigl(1+h^3(x)\bigr)^{1/3}\,\mathrm dx\le 1+A.
+\]
+\end{problem}
+\begin{problem}{六}{12}
+设 $f$ 是全平面上的非常数解析函数，
+\[
+M(r):=\max_{|z|=r}|f(z)|\qquad(r\ge0).
+\]
+\begin{enumerate}[label=\arabic*.]
+\item 证明 $M(\cdot)$ 在 $[0,+\infty)$ 上严格单增，且 $\lim_{r\to+\infty}M(r)=+\infty$；
+\item 设 $a_n\ne0$（$n=1,2,\ldots$）是 $f$ 的零点（同一零点出现次数不超过其重数），满足 $|a_1|\le |a_2|\le\cdots$。如果
+\[
+\lim_{r\to+\infty}\frac{\ln M(r)}{\ln r}=\rho\qquad(0<\rho<+\infty),
+\]
+证明：对于任意 $\varepsilon>0$，级数 $\displaystyle\sum_{n=1}^{\infty}\frac1{|a_n|^{\rho+\varepsilon}}$ 收敛。
+\end{enumerate}
+\end{problem}
+\begin{problem}{七}{12}
+设 $G$ 是有限交换群，$x\in G$ 是 $G$ 中最大阶元，$n$ 表示 $x$ 的阶。试证明下列结论：
+\begin{enumerate}[label=\arabic*.]
+\item 设 $a,b$ 的阶分别是 $m_1,m_2$ 且 $m_1$ 和 $m_2$ 互素，则 $ab$ 的阶必为 $m_1m_2$；
+\item 对任意 $y\in G$，必有 $y^n=1$；
+\item 设 $F$ 是一个域，$N>0$ 是任意整数，则
+\[
+U_N(F):=\{a\in F\mid a^N=1\}
+\]
+关于 $F$ 的乘法是一个循环群。
+\end{enumerate}
+\end{problem}
+\begin{problem}{八}{12}
+设 $T^2$ 为 $\mathbb R^3$ 中的圆环面，在直角坐标系 $Oxyz$ 中，它由 $xy$ 平面上的圆（圆心在 $(a,0,0)$，半径为 $b$，$a>b>0$）绕 $z$ 轴旋转一周而成。
+\begin{enumerate}[label=\arabic*.]
+\item 证明：$T^2$ 上没有脐点；
+\item 求 $T^2$ 上 Gauss 曲率为零的点集。
+\end{enumerate}
+\end{problem}
+\begin{problem}{九}{12}
+设 $X,Y$ 是离散随机变量，取值于有限集 $X,Y$，其概率分布为 $p(x)=P(X=x)$，$p(y)=P(Y=y)$，联合分布为 $p(x,y)=P(X=x,Y=y)$，条件分布为 $p(y\mid x)=P(Y=y\mid X=x)$（当 $p(x)>0$ 时）、$p(x\mid y)=P(X=x\mid Y=y)$（当 $p(y)>0$ 时）。熵、联合熵和条件熵定义如下：
+\[
+H(X):=-\sum_{x\in X}p(x)\ln p(x),\qquad H(X,Y):=-\sum_{x\in X,y\in Y}p(x,y)\ln p(x,y),
+\]
+\[
+H(X\mid Y):=-\sum_{x,y}p(x,y)\ln p(x\mid y).
+\]
+约定 $0\ln 0=0$。证明：
+\begin{enumerate}[label=\arabic*.]
+\item 链式法则：$H(X,Y)=H(X)+H(Y\mid X)$；
+\item 条件熵递减：$H(X\mid Y)\le H(X)$，且等号成立当且仅当 $X$ 与 $Y$ 独立。
+\end{enumerate}
+\end{problem}
+\begin{problem}{十}{12}
+设矩阵 $A_n\in\mathbb R^{n\times n}$ 为三对角矩阵：
+\[
+A_n=\begin{pmatrix}
+2&-1&&&\\
+-1&2&\ddots&&\\
+&\ddots&\ddots&\ddots&\\
+&&\ddots&2&-1\\
+&&&-1&2
+\end{pmatrix}.
+\]
+$A_n$ 的谱条件数为 $\kappa_2(A_n)=\lambda_n/\lambda_1$，其中 $\lambda_1,\lambda_n$ 分别为 $A_n$ 的最小与最大特征值。
+\begin{enumerate}[label=\arabic*.]
+\item 证明：$A_n$ 的特征值为
+\[
+\lambda_k=4\sin^2\frac{k\pi}{2(n+1)}\qquad(k=1,2,\ldots,n),
+\]
+并证明当 $n\to+\infty$ 时，$\kappa_2(A_n)\sim \dfrac{4n^2}{\pi^2}$；
+\item 考虑用 Richardson 迭代求解线性方程组 $A_nx=b$
+\[
+x^{(m+1)}=x^{(m)}-\omega\bigl(A_nx^{(m)}-b\bigr),\qquad m=0,1,\ldots,\ \omega>0.
+\]
+求使迭代收敛的 $\omega$ 的范围，并求最优（即收敛最快）参数；
+\item 考虑用 Jacobi 迭代求解 $A_nx=b$，证明迭代收敛，并分析当 $n$ 充分大时收敛的快慢。
+\end{enumerate}
+\end{problem}
+
+\end{document}
