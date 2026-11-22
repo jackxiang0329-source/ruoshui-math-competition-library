@@ -1,0 +1,602 @@
+% ============================================================
+% 2025 年（试题与解析，均取自 SCHWEITZER_2025_MEGOLDAS.pdf；题面附于解析前）
+% ============================================================
+
+
+\subsection*{问题 1}
+
+对固定的整数 \(r\ge1\) 与 \(n\ge1\)，记 \(P(r,n)\) 为集合 \(\{1,2,\dots,n\}\) 上满足
+\(E_1\subseteq E_2\subseteq\cdots\subseteq E_r\) 的等价关系有序 \(r\)-元组 \((E_1,\dots,E_r)\) 的个数。
+证明：当 \(r\) 固定且 \(n\) 充分大时，有 \(P(r,n)<n!\)。
+
+\subsection*{解答 1}
+
+题中的序列即所谓“高阶 Bell 数”，出现在 OEIS 序列 A144150 的各列中。记
+\[
+E_r(x)=\sum_{n=0}^\infty\frac{P(r,n)}{n!}x^n
+\]
+为 \(P(r,n)\) 序列的指数型生成函数。已知（链接的 OEIS 页面也给出此定义）
+\(E_0(x)=e^x\)，且 \(E_{r+1}(x)=e^{E_r(x)}-1\)。因 \(e^x\) 处处收敛，故上述生成函数也都处处收敛。
+固定 \(r\) 并代入 \(x=1\)，得级数 \(\sum_{n=0}^\infty P(r,n)/n!\) 收敛，于是
+\(\lim_{n\to\infty}P(r,n)/n!=0\)，从而当 \(n\) 充分大时 \(P(r,n)<n!\)。\(\square\)
+
+\textbf{注记.} 此题结论颇出人意料：已知的简单事实是 Bell 数比 \(n!\) 增长得慢，但人们容易直觉地认为高阶版本会
+围绕 \(n^n\) 增长——若不加限制地任意选取等价关系，确实大致如此；而把等价关系串成链并不显著减少情形数，这一直觉
+其实是完全错误的。
+
+\subsection*{问题 2}
+
+称一个有向图是“紧的”（tight），如果不存在整数 \(k>1\) 与顶点集的一种用 \(\mathbb Z_k\) 元素的染色，使得每条边
+\((a,b)\) 都满足 \(c(b)=c(a)+1\)。问：两个连通的紧有向图的直接积是否仍是紧的？
+
+示意：一个“紧”有向图的圈走（上升度为 \(1\) 的闭游走）示意，例如形状为 \(0\to z_1\leftarrow z_2\to z_3\to0\) 的 \(Z\)-游走。
+\begin{center}
+\begin{tikzpicture}[scale=1.1,>=stealth]
+\node[circle,draw] (0) at (0,1) {\(0\)};
+\node[circle,draw] (z1) at (1,2) {\(z_1\)};
+\node[circle,draw] (z2) at (1,0) {\(z_2\)};
+\node[circle,draw] (z3) at (2,1) {\(z_3\)};
+\draw[->,thick] (0)--(z1);
+\draw[->,thick] (z2)--(z1);
+\draw[->,thick] (z2)--(z3);
+\draw[->,thick] (z3)--(0);
+\end{tikzpicture}
+\end{center}
+
+\subsection*{解答 2}
+
+答案是肯定的。
+
+以下记 \(C_k\) 为顶点集为 \(\mathbb Z_k\) 的有向圈，其中对每个 \(a,b\in\mathbb Z_k\)，边 \((a,b)\) 成立当且仅当
+\(b=a+1\)。按此记法，有向图 \(G\) 能用 \(\mathbb Z_k\) 元素按题意染色，当且仅当存在同态 \(G\to C_k\)。
+
+有向图中的一条“游走”的\textbf{上升度}（ascent）定义为其中前向边数与后向边数之差（重复使用的边重复计数；例如
+\(C_4\) 中 \(1\to2\leftarrow1\leftarrow0\leftarrow3\leftarrow2\to3\leftarrow2\) 的上升度为 \(-3\)）。
+
+\textbf{引理 1.} 对任一有向图 \(G\)，以下条件等价：
+\begin{enumerate}[label=(\arabic*)]
+\item 存在同态 \(G\to C_k\)；
+\item \(G\) 中每条闭游走的上升度都被 \(k\) 整除。
+\end{enumerate}
+\textbf{证明.} 两条件都对每个连通分支成立当且仅当对整个图成立，故可设 \(G\) 连通。\((1)\Rightarrow(2)\) 显然。
+反向设 \(k>1\) 固定且不存在 \(G\to C_k\) 的同态。固定 \(g_0\in V(G)\)，对每个 \(g\in V(G)\) 记
+\(A_g\) 为从 \(g_0\) 到 \(g\) 的游走的上升度之集合。则 \(A_{g_0}\) 对通常加法是 \(\mathbb Z\) 的子群，故
+\(A_{g_0}=\langle d\rangle=d\mathbb Z\)。对任意 \(g\in V(G)\) 与 \(x,y\in A_g\)，有从 \(g_0\) 到 \(g\) 的上升度为 \(x,y\)
+的游走，二者拼接其逆得到一个 \(g_0\to g_0\)、上升度 \(x-y\) 的闭游走，故 \(x-y\in A_{g_0}\)，即 \(d\mid x-y\)。
+于是映射 \(G\to C_d,\ g\mapsto c_g\pmod d\) 是同态。但由假设不存在 \(G\to C_k\) 同态且 \(k\nmid d\)，这说明
+\(A_{g_0}\) 中存在某个闭游走其上升度不被 \(k\) 整除。\(\square\)
+
+由引理立得：
+
+\textbf{推论 1.} 连通有向图是紧的，当且仅当它含有一条上升度为 \(1\) 的闭游走。
+
+下面证明：若 \(A,B\) 都含上升度为 \(1\) 的闭游走（即圈走），则 \(A\times B\) 紧。对 \(A\) 中圈走的长度与 \(B\) 中
+圈走的长度作归纳（由推论，可设 \(A,B\) 只由这些圈走的边组成）。分情形处理（原文附图 1、2，此处从略）：
+\begin{itemize}
+\item \textbf{情形 1.} \(A\) 中有 \(Z\)-游走（形如 \(0\to z_1\leftarrow z_2\to z_3\)）或 \(Z^{-1}\)-游走。
+      不妨设是 \(Z\)-游走。对任一有向图 \(X\)，构造 \(X'\)：顶点集同 \(X\)，而 \((x_1,x_2)\) 是 \(X'\) 的边当且仅当
+      在 \(X\) 中存在一条 \(Z\)-游走从 \(x_1\) 到 \(x_2\)；则 \(X'\) 是 \(X\) 的子图。在 \(A\) 中取一条
+      \(z_0\to z_1\leftarrow z_2\to z_3\) 形状的游走，把它替换为边 \((z_0,z_3)\) 便得到 \(A'\) 中一条同样上升度为 \(1\)、
+      长度少 \(2\) 的圈走。于是 \(A'\)（从而由归纳假设 \(A'\times B'\)）紧；对 \(A'\times B'=(A\times B)'\) 应用
+      引理可知 \(A\times B\) 紧。
+\item \textbf{情形 2.} \(A\) 中既无 \(Z\)-游走也无 \(Z^{-1}\)-游走，但 \(B\) 中有其一。同情形 1（注意此时 \(A'=A\)）。
+\item \textbf{情形 3.} \(A,B\) 中均既无 \(Z\)-游走也无 \(Z^{-1}\)-游走。类似地构造 \({}^bX\)，得到 \({}^bA\) 中一条长度
+      小于 \(n_A\)、上升度为 \(1\) 的圈走；归纳得 \({}^bA\times{}^bB=(A\times B)'\) 紧，故 \(A\times B\) 紧。
+\end{itemize}
+（各情形中“圈走”指原文所定义的 \(N\)-游走 \(w_0\to w_1\leftarrow w_2\leftarrow w_3\to w_4\to w_5\) 等，按相应规则
+替换边后保持上升度不变。）\(\square\)
+
+\textbf{注记.} 题中“紧”一词是我们（命题者）仅用于代数长度为 \(1\) 的图的称呼，以免相关文献被轻易查到。一个图的代数长度
+即其所有游走的上升度的最大公因数；不难见代数长度是各连通分支代数长度的最大公因数，故题设中不必要求图连通。
+
+\subsection*{问题 3}
+
+设 \(a_1,a_2,a_3,a_4\) 为固定的正整数，满足 \(\gcd(a_1,a_2,a_3,a_4)=1\)，\(\varphi\) 为 Euler 函数。
+证明：若方程
+\[
+\varphi(a_1x_1)+\varphi(a_2x_2)=\varphi(a_3x_3)+\varphi(a_4x_4)\tag{1}
+\]
+在非负整数 \(x_1,x_2,x_3,x_4\) 中有无穷多组解，则存在正整数 \(u,v\) 使得下列至少一个等式成立：
+\[
+a_1^u=a_3^v,\quad a_1^u=a_4^v,\quad a_2^u=a_3^v,\quad a_2^u=a_4^v.\tag{2}
+\]
+
+\subsection*{解答 3}
+
+题面表述不严谨：若某个 \(a_i\) 的底为 \(1\)（例如 \(a_1=1\)），则任取 \(x_1\) 都得到无穷多解（如
+\(a_1=1,a_2=13,a_3=2,a_4=21\) 时，\((x_1,1,1,1)\ (x_1\ge0)\) 都是解）。下面先刻画退化情形（反例），再处理非退化情形。
+分两种情形：
+\begin{enumerate}[label=(\roman*)]
+\item 某个 \(a_i\) 的底为 \(1\)；
+\item 所有 \(a_i>1\)。
+\end{enumerate}
+
+若某个 \(a_i=1\)，由对称性设 \(a_1=1\)。此时 \(\varphi(a_3x_3)\) 与 \(\varphi(a_4x_4)\) 中至少有一个必为 \(1\)
+（否则若 \(\varphi(a_2x_2)>1\)，则 (1) 左边为奇数，右边也须为奇数，从而 \(\varphi(a_3x_3)=\varphi(a_4x_4)=1\)）。
+由对称性设 \(\varphi(a_3x_3)=1\)。寻找反例时要求 \(a_3\neq1\)，于是 \(x_3=0\)（且 \(a_3>1\) 任意）或
+\(a_3=2,x_3=1\)。两种情况下 (1) 都化为
+\[
+\varphi(a_2x_2)=\varphi(a_4x_4).\tag{3}
+\]
+此方程有无穷多解（见文献 [2]），但无法完全描述。于是只要取合适的 \(a_2,a_3,a_4\) 使 (3) 有解且 (2) 不成立
+（前已给出一例），便得到无穷多解 \((x,x_2,x_3,x_4)\)。由此可构造一类反例（并非所有反例都已分类讨论）。
+
+下设 \(a_i>1\ (1\le i\le4)\)，记 \(S\) 为 \(a_1a_2a_3a_4\) 的素因子集合。注意 (1) 是如下方程的特殊情形：
+\[
+t_1s_1+t_2s_2-t_3s_3=1,\tag{4}
+\]
+其中
+\[
+t_i=\prod_{p\mid a_i}\Bigl(1-\frac1p\Bigr)\quad(i=1,2,3),\qquad
+s_1,s_2,s_3\text{ 为 }S\text{-单位}
+\]
+（即分子分母只含 \(S\) 中素因子的有理数）。确实，若 \(x_1,\dots,x_4\) 是 (1) 的解，则 \(s_i=a_i^{x_i}/a_4^{x_4}\) 是
+(4) 的解。
+
+若 (2) 中四个幂等式均不成立，则 (1) 的任意两组不同解必给出 (4) 的不同解：否则若有两组不同解对应同一组 \((s_1,s_2,s_3)\)，则
+\[
+\frac{a_1^{y_1-z_1}}{a_4^{y_4-z_4}}=\frac{a_2^{y_2-z_2}}{a_4^{y_4-z_4}}=\frac{a_3^{y_3-z_3}}{a_4^{y_4-z_4}}=1,
+\]
+由 \(a_i>1\) 推得 \(y_i\neq z_i\)，从而 (2) 中某个幂等式成立，与假设矛盾。故 (1) 的不同解对应 (4) 的不同解。
+
+由 \(S\)-单位方程理论（Evertse–Győry [1]，第 131 页推论 6.1.2），(4) 只有有限多个非退化解（即左边无消失子项的解）。
+因此若 (1) 有无穷多解，则必有无穷多个解对应于 (4) 的退化解；由对称性可设这些解满足 \(t_1s_1=t_3s_3\)，即
+\[
+\varphi(a_1x_1)=\varphi(a_3x_3)\tag{5}
+\]
+对无穷多对 \((x_1,x_3)\) 成立。(5) 有无穷多解，当且仅当 \(a_1,a_3\) 恰有完全相同的素因子，即
+\(a_1=p_1^{\alpha_1}\cdots p_k^{\alpha_k},\ a_3=p_1^{\beta_1}\cdots p_k^{\beta_k}\)（正指数）。于是
+\[
+p_1^{\alpha_1x_1}\cdots p_k^{\alpha_kx_1}=p_1^{\beta_1x_3}\cdots p_k^{\beta_kx_3},
+\]
+等价于 \(x_1(\alpha_1,\dots,\alpha_k)=x_3(\beta_1,\dots,\beta_k)\)，即
+\(\alpha_i/\beta_i=\alpha_j/\beta_j\ (1\le i<j\le k)\)。故存在正整数 \(u,v\) 使
+\(\alpha_i/\beta_i=u/v\)，从而断言直接得证。\(\square\)
+
+\textbf{参考文献.}
+[1] J.-H. Evertse, K. Győry, \emph{Unit Equations in Diophantine Number Theory}, Cambridge Stud. Adv. Math. 146, CUP, 2015.
+[2] C. Pomerance, \emph{Popular values of Euler's function}, Mathematika 27 (1980), 84–89.
+
+\subsection*{问题 4}
+
+对给定的整数 \(k\ge1\)，定义 \(k\)-Fibonacci 序列 \((F_{k,n})_{n\in\mathbb N}\)：
+\(F_{k,0}=0,\ F_{k,1}=1,\ F_{k,n}=kF_{k,n-1}+F_{k,n-2}\ (n\ge2)\)。
+在非负整数 \((k,n,m,l)\) 中求解丢番图方程
+\[
+F_{k,n}=2^m3^l.\tag{6}
+\]
+
+\subsection*{解答 4}
+
+解法的核心是 Lucas 序列的概念。给定整数 \(A,B\)，递归
+\(u_0=0,u_1=1,u_n=Au_{n-1}+Bu_{n-2}\ (n\ge2)\) 定义者称为 Lucas 序列；其首一特征多项式为
+\(f(x)=x^2-Ax-B\)，根为 \(\alpha,\beta\)。若 \(AB\neq0\) 且 \(\alpha/\beta\) 不是单位根，称该 Lucas 序列
+\textbf{非退化}；若 \(\alpha,\beta\) 为实数，称其为\textbf{实}的。
+
+关键工具是 Carmichael 的经典定理（[3] 定理 XXIII），涉及非退化 Lucas 序列的本原素因子：称素数 \(p\) 为 \(u_n\) 的
+本原素因子，若 \(p\mid u_n\) 但 \(p\nmid u_1u_2\cdots u_{n-1}\)。
+
+\textbf{定理 1（Carmichael）.} 设 \(u_n\) 为非退化实 Lucas 序列。若 \(n\neq1,2,6\)，则 \(u_n\) 有本原素因子，
+例外仅当 \(n=12\) 且 \(\alpha+\beta=1,\ \alpha\beta=-1\)（即 Fibonacci 序列第 12 项）。
+
+注意当 \(k=1\) 时 \((F_{k,n})\) 正是（经典）Fibonacci 序列；且对每个固定的 \(k\ge1\)，\((F_{k,n})\) 都是非退化实
+Lucas 序列，因其特征多项式为 \(f(x)=x^2-kx-1\)，故 \(AB=k\cdot1\neq0\)，而根为
+\(\alpha=\frac{k+\sqrt{k^2+4}}2,\ \beta=\frac{k-\sqrt{k^2+4}}2\)，均为实数且易验 \(\alpha\neq\pm\beta\)。
+
+若 \(n=0\)，则 \(F_{k,0}=0\)，(6) 左边为 \(0\) 而右边 \(2^m3^l>0\)，不可能，故可设 \(n\ge1\)。
+由于
+\[
+F_{k,2}=k,\quad F_{k,3}=k^2+1,\quad F_{k,4}=k(k^2+2),
+\]
+其中至少一个为偶、至少一个被 \(3\) 整除。因此若 \(n\ge5\)，则 \(F_{k,n}\) 没有本原素因子（因 \(2,3\) 早已出现）。
+而 \((F_{k,n})\) 是非退化实 Lucas 序列，由 Carmichael 定理，当 \(n\neq1,2,6\) 时 \(F_{k,n}\) 总有本原素因子，
+例外仅为 \(k=1,n=12\)。故除 \(n\in\{1,2,3,4,6\}\) 与 \((k=1,n=12)\) 外，(6) 无解。
+
+剩余情形：
+\begin{itemize}
+\item \(k=1,n=12\)：\(F_{1,12}=144=2^4\cdot3^2\)，得 \((k,n,m,l)=(1,12,4,2)\)。
+\item \(n=1\)：仅 \(m=l=0\)，得参数族 \((k,1,0,0),\ k\in\mathbb Z_{\ge1}\)。
+\item \(n=2\)：\(k=2^m3^l\)，得 \((2^m3^l,2,m,l),\ m,l\in\mathbb Z_{\ge0}\)。
+\item \(n=3\)：\(k^2+1=2^m3^l\)。\(k^2+1\) 不被 \(3\) 整除，故 \(l=0\)；又 \(k^2+1\) 为奇或恰被 \(2\) 整除而不被
+      \(4\) 整除，故只能 \(k^2+1=1\)（矛盾）或 \(=2\)，即 \(k=1\)，得 \((1,3,1,0)\)。
+\item \(n=6\)：\(k(k^2+1)(k^2+3)=2^m3^l\)。\(k^2+1\) 不被 \(3\) 整除也不被 \(4\) 整除，故 \(k^2+1=2\)，即 \(k=1\)，
+      得 \((1,6,3,0)\)。
+\item \(n=4\)：\(k(k^2+2)=2^m3^l\)。分情况：若 \(3\mid k\) 且 \(k\) 奇，则 \(3\nmid k^2+2\) 且 \(k^2+2\) 奇，
+      推出 \(k^2+2=1\)，矛盾；若 \(3\mid k\) 且 \(k\) 偶，则 \(k^2+2\equiv2\pmod4\)，推出 \(k^2+2=2\)，矛盾；
+      若 \(3\nmid k\) 且 \(k\) 奇，则 \(m=0,k=1,3=k^2+2=3^l\)，得 \((1,4,0,1)\)；若 \(3\nmid k\) 且 \(k\) 偶，
+      则 \(k^2+2\equiv2\pmod4\) 且 \(3^l\mid k^2+2\)，故 \(k=2^{m-1}\) 且 \(k^2+2=2\cdot3^l\)，即
+      \(2^{2m-3}+1=3^l\)。由 Catalan 方程的知识，得 \(2m-3=1,l=1\) 或 \(2m-3=3,l=2\)，即
+      \((2,4,2,1)\) 与 \((4,4,3,2)\)。
+\end{itemize}
+综上得全部解。\(\square\)
+
+\textbf{参考文献.}
+[3] R. D. Carmichael, \emph{On the numerical factors of the arithmetic forms \(\alpha^n\pm\beta^n\)}, Ann. of Math. (2) 15 (1913/14), 49–70.
+
+\subsection*{问题 5}
+
+对哪些 \(m\ge2\) 的自然数，存在 \(0<n_1<n_2<\cdots<n_m\) 与正数 \(a,b\)，使得下列各和都相等：
+\[
+\sum_{k=n_j}^{n_{j+1}-1}(a+kb),\qquad j=1,\dots,m-1?
+\]
+
+示意：题中断言 \(m=3\) 可行（如 \(4+5+6=7+8\)），而 \(m\ge4\) 不可能（因将导出四项平方的等差数列，由 Euler 定理不存在）。
+\begin{center}
+\begin{tikzpicture}[scale=0.18]
+\draw[fill=blue!30,thick] (0,3) rectangle (15,6);
+\node at (7.5,4.5) {\(4+5+6=15\)};
+\draw[fill=red!30,thick] (0,0) rectangle (15,3);
+\node at (7.5,1.5) {\(7+8=15\)};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{解答 5}
+
+答案是 \(m=2,3\)。例如 \(4+5+6=7+8\) 表明 \(m=3\) 可行；下面证 \(m=4\) 已不可能。
+
+把序列各项同乘 \(1/b\)，可设通项为 \(\alpha+k\)。记
+\[
+S_k=\sum_{j=0}^{k-1}(\alpha+j)=\frac{k(k-1)}2+\alpha k
+=\frac{k^2}{2}+\Bigl(\alpha-\frac12\Bigr)k.
+\]
+于是要求各差 \(S_{n_{j+1}}-S_{n_j}\) 相等。若 \(\alpha\) 无理，则这只能在这些差 \(n_{j+1}-n_j\) 都相等时成立；但此时
+\[
+S_{n_{j+1}}-S_{n_j}
+=\frac12(n_{j+1}-n_j)(n_{j+1}+n_j)+\Bigl(\alpha-\frac12\Bigr)(n_{j+1}-n_j)
+\]
+因各项互异而不可能相等。故 \(\alpha\) 必为有理数，即 \(\alpha-1/2=p/q\)（某 \(p\in\mathbb Z,\ q\in\mathbb Z_{>0}\)）。于是
+\[
+2q^2S_k+p^2=(kq+p)^2,\qquad k=n_1,n_2,n_3,n_4
+\]
+构成四项平方的等差数列；而由 Euler 定理，不存在四项平方的等差数列（见 [4]），矛盾说明 \(m\ge4\) 不可能。\(\square\)
+
+\textbf{参考文献.}
+[4] T.C. Brown, A.R. Freedland, P. J.-S. Shiue, \emph{Progressions of squares}, Australas. J. Combin. 27 (2004), 187–192.
+
+\subsection*{问题 6}
+
+设 \(n\) 为给定自然数。对多项式 \(P(z)=1+z+a_2z^2+\cdots+a_nz^n\ (a_n\neq0)\)，记 \(\delta_P\) 为其各零点
+绝对值的最小值（即零点的模的最小者）。求 \(\sup_P\delta_P\)，其中上确界取遍上述形状的多项式。
+
+示意：多项式 \(P(z)=1+z+\cdots\) 的零点（蓝点）；\(\delta_P\) 为零点模的最小值（红圈），其上确界可达 \(n\)（如 \((z/n+1)^n\) 的零点模均为 \(n\)）。
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[thick] (0,0) circle (1.5);
+\foreach \p in {(0.6,0.4),(1.1,-0.3),(-0.9,0.8),(0.2,-1.1),(0.4,1.0)} \filldraw[blue] \p circle (2pt);
+\draw[red,dashed,thick] (0,0) circle (0.5);
+\node[right] at (1.5,0) {\(|z|=1\)};
+\node at (0.75,0.25) {\(\delta_P\)};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{解答 6}
+
+设零点为 \(z_1,\dots,z_n\)。由 \(\prod z_j=(-1)^n/a_n\) 与 \(\sum_{j=1}^n\prod_{i\neq j}z_i=(-1)^{n-1}/a_n\) 得
+\[
+\sum_{j=1}^n\frac1{z_j}=-1,
+\]
+从而
+\[
+\sum_{j=1}^n\frac1{|z_j|}\ge1.
+\]
+左边至多为 \(n/\delta_P\)，故 \(\delta_P\le n\)。而多项式 \((z/n+1)^n\) 的零点模均为 \(n\)，表明上确界可达，
+即为 \(n\)。\(\square\)
+
+\subsection*{问题 7}
+
+证明：对实数序列 \(a_0,\dots,a_n\)，以下两条命题等价。
+
+\textbf{(a)} 存在常数 \(L\)，使得对任意有限实数序列 \(c_1,\dots,c_N\) 与
+\(b_k=c_ka_0+c_{k-1}a_1+\cdots+c_{k-n}a_n\ (k=1,\dots,N+n)\)（其中 \(c_j=0\) 当 \(j\le0\) 或
+\(j>N\)），恒有
+\[
+\sum_{k=1}^N\frac{c_k^2}{k}\le L\sum_{k=1}^{N+n}\frac{b_k^2}{k}.
+\]
+
+\textbf{(b)} 多项式 \(P(z)=\sum_{k=0}^n a_kz^k\) 在单位圆上无零点。
+
+示意：多项式 \(P\) 在单位圆 \(|z|=1\) 上无零点（红圈）；其所有零点（蓝点）均在单位圆内部或外部。
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[red,thick] (0,0) circle (1.5);
+\foreach \p in {(0.6,0.4),(0.9,-0.3),(-0.7,0.6),(0.2,-0.9)} \filldraw[blue] \p circle (2pt);
+\node[right] at (1.5,0) {\(|z|=1\)};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{解答 7}
+
+注意此题可改写为一个函数论问题。设
+\[
+f(z)=\sum_{k=0}^{N-1}c_{k+1}z^k,\qquad D\text{ 为单位圆盘},\ dA\text{ 为面积元}.
+\]
+则
+\[
+\int_D|f|^2\,dA=\pi\sum_{k=1}^N\frac{c_k^2}{k},
+\]
+而
+\[
+f(z)P(z)=\sum_{k=0}^{N+n-1}b_{k+1}z^k,\qquad
+\int_D|fP|^2\,dA=\pi\sum_{k=1}^{N+n}\frac{b_k^2}{k}.
+\]
+故要证的实为：存在 \(L\) 使对任意实多项式 \(f\) 都有 \(\int_D|f|^2\,dA\le L\int_D|fP|^2\,dA\)，当且仅当 \(P\) 在
+单位圆上无零点。
+
+先设 \(P\) 在单位圆上无零点，记 \(\delta\) 为 \(P\) 的各零点与单位圆距离的最小值。考虑圆环
+\(D_0=\{z:1-\delta/2<|z|<1\}\)。若 \(P\) 的次数为 \(n\)、首项系数为 \(a\)，则在 \(D_0\) 上显然
+\(|f(z)|\le\frac1{|a|(\delta/2)^n}|f(z)P(z)|\)，故只需证存在 \(C_1\) 使
+\(\int_{|z|\le1-\delta/2}|f|^2\,dA\le C_1\int_{D_0}|f|^2\,dA\)。
+
+由 Cauchy 公式，当 \(1-\delta/4<R<1\) 且 \(C_R\) 为半径 \(R\) 的圆周时，对 \(|z|\le1-\delta/2\) 有
+\[
+|f(z)|\le\frac1{2\pi}\int_{C_R}\frac{|f(\xi)|}{|\xi-z|}\,|d\xi|
+\le\frac1{(\delta/4)2\pi}\int_{C_R}|f(\xi)|\,|d\xi|,
+\]
+由 Jensen 不等式得
+\[
+|f(z)|^2\le\frac1{(\delta/4)^2 2\pi}\int_{C_R}|f(\xi)|^2\,|d\xi|,
+\]
+从而
+\[
+\int_{|z|\le1-\delta/2}|f|^2\,dA\le\frac{8}{\delta^2}\int_{C_R}|f(\xi)|^2\,|d\xi|.
+\]
+乘以 \(R\) 并对 \(R\in(1-\delta/4,1)\) 积分，得
+\[
+\frac{1-(1-\delta/4)^2}{2}\int_{|z|\le1-\delta/2}|f|^2\,dA\le\frac{8}{\delta^2}\int_{D_0}|f|^2\,dA,
+\]
+即取 \(C_1=\dfrac{16}{(1-(1-\delta/4)^2)\delta^2}\) 即可。
+
+另一方向，设 \(z_0\) 是 \(P\) 在单位圆上的根。取
+\[
+f(z)=\Bigl(\frac{z+\bar z_0}{2}\Bigr)^M+\Bigl(\frac{z+z_0}{2}\Bigr)^M
+\]
+（某个大自然数 \(M\)）。则 \(|f|\) 在单位圆上于 \(z_0\) 处有严格极大值，而在 \(z_0\) 任意小邻域之外指数式地小。
+反设存在满足 (a) 的常数 \(L\)。取 \(z_0\) 的邻域 \(U\) 使 \(|P|<1/(2L)\)；其关于实轴的镜像 \(U'\) 同理。则
+\[
+\int_{U\cup U'}|f|^2\,dA\le\int_D|f|^2\,dA\le L\int_D|fP|^2\,dA
+\le L\Bigl(Ke^{-cM}+\frac1{2L}\int_{U\cup U'}|f|^2\,dA\Bigr),
+\]
+其中 \(K\ge0,c>0\) 与 \(M\) 无关。于是 \(\int_{U\cup U'}|f|^2\,dA\le2LKe^{-cM}\)。但大 \(M\) 时这不可能：在
+\(z_0\) 的半径为 \(1/(2M)\) 的邻域内 \(|f(z)|\ge1/2\)（注意 \(f\) 的导数模在 \(D\) 上至多为 \(M/2\)），故左边至少
+为 \(1/M^2\) 量级。矛盾表明任何在单位圆上有根的 \(P\) 都不满足 (a)。\(\square\)
+
+\textbf{注记.} 上面对 \(f\) 的估计用到 \(|f'|\le M\)（两项各至多 \(M/2\)，合计至多 \(M\)），相应邻域半径取 \(1/(2M)\) 即可，结论不变。
+
+\subsection*{问题 8}
+
+给定 \(0<D<1/2\) 与 \(0<\alpha<1\)。证明：存在有限多个定义于 \(\mathbb R\)、以 \(1\) 为周期、绝对值不超过 \(1\) 的
+Lipschitz 函数 \(g_1,\dots,g_d\)，以及一个与 \(D\) 无关的正数 \(C\)，使得对任意 \(x,y\in\mathbb R\)，只要
+\(D\le|x-y|<1/2\)，就存在某个 \(i\in\{1,\dots,d\}\) 满足
+\[
+\sum_{k=0}^\infty 3^{-k\alpha}\bigl(g_i(3^kx)-g_i(3^ky)\bigr)\ge C.
+\]
+
+\subsection*{解答 8}
+
+先证一个辅助命题。
+
+\textbf{引理 2.} 设 \(0<\alpha<1\)。对任意 \(x,y\in\mathbb R\)，存在依赖于 \(x,y\) 的 \(\delta_{x,y}>0\) 与
+一个以 \(1\) 为周期、定义于 \(\mathbb R\) 的 Lipschitz 函数 \(g\)，使得对所有
+\((u,v)\in B(x,\delta_{x,y})\times B(y,\delta_{x,y})\) 都有
+\[
+\sum_{k=0}^\infty 3^{-k\alpha}\bigl(g(3^ku)-g(3^kv)\bigr)\ge C:=\frac{1-3^{-\alpha}}{2}.\tag{7}
+\]
+
+\textbf{证明.} 视 \(S^1=\mathbb R\) 模 \(1\)；当 \(x,y\in\mathbb R\) 且 \(|x-y|<1/2\) 时，距离即通常的
+\(\mathbb R\)-距离。先取 \(N\) 使
+\[
+\sum_{k=N}^\infty 3^{-\alpha k}<C.
+\]
+随后取适当的 \(\delta_0>0\)。定义 \(g\)：在 \(B(x,\delta_0)\) 上 \(g(z)=1\)，在 \(B(x,2\delta_0)\) 外 \(g(z)=0\)，
+在两者之间分段线性连续。记 \(T_3(x)=\{3x\}=3x\bmod1\)，\(T_3^0(x)=x\)，\(T_3^{k+1}(x)=T_3(T_3^k(x))\)。
+
+若对所有 \(k\) 都有 \(T_3^k(y)\neq x\)，则存在 \(\delta_0>0\) 使对 \(k=0,1,\dots,N-1\) 有
+\(T_3^k(B(y,\delta_0))\cap B(x,2\delta_0)=\varnothing\)。取 \(\delta_{x,y}:=\delta_0\)。于是对每个
+\(v\in B(y,\delta_{x,y})\)，
+\[
+\sum_{k=0}^\infty3^{-k\alpha}g(3^kv)=\sum_{k=N}^\infty3^{-k\alpha}g(3^kv)
+\le C,
+\]
+而对每个 \(u\in B(x,\delta_{x,y})\)，
+\[
+\sum_{k=0}^\infty3^{-k\alpha}g(3^ku)\ge3^{-\alpha\cdot0}g(3^0u)=1,
+\]
+即得 (7)。
+
+若存在 \(k_0\ge1\) 使 \(T_3^{k_0}(y)=x\) 而对 \(k=0,\dots,k_0-1\) 不成立，则取 \(\delta_0>0\) 使
+\(\{T_3^k(y)\}_{k=0}^{k_0-1}\cap B(x,2\delta_0)=\varnothing\)。于是
+\[
+\sum_{k=0}^\infty3^{-k\alpha}g(3^ky)
+=\sum_{k=0}^{k_0-1}3^{-k\alpha}g(3^ky)+3^{-k_0\alpha}\sum_{k=0}^\infty3^{-k\alpha}g(3^kx)
+=3^{-k_0\alpha}\sum_{k=0}^\infty3^{-k\alpha}g(3^kx),
+\]
+因为前 \(k_0-1\) 步中 \(g(3^ky)=0\)。又 \(\sum3^{-k\alpha}g(3^kx)\ge1\)，故
+\[
+\sum_{k=0}^\infty3^{-k\alpha}g(3^kx)-\sum_{k=0}^\infty3^{-k\alpha}g(3^ky)
+\ge1-3^{-k_0\alpha}\ge1-3^{-\alpha}.
+\]
+由 \(\sum3^{-k\alpha}g(3^kx)\) 的连续性，取足够小的 \(\delta_{x,y}>0\)，对所有
+\((u,v)\in B(x,\delta_{x,y})\times B(y,\delta_{x,y})\) 即满足 (7)。\(\square\)
+
+原题的解答：因 \(H=\{(x,y)\in S^1\times S^1:|x-y|\ge D\}\) 是紧集，由引理可用有限多个开集覆盖它，并选取相应的
+函数 \(g_i\ (i=1,\dots,d)\)，使得对任意 \((x,y)\in H\) 都有某个 \(g_i\) 使 (7) 成立。\(\square\)
+
+\subsection*{问题 9}
+
+设 \(\lambda,\mu\in(0,1)\) 为常数，\(I\subseteq\mathbb R\) 为非空开区间，\(f:I\to\mathbb R\) 为非常数、下半连续函数，
+\(p:I\to\mathbb R\) 为任意正函数。证明：不等式
+\[
+f\!\left(\frac{\lambda p(u)u+(1-\lambda)p(v)v}{\lambda p(u)+(1-\lambda)p(v)}\right)
+\le
+\frac{\mu p(u)f(u)+(1-\mu)p(v)f(v)}{\mu p(u)+(1-\mu)p(v)}\tag{*}
+\]
+对一切 \(u,v\in I\) 成立，当且仅当 \(f\) 在 \(I\) 上凸且 \(\lambda=\mu\)。
+
+示意：凸函数 \(f\) 与加权平均点（红点）\(\frac{\lambda p(u)u+(1-\lambda)p(v)v}{\lambda p(u)+(1-\lambda)p(v)}\)；该点落在连接 \((u,f(u))\) 与 \((v,f(v))\) 的弦上、位于图像上方（凸性）。
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+\draw[->,thick] (0,0)--(3,0) node[right] {\(x\)};
+\draw[->,thick] (0,0)--(0,2.4);
+\draw[blue,thick,domain=0.3:2.7] plot(\x,{0.3*(\x-1.5)^2+0.4});
+\filldraw (0.6,0.9) circle(2pt) node[below] {\(u\)};
+\filldraw (2.4,1.1) circle(2pt) node[below] {\(v\)};
+\filldraw[red] (1.5,0.6) circle(2.4pt) node[above] {加权点};
+\draw[red,dashed,thick] (0.6,0.9)--(2.4,1.1);
+\end{tikzpicture}
+\end{center}
+
+\subsection*{解答 9}
+
+先证一个辅助命题。
+
+\textbf{引理 3.} 设 \(\alpha,\beta:I^2\to(0,1)\) 满足
+\[
+\bigl(\alpha(u,v)-\beta(u,v)\bigr)\bigl(\alpha(v,u)-\beta(v,u)\bigr)\ge0
+\qquad(u,v\in I).\tag{12}
+\]
+若下半连续函数 \(f:I\to\mathbb R\) 对每个 \(u,v\in I\) 满足
+\[
+f\bigl(\alpha(u,v)u+(1-\alpha(u,v))v\bigr)\le\beta(u,v)f(u)+(1-\beta(u,v))f(v),\tag{13}
+\]
+则 \(f\) 凸。
+
+\textbf{证明.} 若 \(f\) 不凸，则由 Daróczy–Páles [5] 定理 2.1，存在 \(u<v\in I\) 使对每个 \(t\in(0,1)\) 都有
+\[
+tf(u)+(1-t)f(v)<f(tu+(1-t)v).
+\]
+在 \(t:=\alpha(u,v)\) 与 \(t:=1-\alpha(v,u)\) 处应用此式。由对 \(f\) 的 (13) 得
+\[
+\alpha(u,v)f(u)+(1-\alpha(u,v))f(v)<f(\alpha(u,v)u+(1-\alpha(u,v))v)
+\le\beta(u,v)f(u)+(1-\beta(u,v))f(v),
+\]
+\[
+(1-\alpha(v,u))f(u)+\alpha(v,u)f(v)<f((1-\alpha(v,u))u+\alpha(v,u)v)
+\le(1-\beta(v,u))f(u)+\beta(v,u)f(v).
+\]
+推出
+\[
+\bigl(\alpha(u,v)-\beta(u,v)\bigr)\bigl(f(u)-f(v)\bigr)<0,\qquad
+\bigl(\alpha(v,u)-\beta(v,u)\bigr)\bigl(f(v)-f(u)\bigr)<0,
+\]
+于是
+\[
+\bigl(\alpha(u,v)-\beta(u,v)\bigr)\bigl(\alpha(v,u)-\beta(v,u)\bigr)\bigl(f(v)-f(u)\bigr)^2<0,
+\]
+与 (12) 矛盾。\(\square\)
+
+把引理用于如下定义的 \(\alpha,\beta:I^2\to(0,1)\)：
+\[
+\alpha(u,v):=\frac{\lambda p(u)}{\lambda p(u)+(1-\lambda)p(v)},\qquad
+\beta(u,v):=\frac{\mu p(u)}{\mu p(u)+(1-\mu)p(v)}.
+\]
+则
+\[
+\alpha(u,v)-\beta(u,v)=\frac{(\lambda-\mu)p(u)p(v)}
+{\bigl(\lambda p(u)+(1-\lambda)p(v)\bigr)\bigl(\mu p(u)+(1-\mu)p(v)\bigr)},
+\]
+故
+\[
+\bigl(\alpha(u,v)-\beta(u,v)\bigr)\bigl(\alpha(v,u)-\beta(v,u)\bigr)\ge0\qquad(u,v\in I).
+\]
+于是由引理知 \(f\) 必凸。
+
+若 \(f\) 为常数则无待证；下设 \(f\) 为非常数凸函数。则它在某个开子区间 \(J\subseteq I\) 上严格单调。要证存在
+\(u\in J\) 使 \(f\) 在 \(u\) 可导，且存在趋于 \(u\) 的序列 \(v_n<u<w_n\) 满足 \(p(v_n)\to p(u),\ p(w_n)\to p(u)\)
+（\(n\to\infty\)）。
+
+因凸函数在 \(J\) 上除至多一个可数集 \(T\) 外处处可导，且若 \(f\) 在 \(u\) 可导则 \(f'(u)\neq0\)。设
+\(T=\{t_1,t_2,\dots\}\)，定义 \(p^*:I\to\mathbb R\) 为：\(p^*(t)=p(t)\) 当 \(t\in J\setminus T\)，而
+\(p^*(t_k)=k\)。于是 \(p^*\) 在 \(T\) 上“扰动”了 \(p\)。由 Blumberg（1922）定理，存在稠密集 \(S\subset J\) 使
+\(p^*|_S\) 在 \(S\) 上连续。于是 \(S\subseteq T\) 不可能，故存在 \(u\in S\setminus T\)。进而存在 \(\delta>0\) 使
+\((u-\delta,u+\delta)\cap S\cap T=\varnothing\)，从而 \(p\) 与 \(p^*\) 在 \((u-\delta,u+\delta)\cap S\) 上一致。
+取序列 \(v_n,w_n\in(u-\delta,u+\delta)\cap S\) 使 \(v_n<u<w_n\) 且 \(v_n\to u,\ w_n\to u\)。
+
+定义 \(F_u:J\to\mathbb R\)：
+\[
+F_u(v):=\frac{\mu p(u)f(u)+(1-\mu)p(v)f(v)}{\mu p(u)+(1-\mu)p(v)}
+-f\!\left(\frac{\lambda p(u)u+(1-\lambda)p(v)v}{\lambda p(u)+(1-\lambda)p(v)}\right).
+\]
+由题设，\(F_u\) 在 \(v=u\) 处取最小值，故对上述 \((v_n),(w_n)\) 有
+\(F_u(u)=0\le F_u(v_n),\ F_u(u)=0\le F_u(w_n)\)。简单代数变形给出
+\[
+F_u(v_n)=\frac{(1-\mu)p(v_n)}{\mu p(u)+(1-\mu)p(v_n)}\bigl(f(v_n)-f(u)\bigr)
+-\frac{f\!\left(\frac{\lambda p(u)u+(1-\lambda)p(v_n)v_n}{\lambda p(u)+(1-\lambda)p(v_n)}\right)-f(u)}
+{\frac{\lambda p(u)u+(1-\lambda)p(v_n)v_n}{\lambda p(u)+(1-\lambda)p(v_n)}-u}
+\cdot\frac{(1-\lambda)p(v_n)(v_n-u)}{\lambda p(u)+(1-\lambda)p(v_n)}.
+\]
+于是由 \(f\) 在 \(u\) 可导及 \(p(v_n)\to p(u)\) 得
+\[
+0\ge\lim_{n\to\infty}\frac{F_u(v_n)}{v_n-u}
+=(1-\mu)f'(u)-(1-\lambda)f'(u)=(\lambda-\mu)f'(u).
+\]
+同理对 \((w_n)\) 得 \((\lambda-\mu)f'(u)\ge0\)。因 \(f'(u)\neq0\)，故 \(\lambda=\mu\)。\(\square\)
+
+\textbf{参考文献.}
+[5] Z. Daróczy, Zs. Páles, \emph{A characterization of nonconvexity and its applications in the theory of quasi-arithmetic means}, Inequalities and Applications (Noszvaj, 2007), Internat. Ser. Numer. Math. 157, Birkhäuser, 2009, pp. 251–260.
+
+\subsection*{问题 10}
+
+设 \(N,M\) 为固定的正整数，\(N\ge M\)，\(\lambda=M/N\)。设 \(P\) 是单位正方形 \((0,1]\times(0,1]\) 上的概率，其边际
+分布函数为：\(F_x\) 在 \((0,1]\) 上均匀分布，而 \(F_y\) 满足
+\(F_y(y_2)-F_y(y_1)\le(y_2-y_1)/\lambda\ (y_1\le y_2)\)。对每个正整数 \(k\)，记 \(F^{(k)}\) 为这样一些集中于
+\([0,1]\) 上的分布 \(F^{(k)}\) 的分布函数之集合：其图像为连续折线，且在每个区间
+\([i/N,(i+1)/N]\ (i=0,1,2,\dots)\) 上要么为常数，要么为斜率 \(1/\lambda\) 的直线。证明：存在集中于
+\((0,1]\times(0,1]\) 上的一列概率 \(P^{(k)}\)，它们在概率测度的弱收敛意义下趋于 \(P\)，且其边际分布函数满足
+\(F_x^{(k)}\) 在 \((0,1]\) 上均匀分布，且 \(F_y^{(k)}\in F^{(k)}\ (k=1,2,\dots)\)。
+
+示意：单位正方形被划分为灰条 \(G_j\)（按 \(F_x,F_y\) 分位，浅灰满宽带）、黑条 \(B_j\)（深色窄带）与白条 \(W_j\)（二者之间）；质量从灰条迁到黑条（示意）。
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+\draw[thick] (0,0) rectangle (3,3);
+\foreach \y in {0,1,2} { \fill[gray!35] (0,\y) rectangle (3,\y+1); }
+\foreach \y in {0.2,1.2,2.2} { \fill[black!60] (0,\y) rectangle (3,\y+0.35); }
+\node at (3.25,0.4) {\(B_j\)}; \node at (3.25,1.5) {\(G_j\)};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{解答 10}
+
+设 \(F\) 为 \(P\) 的分布函数。记 \(x_i=i/M\) 为 \(F_x\) 的 \(i/M\)-分位数，\(y_i\) 为 \(F_y\) 的 \(i/M\)-分位数
+\((i=0,1,\dots,M)\)，并取 \(x_0=y_0=0,\ x_M=y_M=1\)。令
+\[
+R_{i,j}=(x_{i-1},x_i]\times(y_{j-1},y_j],\qquad i,j=1,2,\dots,M.
+\]
+称矩形
+\[
+G_j=(0,1]\times(y_{j-1},y_j]=\bigcup_{i=1}^M R_{i,j}
+\]
+为\textbf{灰条}；显然 \(P(G_j)=1/M\ (j=1,\dots,M)\)。
+
+在纵轴上取分点 \(0,1/N,2/N,\dots,1\)。选取整数 \(l_1,\dots,l_M\) 使（记 \(Z_j=l_j/N,\ \overline Z_j=(l_j-1)/N\)）
+区间 \((Z_j,\overline Z_j]\) 包含 \(y_j\ (j=1,\dots,M)\)。因 \(F_y\) 的斜率至多为 \(1/\lambda=N/M\)，故对不同
+\(j\) 这些区间互不相交。称矩形
+\[
+B_j=(0,1]\times(Z_j,\overline Z_j]
+\]
+为\textbf{黑条}，称
+\[
+W_j=(0,1]\times(\overline Z_{j-1},Z_j]
+\]
+为\textbf{白条}（某些 \(W_j\) 可能为空）。黑白条一起构成单位正方形的一个分割。我们将把每个灰条的质量移动到相应的黑条中，
+使白条的质量为 \(0\)。
+
+在单位正方形上定义概率 \(\widetilde P\)：在每个矩形 \((x_{i-1},x_i]\times(Z_j,\overline Z_j]\) 上令 \(\widetilde P\)
+均匀分布，且
+\[
+\widetilde P\bigl((x_{i-1},x_i]\times(Z_j,\overline Z_j]\bigr)
+=P\bigl((x_{i-1},x_i]\times(y_{j-1},y_j]\bigr)
+\]
+对每个 \(i,j\) 成立；这就在黑条上定义了 \(\widetilde P\)。令每个白条上的 \(\widetilde P\) 测度为 \(0\)。设 \(\widetilde F\)
+为 \(\widetilde P\) 的分布函数，\(\widetilde F_x,\widetilde F_y\) 为其边际。则 \(\widetilde F_x\) 在 \((0,1]\) 上均匀，
+\(\widetilde F_y\) 是集中于 \((0,1]\) 的分布函数，图像为连续折线，在白条上为常数、在黑条上斜率为
+\(1/\lambda=N/M\)。可见对 \(\infty\)-距离有
+\[
+\|F-\widetilde F\|_\infty\le\frac{2}{M}.
+\]
+
+把上述过程用于 \(M,N\) 的 \(k\) 倍（\(k=1,2,\dots\)）。所得的概率 \(\widetilde P^{(k)}\) 满足其边际
+\(\widetilde F_x^{(k)}\) 在 \((0,1]\) 上均匀、\(\widetilde F_y^{(k)}\in F^{(k)}\)，且
+\[
+\|F-\widetilde F^{(k)}\|_\infty\le\frac{2}{kM}.
+\]
+于是 \(\widetilde P^{(k)}\) 弱收敛于 \(P\)，证毕。\(\square\)
