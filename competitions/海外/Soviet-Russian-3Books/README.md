@@ -381,4 +381,6 @@ GitHub Actions尝试 [44999078810](https://github.com/jackxiang0329-source/ruosh
 
 本轮提交后的GitHub回读静态检查覆盖3个新解文件、4个源题章节、下编主文件、统计账本和质检脚本，共10文件；**尚未真实运行Python审计、XeLaTeX构建或原PDF逐页复核**。原始三份扫描件无法重新访问，正式新增原著题源0条、原著印刷答案新核准0条。部分条目需恢复原图或确认正则性条件，Brouncker公式属于**引用经典定理**而非零外部引理证明。
 
+
+**俄罗斯第262题专项补证：** [零点刚性与双参数局部解析级数研究稿](Russia-546-早期俄罗斯/drafts/rus262-zero-rigidity-and-analytic-series.draft.tex) 已推送，保持`drafts/`未计数状态，不冒充原书完整终审通解。
 [查看第18轮质检说明](QC_CONTINUATION_18.md) · [三书全部已录来源ID交叉审计](qa/ROUND18_THREE_VOLUME_SOURCE_MATCH.md) · [最新进度账本](progress.json)
