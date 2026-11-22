@@ -416,9 +416,71 @@ def main():
                 errors.append("round13 overall new proof count mismatch")
             if cont13.get("new_source_question_records") != 0:
                 errors.append("round13 cannot claim new unverified source records")
-        if (legacy + actually_added + added8 + added9 + added10 + added11 + added12 + added13
+        # Round 14: high-difficulty proofs and strict counterexamples.
+        added14 = 0
+        cont14 = progress.get("continuation_round_14", {})
+        if cont14:
+            new_by_book = {
+                BOOKS[0]: [],
+                BOOKS[1]: ["continuation14-hard-geometry.tex"],
+                BOOKS[2]: ["continuation14-strict-refutation.tex"],
+            }
+            for book, key in book_ids.items():
+                folder = ROOT / book
+                source_count = {}
+                for chapter in (folder / "chapters").glob("*.tex"):
+                    for identifier in QUESTION.findall(source(chapter)):
+                        source_count[identifier] = source_count.get(identifier, 0) + 1
+                latest_ids = []
+                for basename in new_by_book[book]:
+                    latest = folder / "solutions" / basename
+                    if not latest.is_file():
+                        errors.append(f"round14 missing new file: {latest}")
+                        continue
+                    new_ids = SOLUTION.findall(check_tex(latest, errors))
+                    latest_ids.extend(new_ids)
+                    main_tex = source(folder / "main.tex")
+                    ref = "solutions/" + basename
+                    token = f"\\input{{{ref}}}"
+                    if token not in main_tex:
+                        errors.append(f"round14 missing main input: {book}/{basename}")
+                    elif book == BOOKS[2] and main_tex.index(
+                            token) > main_tex.index("\\appendix"):
+                        errors.append("round14 Russian solution after appendix")
+                if len(latest_ids) != len(set(latest_ids)):
+                    errors.append(f"round14 repeats ID internally: {book}")
+                if len(latest_ids) != cont14.get("per_book", {}).get(key):
+                    errors.append(f"round14 per-book number mismatch: {book}")
+                existing_ids = set()
+                latest_files = set(new_by_book[book])
+                for oldfile in (folder / "solutions").glob("*.tex"):
+                    if oldfile.name not in latest_files:
+                        existing_ids.update(SOLUTION.findall(source(oldfile)))
+                for identifier in latest_ids:
+                    if source_count.get(identifier, 0) != 1:
+                        errors.append(
+                            f"round14 source ID not unique: {book}/{identifier}")
+                    if identifier in existing_ids:
+                        errors.append(
+                            f"round14 duplicated previous solution: {book}/{identifier}")
+                # Ensure the remaining unresolved unique source IDs have not
+                # been silently counted as completed independent solutions.
+                all_solution_ids = existing_ids.union(latest_ids)
+                actual_pending = set(source_count).difference(all_solution_ids)
+                expected_pending = set(cont14.get(
+                    "pending_unique_source_ids_for_review", {}).get(key, []))
+                if actual_pending != expected_pending:
+                    errors.append(
+                        f"round14 remaining ID mismatch {book}: "
+                        f"got {sorted(actual_pending)}, expected {sorted(expected_pending)}")
+                added14 += len(latest_ids)
+            if added14 != cont14.get("new_independent_solutions_or_refutations"):
+                errors.append("round14 overall new solution count mismatch")
+            if cont14.get("new_source_question_records") != 0:
+                errors.append("round14 may not invent new unseen book questions")
+        if (legacy + actually_added + added8 + added9 + added10 + added11 + added12 + added13 + added14
                 != progress["total_solution_or_refutation_count"]):
-            errors.append("historic batches + continuation07 through 13 totals mismatch")
+            errors.append("historic batches + continuation07 through 14 totals mismatch")
         if progress.get("total_including_independent_appendix", {}).get(
                 "independent_solutions") != (
                 progress["total_solution_or_refutation_count"] + len(s_ids)):
