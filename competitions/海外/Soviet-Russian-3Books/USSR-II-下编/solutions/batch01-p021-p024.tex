@@ -1,0 +1,284 @@
+% 《前苏联题解·下编》PDF 第21—24页：独立推导，不冒充原书解析。
+\chapter{第1批：积分法新编严谨解析}
+\solproblem{1}{平方根内双角公式}
+因为 \(1+\cos2x=2\cos^2x\)，
+\[
+ \int_0^\pi\sqrt{1+\cos2x}\,\mathrm dx
+ =\sqrt2\int_0^\pi|\cos x|\,\mathrm dx
+ =\boxed{2\sqrt2}.
+\]
+
+\solproblem{3}{对数乘积的积分}
+由 \(\ln(1-x)=-\sum_{n\ge1}x^n/n\)
+（\(0<x<1\)），可截断并以单调收敛
+应用于 \(-\ln x\cdot[-\ln(1-x)]\ge0\)，得到
+\[
+ I=\sum_{n=1}^\infty\frac1n
+ \int_0^1(-\ln x)x^n\,\mathrm dx
+ =\sum_{n=1}^\infty\frac1{n(n+1)^2}.
+\]
+部分分式
+\[
+ \frac1{n(n+1)^2}
+ =\frac1n-\frac1{n+1}-\frac1{(n+1)^2}
+\]
+给出
+\[
+ \boxed{I=1-\left(\frac{\pi^2}{6}-1\right)
+ =2-\frac{\pi^2}{6}}.
+\]
+
+\solproblem{5}{半周期的反号对称}
+令 \(G(x)=\sin(\sin x+nx)\)。
+对整数 \(n\)，
+\[
+ G(2\pi-x)
+ =\sin(-\sin x+2\pi n-nx)
+ =-G(x).
+\]
+所以
+\(\int_0^{2\pi}G(x)\,\mathrm dx
+ =-\int_0^{2\pi}G(x)\,\mathrm dx\)，
+积分为 \(\boxed0\)。
+
+\solproblem{6}{奇偶函数分离}
+给定被积函数分子除常数 \(1\) 外均为
+奇次幂，除以偶函数 \(\cos^2x\) 后
+其余项在对称区间积分全为零。
+因此
+\[
+ I=\int_{-\pi/4}^{\pi/4}\sec^2x\,\mathrm dx
+ =[\tan x]_{-\pi/4}^{\pi/4}
+ =\boxed2.
+\]
+
+\solproblem{7}{隐式三次方程的代换}
+对 \(x\ge0\)，函数 \(z\mapsto z^3+xz\)
+严格递增且从零开始，故有唯一正根。
+由方程解出
+\(x=8/z-z^2\)。
+当 \(x=0\) 时 \(z=2\)，当 \(x=7\) 时 \(z=1\)。
+于是
+\[
+ \int_0^7z(x)^2\,\mathrm dx
+ =\int_2^1 z^2\left(-\frac8{z^2}-2z\right)
+ \,\mathrm dz
+ =\int_1^2(8+2z^3)\,\mathrm dz
+ =\boxed{\frac{31}{2}}.
+\]
+
+\solproblem{8}{幂函数的积分极限}
+对 \(x\in(0,\pi)\setminus\{\pi/2\}\)，
+\(|\cos x|<1\)，故
+\(\cos^n x\to0\)。
+又所有 \(n\) 有
+\(|\cos^n x|\le1\)，
+可由支配收敛定理得到
+\[
+ \boxed{\lim_{n\to\infty}\int_0^\pi\cos^n x\,\mathrm dx=0}.
+\]
+
+\solproblem{9}{正弦商的平方积分}
+利用
+\[
+ \frac{\sin(n\theta)}{\sin\theta}
+ =\sum_{k=0}^{n-1}e^{i(n-1-2k)\theta}.
+\]
+平方模展开后，非对角项
+在 \([0,\pi]\) 的积分为零，
+所以
+\[
+ \int_0^\pi
+ \left(\frac{\sin n\theta}{\sin\theta}\right)^2
+ \,\mathrm d\theta=n\pi.
+\]
+由于该被积函数关于 \(\pi/2\) 对称，
+\[
+ \boxed{\int_0^{\pi/2}\left(
+ \frac{\sin n\theta}{\sin\theta}\right)^2
+ \,\mathrm d\theta=\frac{n\pi}{2}}.
+\]
+
+\solproblem{10}{中心对称消去指数函数}
+设
+\(g(x)=1/[(e^x+1)(1+x^2)]\)，则
+\[
+ g(x)+g(-x)
+ =\frac{1}{1+x^2}
+ \left(\frac1{e^x+1}+
+ \frac1{e^{-x}+1}\right)
+ =\frac1{1+x^2}.
+\]
+故
+\[
+ 2\int_{-1}^1g(x)\,\mathrm dx
+ =\int_{-1}^1\frac{\mathrm dx}{1+x^2}
+ =\frac\pi2,
+\]
+原积分为 \(\boxed{\pi/4}\)。
+
+\solproblem{19}{积分函数的导数严格为正}
+记
+\[
+ H(x)=\int_0^x z f(z)\,\mathrm dz.
+\]
+在可积性与积分微分法适用的条件下，
+\[
+ g'(x)=x^2f(x)-2H(x)\,x f(x)
+ =x f(x)\bigl(x-2H(x)\bigr).
+\]
+由于 \(0<f(z)<1/(2z)\)，有
+\(H(x)=\int_0^xz f(z)\,\mathrm dz<x/2\)。
+所以每个 \(x>0\) 都有 \(g'(x)>0\)，
+故 \(g\) 严格递增。
+
+\solproblem{20}{Fresnel 型积分的分部积分界}
+令 \(F(x)=\int_x^{x+1}\sin(t^2)\,\mathrm dt\)。
+用 \(\mathrm d(\cos t^2)=-2t\sin(t^2)\,\mathrm dt\)，
+分部积分得
+\[
+ F(x)=-\left[\frac{\cos t^2}{2t}\right]_x^{x+1}
+ -\int_x^{x+1}\frac{\cos t^2}{2t^2}\,\mathrm dt.
+\]
+因此
+\[
+ |F(x)|
+ \le\frac1{2x}+\frac1{2(x+1)}
+ +\int_x^{x+1}\frac{\mathrm dt}{2t^2}
+ =\boxed{\frac1x}.
+\]
+
+\solproblem{22}{对数积分与 Jensen 不等式}
+设 \(f\) 为严格正的周期 \(1\) 连续函数，
+所以 \(g(x)=\log f(x)-\log f(x+\alpha)\) 连续，
+且平移不改变一个周期上的积分：
+\[
+ \int_0^1 g(x)\,\mathrm dx=0.
+\]
+由于指数函数凸，
+\[
+ \int_0^1\frac{f(x)}{f(x+\alpha)}\,\mathrm dx
+ =\int_0^1e^{g(x)}\,\mathrm dx
+ \ge\exp\left(\int_0^1g(x)\,\mathrm dx\right)
+ =\boxed1.
+\]
+
+\solproblem{23}{半圆上方图像的凹性}
+函数 \(h(t)=\sqrt{1-t^2}\) 在 \([-1,1]\)
+上凹（\(|t|<1\) 时二阶导数为负，
+端点用连续性延拓）。
+由 Jensen 积分不等式，
+\[
+ \int_0^1h(f(x))\,\mathrm dx
+ \le h\left(\int_0^1 f(x)\,\mathrm dx\right).
+\]
+即为所求结论。
+
+\solproblem{25}{平方根与原函数的上界比较}
+由 \(0\le f(x)\le a^{2/3}\)，
+有
+\[
+ \sqrt{f(x)}\ge\frac{f(x)}{a^{1/3}}
+\]
+（当 \(f(x)=0\) 时也成立）。
+积分后得
+\[
+ \int_0^1\sqrt{f(x)}\,\mathrm dx
+ \ge a^{-1/3}\int_0^1f(x)\,\mathrm dx
+ =\boxed{a^{2/3}}.
+\]
+
+\solproblem{28}{函数和反函数的 Young 积分不等式}
+设 \(f\) 连续严格递增，\(f(0)=0\)，
+其反函数为 \(g\)。
+考虑 \(f\) 曲线以下面积与反函数曲线以下面积：
+对任意 \(x,y\) 有标准 Young 不等式
+\[
+ \int_0^xf(t)\,\mathrm dt+
+ \int_0^yg(s)\,\mathrm ds\ge xy.
+\]
+严谨地，固定 \(x\) 定义
+\[
+ H(y)=\int_0^xf(t)\,\mathrm dt+
+ \int_0^yg(s)\,\mathrm ds-xy.
+\]
+则 \(H'(y)=g(y)-x\)，
+因 \(g\) 递增，它在 \(y=f(x)\) 时由负变正，
+故是唯一最小点。此处用面积逆关系或
+变量代换可得 \(H(f(x))=0\)，
+因而 \(H(y)\ge0\)，等号当且仅当 \(y=f(x)\)。
+
+\solproblem{32}{非负偶核的局部二阶展开}
+固定 \(x\)，将 \(f(x+ay)\) 用
+二阶 Taylor 公式展开，因 \(f\) 二阶可导，
+对 \(|y|\le1\) 余项为 \(o(a^2)\) 且一致：
+\[
+ f(x+ay)
+ =f(x)+ay f'(x)+\frac{a^2y^2}{2}f''(x)+o(a^2).
+\]
+乘以偶函数 \(\varphi(y)\) 后积分，
+一次项积分为零；又
+\(\int\varphi=1\)，所以
+\[
+ \int_{-1}^1\varphi(y)f(x+ay)\,\mathrm dy-f(x)
+ =\frac{a^2}{2}f''(x)
+ \int_{-1}^1 y^2\varphi(y)\,\mathrm dy+o(a^2).
+\]
+由题设左侧非负，且核连续非负、积分为 \(1\)，
+二阶矩严格正，除以 \(a^2\) 再令 \(a\to0^+\)
+得 \(\boxed{f''(x)\ge0}\)。
+
+\solproblem{33}{高频周期振荡的弱平均}
+令
+\(m=T^{-1}\int_0^T\varphi(t)\,\mathrm dt\)；
+则 \(\varphi-m\) 周期为 \(T\) 且均值为零。
+先令 \(f\) 为分段常数，
+在每段 \([u,v]\) 上
+\[
+ \int_u^v(\varphi(nx)-m)\,\mathrm dx
+ =\frac1n\int_{nu}^{nv}(\varphi(t)-m)\,\mathrm dt
+ =O(1/n),
+\]
+因为均值零的周期函数的一个原函数有界。
+对任意 \(f\in C[0,1]\)，用阶梯函数一致逼近，
+误差由 \(\sup|\varphi-m|\) 乘逼近误差控制。
+令 \(n\to\infty\)，再令逼近误差趋零，
+得到所要求的极限。
+
+\solproblem{34}{三点对称求积的二次和三次精确性}
+为匹配常数与一次多项式，
+由对称性可令 \(c_1=c_3=wh\)，\(c_2=vh\)。
+常数项给出 \(2w+v=3\)。
+对二次多项式 \(f(x)=x^2\)，有
+\[
+\int_0^{3h}x^2\,\mathrm dx=9h^3,
+\]
+而右端为
+\(h^3[\frac14w+\frac94v+\frac{25}4w]
+=h^3(\frac{13}2w+\frac94v)\)。
+联立得
+\[
+ \boxed{c_1=c_3=\frac{9h}{8},\qquad c_2=\frac{3h}{4}}.
+\]
+因为求积节点及权重关于中点 \(3h/2\) 对称，
+三次多项式展开为中点处的偶次和奇次幂，
+奇次部分在积分及求积时均为零；
+剩下常数及二次项已精确。
+故该公式对所有三次多项式也精确。
+
+\solproblem{30}{质量约束下第一矩的严格下界}
+设 \(h(x)=\mathbf 1_{[0,a]}(x)\)。
+由于 \(\int_0^\infty f=a=\int_0^\infty h\)，
+比较两者的一阶矩：
+\[
+ \int_0^\infty x f(x)\,\mathrm dx-\frac{a^2}2
+ =\int_0^\infty(x-a)(f(x)-h(x))\,\mathrm dx.
+\]
+在 \(0\le x<a\)，有 \(x-a<0\) 且 \(f(x)-1<0\)；
+在 \(x>a\)，有 \(x-a>0\) 且 \(f(x)>0\)。
+故积分的正、负半区间部分均非负且实际上严格正
+（如果左边本身为 \(+\infty\)，结论同样成立）。
+因此
+\[
+ \boxed{\int_0^\infty x f(x)\,\mathrm dx>\frac{a^2}2}.
+\]

@@ -1,0 +1,335 @@
+% 独立数学解析；严格区别于原书印刷答案。
+\chapter{第二批：微分方程、方程与代数解析}
+\solproblem{259}{指数函数展开的虚部}
+由 \(e^{e^{ix}}=\sum_{n=0}^{\infty}e^{inx}/n!\)，
+且级数绝对一致收敛，可逐项取虚部：
+\[
+\boxed{\sum_{n=1}^{\infty}\frac{\sin nx}{n!}
+=e^{\cos x}\sin(\sin x)}.
+\]
+
+\solproblem{267}{一阶线性微分方程的两端衰减}
+令 \(y=e^xu\)，则
+\(u'=-e^{-x-x^2}\)，因此通解为
+\[
+y(x)=e^x\left(C-\int_0^xe^{-t-t^2}\,\mathrm dt\right).
+\]
+因为 \(e^{-t-t^2}\) 在整条实轴可积，
+对任意 \(C\) 都有 \(y(x)\to0\)（\(x\to-\infty\)）。
+要在 \(x\to+\infty\) 时也趋零，必须且只需
+\(C=\int_0^\infty e^{-t-t^2}\,\mathrm dt\)，
+此时
+\[
+ y(x)=e^x\int_x^\infty e^{-t-t^2}\,\mathrm dt
+ \le e^{-x^2}\int_0^\infty e^{-2xs-s^2}\,\mathrm ds
+ \longrightarrow0.
+\]
+故在负无穷远有无穷多个衰减解，
+在正无穷远仅有一个，两端皆衰减的也仅有一个。
+
+\solproblem{269}{初始零值与线性方程的唯一性}
+函数 \(y=x^2\sin x\) 满足 \(y(0)=y'(0)=0\)，
+但不恒为零。
+若在含 \(0\) 的区间内它满足
+\(y''+p(x)y'+q(x)y=0\)，而 \(p,q\) 连续，
+则线性常微分方程初值问题的唯一性给出
+\(y\equiv0\)，矛盾。所以 \(\boxed{\text{不能}}\)。
+
+\solproblem{271}{右端可积的全局有界性}
+对微分方程右端有
+\[
+ 0<y'(x)=\frac1{1+x^2+y^2}
+ \le\frac1{1+x^2}.
+\]
+右端对 \(y\) 局部 Lipschitz 且有界，
+故局部解可延拓至整条实轴。于是任意 \(x\) 有
+\[
+ |y(x)-y(0)|
+ \le\int_{\min\{0,x\}}^{\max\{0,x\}}
+ \frac{\mathrm dt}{1+t^2}
+ \le\frac\pi2,
+\]
+因此解全局有界。
+
+\solproblem{275}{交换自变量与因变量}
+只在 \(2x-y^2\ne0\) 的解段上，
+原式等价于
+\[
+ \frac{\mathrm dx}{\mathrm dy}=2x-y^2,\qquad
+ \frac{\mathrm dx}{\mathrm dy}-2x=-y^2.
+\]
+它是关于 \(x(y)\) 的线性方程。
+特解取多项式并加上齐次解，得到
+\[
+ \boxed{x=C e^{2y}+\frac{y^2}{2}
+ +\frac y2+\frac14}.
+\]
+在局部满足 \(\mathrm dx/\mathrm dy\ne0\) 的区间，
+反函数 \(y(x)\) 就是原方程的解。
+
+\solproblem{277}{一阶微分因子的积分}
+原方程是
+\[
+ (y'-xy)'=y''-xy'-y=0,
+\]
+故 \(y'-xy=C\)。
+乘以 \(e^{-x^2/2}\) 并积分，可得
+\[
+ \boxed{y(x)=e^{x^2/2}
+ \left(D+C\int_0^x e^{-t^2/2}\,\mathrm dt\right)}.
+\]
+
+\solproblem{279}{Riccati 初值解在三以内爆破}
+由 \(y'=y^2+x\)、\(y(0)=0\)，在 \(x\ge0\)
+的存在区间内 \(y\ge0\)，且
+\(y(1)\ge\int_0^1x\,\mathrm dx=\frac12\)
+（若解在 \(1\) 前已爆破则已得结论）。
+在 \(x\ge1\) 时 \(y'\ge y^2+1\)，从而
+\[
+ \frac{\mathrm d}{\mathrm dx}\arctan y
+ =\frac{y'}{1+y^2}\ge1.
+\]
+若解存在于整个 \([1,3]\)，则
+\(\arctan y(3)\ge\arctan(1/2)+2>\pi/2\)，
+与反正切值小于 \(\pi/2\) 矛盾。
+故不能延拓为覆盖 \((0,3)\) 的有限解。
+
+\solproblem{283}{反正弦主值与双角公式}
+令 \(t=\arctan x\in(\pi/4,\pi/2)\)。
+由 \(\sin(2t)=2x/(1+x^2)\)，且
+\(2t\in(\pi/2,\pi)\)，反正弦的主值满足
+\[
+ \arcsin(\sin2t)=\pi-2t.
+\]
+故两项之和恒为 \(\boxed{\pi}\)。
+
+\solproblem{285}{连续对合映射的固定点}
+\(f(f(x))=x\) 说明 \(f\) 为单射且满射；
+连续单射在实轴上严格单调。
+若 \(f\) 递增而存在 \(x\) 使 \(f(x)>x\)，
+则严格单调性给出
+\(x=f(f(x))>f(x)\)，矛盾；
+若 \(f(x)<x\) 同理，故此情形 \(f(x)\equiv x\)。
+若 \(f\) 递减，它又为满射，故
+\(f(x)\to+\infty\)（\(x\to-\infty\)），
+\(f(x)\to-\infty\)（\(x\to+\infty\)）。
+连续函数 \(f(x)-x\) 在两端异号，
+介值定理保证存在 \(x_0\) 使 \(f(x_0)=x_0\)。
+
+\solproblem{287}{指数与二次曲线相交次数}
+若 \(a\le0\)，由于 \(e^x>0\)，无实根。
+对 \(a>0\)，在 \(x\ne0\) 上令
+\(g(x)=e^x/x^2\)；
+\[
+ g'(x)=\frac{e^x(x-2)}{x^3}.
+\]
+在 \((-\infty,0)\) 上 \(g\) 从 \(0\) 严格递增到
+\(+\infty\)，有一个负根。
+在 \((0,\infty)\) 上 \(g\) 从 \(+\infty\)
+降至 \(g(2)=e^2/4\)，再增至 \(+\infty\)。
+故实根总数为
+\[
+\boxed{\begin{cases}
+0,&a\le0,\\
+1,&0<a<e^2/4,\\
+2,&a=e^2/4,\\
+3,&a>e^2/4.
+\end{cases}}
+\]
+
+\solproblem{293}{一项负系数的广义多项式}
+设唯一负系数对应指数为 \(\alpha_j\)，
+记 \(a_j=-c\)，\(c>0\)，并令 \(t=\ln x\)。
+方程 \(f(x)=0\) 等价于
+\[
+ \sum_{i\ne j}a_i e^{(\alpha_i-\alpha_j)t}=c.
+\]
+左侧函数 \(h(t)\) 严格凸，
+因为
+\[
+ h''(t)=\sum_{i\ne j}
+ a_i(\alpha_i-\alpha_j)^2
+ e^{(\alpha_i-\alpha_j)t}>0
+\]
+（若仅有这一负项，原式显然无根）。
+严格凸函数的导数严格递增，
+水平线至多与其图形相交两次，
+故正根不超过 \(\boxed2\)。
+
+\solproblem{303}{只用上下界确定相邻整数}
+Bernoulli 二项式展开给出
+\[
+ (1+10^{-3})^{1000}
+ \ge1+1000\cdot10^{-3}
+ +\binom{1000}{2}10^{-6}>2.
+\]
+另一方面 \((1+10^{-3})^{1000}<e<3\)。
+令 \(u=(1.001)^{-1000}\)，则 \(1/3<u<1/2\)，
+从而
+\[
+ \boxed{3<6(1-u)<4}.
+\]
+
+\solproblem{305}{对数函数低于切线}
+设 \(h(x)=x-\ln(1+x)\)。
+\(h(0)=0\)，而 \(h'(x)=x/(1+x)>0\)（\(x>0\)）。
+故 \(h(x)>0\)，结论成立。
+
+\solproblem{309}{倒数函数的积分比较}
+因为 \(0<n<m\)，当 \(n<t<m\) 时
+\(1/m<1/t<1/n\)。
+积分即得
+\[
+ \frac{m-n}{m}<\int_n^m\frac{\mathrm dt}{t}
+ =\ln\frac mn<\frac{m-n}{n}.
+\]
+
+\solproblem{311}{指数函数的凸性}
+由 \(e^x\) 的二阶导数 \(e^x>0\)，
+可知其严格凸。应用两点 Jensen 不等式：
+\[
+ e^{p x_1+q x_2}
+ \le p e^{x_1}+q e^{x_2},
+ \qquad p,q\ge0,\ p+q=1.
+\]
+
+\solproblem{319}{菱形域上二次型的极值}
+令 \(u=|x|,v=|y|\)，则 \(u+v\le1\) 且
+\[
+ 0\le x^2+y^2-xy
+ \le u^2+v^2+uv
+ \le(u+v)^2\le1.
+\]
+在 \((0,0)\) 取到 \(0\)，
+在 \((1,0)\) 取到 \(1\)。
+故 \(\boxed{\min z=0,\ \max z=1}\)。
+
+\solproblem{321}{加权幂不等式的参数范围}
+设 \(t=x/y>0\)，将原不等式除以 \(y>0\)、
+并乘以 \(\alpha\) 时应区分其符号。
+对 \(\alpha>1\)，因 \(t^\alpha\) 严格凸，
+\[
+ t^\alpha\ge1+\alpha(t-1),
+\]
+等价于题设不等式；\(\alpha=1\) 恒取等号。
+当 \(0<\alpha<1\) 时 \(t^\alpha\) 严格凹，
+题设不等式对 \(t\ne1\) 方向相反。
+当 \(\alpha<0\) 时 \(t^\alpha\) 凸，
+但乘以负的 \(\alpha\) 会反向，
+同样对 \(t\ne1\) 不成立。
+\(\alpha=0\) 未定义。
+故参数集合为 \(\boxed{[1,\infty)}\)。
+
+\solproblem{329}{上三角求和矩阵的平方}
+设 \(U_{ij}=1\)（\(i\le j\)）、
+其余为 \(0\)。
+由矩阵乘法
+\[
+ (U^2)_{ij}=\sum_k U_{ik}U_{kj}
+ =\begin{cases}j-i+1,&i\le j,\\0,&i>j.\end{cases}
+\]
+右侧正是题目给定矩阵 \(U^2\)，
+且 \(U\) 可逆（对角元全为 \(1\)）。
+所以唯一解为 \(\boxed{Z=U}\)。
+
+\solproblem{331}{循环移位矩阵的特征多项式}
+设 \(\alpha=10^{-10}\)，
+矩阵 \(A\) 为加权循环移位：
+\[
+Ae_1=\alpha e_{10},\qquad Ae_j=e_{j-1}
+\quad(j=2,\ldots,10).
+\]
+因此 \(A^{10}=\alpha I\)。
+由于 \(e_{10},Ae_{10},\ldots,A^9e_{10}\)
+构成基，最小多项式的次数为 \(10\)，
+即 \(t^{10}-\alpha\)。
+故特征多项式也是它；
+因为维数为偶数，
+\[
+ \boxed{\det(A-\lambda I)=\lambda^{10}-10^{-10}}.
+\]
+
+\solproblem{333}{对称矩阵非对角元素的最优界}
+由谱定理
+\[
+ A=Q\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix}Q^T
+\]
+且 \(Q\) 可取一个旋转矩阵，
+计算得
+\(a_{12}=(\lambda_1-\lambda_2)\sin\theta\cos\theta\)。
+因此
+\[
+\boxed{-\frac{|\lambda_1-\lambda_2|}{2}
+\le a_{12}\le
+\frac{|\lambda_1-\lambda_2|}{2}},
+\]
+两端取 \(\theta=\pm\pi/4\)（依符号选取）可达到。
+
+\solproblem{337}{行列式在单位矩阵处的一阶微分}
+Jacobi 行列式公式在 \(I\) 处给出
+\[
+ f'(0)=\operatorname{tr}A=\sum_{i=1}^n a_{ii}
+ =\sum_{i=1}^n i^2
+ =\boxed{\frac{n(n+1)(2n+1)}6}.
+\]
+
+\solproblem{339}{Gram 行列式的对角化}
+由于列向量两两正交，
+\(A^TA\) 是对角矩阵，其第 \(i\) 个对角元是
+\(\|v_i\|^2\)。因此
+\[
+ (\det A)^2=\det(A^TA)=\prod_i\|v_i\|^2,
+\]
+两边取非负平方根得
+\(\boxed{|\det A|=\prod_i\|v_i\|}\)。
+
+\solproblem{341}{矩阵指数与旋转生成元}
+写
+\[
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+ \qquad A_n=I+\frac xnJ.
+\]
+对固定 \(x\)，矩阵指数定义给出
+\[
+ \lim_{n\to\infty}A_n^n=e^{xJ}
+ =\begin{pmatrix}\cos x&\sin x\\-\sin x&\cos x\end{pmatrix}.
+\]
+所以第二层极限为
+\[
+ \lim_{x\to0}\frac{e^{xJ}-I}{x}
+ =\boxed{\begin{pmatrix}0&1\\-1&0\end{pmatrix}}.
+\]
+
+\solproblem{281}{二次方向场与非切交点的至多三次性}
+若直线竖直，由曲线是函数的图象可知至多有一个交点。
+以下假设直线为 \(y=mx+b\)。
+定义 \(h(x)=\varphi(x)-mx-b\)。
+设它在区间内有四个不同的交点
+\(x_1<x_2<x_3<x_4\)，且均为非切交点，
+即 \(h(x_i)=0,\ h'(x_i)\ne0\)。
+因为每个零点都是横截零点，
+而 \(h\) 在相邻两个零点间连续且不能再有零点
+（若有则应先按相邻四个交点排列），
+故相邻交点处 \(h'\) 的符号交替。
+在交点上由微分方程得
+\[
+ h'(x_i)=\frac{P(x_i,mx_i+b)-mQ(x_i,mx_i+b)}
+ {Q(x_i,mx_i+b)}.
+\]
+函数 \(Q(x,\varphi(x))\) 在 \([a,b]\) 连续且处处非零，
+故沿解曲线同号；交点的上述分母同号。
+因此
+\[
+ R(x)=P(x,mx+b)-mQ(x,mx+b)
+\]
+在连续的四个交点处的符号交替。
+由介值定理，\(R\) 在三组相邻交点间
+至少有三个不同实根。
+但是 \(P,Q\) 是总次数不超过二次的多项式，
+故 \(R\) 是次数不超过二的多项式，
+除非恒零不可能有三个不同实根。
+若 \(R\equiv0\)，那么所有交点都有 \(h'(x_i)=0\)，
+又与非切交点假设矛盾。
+故非切交点至多三个。
+\qcflag{必须使用源题“二次多项式”这一限定，
+不能误写为普通二元多项式。}
