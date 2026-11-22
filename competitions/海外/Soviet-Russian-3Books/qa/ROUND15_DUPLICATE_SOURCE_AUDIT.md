@@ -2,9 +2,9 @@
 
 此报告由本轮**读取GitHub各个章节实际文件**提取 `\srcproblem` 与PDF来源页码生成。只审计现存章节，不把多个同号题误认为同一道数学题。
 
-- 已收录来源记录：**316**；当前不同内部ID：**248**。
-- 仍旧重号组数：**30**；由重号造成的额外来源记录：**68**。
-- 本轮修复原始数字1、2的10条来源为带页码唯一键；原书数学题面、来源页码未改变。
+- 已收录来源记录：**316**；当前不同内部ID：**256**。
+- 仍旧重号组数：**28**；由重号造成的额外来源记录：**60**。
+- 本轮修复原始数字1、2、6、7的20条来源为带页码唯一键，并将13条相应历史解答标签页码化；原书数学题面、来源页码未改变。
 - 注意：多个ID在**同一PDF页**也会重复，未来重命名须加分组／章节限定，不得机械套用 `ID-p页码`。
 
 ## 剩余重复源题组（全部列出）
@@ -14,8 +14,6 @@
 | 3 | 3 | batch01-p012-p014.tex（PDF 14页： 设 \[ f(x)=\operatorname{sgn}x,\qquad g(x)=1+x-[x], \] 其中 \([x]\) 为不超过 \(x）； batch01-p021-p024.tex（PDF 21页： 已知 \(\sum_{n=1}^\infty 1/n^2=\pi^2/6\)， 计算 \[ \int_0^1 \ln x\,\ln(1-x)\,\）； batch01-p025-p028.tex（PDF 28页： 设 \(f(x,y)\) 连续，对 \(x,y\) 可导， \(f(0,0)=0\)，且 \[ ∣f_x(x,y)∣\le2∣x-y∣,\qqua） |
 | 4 | 4 | batch01-p012-p014.tex（PDF 14页： 在 \((0,1)\) 上分别考虑 \[ f_1(x)=\operatorname{sgn}\Bigl(x-\frac12\Bigr),\qqua）； batch01-p015-p020.tex（PDF 17页： 设 \(f\in C[0,1]\)，在 \((0,1)\) 可导， 且 \(f(0)=f(1)=0\)。 证明存在 \(x\in(0,1)\)，使）； batch01-p021-p024.tex（PDF 21页： 证明 \[ \int_0^{\pi/4} \arctan\sqrt{\frac{\cos2\theta}{2\cos^2\theta}} \,\m）； batch01-p025-p028.tex（PDF 28页： 设 \(E=[0,1]^2\)， \(f\in C^1(E)\)，满足 \[ ∣f_x∣+∣f_y∣\le1,\qquad f(0,0)+f(1,） |
 | 5 | 5 | batch01-p012-p014.tex（PDF 14页： 定义在自然数集 \(\mathbb N\) 上的函数 \(f(n)=\sin n\) 是否一致连续？ ）； batch01-p015-p020.tex（PDF 17页： 设 \(f\in C^2[a,b]\)，且在 \([a,b]\) 至少有三个不同零点。证明存在 \(x\in[a,b]\) 使 \[ f(x)+f）； batch01-p021-p024.tex（PDF 21页： 证明对每个整数 \(n\)， \[ \int_0^{2\pi}\sin(\sin x+nx)\,\mathrm dx=0. \] ）； batch01-p025-p028.tex（PDF 28页： 设 \(f\in C^2(\mathbb R^2)\)， 给出曲面 \(z=f(x,y)\)。 若某点 \((x_0,y_0)\) 满足 \[ f）； batch01.tex（PDF 11页： 已知数列满足 \[ a_0=1,\qquad a_{n+1}=\sum_{i=0}^n a_i a_{n-i}\quad(n\ge0), \] 求） |
-| 6 | 5 | batch01-p012-p014.tex（PDF 14页： 设 \(f\) 为实轴上的函数，且对一切实数 \(x\) 及一切 \(h>0\) 满足 \[ ∣f(x+h)-f(x-h)∣<h^2. \] 证明）； batch01-p015-p020.tex（PDF 17页： 设 \(f,g\) 在 \((a,b)\) 非常数，且 对每个 \(x\in(a,b)\) 有 \(f(x)+g(x)\ne0\)，\(f(x)g）； batch01-p021-p024.tex（PDF 21页： 计算积分 \[ \int_{-\pi/4}^{\pi/4} \frac{x^7-3x^5+7x^3-x+1}{\cos^2x}\,\mathrm ）； batch01-p025-p028.tex（PDF 28页： 设 \(f:\mathbb R^2\to\mathbb R\) 间断。 证明存在一条 \(C^1\) 曲线，限制到该曲线的 函数仍间断；并指出将 ）； batch01.tex（PDF 11页： 设数列由条件 \[ x_1=1982,\qquad x_{n+1}=\frac1{4-3x_n}\quad(n\ge1) \] 所确定，求 \(\） |
-| 7 | 5 | batch01-p012-p014.tex（PDF 14页： 设 \(f:\mathbb R\to\mathbb R\)，定义广义导数 \[ f^*(x)=\lim_{h\to0^+}\frac{f(x+2h）； batch01-p015-p020.tex（PDF 17页： 设 \(f\in C[a,b]\cap C^1(a,b)\)，\(f(a)\le f(b)\)， 并且对某个 \(\varepsilon>0\)，）； batch01-p021-p024.tex（PDF 21页： 当 \(x\ge0\) 时，三次方程 \(z^3+xz=8\) 确定唯一的实函数 \(z(x)\)。 计算 \[ \int_0^7 z(x)^2\）； batch01-p025-p028.tex（PDF 28页： 设 \(f\in C^\infty(\mathbb R^2)\)、\(\alpha>0\) 为无理数，且对每个自然数 \(n\) \[ f(x,x）； batch01.tex（PDF 11页： \begin{enumerate} \item 求数列 \(\{x_n\}\) 的极限，其中 \[ x_1=\sqrt a,\qquad x_2=） |
 | 8 | 4 | batch01-p012-p014.tex（PDF 14页： 设连续函数 \(f:\mathbb R\to\mathbb R\) 满足： 对任意实数 \(a,b,c,d\)，均有 \[ ∣f(a)-f(d)∣）； batch01-p015-p020.tex（PDF 17页： 若 \(f\) 在点 \(x_0\) 可导，并在其邻域 始终位于该点切线的上方或下方，称 \(x_0\) 为凸点或凹点。证明： 在区间内可导的函数）； batch01-p021-p024.tex（PDF 21页： 求极限 \[ \lim_{n\to\infty}\int_0^\pi\cos^n x\,\mathrm dx. \] ）； batch01.tex（PDF 11页： 设 \(a_1=1983\)，且 \[ a_{n+1}=\frac2{2^{a_n}}\quad(n\ge1), \] 求 \(\displays） |
 | 9 | 4 | batch01-p012-p014.tex（PDF 12页： 设 \[ x_1=\frac12,\qquad x_{n+1}=x_n-x_n^2\quad(n\ge1). \] 证明：\(\displayst）； batch01-p012-p014.tex（PDF 14页： 是否存在定义在 \((0,1)\) 上的连续函数 \(f(x)\)，使 对每个 \(x\in(0,1)\) 都有 \[ 0<\lim_{t\to0）； batch01-p015-p020.tex（PDF 17页： 设 \(x\in C^2[0,1]\) 满足 \(x(0)=x'(0)=x(1)=0\)，\(∣x''(t)∣\le1\)。 求 \(\max_{）； batch01-p021-p024.tex（PDF 22页： 设 \(n\) 为自然数，计算 \[ \int_0^{\pi/2} \left(\frac{\sin n\varphi}{\sin\varphi}） |
 | 10 | 3 | batch01-p012-p014.tex（PDF 12页： 数列 \(\{a_n\}\) 由 \(a_n=a_{n-1}(a_{n-1}-1)\) 确定。 问：对于怎样的 \(a_1\)，数列 \(\{a_）； batch01-p015-p020.tex（PDF 17页： 设 \(a(x)\ge1\) 连续可导； \(f\) 有连续二阶导数，满足 \(f(0)=f'(0)=0\)，并且 \[ (a f')'(x)+f）； batch01-p021-p024.tex（PDF 22页： 计算积分 \[ \int_{-1}^{1} \frac{\mathrm dx}{(e^x+1)(x^2+1)}. \] ） |
