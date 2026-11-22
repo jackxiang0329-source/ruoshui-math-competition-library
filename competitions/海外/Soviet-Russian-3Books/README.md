@@ -366,3 +366,19 @@ GitHub Actions尝试 [44999078810](https://github.com/jackxiang0329-source/ruosh
 - 本轮GitHub连接器回读11文件的静态核验已通过；**未实际运行仓库Python质检、未真实XeLaTeX编译或输出PDF逐页验收**。
 
 详细证明分类、题号及质检结果见 [QC_CONTINUATION_17.md](QC_CONTINUATION_17.md)；累计元数据见 [progress.json](progress.json)。
+
+## 第18轮：下编7道未配对来源题全部得到对应数学分析（2026-11-22）
+
+本轮直接在 GitHub 仓库 `main` 分支新增三份 LaTeX 解答文件，共 **7条独立分析／严格反例／条件性结果记录**：
+
+- `USSR-II-下编/solutions/continuation18-four-hard-backfills.tex`：12-p12、19-p12、23-p16、38-p20。
+- `USSR-II-下编/solutions/continuation18-geometry-and-curves.tex`：18-p23、6-p28。
+- `USSR-II-下编/solutions/continuation18-brouncker-continued-fraction.tex`：17-p12。
+
+下编现存的316个唯一来源ID中，315个已对应数学分析记录，剩余 `27-p13` 明写“同上题”，对应已有 `26-p13`，**不按独立新题计算**。这只是现存来源记录的匹配覆盖，不代表原著所有题已录或数学最终审校完成。
+
+**累计记录：** 上编424题源／424分析；下编316题源／319分析；俄罗斯《546题》415题源／414分析；三书主体 **1155题源／1157分析**；独立高校附录27题源／26分析；含附录 **1182题源／1183分析**。解析多于题源，是历史重复分析、分题证明和条件性记录所致，不等于超额完成原书。
+
+本轮提交后的GitHub回读静态检查覆盖3个新解文件、4个源题章节、下编主文件、统计账本和质检脚本，共10文件；**尚未真实运行Python审计、XeLaTeX构建或原PDF逐页复核**。原始三份扫描件无法重新访问，正式新增原著题源0条、原著印刷答案新核准0条。部分条目需恢复原图或确认正则性条件，Brouncker公式属于**引用经典定理**而非零外部引理证明。
+
+[查看第18轮质检说明](QC_CONTINUATION_18.md) · [最新进度账本](progress.json)
