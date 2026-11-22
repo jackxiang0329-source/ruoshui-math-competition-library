@@ -1,0 +1,635 @@
+Solutions to the 74th William Lowell Putnam Mathematical Competition
+Saturday, December 7, 2013
+Kiran Kedlaya and Lenny Ng
+A1 Suppose otherwise. Then each vertex v is a vertex for
+ﬁve faces, all of which have different labels, and so the
+sum of the labels of the ﬁve faces incident to v is at least
+0+1+2+3+4 = 10. Adding this sum over all vertices
+v gives 3×39 = 117, since each face’s label is counted
+three times. Since there are 12 vertices, we conclude
+that 10×12 ≤117, contradiction.
+Remark: One can also obtain the desired result by
+showing that any collection of ﬁve faces must contain
+two faces that share a vertex; it then follows that each
+label can appear at most 4 times, and so the sum of all
+labels is at least 4(0+1+2+3+4) = 40 > 39, contra-
+diction.
+A2 Suppose to the contrary that f(n) = f(m) with n < m,
+and let n·a1 ···ar, m·b1 ···bs be perfect squares where
+n < a1 < ··· < ar, m < b1 < ··· < bs, ar,bs are minimal
+and ar = bs. Then (n · a1 ···ar) · (m · b1 ···bs) is also a
+perfect square. Now eliminate any factor in this product
+that appears twice (i.e., if ai = b j for some i, j, then
+delete ai and bj from this product). The product of what
+remains must also be a perfect square, but this is now a
+product of distinct integers, the smallest of which is n
+and the largest of which is strictly smaller than ar = bs.
+This contradicts the minimality of ar.
+Remark: Sequences whose product is a perfect square
+occur naturally in the quadratic sieve algorithm for fac-
+toring large integers. However, the behavior of the func-
+tion f(n) seems to be somewhat erratic. Karl Mahlburg
+points out the upper bound f(n) ≤2n for n ≥5, which
+holds because the interval (n,2n) contains an integer of
+the form 2m2. A trivial lower bound is f(n) ≥n + p
+where p is the least prime factor of n. For n = p prime,
+the bounds agree and we have f(p) = 2p. For more
+discussion, see https://oeis.org/A006255.
+A3 Suppose on the contrary that a0 + a1y + ··· + anyn is
+nonzero for 0 < y < 1. By the intermediate value theo-
+rem, this is only possible if a0 +a1y+···+anyn has the
+same sign for 0 < y < 1; without loss of generality, we
+may assume that a0 +a1y+···+anyn > 0 for 0 < y < 1.
+For the given value of x, we then have
+a0xm +a1x2m +···+anx(n+1)m ≥0
+for m = 0,1,..., with strict inequality for m > 0. Taking
+the sum over all m is absolutely convergent and hence
+valid; this yields
+a0
+1−x +
+a1
+1−x2 +···+
+an
+1−xn+1 > 0,
+a contradiction.
+A4 Let w′
+1,...,w′
+k be arcs such that: w′
+j has the same length
+as w j; w′
+1 is the same as w1; and w′
+j+1 is adjacent to
+w′
+j (i.e., the last digit of w′
+j comes right before the ﬁrst
+digit of w′
+j+1). Since w j has length Z(w j)+N(w j), the
+sum of the lengths of w1,...,wk is k(Z +N), and so the
+concatenation of w′
+1,...,w′
+k is a string of k(Z +N) con-
+secutive digits around the circle. (This string may wrap
+around the circle, in which case some of these digits
+may appear more than once in the string.) Break this
+string into k arcs w′′
+1,...,w′′
+k each of length Z +N, each
+adjacent to the previous one. (Note that if the num-
+ber of digits around the circle is m, then Z + N ≤m
+since Z(wj) + N(w j) ≤m for all j, and thus each of
+w′′
+1,...,w′′
+k is indeed an arc.)
+We claim that for some j = 1,...,k, Z(w′′
+j) = Z and
+N(w′′
+j) = N (where the second equation follows from
+the ﬁrst since Z(w′′
+j) + N(w′′
+j) = Z + N).
+Otherwise,
+since all of the Z(w′′
+j) differ by at most 1, either
+Z(w′′
+j) ≤Z −1 for all j or Z(w′′
+j) ≥Z + 1 for all j.
+In either case, |kZ −∑j Z(w′
+j)| = |kZ −∑j Z(w′′
+j)| ≥
+k.
+But since w1 = w′
+1, we have |kZ −∑j Z(w′
+j)| =
+|∑k
+j=1(Z(w j) −Z(w′
+j))| = |∑k
+j=2(Z(w j) −Z(w′
+j))| ≤
+∑k
+j=2 |Z(w j)−Z(w′
+j)| ≤k −1, contradiction.
+A5 Let A1,...,Am be points in R3, and let ˆnijk denote a
+unit vector normal to ∆AiAjAk (unless Ai,Aj,Ak are
+collinear, there are two possible choices for ˆnijk). If ˆn is
+a unit vector in R3, and Πˆn is a plane perpendicular to
+ˆn, then the area of the orthogonal projection of ∆AiAjAk
+onto Πˆn is Area(∆AiAjAk)|ˆnijk · ˆn|. Thus if {aijk} is area
+deﬁnite for R2, then for any ˆn,
+∑aijkArea(∆AiAjAk)|ˆnijk · ˆn| ≥0.
+Note that integrating |ˆnijk · ˆn| over ˆn ∈S2, the unit
+sphere in R3, with respect to the natural measure on
+S2 gives a positive number c, which is independent of
+ˆnijk since the measure on S2 is rotation-independent.
+Thus integrating the above inequality over ˆn gives
+c∑aijkArea(∆AiAjAk) ≥0. It follows that {aijk} is area
+deﬁnite for R3, as desired.
+Remark: It is not hard to check (e.g., by integration
+in spherical coordinates) that the constant c occurring
+above is equal to 2π. It follows that for any convex body
+C in R3, the average over ˆn of the area of the projection
+of C onto Πˆn equals 1/4 of the surface area of C.
+More generally, let C be a convex body in Rn. For ˆn
+a unit vector, let Πˆn denote the hyperplane through the
+origin perpendicular to ˆn. Then the average over ˆn of the
+
+
+
+
+2
+volume of the projection of C onto Πˆn equals a constant
+(depending only on n) times the (n −1)-dimensional
+surface area of C.
+Statements of this form inhabit the ﬁeld of inverse prob-
+lems, in which one attempts to reconstruct information
+about a geometric object from low-dimensional sam-
+ples. This ﬁeld has important applications in imaging
+and tomography.
+A6 (by Harm Derksen) Consider the generating functions
+f(x,y) = ∑
+(a,b)∈S
+xayb,
+g(x,y) = ∑
+(a,b)∈Z2
+w(a,b)xayb.
+Then A(S) is the constant coefﬁcient of the Laurent
+polynomial h(x,y) = f(x,y)f(x−1,y−1)g(x,y). We may
+compute this coefﬁcient by averaging over unit circles:
+(2π)2A(S) =
+Z 2π
+0
+Z 2π
+0
+h(eis,eit)dt ds
+=
+Z 2π
+0
+Z 2π
+0
+ f(eis,eit)
+2 g(eis,eit)dt ds.
+Consequently, it is enough to check that g(eis,eit) is a
+nonnegative real number for all s,t ∈R. But g(eis,eit) =
+16G(coss,cost) for
+G(z,w) = zw+z2 +w2 −z2w−zw2 −z2w2.
+If z,w ∈[−1,1] and zw ≥0, then
+G(z,w) = zw(1−zw)+z2(1−w)+w2(1−z) ≥0.
+If z,w ∈[−1,1] and zw ≤0, then
+G(z,w) = (z+w)2 −zw(1+z)(1+w) ≥0.
+Hence g(eis,eit) ≥0 as desired.
+B1 Note that
+c(2k +1)c(2k +3) = (−1)kc(k)(−1)k+1c(k +1)
+= −c(k)c(k +1)
+= −c(2k)c(2k +2).
+It follows that ∑2013
+n=2 c(n)c(n + 2) = ∑1006
+k=1 (c(2k)c(2k +
+2)+c(2k +1)c(2k +3)) = 0, and so the desired sum is
+c(1)c(3) = −1.
+Remark: Karl Mahlburg points out the general formula
+c(n) = (−1)b0b1+b1b2+···+bk−1bk for n having binary rep-
+resentation bk ···b0.
+B2 We claim that the maximum value of f(0) is 3. This
+is attained for N = 2, a1 = 4
+3, a2 = 2
+3: in this case
+f(x) = 1+ 4
+3 cos(2πx)+ 2
+3 cos(4πx) = 1+ 4
+3 cos(2πx)+
+2
+3(2cos2(2πx)−1) = 1
+3(2cos(2πx)+1)2 is always non-
+negative.
+Now suppose that f = 1 + ∑N
+n=1 an cos(2πnx) ∈C.
+When n is an integer, cos(2πn/3) equals 0 if 3|n and
+−1/2 otherwise. Thus an cos(2πn/3) = −an/2 for all
+n, and f(1/3) = 1 −∑N
+n=1(an/2). Since f(1/3) ≥0,
+∑N
+n=1 an ≤2, whence f(0) = 1+∑N
+n=1 an ≤3.
+B3 Yes, such numbers must exist. To deﬁne them, we make
+the following observations.
+Lemma 1. For any i ∈{1,...,n}, if there exists any S ∈P
+containing i, then there exist S,T ∈P such that S is the disjoint
+union of T with {i}.
+Proof. Let S be an element of P containing i of minimum car-
+dinality. By (ii), there must be a subset T ⊂S containing P
+with exactly one fewer element than S. These sets have the
+desired form.
+Lemma 2. Suppose S1,S2,T1,T2 ∈P have the property that
+for some i ∈{1,...,n}, S1 is the disjoint union of T1 with {i}
+and S2 is the disjoint union of T2 with {i}. Then
+f(S1)−f(T1) = f(S2)−f(T2).
+Proof. By (i) we have
+f(T1 ∪T2 ∪{i}) = f(S1)+ f(T2)−f(T1 ∩T2)
+f(T1 ∪T2 ∪{i}) = f(T1)+ f(S2)−f(T1 ∩T2),
+from which the claim follows immediately.
+We now deﬁne f1,..., fn as follows. If i does not ap-
+pear in any element of P, we put fi = 0. Otherwise, by
+Lemma 1, we can ﬁnd S,T ∈P such that S is the disjoint
+union of T with {i}. We then set fi = f(S)−f(T); by
+Lemma 2, this does not depend on the choice of S,T.
+To check that f(S) = ∑i∈S fi for S ∈P, note ﬁrst that /0 ∈
+P by repeated application of (ii) and that f(/0) = 0 by
+hypothesis. This provides the base case for an induction
+on the cardinality of S; for any nonempty S ∈P, we may
+apply (ii) to ﬁnd T ⊂S such that S is the disjoint union
+of T and some singleton set { j}. By construction and
+the induction hypothesis, we have f(S) = f(T) + f j =
+j +∑i∈T fi = ∑i∈S fi as desired.
+B4 Write f0(x) = f(x) −µ(f) and g0(x) = g(x) −µ(g),
+so that
+R 1
+0 f0(x)2 dx = Var(f),
+R 1
+0 g0(x)2 dx = Var(g),
+and
+R 1
+0 f0(x)dx =
+R 1
+0 g0(x)dx = 0. Now since |g(x)| ≤
+M(g) for all x, 0 ≤
+R 1
+0 f0(x)2(M(g)2 −g(x)2)dx =
+Var(f)M(g)2 −
+R 1
+0 f0(x)2g(x)2 dx, and similarly 0 ≤
+Var(g)M(f)2 −
+R 1
+0 f(x)2g0(x)2 dx. Summing gives
+Var(f)M(g)2+Var(g)M(f)2 ≥
+Z 1
+0 (f0(x)2g(x)2+ f(x)2g0(x)2)dx.
+(1)
+Now
+Z 1
+0 (f0(x)2g(x)2 + f(x)2g0(x)2)dx−Var(fg)
+=
+Z 1
+0 (f0(x)2g(x)2 + f(x)2g0(x)2 −(f(x)g(x)−
+Z 1
+0 f(y)g(y)dy)2)dx;
+
+
+
+
+3
+substituting f0(x) + µ(f) for f(x) everywhere and
+g0(x) + µ(g) for g(x) everywhere, and using the fact
+that
+R 1
+0 f0(x)dx =
+R 1
+0 g0(x)dx = 0, we can expand and
+simplify the right hand side of this equation to obtain
+Z 1
+0 (f0(x)2g(x)2 + f(x)2g0(x)2)dx−Var(fg)
+=
+Z 1
+0 f0(x)2g0(x)2 dx
+−2µ(f)µ(g)
+Z 1
+0 f0(x)g0(x)dx+(
+Z 1
+0 f0(x)g0(x)dx)2
+≥−2µ(f)µ(g)
+Z 1
+0 f0(x)g0(x)dx.
+Because of (1), it thus sufﬁces to show that
+2µ(f)µ(g)
+Z 1
+0 f0(x)g0(x)dx ≤Var(f)M(g)2 +Var(g)M(f)2.
+(2)
+Now since (µ(g)f0(x) −µ(f)g0(x))2 ≥0 for all x, we
+have
+2µ(f)µ(g)
+Z 1
+0 f0(x)g0(x)dx ≤
+Z 1
+0 (µ(g)2 f0(x)2 + µ(f)2g0(x)2)dx
+= Var(f)µ(g)2 +Var(g)µ(f)2
+≤Var(f)M(g)2 +Var(g)M(f)2,
+establishing (2) and completing the proof.
+B5 First solution: We assume n ≥1 unless otherwise spec-
+iﬁed. For T a set and S1,S2 two subsets of T, we say
+that a function f : T →T iterates S1 into S2 if for each
+x ∈S1, there is a j ≥0 such that f (j)(x) ∈S2.
+Lemma 1. Fix k ∈X. Let f,g : X →X be two functions such
+that f iterates X into {1,...,k} and f(x) = g(x) for x ∈{k +
+1,...,n}. Then g also iterates X into {1,...,k}.
+Proof. For x ∈X, by hypothesis there exists a nonnegative in-
+teger j such that f (j)(x) ∈{1,...,k}. Choose the integer j as
+small as possible; then f (i)(x) ∈{k + 1,...,n} for 0 ≤i < j.
+By induction on i, we have f (i)(x) = g(i)(x) for i = 0,..., j, so
+in particular g(j)(x) ∈{1,...,k}. This proves the claim.
+We proceed by induction on n−k, the case n−k = 0 be-
+ing trivial. For the induction step, we need only conﬁrm
+that the number x of functions f : X →X which iter-
+ate X into {1,...,k +1} but not into {1,...,k} is equal
+to nn−1. These are precisely the functions for which
+there is a unique cycle C containing only numbers in
+{k +1,...,n} and said cycle contains k +1. Suppose C
+has length ℓ∈{1,...,n −k}. For a ﬁxed choice of ℓ,
+we may choose the underlying set of C in
+ n−k−1
+ℓ−1
+
+ways
+and the cycle structure in (ℓ−1)! ways. Given C, the
+functions f we want are the ones that act on C as speci-
+ﬁed and iterate X into {1,...,k}∪C. By Lemma 1, the
+number of such functions is n−ℓtimes the total num-
+ber of functions that iterate X into {1,...,k} ∪C. By
+the induction hypothesis, we compute the number of
+functions which iterate X into {1,...,k+1} but not into
+{1,...,k} to be
+n−k
+∑
+ℓ=1
+(n−k −1)···(n−k −ℓ+1)(k +ℓ)nn−ℓ−1
+By rewriting this as a telescoping sum, we get
+n−k
+∑
+ℓ=1
+(n−k −1)···(n−k −ℓ+1)(n)nn−ℓ−1
+−
+n−k
+∑
+ℓ=1
+(n−k −1)···(n−k −ℓ+1)(n−k −ℓ)nn−ℓ−1
+=
+n−k−1
+∑
+ℓ=0
+(n−k −1)···(n−k −ℓ)nn−ℓ−1
+−
+n−k
+∑
+ℓ=1
+(n−k −1)···(n−k −ℓ)nn−ℓ−1
+= nn−1.
+as desired.
+Second solution: For T a set, f : T →T a function, and
+S a subset of T, we deﬁne the contraction of f at S as
+the function g : {∗}∪(T −S) →{∗}∪(T −S) given by
+g(x) =
+
+
+
+
+
+∗
+x = ∗
+∗
+x̸ = ∗, f(x) ∈S
+f(x)
+x̸ = ∗, f(x) /∈S.
+Lemma 2. For S ⊆X of cardinality ℓ≥0, there are ℓnn−ℓ−1
+functions f : {∗}∪X →{∗}∪X with f −1(∗) = {∗}∪S which
+iterate X into {∗}.
+Proof. We induct on n. If ℓ= n then there is nothing to check.
+Otherwise, put T = f −1(S), which must be nonempty. The
+contraction g of f at {∗}∪S is then a function on {∗}∪(X −S)
+with f −1(∗) = {∗} ∪T which iterates X −S into {∗}. More-
+over, for given T, each such g arises from ℓ#T functions of the
+desired form. Summing over T and invoking the induction
+hypothesis, we see that the number of functions f is
+n−ℓ
+∑
+k=1
+n−ℓ
+k
+
+ℓk ·k(n−ℓ)n−ℓ−k−1
+=
+n−ℓ
+∑
+k=1
+n−ℓ−1
+k −1
+
+ℓk(n−ℓ)n−ℓ−k = ℓnn−ℓ−1
+as claimed.
+We now count functions f : X →X which iterate X
+into {1,...,k} as follows.
+By Lemma 1 of the ﬁrst
+solution, this count equals nk times the number of
+functions with f(1) = ··· = f(k) = 1 which iterate X
+into {1,...,k}. For such a function f, put S = {k +
+1,...,n} ∩f −1({1,...,k}) and let g be the contraction
+of f at {1,...,k}; then g−1(∗) = ∗∪{S} and g iterates
+
+
+
+
+4
+its domain into ∗. By Lemma 2, for ℓ= #S, there are
+ℓ(n −k)n−k−ℓ−1 such functions g. For given S, each
+such g gives rise to kℓfunctions f with f(1) = ··· =
+f(k) = 1 which iterate X into {1,...,k}. Thus the num-
+ber of such functions f is
+n−k
+∑
+ℓ=0
+n−k
+ℓ
+
+kℓℓ(n−k)n−k−ℓ−1
+=
+n−k
+∑
+ℓ=0
+n−k −1
+ℓ−1
+
+kℓ(n−k)n−k−ℓ
+= knn−k−1.
+The desired count is this times nk, or knn−1 as desired.
+Remark: Functions of the sort counted in Lemma 2 can
+be identiﬁed with rooted trees on the vertex set {∗}∪X
+with root ∗. Such trees can be counted using Cayley’s
+formula, a special case of Kirchoff’s matrix tree theo-
+rem. The matrix tree theorem can also be used to show
+directly that the number of rooted forests on n vertices
+with k ﬁxed roots is knn−k−1; the desired count follows
+immediately from this formula plus Lemma 1. (One
+can also use Pr¨ufer sequences for a more combinatorial
+interpretation.)
+B6 We show that the only winning ﬁrst move for Alice is
+to place a stone in the central space. We start with some
+terminology.
+By a block of stones, we mean a (possibly empty) se-
+quence of stones occupying consecutive spaces. By the
+extremal blocks, we mean the (possibly empty) max-
+imal blocks adjacent to the left and right ends of the
+playing area.
+We refer to a legal move consisting of placing a stone in
+an empty space as a move of type 1, and any other legal
+move as being of type 2. For i = 0,...,n, let Pi be the
+collection of positions containing i stones. Deﬁne the
+end zone as the union Z = Pn−1 ∪Pn. In this language,
+we make the following observations.
+– Any move of type 1 from Pi ends in Pi+1.
+– Any move of type 2 from Pn ends in Pn−1.
+– For i < n, any move of type 2 from Pi ends in Pi ∪
+Pi+1.
+– At this point, we see that the number of stones
+cannot decrease until we reach the end zone.
+– For i < n −1, if we start at a position in Pi where
+the extremal blocks have length a,b, then the only
+possible moves to Pi decrease one of a,b while
+leaving the other unchanged (because they are
+separated by at least two empty spaces). In par-
+ticular, no repetition is possible within Pi, so the
+number of stones must eventually increase to i+1.
+– From any position in the end zone, the legal moves
+are precisely to the other positions in the end
+zone which have not previously occurred. Con-
+sequently, after the ﬁrst move into the end zone,
+the rest of the game consists of enumerating all
+positions in the end zone in some order.
+– At this point, we may change the rules without
+affecting the outcome by eliminating the rule on
+repetitions and declaring that the ﬁrst player to
+move into the end zone loses (because #Z = n+1
+is even).
+To determine who wins in each position, number the
+spaces of the board 1,...,n from left to right. Deﬁne the
+weight of a position to be the sum of the labels of the
+occupied spaces, reduced modulo n +1. For any given
+position outside of the end zone, for each s = 1,...,n
+there is a unique move that adds s to the weight: if s is
+empty that a move of type 1 there does the job. Other-
+wise, s inhabits a block running from i+1 to j −1 with
+i and j empty (or equal to 0 or n+1), so the type 2 move
+at i + j −s (which belongs to the same block) does the
+job.
+We now verify that a position of weight s outside of
+the end zone is a win for the player to move if and
+only if s̸ = (n + 1)/2. We check this for positions in
+Pi for i = n −2,...,0 by descending induction.
+For
+positions in Pn−2, the only safe moves are in the ex-
+tremal blocks; we may thus analyze these positions
+as two-pile Nim with pile sizes equal to the lengths
+of the extremal blocks. In particular, a position is a
+win for the player to move if and only if the extremal
+blocks are unequal, in which case the winning move
+is to equalize the blocks. In other words, a position is
+a win for the player to move unless the empty spaces
+are at s and n + 1 −s for some s ∈{1,...,(n −1)/2},
+and indeed these are precisely the positions for which
+the weight equals (1 + ··· + n) −(n + 1) ≡(n + 1)/2
+(mod n + 1). Given the analysis of positions in Pi+1
+for some i, it is clear that if a position in Pi has weight
+s̸ = (n+1)/2, there is a winning move of weight t where
+s + t ≡(n + 1)/2 (mod n), whereas if s = (n + 1)/2
+then no move leads to a winning position.
+It thus follows that the unique winning move for Al-
+ice at her ﬁrst turn is to move at the central space, as
+claimed.
+Remark: Despite the existence of a simple description
+of the winning positions, it is nonetheless necessary to
+go through the preliminary analysis in order to establish
+the nature of the end zone and to ensure that the repe-
+tition clause does not affect the availability of moves
+outside of the end zone. However, it is not strictly nec-
+essary to study Pn−2 separately: none of the positions
+in Pn−1 has weight (n+1)/2, so following the strategy
+of forcing the weight to equal (n+1)/2 cannot force a
+ﬁrst move into the end zone.
+Remark: It is easy to see that Alice’s winning strategy
+is to ensure that after each of her moves, the stones are
+placed symmetrically and the central space is occupied.
+
+
+
+
+5
+However, it is somewhat more complicated to describe
+Bob’s winning strategy without the modular interpreta-
+tion.
+Remark: To resolve a mild ambiguity in the problem
+statement, it should be clariﬁed that the initial position
+(with no stones placed) should be treated as having oc-
+curred previously once the ﬁrst move has been made.
+This only affects the case n = 1.
+Remark:
+For the analogous problem with n even,
+David Savitt has conjectured (based on the cases n = 2
+and n = 4) that Alice has a winning strategy, and her
+possible winning moves at her ﬁrst turn are to place a
+stone in one of the two central spaces. We give a par-
+tial analysis based on an argument from Art of Problem
+Solving user gnayijoag, with some clariﬁcation from
+Savitt.
+We ﬁrst revise the endgame analysis from the original
+solution. Deﬁne the sets Pi and the end zone Z as be-
+fore. The ﬁrst six observations from the previous solu-
+tion remain correct; however, now the number of posi-
+tions in Z is odd, so the ﬁrst player to move into Z wins.
+That is, every position in Pn−2 is a winning position for
+the player to move. Consequently, the positions in Pn−3
+can be identiﬁed with two-player Nim on the extremal
+blocks (the subdivision between the two internal blocks
+being immaterial).
+This suggests that if we want to introduce a numeri-
+cal invariant that detects the difference between win-
+ning and losing positions for the player to move, we
+must consider a formula that selectively discards some
+information about some of the stones. To this end, for
+a position x ∈Pn−k for k ≥2 with vacant spaces at
+a0 > ··· > ak−1 (or a0(x) > ··· > ak−1(x) if this needs
+to be clariﬁed), deﬁne
+A(x) = a0 +···+ak−1
+f(x,t) = A−at −t(n+1)
+(t = 0,...,k −1);
+note that f(x,0) > ··· > f(x,k −1). We say that x is
+balanced if f(x,t) = 0 for some (necessarily unique)
+choice of t, in which case we refer to at as the balance
+point of x; otherwise, we say that x is unbalanced. This
+deﬁnition then has the following properties.
+– The property of being balanced is invariant under
+left-right symmetry. This will permit some sim-
+pliﬁcation in the following arguments.
+– Every position in Pn−2 is unbalanced, because
+a0 < a0 +a1 < a1 +(n+1).
+– For a position x ∈P1 to be balanced, in order
+to have f(x,t) ≡0 (mod n + 1) for some t, the
+unique occupied space must be n + 1 −t.
+We
+must then have A(x)−t = 1+···+n−(n+1) =
+(n/2 −1)(n + 1), so x is balanced if and only if
+f(x,n/2 −1) = 0. This occurs if and only if the
+occupied space is n/2 or n/2+1.
+– From every balanced position x ∈Pn−k for k ≥3,
+every move leads to an unbalanced position. To
+check this, we need only consider moves at or to
+the left of the balance point at of x. Let y be the
+result of a move from x. If the move is at at, then
+f(y,t′) ≡f(x,t)−at′(y) = −at′(y)
+(mod n+1)
+and the latter is not a nonzero residue because
+at′ ∈{1,...,n}. For a move to the left of at, the va-
+cant spaces to the right of at remain at a0,...,at−1
+and 0 < A(x)−A(y) < at; consequently,
+f(y,t −1) = f(x,t −1)−(A(x)−A(y))
+≥(f(x,t)+at −at−1 +(n+1))−(at −1)
+= n+2−at−1 > 0.
+Meanwhile, either at remains vacant, or at and
+at+1 are ﬁlled while some space b in between be-
+comes vacant; in either case, we have f(y,t) <
+f(x,t) = 0. Since f(y,t) < 0 < f(y,t −1), y is
+unbalanced.
+To complete the analysis, one would need to show that
+from every unbalanced position in Pn−k for k ≥3, there
+is a move to some balanced position; this would then
+show that a position in the game is a win for the player
+to move if and only if it is unbalanced, from which the
+conjecture of Savitt would follow.
+
+
+
+

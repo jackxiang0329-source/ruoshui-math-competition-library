@@ -1,0 +1,1030 @@
+Solutions to the 67th William Lowell Putnam Mathematical Competition
+Saturday, December 2, 2006
+Kiran Kedlaya and Lenny Ng
+A–1 We change to cylindrical coordinates, i.e., we put r =
+p
+x2 +y2. Then the given inequality is equivalent to
+r2 +z2 +8 ≤6r,
+or
+(r −3)2 +z2 ≤1.
+This deﬁnes a solid of revolution (a solid torus); the
+area being rotated is the disc (x −3)2 + z2 ≤1 in the
+xz-plane.
+By Pappus’s theorem, the volume of this
+equals the area of this disc, which is π, times the dis-
+tance through which the center of mass is being rotated,
+which is (2π)3. That is, the total volume is 6π2.
+A–2 Suppose on the contrary that the set B of values of
+n for which Bob has a winning strategy is ﬁnite; for
+convenience, we include n = 0 in B, and write B =
+{b1,...,bm}. Then for every nonnegative integer n not
+in B, Alice must have some move on a heap of n stones
+leading to a position in which the second player wins.
+That is, every nonnegative integer not in B can be writ-
+ten as b+ p−1 for some b ∈B and some prime p. How-
+ever, there are numerous ways to show that this cannot
+happen.
+First solution: Let t be any integer bigger than all of
+the b ∈B. Then it is easy to write down t consecutive
+composite integers, e.g., (t +1)!+2,...,(t +1)!+t +1.
+Take n = (t + 1)! +t; then for each b ∈B, n −b + 1 is
+one of the composite integers we just wrote down.
+Second solution: Let p1,..., p2m be any prime num-
+bers; then by the Chinese remainder theorem, there ex-
+ists a positive integer x such that
+x−b1 ≡−1
+(mod p1pm+1)
+...
+x−bn ≡−1
+(mod pmp2m).
+For each b ∈B, the unique integer p such that x = b +
+p −1 is divisible by at least two primes, and so cannot
+itself be prime.
+Third solution: (by Catalin Zara) Put b1 = 0, and take
+n = (b2 −1)···(bm −1); then n is composite because
+3,8 ∈B, and for any nonzero b ∈B, n −bi + 1 is di-
+visible by but not equal to bi −1. (One could also take
+n = b2 ···bm −1, so that n−bi +1 is divisible by bi.)
+A–3 We ﬁrst observe that given any sequence of integers
+x1,x2,... satisfying a recursion
+xk = f(xk−1,...,xk−n)
+(k > n),
+where n is ﬁxed and f is a ﬁxed polynomial of n vari-
+ables with integer coefﬁcients, for any positive integer
+N, the sequence modulo N is eventually periodic. This
+is simply because there are only ﬁnitely many possible
+sequences of n consecutive values modulo N, and once
+such a sequence is repeated, every subsequent value is
+repeated as well.
+We next observe that if one can rewrite the same recur-
+sion as
+xk−n = g(xk−n+1,...,xk)
+(k > n),
+where g is also a polynomial with integer coefﬁcients,
+then the sequence extends uniquely to a doubly inﬁ-
+nite sequence ...,x−1,x0,x1,... which is fully periodic
+modulo any N. That is the case in the situation at hand,
+because we can rewrite the given recursion as
+xk−2005 = xk+1 −xk.
+It thus sufﬁces to ﬁnd 2005 consecutive terms divisible
+by N in the doubly inﬁnite sequence, for any ﬁxed N
+(so in particular for N = 2006). Running the recursion
+backwards, we easily ﬁnd
+x1 = x0 = ··· = x−2004 = 1
+x−2005 = ··· = x−4009 = 0,
+yielding the desired result.
+A–4 First solution: By the linearity of expectation, the av-
+erage number of local maxima is equal to the sum of
+the probability of having a local maximum at k over
+k = 1,...,n. For k = 1, this probability is 1/2: given
+the pair {π(1),π(2)}, it is equally likely that π(1) or
+π(2) is bigger. Similarly, for k = n, the probability is
+1/2. For 1 < k < n, the probability is 1/3: given the pair
+{π(k −1),π(k),π(k + 1)}, it is equally likely that any
+of the three is the largest. Thus the average number of
+local maxima is
+2· 1
+2 +(n−2)· 1
+3 = n+1
+3
+.
+Second solution: Another way to apply the linear-
+ity of expectation is to compute the probability that
+i ∈{1,...,n} occurs as a local maximum. The most
+efﬁcient way to do this is to imagine the permutation as
+consisting of the symbols 1,...,n,∗written in a circle
+in some order. The number i occurs as a local maxi-
+mum if the two symbols it is adjacent to both belong to
+the set {∗,1,...,i−1}. There are i(i−1) pairs of such
+symbols and n(n−1) pairs in total, so the probability of
+
+
+
+
+2
+i occurring as a local maximum is i(i −1)/(n(n −1)),
+and the average number of local maxima is
+n
+∑
+i=1
+i(i−1)
+n(n−1) =
+2
+n(n−1)
+n
+∑
+i=1
+i
+2
+
+=
+2
+n(n−1)
+n+1
+3
+
+= n+1
+3
+.
+One can obtain a similar (if slightly more intricate) so-
+lution inductively, by removing the known local maxi-
+mum n and splitting into two shorter sequences.
+Remark: The usual term for a local maximum in this
+sense is a peak. The complete distribution for the num-
+ber of peaks is known; Richard Stanley suggests the ref-
+erence: F. N. David and D. E. Barton, Combinatorial
+Chance, Hafner, New York, 1962, p. 162 and subse-
+quent.
+A–5 Since the desired expression involves symmetric func-
+tions of a1,...,an, we start by ﬁnding a polynomial with
+a1,...,an as roots. Note that
+1±itanθ = e±iθ secθ
+so that
+1+itanθ = e2iθ(1−itanθ).
+Consequently, if we put ω = e2inθ, then the polynomial
+Qn(x) = (1+ix)n −ω(1−ix)n
+has among its roots a1,...,an. Since these are distinct
+and Qn has degree n, these must be exactly the roots.
+If we write
+Qn(x) = cnxn +···+c1x+c0,
+then a1 + ··· + an = −cn−1/cn and a1 ···an = −c0/cn,
+so the ratio we are seeking is cn−1/c0. By inspection,
+cn−1 = nin−1 −ωn(−i)n−1 = nin−1(1−ω)
+c0 = 1−ω
+so
+a1 +···+an
+a1 ···an
+=
+(
+n
+n ≡1
+(mod 4)
+−n
+n ≡3
+(mod 4).
+Remark: The same argument shows that the ratio be-
+tween any two odd elementary symmetric functions of
+a1,...,an is independent of θ.
+A–6 First solution: (by Daniel Kane) The probability is
+1 −
+35
+12π2 . We start with some notation and simpliﬁca-
+tions. For simplicity, we assume without loss of gen-
+erality that the circle has radius 1. Let E denote the
+expected value of a random variable over all choices of
+P,Q,R. Write [XYZ] for the area of triangle XYZ.
+If P,Q,R,S are the four points, we may ignore the case
+where three of them are collinear, as this occurs with
+probability zero. Then the only way they can fail to
+form the vertices of a convex quadrilateral is if one of
+them lies inside the triangle formed by the other three.
+There are four such conﬁgurations, depending on which
+point lies inside the triangle, and they are mutually ex-
+clusive. Hence the desired probability is 1 minus four
+times the probability that S lies inside triangle PQR.
+That latter probability is simply E([PQR]) divided by
+the area of the disc.
+Let O denote the center of the circle, and let P′,Q′,R′
+be the projections of P,Q,R onto the circle from O. We
+can write
+[PQR] = ±[OPQ]±[OQR]±[ORP]
+for a suitable choice of signs, determined as follows.
+If the points P′,Q′,R′ lie on no semicircle, then all of
+the signs are positive. If P′,Q′,R′ lie on a semicircle
+in that order and Q lies inside the triangle OPR, then
+the sign on [OPR] is positive and the others are nega-
+tive. If P′,Q′,R′ lie on a semicircle in that order and Q
+lies outside the triangle OPR, then the sign on [OPR] is
+negative and the others are positive.
+We ﬁrst calculate
+E([OPQ]+[OQR]+[ORP]) = 3E([OPQ]).
+Write r1 = OP,r2 = OQ,θ = ∠POQ, so that
+[OPQ] = 1
+2r1r2(sinθ).
+The distribution of r1 is given by 2r1 on [0,1] (e.g., by
+the change of variable formula to polar coordinates),
+and similarly for r2. The distribution of θ is uniform on
+[0,π]. These three distributions are independent; hence
+E([OPQ])
+= 1
+2
+Z 1
+0 2r2 dr
+2  1
+π
+Z π
+0 sin(θ)dθ
+
+= 4
+9π ,
+and
+E([OPQ]+[OQR]+[ORP]) = 4
+3π .
+We now treat the case where P′,Q′,R′ lie on a semicir-
+cle in that order. Put θ1 = ∠POQ and θ2 = ∠QOR; then
+the distribution of θ1,θ2 is uniform on the region
+0 ≤θ1,
+0 ≤θ2,
+θ1 +θ2 ≤π.
+In particular, the distribution on θ = θ1 + θ2 is 2θ
+π2 on
+[0,π]. Put rP = OP,rQ = OQ,rR = OR. Again, the dis-
+tribution on rP is given by 2rP on [0,1], and similarly
+
+
+
+
+3
+for rQ,rR; these are independent from each other and
+from the joint distribution of θ1,θ2. Write E′(X) for
+the expectation of a random variable X restricted to this
+part of the domain.
+Let χ be the random variable with value 1 if Q is inside
+triangle OPR and 0 otherwise. We now compute
+E′([OPR])
+= 1
+2
+Z 1
+0 2r2 dr
+2 Z π
+0
+2θ
+π2 sin(θ)dθ
+
+= 4
+9π
+E′(χ[OPR])
+= E′(2[OPR]2/θ)
+= 1
+2
+Z 1
+0 2r3 dr
+2 Z π
+0
+2θ
+π2 θ −1 sin2(θ)dθ
+
+= 1
+8π .
+Also recall that given any triangle XYZ, if T is cho-
+sen uniformly at random inside XYZ, the expectation
+of [TXY] is the area of triangle bounded by XY and the
+centroid of XYZ, namely 1
+3[XYZ].
+Let χ be the random variable with value 1 if Q is inside
+triangle OPR and 0 otherwise. Then
+E′([OPQ]+[OQR]+[ORP]−[PQR])
+= 2E′(χ([OPQ]+[OQR])+2E′((1−χ)[OPR])
+= 2E′(2
+3χ[OPR])+2E′([OPR])−2E′(χ[OPR])
+= 2E′([OPR])−2
+3E′(χ[OPR]) = 29
+36π .
+Finally, note that the case when P′,Q′,R′ lie on a semi-
+circle in some order occurs with probability 3/4. (The
+case where they lie on a semicircle proceeding clock-
+wise from P′ to its antipode has probability 1/4; this
+case and its two analogues are exclusive and exhaus-
+tive.) Hence
+E([PQR])
+= E([OPQ]+[OQR]+[ORP])
+−3
+4E′([OPQ]+[OQR]+[ORP]−[PQR])
+= 4
+3π −29
+48π = 35
+48π ,
+so the original probability is
+1−4E([PQR])
+π
+= 1−35
+12π2 .
+Second solution: (by David Savitt) As in the ﬁrst so-
+lution, it sufﬁces to check that for P,Q,R chosen uni-
+formly at random in the disc, E([PQR]) =
+35
+48π . Draw
+the lines PQ,QR,RP, which with probability 1 divide
+the interior of the circle into seven regions. Put a =
+[PQR], let b1,b2,b3 denote the areas of the three other
+regions sharing a side with the triangle, and let c1,c2,c3
+denote the areas of the other three regions. Put A =
+E(a), B = E(b1), C = E(c1), so that A+3B+3C = π.
+Note that c1 + c2 + c3 + a is the area of the region in
+which we can choose a fourth point S so that the quadri-
+lateral PQRS fails to be convex. By comparing expecta-
+tions, we have 3C+A = 4A, so A =C and 4A+3B = π.
+We will compute B + 2A = B + 2C, which is the ex-
+pected area of the part of the circle cut off by a chord
+through two random points D,E, on the side of the
+chord not containing a third random point F. Let h be
+the distance from the center O of the circle to the line
+DE. We now determine the distribution of h.
+Put r = OD; the distribution of r is 2r on [0,1]. Without
+loss of generality, suppose O is the origin and D lies
+on the positive x-axis. For ﬁxed r, the distribution of
+h runs over [0,r], and can be computed as the area of
+the inﬁnitesimal region in which E can be chosen so the
+chord through DE has distance to O between h and h+
+dh, divided by π. This region splits into two symmetric
+pieces, one of which lies between chords making angles
+of arcsin(h/r) and arcsin((h + dh)/r) with the x-axis.
+The angle between these is dθ = dh/(r2 −h2). Draw
+the chord through D at distance h to O, and let L1,L2 be
+the lengths of the parts on opposite sides of D; then the
+area we are looking for is 1
+2(L2
+1 +L2
+2)dθ. Since
+{L1,L2} =
+p
+1−h2 ±
+p
+r2 −h2,
+the area we are seeking (after doubling) is
+21+r2 −2h2
+√
+r2 −h2 .
+Dividing by π, then integrating over r, we compute the
+distribution of h to be
+1
+π
+Z 1
+h 21+r2 −2h2
+√
+r2 −h2 2rdr
+= 16
+3π (1−h2)3/2.
+We now return to computing B + 2A. Let A(h) denote
+the smaller of the two areas of the disc cut off by a
+chord at distance h. The chance that the third point
+is in the smaller (resp. larger) portion is A(h)/π (resp.
+1 −A(h)/π), and then the area we are trying to com-
+pute is π −A(h) (resp. A(h)). Using the distribution on
+h, and the fact that
+A(h) = 2
+Z 1
+h
+p
+1−h2 dh
+= π
+2 −arcsin(h)−h
+p
+1−h2,
+
+
+
+
+4
+we ﬁnd
+B+2A
+= 2
+π
+Z 1
+0 A(h)(π −A(h)) 16
+3π (1−h2)3/2 dh
+= 35+24π2
+72π
+.
+Since 4A+3B = π, we solve to obtain A = 35
+48π as in the
+ﬁrst solution.
+Third solution: (by Noam Elkies) Again, we reduce
+to computing the average area of a triangle formed by
+three random points A,B,C inside a unit circle. Let O be
+the center of the circle, and put c = max{OA,OB,OC};
+then the probability that c ≤r is (r2)3, so the distribu-
+tion of c is 6c5 dc on [0,1].
+Given c, the expectation of [ABC] is equal to c2 times X,
+the expected area of a triangle formed by two random
+points P,Q in a circle and a ﬁxed point R on the bound-
+ary. We introduce polar coordinates centered at R, in
+which the circle is given by r = 2sinθ for θ ∈[0,π].
+The distribution of a random point in that circle is
+1
+π rdrdθ over θ ∈[0,π] and r ∈[0,2sinθ]. If (r,θ)
+and (r′,θ ′) are the two random points, then the area is
+1
+2rr′ sin|θ −θ ′|.
+Performing the integrals over r and r′ ﬁrst, we ﬁnd
+X = 32
+9π2
+Z π
+0
+Z π
+0 sin3 θ sin3 θ ′ sin|θ −θ ′|dθ ′ dθ
+= 64
+9π2
+Z π
+0
+Z θ
+0 sin3 θ sin3 θ ′ sin(θ −θ ′)dθ ′ dθ.
+This integral is unpleasant but straightforward;
+it
+yields X = 35/(36π), and E([PQR]) =
+R 1
+0 6c7X dc =
+35/(48π), giving the desired result.
+Remark: This is one of the oldest problems in geo-
+metric probability; it is an instance of Sylvester’s four-
+point problem, which nowadays is usually solved us-
+ing a device known as Crofton’s formula.
+We de-
+fer to http://mathworld.wolfram.com/ for further
+discussion.
+B–1 The “curve” x3 +3xy+y3 −1 = 0 is actually reducible,
+because the left side factors as
+(x+y−1)(x2 −xy+y2 +x+y+1).
+Moreover, the second factor is
+1
+2((x+1)2 +(y+1)2 +(x−y)2),
+so it only vanishes at (−1,−1). Thus the curve in ques-
+tion consists of the single point (−1,−1) together with
+the line x + y = 1. To form a triangle with three points
+on this curve, one of its vertices must be (−1,−1).
+The other two vertices lie on the line x + y = 1, so the
+length of the altitude from (−1,−1) is the distance from
+(−1,−1) to (1/2,1/2), or 3
+√
+2/2. The area of an equi-
+lateral triangle of height h is h2√
+3/3, so the desired
+area is 3
+√
+3/2.
+Remark: The factorization used above is a special case
+of the fact that
+x3 +y3 +z3 −3xyz
+= (x+y+z)(x+ωy+ω2z)(x+ω2y+ωz),
+where ω denotes a primitive cube root of unity. That
+fact in turn follows from the evaluation of the determi-
+nant of the circulant matrix
+
+
+x y z
+z x y
+y z x
+
+
+by reading off the eigenvalues of the eigenvectors
+(1,ωi,ω2i) for i = 0,1,2.
+B–2 Let {x} = x −⌊x⌋denote the fractional part of x. For
+i = 0,...,n, put si = x1 + ··· + xi (so that s0 = 0). Sort
+the numbers {s0},...,{sn} into ascending order, and
+call the result t0,...,tn. Since 0 = t0 ≤··· ≤tn < 1,
+the differences
+t1 −t0,...,tn −tn−1,1−tn
+are nonnegative and add up to 1. Hence (as in the pi-
+geonhole principle) one of these differences is no more
+than 1/(n + 1); if it is anything other than 1 −tn, it
+equals ±({si} −{sj}) for some 0 ≤i < j ≤n.
+Put
+S = {xi+1,...,xj} and m = ⌊si⌋−⌊sj⌋; then
+m+∑
+s∈S
+s
+ = |m+sj −si|
+= |{sj}−{si}|
+≤
+1
+n+1,
+as desired. In case 1 −tn ≤1/(n + 1), we take S =
+{x1,...,xn} and m = −⌈sn⌉, and again obtain the de-
+sired conclusion.
+B–3 The maximum is
+ n
+2
+
++ 1, achieved for instance by a
+convex n-gon: besides the trivial partition (in which all
+of the points are in one part), each linear partition oc-
+curs by drawing a line crossing a unique pair of edges.
+First solution: We will prove that LS =
+ n
+2
+
++ 1 in any
+conﬁguration in which no two of the lines joining points
+of S are parallel. This sufﬁces to imply the maximum
+in all conﬁgurations: given a maximal conﬁguration,
+we may vary the points slightly to get another maximal
+conﬁguration in which our hypothesis is satisﬁed. For
+convenience, we assume n ≥3, as the cases n = 1,2 are
+easy.
+Let P be the line at inﬁnity in the real projective plane;
+i.e., P is the set of possible directions of lines in the
+
+
+
+
+5
+plane, viewed as a circle. Remove the directions cor-
+responding to lines through two points of S; this leaves
+behind
+ n
+2
+
+intervals.
+Given a direction in one of the intervals, consider the
+set of linear partitions achieved by lines parallel to that
+direction. Note that the resulting collection of partitions
+depends only on the interval. Then note that the collec-
+tions associated to adjacent intervals differ in only one
+element.
+The trivial partition that puts all of S on one side is in ev-
+ery such collection. We now observe that for any other
+linear partition {A,B}, the set of intervals to which
+{A,B} is:
+(a) a consecutive block of intervals, but
+(b) not all of them.
+For (a), note that if ℓ1,ℓ2 are nonparallel lines achieving
+the same partition, then we can rotate around their point
+of intersection to achieve all of the intermediate direc-
+tions on one side or the other. For (b), the case n = 3
+is evident; to reduce the general case to this case, take
+points P,Q,R such that P lies on the opposite side of the
+partition from Q and R.
+It follows now that that each linear partition, except for
+the trivial one, occurs in exactly one place as the parti-
+tion associated to some interval but not to its immediate
+counterclockwise neighbor. In other words, the num-
+ber of linear partitions is one more than the number of
+intervals, or
+ n
+2
+
++1 as desired.
+Second solution: We prove the upper bound by induc-
+tion on n. Choose a point P in the convex hull of S. Put
+S′ = S \ {P}; by the induction hypothesis, there are at
+most
+ n−1
+2
+
++ 1 linear partitions of S′. Note that each
+linear partition of S restricts to a linear partition of S′.
+Moreover, if two linear partitions of S restrict to the
+same linear partition of S′, then that partition of S′ is
+achieved by a line through P.
+By rotating a line through P, we see that there are at
+most n −1 partitions of S′ achieved by lines through
+P: namely, the partition only changes when the rotating
+line passes through one of the points of S. This yields
+the desired result.
+Third solution: (by Noam Elkies) We enlarge the plane
+to a projective plane by adding a line at inﬁnity, then
+apply the polar duality map centered at one of the points
+O ∈S. This turns the rest of S into a set S′ of n−1 lines
+in the dual projective plane. Let O′ be the point in the
+dual plane corresponding to the original line at inﬁnity;
+it does not lie on any of the lines in S′.
+Let ℓbe a line in the original plane, corresponding to a
+point P in the dual plane. If we form the linear partition
+induced by ℓ, then the points of S \ {O} lying in the
+same part as O correspond to the lines of S′ which cross
+the segment O′P. If we consider the dual afﬁne plane
+as being divided into regions by the lines of S′, then the
+lines of S′ crossing the segment O′P are determined by
+which region P lies in.
+Thus our original maximum is equal to the maximum
+number of regions into which n−1 lines divide an afﬁne
+plane. By induction on n, this number is easily seen to
+be 1+
+ n
+2
+
+.
+Fourth solution: (by Florian Herzig) Say that an S-line
+is a line that intersects S in at least two points. We claim
+that the nontrivial linear partitions of S are in natural bi-
+jection with pairs (ℓ,{X,Y}) consisting of an S-line ℓ
+and a nontrivial linear partition {X,Y} of ℓ∩S. Since
+an S-line ℓadmits precisely |ℓ∩S|−1 ≤
+ |ℓ∩S|
+2
+
+nontriv-
+ial linear partitions, the claim implies that LS ≤
+ n
+2
+
++1
+with equality iff no three points of S are collinear.
+Let P be the line at inﬁnity in the real projective plane.
+Given any nontrivial linear partition {A,B} of S, the set
+of lines inducing this partition is a proper, open, con-
+nected subset I of P. (It is proper because it has to omit
+directions of S-lines that pass through both parts of the
+partition and open because we can vary the separating
+line. It is connected because if we have two such lines
+that aren’t parallel, we can rotate through their point of
+intersection to get all intermediate directions.) Among
+all S-lines that intersect both A and B choose a line ℓ
+whose direction is minimal (in the clockwise direction)
+with respect to the interval I; also, pick an arbitrary line
+ℓ′ that induces {A,B}. By rotating ℓ′ clockwise to ℓ
+about their point of intersection, we see that the direc-
+tion of ℓis the least upper bound of I. (We can’t hit any
+point of S during the rotation because of the minimality
+property of ℓ.) The line ℓis in fact unique because if the
+(parallel) lines pq and rs are two choices for ℓ, with p,
+q ∈A; r, s ∈B, then one of the diagonals ps, qr would
+contradict the minimality property of ℓ. To deﬁne the
+above bijection we send {A,B} to (ℓ,{A∩ℓ,B∩ℓ}).
+Conversely, suppose that we are given an S-line ℓand
+a nontrivial linear partition {X,Y} of ℓ∩S. Pick any
+point p ∈ℓthat induces the partition {X,Y}. If we ro-
+tate the line ℓabout p in the counterclockwise direction
+by a sufﬁciently small amount, we get a nontrivial lin-
+ear partitition of S that is independent of all choices. (It
+is obtained from the partition of S −ℓinduced by ℓby
+adjoining X to one part and Y to the other.) This deﬁnes
+a map in the other direction.
+By construction these two maps are inverse to each
+other, and this proves the claim.
+Remark: Given a ﬁnite set S of points in Rn, a non-
+Radon partition of S is a pair (A,B) of complementary
+subsets that can be separated by a hyperplane. Radon’s
+theorem states that if #S ≥n + 2, then not every (A,B)
+is a non-Radon partition. The result of this problem has
+been greatly extended, especially within the context of
+matroid theory and oriented matroid theory. Richard
+Stanley suggests the following references: T. H. Bry-
+lawski, A combinatorial perspective on the Radon con-
+vexity theorem, Geom. Ded. 5 (1976), 459-466; and T.
+
+
+
+
+6
+Zaslavsky, Extremal arrangements of hyperplanes, Ann.
+N. Y. Acad. Sci. 440 (1985), 69-87.
+B–4 The maximum is 2k, achieved for instance by the sub-
+space
+{(x1,...,xn) ∈Rn : x1 = ··· = xn−k = 0}.
+First solution: More generally, we show that any afﬁne
+k-dimensional plane in Rn can contain at most 2k points
+in Z. The proof is by induction on k + n; the case k =
+n = 0 is clearly true.
+Suppose that V is a k-plane in Rn. Denote the hyper-
+planes {xn = 0} and {xn = 1} by V0 and V1, respec-
+tively. If V ∩V0 and V ∩V1 are each at most (k −1)-
+dimensional, then V ∩V0 ∩Z and V ∩V1 ∩Z each have
+cardinality at most 2k−1 by the induction assumption,
+and hence V ∩Z has at most 2k elements. Otherwise,
+if V ∩V0 or V ∩V1 is k-dimensional, then V ⊂V0 or
+V ⊂V1; now apply the induction hypothesis on V,
+viewed as a subset of Rn−1 by dropping the last coordi-
+nate.
+Second solution: Let S be a subset of Z contained in
+a k-dimensional subspace of V. This is equivalent to
+asking that any t1,...,tk+1 ∈S satisfy a nontrivial linear
+dependence c1t1+···+ck+1tk+1 = 0 with c1,...,ck+1 ∈
+R. Since t1,...,tk+1 ∈Qn, given such a dependence
+we can always ﬁnd another one with c1,...,ck+1 ∈Q;
+then by clearing denominators, we can ﬁnd one with
+c1,...,ck+1 ∈Z and not all having a common factor.
+Let F2 denote the ﬁeld of two elements, and let S ⊆Fn
+2
+be the reductions modulo 2 of the points of S. Then any
+t1,...,tk+1 ∈S satisfy a nontrivial linear dependence,
+because we can take the dependence from the end of
+the previous paragraph and reduce modulo 2. Hence S
+is contained in a k-dimensional subspace of F2n, and the
+latter has cardinality exactly 2k. Thus S has at most 2k
+elements, as does S.
+Variant (suggested by David Savitt): if S contained k+1
+linearly independent elements, the (k + 1) × n matrix
+formed by these would have a nonvanishing maximal
+minor. The lift of that minor back to R would also not
+vanish, so S would contain k + 1 linearly independent
+elements.
+Third solution:
+(by Catalin Zara) Let V be a k-
+dimensional subspace. Form the matrix whose rows are
+the elements of V ∩Z; by construction, it has row rank
+at most k. It thus also has column rank at most k; in
+particular, we can choose k coordinates such that each
+point of V ∩Z is determined by those k of its coordi-
+nates. Since each coordinate of a point in Z can only
+take two values, V ∩Z can have at most 2k elements.
+Remark:
+The
+proposers
+probably
+did
+not
+realize
+that
+this
+problem
+appeared
+online
+about
+three
+months
+before
+the
+exam,
+at
+http://www.artofproblemsolving.com/
+Forum/viewtopic.php?t=105991.
+(It may very
+well have also appeared even earlier.)
+B–5 The answer is 1/16. We have
+Z 1
+0 x2 f(x)dx−
+Z 1
+0 x f(x)2 dx
+=
+Z 1
+0 (x3/4−x(f(x)−x/2)2)dx
+≤
+Z 1
+0 x3/4dx = 1/16,
+with equality when f(x) = x/2.
+B–6 First solution: We start with some easy upper and
+lower bounds on an. We write O(f(n)) and Ω(f(n))
+for functions g(n) such that f(n)/g(n) and g(n)/ f(n),
+respectively, are bounded above.
+Since an is a non-
+decreasing sequence, an+1 −an is bounded above, so
+an = O(n). That means a−1/k
+n
+= Ω(n−1/k), so
+an = Ω
+ 
+n
+∑
+i=1
+i−1/k
+!
+= Ω(n(k−1)/k).
+In fact, all we will need is that an →∞as n →∞.
+By Taylor’s theorem with remainder, for 1 < m < 2 and
+x > 0,
+|(1+x)m −1−mx| ≤m(m−1)
+2
+x2.
+Taking m = (k+1)/k and x = an+1/an = 1+a−(k+1)/k
+n
+,
+we obtain
+a(k+1)/k
+n+1
+−a(k+1)/k
+n
+−k +1
+k
+ ≤k +1
+2k2 a−(k+1)/k
+n
+.
+In particular,
+lim
+n→∞a(k+1)/k
+n+1
+−a(k+1)/k
+n
+= k +1
+k
+.
+In general, if xn is a sequence with limn→∞xn = c, then
+also
+lim
+n→∞
+1
+n
+n
+∑
+i=1
+xi = c
+by Cesaro’s lemma. Explicitly, for any ε > 0, we can
+ﬁnd N such that |xn −c| ≤ε/2 for n ≥N, and then
+c−1
+n
+n
+∑
+i=1
+xi
+ ≤n−N
+n
+ε
+2 + N
+n
+
+N
+∑
+i=1
+(c−xi)
+;
+for n large, the right side is smaller than ε.
+In our case, we deduce that
+lim
+n→∞
+a(k+1)/k
+n
+n
+= k +1
+k
+and so
+lim
+n→∞
+ak+1
+n
+nk
+=
+k +1
+k
+k
+,
+
+
+
+
+7
+as desired.
+Remark: The use of Cesaro’s lemma above is the spe-
+cial case bn = n of the Cesaro-Stolz theorem: if an,bn
+are sequences such that bn is positive, strictly increas-
+ing, and unbounded, and
+lim
+n→∞
+an+1 −an
+bn+1 −bn
+= L,
+then
+lim
+n→∞
+an
+bn
+= L.
+Second solution: In this solution, rather than applying
+Taylor’s theorem with remainder to (1 + x)m for 1 <
+m < 2 and x > 0, we only apply convexity to deduce
+that (1+x)m ≥1+mx. This gives
+a(k+1)/k
+n+1
+−a(k+1)/k
+n
+≥k +1
+k
+,
+and so
+a(k+1)/k
+n
+≥k +1
+k
+n+c
+for some c ∈R. In particular,
+liminf
+n→∞
+a(k+1)/k
+n
+n
+≥k +1
+k
+and so
+liminf
+n→∞
+an
+nk/(k+1) ≥
+k +1
+k
+k/(k+1)
+.
+But turning this around, the fact that
+an+1 −an
+= a−1/k
+n
+≤
+k +1
+k
+−1/(k+1)
+n−1/(k+1)(1+o(1)),
+where o(1) denotes a function tending to 0 as n →∞,
+yields
+an
+≤
+k +1
+k
+−1/(k+1) n
+∑
+i=1
+i−1/(k+1)(1+o(1))
+= k +1
+k
+k +1
+k
+−1/(k+1)
+nk/(k+1)(1+o(1))
+=
+k +1
+k
+k/(k+1)
+nk/(k+1)(1+o(1)),
+so
+limsup
+n→∞
+an
+nk/(k+1) ≤
+k +1
+k
+k/(k+1)
+and this completes the proof.
+Third solution: We argue that an →∞as in the ﬁrst
+solution. Write bn = an −Lnk/(k+1), for a value of L to
+be determined later. We have
+bn+1
+= bn +a−1/k
+n
+−L((n+1)k/(k+1) −nk/(k+1))
+= e1 +e2,
+where
+e1 = bn +a−1/k
+n
+−L−1/kn−1/(k+1)
+e2 = L((n+1)k/(k+1) −nk/(k+1))
+−L−1/kn−1/(k+1).
+We ﬁrst estimate e1. For −1 < m < 0, by the convexity
+of (1+x)m and (1+x)1−m, we have
+1+mx ≤(1+x)m
+≤1+mx(1+x)m−1.
+Hence
+−1
+k L−(k+1)/kn−1bn ≤e1 −bn
+≤−1
+k bna−(k+1)/k
+n
+.
+Note that both bounds have sign opposite to bn; more-
+over, by the bound an = Ω(n(k−1)/k), both bounds have
+absolutely value strictly less than that of bn for n sufﬁ-
+ciently large. Consequently, for n large,
+|e1| ≤|bn|.
+We now work on e2. By Taylor’s theorem with remain-
+der applied to (1+x)m for x > 0 and 0 < m < 1,
+1+mx ≥(1+x)m
+≥1+mx+ m(m−1)
+2
+x2.
+The
+“main
+term”
+of
+L((n + 1)k/(k+1) −nk/(k+1))
+is L
+k
+k+1n−1/(k+1).
+To make this coincide with
+L−1/kn−1/(k+1), we take
+L =
+k +1
+k
+k/(k+1)
+.
+We then ﬁnd that
+|e2| = O(n−2),
+and because bn+1 = e1 + e2, we have |bn+1| ≤|bn| +
+|e2|. Hence
+|bn| = O
+ 
+n
+∑
+i=1
+i−2
+!
+= O(1),
+
+
+
+
+8
+and so
+lim
+n→∞
+ak+1
+n
+nk
+= Lk+1 =
+k +1
+k
+k
+.
+Remark: The case k = 2 appeared on the 2004 Roma-
+nian Olympiad (district level).
+Remark: One can make a similar argument for any se-
+quence given by an+1 = an + f(an), when f is a de-
+creasing function.
+Remark: Richard Stanley suggests a heuristic for de-
+termining the asymptotic behavior of sequences of this
+type: replace the given recursion
+an+1 −an = a−1/k
+n
+by the differential equation
+y′ = y−1/k
+and determine the asymptotics of the latter.
+
+
+
+
