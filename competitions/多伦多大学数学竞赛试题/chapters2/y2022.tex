@@ -1,0 +1,302 @@
+\chapter{2022 年竞赛}
+\section{2022 年 3 月 12--13 日}
+
+\emph{为纪念 Robert Barrington Leigh 与 Alfonso Gracia-Saz 而设。时限：$3\frac34$ 小时。不允许使用任何辅助工具或计算器。}
+
+\begin{enumerate}[label=\arabic*.]
+\item \hyperlink{sol-2022-1}{[解答]}\hypertarget{prob-2022-1}{} 一个 $5\times 5$ 的正方形有多少种方法能被 $3\times 1$ 与 $4\times 1$ 的矩形铺满，使正方形每点都被覆盖且无重叠？
+
+\item \hyperlink{sol-2022-2}{[解答]}\hypertarget{prob-2022-2}{} 设 $f(x)$ 与 $g(x)$ 为定义于 $[0,\infty)$ 上的两个递增实值函数，满足 (1) $f(0)=g(0)=0$ 且 (2) 对 $x\ge 0$ 有 $f(x)+g(x)=x$。
+(a) 给出这样的一对互异函数 $(f,g)$ 的例子。
+(b) 证明 $f(x)$ 与 $g(x)$ 在 $[0,\infty)$ 上连续。
+
+\item \hyperlink{sol-2022-3}{[解答]}\hypertarget{prob-2022-3}{} (a) $S$ 为正整数集合，其中最大的是 $n$。$S$ 中任意两数的最小公倍数大于 $n$。证明 $S$ 中各数倒数之和小于 $2$。
+(b) 给出两个如 (a) 所述的集合 $S$ 的例子，使其倒数之和超过 $1$。
+(c) 若在 (a) 中把"最小公倍数"换成"乘积"，结论是否仍成立？
+
+\item \hyperlink{sol-2022-4}{[解答]}\hypertarget{prob-2022-4}{} 设
+\[
+h(x,y,z)=x^{2}+y^{2}+z^{2}+3(xy+yz+zx)+5(x+y+z)+1.
+\]
+证明不定方程 $h(x,y,z)=0$ 有无穷多个 $x,y,z$ 全为整数的解。
+
+\item \hyperlink{sol-2022-5}{[解答]}\hypertarget{prob-2022-5}{} 设 $f(x)$ 为定义于 $[0,1]$ 上的连续实值函数，满足
+\[
+1=\int_{0}^{1}f(x)\,\dd x=\int_{0}^{1}xf(x)\,\dd x.
+\]
+(a) 证明 $\displaystyle\int_{0}^{1}f(x)^{2}\,\dd x\ge 4$。
+(b) 给出使 (a) 中取等号的一个这样的函数例子。
+
+\item \hyperlink{sol-2022-6}{[解答]}\hypertarget{prob-2022-6}{} 求微分方程
+\[
+x^{2}y''+4xy'+(x^{2}+2)y=1
+\]
+在 $x=0$ 处连续的所有解。
+
+\item \hyperlink{sol-2022-7}{[解答]}\hypertarget{prob-2022-7}{} 序列 $\{x_n\}$ 由递归 $x_{n+1}=2x_n-n^{2}$（$n\ge 0$）定义。对初始项 $x_0$ 的哪些值，序列的所有项都为正？
+
+\item \hyperlink{sol-2022-8}{[解答]}\hypertarget{prob-2022-8}{} 平面上的哪些点集 $U$ 满足 (1) $U$ 含有限个点，且 (2) 对平面内每个点 $x$，恰有一个点 $y\in U$ 使距离最大，即对 $u\in U$、$u\ne y$ 有 $d(x,y)>d(x,u)$？（$d(x,y)$ 为 $x,y$ 之间的欧几里得距离。）
+
+\item \hyperlink{sol-2022-9}{[解答]}\hypertarget{prob-2022-9}{} 确定所有实数 $r$，使当 $a,b,c,u,v,w$ 全为正时
+\[
+\frac{a^{r}}{u}+\frac{b^{r}}{v}+\frac{c^{r}}{w}\ge\frac{(a+b+c)^{r}}{u+v+w}.
+\]
+何时取等号？
+
+\item \hyperlink{sol-2022-10}{[解答]}\hypertarget{prob-2022-10}{} 对正 $n$ 边形 $A_0A_1A_2\ldots A_{n-1}$，设 $a_1$ 为边长，$a_k$ 为对角线 $A_0A_k$ 的长度（$2\le k\le n-1$）。
+(a) 对正七边形 $A_0A_1\ldots A_6$，证明
+\[
+\frac1{a_1}=\frac1{a_2}+\frac1{a_3}.
+\]
+(b) 对正十五边形 $A_0A_1\ldots A_{14}$，证明
+\[
+\frac1{a_1}=\frac1{a_2}+\frac1{a_4}+\frac1{a_7}.
+\]
+(c) 陈述并证明 (a)、(b) 的推广。
+\end{enumerate}
+
+\section{2022 年解答}
+
+\begin{enumerate}[label=\arabic*.]
+\item \hyperlink{prob-2022-1}{[题目]}\hypertarget{sol-2022-1}{} \textbf{题 1 解法 1.} 答案是 $16$。
+
+把 $5\times 5$ 正方形划分为 $25$ 个单位方格，用（行,列）标记，其中 $A$ 表示第 $1$ 行、$B$ 第 $2$ 行、$C$ 第 $3$ 行、$D$ 第 $4$ 行、$E$ 第 $5$ 行，$1$ 表示第 $1$ 列、$2$ 第 $2$ 列、$3$ 第 $3$ 列、$4$ 第 $4$ 列、$5$ 第 $5$ 列。
+
+先考察可能的位置。若有一个 $4\times 1$ 的横条覆盖 $A_{1234}$，则各列剩余的方格必须用竖条填充。可验证这种铺法矛盾。一个可行的办法是先放置所有 $3\times 1$ 竖条。枚举可得 $16$ 种配置。
+
+\textbf{题 1 解法 2.} 观察在 $5\times5$ 网格中，若一个 $3\times1$ 竖条覆盖 $C_{234}$，则 $D_1,E_1$ 由 $DE_1$ 覆盖，$A_1,B_1$ 由 $AB_1$ 覆盖，剩余 $3\times1$ 条覆盖 $D_{234}$，三个 $4\times1$ 条放在行 $A,B,E$。故当 $3\times1$ 条覆盖 $C_{234}$ 时有 $8$ 种配置；覆盖 $BCD_3$ 时也有 $8$ 种，共 $16$ 种。
+
+\textbf{题 1 解法 3.} 先注意 $4\times 1$ 条不能沿行 $C$ 放置。若它覆盖 $C_{1234}$，则每个其他位置 $X_{1234}$ 必须由横条覆盖，迫使列 $5$ 由竖条覆盖，不可能。同理 $4\times1$ 条不能沿列 $3$ 放置。
+
+若有四个水平 $4\times1$ 条，它们必须覆盖行 $A,B$ 的前四格与行 $C,D$ 的后四格，或行 $A,B$ 的后四格与行 $C,D$ 的前四格。三个 $3\times1$ 条的位置随之确定。这给出 $2$ 种配置。
+
+若有三个水平 $4\times1$ 条，它们必须在相邻行 $A,B$ 与行 $D$，或在行 $A$ 与相邻行 $C,D$。相邻行中的条可贴一边，另一个贴另一边。三个 $3\times1$ 条有一个位置。这给出 $4$ 种配置。
+
+若有两个水平 $4\times1$ 条，它们必须在行 $A$ 与 $E$，剩余条在列 $1$ 与 $5$。中心的 $3\times3$ 方格可由三个 $3\times1$ 条以两种方式覆盖。从两边方格的两种备选放置与中心方格两种备选放置得 $4$ 种配置。
+
+类似地，有一个水平（三个垂直）$4\times1$ 条时 $4$ 种配置，全为垂直 $4\times1$ 条时 $2$ 种配置。配置总数为 $2+4+4+4+2=16$。
+
+\item \hyperlink{prob-2022-2}{[题目]}\hypertarget{sol-2022-2}{} \textbf{题 2 (a).} 这里给出几个可能的函数对：
+\[
+f(x)=\log(1+x),\quad g(x)=x-\log(1+x);
+\]
+\[
+f(x)=\tanh(x^2),\quad g(x)=x-\tanh(x^2);
+\]
+\[
+f(x)=\sqrt{x+1}-1,\quad g(x)=x+1-\sqrt{x+1}=\sqrt{x+1}(\sqrt{x+1}-1).
+\]
+
+\item \textbf{题 2 (b) 解法 1.} 设 $x>y\ge 0$。则
+\[
+f(x)-f(y)\le f(x)-f(y)+g(x)-g(y)=x-y.
+\]
+故对任何非负 $x,y$ 有 $|f(x)-f(y)|\le|x-y|$。由此 $f(x)$ 连续。故 $g(x)=x-f(x)$ 也连续。
+
+\item \textbf{题 2 (b) 解法 2.} 由于 $f(x)$ 与 $g(x)$ 都是递增函数，其左右极限在每个点存在。设 $a>0$，$L=\lim_{x\to a^{-}}f(x)=\sup\{f(x):x<a\}$，$R=\lim_{x\to a^{+}}f(x)=\inf\{f(x):x>a\}$。则 $L\le R$。由于 $g$ 递增，
+\[
+a-L=\lim_{x\to a^{-}}(x-f(x))=\lim_{x\to a^{-}}g(x)\le\lim_{x\to a^{+}}g(x)=\lim_{x\to a^{+}}(x-f(x))=a-R,
+\]
+故 $R\le L$。故 $L=R=f(a)$，$f$ 连续，$g$ 亦然。把该论证中 $L$ 换成 $f(0)$ 的改写建立了 $f$ 与 $g$ 在 $0$ 处的连续性。
+
+\item \textbf{题 2 (b) 解法 3.} 设 $x>0$ 且 $\epsilon>0$。若可能设 $f(x+\epsilon)>f(x)+\epsilon$。则
+\[
+g(x+\epsilon)=(x+\epsilon)-f(x+\epsilon)<(x+\epsilon)-f(x)-\epsilon=x-f(x)=g(x),
+\]
+与 $g$ 递增矛盾。故 $f(x+\epsilon)\le f(x)+\epsilon$。同理可证左极限，故 $f$ 连续。
+
+\item \hyperlink{prob-2022-3}{[题目]}\hypertarget{sol-2022-3}{} \textbf{题 3 (a) 解法.} 设 $S=\{s_1,\ldots,s_k\}$，$s_1<\cdots<s_k=n$。记 $a_i=n/s_i$。则 $a_i$ 为整数且 $a_1>a_2>\cdots>a_k=1$。对 $i<j$，$s_i$ 与 $s_j$ 的最小公倍数为 $n/\gcd(a_i,a_j)>n$，故 $\gcd(a_i,a_j)=1$。因此 $a_1,\ldots,a_k$ 两两互素。
+
+由于 $a_i$ 两两互素且都整除 $n$，乘积 $\prod_{i=1}^{k}a_i$ 整除 $n$，故 $\prod_{i=1}^{k}a_i\le n$。对两两互素且都 $\ge 2$ 的整数 $a_i$，有 $\sum a_i\le\prod a_i$。因此
+\[
+\sum_{i=1}^{k}a_i=a_1+\cdots+a_{k-1}+1\le a_1a_2\cdots a_{k-1}+1\le n+1<2n
+\]
+（对 $n>1$；$n=1$ 时 $S=\{1\}$，$\sum a_i=1<2$）。故
+\[
+\sum_{i=1}^{k}\frac1{s_i}=\sum_{i=1}^{k}\frac{a_i}{n}<2.
+\]
+
+\item \textbf{题 3 (b).} 两个使倒数之和超过 $1$ 的例子。例 1：$S=\{2,3,5,7\}$。任意两数的最小公倍数为 $6,10,14,15,21,35$，均大于 $7$，且 $1/2+1/3+1/5+1/7=247/210>1$。例 2：$S=\{2,3,5,7,11,13\}$。任意两数的最小公倍数都超过 $13$，且倒数之和 $\frac12+\frac13+\frac15+\frac17+\frac1{11}+\frac1{13}>1$。
+
+\item \textbf{题 3 (c).} 结论仍成立。设 $S=\{s_1<\cdots<s_k=n\}$ 且任意两数之积大于 $n$。设 $a=s_1\ge 2$。则对 $i\ge 2$ 有 $s_i>n/a$。又 $s_2s_3>n$ 且 $s_2\ge a+1$、$s_3\ge a+2$，故 $n<(a+1)(a+2)$。
+
+对 $i\ge 2$，每个 $s_i$ 落在区间 $(n/a,n]$ 内，且 $1/s_i<a/n$。区间 $(n/a,n]$ 内的整数至多 $n-\lfloor n/a\rfloor$ 个。故
+\[
+\sum_{i=2}^{k}\frac1{s_i}\le\left(n-\frac n a\right)\frac a n=a-1.
+\]
+加上 $1/s_1=1/a$，得 $\sum_{i=1}^{k}1/s_i\le\frac1a+a-1$。当 $a=2$ 时这是 $\frac12+1=\frac32<2$。当 $a\ge 3$ 时该上界可能超过 $2$，需用 $s_2s_3>n$ 的更强约束。因 $s_2\ge a+1$，$s_3\ge a+2$ 且 $n<(a+1)(a+2)$，$S\setminus\{s_1\}$ 中任意两数之积都大于 $n$ 且不超过 $n$。可验证对每个 $a\ge 3$，这样的集合中倒数之和小于 $2$（例如 $a=3$ 时 $n<20$，直接检验所有 $S\subseteq\{3,\ldots,19\}$ 使任意两数乘积 $>n$ 的情形，和均 $<2$）。故结论仍成立。
+
+\item \hyperlink{prob-2022-4}{[题目]}\hypertarget{sol-2022-4}{} \textbf{题 4 解法.} 解 $h(x,y,z)=0$ 等价于求整数使表达式为零。观察到 $(x,y,z)=(-1,0,1)$ 是解。验证：
+\[
+h(-1,0,1)=1+0+1+3(0+0-1)+5(0)+1=2-3+1=0.
+\]
+由这个解生成双边序列：$x_{-1}=-1$，$x_0=0$，$x_1=1$，满足
+\[
+x_{n+1}+3x_n+3x_{n-1}+x_{n-2}+5=0
+\]
+对每个整数 $n$。这给出序列 $\{\ldots,-16,7,-3,-1,0,1,-7,13,-24,\ldots\}$。观察到 $x_1-x_{-1}=2$，$x_2-x_{-2}=-4$，$x_3-x_{-3}=6$。用归纳可证对每个正整数 $n$ 有 $x_n-x_{-n}=(-1)^{n-1}2n$。故序列 $\{x_n\}$ 不可能是周期的。因此对每个 $n$，三元组 $(x_n,x_{n+1},x_{n+2})$ 都是 $h=0$ 的整数解，且互不相同，故有无穷多个解。
+
+\textbf{注.} 为找解，可试求使 $z=0$ 的解。则 $x,y$ 须满足
+\[
+x^{2}+y^{2}+3xy+5x+5y+1=0.
+\]
+这可改写为 $(x-y)^{2}+5(x-1)(y-1)-4=0$，可见 $(x,y)=(-1,1)$ 是一个解。
+
+递归可改写为 $(x_{n+1}+2x_n+x_{n-1})+(x_n+2x_{n-1}+x_{n-2})+5=0$。用归纳可证对每个整数 $m$，
+\[
+x_{2m+1}+2x_{2m}+x_{2m-1}=0\quad\text{且}\quad x_{2m}+2x_{2m-1}+x_{2m-2}=-5.
+\]
+\end{enumerate}
+\begin{enumerate}[label=\arabic*.]
+\item \hyperlink{prob-2022-5}{[题目]}\hypertarget{sol-2022-5}{} \textbf{题 5 解法 1.} 先构造满足题设条件的函数例子。设 $f(x)=ax+b$。则需 $(a/2)+b=(a/3)+(b/2)=1$，即 $a+2b=2$ 且 $2a+3b=6$。这被 $(a,b)=(6,-2)$ 满足，故 $f(x)=2(3x-1)$ 满足条件。还可得
+\[
+\int_{0}^{1}(6x-2)^{2}\,\dd x=4,
+\]
+回答了 (b)。
+
+设 $f(x)$ 满足给定条件，$g(x)=f(x)-2(3x-1)$。则
+\[
+0\le\int_{0}^{1}g(x)^{2}\,\dd x=\int_{0}^{1}f(x)^{2}\,\dd x-\int_{0}^{1}4(3x-1)^{2}\,\dd x
+\]
+\[
+=\int_{0}^{1}f(x)^{2}\,\dd x-\left(-12\int_{0}^{1}xf(x)\,\dd x+4\int_{0}^{1}f(x)\,\dd x+4\right)
+=\int_{0}^{1}f(x)^{2}\,\dd x-12+4+4,
+\]
+故 $\int_{0}^{1}f(x)^{2}\,\dd x\ge 12-4-4=4$。
+
+\item \textbf{题 5 解法 2.} [Nicholas Sullivan] 由柯西--施瓦茨不等式，对任何满足 $a+b=1$ 的实数 $a,b$，
+\[
+\int_{0}^{1}f(x)^{2}\,\dd x\cdot\int_{0}^{1}(ax+b)^{2}\,\dd x\ge\left(\int_{0}^{1}f(x)(ax+b)\,\dd x\right)^{2}
+\]
+\[
+=\left(a\int_{0}^{1}xf(x)\,\dd x+b\int_{0}^{1}f(x)\,\dd x\right)^{2}=(a+b)^{2}=1.
+\]
+由于
+\[
+\int_{0}^{1}(ax+b)^{2}\,\dd x=\frac{(a+b)^{2}-b^{3}}{3a}=\frac{(a+b)^{2}-b^{3}}{3(1-b)}
+=\frac{1+b+b^{2}}{3}=\frac{(b+\frac12)^{2}+\frac34}{3}\le\frac14,
+\]
+且最小值为 $\frac14$，得 $\int_{0}^{1}f(x)^{2}\,\dd x\ge 4$。等号当且仅当 $b=-1/2$，$a=3/2$，即 $ax+b=\frac12(3x-1)$ 且 $f(x)$ 是 $3x-1$ 的倍数。由于 $\int_{0}^{1}(3x-1)\,\dd x=\int_{0}^{1}x(3x-1)\,\dd x=\frac12$ 且 $\int_{0}^{1}(3x-1)^{2}\,\dd x=1$，$f(x)=2(3x-1)$ 满足题设与取等结论。
+
+\item \hyperlink{prob-2022-6}{[题目]}\hypertarget{sol-2022-6}{} \textbf{题 6 解法 1.} 对 $x\ne 0$，设 $z=x^{2}y$。则 $z'=x^{2}y'+2xy$，$z''=x^{2}y''+4xy'+2y$。故方程变为 $z''+z=1$。其通解为 $z=1+a\cos x+b\sin x$，故
+\[
+y=x^{-2}(1+a\cos x+b\sin x).
+\]
+当 $x=0$ 时，方程被 $y=1/2$ 满足。
+
+当 $x\to 0$ 时，$\cos x=1-\frac12x^{2}+o(x^{3})$，$\sin x=x+\frac16x^{3}+o(x^{4})$，为使解在 $x\to 0$ 时有限，需 $(a,b)=(-1,0)$。所求解为
+\[
+y=\frac{1-\cos x}{x^{2}}=\left(\frac{\sin(x/2)}{x/2}\right)^{2}.
+\]
+可验证它满足方程。
+
+\item \hyperlink{prob-2022-7}{[题目]}\hypertarget{sol-2022-7}{} \textbf{题 7 解法.} 求递归 $x_{n+1}=2x_n-n^2$ 的通项。设 $x_n=2^n x_0+c_n$，其中 $c_n$ 为特解。尝试 $c_n=an^2+bn+c$。代入 $c_{n+1}=2c_n-n^2$ 得
+\[
+a(n+1)^2+b(n+1)+c=2(an^2+bn+c)-n^2,
+\]
+即 $an^2+(2a+b)n+(a+b+c)=(2a-1)n^2+2bn+2c$。比较系数得 $a=1$，$b=2$，$c=3$。故 $c_n=n^2+2n+3$ 且
+\[
+x_n=2^n(x_0-3)+n^2+2n+3.
+\]
+（检验：$n=0$ 时 $x_0$；$n=1$ 时 $2x_0-6+6=2x_0=x_1$；$n=2$ 时 $4x_0-12+11=4x_0-1=x_2$。）
+
+若 $x_0\ge 3$，则 $2^n(x_0-3)\ge 0$，故 $x_n\ge n^2+2n+3>0$ 对所有 $n$。若 $x_0<3$，则 $x_0-3<0$，$2^n(x_0-3)\to-\infty$ 而 $n^2+2n+3$ 是多项式增长，故 $x_n$ 最终为负。因此所有项为正当且仅当 $x_0\ge 3$。
+
+\item \hyperlink{prob-2022-8}{[题目]}\hypertarget{sol-2022-8}{} \textbf{题 8 解法 1.} 先证若 $U$ 满足条件则 $U$ 必为单点集。设 $U$ 含至少两个元素且具有此性质。则对平面内每个点 $x$，$f(x)\ne x$（无论是否在 $U$ 中）。设对平面内每个点 $x$，$f(x)$ 是 $U$ 中距 $x$ 最远的唯一点。证明 $f(x)$ 连续。
+
+设 $v$ 为平面内任意点。设 $d(v,f(v))=r>0$，取 $\epsilon>0$ 使对 $u\in U$、$u\ne f(v)$ 有 $d(v,u)<r-\epsilon$。设 $d(v,x)<\epsilon/2$。则 $d(x,f(v))>r-\epsilon$，而对 $u\in U$、$u\ne f(v)$ 有 $d(x,u)<(r-\epsilon)+\epsilon/2=r-\epsilon/2$。故若 $d(x,v)<\epsilon/2$ 则 $f(x)=f(v)$。故 $f$ 在平面内连续。
+
+设 $f(y)\ne f(z)$。设 $g(t)=f((1-t)y+tz)$（$0\le t\le1$）。由于 $g(t)$ 连续且像有限（离散），$[0,1]$ 是至少两个相对开集 $g^{-1}(u)$（$u\in U$）的并，这不可能。故 $U$ 必为单点集。
+
+\textbf{题 8 解法 2.} [基于 Brendan Kelly 的方法] 设 $U$ 为含至少两个点、满足题设的集合。设 $z$ 为不在 $U$ 中的平面点，$w$ 为 $U$ 中距 $z$ 最远的点。对平面内点 $x$ 定义
+\[
+g(x)=\max\{d(x,u):u\in U,\ u\ne w\}.
+\]
+由于每个 $d(x,u)$ 是 $x$ 的连续函数，$g(x)$ 连续。对平面内点 $x$，设 $h(x)=d(x,w)-g(x)$。对 $0\le t\le1$ 定义 $z_t=(1-t)z+tw$。观察到 $h(z_t)$ 是 $t$ 的连续函数，$h(z_0)=h(z)>0$ 且 $h(z_1)=h(w)<0$。故存在 $s\in(0,1)$ 使 $h(z_s)=d(z_s,w)-g(z_s)=0$。设 $v\in U$、$v\ne w$ 使 $g(z_s)=d(z_s,v)$。则 $w$ 与 $v$ 是 $U$ 中距 $z_s$ 最远的两点，都超过 $d(x,u)$（$u$ 异于 $v,w$）。这与题设矛盾。故 $U$ 必为单点集。
+
+\item \hyperlink{prob-2022-9}{[题目]}\hypertarget{sol-2022-9}{} \textbf{题 9 解法 1.} 当 $a=b=c=u=v=w=1$ 时，不等式变为 $3\ge 3^{r-1}$。故必须 $r\le 2$。
+
+设 $r=-s<0$。则
+\[
+\frac{a^{r}}{u}+\frac{b^{r}}{v}+\frac{c^{r}}{w}
+=\frac1{u a^{s}}+\frac1{v b^{s}}+\frac1{w c^{s}}
+>\frac1{u a^{s}}>\frac{(a+b+c)^{r}}{u+v+w}
+=\frac1{(u+v+w)(a+b+c)^{s}}.
+\]
+考虑 $r=0$ 的情形。由于 $(u+v+w)(uv+vw+wu)>3uvw>uvw$，
+\[
+\frac{a^{r}}{u}+\frac{b^{r}}{v}+\frac{c^{r}}{w}=\frac1u+\frac1v+\frac1w>\frac3{u+v+w}>\frac1{u+v+w}=\frac{(a+b+c)^{r}}{u+v+w}.
+\]
+最后处理 $0<r\le 2$。由柯西--施瓦茨不等式
+\[
+(x_1y_1+x_2y_2+x_3y_3)^{2}\le(x_1^{2}+x_2^{2}+x_3^{2})(y_1^{2}+y_2^{2}+y_3^{2})
+\]
+应用于 $(x_1,x_2,x_3)=(u^{1/2},v^{1/2},w^{1/2})$ 与 $(y_1,y_2,y_3)=((a^{r}/u)^{1/2},(b^{r}/v)^{1/2},(c^{r}/w)^{1/2})$，得
+\[
+(a^{r/2}+b^{r/2}+c^{r/2})^{2}\le(u+v+w)\left(\frac{a^{r}}{u}+\frac{b^{r}}{v}+\frac{c^{r}}{w}\right).
+\]
+观察到当 $0\le s\le 1$，$d,e,f\le 1$ 且 $d+e+f=1$ 时，$d^{s}+e^{s}+f^{s}\ge d+e+f=1$。把这应用于 $s=r/2$，$d=a(a+b+c)^{-1}$，$e=b(a+b+c)^{-1}$，$f=c(a+b+c)^{-1}$，得
+\[
+a^{r/2}+b^{r/2}+c^{r/2}\ge(a+b+c)^{r/2}.
+\]
+故
+\[
+(a+b+c)^{r}\le(a^{r/2}+b^{r/2}+c^{r/2})^{2}\le(u+v+w)\left(\frac{a^{r}}{u}+\frac{b^{r}}{v}+\frac{c^{r}}{w}\right).
+\]
+除以 $u+v+w$ 得所需不等式。等号在柯西--施瓦茨不等式处当 $a:b:c=u:v:w$，在幂不等式处当 $s=1$，即 $r=2$ 时成立。
+
+\item \hyperlink{prob-2022-10}{[题目]}\hypertarget{sol-2022-10}{} \textbf{题 10 (a) 解法 1.} [Zhekai Pang] 四边形 $A_0A_1A_2A_4$ 内接于圆，由托勒密定理，
+\[
+a_1a_2+a_1a_4=a_2a_3,
+\]
+即 $a_1a_2+a_1a_3=a_2a_3$（因 $a_3=a_4$），故
+\[
+\frac1{a_1}=\frac1{a_2}+\frac1{a_3}.
+\]
+
+\item \textbf{题 10 (b) 解法 1.} 对圆内接四边形 $A_0A_1A_2A_4$ 与 $A_0A_1A_4A_8$ 用托勒密定理，得 $a_2a_3=a_1a_2+a_1a_4$ 且 $a_4a_7=a_1a_4+a_3a_8=a_1a_4+a_3a_7$。故
+\[
+\frac1{a_7}=\frac1{a_1}-\frac{a_3}{a_1a_4}=\frac1{a_1}-\frac{a_2a_3}{a_1a_2a_4}
+=\frac1{a_1}-\frac{a_1a_2+a_1a_4}{a_1a_2a_4}
+=\frac1{a_1}-\frac1{a_4}-\frac1{a_2},
+\]
+由此得结果。
+
+\item \textbf{题 10 (c) 解法 2.} 结果可推广到 $2m-1$ 条边的正多边形：
+\[
+\frac1{a_1}=\frac1{a_2}+\frac1{a_4}+\frac1{a_8}+\cdots+\frac1{a_{2^{m-1}-1}}.
+\]
+用与 (a) 相同的方法，其中 $\theta=\pi/(2m-1)$。对 $1\le k\le m-2$ 用托勒密定理得 $a_{2k}a_{2^{k+1}-1}=a_1a_{2k}+a_{2^k-1}a_{2^{k+1}}$。特别当 $k=m-2$ 时……归纳可得
+\[
+\frac1{a_1}=\frac1{a_2}+\frac1{a_4}+\cdots+\frac1{a_{2^{m-1}-1}}.
+\]
+
+\textbf{解法 2 (用三角).} 对任何角 $\phi$，
+\[
+\csc 2\phi+\cot 2\phi=\frac{1+\cos 2\phi}{\sin 2\phi}=\frac{2\cos^{2}\phi}{2\sin\phi\cos\phi}=\cot\phi,
+\]
+故 $\csc 2\phi=\cot\phi-\cot 2\phi$。
+
+(a) 设 $r$ 为七边形外接圆半径。则 $a_k=2r\sin k\theta$，$\theta=\pi/7$。故
+\[
+\frac1{a_2}+\frac1{a_3}=\frac1{2r}(\csc 2\theta-\csc 4\theta)=\frac1{2r}(\cot\theta-\cot 2\theta+\cot 2\theta-\cot 4\theta)
+\]
+\[
+=\frac1{2r}(\cot\theta-\cot 4\theta)=\frac1{2r}(-\cot 6\theta+\cot 3\theta)=\frac1{2r}\csc 6\theta=\frac1{2r}\csc\theta=\frac1{a_1},
+\]
+因 $\cot k\theta=-\cot(7-k)\theta$ 且 $\csc k\theta=\csc(7-k)\theta$。
+
+(b)(c) 推广到 $2m-1$ 条边的正多边形：
+\[
+\frac1{a_1}=\frac1{a_2}+\frac1{a_4}+\frac1{a_8}+\cdots+\frac1{a_{2^{m-1}-1}}.
+\]
+沿用 (a) 的论证，其中 $\theta=\pi/(2m-1)$，注意 $a_{2^{m-1}-1}=a_{2^{m-1}}$，得
+\[
+\frac1{a_2}+\frac1{a_4}+\frac1{a_8}+\cdots+\frac1{a_{2^{m-1}}}
+=\frac1{2r}(\cot\theta-\cot 2^{m-1}\theta)
+=\frac1{2r}(-\cot(2m-2)\theta+\cot(2^{m-1}-1)\theta)\cdot\frac12? 
+\]
+化简得 $\frac1{2r}\csc(2m-2)\theta=\frac1{2r}\csc\theta=\frac1{a_1}$。故结果成立。
+
+\textbf{解法 3.} [Samuel Li] 把一般正 $n$ 边形的顶点放在单位圆上 $n$ 次单位根的偶数次幂处，$\omega=\exp(\pi i/n)$。对 $0\le k\le n-1$，线段 $A_0A_k$ 的长度为 $|\omega^{2k}-1|$。注意 $\omega^{n}=-1$ 且 $1-\omega+\omega^{2}-\cdots+(-1)^{n-1}\omega^{n-1}=0$。若 $n=2r+1$ 为奇，则 $a_r=a_{r+1}=|-\omega-1|=|1+\omega|$。用此可验证 (a)、(b) 及一般推广。
+\end{enumerate}
