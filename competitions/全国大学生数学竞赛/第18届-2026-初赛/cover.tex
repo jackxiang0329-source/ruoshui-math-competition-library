@@ -1,0 +1,81 @@
+\definecolor{coverdark}{HTML}{0D202E}
+\definecolor{coverdeep}{HTML}{142D3D}
+\definecolor{covergold}{HTML}{E8CA91}
+\definecolor{covermint}{HTML}{A4D2CF}
+\definecolor{coverwhite}{HTML}{F8F5EA}
+\newcommand{\contestcredit}{三千弱水\&GPT}
+\newcommand{\contestaccount}{公众号：三千弱水杂谈}
+
+\newcommand{\contestcover}{%
+  \begin{titlepage}
+  \thispagestyle{empty}
+  \noindent
+  \begin{tikzpicture}[remember picture,overlay]
+    \begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm]
+      \shade[top color=coverdark,bottom color=coverdeep,shading angle=12]
+        (0,0) rectangle (210,297);
+      \draw[covermint,opacity=.24,line width=.45pt] (12,12) rectangle (198,285);
+      \draw[covergold,line width=1pt] (26,45) -- (47,45);
+      \draw[covermint,opacity=.34,line width=.45pt] (47,45) -- (184,45);
+      \node[anchor=west,inner sep=0,text=covermint,font=\sffamily\small]
+        at (26,36) {中国大学生数学竞赛};
+      \node[anchor=east,inner sep=0,text=covermint,font=\sffamily\small]
+        at (184,36) {2026 年 11 月};
+      \node[anchor=west,inner sep=0,text=covergold,
+        font=\bfseries\fontsize{19}{25}\selectfont]
+        at (26,65) {第十八届};
+      \node[anchor=west,inner sep=0,text=coverwhite,
+        font=\bfseries\fontsize{38}{52}\selectfont]
+        at (26,86) {全国大学生数学竞赛};
+      \node[anchor=west,inner sep=0,text=covermint,
+        font=\fontsize{22}{30}\selectfont]
+        at (26,108) {初赛试题与解答};
+      \node[anchor=west,inner sep=0,text=coverwhite!76!coverdeep,
+        font=\small]
+        at (26,125) {数学 A、B 类\quad 非数学 A、B 类\quad 高职高专类};
+
+      \begin{scope}
+        \clip (26,140) rectangle (184,235);
+        \fill[coverdark,opacity=.24] (26,140) rectangle (184,235);
+        \draw[step=7mm,covermint,opacity=.10,line width=.35pt]
+          (25,139) grid (186,236);
+        % Project (x,y,xy) to (107+34x+27y, 187-10x+13y-13xy).
+        \foreach \t in {-1.2,-1.0,...,1.2} {
+          \draw[covermint,opacity=.48,line width=.55pt]
+            ({107-40.8+27*\t},{199+28.6*\t})
+            -- ({107+40.8+27*\t},{175-2.6*\t});
+          \draw[covergold,opacity=.42,line width=.55pt]
+            ({107+34*\t-32.4},{171.4+5.6*\t})
+            -- ({107+34*\t+32.4},{202.6-25.6*\t});
+        }
+        \draw[covermint,line width=1pt,opacity=.82] (66.2,199) -- (147.8,175);
+        \draw[covergold,line width=1pt,opacity=.82] (74.6,171.4) -- (139.4,202.6);
+        \fill[coverwhite] (107,187) circle[radius=1.1pt];
+        \node[anchor=east,inner sep=0,text=covermint,font=\small]
+          at (176,224) {$z=xy$};
+      \end{scope}
+      \draw[covermint,opacity=.35,line width=.45pt] (26,140) rectangle (184,235);
+      \draw[covergold,line width=.9pt] (26,140) -- (35,140) (26,140) -- (26,149);
+      \draw[covergold,line width=.9pt] (184,235) -- (175,235) (184,235) -- (184,226);
+
+      \draw[covermint,opacity=.34,line width=.45pt] (26,251) -- (184,251);
+      \node[anchor=west,inner sep=0,text=coverwhite,font=\bfseries\large]
+        at (26,264) {{\normalfont\small\color{covergold}整理}\quad\contestcredit};
+      \node[anchor=east,inner sep=0,text=covermint,font=\small]
+        at (184,264) {\contestaccount};
+    \end{scope}
+  \end{tikzpicture}%
+  \null
+  \end{titlepage}%
+}
+
+\newcommand{\contestwatermark}{%
+  \AddToHook{shipout/foreground}[contest-watermark]{%
+    \put(.5\paperwidth,-.5\paperheight){%
+      \tikz[overlay]{%
+        \node[rotate=32,inner sep=0,text=accent,text opacity=.12,
+          font=\bfseries\fontsize{36}{44}\selectfont] {\contestaccount};
+      }%
+    }%
+  }%
+}
