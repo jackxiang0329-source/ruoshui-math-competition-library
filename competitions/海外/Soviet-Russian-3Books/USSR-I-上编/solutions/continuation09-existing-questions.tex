@@ -501,3 +501,79 @@ Vandermonde 最高次项证明。
  \boxed{\sqrt{2+\sqrt{2-\sqrt{2+\cdots}}}
  =\frac{1+\sqrt5}{2}}.
 \]
+
+
+\solproblem{102}{立方根连续性的极限}
+因为 \(\sin x=x+O(x^3)\)，
+故 \(1-x+\sin x=1+O(x^3)\to1\)。
+实立方根函数连续，因而
+\[
+ \boxed{\lim_{x\to0}\sqrt[3]{1-x+\sin x}=1}.
+\]
+\qcflag{此题的公式本身与常见微分题型不完全相同，
+只按仓库已存题面求值，不声称重查原书排版。}
+
+\solproblem{112}{交换单位正方形相对顶点的连续双射}
+取
+\[
+ T:[0,1]^2\longrightarrow[0,1]^2,\qquad
+ T(x,y)=(1-x,1-y).
+\]
+这是中心 \((1/2,1/2)\) 的半周旋转，
+连续且 \(T^{-1}=T\)，故为同胚。
+它将 \((0,0)\) 与 \((1,1)\) 互换，
+同时将另一对相对顶点也互换。
+因此满足要求的连续双射确实存在。
+
+\solproblem{178}{具有无穷远控制项的 Frullani 型积分}
+令 \(a,b>0\)，先设 \(a<b\)。
+对 \(0<\varepsilon<R\)，严格换元得
+\[
+ \begin{aligned}
+ \int_\varepsilon^R
+   \frac{f(ax)-f(bx)}x\,\mathrm dx
+ &=\int_{a\varepsilon}^{aR}\frac{f(t)}t\,\mathrm dt
+   -\int_{b\varepsilon}^{bR}\frac{f(t)}t\,\mathrm dt\\
+ &=\int_{a\varepsilon}^{b\varepsilon}
+       \frac{f(t)}t\,\mathrm dt
+   -\int_{aR}^{bR}\frac{f(t)}t\,\mathrm dt.
+ \end{aligned}
+\]
+因 \(f\) 在零附近连续，
+第一项趋于 \(f(0)\ln(b/a)\)。
+由题设
+\(\int_X^\infty f(t)/t\,\mathrm dt\)
+对大 \(X\) 收敛，其无穷远
+任意尾区间的积分一致趋零，
+故第二项也趋零。
+所以
+\[
+ \boxed{\int_0^\infty
+ \frac{f(ax)-f(bx)}x\,\mathrm dx
+ =f(0)\ln\frac ba}.
+\]
+当 \(a>b\) 时交换参数即可。
+
+\solproblem{200}{应用 Poisson 尾概率和 Markov 不等式}
+定义
+\[
+ F(a)=\int_0^a e^{-x}
+       \sum_{k=0}^{100}\frac{x^k}{k!}\,\mathrm dx.
+\]
+其导数连续且严格为正。
+因为对任意 \(x>0\)，有限指数级数
+严格小于 \(e^x\)，故 \(F(50)<50\)。
+另一方面，若 \(X_x\sim\mathrm{Poisson}(x)\)，
+则内层被积函数为
+\(\mathbb P(X_x\le100)\)。
+Markov 不等式给
+\(\mathbb P(X_x\ge101)\le x/101\)，
+故
+\[
+ F(100)\ge\int_0^{100}
+ \left(1-\frac x{101}\right)\,\mathrm dx
+ =100-\frac{10000}{202}>50.
+\]
+由连续性与严格单调性，
+方程 \(F(a)=50\) 在
+\(\boxed{(50,100)}\) 中恰有一个解。
