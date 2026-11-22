@@ -1,0 +1,182 @@
+% 第15轮：原印刷第6、7号跨章节复用，按PDF页码唯一化后补缺解。
+\chapter{第15轮：第6、7号跨页同题号的分析题精确证明}
+
+\solproblem{6-p17}{Wronskian为零及两函数之和无零点推出全球固定比例}
+设 \(f,g:(a,b)\to\mathbb R\)
+可微、各自非常数，且对所有
+\(x\in(a,b)\) 有
+\[
+ f(x)+g(x)\ne0,\qquad
+ f(x)g'(x)-f'(x)g(x)=0.
+\]
+令
+\(h=f+g\)，由题设 \(h(x)\ne0\)。
+于是商 \(f/h\) 在整个连通区间
+\((a,b)\) 上可微，并且
+\[
+ \begin{aligned}
+ \left(\frac fh\right)'
+ &=\frac{f'(f+g)-f(f'+g')}{(f+g)^2}\\
+ &=\frac{f'g-fg'}{(f+g)^2}=0.
+ \end{aligned}
+\]
+由导数为零的函数在区间上恒定，
+存在实常数 \(c\) 使
+\[
+ f(x)=c\,h(x),\qquad
+ g(x)=(1-c)\,h(x)
+ \quad\text{对所有 }x\in(a,b).
+\]
+由于 \(f,g\) 分别非常数，
+必有 \(c\ne0\) 且 \(c\ne1\)，
+否则其中一个恒为零函数。
+因此 \(g(x)\ne0\)，且
+\[
+ \boxed{\frac{f(x)}{g(x)}
+ =\frac{c}{1-c}\quad(x\in(a,b))}
+\]
+是全区间同一常数。
+此证明不需要预先假设 \(g\ne0\)，
+也不在可能零点处非法求导 \(f/g\)。
+
+\solproblem{7-p17}{指数积分因子与端点次序给出严格函数上界}
+设
+\(f\in C[a,b]\cap C^1(a,b)\)，
+\(f(a)\le f(b)\)，并存在常数
+\(\varepsilon>0\) 使
+\[
+ f(x)+f'(x)<\varepsilon
+ \quad\text{对一切 }x\in(a,b).
+\]
+构造辅助函数
+\[
+ H(x)=e^x(f(x)-\varepsilon).
+\]
+它在闭区间连续、开区间可微，
+且
+\[
+ H'(x)=e^x(f(x)+f'(x)-\varepsilon)<0
+\]
+对全部内点成立，
+所以 \(H\) 在 \([a,b]\) 上严格递减。
+如果某内点 \(x_0\in(a,b)\)
+有 \(f(x_0)\ge\varepsilon\)，
+则 \(H(x_0)\ge0\)。
+严格递减性给出
+\(H(a)>H(x_0)\ge0\)，
+所以 \(f(a)>\varepsilon\)；
+同时 \(H(b)<H(x_0)\)，但
+只凭此式尚不能推出 \(H(b)<0\)。
+
+为获得矛盾，改从端点不等式入手。
+因为 \(H(a)>0\)，
+\[
+ f(a)>\varepsilon.
+\]
+题设 \(f(b)\ge f(a)>\varepsilon\)，
+故 \(H(b)=e^b(f(b)-\varepsilon)\)
+也严格为正。
+然而
+\[
+ \frac{H(b)}{H(a)}
+ =e^{b-a}\frac{f(b)-\varepsilon}
+ {f(a)-\varepsilon}
+ \ge e^{b-a}>1,
+\]
+这与 \(H(b)<H(a)\) 矛盾。
+故原假设不可能，
+最终
+\[
+ \boxed{f(x)<\varepsilon
+ \quad\text{对所有 }x\in(a,b)}.
+\]
+注意仅用「\(H\) 下降」并不能直接判定
+\(f(b)<\varepsilon\)；关键还要
+正确使用端点条件 \(f(a)\le f(b)\)。
+
+\solproblem{7-p28}{无理指数曲线上的无限阶平坦性迫使全部Taylor系数消失}
+设
+\(f\in C^\infty(\mathbb R^2)\)，
+\(\alpha>0\) 为无理数，且
+\[
+ f(x,x^\alpha)=o(x^n)
+ \quad(x\to0^+)
+ \qquad\text{对每个正整数 }n.
+\]
+假设 \(f\) 在原点存在
+某个非零的 Taylor 系数，
+写成
+\[
+ a_{ij}=\frac{\partial_x^i
+ \partial_y^jf(0,0)}{i!\,j!}.
+\]
+把每个非零系数的
+\emph{无理加权次数}定义为
+\(\lambda_{ij}=i+\alpha j\)。
+因为 \(\alpha>0\)，
+对于任意 \(M\) 仅有有限对
+\((i,j)\in\mathbb N_0^2\)
+满足 \(i+\alpha j\le M\)；
+所以所有非零系数的
+加权次数集合有\emph{最小值}
+\(\lambda=i_0+\alpha j_0\)。
+又由于 \(\alpha\) 无理，
+不同整数组合不会具有相同加权次数：
+\[
+ i+\alpha j=i_0+\alpha j_0
+ \Longrightarrow(i,j)=(i_0,j_0).
+\]
+任取足够大的整数 \(N\)，使
+\(N\ge i_0+j_0\) 且
+\[
+ (N+1)\min\{1,\alpha\}>\lambda.
+\]
+在原点按总次数 \(N\)
+使用二元 Taylor 公式，
+\[
+ f(x,y)=\sum_{i+j\le N}a_{ij}x^iy^j
+ +o\bigl((|x|+|y|)^N\bigr).
+\]
+为确保余项严格小于 \(x^\lambda\)，
+我们可以进一步选择 \(N\) 满足
+\(N\min\{1,\alpha\}>\lambda\)。
+沿 \(y=x^\alpha\) 代入时，
+余项是 \(o(x^\lambda)\)，
+而多项式中非零项唯一的最小加权次数
+正是 \((i_0,j_0)\) 对应的 \(\lambda\)。
+因此
+\[
+ f(x,x^\alpha)
+ =a_{i_0j_0}x^\lambda+o(x^\lambda),
+ \qquad a_{i_0j_0}\ne0.
+\]
+取正整数 \(n>\lambda\)，
+此式显然不可能满足 \(o(x^n)\)，
+与题设矛盾。
+故
+\[
+ \boxed{\partial_x^i\partial_y^j
+ f(0,0)=0\quad\text{对所有 }i,j\ge0}.
+\]
+
+再次使用任意阶 Taylor 的 Peano 余项，
+对每个正整数 \(n\) 都有
+\[
+ f(x,y)=o\bigl((x^2+y^2)^{n/2}\bigr)
+ \quad((x,y)\to(0,0)).
+\]
+因有限维范数等价，
+\((x^2+y^2)^{n/2}\)
+和 \(|x|^n+|y|^n\)
+彼此只差与 \((x,y)\) 无关的
+正比例常数上下界。
+所以结论为
+\[
+ \boxed{f(x,y)=o(|x|^n+|y|^n)
+ \quad((x,y)\to(0,0)),\quad n=1,2,\ldots}.
+\]
+本证明的关键是
+\emph{无理数使所有二元单项式的
+加权次数互不相同}，
+并严格控制 Taylor 余项，
+不能仅凭某一阶近似作推断。
