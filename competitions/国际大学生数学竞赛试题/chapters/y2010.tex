@@ -1,0 +1,382 @@
+% ===================== 2010 年 =====================
+% 保加利亚布拉戈耶夫格拉德（Blagoevgrad, Bulgaria）
+
+\section{第一天}
+
+\subsection*{Problem 1}
+设 $0<a<b$。证明
+\[
+\int_{a}^{b}(x^{2}+1)e^{-x^{2}}\,dx\ge e^{-a^{2}}-e^{-b^{2}}.
+\]
+
+\textbf{解答 1.} 设 $f(x)=\int_{0}^{x}(t^{2}+1)e^{-t^{2}}\,dt$，设 $g(x)=-e^{-x^{2}}$；两个函数都递增。由 Cauchy 中值定理，存在实数 $x\in(a,b)$ 使
+\[
+\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(x)}{g'(x)}=\frac{(x^{2}+1)e^{-x^{2}}}{2xe^{-x^{2}}}=\frac{1}{2}\Bigl(x+\frac{1}{x}\Bigr)\ge\sqrt{x\cdot\frac{1}{x}}=1.
+\]
+则
+\[
+\int_{a}^{b}(x^{2}+1)e^{-x^{2}}\,dx=f(b)-f(a)\ge g(b)-g(a)=e^{-a^{2}}-e^{-b^{2}}.
+\]
+
+\textbf{解答 2.}
+\[
+\int_{a}^{b}(x^{2}+1)e^{-x^{2}}\,dx\ge\int_{a}^{b}2xe^{-x^{2}}\,dx=\bigl[-e^{-x^{2}}\bigr]_{a}^{b}=e^{-a^{2}}-e^{-b^{2}}.
+\]
+
+\vspace{6pt}
+\subsection*{Problem 2}
+求级数
+\[
+\sum_{k=0}^{\infty}\frac{1}{(4k+1)(4k+2)(4k+3)(4k+4)}
+=\frac{1}{1\cdot 2\cdot 3\cdot 4}+\frac{1}{5\cdot 6\cdot 7\cdot 8}+\cdots
+\]
+的和。
+
+\textbf{解答 1.} 设
+\[
+F(x)=\sum_{k=0}^{\infty}\frac{x^{4k+4}}{(4k+1)(4k+2)(4k+3)(4k+4)}.
+\]
+这个幂级数对 $|x|\le 1$ 收敛，我们的目标是计算 $F(1)$。
+
+微分 $4$ 次得
+\[
+F^{(IV)}(x)=\sum_{k=0}^{\infty}x^{4k}=\frac{1}{1-x^{4}}.
+\]
+由于 $F(0)=F'(0)=F''(0)=F'''(0)=0$，且由 Abel 连续性定理 $F$ 在 $1-0$ 处连续，积分 $4$ 次得
+\[
+F'''(y)=F'''(0)+\int_{0}^{y}F^{(IV)}(x)\,dx=\int_{0}^{y}\frac{dx}{1-x^{4}}=\frac{1}{2}\arctan y+\frac{1}{4}\log(1+y)-\frac{1}{4}\log(1-y),
+\]
+\[
+\begin{aligned}
+F''(z)&=F''(0)+\int_{0}^{z}F'''(y)\,dy=\int_{0}^{z}\Bigl(\frac{1}{2}\arctan y+\frac{1}{4}\log(1+y)-\frac{1}{4}\log(1-y)\Bigr)dy\\
+&=\frac{1}{2}\Bigl(z\arctan z-\int_{0}^{z}\frac{y}{1+y^{2}}\,dy\Bigr)+\frac{1}{4}\Bigl((1+z)\log(1+z)-\int_{0}^{z}dy\Bigr)+\frac{1}{4}\Bigl((1-z)\log(1-z)+\int_{0}^{z}dy\Bigr)\\
+&=\frac{1}{2}z\arctan z-\frac{1}{4}\log(1+z^{2})+\frac{1}{4}(1+z)\log(1+z)+\frac{1}{4}(1-z)\log(1-z),
+\end{aligned}
+\]
+
+\vspace{4pt}
+\[
+\begin{aligned}
+F'(t)&=\int_{0}^{t}\Bigl(\frac{1}{2}z\arctan z-\frac{1}{4}\log(1+z^{2})+\frac{1}{4}(1+z)\log(1+z)+\frac{1}{4}(1-z)\log(1-z)\Bigr)dz\\
+&=\frac{1}{4}\bigl((1+t^{2})\arctan t-t\bigr)-\frac{1}{4}\bigl(t\log(1+t^{2})-2t+2\arctan t\bigr)\\
+&\quad+\frac{1}{8}\Bigl((1+t)^{2}\log(1+t)-\frac{t-1}{2}t^{2}\Bigr)-\frac{1}{8}\Bigl((1-t)^{2}\log(1-t)+\frac{t-1}{2}t^{2}\Bigr)\\
+&=\frac{1}{4}(-1+t^{2})\arctan t-\frac{1}{4}t\log(1+t^{2})+\frac{1}{8}(1+t)^{2}\log(1+t)-\frac{1}{8}(1-t)^{2}\log(1-t),
+\end{aligned}
+\]
+\[
+\begin{aligned}
+F(1)&=\int_{0}^{1}\Bigl(\frac{1}{4}(-1+t^{2})\arctan t-\frac{1}{4}t\log(1+t^{2})+\frac{1}{8}(1+t)^{2}\log(1+t)-\frac{1}{8}(1-t)^{2}\log(1-t)\Bigr)dt\\
+&=\Bigl[\frac{-3t+t^{3}}{12}\arctan t+\frac{1-3t^{2}}{24}\log(1+t^{2})+\frac{(1+t)^{3}}{24}\log(1+t)+\frac{(1-t)^{3}}{24}\log(1-t)\Bigr]_{0}^{1}\\
+&=\frac{\ln 2}{4}-\frac{\pi}{24}.
+\end{aligned}
+\]
+\emph{注记.} 如果改变积分次序，计算可更短：
+\[
+\begin{aligned}
+F(1)&=\int_{t=0}^{1}\int_{z=0}^{t}\int_{y=0}^{z}\int_{x=0}^{y}\frac{1}{1-x^{4}}\,dx\,dy\,dz\,dt
+=\int_{x=0}^{1}\frac{1}{1-x^{4}}\Bigl(\frac{1}{6}\int_{y=x}^{1}\int_{z=x}^{1}\int_{t=x}^{1}dt\,dz\,dy\Bigr)dx\\
+&=\int_{0}^{1}\frac{1}{1-x^{4}}\cdot\frac{(1-x)^{3}}{6}\,dx=\Bigl[-\frac{1}{6}\arctan x-\frac{1}{12}\log(1+x^{2})+\frac{1}{3}\log(1+x)\Bigr]_{0}^{1}=\frac{\ln 2}{4}-\frac{\pi}{24}.
+\end{aligned}
+\]
+
+\vspace{4pt}
+\textbf{解答 2.} 设
+\[
+A_{m}=\sum_{k=0}^{m}\frac{1}{(4k+1)(4k+2)(4k+3)(4k+4)}
+=\sum_{k=0}^{m}\Bigl(\frac{1}{6}\cdot\frac{1}{4k+1}-\frac{1}{2}\cdot\frac{1}{4k+2}+\frac{1}{2}\cdot\frac{1}{4k+3}-\frac{1}{6}\cdot\frac{1}{4k+4}\Bigr),
+\]
+\[
+B_{m}=\sum_{k=0}^{m}\Bigl(\frac{1}{4k+1}-\frac{1}{4k+3}\Bigr),
+\]
+\[
+C_{m}=\sum_{k=0}^{m}\Bigl(\frac{1}{4k+1}-\frac{1}{4k+2}+\frac{1}{4k+3}-\frac{1}{4k+4}\Bigr)
+\]
+以及
+\[
+D_{m}=\sum_{k=0}^{m}\Bigl(\frac{1}{4k+2}-\frac{1}{4k+4}\Bigr).
+\]
+容易验证
+\[
+A_{m}=\frac{1}{3}C_{m}-\frac{1}{6}B_{m}-\frac{1}{6}D_{m}.
+\]
+因此，
+\[
+\lim A_{m}=\frac{2\ln 2-\frac{\pi}{4}-\frac{1}{2}\ln 2}{6}=\frac{1}{4}\ln 2-\frac{\pi}{24}.
+\]
+
+\vspace{6pt}
+\subsection*{Problem 3}
+归纳定义序列 $x_{1},x_{2},\dots$ 为 $x_{1}=\sqrt{5}$，且对每个 $n\ge 1$ 有 $x_{n+1}=x_{n}^{2}-2$。计算
+\[
+\lim_{n\to\infty}\frac{x_{1}\cdot x_{2}\cdot x_{3}\cdots x_{n}}{x_{n+1}}.
+\]
+
+\textbf{解答.} 设 $y_{n}=x_{n}^{2}$。则 $y_{n+1}=(y_{n}-2)^{2}$，且 $y_{n+1}-4=y_{n}(y_{n}-4)$。由于 $y_{2}=9>5$，有 $y_{3}=(y_{2}-2)^{2}>5$，归纳得对所有 $n\ge 2$ 有 $y_{n}>5$。故对所有 $n\ge 2$ 有 $y_{n+1}-y_{n}=y_{n}^{2}-5y_{n}+4>4$，所以 $y_{n}\to\infty$。
+
+由 $y_{n+1}-4=y_{n}(y_{n}-4)$，
+\[
+\Bigl(\frac{x_{1}\cdot x_{2}\cdot x_{3}\cdots x_{n}}{x_{n+1}}\Bigr)^{2}
+=\frac{y_{1}\cdot y_{2}\cdot y_{3}\cdots y_{n}}{y_{n+1}}
+=\frac{y_{n+1}-4}{y_{n+1}}\cdot\frac{y_{1}\cdot y_{2}\cdot y_{3}\cdots y_{n}}{y_{n+1}-4}
+=\frac{y_{n+1}-4}{y_{n+1}}\cdot\frac{y_{1}\cdot y_{2}\cdot y_{3}\cdots y_{n-1}}{y_{n}-4}
+=\cdots
+=\frac{y_{n+1}-4}{y_{n+1}}\cdot\frac{1}{y_{1}-4}
+=\frac{y_{n+1}-4}{y_{n+1}}\to 1.
+\]
+因此，
+\[
+\lim_{n\to\infty}\frac{x_{1}\cdot x_{2}\cdot x_{3}\cdots x_{n}}{x_{n+1}}=1.
+\]
+
+\vspace{6pt}
+\subsection*{Problem 4}
+设 $a,b$ 是两个整数，假设 $n$ 是正整数，使集合
+\[
+\Z\setminus\{ax^{n}+by^{n}:x,y\in\Z\}
+\]
+是有限的。证明 $n=1$。
+
+\textbf{解答.} 假设 $n>1$。注意 $n$ 可以换成 $n$ 的任意素因子 $p$。此外，$a$ 和 $b$ 应互素，否则不能被 $\gcd(a,b)$ 整除的数不能表示成 $ax^{n}+by^{n}$。
+
+若 $p=2$，则形如 $ax^{2}+by^{2}$ 的数不取模 $8$ 的全部可能余数。例如，若 $b$ 为偶数，则 $ax^{2}$ 模 $8$ 至多取三种不同余数，$by^{2}$ 至多取两种，故 $ax^{2}+by^{2}$ 至多取 $3\times 2=6$ 种不同余数。若 $a,b$ 都为奇数，则 $ax^{2}+by^{2}\equiv x^{2}\pm y^{2}\pmod{4}$；表达式 $x^{2}+y^{2}$ 不取模 $4$ 的余数 $3$，$x^{2}-y^{2}$ 不取模 $4$ 的余数 $2$。
+
+考虑 $p\ge 3$ 的情形。$p$ 次幂模 $p^{2}$ 恰取 $p$ 种不同余数。确实，$(x+kp)^{p}$ 与 $x^{p}$ 模 $p^{2}$ 同余，且所有数 $0^{p},1^{p},\dots,(p-1)^{p}$ 即使模 $p$ 也互不相同。所以 $ax^{p}+by^{p}$ 模 $p^{2}$ 至多取 $p^{2}$ 种不同余数。若它模 $p^{2}$ 取的余数严格少于 $p^{2}$ 种，则有无穷多个不能表示的数。若它恰好取 $p^{2}$ 种余数，则 $ax^{p}+by^{p}$ 被 $p^{2}$ 整除仅当 $x,y$ 都被 $p$ 整除。故若 $ax^{p}+by^{p}$ 被 $p^{2}$ 整除，它也被 $p^{p}$ 整除。再次有无穷多个不能表示的数，例如与 $p^{2}$ 模 $p^{3}$ 同余的数都不能表示。
+
+\vspace{6pt}
+\subsection*{Problem 5}
+假设 $a,b,c$ 是区间 $[-1,1]$ 中的实数，满足
+\[
+1+2abc\ge a^{2}+b^{2}+c^{2}.
+\]
+证明对所有正整数 $n$ 有
+\[
+1+2(abc)^{n}\ge a^{2n}+b^{2n}+c^{2n}.
+\]
+
+\textbf{解答 1.} 考虑对称矩阵
+\[
+A=\begin{pmatrix}
+1&a&b\\
+a&1&c\\
+b&c&1
+\end{pmatrix}.
+\]
+由约束有 $\det A\ge 0$ 且 $\det\begin{pmatrix}1&a\\a&1\end{pmatrix}$，$\det\begin{pmatrix}1&b\\b&1\end{pmatrix}$，$\det\begin{pmatrix}1&c\\c&1\end{pmatrix}\ge 0$。故 $A$ 半正定，$A=B^{2}$ 对某个对称实矩阵 $B$ 成立。
+
+设 $B$ 的行是 $x,y,z$。则 $|x|=|y|=|z|=1$，$a=x\cdot y$，$b=y\cdot z$，$c=z\cdot x$，其中 $|x|$ 和 $x\cdot y$ 表示欧氏范数与标量积。记 $X=\otimes^{n}x$，$Y=\otimes^{n}y$，$Z=\otimes^{n}z$ 为 $n$ 次张量幂，它们属于 $\R^{3^{n}}$。则 $|X|=|Y|=|Z|=1$，$X\cdot Y=a^{n}$，$Y\cdot Z=b^{n}$，$Z\cdot X=c^{n}$。故矩阵
+\[
+\begin{pmatrix}
+1&a^{n}&b^{n}\\
+a^{n}&1&c^{n}\\
+b^{n}&c^{n}&1
+\end{pmatrix},
+\]
+作为 $\R^{3^{n}}$ 中三个向量的 Gram 矩阵，是半正定的，它的行列式 $1+2(abc)^{n}-a^{2n}-b^{2n}-c^{2n}$ 非负。
+
+\vspace{4pt}
+\textbf{解答 2.} 约束可写成
+\begin{equation}\tag{1}
+(a-bc)^{2}\le(1-b^{2})(1-c^{2}).
+\end{equation}
+由 Cauchy--Schwarz 不等式，
+\[
+\bigl(a^{n-1}+a^{n-2}bc+\cdots+b^{n-1}c^{n-1}\bigr)^{2}\le\bigl(|a|^{n-1}+|a|^{n-2}|bc|+\cdots+|bc|^{n-1}\bigr)^{2}
+\le\bigl(1+|bc|+\cdots+|bc|^{n-1}\bigr)^{2}\le\bigl(1+|b|^{2}+\cdots+|b|^{2(n-1)}\bigr)\bigl(1+|c|^{2}+\cdots+|c|^{2(n-1)}\bigr).
+\]
+乘以 (1) 得
+\[
+(a-bc)^{2}\bigl(a^{n-1}+a^{n-2}bc+\cdots+b^{n-1}c^{n-1}\bigr)^{2}\le\bigl((1-b^{2})\bigl(1+|b|^{2}+\cdots+|b|^{2(n-1)}\bigr)\bigr)\bigl((1-c^{2})\bigl(1+|c|^{2}+\cdots+|c|^{2(n-1)}\bigr)\bigr),
+\]
+\[
+(a^{n}-b^{n}c^{n})^{2}\le(1-b^{n})(1-c^{n}),
+\]
+\[
+1+2(abc)^{n}\ge a^{2n}+b^{2n}+c^{2n}.
+\]
+
+\vspace{6pt}
+
+\section{第二天}
+\subsection*{Problem 1}
+(a) 实数序列 $x_{1},x_{2},\dots$ 满足对所有 $n\ge 1$ 有 $x_{n+1}=x_{n}\cos x_{n}$。这个序列是否对所有初始值 $x_{1}$ 都收敛？
+(b) 实数序列 $y_{1},y_{2},\dots$ 满足对所有 $n\ge 1$ 有 $y_{n+1}=y_{n}\sin y_{n}$。这个序列是否对所有初始值 $y_{1}$ 都收敛？
+
+\textbf{解答 1.} (a) 否。例如取 $x_{1}=\pi$，有 $x_{n}=(-1)^{n-1}\pi$，序列发散。
+
+(b) 是。注意 $|y_{n}|$ 不减，故收敛到某个数 $a\ge 0$。
+
+若 $a=0$，则 $\lim y_{n}=0$，证毕。若 $a>0$，则 $a=\lim|y_{n+1}|=\lim|y_{n}\sin y_{n}|=a\cdot|\sin a|$，故 $\sin a=\pm 1$，$a=(k+\frac{1}{2})\pi$ 对某个非负整数 $k$ 成立。
+
+由于序列 $|y_{n}|$ 不减，存在下标 $n_{0}$，使对所有 $n>n_{0}$ 有 $(k+\frac{1}{2})\pi\le|y_{n}|<(k+1)\pi$。则所有数 $y_{n_{0}+1},y_{n_{0}+2},\dots$ 落在区间 $(k+\frac{1}{2})\pi,(k+1)\pi$ 和 $(-(k+1)\pi,-(k+\frac{1}{2})\pi)$ 的并集内。
+
+取决于 $k$ 的奇偶，在区间 $(k+\frac{1}{2})\pi,(k+1)\pi$ 和 $(-(k+1)\pi,-(k+\frac{1}{2})\pi)$ 中，正弦函数在一个区间上取正值；记此区间为 $I_{+}$。在另一个区间上正弦函数取负值；记此区间为 $I_{-}$。若对某 $n>n_{0}$ 有 $y_{n}\in I_{-}$，则 $y_{n}$ 和 $y_{n+1}=y_{n}\sin y_{n}$ 异号，故 $y_{n+1}\in I_{+}$。另一方面，若对某 $n>n_{0}$ 有 $y_{n}\in I_{+}$，则 $y_{n}$ 和 $y_{n+1}$ 同号，故 $y_{n+1}\in I_{+}$。两种情形都有 $y_{n+1}\in I_{+}$。
+
+我们得到数 $y_{n_{0}+2},y_{n_{0}+3},\dots$ 都落在 $I_{+}$ 中，故它们同号。由于 $|y_{n}|$ 收敛，这蕴含序列 $(y_{n})$ 也收敛。
+
+\vspace{6pt}
+\subsection*{Problem 2}
+设 $a_{0},a_{1},\dots,a_{n}$ 是正实数，满足对所有 $k=0,1,\dots,n-1$ 有 $a_{k+1}-a_{k}\ge 1$。证明
+\[
+\Bigl(1+\frac{1}{a_{0}}\Bigr)\Bigl(1+\frac{1}{a_{1}-a_{0}}\Bigr)\cdots\Bigl(1+\frac{1}{a_{n}-a_{0}}\Bigr)
+\le\Bigl(1+\frac{1}{a_{0}}\Bigr)\Bigl(1+\frac{1}{a_{1}}\Bigr)\cdots\Bigl(1+\frac{1}{a_{n}}\Bigr).
+\]
+
+\textbf{解答.} 对 $n$ 归纳。把空乘积视为 $1$，$n=0$ 时等号成立。
+
+现在假设命题对某个 $n$ 成立，证明它对 $n+1$ 成立。对 $n+1$，命题可写成下面两个不等式之和：
+\[
+\Bigl(1+\frac{1}{a_{0}}\Bigr)\Bigl(1+\frac{1}{a_{1}-a_{0}}\Bigr)\cdots\Bigl(1+\frac{1}{a_{n}-a_{0}}\Bigr)\le\Bigl(1+\frac{1}{a_{0}}\Bigr)\cdots\Bigl(1+\frac{1}{a_{n}}\Bigr)
+\]
+（即归纳假设）以及
+\begin{equation}\tag{1}
+\frac{1}{a_{0}}\Bigl(1+\frac{1}{a_{1}-a_{0}}\Bigr)\cdots\Bigl(1+\frac{1}{a_{n}-a_{0}}\Bigr)\cdot\frac{1}{a_{n+1}-a_{0}}\le\Bigl(1+\frac{1}{a_{0}}\Bigr)\cdots\Bigl(1+\frac{1}{a_{n}}\Bigr)\cdot\frac{1}{a_{n+1}}.
+\end{equation}
+因此，为完成解答，只需证明 (1)。
+
+\vspace{4pt}
+为证明 (1)，再做一次归纳。对 $n=0$，要验证
+\[
+\frac{1}{a_{0}}\cdot\frac{1}{a_{1}-a_{0}}\le\Bigl(1+\frac{1}{a_{0}}\Bigr)\frac{1}{a_{1}}.
+\]
+乘以 $a_{0}a_{1}(a_{1}-a_{0})$，这等价于
+\[
+a_{1}\le(a_{0}+1)(a_{1}-a_{0})
+\]
+\[
+a_{0}\le a_{0}a_{1}-a_{0}^{2}
+\]
+\[
+1\le a_{1}-a_{0}.
+\]
+对归纳步骤，只需
+\[
+\Bigl(1+\frac{1}{a_{n+1}-a_{0}}\Bigr)\cdot\frac{a_{n+1}-a_{0}}{a_{n+2}-a_{0}}\le\Bigl(1+\frac{1}{a_{n+1}}\Bigr)\cdot\frac{a_{n+1}}{a_{n+2}}.
+\]
+乘以 $(a_{n+2}-a_{0})a_{n+2}$，
+\[
+(a_{n+1}-a_{0}+1)a_{n+2}\le(a_{n+1}+1)(a_{n+2}-a_{0})
+\]
+\[
+a_{0}\le a_{0}a_{n+2}-a_{0}a_{n+1}
+\]
+\[
+1\le a_{n+2}-a_{n+1}.
+\]
+
+\emph{注记 1.} 从解答容易看出，等号当且仅当对所有 $k$ 有 $a_{k+1}-a_{k}=1$ 时成立。
+
+\emph{注记 2.} 命题是恒等式
+\[
+1+\sum_{i=0}^{n}\Bigl(\frac{1}{x_{i}}\prod_{j\ne i}\Bigl(1+\frac{1}{x_{j}-x_{i}}\Bigr)\Bigr)=\prod_{i=0}^{n}\Bigl(1+\frac{1}{x_{i}}\Bigr)
+\]
+的直接推论。
+
+\vspace{6pt}
+\subsection*{Problem 3}
+记 $S_{n}$ 为序列 $(1,2,\dots,n)$ 的置换群。假设 $G$ 是 $S_{n}$ 的子群，使得对每个 $\pi\in G\setminus\{e\}$，存在唯一 $k\in\{1,2,\dots,n\}$ 使 $\pi(k)=k$。（这里 $e$ 是群 $S_{n}$ 的单位元。）证明这个 $k$ 对所有 $\pi\in G\setminus\{e\}$ 都相同。
+
+\textbf{解答.} 考虑 $G$ 在集合 $X=\{1,\dots,n\}$ 上的作用。设
+\[
+G_{x}=\{g\in G:g(x)=x\}
+\]
+和
+\[
+Gx=\{g(x):g\in G\}
+\]
+分别是 $x\in X$ 在这个作用下的稳定子和轨道。问题的条件表明
+\begin{equation}\tag{1}
+G=\bigcup_{x\in X}G_{x}
+\end{equation}
+且
+\begin{equation}\tag{2}
+G_{x}\cap G_{y}=\{e\}\qquad\text{对所有 }x\ne y.
+\end{equation}
+我们需要证明对某 $x\in X$ 有 $G_{x}=G$。
+
+设 $Gx_{1},\dots,Gx_{k}$ 是这个作用的互异轨道。则 (1) 可写成
+\begin{equation}\tag{3}
+G=\bigcup_{i=1}^{k}\bigcup_{y\in Gx_{i}}G_{y}.
+\end{equation}
+众所周知
+\begin{equation}\tag{4}
+|Gx|=\frac{|G|}{|G_{x}|}.
+\end{equation}
+还注意若 $y\in Gx$，则 $G_{y}=G_{x}$，从而 $|G_{y}|=|G_{x}|$。因此，
+\begin{equation}\tag{5}
+|Gx|=\frac{|G|}{|G_{x}|}=\frac{|G|}{|G_{y}|}=|Gy|\qquad\text{对所有 }y\in Gx.
+\end{equation}
+结合 (3)、(2)、(4)、(5)，得
+\[
+|G|-1=|G\setminus\{e\}|=\Bigl\lvert\bigcup_{i=1}^{k}\bigcup_{y\in Gx_{i}}G_{y}\setminus\{e\}\Bigr\rvert=\sum_{i=1}^{k}\frac{|G|}{|Gx_{i}|}(|G_{x_{i}}|-1),
+\]
+故
+\begin{equation}\tag{6}
+1-\frac{1}{|G|}=\sum_{i=1}^{k}\Bigl(1-\frac{1}{|G_{x_{i}}|}\Bigr).
+\end{equation}
+
+\vspace{4pt}
+若对某个 $i,j\in\{1,\dots,k\}$ 有 $|G_{x_{i}}|,|G_{x_{j}}|\ge 2$，则
+\[
+\sum_{i=1}^{k}\Bigl(1-\frac{1}{|G_{x_{i}}|}\Bigr)\ge\Bigl(1-\frac{1}{2}\Bigr)+\Bigl(1-\frac{1}{2}\Bigr)=1>1-\frac{1}{|G|}
+\]
+与 (6) 矛盾，故可假设
+\[
+|G_{x_{1}}|=\cdots=|G_{x_{k-1}}|=1.
+\]
+则由 (6) 得 $|G_{x_{k}}|=|G|$，故 $G_{x_{k}}=G$。
+
+\vspace{6pt}
+\subsection*{Problem 4}
+设 $A$ 是二元域上的对称 $m\times m$ 矩阵，其所有对角项都是零。证明对每个正整数 $n$，矩阵 $A^{n}$ 的每一列都有一个零项。
+
+\textbf{解答.} 记 $e_{k}$（$1\le k\le m$）为 $\F_{2}$ 上的 $m$ 维向量，其第 $k$ 项为 $1$、其余元素为 $0$。此外，设 $u$ 是所有项都为 $1$ 的向量。$A^{n}$ 的第 $k$ 列是 $A^{n}e_{k}$。所以命题可写成对所有 $1\le k\le m$ 和所有 $n\ge 1$ 有 $A^{n}e_{k}\ne u$。
+
+对每对向量 $x=(x_{1},\dots,x_{m})$ 和 $y=(y_{1},\dots,y_{m})$，定义双线性型 $(x,y)=x^{T}y=x_{1}y_{1}+\cdots+x_{m}y_{m}$。乘积 $(x,y)$ 具有标量积的所有基本性质（除了 $(x,x)=0$ 蕴含 $x=0$ 的性质）。此外，对每个向量 $x\in\F_{2}^{m}$ 有 $(x,x)=(x,u)$。
+
+还容易验证对每个向量 $w$ 有 $(w,Aw)=w^{T}Aw=0$，因为 $A$ 对称且其对角元素为 $0$。
+
+\textbf{引理.} 假设 $v\in\F_{2}^{m}$ 是满足对某 $n\ge 1$ 有 $A^{n}v=u$ 的向量。则 $(v,v)=0$。
+
+\textbf{证明.} 对 $n$ 归纳。对 $n$ 为奇数的值，我们直接证明引理。设 $n=2k+1$，$w=A^{k}v$。则
+\[
+(v,v)=(v,u)=(v,A^{n}v)=v^{T}A^{n}v=v^{T}A^{2k+1}v=(A^{k}v,A^{k+1}v)=(w,Aw)=0.
+\]
+现在假设 $n$ 为偶数，$n=2k$，且引理对所有更小的 $n$ 成立。设 $w=A^{k}v$；则 $A^{k}w=A^{n}v=u$，故由归纳假设有 $(w,w)=0$。故
+\[
+(v,v)=(v,u)=v^{T}A^{n}v=v^{T}A^{2k}v=(A^{k}v)^{T}(A^{k}v)=(A^{k}v,A^{k}v)=(w,w)=0.
+\]
+引理得证。
+
+\vspace{4pt}
+现在假设对某个 $1\le k\le m$ 和正整数 $n$ 有 $A^{n}e_{k}=u$。由引理，应该有 $(e_{k},e_{k})=0$。但这是不可能的，因为 $(e_{k},e_{k})=1\ne 0$。
+
+\vspace{6pt}
+\subsection*{Problem 5}
+假设对函数 $f:\R\to\R$ 和实数 $a<b$，对所有 $x\in(a,b)$ 有 $f(x)=0$。证明：若对每个素数 $p$ 和每个实数 $y$ 有
+\[
+\sum_{k=0}^{p-1}f\Bigl(y+\frac{k}{p}\Bigr)=0,
+\]
+则对所有 $x\in\R$ 有 $f(x)=0$。
+
+\textbf{解答.} 设 $N>1$ 是稍后确定的某个整数，考虑实多项式集合
+\[
+J_{N}=\Bigl\{c_{0}+c_{1}x+\cdots+c_{n}x^{n}\in\R[x]\ \Bigl|\ \forall x\in\R\ \sum_{k=0}^{n}c_{k}f\Bigl(x+\frac{k}{N}\Bigr)=0\Bigr\}.
+\]
+注意 $0\in J_{N}$，$J_{N}$ 中任何元素的任何线性组合都在 $J_{N}$ 中，且对每个 $P(x)\in J_{N}$ 有 $xP(x)\in J_{N}$。故 $J_{N}$ 是环 $\R[x]$ 的一个理想。
+
+由问题的条件，对 $N$ 的每个素因子都有 $\frac{x^{N}-1}{x^{N/p}-1}\in J_{N}$。由于 $\R[x]$ 是主理想整环（由欧氏算法），这些多项式的最大公约数是 $J_{N}$ 的一个元素。多项式 $\frac{x^{N}-1}{x^{N/p}-1}$ 的复根是那些阶不整除 $N/p$ 的 $N$ 次单位根。最大公约数的根是这类集合的交；可以看出这个交集由本原 $N$ 次单位根组成。因此，
+\[
+\gcd\Bigl\{\frac{x^{N}-1}{x^{N/p}-1}\ \Bigl|\ p\mid N\Bigr\}=\Phi_{N}(x)
+\]
+是 $N$ 次分圆多项式。所以 $\Phi_{N}\in J_{N}$，这个多项式的次数是 $\varphi(N)$。
+
+\vspace{4pt}
+现在选 $N$ 使 $\frac{\varphi(N)}{N}<b-a$。众所周知 $\liminf_{N\to\infty}\frac{\varphi(N)}{N}=0$，所以存在这样的 $N$ 值。设 $\Phi_{N}(x)=a_{0}+a_{1}x+\cdots+a_{\varphi(N)}x^{\varphi(N)}$，其中 $a_{\varphi(N)}=1$，$|a_{0}|=1$。则由 $J_{N}$ 的定义，对所有 $x\in\R$ 有
+\[
+\sum_{k=0}^{\varphi(N)}a_{k}f\Bigl(x+\frac{k}{N}\Bigr)=0.
+\]
+若 $x\in\bigl[b,b+\frac{1}{N}\bigr)$，则
+\[
+f(x)=-\sum_{k=0}^{\varphi(N)-1}a_{k}f\Bigl(x-\frac{\varphi(N)-k}{N}\Bigr).
+\]
+在右边，所有数 $x-\frac{\varphi(N)-k}{N}$ 都落在 $(a,b)$ 内。因此右边为零，且对所有 $x\in\bigl[b,b+\frac{1}{N}\bigr)$ 有 $f(x)=0$。类似地可得到对所有 $x\in\bigl(a-\frac{1}{N},a\bigr]$ 也有 $f(x)=0$。故 $f$ 在区间 $\bigl(a-\frac{1}{N},b+\frac{1}{N}\bigr)$ 上为零。这样继续下去，我们看到 $f$ 必须在任何地方都为零。
