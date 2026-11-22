@@ -1,0 +1,264 @@
+% 延续第7工作包；只为仓库已录题面补写独立证明，非印刷答案。
+\chapter{续录第7工作包：下编分析、代数与几何补证}
+
+\solproblem{11}{正弦型反常积分与 Gamma 函数的导数}
+在 \(t\to0^+\) 时
+\(\sin t\,\ln t/t=O(|\ln t|)\)，可积；
+在无穷远处，\(\ln t/t\) 终究单调降至零，
+由 Dirichlet 判别法得条件收敛。
+对实数 \(s\) 在零附近，利用广义 Mellin 积分
+（先在 \(0<s<1\) 证明，再用积分的一致收敛延拓）
+\[
+ F(s)=\int_0^\infty t^{s-1}\sin t\,\mathrm dt
+ =\Gamma(s)\sin\frac{\pi s}{2}.
+\]
+其尾部连同对 \(s\) 的一次导数在
+\(|s|\le\delta<1\) 由 Dirichlet 判别一致收敛，
+故可在 \(s=0\) 求导。
+利用
+\(\Gamma(s)=s^{-1}+\Gamma'(1)+O(s)\)
+及 \(\sin(\pi s/2)=\pi s/2+O(s^3)\)，
+可得
+\[
+ \int_0^\infty\frac{\sin t\ln t}{t}\,\mathrm dt
+ =F'(0)=\boxed{\frac{\pi}{2}\Gamma'(1)}.
+\]
+
+\solproblem{13}{给出可证明误差界的近似积分值}
+对 \(x\in[0,1]\)，
+\[
+ \frac{e^x\sin x}{x}
+ =\sum_{m=1}^\infty
+ \frac{\operatorname{Im}(1+i)^m}{m!}x^{m-1}.
+\]
+该级数在 \([0,1]\) 一致绝对收敛，故逐项积分：
+\[
+ I=\sum_{m=1}^\infty
+ \frac{\operatorname{Im}(1+i)^m}{m\,m!}.
+\]
+取前四项得到
+\[
+ I_4=1+1-\frac13-\frac1{18}
+ =\frac{29}{18}\approx1.611111.
+\]
+余项由 \(|1+i|=\sqrt2\) 控制：
+\[
+ |I-I_4|
+ \le\sum_{m=5}^\infty\frac{(\sqrt2)^m}{m\,m!}
+ \le\frac{(\sqrt2)^5}{5\cdot5!}
+       \frac1{1-\sqrt2/6}<0.013.
+\]
+因此 \(\boxed{I\approx1.6111}\)，
+绝对误差严格小于 \(0.013<0.2\)。
+本解不冒充原著数值表或外部计算结果。
+
+\solproblem{17}{椭圆周长的双侧不等式}
+参数化 \(x=a\cos t,y=b\sin t\)，
+\[
+ l=\int_0^{2\pi}
+       \sqrt{a^2\sin^2t+b^2\cos^2t}\,\mathrm dt.
+\]
+由加权平方平均不小于算术平均，
+\[
+ \sqrt{a^2\sin^2t+b^2\cos^2t}
+ \ge a\sin^2t+b\cos^2t.
+\]
+积分给出 \(l\ge\pi(a+b)\)。
+另一方面，利用 Jensen（或 Cauchy--Schwarz）：
+\[
+ l^2\le(2\pi)\int_0^{2\pi}
+        (a^2\sin^2t+b^2\cos^2t)\,\mathrm dt
+ =2\pi^2(a^2+b^2).
+\]
+故
+\[
+ \boxed{\pi(a+b)\le l\le
+ \pi\sqrt{2(a^2+b^2)}}.
+\]
+圆形 \(a=b\) 时两端均等号。
+
+\solproblem{26}{有界密度下的正弦权最小积分}
+原式的可行域要求 \(a\ge0\)；
+当 \(a=0\) 时 \(x\equiv0\)，最小值为零。
+设 \(a>0\)，令
+\[
+ x_*(t)=
+ \begin{cases}
+ a,&0\le t\le\tfrac12
+       \ \text{或}\ \pi-\tfrac12\le t\le\pi,\\
+ 0,&\tfrac12<t<\pi-\tfrac12.
+ \end{cases}
+\]
+则 \(\int_0^\pi x_*(t)\,\mathrm dt=a\)。
+记 \(s=\sin(1/2)\)。
+在两端集合中有 \(\sin t\le s\)、
+\(x(t)-x_*(t)\le0\)；中间集合中
+\(\sin t\ge s\)、\(x(t)-x_*(t)\ge0\)。
+因此
+\[
+ \int_0^\pi(x-x_*)(\sin t-s)\,\mathrm dt\ge0.
+\]
+再利用 \(\int(x-x_*)=0\)，得到
+\[
+ \int_0^\pi x(t)\sin t\,\mathrm dt
+ \ge 2a\int_0^{1/2}\sin t\,\mathrm dt
+ =\boxed{2a(1-\cos\tfrac12)}.
+\]
+分段常值函数 \(x_*\) 达到等号。
+
+\solproblem{MV-10}{分别无穷次可微但混合偏导不存在的函数}
+在单位圆盘内定义
+\[
+ f(x,y)=
+ \begin{cases}
+ xy\sin\!\bigl(1/(x^2+y^2)\bigr),
+       &(x,y)\ne(0,0),\\
+ 0,&(x,y)=(0,0).
+ \end{cases}
+\]
+固定任何 \(y\ne0\)，对 \(x\) 它是
+\(C^\infty\) 函数；当 \(y=0\) 时恒为零。
+对另一变量同理。因此各个一元截面都至少
+二次连续可微（事实上无穷次）。
+然而对 \(y\ne0\)，
+\[
+ f_x(0,y)=y\sin(1/y^2),\qquad f_x(0,0)=0.
+\]
+所以
+\[
+ \frac{f_x(0,y)-f_x(0,0)}y=\sin(1/y^2)
+\]
+在 \(y\to0\) 时不存在极限，即
+\(f_{xy}(0,0)\) 不存在。按同法另一个混合偏导
+也不存在。题设并没有要求联合 \(C^2\)，
+故不违反 Schwarz 定理。
+
+\solproblem{MV-12}{保持 Euler 径向向量场的微分同胚}
+令 \(F\) 为 \(C^1\) 微分同胚，保持
+\(X=\sum_i x_i\partial_{x_i}\) 意味着
+\[
+ DF(x)\,x=F(x)\quad\text{对所有 }x\in\mathbb R^n.
+\]
+固定 \(x\)，对 \(t>0\) 令 \(h(t)=F(tx)\)。
+由链式法则 \(h'(t)=h(t)/t\)，
+故 \(F(tx)=tF(x)\)。
+由 \(F(0)=0\) 和 \(F\) 在零点可微，
+\[
+ F(x)=\lim_{t\to0^+}\frac{F(tx)-F(0)}t
+ =DF(0)x.
+\]
+因此 \(F\) 必为可逆线性变换。
+反之每个 \(F(x)=Ax\)（\(A\in GL_n(\mathbb R)\)）
+显然满足 \(DF(x)x=Ax=F(x)\)。
+所有解恰为 \(\boxed{GL_n(\mathbb R)}\)。
+
+\solproblem{ALG-20}{三变量 Vandermonde 乘积的准确极值}
+乘积对变量置换取绝对值不变，设
+\(x_1\ge x_2\ge x_3\ge0\)。
+令 \(u=x_1-x_2\)、\(v=x_2-x_3\)、
+\(t=x_3\)，则
+\[
+ u,v,t\ge0,\quad u+2v+3t\le1,\quad
+ P=uv(u+v).
+\]
+固定 \(u,v\) 时 \(P\) 与 \(t\) 无关，
+极大值可在 \(t=0,u+2v=1\) 取得。
+令 \(v=(1-u)/2\)，\(0\le u\le1\)，
+\[
+ P=\frac{u(1-u^2)}4,\qquad
+ P'=\frac{1-3u^2}4.
+\]
+唯一内点最大值为
+\[
+ \boxed{P_{\max}=\frac1{6\sqrt3}},
+\]
+对应 \(u=1/\sqrt3,\ v=(1-1/\sqrt3)/2,\ t=0\)
+及其全部排列。
+
+\solproblem{ALG-24}{单位体积直圆锥的最小侧面积}
+以底半径 \(r>0\)、高 \(h>0\) 记圆锥。
+体积条件 \(\pi r^2h/3=1\)
+给 \(h=3/(\pi r^2)\)。
+侧面积为
+\[
+ S=\pi r\sqrt{r^2+h^2},\qquad
+ S^2=\pi^2r^4+\frac9{r^2}.
+\]
+令 \(u=r^2>0\)，有
+\(S^2=\pi^2u^2+9/u\)。
+导数 \(2\pi^2u-9/u^2\) 的唯一零点满足
+\(u^3=9/(2\pi^2)\)，且两端趋无穷，
+故为全局极小值。此时 \(h/r=\sqrt2\)，
+\[
+ \boxed{S_{\min}
+ =\sqrt3\Bigl(\frac{9\pi}{2}\Bigr)^{1/3}}.
+\]
+
+\solproblem{EUC-4}{三重叉积的行列式符号障碍}
+不总能找到所需向量。
+设有 \(a=y\times z,\ b=x\times z,\ c=x\times y\)。
+叉积混合积恒等式给出
+\[
+ \det[a,b,c]=-\bigl(\det[x,y,z]\bigr)^2\le0.
+\]
+可直接利用
+\((x\times z)\times(x\times y)
+ =-\det[x,y,z]\,x\)
+再与 \(y\times z\) 点乘验证该式。
+若取 \(a=(1,0,0)\)、\(b=(0,1,0)\)、
+\(c=(0,0,1)\)，则
+\(\det[a,b,c]=1>0\)，矛盾。
+这已是题中“是否总能”的严格反例。
+
+\solproblem{POLY-1}{三个矩条件下的全部三次多项式}
+设 \(f(x)=Ax^3+Bx^2+Cx+D\)。
+三个积分条件等价于齐次线性方程组
+\[
+ \frac A4+\frac B3+\frac C2+D=0,\quad
+ \frac A7+\frac B6+\frac C5+\frac D4=0,\quad
+ \frac A9+\frac B8+\frac C7+\frac D6=0.
+\]
+逐项消元可得
+\((A,B,C,D)=\lambda(42,-72,35,-4)\)。
+代回验证这三个方程均为零。
+由于这三个独立线性条件在四维多项式空间
+上的解核为一维，所求全部多项式为
+\[
+ \boxed{f(x)=\lambda(42x^3-72x^2+35x-4)},
+ \qquad\lambda\in\mathbb R.
+\]
+若“三次”要求次数恰好等于三，则须
+\(\lambda\ne0\)。
+
+\solproblem{GEO-1}{抛物线与椭圆在交点处相互正交}
+联立 \(y=px^2\) 与 \(x^2/2+y^2=1\)，
+设 \(t=x^2>0\)，则
+\(p^2t^2+t/2=1\)，确有唯一正根，
+并对应两个交点 \(x=\pm\sqrt t\)。
+椭圆的切线斜率为
+\(m_E=-x/(2y)=-1/(2px)\)；
+抛物线切线斜率为 \(m_P=2px\)。
+因此在每个交点上
+\[
+ m_Pm_E=-1.
+\]
+两曲线切线互相垂直，故所有交角均为
+\(\boxed{\pi/2}\)（取非定向交角）。
+
+\solproblem{GEO-1B}{凸四边形某顶点离内点小于十五}
+设凸四边形顶点依次为 \(A_1,\dots,A_4\)，
+\(O\) 是内部点。四条射线 \(OA_i\) 顺次
+围成的四个夹角和为 \(2\pi\)，
+故至少有一个相邻夹角不小于 \(\pi/2\)。
+假设所有 \(|OA_i|\ge15\)，则该相邻边
+\(A_iA_{i+1}\) 满足
+\[
+ |A_iA_{i+1}|^2
+ =|OA_i|^2+|OA_{i+1}|^2
+ -2|OA_i||OA_{i+1}|\cos\theta
+ \ge15^2+15^2=450.
+\]
+于是该边长至少 \(15\sqrt2>20\)，
+与每条边均小于 \(20\) 矛盾。
+故至少有一顶点 \(A\) 满足
+\(\boxed{|OA|<15}\)。
