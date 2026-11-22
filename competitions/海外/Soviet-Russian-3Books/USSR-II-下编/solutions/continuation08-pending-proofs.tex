@@ -1,0 +1,489 @@
+% 第8工作包：只补仓库已有题面的独立推导，不代表原著答案核验。
+\chapter{续录第8工作包：下编级数、微分方程、拓扑与几何}
+
+\solproblem{13(1)}{具有重数零点时的广义 Rolle 余项}
+设 \(f\in C^n[a,b]\)，有 \(n\) 个零点
+\(t_1,\ldots,t_n\)，按重数计数。
+若 \(x\) 与零点不同，应用带重节点的
+Hermite 插值余项定理（它由反复 Rolle
+定理直接得到），
+\[
+ f(x)=\frac{f^{(n)}(\xi)}{n!}
+      \prod_{j=1}^n(x-t_j)
+\]
+对某个 \(\xi\in(a,b)\) 成立；
+重节点的条件正是相应各阶导数为零。
+由于 \(x,t_j\in[a,b]\)，
+\[
+ |f(x)|\le\frac{(b-a)^n}{n!}
+               \max_{[a,b]}|f^{(n)}|.
+\]
+在零点处左侧为零，同样成立。
+对 \(x\in[a,b]\) 取最大即得证。
+
+\solproblem{42}{可积二阶导数控制加权一阶导数平方}
+题设 \(f\ge\alpha>0\)，
+\(\int_0^\infty|f''|<\infty\)。
+由微积分基本定理
+\(f'(x)=f'(1)+\int_1^x f''(t)\,\mathrm dt\)，
+得 \(f'\) 在 \((0,\infty)\) 有统一上界
+\(|f'|\le M\)。
+计算
+\[
+ \left(\frac{f'}{f^{1979}}\right)'
+ =\frac{f''}{f^{1979}}
+ -1979\,\frac{(f')^2}{f^{1980}}.
+\]
+任取 \(0<\varepsilon<R<\infty\)，积分后
+\[
+ 1979\int_\varepsilon^R\frac{(f')^2}{f^{1980}}
+ =\int_\varepsilon^R\frac{f''}{f^{1979}}
+  -\left[\frac{f'}{f^{1979}}\right]_\varepsilon^R.
+\]
+右侧绝对值不超过
+\(\alpha^{-1979}(\|f''\|_{L^1}+2M)\)，
+与 \(\varepsilon,R\) 无关。
+故令 \(\varepsilon\downarrow0,R\uparrow\infty\)
+并用单调收敛，得到所求积分有限。
+
+\solproblem{43}{对递增函数的两种倒数积分比较}
+因 \(u,u'>0\)，有
+\[
+ \frac1u-\frac1{u+u'}
+ =\frac{u'}{u(u+u')}
+ \le\frac{u'}{u^2}.
+\]
+从1积到 \(R>1\)，得
+\[
+ \int_1^R\frac{\mathrm dx}{u(x)}
+ \le\int_1^R\frac{\mathrm dx}{u(x)+u'(x)}
+ +\frac1{u(1)}-\frac1{u(R)}
+ \le\int_1^\infty\frac{\mathrm dx}{u+u'}
+ +\frac1{u(1)}.
+\]
+左侧被同一个常数控制，因其单调递增，
+可令 \(R\to\infty\)，结论成立。
+
+\solproblem{46}{Baire 范畴论保证存在发散的采样步长}
+令
+\(S(a)=\sum_{n=1}^\infty f(na)\in[0,\infty]\)。
+对任意 \(0<A<B\)，由 Tonelli 定理
+\[
+ \int_A^B S(a)\,\mathrm da
+ =\int_0^\infty f(x)
+ \sum_{\substack{n\ge1\\An\le x\le Bn}}
+ \frac1n\,\mathrm dx.
+\]
+当 \(x\) 充分大时，
+条件等价于 \(x/B\le n\le x/A\)；
+这些整数至少有 \(cx\) 个，
+每项 \(1/n\ge A/x\)，
+因此权重和至少为正常数 \(cA>0\)。
+由于 \(\int_0^\infty f=\infty\)，
+以上在任意区间 \((A,B)\) 的积分均无限大。
+设
+\[
+ U_m=\left\{a>0:
+ \exists N,\ \sum_{n=1}^N f(na)>m\right\}.
+\]
+因每个有限部分和对 \(a\) 连续，
+\(U_m\) 开；若某非空区间不与 \(U_m\)
+相交，则 \(S(a)\le m\) 在该区间处处成立，
+与刚证得的无限积分矛盾。
+因此所有 \(U_m\) 都在 \((0,\infty)\) 稠密。
+Baire 范畴定理给出
+\(\bigcap_{m=1}^\infty U_m\ne\varnothing\)，
+其中任何 \(a>0\) 均满足
+\(\boxed{\sum_{n=1}^\infty f(na)=\infty}\)。
+
+\solproblem{54}{Volterra 积分算子没有非零有限维不变子空间}
+令 \(V=\operatorname{span}_{\mathbb C}
+\{f_1,\ldots,f_n\}\)，
+\(Tf(x)=\int_0^xf(t)\,\mathrm dt\)。
+题设说明 \(T(V)\subseteq V\)。
+若 \(V\ne\{0\}\)，复有限维向量空间上的
+算子 \(T|_V\) 必有本征值 \(\lambda\)
+及非零本征函数 \(h\in V\)。
+于是 \(Th=\lambda h\)。
+若 \(\lambda=0\)，求导得 \(h=0\)，
+矛盾；若 \(\lambda\ne0\)，
+则 \(h(0)=0\)，且
+\(h'=\lambda^{-1}h\)，
+由线性常微分方程初值唯一性得
+\(h\equiv0\)，仍矛盾。
+故 \(V=\{0\}\)，从而全部 \(f_j\equiv0\)。
+
+\solproblem{SER-7}{用 Beta 积分严格计算三阶等差级数}
+由 Beta 积分
+\[
+ \frac1{m(m+1)(m+2)}
+ =\frac12\int_0^1x^{m-1}(1-x)^2\,\mathrm dx
+\]
+及 Tonelli 定理，
+\[
+ \begin{aligned}
+ S&=\sum_{n=1}^\infty
+       \frac1{(3n-2)(3n-1)(3n)}\\
+  &=\frac12\int_0^1
+       \frac{(1-x)^2}{1-x^3}\,\mathrm dx
+   =\frac12\int_0^1\frac{1-x}{1+x+x^2}\,\mathrm dx.
+ \end{aligned}
+\]
+利用
+\(1-x=-\tfrac12(2x+1)+\tfrac32\)，
+得到
+\[
+ S=-\frac14\ln3+
+ \frac34\int_0^1\frac{\mathrm dx}{x^2+x+1}
+ =\boxed{\frac{\pi\sqrt3}{12}-\frac{\ln3}{4}}.
+\]
+
+\solproblem{SER-16}{含参数调和级数在完整闭区间上一致收敛}
+记 \(q=1-x^2\)，
+\(x\in[-\sqrt2,\sqrt2]\)。
+当 \(|x|>1\)，则 \(-1\le q<0\)，
+由交错级数余项估计，对任何 \(N\)
+\[
+ \left|x\sum_{n>N}\frac{q^n}{n}\right|
+ \le\frac{\sqrt2}{N+1}.
+\]
+当 \(0<|x|\le1\)，则 \(0\le q<1\)，
+且 \(q^n\le e^{-nx^2}\)。故
+\[
+ \left|x\sum_{n>N}\frac{q^n}{n}\right|
+ \le |x|\int_N^\infty
+           \frac{e^{-t x^2}}t\,\mathrm dt
+ =\frac1{\sqrt N}
+ \,u\int_{u^2}^\infty\frac{e^{-v}}v\,\mathrm dv,
+ \quad u=\sqrt N|x|.
+\]
+函数
+\(u\mapsto u\int_{u^2}^\infty e^{-v}/v\,\mathrm dv\)
+在 \(u\downarrow0\) 和 \(u\to\infty\)
+都趋零，在中间连续，故一致有界。
+当 \(x=0\) 时每一项均为零。
+由上述两区间的共同一致尾界，
+原级数在 \([-\sqrt2,\sqrt2]\)
+\(\boxed{\text{一致收敛}}\)。
+其和在 \(x\ne0\) 时为
+\(-x\ln(x^2)\)，在 \(x=0\) 取零。
+
+\solproblem{SER-20}{两类指数加权级数等价收敛}
+设 \(d_k=b_k-b_{k+1}\ge0\)。
+由于 \(b_n\downarrow0\)，
+\(b_n=\sum_{k=n}^\infty d_k\)。
+由 Tonelli 定理，
+\[
+ \sum_{n=1}^\infty2^nb_n
+ =\sum_{k=1}^\infty d_k\sum_{n=1}^k2^n
+ =\sum_{k=1}^\infty(2^{k+1}-2)d_k.
+\]
+对全部 \(k\ge1\)，有
+\(2^k\le2^{k+1}-2\le2^{k+1}\)
+（\(k=1\) 时左端等号）。
+因此这个级数与
+\(\sum_{k=1}^\infty2^kd_k\)
+必同敛散，故题中两级数
+\(\boxed{\text{或同时收敛，或同时发散}}\)。
+
+\solproblem{ODE-8}{抛体速度模的最小值}
+忽略空气阻力。时刻 \(t\ge0\)
+速度为
+\[
+ v(t)=(v_0\cos\alpha,\,
+       v_0\sin\alpha-gt),
+ \qquad
+ |v(t)|^2=v_0^2\cos^2\alpha+
+          (v_0\sin\alpha-gt)^2.
+\]
+该严格凸二次函数在 \(t\ge0\)
+的最小点为
+\[
+ \boxed{t_*=\max\{0,v_0\sin\alpha/g\}}.
+\]
+若只考虑球落地以前的飞行区间，
+还应将 \(t_*\) 截断到实际落地时刻；
+对于通常向上抛出的情形，
+最小速度发生在轨迹最高点。
+
+\solproblem{ODE-13}{单调非增右端的解不能交叉}
+设 \(y'=f(x,y)\)、\(z'=f(x,z)\)，
+\(f(x,\cdot)\) 单调非增。
+令 \(w=y-z\)，则
+\[
+ \frac{\mathrm d}{\mathrm dx}w^2
+ =2w[f(x,y)-f(x,z)]\le0.
+\]
+故 \(w^2\) 随 \(x\) 非增，特别是
+\[
+ |y(x_2)-z(x_2)|
+ \le|y(x_1)-z(x_1)|\quad(x_2\ge x_1).
+\]
+如果某时刻两条解相同，则其后相同；
+若起始 \(y>z\)，它们在未来
+不可能相交后再改变相对次序。
+单调非增条件保证正向唯一性与压缩性，
+即使没有额外的局部 Lipschitz 前提。
+
+\solproblem{ODE-27}{非线性振子平衡点的能量稳定性}
+考虑
+\(x''+x^3\sin x=0\)，取势能
+\(V'(x)=x^3\sin x\)，则守恒能量为
+\[
+ E=\tfrac12(x')^2+V(x).
+\]
+平衡点是 \((x,x')=(k\pi,0)\)，
+\(k\in\mathbb Z\)。
+对 \(k\ne0\)，
+\[
+ V''(k\pi)=(k\pi)^3(-1)^k.
+\]
+若其为正，则是势能严格局部极小点，
+因能量守恒而 Lyapunov 稳定；
+若为负则为局部极大点，线性化有正
+实特征值，故不稳定。
+原点附近
+\(V'(x)=x^4+O(x^6)\)，
+因此 \(V(x)=x^5/5+O(x^7)\)，
+原点不是势能极小点；向负方向的小扰动
+沿势能下降方向逃离，故原点也不稳定。
+综上稳定的恰为
+\[
+ \boxed{(k\pi,0),\
+ k\ne0,\quad k^3(-1)^k>0}.
+\]
+
+\solproblem{ODE-28}{线性系统对任何参数均不吸引}
+系统为
+\[
+ \dot x=x+ay,\qquad\dot y=ay,
+\]
+系数矩阵上三角，其特征值为 \(1,a\)。
+尤其取初始数据 \(y(0)=0\)、\(x(0)=\varepsilon\ne0\)，
+可直接得到
+\[
+ y(t)=0,\qquad x(t)=\varepsilon e^t.
+\]
+任意小的正 \(\varepsilon\) 都导致解
+远离原点，故原点对任何
+\(a\in\mathbb R\) 都不是吸引点，
+更不可能渐近稳定。
+这无需对 \(a=1\) 的重特征值另作例外。
+
+\solproblem{ODE-32}{Abel 恒等式及三阶 Wronski 恒等式}
+设 \(u,v\) 解
+\(y''+a_1y'+a_0y=0\)，则
+\[
+ W=u v'-u'v,\qquad
+ W'=uv''-u''v=-a_1W.
+\]
+故
+\[
+ \boxed{W(x)=W(x_0)
+ \exp\!\left(-\int_{x_0}^x a_1(t)\,\mathrm dt\right)}.
+\]
+另考虑 \(u^2,uv,v^2\) 三个函数
+及其前两阶导数组成的三阶 Wronski。
+对矩阵
+\(M=\begin{psmallmatrix}u&v\\u'&v'\end{psmallmatrix}\)，
+对应零、一阶喷流在二次对称幂上的
+诱导变换，其行列式为
+\((\det M)^3\)；
+二阶导数多一个系数 \(2\)，
+且来自 \(u'',v''\) 的项经行列式
+初等行变换消去。因此得到
+\[
+ \boxed{W(u^2,uv,v^2)=2\,W(u,v)^3}.
+\]
+也可将三列的二阶导数完全展开，
+以 \(u'',v''\) 消去后直接验证。
+
+\solproblem{TOP-4}{分离两组稠密点使边界包含所有非孤立点}
+可分度量空间具有可数拓扑基
+\(\{U_n\}\)。对其中包含非孤立点的
+每个 \(U_n\)，它必含无限多个点；
+依次选取尚未使用的两个不同点
+\(a_n,b_n\in U_n\)。
+令 \(A=\{a_n\}\)，并确保所有 \(b_n\notin A\)
+（构造时始终不重用任何已选点）。
+每个非孤立点 \(x\) 的任意邻域
+都包含某个基开集 \(U_n\ni x\)，
+且该基开集包含非孤立点，
+故同时与 \(A\) 和其补集相交。
+这意味着
+\[
+ x\in\overline A\cap\overline{X\setminus A}
+ =\partial A.
+\]
+于是所构造 \(A\) 的边界包含
+全部非孤立点。孤立点无需纳入。
+
+\solproblem{TOP-13}{把有理数集宣布为开集得到非度量拓扑}
+取 \(A=\mathbb Q\subset\mathbb R\)；
+令 \(t_A\) 由通常开集与
+\(\mathbb Q\cap U\)（\(U\) 通常开）
+生成。该拓扑仍为 \(T_1\)，
+且 \(\mathbb Q\) 是开集，
+故 \(\mathbb R\setminus\mathbb Q\)
+为闭集。
+任取有理数 \(q\) 和包含它的
+\(t_A\)-开邻域 \(V\)。由基的形式，
+存在普通开区间 \(I\ni q\)，
+使 \(\mathbb Q\cap I\subseteq V\)。
+任意无理数 \(y\in I\) 的每个
+\(t_A\)-邻域都包含一个普通区间，
+必交 \(\mathbb Q\cap I\)；
+因此 \(y\in\overline V^{\,t_A}\)。
+故没有任何 \(q\) 的邻域满足
+\(\overline V^{\,t_A}\subseteq\mathbb Q\)。
+此空间不正则，而所有度量空间正则，
+所以 \(\boxed{(\mathbb R,t_A)\text{ 不可度量化}}\)。
+
+\solproblem{CA-3}{三阶 Euler 微分算子定位边界奇点}
+令
+\(F(z)=\sum_{n=1}^\infty z^n/n^3\)，
+它在 \(|z|<1\) 全纯，
+并在闭圆盘一致绝对收敛。
+记 \(D=z\,\mathrm d/\mathrm dz\)。
+对 \(|z|<1\) 可逐项微分三次，得
+\[
+ D^3F(z)=\sum_{n=1}^\infty z^n
+ =\frac z{1-z}.
+\]
+对单位圆上任何 \(z_0\ne1\)，
+右端在其小邻域全纯，且
+\(D\) 在 \(z_0\ne0\) 附近可逆作局部积分，
+所以 \(F\) 有解析延拓穿过该点。
+但在 \(z=1\) 右端有真极点，
+若 \(F\) 在该点全纯，则 \(D^3F\)
+也应全纯，矛盾。
+因此在单位圆边界上的唯一
+不可解析延拓点为
+\(\boxed{z=1}\)。
+
+\solproblem{CA-9}{两个调和函数的三次方恒等式}
+设 \(u=\operatorname{Im}f\)、
+\(v=\operatorname{Re}g\)。
+因为 \(f,g\) 整，\(u,v\) 为整平面调和函数，
+且 \(u^3+v^3=1\)。
+若 \(u\) 非常数，它不可能单侧有界
+（整平面有下界或上界的调和函数为常数），
+所以连续像为整条实轴。
+因此非空开集
+\(\Omega=\{0<u<1\}\)
+上必有 \(u>0,v>0\)。
+对恒等式取 Laplacian，
+利用 \(\Delta u=\Delta v=0\)，有
+\[
+ 0=6u|\nabla u|^2+6v|\nabla v|^2.
+\]
+在 \(\Omega\) 上两项皆非负，
+故 \(\nabla u=\nabla v=0\)。
+调和函数解析，若梯度在非空开集为零，
+则全局常数，与假设矛盾。
+因此 \(u,v\) 均常数。
+由全纯函数的开映射定理，
+\(f,g\) 本身也必须为常数。
+全部解为
+\[
+ \boxed{f\equiv c,\ g\equiv d,\quad
+   (\operatorname{Im}c)^3+
+   (\operatorname{Re}d)^3=1}.
+\]
+
+\solproblem{GEO-4}{Marden 定理的仿射圆证明}
+设三角形复顶点为 \(z_0,z_1,z_2\)，
+令 \(\omega=e^{2\pi i/3}\)。
+存在唯一可逆实仿射映射
+\[
+ z=c+uw+v\bar w,\qquad
+ c=\frac{z_0+z_1+z_2}{3},
+\]
+把单位正三角形顶点
+\(w=1,\omega,\omega^2\) 送到 \(z_j\)。
+其三点可写成
+\(z_j=c+u\omega^j+v\omega^{-j}\)，
+故多项式
+\[
+ p(z)=\prod_{j=0}^2(z-z_j)
+ =(z-c)^3-3uv(z-c)-(u^3+v^3)
+\]
+满足
+\(p'(z)=3((z-c)^2-uv)\)，
+两个临界点是 \(c\pm\sqrt{uv}\)。
+
+单位正三角形的内切圆是
+\(|w|=1/2\)，恰在三边中点处相切。
+上述仿射映射把它送到
+三角形三边中点处相切的椭圆，
+其复参数方程为
+\[
+ z=c+\frac u2 e^{it}+\frac v2 e^{-it}.
+\]
+一般椭圆
+\(c+a e^{it}+b e^{-it}\)
+的焦点为 \(c\pm2\sqrt{ab}\)：
+将 \(a,b\) 的辐角吸收到整体旋转及
+参数平移后，半长轴、半短轴分别为
+\(|a|+|b|\)、\(\big||a|-|b|\big|\)，
+焦距即 \(2\sqrt{|ab|}\)。
+取 \(a=u/2,b=v/2\) 得焦点
+\(c\pm\sqrt{uv}\)，恰为 \(p'\) 的根，
+证毕。
+
+\solproblem{GEO-2B}{内切圆切点向量等式强制正三角形}
+记三角形内切圆切线段
+\[
+ AE=AP=x,\quad BE=BK=y,\quad CK=CP=z,
+ \qquad x,y,z>0.
+\]
+令 \(U=\overrightarrow{AB}\)、
+\(V=\overrightarrow{AC}\)。
+以 \(A\) 为原点，三个切点坐标为
+\[
+ E=\frac{x}{x+y}U,\quad
+ K=\frac{z}{y+z}U+\frac{y}{y+z}V,\quad
+ P=\frac{x}{x+z}V.
+\]
+于是题设
+\(\overrightarrow{AK}+\overrightarrow{BP}
++\overrightarrow{CE}=0\)
+等价于
+\[
+ \left(\frac{x}{x+y}-\frac{y}{y+z}\right)U
+ +\left(\frac{y}{y+z}+
+        \frac{x}{x+z}-1\right)V=0.
+\]
+\(U,V\) 线性无关，故两个系数都为零。
+首式给 \(xz=y^2\)，次式给 \(xy=z^2\)。
+于是 \(y=z\)，进而 \(x=y=z\)。
+三边长分别为 \(x+y,y+z,z+x\)，
+因此三边相等，三角形为正三角形。
+
+\solproblem{POLY-20}{高阶导数由最大频率控制零点}
+设非恒定实三角多项式
+\[
+ p(t)=a_0+\sum_{k=1}^{d}
+       (a_k\cos kt+b_k\sin kt),\quad
+ d\le n,\quad(a_d,b_d)\ne(0,0).
+\]
+对 \(m\ge1\)，取
+\(q_m(t)=d^{-m}p^{(m)}(t)\)。
+最高频率部分是
+\(a_d\cos(dt+m\pi/2)+b_d\sin(dt+m\pi/2)\)，
+而所有低频部分的系数以
+\((k/d)^m\) 衰减。
+连同一阶导数的误差都按指数趋零。
+因此对于充分大的 \(m\)，
+\(q_m\) 是一个有 \(2d\) 个简单零点的
+正弦波的 \(C^1\) 小扰动：
+每个简单零点邻域内恰有一个零点，
+而其余紧集上无零点。
+故 \(p^{(m)}\) 在一个整周期中
+恰有 \(2d\le2n\) 个不同零点。
+若 \(p\) 为非零常数，取 \(m=0\)
+即可；若 \(p\equiv0\)，
+题面需要排除零多项式，否则任何阶导数
+均恒零而有无限多个零点。
+\qcflag{零三角多项式是原书文字条件下的例外，
+需在正式印刷答案核验时确认是否默认非零。}
