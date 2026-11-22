@@ -1,0 +1,64 @@
+% 2025第十七届全国大学生数学竞赛初赛数学A类第六题；密度与Riemann可积函数。
+\subsection*{第十七届全国大学生数学竞赛·初赛数学A类·第六题}
+\noindent\textbf{来源：}2025年11月，第十七届全国大学生数学竞赛初赛数学A类，第六题（20分）。
+\href{https://kmath.cn/math/papername.aspx?paperid=2107}{公开试题目录}。
+\par\noindent\textbf{题目：}
+设 $A\subset\mathbb N$ 的自然密度存在，记为
+\[
+p=\lim_{n\to\infty}\frac1n\#\{k\in A:1\le k\le n\}.
+\]
+对 $0\le a<b\le1$，令
+$S_n(a,b)=\#\{k\in A:an\le k\le bn\}$。
+证明 $S_n(a,b)/n\to p(b-a)$；
+并对每个在 $[0,1]$ 上 Riemann 可积的函数 $f$ 证明
+\[
+\lim_{n\to\infty}\frac1n
+\sum_{\substack{1\le k\le n\\k\in A}}f(k/n)
+=p\int_0^1 f(x)\,\mathrm dx.
+\]
+\par\noindent\textbf{证明：}
+记 $T(n)=\#(A\cap[1,n])$，其中 $n$ 为非负整数。
+由题设，$T(n)/n\to p$。
+当 $0<a<b\le1$ 时，忽略至多两个端点造成的有界计数误差，
+\[
+S_n(a,b)=T(\lfloor bn\rfloor)-T(\lfloor an\rfloor)+O(1).
+\]
+又 $T(\lfloor tn\rfloor)/n\to tp$ 对每个
+$t\in(0,1]$ 成立，因此
+$S_n(a,b)/n\to(b-a)p$。
+当 $a=0$ 时直接使用 $T(\lfloor bn\rfloor)$
+得到同一结论。
+
+对于任意分段常值函数 $\phi$，
+根据上一步对每个分段计数，且有限个分点贡献
+$O(1)/n$，有
+\[
+\frac1n\sum_{\substack{k\le n\\k\in A}}\phi(k/n)
+\longrightarrow p\int_0^1\phi(x)\,\mathrm dx. \tag{1}
+\]
+设 $f$ 在 $[0,1]$ 上 Riemann 可积，取任意划分
+$\mathcal P:0=x_0<\cdots<x_m=1$。
+在各个开区间 $(x_{j-1},x_j)$ 上分别取
+$f$ 的上确界和下确界，构成分段常值的上、下控制函数
+$U_{\mathcal P},L_{\mathcal P}$；
+在有限个分点处将上下控制函数分别取成
+$f$ 在全区间上的上界和下界。
+于是逐点有
+$L_{\mathcal P}\le f\le U_{\mathcal P}$。
+由式 (1)及上述逐点夹逼，
+\[
+pL(f;\mathcal P)\le
+\liminf_{n\to\infty}\frac1n
+\sum_{\substack{k\le n\\k\in A}}f(k/n)
+\le
+\limsup_{n\to\infty}\frac1n
+\sum_{\substack{k\le n\\k\in A}}f(k/n)
+\le pU(f;\mathcal P),
+\]
+其中 $L(f;\mathcal P),U(f;\mathcal P)$
+是 Darboux 下和与上和。
+由 $f$ 的 Riemann 可积性，对任意 $\varepsilon>0$
+可选择划分使上、下和之差小于 $\varepsilon$；
+又 $0\le p\le1$，因此上下极限只能同时等于
+$p\int_0^1 f$，结论成立。\hfill$\square$
+\par\smallskip\noindent{\footnotesize 本条依公开试卷核对命题，题面作语言整理；证明为本汇编独立撰写。}

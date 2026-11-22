@@ -1,0 +1,88 @@
+\subsection*{第十六届全国大学生数学竞赛初赛·数学A类·第五题}
+\noindent\textbf{来源：}2024年，第十六届全国大学生数学竞赛初赛数学A类，第五题（15分）。
+\href{https://nhatchim37-sudo.github.io/cmc-preliminary-papers/}{公开整理版试题与参考答案索引（第十六届数学A类第9--10页）}。
+\par\noindent\textbf{题目：}
+记 $\lfloor t\rfloor$ 为实数 $t$ 的整数部分。
+严格判定下列两个级数的收敛性及绝对收敛性：
+\[
+\sum_{n=2}^{\infty}
+\frac{(-1)^n}{n+(-1)^{\lfloor\sqrt n\rfloor}},
+\qquad
+\sum_{n=2}^{\infty}
+\frac{(-1)^n}{\sqrt n+(-1)^{\lfloor\sqrt n\rfloor}}.
+\]
+\par\noindent\textbf{证明：}
+令 $\varepsilon_n=(-1)^{\lfloor\sqrt n\rfloor}\in\{-1,1\}$。
+第一项级数与交错调和级数的对应项之差满足
+\[
+\left|
+\frac{(-1)^n}{n+\varepsilon_n}
+-\frac{(-1)^n}{n}
+\right|
+=\frac1{n|n+\varepsilon_n|}
+\le\frac1{n(n-1)}.
+\]
+右侧可求和，且
+$\sum_{n=2}^{\infty}(-1)^n/n$
+由 Leibniz 判别法收敛，
+所以第一个级数收敛。
+另一方面，对 $n\ge2$ 有
+\[
+\frac1{|n+\varepsilon_n|}
+\ge\frac1{n+1},
+\]
+故其绝对值级数发散。
+因此第一个级数条件收敛。
+
+对于第二个级数，先把第 $2k$ 与第 $2k+1$
+项配对，记
+\[
+u_k=\frac1{\sqrt{2k}+\varepsilon_{2k}}
+-\frac1{\sqrt{2k+1}+\varepsilon_{2k+1}}.
+\]
+由于 $2k\ge2$，
+上述分母均为正，且大于
+$\sqrt{2k}-1$。
+通分后，
+\[
+|u_k|=
+\frac{\left|\sqrt{2k+1}-\sqrt{2k}
++\varepsilon_{2k+1}-\varepsilon_{2k}\right|}
+{(\sqrt{2k}+\varepsilon_{2k})
+(\sqrt{2k+1}+\varepsilon_{2k+1})}.
+\]
+当
+$\lfloor\sqrt{2k+1}\rfloor
+=\lfloor\sqrt{2k}\rfloor$ 时，
+$\varepsilon_{2k+1}=\varepsilon_{2k}$，
+且
+$\sqrt{2k+1}-\sqrt{2k}
+=1/(\sqrt{2k+1}+\sqrt{2k})$，
+故对充分大的 $k$ 有
+$|u_k|\le Ck^{-3/2}$。
+
+当两个整数部分不相等时，必有
+$2k+1=m^2$，其中 $m$ 为奇整数且 $m\ge3$。
+此时
+$|\varepsilon_{2k+1}-\varepsilon_{2k}|=2$，
+上述公式给出
+$|u_k|\le C/k\le C'/m^2$。
+因而在全部 $k$ 上，
+\[
+\sum_{k=1}^\infty|u_k|
+\le C\sum_{k=1}^\infty k^{-3/2}
++C'\sum_{\substack{m\ge3\\m\ \mathrm{odd}}}m^{-2}
+<\infty.
+\]
+所以相邻两项之和组成的级数绝对收敛。
+又原级数的通项趋于零，故原级数的偶数、
+奇数部分和均趋于同一极限，
+第二个级数收敛。
+但是
+\[
+\frac1{\sqrt n+\varepsilon_n}
+\ge\frac1{\sqrt n+1},
+\]
+而右侧级数发散，故第二个级数也不绝对收敛。
+综上，两个级数\textbf{均条件收敛}。\hfill$\square$
+\par\smallskip\noindent{\footnotesize 已按公开第十六届初赛数学A类试卷逐题核对收敛性命题；配对估计证明由本汇编独立整理。}
