@@ -1,0 +1,147 @@
+\begin{enumerate}[label=\arabic*.]
+\item 设 $a=a_0e^{i\alpha}$，$b=b_0e^{i\beta}$，$c=c_0e^{i\gamma}$，其中 $a_0,b_0,c_0\ge 0$，$\alpha,\beta,\gamma\in[0,2\pi)$。不妨设 $a_0\ge b_0\ge c_0$。则
+\[
+\limsup_{n\to\infty}\left|a^{n}+b^{n}+c^{n}\right|^{1/n}
+\le\limsup_{n\to\infty}\left(|a|^{n}+|b|^{n}+|c|^{n}\right)^{1/n}
+\le\limsup_{n\to\infty}(3a_0^{n})^{1/n}=a_0.
+\]
+构造递增序列 $\{n_k,k\ge 1\}$，使 $\left|a^{n_k}+b^{n_k}+c^{n_k}\right|^{1/n_k}\ge a_0$（$k\ge 1$）。由鸽笼原理，存在无穷多个数 $m_k$，使所有数 $e^{im_k(\beta-\alpha)}$ 落在同一坐标象限内，且所有数 $e^{im_k(\gamma-\alpha)}$ 也落在同一（可能不同的）坐标象限内。因此对 $n_k=m_{k+1}-m_1$（$k\ge 1$），有 $\operatorname{Re}e^{in_k(\beta-\alpha)}\ge 0$ 且 $\operatorname{Re}e^{in_k(\gamma-\alpha)}\ge 0$。于是
+\[
+\left|a^{n_k}+b^{n_k}+c^{n_k}\right|
+=\left|a_0^{n_k}+b_0^{n_k}e^{in_k(\beta-\alpha)}+c_0^{n_k}e^{in_k(\gamma-\alpha)}\right|
+\]
+\[
+\ge a_0^{n_k}+b_0^{n_k}\operatorname{Re}e^{in_k(\beta-\alpha)}+c_0^{n_k}\operatorname{Re}e^{in_k(\gamma-\alpha)}\ge a_0^{n_k}.
+\]
+故 $\displaystyle\limsup_{n\to\infty}|a^{n}+b^{n}+c^{n}|^{1/n}\ge a_0$，于是
+\[
+\limsup_{n\to\infty}\left|a^{n}+b^{n}+c^{n}\right|^{1/n}=a_0=\max\{|a|,|b|,|c|\}.
+\]
+\textbf{答案：}$\displaystyle\limsup_{n\to\infty}|a^{n}+b^{n}+c^{n}|^{1/n}=\max\{|a|,|b|,|c|\}$。
+
+\item 对 $x,y\ge 1$，
+\[
+\phi(xy)-\phi(x)=\lim_{A\to\infty}\left(\int_{A}^{Axy}f(u)\dd u-\int_{A}^{Ax}f(u)\dd u\right)
+=\lim_{A\to\infty}\int_{Ax}^{Axy}f(u)\dd u
+=\lim_{Ax\to\infty}\int_{Ax}^{Axy}f(u)\dd u=\phi(y),
+\]
+即 $\phi(xy)=\phi(x)+\phi(y)$。注意对每个 $c\in\R$，函数 $\phi(x)=c\ln x$ 满足函数方程 $\phi(xy)=\phi(x)+\phi(y)$（$x,y\ge 1$）。
+
+证明该方程没有其他在点 $1$ 处连续的解。设 $\phi(x)$ 是任一这样的解，$c=\phi(e)$，$\psi(x)=\phi(x)-c\ln x$（$x\ge 1$）。则 $\psi$ 也是解，且 $\psi(1)=\psi(e)=0$。对 $n$ 归纳易证 $\psi(x^{n})=n\psi(x)$，故
+\[
+\forall n,m\ge 1:\quad \psi\left(x^{\frac nm}\right)=n\psi\left(x^{\frac1m}\right)=\frac nm\psi(x),
+\]
+因此 $\psi(e^{r})=0$（$r\in\Q$，$r\ge 0$）。设对某 $a>1$ 有 $\psi(a)\neq 0$。由于集合 $\{e^{r}:r\in\Q\}$ 在 $[1,+\infty)$ 中稠密，对每个 $n\ge 1$ 存在 $r_n\in\Q$，使 $1<\dfrac{a}{e^{r_n}}<1+\dfrac1n$，故当 $n\to\infty$ 时 $\dfrac{a}{e^{r_n}}\to 1$。但
+\[
+\psi(a)=\psi(e^{r_n})+\psi\left(\frac{a}{e^{r_n}}\right)=\psi\left(\frac{a}{e^{r_n}}\right)\not\to 0=\psi(1),\quad n\to\infty,
+\]
+与 $\psi$ 在点 $1$ 处的连续性矛盾。故 $\psi(x)\equiv 0$（$x\ge 1$），即 $\phi(x)=c\ln x$（$x\ge 1$）。对 $f(x)=\dfrac cx$（$x\ge 1$）及 $A\ge 1$，有恒等式 $\displaystyle\int_{A}^{Ax}f(u)\dd u=c\ln x$。故对每个 $c\in\R$，函数 $\phi(x)=c\ln x$ 满足题设条件。
+
+\textbf{答案：}$\phi(x)=c\ln x$，$c\in\R$。
+
+\item 引入函数 $F(x)=\displaystyle\int_{0}^{x}f^{2}(u)\dd u$。则 $F'(x)=f^{2}(x)$，题设条件化为当 $x\to+\infty$ 时 $f(x)F(x)\to 1$，即当 $x\to+\infty$ 时 $F'(x)F^{2}(x)\to 1$。对每个 $\varepsilon>0$ 存在 $N>0$，使 $|F'(x)F^{2}(x)-1|<\varepsilon$（$x\ge N$）。则对所有 $x\ge N$，
+\[
+F^{3}(N)+3(x-N)(1-\varepsilon)\le F^{3}(x)=F^{3}(N)+\int_{N}^{x}3F'(x)F^{2}(x)\dd x\le F^{3}(N)+3(x-N)(1+\varepsilon),
+\]
+故当 $x\to+\infty$ 时 $\dfrac{F^{3}(x)}{3x}\to 1$，即当 $x\to+\infty$ 时 $\dfrac{F(x)}{(3x)^{1/3}}\to 1$。最终，
+\[
+f(x)\sim\frac{1}{F(x)}\sim\frac{1}{(3x)^{1/3}},\quad x\to+\infty.
+\]
+
+\item 考虑任意划分 $\lambda=\{0=x_0<x_1<\cdots<x_{n-1}<x_n=1\}$。由于
+\[
+\sum_{k=0}^{n-1}\int_{x_k}^{x_{k+1}}\sin 2\pi t\dd t=\int_{0}^{1}\sin 2\pi t\dd t=0,
+\]
+有
+\[
+\sum_{k=0}^{n-1}(x_{k+1}-x_k)\sin 2\pi x_k
+=\sum_{k=0}^{n-1}\left((x_{k+1}-x_k)\sin 2\pi x_k-\int_{x_k}^{x_{k+1}}\sin 2\pi t\dd t\right)
+\]
+\[
+=\sum_{k=0}^{n-1}\int_{x_k}^{x_{k+1}}(\sin 2\pi x_k-\sin 2\pi t)\dd t
+=-2\pi\sum_{k=0}^{n-1}\int_{x_k}^{x_{k+1}}(x_{k+1}-t)\cos 2\pi t\dd t
+\]
+\[
+=-2\pi\sum_{k=0}^{n-1}\int_{x_k}^{x_{k+1}}(x_{k+1}-t)\dd t\cdot\cos 2\pi\theta_k
+=-\pi\sum_{k=0}^{n-1}(x_{k+1}-x_k)^{2}\cdot\cos 2\pi\theta_k
+\]
+（对某些 $\theta_k\in[x_k,x_{k+1}]$，这里用了分部积分和积分中值定理）。
+
+因此对每个划分 $\lambda$，
+\[
+\sum_{k=0}^{n-1}(x_{k+1}-x_k)\sin 2\pi x_k\le\pi\sum_{k=0}^{n-1}(x_{k+1}-x_k)^{2}.
+\]
+另一方面，考虑划分
+\[
+\lambda_N=\left\{0<\frac{1}{2N^{3}}<\cdots<\frac{N^{3}}{2N^{3}}<\frac{N^{3}+N^{2}}{2N^{3}}<\cdots<\frac{2N^{3}-1}{2N^{3}}<1\right\},
+\]
+它有 $2N^{3}-N^{2}$ 个长度为 $\dfrac{1}{2N^{3}}$ 的子区间以及子区间 $\left[\dfrac12,\dfrac12+\dfrac1{2N}\right]$。对该划分，
+\[
+\frac{\displaystyle\sum_{k=0}^{n-1}(x_{k+1}-x_k)\sin 2\pi x_k}{\displaystyle\sum_{k=0}^{n-1}(x_{k+1}-x_k)^{2}}
+=\frac{-\pi\displaystyle\sum_{k=0}^{n-1}(x_{k+1}-x_k)^{2}\cos 2\pi\theta_k}{\displaystyle\sum_{k=0}^{n-1}(x_{k+1}-x_k)^{2}}
+\]
+\[
+>\frac{\pi\left(\cos\frac{\pi}{N}\cdot\frac{1}{4N^{2}}-\frac{2N^{3}-N^{2}}{4N^{6}}\right)}{\dfrac{1}{4N^{2}}+\dfrac{2N^{3}-N^{2}}{4N^{6}}}\to\pi,\quad N\to\infty.
+\]
+故所求上确界等于 $\pi$。
+
+\textbf{答案：}$\pi$。
+
+\item 由 Riemann--Schwarz 对称原理，函数
+\[
+F(z)=\begin{cases}
+f(z), & \operatorname{Im}z\ge 0,\\
+\overline{f(\bar z)}, & \operatorname{Im}z<0
+\end{cases}
+\]
+在 $\C\setminus\{\pm i\}$ 上解析。设 $\displaystyle\lim_{z\to i}f(z)(z-i)=c$。则函数
+\[
+G(z)=F(z)-\frac{c}{z-i}-\frac{\bar c}{z+i}
+\]
+在 $\C$ 上解析，且 $\displaystyle\lim_{z\to\infty}G(z)=A$。因此由 Liouville 定理 $G(z)\equiv A$（$z\in\C$），即
+\[
+f(z)=A+\frac{c}{z-i}+\frac{\bar c}{z+i},\quad \operatorname{Im}z\ge 0.
+\]
+
+\item 由于对 $z\in\partial D$，
+\[
+\operatorname{Im}\left(\frac{f(z)}{F(z)}+1\right)=\operatorname{Im}\frac{f(z)+F(z)}{F(z)}\neq 0,
+\]
+故对 $z\in\partial D$ 有 $f(z)+F(z)\neq 0$。因此 $F(z)$ 在 $D$ 中的零点个数等于
+\[
+\frac{1}{2\pi i}\int_{\partial D}\frac{F'(z)}{F(z)}\dd z,
+\]
+而 $f(z)+F(z)$ 在 $D$ 中的零点个数等于
+\[
+\frac{1}{2\pi i}\int_{\partial D}\frac{f'(z)+F'(z)}{f(z)+F(z)}\dd z.
+\]
+我们有
+\[
+\frac{1}{2\pi i}\int_{\partial D}\frac{f'(z)+F'(z)}{f(z)+F(z)}\dd z
+=\frac{1}{2\pi i}\int_{\partial D}\frac{\dd}{\dd z}\ln(f(z)+F(z))\dd z
+\]
+\[
+=\frac{1}{2\pi i}\int_{\partial D}\frac{\dd}{\dd z}\ln F(z)\dd z+\frac{1}{2\pi i}\int_{\partial D}\frac{\dd}{\dd z}\ln\left(1+\frac{f(z)}{F(z)}\right)\dd z,
+\]
+\[
+\frac{1}{2\pi i}\int_{\partial D}\frac{F'(z)}{F(z)}\dd z=\frac{1}{2\pi i}\int_{\partial D}\frac{\dd}{\dd z}\ln F(z)\dd z.
+\]
+剩下证明 $\displaystyle\frac{1}{2\pi i}\int_{\partial D}\frac{\dd}{\dd z}\ln\left(1+\frac{f(z)}{F(z)}\right)\dd z=0$。设当 $z$ 沿 $\partial D$ 走一圈时，$\omega(z)=1+\dfrac{f(z)}{F(z)}$ 描出曲线 $\gamma$。由于 $\operatorname{Im}\left(1+\dfrac{f(z)}{F(z)}\right)\neq 0$，故 $\gamma\subset\{\operatorname{Im}\omega>0\}$ 或 $\gamma\subset\{\operatorname{Im}\omega<0\}$。于是
+\[
+\int_{\partial D}\frac{\dd}{\dd z}\ln\left(1+\frac{f(z)}{F(z)}\right)\dd z=\int_{\gamma}\frac{\dd\omega}{\omega}=0.
+\]
+
+\item 矩阵 $A$ 的特征值是多项式
+\[
+P_A(\lambda)=\lambda^{1996}+\lambda^{998}+1996
+\]
+的根。由于
+\[
+P'_A(\lambda)=1996\lambda^{1995}+998\lambda^{997}=998\lambda^{997}\left(2\lambda^{998}+1\right),
+\]
+多项式 $P'_A$ 与 $P_A$ 无公共根。故 $P_A(\lambda)$ 的所有根互异，从而 $A$ 有特征基。
+
+\item 矩阵 $A_1,\ldots,A_{n+1}$ 的第一列线性相关。因此对某些不全为零的数 $a_1,\ldots,a_{n+1}$，矩阵 $a_1A_1+\cdots+a_{n+1}A_{n+1}$ 的第一列为零，故该矩阵奇异。
+
+\item 称矩阵 $A=(a_{ij})_{i,j=1}^{n}$ 为\textbf{好的}，若对某 $1\le k\neq l\le n$ 有 $a_{kk}=a_{kl}=-a_{lk}=-a_{ll}\neq 0$，且其余元素均为零。易验证每个好矩阵的平方都是零矩阵。显然，每个迹为零的矩阵都可写成若干好矩阵与一个对角元全为零的矩阵之和。剩下把后者表示为每个恰有一个非对角非零元素的矩阵之和。
+\end{enumerate}
