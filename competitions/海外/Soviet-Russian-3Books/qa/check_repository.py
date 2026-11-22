@@ -347,9 +347,78 @@ def main():
                 errors.append("continuation12 overall count mismatch")
             if cont12.get("new_source_question_records") != 0:
                 errors.append("continuation12 may not claim unseen PDF source questions")
-        if (legacy + actually_added + added8 + added9 + added10 + added11 + added12
+        # Thirteenth round: includes page-qualified original source IDs.
+        added13 = 0
+        cont13 = progress.get("continuation_round_13", {})
+        if cont13:
+            files_for_book = {
+                BOOKS[0]: ["continuation13-conditional-geometry.tex"],
+                BOOKS[1]: ["continuation13-unique.tex",
+                           "continuation13-page-qualified.tex"],
+                BOOKS[2]: ["continuation13-remaining.tex"],
+            }
+            for book, key in book_ids.items():
+                folder = ROOT / book
+                src_count = {}
+                for src in (folder / "chapters").glob("*.tex"):
+                    for source_id in QUESTION.findall(source(src)):
+                        src_count[source_id] = src_count.get(source_id, 0) + 1
+                fresh = []
+                for basename in files_for_book[book]:
+                    file = folder / "solutions" / basename
+                    if not file.is_file():
+                        errors.append(f"round13 missing solution file: {file}")
+                        continue
+                    new_ids = SOLUTION.findall(check_tex(file, errors))
+                    fresh.extend(new_ids)
+                    entry = source(folder / "main.tex")
+                    expected_ref = "solutions/" + basename
+                    if f"\\input{{{expected_ref}}}" not in entry:
+                        errors.append(f"round13 missing main inclusion: {book}/{basename}")
+                    elif book == BOOKS[2] and entry.index(
+                            f"\\input{{{expected_ref}}}") > entry.index("\\appendix"):
+                        errors.append(f"round13 Russian proof after appendix: {basename}")
+                if len(fresh) != len(set(fresh)):
+                    errors.append(f"round13 duplicate proof IDs: {book}")
+                if len(fresh) != cont13.get("per_book", {}).get(key):
+                    errors.append(f"round13 per-book count mismatch: {book}")
+                old_ids = set()
+                new_names = set(files_for_book[book])
+                for file in (folder / "solutions").glob("*.tex"):
+                    if file.name not in new_names:
+                        old_ids.update(SOLUTION.findall(source(file)))
+                for identifier in fresh:
+                    if src_count.get(identifier, 0) != 1:
+                        errors.append(
+                            f"round13 source missing or ambiguous: {book}/{identifier}")
+                    if identifier in old_ids:
+                        errors.append(f"round13 repeated historical proof: {book}/{identifier}")
+                added13 += len(fresh)
+            lower = ROOT / BOOKS[1]
+            expected_source_keys = [
+                "14-p12", "14-p15", "14-p18", "14-p22",
+                "16-p12", "16-p15", "16-p22",
+                "27-p13", "27-p16", "27-p24"
+            ]
+            counts = {}
+            for src in (lower / "chapters").glob("*.tex"):
+                for identifier in QUESTION.findall(source(src)):
+                    counts[identifier] = counts.get(identifier, 0) + 1
+            for identifier in expected_source_keys:
+                if counts.get(identifier, 0) != 1:
+                    errors.append(f"round13 page-qualified source broken: {identifier}")
+            for identifier in ["14", "16", "27"]:
+                if counts.get(identifier, 0):
+                    errors.append(f"round13 old ambiguous source key remains: {identifier}")
+            if len(expected_source_keys) != cont13.get("source_page_qualified_id_repairs"):
+                errors.append("round13 source-key repair count mismatch")
+            if added13 != cont13.get("new_independent_solutions_or_refutations"):
+                errors.append("round13 overall new proof count mismatch")
+            if cont13.get("new_source_question_records") != 0:
+                errors.append("round13 cannot claim new unverified source records")
+        if (legacy + actually_added + added8 + added9 + added10 + added11 + added12 + added13
                 != progress["total_solution_or_refutation_count"]):
-            errors.append("historic batches + continuation07 through 12 totals mismatch")
+            errors.append("historic batches + continuation07 through 13 totals mismatch")
         if progress.get("total_including_independent_appendix", {}).get(
                 "independent_solutions") != (
                 progress["total_solution_or_refutation_count"] + len(s_ids)):
