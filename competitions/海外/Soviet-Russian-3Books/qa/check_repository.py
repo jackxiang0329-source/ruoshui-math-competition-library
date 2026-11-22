@@ -741,9 +741,70 @@ def main():
             if cont17.get("per_book", {}) != {
                     "USSR-I": 0, "USSR-II": 9, "RUS-546": 0}:
                 errors.append("round17 per-book statistics mismatch")
-        if (legacy + actually_added + added8 + added9 + added10 + added11 + added12 + added13 + added14 + added15 + added16 + added17
+        # Round 18: cover remaining genuinely distinct lower-volume sources.
+        # A proof record may still be a conditional result or external theorem
+        # reduction, so structural completion is not mathematical final QC.
+        added18 = 0
+        cont18 = progress.get("continuation_round_18", {})
+        if cont18:
+            lower = ROOT / BOOKS[1]
+            fresh_names = [
+                "continuation18-four-hard-backfills.tex",
+                "continuation18-geometry-and-curves.tex",
+                "continuation18-brouncker-continued-fraction.tex",
+            ]
+            main_body = source(lower / "main.tex")
+            new_ids = []
+            for name in fresh_names:
+                fpath = lower / "solutions" / name
+                if not fpath.is_file():
+                    errors.append(f"round18 missing source file: {fpath}")
+                    continue
+                new_ids.extend(SOLUTION.findall(check_tex(fpath, errors)))
+                if main_body.count(f"\\input{{solutions/{name}}}") != 1:
+                    errors.append(f"round18 missing/repeated main input: {name}")
+            if len(new_ids) != 7 or len(set(new_ids)) != 7:
+                errors.append("round18 expected seven distinct analyses")
+            if sorted(new_ids) != sorted(cont18.get("source_ids", [])):
+                errors.append("round18 proof IDs mismatch progress ledger")
+            src_counts = {}
+            for chapter in (lower / "chapters").glob("*.tex"):
+                for identifier in QUESTION.findall(source(chapter)):
+                    src_counts[identifier] = src_counts.get(identifier, 0) + 1
+            old_solution_ids = set()
+            all_solution_ids = set(new_ids)
+            for old in (lower / "solutions").glob("*.tex"):
+                if old.name not in fresh_names:
+                    old_ids = set(SOLUTION.findall(source(old)))
+                    old_solution_ids.update(old_ids)
+                    all_solution_ids.update(old_ids)
+            for identifier in new_ids:
+                if src_counts.get(identifier) != 1:
+                    errors.append(f"round18 nonunique source: {identifier}")
+                if identifier in old_solution_ids:
+                    errors.append(f"round18 repeated old solution: {identifier}")
+            # 27-p13 explicitly says "same as previous problem";
+            # the mathematical content is already solved under 26-p13.
+            residual = set(src_counts) - all_solution_ids - {"27-p13"}
+            if residual:
+                errors.append(
+                    "round18 unmatched genuine lower sources: " +
+                    ",".join(sorted(residual)))
+            if src_counts.get("27-p13") != 1 or "26-p13" not in all_solution_ids:
+                errors.append("round18 same-as-above source alias broken")
+            added18 = len(new_ids)
+            if added18 != cont18.get("new_independent_solutions_or_refutations"):
+                errors.append("round18 ledger proof increment mismatch")
+            if cont18.get("per_book") != {
+                    "USSR-I": 0, "USSR-II": 7, "RUS-546": 0}:
+                errors.append("round18 per-book counts mismatch")
+            if cont18.get("new_source_question_records") != 0:
+                errors.append("round18 claimed unverified new source")
+            if cont18.get("original_printed_answers_newly_verified") != 0:
+                errors.append("round18 claimed unverified printed answers")
+        if (legacy + actually_added + added8 + added9 + added10 + added11 + added12 + added13 + added14 + added15 + added16 + added17 + added18
                 != progress["total_solution_or_refutation_count"]):
-            errors.append("historic batches + continuation07 through 16 totals mismatch")
+            errors.append("historic batches + continuation07 through 18 totals mismatch")
         if progress.get("total_including_independent_appendix", {}).get(
                 "independent_solutions") != (
                 progress["total_solution_or_refutation_count"] + len(s_ids)):
