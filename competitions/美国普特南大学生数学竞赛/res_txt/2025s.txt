@@ -1,0 +1,859 @@
+Solutions to the 86th William Lowell Putnam Mathematical Competition
+Saturday, December 6, 2025
+Manjul Bhargava, Kiran Kedlaya, and Lenny Ng
+A1 For each k ≥0, the numbers 2mk + 1 and 2nk + 1 are
+odd and hence their greatest common factor dk must be
+odd. For an integer r, let Odd(r) denote the largest odd
+factor of r. Then note that
+Odd(mk+1 −nk+1) = Odd
+2mk +1
+dk
+−2nk +1
+dk
+
+= Odd
+mk −nk
+dk
+
+≤Odd(mk −nk),
+with equality if and only if dk = 1. Thus Odd(mk −
+nk) is a nonincreasing sequence of positive integers,
+decreasing only when dk > 1.
+Hence the sequence
+Odd(mk −nk) must stabilize once k is greater than some
+K, implying that dk = 1 for k > K; that is, 2mk +1 and
+2nk +1 are relatively prime for all k > K, as desired.
+A2 The answer is a = 1/π and b = 4/π2.
+First solution.
+It suffices to restrict to x ∈[0,π/2]
+rather than x ∈[0,π] since the given inequalities are un-
+changed if we replace x by π −x. Define the function
+f(x) =
+sinx
+x(π −x),
+and note that f is differentiable on (0,π/2] and can be
+extended continuously to x = 0 by setting f(0) = 1/π.
+In particular, if a and b satisfy the desired condition,
+then a ≤1/π and and b ≥f(π/2) = 4/π2; it thus suf-
+fices to check that a = 1/π and b = 4/π2 satisfy the
+condition.
+We compute that f ′(x) =
+g(x)
+x2(π−x)2 for
+g(x) = x(π −x)cosx−(π −2x)sinx.
+We claim that g(x) > 0 for all x ∈(0,π/2). Indeed, note
+that g(0) = g(π/2) = 0 and
+g′(x) = (x2 −πx+2)(sinx).
+Noting that the quadratic x2 −πx+2 is positive at x = 0
+and negative at x = π/2, we see that it has a root
+r ∈(0,π/2), is positive before that root, and is nega-
+tive after that root. That is, g′(x) > 0 for x ∈(0,r) and
+g′(x) < 0 for x ∈(r,π/2). If some x0 ∈(0,π/2) satis-
+fied g(x0) ≤0, then we would have both x0 > r since g
+is increasing in (0,r) and g(0) = 0, and x0 < r since g
+is decreasing in (r,π/2) and g(π/2) = 0, contradiction.
+This proves the claim.
+Since f ′(x) > 0 on (0,π/2), it follows that f(x) is
+strictly increasing on [0,π/2] and hence achieves a min-
+imum at f(0) = 1/π and a maximum at f(π/2) = 4/π2.
+Consequently, a = 1/π and b = 4/π2 satisfy the desired
+condition as claimed.
+Second solution. As in the first solution, we reduce to
+checking that a = 1/π and b = 4/π2 satisfy the given
+inequality for x ∈[0,π/2]. For the lower bound, we use
+the fact that for x ∈[0,π/2],
+sinx ≥x−1
+6x3
+(by either Taylor’s theorem with remainder or the alter-
+nating series test) and the fact that π2 < 12 to obtain
+sinx−1
+π x(π −x) ≥x−1
+6x3 −1
+π x(π −x)
+= x2
+ 1
+π −x
+6
+
+≥x2
+ 1
+π −π
+12
+
+≥0.
+For the upper bound, set
+f(x) = 4
+π x(π −x)−sinx,
+so that f(0) = f(π/2) = 0, then compute that
+f ′(x) = 4
+π −8
+π2 x−cosx,
+f ′′(x) = −8
+π2 +sinx.
+Since π2 > 8, f ′′(x) has exactly one root in [0,π/2]
+and f ′′(π/2) > 0. Since f ′(0) > 0, f ′(π/2) = 0, and
+f ′′(π/2) > 0, by Rolle’s theorem f ′ has exactly one root
+r in [0,π/2), at which f ′′ is negative. Consequently, the
+absolute minimum of f occurs as the endpoints, proving
+the claim.
+Third solution. (by Catalin Zara) As in the first solu-
+tion, we reduce to checking that a = 1/π and b = 4/π2
+satisfy the given inequality for x ∈[0,π/2]. For the
+lower bound, note that cos t is concave on [0,π/2], so
+cos t ≥1−(2/π)t and hence
+sinx =
+Z x
+0 cost dt ≥
+Z x
+0
+
+1−2
+π t
+
+dt = 1
+π x(π −x).
+For the upper bound, note that sin t is concave on
+[0,π/4], so sin t ≥(2
+√
+2/π)t and so
+sinx = cos
+π
+2 −x
+
+= 1−2sin2 π
+4 −x
+2
+
+≤1−16
+π2
+π
+4 −x
+2
+2
+= 4
+π2 x(π −x).
+
+
+
+
+2
+A3 Bob has a winning strategy for all n ≥1.
+Consider
+the
+graph
+G
+with
+vertices
+{0,1,2}n \
+{(0,...,0)} with an edge between any two strings that
+differ by adding or subtracting 1 in a single position. A
+perfect matching of G consists of a collection P of edges
+of G which contain each vertex exactly once. Each per-
+fect matching G leads to a winning strategy for Bob: if
+Alice’s last move was to vertex v, Bob moves to the ver-
+tex w such that {v,w} ∈P. This maintains the condition
+that before every move by Alice, the unused vertices
+still admit a perfect matching contained in P; conse-
+quently, Bob’s next move is always legal.
+It thus suffices to exhibit a perfect matching on G; there
+are many ways to do this. For example, for each vertex
+v, find the first nonzero coordinate of v, let w be the
+result of interchanging 1 with 2 in that position, and
+include {(v,w)} in P; since running this process with
+w leads back to v, we see that P is a perfect matching.
+(For this matching, Bob’s strategy is to always change
+the first nonzero digit from 1 to 2 or vice versa.)
+A4 The minimal value of k is 3.
+We first produce a suitable sequence of matrices with
+k = 3; for this, we conflate 3 ×3 matrices with the lin-
+ear transformations on R3 that they define. Choose unit
+vectors v1,...,v2025 ∈R3 in general position (no two
+collinear, no three coplanar), interpreting the indices
+cyclically so that vi = v2025+i. Let Ai be the unique
+linear transformation for which
+Ai(vi) = vi,
+Ai(vi−1) = Ai(vi+1) = 0.
+To check that Ai commutes with Ai+1, note that the
+plane spanned by vi−1 and vi+1 intersects the plane
+spanned by vi and vi+2 in a line; let wi be a nonzero
+vector along this line. (Explicitly, we may take wi =
+(vi−1 ×vi+1)×(vi ×vi+2).) Then vi,vi+1,wi is a basis
+of R3 with respect to which both Ai and Ai+1 are diago-
+nal, which implies that Ai and Ai+1 commute.
+To check that Ai does not commute with Aj when
+j −i̸ ≡0,1,−1 (mod 2025), note that any (complex)
+eigenvector of Ai is either a scalar multiple of vi or a
+linear combination of vi−1 and vi+1. In particular vj is
+not an eigenvector of Ai, whereas any matrix commut-
+ing with A j must admit vj as an eigenvector.
+We next show that no such sequence exists for k = 2.
+Assume by way of contradiction that such a sequence
+exists. Then none of the Ai can be a scalar matrix, as
+then it would commute with A j for all j. Also, no Ai
+can have two distinct complex eigenvalues: any matrix
+commuting with Ai would then be simultaneously di-
+agonalizable with Ai, and any two such matrices com-
+mute with each other. Hence each Ai has a unique real
+eigenvalue λi and a unique eigenvector vi up to scaling;
+we can replace each Ai with Ai −λiI (where I denotes
+the 2 × 2 identity matrix) to reduce to the case where
+each Ai is nilpotent. However, at this point Ai can only
+commute with Ai+1 if vi and vi+1 are parallel, which
+again implies that all of the matrices commute with each
+other.
+Remark. A special case of this construction is to take
+Ai := uiuT
+i where the unit vectors ui and uj are orthog-
+onal if and only if |j −i| ∈{1,2024}.
+A5 The sequences s for which f(s) are maximal are the
+alternating sequences
+((−1)i : i = 1,...,n−1),
+((−1)i+1 : i = 1,...,n−1).
+For convenience we permit the case n = 1, where the
+two sequences collapse to the empty sequence.
+First
+solution.
+For
+a
+permutation
+(a1,...,an)
+of {1,2,...,n}, we refer to the unique sequence
+(s1,...,sn−1) ∈{±1}n−1 satisfying si(ai+1−ai) > 0 for
+all i as the descent pattern of (a1,...,an). In this lan-
+guage, f(s) counts permutations with descent pattern s.
+For s ∈{±1}n−1, j ∈{1,...,n}, let f(s, j) be the num-
+ber of permutations (a1,...,an) with an = j having de-
+scent pattern s, so that
+f(s) =
+n
+∑
+j=1
+f(s, j).
+Writing −s for the sequence (−s1,...,−sn−1), we have
+f(s, j) = f(−s,n+1−j) on account of the bijection
+(a1,...,an) 7→(n+1−a1,...,n+1−an).
+Let s+ ∈{±1}n be the sequence s with 1 appended. We
+then have
+f(s+, j) =
+j−1
+∑
+i=1
+f(s,i)
+(j = 1,...,n+1) :
+a permutation (a1,...,an, j) has descent pattern s+ if
+and only if an ∈{1,..., j −1} and the permutation ob-
+tained from (a1,...,an) by subtracting 1 from each en-
+try greater than j has descent pattern s. In particular,
+f(s+, j) ≤f(s+, j +1)
+(j = 1,...,n).
+Moreover, f(s+,n+1) = f(s) > 0.
+Let s++,s+−∈{±1}n+1 be the sequence s+ with +1 or
+−1 appended, respectively. By writing
+f(s++, j) =
+j−1
+∑
+i=1
+f(s+,i),
+f(s+−,n+3−j) =
+j−1
+∑
+i=1
+f(s+,n+2−j +i)
+(using sign symmetry for the second equality) and not-
+ing that f(s+,i) ≤f(s+,n+2−j +i), we deduce that
+f(s++, j) ≤f(s+−,n+3−j)
+(j = 1,...,n+2);
+
+
+
+
+3
+moreover, the inequality is strict for 1 < j < n+2.
+Recursing forward, we deduce that for any sequence s ∈
+{±1}n−1 and any j ∈{1,...,n −1} such that sj−1 =
+sj = 1, the sequence t ∈{±1}n−1 with
+ti =
+(
+si
+i < j
+−si
+i ≥j
+satisfies f(s) < f(t).
+Since there are only finitely
+many sequences in {±1}n−1, maximal sequences exist
+and cannot contain two consecutive equal entries; this
+proves the claim.
+Remark. One can also reinterpret the proof of the in-
+equality f(s) ≤f(t) without recursion, by exhibiting an
+explicit injective map from the sequences with descent
+pattern s to the sequences with descent pattern t.
+Second solution.
+(communicated by the Putnam
+graders) For a sequence s ∈{±1}n−1, define the set P
+of peaks of s to contain those i ∈{1,...,n} such that
+si−1 = 1 if i > 1 and si = −1 if i < n. Define the set V
+of valleys of s as the peaks of the negated sequence −s.
+Then
+f(s) = ∑
+i∈P
+n−1
+i−1
+
+f(s1,...,si−2)f(si+1,...,sn)
+= ∑
+i∈V
+n−1
+i−1
+
+f(s1,...,si−2)f(si+1,...,sn−1),
+so
+2f(s) = ∑
+i∈P⊔V
+n−1
+i−1
+
+f(s1,...,si−2)f(si+1,...,sn)
+≤
+n
+∑
+i=1
+n−1
+i−1
+
+f(s1,...,si−2)f(si+1,...,sn).
+Let tn be the alternating sequence (1,−1,...) of length
+n −1 and define En := f(tn−1) = f(−tn−1); note that
+2En = ∑n
+i=1
+ n−1
+i−1
+
+Ei−1En−i. We now induct on n (again
+taking n = 1 as the base case). Suppose that n ≥2 and,
+for any s̸ = ±tk of length k ≤n −2, we have f(s) <
+Ek+1. Then for s of length n−1,
+2 f(s) ≤
+n
+∑
+i=1
+n−1
+i−1
+
+f(s1,...,si−2)f(si+1,...,sn)
+≤
+n
+∑
+i=1
+n−1
+i−1
+
+Ei−1En−i = 2En,
+so f(s) ≤En. Equality only occurs if P⊔V = {1,...,n},
+which happens if and only if s = ±tn−1.
+Remark.
+This result is a theorem of Niven, who
+deduced it from a formula for f(s) for arbitrary s,
+and independently de Bruijn (Permutations with given
+ups and downs, Nieuw Archief voor Wiskunde, 3/18(1)
+(1970), 61–65), who used the recursive approach de-
+scribed in the first solution. Beware that de Bruijn uses
+the term signature for what we call the descent pattern,
+but this risks confusion with the signature in the sense
+of group theory. A related concept in music theory is
+the Parsons code.
+The maximal values of f(s) form OEIS sequence
+A000111 (variously called zigzag numbers, up/down
+numbers, or Euler numbers).
+A6 First solution. As in the problem statement, assume
+throughout that k ≥1. For m ≥2 even and n ≥0, define
+cm,n := bm+n −bn,
+dm,n := 2(bm+n +bn)+1;
+since b0 = 0, we have
+b2k+1 −2b2k = c2k,2k −c2k,0.
+By induction on n, we have bn ≡n (mod 2); hence
+dm,n ≡1 (mod 4) (because m is even). By writing
+cm,n+1 = 2b2
+m+n +bm+n −2b2
+n −bn = cm,ndm,n,
+we obtain cm,n = cm,0Dm,n for Dm,n := ∏n−1
+i=0 dm,i.
+For n a positive integer, let v2(n) denote the 2-adic val-
+uation of n, i.e., the exponent of 2 in the prime factor-
+ization of n. We prove v2(c2k,i) = k +1 by immediately
+reducing to the case i = 0, then inducting on k. For k = 1
+we compute that c2,0 = 4. For k > 1, write
+c2k,0 = c2k−1,2k−1 +c2k−1,0 = c2k−1,0(D2k−1,0 +1);
+since D2k−1,0 ≡1 (mod 4), v2(D2k−1,0 +1) = 1.
+Since b2k+1 −2b2k = c2k,0(D2k,0 −1), it will now suffice
+to check that v2(D2k,0 −1) = k + 1. We first note that
+since v2(c2k,i) = v2(c2k,0) = k+1, we have b2k+i −bi ≡
+0 (mod 2k+1) and so d2k,i ≡4bi +1 (mod 2k+2). Con-
+sequently, for An := ∏n−1
+i=0 (4bi+1), we have D2k,0 ≡A2k
+(mod 2k+2); we thus have
+v2(D2k,0 −1) = k +1 ⇐⇒v2(A2k −1) = k +1.
+We prove that v2(A2k −1) = k + 1 by induction on k.
+For k = 1 we compute that A1 = 5. For k > 1, we use
+the congruence b2k−1+i ≡bi (mod 2k) to argue that
+Ak ≡
+2k−1−1
+∏
+i=0
+(4bi +1)2 = A2
+k−1
+(mod 2k+2).
+Writing Ak−1 = 1+2km for some odd integer m, we see
+that A2
+k−1 ≡1+2k+1m (mod 2k+2), proving the claim.
+Remark.
+One can similarly show that v2(cm,n) =
+v2(m)+1 for any even m.
+Second solution.
+(suggested by Victor Lie) Define
+f(x) = 2x2 + x + 1, so that bn+1 = f(bn) for n ≥0.
+Let fn be the n-fold composition of f, so that f1 = f,
+fn+1 = fn ◦f = f ◦fn, and b2k = f2k(0).
+
+
+
+
+4
+We first observe that for k ≥1,
+f2k(x) ≡x
+(mod 4,x3) :
+for k = 1, we calculate directly that
+f2(x) ≡4+5x+12x2
+(mod x3)
+and then the claim is immediate by induction.
+We next prove by induction on k that for k ≥1,
+f2k(x) ≡2k+1 +(1+2k+1)x
+(mod 2k+2,x2).
+The case k = 1 is again clear. To go from k to k + 1,
+write f2k(x) = A + Bx + x2Q(x) with A,B −1 ≡2k+1
+(mod 2k+2), Q(x) ≡0 (mod 4) and expand:
+f2k+1(x) = f2k(f2k(x))
+≡f2k(A+Bx)
+(mod x2)
+= A+B(A+Bx)+(A+Bx)2Q(x)
+≡A(B+1)+B2x+(A2 +2ABx)Q(x)
+(mod x2)
+≡2A+B2x
+(mod 2k+3)
+= 2A+(1+(B−1))2x
+≡2A+(1+2(B−1))x
+(mod 2k+3).
+This completes the induction. In the same notation,
+b2k+1 −2b2k = f2k+1(0)−2f2k(0) = f2k(A)−2A
+= A+BA+A2Q(A)−2A
+= (B−1)A+A2Q(A)
+≡22k+2
+(mod 22k+3).
+B1 First solution. By way of contradiction, suppose that
+there exist a red point P1 and a green point P2. Let P3,P4
+be the two points that form equilateral triangles with P1
+and P2. These cannot be both red (as P2 is the center of
+the circle through P1,P3,P4) or both green (as P1 is the
+center of the circle through P2,P3,P4). Without loss of
+generality, suppose that P3 is red and P4 is green.
+Now define points P5,...,P8 as follows.
+– Let P5 be the reflection of P2 across P1P4. This
+point cannot be green because P1 is the center of
+the circle through P2,P4,P5, so it must be red.
+– Let P6 be the reflection of P1 across P4P5. Let P7 be
+the reflection of P1 across P2P4. Neither of these
+points can be red because P4 is the center of the
+circle through P1,P5,P6,P7, so they must be green.
+– Let P8 be the reflection of P1 across P2P3. This
+point P8 cannot be red because P2 is the center of
+the circle through P1,P3,P8, so it must be green.
+Now P1 is red while P6,P7,P8 are green, a contradiction.
+P5
+P1
+P3
+P6
+P4
+P2
+P8
+P7
+Second solution.
+We prove more generally that for
+fixed positive integers k and ℓ, if the points of the plane
+are colored in k different colors subject to the condition
+that if ℓdistinct points on a circle are the same color,
+then so is the center, then again all points must be the
+same color.
+Suppose by way of contradiction that there are points of
+two distinct colors, say P1 (colored red) and P2 (colored
+green). Each circle centered at Pi then contains at most
+(k −1)ℓpoints that are not the color of P1 (namely, at
+most ℓpoint in each of the other k −1 colors). Now
+draw m distinct circles around each Pi, each of radius
+greater than the distance P1P2; these circles meet in 2m2
+distinct points. Of these points, at least 2m2 −m(k −
+1)ℓare red and at least 2m2 −m(k −1)ℓare green, but
+for m sufficiently large this accounts for more than 2m2
+points, a contradiction.
+B2 First solution. By writing
+x1 =
+R 1
+0 x f(x)dx
+R 1
+0 f(x)dx
+,
+x2 =
+R 1
+0 x f(x)2 dx
+R 1
+0 f(x)2 dx
+,
+we se that it suffices to show that I1 < I2 for
+I1 :=
+Z 1
+0 x f(x)dx
+Z 1
+0 f(x)2 dx
+
+,
+I2 :=
+Z 1
+0 f(x)dx
+Z 1
+0 x f(x)2 dx
+
+.
+By Fubini’s theorem, we can write each of I1 and I2 in
+terms of double integrals:
+I1 =
+ZZ
+[0,1]2 x f(x)f(y)2 dydx =
+ZZ
+[0,1]2 yf(y)f(x)2 dydx
+I2 =
+ZZ
+[0,1]2 f(x)yf(y)2 dydx =
+ZZ
+[0,1]2 f(y)x f(x)2 dydx,
+where in each case the second double integral is ob-
+tained from the first by switching the roles of x and y.
+By adding the two expressions for I2 and subtracting the
+two expressions for I1, we find that
+2(I2 −I1) =
+ZZ
+[0,1]2 f(x)f(y)(y−x)(f(y)−f(x))dydx.
+But since f is strictly increasing, (y−x)(f(y)−f(x)) ≥
+0 for all x,y, with equality only if x = y. We conclude
+that this final double integral is positive and thus that
+I1 < I2, as desired.
+
+
+
+
+5
+Second solution. Let S1 be the region in R3 defined by
+the inequalities
+0 ≤x ≤1, 0 ≤y ≤f(x), 0 ≤z ≤f(x1).
+This is a prism on the base R, so its centroid projects to
+the centroid of R. In particular, the centroid of S1 has
+x-coordinate x1.
+Let S2 be the region obtained from S1 by removing the
+subset
+0 ≤x < x1, 0 ≤y ≤f(x), f(x) < z ≤f(x1)
+and adding the subset
+x1 < x ≤1, 0 ≤y ≤f(x), f(x1) < z ≤f(x).
+Since we removed a region of positive volume to the left
+of the plane x = x1 and added a region of positive vol-
+ume to the right of it, the centroid of S2 has x-coordinate
+strictly greater than x1.
+Now note that S2 can be described as
+0 ≤x ≤1, 0 ≤y ≤f(x), 0 ≤z ≤f(x).
+Each cross-section of S2 parallel to the yz plane is a
+square with area 1/π times the area of the correspond-
+ing cross-section of the solid obtained by rotating R
+around the x-axis. Consequently, the x-coordinate of
+the centroid of S2 is the same as that of the solid of rev-
+olution, which is x2. This shows that x1 < x2.
+B3 Yes, S must contain all positive integers.
+First solution.
+We prove that n ∈S by strong induction on n. We have
+1 ∈S because S is nonempty and 1 divides 2025n −15n
+for every n ∈S. Now suppose that n > 1 and 1,...,n−
+1 ∈S. Write n = 3a5bd with a,b ≥0 and gcd(15,d) = 1,
+and define c = max(a,b). Since d is coprime to 135,
+we have 135k ≡1 (mod d) for any k divisible by φ(d)
+(writing φ for the Euler totient function). If c > 0, then
+(3c −1)d > cd ≥c, yielding
+φ(d) ≤d < 3cd −c ≤n−c
+and so c < n −φ(d); the same holds for c = 0 because
+φ(d) ≤φ(n) < n for n > 1. Consequently, for
+k := φ(d)⌊(n−1)/φ(d)⌋> n−1−φ(d) ≥c,
+n divides 15k(135k −1) = 2025k −15k and so n ∈S.
+Second solution. (suggested by Evan Dummit) Define
+the sequence {ai} by
+a0 = 1,ai+1 = 2025ai −15ai
+(i ≥0).
+By induction on i, ai divides ai+1: this is obvious for
+i = 0, while for the induction step we apply the identity
+xmd −ymd = (xm −ym)(xm(d−1) +···+ym(d−1))
+to see that if ai divides ai+1, then 2025ai −15ai divides
+2025ai+1 −15ai+1.
+We prove that every positive integer divides some ai.
+Suppose by way of contradiction that this fails, and let n
+be the smallest positive integer not dividing any ai. This
+n cannot equal 1. Let p be the smallest prime factor of n,
+and write n = pem with m coprime to p; then m < n and
+so m divides some ai, and hence every subsequent ai (by
+the previous paragraph). If pe < n then pe also divides
+all sufficiently large ai, as then does lcm(pe,m) = n,
+a contradiction; hence n = pe is a prime power. We
+cannot have p = 3 or p = 5 because the ai tend to ∞
+and ai+1 is divisible by 15ai; hence n is coprime to 135.
+Since φ(n) < n, φ(n) must divide some ai; but now n
+divides 135ai −1 and hence also ai+1, again a contra-
+diction.
+B4 First solution. For i, j ∈{1,...,n}, define
+di,j = min{|i−i′|+|j −j′|: ai′,j′ = 0};
+this measures the distance from (i, j) to the set of (i′, j′)
+where ai′,j′ = 0 in the taxicab metric. It follows from
+conditions (b) and (c) that ai,j ≤di,j; moreover, di,j also
+satisfies conditions (a)–(c) with the same value of N.
+Consequently, it is sufficient to prove S ≤(n + 2)N/3
+when ai,j = di,j for all i, j, i.e., when A is a taxicab ma-
+trix in addition to satisfying (a)–(c). We will prove this
+by induction on n, checking the base case n = 2 by ver-
+ifying that S ≤(n+2)N/3 when A is one of
+
+0 0
+0 0
+
+,
+
+0 0
+0 1
+
+,
+
+0 0
+1 1
+
+,
+
+0 1
+0 1
+
+,
+
+0 1
+1 2
+
+.
+Alternatively, one can extend the problem to n = 1 by
+specifying that in that case a1,1 ∈{0,1}, and then the
+induction step will also cover n = 2.
+Let ck denote the number of entries of A equal to k. We
+next prove that ck > ck+1 for any k > 0 with ck > 0, by
+showing that the following recipe defines an injective
+but not surjective map from pairs (i, j) with ai,j = k+1
+to pairs (i, j) with ai,j = k: map (i, j) to (i −1, j) if
+ai−1,j = k and to (i−1, j−1) otherwise. To confirm that
+this map is well-defined, injective, and not surjective,
+we must check four points.
+– The assigned value belongs to {1,...,n} ×
+{1,...,n}. This is only an issue when i = 1 or
+j = 1, but in those cases conditions (a)–(c) im-
+ply that ai,j ≤1. Consequently, we cannot have
+ai,j = k +1 for k > 0.
+– The assigned value (i′, j′) satisfies ai′,j′ = k. This
+is clear when (i′, j′) = (i −1, j). Otherwise, we
+have ai−1,j = k+1 and (i′, j′) = (i−1, j−1). Now
+comparing with ai,j shows that ai,j−1 ∈{k,k+1},
+but ai,j−1 = k + 1 would force ai,j = k + 2 be-
+cause A is a taxicab matrix; hence ai,j−1 = k. Fi-
+nally, comparing with ai−1,j and ai,j−1 shows that
+ai−1,j−1 = k.
+
+
+
+
+6
+– No value (i, j) with ai,j = k can occur as the im-
+age of both (i+1, j) and (i+1, j+1). This would
+imply firstly ai+1,j = k + 1 and secondly ai,j+1 =
+ai+1,j+1 = k + 1, but these cannot both hold: be-
+cause A is a taxicab matrix, ai+1,j = ai,j+1 = k+1
+would force ai+1,j+1 = k +2.
+– There is a value (i, j) with ai,j = k that is not as-
+signed. To wit, every row containing k + 1 also
+contains k; so for the largest i for which ai,j =
+k +1 for some j, then there also exists j such that
+ai,j = k and the pair (i, j) cannot be assigned.
+Returning to the induction step, subtracting 1 from all
+nonzero entries and deleting the first row and column
+yields another taxicab matrix.
+As this operation re-
+places S,N,n with S −N,N −c1,n−1 respectively, the
+induction hypothesis implies that
+S−N ≤n+1
+3
+(N −c1),
+and so it will suffice to prove that
+N ≤N −c1
+3
++ n+2
+3
+c1 ⇐⇒2N ≤(n+1)c1.
+This is apparent if c1 ≥n because N ≤n(n+1)
+2
+. Other-
+wise, the nonzero values of ck form a strictly decreasing
+sequence starting with c1 and summing to N, and so
+N ≤c1(c1 +1)
+2
+≤(n+1)c1
+2
+.
+Second solution. (Art of Problem Solving, user hliu1)
+Let B (resp. C) be the matrix obtained from A by re-
+versing the nonzero entries in each row (resp. column),
+keeping the zero entries in the same positions. Since the
+entries of B and C are permutations of the entries of A,
+the sum of entries of A+B+C equals 3S.
+Since ai,j = 0 when i+ j ≤n and ai,j+1,ai+1,j ≤ai,j +1,
+by induction on i+ j we obtain
+ai,j̸ = 0 =⇒ai,j ≤i+ j −n.
+Next, note that the first nonzero entry in each row of A
+is 1, so bi,n ≤1. Since bi,j ≤bi,j+1 +1 for j < n,
+ai,j̸ = 0 =⇒bi,j ≤n+1−j.
+By similar logic with the rows and columns reversed,
+ai,j̸ = 0 =⇒ci,j ≤n+1−i.
+Summing yields
+ai,j̸ = 0 =⇒ai,j +bi,j +ci,j ≤n+2.
+Now summing over the nonzero entries of A + B +C
+yields 3S ≤(n+2)N as desired.
+Remark. The second solution gives rise to an analo-
+gous statement about k-dimensional arrays of nonnega-
+tive integers for any k.
+B5 Let f(p) denote the number of k ∈{1,..., p −2} such
+that I(k + 1) < I(k). We prove that f(p) > p
+4 −1 for
+p > 3 by deriving an exact formula for f(p).
+In the field Fp we have the identity
+1
+k +1 +
+1
+1/k +1 = 1
+(k̸ = −1).
+This implies that for k = 1,..., p−2,
+I(k +1)+I(I(k)+1) = p+1 :
+the left-hand side is congruent to 1 modulo p, but each
+summand is in {1,..., p −1} so the sum lies strictly
+between 1 and 2p+1.
+Since we cannot have I(k +1) = I(k), we can interpret
+f(p) as the number of k ∈{1,..., p−2} such that I(k+
+1) < I(k)+1, or equivalently
+I(k)+1+I(I(k)+1) > p+1.
+Set m := I(k) + 1; as k runs over {1,..., p −2}, I(k)
+also runs over {1,..., p−2} (because I(p−1) = p−1)
+and so m runs over {2,..., p −1}. Consequently, f(p)
+counts m ∈{2,..., p−1} such that
+m+I(m) > p+1,
+or equivalently m ∈{1,..., p −1} since m = 1 never
+satisfies the condition.
+By writing I(p−m) = p−I(m), we see that
+p−m+I(p−m) = 2p−(m+I(m)).
+Consequently, exactly one of m + I(m) > p + 1 or p −
+m + I(p −m) > p + 1 holds unless m + I(m) ∈{p −
+1, p, p+1}. By symmetry, f(p) equals p−1
+2
+minus half
+the number of m ∈{1,..., p−1} with m+I(m) ∈{p−
+1, p, p+1}.
+Since p > 3, m+I(m) = p±1 if and only if m2 ±m+
+1 = 0 in Fp; for each sign, we get 2 solutions if p ≡1
+(mod 3) and 0 otherwise. Similarly, m + I(m) = p if
+and only if m2 +1 = 0 in Fp; we get 2 solutions if p ≡1
+(mod 4) and 0 otherwise. Hence f(p) equals
+p−1
+2
+−(2 if p ≡1 (mod 3))−(1 if p ≡1 (mod 4)).
+In particular, f(p) −
+  p
+4 −1
+
+≥p−1
+2
+−2 −p
+4 = p−10
+4
+.
+This proves the claim for p ≥11; for p = 5,7 we com-
+pute directly that f(p) = 1 > p
+4 −1.
+B6 The largest such constant is r = 1
+4. This value works
+because we may take g(n) = n2.
+By way of contradiction, suppose such a function g ex-
+ists for some r > 1
+4. Since g takes positive integer val-
+ues, g(n+1)−g(n) > g(g(n))r > 0 for all n.
+
+
+
+
+7
+We next note that for s ∈[0,∞) the minimum of rs2 +
+1−s is 1−1
+4r > 0 (achieved at s = 1
+2r), so the sequence
+s0 = 0,
+sn+1 = rs2
+n +1
+is strictly increasing and unbounded.
+In the following arguments, we make a number of state-
+ments over positive integers n and an auxiliary real pa-
+rameter s ≥0. For notational convenience, we adopt the
+convention that ∗always represents a positive constant
+dependent on s but not n, but no two appearances of ∗
+necessarily represent the same positive constant.
+We next prove that for any s ≥0, we have g(n) ≥ns for
+n ≥∗. This is evident for s = 0; since the sequence {sn}
+is unbounded, it is sufficient to “induct” by deducing
+that the claim for some s implies the same for rs2+1−ε
+for any ε > 0. To wit, if g(n) ≥∗ns for n ≥∗, then by
+telescoping and monotonicity, for n ≥∗we have
+g(n) ≥
+n−1
+∑
+m=∗
+g(g(m))r ≥
+n−1
+∑
+m=∗
+g(⌊∗ms⌋)r
+≥
+n−1
+∑
+m=∗
+(∗ms2)r ≥∗nrs2+1 ≥nrs2+1−ε.
+Applying the previous paragraph for some s > 4, for
+n ≥∗we obtain
+g(n) > g(n)−g(n−1) ≥g(g(n−1))r
+> g((n−1)s)r > g(n4)1/4
+and thus g(n4) < g(n)4. Fix some n ≥∗and choose M
+for which g(n) < nM; we can then induct on k to obtain
+g(n4k) < (n4k)M, contracting the previous paragraph.
+Remark. There are numerous paths from the bound
+g(n) ≥ns to the final contradiction. We give one alter-
+native here: for some s > 16, for n ≥∗we have
+g(n) > g(n)−g(n−1) ≥g(g(n−1))r
+≥g(n−1)rs ≥g(n−1)4s−1g(n−1)
+≥3g(n−1),
+yielding g(n) > 2n and hence (still for n ≥∗)
+g(n) > g(n)−g(n−1) ≥g(g(n−1))r
+≥g(2n)r ≥g(2n −1)r2s
+≥g(2n−1)16s−1g(2n−1)
+> 2g(2n−1 −1) ≥2g(n),
+a contradiction.
+
+
+
+
