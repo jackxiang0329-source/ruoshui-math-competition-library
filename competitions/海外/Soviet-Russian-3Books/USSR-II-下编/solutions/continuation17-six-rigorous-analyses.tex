@@ -1,0 +1,282 @@
+% 第17轮：仅分析下编仓库已存的六条来源题；不宣称重新核对原三册PDF。
+% 新编证明、严格反例与现存题面分离；无原书扫描的地方明确提示。
+\chapter{第17轮：嵌套根式、下标反例、算子恒等式与傅里叶系数}
+
+\solproblem{7-p11}{两问嵌套根式：定值极限与变参数充分条件}
+先处理固定的 \(a\ge1\)。
+按题目递归，\(x_1=\sqrt a\)，
+\(x_{n+1}=\sqrt{a+x_n}\)。
+因 \(x_2>x_1\) 且平方根函数递增，
+归纳得 \(x_n\) 递增。
+设
+\[
+ L=\frac{1+\sqrt{1+4a}}2.
+\]
+它满足 \(L=\sqrt{a+L}\)，
+且 \(0<x_1\le L\)。
+归纳得 \(x_n\le L\)，
+所以单调收敛定理和递推连续性给出
+\[
+ \boxed{\lim_{n\to\infty}x_n
+ =\frac{1+\sqrt{1+4a}}2}.
+\]
+
+再考虑 \(a_j>1\) 且
+\[
+ \ell=\lim_{j\to\infty}
+ \frac{\ln(\ln a_j)}j<\ln2.
+\]
+这里的极限亦允许为 \(-\infty\)。
+取 \(0<\delta<\ln2-\ell\)（若 \(\ell=-\infty\)，
+任取 \(0<\delta<\ln2\)），
+则充分大的 \(j\) 满足
+\(\ln(\ln a_j)\le j(\ln2-\delta)\)。
+于是
+\[
+ 0<\frac{\ln a_j}{2^j}\le e^{-\delta j}
+ \longrightarrow0,
+ \qquad a_j^{1/2^j}\longrightarrow1.
+\]
+故存在有限的
+\[
+ M=\sup_{j\ge1}a_j^{1/2^j}\ge1.
+\]
+记截断的尾部根式
+\[
+ R_{n,n}=\sqrt{a_n},\qquad
+ R_{j,n}=\sqrt{a_j+R_{j+1,n}}\quad(j<n).
+\]
+因 \(a_j\le M^{2^j}\)，
+逆向归纳可证
+\[
+ R_{j,n}\le2M^{2^{j-1}}.
+\]
+在 \(j=n\) 显然成立；
+若在 \(j+1\) 成立，则
+\[
+ R_{j,n}\le
+ \sqrt{M^{2^j}+2M^{2^j}}
+ =\sqrt3\,M^{2^{j-1}}
+ \le2M^{2^{j-1}}.
+\]
+特别是 \(x_n=R_{1,n}\le2M\)。
+加入新的正项 \(a_{n+1}\)
+只会使截断根式增加，故
+\(x_n\) 单调不减且有界，从而收敛。
+\qcflag{仅证明现存题面第二问的充分条件，
+不擅自将其改写成必要充分条件；
+原书印刷答案仍待核。}
+
+\solproblem{28-p13}{所有正首项整系数二次下标也不能迫使数列趋零}
+回答为\emph{不能}。对 \(n\ge3\) 定义
+\[
+ x_n=\sin\!\bigl(\pi\log_2(\ln n)\bigr),
+ \qquad x_1=x_2=0.
+\]
+任取固定的非负整数系数、次数恰为
+二次的多项式
+\[
+ p(t)=At^2+Bt+C,\qquad
+ A\ge1,\quad B,C\ge0.
+\]
+当 \(n\to\infty\) 时，
+\[
+ \ln p(n)=2\ln n+\ln A+o(1),
+\]
+因而
+\[
+ \log_2(\ln p(n))
+ =1+\log_2(\ln n)+o(1).
+\]
+利用正弦函数的全局 Lipschitz 性，
+\[
+ \begin{aligned}
+ x_{p(n)}
+ &=\sin\!\bigl(\pi+
+      \pi\log_2(\ln n)+o(1)\bigr)\\
+ &=-x_n+o(1).
+ \end{aligned}
+\]
+所以\emph{对每个}题设所说的二次
+多项式都有
+\[
+ \boxed{x_n+x_{p(n)}\longrightarrow0}.
+\]
+但是 \(x_n\) 不趋于零。
+例如取
+\[
+ N_k=\left\lfloor
+ \exp\!\left(2^{\,2k+1/2}\right)
+ \right\rfloor.
+\]
+由取整引起的对数误差趋零，
+\(\log_2\ln N_k=2k+\tfrac12+o(1)\)，
+故 \(x_{N_k}\to1\)。
+这就给出显式、统一适用于所有
+固定二次多项式的严格反例。
+\qcflag{“二次多项式”按首项系数严格正、
+其余系数非负理解；若原书容许退化为
+\(p(t)=t\)，结论会改变，须核对印文。}
+
+\solproblem{20-p18}{Euler型微分算子作用于高阶零点}
+设 \(D=\mathrm d/\mathrm dx\)，
+\(T=(x+1)D\)。
+对任意光滑 \(g\)，利用乘积求导法则
+可归纳得
+\[
+ T^ng=(x+1)^ng^{(n)}
+     +\sum_{j=0}^{n-1}P_{n,j}(x)g^{(j)}(x),
+\]
+其中 \(P_{n,j}\) 是多项式：
+归纳时最高阶项
+\((x+1)^{n+1}g^{(n+1)}\)
+只能由 \(T\) 作用于前一步的
+最高阶导数项产生。
+
+令 \(g(x)=(x^k-1)^n\)。
+由
+\(x^k-1=k(x-1)+O((x-1)^2)\)，
+\[
+ g(x)=k^n(x-1)^n+O((x-1)^{n+1}),
+\]
+故 \(g^{(j)}(1)=0\ (j<n)\)，且
+\(g^{(n)}(1)=n!k^n\)。
+代回得
+\[
+ \boxed{\varphi(1)
+ =\bigl[T^n(x^k-1)^n\bigr]_{x=1}
+ =2^n n!k^n}.
+\]
+
+\solproblem{26-p19}{用广义二项式系数证明整除性}
+在 \(x=0\) 的邻域，
+\(f(x)=(1+x)^x\) 解析，并且
+\[
+ (1+x)^x=\sum_{k=0}^{\infty}
+ \binom{x}{k}x^k
+ =1+\sum_{k=1}^{\infty}
+ \frac{x^k}{k!}
+ \underbrace{x(x-1)\cdots(x-k+1)}_{(x)_{\underline k}}.
+\]
+这些等式由 \(|x|<1\) 时的
+广义二项式定理得到。
+对于 \(k\ge1\)，
+\((x)_{\underline k}\) 是
+具有整数系数、常数项为零的多项式，
+所以 \(x^k(x)_{\underline k}\)
+的最低次数至少为 \(k+1\)。
+因此当 \(n\ge2\)，
+求 \(x^n\) 系数只涉及
+\(1\le k\le n-1\)，并有
+\[
+ \frac{f^{(n)}(0)}n
+ =(n-1)![x^n]f(x)
+ =\sum_{k=1}^{n-1}
+ \frac{(n-1)!}{k!}
+ [x^{n-k}](x)_{\underline k}
+ \in\mathbb Z.
+\]
+最后一个结论成立是因为
+\((n-1)!/k!\) 与
+\([x^{n-k}](x)_{\underline k}\)
+均为整数。
+而 \(f'(0)=0\)，也被 \(1\) 整除。
+所以对每个 \(n\ge1\)，
+\[
+ \boxed{f^{(n)}(0)\in n\mathbb Z}.
+\]
+
+\solproblem{24-p23}{现存曲线面积不等式方向错误：光滑单调反例}
+源题要求对每个
+\(f\in C^1[0,a]\)，
+\(f(0)=0,\ f(a)=b>0\)，
+\(f,f'\ge0\) 有
+\[
+ 2\int_0^a f(x)\sqrt{1+f'(x)^2}\,\mathrm dx
+ \le b\sqrt{a^2+b^2}.
+\]
+取 \(a=b=1\)，
+\[
+ f(x)=1-(1-x)^3
+ \quad(0\le x\le1).
+\]
+则 \(f(0)=0,\ f(1)=1\)，
+\(f(x)\ge0\)，
+\(f'(x)=3(1-x)^2\ge0\)，
+并且 \(f\) 是多项式，当然属于 \(C^1\)。
+利用 \(\sqrt{1+f'^2}\ge1\)，
+\[
+ \begin{aligned}
+ 2\int_0^1f(x)\sqrt{1+f'(x)^2}\,\mathrm dx
+ &\ge2\int_0^1[1-(1-x)^3]\,\mathrm dx\\
+ &=\frac32>\sqrt2
+ =b\sqrt{a^2+b^2}.
+ \end{aligned}
+\]
+即\emph{完全满足现存题设的函数}
+严格违反题目声称的不等式。
+\qcflag{必须核对原书是否要求凸性、
+凹性、附加边界或不等号反向；
+当前只对现存仓库字面给出严格反证，
+不称原著原题错误。}
+
+\solproblem{40-p25}{正弦级数为可积函数傅里叶级数的必要条件}
+实际上只需 \(a_n\ge0\)，
+不必用到单调递减。
+记
+\[
+ S_N(x)=\sum_{n=1}^N\frac{\sin nx}{n}.
+\]
+证明存在与 \(N,x\) 无关的常数
+\(C\) 使
+\(\sup_{N\ge1,\,x\in[0,2\pi]}|S_N(x)|\le C\)。
+由 \(\sin(n(2\pi-x))=-\sin nx\)，
+只须考虑 \(0<x\le\pi\)。
+取 \(m=\max(1,\lfloor1/x\rfloor)\)。
+前 \(m\) 项当 \(x\le1\) 时
+由 \(|\sin nx|\le nx\)
+得绝对和至多 \(mx\le1\)；
+当 \(x>1\) 时 \(m=1\)，
+也有绝对和至多 \(1\)。
+另一方面，等比数列求和给出
+\[
+ \left|\sum_{n=r}^s\sin nx\right|
+ \le\frac1{|\sin(x/2)|}
+ \le\frac{\pi}{x}.
+\]
+对 \(n>m\) 的尾部使用
+Abel分部求和法，得到
+\[
+ \left|\sum_{n=m+1}^N\frac{\sin nx}{n}\right|
+ \le\frac{2\pi}{x(m+1)}
+ \le2\pi.
+\]
+当 \(N\le m\) 直接使用前述估计。
+因此可取 \(C=1+2\pi\)；
+端点 \(x=0,2\pi\) 显然成立。
+
+若原级数确实是某
+\(F\in L^1[0,2\pi]\)
+的傅里叶正弦级数，则其系数满足
+\[
+ a_n=\frac1\pi\int_0^{2\pi}
+ F(x)\sin nx\,\mathrm dx.
+\]
+于是每个 \(N\) 都有
+\[
+ \sum_{n=1}^N\frac{a_n}{n}
+ =\frac1\pi\int_0^{2\pi}
+ F(x)S_N(x)\,\mathrm dx
+ \le\frac{C}{\pi}\|F\|_{L^1},
+\]
+这里左端非负。
+但题设给出
+\(\sum a_n/n=+\infty\)，
+与上面的统一有界性矛盾。
+故所给正弦级数
+\[
+ \boxed{\text{不可能是任何 }L^1
+ \text{ 函数的傅里叶正弦级数}}.
+\]
+\qcflag{该证明针对现存题面，
+不代表其原书答案页已复核。}
