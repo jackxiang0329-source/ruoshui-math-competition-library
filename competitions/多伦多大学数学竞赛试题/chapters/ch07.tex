@@ -1,0 +1,940 @@
+\chapter{线性代数}
+
+\section*{\hypertarget{sol-2001-4}{}2001:4}
+设 $V$ 为定义在开区间 $(-\pi/2,\pi/2)$ 上的所有连续实值函数构成的向量空间，其中两函数之和以及函数与实标量之积按通常方式定义。
+\begin{enumerate}[(a)]
+\item 证明集合 $\{\sin x,\cos x,\tan x,\sec x\}$ 线性无关。
+\item 设 $W$ 为由 (a) 中四个三角函数生成的线性空间，$T$ 为 $W$ 到 $V$ 上由
+\[
+T(\sin x)=\sin^{2}x,\quad T(\cos x)=\cos^{2}x,\quad T(\tan x)=\tan^{2}x,\quad T(\sec x)=\sec^{2}x
+\]
+确定的线性变换。求 $T$ 的核的一组基。
+\end{enumerate}
+
+\begin{solution}
+\textbf{解法 1.}
+(a) 设 $a\sin x+b\cos x+c\tan x+d\sec x=0$ 对 $x\in(-\pi/2,\pi/2)$ 恒成立。则在 $0,\pi/6,\pi/4,\pi/3$ 处代入该方程，得关于 $a,b,c,d$ 的四元线性方程组，其唯一解为 $a=b=c=d=0$。
+
+(b) 由于 $\sin^{2}x+\cos^{2}x=1$ 且 $1+\tan^{2}x=\sec^{2}x$，由 $T$ 的线性性，显然 $T(\sin x+\cos x+\tan x-\sec x)=0$。另一方面，通过在 (a) 中使用的三个 $x$ 值处代入，可见 $\{\sin^{2}x,\cos^{2}x,\tan^{2}x\}$ 线性无关。于是 $T$ 的零度至少为 $1$，$T$ 的秩至少为 $3$。故 $T$ 的核的维数为 $1$，必为 $\{\sin x+\cos x+\tan x-\sec x\}$ 的张成。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 2.}
+(a)
+\[
+a\sin x+b\cos x+c\tan x+d\sec x=0\ (\forall x)
+\]
+\[
+\Leftrightarrow a\sin x\cos x+b\cos^{2}x+c\sin x+d=0\ (\forall x)
+\]
+\[
+\Leftrightarrow \sin x(a\cos x+c)=-(b\cos^{2}x+d)\ (\forall x)
+\]
+\[
+\Rightarrow (1-\cos^{2}x)(a^{2}\cos^{2}x+2ac\cos x+c^{2})=b^{2}\cos^{4}x+2bd\cos^{2}x+d^{2}\ (\forall x)
+\]
+\[
+\Leftrightarrow (b^{2}+a^{2})\cos^{4}x+2ac\cos^{3}x+(c^{2}-a^{2}+2bd)\cos^{2}x-2ac\cos x+(d^{2}-c^{2})=0\ (\forall x)
+\]
+\[
+\Leftrightarrow a=b=c=d=0,
+\]
+由此得线性无关性。（注意左边是关于 $\cos x$ 的多项式，在无穷多个值处为零。）
+
+(b) $a\sin x+b\cos x+c\tan x+d\sec x$ 属于 $T$ 的核
+\[
+\Leftrightarrow a\sin^{2}x+b\cos^{2}x+c\tan^{2}x+d\sec^{2}x=0\ (\forall x)
+\]
+\[
+\Leftrightarrow a+(b-a)\cos^{2}x+(c+d)\sec^{2}x-c=0\ (\forall x)
+\]
+\[
+\Leftrightarrow (a-c)+(b-a)\cos^{2}x+(c+d)\sec^{2}x=0\ (\forall x)
+\]
+\[
+\Leftrightarrow (b-a)\cos^{4}x+(a-c)\cos^{2}x+(c+d)=0\ (\forall x)
+\]
+\[
+\Leftrightarrow b=a=c=-d,
+\]
+这成立当且仅当 $a\sin x+b\cos x+c\tan x+d\sec x$ 是 $\sin x+\cos x+\tan x-\sec x$ 的倍数。故 $T$ 的零度为 $1$，秩为 $3$。$T$ 的核的一组基由函数 $\sin x+\cos x+\tan x-\sec x$ 组成。
+\end{solution}
+
+\section*{\hypertarget{sol-2002-7}{}2002:7}
+证明 $\R$ 上的向量空间不是有限个真子空间的并。
+
+\begin{solution}
+\textbf{解法 1.} 设 $V$ 为 $\R$ 上的向量空间。假设 $V=\bigcup_{i=1}^{n}V_i$，其中每个 $V_i$ 是真子空间。设 $n$ 为极小值。设 $u\in V_1\setminus\bigcup_{i=2}^{n}V_i$ 且 $v\notin V_1$。则对每个实数 $t$，$u+tv\notin V_1$（否则 $v\in V_1$）。因此，对每个 $t$，存在 $i\ge 2$ 使 $u+tv\in V_i$。由于只有有限多个 $V_i$，存在 $i\ge 2$ 与两个互异的 $s,t$ 使 $u+sv,u+tv\in V_i$。则 $(s-t)v\in V_i$，故 $v\in V_i$，矛盾于 $v\notin V_1$ 且 $v\notin\bigcup_{i=2}^{n}V_i$（由 $n$ 的极小性，$V_1$ 不被其他 $V_i$ 覆盖，故可取 $v$ 不属于任何 $V_i$）。矛盾。
+\end{solution}
+
+\section*{\hypertarget{sol-2002-8}{}2002:8}
+(a) 设 $P$ 为 $n\times n$ 非奇异矩阵，$u$ 和 $v$ 为具有 $n$ 个分量的列向量。矩阵 $v^{t}P^{-1}u$ 为 $1\times 1$ 矩阵，因而可等同于一个标量。设其值不等于 $-1$。证明矩阵 $P+uv^{t}$ 非奇异，且
+\[
+(P+uv^{t})^{-1}=P^{-1}-\frac{1}{\alpha}P^{-1}uv^{t}P^{-1},
+\]
+其中 $v^{t}$ 表示 $v$ 的转置，$\alpha=1+v^{t}P^{-1}u$。
+(b) 说明当 $\alpha=0$ 时的情况。
+
+\begin{solution}
+(a)
+\[
+(P+uv^{t})P^{-1}(I-\alpha^{-1}uv^{t}P^{-1})=(I+uv^{t}P^{-1})(I-\alpha^{-1}uv^{t}P^{-1})
+=I+uv^{t}P^{-1}-\alpha^{-1}uv^{t}P^{-1}-\alpha^{-1}uv^{t}P^{-1}uv^{t}P^{-1}
+\]
+\[
+=I+uv^{t}P^{-1}-\alpha^{-1}uv^{t}P^{-1}-\alpha^{-1}u(v^{t}P^{-1}u)v^{t}P^{-1}
+=I+uv^{t}P^{-1}-\alpha^{-1}uv^{t}P^{-1}-\alpha^{-1}(\alpha-1)uv^{t}P^{-1}
+\]
+\[
+=I+uv^{t}P^{-1}-uv^{t}P^{-1}=I.
+\]
+故 $P+uv^{t}$ 非奇异且其逆为 $P^{-1}(I-\alpha^{-1}uv^{t}P^{-1})=P^{-1}-\alpha^{-1}P^{-1}uv^{t}P^{-1}$。
+
+(b) 若 $\alpha=0$，即 $v^{t}P^{-1}u=-1$，则 $P+uv^{t}$ 是奇异的。事实上，$P+uv^{t}$ 是 $P$ 左乘 $I+P^{-1}uv^{t}$，而 $I+P^{-1}uv^{t}$ 有零空间（因 $(I+P^{-1}uv^{t})u=u+P^{-1}u(v^{t}u)$... 更直接地，$(P+uv^{t})(P^{-1}u)=u+u(v^{t}P^{-1}u)=u-u=0$，故 $P^{-1}u\ne 0$ 是 $P+uv^{t}$ 的零向量）。故 $P+uv^{t}$ 奇异。
+\end{solution}
+
+\section*{\hypertarget{sol-2003-8}{}2003:8}
+三个 $m\times n$ 矩阵 $A$、$B$ 和 $A+B$ 的秩均为 $1$。证明要么 $A$ 与 $B$ 的所有行都是同一个向量的倍数，要么 $A$ 与 $B$ 的所有列都是同一个向量的倍数。
+
+\begin{solution}
+\textbf{解法 1.} 设 $A=(a_{ij})$ 与 $B=(b_{ij})$。因 $A,B,A+B$ 的秩均为 $1$，可写 $A=(u_i w_j)$，$B=(v_i w_j)$ 且 $A+B=((u_i+v_i)w_j)$ 或类似的列向量形式。
+
+更具体地，设 $A=u a^{t}$ 与 $B=v b^{t}$，其中 $u=(u_i),v=(v_i)$ 为列向量，$a=(a_j),b=(b_j)$ 为列向量（这里 $a^{t},b^{t}$ 为行）。由于 $A+B$ 的秩为 $1$，存在列向量 $w$ 与标量 $c_i$ 使第 $i$ 行为 $c_i w$，即 $a_i u+b_i v=c_i w$（$a_i,b_i$ 为 $a,b$ 的第 $i$ 个分量，$w$ 为行向量）。
+
+若 $\{u,v\}$ 线性相关，则 $A$ 与 $B$ 的行都是同一向量的倍数。否则 $\{u,v\}$ 线性无关，则对每个 $i$ 有 $a_i=p c_i$，$b_i=q c_i$，其中 $p=\dfrac{w_1 v_2-w_2 v_1}{u_1 v_2-u_2 v_1}$ 与 $q=\dfrac{u_1 w_2-u_2 w_1}{u_1 v_2-u_2 v_1}$ 与 $i$ 无关（通过取前两个分量）。故 $A$ 与 $B$ 的列（即 $a$ 与 $b$）都是同一向量（$c$）的倍数。结论得证。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 2.} 设 $A=ua^{t}$ 与 $B=vb^{t}$，其中 $a=(a_j)$，$b=(b_j)$，$u=(u_i)$，$v=(v_i)$ 为列向量。若 $\{u,v\}$ 线性相关，则 $A+B,A,B$ 的列互为倍数，结论成立。否则设 $\{u,v\}$ 线性无关。$A$ 与 $B$ 的第 $i$ 列分别为 $a_i u$ 与 $b_i v$。由于 $A+B$ 的秩为 $1$，存在列向量 $w$ 与标量 $c_i$ 使
+\[
+a_i u+b_i v=c_i w
+\]
+对每个 $i$ 成立。若 $c_i=0$，则 $a_i=b_i=0$。由于不全为零，不失一般性设 $c_1\ne 0$ 且 $a_1\ne 0$。
+
+对每个 $i,j$，
+\[
+c_i(a_j u+b_j v)-c_j(a_i u+b_i v)=c_i(c_j w)-c_j(c_i w)=0
+\]
+\[
+\Rightarrow(c_i a_j-c_j a_i)u+(c_i b_j-c_j b_i)v=0
+\]
+\[
+\Rightarrow c_i a_j=c_j a_i\ \text{且}\ c_i b_j=c_j b_i.
+\]
+若 $c_i\ne 0$，取 $j=1$，得 $b_i=(a_i/a_1)b_1$ 且 $a_i=(a_i/a_1)a_1$。由于这对 $i=1$ 与 $c_i=0$ 时也成立，故向量 $b$ 与 $a$ 平行，$A+B$ 的行是这些平行向量的倍数之和。结论得证。
+\end{solution}
+
+\section*{\hypertarget{sol-2004-5}{}2004:5}
+设 $A$ 为行列式等于 $1$ 的 $n\times n$ 矩阵。设 $B$ 为将 $A$ 的每个元素都加上 $1$ 所得到的矩阵。证明 $B$ 的行列式等于 $1+s$，其中 $s$ 为 $A^{-1}$ 的 $n^{2}$ 个元素之和。
+
+\begin{solution}
+\textbf{解法 1.} 先作一般观察。设 $U=(u_{ij})$ 与 $V=(v_{ij})$ 为两个 $n\times n$ 矩阵。则 $\det(U+V)$ 是 $2^{n}$ 个 $n\times n$ 矩阵 $W_S$ 的行列式之和，其中 $S$ 是 $\{1,2,\ldots,n\}$ 的子集，$W_S$ 的第 $(i,j)$ 个元素当 $i\in S$ 时为 $u_{ij}$、当 $i\notin S$ 时为 $v_{ij}$。在特例 $U=A$、$V=E$（每个元素均为 $1$ 的矩阵）中，$W_S$ 除 $S=\{1,2,\ldots,n\}$ 或 $S=\{1,2,\ldots,n\}\setminus\{k\}$（某整数 $k$）外都为零。前一情形 $\det W_S=\det A=1$；后一情形 $W_S$ 除第 $k$ 行外各列与 $A$ 对应行相同，而第 $k$ 行全为 $1$，故其行列式等于 $A_{k,1}+A_{k,2}+\cdots+A_{k,n}$，其中 $A_{ij}$ 是 $a_{ij}$ 在 $\det A$ 展开中的余子式。于是
+\[
+\det(A+E)=\det A+\sum_{k=1}^{n}\sum_{l=1}^{n}A_{kl}=1+\sum_{i,j}A_{ij},
+\]
+即为所求。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 2.} [R. Barrington Leigh] 设 $A^{-1}=(c_{ij})$，$d_j=\sum_{i=1}^{n}c_{ij}$ 为 $A^{-1}$ 的第 $j$ 列和（$1\le j\le n$）。设 $E$ 为所有元素均为 $1$ 的 $n\times n$ 矩阵，故 $B=A+E$。观察到 $E=(1,1,\ldots,1)^{t}(1,1,\ldots,1)$。则
+\[
+\det B=(\det B)(\det A)^{-1}=\det(BA^{-1})
+=\det[(A+E)A^{-1}]=\det[I+(1,1,\ldots,1)^{t}(1,1,\ldots,1)(c_{ij})]
+=\det[I+(1,1,\ldots,1)^{t}(d_1,d_2,\ldots,d_n)].
+\]
+于是需计算矩阵
+\[
+\begin{pmatrix}
+1+d_1 & d_2 & \cdots & d_n\\
+d_1 & 1+d_2 & \cdots & d_n\\
+\vdots & \vdots & \ddots & \vdots\\
+d_1 & d_2 & \cdots & 1+d_n
+\end{pmatrix}
+\]
+的行列式。它等于矩阵
+\[
+\begin{pmatrix}
+1+d_1 & d_2 & \cdots & d_n\\
+-1 & 1 & \cdots & 0\\
+\vdots & \vdots & \ddots & \vdots\\
+-1 & 0 & \cdots & 1
+\end{pmatrix}
+\]
+的行列式，后者又等于一个顶行为 $(1+d_1+d_2+\cdots+d_n,0,0,\ldots,0)$、其左上角元素的余子式为 $(n-1)\times(n-1)$ 单位矩阵的矩阵的行列式。结论得证。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 3.} [M.-D. Choi] \textbf{引理：} 若 $C$ 是秩为 $1$ 的 $n\times n$ 矩阵，则 $I+C$ 的行列式等于 $1+\operatorname{tr}C$。
+
+\textbf{引理证明。} $C$ 的特征值之和等于 $C$ 的迹。由于 $0$ 是代数重数为 $n-1$ 的特征值，其余特征值等于 $C$ 的迹。$I+C$ 的特征值为 $1$（代数重数 $n-1$）与 $1+\operatorname{tr}C$，故 $I+C$ 的行列式（即其特征值之积）等于 $1+\operatorname{tr}C$。
+
+在本题中，设 $E$ 如前，
+\[
+\det(A+E)=\det(A)\det(I+A^{-1}E)=\det(I+A^{-1}E).
+\]
+由于 $E$ 的秩为 $1$，$A^{-1}E$ 亦然。$A^{-1}E$ 的对角元素是 $A^{-1}$ 的行和，故 $A^{-1}E$ 的迹等于 $A^{-1}$ 所有元素之和。结论得证。
+\end{solution}
+
+\section*{\hypertarget{sol-2004-8}{}2004:8}
+设 $V$ 为复 $n$ 维内积空间。证明
+\[
+\frac14\left||u|^{2}|v|^{2}-|u-v|^{2}|u+v|^{2}\right|\le|(u,v)|^{2}\le|u|^{2}|v|^{2}.
+\]
+
+\begin{solution}
+右不等式是柯西--施瓦茨不等式。我们有
+\[
+\begin{aligned}
+4|(u,v)|^{2}-4|u|^{2}|v|^{2}+|u-v|^{2}|u+v|^{2}
+&=4(u,v)(v,u)-4(u,u)(v,v)+(u-v,u-v)(u+v,u+v)\\
+&=4(u,v)(v,u)-4(u,u)(v,v)+[(u,u)+(v,v)-(u,v)+(v,u)]\\
+&\quad\times[(u,u)+(v,v)+(u,v)+(v,u)]\\
+&=4(u,v)(v,u)-4(u,u)(v,v)+[(u,u)^{2}+(v,v)^{2}+2(u,u)(v,v)]\\
+&\quad-[(u,v)^{2}+2(u,v)(v,u)+(v,u)^{2}]\\
+&=[(u,u)-(v,v)]^{2}-[(u,v)-(v,u)]^{2}\\
+&=[|u|^{2}-|v|^{2}]^{2}-[2i\operatorname{Im}(u,v)]^{2}\\
+&=[|u|^{2}-|v|^{2}]^{2}+4[\operatorname{Im}(u,v)]^{2}\ge 0.
+\end{aligned}
+\]
+
+[问题 2004:8 由 Peter Rosenthal 于 1967 年在多伦多大学数学系的习题通讯中提出。]
+\end{solution}
+
+\section*{\hypertarget{sol-2005-3}{}2005:3}
+有多少个 $n\times n$ 可逆矩阵 $A$，使得 $A$ 与 $A^{-1}$ 的所有元素都是 $0$ 或 $1$？
+
+\begin{solution}
+\textbf{（原书解法见第 11 章。）}
+\end{solution}
+
+\section*{\hypertarget{sol-2005-4}{}2005:4}
+设 $a$ 为非零实数，$u$ 和 $v$ 为实 $3$ 维向量。关于向量 $x$ 解方程
+\[
+2ax+(v\times x)+u=O.
+\]
+
+\begin{solution}
+用 $v$ 叉乘两边：$2a(v\times x)+v\times(v\times x)+v\times u=O$。利用 $v\times(v\times x)=(v\cdot x)v-|v|^{2}x$ 与 $v\times x=u-2ax$（由原方程），得
+\[
+2a(u-2ax)+(v\cdot x)v-|v|^{2}x+v\times u=O.
+\]
+于是 $x$ 是 $v$ 与某个常数向量的线性组合。设 $x=\alpha v+\beta w$，其中 $w$ 与 $v$ 正交。代入原方程并分离 $v$ 分量与正交分量，可解得唯一解
+\[
+x=\frac{4a^{2}u+2a(u\times v)+(u\cdot v)v}{4a^{2}+|v|^{2}}.
+\]
+\end{solution}
+
+\section*{\hypertarget{sol-2005-7}{}2005:7}
+设 $f(x)$ 为非零次多项式，当 $x$ 为整数时只取整数值，设 $P$ 为所有至少整除某个 $f(m)$（$m$ 为整数）的素数之集合。证明 $P$ 为无限集合。
+
+\begin{solution}
+\textbf{（解答见第 11 章。）}
+\end{solution}
+
+\section*{\hypertarget{sol-2005-8}{}2005:8}
+设 $AX=B$ 表示含 $m$ 个方程、$n$ 个未知量的方程组，其中 $A=(a_{ij})$ 为 $m\times n$ 矩阵，$X=(x_1,\ldots,x_n)^{t}$ 为 $n\times 1$ 向量，$B=(b_1,\ldots,b_m)^{t}$ 为 $m\times 1$ 向量。设 $AX=B$ 至少有一个解。给定 $1\le j\le n$，证明：$AX=B$ 的每个解 $X$ 的第 $j$ 个分量都相同，当且仅当去掉 $A$ 的第 $j$ 列后 $A$ 的秩减小。
+
+\begin{solution}
+\textbf{解法 1.} 设 $C_1,C_2,\ldots,C_n$ 为 $A$ 的 $n$ 个列。设去掉 $C_j$ 后这些列张成的空间维数减小。则 $C_j$ 不是其余 $C_i$ 的线性组合。于是若 $AX=AY=B$ 且 $Z=X-Y$，则 $AZ=O$。这意味着 $z_1C_1+z_2C_2+\cdots+z_jC_j+\cdots+z_nC_n=O$。因 $C_j$ 不是其余 $C_i$ 的线性组合，必有 $z_j=0$，即 $x_j=y_j$。
+
+另一方面，若无论 $C_j$ 是否出现张成空间维数不变，则 $C_j$ 必是其余 $C_i$ 的线性组合。此时存在 $z_j\ne 0$ 的向量 $Z$ 使 $AZ=z_1C_1+\cdots+z_jC_j+\cdots+z_nC_n=O$。于是若 $X$ 是 $AX=B$ 的一个解，则 $X+Z$ 是第 $j$ 个分量不同的第二个解。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 2.} 如解法 1，观察到 $AX=B$ 的每个解都有相同的第 $j$ 个分量，当且仅当 $AX=O$ 的每个解在第 $j$ 个位置都为零。
+
+设 $AX=O$ 的每个解都在第 $j$ 个位置为零。设 $A_j$ 为去掉第 $j$ 列的矩阵 $A$，$X_j$ 为去掉第 $j$ 个分量的向量 $X$。则 $AX=0$ 与 $A_jX_j=0$ 的解之间存在线性同构（$X\mapsto X_j$ 由删去第 $j$ 个分量定义）。由于 $A_j$ 的目标空间维数为 $n-1$，得
+\[
+n-\rank A=\operatorname{nullity}A=\operatorname{nullity}A_j=(n-1)-\rank A_j,
+\]
+故 $\rank A_j=\rank A-1$。
+
+另一方面，设 $AX=O$ 存在第 $j$ 个分量非零的解。$A_jY=0$ 的每个解通过在 $Y$ 的第 $(j-1)$ 个位置后插入分量 $0$ 提升为 $AX=0$ 的解。但这种提升得不到所有解，故
+\[
+n-\rank A=\operatorname{nullity}A>\operatorname{nullity}A_j=(n-1)-\rank A_j,
+\]
+故 $\rank A_j>\rank A-1$。由于 $A_j$ 的秩总不超过 $A$ 的秩，必有 $A_j$ 与 $A$ 的秩相等。结论得证。
+\end{solution}
+
+\section*{\hypertarget{sol-2006-2}{}2006:2}
+设 $u$ 为 $\R^{3}$ 中的单位向量，定义算子 $P$ 为 $P(x)=u\times x$（$x\in\R^{3}$，其中 $\times$ 表示叉积）。
+\begin{enumerate}[(a)]
+\item 描述算子 $I+P^{2}$。
+\item 描述算子 $I+(\sin\theta)P+(1-\cos\theta)P^{2}$ 的作用。
+\end{enumerate}
+
+\begin{solution}
+\textbf{解法 1.} (a) 回顾对任何 $3$ 维向量 $a,b,c$ 有 $a\times(b\times c)=(a\cdot c)b-(a\cdot b)c$。
+
+有
+\[
+P^{2}(x)=u\times(u\times x)=(u\cdot x)u-(u\cdot u)x=(u\cdot x)u-x,
+\]
+由此见 $(I+P^{2})(x)=(u\cdot x)u$。故 $I+P^{2}$ 是到由 $\{u\}$ 张成的一维空间上的正交投影。
+
+(b) 设 $R=I+(\sin\theta)P+(1-\cos\theta)P^{2}$。观察到 $P(u)=O$。则 $R(u)=u$，故由 $\{u\}$ 张成的一维空间在 $R$ 下不动。设 $v$ 为与 $u$ 正交的单位向量，$w=u\times v$。则 $\{u,v,w\}$ 是 $\R^{3}$ 的标准正交基。有
+\[
+R(v)=v+(\sin\theta)w+(1-\cos\theta)(-v)=(\cos\theta)v+(\sin\theta)w
+\]
+与
+\[
+R(w)=w+(\sin\theta)(u\times w)+(1-\cos\theta)(-w)=(-\sin\theta)v+(\cos\theta)w.
+\]
+故过 $O$ 与 $u$ 正交的平面绕轴 $u$ 旋转角度 $\theta$；由线性性，这对整个 $\R^{3}$ 成立。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 2.} 不失一般性，设 $u=(1,0,0)$。设 $x=(x,y,z)$。则 $u\times x=(0,-z,y)$ 且 $u\times(u\times x)=(0,-y,-z)$。故 $(I+P^{2})x=(x,0,0)$ 且
+\[
+(I+(\sin\theta)P+(1-\cos\theta)P^{2})x=(x,0,0)+(0,(\cos\theta)y-(\sin\theta)z,(\sin\theta)y+(\cos\theta)z).
+\]
+故 $I+P^{2}$ 是到 $u$ 上的正交投影，$I+(\sin\theta)P+(1-\cos\theta)P^{2}$ 是绕轴 $u$ 旋转角度 $\theta$。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 3.} 设 $v$ 为 $u$ 旋转 $90^{\circ}$ 后的像，$w=u\times v$。则 $u,v,w$ 是 $\R^{3}$ 的标准正交基且 $u\times w=-v$。故若 $x=xu+yv+zw$，则 $(I+P^{2})x=xu=(x\cdot u)u$ 且
+\[
+(I+(\sin\theta)P+(1-\cos\theta)P^{2})(x)=xu+[(\cos\theta)y-(\sin\theta)z]v+[(\cos\theta)z+(\sin\theta)y]w,
+\]
+与前几解法得到相同结论。
+\end{solution}
+
+\section*{\hypertarget{sol-2006-7}{}2006:7}
+设 $A$ 为实 $3\times 3$ 可逆矩阵，其各行、各列及两条对角线的和均相等。证明 $A^{-1}$ 的各行、各列及对角线之和也均相等。
+
+\begin{solution}
+\textbf{解法 1.} 设 $r$ 为公共和，$e=(1,1,1)^{t}$。则 $Ae=re$。由于 $A$ 可逆，$r\ne 0$ 且 $A^{-1}e=r^{-1}e$。$A$ 的其余特征值（计重数）为 $u$ 与 $-u$（因 $A$ 的迹等于 $r$）。由于 $A$ 可逆，$u\ne 0$。
+
+$A^{-1}$ 的特征值为 $r^{-1},u^{-1},-u^{-1}$，其迹等于 $r^{-1}+u^{-1}-u^{-1}=r^{-1}$。又 $A^{-1}e=r^{-1}e$，故行和与主对角线和为 $r^{-1}$。
+
+由于 $(A^{-1})^{t}=(A^{t})^{-1}$，对 $A^{t}$ 应用同样推理得 $(A^{-1})^{t}$ 的行和（即 $A^{-1}$ 的列和）等于 $r^{-1}$。
+
+最后，设 $B=PA$，其中
+\[
+P=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}.
+\]
+则 $B^{-1}=A^{-1}P$，且 $B$ 与 $A$ 有相同的行、列、对角线和。$B$ 与 $B^{-1}$ 的主对角线分别等于 $A$ 与 $A^{-1}$ 的交叉对角线，故 $A^{-1}$ 的交叉对角线等于 $r^{-1}$。结论得证。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 2.} 由于幻方的行、列、对角线公共和是中心元素的三倍，矩阵 $A$ 的一般形式为
+\[
+\begin{pmatrix}
+a & 3c-a-b & b\\
+c+b-a & c & c+a-b\\
+2c-b & a+b-c & 2c-a
+\end{pmatrix}.
+\]
+该矩阵的伴随矩阵 $\operatorname{adj}A$ 为
+\[
+\begin{pmatrix}
+3c^{2}-a^{2}+b^{2}-ac-2bc & b^{2}-a^{2}-6c^{2}+5ac+bc & 3c^{2}+b^{2}-a^{2}+2ac-5bc\\
+5ac-5bc+b^{2}-a^{2} & b^{2}-a^{2}+2ac-2bc & b^{2}-a^{2}-ac+bc\\
+b^{2}-a^{2}-3c^{2}+2ac+bc & 6c^{2}+b^{2}-a^{2}-ac-5bc & b^{2}-a^{2}-3c^{2}+5ac-2bc
+\end{pmatrix}.
+\]
+$\operatorname{adj}A$ 的每行、每列、每条对角线之和均为 $3(b-a)(b+a-2c)$。由于 $(\det A)A^{-1}=\operatorname{adj}A$，结论得证。
+\end{solution}
+
+\begin{remark}
+行与列的直接解可由 $A$ 与 $A^{-1}$ 元素间的关系得到。设 $A=(a_{ij})$，$A^{-1}=(b_{ij})$。则对 $1\le i,k\le 3$，
+\[
+\sum_{j=1}^{3}a_{ij}b_{jk}=\delta_{ik},
+\]
+其中 $\delta_{ij}$ 为克罗内克记号。设 $A$ 的公共和为 $s$。则
+\[
+s\sum_{j=1}^{3}b_{jk}=\sum_{j=1}^{3}\left(\sum_{i=1}^{3}a_{ij}\right)b_{jk}
+=\sum_{i=1}^{3}\sum_{j=1}^{3}a_{ij}b_{jk}=\sum_{i=1}^{3}\delta_{ik}=1,
+\]
+故 $s\ne 0$ 且 $\sum_{j=1}^{3}b_{jk}=1/s$。故 $A^{-1}$ 的每列和为 $1/s$。行和类似。
+\end{remark}
+
+\section*{\hypertarget{sol-2007-7}{}2007:7}
+求矩阵 $uv^{t}$ 的 Jordan 标准形，其中 $u$ 和 $v$ 为 $\C^{n}$ 中的列向量。
+
+\begin{solution}
+先设 $v^{t}u\ne 0$。则
+\[
+(uv^{t})u=u(v^{t}u)=(v^{t}u)u,
+\]
+其中 $u\ne O$，故 $uv^{t}$ 有非零特征值 $v^{t}u$。由于 $uv^{t}$ 的秩为 $1$，其 Jordan 标准形也是秩 $1$，故为
+\[
+\begin{pmatrix}
+v^{t}u & 0 & 0 & \cdots & 0\\
+0 & 0 & 0 & \cdots & 0\\
+\vdots & \vdots & \vdots & \ddots & \vdots\\
+0 & 0 & 0 & \cdots & 0
+\end{pmatrix}.
+\]
+若 $v^{t}u=0$（$u\ne O$，$v\ne O$），则 $(uv^{t})^{2}=O$ 且 $uv^{t}$ 的秩为 $1$，故其 Jordan 标准形为
+\[
+\begin{pmatrix}
+0 & 1 & 0 & \cdots & 0\\
+0 & 0 & 0 & \cdots & 0\\
+\vdots & \vdots & \vdots & \ddots & \vdots\\
+0 & 0 & 0 & \cdots & 0
+\end{pmatrix}.
+\]
+\end{solution}
+
+\section*{\hypertarget{sol-2008-5}{}2008:5}
+设 $a,b,c\in\C$ 且 $ab\ne 1$。计算行列式
+\[
+\begin{vmatrix}
+c & a & a^{2} & \cdots & a^{n-1}\\
+b & c & a & \cdots & a^{n-2}\\
+b^{2} & b & c & \cdots & a^{n-3}\\
+\vdots & \vdots & \vdots & \ddots & \vdots\\
+b^{n-1} & b^{n-2} & b^{n-3} & \cdots & c
+\end{vmatrix}.
+\]
+
+\begin{solution}
+\textbf{解法 1.} 令 $u=(1,b,b^{2},\ldots,b^{n-1})$，$v=(1,a,a^{2},\ldots,a^{n-1})$，需求 $\det(u^{t}v+(c-1)I_n)$，其中 $u^{t}v=n$。由于 $u^{t}v$ 相似于
+\[
+\begin{pmatrix}
+n & 0 & 0 & \cdots & 0\\
+0 & 0 & 0 & \cdots & 0\\
+\vdots & \vdots & \vdots & \ddots & \vdots\\
+0 & 0 & 0 & \cdots & 0
+\end{pmatrix},
+\]
+得答案 $(n+c-1)(c-1)^{n-1}$。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 2.} 令 $c=1$ 得 $n$ 个成比例的列。故 $(c-1)^{n-1}$ 是行列式的因子。首项为 $c^{n}$，故行列式必为 $(c+k)(c-1)^{n-1}$。由于 $c^{n-1}$ 的系数为零，$k=n-1$。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 3.} [C. Ochanine] 记 $n\times n$ 矩阵的行列式为 $\Delta_n(a,b,c)$。从第一行减去适当的倍数，得 $\Delta_n(a,b,c)$ 等于矩阵
+\[
+\begin{pmatrix}
+c & a & a^{2} & \cdots & a^{n-1}\\
+0 & c-\frac1c & a-\frac ac & \cdots & a^{n-2}-\frac{a^{n-1}}c\\
+0 & b-\frac bc & c-\frac1c & \cdots & a^{n-3}-\frac{a^{n-2}}c\\
+\vdots & \vdots & \vdots & \ddots & \vdots
+\end{pmatrix}
+\]
+的行列式。注意 $c-\frac1c=(1-\frac1c)(c+1)$，从后 $n-1$ 行提取因子 $1-\frac1c$，得
+\[
+\Delta_n(a,b,c)=c\left(1-\frac1c\right)^{n-1}\Delta_{n-1}(a,b,c+1).
+\]
+归纳得 $\Delta_n(a,b,c)=(n+c-1)(c-1)^{n-1}$。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 4.} [S. Wong] 给定矩阵的特征值是使
+\[
+0=\det\begin{pmatrix}
+c-\lambda & a & a^{2} & \cdots & a^{n-1}\\
+b & c-\lambda & a & \cdots & a^{n-2}\\
+b^{2} & b & c-\lambda & \cdots & a^{n-3}\\
+\vdots & \vdots & \vdots & \ddots & \vdots\\
+b^{n-1} & b^{n-2} & b^{n-3} & \cdots & c-\lambda
+\end{pmatrix}
+\]
+的数 $\lambda$。故 $\lambda$ 是给定矩阵的特征值当且仅当 $\lambda-c+1$ 是矩阵
+\[
+M\equiv\begin{pmatrix}
+1 & a & a^{2} & \cdots & a^{n-1}\\
+b & 1 & a & \cdots & a^{n-2}\\
+b^{2} & b & 1 & \cdots & a^{n-3}\\
+\vdots & \vdots & \vdots & \ddots & \vdots\\
+b^{n-1} & b^{n-2} & b^{n-3} & \cdots & 1
+\end{pmatrix}
+\]
+的同重数特征值。由于 $M$ 的各列成比例，$M$ 的秩为 $1$，故 $0$ 是重数为 $n-1$ 的特征值。考察迹（特征值之和），其余特征值为 $n$（一个特征向量为 $(1,b,b^{2},\ldots,b^{n-1})^{t}$）。故给定矩阵的特征值为 $c-1$（重数 $n-1$）与 $n+c-1$（重数 $1$）。行列式即特征值之积，故答案为 $(n+c-1)(c-1)^{n-1}$。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 5.} [E. Flat] 记所求行列式为 $D_n$。观察到 $D_1=c$ 且 $D_2=c^{2}-1=(c-1)(c+1)$。从下一行减去 $b$ 倍上一行，得
+\[
+D_n=\det\begin{pmatrix}
+c & a & a^{2} & \cdots & a^{n-2} & a^{n-1}\\
+b(1-c) & c-1 & 0 & \cdots & 0 & 0\\
+0 & b(1-c) & c-1 & \cdots & 0 & 0\\
+\vdots & \vdots & \vdots & \ddots & \vdots & \vdots\\
+0 & 0 & 0 & \cdots & c-1 & 0\\
+0 & 0 & 0 & \cdots & b(1-c) & c-1
+\end{pmatrix}.
+\]
+沿最后一列展开，对 $n\ge 2$，
+\[
+D_n=(c-1)D_{n-1}+(-1)^{n-1}a^{n-1}[b(1-c)]^{n-1}=(c-1)D_{n-1}+(c-1)^{n-1}.
+\]
+归纳得
+\[
+D_n=(c-1)^{n-1}(c+n-1).
+\]
+\end{solution}
+
+\begin{solution}
+\textbf{解法 6.} [J. Kramar; O. Ivrii] 给定矩阵的第 $(i,j)$ 项为 $c\delta_{ij}a^{j-i}$（$\delta_{ij}$ 为克罗内克记号）。其行列式展开是 $n!$ 个形如
+\[
+\pm c^{\epsilon(\pi)}\prod_{i=1}^{n}a^{i-\pi(i)}=\pm c^{\epsilon(\pi)}\prod_{i=1}^{n}a^{i}\prod_{i=1}^{n}a^{-\pi(i)}=\pm c^{\epsilon(\pi)}
+\]
+的项之和，其中 $\pi$ 是 $\{1,2,\ldots,n\}$ 的置换，$\epsilon(\pi)$ 是 $\pi$ 的不动点个数。故行列式的值与 $a,b$ 无关，可设 $a=b=1$。
+
+此时所求行列式是矩阵
+\[
+\begin{pmatrix}
+c & 1 & 1 & \cdots & 1\\
+1 & c & 1 & \cdots & 1\\
+1 & 1 & c & \cdots & 1\\
+\vdots & \vdots & \vdots & \ddots & \vdots\\
+1 & 1 & 1 & \cdots & c
+\end{pmatrix}
+\]
+的特征值之积。$(n-1)$ 维子空间 $\{(x_1,\ldots,x_n)^{t}:x_1+\cdots+x_n=0\}$ 由特征值 $c-1$ 的特征向量组成；其补空间由 $(1,1,\ldots,1)^{t}$ 张成，是特征值 $c+n-1$ 的特征向量。故特征值之积即行列式为 $(c+n-1)(c-1)^{n-1}$。
+\end{solution}
+
+\section*{\hypertarget{sol-2009-2}{}2009:2}
+设 $n,k$ 为整数，$n\ge 0$，$k\ge 1$。设 $x_0,x_1,\ldots,x_n$ 为 $\R^{k}$ 中 $n+1$ 个互异的点，$y_0,y_1,\ldots,y_n$ 为 $n+1$ 个实数（不必互异）。证明存在一个关于 $x$（在标准基下的坐标）的次数至多为 $n$ 的多项式 $p$，使 $p(x_i)=y_i$（$0\le i\le n$）。
+
+\begin{solution}
+对 $0\le i<j\le n$，设 $H_{ij}$ 为超平面 $\{z:(x_i-x_j)\cdot z=0\}$。由于只有有限多个这样的超平面，其并不是整个 $\R^{k}$（见问题 2002:7）。故存在向量 $u$ 使对所有互异的 $i,j$ 有 $(x_i-x_j)\cdot u\ne 0$。于是实数 $t_i=x_i\cdot u$ 在 $0\le i\le n$ 上互异。存在次数至多为 $n$ 的实多项式 $q$ 使 $q(t_i)=y_i$（$0\le i\le n$）。多项式 $p(x)=q(x\cdot u)$ 即有所需性质。
+\end{solution}
+
+\section*{\hypertarget{sol-2009-5}{}2009:5}
+求一个元素在 $\Z_2$ 中的 $3\times 3$ 矩阵 $A$，使 $A^{7}=I$ 且 $A\ne I$。（这里 $I$ 为单位矩阵，$\Z_2$ 为由两个元素 $0$ 与 $1$ 构成的域，加法和乘法按模 $2$ 定义。）
+
+\begin{solution}
+$A$ 的最小多项式的次数至多为 $3$ 且整除多项式
+\[
+t^{7}-1=(t-1)(t^{6}+t^{5}+t^{4}+t^{3}+t^{2}+t+1).
+\]
+由于 $A$ 不是单位矩阵，其最小多项式整除后一因子。该最小多项式不能是不可约多项式 $t,t+1$（由因子定理）与 $t^{2}+t+1$，故必是不可约多项式 $t^{3}+t^{2}+1$ 或 $t^{3}+t+1$。事实上在 $\Z_2$ 上，
+\[
+t^{6}+t^{5}+t^{4}+t^{3}+t^{2}+t+1=(t^{3}+t+1)(t^{3}+t^{2}+1).
+\]
+取 $A$ 为右边第一个因子的伴随矩阵，即
+\[
+A=\begin{pmatrix}0&1&0\\0&0&1\\1&1&0\end{pmatrix}.
+\]
+可验证 $A^{3}=I+A$，故 $A^{6}=I+A^{2}$ 且 $A^{7}=A+A^{3}=A+I+A=I$，即为所求。
+
+[问题 2009:5 由 Alfonso Grazia-Saz 提供。]
+\end{solution}
+
+\section*{\hypertarget{sol-2009-8}{}2009:8}
+设 $a,b,c$ 为实内积空间 $(V,\langle\cdot,\cdot\rangle)$ 中的元素，其范数由 $\|x\|^{2}=\langle x,x\rangle$ 给出。（若愿意可设 $V=\R^{n}$。）证明对 $a,b,c\in V$，
+\[
+\|a+b\|+\|b+c\|+\|c+a\|\le\|a\|+\|b\|+\|c\|+\|a+b+c\|.
+\]
+
+\begin{solution}
+由范数平方的内积表示，有
+\[
+\|a+b\|^{2}+\|b+c\|^{2}+\|c+a\|^{2}=\|a\|^{2}+\|b\|^{2}+\|c\|^{2}+\|a+b+c\|^{2}.
+\]
+将所求不等式两边平方，可见只需证明
+\[
+\|p+r\|\,\|q+r\|\le\|p\|\,\|q\|+\|r\|\,\|p+q+r\| \tag{7.1}
+\]
+对 $p,q,r\in V$，并应用于 $a,b,c$ 的排列。
+
+作代换 $x=p+r$，$y=q+r$，$z=p+q+r$，故 $p=z-y$，$q=z-x$，$r=x+y-z$，可见 (7.1) 等价于
+\[
+\|x\|\,\|y\|\le\|z-x\|\,\|z-y\|+\|z\|\,\|x+y-z\| \tag{7.2}
+\]
+对 $x,y,z\in V$。
+
+设 $w$ 为 $z$ 到 $x$ 与 $y$ 张成空间上的正交投影。则 $z=w+v$，其中 $v$ 与 $x,y,w$ 都正交，故
+\[
+\|z-x\|^{2}=\|(w-x)+v\|^{2}=\|w-x\|^{2}+\|v\|^{2}\ge\|w-x\|^{2},
+\]
+故 $\|z-x\|\ge\|w-x\|$。同理 $\|z-y\|\ge\|w-y\|$，$\|z\|\ge\|w\|$ 且 $\|x+y-z\|\ge\|x+y-w\|$。于是只需证明
+\[
+\|x\|\,\|y\|\le\|w-x\|\,\|w-y\|+\|w\|\,\|x+y-w\|,
+\]
+其中 $x,y,w$ 属于二维实内积空间。这样的空间与通常绝对值下的 $\C$ 等距，故可设 $x,y,w\in\C$ 可相乘。由于
+\[
+xy=(w-x)(w-y)+w(x+y-w),
+\]
+应用三角不等式即得结果。
+\end{solution}
+
+\begin{remark}
+几何上，(7.2) 可表述为：设 $OABC$ 为平行四边形，$P$ 为空间中一点，则
+\[
+|OA|\,|OC|\le|PA|\,|PC|+|PO|\,|PB|.
+\]
+\end{remark}
+
+\section*{\hypertarget{sol-2010-3}{}2010:3}
+设 $a,b$ 为 $\R^{3}$ 中的向量，后者非零。确定使向量方程
+\[
+a-(x\times b)=\lambda b
+\]
+可解的 $\lambda$ 的值，然后解出该方程。
+
+\begin{solution}
+\textbf{解法 1.} 若有解，则必有 $a\cdot b=\lambda|b|^{2}$，故 $\lambda=(a\cdot b)/|b|^{2}$。反之设 $\lambda$ 取此值。则
+\[
+0=b\times a-b\times(x\times b)=b\times a-[(b\cdot b)x-(b\cdot x)b],
+\]
+故
+\[
+b\times a=|b|^{2}x-(b\cdot x)b.
+\]
+该方程的一个特解为
+\[
+x=u\equiv\frac{b\times a}{|b|^{2}}.
+\]
+设 $x=z$ 为另一解。则
+\[
+|b|^{2}(z-u)=(b\times a+(b\cdot z)b)-(b\times a+(b\cdot u)b)=(b\cdot z)b,
+\]
+故 $z-u=\mu b$ 对某标量 $\mu$。检验 $x=u+\mu b$ 满足方程：
+\[
+a-(x\times b)=a-(u\times b)=a-\frac{(b\times a)\times b}{|b|^{2}}
+=a+\frac{b\times(b\times a)}{|b|^{2}}
+=a+\frac{(b\cdot a)b-(b\cdot b)a}{|b|^{2}}
+=a+\frac{b\cdot a}{|b|^{2}}b-a=\lambda b,
+\]
+即为所求。故解为
+\[
+x=\frac{b\times a}{|b|^{2}}+\mu b,
+\]
+其中 $\mu$ 为任意标量。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 2.} [B. Yahagni] 先设 $\{a,b\}$ 线性相关。则 $a=[(a\cdot b)/|b|^{2}]b$。由于对所有 $x$ 有 $(x\times b)\cdot b=0$，方程除 $\lambda=(a\cdot b)/|b|^{2}$ 外无解。此时方程变为 $x\times b=0$，被 $x=\mu b$ 满足。
+
+否则 $\{a,b,a\times b\}$ 线性无关，构成 $\R^{3}$ 的一组基。设解为 $x=\alpha a+\mu b+\beta(a\times b)$。则
+\[
+x\times b=\alpha(a\times b)+\beta[(a\times b)\times b]=\alpha(a\times b)+\beta(a\cdot b)b-\beta(b\cdot b)a,
+\]
+方程变为
+\[
+(1+\beta|b|^{2})a-\beta(a\cdot b)b-\alpha(a\times b)=\lambda b.
+\]
+故 $\alpha=0$，$\mu$ 任意，$\beta=-1/|b|^{2}$ 且 $\lambda=-\beta(a\cdot b)=(a\cdot b)/|b|^{2}$。故解存在要求 $\lambda=(a\cdot b)/|b|^{2}$，解为
+\[
+x=\mu b-\frac{1}{|b|^{2}}(a\times b).
+\]
+\end{solution}
+
+\begin{solution}
+\textbf{解法 3.} 将方程写成分量得方程组
+\[
+b_3x_2-b_2x_3=a_1-\lambda b_1;\qquad -b_3x_1+b_1x_3=a_2-\lambda b_2;\qquad b_2x_1-b_1x_2=a_3-\lambda b_3.
+\]
+左边系数矩阵的秩为 $2$，故对应齐次方程组有单参数解族。三式分别乘以 $b_1,b_2,b_3$ 相加得
+\[
+0=a_1b_1+a_2b_2+a_3b_3-\lambda(b_1^{2}+b_2^{2}+b_3^{2}).
+\]
+故解存在要求
+\[
+\lambda=\frac{a_1b_1+a_2b_2+a_3b_3}{b_1^{2}+b_2^{2}+b_3^{2}}.
+\]
+此外齐次系统被 $(x_1,x_2,x_3)=\mu(b_1,b_2,b_3)$ 满足。一个特解为
+\[
+(x_1,x_2,x_3)=|b|^{-2}(a_3b_2-a_2b_3,a_1b_3-a_3b_1,a_2b_1-a_1b_2).
+\]
+加上齐次系统的一般解即得非齐次系统的解。
+\end{solution}
+
+\section*{\hypertarget{sol-2010-8}{}2010:8}
+设 $A$ 为元素 $\{a_{ij}\}$ 在 $\Z_2$ 中的可逆对称 $n\times n$ 矩阵。证明：存在元素在 $\Z_2$ 中的 $n\times n$ 矩阵使 $A=M^{t}M$，仅当对某个 $i$ 有 $a_{ii}=0$。
+
+\begin{solution}
+\textbf{解法 1.} [A. Kim] 设 $M$ 的元素为 $m_{i,j}$。则
+\[
+a_{ii}=\sum_{j}m_{ji}m_{ji}=\sum_{j}m_{ji}^{2}=\sum_{j}m_{ji}.
+\]
+设对每个 $i$ 有 $a_{ii}\ne 0$（即 $a_{ii}=1$）。则每列必有偶数个元素等于 $1$。但此时 $M$ 的行向量之和必为零向量，故各行线性相关。于是 $M$ 的秩小于 $n$，$M$ 不可逆。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 2.} 设 $x=(x_1,x_2,\ldots,x_n)^{t}$ 为 $\Z_2$ 上的列向量，观察到
+\[
+xAx^{t}=\sum_{i=1}^{n}a_{ii}x_i=\left(\sum_{i=1}^{n}a_{ii}x_i\right)^{2}.
+\]
+（注意 $a_{ij}+a_{ji}=2a_{ij}=0$。）定义 $N=\{x:xAx^{t}=0\}$。则
+\[
+N=\left\{x:\sum_{i=1}^{n}a_{ii}x_i=0\right\}.
+\]
+设 $A=M^{t}M$。则 $M$ 可逆，故 $x\mapsto Mx$ 是满射。因此方程
+\[
+0=xAx^{t}=xM^{t}Mx^{t}=(Mx^{t})^{t}(Mx^{t})
+\]
+不被每个 $x$ 满足，故 $N$ 是 $(\Z_2)^{n}$ 的真子空间。故必存在 $i$ 使 $a_{ii}=0$。
+
+[问题 2010:8 由 Franklin Vera Pachebo 提供。]
+\end{solution}
+
+\section*{\hypertarget{sol-2011-7}{}2011:7}
+设某学校有 $2011$ 名学生，每名学生在同学中有一定数量的朋友。假设若 $A$ 是 $B$ 的朋友，则 $B$ 也是 $A$ 的朋友，且可能存在某些不是朋友的两人。证明存在这些学生的一个非空子集 $S$，使学校中每名学生在 $S$ 中的朋友数为偶数。
+
+\begin{solution}
+设学生为 $1,2,\ldots,2011$。定义 $2011\times 2011$ 矩阵 $A$，其元素在 $\Z_2$ 中，$a_{ij}=1$ 当且仅当 $i$ 与 $j$ 是朋友。由于 $A$ 对称且对角线全为 $0$（或 $a_{ii}=0$），$A$ 的行列式为 $0$（在 $\Z_2$ 上，奇阶斜对称矩阵即对称矩阵且 $a_{ii}=0$ 时行列式为 $0$）。
+
+故存在线性相关的行子集，从而存在一组行使其模 $2$ 和为零。这些行所对应的每列部分必含偶数个 $1$。这意味着与这些行对应的人中，每人在对应列的人中有偶数个朋友。
+
+[问题 2011:7 由 Ali Feiz Mohammadi 提供。]
+\end{solution}
+
+\section*{\hypertarget{sol-2011-9}{}2011:9}
+设 $A$ 与 $B$ 为两个同阶方阵，且所示的逆均存在。证明
+\[
+(A+AB^{-1}A)^{-1}+(A+B)^{-1}=A^{-1}.
+\]
+
+\begin{solution}
+\textbf{解法 1.} [V. Baydina]
+\[
+\begin{aligned}
+(A+AB^{-1}A)^{-1}+(A+B)^{-1}
+&=[A(I+B^{-1}A)]^{-1}+(A+B)^{-1}\\
+&=(B^{-1}B+B^{-1}A)^{-1}A^{-1}+(B+A)^{-1}\\
+&=[B^{-1}(B+A)]^{-1}A^{-1}+(B+A)^{-1}\\
+&=(B+A)^{-1}(BA^{-1}+I)\\
+&=(B+A)^{-1}(BA^{-1}+AA^{-1})\\
+&=(B+A)^{-1}(B+A)A^{-1}=A^{-1}.
+\end{aligned}
+\]
+\end{solution}
+
+\begin{solution}
+\textbf{解法 2.} [K. Ng]
+\[
+\begin{aligned}
+&[A+AB^{-1}A][A^{-1}-(A+B)^{-1}]\\
+&=I-A(A+B)^{-1}+AB^{-1}-AB^{-1}A(A+B)^{-1}\\
+&=I+AB^{-1}-A(I+B^{-1}A)(A+B)^{-1}\\
+&=I+AB^{-1}-A(I+B^{-1}A)[B(I+B^{-1}A)]^{-1}\\
+&=I+AB^{-1}-A(I+B^{-1}A)(I+B^{-1}A)^{-1}B^{-1}\\
+&=I+AB^{-1}-AB^{-1}=I.
+\end{aligned}
+\]
+故 $A^{-1}-(A+B)^{-1}=(A+AB^{-1}A)^{-1}$，即为所求。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 3.} 固定矩阵 $A$，在方阵集合上定义新乘法 $X\ast Y=XA^{-1}Y$。该乘法结合且对普通矩阵加法分配。对任何矩阵 $X$，有 $X\ast A=X=A\ast X$，故 $A$ 是新单位元；非奇异矩阵 $X$ 的逆等于 $X^{\circ}\equiv AX^{-1}A$。
+
+观察到
+\[
+(A+B)\ast(A+B^{\circ})=(A+B)A^{-1}(A+B^{\circ})=(I+BA^{-1})(A+B^{\circ})
+=(A+B)+(B^{\circ}+BA^{-1}B^{\circ})=(A+B)+(B^{\circ}+A)=(A+B)+(A+B^{\circ}).
+\]
+对等式左边左乘 $(A+B)^{\circ}$、右边右乘 $(A+B^{\circ})^{\circ}$ 得
+\[
+A=(A+B^{\circ})^{\circ}+(A+B)^{\circ}=A(A+AB^{-1}A)^{-1}A+A(A+B)^{-1}A.
+\]
+对此方程两边左乘、右乘 $A^{-1}$ 即得所需结果。
+\end{solution}
+
+\section*{\hypertarget{sol-2012-10}{}2012:10}
+设 $A$ 为元素为复数的方阵。证明 $A^{*}=A$ 当且仅当 $AA^{*}=A^{2}$。
+
+\begin{remark}
+若 $A=A^{*}$，则显然 $AA^{*}=A^{2}$。以下设 $AA^{*}=A^{2}$ 且 $A$ 为 $n\times n$ 矩阵。
+\end{remark}
+
+\begin{solution}
+\textbf{解法 1.} 设 $B=i(A-A^{*})$，则 $B$ 为埃尔米特矩阵且 $AB=O$。$B$ 酉等价于对角矩阵，故只需证明 $B$ 的所有特征值均为 $0$。
+
+若可能，设 $B$ 有非零特征值 $\lambda$ 与非平凡特征向量 $x$。则 $O=ABx=\lambda Ax$，故 $O=Ax=A^{*}x-i\lambda x$。因此
+\[
+0=x^{*}Ax=x^{*}A^{*}x-i\lambda x^{*}x.
+\]
+由于
+\[
+x^{*}A^{*}x=\langle x,A^{*}x\rangle=\langle A^{*}x,x\rangle=\langle x,Ax\rangle=x^{*}Ax=0,
+\]
+得 $i\lambda\|x\|^{2}=i\lambda x^{*}x=0$，矛盾。故 $B=O$ 且 $A=A^{*}$。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 2.} 存在酉矩阵 $U$（$UU^{*}=U^{*}U=I$）使 $A=U^{*}TU$，$T$ 为某上三角矩阵。设 $T$ 的对角线为 $(\lambda_1,\lambda_2,\ldots,\lambda_n)$，其余元素为 $t_{ij}$（$1\le i<j\le n$）。
+
+有
+\[
+TT^{*}=UAU^{*}UA^{*}U^{*}=UAA^{*}U^{*}=UA^{2}U^{*}=UAU^{*}UAU^{*}=T^{2},
+\]
+故 $TT^{*}$ 的迹等于 $T^{2}$ 的迹。于是
+\[
+\sum_{k=1}^{n}|\lambda_k|^{2}+\sum_{1\le i<j\le n}|t_{ij}|^{2}=\sum_{k=1}^{n}\lambda_k^{2}.
+\]
+右边必为实数，且
+\[
+\sum_{k=1}^{n}\lambda_k^{2}\le\left|\sum_{k=1}^{n}\lambda_k^{2}\right|\le\sum_{k=1}^{n}|\lambda_k|^{2},
+\]
+故每个 $t_{ij}=0$ 且每个 $\lambda_k^{2}=|\lambda_k|^{2}$。于是 $T$ 是实特征值的对角矩阵，从而是埃尔米特的。故 $A$ 是埃尔米特的。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 3.} 观察到
+\[
+A^{*2}=(A^{2})^{*}=(AA^{*})^{*}=AA^{*}=A^{2}.
+\]
+设已证对某整数 $k\ge 2$ 有 $A^{*k}=A^{k}$。则
+\[
+A^{k+1}=A(A^{*k})=(AA^{*})(A^{*k-1})=A^{*2}(A^{*k-1})=A^{*k+1},
+\]
+故对所有整数 $m\ge 2$ 有 $A^{*m}=A^{m}$。
+
+设 $p$ 为 $A$ 的最小多项式。由于 $A^{2}=AA^{*}$ 的每个特征值都非负，$A$ 的每个特征值都为实数，故 $p$ 有实系数且 $p(A^{*})=(p(A))^{*}=O$。故 $p$ 也是 $A^{*}$ 的最小多项式。
+
+若可能，设 $p(t)=t^{2}q(t)$ 对某多项式 $q(t)$。设 $x$ 为任意向量，$y=q(A^{*})x$。则
+\[
+AA^{*}y=A^{2}y=A^{*2}y=p(A^{*})x=0,
+\]
+故
+\[
+\langle A^{*}y,A^{*}y\rangle=\langle y,AA^{*}y\rangle=0,
+\]
+从而 $A^{*}q(A^{*})x=A^{*}y=0$。但这与 $p$ 是 $A^{*}$ 的最小多项式矛盾。故 $p(t)=a_0+a_1t+a_2t^{2}+\cdots$，其中 $a_0,a_1$ 至少一个非零。
+
+设 $a_0=0$。则
+\[
+O=p(A)-p(A^{*})=a_1(A-A^{*}),
+\]
+故 $A=A^{*}$。另一方面，若 $a_0$ 非零，则
+\[
+O=Ap(A)-A^{*}p(A^{*})=a_0(A-A^{*})+a_1A^{2}-a_1A^{*2}=a_0(A-A^{*}),
+\]
+同样 $A=A^{*}$。结论得证。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 4.} 设 $M=(m_{ij})$ 为任意 $n\times n$ 矩阵。则 $\operatorname{tr}(M)$（$M$ 的迹）等于 $\operatorname{tr}(M^{*})$ 的复共轭。由于 $MM^{*}$ 的第 $i$ 个对角元素等于 $\sum_{j}|m_{ij}|^{2}$，得 $\operatorname{tr}(MM^{*})=\sum_{i,j}|m_{ij}|^{2}$ 且 $\operatorname{tr}(MM^{*})=\operatorname{tr}(M^{*}M)$。
+
+由此得 $M=O$ 当且仅当 $\operatorname{tr}(MM^{*})=0$。
+
+考虑本题情形 $AA^{*}=A^{2}$。有
+\[
+(A-A^{*})(A-A^{*})^{*}=(A-A^{*})(A^{*}-A)=(AA^{*}-A^{2})+(A^{*}A-A^{*2})=A^{*}A-A^{2},
+\]
+从而
+\[
+\operatorname{tr}((A-A^{*})(A-A^{*})^{*})=\operatorname{tr}(A^{*}A)-\operatorname{tr}(A^{2})
+=\operatorname{tr}(AA^{*})-\operatorname{tr}(A^{2})=0,
+\]
+（因 $\operatorname{tr}(A^{*}A)=\operatorname{tr}(AA^{*})$ 且 $AA^{*}=A^{2}$）。故 $A-A^{*}=O$，即 $A=A^{*}$。
+\end{solution}
+
+\section*{\hypertarget{sol-2013-7}{}2013:7}
+设 $(V,\langle\cdot,\cdot\rangle)$ 为复域 $\C$ 上的二维内积空间，$z_1,z_2$ 为 $V$ 中的单位向量。证明
+\[
+\sup\{|\langle z,z_1\rangle\langle z,z_2\rangle|:\|z\|=1\}\ge\frac12,
+\]
+等号成立当且仅当 $\langle z_1,z_2\rangle=0$。
+
+\begin{solution}
+设 $\langle z_1,z_2\rangle=a+bi$，$a,b$ 为实数。由于 $|\langle z,z_1\rangle\langle z,z_2\rangle|=|\langle z,z_1\rangle\langle z,-z_2\rangle|$，不失一般性设 $a=\operatorname{Re}\langle z_1,z_2\rangle\ge 0$。设 $w=(z_1+z_2)/\|z_1+z_2\|$。则 $\|w\|=1$ 且题中的上确界不小于 $\langle w,z_1\rangle\langle w,z_2\rangle$。注意 $|\langle w,z_1\rangle|=|1+\langle z_2,z_1\rangle|/\|z_1+z_2\|$，$|\langle w,z_2\rangle|=|1+\langle z_1,z_2\rangle|/\|z_1+z_2\|$。又
+\[
+\|z_1+z_2\|^{2}=\langle z_1+z_2,z_1+z_2\rangle=2+2\operatorname{Re}\langle z_1,z_2\rangle=2+2a.
+\]
+故
+\[
+|\langle w,z_1\rangle\langle w,z_2\rangle|=\frac{|1+\langle z_1,z_2\rangle|^{2}}{2+2a}
+=\frac{(1+a)^{2}+b^{2}}{2(1+a)}
+=\frac12\left(1+a+\frac{b^{2}}{1+a}\right)\ge\frac12,
+\]
+等号成立当且仅当 $a=b=0$，即 $\langle z_1,z_2\rangle=0$。故若上确界为 $\frac12$，则 $\langle z_1,z_2\rangle=0$。
+
+另一方面，设 $\langle z_1,z_2\rangle=0$。则 $\{z_1,z_2\}$ 为标准正交基，可写 $z=uz_1+vz_2$（$\|z\|=1$ 时 $|u|^{2}+|v|^{2}=1$）。则
+\[
+|\langle z,z_1\rangle\langle z,z_2\rangle|=|u|\,|v|\le\frac12(|u|^{2}+|v|^{2})=\frac12,
+\]
+等号成立当且仅当 $|u|=|v|=2^{-1/2}$。故此时上确界为 $\frac12$。
+\end{solution}
+
+\begin{remark}
+若 $V$ 是实（而非复）向量空间，则可用三角解法。不失一般性，选基使 $z_1=(1,0)$，$z_2=(\cos\theta,\sin\theta)$。设 $z=(\cos\varphi,\sin\varphi)$，则
+\[
+\langle z,z_1\rangle\langle z,z_2\rangle=\cos\varphi(\cos\theta\cos\varphi+\sin\theta\sin\varphi)
+=\cos\varphi\cos(\theta-\varphi)=\frac12[\cos\theta+\cos(\theta-2\varphi)].
+\]
+若 $\cos\theta=0$ 且 $\sin\theta=\pm1$，则该表达式为 $|\frac12\cos(\theta-2\varphi)|\le\frac12$，故上确界为 $\frac12$，在 $2\varphi=\theta$ 时取得。另一方面，当 $\cos\theta>0$ 且 $2\varphi=\theta$ 时，表达式大于 $\frac12$；当 $\cos\theta<0$ 且 $2\varphi=\theta+\pi$ 时，表达式小于 $-\frac12$，上确界均超过 $\frac12$。
+\end{remark}
+
+\section*{\hypertarget{sol-2013-8}{}2013:8}
+对任何实方阵 $A$，其伴随矩阵 $\operatorname{adj}A$ 以 $A$ 的转置的余子式为其元素，从而
+\[
+A\cdot\operatorname{adj}A=\operatorname{adj}A\cdot A=(\det A)I.
+\]
+\begin{enumerate}[(a)]
+\item 设 $A$ 为可逆方阵。证明 $(\operatorname{adj}(A^{t}))^{-1}=(\operatorname{adj}(A^{-1}))^{t}$。
+\item 设 $\operatorname{adj}(A^{t})$ 正交（即其逆等于其转置）。证明 $A$ 可逆。
+\item 设 $A$ 为可逆 $n\times n$ 方阵，设 $\det(tI-A)=t^{n}+c_1t^{n-1}+\cdots+c_{n-1}t+c_n$ 为矩阵 $A$ 的特征多项式。确定 $\operatorname{adj}A$ 的特征多项式。
+\end{enumerate}
+
+\begin{solution}
+(a) 由于 $A^{t}\operatorname{adj}(A^{t})=(\det A)I$ 且 $A^{-1}\operatorname{adj}(A^{-1})=(\det A)^{-1}\cdot I$，得
+\[
+(\operatorname{adj}(A^{t}))^{-1}=\frac1{\det A}A^{t}=(\operatorname{adj}(A^{-1}))^{t}.
+\]
+（最后一步：$\operatorname{adj}(A^{-1})=(\det A^{-1})(A^{-1})^{-1}=\frac1{\det A}A$，故 $(\operatorname{adj}(A^{-1}))^{t}=\frac1{\det A}A^{t}$。）
+
+(b) 由于 $\operatorname{adj}(A^{t})\cdot(\operatorname{adj}(A^{t}))^{t}=I$，则
+\[
+A^{t}=A^{t}\operatorname{adj}(A^{t})(\operatorname{adj}A^{t})^{t}=(\det A)(\operatorname{adj}A^{t})^{t}.
+\]
+由于 $A\ne O$，$\det A\ne 0$。
+
+(c)
+\[
+\det(tI-\operatorname{adj}A)=\frac1{\det A}\cdot\det(tA-A\operatorname{adj}A)
+=\frac1{\det A}\cdot\det(tA-(\det A)I)
+=\frac{(-t)^{n}}{\det A}\cdot\det\left(\frac{\det A}{t}I-A\right)
+\]
+\[
+=\frac{(-t)^{n}}{\det A}\sum_{k=0}^{n}c_k\left(\frac{\det A}{t}\right)^{n-k}
+=\sum_{k=0}^{n}(-1)^{n(n-k)}c_k c_n^{n-k-1}t^{k},
+\]
+其中 $c_0=1$。
+\end{solution}
+
+\section*{\hypertarget{sol-2014-1}{}2014:1}
+$n\times n$ 矩阵 $A=(a_{i,j})$ 的积和式 $\operatorname{per}A$ 等于所有形如 $a_{1,\sigma(1)}a_{2,\sigma(2)}\cdots a_{n,\sigma(n)}$ 的乘积之和，其中 $\sigma$ 取遍 $\{1,2,\ldots,n\}$ 上的所有置换。（这与行列式的定义类似，但没有符号因子。）证明：对任何具有正实元素的 $n\times n$ 矩阵 $A=(a_{i,j})$，
+\[
+\operatorname{per}A\ge n!\left(\prod_{1\le i,j\le n}a_{i,j}\right)^{1/n}.
+\]
+
+\begin{solution}
+由算术--几何平均不等式，定义积和式的和（有 $n!$ 项）不小于 $n!$ 乘以所有这些项乘积的 $1/n!$ 次幂。积和式定义中的每一项有 $n$ 个因子，故所有项的乘积共有 $n\cdot n!$ 个因子。有 $n^{2}$ 个元素 $a_{i,j}$，每个出现的次数相同，为 $n\cdot n!\div n^{2}=(n-1)!$ 次。结论得证。
+\end{solution}
+
+\section*{\hypertarget{sol-2015-9}{}2015:9}
+由向量集合
+\[
+(\sigma(1),\sigma(2),\sigma(3),\ldots,\sigma(n)),
+\]
+（其中 $\sigma$ 取遍前 $n$ 个自然数的所有 $n!$ 个置换）生成的 $\R^{n}$ 的向量子空间的维数是多少？
+
+\begin{solution}
+\textbf{解法 1.} 取两个除第 $i$ 与第 $n$ 个位置外结果相同、且 $\sigma$ 分别取值 $1$ 与 $2$ 的置换之差，得向量空间包含向量
+\[
+(0,0,\ldots,0,1,0,\ldots,0,-1)=(3,4,\ldots,i+1,2,i+2,\ldots,n,1)-(3,4,\ldots,i+1,1,i+2,\ldots,n,2).
+\]
+这 $n-1$ 个向量的集合 $S$ 线性无关，生成 $(n-1)$ 维子空间 $\{(x_1,\ldots,x_n):x_1+x_2+\cdots+x_n=0\}$。然而生成集中任何元素的分量之和为 $\frac12 n(n+1)$，故任何生成元连同 $S$ 构成整个空间的 $n$ 元素基。故所求维数为 $n$。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 2.} [C. Wang] 如解法 1，可证生成集张成的空间包含所有形如 $(1,0,\ldots,-1,\ldots,0)$ 的向量，故包含向量
+\[
+\frac12 n(n+1)(1,0,0,\ldots,0,0)=(1,2,3,\ldots,n-1,n)+(2,-2,0,\ldots,0,0)
++(3,0,-3,\ldots,0,0)+(n-1,0,0,\ldots,-(n-1),0)+(n,0,0,\ldots,0,-n).
+\]
+同理可证该张成包含所有基向量 $(0,0,\ldots,1,\ldots,0)$。故维数为 $n$。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 3.} 维数不超过 $n$，实际等于 $n$。证明
+\[
+\{(1,2,3,4,\ldots,n-1,n),(2,3,4,5,\ldots,n,1),(3,4,5,6,\ldots,1,2),\ldots,(n,1,2,3,\ldots,n-2,n-1)\}
+\]
+线性无关，即证以这些向量为行的矩阵的行列式非零。
+
+利用行列式的绝对值在从一列或一行减去另一列或行时不变，可将该行列式化为
+\[
+n^{n-2}\cdot\frac{n(n+1)}2\ne 0.
+\]
+故所求维数为 $n$。
+\end{solution}
