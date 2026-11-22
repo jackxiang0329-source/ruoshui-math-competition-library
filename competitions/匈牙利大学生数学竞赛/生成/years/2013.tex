@@ -1,0 +1,670 @@
+\subsection*{问题 1}
+
+设 \(q\ge1\) 为整数。证明：存在整数常数 \(C_q\)，使得对任意由整数组成的有限集 \(A\) 都有
+\[
+|A+q\cdot A|\ge (q+1)|A|-C_q.
+\]
+（\(A+q\cdot A\) 由可写为 \(a+qa'\)（\(a,a'\in A\)）的整数组成。）
+
+{\small（命题人：Balog Antal）}
+
+\subsection*{解答 1}
+
+（Balog Antal。）这里给出的证明得到 \(C_q=q^2\,2^{q-2}(q+1)\)，远非最优。文中 \(A,B\) 始终指有限非空整数集，但前两个断言对实数也成立（证明相同）。我们不引用任何已知或未知结果——除了一点：若 \(\gcd(d_1,\dots,d_k,q)=1\)，则模 \(q\) 的每个剩余类都可表为 \(d_1n_1+\cdots+d_kn_k\) 之形。
+
+\textbf{1.1 断言。}
+\[
+|A+B|\ge |A|+|B|-1.
+\]
+\textbf{证明。} 设 \(A=\{a_1<a_2<\cdots<a_m\}\)、\(B=\{b_1<b_2<\cdots<b_n\}\)。下面 \(m+n-1\) 个数都属于 \(A+B\)：
+\[
+a_1+b_1<a_1+b_2<\cdots<a_1+b_n<a_2+b_n<a_3+b_n<\cdots<a_m+b_n.
+\]
+
+\textbf{1.2 断言。} 对一切 \(q\ge2\)，
+\[
+|A+q\cdot A|\ge 3|A|-2.
+\]
+\textbf{证明。} 设 \(A=\{a_1<\cdots<a_m\}\)。下面 \(3m-2\) 个数都属于 \(A+q\cdot A\)：
+\[
+a_1+qa_1<a_2+qa_1<a_1+qa_2<a_2+qa_2<a_3+qa_2<a_2+qa_3<\cdots<a_m+qa_m.
+\]
+
+可设 \(q\ge3\)，因为 \(q=1,2\) 已被前两断言解决，且 \(C_1=1\)、\(C_2=2\)（容易举例说明这些值是优的；但更大的 \(q\) 用本法找不到最优 \(C_q\)）。
+
+注意作用在 \(A\) 元素上的线性变换既不改变 \(|A|\) 也不改变 \(|A+qA|\)。把 \(A\) 按模 \(q\) 的剩余类分解：
+\[
+A=\bigcup_{j=1}^r A_j,\qquad A_j=a_j+q\cdot B_j,\quad 0\le a_j<q,\ B_j\ne\varnothing,
+\]
+其中并为不交，且各 \(a_j\) 互不相同。显然 \(1\le r\le q\)。若对某个 \(1\le j\le r\) 有
+\[
+\gcd(a_1-a_j,\ a_2-a_j,\ \dots,\ a_r-a_j,\ q)\ne1,\tag{5}
+\]
+就把 \(A\) 平移 \(a_j\)（向左）再除以上述最大公约数，得到新集合 \(A\)（它自然可能分到别的剩余类）。若新系统仍不满足对所有 \(j\) 的 (5)，则继续平移、除以公约数。由于每次除法都减小 \(A\) 的最大元与最小元之差（\(A\) 的直径），最终 (5) 必对所有 \(j\) 成立。此时称 \(A\) 为\textbf{归约的}。若 \(A\) 归约，则 \(2\le r\le q\)，因为 \(\gcd(a_1-a_1,q)=q\)。若 \(r=q\)，即 \(A\) 模 \(q\) 布满每个剩余类，则称 \(A\) 模 \(q\) \textbf{完全分布}。
+
+\textbf{1.3 断言。} 若 \(A\) 具 (4) 的模 \(q\) 结构，则
+\[
+|A+q\cdot A|\ge (r+1)|A|-r.
+\]
+\textbf{证明。} 显然对每个 \(k,j\) 有
+\[
+|A_j+q\cdot A|\ge |A_j+q\cdot A_j|+\bigl|(A_j+q\cdot A_k)\setminus(A_j+q\cdot A_j)\bigr|,
+\]
+注意到（左移 \((q+1)a_j\) 再除以 \(q\)）
+\[
+\bigl|(A_j+q\cdot A_k)\setminus(A_j+q\cdot A_j)\bigr|
+=\bigl|(a_j+q\cdot a_k+q\cdot B_j+q^2\cdot B_k)\setminus(a_j+q\cdot a_j+q\cdot B_j+q^2\cdot B_j)\bigr|
+=\bigl|(a_k-a_j+B_j+q\cdot B_k)\setminus(B_j+q\cdot B_j)\bigr|.
+\]
+反设后者 \(<|A_k|=|B_k|\)。则每个 \(b_0\in B_j\) 都有 \(b'\in B_k\) 使 \(a_k-a_j+b_0+qb'\in B_j+q\cdot B_j\)，即对每个 \(b_0\in B_j\) 有 \(b_1\in B_j\) 使 \(a_k-a_j+b_0\equiv b_1\pmod q\)。对 \(b_1\) 重复此过程、如此 \(n\) 次，得存在 \(b_n\in B_j\) 使 \(n(a_k-a_j)+b_0\equiv b_n\pmod q\)。更一般地，对每个 \(k,j\) 重复可得：对任意 \(b_0\in B_j\) 与任意整数 \(n_1,\dots,n_r\) 存在 \(b\in B_j\) 使
+\[
+n_1(a_1-a_j)+\cdots+n_r(a_r-a_j)+b_0\equiv b\pmod q.
+\]
+但这意味着 \(B_j\) 模 \(q\) 完全分布，与 (5) 成立矛盾。
+
+\textbf{1.4 断言。} 固定 \(q\ge3\)。对一切满足 \(3(q+1)\le m\le (q+1)^2\) 的非空有限 \(A\),
+\[
+|A+q\cdot A|\ge \frac{m}{q+1}|A|-c_m,\qquad c_m=q^2\,2^{m-3(q+1)}.
+\]
+\textbf{证明。} 对 \(m\) 归纳。\(m=3(q+1)\) 时由 1.2 断言推出。设对 \(3(q+1)\le m<(q+1)^2\) 成立，证 \(m+1\) 也成立。记 \(c_m=q^2\,2^{m-3(q+1)}\)。设 \(A\) 为任意非空有限整数集，可设 \(A\) 具 (4) 结构且归约（即满足 (5)）。由 1.1 断言与归纳假设，对每个 \(1\le k\le r\),
+\[
+|A+q\cdot A|\ge |A_k+q\cdot A|+|(A\setminus A_k)+q\cdot(A\setminus A_k)|
+\ge |A_k|+|A|-1+\frac{m}{q+1}|A\setminus A_k|-c_m
+\ge \frac{m+1}{q+1}|A|-c_{m+1},
+\]
+只要
+\[
+|A_k|+|A|-\frac{m}{q+1}|A_k|\ge \frac1{q+1}|A|,
+\]
+这在 \(|A_k|\le \frac1{q+1}|A|\) 时显然成立。剩下的情形是所有 \(A_k\) 都“大”，即
+\[
+\min|A_k|>\frac1{q+1}|A|.\tag{9}
+\]
+若存在某个 \(j\) 使 \(B_j\) 模 \(q\) 不完全分布，则由 1.4（应为 1.3）断言、(9) 与归纳假设，
+\begin{align*}
+|A+q\cdot A| &\ge |A_j+q\cdot A_j|+\min_{k,j}|A_k|+|(A\setminus A_j)+q\cdot(A\setminus A_j)|\\
+&\ge \frac{m}{q+1}|A_j|-c_m+\frac1{q+1}|A|+\frac{m}{q+1}|A\setminus A_j|-c_m\\
+&=\frac{m+1}{q+1}|A|-c_{m+1}.
+\end{align*}
+最后，若所有 \(B_j\) 都模 \(q\) 完全分布，则由 1.3 断言，
+\[
+|A+q\cdot A|\ge \sum_{j=1}^r|A_j+q\cdot A_j|
+=\sum_{j=1}^r|B_j+q\cdot B_j|
+\ge \sum_{j=1}^r\bigl((q+1)|A_j|-q\bigr)=(q+1)|A|-rq
+\ge \frac{m+1}{q+1}|A|-c_{m+1}.
+\]
+
+最后这一步估计正是关键：它要求 \(m+1\le (q+1)^2\)，这恰阻止我们得出比 \((q+1)|A|-C_q\) 更好的下界（当然那样也不真）。
+
+本题 Bodor Bertalan 基本做对，Nagy János 取得了部分结果。
+
+\subsection*{问题 2}
+
+证明：存在常数 \(k_0\)，使得方程
+\[
+a^{2n}+b^{4n}+2013=k\,a^n b^{2n}
+\]
+在 \(k\ge k_0\) 时没有正整数解 \(a,b,n\)。
+
+{\small（命题人：Pink István）}
+
+\subsection*{解答 2}
+
+（Ta The Anh。）令 \(x=a^n\)、\(y=b^{2n}\)，原方程化为丢番图方程
+\[
+x^2+y^2+2013=kxy.\tag{2}
+\]
+先证：
+
+\textbf{2.1 断言。} 若 (2) 有正整数解 \(x,y\)，则 \(k\le 2\cdot2013^2+2013\)。
+
+\textbf{证明。} 不妨设 \(0<x\le y\)。由 (2) 重排得 \((kx-y)y=x^2+2013\)，由此一方面 \(kx-y>0\)，另一方面因 \(0<x\le y\) 有 \((kx-y)y=x^2+2013\le xy+2013\)，故
+\[
+kx-y\le \frac{x+2013}{y}.
+\]
+\textbf{情形 1：} \(y>2013\)。则 \(kx-y\le\frac{x+2013}{y}<x+1\)，从而 \(0<kx-y\le x\le y\)。注意若 \((x,y)\) 是 (2) 的解，则 \((kx-y,x)\) 也是。于是：
+\begin{itemize}
+\item[(a)] 或 \(kx-y=x\)；
+\item[(b)] 或当 \(y>2013\) 时 \(\min(x,y)\) 减小。
+\end{itemize}
+情形 (a) 显然 \(xy=x^2+2013\)，从而 \(\frac yx=1+\frac{2013}{x^2}\)，故
+\[
+k=\frac{x+y}{x}=1+\frac yx=1+1+\frac{2013}{x^2}\le 2015<2\cdot2013^2+2013.
+\]
+情形 (b) 中，即若 \(y>2013\) 时 \(\min(x,y)\) 减小，则不断施行上述 \((x,y)\mapsto(kx-y,x)\) 变换，直到 \(y\le2013\) 或 \(kx-y=x\) 成立。
+
+\textbf{情形 2：} 设 \(y\le2013\)。则 \(0<1\le x\le y\le2013\)，于是
+\[
+k=\frac{x^2+y^2+2013}{xy}\le\frac{2013^2+2013^2+2013}{1\cdot1}=2\cdot2013^2+2013.
+\]
+两种情形都给出 \(k\le 2\cdot2013^2+2013\)。取 \(k_0=2\cdot2013^2+2013+1\)。由 2.1 断言，若 \(k\ge k_0\) 则 (2) 无正整数解 \(x,y\)，从而原方程也无正整数解（否则 \(x=a^n\)、\(y=b^{2n}\) 将是 (2) 的正整数解）。
+
+本题 Kiss Melinda、Mészáros András、Nagy János 与 Ta The Anh 给出正确解答；Csizmadia Gábor Béla 与 Ágoston Tamás 的解答不完整。
+
+\subsection*{问题 3}
+
+对哪些正整数 \(n\)，交错群 \(A_n\) 中存在一个置换恰好被 \(A_n\) 的一个 2-Sylow 子群包含？
+
+示意：\(S_{2^m}\) 的 2-Sylow 子群是有根二叉树的自同构群（图中深度 \(3\) 的二叉树，叶为 \(S_8\) 的作用对象）。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\node[draw, circle, inner sep=1.5pt] (r) at (0,3) {};
+\node[draw, circle, inner sep=1.5pt] (a) at (-1,2) {};
+\node[draw, circle, inner sep=1.5pt] (b) at (1,2) {};
+\node[draw, circle, inner sep=1.5pt] (a1) at (-1.5,1) {};
+\node[draw, circle, inner sep=1.5pt] (a2) at (-0.5,1) {};
+\node[draw, circle, inner sep=1.5pt] (b1) at (0.5,1) {};
+\node[draw, circle, inner sep=1.5pt] (b2) at (1.5,1) {};
+\node[draw, circle, inner sep=1.5pt] (l1) at (-1.7,0) {};
+\node[draw, circle, inner sep=1.5pt] (l2) at (-1.3,0) {};
+\node[draw, circle, inner sep=1.5pt] (l3) at (-0.7,0) {};
+\node[draw, circle, inner sep=1.5pt] (l4) at (-0.3,0) {};
+\node[draw, circle, inner sep=1.5pt] (l5) at (0.3,0) {};
+\node[draw, circle, inner sep=1.5pt] (l6) at (0.7,0) {};
+\node[draw, circle, inner sep=1.5pt] (l7) at (1.3,0) {};
+\node[draw, circle, inner sep=1.5pt] (l8) at (1.7,0) {};
+\draw (r)--(a) (r)--(b) (a)--(a1) (a)--(a2) (b)--(b1) (b)--(b2);
+\draw (a1)--(l1) (a1)--(l2) (a2)--(l3) (a2)--(l4) (b1)--(l5) (b1)--(l6) (b2)--(l7) (b2)--(l8);
+\node at (0,-0.5) {深度 $3$ 的有根二叉树（叶为 $S_{2^3}$ 的作用对象）};
+\end{tikzpicture}
+\end{center}
+
+{\small（命题人：Pálfy Péter Pál）}
+
+\subsection*{解答 3}
+
+（Pálfy Péter Pál。）若 \(n\le4\)，\(A_n\) 只有一个 2-Sylow 子群。\(n=5\) 时任意两个 2-Sylow 子群的交只含单位元。以下设 \(n\ge6\)，并把 \(n\) 写成 2 的幂之和：
+\[
+n=2^{m_1}+\cdots+2^{m_k},\qquad m_1<\cdots<m_k.\tag{1}
+\]
+先考察对称群 \(S_n\) 的 2-Sylow 子群：它显然（熟知）是各 \(S_{2^{m_i}}\) 的 2-Sylow 子群之直积；而 \(S_{2^m}\) 的 2-Sylow 子群恰为深度 \(m\) 的有根二叉树的自同构群在其叶上的作用（树的顶点是最长 \(m\) 的 \(0\)-\(1\) 序列，空序列为根，\(m\) 长序列为叶，每个长 \(j\) 的序列连到末尾添 \(0\) 与 \(1\) 所得两序列）。
+
+\textbf{3.1 断言。} 若 \(n\ge6\)，则 \(A_n\) 的每个 2-Sylow 子群恰被 \(S_n\) 的一个 2-Sylow 子群包含。
+
+\textbf{证明。} 给定 \(A_n\) 中一个 2-Sylow 子群，由 Sylow 定理它被 \(S_n\) 的至少一个 2-Sylow 子群 \(P\) 包含。需证 \(P\cap A_n\) 唯一确定 \(P\)。若 (1) 的分解中至少有两个大于 \(1\) 的项，则 \(P\cap A_n\) 与 \(P\) 的轨道及轨道上的作用都相同，故可由 \(P\cap A_n\) 唯一重建各树。若 \(n=2^m\) 或 \(n=2^m+1\)，则 \(m\ge3\)，此时 \(P\) 中偶置换里也存在一个子群，它在树的一枝上固定每点、在另一枝的叶上传递，从而此情形树也能由 \(P\cap A_n\) 唯一重建。
+
+\textbf{3.2 断言。} 若一个置换的各循环长为互不相同的 2 的幂，则它恰被 \(S_n\) 的一个 2-Sylow 子群包含。
+
+\textbf{证明。} 循环只能是 (1) 型。一个长 \(2^m\) 的循环恰为一深度 \(m\) 的有根二叉树的自同构。
+
+\textbf{3.3 断言。} 若一个置换有两个不动点、其余循环长为互不相同的 2 的幂，则它恰被 \(S_n\) 的一个 2-Sylow 子群包含。
+
+\textbf{证明。} 此时循环长为 \(1,1,2,4,\dots,2^{m_1-1},2^{m_2},\dots,2^{m_k}\)。长 \(2^{m_1}\) 的叶树也唯一确定：两个不动点必是同一点的两个后代，含 \(4\) 个叶的那一枝的另两点由 2-循环给出，等等；而循环在枝内确定树的结构。
+
+\textbf{3.4 断言。} 若一个置换的所有循环长都是 2 的幂、且其中有两个相等且大于 \(1\)，则它被 \(S_n\) 的多于一个 2-Sylow 子群包含。
+
+\textbf{证明。} 当 \(n=2^m\ge4\) 且置换为两个长 \(2^{m-1}\) 的不交循环之积时，可如下造两棵不同的树使其为该置换的自同构：第一棵的两主枝各由一循环的点组成；第二棵取一个在深度 \(m-1\) 的点处整体置换一个完整循环的自同构，把每个深度 \(m-1\) 点的一个后代放入此循环、另一个放入另一循环。一般情形由简单归纳得到。
+
+结合 3.1，只需看 3.2 与 3.3 中的置换是否有属于 \(A_n\) 者（即偶置换）。若 \(n\) 奇，则只有 3.2 型可能，此时 \(n\) 的二进制表示中 \(1\) 的个数 \(k\) 须为奇数。若 \(n\) 偶，则 3.2 型在 \(k\) 偶时为偶置换；3.3 型偶长循环个数为 \((m_1-1)+(k-1)\)，故当 \(k\) 奇时该置换偶当且仅当 \(m_1\) 奇。于是恰下列情形可行：(a) \(n\) 奇、\(k\) 奇；(b) \(n\) 偶、\(k\) 偶；(c)（\(n\) 偶）\(k\) 奇且 \(m_1\) 奇；(d) \(n\le5\)。
+
+Ágoston Tamás、Bodor Bertalan 与 Mészáros Szabolcs 循类似思路解出；Nagy János 取得部分结果。
+
+\subsection*{问题 4}
+
+设 \(A\) 为 \(n\) 元 Abel 群。证明：在 \(\operatorname{GL}(n,\mathbb C)\) 中存在两个同构于 \(S_n\) 的子群，其交同构于 \(A\) 的自同构群。
+
+{\small（命题人：Halasi Zoltán）}
+
+\subsection*{解答 4}
+
+（Mészáros András。）考虑 \(A\) 的有限个（恰 \(n\) 个）线性特征 \(\chi:A\to\mathbb C^*\)，即群同态。需要如下引理：
+
+\textbf{4.1 引理。} 一个置换 \(\pi:A\to A\) 是同态，当且仅当对每个 \(A\) 的特征 \(\chi\)，映射 \(\chi\circ\pi\) 也是 \(A\) 的特征。（若 \(\pi\) 是同态，则自动是\textbf{自同构}。）
+
+\textbf{证明。} 一方向：若 \(\pi\) 是同态，则对每个特征 \(\chi\)，\(\chi\circ\pi\) 是两同态的复合，故仍为同态。另一方向：要证对所有 \(g_1,g_2\in A\) 有 \(\pi(g_1+g_2)=\pi(g_1)+\pi(g_2)\)。任取特征 \(\chi:A\to\mathbb C^*\)，由 \(\chi\circ\pi\) 与 \(\chi\) 为同态得
+\[
+\chi(\pi(g_1+g_2))=\chi(\pi(g_1))\chi(\pi(g_2))=\chi(\pi(g_1)+\pi(g_2)),
+\]
+于是对每个 \(\chi\) 有 \(\chi(\pi(g_1+g_2)-\pi(g_1)-\pi(g_2))=1\)。但 \(A\) 中唯一在所有特征核中的元素是 \(0\)，故结论成立。
+
+设 \(A\) 的元素为 \(g_1,\dots,g_n\)，特征为 \(\chi_1,\dots,\chi_n\)。令 \(n\times n\) 矩阵 \(K\) 的元素 \(k_{ij}=\chi_i(g_j)\)。由特征的正交性 \(KK^*=nI\)，故 \(U=K/\sqrt n\) 是酉矩阵。
+
+令 \(G_1\) 为 \(n\times n\) 置换矩阵群，它显然同构于 \(S_n\)。令 \(G_2=U^{-1}G_1U\)，即 \(G_1\) 的一个共轭，故 \(G_2\cong S_n\)。要证这两个群的交同构于 \(\operatorname{Aut}(A)\)。一个 \(P\in G_1\)（置换矩阵）属于 \(G_2\)，当且仅当存在置换矩阵 \(Q\) 使 \(P=U^{-1}QU\)，即 \(UPU^{-1}\) 也是置换矩阵。
+
+由于固定了 \(A\) 元素的编号，一个置换矩阵 \(P\) 确定一个 \(A\) 上的置换 \(\pi\)。于是要证：对置换矩阵 \(P\)，\(UPU^{-1}\) 为置换矩阵当且仅当 \(\pi\) 是自同构。\(UP\) 的元素为 \(b_{ij}=\frac1{\sqrt n}\chi_i(\pi(g_j))\)，且 \(UP\) 也是酉矩阵。对两个酉矩阵 \(U_1,U_2\)，\(U_1U_2^*\) 为置换矩阵当且仅当 \(U_1\) 可由 \(U_2\) 交换行得到（因 \(U_1U_2^*=Q\) 为置换矩阵等价于 \(U_1=QU_2\)）。故 \((UP)U^*\) 为置换矩阵当且仅当 \(UP\) 的行恰与 \(U\) 的行相同，这正意味着对每个特征 \(\chi\) 有 \(\chi\circ\pi\) 也是特征——由前述引理，这恰等价于 \(\pi\) 是 \(A\) 的自同构。
+
+本题 Mészáros András 与 Nagy János 正确解出；Bodor Bertalan 取得部分结果。
+
+\subsection*{问题 5}
+
+对 Lie 代数 \(\mathfrak g\) 的一个子代数 \(\mathfrak h\)，若对给定内积 \(\langle\cdot,\cdot\rangle\) 有：由 \(X\in\mathfrak h\) 可推出对所有 \(Y\in\mathfrak g\) 成立 \(\langle[X,Y],X\rangle=0\)，则称 \(\mathfrak h\) 具 \(\gamma\) 性质。证明：在一个两步幂零 Lie 代数上，关于给定内积的 \(\gamma\) 性质子代数维数的最大值不依赖于内积的选择。
+
+{\small（命题人：Nagy Péter Tibor）}
+
+\subsection*{解答 5}
+
+（Nagy Péter Tibor。）\(\mathfrak g\) 两步幂零，即其非零换位子含于中心 \(\mathfrak z\)。设给定两个不同的内积 \(\langle\cdot,\cdot\rangle\) 与 \(\langle\cdot,\cdot\rangle'\)。记 \(\mathfrak a\)、\(\mathfrak a'\) 分别为 \(\mathfrak z\) 关于这两个内积的正交补。则 \(\{0\}\subsetneq[\mathfrak g,\mathfrak g]=[\mathfrak a,\mathfrak a]=[\mathfrak a',\mathfrak a']\subset\mathfrak z\)。子代数 \(\mathfrak h\) 关于 \(\langle\cdot,\cdot\rangle\) 具 \(\gamma\) 性质，当且仅当对其每个形如 \(A+Z\in\mathfrak h\)（\(A\in\mathfrak a,\ Z\in\mathfrak z\)）的元素有 \(\langle[A,\mathfrak a],Z\rangle=\{0\}\)。关于 \(\langle\cdot,\cdot\rangle'\) 类似。我们证：若 \(\mathfrak h\) 关于 \(\langle\cdot,\cdot\rangle\) 具 \(\gamma\) 性质，则可找到一个与其同构的、关于 \(\langle\cdot,\cdot\rangle'\) 具 \(\gamma\) 性质的子代数 \(\mathfrak h'\)。
+
+取对称可逆线性映射 \(T:\mathfrak g\to\mathfrak g\) 使对所有 \(X,Y\in\mathfrak g\) 有 \(\langle X,Y\rangle'=\langle TX,Y\rangle\)。记 \(\pi_{\mathfrak z}:\mathfrak g\to\mathfrak z\) 为关于 \(\langle\cdot,\cdot\rangle\) 向 \(\mathfrak z\) 的正交投影。设 \(\langle\cdot,\cdot\rangle^{(\mathfrak z)}\)、\(\langle\cdot,\cdot\rangle'^{(\mathfrak z)}\) 为在 \(\mathfrak z\) 上诱导的内积。对 \(S=\pi_{\mathfrak z}\circ T|_{\mathfrak z}:\mathfrak z\to\mathfrak z\)，有 \(\langle U,V\rangle'^{(\mathfrak z)}=\langle SU,V\rangle^{(\mathfrak z)}\) 对所有 \(U,V\in\mathfrak z\) 成立，故 \(S\) 对称可逆。令 \(R=\pi_{\mathfrak z}\circ T|_{\mathfrak a}:\mathfrak a\to\mathfrak z\)。
+
+定义 \(\Phi:\mathfrak g\to\mathfrak g\) 为 \(\Phi(A+U)=A+S^{-1}(U-R(A))\)（\(A\in\mathfrak a,\ U\in\mathfrak z\)）。\(\Phi\) 只改变 \(A+U\) 的中心分量，且存在逆 \(\Phi^{-1}(A+U)=A+S(U)+R(A)\)，故 \(\Phi\) 是 \(\mathfrak g\) 的自同构。\(\mathfrak z\) 关于 \(\langle\cdot,\cdot\rangle'\) 的正交补为
+\[
+\mathfrak a'=\{A-S^{-1}R(A):A\in\mathfrak a\},
+\]
+因为对任意 \(Z\in\mathfrak z\) 有
+\[
+\langle A-S^{-1}R(A),Z\rangle'=\langle T(A-S^{-1}R(A)),Z\rangle
+=\langle \pi_{\mathfrak z}T(A-S^{-1}R(A)),Z\rangle=\langle R(A)-SS^{-1}R(A),Z\rangle=0.
+\]
+关系 \(\langle[A,\mathfrak a],Z\rangle'=0\)（对 \(A\in\mathfrak a,\ U\in\mathfrak z\)）成立当且仅当 \(\langle[A,\mathfrak a],Z\rangle=0\)，因为对任意 \(X-S^{-1}R(X)\in\mathfrak a'\)（\(X\in\mathfrak a\)）、\(Z\in\mathfrak z\),
+\[
+\langle[A-S^{-1}R(A),X-S^{-1}R(X)],S^{-1}(Z)\rangle'^{(\mathfrak z)}
+=\langle S^{-1}(Z),[A-S^{-1}R(A),X-S^{-1}R(X)]\rangle'^{(\mathfrak z)}
+=\langle Z,[A,X]\rangle^{(\mathfrak z)}.
+\]
+因此 \(\mathfrak h\) 关于 \(\langle\cdot,\cdot\rangle\) 具 \(\gamma\) 性质，当且仅当它在 Lie 代数自同构 \(\Phi\) 下的像 \(\Phi(\mathfrak h)\) 关于 \(\langle\cdot,\cdot\rangle'\) 具 \(\gamma\) 性质。由此得题断。
+
+Nagy János 在本题取得了部分结果，思路正确但不完整；其解答还包含一个补充，概述了无限维情形否定题断的构造。
+
+\subsection*{问题 6}
+
+设 \(A\) 为有单位的 \(C^*\)-代数，\(A^+\) 为其正元素锥（即谱含于 \([0,\infty)\) 的自伴元素全体）。在 \(A^+\) 上考虑运算
+\[
+x\circ y=\sqrt x\,y\,\sqrt x\qquad(x,y\in A^+).
+\]
+证明：若对所有 \(x,y\in A^+\) 有
+\[
+(x\circ y)\circ y=x\circ(y\circ y),
+\]
+则 \(A\) 是交换的。
+
+{\small（命题人：Molnár Lajos）}
+
+\subsection*{解答 6}
+
+（基于 Ta The Anh 的解答。）记 \(A_+^{-1}\) 为 \(A\) 的正可逆元集。任意 \(x\in A\) 可写为 \(x=h+ik\)，其中 \(h,k\) 自伴；且每个自伴元可写为两个 \(A_+^{-1}\) 中元素之差。据此只需证乘法在 \(A_+^{-1}\) 上的限制是交换的。
+
+先证 \(\circ\) 在 \(A_+^{-1}\) 上交换。设 \(x,y\in A_+^{-1}\)。则 \(x\circ y=\sqrt x\,y\,\sqrt x\)、\(y\circ y=\sqrt y\,y\,\sqrt y=y^2\)，由 (4) 得
+\[
+(x\circ y)\circ y=\sqrt{\sqrt x\,y\,\sqrt x}\;(\sqrt x\,y\,\sqrt x)\;\sqrt{\sqrt x\,y\,\sqrt x}
+=x\circ(y\circ y)=\sqrt x\,y^2\,\sqrt x.\tag{5}
+\]
+在 (5) 中以 \(x^{-1}\) 代 \(x\)、以 \(\sqrt x\,y\,\sqrt x\) 代 \(y\)，得
+\[
+\sqrt{x^{-1}(\sqrt x\,y\,\sqrt x)\sqrt{x^{-1}}}\;(\sqrt x\,y\,\sqrt x)\;\sqrt{x^{-1}(\sqrt x\,y\,\sqrt x)\sqrt{x^{-1}}}
+=\sqrt{x^{-1}(\sqrt x\,y\,\sqrt x)^2\sqrt{x^{-1}}},
+\]
+即 \(\sqrt y\,\sqrt x\,y\,\sqrt x\,\sqrt y=yxy\)。两侧同乘 \(\sqrt{y^{-1}}\) 得 \(\sqrt x\,y\,\sqrt x=\sqrt y\,x\,\sqrt y\)，亦即对任意 \(x,y\in A_+^{-1}\) 有 \(x\circ y=y\circ x\)。
+
+下面证乘法交换。考虑恒等式（\(t\in\mathbb R,\ t\ge0\)；\(x,y\in A_+^{-1}\)）
+\[
+(1+tx)^2\circ y=y\circ(1+tx)^2.
+\]
+展开得
+\[
+y+t(xy+yx)+t^2xyx=y+2t\sqrt y\,x\,\sqrt y+t^2\sqrt y\,x^2\,\sqrt y.
+\]
+两边要对所有非负 \(t\) 相等，必须
+\[
+xy+yx=2\sqrt y\,x\,\sqrt y.\tag{7}
+\]
+在 (6) 中令 \(x\mapsto x^2\)，得 \(yx^2y=\sqrt y\,\sqrt{x^2y}\,\sqrt{x^2}\,\sqrt y=\sqrt y\,x\,y\,x\,\sqrt y=(\sqrt y\,x\,\sqrt y)^2\)。于是
+\[
+(xy)^2+(yx)^2+xy^2x+yx^2y=(xy+yx)^2\stackrel{(7)}=4(\sqrt y\,x\,\sqrt y)^2=4yx^2y
+=2yx^2y+2y^2\circ x^2=2yx^2y+2x^2\circ y^2=2yx^2y+2xy^2x.
+\]
+移项即得
+\[
+(xy)^2+(yx)^2-xy^2x-yx^2y=(xy-yx)^2=0.
+\]
+由于 \((xy-yx)^*=-(xy-yx)\)，故 \((xy-yx)^*(xy-yx)=0\)，从而 \(\|xy-yx\|^2=\|(xy-yx)^*(xy-yx)\|=0\)，即对所有 \(x,y\in A_+^{-1}\) 有 \(xy=yx\)。
+
+本题仅 Ta The Anh 提交正确解答；其解答之美在于基本上用初等的代数方法证明了结论。命题人原解更短，但用了远为高深得多的工具。
+
+\subsection*{问题 7}
+
+设 \(f:\mathbb R\to\mathbb R\) 为可加函数（即对所有 \(x,y\in\mathbb R\) 有 \(f(x+y)=f(x)+f(y)\)），并且映射
+\[
+x\mapsto f(x)\,f\!\bigl(\sqrt{1-x^2}\bigr)
+\]
+在 \((0,1)\) 的某个非空开子区间上有界。证明：\(f\) 连续！
+
+示意：单位圆的弧 \(K=\{(x,\sqrt{1-x^2}):x\in J\}\) 在充分接近恒等的旋转下仍落回弧 \(H\) 中。
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw (0,0) circle (1.5);
+\draw[thick, blue] (0:1.5) arc (0:90:1.5);
+\fill (0.75,1.3) circle (2pt) node[right] {$(x,\sqrt{1-x^2})$};
+\draw[->, thick, red] (0.75,1.3) -- (1.1,0.95);
+\node at (0,-1.9) {单位圆上的弧 $K$，旋转后落入 $H$};
+\end{tikzpicture}
+\end{center}
+
+{\small（命题人：Boros Zoltán）}
+
+\subsection*{解答 7}
+
+（基于 Kutas Péter 的解答，命题人略有修改。）先简述可加函数的必要预备知识。易证任意可加函数对所有实数 \(x\) 与有理数 \(r\) 满足 \(f(rx)=rf(x)\)（归纳于正整数 \(r\)，再替换 \(x\) 为 \(x/r\) 得倒数，由可加性得奇性等）。故每个可加函数作为 \(\mathbb Q\) 上的线性函数。若它在 \(\mathbb R\) 上也是线性的，则 \(f(x)=cx\)（\(c=f(1)\)）；否则存在 \(t\in\mathbb R\) 使 \(f(t)\ne tf(1)\)，于是向量 \((1,f(1))\) 与 \((t,f(t))\) 在 \(\mathbb R\) 上线性无关，构成 \(\mathbb R^2\) 的一组基。利用 \(f\) 在 \(\mathbb Q\) 上的线性与 \(\mathbb Q\) 在 \(\mathbb R\) 中稠密，可知 \(\mathbb R^2\) 中任意点都是这两个向量（即 \(f\) 图像的点）的有理线性组合的极限，故 \(f\) 的图像在平面中稠密。由此推出：若一个可加函数在一个非空开区间上上方有界，则它必是线性的（从而连续）。
+
+设 \(I\) 为题设中该映射有界的那个开区间，\(J\subset I\) 为开区间且闭包含于 \(I\) 内。单位圆
+\[
+H=\Bigl\{\bigl(x,\sqrt{1-x^2}\bigr):x\in I\Bigr\}
+\]
+的弧包含弧
+\[
+K=\Bigl\{\bigl(x,\sqrt{1-x^2}\bigr):x\in J\Bigr\}
+\]
+的每个旋转 \(\varphi(K)\)（只要旋转 \(\varphi\) 充分接近恒等）。
+
+若 \(f\) 在 \(J\) 上上方有界，则由前述它连续。以下反设不然，即对每个正整数 \(n\) 存在 \(x_n\in J\) 使 \(f(x_n)>n\)。令 \(y_n=\sqrt{1-x_n^2}\)，并取
+\[
+\alpha_n=\frac{n^2-1}{n^2+1},\qquad \beta_n=\frac{2n}{n^2+1}.
+\]
+则 \((x_n,y_n)\in K\)、\(\alpha_n,\beta_n\in[0,1]\)、\(\alpha_n^2+\beta_n^2=1\)，且 \(\lim\alpha_n=1\)、\(\lim\beta_n=0\)。故由
+\[
+A_n=
+\begin{pmatrix}
+\alpha_n & \beta_n\\
+-\beta_n & \alpha_n
+\end{pmatrix}
+\]
+定义的旋转 \(\varphi_n(x,y)=A_n(x,y)^T\) 在 \(n\) 足够大时任意接近恒等，从而存在 \(n_0\) 使对所有 \(n>n_0\) 有 \(\varphi_n(K)\subset H\)，于是序列
+\[
+\bigl(f(\alpha_nx_n+\beta_ny_n),\ f(-\beta_nx_n+\alpha_ny_n)\bigr)
+\]
+按题设有界。然而
+\[
+f(\alpha_nx_n+\beta_ny_n)\,f(-\beta_nx_n+\alpha_ny_n)
+=-\alpha_n\beta_n(f(x_n))^2+(\alpha_n^2-\beta_n^2)f(x_n)f(y_n)+\alpha_n\beta_n(f(y_n))^2.
+\]
+由题设 \((f(x_n)f(y_n))\) 有界，且 \(f(x_n)>n\) 推出 \(\lim f(x_n)=+\infty\)，于是 \(\lim f(y_n)=0\)。故最后一项趋于 \(0\)，中间项有界，而第一项（取负）满足
+\[
+\alpha_n\beta_n(f(x_n))^2\ge \frac{n^2-1}{n^2+1}\cdot\frac{2n}{n^2+1}\cdot n^2>n^2\quad(n\ge2),
+\]
+从而第一项（连同总和）趋于 \(-\infty\)，与等号左侧乘积的有界性矛盾。故反设不成立。
+
+\textbf{7.1 注记。} 易验证：若 \(f:\mathbb R\to\mathbb R\) 是一个（非恒零的）导子，则对所有 \(x\in(0,1)\) 有 \(f(x)f(\sqrt{1-x^2})\le0\)，故题中乘积的局部有界性不能弱化为“局部上方有界”。
+
+本题 Kutas Péter 与 Nagy János 给出完整解答。
+
+\subsection*{问题 8}
+
+设 \(f:\mathbb R\to\mathbb R\) 连续且严格单调，并且对所有 \(x,y\in\mathbb R\) 满足
+\[
+f^{-1}\!\Bigl(\frac{f(x)+f(y)}2\Bigr)\bigl(f(x)+f(y)\bigr)=(x+y)f\!\Bigl(\frac{x+y}2\Bigr),\tag{*}
+\]
+其中 \(f^{-1}\) 为 \(f\) 的反函数。证明：存在实数常数 \(a\ne0\) 与 \(b\)，使得对所有 \(x\in\mathbb R\) 有 \(f(x)=ax+b\)。
+
+{\small（命题人：Daróczy Zoltán）}
+
+\subsection*{解答 8}
+
+（基于 Ágoston Tamás 的解答。）简单计算表明：若 \(f\) 满足 (*)，则 \(x\mapsto f(-x)\) 与 \(x\mapsto -f(x)\) 也满足，故不失一般性可设 \(f\)（从而 \(f^{-1}\)）严格递增且 \(f(0)\ge0\)。于是所有 \(x>0\) 有 \(f(x)>0\)。
+
+我们证 \(f\) 在 \([0,\infty)\) 上 Jensen-仿射，即对所有 \(0\le x<y\) 有
+\[
+f\!\Bigl(\frac{x+y}2\Bigr)=\frac{f(x)+f(y)}2.
+\]
+先反设某个 \(0\le x<y\) 有 \(f((x+y)/2)<(f(x)+f(y))/2\)。则
+\[
+f^{-1}\!\Bigl(\frac{f(x)+f(y)}2\Bigr)\bigl(f(x)+f(y)\bigr)
+>f^{-1}\!\Bigl(f\!\Bigl(\frac{x+y}2\Bigr)\Bigr)\bigl(f(x)+f(y)\bigr)
+=(x+y)f\!\Bigl(\frac{x+y}2\Bigr),
+\]
+这里两处都是严格不等号，因为 \(y>x\ge0\) 推出 \(x+y>2x\ge0\) 且 \(f(x)+f(y)>2f(x)\ge0\)。但这与 (*) 矛盾。类似地，若某 \(0\le x<y\) 有 \(f((x+y)/2)>(f(x)+f(y))/2\)，则
+\[
+f^{-1}\!\Bigl(\frac{f(x)+f(y)}2\Bigr)\bigl(f(x)+f(y)\bigr)
+<(x+y)f\!\Bigl(\frac{x+y}2\Bigr),
+\]
+亦与 (*) 矛盾。故 \(f\) 在 \([0,\infty)\) 上 Jensen-仿射，结合连续性熟知推出 \(f\) 在 \([0,\infty)\) 上仿射，即存在 \(a>0\) 与 \(b\in\mathbb R\) 使对所有 \(x\ge0\) 有 \(f(x)=ax+b\)。
+
+最后证 \(f\) 在全 \(\mathbb R\) 上仿射。在 (*) 中代 \(y=-x\)：
+\[
+f^{-1}\!\Bigl(\frac{f(x)+f(-x)}2\Bigr)\bigl(f(x)+f(-x)\bigr)=(x+(-x))f(0)=0.
+\]
+由此对每个 \(x\in\mathbb R\)，要么 \(f(x)+f(-x)=0\)，要么 \(f^{-1}((f(x)+f(-x))/2)=0\)，即 \(f(x)+f(-x)=2f(0)\)。由于 \(f\) 连续，\(x\mapsto f(x)+f(-x)\) 也连续，故若它至多取两个值则必为常数。代 \(x=0\) 得 \(f(0)+f(0)=2f(0)\)，故对所有 \(x\in\mathbb R\) 有 \(f(x)+f(-x)=2f(0)=2b\)。于是对所有 \(x\le0\) 也有 \(f(x)=2b-f(-x)=2b-(a(-x)+b)=ax+b\)。
+
+本题 Ágoston Tamás、Bodor Bertalan、Mészáros Szabolcs、Nagy Donát、Nagy János 与 Ta The Anh 给出完整解答；Mészáros András 证明了一个略弱的论断，Weisz Ágoston 的解答不完整。
+
+\subsection*{问题 9}
+
+证明：存在一个处处不连续的 \(f:(0,\infty)\to(0,\infty)\)，使得对所有 \(x,y\in(0,\infty)\) 与每个正有理数 \(\alpha\) 都有
+\[
+f\!\Bigl(\Bigl(\frac{x^\alpha+y^\alpha}2\Bigr)^{1/\alpha}\Bigr)
+\le\Bigl(\frac{f(x)^\alpha+f(y)^\alpha}2\Bigr)^{1/\alpha}.\tag{8}
+\]
+若上述关系对所有 \(x,y\in(0,\infty)\) 与每个正无理数 \(\alpha\) 成立，是否还存在这样的处处不连续函数？
+
+{\small（命题人：Maksa Gyula 与 Páles Zsolt）}
+
+\subsection*{解答 9}
+
+（Maksa Gyula 与 Páles Zsolt。）记 \(\mathbb R\) 为实数集、\(\mathbb Q\) 为有理数集。先证存在非 Lebesgue 可测的 \(f\) 使 (8) 对所有正有理数 \(\alpha\) 成立。取一个非零导子 \(d:\mathbb R\to\mathbb R\)，即一个非零函数同时满足
+\[
+d(x+y)=d(x)+d(y),\qquad d(xy)=xd(y)+yd(x)\qquad(x,y\in\mathbb R).
+\]
+这种 \(d\) 的存在是已知的，且它非 Lebesgue 可测；由定义还推出
+\[
+d(x^r)=rx^{r-1}d(x)\qquad(x\in(0,\infty),\ 0<r\in\mathbb Q).
+\]
+（见例如 [1]。）定义
+\[
+f(x)=x\exp\bigl(x^{-1}d(x)\bigr)\qquad(x\in(0,\infty)).
+\]
+显然 \(f\) 非 Lebesgue 可测。下面证
+\[
+f(M_\alpha(x,y))\le M_\alpha(f(x),f(y)),
+\]
+其中
+\[
+M_\alpha(x,y)=\Bigl(\frac{x^\alpha+y^\alpha}2\Bigr)^{1/\alpha}\qquad(x,y,\alpha\in(0,\infty),\ \alpha\in\mathbb Q).
+\]
+利用 \(d\) 的导子性质：
+\[
+d(M_\alpha(x,y))=d\!\Bigl(\Bigl(\frac{x^\alpha+y^\alpha}2\Bigr)^{1/\alpha}\Bigr)
+=\frac1\alpha\Bigl(\frac{x^\alpha+y^\alpha}2\Bigr)^{\frac1\alpha-1}\frac12\,d(x^\alpha+y^\alpha)
+=\frac1\alpha\,M_\alpha(x,y)^{\alpha-1}\frac{x^\alpha d(x)+y^\alpha d(y)}{x^\alpha+y^\alpha}.
+\]
+于是
+\[
+\frac{d(M_\alpha(x,y))}{M_\alpha(x,y)}
+=\frac{x^\alpha d(x)+y^\alpha d(y)}{x^\alpha+y^\alpha}
+=\frac{x^\alpha}{x^\alpha+y^\alpha}\frac{d(x)}x+\frac{y^\alpha}{x^\alpha+y^\alpha}\frac{d(y)}y,
+\]
+由此（顾及 \(f\) 的定义）
+\[
+f(M_\alpha(x,y))=M_\alpha(x,y)\Bigl(\frac{x^{-1}f(x)\cdot x^\alpha}{x^\alpha+y^\alpha}\Bigr)\Bigl(\frac{y^{-1}f(y)\cdot y^\alpha}{x^\alpha+y^\alpha}\Bigr).
+\]
+利用加权几何—算术平均不等式
+\[
+u^\lambda v^{1-\lambda}\le\bigl(\lambda u^\alpha+(1-\lambda)v^\alpha\bigr)^{1/\alpha}
+\qquad(u,v,\alpha\in(0,\infty),\ \lambda\in[0,1]),
+\]
+得
+\[
+f(M_\alpha(x,y))\le M_\alpha(x,y)
+\Bigl(\frac{x^\alpha}{x^\alpha+y^\alpha}\frac{f(x)^\alpha}{x^\alpha}
++\frac{y^\alpha}{x^\alpha+y^\alpha}\frac{f(y)^\alpha}{y^\alpha}\Bigr)^{1/\alpha}
+=\Bigl(\frac{f(x)^\alpha+f(y)^\alpha}2\Bigr)^{1/\alpha}
+=M_\alpha(f(x),f(y)).
+\]
+
+在解答第二部分，我们证：若 (8) 对所有正无理数 \(\alpha\) 成立，则 \(f\) 连续（故不可能不可测）。由幂平均的性质，
+\[
+f\!\Bigl(\Bigl(\frac{x^\alpha+y^\alpha}2\Bigr)^{1/\alpha}\Bigr)
+\le\Bigl(\frac{f(x)^\alpha+f(y)^\alpha}2\Bigr)^{1/\alpha}
+\le\max(f(x),f(y)),
+\]
+当 \(\alpha\) 为正无理数时成立。由幂平均比较定理，映射 \(\alpha\mapsto((x^\alpha+y^\alpha)/2)^{1/\alpha}\)（\(\alpha>0\)）严格递增且连续，值域为开区间 \((\sqrt{xy},\max(x,y))\)。故正无理数 \(\alpha\) 的像为 \((\sqrt{xy},\max(x,y))\setminus C(x,y)\)，其中 \(C(x,y)\) 可数。从而由 (9) 知 \(f\) 在具有正 Lebesgue 测度的集合 \((\sqrt{xy},\max(x,y))\setminus C(x,y)\) 上有界。另一方面，固定一个无理数 \(\alpha\)，由 (8) 定义的函数 \(f_\alpha(x):=(f(x^{1/\alpha}))^\alpha\) 是 Jensen-凸的，且在同样具有正测度的集合 \((\sqrt{xy}\,{}^\alpha,\max(x,y)^\alpha)\setminus C(x,y)^\alpha\) 上有界；由 Bernstein–Doetsch 定理的 Sierpiński 推广（见 [1]），\(f_\alpha\) 凸，从而连续，于是 \(f\) 必连续。
+
+\textbf{参考文献。} [1] M. Kuczma, \emph{An Introduction to the Theory of Functional Equations and Inequalities}, Prace Naukowe Uniwersytetu Śląskiego w Katowicach, vol. 489, Państwowe Wydawnictwo Naukowe — Uniwersytet Śląski, Warszawa–Kraków–Katowice, 1985.
+
+Mészáros Szabolcs 较好解出了第二部分，且第一部分也含好思路；Nagy János 正确解出第二部分。
+
+\subsection*{问题 10}
+
+在实向量空间 \(\mathbb R^n\) 上给定一个 Riemann 度量，使得任意两点 \(a,b\) 之间恰有一条距离极小化测地线 \(g(a,b)\)。假设对每个 \(a\in\mathbb R^n\)，从 \(a\) 量起的 Riemann 距离函数 \(\varrho_a:\mathbb R^n\to\mathbb R\) 是凸的，且在 \(a\) 之外可微。证明：若对一点 \(x\ne a,b\) 有
+\[
+\partial_i\varrho_a(x)=-\partial_i\varrho_b(x),\qquad i=1,\dots,n,
+\]
+则 \(x\) 是 \(g(a,b)\) 上的一点，反之亦然。
+
+示意：两点 \(a,b\) 间唯一测地线 \(g(a,b)\)（红）上某点 \(x\)，恰使距离和函数 \(\varrho_a+\varrho_b\) 的梯度为零。
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\coordinate (a) at (0,0); \coordinate (b) at (4,0);
+\fill (a) circle (2pt) node[below] {$a$}; \fill (b) circle (2pt) node[below] {$b$};
+\draw[thick, red] (a) .. controls (1.5,1.5) and (2.5,-1.0) .. (b);
+\fill (2,0.6) circle (2pt) node[above] {$x$};
+\node at (2,-1.3) {测地线 $g(a,b)$ 上点 $x$ 使 $\nabla(\varrho_a+\varrho_b)(x)=0$};
+\end{tikzpicture}
+\end{center}
+
+{\small（命题人：Tamássy Lajos 与 Kertész Dávid）}
+
+\subsection*{解答 10}
+
+（基于 Mészáros Szabolcs 的解答，略有补充。）设 \(a,b\in\mathbb R^n\) 固定，\(d:=d(a,b)\)，并记 \(\gamma:[0,d]\to\mathbb R^n\) 为 \(g(a,b)\) 的弧长参数化。重写题意：要证函数 \(\varrho_a+\varrho_b:\mathbb R^n\setminus\{a,b\}\to\mathbb R\) 的梯度恰在那些属于 \(\gamma\) 像的点 \(x\) 处消失。
+
+考察 \(f:=\varrho_a+\varrho_b\)：一方面 \(f(a)=f(b)=d\)，另一方面对任意 \(x\in\mathbb R^n\) 有 \(f(x)\ge d\)，因为 \(f(x)=d(a,x)+d(b,x)<d(a,b)\) 会违背三角不等式。又 \(f\) 是凸函数之和，故凸。由此易得较易的方向：若 \(x=\gamma(t)\)（某 \(t\)，且 \(a\ne x\ne b\)），则 \(\varrho_a(x)\le t\)（\(\gamma\) 是 \(a\) 与 \(x\) 间一条长 \(t\) 的连线），类似 \(\varrho_b(x)\le d-t\)（\(\gamma\) 是 \(x\) 与 \(b\) 间一条长 \(d-t\) 的曲线），于是 \(d\le f(x)\le t+(d-t)=d\)，即 \(f(x)=d\)。由条件 \(f\) 在 \(a,b\) 外可微，故在这样一个全局极小点 \(x\) 处梯度消失。
+
+反之，设 \(f\) 在 \(x\) 处梯度为 \(0\)（\(a\ne x\ne b\)）。则必有 \(f(x)=d\)。考察由线段 \([a,x]\) 决定的直线在 \(\mathbb R^n\) 中的限制，记为 \(\bar f\)。则 \(\bar f\) 凸、单参数、在 \(a\) 外可微，从而连续可微，其导数在 \(x\) 处消失。这只可能发生在 \(x\) 是局部极小点时——对凸函数这同时是全局极小点，故 \(f(x)=d\)。此时由题设存在（唯一）测地线 \(g(a,x)\)（长 \(d(a,x)\)），类似存在 \(g(x,b)\)（长 \(d(x,b)\)）。把这两条曲线接起来，得到一条 \(a,b\) 间长 \(d(a,b)\) 的曲线；它因长度极小而必为测地线（见 P. Petersen, \emph{Riemannian Geometry} 2nd ed., p.\,128, Theorem 13）。但 \(g(a,b)\) 唯一，故 \(x\) 在 \(\gamma\) 的像中。
+
+本题 Csizmadia Gábor Béla、Mészáros András、Mészáros Szabolcs、Nagy Donát、Nagy János 与 Virosztek Dániel 提交了正确解答。
+
+\subsection*{问题 11}
+
+(a) 给定平面中一个椭圆。证明：存在定义在整个平面上的 Riemann 度量，使得该椭圆是它的一条测地线；并证明任何这样的 Riemann 度量的 Gauss 曲率都取正值。
+
+(b) 给定平面中两条不相交的简单闭光滑曲线。证明：若有一个定义在整个平面上的完备 Riemann 度量以这两条曲线为测地线，则该度量的 Gauss 曲率必在某处为零。
+
+示意：(a) 椭圆可为某 Riemann 度量的测地线；(b) 两条不交的简单闭曲线同为测地线时，曲率必在某处为零。
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[thick, blue] (0,0) ellipse (1.6 and 0.9);
+\node[blue] at (0,-1.2) {(a) 椭圆为某度量的测地线};
+\begin{scope}[shift={(0,2.4)}]
+\draw[thick, red] (-1.2,0) circle (0.5);
+\draw[thick, red] (1.2,0) circle (0.5);
+\node[red] at (0,-0.9) {(b) 两不交闭曲线为测地线 $\Rightarrow$ 曲率某处为 $0$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+{\small（命题人：Tran Quoc Binh）}
+
+\subsection*{解答 11}
+
+（Tran Quoc Binh。）
+
+(a) 1. 经适当坐标系，给定椭圆方程为 \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\)。考虑函数
+\[
+f:\mathbb R^2\to\mathbb R^2,\quad (x,y)\mapsto\Bigl(\frac xa,\frac yb\Bigr),
+\]
+以及
+\[
+g:\mathbb R^2\to S^2\setminus\{(0,0,1)\},\quad (x,y)\mapsto\frac1{1+x^2+y^2}(2x,2y,-1+x^2+y^2).
+\]
+易见 \(f\) 与 \(g\) 都是微分同胚：\(f\) 把给定椭圆映为单位圆，\(g\) 正是从单位球北极出发的标准球极投影之逆，它把新得到的单位圆映为单位球的“水平”大圆。在单位球 \(S^2\) 上取继承自 \(\mathbb R^3\) 欧几里得空间的典则度量，则 \(S^2\) 的每个大圆都是测地线，故那个“水平”大圆是挖去北极的球的测地线。微分同胚 \(f^{-1}\circ g^{-1}\) 把球面度量拉回到平面；因等距把测地线映为测地线，给定椭圆便是这“拉回”度量的测地线。
+
+2. 现取平面上任意一个以给定椭圆为测地线的 Riemann 度量，对椭圆所围区域 \(M\) 应用 Gauss–Bonnet 定理。由于椭圆是测地线，
+\[
+\int_M K\,dA=2\pi\chi(M),
+\]
+其中 \(\chi(M)\) 为区域 \(M\) 的 Euler 示性数。易见椭圆所围平面区域的 Euler 示性数为 \(1\)，故 \(\int_M K\,dA=2\pi>0\)，从而 Gauss 曲率在椭圆所围区域内必取正值。
+
+(b) 由 (a) 知：平面中任何以给定简单光滑曲线为测地线的 Riemann 度量，其 Gauss 曲率至少在曲线所围区域内取正值。故只需证：不存在整体正曲率且以给定两条简单闭光滑曲线为测地线的完备 Riemann 度量。用反证法。
+
+设存在整体正曲率完备度量使两给定闭曲线为测地线，记两曲线为 \(C_1,C_2\)。对每对 \((x,y)\in C_1\times C_2\) 取连接它们的最短测地线长；因度量完备，这总可做，且所得函数显然连续。两闭曲线都紧，其直积也紧，故其上连续函数取到最小值。于是存在一条连接两闭曲线的最短曲线 \(\gamma\)，记其长为 \(l\)。取 \(\gamma\) 的弧长参数化 \(\gamma:[0,l]\to\mathbb R^2\)，设 \(\gamma(0)=p\in C_1\)、\(\gamma(l)=q\in C_2\)。由第一变分公式知 \(\gamma\) 垂直于 \(C_1\) 与 \(C_2\)。
+
+取 \(V(0)\in T_{x_0}\mathbb R^2\) 为垂直于 \(\dot\gamma(0)\) 的单位向量，即 \(C_1\) 在 \(x_0\) 处的单位切向量；沿 \(\gamma(s)\) 平行移动 \(V(0)\) 得沿 \(\gamma\) 的平行向量场 \(V(s)\)，则 \(V(l)\) 是 \(C_2\) 在 \(y_0\) 处的单位切向量。定义
+\[
+\Omega:[0,l]\times(-\varepsilon,\varepsilon)\to\mathbb R^2,\qquad (s,t)\mapsto\Omega(s,t):=\exp_{\gamma(s)}(tV(s)),
+\]
+并令 \(\sigma_1(t):=\Omega(0,t)\)、\(\sigma_2(t):=\Omega(l,t)\)。这是 \(\gamma(s)\) 的一个变分，当 \(\varepsilon\) 足够小时 \(\Omega(0,t)=\sigma_1(t)\in C_1\)、\(\Omega(l,t)=\sigma_2(t)\in C_2\)（因 \(C_1,C_2\) 为测地线，且从每点每方向局部恰发出一条测地线）。由构造 \(\Omega(s,0)=\gamma(s)\)，且 \(V(s)=\frac{\partial\Omega(s,t)}{\partial t}\big|_{t=0}\)。再令
+\[
+L(t):=\int_0^s\Bigl\langle\frac{\partial\Omega(s,t)}{\partial s},\frac{\partial\Omega(s,t)}{\partial t}\Bigr\rangle ds.
+\]
+则 \(L(t)\) 是固定 \(t\) 时连接 \(\sigma_1(t)\in C_1\) 与 \(\sigma_2(t)\in C_2\) 的曲线 \(\Omega(s,t)\) 之长。因 \(\Omega(s,0)=\gamma(s)\) 最短，故 \(L(t)\) 在 \(t=0\) 取极小值，从而 \(\frac{\partial L}{\partial t}\big|_0=0\)、\(\frac{\partial^2 L}{\partial t^2}\big|_0\ge0\)。由第二变分公式：
+\[
+\frac{\partial^2 L}{\partial t^2}\bigg|_0
+=\int_0^s\Bigl(\langle\nabla_{\dot\gamma}V,\nabla_{\dot\gamma}V\rangle-\langle R(V,\dot\gamma)\dot\gamma,V\rangle\Bigr)ds
++\Bigl\langle\nabla_{\dot\sigma_2}\dot\sigma_2,\dot\gamma(l)\Bigr\rangle\Big|_0
+-\Bigl\langle\nabla_{\dot\sigma_1}\dot\sigma_1,\dot\gamma(0)\Bigr\rangle\Big|_0.
+\]
+由于 \(V\) 沿 \(\gamma\) 平行，\(\nabla_{\dot\gamma}V=0\)；又 \(C_1,C_2\) 为测地线，\(\nabla_{\dot\sigma_1}\dot\sigma_1=\nabla_{\dot\sigma_2}\dot\sigma_2=0\)。于是
+\[
+\frac{\partial^2 L}{\partial t^2}\bigg|_0=-\int_0^s\langle R(V,\dot\gamma)\dot\gamma,V\rangle\,ds<0,
+\]
+因为曲率正。这与 \(L(t)\) 在 \(t=0\) 取极小矛盾。
+
+本题 Nagy János 与 Mészáros Szabolcs 的解答正确；Virosztek Dániel 正确解出 (a) 部分，仅证出 (b) 的一个特例。
+
+\subsection*{问题 12}
+
+袋中有 \(n\) 个球，其中若干个（至少一个、但不全）为白，其余为黑。把球逐一无放回随机抽出。记 \(X_i\) 为第 \(i\) 次抽取前袋中白球所占比例，并令
+\[
+T=\max\bigl\{|X_i-X_j|:1\le i\le j\le n\bigr\}.
+\]
+证明：\(\mathbb E(T)\le H(\mathbb E(X_1))\)，其中 \(H(x)=-x\ln x-(1-x)\ln(1-x)\)。
+
+{\small（命题人：Móri Tamás）}
+
+\subsection*{解答 12}
+
+（Virosztek Dániel。）\(n\) 任意固定。只需证
+\[
+\mathbb E\!\left(T\;\middle|\;X_1=\frac kn\right)\le H\!\left(\frac kn\right)\qquad(k=1,\dots,n-1),
+\]
+因为由全期望公式与 \(H\) 的凹性（Jensen 不等式），
+\[
+\mathbb E(T)=\mathbb E(\mathbb E(T\mid X_1))
+=\sum_{k=1}^{n-1}\mathbb E\!\left(T\;\middle|\;X_1=\frac kn\right)\mathbb P\!\left(X_1=\frac kn\right)
+\le\sum_{k=1}^{n-1}H\!\left(\frac kn\right)\mathbb P\!\left(X_1=\frac kn\right)
+=\mathbb E(H(X_1))\le H(\mathbb E(X_1)).\tag{11}
+\]
+
+过程 \(\{X_j\}_{j=1}^n\) 是鞅：若 \(X_j=\frac{k}{n+1-j}\)（某 \(k\in\{0,\dots,n+1-j\}\)），则第 \(j\) 次抽到黑球的概率为 \(1-\frac{k}{n+1-j}\)，抽到白球的概率为 \(\frac{k}{n+1-j}\)，于是
+\[
+\mathbb E(X_{j+1}\mid X_j)=\frac{k}{n-j}\Bigl(1-\frac{k}{n+1-j}\Bigr)+\frac{k-1}{n-j}\cdot\frac{k}{n+1-j}
+=\frac{k}{n+1-j}=X_j.\tag{12}
+\]
+由 \(T\) 的定义，
+\[
+T=\sup_{1\le j\le n}X_j-\inf_{1\le j\le n}X_j
+=\sup_{1\le j\le n}X_j-\Bigl(1-\sup_{1\le j\le n}(1-X_j)\Bigr).
+\]
+代入可得：当 \(X_n=0\) 时 \(T=\sup_{1\le j\le n}X_j\)，当 \(X_n=1\) 时 \(T=\sup_{1\le j\le n}(1-X_j)\)。（显然恒有 \(X_n\in\{0,1\}\)。）即
+\[
+T=\Bigl(\sup_{1\le j\le n}X_j\Bigr)\mathbf 1_{\{X_n=0\}}
++\Bigl(\sup_{1\le j\le n}(1-X_j)\Bigr)\mathbf 1_{\{X_n=1\}}
+=\sup_{1\le j\le n}X_j+\sup_{1\le j\le n}(1-X_j)-1,\tag{14}
+\]
+因为 \(X_n=1\Rightarrow\sup X_j=1\)、\(X_n=0\Rightarrow\sup(1-X_j)=1\)，且 \(\mathbf 1_{\{X_n=1\}}+\mathbf 1_{\{X_n=0\}}=1\)。
+
+显然 \(\{X_j\}\) 与 \(\{1-X_j\}\) 都是非负值鞅，故由 Doob 鞅不等式，
+\[
+\mathbb P\!\Bigl(\sup_{1\le j\le n}X_j\ge t_1\Bigr)\le\frac{\mathbb E(X_n)}{t_1}\quad\forall t_1>0,
+\]
+以及
+\[
+\mathbb P\!\Bigl(\sup_{1\le j\le n}(1-X_j)\ge t_2\Bigr)\le\frac{\mathbb E(1-X_n)}{t_2}\quad\forall t_2>0.
+\]
+由前述可设 \(X_1=\frac kn\)（\(k\in\{1,\dots,n-1\}\)），此时由鞅性 \(\mathbb E(X_n)=\frac kn\)、\(\mathbb E(1-X_n)=1-\frac kn\)。
+
+若 \(Y\) 为非负可积随机变量，则 \(\mathbb E(Y)=\int_0^\infty\mathbb P(Y\ge t)\,dt\)。故
+\[
+\mathbb E\!\Bigl(\sup_{1\le j\le n}X_j\Bigr)
+=\int_0^\infty\mathbb P\!\Bigl(\sup_{1\le j\le n}X_j\ge t_1\Bigr)\,dt_1
+=\int_0^{k/n}1\,dt_1+\int_{k/n}^1\frac{k/n}{t_1}\,dt_1+\int_1^\infty0\,dt_1
+=\frac kn-\frac kn\ln\!\Bigl(\frac kn\Bigr),
+\]
+因为当 \(t_1\le k/n\) 时被积函数为 \(1\)，当 \(t_1>1\) 时为 \(0\)。完全类似地，
+\[
+\mathbb E\!\Bigl(\sup_{1\le j\le n}(1-X_j)\Bigr)
+\le\int_0^{1-k/n}1\,dt_2+\int_{1-k/n}^1\frac{1-k/n}{t_2}\,dt_2+0
+=1-\frac kn-\Bigl(1-\frac kn\Bigr)\ln\!\Bigl(1-\frac kn\Bigr).
+\]
+于是由 (14)、(18)、(19)，在 \(X_1=\frac kn\) 假设下，
+\[
+\mathbb E(T)=\mathbb E\!\Bigl(\sup_{1\le j\le n}X_j\Bigr)+\mathbb E\!\Bigl(\sup_{1\le j\le n}(1-X_j)\Bigr)-1
+\le\frac kn-\frac kn\ln\!\Bigl(\frac kn\Bigr)+1-\frac kn-\Bigl(1-\frac kn\Bigr)\ln\!\Bigl(1-\frac kn\Bigr)-1
+=H\!\left(\frac kn\right),
+\]
+证毕。
+
+Virosztek Dániel 的解答非常出色、极为工整；Mészáros András 的解答正确、清晰可循；Bodor Bertalan 的解答正确，但各步骤本可更详尽地解释——其解答未用鞅，而是用初等方法证明。

@@ -1,0 +1,765 @@
+\subsection*{问题 1}
+
+一副牌的每张牌上画有一个正 17 边形及其全部边与对角线，顶点编号为 1 到 17。每张牌上所有线段（边与对角线）都用颜色 \(1,2,\dots,105\) 之一染色，满足如下性质：对 17 边形的任意 15 个顶点，连接这 15 个顶点的 105 条线段，在该副牌的至少一张牌上被染成了互不相同的颜色。这副牌最少需要多少张牌？
+
+示意：正 17 边形的边与全部对角线按牌染色。
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\foreach \k in {0,...,16} \fill ({\k*360/17}:1.6) circle (1.3pt);
+\draw[thick] (0:1.6) \foreach \k in {1,...,16} {-- ({\k*360/17}:1.6)} -- cycle;
+\draw[red, thick] (0:1.6)--({6*360/17}:1.6);
+\draw[blue, thick] (0:1.6)--({-6*360/17}:1.6);
+\node at (0,-2.0) {正 17 边形及其边与对角线};
+\end{tikzpicture}
+\end{center}
+
+{\small（命题人：Gyárfás András）}
+
+\subsection*{解答 1}
+
+（Gyárfás András）把一张牌上某个 15 点子集称为\textbf{多彩的}，若其所有线段颜色互不相同。问题即：最少要多少张牌，才能使任意 15 点子集在至少一张牌上多彩。答案是
+\[
+34=\binom{17}{2}\big/4.
+\]
+证明分两部分。
+
+\textbf{A. 34 张牌足够。} 我们把完全图 \(K_{17}\) 的边集划分为 34 个长度为 4 的圈（正则 17 边形的旋转对称性给出如下构造：圈 \((1,2,10,8)\) 与 \((3,6,12,8)\) 的八条边上出现了 17 边形顶点间的全部八种距离，故这两个圈的所有旋转给出了所求的划分）。得到上述划分后，第 \(i\) 个圈确定第 \(i\) 张牌（\(i=1,\dots,34\)）的染色：设 \(C_i=\{a_i,b_i,c_i,d_i\}\)，把 \(C_i\) 的 4 条边染成颜色 1；令 \(X_i=\{1,\dots,17\}\setminus C_i\)，从 \(a_i\) 与 \(c_i\) 连向 \(X_i\) 的各 13 条边分别染颜色 \(2,\dots,14\)，从 \(b_i\) 与 \(d_i\) 连向 \(X_i\) 的各 13 条边分别染颜色 \(15,\dots,27\)，\(X_i\) 内部的线段染颜色 \(28,\dots,105\)；线段 \(a_ic_i\)、\(b_id_i\) 的颜色任意取 105 色之一。这样得到的染色满足条件。
+
+\textbf{B. 少于 34 张牌不够。} 这由下面的断言推出：任意一张牌上至多只有 4 个多彩子集（因 \(34=\binom{17}{2}/4\)）。
+
+断言的证明：称一张牌上一条\textbf{唯一}边，若其颜色在该牌上不重复。唯一边的条数至少为
+\[
+\binom{15}{2}-\Bigl(\binom{17}{2}-\binom{15}{2}\Bigr)>\binom{12}{2},
+\]
+故这些唯一边的端点在该张牌上至少张成一个 13 元集 \(V_j\)。注意 \(V_j\) 必须包含于该张牌的任意一个多彩子集之中！于是：若 \(|V_j|=15\)，则该牌至多 1 个多彩子集；若 \(|V_j|=14\)，至多 3 个；若 \(|V_j|=13\)，下设若有 5 个点对把 \(V_j\) 补成多彩的，则其中存在 3 个（每对都如此），而 \(V_j\) 与这 3 点之间的所有线段颜色既互不相同、也不同于 \(V_j\) 内部点对的颜色，从而需要
+\[
+\binom{13}{2}+3\cdot 13>105
+\]
+种颜色，矛盾。故 \(|V_j|=13\) 时至多 4 个点对能把 \(V_j\) 补成多彩。
+
+\textbf{推广：}把 17 换成任意 \(n=8k+1\)（\(k\ge 2\)），牌上画 \(n\) 边形、用 \(\binom{n-2}{2}\) 种颜色染色，则要使任意 \(n-2\) 个顶点在某张牌上多彩，至少需要 \(\binom{n}{2}/4\) 张牌。
+
+\subsection*{问题 2}
+
+设 \(p_1,\dots,p_k\) 为素数，\(S\) 为全体满足“所有素因子都属于 \(\{p_1,\dots,p_k\}\)”的整数所成的子集。对整数的有限子集 \(A\)，记 \(G(A)\) 为如此的图：顶点为 \(A\) 的元素，边为所有满足 \(a-b\in S\) 的 \(a,b\in A\) 对。问：对每个 \(m\ge 3\)，是否存在 \(m\) 个整数组成的子集 \(A\)，使得
+\begin{enumerate}[(i)]
+\item \(G(A)\) 是完全图？
+\item \(G(A)\) 连通，但每个顶点的度至多为 2？
+\end{enumerate}
+
+示意：取 \(A=\{a_1,\dots,a_m\}\) 时，相邻项之差属于 \(S\)，故 \(G(A)\) 是一条路（每个顶点度至多 2）。
+
+\begin{center}
+\begin{tikzpicture}[scale=1, every node/.style={circle,fill,inner sep=2pt}]
+\node (a1) at (0,0) {};
+\node (a2) at (1,0) {};
+\node (a3) at (2,0.3) {};
+\node (a4) at (3,0) {};
+\node (a5) at (4,-0.2) {};
+\draw[thick] (a1)--(a2)--(a3)--(a4)--(a5);
+\node at (2,-0.6) {$A$ 中元素构成一条路（相邻差属 $S$）};
+\end{tikzpicture}
+\end{center}
+
+{\small（命题人：Győry Kálmán）}
+
+\subsection*{解答 2}
+
+\textbf{(i) 不存在。} 取一个不同于 \(p_1,\dots,p_k\) 的素数 \(q\)，并取整数 \(m>q\)。则任意由 \(m\) 个整数组成的集合 \(A\) 中，至少有两个元素模 \(q\) 同余。这样两元素的差不可能属于 \(S\)（即它们在 \(G(A)\) 中不以边相连）。故当 \(m>q\) 时 \(G(A)\) 不可能是完全图。
+
+\textbf{(ii) 存在。} 设 \(m\ge 3\)，令 \(P=p_1\cdots p_k\)，考虑数列
+\[
+a_1=1,\qquad a_n=a_{n-1}+P^{n-1}\quad (n=2,3,\dots,m).
+\]
+对任意 \(1\le j<i\le m\)，有
+\[
+a_i-a_j=P^{i-1}+\cdots+P^j.
+\]
+若 \(j=i-1\)，则 \(a_i-a_j\in S\)；若 \(j<i-1\)，则
+\[
+a_i-a_j=P^j(1+P+\cdots+P^{i-1-j}),
+\]
+而括号内大于 1 且与 \(p_1,\dots,p_k\) 都互素，故此时 \(a_i-a_j\notin S\)。于是取 \(A=\{a_1,\dots,a_m\}\) 时，数 \(a_1,\dots,a_m\) 在 \(G(A)\) 中确定了一条路，其中每个顶点的度至多为 2。故对每个 \(m\ge 3\) 都存在满足要求的整数子集 \(A\)。
+
+\subsection*{问题 3}
+
+证明：存在正常数 \(c\) 与 \(n_0\)，具有如下性质。若 \(A\) 是由整数组成的有限集，\(|A|=n>n_0\)，则
+\[
+|A-A|-|A+A|\le n^2-cn^{8/5}.
+\]
+
+{\small（命题人：Ruzsa Imre）}
+
+\subsection*{解答 3}
+
+（Horváth Márton）用数学归纳法证明。先考察归纳步骤（并由此确定阈值 \(n_0\)），再回头确定常数 \(c\) 的值；关于 \(c\) 我们预先假设它小于 \(1/12\)。
+
+设结论对 \(n-1\) 成立，由此证其对 \(n\) 成立。令 \(A\) 为元素个数为 \(n\) 的整数集。显然 \(|A-A|\le n^2\)，故当 \(|A+A|\ge cn^{8/5}\) 时结论对该 \(A\) 已成立；下面设
+\[
+|A+A|<cn^{8/5}.
+\]
+记 \(A+A=\{a_1,\dots,a_k\}\)（其中 \(k=|A+A|\)），并记 \(b_i\) 为和 \(a_i\) 表成 \(A\) 中两元素之和的方式数。则 \(\sum_{i=1}^k b_i=n^2\)。由这些 \(b_i\) 可写出
+\[
+\sum_{i=1}^k\binom{b_i}{2}
+\]
+个形如“两个 \(A\) 中元素之和相等”的方程。由算术—平方平均不等式，
+\[
+\sum_{i=1}^k\binom{b_i}{2}
+=\frac12\sum b_i^2-\frac12\sum b_i
+\ge \frac{(\sum b_i)^2}{2k}-\frac12\sum b_i
+=\frac{n^4}{2k}-\frac{n^2}{2}
+\ge \frac{n^4}{2cn^{8/5}}-\frac{n^2}{2}
+\ge \frac{6n^{12/5}-n^2}{2}>\frac{5n^{12/5}}{2}
+\]
+（最后一步设 \(n\) 足够大）。于是存在某个 \(a\in A\) 至少出现在 \(5n^{7/5}\) 个这样的“和方程”中（否则总数将小于 \(n\cdot 5n^{7/5}=5n^{12/5}\)，矛盾）。只考虑含 \(a\) 的和方程，先剔除其中一侧为 \(a+a\) 的方程（至多 \(n\) 个），再剔除两侧仅各项顺序不同的方程（也至多 \(n\) 个）。当 \(n\) 足够大时仍有 \(5n^{7/5}-2n>4n^{7/5}\) 个方程，其中 \(a\) 恰出现一次。不区分仅顺序不同的和，仍剩下 \(n^{7/5}\) 个方程。每个方程写成左侧为 \(a\) 后，右侧至少出现 \(n^{7/10}\) 种不同的数（否则由这些数能组成的对少于方程数，且每对数在右侧至多出现一次）。
+
+若 \(a+b=e+f\)（其中 \(b,e,f\in A\setminus\{a\}\)），则
+\[
+a-e=f-b,\quad a-f=e-b,\quad e-a=b-f,\quad f-a=b-e.
+\]
+计算 \(A-A\) 的大小：先看 \((A\setminus\{a\})-(A\setminus\{a\})\)，再加上引入 \(a\) 产生的新差。形如 \(a-a\) 的差值为 0，已算过；形如 \(a-e\)（\(e\in A\setminus\{a\}\)）的有 \(n-1\) 种，但前面已说明用其中 \(n^{7/10}\) 种写出的差也能表成 \(A\setminus\{a\}\) 中两数之差，故不是新差；\(e-a\) 同理。故差集大小至多增加 \(2(n-1)-2n^{7/10}\)。而 \(A\setminus\{a\}\) 是 \(n-1\) 元集，归纳假设给出
+\[
+|A\setminus\{a\}-A\setminus\{a\}|-|A\setminus\{a\}+A\setminus\{a\}|\le (n-1)^2-c(n-1)^{8/5}.
+\]
+由此
+\[
+|A-A|-|A+A|\le (n-1)^2-c(n-1)^{8/5}+2(n-1)-2n^{7/10}.
+\]
+要证它不超过 \(n^2-cn^{8/5}\)，即证
+\[
+(n-1)^2-c(n-1)^{8/5}+2(n-1)-2n^{7/10}\le n^2-cn^{8/5}.
+\]
+因 \((n-1)^2+2(n-1)\le n^2\)，只需证
+\[
+cn^{8/5}-c(n-1)^{8/5}\le 2n^{7/10}.
+\]
+用二项展开估计 \((n-1)^{8/5}\)：
+\[
+(n-1)^{8/5}=n^{8/5}\Bigl(1-\frac1n\Bigr)^{8/5}
+=n^{8/5}\Bigl(1-\frac85\frac1n+\binom{8/5}{2}\frac1{n^2}-\cdots\Bigr)
+\ge n^{8/5}-\frac85 n^{3/5}.
+\]
+（从第二项起符号交替，故可把其余各项都从下方用 0 估计。）于是
+\[
+cn^{8/5}-c(n-1)^{8/5}\le c\,n^{8/5}-c\Bigl(n^{8/5}-\frac85 n^{3/5}\Bigr)=\frac85 c\,n^{3/5},
+\]
+当 \(n\) 足够大时这小于 \(2n^{7/10}\)（因 \(3/5<7/10\)），恰好补足所需。
+
+至此确定了阈值 \(n_0\)，使以上估计从此成立。对该 \(n_0\) 可取常数为
+\[
+c=\min\!\bigl(n_0^{-8/5},\,1/12\bigr),
+\]
+它使结论在 \(n_0\) 处成立，且由归纳可知对所有 \(n>n_0\) 也成立。注意用这个常数，结论对小于 \(n_0\) 的 \(n\) 同样成立。
+
+最后说明指数 \(8/5\) 的作用：证明末尾只用到 \(3/5<7/10\)。通观全证可知，对指数 \(k\) 只要满足
+\[
+k-1<\frac{4-k-1}{2},\quad 2k-2<3-k,\quad 3k<5,\quad k<5/3
+\]
+（即 \(k<5/3\)）结论即成立。因此结论对所有小于 \(5/3\) 的指数也都成立；并且对任意给定的正常数 \(c\)，都能找到阈值 \(n_0\)：因为结论对更大的指数也成立，而对应常数之比趋于无穷。
+
+\subsection*{问题 4}
+
+证明：对每个整数 \(n>m>0\)，多项式
+\[
+f(x)=\frac{x^n+x^m-2}{x^{\gcd(m,n)}-1}
+\]
+在 \(\mathbb Q\) 上不可约。
+
+{\small（命题人：Pintér Ákos 与 Volker Ziegler）}
+
+\subsection*{解答 4}
+
+（Strenner Balázs）先考察多项式 \(p(x)=x^n+x^m-2\) 的根。若 \(|z|<1\)，则
+\[
+|z^n+z^m-2|\ge 2-|z|^n-|z|^m>0,
+\]
+故单位圆内部无根。设 \(|z|=1\) 且 \(z^n+z^m-2=0\)。则 \(|z^n|=|z^m|=1\)，从而 \(|z^n+z^m|\le 2\)；等号成立当且仅当 \(z^n\) 与 \(z^m\) 同向，即 \(z^n=z^m\)。由 \(z^n+z^m=2\) 得 \(z^n=z^m=1\)。因存在 \(k,l\in\mathbb Z\) 使 \(kn+lm=\gcd(n,m)\)，故
+\[
+z^{\gcd(n,m)}=z^{kn+lm}=(z^n)^k(z^m)^l=1.
+\]
+换言之，\(p(x)\) 在 \(|z|=1\) 上的根恰为 \(q(x)=x^{\gcd(n,m)}-1\) 的根，且它们都是 \(p(x)\) 的单根（若 \(|z|=1\) 且 \(z\) 是 \(p(x)\) 的至少二重根，则它也是
+\[
+np(x)-xp'(x)=(n-m)x^m-2n
+\]
+的根，从而 \(z^m=2n/(n-m)\)，与 \(|z|=1\) 矛盾）。
+
+令 \(d=\gcd(n,m)\)，\(u=n/d\)，\(v=m/d\)。则
+\[
+f(x)=\frac{x^{ud}+x^{vd}-2}{x^d-1}
+=(x^{(u-1)d}+\cdots+x^d+1)+(x^{(v-1)d}+\cdots+x^d+1).
+\]
+由前述知 \(f(x)=p(x)/q(x)\) 的每个根都满足 \(|z|>1\)。
+
+设 \(f(x)\) 在 \(\mathbb Q[x]\) 中可约，即存在 \(g(x),h(x)\in\mathbb Q[x]\) 均至少一次，使 \(f(x)=g(x)h(x)\)。由高斯引理可设 \(g,h\in\mathbb Z[x]\)，且 \(f\in\mathbb Z[x]\) 首一，故
+\[
+g(x)=c_sx^s+\cdots+c_0,\qquad h(x)=d_tx^t+\cdots+d_0,
+\]
+满足 \(c_sd_t=1\)，从而 \(c_s=d_t=\pm1\)；又 \(c_0d_0=2\)，不妨设 \(c_0=\pm1\)，\(d_0=\pm2\)。视 \(s\) 的奇偶，\(g(x)\) 的根之积等于 \(c_0/c_s\) 或 \(-c_0/c_s\)，即 \(\pm1\)。但 \(g(x)\) 的每个根 \(z\) 都满足 \(|z|>1\)（因 \(f\) 的根皆如此），这与 \(g\) 至少一次矛盾。故 \(f(x)\) 在 \(\mathbb Q\) 上不可约。
+
+\subsection*{问题 5}
+
+设 \(G\) 是有限非交换群，阶为 \(t=2^nm\)，其中 \(n,m\) 为正整数且 \(m\) 为奇数。证明：若该群含有一个 \(2^n\) 阶元素，则
+\begin{enumerate}[(i)]
+\item \(G\) 不是单群；
+\item \(G\) 含有一个 \(m\) 阶正规子群。
+\end{enumerate}
+
+{\small（命题人：Bódi Béla）}
+
+\subsection*{解答 5}
+
+（依据 Rácz Béla 的解答，经命题人修改）考虑 \(G\) 在自身上的左乘作用：对 \(g,a\in G\)，令 \(g\cdot a=ga\)。记 \(G=\{a_1,\dots,a_t\}\)，\(\mathcal S_G\) 为 \(G\) 上的全变换群。定义映射
+\[
+\psi(a)=\begin{pmatrix}
+a_1 & a_2 & \cdots & a_t\\
+aa_1 & aa_2 & \cdots & aa_t
+\end{pmatrix}.
+\]
+易见 \(\psi\) 是 \(G\) 到 \(\mathcal S_G\) 的同构。
+
+取 \(u\) 为一个 \(2^n\) 阶元素。则 \(\psi(u)\) 是 \(m\) 个长为 \(2n\) 的不相交循环之积，故 \(\psi(u)\in\mathcal S_G\) 是奇置换。令 \(\mathcal A_G\) 为 \(\mathcal S_G\) 中偶置换组成的子群，\(H=\{h\in G:\psi(h)\in\mathcal A_G\}\)。则 \(H\le G\) 且 \(H\neq G\)。因 \(\mathcal A_G\) 在 \(\mathcal S_G\) 中指数为 2，故 \(H\) 在 \(G\) 中指数也为 2，从而 \(H\triangleleft G\)。若 \(H=\{e\}\)，则 \(G\) 只有两个元素，从而交换，与题设矛盾。故 \(\{e\}\neq H\triangleleft G\neq G\)，即 \(G\) 不是单群。
+
+下面对 \(n\) 归纳证 (ii)。\(n=1\) 时 \(|H|=m\neq1\)，结论成立。若 \(n>1\)，则 \(u^2\in H\) 且 \(u^2\) 的阶为 \(2^{n-1}\)；此时 \(|H|=2^{n-1}m\)，其 Sylow 2-子群仍为循环群。由归纳假设，\(H\) 中含有 \(m\) 阶正规子群 \(M\)。我们断言 \(M\) 也是 \(H\) 中的特征子群。
+
+若 \(M\) 被 \(H\) 的某个自同构移走，则存在另一个 \(m\) 阶正规子群 \(M'\triangleleft H\)。二者的交 \(M\cap M'\) 也是 \(H\) 中奇阶正规子群；在 \(H/(M\cap M')\) 中，\(M/(M\cap M')\) 与 \(M'/(M\cap M')\) 是两个交为单位的奇阶正规子群，故它们生成自身的直积。于是 \(MM'\le H\) 的阶为奇数，且严格大于 \(M\)，不可能。故 \(M\) 是 \(H\triangleleft G\) 的特征子群，从而也是 \(G\) 的正规子群。归纳完成。
+
+\subsection*{问题 6}
+
+称一个有限关联结构 \((S,\mathcal L)\) 为\textbf{斯坦纳三元系}，如果 \(\mathcal L\neq\varnothing\)，任意两点 \(x,y\in S\)（\(x\neq y\)）恰位于唯一一条直线 \(\ell\in\mathcal L\) 上，且每条直线 \(\ell\in\mathcal L\) 恰含三个点。设 \((S,\mathcal L)\) 是斯坦纳三元系，记过 \(x\neq y\) 的直线上的第三个点为 \(xy\)。设 \(A\) 是一个群，其关于中心 \(C(A)\) 的商群的阶为素幂。设 \(f,h:S\to A\) 为映射，使得 \(C(A)\) 包含 \(f\) 的像，而 \(h\) 的像生成 \(A\)。证明：若对 \(S\) 中任意两个不同的元素 \(x,y\) 都有
+\[
+f(x)=h(x)h(y)h(x)h(xy),
+\]
+则 \(A\) 是交换群，且存在 \(k\in A\)，使对每个 \(x\in S\) 都有 \(f(x)=kh(x)\)。
+
+{\small（命题人：Figula Ágota）}
+
+\subsection*{解答 6}
+
+\textbf{1. 解法}（Lovász László Miklós）。令 \(g:A\to A/C(A)\)，\(a\mapsto aC(A)\) 为自然同态，考虑 \(h'=g\circ h:S\to A/C(A)\)。\(h'\) 的像生成商群 \(A/C(A)\)。因对每个 \(x\neq y\in S\) 有 \(f(x)\in C(A)\)，故
+\[
+h'(x)h'(y)h'(x)h'(xy)=1
+\]
+（1 为商群单位元）。设存在 \(x\) 使 \(h'(x)\neq1\)，任取 \(y\in S\)，记 \(h'(x)=a\)，\(h'(y)=b\)，\(h'(xy)=c\)，则由条件得
+\[
+abac=1,\quad acab=1,\quad babc=1,\quad bcba=1,\quad cacb=1,\quad cbca=1.
+\]
+这说明对 \(abc\) 的任一排列，其值等于中间元素的逆。由此推出
+\[
+c=b^{-1}c^{-1}a^{-1}=abcacbcab=ac^{-1}cb=ac^{-1}b,\qquad
+b^{-2}c^{-1}=abcabcacb=ac^{-2}cb=ac^{-1}b,
+\]
+从而 \(b^{-2}=c^2\)。这对任意两个元素成立，故
+\[
+b^{-2}=c^2=a^{-2}=b^2,
+\]
+即 \(b^4=1\)，同理 \(a^4=c^4=1\) 且 \(a^2=b^2=c^2\)。因 \(a\neq1\)，\(a\) 的阶为 2 的幂；而 \(A/C(A)\) 的阶也是 2 的幂，故 \(a\) 的阶为 2 的幂。又
+\[
+(abbc)^3=abbcabbcabbc=ab^2a^{-1}c^{-1}b^2c=a^3a^{-1}c^{-3}c^3=a^2c^2=1,
+\]
+故元素 \(abbc=ac^3=ac^{-1}\) 的阶整除 3，但又是 2 的幂，只能为 1，所以 \(a=c\)。同理得 \(a=b=c\)；因 \(y\) 任意，对每个 \(y\) 有 \(h'(x)=h'(y)\)。于是商群由一个元素生成，却不是单位群。此时 \(A\) 由其中心和一个元素 \(d\) 生成，故任意元素可写为 \(cd^i\)（\(c\) 在中心），于是
+\[
+(c_1d^{i_1})(c_2d^{i_2})=c_1c_2d^{i_1+i_2}=c_2c_1d^{i_2+i_1}=(c_2d^{i_2})(c_1d^{i_1}),
+\]
+\(A\) 交换，与商群非单位矛盾。故假设“存在 \(x\) 使 \(h'(x)\neq1\)”不成立，即 \(h\) 把每个元素映入中心；又 \(h\) 的像生成 \(A\)，故 \(A\) 交换。
+
+\(A\) 交换后，对任意 \(x,y\)，
+\[
+(h(x))^{-1}f(x)=h(y)h(x)h(xy)=h(x)h(y)h(xy)=(h(y))^{-1}f(y),
+\]
+故令与 \(x\) 无关的常数 \(k=(h(x))^{-1}f(x)\)，即得 \(f(x)=kh(x)\)。
+
+\textbf{2. 解法}（Borda Bence）。
+
+引理。若 \(A\) 为阿贝尔群且题设条件成立，则存在 \(k\in A\)，使每个 \(x\in S\) 都有 \(f(x)=kh(x)\)。
+
+证明。我们证明三元乘积 \(\prod_{x\in\ell}h(x)\) 的值与所取直线 \(\ell\in\mathcal L\) 无关。取两条不同直线 \(\ell_1\neq\ell_2\)。二者交至多一个点。若交于一点，设 \(\ell_1=\{x,y_1,xy_1\}\)，\(\ell_2=\{x,y_2,xy_2\}\)，则由条件
+\[
+f(x)=h(x)h(y_1)h(x)h(xy_1)=h(x)h(y_2)h(x)h(xy_2),
+\]
+推得 \(h(y_1)h(x)h(xy_1)=h(y_2)h(x)h(xy_2)\)，即 \(\prod_{x\in\ell_1}h(x)=\prod_{x\in\ell_2}h(x)\)。若 \(\ell_1\cap\ell_2=\varnothing\)，取 \(x_1\in\ell_1\)，\(x_2\in\ell_2\)，过 \(x_1,x_2\) 的直线记为 \(\ell_3\)；则 \(\ell_1\cap\ell_3\) 与 \(\ell_2\cap\ell_3\) 都是单点，故 \(\prod_{x\in\ell_1}h(x)=\prod_{x\in\ell_3}h(x)=\prod_{x\in\ell_2}h(x)\)。令 \(k=\prod_{x\in\ell}h(x)\)。任取 \(x\in S\) 及其异于 \(x\) 的 \(y\)，由条件
+\[
+f(x)=h(x)h(y)h(x)h(xy)=h(x)k=kh(x),
+\]
+引理得证。
+
+现设 \(|A/C(A)|=p^n\)。对 \(n\) 归纳。\(n=0\) 时 \(A=C(A)\)，即 \(A\) 阿贝尔，由引理知存在合适的 \(k\)。设 \(n>0\) 且对更小的 \(n\) 成立。令 \(g:A\to A/C(A)\) 为自然同态，考虑 \(g\circ f\)、\(g\circ h:S\to A/C(A)\)。因对每个 \(x\in S\) 有 \(f(x)\in C(A)\)，故 \(g(f(x))=C(A)\in C(A/C(A))\)。记 \(R_h\) 为 \(h\) 的像，它生成 \(A\)，故其同态像 \(g(R_h)=R_{g\circ h}\) 生成 \(A/C(A)\)。对 \(S\) 中任意 \(x\neq y\)，由 \(f(x)=h(x)h(y)h(x)h(xy)\) 得
+\[
+g(f(x))=g(h(x))g(h(y))g(h(x))g(h(xy)).
+\]
+已知有限非平凡 \(p\)-群的中心非平凡，故 \(|C(A/C(A))|>1\)，从而
+\[
+|(A/C(A))/C(A/C(A))|=p^m\quad (0\le m<n).
+\]
+\(g\circ f\)、\(g\circ h\) 与群 \(A/C(A)\) 满足题设全部条件，由归纳假设 \(A/C(A)\) 阿贝尔，且存在 \(kC(A)\) 使对每个 \(x\in S\) 有 \(g(f(x))=kC(A)\,g(h(x))\)。由 \(g\) 的定义 \(f(x)C(A)=kh(x)C(A)\)；但 \(f(x)\in C(A)\)，故 \(kh(x)\in C(A)\)。中心元素与自己的共轭相等，用 \(k^{-1}\) 共轭得 \(kh(x)=h(x)k\)。即 \(k\) 与每个 \(x\in S\) 处的 \(h(x)\) 可交换，从而与生成元系每个元素可交换，故 \(k\in C(A)\)。又 \(kh(x)\in C(A)\)，故 \(h(x)\in C(A)\) 对每个 \(x\in S\) 成立。中心含一个生成元系，只能 \(A=C(A)\)，即 \(A\) 阿贝尔；由引理即完成。
+
+\subsection*{问题 7}
+
+设 \(H\) 是可微流形 \(M\) 的微分同胚群 \(\operatorname{Diff}_\infty(M)\) 的任意子群。称 \(C^\infty\) 向量场 \(X\) \textbf{弱切于}群 \(H\)，如果存在正整数 \(k\) 与一个 \(C^\infty\) 可微的 \(k\) 参数族 \(\{\phi(t_1,\dots,t_k)\in H\}_{t_i\in(-\varepsilon,\varepsilon)}\) 的微分同胚，使得
+\begin{enumerate}[(i)]
+\item 若某个 \(t_j=0\)（\(1\le j\le k\)），则 \(\phi(t_1,\dots,t_k)=\mathrm{Id}\)；
+\item 对任意 \(f:M\to\mathbb R\) 的 \(C^\infty\) 函数，有
+\[
+Xf=\frac{\partial^k(f\circ\phi(t_1,\dots,t_k))}{\partial t_1\cdots\partial t_k}\Biggr|_{(t_1,\dots,t_k)=(0,\dots,0)}.
+\]
+\end{enumerate}
+证明：弱切于 \(H\subset\operatorname{Diff}_\infty(M)\) 的 \(C^\infty\) 向量场的交换子也弱切于 \(H\)。
+
+{\small（命题人：Nagy Péter Tibor 与 Muzsnay Zoltán）}
+
+\subsection*{解答 7}
+
+（依据命题人建议）设 \(\{\psi(t_1,\dots,t_l)\in\operatorname{Diff}_\infty(U)\}_{t_i\in(-\varepsilon,\varepsilon)}\) 是定义于邻域 \(U\subset\mathbb R^n\) 上的 \(C^\infty\) 可微 \(l\) 参数（局部）微分同胚族，满足若某个 \(t_j=0\) 则 \(\psi(t_1,\dots,t_l)=\mathrm{Id}\)。则对每个 \(x\in U\)，
+\[
+\frac{\partial^{i_1+\cdots+i_l}\psi(t_1,\dots,t_l)}{\partial t_{i_1}^1\cdots\partial t_{i_l}^l}\Biggr|_{(0,\dots,0)}(x)=0,
+\]
+只要某个 \(p\) 使 \(i_p=0\)（\(1\le p\le l\)）。这说明在点 \(x\in M\) 处，
+\[
+\frac{\partial^l\psi(t_1,\dots,t_l)}{\partial t_1\cdots\partial t_l}\Biggr|_{(0,\dots,0)}(x)
+\]
+是该微分同胚族次数最低（且未必为零）的偏导数。因此在 \(C^\infty\) 函数上定义的映射
+\[
+D:f\mapsto\frac{\partial^lf(\psi(t_1,\dots,t_l))}{\partial t_1\cdots\partial t_l}\Biggr|_{(0,\dots,0)}
+\]
+是线性的，且满足莱布尼茨法则 \(D(fg)=D(f)g+fD(g)\)，故 \(D\) 是 \(U\) 上的一个向量场，由映射
+\[
+\frac{\partial^l\psi(t_1,\dots,t_l)}{\partial t_1\cdots\partial t_l}\Biggr|_{(0,\dots,0)}:U\to\mathbb R^n
+\]
+所确定。
+
+对满足条件 (i) 的族 \(\{\psi(t_1,\dots,t_l)\}\)，其逆族 \(\{(\psi(t_1,\dots,t_l))^{-1}\}\) 也满足条件 (i)。由 \(\psi\circ\psi^{-1}=\mathrm{Id}\) 对 \(\partial^l/(\partial t_1\cdots\partial t_l)\) 求导，并从上述 (1) 得到向量场间关系
+\[
+\frac{\partial^l(\psi(t_1,\dots,t_l))^{-1}}{\partial t_1\cdots\partial t_l}\Biggr|_{(0,\dots,0)}(x)
+=-\frac{\partial^l\psi(t_1,\dots,t_l)}{\partial t_1\cdots\partial t_l}\Biggr|_{(0,\dots,0)}(x). \tag{2}
+\]
+
+设 \(\{\phi(s_1,\dots,s_k)\}\) 是定义于 \(U\subset\mathbb R^n\) 上满足条件 (i) 的 \(C^\infty\) 可微 \(k\) 参数（局部）微分同胚族。则在微分同胚群中计算的交换子
+\[
+\{[\phi(s_1,\dots,s_k),\psi(t_1,\dots,t_l)]\}
+=\{\phi^{-1}(s_1,\dots,s_k)\circ\psi^{-1}(t_1,\dots,t_l)\circ\phi(s_1,\dots,s_k)\circ\psi(t_1,\dots,t_l)\}
+\]
+（局部）微分同胚族也满足条件 (i)，即只要某个 \(s_p\) 或 \(t_q\) 取 0 值，就有 \([\phi,\psi]=\mathrm{Id}\)。于是
+\[
+\frac{\partial^{i_1+\cdots+i_k+j_1+\cdots+j_l}[\phi(s_1,\dots,s_k),\psi(t_1,\dots,t_l)]}{\partial s_{i_1}^1\cdots\partial s_{i_k}^k\,\partial t_{j_1}^1\cdots\partial t_{j_l}^l}\Biggr|_{(0,\dots,0;\,0,\dots,0)}=0,
+\]
+只要某个 \(i_p=0\) 或 \(j_q=0\)。
+
+下面分两步求导：
+\begin{align*}
+&\frac{\partial^{k+l}[\phi(s_1,\dots,s_k),\psi(t_1,\dots,t_l)]}{\partial s_1\cdots\partial s_k\,\partial t_1\cdots\partial t_l}\Biggr|_{(0,\dots,0;\,0,\dots,0)}(x)\\
+&=\frac{\partial^k}{\partial s_1\cdots\partial s_k}\Biggr|_{(0,\dots,0)}\\
+&\frac{\partial^l}{\partial t_1\cdots\partial t_l}\Biggr|_{(0,\dots,0)}\\
+&\bigl(\phi^{-1}(s_1,\dots,s_k)\circ\psi^{-1}(t_1,\dots,t_l)\circ\phi(s_1,\dots,s_k)\circ\psi(t_1,\dots,t_l)(x)\bigr).
+\end{align*}
+其中
+\begin{align*}
+&\frac{\partial^l}{\partial t_1\cdots\partial t_l}\Biggr|_{(0,\dots,0)}\\
+&\bigl(\phi^{-1}\circ\psi^{-1}\circ\phi\circ\psi(x)\bigr)\\
+&=d(\phi^{-1}(s_1,\dots,s_k))_{\phi(s_1,\dots,s_k)(x)}\,\\
+&\frac{\partial^l\psi^{-1}(t_1,\dots,t_l)}{\partial t_1\cdots\partial t_l}\Biggr|_{(0,\dots,0)}(\phi(s_1,\dots,s_k)(x))\\
+&+\frac{\partial^l\psi(t_1,\dots,t_l)}{\partial t_1\cdots\partial t_l}\Biggr|_{(0,\dots,0)},
+\end{align*}
+这里 \(d(\phi^{-1})_{\phi(s)}\) 表示 \(\phi^{-1}\) 在 \(\phi(s)(x)\) 处的雅可比算子。上式第二项不依赖于参数 \(s_1,\dots,s_k\)，故对其求偏导后消失。因此
+\begin{align*}
+&\frac{\partial^{k+l}[\phi,\psi]}{\partial s_1\cdots\partial s_k\,\partial t_1\cdots\partial t_l}\Biggr|_{(0,\dots,0;\,0,\dots,0)}(x)\\
+&=\frac{\partial^k}{\partial s_1\cdots\partial s_k}\Biggr|_{(0,\dots,0)}\\
+&\Bigl\{d(\phi^{-1}(s_1,\dots,s_k))_{\phi(s_1,\dots,s_k)(x)}\,\\
+&\frac{\partial^l\psi^{-1}}{\partial t_1\cdots\partial t_l}\Biggr|_{(0,\dots,0)}(\phi(s_1,\dots,s_k)(x))\Bigr\}.
+\end{align*}
+由 \(\{\phi(s_1,\dots,s_k)\}\) 的条件 (i)，
+\[
+d(\phi^{-1}(0,\dots,0))_{\phi(s_1,\dots,s_k)(x)}=d(\mathrm{Id})_{\phi(s_1,\dots,s_k)(x)}
+\]
+是常数恒等线性算子，故对 \(s_1,\dots,s_k\) 的偏导消失。于是
+\[
+\frac{\partial^k}{\partial s_1\cdots\partial s_k}\Bigl(d(\phi^{-1}(s))_{\phi(s)(x)}\Bigr)
+=d\!\left(\frac{\partial^k\phi^{-1}(s_1,\dots,s_k)}{\partial s_1\cdots\partial s_k}\Biggr|_{(0,\dots,0)}\right)_x.
+\]
+故 (3) 的右侧为
+\[
+d\!\left(\frac{\partial^k\phi^{-1}}{\partial s_1\cdots\partial s_k}\Biggr|_{(0,\dots,0)}\right)_x
+\frac{\partial^l\psi^{-1}}{\partial t_1\cdots\partial t_l}\Biggr|_{(0,\dots,0)}
++d\!\left(\frac{\partial^l\psi^{-1}}{\partial t_1\cdots\partial t_l}\Biggr|_{(0,\dots,0)}\right)_x
+\frac{\partial^k\phi}{\partial s_1\cdots\partial s_k}\Biggr|_{(0,\dots,0)}.
+\]
+利用 (2) 改写为
+\[
+d\!\left(\frac{\partial^k\phi}{\partial s_1\cdots\partial s_k}\Biggr|_{(0,\dots,0)}\right)_x
+\frac{\partial^l\psi}{\partial t_1\cdots\partial t_l}\Biggr|_{(0,\dots,0)}
+-d\!\left(\frac{\partial^l\psi}{\partial t_1\cdots\partial t_l}\Biggr|_{(0,\dots,0)}\right)_x
+\frac{\partial^k\phi}{\partial s_1\cdots\partial s_k}\Biggr|_{(0,\dots,0)},
+\]
+这恰好等于向量场
+\[
+\frac{\partial^l\psi(t_1,\dots,t_l)}{\partial t_1\cdots\partial t_l}\Biggr|_{(0,\dots,0)},\qquad
+\frac{\partial^k\phi(s_1,\dots,s_k)}{\partial s_1\cdots\partial s_k}\Biggr|_{(0,\dots,0)}:U\to\mathbb R^n
+\]
+的李括号。因此弱切向量场的交换子弱切于 \(H\)。
+
+\subsection*{问题 8}
+
+设 \(\{A_n\}_{n\in\mathbb N}\) 是实数直线上可测子集的一个序列，它几乎处处覆盖每个点无穷多次。证明：存在零密度集合 \(B\subset\mathbb N\)，使得 \(\{A_n\}_{n\in B}\) 也几乎处处覆盖每个点无穷多次。（集合 \(B\subset\mathbb N\) 为零密度，是指 \(\lim_{n\to\infty}\frac{\#(B\cap\{0,\dots,n-1\})}{n}=0\)。）
+
+{\small（命题人：Elekes Márton）}
+
+\subsection*{解答 8}
+
+（Hubai Tamás）
+
+\textbf{引理。} 对任意区间 \([a,b]\)、起始下标 \(n_0\)、正整数 \(m\) 与 \(\varepsilon>0\)，可取有限多个下标 \(n_1,\dots,n_k\)，使得每个 \(n_i\ge n_0\)，当 \(i\neq j\) 时 \(|n_i-n_j|\ge m\)，且
+\[
+\lambda\Bigl(\bigcup_i A_{n_i}\cap[a,b]\Bigr)\ge\lambda([a,b])-\varepsilon
+\]
+（\(\lambda\) 表示勒贝格测度）。
+
+证明。初始令 \(H=[a,b]\)，\(n^*=n_0\)，记 \(B_i=A_{n^*+i}\cap H\)，\(C_k=\bigcup_{i=0}^k B_i\)。因 \(A_i\) 几乎处处覆盖 \(H\) 中每个点无穷多次，故 \(C_0\subseteq C_1\subseteq\cdots\) 且 \(\bigcup_{i=0}^\infty C_i\) 几乎处处覆盖 \(H\)。由测度连续性，\(\lim_{i\to\infty}\lambda(C_i)=\lambda(H)\)，故存在某个 \(i\) 使 \(\lambda(C_i)\ge\lambda(H)/2\)，即 \(A_{n^*},A_{n^*+1},\dots,A_{n^*+i}\) 覆盖了 \(H\) 的至少一半。但这些集合中仍可能有两个下标距离小于 \(m\)；按下标模 \(m\) 的余数把它们分成 \(m\) 组，由抽屉原理，其中一组覆盖 \(H\) 的至少 \(1/(2m)\)（其落入 \(H\) 的部分测度至少 \(\lambda(H)/(2m)\)），且此时下标之差也满足条件。把得到的下标加入初始为空的 \(I\subset\mathbb N\)，再对 \(H\setminus\bigcup_{i\in I}A_i\)、以 \(n^*=\max_{i\in I}i+m\) 重复上述过程。新下标永不破坏条件，且每步未被覆盖的部分测度减少至少 \(1/(2m)\)。故 \(s\) 步后除至多 \((1-1/(2m))^s\lambda([a,b])\) 外已覆盖 \([a,b]\)。因 \(\lim_{s\to\infty}(1-1/(2m))^s=0\)，取适当大的 \(s\) 使 \((1-1/(2m))^s<\varepsilon/\lambda([a,b])\)，停止时 \(I\) 满足要求。
+
+\textbf{构造 \(B\)。} 在可数多个阶段中逐步向 \(B\) 添加有限多个数（按递增顺序）。第 \(t=1,2,3,\dots\) 阶段调用引理（参数依赖于 \(t\)），把得到的 \(I\) 加入 \(B\)。第一阶段取 \(n_0=0\)，其后取 \(n_0=\max(B)+t\)；区间取 \([-t,t]\)，\(m=t\)，\(\varepsilon=1/2^t\)。记第 \(t\) 阶段得到的集合为 \(I_t\)。
+
+\textbf{断言 2。} 对任意正整数 \(k\)，\(\{A_n\}_{n\in B}\) 在 \([-k,k]\) 上除至多测度 \(1/(2k)\) 的点集外，至少覆盖 \(k\) 次。
+
+证明。只考察 \(I_{k+1},I_{k+2},\dots,I_{2k}\)。由引理，这些下标对应的 \(A_i\) 满足：对每个 \(1\le l\le k\)，\(\bigcup_{i\in I_{k+l}}A_i\) 覆盖 \([-k,k]\) 除至多测度 \(1/(2k+l)\) 外。故 \(\bigcup_{i\in I_{k+1}\cup\cdots\cup I_{2k}}A_i\) 覆盖了所有不在任一例外集中的点至少 \(k\) 次，而例外测度总和
+\[
+\frac1{2k+1}+\frac1{2k+2}+\cdots+\frac1{2k+k}<\frac1{2k}.
+\]
+
+\textbf{推论。} \(\{A_n\}_{n\in B}\) 几乎处处（零测度例外）覆盖实数直线上每个点无穷多次。
+
+\textbf{断言 4。} \(B\) 为零密度。
+
+证明。要证 \(\lim_{n\to\infty}\frac{\#(B\cap\{0,\dots,n-1\})}{n}\le\frac1k\)，由此即得结论。记 \(B_1=\bigcup_{i=1}^k I_i\)，\(B_2=\bigcup_{i=k+1}^\infty I_i\)，则 \(B=B_1\cup B_2\)。对 \(B_2\)：其最小元素至少 \(k+1\)，且任意两元素距离至少 \(k\)，故 \(B_2\cap\{0,\dots,n-1\}\) 至多有 \(\lfloor n/k\rfloor\) 个元素。对 \(B_1\cap\{0,\dots,n-1\}\)，只用到它至多有与 \(B_1\) 一样多的元素，即某个只依赖 \(k\) 与 \(A_i\) 的常数 \(c\)。于是
+\[
+\frac{\#(B\cap\{0,\dots,n-1\})}{n}
+\le\frac{c+\lfloor n/k\rfloor}{n}\le\frac cn+\frac1k.
+\]
+令 \(n\to\infty\) 得极限 \(\le 1/k\)。因 \(k\) 任意，故 \(B\) 为零密度。
+
+\subsection*{问题 9}
+
+设 \(P\subseteq\mathbb R^m\) 是非空紧凸集，\(f:P\to\mathbb R_+\) 为凹函数。证明：对每个 \(\xi\in\mathbb R^m\)，
+\[
+\int_P\langle\xi,x\rangle f(x)\,dx
+\le\left[\frac{m+1}{m+2}\sup_{x\in P}\langle\xi,x\rangle+\frac1{m+2}\inf_{x\in P}\langle\xi,x\rangle\right]\int_P f(x)\,dx.
+\]
+
+{\small（命题人：Páles Zsolt）}
+
+\subsection*{解答 9}
+
+（Lovász László Miklós）题中论断等价于
+\[
+\int_P\bigl(\sup_{z\in P}\langle\xi,z\rangle-\langle\xi,x\rangle\bigr)f(x)\,dx
+\ge\frac1{m+2}\Bigl[\sup_{z\in P}\langle\xi,z\rangle-\inf_{z\in P}\langle\xi,z\rangle\Bigr]\int_P f(x)\,dx.
+\]
+
+在 \(m+1\) 维空间中取点集
+\[
+H=\{(x_1,\dots,x_m,x_{m+1}):(x_1,\dots,x_m)\in P,\ 0\le x_{m+1}\le f(x_1,\dots,x_m)\}.
+\]
+因 \(f\) 凹，\(H\) 凸：任意两点连线上，前 \(m\) 个坐标仍在 \(P\) 中（\(P\) 凸），第 \(m+1\) 个坐标一端非负、另一端不超过 \(f(x)\)（端点成立且 \(f\) 凹）。\(H\) 有界闭，其测度恰为 \(\int_P f(x)\,dx\)。
+
+又
+\[
+\int_P\bigl(\sup_{z\in P}\langle\xi,z\rangle-\langle\xi,x\rangle\bigr)f(x)\,dx
+=\int_P\int_{\inf\langle\xi,z\rangle}^{\sup\langle\xi,z\rangle}1\,dy\,f(x)\,dx
+=\int_P\int_{\sup\langle\xi,z\rangle}^{\sup\langle\xi,z\rangle-\langle\xi,x\rangle}\cdots
+\]
+（写作二重积分）等于集合
+\[
+K=\Bigl\{(x_1,\dots,x_m,x_{m+1},x_{m+2}):(x_1,\dots,x_m)\in P,\ 0\le x_{m+1}\le f(x),\ 0\le x_{m+2}\le\sup_{z\in P}\langle\xi,z\rangle-\langle\xi,x\rangle\Bigr\}
+\]
+的测度。\(K\) 也凸：线段端点都在 \(K\) 中时，前 \(m+1\) 个坐标满足前述，最后一个坐标不依赖第 \(m+1\) 坐标，且由函数 \(g(x)=\sup_{z\in P}\langle\xi,z\rangle-\langle\xi,x\rangle\) 非负、凹（线性）知其不超过 \(g\) 在端点的值。
+
+因 \(P\) 有界闭，存在 \(v\in P\) 使 \(\inf_{z\in P}\langle\xi,z\rangle=\langle\xi,v\rangle\)。取点
+\[
+w=(v,0,\sup_{z\in P}\langle\xi,z\rangle-\inf_{z\in P}\langle\xi,z\rangle).
+\]
+它属于 \(K\)。另一方面 \(H\subset K\)（把 \(H\) 嵌入 \(m+2\) 维空间，末坐标取 0）。设 \(H_1\) 为 \(w\) 与 \(H\) 张成的有界锥（即包含 \(w\) 与 \(H\) 的最小凸集），其测度为
+\[
+\frac1{m+2}\Bigl[\sup_{z\in P}\langle\xi,z\rangle-\inf_{z\in P}\langle\xi,z\rangle\Bigr]\int_P f(x)\,dx.
+\]
+因 \(K\) 包含 \(H\) 与 \(w\)，故包含 \(H_1\)（\(H_1\) 的每点都在一条以 \(w\) 为一端、\(H\) 为一端的线段上）。于是 \(K\) 的测度不小于 \(H_1\) 的测度，即
+\[
+\int_P\bigl(\sup_{z\in P}\langle\xi,z\rangle-\langle\xi,x\rangle\bigr)f(x)\,dx
+\ge\frac1{m+2}\Bigl[\sup_{z\in P}\langle\xi,z\rangle-\inf_{z\in P}\langle\xi,z\rangle\Bigr]\int_P f(x)\,dx,
+\]
+得证。
+
+\subsection*{问题 10}
+
+设 \(U\subset\mathbb R^n\) 为开集，\(L:U\times\mathbb R^n\to\mathbb R\) 连续，关于第二个变量是一次正齐次、在 \(U\times(\mathbb R^n\setminus\{0\})\) 上为正，且为 \(C^2\) 类的拉格朗日函数，并满足：对每个 \(p\in U\)，超曲面
+\[
+\{v\in\mathbb R^n:L(p,v)=1\}
+\]
+的高斯曲率处处不为零。当 \(L\) 满足偏微分方程组
+\[
+\sum_{k=1}^n y_k\frac{\partial^2L}{\partial x_k\partial y_i}
+=\sum_{k=1}^n y_k\frac{\partial^2L}{\partial y_k\partial x_i}\qquad (i\in\{1,\dots,n\})
+\]
+时，确定 \(L\) 的极值曲线；其中 \(y_k(u,v):=v_k\)（\((u,v)\in U\times\mathbb R^n\)，\(v=(v_1,\dots,v_n)\)）。
+
+{\small（命题人：Szilasi József 与 Tamássy Lajos）}
+
+\subsection*{解答 10}
+
+（依据命题人建议）
+
+\textbf{1.} 记 \(\mathbb R^n\) 的标准基为 \((e_i)_{i=1}^n\)，其对偶给出 \(\mathbb R^n\) 的标准坐标系（\(e_i(e_j)=\delta_{ij}\)）。点 \(p\in\mathbb R^n\) 处的切空间 \(T_p\mathbb R^n=\{p\}\times\mathbb R^n\) 可等同于 \(\mathbb R^n\)，也可自然解释为 \(C^\infty(\mathbb R^n)\) 在点 \(p\) 的导子空间。题中函数 \(y_i\) 可写为 \(y_i=e_i\circ\mathrm{pr}_2\)；记 \(x_i:=e_i\circ\mathrm{pr}_1\)（\(\mathrm{pr}_1,\mathrm{pr}_2\) 为乘积空间 \(U\times\mathbb R^n\) 到第一、第二因子的自然投影）。坐标函数 \(e_i,x_i,y_i\) 导出导子（向量场）\(\partial/\partial e_i\)、\(\partial/\partial x_i\)、\(\partial/\partial y_i\)。若 \(I\subset\mathbb R\) 为开区间，\(\gamma:I\to U\) 为光滑曲线，记 \(\gamma_i=e_i\circ\gamma\)，则按求和约定，速度与加速度向量场为
+\[
+\dot\gamma=\gamma_i'\Bigl(\frac{\partial}{\partial e_i}\circ\gamma\Bigr),\qquad
+\ddot\gamma=\gamma_i'\Bigl(\frac{\partial}{\partial x_i}\circ\gamma\Bigr)+\gamma_i''\Bigl(\frac{\partial}{\partial y_i}\circ\gamma\Bigr).
+\]
+注意
+\[
+x_i\circ\dot\gamma=\gamma_i,\qquad y_i\circ\dot\gamma=\gamma_i'\quad (i\in\{1,\dots,n\}). \tag{6}
+\]
+
+\textbf{2.} 关于 \(L\) 的欧拉—拉格朗日方程（传统写法）为
+\[
+\frac{\partial L}{\partial x_i}-\frac{d}{dt}\frac{\partial L}{\partial y_i}=0,\qquad i\in\{1,\dots,n\}.
+\]
+光滑曲线 \(\gamma:I\to U\) 是它的解，当且仅当
+\[
+\frac{\partial L}{\partial x_i}\circ\dot\gamma-\Bigl(\frac{\partial L}{\partial y_i}\circ\dot\gamma\Bigr)'=0,\qquad i\in\{1,\dots,n\}. \tag{7}
+\]
+由链式法则，
+\[
+\Bigl(\frac{\partial L}{\partial y_i}\circ\dot\gamma\Bigr)'
+=\Bigl(\frac{\partial^2L}{\partial x_k\partial y_i}\circ\dot\gamma\Bigr)(x_k\circ\dot\gamma)'+\Bigl(\frac{\partial^2L}{\partial y_k\partial y_i}\circ\dot\gamma\Bigr)(y_k\circ\dot\gamma)'
+\overset{(6)}{=}\Bigl(\frac{\partial^2L}{\partial x_k\partial y_i}\circ\dot\gamma\Bigr)\gamma_k'+\Bigl(\frac{\partial^2L}{\partial y_k\partial y_i}\circ\dot\gamma\Bigr)\gamma_k''.
+\]
+故 (7) 可写为
+\[
+\frac{\partial L}{\partial x_i}\circ\dot\gamma-\Bigl(\frac{\partial^2L}{\partial x_k\partial y_i}\circ\dot\gamma\Bigr)\gamma_k'-\Bigl(\frac{\partial^2L}{\partial y_k\partial y_i}\circ\dot\gamma\Bigr)\gamma_k''=0\qquad(i\in\{1,\dots,n\}). \tag{8}
+\]
+题设 PDE 用上述记号（并继续用求和约定）为
+\[
+y_k\frac{\partial^2L}{\partial x_k\partial y_i}=y_k\frac{\partial^2L}{\partial x_i\partial y_k},\qquad i\in\{1,\dots,n\}.
+\]
+因 \(L\) 关于 \(y_k\) 一次正齐次，有 \(\frac{\partial L}{\partial y_k}y_k=L\)，故上式等价于
+\[
+\frac{\partial^2L}{\partial x_k\partial y_i}y_k=\frac{\partial L}{\partial x_i},\qquad i\in\{1,\dots,n\}.
+\]
+在此条件下 (8) 化为
+\[
+\Bigl(\frac{\partial^2L}{\partial y_i\partial y_k}\circ\dot\gamma\Bigr)\gamma_k''=0,\qquad i\in\{1,\dots,n\}. \tag{9}
+\]
+
+\textbf{3.} 进入论证的关键。Kronecker 的一个经典结果（见 Kronecker: Werke, Vol. 1, 223–224）指出，所谓指示超曲面
+\[
+I_p=\{v\in\mathbb R^n:L(p,v)=1\}
+\]
+在点 \(v\) 处的高斯曲率由公式
+\[
+K_p(v)=\frac1{2^{n+1}}\Bigl(\sum_{i=1}^n\Bigl(\frac{\partial L}{\partial y_i}(p,v)\Bigr)^2\Bigr)^{\frac{n+1}{2}}\det\!\Bigl(\frac{\partial^2L}{\partial y_i\partial y_j}(p,v)\Bigr)
+\]
+给出。因题设此曲率处处不为零，故矩阵 \(\bigl(\frac{\partial^2L}{\partial y_i\partial y_j}\bigr)\) 的秩处处最大，即为 \(n-1\)（细节参见 M. Giaquinta \& S. Hildebrandt: Calculus of Variations Vol. II, Springer, 2004, p. 196, Theorem 2）。该矩阵代表的 \((0,2)\)-张量的零空间由向量场 \(C=\sum_{i=1}^n y_i\frac{\partial}{\partial y_i}\) 生成。由 (9) 得
+\[
+\gamma_k''=\mu\gamma_k',\qquad k\in\{1,\dots,n\},
+\]
+其中 \(\mu:I\to\mathbb R\) 为光滑函数。由此直接推出 \(\gamma:I\to U\) 是参数化的直线。故满足条件的极值曲线都是直线。
+
+\subsection*{问题 11}
+
+记 \(H_n\) 为 \(n\times n\) 自伴复矩阵组成的线性空间，其中 \(P_n\) 为半正定矩阵锥。在 \(H_n\) 上考虑通常内积
+\[
+\langle A,B\rangle=\operatorname{tr}(AB)\qquad(A,B\in H_n)
+\]
+及由它导出的度量。证明：任意 \(\phi:P_n\to P_n\) 的等距（即关于上述度量、未必满射的距离保持映射）都可写成
+\[
+\phi(A)=UAU^*+X\qquad(A\in H_n)
+\]
+或
+\[
+\phi(A)=UA^{\mathrm T}U^*+X\qquad(A\in H_n)
+\]
+的形式，其中 \(U\) 为某个 \(n\times n\) 酉矩阵，\(X\) 为半正定矩阵（\(\mathrm T\) 表示转置，\(*\) 表示共轭转置）。
+
+{\small（命题人：Molnár Lajos）}
+
+\subsection*{解答 11}
+
+（依据 Hubai Tamás 的解答，经命题人修改）记 \(M_n\) 为 \(n\times n\) 复矩阵空间，其元素有时视为有限维希尔伯特空间 \(\mathbb C^n\) 上的算子。记 \(\|\cdot\|_2\) 为题设内积导出的范数。
+
+\textbf{1. 断言：\(\phi\) 是仿射的。}
+
+证明。在内积空间中，连接相距 \(d\) 的两点 \(x,y\) 的线段上的点 \(\lambda x+(1-\lambda)y\)（\(\lambda\in[0,1]\)）由“到 \(x\) 距 \((1-\lambda)d\)、到 \(y\) 距 \(\lambda d\)”唯一确定。由此推出
+\[
+\phi(\lambda A+(1-\lambda)B)=\lambda\phi(A)+(1-\lambda)\phi(B)\qquad(\lambda\in[0,1],\ A,B\in P_n),
+\]
+即 \(\phi\) 仿射。考虑变换 \(\psi(\cdot)=\phi(\cdot)-\phi(0)\)，它把 \(P_n\) 仿射地映到 \(H_n\) 并把 0 映为 0。简单代数计算表明 \(\psi\) 可加且正齐次；由此易见在全体 \(H_n\) 上由
+\[
+\Psi(A-B)=\psi(A)-\psi(B)\qquad(A,B\in P_n)
+\]
+定义的变换 \(\Psi:H_n\to H_n\) 良定义、是 \(\psi\) 的延拓，且可加、正齐次，从而线性。这里用到 \(H_n\) 中每个元素都可写成两个 \(P_n\) 中元素之差。
+
+\textbf{2. 断言：\(\Psi:H_n\to H_n\) 是线性等距。}
+
+证明。确实，对每个 \(A,B\in P_n\)，
+\[
+\|\Psi(A-B)\|_2=\|\psi(A)-\psi(B)\|_2=\|\phi(A)-\phi(B)\|_2=\|A-B\|_2.
+\]
+故 \(\|\Psi(T)\|_2=\|T\|_2\)（\(T\in H_n\)），特别地 \(\Psi\) 是 \(H_n\) 的线性双射。
+
+\textbf{3. 断言：\(\Psi\) 把 \(P_n\) 中元素映入 \(P_n\)。}
+
+证明。因 \(A\in P_n\) 时 \(\Psi(A)=\psi(A)=\phi(A)-\phi(0)\ge -\phi(0)\)，把 \(A\) 换成 \(\lambda A\)（\(\lambda>0\)）并整理得 \(\Psi(A)\ge -\phi(0)/\lambda\)；令 \(\lambda\to\infty\) 得 \(\Psi(A)\ge0\)。
+
+\textbf{4. 断言：\(\Psi\) 把一秩投影映成一秩投影。}
+
+证明。\(\Psi\) 作为希尔伯特空间的线性等距保持内积：\(\langle\Psi(T),\Psi(S)\rangle=\langle T,S\rangle\)。我们证：对 \(A,B\in P_n\)，\(\langle A,B\rangle=\operatorname{tr}(AB)=0\) 当且仅当 \(AB=0\)。只需证必要性。因 \(P_n\) 中元素有 \(P_n\) 中的平方根，由 \(\operatorname{tr}(\sqrt A B\sqrt A)=\operatorname{tr}(AB)=0\) 及 \(\sqrt A B\sqrt A\in P_n\) 得 \(\sqrt A B\sqrt A=0\)，从而 \((\sqrt B\sqrt A)^*(\sqrt B\sqrt A)=0\)，故 \(\sqrt B\sqrt A=0\)，于是 \(BA=0=AB\)。
+
+\(AB=0\) 等价于算子 \(A,B\) 的值域相互正交。由此可知，一个 \(A\in P_n\) 算子恰为一秩的，当且仅当它能嵌入一个由 \(n\) 个非零 \(A_1,\dots,A_n\in P_n\) 组成、彼此（关于上述内积）正交的序列中。故 \(\Psi\) 把 \(P_n\) 的一秩元素映成一秩元素，即把一秩投影的正纯量倍映成同类。因 \(\Psi\) 保 \(\|\cdot\|_2\) 范数，它把一秩投影映成一秩投影。
+
+取 \(\mathbb C^n\) 的标准基 \(\{e_1,\dots,e_n\}\) 及对应的一秩投影 \(S_i=e_ie_i^*\)（第 \(i\) 对角元为 1，其余为 0）。因 \(S_i\) 两两正交的一秩投影，其像也如此；故存在 \(\mathbb C^n\) 中两两正交的单位向量 \(v_i\)，使 \(\Psi(S_i)=v_iv_i^*\)。\(\{v_i\}\) 构成 \(\mathbb C^n\) 的标准正交基，故由 \(v_i^*\) 组成的行构成的矩阵 \(U\) 酉，且 \(Uv_i=e_i\)。
+
+考虑 \(\Psi'(A)=U\Psi(A)U^*\)，它也是 \(H_n\) 上保 \(P_n\) 的线性等距，且
+\[
+\Psi'(S_i)=U\Psi(S_i)U^*=Uv_iv_i^*U^*=e_ie_i^*=S_i.
+\]
+故不失一般性可设 \(\Psi\) 已在 \(S_i\) 上恒等。
+
+令 \(T_{ij}=(e_i+e_j)(e_i+e_j)^*\)。因 \(\{e_i+e_j,e_i-e_j,e_1,\dots,e_{i-1},e_{i+1},\dots,e_{j-1},e_{j+1},\dots,e_n\}\) 是标准正交基，故经 \(\Psi\) 对应的 \(\mathbb C^n\) 中单位向量也两两正交。由此 \(\Psi(T_{ij})=(\alpha e_i+\beta e_j)(\alpha e_i+\beta e_j)^*\) 形（只有第 \(i,j\) 行列交叉处可能非零）。由 \(\langle S_i,\Psi(T_{ij})\rangle=\langle\Psi(S_i),\Psi(T_{ij})\rangle=\langle S_i,T_{ij}\rangle=1\) 知第 \(i\) 行第 \(i\) 列为 1，同理第 \(j\) 行第 \(j\) 列为 1；又 \(\|T_{ij}\|_2=2\)，故另两个互为共轭的元素绝对值都为 1。于是
+\[
+\Psi(T_{ij})=
+\begin{pmatrix}
+\ddots&&&\\
+&\cdot&\cdot&\\
+&1&\cdot&\varepsilon\\
+&\cdot&\varepsilon&1\\
+&&&\ddots
+\end{pmatrix}
+=:T_{ij}^\varepsilon.
+\]
+
+令
+\[
+U=\operatorname{diag}(1,\varepsilon_2,\varepsilon_3,\dots,\varepsilon_n),
+\]
+其中 \(\varepsilon_j\) 表示 \(\Psi(T_{1j})\) 表达中的 \(\varepsilon\) 项。该 \(U\) 显然酉；考虑 \(\Psi'(A)=U\Psi(A)U^*\)，可做到 \(\Psi\) 除 \(S_i\) 外也保持 \(T_{1j}\) 不变。
+
+\textbf{5. 断言：\(\Psi\) 保持每个 \(T_{ij}\) 不变。}
+
+证明。记 \(\Psi(T_{ij})\) 表达中的 \(\varepsilon\) 项为 \(\varepsilon\)。考察
+\[
+T_{1i}+T_{1j}+T_{ij}-S_1-S_i-S_j
+\]
+（只写出第 1、\(i\)、\(j\) 行列，其余为 0）。因其等于
+\[
+(e_1+e_i+e_j)(e_1+e_i+e_j)^*
+\]
+为半正定，其像
+\[
+\begin{pmatrix}1&1&1\\1&1&\varepsilon\\1&\varepsilon&1\end{pmatrix}
+\]
+也半正定。故
+\[
+\begin{vmatrix}1&1&1\\1&1&\varepsilon\\1&\varepsilon&1\end{vmatrix}\ge0,
+\]
+即 \(1+\varepsilon+\varepsilon-1-1-\varepsilon\bar\varepsilon=2\Re\varepsilon-2\ge0\)，从而 \(\Re\varepsilon\ge1\)，得 \(\varepsilon=1\)。故 \(T_{ij}\) 也保持不变。
+
+\textbf{6. 断言：}记 \(T_{ij}^\varepsilon=(e_i+\varepsilon e_j)(e_i+\varepsilon e_j)^*\)，则 \(\Psi(T_{ij}^\varepsilon)=T_{ij}^\varepsilon\) 或 \(\Psi(T_{ij}^\varepsilon)=T_{ij}^{\bar\varepsilon}\)。
+
+证明。关于 \(\Psi(T_{ij})\) 形状的论证这里同样成立，故 \(\Psi(T_{ij}^\varepsilon)=T_{ij}^{\varepsilon'}\) 对某 \(\varepsilon'\)。由
+\[
+\langle T_{ij},T_{ij}^\varepsilon\rangle=1+\varepsilon+\bar\varepsilon+1=2+2\Re\varepsilon
+\]
+与 \(\langle T_{ij},T_{ij}^{\varepsilon'}\rangle=2+2\Re\varepsilon'\) 相等，得 \(\Re\varepsilon'=\Re\varepsilon\)，即 \(\varepsilon'=\varepsilon\) 或 \(\bar\varepsilon\)。
+
+\textbf{7. 断言：}要么整体（所有 \(i,j,\varepsilon\)）有 \(\Psi(T_{ij}^\varepsilon)=T_{ij}^\varepsilon\)，要么恒有 \(\Psi(T_{ij}^\varepsilon)=T_{ij}^{\bar\varepsilon}\)。
+
+证明。设 \(\Psi(T_{ij}^\varepsilon)=T_{ij}^\varepsilon\) 且 \(\Psi(T_{kl}^{\varepsilon'})=T_{kl}^{\bar\varepsilon'}\)，其中 \(\varepsilon,\varepsilon'\) 均不为 \(\pm1\)。因
+\[
+T_{ij}^\varepsilon=\Re\varepsilon\cdot T_{ij}+\Im\varepsilon\cdot T_{ij}^{\mathrm i}+(1-\Re\varepsilon-\Im\varepsilon)(S_i+S_j)\quad(\mathrm i=\sqrt{-1}),
+\]
+由已知得 \(\Psi(T_{ij}^{\mathrm i})=T_{ij}^{\mathrm i}\)，同理 \(\Psi(T_{kl}^{\mathrm i})=T_{kl}^{-\mathrm i}\)。考察 \(\Psi(T_{il}^{\mathrm i})\)：若它为 \(T_{il}^{-\mathrm i}\)，则对 \(ij\) 与 \(il\) 表现不同；若为 \(T_{il}^{\mathrm i}\)，则对 \(il\) 与 \(kl\) 表现不同。两种情形形式对称，不妨设第一种。考察
+\[
+T_{ij}^{\mathrm i}+T_{il}^{\mathrm i}+T_{jl}-S_i-S_j-S_l
+\]
+（只写第 \(i,j,l\) 行列），它等于
+\[
+(e_i-\mathrm i e_j-\mathrm i e_l)(e_i-\mathrm i e_j-\mathrm i e_l)^*
+\]
+半正定，其像
+\[
+\begin{pmatrix}1&\mathrm i&-\mathrm i\\-\mathrm i&1&1\\\mathrm i&1&1\end{pmatrix}
+\]
+也半正定。但
+\[
+\begin{vmatrix}1&\mathrm i&-\mathrm i\\-\mathrm i&1&1\\\mathrm i&1&1\end{vmatrix}
+=1+\mathrm i^2+(-\mathrm i)^2-1-1-1=-4,
+\]
+矛盾。故反证假设不成立，每个 \(T_{ij}^{\mathrm i}\) 的像要么全是自身、要么全是共轭。
+
+任意自伴矩阵 \(A\) 都可写成 \(S_i,T_{ij},T_{ij}^{\mathrm i}\) 这些基本矩阵的实系数线性组合。我们已证 \(\Psi\) 要么在它们全体上恒等，要么全体上取共轭（在 \(S_i\) 与 \(T_{ij}\) 上二者相同），故要么恒有 \(\Psi(A)=A\)，要么恒有 \(\Psi(A)=\bar A=A^{\mathrm T}\)。
+
+综合证明中使用的化简，即得原结论。
+
+注：(1) 显然题设形式的任一变换都是 \(P_n\) 的等距。(2) 因上述内积下自伴矩阵空间 \(H_n\) 是希尔伯特空间，易见整个 \(H_n\) 上存在不能写成题设形式的等距。
+
+\subsection*{问题 12}
+
+设 \(Z_1,Z_2,\dots,Z_n\) 为 \(d\) 维标准正态的独立（列）向量，\(n-1>d\)；令
+\[
+\bar Z=\frac1n\sum_{i=1}^n Z_i,\qquad
+S_n=\frac1{n-1}\sum_{i=1}^n(Z_i-\bar Z)(Z_i-\bar Z)^{\mathrm T}
+\]
+分别为样本均值与修正的经验协方差矩阵。考虑标准化样本 \(Y_i=S_n^{-1/2}(Z_i-\bar Z)\)（\(i=1,2,\dots,n\)）。证明
+\[
+\frac{E|Y_1-Y_2|}{E|Z_1-Z_2|}>1,
+\]
+且该比值不依赖于 \(d\)，只依赖于 \(n\)。
+
+{\small（命题人：Móri Tamás 与 Székely Gábor）}
+
+\subsection*{解答 12}
+
+（Móri Tamás 与 Székely Gábor）把 \(Z=(Z_1,\dots,Z_n)\) 视为 \(n\times d\) 标准正态矩阵，并取
+\[
+a_1=\Bigl(\frac1{\sqrt n},\dots,\frac1{\sqrt n}\Bigr)^{\mathrm T},\quad
+a_2=\Bigl(\frac1{\sqrt2},-\frac1{\sqrt2},0,\dots,0\Bigr)^{\mathrm T},\quad
+a_3,\dots,a_n
+\]
+为 \(\mathbb R^n\) 的标准正交基。令 \(\xi_i=Za_i\)，则它们独立且为 \(d\) 维标准正态。于是
+\[
+\xi_1=\sqrt n\,\bar Z,\qquad (n-1)S_n=\sum_{i=2}^{n-1}\xi_i\xi_i^{\mathrm T}=\xi_2\xi_2^{\mathrm T}+(n-2)S,
+\]
+其中 \(S\) 与 \(S_{n-1}\) 同分布（即由 \(n-1\) 个样本算出的修正经验协方差矩阵），且 \(\xi_1\) 与 \(S\) 独立。
+
+令 \(\psi=S^{-1/2}\xi_2\)，\(E\) 为 \(d\) 维单位矩阵。则
+\[
+S_n^{-1}=\frac{n-1}{\xi_2\xi_2^{\mathrm T}+(n-2)S}
+=\frac{n-1}{n-2}S^{-1/2}\Bigl(E+\frac{\psi\psi^{\mathrm T}}{n-2}\Bigr)^{-1}S^{-1/2}
+=\frac{n-1}{n-2}S^{-1/2}\Bigl(E-\frac{\psi\psi^{\mathrm T}}{(n-2)+\psi^{\mathrm T}\psi}\Bigr)S^{-1/2}.
+\]
+由此
+\[
+|Y_1-Y_2|^2=(Z_1-Z_2)^{\mathrm T}S_n^{-1}(Z_1-Z_2)
+=2\xi_2^{\mathrm T}S_n^{-1}\xi_2
+=\frac{2(n-1)}{n-2}\Bigl(\eta-\frac{\eta^2}{(n-2)+\eta}\Bigr)
+=\frac{2(n-1)\eta}{(n-2)+\eta},
+\]
+其中 \(\eta=\psi^{\mathrm T}\psi\)。\(\eta\) 服从 Hotelling \(T^2(d,n-2)\) 分布，等于 \((n-2)U/V\)，其中 \(U,V\) 独立且分别服从 \(\chi^2_d\)、\(\chi^2_{n-d-1}\)。故 \(|Y_1-Y_2|^2\) 与
+\[
+\frac{2(n-1)U}{U+V}
+\]
+同分布；而 \(U/(U+V)\) 服从 \(\operatorname{Beta}(d/2,(n-1)/2)\)。于是最终
+\[
+E|Y_1-Y_2|
+=\sqrt{2(n-1)}\,\frac{\Gamma(\frac{n-1}{2})\,\Gamma(\frac{d+1}{2})}{\Gamma(\frac n2)\,\Gamma(\frac d2)}.
+\]
+另一方面 \(|Z_1-Z_2|^2\) 服从 \(2\chi^2_d\)，即参数为 \(1/4\)、阶为 \(d/2\) 的 \(\Gamma\) 分布，故
+\[
+E|Z_1-Z_2|=\frac{2\,\Gamma(\frac{d+1}{2})}{\Gamma(\frac d2)}.
+\]
+因此
+\[
+\frac{E|Y_1-Y_2|}{E|Z_1-Z_2|}
+=\sqrt{\frac{n-1}{2}}\,\frac{\Gamma(\frac{n-1}{2})}{\Gamma(\frac n2)}.
+\]
+这大于 1，因为若 \(X\) 是阶与参数均为 \((n-1)/2\) 的 \(\Gamma\) 变量，则
+\[
+\frac{\Gamma(\frac n2)}{\Gamma(\frac{n-1}{2})}\sqrt{\frac{2}{n-1}}=E\sqrt X<\sqrt{EX}=1.
+\]
+
+参考文献：Bolla M., Krámli A., \emph{Statisztikai következtetések elmélete}, Typotex, Budapest, 2005.

@@ -1,0 +1,445 @@
+\subsection*{问题 1}
+
+设 \(p\) 为素数。记 \(N(p)\) 为满足 \(1\le x\le p\) 且
+\[
+x^x\equiv 1\pmod p
+\]
+的整数 \(x\) 的个数。证明：存在常数 \(c<1/2\) 与 \(p_0>0\)，使得当 \(p\ge p_0\) 时有 \(N(p)\le p^c\)。
+
+{\small（命题人：Balog Antal）}
+
+\subsection*{解答 1}
+
+（基于命题人解答。）证明中除熟知的初等数论估计外，还用到：对任意 \(\varepsilon>0\)，当 \(n\ge n_0(\varepsilon)\) 时
+\[
+d(n):=\sum_{d\mid n}1\le n^\varepsilon. \tag{1}
+\]
+
+更一般地，记 \(N(p;a)\) 为满足 \(x^x\equiv a\pmod p\)、\(1\le x\le p\) 的整数 \(x\) 的个数。我们证明：对任意 \(t\mid p-1\)，有
+\[
+S(t):=\sum_{\operatorname{ord}(a)\mid t}N(p;a)\le p^{1/3+\varepsilon}t^{2/3}, \tag{2}
+\]
+其中 \(\varepsilon>0\)，且 \(p\ge p_0(\varepsilon)\)。取 \(t=1\) 即得当 \(c=1/3+\varepsilon\) 时的原题结论。
+
+\(\operatorname{ord}(a)\mid t\) 等价于 \(a^t\equiv 1\pmod p\)，于是 \(S(t)\) 就是满足
+\[
+x^t x\equiv 1\pmod p,\qquad 1\le x\le p-1 \tag{3}
+\]
+（\(x=p\) 显然不是解）的整数 \(x\) 的个数。设 \(g\) 为模 \(p\) 的原根，\(\operatorname{ind}(a)\) 为 \(a\) 关于 \(g\) 的指标，即 \(a\equiv g^{\operatorname{ind}(a)}\pmod p\)。在此记号下，(3) 等价于
+\[
+t\cdot \operatorname{ind}(x)\equiv 0\pmod{p-1},\qquad 1\le x\le p-1,
+\]
+也即
+\[
+x\cdot \operatorname{ind}(x)\equiv 0\pmod{\frac{p-1}{t}},\qquad 1\le x\le p-1. \tag{4}
+\]
+
+接下来把 (4) 的解按 \(d=\operatorname{lnko}\!\left(x,\frac{p-1}{t}\right)\)（\(\operatorname{lnko}\) 表示最大公约数）分类；在固定 \(d\mid (p-1)/t\) 时令 \(x=yd\)，其中
+\[
+\operatorname{ind}(dy)\equiv 0\pmod{\frac{p-1}{td}},\qquad 1\le y\le \frac{p-1}{d},\qquad \operatorname{lnko}\!\left(y,\frac{p-1}{td}\right)=1. \tag{5}
+\]
+设满足 (5) 的 \(y\) 组成的集合为 \(Y_d\)，它们所代表的模 \(p\) 剩余类集合为 \(W_d\)。显然 \(\#Y_d=\#W_d\)，并且
+\[
+S(t)=\sum_{d\mid (p-1)/t}\#Y_d=\sum_{d\mid (p-1)/t}\#W_d. \tag{6}
+\]
+
+由 (5) 可得两个平凡估计：第一个条件恰给出 \(td\) 个剩余类，第二个条件恰给出 \((p-1)/d\) 个整数，故
+\[
+\#Y_d\le \min\!\left(td,\frac{p-1}{d}\right). \tag{7}
+\]
+仅凭 (7) 已能证明一个与本题类似、但指数为 \(1/2\) 的命题。下面再给出一个更深一点的估计。
+
+引入记号
+\[
+s(b)=\#\{(y_1,y_2):y_1,y_2\in Y_d,\ y_1y_2\equiv b\pmod p\}.
+\]
+注意 \(s(b)\neq 0\) 仅当 \(b\) 是某个 \(w_1w_2\) 型剩余类；由 (5) 的第一个条件知这样的剩余类不多，因为
+\[
+\operatorname{ind}(d^2w_1w_2)\equiv \operatorname{ind}(dy_1)+\operatorname{ind}(dy_2)\equiv 0\pmod{\frac{p-1}{td}},
+\]
+故至多有 \(td\) 个这样的剩余类。于是由
+\[
+(\#Y_d)^2=\sum_b s(b)\le td\max_b s(b). \tag{8}
+\]
+对任意 \(b\)，若 \(s(b)\) 计数 \(y_1,y_2\) 对，则 \(y_1y_2=b+\ell p\)，而由 (5) 的第二条件有 \(b+\ell p\le (p-1)^2/d^2\)，故 \(\ell\le 1+p/d^2\)，从而由 (1) 得
+\[
+s(b)\le \sum_\ell d(b+\ell p)\le \left(1+\frac{p}{d^2}\right)p^\varepsilon,\qquad p\ge p_0(\varepsilon).
+\]
+代入 (8) 并结合 (7) 得
+\[
+\#Y_d\le \min\!\left(td,\frac{p-1}{d},\left(\sqrt{td}+\sqrt{\frac{pt}{d}}\right)p^\varepsilon\right). \tag{9}
+\]
+
+当 \(d\le (p/t)^{1/3}\) 时用第一项，当 \(d>(p/t)^{2/3}\) 时用第二项，其余情形用第三项；把 (9) 代入 (6) 并再次引用 (1)，经过常规计算即得本题结论。
+
+本题 Lovász László Miklós 与 Tomon István 给出了正确解答。
+
+\subsection*{问题 2}
+
+设 \(G\) 是一个可数无穷、\(d\)-正则、连通、点传递的图。证明：\(G\) 中存在完美匹配（完全配对）。
+
+示意：\(d\)-正则（点传递）图中存在完美匹配（图中红边给出一部分配对示意）。
+
+\begin{center}
+\begin{tikzpicture}[scale=1, every node/.style={circle,fill,inner sep=2pt}]
+\node (a) at (0,0){}; \node (b) at (1.2,0){}; \node (c) at (2.4,0){}; \node (d) at (3.6,0){};
+\node (e) at (0,1.2){}; \node (f) at (1.2,1.2){}; \node (g) at (2.4,1.2){}; \node (h) at (3.6,1.2){};
+\node (i) at (0,2.4){}; \node (j) at (1.2,2.4){}; \node (k) at (2.4,2.4){}; \node (l) at (3.6,2.4){};
+\draw (a)--(b)--(c)--(d) (e)--(f)--(g)--(h) (i)--(j)--(k)--(l);
+\draw (a)--(e)--(i) (b)--(f)--(j) (c)--(g)--(k) (d)--(h)--(l);
+\draw[red, thick] (a)--(e) (c)--(g) (f)--(j) (h)--(l);
+\end{tikzpicture}
+\end{center}
+
+{\small（命题人：Abért Miklós, Lippner Gábor, Csóka Endre, Terpai Tamás）}
+
+\subsection*{解答 2}
+
+（Lovász László Miklós）可设 \(G\) 既无重边也无环。若有环，由点传递性每点环数相同，删去环后得到更小的 \(d_1\)-正则点传递图，连通性不变。若有重边，把每对顶点间的平行边只留一条，则连通性不变，原有的自同构仍是自同构，从而（至多把 \(d\) 减小为 \(d_2\)）仍是某个 \(d_2\)-正则图。以下设 \(G\) 是单图。
+
+先证：任意有限点集 \(H\) 的“度数”至少为 \(d\)（这里点集的度数指从集内发出的边数，记为 \(d(H)\)）。设 \(k\) 是有限点集度数中出现的最小值，\(X\) 是达到该度数的极小点集（考察有限大小的点集，故存在）。设 \(X\) 中至少有两个点 \(v_1,v_2\)。则存在把 \(v_1\) 送到 \(v_2\) 的自同构，记其像为 \(X_1\)，其度数也为 \(k\)。于是 \(X_1\cap X\neq\varnothing\)（含 \(v_2\)），故
+\[
+d(X\cap X_1)+d(X\cup X_1)\le d(X)+d(X_1)=2k.
+\]
+左边两项都至少为 \(k\)，故只能都等于 \(k\)。但 \(X\cap X_1\subset X\)，而 \(X\) 是极小 \(k\) 度集，故只能 \(X_1=X\)（二者大小相同）。于是该自同构限制在 \(X\) 上是 \(X\) 的自同构。由于对 \(X\) 中任意两点都存在把它们互送的自同构，说明 \(X\) 中每点的“在 \(X\) 内的度数”都相同，记为 \(a\)。若 \(|X|=l\)，则 \(l\ge a+1\)（单图）。此时从 \(X\) 中一点发出 \(d-a\) 条边到 \(X\) 外，故 \(X\) 的总度数至少为 \(l(d-a)\ge (a+1)(d-a)\ge d\)。这里之所以至少为 \(d\)，是因为 \(a=d\) 不可能（否则无边发出，\(G\) 不连通），于是两个正整数之和为 \(d\) 时其积至少为 \(d-1\)，当之和至少为 \(d+1\) 时积至少为 \(d\)（这里用到 \(G\) 连通）。
+
+下面证一个引理。考虑在任意有限图 \(G_1\) 中，把顶点分为 \(A,B\) 两部分时，何时存在边的子集使每个顶点度数至多为 \(1\)，且每个 \(A\) 中顶点度数恰为 \(1\)。我们要用 Tutte 定理（教材内容）：有限图 \(G=(V,E)\) 存在完美匹配当且仅当对任意 \(X\subset V\)，在 \(G-X\) 中奇分支的个数不超过 \(|X|\)（取 \(X=\varnothing\) 时隐含每个分支都是偶的）。设 \(B\) 大小为 \(b\)，往图中添加 \(b\) 或 \(b+1\) 个新顶点构成 \(C\)，使总点数为偶；在任意两 \(C\) 中顶点间连边，且从每个 \(C\) 中顶点向每个 \(B\) 中顶点连边。则在扩图中存在完美匹配当且仅当原图有所要的匹配：若有，则没配对的 \(B\) 中点用连向 \(C\) 的边补齐，剩下 \(C\) 中点因总数为偶可两两配对；反之若大图有完美匹配，则与原图中邻点相连的边仍在，取这些边即可。现在对扩图用 Tutte 定理。去掉一个 \(X\subset A\cup B\cup C\)：注意到要么整块取 \(C\)，要么一个 \(C\) 中点都不取（若留一个 \(C\) 中点不在 \(X\) 中，则去掉其余 \(C\) 中点只会减少 \(X\) 大小，至多使奇分支数减 \(1\)）。若整块 \(C\subset X\)，再分两种：有 \(B\) 中点不在 \(X\) 中，则含 \(B\) 中点的各分支合并为一，原先至多 \(b\) 个，无新分支产生；若所有 \(B\) 中点都在 \(X\) 中，则去掉 \(C\) 后它们单独成一支，其它分支不合并。两种情况下分支数至多减 \(b-1\)（可能增 \(1\)），而 \(X\) 大小至少减 \(b\)。故只需看 \(X\subset A\cup B\) 的情形：去掉 \(X\) 后，剩下一个含所有剩余 \(B\cup C\) 点的分支，外加若干仅含 \(A\) 中点的分支。由于总点数为偶，\(X\) 的大小不可能恰比奇分支数少 \(1\)，故只需要求“纯 \(A\) 中点的奇分支数”不超过 \(|X|\)。于是得到：在 \(G_1\) 中存在使每个 \(A\) 中顶点都配到边的匹配，当且仅当对任意去掉的顶点子集 \(X\)，剩余图中“只含 \(A\) 中点的奇分支”个数不超过 \(|X|\)。
+
+回到题中的 \(G\)。先证：任取有限多个顶点（记为 \(A\)），存在边的子集使这些点的度数恰为 \(1\)。先把 \(A\) 中点在 \(A\) 外的所有邻居放入 \(B\)。在 \(A\cup B\) 诱导的子图 \(G_1\) 上验证上述引理条件：其中每点度数至多为 \(d\)，而只含 \(A\) 中点的任意点集度数至少为 \(d\)（因为已取入所有 \(A\) 中点的邻居）。设存在破坏条件的 \(X\)，大小为 \(k\)，剩余图有 \(A_1,\dots,A_{k+1}\) 这些只含 \(A\) 中点的奇分支。数 \(X\) 与某个 \(A_i\) 之间的边数：至少 \((k+1)d\)（每 \(A_i\) 至少发出 \(d\) 条边，只能进 \(X\)），但至多 \(kd\)（每 \(X\) 中点度数至多 \(d\)），矛盾（\(d=0\) 不可能，否则 \(G\) 不连通）。
+
+最后应用判断演算的紧致性定理：若有命题变量及其上的公式集 \(\Gamma\)，则 \(\Gamma\) 可满足当且仅当每个有限子集可满足。对每个边 \(e\) 取变量 \(A_e\)（为真表示把该边选入边的子集）。对每个顶点 \(v\)，设与其关联的边为 \(e_1,\dots,e_d\)，则放入公式 \((A_{e_1}\vee\cdots\vee A_{e_d})\)（某顶点度数至少 \(1\)），并对每对 \(i\neq j\) 放入 \(\neg(A_{e_i}\wedge A_{e_j})\)（每对边至多取一条）。若只给了有限多个这样的公式，则只涉及有限多个顶点，它们构成某个 \(A\)；由上面证明的结论，存在使每个 \(A\) 中顶点度数为 \(1\) 的边集满足这组有限公式。由紧致性定理，可取遍所有公式，即存在完美匹配。
+
+本题 Király Csaba、Lovász László Miklós 与 Tomon István 给出了正确解答。
+
+\subsection*{问题 3}
+
+在 \(n\) 元基底集合上，最多能给出多少个互不相同的子集 \(A_1,\dots,A_t\)，使得对任意 \(1\le i<j<k\le t\) 都有 \(A_i\cap A_k\subseteq A_j\)？
+
+示意：把集合取为区间时，条件即“任意三个区间中，最小与最大之交含于中间者”（图中 \(A_1\cap A_3\subseteq A_2\)）。
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[->] (0,0)--(6,0);
+\draw[thick, blue] (0.5,0.4)--(5.5,0.4) node[right] {$A_1$};
+\draw[thick, red] (1.5,0.8)--(4.5,0.8) node[right] {$A_2$};
+\draw[thick, green!50!black] (2.5,1.2)--(3.5,1.2) node[right] {$A_3$};
+\draw[dotted] (2.5,0)--(2.5,1.4);
+\draw[dotted] (3.5,0)--(3.5,1.4);
+\node at (3,-0.4) {区间满足 $A_1\cap A_3\subseteq A_2$};
+\end{tikzpicture}
+\end{center}
+
+{\small（命题人：Gyárfás András）}
+
+\subsection*{解答 3}
+
+（Tomon István）设 \(H\) 为 \(n\) 元集合，\(A_1,\dots,A_t\subset H\) 满足所述性质。由条件知，对每个 \(x\in H\) 与每对 \(i<j\)，若 \(x\in A_i\) 且 \(x\in A_j\)，则 \(x\in A_i,A_{i+1},\dots,A_j\)。因此若记 \(I_x=\{i:x\in A_i\}\)，则对每个 \(x\)，\(I_x\) 都是整数区间。由于 \(A_1,\dots,A_t\) 两两不同，对每个 \(1\le i\le t-1\)，存在 \(x\in H\) 使 \(x\in A_i\) 但 \(x\notin A_{i+1}\)，或反过来 \(x\notin A_i\) 但 \(x\in A_{i+1}\)。前者使 \(I_x\) 的端点为 \(i\)，后者使 \(I_x\) 的起点为 \(i+1\)。对每个 \(i\)（\(1\le i\le t-1\)），取一个使 \(A_i\) 与 \(A_{i+1}\) 在该 \(x\) 上不同的元素与之对应。由前述，每个 \(x\) 至多对应 \(2\) 个不同的 \(i\)。此外，若 \(A_1\neq\varnothing\)，则每个 \(y\in A_1\) 至多对应一个 \(i\)；若 \(A_t\neq\varnothing\)，每个 \(z\in A_t\) 也至多对应一个 \(i\)。当 \(t\ge 2\) 时 \(A_1,A_t\) 至少有一个非空，故存在某 \(H\) 中元素至多对应一个 \(i\)。于是 \((i,x)\) 数对的总数，一方面为 \(t-1\)（有这么多 \(i\)），另一方面至多为 \(2|H|-1\)（按 \(x\) 计），故 \(t-1\le 2|H|-1\)，即 \(t\le 2n\)。
+
+再证 \(t=2n\) 可以达到。令 \(H=\{1,2,\dots,n\}\)，对 \(1\le j\le n\) 设 \(A_j=\{1,2,\dots,j\}\)，对 \(n+1\le j\le 2n-1\) 设 \(A_j=\{j+1-n,j+2-n,\dots,n\}\)，并令 \(A_{2n}=\varnothing\)。这 \(2n\) 个两两不同的集合容易验证满足条件。
+
+本题 Király Csaba、Kutas Péter、Lovász László Miklós 与 Tomon István 给出了正确解答。
+
+\subsection*{问题 4}
+
+证明：在一个有单位元的交换环中，设 \(I_1,I_2,\dots,I_n\) 为主理想，使得对任意非空 \(H\subseteq\{1,2,\dots,n\}\) 都有 \(\sum_{h\in H}I_h\) 也是主理想，则
+\[
+I_2I_3I_4\cdots I_n+I_1I_3I_4\cdots I_n+\cdots+I_1I_2\cdots I_{n-1}
+\]
+也是主理想。
+
+{\small（命题人：Kós Géza）}
+
+\subsection*{解答 4}
+
+（基于命题人解答。）
+
+引理。若 \(A,B\) 与 \(A+B\) 都是主理想，则 \(A\cap B\) 也是主理想，且 \((A+B)\cdot(A\cap B)=AB\)。（换言之：若两元素有最大公约数且可表为线性组合，则它们也有最小公倍数，且最大公约数与最小公倍数的乘积等于原二元素之积。）
+
+证明。设 \(A=(a),\ B=(b),\ A+B=(d)\)，则存在环元 \(u,v,p,q\) 使 \(d=au+bv\)、\(a=pd\)、\(b=qd\)。我们证 \(A\cap B=(pqd)\)。因 \((pqd)\subset(pd)=(a)=A\) 且 \((pqd)\subset(qd)=(b)=B\)，故 \((pqd)\subset A\cap B\)。反之取 \(w\in A\cap B\)，设 \(w=as=bt\)，则 \(pds=as=w=bt=qdt\)，于是
+\[
+w=pds=p(au+bv)s=pu\cdot as+pvs\cdot b=pu\cdot qdt+pvs\cdot qd=pqd(tu+vs)\in(pqd).
+\]
+故 \(A\cap B\subset(pqd)\)，即 \(A\cap B=(pqd)\)。最后
+\[
+(A+B)\cdot(A\cap B)=(d)\cdot(pqd)=(pd)\cdot(qd)=A\cdot B.\qquad\square
+\]
+
+下面证原题。对任意理想 \(J_1,\dots,J_k\) 记
+\[
+S(J_1,\dots,J_k)=J_2J_3\cdots J_k+J_1J_3\cdots J_{k-1}+\cdots+J_1J_2\cdots J_{k-1}.
+\]
+要证 \(S(I_1,\dots,I_n)\) 是主理想。对 \(n\) 归纳：\(n=2\) 平凡。设 \(n\ge 3\) 且对小 \(n\) 成立，令
+\[
+F=I_1+I_2,\qquad M=S(I_1,I_3,I_4,\dots,I_n)\cap S(I_2,I_3,I_4,\dots,I_n).
+\]
+由条件 \(F\) 是主理想。我们还要证：
+\begin{enumerate}[(1)]
+\item \(M\) 是主理想；
+\item \(S(I_1,I_2,\dots,I_n)=FM\)。
+\end{enumerate}
+由归纳假设，\(S(I_1,I_3,\dots,I_n)\) 与 \(S(I_2,I_3,\dots,I_n)\) 都是主理想；为证 (1)，由引理只需证它们的和也是主理想。而
+\[
+\begin{aligned}
+S(I_1,I_3,\dots,I_n)+S(I_2,I_3,\dots,I_n)
+&=I_1\cdot S(I_3,\dots,I_n)+I_3I_4\cdots I_n\\
+&\quad +I_2\cdot S(I_3,\dots,I_n)+I_3I_4\cdots I_n\\
+&=(I_1+I_2)\cdot S(I_3,\dots,I_n)+I_3I_4\cdots I_n\\
+&=F\cdot S(I_3,\dots,I_n)+I_3I_4\cdots I_n=S(F,I_3,I_4,\dots,I_n).
+\end{aligned}
+\]
+对序列 \(F,I_3,\dots,I_n\) 仍满足“任意非空子子集之和为主理想”，故由归纳假设 \(S(F,I_3,\dots,I_n)\) 是主理想，即证 (1)。
+
+由于 \(I_3I_4\cdots I_n\) 同时出现在定义 \(S(I_1,I_3,\dots,I_n)\) 与 \(S(I_2,I_3,\dots,I_n)\) 的求和式中，有
+\[
+I_1I_3I_4\cdots I_n\subset I_1\cdot\bigl(S(I_1,I_3,\dots,I_n)\cap S(I_2,I_3,\dots,I_n)\bigr)\subset (I_1+I_2)\cdot\bigl(\cdots\bigr)=FM,
+\]
+同理 \(I_2I_3I_4\cdots I_n\subset FM\)。又由引理 \((I_1+I_2)\cdot(I_1\cap I_2)=I_1I_2\)，故对任意 \(3\le i_1<\cdots<i_{n-3}\le n\)，
+\[
+I_1I_2I_{i_1}\cdots I_{i_{n-3}}\subset I_1I_2\cdot S(I_3,\dots,I_n)=(I_1+I_2)\cdot\bigl((I_1\cap I_2)\cdot S(I_3,\dots,I_n)\bigr)\subset FM.
+\]
+这说明 \(I_2I_3\cdots I_n,\ I_1I_3\cdots I_n,\ \dots,\ I_1I_2\cdots I_{n-1}\) 都含于 \(FM\)，故
+\[
+S(I_1,\dots,I_n)\subset FM.
+\]
+反向包含也成立，因为
+\[
+FM=\bigl(S(I_1,I_3,\dots,I_n)\cap S(I_2,I_3,\dots,I_n)\bigr)\cdot(I_1+I_2)\subset S(I_2,\dots,I_n)\cdot I_1+S(I_1,\dots,I_n)\cdot I_2\subset S(I_1,\dots,I_n).
+\]
+于是 \(S(I_1,\dots,I_n)=FM\)，证得 (2)，且 \(S(I_1,\dots,I_n)\) 表为两个主理想之积。
+
+本题 Lovász László Miklós 给出了正确解答；Tomon István 的解答不完整。
+
+\subsection*{问题 5}
+
+平面上给定向量 \(v_1,\dots,v_n\) 与 \(w_1,\dots,w_n\)，满足：对每个 \(1\le i\le n\) 有 \(|v_i-w_i|\le 1\)，且对每个 \(1\le i<j\le n\) 有 \(|v_i-v_j|\ge 3\) 以及 \(v_i-w_i\neq v_j-w_j\)。证明：对集合 \(V=\{v_1,\dots,v_n\}\) 与 \(W=\{w_1,\dots,w_n\}\)，和集 \(V+(V\cup W)\) 的元素个数至少为 \(cn^{3/2}\)，其中 \(c>0\) 是某个绝对常数。
+
+示意：点 \(v_i\) 两两距离至少 \(3\)，而 \(w_i\) 距 \(v_i\) 不超过 \(1\)（图中蓝为 \(v_i\)、红为 \(w_i\)）。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\foreach \x in {0,3.2,6.4} {
+  \fill[blue] (\x,0) circle (2pt);
+  \fill[red] (\x+0.6,0.3) circle (2pt);
+}
+\draw[blue, thick] (0,0)--(3.2,0)--(6.4,0);
+\draw[red, thick, dashed] (0.6,0.3)--(3.8,0.3)--(7.0,0.3);
+\node[blue] at (0,-0.3) {$v_1$}; \node[blue] at (3.2,-0.3) {$v_2$}; \node[blue] at (6.4,-0.3) {$v_3$};
+\node[red] at (0.6,0.55) {$w_1$}; \node[red] at (3.8,0.55) {$w_2$}; \node[red] at (7.0,0.55) {$w_3$};
+\node at (3.2,-0.9) {$|v_i-v_j|\ge3$，且 $|v_i-w_i|\le1$};
+\end{tikzpicture}
+\end{center}
+
+{\small（命题人：Solymosi József）}
+
+\subsection*{解答 5}
+
+（Lovász László Miklós）作一个 \(n\times n\) 表格，第 \(i\) 行第 \(j\) 列元素为向量 \(v_i+v_j\)。看每个和出现多少次（若某个和可写为 \(v_i+v_j\) 且 \(i\neq j\)，则至少出现两次）。把格子染红或蓝：若某格中的和在整张表中至少出现 \(\sqrt n\) 次，则染红，否则染蓝。两种情形：存在某行至少一半格子为红，或不存在。若都不存在，则每行至少有 \(n/2\) 个蓝格，共至少 \(n^2/2\) 个蓝格；而每个蓝格对应的和至多出现 \(\sqrt n\) 次，故总共至少 \(\frac12 n\sqrt n\) 个不同的和落在 \(V+V\) 中。
+
+令 \(u_i=w_i-v_i\)。由条件，若 \(i\neq j\) 则 \(u_i\neq u_j\)，且 \(|u_i|\le 1\)。设存在某行有 \(n/2\) 个红格，记为第 \(i\) 行。取其中两个不同元素 \(v_i+v_j\) 与 \(v_i+v_k\)，其距离 \(|v_j-v_k|\ge 3\)。于是得到至少 \(t\ge n/2\) 个不同的和，记为 \(S_1,\dots,S_t\)。若 \(S_j\in V+V\) 可写为 \(v_l+v_k\)，则
+\[
+S_j+u_k=v_l+v_k+u_k=v_l+w_k\in V+W.
+\]
+记 \(H=\{S_j+u_k:\exists l,\ S_j=v_l+v_k\}\)。则 \(H\) 中每元都在 \(V+W\) 中。每个 \(S_j\) 至少向 \(H\) 放入 \(\sqrt n\) 个不同元素（因 \(S_j\) 在表中至少出现 \(\sqrt n\) 次，故至少有 \(\sqrt n\) 个 \(k\) 使 \(v_l+v_k=S_j\)；这里用到一行或一列中一个和至多出现一次，因为 \(v_i\) 互不相同）。又因 \(u_i\) 互不相同，向每个 \(S_j\) 放入的全是不同元素，至少 \(\sqrt n\) 个。只需验证不同 \(S_j,S_m\) 放入的元素不会重合：因 \(|S_j-S_m|\ge 3\)，而各自至多加了一个短向量，故距离仍至少为 \(1\)。于是 \(|H|\ge \frac12 n\sqrt n\)。
+
+综上，要么 \(V+V\) 要么 \(V+W\) 的元素个数至少为 \(\frac12 n\sqrt n\)；二者都在 \(V+(V\cup W)\) 中，故 \(V+(V\cup W)\) 的元素个数无论如何至少为 \(\frac12 n\sqrt n\)。
+
+本题 Lovász László Miklós 与 Tomon István 给出了正确解答。
+
+\subsection*{问题 6}
+
+是否存在连续函数 \(f:\mathbb R^2\to\mathbb R\)，使得对每个 \(d\in\mathbb R\)，函数 \(g_{m,d}(x)=f(x,mx+d)\) 在 \(m\ge 0\) 时于 \(\mathbb R\) 上严格单调递增，而在 \(m<0\) 时在任一非空开区间上都不单调？
+
+{\small（命题人：Buczolich Zoltán）}
+
+\subsection*{解答 6}
+
+（Lovász László Miklós）存在这样的函数。先构造一个严格单调递增、连续的函数 \(g:\mathbb R\to\mathbb R\)，其导数在 \(\lambda\)-几乎处处为 \(0\)（不必处处可微）。构造如下（用测度论方法）：先对 \([0,1]\) 构造。
+
+构造一个关于 \(\lambda\) 奇异的测度 \(\mu\)，使每点测度为 \(0\)，且每个非空内部区间测度为正。先在 Cantor 集上定义一个奇异测度 \(\mu_0\)：在 \([0,1]\) 的非二进分数点（其二进制表示唯一）与自身间建立对应，把一个数的二进制展开中每个 \(1\) 换成 \(2\) 后按三进制读出，则 Cantor 集的子集被映到其像，赋予该像以测度（这其实就是 Cantor 函数对应的 Lebesgue–Stieltjes 测度）。它是奇异、连续的，但不是每个非空内部区间测度都为正。我们再取无穷多个奇异连续测度 \(\mu_n\) 相加，使 \(\mu_n\) 在每个集合上至多为 \((1/2)^n\)（等价于 \(\mu_n([0,1])\le(1/2)^n\)），则和为有界测度，且每加越多测度越大，但单点测度始终为 \(0\)，故和仍连续。构造 \(\mu_n\)：把 \(\mu_0\) 对应到一个位于 \([0,(1/3)^n]\) 上的测度，进而可位于任意长度为 \((1/3)^n\) 的区间 \([k/3^n,(k+1)/3^n]\)（\(0\le k<3^n\) 整数）上；这是奇异的，但其最大值不是 \((1/2)^n\)，故除以某个足够大的正数使其满足。于是 \(\mu_n([k/3^n,(k+1)/3^n])>0\)。把这些加起来，因皆非负，和 \(\mu\) 也满足：每点测度为 \(0\)，且为可数多个奇异测度之和，故 \(\mu\) 也奇异。
+
+设 \(a<b\)，看区间 \([a,b]\) 的测度。对足够大的 \(n\)，存在 \(k\) 使 \([k/3^n,(k+1)/3^n]\subset[a,b]\)，其测度为正。令 \(f(x)=\mu([0,x])\)，则 \(f\) 严格单调递增、连续，且 \(f'=0\) 几乎处处（教材中有：\(f'=0\) 几乎处处等价于测度奇异）。于是 \([0,1]\) 上有这样的函数；进而每个整数区间 \([n,n+1]\) 上也有，且加常数不改变性质，可拼接起来。令 \(g:\mathbb R\to\mathbb R\) 为这样的函数。
+
+教材中有如下定理：若 \(a<b\)，\(f:[a,b]\to\mathbb R\) 单调递增，则 \(f\) 在 \(\lambda\)-几乎处处可微，\(f'\) 可积，且
+\[
+\int_a^b f'\,d\lambda\le f(b)-f(a),
+\]
+等号成立当且仅当 \(f\) 绝对连续。
+
+考察 \(g\)：证对任意 \([a,b]\)（\(a<b\)）与任意 \(K>0\)，存在 \(c_1<c_2\) 使
+\[
+\frac{g(c_2)-g(c_1)}{c_2-c_1}>K.
+\]
+否则 \(g\) 在 \([a,b]\) 上 Lipschitz，从而绝对连续；但这等价于
+\[
+\int_a^b g'\,d\lambda=g(b)-g(a),
+\]
+左边必为 \(0\)（几乎处处为 \(0\)），与 \(g\) 严格单调递增矛盾。
+
+令 \(f(x,y)=x+g(y)\)。若 \(m\ge 0\)，则 \(f(x,mx+d)=x+g(mx+d)\)：\(x\) 严格单调递增；\(m=0\) 时 \(g(d)\) 为常数，\(m>0\) 时 \(g(mx+d)\) 严格单调递增；总之和为严格单调递增。设 \(m<0\)，看 \(h(x)=h_{m,d}(x)=x+g(mx+d)\)。若 \(h\) 在某 \([a,b]\)（\(a<b\)）上单调（题中是非空开区间，但只需看非空内部的闭区间），分单调递增或单调递减。对 \(g\) 应在 \([mb+d,ma+d]\) 上考察（因 \(a<b,m<0\) 推出 \(mb+d<ma+d\)）。存在 \(c\in(mb+d,ma+d)\)（几乎每点如此）使 \(g'(c)=0\)。因 \(mx+d\) 线性，存在唯一 \(x\in(a,b)\) 使 \(mx+d=c\)，于是 \(h'(x)=1+g'(mx+d)m=1\)。故 \(h\) 不可能在 \([a,b]\) 上单调递减，只能单调递增。取 \(K=-1/m>0\)，存在 \(mb+d\le c_1<c_2\le ma+d\) 使
+\[
+\frac{g(c_2)-g(c_1)}{c_2-c_1}>K\iff g(c_2)-g(c_1)>K(c_2-c_1).
+\]
+因 \(mx+d\) 线性且 \(m<0\)，存在唯一 \(x_1<x_2\) 使 \(mx_1+d=c_2\)、\(mx_2+d=c_1\)。则
+\[
+h(x_2)-h(x_1)=x_2-x_1+g(mx_2+d)-g(mx_1+d)=x_2-x_1+g(c_1)-g(c_2)<x_2-x_1+K(c_1-c_2)=x_2-x_1+\frac1m(c_2-c_1)=0.
+\]
+故 \(h(x_2)-h(x_1)<0\)，即 \(h\) 也不单调递增。矛盾，故 \(h\) 在任何区间上都不单调。因此 \(f(x,y)=x+g(y)\) 即为所求。
+
+本题 Lovász László Miklós 给出了正确解答。
+
+\subsection*{问题 7}
+
+是否存在非负数列 \((a_n)_{n\ge 1}\in\ell^2\)，使得
+\[
+\sum_{n\ge 1}\left(\sum_{k\ge 1}\frac{a_{kn}}{k}\right)^2=+\infty?
+\]
+
+{\small（命题人：Buczolich Zoltán, Julien Brémont）}
+
+\subsection*{解答 7}
+
+（基于 Buczolich Zoltán 的解答。）存在这样的数列。对每个 \(M\in\mathbb N\)，取一组互不相同的素数 \(P_M=\{p_{j,M}:j=1,\dots,l_M\}\)，且不同 \(M\) 对应的集合两两不交。再利用 \(\sum_{p\text{ 素数}}1/p=\infty\)，选取这些 \(P_M\) 使
+\[
+\sum_{j=1}^{l_M}\frac1{p_{j,M}}>\sqrt{2M}. \tag{10}
+\]
+再选 \(m_M\) 使
+\[
+\frac{(m_M-1)l_M}{m_M}>\frac12. \tag{11}
+\]
+令
+\[
+N_M=\{\,p_{1,M}^{a_1}\cdots p_{l_M,M}^{a_{l_M}}:1\le a_j\le m_M\,\},
+\]
+\[
+N'_M=\{\,p_{1,M}^{a_1}\cdots p_{l_M,M}^{a_{l_M}}:1\le a_j\le m_M-1\,\}.
+\]
+不同 \(M\) 的 \(N_M\) 两两不交，且 \(\#N_M=m_M^{l_M}\)、\(\#N'_M=(m_M-1)^{l_M}\)。
+
+若 \(n\in N_M\)，令 \(a_n=\frac1M\sqrt{\frac1{m_M^{l_M}}}\)；若 \(n\notin\bigcup_M N_M\)，令 \(a_n=0\)。则易见 \((a_n)\in\ell^2\)。并且
+\[
+\begin{aligned}
+\sum_{n\ge 1}\left(\sum_{k\ge 1}\frac{a_{kn}}{k}\right)^2
+&\ge \sum_{M=1}^\infty\sum_{n\in N'_M}\left(\sum_{k\ge 1}\frac{a_{kn}}{k}\right)^2\\
+&\ge \sum_{M=1}^\infty\sum_{n\in N'_M}\left(\sum_{k\in P_M}\frac{a_{kn}}{k}\right)^2\\
+&=\sum_{M=1}^\infty\sum_{n\in N'_M}\frac1{M^2m_M^{l_M}}
+   \left(\sum_{j=1}^{l_M}\frac1{p_{j,M}}\right)^2\\
+&\ge \sum_{M=1}^\infty\sum_{n\in N'_M}\frac2{m_M^{l_M}}
+ =\sum_{M=1}^\infty\frac{2(m_M-1)^{l_M}}{m_M^{l_M}}
+ \ge \sum_{M=1}^\infty 1=\infty.
+\end{aligned}
+\]
+（其中用了 (10) 与 (11)。）
+
+本题没有产生正确解答。
+
+\subsection*{问题 8}
+
+设 \(D\subset\mathbb R^2\) 是有限 Lebesgue 测度、连通的开集，\(u:D\to\mathbb R\) 是调和函数。证明：要么 \(u\) 为常数，要么对几乎每个 \(p\in D\)，初值问题
+\[
+f'(t)=(\operatorname{grad}u)(f(t)),\qquad f(0)=p
+\]
+都不存在（处处可微的）解 \(f:[0,\infty)\to D\)。
+
+{\small（命题人：Halász Gábor, Lempert László）}
+
+\subsection*{解答 8}
+
+（基于命题人解答。）我们把问题在 \(\mathbb R^n\) 中一般性地解决。先说明：因微分方程右端局部 Lipschitz，若上述初值问题（简称 k.é.p.）在 \([0,T]\) 上有解，则解唯一。以下称该初值问题为 (K)。设 \(D_\infty\) 为使 (K) 有解 \(x:[0,\infty)\to D\) 的点 \(p\in D\) 的集合。
+
+引理 1. \(D_\infty\) 可测。
+
+证明。对任意 \(T\)，使 (K) 有解 \(x:[0,T]\to D\) 的点 \(p\) 的集合 \(D_T\) 可测（其实还是开集）。若 \(K\subset D\) 紧，取光滑向量场 \(\xi:\mathbb R^n\to\mathbb R^n\) 在 \(K\) 上等于 \(\operatorname{grad}u\)、在 \(D\) 的某个紧部分外为 \(0\)。因 \(\xi\) 的支集紧，初值问题 \(dy/dt=\xi(y),\ y(0)=p\) 对任意 \(p\in\mathbb R^n\) 都有解 \(y=y_p:[0,\infty)\to\mathbb R^n\)，且映射 \((p,t)\mapsto y_p(t)\) 连续。显然 \(D_T\) 由那些使某紧集 \(K\subset D\) 满足 \(y_p[0,T]\subset K\) 的 \(p\) 组成；而后者是 \(K_T=\bigcap_j\{p:y_p[0,T]\subset G_j\}\)，其中 \(G_j\) 是 \(K\) 的一个可数开邻域基，即可数多个开集的交。取 \(D\) 中紧集的一个可数基 \(K_i\)，得
+\[
+D_T=\bigcup_i K_i^T,\qquad D_\infty=\bigcup_{T=1}^\infty D_T,
+\]
+故可测。\(\square\)
+
+因 \(\operatorname{grad}u\) 的散度为 \(\Delta u=0\)，局部流保测度；它把 \(D_\infty\) 映入自身，从而限制在 \(D_\infty\) 上给出一族保测且单射的变换 \(g_t:D_\infty\to D_\infty\)（\(0\le t<\infty\)）。由
+\[
+\frac{d}{dt}u(g_t(p))=\langle\operatorname{grad}u(g_t(p)),\,dg_t(p)\rangle=|\operatorname{grad}u(g_t(p))|^2, \tag{12}
+\]
+知 \(u\) 沿轨线单调递增。
+
+若结论不成立，则 \(\operatorname{grad}u\neq 0\) 几乎处处且 \(\mu(D_\infty)>0\)。取 \(D_\infty\) 的一个 Lebesgue 稠密点 \(q\)，使 \(\operatorname{grad}u(q)\neq 0\)，并考虑 \(E=\{p\in D_\infty:u(p)\ge u(q)\}\)。由隐函数定理，\(\{q':u(q')=u(q)\}\) 在 \(q\) 附近是光滑超曲面，故 \(\mu(E)>0\)（否则 \(q\) 不可能是稠密点）。因 \(u\) 沿轨线递增，\(g_1(E)\subset E\)；而且由 (12)，在 \(q\) 附近增长是严格的，故 \(q\) 是 \(g_1(E)\) 的外点，从而 \(\mu(g_1(E))<\mu(E)\)。但这与 \(g_1\) 单射且保测矛盾。
+
+本题 Lovász László Miklós 给出了基本正确、仅含小错的解答。
+
+\subsection*{问题 9}
+
+对每个 \(m\) 维闭 \(C^\infty\) 流形 \(M\)，如下指定一个 \(2m\) 维闭 \(C^\infty\) 流形 \(G(M)\)：把 \(M\) 嵌入某欧氏空间 \(\mathbb R^q\)。记 \(\mathbb{RP}^q\) 为 \(q\) 维实射影空间。\(G(M)\subseteq M\times\mathbb{RP}^q\) 由满足下列条件的对 \((x,e)\) 组成：\(x\in M\subseteq\mathbb R^q\)，且一维线性子空间 \(e\subseteq\mathbb R^{q+1}=\mathbb R^q\times\mathbb R\) 含于切空间 \(T_xM\subseteq\mathbb R^q\subset\mathbb R^q\times\mathbb R\) 与向量 \((0,\dots,0,1)\in\mathbb R^{q+1}\) 张成的 \((m+1)\) 维线性子空间之中。证明：若 \(N\) 是一个 \(n\) 维闭 \(C^\infty\) 流形，则 \(P=G(M\times N)\) 与 \(Q=G(M)\times G(N)\) 是配边（cobordant）的，即存在一个 \((2m+2n+1)\) 维紧带边 \(C^\infty\) 流形，其边界是 \(P\) 与 \(Q\) 的不交并。
+
+{\small（命题人：Szűcs András）}
+
+\subsection*{解答 9}
+
+（基于命题人解答。）回顾：两个闭 \(C^\infty\) 的 \(n\) 维流形配边，是指存在一个 \((n+1)\) 维紧带边流形，其边界是这两个 \(n\) 维流形的不交并。这在 \(n\) 维闭流形集合上定义一个等价关系，记为 \(\sim\)；其等价类集合 \(N_n\) 称为 \(n\) 维配边群，加法由流形的不交并给出。在配边群的直接和上，流形的乘积定义出一个乘法，成为配边环。
+
+以下所遇流形皆为闭 \(C^\infty\) 流形，微分同胚皆为 \(C^\infty\)，不再注明。
+
+引理 2. \(G(M)\) 与 \(M^2\) 配边。
+
+由此原题显然：因
+\[
+G(M\times N)\sim (M\times N)^2=M^2\times N^2\sim G(M)\times G(N).
+\]
+
+引理的证明。由定义 \(G(M)=P(TM\oplus E_1)\)，其中 \(E_1\) 是平凡丛 \(M\times\mathbb R\)，\(P\) 表示投影化（按题中含义，即补入通常的理想点）。存在投影 \(P(TM\oplus E_1)\to M\)，其纤维为 \(\mathbb{RP}^m\)。证明是一个简单的几何构造：考虑带边流形 \(M^2\times[-1,1]\)，上面的对合 \(T:(x,y,t)\mapsto(y,x,-t)\)，其不动点集 \(\{(x,x,0):x\in M\}\) 微分同胚于 \(M\)。取不动点集的一个小的 \(T\)-不变管状开邻域 \(U\)，其边界微分同胚于球丛 \(S(TM\oplus E_1)\)。则 \(M^2\times[-1,1]\setminus U\) 是一个 \(T\)-不变带边流形，边界为 \([M^2\times\{-1,1\}]\cup\partial U\)。把这个带边流形按 \(T\) 的作用作商，便得到 \(M^2\) 与 \(P(TM\oplus E_1)\) 之间的一个配边。
+
+本题没有产生正确解答。
+
+\subsection*{问题 10}
+
+考虑带乘积拓扑的 \(\{0,1\}^{\mathbb N}\)（其中 \(\{0,1\}\) 为离散空间）。设 \(T:\{0,1\}^{\mathbb N}\to\{0,1\}^{\mathbb N}\) 为左移，即对每个 \(n\in\mathbb N\) 有 \((Tx)(n)=x(n+1)\)。能否给出有限多个 Borel 集 \(B_1,\dots,B_m\subset\{0,1\}^{\mathbb N}\)，使得由集合系
+\[
+\{T^i(B_j):i\in\mathbb N,\ 1\le j\le m\}
+\]
+生成的 \(\sigma\)-代数与全体 Borel 集系重合？
+
+{\small（命题人：Major Péter, Elekes Márton）}
+
+\subsection*{解答 10}
+
+（基于 Elekes Márton 的解答。）不能给出这样的 \(B_j\)。用反证法。
+
+已知（如 Laczkovich《实函数论》）\(\{0,1\}^{\mathbb N}\) 是完备度量空间，故其中的范畴定理成立，且它可分（其实它同胚于 Cantor 集，但这里不用）。回顾：第一范畴集是可数多个无处稠密集的并；记第一范畴集系为 \(M\)。\(M\) 对取子集与可数并封闭。
+
+引理 1. 若 \(B\in M\)，则 \(T(B)\in M\)。
+
+证明。由 \(\{0,1\}^{\mathbb N}=\{x:x(0)=0\}\cup\{x:x(0)=1\}\)，且 \(T\) 在两部分上都是同胚，易见。\(\square\)
+
+引理 2. 若 \(B\notin M\) 且 \(B\) 为 Borel 集，则存在 \(N\in\mathbb N\) 使对所有 \(i\ge N\) 都有 \(\{0,1\}^{\mathbb N}\setminus T^i(B)\in M\)。
+
+证明。已知（如 Laczkovich《实函数论》）：在完备可分度量空间中，若 Borel 集不是第一范畴的，则它包含一个非空开集差一个第一范畴集。因 \(M\) 向下闭，可取基开集，故存在基开集 \(U\) 使 \(U\setminus B\in M\)。由乘积拓扑定义，\(U=\{x:x(0)=i_0,\dots,x(m)=i_m\}\) 型，对某组 \(i_0,\dots,i_m\in\{0,1\}\)。易见对所有 \(i\ge m+1\) 有 \(T^i(U)=\{0,1\}^{\mathbb N}\)。于是对所有 \(i\ge m+1\)，
+\[
+\{0,1\}^{\mathbb N}\setminus T^i(B)=T^i(U)\setminus T^i(B)\subset T^i(U\setminus B)\in M,
+\]
+故取 \(N:=m+1\) 即可。\(\square\)
+
+若 \(B_j\in M\)，由引理 1 反复用得所有 \(T^i(B_j)\in M\)。若 \(B_j\notin M\)，由引理 2，除有限多个 \(i\) 外 \(\{0,1\}^{\mathbb N}\setminus T^i(B_j)\in M\)。把三类集合归为三组，得
+\[
+\{T^i(B_j):i\in\mathbb N,\ 1\le j\le n\}=C\cup D\cup E,
+\]
+其中 \(C,D\) 可数、\(E\) 有限，且对每个 \(C\in C\) 有 \(C\in M\)，对每个 \(D\in D\) 有 \(\{0,1\}^{\mathbb N}\setminus D\in M\)。令 \(X=\bigcup_{C\in C}C\cup\bigcup_{D\in D}(\{0,1\}^{\mathbb N}\setminus D)\)，则 \(X\in M\)。令 \(Y=\{0,1\}^{\mathbb N}\setminus X\)。由范畴定理，\(Y\) 无穷（否则 \(\{0,1\}^{\mathbb N}\) 是第一范畴的）。易见由 \(\{A\cap Y:A\in C\cup D\cup E\}\) 生成的 \(\sigma\)-代数含有 \(\{y\}\)（每个 \(y\in Y\)）。但这个 \(\sigma\)-代数有限：因为每个 \(A\in C\) 有 \(A\cap Y=\varnothing\)，每个 \(A\in D\) 有 \(A\cap Y=Y\)，而 \(E\) 有限，有限集系生成有限 \(\sigma\)-代数。矛盾。
+
+本题没有产生正确解答。
+
+\subsection*{问题 11}
+
+实数值随机变量 \(X,Y\) 的\textbf{最大相关系数}（maximal correlation）定义为 \(f(X)\) 与 \(g(Y)\) 的相关系数在如下 Borel 可测、\(\mathbb R\to\mathbb R\) 函数 \(f,g\) 上的上确界：要求 \(f(X)\) 与 \(g(Y)\) 方差有限。设 \(U\) 为 \([0,2\pi]\) 上均匀分布随机变量，\(n,m\) 为正整数。求 \(\sin(nU)\) 与 \(\sin(mU)\) 的最大相关系数。
+
+{\small（命题人：Székely Gábor）}
+
+\subsection*{解答 11}
+
+（Lovász László Miklós）对每个 \(n\)，存在 Borel 可测函数 \(f_n\) 使 \(f_n(\sin\alpha)=|\sin(n\alpha)|\)。因存在 \(n-1\) 次 Chebyshev 多项式 \(U_{n-1}\)，其各项奇偶性相同，且 \(\sin(n\alpha)=\sin\alpha\,U_{n-1}(\cos\alpha)\)。令
+\[
+f_n(x)=|x\,U_{n-1}(\sqrt{1-x^2})|,\qquad -1\le x\le 1,
+\]
+其余处任意取值使其 Borel 可测（可行，因在 \([-1,1]\) 上连续，甚至可取为全 \(\mathbb R\) 上连续）。于是 \(f_n(\sin\alpha)=|\sin\alpha|\cdot|U_{n-1}(|\cos\alpha|)|\)。因 \(U_{n-1}\) 各项奇偶相同，函数本身或偶或奇，故 \(|U_{n-1}(|x|)|=|U_{n-1}(x)|\)。从而
+\[
+f_n(\sin\alpha)=|\sin\alpha\,U_{n-1}(|\cos\alpha|)|=|\sin\alpha\,U_{n-1}(\cos\alpha)|=|\sin(n\alpha)|.
+\]
+
+看 \(f_m(\sin(nU))\) 与 \(f_n(\sin(mU))\)，二者都等于 \(|\sin(mnU)|\)。因 \(m,n\) 为正整数，\(mnU\) 在 \([0,2\pi mn]\) 上均匀分布。于是 \(|\sin(mnU)|\) 方差非 \(0\) 且有限（绝对值处处不超过 \(1\)）。这说明：若 \(X=\sin(nU)\)、\(Y=\sin(mU)\)，则存在 Borel 可测函数 \(f,g\) 使 \(f(X)=g(Y)\)，且二者方差均有限非 \(0\)。但此时它们的相关系数为 \(1\)，而任何相关系数至多为 \(1\)，故最大相关系数为 \(1\)。
+
+本题 Lovász László Miklós 给出了正确解答。
