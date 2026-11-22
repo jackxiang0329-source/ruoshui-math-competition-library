@@ -353,3 +353,16 @@ GitHub Actions尝试 [44999078810](https://github.com/jackxiang0329-source/ruosh
 特别要注意三项历史来源 `POLY-52`、`POLY-53`、`POLY-54` 在既有解析文件中各有两条备选推导，因此**303是下编解析记录条数，而不是303道互不重复的已解原题数**。另外`7-p11(1)`表示子问，`27-p13`是`26-p13`的明确原题别号。详细质检见 [QC_CONTINUATION_16.md](QC_CONTINUATION_16.md)。
 
 本轮数学分析已在GitHub源文件层进行ID、LaTeX结构、主文件入口和进度复核；**仍未重新取得三份原扫描进行逐页核对，也未得到Python审计脚本真实执行结果、XeLaTeX编译日志或完整数学终审**。
+
+## 第17轮补录（2026-11-22）
+
+本轮在**下编**已存唯一来源ID上新增 **9条独立数学分析／严格反例**，全部直接提交到GitHub。新增原扫描题源 **0**；三份原始PDF未恢复，新增原著印刷答案核验 **0**。
+
+- 上编累计 **424题源／424分析记录**；下编 **316题源／312分析记录**；俄罗斯《546题》 **415题源／414分析记录**。
+- 三书主体 **1155题源／1150分析记录**；独立附录另有 **27题／26解**，合计 **1182题源／1176分析记录**。
+- 第17轮新增TeX：下编 `solutions/continuation17-six-rigorous-analyses.tex`、`continuation17-marked-blocks.tex`、`continuation17-skew-derivative-counterexample.tex`、`continuation17-q-functional-equation.tex`；均由下编 `main.tex` 引入。
+- 对历史7-p11第(1)问，本轮新增的是整道题的两问完整分析；27-p13仍属同上题别号，不重复算新解。
+- 现存题面 `7-p14` 与 `24-p23` 已有严格反例，**仍需对照原PDF确认是否漏抄条件或符号**。
+- 本轮GitHub连接器回读11文件的静态核验已通过；**未实际运行仓库Python质检、未真实XeLaTeX编译或输出PDF逐页验收**。
+
+详细证明分类、题号及质检结果见 [QC_CONTINUATION_17.md](QC_CONTINUATION_17.md)；累计元数据见 [progress.json](progress.json)。
