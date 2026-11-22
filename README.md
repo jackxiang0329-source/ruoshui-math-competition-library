@@ -27,3 +27,9 @@
 重复模板的 Git Blob 本就可复用；除空占位外不盲目删除旧工程素材。**完整性核验不等于真题真实性或数学证明严格质检。**
 
 查看 [迁移记录及原路径映射](MIGRATION.md)。
+
+## 前苏联上／下编与俄罗斯《546题》——第18轮
+
+三书项目入口：[Soviet-Russian-3Books](competitions/海外/Soviet-Russian-3Books/README.md) · [第18轮严格质检](competitions/海外/Soviet-Russian-3Books/QC_CONTINUATION_18.md) · [进度账本](competitions/海外/Soviet-Russian-3Books/progress.json)。
+
+截至2026-11-22：三书主体已有 **1155条来源记录、1157条数学分析／严格反例／条件性结果记录**，另有独立附录27题与26条解析。下编316个来源ID均已有相应分析或明确“同上题”的交叉引用；**这不代表原著全书收录、全部答案严格终审或XeLaTeX编译已通过**。原三本扫描PDF尚未恢复，仍需来源逐页质检。
