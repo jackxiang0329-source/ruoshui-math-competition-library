@@ -1,0 +1,178 @@
+\chapter{2014 年解答}
+
+第 49 届竞赛在印第安纳大学—普渡大学韦恩堡分校举行，适逢该校建校 50 周年庆典。
+
+2014 年的试卷由主办院校的 Dan Coroian 和 Marc Lipman 教授编写。
+
+\section*{S2014-1}
+表达式 (14.1) 化简为
+\begin{align}
+f(x)=\frac{a^{3/2}x^{1/3}(x^{1/6}-a^{1/6})}{a^{1/4}(a^{3/4}-x^{3/4})}\label{eq:s2014-1}
+\end{align}
+且在 $[0,a)\cup(a,\infty)$ 上连续，$x\to0^{+}$ 的极限为 $0$。
+
+对 $x\to a$ 的极限，可应用 $0/0$ 型的洛必达法则：
+\begin{align*}
+\lim_{x\to a}\frac{\sqrt{a^{3}x}-a\sqrt[3]{a^{2}x}}{a-\sqrt[4]{ax^{3}}}
+&=\lim_{x\to a}\frac{a^{3/2}x^{1/2}-a^{5/3}x^{1/3}}{a-a^{1/4}x^{3/4}}\\
+&\overset{\text{LHR}}{=}\lim_{x\to a}\frac{a^{3/2}\frac12x^{-1/2}-a^{5/3}\frac13x^{-2/3}}{0-a^{1/4}\frac34x^{-1/4}}\\
+&=\frac{\frac12a-\frac13a}{-\frac34}\\
+&=-\frac{2a}{9}.
+\end{align*}
+对 $x\to+\infty$ 的极限，可以再次用洛必达法则，但更容易注意到 $f$ 对大 $x$ 满足 $|f(x)|<Cx^{-1/4}$，所以存在水平渐近线 $f(x)\to0$（当 $x\to\infty$）。由 \eqref{eq:s2014-1}，对所有 $x\in(0,a)\cup(a,\infty)$ 有 $f(x)<0$，所以最大值是 $f(0)=0$。
+
+\textbf{命题者注} 可以尝试求临界点来定位最大值，但这是困难的计算，浪费时间。公式 (14.1) 是 L'Hôpital（和 Johann Bernoulli）早期微积分书中出现的表达式的一种变体 [S]。
+
+\section*{S2014-2}
+对整数 $k\ge1$，
+\[
+f(x^{(2^{k})})=f((x^{(2^{k-1})})^{2})=f(x^{(2^{k-1})}),
+\]
+所以由归纳，对所有的整数 $k\ge0$ 有 $f(x^{(2^{k})})=f(x)$。给定 $\epsilon>0$，存在某个 $\delta\in(0,1)$ 和某个 $N\in(1,\infty)$，使得若 $0<t<\delta$ 或 $t>N$，则 $|f(t)-f(1)|<\epsilon$。若 $0<x<1$，则存在某个整数 $k$ 使得 $k>\log_2(\ln(\delta)/\ln(x))$，这等价于 $0<x^{(2^{k})}<\delta$；若 $x>1$，则存在某个整数 $k$ 使得 $k>\log_2(\ln(N)/\ln(x))$，这等价于 $N<x^{(2^{k})}$。所以在任一情形下，
+\[
+|f(x)-f(1)|=|f(x^{(2^{k})})-f(1)|<\epsilon.
+\]
+由于 $\epsilon$ 是任意的，$f(x)=f(1)$。
+
+\textbf{命题者注} 可以尝试更不正式的极限论证，但有采取不合理的步骤的风险。
+
+\section*{S2014-3A}
+由 $\sin=\dfrac{\text{opp}}{\text{hyp}}$，$\sin x=a/d$、$\sin y=b/d$、$\sin z=c/d$，其中 $a,b,c$ 是盒子的边长，$d$ 是长对角线长度。
+
+\[
+\det(A)=\frac1{d^{3}}\det\begin{pmatrix}
+a&b&c\\
+c&a&b\\
+b&c&a
+\end{pmatrix}.
+\]
+$\det\begin{pmatrix}a&b&c\\c&a&b\\b&c&a\end{pmatrix}$ 的绝对值是一个边长为 $d$ 的平行六面体的体积。由标量三重积公式，这样的体积在平行六面体各角全为直角时最大，所以它是一个体积为 $d^{3}$ 的立方体。所声称的不等式随之而来。
+
+\section*{S2014-3B}
+由 $\sin=\dfrac{\text{opp}}{\text{hyp}}$，$\sin x=a/d$、$\sin y=b/d$、$\sin z=c/d$，其中 $a,b,c$ 是盒子的边长，$d$ 是长对角线长度。由勾股定理，
+\[
+\sin^{2}(x)+\sin^{2}(y)+\sin^{2}(z)=\frac{a^{2}+b^{2}+c^{2}}{d^{2}}=1.
+\]
+这给出矩阵乘积的对角线元素：
+\[
+AA^{T}=\begin{pmatrix}
+1&s&s\\
+s&1&s\\
+s&s&1
+\end{pmatrix},
+\]
+其中其他元素为：
+\[
+s=\sin(z)\sin(y)+\sin(x)\sin(z)+\sin(y)\sin(x)=\frac{bc+ac+ab}{d^{2}}=\frac{bc+ac+ab}{a^{2}+b^{2}+c^{2}}.
+\]
+由算术—几何平均不等式，
+\[
+bc+ac+ab\le\frac12(b^{2}+c^{2})+\frac12(a^{2}+c^{2})+\frac12(a^{2}+b^{2}),
+\]
+所以 $0\le s\le1$。在区间 $0\le s\le1$ 上，
+\[
+f(s)=\det(AA^{T})=\det(A)^{2}=1-3s^{2}+2s^{3}
+\]
+递减（$f'(s)=6s(s-1)\le0$），从最大值 $1$ 到最小值 $0$，所声称的不等式 $|\det(A)|\le1$ 随之而来。
+
+\section*{S2014-3C}
+由 $\sin=\dfrac{\text{opp}}{\text{hyp}}$，$\sin x=a/d$、$\sin y=b/d$、$\sin z=c/d$，其中 $a,b,c$ 是盒子的边长，$d$ 是长对角线长度。展开行列式得到
+\[
+\det(A)=\frac1{d^{3}}\det\begin{pmatrix}
+a&b&c\\
+c&a&b\\
+b&c&a
+\end{pmatrix}=\frac{a^{3}+b^{3}+c^{3}-3abc}{d^{3}}.
+\]
+右边由三元算术—几何平均不等式非负，$\frac13(a^{3}+b^{3}+c^{3})\ge(a^{3}b^{3}c^{3})^{1/3}$。利用 $\sin x=a/d\le1$，以及类似地 $b/d\le1$、$c/d\le1$，右边也有这个上界：
+\begin{align*}
+\frac{a^{3}+b^{3}+c^{3}-3abc}{d^{3}}
+&=\frac ad\frac{a^{2}}{d^{2}}+\frac bd\frac{b^{2}}{d^{2}}+\frac cd\frac{c^{2}}{d^{2}}-\frac{3abc}{d^{3}}\\
+&\le\frac{a^{2}+b^{2}+c^{2}}{d^{2}}-\frac{3abc}{d^{3}}\\
+&=1-\frac{3abc}{d^{3}}\le1.
+\end{align*}
+所以我们得到更强的结论，$0\le\det(A)\le1-3\sin(x)\sin(y)\sin(z)\le1$。
+
+\section*{S2014-4}
+设 $F(x)$ 是函数 $2x-1-\int_{0}^{x}f(t)\,\dd t$，它在 $[0,1]$ 上连续，且满足 $F(0)=-1$ 和
+\[
+F(1)=1-\int_{0}^{1}f(t)\,\dd t\ge1-\int_{0}^{1}1\,\dd t=0.
+\]
+由介值定理，$F(x)=0$ 在 $[0,1]$ 中至少有一个解 $x$。这个解是唯一的，因为 $F$ 在 $[0,1]$ 上递增：对 $0\le a<b\le1$，
+\[
+F(b)-F(a)=2(b-a)-\int_{a}^{b}f(t)\,\dd t\ge2(b-a)-1(b-a)=b-a>0.
+\]
+
+\textbf{命题者注} 若 $f(t)$ 连续，则可以用微积分基本定理证明 $F$ 递增：$F'(x)=2-f(x)\ge1$。然而，问题特别省略了这一假设。
+
+\section*{S2014-5}
+设 $AB=b$、$BC=h$、$AM=y$、$MB=x$，设 $\theta$ 是角 $ABC$ 的一半，设 $\alpha$ 是角 $BMC$。由正弦定理，
+\[
+\frac{\sin\theta}{y}=\frac{\sin(\pi-\alpha)}{AC},\qquad
+\frac{\sin\alpha}{h}=\frac{\sin\theta}{x}
+\Longrightarrow\frac{\sin\alpha}{\sin\theta}=\frac{h}{x}=\frac{AC}{y}=\frac{\sqrt{b^{2}+h^{2}}}{y}.
+\]
+我们有以下多项式方程组：
+\begin{align*}
+x+y&=b\\
+\frac12xh&=s\\
+bh&=s+t\\
+x^{2}(b^{2}+h^{2})&=h^{2}y^{2}.
+\end{align*}
+先消去 $y$，给出
+\[
+x^{2}(b^{2}+h^{2})=h^{2}(b-x)^{2}\Longrightarrow x^{2}b=h^{2}b-2h^{2}x.
+\]
+两边乘以 $h^{3}$，给出
+\begin{align*}
+x^{2}bh^{3}&=h^{4}(hb-2hx)\\
+(2s)^{2}(s+t)&=h^{4}(s+t-2(2s))\\
+h&=\left(\frac{4s^{2}(s+t)}{t-3s}\right)^{1/4}\\
+b&=\frac{s+t}{h}=\frac{(s+t)^{3/4}(t-3s)^{1/4}}{\sqrt{2s}}.
+\end{align*}
+对 $t=4s$，比值 $b/h$ 可以直接计算，或
+\[
+\frac{b}{h}=\frac{bh}{h^{2}}=\frac{s+4s}{\left(\frac{4s^{2}(s+4s)}{4s-3s}\right)^{1/2}}=\frac{5s}{\sqrt{20s^{2}}}=\frac{\sqrt5}{2}.
+\]
+
+\textbf{命题者注} 第一步中比值 $\dfrac{h}{x}=\dfrac{AC}{y}$ 的等式也被称为三角形的"角平分线定理"。
+
+\section*{S2014-6}
+有八类学生，人数如下：
+\begin{align*}
+\#\ \text{RH BL boy}&=2,\\
+\#\ \text{RH BR boy}&=9,\\
+\#\ \text{LH BR girl}&=5,\\
+\#\ \text{LH BR boy}&=13-5=8,\\
+\#\ \text{RH BR girl}&=26-9-13=4,\\
+\#\ \text{LH BL girl}&=x,\\
+\#\ \text{RH BL girl}&=y,\\
+\#\ \text{LH BL boy}&=z.
+\end{align*}
+由男孩和女孩人数相等，$x+y+9=19+z$。由左撇子和右撇子人数相等，$x+z+13=y+15$。由四分之一是左撇子女孩，$4(x+5)=x+y+z+28$。这是三个未知数的三个线性方程组。标准解法给出唯一答案 $x=6$、$y=7$、$z=3$，所以总人数是 $x+y+z+28=44$，其中有 $7$ 个右撇子蓝眼睛女孩。
+
+\textbf{命题者注} 画一个维恩图可能有所帮助。
+
+\section*{S2014-7}
+对第一部分，
+\begin{align*}
+F(e)&=f(e)*f(a\cdot e)*f(a^{2}\cdot e)*\cdots*f(a^{n-1}\cdot e)\\
+&=f(e)*f(a)*f(a^{2})*\cdots*f(a^{n-1}),\\
+F(a)&=f(a)*f(a^{2})*f(a^{2}\cdot a)*\cdots*f(a^{n-2}\cdot a)*f(a^{n-1}\cdot a)\\
+&=f(a)*f(a^{2})*f(a^{3})*\cdots*f(a^{n-1})*f(e)=F(e),
+\end{align*}
+最后一步用到了 $f(e)$ 与其他的 $f(g)$ 可交换这一性质。由 $a\ne e$ 的假设，$F$ 不是一对一的。
+
+对第二部分，有很多例子。（正确答案必须有 $G$、$n$、$a$ 和 $f$ 的显式例子。）一个简单的例子是让 $G$ 是一个二元素群 $\{e,a\}$，所以 $n=2$，定义 $f\colon G\to S_3$ 为 $f(e)=(12)$、$f(a)=(23)$，或 $S_3$ 中任何其他一对不可交换的元素。则 $F(e)=f(e)*f(a)=(12)\circ(23)=(123)$，$F(a)=f(a)*f(e)=(23)\circ(12)=(132)$，所以 $F$ 是一对一的。
+
+\section*{S2014-8}
+设 $x$ 是这个数；立方根提示 $x$ 可能是一个三次多项式的根，所以尝试展开 $x^{3}$。下面的计算有方便的相消，并表明 $x$ 满足 $x^{3}=12+5x$：
+\begin{align*}
+x^{3}&=6+\sqrt{\frac{847}{27}}+3\left((6+\sqrt{\frac{847}{27}})(36-\frac{847}{27})\right)^{1/3}\\
+&\quad+3\left((36-\frac{847}{27})(6-\sqrt{\frac{847}{27}})\right)^{1/3}+6-\sqrt{\frac{847}{27}}\\
+&=12+3\left(36-\frac{847}{27}\right)^{1/3}\left((6+\sqrt{\frac{847}{27}})^{1/3}+(6-\sqrt{\frac{847}{27}})^{1/3}\right)\\
+&=12+3\left(\frac{125}{27}\right)^{1/3}x=12+5x.
+\end{align*}
+$x^{3}-5x-12=(x-3)(x^{2}+3x+4)$ 的唯一实根是 $x=3$；结论是 $x$ 是有理数。
+
+\textbf{编者注} 这个问题类似于 P2009-4 和 ICMC 的 P1969-3 [AFMC]。
