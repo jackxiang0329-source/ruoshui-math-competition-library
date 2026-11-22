@@ -142,8 +142,49 @@ def main():
             errors.append("continuation07 overall new-proof count mismatch")
         legacy = sum(progress.get(f"batch{i:02d}_independent_solution_count", 0)
                      for i in range(1, 5))
-        if legacy + actually_added != progress["total_solution_or_refutation_count"]:
-            errors.append("continuation07 does not reconcile with historic batch proof totals")
+        added8 = 0
+        cont8 = progress.get("continuation_round_08", {})
+        if cont8:
+            for book, key in book_ids.items():
+                folder = ROOT / book
+                newfile = folder / "solutions/continuation08-pending-proofs.tex"
+                if not newfile.is_file():
+                    errors.append(f"missing continuation08 file: {newfile}")
+                    continue
+                new_ids = SOLUTION.findall(check_tex(newfile, errors))
+                if len(new_ids) != len(set(new_ids)):
+                    errors.append(f"duplicate continuation08 IDs: {book}")
+                if len(new_ids) != cont8.get("per_book", {}).get(key):
+                    errors.append(f"continuation08 per-book count mismatch: {book}")
+                source_count = {}
+                for src in (folder / "chapters").glob("*.tex"):
+                    for identifier in QUESTION.findall(source(src)):
+                        source_count[identifier] = source_count.get(identifier, 0) + 1
+                old_ids = set()
+                for prior in (folder / "solutions").glob("*.tex"):
+                    if prior != newfile:
+                        old_ids.update(SOLUTION.findall(source(prior)))
+                for identifier in new_ids:
+                    if source_count.get(identifier, 0) != 1:
+                        errors.append(
+                            f"continuation08 source ID missing/ambiguous: {book}/{identifier}")
+                    if identifier in old_ids:
+                        errors.append(
+                            f"continuation08 duplicate of prior proof: {book}/{identifier}")
+                entry = source(folder / "main.tex")
+                ref = "solutions/continuation08-pending-proofs.tex"
+                if f"\\input{{{ref}}}" not in entry:
+                    errors.append(f"continuation08 not included in main: {book}")
+                if book == BOOKS[2]:
+                    if entry.index(f"\\input{{{ref}}}") > entry.index("\\appendix"):
+                        errors.append("continuation08 Russian core entered after appendix")
+                added8 += len(new_ids)
+            if added8 != cont8.get("new_independent_solutions_or_refutations"):
+                errors.append("continuation08 overall count mismatch")
+            if cont8.get("new_source_question_records") != 0:
+                errors.append("continuation08 cannot claim new unseen scan sources")
+        if legacy + actually_added + added8 != progress["total_solution_or_refutation_count"]:
+            errors.append("historic batches + continuation07/08 totals mismatch")
         if progress.get("total_including_independent_appendix", {}).get(
                 "independent_solutions") != (
                 progress["total_solution_or_refutation_count"] + len(s_ids)):
