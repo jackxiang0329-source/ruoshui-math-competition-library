@@ -1,0 +1,206 @@
+% 下编 PDF 第12--14页：独立数学论证，不假称为原书答案。
+\chapter{第1批增录题目的新编校核解析}
+\section{数列与极限}
+\solproblem{9}{一阶递推与 Stolz--Cesàro 定理}
+由 \(x_1=\tfrac12\) 和
+\(x_{n+1}=x_n(1-x_n)\)，归纳知
+\(0<x_{n+1}<x_n<1\)。故 \(x_n\to L\ge0\)；
+极限方程 \(L=L(1-L)\) 得 \(L=0\)。
+于是
+\[
+\frac1{x_{n+1}}-\frac1{x_n}
+=\frac1{1-x_n}\longrightarrow1.
+\]
+将 \(1/x_n\) 看作分子、\(n\) 为分母，
+用 Stolz--Cesàro 定理得
+\(\frac1{nx_n}\to1\)，从而
+\(\boxed{nx_n\to1}\)。
+
+\solproblem{11}{单调迭代的定点}
+对任意 \(x\in[a,b]\)，有
+\(a\le f(a)\le f(x)\le f(b)\le b\)，
+故所有迭代均在区间内。
+若 \(x_2\ge x_1\)，因为 \(f\) 递增，
+归纳得 \(x_{n+1}\ge x_n\)；
+若 \(x_2\le x_1\)，同理单调递减。
+两种情形均为有界单调数列，
+故极限 \(x^*\in[a,b]\) 存在。
+连续性给出
+\[
+ x^*=\lim x_{n+1}=\lim f(x_n)=f(x^*).
+\]
+
+\solproblem{13}{双根号递推的极限}
+令 \(M=\max\{4,c_0,c_1\}\)，
+以及 \(0<\delta\le\min\{1,c_0,c_1\}\)。
+当 \(\delta\le x,y\le M\) 时，
+\[
+ 2\sqrt\delta\ge\delta,\qquad
+ \sqrt x+\sqrt y\le2\sqrt M\le M.
+\]
+归纳得所有 \(c_n\in[\delta,M]\)。
+记 \(l=\liminf c_n,\ u=\limsup c_n\)，则
+\(0<\delta\le l\le u\le M\)。
+由连续性与非负项 liminf/limsup 不等式，
+\[
+ l\ge2\sqrt l,\qquad u\le2\sqrt u.
+\]
+因 \(l>0\)，前者推出 \(l\ge4\)，后者推出 \(u\le4\)；
+故 \(l=u=4\)，数列收敛且
+\(\boxed{\lim c_n=4}\)。
+
+\solproblem{18}{有界正整数的算术平均}
+设 \(1\le a_n\le M\)。
+由题设几何平均趋于 \(1\)，有
+\[
+ \frac1n\sum_{k=1}^n\ln a_k
+ =\ln\sqrt[n]{a_1\cdots a_n}\longrightarrow0.
+\]
+因为对 \(1\le t\le M\)，
+\(\ln t=\int_1^t u^{-1}\mathrm du\ge(t-1)/M\)，
+所以
+\[
+ 0\le\frac1n\sum_{k=1}^n(a_k-1)
+ \le\frac M n\sum_{k=1}^n\ln a_k\longrightarrow0.
+\]
+即 \(\boxed{\frac1n\sum_{k=1}^n a_k\to1}\)。
+
+\solproblem{21}{两位编码反证}
+由定义对每个 \(n\) 均有
+\[
+ a_n=b_n+c_n
+ \qquad(a_n\in\{0,1,2\}).
+\]
+如果 \(\{b_n\},\{c_n\}\) 都是周期数列，
+取它们周期的最小公倍数 \(T\)，
+则 \(a_{n+T}=b_{n+T}+c_{n+T}=a_n\)；
+这与题设 \(\{a_n\}\) 非周期矛盾。
+所以至少一个编码数列非周期。
+
+\solproblem{22}{对数凸性与端点最大值}
+令 \(s_k=\ln a_k\)。
+题设转化为
+\(2s_k\le s_{k-1}+s_{k+1}\)，
+即一阶差分 \(s_{k+1}-s_k\) 单调不减。
+因此 \(s_k\) 在两端点连线下方：
+\[
+ s_k\le\frac{n-k}{n-1}s_1
+ +\frac{k-1}{n-1}s_n
+ =\frac{k-1}{n-1}\ln2\le\ln2.
+\]
+故 \(a_k\le2\)，且 \(a_n=2\)，
+所以 \(\boxed{\max a_k=2}\)。
+（当 \(n=1\) 时端点条件冲突，按题意应有 \(n\ge2\)。）
+
+\solproblem{24}{相互分离的开区间}
+反设数列有界，取 \(M>0\) 使 \(|x_n|\le M\)。
+考虑开区间
+\[
+ I_n=\left(x_n-\frac1{2n},\,x_n+\frac1{2n}\right).
+\]
+若 \(n<m\)，由 \(|x_n-x_m|>1/n\) 及
+\(1/(2n)+1/(2m)\le1/n\)，这些开区间两两不交。
+但 \(I_n\subset(-M-1,M+1)\)，总长度有统一上界
+\(2M+2\)。
+另一方面两两不交的前 \(N\) 个区间长度之和为
+\(\sum_{n=1}^N1/n\to+\infty\)，矛盾。
+故数列无界。
+
+\solproblem{25}{两个趋于正无穷的数列}
+固定 \(n=1\)。
+由 \(a_m\to+\infty\) 与 \(b_m\to+\infty\)，
+存在同一个充分大的 \(m\)，使
+\(a_m>a_1+1\) 且 \(b_m>b_1+1\)。
+所求两个严格不等式同时成立。
+
+\solproblem{26}{有界序列的二阶差分趋零}
+令 \(d_n=x_{n+1}-x_n\) 与
+\(\eta_n=\sup_{j\ge n}|d_{j+1}-d_j|\to0\)。
+由题设第二差分趋零，此上确界有限并趋零。
+设 \(|x_n|\le M\)。
+对固定正整数 \(k\)，
+\[
+ \left|d_n-\frac{x_{n+k}-x_n}{k}\right|
+ \le\frac1k\sum_{j=0}^{k-1}|d_{n+j}-d_n|
+ \le\frac{k-1}{2}\eta_n.
+\]
+于是
+\[
+ |d_n|\le\frac{2M}{k}+\frac{k-1}{2}\eta_n.
+\]
+固定 \(k\)，令 \(n\to\infty\) 得
+\(\limsup|d_n|\le2M/k\)。
+再令 \(k\to\infty\) 得 \(d_n\to0\)，
+即 \(\boxed{x_n-x_{n+1}\to0}\)。
+
+\section{一元连续函数}
+\solproblem{1}{正弦函数为两个凸函数之差}
+取
+\[
+ f(x)=x^2+\sin x,\qquad g(x)=x^2.
+\]
+有 \(f''(x)=2-\sin x\ge1>0\)、
+\(g''(x)=2>0\)，故二者都是凸函数，
+且 \(f(x)-g(x)=\sin x\)，结论成立。
+
+\solproblem{2}{正弦、余弦的平方恒等式}
+给定连续函数 \(f\)，令
+\[
+ g(x)=f(x)\sin x,\qquad h(x)=f(x)\cos x.
+\]
+两者均连续，且
+\[
+ g(x)\sin x+h(x)\cos x
+ =f(x)(\sin^2x+\cos^2x)=f(x).
+\]
+因此总能构造。
+
+\solproblem{3}{复合函数的连续性}
+因为对所有实数 \(x\)，都有
+\(g(x)=1+\{x\}\in[1,2)\)，
+所以 \(f(g(x))\equiv1\)。
+另一方面 \(\operatorname{sgn}x\in\{-1,0,1\}\)
+总是整数，故
+\(g(f(x))=1+\operatorname{sgn}x-[\operatorname{sgn}x]\equiv1\)。
+两个复合函数均为常数函数，因此处处连续。
+
+\solproblem{4}{量词顺序对应的是局部有界性}
+对给定 \(x,\varepsilon\)，题设要求存在某有限 \(\delta\)
+控制 \(B_\varepsilon(x)\cap(0,1)\) 上的函数值与 \(f(x)\) 之差。
+函数 \(f_1=\operatorname{sgn}(x-\frac12)\)、
+\(f_3=\sin(1/x)\) 均有界，因此满足此要求，
+尽管 \(f_1\) 并非通常意义下的连续函数。
+函数 \(f_2=1/x\) 不满足：任意固定 \(x\in(0,1)\)，
+取 \(\varepsilon>x\)，则 \(B_\varepsilon(x)\cap(0,1)\)
+中包含趋向 \(0^+\) 的点，\(1/y\) 无界，
+不存在有限的 \(\delta\)。
+故恰为 \(\boxed{f_1,f_3}\)。
+
+\solproblem{5}{整数集上的一致连续性}
+在整数集 \(\mathbb N\) 上任意两不相等的点距离至少为 \(1\)。
+给定 \(\varepsilon>0\)，取 \(\delta=\tfrac12\)；
+若 \(|m-n|<\delta\)，则 \(m=n\)，
+自然有 \(|\sin m-\sin n|=0<\varepsilon\)。
+因此 \(f(n)=\sin n\) 在该定义域上一致连续。
+
+\solproblem{6}{区间等分的平方估计}
+对任意实数 \(u<v\)，在给定条件中令
+\(x=(u+v)/2,\ h=(v-u)/2>0\)，得
+\[
+ |f(v)-f(u)|<\frac{(v-u)^2}{4}.
+\]
+把 \([a,b]\) 等分成 \(N\) 个长度为
+\((b-a)/N\) 的子区间，三角不等式给出
+\[
+ |f(b)-f(a)|
+ \le \sum_{j=1}^N|f(t_j)-f(t_{j-1})|
+ < \frac{(b-a)^2}{4N}.
+\]
+令 \(N\to\infty\) 知 \(f(b)=f(a)\)；
+任意 \(a<b\) 成立，故 \(f\) 恒定。
+
+\solproblem{8}{令两个变量相同}
+取 \(a=d\)，原不等式成为
+\(0\ge\pi|f(b)-f(c)|\)。
+由于 \(b,c\) 任意，\(f(b)=f(c)\) 对所有
+实数 \(b,c\) 成立，因此 \(f\) 恒为常数。

@@ -1,0 +1,336 @@
+% 批次01第2轮：上编 PDF 19--21页。
+% 全部解析为独立推导；原书后部答案尚待逐页比对。
+\chapter{第1批增录题目的新编校核解析}
+\section{数列与极限}
+\solproblem{51}{黎曼和}
+分母可改写为 \(n(1+\frac1{kn})\)，其中
+\(0\le\frac1{kn}\le1/n\)。因而
+\[
+\sum_{k=1}^n\frac{2^{k/n}}{n+1/k}
+=\frac1n\sum_{k=1}^n2^{k/n}+o(1).
+\]
+右侧为黎曼和，故
+\[
+\boxed{\lim_{n\to\infty}
+\sum_{k=1}^n\frac{2^{k/n}}{n+1/k}
+=\int_0^1 2^t\,\mathrm dt=\frac1{\ln2}}.
+\]
+
+\solproblem{53}{仿射递推的全部收敛情形}
+若 \(b\ne1\)，令 \(L=1/(1-b)\)。由递推式得
+\[
+ x_n-L=b^n(a-L).
+\]
+当 \(|b|<1\) 时，任意 \(a\) 均收敛于 \(L\)；
+当 \(|b|>1\) 时，当且仅当 \(a=L\) 才收敛；
+当 \(b=-1\) 时，仅当 \(a=L=\tfrac12\) 才收敛。
+当 \(b=1\) 时，\(x_n=a+n\)，发散。
+因此收敛的充要条件是
+\[
+ \boxed{|b|<1\quad\text{或}\quad
+ (b\ne1,\ a=\tfrac1{1-b})},
+\]
+极限均为 \(1/(1-b)\)。
+
+\solproblem{55}{两个子列极限}
+令 \(u_k=x_{2k-1}\)，则
+\[
+u_{k+1}=\frac{1+x_{2k}}2=\frac12+\frac14u_k.
+\]
+因此 \(u_k\to2/3\)，而
+\(x_{2k}=\frac12u_k\to1/3\)。
+这两个极限不同；任意子列若趋于某值，
+其奇偶子列中必有一个无穷子列，故只能趋于这两个值之一。
+因此\textbf{恰好有两个极限点}：
+\(\boxed{\frac13,\frac23}\)。
+
+\solproblem{61}{有界单调迭代}
+若 \(a=0\)，递推式化为 \(x_{n+1}=x_n/3\)，极限为 \(0\)。
+设 \(a>0\)，记 \(s=\sqrt a>0\) 及
+\(F(x)=x(x^2+3a)/(3x^2+a)\)。
+直接因式分解得
+\[
+ F(x)-x=\frac{2x(a-x^2)}{3x^2+a},
+ \qquad F(x)-s=\frac{(x-s)^3}{3x^2+a}.
+\]
+故 \(0<x<s\) 时 \(x<F(x)<s\)；
+\(x>s\) 时 \(s<F(x)<x\)。
+因此任意 \(x_0>0\) 的迭代均单调有界，
+且极限为唯一正不动点 \(\boxed{\sqrt a}\)。
+
+\solproblem{63}{无穷乘积化为指数级数}
+递推式给出 \(a_{k+1}=(k+1)(a_k+1)\)，所以
+\[
+\prod_{k=1}^n\left(1+\frac1{a_k}\right)
+=\prod_{k=1}^n\frac{a_{k+1}}{(k+1)a_k}
+=\frac{a_{n+1}}{(n+1)!}.
+\]
+令 \(b_k=a_k/k!\)，则 \(b_1=1\) 且
+\(b_{k+1}=b_k+1/k!\)，故
+\(b_{n+1}=\sum_{j=0}^n1/j!\to e\)。
+所求极限为 \(\boxed e\)。
+
+\solproblem{65}{反正切迭代}
+当 \(x>0\) 时有 \(0<\arctan x<x\)。
+从 \(x_0=25\) 出发，数列正且严格递减，
+因而收敛到 \(L\ge0\)。
+由连续性 \(L=\arctan L\)；严格不等式说明
+任何 \(L>0\) 都不可能，故 \(\boxed{L=0}\)。
+
+\solproblem{69}{指数的阶乘展开}
+对正整数 \(n\)，
+\[
+e\,n!=\sum_{k=0}^{n}\frac{n!}{k!}
++\sum_{k=n+1}^{\infty}\frac{n!}{k!}
+=:N_n+r_n,
+\]
+其中 \(N_n\) 是整数，且
+\[
+0<r_n
+\le\sum_{j=1}^{\infty}\frac{1}{(n+1)^j}
+=\frac1n\longrightarrow0.
+\]
+于是 \(\sin(2\pi e\,n!)=\sin(2\pi r_n)\to\boxed0\)。
+
+\solproblem{73}{收敛序列的卷积平均}
+令 \(u_i=x_i-a,\ v_i=y_i-b\)。
+两数列有界且均趋于零，分解
+\[
+z_n-ab
+=a\frac1n\sum_{i=1}^n v_{n+1-i}
++b\frac1n\sum_{i=1}^n u_i
++\frac1n\sum_{i=1}^n u_i v_{n+1-i}.
+\]
+前两项由 Cesàro 平均定理趋零。
+对最后一项，取 \(N\) 使 \(i\ge N\) 时 \(|u_i|<\varepsilon\)。
+总和中 \(i<N\) 至多 \(N-1\) 项，贡献为 \(O(1/n)\)，
+其余项绝对值平均不超过
+\(\varepsilon\sup_j|v_j|\)。
+令 \(\varepsilon\to0\) 即得 \(\boxed{z_n\to ab}\)。
+
+\solproblem{75}{三角形顶点平均迭代}
+令 \(s=(a_1^{(1)}+a_2^{(1)}+a_3^{(1)})/3\)。
+每一步三个数的总和不变。
+因此
+\[
+a_i^{(n+1)}-s
+=\frac{(3s-a_i^{(n)})}{2}-s
+=-\frac12(a_i^{(n)}-s).
+\]
+递推得
+\(a_i^{(n)}-s=(-\tfrac12)^{n-1}(a_i^{(1)}-s)\to0\)。
+故三个数均趋于 \(\boxed s\)。
+
+\solproblem{81}{阶乘拆项}
+恒等式
+\[
+k^3+6k^2+11k+5=(k+1)(k+2)(k+3)-1
+\]
+推出
+\[
+\frac{k^3+6k^2+11k+5}{(k+3)!}
+=\frac1{k!}-\frac1{(k+3)!}.
+\]
+故所求极限
+\[
+(e-1)-\left(e-1-1-\frac12-\frac16\right)
+=\boxed{\frac53}.
+\]
+
+\solproblem{83}{二次共轭数与小数部分}
+令 \(\alpha=2+\sqrt3,\ \beta=2-\sqrt3\)，
+则 \(\alpha\beta=1\)，\(0<\beta<1\)，
+而
+\[
+s_n=\alpha^n+\beta^n\in\mathbb Z
+\]
+（因 \(s_0=2,s_1=4,s_{n+2}=4s_{n+1}-s_n\)）。
+由 \(0<\beta^n<1\) 得
+\(\{\alpha^n\}=1-\beta^n\to\boxed1\)。
+
+\solproblem{85}{次可加数列与 Fekete 引理}
+固定正整数 \(k\)，写 \(n=qk+r\)（\(0\le r<k\)）。
+由次可加性得
+\[
+x_n\le qx_k+x_r\quad (r>0),\qquad
+x_{qk}\le qx_k.
+\]
+因此 \(\limsup_n x_n/n\le x_k/k\)。
+对 \(k\) 取下确界得
+\(\limsup_n x_n/n\le\inf_{k\ge1}x_k/k\)；
+另一方面每项 \(x_n/n\) 不小于该下确界。
+故极限存在，且
+\[
+\boxed{\lim_{n\to\infty}\frac{x_n}{n}
+=\inf_{k\ge1}\frac{x_k}{k}}.
+\]
+
+\section{连续性与微分}
+\solproblem{89}{可数离散点的精确间断集}
+把题设要求的各个不同点枚举为
+\(c_1,c_2,\ldots\)，定义
+\[
+ f(x)=\sum_{j=1}^\infty 2^{-j}\mathbf1_{\{c_j\}}(x).
+\]
+该级数一致收敛。
+每个单项在 \(\mathbb R\setminus\{c_j\}\) 连续，
+故其和在所有非 \(c_j\) 的点连续。
+在 \(x=c_j\) 处，\(f(c_j)=2^{-j}\)，
+但可取不属于所列可数集合的实数趋于 \(c_j\)，
+对应函数值全为零，故 \(c_j\) 处不连续。
+这就满足题意。
+
+\solproblem{91}{零点附近与无穷远的区别}
+若 \(f\) 在 \((0,\infty)\) 一致连续，
+对任意 \(\varepsilon>0\)，存在 \(\delta>0\)：
+当 \(0<x,y<\delta\) 时，\(|f(x)-f(y)|<\varepsilon\)。
+因此 \(f(x)\) 在 \(x\to0^+\) 时满足 Cauchy 准则，
+必有有限极限。
+但取 \(f(x)=\sin x\)，它在半轴上一致连续，
+在 \(x\to+\infty\) 时却没有极限。
+所以 \(\boxed{\text{第一极限必存在，第二未必存在}}\)。
+
+\solproblem{93}{处处局部无界的有限值函数}
+枚举 \([0,1]\) 内有理数 \(q_1,q_2,\ldots\)，定义
+\[
+f(x)=\begin{cases}n,&x=q_n,\\0,&x\text{ 为无理数}.\end{cases}
+\]
+每一点的函数值有限。
+每个非空相对开区间含无穷多个有理数，
+故其中 \(q_n\) 的编号无上界；
+于是 \(f\) 在任何一点的每个邻域内都无界。
+
+\solproblem{95}{分别连续加单调推出联合连续}
+固定 \((x_0,y_0)\)。
+以关于 \(y\) 非减为例；非增情形同理。
+由 \(f(x_0,\cdot)\) 连续性，取 \(\delta>0\)
+使 \(f(x_0,y_0\pm\delta)\) 与 \(f(x_0,y_0)\)
+均相差小于 \(\varepsilon/3\)。
+由 \(f(\cdot,y_0\pm\delta)\) 的连续性，
+对 \(x\) 充分接近 \(x_0\)，两端点函数值的
+变化均小于 \(\varepsilon/3\)。
+于是对 \(|y-y_0|<\delta\)，单调性给出
+\[
+ f(x,y_0-\delta)\le f(x,y)\le f(x,y_0+\delta),
+\]
+从而 \(|f(x,y)-f(x_0,y_0)|<\varepsilon\)。
+故联合连续。
+
+\solproblem{97}{对径点的介值定理}
+设圆上连续函数 \(f\)，令
+\(g(t)=f(e^{it})-f(e^{i(t+\pi)})\)。
+则 \(g\) 连续且 \(g(t+\pi)=-g(t)\)。
+若 \(g(0)=0\)，结论已成立；
+否则 \(g(0)\) 与 \(g(\pi)\) 异号。
+介值定理给出某 \(t_0\in[0,\pi]\)，\(g(t_0)=0\)，
+即该对径点函数值相同。
+
+\solproblem{103}{立方根渐近展开}
+对 \(x\to+\infty\)，
+\[
+\sqrt[3]{1-x^3}
+=-x\left(1-\frac1{x^3}\right)^{1/3}
+=-x+\frac1{3x^2}+O(x^{-5}).
+\]
+故要使
+\(\sqrt[3]{1-x^3}-\lambda x-\mu\to0\)，
+必须且只需
+\(\boxed{\lambda=-1,\ \mu=0}\)。
+
+\solproblem{105}{复合三角函数的三阶项}
+在 \(x\to0\) 时，
+\[
+ \tan x=x+\frac{x^3}{3}+O(x^5),\quad
+ \sin x=x-\frac{x^3}{6}+O(x^5).
+\]
+因此
+\[
+ \tan(\tan x)=x+\frac{2x^3}{3}+O(x^5),\qquad
+ \sin(\sin x)=x-\frac{x^3}{3}+O(x^5).
+\]
+分子为 \(x^3+O(x^5)\)，
+分母为 \(\frac12x^3+O(x^5)\)。
+极限为 \(\boxed2\)。
+
+\solproblem{107}{等度连续与有限网格}
+设 \(f\) 在 \([0,\infty)\) 上一致连续。
+取任意 \(\varepsilon>0\)，选择 \(\delta>0\)，使
+\(|s-t|<\delta\) 蕴含
+\(|f(s)-f(t)|<\varepsilon/2\)。
+在 \([0,1]\) 中取有限 \(\delta\)-网格
+\(t_1,\ldots,t_m\)。
+对每个 \(j\)，题设有 \(f(n+t_j)\to0\)，
+故存在 \(N\) 使 \(n\ge N\) 时
+\(|f(n+t_j)|<\varepsilon/2\)（所有 \(j\) 同时成立）。
+任意 \(x\ge N\) 写为 \(x=n+t\)，其中
+\(n\in\mathbb Z,n\ge N\)、\(0\le t<1\)。
+取 \(|t-t_j|<\delta\)，得
+\(|f(x)|\le|f(x)-f(n+t_j)|+|f(n+t_j)|<\varepsilon\)。
+故 \(\boxed{\lim_{x\to\infty}f(x)=0}\)。
+
+\solproblem{115}{速度随时间指数衰减}
+阻力正比于速度，发动机停止后满足
+\(\dot v=-kv\)，其中 \(k>0\)。
+故 \(v(t)=200e^{-kt}\)。
+由 \(v(\tfrac12)=100\)，可得
+\(e^{-k/2}=\tfrac12\)，
+于是
+\[
+\boxed{v(2)=200(e^{-k/2})^4=\frac{200}{16}
+=12.5\,\mathrm{m/min}}.
+\]
+
+\solproblem{117}{奇数倍角余弦求和}
+直接求导：
+\[
+ f'(\theta)=\sum_{j=0}^3\cos((2j+1)\theta)
+ =\frac{\sin(8\theta)}{2\sin\theta}.
+\]
+取 \(\theta=\pi/9\)，用
+\(\sin(8\pi/9)=\sin(\pi/9)\) 得
+\(\boxed{f'(\pi/9)=\frac12}\)。
+
+\solproblem{119}{Leibniz 公式}
+在 \(x=0\) 处，乘积的十阶导数仅有
+\(x^2\) 被微分两次这一项不为零：
+\[
+\left.\frac{\mathrm d^{10}}{\mathrm dx^{10}}
+(x^2\cos2x)\right|_{x=0}
+=\binom{10}{2}\cdot2!\cdot
+\left.\frac{\mathrm d^8}{\mathrm dx^8}\cos2x\right|_{x=0}.
+\]
+第八阶导数在零点为 \(2^8\)，
+所以答案为 \(\boxed{23040}\)。
+
+\solproblem{121}{指数型幂的二阶展开}
+取对数：
+\[
+\log f(x)=\frac{\ln(1+x)}x
+=1-\frac x2+\frac{x^2}{3}+O(x^3).
+\]
+因此
+\[
+ f(x)
+=e\exp\left(-\frac x2+\frac{x^2}3+O(x^3)\right)
+=e\left(1-\frac x2+\frac{11x^2}{24}+O(x^3)\right).
+\]
+故 \(\boxed{A=-e/2,\ B=11e/24}\)。
+
+\solproblem{123}{奇函数导数的奇偶性}
+若 \(f\) 为可微奇函数，则 \(f(-x)=-f(x)\)。
+对两侧关于 \(x\) 求导，得
+\(-f'(-x)=-f'(x)\)，故 \(f'(-x)=f'(x)\)，
+即导数是偶函数。
+逆命题错误：\(f(x)=x+1\) 的导数恒为 \(1\)，
+是偶函数，而 \(f\) 并非奇函数。
+
+\solproblem{125}{偶函数原点处严格极值}
+偶函数在 \(x=0\) 可微，故 \(f'(0)=0\)。
+二阶 Taylor 公式给出
+\[
+ f(x)-f(0)=\frac12 f''(0)x^2+o(x^2).
+\]
+由于 \(f''(0)\ne0\)，右侧在足够小的非零 \(x\)
+处符号恒定。
+所以 \(x=0\) 是严格局部极值点；
+若 \(f''(0)>0\) 则为极小，否则为极大。
