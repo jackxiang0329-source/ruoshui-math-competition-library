@@ -1,0 +1,311 @@
+% ===================== 2017 年 =====================
+% 保加利亚布拉戈耶夫格拉德（Blagoevgrad, Bulgaria）
+
+\section{第一天}
+
+\subsection*{Problem 1}
+确定所有复数 $\lambda$，使存在正整数 $n$ 和满足 $A^{2}=A^{T}$ 的实 $n\times n$ 矩阵 $A$，且 $\lambda$ 是 $A$ 的一个特征值。
+
+\textbf{解答.} 取平方，
+\[
+A^{4}=(A^{2})^{2}=(A^{T})^{2}=(A^{2})^{T}=(A^{T})^{T}=A,
+\]
+所以
+\[
+A^{4}-A=0;
+\]
+由此得 $A$ 的所有特征值都是多项式 $X^{4}-X$ 的根。
+
+$X^{4}-X=X(X^{3}-1)$ 的根是 $0$、$1$ 和 $\frac{-1\pm\sqrt{3}i}{2}$。为验证这些值可行，考虑矩阵
+\[
+A_{0}=\begin{pmatrix}0\end{pmatrix},\qquad
+A_{1}=\begin{pmatrix}1\end{pmatrix},\qquad
+A_{2}=\begin{pmatrix}-\frac{1}{2}&\frac{\sqrt{3}}{2}\\-\frac{\sqrt{3}}{2}&-\frac{1}{2}\end{pmatrix},\qquad
+A_{4}=\begin{pmatrix}0&0&0&0\\0&1&0&0\\0&0&-\frac{1}{2}&\frac{\sqrt{3}}{2}\\0&0&-\frac{\sqrt{3}}{2}&-\frac{1}{2}\end{pmatrix}.
+\]
+数 $0$ 和 $1$ 分别是 $1\times 1$ 矩阵 $A_{0}$ 和 $A_{1}$ 的特征值。数 $\frac{-1\pm\sqrt{3}i}{2}$ 是 $A_{2}$ 的特征值；容易检验
+\[
+A_{2}^{2}=\begin{pmatrix}-\frac{1}{2}&-\frac{\sqrt{3}}{2}\\\frac{\sqrt{3}}{2}&-\frac{1}{2}\end{pmatrix}=A_{2}^{T}.
+\]
+矩阵 $A_{4}$ 在单个矩阵中实现了全部四个可能的特征值。
+
+\emph{注记.} 矩阵 $A_{2}$ 表示旋转 $2\pi/3$。
+
+\vspace{6pt}
+\subsection*{Problem 2}
+设 $f:\R\to(0,\infty)$ 是可导函数，且假设存在常数 $L>0$ 使对所有 $x,y$ 有 $|f'(x)-f'(y)|\le L|x-y|$。证明对所有 $x$ 有 $\bigl(f'(x)\bigr)^{2}<2Lf(x)$。
+
+\textbf{解答.} 注意 $f'$ 满足 Lipschitz 性质，所以 $f'$ 连续，因此局部可积。
+
+考虑任意 $x\in\R$，设 $d=f'(x)$。我们需要证明 $f(x)>\frac{d^{2}}{2L}$。
+
+若 $d=0$ 则命题平凡。若 $d>0$，条件给出对 $0\le t<\frac{d}{L}$ 有 $f'(x-t)\ge d-Lt$，这个估计在该区间内为正。在该区间上积分，
+\[
+f(x)>f(x)-f\Bigl(x-\frac{d}{L}\Bigr)=\int_{0}^{d/L}f'(x-t)\,dt\ge\int_{0}^{d/L}(d-Lt)\,dt=\frac{d^{2}}{2L}.
+\]
+若 $d<0$，应用 $f'(x+t)\le d+Lt=-|d|+Lt$，重复同样的论证：
+\[
+f(x)>f(x)-f\Bigl(x+\frac{|d|}{L}\Bigr)=\int_{0}^{|d|/L}\bigl(-f'(x+t)\bigr)dt\ge\int_{0}^{|d|/L}\bigl(|d|-Lt\bigr)dt=\frac{d^{2}}{2L}.
+\]
+
+\vspace{6pt}
+\subsection*{Problem 3}
+对任意正整数 $m$，记 $P(m)$ 为 $m$ 的正因子之积（例如 $P(6)=36$）。对每个正整数 $n$ 定义序列
+\[
+a_{1}(n)=n,\qquad a_{k+1}(n)=P(a_{k}(n))\qquad(k=1,2,\dots,2016).
+\]
+判断是否对每个集合 $S\subseteq\{1,2,\dots,2017\}$，都存在正整数 $n$ 使下列条件满足：对满足 $1\le k\le 2017$ 的每个 $k$，$a_{k}(n)$ 是完全平方当且仅当 $k\in S$。
+
+\textbf{解答.} 我们证明答案是肯定的；对每个 $S\subset\{1,2,\dots,2017\}$ 都存在合适的 $n$。特别地，$n$ 可以取 $2$ 的幂：$n=2^{w_{1}}$，其中 $w_{1}$ 是某个非负整数。记 $a_{k}(n)=2^{w_{k}}$；则
+\[
+2^{w_{k+1}}=a_{k+1}(n)=P(a_{k}(n))=P(2^{w_{k}})=1\cdot 2\cdot 4\cdots 2^{w_{k}}=2^{\frac{w_{k}(w_{k}+1)}{2}},
+\]
+所以
+\[
+w_{k+1}=\frac{w_{k}(w_{k}+1)}{2}.
+\]
+如果我们能证明对每个 $S$ 的选择都存在初始值 $w_{1}$ 使 $w_{k}$ 为偶数当且仅当 $k\in S$，证明就完成了。
+
+\textbf{引理.} 假设序列 $(b_{1},b_{2},\dots)$ 和 $(c_{1},c_{2},\dots)$ 对 $k\ge 1$ 满足 $b_{k+1}=\frac{b_{k}(b_{k}+1)}{2}$、$c_{k+1}=\frac{c_{k}(c_{k}+1)}{2}$，且 $c_{1}=b_{1}+2m$。则对每个 $k=1,\dots,m$，有 $c_{k}\equiv b_{k}+2^{m-k+1}\pmod{2^{m-k+2}}$。
+
+作为直接推论，对 $1\le k\le m$ 有 $b_{k}\equiv c_{k}\pmod 2$，且 $b_{m+1}\equiv c_{m+1}+1\pmod 2$。
+
+\textbf{证明.} 我们对 $k$ 归纳。$k=1$ 时 $c_{1}=b_{1}+2^{m}$，命题成立。假设命题对某个 $k<m$ 成立，则对 $k+1$ 有
+\[
+c_{k+1}=\frac{c_{k}(c_{k}+1)}{2}\equiv\frac{\bigl(b_{k}+2^{m-k+1}\bigr)\bigl(b_{k}+2^{m-k+1}+1\bigr)}{2}
+=\frac{b_{k}^{2}+2^{m-k+2}b_{k}+2^{2m-2k+2}+b_{k}+2^{m-k+1}}{2}
+=\frac{b_{k}(b_{k}+1)}{2}+2^{m-k}+2^{m-k+1}b_{k}+2^{2m-2k+1}\equiv\frac{b_{k}(b_{k}+1)}{2}+2^{m-k}\pmod{2^{m-k+1}},
+\]
+因此 $c_{k+1}\equiv b_{k+1}+2^{m-(k+1)+1}\pmod{2^{m-(k+1)+2}}$。
+
+\vspace{4pt}
+回到问题的解答。对每个 $1\le m\le 2017$，我们归纳地构造序列 $(v_{1},v_{2},\dots)$，使 $v_{k+1}=\frac{v_{k}(v_{k}+1)}{2}$，且对每个 $1\le k\le m$，$v_{k}$ 为偶数当且仅当 $k\in S$。
+
+对 $m=1$，若 $1\in S$ 可选 $v_{1}=0$，若 $1\notin S$ 可选 $v_{1}=1$。若已对正整数 $m$ 有这样一个序列 $(v_{1},v_{2},\dots)$，我们既可以选择同一序列，也可以选择 $v'_{1}=v_{1}+2^{m}$ 并对同一个递推 $v'_{k+1}=\frac{v'_{k}(v'_{k}+1)}{2}$ 应用。由引理，对 $k\le m$ 有 $v_{k}\equiv v'_{k}\pmod 2$，但 $v_{m+1}$ 和 $v'_{m+1}$ 的奇偶性相反；因此，序列 $(v_{k})$ 或序列 $(v'_{k})$ 满足对 $m+1$ 的条件。
+
+对 $m=1,2,\dots,2017$ 重复这一过程，得到合适的序列 $(w_{k})$。
+
+\vspace{6pt}
+\subsection*{Problem 4}
+某城市有 $n$ 个人，每人恰好有 $1000$ 个朋友（友谊总是对称的）。证明可以选择一个由人组成的集合 $S$，使 $S$ 中至少有 $n/2017$ 个人在 $S$ 中恰好有两个朋友。
+
+\textbf{解答.} 设 $d=1000$，$0<p<1$。随机选择集合 $S$，使每个人都独立于其他人以概率 $p$ 被选中。
+
+某特定的人被选入 $S$ 且恰好认识 $S$ 中两个成员的概率是
+\[
+q=\binom{d}{2}p^{3}(1-p)^{d-2}.
+\]
+取 $p=\frac{3}{d+1}$（这是使 $q$ 最大的 $p$ 值）；则
+\[
+q=\binom{d}{2}\Bigl(\frac{3}{d+1}\Bigr)^{3}\Bigl(\frac{d-2}{d+1}\Bigr)^{d-2}
+=\frac{27d(d-1)}{2(d+1)^{3}}\Bigl(1+\frac{3}{d-2}\Bigr)^{-(d-2)}>\frac{27d(d-1)}{2(d+1)^{3}}\cdot e^{-3}>\frac{1}{2017}.
+\]
+故 $E\bigl[|S|\bigr]=nq>\frac{n}{2017}$，所以存在一个选择使 $|S|>\frac{n}{2017}$。
+
+\vspace{6pt}
+\subsection*{Problem 5}
+设 $k$ 和 $n$ 是满足 $n\ge k^{2}-3k+4$ 的正整数，并设
+\[
+f(z)=z^{n-1}+c_{n-2}z^{n-2}+\cdots+c_{0}
+\]
+是系数为复数的多项式，满足
+\[
+c_{0}c_{n-2}=c_{1}c_{n-3}=\cdots=c_{n-2}c_{0}=0.
+\]
+证明 $f(z)$ 和 $z^{n}-1$ 至多有 $n-k$ 个公共根。
+
+\textbf{解答.} 设 $M=\{z:z^{n}=1\}$，$A=\{z\in M:f(z)\ne 0\}$，$A^{-1}=\{z^{-1}:z\in A\}$。我们要证明 $|A|\ge k$。
+
+\textbf{断言.} $A\cdot A^{-1}=M$。即对任意 $\eta\in M$，存在 $a,b\in A$ 使 $ab^{-1}=\eta$。
+
+\textbf{证明.} 众所周知，对每个整数 $m$，
+\[
+\sum_{z\in M}z^{m}=\begin{cases}n&\text{若 }n\mid m\\0&\text{否则}.\end{cases}
+\]
+定义 $c_{n-1}=1$ 并考虑
+\[
+\sum_{z\in M}z^{2}f(z)f(\eta z)=\sum_{z\in M}z^{2}\sum_{j=0}^{n-1}c_{j}z^{j}\sum_{\ell=0}^{n-1}c_{\ell}(\eta z)^{\ell}
+=\sum_{j=0}^{n-1}\sum_{\ell=0}^{n-1}c_{j}c_{\ell}\eta^{\ell}\sum_{z\in M}z^{j+\ell+2}
+=\sum_{j=0}^{n-1}\sum_{\ell=0}^{n-1}c_{j}c_{\ell}\eta^{\ell}\cdot\begin{cases}n&\text{若 }n\mid j+\ell+2\\0&\text{否则}\end{cases}
+=c_{n-1}^{2}n+\sum_{j=0}^{n-2}c_{j}c_{n-2-j}\eta^{n-2-j}n=n\ne 0.
+\]
+因此存在某个 $b\in M$ 使 $f(b)\ne 0$ 且 $f(\eta b)\ne 0$，即 $b\in A$，且 $a=\eta b\in A$，满足 $ab^{-1}=\eta$。
+
+\vspace{4pt}
+对 $M$ 的元素双计数，由断言可推出
+\[
+|A|\bigl(|A|-1\bigr)\ge\bigl|M\setminus\{1\}\bigr|=n-1\ge k^{2}-3k+3>(k-1)(k-2),
+\]
+这说明 $|A|>k-1$。
+
+\vspace{6pt}
+
+\section{第二天}
+\subsection*{Problem 6}
+设 $f:[0,+\infty)\to\R$ 是连续函数，且 $\lim_{x\to+\infty}f(x)=L$ 存在（$L$ 可以有限或无穷）。证明 $\lim_{n\to\infty}\int_{0}^{1}f(nx)\,dx=L$。
+
+\textbf{解答 1.} 情形 1：$L$ 有限。取任意 $\varepsilon>0$。我们构造一个数 $K\ge 0$ 使 $\bigl|\int_{0}^{1}f(nx)\,dx-L\bigr|<\varepsilon$。
+
+由于 $\lim_{x\to+\infty}f(x)=L$，存在 $K_{1}\ge 0$ 使对每个 $x\ge K_{1}$ 有 $|f(x)-L|<\frac{\varepsilon}{2}$。于是对 $n\ge K_{1}$ 有
+\[
+\Bigl|\int_{0}^{1}f(nx)\,dx-L\Bigr|=\Bigl|\frac{1}{n}\int_{0}^{n}f(x)\,dx-L\Bigr|=\frac{1}{n}\Bigl|\int_{0}^{n}(f-L)\Bigr|\le\frac{1}{n}\int_{0}^{n}|f-L|=\frac{1}{n}\Bigl(\int_{0}^{K_{1}}|f-L|+\int_{K_{1}}^{n}|f-L|\Bigr)<\frac{1}{n}\Bigl(\int_{0}^{K_{1}}|f-L|+\int_{K_{1}}^{n}\frac{\varepsilon}{2}\Bigr)=\frac{1}{n}\int_{0}^{K_{1}}|f-L|+\frac{n-K_{1}}{n}\cdot\frac{\varepsilon}{2}<\frac{1}{n}\int_{0}^{K_{1}}|f-L|+\frac{\varepsilon}{2}.
+\]
+若 $n\ge K_{2}=\frac{2}{\varepsilon}\int_{0}^{K_{1}}|f-L|$，则第一项至多为 $\frac{\varepsilon}{2}$。于是对 $x\ge K:=\max(K_{1},K_{2})$ 有
+\[
+\Bigl|\int_{0}^{1}f(nx)\,dx-L\Bigr|<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon.
+\]
+情形 2：$L=+\infty$。取任意实数 $M$；我们需要一个 $K\ge 0$ 使对每个 $x\ge K$ 有 $\int_{0}^{1}f(nx)\,dx>M$。
+
+由于 $\lim_{x\to+\infty}f(x)=\infty$，存在 $K_{1}\ge 0$ 使对每个 $x\ge K_{1}$ 有 $f(x)>M+1$。于是对 $n\ge 2K_{1}$ 有
+\[
+\int_{0}^{1}f(nx)\,dx=\frac{1}{n}\int_{0}^{n}f(x)\,dx=\frac{1}{n}\int_{0}^{n}f=\frac{1}{n}\Bigl(\int_{0}^{K_{1}}f+\int_{K_{1}}^{n}f\Bigr)=\frac{1}{n}\Bigl(\int_{0}^{K_{1}}f+\int_{K_{1}}^{n}(M+1)\Bigr)=\frac{1}{n}\Bigl(\int_{0}^{K_{1}}f-K_{1}(M+1)\Bigr)+M+1.
+\]
+若 $n\ge K_{2}:=\bigl|\int_{0}^{K_{1}}f-K_{1}(M+1)\bigr|$，则第一项至少为 $-1$。对 $x\ge K:=\max(K_{1},K_{2})$ 有 $\int_{0}^{1}f(nx)\,dx>M$。
+
+情形 3：$L=-\infty$。可对函数 $-f$ 重复情形 2 的步骤。
+
+\vspace{4pt}
+\textbf{解答 2.} 设 $F(x)=\int_{0}^{x}f$。对 $t>0$ 有 $\int_{0}^{1}f(tx)\,dx=\frac{F(t)}{t}$。由于分母 $\lim_{t\to\infty}t=\infty$，且 $\lim_{t\to\infty}F'(t)=\lim_{t\to\infty}f(t)=L$，l'Hospital 法则证明
+\[
+\lim_{t\to\infty}\frac{F(t)}{t}=\lim_{t\to\infty}\frac{F'(t)}{1}=\lim_{t\to\infty}\frac{f(t)}{1}=L.
+\]
+于是推得 $\lim\frac{F(n)}{n}=L$。
+
+\vspace{6pt}
+\subsection*{Problem 7}
+设 $p(x)$ 是系数为实数的不变常数多项式。对每个正整数 $n$，设
+\[
+q_{n}(x)=(x+1)^{n}p(x)+x^{n}p(x+1).
+\]
+证明只有有限多个 $n$ 使 $q_{n}(x)$ 的所有根都是实数。
+
+\textbf{解答.} \textbf{引理.} 若 $f(x)=a_{m}x^{m}+\cdots+a_{1}x+a_{0}$ 是满足 $a_{m}\ne 0$ 的多项式，且 $f$ 的所有根都是实数，则 $a_{m-1}^{2}-2a_{m}a_{m-2}\ge 0$。
+
+\textbf{证明.} 设 $f$ 的根为 $w_{1},\dots,w_{n}$。由 Vieta 公式，
+\[
+\sum_{i=1}^{m}w_{i}=-\frac{a_{m-1}}{a_{m}},\qquad\sum_{i<j}w_{i}w_{j}=\frac{a_{m-2}}{a_{m}},
+\]
+\[
+0\le\sum_{i=1}^{m}w_{i}^{2}=\Bigl(\sum_{i=1}^{m}w_{i}\Bigr)^{2}-2\sum_{i<j}w_{i}w_{j}=\Bigl(\frac{a_{m-1}}{a_{m}}\Bigr)^{2}-2\frac{a_{m-2}}{a_{m}}=\frac{a_{m-1}^{2}-2a_{m}a_{m-2}}{a_{m}^{2}}.
+\]
+鉴于引理，我们关注 $q_{n}(x)$ 中次数最高的三项的渐近行为。设 $p(x)=ax^{k}+bx^{k-1}+cx^{k-2}+\cdots$，$q_{n}(x)=A_{n}x^{n+k}+B_{n}x^{n+k-1}+C_{n}x^{n+k-2}+\cdots$；则
+\[
+q_{n}(x)=(x+1)^{n}p(x)+x^{n}p(x+1)=\Bigl(x^{n}+nx^{n-1}+\frac{n(n-1)}{2}x^{n-2}+\cdots\Bigr)(ax^{k}+bx^{k-1}+cx^{k-2}+\cdots)
+\]
+\[
++x^{n}\Bigl[a\Bigl(x^{k}+kx^{k-1}+\frac{k(k-1)}{2}x^{k-2}+\cdots\Bigr)+b\bigl(x^{k-1}+(k-1)x^{k-2}+\cdots\bigr)+c\bigl(x^{k-2}\cdots\bigr)+\cdots\Bigr]
+\]
+\[
+=2a\cdot x^{n+k}+\bigl((n+k)a+2b\bigr)x^{n+k-1}+\Bigl(\frac{n(n-1)+k(k-1)}{2}a+(n+k-1)b+2c\Bigr)x^{n+k-2}+\cdots,
+\]
+所以
+\[
+A_{n}=2a,\qquad B_{n}=(n+k)a+2b,\qquad C_{n}=\frac{n(n-1)+k(k-1)}{2}a+(n+k-1)b+2c.
+\]
+若 $n\to\infty$，则
+\[
+B_{n}^{2}-2A_{n}C_{n}=\bigl(na+O(1)\bigr)^{2}-2\cdot 2a\Bigl(\frac{n^{2}a}{2}+O(n)\Bigr)=-an^{2}+O(n)\to-\infty,
+\]
+所以 $B_{n}^{2}-2A_{n}C_{n}$ 最终为负，这说明 $q_{n}$ 不可能只有实数根。
+
+\vspace{6pt}
+\subsection*{Problem 8}
+定义矩阵序列 $A_{1},A_{2},\dots$ 如下：
+\[
+A_{1}=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+A_{n+1}=\begin{pmatrix}A_{n}&I_{2^{n}}\\I_{2^{n}}&A_{n}\end{pmatrix}\qquad(n=1,2,\dots)
+\]
+其中 $I_{m}$ 是 $m\times m$ 单位矩阵。证明 $A_{n}$ 有 $n+1$ 个不同的整数特征值 $\lambda_{0}<\lambda_{1}<\cdots<\lambda_{n}$，其重数分别为 $\binom{n}{0},\binom{n}{1},\dots,\binom{n}{n}$。
+
+\textbf{解答.} 对每个 $n\in\N$，矩阵 $A_{n}$ 是对称的 $2^{n}\times 2^{n}$ 矩阵，元素属于集合 $\{0,1\}$，主对角线上的所有元素都等于零。我们可以写
+\[
+A_{n}=I_{2^{n-1}}\otimes A_{1}+A_{n-1}\otimes I_{2},\tag{1}
+\]
+其中 $\otimes$ 是矩阵空间上的二元运算，对任意 $B\in\R^{n\times p}$ 和 $C\in\R^{m\times s}$ 定义为
+\[
+B\otimes C:=\begin{pmatrix}b_{11}C&b_{12}C&\cdots&b_{1p}C\\b_{21}C&b_{22}C&\cdots&b_{2p}C\\\vdots&\vdots&&\vdots\\b_{n1}C&b_{n2}C&\cdots&b_{np}C\end{pmatrix}\in\R^{nm\times ps}.
+\]
+
+\textbf{引理 1.} 若 $B\in\R^{n\times n}$ 的特征值为 $\lambda_{i}$（$i=1,\dots,n$），$C\in\R^{m\times m}$ 的特征值为 $\mu_{j}$（$j=1,\dots,m$），则 $B\otimes C$ 的特征值为 $\lambda_{i}\mu_{j}$（$i=1,\dots,n$，$j=1,\dots,m$）。若 $B$ 和 $C$ 可对角化，则 $A\otimes B$ 的特征向量为 $y_{i}\otimes z_{j}$，其中 $(\lambda_{i},y_{i})$ 和 $(\mu_{j},z_{j})$ 分别是 $B$ 和 $C$ 的特征对。
+
+\textbf{证明 1.} 设 $(\lambda,y)$ 是 $B$ 的特征对，$(\mu,z)$ 是 $C$ 的特征对。则
+\[
+(B\otimes C)(y\otimes z)=By\otimes Cz=\lambda y\otimes\mu z=\lambda\mu(y\otimes z).
+\]
+若取 $(\lambda,y)$ 为 $A_{1}$ 的特征对、$(\mu,z)$ 为 $A_{n-1}$ 的特征对，则从 (1) 和引理 1 得
+\[
+A_{n}(z\otimes y)=(I_{2^{n-1}}\otimes A_{1}+A_{n-1}\otimes I_{2})(z\otimes y)=(I_{2^{n-1}}\otimes A_{1})(z\otimes y)+(A_{n-1}\otimes I_{2})(z\otimes y)=(\lambda+\mu)(z\otimes y).
+\]
+所以 $A_{n}$ 的整个谱可从 $A_{n-1}$ 和 $A_{1}$ 的特征值得到：把 $A_{n-1}$ 的每个特征值与 $A_{1}$ 的每个特征值相加。由于 $A_{1}$ 的谱是 $\sigma(A_{1})=\{-1,1\}$，得
+\begin{align*}
+\sigma(A_{2})&=\{-1+(-1),\,-1+1,\,1+(-1),\,1+1\}=\{-2,\,0^{(2)},\,2\}\\
+\sigma(A_{3})&=\{-1+(-2),\,-1+0,\,1+2\}=\{-3,\,(-1)^{(3)},\,1^{(3)},\,3\}\\
+\sigma(A_{4})&=\{-4,\,(-2)^{(4)},\,0^{(3)},\,2^{(4)},\,4\}.
+\end{align*}
+归纳地，$A_{n}$ 有 $n+1$ 个不同的整数特征值 $-n,-n+2,-n+4,\dots,n-4,n-2,n$，其重数分别为 $\binom{n}{0},\binom{n}{1},\binom{n}{2},\dots,\binom{n}{n}$。
+
+\vspace{6pt}
+\subsection*{Problem 9}
+定义连续可导函数序列 $f_{1},f_{2},\dots:[0,1)\to\R$ 如下：
+\[
+f_{1}=1;\qquad f'_{n+1}=f_{n}f_{n+1}\quad\text{在 }(0,1)\text{ 上}.
+\]
+且 $f_{n+1}(0)=1$。证明对每个 $x\in[0,1)$，$\lim_{n\to\infty}f_{n}(x)$ 存在，并确定极限函数。
+
+\textbf{解答.} 首先，序列 $f_{n}$ 是良定义的，且有
+\[
+f_{n+1}(x)=e^{\int_{0}^{x}f_{n}(t)dt}.\tag{2}
+\]
+映射 $\Phi:C([0,1))\to C([0,1))$ 由 $\Phi(g)(x)=e^{\int_{0}^{x}g(t)dt}$ 给出，它是单调的，即若在 $(0,1)$ 上有 $f<g$，则在 $(0,1)$ 上有 $\Phi(f)(x)=e^{\int_{0}^{x}f(t)dt}<e^{\int_{0}^{x}g(t)dt}=\Phi(g)(x)$。
+
+由于在 $(0,1)$ 上 $f_{2}(x)=e^{\int_{0}^{x}1\,dt}=e^{x}>1=f_{1}(x)$，由归纳对 $x\in(0,1)$、$n\in\N$ 有 $f_{n+1}(x)>f_{n}(x)$。此外，函数 $f(x)=\frac{1}{1-x}$ 是 $f'=f^{2}$、$f(0)=1$ 的唯一解，即它是 $\Phi$ 在 $\{\phi\in C([0,1)):\phi(0)=1\}$ 中的唯一不动点。由于在 $(0,1)$ 上 $f_{1}<f$，由归纳对每个 $n\in\N$ 有 $f_{n+1}=\Phi(f_{n})<\Phi(f)=f$。因此，对每个 $x\in(0,1)$，序列 $f_{n}(x)$ 递增且有界，故有限极限存在。
+
+记此极限为 $g(x)$。
+
+\vspace{4pt}
+我们证明 $g(x)=f(x)=\frac{1}{1-x}$。
+
+显然 $g(0)=\lim f_{n}(0)=1$。由 $f_{1}\equiv 1$ 和 (2)，对每个 $n\in\N$ 在 $[0,1)$ 上有 $f_{n}>0$，因此（再次由 (2)）函数 $f_{n+1}$ 是递增的。由于 $f_{n},f_{n+1}$ 正且递增，$f'_{n+1}$ 也是递增的（因为 $f'_{n+1}=f_{n}f_{n+1}$），故 $f_{n+1}$ 凸。凸函数序列的点态极限是凸的，因为在 $f_{n}(\lambda x+(1-\lambda)y)\le\lambda f_{n}(x)+(1-\lambda)f_{n}(y)$ 中取极限 $n\to\infty$ 得对任意固定的 $x,y\in[0,1)$ 和 $\lambda\in(0,1)$ 有 $g(\lambda x+(1-\lambda)y)\le\lambda g(x)+(1-\lambda)g(y)$。因此 $g$ 凸，故在 $(0,1)$ 上连续。此外，$g$ 在 $0$ 处连续，因为 $1\equiv f_{1}\le g\le f$ 且 $\lim_{x\to 0+}f(x)=1$。由 Dini 定理，对每个 $\varepsilon\in(0,1)$，$f_{n}\to g$ 在 $[0,1-\varepsilon]$ 上一致收敛（一个单调序列在紧区间上收敛到连续函数）。我们证明 $\Phi$ 连续，因此 $f_{n}$ 必须收敛到 $\Phi$ 的一个不动点。
+
+\vspace{4pt}
+实际上，我们在空间 $C([0,1-\varepsilon])$ 上工作，$\varepsilon\in(0,1)$ 任意固定，$\|\cdot\|$ 是 $[0,1-\varepsilon]$ 上的上确界范数。则对固定函数 $h$ 和 $\|\phi-h\|<\delta$ 有
+\[
+\sup_{x\in[0,1-\varepsilon]}|\Phi(h)(x)-\Phi(\phi)(x)|=\sup_{x\in[0,1-\varepsilon]}e^{\int_{0}^{x}h(t)dt}\Bigl|1-e^{\int_{0}^{x}\phi(t)-h(t)dt}\Bigr|\le C(e^{\delta}-1)<2C\delta
+\]
+对足够小的 $\delta>0$。因此 $\Phi$ 在 $C([0,1-\varepsilon])$ 上连续。反设 $\Phi(g)\ne g$。则存在 $\eta>0$ 和 $x_{0}\in[0,1-\varepsilon]$ 使 $|\Phi(g)(x_{0})-g(x_{0})|>\eta$。存在 $\delta>0$ 使只要 $\|\phi-g\|<\delta$ 就有 $\|\Phi(\phi)-\Phi(g)\|<\frac{1}{3}\eta$。取 $n_{0}$ 足够大，使对所有 $n\ge n_{0}$ 有 $\|f_{n}-g\|<\min\{\delta,\frac{1}{3}\eta\}$。于是 $\|f_{n+1}-\Phi(g)\|=\|\Phi(f_{n})-\Phi(g)\|<\frac{1}{3}\eta$。另一方面，有 $|f_{n+1}(x_{0})-\Phi(g)(x_{0})|>|\Phi(g)(x_{0})-g(x_{0})|-|g(x_{0})-f_{n+1}(x_{0})|>\eta-\frac{1}{3}\eta=\frac{2}{3}\eta$，矛盾。所以 $\Phi(g)=g$。
+
+由于 $f$ 是 $\Phi$ 在 $\{\phi\in C([0,1-\varepsilon]):\phi(0)=1\}$ 中的唯一不动点，在 $[0,1-\varepsilon]$ 上有 $g=f$。由于 $\varepsilon\in(0,1)$ 任意，对 $x\in[0,1)$ 有 $\lim_{n\to\infty}f_{n}(x)=\frac{1}{1-x}$。
+
+\vspace{6pt}
+\subsection*{Problem 10}
+设 $K$ 是平面中的一个等边三角形。证明对每个 $p>0$ 都存在 $\varepsilon>0$ 使下列性质成立：若 $n$ 是正整数，$T_{1},\dots,T_{n}$ 是 $K$ 内不相交的三角形，其中每个都与 $K$ 负位似，且
+\[
+\sum_{\ell=1}^{n}\text{面积}(T_{\ell})>\text{面积}(K)-\varepsilon,
+\]
+则
+\[
+\sum_{\ell=1}^{n}\text{周长}(T_{\ell})>p.
+\]
+
+\textbf{解答.} 对任意 $\varepsilon>0$，我们将建立周长和的一个下界，它随 $\varepsilon\to+0$ 而趋于 $+\infty$；这解决了问题。
+
+旋转和缩放图形，使 $K$ 的一条边是从 $(0,0)$ 到 $(0,1)$ 的线段，并水平拉伸图形使 $K$ 在 $x$ 轴上的投影是 $[0,1]$。显然，我们可以用投影到 $x$ 轴或 $y$ 轴的长度代替周长并考虑它们的和，所以我们可以做任何仿射变换。
+
+设 $f_{i}(a)$ 是直线 $\{x=a\}$ 与 $T_{i}$ 的交的长度，令 $f(a)=\sum_{i}f_{i}(a)$。则 $f$ 分段递增，可能有向下的间断，$f(a)\le 1-a$，且
+\[
+\int_{0}^{1}f(x)\,dx\ge\frac{1}{2}-\varepsilon.
+\]
+设 $d_{1},\dots,d_{N}$ 是 $f$ 的间断值。每个间断是某些 $T_{i}$ 的边长之和，且每个 $T_{i}$ 恰好贡献给某个 $d_{j}$，因此我们估计 $f$ 的间断之和。
+
+\vspace{4pt}
+在 $f$ 的可微点，有 $f'(a)\ge f(a)/a$；这由求和得到 $f'_{i}(a)\ge f_{i}(a)/a$ 推出。确实，若 $f_{i}$ 为零则此不等式平凡成立；若不为零，则 $f'_{i}=1$，不等式写作 $f_{i}(a)\le a$，从定义来看显然。
+
+选取整数 $m=\lfloor 1/(8\varepsilon)\rfloor$（考虑 $\varepsilon$ 足够小）。则对 $k=0,1,\dots,\bigl[(m-1)/2\bigr]$，在 $K$ 被条带 $k/m\le x\le(k+1)/m$ 截出的截面中，被小三角形 $T_{i}$ 覆盖的面积不小于 $1/(2m)-\varepsilon\ge 1/(4m)$。于是
+\[
+\int_{k/m}^{(k+1)/m}f'(x)\,dx\ge\int_{k/m}^{(k+1)/m}\frac{f(x)}{x}\,dx\ge\frac{m}{k+1}\int_{k/m}^{(k+1)/m}f(x)\,dx\ge\frac{m}{k+1}\cdot\frac{1}{4m}=\frac{1}{4(k+1)}.
+\]
+因此，
+\[
+\int_{0}^{1/2}f'(x)\,dx\ge\frac{1}{4}\Bigl(\frac{1}{1}+\cdots+\frac{1}{\bigl[(m-1)/2\bigr]}\Bigr).
+\]
+右边随 $\varepsilon\to+0$ 而趋于无穷。另一方面，左边等于 $f(1/2)+\sum_{x_{i}<1/2}d_{i}$；因此 $\sum_{i}d_{i}$ 也趋于无穷。

@@ -1,0 +1,276 @@
+% ===================== 2023 年 =====================
+
+\section{第一天}
+
+\subsection*{Problem 1}
+求所有有连续二阶导数的函数 $f:\R\to\R$，使对一切 $x\in\R$ 成立 $f(7x+1)=49f(x)$。
+
+提示：
+\begin{itemize}
+\item $7x+1$ 的不动点是 $-\frac{1}{6}$。
+\item 求导两次会消掉系数 $49$。
+\end{itemize}
+
+\textbf{解答.} 对方程求导两次，得 $f''(7x+1)=f''(x)$，即
+\[
+f''(x)=f''\Bigl(\frac{x-1}{7}\Bigr).\tag{1}
+\]
+取任意 $x\in\R$，用递推构造一个序列 $x_{0}=x$，$x_{k+1}=\frac{x_{k}-1}{7}$。由 (1)，$f''$ 在这个序列所有点上的值都相等。这个序列的极限是 $-\frac{1}{6}$，因为
+\[
+\Bigl|x_{k+1}+\frac{1}{6}\Bigr|=\frac{1}{7}\Bigl|x_{k}+\frac{1}{6}\Bigr|.
+\]
+由 $f''$ 的连续性，$f''$ 在这个序列所有点上的值都等于 $f''\bigl(-\frac{1}{6}\bigr)$，这意味着 $f''(x)$ 是常数。
+
+则 $f$ 是至多二次的多项式，$f(x)=ax^{2}+bx+c$。把此表达式代入原方程，得到方程组，从中求出 $a=36c$，$b=12c$，因此
+\[
+f(x)=c(6x+1)^{2}.
+\]
+
+\vspace{6pt}
+\subsection*{Problem 2}
+设 $A,B,C$ 是复元素 $n\times n$ 矩阵，满足 $A^{2}=B^{2}=C^{2}$ 和 $B^{3}=ABC+2I$。证明 $A^{6}=I$。
+
+提示：分解 $B^{3}-ABC$。
+
+\textbf{解答.} 注意 $B^{3}=A^{2}B$，由此得 $A^{2}B-ABC=2I$，即 $A(AB-BC)=2I$。类似地，利用 $B^{3}=BC^{2}$，我们发现 $BC^{2}-ABC=2I$，即 $(BC-AB)C=2I$。
+
+由此得 $A$ 是 $(AB-BC)/2$ 的左逆，而 $-C$ 是右逆。所以 $A=-C$，于是必须成立 $ABA=2I-B^{3}$。由此得 $ABA$ 必须与 $B$ 交换，所以推得 $(AB)^{2}=(BA)^{2}$。现在我们计算
+\[
+(AB-BA)(AB+BA)=(AB)^{2}+AB^{2}A-BA^{2}B-(BA)^{2}=(AB)^{2}+A^{4}-B^{4}-(AB)^{2}=0.
+\]
+然而，我们之前注意到矩阵 $AB-BC=AB+BA$ 必须可逆。因此必须成立 $AB=BA$。我们得出结论 $ABA=A^{2}B=B^{3}$，于是容易推得 $B^{3}=I$。最后 $A^{6}=B^{6}=(B^{3})^{2}=I^{2}=I$，完成证明。
+
+\vspace{6pt}
+\subsection*{Problem 3}
+求所有满足恒等式 $P(x,y)P(z,t)=P(xz-yt,\,xt+yz)$ 的两个变量的实系数多项式 $P$。
+
+提示：多项式 $(x+iy)^{n}$ 和 $(x-iy)^{m}$ 是平凡的复解。假设 $P(x,y)=(x+iy)^{n}(x-iy)^{m}Q(x,y)$，其中 $Q(x,y)$ 既不被 $x+iy$ 也不被 $x-iy$ 整除，并考虑 $Q(x,y)$。
+
+\textbf{解答.} 首先求所有满足题设条件的复系数多项式 $P(x,y)$。恒为零的多项式显然满足条件。考虑其他多项式。
+
+设 $i^{2}=-1$，$P(x,y)=(x+iy)^{n}(x-iy)^{m}Q(x,y)$，其中 $n,m$ 是非负整数，$Q(x,y)$ 是复系数多项式，既不被 $x+iy$ 整除也不被 $x-iy$ 整除。由题设有 $Q(x,y)Q(z,t)=Q(xz-yt,\,xt+yz)$。注意 $z=t=0$ 给出 $Q(x,y)Q(0,0)=Q(0,0)$。若 $Q(0,0)\ne 0$，则对所有 $x,y$ 有 $Q(x,y)=1$。于是 $P(x,y)=(x+iy)^{n}(x-iy)^{m}$。现在考虑 $Q(0,0)=0$ 的情形。
+
+设 $x=iy$，$z=-it$。有 $Q(iy,y)Q(-it,t)=Q(0,0)=0$ 对所有 $y,t$ 成立。由于 $Q(x,y)$ 不被 $x-iy$ 整除，$Q(iy,y)$ 不恒为零；由于 $Q(x,y)$ 不被 $x+iy$ 整除，$Q(-it,t)$ 不恒为零。因此存在 $y$ 和 $t$ 使 $Q(iy,y)\ne 0$ 且 $Q(-it,t)\ne 0$，这与 $Q(iy,y)Q(-it,t)=0$ 对所有 $y,t$ 成立矛盾。
+
+最后，满足题设条件的复系数多项式 $P(x,y)$ 是 $P(x,y)=0$ 和 $P(x,y)=(x+iy)^{n}(x-iy)^{m}$。
+
+显然若 $n\ne m$，则 $P(x,y)=(x+iy)^{n}(x-iy)^{m}$ 不可能是实系数多项式。所以需要 $n=m$，此时 $P(x,y)=(x+iy)^{n}(x-iy)^{n}=(x^{2}+y^{2})^{n}$。
+
+所以，问题的答案是 $P(x,y)=0$ 和 $P(x,y)=(x^{2}+y^{2})^{n}$，其中 $n$ 是任意非负整数。
+
+\vspace{6pt}
+\subsection*{Problem 4}
+设 $p$ 是素数，$k$ 是正整数。假设数 $a_{i}=i^{k}+i$（$i=0,1,\dots,p-1$）构成模 $p$ 的完全剩余系。$a_{2}$ 除以 $p$ 的余数的可能集合是什么？
+
+提示：考虑 $\prod_{i=0}^{p-1}(i^{k}+i)$。
+
+\textbf{解答.} 首先注意 $p=2$ 不满足条件，所以 $p$ 必须是奇素数。
+
+\textbf{引理.} 若 $p>2$ 是素数，$F_{p}$ 是含 $p$ 个元素的域，则对任意整数 $1\le n<p$，在域 $F_{p}$ 中成立如下等式
+\[
+\prod_{\alpha\in F_{p}^{*}}(1+\alpha^{n})=\begin{cases}0,&\text{若 }\frac{p-1}{\gcd(p-1,n)}\text{ 是偶数}\\2^{n},&\text{否则}\end{cases}
+\]
+
+\textbf{证明.} 我们可以安全地假设 $n\mid p-1$，因为容易证明 $F_{p}^{*}$ 元素的 $n$ 次幂集合与同一元素的 $\gcd(p-1,n)$ 次幂集合重合。假设 $t_{1},t_{2},\dots,t_{n}$ 是多项式 $t^{n}+1\in F_{p}[x]$ 在 $F_{p}$ 的某个扩域中的根。由此得
+\[
+\prod_{\alpha\in F_{p}^{*}}(1+\alpha^{n})=\prod_{\alpha\in F_{p}^{*}}\prod_{i=1}^{n}(\alpha-t_{i})=\prod_{i=1}^{n}\prod_{\alpha\in F_{p}^{*}}(\alpha-t_{i})=\prod_{i=1}^{n}\prod_{\alpha\in F_{p}^{*}}(t_{i}-\alpha)=\prod_{i=1}^{n}\Phi(t_{i}),
+\]
+其中定义 $\Phi(t)=\prod_{\alpha\in F_{p}^{*}}(t-\alpha)=t^{p-1}-1$。因此
+\[
+\prod_{\alpha\in F_{p}^{*}}(1+\alpha^{n})=\prod_{i=1}^{n}(t_{i}^{p-1}-1)=\prod_{i=1}^{n}\bigl((t_{i}^{n})^{\frac{p-1}{n}}-1\bigr)=\prod_{i=1}^{n}\bigl((-1)^{\frac{p-1}{n}}-1\bigr)=\begin{cases}0,&\text{若 }\frac{p-1}{n}\text{ 是偶数}\\2^{n},&\text{否则}\end{cases}
+\]
+现在回到我们的问题。假设数 $i^{k}+i$（$0\le i\le p-1$）构成模 $p$ 的完全剩余系。由此得
+\[
+\prod_{\alpha\in F_{p}^{*}}(\alpha^{k}+\alpha)=\prod_{\alpha\in F_{p}^{*}}\alpha
+\]
+所以 $\prod_{\alpha\in F_{p}^{*}}(\alpha^{k-1}+1)=1$ 在 $F_{p}$ 中成立。根据引理，这意味着 $2^{k-1}=1$ 在 $F_{p}$ 中成立，即等价地 $2^{k-1}\equiv 1\pmod p$。因此 $a_{2}=2^{k}+2\equiv 4\pmod p$，所以 $a_{2}$ 除以 $p$ 的余数当 $p>3$ 时是 $4$，当 $p=3$ 时是 $1$。
+
+\vspace{6pt}
+\subsection*{Problem 5}
+固定正整数 $n$ 和 $k$，满足 $2\le k\le n$，以及由 $n$ 个水果组成的集合 $M$。一个排列是满足 $\{x_{1},\dots,x_{n}\}=M$ 的序列 $x=(x_{1},x_{2},\dots,x_{n})$。Ivan 偏好其中某些（至少一个）排列。他发现对每个偏好的排列 $x$，都存在 $k$ 个指标 $i_{1}<i_{2}<\cdots<i_{k}$ 具有如下性质：对每个 $1\le j<k$，若他交换 $x_{i_{j}}$ 和 $x_{i_{j+1}}$，就得到另一个偏好的排列。证明他至少偏好 $k!$ 个排列。
+
+提示：对 $M$ 的每个排列 $z$，选一个偏好的排列 $x$ 使 $\sum_{m\in M}x^{-1}(m)z^{-1}(m)$ 最大。
+
+\textbf{解答.} 设 $S$ 是 $M$ 的所有 $n!$ 个排列的集合，$P$ 是偏好排列的集合。对每个排列 $x\in S$ 和 $m\in M$，记 $x^{-1}(m)$ 为满足 $x_{i}=m$ 的唯一数 $i\in\{1,2,\dots,n\}$。
+
+对每个 $x\in P$，定义
+\[
+A(x)=\Bigl\{z\in S:\ \forall y\in P\ \sum_{m\in M}x^{-1}(m)z^{-1}(m)\ge\sum_{m\in M}y^{-1}(m)z^{-1}(m)\Bigr\}.
+\]
+对每个排列 $z\in S$，我们可以选排列 $x\in P$ 使 $\sum_{m\in M}x^{-1}(m)z^{-1}(m)$ 最大，然后有 $z\in A(x)$；所以所有 $z\in S$ 都包含在至少一个集合 $A(x)$ 中。
+
+因此只需证明对每个偏好排列 $x$ 有 $|A(x)|\le\frac{n!}{k!}$。固定 $x\in P$，考虑任意 $z\in A(x)$。设指标 $i_{1}<\cdots<i_{k}$ 如题所述，对 $j=1,2,\dots,k$ 设 $m_{j}=x_{i_{j}}$。
+
+对 $s=1,2,\dots,k-1$ 考虑把 $m_{s}$ 和 $m_{s+1}$ 交换得到的排列 $y$。由于 $y\in P$，$A(x)$ 的定义给出
+\[
+i_{s}z^{-1}(m_{s})+i_{s+1}z^{-1}(m_{s+1})\ge i_{s+1}z^{-1}(m_{s})+i_{s}z^{-1}(m_{s+1}),
+\]
+\[
+z^{-1}(m_{s+1})\ge z^{-1}(m_{s}).
+\]
+因此元素 $m_{1},m_{2},\dots,m_{k}$ 在 $z$ 中以这个顺序出现。具有此性质的排列恰有 $n!/k!$ 个，所以 $|A(x)|\le\frac{n!}{k!}$。
+
+\vspace{6pt}
+
+\section{第二天}
+\subsection*{Problem 6}
+Ivan 在黑板上写下矩阵 $\begin{pmatrix}2&3\\2&4\end{pmatrix}$。然后他对矩阵执行如下操作若干次：
+\begin{itemize}
+\item 他选择矩阵的一行或一列，并且
+\item 把所选的行或列按元素乘以或除以另一行或列（分别地）。
+\end{itemize}
+Ivan 能否在有限步后得到矩阵 $\begin{pmatrix}2&4\\2&3\end{pmatrix}$？
+
+提示：构造一个在 Ivan 的操作过程中不变的量。
+
+\textbf{解答.} 我们证明从 $A=\begin{pmatrix}2&3\\2&4\end{pmatrix}$ 出发，Ivan 无法到达矩阵 $B=\begin{pmatrix}2&4\\2&3\end{pmatrix}$。
+
+首先注意允许的操作保持元素的正性；Ivan 能到达的所有矩阵都只有正元素。
+
+对每个正元素的矩阵 $X=\begin{pmatrix}x_{11}&x_{12}\\x_{21}&x_{22}\end{pmatrix}$，设 $L(X)=\begin{pmatrix}\log_{2}x_{11}&\log_{2}x_{12}\\\log_{2}x_{21}&\log_{2}x_{22}\end{pmatrix}$。对元素取对数后，Ivan 游戏中的步骤会被替换为把某一行或列加或减到另一行。这样的标准行和列操作保持行列式。因此，若游戏中的矩阵是 $A=X_{0},X_{1},X_{2},\dots$，则 $\det L(A)=\det L(X_{1})=\det L(X_{2})=\cdots$，只需验证 $\det L(A)\ne\det L(B)$。
+
+确实，
+\[
+\det L(A)=\log_{2}2\cdot\log_{2}4-\log_{2}4\cdot\log_{2}3=\log_{2}(4/3)>0
+\]
+且类似地 $\det L(B)<0$，所以 $\det L(A)\ne\det L(B)$。
+
+\vspace{6pt}
+\subsection*{Problem 7}
+设 $V$ 是满足 $f(0)=0$、$f(1)=1$ 的所有连续函数 $f:[0,1]\to\R$（在 $(0,1)$ 上可导）的集合。确定所有 $\alpha\in\R$，使对每个 $f\in V$，存在某个 $\xi\in(0,1)$ 使 $f(\xi)+\alpha=f'(\xi)$。
+
+提示：找一个 $h\in V$ 使 $h'-h$ 是常数，然后对 $f-h$ 应用 Rolle 定理。或者，可以用一些辅助函数应用 Cauchy 中值定理。
+
+\textbf{解答 1.} 首先考虑函数 $h(x)=\frac{e^{x}-1}{e-1}$，它有性质 $h'(x)=\frac{e^{x}}{e-1}$。注意 $h\in V$ 且 $h'(x)-h(x)=\frac{1}{e-1}$ 是常数。因此，$\alpha=\frac{1}{e-1}$ 是唯一可能满足问题条件的值。对任意 $f\in V$，设 $g(x)=f(x)e^{-x}+h(-x)$，有 $g(0)=0$，且
+\[
+g(1)=e^{-1}+\frac{e^{-1}-1}{e-1}=0.
+\]
+我们计算
+\[
+g'(x)=f'(x)e^{-x}-f(x)e^{-x}-h'(-x).
+\]
+现在对 $g$ 在区间 $[0,1]$ 上应用 Rolle 定理；它给出某个 $\xi\in(0,1)$ 使
+\[
+g'(\xi)=0\Rightarrow f'(\xi)e^{-\xi}-f(\xi)e^{-\xi}-\frac{e^{-\xi}}{e-1}=0\Rightarrow f'(\xi)=f(\xi)+\frac{1}{e-1},
+\]
+说明 $\alpha=\frac{1}{e-1}$ 确实满足问题条件。
+
+\textbf{解答 2.} 注意表达式 $f'(x)-f(x)$ 出现在函数 $F(x)=f(x)\cdot e^{-x}$ 的导数中：$F'(x)=\bigl(f'(x)-f(x)\bigr)e^{-x}$。对 $F(x)$ 和函数 $G(x)=-e^{-x}$ 应用 Cauchy 中值定理。由该定理，存在某个 $\xi\in(0,1)$ 使
+\[
+\frac{F'(\xi)}{G'(\xi)}=\frac{F(1)-F(0)}{G(1)-G(0)},\qquad f'(\xi)-f(\xi)=\frac{e^{-1}-0}{-e^{-1}+1}=\frac{1}{e-1}.
+\]
+这对 $a=\frac{1}{e-1}$ 证明了所需性质。
+
+现在我们证明没有其他 $\alpha$ 可行。选 $f$ 和 $F$，使 $\frac{F'(x)}{G'(x)}=f'(x)-f(x)=\frac{1}{e-1}$ 是常数。这意味着
+\[
+F'(x)=\frac{G'(x)}{e-1}=\frac{e^{-x}}{e-1},\qquad F(x)=\frac{1-e^{-x}}{e-1},\qquad f(x)=F(x)\cdot e^{x}=\frac{e^{x}-1}{e-1}.
+\]
+由此选择有 $f(0)=0$、$f(1)=1$，所以 $f\in V$，且 $f'(x)-f(x)\equiv\frac{1}{e-1}$ 对一切 $x$ 成立，所以对这个函数唯一可能的 $\alpha$ 值是 $\frac{1}{e-1}$。
+
+\vspace{6pt}
+\subsection*{Problem 8}
+设 $T$ 是有 $n$ 个顶点的树；即一个有 $n$ 个顶点且不含环的连通简单图。对每对顶点 $u,v$，记 $d(u,v)$ 为 $u$ 和 $v$ 之间的距离，即 $T$ 中连接 $u,v$ 的最短路径的边数。考虑和式
+\[
+W(T)=\sum_{\substack{\{u,v\}\subseteq V(T)\\u\ne v}}d(u,v)\qquad\text{和}\qquad
+H(T)=\sum_{\substack{\{u,v\}\subseteq V(T)\\u\ne v}}\frac{1}{d(u,v)}.
+\]
+证明 $W(T)\cdot H(T)\ge\frac{(n-1)^{3}(n+2)}{4}$。
+
+提示：有 $n-1$ 对 $u,v$ 满足 $d(u,v)=1$；在其余情形中 $d(u,v)\ge 2$。
+
+\textbf{解答.} 设 $k=\binom{n}{2}$，$x_{1}\le x_{2}\le\cdots\le x_{k}$ 是树 $T$ 中顶点对之间的距离。则
+\[
+W(T)\cdot H(T)=(x_{1}+x_{2}+\cdots+x_{k})\cdot\Bigl(\frac{1}{x_{1}}+\frac{1}{x_{2}}+\cdots+\frac{1}{x_{k}}\Bigr).
+\]
+由于树恰有 $n-1$ 条边，恰有 $n-1$ 对顶点距离为一，即 $x_{1}=x_{2}=\cdots=x_{n-1}=1$。则
+\[
+W(T)\cdot H(T)=(n-1+x_{n}+x_{n+1}+\cdots+x_{k})\cdot\Bigl(n-1+\frac{1}{x_{n}}+\frac{1}{x_{n+1}}+\cdots+\frac{1}{x_{k}}\Bigr)
+\]
+\[
+=(n-1)^{2}+(n-1)\Bigl(\Bigl(x_{n}+\frac{1}{x_{n}}\Bigr)+\cdots+\Bigl(x_{k}+\frac{1}{x_{k}}\Bigr)\Bigr)+(x_{n}+\cdots+x_{k})\Bigl(\frac{1}{x_{n}}+\cdots+\frac{1}{x_{k}}\Bigr).
+\]
+由 Cauchy 不等式有
+\[
+(x_{n}+\cdots+x_{k})\Bigl(\frac{1}{x_{n}}+\cdots+\frac{1}{x_{k}}\Bigr)\ge(1+1+\cdots+1)^{2}=(k-n+1)^{2}=\frac{(n-1)^{2}(n-2)^{2}}{4}.
+\]
+等号成立当且仅当 $x_{n}=x_{n+1}=\cdots=x_{k}$。
+
+现在最小化表达式 $\bigl(x_{n}+\frac{1}{x_{n}}\bigr)+\cdots+\bigl(x_{k}+\frac{1}{x_{k}}\bigr)$，其中 $x_{i}\in[2,n-1]$。显然最小值在 $x_{n}=x_{n+1}=\cdots=x_{k}=2$ 时取得。因此得
+\[
+W(T)\cdot H(T)\ge(n-1)^{2}+(n-1)\Bigl(\Bigl(2+\frac{1}{2}\Bigr)(k-n+1)\Bigr)+\frac{(n-1)^{2}(n-2)^{2}}{4}=\frac{(n-1)^{3}(n+2)}{4}.
+\]
+等号在 $x_{1}=\cdots=x_{n-1}=1$ 且 $x_{n}=x_{n+1}=\cdots=x_{k}=2$ 时成立，即当 $n-1$ 对距离为一、其余 $k-(n-1)=\frac{(n-1)(n-2)}{2}$ 对距离为二时取得最小值。满足这些条件的唯一树是星形图 $S_{n}$。此时
+\[
+W(S_{n})\cdot H(S_{n})=(n-1)^{2}\cdot\frac{(n-1)(n+2)}{4}=\frac{(n-1)^{3}(n+2)}{4}.
+\]
+
+\vspace{6pt}
+\subsection*{Problem 9}
+我们称实数 $V$ 是"好的"，若存在 $\R^{3}$ 中单位立方体的两个闭凸子集 $X,Y$，每个体积为 $V$，使对三个坐标平面中的每一个（即任意两个坐标轴张成的平面），$X$ 和 $Y$ 在该平面上的投影不相交。求 $\sup\{V:V\text{ 是好的}\}$。
+
+提示：两个体可以换成一对关于立方体中心对称的体。
+
+\textbf{解答.} 我们证明 $\sup\{V:V\text{ 是好的}\}=\frac{1}{4}$。
+
+我们使用单位立方体 $U=[-\frac{1}{2},\frac{1}{2}]^{3}$。
+
+对 $\varepsilon\to 0$，轴平行盒子 $X=[-\frac{1}{2},-\varepsilon]\times[-\frac{1}{2},-\varepsilon]\times[-\frac{1}{2},\frac{1}{2}]$ 和 $Y=[\varepsilon,\frac{1}{2}]\times[\varepsilon,\frac{1}{2}]\times[-\frac{1}{2},\frac{1}{2}]$ 说明 $\sup\{V\}\ge\frac{1}{4}$。
+
+为证另一个界，考虑两个允许的凸体 $X,Y$。对任意 $xyz\ne 0$ 的点 $P=[x,y,z]\in U$，设 $\mathcal{P}=\{[\,\pm x,\pm y,\pm z\,]\}$ 是由 $8$ 个点（原来的 $P$ 及其 $7$ 个"对称"点）组成的集合。若对每个这样的 $\mathcal{P}$ 有 $|\mathcal{P}\cap(X\cup Y)|\le 4$，则结论通过积分得出。反设不然，设 $P$ 是满足 $|\mathcal{P}\cap(X\cup Y)|\ge 5$ 的点。下面我们将通过论证完成证明：
+(1) 可以把两个体之一（"厚的"那个）换成另一个体关于原点的反射，并且
+(2) 对这种对称的体对，事实上对一切 $P$ 有 $|\mathcal{P}\cap(X\cup Y)|\le 4$。
+
+\vspace{4pt}
+为证明断言 (1)，我们说一个凸体是厚的，若它的三个投影都包含原点。我们断言 $X,Y$ 中有一个是厚的。这是对 $\mathcal{P}$ 的 $8$ 个点的简短情形分析。由于 $|\mathcal{P}\cap(X\cup Y)|\ge 5$，由鸽笼原理，在 $\mathcal{P}\cap(X\cup Y)$ 中找到一对关于原点对称的点。若两个点都属于一个体（比如属于 $X$），则由 $X$ 的凸性原点属于 $X$，所以 $X$ 是厚的。否则，把 $\mathcal{P}$ 标号为 $ABCDA'B'C'D'$。不失一般性 $A\in X$，$C'\in Y$ 是 $\mathcal{P}$ 中关于原点对称的一对点。不失一般性 $\mathcal{P}$ 中至少 $3$ 个点属于 $X$。由于 $X,Y$ 投影不相交，有 $C,B',D'\notin X$，所以不失一般性 $B,D\in X$。则 $Y$ 不能含 $\mathcal{P}$ 的其他点（除 $C'$ 外），所以 $X$ 必须含 $\mathcal{P}$ 的至少 $4$ 个点，从而 $A'\in X$。但于是 $X$ 的每个投影都包含原点，所以 $X$ 确实厚。
+
+注意若 $X$ 是厚的，则 $Y$ 的三个投影都不包含原点。考虑 $Y$ 关于原点的反射 $Y'=-Y$。则 $(Y,Y')$ 是与 $(X,Y)$ 体积相同的允许对：两个体 $Y$ 和 $Y'$ 显然体积相等 $V$，且投影不相交（由凸性，因为 $Y$ 的投影都不含原点）。这证明断言 (1)。
+
+\vspace{4pt}
+断言 (2) 由对 8 元组 $\mathcal{P}$ 的类似简短情形分析得出：为导出矛盾，假设 $|\mathcal{P}\cap Y'|=|\mathcal{P}\cap Y|\ge 3$。不失一般性 $A\in Y'$。则 $C'\in Y$，所以 $C,B',D'\notin Y'$，因此不失一般性 $B,D\in Y'$。则 $B',D'\in Y$，与 $(Y,Y')$ 的允许性矛盾。
+
+\emph{注记.} 还有更多例子使 $V\to\frac{1}{4}$，例如 $X$ 是两个以 $ACD'$ 为底、一个以 $D$ 为顶点、一个以原点为顶点的三角锥的并（而 $Y$ 与 $X$ 关于原点对称）。
+
+\emph{注记.} "凸"这个字很重要。例如，在 $3\times 3\times 3$ 立方体中，可以把 $X$ 设为 $2\times 2\times 2$ 子立方体，$Y$ 设为由 $7$ 个单位立方体组成的（非凸的）$3$ 维 L 形。这说明没有凸性时 $V\ge\frac{7}{27}>\frac{1}{4}$。
+
+\vspace{6pt}
+
+\subsection*{Problem 10}
+对每个正整数 $n$，设 $f(n),g(n)$ 是使 $1+\frac{1}{1!}+\frac{1}{2!}+\cdots+\frac{1}{n!}=\frac{f(n)}{g(n)}$ 的最小正整数。判断是否存在正整数 $n$ 使 $g(n)>n^{0.999n}$。
+\textbf{解答.} 我们证明确实存在这样的数 $n$。
+
+设 $\varepsilon=10^{-10}$。称素数 $p$ 是特殊的，若对某 $k\in\{1,2,\dots,p-1\}$，在 $j\le k$ 中至少有 $\varepsilon\cdot k$ 个正整数 $j$ 使 $p$ 整除 $f(j)$。
+
+\textbf{引理.} 只有有限多个特殊素数。
+
+\textbf{证明.} 设 $p$ 是特殊素数，对 $j\in\{1,2,\dots,k\}$ 中至少 $\varepsilon\cdot k$ 个 $j$ 值，$p$ 整除 $f(j)$。注意若 $p$ 整除 $f(j)$ 和 $f(j+r)$，则 $p$ 整除
+\[
+\frac{(j+r)!}{g(j+r)g(j)}\Bigl(\frac{f(j+r)}{g(j+r)}-\frac{f(j)}{g(j)}\Bigr)=1+(j+r)+(j+r)(j+r-1)+\cdots+(j+r)\cdots(j+2)
+\]
+即关于 $j$ 的次数为 $r-1$ 的多项式。因此对固定 $j$，它对至多 $r-1$ 个 $j$ 值模 $p$ 为零。看我们满足 $j\in\{1,2,\dots,k\}$ 的 $\ge\varepsilon\cdot k$ 个 $j$ 值，并考虑相邻 $j$ 之间的间隔。大于 $2/\varepsilon$ 的间隔数不超过 $\varepsilon\cdot k/2$（因为间隔总和小于 $k$）。因此至少 $\varepsilon\cdot k/2-1$ 个间隔至多为 $2/\varepsilon$。但由上述观察，这样的小间隔的个数被一个不依赖于 $k$ 的常数界定。因此 $k$ 有界，且由于 $p$ 整除 $f(1)f(2)\cdots f(k)$，$p$ 也有界。
+
+现在我们想要从下面界定乘积 $g(1)g(2)\cdots g(n)$（对大整数 $n$）。设 $p\le n$ 是非特殊素数。我们最近的目标是证明
+\[
+\nu_{p}\bigl(g(1)g(2)\cdots g(n)\bigr)\ge(1-\varepsilon)\nu_{p}(1!\cdot 2!\cdots n!).\tag{1}
+\]
+把数 $p,p+1,\dots,n$ 分成若干长度为 $p$ 的区间（除最后一个可能较短）：$\{p,p+1,\dots,2p-1\},\dots,\{p\lfloor n/p\rfloor,\dots,n\}$。注意在每个区间 $\Delta=[a\cdot p,\,a\cdot p+k]$ 内，所有满足 $x\in\Delta$ 的阶乘 $x!$ 有相同的 $p$ 进估值，记之为 $T=\nu_{p}\bigl((ap)!\bigr)$。
+
+我们断言在 $g(x)$（$x\in\Delta$）的估值中至少有 $(1-\varepsilon)(k+1)$ 个等于同一个数 $T$。确实，若 $j=0$ 或 $1\le j\le k$ 且 $f(j)$ 不被 $p$ 整除，则
+\[
+\frac{1}{(ap)!}+\frac{1}{(ap+1)!}+\cdots+\frac{1}{(ap+j)!}=\frac{1}{(ap)!}\cdot\frac{A}{B}
+\]
+其中 $A\equiv f(j)\pmod p$，$B\equiv g(j)\pmod p$，所以这个和与 $\frac{1}{(ap)!}$ 有相同的 $p$ 进估值，它严格小于和 $\sum_{i=0}^{ap-1}\frac{1}{i!}$ 的估值，这给出 $\nu_{p}\bigl(g(ap+j)\bigr)=\nu_{p}\bigl((ap)!\bigr)$。对每个段 $\Delta$ 用这一点，得 (1)。
+
+\vspace{4pt}
+现在，对所有非特殊素数用 (1)，得
+\[
+A\cdot g(1)g(2)\cdots g(n)\ge(1!\cdot 2!\cdots n!)^{1-\varepsilon},
+\]
+其中 $A=\prod_{p,k}p^{\nu_{p}(g(k))}$，$p$ 遍历非特殊素数，$k$ 从 $1$ 到 $n$。由于 $\nu_{p}(g(k))\le\nu_{p}(k!)=\sum_{i=1}^{\infty}\lfloor k/p^{i}\rfloor\le k$，得
+\[
+A\le\Bigl(\prod_{p}p\Bigr)^{1+2+\cdots+n}\le C^{n^{2}}
+\]
+对某常数 $C$。但若对所有 $n$ 有 $g(n)\le n^{0.999n}\le e^{n}n!^{0.999}$，则
+\[
+\log\bigl(A\cdot g(1)g(2)\cdots g(n)\bigr)\le O(n^{2})+0.999\log(1!\cdot 2!\cdots n!)<(1-\varepsilon)\log(1!\cdot 2!\cdots n!)
+\]
+对大 $n$ 成立，矛盾。
