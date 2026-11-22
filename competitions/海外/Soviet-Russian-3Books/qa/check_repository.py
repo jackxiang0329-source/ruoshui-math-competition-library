@@ -865,6 +865,47 @@ def main():
                 errors.append(
                     f"round18 historical duplicate proof keys changed: {volume} "
                     f"{duplicate_groups}")
+        # ROUND19_STRICT_REPAIR_QC: no new official source/proof IDs.
+        # Refuse to count a revised proof or Russian research draft as a new
+        # independently verified original question.
+        cont19 = progress.get("continuation_round_19", {})
+        if cont19:
+            lower = ROOT / BOOKS[1]
+            revised = lower / "solutions/continuation18-brouncker-continued-fraction.tex"
+            if not revised.is_file():
+                errors.append("round19 revised 17-p12 proof absent")
+            else:
+                revised_body = check_tex(revised, errors)
+                if SOLUTION.findall(revised_body) != ["17-p12"]:
+                    errors.append("round19 17-p12 proof ID duplicated or lost")
+                if "Brouncker" in revised_body and "\\url{" in revised_body:
+                    errors.append("round19 proof still depends on external Brouncker URL")
+                if "(-1)^n" not in revised_body or "(2n+1)!!" not in revised_body:
+                    errors.append("round19 exact alternating identity or double factorial missing")
+            russia = ROOT / BOOKS[2]
+            draft = russia / "drafts/rus262-zero-rigidity-and-analytic-series.draft.tex"
+            if not draft.is_file():
+                errors.append("round19 Russian 262 draft not found")
+            else:
+                draft_body = check_tex(draft, errors)
+                if SOLUTION.findall(draft_body):
+                    errors.append("round19 Russian 262 research draft contains formal proof ID")
+            if "rus262-zero-rigidity-and-analytic-series.draft.tex" in source(
+                    russia / "main.tex"):
+                errors.append("round19 non-counted Russian 262 draft accidentally compiled")
+            script = ROOT / "qa/test_math_regressions.py"
+            if not script.is_file():
+                errors.append("round19 math regression test script missing")
+            workflow = ROOT.parents[2] / ".github/workflows/soviet-russian-tex.yml"
+            if not workflow.is_file():
+                errors.append("round19 math regression GitHub workflow missing")
+            elif "qa/test_math_regressions.py" not in source(workflow):
+                errors.append("round19 math regression script not referenced in workflow")
+            if cont19.get("new_source_question_records") != 0 or (
+                    cont19.get("new_independent_solutions_or_refutations") != 0):
+                errors.append("round19 must not inflate proof/source totals")
+            if cont19.get("original_printed_answers_verified_this_round") != 0:
+                errors.append("round19 cannot claim original answer verification")
         if (legacy + actually_added + added8 + added9 + added10 + added11 + added12 + added13 + added14 + added15 + added16 + added17 + added18
                 != progress["total_solution_or_refutation_count"]):
             errors.append("historic batches + continuation07 through 18 totals mismatch")
