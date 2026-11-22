@@ -1,0 +1,446 @@
+% 第3/6轮下编新编严格证明（非原书印刷答案）。
+\chapter{加速第3轮下编：矩阵、二次型和多项式解析}
+
+\solproblem{MAT-55}{整数可逆矩阵的单位判别}
+设 \(A\) 的元素为整数。
+若 \(A^{-1}\) 也为整数矩阵，则
+\(1=\det A\,\det A^{-1}\) 是两个整数之积，
+所以 \(\det A=\pm1\)。
+反之若 \(\det A=\pm1\)，
+由伴随矩阵公式
+\(A^{-1}=(\det A)^{-1}\operatorname{adj}A\)
+以及余子式为整数，
+可知 \(A^{-1}\) 的全部元素均为整数。
+因此充要条件是 \(\boxed{\det A=\pm1}\)。
+
+\solproblem{MAT-56}{正矩阵与正逆矩阵只能是单项矩阵}
+由 \(MM^{-1}=I\)，
+对 \(i\ne j\) 有
+\[
+ 0=\sum_k m_{ik}(M^{-1})_{kj},
+\]
+每项均非负，故逐项为零。
+这说明一个正的 \(m_{ik}\)
+只可能与逆矩阵对应行唯一的正位置配对。
+结合可逆性得到每行每列恰有一个正元素。
+所以全部这类矩阵是
+\[
+ \boxed{M=PD},
+\]
+其中 \(P\) 为置换矩阵，
+\(D\) 为正对角矩阵。
+反之该形式的矩阵及其逆均非负。
+
+\solproblem{MAT-58}{带符号置换矩阵的有限阶}
+由每行恰有一个非零元、可逆性，
+可知每列也恰有一个非零元，
+且非零元均为 \(\pm1\)。
+于是 \(A\) 是正交的带符号置换矩阵，
+\(A^{-1}=A^T\)。
+带符号置换矩阵全体是有限群，
+故存在正整数 \(m\) 使 \(A^m=I\)。
+取 \(k=m-1\)（必要时取 \(2m-1\)），
+有 \(\boxed{A^k=A^{-1}=A^T}\)。
+
+\solproblem{MAT-59}{模行列式的有限群阶}
+令 \(d=|\det S|\in\mathbb N\)。
+因为 \(\det A=1\)，矩阵 \(A\)
+在有限群 \(\mathrm{GL}_n(\mathbb Z/d\mathbb Z)\)
+中有有限阶（若 \(d=1\) 则结论直接成立）。
+所以存在 \(m\ge1\) 和整数矩阵 \(K\) 使
+\(A^m-I=dK\)。
+于是
+\[
+ B^m=S^{-1}A^mS
+ =I+\frac{\operatorname{adj}(S)}{\det S}\,dKS.
+\]
+右侧每项均为整数矩阵，
+因为 \(d/\det S=\pm1\)。
+故某个 \(B^m\) 为整数矩阵。
+
+\solproblem{EUC-1}{总和不为零会强迫所有向量共线}
+记 \(S=\sum_{j=1}^{1983}v_j\)。
+条件称对每个 \(i\)，
+\(S-v_i\) 与 \(v_i\) 共线。
+若 \(S\ne0\)，则
+\(S=(S-v_i)+v_i\) 亦与 \(v_i\) 共线，
+从而全部 \(v_i\) 共线，
+与给定的非共线性矛盾。
+所以 \(\boxed{S=0}\)。
+
+\solproblem{EUC-2}{内积双线性展开}
+由
+\[
+ \|x+y+z\|^2
+ =\|x\|^2+\|y\|^2+\|z\|^2
+ +2(x,y)+2(y,z)+2(z,x)
+\]
+以及三个差向量平方的和为
+\[
+2(\|x\|^2+\|y\|^2+\|z\|^2)
+ -2(x,y)-2(y,z)-2(z,x),
+\]
+两式相加正好是题设左端。
+
+\solproblem{EUC-3}{等角单位向量提供显式构造}
+取平面上三个单位向量
+\[
+ (a_j,b_j)=
+ \left(\cos\frac{2\pi(j-1)}3,
+ \sin\frac{2\pi(j-1)}3\right)
+ \quad(j=1,2,3).
+\]
+由三等分圆周的对称性，
+\(\sum a_jb_j=0\) 且
+\(\sum a_j^2=\sum b_j^2=3/2\)。
+因此由 \(a_j\) 组成的三维向量与由
+\(b_j\) 组成的三维向量正交并等长。
+
+\solproblem{EUC-6}{Lagrange叉积恒等式}
+对三维向量有
+\[
+ (a\times b)\cdot(c\times d)
+ =(a\cdot c)(b\cdot d)-(a\cdot d)(b\cdot c).
+\]
+将 \(a,b,c,d\) 分别替为
+\(x_1,x_2,y_1,y_2\)，
+即得题设二阶行列式恒等式。
+
+\solproblem{EUC-7}{Gram行列式与混合行列式}
+将三个 \(x_i\) 作为列组成 \(X\)，
+三个 \(y_i\) 作为列组成 \(Y\)。
+两个 Gram 矩阵为 \(X^TX\)、\(Y^TY\)，
+混合内积矩阵为 \(X^TY\)。
+因此
+\[
+ \det(X^TX)\det(Y^TY)
+ =(\det X)^2(\det Y)^2
+ =\det(X^TY)^2.
+\]
+故恒等式成立。
+
+\solproblem{EUC-14}{全一矩阵减单位矩阵的惯性指数}
+令 \(J\) 为全一矩阵。
+所给矩阵为 \(J-I_n\)。
+在向量 \((1,\ldots,1)^T\) 方向上，
+其特征值为 \(n-1\)；
+在垂直于它的 \(n-1\) 维子空间上，
+特征值为 \(-1\)。
+故 \(n\ge2\) 时正惯性指数为1，
+负惯性指数为 \(n-1\)，零指数为0。
+\(n=1\) 时零指数为1。
+
+\solproblem{EUC-15}{Perron向量的严格正性}
+由 \(A\) 对称，最大特征值等于
+单位球面上 Rayleigh 商的最大值。
+取达到最大值的实向量 \(v\)。
+因所有 \(a_{ij}>0\)，
+以逐项绝对值向量 \(|v|\) 替换 \(v\)
+不会减小二次型，且若 \(v\) 中有异号非零项
+则会严格增大，所以最大值可以由非负向量取到。
+若非负特征向量某分量为零，
+则 \((Av)_i=\sum_ja_{ij}v_j>0\)，
+与 \((Av)_i=\lambda_{\max}v_i=0\) 矛盾。
+故特征向量所有分量严格正。
+
+\solproblem{EUC-19}{正定矩阵与逆矩阵迹的乘积}
+设 \(A\) 的特征值为
+\(\lambda_1,\ldots,\lambda_n>0\)。
+由 Cauchy--Schwarz 不等式
+\[
+ (\operatorname{tr}A)(\operatorname{tr}A^{-1})
+ =\left(\sum_i\lambda_i\right)
+ \left(\sum_i\lambda_i^{-1}\right)
+ \ge\left(\sum_i1\right)^2=n^2.
+\]
+
+\solproblem{EUC-20}{实斜对称矩阵的非负行列式}
+若 \(A^T=-A\) 且 \(n\) 为奇数，
+则 \(\det A=\det(-A)=(-1)^n\det A=-\det A\)，
+故行列式为0。
+若 \(n\) 为偶数，
+实斜对称矩阵可作正交变换化为
+若干个块
+\(\begin{pmatrix}0&-\lambda_j\\\lambda_j&0\end{pmatrix}\)，
+每块行列式为 \(\lambda_j^2\ge0\)。
+其乘积非负。
+
+\solproblem{EUC-21}{正交分解下的正定性}
+对任何 \(u\in\mathbb R^m\)，
+\[
+ u^T(AA^T+B^TB)u
+ =\|A^Tu\|^2+\|Bu\|^2\ge0.
+\]
+若等号成立，则
+\(u\in\ker A^T=(\operatorname{im}A)^\perp\)，
+且 \(u\in\ker B=\operatorname{im}A\)。
+两者交只有0，故 \(u=0\)。
+所以 \(AA^T+B^TB\) 正定。
+
+\solproblem{EUC-23}{正定矩阵行列式的超可加性}
+令 \(C=A^{-1/2}BA^{-1/2}\)，
+其特征值 \(\lambda_i>0\)。
+Maclaurin不等式给出
+\[
+ \prod_{i=1}^n(1+\lambda_i)^{1/n}
+ \ge1+\left(\prod_{i=1}^n\lambda_i\right)^{1/n}.
+\]
+乘以 \((\det A)^{1/n}\)，
+得到 Minkowski 行列式不等式
+\[
+ \det(A+B)^{1/n}\ge
+ \det A^{1/n}+\det B^{1/n}.
+\]
+两边取 \(n\) 次幂，
+得到 \(\det(A+B)\ge\det A+\det B\)。
+
+\solproblem{EUC-24}{成对零乘积给出正交值域}
+因为 \(A_i,A_j\) 对称且
+\(A_iA_j=0\)（\(i\ne j\)），
+对任意向量 \(u,v\) 有
+\[
+ (A_i u)\cdot(A_j v)
+ =u^TA_iA_jv=0.
+\]
+故各 \(\operatorname{im}A_i\)
+为 \(\mathbb R^n\) 的两两正交子空间。
+它们维数之和至多为 \(n\)，
+即秩之和至多为 \(n\)。
+
+\solproblem{EUC-25}{外代数中的Cauchy--Schwarz}
+将 \(X\) 的各行记为 \(x_1,\ldots,x_n\)，
+\(Y\) 的各行记为 \(y_1,\ldots,y_n\)。
+在第 \(n\) 外幂空间应用 Cauchy--Schwarz，
+\[
+ |\det(XY^T)|^2
+ =|\langle x_1\wedge\cdots\wedge x_n,
+ y_1\wedge\cdots\wedge y_n\rangle|^2
+ \le\|x_1\wedge\cdots\wedge x_n\|^2
+ \|y_1\wedge\cdots\wedge y_n\|^2.
+\]
+两范数平方恰为
+\(\det(XX^T)\)、\(\det(YY^T)\)，
+得所求不等式。
+
+\solproblem{EUC-26}{交叠面积矩阵是Gram矩阵}
+令 \(D_i\subset\mathbb R^2\)
+为第 \(i\) 个圆盘，
+并在 \(L^2(\mathbb R^2)\) 中取指示函数
+\(u_i=\mathbf1_{D_i}\)。
+则
+\[
+ a_{ij}=\operatorname{Area}(D_i\cap D_j)
+ =\int_{\mathbb R^2}u_i u_j
+ =\langle u_i,u_j\rangle.
+\]
+故 \(A\) 是 Gram 矩阵，
+正半定，从而 \(\det A\ge0\)。
+
+\solproblem{EUC-27}{非扩张幂等仿射映射是正交投影}
+记 \(P(x)=Tx+b\)。
+由 \(P^2=P\)，有 \(T^2=T\)；
+由非扩张性，算子范数 \(\|T\|\le1\)。
+若 \(u\in\operatorname{im}T\)、
+\(v\in\ker T\)，则
+\(T(u+tv)=u\)，
+所以
+\[
+ \|u\|\le\|u+tv\|
+\]
+对所有实数 \(t\) 成立。
+展开平方可知 \(u\cdot v=0\)。
+于是 \(\operatorname{im}T\perp\ker T\)，
+\(T\) 是正交投影；
+\(P\) 是到其固定点仿射子空间的正交投影。
+
+\solproblem{POLY-2}{不同平方的多项式次数下界}
+有
+\(p^2-q^2=(p-q)(p+q)\)。
+若其不为零，
+至少一个因子 \(p-q,p+q\)
+仍为 \(n\) 次：
+否则两者的和 \(2p\)
+也不可能有次数 \(n\)，矛盾。
+另一非零因子次数至少0，
+故乘积次数不小于 \(n\)。
+
+\solproblem{POLY-3}{首一多项式的形式平方根}
+求首一 \(n\) 次多项式
+\(q(x)=x^n+b_1x^{n-1}+\cdots+b_n\)，
+从 \(x^{2n-1}\) 项起逐项比较
+\(q(x)^2\) 与 \(p(x)\) 的前 \(n\) 个系数。
+每步新系数 \(b_j\) 前系数为2，
+所以唯一可递推确定 \(b_1,\ldots,b_n\)。
+此时 \(p-q^2\) 所有次数
+\(\ge n\) 的系数均为0。
+故 \(r=p-q^2\) 的次数小于 \(n\)。
+
+\solproblem{POLY-4}{高斯二项式的整除性}
+设
+\(F_m(x)=\prod_{j=1}^m(1-x^j)\)。
+由高斯二项式
+\[
+ \begin{bmatrix}k+\ell\\k\end{bmatrix}_x
+ =\frac{F_{k+\ell}(x)}{F_k(x)F_\ell(x)}
+ \in\mathbb Z[x],
+\]
+以及 \(k+\ell\le n\)，
+\[
+ \frac{F_n}{F_kF_\ell}
+ =\begin{bmatrix}k+\ell\\k\end{bmatrix}_x
+ \prod_{j=k+\ell+1}^n(1-x^j)
+ \in\mathbb Z[x].
+\]
+所有因子 \(x^j-1\) 与 \(1-x^j\)
+仅差符号，不影响整除。
+
+\solproblem{POLY-5}{复合交换使平方差可整除}
+由多项式恒等式
+\(P(u)-P(v)\) 可被 \(u-v\) 整除，
+并利用 \(p(q(x))=q(p(x))\)，可写
+\[
+ p(p(x))-q(q(x))
+ =[p(p(x))-p(q(x))]
+ +[q(p(x))-q(q(x))].
+\]
+两个方括号都被 \(p(x)-q(x)\) 整除，
+故原多项式也被它整除。
+
+\solproblem{POLY-7}{构造两个严格递增多项式}
+设待表示的任意多项式为 \(p\)，
+选取多项式 \(h\) 满足
+\(h'(x)=[p'(x)]^2+p'(x)+1
+ =(p'(x)+\tfrac12)^2+\tfrac34>0\)。
+因此 \(h\) 在实轴严格递增。
+另一方面
+\((p+h)'(x)=[p'(x)+1]^2\ge0\)，
+该导数不可能在非退化区间恒为零，
+故 \(p+h\) 也严格递增。
+于是 \(p=(p+h)-h\)
+是两个严格递增多项式之差。
+
+\solproblem{POLY-9}{非负实多项式等于两个平方之和}
+若 \(p\equiv0\) 结论显然。
+否则它的实根均具有偶数重数；
+非实复根成共轭对。
+将复根分组可写成
+\[
+ p(x)=c\,r(x)^2
+ \prod_j[(x-a_j)^2+b_j^2],\qquad c>0.
+\]
+每个二次因子是实多项式平方和，
+且两个平方和的乘积仍为平方和：
+\[
+(u^2+v^2)(s^2+t^2)
+ =(us-vt)^2+(ut+vs)^2.
+\]
+反复应用并吸收 \(c r(x)^2\)，
+得 \(p=q^2+r_1^2\)。
+
+\solproblem{POLY-11}{两三角多项式代数相关}
+令 \(z=e^{it}\)。
+任意三角多项式均为 \(z,z^{-1}\)
+的 Laurent 多项式：
+\(p(t)=P(z)/z^m\)、\(q(t)=Q(z)/z^k\)。
+因为复数域上的一元有理函数域
+\(\mathbb C(z)\) 的超越次数为1，
+两个元素 \(p,q\) 在该域中代数相关。
+故存在非零多项式 \(R(X,Y)\)
+使 \(R(p(t),q(t))\equiv0\)。
+若系数要求实数，取其共轭乘积即可。
+
+\solproblem{POLY-15}{根的成对反对称求和}
+令
+\(p(x)=c\prod_{j=1}^n(x-x_j)\)，根互异。
+在根 \(x_i\) 有
+\[
+ \frac{p''(x_i)}{p'(x_i)}
+ =2\sum_{j\ne i}\frac1{x_i-x_j}.
+\]
+对所有 \(i\) 求和。
+对于每对 \(i<j\)，
+相应两项
+\(1/(x_i-x_j)+1/(x_j-x_i)=0\)。
+故总和为0。
+
+\solproblem{POLY-18}{介值定理分段参数证明}
+令
+\(f_a(x)=12x^3+12ax^2-8ax-3\)。
+有 \(f_a(0)=-3<0\)，
+\[
+ f_a(1)=9+4a,\qquad
+ f_a(1/2)=-\frac32-a.
+\]
+若 \(a\ge-9/4\)，则 \(f_a(1)\ge0\)，
+区间 \((0,1]\) 上有零点；
+当 \(a=-9/4\) 时
+\(f_a(1/2)=3/4>0\)，
+故零点实际落在 \((0,1/2)\)。
+若 \(a<-9/4\)，则
+\(f_a(1/2)>3/4>0\)，
+零点同样位于 \((0,1/2)\)。
+因此对所有 \(a\) 都存在开区间 \((0,1)\) 内的实根。
+
+\solproblem{POLY-25}{单位根之和}
+若 \(\omega=e^{2\pi i/1982}\)，
+1982次单位根是 \(\omega^k\)，
+\(k=0,\ldots,1981\)。
+因为 \(\omega\ne1\) 且 \(\omega^{1982}=1\)，
+\[
+ \boxed{\sum_{k=0}^{1981}\omega^k
+ =\frac{1-\omega^{1982}}{1-\omega}=0}.
+\]
+
+\solproblem{POLY-27}{Lagrange基函数的正负号选择}
+令 \(u=p(-1),v=p(0),w=p(1)\in[0,1]\)。
+二次 Lagrange 插值给出
+\[
+ p(x)=u\frac{x(x-1)}2+v(1-x^2)
+ +w\frac{x(x+1)}2.
+\]
+当 \(0\le x\le1\)，
+第一系数非正，另两系数非负。
+所以
+\[
+ p(x)\le1-x^2+\frac{x(x+1)}2
+ =1+\frac x2-\frac{x^2}2
+ \le\frac98.
+\]
+在 \(x=1/2\) 且 \(u=0,v=w=1\) 时达到等号。
+
+
+\solproblem{POLY-29}{单位根正交性消去交叉项}
+将 \(p(z)=\sum_{j=0}^na_jz^j\) 代入。
+由 \(m>n\) 及单位根正交恒等式
+\[
+ \sum_{k=1}^m e^{2\pi ik(j-\ell)/m}
+ =\begin{cases}m,&j=\ell,\\0,&j\ne\ell,\end{cases}
+ \quad(0\le j,\ell\le n),
+\]
+得
+\[
+ F(r)=m\sum_{j=0}^n|a_j|^2r^{2j}.
+\]
+由于 \(p\) 次数为 \(n>0\)，\(a_n\ne0\)，
+因此对 \(r>0\) 有 \(F'(r)>0\)，即严格递增。
+
+\solproblem{POLY-34}{有限维范数等价给出一致正下界}
+令 \(x=b+ut\)，其中 \(0\le t\le1\)。
+则
+\[
+ u^{-n}p(b+ut)=t^n+\sum_{j=0}^{n-1}c_jt^j
+\]
+是首一 \(n\) 次多项式。
+在有限维空间 \(\mathcal P_n\) 上，
+积分范数
+\(\|q\|_1=\int_0^1|q(t)|\,\mathrm dt\)
+与系数的欧氏范数等价。
+因此存在 \(c_n>0\)，使每个首项系数为1
+的多项式满足 \(\|q\|_1\ge c_n\)
+（例如由线性泛函“取最高次项系数”的有界性）。
+于是
+\[
+ \int_b^{b+u}|p(x)|\,\mathrm dx
+ =u^{n+1}\int_0^1|u^{-n}p(b+ut)|\,\mathrm dt
+ \ge c_nu^{n+1}.
+\]
