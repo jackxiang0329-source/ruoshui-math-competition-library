@@ -33,3 +33,5 @@
 三书项目入口：[Soviet-Russian-3Books](competitions/海外/Soviet-Russian-3Books/README.md) · [第18轮严格质检](competitions/海外/Soviet-Russian-3Books/QC_CONTINUATION_18.md) · [进度账本](competitions/海外/Soviet-Russian-3Books/progress.json)。
 
 截至2026-11-22：三书主体已有 **1155条来源记录、1157条数学分析／严格反例／条件性结果记录**，另有独立附录27题与26条解析。下编316个来源ID均已有相应分析或明确“同上题”的交叉引用；**这不代表原著全书收录、全部答案严格终审或XeLaTeX编译已通过**。原三本扫描PDF尚未恢复，仍需来源逐页质检。
+
+**三书第19轮复核：** 下编17-p12已由外引Brouncker公式改为自包含反正切级数及严格余项证明；俄罗斯第262题增加有限时间斜率爆破与负高度分支转向定理（仍属不计数研究稿）；新增数学精确回归测试。保持三书主体 **1155来源／1157解析记录**，含附录 **1182来源／1183解析记录**。详见[第19轮质检报告](competitions/海外/Soviet-Russian-3Books/QC_CONTINUATION_19.md)。
