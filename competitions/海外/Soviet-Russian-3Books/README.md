@@ -384,3 +384,13 @@ GitHub Actions尝试 [44999078810](https://github.com/jackxiang0329-source/ruosh
 
 **俄罗斯第262题专项补证：** [零点刚性与双参数局部解析级数研究稿](Russia-546-早期俄罗斯/drafts/rus262-zero-rigidity-and-analytic-series.draft.tex) 已推送，保持`drafts/`未计数状态，不冒充原书完整终审通解。
 [查看第18轮质检说明](QC_CONTINUATION_18.md) · [三书全部已录来源ID交叉审计](qa/ROUND18_THREE_VOLUME_SOURCE_MATCH.md) · [最新进度账本](progress.json)
+
+## 第19轮：严格质检升级与第262题定性证明（2026-11-22）
+
+本轮不添加未经原书扫描核准的新题源，也不通过重复答案增加统计数字。三书主体继续为 **1,155条来源／1,157条分析记录**，独立附录另27题／26解，含附录共 **1,182条来源／1,183条分析**。
+
+- **下编17-p12** 已修订成完全自包含证明：`q_n=(2n+1)!!`，`p_n/q_n=Σ_{k=0}^n(-1)^k/(2k+1)`，误差恰为`(-1)^n∫_0^1 t^(2n+2)/(1+t²)dt`；不再借用Brouncker公式。
+- **俄罗斯《546题》第262题** 的非计数草稿进一步证明：正高度、非负初速度前向必发生有限时间斜率爆破；负高度、负初速度必在有限时间转向。依旧保留在 `drafts/`，未编入主书、不计为完整原著答案。
+- **严格质量验证** 新增 [纯Python精确数学回归测试](qa/test_math_regressions.py)，并接入原有GitHub Actions工作流。已独立执行等价的有理数恒等式、积分面积及Taylor残差计算，不能冒称Actions真实跑通；XeLaTeX和原书扫描核验仍待完成。
+
+完整记录见[第19轮质检报告](QC_CONTINUATION_19.md)；最新累计及置信度分层见[进度JSON](progress.json)。
