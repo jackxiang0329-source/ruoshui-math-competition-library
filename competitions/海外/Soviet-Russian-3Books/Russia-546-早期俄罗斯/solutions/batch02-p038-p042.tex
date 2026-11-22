@@ -1,0 +1,533 @@
+% 《546个早期俄罗斯大学生数学竞赛题》，实际PDF38—42页。
+% 独立推导，保留来源题号；与原书印刷答案尚未逐题对应。
+\chapter{早期俄罗斯：积分、分析及级数新编证明}
+
+\solproblem{170}{Chebyshev 同向单调积分不等式}
+将两侧之差记为 \(D\)，则展开双重积分得到
+\[
+ 2D=\int_0^1\!\int_0^1
+ [f(x)-f(y)][g(x)-g(y)]\,\mathrm dx\,\mathrm dy.
+\]
+若 \(f,g\) 同为非减或同为非增，
+任意 \(x,y\) 时两括号同号，
+故被积函数非负，\(D\ge0\)。
+
+\solproblem{171}{带指数核的区间积分上界}
+令
+\(K(t)=\int_\mathbb R e^{-|t-x|}f(x)\,\mathrm dx\le1\)。
+由 Tonelli 定理有
+\[
+\int_a^bK(t)\,\mathrm dt+K(a)+K(b)
+=\int_\mathbb Rf(x)\left(
+ \int_a^be^{-|t-x|}\,\mathrm dt+
+ e^{-|a-x|}+e^{-|b-x|}\right)\mathrm dx.
+\]
+括号对 \(x\in[a,b]\) 恒等于2，
+对其它点为非负数，因此左侧至少为
+\(2\int_a^bf(x)\,\mathrm dx\)。
+又题设使它不超过 \(b-a+2\)，
+所以得到
+\[
+ \boxed{\int_a^bf(x)\,\mathrm dx
+ \le\frac{b-a}{2}+1}.
+\]
+
+\solproblem{172}{恒号与变号两种情形}
+如果 \(f\) 在 \([0,1]\) 上恒号，
+则
+\(\int|f|=|\int f|\)，结论显然。
+如果 \(f\) 变号，由连续性存在 \(c\)
+使 \(f(c)=0\)。
+对任意 \(x\)，
+\[
+ |f(x)|=\left|\int_c^xf'(t)\,\mathrm dt\right|
+ \le\int_0^1|f'(t)|\,\mathrm dt.
+\]
+积分整个 \([0,1]\) 即得
+\(\int_0^1|f|
+ \le\int_0^1|f'|\)。
+两种情形合并恰得题设的最大值上界。
+
+\solproblem{173}{两端为零的 Lipschitz 三角形比较}
+设 \(M=\max_{[a,b]}|f'|\)。
+由 \(f(a)=f(b)=0\)，
+\[
+ |f(x)|\le M\min\{x-a,b-x\}.
+\]
+因此
+\[
+ \int_a^b|f(x)|\,\mathrm dx
+ \le M\int_a^b\min\{x-a,b-x\}\,\mathrm dx
+ =M\frac{(b-a)^2}{4}.
+\]
+整理即得题设下界。
+
+\solproblem{174}{Cauchy--Schwarz 直接估计}
+由微积分基本定理，
+\(\int_0^1f'(x)\,\mathrm dx=1\)。
+Cauchy--Schwarz 给出
+\[
+ 1=\left(\int_0^1 f'(x)\,\mathrm dx\right)^2
+ \le\left(\int_0^1 1^2\,\mathrm dx\right)
+ \left(\int_0^1f'(x)^2\,\mathrm dx\right).
+\]
+所以积分不小于1，等号在 \(f'\equiv1\) 时成立。
+
+\solproblem{175}{积分倒数代换消去指数参数}
+令
+\(I_\alpha=\int_0^\infty
+ [(1+x^2)(1+x^\alpha)]^{-1}\mathrm dx\)。
+被积函数在0处不大于1，
+在无穷远处不大于 \(1/(1+x^2)\)，
+因此对任意实数 \(\alpha\) 均收敛。
+作代换 \(x=1/t\)，得
+\[
+ I_\alpha=\int_0^\infty
+ \frac{t^\alpha}{(1+t^2)(1+t^\alpha)}\,\mathrm dt.
+\]
+与原式相加：
+\[
+ 2I_\alpha=\int_0^\infty\frac{\mathrm dt}{1+t^2}
+ =\frac\pi2,
+\quad\boxed{I_\alpha=\frac\pi4}.
+\]
+
+\solproblem{176}{线段上的基本微积分公式}
+对固定 \((x,y)\)，令 \(h(t)=f(tx,ty)\)，
+\(t\in[0,1]\)，则 \(h\in C^1\)，且
+\[
+ h'(t)=xf_x(tx,ty)+yf_y(tx,ty).
+\]
+因 \(h(0)=f(0,0)=0\)，
+\[
+ f(x,y)=h(1)-h(0)
+ =\int_0^1h'(t)\,\mathrm dt,
+\]
+正是所求表达式。
+
+\solproblem{178}{Abel 分部积分保留瑕积分收敛}
+令 \(g(x)=xf(x)\)。
+题设意味着
+\(G(R)=\int_1^Rg(x)\,\mathrm dx\)
+当 \(R\to\infty\) 有有限极限，
+故 \(G(R)\) 有界。
+由分部积分（\(R>1\)）
+\[
+ \int_1^Rf(x)\,\mathrm dx
+ =\int_1^R\frac{g(x)}x\,\mathrm dx
+ =\frac{G(R)}R+\int_1^R\frac{G(x)}{x^2}\,\mathrm dx.
+\]
+第一项趋零，第二项由于 \(G\) 有界而绝对收敛，
+故 \(\int_1^\infty f\) 收敛。
+
+\solproblem{179}{连续正函数的窄峰反例}
+在每个整数 \(n\ge1\) 附近放置三角形尖峰 \(h_n\)，
+其峰高为1，底宽为 \(2^{-n}\)，支集两两不交。
+令
+\(f(x)=e^{-x}+\sum_{n\ge1}h_n(x)\)。
+尖峰族局部有限，故 \(f\) 连续且严格正；
+\[
+ \int_0^\infty f(x)\,\mathrm dx
+ \le1+\sum_{n\ge1}2^{-n-1}<\infty.
+\]
+但 \(f(n)\ge1\)（每个 \(n\)），
+所以 \(f(x)\not\to0\)。答案为存在。
+
+\solproblem{180}{Lipschitz 连续配合非负可积性}
+由 \(|f'|\le2\)，函数是2-Lipschitz。
+反设 \(f(x)\not\to0\)。
+存在 \(\varepsilon>0\) 和 \(x_k\to\infty\)，
+使 \(f(x_k)\ge\varepsilon\)。
+以逐次稀疏抽取使区间
+\([x_k-\varepsilon/8,x_k+\varepsilon/8]\)
+两两不交。
+Lipschitz 性保证在这些区间内
+\(f(x)\ge\varepsilon/2\)。
+因此 \(\int_0^\infty f\) 至少含无穷多个
+相同的正面积下界，矛盾。
+故 \(\boxed{f(x)\to0}\)。
+
+\solproblem{181}{三角函数零点附近的峰宽比较}
+记 \(t_k=\pi/2+k\pi\) 为余弦零点。
+对每个 \(k\) 足够大，在
+\(|x-t_k|\le\pi/4\) 时
+\(\cos^2x\asymp(x-t_k)^2\)，且 \(x\asymp t_k\)。
+因此对常数 \(c,C>0\)，
+(a) 在每个零点附近的一段积分
+被 \(C\int_{-\pi/4}^{\pi/4}
+ [1+t_k^4u^2]^{-1}\mathrm du\)
+控制，大小为 \(O(t_k^{-2})\)。
+远离零点的部分贡献也为 \(O(t_k^{-4})\)，
+故 (a) 由 \(\sum k^{-2}\) 比较而收敛。
+(b) 在每个零点附近，
+\[
+ \int_{|x-t_k|\le c/t_k}
+ \frac{x\,\mathrm dx}{1+x^2\cos^2x}
+ \ge c_0>0
+\]
+（因为 \(x\asymp t_k\)，
+分母在此小区间内一致有界，
+区间长为 \(2c/t_k\)）。
+有无限多个互不重叠的这样的区间，
+故 (b) 发散到 \(+\infty\)。
+
+\solproblem{182}{交替增长区间的平均值}
+在 \([(n-1)^2,n^2)\) 上
+\(f(x)=(-1)^{n-1}\)，区间长 \(2n-1\)。
+在右端 \(t=N^2\) 处有
+\[
+ \int_0^{N^2}f(x)\,\mathrm dx
+ =\sum_{n=1}^N(-1)^{n-1}(2n-1)
+ =(-1)^{N-1}N.
+\]
+故在平方端点，平均为 \(\pm1/N\to0\)。
+若 \(N^2\le t<(N+1)^2\)，
+与最近端点的积分之差绝对值至多 \(2N+1\)，
+因此整个积分绝对值为 \(O(N)\)，
+而 \(t\ge N^2\)。
+所以 \(\boxed{t^{-1}\int_0^tf(x)\,\mathrm dx\to0}\)。
+
+\solproblem{183}{正弦零点与临界指数2}
+设 \(k\ge1\)，考虑
+\(I_k=[k\pi-\pi/2,k\pi+\pi/2]\)。
+此处 \(x\asymp k\)，且
+\(\sin^2x\asymp(x-k\pi)^2\)。
+对 \(\alpha>0\)，有
+\[
+ \int_{I_k}\frac{\mathrm dx}
+ {1+x^\alpha\sin^2x}
+ \asymp
+ \int_{-\pi/2}^{\pi/2}\frac{\mathrm du}
+ {1+k^\alpha u^2}
+ \asymp k^{-\alpha/2}.
+\]
+因此当且仅当 \(\alpha/2>1\)
+即 \(\alpha>2\) 时级数求和收敛。
+若 \(\alpha\le0\)，在大 \(x\) 上
+\(0<x^\alpha\le1\)，被积函数至少为 \(1/2\)，
+显然发散。
+故
+\[
+ \boxed{\text{该积分收敛当且仅当 }\alpha>2}.
+\]
+
+\solproblem{184}{小指数积分的指数极限}
+因 \(f>0\) 连续，
+\(u=\ln f\) 有界连续。
+当 \(n\to\infty\) 时
+\(e^{u/n}=1+u/n+O(n^{-2})\)
+且余项一致。
+于是
+\[
+ \int_0^1 f(x)^{1/n}\,\mathrm dx
+ =1+\frac1n\int_0^1\ln f(x)\,\mathrm dx+O(n^{-2}).
+\]
+取自然对数，乘以 \(n\)，得到
+\[
+ \boxed{\lim_{n\to\infty}
+ \left(\int_0^1f^{1/n}\right)^n
+ =\exp\left(\int_0^1\ln f(x)\,\mathrm dx\right)}.
+\]
+
+\solproblem{185}{有限区间 \(L^p\) 范数趋向一致范数}
+令 \(M=\max_{[0,1]}|f|\)。
+因 \(|f|\le M\) 且区间长度为1，
+题设表达式不大于 \(M\)。
+给定 \(\varepsilon>0\)，
+由连续性在达到最大值的点附近有一个长度
+\(c_\varepsilon>0\) 的子区间
+满足 \(|f|\ge M-\varepsilon\)。
+故
+\[
+ \left(\int_0^1|f|^p\right)^{1/p}
+ \ge(M-\varepsilon)c_\varepsilon^{1/p}
+ \longrightarrow M-\varepsilon.
+\]
+令 \(\varepsilon\to0\)，
+得极限为 \(\boxed M\)。
+
+\solproblem{187}{正交于所有低次多项式的符号变化}
+若 \(f\equiv0\)，单独视为退化情形。
+若 \(f\not\equiv0\)，假设它在 \((a,b)\)
+至多变号 \(m\le N\) 次，
+相应变号点为 \(t_1<\cdots<t_m\)。
+取
+\(p(x)=\pm\prod_{j=1}^m(x-t_j)\)，
+选择总体正负号使
+\(p(x)f(x)\ge0\) 对所有 \(x\) 成立，
+且因 \(f\) 连续不恒零，这个乘积在某开区间严格正。
+所以
+\(\int_a^bp(x)f(x)\,\mathrm dx>0\)。
+但 \(\deg p=m\le N\)，
+题设对所有 \(k=0,\ldots,N\)
+的矩为零，推出该积分为零，矛盾。
+因此至少有 \(N+1\) 次变号。
+
+\solproblem{188}{长度为一的积分恒零强迫周期性}
+由连续性与 Leibniz 积分求导法则，
+\[
+ \frac{\mathrm d}{\mathrm dx}
+ \int_x^{x+1}f(t)\,\mathrm dt
+ =f(x+1)-f(x).
+\]
+左端因题设恒为零而导数为零，
+故 \(f(x+1)=f(x)\) 对所有 \(x\) 成立。
+因此 \(1\) 是 \(f\) 的一个周期。
+
+\solproblem{189}{端点为1的导数界导致积分大于1}
+若存在题设函数，由 \(|f'|\le1\)
+与两端 \(f(0)=f(2)=1\)，得到
+\[
+ f(x)\ge1-x,\qquad f(x)\ge x-1,
+\]
+故 \(f(x)\ge|x-1|\ge0\)。
+因此
+\(\int_0^2f(x)\,\mathrm dx\ge1\)。
+而原书要求该积分绝对值不超过1，
+于是必须在整个区间处处取等
+\(f(x)=|x-1|\)（由连续性）。
+可是此函数在 \(x=1\) 不可微，
+与题设 \(f\in C^1\) 矛盾。
+所以这样的 \(f\) 不存在。
+
+\solproblem{190}{均匀分布点列的阶梯函数逼近}
+题设给出对每个 \((a,b)\subset[0,1]\)，
+点列在该区间的出现频率趋于 \(b-a\)。
+首先对分段常数函数 \(g\)（端点取值任意）：
+\[
+ \frac1n\sum_{k=1}^ng(x_k)
+ \longrightarrow\int_0^1g(x)\,\mathrm dx.
+\]
+因为连续函数 \(f\) 在紧区间上一致连续，
+可在任意精度 \(\varepsilon\) 内
+用阶梯函数 \(g\) 一致逼近它。
+于是两边对应的平均与积分误差都不大于
+\(\varepsilon\)，先令 \(n\to\infty\)，
+再令 \(\varepsilon\to0\)，得到所需极限。
+
+\solproblem{191}{左黎曼和的首阶误差}
+记 \(h=1/n\)。由 \(f\in C^2\)，在每小段
+\[
+ \int_{kh}^{(k+1)h}f(t)\,\mathrm dt
+ =hf(kh)+\frac{h^2}{2}f'(kh)+O(h^3)
+\]
+且余项对 \(k\) 一致。
+求和再乘以 \(n\)，得
+\[
+ n\left[\int_0^1f-
+ \frac1n\sum_{k=0}^{n-1}f(k/n)\right]
+ =\frac1{2n}\sum_{k=0}^{n-1}f'(k/n)+O(n^{-1}).
+\]
+右侧趋于
+\(\tfrac12\int_0^1f'(t)\mathrm dt
+ =\boxed{(f(1)-f(0))/2}\)。
+
+\solproblem{192}{所有上半圆线积分消失的局部含义}
+任取中心 \((x_0,y_0)\)，令半径 \(R\to0^+\)。
+沿上半圆从左端到右端，
+积分中主阶项为
+\(\int_LP\,\mathrm dx=2R P(x_0,y_0)+o(R)\)，
+而
+\(\int_LQ\,\mathrm dy=o(R)\)，
+因为两个端点的 \(y\) 相等。
+积分恒零，因此 \(P(x_0,y_0)=0\)。
+中心任意，故 \(P\equiv0\)。
+于是对每个上半圆
+\(\int_LQ\,\mathrm dy=0\)。
+加上两端连成的水平直线（上面 \(\mathrm dy=0\)），
+应用 Green 定理：
+\[
+ \int_LQ\,\mathrm dy
+ =\pm\iint_{\text{上半圆盘}}Q_x(x,y)\,\mathrm dx\,\mathrm dy=0.
+\]
+任意小半圆盘的积分均为零，
+除以半圆面积并令 \(R\to0^+\)，
+由 \(Q_x\) 连续得到
+\(Q_x(x_0,y_0)=0\)。
+故 \(\boxed{P\equiv0,\ Q_x\equiv0}\)。
+
+\solproblem{193}{积分均值局部上界迫使零函数}
+固定内点 \(x\in(a,b)\)，
+取 \(h>0\) 足够小。
+题设给出
+\[
+ \left|\frac1h\int_x^{x+h}f(t)\,\mathrm dt\right|
+ \le Mh^\delta\longrightarrow0.
+\]
+由 \(f\) 连续，左侧趋于 \(|f(x)|\)，
+故 \(f(x)=0\)。
+端点再由连续性推出 \(f(a)=f(b)=0\)，
+即 \(f\equiv0\)。
+
+\solproblem{195}{凸曲线管状坐标的 Steiner 积分}
+当 \(a\) 小于曲线的最小曲率半径时，
+可用曲线弧长 \(s\) 与有符号法向距离 \(t\)
+参数化管状邻域。
+Jacobian 为 \(1+\kappa(s)t\)，
+其中曲线的曲率取适当方向的正号，
+所以
+\[
+ \iint_{|\rho|\le a}\rho\,\mathrm dx\,\mathrm dy
+ =\int_{\partial D}\int_{-a}^a
+ t[1+\kappa(s)t]\,\mathrm dt\,\mathrm ds.
+\]
+奇函数项积分为零，余项是
+\[
+ \frac{2a^3}{3}
+ \int_{\partial D}\kappa(s)\,\mathrm ds.
+\]
+光滑简单闭凸曲线的总转角为 \(2\pi\)，
+故结果是 \(\boxed{\frac43\pi a^3}\)。
+
+\solproblem{196}{球面对旋转不变测度}
+令 \(v=(a,b,c)\)，\(R=\|v\|\)。
+若 \(R=0\)，两边均为 \(4\pi f(0)\)。
+若 \(R>0\)，选择旋转坐标系使 \(v\)
+指向新 \(z\) 轴，则
+\(v\cdot(x,y,z)=R\cos\theta\)。
+球面面积元为
+\(\sin\theta\,\mathrm d\theta\,\mathrm d\varphi\)。
+因此
+\[
+ \iint_Sf(v\cdot x)\,\mathrm dS
+ =2\pi\int_0^\pi f(R\cos\theta)\sin\theta\,\mathrm d\theta
+ =\boxed{2\pi\int_{-1}^1f(Ru)\,\mathrm du}.
+\]
+
+\solproblem{197}{梯度叉积是旋度，闭曲面通量为零}
+利用向量恒等式
+\[
+ \nabla\times(\varphi\nabla\psi)
+ =\nabla\varphi\times\nabla\psi
+ +\varphi(\nabla\times\nabla\psi)
+ =\nabla\varphi\times\nabla\psi.
+\]
+因此所求通量是一个旋度场
+穿过封闭球面的通量。
+由 Stokes 定理（封闭曲面无边界），
+\[
+ \boxed{\iint_{r=1}
+ (\nabla\varphi\times\nabla\psi)\cdot n\,\mathrm dS=0}.
+\]
+原函数只需在球面的邻域内定义，
+不必延拓到整个球内部。
+
+\solproblem{198}{线性变换的环绕数}
+令复变量 \(w=X+iY\)，则
+\[
+ \frac{X\,\mathrm dY-Y\,\mathrm dX}{X^2+Y^2}
+ =\mathrm d\arg w
+\]
+沿不经过原点的闭曲线积分等于
+\(2\pi\) 乘它绕原点的环绕数。
+非退化线性变换
+\(\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}\)
+将原点周围的正向简单闭曲线映成同样包围原点的闭曲线，
+环绕数为 \(\operatorname{sgn}(ad-bc)\)。
+故
+\[
+ \boxed{2\pi\,\operatorname{sgn}(ad-bc)}.
+\]
+
+\section{级数构造}
+\solproblem{200}{交错但不满足 Leibniz 单调条件}
+令
+\[
+ a_{2n-1}=\frac1{\sqrt n},\qquad
+ a_{2n}=-\frac1n.
+\]
+各项正负严格交错且 \(a_n\to0\)，
+但相邻两项的和为
+\(n^{-1/2}-n^{-1}>0\)，
+并且
+\(\sum_n(n^{-1/2}-n^{-1})=+\infty\)。
+所以由这些项组成的交错级数发散。
+
+\solproblem{201}{稀疏大项破坏 \(o(1/n)\)}
+定义
+\[
+ a_n=\frac1{n^2}
+ +\begin{cases}2^{-k},&n=2^k,\ k\ge1,\\0,&\text{其余 }n.\end{cases}
+\]
+各项正且
+\(\sum a_n\le\sum n^{-2}+\sum2^{-k}<\infty\)，
+但 \(2^k a_{2^k}\ge1\)，
+所以 \(n a_n\not\to0\)。
+
+\solproblem{202}{临界对数型正项反例}
+取 \(a_n=1/(n(\ln n)^2)\)（\(n\ge3\)），
+前两项任取为0。
+由积分判别法
+\(\sum_{n\ge3}a_n<\infty\)。
+但
+\[
+ \sum_{n\ge3}a_n\ln n
+ =\sum_{n\ge3}\frac1{n\ln n}
+\]
+发散，因此满足要求。
+
+\solproblem{203}{三项成组抵消但立方不抵消}
+对 \(k\ge1\)，置
+\[
+ a_{3k-2}=k^{-1/3},\quad
+ a_{3k-1}=k^{-1/3},\quad
+ a_{3k}=-2k^{-1/3}.
+\]
+每组三项和为零；
+未完成一组时的部分和误差不超过
+\(2k^{-1/3}\to0\)，故 \(\sum a_n\) 收敛。
+但每组三项立方和为
+\((1+1-8)/k=-6/k\)，
+因此 \(\sum a_n^3\) 发散到 \(-\infty\)。
+
+\solproblem{204}{使全部奇次幂级数发散的多阶段构造}
+分阶段 \(m=1,2,\ldots\) 依次排列各项。
+第 \(m\) 阶段重复 \(m^m\) 个三项组
+\[
+ \bigl(m^{-1},\,m^{-1},\,-2m^{-1}\bigr).
+\]
+每组三项和恒为零，
+任意组内未完成部分的绝对值
+不超过 \(2/m\to0\)，
+所以整个原级数收敛到0。
+固定任意 \(k\ge1\)，每个第 \(m\) 阶段的
+三项组的 \(2k+1\) 次方和为
+\[
+ \frac{2-2^{2k+1}}{m^{2k+1}}<0.
+\]
+该阶段总贡献等于
+\[
+ (2-2^{2k+1})m^{m-2k-1},
+\]
+当 \(m\to\infty\) 不趋零，而是负无穷。
+因此对每个固定 \(k\)，
+\(\sum a_n^{2k+1}\) 都发散。
+答案为 \(\boxed{\text{存在}}\)。
+
+\solproblem{205}{对角选取大权重的稀疏子列}
+由于 \(b_n\to\infty\)，可递增选 \(n_k\)
+使 \(b_{n_k}\ge k^2\)。
+令 \(a_{n_k}=k^{-2}\)，其余项为零。
+则
+\[
+ \sum_na_n=\sum_k k^{-2}<\infty,\qquad
+ \sum_na_nb_n\ge\sum_k1=+\infty.
+\]
+
+\solproblem{206}{利用尾和控制缓慢增长权重}
+设 \(A_N=\sum_{n\ge N}a_n\to0\)。
+可选递增 \(N_k\)，使
+\(A_{N_k}\le2^{-k}k^{-2}\)。
+定义 \(b_n=k\) 于
+\(N_k\le n<N_{k+1}\)，
+初始有限段取 \(b_n=1\)。
+于是 \(b_n\) 正且非减，并趋于无穷。
+而
+\[
+ \sum_{n\ge1}a_nb_n
+ \le\sum_{n<N_1}a_n+
+ \sum_{k=1}^\infty k A_{N_k}
+ \le\sum_{n<N_1}a_n+
+ \sum_{k=1}^\infty\frac{2^{-k}}k<\infty.
+\]
+构造完成。

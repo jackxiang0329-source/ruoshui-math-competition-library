@@ -1,0 +1,435 @@
+% 上编 PDF36—40页。均为自行推导，不代表已校对原书末尾解答。
+\chapter{第六轮：概率、代数与极限的校核解析}
+
+\solproblem{431}{开、闭圆盘的等势性}
+设 \(D=\{z\in\mathbb R^2:|z|<1\}\)，
+\(\overline D=\{z:|z|\le1\}\)。
+恒等包含 \(D\hookrightarrow\overline D\) 是单射，
+而 \(z\mapsto z/2\) 是
+\(\overline D\hookrightarrow D\) 的单射。
+由 Cantor--Schroeder--Bernstein 定理，
+两集合之间存在双射。
+此法严格证明存在性而未指定唯一的对应关系。
+
+\solproblem{435}{孤立点集为局部开闭交}
+对每个 \(a\in A\)，取开区间 \(I_a\)
+使 \(I_a\cap A=\{a\}\)，令
+\(U=\bigcup_{a\in A}I_a\)。
+显然 \(A\subset U\cap\overline A\)。
+若 \(x\in U\cap\overline A\)，
+存在 \(a\in A\) 使 \(x\in I_a\)。
+若 \(x\ne a\)，取足够小的以 \(x\) 为中心的开区间
+包含于 \(I_a\setminus\{a\}\)，
+此区间与 \(A\) 无交点，违背
+\(x\in\overline A\)。
+故 \(x=a\in A\)。
+因此 \(\boxed{A=U\cap\overline A}\)。
+
+\solproblem{439}{两种多数票的胜率}
+第一委员会正确率：
+两位熟练裁判都正确时无需第三人决定，
+一人正确一人错误时由硬币裁判决定，故
+\[
+ P_1=p^2+2p(1-p)\cdot\tfrac12=p.
+\]
+第二委员会中，至少两位正确的概率为
+\[
+ P_2=\binom32p^2(1-p)+p^3=3p^2-2p^3.
+\]
+两者相差
+\[
+ \boxed{P_2-P_1=p(1-p)(2p-1)}.
+\]
+因此 \(1/2<p<1\) 时第二委员会更可靠，
+\(0<p<1/2\) 时第一委员会较好，
+\(p\in\{0,1/2,1\}\) 时相等。
+
+\solproblem{441}{Bayes 公式：双面国徽的条件概率}
+设 \(A\) 为取到唯一双面国徽硬币，
+\(B\) 为十次都是国徽朝上。
+\[
+ P(B\mid A)=1,\quad
+ P(B\mid A^c)=2^{-10},\quad P(A)=10^{-7}.
+\]
+Bayes 公式给出
+\[
+ \boxed{P(A\mid B)=
+ \frac{1}{1+(10^7-1)2^{-10}}
+ =\frac{1024}{10^7+1023}}.
+\]
+
+\solproblem{449}{有限域矩阵可逆的逐列概率}
+在 \(\mathbb F_2^n\) 上随机均匀选取列向量。
+第 \(k+1\) 列要独立于前 \(k\) 列，
+需避开其大小为 \(2^k\) 的张成空间，
+故条件概率为 \(1-2^{k-n}\)。
+连乘得到
+\[
+ \boxed{q_n=\prod_{j=1}^n(1-2^{-j})}.
+\]
+对 \(0\le t\le1/2\)，有 \(|\ln(1-t)|\le2t\)；
+因此
+\(\sum_{j\ge1}|\ln(1-2^{-j})|
+ \le2\sum_{j\ge1}2^{-j}<\infty\)。
+所以乘积收敛为严格正的
+\(\boxed{q=\prod_{j=1}^\infty(1-2^{-j})>0}\)。
+
+\solproblem{10}{对数求导确定单调性}
+令
+\(h(x)=\ln y=x\ln(1+1/x)\)（\(x>0\)），
+则
+\[
+ h'(x)=\ln(1+1/x)-\frac1{x+1}.
+\]
+由 \(\ln(1+t)>t/(1+t)\)（\(t>0\)），
+知 \(h'(x)>0\)。因此 \(y=e^{h(x)}\) 递增。
+并有
+\(\lim_{x\to0^+}y=1\)，
+\(\lim_{x\to\infty}y=e\)，故值域为 \((1,e)\)。
+
+\solproblem{14}{指数多项式截断无重根}
+记 \(p_n(x)=\sum_{k=0}^nx^k/k!\)。
+有 \(p_n'=p_{n-1}\)；
+若 \(a\) 为重根，则
+\(p_n(a)=p_{n-1}(a)=0\)，
+于是由
+\[
+ p_n(a)-p_{n-1}(a)=a^n/n!=0
+\]
+得 \(a=0\)，但 \(p_n(0)=1\)，矛盾。
+故不可能有重根。
+
+\solproblem{16}{三次方程的判别式}
+实系数三次多项式 \(x^3+px+q\) 的
+判别式为 \(\Delta=-4p^3-27q^2\)。
+三根互不相同且全为实数，当且仅当
+\[
+ \boxed{\Delta>0\quad\Longleftrightarrow\quad
+ 4p^3+27q^2<0}.
+\]
+此条件特别保证 \(p<0\)。
+
+\solproblem{20}{奇数端点值排除整数根}
+设 \(r\in\mathbb Z\) 是整系数多项式 \(p\) 的根。
+整数系数因式定理给出
+\(p(x)=(x-r)q(x)\) 且 \(q\in\mathbb Z[x]\)。
+因 \(p(0)\) 为奇数，
+\(-r q(0)\) 为奇数，故 \(r\) 为奇整数。
+但此时
+\[
+ p(1)=(1-r)q(1)
+\]
+为偶整数，与题设 \(p(1)\) 奇数矛盾。
+所以没有\textbf{整根}。
+\qcflag{本题原文为“整根”，不能误用“重根”证明。}
+
+\solproblem{24}{多项式导子的严格分类}
+取 \(1\) 的导数：
+\(D(1)=D(1\cdot1)=2D(1)\)，故 \(D(1)=0\)。
+令 \(c=D(x)\)，多项式 \(p\) 可分解为
+\(p(x)=p(1/2)+(x-1/2)q(x)\)，
+其中 \(q(1/2)=p'(1/2)\)。
+于是由乘积规则
+\[
+ D(p)=D(x-1/2)q(1/2)=cp'(1/2).
+\]
+若把定义域换成全体连续函数 \(C[0,1]\)，
+任意在 \(1/2\) 为零的函数 \(f\)
+可分解为 \(f=gh\)，其中
+\(g=\sqrt{|f|}\)，
+\(h=\operatorname{sgn}(f)\sqrt{|f|}\)，
+二者连续且在 \(1/2\) 都为零。
+所以 \(D(f)=0\)；常数的导数为零，
+再减去 \(f(1/2)\)，知全部
+\(\boxed{D(f)=0}\)。
+
+\solproblem{26}{正系数比值严格下降}
+设 \(p(x)=\sum_{j=0}^{n-1}a_jx^j\)，
+全部 \(a_j>0\)。考虑 \(x>0\) 上的
+\[
+ h(x)=\frac{p(x)}{x^n}
+ =\sum_{j=0}^{n-1}a_jx^{j-n}.
+\]
+每一项严格递减，故 \(h\) 严格递减。
+又因 \(a_0>0\)，有
+\(h(x)\to+\infty\)（\(x\to0^+\)），
+\(h(x)\to0\)（\(x\to+\infty\)）。
+介值定理给出 \(h(x)=1\) 恰有一个正根，
+即原方程正根唯一。
+
+\solproblem{28}{实根多项式的对数导数}
+将实根多项式分解为
+\(p(x)=c\prod_j(x-r_j)^{m_j}\)，
+其中 \(r_j\) 互异且 \(m_j>0\)。
+若 \(p(a)\ne0\)，则
+\[
+ \frac{p'(x)}{p(x)}=\sum_j\frac{m_j}{x-r_j},\qquad
+ \left(\frac{p'}p\right)'(x)
+ =-\sum_j\frac{m_j}{(x-r_j)^2}<0.
+\]
+若 \(p'(a)=0\)，便有
+\[
+ p''(a)=p(a)\left(\frac{p'}p\right)'(a)\ne0.
+\]
+所以 \(a\) 在 \(p'\) 中只能是单根。
+反过来说，若 \(a\) 是 \(p'\) 的重根，
+必有 \(p(a)=0\)。
+
+\solproblem{30}{Taylor 系数直接构造}
+取
+\[
+ \boxed{p(x)=\sum_{s=0}^n
+ \frac{a_s}{s!}(x-x_0)^s}.
+\]
+逐项求导并令 \(x=x_0\)，
+立即得到 \(p^{(s)}(x_0)=a_s\)。
+这是满足条件的唯一次数不高于 \(n\) 的多项式。
+
+\solproblem{32}{多项式 Wronski 行列式的常值性}
+在基 \(1,x,\ldots,x^{n-1}\) 上表示
+\(p_i=\sum_{j=1}^nc_{ij}x^{j-1}\)，
+记系数矩阵为 \(C\)。
+Wronski 行列式等于
+\[
+ W(p_1,\ldots,p_n)
+ =(\det C)\,W(1,x,\ldots,x^{n-1}).
+\]
+右边第二因子对应的矩阵为上三角，
+对角元依次 \(0!,1!,\ldots,(n-1)!\)，
+故
+\[
+ \boxed{W(p_1,\ldots,p_n)
+ =\det C\prod_{j=0}^{n-1}j!},
+\]
+与 \(x\) 无关。
+
+\solproblem{38}{固定次数空间中的逐点极限}
+取 \(n+1\) 个互异点
+\(t_0,\ldots,t_n\in(a,b)\)。
+将每个多项式写作
+\(p_m(x)=\sum_{k=0}^na_{m,k}x^k\)。
+在上述固定点的值构成
+\[
+ (p_m(t_0),\ldots,p_m(t_n))^T
+ =V(a_{m,0},\ldots,a_{m,n})^T,
+\]
+其中 Vandermonde 矩阵 \(V\) 可逆。
+因左侧逐点收敛，系数向量随之收敛
+到 \(V^{-1}\) 作用在极限值上的向量。
+因此极限函数必是由这些系数生成的
+次数不超过 \(n\) 的多项式。
+
+\solproblem{42(1)}{正弦连续乘积恒等式}
+反复应用倍角公式得
+\[
+ \sin x=2^n\sin(x/2^n)
+ \prod_{k=1}^n\cos(x/2^k).
+\]
+当 \(x\ne0\)，
+\[
+ \prod_{k=1}^n\cos(x/2^k)
+ =\frac{\sin x}{2^n\sin(x/2^n)}
+ \longrightarrow\boxed{\frac{\sin x}{x}}.
+\]
+当 \(x=0\)，乘积恒为1，仍与右侧连续延拓一致。
+
+\solproblem{42(2)}{平方根相位}
+由
+\(\sqrt{n^2+n}
+ =n+\frac12+O(1/n)\)，可得
+\[
+ \sin^2(\pi\sqrt{n^2+n})
+ =\sin^2(\pi n+\pi/2+O(1/n))
+ \longrightarrow\boxed1.
+\]
+
+\solproblem{44}{线性递推的封闭公式}
+递推满足
+\(a_n-1=\frac14(a_{n-1}-1)\)。
+由 \(a_1=0\)，得
+\(a_n=1-4^{-(n-1)}\)，故
+\(\boxed{\lim a_n=1}\)。
+
+\solproblem{48}{连续两平方之间的积分夹逼}
+函数 \(t^{-1/2}\) 正且递减，因此
+\[
+ \int_{n^2}^{(n+1)^2+1}\frac{\mathrm dt}{\sqrt t}
+ \le\sum_{k=n^2}^{(n+1)^2}\frac1{\sqrt k}
+ \le\frac1n+
+ \int_{n^2}^{(n+1)^2}\frac{\mathrm dt}{\sqrt t}.
+\]
+左边趋于 \(2\)，右边也趋于 \(2\)。
+故 \(\boxed{\lim x_n=2}\)。
+
+\solproblem{50}{标准正弦黎曼和}
+因为 \(\sin\pi t\) 在 \([0,1]\) 上连续，
+\[
+ \frac1n\sum_{k=1}^{n-1}\sin(\pi k/n)
+ \longrightarrow\int_0^1\sin(\pi t)\,\mathrm dt
+ =\boxed{\frac2\pi}.
+\]
+
+\solproblem{52}{正函数几何平均的积分表示}
+因 \(f\) 连续且严格正，
+\(\ln f\) 也在 \([0,1]\) 连续。
+对题设等式取对数得到
+\[
+ \frac1n\sum_{k=1}^n\ln f(k/n)
+ \longrightarrow\int_0^1\ln f(t)\,\mathrm dt.
+\]
+由指数函数连续，
+原式极限即为题设右端。
+
+\solproblem{54}{两个趋向不同端点的序列}
+有
+\[
+ \tfrac12+\frac{n}{2n+1}
+ =1-\frac1{4n+2}\to1,\quad
+ \tfrac12-\frac{n}{2n+1}
+ =\frac1{4n+2}\to0.
+\]
+两条序列各只有其极限为聚点，
+因此其并集的聚点恰是
+\(\boxed{\{0,1\}}\)。
+
+\solproblem{58}{Newton 均值迭代趋向1}
+由 AM--GM 不等式，
+\(x_2=(x_1+1/x_1)/2\ge1\)。
+当 \(x_n\ge1\) 时，
+\(x_{n+1}\ge1\) 且
+\[
+ x_{n+1}-x_n=\frac{1-x_n^2}{2x_n}\le0.
+\]
+故从第二项起单调下降、有下界1，
+极限 \(L\ge1\) 满足
+\(2L=L+1/L\)，得
+\(\boxed{L=1}\)。
+
+\solproblem{60}{快速趋零的平方迭代}
+由 \(x_0=1/3\) 与
+\(x_{n+1}=\frac12x_n^2\)，
+可知 \(0<x_{n+1}<x_n\le1/3\)。
+故极限 \(L\ge0\) 存在，
+且满足 \(L=L^2/2\)，
+即 \(L=0\) 或 \(L=2\)。
+由 \(L\le1/3\) 得 \(\boxed L=0\)。
+
+\solproblem{62}{原扫描递推式的矛盾证明}
+按 PDF 第39页扫描字面，
+\[
+ x_{k+1}-x_k=\frac{a}{2x_k^2}>0.
+\]
+若数列有有限极限 \(L>0\)，
+则令 \(k\to\infty\) 得
+\(L=L+a/(2L^2)\)，即 \(a=0\)，
+与 \(a>0\) 矛盾。
+正项递增数列不可能收敛至0，因而
+按字面只能发散至 \(+\infty\)。
+\qcflag{原题存在与书后预期不一致的系数疑点；
+本条是严格证伪，不是用未经核对的 \(1/3\) 系数替换。}
+
+\solproblem{64}{二进指数望远镜乘积}
+恒等式
+\[
+ (1-t)\prod_{k=0}^n(1+t^{2^k})
+ =1-t^{2^{n+1}}
+\]
+对 \(|t|<1\) 成立。
+取 \(t=1/2\)，令 \(n\to\infty\)，
+得到
+\[
+ \boxed{\prod_{k=0}^\infty(1+2^{-2^k})=2}.
+\]
+
+\solproblem{66}{正切函数根的间距}
+第 \(n\) 个正根在
+\((n\pi,n\pi+\pi/2)\)（\(n\ge1\)），
+记
+\(\delta_n=n\pi+\pi/2-x_n\)。
+由 \(\tan x_n=x_n\) 得
+\(\cot\delta_n=x_n\to\infty\)，
+故 \(\delta_n\to0\)。
+因此
+\[
+ x_n-x_{n-1}
+ =\pi+\delta_{n-1}-\delta_n
+ \longrightarrow\boxed\pi.
+\]
+
+\solproblem{68}{余弦收缩迭代}
+函数 \(h(x)=x-\cos x\) 严格递增，
+且 \(h(0)<0<h(1)\)，故在 \((0,1)\)
+存在唯一零点 \(x_0\)。
+由 \(x_1=20\) 得 \(x_2=\cos20\in[-1,1]\)，
+\(x_3\in[\cos1,1]\subset[0,1]\)。
+在 \([0,1]\) 上映射 \(x\mapsto\cos x\)
+为压缩映射，
+因 \(|(\cos x)'|\le\sin1<1\)。
+所以递推收敛于唯一不动点 \(x_0\)。
+
+\solproblem{70}{内层极限为算术可整性指示}
+对固定 \(m\)，
+\[
+ \lim_{n\to\infty}\cos^{2n}(\pi m!x)
+ =\begin{cases}1,&m!x\in\mathbb Z,\\0,&m!x\notin\mathbb Z.\end{cases}
+\]
+若 \(x\in\mathbb Q\)，当 \(m\) 足够大时
+\(m!x\in\mathbb Z\)；若 \(x\notin\mathbb Q\)，
+则任意 \(m!\,x\) 都不是整数。
+故二次极限等于
+\[
+ \boxed{\mathbf1_{\mathbb Q}(x)}.
+\]
+
+\solproblem{72}{算术几何平均迭代的夹逼}
+AM--GM 给出
+\(0<b_n\le b_{n+1}\le a_{n+1}\le a_n\)。
+故 \(a_n\downarrow A>0\)，
+\(b_n\uparrow B>0\)。
+而
+\[
+ a_{n+1}-b_{n+1}
+ =\frac{(\sqrt{a_n}-\sqrt{b_n})^2}{2}
+ \le\frac{a_n-b_n}{2}.
+\]
+因此差几何趋零，\(A=B\)。
+
+\solproblem{74}{循环中点矩阵的谱半径}
+对任意一个实坐标分别讨论。
+五点坐标列向量 \(v_k\) 满足
+\(v_{k+1}=(I+P)v_k/2\)，
+\(P\) 为五阶循环移位矩阵。
+\(P\) 的特征值为
+\(\omega^j=e^{2\pi ij/5}\)；
+故迭代矩阵特征值为
+\((1+\omega^j)/2\)。
+只有 \(j=0\) 时模为1，其余四个模严格小于1。
+因此迭代矩阵幂趋于投影到常数向量，
+并保持五点坐标平均值。
+每个坐标维度都趋于
+\[
+ \boxed{\frac{A_1+B_1+C_1+D_1+E_1}{5}}.
+\]
+
+\solproblem{80}{趋于无穷的差分不可能来自收敛数列}
+假设 \(c_n=n(b_n-b_{n-1})\to+\infty\)。
+则对充分大 \(n\) 有 \(c_n\ge1\)，
+于是
+\(b_n-b_{n-1}\ge1/n\)。
+从某个固定 \(N\) 累加到 \(m\)：
+\[
+ b_m-b_{N-1}\ge\sum_{n=N}^m\frac1n\to+\infty,
+\]
+与 \(b_n\) 收敛矛盾。
+所以答案是 \(\boxed{\text{不能}}\)。
+
+\solproblem{82}{幂函数广义黎曼和}
+对 \(s>-1\)，函数 \(t^s\) 在 \((0,1]\) 可积。
+当 \(s\ge0\) 为普通黎曼和；
+当 \(-1<s<0\) 可由积分夹逼处理零端点，
+同样有
+\[
+ \frac1{n^{s+1}}\sum_{k=1}^nk^s
+ \longrightarrow\int_0^1t^s\,\mathrm dt
+ =\boxed{\frac1{s+1}}.
+\]
