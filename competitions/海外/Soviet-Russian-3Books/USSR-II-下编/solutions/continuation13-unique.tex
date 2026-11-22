@@ -1,0 +1,251 @@
+% 第13轮：下编唯一既存题号补证。原书印刷答案本轮未重新核验。
+\chapter{第13轮新编：逆函数积分、椭圆渐近、正分布与组合恒等式}
+
+\solproblem{29}{互逆递减函数的两个二次积分之和的锐型下界}
+按互逆函数的通常定义，
+\(\varphi,\psi:(0,\infty)\to(0,\infty)\)
+是相互反函数，且均连续严格递减。
+设
+\[
+ \int_0^\infty\varphi(x)\,\mathrm dx
+ =\int_0^\infty\psi(y)\,\mathrm dy=a<\infty.
+\]
+考虑第一象限中
+\(
+ D=\{(x,y):x>0,\ 0<y<\varphi(x)\}
+\)。
+由 Fubini 定理，
+\(|D|=a\)，并且
+\[
+ \int_0^\infty\varphi(x)^2\,\mathrm dx
+ =2\iint_D y\,\mathrm dx\,\mathrm dy,
+ \qquad
+ \int_0^\infty\psi(y)^2\,\mathrm dy
+ =2\iint_D x\,\mathrm dx\,\mathrm dy.
+\]
+第二个等式利用 \(\psi=\varphi^{-1}\)
+把水平截面的长度写成 \(\psi(y)\)。
+对一切面积为 \(a\) 的第一象限可测集，
+权函数 \(x+y\) 的积分
+由同面积三角区域
+\[
+ T=\{(x,y):x,y\ge0,\ x+y\le r\},
+ \qquad r=\sqrt{2a}
+\]
+取最小值，这是直接的层交换原理：
+在 \(T\setminus D\) 上 \(x+y\le r\)，
+在 \(D\setminus T\) 上 \(x+y\ge r\)，
+且两集合等面积。
+于是
+\[
+ \begin{aligned}
+ &\int_0^\infty\varphi^2+
+ \int_0^\infty\psi^2
+ =2\iint_D(x+y)\,\mathrm dA\\
+ &\quad\ge2\iint_T(x+y)\,\mathrm dA
+ =2\int_0^r s^2\,\mathrm ds
+ =\frac{4\sqrt2}{3}a^{3/2}.
+ \end{aligned}
+\]
+特别得到原题要求的较弱不等式
+\[
+ \boxed{\int_0^\infty\varphi^2+
+ \int_0^\infty\psi^2\ge\frac12a^{3/2}}.
+\]
+若左边积分发散到 \(+\infty\)，
+结论也自动成立。
+\qcflag{依正半轴到自身的双射解释
+「互逆的连续单调递减函数」；
+若原书允许负函数值，须重新检查
+被积区域的定义。}
+
+\solproblem{39}{椭圆等参数内、外切正多边形的二阶和四阶误差}
+设
+\(r(t)=(a\cos t,b\sin t)\)，\(a,b>0\)，
+\(v(t)=|r'(t)|=\sqrt{a^2\sin^2t+b^2\cos^2t}\)，
+周长 \(S=\int_0^{2\pi}v(t)\,\mathrm dt\)，
+\(h=2\pi/n\)。
+椭圆弦向量满足精确恒等式
+\[
+ r(t+h)-r(t)=2\sin(h/2)\,r'(t+h/2).
+\]
+故由等参数点组成的内接多边形周长
+\[
+ p_n=2\sin(h/2)\sum_{k=0}^{n-1}
+ v\bigl((k+\tfrac12)h\bigr).
+\]
+两相邻切线交于
+\(\sec(h/2)\,r((k+\frac12)h)\)，
+因而切线所围外切多边形的周长为
+\[
+ q_n=2\tan(h/2)\sum_{k=0}^{n-1}v(kh).
+\]
+由于 \(v\) 是光滑的 \(2\pi\)-周期函数，
+且各阶导数周期匹配，
+Euler--Maclaurin 公式对任意 \(M\) 给出
+\[
+ h\sum_{k=0}^{n-1}v(kh)
+ =S+O(h^M),\qquad
+ h\sum_{k=0}^{n-1}v((k+\tfrac12)h)
+ =S+O(h^M).
+\]
+所以可把求和因子在计算四阶展开时
+严格替换为 \(S/h+O(h^5)\)。
+又
+\[
+ \frac{2\sin(h/2)}h
+ =1-\frac{h^2}{24}+\frac{h^4}{1920}
+  +O(h^6),\qquad
+ \frac{2\tan(h/2)}h
+ =1+\frac{h^2}{12}+\frac{h^4}{120}
+  +O(h^6).
+\]
+因而
+\[
+ \boxed{\lim_{n\to\infty}n^2(S-p_n)
+ =\frac{\pi^2S}{6}},\qquad
+ \boxed{\lim_{n\to\infty}n^2(q_n-S)
+ =\frac{\pi^2S}{3}}.
+\]
+若
+\(\lim n^4(S-\alpha p_n-\beta q_n)\)
+有限，常数项和二阶项必须消去：
+\[
+ \alpha+\beta=1,\qquad
+ -\frac{\alpha}{24}+\frac{\beta}{12}=0.
+\]
+唯一解
+\(\alpha=2/3,\ \beta=1/3\)。
+此时四阶加权误差为
+\[
+ \frac23\frac1{1920}+
+ \frac13\frac1{120}=\frac1{320},
+\]
+所以
+\[
+ \boxed{\lim_{n\to\infty}
+ n^4\left(S-\frac23p_n-\frac13q_n\right)
+ =-\frac{\pi^4S}{20}}.
+\]
+内外切周长二阶误差不相等，
+外切误差恰为内接误差的两倍。
+\qcflag{外切多边形按相邻切线交点构造，
+需在原著图中再次确认是该定义；
+要求 \(n\) 足够大使外切多边形非退化。}
+
+\solproblem{MV-13}{局部非负性的线性泛函只依赖二阶 Taylor 喷流}
+设 \(Q:C^\infty(\mathbb R^n)\to\mathbb R\)
+线性，且若 \(g(0)=0\) 并在零点某邻域
+\(g\ge0\)，就有 \(Q(g)\ge0\)。
+特别 \(h(x)=|x|^2\) 满足条件，
+记 \(H=Q(h)\ge0\)。
+若光滑函数 \(r\) 在原点的
+零、一、二阶偏导数均为0，
+由二阶 Taylor 的 Peano 余项，
+\[
+ r(x)=o(|x|^2)\qquad(x\to0).
+\]
+任意 \(\varepsilon>0\) 时，
+\(\varepsilon h\pm r\) 都在零点附近非负，
+且在0取零。故由假设
+\[
+ Q(\varepsilon h+r)\ge0,\qquad
+ Q(\varepsilon h-r)\ge0.
+\]
+由线性性得到
+\(-\varepsilon H\le Q(r)\le\varepsilon H\)。
+让 \(\varepsilon\downarrow0\)，
+即有
+\[
+ \boxed{Q(r)=0}
+\]
+对所有二阶喷流为零的光滑函数成立。
+任取 \(f\in C^\infty(\mathbb R^n)\)，
+令其二阶 Taylor 多项式为
+\[
+ P_2(x)=f(0)+\sum_i f_{x_i}(0)x_i
+  +\frac12\sum_{i,j}f_{x_ix_j}(0)x_ix_j.
+\]
+因 \(r=f-P_2\) 的二阶喷流为零，
+有 \(Q(f)=Q(P_2)\)。
+定义
+\(c=Q(1),b_i=Q(x_i)\)，
+\(a_{ij}=\frac12Q(x_ix_j)\)，
+得到要求的表示
+\[
+ \boxed{Q(f)=\sum_{i,j}a_{ij}f_{x_ix_j}(0)
+ +\sum_i b_if_{x_i}(0)+cf(0)}.
+\]
+证明不需要对 \(Q\) 预设拓扑连续性。
+
+\solproblem{ALG-5}{四顶点三棱锥的六条棱标数立方和}
+按原书「棱锥」理解为四面体
+（底面为三角形的三棱锥）。
+设四个顶点的实标数
+\(u_1,u_2,u_3,u_4\)，
+六条棱的标数为 \(s_{ij}=u_i+u_j\)
+（\(1\le i<j\le4\)）。
+记
+\(S=u_1+\cdots+u_4\)，
+\(Q=u_1^2+\cdots+u_4^2\)，
+\(T=u_1^3+\cdots+u_4^3\)。
+逐项展开并按顶点归并，得到
+\[
+ \sum_{i<j}s_{ij}=3S,\qquad
+ \sum_{i<j}s_{ij}^2=S^2+2Q,
+\]
+以及
+\[
+ \sum_{i<j}s_{ij}^3
+ =3SQ+(4-4)T=3SQ.
+\]
+由题设前两项和与平方和均为3，
+第一式给 \(S=1\)，
+第二式给 \(Q=(3-1)/2=1\)，
+故
+\[
+ \boxed{\sum_{i<j}s_{ij}^3=3}.
+\]
+\qcflag{证明依赖棱锥恰有四个顶点、
+六条棱的标准三棱锥解释。
+若扫描实际有其他边数或附图，
+应先恢复图形再判断是否适用。}
+
+\solproblem{ALG-15}{迭代自然对数的项数应以精确停止规则定义}
+若原题指对给定 \(x>1\)
+反复取实自然对数直到下一次无法定义，
+记
+\(\log^{\circ0}x=x\)、
+\(\log^{\circ k}x=\ln(\log^{\circ(k-1)}x)\)。
+第 \(k\ge1\) 次取对数能以实数得到结果
+当且仅当
+\[
+ \log^{\circ(k-1)}x>0.
+\]
+定义门槛
+\(E_0=1,\ E_{j+1}=e^{E_j}\)。
+则第1次对数对 \(x>0\) 总存在，
+第2次需 \(x>1=E_0\)，
+第3次需 \(x>e=E_1\)，
+第4次需 \(x>e^e=E_2\)，依此类推。
+所以对 \(x>1\)，
+若问「一共可以连续取多少次实对数」，
+其严格答案是
+\[
+ \boxed{N(x)=2+
+ \#\{j\ge1:E_j<x\}}.
+\]
+例如 \(N(2)=2\)、\(N(3)=3\)、
+\(N(16)=3\)、\(N(100)=3\)，
+因为 \(e^e\approx15.154\)，
+所以这里 \(N(16)\) 应为4、
+\(N(100)\) 也应为4。
+因此前述示例按确切门槛修正为
+\[
+ \boxed{N(2)=2,\ N(3)=3,\
+ N(16)=4,\ N(100)=4}.
+\]
+\qcflag{原题「数列有多少项」未明确是否
+把初始 \(x\) 也算一项、是否必须
+取到正值而非任意实值；此处只处理
+实对数可定义次数，不假称题意已经核准。}
