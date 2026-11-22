@@ -802,6 +802,69 @@ def main():
                 errors.append("round18 claimed unverified new source")
             if cont18.get("original_printed_answers_newly_verified") != 0:
                 errors.append("round18 claimed unverified printed answers")
+        # TRI_VOLUME_SOURCE_SET_AUDIT_ROUND18
+        # Audits all currently transcribed IDs, not whole original books.
+        # Counts of \solproblem include conditional analyses / repeats;
+        # they are not an independent certification of answer correctness.
+        from collections import Counter
+        full_book_expectations = {
+            BOOKS[0]: {
+                "question_records": 424,
+                "solution_records": 424,
+                "unmatched_sources": set(),
+                "orphan_solution_labels": set(),
+                "duplicate_solution_groups": {},
+            },
+            BOOKS[1]: {
+                "question_records": 316,
+                "solution_records": 319,
+                "unmatched_sources": {"27-p13"},
+                "orphan_solution_labels": {"7-p11(1)"},
+                "duplicate_solution_groups": {
+                    "POLY-52": 2, "POLY-53": 2, "POLY-54": 2},
+            },
+            BOOKS[2]: {
+                "question_records": 415,
+                "solution_records": 414,
+                "unmatched_sources": {"262"},
+                "orphan_solution_labels": set(),
+                "duplicate_solution_groups": {},
+            },
+        }
+        for volume, target in full_book_expectations.items():
+            root = ROOT / volume
+            q_labels = [
+                x for path in (root / "chapters").glob("*.tex")
+                for x in QUESTION.findall(source(path))]
+            s_labels = [
+                x for path in (root / "solutions").glob("*.tex")
+                for x in SOLUTION.findall(source(path))]
+            qc = Counter(q_labels)
+            sc = Counter(s_labels)
+            if len(q_labels) != target["question_records"]:
+                errors.append(
+                    f"round18 all-book source count regression: {volume}")
+            if len(s_labels) != target["solution_records"]:
+                errors.append(
+                    f"round18 all-book solution-record count regression: {volume}")
+            if any(value != 1 for value in qc.values()):
+                errors.append(
+                    f"round18 duplicate source keys in volume: {volume}")
+            if set(qc) - set(sc) != target["unmatched_sources"]:
+                errors.append(
+                    f"round18 unmatched source key set changed: {volume} "
+                    f"{sorted(set(qc) - set(sc))}")
+            if set(sc) - set(qc) != target["orphan_solution_labels"]:
+                errors.append(
+                    f"round18 unmatched proof key set changed: {volume} "
+                    f"{sorted(set(sc) - set(qc))}")
+            duplicate_groups = {
+                identifier: n
+                for identifier, n in sc.items() if n > 1}
+            if duplicate_groups != target["duplicate_solution_groups"]:
+                errors.append(
+                    f"round18 historical duplicate proof keys changed: {volume} "
+                    f"{duplicate_groups}")
         if (legacy + actually_added + added8 + added9 + added10 + added11 + added12 + added13 + added14 + added15 + added16 + added17 + added18
                 != progress["total_solution_or_refutation_count"]):
             errors.append("historic batches + continuation07 through 18 totals mismatch")
