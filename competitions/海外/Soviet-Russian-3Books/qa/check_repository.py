@@ -111,6 +111,45 @@ def main():
         errors.append("appendix question count mismatch")
     if appendix_progress.get("independent_solutions") != len(s_ids):
         errors.append("appendix solution count mismatch")
+    # Seventh continuation: independently auditable count and provenance gates.
+    cont = progress.get("continuation_round_07", {})
+    if cont:
+        book_ids = {"USSR-I-上编": "USSR-I",
+                    "USSR-II-下编": "USSR-II",
+                    "Russia-546-早期俄罗斯": "RUS-546"}
+        expected_by_book = cont.get("per_book", {})
+        actually_added = 0
+        for book, key in book_ids.items():
+            folder = ROOT / book
+            newfile = folder / "solutions/continuation07-proof-repairs.tex"
+            if not newfile.is_file():
+                errors.append(f"missing continuation07 file: {newfile}")
+                continue
+            s = SOLUTION.findall(check_tex(newfile, errors))
+            if len(s) != len(set(s)):
+                errors.append(f"repeated continuation07 solution ID in {book}")
+            questions = set()
+            for source_file in (folder / "chapters").glob("*.tex"):
+                questions.update(QUESTION.findall(source(source_file)))
+            for identifier in s:
+                if identifier not in questions:
+                    errors.append(f"continuation07 proof without stored question: {book}/{identifier}")
+            expected = expected_by_book.get(key)
+            if expected != len(s):
+                errors.append(f"continuation07 count mismatch in {book}: {len(s)} vs {expected}")
+            actually_added += len(s)
+        if actually_added != cont.get("new_independent_solutions", 0):
+            errors.append("continuation07 overall new-proof count mismatch")
+        legacy = sum(progress.get(f"batch{i:02d}_independent_solution_count", 0)
+                     for i in range(1, 5))
+        if legacy + actually_added != progress["total_solution_or_refutation_count"]:
+            errors.append("continuation07 does not reconcile with historic batch proof totals")
+        if progress.get("total_including_independent_appendix", {}).get(
+                "independent_solutions") != (
+                progress["total_solution_or_refutation_count"] + len(s_ids)):
+            errors.append("combined core-plus-appendix proof count mismatch")
+        if cont.get("new_source_question_records") != 0:
+            errors.append("continuation07 must not claim unverified new source entries")
     print(json.dumps({
         "core_sources": progress["total_record_count"],
         "core_independent_proofs": progress["total_solution_or_refutation_count"],
