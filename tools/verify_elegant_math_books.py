@@ -15,8 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BOOKS = {
-    "chen-zhong-contest-2024": {"examples": 116, "exercises": 23, "pages": 367},
-    "cai-suilin-training-2ed": {"examples": 115, "exercises": 85, "pages": 389},
+    "chen-zhong-contest-2024": {"examples": 138, "exercises": 55, "pages": 367},
+    "cai-suilin-training-2ed": {"examples": 136, "exercises": 85, "pages": 389},
 }
 errors = []
 
@@ -74,13 +74,21 @@ for name, spec in BOOKS.items():
             errors.append(f"{p}: brace balance {level}")
     print(f"{name}: {found} examples + {spec['exercises']} exercises, "
           f"{len(tex_files)} chapter files; structural QC checked")
+    if name == "chen-zhong-contest-2024":
+        selected = sum(len(re.findall(r"\\chenTwoExercise\{", content))
+                       for content in contents)
+        if selected != 32:
+            errors.append(f"{name}: {selected} chapter-two Chen worked exercises; expected 32")
+        selected_ids = progress.get("topic2_exercises_with_editable_tex", [])
+        if len(selected_ids) != 32 or len(set(selected_ids)) != 32:
+            errors.append(f"{name}: topic-two exercise ID list inconsistent")
     if name == "cai-suilin-training-2ed":
         selected = sum(len(re.findall(r"\\chTwoExercise\{", content))
                        for content in contents)
         if selected != 42:
             errors.append(f"{name}: {selected} chapter-two worked exercises; expected 42")
         selected_ids = progress.get("chapter2_exercises_with_editable_tex", [])
-        if len(selected_ids) != 42 or len(set(selected_ids)) != 24:
+        if len(selected_ids) != 42 or len(set(selected_ids)) != 42:
             errors.append(f"{name}: chapter-two exercise ID list inconsistent")
 if errors:
     print("FAIL:", *errors, sep="\n- ")
