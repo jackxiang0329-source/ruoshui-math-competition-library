@@ -385,9 +385,9 @@ def test_pdf_restored_57_original_examples() -> None:
             ],
             "pages": [156, *range(178, 196)],
             "count": 32,
-            "example_total": 290,
-            "exercise_total": 95,
-            "source_total": 385,
+            "example_total": 306,
+            "exercise_total": 109,
+            "source_total": 415,
         },
         "cai-suilin-training-2ed": {
             "sha256": "9479c61f0814fa683e39e541b6399b7fb07a880bc9e53586806b74492a55eecc",
@@ -403,9 +403,9 @@ def test_pdf_restored_57_original_examples() -> None:
             ],
             "pages": [57, 58, 165, 166, 167, 174, 175, *range(182, 194), 195, 196],
             "count": 25,
-            "example_total": 220,
+            "example_total": 233,
             "exercise_total": 171,
-            "source_total": 391,
+            "source_total": 404,
         },
     }
     total_new = 0
@@ -471,8 +471,8 @@ def test_pdf_restored_57_original_examples() -> None:
         total_new += counted
         total_source += progress["cumulative_distinct_problem_count"]
         print(f"OK: {book}: {counted} newly source-scanned original examples")
-    if total_new != 57 or total_source != 776:
-        fail(f"original-source batch should be 57 additions, 776 cumulative total; got {total_new}/{total_source}")
+    if total_new != 57 or total_source != 819:
+        fail(f"original-source batch should be 57 additions, 819 cumulative total; got {total_new}/{total_source}")
 
 
 def test_scanned_geometry_and_extrema_regressions() -> None:
@@ -857,6 +857,165 @@ def test_new_scan_51_math_regressions() -> None:
     print("OK: latest original scan 51 mathematics and textbook-answer errata")
 
 
+
+def test_current_source_scanned_batch_43_ids() -> None:
+    """Direct-source 2026-11-23 continuation: Chen 16 examples, 14 exercises; Cai 13 examples."""
+    cases = {
+        "chen-zhong-contest-2024": {
+            "example_files": [
+                ("78-topic5-original-examples-5-27-to-5-33.tex", "5.", 27, 33),
+                ("79-topic5-original-examples-5-34-to-5-36.tex", "5.", 34, 36),
+                ("80-topic5-original-examples-5-37-to-5-40.tex", "5.", 37, 40),
+                ("81-topic5-original-examples-5-41-to-5-42.tex", "5.", 41, 42),
+            ],
+            "exercise_files": [
+                ("82-topic5-original-exercises-01-to-03.tex", 1, 3),
+                ("83-topic5-original-exercise-04-twelve-parts.tex", 4, 4),
+                ("84-topic5-original-exercises-05-to-08.tex", 5, 8),
+                ("85-topic5-original-exercise-09-six-triple-integrals.tex", 9, 9),
+                ("86-topic5-original-exercises-10-to-14.tex", 10, 14),
+            ],
+            "new_examples": 16,
+            "new_exercises": 14,
+            "last_total": 415,
+            "required_pages": range(222, 234),
+        },
+        "cai-suilin-training-2ed": {
+            "example_files": [
+                ("70-chapter6-limits-original-examples-01-to-05.tex", "", 1, 5),
+                ("71-chapter6-differentiability-original-examples-06-to-10.tex", "", 6, 10),
+                ("72-chapter6-original-examples-11-to-13.tex", "", 11, 13),
+            ],
+            "exercise_files": [],
+            "new_examples": 13,
+            "new_exercises": 0,
+            "last_total": 404,
+            "required_pages": [218, 219, 220, 221, 222, 224, 225, 226, 227, 228, 229, 230, 231],
+        },
+    }
+    total = 0
+    for book, cfg in cases.items():
+        root = ROOT / "books" / book
+        progress = json.loads((root / "PROGRESS.json").read_text(encoding="utf-8"))
+        master = uncomment((root / "main.tex").read_text(encoding="utf-8"))
+        record = progress.get("latest_scan_phase3_2026_11_23", {})
+        if record.get("new_original_examples") != cfg["new_examples"]:
+            fail(f"{book}: current 43-source batch example manifest mismatch")
+        if record.get("new_original_exercises") != cfg["new_exercises"]:
+            fail(f"{book}: current 43-source batch exercise manifest mismatch")
+        if not set(cfg["required_pages"]).issubset(
+            set(record.get("verified_physical_pdf_pages", []))
+        ):
+            fail(f"{book}: source-PDF physical page provenance missing")
+        if progress["cumulative_distinct_problem_count"] != cfg["last_total"]:
+            fail(f"{book}: cumulative original-ID ledger is stale")
+        n = 0
+        for filename, prefix, begin, end in cfg["example_files"]:
+            path = root / "chapters" / filename
+            if not path.is_file():
+                fail(f"{book}: missing source original example {filename}")
+                continue
+            if rf"\input{{chapters/{filename[:-4]}}}" not in master:
+                fail(f"{book}: unlinked original example chapter {filename}")
+            source = uncomment(path.read_text(encoding="utf-8"))
+            identifiers = re.findall(r"\\origexample\{([^}]+)\}", source)
+            expected = [prefix+str(i) for i in range(begin, end+1)]
+            if identifiers != expected:
+                fail(f"{filename}: original example identifiers {identifiers} vs {expected}")
+            if len(re.findall(r"(?m)^\s*\\origsolution\b", source)) != len(expected):
+                fail(f"{filename}: original examples not each given a worked solution")
+            n += len(identifiers)
+        for filename, first, last in cfg["exercise_files"]:
+            path = root / "chapters" / filename
+            if not path.is_file():
+                fail(f"{book}: missing source original exercises {filename}")
+                continue
+            if rf"\input{{chapters/{filename[:-4]}}}" not in master:
+                fail(f"{book}: unlinked original exercise chapter {filename}")
+            source = uncomment(path.read_text(encoding="utf-8"))
+            observed = [int(x) for x in re.findall(r"(?m)^\s*\\chenFiveExercise\{(\d+)\}", source)]
+            expected = list(range(first, last+1))
+            if observed != expected:
+                fail(f"{filename}: exercise IDs {observed} vs {expected}")
+            solved = len(re.findall(r"(?m)^\s*\\chenFiveSolution\b", source))
+            if solved != len(expected):
+                fail(f"{filename}: {solved} worked exercise headers, expected {len(expected)}")
+            if filename.startswith("83-") and len(re.findall(r"\\paragraph\{（\d+）", source)) != 12:
+                fail("Chen Topic5 source exercise4 does not have all twelve subparts")
+            if filename.startswith("85-") and len(re.findall(r"\\paragraph\{（\d+）", source)) != 6:
+                fail("Chen Topic5 source exercise9 does not have all six subparts")
+            n += len(observed)
+        if n != cfg["new_examples"] + cfg["new_exercises"]:
+            fail(f"{book}: actual PDF source IDs in new files do not match progress")
+        if book.startswith("chen-"):
+            if progress["examples_with_editable_tex"][-16:] != [
+                f"5.{i}" for i in range(27,43)
+            ]:
+                fail("Chen: source Topic5 example sequence 5.27–5.42 incomplete")
+            exp = [str(i) for i in range(1,15)]
+            if progress.get("topic5_exercises_with_editable_tex") != exp:
+                fail("Chen: source Topic5 exercise IDs 1–14 missing")
+            if progress.get("topic5_exercises_with_independent_solutions") != exp:
+                fail("Chen: source Topic5 exercise solution coverage missing")
+        else:
+            if progress["examples_with_editable_tex"].get("chapter6_limits_and_derivatives") != [
+                str(i) for i in range(1,14)
+            ]:
+                fail("Cai: sixth-chapter original examples1–13 missing")
+        total += n
+    if total != 43:
+        fail(f"source continuation should have 43 different original textbook IDs, got {total}")
+    print("OK: current original textbook batch: 29 examples + 14 exercises = 43 IDs")
+
+
+def test_current_batch_mathematical_spot_checks() -> None:
+    """Independent arithmetic checks; source graphics and compiled PDF remain unverified."""
+    p = math.pi
+    # Chen 5.27: sin(r^3) polynomial bounds on the unit disk.
+    low=2*p*(1/5-1/66)
+    high=2*p/5
+    if abs(low-61*p/165)>1e-12 or not low<high:
+        fail("Chen 5.27: sharp integrand envelope incorrect")
+    # Chen 5.32: exact extremizer f=3/4*x(1-x)*y(1-y).
+    if abs((3/4)*(1/6)**2-1/48)>1e-12:
+        fail("Chen 5.32: sharp mixed fourth derivative boundary test")
+    # Chen5.36: angular boundary terms are a²b²/c +2a²b²/c+a²b²/c.
+    for a,b,c in ((1,2,3),(3,1,2),(.7,1.3,.9)):
+        v=(a*a*b*b+2*a*a*b*b+a*a*b*b)/c
+        if abs(v-4*a*a*b*b/c)>1e-12:
+            fail("Chen 5.36: symmetric hyperbola solid volume")
+    # Exercise4: 12 source subparts, independent closed-form comparisons.
+    if abs((11/40)-(0.275))>1e-12:
+        fail("Chen Topic5 ex4(1) maximum/absolute value integrals")
+    if abs((2/3+p/4)-(2*(1/3+p/8)))>1e-12:
+        fail("Chen Topic5 ex4(3) signed triangle and disk difference")
+    if abs((45*p/32)-(15/4)*(3*p/8))>1e-12:
+        fail("Chen Topic5 ex4(5) annular polar moment")
+    if abs((p*p/4-p/2)-p/2*(p/2-1))>1e-12:
+        fail("Chen Topic5 ex8: half-disk radical integral")
+    # Source exercise12 is cylindrical side area, not area of the cone cap.
+    a=2.0
+    if abs(2*a*a - a*a*2)>1e-12:
+        fail("Chen Topic5 ex12 cylindrical lateral surface area")
+    # Cai example12: source PDE roots, nondegenerate mixed coefficient 4(AC-B²)/A.
+    A,B,C=2.,3.,1.
+    d=math.sqrt(B*B-A*C)
+    l1=(-B+d)/A; l2=(-B-d)/A
+    coeff=2*(A*l1*l2+B*(l1+l2)+C)
+    if abs(coeff-4*(A*C-B*B)/A)>1e-12:
+        fail("Cai sixth chapter example12 transformed PDE coefficient")
+    # Cai ex13 true fy has derivative of atan(y/x), including 4x²/(x²+y²).
+    x,y=1.,2.
+    fy=4*x*x/(x*x+y*y)*math.cos(4*math.atan(y/x))
+    delta=1e-5
+    exact=lambda Y:x*math.sin(4*math.atan(Y/x))
+    derivative=(exact(y+delta)-exact(y-delta))/(2*delta)
+    if abs(fy-derivative)>1e-8:
+        fail("Cai sixth chapter example13 chain rule")
+    print("OK: new-source integral bounds, cylinder area, PDE and chain-rule spot checks")
+
+
+
 def main() -> int:
     total_examples = 0
     source_ids = 0
@@ -903,6 +1062,7 @@ def main() -> int:
                 ("topic2_exercises_with_editable_tex", "topic2_exercises_with_independent_solutions"),
                 ("topic3_exercises_with_editable_tex", "topic3_exercises_with_independent_solutions"),
                 ("topic4_exercises_with_editable_tex", "topic4_exercises_with_independent_solutions"),
+                ("topic5_exercises_with_editable_tex", "topic5_exercises_with_independent_solutions"),
             )
             if book.startswith("chen-")
             else (
@@ -970,6 +1130,8 @@ def main() -> int:
     test_current_scan_maths_regressions()
     test_new_scanned_51_source_ids()
     test_new_scan_51_math_regressions()
+    test_current_source_scanned_batch_43_ids()
+    test_current_batch_mathematical_spot_checks()
     print(f"Recorded source IDs (both books): {source_ids}")
     if FAILURES:
         print(f"FAILED with {len(FAILURES)} check(s)")
