@@ -1,0 +1,196 @@
+% 蔡燧林《高等数学竞赛培训教程》第2版，第三章习题48、50、51、53--58。
+% 原扫描PDF物理页136；题目均有独立严谨LaTeX解答。
+\section{第三章习题：零点、振荡积分和极限}
+
+\caiThreeExercise{48}{136}
+设 $f\in C[0,1]$，且
+\[
+ \int_0^1x^kf(x)\,\mathrm dx=0
+ \qquad(k=0,1,\ldots,n).
+\]
+证明 $f$ 在 $(0,1)$ 内至少有 $n+1$ 个
+互异的零点。
+\origsolution
+若 $f\equiv0$，显然成立。否则反设
+其内点变号位置仅有 $r\le n$ 个，
+记为 $c_1<\cdots<c_r$。
+取 $P(x)=\prod_{j=1}^r(x-c_j)$，
+整体乘以适当符号后，
+$P(x)f(x)$ 在 $[0,1]$ 非负且不恒为零。
+于是由连续性
+$\int_0^1P(x)f(x)\,\mathrm dx>0$。
+然而 $P$ 是次数至多 $n$ 的多项式，
+由所有矩积分为零，左端必为零，矛盾。
+若零点已无限多个，当然满足结论。
+故至少有 $n+1$ 个互异内点零点。
+
+\caiThreeExercise{50}{136}
+设 $f\in C[a,b]$，且对任意满足
+$g(a)=g(b)=0$ 的连续函数 $g$，都有
+$\int_a^bf(x)g(x)\,\mathrm dx=0$。
+证明 $f\equiv0$。
+\origsolution
+反设存在 $c\in(a,b)$ 使 $f(c)>0$。
+由连续性可取一小闭区间
+$[u,v]\subset(a,b)$，其上 $f(x)>0$。
+取连续非负、在 $[u,v]$ 内不恒零且在其外为零的
+三角形帽函数 $g$，则 $g(a)=g(b)=0$，
+且 $\int_a^bfg>0$，与假设矛盾。
+若某内点 $f(c)<0$，对 $-f$ 作同样论证。
+故 $f$ 的每个内点值均为零；由连续性，
+两个端点值也为零。
+
+\caiThreeExercise{51}{136}
+设 $f\in C^2[-a,a]$，$a>0$，且 $f(0)=0$。
+证明存在 $\xi\in(-a,a)$ 使
+\[
+ a^3f''(\xi)=3\int_{-a}^{a}f(x)\,\mathrm dx.
+\]
+\origsolution
+由泰勒公式的积分余项，
+\[
+ f(x)=xf'(0)+\int_0^x(x-t)f''(t)\,\mathrm dt
+ \qquad(x\ge0),
+\]
+对于 $x<0$ 取定向积分亦成立。
+函数 $f''$ 连续，故通过加权积分中值定理，
+可将对称积分中的二阶余项写为
+$\frac12f''(\xi)\int_{-a}^{a}x^2\,\mathrm dx$，
+而线性项积分为零。于是
+\[
+ \int_{-a}^{a}f(x)\,\mathrm dx
+ =\frac12f''(\xi)\cdot\frac{2a^3}{3}
+ =\frac{a^3}{3}f''(\xi).
+\]
+这里连续加权平均取值点在 $(-a,a)$，结论成立。
+
+\caiThreeExercise{53}{136}
+求
+\[
+ I_1=\lim_{n\to\infty}
+ \int_0^{2\pi}\frac{\sin(nx)}{x^2+n^2}\,\mathrm dx.
+\]
+\origsolution
+因为对 $n\ge1$，
+\[
+ \left|\int_0^{2\pi}
+ \frac{\sin(nx)}{x^2+n^2}\,\mathrm dx\right|
+ \le\int_0^{2\pi}\frac{\mathrm dx}{x^2+n^2}
+ \le\frac{2\pi}{n^2}\to0,
+\]
+故 $\boxed{I_1=0}$。
+
+\caiThreeExercise{54}{136}
+求
+\[
+ I_2=\lim_{n\to\infty}
+ \int_0^{2\pi}\frac{\cos(nx)}{1+x}\,\mathrm dx.
+\]
+\origsolution
+对每个正整数 $n$ 分部积分，
+\[
+ \begin{aligned}
+ \int_0^{2\pi}\frac{\cos(nx)}{1+x}\,\mathrm dx
+ &=\left[\frac{\sin(nx)}{n(1+x)}\right]_0^{2\pi}
+ +\frac1n\int_0^{2\pi}\frac{\sin(nx)}{(1+x)^2}\,\mathrm dx.
+ \end{aligned}
+\]
+边界项为零，余项绝对值至多
+$n^{-1}\int_0^{2\pi}(1+x)^{-2}\mathrm dx\le1/n$，
+所以 $\boxed{I_2=0}$。
+
+\caiThreeExercise{55}{136}
+设 $\varphi\in C[0,\pi]$，证明
+\[
+ \lim_{n\to\infty}
+ \int_0^\pi|\sin(nx)|\varphi(x)\,\mathrm dx
+ =\frac2\pi\int_0^\pi\varphi(x)\,\mathrm dx.
+\]
+\origsolution
+将 $[0,\pi]$ 等分成 $n$ 个长度 $\pi/n$ 的小段，
+取第 $k$ 段内任一点 $\xi_k$。
+由 $\varphi$ 的一致连续性，
+\[
+ \int_{k\pi/n}^{(k+1)\pi/n}
+ |\sin(nx)|\varphi(x)\,\mathrm dx
+ =\varphi(\xi_k)\frac2n+
+ O\!\left(\frac2n\omega_\varphi(\pi/n)\right),
+\]
+其中 $\omega_\varphi(\delta)\to0$。
+各段相加得到
+\[
+ \int_0^\pi|\sin(nx)|\varphi(x)\,\mathrm dx
+ =\frac2n\sum_{k=0}^{n-1}\varphi(\xi_k)+o(1)
+ \to\frac2\pi\int_0^\pi\varphi(x)\,\mathrm dx.
+\]
+
+\caiThreeExercise{56}{136}
+设 $f\in C[0,+\infty)$，
+$0<a<b$，$\lim_{x\to\infty}f(x)=k$。
+证明 Frullani 型恒等式
+\[
+ \int_0^\infty\frac{f(ax)-f(bx)}x\,\mathrm dx
+ =[f(0)-k]\ln\frac ba.
+\]
+\origsolution
+对 $0<\varepsilon<R$，分别换元得
+\[
+ \begin{aligned}
+ \int_\varepsilon^R\frac{f(ax)-f(bx)}x\,\mathrm dx
+ &=\int_{a\varepsilon}^{aR}\frac{f(u)}u\,\mathrm du
+ -\int_{b\varepsilon}^{bR}\frac{f(u)}u\,\mathrm du\\
+ &=\int_{a\varepsilon}^{b\varepsilon}\frac{f(u)}u\,\mathrm du
+ -\int_{aR}^{bR}\frac{f(u)}u\,\mathrm du.
+ \end{aligned}
+\]
+第一项由零点连续性趋于
+$f(0)\ln(b/a)$；
+第二项由 $f(u)\to k$ 趋于
+$k\ln(b/a)$。
+两端极限均存在，得所证等式。
+
+\caiThreeExercise{57}{136}
+设
+$\displaystyle I_n=\int_0^\pi\frac{\sin^2(nx)}{\sin x}\,\mathrm dx$
+（$n\ge1$）。
+（1）求 $I_n$；（2）求 $\lim_{n\to\infty}I_n$。
+\origsolution
+由恒等式
+\[
+ \sin^2((n+1)x)-\sin^2(nx)
+ =\sin((2n+1)x)\sin x,
+\]
+得
+\[
+ I_{n+1}-I_n
+ =\int_0^\pi\sin((2n+1)x)\,\mathrm dx=\frac2{2n+1}.
+\]
+而 $I_1=\int_0^\pi\sin x\,\mathrm dx=2$。
+故
+\[
+ \boxed{I_n=2\sum_{k=0}^{n-1}\frac1{2k+1}}.
+\]
+由于右侧奇数调和级数部分和发散，
+$\boxed{\lim_{n\to\infty}I_n=+\infty}$。
+
+\caiThreeExercise{58}{136}
+判断以下反常积分的敛散性，并区分绝对收敛：
+\[
+ (1)\quad\int_1^\infty\frac{\cos x}{x^2}\,\mathrm dx,
+ \qquad
+ (2)\quad\int_0^\infty\frac{\sin^2x}{x}\,\mathrm dx.
+\]
+\origsolution
+（1）$\bigl|\cos x/x^2\bigr|\le x^{-2}$，
+且 $\int_1^\infty x^{-2}\mathrm dx<\infty$，
+故积分绝对收敛。
+
+（2）在零点附近 $\sin^2x/x=O(x)$，
+但在无穷远，分段估计得到
+\[
+ \int_\pi^{(N+1)\pi}\frac{\sin^2x}{x}\,\mathrm dx
+ \ge\sum_{k=1}^{N}\frac1{(k+1)\pi}
+ \int_{k\pi}^{(k+1)\pi}\sin^2x\,\mathrm dx
+ =\frac12\sum_{k=1}^{N}\frac1{k+1}\to\infty.
+\]
+所以该非负反常积分发散。

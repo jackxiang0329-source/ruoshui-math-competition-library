@@ -1,0 +1,128 @@
+% 蔡燧林第2版，第三章原习题60--65，
+% 扫描PDF物理页137。保留题号与可编辑解析。
+\section{第三章习题：反常积分与收敛判据}
+
+\caiThreeExercise{60}{137}
+设 $f(x)=\lfloor2x\rfloor-2\lfloor x\rfloor$（$x\ge1$），
+其中 $\lfloor t\rfloor$ 为不超过 $t$ 的最大整数。
+（1）证明
+$\int_1^\infty f(x)x^{-2}\,\mathrm dx$ 收敛；
+（2）计算其值。
+\origsolution
+写 $x=k+t$，其中 $k\in\mathbb N$、$0\le t<1$，
+则
+$f(x)=\lfloor2t\rfloor$，
+故 $f=0$ 在每个 $[k,k+1/2)$，
+$f=1$ 在每个 $[k+1/2,k+1)$。
+有 $0\le f\le1$，由 $x^{-2}$ 比较得收敛。
+而
+\[
+ \begin{aligned}
+ I&=\sum_{k=1}^\infty\int_{k+1/2}^{k+1}x^{-2}\,\mathrm dx\\
+ &=\sum_{k=1}^\infty
+ \left(\frac1{k+1/2}-\frac1{k+1}\right).
+ \end{aligned}
+\]
+记调和数 $H_N=\sum_{j=1}^N1/j$，其前 $N$ 项之和为
+\[
+ I_N=2H_{2N+2}-2H_{N+1}-1.
+\]
+由 $H_{2N+2}-H_{N+1}\to\ln2$，
+所以
+$\boxed{I=2\ln2-1}$。
+
+\caiThreeExercise{61}{137}
+设 $f\in C[0,+\infty)$，
+反常积分 $\int_0^\infty f(x)\,\mathrm dx$ 收敛。
+求
+\[
+ \lim_{y\to+\infty}\frac1y\int_0^yx f(x)\,\mathrm dx.
+\]
+\origsolution
+记 $F(y)=\int_0^yf(x)\,\mathrm dx$，
+则 $F(y)\to L$ 有限。
+分部积分给出
+\[
+ \frac1y\int_0^yxf(x)\,\mathrm dx
+ =F(y)-\frac1y\int_0^yF(x)\,\mathrm dx.
+\]
+由 Cesàro 平均值定理，
+$y^{-1}\int_0^yF(x)\,\mathrm dx\to L$，
+因此所求极限为 $\boxed0$。
+
+\caiThreeExercise{62}{137}
+设 $f\in C^1[0,+\infty)$，单调递减且
+$\lim_{x\to\infty}f(x)=0$。
+证明
+$\displaystyle\int_0^\infty f'(x)\sin^2x\,\mathrm dx$
+收敛。
+\origsolution
+因 $f$ 可导且递减，$f'(x)\le0$，
+并且
+\[
+ \int_0^R|f'(x)|\,\mathrm dx
+ =f(0)-f(R)\longrightarrow f(0)<\infty.
+\]
+由 $0\le\sin^2x\le1$，
+\[
+ \int_0^\infty|f'(x)\sin^2x|\,\mathrm dx
+ \le\int_0^\infty|f'(x)|\,\mathrm dx<\infty,
+\]
+故原积分实际上绝对收敛。
+
+\caiThreeExercise{63}{137}
+设 $f\in C[0,+\infty)$，
+$\int_0^\infty f(x)\,\mathrm dx$ 条件收敛。
+证明
+\[
+ \int_0^\infty\max\{f(x),0\}\,\mathrm dx,\qquad
+ \int_0^\infty\min\{f(x),0\}\,\mathrm dx
+\]
+均发散。
+\origsolution
+令 $f_+(x)=\max(f(x),0)\ge0$、
+$f_-(x)=-\min(f(x),0)\ge0$，
+则 $f=f_+-f_-$、$|f|=f_++f_-$。
+若 $\int f_+$ 有限，由 $\int f$ 收敛可推出
+$\int f_-$ 有限，进而 $\int|f|<\infty$，
+与条件收敛矛盾。因此 $\int f_+=+\infty$。
+同理 $\int f_- =+\infty$，
+故原题第二个积分趋于 $-\infty$。
+
+\caiThreeExercise{64}{137}
+设 $f,f'$ 在 $[a,+\infty)$ 连续，
+且 $\int_a^\infty f(x)\,\mathrm dx$、
+$\int_a^\infty f'(x)\,\mathrm dx$ 均收敛。
+证明 $\lim_{x\to\infty}f(x)=0$。
+\origsolution
+由牛顿—莱布尼茨公式
+\[
+ f(x)=f(a)+\int_a^xf'(t)\,\mathrm dt,
+\]
+已知导数积分收敛，故 $f(x)\to L$ 有限。
+若 $L\ne0$，则对足够大的 $x$，
+$f(x)$ 与 $L$ 同号且 $|f(x)|>|L|/2$，
+必导致 $\int_a^\infty f(x)\mathrm dx$ 发散，
+与题设矛盾。所以 $\boxed{L=0}$。
+
+\caiThreeExercise{65}{137}
+设 $f$ 在 $[a,+\infty)$ 连续且单调下降，
+并且 $\int_a^\infty f(x)\,\mathrm dx$ 收敛。
+证明
+$\lim_{x\to+\infty}xf(x)=0$。
+\origsolution
+若存在 $x_0$ 使 $f(x_0)<0$，
+则因 $f$ 单调不增，$x\ge x_0$ 时
+$f(x)\le f(x_0)<0$，与其积分收敛矛盾。
+故 $f(x)\ge0$。
+对足够大的 $x$ 使 $x/2>a$，由单调性有
+\[
+ \int_{x/2}^{x}f(t)\,\mathrm dt
+ \ge\frac x2 f(x).
+\]
+反常积分的尾部随 $x\to\infty$ 趋于零，
+因此
+\[
+ 0\le xf(x)\le2\int_{x/2}^{x}f(t)\,\mathrm dt\to0,
+\]
+即证。
