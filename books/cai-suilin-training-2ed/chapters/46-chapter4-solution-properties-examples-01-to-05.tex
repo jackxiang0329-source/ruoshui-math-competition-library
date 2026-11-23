@@ -1,0 +1,162 @@
+% 蔡燧林第2版第4章4.3“常微分方程解的性质”
+% 原扫描PDF物理页169--173；原题与独立证明。
+\section{常微分方程解的性质}
+\subsection{变限积分表示与有界性}
+
+\origexample{1}{169--170}
+设初值问题
+\[
+ xy'-(2x^2+1)y=x^2,\qquad x\ge1,\quad y(1)=y_1.
+\]
+（1）用变限积分表示其解；（2）讨论
+$\lim_{x\to+\infty}y(x)$。
+\origsolution
+（1）除以 $x$，得
+$y'-(2x+1/x)y=x$，
+积分因子为 $e^{-x^2}/x$，故
+\[
+ \left(\frac{y(x)e^{-x^2}}x\right)'=e^{-x^2}.
+\]
+结合 $y(1)=y_1$，
+\[
+ \boxed{y(x)=xe^{x^2}
+ \left[\int_1^xe^{-t^2}\,\mathrm dt+y_1e^{-1}\right]}.
+\]
+（2）设
+$A=\int_1^\infty e^{-t^2}\,\mathrm dt+y_1e^{-1}$。
+若 $A>0$，括号终趋正数，故 $y(x)\to+\infty$；
+若 $A<0$，则 $y(x)\to-\infty$。
+若 $A=0$，上式化为
+\[
+ y(x)=-xe^{x^2}\int_x^\infty e^{-t^2}\,\mathrm dt.
+\]
+由洛必达法则或高斯尾积分渐近式
+$\int_x^\infty e^{-t^2}\,\mathrm dt
+ \sim e^{-x^2}/(2x)$，
+得到 $\boxed{\lim_{x\to\infty}y(x)=-1/2}$。
+临界初值为
+$\displaystyle y_1^*=-e\int_1^\infty e^{-t^2}\,\mathrm dt$。
+\origcomment
+原扫描第169页在$y_1\ne y_1^*$时统一写“极限为
+$+\infty$”；严格来说须按$A$符号区分$+\infty$和$-\infty$。
+
+\origexample{2}{170}
+设 $y\in C^1[0,+\infty)$，且
+$\lim_{x\to+\infty}[y'(x)+y(x)]=0$。
+求 $\lim_{x\to+\infty}y(x)$。
+\origsolution
+令 $q(x)=y'(x)+y(x)$，则 $q(x)\to0$。
+乘积分因子 $e^x$ 后，
+\[
+ y(x)=e^{-x}\left[y(0)+\int_0^xe^tq(t)\,\mathrm dt\right].
+\]
+任给 $\varepsilon>0$，取 $A$ 使
+$|q(t)|\le\varepsilon$（$t\ge A$）。
+于是
+\[
+ \left|e^{-x}\int_A^xe^tq(t)\,\mathrm dt\right|
+ \le\varepsilon(1-e^{A-x})\le\varepsilon.
+\]
+而 $e^{-x}y(0)$ 与固定区间积分
+$e^{-x}\int_0^Ae^tq(t)dt$ 均趋于零。
+故 $\limsup|y(x)|\le\varepsilon$；
+令 $\varepsilon\downarrow0$，得
+$\boxed{\lim_{x\to+\infty}y(x)=0}$。
+
+\origexample{3}{170--172}
+设 $f,g$ 是周期为 $T>0$ 的连续函数。
+讨论一阶线性方程
+\[
+ y'=g(x)y+f(x)
+\]
+（1）存在唯一 $T$ 周期解；
+（2）全部解都是 $T$ 周期解；
+（3）不存在 $T$ 周期解的充要条件。
+\origsolution
+令
+$G(x)=\int_0^xg(t)dt$，
+$A=G(T)$，
+$J=\int_0^Te^{-G(t)}f(t)\,\mathrm dt$。
+任一解由其初值 $y_0$ 唯一确定：
+\[
+ y(x)=e^{G(x)}
+ \left[y_0+\int_0^xe^{-G(t)}f(t)\,\mathrm dt\right].
+\]
+因为系数具有周期 $T$，只要
+$y(T)=y(0)$，由初值唯一性即得整个函数的周期性。
+此条件等价于
+\[
+ (1-e^A)y_0=e^A J.
+\]
+若 $A\ne0$，恰有一个
+$\displaystyle y_0=e^A J/(1-e^A)$，
+故存在唯一周期解。
+若 $A=0,J=0$，所有初值都满足条件，
+因此一切解均为周期解。
+若 $A=0,J\ne0$，方程无解可满足周期边界，
+故没有 $T$ 周期解。
+三种情形穷尽了可能。
+
+\origexample{4}{172--173}
+设 $f\in C(\mathbb R)$ 且 $|f(x)|\le M$。
+证明方程
+\[
+ y'+y=f(x)
+\]
+在整条实轴有且仅有一个有界解，并求此解。
+\origsolution
+积分因子为 $e^x$，故一般解为
+\[
+ y(x)=e^{-x}\left[C+\int_0^xe^tf(t)\,\mathrm dt\right].
+\]
+由于 $f$ 有界，
+$\int_{-\infty}^0e^tf(t)\,\mathrm dt$ 绝对收敛。
+取
+$C=\int_{-\infty}^0e^tf(t)\,\mathrm dt$，
+得到
+\[
+ \boxed{y_*(x)=e^{-x}\int_{-\infty}^xe^tf(t)\,\mathrm dt}.
+\]
+且
+$|y_*(x)|\le M e^{-x}\int_{-\infty}^xe^t\,\mathrm dt=M$，
+所以确为全实轴有界解。
+任何另外的解与 $y_*$ 相差 $Ce^{-x}$；
+若 $C\ne0$，其在 $x\to-\infty$ 无界。
+故该有界解唯一。
+
+\origexample{5}{173}
+设 $a,b\in C[0,+\infty)$，
+$\lim_{x\to\infty}a(x)=\alpha<0$，
+且 $|b(x)|\le\beta$。
+证明线性方程
+\[
+ y'=a(x)y+b(x)
+\]
+的所有解在 $[0,+\infty)$ 有界；
+若另有 $b(x)\to0$，证明所有解均满足
+$y(x)\to0$。
+\origsolution
+取 $\delta=-\alpha/2>0$，
+存在 $X$ 使 $a(x)\le-\delta$（$x\ge X$）。
+对 $x\ge X$，变常公式给出
+\[
+ y(x)=e^{\int_X^xa(t)dt}y(X)+
+ \int_X^xe^{\int_s^xa(t)dt}b(s)\,\mathrm ds,
+\]
+故
+\[
+ |y(x)|\le e^{-\delta(x-X)}|y(X)|
+ +\beta\int_X^xe^{-\delta(x-s)}ds
+ \le|y(X)|+\beta/\delta.
+\]
+而 $[0,X]$ 上 $y$ 连续有界，故全轴有界。
+若 $b(x)\to0$，任给 $\varepsilon>0$
+再取 $Y\ge X$ 使 $|b(s)|<\varepsilon$（$s\ge Y$），
+则
+\[
+ |y(x)|\le e^{-\delta(x-Y)}|y(Y)|
+ +\varepsilon/\delta
+\quad(x\ge Y).
+\]
+先令 $x\to\infty$，再令 $\varepsilon\to0$，
+得到 $\boxed{y(x)\to0}$。

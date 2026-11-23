@@ -1,0 +1,69 @@
+% 蔡燧林第2版第4章4.2原例18、19，扫描PDF物理页167--168。
+% 例16、17存在全局可逆性、连续可导性条件疑点，暂列质检待核。
+\subsection{偏微分方程的降维与差分微分方程}
+
+\origexample{18}{167--168}
+设 $z=z(u,v)$ 具有连续二阶偏导数，
+$u=x-2y,v=x+3y$，并满足
+\[
+ 6z_{xx}+z_{xy}-z_{yy}=2z_x+z_y.
+\]
+求 $z=z(u,v)$ 的一般形式。
+\origsolution
+由链式法则，
+\[
+ z_x=z_u+z_v,\qquad z_y=-2z_u+3z_v,
+\]
+\[
+ z_{xx}=z_{uu}+2z_{uv}+z_{vv},
+\quad z_{xy}=-2z_{uu}+z_{uv}+3z_{vv},
+\quad z_{yy}=4z_{uu}-12z_{uv}+9z_{vv}.
+\]
+代入原方程，$z_{uu},z_{vv}$ 项相消，得
+$25z_{uv}=5z_v$，即
+\[
+ \frac{\partial}{\partial u}(z_v)=\frac15z_v.
+\]
+视 $v$ 为参数解一阶线性方程，
+$z_v=e^{u/5}\varphi(v)$。
+对 $v$ 积分得到
+\[
+ \boxed{z(u,v)=e^{u/5}\Phi(v)+\Psi(u)},
+\]
+其中 $\Phi$、$\Psi$ 为任意足够光滑的函数。
+该式代回原方程无误。
+
+\origexample{19}{168}
+设 $f$ 二阶可导，并满足
+\[
+ f(x)+f'(\pi-x)=\sin x,\qquad
+ f\left(\frac\pi2\right)=0.
+\]
+求 $f$。
+\origsolution
+对等式求导：
+$f'(x)-f''(\pi-x)=\cos x$。
+再将 $x$ 改为 $\pi-x$，得到
+$f'(\pi-x)-f''(x)=-\cos x$。
+从原等式代入 $f'(\pi-x)=\sin x-f(x)$，
+消去反射点函数，化为
+\[
+ f''(x)+f(x)=\sin x+\cos x.
+\]
+其一般解为
+\[
+ f(x)=A\cos x+B\sin x+
+ \frac x2(\sin x-\cos x).
+\]
+由原式在 $x=\pi/2$ 处得
+$f'(\pi/2)=1$，结合 $f(\pi/2)=0$，
+解得
+$A=\pi/4-1/2,\ B=-\pi/4$。
+故
+\[
+ \boxed{
+ f(x)=\left(\frac\pi4-\frac12-\frac x2\right)\cos x
+ +\left(\frac x2-\frac\pi4\right)\sin x}.
+\]
+把此式直接代入带反射点的原方程及条件，
+可逐项验证。
