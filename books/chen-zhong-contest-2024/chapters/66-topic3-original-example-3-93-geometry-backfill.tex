@@ -1,0 +1,104 @@
+% 陈仲《高等数学竞赛题解析教程（2024）》原例3.93。
+% 直接核读用户上传原PDF物理页156（印刷页146）；原书附草地与绳子示意图。
+% 原题此前因缺图而未纳入例题索引；本次补入原创TikZ示意及解析。
+\subsection{补录原例3.93：绳长变化与渐开线围成的草地面积}
+
+\origexample{3.93}{156}
+（浙江省2012年竞赛题）在草地中间有一座圆柱形房子，
+外墙脚处拴了一只山羊，已知拴山羊的绳子长为 $\pi\,\mathrm m$，
+外墙底面半径为 $3\,\mathrm m$。
+求山羊能吃到草的草地面积。
+
+\origsolution
+以房屋底面圆心 $O$ 为原点，把拴绳点取为
+$O_1=(3,0)$。因 $\pi<3\pi/2$，
+绳子沿墙面向上、向下绕行时仅接触圆周
+各不超过 $\pi/3$ 的中心角。
+可吃草区域由
+$O_1$ 右侧半径为 $\pi$ 的半圆 $D_1$，
+以及圆外上、下对称的两片渐开线区域
+$D_2,D_3$ 组成，其中
+\[
+ |D_1|=\frac{\pi(\pi)^2}{2}=\frac{\pi^3}{2}.
+\]
+
+\medskip
+\noindent\textbf{上半片的渐开线参数化。}
+令绳子从拴点沿墙面展开至圆周上的切点
+$C=(3\cos\theta,3\sin\theta)$，其中
+$0\le\theta\le\pi/3$。沿墙面的绳长为 $3\theta$，
+剩余绳段长
+\[
+ \ell(\theta)=\pi-3\theta.
+\]
+切线方向取 $(-\sin\theta,\cos\theta)$，
+因此可达边界点为
+\[
+ \boxed{
+ \begin{aligned}
+ x(\theta)&=3\cos\theta-\ell(\theta)\sin\theta,\\
+ y(\theta)&=3\sin\theta+\ell(\theta)\cos\theta,
+ \end{aligned}}
+ \qquad 0\le\theta\le\pi/3.
+\]
+两端分别是
+$B=(3,\pi)$ 和
+$A=(3/2,3\sqrt3/2)$。
+求导时注意 $\ell'=-3$，有优美的抵消：
+\[
+ x'(\theta)=-\ell(\theta)\cos\theta,\qquad
+ y'(\theta)=-\ell(\theta)\sin\theta.
+\]
+
+\medskip
+\noindent\textbf{使用 Green 公式求面积。}
+$D_2$ 的有向边界依次为
+$O_1\to B$（竖直绳端）、
+$B\to A$（上述渐开线）、
+$A\to O_1$（半径为 $3$ 的圆弧）。
+其面积由
+\[
+ |D_2|=\frac12\oint_{\partial D_2}(x\,dy-y\,dx)
+\]
+计算。竖直线段的贡献为
+$\int_0^\pi 3\,dy=3\pi$；
+在渐开线上，
+\[
+ \begin{aligned}
+ xy'-yx'
+ &=(3\cos\theta-\ell\sin\theta)(-\ell\sin\theta)\\
+ &\quad-(3\sin\theta+\ell\cos\theta)(-\ell\cos\theta)\\
+ &=\ell^2(\theta),
+ \end{aligned}
+\]
+故其贡献为
+\[
+ \int_0^{\pi/3}(\pi-3\theta)^2\,d\theta
+ =\frac{\pi^3}{9}.
+\]
+在从 $\theta=\pi/3$ 到 $\theta=0$
+的圆周弧上，
+$x=3\cos\theta,y=3\sin\theta$，
+所以 $x\,dy-y\,dx=9\,d\theta$，
+其贡献为 $-3\pi$。
+三段相加，
+\[
+ \boxed{|D_2|=\frac12
+ \left(3\pi+\frac{\pi^3}{9}-3\pi\right)
+ =\frac{\pi^3}{18}}.
+\]
+由于 $D_3$ 与 $D_2$ 对称，所求总面积为
+\[
+ \boxed{
+ S=|D_1|+|D_2|+|D_3|
+ =\frac{\pi^3}{2}+2\cdot\frac{\pi^3}{18}
+ =\frac{11\pi^3}{18}\ \mathrm m^2}.
+\]
+
+\origcomment
+本例完整恢复自本次上传的原书扫描 PDF 第156页
+（印刷页146）；原稿旧索引曾因示意图未能读取
+而空缺。本解保留原书的半圆加两片对称区域的
+几何分解，同时将逐项积分化为
+Green 公式和渐开线的精确导数恒等式，
+避免转录时漏掉上下两片或墙体遮挡条件。
