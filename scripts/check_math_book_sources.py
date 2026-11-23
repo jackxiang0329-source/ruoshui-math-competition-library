@@ -397,7 +397,7 @@ def test_pdf_restored_52_original_examples() -> None:
                 ("59-chapter5-vector-geometry-example-18.tex", "", 18, 18),
                 ("60-chapter5-surfaces-examples-01-to-03.tex", "", 1, 3),
             ],
-            "pages": range(182, 197),
+            "pages": [*range(182, 194), 195, 196],
             "count": 21,
             "example_total": 204,
             "exercise_total": 147,
@@ -493,8 +493,7 @@ def test_scanned_geometry_and_extrema_regressions() -> None:
         fail("Cai 5.1 ex9 plane fails its parallel-line check")
     for pt in ((1,-1,2),(2,2,3),(2,3,4)):
         if 2*pt[0]-pt[1]+pt[2]-5:
-            if pt!=(2,2,3):
-                fail("Cai 5.1 ex10 plane should contain both base line points")
+            fail("Cai 5.1 ex10 plane should contain both base line points")
     p=(1,0,-1); q=(2,1,2)
     m=(30/13,-7/13,30/13)
     if abs(m[0]-2*m[1]+2*m[2]-8)>1e-12:
