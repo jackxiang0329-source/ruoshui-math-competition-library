@@ -1,0 +1,320 @@
+% 陈仲《高等数学竞赛题解析教程（2024）》12则已有原题的原创严格补证。
+% 本附录不转录任何新原题号；不得计入PROGRESS的cumulative_example_count。
+\section{原有十二题的严格补证与量词复核}
+\noindent\textbf{编校说明：}以下仅针对已录入的原例题，补上
+收敛方式、统一余项、区间端点或不等号严格性论证。
+原题面请查本书相应题号；此处不是原书新增题目。
+
+% QC-PROOF: chen-1.11
+\subsection*{补证1：原例1.11（双数列卷积的 Ces\`aro 极限）}
+令 $a_n=A+\alpha_n$、$b_n=B+\beta_n$，其中
+$\alpha_n,\beta_n\to0$。乘积和除以 $n$ 后有
+\[
+ \frac1n\sum_{k=1}^na_kb_{n+1-k}
+ =AB+\frac Bn\sum_{k=1}^n\alpha_k
+ +\frac An\sum_{k=1}^n\beta_k
+ +\frac1n\sum_{k=1}^n\alpha_k\beta_{n+1-k}.
+\]
+前两项由 Ces\`aro 定理趋零。由于收敛数列必有界，
+取 $K=\sup_j|\beta_j|<\infty$，则
+\[
+ \left|\frac1n\sum_{k=1}^n\alpha_k\beta_{n+1-k}\right|
+ \le K\frac1n\sum_{k=1}^n|\alpha_k|\longrightarrow0.
+\]
+最后一步是对收敛到零的非负数列 $|\alpha_k|$
+再次使用 Ces\`aro 定理；无需假定两数列收敛速度相同，
+也不需要交换任何无穷级数。这证明原极限为 $AB$。
+
+% QC-PROOF: chen-1.14
+\subsection*{补证2：原例1.14（逐行极限与无穷乘积极限不能交换）}
+定义 $f_1(k)=1/k$，对 $j\ge2$ 定义
+\[
+ f_j(k)=
+ \begin{cases}
+ 1,&k<j,\\
+ j^{j-1},&k=j,\\
+ 1/k,&k>j.
+ \end{cases}
+\]
+固定任何 $j$，当 $k>j$ 时 $f_j(k)=1/k$，
+故 $\lim_{k\to\infty}f_j(k)=0$。
+反过来固定 $k$，对于 $n\ge\max\{2,k\}$，
+只有 $j=1,\ldots,k-1$ 的因子等于 $1/k$；
+$j=k$（当 $k\ge2$）的因子为 $k^{k-1}$，
+而 $j>k$ 时因子恒等于 $1$。
+因此
+\[
+ \prod_{j=1}^nf_j(k)=k^{-(k-1)}k^{k-1}=1,
+\]
+$k=1$ 时等式同样成立。这同时说明内层
+$n\to\infty$ 极限对每个固定 $k$ 均存在且为 $1$，
+从而外层 $k\to\infty$ 极限是 $1$ 而不是 $0$。
+被否定的是\emph{交换两种极限的合法性}，
+并非任何一个单独的逐行收敛事实。
+
+% QC-PROOF: chen-1.16
+\subsection*{补证3：原例1.16（跨两个下标的压缩迭代）}
+记
+\[
+ T(t)=\sqrt{3-\sqrt{3+t}},\qquad 0\le t\le3.
+\]
+内层根式在该区间取值于 $[\sqrt3,\sqrt6]$，
+故 $T([0,3])\subset(0,3)$；而 $T(1)=1$。
+有理化给出
+\[
+ |T(t)-1|=
+ \frac{|t-1|}
+ {(\sqrt{3+t}+2)(T(t)+1)}
+ \le\frac{|t-1|}{2}.
+\]
+初始值 $x_1=\sqrt3$ 和
+$x_2=\sqrt{3-\sqrt3}$ 均在 $(0,3)$。
+由 $x_{n+2}=T(x_n)$，
+\[
+ |x_{2m+1}-1|\le2^{-m}|x_1-1|,\qquad
+ |x_{2m+2}-1|\le2^{-m}|x_2-1|.
+\]
+两条子列各自趋于 $1$，故全数列趋于 $1$。
+这里不可以直接使用普通的一步压缩迭代定理，
+因为原递推跨越的是\emph{两个}下标。
+\textbf{定义域提示：}上述根式运算在 $[0,3]$
+内合法；不能无条件声称 $T(t)$ 对一切 $t\ge0$
+均为实数函数。
+
+% QC-PROOF: chen-3.19
+\subsection*{补证4：原例3.19（右端点黎曼和的一阶修正）}
+令 $L=b-a$、$h=L/n$、$x_k=a+kh$。
+用牛顿--莱布尼茨与 Fubini 的有限区间换序，
+\[
+ \begin{aligned}
+ \int_{x_{k-1}}^{x_k}[f(x)-f(x_k)]\,\mathrm dx
+ &=-\int_{x_{k-1}}^{x_k}\int_x^{x_k}f'(t)\,\mathrm dt\,\mathrm dx\\
+ &=-\int_{x_{k-1}}^{x_k}(t-x_{k-1})f'(t)\,\mathrm dt.
+ \end{aligned}
+\]
+因 $f'$ 连续，带非负权 $(t-x_{k-1})$ 的积分
+等于 $-\frac12h^2f'(\xi_k)$，
+其中 $\xi_k\in(x_{k-1},x_k)$。
+故整个误差乘以 $n$ 恰为
+\[
+ -\frac{nh^2}{2}\sum_{k=1}^nf'(\xi_k)
+ =-\frac L2\left(h\sum_{k=1}^nf'(\xi_k)\right).
+\]
+括号为网格趋零、采样点任取的黎曼和，
+因此趋于 $f(b)-f(a)$，得到
+$L[f(a)-f(b)]/2$。这一步不需要 $f''$ 存在。
+
+% QC-PROOF: chen-3.20
+\subsection*{补证5：原例3.20（中点求积公式的统一误差）}
+记 $m_k$ 为长度 $h=(b-a)/n$ 的第 $k$ 段中点，
+$\omega(\delta)=\sup_{|s-t|\le\delta}|f''(s)-f''(t)|$。
+由 $f''\in C[a,b]$，$\omega(\delta)\to0$。
+对于 $|u|\le h/2$，利用积分型泰勒余项写成
+\[
+ f(m_k+u)=f(m_k)+u f'(m_k)
+ +\frac{u^2}{2}f''(m_k)+u^2\varepsilon_{k}(u),
+ \quad |\varepsilon_k(u)|\le\frac12\omega(h).
+\]
+在对称区间积分后，线性项消失；每段误差是
+\[
+ \int_{-h/2}^{h/2}[f(m_k+u)-f(m_k)]\,\mathrm du
+ =\frac{h^3}{24}f''(m_k)+r_{k,n},
+ \quad |r_{k,n}|\le\frac{h^3}{24}\omega(h).
+\]
+因此总误差
+\[
+ B_n=\frac{h^3}{24}\sum_{k=1}^nf''(m_k)+R_n,\quad
+ |n^2R_n|\le\frac{(b-a)^3}{24}\omega(h)\to0.
+\]
+又中点黎曼和 $h\sum f''(m_k)\to f'(b)-f'(a)$，
+且 $n^2h^3\sum f''=(b-a)^2h\sum f''$，
+故
+\[
+ \boxed{\lim_{n\to\infty}n^2B_n
+ =\frac{(b-a)^2}{24}[f'(b)-f'(a)]}.
+\]
+关键是\emph{全体小区间统一}的余项控制，
+不能只对每个固定 $k$ 写一个不带统一性的 $o(h^3)$。
+
+% QC-PROOF: chen-3.22
+\subsection*{补证6：原例3.22（零均值严格凸函数的双边界）}
+设 $f''>0$、$\int_0^1f=0$，
+$d=\max\{f(0),f(1)\}$。
+由凸性，任意 $x\in[0,1]$ 满足
+$f(x)\le(1-x)f(0)+xf(1)\le d$。
+若 $d<0$，则 $\int_0^1f<0$，矛盾，故 $d\ge0$。
+固定任意 $c\in(0,1)$，过
+$(0,f(0)),(c,f(c)),(1,f(1))$
+作分段线性函数 $P_c$。
+凸性意味着 $f(x)\le P_c(x)$，于是
+\[
+ 0=\int_0^1f(x)\,\mathrm dx
+ \le\int_0^1P_c(x)\,\mathrm dx
+ =\frac12\bigl[f(c)+cf(0)+(1-c)f(1)\bigr].
+\]
+因 $cf(0)+(1-c)f(1)\le d$，可得
+$f(c)\ge-d$。端点也满足 $\pm d$ 的界限，
+故 $|f(x)|\le d$ 对所有 $x\in[0,1]$ 成立。
+这里无需猜测 $f$ 的最小值点在哪里。
+
+% QC-PROOF: chen-3.26
+\subsection*{补证7：原例3.26（双指标极限，不依赖趋近路径）}
+以有限几何和写成
+\[
+ S_{m,n}=\int_0^1
+ \frac{x[1-(-x)^m][1-(-x)^n]}{(1+x)^2}\,\mathrm dx.
+\]
+对于任意 $m,n\ge1$ 和 $0\le x\le1$，
+\[
+ \left|\frac{x[1-(-x)^m][1-(-x)^n]}{(1+x)^2}\right|
+ \le\frac{4x}{(1+x)^2}.
+\]
+右端在 $[0,1]$ 可积。
+任取整数对序列 $(m_j,n_j)$，只要
+$m_j\to\infty$、$n_j\to\infty$，就对每个
+$0\le x<1$ 有积分核趋于 $x/(1+x)^2$；
+$x=1$ 是零测度单点，允许忽略。
+由控制收敛定理，沿\emph{任意}双指标趋近路径都得到
+\[
+ \int_0^1\frac{x}{(1+x)^2}\,\mathrm dx
+ =\boxed{\ln2-\frac12}.
+\]
+因此这是双重联合极限，而不只是
+先令 $m\to\infty$、再令 $n\to\infty$ 的迭代极限。
+
+% QC-PROOF: chen-3.28
+\subsection*{补证8：原例3.28（正交矩条件与零点计数）}
+设 $f$ 连续且 $\int_a^b x^kf(x)\,\mathrm dx=0$
+（$k=0,\ldots,n$）。
+若 $f\equiv0$，结论显然。
+若其内点零点已有至少 $n+1$ 个，亦无须再证。
+否则内点零点有限，至多 $n$ 个；
+其中真正引起 $f$ 正负号改变的点为
+$c_1<\cdots<c_r$（$r\le n$）。
+令 $P(x)=\prod_{j=1}^r(x-c_j)$，
+再按需要整体乘以 $-1$。
+由于 $f$ 的符号只能在零点处改变，且
+$P$ 在每个 $c_j$ 处恰变号一次，
+可使 $P(x)f(x)\ge0$ 对全部 $x\in[a,b]$ 成立。
+又因 $f$ 非恒零，存在内点小区间上 $Pf>0$，
+故 $\int_a^bPf>0$。
+但 $P$ 的次数不超过 $n$，题设的矩条件使
+$\int_a^bPf=0$，矛盾。
+这里必须区别「不同零点的个数」与「变号次数」，
+并排除零点无限多的平凡情形。
+
+% QC-PROOF: chen-3.38
+\subsection*{补证9：原例3.38（非零积分对应的两段中值点）}
+令 $A=\int_0^1f(t)\,\mathrm dt\ne0$，
+$F(x)=\arctan x\int_0^xf(t)\,\mathrm dt$。
+则 $F\in C^1[0,1]$，
+$F(0)=0$、$F(1)=\pi A/4$。
+即使 $A<0$，中间值 $\pi A/8$ 仍严格处于
+$0$ 和 $\pi A/4$ 之间。
+由介值定理存在 $x_3\in(0,1)$
+使 $F(x_3)=\pi A/8$。
+分别对 $[0,x_3]$、$[x_3,1]$ 使用拉格朗日中值定理，
+获得 $0<x_1<x_3<x_2<1$ 且
+\[
+ x_3 F'(x_1)=\frac{\pi A}{8}
+ =(1-x_3)F'(x_2).
+\]
+最后把
+\[
+ F'(x)=\frac1{1+x^2}\int_0^xf(t)\,\mathrm dt
+ +f(x)\arctan x
+\]
+逐一代回，即为原题的两条等式。
+此处严格先选 $x_3$，再在两个互不交叠的
+开区间选 $x_1,x_2$，保证题设的序关系。
+
+% QC-PROOF: chen-3.74
+\subsection*{补证10：原例3.74（积分估计中严格大于4的原因）}
+假定 $f$ 在 $[0,1]$ 上 $C^2$，
+两端点为零、内部从不为零。
+必要时把 $f$ 换成 $-f$，可设内部 $f>0$。
+令 $M=f(x_0)>0$，其中 $x_0\in(0,1)$。
+在 $[0,x_0]$、$[x_0,1]$ 各用一次中值定理，
+存在 $\alpha<x_0<\beta$ 满足
+$f'(\alpha)=M/x_0$、
+$f'(\beta)=-M/(1-x_0)$。
+故
+\[
+ \int_0^1|f''(t)|\,\mathrm dt
+ \ge|f'(\beta)-f'(\alpha)|
+ =M\left(\frac1{x_0}+\frac1{1-x_0}\right)
+ \ge4M.
+\]
+为得到\emph{严格}不等号，观察
+$f'(\alpha)\ne f'(\beta)$，故连续的 $f''$
+不恒为零；存在非退化开区间 $J\subset(0,1)$，
+其上 $|f''|>0$。而 $f(x)<M$ 除可能的最大值点
+或最大值区间外严格成立；在 $J$ 中必可找到
+仍有 $|f''|>0$ 且 $f<M$ 的非退化小区间，
+因为若 $f=M$ 在整个 $J$ 上恒成立则 $f''=0$。
+因此
+\[
+ \int_0^1\frac{|f''|}{f}\,\mathrm dx
+ >\frac1M\int_0^1|f''|\,\mathrm dx\ge4.
+\]
+若左侧反常积分发散为 $+\infty$，结论也成立。
+
+% QC-PROOF: chen-3.83
+\subsection*{补证11：原例3.83（复合积分比较及常数项）}
+设连续非减 $f:[0,1]\to[0,1]$，
+$f(0)=0,f(1)=1$，并令 $F(t)=f(t)-t$。
+取 $x_0\in[0,1]$ 使
+$k=F(x_0)=\max F\ge0$。
+当 $t\le x_0$，由 $f(t)\ge0$ 有 $F(t)\ge-t$；
+当 $t\ge x_0$，由 $f$ 非减有
+$F(t)\ge f(x_0)-t=k+x_0-t$。
+分段积分即得
+\[
+ \int_0^1F(t)\,\mathrm dt
+ \ge k-\frac12+x_0(1-x_0-k)\ge k-\frac12,
+\]
+因为 $k=f(x_0)-x_0\le1-x_0$。
+另一方面 $F(g(x))\le k$，于是
+\[
+ \begin{aligned}
+ \int_0^1 f(g(x))\,\mathrm dx
+ &=\int_0^1F(g(x))\,\mathrm dx+\int_0^1g(x)\,\mathrm dx\\
+ &\le k+\int_0^1g(x)\,\mathrm dx\\
+ &\le\int_0^1f(t)\,\mathrm dt+\int_0^1g(x)\,\mathrm dx.
+ \end{aligned}
+\]
+这里出现的 $1/2$ 在
+$\int F=\int f-1/2$ 中正好抵消；
+若忽略这一常数将无法得到题设的精确界。
+
+% QC-PROOF: chen-3.84
+\subsection*{补证12：原例3.84（三角核的全参数上界）}
+令 $n\in\mathbb N^*$、$x_0=\pi/(2n)$。
+通过归纳及
+$|\sin((n+1)x)|\le|\sin(nx)|\,|\cos x|
+ +|\cos(nx)|\,\sin x$，
+对 $0\le x\le\pi/2$ 可得
+$|\sin(nx)|\le n\sin x$；
+又 $|\sin(nx)|\le1$。
+由正弦在 $[0,\pi/2]$ 凹，$\sin x\ge2x/\pi$。
+在第一段 $[0,x_0]$，
+\[
+ \int_0^{x_0}x
+ \left(\frac{\sin nx}{\sin x}\right)^4\,\mathrm dx
+ \le n^4\frac{x_0^2}{2}=\frac{\pi^2n^2}{8}.
+\]
+在第二段 $[x_0,\pi/2]$，
+\[
+ \int_{x_0}^{\pi/2}x
+ \left(\frac{\sin nx}{\sin x}\right)^4\,\mathrm dx
+ \le\frac{\pi^4}{16}\int_{x_0}^{\pi/2}x^{-3}\,\mathrm dx
+ =\frac{\pi^2}{8}(n^2-1).
+\]
+合并得
+\[
+ \boxed{\int_0^{\pi/2}x
+ \left(\frac{\sin nx}{\sin x}\right)^4\,\mathrm dx
+ \le\pi^2\left(\frac{n^2}{4}-\frac18\right)}.
+\]
+$n=1$ 时商恒为 $1$，两侧同为 $\pi^2/8$。
+$x=0$ 处以连续极限解释商，不会影响积分。
