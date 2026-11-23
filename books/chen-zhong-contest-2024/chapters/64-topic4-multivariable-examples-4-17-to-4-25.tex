@@ -1,0 +1,310 @@
+% 陈仲2024专题四原例4.17--4.25，源扫描物理页186--191，
+% 原书印刷页176--181。复杂混合偏导与PDE逐项核查。
+\section{专题四：高阶混合偏导数与偏微分方程}
+
+\origexample{4.17}{186--187}
+（江苏省2023年竞赛题）设
+\[
+ f(x,y)=\begin{cases}
+ x^2\arctan\dfrac yx-y^2\arctan\dfrac xy,&xy\ne0,\\
+ 0,&xy=0.
+ \end{cases}
+\]
+求 $f_x(x,y)$ 及 $f_{xy}(x,y)$。
+\origsolution
+若 $xy\ne0$，直接求偏导并化简得到
+\[
+ f_x=2x\arctan\frac yx-y,\qquad
+ f_{xy}=\frac{2x^2}{x^2+y^2}-1
+ =\frac{x^2-y^2}{x^2+y^2}.
+\]
+在 $y=0$ 上 $f(x,0)\equiv0$，
+故 $f_x(x,0)=0$。
+在 $x=0,y\ne0$，依定义
+\[
+ f_x(0,y)=\lim_{h\to0}
+ \left[h\arctan(y/h)-\frac{y^2}{h}\arctan(h/y)\right]
+ =-y.
+\]
+因此
+\[
+ f_x(x,y)=
+ \begin{cases}
+ 2x\arctan(y/x)-y,&xy\ne0,\\
+ 0,&y=0,\\-y,&x=0,\ y\ne0.
+ \end{cases}
+\]
+再次对 $y$ 求偏导：
+$xy\ne0$ 时使用上面的表达式；
+当 $x\ne0,y=0$ 时
+\[
+ f_{xy}(x,0)=\lim_{k\to0}
+ \frac{2x\arctan(k/x)-k}{k}=1;
+\]
+而沿 $x=0$ 有 $f_x(0,y)=-y$
+（包括 $y=0$），故 $f_{xy}(0,y)=-1$。
+综上
+\[
+ \boxed{
+ f_{xy}(x,y)=
+ \begin{cases}
+ (x^2-y^2)/(x^2+y^2),&xy\ne0,\\
+ 1,&x\ne0,\ y=0,\\
+ -1,&x=0.
+ \end{cases}}
+\]
+\origcomment
+尤其 $f_{xy}(0,0)=-1$，而由另一求导顺序
+可证 $f_{yx}(0,0)=1$，并不矛盾：
+混合二阶偏导交换需要相应连续性等额外条件。
+
+\origexample{4.18}{187}
+（北京市1990年竞赛题）设
+$u(x,y)=f(\ln\sqrt{x^2+y^2})$
+满足
+\[
+ u_{xx}+u_{yy}=(x^2+y^2)^{3/2},
+\]
+求一元函数 $f$ 的表达式。
+\origsolution
+置 $t=\ln\sqrt{x^2+y^2}$，
+$r^2=x^2+y^2>0$。
+因 $t_x=x/r^2,t_y=y/r^2$，且
+$t_{xx}+t_{yy}=0$，
+\[
+ u_{xx}+u_{yy}
+ =f''(t)(t_x^2+t_y^2)
+ =\frac{f''(t)}{r^2}.
+\]
+题设右端为 $r^3$，于是
+$f''(t)=r^5=e^{5t}$。
+两次积分得
+\[
+ \boxed{f(t)=\frac{e^{5t}}{25}+C_1t+C_2},
+ \qquad t\in\mathbb R.
+\]
+
+\origexample{4.19}{187}
+（浙江省2013年竞赛题）设 $u(x,y)$ 满足
+\[
+ u_{xy}+u_y=0,\qquad
+ u(0,y)=y^2,\qquad u(x,1)=\cos x.
+\]
+求 $u(x,y)$。
+\origsolution
+对 $y$ 求导后的函数 $v=u_y$ 满足
+$v_x+v=0$，所以 $v(x,y)=e^{-x}h(y)$。
+对 $y$ 积分得
+$u(x,y)=e^{-x}H(y)+G(x)$。
+由 $u(0,y)=y^2$，
+$H(y)+G(0)=y^2$；再由
+$u(x,1)=\cos x$ 求得
+$G(x)=\cos x-e^{-x}H(1)$。
+合并并利用 $H(y)-H(1)=y^2-1$，
+\[
+ \boxed{u(x,y)=\cos x+e^{-x}(y^2-1)}.
+\]
+直接核验 $u_{xy}=-2ye^{-x}$、
+$u_y=2ye^{-x}$，且两个边值条件同时成立。
+
+\origexample{4.20}{187--188}
+（全国2020年考研题）设
+\[
+ z=x f(y/x)+2y\varphi(x/y),
+\]
+$f,\varphi$ 均为二次可微的一元函数。
+（1）求 $z_x,z_{xy}$；
+（2）若 $f=\varphi$，且
+$\left.z_{xy}\right|_{x=a}=-by^2$，
+求 $f(y)$（其中 $a\ne0$，在非零变量区间上讨论）。
+\origsolution
+逐次应用链式法则：
+\[
+ \boxed{z_x=f(y/x)-\frac yx f'(y/x)
+ +2\varphi'(x/y)},
+\]
+\[
+ \boxed{z_{xy}=-\frac y{x^2}f''(y/x)
+ -\frac{2x}{y^2}\varphi''(x/y)}.
+\]
+若 $f=\varphi$，令 $y=au$、
+$K=a^3b$，题设等价于
+\[
+ u^3 f''(u)+2f''(1/u)=K u^4
+ \qquad (u\ne0).
+\]
+把 $u$ 换成 $1/u$ 得
+$u^{-3}f''(1/u)+2f''(u)=Ku^{-4}$。
+联立消去 $f''(1/u)$，得到
+\[
+ f''(u)=\frac K3\left(\frac2{u^4}-u\right).
+\]
+连续积分两次，
+\[
+ \boxed{f(u)=\frac{a^3b}{9}
+ \left(\frac1{u^2}-\frac{u^3}2\right)+C_1u+C_2},
+ \qquad u\ne0.
+\]
+代回联立关系可逐项验证。由于题面含 $x/y$、
+$y/x$，不得擅自把 $u=0$ 纳入定义域。
+
+\origexample{4.21}{188--189}
+（同济大学2014年竞赛题）设 $z=z(x,t)$
+具有连续二阶偏导，并满足波动方程
+\[
+ z_{tt}=z_{xx}.
+\]
+（1）证明 $z=F(x+t)+G(x-t)$；
+（2）若 $z(x,0)=f(x)$、$z_t(x,0)=g(x)$，
+求 $z(x,t)$。
+\origsolution
+令 $p=x+t,q=x-t$，原方程变成
+$-4z_{pq}=0$，所以在相应连通域
+$z(p,q)=F(p)+G(q)$，证明（1）。
+初值给出
+$F(x)+G(x)=f(x)$、
+$F'(x)-G'(x)=g(x)$。
+于是 $F'(x)=(f'(x)+g(x))/2$、
+$G'(x)=(f'(x)-g(x))/2$，
+代回获得达朗贝尔公式
+\[
+ \boxed{z(x,t)=\frac{f(x+t)+f(x-t)}2
+  +\frac12\int_{x-t}^{x+t}g(s)\,ds}.
+\]
+核对：$t=0$ 时积分消失，
+对 $t$ 求导时两个积分端点各贡献一半 $g(x)$，
+故初始速度确为 $g(x)$。
+
+\origexample{4.22}{189}
+（江苏省2008年竞赛题）设 $u(x,y)$
+具有连续二阶偏导，
+$A(u)=xu_x+yu_y$。
+（1）求 $A(u-A(u))$；
+（2）以 $\xi=y/x,\eta=x-y$ 为新变量，
+化简
+\[
+ x^2u_{xx}+2xyu_{xy}+y^2u_{yy}=0.
+\]
+\origsolution
+定义 Euler 算子 $A=x\partial_x+y\partial_y$。
+直接展开
+\[
+ A^2u=Au+x^2u_{xx}+2xyu_{xy}+y^2u_{yy},
+\]
+所以
+\[
+ \boxed{A(u-Au)=-
+ (x^2u_{xx}+2xyu_{xy}+y^2u_{yy})}.
+\]
+在 $x\ne0$ 且 $\xi,\eta$ 构成有效局部坐标处，
+有 $A\xi=0$、$A\eta=\eta$，
+因此 $A=\eta\partial_\eta$，
+\[
+ A(u-Au)=-\eta^2 u_{\eta\eta}.
+\]
+原方程即化为
+\[
+ \boxed{\eta^2u_{\eta\eta}=0}.
+\]
+在 $\eta\ne0$ 的每个连通分支上可再积分为
+$u=\eta F(\xi)+G(\xi)$；
+在 $\eta=0$ 处需要按原方程的正则性衔接。
+
+\origexample{4.23}{189--190}
+（北京市2002年竞赛题）设 $z=f(x,y)$
+具有连续二阶偏导数，且 $f_y\ne0$。
+证明 $f(x,y)=C$ 的正则等值线为直线
+的充要条件是
+\[
+ (f_y)^2f_{xx}-2f_xf_yf_{xy}+(f_x)^2f_{yy}=0.
+\]
+\origsolution
+由 $f_y\ne0$，局部等值线可表示为 $y=y(x)$，
+满足 $f(x,y(x))=C$。
+隐函数求导给出
+\[
+ y'=-\frac{f_x}{f_y},\qquad
+ y''=-\frac{(f_y)^2f_{xx}-2f_xf_yf_{xy}
+ +(f_x)^2f_{yy}}{(f_y)^3}.
+\]
+若等值线是直线，则 $y''=0$，必要性成立。
+反过来，若分子沿正则等值线恒为零，
+则 $y''\equiv0$，所以在每个连通图像区间上
+$y(x)=mx+c$，充分性成立。
+\origcomment
+该结论关于\emph{各连通正则等值线分支}
+的局部直线性成立；若一个等值集由
+多个不相交的分支组成，不能未经论证
+称其为一条全局唯一的直线。
+
+\origexample{4.24}{190}
+（全国2011年考研题）设 $z=z(x,y)$
+由方程
+\[
+ F\!\left(z+\frac1x,\ z-\frac1y\right)=0
+\]
+隐式确定，具有连续二阶偏导。
+证明
+\[
+ x^2z_x-y^2z_y=1,
+\]
+\[
+ x^3z_{xx}+xy(x-y)z_{xy}-y^3z_{yy}+2=0.
+\]
+\origsolution
+在 $xy\ne0$ 的局部有效隐函数支上，
+设 $u=z+1/x$、$v=z-1/y$，
+且 $F_u+F_v\ne0$。
+定义方向微分算子
+$L=x^2\partial_x-y^2\partial_y$。
+由于
+\[
+ Lu=Lz-1,\qquad Lv=Lz-1,
+\]
+沿解支有
+$0=L(F(u,v))=(F_u+F_v)(Lz-1)$。
+于是 $Lz=1$，即第一个恒等式。
+对它分别求偏导，
+\[
+ 2xz_x+x^2z_{xx}-y^2z_{xy}=0,
+\]
+\[
+ x^2z_{xy}-2yz_y-y^2z_{yy}=0.
+\]
+前式乘 $x$，后式乘 $y$，相加并使用
+$2(x^2z_x-y^2z_y)=2$，便得第二个恒等式。
+
+\origexample{4.25}{191}
+（南京大学1995年竞赛题）若
+$u=(x+y)/(x-y)$，求
+\[
+ \left.\frac{\partial^{m+n}u}
+ {\partial x^m\partial y^n}\right|_{(x,y)=(2,1)}
+ \qquad (m,n\ge1).
+\]
+\origsolution
+写
+$u=1+2y/(x-y)$。
+对 $x$ 求 $m$ 次导数后，
+\[
+ \partial_x^m u
+ =2(-1)^m m!y(x-y)^{-m-1}.
+\]
+也可写为
+$-2m![(y-x)^{-m}+x(y-x)^{-m-1}]$。
+对 $y$ 再求 $n$ 次：
+\[
+ \partial_y^n\partial_x^m u
+ =-2(-1)^n\left[
+ \frac{m(m+n-1)!}{(y-x)^{m+n}}
+ +\frac{x(m+n)!}{(y-x)^{m+n+1}}\right].
+\]
+在 $(2,1)$ 有 $y-x=-1$，
+故所求为
+\[
+ \boxed{2(-1)^m(m+n-1)!(m+2n)}.
+\]
+\origcomment
+中间式采用上一步已提取 $m!$ 的表达式
+并逐项求导；最终结果可用 $m=n=1$
+与直接混合二阶偏导核验。
