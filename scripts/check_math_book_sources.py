@@ -127,6 +127,29 @@ def test_nonlinear_ode_branches() -> None:
     print("OK: ODE 4.1 ex.8 three inverse-function branches satisfy invariant")
 
 
+def test_riccati_pole_regression() -> None:
+    path = ROOT / "books/cai-suilin-training-2ed/chapters/50-chapter4-exercises-12-to-19.tex"
+    source = path.read_text(encoding="utf-8")
+    if r"3C\ne x^3" not in source:
+        fail("Cai chapter4 exercise19: denominator 3C-x^3 must exclude x^3=3C")
+    # Direct exact comparison for solution y=1/x+3x^2/(3C-x^3)
+    # with y'=y^2-2/x^2 at several off-pole points.
+    for x, c in ((1, 2), (2, 1), (-1, -2)):
+        d = 3 * c - x ** 3
+        if not x or not d:
+            continue
+        y = Fraction(1, x) + Fraction(3 * x * x, d)
+        derivative = (
+            -Fraction(1, x * x)
+            + Fraction(6 * x, d)
+            + Fraction(9 * x ** 4, d * d)
+        )
+        rhs = y * y - Fraction(2, x * x)
+        if derivative != rhs:
+            fail(f"Cai Riccati exercise19 direct residual at x={x}, C={c}")
+    print("OK: Riccati exercise19 derivative identity and excluded poles")
+
+
 def main() -> int:
     total_examples = 0
     source_ids = 0
@@ -187,6 +210,7 @@ def main() -> int:
     print(f"Worked-solution batch: {count} unique worked markers; not new original problem IDs")
     test_derivative_regression()
     test_nonlinear_ode_branches()
+    test_riccati_pole_regression()
     print(f"Recorded source IDs (both books): {source_ids}")
     if FAILURES:
         print(f"FAILED with {len(FAILURES)} check(s)")
