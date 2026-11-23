@@ -51,3 +51,10 @@
 
 现在专题四原例1—35及原书练习1—22均已有题面及独立解答，累计**264例＋95练＝359原书题号**；历史39条额外证明不算新题。
 [本轮源扫描与QC报告](../QC_2026-11-23-continue-topic4-chapter5-source-grounded.md)。整页理论、配图、XeLaTeX构建成功仍待严格核验。
+
+### 2026-11-23：专题五前26道真实原例已全部编录
+
+从完整源扫描物理页207—222新录专题五原例5.1—5.26，共26个原书题号和26份独立可编辑LaTeX证明：依次见[例1—6](chapters/72-topic5-original-examples-5-01-to-5-06.tex)、[例7—10](chapters/73-topic5-original-examples-5-07-to-5-10.tex)、[例11—14](chapters/74-topic5-original-examples-5-11-to-5-14.tex)、[例15—19](chapters/75-topic5-original-examples-5-15-to-5-19.tex)、[例20—23](chapters/76-topic5-original-examples-5-20-to-5-23.tex)、[例24—26](chapters/77-topic5-original-examples-5-24-to-5-26.tex)，六章节均已在main.tex顺序引用。
+
+全书累计**290例＋95原书练习＝385个不同原题号**，既有39份旧例独立补证不重复计数。下一段从5.27起继续。
+[详细扫描来源与本轮QC报告](../QC_2026-11-23-new-51-source-problems-topic5-and-cai-chapter5-exercises.md)。整页全文／配图／真实XeLaTeX构建成功尚未确认。
