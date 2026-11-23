@@ -1,0 +1,79 @@
+% 陈仲（2024）专题五原例5.41—5.42，源PDF物理页230—231。
+% 保留原书广义重积分的积分次序，严谨说明非绝对可积时的换序边界。
+\section{专题五：广义重积分（例5.41—5.42）}
+
+\origexample{5.41}{230}
+（全国2020年初赛题）
+已知
+$\displaystyle\int_0^{+\infty}\frac{\sin x}{x}\,dx=\frac\pi2$，
+求迭代广义积分
+\[
+ I=\int_0^{+\infty}dx\int_0^{+\infty}
+ \frac{\sin x\sin(x+y)}{x(x+y)}\,dy.
+\]
+\origsolution
+令
+$h(t)=\sin t/t$（$h(0)=1$ 连续延拓）、
+$F(t)=\int_0^t h(s)\,ds$。
+由题给条件 $F(t)\to L=\pi/2$。
+对任意固定 $x>0$，内层积分以 $u=x+y$
+换元，得到
+\[
+ \int_0^\infty h(x)h(x+y)\,dy
+ =h(x)\int_x^\infty h(u)\,du
+ =h(x)\,[L-F(x)].
+\]
+此时并不擅自把整个第一象限上的
+双重广义积分视为绝对收敛。
+先把外层积分截到 $[0,T]$：
+\[
+ \begin{aligned}
+ I(T)
+ &=\int_0^T F'(x)[L-F(x)]\,dx\\
+ &=L F(T)-\frac12F(T)^2,
+ \end{aligned}
+\]
+第二行只使用有限区间上的微积分基本定理。
+再令 $T\to\infty$，利用 $F(T)\to L$，
+\[
+ \boxed{I=L^2-\frac12L^2
+       =\frac{\pi^2}{8}}.
+\]
+这也严格说明原书指定的先积 $y$ 后积 $x$
+的迭代广义积分存在。
+
+\origexample{5.42}{231}
+（莫斯科食品工业学院1977年竞赛题）
+把地球看作半径为 $R$ 的球体，
+大气层质量分布密度遵循
+$\rho(h)=R e^{-kh}$，
+其中 $h$ 为距地表的高度、$k>0$。
+求整个大气层质量。
+\origsolution
+以地心为原点的球坐标半径为
+$r\ge R$，高度 $h=r-R$；
+题设密度为 $R e^{-k(r-R)}$。
+设截断球壳 $\Omega_T=\{R\le r\le T\}$，
+则
+\[
+ \begin{aligned}
+ M&=\lim_{T\to\infty}\iiint_{\Omega_T}
+   R e^{-k(r-R)}\,dV\\
+ &=4\pi R\int_R^\infty r^2e^{-k(r-R)}\,dr.
+ \end{aligned}
+\]
+令 $s=r-R$，用 Gamma 型基本积分
+$\int_0^\infty s^m e^{-ks}ds=m!/k^{m+1}$
+（$m=0,1,2$）得到
+\[
+ \begin{aligned}
+ M&=4\pi R\int_0^\infty
+ (R+s)^2e^{-ks}\,ds\\
+ &=\boxed{\frac{4\pi R}{k}
+ \left(R^2+\frac{2R}{k}+\frac{2}{k^2}\right)}.
+ \end{aligned}
+\]
+因为 $k>0$，二次多项式乘指数衰减
+绝对可积，所以无穷层的极限合法。
+本题依原书使用 $\rho(h)=R e^{-kh}$，
+不自行替换为其他物理密度常数。
