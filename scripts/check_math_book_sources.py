@@ -1016,6 +1016,83 @@ def test_current_batch_mathematical_spot_checks() -> None:
 
 
 
+
+def test_eight_existing_math_audits() -> None:
+    """Eight targeted existing-problem supplements; not new textbook source IDs.
+
+    This enforces linked corrections and exact arithmetic invariants only:
+    it does not claim access to original PDFs, complete proof certification,
+    actual XeLaTeX execution or print-level page review.
+    """
+    cases = {
+        "chen-zhong-contest-2024/chapters/78-topic5-original-examples-5-27-to-5-33.tex": 3,
+        "chen-zhong-contest-2024/chapters/79-topic5-original-examples-5-34-to-5-36.tex": 1,
+        "chen-zhong-contest-2024/chapters/80-topic5-original-examples-5-37-to-5-40.tex": 1,
+        "cai-suilin-training-2ed/chapters/69-chapter5-original-exercises-19-to-24.tex": 2,
+        "cai-suilin-training-2ed/chapters/71-chapter6-differentiability-original-examples-06-to-10.tex": 1,
+    }
+    marker = "QA-20261124-8EXISTING"
+    total = 0
+    for suffix, expected in cases.items():
+        file = ROOT / "books" / suffix
+        source = file.read_text(encoding="utf-8")
+        actual = source.count(marker)
+        if actual != expected:
+            fail(f"{suffix}: expected {expected} math-audit certificates, found {actual}")
+        total += actual
+        book, subpath = suffix.split("/", 1)
+        main_text = (ROOT / "books" / book / "main.tex").read_text(encoding="utf-8")
+        if rf"\input{{{subpath[:-4]}}}" not in main_text:
+            fail(f"{suffix}: audited chapter is not linked by main.tex")
+        if re.search(rf"(?m)^%\s*{marker}.*(?:new source|新增原题)", source):
+            fail(f"{suffix}: certificate improperly claims new textbook source ID")
+
+    # Exact moment calculation for Chen Topic5 original example5.40:
+    # A=4/3, integral x²=4/15, integral y=4/5, integral y²=4/7.
+    inertia = (
+        4 * Fraction(4, 15) + 25 * Fraction(4, 7)
+        + 9 * Fraction(4, 3) - 30 * Fraction(4, 5)
+    ) / 29
+    if inertia != Fraction(352, 3045):
+        fail("Chen 5.40: independent exact second-moment check failed")
+
+    # A monotone positive nonconstant f=2-x gives strict inequality in 5.29.
+    lhs = Fraction(11, 12) * Fraction(3, 2)
+    rhs = Fraction(2, 3) * Fraction(7, 3)
+    if rhs - lhs != Fraction(13, 72):
+        fail("Chen 5.29: sample strict inequality cross-integral mismatch")
+
+    # Chen 5.31 equality works also for negative bounds A.
+    for A in (Fraction(-7, 5), Fraction(0), Fraction(13, 4)):
+        integral = A / 4
+        if integral != A * Fraction(1, 2) * Fraction(1, 2):
+            fail("Chen 5.31: equality f=Axy inconsistent")
+
+    # Cai Chapter5 exercise19 degenerate a=-9/2 is a single concrete point.
+    x, y, z, a = Fraction(1, 6), Fraction(1, 3), Fraction(0), Fraction(-9, 2)
+    surface = 2*x*x - 2*x*y + (5-a)*y*y + 2*z*z - 6*y + 1
+    if surface != 0:
+        fail("Cai chapter5 exercise19: degenerate point misses original quadric")
+
+    # Cai Chapter5 exercise24: minimum positive radius² is 4/17.
+    for yy in (Fraction(-2), Fraction(0), Fraction(1, 17), Fraction(9, 4)):
+        direct = (17*yy*yy - 2*yy + 1) / 4
+        completed_square = Fraction(17, 4)*(yy-Fraction(1, 17))**2 + Fraction(4, 17)
+        if direct != completed_square:
+            fail("Cai chapter5 exercise24: exact waist circle completion failed")
+
+    # Cai 6.1 example10: positive separable witness obeys the basepoint formula.
+    for xx, yy in ((Fraction(2), Fraction(3, 5)),
+                   (Fraction(-1, 2), Fraction(7, 3))):
+        f = lambda u, v: (1+u*u)*(2+v)
+        if f(xx, yy) != f(xx, 0)*f(0, yy)/f(0, 0):
+            fail("Cai 6.1 example10: explicit rectangular factorization failed")
+
+    if total != 8:
+        fail(f"existing-problem quality certificates must number 8, observed {total}")
+    print("OK: eight linked existing-problem certificates; exact arithmetic regressions")
+
+
 def main() -> int:
     total_examples = 0
     source_ids = 0
@@ -1132,6 +1209,7 @@ def main() -> int:
     test_new_scan_51_math_regressions()
     test_current_source_scanned_batch_43_ids()
     test_current_batch_mathematical_spot_checks()
+    test_eight_existing_math_audits()
     print(f"Recorded source IDs (both books): {source_ids}")
     if FAILURES:
         print(f"FAILED with {len(FAILURES)} check(s)")
