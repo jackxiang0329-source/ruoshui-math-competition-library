@@ -27,3 +27,8 @@
 新增[GitHub源码静态回归测试](../../scripts/check_math_book_sources.py)
 及[本批质检报告](../QC_2026-11-23-followup-ode-derivative-regressions.md)。
 题号总数仍为330，原始扫描不可重读，完整数学终审和XeLaTeX成功编译均未确认。
+
+### 2026-11-23 进一步数学质检
+
+已补齐第四章例2在负半轴及x=0的全体C¹解支、例3零点处唯一全局C¹解的证明，完善第二章2.2例9高阶导数判别拐点的Peano展开与曲率符号变化。已读取核对本书全部53个章节tex，183例题标记均对应解析标记、且main.tex全部链接。原书题号累计330未增加。
+[本轮完整QC报告](../QC_2026-11-23-112-chapters-5-analytic-repairs.md)。
