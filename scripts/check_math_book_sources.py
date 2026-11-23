@@ -366,7 +366,7 @@ def test_cai_unique_root_threshold_and_sharp_beta() -> None:
 
 
 
-def test_pdf_restored_52_original_examples() -> None:
+def test_pdf_restored_57_original_examples() -> None:
     """Strict, executable index reconciliation of newly scanned original examples.
 
     Original user-provided PDFs are not part of the CI checkout; their exact
@@ -381,12 +381,13 @@ def test_pdf_restored_52_original_examples() -> None:
                 ("63-topic4-multivariable-examples-4-09-to-4-16.tex", "4.", 9, 16),
                 ("64-topic4-multivariable-examples-4-17-to-4-25.tex", "4.", 17, 25),
                 ("65-topic4-multivariable-examples-4-26-to-4-31.tex", "4.", 26, 31),
+                ("66-topic3-original-example-3-93-geometry-backfill.tex", "3.", 93, 93),
             ],
-            "pages": range(178, 196),
-            "count": 31,
-            "example_total": 259,
+            "pages": [156, *range(178, 196)],
+            "count": 32,
+            "example_total": 260,
             "exercise_total": 73,
-            "source_total": 332,
+            "source_total": 333,
         },
         "cai-suilin-training-2ed": {
             "sha256": "9479c61f0814fa683e39e541b6399b7fb07a880bc9e53586806b74492a55eecc",
@@ -396,12 +397,15 @@ def test_pdf_restored_52_original_examples() -> None:
                 ("58-chapter5-vector-geometry-examples-11-to-17.tex", "", 11, 17),
                 ("59-chapter5-vector-geometry-example-18.tex", "", 18, 18),
                 ("60-chapter5-surfaces-examples-01-to-03.tex", "", 1, 3),
+                ("61-chapter2-qualitative-original-example-03-backfill.tex", "", 3, 3),
+                ("62-chapter4-transforms-original-examples-16-17-backfill.tex", "", 16, 17),
+                ("63-chapter4-properties-original-example-06-backfill.tex", "", 6, 6),
             ],
-            "pages": [*range(182, 194), 195, 196],
-            "count": 21,
-            "example_total": 204,
+            "pages": [57, 58, 165, 166, 167, 174, 175, *range(182, 194), 195, 196],
+            "count": 25,
+            "example_total": 208,
             "exercise_total": 147,
-            "source_total": 351,
+            "source_total": 355,
         },
     }
     total_new = 0
@@ -450,7 +454,7 @@ def test_pdf_restored_52_original_examples() -> None:
             fail(f"{book}: {counted} source examples but expected {cfg['count']}")
         if book.startswith("chen-"):
             recorded_ids = progress["examples_with_editable_tex"]
-            if recorded_ids[-31:] != ["4." + str(i) for i in range(1, 32)]:
+            if recorded_ids[-31:] != ["4." + str(i) for i in range(1, 32)] or "3.93" not in recorded_ids:
                 fail("Chen: new original-topic4 example identifiers in JSON are misordered")
         else:
             by_section = progress["examples_with_editable_tex"]
@@ -458,11 +462,17 @@ def test_pdf_restored_52_original_examples() -> None:
                 fail("Cai: chapter5.1 source example list does not contain 1-18")
             if by_section.get("chapter5_surfaces") != ["1", "2", "3"]:
                 fail("Cai: chapter5.2 source example list does not contain 1-3")
+            for section, number in (("chapter2_qualitative", "3"),
+                                    ("chapter4_transforms", "16"),
+                                    ("chapter4_transforms", "17"),
+                                    ("chapter4_properties", "6")):
+                if number not in by_section.get(section, []):
+                    fail(f"Cai: restored original {number} not in section {section}")
         total_new += counted
         total_source += progress["cumulative_distinct_problem_count"]
         print(f"OK: {book}: {counted} newly source-scanned original examples")
-    if total_new != 52 or total_source != 683:
-        fail(f"original-source batch should be 52 additions, 683 total; got {total_new}/{total_source}")
+    if total_new != 57 or total_source != 688:
+        fail(f"original-source batch should be 57 additions, 688 total; got {total_new}/{total_source}")
 
 
 def test_scanned_geometry_and_extrema_regressions() -> None:
@@ -622,7 +632,7 @@ def main() -> int:
     test_square_clipped_area_formula()
     test_chen_turn_angle_geometric_series()
     test_cai_unique_root_threshold_and_sharp_beta()
-    test_pdf_restored_52_original_examples()
+    test_pdf_restored_57_original_examples()
     test_scanned_geometry_and_extrema_regressions()
     print(f"Recorded source IDs (both books): {source_ids}")
     if FAILURES:
