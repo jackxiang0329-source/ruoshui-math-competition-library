@@ -15,8 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BOOKS = {
-    "chen-zhong-contest-2024": {"examples": 96, "exercises": 23, "pages": 367},
-    "cai-suilin-training-2ed": {"examples": 92, "exercises": 67, "pages": 389},
+    "chen-zhong-contest-2024": {"examples": 116, "exercises": 23, "pages": 367},
+    "cai-suilin-training-2ed": {"examples": 115, "exercises": 85, "pages": 389},
 }
 errors = []
 
@@ -77,10 +77,10 @@ for name, spec in BOOKS.items():
     if name == "cai-suilin-training-2ed":
         selected = sum(len(re.findall(r"\\chTwoExercise\{", content))
                        for content in contents)
-        if selected != 24:
-            errors.append(f"{name}: {selected} chapter-two worked exercises; expected 24")
+        if selected != 42:
+            errors.append(f"{name}: {selected} chapter-two worked exercises; expected 42")
         selected_ids = progress.get("chapter2_exercises_with_editable_tex", [])
-        if len(selected_ids) != 24 or len(set(selected_ids)) != 24:
+        if len(selected_ids) != 42 or len(set(selected_ids)) != 24:
             errors.append(f"{name}: chapter-two exercise ID list inconsistent")
 if errors:
     print("FAIL:", *errors, sep="\n- ")
