@@ -175,6 +175,59 @@ def test_chen_two_sided_power_inequality() -> None:
     print("OK: Chen 2.70 numerical boundary and derivative checks")
 
 
+
+def test_cai_ode_two_and_three_full_real_lines() -> None:
+    """Sample residuals + edge cases; see handwritten completeness proofs."""
+    source_path = ROOT / "books/cai-suilin-training-2ed/chapters/39-chapter4-ode-examples-01-to-07.tex"
+    source = source_path.read_text(encoding="utf-8")
+    if r"C_+=C_-=0" not in source:
+        fail("Cai ODE example3: no complete C1 matching check at x=0")
+    if r"\operatorname{arsinh}u=-\ln(-x)" not in source:
+        fail("Cai ODE example2: negative half-axis derivation missing")
+    for c in (0.2, 0.5, 1.0, 3.0):
+        for x in (-5.0, -1.0, -0.01, 0.0, 0.01, 1.0, 5.0):
+            y = (c * x * x - 1.0 / c) / 2.0
+            yp = c * x
+            residual = y + math.hypot(x, y) - x * yp
+            if abs(residual) > 1e-10 * (1 + abs(y)):
+                fail(f"Cai chapter4 ex2 residual at C={c}, x={x}: {residual}")
+            yy = -(x * x) / 3.0
+            yyp = -2.0 * x / 3.0
+            residual_two = 2.0 * x * yyp - yy + x * x
+            if abs(residual_two) > 1e-12 * (1 + x * x):
+                fail(f"Cai chapter4 ex3 residual at x={x}: {residual_two}")
+    print("OK: Cai chapter4 examples2–3 both half-axes and singular point residuals")
+
+
+def test_chen_integral_and_inverse_domain() -> None:
+    """Independent composite-Simpson check of the corrected example 3.57."""
+    integral_source = (
+        ROOT / "books/chen-zhong-contest-2024/chapters/45-topic3-examples-3-53-to-3-58.tex"
+    ).read_text(encoding="utf-8")
+    inverse_source = (
+        ROOT / "books/chen-zhong-contest-2024/chapters/47-topic3-examples-3-66-to-3-72.tex"
+    ).read_text(encoding="utf-8")
+    if r"\frac{\pi^2}{8}" not in integral_source or (
+        r"-2\int_0^1\frac{\arctan x}" not in integral_source
+    ):
+        fail("Chen 3.57: boundary and negative arctan integration terms missing")
+    n = 4096
+    h = 1.0 / n
+    f = lambda x: math.atan(x) * math.log1p(x * x)
+    numeric = f(0.0) + f(1.0)
+    for i in range(1, n):
+        numeric += (4 if i % 2 else 2) * f(i * h)
+    numeric *= h / 3
+    log2 = math.log(2.0)
+    exact = (math.pi * (log2 - 2.0) / 4.0 - log2 * log2 / 4.0
+             + log2 + math.pi * math.pi / 16.0)
+    if abs(numeric - exact) > 1e-9:
+        fail(f"Chen 3.57 integral numerical residual={numeric-exact}")
+    if r"1-e^{-x}" not in inverse_source or r"\lim_{x\to\infty}f(x)=+\infty" not in inverse_source:
+        fail("Chen 3.71: non-surjective example and necessary inverse domain missing")
+    print("OK: Chen 3.57 numerical exact-integral regression and 3.71 domain warning")
+
+
 def main() -> int:
     total_examples = 0
     source_ids = 0
@@ -237,6 +290,8 @@ def main() -> int:
     test_nonlinear_ode_branches()
     test_riccati_pole_regression()
     test_chen_two_sided_power_inequality()
+    test_cai_ode_two_and_three_full_real_lines()
+    test_chen_integral_and_inverse_domain()
     print(f"Recorded source IDs (both books): {source_ids}")
     if FAILURES:
         print(f"FAILED with {len(FAILURES)} check(s)")
