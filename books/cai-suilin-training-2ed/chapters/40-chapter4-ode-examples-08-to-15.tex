@@ -9,35 +9,85 @@
 \]
 的解。
 \origsolution
-平衡解 $y\equiv0$ 显然成立。
-对于不为零的解支，令 $p=y'$ 并把 $p$ 看作 $y$ 的函数，
-则 $y''=p\,\mathrm dp/\mathrm dy$，从而
+首先 $y\equiv0$ 是一个解。下面在任一满足 $y\ne0$
+的连通区间 $J$ 上求解。定义
 \[
- yp\,\frac{\mathrm dp}{\mathrm dy}-p^2=y^4.
+ u(x)=\frac{y'(x)}{y(x)},\qquad w(x)=\frac1{y(x)}.
 \]
-令 $z=p^2$，得到线性方程
-$y z'-2z=2y^4$，
-或
+由于 $y\in C^2$，在 $J$ 上
 \[
- \left(\frac z{y^2}\right)'=2y.
+ u'=\frac{yy''-(y')^2}{y^2}=y^2,
+ \qquad
+ \left(u^2-y^2\right)'
+ =2u(u'-yy'/u\cdot u)
+ =2u y^2-2yy'=0.
 \]
-积分得
-$p^2=y^2(y^2+C_1)$。
-在 $y\ne0$、$y^2+C_1>0$ 的任一解支上，
+为避免在 $u=0$ 时产生不必要的除法，
+最后一步也可直接写为
+$2u u'-2yy'=2(y'/y)y^2-2yy'=0$。
+故存在常数 $\lambda\in\mathbb R$ 使
 \[
- \frac{\mathrm dy}{y\sqrt{y^2+C_1}}
- =\pm\mathrm dx,\qquad
- \boxed{\int\frac{\mathrm dy}{y\sqrt{y^2+C_1}}
-       =\pm x+C_2}.
+ \left(\frac{y'}{y}\right)^2-y^2=\lambda.
 \]
-这给出实数解的隐式积分形式；若 $C_1=0$，
-则可进一步化为
-$\pm x+C_2=-1/y$（选择相应符号分支）。
-\origcomment
-求解时必须连同因除以 $y$ 而排除的
-$y\equiv0$ 单独列出。$C_1$ 不同符号的反函数
-积分在各实值区间存在不同的对数或反三角表达式。
+换元 $w=1/y$，这个第一积分变为
+\[
+ (w')^2-\lambda w^2=1. \tag{A}
+\]
+另一方面原微分方程直接等价于
+\[
+ (w')^2-w w''=1. \tag{B}
+\]
+比较(A)、(B)，并利用 $w\ne0$，
+得到线性常系数方程
+\[
+ \boxed{w''=\lambda w,\qquad
+ (w')^2-\lambda w^2=1.}
+\]
+这里的第二式不可省略，因为它固定了线性方程
+解的幅度。由此按 $\lambda$ 的符号分类：
 
+\begin{enumerate}[label=(\arabic*)]
+ \item 若 $\lambda=k^2>0$，$k>0$，则
+ \[
+  w(x)=\frac{\sigma}{k}\sinh(k(x-x_0)),\qquad
+  \boxed{y(x)=\frac{\sigma k}{\sinh(k(x-x_0))}}.
+ \]
+ \item 若 $\lambda=0$，由 $w''=0$ 及
+ $(w')^2=1$ 得
+ \[
+  w(x)=\sigma(x-x_0),\qquad
+  \boxed{y(x)=\frac{\sigma}{x-x_0}}.
+ \]
+ \item 若 $\lambda=-k^2<0$，$k>0$，则
+ \[
+  w(x)=\frac{\sigma}{k}\sin(k(x-x_0)),\qquad
+  \boxed{y(x)=\frac{\sigma k}{\sin(k(x-x_0))}}.
+ \]
+\end{enumerate}
+其中 $\sigma\in\{-1,1\}$，$x_0\in\mathbb R$；
+每个显式解只在分母不为零的连通区间上取值。
+这些函数代入原式均成立；双曲正弦类、倒数类及
+正弦倒数类恰好覆盖 $\lambda$ 的全部三种可能。
+其中第三类的 $y'$ 可在区间内部为零，
+所以仅仅按 $y'$ 非零换元为 $p(y)$
+可能遗漏该转折点附近的完整解支。
+
+最后核对零点拼接：若某个 $C^2$ 解在有限点 $x_*$ 满足
+$y(x_*)=0$，原方程必使 $y'(x_*)=0$。
+如它在紧邻 $x_*$ 的某个非零解分支上不恒零，
+上面的 $w=1/y$ 必是线性方程 $w''=\lambda w$
+的显式解，因而在该有限端点附近保持有界，
+与 $y(x)\to0$ 导致 $|w(x)|\to+\infty$ 矛盾。
+严格地说，可取非零集合的任意连通分支；
+若其有有限零值端点，上述矛盾就排除该分支。
+因此在连通区间上，一个解若有零点只能恒为零，
+不可能通过零点把不同非零支拼起来。
+\origcomment
+原先的单一隐式积分只能描述固定单调解支，
+且在 $\lambda<0$ 时需要跨过内部导数零点；
+此处用一阶不变量与倒数变换给出所有实值
+$C^2$ 解的显式分类，并逐一核验定义域与零解。
+ 
 \origexample{9}{146--147}
 求
 \[
