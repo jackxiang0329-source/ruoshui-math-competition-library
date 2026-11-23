@@ -1,0 +1,222 @@
+% 陈仲《高等数学竞赛题解析教程（2024）》专题五原例5.27—5.33。
+% 直接核对用户原扫描PDF物理页222—226（原书印刷212—216页）。
+% 本章为原题编号与独立重写的LaTeX证明，非另造练习。
+\section{专题五：利用重积分证明不等式——原例5.27—5.33}
+
+\origexample{5.27}{222}
+（广东省1991年竞赛题）设
+$D=\{x^2+y^2\le1\}$，证明
+\[
+ \frac{61\pi}{165}\le
+ \iint_D\sin\!\bigl((x^2+y^2)^{3/2}\bigr)\,dx\,dy
+ \le\frac{2\pi}{5}.
+\]
+\origsolution
+令 $r=\sqrt{x^2+y^2}$，作极坐标换元，
+\[
+ I=2\pi\int_0^1r\sin(r^3)\,dr.
+\]
+对于 $u\ge0$ 有 $u-u^3/6\le\sin u\le u$。
+取 $u=r^3$ 并利用积分的保序性，
+\[
+ 2\pi\int_0^1r\left(r^3-\frac{r^9}{6}\right)dr
+ \le I\le2\pi\int_0^1r^4\,dr.
+\]
+两端分别为
+$2\pi(1/5-1/66)=61\pi/165$ 和
+$2\pi/5$，故命题成立。
+上述三角不等式也可由导数和 Taylor
+余项证明；它在此仅用于 $0\le u\le1$。
+
+\origexample{5.28}{222--223}
+（莫斯科化工机械学院1977年竞赛题）证明对 $x>0$，
+\[
+ \frac{\pi}{2}(1-e^{-x^2/2})
+ <\left(\int_0^xe^{-t^2/2}\,dt\right)^2
+ <\frac{\pi}{2}(1-e^{-x^2}).
+\]
+\origsolution
+记第一象限正方形
+$Q=[0,x]^2$，
+以及两个第一象限圆扇区
+$D_1=\{u,v\ge0:u^2+v^2\le x^2\}$、
+$D_2=\{u,v\ge0:u^2+v^2\le2x^2\}$。
+有真包含关系 $D_1\subsetneq Q\subsetneq D_2$，
+其差集均有正面积。
+因 $e^{-(u^2+v^2)/2}>0$，
+\[
+ \iint_{D_1}e^{-(u^2+v^2)/2}\,dudv
+ <\iint_Qe^{-(u^2+v^2)/2}\,dudv
+ <\iint_{D_2}e^{-(u^2+v^2)/2}\,dudv.
+\]
+正方形积分是原式的平方，而对半径
+$R$ 的四分之一圆积分为
+\[
+ \int_0^{\pi/2}d\theta\int_0^R
+ \rho e^{-\rho^2/2}\,d\rho
+ =\frac\pi2(1-e^{-R^2/2}).
+\]
+分别取 $R=x,\sqrt2x$ 即得严格双边界。
+
+\origexample{5.29}{223--224}
+（清华大学1985年竞赛题）
+设 $f$ 在 $[0,1]$ 连续、单调减少且 $f>0$。
+证明
+\[
+ \left(\int_0^1xf(x)^2dx\right)
+ \left(\int_0^1f(x)dx\right)
+ \le
+ \left(\int_0^1xf(x)dx\right)
+ \left(\int_0^1f(x)^2dx\right),
+\]
+并给出物理解释。
+\origsolution
+对任意 $x,y\in[0,1]$，
+由 $f$ 非增可知
+$(x-y)(f(x)-f(y))\le0$。
+再乘非负因子 $f(x)f(y)$
+并在单位正方形上积分，
+\[
+ \iint_{[0,1]^2}
+ f(x)f(y)(x-y)(f(x)-f(y))\,dxdy\le0.
+\]
+展开，使用变量交换对称性，得到
+\[
+ 2\left[
+ \left(\int_0^1xf(x)^2dx\right)
+ \left(\int_0^1f(x)dx\right)
+ -
+ \left(\int_0^1xf(x)dx\right)
+ \left(\int_0^1f(x)^2dx\right)\right]\le0.
+\]
+因而所证不等式成立。
+物理上可把 $f^2(x)$ 和 $f(x)$ 分别视为
+长度为1的非均匀细杆质量线密度：
+$f$ 单调下降，平方后相对地进一步把
+质量集中在靠近 $x=0$ 的一端，故
+按 $f^2$ 加权的质心位置不大于按 $f$
+加权的质心位置；分母均严格为正。
+
+\origexample{5.30}{224}
+（东南大学2021年竞赛题）
+$f:[0,1]\to[0,\infty)$ 连续可微，
+证明
+\[
+ \left|\int_0^1f(x)^3dx-
+ f(0)^2\int_0^1f(x)dx\right|
+ \le
+ \max_{0\le t\le1}|f'(t)|
+ \left(\int_0^1f(x)dx\right)^2.
+\]
+\origsolution
+令 $M=\max_{[0,1]}|f'|$，由微积分基本定理，
+\[
+ f(x)^2-f(0)^2
+ =2\int_0^xf(t)f'(t)\,dt.
+\]
+因此用 $f(x),f(t)\ge0$ 有
+\[
+ \begin{aligned}
+ \left|\int_0^1f(x)(f(x)^2-f(0)^2)\,dx\right|
+ &\le2M\int_0^1dx\int_0^xf(x)f(t)\,dt\\
+ &=M\iint_{[0,1]^2}f(x)f(t)\,dxdt\\
+ &=M\left(\int_0^1f(x)dx\right)^2,
+ \end{aligned}
+\]
+其中第二步把单位正方形中对称的两半相加。
+故原式成立；$M$ 存在由导数连续及紧致性保证。
+
+\origexample{5.31}{224--225}
+（全国2014年决赛题）令
+$D=[0,1]^2$。若 $f$ 具有连续二阶偏导数，
+$f(0,y)=f(x,0)=0$ 且
+$f_{xy}(x,y)\le A$（任意 $(x,y)\in D$），
+证明
+\[
+ \iint_D f(x,y)\,dxdy\le\frac A4.
+\]
+\origsolution
+由坐标边上的零边界条件，
+\[
+ f(x,y)=\int_0^x\int_0^y f_{xy}(u,v)\,dv\,du
+ \le\int_0^x\int_0^y A\,dv\,du=Axy.
+\]
+在 $0\le x,y\le1$ 上积分得
+\[
+ \iint_D f(x,y)\,dxdy
+ \le A\int_0^1x\,dx\int_0^1y\,dy
+ =\boxed{\frac A4}.
+\]
+无须假定 $A$ 或 $f$ 非负；
+对任何实常数 $A$，逐点积分保序仍成立。
+取 $f(x,y)=Axy$ 可达到等号。
+
+\origexample{5.32}{225}
+（广东省1991年竞赛题）
+设 $f$ 在 $D=[0,1]^2$ 上有连续的四阶偏导，
+在整个边界 $\partial D$ 上恒为0，且
+$|f_{xxyy}|\le3$。证明
+\[
+ \left|\iint_D f(x,y)\,dxdy\right|\le\frac1{48}.
+\]
+\origsolution
+取权函数 $g(x,y)=xy(1-x)(1-y)$。
+有 $g_{xxyy}=4$、$g\ge0$。
+分别对 $x,y$ 两次分部积分：
+因为 $g=g_x=0$ 在 $x=0,1$ 的相应条件
+不全成立，须结合 $f=0$ 导致
+$f_{yy}(0,y)=f_{yy}(1,y)=0$、
+$f_{xx}(x,0)=f_{xx}(x,1)=0$，并利用
+$g=0$ 于边界，所有剩余边界项均消失，
+得到精确恒等式
+\[
+ 4\iint_D f\,dxdy
+ =\iint_D g\,f_{xxyy}\,dxdy.
+\]
+于是
+\[
+ \left|\iint_D f\right|
+ \le\frac14\iint_D g\,|f_{xxyy}|
+ \le\frac34
+ \left(\int_0^1x(1-x)\,dx\right)^2
+ =\frac34\left(\frac16\right)^2
+ =\boxed{\frac1{48}}.
+\]
+
+\origexample{5.33}{225--226}
+（全国2015年初赛题）设 $f$ 在单位圆盘
+$x^2+y^2\le1$ 上具有连续二阶偏导，
+$f(0,0)=f_x(0,0)=f_y(0,0)=0$，且
+\[
+ (f_{xx})^2+2(f_{xy})^2+(f_{yy})^2\le M.
+\]
+证明
+\[
+ \left|\iint_{x^2+y^2\le1} f(x,y)\,dxdy\right|
+ \le\frac{\pi\sqrt M}{4}.
+\]
+\origsolution
+因为左边为平方和，$M\ge0$。
+对固定 $\boldsymbol h=(x,y)$，
+沿线段 $t\mapsto f(t\boldsymbol h)$
+使用一元 Taylor 积分余项：
+\[
+ f(x,y)=\int_0^1(1-t)
+ \begin{pmatrix}x&y\end{pmatrix}
+ H_f(tx,ty)
+ \binom{x}{y}\,dt.
+\]
+将二次型视为 Frobenius 内积，用
+Cauchy--Schwarz，
+\[
+ |x^2f_{xx}+2xyf_{xy}+y^2f_{yy}|
+ \le\sqrt{x^4+2x^2y^2+y^4}\,
+ \sqrt{(f_{xx})^2+2(f_{xy})^2+(f_{yy})^2}
+ \le\sqrt M\,(x^2+y^2).
+\]
+于是
+$|f(x,y)|\le\frac12\sqrt M(x^2+y^2)$。
+对单位圆盘积分，并用极坐标计算
+$\iint_D(x^2+y^2)\,dxdy
+=2\pi\int_0^1r^3dr=\pi/2$，
+得所证上界。
