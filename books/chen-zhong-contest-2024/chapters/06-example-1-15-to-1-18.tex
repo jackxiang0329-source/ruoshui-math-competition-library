@@ -1,0 +1,100 @@
+% 陈仲：PDF 第24--26页，例1.15--1.18
+\subsection{利用夹逼准则与单调有界准则求极限}
+\origexample{1.15}{24}
+（江苏省 2018 年竞赛题）求
+\[
+ \lim_{n\to\infty}
+ \left[\frac{1\cdot3\cdots(2n-3)(2n-1)}
+ {2\cdot4\cdots(2n-2)(2n)}\right]^2.
+\]
+\origsolution
+设方括号内平方为 $a_n$，因为
+\[
+ \frac{(2k-1)(2k+1)}{(2k)^2}<1\qquad(k\ge1),
+\]
+所以
+\[
+ 0<a_n=
+ \frac{1\cdot3}{2^2}
+ \frac{3\cdot5}{4^2}\cdots
+ \frac{(2n-3)(2n-1)}{(2n-2)^2}
+ \frac{2n-1}{(2n)^2}
+ \le\frac{2n-1}{(2n)^2}\longrightarrow0.
+\]
+夹逼得所求极限 $\boxed0$。
+
+\origexample{1.16}{24--25}
+（江苏省 2008 年竞赛题）设
+$x_1=\sqrt3$，$x_2=\sqrt{3-\sqrt3}$，且
+\[
+ x_{n+2}=\sqrt{3-\sqrt{3+x_n}}\quad(n=1,2,\ldots).
+\]
+证明 $\{x_n\}$ 收敛，并求其极限。
+\origsolution
+归纳可知 $0<x_n<3$。
+对 $x\ge0$，有
+\begin{align*}
+ \bigl|\sqrt{3-\sqrt{3+x}}-1\bigr|
+ &=\frac{|2-\sqrt{3+x}|}{\sqrt{3-\sqrt{3+x}}+1}\\
+ &\le |\sqrt{3+x}-2|
+ =\frac{|x-1|}{\sqrt{3+x}+2}
+ \le\frac12|x-1|.
+\end{align*}
+于是 $|x_{n+2}-1|\le\frac12|x_n-1|$。
+偶数、奇数子列均几何收敛到 $1$，故
+$\boxed{\lim_{n\to\infty}x_n=1}$。
+
+\origexample{1.17}{25}
+（莫斯科公路学院 1976 年竞赛题）设 $a>b>0$，
+定义
+\[
+ a_1=\frac{a+b}{2},\quad b_1=\sqrt{ab},\qquad
+ a_{n+1}=\frac{a_n+b_n}{2},\quad b_{n+1}=\sqrt{a_n b_n}.
+\]
+证明两数列皆收敛，且极限相等。
+\origsolution
+由算术--几何平均不等式，
+\[
+ 0<b<\sqrt{ab}<\frac{a+b}{2}<a.
+\]
+迭代可知 $0<b_n<b_{n+1}<a_{n+1}<a_n$。
+因此 $\{a_n\}$ 有下界且单调递减，
+$\{b_n\}$ 有上界且单调递增，均收敛。
+设极限分别为 $A,B>0$，在递推式取极限得
+\[
+ 2A=A+B,\qquad B^2=AB,
+\]
+故 $A=B$。
+
+\origexample{1.18}{25--26}
+（全国 2021 年初赛题）设
+\[
+ x_1=2021,\qquad
+ x_n^2-2(x_n+1)x_{n+1}+2021=0\quad(n\ge1).
+\]
+证明数列 $\{x_n\}$ 收敛，并求其极限。
+\origsolution
+由
+$x_{n+1}=(x_n^2+2021)/(2(x_n+1))$ 得 $x_n>0$。
+设 $y_n=x_n+1$，则
+\[
+ y_1=2022,\qquad
+ y_{n+1}=\frac{y_n}{2}+\frac{1011}{y_n}.
+\]
+由算术--几何平均不等式，
+\[
+ y_{n+1}\ge2\sqrt{\frac{1011}{2}}=\sqrt{2022}.
+\]
+故从 $n=2$ 起
+\[
+ \frac{y_{n+1}}{y_n}
+ =\frac12+\frac{1011}{y_n^2}
+ \le\frac12+\frac{1011}{2022}=1,
+\]
+即 $y_n$ 单调不增且有下界，故收敛。
+令 $\lim y_n=A>0$，则
+$A=A/2+1011/A$，解得 $A=\sqrt{2022}$。
+所以
+\[
+ \boxed{\lim_{n\to\infty}x_n=\sqrt{2022}-1}.
+\]

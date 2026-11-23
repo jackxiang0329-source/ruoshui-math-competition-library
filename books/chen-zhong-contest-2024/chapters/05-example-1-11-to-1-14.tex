@@ -1,0 +1,119 @@
+% 陈仲：PDF 第20--24页，例1.11--1.14；页间连续的证明经归并排版。
+\origexample{1.11}{20--21}
+（莫斯科技术物理学院 1976 年竞赛题）设数列 $\{a_n\},\{b_n\}$ 收敛，
+且 $\lim a_n=A,\ \lim b_n=B$，证明
+\[
+ \lim_{n\to\infty}\frac{a_1b_n+a_2b_{n-1}+\cdots+a_nb_1}{n}=AB.
+\]
+\origsolution
+令 $a_n=A+\alpha_n$，$b_n=B+\beta_n$，其中
+$\alpha_n,\beta_n\to0$。将分子展开：
+\begin{align*}
+ &\sum_{k=1}^n a_k b_{n+1-k}\\
+ &\quad=nAB+B\sum_{k=1}^n\alpha_k
+       +A\sum_{k=1}^n\beta_k
+       +\sum_{k=1}^n\alpha_k\beta_{n+1-k}.
+\end{align*}
+由数列极限的平均性质，
+$n^{-1}\sum\alpha_k\to0$，$n^{-1}\sum\beta_k\to0$。
+又收敛数列必有界，设 $|\beta_k|\le K$。
+任取 $\varepsilon>0$，取 $N$ 使 $|\alpha_k|<\varepsilon/(2K)$
+（若 $K=0$ 则交叉项恒为零），则
+\[
+ \left|\frac1n\sum_{k=1}^n\alpha_k\beta_{n+1-k}\right|
+ \le\frac K n\sum_{k=1}^{N}|\alpha_k|+\frac{\varepsilon}{2}.
+\]
+充分大 $n$ 使首项小于 $\varepsilon/2$，即证交叉项平均趋零。
+合并得所证极限为 $AB$。
+
+\origexample{1.12}{21--22}
+（全国 2017 年初赛题）设 $\{a_n\}$ 为一数列，
+$p$ 为固定的正整数。若
+\[
+ \lim_{n\to\infty}(a_{n+p}-a_n)=\lambda
+\]
+（$\lambda$ 为常数），证明
+$\displaystyle\lim_{n\to\infty}a_n/n=\lambda/p$。
+\origsolution
+将数列分成 $p$ 个子数列
+$\{a_{np+i}\}_{n\ge0}$（$i=1,\dots,p$）。
+固定 $i$，令
+$b_n^{(i)}=a_{(n+1)p+i}-a_{np+i}$，则 $b_n^{(i)}\to\lambda$。
+对其前 $n$ 项求平均并望远镜相消，得
+\[
+ \lim_{n\to\infty}
+ \frac{a_{np+i}-a_i}{n}
+ =\lim_{n\to\infty}\frac1n
+ \sum_{k=0}^{n-1}b_k^{(i)}
+ =\lambda.
+\]
+故
+\[
+ \lim_{n\to\infty}\frac{a_{np+i}}{np+i}
+ =\lim_{n\to\infty}
+ \frac{a_{np+i}}{n}\frac{n}{np+i}=\frac{\lambda}{p}.
+\]
+任意正整数下标都属于上述有限个同余类之一，
+而每个子列均趋于同一极限，得证。
+
+\origexample{1.13}{22--23}
+（东南大学 2006 年竞赛题）已知
+$a_1=3,\ a_n=2a_{n-1}^2-1$（$n\ge2$），
+求
+\[
+ \lim_{n\to\infty}\frac{a_n}{2^n a_1a_2\cdots a_{n-1}}.
+\]
+\origsolution
+令 $b=3+2\sqrt2>1$，有
+$a_1=\frac12(b+b^{-1})=3$。
+利用
+$2[\frac12(t+t^{-1})]^2-1=\frac12(t^2+t^{-2})$，
+归纳得
+\[
+ a_n=\frac12\left(b^{2^{n-1}}+b^{-2^{n-1}}\right).
+\]
+恒等式
+\[
+ \prod_{k=0}^{n-2}(b^{2^k}+b^{-2^k})
+ =\frac{b^{2^{n-1}}-b^{-2^{n-1}}}{b-b^{-1}}
+\]
+给出
+\[
+ \frac{a_n}{2^n a_1\cdots a_{n-1}}
+ =\frac{b-b^{-1}}4
+ \frac{b^{2^{n-1}}+b^{-2^{n-1}}}
+ {b^{2^{n-1}}-b^{-2^{n-1}}}.
+\]
+因 $b-b^{-1}=4\sqrt2$，
+原极限为 $\boxed{\sqrt2}$。
+
+\origexample{1.14}{23--24}
+（江苏省 2014 年竞赛题）设对每个 $j$，数列
+$\{f_j(k)\}_{k\ge1}$ 均为无穷小数列。
+令
+\[
+ z_k=\lim_{n\to\infty}f_1(k)f_2(k)\cdots f_n(k).
+\]
+是否一定有 $\lim_{k\to\infty}z_k=0$？
+若成立，给出证明；若不成立，举一反例。
+\origsolution
+不一定成立。取
+$f_1(k)=1/k$，对 $j\ge2$ 取
+\[
+ f_j(k)=\begin{cases}
+ 1,&k<j,\\
+ j^{j-1},&k=j,\\
+ 1/k,&k>j.
+ \end{cases}
+\]
+对于任何固定的 $j$，当 $k\to\infty$，
+$f_j(k)=1/k\to0$；故每一行均为无穷小数列。
+但对于固定 $k$，当 $n\ge k$ 时
+\[
+ f_1(k)\cdots f_n(k)
+ =\left(\frac1k\right)^{k-1}k^{k-1}=1.
+\]
+因此 $z_k\equiv1$，从而
+$\lim_{k\to\infty}z_k=1\ne0$。
+\origcomment
+无穷多个无穷小量的乘积未必是无穷小量。
