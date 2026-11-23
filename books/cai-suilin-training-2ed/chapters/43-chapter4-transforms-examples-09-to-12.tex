@@ -11,35 +11,67 @@
 （2）对给定 $a>0$，在 $(-a,a)$ 上求其他具有连续
 二阶导数的解。
 \origsolution
-（1）直接代入 $f'=x/2,f''=1/2$，
+（1）代入 $f'=x/2,\ f''=1/2$，
 左端为 $x^2/2-x^2/4=x^2/4$。
-（2）在 $x\ne0$ 令 $y=f'$、$u=y/x$，则
+
+（2）先在 $x=0$ 代入原方程，得到 $f'(0)=0$。
+在任一半轴 $x\ne0$ 上，置 $y=f'$、$u=y/x$，则
 \[
  x^2y'-y^2=\tfrac14x^2
  \quad\Longleftrightarrow\quad
  xu'=(u-\tfrac12)^2.
 \]
-常值解 $u=1/2$ 对应（1）。
-其他支满足
+其常值解为 $u\equiv1/2$，即 $f'=x/2$。
+对于其余解分离变量，得到
 \[
- -\frac1{u-\frac12}=\ln|x|+C_1,\quad
- y=\frac x2-\frac{x}{C_1+\ln|x|}.
+ u(x)=\frac12-\frac1{C+\ln|x|},\qquad
+ f'(x)=\frac x2-\frac{x}{C+\ln|x|}.
 \]
-选择 $C_1<-\ln a$，可保证
-$C_1+\ln|x|<0$ 对 $0<|x|<a$ 成立。
-积分并补定 $f(0)=C_2$，可写成
+为了在整个半区间 $0<|x|<a$ 无极点，有限常数
+必须满足 $C\le-\ln a$；取等号时极点仅位于
+区间之外的端点 $|x|=a$。
+以下将常值支形式上记为 $C=\infty$，约定相应分式为零。
+
+\textbf{完整性问题：}本题仅要求 $f\in C^2(-a,a)$，
+但方程在 $x=0$ 退化，因此左右两侧的积分常数可以
+分别独立选取。取
 \[
- \boxed{f(x)=\frac{x^2}4-
- \int_0^x\frac{t}{C_1+\ln|t|}\,\mathrm dt+C_2,
- \quad |x|<a},
+ C_+,C_-\in(-\infty,-\ln a]\cup\{\infty\},
 \]
-其中 $t=0$ 处的被积式按连续延拓取 $0$。
-因为 $t/(C_1+\ln|t|)=o(t)$，
-故该解具有连续的二阶导数，且
-$f'(0)=0,f''(0)=1/2$。
+并定义
+\[
+ h(t)=
+ \begin{cases}
+ \displaystyle\frac{t}{C_++\ln t},&t>0,\ C_+<\infty,\\[3pt]
+ \displaystyle\frac{t}{C_-+\ln(-t)},&t<0,\ C_-<\infty,\\[3pt]
+ 0,&t=0\text{ 或对应常数为 }\infty.
+ \end{cases}
+\]
+则全体解为
+\[
+ \boxed{f(x)=C_0+\frac{x^2}{4}
+               -\int_0^x h(t)\,\mathrm dt,\qquad |x|<a},
+\]
+其中 $C_0\in\mathbb R$、$C_+$、$C_-$ 独立取值；
+$C_+=C_-=\infty$ 恰好对应（1）的解族。
+
+为检查零点拼接，对任意有限常数 $C$ 有
+\[
+ \frac{t}{C+\ln|t|}=o(t),\qquad
+ \frac{\mathrm d}{\mathrm dt}
+ \frac{t}{C+\ln|t|}
+ =\frac{C+\ln|t|-1}{(C+\ln|t|)^2}\longrightarrow0
+ \quad(t\to0).
+\]
+故 $h$ 在零点连续可导且 $h'(0)=0$；
+因此 $f'(0)=0,\ f''(0)=1/2$，且 $f''$ 连续。
+反之，每个半轴上的可微解已由上述常值支及
+非平衡支穷尽，所以拼接所得就是全体 $C^2$ 解。
 \origcomment
-原书第158页排版处根号/平方符号易混淆，
-本题二阶项是$[f'(x)]^2$。
+若仅使用一个常数 $C$ 同时代表左右两侧，
+会漏掉 $C_+\ne C_-$ 的有效解，
+还会漏掉只有一侧属于非平衡支的解。
+应区分“找到一族解”和“穷尽所有解”。
 
 \origexample{10}{159}
 求在整个实轴具有连续二阶导数、且满足
