@@ -63,16 +63,30 @@ $f$ 必变号并在某点为零，
 \]
 \origsolution
 这分别是中点求积公式与梯形求积公式的
-拉格朗日型余项。令 $m=(a+b)/2$、$h=(b-a)/2$。
-将 $f(m+t)$ 在 $m$ 做二阶展开，
-分别在 $t$ 与 $-t$ 处相加并积分 $t\in[0,h]$：
-奇次项相消，余项的连续加权平均在某点取值，
-给出
+拉格朗日型余项。令 $m=(a+b)/2$，$h=(b-a)/2$，
+并令 $\Phi(x)=\int_m^xf(t)\,\mathrm dt$。
+对 $\Phi$ 在 $m$ 处作至二阶的泰勒公式：
 \[
- \int_{-h}^hf(m+t)\,\mathrm dt
- =2hf(m)+\frac{h^3}3f''(\xi)
- =f(m)(b-a)+\frac{(b-a)^3}{24}f''(\xi).
+ \Phi(x)=f(m)(x-m)+\frac12f'(m)(x-m)^2+
+ \frac16f''(\zeta_x)(x-m)^3,
 \]
+其中 $\zeta_x$ 位于 $m$ 与 $x$ 之间。
+分别取 $x=b=m+h$ 与 $x=a=m-h$，相减得
+\[
+ \int_a^bf(t)\,\mathrm dt
+ =2hf(m)+\frac{h^3}{6}
+ [f''(\zeta_b)+f''(\zeta_a)].
+\]
+因为二阶导数具有达布性质，在
+$\zeta_a$ 与 $\zeta_b$ 之间存在 $\xi$ 满足
+$f''(\xi)=[f''(\zeta_a)+f''(\zeta_b)]/2$，
+从而
+\[
+ \int_a^bf(t)\,\mathrm dt
+ =(b-a)f(m)+\frac{(b-a)^3}{24}f''(\xi).
+\]
+此法仅需题设的二阶可导条件，不要求额外假设
+$f''$ 连续或可积。
 梯形公式令
 \[
  k=\frac{\int_a^bf(t)\mathrm dt-
