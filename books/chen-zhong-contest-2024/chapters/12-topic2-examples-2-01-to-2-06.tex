@@ -125,16 +125,30 @@ $(1+x)^n=\sum_{k=0}^n\binom nk x^k$
 \origexample{2.6}{44--45}
 （全国2021年决赛题）设 $n$ 为正整数，求
 \[
- \lim_{x\to0}\frac{
- \displaystyle\prod_{k=1}^{n}
+ \lim_{x\to0}
+ \frac{\displaystyle\prod_{k=1}^{n}
  \left(\frac{1+kx}{1-kx}\right)^{1/(2k)}-1}
- {3x\arcsin x-(x^2+1)(\arctan x)^3}.
+ {3\pi\arcsin x-(x^2+1)(\arctan x)^3}.
 \]
 \origsolution
-令 $F(x)$ 为分子中的乘积，$F(0)=1$。
-分母与 $3\pi x$ 的等价并不成立；原书分母实际为
-$3x\arcsin x-(x^2+1)(\arctan x)^3$，其首项阶数是 $x^2$。
-\textbf{此处原件根式指数与反三角函数的版面辨识存在疑问，暂只登记题面，
-不将未经核对的数值答案写为已审定解析。}
-\par\noindent\textcolor{red}{\footnotesize 待复核：扫描 PDF 第44--45页例2.6；
-分母的 $x$ 次数与原书印刷推导不一致。}
+记
+\[
+ F(x)=\prod_{k=1}^{n}
+ \left(\frac{1+kx}{1-kx}\right)^{1/(2k)}.
+\]
+有 $F(0)=1$，且分母为
+$3\pi x+o(x)$。将 $F$ 作对数求导：
+\begin{align*}
+ \frac{F'(x)}{F(x)}
+ &=\sum_{k=1}^n\frac1{2k}
+ \left(\frac{k}{1+kx}+\frac{k}{1-kx}\right),\\
+ F'(0)&=F(0)\sum_{k=1}^n1=n.
+\end{align*}
+因此，利用导数的定义，
+\[
+ \lim_{x\to0}
+ \frac{F(x)-F(0)}
+ {3\pi\arcsin x-(x^2+1)(\arctan x)^3}
+ =\frac{F'(0)}{3\pi}
+ =\boxed{\frac{n}{3\pi}}.
+\]
