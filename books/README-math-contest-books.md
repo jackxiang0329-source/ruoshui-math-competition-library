@@ -57,3 +57,14 @@
 [本次五项数学修订和112份源码结构核验报告](QC_2026-11-23-112-chapters-5-analytic-repairs.md) · [GitHub自动质检脚本](../scripts/check_math_book_sources.py)。
 
 **本轮新增原书题号0，累计仍为411例题＋220习题＝631条**。本次当前Library/Google Drive均未检出两书可读扫描，故未伪造原书其余题目；整页完整终审仍0/756页，XeLaTeX成功编译仍待真实运行验证。
+
+### 2026-11-23 本轮高密度继续录入：40份已录原题严格补证
+
+本轮直接向GitHub的ElegantBook教材工程新增**40份独立数学推导**：陈仲19份，蔡燧林21份；全部附录已通过 \input 接入各自主tex。
+这是现有631条原书题号上的数学补强，不是40道新原书题，故统计仍为**411例题＋220习题＝631条**，不虚增书内题目。
+
+- 陈仲第一批：[12则](chen-zhong-contest-2024/chapters/59-deep-proof-audit-12.tex)，第二批：[7则](chen-zhong-contest-2024/chapters/60-additional-proof-audit-7.tex)
+- 蔡燧林第一批：[15则](cai-suilin-training-2ed/chapters/53-deep-proof-audit-15.tex)，第二批：[6则](cai-suilin-training-2ed/chapters/54-additional-proof-audit-6.tex)
+- [逐题清单、数学说明、静态检查和未完成事项](QC_2026-11-23-40-deep-proofs.md)
+
+本轮主文件已从112个链接章节扩充至116个；四份新增补证源码的数学环境和括号配平，并添加40个唯一题号关联标记的自动回归检查。**原扫描仍不可读取，原题号新转录0，完整整页终审0/756，GitHub Actions尚无真实成功构建的证据。**
