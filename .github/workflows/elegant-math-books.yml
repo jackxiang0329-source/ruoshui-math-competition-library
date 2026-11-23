@@ -20,6 +20,16 @@ jobs:
         run: |
           latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
           test -s main.pdf
+      - name: Upload XeLaTeX diagnostics when compilation fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chen-zhong-contest-2024-xelatex-diagnostics
+          if-no-files-found: warn
+          path: |
+            books/chen-zhong-contest-2024/main.log
+            books/chen-zhong-contest-2024/main.fls
+            books/chen-zhong-contest-2024/main.blg
       - name: Upload sample PDF
         uses: actions/upload-artifact@v4
         with:
@@ -38,6 +48,16 @@ jobs:
         run: |
           latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
           test -s main.pdf
+      - name: Upload XeLaTeX diagnostics when compilation fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-suilin-training-2ed-xelatex-diagnostics
+          if-no-files-found: warn
+          path: |
+            books/cai-suilin-training-2ed/main.log
+            books/cai-suilin-training-2ed/main.fls
+            books/cai-suilin-training-2ed/main.blg
       - name: Upload sample PDF
         uses: actions/upload-artifact@v4
         with:
