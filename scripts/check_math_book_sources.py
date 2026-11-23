@@ -150,6 +150,31 @@ def test_riccati_pole_regression() -> None:
     print("OK: Riccati exercise19 derivative identity and excluded poles")
 
 
+
+def test_chen_two_sided_power_inequality() -> None:
+    """Regression samples; the complete proof is in the source chapter."""
+    source = (
+        ROOT
+        / "books/chen-zhong-contest-2024/chapters/26-topic2-examples-2-69-to-2-75.tex"
+    ).read_text(encoding="utf-8")
+    if r"H''(t)" not in source or r"\frac{b^b}{a^a}" not in source:
+        fail("Chen 2.70: strict-concavity proof and exponent correction missing")
+    for a in (0.001, 0.01, 0.1, 0.2, 0.3, 0.4, 0.499, 0.5):
+        b = 1 - a
+        lhs = a ** b + b ** a
+        middle = math.sqrt(a) + math.sqrt(b)
+        rhs = a ** a + b ** b
+        tolerance = 1e-12
+        if not (lhs <= middle + tolerance and middle <= rhs + tolerance):
+            fail(f"Chen 2.70: two-sided inequality failed at a={a}, b={b}")
+        if a < b and not (
+            a ** a < b ** b and
+            a ** b * (-math.log(a)) > b ** a * (-math.log(b))
+        ):
+            fail(f"Chen 2.70: strict comparison/derivative at a={a}, b={b}")
+    print("OK: Chen 2.70 numerical boundary and derivative checks")
+
+
 def main() -> int:
     total_examples = 0
     source_ids = 0
@@ -211,6 +236,7 @@ def main() -> int:
     test_derivative_regression()
     test_nonlinear_ode_branches()
     test_riccati_pole_regression()
+    test_chen_two_sided_power_inequality()
     print(f"Recorded source IDs (both books): {source_ids}")
     if FAILURES:
         print(f"FAILED with {len(FAILURES)} check(s)")
