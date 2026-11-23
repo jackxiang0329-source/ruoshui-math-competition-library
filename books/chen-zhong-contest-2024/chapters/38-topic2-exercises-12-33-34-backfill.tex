@@ -1,0 +1,145 @@
+% 陈仲《高等数学竞赛题解析教程》（2024），专题2章末习题12、33、34。
+% 原扫描PDF物理页90、92；核对原题并编写独立详细证明。
+\section{专题二章末练习：缺号补录}
+
+\chenTwoExercise{12}{90}
+设 $y=y(x)$ 由方程
+\[
+ x\,\mathrm e^{f(y)}=\mathrm e^y\ln29
+\]
+确定，其中 $f$ 具有二阶导数，且 $f'(y)\ne1$。
+求 $y''=\mathrm d^2y/\mathrm dx^2$。
+\origsolution
+方程左、右两端均为正数，因此 $x>0$。
+取对数并整理：
+\[
+ \ln x+f(y)-y=\ln(\ln29).
+\]
+对 $x$ 求导得
+\[
+ \frac1x+[f'(y)-1]y'=0,
+ \qquad y'=\frac1{x[1-f'(y)]}.
+\]
+再求导：
+\[
+ -\frac1{x^2}+f''(y)(y')^2+[f'(y)-1]y''=0.
+\]
+记 $D=1-f'(y)\ne0$，代入 $y'=1/(xD)$，
+得到
+\[
+ \boxed{y''=\frac{f''(y)-[1-f'(y)]^2}
+ {x^2[1-f'(y)]^3}}.
+\]
+\origcomment
+本题须保留 $x>0$ 与 $f'(y)\ne1$ 的局部隐函数条件。
+
+\chenTwoExercise{33}{92}
+设
+\[
+ a_n=(\sqrt{n^2+1}-\sqrt{n^2-1})\sqrt n\ln n.
+\]
+求 $\lim_{n\to\infty}a_n$，并证明当 $n\ge9$
+时数列 $\{a_n\}$ 严格递减。
+\origsolution
+有理化得到
+\[
+ a_n=\frac{2\sqrt n\ln n}
+ {\sqrt{n^2+1}+\sqrt{n^2-1}}
+ =\frac{\ln n}{\sqrt n}
+ \frac2{\sqrt{1+n^{-2}}+\sqrt{1-n^{-2}}}.
+\]
+第二因子趋于 $1$，而 $\ln n/\sqrt n\to0$，
+故 $\boxed{\lim_{n\to\infty}a_n=0}$。
+
+为了证明单调性，把 $n$ 换成实变量 $x>1$。
+设
+\[
+ g(x)=\frac{\ln x}{\sqrt x},\qquad
+ h(x)=\frac2{\sqrt{1+x^{-2}}+\sqrt{1-x^{-2}}}.
+\]
+则 $a_n=g(n)h(n)$。
+由
+\[
+ g'(x)=x^{-3/2}\left(1-\tfrac12\ln x\right)<0
+ \qquad(x\ge9>\mathrm e^2),
+\]
+且 $g(x)>0$。
+再令 $v=x^{-2}\in(0,1)$，
+$H(v)=\sqrt{1+v}+\sqrt{1-v}$，有
+\[
+ H'(v)=\frac1{2\sqrt{1+v}}-
+ \frac1{2\sqrt{1-v}}<0.
+\]
+因 $v=x^{-2}$ 严格递减，$H(x^{-2})$ 严格递增，
+所以 $h(x)=2/H(x^{-2})$ 严格递减且为正。
+两个正的严格递减函数之积亦严格递减，
+故 $\boxed{a_{n+1}<a_n\quad(n\ge9)}$。
+
+\chenTwoExercise{34}{92}
+证明以下五个不等式：
+\begin{enumerate}[label=(\arabic*)]
+\item $x\ln^2x<(x-1)^2$，$1<x<2$；
+\item $\displaystyle\frac{x}{1+2x}<\ln\sqrt{1+2x}<x$，$x>0$；
+\item $\displaystyle\frac{\ln x}{x-1}\le\frac1{\sqrt x}$，$x>0,\ x\ne1$；
+\item $\displaystyle\frac{\mathrm e^b-\mathrm e^a}{b-a}<
+ \frac{\mathrm e^b+\mathrm e^a}{2}$，$a\ne b$；
+\item $\cos(\sqrt2x)\le -x^2+\sqrt{1+x^4}$，
+ $0<x<\sqrt2\pi/4$。
+\end{enumerate}
+\origsolution
+（1）令 $t=\sqrt x>1$，所需不等式等价于
+$2t\ln t<t^2-1$。设
+$G(t)=t^2-1-2t\ln t$，则
+$G(1)=0$，
+$G'(t)=2(t-1-\ln t)>0$（$t>1$）。
+所以结论成立。
+
+（2）对 $u>0$，比较
+$\ln(1+u)$ 与 $u/(1+u)$、$u$：
+\[
+ \frac{u}{1+u}<\ln(1+u)<u,
+\]
+两侧由对正的导函数
+$1/(1+u)^2$、$1/(1+u)$ 积分即得。
+令 $u=2x$，再除以 $2$，得所需不等式。
+
+（3）等价于
+\[
+ \frac{2t\ln t}{t^2-1}\le1,\qquad t=\sqrt x>0,\quad t\ne1.
+\]
+当 $t>1$ 时，由（1）证明中对任意 $t>1$ 均成立的
+$2t\ln t<t^2-1$，得到原式；
+当 $0<t<1$ 时，取 $u=1/t>1$，
+上述不等式对 $u$ 的形式与 $t$ 的形式完全相同，
+故原式仍成立；严格小于亦成立。
+
+（4）$\mathrm e^x$ 严格凸。
+其在 $[a,b]$ 端点所连的割线严格位于曲线之上，
+故由积分得到
+\[
+ \int_a^b\mathrm e^x\,\mathrm dx<
+ \frac{b-a}{2}(\mathrm e^a+\mathrm e^b)
+ \quad(a<b).
+\]
+对 $a>b$ 交换端点后相同结论成立。
+除以正的区间长度，得到所证式。
+
+（5）令 $t=\sqrt2x$，则 $0<t<\pi/2$。
+由余弦的交错泰勒级数，
+\[
+ \cos t\le1-\frac{t^2}2+\frac{t^4}{24}.
+\]
+再由 $t^4<(\pi/2)^4<96$，
+\[
+ \left(1+\frac{t^4}{24}\right)^2
+ =1+\frac{t^4}{12}+\frac{t^8}{576}
+ \le1+\frac{t^4}{4}.
+\]
+两边取正平方根，
+$1+t^4/24\le\sqrt{1+t^4/4}$。
+合并得
+\[
+ \cos t\le-\frac{t^2}2+\sqrt{1+\frac{t^4}4}
+ =-x^2+\sqrt{1+x^4},
+\]
+证毕。
