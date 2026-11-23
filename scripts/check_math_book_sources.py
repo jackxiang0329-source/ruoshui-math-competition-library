@@ -230,15 +230,17 @@ def test_chen_integral_and_inverse_domain() -> None:
 
 
 def test_existing_problem_supplement_integrity() -> None:
-    """All 40 new proofs must be linked and not masquerade as original examples."""
+    """All 80 cumulative proof supplements must be linked without inflating source IDs."""
     files = {
         "chen-zhong-contest-2024": (
             ("59-deep-proof-audit-12.tex", 12),
             ("60-additional-proof-audit-7.tex", 7),
+            ("61-topic2-rigorous-audit-20.tex", 20),
         ),
         "cai-suilin-training-2ed": (
             ("53-deep-proof-audit-15.tex", 15),
             ("54-additional-proof-audit-6.tex", 6),
+            ("55-chapter2-rigorous-audit-20.tex", 20),
         ),
     }
     combined: set[str] = set()
@@ -278,11 +280,11 @@ def test_existing_problem_supplement_integrity() -> None:
                 fail(f"{book}: supplemental file fakes a new original example")
             expected_next += expected
             book_count += len(marker_ids)
-        if book_count != (19 if book.startswith("chen-") else 21):
+        if book_count != (39 if book.startswith("chen-") else 41):
             fail(f"{book}: unexpected count of rigorous existing-source supplements")
         grand_total += book_count
-    if grand_total != 40:
-        fail(f"all-book rigorous supplement count expected 40; saw {grand_total}")
+    if grand_total != 80:
+        fail(f"all-book rigorous supplement count expected 80; saw {grand_total}")
     print(f"OK: {grand_total} linked and uniquely identified existing-source proof supplements")
 
 
@@ -321,6 +323,46 @@ def test_square_clipped_area_formula() -> None:
         if abs(cumulative(x) - expected_i) > 1e-10:
             fail(f"Cai 3.1 ex2: integral at x={x} incorrect")
     print("OK: positive-part square-area formula matches four independent pieces")
+
+
+
+def test_chen_turn_angle_geometric_series() -> None:
+    """Numerical geometric-sum regression for Chen ex1.8's required turn angle."""
+    source = (
+        ROOT / "books/chen-zhong-contest-2024/chapters/04-example-1-8-to-1-10.tex"
+    ).read_text(encoding="utf-8")
+    if r"1+q^2-2q\cos\theta" not in source:
+        fail("Chen 1.8: geometric sum missing general-angle correction")
+    for q in (0.1, 0.4, 0.9):
+        for theta in (math.pi / 6, math.pi / 2, math.pi):
+            target = 1.0 / math.sqrt(1.0 + q*q - 2.0*q*math.cos(theta))
+            real = imag = 0.0
+            for n in range(1, 401):
+                real += q ** (n-1) * math.cos((n-1) * theta)
+                imag += q ** (n-1) * math.sin((n-1) * theta)
+            numeric = math.hypot(real, imag)
+            if abs(numeric - target) > 1e-10:
+                fail(f"Chen ex1.8: q={q} theta={theta}, err={numeric-target}")
+    print("OK: Chen 1.8 geometric displacement for arbitrary fixed turn angles")
+
+
+def test_cai_unique_root_threshold_and_sharp_beta() -> None:
+    """Cai §2.2 examples 22 and 15, independent inequalities on the finite grid."""
+    path = ROOT / "books/cai-suilin-training-2ed/chapters/55-chapter2-rigorous-audit-20.tex"
+    source = path.read_text(encoding="utf-8")
+    if r"2/(3\sqrt3)" not in source or r"\beta_{\min}=1/2" not in source:
+        fail("Cai §2.2 exact root threshold / optimal exponent missing")
+    for n in (1, 2, 5, 10, 20, 100, 1000):
+        value = (n + 0.5) * math.log1p(1.0 / n)
+        if not value > 1:
+            fail(f"Cai §2.2 ex15: beta=1/2 fails for n={n}")
+    k = 2.0 / (3.0 * math.sqrt(3.0))
+    x = (2.0 / k) ** (1.0 / 3.0)
+    if abs(k*x + 1.0 / (x*x) - 1.0) > 1e-12:
+        fail("Cai §2.2 ex22: double root does not solve equation")
+    if abs(k - 2.0 / x**3) > 1e-12:
+        fail("Cai §2.2 ex22: derivative at tangent double root nonzero")
+    print("OK: Cai §2.2 optimal n-inequality and positive root tangent threshold")
 
 
 def main() -> int:
@@ -425,6 +467,8 @@ def main() -> int:
     test_chen_integral_and_inverse_domain()
     test_existing_problem_supplement_integrity()
     test_square_clipped_area_formula()
+    test_chen_turn_angle_geometric_series()
+    test_cai_unique_root_threshold_and_sharp_beta()
     print(f"Recorded source IDs (both books): {source_ids}")
     if FAILURES:
         print(f"FAILED with {len(FAILURES)} check(s)")
