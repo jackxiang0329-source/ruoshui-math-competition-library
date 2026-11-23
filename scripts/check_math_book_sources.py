@@ -528,6 +528,73 @@ def test_scanned_geometry_and_extrema_regressions() -> None:
     print("OK: newly scanned multivariable and vector-geometry numerical spot checks")
 
 
+
+def test_restored_legacy_gaps_and_original_statement_flaws() -> None:
+    """Regression checks for historically missing original IDs and source flaws."""
+    chen = (
+        ROOT / "books/chen-zhong-contest-2024/chapters/66-topic3-original-example-3-93-geometry-backfill.tex"
+    ).read_text(encoding="utf-8")
+    cai3 = (
+        ROOT / "books/cai-suilin-training-2ed/chapters/61-chapter2-qualitative-original-example-03-backfill.tex"
+    ).read_text(encoding="utf-8")
+    cai16_17 = (
+        ROOT / "books/cai-suilin-training-2ed/chapters/62-chapter4-transforms-original-examples-16-17-backfill.tex"
+    ).read_text(encoding="utf-8")
+    cai6 = (
+        ROOT / "books/cai-suilin-training-2ed/chapters/63-chapter4-properties-original-example-06-backfill.tex"
+    ).read_text(encoding="utf-8")
+
+    for needle, text, tag in (
+        (r"\origexample{3.93}{156}", chen, "Chen example3.93 original scan marker"),
+        (r"\frac{11\pi^3}{18}", chen, "Chen example3.93 exact final area"),
+        (r"\origexample{3}{57--58}", cai3, "Cai original qualitative example3"),
+        (r"\frac12>0", cai3, "Cai example3 positive second derivative at origin"),
+        (r"f'(-5)", cai16_17, "Cai example16 global-inverse inconsistency"),
+        (r"o(h)", cai16_17, "Cai example17 no C1 extension across u=1"),
+        (r"y_1(x)\equiv\frac12", cai6, "Cai periodic example6 constant solution"),
+        (r"y_2(x)", cai6, "Cai periodic example6 nonconstant solution"),
+    ):
+        if needle not in text:
+            fail(f"Restored source example regression missing: {tag}")
+
+    pi = math.pi
+    area_d2 = (pi ** 3) / 18.0
+    area_total = (pi ** 3) / 2.0 + 2.0 * area_d2
+    if abs(area_total - 11 * pi**3 / 18) > 1e-12:
+        fail("Chen 3.93: goat grazing area decomposition incorrect")
+    # Parametric involute with theta in [0,pi/3].
+    for theta in (0.0, pi / 12, pi / 6, pi / 3):
+        rope = pi - 3 * theta
+        x = 3 * math.cos(theta) - rope * math.sin(theta)
+        y = 3 * math.sin(theta) + rope * math.cos(theta)
+        dx = -rope * math.cos(theta)
+        dy = -rope * math.sin(theta)
+        if abs(x * dy - y * dx - rope * rope) > 1e-12:
+            fail("Chen 3.93: involute Green integrand identity incorrect")
+
+    # Source 4.2 ex16: the printed formal f cannot be globally invertible.
+    fprime_neg5 = (31 * math.exp(-5) - 1) / 25
+    if not (fprime_neg5 < 0 < .5):
+        fail("Cai example16: original global inverse premise would not be contradicted")
+
+    # Source 4.3 ex6 has a second 2pi-periodic solution in addition to y=1/2.
+    def expo(x: float) -> float:
+        return 3 * x + math.sin(2 * x) / 2
+    n = 4096
+    h = 2 * pi / n
+    def integrand(t: float) -> float:
+        return 4 * math.cos(t)**2 * math.exp(expo(t))
+    integ = integrand(0) + integrand(2*pi)
+    for j in range(1, n):
+        integ += (4 if j % 2 else 2) * integrand(j*h)
+    integ *= h / 3
+    z0 = -integ / (math.exp(6*pi)-1)
+    z_period_end = math.exp(-6*pi) * (z0-integ)
+    if not (z0 < 0 and abs(z_period_end-z0) < 1e-10 * (1+abs(z0))):
+        fail("Cai periodic example6: second solution did not close at 2pi")
+    print("OK: missing original examples, grazing geometry, inverse flaw, two periodic solutions")
+
+
 def main() -> int:
     total_examples = 0
     source_ids = 0
@@ -634,6 +701,7 @@ def main() -> int:
     test_cai_unique_root_threshold_and_sharp_beta()
     test_pdf_restored_57_original_examples()
     test_scanned_geometry_and_extrema_regressions()
+    test_restored_legacy_gaps_and_original_statement_flaws()
     print(f"Recorded source IDs (both books): {source_ids}")
     if FAILURES:
         print(f"FAILED with {len(FAILURES)} check(s)")
