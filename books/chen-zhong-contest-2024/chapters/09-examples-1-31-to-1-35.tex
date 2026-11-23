@@ -1,0 +1,125 @@
+% 陈仲 2024，扫描 PDF 第 31—34 页，原书例 1.31—1.35
+% 证明作 LaTeX 结构化整理；保留公式条件及原始例号。
+\subsection{零点定理与介值定理的应用}
+\origexample{1.31}{31}
+（北京市 1994 年竞赛题）设
+\[
+ f_n(x)=x+x^2+\cdots+x^n\qquad(n=2,3,\ldots).
+\]
+（1）证明方程 $f_n(x)=1$ 在 $[0,+\infty)$ 上恰有一个实根 $x_n$；
+（2）求 $\lim_{n\to\infty}x_n$。
+\origsolution
+$f_n$ 在 $[0,1]$ 连续、严格递增，且
+$f_n(0)=0$、$f_n(1)=n>1$，故唯一根 $x_n\in(0,1)$。
+又 $f_{n+1}(x_n)=1+x_n^{n+1}>1$，
+故 $x_{n+1}<x_n$。
+数列正且单调减少，因此收敛，设极限为 $A$。
+由 $0<x_n\le x_2<1$，有
+$0<x_n^n\le x_2^n\to0$。
+应用有限几何级数公式，
+\[
+ 1=f_n(x_n)=\frac{x_n(1-x_n^n)}{1-x_n}.
+\]
+取极限得 $1=A/(1-A)$，
+从而 $\boxed{\lim_{n\to\infty}x_n=\frac12}$。
+
+\origexample{1.32}{31--32}
+（同济大学 2016 年竞赛题）设函数
+\[
+ f_n(x)=\mathrm e^{nx}+x-\mathrm e^n,\quad n=1,2,\ldots.
+\]
+（1）证明方程 $f_n(x)=0$ 在 $(0,1)$ 内恰有一个根 $r_n$；
+（2）证明 $\lim r_n$ 存在；（3）求该极限。
+\origsolution
+$f'_n(x)=n\mathrm e^{nx}+1>0$；
+$f_n(0)=1-\mathrm e^n<0$ 且 $f_n(1)=1>0$，
+故 $r_n\in(0,1)$ 唯一。
+由 $f_n(r_n)=0$ 得 $\mathrm e^{nr_n}=\mathrm e^n-r_n$，
+从而
+\begin{align*}
+ f_{n+1}(r_n)
+ &=\mathrm e^{(n+1)r_n}+r_n-\mathrm e^{n+1}\\
+ &=\mathrm e^n(\mathrm e^{r_n}-\mathrm e)
+   -r_n(\mathrm e^{r_n}-1)<0.
+\end{align*}
+因此 $r_n<r_{n+1}<1$，故极限存在。
+又
+\[
+ r_n=\frac1n\ln(\mathrm e^n-r_n),\qquad
+ \frac1n\ln(\mathrm e^n-1)<r_n<1.
+\]
+因左端趋于 $1$，夹逼得
+$\boxed{\lim_{n\to\infty}r_n=1}$。
+
+\origexample{1.33}{32--33}
+（江西省 2010 年竞赛题）设
+$x_0=1,\ x_{n+1}=1/(x_n^3+4)$（$n=0,1,\ldots$）。
+（1）证明数列 $\{x_n\}$ 收敛；
+（2）证明极限值 $a$ 是 $x^4+4x-1=0$ 的唯一正根。
+\origsolution
+设 $g(x)=1/(x^3+4)$，则 $g([0,1])\subset[0,1]$，
+而在 $[0,1]$ 上
+\[
+ |g'(x)|=\frac{3x^2}{(x^3+4)^2}\le\frac3{16}<1.
+\]
+故对任意 $m,n$ 及递推相邻项，有
+$|x_{n+1}-x_n|\le(3/16)^n|x_1-x_0|$。
+进而当 $p\ge1$ 时
+\[
+ |x_{n+p}-x_n|\le
+ \frac{(3/16)^n}{1-3/16}|x_1-x_0|\to0,
+\]
+说明 $\{x_n\}$ 为柯西列，极限存在。
+设 $\lim x_n=a$，则 $a=g(a)$，即
+$a^4+4a-1=0$。函数 $h(x)=x^4+4x-1$
+在 $x\ge0$ 上严格递增、$h(0)=-1$、$h(1)=4$，
+故有且仅有一个正根，即极限 $a$。
+\origcomment
+此处采用与原书交错单调性证明等价的压缩映射论证，
+并未将新证明冒充为逐字原文。
+
+\origexample{1.34}{33}
+（全国 2018 年决赛题）设 $f$ 在 $(0,1)$ 内连续。
+给定两对各自互异的点 $x_1,x_2$ 和 $x_3,x_4$，且
+\[
+ \alpha=\frac{f(x_1)-f(x_2)}{x_1-x_2}
+ <\beta=\frac{f(x_3)-f(x_4)}{x_3-x_4}.
+\]
+证明：任取 $\lambda\in(\alpha,\beta)$，
+存在互异的 $x_5,x_6\in(0,1)$ 使
+\[
+ \lambda=\frac{f(x_5)-f(x_6)}{x_5-x_6}.
+\]
+\origsolution
+不妨在每对内部交换点，使 $x_1<x_2$、$x_3<x_4$。
+定义
+\[
+ u(t)=(1-t)x_1+tx_3,\quad
+ v(t)=(1-t)x_2+tx_4,\quad 0\le t\le1.
+\]
+因为 $u(t)-v(t)=(1-t)(x_1-x_2)+t(x_3-x_4)<0$，
+故
+\[
+ F(t)=\frac{f(u(t))-f(v(t))}{u(t)-v(t)}
+\]
+在 $[0,1]$ 连续，且 $F(0)=\alpha,\ F(1)=\beta$。
+由介值定理存在 $t_0\in(0,1)$ 使 $F(t_0)=\lambda$；
+取 $x_5=u(t_0)$、$x_6=v(t_0)$ 即得。
+
+\origexample{1.35}{33--34}
+（同济大学 2012 年竞赛题）设函数 $f$ 在 $[a,b]$ 连续，
+$0<\lambda<1$。证明 $f$ 在 $[a,b]$ 有零点的充要条件是：
+\[
+ \forall x_1\in[a,b],\ \exists x_2\in[a,b]:
+ f(x_2)=\lambda f(x_1).
+\]
+\origsolution
+（必要性）设 $f(z)=0$。任取 $x_1$，值
+$\lambda f(x_1)$ 介于 $0$ 与 $f(x_1)$ 之间，
+沿闭区间中 $z,x_1$ 间由介值定理取到它，故存在 $x_2$。
+（充分性）由最大值定理，
+记 $M=\max_{[a,b]} f$、$m=\min_{[a,b]} f$。
+假若 $m>0$，则由假设取到 $\lambda m<m$，
+矛盾；假若 $M<0$，则由假设取到 $\lambda M>M$，
+亦矛盾。因此 $m\le0\le M$，由介值定理
+知 $f$ 在 $[a,b]$ 上有零点。
