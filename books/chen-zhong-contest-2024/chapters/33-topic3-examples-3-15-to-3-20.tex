@@ -1,0 +1,163 @@
+% 陈仲（2024）专题3原例3.15--3.20
+% 用户上传扫描PDF物理页106--110。
+\subsection{3.2.2\quad 利用定积分定义求极限}
+
+\origexample{3.15}{106}
+（东南大学2018年竞赛题）求
+\[
+ \lim_{n\to\infty}
+ \frac{\sqrt1+\sqrt2+\cdots+\sqrt n}
+ {\sqrt{1^2+2^2+\cdots+n^2}}.
+\]
+\origsolution
+因 $\sum_{k=1}^nk^2=n(n+1)(2n+1)/6$，
+将分子与分母同除以 $n^{3/2}$，
+\[
+ \frac{\sum_{k=1}^n\sqrt k}{n^{3/2}}
+ =\frac1n\sum_{k=1}^n\sqrt{k/n}
+ \to\int_0^1\sqrt x\,\mathrm dx=\frac23,
+\]
+而
+$\sqrt{\sum k^2}/n^{3/2}\to1/\sqrt3$。
+所以所求极限为
+$\boxed{2\sqrt3/3}$。
+
+\origexample{3.16}{106--107}
+（浙江省2007年竞赛题）设
+\[
+ u_n=\sum_{k=1}^n
+ \left(\frac1{3k-2}+\frac1{3k-1}-\frac2{3k}\right),\qquad
+ v_n=\sum_{k=n+1}^{3n}\frac1k.
+\]
+求 $u_{10}/v_{10}$ 及 $\lim_{n\to\infty}u_n$。
+\origsolution
+逐项补成三个连续的调和项，
+\[
+ u_n=\sum_{k=1}^n
+ \left(\frac1{3k-2}+\frac1{3k-1}+\frac1{3k}\right)
+ -\sum_{k=1}^n\frac1k
+ =H_{3n}-H_n
+ =\sum_{k=n+1}^{3n}\frac1k=v_n.
+\]
+因此 $\boxed{u_{10}/v_{10}=1}$。
+又
+\[
+ u_n=\frac1n\sum_{j=1}^{2n}\frac1{1+j/n}
+ \longrightarrow\int_0^2\frac{\mathrm dx}{1+x}
+ =\boxed{\ln3}.
+\]
+
+\origexample{3.17}{107}
+（全国2020年决赛题）求
+\[
+ \lim_{n\to\infty}\sqrt n
+ \left(1-\sum_{k=1}^n\frac1{n+\sqrt k}\right).
+\]
+\origsolution
+注意
+\[
+ \sqrt n\left(1-\sum_{k=1}^n\frac1{n+\sqrt k}\right)
+ =\sum_{k=1}^n
+ \frac{\sqrt{k/n}}{n+\sqrt k}.
+\]
+由于 $n\le n+\sqrt k\le n+\sqrt n$，所以
+\[
+ \frac{n}{n+\sqrt n}\cdot\frac1n\sum_{k=1}^n\sqrt{k/n}
+ \le\text{原式}\le
+ \frac1n\sum_{k=1}^n\sqrt{k/n}.
+\]
+左右两端均趋于
+$\int_0^1\sqrt x\,\mathrm dx=2/3$，
+故答案为 $\boxed{2/3}$。
+
+\origexample{3.18}{107--108}
+（江苏省1996年竞赛题）设
+\[
+ f(x)=\begin{cases}
+ \displaystyle\lim_{n\to\infty}\frac1n
+ \sum_{k=0}^{n-1}\cos\frac{kx}{n},&x>0,\\[3pt]
+ \displaystyle1+\lim_{n\to\infty}
+ \frac1{n!}\left(\int_0^1\sqrt{t^5+t^3+1}\,\mathrm dt\right)^n,&x=0,\\
+ f(-x),&x<0.
+ \end{cases}
+\]
+（1）讨论 $x=0$ 的可导性；（2）求 $[-\pi,\pi]$ 上的最大值。
+\origsolution
+对 $x>0$，黎曼和趋于
+$\int_0^1\cos(tx)\,\mathrm dt=\sin x/x$。
+在 $0$，积分值 $A$ 是固定有限常数，
+$A^n/n!\to0$，故 $f(0)=1$。
+由题设的偶延拓，
+\[
+ f(x)=\begin{cases}\sin x/x,&x\ne0,\\1,&x=0.\end{cases}
+\]
+展开 $\sin x/x=1-x^2/6+O(x^4)$，
+有 $f'(0)=0$。又
+$\sin x<x$ 当 $x>0$，且
+$\sin x/x\le1$ 在 $[-\pi,\pi]$ 成立，
+故最大值为 $\boxed{f(0)=1}$，唯一取于 $x=0$。
+
+\origexample{3.19}{108--109}
+（全国2016年初赛、北京市1997年竞赛题）
+设 $f\in C^1[a,b]$，证明
+\[
+ \lim_{n\to\infty}n\left[
+ \int_a^bf(x)\,\mathrm dx
+ -\frac{b-a}{n}\sum_{k=1}^n
+ f\left(a+\frac{k(b-a)}n\right)\right]
+ =\frac{b-a}{2}[f(a)-f(b)].
+\]
+\origsolution
+令 $L=b-a,h=L/n,x_k=a+kh$。
+对每个 $[x_{k-1},x_k]$，
+\[
+ \int_{x_{k-1}}^{x_k}[f(x)-f(x_k)]\,\mathrm dx
+ =-\int_{x_{k-1}}^{x_k}(t-x_{k-1})f'(t)\,\mathrm dt.
+\]
+由加权积分中值定理存在 $\xi_k$ 于小区间内，
+使上式等于 $-\frac12h^2f'(\xi_k)$。
+故题设表达式等于
+\[
+ -\frac{nh^2}{2}\sum_{k=1}^n f'(\xi_k)
+ =-\frac L2\left(h\sum_{k=1}^n f'(\xi_k)\right).
+\]
+因 $f'$ 连续，上述黎曼和趋于
+$\int_a^bf'(x)\mathrm dx=f(b)-f(a)$，
+即得结论。
+
+\origexample{3.20}{109--110}
+（东南大学2012年竞赛题）
+设 $f\in C^2[a,b]$，定义中点求积误差
+\[
+ B_n=\int_a^bf(x)\,\mathrm dx-
+ \frac{b-a}{n}\sum_{k=1}^n
+ f\left(a+\frac{(2k-1)(b-a)}{2n}\right).
+\]
+证明
+\[
+ \lim_{n\to\infty}n^2B_n
+ =\frac{(b-a)^2}{24}[f'(b)-f'(a)].
+\]
+\origsolution
+令 $L=b-a$，$h=L/n$，$m_k$ 为每个小区间的中点。
+因 $f''$ 连续，泰勒公式的余项可在 $[a,b]$ 一致估计，
+\[
+ f(m_k+t)=f(m_k)+tf'(m_k)+\frac12t^2f''(m_k)
+  +t^2r_k(t),
+\]
+其中 $\sup_{k,|t|\le h/2}|r_k(t)|\to0$。
+对 $-h/2\le t\le h/2$ 积分，奇项积分为零，
+得每段误差
+\[
+ \int_{m_k-h/2}^{m_k+h/2}f(x)\,\mathrm dx-hf(m_k)
+ =\frac{h^3}{24}f''(m_k)+o(h^3),
+\]
+且余项对 $k$ 一致。求和并乘以 $n^2$，
+\[
+ n^2B_n
+ =\frac{L^2}{24}
+ \left(h\sum_{k=1}^nf''(m_k)\right)+o(1).
+\]
+括号内黎曼和趋于
+$\int_a^bf''(x)\mathrm dx=f'(b)-f'(a)$，
+故得所证公式。
