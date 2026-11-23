@@ -1,0 +1,133 @@
+% 陈仲2024，扫描 PDF 物理页 55--58；专题2例2.24--2.30
+% 源题号与题设据扫描核对；解析为独立整理，不等同逐字复制原书。
+\subsection{中值定理、压缩映射与复合三角极限}
+
+\origexample{2.24}{55}
+（莫斯科大学1975年竞赛题）设 $f$ 在实数轴上有界且二阶可导。
+证明存在 $\xi\in\mathbb R$ 使 $f''(\xi)=0$。
+\origsolution
+反设 $f''(x)$ 在 $\mathbb R$ 上处处不为零。
+导数具有达布性质，因此 $f''$ 在实数轴上符号不变；
+故 $f'$ 严格单调。若 $f'$ 在某点非零，
+则至少在某条无穷长射线上与零保持定号且绝对值有正下界，
+由中值定理将迫使 $f$ 在该射线上无界，矛盾。
+于是 $f'$ 只能恒为零，但这又给出 $f''\equiv0$，矛盾。
+所以必存在所需的 $\xi$。
+
+\origexample{2.25}{55--56}
+（精选题）设 $f$ 在 $[0,+\infty)$ 上可导，且
+$\lim_{x\to+\infty}[f(x)+f'(x)]=k$（$k\in\mathbb R$）。
+求 $\lim_{x\to+\infty}f(x)$ 与 $\lim_{x\to+\infty}f'(x)$。
+\origsolution
+设 $r(x)=f'(x)+f(x)-k\to0$，$g(x)=f(x)-k$，
+则 $g'+g=r$。对固定 $x_0\ge0$ 用积分因子得到
+\[
+ g(x)=\mathrm e^{-(x-x_0)}g(x_0)
+  +\int_{x_0}^x\mathrm e^{-(x-t)}r(t)\,\mathrm dt.
+\]
+首项趋零；给定 $\varepsilon>0$，取 $T$ 使
+$t\ge T$ 时 $|r(t)|<\varepsilon$，
+则积分在 $[x_0,T]$ 上的部分趋零，
+在 $[T,x]$ 上的部分绝对值不超过 $\varepsilon$，
+故 $\lim g(x)=0$。于是
+\[
+ \boxed{\lim_{x\to+\infty}f(x)=k},\qquad
+ \boxed{\lim_{x\to+\infty}f'(x)
+   =\lim(r(x)+k-f(x))=0}.
+\]
+
+\origexample{2.26}{56--57}
+（东南大学2014年竞赛题）设 $f$ 在 $\mathbb R$ 上可微，
+$|f'(x)|<m f(x)$，其中 $0<m<1$。
+任取 $a_0\in\mathbb R$ 并令
+$a_n=\ln f(a_{n-1})$（$n\ge1$）。
+证明数列 $\{a_n\}$ 收敛。
+\origsolution
+题设不等式首先给出 $f(x)>0$。
+令 $g(x)=\ln f(x)$，则
+$|g'(x)|=|f'(x)/f(x)|<m<1$。
+取 $H(x)=g(x)-x$，有 $H'(x)=g'(x)-1\le m-1<0$。
+由中值定理，
+$x\to-\infty$ 时 $H(x)\to+\infty$，
+$x\to+\infty$ 时 $H(x)\to-\infty$。
+因此存在唯一 $A$ 使 $g(A)=A$。
+对任意 $n\ge1$，由中值定理，
+\[
+ |a_n-A|=|g(a_{n-1})-g(A)|
+ \le m|a_{n-1}-A|\le m^n|a_0-A|.
+\]
+因 $0<m<1$，故 $a_n\to A$，即证。
+
+\origexample{2.27}{57}
+（全国2019年初赛题）设 $f$ 在 $[0,+\infty)$ 可微，
+$f(0)=0$，且存在常数 $A>0$ 使
+$|f'(x)|\le A|f(x)|$ 对所有 $x\ge0$ 成立。
+证明 $f(x)\equiv0$。
+\origsolution
+任取 $R>0$，在 $[0,R]$ 上令
+$M=\max_{0\le t\le R}|f(t)|$。
+取步长 $h=1/(2A)$。首先在 $[0,h]$ 上任取 $x$，
+由 $f(0)=0$ 与中值定理可得
+$|f(x)|\le Ah M_0$，其中
+$M_0=\max_{0\le t\le h}|f(t)|$。
+取最大值得 $M_0\le M_0/2$，故 $M_0=0$。
+归纳地，若 $f$ 在 $[0,nh]$ 上恒为零，
+则对任意 $x\in[nh,(n+1)h]$ 有
+$|f(x)|\le Ah M_n=M_n/2$，
+其中 $M_n$ 为该区间的 $|f|$ 最大值；
+故 $M_n=0$。于是 $f$ 在 $[0,+\infty)$ 恒等于零。
+
+\origexample{2.28}{57--58}
+（江苏省2016年竞赛题）求
+\[
+ \lim_{x\to0}
+ \frac{\tan(\tan x)-\tan(\tan(\tan x))}
+ {\tan x\,\tan(\tan x)\,\tan(\tan(\tan x))}.
+\]
+\origsolution
+令 $y=\tan(\tan x)$，则 $y\to0$。
+分子为 $y-\tan y=-y^3/3+o(y^3)$；
+同时 $\tan x\sim y\sim\tan y\sim x$。
+因此原式
+\[
+ \sim\frac{-y^3/3}{y^3}
+ \longrightarrow\boxed{-\frac13}.
+\]
+
+\origexample{2.29}{58}
+（莫斯科电子技术学院1977年竞赛题）求
+\[
+ \lim_{x\to0}
+ \frac{\tan(\tan x)-\sin(\sin x)}{\tan x-\sin x}.
+\]
+\origsolution
+将分子分成
+\[
+ [\tan(\tan x)-\tan(\sin x)]
+ +[\tan(\sin x)-\sin(\sin x)].
+\]
+第一项对分母之比由中值定理趋于 $1$。
+第二项中令 $u=\sin x$，利用
+$\tan u-\sin u\sim u^3/2$、
+$\tan x-\sin x\sim x^3/2$，
+其比值亦趋于 $1$，因此
+$\boxed{\text{原极限}=2}$。
+
+\origexample{2.30}{58}
+（厦门大学2012年竞赛题）求
+\[
+ \lim_{x\to0}
+ \frac{(1+\tan x)^5-(1+\sin x)^5}
+ {\sin(\tan x)-\sin(\sin x)}.
+\]
+\origsolution
+记 $F(t)=(1+t)^5$、$G(t)=\sin t$。
+由柯西中值定理，在 $\sin x$ 和 $\tan x$ 之间
+存在 $\xi_x$，使
+\[
+ \frac{F(\tan x)-F(\sin x)}
+ {G(\tan x)-G(\sin x)}
+ =\frac{F'(\xi_x)}{G'(\xi_x)}
+ =\frac{5(1+\xi_x)^4}{\cos\xi_x}.
+\]
+因为 $\xi_x\to0$，所求极限为 $\boxed5$。
