@@ -1,0 +1,192 @@
+% 陈仲2024专题3原例3.106--3.111，PDF物理页164--168。
+% 例3.111端点x=0的严格不等号须改为等号，已明确校勘。
+\subsection{反常积分、无穷级数与阶乘极限}
+
+\origexample{3.106}{164--165}
+证明
+\[
+ \lim_{x\to+\infty}
+ \sum_{n=1}^{\infty}\frac{x}{n^2+x^2}=\frac\pi2.
+\]
+\origsolution
+对固定 $x>0$，函数
+$h_x(t)=x/(t^2+x^2)$ 在 $t\ge0$ 单调递减。
+由积分判别法的上下估计，
+\[
+ \int_1^\infty h_x(t)\,\mathrm dt
+ \le\sum_{n=1}^\infty h_x(n)
+ \le\int_0^\infty h_x(t)\,\mathrm dt.
+\]
+两端分别为
+$\pi/2-\arctan(1/x)$ 和 $\pi/2$。
+令 $x\to+\infty$，由夹逼定理得到
+$\boxed{\pi/2}$。
+
+\origexample{3.107}{165}
+（江苏省2012年竞赛题）
+过原点向曲线 $\Gamma:y=e^{-x}$ 作切线 $L$，
+令 $D$ 为 $\Gamma$、$L$ 与 $x$ 轴围成的无界区域。
+（1）求 $L$；（2）求 $D$ 的面积；
+（3）求 $D$ 绕 $x$ 轴旋转一周的体积。
+\origsolution
+设切点为 $(a,e^{-a})$，切线是
+$y-e^{-a}=-e^{-a}(x-a)$。
+代入原点得 $a=-1$，故
+$\boxed{L:y=-ex}$。
+切点为 $(-1,e)$。区域面积由曲线下方面积
+减去直角三角形面积：
+\[
+ S=\int_{-1}^\infty e^{-x}\,\mathrm dx-\frac e2
+ =e-\frac e2=\boxed{\frac e2}.
+\]
+同理用圆盘法得到旋转体体积
+\[
+ V=\pi\int_{-1}^\infty e^{-2x}\,\mathrm dx
+ -\frac{\pi e^2}{3}
+ =\frac{\pi e^2}{2}-\frac{\pi e^2}{3}
+ =\boxed{\frac{\pi e^2}{6}}.
+\]
+
+\origexample{3.108}{165}
+（全国2019年考研题）求曲线
+$y=e^{-x}\sin x$（$x\ge0$）与 $x$ 轴之间
+所有区域的总面积。
+\origsolution
+面积为收敛反常积分
+$S=\int_0^\infty e^{-x}|\sin x|\,\mathrm dx$。
+利用 $|\sin x|$ 的周期 $\pi$，
+\[
+ S=\sum_{k=0}^\infty e^{-k\pi}
+ \int_0^\pi e^{-t}\sin t\,\mathrm dt.
+\]
+而
+\[
+ \int_0^\pi e^{-t}\sin t\,\mathrm dt
+ =\frac{1+e^{-\pi}}2,
+\]
+所以
+\[
+ \boxed{S=\frac{1+e^{-\pi}}{2(1-e^{-\pi})}
+ =\frac{e^\pi+1}{2(e^\pi-1)}}.
+\]
+
+\origexample{3.109}{165--166}
+（全国2018年决赛题）求
+\[
+ \lim_{n\to\infty}\left(
+ \sqrt[n+1]{(n+1)!}-\sqrt[n]{n!}
+ \right).
+\]
+\origsolution
+记 $A_n=(n!)^{1/n}$、
+$B_n=((n+1)!)^{1/(n+1)}$。
+由瑕积分黎曼和，
+\[
+ \ln\frac{A_n}{n}
+ =\frac1n\sum_{k=1}^n\ln\frac kn
+ \longrightarrow\int_0^1\ln t\,\mathrm dt=-1,
+\]
+从而 $A_n/n\to e^{-1}$。
+又
+\[
+ \delta_n=\ln\frac{B_n}{A_n}
+ =\frac1{n+1}\left[
+ \ln\left(1+\frac1n\right)
+ -\frac1n\sum_{k=1}^n\ln\frac kn
+ \right].
+\]
+因此 $n\delta_n\to1$，且 $\delta_n\to0$。
+因为 $(e^{\delta_n}-1)/\delta_n\to1$，
+\[
+ B_n-A_n
+ =A_n(e^{\delta_n}-1)
+ =\frac{A_n}{n}\,
+ (n\delta_n)\frac{e^{\delta_n}-1}{\delta_n}
+ \longrightarrow\boxed{\frac1e}.
+\]
+
+\origexample{3.110}{166--167}
+（全国2009年初赛题）当 $x\to1^-$ 时，
+求与
+$\displaystyle\sum_{n=0}^\infty x^{n^2}$
+等价的无穷大量。
+\origsolution
+对 $0<x<1$，令 $q=-\ln x>0$，
+$h(t)=e^{-qt^2}$（$t\ge0$），则 $h$ 单调递减。
+故
+\[
+ J(q):=\int_0^\infty e^{-qt^2}\,\mathrm dt
+ \le\sum_{n=0}^\infty e^{-qn^2}
+ \le J(q)+1.
+\]
+利用高斯积分，
+$J(q)=\sqrt\pi/(2\sqrt q)$。
+当 $x\to1^-$，$q\to0^+$，
+$J(q)\to\infty$，故上下界相对误差趋零：
+\[
+ \sum_{n=0}^\infty x^{n^2}
+ \sim\frac{\sqrt\pi}{2\sqrt{-\ln x}}
+ \sim\boxed{\frac{\sqrt\pi}{2\sqrt{1-x}}}.
+\]
+
+\origexample{3.111}{167--168}
+设正整数 $n$。证明：
+\[
+ \text{(1)}\quad\int_0^\infty e^{-t}t^n\,\mathrm dt=n!;
+\]
+\[
+ \text{(2)}\quad
+ e^x=\sum_{k=0}^n\frac{x^k}{k!}
+ +\frac1{n!}\int_0^xe^t(x-t)^n\,\mathrm dt
+ \qquad(0\le x\le n);
+\]
+并证明对 $0\le x\le n$ 有
+\[
+ \text{(3)}\quad
+ \frac12e^x<\sum_{k=0}^n\frac{x^k}{k!}\le e^x,
+\]
+其中右侧在 $x>0$ 时严格成立。
+\origsolution
+（1）对不完全伽马积分反复分部积分：
+\[
+ \int_0^\infty e^{-t}t^n\,\mathrm dt
+ =n\int_0^\infty e^{-t}t^{n-1}\,\mathrm dt
+ =\cdots=n!.
+\]
+
+（2）对余项
+$R_n(x)=n!^{-1}\int_0^xe^t(x-t)^n\mathrm dt$
+连续分部积分，或利用Taylor积分余项公式，
+即得 $e^x=\sum_{k=0}^nx^k/k!+R_n(x)$。
+若 $x>0$，有 $R_n(x)>0$；
+若 $x=0$，则 $R_n(0)=0$。
+
+（3）对 $0\le x\le n$，
+令 $p_n(t)=e^{-t}t^n/n!$，这是积分为 $1$
+的非负函数。令 $u=x-t$，
+\[
+ \frac{R_n(x)}{e^x}
+ =\int_0^xp_n(u)\,\mathrm du.
+\]
+只需证明 $\int_0^np_n<1/2$。
+对 $0<u<n$，
+\[
+ \ln\frac{p_n(n+u)}{p_n(n-u)}
+ =n\ln\frac{n+u}{n-u}-2u>0,
+\]
+因为
+$\ln\frac{1+v}{1-v}>2v$（$0<v<1$）。
+所以
+\[
+ \int_n^\infty p_n(t)\,\mathrm dt
+ >\int_0^np_n(t)\,\mathrm dt,
+\]
+推出 $\int_0^np_n<1/2$，于是
+$R_n(x)/e^x<1/2$。
+故 $\sum_{k=0}^n x^k/k!>\frac12e^x$，
+结合（2）得到所证的双边界。
+\origcomment
+原书第167--168页把第（3）式右侧写作
+严格不等号，并同时标明$0\le x\le n$。
+当$x=0$时两边都等于$1$，必须改为“$\le$”；
+若限制$0<x\le n$，则右侧严格小于$e^x$。
