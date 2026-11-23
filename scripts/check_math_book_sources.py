@@ -228,6 +228,101 @@ def test_chen_integral_and_inverse_domain() -> None:
     print("OK: Chen 3.57 numerical exact-integral regression and 3.71 domain warning")
 
 
+
+def test_existing_problem_supplement_integrity() -> None:
+    """All 40 new proofs must be linked and not masquerade as original examples."""
+    files = {
+        "chen-zhong-contest-2024": (
+            ("59-deep-proof-audit-12.tex", 12),
+            ("60-additional-proof-audit-7.tex", 7),
+        ),
+        "cai-suilin-training-2ed": (
+            ("53-deep-proof-audit-15.tex", 15),
+            ("54-additional-proof-audit-6.tex", 6),
+        ),
+    }
+    combined: set[str] = set()
+    grand_total = 0
+    for book, specs in files.items():
+        master = (ROOT / "books" / book / "main.tex").read_text(encoding="utf-8")
+        expected_next = 1
+        book_count = 0
+        for filename, expected in specs:
+            source_path = ROOT / "books" / book / "chapters" / filename
+            if not source_path.is_file():
+                fail(f"{book}: missing supplemental file {filename}")
+                continue
+            source = source_path.read_text(encoding="utf-8")
+            if rf"\input{{chapters/{filename[:-4]}}}" not in master:
+                fail(f"{book}: {filename} not included in ElegantBook master")
+            headers = [
+                int(x)
+                for x in re.findall(r"\\subsection\*\{补证([0-9]+)：", source)
+            ]
+            marker_ids = re.findall(r"^% QC-PROOF: ([^\r\n]+)$", source, re.M)
+            if len(marker_ids) != expected or len(headers) != expected:
+                fail(
+                    f"{book}: {filename} has {len(marker_ids)} marker IDs "
+                    f"and {len(headers)} section heads, expected {expected}"
+                )
+            wanted = list(range(expected_next, expected_next + expected))
+            if headers != wanted:
+                fail(f"{book}: {filename} out-of-order proof numbers {headers}")
+            if len(marker_ids) != len(set(marker_ids)):
+                fail(f"{book}: duplicate source references in {filename}")
+            for source_id in marker_ids:
+                if source_id in combined:
+                    fail(f"duplicate supplemental source reference across books: {source_id}")
+                combined.add(source_id)
+            if re.search(r"\\origexample\{", uncomment(source)):
+                fail(f"{book}: supplemental file fakes a new original example")
+            expected_next += expected
+            book_count += len(marker_ids)
+        if book_count != (19 if book.startswith("chen-") else 21):
+            fail(f"{book}: unexpected count of rigorous existing-source supplements")
+        grand_total += book_count
+    if grand_total != 40:
+        fail(f"all-book rigorous supplement count expected 40; saw {grand_total}")
+    print(f"OK: {grand_total} linked and uniquely identified existing-source proof supplements")
+
+
+def test_square_clipped_area_formula() -> None:
+    """Check the positive-part area and its integral independently."""
+    path = ROOT / "books/cai-suilin-training-2ed/chapters/54-additional-proof-audit-6.tex"
+    text = path.read_text(encoding="utf-8")
+    if r"(t-3)_+^2" not in text or r"(x-3)_+^3" not in text:
+        fail("Cai 3.1 ex.2: clipped-square positive-part formula missing")
+    positive = lambda t: max(0.0, t)
+    def area(t: float) -> float:
+        return (
+            positive(t) ** 2 - positive(t - 1) ** 2
+            - positive(t - 2) ** 2 + positive(t - 3) ** 2
+        ) / 4
+    def cumulative(x: float) -> float:
+        return (
+            positive(x) ** 3 - positive(x - 1) ** 3
+            - positive(x - 2) ** 3 + positive(x - 3) ** 3
+        ) / 12
+    for x in (0.0, 0.25, 1.0, 1.5, 2.0, 2.5, 3.0, 4.5):
+        if x <= 1:
+            expected_s = x * x / 4
+            expected_i = x ** 3 / 12
+        elif x <= 2:
+            expected_s = (2 * x - 1) / 4
+            expected_i = x * x / 4 - x / 4 + 1 / 12
+        elif x <= 3:
+            expected_s = 1 - (3 - x) ** 2 / 4
+            expected_i = -x ** 3 / 12 + 3 * x * x / 4 - 5 * x / 4 + 3 / 4
+        else:
+            expected_s = 1.0
+            expected_i = x - 1.5
+        if abs(area(x) - expected_s) > 1e-10:
+            fail(f"Cai 3.1 ex2: area at x={x} incorrect")
+        if abs(cumulative(x) - expected_i) > 1e-10:
+            fail(f"Cai 3.1 ex2: integral at x={x} incorrect")
+    print("OK: positive-part square-area formula matches four independent pieces")
+
+
 def main() -> int:
     total_examples = 0
     source_ids = 0
@@ -328,6 +423,8 @@ def main() -> int:
     test_chen_two_sided_power_inequality()
     test_cai_ode_two_and_three_full_real_lines()
     test_chen_integral_and_inverse_domain()
+    test_existing_problem_supplement_integrity()
+    test_square_clipped_area_formula()
     print(f"Recorded source IDs (both books): {source_ids}")
     if FAILURES:
         print(f"FAILED with {len(FAILURES)} check(s)")
