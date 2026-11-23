@@ -1,0 +1,67 @@
+% 蔡燧林第2版：扫描 PDF 第24--25页，第一章极限例12--14
+\subsection{数列极限与递推}
+\origexample{12}{24}
+求
+\[
+ \lim_{n\to\infty}\sum_{k=1}^n
+ \frac{\sin(k\pi/n)}{n+k/n}.
+\]
+\origsolution
+因 $0\le\sin(k\pi/n)$，且对 $1\le k\le n$ 有
+$n\le n+k/n\le n+1$，所以
+\[
+ \frac{n}{n+1}\cdot\frac1n\sum_{k=1}^n\sin\frac{k\pi}{n}
+ \le \sum_{k=1}^n\frac{\sin(k\pi/n)}{n+k/n}
+ \le \frac1n\sum_{k=1}^n\sin\frac{k\pi}{n}.
+\]
+由黎曼和公式
+\[
+ \frac1n\sum_{k=1}^n\sin\frac{k\pi}{n}
+ \longrightarrow\int_0^1\sin(\pi t)\,\mathrm dt
+ =\frac2\pi.
+\]
+夹逼可得答案 $\boxed{2/\pi}$。
+
+\origexample{13}{25}
+设
+\[
+ u_n=\sum_{k=1}^n\left(
+ \frac1{3k-2}+\frac1{3k-1}-\frac2{3k}\right),
+\]
+求 $\lim_{n\to\infty}u_n$。
+\origsolution
+把 $-2/(3k)$ 写为 $1/(3k)-1/k$，得
+\begin{align*}
+u_n&=\sum_{k=1}^n\left(
+\frac1{3k-2}+\frac1{3k-1}+\frac1{3k}\right)
+-\sum_{k=1}^n\frac1k\\
+&=\sum_{k=1}^{3n}\frac1k-\sum_{k=1}^n\frac1k
+=\sum_{k=n+1}^{3n}\frac1k.
+\end{align*}
+这就是函数 $t\mapsto1/(1+t)$ 在 $[0,2]$ 上的黎曼和：
+\[
+ u_n=\frac1n\sum_{j=1}^{2n}\frac1{1+j/n}
+ \longrightarrow\int_0^2\frac{\mathrm dt}{1+t}
+ =\boxed{\ln3}.
+\]
+
+\origexample{14}{25--27}
+设 $u_1\ge-6$，$u_{n+1}=\sqrt{6+u_n}$（$n\ge1$）。
+讨论 $\lim_{n\to\infty}u_n$ 的存在性，并在存在时求之。
+\origsolution
+对 $n\ge2$，$u_n\ge0$。
+函数 $\phi(t)=\sqrt{6+t}$ 的非负不动点为 $3$，并有
+\[
+ u_{n+1}-3=\frac{u_n-3}{\sqrt{6+u_n}+3}.
+\]
+当 $n\ge2$ 时，
+\[
+ |u_{n+1}-3|
+ \le\frac13|u_n-3|,
+\]
+从而
+\[
+ |u_n-3|\le3^{-(n-2)}|u_2-3|\longrightarrow0.
+\]
+故对全部允许的初值，均有
+$\boxed{\lim_{n\to\infty}u_n=3}$。
