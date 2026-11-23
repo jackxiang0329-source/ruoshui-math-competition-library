@@ -15,3 +15,9 @@
 [查看新增LaTeX解析](chapters/58-topic1-worked-exercises-completion.tex) · [数学质检与题目定义域标记](../QC_2026-11-23-59-worked-solutions.md)。
 
 本轮新增的是16份既有题目的解析，**不是16个新的教材题号**；全书源题累计仍为301条，整页终审及XeLaTeX完整编译尚未通过。
+
+### 数学复核续轮：专题二例2.70
+
+已修复例2.70中把不等价条件强行等同的证明缺口，补足严格凹性、幂函数比较及导数单调性论证。
+详见[原生LaTeX例2.69–2.75](chapters/26-topic2-examples-2-69-to-2-75.tex)和[本批报告](../QC_2026-11-23-followup-ode-derivative-regressions.md)。
+本轮没有新增原书题号，累计仍为301条；GitHub Actions尚未获得可用runner。
