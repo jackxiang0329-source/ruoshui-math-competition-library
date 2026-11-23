@@ -15,8 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BOOKS = {
-    "chen-zhong-contest-2024": {"examples": 49, "exercises": 23, "pages": 367},
-    "cai-suilin-training-2ed": {"examples": 63, "exercises": 43, "pages": 389},
+    "chen-zhong-contest-2024": {"examples": 71, "exercises": 23, "pages": 367},
+    "cai-suilin-training-2ed": {"examples": 80, "exercises": 43, "pages": 389},
 }
 errors = []
 
