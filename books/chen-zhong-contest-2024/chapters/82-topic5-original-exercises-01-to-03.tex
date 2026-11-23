@@ -1,0 +1,114 @@
+% 陈仲2024专题五原练习1—3：已据原PDF物理页231直接复核。
+% 章末原练习以chenFiveExercise为题号标记，各多问不拆原题号。
+\section{专题五原练习：积分换序与缩小域极限}
+\newcommand{\chenFiveExercise}[1]{\par\medskip\noindent\textbf{专题五原练习 #1}\quad}
+\newcommand{\chenFiveSolution}{\par\smallskip\noindent\textbf{解析}\quad}
+
+\chenFiveExercise{1}
+交换下列四个二次积分的次序：
+\[
+ \begin{array}{ll}
+ (1)\ \displaystyle\int_1^2dx\int_x^2f(x,y)\,dy,&
+ (2)\ \displaystyle\int_{-2}^1dx
+   \int_{x^2+2x}^{x+2} f(x,y)\,dy,\\[3pt]
+ (3)\ \displaystyle\int_{-\sqrt2}^{\sqrt2}dx
+   \int_{x^2}^{4-x^2}f(x,y)\,dy,&
+ (4)\ \displaystyle\int_{-\pi/4}^{\pi/2}dx
+   \int_0^{2\cos x}f(x,y)\,dy.
+ \end{array}
+\]
+\chenFiveSolution
+（1）区域是 $1\le x\le y\le2$，故
+\[
+ \boxed{\int_1^2dy\int_1^yf(x,y)\,dx}.
+\]
+（2）原域同时满足
+$-2\le x\le1$、
+$(x+1)^2-1\le y\le x+2$。
+沿 $y=0$ 分割，其水平截线分别为
+\[
+ \boxed{\begin{aligned}
+ &\int_{-1}^0dy
+ \int_{-1-\sqrt{y+1}}^{-1+\sqrt{y+1}}f(x,y)\,dx\\
+ &+\int_0^3dy
+ \int_{y-2}^{-1+\sqrt{y+1}}f(x,y)\,dx .
+ \end{aligned}}
+\]
+下界从抛物线左支切换为直线 $x=y-2$，
+所以不可误写成一个未分段区间。
+（3）两个抛物线 $y=x^2$ 与
+$y=4-x^2$ 相交于 $(\pm\sqrt2,2)$。
+按 $y=2$ 分块，
+\[
+ \boxed{\begin{aligned}
+ &\int_0^2dy\int_{-\sqrt y}^{\sqrt y}f(x,y)\,dx\\
+ &+\int_2^4dy\int_{-\sqrt{4-y}}^{\sqrt{4-y}}
+ f(x,y)\,dx .
+ \end{aligned}}
+\]
+（4）原上界是 $y=2\cos x$；
+横向界须在 $y=\sqrt2$ 改变：
+\[
+ \boxed{\begin{aligned}
+ &\int_0^{\sqrt2}dy
+ \int_{-\pi/4}^{\arccos(y/2)}f(x,y)\,dx\\
+ &+\int_{\sqrt2}^{2}dy
+ \int_{-\arccos(y/2)}^{\arccos(y/2)}f(x,y)\,dx .
+ \end{aligned}}
+\]
+
+\chenFiveExercise{2}
+把极坐标二重积分
+\[
+ \int_{-\pi/4}^{\pi/2}d\theta
+ \int_0^{2\cos\theta}
+ f(\rho\cos\theta,\rho\sin\theta)\,\rho\,d\rho
+\]
+分别化为直角坐标下的两种积分次序。
+\chenFiveSolution
+极坐标中的圆弧边界
+$\rho=2\cos\theta$
+即 $(x-1)^2+y^2=1$，
+角度条件 $\theta\ge-\pi/4$ 相当于
+$x\ge0,\ y\ge-x$。故区域
+\[
+ D=\{x^2+y^2\le2x,\quad y\ge-x\}.
+\]
+当先积 $y$ 时，
+\[
+ \boxed{\begin{aligned}
+ &\int_0^1dx\int_{-x}^{\sqrt{2x-x^2}}f(x,y)\,dy\\
+ &+\int_1^2dx\int_{-\sqrt{2x-x^2}}^{\sqrt{2x-x^2}}
+ f(x,y)\,dy .
+ \end{aligned}}
+\]
+当先积 $x$ 时，
+\[
+ \boxed{\begin{aligned}
+ &\int_{-1}^0dy
+ \int_{-y}^{1+\sqrt{1-y^2}}f(x,y)\,dx\\
+ &+\int_0^1dy
+ \int_{1-\sqrt{1-y^2}}^{1+\sqrt{1-y^2}}f(x,y)\,dx .
+ \end{aligned}}
+\]
+这两种换元后的表达式与原极坐标面积分一致。
+
+\chenFiveExercise{3}
+求
+\[
+ \lim_{t\to0^+}\frac1{t^2}
+ \int_0^t dx\int_0^{t-x}e^{x^2+y^2}\,dy.
+\]
+\chenFiveSolution
+原积分区域为第一象限三角形
+$D_t=\{x,y\ge0,\ x+y\le t\}$，
+其面积为 $t^2/2$。
+由 $0\le x^2+y^2\le t^2$，
+\[
+ \frac{t^2}{2}
+ \le\iint_{D_t}e^{x^2+y^2}\,dA
+ \le\frac{t^2}{2}e^{t^2}.
+\]
+除以 $t^2$，用夹逼定理可得
+$\boxed{1/2}$。全程只使用在变化域上的
+统一估计，不需在固定域假设积分收敛。
