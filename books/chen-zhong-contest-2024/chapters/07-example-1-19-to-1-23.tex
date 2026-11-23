@@ -1,0 +1,106 @@
+% 陈仲：PDF 第26--27页；例1.19--1.23
+\subsection{利用重要极限与等价无穷小替换求极限}
+\origexample{1.19}{26}
+（精选题）设
+$x_n=\left(1-\frac1n\right)^{-n}$（$n\ge2$），
+证明 $\{x_n\}$ 单调减小，并求 $\lim_{n\to\infty}x_n$。
+\origsolution
+对 $n>2$，由算术--几何平均不等式，
+\[
+ \left(\frac{n-1}n\right)^n
+ \le \left[
+ \frac{1+(n-1)\frac{n-1}{n}}{n+1}\right]^{n+1}
+ =\left(\frac n{n+1}\right)^{n+1}.
+\]
+两侧取倒数得 $x_n\ge x_{n+1}$。
+令 $t=-1/n\to0$，
+\[
+ \lim_{n\to\infty}x_n
+ =\lim_{t\to0^-}(1+t)^{1/t}
+ =\boxed{\mathrm e}.
+\]
+
+\origexample{1.20}{26--27}
+（浙江省 2010 年竞赛题）求
+\[
+ L=\lim_{n\to\infty}
+ \left[\sqrt n(\sqrt{n+1}-\sqrt n)+\frac12\right]^{
+ \frac{\sqrt{n+1}+\sqrt n}{\sqrt{n+1}-\sqrt n}}.
+\]
+\origsolution
+将底数写为
+\[
+ \sqrt n(\sqrt{n+1}-\sqrt n)+\frac12
+ =1+\frac{\sqrt n-\sqrt{n+1}}{2(\sqrt n+\sqrt{n+1})}.
+\]
+记
+$t_n=(\sqrt n-\sqrt{n+1})/[2(\sqrt n+\sqrt{n+1})]$，
+则 $t_n\to0^-$，而原指数等于 $-1/(2t_n)$。
+故
+\[
+ L=\lim_{n\to\infty}(1+t_n)^{-1/(2t_n)}
+ =\boxed{\mathrm e^{-1/2}=\frac1{\sqrt{\mathrm e}}}.
+\]
+
+\origexample{1.21}{27}
+（东南大学 2021 年竞赛题）设 $n$ 为正整数，求
+\[
+ \lim_{x\to+\infty}
+ \left[\frac{x^n}{(x-1)(x-2)\cdots(x-n)}\right]^{2x}.
+\]
+\origsolution
+取对数并利用 $\ln(1+t)\sim t$：
+\begin{align*}
+ \ln L
+ &=\lim_{x\to+\infty}
+ 2x\sum_{k=1}^n\left[-\ln\left(1-\frac kx\right)\right]\\
+ &=2\sum_{k=1}^n k=n(n+1).
+\end{align*}
+所以 $\boxed{L=\mathrm e^{n(n+1)}}$。
+
+\origexample{1.22}{27}
+（全国 2020 年决赛题）求
+\[
+ \lim_{x\to\pi/2}
+ \frac{(1-\sqrt{\sin x})(1-\sqrt[3]{\sin x})
+ \cdots(1-\sqrt[n]{\sin x})}
+ {(1-\sin x)^{n-1}}.
+\]
+\origsolution
+令 $t=1-\sin x\to0^+$。
+对 $k=2,\dots,n$，
+\[
+ 1-\sqrt[k]{\sin x}
+ =1-(1-t)^{1/k}\sim\frac tk.
+\]
+故原极限为
+\[
+ \boxed{\frac12\cdot\frac13\cdots\frac1n=\frac1{n!}}.
+\]
+
+\origexample{1.23}{27}
+（北京市 1996 年竞赛题）已知
+\[
+ \lim_{x\to0}
+ \frac{\ln\left(1+\frac{f(x)}{\sin2x}\right)}{3^x-1}=5,
+\]
+求 $\displaystyle\lim_{x\to0}f(x)/x^2$。
+\origsolution
+由已知极限可知
+$\ln(1+f(x)/\sin2x)\to0$，因此
+$f(x)/\sin2x\to0$。
+利用
+\[
+ \ln(1+u)\sim u,\quad
+ \sin2x\sim2x,\quad 3^x-1\sim x\ln3,
+\]
+有
+\[
+ 5=\lim_{x\to0}
+ \frac{\ln(1+f(x)/\sin2x)}{3^x-1}
+ =\lim_{x\to0}\frac{f(x)}{x^2}\frac1{2\ln3}.
+\]
+所以
+\[
+ \boxed{\lim_{x\to0}\frac{f(x)}{x^2}=10\ln3}.
+\]
