@@ -1,0 +1,151 @@
+% 蔡燧林第2版第六章6.1原例11—13，源PDF物理页228—231
+% （印刷219—222页）。尤其例13按链式法则独立核验印刷偏导公式。
+\section{第六章6.1：复合高阶导、PDE化简与分别连续（原例11—13）}
+
+\origexample{11}{228}
+设 $u=x+y\sin u$ 在
+$1-y\cos u\ne0$ 的局部区域确定可微函数
+$u=u(x,y)$，证明：
+\[
+ (1)\quad u_y=\sin u\cdot u_x,\qquad
+ (2)\quad
+ \frac{\partial^n u}{\partial y^n}
+ =\frac{\partial^{n-1}}{\partial x^{n-1}}
+ \left(\sin^n u\cdot\frac{\partial u}{\partial x}\right)
+ \quad(n=1,2,\ldots),
+\]
+在所需阶数偏导存在的条件下成立。
+\origsolution
+对等式分别关于 $x,y$ 求偏导，
+\[
+ (1-y\cos u)u_x=1,\qquad
+ (1-y\cos u)u_y=\sin u,
+\]
+故 $u_y=\sin u\,u_x$，证（1）。
+对（2）归纳：$n=1$ 即刚证等式。
+若第 $n$ 阶公式成立，则
+\[
+ \begin{aligned}
+ u_{y^{n+1}}
+ &=\partial_x^{\,n-1}
+   \partial_y(\sin^n u\,u_x)\\
+ &=\partial_x^{\,n-1}
+ \left[n\sin^{n-1}u\cos u\,u_yu_x
+ +\sin^n u\,u_{xy}\right].
+ \end{aligned}
+\]
+利用 $u_y=\sin u\,u_x$ 以及
+$u_{xy}=\partial_x(\sin u\,u_x)
+=\cos u\,u_x^2+\sin u\,u_{xx}$，
+括号即
+$\partial_x(\sin^{n+1}u\,u_x)$，
+所以
+$u_{y^{n+1}}=
+ \partial_x^{\,n}(\sin^{n+1}u\,u_x)$。
+归纳完成。题设源书通常默认
+所需要的高阶偏导存在且可交换；由局部
+隐函数的光滑性在实解析隐式式子下确可满足。
+
+\origexample{12}{228--229}
+设 $A,B,C$ 为常数，
+$B^2-AC>0$，$A\ne0$。
+若 $u(x,y)$ 有连续二阶偏导，
+证明存在非奇异线性变换
+$\xi=\lambda_1x+y,\ \eta=\lambda_2x+y$
+把
+\[
+ Au_{xx}+2Bu_{xy}+Cu_{yy}=0
+\]
+化为 $u_{\xi\eta}=0$。
+\origsolution
+对复合函数应用链式法则，主部系数为
+\[
+ \begin{aligned}
+ u_{\xi\xi}:\ &A\lambda_1^2+2B\lambda_1+C,\\
+ u_{\eta\eta}:\ &A\lambda_2^2+2B\lambda_2+C,\\
+ u_{\xi\eta}:\ &2[A\lambda_1\lambda_2
+ +B(\lambda_1+\lambda_2)+C].
+ \end{aligned}
+\]
+取二次方程
+$A\lambda^2+2B\lambda+C=0$
+的两个不同实根
+\[
+ \boxed{\lambda_{1,2}
+ =\frac{-B\pm\sqrt{B^2-AC}}A}.
+\]
+则前两项为零。由韦达关系
+$\lambda_1+\lambda_2=-2B/A$、
+$\lambda_1\lambda_2=C/A$，
+混合项系数化为
+$2(AC-B^2)/A\ne0$。
+变换的 Jacobian 为
+$\lambda_1-\lambda_2\ne0$，
+所以方程等价于
+$\boxed{u_{\xi\eta}=0}$。
+这是双曲型二阶常系数方程的特征坐标化。
+
+\origexample{13}{229--231}
+设
+\[
+ f(x,y)=\begin{cases}
+ x\sin\!\left(4\arctan\frac yx\right),&x\ne0,\\
+ 0,&x=0.
+ \end{cases}
+\]
+（1）讨论 $f$ 在原点某邻域 $U$ 的连续性；
+（2）求 $f_x,f_y$ 并证明在 $U$ 中有界；
+（3）证明 $f_x$ 分别关于 $x,y$ 连续；
+（4）证明 $f$ 在原点不可微。
+\origsolution
+（1）$x\ne0$ 时为光滑函数；对任意
+$(0,y_0)$，
+$|f(x,y)-f(0,y_0)|\le|x|\to0$，
+所以 $f$ 在全平面连续。
+（2）当 $x\ne0$ 时，由链式法则
+\[
+ \boxed{\begin{aligned}
+ f_x(x,y)&=
+ \sin\!\left(4\arctan\frac yx\right)
+ -\frac{4xy}{x^2+y^2}
+   \cos\!\left(4\arctan\frac yx\right),\\
+ f_y(x,y)&=\frac{4x^2}{x^2+y^2}
+   \cos\!\left(4\arctan\frac yx\right).
+ \end{aligned}}
+\]
+当 $x=0$ 时，沿 $x$ 轴取差商，
+$f_x(0,y)=\lim_{h\to0}
+ \sin(4\arctan(y/h))=0$：
+若 $y\ne0$，两侧角趋
+$\pm2\pi$，正弦均趋0；
+$y=0$ 亦显然。同理因
+$f(0,y)\equiv0$，$f_y(0,y)=0$。
+所以
+$|f_x|\le1+4|xy|/(x^2+y^2)\le3$，
+$|f_y|\le4$。
+（3）对 $x_0\ne0$，两偏导表达式光滑；
+对 $x_0=0,y_0\ne0$，固定 $y=y_0$
+并让 $x\to0$，正弦项趋0，
+交叉分式项也趋0，
+故 $f_x(x,y_0)\to0=f_x(0,y_0)$。
+对 $y_0=0$，$f_x(x,0)=0$。
+又固定 $x=x_0\ne0$ 时，
+$f_x(x_0,y)$ 关于 $y$ 显然连续；
+固定 $x=0$ 时 $f_x(0,y)\equiv0$。
+所以 $f_x$ 分别关于 $x$ 与 $y$ 连续。
+（4）在原点已有 $f_x=f_y=0$；
+若可微，必须 $f(x,y)=o(\sqrt{x^2+y^2})$。
+但取 $x=t>0,\ y=t/2$，
+\[
+ \frac{f(t,t/2)}{\sqrt{t^2+(t/2)^2}}
+ =\frac{\sin(4\arctan(1/2))}{\sqrt5/2}\ne0.
+\]
+故 $\boxed{f\text{ 在原点不可微}}$。
+\origcomment
+原PDF物理页230的印刷步骤
+对 $f_y(x,y)$ 使用了
+$\partial_y\arctan(y/x)=1/x$ 的不完整写法；
+准确链式法则应是
+$\partial_y\arctan(y/x)=x/(x^2+y^2)$。
+本稿给出不遗漏系数的准确偏导，
+同时保留原书需要证明的四项结论。
