@@ -14,8 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BOOKS = {
-    "chen-zhong-contest-2024": 23,
-    "cai-suilin-training-2ed": 16,
+    "chen-zhong-contest-2024": 35,
+    "cai-suilin-training-2ed": 40,
 }
 
 errors: list[str] = []
