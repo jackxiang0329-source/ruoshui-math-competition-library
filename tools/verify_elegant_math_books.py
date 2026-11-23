@@ -15,8 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BOOKS = {
-    "chen-zhong-contest-2024": {"examples": 202, "exercises": 58, "pages": 367},
-    "cai-suilin-training-2ed": {"examples": 166, "exercises": 128, "pages": 389},
+    "chen-zhong-contest-2024": {"examples": 228, "exercises": 73, "pages": 367},
+    "cai-suilin-training-2ed": {"examples": 183, "exercises": 147, "pages": 389},
 }
 errors = []
 
@@ -82,6 +82,12 @@ for name, spec in BOOKS.items():
         selected_ids = progress.get("topic2_exercises_with_editable_tex", [])
         if len(selected_ids) != 35 or len(set(selected_ids)) != 35:
             errors.append(f"{name}: topic-two exercise ID list inconsistent")
+        topic3 = sum(len(re.findall(r"\\chenThreeExercise\{", content)) for content in contents)
+        if topic3 != 15:
+            errors.append(f"{name}: {topic3} chapter-three Chen worked exercises; expected 15")
+        topic3_ids = progress.get("topic3_exercises_with_editable_tex", [])
+        if len(topic3_ids) != 15 or len(set(topic3_ids)) != 15:
+            errors.append(f"{name}: chapter-three Chen exercise ID list inconsistent")
     if name == "cai-suilin-training-2ed":
         selected = sum(len(re.findall(r"\\chTwoExercise\{", content))
                        for content in contents)
@@ -96,6 +102,12 @@ for name, spec in BOOKS.items():
         third_ids = progress.get("chapter3_exercises_with_editable_tex", [])
         if len(third_ids) != 43 or len(set(third_ids)) != 43:
             errors.append(f"{name}: chapter-three exercise ID list inconsistent")
+        fourth = sum(len(re.findall(r"\\caiFourExercise\{", content)) for content in contents)
+        if fourth != 19:
+            errors.append(f"{name}: {fourth} chapter-four Cai worked exercises; expected 19")
+        fourth_ids = progress.get("chapter4_exercises_with_editable_tex", [])
+        if len(fourth_ids) != 19 or len(set(fourth_ids)) != 19:
+            errors.append(f"{name}: chapter-four exercise ID list inconsistent")
 if errors:
     print("FAIL:", *errors, sep="\n- ")
     sys.exit(1)
