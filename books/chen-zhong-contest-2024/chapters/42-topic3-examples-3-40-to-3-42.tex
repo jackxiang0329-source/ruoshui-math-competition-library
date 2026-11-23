@@ -1,0 +1,89 @@
+% 陈仲2024，原扫描PDF物理页122--125：例3.40--3.42。
+% 例3.39存在源书条件不足的数学疑点，未将其标作已严格录入。
+\subsection{变限积分与定积分计算（续）}
+
+\origexample{3.40}{122--123}
+（全国2010年决赛题）设整数 $n>1$，
+\[
+ F(x)=\int_0^x e^{-t}
+ \left(1+t+\frac{t^2}{2!}+\cdots+\frac{t^n}{n!}\right)\mathrm dt.
+\]
+证明方程 $F(x)=n/2$ 在 $(n/2,n)$ 中至少有一个根。
+\origsolution
+对 $t>0$，有限指数级数
+$\sum_{k=0}^n t^k/k!<e^t$，
+故 $0<F'(t)<1$，从而 $F(n/2)<n/2$。
+为证明另一端的严格不等式，
+设
+$p(t)=t^ne^{-t}/n!$（$t>0$），则
+$\int_0^\infty p(t)\,\mathrm dt=1$，
+且分部积分给出
+\[
+ F'(n)=e^{-n}\sum_{k=0}^n\frac{n^k}{k!}
+ =\int_n^\infty p(t)\,\mathrm dt.
+\]
+对 $0<u<n$，
+\[
+ \frac{p(n+u)}{p(n-u)}
+ =\exp\left(n\ln\frac{n+u}{n-u}-2u\right)>1,
+\]
+因为 $\ln((1+v)/(1-v))>2v$（$0<v<1$）。
+于是
+\[
+ \int_n^\infty p(t)\,\mathrm dt
+ >\int_0^n p(t)\,\mathrm dt,
+\quad\text{故 }F'(n)>\frac12.
+\]
+而 $F''(t)=-p(t)<0$，
+故 $0<t<n$ 时 $F'(t)>F'(n)>1/2$。
+因此
+$F(n)=\int_0^nF'(t)\,\mathrm dt>n/2$。
+由连续性，$F(n/2)<n/2<F(n)$，
+存在 $\xi\in(n/2,n)$ 满足
+$\boxed{F(\xi)=n/2}$。
+
+\origexample{3.41}{124}
+（清华大学1985年竞赛题）求函数
+\[
+ H(x)=\int_0^x
+ \left[1+(x-t)+\frac{(x-t)^2}{2!}+
+ \cdots+\frac{(x-t)^{n-1}}{(n-1)!}\right]e^{nt}\,\mathrm dt
+\]
+关于 $x$ 的 $n$ 阶导数（正整数 $n$）。
+\origsolution
+令
+$f_k(x)=\int_0^x(x-t)^ke^{nt}/k!\,\mathrm dt$
+（$k=0,1,\ldots,n-1$），则 $H=\sum_{k=0}^{n-1}f_k$。
+由莱布尼茨公式，
+$f_k'(x)=f_{k-1}(x)$（$k\ge1$），而
+$f_0'(x)=e^{nx}$。
+因此对 $0\le k\le n-1$，
+\[
+ f_k^{(n)}(x)
+ =f_0^{(n-k)}(x)
+ =n^{n-k-1}e^{nx}.
+\]
+逐项求和，得到
+\[
+ \boxed{H^{(n)}(x)
+ =e^{nx}\sum_{j=0}^{n-1}n^j
+ =(1+n+\cdots+n^{n-1})e^{nx}}.
+\]
+
+\subsection{3.2.6\quad 定积分的计算}
+\origexample{3.42}{124--125}
+（北京市2010年竞赛题）求
+\[
+ I=\int_0^4x(x-1)(x-2)(x-3)(x-4)\,\mathrm dx.
+\]
+\origsolution
+令 $t=x-2$，则积分区域变为 $[-2,2]$，
+而
+\[
+ x(x-1)(x-2)(x-3)(x-4)
+ =(t+2)(t+1)t(t-1)(t-2)
+ =t(t^2-1)(t^2-4).
+\]
+这是关于 $t$ 的奇函数，在对称区间的积分为零，
+故
+$\boxed{I=0}$。
