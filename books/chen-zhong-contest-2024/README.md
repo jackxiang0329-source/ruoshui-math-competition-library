@@ -43,3 +43,11 @@
 用户上传完整367页原PDF并通过SHA-256旧索引一致性核对；本轮新增原专题四4.1—4.31共31例及长期缺录**原例3.93（山羊吃草几何，精确面积11π³/18平方米）**1例。新创建5个原题章节tex并接入main.tex。专题三原例现在3.1—3.111全部有独立题号（111例）；全书**累计260例＋73练＝333个原书不同题号**，历史39条独立补证不重复计算。
 
 本轮完整原书来源、索引与数学核验：[扫描恢复与57题QC报告](../QC_2026-11-23-source-restored-original-examples-and-gap-repair.md)。此计数不等于全书整页图文终审或XeLaTeX成功编译。
+
+### 2026-11-23 专题四完成原题号贯通（新增26题）
+
+新增真实源书原例4.32—4.35的[4题解析](chapters/67-topic4-original-examples-4-32-to-4-35.tex)；
+新增专题四[练习1—9](chapters/68-topic4-original-exercises-01-to-09.tex)、[练习10全12小问](chapters/69-topic4-original-exercise-10-twelve-subparts.tex)、[练习11—16](chapters/70-topic4-original-exercises-11-to-16.tex)、[练习17—22](chapters/71-topic4-original-exercises-17-to-22.tex)，原书练习题号22个。全部直接GitHub原生LaTeX，main.tex已接入。
+
+现在专题四原例1—35及原书练习1—22均已有题面及独立解答，累计**264例＋95练＝359原书题号**；历史39条额外证明不算新题。
+[本轮源扫描与QC报告](../QC_2026-11-23-continue-topic4-chapter5-source-grounded.md)。整页理论、配图、XeLaTeX构建成功仍待严格核验。
