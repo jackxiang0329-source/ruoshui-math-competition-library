@@ -6,3 +6,5 @@
 - 当前仅是相应扫描页的部分内容，整页全部正文和插图没有完成终审；其余专题未转录。
 - 编译命令：latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex；CI尚无通过记录。
 - 详见PROGRESS.json与../PLAN_10_BATCHES.md；公开传播原书全文应确认版权授权。
+
+- 本次对照重复源码完成去重，并为章末练习 **4、5、6、11、13、18、21** 增补独立推导。七题仍计入原有23题，不重复计数。
