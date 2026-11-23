@@ -1,0 +1,430 @@
+% 蔡燧林《高等数学竞赛培训教程》（第2版）第一章习题21--43独立详解。
+% 原题题面与原书印刷简答见10-chapter1-exercises-and-printed-answers.tex。
+% 所有原题编号均已存在；本文件只补独立证明，不增加原书题目计数。
+% 原题37(2)、40(n=1)、42(嵌套极限)特别标记需源页最终复核。
+\section{第一章习题补充详解：第21--43题}
+
+\caiOneWorked{21}
+由 $\cos x=1-x^2/2+O(x^4)$，
+\[
+ \frac{2+\cos x}3=1-\frac{x^2}{6}+O(x^4),
+ \quad
+ \frac1x\ln\frac{2+\cos x}3=-\frac x6+O(x^3).
+\]
+因此
+$\left((2+\cos x)/3\right)^{1/x}
+ =1-x/6+O(x^2)$，故原极限
+$\boxed{-1/6}$。
+
+\caiOneWorked{22}
+函数 $|\sin t|$ 以 $\pi$ 为周期，其一个周期的
+积分为 $2$。对 $x=N\pi+r$，
+$0\le r<\pi$，有
+\[
+ \int_0^x|\sin t|\,dt=2N+R(r),\qquad 0\le R(r)\le2.
+\]
+由于 $N/x\to1/\pi$ 且 $R(r)/x\to0$，
+故所求极限 $\boxed{2/\pi}$。
+
+\caiOneWorked{23}
+指数展开需要保留到三阶：
+\[
+ \frac{\ln(1+x)}x
+ =1-\frac x2+\frac{x^2}3-\frac{x^3}4+O(x^4),
+\]
+所以
+\[
+ (1+x)^{1/x}
+ =e\left[1-\frac x2+\frac{11x^2}{24}
+           -\frac{7x^3}{16}+O(x^4)\right].
+\]
+三阶差商要收敛，首先必须逐级消去
+常数、一次项和二次项，即
+\[
+ \boxed{a=e,\quad b=-e/2,\quad c=11e/24};
+\]
+此时三阶系数不为零，得到
+$\boxed{d=-7e/16}$。
+
+\caiOneWorked{24}
+使用
+\[
+ \arctan x=x-\frac{x^3}3+\frac{x^5}5-\frac{x^7}7
+ +O(x^9),
+\]
+以及
+\[
+ \frac{x+ax^3}{1+bx^2}
+ =x+(a-b)x^3+(b^2-ab)x^5
+ +(ab^2-b^3)x^7+O(x^9).
+\]
+要消去三次和五次项，必须
+$a-b=-1/3$、$b(b-a)=1/5$，
+解得 $b=3/5,\ a=4/15$。
+此时七次项的差为
+\[
+ -\frac17-(ab^2-b^3)
+ =-\frac17+\frac3{25}=-\frac4{175}\ne0.
+\]
+故最优参数
+$\boxed{a=4/15,\ b=3/5}$，无穷小的准确阶数
+为 $\boxed{7}$。
+
+\caiOneWorked{25}
+设 $x$ 向所指定端点趋近、$g(x)\to+\infty$，
+且 $g'\ne0$。先假设 $f'(x)/g'(x)\to L\in\mathbb R$。
+任给 $\varepsilon>0$，取充分靠近端点的固定点 $X$，
+使 $|f'(t)/g'(t)-L|<\varepsilon$
+对 $X$ 与端点之间的全部 $t$ 成立。
+由柯西中值定理，对任何比 $X$ 更靠近端点的 $x$，
+\[
+ \frac{f(x)-f(X)}{g(x)-g(X)}
+ =\frac{f'(\xi)}{g'(\xi)}
+\]
+（$\xi$ 介于 $X$ 与 $x$ 之间），
+左侧与 $L$ 之差小于 $\varepsilon$。
+又因 $g(x)\to+\infty$，
+固定项 $f(X)/g(x)$、$g(X)/g(x)$ 均趋零，
+故 $\boxed{\lim f(x)/g(x)=L}$。
+若导数比趋于 $+\infty$ 或 $-\infty$，
+把上述绝对误差估计换为任意正数 $M$ 的单侧
+不等式，应用同一柯西中值定理，即得相应无穷极限。
+\origcomment
+证明需要在某单侧邻域内 $g'$ 不为零，
+才能对两函数应用柯西中值定理；
+“$\infty$”与“$+\infty$”的记号应按原题的
+单侧极限约定使用。
+
+\caiOneWorked{26}
+对任意 $x>0$，
+\[
+ T(x)=\frac12\left(x+\frac1x\right)\ge1.
+\]
+所以 $x_n\ge1$（$n\ge2$）。
+此时
+$1\le x_{n+1}\le x_n$，故从第二项开始单调
+递减、有下界，极限 $\ell$ 满足
+$\ell=(\ell+\ell^{-1})/2$，
+由 $\ell>0$ 得 $\boxed{\ell=1}$。
+再记
+\[
+ a_i=1-\frac{x_{i+1}}{x_i}
+ =\frac{x_i-x_{i+1}}{x_i}.
+\]
+对 $i\ge2$，$0\le a_i\le x_i-x_{i+1}$，
+于是
+\[
+ 0\le\sum_{i=2}^na_i\le x_2-x_{n+1}\le x_2-1.
+\]
+故尾和单调有界，首项 $a_1$ 又只是有限常数，
+所以 $\boxed{\lim_{n\to\infty}S_n\text{ 存在且有限}}$。
+
+\caiOneWorked{27}
+定义
+$T(x)=\sqrt{7-\sqrt{7+x}}$。
+初值 $x_1=\sqrt7,\ x_2=\sqrt{7-\sqrt7}$
+都属于 $[1,3]$。
+对 $x\in[1,3]$，
+\[
+ 1<T(x)<3,\qquad
+ |T'(x)|=\frac1{4\sqrt{7-\sqrt{7+x}}\sqrt{7+x}}
+ <\frac18.
+\]
+因此 $T$ 将 $[1,3]$ 映回自身且为压缩映射。
+又 $T(2)=2$，由压缩性，
+\[
+ |x_{n+2}-2|=|T(x_n)-T(2)|
+ \le\frac18|x_n-2|.
+\]
+奇数、偶数子列均趋于2，故
+$\boxed{\lim x_n=2}$。
+
+\caiOneWorked{28}
+设 $T(x)=(x+1)/(x+2)$（$x>0$）。
+它把 $(0,\infty)$ 映入 $(1/2,1)$，
+且 $0<T'(x)=(x+2)^{-2}<1/4$。
+唯一正不动点满足
+$x^2+x-1=0$，即
+$\ell=(\sqrt5-1)/2$。
+从第二项起，用均值定理得到误差收缩
+$|x_{n+1}-\ell|\le\frac14|x_n-\ell|$，
+因此
+$\boxed{\lim x_n=(\sqrt5-1)/2}$。
+
+\caiOneWorked{29}
+令 $u_n=\ln x_n$，原递推成为
+\[
+ u_{n+2}=\frac{u_n+u_{n+1}}2,\qquad
+ u_1=0,\quad u_2=\ln2.
+\]
+特征方程 $2r^2-r-1=0$ 的两根为
+$1,-1/2$，故
+$u_n=A+B(-1/2)^{n-1}$。
+由初值 $A+B=0$、
+$A-B/2=\ln2$，得
+$A=2\ln2/3$。
+所以
+$\boxed{\lim x_n=e^A=2^{2/3}}$。
+
+\caiOneWorked{30}
+设 $T(x)=\sqrt{c+x}$（$x\ge0$），
+它严格递增。
+其唯一正不动点为
+$L=(1+\sqrt{1+4c})/2$，满足 $L^2=c+L>c$，
+所以 $x_1=\sqrt c<L$。
+由 $T(x_1)>x_1$ 和 $T$ 单调性可知
+$x_n$ 单调递增；由 $x_1<L$ 与 $T(L)=L$
+归纳得 $x_n<L$。
+故极限存在并等于正不动点：
+\[
+ \boxed{\lim x_n=\frac{1+\sqrt{1+4c}}2}.
+\]
+
+\caiOneWorked{31}
+记 $r_k=a_{k+1}/a_k>0$，则
+$r_k\to a>0$，于是 $\ln r_k\to\ln a$。
+由望远镜乘积，
+\[
+ \ln a_n=\ln a_1+\sum_{k=1}^{n-1}\ln r_k.
+\]
+用 Ces\`aro 平均定理，得到
+$n^{-1}\ln a_n\to\ln a$。
+指数化便得
+$\boxed{\lim_{n\to\infty}\sqrt[n]{a_n}=a}$。
+
+\caiOneWorked{32}
+将逐层嵌套根式写作
+\[
+ R_{n,n}=\sqrt n,\qquad
+ R_{k,n}=\sqrt{k+R_{k+1,n}}\quad(1\le k<n),
+ \qquad x_n=R_{1,n}.
+\]
+先用反向归纳证明 $R_{k,n}<k+1$：
+对最内层显然有 $\sqrt n<n+1$；
+若 $R_{k+1,n}<k+2$，则
+\[
+ R_{k,n}<\sqrt{2k+2}\le k+1
+ \quad(k\ge1),
+\]
+其中最后一步因为 $(k+1)^2-(2k+2)=k^2-1\ge0$。
+故 $\boxed{x_n<2}$。
+再比较 $n$ 层与 $n+1$ 层：
+$R_{n,n+1}=\sqrt{n+\sqrt{n+1}}>R_{n,n}=\sqrt n$。
+由于各外层的函数 $t\mapsto\sqrt{k+t}$ 严格增，
+逐层向外传递此严格不等式，得 $x_{n+1}>x_n$。
+所以 $\{x_n\}$ 严格递增且有上界2，
+从而 $\boxed{\lim x_n\text{ 存在且 }\le2}$。
+
+\caiOneWorked{33}
+若 $x_1>0$，则 $0<\ln(1+t)<t$（$t>0$）
+保证 $x_n$ 正且严格递减，极限必须为0。
+由泰勒展开，
+\[
+ x_{n+1}=\ln(1+x_n)=x_n-\frac{x_n^2}2+O(x_n^3),
+\]
+因此
+\[
+ \frac1{x_{n+1}}-\frac1{x_n}
+ =\frac{x_n-x_{n+1}}{x_nx_{n+1}}\longrightarrow\frac12.
+\]
+由 Stolz--Ces\`aro 定理，
+$\frac1{nx_n}\to1/2$，即 $nx_n\to2$。
+又 $x_{n+1}/x_n\to1$，所以
+\[
+ \boxed{\lim_{n\to\infty}n\ln(1+x_n)
+ =\lim_{n\to\infty}n x_{n+1}=2}.
+\]
+
+\caiOneWorked{34}
+因为 $f\in C^2[0,1]$ 且 $f(0)=0$，
+一致有
+$f(t)=f'(0)t+O(t^2)$（$t\to0^+$）。
+因此
+\[
+ \sum_{i=1}^nf(i/n^2)
+ =\frac{f'(0)}{n^2}\sum_{i=1}^ni+
+ O\left(\frac1{n^4}\sum_{i=1}^ni^2\right).
+\]
+主项趋于 $f'(0)/2$，误差为 $O(1/n)$，
+所以极限 $\boxed{f'(0)/2}$。
+
+\caiOneWorked{35}
+若 $A<C<B$，由两个单侧极限，
+可选 $0<u<v<\infty$ 使 $f(u)<C<f(v)$。
+由 $f$ 在 $[u,v]$ 连续，介值定理给出
+$x_0\in(u,v)$，满足 $f(x_0)=C$。
+当 $B<C<A$ 时反向交换不等号，同样成立。
+因此任何严格介于 $A,B$ 的数均为 $f$ 的函数值。
+
+\caiOneWorked{36}
+令 $u(x)=e^xf(x)$、$v(x)=e^{-f(x)}$。
+因 $v$ 单调不减且指数函数严格单调，
+$f$ 必单调不增。
+单调函数在每个内点 $c\in(0,1)$ 存在有限
+单侧极限，且
+\[
+ f(c^-)\ge f(c)\ge f(c^+).
+\]
+另一方面 $u$ 单调不减且 $e^x$ 连续正值，故
+\[
+ e^cf(c^-)=u(c^-)\le u(c)=e^cf(c)
+ \le u(c^+)=e^cf(c^+).
+\]
+于是
+$f(c^-)\le f(c)\le f(c^+)$。
+两组相反方向的不等式迫使三者相等，
+从而 $f$ 在任意内点连续，即证。
+
+\caiOneWorked{37}
+\textbf{第一问按无穷模理解。}
+若 $|f(f(x))|\to+\infty$，则必须
+$|f(x)|\to+\infty$：
+否则存在 $x_n\to+\infty$ 使 $f(x_n)$ 有界，
+由于 $f$ 在实轴连续，它在包含这些 $f(x_n)$
+的紧区间上有界，因而 $f(f(x_n))$ 有界，矛盾。
+由于 $f$ 自身连续，$|f(x)|$ 最终趋于无穷时，
+$f(x)$ 只能最终保持一种符号，故它实际上趋于
+$+\infty$ 或 $-\infty$ 中的一个，不能只凭绝对值
+确定正方向。
+
+\textbf{第二问按仓库当前题面并不成立。}
+取 $f(x)=-x$，它在 $\mathbb R$ 连续，
+且 $f(f(x))=x\to+\infty$，
+但 $f(x)=-x\to-\infty$，并不趋于 $+\infty$。
+\origcomment
+现存题面第（2）问少了能排除负无穷分支的附加条件，
+或极限符号/自变量范围存在转录疑点。
+以上给出直接严格反例；在重新核对原扫描之前，
+不能把未经证实的第（2）问当作已证明的真命题。
+
+\caiOneWorked{38}
+令 $x=y=0$，可得 $f(0)=f(0)^2$，
+故 $f(0)=0$ 或1。
+若 $f(0)=0$，则
+$f(x)=f(x+0)=f(x)f(0)=0$，只得零函数。
+对于非常数解，必须 $f(0)=1$。
+对任意 $x$，$f(x)f(-x)=1$，故 $f(x)\ne0$；
+又 $f(x)=f(x/2)^2>0$。
+由于 $f$ 在0连续，
+\[
+ f(x+h)=f(x)f(h)\to f(x)f(0)=f(x),
+\]
+故处处连续。
+取 $g(x)=\ln f(x)$，则
+$g(x+y)=g(x)+g(y)$ 且 $g$ 连续，
+由连续 Cauchy 函数方程，
+$g(x)=cx$，所以
+\[
+ \boxed{f(x)=e^{cx}=a^x,\quad a=e^c>0}.
+\]
+非常数要求 $c\ne0$，即 $a\ne1$。
+
+\caiOneWorked{39}
+原函数方程可反复代入：
+\[
+ f(x)=x^2+\frac12f(x/2)
+ =x^2\sum_{j=0}^{N-1}8^{-j}
+  +2^{-N}f(x/2^N).
+\]
+对于固定 $x$，$x/2^N\to0$；
+由 $f$ 在零点邻域有界，末项趋于0。
+几何级数求和得到唯一可能的解
+\[
+ \boxed{f(x)=\frac87x^2}.
+\]
+代回方程可核验：
+$\frac87x^2-\frac12\frac87(x/2)^2=x^2$。
+
+\caiOneWorked{40}
+\textbf{先检查定义域。}令 $h=1/n$，
+$G(x)=f(x+h)-f(x)$，
+则 $G$ 在 $[0,1-h]$ 连续。
+当 $n\ge2$，
+\[
+ \sum_{j=0}^{n-1}G(j/n)
+ =\sum_{j=0}^{n-1}[f((j+1)/n)-f(j/n)]
+ =f(1)-f(0)=0.
+\]
+若所有 $G(j/n)=0$，可取
+$x_n=1/n\in(0,1)$，并且 $x_n+h\le1$。
+否则这 $n$ 个值中既有正值又有负值，
+由连续性可在其中两个格点之间找到
+$x_n\in(0,1-h)$ 使 $G(x_n)=0$。
+\origcomment
+按当前仓库题面要求 $x_n\in(0,1)$，
+同时 $f$ 只定义在 $[0,1]$。
+当 $n=1$ 时任意 $x_n>0$ 都使
+$x_n+1>1$，表达式无定义；
+严格陈述应改为 \textbf{$n\ge2$}，
+或者允许第 $n=1$ 项取端点 $x_1=0$。
+需对原扫描核对这一题设边界。
+
+\caiOneWorked{41}
+设 $h=f-g$。若存在点 $x_0$ 满足 $h(x_0)=0$，
+结论成立。否则由于连续性，
+$h$ 在整个 $[a,b]$ 同号，并有
+$|h(x)|\ge\delta>0$，其中 $\delta$
+来自紧区间上的最小绝对值。
+如果 $h>0$，由
+$g(x_n)=f(x_{n+1})$ 得
+\[
+ f(x_{n+1})=g(x_n)=f(x_n)-h(x_n)
+ \le f(x_n)-\delta.
+\]
+迭代后 $f(x_n)$ 趋于 $-\infty$，与 $f$
+在紧区间上有界矛盾。
+若 $h<0$，则同样递推使 $f(x_n)\to+\infty$，
+仍矛盾。故必有 $f(x_0)=g(x_0)$。
+
+\caiOneWorked{42}
+先固定 $n$，令 $c_n=\cos(n!x)$。
+当 $|c_n|<1$ 时，$\lim_{m\to\infty}c_n^m=0$；
+当 $c_n=1$ 时，内层极限为1；
+当 $c_n=-1$ 时，内层极限因奇偶振荡而不存在。
+
+若 $x/(2\pi)=p/q$ 为有理数（约分），
+对所有 $n\ge q$，$n!x$ 为 $2\pi$ 的整数倍，
+故 $c_n=1$，从而内层极限最终恒为1。
+若 $x/(2\pi)$ 为无理数，则对所有 $n$，
+$c_n\ne\pm1$，内层极限恒为0。
+因此在“外层极限只需内层极限从某个 $n$
+起均存在”的通常极限约定下，
+\[
+ \boxed{f(x)=
+ \begin{cases}
+ 1,&x/(2\pi)\in\mathbb Q,\\
+ 0,&x/(2\pi)\notin\mathbb Q.
+ \end{cases}}
+\]
+有理、无理数均稠密，
+$\varphi(x)=xf(x)$ 在0处满足
+$|\varphi(x)|\le|x|\to0$，故在0连续；
+对任何 $x_0\ne0$，沿有理与无理比例的两列点，
+函数值趋向 $x_0$ 与0，因而不连续。
+\origcomment
+若将原始内层表达式要求对\emph{每一个}
+正整数 $n$ 都有极限，则遇到
+$n!x=(2k+1)\pi$ 的 $x$ 时内层不存在，
+须先声明定义域排除这些点；
+但对外层极限而言，有限多个早期 $n$
+的异常值可以忽略。
+原书的“狄利克雷型函数”结论需要连同这一
+量词/定义域区别陈述，不能省略内层 $-1$ 的情形。
+
+\caiOneWorked{43}
+把圆周角度看成周期为 $2\pi$ 的实变量。
+令 $H(\theta)=f(\theta)-f(\theta+\pi)$，
+由 $f$ 的连续性及周期性，$H$ 连续且
+\[
+ H(\theta+\pi)
+ =f(\theta+\pi)-f(\theta+2\pi)
+ =-H(\theta).
+\]
+若 $H(\theta)=0$ 已证。
+否则 $H(\theta)$ 与 $H(\theta+\pi)$ 异号，
+由介值定理，在二者之间存在 $\theta_0$
+满足 $H(\theta_0)=0$，即
+\[
+ \boxed{f(\theta_0)=f(\theta_0+\pi)}.
+\]
+该角度对应的直径两端函数值相等。
