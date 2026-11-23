@@ -1,9 +1,11 @@
-# 蔡燧林《高等数学竞赛培训教程：高等数学例题精选（第2版）》
-原书 PDF 共 389 页，为图片扫描。sha256: 9479c61f0814fa683e39e541b6399b7fb07a880bc9e53586806b74492a55eecc。
+# 蔡燧林《高等数学竞赛培训教程：高等数学例题精选（第2版）》— ElegantBook
 
-本项目沿用大学生数学竞赛仓库原有 elegantbook.cls，仅已转录 PDF 第 10、11 页的例 1 和例 2。两页也不是全页转录；其余内容尚待处理。要求逐页逐题核对数学公式和证明。
+原书上传扫描 PDF：389 物理页，纯图片扫描。沿用本仓库全国大学生数学竞赛项目 ElegantBook 类与 XeLaTeX。
 
-原书八章：函数、极限、连续；一元函数微分学；一元函数积分学；常微分方程；向量代数与空间解析几何；多元函数微分学；多元函数积分学；无穷级数。
+2026-11-23 进度：第一章函数例 **1–6**、极限例 **1–10** 共 16 道，分布在 PDF 第 10–21 页。全部主要数学公式以可编辑 LaTeX 录入，保留原始页号。
 
-编译命令：latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex。
-原扫描 PDF 未上传到 GitHub，仓库当前只含可编辑 LaTeX 样稿。公开传播全文应确认授权。
+**未完成这些页面的整页文字或全书转录。** 见 PROGRESS.json 和 [10批计划](../PLAN_10_BATCHES.md)。
+
+编译：latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
+
+GitHub Actions 已配置，但目前运行在构建步骤开始前失败，尚不能声称 XeLaTeX 已成功生成 PDF。发行或公开传播全文前应核实版权许可。

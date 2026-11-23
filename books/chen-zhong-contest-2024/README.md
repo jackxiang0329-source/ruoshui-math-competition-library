@@ -1,9 +1,11 @@
-# 陈仲《高等数学竞赛题解析教程（2024）》
-原书 PDF 共 367 页，为图片扫描。sha256: 760f0054f4b32e5b3ce3f2b92ea8a07d6454e9fba3afbd28c8b841c4c2014dfb。
+# 陈仲《高等数学竞赛题解析教程（2024）》— ElegantBook
 
-本项目沿用大学生数学竞赛仓库原有 elegantbook.cls，仅已转录 PDF 第 15 页的例 1.1 和例 1.2。即使该页也非全文录入；其余全部内容尚待处理。题号和公式均按原书核对，不以 OCR 未校稿冒充完成。
+原书上传扫描 PDF：367 物理页，纯图片扫描。沿用本仓库全国大学生数学竞赛项目 ElegantBook 类与 XeLaTeX。
 
-原书九专题：极限与连续、一元函数微分学、一元函数积分学、多元函数微分学、二重积分与三重积分、曲线积分与曲面积分、空间解析几何、级数、微分方程。
+2026-11-23 进度：可编辑源码包含例 **1.1–1.23** 共 23 道，分布在 PDF 第 15–27 页。新录入了题面、公式、推导，例 1.3 用原生 TikZ 重绘图形。
 
-编译命令：latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex。
-原扫描 PDF 未上传到 GitHub，仓库当前只含可编辑 LaTeX 样稿。公开传播全文应确认授权。
+**未完成这些页面的整页文字或全书转录。** 见 PROGRESS.json 和 [10批计划](../PLAN_10_BATCHES.md)。
+
+编译：latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
+
+GitHub Actions 已配置，但目前运行在构建步骤开始前失败，尚不能声称 XeLaTeX 已成功生成 PDF。发行或公开传播全文前应核实版权许可。
