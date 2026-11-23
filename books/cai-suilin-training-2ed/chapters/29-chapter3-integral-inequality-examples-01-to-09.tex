@@ -1,0 +1,171 @@
+% 蔡燧林第2版，第三章3.2原例1--9；扫描PDF物理页101--108。
+\section{积分的证明题}
+\subsection{积分不等式与微积分基本定理}
+
+\origexample{1}{101--102}
+设 $f$ 在 $[0,1]$ 连续并严格递减，证明对
+$0<\lambda<1$ 有
+\[
+ \int_0^\lambda f(x)\,\mathrm dx
+ >\lambda\int_0^1 f(x)\,\mathrm dx.
+\]
+\origsolution
+令 $x=\lambda t$，得到
+$\int_0^\lambda f(x)\,\mathrm dx
+ =\lambda\int_0^1 f(\lambda t)\,\mathrm dt$。
+对每个 $0<t\le1$，由于 $0<\lambda t<t$
+且 $f$ 严格递减，有 $f(\lambda t)>f(t)$。
+积分即得严格不等式。
+
+\origexample{2}{102}
+设 $f,g$ 在 $[a,b]$ 连续，证明柯西—施瓦茨积分不等式
+\[
+ \left(\int_a^bf(x)g(x)\,\mathrm dx\right)^2
+ \le\left(\int_a^bf^2(x)\,\mathrm dx\right)
+ \left(\int_a^bg^2(x)\,\mathrm dx\right).
+\]
+\origsolution
+对任意实数 $u$，
+\[
+ 0\le\int_a^b(uf(x)-g(x))^2\,\mathrm dx
+ =Au^2-2Bu+C,
+\]
+其中 $A=\int f^2$、$B=\int fg$、$C=\int g^2$。
+若 $A>0$，非负二次式的判别式不大于零，
+得到 $B^2\le AC$；
+若 $A=0$，由连续性 $f\equiv0$，也成立。
+等号当且仅当 $f,g$ 在区间上线性相关。
+
+\origexample{3}{102--103}
+设 $f\in C[0,1]$，证明
+\[
+ \left(\int_0^1f(x)\,\mathrm dx\right)^2
+ \le\int_0^1f^2(x)\,\mathrm dx.
+\]
+\origsolution
+在例2取 $g\equiv1$，
+由于 $\int_0^1g^2=1$，
+即得所需不等式。等号当且仅当 $f$ 为常数函数。
+
+\origexample{4}{103}
+设 $f\in C^1[a,b]$，且 $f(a)=0$。证明
+\[
+ \int_a^bf^2(x)\,\mathrm dx
+ \le\frac{(b-a)^2}{2}\int_a^b[f'(x)]^2\,\mathrm dx.
+\]
+\origsolution
+由微积分基本定理，
+$f(x)=\int_a^xf'(t)\,\mathrm dt$。
+柯西—施瓦茨不等式给出
+\[
+ f^2(x)\le(x-a)\int_a^x[f'(t)]^2\,\mathrm dt
+ \le(x-a)\int_a^b[f'(t)]^2\,\mathrm dt.
+\]
+两侧对 $x\in[a,b]$ 积分，利用
+$\int_a^b(x-a)\,\mathrm dx=(b-a)^2/2$，结论成立。
+
+\origexample{5}{103--104}
+设 $f$ 在 $[a,b]$ 可导，且 $|f'(x)|\le M$，
+证明
+\[
+ \left|\int_a^bf(x)\,\mathrm dx-(b-a)f(a)\right|
+ \le\frac M2(b-a)^2.
+\]
+\origsolution
+由中值定理，$|f(x)-f(a)|\le M(x-a)$。
+因而
+\[
+ \left|\int_a^b[f(x)-f(a)]\,\mathrm dx\right|
+ \le\int_a^b|f(x)-f(a)|\,\mathrm dx
+ \le M\int_a^b(x-a)\,\mathrm dx
+ =\frac M2(b-a)^2.
+\]
+
+\origexample{6}{104}
+设 $f\in C[a,b]$，$0<m\le f(x)\le M$。
+证明
+\[
+ (b-a)^2\le
+ \left(\int_a^bf(x)\,\mathrm dx\right)
+ \left(\int_a^b\frac{\mathrm dx}{f(x)}\right)
+ \le\frac{(m+M)^2}{4mM}(b-a)^2.
+\]
+\origsolution
+左边由柯西—施瓦茨不等式
+$\int_a^b\sqrt f\,(1/\sqrt f)\,\mathrm dx=b-a$
+立得。
+为证右边，利用
+$(f-m)(f-M)\le0$，可得
+$f+mM/f\le m+M$。
+积分给出
+\[
+ A+mMB\le(m+M)(b-a),
+\quad A=\int_a^bf,\quad B=\int_a^b1/f.
+\]
+又 $A+mMB\ge2\sqrt{mMAB}$，
+故
+$AB\le(m+M)^2(b-a)^2/(4mM)$。
+
+\origexample{7}{105--106}
+设连续函数 $f$ 在 $[a,b]$ 上严格凸，证明
+\[
+ f\left(\frac{a+b}{2}\right)
+ <\frac1{b-a}\int_a^bf(x)\,\mathrm dx
+ <\frac{f(a)+f(b)}2.
+\]
+\origsolution
+对 $a<x<b$，严格凸性给出
+\[
+ f(x)<\frac{b-x}{b-a}f(a)+\frac{x-a}{b-a}f(b).
+\]
+积分即得右侧严格不等式。
+而对 $x\ne(a+b)/2$，严格凸性又给出
+$f(x)+f(a+b-x)>2f((a+b)/2)$。
+两侧对半个区间积分并利用换元对称，得到左侧严格不等式。
+这就是 Hermite—Hadamard 不等式。
+
+\origexample{8}{106--107}
+设 $f''(x)>0$，$u$ 在 $[0,a]$（或 $[a,0]$）
+连续，其中 $a\ne0$。证明
+\[
+ \frac1a\int_0^af(u(t))\,\mathrm dt
+ \ge f\left(\frac1a\int_0^a u(t)\,\mathrm dt\right).
+\]
+\origsolution
+记 $\bar u=a^{-1}\int_0^au(t)\,\mathrm dt$，
+由凸函数切线不等式
+$f(y)\ge f(\bar u)+f'(\bar u)(y-\bar u)$，
+取 $y=u(t)$，对从 $0$ 到 $a$ 的均匀归一化积分
+（$a<0$ 时除以负数使平均测度仍为正），得
+\[
+ \frac1a\int_0^af(u(t))\,\mathrm dt
+ \ge f(\bar u)+f'(\bar u)
+ \left(\frac1a\int_0^a u(t)\,\mathrm dt-\bar u\right)
+ =f(\bar u).
+\]
+若 $u$ 非常数，由严格凸性有严格不等号。
+
+\origexample{9}{107--108}
+设 $f\in C^1[0,+\infty)$，$f(0)=0$，
+$f'(x)>0$，且其值域为 $[0,+\infty)$，
+反函数为 $\varphi$。证明对 $a,b>0$，
+\[
+ \int_0^af(x)\,\mathrm dx+
+ \int_0^b\varphi(y)\,\mathrm dy-ab\ge0,
+\]
+且等号当且仅当 $a=\varphi(b)$。
+\origsolution
+对第二项积分令 $y=f(t)$，分部积分得到
+\[
+ \int_0^b\varphi(y)\,\mathrm dy
+ =b\varphi(b)-\int_0^{\varphi(b)}f(t)\,\mathrm dt.
+\]
+因此左侧化为
+\[
+ \int_{\varphi(b)}^a[f(t)-b]\,\mathrm dt.
+\]
+由于 $f$ 严格递增、$f(\varphi(b))=b$，
+当 $a>\varphi(b)$ 时被积函数非负；
+当 $a<\varphi(b)$ 时积分方向倒转且被积函数非正，
+故两种情况下都非负，等号仅在
+$a=\varphi(b)$ 时成立。
