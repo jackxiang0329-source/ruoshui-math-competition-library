@@ -1,0 +1,182 @@
+% 蔡燧林（第2版）第三章原习题16、20、21、25--28、30、32。
+% 依据用户提供的扫描PDF物理页134，逐题补全独立解析。
+\section{第三章习题：换元、对称与积分不等式}
+
+\caiThreeExercise{16}{134}
+设 $n$ 为正整数，计算
+\[
+ \int_0^\pi\frac{\sin(2n-1)x}{\sin x}\,\mathrm dx.
+\]
+\origsolution
+利用等比级数或狄利克雷核恒等式
+\[
+ \frac{\sin(2n-1)x}{\sin x}
+ =1+2\sum_{k=1}^{n-1}\cos(2kx)
+\]
+（在 $\sin x=0$ 处按连续延拓理解）。
+对 $[0,\pi]$ 积分，
+余弦项积分均为零，因此
+$\boxed{\int_0^\pi\sin((2n-1)x)/\sin x\,\mathrm dx=\pi}$。
+
+\caiThreeExercise{20}{134}
+求（取 $x>0$ 的实值分支）
+\[
+ \int\sqrt{\frac{\mathrm e^x-1}{\mathrm e^x+1}}\,\mathrm dx.
+\]
+\origsolution
+令
+$t=\sqrt{(\mathrm e^x-1)/(\mathrm e^x+1)}\in(0,1)$，
+则 $\mathrm e^x=(1+t^2)/(1-t^2)$，
+\[
+ \mathrm dx=\left(\frac{2t}{1+t^2}+\frac{2t}{1-t^2}\right)\mathrm dt.
+\]
+于是积分转化为
+\[
+ \int\left[\frac{2t^2}{1+t^2}+\frac{2t^2}{1-t^2}\right]\mathrm dt
+ =\ln\frac{1+t}{1-t}-2\arctan t+C.
+\]
+因此一个原函数为
+\[
+ \boxed{\ln(\mathrm e^x+\sqrt{\mathrm e^{2x}-1})
+ -2\arctan\sqrt{\frac{\mathrm e^x-1}{\mathrm e^x+1}}+C}.
+\]
+
+\caiThreeExercise{21}{134}
+求
+$\displaystyle\int_0^\infty
+ \frac{\arctan x}{(1+x^2)^{5/2}}\,\mathrm dx$。
+\origsolution
+令 $t=\arctan x$，则 $x=\tan t$，
+$\mathrm dx=\sec^2t\,\mathrm dt$，故
+\[
+ I=\int_0^{\pi/2}t\cos^3t\,\mathrm dt.
+\]
+由分部积分以及
+$\int\cos^3t\,\mathrm dt=\sin t-\frac13\sin^3t$，
+\[
+ I=\left[t(\sin t-\tfrac13\sin^3t)\right]_0^{\pi/2}
+ -\int_0^{\pi/2}\left(\sin t-\tfrac13\sin^3t\right)\mathrm dt.
+\]
+因 $\int_0^{\pi/2}\sin^3t\,\mathrm dt=2/3$，
+得
+$\boxed{I=\pi/3-7/9}$。
+
+\caiThreeExercise{25}{134}
+设 $m,n$ 为正整数，计算
+$\displaystyle\int_0^1x^m(1-x)^n\,\mathrm dx$。
+\origsolution
+记
+$B(m+1,n+1)=\int_0^1x^m(1-x)^n\,\mathrm dx$。
+对 $x^m$ 与 $(1-x)^n$ 分部积分，
+\[
+ B(m+1,n+1)=\frac{n}{m+1}B(m+2,n).
+\]
+递推 $n$ 次，最终利用
+$\int_0^1x^{m+n}\mathrm dx=1/(m+n+1)$，
+得到
+$\boxed{\frac{m!\,n!}{(m+n+1)!}}$。
+
+\caiThreeExercise{26}{134}
+设常数 $0<r<1$，求
+\[
+ \int_{-\pi}^{\pi}
+ \frac{1-r^2}{1-2r\cos x+r^2}\,\mathrm dx.
+\]
+\origsolution
+因为 $0<r<1$，泊松核的傅里叶级数在
+$x\in[-\pi,\pi]$ 一致绝对收敛：
+\[
+ \frac{1-r^2}{1-2r\cos x+r^2}
+ =1+2\sum_{k=1}^{\infty}r^k\cos(kx).
+\]
+逐项积分，由
+$\int_{-\pi}^{\pi}\cos(kx)\mathrm dx=0$（$k\ge1$），
+得到
+$\boxed{2\pi}$。
+
+\caiThreeExercise{27}{134}
+设 $g(x)=\int_0^x\mathrm e^{-u^2}\,\mathrm du$，
+求
+\[
+ \int_0^\infty
+ \left(\frac{\sqrt\pi}{2}-g(x)\right)\mathrm dx.
+\]
+\origsolution
+利用高斯积分
+$\int_0^\infty e^{-u^2}\mathrm du=\sqrt\pi/2$，
+有
+\[
+ \frac{\sqrt\pi}{2}-g(x)=\int_x^\infty e^{-u^2}\,\mathrm du.
+\]
+被积函数非负，应用 Tonelli 定理换序，
+\[
+ I=\int_0^\infty\int_x^\infty e^{-u^2}\,\mathrm du\,\mathrm dx
+ =\int_0^\infty\left(\int_0^u\mathrm dx\right)e^{-u^2}\mathrm du
+ =\int_0^\infty ue^{-u^2}\,\mathrm du=\boxed{\tfrac12}.
+\]
+
+\caiThreeExercise{28}{134}
+设隐函数 $y=y(x)$ 由 $y(x-y)^2=x$ 确定，
+求不定积分
+$\displaystyle\int\frac{\mathrm dx}{x-3y}$。
+\origsolution
+令 $t=x-y$，则隐方程化为
+$yt^2=y+t$，所以
+\[
+ y=\frac{t}{t^2-1},\qquad
+ x=\frac{t^3}{t^2-1},
+\]
+其中考虑使 $t^2\ne1$、分母非零的局部分支。
+直接求导：
+\[
+ \frac{\mathrm dx}{\mathrm dt}
+ =\frac{t^2(t^2-3)}{(t^2-1)^2},\qquad
+ x-3y=\frac{t(t^2-3)}{t^2-1}.
+\]
+因此
+\[
+ \int\frac{\mathrm dx}{x-3y}
+ =\int\frac{t}{t^2-1}\,\mathrm dt
+ =\boxed{\tfrac12\ln|(x-y)^2-1|+C},
+\]
+在各连通的可解支上成立。
+
+\caiThreeExercise{30}{134}
+设常数 $\alpha>0$。证明
+\[
+ \int_0^{\pi/2}\frac{\sin x}{1+x^\alpha}\,\mathrm dx
+ <
+ \int_0^{\pi/2}\frac{\cos x}{1+x^\alpha}\,\mathrm dx.
+\]
+\origsolution
+令 $w(x)=1/(1+x^\alpha)$，
+在 $(0,\pi/2)$ 严格递减。
+设两积分之差为 $D$，并对后半区间作
+$x\mapsto\pi/2-x$ 替换，则
+\[
+ D=\int_0^{\pi/4}
+ [\sin x-\cos x]\,[w(x)-w(\pi/2-x)]\,\mathrm dx.
+\]
+在 $0<x<\pi/4$，
+$\sin x-\cos x<0$ 且
+$w(x)-w(\pi/2-x)>0$，
+故 $D<0$，证毕。
+
+\caiThreeExercise{32}{134}
+对任意实数 $a$，证明
+\[
+ \int_a^{a+2\pi}\mathrm e^{\sin x}\sin x\,\mathrm dx>0.
+\]
+\origsolution
+被积函数具有周期 $2\pi$，故此积分与 $a$ 无关。
+在 $[0,2\pi]$ 上把积分拆为 $[0,\pi]$ 与
+$[\pi,2\pi]$，对后半令 $x=t+\pi$，得
+\[
+ \begin{aligned}
+ I&=\int_0^\pi e^{\sin x}\sin x\,\mathrm dx
+   +\int_0^\pi e^{-\sin t}(-\sin t)\,\mathrm dt\\
+ &=\int_0^\pi\sin t
+ [e^{\sin t}-e^{-\sin t}]\,\mathrm dt>0,
+ \end{aligned}
+\]
+因为 $0<t<\pi$ 时两因子均严格为正。
