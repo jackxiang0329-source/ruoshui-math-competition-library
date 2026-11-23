@@ -823,11 +823,12 @@ def test_new_scan_51_math_regressions() -> None:
         fail("Chen5.8 polar wedge symmetry error")
     if abs(pi/64+1/24 - 2*(pi/128+1/48))>1e-12:
         fail("Chen5.9 absolute-value region split mismatch")
-    if abs(256*pi/3 - (pi/2)*(
-        (9 - (0-1)**2)**2 - (4 - (0-2)**2)**2
-    )) < 1e-12:
-        # A single cross-section integral is NOT the full z integral.
-        fail("Chen5.24 cross-section mistaken for total volume")
+    # Chen5.24: exact z-integral, polynomial odd terms cancel.
+    # With u=z-2, the cross-section polynomial is 48-32u-4u²+4u³.
+    # Integral on [-2,2] is 512/3; multiply pi/2 -> 256pi/3.
+    z_polynomial_integral = 48*4 - 4*(16/3)
+    if abs(pi/2*z_polynomial_integral-256*pi/3)>1e-12:
+        fail("Chen5.24: exact spherical-shell cross-section polynomial wrong")
     if abs((pi*pi/16-pi*pi/32) - pi*pi/32)>1e-12:
         fail("Chen5.25 cube integral symmetry subtraction")
     if abs((math.sqrt(2)*pi/2+math.sqrt(2)*pi/3)
