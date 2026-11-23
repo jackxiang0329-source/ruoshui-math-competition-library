@@ -1,0 +1,141 @@
+% 陈仲2024专题五原例5.11--5.14，原PDF物理页213--215。
+% 按用户上传扫描逐题核对，偏导正则性和广义边界严格注明。
+\section{专题五：环域极限、Jacobian及对称恒等式（例5.11—5.14）}
+
+\origexample{5.11}{213--214}
+（江苏省2019年竞赛题）
+设函数 $f(x,y)$ 具有连续偏导数，
+在单位圆周上值为零；令
+$D_t=\{(x,y):t^2\le x^2+y^2\le1\}$。
+证明
+\[
+ \lim_{t\to0^+}\iint_{D_t}
+ \frac{x f_x(x,y)+y f_y(x,y)}{x^2+y^2}\,dx\,dy
+ =-2\pi f(0,0).
+\]
+\origsolution
+在固定方向 $\theta$ 上设
+$g_\theta(r)=f(r\cos\theta,r\sin\theta)$，
+则
+\[
+ g_\theta'(r)=
+ \cos\theta f_x(r\cos\theta,r\sin\theta)
+ +\sin\theta f_y(r\cos\theta,r\sin\theta).
+\]
+极坐标积分中的雅可比因子 $r$
+恰好抵消原分母与梯度分子的净径向因子，
+所以
+\[
+ \begin{aligned}
+ I(t)&=\int_0^{2\pi}d\theta\int_t^1
+ g_\theta'(r)\,dr\\
+ &=\int_0^{2\pi}
+ [f(\cos\theta,\sin\theta)
+  -f(t\cos\theta,t\sin\theta)]\,d\theta\\
+ &=-\int_0^{2\pi}
+ f(t\cos\theta,t\sin\theta)\,d\theta.
+ \end{aligned}
+\]
+圆周项为零。由于 $f$ 在原点连续、
+且角度区域紧致，
+$ f(t\cos\theta,t\sin\theta)\to f(0,0)$
+对 $\theta$ 一致，故得所证极限。
+若原书「连续偏导数」只针对穿孔域，
+还应另有原点连续的假设，本题按通常
+定义在整个单位圆盘的理解处理。
+
+\origexample{5.12}{214}
+（全国2009年初赛题）
+设 $D=\{x\ge0,y\ge0,x+y\le1\}$，计算
+\[
+ I=\iint_D
+ \frac{(x+y)\ln(1+y/x)}{\sqrt{1-x-y}}\,dx\,dy.
+\]
+\origsolution
+令
+$u=\sqrt{1-x-y}$、
+$v=x/(x+y)$，则
+\[
+ x=(1-u^2)v,\qquad
+ y=(1-u^2)(1-v),\qquad
+ 0\le u,v\le1.
+\]
+Jacobian 的绝对值为 $2u(1-u^2)$，
+且 $\ln(1+y/x)=-\ln v$，
+故
+\[
+ \begin{aligned}
+ I&=2\int_0^1(1-u^2)^2\,du
+     \int_0^1(-\ln v)\,dv\\
+ &=2\left(1-\frac23+\frac15\right)
+ =\boxed{\frac{16}{15}}.
+ \end{aligned}
+\]
+边界上的对数奇性属于可积广义积分；
+可先在 $\varepsilon\le v\le1$ 积分，
+再令 $\varepsilon\to0^+$ 以确保换元合法。
+
+\origexample{5.13}{214--215}
+（江苏省2002年竞赛题）
+设 $f$ 在0处可导，$f(0)=0$，
+\[
+ D_t=\{(x,y):x^2+y^2\le2tx,\ y\ge0\},\ t>0,
+\]
+求
+\[
+ \lim_{t\to0^+}t^{-4}
+ \iint_{D_t}f(\sqrt{x^2+y^2})\,y\,dx\,dy.
+\]
+\origsolution
+在极坐标中
+$0\le\theta\le\pi/2$，
+$0\le r\le2t\cos\theta$，所以
+\[
+ \begin{aligned}
+ \iint_{D_t}f(r)y\,dx\,dy
+ &=\int_0^{2t}r^2f(r)
+   \int_0^{\arccos(r/(2t))}\sin\theta\,d\theta\,dr\\
+ &=\int_0^{2t}r^2f(r)\left(1-\frac r{2t}\right)\,dr.
+ \end{aligned}
+\]
+由 $f(0)=0$ 且在0可导，
+$f(r)=r f'(0)+o(r)$，在 $r\in[0,2t]$
+的小区间上余项可统一控制，因而
+\[
+ \begin{aligned}
+ \lim_{t\to0^+}\frac{1}{t^4}\iint_{D_t}f(r)y\,dA
+ &=f'(0)\lim_{t\to0^+}
+ \frac1{t^4}\left[\frac{(2t)^4}4-
+ \frac{(2t)^5}{10t}\right]\\
+ &=\boxed{\frac45 f'(0)}.
+ \end{aligned}
+\]
+
+\origexample{5.14}{215}
+（北京市1996年竞赛题）
+$f$ 为连续偶函数，
+$D=\{(x,y):|x|\le a,\ |y|\le a\}$，$a>0$。
+证明
+\[
+ \iint_D f(x-y)\,dx\,dy
+ =2\int_0^{2a}(2a-u)f(u)\,du.
+\]
+\origsolution
+作换元 $u=x-y,\ v=x+y$，
+则
+$x=(u+v)/2,y=(v-u)/2$，
+$|\partial(x,y)/\partial(u,v)|=1/2$。
+区域映成
+$D'=\{(u,v):|u+v|\le2a,\ |u-v|\le2a\}$。
+固定 $u\in[-2a,2a]$，
+$v$ 的截面长度是 $4a-2|u|$，因此
+\[
+ \begin{aligned}
+ \iint_D f(x-y)\,dx\,dy
+ &=\int_{-2a}^{2a}(2a-|u|)f(u)\,du\\
+ &=2\int_0^{2a}(2a-u)f(u)\,du,
+ \end{aligned}
+\]
+第二步使用偶性。
+由于 $f$ 连续、区域紧致，
+换元与 Fubini 定理均可直接使用。
