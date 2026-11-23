@@ -1,0 +1,45 @@
+name: Build two ElegantBook math book starters
+on:
+  push:
+    paths:
+      - 'books/chen-zhong-contest-2024/**'
+      - 'books/cai-suilin-training-2ed/**'
+      - '.github/workflows/elegant-math-books.yml'
+  workflow_dispatch:
+jobs:
+  chen-zhong:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Chinese XeLaTeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-latex-extra texlive-lang-chinese texlive-fonts-recommended fonts-noto-cjk
+      - name: Build Chen Zhong ElegantBook
+        working-directory: books/chen-zhong-contest-2024
+        run: |
+          latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+          test -s main.pdf
+      - name: Upload sample PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: chen-zhong-elegantbook-preview
+          path: books/chen-zhong-contest-2024/main.pdf
+  cai-suilin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Chinese XeLaTeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-latex-extra texlive-lang-chinese texlive-fonts-recommended fonts-noto-cjk
+      - name: Build Cai Suilin ElegantBook
+        working-directory: books/cai-suilin-training-2ed
+        run: |
+          latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+          test -s main.pdf
+      - name: Upload sample PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-suilin-elegantbook-preview
+          path: books/cai-suilin-training-2ed/main.pdf
