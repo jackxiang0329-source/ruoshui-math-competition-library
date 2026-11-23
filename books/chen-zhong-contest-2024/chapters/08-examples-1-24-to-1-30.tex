@@ -1,0 +1,138 @@
+% 陈仲《高等数学竞赛题解析教程（2024）》
+% 物理扫描页 28–30，专题一例 1.24—1.30。
+% 本文件为逐题公式转录及压缩整理的推导，不声称逐字复刻原书全部叙述。
+\subsection{重要极限及等价无穷小（续）}
+\origexample{1.24}{28}
+（浙江省 2016 年竞赛题）其中 $n$ 为正整数，求
+\[
+ \lim_{n\to\infty}
+ \frac{\ln\cos(\sqrt{n^2+1}-n)}
+ {\ln(n^2+2)-2\ln n}.
+\]
+\origsolution
+令 $t_n=\sqrt{n^2+1}-n=(\sqrt{n^2+1}+n)^{-1}\to0$。
+由 $\ln\cos t\sim-t^2/2$ 及 $\ln(1+u)\sim u$，
+\begin{align*}
+ L&=\lim_{n\to\infty}
+ \frac{\ln\cos t_n}{\ln(1+2/n^2)}
+ =-\frac14\lim_{n\to\infty}n^2t_n^2\\
+ &=-\frac14\lim_{n\to\infty}
+ \frac{1}{(\sqrt{1+1/n^2}+1)^2}
+ =\boxed{-\frac1{16}}.
+\end{align*}
+
+\origexample{1.25}{28}
+（全国 2013 年初赛题）求
+\[
+ \lim_{n\to\infty}\left(1+\sin\bigl(\pi\sqrt{1+4n^2}\bigr)\right)^n.
+\]
+\origsolution
+因为 $2n$ 为偶整数，且
+\[
+ \sin\bigl(\pi\sqrt{1+4n^2}\bigr)
+ =\sin\left(\frac{\pi}{\sqrt{1+4n^2}+2n}\right),
+\]
+故该正弦趋零，且
+\[
+ \lim_{n\to\infty}n\sin\bigl(\pi\sqrt{1+4n^2}\bigr)
+ =\lim_{n\to\infty}
+ \frac{\pi}{\sqrt{4+1/n^2}+2}=\frac{\pi}{4}.
+\]
+取对数并应用 $\ln(1+u)\sim u$，得原极限
+$\boxed{\mathrm e^{\pi/4}}$。
+
+\origexample{1.26}{28--29}
+（浙江省 2021 年竞赛题）已知
+\[
+ x_n=\left(1+\frac1{n^2}\right)
+ \left(1+\frac2{n^2}\right)\cdots
+ \left(1+\frac n{n^2}\right).
+\]
+求 $\lim_{n\to\infty}x_n$。
+\origsolution
+有
+\[
+ \ln x_n=\sum_{k=1}^n\ln\left(1+\frac{k}{n^2}\right)
+ =\sum_{k=1}^n\left(\frac{k}{n^2}
+ -\frac{k^2}{2n^4}+O\!\left(\frac{k^3}{n^6}\right)\right).
+\]
+由于 $\sum k=n(n+1)/2$，
+$\sum k^2=n(n+1)(2n+1)/6$，
+$\sum k^3=O(n^4)$，故
+\[
+ \ln x_n=\frac{n(n+1)}{2n^2}
+ -\frac{n(n+1)(2n+1)}{12n^4}
+ +O(n^{-2})\longrightarrow\frac12.
+\]
+于是 $\boxed{\lim x_n=\sqrt{\mathrm e}}$。
+
+\subsection{连续性与间断点}
+\origexample{1.27}{29}
+（江苏省 2004 年竞赛题）设 $f:\mathbb R\to\mathbb R$，
+在 $0$ 处连续，且对任意 $x_1,x_2$ 有
+$f(x_1+x_2)=f(x_1)+f(x_2)$。
+证明 $f$ 在全实轴连续。
+\origsolution
+取 $x_1=x_2=0$，得 $f(0)=0$。
+对任意 $x_0$，令 $x=x_0+t$，则
+\[
+ \lim_{x\to x_0}f(x)
+ =f(x_0)+\lim_{t\to0}f(t)
+ =f(x_0)+f(0)=f(x_0).
+\]
+因此 $f$ 处处连续。
+
+\origexample{1.28}{29}
+（精选题）函数 $f:\mathbb R\to\mathbb R$ 满足
+$f(x^2)=f(x)$，且在 $0$ 和 $1$ 处连续。
+证明 $f$ 为常数函数。
+\origsolution
+若 $x>0$，反复用 $f(x^2)=f(x)$ 得
+$f(x)=f(x^{1/2^n})$，而 $x^{1/2^n}\to1$。
+由在 $1$ 处的连续性，$f(x)=f(1)$。
+若 $x<0$，则
+$f(x)=f(x^2)=f((x^2)^{1/2^n})\to f(1)$。
+最后 $f(x)=f(1)$ 对所有 $x\ne0$ 成立，
+由在 $0$ 处的连续性又得 $f(0)=f(1)$。
+故 $f\equiv f(1)$。
+
+\origexample{1.29}{30}
+（北京市 1992 年竞赛题）设 $f$ 在 $(0,1)$ 有定义，
+并且 $e^xf(x)$ 和 $e^{-f(x)}$ 都在 $(0,1)$ 上单调增加，
+证明 $f$ 在 $(0,1)$ 内连续。
+\origsolution
+因 $e^{-f(x)}$ 增加，$f$ 单调减少。
+任取 $x_0\in(0,1)$ 以及 $s<x_0<t$。
+由上述两函数的单调性，
+\[
+ f(x_0)\le f(s)\le e^{x_0-s}f(x_0),\qquad
+ e^{x_0-t}f(x_0)\le f(t)\le f(x_0).
+\]
+令 $s\to x_0^-$、$t\to x_0^+$，
+夹逼得 $\lim_{x\to x_0^-}f(x)=
+ \lim_{x\to x_0^+}f(x)=f(x_0)$。
+故 $f$ 在 $(0,1)$ 内连续。
+
+\origexample{1.30}{30}
+（江苏省 2022 年竞赛题）设 $x=1$ 与 $x=\mathrm e$
+分别是
+\[
+ f(x)=\frac{\mathrm e^{2x}+b}{(x-a)(x^2+b)}
+\]
+的第一类、第二类间断点，求常数 $a,b$。
+\origsolution
+在 $x=1$ 处应有可去型间断，
+因此 $(1-a)(1+b)=0$。
+若 $b=-1$，分子 $\mathrm e^2-1\ne0$，
+$x=1$ 不可能是第一类间断点；故必须 $a=1$。
+再由分子在 $1$ 处为零，得 $b=-\mathrm e^2$。
+此时
+\[
+ \lim_{x\to1}f(x)=
+ \lim_{x\to1}\frac{\mathrm e^{2x}-\mathrm e^2}
+ {(x-1)(x^2-\mathrm e^2)}
+ =\frac{2\mathrm e^2}{1-\mathrm e^2}.
+\]
+在 $x=\mathrm e$ 处分母为零、分子不为零，
+因此出现第二类间断点。于是
+$\boxed{a=1,\quad b=-\mathrm e^2}$。
