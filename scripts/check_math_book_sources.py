@@ -789,7 +789,7 @@ def test_new_scanned_51_source_ids() -> None:
             wants = list(numbers)
             if ids != wants:
                 fail(f"{filename}: source exercise IDs {ids} != {wants}")
-            if len(re.findall(r"\\caiFiveSolution\b", src)) != len(wants):
+            if len(re.findall(r"(?m)^\s*\\caiFiveSolution\b", src)) != len(wants):
                 fail(f"{filename}: incomplete independent worked solutions")
             found += len(ids)
         if found != cfg["count"]:
