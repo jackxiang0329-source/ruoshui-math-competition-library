@@ -41,23 +41,68 @@ $2=(C-1)/(C+1)$，所以 $C=-3$，特解为
 \]
 的通解，并求 $y(1)=0$ 的特解。
 \origsolution
-对 $x\ne0$ 置 $y=ux$，原方程化为
-$|x|\sqrt{1+u^2}\,\mathrm dx=x^2\mathrm du$。
-在 $x>0$ 上，
+先在 $x\ne0$ 的区间写为
 \[
- \frac{\mathrm du}{\sqrt{1+u^2}}=\frac{\mathrm dx}{x},
-\qquad
- \operatorname{arsinh}u=\ln x+\ln C,\quad C>0.
+ xy'=y+\sqrt{x^2+y^2}.
 \]
+置 $u=y/x$，则 $y'=u+xu'$，
+从而
+\[
+ x^2u'=|x|\sqrt{1+u^2},
+ \qquad u'=\frac{\sqrt{1+u^2}}{|x|}.
+\]
+由于右侧严格为正，分离变量可覆盖每个非零
+$x$ 的解支，而不需要假定 $u$ 的正负。
+
+当 $x>0$，有
+$\operatorname{arsinh}u=\ln x+\ln C$（$C>0$），
 因此
-$u=(Cx-(Cx)^{-1})/2$，即
 \[
- \boxed{y=\frac12\left(Cx^2-\frac1C\right)},\quad C>0.
+ u=\frac12\left(Cx-\frac1{Cx}\right),\qquad
+ y=\frac12\left(Cx^2-\frac1C\right).
 \]
-在 $x<0$ 上也可写成同形式，但应分别核对导数与
-常数取值范围。由 $y(1)=0$ 得 $C=1$，
-于是
-$\boxed{y=(x^2-1)/2}$，在 $x>0$ 的初值邻域成立。
+当 $x<0$，则
+$\operatorname{arsinh}u=-\ln(-x)+\ln D$（$D>0$），
+因此
+\[
+ u=\frac12\left(\frac D{-x}-\frac{-x}D\right),\qquad
+ y=\frac12\left(\frac{x^2}D-D\right).
+\]
+将第二种情形的参数重记为 $C=D^{-1}>0$，
+两侧统一得到
+\[
+ \boxed{y(x)=\frac12\left(Cx^2-\frac1C\right),
+ \qquad C>0,\quad x\ne0.}
+\]
+直接代回检验：
+\[
+ y'=Cx,\quad
+ x y'=Cx^2,\quad
+ \sqrt{x^2+y^2}=\frac12\left(Cx^2+\frac1C\right),
+\]
+因此 $y+\sqrt{x^2+y^2}=Cx^2$，两侧恒等。
+
+\textbf{跨越退化点 $x=0$ 的完整性。}
+原微分形式在 $x=0$ 要求 $y(0)+|y(0)|=0$。
+上式的每个分支都可光滑延拓至 $x=0$，
+延拓值为 $y(0)=-1/(2C)<0$，且 $y'(0)=0$。
+若某 $C^1$ 解定义在包含零点的连通区间上，
+则左右参数 $C_+$、$C_-$ 由连续性必须满足
+$-1/(2C_+)=-1/(2C_-)$，因而相等。
+反之，任意 $C>0$ 都给出整条实轴的
+$C^\infty$ 解，不存在额外的 $y(0)=0$
+连续拼接支，因为每个邻近半轴的解在零点都趋向
+严格负的常数。
+
+由初值 $y(1)=0$ 得 $C^2=1$，
+与 $C>0$ 合并得 $C=1$，故
+\[
+ \boxed{y(x)=\frac{x^2-1}{2},\qquad x\in\mathbb R}.
+\]
+\origcomment
+原稿仅对 $x>0$ 求解而把负半轴留为“另行核验”；
+现证明两侧的参数关系，并补足穿越奇点的
+$C^1$ 完整性与代回检验。
 
 \origexample{3}{142--143}
 求
@@ -77,8 +122,29 @@ $\mu(x)=|x|^{-1/2}$。因此
 \[
  \boxed{y=-\frac13x^2+C\sqrt{|x|}\quad(x\ne0)}.
 \]
-原方程在 $x=0$ 具有奇点，
-跨过该点拼接成可微解时不能随意保留非零的根号项。
+这是任一正半轴或负半轴区间上的完整局部解，
+两个半轴的积分常数原本可以不同。
+
+若要求解定义于跨过 $x=0$ 的区间并在零点可导，
+先由原方程在 $x=0$ 得 $y(0)=0$。
+在 $x\ne0$ 的每一侧，
+\[
+ \frac{y(x)-y(0)}x=-\frac x3
+ +C_\pm\frac{\sqrt{|x|}}x.
+\]
+若任一侧 $C_\pm\ne0$，差商的绝对值
+会以 $|x|^{-1/2}$ 的速度发散，
+与 $y'(0)$ 存在矛盾。
+故 $C_+=C_-=0$，全体跨零点的 $C^1$ 解只有
+\[
+ \boxed{y(x)=-\frac{x^2}{3}\quad
+   \text{（包含零点的区间上）}}.
+\]
+直接代回有 $2xy'-y=-x^2$，所以该解确实成立。
+\origcomment
+单侧积分常数虽各自自由，
+但全局可导性会强制二者均为零；
+不能将任意根号支擅自拼接为全局可微解。
 
 \origexample{4}{143}
 求 Bernoulli 方程
