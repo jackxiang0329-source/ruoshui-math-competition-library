@@ -1044,7 +1044,8 @@ def test_eight_existing_math_audits() -> None:
         main_text = (ROOT / "books" / book / "main.tex").read_text(encoding="utf-8")
         if rf"\input{{{subpath[:-4]}}}" not in main_text:
             fail(f"{suffix}: audited chapter is not linked by main.tex")
-        if re.search(rf"(?m)^%\s*{marker}.*(?:new source|新增原题)", source):
+        # Explicitly negated "不新增原题" is valid; reject positive-count claims only.
+        if re.search(rf"(?m)^%\s*{marker}.*(?:新增原题[1-9]|new source [1-9])", source):
             fail(f"{suffix}: certificate improperly claims new textbook source ID")
 
     # Exact moment calculation for Chen Topic5 original example5.40:
