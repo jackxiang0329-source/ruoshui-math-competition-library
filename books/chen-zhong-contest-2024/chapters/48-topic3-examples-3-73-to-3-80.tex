@@ -1,0 +1,213 @@
+% 陈仲2024，原扫描PDF物理页141--146；专题3例3.73--3.80。
+% 以可编辑LaTeX保留原题，独立证明与必要的数学勘误明确标注。
+\subsection{积分条件、凸性与导数控制}
+
+\origexample{3.73}{141}
+（全国2015年初赛题）设 $f\in C[0,1]$，
+\[
+ \int_0^1f(x)\,\mathrm dx=0,\qquad
+ \int_0^1xf(x)\,\mathrm dx=1.
+\]
+证明：（1）存在 $\xi\in[0,1]$ 使
+$|f(\xi)|>4$；（2）存在 $\eta\in[0,1]$ 使
+$|f(\eta)|=4$。
+\origsolution
+由积分条件
+\[
+ 1=\left|\int_0^1(x-\tfrac12)f(x)\,\mathrm dx\right|
+ \le \|f\|_\infty\int_0^1|x-\tfrac12|\,\mathrm dx
+ =\frac14\|f\|_\infty.
+\]
+若 $\|f\|_\infty=4$，要取等号必须在
+$x\ne1/2$ 处几乎处处有 $|f(x)|=4$。
+但由 $\int f=0$ 与连续性，$f$ 必在某处为零；
+在其非退化邻域内 $|f|<4$，
+所以上述积分估计严格，矛盾。
+故 $\|f\|_\infty>4$，证明（1）。
+又连续性保证存在点 $c$ 使 $f(c)=0$，
+沿连接 $c$ 与达到最大模值点的区间应用介值定理，
+即可取到 $|f(\eta)|=4$。
+
+\origexample{3.74}{141--142}
+（精选题）设 $f\in C^2[0,1]$，
+$f(0)=f(1)=0$，$f(x)\ne0$（$0<x<1$），
+且 $f''(x)/f(x)$ 在 $(0,1)$ 可积。
+证明
+\[
+ \int_0^1\left|\frac{f''(x)}{f(x)}\right|
+ \,\mathrm dx>4.
+\]
+\origsolution
+由于连续且内点不为零，可将 $f$ 整体变号，
+设 $f>0$ 于 $(0,1)$。
+记 $M=\max f=f(x_0)>0$，其中 $0<x_0<1$。
+拉格朗日中值定理分别在 $[0,x_0]$ 与
+$[x_0,1]$ 上给出 $\alpha<x_0<\beta$，且
+\[
+ f'(\alpha)=\frac M{x_0},\qquad
+ f'(\beta)=-\frac M{1-x_0}.
+\]
+所以
+\[
+ \int_0^1|f''(x)|\,\mathrm dx
+ \ge |f'(\beta)-f'(\alpha)|
+ =\frac M{x_0(1-x_0)}\ge4M.
+\]
+由于 $f''$ 连续且从正导数变到负导数，
+存在内点邻域其上 $f''\ne0$，且其中
+$f(x)<M$ 的点形成非零长度子区间；
+故
+\[
+ \int_0^1\frac{|f''(x)|}{f(x)}\,\mathrm dx
+ >\frac1M\int_0^1|f''(x)|\,\mathrm dx\ge4.
+\]
+若左侧本为 $+\infty$，亦显然大于4。
+
+\origexample{3.75}{142--143}
+（精选题）设 $f$ 在 $[a,b]$ 可导，
+$f'(x)$ 单调不增且 $f(x)>0$。证明
+\[
+ \max_{a\le x\le b}f(x)
+ <\frac2{b-a}\int_a^bf(x)\,\mathrm dx.
+\]
+\origsolution
+令 $M=f(x_0)=\max_{[a,b]}f$。
+由导数单调不增（即 $f$ 凹），
+对于任意 $x\in[a,b]$，
+切线不等式给出
+$M-f(x)\le f'(x)(x_0-x)$。
+积分后分部积分，
+\[
+ \begin{aligned}
+ (b-a)M-\int_a^bf
+ &\le\int_a^bf'(x)(x_0-x)\,\mathrm dx\\
+ &=(x_0-b)f(b)-(x_0-a)f(a)+\int_a^bf.
+ \end{aligned}
+\]
+因为 $f(a),f(b)>0$、$x_0-b\le0$、
+$x_0-a\ge0$，两边端点项的总和严格为负。
+因此 $(b-a)M<2\int_a^bf$，即证。
+
+\origexample{3.76}{143--144}
+（莫斯科大学1977年竞赛题）设
+$f\in C^1[a,b]$ 且 $f(a)=f(b)=0$。证明
+\[
+ \int_a^b|f(x)|\,\mathrm dx
+ \le\frac{(b-a)^2}4
+ \max_{a\le x\le b}|f'(x)|.
+\]
+\origsolution
+记 $M=\max|f'|$。
+中值定理分别与左右端点比较，得
+\[
+ |f(x)|\le M\min\{x-a,b-x\}.
+\]
+在区间上积分得到
+\[
+ \int_a^b|f(x)|\,\mathrm dx
+ \le M\int_a^b\min\{x-a,b-x\}\,\mathrm dx
+ =\frac{M(b-a)^2}4.
+\]
+
+\origexample{3.77}{144--145}
+（东南大学2018年竞赛题）设
+$f\in C^1[0,1]$，
+$\int_0^1f(t)\,\mathrm dt=0$。
+证明任意 $a\in[0,1]$ 满足
+\[
+ \left|\int_0^af(t)\,\mathrm dt\right|
+ \le\frac18\max_{0\le t\le1}|f'(t)|.
+\]
+\origsolution
+令 $F(x)=\int_0^xf(t)\,\mathrm dt$，
+则 $F(0)=F(1)=0$，且 $F''=f'$。
+记 $M=\max|f'|$。
+把 $F$ 的端点零值代入 Green 核表示，
+\[
+ F(x)=-(1-x)\int_0^x tF''(t)\,\mathrm dt
+      -x\int_x^1(1-t)F''(t)\,\mathrm dt.
+\]
+因此
+\[
+ \begin{aligned}
+ |F(x)|&\le
+ M\left[(1-x)\frac{x^2}2+
+ x\frac{(1-x)^2}2\right]\\
+ &=\frac M2x(1-x)\le\frac M8.
+ \end{aligned}
+\]
+令 $x=a$ 即得结论。
+
+\origexample{3.78}{145--146}
+（北京市1990年竞赛题）设 $f$ 在 $[a,b]$
+连续且凸，即对任意 $x,y\in[a,b]$、
+$\lambda\in[0,1]$ 有
+\[
+ f(\lambda x+(1-\lambda)y)
+ \le\lambda f(x)+(1-\lambda)f(y).
+\]
+证明
+\[
+ f\left(\frac{a+b}2\right)
+ \le\frac1{b-a}\int_a^bf(x)\,\mathrm dx
+ \le\frac{f(a)+f(b)}2.
+\]
+\origsolution
+对每个 $x\in[a,b]$，由凸性
+\[
+ f(x)+f(a+b-x)\ge2f((a+b)/2).
+\]
+积分并利用对称换元，得到左侧不等式。
+另一方面，以端点 $a,b$ 表示
+$x=\lambda a+(1-\lambda)b$，得
+\[
+ f(x)\le\frac{b-x}{b-a}f(a)
+       +\frac{x-a}{b-a}f(b).
+\]
+积分后得右侧不等式。即 Hermite--Hadamard 公式。
+
+\origexample{3.79}{145--146}
+（全国2022年考研题）设 $f\in C^2(\mathbb R)$。
+证明以下条件等价：
+（1）$f''(x)\ge0$ 对所有 $x$ 成立；
+（2）任意 $a<b$ 均有
+\[
+ f((a+b)/2)\le\frac1{b-a}\int_a^bf(x)\,\mathrm dx.
+\]
+\origsolution
+（1）成立时 $f$ 凸，直接由例3.78得（2）。
+反过来固定 $x\in\mathbb R$，令 $a=x-h,b=x+h$。
+由（2）
+\[
+ 0\le\frac1{2h}\int_{-h}^h
+ [f(x+t)-f(x)]\,\mathrm dt.
+\]
+使用二阶Taylor展开并用连续性控制余项，
+\[
+ \frac1{2h}\int_{-h}^h[f(x+t)-f(x)]\,\mathrm dt
+ =\frac{h^2}{6}f''(x)+o(h^2).
+\]
+两边除以 $h^2$ 并令 $h\to0$，得
+$f''(x)\ge0$。由于 $x$ 任意，（1）成立。
+
+\origexample{3.80}{146}
+（北京市、江苏省2012年竞赛题）设
+$f\in C^1[a,b]$ 且 $f(a)=0$。证明
+\[
+ \int_a^b|f(x)f'(x)|\,\mathrm dx
+ \le\frac{b-a}{2}\int_a^b[f'(x)]^2\,\mathrm dx.
+\]
+\origsolution
+令 $G(x)=\int_a^x|f'(t)|\,\mathrm dt$，
+则 $G(a)=0$、$G'(x)=|f'(x)|$，
+且 $|f(x)|\le G(x)$。
+所以
+\[
+ \int_a^b|f(x)f'(x)|\,\mathrm dx
+ \le\int_a^bG(x)G'(x)\,\mathrm dx
+ =\frac12G(b)^2.
+\]
+对 $G(b)=\int_a^b|f'|$ 再用
+柯西—施瓦茨不等式，
+$G(b)^2\le(b-a)\int_a^b(f')^2$。
+合并即得。
