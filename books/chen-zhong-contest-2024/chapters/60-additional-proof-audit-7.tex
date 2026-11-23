@@ -1,0 +1,215 @@
+% 陈仲2024：追加7份已有原题的严格证明，不计新题号。
+\section{原有七题的第二组严格补证}
+\noindent\textbf{口径：}本节针对既有题号给出独立数学证明，
+不新增原书题面或扫描页码，不重复计入例题数。
+
+% QC-PROOF: chen-1.13
+\subsection*{补证13：原例1.13（二次迭代与乘积的精确恒等式）}
+令 $b=3+2\sqrt2>1$，则
+$b^{-1}=3-2\sqrt2$ 且 $(b+b^{-1})/2=3$。
+递推 $a_{n+1}=2a_n^2-1$ 可由恒等式
+$2[(t+t^{-1})/2]^2-1=(t^2+t^{-2})/2$ 归纳得
+\[
+ a_n=\frac12\left(b^{2^{n-1}}+b^{-2^{n-1}}\right).
+\]
+另一方面，分解平方差给出
+\[
+ \prod_{k=0}^{n-2}
+ \left(b^{2^k}+b^{-2^k}\right)
+ =\frac{b^{2^{n-1}}-b^{-2^{n-1}}}{b-b^{-1}}.
+\]
+注意分母 $2^n\prod_{k=1}^{n-1}a_k$
+中的每个 $a_k$ 都含 $1/2$；
+结合上述乘积恰得
+\[
+ \frac{a_n}{2^n a_1\cdots a_{n-1}}
+ =\frac{b-b^{-1}}4
+ \frac{b^{2^{n-1}}+b^{-2^{n-1}}}
+ {b^{2^{n-1}}-b^{-2^{n-1}}}.
+\]
+因为 $b>1$，最后的分式趋于 $1$，
+而 $(b-b^{-1})/4=\sqrt2$，故极限为
+$\boxed{\sqrt2}$。特别是常数因子 $2$
+不可在连乘积中漏掉。
+
+% QC-PROOF: chen-1.18
+\subsection*{补证14：原例1.18（牛顿迭代的单调起始下标）}
+由题设解出
+$x_{n+1}=(x_n^2+2021)/[2(x_n+1)]$。
+设 $y_n=x_n+1$，则
+\[
+ y_1=2022,\qquad
+ y_{n+1}=\frac12\left(y_n+\frac{2022}{y_n}\right).
+\]
+$y_n>0$，AM--GM 对所有 $n$ 给出
+$y_{n+1}\ge\sqrt{2022}$。
+因此从 $n\ge2$ 起，
+\[
+ y_{n+1}-y_n
+ =\frac{2022-y_n^2}{2y_n}\le0.
+\]
+所以 $\{y_n\}_{n\ge2}$ 单调下降，
+下界为 $\sqrt{2022}$，极限存在。
+把极限 $L>0$ 代回得 $L^2=2022$，
+于是
+\[
+ \boxed{x_n=y_n-1\longrightarrow\sqrt{2022}-1}.
+\]
+必须说明单调性\emph{从第二项起}已得到保证，
+不能在未检查初项是否越过固定点时直接断言。
+
+% QC-PROOF: chen-2.61
+\subsection*{补证15：原例2.61（三点泰勒消去系数的唯一性）}
+令 $f_j=f(jh)$（$j=1,2,3$）。
+在 $0$ 处逐点应用二阶 Peano 展开：
+\[
+ f(jh)=f(0)+jh f'(0)
+ +\frac12j^2h^2f''(0)+o(h^2).
+\]
+设 $k_1,k_2,k_3$ 满足题目要求，则
+\[
+ \begin{aligned}
+ \sum_{j=1}^3k_jf(jh)-f(0)
+ ={}&\left(\sum k_j-1\right)f(0)
+ +h\left(\sum jk_j\right)f'(0)\\
+ &+\frac{h^2}2\left(\sum j^2k_j\right)f''(0)
+ +o(h^2).
+ \end{aligned}
+\]
+由于 $f(0),f'(0),f''(0)$ 均不为零，
+整个表达式除以 $h^2$ 后趋于零
+当且仅当前三个系数依次全部消失，即
+\[
+ \begin{pmatrix}
+ 1&1&1\\1&2&3\\1&4&9
+ \end{pmatrix}
+ \begin{pmatrix}k_1\\k_2\\k_3\end{pmatrix}
+ =\begin{pmatrix}1\\0\\0\end{pmatrix}.
+\]
+矩阵是三点 $1,2,3$ 的 Vandermonde 矩阵，
+行列式 $(2-1)(3-1)(3-2)=2\ne0$，
+故唯一解
+$\boxed{(k_1,k_2,k_3)=(3,-3,1)}$。
+代入可得分子为 $o(h^2)$，充分性亦证毕。
+
+% QC-PROOF: chen-3.21
+\subsection*{补证16：原例3.21（两个三角矩约束与驻点）}
+设
+\[
+ \int_0^\pi f(x)\sin x\,\mathrm dx
+ =\int_0^\pi f(x)\cos x\,\mathrm dx=0.
+\]
+若 $f\equiv0$，任意内点都是所求驻点。
+否则因 $\sin x>0$（$0<x<\pi$），
+第一积分为零强迫连续函数 $f$
+在 $(0,\pi)$ 内同时取正值和负值，故至少有一个内点零点。
+假定只有一个内点零点 $c$，
+那么 $f$ 在 $(0,c)$ 和 $(c,\pi)$ 上
+分别符号固定且相反。
+由于 $\sin(x-c)$ 在两侧也严格异号，
+连续函数 $f(x)\sin(x-c)$ 在这两个区间上
+保持同一个非零符号，其积分不可能为零。
+然而由加法公式，
+\[
+ \begin{aligned}
+ \int_0^\pi f(x)\sin(x-c)\,\mathrm dx
+ &=\cos c\int_0^\pi f(x)\sin x\,\mathrm dx\\
+ &\quad-\sin c\int_0^\pi f(x)\cos x\,\mathrm dx=0,
+ \end{aligned}
+\]
+矛盾。所以存在至少两个不同内点零点
+$u<v$。在 $[u,v]$ 应用罗尔定理，
+得到 $\xi\in(u,v)$ 使 $\boxed{f'(\xi)=0}$。
+关键是两个三角矩同时为零，而不只是 $\int f=0$。
+
+% QC-PROOF: chen-3.60
+\subsection*{补证17：原例3.60（整除判别与根的单位和）}
+对任意正整数 $m,n$，
+把 $\int_0^m\cos(2\pi n\lfloor x+1\rfloor/m)\,dx$
+分成 $m$ 个单位小区间。
+除了有限个端点（不影响积分），在
+$[j-1,j)$ 有 $\lfloor x+1\rfloor=j$，
+所以积分等于
+\[
+ A_m(n)=\sum_{j=1}^m\cos\frac{2\pi nj}{m}.
+\]
+令 $\zeta=\exp(2\pi in/m)$。若 $m\mid n$，
+则 $\zeta=1$，故 $A_m(n)=m$；
+若 $m\nmid n$，则 $\zeta\ne1$，
+但 $\zeta^m=1$，从而
+\[
+ \sum_{j=1}^m\zeta^j
+ =\zeta\frac{1-\zeta^m}{1-\zeta}=0
+ \quad\Longrightarrow\quad A_m(n)=0.
+\]
+因此题中外层和
+$\sum_{m=1}^nA_m(n)=\sum_{m\mid n}m$
+是正因子之和。
+对 $2021=43\cdot47$（互异素数），
+正因子为 $1,43,47,2021$，
+故答案为 $\boxed{2112}$。
+本推导没有把「求和项为余弦」误当成
+「每段积分为单一连续余弦积分」。
+
+% QC-PROOF: chen-3.69
+\subsection*{补证18：原例3.69（一次 MVT 与总变差控制）}
+已知 $f\in C^2[0,1]$，
+$\xi\in(0,1/3)$、$\eta\in(2/3,1)$，
+所以 $\eta-\xi>1/3$。
+由拉格朗日中值定理，存在
+$\alpha\in(\xi,\eta)$ 使
+\[
+ f'(\alpha)=\frac{f(\eta)-f(\xi)}{\eta-\xi},
+ \qquad |f'(\alpha)|<3|f(\eta)-f(\xi)|
+\]
+（若两函数值相等，右侧为零，应将严格号理解为
+原始的非严格界：$|f'(\alpha)|\le3|\cdot|$）。
+对任意 $x\in[0,1]$，由微积分基本定理，
+\[
+ f'(x)=f'(\alpha)+\int_\alpha^xf''(t)\,\mathrm dt.
+\]
+取绝对值并以整段积分控制变动，
+得到
+\[
+ \boxed{|f'(x)|\le3|f(\eta)-f(\xi)|
+ +\int_0^1|f''(t)|\,\mathrm dt}.
+\]
+无需假定 $f'$ 单调或 $f''$ 保持同号。
+
+% QC-PROOF: chen-3.87
+\subsection*{补证19：原例3.87（积分插值点及收缩区间极限）}
+设 $f$ 在 $[a,b]$ 可导且 $f'$ 处处非零。
+导数具有 Darboux 性质，不能在区间内换号而不取零，
+故 $f$ 严格单调，且 $f(b)-f(a)\ne0$。
+将题设等式
+\[
+ \int_a^b f(x)\,\mathrm dx
+ =f(b)(\xi-a)+f(a)(b-\xi)
+\]
+移项，得到唯一候选点
+\[
+ \xi-a=
+ \frac{\int_a^b[f(x)-f(a)]\,\mathrm dx}
+ {f(b)-f(a)}.
+\]
+由于严格单调，
+$\int_a^b f$ 严格介于
+$(b-a)f(a)$ 与 $(b-a)f(b)$ 之间；
+因此不论 $f$ 增减，都有 $0<\xi-a<b-a$。
+当 $h=b-a\to0^+$，利用在 $a$ 的可导性
+\[
+ f(a+t)-f(a)=t f'(a)+o(t)\quad(t\to0^+).
+\]
+对 $0\le t\le h$ 积分得到
+\[
+ \int_a^{a+h}[f(x)-f(a)]\,dx
+ =\frac12f'(a)h^2+o(h^2),
+ \quad
+ f(a+h)-f(a)=f'(a)h+o(h).
+\]
+因为 $f'(a)\ne0$，可相除，故
+\[
+ \boxed{\lim_{b\to a^+}\frac{\xi-a}{b-a}=\frac12}.
+\]
+这里 $\xi$ 由精确积分方程唯一确定，
+而不是任意选择一个中值点后取其极限。
