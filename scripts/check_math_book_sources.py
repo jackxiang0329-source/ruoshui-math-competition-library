@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""Static, source-faithful preflight for the two ElegantBook mathematics projects.
+
+Only checks repository contents. It does NOT verify textbook source scans, proofs,
+or PDF compilation. Run: python3 scripts/check_math_book_sources.py
+"""
+from __future__ import annotations
+
+import json
+import math
+import re
+import sys
+from fractions import Fraction
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BOOKS = (
+    "chen-zhong-contest-2024",
+    "cai-suilin-training-2ed",
+)
+FAILURES: list[str] = []
+
+
+def fail(message: str) -> None:
+    FAILURES.append(message)
+    print("FAIL:", message)
+
+
+def uncomment(source: str) -> str:
+    """Remove TeX comments, honoring escaped percent characters."""
+    result = []
+    for line in source.splitlines():
+        output = []
+        for index, ch in enumerate(line):
+            if ch == "%":
+                count = 0
+                j = index - 1
+                while j >= 0 and line[j] == "\\":
+                    count += 1
+                    j -= 1
+                if count % 2 == 0:
+                    break
+            output.append(ch)
+        result.append("".join(output))
+    return "\n".join(result)
+
+
+def check_delimiters(path: Path, text: str) -> None:
+    """Basic check only; a full parser/TeX build is still required."""
+    s = uncomment(text)
+    depth = 0
+    for i, ch in enumerate(s):
+        if ch not in "{}":
+            continue
+        prev_backslashes = 0
+        j = i - 1
+        while j >= 0 and s[j] == "\\":
+            prev_backslashes += 1
+            j -= 1
+        if prev_backslashes % 2:
+            continue
+        depth += 1 if ch == "{" else -1
+        if depth < 0:
+            fail(f"{path}: unmatched closing brace at character {i}")
+            return
+    if depth != 0:
+        fail(f"{path}: unbalanced braces, net depth={depth}")
+    for left, right in (
+        (r"\[", r"\]"),
+        (r"\begin{", r"\end{"),
+    ):
+        a, b = s.count(left), s.count(right)
+        if a != b:
+            fail(f"{path}: {left} count {a} versus {right} count {b}")
+
+
+def require_identifiers(path: Path, macro: str, expected: set[int]) -> int:
+    text = path.read_text(encoding="utf-8")
+    ids = [int(x) for x in re.findall(r"\\" + macro + r"\{([0-9]+)\}", text)]
+    if len(ids) != len(set(ids)):
+        fail(f"{path}: repeated worked-solution IDs")
+    if set(ids) != expected:
+        fail(f"{path}: expected {sorted(expected)}; got {sorted(ids)}")
+    return len(ids)
+
+
+def test_derivative_regression() -> None:
+    """Exact rational-function Taylor coefficient test for Cai ch.2 ex.13."""
+    source = ROOT / "books/cai-suilin-training-2ed/chapters/13-chapter2-examples-10-to-16.tex"
+    text = source.read_text(encoding="utf-8")
+    if r"\frac{9\cdot2^n}" not in text:
+        fail("Cai 2.1 example13: corrected 9*2^n term not found")
+    # (2x^2-3x-5)f(x)=x+2; coefficient recurrence at x=0.
+    coefficients = [Fraction(-2, 5), Fraction(1, 25)]
+    for n in range(2, 10):
+        coefficients.append(
+            (-3 * coefficients[n - 1] + 2 * coefficients[n - 2]) / 5
+        )
+    for n, a_n in enumerate(coefficients):
+        exact_derivative = math.factorial(n) * a_n
+        formula = Fraction((-1) ** n * math.factorial(n), 7) * (
+            Fraction(9 * (2 ** n), (-5) ** (n + 1)) - 1
+        )
+        if exact_derivative != formula:
+            fail(f"Cai ex.13 derivative mismatch at n={n}")
+    print("OK: exact n=0..9 derivative recurrence / partial-fraction identity")
+
+
+def test_nonlinear_ode_branches() -> None:
+    """Invariant spot checks, not proof of completeness."""
+    import math as m
+
+    path = ROOT / "books/cai-suilin-training-2ed/chapters/40-chapter4-ode-examples-08-to-15.tex"
+    source = path.read_text(encoding="utf-8")
+    if r"w''=\lambda w" not in source or r"\sinh(k(x-x_0))" not in source:
+        fail("Cai 4.1 example8: complete inverse-function classification missing")
+    for x in (0.17, 0.43, 0.82):
+        k = 1.4
+        for lam, w, wp in (
+            (k * k, m.sinh(k * x) / k, m.cosh(k * x)),
+            (0.0, x, 1.0),
+            (-k * k, m.sin(k * x) / k, m.cos(k * x)),
+        ):
+            residual = wp * wp - lam * w * w - 1
+            if abs(residual) > 1e-12:
+                fail(f"Cai 4.1 ex.8 invariant residual {residual}")
+    print("OK: ODE 4.1 ex.8 three inverse-function branches satisfy invariant")
+
+
+def main() -> int:
+    total_examples = 0
+    source_ids = 0
+    for book in BOOKS:
+        directory = ROOT / "books" / book
+        master_path = directory / "main.tex"
+        master = master_path.read_text(encoding="utf-8")
+        inputs = re.findall(r"\\input\{([^}]+)\}", uncomment(master))
+        if len(inputs) != len(set(inputs)):
+            fail(f"{book}: duplicate input references in main.tex")
+        check_delimiters(master_path, master)
+        count = 0
+        for reference in inputs:
+            chapter = directory / (reference + ".tex")
+            if not chapter.is_file():
+                fail(f"{book}: missing file referenced by main.tex: {reference}")
+                continue
+            text = chapter.read_text(encoding="utf-8")
+            check_delimiters(chapter, text)
+            ex = re.findall(r"\\origexample\{([^}]+)\}", uncomment(text))
+            sol = re.findall(r"\\origsolution\b", uncomment(text))
+            count += len(ex)
+            if len(ex) > len(sol):
+                fail(
+                    f"{chapter.relative_to(ROOT)}:"
+                    f" {len(ex)} example headers, only {len(sol)} solution markers"
+                )
+            if len(ex) != len(set(ex)):
+                fail(f"{chapter.relative_to(ROOT)}: duplicate example header in chapter")
+        progress = json.loads((directory / "PROGRESS.json").read_text(encoding="utf-8"))
+        cumulative = progress["cumulative_distinct_problem_count"]
+        examples = progress["cumulative_example_count"]
+        exercises = progress["exercise_statement_count"]
+        if cumulative != examples + exercises:
+            fail(f"{book}: progress totals inconsistent")
+        source_ids += cumulative
+        total_examples += count
+        print(
+            f"{book}: {len(inputs)} linked chapters, "
+            f"{count} macro example headers, "
+            f"progress {examples} examples + {exercises} exercises "
+            f"= {cumulative} distinct original source IDs"
+        )
+
+    chen_path = ROOT / "books/chen-zhong-contest-2024/chapters/58-topic1-worked-exercises-completion.tex"
+    cai1_path = ROOT / "books/cai-suilin-training-2ed/chapters/51-chapter1-worked-01-to-20.tex"
+    cai2_path = ROOT / "books/cai-suilin-training-2ed/chapters/52-chapter1-worked-21-to-43.tex"
+    count = (
+        require_identifiers(
+            chen_path, "chenOneWorked",
+            {1, 2, 3, 7, 8, 9, 10, 12, 14, 15, 16, 17, 19, 20, 22, 23}
+        )
+        + require_identifiers(cai1_path, "caiOneWorked", set(range(1, 21)))
+        + require_identifiers(cai2_path, "caiOneWorked", set(range(21, 44)))
+    )
+    if count != 59:
+        fail(f"latest distinct worked-solution additions should total 59, got {count}")
+    print(f"Worked-solution batch: {count} unique worked markers; not new original problem IDs")
+    test_derivative_regression()
+    test_nonlinear_ode_branches()
+    print(f"Recorded source IDs (both books): {source_ids}")
+    if FAILURES:
+        print(f"FAILED with {len(FAILURES)} check(s)")
+        return 1
+    print("PASS: static preflight; source-PDF/proof/PDF-build review still required")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
