@@ -59,3 +59,10 @@
 
 特别核正原例11(4)的作者印刷坐标误差：错误顶点(-3,1,2)是中间坐标，真正原坐标顶点应为**(-2,-4,2)**，原二次式的梯度在那里恰为零。
 [本轮扫描、公式、结构质检与勘误报告](../QC_2026-11-23-continue-topic4-chapter5-source-grounded.md)。尚不宣称XeLaTeX已成功编译或全书页已完整终审。
+
+### 2026-11-23：第五章原例15与全部24道原书习题
+
+直接根据扫描原PDF物理页209—214新增[过九点二次曲面例15](chapters/66-chapter5-surfaces-original-example-15.tex)和[第五章练习1—12](chapters/67-chapter5-original-exercises-01-to-12.tex)、[13—18](chapters/68-chapter5-original-exercises-13-to-18.tex)、[19—24](chapters/69-chapter5-original-exercises-19-to-24.tex)。共新增25个原题号，每道均有独立严谨LaTeX解析，四份章节全部接入main.tex。累计**220例＋171练＝391个不同原书题号**，此前41份旧例补证不重复计数。
+
+重要原书印刷答案勘误：第17题印刷旋转方程不含原母线上点(1,0,1)，正确为xy+yz+zx−x−y−z+1=0；第22题印刷错误地排除y+z=1的点，恰好误删原准线，其精确线并集排除条件应是非零y+z=0生成方向。新LaTeX均保留原题并附反例。
+[本轮51题详细QC与印刷版勘误记录](../QC_2026-11-23-new-51-source-problems-topic5-and-cai-chapter5-exercises.md)。XeLaTeX成功编译尚待验证。
