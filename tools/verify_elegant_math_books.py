@@ -90,7 +90,7 @@ for name, spec in BOOKS.items():
         selected_ids = progress.get("chapter2_exercises_with_editable_tex", [])
         if len(selected_ids) != 42 or len(set(selected_ids)) != 42:
             errors.append(f"{name}: chapter-two exercise ID list inconsistent")
-        third = sum(len(re.findall(r"\\caiThreeExercise\\{", content)) for content in contents)
+        third = sum(len(re.findall(r"\\caiThreeExercise\{", content)) for content in contents)
         if third != 43:
             errors.append(f"{name}: {third} chapter-three Cai worked exercises; expected 43")
         third_ids = progress.get("chapter3_exercises_with_editable_tex", [])
