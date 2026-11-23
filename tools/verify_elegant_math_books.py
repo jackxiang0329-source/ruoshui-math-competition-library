@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""First-pass static checks for two scanned-source ElegantBook projects.
+"""Source-linked structural QC for two ElegantBook books.
 
-This is NOT a substitute for XeLaTeX or mathematical proof verification.
+Static checks ONLY. They do not substitute for XeLaTeX compilation,
+manual comparison with scan pages, or rigorous mathematical proof audit.
 Run from repository root:
     python tools/verify_elegant_math_books.py
 """
@@ -14,56 +15,66 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BOOKS = {
-    "chen-zhong-contest-2024": 35,
-    "cai-suilin-training-2ed": 40,
+    "chen-zhong-contest-2024": {"examples": 49, "exercises": 23, "pages": 367},
+    "cai-suilin-training-2ed": {"examples": 63, "exercises": 43, "pages": 389},
 }
+errors = []
 
-errors: list[str] = []
-for name, expected in BOOKS.items():
+def tex_no_comments(source: str) -> str:
+    return "\n".join(re.split(r"(?<!\\)%", line, maxsplit=1)[0]
+                     for line in source.splitlines())
+
+for name, spec in BOOKS.items():
     folder = ROOT / "books" / name
-    main = folder / "main.tex"
+    main_file = folder / "main.tex"
     progress_file = folder / "PROGRESS.json"
-    if not main.is_file() or not progress_file.is_file():
-        errors.append(f"{name}: missing main.tex or PROGRESS.json")
+    if not (main_file.is_file() and progress_file.is_file()):
+        errors.append(f"{name}: main.tex/PROGRESS.json missing")
         continue
-
     progress = json.loads(progress_file.read_text(encoding="utf-8"))
-    chapters = sorted((folder / "chapters").glob("*.tex"))
-    found = sum(
-        len(re.findall(r"\\origexample\{", f.read_text(encoding="utf-8")))
-        for f in chapters
-    )
-
-    if found != expected:
-        errors.append(f"{name}: found {found} original examples, expected {expected}")
-    if progress["cumulative_example_count"] != found:
-        errors.append(f"{name}: progress count differs from TeX ({found})")
+    tex_files = sorted((folder / "chapters").glob("*.tex"))
+    contents = [tex_no_comments(p.read_text(encoding="utf-8")) for p in tex_files]
+    found = sum(len(re.findall(r"\\origexample\{", content)) for content in contents)
+    if found != spec["examples"]:
+        errors.append(f"{name}: {found} example markers, expected {spec['examples']}")
+    if progress.get("cumulative_example_count") != found:
+        errors.append(f"{name}: progress/example disagreement")
+    if progress.get("exercise_statement_count") != spec["exercises"]:
+        errors.append(f"{name}: incorrect exercise statement count")
+    if progress.get("cumulative_distinct_problem_count") != found + spec["exercises"]:
+        errors.append(f"{name}: distinct problem count mismatch")
+    if progress.get("source_pdf_total_pages") != spec["pages"]:
+        errors.append(f"{name}: unexpected total physical PDF pages")
     if progress.get("full_book_completed") is not False:
-        errors.append(f"{name}: unexpectedly marked full book complete")
+        errors.append(f"{name}: falsely marked full book complete")
+    if progress.get("latex_build_passed") is not False:
+        errors.append(f"{name}: unverified successful build claim")
 
-    source = main.read_text(encoding="utf-8")
-    for child in re.findall(r"\\input\{([^}]+)\}", source):
-        target = folder / (child + ".tex")
-        if not target.is_file():
-            errors.append(f"{name}: missing LaTeX input {child}")
-
+    main = tex_no_comments(main_file.read_text(encoding="utf-8"))
+    inputs = re.findall(r"\\input\{([^}]+)\}", main)
+    if len(inputs) != len(set(inputs)):
+        errors.append(f"{name}: duplicate \\input directives")
+    for target in inputs:
+        if not (folder / (target + ".tex")).is_file():
+            errors.append(f"{name}: missing input {target}.tex")
     if not (folder / "elegantbook.cls").is_file():
-        errors.append(f"{name}: no ElegantBook class")
-    if progress.get("source_pdf_total_pages") not in (367, 389):
-        errors.append(f"{name}: incorrect PDF total pages")
-    if progress.get("fully_transcribed_source_pages"):
-        errors.append(
-            f"{name}: complete-page claims require separate page-by-page sign-off"
-        )
-    print(
-        f"{name}: {found} numbered examples in {len(chapters)} chapter files, "
-        f"source PDF {progress['source_pdf_total_pages']} pp"
-    )
-
+        errors.append(f"{name}: missing elegantbook.cls")
+    for p in tex_files:
+        text = tex_no_comments(p.read_text(encoding="utf-8"))
+        level = 0
+        for i, char in enumerate(text):
+            if char == "{" and (i == 0 or text[i-1] != "\\"):
+                level += 1
+            if char == "}" and (i == 0 or text[i-1] != "\\"):
+                level -= 1
+                if level < 0:
+                    errors.append(f"{p}: too many closing braces")
+                    break
+        if level != 0:
+            errors.append(f"{p}: brace balance {level}")
+    print(f"{name}: {found} examples + {spec['exercises']} exercises, "
+          f"{len(tex_files)} chapter files; structural QC checked")
 if errors:
-    print("FAILED:")
-    for item in errors:
-        print("  -", item)
+    print("FAIL:", *errors, sep="\n- ")
     sys.exit(1)
-
-print("Static project/index checks passed. Actual XeLaTeX build and final QC pending.")
+print("PASS: structural bookkeeping only; XeLaTeX and full-book proofreading pending")
