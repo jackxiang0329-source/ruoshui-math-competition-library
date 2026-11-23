@@ -365,6 +365,160 @@ def test_cai_unique_root_threshold_and_sharp_beta() -> None:
     print("OK: Cai §2.2 optimal n-inequality and positive root tangent threshold")
 
 
+
+def test_pdf_restored_52_original_examples() -> None:
+    """Strict, executable index reconciliation of newly scanned original examples.
+
+    Original user-provided PDFs are not part of the CI checkout; their exact
+    SHA-256 fingerprints were separately checked against uploaded 367/389-page
+    scans before authoring. This function validates the persistent source index.
+    """
+    batches = {
+        "chen-zhong-contest-2024": {
+            "sha256": "760f0054f4b32e5b3ce3f2b92ea8a07d6454e9fba3afbd28c8b841c4c2014dfb",
+            "files": [
+                ("62-topic4-multivariable-examples-4-01-to-4-08.tex", "4.", 1, 8),
+                ("63-topic4-multivariable-examples-4-09-to-4-16.tex", "4.", 9, 16),
+                ("64-topic4-multivariable-examples-4-17-to-4-25.tex", "4.", 17, 25),
+                ("65-topic4-multivariable-examples-4-26-to-4-31.tex", "4.", 26, 31),
+            ],
+            "pages": range(178, 196),
+            "count": 31,
+            "example_total": 259,
+            "exercise_total": 73,
+            "source_total": 332,
+        },
+        "cai-suilin-training-2ed": {
+            "sha256": "9479c61f0814fa683e39e541b6399b7fb07a880bc9e53586806b74492a55eecc",
+            "files": [
+                ("56-chapter5-vector-geometry-examples-01-to-05.tex", "", 1, 5),
+                ("57-chapter5-vector-geometry-examples-06-to-10.tex", "", 6, 10),
+                ("58-chapter5-vector-geometry-examples-11-to-17.tex", "", 11, 17),
+                ("59-chapter5-vector-geometry-example-18.tex", "", 18, 18),
+                ("60-chapter5-surfaces-examples-01-to-03.tex", "", 1, 3),
+            ],
+            "pages": range(182, 197),
+            "count": 21,
+            "example_total": 204,
+            "exercise_total": 147,
+            "source_total": 351,
+        },
+    }
+    total_new = 0
+    total_source = 0
+    for book, cfg in batches.items():
+        folder = ROOT / "books" / book
+        progress = json.loads((folder / "PROGRESS.json").read_text(encoding="utf-8"))
+        master = (folder / "main.tex").read_text(encoding="utf-8")
+        if progress["source_sha256"] != cfg["sha256"]:
+            fail(f"{book}: the PDF fingerprint changed without independent review")
+        for key, want in (
+            ("cumulative_example_count", cfg["example_total"]),
+            ("exercise_statement_count", cfg["exercise_total"]),
+            ("cumulative_distinct_problem_count", cfg["source_total"]),
+        ):
+            if progress[key] != want:
+                fail(f"{book}: {key} should be {want}, got {progress[key]}")
+        if not set(cfg["pages"]).issubset(
+            set(progress["source_pages_with_transcribed_examples"])
+        ):
+            fail(f"{book}: source-scan physical pages are not fully indexed")
+        detail = progress.get("latest_source_verified_batch", {})
+        if not detail.get("pdf_attached_and_read", False):
+            fail(f"{book}: missing source scan provenance record")
+        if detail.get("new_original_examples") != cfg["count"]:
+            fail(f"{book}: source scan added examples count inconsistent")
+        if not detail.get("uploaded_source_sha256_verified_equal_repository_fingerprint"):
+            fail(f"{book}: source fingerprint verification not recorded")
+        counted = 0
+        for filename, prefix, first, last in cfg["files"]:
+            chapter = folder / "chapters" / filename
+            if not chapter.exists():
+                fail(f"{book}: missing authentic new chapter {filename}")
+                continue
+            if rf"\input{{chapters/{filename[:-4]}}}" not in master:
+                fail(f"{book}: new authentic chapter {filename} not linked")
+            source = uncomment(chapter.read_text(encoding="utf-8"))
+            observed = re.findall(r"\\origexample\{([^}]+)\}", source)
+            wanted = [prefix + str(i) for i in range(first, last + 1)]
+            if observed != wanted:
+                fail(f"{book}/{filename}: scanned original IDs {observed}; expected {wanted}")
+            if len(re.findall(r"\\origsolution\b", source)) != len(wanted):
+                fail(f"{book}/{filename}: original examples lack independent solutions")
+            counted += len(observed)
+        if counted != cfg["count"]:
+            fail(f"{book}: {counted} source examples but expected {cfg['count']}")
+        if book.startswith("chen-"):
+            recorded_ids = progress["examples_with_editable_tex"]
+            if recorded_ids[-31:] != ["4." + str(i) for i in range(1, 32)]:
+                fail("Chen: new original-topic4 example identifiers in JSON are misordered")
+        else:
+            by_section = progress["examples_with_editable_tex"]
+            if by_section.get("chapter5_vector_geometry") != [str(i) for i in range(1, 19)]:
+                fail("Cai: chapter5.1 source example list does not contain 1-18")
+            if by_section.get("chapter5_surfaces") != ["1", "2", "3"]:
+                fail("Cai: chapter5.2 source example list does not contain 1-3")
+        total_new += counted
+        total_source += progress["cumulative_distinct_problem_count"]
+        print(f"OK: {book}: {counted} newly source-scanned original examples")
+    if total_new != 52 or total_source != 683:
+        fail(f"original-source batch should be 52 additions, 683 total; got {total_new}/{total_source}")
+
+
+def test_scanned_geometry_and_extrema_regressions() -> None:
+    """Independent numeric checks supplement, not replace, rigorous LaTeX proofs."""
+    for y in (0.05, 0.1, 0.2):
+        x = 2.0 * y - y*y
+        f = 3.0 * (x - 2*y)**2 + x**3 - 8*y**3
+        expected = -(y**4)*(y-3)**2
+        if abs(f-expected) > 1e-12 or not f < 0:
+            fail("Chen 4.28 saddle-like stationary-point negative path mismatch")
+    for n in (1, 2, 3, 6):
+        c = 2.0**(1.0/(n+1))
+        X = [c**k for k in range(1, n+1)]
+        value = X[0] + sum(X[k]/X[k-1] for k in range(1,n)) + 2/X[-1]
+        if abs(value - (n+1)*c) > 1e-10:
+            fail(f"Chen 4.29 AM-GM attaining configuration wrong at n={n}")
+    x,y=2.0,1.0
+    v=math.pi*((8-x)**2-4*y*y)*(3*x+2*y)/12.0
+    if abs(v - 64*math.pi/3) > 1e-12:
+        fail("Chen 4.30 trapezoid rotation volume wrong")
+
+    a=(0,1,2); b=(-2,1,3); c=(10,3,1)
+    dot=lambda v,w:sum(x*y for x,y in zip(v,w))
+    if dot(a,c) != 5 or dot(b,c) != -14:
+        fail("Cai 5.1 ex7 projected vector violates given scalar projections")
+    n0=(17,-26,11)
+    if dot(n0,(2,3,4)) or dot(n0,(-3,0,1)) + 40:
+        fail("Cai 5.1 ex9 plane fails its parallel-line check")
+    for pt in ((1,-1,2),(2,2,3),(2,3,4)):
+        if 2*pt[0]-pt[1]+pt[2]-5:
+            if pt!=(2,2,3):
+                fail("Cai 5.1 ex10 plane should contain both base line points")
+    p=(1,0,-1); q=(2,1,2)
+    m=(30/13,-7/13,30/13)
+    if abs(m[0]-2*m[1]+2*m[2]-8)>1e-12:
+        fail("Cai 5.1 ex18 minimizer misses plane")
+    dist=lambda v,w:math.sqrt(sum((x-y)**2 for x,y in zip(v,w)))
+    if abs(dist(m,p)+dist(m,q)-3*math.sqrt(3))>1e-10:
+        fail("Cai 5.1 ex18 reflection min-distance wrong")
+    axis=(1/math.sqrt(3),)*3
+    for t in (-3.0,-0.5,0.0,1.0,2.4):
+        p=(1+t,t,-t)
+        for theta in (0.0,0.4,1.6,3.1):
+            ct,st=math.cos(theta),math.sin(theta)
+            cross=(axis[1]*p[2]-axis[2]*p[1],
+                   axis[2]*p[0]-axis[0]*p[2],
+                   axis[0]*p[1]-axis[1]*p[0])
+            d=dot(axis,p)
+            xx=[p[k]*ct+cross[k]*st+axis[k]*d*(1-ct) for k in range(3)]
+            X,Y,Z=xx
+            residual=X*X+Y*Y+Z*Z+3*(X*Y+Y*Z+Z*X)-2*(X+Y+Z)+1
+            if abs(residual)>1e-10*(1+sum(v*v for v in xx)):
+                fail("Cai 5.2 ex3 rotation surface fails axis invariance")
+    print("OK: newly scanned multivariable and vector-geometry numerical spot checks")
+
+
 def main() -> int:
     total_examples = 0
     source_ids = 0
@@ -469,6 +623,8 @@ def main() -> int:
     test_square_clipped_area_formula()
     test_chen_turn_angle_geometric_series()
     test_cai_unique_root_threshold_and_sharp_beta()
+    test_pdf_restored_52_original_examples()
+    test_scanned_geometry_and_extrema_regressions()
     print(f"Recorded source IDs (both books): {source_ids}")
     if FAILURES:
         print(f"FAILED with {len(FAILURES)} check(s)")
