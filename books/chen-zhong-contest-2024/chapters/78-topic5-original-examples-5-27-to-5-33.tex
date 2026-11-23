@@ -162,17 +162,36 @@ $|f_{xxyy}|\le3$。证明
 \origsolution
 取权函数 $g(x,y)=xy(1-x)(1-y)$。
 有 $g_{xxyy}=4$、$g\ge0$。
-分别对 $x,y$ 两次分部积分：
-因为 $g=g_x=0$ 在 $x=0,1$ 的相应条件
-不全成立，须结合 $f=0$ 导致
-$f_{yy}(0,y)=f_{yy}(1,y)=0$、
-$f_{xx}(x,0)=f_{xx}(x,1)=0$，并利用
-$g=0$ 于边界，所有剩余边界项均消失，
-得到精确恒等式
+为严格追踪四次分部积分的边界项，
+记 $p(x)=x(1-x)$、$q(y)=y(1-y)$，
+于是 $g(x,y)=p(x)q(y)$。
+由 $f(0,y)=f(1,y)=0$ 对 $y$ 求两次导数，
+有 $f_{yy}(0,y)=f_{yy}(1,y)=0$。
+又 $p(0)=p(1)=0$、$p''=-2$，所以
 \[
- 4\iint_D f\,dxdy
- =\iint_D g\,f_{xxyy}\,dxdy.
+ \begin{aligned}
+ \int_0^1 p(x)f_{xxyy}(x,y)\,dx
+ &=[pf_{xyy}-p'f_{yy}]_{x=0}^{1}
+   +\int_0^1p''(x)f_{yy}(x,y)\,dx\\
+ &=-2\int_0^1f_{yy}(x,y)\,dx.
+ \end{aligned}
 \]
+同理，$f(x,0)=f(x,1)=0$、
+$q(0)=q(1)=0$ 且 $q''=-2$，故
+\[
+ \int_0^1q(y)f_{yy}(x,y)\,dy
+ =[qf_y-q'f]_{y=0}^{1}
+   +\int_0^1q''(y)f(x,y)\,dy
+ =-2\int_0^1f(x,y)\,dy.
+\]
+由连续性和 Fubini 定理合并可得
+\[
+ \iint_D g\,f_{xxyy}\,dxdy
+ =(-2)(-2)\iint_D f\,dxdy
+ =4\iint_D f\,dxdy.
+\]
+这样并未错误地假设 $g_x$ 在竖直边界为零；
+真正消去该项的是 $f_{yy}=0$。
 于是
 \[
  \left|\iint_D f\right|
