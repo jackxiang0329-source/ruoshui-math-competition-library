@@ -1,0 +1,112 @@
+% 陈仲（2024）专题五原例5.34—5.36：源扫描物理页226—228
+% （印刷216—218页）；从原书几何条件推导体积，独立LaTeX重写。
+\section{专题五：重积分的几何应用（原例5.34—5.36）}
+
+\origexample{5.34}{226--227}
+（江苏省2000年竞赛题）
+两个球的半径分别为 $a,b$，满足 $a>b>0$，
+且小球球心在大球球面上。
+求小球中位于大球内部的那部分体积。
+\origsolution
+将大球中心置于原点，小球中心置于
+$(0,0,a)$，两球分别为
+\[
+ x^2+y^2+z^2\le a^2,\qquad
+ x^2+y^2+(z-a)^2\le b^2.
+\]
+两球面相交圆所在平面由方程相减可得
+$z_0=a-b^2/(2a)$。
+交集由小球在 $z\le z_0$ 的球冠
+与大球在 $z\ge z_0$ 的球冠组成。
+两球冠相应高度为
+\[
+ h_b=z_0-(a-b)=b-\frac{b^2}{2a},
+ \qquad h_a=a-z_0=\frac{b^2}{2a}.
+\]
+半径 $R$、冠高 $h$ 的球冠体积为
+$V_{\rm cap}(R,h)=\pi h^2(R-h/3)$；
+此公式由
+$\pi\int_{R-h}^R(R^2-z^2)\,dz$ 直接得到。
+于是交集体积
+\[
+ \begin{aligned}
+ V&=\pi h_b^2\left(b-\frac{h_b}{3}\right)
+   +\pi h_a^2\left(a-\frac{h_a}{3}\right)\\
+ &=\boxed{\pi b^3\left(\frac23-\frac{b}{4a}\right)}.
+ \end{aligned}
+\]
+题设 $a>b$ 保证两球确按上述平面分为
+两个有正高度的球冠，不会退化为内含或外离。
+
+\origexample{5.35}{227}
+（同济大学2009年竞赛题）
+坑底为凹下的椭圆抛物面，深度4米，
+地面处的椭圆长轴为8米、短轴为4米。
+求填平土坑需要多少立方米的泥土。
+\origsolution
+取地面为 $z=4$，坑底顶点为原点，
+由截面半轴4、2可取
+$z=x^2/4+y^2$。
+其地面投影为椭圆
+$D=\{x^2/16+y^2/4\le1\}$。
+所需体积
+\[
+ V=\iint_D\left(4-\frac{x^2}{4}-y^2\right)\,dxdy.
+\]
+令 $x=4r\cos\theta,\ y=2r\sin\theta$，
+$0\le r\le1,0\le\theta<2\pi$，
+Jacobian 为 $8r$，被积高度为 $4(1-r^2)$。
+故
+\[
+ V=32\int_0^{2\pi}d\theta
+ \int_0^1(1-r^2)r\,dr
+ =32\cdot2\pi\cdot\frac14
+ =\boxed{16\pi\ {\rm m}^3}.
+\]
+
+\origexample{5.36}{227--228}
+（江苏省1991年竞赛题）
+求由六个曲面
+\[
+ z=\frac{x^2+y^2}{c},\quad z=0,\quad
+ x^2-y^2=\pm a^2,\quad xy=\pm b^2
+\]
+围成的有界区域体积，其中 $a,b,c>0$。
+\origsolution
+水平投影关于两个坐标轴均对称，
+每个象限有一块同体积的区域。
+在第一象限令 $x=r\cos\theta,y=r\sin\theta$。
+记交界角 $0<\alpha<\pi/4<\beta<\pi/2$，
+由相邻两条边界相交得到
+\[
+ \tan(2\alpha)=\frac{2b^2}{a^2},\qquad
+ \tan(2\beta)=-\frac{2b^2}{a^2}.
+\]
+三段极径上限分别为
+\[
+ r_1^2=\frac{a^2}{\cos2\theta}
+ \ (0\le\theta\le\alpha),\quad
+ r_2^2=\frac{2b^2}{\sin2\theta}
+ \ (\alpha\le\theta\le\beta),\quad
+ r_3^2=\frac{-a^2}{\cos2\theta}
+ \ (\beta\le\theta\le\pi/2).
+\]
+在每个投影点处高度为
+$(x^2+y^2)/c=r^2/c$，故
+\[
+ \begin{aligned}
+ V&=4\int_D\frac{r^2}{c}\,dA\\
+ &=\frac1c\left[
+ a^4\int_0^\alpha\sec^2(2\theta)\,d\theta
+ +4b^4\int_\alpha^\beta\csc^2(2\theta)\,d\theta
+ +a^4\int_\beta^{\pi/2}\sec^2(2\theta)\,d\theta\right].
+ \end{aligned}
+\]
+第一、第三项各等于 $a^2b^2/c$，
+中间项等于 $2a^2b^2/c$，因而
+\[
+ \boxed{V=\frac{4a^2b^2}{c}}.
+\]
+所用的径向分段就是原书示意图中的
+第一象限封闭投影；不能把双曲线的外侧
+无界分支也积分进去。
