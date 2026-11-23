@@ -1,0 +1,181 @@
+% 陈仲2024，源PDF物理页131--136，专题三例3.59--3.65。
+% 保留原书题号和主要公式，解析为独立可编辑LaTeX。
+\subsection{三角正交、积分与数列、积分不等式}
+
+\origexample{3.59}{131--132}
+（浙江省2016年竞赛题）记
+$y_n(x)=\cos(n\arccos x)$（$n=0,1,\ldots$）。
+（1）当 $m\ne n$ 时证明
+\[
+ \int_{-1}^1\frac{y_m(x)y_n(x)}{\sqrt{1-x^2}}\,\mathrm dx=0;
+\]
+（2）求系数 $c_n$，使
+$\displaystyle e^{\arccos x}=\sum_{n=0}^\infty c_ny_n(x)$。
+\origsolution
+令 $x=\cos t$，$t\in[0,\pi]$，
+被积式变成 $\int_0^\pi\cos(mt)\cos(nt)\,\mathrm dt$，
+由余弦正交性，$m\ne n$ 时为零。
+对于第（2）问，令 $g(t)=e^t$，
+其在 $[0,\pi]$ 的余弦级数系数为
+\[
+ c_0=\frac1\pi\int_0^\pi e^t\,\mathrm dt
+ =\boxed{\frac{e^\pi-1}{\pi}},
+\]
+\[
+ c_n=\frac2\pi\int_0^\pi e^t\cos(nt)\,\mathrm dt
+ =\boxed{\frac{2[(-1)^ne^\pi-1]}{\pi(1+n^2)}}
+ \qquad(n\ge1).
+\]
+因 $c_n=O(n^{-2})$，该余弦级数绝对一致收敛；
+其和由余弦展开唯一性等于 $g(t)$，
+故还原 $t=\arccos x$ 即得所求。
+
+\origexample{3.60}{132--133}
+（全国2020年初赛题）记
+$\lfloor x+1\rfloor$ 为不超过 $x+1$ 的最大整数。
+定义
+\[
+ f(n)=\sum_{m=1}^{n}\int_0^m
+ \cos\left(\frac{2\pi n\lfloor x+1\rfloor}{m}\right)
+ \,\mathrm dx,\qquad n\in\mathbb N.
+\]
+证明 $f(n)$ 等于 $n$ 的全部正因子之和，并求 $f(2021)$。
+\origsolution
+记第 $m$ 项为 $a_m$，则区间 $[j-1,j)$ 上
+$\lfloor x+1\rfloor=j$（$j=1,\ldots,m$），从而
+\[
+ a_m=\sum_{j=1}^m\cos\frac{2\pi nj}{m}.
+\]
+若 $m\mid n$，每项为1，故 $a_m=m$。
+否则取 $z=e^{2\pi i n/m}\ne1$，且 $z^m=1$，
+则
+$\sum_{j=1}^m z^j=z(1-z^m)/(1-z)=0$。
+取实部得 $a_m=0$。
+因此 $f(n)=\sum_{m\mid n}m$。
+因 $2021=43\cdot47$，
+其正因子为 $1,43,47,2021$，
+故 $\boxed{f(2021)=2112}$。
+
+\origexample{3.61}{133--134}
+（东南大学2016年竞赛题）
+对正整数 $n$，证明
+\[
+ I_n=\int_0^{\pi/2}\cos^nx\sin(nx)\,\mathrm dx
+ =\frac1{2^{n+1}}\sum_{k=1}^n\frac{2^k}{k}.
+\]
+\origsolution
+对 $\sin(nx)$ 作分部积分，
+边界项为 $1/n$，并结合
+$\sin(nx)\cos x-\cos(nx)\sin x=\sin((n-1)x)$，
+整理得递推关系
+\[
+ 2I_n=\frac1n+I_{n-1}\quad(n\ge2).
+\]
+而 $I_1=\int_0^{\pi/2}\sin x\cos x\,\mathrm dx=1/2$。
+将递推式乘以 $2^{n-1}$，由 $n=2$ 起累加，
+\[
+ 2^nI_n=1+\sum_{k=2}^n\frac{2^{k-1}}k
+ =\frac12\sum_{k=1}^n\frac{2^k}{k}.
+\]
+移项即证。
+
+\origexample{3.62}{134--135}
+（东南大学2018年竞赛题）定义
+\[
+ I_n=\int_0^{\pi/2}\frac{\sin^2(nt)}{\sin t}\,\mathrm dt,
+ \qquad n\ge1.
+\]
+证明数列 $x_n=2I_n-\ln n$ 存在有限极限。
+\origsolution
+平方差和积化和差给出
+\[
+ I_n-I_{n-1}
+ =\int_0^{\pi/2}\sin((2n-1)t)\,\mathrm dt
+ =\frac1{2n-1}.
+\]
+因 $I_1=1$，所以
+$I_n=\sum_{k=1}^n(2k-1)^{-1}$。
+于是
+\[
+ x_{n+1}-x_n=\frac2{2n+1}
+ -\ln\left(1+\frac1n\right)<0,
+\]
+其中严格不等式来自严格凸函数 $1/t$ 在
+$[n,n+1]$ 上的中点积分不等式：
+$\ln(1+1/n)=\int_n^{n+1}\mathrm dt/t>1/(n+1/2)$。
+另一方面
+\[
+ 2I_n=\sum_{k=1}^n\frac2{2k-1}
+ >\sum_{k=1}^n\int_{2k-1}^{2k+1}\frac{\mathrm dt}{t}
+ =\ln(2n+1).
+\]
+故 $x_n>\ln((2n+1)/n)>0$。
+单调递减且有下界，极限有限存在。
+
+\subsection{3.2.7\quad 积分不等式的证明}
+
+\origexample{3.63}{135}
+（全国2018年初赛题）设 $f$ 在 $[0,1]$
+连续且严格正，证明
+\[
+ \int_0^1\ln f(x)\,\mathrm dx
+ \le\ln\left(\int_0^1f(x)\,\mathrm dx\right).
+\]
+\origsolution
+由 $\ln$ 的凹性与 Jensen 积分不等式，
+\[
+ \int_0^1\ln f(x)\,\mathrm dx
+ \le\ln\left(\int_0^1f(x)\,\mathrm dx\right).
+\]
+等号当且仅当 $f$ 为常数。
+亦可由黎曼和上使用算术—几何平均不等式，
+再令网格趋零得到。
+
+\origexample{3.64}{135--136}
+（全国2014年决赛题）设 $f\in C[0,1]$，
+$\int_0^1f(x)\,\mathrm dx=1$。
+求
+\[
+ I[f]=\int_0^1(1+x^2)f^2(x)\,\mathrm dx
+\]
+的最小值及取到最小值的 $f$。
+\origsolution
+柯西—施瓦茨不等式给出
+\[
+ 1=\left(\int_0^1\sqrt{1+x^2}\,f(x)
+ \frac{\mathrm dx}{\sqrt{1+x^2}}\right)^2
+ \le I[f]\int_0^1\frac{\mathrm dx}{1+x^2}
+ =\frac\pi4I[f].
+\]
+所以 $I[f]\ge4/\pi$。
+等号当且仅当
+$\sqrt{1+x^2}f(x)$ 与 $(1+x^2)^{-1/2}$
+成比例，即 $f(x)=C/(1+x^2)$。
+由积分约束 $C=4/\pi$，故
+\[
+ \boxed{\min I[f]=4/\pi,\qquad
+ f(x)=\frac4{\pi(1+x^2)}}.
+\]
+
+\origexample{3.65}{136--137}
+（江苏省2017年竞赛题）设连续函数 $f$
+在 $[a,b]$ 单调增加，$a<b$。
+对任意正整数 $n$，证明
+\[
+ \int_a^b\left(\frac{b-x}{b-a}\right)^n
+ f(x)\,\mathrm dx
+ \le\frac1{n+1}\int_a^bf(x)\,\mathrm dx.
+\]
+\origsolution
+令 $L=b-a>0$，取
+$w(x)=((b-x)/L)^n$；$w$ 单调递减，
+而 $f$ 单调增加。
+由反向 Chebyshev 积分不等式，
+\[
+ \frac1L\int_a^bf(x)w(x)\,\mathrm dx
+ \le\left(\frac1L\int_a^bf(x)\,\mathrm dx\right)
+    \left(\frac1L\int_a^bw(x)\,\mathrm dx\right).
+\]
+又
+$\int_a^bw(x)\,\mathrm dx=L/(n+1)$，
+故整理即得。
