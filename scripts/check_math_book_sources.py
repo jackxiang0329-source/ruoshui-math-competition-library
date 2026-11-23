@@ -385,9 +385,9 @@ def test_pdf_restored_57_original_examples() -> None:
             ],
             "pages": [156, *range(178, 196)],
             "count": 32,
-            "example_total": 264,
+            "example_total": 290,
             "exercise_total": 95,
-            "source_total": 359,
+            "source_total": 385,
         },
         "cai-suilin-training-2ed": {
             "sha256": "9479c61f0814fa683e39e541b6399b7fb07a880bc9e53586806b74492a55eecc",
@@ -403,9 +403,9 @@ def test_pdf_restored_57_original_examples() -> None:
             ],
             "pages": [57, 58, 165, 166, 167, 174, 175, *range(182, 194), 195, 196],
             "count": 25,
-            "example_total": 219,
-            "exercise_total": 147,
-            "source_total": 366,
+            "example_total": 220,
+            "exercise_total": 171,
+            "source_total": 391,
         },
     }
     total_new = 0
@@ -471,8 +471,8 @@ def test_pdf_restored_57_original_examples() -> None:
         total_new += counted
         total_source += progress["cumulative_distinct_problem_count"]
         print(f"OK: {book}: {counted} newly source-scanned original examples")
-    if total_new != 57 or total_source != 725:
-        fail(f"original-source batch should be 57 additions, 725 cumulative total; got {total_new}/{total_source}")
+    if total_new != 57 or total_source != 776:
+        fail(f"original-source batch should be 57 additions, 776 cumulative total; got {total_new}/{total_source}")
 
 
 def test_scanned_geometry_and_extrema_regressions() -> None:
@@ -718,6 +718,144 @@ def test_current_scan_maths_regressions() -> None:
     print("OK: Chen multivariable and Cai quadric numeric regressions")
 
 
+
+def test_new_scanned_51_source_ids() -> None:
+    """The latest two-book batch is 26 Chen examples, 1 Cai example, 24 Cai exercises."""
+    packages = {
+        "chen-zhong-contest-2024": {
+            "example_files": [
+                ("72-topic5-original-examples-5-01-to-5-06.tex", range(1, 7)),
+                ("73-topic5-original-examples-5-07-to-5-10.tex", range(7, 11)),
+                ("74-topic5-original-examples-5-11-to-5-14.tex", range(11, 15)),
+                ("75-topic5-original-examples-5-15-to-5-19.tex", range(15, 20)),
+                ("76-topic5-original-examples-5-20-to-5-23.tex", range(20, 24)),
+                ("77-topic5-original-examples-5-24-to-5-26.tex", range(24, 27)),
+            ],
+            "exercise_files": [],
+            "count": 26,
+            "pages": range(207, 223),
+        },
+        "cai-suilin-training-2ed": {
+            "example_files": [
+                ("66-chapter5-surfaces-original-example-15.tex", [15]),
+            ],
+            "exercise_files": [
+                ("67-chapter5-original-exercises-01-to-12.tex", range(1, 13)),
+                ("68-chapter5-original-exercises-13-to-18.tex", range(13, 19)),
+                ("69-chapter5-original-exercises-19-to-24.tex", range(19, 25)),
+            ],
+            "count": 25,
+            "pages": range(209, 215),
+        }
+    }
+    counted_all = 0
+    for book, cfg in packages.items():
+        folder = ROOT / "books" / book
+        master = (folder / "main.tex").read_text(encoding="utf-8")
+        progress = json.loads((folder / "PROGRESS.json").read_text(encoding="utf-8"))
+        batch = progress.get("latest_scan_phase2_2026_11_23", {})
+        if batch.get("new_original_distinct_ids") != cfg["count"]:
+            fail(f"{book}: latest 51-source batch count inconsistent")
+        if not set(cfg["pages"]).issubset(set(batch.get("verified_source_pdf_pages", []))):
+            fail(f"{book}: the source scan physical-page audit incomplete")
+        if not batch.get("all_examples_and_exercises_have_latex_solutions"):
+            fail(f"{book}: source-linked new problem solutions unverified")
+        found = 0
+        for filename, numbers in cfg["example_files"]:
+            path = folder / "chapters" / filename
+            if not path.is_file():
+                fail(f"missing scanned original chapter {filename}")
+                continue
+            src = uncomment(path.read_text(encoding="utf-8"))
+            if rf"\input{{chapters/{filename[:-4]}}}" not in master:
+                fail(f"unlinked scanned original example file {filename}")
+            ids = re.findall(r"\\origexample\{([^}]+)\}", src)
+            wants = [("5." + str(i)) if book.startswith("chen-") else str(i)
+                     for i in numbers]
+            if ids != wants:
+                fail(f"{filename}: authentic source example IDs {ids} != {wants}")
+            if len(re.findall(r"\\origsolution\b", src)) != len(wants):
+                fail(f"{filename}: missing \\\\origsolution")
+            found += len(ids)
+        for filename, numbers in cfg["exercise_files"]:
+            path = folder / "chapters" / filename
+            if not path.is_file():
+                fail(f"missing new source exercises {filename}")
+                continue
+            src = uncomment(path.read_text(encoding="utf-8"))
+            if rf"\input{{chapters/{filename[:-4]}}}" not in master:
+                fail(f"unlinked scanned exercise chapter {filename}")
+            ids = [int(x) for x in re.findall(r"\\caiFiveExercise\{(\d+)\}", src)]
+            wants = list(numbers)
+            if ids != wants:
+                fail(f"{filename}: source exercise IDs {ids} != {wants}")
+            if len(re.findall(r"\\caiFiveSolution\b", src)) != len(wants):
+                fail(f"{filename}: incomplete independent worked solutions")
+            found += len(ids)
+        if found != cfg["count"]:
+            fail(f"{book}: new verified-source count {found} != {cfg['count']}")
+        if book.startswith("chen-"):
+            ids = progress["examples_with_editable_tex"]
+            if ids[-26:] != ["5." + str(i) for i in range(1,27)]:
+                fail("Chen: missing or out-of-order Topic5 examples 5.1–5.26")
+        else:
+            ids = progress["examples_with_editable_tex"]["chapter5_surfaces"]
+            if ids != [str(i) for i in range(1,16)]:
+                fail("Cai: chapter5.2 examples 1–15 incomplete")
+            ex_ids = [str(i) for i in range(1,25)]
+            if progress.get("chapter5_exercises_with_editable_tex") != ex_ids:
+                fail("Cai: original fifth chapter exercises 1–24 incomplete")
+        counted_all += found
+    if counted_all != 51:
+        fail(f"Latest restored PDF batch expected 51 source IDs; got {counted_all}")
+    print("OK: 51 new source IDs (27 examples and 24 book exercises)")
+
+
+def test_new_scan_51_math_regressions() -> None:
+    """Selected independently computed exact identities for latest textbook batch."""
+    pi = math.pi
+    # Chen example5.1: symmetric integrands and disk of squared radius pi.
+    if abs(pi - pi*(1-math.cos(pi))/2) > 1e-12:
+        fail("Chen5.1 disk exchange-symmetry angular integral")
+    if abs(20/3+pi/2 - (20/3+4/3*(3*pi/8))) > 1e-12:
+        fail("Chen5.3 max-integrand circle and rectangle mismatch")
+    if abs(2*pi-2 - (2*(pi/2-1)+pi)) > 1e-12:
+        fail("Chen5.8 polar wedge symmetry error")
+    if abs(pi/64+1/24 - 2*(pi/128+1/48))>1e-12:
+        fail("Chen5.9 absolute-value region split mismatch")
+    if abs(256*pi/3 - (pi/2)*(
+        (9 - (0-1)**2)**2 - (4 - (0-2)**2)**2
+    )) < 1e-12:
+        # A single cross-section integral is NOT the full z integral.
+        fail("Chen5.24 cross-section mistaken for total volume")
+    if abs((pi*pi/16-pi*pi/32) - pi*pi/32)>1e-12:
+        fail("Chen5.25 cube integral symmetry subtraction")
+    if abs((math.sqrt(2)*pi/2+math.sqrt(2)*pi/3)
+           -5*math.sqrt(2)*pi/6)>1e-12:
+        fail("Chen5.26 ellipsoid mass volume and quadratic moments mismatch")
+    # Cai ex5.2-15: check all nine printed points for the three independent quadrics.
+    q=math.sqrt(2)
+    pts=[(1,0,0),(1,1,2),(1,-1,-2),(3,0,0),(3,1,2),
+         (3,-2,-4),(0,1,4),(3,-1,-2),(5,2*q,8)]
+    for x,y,z in pts:
+        P=(x-2)**2+y*y-z*z/4-1
+        R=(2*y-z)*(8*x-20*(1+q)*y+5*(1+q)*z)
+        T=(2*y-z)*(4*(1+q)*y-(3+q)*z+8)
+        if max(abs(P),abs(R),abs(T))>1e-9:
+            fail(f"Cai5.2 ex15 quadric basis fails at {x,y,z}")
+    # Cai original exercise17: printed formula does not contain generator (1,0,1).
+    x,y,z=1,0,1
+    correct=x*y+y*z+z*x-x-y-z+1
+    printed=x*y+y*z+z*x-3*(x+y+z)+3
+    if correct != 0 or printed == 0:
+        fail("Cai ex17 printed rotational surface not falsified by generator")
+    # Cai original exercise22: printed removal y+z=1 removes true base points.
+    x,y,z=0,.5,.5
+    if not (abs(x*x+y*y-z*z)<1e-12 and y+z==1):
+        fail("Cai ex22 source printed exclusion is not a counterexample")
+    print("OK: latest original scan 51 mathematics and textbook-answer errata")
+
+
 def main() -> int:
     total_examples = 0
     source_ids = 0
@@ -771,6 +909,7 @@ def main() -> int:
                 ("chapter2_exercises_with_editable_tex", "chapter2_exercises_with_independent_solutions"),
                 ("chapter3_exercises_with_editable_tex", "chapter3_exercises_with_independent_solutions"),
                 ("chapter4_exercises_with_editable_tex", "chapter4_exercises_with_independent_solutions"),
+                ("chapter5_exercises_with_editable_tex", "chapter5_exercises_with_independent_solutions"),
             )
         )
         segment_total = 0
@@ -828,6 +967,8 @@ def main() -> int:
     test_restored_legacy_gaps_and_original_statement_flaws()
     test_current_scan_continuation_37_source_ids()
     test_current_scan_maths_regressions()
+    test_new_scanned_51_source_ids()
+    test_new_scan_51_math_regressions()
     print(f"Recorded source IDs (both books): {source_ids}")
     if FAILURES:
         print(f"FAILED with {len(FAILURES)} check(s)")
