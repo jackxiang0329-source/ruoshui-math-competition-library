@@ -1,0 +1,137 @@
+% 蔡燧林第2版第4章4.2“可化成基本类型求解的问题”
+% 原扫描PDF物理页151--153；例1--6，所有公式为原生LaTeX。
+\section{可化成基本类型求解的问题}
+\subsection{变量变换、逆函数变换与降阶}
+
+\origexample{1}{151}
+求微分方程
+\[
+ \frac{\mathrm dy}{\mathrm dx}+\frac1x=xe^y
+\]
+的通解。
+\origsolution
+在 $x\ne0$ 的区间令 $z=e^{-y}>0$，
+则 $z'=-e^{-y}y'$，原方程变为
+\[
+ z'-\frac zx=-x.
+\]
+积分因子为 $1/x$，
+$(z/x)'=-1$，故 $z=x(C-x)$。
+在 $x(C-x)>0$ 的实值分支上
+$\boxed{y=-\ln(Cx-x^2)}$。
+直接求导可验证微分方程。
+
+\origexample{2}{151--152}
+求
+\[
+ \frac{\mathrm dy}{\mathrm dx}
+ =\frac{2xy}{x^2+y}
+\]
+的通解。
+\origsolution
+在 $y\ne0$ 的局部解支，把 $x$ 看作 $y$ 的函数，
+\[
+ \frac{\mathrm dx}{\mathrm dy}
+ =\frac{x}{2y}+\frac1{2x}.
+\]
+令 $z=x^2$，则
+\[
+ z'-\frac zy=1.
+\]
+积分因子为 $1/y$，得到
+$(z/y)'=1/y$，
+故
+\[
+ \boxed{x^2=y[\ln|y|+C]}.
+\]
+另由原方程直接检查 $y\equiv0$，
+在分母有定义的区间上亦为解。
+
+\origexample{3}{152}
+求
+\[
+ y''+(x+\sin y)(y')^3=0
+\]
+满足 $y(0)=0,y'(0)=2/3$ 的特解。
+\origsolution
+在初值邻域 $y'(0)\ne0$，可取反函数 $x=x(y)$，
+且
+\[
+ y'=\frac1{x_y},\qquad
+ y''=-\frac{x_{yy}}{x_y^3}.
+\]
+代入原方程后成为
+$x_{yy}-x=\sin y$。
+通解是
+\[
+ x=C_1e^y+C_2e^{-y}-\frac12\sin y.
+\]
+由 $x(0)=0$，有 $C_1+C_2=0$；
+又 $x_y(0)=1/y'(0)=3/2$，故
+$C_1-C_2-1/2=3/2$。
+解得 $C_1=1,C_2=-1$，所以特解的隐式式子为
+\[
+ \boxed{x=e^y-e^{-y}-\frac12\sin y}.
+\]
+
+\origexample{4}{152}
+求
+$\displaystyle y'=(y-x)^2+2$ 的通解。
+\origsolution
+令 $u=y-x$，则 $u'=y'-1=u^2+1$。
+由分离变量
+$\arctan u=x+C$，
+故
+$\boxed{y=x+\tan(x+C)}$
+（定义于任一避开正切极点的区间）。
+
+\origexample{5}{152--153}
+求
+\[
+ y'=2\left(\frac{y+2}{x+y-1}\right)^2
+\]
+的通解。
+\origsolution
+令 $X=x-3,Y=y+2$，则
+$y'=Y'=2[Y/(X+Y)]^2$。
+在 $Y\ne0$、$X+Y\ne0$ 的支上交换自变量，
+\[
+ \frac{\mathrm dX}{\mathrm dY}
+ =\frac{(X+Y)^2}{2Y^2}.
+\]
+令 $u=X/Y$，得到
+$u+Y u'=(u+1)^2/2$，
+即
+$\mathrm du/(1+u^2)=\mathrm dY/(2Y)$。
+积分后还原：
+\[
+ \boxed{2\arctan\frac{x-3}{y+2}
+       =\ln|y+2|+C}.
+\]
+等价地，在固定连续反正切支上可写为
+$2\arctan[(y+2)/(x-3)]=\ln(C_1/|y+2|)$。
+代换时除去的 $y\equiv-2$，在原方程分母非零的
+区间上还应单独列为解。
+
+\origexample{6}{153}
+验证
+$y_1=\sin x/x$ 是
+\[
+ y''+\frac2x y'+y=0
+\]
+的一个解，并求通解。
+\origsolution
+在 $x\ne0$ 处令 $u(x)=xy(x)$，
+计算
+\[
+ y''+\frac2x y'+y=\frac{u''+u}{x}.
+\]
+因此原方程等价于 $u''+u=0$，
+其通解为 $u=C_1\sin x+C_2\cos x$。
+所以
+\[
+ \boxed{y=\frac{C_1\sin x+C_2\cos x}{x}},
+ \qquad x\ne0.
+\]
+取 $C_1=1,C_2=0$ 即得题设特解。
+如需在 $x=0$ 作光滑延拓，需先令 $C_2=0$。
