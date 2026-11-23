@@ -263,6 +263,42 @@ def main() -> int:
         exercises = progress["exercise_statement_count"]
         if cumulative != examples + exercises:
             fail(f"{book}: progress totals inconsistent")
+        if count != examples:
+            fail(
+                f"{book}: actual linked \\origexample headers={count}, "
+                f"but progress declares {examples}"
+            )
+        segment_keys = (
+            (
+                ("exercises_with_editable_tex", "topic1_exercises_with_independent_solutions"),
+                ("topic2_exercises_with_editable_tex", "topic2_exercises_with_independent_solutions"),
+                ("topic3_exercises_with_editable_tex", "topic3_exercises_with_independent_solutions"),
+            )
+            if book.startswith("chen-")
+            else (
+                ("exercises_with_editable_tex", "chapter1_exercises_with_independent_solutions"),
+                ("chapter2_exercises_with_editable_tex", "chapter2_exercises_with_independent_solutions"),
+                ("chapter3_exercises_with_editable_tex", "chapter3_exercises_with_independent_solutions"),
+                ("chapter4_exercises_with_editable_tex", "chapter4_exercises_with_independent_solutions"),
+            )
+        )
+        segment_total = 0
+        for recorded_key, solution_key in segment_keys:
+            recorded_ids = progress.get(recorded_key)
+            solved_ids = progress.get(solution_key)
+            if not isinstance(recorded_ids, list) or not isinstance(solved_ids, list):
+                fail(f"{book}: missing exercise coverage manifest {recorded_key}/{solution_key}")
+                continue
+            if len(recorded_ids) != len(set(recorded_ids)):
+                fail(f"{book}: duplicate exercise IDs in {recorded_key}")
+            if set(recorded_ids) != set(solved_ids):
+                fail(f"{book}: mismatched exercise/solution IDs for {recorded_key}")
+            segment_total += len(recorded_ids)
+        if segment_total != exercises:
+            fail(
+                f"{book}: sum of exercise coverage manifests={segment_total}, "
+                f"but exercise statement count={exercises}"
+            )
         source_ids += cumulative
         total_examples += count
         print(
