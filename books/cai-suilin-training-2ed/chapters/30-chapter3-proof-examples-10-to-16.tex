@@ -1,0 +1,160 @@
+% 蔡燧林《高等数学竞赛培训教程（第2版）》
+% 第三章3.2证明题例10--16，原扫描PDF物理页108--111。
+\subsection{积分与导数估计（续）}
+
+\origexample{10}{108--109}
+设 $f\in C^2[a,b]$，$f(a)=f(b)=0$，
+并且 $f(x)\ne0$（$a<x<b$）。证明广义积分
+\[
+ \int_a^b\left|\frac{f''(x)}{f(x)}\right|\mathrm dx
+ \ge\frac4{b-a}.
+\]
+\origsolution
+若该非负广义积分发散，则结论显然。
+设积分收敛，取 $x_0\in(a,b)$ 使
+$|f(x_0)|=\max_{[a,b]}|f|=:M>0$，
+则 $f'(x_0)=0$。
+在 $[a,x_0]$ 与 $[x_0,b]$ 分别用中值定理，
+得 $\xi_1<x_0<\xi_2$，且
+\[
+ f'(\xi_1)=\frac{f(x_0)}{x_0-a},\qquad
+ f'(\xi_2)=-\frac{f(x_0)}{b-x_0}.
+\]
+于是
+\[
+ \begin{aligned}
+ \int_a^b\left|\frac{f''}{f}\right|\mathrm dx
+ &\ge \frac1M\int_{\xi_1}^{\xi_2}|f''|\,\mathrm dx\\
+ &\ge\frac{|f'(\xi_2)-f'(\xi_1)|}{M}\\
+ &=\frac1{x_0-a}+\frac1{b-x_0}
+ =\frac{b-a}{(x_0-a)(b-x_0)}
+ \ge\frac4{b-a},
+ \end{aligned}
+\]
+最后用 $(x_0-a)(b-x_0)\le(b-a)^2/4$。
+
+\origexample{11}{109}
+比较
+$\displaystyle\int_0^{\pi/4}\frac{\tan x}{x}\,\mathrm dx$
+与 $1$ 的大小。
+\origsolution
+令 $h(x)=\tan x/x$（$x>0$）。因
+\[
+ h'(x)=\frac{x\sec^2x-\tan x}{x^2}
+ =\frac{2x-\sin2x}{2x^2\cos^2x}>0,
+\]
+所以在 $0<x<\pi/4$ 有
+$h(x)<h(\pi/4)=4/\pi$。
+积分可得
+\[
+ \boxed{\int_0^{\pi/4}\frac{\tan x}{x}\,\mathrm dx
+ <\int_0^{\pi/4}\frac4\pi\,\mathrm dx=1}.
+\]
+
+\origexample{12}{109}
+比较
+\[
+ I_2=\int_0^1(e^{x^2}+e^{-x^2})\,\mathrm dx,\qquad
+ I_3=\int_0^1(e^{x^3}+e^{-x^3})\,\mathrm dx.
+\]
+\origsolution
+函数 $q(u)=e^u+e^{-u}=2\cosh u$
+在 $u>0$ 严格递增。
+对 $0<x<1$，有 $x^2>x^3>0$，
+故 $q(x^2)>q(x^3)$。积分得到
+$\boxed{I_2>I_3}$。
+
+\origexample{13}{109--110}
+证明
+\[
+ \sqrt{1-e^{-1}}
+ <\frac1{\sqrt\pi}\int_{-1}^{1}e^{-x^2}\,\mathrm dx
+ <\sqrt{1-e^{-2}}.
+\]
+并由此给出高斯函数泰勒积分级数的双边界。
+\origsolution
+记 $I=\int_{-1}^{1}e^{-x^2}\mathrm dx>0$。
+则
+\[
+ I^2=\iint_{[-1,1]^2}e^{-(x^2+y^2)}\,\mathrm dx\,\mathrm dy.
+\]
+半径 $1$ 的圆盘严格包含于正方形，
+后者严格包含于半径 $\sqrt2$ 的圆盘；
+由于被积函数严格为正，极坐标计算给出
+\[
+ \pi(1-e^{-1})<I^2<\pi(1-e^{-2}).
+\]
+开平方即得所证的不等式。
+又逐项积分一致收敛的指数级数，
+\[
+ I=2\sum_{n=0}^{\infty}\frac{(-1)^n}{n!(2n+1)},
+\]
+所以
+\[
+ \sqrt{\pi(1-e^{-1})}
+ <\sum_{n=0}^{\infty}\frac{2(-1)^n}{n!(2n+1)}
+ <\sqrt{\pi(1-e^{-2})}.
+\]
+
+\origexample{14}{110}
+设 $a\in\mathbb R$，证明
+\[
+ \int_a^{a+2\pi}\ln(2+\cos x)\cos x\,\mathrm dx>0.
+\]
+\origsolution
+被积函数以 $2\pi$ 为周期，积分与 $a$ 无关。
+对 $\ln(2+\cos x)\sin x$ 分部积分，
+\[
+ \begin{aligned}
+ I&=\bigl[\ln(2+\cos x)\sin x\bigr]_a^{a+2\pi}
+  +\int_a^{a+2\pi}\frac{\sin^2x}{2+\cos x}\,\mathrm dx\\
+ &=\int_a^{a+2\pi}\frac{\sin^2x}{2+\cos x}\,\mathrm dx>0.
+ \end{aligned}
+\]
+分母为正，被积函数不恒为零，故严格大于零。
+
+\origexample{15}{111}
+证明
+\[
+ \left|\int_{2015}^{2016}\sin(x^2)\,\mathrm dx\right|
+ <\frac1{2015}.
+\]
+\origsolution
+使用 $\sin(x^2)\mathrm dx=-(2x)^{-1}\mathrm d(\cos x^2)$，
+分部积分得
+\[
+ I=-\left[\frac{\cos(x^2)}{2x}\right]_{2015}^{2016}
+ -\int_{2015}^{2016}\frac{\cos(x^2)}{2x^2}\,\mathrm dx.
+\]
+由三角不等式，
+\[
+ |I|\le\frac1{2\cdot2015}+\frac1{2\cdot2016}
+ +\frac12\left(\frac1{2015}-\frac1{2016}\right)
+ =\frac1{2015}.
+\]
+因为 $\cos(x^2)$ 在整个非退化区间内不恒为
+同一个 $+1$ 或 $-1$，上述绝对值估计严格，
+故 $|I|<1/2015$。
+
+\origexample{16}{111}
+求最小常数 $C$，使对所有 $f\in C[0,1]$ 有
+\[
+ \int_0^1f(\sqrt x)\,\mathrm dx
+ \le C\int_0^1|f(x)|\,\mathrm dx.
+\]
+\origsolution
+令 $x=t^2$，得
+\[
+ \int_0^1f(\sqrt x)\,\mathrm dx
+ =2\int_0^1tf(t)\,\mathrm dt
+ \le2\int_0^1|f(t)|\,\mathrm dt.
+\]
+所以 $C=2$ 可行。
+取连续函数 $f_n(t)=t^n\ge0$，则
+\[
+ \frac{\int_0^1f_n(\sqrt x)\,\mathrm dx}
+ {\int_0^1|f_n(x)|\,\mathrm dx}
+ =\frac{2(n+1)}{n+2}\longrightarrow2.
+\]
+故任何 $C<2$ 不可行，最小值
+$\boxed{C_{\min}=2}$。
