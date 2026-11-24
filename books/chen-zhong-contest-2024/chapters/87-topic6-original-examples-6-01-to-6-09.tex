@@ -2,6 +2,7 @@
 \section{专题六：曲线积分与曲面积分}
 \subsection{曲线积分与格林公式（原例6.1--6.9）}
 \origexample{6.1}{241}
+\textit{（原书来源：湖南大学2021年竞赛题）}\par
 球面 $(x-1)^2+(y+1)^2+z^2=a^2$（$a>0$）与平面 $x+y+z=0$ 交于 $L$，求 $\oint_L x^2\,ds$。
 \origsolution
 令 $(u,v,w)=(x-1,y+1,z)$，交线为半径 $a$ 的圆 $u+v+w=0$。中心对称给出 $\oint u\,ds=0$；轮换坐标保持圆与弧长不变，故三个平方积分相同，其和为 $2\pi a^3$。于是
@@ -9,24 +10,63 @@
 \oint_L x^2ds=2\pi a+\frac{2\pi a^3}{3}=\boxed{2\pi a(1+a^2/3)}.
 \]
 \origexample{6.2}{241--242}
+\textit{（原书来源：精选题）}\par
 设分段光滑有向曲线 $\Gamma$ 经 $C^1$ 映射 $x=\varphi(u,v),y=\psi(u,v)$ 一一对应到同向的分段光滑曲线 $L$。对于 $L$ 上连续的 $P,Q$，证明第二类曲线积分的换元公式
 \[
 \int_L Pdx+Qdy=\int_\Gamma (P\circ T)d\varphi+(Q\circ T)d\psi,
 \quad T=(\varphi,\psi).
 \]
 \origsolution
-在每一光滑参数段 $\gamma(t)=(u(t),v(t))$ 上，$L$ 的同向参数为 $T\circ\gamma$。链式法则给出 $x'=\varphi_u u'+\varphi_v v'$ 与 $y'=\psi_u u'+\psi_v v'$。将二式代入 $\int(Px'+Qy')dt$，逐段相加即得公式。这里 $d\varphi=\varphi_u du+\varphi_v dv$，$d\psi=\psi_u du+\psi_v dv$；无须假设面积雅可比非零。
+在每一光滑参数段 $\gamma(t)=(u(t),v(t))$ 上，$L$ 的同向参数为 $T\circ\gamma$。链式法则给出 $x'=\varphi_u u'+\varphi_v v'$ 与 $y'=\psi_u u'+\psi_v v'$。将二式代入 $\int(Px'+Qy')dt$，逐段相加即得公式。这里 $d\varphi=\varphi_u du+\varphi_v dv$，$d\psi=\psi_u du+\psi_v dv$；无须假设面积雅可比非零。原书将该换元公式列为后续例6.3方法二的基础；其核心是有向曲线参数的复合，而不是二维面积换元。
 \origexample{6.3}{242--243}
+\textit{（原书来源：精选题）}\par
 设 $L$ 为 $D=\{x/2\le y\le2x,\ 1\le xy\le2\}$ 的正向边界，求
 \[
 \oint_L e^{x^2y^2}\big[(y-1/x)dx+(x+1/y)dy\big].
 \]
 \origsolution
-域内 $x,y>0$。令 $u=xy,v=y/x$，则 $D$ 对应矩形 $1\le u\le2,1/2\le v\le2$，且 $\partial(u,v)/\partial(x,y)=2v>0$，保持正向。原微分形式化为 $e^{u^2}(du+dv/v)$。两条水平边的 $du$ 积分抵消，垂直边相减得
+域内 $x,y>0$。令 $u=xy,v=y/x$，则 $D$ 对应矩形 $1\le u\le2,1/2\le v\le2$，逆变换为 $x=\sqrt{u/v},y=\sqrt{uv}$，在 $u,v>0$ 时光滑且一一对应，$\partial(u,v)/\partial(x,y)=2v>0$，保持正向。原微分形式化为 $e^{u^2}(du+dv/v)$。两条水平边分别沿 $u$ 增加和减少方向，$du$ 积分抵消，垂直边相减得
 \[
 \boxed{(e^4-e)\ln4=2e(e^3-1)\ln2}.
 \]
+\begin{center}
+\begin{tikzpicture}[scale=1.65]
+\begin{scope}
+\fill[blue!10] (1.414214,.707107)--(2,1)
+ plot[domain=2:1,samples=45] (\x,{2/\x})
+ --(.707107,1.414214) plot[domain=.707107:1.414214,samples=45] (\x,{1/\x})--cycle;
+\draw[->] (0,0)--(2.35,0) node[right] {$x$};
+\draw[->] (0,0)--(0,2.35) node[above] {$y$};
+\draw[thin] (0,0)--(1.12,2.24) node[above] {$y=2x$};
+\draw[thin] (0,0)--(2.25,1.125) node[right] {$y=x/2$};
+\draw[thick,domain=.707107:1.414214,samples=45] plot (\x,{1/\x});
+\draw[thick,domain=1:2,samples=45] plot (\x,{2/\x});
+\draw[thick,->] (1.414214,.707107)--(2,1);
+\draw[thick,->] (1,2)--(.707107,1.414214);
+\node at (1.18,1.15) {$D$};
+\node[below] at (1.414214,.707107) {$A$};
+\node[right] at (2,1) {$B$};
+\node[above left] at (1,2) {$C$};
+\node[left] at (.707107,1.414214) {$E$};
+\end{scope}
+\begin{scope}[xshift=3.05cm]
+\fill[blue!10] (1,.5) rectangle (2,2);
+\draw[->] (0,0)--(2.3,0) node[right] {$u$};
+\draw[->] (0,0)--(0,2.3) node[above] {$v$};
+\draw[thick,->] (1,.5)--(2,.5);
+\draw[thick,->] (2,.5)--(2,2);
+\draw[thick,->] (2,2)--(1,2);
+\draw[thick,->] (1,2)--(1,.5);
+\draw[dashed] (1,0)--(1,.5) (2,0)--(2,.5) (0,.5)--(1,.5) (0,2)--(1,2);
+\node[below] at (1,0) {$1$};\node[below] at (2,0) {$2$};
+\node[left] at (0,.5) {$1/2$};\node[left] at (0,2) {$2$};
+\node at (1.5,1.25) {$D'$};
+\end{scope}
+\end{tikzpicture}
+\par\small 原积分域及换元后的矩形（据例6.3原书图(a)、(b)重绘）。
+\end{center}
 \origexample{6.4}{243--244}
+\textit{（原书来源：精选题）}\par
 用格林公式重新求解例6.3。
 \origsolution
 记该题两个系数为 $P,Q$。在闭域的开邻域内均光滑，直接求导得 $Q_x-P_y=4xy e^{x^2y^2}$。格林公式及上题换元给出
@@ -36,17 +76,19 @@
 =\boxed{(e^4-e)\ln4}.
 \]
 \origexample{6.5}{244}
+\textit{（原书来源：江苏省1998年竞赛题）}\par
 设 $\varphi'$ 连续且 $\varphi(0)=0$。曲线 $AB$ 为极坐标 $\rho=a(1-\cos\theta)$，$a>0$，$\theta$ 从 $0$ 至 $\pi$。求
 \[
 \int_{AB}[\varphi(y)e^x-\pi y]dx+[\varphi'(y)e^x-\pi]dy.
 \]
 \origsolution
-$\varphi(y)e^xdx+\varphi'(y)e^xdy=d(e^x\varphi(y))$，端点均在 $x$ 轴，故其积分为零；$-\pi\,dy$ 亦积分为零。补上从 $B=(-2a,0)$ 到 $A=(0,0)$ 的线段，$-\pi ydx$ 在其上为零。闭线正向，格林公式得 $\pi$ 倍面积，即
+$\varphi(y)e^xdx+\varphi'(y)e^xdy=d(e^x\varphi(y))$，端点均在 $x$ 轴，故其积分为零；$-\pi\,dy$ 亦积分为零。补上从 $B=(-2a,0)$ 到 $A=(0,0)$ 的线段，$-\pi ydx$ 在其上为零。由 $\theta$ 从0增至 $\pi$，曲线绕上侧由原点至 $(-2a,0)$，再沿横轴向右返回，内部在行进方向左侧，故闭线正向。格林公式得 $\pi$ 倍面积，即
 \[
 \frac{\pi a^2}{2}\int_0^\pi(1-\cos\theta)^2d\theta=\boxed{3a^2\pi^2/4}.
 \]
 这样不要求 $\varphi''$ 存在。
 \origexample{6.6}{244--245}
+\textit{（原书来源：江苏省2008年竞赛题）}\par
 $\Gamma$ 为圆 $x^2+y^2=2x$ 的上半圆，从 $(0,0)$ 到 $(2,0)$。连续函数 $f$ 满足
 \[
 f(x)=x^2+\int_\Gamma y[f(x)+e^x]dx+(e^x-xy^2)dy
@@ -61,8 +103,9 @@ c=\iint_D(x^2+y^2+c)\,dxdy.
 \[
 \boxed{f(x)=x^2+\frac{3\pi}{2(2-\pi)}}.
 \]
-代回上述等式验证充分性。
+反向将 $c=3\pi/[2(2-\pi)]$ 代入 $3\pi/4+c\pi/2$，结果仍为 $c$，故此候选满足原积分方程。
 \origexample{6.7}{245}
+\textit{（原书来源：江苏省2020年竞赛题）}\par
 沿 $L:y=-\cos(\pi x)$ 从 $(-1,1)$ 到 $(1,1)$，求
 \[
 \int_L \frac{y\,dx-(x-y^2)\,dy}{x^2+y^2}.
@@ -74,17 +117,19 @@ c=\iint_D(x^2+y^2+c)\,dxdy.
 \]
 （连续奇函数）。总值 $\boxed{-3\pi/2}$。
 \origexample{6.8}{245--246}
+\textit{（原书来源：东南大学2015年竞赛题）}\par
 $C:x^2+y^2=1$ 取逆时针方向，计算
 \[
 \oint_C\frac{e^y}{x^2+y^2}[(x\sin x+y\cos x)dx+(y\sin x-x\cos x)dy].
 \]
 \origsolution
-记 $r^2=x^2+y^2$，微分形式在 $r>0$ 可写为 $e^y(\sin x\,dr/r-\cos x\,d\theta)$。其外微分为零：令 $A=e^y\sin x,B=e^y\cos x$，则 $A_\theta=-r B_r$（代入 $x=r\cos\theta,y=r\sin\theta$ 可验证），故 $\partial_r(-B)-\partial_\theta(A/r)=0$。在环域应用格林公式，原积分等于逆时针小圆 $r=\varepsilon$ 上的积分
+记 $r^2=x^2+y^2$，微分形式在 $r>0$ 可写为 $e^y(\sin x\,dr/r-\cos x\,d\theta)$。其外微分为零：令 $A=e^y\sin x,B=e^y\cos x$，直接求导得 $A_\theta=e^y(x\sin x-y\cos x)$，$r B_r=e^y(y\cos x-x\sin x)$，所以 $A_\theta=-r B_r$，故 $\partial_r(-B)-\partial_\theta(A/r)=0$。在环域应用格林公式，原积分等于逆时针小圆 $r=\varepsilon$ 上的积分
 \[
 -\int_0^{2\pi}e^{\varepsilon\sin\theta}\cos(\varepsilon\cos\theta)d\theta.
 \]
 被积函数一致趋于 $1$，故结果 $\boxed{-2\pi}$。不得直接跨越原点应用格林公式。
-\origexample{6.9}{246}
+\origexample{6.9}{246--247}
+\textit{（原书来源：江苏省2017年竞赛题）}\par
 将圆 $\Gamma:x^2+y^2=4$ 上的弧长积分
 \[
 \int_\Gamma\frac{x^2+y(y-1)}{x^2+(y-1)^2}ds
