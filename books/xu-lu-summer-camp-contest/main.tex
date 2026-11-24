@@ -222,8 +222,8 @@ $c_n=\pi-\pi^7/(322560n^6)+O(n^{-8})$。于是 $|c_n-\pi|/|a_n-\pi|\to0$，且�
 \sum_{n=1}^\infty\frac{\sqrt m}{\sqrt n(m+n)}\le\pi,\qquad
 \sum_{m,n\ge1}\frac{a_ma_n}{m+n}\le\pi\sum_{n\ge1}a_n^2.
 \]
-\sol 固定 $m$，函数 $h(t)=\sqrt m/(\sqrt t(m+t))$ 在 $(0,\infty)$ 递减，故级数不超过 $\int_0^\infty h(t)dt=\pi$（令 $t=mu^2$）。对有限双和用
-$2a_ma_n\le a_m^2\sqrt{m/n}+a_n^2\sqrt{n/m}$，利用对称性及第一问得上界 $\pi\sum a_m^2$。再以非负项单调收敛令截断趋于无穷，即得第二问。
+\sol 固定 $m$，函数 $h(t)=\sqrt m/(\sqrt t(m+t))$ 在 $(0,\infty)$ 递减，故对每个整数 $n\ge1$，有 $h(n)<\int_{n-1}^{n}h(t)\,dt$（首个区间按反常积分理解，零点附近为 $O(t^{-1/2})$），故级数严格小于 $\int_0^\infty h(t)dt=\pi$（令 $t=mu^2$）；严格性可由首个区间的正差保持到极限。对有限双和用
+$2a_ma_n\le a_m^2\sqrt{m/n}+a_n^2\sqrt{n/m}$，利用对称性及第一问得上界 $\pi\sum a_m^2$。再以非负项单调收敛令截断趋于无穷，即得第二问。事实上，令 $w_m=\sum_{n\ge1}\sqrt{m/n}/(m+n)<\pi$，上述有限和估计的极限给 $\sum_{m,n\ge1}a_ma_n/(m+n)\le\sum_m a_m^2w_m$。若至少一个 $a_m>0$，右端严格小于 $\pi\sum_m a_m^2$，故第二问等号当且仅当所有 $a_m=0$。
 \prob{5（17分）} 对 $a,b>0$ 证明 $2ab\le e^{a-1}+a\ln a+e^{b-1}+b\ln b$，并求等号条件。
 \sol 指数函数凸性给 $e^x\ge b+b(x-\ln b)$，等号当且仅当 $x=\ln b$。取 $x=a-1$，得 $ab\le e^{a-1}+b\ln b$；交换 $a,b$ 再相加。等号要求 $\ln b=a-1,\ln a=b-1$。两式相减得 $\ln a-\ln b=b-a$，由严格单调性知 $a=b$。再由 $\ln a\le a-1$ 等号仅在1成立，故 $a=b=1$。
 \src{28（印刷第20页）}
@@ -330,7 +330,7 @@ $\|p_i-m\|^2=\tfrac12(\|p_i-c_1\|^2+\|p_i-c_2\|^2)-\|c_1-c_2\|^2/4<r^2$。
 \prob{4（20分）} $\ell^2(\mathbb C)$ 上 $Ax=(a_jx_j)_{j\ge1}$，$(a_j)$ 有界。求紧算子、闭值域的充要条件。
 \sol 紧性等价于 $a_j\to0$：充分性由有限秩截断在算子范数收敛，必要性由若不趋零则存在互异 $j_k$ 使 $|a_{j_k}|\ge\varepsilon$，对应 $Ae_{j_k}$ 两两距离至少 $\sqrt2\varepsilon$。令 $J=\{j:a_j\ne0\}$，闭值域等价于 $J$ 为空或 $\inf_{j\in J}|a_j|>0$。充分时值域为闭坐标子空间 $\ell^2(J)$；必要时限制 $A$ 于该子空间为到闭值域的有界双射，由有界逆定理得正的范数下界，取单位坐标向量即得。
 \prob{5（20分）} 设 $R$ 为含单位元的交换整环，$\delta:R\to\mathbb Z_{\ge0}$ 满足 $\delta(a)=0$ 当且仅当 $a=0$，$\delta(ab)=\delta(a)\delta(b)$，且对任意 $a,b\in R,b\ne0$，存在 $q,r\in R$ 使 $a=qb+r,\delta(r)<\delta(b)$。再假设 $\delta(a+b)\le\max(\delta(a),\delta(b))$。证明 $R$ 或为域，或为域上一元多项式环。
-\sol $\delta(1)=1$，单位的 $\delta$ 值为1；若 $\delta(a)=1$，将1除以 $a$ 时余数必为0，故 $a$ 为单位。于是 $K=\{0\}\cup\{a:\delta(a)=1\}$ 由各性质构成子域。若 $R\ne K$，选非单位 $t$ 使 $d=\delta(t)>1$ 最小。任意 $a=qt+r$，$\delta(r)<d$，故 $r\in K$。若 $q\ne0$，则 $\delta(qt)>\delta(r)$；超三角不等式及反向分解给 $\delta(a)=d\delta(q)$，因此 $\delta(q)<\delta(a)$。反复除法终止，得 $R=K[t]$。非零多项式的最高项 $\delta$ 值 $d^m$ 严格超过其余项，故整个和的 $\delta$ 值为 $d^m>0$，即 $t$ 超越于 $K$，得 $R\cong K[X]$。
+\sol $\delta(1)=1$，单位的 $\delta$ 值为1；若 $\delta(a)=1$，将1除以 $a$ 时余数必为0，故 $a$ 为单位。又 $\delta(-1)^2=\delta(1)=1$，所以 $\delta(-a)=\delta(a)$。集合 $K=\{0\}\cup\{a:\delta(a)=1\}$ 含 $0,1$，由超三角不等式对加法封闭（和的范数至多1），对负元及乘法封闭，非零元素的逆元仍有范数1，故为子域。若 $\delta(u)>\delta(v)$，从 $\delta(u+v)\le\delta(u)$ 与 $\delta(u)=\delta((u+v)-v)\le\max(\delta(u+v),\delta(v))$ 得 $\delta(u+v)=\delta(u)$，以下反复使用此结论。若 $R\ne K$，选非单位 $t$ 使 $d=\delta(t)>1$ 最小。任意 $a=qt+r$，$\delta(r)<d$，故 $r\in K$。若 $q\ne0$，则 $\delta(qt)>\delta(r)$；超三角不等式及反向分解给 $\delta(a)=d\delta(q)$，因此 $\delta(q)<\delta(a)$。反复除法终止，得 $R=K[t]$。非零多项式的最高项 $\delta$ 值 $d^m$ 严格超过其余项，故整个和的 $\delta$ 值为 $d^m>0$，即 $t$ 超越于 $K$，得 $R\cong K[X]$。
 \section{第二试}
 \src{32--33（印刷第24--25页）}
 \prob{1（25分）} 求 $[f(x)]^3-\int_0^x f(t)\,dt=0$（$x\ge0$）所有连续解。
