@@ -5,6 +5,8 @@ $f$ 连续，把 $\int_0^1dx\int_0^xdy\int_0^yf(z)dz$ 化为单个定积分。
 \origsolution
 积分域 $0\le z\le y\le x\le1$。固定 $z$ 时，$(x,y)$ 截面为直角三角形，面积 $(1-z)^2/2$，故由 Fubini 定理
 $\boxed{I=\frac12\int_0^1(1-z)^2f(z)dz}$。
+\origcomment
+推广到 $n$ 层嵌套积分：$0\le t_1\le\cdots\le t_n\le b$，固定 $t_1=t$ 后其余变量的单纯形体积为 $(b-t)^{n-1}/(n-1)!$（将边长 $b-t$ 的立方体按坐标大小划分成 $(n-1)!$ 个等体积区域）。故积分为 $\int_0^b f(t)(b-t)^{n-1}dt/(n-1)!$，与本章习题30的重复积分公式相呼应。
 \origexample{3}{264}
 求
 $\int_0^1dx\int_0^{\sqrt{1-x^2}}dy\int_{\sqrt{x^2+y^2}}^{\sqrt{2-x^2-y^2}}\sqrt{x^2+y^2+z^2}\,dz$。
@@ -14,7 +16,13 @@ $I=(\pi/2)(1-\sqrt2/2)\int_0^{\sqrt2}\rho^3d\rho=\boxed{\pi(2-\sqrt2)/4}$。
 \origexample{4}{264--265}
 $\Omega=\{z\le\sqrt{x^2+y^2}\le\sqrt3z,\ 0\le z\le4\}$，求 $\iiint_\Omega z\,dV$。
 \origsolution
-高度 $z$ 的截面是外半径 $\sqrt3z$、内半径 $z$ 的圆环，面积 $2\pi z^2$。故 $I=2\pi\int_0^4z^3dz=\boxed{128\pi}$。若先积 $z$，则投影半径 $r$ 在 $[0,4\sqrt3]$，上下界为 $r/\sqrt3,\min(r,4)$，须在 $r=4$ 分段，避免积分域遗漏。
+高度 $z$ 的截面是外半径 $\sqrt3z$、内半径 $z$ 的圆环，面积 $2\pi z^2$。故 $I=2\pi\int_0^4z^3dz=\boxed{128\pi}$。若先积 $z$，则投影半径 $r$ 在 $[0,4\sqrt3]$，上下界为 $r/\sqrt3,\min(r,4)$，须在 $r=4$ 分段，避免积分域遗漏。直接验算：
+\[
+I=\pi\int_0^4 r(r^2-r^2/3)dr+
+\pi\int_4^{4\sqrt3}r(16-r^2/3)dr
+=\frac{128\pi}3+\frac{256\pi}3=128\pi.
+\]
+原书还采用球坐标，此时 $\pi/4\le\phi\le\pi/3,\ 0\le\rho\le4\sec\phi$，得到 $I=128\pi\int_{\pi/4}^{\pi/3}\sin\phi/\cos^3\phi\,d\phi=128\pi$。
 \origexample{5}{265--267}
 $a,b,c,A,B,C>0$，$\Omega:x^2/A^2+y^2/B^2+z^2/C^2\le1$，求 $\iiint_\Omega(x/a+y/b+z/c)^2dV$。
 \origsolution
@@ -26,7 +34,7 @@ $a,b,c,A,B,C>0$，$\Omega:x^2/A^2+y^2/B^2+z^2/C^2\le1$，求 $\iiint_\Omega(x/a+
 $a,b>0,D:x^2/a^2+y^2/b^2\le1$，求 $\iint_D\sqrt{1-x^2/a^2-y^2/b^2}\,dxdy$。
 \origsolution
 该积分为椭球 $x^2/a^2+y^2/b^2+z^2\le1$ 的上半实体体积。经线性缩放，体积倍率 $ab$，故为 $\boxed{2\pi ab/3}$。亦可取 $x=ar\cos\theta,y=br\sin\theta$，直接得 $2\pi ab\int_0^1r\sqrt{1-r^2}dr=2\pi ab/3$。
-\origexample{7}{267--268}
+\origexample{7}{267--269}
 $A,B,R>0$，求球面 $x^2+y^2+z^2=2Rz$ 与锥面 $z=\sqrt{Ax^2+By^2}$ 围成的 $z\ge0$ 区域体积。
 \origsolution
 原书所取区域为球内且锥内（$z\ge\sqrt{Ax^2+By^2}$）。设 $p=A+1,q=B+1$，球坐标中 $0\le\rho\le2R\cos\phi$，$0\le\phi\le\phi_0(\theta)$，其中 $\cot^2\phi_0=A\cos^2\theta+B\sin^2\theta$。令 $h=p\cos^2\theta+q\sin^2\theta$，则 $\cos^2\phi_0=1-1/h$。积分得
@@ -43,4 +51,4 @@ $\int h^{-2}d\theta=-(\partial_p+\partial_q)J=\pi(p^{-1}+q^{-1})/\sqrt{pq}$。
 \boxed{V=\frac{8\pi R^3}{3\sqrt{(A+1)(B+1)}}
 \left[1-\frac14\left(\frac1{A+1}+\frac1{B+1}\right)\right]}.
 \]
-若题意改为球内锥外，则为互补实体，体积 $4\pi R^3/3-V$；不应混淆两个围成区域。
+原书次页给出特例 $A=B=1$：代入 $p=q=2$ 得 $V=\pi R^3$，与直接计算 $\phi_0=\pi/4$ 的球坐标积分一致。若题意改为球内锥外，则为互补实体，体积 $4\pi R^3/3-V$；不应混淆两个围成区域。
