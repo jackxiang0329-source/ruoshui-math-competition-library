@@ -63,6 +63,9 @@ a^{\xi_n}\ln a\frac{n}{n+1}\to\ln a.
 \]
 \prob{习题3} 求 $\displaystyle\lim_{n\to\infty}\prod_{j=0}^n(1+2^{-2^j})$。
 \sol 由 $(1-t)\prod_{j=0}^n(1+t^{2^j})=1-t^{2^{n+1}}$，取 $t=1/2$ 得极限 $2$。
+\prob{习题4} 设 $x_n=1+\frac1{1+1}+\frac1{1+2}+\cdots+\frac1{1+2+\cdots+n}$，求 $\lim x_n$。
+\sol 重新核对 PDF 第23页放大图，第一项额外为 $1/(1+1)=1/2$，从分母 $1+2$ 起才按三角数通项。对 $n\ge2$，
+$x_n=1+1/2+\sum_{k=2}^n2/[k(k+1)]=5/2-2/(n+1)$，故极限 $5/2$。PDF 第29页印刷答案亦为 $5/2$，已消除前次待校勘项。
 \prob{习题5} 求 $\displaystyle\lim_{n\to\infty}\sin(\pi\sqrt{n^2+1})$。
 \sol 令 $h_n=\pi/(\sqrt{n^2+1}+n)\to0$，则 $\sin(\pi n+h_n)=(-1)^n\sin h_n\to0$。
 \prob{习题6} 当 $0<\lambda<1$ 时求 $\lim((n+1)^\lambda-n^\lambda)$。
@@ -112,7 +115,6 @@ $\prod_{j=1}^n\cos(\theta/2^j)=\sin\theta/(2^n\sin(\theta/2^n))$，极限为 $\s
 \sol $d_{n+1}=-d_n/(2n)$，故 $d_n=(b-a)(-1/2)^{n-1}/(n-1)!$。累加绝对收敛的指数级数，得极限 $a+(b-a)e^{-1/2}$。
 \prob{习题23} 设 $u_1=b,\ u_{n+1}=u_n^2+(1-2a)u_n+a^2$，求收敛条件及极限。
 \sol 令 $v_n=u_n-a$，则 $v_{n+1}=v_n+v_n^2$。若 $-1\le v_1\le0$，区间 $[-1,0]$ 在迭代下不变，且序列递增有上界，极限满足 $L^2=0$，故 $L=0$。若 $v_1>0$，数列递增且不可能具有有限极限；若 $v_1<-1$，第二项为正，归入上一情形。因此充要条件 $a-1\le b\le a$，极限为 $a$。
-\par\noindent\textbf{待校勘：} 本节习题4原扫描的首两分母与末项通项写法不统一，暂不录入计数，需与印刷解答对读后确定通项。
 
 \src{25（印刷第13页）}
 \prob{习题24} $x_1=\sqrt5,\ x_{n+1}=x_n^2-2$，求 $\lim(x_1\cdots x_n)/x_{n+1}$。
@@ -187,4 +189,45 @@ $x_n=L(1+cq^n)/(1-cq^n)$，$c=(1-L)/(1+L)=q$。故 $x_n\to L$，且 $x_n-L\sim 2
 \sol 写为 $x^x[1-\exp(x\ln(\sin x/x))]/x^3$。由 $\ln(\sin x/x)=-x^2/6+O(x^4)$，以及 $x^x\to1$，得到 $1/6$。
 \prob{习题54} 求 $\lim_{x\to0}[\sin x-\sin(\sin x)]\sin x/x^4$。
 \sol 令 $u=\sin x$，有 $u-\sin u\sim u^3/6$，$u/x\to1$，故极限为 $1/6$。
+
+\prob{习题55} 求曲线的渐近线：(1) $y=x\arctan x$；(2) $y=xe^{x^{-2}}$；(3) $y=x^{1+x}/(1+x)^x$。
+\sol (1) 当 $x\to\pm\infty$，$\arctan x=\pm\pi/2-1/x+O(x^{-3})$，故斜渐近线 $y=\pm\pi x/2-1$。(2) $y-x=x(e^{1/x^2}-1)\to0$，故斜渐近线 $y=x$；当 $x\to0^\pm$，$|x|e^{1/x^2}\to+\infty$，故垂直渐近线 $x=0$。(3) 按实幂函数通常定义取 $x>0$，$y=x\exp[-x\ln(1+1/x)]=x/e+1/(2e)+O(x^{-1})$，故斜渐近线 $y=x/e+1/(2e)$。$x\to0^+$ 时 $y\to0$，无垂直渐近线。
+\prob{习题56} $a>0$，笛卡儿叶形线参数式 $x=3at/(1+t^3),y=3at^2/(1+t^3)$。(1) 求直角坐标方程；(2) 仅用直角坐标式求渐近线；(3) 仅用参数式求渐近线。
+\sol (1) 代入得 $x^3+y^3=3axy$。反向当 $x\ne0$ 令 $t=y/x$，由隐式方程恢复参数式；$x=0$ 时只有原点，也对应 $t=0$。(2) 若 $x$ 有界则方程的 $y$ 亦有界，反之同理，因此无穷远处 $|x|\to\infty$。将方程除以 $x^3$，记 $q=y/x$，得 $1+q^3=3aq/x$。这表明 $q$ 有界（否则除以 $q^3$ 矛盾），故 $q^3\to-1$，$q\to-1$。由
+\[
+(x+y)(x^2-xy+y^2)=3axy
+\]
+知 $x+y=3aq/(1-q+q^2)\to-a$，唯一斜渐近线为 $x+y+a=0$。(3) 参数趋于无穷时曲线趋于原点；唯一产生无穷远分支的有限参数为 $t=-1$。此时 $y/x=t\to-1$，而 $x+y=3at/(1-t+t^2)\to-a$，得到同一渐近线。
+\prob{习题57} 求极坐标曲线 $\rho=1/(3\theta-\pi)$ 的直角坐标渐近线。
+\sol 只有 $\theta\to\pi/3$ 时 $|\rho|\to\infty$。记 $h=\theta-\pi/3$，则
+$y-\sqrt3x=2\rho\sin h=2\sin h/(3h)\to2/3$，故渐近线 $y=\sqrt3x+2/3$，与原书印刷答案一致。
+\prob{习题58} 求以下八个极限：
+\[
+\begin{aligned}
+&(1)\ \lim_{x\to0}\frac{(1+x)^{1/x}-e}{x},&
+&(2)\ \lim_{x\to\infty}(x-x^2\ln(1+1/x)),\\
+&(3)\ \lim_{x\to+\infty}(2\arctan x/\pi)^x,&
+&(4)\ \lim_{\theta\to0}(\sin\theta/\theta)^{1/\theta^2},\\
+&(5)\ \lim_{x\to0}\frac{\sin(\sin(\sin x))}{x},&
+&(6)\ \lim_{x\to0}\frac{1-\cos(x^2)}{\sin^4 x},\\
+&(7)\ \lim_{x\to+\infty}\sqrt{\sqrt{x+\sqrt x}-\sqrt x},&
+&(8)\ \lim_{x\to1/2}\frac{(2x-1)^2}{e^{\sin\pi x}-e^{-\sin3\pi x}} .
+\end{aligned}
+\]
+\sol (1) $(1+x)^{1/x}=e(1-x/2+O(x^2))$，得 $-e/2$。(2) $\ln(1+1/x)=1/x-1/(2x^2)+O(x^{-3})$，得 $1/2$。(3) 底数为 $1-2/(\pi x)+O(x^{-3})$，取对数后乘 $x$ 趋 $-2/\pi$，故 $e^{-2/\pi}$。(4) $\ln(\sin\theta/\theta)=-\theta^2/6+O(\theta^4)$，故 $e^{-1/6}$。(5) 三次复合均利用 $\sin t/t\to1$，得1。(6) 分子等价于 $x^4/2$，分母等价于 $x^4$，得 $1/2$。(7) 外层根号内有理化得 $1/(\sqrt{1+x^{-1/2}}+1)\to1/2$，故 $1/\sqrt2$。(8) 令 $h=x-1/2$，两个指数分别为 $\cos\pi h,\cos3\pi h$，其差为 $4\pi^2h^2+O(h^4)$；由指数函数中值定理，分母等价于 $4e\pi^2h^2$，得 $1/(e\pi^2)$。八项均与印刷答案一致。
+\prob{习题59} 求 $\lim_{x\to0}[(1+x)^{2/x}-e^2(1-\ln(1+x))]/x$。
+\sol $\frac2x\ln(1+x)=2-x+O(x^2)$，故 $(1+x)^{2/x}=e^2(1-x+O(x^2))$。第二项也为 $e^2(1-x+O(x^2))$，差为 $O(x^2)$，极限0。
+\prob{习题60} 求 $\lim_{x\to0}[1/\ln(x+\sqrt{1+x^2})-1/\ln(1+x)]$。
+\sol 第一对数为 $\operatorname{arsinh}x=x+O(x^3)$，其倒数为 $1/x+O(x)$；第二对数为 $x-x^2/2+O(x^3)$，其倒数为 $1/x+1/2+O(x)$。相减得 $-1/2$。
+\prob{习题61} 正数 $a_1,\ldots,a_n$，$F(x)=[(a_1^x+\cdots+a_n^x)/n]^{1/x}$，求 $x\to+\infty,-\infty,0$ 的极限。
+\sol 设 $M=\max a_i,m=\min a_i$。当 $x>0$，有 $Mn^{-1/x}\le F(x)\le M$；当 $x<0$，有 $m\le F(x)\le mn^{-1/x}$，由夹逼得前两极限分别为 $M,m$。令 $H(x)=\ln[(\sum_i e^{x\ln a_i})/n]$，$H(0)=0$，$H'(0)=\sum_i\ln a_i/n$。因此 $\ln F(x)=H(x)/x\to H'(0)$，第三极限为 $(\prod_i a_i)^{1/n}$。
+\prob{习题62} $f_1(x)=x,\ f_{n+1}(x)=x^{f_n(x)}$，证明当 $x\to0^+$ 时，奇数 $n$ 的极限为0，偶数 $n$ 的极限为1。
+\sol $f_1=x\to0$，$f_2=e^{x\ln x}\to1$。若 $f_{2k}\to1$，则充分小 $x\in(0,1)$ 有 $f_{2k}\ge1/2$，故 $0<f_{2k+1}\le\sqrt x\to0$，且 $|f_{2k+1}\ln x|\le\sqrt x|\ln x|\to0$，因而 $f_{2k+2}\to1$。数学归纳法完成证明。
+\prob{习题63} 已知 $\lim_{x\to0}\ln(1+f(x)/\sin2x)/(3^x-1)=5$，求 $\lim_{x\to0}f(x)/x^2$。
+\sol 因分母趋0且比值趋5，$L(x)=\ln(1+f(x)/\sin2x)\to0$，且 $L(x)/x\to5\ln3$。故 $(e^{L(x)}-1)/x\to5\ln3$。再乘 $\sin2x/x\to2$，得 $10\ln3$。
+\prob{习题64} 求常数使 (1) $\lim_{x\to+\infty}[\sqrt[3]{1-x^3}-(\lambda x+\mu)]=0$；(2) $\lim_{x\to-\infty}[\sqrt{x^2-x+1}-(ax+b)]=0$。
+\sol (1) $\sqrt[3]{1-x^3}=-x(1-x^{-3})^{1/3}=-x+O(x^{-2})$，故 $\lambda=-1,\mu=0$，且唯一。(2) $x<0$ 时 $\sqrt{x^2-x+1}=-x\sqrt{1-1/x+1/x^2}=-x+1/2+O(|x|^{-1})$，故 $a=-1,b=1/2$，且唯一。
+\prob{习题65} $f:\mathbb R\to[0,\infty)$ 且对任意 $x_1,x_2$ 有 $(f(x_1)+f(x_2))/2\le f((x_1+x_2)/2)$。证明 $f$ 为常数。
+\sol 若非恒定，存在 $u,v$ 使 $f(v)<f(u)$。设 $v_k=u+2^k(v-u)$，则 $v_k=(u+v_{k+1})/2$，中点凹性给出 $f(v_{k+1})\le2f(v_k)-f(u)$。归纳得 $f(v_k)\le f(u)+2^k(f(v)-f(u))$，当 $k$ 充分大右侧为负，违反 $f\ge0$。故恒定。无需附加连续性。
+\par\medskip\noindent\textbf{印刷答案核对：} PDF 第29--30页（印刷17--18页）给出的习题4答案为 $5/2$，习题44答案只列 $p\ge1$（题图对应正斜率）；但原题文字只要求 $p\ne0$，负斜率 $p<-1$ 由递推式同样收敛，故保留原题字面条件下的完整结论。习题55--65 的上述数值、渐近线和结论与印刷答案一致。
 \end{document}
