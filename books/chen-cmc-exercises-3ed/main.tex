@@ -1,0 +1,43 @@
+% !TeX program = xelatex
+\documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools}
+\hypersetup{hidelinks}
+\newcommand{\src}[1]{\par\noindent{\small 原扫描 PDF 第 #1 页。}\par}
+\newcommand{\prob}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\sol}{\par\noindent\textbf{独立解析}\quad}
+\begin{document}
+\begin{titlepage}
+\centering\vspace*{4cm}
+{\Huge\bfseries 大学生数学竞赛习题精讲（第3版）\par}
+\vspace{1cm}{\Large 陈兆斗等 编著\par}
+\vspace{2cm}{\large ElegantBook 可编辑录入稿\par}
+\vfill 三千弱水 整理\par
+\end{titlepage}
+\frontmatter
+\chapter*{编校说明}
+原扫描共 496 个物理页。本稿仅收录已辨认题目，解析为独立整理，未与原书全部印刷解答逐项核对。未录章节不计入完成量。
+% Source PDF SHA-256: 133d71b46ad0c48d0c8aa1e8e8d2c1faad5e73dbc2e9306376f26f19d6173b95
+\tableofcontents
+\mainmatter
+
+\part{要点、例题与习题}
+\chapter{一元函数的极限与连续}
+\section{极限}
+\subsection{例题选讲}
+\src{19（印刷第7页）}
+\prob{例1} 设 $a>0$，求
+\[
+\lim_{n\to\infty}n^2(\sqrt[n]{a}-\sqrt[n+1]{a}).
+\]
+\sol 对 $t\mapsto a^t$ 在 $[1/(n+1),1/n]$ 应用中值定理，存在 $\xi_n$ 在此区间内使
+\[
+n^2(a^{1/n}-a^{1/(n+1)})=
+a^{\xi_n}\ln a\frac{n}{n+1}\to\ln a.
+\]
+当 $a=1$ 时原表达式恒为零，与结论一致。另法：令 $h_n=\ln a/[n(n+1)]$，利用 $e^{h_n}=1+h_n+O(h_n^2)$，直接得同一极限。
+\src{20（印刷第8页）}
+\prob{例2} 用施笃兹定理证明算术平均与几何平均的极限：若 $a_n\to a$，证明 $n^{-1}\sum_{k=1}^n a_k\to a$；若 $a_n>0$ 且 $a_n\to a>0$，证明 $(\prod_{k=1}^n a_k)^{1/n}\to a$。
+\sol 对 $s_n=\sum_{k=1}^n a_k$ 及分母 $n$，施笃兹定理给出 $s_n/n\to a$。几何平均取对数，将前一结论应用于 $\ln a_n\to\ln a$，再取指数。若 $a_n>0$ 且 $a_n\to0$，对任意 $\varepsilon>0$，充分大的 $k$ 有 $a_k\le\varepsilon$，有限前项的乘积开 $n$ 次方趋于1，故几何平均上极限至多 $\varepsilon$，从而趋于0。若 $a_n\to+\infty$，两种平均均趋于 $+\infty$：对任意正数 $M$，尾项至少为 $M$，再令 $M\to+\infty$。此处为归纳整理，原题细节待逐字复核。
+\prob{例3} 设 $a>0$，$x_1=\sqrt a$，$x_{n+1}=\sqrt{x_n+a}$，求 $\lim x_n$。
+\sol 令 $\alpha=(1+\sqrt{1+4a})/2$，则 $\alpha=\sqrt{\alpha+a}$。由 $x_1<\alpha$ 且映射 $t\mapsto\sqrt{a+t}$ 严格递增，归纳得 $x_n<\alpha$。同时 $x_2>x_1$，归纳知数列严格递增。由单调有界定理存在极限 $L\ge0$，满足 $L^2=L+a$，故 $L=\alpha$。
+\end{document}
