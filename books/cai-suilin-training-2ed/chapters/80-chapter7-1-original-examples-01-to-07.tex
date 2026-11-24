@@ -9,7 +9,15 @@
 $f$ 连续，$F(t)=\int_1^t dy\int_y^t f(x)dx$，求 $F'(2)$。
 \origsolution
 在 $t>1$ 时由三角形积分域交换次序，
-$F(t)=\int_1^t(x-1)f(x)dx$，故 $F'(2)=\boxed{f(2)}$。亦可由原函数或含参变限积分公式验证；不需要 $f$ 可导。
+$F(t)=\int_1^t(x-1)f(x)dx$，故 $F'(2)=\boxed{f(2)}$。亦可取原函数 $\Phi'=f$，写成 $F(t)=(t-1)\Phi(t)-\int_1^t\Phi(y)dy$，求导即得 $(t-1)f(t)$，该有向积分恒等式也覆盖 $t<1$。不需要 $f$ 可导。
+\origcomment
+原书附注的含参变限积分公式：若 $g,\partial_tg$ 连续，且 $\alpha,\beta$ 可导，则
+\[
+\frac{d}{dt}\int_{\alpha(t)}^{\beta(t)}g(t,x)dx=
+g(t,\beta(t))\beta'(t)-g(t,\alpha(t))\alpha'(t)
++\int_{\alpha(t)}^{\beta(t)}\partial_tg(t,x)dx.
+\]
+本题取 $g(t,y)=\int_y^tf(x)dx$，有 $g(t,t)=0,\partial_tg=f(t)$，再次得 $F'(t)=(t-1)f(t)$。
 \origexample{3}{253}
 $f$ 连续且恒非零，$D:x^2+y^2\le R^2$，求 $\iint_D(af(x)+bf(y))/(f(x)+f(y))\,dxdy$。
 \origsolution
@@ -18,6 +26,23 @@ $f$ 在 $[-R,R]$ 上符号恒定，故分母非零。交换 $x,y$ 保持圆盘�
 $D$ 由 $y=x^3,x=-1,y=1$ 围成，求 $\iint_D(y^2+\sin(xy))dxdy$。
 \origsolution
 $D=\{(x,y):-1\le x\le1,x^3\le y\le1\}$。中心反射 $(x,y)\mapsto(-x,-y)$ 把 $D$ 变为正方形 $[-1,1]^2$ 的互补部分（公共曲线面积为零），且被积函数不变。因此积分等于整个正方形积分的一半。正方形上正弦项关于 $x$ 奇，故结果为 $\frac12\cdot2\cdot\frac23=\boxed{2/3}$。
+\begin{center}
+\begin{tikzpicture}[scale=1.65]
+\fill[blue!10] (-1,-1)--(-1,1)--(1,1)--plot[domain=1:-1,samples=70] (\x,{\x^3})--cycle;
+\draw[->] (-1.3,0)--(1.3,0) node[right] {$x$};
+\draw[->] (0,-1.3)--(0,1.3) node[above] {$y$};
+\draw[thick] (-1,-1)--(-1,1)--(1,1);
+\draw[thick,domain=-1:1,samples=70] plot (\x,{\x^3});
+\draw[dashed,domain=-1:0,samples=40] plot (\x,{-\x^3});
+\node[above left] at (-1,1) {$(-1,1)$};
+\node[above right] at (1,1) {$(1,1)$};
+\node[below left] at (-1,-1) {$(-1,-1)$};
+\node at (0.48,0.7) {$D_1$};\node at (-0.48,0.7) {$D_2$};
+\node at (-0.76,0.16) {$D_3$};\node at (-0.78,-0.16) {$D_4$};
+\node[below right] at (0,0) {$O$};
+\end{tikzpicture}
+\par\small 图7-1：积分区域及辅助对称曲线（据原书重绘）。
+\end{center}
 \origexample{5}{254--255}
 $f$ 连续，$f(0,0)=0$ 且在原点可微，求
 \[
@@ -25,7 +50,7 @@ $f$ 连续，$f(0,0)=0$ 且在原点可微，求
 \]
 \origsolution
 核对放大原扫描：分母指数为负 $-x^4/4$。设 $A=f_x(0,0),B=f_y(0,0)$，写 $f(t,u)=At+Bu+o(\sqrt{t^2+u^2})$。
-对任一符号的 $x$，积分范围满足 $0\le t\le x^2, |u|\le|x|$，内积分有向，故 $At$ 项为 $O(|x|^5)$，余项的绝对积分为 $o(|x|^4)$（面积至多 $2|x|^3$，余项一致为 $o(|x|)$）。而
+对任一符号的 $x$，积分范围满足 $0\le t\le x^2, |u|\le|x|$，内积分有向，故 $At$ 项为 $O(|x|^5)$，余项的绝对积分为 $o(|x|^4)$（面积至多 $2|x|^3$，因为可微余项对任意 $\varepsilon>0$ 在充分小邻域内绝对值不超过 $\varepsilon\sqrt{t^2+u^2}\le2\varepsilon|x|$，故余项一致为 $o(|x|)$）。而
 \[
 B\int_0^{x^2}\frac{t-x^2}{2}dt=-Bx^4/4.
 \]
