@@ -1919,4 +1919,45 @@ $\pi(R^2-r^2)/(R+K)\le\iint_D[(x-a)^2+(y-b)^2]^{-1/2}dxdy\le\pi(R^2-r^2)/(r-K)$�
 \sol 按原图意为双纽线内部且在圆外的区域。极坐标边界为 $r^2=2a^2\cos2\theta$，要求 $\cos2\theta\ge1/2$。两个叶片对称，一个的角区间为 $[-\pi/6,\pi/6]$。故面积为
 $2\int_{-\pi/6}^{\pi/6}\frac{a^2}{2}(2\cos2\theta-1)d\theta=a^2(\sqrt3-\pi/3)$。
 \par\noindent\textbf{本批记录：} PDF140--149核读，第5.1节例1--8、习题1--32录入；习题1指数记号分义，习题10区分两侧围成区域，习题20注明 Fubini 条件，习题23给出原题反例及一个修正命题。习题20无附加条件的一般情形仍待核。印刷习题提示与答案尚待系统对读，下一页PDF150。
+
+\src{150（印刷第138页）}
+\prob{习题33} 求椭球体 $2x^2+y^2+5z^2-2xy+2yz\le1$ 的体积。
+\sol 对称系数矩阵 $Q=\begin{pmatrix}2&-1&0\\-1&1&1\\0&1&5\end{pmatrix}$ 的顺序主子式为 $2,1,3$，均正，故正定。以 $u=Q^{1/2}(x,y,z)^{\mathsf T}$ 作线性变换，区域成为单位球，逆变换 Jacobian 为 $1/\sqrt{\det Q}=1/\sqrt3$。故体积为 $4\pi/(3\sqrt3)$。
+\prob{习题34} $\Omega$ 为曲面 $(x^2+y^2+z^2)^2=2(z^2-x^2-y^2)$ 所围区域的 $z\ge0$ 部分，求 $\iiint_\Omega z\,dV$。
+\sol 球坐标取极角 $\varphi$ 从正 $z$ 轴量起，则非原点区域为 $0\le\varphi\le\pi/4,\ 0\le r\le\sqrt{2\cos2\varphi}$，方位角遍历 $[0,2\pi]$。积分为
+$2\pi\int_0^{\pi/4}\cos\varphi\sin\varphi\int_0^{\sqrt{2\cos2\varphi}}r^3dr\,d\varphi=2\pi\int_0^{\pi/4}\cos^22\varphi\cos\varphi\sin\varphi\,d\varphi=\pi/6$，最后令 $u=\cos2\varphi$。
+\prob{习题35} 求 $x^2+y^2=az$ 与 $z=2a-\sqrt{x^2+y^2}$（$a>0$）所围立体的表面积。（2012年全国决赛题）
+\sol 令 $\rho=\sqrt{x^2+y^2}$，相交条件 $\rho^2/a=2a-\rho$ 的唯一非负根为 $a$。两图形均投影到 $\rho\le a$，上表面为圆锥图形，下表面为抛物面。面积和为
+\[
+2\pi\int_0^a \rho\sqrt{1+4\rho^2/a^2}\,d\rho+
+2\pi\sqrt2\int_0^a\rho\,d\rho
+=\pi a^2\left(\frac{5\sqrt5-1}{6}+\sqrt2\right).
+\]
+圆锥顶点与交圈均为零曲面面积集，不另加平面底面。
+\prob{习题36（维维安尼问题）} 求球面 $x^2+y^2+z^2=a^2$ 在柱面 $x^2+y^2=\pm ax$ 外的部分面积（$a>0$）。
+\sol 用球面高度 $z$ 与方位角 $\theta$ 参数化，令 $\rho=\sqrt{a^2-z^2}$，则 $x=\rho\cos\theta,y=\rho\sin\theta$，面积元为 $a\,dz\,d\theta$。在两柱外要求 $\rho^2\ge a|x|=a\rho|\cos\theta|$，在 $\rho>0$ 处等价于 $|z|\le a|\sin\theta|$。故面积为 $\int_0^{2\pi}2a^2|\sin\theta|d\theta=8a^2$。两极的坐标退化不影响面积。
+\prob{习题37} 求圆锥 $\Sigma:z=\sqrt{3x^2+3y^2}$ 与平面 $\Sigma_0:x+y+z=2a$（$a>0$）所围立体的表面积与体积。
+\sol 投影区域满足 $\sqrt{3(x^2+y^2)}\le2a-x-y$。令 $u=(x+y)/\sqrt2,v=(x-y)/\sqrt2$，平方得 $(u+2\sqrt2a)^2+3v^2\le12a^2$；该椭圆的最大 $u$ 为 $-2\sqrt2a+2\sqrt3a<\sqrt2a$，所以平方没有引入额外分支。投影面积 $4\sqrt3\pi a^2$。锥面和上方平面的面积伸缩系数分别为 $2,\sqrt3$，故总面积 $4(3+2\sqrt3)\pi a^2$。平面底面积 $12\pi a^2$，原点到该平面距离为 $2a/\sqrt3$；立体是以原点为顶点的斜锥，由平行截面按高度平方缩放知体积为底面积乘高的三分之一，即 $8\pi a^3/\sqrt3$。
+\subsection{综合题}
+\prob{习题38} $f(x,y)$ 在单位正方形可微且 $f(0,0)=0$，证明
+$\lim_{x\to0^+}\frac{\int_0^{x^2}dt\int_{\sqrt t}^x f(t,u)du}{1-e^{-x^4/4}}=f_y(0,0)$。
+\sol 交换积分次序得 $\int_0^xdu\int_0^{u^2}f(t,u)dt$。设 $A=f_x(0,0),B=f_y(0,0)$，由可微性 $f(t,u)=At+Bu+o(\sqrt{t^2+u^2})$。在 $0\le t\le u^2$ 内有 $f(t,u)=Bu+o(u)$，余项关于 $t$ 一致。分子因此等于 $Bx^4/4+o(x^4)$，分母等于 $x^4/4+o(x^4)$，商趋 $B$。本题的内积分方向与复习全书的对应题不同，故符号相反。
+\prob{习题39} $f$ 连续且 $f(0)=0$，$F(t)=\iiint_{\Omega_t}[z^2+f(x^2+y^2)]dV$，其中 $\Omega_t:x^2+y^2\le t^2,0\le z\le1$，求 $\lim_{t\downarrow0}F(t)/t^2$。
+\sol 柱坐标给 $F(t)=\pi t^2/3+2\pi\int_0^t r f(r^2)dr$。第二项除以 $t^2$ 后的绝对值不超过 $\pi\max_{0\le s\le t^2}|f(s)|\to0$，故答案 $\pi/3$。
+\prob{习题40} $f\in C^1(\mathbb R)$ 且 $f(t)=2\iint_{x^2+y^2\le t^2}(x^2+y^2)f(\sqrt{x^2+y^2})dxdy+t^4$，求 $f$。
+\sol 原式右端为偶函数，故 $f$ 偶且 $f(0)=0$。当 $t>0$，柱坐标给 $f(t)=4\pi\int_0^t r^3f(r)dr+t^4$。微分得 $f'-4\pi t^3 f=4t^3$。乘积分因子 $e^{-\pi t^4}$ 并利用初值，得 $f(t)=(e^{\pi t^4}-1)/\pi$。偶延拓至全轴；它光滑且满足初值及微分方程，积分回去验证原方程，故唯一。
+\prob{习题41} 求 $\lim_{a\to+\infty}\iint_{[-a,a]^2}\min\{x,y\}e^{-(x^2+y^2)}dxdy$。
+\sol $\min\{x,y\}=(x+y-|x-y|)/2$，前两项在对称正方形上积分为零。剩余的非负绝对值项由单调收敛可延拓至全平面。作正交变换 $u=(x-y)/\sqrt2,v=(x+y)/\sqrt2$，得到
+$-\frac1{\sqrt2}\int_{\mathbb R}|u|e^{-u^2}du\int_{\mathbb R}e^{-v^2}dv=-\sqrt{\pi/2}$。
+这里 $\int_{\mathbb R}|u|e^{-u^2}du=1$，Gaussian 积分为 $\sqrt\pi$，亦可用极坐标证明。
+\prob{习题42} 有界区域 $D$ 面积 $A>0$，$f$ 在其闭包连续且严格正，令 $J_n=(A^{-1}\iint_D f^{1/n}d\sigma)^n$，求极限。（2015年全国决赛题）
+\sol 闭包紧，故 $h=\ln f$ 有界。Taylor 公式在全区域一致给 $e^{h/n}=1+h/n+O(n^{-2})$。积分平均得到 $J_n=(1+m/n+O(n^{-2}))^n$，其中 $m=A^{-1}\iint_D\ln f\,d\sigma$。取对数并令 $n\to\infty$，得 $\lim J_n=\exp(A^{-1}\iint_D\ln f\,d\sigma)$。严格正性及闭包连续保证对数的有界性。
+\prob{习题43} $f$ 在实轴非负且连续，满足 $f(x)\int_0^x f(x-t)dt=\sin^4x$，求 $\int_0^\pi f(x)dx$。
+\sol 【原题条件矛盾】若方程要求在全实轴成立，则在 $x<0$ 时定向积分 $\int_0^x f(x-t)dt=\int_0^x f(s)ds\le0$，乘非负 $f(x)$ 后仍非正，而取 $x=-\pi/2$ 时右端为1，矛盾。因此按字面无解。若改为仅在 $x\ge0$ 满足方程，则令 $F(x)=\int_0^x f$，有 $(F^2)'=2\sin^4x$，由 $F(0)=0,F\ge0$ 得 $F(x)=\sqrt{2\int_0^x\sin^4t\,dt}$。当 $x>0$ 时 $F>0$，取 $f(x)=\sin^4x/F(x)$；因近零时积分为 $x^5/5+O(x^7)$，此函数趋0，可连续延拓到0并满足方程。故修正版确有解，且 $F(\pi)=\sqrt{3\pi}/2$，因为 $\int_0^\pi\sin^4x\,dx=3\pi/8$。这与印刷数值相符，但原题全轴条件须明确修正。
+\prob{习题44} $f$ 连续，证明 $n\ge2$ 次由 $a$ 到变量上限的累次积分等于 $\frac1{(n-1)!}\int_a^x(x-t)^{n-1}f(t)dt$。
+\sol 令 $I_1(x)=\int_a^x f$，$I_{k+1}(x)=\int_a^x I_k(s)ds$。对 $k\ge1$，设 $H_k(x)=\frac1{(k-1)!}\int_a^x(x-t)^{k-1}f(t)dt$。$H_1=I_1$；由含参积分求导，$H_{k+1}'=H_k$，且 $H_{k+1}(a)=0$。由基本定理归纳得 $H_k=I_k$。该证明同时覆盖 $x<a$ 的定向积分，不需要把逆向积分区域误作正向三角域。
+\src{150--151（印刷第138--139页）}
+\prob{习题45} 对非负连续函数，广义二重积分定义为半径 $t$ 的圆盘积分在 $t\to\infty$ 时的极限。(1) 若其收敛于 $I$，证明正方形 $[-t,t]^2$ 上的积分亦趋于 $I$；(2) 若全平面上 $e^{ax^2+2bxy+cy^2}$ 的积分收敛，且二次型经正交变换化为 $\lambda_1u^2+\lambda_2v^2$，证明 $\lambda_1,\lambda_2<0$。（2015年全国决赛题）
+\sol (1) 圆盘包含关系 $B_t\subset[-t,t]^2\subset B_{\sqrt2t}$ 与被积函数非负性给上下界，夹逼即得。(2) 正交变换保持圆盘与面积，故由(1)，变换后的正方形积分趋有限值。它等于 $(\int_{-t}^t e^{\lambda_1 u^2}du)(\int_{-t}^t e^{\lambda_2 v^2}dv)$。若任一系数非负，相应积分至少 $2t$，而另一积分在 $t\ge1$ 时有固定严格正下界，矛盾。反之两系数均负时，Gaussian 积分给有限值 $\pi/\sqrt{\lambda_1\lambda_2}$。故负定性实际上为收敛的充要条件。
+\par\noindent\textbf{本批记录：} PDF150--151核读，习题33--45全部补齐，并对照印刷答案中明确列出的数值（33--37、39--43），其中43仅对应非负半轴修正版。PDF151同时列有此前习题的数值答案，与当前已录数值相符；没有列答案的证明题不计为逐题对读完成。第5.1节例1--8、习题1--45齐备。下一节曲线积分与曲面积分始于PDF152。
 \end{document}
