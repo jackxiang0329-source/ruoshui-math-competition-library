@@ -3,6 +3,7 @@
 \subsection{反常积分、无穷级数与阶乘极限}
 
 \origexample{3.106}{164--165}
+\textit{（原书来源：厦门大学2022年竞赛题）}\par
 证明
 \[
  \lim_{x\to+\infty}
@@ -18,7 +19,7 @@ $h_x(t)=x/(t^2+x^2)$ 在 $t\ge0$ 单调递减。
  \le\int_0^\infty h_x(t)\,\mathrm dt.
 \]
 两端分别为
-$\pi/2-\arctan(1/x)$ 和 $\pi/2$。
+$\pi/2-\arctan(1/x)$ 和 $\pi/2$，故误差在 $[0,\arctan(1/x)]\subset[0,1/x]$ 中。固定 $x>0$ 时，级数由 $h_x(n)\le x/n^2$ 绝对收敛；先对有限和估计再取极限，无需交换 $x$ 极限与无穷和。
 令 $x\to+\infty$，由夹逼定理得到
 $\boxed{\pi/2}$。
 
@@ -33,7 +34,7 @@ $\boxed{\pi/2}$。
 $y-e^{-a}=-e^{-a}(x-a)$。
 代入原点得 $a=-1$，故
 $\boxed{L:y=-ex}$。
-切点为 $(-1,e)$。区域面积由曲线下方面积
+切点为 $(-1,e)$。由 $e^{-x}$ 严格凸（其二阶导为 $e^{-x}>0$），曲线在切线之上；在 $[-1,0]$ 两者均非负，而 $[0,\infty)$ 的下边界为横轴。因此区域面积由曲线下方面积
 减去直角三角形面积：
 \[
  S=\int_{-1}^\infty e^{-x}\,\mathrm dx-\frac e2
@@ -54,7 +55,7 @@ $y=e^{-x}\sin x$（$x\ge0$）与 $x$ 轴之间
 \origsolution
 面积为收敛反常积分
 $S=\int_0^\infty e^{-x}|\sin x|\,\mathrm dx$。
-利用 $|\sin x|$ 的周期 $\pi$，
+由于 $0\le e^{-x}|\sin x|\le e^{-x}$，绝对收敛，且截到 $N\pi$ 的剩余面积不超过 $e^{-N\pi}$。利用 $|\sin x|$ 的周期 $\pi$，
 \[
  S=\sum_{k=0}^\infty e^{-k\pi}
  \int_0^\pi e^{-t}\sin t\,\mathrm dt.
@@ -80,7 +81,12 @@ $S=\int_0^\infty e^{-x}|\sin x|\,\mathrm dx$。
 \origsolution
 记 $A_n=(n!)^{1/n}$、
 $B_n=((n+1)!)^{1/(n+1)}$。
-由瑕积分黎曼和，
+为严格处理原书的瑕积分黎曼和，利用 $\ln t$ 递增，得
+\[
+\int_0^1\ln t\,dt\le \frac1n\sum_{k=1}^n\ln(k/n)
+\le \int_{1/n}^1\ln t\,dt
+\]
+（右界取前 $n-1$ 个左端点及末项 $\ln1=0$）。两边差为 $(1+\ln n)/n\to0$。因此
 \[
  \ln\frac{A_n}{n}
  =\frac1n\sum_{k=1}^n\ln\frac kn
@@ -122,7 +128,7 @@ $h(t)=e^{-qt^2}$（$t\ge0$），则 $h$ 单调递减。
 利用高斯积分，
 $J(q)=\sqrt\pi/(2\sqrt q)$。
 当 $x\to1^-$，$q\to0^+$，
-$J(q)\to\infty$，故上下界相对误差趋零：
+$J(q)\to\infty$，故上下界相对误差趋零；更精确地，$0\le\sum_{n=0}^\infty e^{-qn^2}-J(q)\le1$。这里先对固定 $q>0$ 的有限和使用积分夹逼，后取项数极限，故不需要把参数极限移入级数：
 \[
  \sum_{n=0}^\infty x^{n^2}
  \sim\frac{\sqrt\pi}{2\sqrt{-\ln x}}
@@ -130,6 +136,7 @@ $J(q)\to\infty$，故上下界相对误差趋零：
 \]
 
 \origexample{3.111}{167--168}
+\textit{（原书来源：精选题）}\par
 设正整数 $n$。证明：
 \[
  \text{(1)}\quad\int_0^\infty e^{-t}t^n\,\mathrm dt=n!;
@@ -147,7 +154,7 @@ $J(q)\to\infty$，故上下界相对误差趋零：
 \]
 其中右侧在 $x>0$ 时严格成立。
 \origsolution
-（1）对不完全伽马积分反复分部积分：
+（1）先在 $[0,R]$ 分部积分，再令 $R\to\infty$；边界项 $R^n e^{-R}\to0$，由 $n=0$ 时积分为1递推保证各阶收敛。对该伽马积分反复分部积分：
 \[
  \int_0^\infty e^{-t}t^n\,\mathrm dt
  =n\int_0^\infty e^{-t}t^{n-1}\,\mathrm dt
@@ -175,7 +182,7 @@ $R_n(x)=n!^{-1}\int_0^xe^t(x-t)^n\mathrm dt$
  =n\ln\frac{n+u}{n-u}-2u>0,
 \]
 因为
-$\ln\frac{1+v}{1-v}>2v$（$0<v<1$）。
+$\ln\frac{1+v}{1-v}-2v$ 在 $v=0$ 为零，而导数为 $2v^2/(1-v^2)>0$（$0<v<1$）。
 所以
 \[
  \int_n^\infty p_n(t)\,\mathrm dt
@@ -186,7 +193,7 @@ $R_n(x)/e^x<1/2$。
 故 $\sum_{k=0}^n x^k/k!>\frac12e^x$，
 结合（2）得到所证的双边界。
 \origcomment
-原书第167--168页把第（3）式右侧写作
+原书PDF物理页167--168（印刷页157--158）把第（3）式右侧写作
 严格不等号，并同时标明$0\le x\le n$。
 当$x=0$时两边都等于$1$，必须改为“$\le$”；
 若限制$0<x\le n$，则右侧严格小于$e^x$。
