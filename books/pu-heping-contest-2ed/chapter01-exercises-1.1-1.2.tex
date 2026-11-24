@@ -1,0 +1,191 @@
+\section{习题1.1及独立解析}
+\newcommand{\exercise}[2]{\par\medskip\noindent\textbf{习题 #1}\quad{\small\textcolor{gray}{（原书 #2 页）}}\par\smallskip}
+\exercise{1.1-1}{7}
+设 $g(x)=2-x$（$x\le0$）、$x+2$（$x>0$），$f(x)=x^2$（$x<0$）、$-x$（$x\ge0$）。求 $g(f(x))$。
+\sol 当 $x<0$ 时 $f(x)>0$；当 $x\ge0$ 时 $f(x)\le0$，故
+$g(f(x))=\begin{cases}x^2+2&x<0,\\x+2&x\ge0.\end{cases}$
+\exercise{1.1-2}{7}
+已知 $2f(x)+x^2f(1/x)=(x^2+2x)/(x+1)$，求 $f$。
+\sol 自然定义域为 $\mathbb R\setminus\{0,-1\}$，在倒数变换下封闭。以 $1/x$ 代 $x$，乘 $x^2$，得到
+$2x^2f(1/x)+f(x)=x(1+2x)/(x+1)$。
+将原式乘2减此式，得 $3f(x)=3x/(x+1)$，故 $f(x)=x/(x+1)$，代回验证。原方程不能约束定义域之外的取值。
+\exercise{1.1-3}{7}
+求 $f(x)=\lim_{n\to\infty}n[(1+x/n)^n-e^x]$。
+\sol 固定 $x$，当 $n$ 充分大时底数为正，$n\ln(1+x/n)=x-x^2/(2n)+O(n^{-2})$。取指数得 $f(x)=-x^2e^x/2$。
+\exercise{1.1-4}{7}
+若 $\sin f(x)-\frac13\sin f(x/3)=x$，求 $f(x)$。
+\sol 写 $u=\sin f$，迭代得 $u(x)=x\sum_{j=0}^{m-1}9^{-j}+3^{-m}u(x/3^m)$。由 $|u|\le1$，必有 $u(x)=9x/8$。因此在整个实轴上无实值解。若将定义域限制为 $[-8/9,8/9]$（或其缩放不变子集），则所有满足 $\sin f(x)=9x/8$ 的分支选择均为解；连续且 $f(0)=0$ 的主值解为 $\arcsin(9x/8)$（闭区间内部不可跨越正弦的分支端点）。原题未说明定义域或反正弦分支，不可直接声称唯一解。
+\exercise{1.1-5}{7}
+设 $F$ 为奇函数，$f(x)=F(x)(1/(a^x-1)+1/2)$，其中 $a>0,a\ne1$。证明 $f$ 为偶函数。
+\sol 对 $x\ne0$，$1/(a^{-x}-1)+1/2=-(1/(a^x-1)+1/2)$，与 $F(-x)=-F(x)$ 相乘得结论。表达式在0处未定义；若另赋任意有限值，仍为偶函数，不必然连续。
+\exercise{1.1-6}{7}
+设对所有实数 $x$，$f(x+1/2)=1/2+\sqrt{f(x)-f(x)^2}$。证明 $f$ 周期。
+\sol 根号要求 $0\le f(x)\le1$，又平移等式得 $f(x)\ge1/2$。令 $u=f(x)-1/2\in[0,1/2]$，则 $f(x+1/2)-1/2=\sqrt{1/4-u^2}$，再平移一次得 $f(x+1)-1/2=\sqrt{u^2}=u$。故1为周期（不必为最小正周期）。
+\exercise{1.1-7}{7}
+设 $f(3-x)=f(3+x)$，$f(8-x)=f(8+x)$，且 $f(0)=0$。问 $[0,2023]$ 内至少有多少个根？
+\sol 两反射复合得 $f(x+10)=f(x)$，且 $f(6)=f(0)=0$。区间内 $10k$（$0\le k\le202$）及 $6+10k$（$0\le k\le201$）互异，共405个。该界可达，例如
+$f(x)=\cos(\pi(x-3)/5)-\cos(3\pi/5)$，满足两对称条件，零点恰为上述两类。
+\exercise{1.1-8}{7}
+设 $f(x+T)=kf(x)$（$T,k>0$），证明 $f(x)=a^x\varphi(x)$，其中 $a>0$，$\varphi$ 以 $T$ 为周期。
+\sol 取 $a=k^{1/T}$，$\varphi(x)=a^{-x}f(x)$，直接代入得 $\varphi(x+T)=a^{-x-T}kf(x)=\varphi(x)$。
+\exercise{1.1-9}{7}
+若任意实数 $x,y$ 有 $f(x)-f(y)\le(x-y)^2$，证明任意正整数 $n$ 与实数 $a,b$ 有 $|f(b)-f(a)|\le(b-a)^2/n$。
+\sol 交换 $x,y$ 得绝对值估计。令 $t_j=a+j(b-a)/n$，三角不等式给
+$|f(b)-f(a)|\le\sum_{j=1}^n|f(t_j)-f(t_{j-1})|\le n((b-a)/n)^2$。令 $n\to\infty$ 还知 $f$ 为常函数。
+\exercise{1.1-10}{7}
+求一个实系数二次多项式 $p$ 使任意 $x\in[-1,1]$ 有 $|p(x)-1/(x-3)|<0.02$。
+\sol 取 $p(x)=-1/3-x/9-x^2/27$。有限几何和余项为 $1/(x-3)-p(x)=x^3/[27(x-3)]$，其绝对值不超过 $1/54<1/50=0.02$，满足严格不等式。
+\exercise{1.1-11}{7}
+设 $L$ 为所有满足 $f(f(x))=kx^9$（某实常数 $k$）的实轴连续函数的集合，求可能的 $k$。
+\sol $k=0$ 可取 $f=0$；$k>0$ 可取 $f(x)=k^{1/4}x^3$。若 $k<0$，则 $f\circ f$ 为单射，从而 $f$ 单射；连续实轴单射函数必严格单调，不论递增或递减，其自复合均严格递增，与 $kx^9$ 严格递减矛盾。故 $k\in[0,\infty)$。
+\section{习题1.2及独立解析（第一批）}
+\exercise{1.2-1}{41}
+求下列三个数列极限（第二式 $x\ne0,1$）：
+\[
+\begin{gathered}
+ \sum_{k=1}^n\frac{2k+1}{k^2(k+1)^2},\qquad
+ \prod_{j=0}^n\frac{1+x^{2^j}}{x^{2^j}},\\
+ \prod_{k=2}^n\frac{k^3-1}{k^3+1}.
+\end{gathered}
+\]
+\sol 第一式为 $\sum(1/k^2-1/(k+1)^2)=1-1/(n+1)^2\to1$。
+第二式令 $y=1/x$，有限积为 $(1-y^{2^{n+1}})/(1-y)$。若 $|x|>1$，趋于 $x/(x-1)$；若 $x=-1$，恒为0；若 $0<x<1$，趋于正无穷；若 $-1<x<0$，趋于负无穷。后两情形没有有限实极限。
+第三式分解为 $(k-1)(k^2+k+1)/[(k+1)(k^2-k+1)]$，望远镜积为 $2(n^2+n+1)/(3n(n+1))\to2/3$。
+\exercise{1.2-2}{42}
+求 $\lim_{x\to\infty}(e^x-x\arctan x)/(e^x+x)$ 与
+$\lim_{x\to0}[(2+e^{1/x})/(1+e^{4/x})+\sin x/|x|]$。
+\sol 第一式按 $x\to+\infty$ 理解，除以 $e^x$ 得1；若原记号也含负无穷，则负端极限为 $\pi/2$，双向不相同。第二式右端第一项趋0、第二项趋1，左端第一项趋2、第二项趋$-1$，共同极限1。
+\exercise{1.2-3}{42}
+固定正整数 $n$，求 $\lim_{x\to\infty}\sum_{k=0}^n(-1)^k\binom nk\sqrt{x^2+k}$。
+\sol 因 $\sum(-1)^k\binom nk=0$，可将每根号减去 $|x|$。有理化后的差为 $k/(\sqrt{x^2+k}+|x|)\to0$，有限和极限0；两端无穷均成立。
+\exercise{1.2-4}{42}
+设 $x_1=\sqrt5,x_{n+1}=x_n^2-2$，求 $\lim_{n\to\infty}x_1\cdots x_n/x_{n+1}$。
+\sol 取 $t>0$ 满足 $2\cosh t=\sqrt5$，则 $2\sinh t=1$。倍角公式给 $x_n=2\cosh(2^{n-1}t)$、$\prod_{k=1}^nx_k=\sinh(2^nt)/\sinh t$。所求为 $\tanh(2^nt)/(2\sinh t)\to1$。
+\exercise{1.2-5}{42}
+设 $f,g:\mathbb R\to\mathbb R$ 分别以 $a,b>0$ 为周期，且 $f(x)/x\to u,g(x)/x\to v\ne0$（$x\to0$）。求
+$\lim_{n\to\infty}f((3+\sqrt7)^na)/g((2+\sqrt2)^nb)$。
+\sol 二项式展开知 $(3+\sqrt7)^n+(3-\sqrt7)^n$ 与 $(2+\sqrt2)^n+(2-\sqrt2)^n$ 为整数。由周期性，原比值等于
+$f(-a(3-\sqrt7)^n)/g(-b(2-\sqrt2)^n)$。
+令 $s_n=-a(3-\sqrt7)^n,t_n=-b(2-\sqrt2)^n$，均非零趋0；$s_n/t_n\to0$，且 $g(t_n)/t_n\to v\ne0$，故分母最终非零，答案0。
+\exercise{1.2-6}{42}
+记 $\{x\}=x-\lfloor x\rfloor$，求 $\lim_{n\to\infty}\{(2+\sqrt3)^n\}$。
+\sol 共轭和 $M_n=(2+\sqrt3)^n+(2-\sqrt3)^n$ 为整数，后一项在 $(0,1)$。故小数部分为 $1-(2-\sqrt3)^n\to1$，虽极限为1但每项严格小于1。
+\exercise{1.2-7}{42}
+求 $\lim_{x\to+\infty}[\cos\ln(1+x)-\cos\ln x]$，及
+$\lim_{x\to0^+}x\ln x\ln[(1+\sin x+\cos^2x)/(1-\sin x)]$。
+\sol 第一式绝对值不超过 $\ln(1+1/x)\to0$；第二式对数内趋2，故有界，而 $x\ln x\to0$。均为0。
+\exercise{1.2-8}{42}
+若 $\lim_{x\to0}(1-x+f(x)/x^2)^{1/x}=e$，求 $\lim_{x\to0}f(x)/x^3$。
+\sol 按实指数幂的通常定义，底数在去心邻域为正。取对数，记 $u(x)=\ln(1-x+f(x)/x^2)/x\to1$，则底数为 $\exp(xu(x))=1+x+o(x)$。故 $f(x)/x^3=2+o(1)$，答案2。
+\exercise{1.2-9}{42}
+求下列极限：
+\[
+\begin{gathered}
+(1)\ \lim_{x\to0}\frac{\ln(e^{\sin x}+\sqrt[3]{1-\cos x})-\sin x}{\arctan(4\sqrt[3]{1-\cos x})},\\
+(2)\ \lim_{x\to\pi/2}\frac{\prod_{k=2}^n(1-(\sin x)^{1/k})}{(1-\sin x)^{n-1}},\\
+(3)\ \lim_{x\to0}\frac{(4+\sin x)^x-4^x}{\sqrt{\cos x}-1},\\
+(4)\ \lim_{x\to+\infty}\frac{[(x+1)^{1/x}-x^{1/x}]x^2\ln^2x}{x^{x^{1/x}}-x},\\
+(5)\ \lim_{n\to\infty}(\cos(\pi\sqrt{1+4n^2}))^{n^2}.
+\end{gathered}
+\]
+\sol (1) 令 $t=\sqrt[3]{1-\cos x}\to0$，分子为 $\ln(1+te^{-\sin x})$，分母为 $\arctan(4t)$，比趋 $1/4$。
+(2) 固定 $n\ge2$，以 $u=\sin x$ 代换，每个比值 $(1-u^{1/k})/(1-u)\to1/k$，答案 $1/n!$。
+(3) 分子为 $4^x[\exp(x\ln(1+\sin x/4))-1]=x^2/4+o(x^2)$；分母 $=-x^2/4+o(x^2)$，答案$-1$。
+(4) 差等于 $x^{1/x}[\exp(\ln(1+1/x)/x)-1]\sim1/x^2$；分母 $x[\exp((e^{\ln x/x}-1)\ln x)-1]\sim\ln^2x$，答案1。
+(5) 设 $\delta_n=\pi/(\sqrt{1+4n^2}+2n)$，余弦等于 $\cos\delta_n$，$n\delta_n\to\pi/4$，故 $n^2\ln\cos\delta_n\to-\pi^2/32$，极限 $e^{-\pi^2/32}$。
+\exercise{1.2-10}{42}
+设 $f(x)\ne g(x)$，且 $f(x),g(x)\to a>0$（$x\to0$）。求
+$\lim([f(x)]^{g(x)}-[g(x)]^{g(x)})/(f(x)-g(x))$。
+\sol 两底数最终为正。固定 $x$ 对幂函数 $t^{g(x)}$ 用中值定理，商为 $g(x)\xi_x^{g(x)-1}$，其中 $\xi_x$ 介于 $f(x),g(x)$ 之间，故趋于 $a^a$。
+\exercise{1.2-11}{42}
+设 $a_i>0$，$F(x)=(\frac1n\sum_{i=1}^na_i^x)^{1/x}$，求 $x\to+\infty,-\infty,0$ 三个极限。
+\sol 令 $M=\max_i a_i,m=\min_i a_i$。正指数时 $M n^{-1/x}\le F(x)\le M$；负指数由 $F(-t;a_i)=1/F(t;1/a_i)$ 得极限 $m$。在0处，$\ln(\sum a_i^x/n)=x(\sum\ln a_i/n)+O(x^2)$，故极限为几何平均 $\sqrt[n]{\prod a_i}$。
+\exercise{1.2-12}{42}
+求六个极限：
+\[
+\begin{gathered}
+ \sqrt[n]{1+\sqrt{2+\sqrt[3]{3+\cdots+\sqrt[n]{n}}}},
+ \quad(n!)^{1/n^2},\quad
+ \sum_{k=1}^n\frac{n+k}{n^2+k},\\
+ \sqrt[n]{\sum_{k=1}^n k^{-1/k}},\quad
+ \frac{(2n-1)!!}{(2n)!!},\quad n!e-\lfloor n!e\rfloor .
+\end{gathered}
+\]
+\sol (1) 对 $n\ge2$ 从内向外，所有指数至少2的内层根式均不超过 $n+2$（因为 $\sqrt{2n+2}\le n+2$）；外层介于1与 $(n+3)^{1/n}$，故趋1。
+(2) $0\le\ln(n!)/n^2\le\ln n/n\to0$，答案1。
+(3) 分母介于 $n^2$ 与 $n^2+n$，而分子总和为 $n^2+n(n+1)/2$，夹逼得 $3/2$。
+(4) 和介于1与 $n$，取 $n$ 次根得1。
+(5) 为 $\prod_{k=1}^n(1-1/(2k))$，对数不超过 $-\sum1/(2k)\to-\infty$，故趋0。
+(6) $n!e$ 等于整数加正尾项 $r_n=\sum_{j\ge1}n!/(n+j)!\le1/n$；对 $n\ge2$ 尾项小于1，故小数部分趋0。
+\exercise{1.2-13}{42}
+令 $f_1(x)=x,\ f_{n+1}(x)=x^{f_n(x)}$（正实 $x$），求固定 $n$ 时 $\lim_{x\to0^+}f_n(x)$。
+\sol 奇数编号极限0，偶数编号极限1。归纳：$f_1(x)|\ln x|\to0$；若 $f_{2j-1}(x)|\ln x|\to0$，则 $f_{2j}(x)=\exp(f_{2j-1}(x)\ln x)\to1$；故充分小的 $x$ 有 $f_{2j}(x)\ge1/2$，于是 $f_{2j+1}(x)\le\sqrt{x}$，乘 $|\ln x|$ 后趋0。这里不涉及 $n\to\infty$ 的无限幂塔。
+\exercise{1.2-14}{42--43}
+设 $x_1=2,x_{n+1}=2+1/x_n$，证明收敛；记极限为 $A$，求 $\lim4^n(x_n-A)$。
+\sol 映射把 $[2,5/2]$ 映入自身，Lipschitz 常数至多 $1/4$，故收敛，正固定点 $A=1+\sqrt2$。精确误差式为 $x_{n+1}-A=-(x_n-A)/(Ax_n)$，且 $Ax_n\ge2A>4$。于是 $|4^n(x_n-A)|\le4|x_1-A|(4/(2A))^{n-1}\to0$。
+\exercise{1.2-15}{43}
+设 $x_1=2023$，$x_n^2-2(x_n+1)x_{n+1}+2023=0$。证明收敛并求极限。
+\sol 令 $L=\sqrt{2024}-1>0$，有 $L^2+2L=2023$。若 $x_n\ge L$，则
+$x_{n+1}-L=(x_n-L)^2/[2(x_n+1)]\ge0$，并且
+$x_{n+1}-x_n=(2023-x_n^2-2x_n)/[2(x_n+1)]\le0$。由初值归纳，数列单调有下界，极限满足固定点方程且不小于 $L$，故为 $L$。
+\exercise{1.2-16}{43}
+$x_1=\pi/2023,y_1=\pi/2022$，$x_{n+1}=\sin x_n,y_{n+1}=\sin y_n$，求 $\lim x_n/y_n$。
+\sol 两列均正且递减至0。由 $1/\sin^2t-1/t^2\to1/3$ 及 Cesaro 平均，有 $nx_n^2\to3,ny_n^2\to3$。取正平方根之比，答案1。
+\exercise{1.2-17}{43}
+$f:[0,\infty)\to\mathbb R$ 满足 $x=f(x)e^{f(x)}$，求 $\lim_{x\to+\infty}f(x)/\ln x$。
+\sol 对 $x>0$ 有 $f(x)>0$，且 $f(x)\to\infty$，否则某趋于无穷的 $x$ 子列对应 $f$ 有界，与方程矛盾。取对数 $\ln x=f(x)+\ln f(x)$，故比趋1。
+\exercise{1.2-18}{43}
+设 $x_1>0,x_{n+1}=1-e^{-x_n}$，证明收敛并求极限。
+\sol 对 $t>0$，$0<1-e^{-t}<t$，因此递减有下界。极限 $L\ge0$ 满足 $L=1-e^{-L}$，严格不等式排除 $L>0$，所以 $L=0$。
+\exercise{1.2-19}{43}
+设 $x_1=-1$，$4x_nx_{n+1}+3x_n+x_{n+1}+1=0$，证明收敛并求极限。
+\sol 令 $z_n=x_n+1/2$，则 $(1-4z_n)z_{n+1}=z_n$。由 $z_1=-1/2$ 归纳知 $z_n<0$，分母不为零且 $1/z_{n+1}=1/z_n-4$。于是 $z_n=-1/(4n-2)$，$x_n\to-1/2$。
+\exercise{1.2-20}{43}
+设 $0<x_1<\pi$，$x_{n+1}=\sin x_n$，求
+$\lim_{n\to\infty}(x_{n+1}/\tan x_n)^{1/x_n^2}$。
+\sol 自第二项起 $0<x_n\le1$，且递减趋0，故尾段底数为正且等于 $\cos x_n$。取对数 $\ln(\cos x_n)/x_n^2\to-1/2$，答案 $e^{-1/2}$。初项可能使表达式无定义，须按最终定义的尾段极限理解。
+\exercise{1.2-21}{43}
+设 $x_1=1,x_2=1/(1+1),x_3=1/(1+1/(1+1)),\ldots$，求极限。
+\sol 即 $x_{n+1}=1/(1+x_n)$，区间 $[1/2,1]$ 不变，Lipschitz 常数不超过 $4/9$，故收敛至唯一正固定点 $(\sqrt5-1)/2$。
+\exercise{1.2-22}{43}
+设 $x_{n+1}=x_n(2-Ax_n)$，$A>0$，确定使数列收敛的实初值 $x_0$。
+\sol 令 $z_n=1-Ax_n$，则 $z_{n+1}=z_n^2$，$z_n=z_0^{2^n}$。若 $|z_0|<1$，$x_n\to1/A$；若 $|z_0|=1$，$x_n$ 从第一项起为0（$z_0=1$ 时初值也为0）；若 $|z_0|>1$，$x_n\to-\infty$。故有限收敛的充要条件 $0\le x_0\le2/A$。
+\exercise{1.2-23}{43}
+曲线 $y=f(x)$ 在原点与 $y=\sin x$ 相切，求 $\lim_{n\to\infty}\sqrt n\sqrt{f(2/n)}$。
+\sol 相切意味着 $f(0)=0,f'(0)=1$，故 $f(2/n)=2/n+o(1/n)$，最终为正，根式极限 $\sqrt2$。
+\exercise{1.2-24}{43}
+$f(x)>0$ 且在 $a$ 处可导，求 $\lim_{n\to\infty}[f(a+1/n)/f(a-1/n)]^n$。
+\sol $\ln f$ 在 $a$ 处可导，导数 $f'(a)/f(a)$。取对数后由双侧一阶展开，极限为 $2f'(a)/f(a)$，故原式为 $\exp(2f'(a)/f(a))$。
+\exercise{1.2-25}{43}
+设隐函数由 $\arctan(xy)+e^{2y}(\cos x+\sin x)=1$ 确定，求 $\lim_{x\to0}[(1-y(x))/(1+y(x))]^{1/x}$。
+\sol 在 $x=0$ 时唯一实根 $y=0$。设左侧减1为 $H$，有 $H_x(0,0)=1,H_y(0,0)=2$。隐函数定理保证局部唯一可微分支，$y'(0)=-1/2$。取对数 $[\ln(1-y)-\ln(1+y)]/x\to1$，答案 $e$。
+\exercise{1.2-26}{43}
+求
+\[
+\lim_{x\to+\infty}x^2\ln\frac{\arctan(x+1)}{\arctan x},\qquad
+\lim_{x\to0}\frac{\tan(\tan x)-\tan(\sin x)}{\sqrt{1+x-x^2/2}-\sqrt{1+\ln(1+x)}}.
+\]
+\sol 第一式由中值定理知 $\arctan(x+1)-\arctan x\sim x^{-2}$，对数比展开得 $2/\pi$。
+第二式分子通过外层正切的中值定理为 $(1+o(1))(\tan x-\sin x)\sim x^3/2$；分母有理化得
+$[x-x^2/2-\ln(1+x)]/[\sqrt{1+x-x^2/2}+\sqrt{1+\ln(1+x)}]\sim -x^3/6$，故答案$-3$。
+\exercise{1.2-27}{43}
+圆半径 $r>0$，弦 $PQ$ 对应圆心角 $\theta$，两端切线交于 $R$。设 $A$ 为弦与小弧间面积，$B$ 为两切线与小弧围成的面积，求 $\lim_{\theta\to0^+}A/B$（原图1.2的文字化说明）。
+\sol 在 $0<\theta<\pi$ 时，扇形减三角形给 $A=r^2(\theta-\sin\theta)/2$；四边形 $OPRQ$ 面积减扇形得 $B=r^2(\tan(\theta/2)-\theta/2)$。Taylor 展开为 $A\sim r^2\theta^3/12$，$B\sim r^2\theta^3/24$，故比趋2。
+\exercise{1.2-28}{43}
+求
+\[
+\begin{gathered}
+\lim_{x\to0}(1/x^2-\cot^2x),\quad
+\lim_{x\to\pi/2}\frac{1-\sin^{\alpha+\beta}x}{\sqrt{(1-\sin^\alpha x)(1-\sin^\beta x)}},\\
+\lim_{x\to+\infty}[(x^3+x/2-\tan(1/x))e^{1/x}-\sqrt{1+x^6}].
+\end{gathered}
+\]
+\sol (1) $\cot x=x^{-1}-x/3+O(x^3)$，得 $2/3$。
+(2) 设 $u=-\ln\sin x\to0^+$。当 $\alpha\beta>0$ 时分母为正，$1-e^{-\gamma u}=\gamma u+O(u^2)$，极限 $(\alpha+\beta)/\sqrt{\alpha\beta}$，包含两参数均负的情况。若 $\alpha\beta<0$，实根号无定义；若有参数为0，分母恒为0。原题需注明实数定义域条件。
+(3) 按扫描题面 $x^3+x/2$（无 $-x^2$ 项）计算：将差除以 $x^2$，得 $x(e^{1/x}-1)+O(1/x)\to1$，故原式趋于正无穷，无有限极限。
+\exercise{1.2-29}{43}
+求 $a,b$ 使 $f(x)=e^x-(1+ax)/(1+bx)$ 为 $x$ 的三阶无穷小。
+\sol 分式展开 $1+(a-b)x-b(a-b)x^2+b^2(a-b)x^3+O(x^4)$。一、二次项消失要求 $a-b=1,-b=1/2$，故 $a=1/2,b=-1/2$。三次项系数 $1/6-1/4=-1/12\ne0$，验证恰为三阶。
+\exercise{1.2-30}{43}
+若 $2a_n+a_{n-1}\to0$，证明 $a_n\to0$。
+\sol 记 $r_n=(2a_n+a_{n-1})/2\to0$，则 $a_n=-a_{n-1}/2+r_n$。对任意 $\varepsilon>0$ 取 $N$ 使 $|r_n|<\varepsilon/2$（$n>N$）。迭代得 $|a_{N+m}|\le2^{-m}|a_N|+\varepsilon(1-2^{-m})$，取上极限再令 $\varepsilon\downarrow0$ 即得。
