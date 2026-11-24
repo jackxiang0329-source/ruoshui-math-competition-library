@@ -1,0 +1,68 @@
+% !TeX program = xelatex
+\documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools}
+\hypersetup{hidelinks}
+\newcommand{\src}[1]{\par\noindent{\small 原扫描 PDF 第 #1 页。}\par}
+\newcommand{\prob}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\sol}{\par\noindent\textbf{独立解析}\quad}
+\begin{document}
+\begin{titlepage}
+\centering\vspace*{4cm}
+{\Huge\bfseries 全国大学生数学竞赛复习全书（第2版）\par}
+\vspace{1cm}{\Large 尹逊波、杨国俅 主编\par}
+\vspace{2cm}{\large ElegantBook 可编辑录入稿\par}
+\vfill 三千弱水 整理\par
+\end{titlepage}
+\frontmatter
+\chapter*{编校说明}
+原扫描共 453 个物理页。本稿仅收录已辨认题目，解析为独立整理，未与原书全部印刷解答逐项核对。未录章节不计入完成量。
+% Source PDF SHA-256: 955dea28aefa70d16e0cb34c7828a8823c06ca299f259334847774f8ace3cb85
+\tableofcontents
+\mainmatter
+
+\part{基础篇}
+\setcounter{chapter}{1}
+\chapter{基础自测题}
+\section{极限与连续}
+\src{71（印刷第58页）}
+\prob{1} 设 $f$ 是实数轴上以 $\pi$ 为周期的奇函数，且 $0<x<\pi/2$ 时 $f(x)=\sin x-\cos x+2$。求 $\pi/2<x<\pi$ 时的 $f(x)$。
+\sol 因 $f(x)=f(x-\pi)=-f(\pi-x)$，故
+\[
+f(x)=-\sin x-\cos x-2.
+\]
+\prob{2} 设 $f(x)=\sqrt{x+|x|}$，求 $f(f(x))$。
+\sol 由于 $f(x)\ge0$，
+\[
+f(f(x))=\sqrt{2\sqrt{x+|x|}}.
+\]
+\prob{3} 求二元极限 $\displaystyle\lim_{(x,y)\to(0,0)}\frac{\sin(x+y)}{x-y}$。
+\sol 沿 $y=0$ 得 $1$，沿 $x=0$ 得 $-1$，故极限不存在（选 D）。
+\prob{4} 求 $\displaystyle\lim_{x\to-\infty}\frac{\sqrt{x^2+3x}}{\sqrt[3]{x^3-2x^2}}$。
+\sol 对充分小的负数 $x$，分式等于
+$-\sqrt{1+3/x}/\sqrt[3]{1-2/x}$，故极限为 $-1$。
+\prob{5} 设 $m,n$ 均为正常数，求 $\displaystyle\lim_{x\to\pi}\frac{\sin mx}{\sin nx}$。
+\sol 若 $n\notin\mathbb N$，极限为 $\sin(m\pi)/\sin(n\pi)$。若 $n\in\mathbb N$ 且 $m\notin\mathbb N$，分母在 $\pi$ 有简单零点而分子非零，双侧有限极限不存在，亦不趋于同号无穷。若 $m,n\in\mathbb N$，洛必达法给出 $(-1)^{m-n}m/n$。原题正常数条件不能直接替换为正整数。
+\prob{6} 当 $x\to0$ 时，$3x-4\sin x+\sin x\cos x$ 与 $x^n$ 同阶，求 $n$。
+\sol 利用 $\sin x\cos x=\tfrac12\sin2x$ 展开，得
+\[
+3x-4\sin x+\tfrac12\sin2x=\tfrac1{10}x^5+O(x^7).
+\]
+故 $n=5$。
+\prob{7} 求 $a,b$，使 $\sin x-ax/(1+bx^2)$ 在 $x\to0$ 时的无穷小阶数最高。
+\sol 展开为 $(1-a)x+(ab-1/6)x^3+(1/120-ab^2)x^5+O(x^7)$。
+令前两项消失，唯一得到 $a=1,b=1/6$，五次系数为 $-7/360$，最高为五阶。
+\prob{8} 若 $1-m/(1+x+\cdots+x^{m-1})$ 在 $x\to1$ 时与 $x-1$ 等价，求正整数 $m$。
+\sol 记 $S(x)=\sum_{k=0}^{m-1}x^k$，则
+\[
+\lim_{x\to1}\frac{1-m/S(x)}{x-1}
+=\frac{S'(1)}{m}=\frac{m-1}{2}.
+\]
+因此 $m=3$。
+\prob{9} 设 $f(x)=\int_0^x\sin(x-t)\,dt$，
+$g(x)=\int_0^1 x\ln(1+xt)\,dt$。比较 $x\to0$ 时两者的无穷小阶。
+\sol $f(x)=1-\cos x\sim x^2/2$。在 $0\le t\le1$ 上一致有 $\ln(1+xt)=xt+O(x^2)$，故 $g(x)=x^2/2+O(x^3)$，二者等价（选 C）。
+\prob{10} $x\to0$ 时，若
+$F(x)=\int_0^x(x^2-t^2)f'(t)\,dt$ 的导数与 $x^2$ 等价，求 $f'(0)$。
+\sol 在通常的积分及微积分基本定理适用条件下（例如 $f'$ 在零点邻域连续），
+$F'(x)=2x\int_0^x f'(t)\,dt=2x(f(x)-f(0))$，所以 $F'(x)/x^2\to2f'(0)=1$，即 $f'(0)=1/2$。原题未明确的积分正则性需后续校勘。
+\end{document}
