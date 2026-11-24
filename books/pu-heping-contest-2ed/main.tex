@@ -1,0 +1,171 @@
+% !TeX program = xelatex
+\documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools}
+\IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}{}
+\hypersetup{hidelinks}
+\newcommand{\ex}[2]{\par\medskip\noindent\textbf{例 #1}\quad{\small\textcolor{gray}{（原书 #2 页）}}\par\smallskip}
+\newcommand{\sol}{\par\noindent\textbf{独立解析}\quad}
+\begin{document}
+\begin{titlepage}
+\centering\vspace*{4cm}
+{\Huge\bfseries 大学生数学竞赛教程\par}
+\vspace{.8cm}{\LARGE 第2版\par}
+\vspace{1cm}{\Large 蒲和平 编著\par}
+\vspace{2cm}{\large ElegantBook 可编辑录入与独立解析\par}
+\vfill{\small 第一批：21 个原书例题编号；非全书完成版。\par}
+\end{titlepage}
+\frontmatter
+\chapter*{编校说明}
+来源：用户上传的537页扫描PDF，电子工业出版社，2024年3月第2版，ISBN 978-7-121-47429-3。原书正文第1页对应PDF第8页；本批所用印刷页1--12对应PDF第8--19页。题面据扫描重排，解析为独立推导，非印刷解析全文。未完成整页终审及插图转写，未验证完整ElegantBook编译。
+\tableofcontents
+\mainmatter
+\chapter{函数、极限、连续}
+\section{函数}
+\ex{1}{1}
+设
+\[
+ f(x)=\begin{cases}e^x&x<1,\\x&x\ge1,\end{cases}
+ \qquad
+ \varphi(x)=\begin{cases}x+2&x<0,\\x^2-1&x\ge0.\end{cases}
+\]
+求 $f(\varphi(x))$。
+\sol 分别在 $x<0$ 和 $x\ge0$ 判断 $\varphi(x)<1$ 的充要条件，得到
+\[
+ f(\varphi(x))=\begin{cases}
+ e^{x+2}&x<-1,\\x+2&-1\le x<0,\\
+ e^{x^2-1}&0\le x<\sqrt2,\\x^2-1&x\ge\sqrt2.
+ \end{cases}
+\]
+所有分界点均按外层函数的定义取值。
+\ex{2}{2}
+求 $f(x)=\lim_{n\to\infty}\sqrt[n]{1+x^n+(x^2/2)^n}$（$x>0$）的显式表达式。
+\sol 令 $M=\max(1,x,x^2/2)>0$，则
+$M\le\sqrt[n]{1+x^n+(x^2/2)^n}\le 3^{1/n}M$。
+夹逼得
+\[
+ f(x)=\begin{cases}1&0<x\le1,\\x&1<x\le2,\\x^2/2&x>2.\end{cases}
+\]
+\ex{3}{2--3}
+设 $F$ 在 $\mathbb R\setminus\{0,1\}$ 上满足
+$F(x)+F((x-1)/x)=1+x$，求 $F$。
+\sol 令 $T(x)=(x-1)/x$，则 $T^2(x)=-1/(x-1)$，$T^3(x)=x$；三次代换均留在定义域。将第一、第三式相加再减第二式，
+\[
+2F(x)=1+x+1+T^2(x)-(1+T(x)),
+\qquad F(x)=\frac{x^3-x^2-1}{2x(x-1)}.
+\]
+将该表达式与其 $T(x)$ 处的值相加，恰得 $1+x$，故存在且唯一。
+\ex{4}{3}
+连续函数满足 $f(x)-\tfrac12 f(x/2)=x^2$，求 $f$。
+\sol 对任意正整数 $m$ 迭代：
+\[
+ f(x)=2^{-m}f(x/2^m)+x^2\sum_{j=0}^{m-1}8^{-j}.
+\]
+连续性使第一项趋于零（且代入 $x=0$ 有 $f(0)=0$），故 $f(x)=8x^2/7$。代回验证成立。
+\ex{5}{3--4}
+求 $f(x)=\sqrt{x^2-x+1}-\sqrt{x^2+x+1}$ 的反函数及定义域。
+\sol 两根号均为正，且
+\[
+ f'(x)=h(x-1/2)-h(x+1/2)<0,\quad
+ h(t)=\frac{t}{\sqrt{t^2+3/4}},
+\]
+因为 $h'(t)>0$。有理化得到
+$f(x)=-2x/(\sqrt{x^2-x+1}+\sqrt{x^2+x+1})$，
+故两端极限分别为 $1,-1$，值域恰为 $(-1,1)$。若 $y=f(x)$，两次平方整理得
+$4x^2(1-y^2)=y^2(4-y^2)$，且 $x,y$ 异号（零点同为零）。
+由已证双射性可唯一确定
+\[
+ f^{-1}(y)=-\frac y2\sqrt{\frac{4-y^2}{1-y^2}},\qquad |y|<1.
+\]
+\ex{6}{4}
+设 $f(x)=(x^6+2x^5-10x^4-12x^3+18x^2+30x-210)^{2023}$，求 $f((\sqrt{45}-1)/2)$。
+\sol 令 $t=(\sqrt{45}-1)/2$，有 $t^2+t=11$。括号内多项式恒等于
+\[
+ (t^2+t)(t^4+t^3-11t^2-t+19)+11t-210.
+\]
+由 $t^4+t^3=11t^2$ 知其值为 $11(19-t)+11t-210=-1$，故答案为 $-1$。
+\ex{7}{4--5}
+将 $[0,4]$ 上的 $3^x$ 延拓为 $[-4,4]$ 上的偶函数，再延拓为实轴上周期为8的函数。
+\sol 在 $[-4,4]$ 上必为 $3^{|x|}$。任取 $x$，选唯一整数 $k$ 使 $-4\le x-8k<4$，定义
+$F(x)=3^{|x-8k|}$。端点两侧同为 $3^4$，故延拓良定义且连续、偶、8周期。并且最小正周期为8，因为最小值仅在 $8\mathbb Z$ 取得。
+\ex{8}{5}
+若定义在实轴上的 $f$ 的图像分别关于 $A(a,y_1)$、$B(b,y_2)$（$a<b$）中心对称，讨论周期性。
+\sol 中心对称给出 $f(2a-x)=2y_1-f(x)$ 及 $f(2b-x)=2y_2-f(x)$。复合两次反射，
+\[
+ f(x+2(b-a))=f(x)+2(y_2-y_1).
+\]
+若 $y_1=y_2$，则 $2(b-a)$ 是周期；不保证是最小周期。否则设 $p=(y_2-y_1)/(b-a)$，则 $g(x)=f(x)-px$ 为 $2(b-a)$ 周期函数。原题未假设连续或有界，不能由非零漂移直接排除其他与该长度不可公度的周期；若另有连续性，则 $g$ 有界，$f$ 沿实轴无界，故不可能是连续周期函数。
+\ex{9}{5--6}
+设 $f$ 在 $\mathbb R$ 上为下凸函数，即
+$f(\lambda x+(1-\lambda)y)\le\lambda f(x)+(1-\lambda)f(y)$（$0<\lambda<1$）。证明 $g(x)=f(x)+f(-x)$ 在 $[0,\infty)$ 单调不减。
+\sol $g$ 为偶凸函数，且 $g(0)\le g(x)$。当 $0<u<v$，凸性给出
+\[
+ g(u)\le\frac uv g(v)+\left(1-\frac uv\right)g(0)\le g(v).
+\]
+包括 $u=0$ 的情形亦成立。
+\ex{10}{6}
+连续实值函数 $f$ 满足 $f(x+y)=f(x)f(y)$，$f(1)=2$。证明 $f(x)=2^x$。
+\sol 代入 $x=1,y=0$ 得 $f(0)=1$，又 $f(x)f(-x)=1$，故无零点；$f(x)=f(x/2)^2>0$。由整数次乘法得 $f(m/n)^n=2^m$（$m\in\mathbb Z,n\in\mathbb N_+$），所以 $f(m/n)=2^{m/n}$。有理数稠密性及连续性给出结论。
+\section{极限}
+\subsection{初等变形}
+\ex{1}{8}
+求 $\lim_{x\to0}(\sqrt{\cos x}-\sqrt[3]{\cos x})/\sin^2x$。
+\sol 在零点邻域令 $u=(\cos x)^{1/6}$，则原式为
+\[
+ -\frac{u^2}{1+u+\cdots+u^{11}}\longrightarrow-\frac1{12}.
+\]
+\ex{2}{8}
+对固定整数 $n\ge2$，求
+\[
+ \lim_{x\to1}\frac{\prod_{j=2}^n(1-x^{1/j})}{(1-x)^{n-1}}.
+\]
+\sol 每个因子之比令 $t=x^{1/j}$ 后为
+$(1+t+\cdots+t^{j-1})^{-1}\to1/j$；有限乘积给出 $1/n!$。
+\ex{3}{8--9}
+对固定正整数 $k$，令 $a_m^{(k)}=1$（$m\le k$），
+$a_m^{(k)}=((m+1)^k-m^k)/\binom{m}{k-1}$（$m>k$）。
+令 $b_n=1+\sum_{k=1}^n k\lim_{m\to\infty}a_m^{(k)}$，求
+$\lim_{n\to\infty}(b_n^2/(b_{n-1}b_{n+1}))^n$。
+\sol 固定 $k$ 后按最高次项比较（$k=1$ 时直接计算），得 $\lim a_m^{(k)}=k!$。
+由于 $k\,k!=(k+1)!-k!$，故 $b_n=(n+1)!$。
+所求为 $\lim_{n\to\infty}((n+1)/(n+2))^n=e^{-1}$。原书中间比值写作 $n/(n+1)$，同极限但按其 $b_n$ 定义应为 $(n+1)/(n+2)$。
+\ex{4}{9}
+求 $\lim_{x\to0}[\ln(1+e^{2/x})/\ln(1+e^{1/x})-2\lfloor x\rfloor]$。
+\sol $x\to0^-$ 时对数比与 $e^{1/x}$ 等价，且 $\lfloor x\rfloor=-1$；左极限为2。
+$x\to0^+$ 时对数比等于
+\[
+ \frac{2+x\ln(1+e^{-2/x})}{1+x\ln(1+e^{-1/x})}\to2,
+\]
+此时 $\lfloor x\rfloor=0$，故双侧极限为2。
+\ex{5}{9--10}
+确定 $a,b,c$，使
+$\lim_{x\to1}[a(x-1)^2+b(x-1)+c-\sqrt{x^2+3}]/(x-1)^2=0$。
+\sol $h=x-1$ 时，Taylor 展开给出
+$\sqrt{x^2+3}=2+\tfrac12h+\tfrac3{16}h^2+o(h^2)$。
+逐次比较常数、一次、二次项得唯一答案 $(a,b,c)=(3/16,1/2,2)$，代入余项即证充分性。
+\ex{6}{10}
+设 $x_n$ 为 $\tan x=x$ 的全体正根的递增排列，求 $\lim_{n\to\infty}(x_n-x_{n-1})$。
+\sol 在 $(0,\pi/2)$ 内 $\tan x-x>0$。对 $n\ge1$，在 $(n\pi,n\pi+\pi/2)$ 上该函数严格增加，从 $-n\pi$ 变到正无穷，且其余正半支的正切非正。因此 $x_n=n\pi+\arctan x_n$，差分取极限得 $\pi$。
+\ex{7}{10--11}
+设 $x_n=\sum_{k=1}^n(k^3+6k^2+11k+5)/(k+3)!$，求极限。
+\sol 分子为 $(k+1)(k+2)(k+3)-1$，故
+\[
+ x_n=\sum_{k=1}^n\left(\frac1{k!}-\frac1{(k+3)!}\right)
+ =\frac53-\sum_{j=1}^3\frac1{(n+j)!}\to\frac53.
+\]
+\ex{8}{11}
+求 $\lim_{n\to\infty}n^{-1}\sum_{k=1}^n\cos((2k-1)\pi/(4n))$。
+\sol 设 $\theta=\pi/(4n)$。乘以 $2\sin\theta$ 后求和望远镜化为 $\sin(2n\theta)=1$，原式为 $1/(2n\sin\theta)\to2/\pi$。
+\ex{9}{11--12}
+求 $\lim_{n\to\infty}\frac{2^{-n}}{n(n+1)}\sum_{k=1}^n\binom nk k^2$。
+\sol 由 $(1+t)^n$ 的一阶、二阶导数在 $t=1$ 处的值，
+$\sum\binom nk k^2=n2^{n-1}+n(n-1)2^{n-2}=n(n+1)2^{n-2}$，故原表达式恒为 $1/4$。
+\subsection{重要极限与等价无穷小}
+\ex{10}{12}
+求 $\lim_{x\to0}x^{-3}[((2+\cos x)/3)^x-1]$。
+\sol 令 $v=x\ln((2+\cos x)/3)$；由 $\cos x=1-x^2/2+o(x^2)$ 得 $v=-x^3/6+o(x^3)$。于是 $(e^v-1)/x^3\to-1/6$。
+\ex{11}{12}
+固定 $n\in\mathbb N_+$，求
+$\lim_{x\to1}\frac{1-\sqrt[n]{\cos(2n\pi x)}}{(x-1)(x^x-1)}$。
+\sol 令 $t=x-1$，在邻域内余弦为正。分子等于 $2n\pi^2 t^2+o(t^2)$；
+$x^x=\exp(x\ln x)=1+t+o(t)$，故分母为 $t^2+o(t^2)$，答案为 $2n\pi^2$。
+\end{document}
