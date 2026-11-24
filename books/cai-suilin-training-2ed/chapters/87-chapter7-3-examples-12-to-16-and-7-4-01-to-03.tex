@@ -1,0 +1,87 @@
+% 蔡燧林第2版，原扫描物理页285--292（印刷276--283页）。
+\subsection{7.3 曲线积分（原例12--16）}
+\origexample{12}{285--286}
+$D:x^2+y^2\le1$，$l$ 为其正向边界。证明
+\[
+I=\oint_l\frac{xe^{\sin y}dy-ye^{-\sin x}dx}{4x^2+5y^2}
+=\oint_l\frac{xe^{-\sin y}dy-ye^{\sin x}dx}{5x^2+4y^2},
+\qquad I\ge2\pi/5.
+\]
+\origsolution
+在圆周上 $4x^2+5y^2=4+y^2=5-x^2$，故可将第一种形式的两项分别改写为分母 $4+y^2$ 与 $5-x^2$。这样得到在闭圆盘的开邻域上光滑的形式，格林公式给
+$I=\iint_D[e^{\sin y}/(4+y^2)+e^{-\sin x}/(5-x^2)]dxdy$。
+对右端两项作坐标交换，得 $\iint_D[e^{\sin x}/(4+x^2)+e^{-\sin y}/(5-y^2)]dxdy$，这恰是第二个曲线积分经同样处理所得结果。两分母均不超过5，故
+\[
+I\ge\frac15\iint_D(e^{\sin x}+e^{-\sin x})dxdy\ge\frac{2\pi}{5}.
+\]
+原分母在原点为零，不能直接对原形式跨越原点套格林公式；圆周上的等价改写消除了此问题。
+\origexample{13}{287}
+$f\in C^1(D)$，$D=\{x>0,y>0\}$，且 $f$ 为二次齐次函数。证明对 $D$ 内任意逐段光滑简单闭曲线 $l$，
+$\oint_l f(x,y)[dy/(xy^2)-dx/(x^2y)]=0$。
+\origsolution
+由 $f(tx,ty)=t^2f(x,y)$ 对 $t$ 在1处求导，得 $xf_x+yf_y=2f$。记 $P=-f/(x^2y),Q=f/(xy^2)$，则
+\[
+Q_x-P_y=(xf_x+yf_y-2f)/(x^2y^2)=0.
+\]
+第一象限为凸域，闭合形式在其中恰当，故闭路积分为零。还可直接令 $s=y/x>0$，写 $f=x^2f(1,s)$，原形式化为 $f(1,s)ds/s^2$，是单变量全微分，结论同样成立。
+\origexample{14}{287--288}
+$f$ 在单位闭圆盘 $D$ 上具有连续二阶偏导，$\Delta f=e^{-(x^2+y^2)}$，计算 $\iint_D(xf_x+yf_y)dxdy$。
+\origsolution
+记 $r^2=x^2+y^2$，向量场 $(1-r^2)\nabla f$ 在圆周上为零，且散度为 $(1-r^2)\Delta f-2(xf_x+yf_y)$。由平面散度公式，
+\[
+2I=\iint_D(1-r^2)e^{-r^2}dxdy=\pi\int_0^1(1-t)e^{-t}dt=\pi/e.
+\]
+因此 $\boxed{I=\pi/(2e)}$。无需先求出 $f$，且向量场在原点无坐标奇点。
+\origexample{15}{289}
+$l$ 为不经过原点的逐段光滑简单闭曲线，取正向。$a,b>0,m,n$ 为正整数，讨论
+\[
+I=\oint_l\frac{my^nx^{m-1}dx-ny^{n-1}x^m dy}{b^2x^{2m}+a^2y^{2n}}.
+\]
+\origsolution
+令 $X=bx^m,Y=ay^n$，原形式为 $-(XdY-YdX)/[ab(X^2+Y^2)]$。该形式在穿孔平面光滑且闭合。若 $l$ 不围绕原点，则可直接使用格林公式，积分为0。
+若围绕原点，在原点附近取完全包含于 $l$ 内部的小正向圆周，用环域格林公式把积分换为小圆周的积分。若 $m$ 或 $n$ 为偶数，则映射 $(X,Y)$ 的像位于相应闭半平面且避开原点，存在连续单值辐角，绕数为0。若两者均奇，则幂映射保持各象限，且可通过
+$(X_s,Y_s)=(b[(1-s)x^m+sx],a[(1-s)y^n+sy])$（$0\le s\le1$）
+在不经过原点的条件下同伦至正向线性缩放，绕数为1。因此
+\[
+\boxed{I=\begin{cases}
+-2\pi/(ab),&l\text{ 围绕原点且 }m,n\text{ 均为奇数},\\
+0,&\text{其他情形}.
+\end{cases}}
+\]
+这里使用微分形式的拉回及绕数，不假设幂映射在偶数指数情形下一一对应。
+\origexample{16}{290}
+设 $C_r:x^2+xy+y^2=r^2$，取正向，$r>0$，$\alpha\in\mathbb R$。
+求 $\lim_{r\to+\infty}I_\alpha(r)$，其中
+$I_\alpha(r)=\oint_{C_r}(y\,dx-x\,dy)/(x^2+y^2)^\alpha$。
+\origsolution
+缩放 $(x,y)=r(X,Y)$ 保持正向且把 $C_r$ 对应到 $C_1$，所以
+$I_\alpha(r)=r^{2-2\alpha}I_\alpha(1)$。
+沿 $C_1$ 正向参数 $x=\cos t/\sqrt3-\sin t,y=\cos t/\sqrt3+\sin t$，有 $y\,dx-x\,dy=-2dt/\sqrt3$，且 $x^2+y^2>0$。故 $I_\alpha(1)$ 是严格负的有限常数。$\alpha=1$ 时形式为负辐角微分，椭圆绕原点一周，故 $I_1(1)=-2\pi$。所求极限为
+\[
+\boxed{\begin{cases}0,&\alpha>1,\\-2\pi,&\alpha=1,\\-\infty,&\alpha<1.\end{cases}}
+\]
+\subsection{7.4 曲面积分与空间第二型曲线积分（原例1--3）}
+\origexample{1}{291}
+$S:x^2/9+y^2/4+z^2=1$ 的面积为 $A$，求 $\iint_S[(2x+3y)^2+(6z-1)^2]dS$。
+\origsolution
+展开得到 $4x^2+9y^2+36z^2+12xy-12z+1$。椭球面方程给前三项之和恒为36，后两个奇项由坐标反射对称积分为零。因此结果为 $\boxed{37A}$。
+\origexample{2}{291}
+$S:z=\sqrt{x^2+y^2},1\le z\le4$，求 $\iint_S(x+y+z)dS$。
+\origsolution
+在投影环域 $1\le r\le4$ 上，$z=r$ 且梯度模长1，故 $dS=\sqrt2 r\,drd\theta$。两个水平坐标积分由对称性为零，于是结果
+$\sqrt2\int_0^{2\pi}\int_1^4r^2drd\theta=\boxed{42\sqrt2\pi}$。
+\origexample{3}{291--292}
+(1) 说明 $S:x^2+y^2+z^2-yz=1$ 是椭球面；
+(2) 求其上切平面垂直于 $xOy$ 平面的点的轨迹 $C$；
+(3) 设 $\Sigma$ 为 $S$ 位于 $C$ 上方部分，求
+\[
+I=\iint_\Sigma\frac{(x+\sqrt3)(2z-y)}{\sqrt{4+y^2+z^2-4yz}}dS.
+\]
+\origsolution
+配方 $x^2+3y^2/4+(z-y/2)^2=1$ 表明二次型正定，故为非退化椭球。法向 $N=(2x,2y-z,2z-y)$ 在曲面上非零。切平面垂直于 $xOy$ 当且仅当 $N\cdot(0,0,1)=0$，所以
+$C:\ z=y/2,\ x^2+3y^2/4=1$。
+上支为 $z=y/2+\sqrt{1-x^2-3y^2/4}$，投影域 $D:x^2+3y^2/4\le1$。在内部 $2z-y>0$，且由曲面方程
+$|N|^2=4+y^2+z^2-4yz>0$。
+因此 $dS=|N|/(2z-y)dxdy$，与被积式相消，得到
+$I=\iint_D(x+\sqrt3)dxdy=\sqrt3(2\pi/\sqrt3)=\boxed{2\pi}$。
+边界曲线面积为零，可先在投影内部紧子域积分再取极限；原曲面上的被积函数连续有界。
