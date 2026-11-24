@@ -1,0 +1,95 @@
+% 陈仲2024 原扫描物理页310--320（印刷300--310页），题意据原页，解析独立撰写。
+\subsection{正项与任意项级数（例8.18--8.30）}
+\origexample{8.18}{310--311}
+设 $a_n>0,S_n=\sum_{k=1}^n a_k$。证明：(1) $\alpha>1$ 时 $\sum a_n/S_n^\alpha$ 收敛；(2) $\alpha\le1$ 且 $S_n\to+\infty$ 时该级数发散。
+\origsolution
+对 $n\ge2$，当 $\alpha>1$ 时，
+\[
+0<a_n/S_n^\alpha\le\int_{S_{n-1}}^{S_n}t^{-\alpha}dt.
+\]
+故尾部部分和不超过 $\int_{S_1}^\infty t^{-\alpha}dt=S_1^{1-\alpha}/(\alpha-1)$，首项有限。
+当 $\alpha=1$，记 $r_n=a_n/S_n$，则 $0<r_n<1$（$n\ge2$），且 $S_{n-1}/S_n=1-r_n$。若 $\sum r_n$ 收敛，充分大时 $r_n\le1/2$，从而 $-\ln(1-r_n)\le2r_n$。但
+\[
+\sum_{n=2}^N[-\ln(1-r_n)]=\ln(S_N/S_1)\longrightarrow+\infty,
+\]
+矛盾。故 $\sum r_n$ 发散。若 $\alpha<1$，充分大时 $S_n\ge1$，于是 $a_n/S_n^\alpha\ge r_n$，同样发散。
+\origcomment
+原书在 $\alpha=1$ 的论证中额外假设 $a_n$ 有界；题设并未要求这一条件。上述证明对所有正项数列成立。
+\origexample{8.19}{311--312}
+构造收敛正项级数 $\sum a_n$，使 $a_n$ 不是 $o(1/n)$。
+\origsolution
+令 $a_n=1/n$ 若 $n$ 为完全平方数，否则 $a_n=1/n^2$。对任意 $N$，
+$\sum_{n=1}^N a_n\le\sum_{k\ge1}k^{-2}+\sum_{n\ge1}n^{-2}<\infty$。
+故级数收敛，但 $n a_n=1$ 在无穷多个平方指标成立，因而 $na_n$ 不趋于零。
+\origexample{8.20}{312--313}
+讨论级数 $1-2^{-p}+3^{-1/2}-4^{-p}+5^{-1/2}-6^{-p}+\cdots$（$p\in\mathbb R$）的敛散性。
+\origsolution
+若 $p\le0$，偶数项不趋零，故发散。若 $p=1/2$，为交错 $p$ 级数，条件收敛。若 $p>1/2$，每对和 $(2k-1)^{-1/2}-(2k)^{-p}\sim(2k)^{-1/2}$，偶数部分和趋于正无穷。若 $0<p<1/2$，每对和与 $-(2k)^{-p}$ 等价，偶数部分和趋于负无穷。后两种情况下单项趋零，奇数部分和与偶数部分和差趋零。故仅 $p=1/2$ 时条件收敛，无绝对收敛情形。
+\origexample{8.21}{313}
+讨论 $\sum_{n=2}^\infty(-1)^n/[n^p+(-1)^n]$（$p>0$）。
+\origsolution
+绝对值与 $n^{-p}$ 等价，故 $p>1$ 时绝对收敛。恒等式
+\[
+\frac{(-1)^n}{n^p+(-1)^n}
+=\frac{(-1)^n}{n^p-n^{-p}}-\frac1{n^{2p}-1}
+\]
+中第一项为交错级数，因 $n^p-n^{-p}$ 严格增加至无穷而收敛；第二项为正项级数，与 $n^{-2p}$ 等价。由有限部分和相减可知，$1/2<p\le1$ 时条件收敛，$0<p\le1/2$ 时部分和趋于负无穷。
+\origexample{8.22}{313--314}
+$f$ 可导，$f(0)=1,0<f'(x)<1/2$，$x_{n+1}=f(x_n)$。证明 $\sum_{n\ge1}(x_{n+1}-x_n)$ 绝对收敛，并证明 $1<\lim x_n<2$。
+\origsolution
+由中值定理（若两点相同则直接成立），$|x_{n+1}-x_n|\le \frac12|x_n-x_{n-1}|$，故绝对收敛，且差分部分和为 $x_{N+1}-x_1$，所以 $x_n\to L$。连续性给 $f(L)=L$，而 $f(0)=1$ 保证 $L\ne0$。对 $L$ 与0应用中值定理，得到 $L-1=cL$，其中 $0<c<1/2$。故 $L=1/(1-c)\in(1,2)$。任意两个不动点的距离由收缩估计必为零，因此极限与初值无关。
+\origexample{8.23}{314--315}
+求 $\lim_{x\to0}[x-\ln(1+x)]/x^2$，并讨论 $\sum_{n\ge1}\ln(1+(-1)^{n-1}/n^p)$（$p>0$）的敛散性。
+\origsolution
+Taylor 公式给 $\ln(1+x)=x-x^2/2+o(x^2)$，故极限为 $1/2$。记 $t_n=(-1)^{n-1}n^{-p}$，所有 $1+t_n>0$。绝对值 $|\ln(1+t_n)|\sim n^{-p}$，故绝对收敛当且仅当 $p>1$。令 $d_n=t_n-\ln(1+t_n)\ge0$（由 $\ln(1+t)\le t$），且 $d_n\sim n^{-2p}/2$。因 $\sum t_n$ 收敛，通过有限部分和恒等式 $\sum\ln(1+t_n)=\sum t_n-\sum d_n$ 判定：$1/2<p\le1$ 条件收敛，$0<p\le1/2$ 发散至负无穷。
+\origexample{8.24}{315--316}
+正数列 $u_n$ 满足 $u_{n+1}/u_n=1-\alpha/n+O(n^{-\beta})$，其中 $\alpha>0,\beta>1$。令 $v_n=n^\alpha u_n$，判断 $\sum\ln(v_{n+1}/v_n)$ 及 $\sum u_n$ 的敛散性。
+\origsolution
+令 $\gamma=\min(2,\beta)>1$。由于正数列之比趋于1，可在充分大指标上使用 $\ln(1+t)=t+O(t^2)$，得到
+\[
+\ln(v_{n+1}/v_n)=\alpha\ln(1+1/n)+\ln(1-\alpha/n+O(n^{-\beta}))=O(n^{-\gamma}).
+\]
+所以第一级数绝对收敛。其部分和为 $\ln v_{N+1}-\ln v_1$，从而 $\ln v_n$ 趋于有限实数，$v_n\to C>0$。因此 $u_n\sim Cn^{-\alpha}$，第二级数在 $\alpha>1$ 时收敛，在 $0<\alpha\le1$ 时发散，特别包括临界值。
+\origexample{8.25}{316}
+设 $a_n=\int_{(n-1)\pi}^{(n+1)\pi}(\sin x)/x\,dx$。比较 $|a_n|,|a_{n+1}|$，判断 $\sum a_n$ 的敛散性。
+\origsolution
+$n=1$ 的零端以可去延拓 $\sin x/x=1$ 处理。令 $x=n\pi+t$，配对正负 $t$ 后得
+\[
+a_n=2(-1)^{n+1}\int_0^\pi\frac{t\sin t}{n^2\pi^2-t^2}dt.
+\]
+$n=1,t=\pi$ 处亦为可去奇点。对 $0<t<\pi$，分母随 $n$ 严格增加，分子严格正，故 $|a_n|>|a_{n+1}|$。$n\ge2$ 时积分绝对值不超过 $2/(n^2-1)$（取 $t\le\pi,\sin t\le1$），因此原级数绝对收敛。
+\origexample{8.26}{316--317}
+$I_n=\int_0^{\pi/4}\tan^n x\,dx$（$n$ 为非负整数）。求 $I_n+I_{n-2}$（$n\ge2$），讨论 $\sum_{n\ge1}(-1)^n I_n^p$（$p\in\mathbb R$）。
+\origsolution
+令 $t=\tan x$，则 $I_n=\int_0^1t^n/(1+t^2)\,dt$，故 $I_n+I_{n-2}=1/(n-1)$。同时 $I_n$ 严格递减，且
+$1/[2(n+1)]\le I_n\le1/(n+1)$，所以 $I_n\to0$。若 $p>0$，交错级数收敛，绝对值与 $n^{-p}$ 双边常数比较，故 $p>1$ 绝对收敛，$0<p\le1$ 条件收敛。若 $p\le0$，通项不趋零，发散。
+\origexample{8.27}{317--318}
+$\lambda\in[0,1]$，讨论 $\sum_{n\ge2}(-1)^n(\sqrt{n^2+1}-\sqrt{n^2-1})n^\lambda\ln n$。
+\origsolution
+绝对值为 $A_n B_n$，其中
+$A_n=2/(\sqrt{1+n^{-2}}+\sqrt{1-n^{-2}})$，$B_n=n^{\lambda-1}\ln n$。
+$A_n\to1$；函数 $h(s)=\sqrt{1+s}+\sqrt{1-s}$ 在 $0<s<1$ 上严格递减，故 $A_n$ 随 $n$ 递减。$0\le\lambda<1$ 时，$B_n\to0$ 且由导数 $x^{\lambda-2}[1-(1-\lambda)\ln x]$ 知最终递减，所以交错级数收敛。又 $A_nB_n\sim n^{\lambda-1}\ln n\ge(\ln n)/n$（等价比较），不绝对收敛。$\lambda=1$ 时通项绝对值趋于无穷，发散。
+\origexample{8.28}{318--319}
+研究 $\sum_{n\ge1}\prod_{k=1}^n\cos k$（弧度）的收敛性。
+\origsolution
+由算术--几何平均不等式，
+\[
+\left|\prod_{k=1}^n\cos k\right|^{2/n}
+\le\frac1n\sum_{k=1}^n\cos^2 k
+=\frac12+\frac1{2n}\sum_{k=1}^n\cos(2k).
+\]
+而 $\sum_{k=1}^n\cos(2k)=\cos(n+1)\sin n/\sin1$，绝对值一致有界（由正弦差公式望远镜求和）。故根值上极限不超过 $1/\sqrt2<1$，由根值判别法，级数绝对收敛。
+\origexample{8.29}{319--320}
+若对每个趋零实数列 $x_n$，级数 $\sum a_nx_n$ 均收敛，证明 $\sum|a_n|$ 收敛。
+\origsolution
+反设 $\sum|a_n|=+\infty$。令 $N_0=0$，递归取 $N_k>N_{k-1}$ 使 $\sum_{N_{k-1}<n\le N_k}|a_n|\ge k$；每个尾和发散，故总可选择。对第 $k$ 块设 $x_n=\operatorname{sgn}(a_n)/k$（零项取0）。则 $x_n\to0$，但 $a_nx_n\ge0$ 且前 $N_K$ 项和至少为 $K$，故 $\sum a_nx_n$ 发散，矛盾。命题得证。反向亦成立，因为趋零数列有界。
+\origexample{8.30}{320}
+设 $u_n>0$ 单调递减且趋零，$a_n$ 为实数，$\sum a_nu_n$ 收敛。证明 $u_n\sum_{k=1}^na_k\to0$。
+\origsolution
+给定 $\varepsilon>0$，由 Cauchy 准则选 $N$，使对 $n\ge j>N$ 有 $|T_j|<\varepsilon$，其中 $T_j=\sum_{k=j}^na_ku_k$，且 $T_{n+1}=0$。
+有限分部求和给
+\[
+\sum_{k=N+1}^na_k=T_{N+1}/u_{N+1}+
+\sum_{k=N+2}^n T_k(1/u_k-1/u_{k-1}).
+\]
+因 $1/u_k$ 非减，绝对值至多为 $\varepsilon/u_n$。乘以 $u_n$ 后尾段绝对值不超过 $\varepsilon$，而固定首段 $u_n\sum_{k=1}^Na_k\to0$。由 $\varepsilon$ 任意得结论。此即 Kronecker 引理的一种形式，不要求 $\sum a_nu_n$ 绝对收敛。
