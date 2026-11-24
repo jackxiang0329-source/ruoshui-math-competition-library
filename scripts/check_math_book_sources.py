@@ -45,33 +45,77 @@ def uncomment(source: str) -> str:
     return "\n".join(result)
 
 
-def check_delimiters(path: Path, text: str) -> None:
-    """Basic check only; a full parser/TeX build is still required."""
-    s = uncomment(text)
+def delimiter_issues(text: str) -> list[str]:
+    """Lexical checks only, not TeX macro expansion or compilation.
+
+    Consume escaped control symbols before inspecting braces, dollar signs,
+    and comments; in particular \\[2pt] is a line break with an option,
+    not a new display-math opener.
+    """
+    tokens = re.compile(
+        r"\\(?:begin|end)\{([^}]+)\}|\\(?:[a-zA-Z@]+|[^\n])|%[^\n]*|\$\$|\$|[{}]"
+    )
+    envs: list[str] = []
     depth = 0
-    for i, ch in enumerate(s):
-        if ch not in "{}":
+    math_close = None
+    issues: list[str] = []
+    pairs = {r"\[": r"\]", r"\(": r"\)", "$": "$", "$$": "$$"}
+    for match in tokens.finditer(text):
+        token = match.group(0)
+        line = text.count("\n", 0, match.start()) + 1
+        if token.startswith("%"):
             continue
-        prev_backslashes = 0
-        j = i - 1
-        while j >= 0 and s[j] == "\\":
-            prev_backslashes += 1
-            j -= 1
-        if prev_backslashes % 2:
-            continue
-        depth += 1 if ch == "{" else -1
-        if depth < 0:
-            fail(f"{path}: unmatched closing brace at character {i}")
-            return
-    if depth != 0:
-        fail(f"{path}: unbalanced braces, net depth={depth}")
-    for left, right in (
-        (r"\[", r"\]"),
-        (r"\begin{", r"\end{"),
-    ):
-        a, b = s.count(left), s.count(right)
-        if a != b:
-            fail(f"{path}: {left} count {a} versus {right} count {b}")
+        if token.startswith(r"\begin{"):
+            envs.append(match.group(1))
+        elif token.startswith(r"\end{"):
+            expected = envs.pop() if envs else None
+            if expected != match.group(1):
+                issues.append(f"line {line}: environment {match.group(1)} closes {expected}")
+        elif token == "{":
+            depth += 1
+        elif token == "}":
+            depth -= 1
+            if depth < 0:
+                issues.append(f"line {line}: unmatched closing brace")
+        elif token in (r"\[", r"\]", r"\(", r"\)", "$", "$$"):
+            if token == math_close:
+                math_close = None
+            elif math_close is None and token in pairs:
+                math_close = pairs[token]
+            else:
+                issues.append(f"line {line}: unexpected math delimiter {token}")
+    if depth:
+        issues.append(f"unbalanced brace depth {depth}")
+    if envs:
+        issues.append(f"unclosed environments {envs}")
+    if math_close is not None:
+        issues.append(f"missing math closer {math_close}")
+    return issues
+
+
+def check_delimiters(path: Path, text: str) -> None:
+    for issue in delimiter_issues(text):
+        fail(f"{path}: {issue}")
+
+
+def test_delimiter_scanner() -> None:
+    valid = (
+        r"\[ \begin{cases} x,&x>0,\\[2pt] 0,&x\le0 \end{cases} \]",
+        r"\$ \{ \} \% $x$ \(y\)",
+        "% " + r"\begin{bad} $ {" + "\n" + r"\[x\]",
+    )
+    invalid = (
+        r"\begin{a}\begin{b}\end{a}\end{b}",
+        r"$x\]",
+        r"\[x",
+        r"}{",
+    )
+    for sample in valid:
+        if delimiter_issues(sample):
+            fail(f"delimiter scanner false positive: {sample!r}")
+    for sample in invalid:
+        if not delimiter_issues(sample):
+            fail(f"delimiter scanner false negative: {sample!r}")
 
 
 def require_identifiers(path: Path, macro: str, expected: set[int]) -> int:
@@ -1126,6 +1170,62 @@ def recursive_inputs(directory: Path, master_path: Path) -> list[str]:
     return ordered
 
 
+CAI_EXAMPLE_SECTIONS = {
+    "functions": "1.1",
+    "limits": "1.2",
+    "continuity": "1.3",
+    "chapter2_derivatives": "2.1",
+    "chapter2_qualitative": "2.2",
+    "chapter3_integrals": "3.1",
+    "chapter3_integral_inequalities": "3.2",
+    "chapter3_improper_integrals": "3.3",
+    "chapter4_basic": "4.1",
+    "chapter4_transforms": "4.2",
+    "chapter4_properties": "4.3",
+    "chapter5_vector_geometry": "5.1",
+    "chapter5_surfaces": "5.2",
+    "chapter6_limits_and_derivatives": "6.1",
+    "chapter6_multivariable_derivatives": "6.2",
+    "chapter7_multiple_integrals": "7.1",
+    "chapter7_triple_integrals": "7.2",
+    "chapter7_line_integrals": "7.3",
+    "chapter7_surface_integrals": "7.4",
+    "chapter8_numerical_series": "8.1",
+    "chapter8_power_series": "8.2",
+    "chapter8_fourier_series": "8.3"
+}
+
+def canonical_manifest(directory: Path, progress: dict) -> set[str]:
+    """Normalize legacy identifiers without altering source problem counts."""
+    chen = directory.name.startswith("chen-")
+    examples = progress["examples_with_editable_tex"]
+    if chen:
+        example_ids = list(examples)
+    else:
+        if set(examples) != set(CAI_EXAMPLE_SECTIONS):
+            fail(f"{directory.name}: unknown/missing example section keys")
+        example_ids = [
+            f"{CAI_EXAMPLE_SECTIONS[k]}-{n}"
+            for k, values in examples.items()
+            if k in CAI_EXAMPLE_SECTIONS
+            for n in values
+        ]
+    if len(example_ids) != len(set(example_ids)) or len(example_ids) != progress["cumulative_example_count"]:
+        fail(f"{directory.name}: example manifest inconsistent")
+    exercise_ids = []
+    numerals = "一二三四五六七八九"
+    for chapter in range(1, 10 if chen else 9):
+        key = "exercises_with_editable_tex" if chapter == 1 else (
+            f"{'topic' if chen else 'chapter'}{chapter}_exercises_with_editable_tex"
+        )
+        prefix = (f"专题{numerals[chapter-1]}" if chen and chapter != 3
+                  else f"第{numerals[chapter-1]}章")
+        exercise_ids.extend(f"{prefix}习题{n}" for n in progress[key])
+    if len(exercise_ids) != len(set(exercise_ids)) or len(exercise_ids) != progress["exercise_statement_count"]:
+        fail(f"{directory.name}: canonical exercise manifest inconsistent")
+    return set(example_ids + exercise_ids)
+
+
 def check_review_ledger(directory: Path, progress: dict) -> None:
     """Review IDs are historical records, not a certificate of proof correctness."""
     seen: set[str] = set()
@@ -1151,13 +1251,22 @@ def check_review_ledger(directory: Path, progress: dict) -> None:
                 if line.startswith("|") and line.count("|") >= 2}
         if not set(ids).issubset(rows):
             fail(f"{directory.name}: {key} report missing review IDs {sorted(set(ids) - rows)}")
-    if len(seen) > progress["cumulative_distinct_problem_count"]:
-        fail(f"{directory.name}: review ledger exceeds recorded problem count")
+    expected = canonical_manifest(directory, progress)
+    if seen - expected:
+        fail(f"{directory.name}: review ledger contains unknown IDs {sorted(seen - expected)}")
+    # Historical complete-coverage audit is a claim about the recorded snapshot.
+    # New, legitimately unreviewed source IDs may be added later, but must be
+    # clearly reflected in the uncovered count.
+    if len(expected) != progress["cumulative_distinct_problem_count"]:
+        fail(f"{directory.name}: canonical manifest count inconsistent")
+    if len(seen) == progress["cumulative_distinct_problem_count"] and seen != expected:
+        fail(f"{directory.name}: full-coverage review set does not match manifest")
     print(f"{directory.name}: {len(seen)} distinct review IDs; {repairs} repairs; "
           f"{progress['cumulative_distinct_problem_count'] - len(seen)} uncovered recorded IDs")
 
 
 def main() -> int:
+    test_delimiter_scanner()
     total_examples = 0
     source_ids = 0
     for book in BOOKS:
