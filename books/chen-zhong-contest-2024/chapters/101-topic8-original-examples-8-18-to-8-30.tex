@@ -16,6 +16,16 @@
 矛盾。故 $\sum r_n$ 发散。若 $\alpha<1$，充分大时 $S_n\ge1$，于是 $a_n/S_n^\alpha\ge r_n$，同样发散。
 \origcomment
 原书在 $\alpha=1$ 的论证中额外假设 $a_n$ 有界；题设并未要求这一条件。上述证明对所有正项数列成立。例如 $a_n=2^n$ 时 $S_n\to\infty$，但 $S_{n-1}/S_n\to1/2$，说明原书依赖的比值趋于1不能由原题直接推出。
+
+\origcomment
+若 $S_n$ 趋于有限极限，则对任意实数 $\alpha$，
+$S_n^{-\alpha}$ 在紧区间 $[S_1,\lim S_n]$
+上有正的有限上下界，因此
+$\sum a_n/S_n^\alpha$ 与 $\sum a_n$ 同敛散，
+在此情形全部收敛。综合题设两问可得完整分类：
+$S_n$ 有界或 $\alpha>1$ 时收敛；
+$S_n\to\infty$ 且 $\alpha\le1$ 时发散。
+
 \origexample{8.19}{311--312}
 \textit{（原书来源：莫斯科工程物理学院1975年竞赛题）}\par
 构造收敛正项级数 $\sum a_n$，使 $a_n$ 不是 $o(1/n)$。
@@ -57,6 +67,22 @@ Taylor 公式给 $\ln(1+x)=x-x^2/2+o(x^2)$，故极限为 $1/2$。记 $t_n=(-1)^
 \ln(v_{n+1}/v_n)=\alpha\ln(1+1/n)+\ln(1-\alpha/n+O(n^{-\beta}))=O(n^{-\gamma}).
 \]
 所以第一级数绝对收敛。其部分和为 $\ln v_{N+1}-\ln v_1$，从而 $\ln v_n$ 趋于有限实数，$v_n\to C>0$。因此 $u_n\sim Cn^{-\alpha}$，第二级数在 $\alpha>1$ 时收敛，在 $0<\alpha\le1$ 时发散，特别包括临界值。
+
+\origcomment
+还可从绝对收敛的对数尾和得到定量余项。
+记 $C=\lim v_n>0$，则
+\[
+ |\ln(v_n/C)|
+ \le\sum_{k=n}^\infty O(k^{-\gamma})
+ =O(n^{1-\gamma}),\qquad \gamma=\min(2,\beta)>1.
+\]
+上式中大 $O$ 的绝对值估计由统一常数控制，
+再用积分比较求尾和。
+因 $e^t=1+O(t)$（$t\to0$），得到
+$u_n=Cn^{-\alpha}(1+O(n^{1-\gamma}))$。
+这给出临界 $\alpha=1$ 仍发散的定量依据，
+而非只依据比值趋于1。
+
 \origexample{8.25}{316}
 \textit{（原书来源：江苏省2021年竞赛题）}\par
 设 $a_n=\int_{(n-1)\pi}^{(n+1)\pi}(\sin x)/x\,dx$。比较 $|a_n|,|a_{n+1}|$，判断 $\sum a_n$ 的敛散性。

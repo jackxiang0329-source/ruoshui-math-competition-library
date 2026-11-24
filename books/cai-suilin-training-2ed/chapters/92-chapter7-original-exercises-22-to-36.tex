@@ -40,6 +40,18 @@ $\int_0^1xf^3/\int_0^1xf^2\ge\int_0^1f^3/\int_0^1f^2$。
 \frac12\int_0^1\int_0^1 f^2(x)f^2(y)(x-y)(f(x)-f(y))dxdy\ge0,
 \]
 因为单调性保证最后两个因子乘积非负。无需假定 $f$ 非负。
+
+\origcomment
+若递增按非减理解，取等当且仅当 $f$ 是
+非零常函数。确实，若等号成立，则连续非负
+积分核在整个正方形恒为零。于是任意不同的
+$x,y$ 只要 $f(x)f(y)\ne0$，即有 $f(x)=f(y)$。
+所以所有非零函数值只能为同一个常数 $c\ne0$。
+若又有零值，由连续函数的介值性会取到
+$c$ 与零之间的非零值，矛盾。因此 $f\equiv c$。
+反向代入显然取等。若题设的递增为严格递增，
+则该不等式必严格。
+
 \caiSevenExercise{30}
 $f_0$ 在实轴连续，$f_n(x)=\int_0^x f_{n-1}(t)dt$，证明
 $f_n(x)=\int_0^xf_0(t)(x-t)^{n-1}dt/(n-1)!$。
@@ -58,6 +70,22 @@ $I=\int_0^1f(z)dz\int_z^1 y^2/4\,dy=\boxed{\frac1{12}\int_0^1(1-z^3)f(z)dz}$。
 计算 $\int_0^1dx\int_0^xdz\int_0^z\sin y/(1-y)dy$。
 \caiSevenSolution
 非负被积函数在 $y=1$ 有奇性。由 Tonelli 定理换序（或截去 $y>1-\varepsilon$ 再单调取极限），固定 $y$ 的 $(x,z)$ 截面面积 $(1-y)^2/2$。故结果为 $\frac12\int_0^1(1-y)\sin y\,dy=\boxed{(1-\sin1)/2}$。有限值证明反常积分收敛。
+
+\origcomment
+原式最内层在 $z=1$ 时发散，不能简单把它当作
+闭区间上的连续有界函数。可先将最外层截断至
+$0<b<1$，此时所有积分均为普通积分，换序得
+\[
+ I(b)=\frac12\int_0^b
+ \frac{(b-y)^2\sin y}{1-y}\,dy.
+\]
+在 $[0,1]$ 上将积分密度于 $y>b$ 延拓为零，
+则其不超过 $(1-y)\sin y/2$，
+并随 $b\uparrow1$ 单调趋于该函数。
+故由单调收敛或控制收敛定理，
+$\lim_{b\uparrow1}I(b)=(1-\sin1)/2$。
+这严格验证了原累次反常积分自身的存在性。
+
 \caiSevenExercise{34}
 计算 $\int_{-1}^1dx\int_0^{\sqrt{1-x^2}}dy\int_1^{1+\sqrt{1-x^2-y^2}}dz/\sqrt{x^2+y^2+z^2}$。
 \caiSevenSolution

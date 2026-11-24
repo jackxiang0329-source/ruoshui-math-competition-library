@@ -34,6 +34,20 @@ $a_1=1,a_2=2,a_3=5,\ a_{n+1}=3a_n-a_{n-1}$（$n\ge2$），判别 $\sum 1/a_n$。
 对每个 $n\ge1$，单调性给
 $\sum_{k\ge1}(k^2+n^2)^{-1}\le\int_0^\infty(t^2+n^2)^{-1}dt=\pi/(2n)$。
 所有项非负，故可用 Tonelli 定理换序（或先控制有限矩形部分和，再取单调极限）。总和不超过 $(\pi/2)\sum c_n/n<\infty$，从而原迭代级数收敛。
+
+\origcomment
+事实上在非负项条件下，所给条件亦为必要条件。
+由递减函数的积分比较，
+\[
+ \sum_{k=1}^\infty\frac1{k^2+n^2}
+ \ge\int_1^\infty\frac{dt}{t^2+n^2}
+ =\frac{\pi/2-\arctan(1/n)}n
+ \ge\frac{\pi}{4n}.
+\]
+结合前述上界以及 Tonelli 定理，双重级数
+有限当且仅当 $\sum c_n/n$ 有限。
+此结论不需要假设两个迭代级数预先收敛。
+
 \origexample{8.7}{303--304}
 \textit{（原书来源：全国2012年决赛题）}\par
 讨论实参数 $\alpha$ 对反常积分 $\int_0^\infty x/(\cos^2x+x^\alpha\sin^2x)\,dx$ 的敛散性。
@@ -128,6 +142,31 @@ $e\sum_{k=1}^Nka_k\sum_{n=k}^Nn^{-2}$。
 \sum_{n\ge1}(a_1\cdots a_n)^{1/n}\le\sum_{k\ge1}(1+1/k)^ka_k<e\sum_{k\ge1}a_k.
 \]
 最后严格不等式源于各 $a_k>0$ 及 $(1+1/k)^k<e$。这是 Carleman 不等式的一种证明，亦直接给出原题收敛性。
+
+\origcomment
+常数 $e$ 确为所有严格正项收敛数列上的最优
+统一常数，虽然每个非零正项数列均不取等。
+对每个正整数 $N$ 取
+$a_k^{(N)}=1/k$（$k\le N$），
+$a_k^{(N)}=2^{-k}$（$k>N$）。
+这些数列严格正且可和，并有
+\[
+ \frac{\sum_{n\ge1}(a_1^{(N)}\cdots a_n^{(N)})^{1/n}}
+ {\sum_{k\ge1}a_k^{(N)}}
+ \ge
+ \frac{\sum_{n=1}^N(n!)^{-1/n}}
+ {\sum_{k=1}^N1/k+2^{-N}}.
+\]
+由单调积分比较，
+$\int_1^n\ln t\,dt\le\ln(n!)\le
+\int_1^n\ln t\,dt+\ln n$，
+故 $\ln(n!)/n=\ln n-1+o(1)$，
+从而 $(n!)^{-1/n}\sim e/n$。
+将有限首项与任意小相对误差的尾项分开，
+即得 $\sum_{n=1}^N(n!)^{-1/n}/\sum_{n=1}^N1/n\to e$。
+结合已证的严格上界，得上述比值趋于 $e$，
+故不能以任何更小的常数统一替代 $e$。
+
 \origexample{8.17}{309--310}
 \textit{（原书来源：浙江省2009年竞赛题）}\par
 $r>0,f_n(x)=x^{1/n}+x-r$。证明每个 $f_n$ 在 $(0,\infty)$ 有唯一零点 $x_n$，并讨论 $\sum x_n$ 的敛散性。
@@ -136,3 +175,22 @@ $f_n$ 连续严格增加，从 $f_n(0)=-r$ 到 $f_n(r)>0$，故唯一零点满�
 若 $0<r<1$，有 $x_n<r^n$，故收敛。若 $r>1$，当 $x_n<1$ 时 $r=x_n+x_n^{1/n}<x_n+1$，故总有 $x_n\ge\min(1,r-1)>0$，发散。
 若 $r=1$，注意 $n(1-n^{-1/n})\sim\ln n\to\infty$，因此充分大 $n$ 时 $f_n(1/n)=n^{-1/n}+1/n-1<0$，由严格单调性 $x_n>1/n$，比较得发散。
 综上，$\boxed{0<r<1}$ 时收敛，其余 $r\ge1$ 发散。
+
+\origcomment
+临界 $r=1$ 时可进一步得到精确一阶渐近式
+$x_n\sim(\ln n)/n$。
+对任意固定 $c>0$ 令 $t_n=c\ln n/n$（$n\ge2$）。
+则
+\[
+ \ln t_n=-\ln n+\ln\ln n+\ln c,\qquad
+ f_n(t_n)=(c-1)\frac{\ln n}{n}
+ +o\left(\frac{\ln n}{n}\right).
+\]
+这里由 $t_n^{1/n}=\exp((\ln t_n)/n)$ 的
+一阶 Taylor 展开得到，二阶误差为
+$O((\ln n)^2/n^2)$。因此任取 $0<\varepsilon<1$，
+充分大时 $f_n((1-\varepsilon)\ln n/n)<0$、
+$f_n((1+\varepsilon)\ln n/n)>0$。
+由严格单调性夹逼零点，得所述渐近式，
+亦独立证明临界级数发散。
+
