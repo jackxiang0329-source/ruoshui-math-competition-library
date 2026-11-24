@@ -1,0 +1,62 @@
+% !TeX program = xelatex
+\documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools}
+\hypersetup{hidelinks}
+\newcommand{\src}[1]{\par\noindent{\small 原扫描 PDF 第 #1 页。}\par}
+\newcommand{\prob}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\sol}{\par\noindent\textbf{独立解析}\quad}
+\begin{document}
+\begin{titlepage}
+\centering\vspace*{4cm}
+{\Huge\bfseries 全国大学生数学夏令营数学竞赛试题及解答\par}
+\vspace{1cm}{\Large 许以超、陆柱家 编著\par}
+\vspace{2cm}{\large ElegantBook 可编辑录入稿\par}
+\vfill 三千弱水 整理\par
+\end{titlepage}
+\frontmatter
+\chapter*{编校说明}
+原扫描共 237 个物理页。本稿仅收录已辨认题目，解析为独立整理，未与原书全部印刷解答逐项核对。未录章节不计入完成量。
+% Source PDF SHA-256: ff43e4ad8e63ac83f98ce1432d8371096d7d58805988d136e5e9c490b8f0dd37
+\tableofcontents
+\mainmatter
+
+\chapter{第一届全国大学生数学夏令营试题}
+1987年7月，限时3小时，满分100分。
+\src{20（印刷第12页）}
+\prob{1（15分）} 求所有在 $[0,\infty)$ 上的正值连续函数 $g$，使
+\[
+\frac12\int_0^x g(t)^2\,dt=\frac1x\left(\int_0^x g(t)\,dt\right)^2,\quad x>0.
+\]
+\sol 两边除以 $x$，令 $x\to0^+$。连续性给出 $g(0)^2/2=g(0)^2$，即 $g(0)=0$，与在闭半轴上严格正值矛盾。因此按原题字面无解。原印刷解答关于端点正值的解释尚待比对。
+\prob{2（15分）} 设 $A$ 为 $n$ 阶实方阵。证明 $A$ 对称当且仅当 $AA^{\mathsf T}=A^2$。
+\sol 正向显然。反向取迹，利用
+\[
+\|A-A^{\mathsf T}\|_F^2
+=2\operatorname{tr}(AA^{\mathsf T})-2\operatorname{tr}(A^2)=0.
+\]
+因此 $A=A^{\mathsf T}$。
+\prob{3（15分）} 证明
+\[
+(u-v)^2+\left(\sqrt{2-u^2}-9/v\right)^2
+\]
+在 $0<u<\sqrt2,\ v>0$ 的最小值为 $8$。
+\sol 令 $a=(u,\sqrt{2-u^2})$、$b=(v,9/v)$。有 $\|a\|=\sqrt2$，且
+$\|b\|^2=v^2+81/v^2\ge18$。
+反三角不等式给出 $\|a-b\|^2\ge(\sqrt{18}-\sqrt2)^2=8$。
+当 $u=1,v=3$ 时取等号。
+\prob{4（15分）} 求实根 $x=\sqrt{1+\sqrt{1+\sqrt{1+x}}}$。
+\sol 必有 $x\ge0$。设 $T(t)=\sqrt{1+t}$（$t\ge0$），则 $T$ 严格递增，且 $T^3(x)=x$。若 $T(x)>x$，迭代得到 $T^3(x)>x$；若 $T(x)<x$ 同理矛盾。因此 $T(x)=x$，唯一非负解为 $(1+\sqrt5)/2$，直接代回成立。
+\prob{5（20分）} 设 $\varphi(\alpha,\alpha)$ 是线性空间 $L$ 上的二次型，$L=L_1\oplus L_2$，$\varphi$ 在 $L_1$ 上正定，在 $L_2$ 上负定。证明符号差为 $\dim L_1-\dim L_2$。
+\sol 令惯性指数为 $p,q,r$，分别为正、负、零指数。由正负定子空间的最大维数性质，$p\ge\dim L_1$，$q\ge\dim L_2$。而 $p+q+r=\dim L=\dim L_1+\dim L_2$，故两不等式均取等且 $r=0$。所求符号差即 $p-q$。
+\prob{6（20分）} 设 $P_1$ 为边长为 $1$ 的等边三角形，$P_{n+1}$ 是由 $P_n$ 各边三等分点依次连成的凸多边形。证明 $P_n$ 有 $3\cdot2^{n-1}$ 条边并求 $\lim_{n\to\infty}\operatorname{Area}(P_n)$。
+\sol 设 $P_n$ 的逆时针边向量依次为 $e_i$（下标循环），相邻边叉积之和为 $S_n=\sum_i\det(e_i,e_{i+1})$。初始三角形严格凸。截角后新边依次为 $e_i/3$ 及 $(e_i+e_{i+1})/3$，相邻边叉积均严格为正，因此边数恰好翻倍。每个旧顶点截去的三角形面积为 $\det(e_i,e_{i+1})/18$。又每对旧相邻边在新多边形产生两个相邻叉积，各等于旧叉积的 $1/9$，故
+\[
+S_{n+1}=\frac29S_n,\qquad A_{n+1}=A_n-\frac{S_n}{18}.
+\]
+由 $A_1=\sqrt3/4$，$S_1=3\sqrt3/2$ 得
+\[
+A_\infty=\frac{\sqrt3}{4}
+-\frac{3\sqrt3/2}{18(1-2/9)}
+=\frac{\sqrt3}{7}.
+\]
+\end{document}
