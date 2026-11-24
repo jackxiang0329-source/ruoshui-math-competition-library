@@ -1,0 +1,101 @@
+% 原扫描物理页247--252（书页237--242）；题意据扫描，解析独立编写。
+\subsection{格林公式续例与曲面积分（原例6.10--6.17）}
+\origexample{6.10}{247}
+设 $f\in C^1(\mathbb R)$，$f(1)=1$，在不含原点的单连通域 $G$ 中曲线积分
+$\int_M^N (y\,dx-x\,dy)/(2x^2+f(y))$ 与路径无关。
+求 $f$，并计算正向星形线 $\Gamma:x^{2/3}+y^{2/3}=a^{2/3}$（$a>0$）上的该积分。
+\origsolution
+在分母非零的域内，由局部闭路积分为零及格林公式得
+\[
+Q_x-P_y=\frac{yf'(y)-2f(y)}{(2x^2+f(y))^2}=0.
+\]
+在 $G$ 的纵坐标投影中不含零的每一连通区间上，$(f(y)/y^2)'=0$。
+原书给出 $f(y)=y^2$，但原条件不足以保证该全局唯一解。
+即使要求在每个避开原点的单连通域上均路径无关，仍可取
+\[
+ f(y)=\begin{cases}y^2,&y\ge0,\\cy^2,&y<0,\end{cases}\quad c>0.
+\]
+它在零点也是 $C^1$，且在穿孔平面上微分形式闭合，在各单连通子域上恰当。
+因此不能由 $f(1)=1$ 排除 $c\ne1$。
+若补充全实轴上的闭合条件及 $f''(0)$ 存在，则两侧系数必须相同，得到原书的 $f(y)=y^2$。
+此时挖去原点附近的椭圆 $2x^2+y^2=\varepsilon^2$，沿逆时针方向参数化 $x=\varepsilon\cos t/\sqrt2,\ y=\varepsilon\sin t$，积分为
+\[
+-\frac1{\sqrt2}\int_0^{2\pi}dt=\boxed{-\sqrt2\pi}.
+\]
+更一般地，上述反例族的上、下半平面分别用系数 $1,c$ 的小半椭圆与格林公式求得
+$-\pi/\sqrt2-\pi/\sqrt{2c}$，说明第二问亦不唯一。
+\origexample{6.11}{247--248}
+设 $P=axy^2/(x^2+y^2)^2,\ Q=-4yx^\lambda/(x^2+y^2)^2$。求使积分在 $D=\mathbb R^2\setminus\{0\}$ 上与路径无关的 $a,\lambda$，并求原函数。
+\origsolution
+必要条件 $P_y=Q_x$，先限制在 $x>0$ 且 $y=x$：
+\[
+P_y=\frac{2axy(x^2-y^2)}{(x^2+y^2)^3},\quad
+Q_x=\frac{-4yx^{\lambda-1}[\lambda(x^2+y^2)-4x^2]}{(x^2+y^2)^3}.
+\]
+代入 $y=x>0$ 强制 $\lambda=2$；再取 $y\ne0,\ y^2\ne x^2$ 得 $a=4$。
+由于 $D$ 非单连通，闭合本身不充分；直接求得全局势函数
+\[
+\boxed{u=-\frac{2y^2}{x^2+y^2}+C}.
+\]
+对全域求偏导可验证 $u_x=P,u_y=Q$，因此充分。$D$ 连通故原函数仅差常数。
+\origexample{6.12}{248--249}
+$f\in C^1(D)$，$D$ 为单位闭圆盘，边界上 $f=0$，$k$ 为任意常数。
+(1) 利用格林公式求 $\iint_D[(x-ky)f_x+(kx+y)f_y+2f]\,dxdy$；
+(2) 若各单位方向的方向导数均不超过 $M$，证明 $|\iint_Df|\le\pi M/3$。
+\origsolution
+取 $P=-(kx+y)f,\ Q=(x-ky)f$，则被积式为 $Q_x-P_y$，边界 $P=Q=0$，故第一问为零。
+取 $k=0$ 得 $2\iint_D f=-\iint_D(xf_x+yf_y)$。
+方向导数上界等价于 $\|\nabla f\|\le M$（非零梯度取其单位方向，零梯度显然），从而
+\[
+|\iint_Df|\le\frac M2\iint_D\sqrt{x^2+y^2}\,dxdy
+=\frac M2\,2\pi\int_0^1r^2dr=\boxed{\pi M/3}.
+\]
+\origexample{6.13}{249--250}
+设 $D:x^2+y^2\le a^2$，$f\in C^1(D)$，边界 $f=a^2$，且 $\max_D(f_x^2+f_y^2)=a^2$，证明 $|\iint_D f|\le4\pi a^4/3$。
+\origsolution
+对向量场 $(xf,yf)$ 应用平面散度公式，边界外法向 $\boldsymbol n=(x,y)/a$，
+\[
+2\iint_Df=\int_{\partial D}af\,ds-\iint_D(xf_x+yf_y)=2\pi a^4-\iint_D(xf_x+yf_y).
+\]
+于是由 Cauchy--Schwarz 不等式，
+$|\iint_Df|\le\pi a^4+(a/2)2\pi\int_0^a r^2dr=\boxed{4\pi a^4/3}$。
+\origexample{6.14}{250}
+$f\in C^2(D)$，$D:x^2+y^2\le1$，$\Delta f=x^2+y^2$。
+求 $\lim_{r\to0^+}\iint_{x^2+y^2\le r^2}(xf_x+yf_y)\,dxdy/(\tan r-\sin r)^2$。
+\origsolution
+记 $D_r$ 为小圆盘，$I(r)=\iint_{D_r}(xf_x+yf_y)$。
+由 $\operatorname{div}((x^2+y^2)\nabla f)=2(xf_x+yf_y)+(x^2+y^2)\Delta f$，且圆周上 $x^2+y^2=r^2$，散度公式给出
+\[
+2I(r)=r^2\iint_{D_r}\Delta f-\iint_{D_r}(x^2+y^2)\Delta f
+=\frac{\pi r^6}{2}-\frac{\pi r^6}{3}.
+\]
+故 $I(r)=\pi r^6/12$。又 $\tan r-\sin r=\sin r(1-\cos r)/\cos r\sim r^3/2$，所求为 $\boxed{\pi/3}$。
+\origexample{6.15}{251}
+设 $P,Q\in C^1(\mathbb R^2)$，沿任意上半圆周
+$L:y=y_0+\sqrt{R^2-(x-x_0)^2}$ 的积分 $\int_LPdx+Qdy=0$，证明 $P\equiv0$，$Q_x\equiv0$。
+\origsolution
+令 $L$ 从右至左，补水平直径从左至右，得到正向半圆盘 $D_R$。格林公式给出
+\[
+\int_{x_0-R}^{x_0+R}P(x,y_0)dx=\iint_{D_R}(Q_x-P_y)dxdy.
+\]
+除以 $2R$ 后右侧绝对值至多为 $(\pi R/4)\sup_{D_R}|Q_x-P_y|$，趋于零；左侧趋于 $P(x_0,y_0)$。中心任意，故 $P\equiv0$。
+再除以半圆盘面积 $\pi R^2/2$，得到 $Q_x$ 的区域平均值恒为零；令 $R\to0^+$ 由连续性得 $Q_x(x_0,y_0)=0$。因此 $Q$ 只依赖于 $y$，反过来也满足半圆周积分为零。
+\origexample{6.16}{251--252}
+设 $\Sigma:x^2+y^2+z^2=2y$，求 $\iint_\Sigma(\sqrt2 x+\sqrt3 y+2z)^2\,dS$。
+\origsolution
+平移 $(u,v,w)=(x,y-1,z)$ 得单位球面。一次项、异坐标乘积积分均因反射对称性为零，三个平方积分各为 $4\pi/3$，故
+\[
+I=(2+3+4)\frac{4\pi}3+3(4\pi)=\boxed{24\pi}.
+\]
+\origexample{6.17}{252}
+求单位球面外侧的积分
+\[
+\iint_S\frac{2\,dy\,dz}{x\cos^2x}+\frac{dz\,dx}{\cos^2 y}-\frac{dx\,dy}{z\cos^2z}.
+\]
+\origsolution
+注意两个系数在坐标大圆上有形式奇点，原积分须理解为法向通量密度的可去延拓，或在删去奇点带后取极限。单位外法向为 $(x,y,z)$，通量密度在 $xz\ne0$ 处为 $2\sec^2x+y\sec^2y-\sec^2z$，可连续延拓到整球面。
+中项积分因奇性为零，其余两项利用轮换对称化为 $\iint_S\sec^2 z\,dS$。
+按高度 $z$ 参数化球面，除两极外面积元为 $d\theta dz$，从而
+\[
+I=2\pi\int_{-1}^1\sec^2z\,dz=\boxed{4\pi\tan1}.
+\]
