@@ -9,7 +9,7 @@ $\iint_D (x+y)\ln(1+y/x)/\sqrt{1-x-y}\,dxdy$。
 I=\int_0^1\frac{s^2}{\sqrt{1-s}}ds\int_0^1(-\ln t)dt
 = (2-4/3+2/5)\cdot1=\boxed{16/15}.
 \]
-所得有限值也证明原广义积分绝对收敛。
+所得有限值也证明原广义积分绝对收敛。具体地，令 $v=\sqrt{1-s}$，有 $\int_0^1s^2(1-s)^{-1/2}ds=2\int_0^1(1-v^2)^2dv=16/15$；而 $\int_0^1-\ln t\,dt=1$。原书注明本题为2009年全国大学生数学竞赛（非数学类）预赛题。
 \origexample{9}{257--258}
 $D=\{x,y\ge0,\ x^2+y^2\le\sqrt2\}$，求 $\iint_Dxy\lfloor1+x^2+y^2\rfloor dxdy$。
 \origsolution
@@ -26,6 +26,18 @@ I=\frac12\left(\int_0^1r^3dr+2\int_1^{2^{1/4}}r^3dr\right)=\boxed{3/8}.
 $\int_D|g|=\int_Dg+2\int_{g<0}(-g)=\boxed{\pi/4-1/3}$。
 第二问令 $M=\max_D|f|$（紧致性保证存在），则
 $\pi/4-1/3=\int_D fg\le M\int_D|g|$，除以正数即得 $M\ge1$，取最大值点即证。
+\begin{center}
+\begin{tikzpicture}[scale=2.1]
+\fill[blue!10] (0,0)--(1,0) arc[start angle=0,end angle=90,radius=1]--cycle;
+\draw[->] (-0.12,0)--(1.25,0) node[right] {$x$};
+\draw[->] (0,-0.12)--(0,1.25) node[above] {$y$};
+\draw[thick] (0,1)--(1,1)--(1,0);
+\draw[thick] (1,0) arc[start angle=0,end angle=90,radius=1];
+\node at (0.4,0.4) {$D_1$};\node at (0.84,0.84) {$D_2$};
+\node[above right] at (1,1) {$(1,1)$};\node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\par\small 图7-2：绝对值积分的分区（据原书重绘）。
+\end{center}
 \origexample{11}{259--260}
 $p\ge0$ 在 $[a,b]$ 上连续，$f,g$ 连续且具有相同单调性，$D=[a,b]^2$。证明
 \[
@@ -37,11 +49,15 @@ $p\ge0$ 在 $[a,b]$ 上连续，$f,g$ 连续且具有相同单调性，$D=[a,b]^
 \[
 \frac12\iint_Dp(x)p(y)(f(x)-f(y))(g(x)-g(y))dxdy\ge0.
 \]
-积分存在，且同增或同减均保证乘积非负。等号当且仅当该连续非负被积函数处处为零（$a<b$ 时）；特别当 $p\equiv0$ 或某函数常值时取等。
+积分存在，且同增或同减均保证乘积非负。等号当且仅当该连续非负被积函数处处为零（$a<b$ 时）；特别当 $p\equiv0$ 或某函数常值时取等。原书附注：令 $p\equiv1$，即得同单调函数的积分型 Chebyshev 不等式
+\[
+\left(\int_a^bf\right)\left(\int_a^bg\right)\le(b-a)\int_a^bfg.
+\]
+若 $p$ 非恒零，一般式也可写为 $(\int pf)(\int pg)\le(\int p)(\int pfg)$。
 \origexample{12}{260}
 求摆线 $x=a(t-\sin t),y=a(1-\cos t)$（$0\le t\le2\pi,a>0$）与 $x$ 轴围成区域的形心。
 \origsolution
-$x'(t)=a(1-\cos t)>0$ 于内区间，故可表示为图形；关于 $x=\pi a$ 对称，$\bar x=\pi a$。面积
+$x'(t)=a(1-\cos t)>0$ 于内区间，故可表示为图形；由参数替换 $t\mapsto2\pi-t$ 得 $x(2\pi-t)=2\pi a-x(t)$、$y(2\pi-t)=y(t)$，故关于 $x=\pi a$ 对称，$\bar x=\pi a$。面积
 $A=a^2\int_0^{2\pi}(1-\cos t)^2dt=3\pi a^2$，对 $x$ 轴的静矩
 $M_x=\frac12a^3\int_0^{2\pi}(1-\cos t)^3dt=5\pi a^3/2$（展开后三角函数奇次积分为零）。因此 $\boxed{(\bar x,\bar y)=(\pi a,5a/6)}$。
 \origexample{13}{260--261}
@@ -61,4 +77,4 @@ $f\in C^4([0,1]^2)$，边界上 $f=0$，且 $|f_{xxyy}|\le3$。证明 $|\iint_{[
 \iint f=\frac14\iint w(x)w(y)f_{xxyy}(x,y)dxdy,\qquad
 |\iint f|\le\frac34(1/6)^2=\boxed{1/48}.
 \]
-常数最优：$f=\pm(3/4)w(x)w(y)$ 满足全部条件并取等。
+常数最优：$f=\pm(3/4)w(x)w(y)$ 在边界为零，且 $f_{xxyy}=\pm3$，积分绝对值为 $(3/4)(1/6)^2=1/48$，满足全部条件并取等。
