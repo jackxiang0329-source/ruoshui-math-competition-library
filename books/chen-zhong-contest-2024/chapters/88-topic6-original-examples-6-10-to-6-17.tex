@@ -53,6 +53,22 @@ $f\in C^1(D)$，$D$ 为单位闭圆盘，边界上 $f=0$，$k$ 为任意常数�
 |\iint_Df|\le\frac M2\iint_D\sqrt{x^2+y^2}\,dxdy
 =\frac M2\,2\pi\int_0^1r^2dr=\boxed{\pi M/3}.
 \]
+
+\origcomment
+常数 $\pi/3$ 最优，但在 $M>0$ 的 $C^1$
+类中不能取等。沿每条径向线段利用边界条件得
+$|f(r\cos\theta,r\sin\theta)|\le M(1-r)$。
+若积分绝对值达到上界，连续非负差函数积分为零，
+必有 $f=\pm M(1-r)$ 在整个圆盘成立，
+该函数在原点不可微，矛盾。反之取
+\[
+ f_\varepsilon(x,y)=M\bigl(\sqrt{1+\varepsilon^2}
+ -\sqrt{x^2+y^2+\varepsilon^2}\bigr).
+\]
+它光滑，边界为零且 $|\nabla f_\varepsilon|\le M$，
+一致趋于 $M(1-r)$，其积分趋于 $\pi M/3$。
+故上界不能统一减小；$M=0$ 时仅零函数取等。
+
 \origexample{6.13}{249--250}
 \textit{（原书来源：全国2018年决赛题）}\par
 设 $D:x^2+y^2\le a^2$，$f\in C^1(D)$，边界 $f=a^2$，且 $\max_D(f_x^2+f_y^2)=a^2$，证明 $|\iint_D f|\le4\pi a^4/3$。
@@ -63,6 +79,24 @@ $f\in C^1(D)$，$D$ 为单位闭圆盘，边界上 $f=0$，$k$ 为任意常数�
 \]
 于是由 Cauchy--Schwarz 不等式，
 $|\iint_Df|\le\pi a^4+(a/2)2\pi\int_0^a r^2dr=\boxed{4\pi a^4/3}$。
+
+\origcomment
+设 $a>0$。径向积分给 $|f-a^2|\le a(a-r)$，
+故 $f\ge ar\ge0$，原积分实际非负。
+若达到上界，则连续非负函数
+$a^2+a(a-r)-f$ 积分为零，必处处为零。
+所得函数在原点不可微，故 $C^1$ 类中严格小于上界。
+但该常数最优：取
+\[
+ f_\varepsilon=a^2+\sqrt{a^2+\varepsilon^2}
+ \left(\sqrt{a^2+\varepsilon^2}-\sqrt{r^2+\varepsilon^2}\right).
+\]
+它在边界取 $a^2$，梯度模最大值恰为 $a$
+（径向梯度模随 $r$ 增大，在 $r=a$ 取得）。
+当 $\varepsilon\downarrow0$ 时一致趋于
+$a^2+a(a-r)$，积分趋于 $4\pi a^4/3$。
+这证明原题在严格梯度最大值约束下仍有最优上确界。
+
 \origexample{6.14}{250}
 \textit{（原书来源：全国2021年初赛补赛题）}\par
 $f\in C^2(D)$，$D:x^2+y^2\le1$，$\Delta f=x^2+y^2$。
@@ -107,3 +141,12 @@ I=(2+3+4)\frac{4\pi}3+3(4\pi)=\boxed{24\pi}.
 \[
 I=2\pi\int_{-1}^1\sec^2z\,dz=\boxed{4\pi\tan1}.
 \]
+
+\origcomment
+须强调这里不是对含奇点的空间向量场直接
+使用高斯公式。法向缩并后得到的连续密度
+定义了本题自然的曲面积分；即使分别计算三项，
+每项缩并后的密度也分别连续有界。
+因此删去 $|x|<\varepsilon$ 或 $|z|<\varepsilon$
+的球带后积分的极限与删带次序无关。
+
