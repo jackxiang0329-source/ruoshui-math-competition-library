@@ -3,12 +3,12 @@
 \origexample{4}{293--294}
 $f$ 连续，$\delta=\sqrt{a^2+b^2+c^2}>0$。将单位球面 $S$ 上的 $I=\iint_S f(ax+by+cz)dS$ 用 $\int_{-1}^1f(\delta u)du$ 表示。
 \origsolution
-取正交坐标，使第三坐标为 $u=(ax+by+cz)/\delta$，面积保持不变。以 $(\sqrt{1-u^2}\cos\theta,\sqrt{1-u^2}\sin\theta,u)$ 参数化单位球面（两极除外），两参数切向量正交且模长乘积为1，故 $dS=d\theta du$。两极零面积，连续函数在球面可积。因此
+取正交坐标，使第三坐标为 $u=(ax+by+cz)/\delta$，面积保持不变。以 $(\sqrt{1-u^2}\cos\theta,\sqrt{1-u^2}\sin\theta,u)$ 参数化单位球面（两极除外），两参数切向量正交，模长分别为 $\sqrt{1-u^2}$ 和 $(1-u^2)^{-1/2}$，乘积为1，故 $dS=d\theta du$。两极零面积，连续函数在球面可积。因此
 $\boxed{I=2\pi\int_{-1}^1f(\delta u)du}$。
 \origexample{5}{294}
 双纽线 $(x^2+y^2)^2=a^2(x^2-y^2)$（$a>0$）右支绕 $x$ 轴旋转形成曲面 $S$。求 (1) 面积；(2) $\iint_Sx^2dS$。
 \origsolution
-取第一象限半支，极坐标 $r^2=a^2\cos2\theta,\ 0\le\theta\le\pi/4$，内区间 $rr'=-a^2\sin2\theta$。绕轴后，面积元按准线参数为
+取第一象限半支，极坐标 $r^2=a^2\cos2\theta,\ 0\le\theta\le\pi/4$，内区间 $rr'=-a^2\sin2\theta$。绕轴后取参数 $(r\cos\theta,r\sin\theta\cos t,r\sin\theta\sin t)$，其中 $0\le t\le2\pi$。两参数切向量正交，模长分别为 $\sqrt{r^2+(r')^2}$ 和 $r\sin\theta$，对 $t$ 积分后，面积元按准线参数为
 $2\pi y\,ds=2\pi\sin\theta\sqrt{r^4+(rr')^2}d\theta=2\pi a^2\sin\theta d\theta$。
 故 $A=2\pi a^2(1-1/\sqrt2)=\boxed{\pi a^2(2-\sqrt2)}$。又 $x^2=a^2\cos2\theta\cos^2\theta$，令 $u=\cos\theta$ 得
 \[
@@ -25,12 +25,14 @@ $\iint_S(x^3dy\,dz+y^3dz\,dx+z^3dx\,dy)/(x^2+y^2+z^2)$。
 I=R^{-2}\iiint_{r\le R}3r^2dV
 =\frac{12\pi}{R^2}\int_0^Rr^4dr=\boxed{12\pi R^3/5}.
 \]
-原书推导末行印成 $R^5$，与前面的 $R^{-2}$ 和填空答案不一致；正确幂次为3。此做法不在体积分中错误地把 $r$ 当常数。
+原书推导末行印成 $R^5$，与前面的 $R^{-2}$ 和填空答案不一致；正确幂次为3。此做法不在体积分中错误地把 $r$ 当常数。独立校验：原球面上的通量密度为 $(x^4+y^4+z^4)/R^3$，由球带面积元得 $\iint_S z^4dS=2\pi R\int_{-R}^R z^4dz=4\pi R^6/5$，三坐标对称，故通量仍为 $12\pi R^3/5$。
 \origexample{7}{297--299}
 求椭球 $x^2/a^2+y^2/b^2+z^2/c^2=1$（$a,b,c>0$）上半部上侧的 $\iint_Sx^3dy\,dz+y^2dz\,dx$。
 \origsolution
 补底面，其下向法向只含第三分量，补面通量为零。向量场 $(x^3,y^2,0)$ 光滑，故高斯公式给 $I=\iiint_\Omega(3x^2+2y)dV$，其中 $\Omega$ 为上半椭球实体。第二项因反射对称为零。令 $(x,y,z)=(a\xi,b\eta,c\zeta)$，则
 $I=3a^3bc\iiint_{|\boldsymbol u|\le1,\zeta\ge0}\xi^2d\boldsymbol u$。上半球体的该二阶矩为整球的一半，即 $2\pi/15$（球对称及径向积分），因此 $\boxed{2\pi a^3bc/5}$。
+\origcomment
+原书投影法的独立校验：在 $yOz$ 半椭圆域上，$x$ 的正负两支外法向的 $x$ 分量符号相反，因此 $\iint_S x^3dy\,dz=2a^3bc\int_0^\pi d\theta\int_0^1(1-r^2)^{3/2}rdr=2\pi a^3bc/5$。在 $zOx$ 半椭圆域上，$y$ 的两支具有相同的 $y^2$ 而投影方向相反，故 $\iint_S y^2dz\,dx=0$。
 \origexample{8}{300}
 单位球面 $S$ 取外侧，求
 $\iint_S [2dy\,dz/(x\cos^2x)+dz\,dx/\cos^2y-dx\,dy/(z\cos^2z)]$。
@@ -40,7 +42,7 @@ $2\sec^2x+y\sec^2y-\sec^2z$，在全单位球面连续（$|x|,|y|,|z|\le1<\pi/2$
 反射消去中项，坐标轮换对称使第一项与第三项合并为 $\iint_S\sec^2z\,dS$。由球带面积公式，
 $I=2\pi\int_{-1}^1\sec^2z\,dz=\boxed{4\pi\tan1}$。
 \origexample{9}{300--301}
-确定外向光滑闭曲面 $\Sigma$，使
+确定外向光滑闭曲面 $\Sigma$（原书来源：2013年全国大学生数学竞赛非数学类预赛题），使
 $I=\iint_\Sigma (x^3-x)dy\,dz+(2y^3-y)dz\,dx+(3z^3-z)dx\,dy$ 最小，并求最小值。
 \origsolution
 由高斯公式 $I=\iiint_\Omega g\,dV$，$g=3(x^2+2y^2+3z^2-1)$。令 $E=\{x^2+2y^2+3z^2<1\}$。在 $E$ 内 $g<0$，在外部 $g\ge0$，因此对任意允许的实体 $\Omega$，
@@ -48,11 +50,11 @@ $I=\iint_\Sigma (x^3-x)dy\,dz+(2y^3-y)dz\,dx+(3z^3-z)dx\,dy$ 最小，并求最�
 I(\Omega)-I(E)=\int_{\Omega\setminus E}g\,dV-\int_{E\setminus\Omega}g\,dV\ge0.
 \]
 椭球边界是光滑闭曲面，故全局下界可达。取 $(u,v,w)=(x,\sqrt2y,\sqrt3z)$，得
-$I(E)=12\pi/\sqrt6\int_0^1(r^2-1)r^2dr=\boxed{-4\sqrt6\pi/15}$。等号要求两域只在零体积集合上相异；在通常光滑实体类中，最优边界为 $\boxed{x^2+2y^2+3z^2=1}$。
-\origexample{10}{301}
+$I(E)=12\pi/\sqrt6\int_0^1(r^2-1)r^2dr=\boxed{-4\sqrt6\pi/15}$。等号要求两域只在零体积集合上相异；在通常光滑实体类中，若两闭域为各自内部的闭包，则内部点落在另一闭域之外会产生正体积对称差，故零体积对称差意味着两闭域相同。最优边界为 $\boxed{x^2+2y^2+3z^2=1}$。
+\origexample{10}{301--302}
 $S$ 为平面 $x-y+z=1$ 介于三坐标平面之间的有限部分，法向与 $z$ 轴夹角为锐角，$f$ 连续。求
 \[
 I=\iint_S[f(x,y,z)+x]dy\,dz+[2f(x,y,z)+y]dz\,dx+[f(x,y,z)+z]dx\,dy.
 \]
 \origsolution
-截距三点为 $(1,0,0),(0,-1,0),(0,0,1)$，投影三角形 $D:x\ge0,y\le0,x-y\le1$，$z=1-x+y$。上向面积向量为 $(1,-1,1)dxdy$。点积后含 $f$ 的系数为 $1-2+1=0$，剩余 $x-y+z=1$，故 $I=\iint_D1dxdy=\boxed{1/2}$。不需要对 $f$ 求导，连续性已足够。
+截距三点为 $(1,0,0),(0,-1,0),(0,0,1)$，投影三角形 $D:x\ge0,y\le0,x-y\le1$，$z=1-x+y$。上向面积向量为 $(1,-1,1)dxdy$。点积后含 $f$ 的系数为 $1-2+1=0$，剩余 $x-y+z=1$，故 $I=\iint_D1dxdy=\boxed{1/2}$。不需要对 $f$ 求导，连续性已足够。也可用原书的面积法验证：三截距点构成边长 $\sqrt2$ 的等边三角形，面积 $\sqrt3/2$，单位法向 $(1,-1,1)/\sqrt3$ 与场点积恒为 $1/\sqrt3$，故通量为 $1/2$。
