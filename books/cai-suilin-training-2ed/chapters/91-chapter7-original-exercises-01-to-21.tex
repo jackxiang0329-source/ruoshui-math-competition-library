@@ -1,0 +1,98 @@
+% 蔡燧林第2版，物理页313--315（印刷304--306页），答案对照物理页318。原题意简述，独立解析。
+\section{第七章习题1--21}
+\newcommand{\caiSevenExercise}[1]{\par\medskip\noindent\textbf{习题~#1}\par\smallskip}
+\newcommand{\caiSevenSolution}{\par\smallskip\noindent\textbf{解析}\quad}
+\caiSevenExercise{1}
+计算 $\int_{1/4}^{1/2}dy\int_{1/2}^{\sqrt y}e^{y/x}dx+\int_{1/2}^1dy\int_y^{\sqrt y}e^{y/x}dx$。
+\caiSevenSolution
+两域合并为 $1/2\le x\le1,\ x^2\le y\le x$（按 $y=1/2$ 分开即得原式）。交换次序后为 $\int_{1/2}^1 x(e-e^x)dx=\boxed{3e/8-\sqrt e/2}$。
+\caiSevenExercise{2}
+$D$ 为 $y=\sin x$ 与横轴在 $0\le x\le2\pi$ 内所围区域，$f$ 连续。分别用两种积分次序表示 $\iint_D f\,dA$。
+\caiSevenSolution
+先 $y$ 后 $x$：
+$\int_0^\pi dx\int_0^{\sin x}fdy+\int_\pi^{2\pi}dx\int_{\sin x}^0fdy$。
+先 $x$ 后 $y$：
+$\int_0^1dy\int_{\arcsin y}^{\pi-\arcsin y}fdx+\int_{-1}^0dy\int_{\pi-\arcsin y}^{2\pi+\arcsin y}fdx$。两瓣内部不交，公共点零面积。
+\caiSevenExercise{3}
+在顶点 $(\pi/2,\pi/2),(-\pi/2,\pi/2),(-\pi/2,-\pi/2)$ 的三角形 $D$ 上求 $\iint_D[(\sin x\sin y)^3+(\sin x\sin y)^2]dA$。
+\caiSevenSolution
+交换 $x,y$ 将三角形映为正方形 $[-\pi/2,\pi/2]^2$ 的另一半，且被积函数不变。故积分为整个正方形积分的一半。三次项因单变量奇性积分为0，平方项为 $(\int_{-\pi/2}^{\pi/2}\sin^2 t\,dt)^2=\pi^2/4$。故 $\boxed{\pi^2/8}$。原书答案 $\pi^2/32$ 与给定三角形和被积函数不符。
+\caiSevenExercise{4}
+计算 $\int_{-1}^1dx\int_{|x|}^{\sqrt{2-x^2}}\sin(x^2+y^2)dy$。
+\caiSevenSolution
+域为 $\pi/4\le\theta\le3\pi/4,\ 0\le r\le\sqrt2$ 的扇形，极坐标得 $(\pi/2)\int_0^{\sqrt2}\sin(r^2)rdr=\boxed{\pi(1-\cos2)/4}$。
+\caiSevenExercise{5}
+$D:x^2+y^2\le\pi/2$，求 $\iint_D\sin(x^2)\cos(y^2)dA$。
+\caiSevenSolution
+由交换对称性，二倍原积分为 $\iint_D\sin(x^2+y^2)dA$。取极坐标，原积分为 $\pi\int_0^{\sqrt{\pi/2}}r\sin(r^2)dr=\boxed{\pi/2}$。
+\caiSevenExercise{6}
+连续 $f:[0,\infty)\to\mathbb R$ 满足 $f(t)=1+\iint_{x^2+y^2\le4t^2}f(\sqrt{x^2+y^2}/2)dA$，求 $f$。
+\caiSevenSolution
+极坐标及 $r=2s$ 换元给 $f(t)=1+8\pi\int_0^t sf(s)ds$。故 $f'=8\pi tf,f(0)=1$，积分因子法得 $\boxed{f(t)=e^{4\pi t^2}}$，代回验证。
+\caiSevenExercise{7}
+连续 $f(x,y)$ 满足 $f(x,y)=xy+2\iint_D f\,dA$，$D$ 由 $y=0,y=x^2,x=1$ 围成，求 $f$。
+\caiSevenSolution
+设常量 $C=2\iint_Df$，则 $f=xy+C$。在 $D:0\le x\le1,0\le y\le x^2$ 上，面积 $1/3$，且 $\iint_Dxy=\int_0^1x^5/2\,dx=1/12$。于是 $C=1/6+2C/3$，故 $\boxed{f=xy+1/2}$，代回即满足原式。原书答案 $xy+1/4$ 不满足给定方程。
+\caiSevenExercise{8}
+在单位圆盘上比较 $M=\iint(x+y)^3dA,\ N=\iint\cos^2x\sin^2y\,dA,\ P=\iint(e^{-x^2-y^2}-1)dA$。
+\caiSevenSolution
+中心反射给 $M=0$；$N$ 的被积函数非负且在某开子域严格正，故 $N>0$；$P$ 的被积函数除原点外严格负，故 $P<0$。因此 $\boxed{N>M>P}$。
+\caiSevenExercise{9}
+计算 $I=\int_{-\pi/2}^{\pi/2}d\theta\int_0^{\cos\theta}e^{r^2\sin\theta}r^4\sin\theta\,dr$。
+\caiSevenSolution
+放大原扫描可见指数为 $r^2\sin\theta$。将正负角配对后
+$I=2\int_0^{\pi/2}\int_0^{\cos\theta}r^4\sin\theta\,\sinh(r^2\sin\theta)drd\theta>0$。
+因此原书答案0不成立。用双曲正弦级数在紧域一致收敛的性质逐项积分，得到精确收敛级数
+\[
+\boxed{I=\sum_{k=0}^\infty
+\frac{B(k+3/2,\,2k+4)}{(2k+1)!(4k+7)}} ,
+\]
+其中 $B(a,b)=\int_0^1t^{a-1}(1-t)^{b-1}dt$。这里内层 $r$ 积分给 $\cos^{4k+7}\theta/(4k+7)$，外层为 $\int_0^{\pi/2}\sin^{2k+2}\theta\cos^{4k+7}\theta d\theta=\frac12 B(k+3/2,2k+4)$。若题目指数本意仅为 $r^2$，则反射可使积分为0，但这是另一题。
+\caiSevenExercise{10}
+求 $\int_{-1}^1dx\int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}dy\int_{\sqrt{x^2+y^2}}^1\sqrt{x^2+y^2+z^2}\,dz$。
+\caiSevenSolution
+柱坐标换序为 $2\pi\int_0^1dz\int_0^z r\sqrt{r^2+z^2}dr=2\pi(2\sqrt2-1)\int_0^1 z^3 dz/3=\boxed{\pi(2\sqrt2-1)/6}$。
+\caiSevenExercise{11}
+$a,b>0$，$\Omega:x^2/a^2+y^2/b^2\le z\le1$，求 $\iiint_\Omega z\,dV$。
+\caiSevenSolution
+固定 $z\in[0,1]$ 的椭圆截面面积为 $\pi ab z$，故结果为 $\pi ab\int_0^1z^2dz=\boxed{\pi ab/3}$。
+\caiSevenExercise{12}
+曲线 $y=\ln x$ 从 $(1,0)$ 到 $(7,\ln7)$ 的弧上求 $\int e^{2y}ds$。
+\caiSevenSolution
+以 $x$ 参数化，$e^{2y}=x^2$，$ds=\sqrt{1+x^{-2}}dx$，故结果为 $\int_1^7x\sqrt{x^2+1}dx=\boxed{248\sqrt2/3}$。
+\caiSevenExercise{13}
+椭圆 $x^2/4+y^2/3=1$ 周长为 $a$，求 $\oint(2xy+3x^2+4y^2)ds$。
+\caiSevenSolution
+椭圆上 $3x^2+4y^2=12$，而 $xy$ 关于单坐标反射为奇，弧长元保持，故积分为 $\boxed{12a}$。
+\caiSevenExercise{14}
+球面 $x^2+y^2+z^2=a^2$ 上求 $\iint(x+2y-3z+4)^2dS$。
+\caiSevenSolution
+反射对称消去所有线性和交叉项，三个坐标平方积分相等，和为 $4\pi a^4$。故结果 $\boxed{4\pi a^2(16+14a^2/3)}$。
+\caiSevenExercise{15}
+交圆 $x^2+y^2+z^2=a^2,\ x-y=0$ 上求 $\oint x^2ds$。
+\caiSevenSolution
+正交基 $(1,1,0)/\sqrt2,(0,0,1)$ 参数化给 $x=a\cos t/\sqrt2,ds=a\,dt$，故 $\boxed{\pi a^3/2}$。
+\caiSevenExercise{16}
+椭圆 $x^2/a^2+y^2/b^2=1$ 逆时针，求 $\oint(-y^3dx+x^3dy)$。
+\caiSevenSolution
+格林公式给 $3\iint_D(x^2+y^2)dA$。缩放至单位圆盘，单坐标平方矩 $\pi/4$，故 $\boxed{3\pi ab(a^2+b^2)/4}$。
+\caiSevenExercise{17}
+$|x|+|x+y|=1$ 正向，求 $\oint x^2y^3dx-\cos(x+y)dy$。
+\caiSevenSolution
+格林公式给 $-3\iint_Dx^2y^2dA+\iint_D\sin(x+y)dA$，后项中心对称为0。令 $u=x,v=x+y$，雅可比绝对值1，域 $|u|+|v|\le1$。展开 $u^2(v-u)^2$，混合奇项消失。第一象限三角形矩为 $\int u^2v^2=1/180,\int u^4=1/30$（先积 $v$），故全域积分 $7/45$，答案 $\boxed{-7/15}$。
+\caiSevenExercise{18}
+半径 $a>0$ 的球面取外向，求 $\iint x^3dy\,dz$。
+\caiSevenSolution
+高斯公式给 $3\iiint_{r\le a}x^2dV$。球对称性给单坐标平方矩 $4\pi a^5/15$，故 $\boxed{4\pi a^5/5}$。
+\caiSevenExercise{19}
+$L:x^2+y^2=1,\ x-y+z=2$，从 $z$ 轴正向观察为顺时针，求 $\oint_L(z-y)dx+(x-z)dy+(x-y)dz$。
+\caiSevenSolution
+场的旋度为 $(0,0,2)$。取所围平面片下向（与顺时针边界一致），其有向面积向量第三分量为 $-dxdy$，投影为单位圆盘。斯托克斯公式给 $\boxed{-2\pi}$。
+\caiSevenExercise{20}
+$u\in C^2$，求 $\operatorname{rot}(\operatorname{grad}u)$。
+\caiSevenSolution
+三个分量分别为 $u_{zy}-u_{yz},u_{xz}-u_{zx},u_{yx}-u_{xy}$（偏导次序按对应分量），连续二阶偏导可交换，故为零向量。
+\caiSevenExercise{21}
+向量场 $\boldsymbol A=(P,Q,R)$ 的三个分量均有连续二阶偏导，求 $\operatorname{div}(\operatorname{rot}\boldsymbol A)$。
+\caiSevenSolution
+展开为 $\partial_x(R_y-Q_z)+\partial_y(P_z-R_x)+\partial_z(Q_x-P_y)$，混合二阶偏导两两相消，故 $\boxed0$。
