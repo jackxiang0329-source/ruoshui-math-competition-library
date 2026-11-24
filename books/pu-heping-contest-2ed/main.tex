@@ -12,11 +12,11 @@
 \vspace{.8cm}{\LARGE 第2版\par}
 \vspace{1cm}{\Large 蒲和平 编著\par}
 \vspace{2cm}{\large ElegantBook 可编辑录入与独立解析\par}
-\vfill{\small 第一批：21 个原书例题编号；非全书完成版。\par}
+\vfill{\small 前两批：37 个原书例题编号；非全书完成版。\par}
 \end{titlepage}
 \frontmatter
 \chapter*{编校说明}
-来源：用户上传的537页扫描PDF，电子工业出版社，2024年3月第2版，ISBN 978-7-121-47429-3。原书正文第1页对应PDF第8页；本批所用印刷页1--12对应PDF第8--19页。题面据扫描重排，解析为独立推导，非印刷解析全文。未完成整页终审及插图转写，未验证完整ElegantBook编译。
+来源：用户上传的537页扫描PDF，电子工业出版社，2024年3月第2版，ISBN 978-7-121-47429-3。原书正文第1页对应PDF第8页；前两批所用印刷页1--23对应PDF第8--30页。题面据扫描重排，解析为独立推导，非印刷解析全文。未完成整页终审及插图转写，未验证完整ElegantBook编译。
 \tableofcontents
 \mainmatter
 \chapter{函数、极限、连续}
@@ -93,7 +93,7 @@ $F(x)=3^{|x-8k|}$。端点两侧同为 $3^4$，故延拓良定义且连续、偶
 \[
  f(x+2(b-a))=f(x)+2(y_2-y_1).
 \]
-若 $y_1=y_2$，则 $2(b-a)$ 是周期；不保证是最小周期。否则设 $p=(y_2-y_1)/(b-a)$，则 $g(x)=f(x)-px$ 为 $2(b-a)$ 周期函数。原题未假设连续或有界，不能由非零漂移直接排除其他与该长度不可公度的周期；若另有连续性，则 $g$ 有界，$f$ 沿实轴无界，故不可能是连续周期函数。
+若 $y_1=y_2$，则 $2(b-a)$ 是周期；不保证是最小周期。否则设 $p=(y_2-y_1)/(b-a)$，则 $g(x)=f(x)-px$ 为 $2(b-a)$ 周期函数。原题未假设连续或有界，非零漂移不足以判定是否存在其他周期。确实，令 $T=2(b-a)$、$D=2(y_2-y_1)\ne0$，取与 $T$ 在 $\mathbb Q$ 上线性无关的正数 $P$，利用 Hamel 基构造 $\mathbb Q$ 线性映射 $H:\mathbb R\to\mathbb R$，使 $H(T)=D$、$H(P)=0$。则 $f(x)=y_1+H(x-a)$ 满足两点中心对称（$H(b-a)=D/2$），且 $P$ 为周期。相反，仿射函数 $y_1+p(x-a)$ 满足同样的对称条件却无非零周期。因此此时一般情形不可判定。若另有连续性，则 $g$ 有界，$f$ 无界，故不能是连续周期函数。
 \ex{9}{5--6}
 设 $f$ 在 $\mathbb R$ 上为下凸函数，即
 $f(\lambda x+(1-\lambda)y)\le\lambda f(x)+(1-\lambda)f(y)$（$0<\lambda<1$）。证明 $g(x)=f(x)+f(-x)$ 在 $[0,\infty)$ 单调不减。
@@ -168,4 +168,94 @@ $\sum\binom nk k^2=n2^{n-1}+n(n-1)2^{n-2}=n(n+1)2^{n-2}$，故原表达式恒为
 $\lim_{x\to1}\frac{1-\sqrt[n]{\cos(2n\pi x)}}{(x-1)(x^x-1)}$。
 \sol 令 $t=x-1$，在邻域内余弦为正。分子等于 $2n\pi^2 t^2+o(t^2)$；
 $x^x=\exp(x\ln x)=1+t+o(t)$，故分母为 $t^2+o(t^2)$，答案为 $2n\pi^2$。
+
+\ex{12}{13}
+求 $\lim_{x\to0}[1-\cos x\sqrt{\cos 2x}\sqrt[3]{\cos 3x}]/x^2$。
+\sol 零点邻域各余弦为正。设 $L=\sum_{k=1}^3 k^{-1}\ln\cos(kx)$，则
+$L=-\tfrac12(1+2+3)x^2+o(x^2)=-3x^2+o(x^2)$。
+原式为 $(1-e^L)/x^2\to3$。
+\ex{13}{13--14}
+固定正整数 $k$ 及实数 $a_1,\dots,a_k$，求
+$\lim_{x\to+\infty}[\sqrt[k]{(x+a_1)\cdots(x+a_k)}-x]$。
+\sol 当 $x$ 充分大时各因子为正。设 $t=1/x$，
+$\prod_{j=1}^k(1+a_jt)=1+t\sum_j a_j+O(t^2)$。
+对 $k$ 次根作一阶展开即得 $\frac1k\sum_j a_j$。
+\subsection{无穷小的性质}
+\ex{16}{15}
+设 $\lim_{x\to0}(\sin2x+xf(x))/(\tan x-\sin x)=0$，求 $a,b$ 使 $f(x)+2\sim ax^b$。
+\sol $\tan x-\sin x\sim x^3/2$，故 $\sin2x+xf(x)=o(x^3)$。
+由 $\sin2x=2x-\frac43x^3+o(x^3)$ 得
+$f(x)+2=\frac43x^2+o(x^2)$，所以 $a=4/3,b=2$。
+\ex{17}{15--16}
+若 $f$ 在0处连续且 $\lim_{x\to0}(f(2x)-f(x))/x=a$，判断 $f'(0)=a$ 是否成立。
+\sol 成立。写 $f(2t)-f(t)=at+tr(t)$，其中 $r(t)\to0$。对固定小的非零 $x$，
+\[
+ f(x)-f(x/2^m)=a x(1-2^{-m})
+ +x\sum_{j=1}^m 2^{-j}r(x/2^j).
+\]
+连续性允许 $m\to\infty$。任给 $\varepsilon>0$，若 $|x|$ 充分小则全部 $|r(x/2^j)|<\varepsilon$，故除以 $x$ 后的余项绝对值不超过 $\varepsilon$。于是 $f'(0)=a$。此处补足原书迭代小量的一致控制。
+\ex{18}{16}
+若 $a_n\to A,b_n\to B$，证明 $c_n=n^{-1}\sum_{j=1}^n a_jb_j\to AB$。
+\sol 乘积极限给出 $a_jb_j\to AB$。任取 $\varepsilon>0$，选择 $N$ 使 $j>N$ 时 $|a_jb_j-AB|<\varepsilon$。于是
+\[
+ |c_n-AB|\le\frac{\sum_{j=1}^N|a_jb_j-AB|}{n}+\varepsilon\quad(n>N),
+\]
+先令 $n\to\infty$ 再令 $\varepsilon\downarrow0$ 即得。
+\subsection{极限存在准则}
+\ex{19}{16--17}
+求 $\lim_{n\to\infty}n^{-1}|1-2+3-\cdots+(-1)^{n-1}n|$。
+\sol 偶数 $n=2m$ 时和为 $-m$，奇数 $n=2m+1$ 时和为 $m+1$。两个子列的比值分别为 $1/2$ 和 $(m+1)/(2m+1)$，均趋于 $1/2$。
+\ex{20}{17}
+若固定正整数 $p$ 满足 $a_{n+p}-a_n\to\lambda$，证明 $a_n/n\to\lambda/p$。
+\sol 按模 $p$ 的余数分成 $p$ 个子列，取 $r=1,\ldots,p$。有
+$a_{r+mp}=a_r+\sum_{j=0}^{m-1}(a_{r+(j+1)p}-a_{r+jp})$。
+由例18中同样的有限首项与尾项估计，和除以 $m$ 趋于 $\lambda$。再乘 $m/(r+mp)\to1/p$。有限个子列极限相同，故结论成立。
+\ex{21}{17--18}
+求 $\lim_{n\to\infty}\sum_{j=1}^n j/(n^2+n+j)$。
+\sol 因分母介于 $n^2+n+1$ 和 $n^2+2n$，故
+\[
+ \frac{n(n+1)}{2(n^2+2n)}\le
+ \sum_{j=1}^n\frac{j}{n^2+n+j}\le
+ \frac{n(n+1)}{2(n^2+n+1)}.
+\]
+两侧趋于 $1/2$。
+\ex{23}{18--19}
+求 $\lim_{n\to\infty}(\ln n)^{-1}\sum_{j=1}^n 1/j$。
+\sol 对 $n\ge2$，由 $1/x$ 递减有
+$\ln(n+1)\le\sum_{j=1}^n1/j\le 1+\ln n$。
+除以 $\ln n$ 夹逼得1。
+\ex{24}{19}
+证明 $\lim_{n\to\infty}\underbrace{\cos\cos\cdots\cos}_{n\text{ 次}}a$（从任意实数 $a$ 起迭代）存在，并求极限满足的方程。
+\sol 记 $x_0=a,x_{n+1}=\cos x_n$。从 $x_1$ 起位于 $[-1,1]$，余弦在该区间的 Lipschitz 常数不超过 $\sin1<1$。方程 $\cos u=u$ 由介值定理在 $(0,1)$ 有解且由压缩性唯一。
+$|x_n-u|\le(\sin1)^{n-1}|x_1-u|\to0$。
+故极限为唯一实根 $u$。
+\ex{26}{20}
+设全体 $a_n$ 均为实数且 $(2-a_n)a_{n+1}=1$（$n\ge1$），证明 $a_n\to1$。
+\sol 若某项为1，则后续恒为1。否则令 $b_n=a_n-1\ne0$，递推给
+$1/b_{n+1}=1/b_n-1$，故 $b_n=1/(1/b_1+1-n)\to0$。
+由于题设保证全序列存在，分母不可能在某个自然数处为零；此条件不能忽略。
+\ex{27}{20--21}
+设 $F(x,y)=f(y-x)/(2x)$（$x\ne0$），$F(1,y)=y^2/2-y+5$，$x_0>0$ 且 $x_{n+1}=F(x_n,2x_n)$。证明极限存在并求值。
+\sol 令 $u=y-1$ 得 $f(u)=u^2+9$，从而
+$x_{n+1}=(x_n+9/x_n)/2\ge3$。对 $n\ge1$ 已有 $x_n\ge3$，故 $x_{n+1}\le x_n$。
+极限 $L\ge3$ 满足 $L=(L+9/L)/2$，所以 $L=3$。
+\ex{28}{21--22}
+设 $x_1=1,\ x_{n+1}=1+1/(1+x_n)$，求极限。
+\sol $x_n\ge1$，映射 $T(x)=1+1/(1+x)$ 在 $[1,\infty)$ 上满足
+$|T(x)-T(y)|=|x-y|/((1+x)(1+y))\le|x-y|/4$。
+固定点为 $\sqrt2$，故 $|x_n-\sqrt2|\le4^{1-n}|1-\sqrt2|\to0$。
+\ex{29}{22--23}
+设 $a>0,\ x_1=\ln a,\ x_n=\sum_{j=1}^{n-1}\ln(a-x_j)$（$n>1$），证明 $x_n\to a-1$。
+\sol 由 $\ln a\le a-1$，初值小于 $a$。若 $x_n\le a-1$，则 $a-x_n\ge1$，
+\[
+ x_n\le x_{n+1}=x_n+\ln(a-x_n)\le x_n+a-x_n-1=a-1.
+\]
+归纳保证递推良定义，单调有界，设极限为 $L$。由 $a-L\ge1$ 可取对数极限，得 $\ln(a-L)=0$，即 $L=a-1$。
+\ex{30}{23}
+证明数列 $x_n=\sum_{j=1}^n1/j-\ln n$ 收敛。
+\sol $x_{n+1}-x_n=1/(n+1)-\int_n^{n+1}dt/t<0$。
+而 $\sum_{j=1}^n1/j\ge\int_1^{n+1}dt/t$，故 $x_n>0$。单调有下界即收敛，极限为 Euler 常数。
+\ex{31}{23}
+非负数列满足 $x_{n+1}\le x_n+1/n^2$，证明 $x_n$ 收敛。
+\sol 令 $y_n=x_n+\sum_{j=n}^\infty j^{-2}$，则 $y_{n+1}\le y_n$，且 $y_n\ge0$，故 $y_n$ 收敛。级数尾项趋零，因此 $x_n$ 收敛。
 \end{document}
