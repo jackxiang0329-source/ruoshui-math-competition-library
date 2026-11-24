@@ -11,7 +11,19 @@
 \origexample{2}{372--373}
 $f$ 在 $(-2,-1],(-1,0],(0,1],(1,2]$ 上分别等于 $x+1,x-1,x+1,x-1$。求周期4的傅里叶级数及其和。
 \origsolution
-除有限端点外函数为奇函数，故常数项和余弦系数均为零。令 $c=n\pi/2$，正弦系数
+除有限端点外函数为奇函数，故常数项和余弦系数均为零。原书图8-1按题设重绘如下（空心点为未取端点，实心点为指定函数值）。
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+\draw[->] (-2.5,0)--(2.5,0) node[right] {$x$};
+\draw[->] (0,-2.35)--(0,2.35) node[above] {$y$};
+\foreach \x in {-2,-1,1,2}{\draw (\x,0.07)--(\x,-0.07) node[below=2pt] {\small $\x$};}
+\foreach \y in {-2,-1,1,2}{\draw (0.07,\y)--(-0.07,\y) node[left=2pt] {\small $\y$};}
+\draw[thick,blue] (-2,-1)--(-1,0) (-1,-2)--(0,-1) (0,1)--(1,2) (1,0)--(2,1);
+\foreach \x/\y in {-2/-1,-1/-2,0/1,1/0}{\draw[blue,fill=white] (\x,\y) circle (1.8pt);}
+\foreach \x/\y in {-1/0,0/-1,1/2,2/1}{\fill[blue] (\x,\y) circle (1.8pt);}
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}令 $c=n\pi/2$，正弦系数
 $b_n=\int_0^2x\sin(cx)dx+\int_0^1\sin(cx)dx-\int_1^2\sin(cx)dx
 =[1-(-1)^n-2\cos(n\pi/2)]/c$。
 因此
@@ -34,6 +46,14 @@ $b_n=\frac{3}{2n\pi}\int_0^\pi(1-\cos2x)[\cos((n+1)x)+\cos((n-1)x)]dx$。
 证明 $\sin x=2/\pi-(4/\pi)\sum_{n\ge1}\cos(2nx)/(4n^2-1)$（$0\le x\le\pi$）。
 \origsolution
 将 $\sin x$ 在 $[0,\pi]$ 作偶的 $2\pi$ 周期延拓，得到 $|\sin x|$。余弦系数 $a_0=4/\pi$。积化和差及积分给 $a_{2m}=-4/[\pi(4m^2-1)]$；奇数项因 $x\mapsto\pi-x$ 对称性为零（包括 $n=1$）。该周期延拓连续分段光滑，故傅里叶收敛定理给所证等式，包括两个端点；且系数绝对可和，级数一致收敛。
+\origcomment
+补全原书附注的四个求和公式。记 $A=\sum_{n\ge1}(4n^2-1)^{-1}$，在已证恒等式中取 $x=0$ 得 $A=1/2$，取 $x=\pi/2$ 得
+$\sum_{n\ge1}(-1)^n/(4n^2-1)=1/2-\pi/4$。
+取 $x=\pi/4$，奇数频率项为零，偶数频率项 $\cos(n\pi/2)=(-1)^k$（$n=2k$），故
+$\sum_{k\ge1}(-1)^k/(16k^2-1)=1/2-\sqrt2\pi/8$。
+最后令 $C=\sum_{k\ge1}(36k^2-1)^{-1}$，取 $x=\pi/3$，由 $\cos(2n\pi/3)=1$（$3\mid n$）或 $-1/2$（$3\nmid n$）得
+$C-(A-C)/2=1/2-\sqrt3\pi/8$，解得
+$\boxed{C=1/2-\sqrt3\pi/12}$。所有拆分均基于绝对收敛。
 \origexample{5}{375--376}
 连续实函数 $f$ 在 $[-\pi,\pi]$ 上满足端点值相等，并具有收敛到自身且可逐项积分的傅里叶展开。证明 Parseval 恒等式及 $a_n,b_n\to0$。
 \origsolution
@@ -44,16 +64,25 @@ $b_n=\frac{3}{2n\pi}\int_0^\pi(1-\cos2x)[\cos((n+1)x)+\cos((n-1)x)]dx$。
 连续周期函数的 Fej\'er 平均 $\sigma_N=(S_0+\cdots+S_N)/(N+1)$ 一致趋于 $f$。因 $\sigma_N$ 为次数至多 $N$ 的三角多项式，正交投影的最小性给 $\|f-S_N\|_2\le\|f-\sigma_N\|_2\to0$（有限正交展开即可证明最小性）。令 $N\to\infty$，得
 $\boxed{\pi^{-1}\int f^2=a_0^2/2+\sum_{n\ge1}(a_n^2+b_n^2)}$。非负级数收敛使各平方趋零，故两个系数均趋零。原书最后一行把常数项平方漏印，正确为 $a_0^2/2$。
 \origexample{6}{376--377}
-$f$ 在 $[-\pi,\pi]$ 的傅里叶级数收敛到自身且 $f(-\pi)=f(\pi)$。分别在 $f\in C^1,C^2$ 时证明 $\sum a_n^2$ 收敛、$\sum a_n$ 绝对收敛；在后一条件下求 $a_0/2+\sum a_n$、$a_0/2+\sum(-1)^na_n$、$a_0/2+\sum(-1)^na_{2n}$。
+$f$ 在 $[-\pi,\pi]$ 的傅里叶级数收敛到自身且 $f(-\pi)=f(\pi)$。分别在 $f\in C^1,C^2$ 时证明 $a_0/2+\sum a_n^2$ 收敛、$a_0/2+\sum a_n$ 绝对收敛；在后一条件下求 $a_0/2+\sum a_n$、$a_0/2+\sum(-1)^na_n$、$a_0/2+\sum(-1)^na_{2n}$。
 \origsolution
 分部积分得 $a_n=-(n\pi)^{-1}\int f'(x)\sin nx\,dx$，因此 $|a_n|\le2\|f'\|_\infty/n$，平方和收敛。再分部积分，保留端点项，
 $|a_n|\le[2\|f'\|_\infty+2\pi\|f''\|_\infty]/(\pi n^2)$，故绝对收敛。不假定端点导数相等。分别取 Fourier 展开的 $x=0,\pi$，得前两和为 $f(0),f(\pi)$。对 $x=\pm\pi/2$ 的有限部分和取平均，正弦项相消、奇数余弦项为零，取极限得第三和为 $\boxed{[f(\pi/2)+f(-\pi/2)]/2}$。
+\origcomment
+原书附注讨论端点：若去掉 $f(-\pi)=f(\pi)$，而仍有上述连续可导条件，则周期延拓在 $\pm\pi$ 处可能跳跃，傅里叶级数在这两个端点的和为 $[f(-\pi)+f(\pi)]/2$，不是单独一个端点的函数值。
 \origexample{7}{377--378}
 将 $f(x)=x$（$1<x<3$）展开为周期2的傅里叶级数，写出和函数。
 \origsolution
 在 $-1<t<1$ 令 $g(t)=t+2$，并作周期2延拓。常数项为2，余弦系数为0，分部积分给 $b_n=2(-1)^{n+1}/(n\pi)$。因 $t=x-2$ 且 $\sin[n\pi(x-2)]=\sin(n\pi x)$，级数为
 $\boxed{S(x)=2+\frac2\pi\sum_{n\ge1}(-1)^{n+1}\sin(n\pi x)/n}$。
 在 $1+2k<x<3+2k$ 上，$S(x)=x-2k$；在奇整数处左右极限平均为2。该结论来自分段光滑周期函数的收敛定理。
+\origcomment
+原书附注的一般公式：设 $L=(b-a)/2>0$，$f$ 在 $[a,b]$ 满足狄利克雷条件，则周期为 $2L$ 的傅里叶级数可写作
+\[
+S(x)=\frac{1}{2L}\int_a^b f(t)dt+
+\frac1L\sum_{n\ge1}\int_a^b f(t)\cos\frac{n\pi(t-x)}{L}\,dt .
+\]
+这是把正弦余弦系数逐项代入并用余弦差公式合并得到的有限部分和恒等式，再取极限。内点和为左右极限平均，端点 $a,b$ 的和均为 $[f(a+)+f(b-)]/2$，外部按周期延拓。
 \origexample{8}{378--380}
 设 $\{\varphi_k\}$ 是 $[a,b]$ 上的实规范正交函数系，$f$ 可积，求使 $\int_a^b[f(x)-\sum_{k=1}^n\alpha_k\varphi_k(x)]^2dx$ 最小的系数。
 \origsolution
@@ -61,4 +90,4 @@ $\boxed{S(x)=2+\frac2\pi\sum_{n\ge1}(-1)^{n+1}\sin(n\pi x)/n}$。
 \[
 I(\alpha)=\|f\|_2^2-\sum_{k=1}^n a_k^2+\sum_{k=1}^n(\alpha_k-a_k)^2.
 \]
-故唯一最优系数为 $\boxed{\alpha_k=a_k}$，且最小值非负。特别地，对标准三角正交系归一化后，最优三角多项式就是对应次数的 Fourier 部分和；此结论不依赖无限级数的逐点收敛。
+故唯一最优系数为 $\boxed{\alpha_k=a_k}$，且最小值为 $\|f\|_2^2-\sum_{k=1}^n a_k^2\ge0$。令 $n$ 递增，由此也立即得到 Bessel 不等式 $\sum_{k\ge1}a_k^2\le\|f\|_2^2$；不需要假设正交系完备。特别地，对标准三角正交系归一化后，最优三角多项式就是对应次数的 Fourier 部分和；此结论不依赖无限级数的逐点收敛。
