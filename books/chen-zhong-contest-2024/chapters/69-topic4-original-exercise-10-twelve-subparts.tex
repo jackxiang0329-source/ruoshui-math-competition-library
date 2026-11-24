@@ -12,7 +12,7 @@
 已知
 $f(x,y)=x^2+(\ln y)\arcsin\sqrt{x/(x^2+y^2)}$，
 求 $f_x(2,1),f_y(2,1)$。
-在 $y=1$ 上 $\ln y=0$，
+在 $(2,1)$ 的一个充分小开邻域内 $y>0,0<x/(x^2+y^2)<1$，故各因子均可微。在 $y=1$ 上 $\ln y=0$，
 因此
 \[
  \boxed{f_x(2,1)=4,\qquad
@@ -21,7 +21,7 @@ $f(x,y)=x^2+(\ln y)\arcsin\sqrt{x/(x^2+y^2)}$，
 
 \paragraph{（2）}
 $z=(1+xy)^y$，求 $z_x,z_y$。
-先取 $\ln z=y\ln(1+xy)$，得
+在通常实数幂定义域 $1+xy>0$ 上先取 $\ln z=y\ln(1+xy)$，得
 \[
  \boxed{z_x=\frac{y^2}{1+xy}(1+xy)^y},\quad
  \boxed{z_y=(1+xy)^y
@@ -46,15 +46,15 @@ $\mathrm d\arctan w=\mathrm dw/(1+w^2)$，
 \]
 
 \paragraph{（5）}
-$u=\arcsin(x/y)+x^2$，求 $\mathrm du$。
-注意原书印刷式的 $x^2$ 在
-$\arcsin(x/y)$ \emph{之外}，所以
+$u=\arcsin(x/y)+z^2$，求 $\mathrm du$。
+原扫描物理页200明确为 $z^2$，历史录入误作 $x^2$。在 $y\ne0,|x/y|<1$ 的正则定义域内，
 \[
  \boxed{\mathrm du=
- \left(\frac1{y\sqrt{1-(x/y)^2}}+2x\right)\mathrm dx
- -\frac{x}{y^2\sqrt{1-(x/y)^2}}\,\mathrm dy},
- \quad |x/y|<1,\ y\ne0.
+ \frac{\mathrm dx}{y\sqrt{1-(x/y)^2}}
+ -\frac{x\,\mathrm dy}{y^2\sqrt{1-(x/y)^2}}
+ +2z\,\mathrm dz}.
 \]
+三个变量为独立变量；不能将最后一项误写为 $2x\,\mathrm dx$。
 
 \paragraph{（6）}
 $z=f(xy,x^2+y^2)$，$y=\varphi(x)$，
@@ -111,7 +111,7 @@ $z_x=-f(xy)/x^2+yf'(xy)/x+yf'(x+y)$；
 
 \paragraph{（11）}
 $z=f(x,y)$，$x=\varphi(y)$，
-$f,\varphi$ 二阶连续可导，求 $\mathrm d^2z/\mathrm dx^2$。
+$f$ 具有连续二阶偏导，$\varphi$ 二阶连续可导，求 $\mathrm d^2z/\mathrm dx^2$。
 须在 $\varphi'(y)\ne0$ 的局部区间，
 将 $y$ 看作 $x$ 的反函数。
 因
@@ -127,12 +127,15 @@ $\mathrm dz/\mathrm dx=f_x+f_y/\varphi'$，
 
 \paragraph{（12）}
 设 $f$ 连续可导，
-$z(x,y)=\int_0^x e^y f(x-t)\,dt$，
+$z(x,y)=\int_0^y e^y f(x-t)\,dt$，
 求 $z_{xy}$。
-令 $s=x-t$，有
-$z=e^y\int_0^xf(s)\,ds$。
-故
+原扫描物理页200的上限为 $y$，不是 $x$。令 $s=x-t$，得到
 \[
- z_x=e^yf(x),\qquad
- \boxed{z_{xy}=e^y f(x)}.
+ z=e^y\int_{x-y}^{x}f(s)\,ds,\qquad
+ z_x=e^y[f(x)-f(x-y)].
 \]
+固定 $x$ 再对 $y$ 求导，得
+\[
+ \boxed{z_{xy}=e^y[f(x)-f(x-y)+f'(x-y)]}.
+\]
+反向求导验证：$z_y=z+e^yf(x-y)$，故 $(z_y)_x=z_x+e^yf'(x-y)$，与上式相同。$f\in C^1$ 足够保证所用的混合偏导存在并连续。
