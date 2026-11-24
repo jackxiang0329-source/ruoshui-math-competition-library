@@ -19,22 +19,28 @@
 $\lim_{x\to+\infty}[f(x)+f'(x)]=k$（$k\in\mathbb R$）。
 求 $\lim_{x\to+\infty}f(x)$ 与 $\lim_{x\to+\infty}f'(x)$。
 \origsolution
-设 $r(x)=f'(x)+f(x)-k\to0$，$g(x)=f(x)-k$，
-则 $g'+g=r$。对固定 $x_0\ge0$ 用积分因子得到
+令 $g=f-k$、$r=g'+g$，则 $r(x)\to0$。
+任给 $\varepsilon>0$，取 $T$ 使 $|r(x)|\le\varepsilon$
+对 $x\ge T$ 成立。函数
+$e^x(g(x)-\varepsilon)$ 的导数
+$e^x(r(x)-\varepsilon)\le0$，
+而 $e^x(g(x)+\varepsilon)$ 的导数
+$e^x(r(x)+\varepsilon)\ge0$。
+由中值定理，前者非增、后者非减。因此
 \[
- g(x)=\mathrm e^{-(x-x_0)}g(x_0)
-  +\int_{x_0}^x\mathrm e^{-(x-t)}r(t)\,\mathrm dt.
+ -\varepsilon+e^{T-x}(g(T)+\varepsilon)
+ \le g(x)\le
+ \varepsilon+e^{T-x}(g(T)-\varepsilon),\quad x\ge T.
 \]
-首项趋零；给定 $\varepsilon>0$，取 $T$ 使
-$t\ge T$ 时 $|r(t)|<\varepsilon$，
-则积分在 $[x_0,T]$ 上的部分趋零，
-在 $[T,x]$ 上的部分绝对值不超过 $\varepsilon$，
-故 $\lim g(x)=0$。于是
+先令 $x\to\infty$ 再令 $\varepsilon\downarrow0$，
+得 $g(x)\to0$，再由 $g'=r-g\to0$ 得
 \[
- \boxed{\lim_{x\to+\infty}f(x)=k},\qquad
- \boxed{\lim_{x\to+\infty}f'(x)
-   =\lim(r(x)+k-f(x))=0}.
+ \boxed{\lim f(x)=k,\qquad\lim f'(x)=0.}
 \]
+\origcomment
+原题只给可导，未保证导数连续或黎曼可积。
+本证明以单调性取代未经许可的积分因子求积，
+不需要额外可积性假设。
 
 \origexample{2.26}{56--57}
 （东南大学2014年竞赛题）设 $f$ 在 $\mathbb R$ 上可微，
