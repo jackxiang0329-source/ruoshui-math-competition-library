@@ -1,0 +1,56 @@
+% 原扫描物理页171。
+\section{专题三练习17--25：积分恒等式及中值性质}
+\chenThreeExercise{17}{171}
+设 $f$ 在 $[a,b]$ 连续，证明
+$2\int_a^bf(x)(\int_x^bf(t)dt)dx=(\int_a^bf)^2$。
+\origsolution
+令 $G(x)=\int_x^bf(t)dt$，则 $G'=-f,G(b)=0$。左端为 $-\int_a^b(G^2)'dx=G(a)^2$，即右端。
+
+\chenThreeExercise{18}{171}
+设 $f\in C^2[a,b]$，$f(a)=f(b)=0$。证明
+$\int_a^bf(x)dx=\tfrac12\int_a^b(x-a)(x-b)f''(x)dx$。
+\origsolution
+令 $K=(x-a)(x-b)/2$，则 $K(a)=K(b)=0,K''=1$。两次分部积分得 $\int Kf''=[Kf'-K'f]_a^b+\int K''f=\int f$，边界项均为零。
+
+\chenThreeExercise{19}{171}
+设 $f\in C^2[0,1]$，$f'(0)=f'(1)$。证明存在 $\xi\in(0,1)$，使
+$\int_0^1 f(x)dx=[f(0)+f(1)]/2+f''(\xi)/6$。
+\origsolution
+记 $E=\int_0^1 f-[f(0)+f(1)]/2$。两次分部积分得
+$E=\tfrac12\int_0^1(x^2-x)f''dx$。
+由 $\int_0^1f''=0$，可改为 $\int_0^1Kf''$，$K=(x^2-x)/2+1/4>0$，$\int_0^1K=1/6$。加权积分中值定理给所求。若 $f''$ 不恒定，严格正权重使加权平均严格介于最小值与最大值，连续性保证可取内点；若恒定，任意内点成立。
+
+\chenThreeExercise{20}{171}
+设 $f\in C^2[a,b]$，$f'(a)=f'(b)$，证明存在 $\xi\in(a,b)$，使
+$\int_a^bf(x)dx=(b-a)[f(a)+f(b)]/2+(b-a)^3 f''(\xi)/24$。
+\origsolution
+令 $L=b-a>0,m=(a+b)/2$。分部积分给误差 $E=\int_a^b[(x-a)(x-b)/2] f''dx$。由于 $\int_a^bf''=0$，加上 $L^2/8$ 不改变积分，故 $E=\int_a^b (x-m)^2 f''(x)dx/2$。权重非负且仅在中点为零，积分为 $L^3/24$，加权中值定理给结论，并可取内点（同上题的严格平均论证）。
+
+\chenThreeExercise{21}{171}
+设 $f\in C^2[a,b]$，证明存在 $\xi\in(a,b)$，使
+$\int_a^bf(x)dx=(b-a)[f(a)+f(b)]/2-(b-a)^3f''(\xi)/12$。
+\origsolution
+两次分部积分给误差 $-\int_a^b[(x-a)(b-x)/2]f''dx$，权重在内点严格正、积分为 $(b-a)^3/12$，故中值定理成立。内点性同习题19。
+
+\chenThreeExercise{22}{171}
+设 $f\in C[0,1]$ 且 $I=\int_0^1f\ne0$，证明存在不同的 $x_1,x_2\in[0,1]$，使 $1/f(x_1)+1/f(x_2)=2/I$。
+\origsolution
+若 $f$ 恒等于 $I$，任取不同两点。否则 $\min f<I<\max f$，由连续性其值域含 $I$ 的开邻域。选足够小的 $\varepsilon>0$，使 $r_1=(1/I+\varepsilon)^{-1}$ 与 $r_2=(1/I-\varepsilon)^{-1}$ 均存在且落在该邻域。两者不同且非零，由介值定理分别取原像 $x_1,x_2$，必不同，并满足所需等式。
+
+\chenThreeExercise{23}{171}
+设 $n$ 为正整数，$I_n=\int_0^{\pi/2}\sin(2nx)/\sin x\,dx$。求 $I_n-I_{n-1}$（$n\ge2$）及 $I_3$。
+\origsolution
+零点处商的极限为 $2n$，可连续延拓。由和差化积，
+$I_n-I_{n-1}=2\int_0^{\pi/2}\cos((2n-1)x)dx=\boxed{2(-1)^{n-1}/(2n-1)}$。
+$I_1=2\int_0^{\pi/2}\cos x dx=2$，所以 $\boxed{I_3=2-2/3+2/5=26/15}$。
+
+\chenThreeExercise{24}{171}
+设 $f$ 在 $[a,b]$ 可导且 $f'$ 可积，$f(a)=f(b)=0$。证明 $|f(x)|\le\tfrac12\int_a^b|f'(t)|dt$。
+\origsolution
+按原书通常的 Riemann 可积条件，Newton--Leibniz 公式给 $f(x)=\int_a^xf'=-\int_x^bf'$。分别取绝对值上界后相加即得。若改用仅 Lebesgue 可积的导数条件，需保证相应积分恢复函数（例如假设绝对连续），此处不混淆两种积分框架。
+
+\chenThreeExercise{25}{171}
+设 $f(a)=0$，$f'\in C[a,b]$。证明
+$\frac1{(b-a)^2}\int_a^b|f(x)|dx\le\tfrac12\max_{[a,b]}|f'|$。
+\origsolution
+记 $M=\max|f'|$。由 $|f(x)|=|\int_a^x f'|\le M(x-a)$，积分得 $\int_a^b|f|\le M(b-a)^2/2$，除以正数即得。取 $f(x)=c(x-a)$ 可取等，常数 $1/2$ 最优。
