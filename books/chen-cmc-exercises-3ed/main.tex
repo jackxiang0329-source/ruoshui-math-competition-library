@@ -907,9 +907,86 @@ $-\operatorname{sgn}(x)\int dt/\sqrt{1+4t-4t^2}=-\operatorname{sgn}(x)\arcsin((2
 \sol 求导后多项式变为 $P'+\lambda P$，次数仍不超过 $n$。多项式空间上的线性算子 $T=D+\lambda I$ 可逆，因为 $D^{n+1}=0$，显式逆为 $\lambda^{-1}\sum_{j=0}^n(-D/\lambda)^j$。因此对任意 $P$，取 $Q=T^{-1}P$，有 $(Qe^{\lambda x})'=Pe^{\lambda x}$，且 $\deg Q\le n$。具体积分比较系数得 $Q=2x^3-4x^2+3x-1$，所以原函数为 $(2x^3-4x^2+3x-1)e^{2x}+C$，直接求导验证。
 \subsection{习题汇编（已核题号）}
 \src{76（印刷第64页）}
+\src{75（印刷第63页）}
+\prob{习题1} 计算 $\int dx/[x(x-1)^2]$、$\int dx/[(1+2x)(1+x^2)]$、$\int(x^4+x^3+3x^2-1)/[(x^2+1)^2(x-1)]dx$、$\int(x^4-29x^2+2x+103)/(x^2+3x-10)dx$。
+\sol 按原顺序，部分分式分别为
+$1/x-1/(x-1)+1/(x-1)^2$；
+$4/[5(2x+1)]+(1-2x)/[5(1+x^2)]$；
+$1/(x-1)+1/(1+x^2)+(2x+1)/(1+x^2)^2$；
+$x^2-3x-10+1/(x+5)+1/(x-2)$。
+逐项积分（第三式利用例1）得
+\[
+\begin{aligned}
+&(1)\ \ln|x|-\ln|x-1|-1/(x-1)+C,\\
+&(2)\ \tfrac25\ln|1+2x|-\tfrac15\ln(1+x^2)+\tfrac15\arctan x+C,\\
+&(3)\ \ln|x-1|+\tfrac32\arctan x+(x-2)/[2(1+x^2)]+C,\\
+&(4)\ x^3/3-3x^2/2-10x+\ln|(x-2)(x+5)|+C.
+\end{aligned}
+\]
+分母为零的点排除，各区间常数独立。代数分解及积分结果均经回验。
+\prob{习题2} 计算 $\int dx/(81-x^4)$、$\int dx/(x^4+1)$、$\int4dx/[x(x^2+4)]$、$\int x^2dx/(x^2+2x+2)^2$、$\int x^9dx/(x^{10}+2x^5+2)^2$、$\int dx/[x^6(1+x^2)]$。
+\sol (1) $1/(81-x^4)=\frac1{18}[1/(9-x^2)+1/(9+x^2)]$，故为 $\frac1{108}\ln|(x+3)/(x-3)|+\frac1{54}\arctan(x/3)+C$。
+(2) 令 $D_\pm=x^2\pm\sqrt2x+1$，则
+$1/(x^4+1)=(x/(2\sqrt2)+1/2)/D_++(-x/(2\sqrt2)+1/2)/D_-$。
+配方积分得
+\[
+\frac{1}{4\sqrt2}\ln\frac{D_+}{D_-}
++\frac1{2\sqrt2}[\arctan(\sqrt2x+1)+\arctan(\sqrt2x-1)]+C .
+\]
+该表达式在整个实轴有效。
+(3) 分解为 $1/x-x/(x^2+4)$，故为 $\ln|x|-\ln(x^2+4)/2+C$。
+(4) 记 $D=x^2+2x+2$，则 $x^2=D-D'$，故为 $\arctan(x+1)+1/D+C$。
+(5) 令 $u=x^5+1$，有 $x^9dx=(u-1)du/5$。利用例1的平方分母公式，得 $-(u+1)/[10(1+u^2)]-\arctan u/10+C$。
+(6) 分解为 $x^{-6}-x^{-4}+x^{-2}-1/(1+x^2)$，故为 $-1/(5x^5)+1/(3x^3)-1/x-\arctan x+C$。各式均限于原 integrand 连续的区间。
+\src{76（印刷第64页）}
+
 \prob{习题3} 计算以下二次式分母的有理函数积分：$\int dx/(x^2-2x-3)$、$\int(4x-3)/(x^2-2x-3)dx$、$\int dx/(x^2+2x+6)$、$\int(x-2)/(x^2+2x+3)dx$。
 \sol 第一式因式分解得 $\frac14\ln|(x-3)/(x+1)|+C$。第二式分子为 $2(2x-2)+1$，故为 $2\ln|x^2-2x-3|+\frac14\ln|(x-3)/(x+1)|+C$。第三式配方得 $\frac1{\sqrt5}\arctan((x+1)/\sqrt5)+C$。第四式分子为 $(x+1)-3$，得 $\frac12\ln(x^2+2x+3)-\frac3{\sqrt2}\arctan((x+1)/\sqrt2)+C$。第一、二式应排除 $x=-1,3$，各区间常数独立。
 \src{77（印刷第65页）}
+\src{76（印刷第64页）}
+\prob{习题4} $\int(x^2+ax+2)/[(x+1)(x^2+1)]dx$ 的结果不含反正切项，求 $a$。
+\sol 令分式为 $A/(x+1)+(Bx+C)/(x^2+1)$，比较系数得 $A+B=1,B+C=a,A+C=2$。反正切项系数是 $C$，故 $C=0$，解得 $A=2,B=-1,a=-1$。此时原函数为 $2\ln|x+1|-\ln(x^2+1)/2+C_0$。
+\prob{习题5} 正整数 $n\ge2$，求 $\int\tan^n x\,dx$ 与 $\int\sin^n x\,dx$ 的递推公式。
+\sol 分别记为 $T_n,S_n$，由 $\tan^n x=\tan^{n-2}x(\sec^2x-1)$ 得 $T_n=\tan^{n-1}x/(n-1)-T_{n-2}$。对 $\sin^{n-1}x\sin x$ 分部积分，得 $S_n=-\sin^{n-1}x\cos x+(n-1)(S_{n-2}-S_n)$，即 $S_n=-\sin^{n-1}x\cos x/n+(n-1)S_{n-2}/n$。初值为 $T_0=S_0=x,T_1=-\ln|\cos x|,S_1=-\cos x$；常数最后补入。
+\prob{习题6} $m,n\ge2$ 为整数，$I(m,n)=\int\cos^m x\sin^n x\,dx$。证明关于 $m,n$ 的两种递推公式。
+\sol 对 $\cos^{m-1}x\sin^{n+1}x$ 求导，得 $(m+n)\cos^m x\sin^n x-(m-1)\cos^{m-2}x\sin^n x$。积分后整理为
+$I(m,n)=\cos^{m-1}x\sin^{n+1}x/(m+n)+(m-1)I(m-2,n)/(m+n)$。
+同理对 $\cos^{m+1}x\sin^{n-1}x$ 求导，得 $-(m+n)\cos^m x\sin^n x+(n-1)\cos^m x\sin^{n-2}x$，故
+$I(m,n)=-\cos^{m+1}x\sin^{n-1}x/(m+n)+(n-1)I(m,n-2)/(m+n)$。
+\prob{习题7} 计算 $\int\sin^5x/\cos^4x\,dx$、$\int dx/(\sin^2x\cos x)$、$\int\sin^2x\cos^4x\,dx$、$\int dx/(\sin^4x\cos^2x)$。
+\sol (1) 令 $u=\cos x$，化为 $-\int(1-u^2)^2/u^4du$，得 $1/(3u^3)-2/u-u+C$。
+(2) 令 $u=\sin x$，化为 $\int[1/u^2+1/(1-u^2)]du$，得 $-1/u+\ln|(1+u)/(1-u)|/2+C$。
+(3) 降幂得 $\sin^2x\cos^4x=(2+\cos2x-2\cos4x-\cos6x)/32$，积分得 $x/16+\sin2x/64-\sin4x/64-\sin6x/192+C$。
+(4) 令 $u=\cot x$，化为 $-\int(u^2+2+u^{-2})du$，得 $-u^3/3-2u+1/u+C$。分母为零的点不属于原定义域。
+\prob{习题8} 计算九个三角有理式积分：
+\[
+\begin{aligned}
+&(1)\ \int\frac{dx}{3+5\cos x},\quad (2)\ \int\frac{dx}{1+\sin x},\\
+&(3)\ \int\frac{dx}{\sin^2x\cos^2x},\quad(4)\ \int\sec^6x\,dx,\\
+&(5)\ \int\frac{dx}{(2\sin x+3\cos x)^2},\quad(6)\ \int\cos3x\cos2x\,dx,\\
+&(7)\ \int\frac{5+4\cos x}{(2+\cos x)^2\sin x}dx,\quad
+(8)\ \int\frac{\cos^3x-2\cos x}{1+\sin^2x+\sin^4x}dx,\\
+&(9)\ \int\frac{dx}{\tan x+1}.
+\end{aligned}
+\]
+\sol (1) $t=\tan(x/2)$，化为 $\int dt/(4-t^2)$，结果 $\frac14\ln|(2+t)/(2-t)|+C$，跨代换极点时分支拼接。
+(2) 直接求导验证 $-\cos x/(1+\sin x)+C$。
+(3) 分解为 $\sec^2x+\csc^2x$，得 $\tan x-\cot x+C$。
+(4) 令 $t=\tan x$，积分为 $t+2t^3/3+t^5/5+C$。
+(5) 令 $D=2\sin x+3\cos x$，有 $(D'/D)'=-13/D^2$，故为 $-D'/(13D)+C$。
+(6) 积化和差得 $\sin x/2+\sin5x/10+C$。
+(7) 令 $u=\cos x$，有 $-(5+4u)/[(2+u)^2(1-u^2)]=-1/(u+2)^2-1/[2(u+1)]+1/[2(u-1)]$，得 $1/(u+2)+\ln|(u-1)/(u+1)|/2+C$。
+(8) 令 $u=\sin x$，被积式化为 $-(u^2+1)/(u^4+u^2+1)du=-\frac12[(u^2-u+1)^{-1}+(u^2+u+1)^{-1}]du$。故为 $-[\arctan((2u-1)/\sqrt3)+\arctan((2u+1)/\sqrt3)]/\sqrt3+C$。
+(9) 令 $D=\sin x+\cos x$，原式为 $\cos x/D=(1+D'/D)/2$，得 $x/2+\ln|D|/2+C$，仍须保留原式 $\tan x$ 的定义域。
+\prob{习题9} 求 $\int dx/(\sin^3x+\cos^3x)$。（2010年全国决赛题）
+\sol 令 $u=\sin x-\cos x$，则 $du=(\sin x+\cos x)dx$，且 $1-\sin x\cos x=(1+u^2)/2$、$(\sin x+\cos x)^2=2-u^2$。积分化为
+$\int2du/[(2-u^2)(1+u^2)]=\frac23\int[(2-u^2)^{-1}+(1+u^2)^{-1}]du$。
+结果为 $\frac1{3\sqrt2}\ln|(\sqrt2+u)/(\sqrt2-u)|+\frac23\arctan u+C$。原分母非零时 $|u|<\sqrt2$，换元合法。
+\src{76--77（印刷第64--65页）}
+\prob{习题10} 用倒代换求 $\int\sqrt{a^2-x^2}/x^4\,dx$、$\int dx/[x^2\sqrt{x^2+a^2}]$、$\int dx/[(x+1)^3\sqrt{x^2+2x}]$。
+\sol 对 $a>0$，第一式在 $0<|x|<a$ 令 $u=\sqrt{a^2-x^2}/x$（等价于倒代换后根式处理），有 $u^2du=-a^2\sqrt{a^2-x^2}dx/x^4$，故为 $-u^3/(3a^2)+C$。第二式由 $\big(\sqrt{x^2+a^2}/x\big)'=-a^2/[x^2\sqrt{x^2+a^2}]$ 得 $-\sqrt{x^2+a^2}/(a^2x)+C$；若 $a=0$，应在正、负半轴分别直接积分。第三式令 $t=x+1,u=1/t$，在 $|t|>1$ 的各支上化为 $-\operatorname{sgn}(t)\int u^2/\sqrt{1-u^2}\,du$，得 $-\operatorname{sgn}(t)[\arcsin u-u\sqrt{1-u^2}]/2+C$。
+\src{77（印刷第65页）}
+
 \prob{习题13} 求 $I_1=\int e^{ax}\cos bx\,dx$ 与 $I_2=\int e^{ax}\sin bx\,dx$。
 \sol 对实数 $a,b$ 且 $a^2+b^2>0$，用复指数积分或两次分部积分得
 \[
@@ -917,16 +994,44 @@ I_1=\frac{e^{ax}(a\cos bx+b\sin bx)}{a^2+b^2}+C,\quad
 I_2=\frac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}+C .
 \]
 求导分别恢复原被积函数。$a=b=0$ 时第一式为 $x+C$、第二式为常数。
+\prob{习题14} 求 $\int(x^4-2x^3+x^2+3x+4)e^{-2x}dx$、$\int x^3(\ln x)^4dx$。
+\sol 第一式令 $P=x^4-2x^3+x^2+3x+4$，用例8中的有限逆算子，得
+$-\frac12 e^{-2x}\sum_{j=0}^4P^{(j)}(x)/2^j+C$，逐项求导发生望远镜消项，确切恢复 $Pe^{-2x}$。第二式令 $t=\ln x$（$x>0$），化为 $\int t^4e^{4t}dt$，递推得到
+$x^4[(\ln x)^4/4-(\ln x)^3/4+3(\ln x)^2/16-3\ln x/32+3/128]+C$。
+\prob{习题15} 设 $U_n$ 为 $e^{ax}[P(x)\cos bx+Q(x)\sin bx]$（$a\ne0$，两多项式次数至多 $n$）的集合。证明求导保持该集合，且任一成员有属于该集合的原函数。
+\sol 将函数写为 $\operatorname{Re}[(P-iQ)e^{(a+ib)x}]$。令 $\lambda=a+ib\ne0$，求导对应算子 $D+\lambda I$，它不增加多项式次数，且在该有限维多项式空间上可逆，逆为 $\lambda^{-1}\sum_{j=0}^n(-D/\lambda)^j$。取该逆作用于 $P-iQ$ 得到复多项式 $R$；$\operatorname{Re}(Re^{\lambda x})$ 即属于原集合的原函数。实部、虚部分别对应原集合所需的实多项式。
+\prob{习题16} 求 $\int(13x-1)e^{-2x}\cos3x\,dx$。
+\sol 令 $\lambda=-2+3i$，求 $Q=Ax+B$ 使 $Q'+\lambda Q=13x-1$。比较得 $A=-2-3i,B=(7-9i)/13$。取 $\operatorname{Re}(Qe^{\lambda x})$，答案为 $e^{-2x}[(-2x+7/13)\cos3x+(3x+9/13)\sin3x]+C$，直接求导验证。
+
 \prob{习题18} 求 $I_n=\int(\arcsin x)^n dx$ 的递推公式（整数 $n\ge2$）。
 \sol 在 $-1<x<1$ 令 $t=\arcsin x$，化为 $\int t^n\cos t\,dt$。两次分部积分后得
 $I_n=x(\arcsin x)^n+n\sqrt{1-x^2}(\arcsin x)^{n-1}-n(n-1)I_{n-2}$，
 其中 $I_0=x,I_1=x\arcsin x+\sqrt{1-x^2}$，积分常数最后统一补入。
 \src{78（印刷第66页）}
+\src{77--78（印刷第65--66页）}
+\prob{习题19} 计算 $\int(1+x-1/x)e^{x+1/x}dx$、$\int(1-x^2)e^{-x^2/2}dx$、$\int e^{2x}(\tan x+1)^2dx$、$\int[\ln(x+a)/(x+b)+\ln(x+b)/(x+a)]dx$。
+\sol 依次直接求导验证原函数为 $xe^{x+1/x}+C$（$x\ne0$）、$xe^{-x^2/2}+C$、$e^{2x}\tan x+C$（$\cos x\ne0$）、$\ln(x+a)\ln(x+b)+C$（两个对数真数均正）。
+\src{78（印刷第66页）}
+\prob{习题21} 求 $\int(x+\sin x)/(1+\cos x)dx$、$\int(\cos x+x\sin x)/(x+\cos x)^2dx$。
+\sol 第一式利用 $(x\tan(x/2))'=\tan(x/2)+x/(1+\cos x)$，故为 $x\tan(x/2)+C$。第二式利用商求导，得 $x/(x+\cos x)+C$。两式均在分母非零的连通区间成立。
+\prob{习题22} 计算 $\int(x^2+1)/(x^4+1)dx$（2015年全国决赛题）、$\int6^x/(9^x-4^x)dx$、$\int\arcsin x\arccos x\,dx$。
+\sol (1) 被积式为 $\frac12[(x^2+\sqrt2x+1)^{-1}+(x^2-\sqrt2x+1)^{-1}]$，故为 $[\arctan(\sqrt2x+1)+\arctan(\sqrt2x-1)]/\sqrt2+C$。
+(2) 令 $t=(3/2)^x$，化为 $\frac1{\ln(3/2)}\int dt/(t^2-1)$，得 $\ln|(t-1)/(t+1)|/[2\ln(3/2)]+C$，$x\ne0$。
+(3) 令 $t=\arcsin x$，用 $\arccos x=\pi/2-t$，化为 $\int[(\pi/2)t-t^2]\cos t\,dt$。分部积分得到
+$x[(\pi/2)t-t^2+2]+\sqrt{1-x^2}(\pi/2-2t)+C$，适用于 $-1<x<1$，可连续延拓至端点。
+\prob{习题23} 已知 $f'(\sin x)=\cos x+\tan x+x$，$-\pi/2<x<\pi/2$，且 $f(0)=1$，求 $f$。
+\sol 令 $u=\sin x$，有 $f'(u)=\sqrt{1-u^2}+u/\sqrt{1-u^2}+\arcsin u$（$-1<u<1$）。各项积分，根式项相消，得到 $f(u)=u\sqrt{1-u^2}/2+(u+1/2)\arcsin u+C$。初值给 $C=1$。题设仅确定 $(-1,1)$ 上的函数。
+\prob{习题24} 隐函数 $y^2(x-y)=x^2$，求 $\int dx/y^2$。
+\sol 在 $y\ne0$ 的分支令 $t=x/y$。方程变为 $y(t-1)=t^2$，故 $t\ne0,1$，$y=t^2/(t-1),x=t^3/(t-1)$。于是 $dx/y^2=(2t-3)dt/t^2$，积分得 $2\ln|t|+3/t+C=2\ln|x/y|+3y/x+C$。代换所得原函数在原隐函数光滑分支上成立；不在奇点处强行使用普通隐函数求导。
+
 \prob{习题25} $f$ 可导且单调，$f^{-1}$ 是其反函数，已知 $\int f(x)dx=F(x)+C$，求 $\int f^{-1}(x)dx$。
 \sol 按原题存在反函数的条件，$f$ 在所讨论区间严格单调且连续。设 $y=f^{-1}(x)$。面积换元公式给
 \[
 \int f^{-1}(x)dx=xf^{-1}(x)-F(f^{-1}(x))+C.
 \]
 即使反函数在个别点不可导，也可用差商验证：令 $x_1,x_2$ 对应 $y_1,y_2$，则右端增量减去 $y_1(x_2-x_1)$ 等于 $\int_{y_1}^{y_2}(x_2-f(t))dt$，其绝对值不超过 $|x_2-x_1||y_2-y_1|$，故连续反函数保证导数为 $y_1$。若只非严格单调，则须先确认反函数存在。
-\par\noindent\textbf{续录说明：} 第3.1节例1--8及习题3、13、18、25共12个来源题号已整理，其他习题尚待逐式辨认并按原号回补。多小问题按原书单个编号统计；各积分常数的连通分支约定已明确。第1.2节习题17仍待核。
+
+\prob{习题26} $f(x)=1$（$x<0$），$f(x)=x+1$（$0\le x\le1$），$f(x)=2x$（$x>1$）。原函数 $F$ 满足 $F(0)=0$，求 $F$。
+\sol $f$ 在0、1连续，故取 $F(x)=\int_0^x f(t)dt$。分段得到 $F(x)=x$（$x<0$），$F(x)=x+x^2/2$（$0\le x\le1$），$F(x)=x^2+1/2$（$x>1$）。两个接点的函数值、左右导数均一致；由基本定理及初值知唯一。
+\par\noindent\textbf{本批校勘：} PDF75--78已放大逐式核对。第3题(2)题面分子为 $4x-3$，应分解为 $2(2x-2)+1$；原书PDF78印刷答案中对数比值前的负号与题面不符，正确为正号。第3.1节例1--8、习题1--10、13--16、18--19、21--26已录入；习题11、12、17、20尚待回补。第1.2节习题17待核状态不变。
 \end{document}
