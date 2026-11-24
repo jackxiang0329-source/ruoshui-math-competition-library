@@ -1177,4 +1177,85 @@ V=2\pi\int_0^m\int_{x^2}^{mx}\frac{mx-y}{\sqrt{1+m^2}}\,dy\,dx
 \prob{习题13} $f(x)=x^2\sin(1/x^2)$（$x\ne0$），$f(0)=0$。证明 $f$ 在 $[-1,1]$ 可导，但 $f'$ 在该区间不可积。
 \sol 在0，$|f(h)/h|\le|h|\to0$，故 $f'(0)=0$。其余点 $f'=2x\sin(1/x^2)-2\cos(1/x^2)/x$。取 $x_k=(2k\pi)^{-1/2}$ 得 $f'(x_k)=-2/x_k$，无界，故不 Riemann 可积。若理解为 Lebesgue 可积，$|\cos(1/x^2)|/x$ 在0附近的积分经 $u=1/x^2$ 化为 $\frac12\int^\infty|\cos u|du/u$，按周期比较调和级数发散，故同样不绝对可积。两侧广义积分可由 Newton--Leibniz 及 $f$ 的连续性收敛，与通常定积分概念不同。
 \par\noindent\textbf{本批校勘：} PDF79--80为第3.1节答案续页，尚未完成全部逐小问对读。第3.2节例1--7与习题1--13已录入独立解析，例7使用严格面积矩模型，习题11区分广义收敛与绝对收敛，习题13区分Riemann、Lebesgue及广义积分。后续从习题14起。
+
+\src{92（印刷第80页）}
+\prob{习题14} 求三个变项和的极限：
+\[
+\lim_{n\to\infty}\sum_{k=1}^n\frac{\ln(1+k/n)}{n+k/n},\quad
+\lim_{n\to\infty}\sum_{k=1}^n\frac{2^{k/n}}{n+1/k},\quad
+\lim_{n\to\infty}\sum_{k=1}^{n-1}(1+k/n)\sin(k\pi/n^2).
+\]
+\sol 第一式的分母与 $n$ 的比在所有指标上一致趋1，故由 Riemann 和得 $\int_0^1\ln(1+t)dt=2\ln2-1$。第二式同理为 $\int_0^1 2^t dt=1/\ln2$。第三式用 $|\sin s-s|\le |s|^3/6$，总误差为 $O(n^{-2})$；主项为 $\frac{\pi}{n}\sum_{k=1}^{n-1}(k/n)(1+k/n)$，趋 $\pi\int_0^1(t+t^2)dt=5\pi/6$。
+\prob{习题15} 求 $\lim_{n\to\infty}\sum_{j=1}^{n^2}n/(n^2+j^2)$。
+\sol 设 $h(t)=1/(1+t^2)$，为正递减函数。该和为步长 $1/n$ 的右端 Riemann 和，区间为 $[0,n]$。左、右端和之差为 $(h(0)-h(n))/n\le1/n$。因此和与 $\int_0^nh(t)dt$ 之差趋零，极限 $\pi/2$。
+\prob{习题16} $A_n=\sum_{k=1}^n n/(n^2+k^2)$，求 $\lim n(\pi/4-A_n)$。（2014年全国预赛题）
+\sol 设 $h(t)=1/(1+t^2)$。在各小区间 $[(k-1)/n,k/n]$ 内，以右端点作 Taylor 展开，余项绝对值至多 $M(t-k/n)^2/2$，其中 $M=\max|h''|$。积分并求和得
+$\int_0^1h-A_n=-\frac1{2n^2}\sum_{k=1}^nh'(k/n)+O(n^{-2})$。
+乘 $n$ 后取极限得 $-[h(1)-h(0)]/2=1/4$。
+\subsection{积分等式及变限积分}
+\prob{习题17} $a,b>0$，证明 $\int_0^{\pi/2}\sqrt{a^2\sin^2t+b^2\cos^2t}\,dt=a^2b^2\int_0^{\pi/2}(a^2\sin^2t+b^2\cos^2t)^{-3/2}dt$。
+\sol 令 $D=\sqrt{a^2\sin^2t+b^2\cos^2t}$，直接求导及展开得
+$D-a^2b^2/D^3=-(a^2-b^2)(\sin t\cos t/D)'$。
+两端点的 $\sin t\cos t/D$ 都为零，积分即得。$a=b$ 时亦直接成立。
+\prob{习题18} $f$ 连续，$a^2+b^2\ne0$，证明 $\int_0^{2\pi}f(a\cos x+b\sin x)dx=2\int_0^\pi f(\sqrt{a^2+b^2}\cos x)dx$。
+\sol 令 $R=\sqrt{a^2+b^2}$，取 $\cos\phi=a/R,\sin\phi=b/R$。被积式为 $f(R\cos(x-\phi))$，以 $2\pi$ 为周期，故平移积分限不改变整周期积分。再利用 $x\mapsto2\pi-x$ 的对称性得所求。
+\prob{习题19} $f$ 连续且 $f(x)=\sin x-\int_0^x(x-t)f(t)dt$，求 $f$。
+\sol 对连续函数的变限积分先求导一次，得 $f'=\cos x-\int_0^xf$，再求导得 $f''+f=-\sin x$，初值 $f(0)=0,f'(0)=1$。共振特解为 $x\cos x/2$，故 $f(x)=(\sin x+x\cos x)/2$。该解满足初值及二阶方程，积分两次还原原积分方程，故充要。
+\prob{习题20} 可微函数 $f$ 满足 $\int_0^xf(t)dt=x+\int_0^xtf(x-t)dt$，求 $f$。（2010年北京市竞赛题）
+\sol 第二积分换元为 $\int_0^x(x-u)f(u)du$。求导得 $f(x)=1+\int_0^xf$，故 $f'=f,f(0)=1$，唯一解 $f=e^x$。由初值还原积分恒等式即验证。
+\prob{习题21} 隐函数由 $x=\int_1^{y-x}\sin^2(\pi t/4)dt$ 确定，求 $y'(0)$。（2014年全国预赛题）
+\sol 积分上限函数 $H(s)=\int_1^s\sin^2(\pi t/4)dt$ 严格递增（非负被积函数在任何非退化区间不恒零），故 $H(s)=0$ 唯有 $s=1$，得 $y(0)=1$。$H'(1)=1/2$，由隐函数定理在0附近存在可微解。求导 $1=\sin^2(\pi(y-x)/4)(y'-1)$，得 $y'(0)=3$。
+\prob{习题22} 非负连续函数 $f$ 满足 $f(x)\int_0^xf(x-t)dt=\sin^4x$，求 $[0,\pi]$ 上的平均值。
+\sol 令 $F(x)=\int_0^xf(t)dt\ge0$（$x\ge0$）。换元给 $FF'=\sin^4x$，故 $F(\pi)^2=2\int_0^\pi\sin^4x\,dx=3\pi/4$。取非负平方根，平均值为 $\sqrt{3\pi}/(2\pi)$。
+\prob{习题23} 可积函数 $f$ 对任意 $x,a$（$a\ne0$）满足 $(2a)^{-1}\int_{x-a}^{x+a}f(t)dt=f(x)$，证明 $f$ 为线性函数。（1995年北京市竞赛题）
+\sol 固定 $a=1$，右端积分作为 $x$ 的函数连续，故 $f$ 连续。再对任意 $a>0$ 求导（关于 $a$），由 $\int_{x-a}^{x+a}f=2af(x)$ 得 $f(x+a)+f(x-a)=2f(x)$。这是中点仿射方程。令 $g=f-f(0)$，则 $g(2x)=2g(x)$，进而 $g(u+v)=g(u)+g(v)$。由连续性，$g(x)=cx$（先对有理数再取极限），故 $f(x)=cx+d$。反向直接积分成立。
+\prob{习题24} $\varphi\in C[0,1]$，在 $(0,1]$ 可导，且 $\int_0^1\varphi(tx)dt=a\varphi(x)$，$a$ 为常数，求 $\varphi$。
+\sol 对 $x>0$ 换元为 $\int_0^x\varphi(t)dt=ax\varphi(x)$。若 $a=0$，求导得 $\varphi=0$。若 $a\ne0$，求导得 $ax\varphi'=(1-a)\varphi$，故 $\varphi(x)=C x^{1/a-1}$，可由乘积分因子直接验证，不需要先假设函数非零。非零解在0连续要求 $1/a-1\ge0$，即 $0<a\le1$；$0<a<1$ 时取 $\varphi(0)=0$，$a=1$ 时为常值。逐一代入原式成立；零函数对任何 $a$ 成立。
+\src{93（印刷第81页）}
+\prob{习题25} $f$ 连续，$g(x)=\int_0^1 f(xt)dt$，且 $\lim_{x\to0}f(x)/x=A$，求 $g'(x)$ 并讨论其在0的连续性。（2009年全国预赛题）
+\sol $f(0)=0$。对 $x\ne0$，$g=x^{-1}\int_0^xf(t)dt$，故 $g'=[xf(x)-\int_0^xf]/x^2$。由 $f(t)=At+o(t)$，积分为 $Ax^2/2+o(x^2)$（负 $x$ 的定向积分同样成立），故 $g'(0)=A/2$，且上式在 $x\to0$ 时亦趋 $A/2$，所以连续。
+\prob{习题26} $f\in C[a,b]$，证明 $f$ 为常数分别等价于：(1) 任意 $x\in(a,b)$ 有 $(x-a)^{-1}\int_a^xf=(b-a)^{-1}\int_a^bf$；(2) 任意该 $x$ 有 $(x-a)^{-1}\int_a^xf=(b-x)^{-1}\int_x^bf$。
+\sol (1) 若左侧平均值恒为 $M$，则 $\int_a^xf=M(x-a)$，求导得 $f(x)=M$，端点由连续性延拓。反向显然。(2) 两段平均值相等时，整体平均值是其以两段长度为权重的平均，因而也等于共同值，遂化为(1)。反向直接成立。
+\prob{习题27} $x=\int_0^y dt/\sqrt{1+4t^2}$，证明 $y'''-4y'=0$。（2009年北京市竞赛题）
+\sol 右端严格递增且导数正，在全实轴上可逆（两端积分发散）。求导得 $y'=\sqrt{1+4y^2}$，再求导得 $y''=4y$，继而 $y'''=4y'$。亦可直接写 $y=\sinh(2x)/2$。
+\subsection{定积分在几何与物理中的应用}
+\prob{习题28} 半径 $R>0$ 的圆盘绕同平面内距离圆心为 $d>R$ 的直线旋转，求环体体积。
+\sol 取沿轴坐标及垂直轴坐标 $r>0$，旋转的体积元为 $2\pi r\,dA$。圆盘面积为 $\pi R^2$ 且质心到轴距离 $d$，故 $V=2\pi d\cdot\pi R^2=2\pi^2dR^2$。旋转轴不穿圆盘保证面积矩计算无重叠。
+\prob{习题29} 求绕 $y$ 轴的旋转体积：(1) 摆线 $x=a(t-\sin t),y=a(1-\cos t)$（$0\le t\le2\pi$，$a>0$）与 $x$ 轴围成的区域；(2) $y=\ln x$ 与 $x=e^{-1},x=e$ 及 $x$ 轴围成的区域。
+\sol (1) 面积为 $a^2\int_0^{2\pi}(1-\cos t)^2dt=3\pi a^2$。区域关于 $x=\pi a$ 对称，故其质心横坐标为 $\pi a$。由柱壳积分 $2\pi\int xy\,dx$ 得 $V=6\pi^3a^3$。(2) 两段区域均须计正体积。柱壳积分为 $2\pi\int_{e^{-1}}^e x|\ln x|dx$，在1分段，用原函数 $x^2\ln x/2-x^2/4$ 得 $V=\frac\pi2(e^2+2-3e^{-2})$。
+\prob{习题30} 直线 $l:x+y=1$ 与曲线 $S:\sqrt x+\sqrt y=1$ 围成区域，求绕 $l$ 旋转的体积。
+\sol 区域为 $0\le x\le1,(1-\sqrt x)^2\le y\le1-x$，均在轴同一侧。由面积矩公式，
+$V=\frac{2\pi}{\sqrt2}\int_0^1\int_{(1-\sqrt x)^2}^{1-x}(1-x-y)dy\,dx=\frac{\pi}{\sqrt2}\int_0^1(2\sqrt x-2x)^2dx=2\pi/(15\sqrt2)$。
+\prob{习题31} $A(1,0,0),B(0,1,1)$，直线 $AB$ 绕 $z$ 轴的旋转面与 $z=0,z=1$ 围成的立体体积。
+\sol 在高度 $z=t\in[0,1]$，直线上的点为 $(1-t,t,t)$。旋转后的截面圆半径平方为 $(1-t)^2+t^2$。故体积 $\pi\int_0^1[(1-t)^2+t^2]dt=2\pi/3$。
+\prob{习题32} 曲线 $y=x(x-1)(x-2)$ 与 $x$ 轴所围区域绕 $y$ 轴旋转，求体积。
+\sol 有界区域在 $0\le x\le2$，在1两侧函数异号。柱壳法给 $V=2\pi\int_0^2 x^2|(x-1)(x-2)|dx$。设 $P=x^5/5-3x^4/4+2x^3/3$，则积分为 $2P(1)-P(2)-P(0)=1/2$，故 $V=\pi$。
+\prob{习题34} 四面体 $ABCD$ 的对棱 $AB,CD$ 长度分别为 $p,q$，夹角 $\theta$，距离 $h$，证明 $V=pqh\sin\theta/6$。
+\sol 令 $\mathbf u=\overrightarrow{AB},\mathbf v=\overrightarrow{CD},\mathbf w=\overrightarrow{AC}$。体积为 $|\det(\mathbf u,\mathbf w,\mathbf w+\mathbf v)|/6=|(\mathbf u\times\mathbf v)\cdot\mathbf w|/6$。对非退化四面体，$|\mathbf u\times\mathbf v|=pq\sin\theta>0$，而 $\mathbf w$ 沿共同垂线的投影绝对值为 $h$，即得。
+\prob{习题35} 抛物线 $4ay=x^2$（$a>0$）的法线弦截出的弓形面积何时最小？
+\sol 参数点为 $(2at,at^2)$。$t=0$ 的法线 $x=0$ 不产生两个不同交点，故取 $t\ne0$。法线斜率 $-1/t$，若另一交点参数为 $s$，弦斜率 $(s+t)/2=-1/t$，故 $s=-t-2/t$。弦与抛物线的纵向差为 $(x-x_{\min})(x_{\max}-x)/(4a)$，积分得面积 $(x_{\max}-x_{\min})^3/(24a)=\frac{8a^2}{3}|t+1/t|^3$。由 $|t+1/t|\ge2$，等号在 $t=\pm1$，故最小面积 $64a^2/3$，对应两条法线 $y-a=\mp(x\mp2a)$。
+\prob{习题36} 摆线 $x=r(\theta-\sin\theta),y=r(1-\cos\theta)$（$0\le\theta\le2\pi$，$r>0$），求一拱弧长及与 $x$ 轴围成的面积。
+\sol 速度模为 $r\sqrt{(1-\cos\theta)^2+\sin^2\theta}=2r\sin(\theta/2)$，积分得 $l=8r$。横坐标非减，面积 $\int y\,dx=r^2\int_0^{2\pi}(1-\cos\theta)^2d\theta=3\pi r^2$。
+\src{94（印刷第82页）}
+\prob{习题37} 单位圆第一象限的一段圆弧 $\Gamma$，$A$ 为弧下方与 $x$ 轴之间的面积，$B$ 为弧左方与 $y$ 轴之间的面积（两者按图示分别取端点对应的横、纵坐标区间）。证明 $A+B$ 仅与弧长有关。
+\sol 令弧的极角范围为 $[\alpha,\beta]\subset[0,\pi/2]$。沿极角增加，$dx=-\sin t\,dt,dy=\cos t\,dt$。故 $A=\int_\alpha^\beta\sin^2t\,dt$，$B=\int_\alpha^\beta\cos^2t\,dt$。相加得 $\beta-\alpha=|\Gamma|$，与起始角无关。
+\prob{习题38} 椭圆 $C$ 周长为 $l$，沿外法线取固定距离 $h>0$ 得外偏置曲线 $C'$。证明其周长为 $l+2\pi h$，两曲线间面积为 $lh+\pi h^2$。
+\sol 对椭圆取逆时针弧长参数 $\gamma(s)$，外法向为 $n(s)$，曲率 $\kappa(s)>0$，有 $n'=\kappa\gamma'$。偏置映射 $\gamma(s)+tn(s)$（$0\le t\le h$）的切向伸缩因子为 $1+t\kappa(s)$，面积 Jacobian 亦为该值。椭圆严格凸，外部点具有唯一最近点，故外法线坐标在此带内不重叠；又闭凸曲线的切向转角为 $2\pi$，即 $\int_0^l\kappa\,ds=2\pi$。于是 $l'=\int_0^l(1+h\kappa)ds=l+2\pi h$，带面积为 $\int_0^h\int_0^l(1+t\kappa)ds\,dt=lh+\pi h^2$。
+\prob{习题39} 求原点到曲线 $y^2=x^3$ 上切线与 $x$ 轴成 $45^\circ$ 的点的弧长。
+\sol 参数为 $(t^2,t^3)$，斜率 $3t/2$（$t\ne0$）。若按无向锐角理解，$|t|=2/3$，两支对称，弧长相同；若倾角严格为 $45^\circ$，取正支。弧长 $\int_0^{2/3}t\sqrt{4+9t^2}dt=(16\sqrt2-8)/27$。
+\prob{习题40} 证明椭圆 $x=a\cos t,y=b\sin t$（$a>b>0,0\le t\le2\pi$）周长等于 $y=c\sin(x/b)$（$0\le x\le2\pi b$，$c=\sqrt{a^2-b^2}$）的一波弧长。
+\sol 椭圆周长为 $\int_0^{2\pi}\sqrt{b^2+c^2\sin^2t}\,dt$。正弦曲线弧长换元 $u=x/b$ 后为 $\int_0^{2\pi}\sqrt{b^2+c^2\cos^2u}\,du$。两积分通过四分之一周期平移相等。
+\prob{习题41} 从 $(a,0)$ 向右的均匀射线线密度为 $\rho$，在 $(0,h)$（$h>0$）有质量 $m$ 的质点，求引力。（2011年全国预赛题）
+\sol 设万有引力常数为 $G$。源点 $(x,0)$ 的质量元 $\rho dx$，对质点的力元为 $Gm\rho(x,-h)dx/(x^2+h^2)^{3/2}$。两分量绝对收敛，积分得
+$\mathbf F=Gm\rho(1/\sqrt{a^2+h^2},-(1-a/\sqrt{a^2+h^2})/h)$。
+方向由向量给定，若要求大小则取其欧氏范数。
+\prob{习题42} 两根均匀平行细杆，各质量 $m$、长 $2a$、间距 $b>0$，中心连线垂直于杆，计算相互引力及 $a\to0$ 情形。
+\sol $a>0$ 时线密度 $m/(2a)$。沿杆方向的力分量由对称性抵消，垂直分量的大小为
+$Gm^2/(4a^2)\int_{-a}^a\int_{-a}^a b[(x-y)^2+b^2]^{-3/2}dx\,dy$。
+将差变量分布写为 $2a-|s|$，化为 $Gm^2/(2a^2)\int_0^{2a}(2a-s)b/(s^2+b^2)^{3/2}ds$，计算得
+$F=\frac{Gm^2}{2a^2}(\sqrt{b^2+4a^2}/b-1)=2Gm^2/[b(\sqrt{b^2+4a^2}+b)]$。
+故 $a\to0$ 时趋 $Gm^2/b^2$，与点质量模型一致。
+\prob{习题43} 河面宽 $R>0$，任一点流速与该点到两岸距离的乘积成正比，河道中心线水速为 $v_0$，求河面平均流速。
+\sol 以横向坐标 $x\in[0,R]$ 表示位置，速度 $v(x)=kx(R-x)$。由 $v(R/2)=v_0$ 得 $k=4v_0/R^2$。按宽度平均为 $R^{-1}\int_0^Rv(x)dx=2v_0/3$。这是题设河面平均，并非没有水深信息的整个横截面流量平均。
+\par\noindent\textbf{续录与校勘：} PDF92--94原页已放大核读；本批录入习题14--32、34--43，共29个题号。习题33环形体及44--45摆线等时性须进一步核对图形和动力学假设，暂不计入。习题13的广义积分说明见原书PDF92注。第3.1节逐小问印刷答案对读仍待完成。
 \end{document}
