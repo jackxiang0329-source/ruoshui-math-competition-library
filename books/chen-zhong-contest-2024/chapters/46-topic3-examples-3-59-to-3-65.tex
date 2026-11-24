@@ -26,8 +26,12 @@ $\displaystyle e^{\arccos x}=\sum_{n=0}^\infty c_ny_n(x)$。
  =\boxed{\frac{2[(-1)^ne^\pi-1]}{\pi(1+n^2)}}
  \qquad(n\ge1).
 \]
-因 $c_n=O(n^{-2})$，该余弦级数绝对一致收敛；
-其和由余弦展开唯一性等于 $g(t)$，
+将 $e^t$ 在 $[0,\pi]$ 偶延拓为 $e^{|t|}$
+并作 $2\pi$ 周期延拓。该周期函数连续且分段光滑，
+由傅里叶级数的狄利克雷收敛定理，级数在每一点
+（包括 $0,\pi$）均收敛于函数值。
+另外 $c_n=O(n^{-2})$，由 Weierstrass 判别法
+知余弦级数绝对一致收敛，
 故还原 $t=\arccos x$ 即得所求。
 
 \origexample{3.60}{132--133}
@@ -64,10 +68,14 @@ $\sum_{j=1}^m z^j=z(1-z^m)/(1-z)=0$。
  =\frac1{2^{n+1}}\sum_{k=1}^n\frac{2^k}{k}.
 \]
 \origsolution
-对 $\sin(nx)$ 作分部积分，
-边界项为 $1/n$，并结合
-$\sin(nx)\cos x-\cos(nx)\sin x=\sin((n-1)x)$，
-整理得递推关系
+对 $\sin(nx)$ 作分部积分，得
+\[
+ I_n=\frac1n-J_n,\qquad
+ J_n=\int_0^{\pi/2}\cos^{n-1}x\sin x\cos(nx)\,\mathrm dx.
+\]
+再由
+$\sin((n-1)x)=\sin(nx)\cos x-\cos(nx)\sin x$，
+有 $I_{n-1}=I_n-J_n$。消去 $J_n$ 得递推关系
 \[
  2I_n=\frac1n+I_{n-1}\quad(n\ge2).
 \]
@@ -111,6 +119,13 @@ $\ln(1+1/n)=\int_n^{n+1}\mathrm dt/t>1/(n+1/2)$。
 \]
 故 $x_n>\ln((2n+1)/n)>0$。
 单调递减且有下界，极限有限存在。
+进一步记 $H_n=\sum_{k=1}^n1/k$，则
+\[
+ x_n=2H_{2n}-H_n-\ln n
+ =2\ln2+2(H_{2n}-\ln(2n))-(H_n-\ln n).
+\]
+用 Euler 常数 $\gamma=\lim_{n\to\infty}(H_n-\ln n)$
+的定义，即得极限为 $2\ln2+\gamma$。
 
 \subsection{3.2.7\quad 积分不等式的证明}
 
@@ -170,7 +185,14 @@ $\sqrt{1+x^2}f(x)$ 与 $(1+x^2)^{-1/2}$
 令 $L=b-a>0$，取
 $w(x)=((b-x)/L)^n$；$w$ 单调递减，
 而 $f$ 单调增加。
-由反向 Chebyshev 积分不等式，
+对任意 $x,y\in[a,b]$，
+$(f(x)-f(y))(w(x)-w(y))\le0$。
+对正方形 $[a,b]^2$ 积分并展开，得到
+\[
+ 2L\int_a^b fw-2\left(\int_a^b f\right)
+ \left(\int_a^b w\right)\le0.
+\]
+这就是本题所需的反向 Chebyshev 积分不等式，故
 \[
  \frac1L\int_a^bf(x)w(x)\,\mathrm dx
  \le\left(\frac1L\int_a^bf(x)\,\mathrm dx\right)
@@ -179,3 +201,6 @@ $w(x)=((b-x)/L)^n$；$w$ 单调递减，
 又
 $\int_a^bw(x)\,\mathrm dx=L/(n+1)$，
 故整理即得。
+因 $n\ge1$，$w$ 严格递减；若 $f$ 非常数，
+存在两段正长度子区间使上述乘积严格为负，
+故等号当且仅当 $f$ 恒为常数。

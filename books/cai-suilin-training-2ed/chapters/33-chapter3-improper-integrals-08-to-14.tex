@@ -98,8 +98,16 @@ $f(x)\le h(x)\le g(x)$，并且
 $\int_a^\infty f(x)\,\mathrm dx$、
 $\int_a^\infty g(x)\,\mathrm dx$ 都收敛，
 证明 $\int_a^\infty h(x)\,\mathrm dx$ 也收敛。
+\origcomment
+按通常的反常黎曼积分定义，须另外假设 $h$ 在
+每个有限截断区间上可积，否则结论未必有意义。
+例如在 $a=0$ 时取 $f(x)=0,\ g(x)=e^{-x}$，
+$h(x)=e^{-x}\mathbf{1}_{\mathbb Q}(x)$。
+它满足逐点夹逼，但在任一正长度有限区间上
+不黎曼可积，故不能定义所述反常黎曼积分。
+若改用勒贝格积分，则应明确 $h$ 的可测性。
 \origsolution
-由不等式
+在所述局部可积性前提下，由不等式
 $0\le h-f\le g-f$，
 且右端的反常积分等于两个已收敛积分之差，
 故 $\int_a^\infty(g-f)$ 收敛。
@@ -141,8 +149,13 @@ $(x+1)/(x+2)\ge1/2$，所以
 \]
 令 $u=x^2$ 后，右端为
 $\frac14\int_0^\infty|\sin u|u^{-1/2}\mathrm du$，
-对各个长度 $\pi$ 的周期作下界估计，
-其部分和与 $\sum k^{-1/2}$ 同阶，因而发散。
+对每个整数 $k\ge1$，有
+\[
+ \int_{k\pi}^{(k+1)\pi}\frac{|\sin u|}{\sqrt u}\,\mathrm du
+ \ge\frac{2}{\sqrt{(k+1)\pi}}.
+\]
+右侧求和为发散的 $p=1/2$ 级数，
+因此绝对值积分发散。
 故原积分 $\boxed{\text{条件收敛}}$。
 
 \origexample{13}{132}
