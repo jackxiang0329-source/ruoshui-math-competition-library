@@ -4,6 +4,7 @@
 \subsection{积分中值点与求积余项}
 
 \origexample{3.85}{149--150}
+\textit{（原书来源：精选题）}\par
 设 $f\in C^2[a,b]$，$a<b$。
 证明存在 $\xi\in(a,b)$，使
 \[
@@ -18,7 +19,7 @@
  f(m+t)+f(m-t)-2f(m)
  =\int_0^t(t-s)[f''(m+s)+f''(m-s)]\,\mathrm ds.
 \]
-对 $t\in[0,h]$ 积分并交换积分次序，
+对 $t\in[0,h]$ 积分；三角域内被积函数连续，故有限积分换序合法，
 \[
  \int_a^bf(x)\,\mathrm dx-2hf(m)
  =\frac12\int_0^h(h-s)^2
@@ -26,18 +27,19 @@
 \]
 右端是连续函数 $f''$ 的非负加权平均，
 总权重为 $h^3/3$。
-由加权积分中值定理存在内点 $\xi$，使其等于
+若 $f''$ 非常数，则连续性及权重在 $(a,b)$ 内严格正使加权平均严格介于最小值与最大值之间，故介值定理给出内点；若 $f''$ 为常数则任取内点。因此存在 $\xi\in(a,b)$，使右端等于
 $\frac{h^3}3f''(\xi)$。
 因为 $h^3/3=(b-a)^3/24$，结论成立。
 
 \origexample{3.86}{150--151}
-（1）若 $f\in C^2[a,b]$，证明存在 $\xi\in(a,b)$，使
+\textit{（原书来源：精选题）}\par
+（1）若 $f$ 在 $[a,b]$ 上二阶可导，证明存在 $\xi\in(a,b)$，使
 \[
  \int_a^bf(x)\,\mathrm dx
  =(b-a)\frac{f(a)+f(b)}2
  -\frac{(b-a)^3}{12}f''(\xi).
 \]
-（2）若再有 $f'(a)=f'(b)=0$，
+（2）若 $f\in C^2[a,b]$ 且 $f'(a)=f'(b)=0$，
 证明存在 $\eta\in(a,b)$，使
 \[
  \int_a^bf(x)\,\mathrm dx
@@ -45,17 +47,17 @@ $\frac{h^3}3f''(\xi)$。
  +\frac{(b-a)^3}{6}f''(\eta).
 \]
 \origsolution
-（1）两次分部积分得到恒等式
+（1）原书只要求二阶可导，不能直接假设 $f''$ 连续或可积。令
 \[
- \int_a^bf(x)\,\mathrm dx-(b-a)\frac{f(a)+f(b)}2
- =-\frac12\int_a^b(x-a)(b-x)f''(x)\,\mathrm dx.
+ k=-\frac{12}{(b-a)^3}\left(\int_a^bf(t)dt-(b-a)\frac{f(a)+f(b)}2\right),
+\quad
+ H(x)=\int_a^x f(t)dt-\frac{x-a}{2}[f(a)+f(x)]+\frac{k(x-a)^3}{12}.
 \]
-因为核 $(x-a)(b-x)$ 在区间内部严格为正，
-由积分中值定理存在 $\xi\in(a,b)$ 使右侧为
+由定义 $H(a)=H(b)=0$，Rolle 定理给 $c\in(a,b)$ 使 $H'(c)=0$；直接求导又有 $H'(a)=0$。再对 $H'$ 应用 Rolle 定理，得 $\xi\in(a,c)$ 满足
 \[
- -\frac12f''(\xi)\int_a^b(x-a)(b-x)\,\mathrm dx
- =-\frac{(b-a)^3}{12}f''(\xi).
+ 0=H''(\xi)=\tfrac12(\xi-a)[k-f''(\xi)].
 \]
+因 $\xi>a$，得 $f''(\xi)=k$，代回即所证。此证明仅要求原书的二阶可导条件。若另有 $f''$ 连续，也可用两次分部积分得到误差恒等式 $-\frac12\int_a^b(x-a)(b-x)f''(x)dx$ 后用加权中值定理。
 
 （2）在 $a,b$ 两端用泰勒积分余项展开，
 \[
@@ -75,6 +77,7 @@ $\frac14\cdot\frac{2(b-a)^3}{3}=(b-a)^3/6$。
 再次用加权积分中值定理即得（2）。
 
 \origexample{3.87}{151--152}
+\textit{（原书来源：江苏省2020年竞赛题）}\par
 设 $f$ 在 $[a,b]$ 可导，且处处 $f'(x)\ne0$。
 （1）证明存在 $\xi\in(a,b)$，使
 \[
@@ -102,14 +105,15 @@ $\displaystyle\lim\frac{\xi-a}{b-a}$。
  \int_a^b[f(x)-f(a)]\,\mathrm dx
  =\frac12f'(a)(b-a)^2+o((b-a)^2),
 \]
-同时
+积分余项确为 $o((b-a)^2)$：由可导性，对任意 $\varepsilon>0$，充分小的 $b-a$ 使余项绝对值至多 $\varepsilon(x-a)$，积分不超过 $\varepsilon(b-a)^2/2$。同时
 $f(b)-f(a)=f'(a)(b-a)+o(b-a)$。
 因为 $f'(a)\ne0$，
 故
 $\boxed{\lim_{b\to a^+}(\xi-a)/(b-a)=1/2}$。
 
 \origexample{3.88}{152--153}
-设 $f\in C[a,b]$ 非负且严格递增。
+\textit{（原书来源：东南大学2015年竞赛题）}\par
+设 $f\in C[a,b]$ 非负且单调增加（按严格递增理解）。
 若对每个正整数 $n$ 存在 $x_n\in[a,b]$ 使
 \[
  f(x_n)^n=\frac1{b-a}\int_a^bf(x)^n\,\mathrm dx,
@@ -122,7 +126,7 @@ $\boxed{\lim_{b\to a^+}(\xi-a)/(b-a)=1/2}$。
  \longrightarrow M.
 \]
 为严谨起见，上界由 $f(x)\le M$ 立即得到；
-下界则对任意 $\varepsilon>0$ 选靠近 $b$
+下界则对任意 $0<\varepsilon<M$ 选靠近 $b$
 的一段正长度区间 $J$，使其上
 $f(x)>M-\varepsilon$，从而
 \[
@@ -133,8 +137,11 @@ $f(x)>M-\varepsilon$，从而
 故 $f(x_n)\to f(b)$。
 因 $f$ 连续严格递增，必有
 $\boxed{x_n\to b}$。
+\origcomment
+原书使用“单调增加”，其证明实际依赖严格递增。若仅作非减理解，原结论不必成立：$f\equiv1$ 时任意 $x_n\in[a,b]$ 都满足条件。故严格递增是此处明确的原题解释，而不是由非减性自动推出。
 
 \origexample{3.89}{153}
+\textit{（原书来源：北京市2009年竞赛题）}\par
 对任意正整数 $n$，利用定积分证明
 \[
  \binom n1-\frac12\binom n2+\cdots+
