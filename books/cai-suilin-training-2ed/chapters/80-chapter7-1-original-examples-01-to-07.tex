@@ -1,0 +1,47 @@
+% 蔡燧林第2版物理页251--255（书页242--246）。
+\section{第七章 多元函数积分学}
+\subsection{7.1 二重积分（原例1--7）}
+\origexample{1}{251--252}
+计算 $\int_0^1dy\int_0^1\sqrt{e^{2x}-y^2}dx+\int_1^e dy\int_{\ln y}^1\sqrt{e^{2x}-y^2}dx$。
+\origsolution
+两个域除边界外不交，合并为 $0\le x\le1,0\le y\le e^x$。连续被积函数可交换积分次序；内积分是半径 $e^x$ 的四分之一圆面积。故结果 $\int_0^1\pi e^{2x}/4\,dx=\boxed{\pi(e^2-1)/8}$。
+\origexample{2}{252--253}
+$f$ 连续，$F(t)=\int_1^t dy\int_y^t f(x)dx$，求 $F'(2)$。
+\origsolution
+在 $t>1$ 时由三角形积分域交换次序，
+$F(t)=\int_1^t(x-1)f(x)dx$，故 $F'(2)=\boxed{f(2)}$。亦可由原函数或含参变限积分公式验证；不需要 $f$ 可导。
+\origexample{3}{253}
+$f$ 连续且恒非零，$D:x^2+y^2\le R^2$，求 $\iint_D(af(x)+bf(y))/(f(x)+f(y))\,dxdy$。
+\origsolution
+$f$ 在 $[-R,R]$ 上符号恒定，故分母非零。交换 $x,y$ 保持圆盘和面积元不变。原积分与交换后的积分相加，被积函数化为 $a+b$，故 $\boxed{(a+b)\pi R^2/2}$。
+\origexample{4}{253--254}
+$D$ 由 $y=x^3,x=-1,y=1$ 围成，求 $\iint_D(y^2+\sin(xy))dxdy$。
+\origsolution
+$D=\{(x,y):-1\le x\le1,x^3\le y\le1\}$。中心反射 $(x,y)\mapsto(-x,-y)$ 把 $D$ 变为正方形 $[-1,1]^2$ 的互补部分（公共曲线面积为零），且被积函数不变。因此积分等于整个正方形积分的一半。正方形上正弦项关于 $x$ 奇，故结果为 $\frac12\cdot2\cdot\frac23=\boxed{2/3}$。
+\origexample{5}{254--255}
+$f$ 连续，$f(0,0)=0$ 且在原点可微，求
+\[
+\lim_{x\to0}\frac{\int_0^{x^2}dt\int_x^{\sqrt t} f(t,u)du}{1-e^{x^4/4}}.
+\]
+\origsolution
+核对原扫描：分母指数为正 $x^4/4$。设 $A=f_x(0,0),B=f_y(0,0)$，写 $f(t,u)=At+Bu+o(\sqrt{t^2+u^2})$。
+对任一符号的 $x$，积分范围满足 $0\le t\le x^2, |u|\le|x|$，内积分有向，故 $At$ 项为 $O(|x|^5)$，余项的绝对积分为 $o(|x|^4)$（面积至多 $2|x|^3$，余项一致为 $o(|x|)$）。而
+\[
+B\int_0^{x^2}\frac{t-x^2}{2}dt=-Bx^4/4.
+\]
+分母 $1-e^{x^4/4}\sim-x^4/4$，故极限为 $\boxed{B}$。
+\origcomment
+原书印刷解析给出 $-f_y(0,0)$，这与正指数分母不一致；若原意为 $1-e^{-x^4/4}$，则答案为 $-B$。用 $f(t,u)=u$ 可直接判别两个版本。另原书换序式只适用于 $x\ge0$，上面的有向积分估计同时覆盖两侧。
+\origexample{6}{255}
+$D:0\le x\le1,0\le y\le1-x$，求 $\iint_D e^{y/(x+y)}dxdy$。
+\origsolution
+原点的函数值任意定义不影响积分，域内其余处有界。取 $s=x+y,t=y/(x+y)$，逆变换 $x=s(1-t),y=st$，雅可比绝对值为 $s$，$0<s\le1,0\le t\le1$。故 $I=\int_0^1sds\int_0^1e^tdt=\boxed{(e-1)/2}$。
+\origexample{7}{255}
+计算 $\iint_D r^2\sin\theta\sqrt{1-r^2\cos2\theta}\,drd\theta$，其中 $0\le r\le\sec\theta,0\le\theta\le\pi/4$。
+\origsolution
+令 $x=r\cos\theta,y=r\sin\theta$，则 $r\,drd\theta=dxdy$，域为 $0\le y\le x\le1$。原积分化为
+\[
+\int_0^1dx\int_0^x y\sqrt{1-x^2+y^2}\,dy
+=\frac13\int_0^1[1-(1-x^2)^{3/2}]dx.
+\]
+令 $x=\sin t$，$\int_0^{\pi/2}\cos^4t\,dt=3\pi/16$，故结果 $\boxed{1/3-\pi/16}$。
