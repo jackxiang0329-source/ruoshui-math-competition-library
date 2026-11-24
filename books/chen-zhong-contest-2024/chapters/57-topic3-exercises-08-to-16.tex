@@ -27,9 +27,7 @@
 $\boxed{f'(0)=-1}$。
 
 \chenThreeExercise{9}{170}
-设 $f\in C[0,1]$，
-$\int_0^1f(x)\,\mathrm dx=0$。
-证明存在 $\xi\in(0,1)$，使
+原书印刷为 $f\in C[a,b]$、$\int_0^1 f(x)dx=0$，要求存在 $\xi\in(a,b)$ 使下式成立。为使反射自变量有定义，按积分区间补明 $[a,b]=[0,1]$（或假设 $[0,1]\subset[a,b]$）；于是需证明存在 $\xi\in(0,1)$，使
 $f(\xi)+f(1-\xi)=0$。
 \origsolution
 令 $g(x)=f(x)+f(1-x)$。
@@ -56,8 +54,13 @@ $A_n=n^{-1}\sum_{k=1}^nh(k/n)$。
  \int_0^1h(t)dt-\frac1n\sum_{k=1}^nh(k/n)
  =\frac{h(0)-h(1)}{2n}+o(1/n).
 \]
-此式可在每个小区间对
-$h(t)-h(k/n)$ 用中值积分公式证明。
+严谨推导：令 $\Delta=1/n,t_k=k/n$，Taylor 公式及 $h'$ 的一致连续性给
+\[
+\int_{t_{k-1}}^{t_k}(h(t)-h(t_k))dt
+=-\frac{\Delta^2}2h'(t_k)+R_k,
+\quad |R_k|\le\frac{\Delta^2}2\omega_{h'}(\Delta).
+\]
+相加并乘 $n$，余项绝对值不超过 $\omega_{h'}(1/n)/2\to0$；主项为 $-\tfrac12 n^{-1}\sum h'(t_k)\to-\tfrac12\int_0^1h'$，即所列渐近式。
 由于 $h(0)=1,h(1)=1/2$，极限
 $\boxed{1/4}$。
 
@@ -88,7 +91,7 @@ $\boxed{9+\frac12+20=59/2}$。
 $2\int_0^{\pi/2}\sqrt{\sin x}\cos xdx
 =\boxed{4/3}$。
 
-（4）由 $x\mapsto\pi/4-x$ 的对称与半角关系，
+（4）令 $t=\pi/4-x$，则 $\tan t=(1-\tan x)/(1+\tan x)$，所以 $(1+\tan x)(1+\tan t)=2$。两式积分相加，
 $\boxed{(\pi/8)\ln2}$。
 
 （5）令 $u=\ln x$，得
@@ -144,7 +147,7 @@ $\boxed{I=\ln(1+e)}$。
 $\displaystyle\lim_{x\to\infty}
  \frac1x\int_0^xf(t)\,\mathrm dt$。
 \origsolution
-$f$ 以 $1$ 为周期，在每周期上的积分为
+$f$ 以 $1$ 为周期，虽在整数点有跳跃，仍在每个有限闭区间 Riemann 可积；在每周期上的积分为
 $\int_0^1t\,dt=1/2$。
 令 $x=n+r$（$n\in\mathbb N,0\le r<1$），
 则 $\int_0^xf=n/2+r^2/2$。
@@ -179,7 +182,7 @@ $x^2\int_0^1(1-u)f(xu)du
  =\frac12f(0)x^2+o(x^2)$；
 分母
 $x^2\int_0^1f(xu)du=f(0)x^2+o(x^2)$。
-因 $f(0)\ne0$，所求极限为
+上述有向积分换元对负 $x$ 也成立；连续性使分母对充分小的非零 $x$ 不为零。因 $f(0)\ne0$，所求极限为
 $\boxed{1/2}$。
 
 \chenThreeExercise{16}{170}
@@ -195,7 +198,7 @@ $\boxed{1/2}$。
 \[
  1=\sin^2\left(\frac{\pi(y-x)}4\right)(y'-1).
 \]
-在 $x=0,y=1$ 时系数为
+记 $G(s)=\int_1^s\sin^2(\pi t/4)dt$，则 $G'(1)=1/2\ne0$，逆函数定理保证 $y-x=G^{-1}(x)$ 在零点附近可微，故上述求导合法。在 $x=0,y=1$ 时系数为
 $\sin^2(\pi/4)=1/2$，
 于是 $1=\frac12(y'(0)-1)$，故
 $\boxed{y'(0)=3}$。
