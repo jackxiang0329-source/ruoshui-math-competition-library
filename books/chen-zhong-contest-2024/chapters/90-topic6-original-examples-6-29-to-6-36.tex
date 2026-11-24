@@ -1,0 +1,72 @@
+% 陈仲2024，物理页263--268，书页253--258。题意根据原扫描，解析独立撰写。
+\subsection{高斯公式及其应用（原例6.29--6.36）}
+\origexample{6.29}{263--264}
+设 $S$ 为椭球面 $(x-1)^2/9+(y-2)^2/16+z^2=1$ 的上半部，取外侧。求
+\[
+\iint_S\frac{x\,dy\,dz+y\,dz\,dx+z\,dx\,dy}{(x^2+y^2+z^2)^{3/2}}.
+\]
+\origsolution
+记 $\boldsymbol F=\boldsymbol r/|\boldsymbol r|^3$，在原点以外散度为零。原点位于椭球底面椭圆内部，因为 $1/9+4/16<1$。从上半椭球实体挖去半径充分小的原点上半球。该域的边界为 $S$、水平底面剩余部分及朝向原点的小半球。高斯公式适用，因为挖孔后场光滑，底面通量为零。小半球相对于其自身外法向的通量为 $\varepsilon^{-2}\cdot 2\pi\varepsilon^2=2\pi$，而挖孔域的法向相反。故 $I-2\pi=0$，即 $\boxed{2\pi}$。
+\origexample{6.30}{264--265}
+$\Sigma$ 为上半单位球面的外侧。连续函数 $f(x,y)$ 满足
+\[
+f(x,y)=2(x-y)^2+\iint_\Sigma x(z^2+e^z)\,dy\,dz+y(z^2+e^z)\,dz\,dx+[zf(x,y)-2e^z]\,dx\,dy.
+\]
+求 $f$（积分内的坐标为哑变量）。
+\origsolution
+曲面积分为常数 $A$，故 $f=2(x-y)^2+A$。将此式代入场，场光滑，散度为 $2z^2+2(x-y)^2+A$。补上底面 $D$ 的下侧，其通量为 $2\pi$。在半球实体 $\Omega$ 上应用高斯公式并利用 $xy$ 奇对称，
+\[
+A=\iiint_\Omega[2(x^2+y^2+z^2)-4xy+A]\,dV-2\pi
+=4\pi/5+2\pi A/3-2\pi.
+\]
+因此 $A=18\pi/[5(2\pi-3)]$。线性方程系数非零，代回可验证唯一解
+$\boxed{f(x,y)=2(x-y)^2+18\pi/[5(2\pi-3)]}$。
+\origexample{6.31}{265}
+$f\in C^1$，$P=Q=R=f((x^2+y^2)z)$。设 $\Sigma_t$ 为圆柱体 $x^2+y^2\le t^2,0\le z\le1$ 的外侧表面，$I_t=\iint_{\Sigma_t}Pdy\,dz+Qdz\,dx+Rdx\,dy$，求 $\lim_{t\to0^+}I_t/t^4$。
+\origsolution
+散度为 $(2xz+2yz+x^2+y^2)f'((x^2+y^2)z)$。前两项由对称性积分为零，因而
+\[
+I_t=2\pi\int_0^t \rho^3\int_0^1 f'(\rho^2z)\,dz\,d\rho.
+\]
+由 $f'$ 在零点连续，内层积分一致趋于 $f'(0)$：误差不超过 $\sup_{0\le u\le t^2}|f'(u)-f'(0)|$。于是 $I_t/t^4\to\boxed{\pi f'(0)/2}$。
+\origexample{6.32}{265--266}
+$\varphi(x,y,z)$ 为原点到椭球面 $\Sigma:x^2/a^2+y^2/b^2+z^2/c^2=1$（$a,b,c>0$）在该点的切平面距离，求 $\iint_\Sigma\varphi\,dS$。
+\origsolution
+外单位法向 $\boldsymbol n=(x/a^2,y/b^2,z/c^2)/N$，其中 $N$ 为分子模长，非零。切平面方程 $xX/a^2+yY/b^2+zZ/c^2=1$，故 $\varphi=1/N=\boldsymbol r\cdot\boldsymbol n$。高斯公式将所求化为 $\iiint_\Omega3\,dV$；椭球由单位球按三个半轴缩放得到，体积 $4\pi abc/3$，所以 $\boxed{4\pi abc}$。
+\origexample{6.33}{266--267}
+椭圆 $x^2+3y^2=1,z=0$ 绕 $y$ 轴旋转形成椭球面，取其上半部 $S$（$z\ge0$）的上侧。$\rho$ 为原点到切平面的距离，$(\lambda,\mu,\nu)$ 为正法向方向余弦。求
+(1) $\iint_S z/\rho\,dS$；
+(2) $\iint_S z(\lambda x+3\mu y+\nu z)\,dS$。
+\origsolution
+旋转面为 $x^2+3y^2+z^2=1$。令 $N=\sqrt{x^2+9y^2+z^2}$，则 $\rho=1/N$，且 $(\lambda,\mu,\nu)=(x,3y,z)/N$，故两被积函数完全相同，均为 $zN$。它们是场 $(xz,3yz,z^2)$ 的法向通量密度；补底面后底面通量零。散度 $6z$，高度 $z$ 的截面面积 $\pi(1-z^2)/\sqrt3$。故两问均为
+\[
+\frac{6\pi}{\sqrt3}\int_0^1 z(1-z^2)\,dz=\boxed{\sqrt3\pi/2}.
+\]
+\origexample{6.34}{267}
+$f$ 在单位闭球 $\Omega$ 上有连续二阶偏导，$\Delta f=\sqrt{x^2+y^2+z^2}$，求 $\iiint_\Omega(xf_x+yf_y+zf_z)\,dV$。
+\origsolution
+令 $r^2=x^2+y^2+z^2$。场 $(1-r^2)\nabla f$ 在球面上为零，故其散度积分为零，即
+\[
+2I=\iiint_\Omega(1-r^2)\Delta f\,dV
+=4\pi\int_0^1(r^3-r^5)\,dr.
+\]
+因此 $I=\boxed{\pi/6}$。所用场在原点亦有连续一阶偏导，不需要对 $r$ 在原点求导。
+\origexample{6.35}{268}
+设 $P,R\in C^1(\mathbb R^3)$，对任意中心 $(x_0,y_0,z_0)$ 和 $r>0$，上半球面 $S:z=z_0+\sqrt{r^2-(x-x_0)^2-(y-y_0)^2}$ 取上向，且 $\iint_S Pdy\,dz+Rdx\,dy=0$。证明 $P_x\equiv0$。
+\origsolution
+补底面，记半球实体为 $B_r^+$、底盘为 $D_r$。高斯公式给
+$-\iint_{D_r}R(x,y,z_0)\,dxdy=\iiint_{B_r^+}(P_x+R_z)\,dV$。
+除以 $\pi r^2$，右端绝对值不超过 $(2r/3)\sup_{B_r^+}|P_x+R_z|$，随 $r\downarrow0$ 趋于零；左端趋于 $-R(x_0,y_0,z_0)$。中心任意，故 $R\equiv0$。于是 $\iiint_{B_r^+}P_x=0$；除以半球体积再令 $r\downarrow0$，由连续性得 $P_x(x_0,y_0,z_0)=0$，结论成立。
+\origexample{6.36}{268}
+$\Omega$ 为光滑简单闭曲面围成的有界闭域，$f\in C^2(\overline\Omega)$ 且边界上 $f=0$。证明任意 $C>0$ 满足
+\[
+C\iiint_\Omega f^2\,dV+C^{-1}\iiint_\Omega(\Delta f)^2\,dV
+\ge2\iiint_\Omega|\nabla f|^2\,dV.
+\]
+\origsolution
+因边界上 $f=0$，高斯公式用于 $f\nabla f$ 得
+$\iiint_\Omega f\Delta f=-\iiint_\Omega|\nabla f|^2$。将所证不等式左端减去右端，恰为
+\[
+C^{-1}\iiint_\Omega(\Delta f+Cf)^2\,dV\ge0.
+\]
+等号当且仅当 $\Delta f+Cf=0$ 在域内成立（由连续性）。这也包含零函数情形。
