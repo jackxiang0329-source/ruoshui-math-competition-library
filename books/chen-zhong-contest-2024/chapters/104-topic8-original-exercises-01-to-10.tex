@@ -6,6 +6,19 @@
 级数部分和 $S_n$ 和通项 $u_n$ 满足 $2S_n^2=2u_nS_n-u_n$（$n\ge2$），证明收敛并求和。
 \chenEightSolution
 代入 $u_n=S_n-S_{n-1}$，化简为 $(1+2S_{n-1})S_n=S_{n-1}$。若 $S_{n-1}=-1/2$ 则矛盾，故对满足题设的数列分母不为零。若 $S_1=0$，所有部分和均零。否则归纳得 $S_n\ne0$ 且 $S_n^{-1}=S_1^{-1}+2(n-1)$。题设要求对全部 $n\ge2$ 成立，因此非零初值还须排除 $S_1=-1/(2j)$（$j=1,2,\ldots$），否则递推在第 $j+1$ 步出现矛盾。对其余非零初值，显式式子 $S_n=S_1/[1+2(n-1)S_1]$ 满足原关系。无论允许的初值如何，均有 $S_n\to0$，级数和 $\boxed0$。
+
+\origcomment
+所求级数事实上绝对收敛。非零允许初值下，
+写 $c=S_1^{-1}-2$，有 $S_n=1/(2n+c)$。
+对 $n\ge2$，
+\[
+ u_n=S_n-S_{n-1}
+ =-\frac{2}{(2n+c)(2n+c-2)}=O(n^{-2}).
+\]
+分母在允许初值下均不为零；即使初期有符号
+变化，有限初项也不影响绝对收敛。
+零初值时所有项均为零。
+
 \chenEightExercise{2}
 判别下列四个正项级数的敛散性：
 $\sum_{n\ge1}(n^{1/n}-1)$；
@@ -49,6 +62,21 @@ $p\le0$ 时通项不趋零。$p>0$ 时幅度趋零且由导数 $x^{-p-1}(1-p\ln 
 $\alpha>1$，证明 $\sum_{n\ge1}n/(1^\alpha+\cdots+n^\alpha)$ 收敛。
 \chenEightSolution
 单调函数积分比较给 $\sum_{k=1}^nk^\alpha\ge\int_0^nx^\alpha dx=n^{\alpha+1}/(\alpha+1)$，故通项不超过 $(\alpha+1)n^{-\alpha}$，比较即证。
+
+\origcomment
+原参数范围还能作精确补充。对 $\alpha>0$，
+单调积分比较给
+\[
+ \frac{n^{\alpha+1}}{\alpha+1}
+ \le\sum_{k=1}^n k^\alpha
+ \le\frac{(n+1)^{\alpha+1}-1}{\alpha+1}.
+\]
+因此通项与 $(\alpha+1)n^{-\alpha}$ 等价，
+在 $0<\alpha\le1$ 时发散。
+若 $\alpha\le0$，每项 $k^\alpha\le1$，
+分母不超过 $n$，通项至少为1，亦发散。
+故对任意实参数，收敛充要条件恰为 $\alpha>1$。
+
 \chenEightExercise{10}
 $\alpha>0$，判别 $1-2^{-\alpha}+1/3-4^{-\alpha}+1/5-6^{-\alpha}+\cdots$。
 \chenEightSolution
