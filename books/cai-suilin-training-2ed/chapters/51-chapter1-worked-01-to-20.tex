@@ -144,6 +144,17 @@ $\int_0^1\ln t\,dt=-1$ 收敛，采用黎曼和及小端
  \boxed{\lim_{n\to\infty}\frac{(n!)^{1/n}}n=e^{-1}}.
 \]
 
+\origcomment
+明确处理零点的瑕积分：由于 $\ln t$ 递增，
+\[
+ \int_0^1\ln t\,dt\le
+ \frac1n\sum_{k=1}^n\ln(k/n)
+ \le\int_{1/n}^1\ln t\,dt .
+\]
+两端差恰为 $(1+\ln n)/n\to0$，
+故所述黎曼和极限严格成立，
+不需要将 $\ln t$ 当作闭区间上的有界函数。
+
 \caiOneWorked{10}
 对 $u_n(x)=nx(1-x)^n$，
 \[
@@ -227,16 +238,23 @@ $\boxed{e^{-1/2}}$。
 \]
 
 \caiOneWorked{16}
-任取 $X$ 大于起点 $a$。由牛顿--莱布尼茨公式，
+原题仅假设 $f$ 可导，不保证 $f'$ 黎曼可积，
+故直接使用拉格朗日中值定理。
+任给 $\varepsilon>0$，取 $X>a$，使
+$|f'(t)-A|<\varepsilon$ 对所有 $t\ge X$ 成立。
+对每个 $x>X$，存在 $\xi\in(X,x)$ 使
 \[
- \frac{f(x)}x=\frac{f(X)}x+
- \frac1x\int_X^xf'(t)\,dt.
+ \frac{f(x)-f(X)}{x-X}=f'(\xi).
 \]
-由于 $f'(t)\to A$，对任意 $\varepsilon>0$
-可取 $X$ 使 $|f'(t)-A|<\varepsilon$（$t\ge X$）。
-故第二项与 $A(x-X)/x$ 的差绝对值不超过
-$\varepsilon(x-X)/x$。令 $x\to+\infty$
-再令 $\varepsilon\to0$，得到 $\boxed A$。
+因此
+\[
+ \left|\frac{f(x)}x-A\right|
+ \le\frac{|f(X)-AX|}{x}
+ +\varepsilon\frac{x-X}{x}
+\]
+（取 $X>0$）。先令 $x\to+\infty$ 再令
+$\varepsilon\to0$，得 $\boxed A$。
+此证明完全符合原题的可导性假设。
 
 \caiOneWorked{17}
 由于 $a_n\to a>0$，自某项起 $a_n$ 均正，
