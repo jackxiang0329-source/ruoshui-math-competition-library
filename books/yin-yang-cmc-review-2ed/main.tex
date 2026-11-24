@@ -844,4 +844,44 @@ $V=\pi(8-y)(8-2x+y)(2x+y)/12$。
 \]
 两个一维积分均有限，故原广义积分收敛。印刷解答跨下一页，尚待继续对读。
 \par\noindent\textbf{校勘记录：} PDF158确认专题五例6续解。专题五例7--14及专题六例1均有独立证明；例8区分题面参数与印刷笔误，例9和例10给出全局最优而非仅驻点检验。
+
+\src{164（印刷第151页）}
+\prob{例2} $f$ 连续可导，$a>0$，计算 $\int_0^a dx\int_0^x f'(y)/\sqrt{(a-x)(x-y)}\,dy$。
+\sol 交换积分次序的依据是绝对可积：对 $0\le y<a$，令 $x=y+(a-y)t$，则 $\int_y^a dx/\sqrt{(a-x)(x-y)}=\int_0^1dt/\sqrt{t(1-t)}=\pi$。因此绝对值积分不超过 $\pi a\max|f'|$。由 Fubini 定理，原积分为 $\pi\int_0^a f'(y)dy=\pi[f(a)-f(0)]$。
+\prob{例3} $x\ge0$，$f_0(x)>0$，$f_n(x)=\int_0^x f_{n-1}(t)dt$，证明 $f_n(x)=\frac1{(n-1)!}\int_0^x(x-t)^{n-1}f_0(t)dt$。
+\sol 按题设积分存在，且 $f_0$ 非负。$n=1$ 直接成立。若 $n=k$ 成立，则代入递推，由 Tonelli 定理交换三角域上的积分次序，
+\[
+f_{k+1}(x)=\frac1{(k-1)!}\int_0^xf_0(u)\int_u^x(t-u)^{k-1}dt\,du
+=\frac1{k!}\int_0^x(x-u)^kf_0(u)du.
+\]
+若按 Riemann 积分理解，假设 $f_0$ 局部可积即可使用同一公式。正性并非在绝对可积情形下的必要条件。
+\src{165（印刷第152页）}
+\prob{例4} $a>0$，$D=[-a/2,a/2]^2$，$f$ 连续，证明 $\iint_D f(x-y)dxdy=\int_{-a}^a(a-|t|)f(t)dt$。
+\sol 取 $t=x-y,s=y$，Jacobian 的绝对值为1。固定 $t$，$s$ 的范围为 $[-a/2,a/2]\cap[-a/2-t,a/2-t]$，长度在 $|t|\le a$ 时为 $a-|t|$，其余为空。按切片积分即得。
+\prob{例5} 连续函数 $f,g$ 在 $[0,1]$ 同向单调，证明 $\int_0^1fg\ge(\int_0^1f)(\int_0^1g)$。
+\sol 对所有 $x,y$ 有 $(f(x)-f(y))(g(x)-g(y))\ge0$。对单位正方形积分并展开，结果等于 $2[\int_0^1fg-(\int_0^1f)(\int_0^1g)]$，故成立。若二者均非恒定，由同向单调性在两端的差均严格非零，再由连续性得双积分严格正；等号恰在至少一个函数恒定时成立。
+\src{166（印刷第153页）}
+\prob{例6} $f$ 在闭单位圆盘上有连续偏导，边界值为零，求 $\lim_{\varepsilon\downarrow0}\frac1{2\pi}\iint_{\varepsilon^2\le x^2+y^2\le1}(xf_x+yf_y)/(x^2+y^2)\,dxdy$。
+\sol 令 $F(r,\theta)=f(r\cos\theta,r\sin\theta)$。极坐标换元后积分等于 $(2\pi)^{-1}\int_0^{2\pi}\int_\varepsilon^1F_r(r,\theta)drd\theta=-(2\pi)^{-1}\int_0^{2\pi}F(\varepsilon,\theta)d\theta$。由 $f$ 在原点连续，$F(\varepsilon,\theta)\to f(0,0)$ 关于角度一致，故极限为 $-f(0,0)$。
+\src{166--167（印刷第153--154页）}
+\prob{例7} $D$ 是顶点 $(-1,-1),(1,-1),(1,1)$ 的三角形，函数满足 $f(x)=x^2+x\int_0^{x^2}f(x^2-t)dt+\iint_D f(uv)dudv$，且 $f(1)=0$，求 $\int_0^1 f$。
+\sol 记 $A=\iint_D f(uv)dudv$，$H(s)=\int_0^s f(t)dt$。代入 $x=uv$ 并积分，得 $A=\iint_D u^2v^2+\iint_D uvH(u^2v^2)+2A$。两个被积函数均关于交换 $u,v$ 对称，故其在 $D$ 的积分均为正方形 $[-1,1]^2$ 上积分的一半。第二个被积函数关于 $u$ 为奇函数，积分为零；第一个积分为 $(2/3)^2/2=2/9$。于是 $A=-2/9$。在原式取 $x=1$ 得 $0=1+\int_0^1f-2/9$，故积分为 $-7/9$。使用换元及积分交换时按题设相应积分存在理解。
+\prob{例8} $f\in C[0,1]$ 满足 $f(x)=x+\int_x^1 f(y)f(y-x)dy$，求 $\int_0^1 f$。
+\sol 令 $A=\int_0^1 f$。在三角域 $0\le x\le y\le1$ 上交换积分，得 $A=1/2+\int_0^1 f(y)\int_0^yf(y-x)dxdy=1/2+A^2/2$，最后一步利用 $\big(\int_0^yf(t)dt\big)^2$ 的导数。故 $(A-1)^2=0$，所求为1。
+\prob{例9} 证明单位球 $B$ 上 $3\pi/2<\iiint_B\sqrt[3]{x+2y-2z+5}\,dV<3\pi$。
+\sol 由 Cauchy--Schwarz，$|x+2y-2z|\le3$，故被积函数介于 $\sqrt[3]2$ 与2之间。乘以球体积 $4\pi/3$ 后，由 $(9/8)^3<2$ 及 $8/3<3$，得到两个严格界。
+\src{168--169（印刷第155--156页）}
+\prob{例10} $\Omega=\{0\le x,y\le1,\ 0\le z\le x^2+y^2\}$，$D$ 为其在 $xz$ 平面投影。求 $\iint_D\sqrt{|z-x^2|}\,dxdz$，并将 $\iiint_\Omega f\,dV$ 按从内到外 $y,z,x$ 的次序写出。
+\sol $D=\{0\le x\le1,\ 0\le z\le x^2+1\}$。以 $z=x^2$ 分割，所求二重积分为 $\int_0^1(2x^3/3+2/3)dx=5/6$。当 $z\le x^2$ 时 $y$ 可遍历 $[0,1]$；否则须 $\sqrt{z-x^2}\le y\le1$。因此三重积分为
+\[
+\int_0^1 dx\int_0^{x^2}dz\int_0^1 f\,dy+
+\int_0^1 dx\int_{x^2}^{x^2+1}dz\int_{\sqrt{z-x^2}}^1 f\,dy.
+\]
+\src{169--170（印刷第156--157页）}
+\prob{例11} 讨论原书在单位球 $B$ 上的积分 $\iiint_B[e^{(x^2+y^2+z^2)^{3/2}}+\tan(x+y+z)]\,dV$。
+\sol 【勘误】正切项在球内两平面 $x+y+z=\pm\pi/2$ 上有极点，因 $\pi/2<\sqrt3$。令 $s=(x+y+z)/\sqrt3$，正交坐标切片给权重 $\pi(1-s^2)$，正切积分归结为 $\pi\int_{-1}^1(1-s^2)\tan(\sqrt3s)ds$。在 $s_0=\pi/(2\sqrt3)$ 附近，权重严格正且 $\tan(\sqrt3s)\sim-1/[\sqrt3(s-s_0)]$，两侧分别对数发散。故普通广义积分及 Lebesgue 积分均不存在，不能直接用奇偶性判为零。若另行规定对称截去两个奇异平面的主值，则正切项积分为零；指数项由球坐标得 $4\pi\int_0^1 e^{r^3}r^2dr=4\pi(e-1)/3$，此为该特定主值的结果，而非原题通常积分值。
+\src{170（印刷第157页）}
+\prob{例12} $S$ 为上半椭球 $x^2/2+y^2/2+z^2=1$，$d$ 为原点至点 $P$ 处切平面的距离。求 $\iint_S z/d\,dS$ 与上侧定向的 $\iint_S d^{-2}(dydz+dzdx+dxdy)$。
+\sol 切平面为 $xX+yY+2zZ=2$，故 $d=2/\sqrt{x^2+y^2+4z^2}$。令 $D:x^2+y^2\le2$，在 $z>0$ 的图形区域有 $dS=\sqrt{x^2+y^2+4z^2}\,dxdy/(2z)$。第一积分化为 $\frac14\iint_D(4-x^2-y^2)dxdy=3\pi/2$。第二积分的 $dydz,dzdx$ 两项分别在反射 $x\mapsto-x,y\mapsto-y$ 下抵消（$d^{-2}$ 不变，法向相应分量变号），剩余项为 $\iint_D d^{-2}dxdy=3\pi/2$。赤道边界面积为零，不影响图形换元。
+\par\noindent\textbf{对读记录：} PDF164--170例2--12已核读题面；例1印刷续解已核。例11的普通积分不存在，原书奇函数抵消仅可解释为指定对称主值。例12印刷后续解析仍待对照。
 \end{document}
