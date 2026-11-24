@@ -1,0 +1,46 @@
+% 蔡燧林第2版原扫描物理页302--310（印刷293--301页）。
+\subsection{7.4 曲面积分与空间第二型曲线积分（原例11--16）}
+\origexample{11}{302--303}
+计算向量场 $\boldsymbol F=(x,y,z)/(x^2+y^2+z^2)^{3/2}$ 在外向椭球面 $S$ 上的通量：(1) 椭球中心为原点、半轴 $a,b,c>0$；(2) 中心为 $p_0=(x_0,y_0,z_0)$，且 $\max(a,b,c)<|p_0|$。
+\origsolution
+场在原点外光滑且 $\operatorname{div}\boldsymbol F=0$。(1) 在椭球内部挖去以原点为心、半径 $\varepsilon<\min(a,b,c)$ 的球。对挖孔区域用高斯公式，外椭球的通量等于小球面按其自身外法向的通量。球面密度为 $\varepsilon^{-2}$，面积为 $4\pi\varepsilon^2$，故为 $\boxed{4\pi}$。(2) 椭球实体中任一点到中心距离不超过最大半轴，因此不含原点。直接使用高斯公式，得 $\boxed0$。注意第一问不可在含奇点的整椭球内直接使用散度为零的公式。
+\origexample{12}{303--304}
+$f\in C^1(\mathbb R)$。若任意定向逐片光滑曲面 $S$ 上向量场
+$\boldsymbol F=(xf(x)-xy+z^2,\ 3f(x)y+y^2z,\ yz-yz^2-2x^4z+y)$
+的通量仅与定向边界有关，求 $f$。
+\origsolution
+必要性：任取小球，将其边界分成两片，并以同一边界方向取两片的定向，则通量相等，故全外向球面通量为零。由高斯公式，任意小球内 $\operatorname{div}\boldsymbol F$ 积分均为零；连续性及小球平均极限给
+$\operatorname{div}\boldsymbol F=xf'(x)+4f(x)-2x^4=0$。
+乘以 $x^3$ 得 $(x^4 f(x)-x^8/4)'=0$。在正负半轴分别积分，连续性在零点迫使两积分常数均为0，且方程在零点给 $f(0)=0$。故唯一候选 $\boxed{f(x)=x^4/4}$。
+充分性：代回散度确为零，且此时场为全空间多项式。可构造全局向量势
+$\boldsymbol A(r)=-\int_0^1 t\,r\times\boldsymbol F(tr)dt$。
+利用 $\operatorname{div}\boldsymbol F=0$ 及旋度的乘积公式，有
+$\nabla\times[-t\,r\times\boldsymbol F(tr)]=\partial_t[t^2\boldsymbol F(tr)]$，
+故 $\nabla\times\boldsymbol A=\boldsymbol F$。斯托克斯公式给通量等于 $\oint_{\partial S}\boldsymbol A\cdot d\boldsymbol r$，仅依赖定向边界，不必假定任意两张曲面拼成简单实体。
+\origexample{13}{304--306}
+$f\in C^2(\Omega)$，$\Omega=\{x^2+y^2+z^2\le R^2\}$（$R>0$），且 $\Delta f=\sqrt{x^2+y^2+z^2}$。求 $I=\iiint_\Omega(xf_x+yf_y+zf_z)dV$。
+\origsolution
+写 $r^2=x^2+y^2+z^2$，场 $(R^2-r^2)\nabla f$ 在球面上为零，且散度为 $(R^2-r^2)\Delta f-2(xf_x+yf_y+zf_z)$。高斯公式给
+\[
+I=\frac12\iiint_\Omega(R^2-r^2)r\,dV
+=2\pi\int_0^R(R^2-r^2)r^3dr
+=\boxed{\pi R^6/6}.
+\]
+所用场在原点仍为 $C^1$，不需对 $r$ 求导。
+\origexample{14}{306--307}
+$S$ 是光滑外向闭曲面，围成有界实体 $\Omega$，体积为 $V$。原点不在 $S$ 上。令 $r=|(x,y,z)|$，$\theta$ 为位置向量与外法向夹角，证明 $\frac13\iint_Sr\cos\theta\,dS=V$。
+\origsolution
+设 $n$ 为外单位法向，则 $r\cos\theta=(x,y,z)\cdot n$。场 $(x,y,z)$ 散度恒为3，高斯公式即给 $\frac13\iint_S(x,y,z)\cdot n\,dS=\iiint_\Omega1\,dV=V$。若改用点积定义被积函数，则可去掉原点不在曲面上的条件；夹角本身在原点未定义。
+\origexample{15}{307--308}
+半径为 $R$ 的球完全浸没在水中，求水对球面的合压力。
+\origsolution
+取球心为原点、$z$ 轴竖直向上，水面高度 $h\ge R$。设水密度 $\rho_w$，重力加速度 $g_0$，单位体积重量 $\gamma=\rho_wg_0$。静水压强 $p(z)=p_0+\gamma(h-z)$，对球的微元力为 $-p n\,dS$。对每个分量用散度公式，
+$\boldsymbol F=-\iiint_{B_R}\nabla p\,dV=\gamma\,\frac{4\pi R^3}{3}(0,0,1)$。
+所以合力方向竖直向上，大小 $\boxed{4\pi R^3\rho_w g_0/3}$ 牛顿，与浸没深度无关。原书以 $g$ 表示单位体积水的重量；若理解为重力加速度则还须乘密度。原书印刷的末页中间体积系数 $3/4$ 与最终 $4/3$ 矛盾，应为 $4/3$。
+\origexample{16}{308--310}
+$L$ 是平面 $x+y+z=2$ 与柱面 $|x|+|y|=1$ 的交线，从 $z$ 轴正向看为逆时针。计算
+$\oint_L(y^2-z^2)dx+(2z^2-x^2)dy+(3x^2-y^2)dz$。
+\origsolution
+取平面内由 $L$ 围成的片，按上向定向，其投影为 $D:|x|+|y|\le1$。旋度为 $(-2y-4z,-2z-6x,-2x-2y)$。因 $z=2-x-y$，上向面积向量为 $(1,1,1)dxdy$。斯托克斯公式给
+$I=\iint_D[-8x-4y-6z]dxdy=-2\iint_D(x-y+6)dxdy$。
+菱形关于两坐标轴对称，面积2，故 $\boxed{-24}$。边界逐段光滑，四个顶点不影响斯托克斯公式。
