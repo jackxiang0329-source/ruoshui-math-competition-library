@@ -348,4 +348,64 @@ I=\frac{4\pi abc}{3}(a^{-2}+b^{-2}+c^{-2}).
 \prob{8} 求 $\sum_{n\ge1}x^n/[n(3^n+(-2)^n)]$ 的收敛域。
 \sol 根值判别得半径3。$x=3$ 时通项与 $1/n$ 等价，发散；$x=-3$ 时通项为 $(-1)^n/n$ 加绝对可和的误差 $O((2/3)^n/n)$，故条件收敛。收敛域 $[-3,3)$。
 \par\noindent\textbf{本批待核原题：} 多元积分学11、17、20、30、32及无穷级数5、6暂不计入本批题数；需重核扫描中的边界、分母、指数或方向条件。
+
+\src{82（印刷第69页）}
+\prob{9} 将 $f(x)=\arctan[(1-2x)/(1+2x)]$ 在零点展开为幂级数，并求 $\sum_{n=0}^\infty(-1)^n/(2n+1)$。
+\sol 在零点邻域，反正切差角公式给 $f(x)=\pi/4-\arctan(2x)$。由几何级数逐项积分得
+\[
+f(x)=\frac\pi4-\sum_{n=0}^\infty\frac{(-1)^n(2x)^{2n+1}}{2n+1},\quad |x|<1/2.
+\]
+在 $x=1/2$ 处，交错级数收敛，由 Abel 极限定理（或对有限几何和积分并估计余项）得其和为 $\arctan1=\pi/4$。注意在 $x=-1/2$ 原分式没有定义，只能讨论级数的端点和及单侧延拓。
+\prob{10} 求 $\sum_{n=0}^\infty(-1)^n(2n^2+1)x^{2n}/(2n)!$ 的和函数。
+\sol 该级数对所有实数绝对收敛，由比值判别且在紧区间上一致收敛，可逐项求导。记 $D=x\,d/dx$，则 $D^2 x^{2n}=4n^2 x^{2n}$，原和为
+\[
+(1+\tfrac12 D^2)\cos x=(1-x^2/2)\cos x-(x/2)\sin x.
+\]
+\prob{12} $f$ 为 $2\pi$ 周期函数，在 $0<x<2\pi$ 上 $f(x)=e^{ax}$，其中实数 $a\ne0$。展开 Fourier 级数并求 $\sum_{n=1}^\infty(1+n^2)^{-1}$。
+\sol 按 $a_0/2+\sum_{n\ge1}(a_n\cos nx+b_n\sin nx)$ 的约定积分得
+\[
+a_0=\frac{e^{2\pi a}-1}{\pi a},\quad
+a_n=\frac{a(e^{2\pi a}-1)}{\pi(a^2+n^2)},\quad
+b_n=-\frac{n(e^{2\pi a}-1)}{\pi(a^2+n^2)}.
+\]
+周期延拓分段光滑，Fourier 级数在内点收敛到函数值，在端点收敛到左右极限均值。令 $x=0$，取 $a=1$，得
+\[
+\sum_{n=1}^\infty\frac1{1+n^2}=\frac{\pi(e^{2\pi}+1)}{2(e^{2\pi}-1)}-\frac12.
+\]
+\section{线性代数}
+\prob{1} 设 $A$ 是 $n$ 阶三对角矩阵，主对角元为 $2a$，上副对角元为1，下副对角元为 $a^2$。证明 $\det A=(n+1)a^n$。
+\sol 记 $D_n=\det A$，约定 $D_0=1,D_1=2a$。按首行展开再按相应列展开得 $D_n=2aD_{n-1}-a^2D_{n-2}$。归纳代入 $(n+1)a^n$ 验证递推及初值；$a=0$ 的退化情形也包含在内。
+\prob{3} 三阶矩阵 $A,B$ 满足 $|A|=3,|B|=2,|A^{-1}+B|=2$，求 $|A+B^{-1}|$。
+\sol 利用 $A(A^{-1}+B)B^{-1}=A+B^{-1}$，行列式乘法给 $3\cdot2/2=3$。
+\prob{4} 四维列向量 $\alpha_1,\alpha_2,\alpha_3,\beta_1,\beta_2$ 满足 $|\alpha_1,\alpha_2,\alpha_3,\beta_1|=m$、$|\alpha_1,\alpha_2,\beta_2,\alpha_3|=n$。求 $|\alpha_1,\alpha_2,\alpha_3,\beta_1+\beta_2|$。
+\sol 对最后一列使用线性性，第二项与题设 $n$ 相差一次列交换，故为 $m-n$。
+\src{83（印刷第70页）}
+\prob{6} $A=\begin{pmatrix}1&0&1\\0&2&0\\1&0&1\end{pmatrix}$，正整数 $n\ge2$，求 $A^n-2A^{n-1}$。
+\sol 直接计算 $A^2=2A$，左乘 $A^{n-2}$，得零矩阵。
+\prob{7} 行向量 $\alpha=(1/2,0,\ldots,0,1/2)$，$A=I-\alpha^{\mathsf T}\alpha,\ B=I+2\alpha^{\mathsf T}\alpha$，求 $AB$。
+\sol 设 $P=\alpha^{\mathsf T}\alpha$，因 $\alpha\alpha^{\mathsf T}=1/2$，有 $P^2=P/2$。故 $(I-P)(I+2P)=I+P-2P^2=I$。
+\prob{8} 三阶实矩阵 $A$ 满足 $A^*=A^{\mathsf T}$（$A^*$ 表示伴随矩阵），且第一行三个元素是相等的正数，求 $a_{11}$。
+\sol 有 $AA^{\mathsf T}=(\det A)I$。若 $\det A=0$，则各行平方范数为零，违背第一行正值条件。因此 $d=\det A\ne0$，取行列式得 $d^2=d^3$，故 $d=1$。第一行范数为1，三个元素相等且正，所以 $a_{11}=1/\sqrt3$。
+\prob{9} $A,B$ 为同阶方阵，求块对角矩阵 $C=\operatorname{diag}(A,B)$ 的伴随矩阵。
+\sol 若 $A,B$ 可逆，由 $C^*=(\det C)C^{-1}$ 得
+\[
+C^*=\operatorname{diag}((\det B)A^*,(\det A)B^*).
+\]
+两边每个元素均为矩阵元素的多项式，故由可逆矩阵在全部实（或复）矩阵中稠密，等式推广到奇异情形。
+\prob{10} 列向量 $\alpha=(a,0,\ldots,0,a)^{\mathsf T}$，$a<0$，若 $A=I-\alpha\alpha^{\mathsf T}$ 与 $B=I+a^{-1}\alpha\alpha^{\mathsf T}$ 互逆，求 $a$。
+\sol 记 $P=\alpha\alpha^{\mathsf T}$，则 $P^2=2a^2P$（两端分量为不同位置，维数至少2）。$AB=I+(a^{-1}-1-2a)P$。由于 $a\ne0$，$P\ne0$，所以 $2a^2+a-1=0$，根为 $-1,1/2$，取负值得 $a=-1$，代回验证。
+\prob{11} $A^2+A-4I=0$，求 $(A-I)^{-1}$。
+\sol $(A-I)(A+2I)=A^2+A-2I=2I$，两个因子可交换，故逆矩阵为 $(A+2I)/2$。
+\prob{12} $P=(\alpha_1,\alpha_2,\alpha_3)$ 满足 $P^{\mathsf T}AP=\operatorname{diag}(1,1,2)$，$Q=(\alpha_1+\alpha_2,\alpha_2,\alpha_3)$，求 $Q^{\mathsf T}AQ$。
+\sol $Q=PT$，其中 $T=\begin{pmatrix}1&0&0\\1&1&0\\0&0&1\end{pmatrix}$。因此
+$Q^{\mathsf T}AQ=T^{\mathsf T}\operatorname{diag}(1,1,2)T
+=\begin{pmatrix}2&1&0\\1&1&0\\0&0&2\end{pmatrix}$。
+\src{84（印刷第71页）}
+\prob{13} 方阵满足 $B=I+AB,C=A+CA$，求 $B-C$。
+\sol $(I-A)B=I$，故方阵 $I-A$ 可逆且 $B=(I-A)^{-1}$。$C(I-A)=A$ 得 $C=AB=B-I$，所以 $B-C=I$。
+\prob{14} 四阶矩阵 $A$ 的主对角元全为 $k$，其余元素全为1，且 $\operatorname{rank}A=3$，求 $k$。
+\sol 写 $A=(k-1)I+J$，$J$ 为全1矩阵，特征值为4（重数1）及0（重数3）。故 $A$ 的特征值为 $k+3,k-1,k-1,k-1$。恰一零特征值时 $k=-3$；$k=1$ 时秩仅1。
+\prob{17} $A=\begin{pmatrix}1&2&-2\\2&1&2\\3&0&4\end{pmatrix}$，$\alpha=(a,1,1)^{\mathsf T}$，若 $A\alpha$ 与 $\alpha$ 线性相关，求 $a$。
+\sol $\alpha\ne0$，故存在 $\lambda$ 使 $A\alpha=\lambda\alpha$。后两分量给 $\lambda=2a+3=3a+4$，得 $a=-1,\lambda=1$。第一分量等式 $a=\lambda a$ 也成立，故唯一答案 $-1$。
+\par\noindent\textbf{待核：} 级数第11题及线性代数第2、5、15、16题的原扫描下标、条件尚未完全确认，不纳入本批新增数；此前待核项仍保留。
 \end{document}
