@@ -1,6 +1,6 @@
 % 原扫描物理页262，印刷253页。
 \subsection{7.2 三重积分}
-\origexample{1}{262}
+\origexample{1}{262--263}
 $f(x,y,z)$ 连续，将 $\int_0^1dx\int_0^{1-x}dy\int_0^{x+y}f(x,y,z)dz$ 改为先 $x$、次 $z$、后 $y$ 的积分次序。
 \origsolution
 原积分域由 $x,y,z\ge0,\ x+y\le1,\ z\le x+y$ 给出。固定 $0\le y\le1$，$z$ 的范围为 $[0,1]$，而 $x$ 的范围为 $[\max(0,z-y),1-y]$，故按 $z=y$ 分段得到
@@ -11,3 +11,26 @@ $f(x,y,z)$ 连续，将 $\int_0^1dx\int_0^{1-x}dy\int_0^{x+y}f(x,y,z)dz$ 改为�
 \end{aligned}}
 \]
 连续函数在紧域上绝对可积，分界面零体积，换序合法。
+
+\begin{center}
+\begin{tikzpicture}[scale=2.15]
+\begin{scope}
+\fill[blue!10] (0,0)--(1,0)--(0,1)--cycle;
+\draw[->] (-0.1,0)--(1.22,0) node[right] {$x$};
+\draw[->] (0,-0.1)--(0,1.22) node[above] {$y$};
+\draw[thick] (0,1)--(1,0) node[midway,above right] {$y=1-x$};
+\node[left] at (0,1) {$1$};\node[below] at (1,0) {$1$};
+\end{scope}
+\begin{scope}[xshift=1.8cm]
+% 以固定 y=0.3 为比例示意，标记采用一般变量
+\fill[blue!10] (0,0)--(.7,0)--(.7,1)--(0,.3)--cycle;
+\draw[->] (-.1,0)--(1.05,0) node[right] {$x$};
+\draw[->] (0,-.1)--(0,1.22) node[above] {$z$};
+\draw[thick] (0,.3)--(.7,1) node[midway,above left] {$z=x+y$}--(.7,0);
+\draw[dashed] (0,.3)--(.7,.3);
+\node[left] at (0,.3) {$y$};\node[below] at (.7,0) {$1-y$};
+\node[above right] at (.7,1) {$(1-y,1)$};
+\end{scope}
+\end{tikzpicture}
+\par\small 图7-3、7-4：投影与固定 $y$ 后的截面（据原书重绘）。
+\end{center}
