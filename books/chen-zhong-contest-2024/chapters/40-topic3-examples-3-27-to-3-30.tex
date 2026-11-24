@@ -21,9 +21,12 @@
  3\int_0^1x(1-2x)\,\mathrm dx=0.
  \end{aligned}
 \]
-由于 $H$ 连续，积分中值定理得
-某 $\xi\in(0,1)$ 使 $H(\xi)=0$。
-而 $\xi(1-\xi)>0$，故 $f'(\xi)=3$。
+若 $f'(x)-3$ 在 $(0,1)$ 内无零点，
+由连续性必恒正或恒负；由于 $x(1-x)>0$，
+$H$ 在开区间内同样具有严格固定符号，
+其积分不可能为零。故确有
+$\xi\in(0,1)$ 使 $f'(\xi)=3$。
+这样避免仅凭端点 $H(0)=H(1)=0$ 误判内点存在。
 
 \origexample{3.28}{115--116}
 （同济大学2013年竞赛题）设 $f\in C[a,b]$，
@@ -35,9 +38,11 @@
 证明 $f$ 在 $(a,b)$ 至少有 $n+1$ 个
 互不相同的零点。
 \origsolution
-若 $f$ 恒为零，结论显然。否则反设
-$f$ 只有不超过 $n$ 次变号，其变号零点
-为 $c_1<\cdots<c_r$（$r\le n$）。
+设 $a<b$，若 $f$ 有无穷多个内点零点，
+结论直接成立。反设内点零点至多 $n$ 个。
+这些有限零点将开区间划分为若干无零点的区间，
+$f$ 在各区间恒正或恒负。把相邻区间符号相反的
+零点记为 $c_1<\cdots<c_r$（$r\le n$）。
 令 $P(x)=\prod_{j=1}^r(x-c_j)$
 （若 $r=0$ 则取 $P\equiv1$），
 并选择其整体符号，使 $P(x)f(x)\ge0$。
@@ -99,11 +104,21 @@ $\displaystyle\lim_{n\to\infty}\int_0^\pi
 其周期平均值为
 $\mu=\pi^{-1}\int_0^\pi\sin t\,\mathrm dt=2/\pi$。
 对任意连续 $h$，将 $[0,\pi]$ 等分成 $n$ 个
-长为 $\pi/n$ 的小区间，并在各段换元，可由
-一致连续性验证
+长为 $\pi/n$ 的小区间，记左端点 $x_k=k\pi/n$（$0\le k<n$），
+连续模 $\omega_h(\delta)=
+\sup_{|s-t|\le\delta}|h(s)-h(t)|$。
+各段上 $|\sin(nx)|$ 的积分均为 $2/n$，所以
 \[
- \lim_{n\to\infty}\int_0^\pi h(x)|\sin(nx)|\,\mathrm dx
- =\frac2\pi\int_0^\pi h(x)\,\mathrm dx.
+ \left|\int_0^\pi h(x)|\sin(nx)|\,\mathrm dx
+ -\frac2n\sum_{k=0}^{n-1}h(x_k)\right|
+ \le2\omega_h(\pi/n).
+\]
+而左端点黎曼和的误差亦不超过
+$\pi\omega_h(\pi/n)$，故
+\[
+ \left|\int_0^\pi h(x)|\sin(nx)|\,\mathrm dx
+ -\frac2\pi\int_0^\pi h(x)\,\mathrm dx\right|
+ \le4\omega_h(\pi/n)\longrightarrow0.
 \]
 令 $h(x)=x^{2022}$，得到
 \[
