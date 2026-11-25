@@ -1,0 +1,71 @@
+% 原书印刷457--468页（PDF464--475），按原编号重述题面及独立解析。
+\chapter{线性代数}
+\section{行列式与矩阵}
+\paragraph{编校说明} 本节采用实矩阵（单位根题在复数域）。记 $A^*=\operatorname{adj}A$ 为伴随矩阵，并非共轭转置；复矩阵的共轭转置另记 $A^{\mathrm H}$。
+\ex{1}{457}
+$D=\begin{vmatrix}a_1&a_2&a_3&a_4\\2&2&1&1\\2&3&4&5\\1&1&2&2\end{vmatrix}=9$，$A_{ij}$ 为代数余子式，求 $A_{21}+A_{22}$。
+\sol 记 $s=A_{21}+A_{22},t=A_{23}+A_{24}$。第二行展开给 $2s+t=9$；将第二行换为第四行（余子式不变），所得行列式为0，故 $s+2t=0$。解得 $s=6,t=-3$。原书方法1任意选取首行参数，必须先证明所求量在约束下唯一，单独使用该方法不充分。
+\ex{2}{457--458}
+求 $n$ 阶矩阵 $M$ 的行列式，其中 $M_{ij}=j-i+1$（$i\le j$），$M_{ij}=x$（$i>j$）。
+\sol 依次对 $i=1,\ldots,n-1$ 作 $R_i\leftarrow R_i-R_{i+1}$，前 $n-1$ 行变为对角元 $1-x$、其右全1、左全0，末行 $(x,\ldots,x,1)$。将末行拆成 $(0,\ldots,0,1-x)$ 与 $(x,\ldots,x)$。第一部分为 $(1-x)^n$；第二部分作 $C_j\leftarrow C_j-C_n$（$j<n$），沿末行展开得 $x(-x)^{n-1}$。故 $D=(1-x)^n+(-1)^{n-1}x^n$，任意 $x$ 均成立，包括 $x=1$。
+\ex{3}{458--459}
+求 $D_n=\det\begin{pmatrix}\lambda&a\mathbf1^T\\b\mathbf1&(c-\beta)I_{n-1}+\beta\mathbf1\mathbf1^T\end{pmatrix}$（$c\ne\beta$），$\mathbf1$ 为 $n-1$ 维全1向量。
+\sol $n=1$ 时 $D_1=\lambda$。$n\ge2$ 时，子空间 $\{(0,v):\mathbf1^Tv=0\}$ 上矩阵作用为标量 $c-\beta$，维数 $n-2$；在 $(1,0),(0,\mathbf1)$ 张成的补空间上，表示矩阵为 $\begin{pmatrix}\lambda&(n-1)a\\b&c+(n-2)\beta\end{pmatrix}$。故 $D_n=(c-\beta)^{n-2}[\lambda(c+(n-2)\beta)-(n-1)ab]$。两空间直和且均不变，因而可以直接取行列式；实数域或复数域均可。
+\ex{4}{459--460}
+求主对角为 $a$、上邻对角为 $b$、下邻对角为 $c$ 的三对角行列式 $D_n$。
+\sol 沿首行展开给 $D_n=aD_{n-1}-bcD_{n-2}$，$D_0=1,D_1=a$。令 $\alpha,\beta$ 为 $t^2-at+bc=0$ 的根（允许复根）。$\sum_{j=0}^n\alpha^{n-j}\beta^j$ 满足递推及初值，故它即 $D_n$。异根时为 $(\alpha^{n+1}-\beta^{n+1})/(\alpha-\beta)$，重根时为 $(n+1)(a/2)^n$。有限和形式还避免了零根除法问题。
+\ex{5}{460}
+$1-a_ib_j\ne0$，求 $D=\det[(1-a_i^nb_j^n)/(1-a_ib_j)]_{i,j=1}^n$。
+\sol 有限几何和为 $\sum_{k=0}^{n-1}a_i^kb_j^k$（原书分析中的上限 $n$ 应为 $n-1$）。设 $V(a)_{i,k+1}=a_i^k$，同样定义 $V(b)$，则矩阵为 $V(a)V(b)^T$。由 Vandermonde 行列式公式，$D=\prod_{1\le i<j\le n}(a_j-a_i)(b_j-b_i)$。不需各组参数互异；重复参数时结果自然为0。若某 $a_ib_j=1$，原分式无定义，但以有限和延拓后公式仍成立。
+\ex{6}{460--461}
+$\omega\ne1,\omega^5=1$，$M=(\omega^{ij})_{i=1,\ldots,4;\,j=0,\ldots,3}$，求 $|\det M|$。
+\sol 因5为素数，$\omega$ 的阶为5，且 $|\omega|=1$。矩阵 $MM^{\mathrm H}$ 的对角元为4，非对角元为 $-\omega^{4(i-k)}$。令 $v_i=\omega^{4i}$，则 $MM^{\mathrm H}=5I-vv^{\mathrm H}$，其中 $v^{\mathrm H}v=4$。特征值为1与三个5，故 $|\det M|^2=\det(MM^{\mathrm H})=125$，答案 $5\sqrt5$。复数行列式不能一般用 $\sqrt{D^2}$ 代表模，本证采用共轭转置。
+\ex{7}{461}
+$A,B,C,D$ 均为 $n$ 阶方阵，$AC=CA$，证 $\det\begin{pmatrix}A&B\\C&D\end{pmatrix}=\det(AD-CB)$。
+\sol 若 $A$ 可逆，左乘行列式为1的块下三角矩阵 $\begin{pmatrix}I&0\\-CA^{-1}&I\end{pmatrix}$，得 $\det A\det(D-CA^{-1}B)=\det(AD-CB)$，其中用 $ACA^{-1}=C$。一般令 $A_\lambda=A+\lambda I$，它仍与 $C$ 交换；除有限个 $\lambda$ 外可逆（其行列式是首一 $n$ 次多项式）。两侧为关于 $\lambda$ 的多项式，在无穷多个点相等，故恒等，令 $\lambda=0$ 即证。
+\ex{8}{461--462}
+$A^*=\begin{pmatrix}1&0&3\\0&16&0\\0&0&1\end{pmatrix}$，$\det A>0$，$ABA^{-1}=BA^{-1}+3I$，求 $B$。
+\sol $\det A^*=(\det A)^2=16$，故 $\det A=4,A^{-1}=A^*/4$。等式右乘 $A$ 后左乘 $A^{-1}$，得 $(I-A^{-1})B=3I$。该系数矩阵的对角元 $3/4,-3,3/4$ 均非零，所以唯一解
+$B=12(4I-A^*)^{-1}=\begin{pmatrix}4&0&4\\0&-1&0\\0&0&4\end{pmatrix}$。
+反代 $(I-A^{-1})B=3I$ 即验证原式。
+\ex{9}{462}
+$A$ 可逆且 $ABA^*=2BA^{-1}+I$，判断：(1) $AB=BA$；(2) $B$ 与 $A^*$ 等价；(3) $B$ 与 $A$ 相似。
+\sol 设 $d=\det A\ne0$，右乘 $A$ 得 $(dA-2I)B=A$。因右侧可逆，两个因子皆可逆。于是 $B=(dA-2I)^{-1}A$，其与 $A$ 交换；且 $B,A^*$ 都满秩，故等价。(3) 不一定，任取 $A=I_n,B=-I_n$，原式两侧皆为 $-I_n$，但特征值不同，不相似（实数域）。
+\paragraph{评注} 若 $AB=\alpha B+\beta A,\alpha\beta\ne0$，则 $(A-\alpha I)(B-\beta I)=\alpha\beta I$，故两因子可逆、相互交换。又 $B=\beta(A-\alpha I)^{-1}A$，$A=\alpha(B-\beta I)^{-1}B$，故每个特征向量也是另一矩阵的特征向量。原书伴随矩阵秩的第一种情形应以 $\operatorname{rank}A=n$ 为条件，而非以待求的 $\operatorname{rank}A^*=n$ 为条件。
+\ex{10}{462--463}
+$A,B$ 为实方阵，$AB=(B-A^*)A$；证 (1) $\det A=0$；(2) 若 $a_{ij}+A_{ij}=0$ 对所有 $i,j$ 成立，则 $A=0$。
+\sol 由 $A^*A=(\det A)I$ 得 $AB-BA=-(\det A)I$（原书符号误为正）。取迹，利用 $\operatorname{tr}(AB)=\operatorname{tr}(BA)$ 得 $-n\det A=0$。第二问按第 $i$ 行展开得 $0=\sum_ja_{ij}A_{ij}=-\sum_ja_{ij}^2$，实数平方非负，故全行均零，逐行即证。
+\ex{11}{463}
+证明实方阵 $A$ 对称当且仅当 $A^2=A^TA$。
+\sol 必要性直接。充分性：对等式取迹，$\operatorname{tr}A^2=\operatorname{tr}A^TA$。于是 Frobenius 范数平方
+$\|A-A^T\|_F^2=2\operatorname{tr}(A^TA)-2\operatorname{tr}(A^2)=0$，
+故 $A=A^T$。实数条件保证平方和为0推出各项为0；复数域用普通转置时不能照搬。
+\ex{12}{463--464}
+$I-BA$ 可逆，证明 $I-AB$ 可逆并求逆。
+\sol 令 $X=(I-BA)^{-1}$，直接计算 $(I-AB)(I+AXB)=I-AB+A(I-BA)XB=I$。有限阶方阵有右逆即有逆，故 $(I-AB)^{-1}=I+A(I-BA)^{-1}B$。交换 $A,B$ 即得逆向可逆性。原书分析中的形式几何级数未必实际收敛（如 $A=B=2I$），本证明不需谱半径条件；相容的矩形 $A,B$ 也适用，单位矩阵尺寸相应改变。
+\ex{13}{464}
+原题给出 $A$ 为 $4\times2$，$B$ 为 $2\times4$，且 $AB=\begin{pmatrix}I_2&I_2\\-I_2&-2I_2\end{pmatrix}$，求 $BA$。
+\sol 题设矛盾：对所给块矩阵作第二块行加第一块行，得到 $\begin{pmatrix}I_2&I_2\\0&-I_2\end{pmatrix}$，行列式为1，秩为4；但 $\operatorname{rank}(AB)\le\min(\operatorname{rank}A,\operatorname{rank}B)\le2$。故不存在这样的 $A,B$，不能给出实际的 $BA$。原书只取两块对角等式推出 $BA=-I_2$，却未检查两个非对角块是否相容；若原题右下块改为 $-I_2$，则相容且 $BA=0$，此仅为一种可能修订，并非原题答案。
+\ex{14}{464--465}
+$A$ 为 $m\times n$ 矩阵，秩 $r$，证明 (1) 存在秩均为 $r$ 的 $m\times r$ 与 $r\times n$ 矩阵 $B,C$ 使 $A=BC$；(2) $A$ 为 $r$ 个秩1矩阵之和。
+\sol 选 $A$ 的 $r$ 个线性无关列组成 $B$，每列在其列空间基下的坐标组成 $C$，故 $A=BC$ 且 $C$ 含 $I_r$ 子矩阵，秩为 $r$。写 $B=(b_1,\ldots,b_r)$、$C$ 的行为 $c_i^T$，则 $A=\sum_{i=1}^r b_ic_i^T$。满列、满行秩保证每个向量非零，每项恰秩1。$r=0$ 时采用空矩阵乘积及空和约定，结果为零矩阵。
+\ex{15}{465}
+$A=\begin{pmatrix}2&-1&3\\a&1&b\\4&c&6\end{pmatrix}$，$BA=0$ 且三阶 $B$ 的秩大于1，求 $A^n$。
+\sol $\operatorname{im}A\subseteq\ker B$ 给 $1\le\operatorname{rank}A\le1$。由行成比例得 $a=-2,b=-3,c=-2$，$A=uv^T$，$u=(1,-1,2)^T,v=(2,-1,3)^T$。$v^Tu=9$，故归纳 $A^n=9^{n-1}uv^T=9^{n-1}A$（$n\ge1$），$A^0=I_3$。秩2的 $B$ 可取任意核为 $\mathbb Ru$ 的线性映射，故条件相容。
+\ex{16}{465--466}
+$n$ 阶实矩阵主对角元为0，其余元严格为正，求秩的最小值。
+\sol $n=1$ 为0；$n=2$ 时行列式为 $-a_{12}a_{21}\ne0$，秩2；$n\ge3$ 时任何三阶主子式为两个严格正的三循环乘积之和，故秩至少3。取 $A_{ij}=(i-j)^2$，满足题设且 $A=u\mathbf1^T-2vv^T+\mathbf1u^T$，其中 $u_i=i^2,v_i=i$，秩至多3。故 $n\ge3$ 时最小值3。
+\ex{17}{466}
+相容矩阵 $A,B,C$，证明 Frobenius 秩不等式 $\operatorname{rank}(ABC)\ge\operatorname{rank}(AB)+\operatorname{rank}(BC)-\operatorname{rank}(B)$。
+\sol 令 $V=\operatorname{im}B,W=\operatorname{im}(BC)\subseteq V$，由秩零度定理，$\operatorname{rank}(ABC)=\dim W-\dim(W\cap\ker A)\ge\dim W-\dim(V\cap\ker A)=\operatorname{rank}(BC)-\operatorname{rank}(B)+\operatorname{rank}(AB)$。无需块行列的尺寸交换。取 $B=I$ 即 Sylvester 秩不等式。
+\ex{18}{466--467}
+$n$ 阶矩阵 $A,B,C$ 满足 $AC=CB$ 且 $\operatorname{rank}C=r$，证存在可逆 $P,Q$，使 $P^{-1}AP,Q^{-1}BQ$ 有相同的 $r$ 阶顺序主子式。
+\sol 取满秩标准形 $C=PJQ^{-1},J=\operatorname{diag}(I_r,0)$。则 $(P^{-1}AP)J=J(Q^{-1}BQ)$。以 $r,n-r$ 分块，记两矩阵分别为 $(U_{ij}),(V_{ij})$，比较得到 $U_{11}=V_{11},U_{21}=0,V_{12}=0$。故左上 $r$ 阶块完全相同，行列式相同。若 $r=0$，按空主子式为1理解；$r=n$ 时两相似变换矩阵本身相同。
+\ex{19}{467--468}
+实 $n$ 阶矩阵 $A_1,\ldots,A_m$ 满足 $\sum A_i=I_n$，证明等价：(1) 各 $A_i^2=A_i$；(2) $\sum\operatorname{rank}A_i=n$；(3) $A_iA_j=0$ 对 $1\le i,j\le m,i\ne j$。
+\sol (1)$\Rightarrow$(2)：幂等矩阵的像与核直和，适当基下为 $\operatorname{diag}(I_r,0)$，故迹等于秩。取迹求和即得。
+(2)$\Rightarrow$(3)：令 $V_i=\operatorname{im}A_i$，因 $v=\sum A_iv$，$\sum V_i=\mathbb R^n$，又维数和为 $n$，故是直和。任取 $v\in V_j$，其唯一分解要求 $A_jv=v,A_iv=0$（$i\ne j$），故 $A_iA_j=0$，同时各矩阵幂等。
+(3)$\Rightarrow$(1)：左乘 $A_i$ 即 $A_i=\sum_j A_iA_j=A_i^2$。原书第(3)项下标上界应为 $m$，不是 $n$；块矩阵尺寸应为 $mn$ 而非 $n^2$。此处正交指乘积为零，不要求像空间在欧氏内积下正交。
+\ex{20}{468}
+$A,B$ 为 $n$ 阶方阵且 $B$ 可逆，$\operatorname{rank}(I-AB)+\operatorname{rank}(I+BA)=n$，证 $A$ 可逆。
+\sol $I+BA=B(I+AB)B^{-1}$，故秩条件为 $\operatorname{rank}(I-AB)+\operatorname{rank}(I+AB)=n$。令 $P=(I-AB)/2,Q=(I+AB)/2$，由 $P+Q=I$ 及例19得 $PQ=0$，故 $(AB)^2=I$。于是 $AB$ 可逆，$A$ 可逆。此论证在实数域或复数域成立，且给出更强结论 $AB=(AB)^{-1}$。
