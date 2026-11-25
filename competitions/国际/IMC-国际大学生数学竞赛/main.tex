@@ -1,0 +1,176 @@
+\documentclass[lang=cn,newtx,10pt,scheme=chinese]{elegantbook}
+
+\usepackage{mathtools}
+
+\title{International Mathematics Competition for University Students\\[4pt] 国际大学生数学竞赛}
+\subtitle{（1994--2026）历年试题与参考解答（英文原题·中文翻译）}
+
+% 标题页：作者标签改为"译者"
+\renewcommand{\authorname}{\citshape 中文整理：}
+\renewcommand{\institutename}{}
+
+\author{三千弱水（AI 辅助）}
+\institute{题目来源：International Mathematics Competition for University Students 官网}
+\date{2026 年 8 月}
+\bioinfo{题目来源}{International Mathematics Competition for University Students}
+\bioinfo{资料来源}{IMC 1994--2026 官方试题与参考解答}
+\bioinfo{中文整理}{三千弱水}
+\bioinfo{AI 辅助}{翻译与排版协助}
+\bioinfo{版本}{1.0（2026 年 8 月）}
+
+\extrainfo{International Mathematics Competition for University Students \quad (1994--2026)}
+
+\setcounter{tocdepth}{2}
+
+\logo{logo-blue.png}
+\cover{cover.jpg}
+
+% 修改标题页的橙色带
+\definecolor{customcolor}{RGB}{32,178,170}
+\colorlet{coverlinecolor}{customcolor}
+
+% 常用数学宏
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\FF}{\mathbb{F}}
+
+\newcommand{\dd}{\,\mathrm{d}}
+\def\calA{\mathcal A}
+\def\calB{\mathcal B}
+\def\calS{\mathcal S}
+\def\calT{\mathcal T}
+\def\calC{\mathcal C}
+\def\calD{\mathcal D}
+\def\calG{\mathcal G}
+\def\calR{\mathcal R}
+\def\calP{\mathcal P}
+
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\Trace}{Trace}
+\DeclareMathOperator{\Odd}{Odd}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Image}{Im}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\card}{card}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\vol}{vol}
+
+\allowdisplaybreaks
+
+% ===== 排版统一规范 =====
+\definecolor{thmblue}{RGB}{32,120,200}
+\tcbset{
+  thmstyle/.style={
+    common,
+    colframe=thmblue,
+    colback=thmblue!5,
+    colbacktitle=thmblue,
+    overlay unbroken and last={}
+  }
+}
+
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{3pt plus 1pt}%
+}
+
+\linespread{1.2}
+
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=10000
+\predisplaypenalty=10000
+\interlinepenalty=100
+\hyphenpenalty=1000
+\exhyphenpenalty=1000
+
+\usepackage{titlesec}
+\titleformat{\section}[hang]{\bfseries}{
+  \large\bfseries{\color{structurecolor}\thesection}\enspace}{1pt}{%
+  \color{structurecolor}\large\bfseries\filright}
+\titlespacing*{\section}{0pt}{6pt plus 2pt minus 1pt}{6pt plus 2pt minus 1pt}
+
+\setlength{\emergencystretch}{3em}
+
+\makeatletter
+\patchcmd{\maketitle}{\Huge}{\LARGE}{}{}
+\makeatother
+
+\RequirePackage{fancyhdr}
+\fancyhf{}
+\fancyfoot[c]{\color{structurecolor}\small\thepage}
+\fancyhead[R]{\color{structurecolor}\cnormal\leftmark}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\chaptermark}[1]{\markboth{\IfAppendix{\appendixname\;\thechapter\, #1}{\xchaptertitle\, #1}}{}}
+\renewcommand{\sectionmark}[1]{\markright{}}
+\fancypagestyle{plain}{\renewcommand{\headrulewidth}{0pt}\fancyhf{}\renewcommand{\headrule}{}}
+
+\begin{document}
+
+\maketitle
+\frontmatter
+
+\chapter*{前言}
+\addcontentsline{toc}{chapter}{前言}
+
+国际大学生数学竞赛（International Mathematics Competition for University Students，简称 IMC）是面向全球在校本科生举办的一项国际性数学竞赛。正如竞赛名称所示，它专门面向仍在攻读本科学位的学生，参赛者通常为大学低年级的本科生，赛事也因此被视为大学生数学竞赛领域历史最悠久、影响力最大的赛事之一。竞赛创办于 1994 年，每年夏季举办，赛程两天，每天若干道题，覆盖数学的各个分支；题目难度高、思想深刻，既考验选手的解题技巧，也考验其数学洞察力与创造能力。
+
+本卷收录了 IMC 1994 年至 2026 年共三十三届竞赛的全部试题与官方参考解答，按第一、第二部分编排：第一部分为历年试题，第二部分为历年参考解答，两部分均按年份分章，各年内部再按第一天、第二天分节，题号与题型严格对应原卷。读者可先独立作答，再翻到第二部分对照研习。早期年份（1994--2002）为两天合一的单卷本，部分年份含评分标准，本书均已一并收录。
+
+以下就资料来源与翻译方法作统一说明。本卷原著资料均取自国际大学生数学竞赛组委会官网历年公布的原档文档（官网地址：\texttt{https://www.imc-math.org.uk/}），包括各年的试题与参考解答；试题文本与解答正文均出自竞赛命题组委会与各题命题人之手。本书是这些英文资料的中文译本，收录范围、题号编排与内容均严格对应原档。
+
+就成书过程略作交代：本书的翻译与整理借助了人工智能工具来完成初稿，即由机器对全部英文原档逐题翻译、统一术语与公式格式，随后由编者进行了逐项的校对把关，重点核对题意的忠实、公式的严谨与关键译名的规范，并对发现的问题逐处订正。由于本书收录年份跨度大、题量多，人工校对虽力求详尽，恐仍难免挂一漏万。若读者在研读中发现任何疏漏或不妥，恳请对照赛事官网原档甄别，并欢迎批评指正，以便日后修订再版时加以完善。
+
+\begin{flushright}
+译者：三千弱水\\
+联系方式：\texttt{1511246666@qq.com}\\
+2026 年 8 月
+\end{flushright}
+
+\tableofcontents
+
+\mainmatter
+
+% ==== 各年分章 ====
+\part{历年习题}
+
+\input{problems-1994-2002}
+\input{problems-2003-2010}
+\input{problems-2011-2018}
+\input{problems-2019-2026}
+
+\part{历年解答}
+
+\input{solutions-1994-2002}
+\input{solutions-2003-2010}
+\input{solutions-2011-2018}
+\input{solutions-2019-2026}
+
+\end{document}

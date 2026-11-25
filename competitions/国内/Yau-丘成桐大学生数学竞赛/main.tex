@@ -1,0 +1,180 @@
+\documentclass[lang=cn,newtx,10pt,scheme=chinese]{elegantbook}
+
+\usepackage{mathtools}
+
+\title{S.-T. Yau College Student Mathematics Contests\\[4pt] 丘成桐大学生数学竞赛}
+\subtitle{(2010--2026) 历年笔试真题与总决赛口试真题}
+
+% 标题页：作者标签改为“译者”
+\renewcommand{\authorname}{\citshape 中文整理：}
+\renewcommand{\institutename}{}
+
+\author{三千弱水（AI 辅助）}
+\institute{题目来源：S.-T. Yau College Student Mathematics Contests 官网}
+\date{2026 年 8 月}
+\bioinfo{题目来源}{S.-T. Yau College Student Mathematics Contests}
+\bioinfo{资料来源}{丘成桐大学生数学竞赛历年笔试与总决赛口试真题}
+\bioinfo{中文整理}{三千弱水}
+\bioinfo{AI 辅助}{翻译与排版协助}
+\bioinfo{版本}{1.0（2026 年 8 月）}
+
+\extrainfo{S.-T. Yau College Student Mathematics Contests \quad (2010--2026)}
+
+\setcounter{tocdepth}{2}
+
+\logo{logo-blue.png}
+\cover{cover.jpg}
+
+% 修改标题页的橙色带
+\definecolor{customcolor}{RGB}{32,178,170}
+\colorlet{coverlinecolor}{customcolor}
+
+% 常用数学宏
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\FF}{\mathbb{F}}
+
+\newcommand{\dd}{\,\mathrm{d}}
+\def\mymod#1{\,\,({\rm mod}\, #1)}
+\def\calA{\mathcal A}
+\def\calB{\mathcal B}
+\def\calS{\mathcal S}
+\def\calT{\mathcal T}
+\def\calC{\mathcal C}
+\def\calD{\mathcal D}
+\def\calG{\mathcal G}
+\def\calR{\mathcal R}
+\def\calP{\mathcal P}
+
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\Trace}{Trace}
+\DeclareMathOperator{\Odd}{Odd}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Image}{Im}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\card}{card}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\vol}{vol}
+
+\allowdisplaybreaks
+
+% ===== 排版统一规范 =====
+% 1. 引理框改为蓝色体系、去掉 ♥ 图标
+\definecolor{thmblue}{RGB}{32,120,200}
+\tcbset{
+  thmstyle/.style={
+    common,
+    colframe=thmblue,
+    colback=thmblue!5,
+    colbacktitle=thmblue,
+    overlay unbroken and last={}
+  }
+}
+
+% 2. 公式上下间距统一
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{3pt plus 1pt}%
+}
+
+% 3. 正文行距约 1.2 倍
+\linespread{1.2}
+
+% 4. 分页参数：减少孤行孤页
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=10000
+\predisplaypenalty=10000
+\interlinepenalty=100
+\hyphenpenalty=1000
+\exhyphenpenalty=1000
+
+% 5. 题目标题字号调小
+\usepackage{titlesec}
+\titleformat{\section}[hang]{\bfseries}{
+  \large\bfseries{\color{structurecolor}\thesection}\enspace}{1pt}{%
+  \color{structurecolor}\large\bfseries\filright}
+\titlespacing*{\section}{0pt}{6pt plus 2pt minus 1pt}{6pt plus 2pt minus 1pt}
+
+% 6. 允许轻微放宽行宽，减少行内公式溢出
+\setlength{\emergencystretch}{3em}
+
+% 7. 封面主标题字号调小
+\makeatletter
+\patchcmd{\maketitle}{\Huge}{\LARGE}{}{}
+\makeatother
+
+% 8. 运行页眉统一显示章名，避免与正文小节标题重复
+\RequirePackage{fancyhdr}
+\fancyhf{}
+\fancyfoot[c]{\color{structurecolor}\small\thepage}
+\fancyhead[R]{\color{structurecolor}\cnormal\leftmark}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\chaptermark}[1]{\markboth{\IfAppendix{\appendixname\;\thechapter\, #1}{\xchaptertitle\, #1}}{}}
+\renewcommand{\sectionmark}[1]{\markright{}}
+\fancypagestyle{plain}{\renewcommand{\headrulewidth}{0pt}\fancyhf{}\renewcommand{\headrule}{}}
+
+\begin{document}
+
+\maketitle
+\frontmatter
+
+\chapter*{前言}
+\addcontentsline{toc}{chapter}{前言}
+
+丘成桐大学生数学竞赛（S.-T. Yau College Student Mathematics Contests）是由著名数学家丘成桐教授发起、面向全球尚未取得学士学位的在读本科学生举办的国际性数学竞赛。竞赛以丘成桐先生的名字命名，旨在选拔和培养具有突出数学才能与科研潜力的青年学子，覆盖代数与数论、分析与微分方程、几何与拓扑、应用与计算数学、概率与统计、数学物理等多个数学分支，题目难度高、思想深刻，是华语地区乃至国际数学竞赛领域极具影响力的赛事之一。
+
+本卷收录了 2010 年至 2026 年共十七届竞赛的历年笔试真题（第一编），以及 2012 年至 2025 年历年总决赛口试真题（第二编）。笔试采用“个人卷（Individual）”与“团体卷（Team）”两类：个人卷侧重考查选手独立解题的综合素养，团体卷则考察团队协作与更综合的问题解决能力。总决赛口试则分“个人（Individual）”“综合（Overall）”“团体（Team）”三部分。需要说明的是，这两套分类口径分属笔试与口试两个体系，互不混用。部分年份（2020—2022 年笔试、2021—2022 年口试等）官方同时公布了参考解答，本书亦一并译出，附于相应年份的试题之后，供读者对照研习。
+
+以下就资料来源与翻译方法作统一说明。本书原著资料均取自竞赛组委会官网历年公布的原档文档（官网地址：\texttt{https://www.yau-contest.com/}），包括各科笔试、总决赛口试的试题与参考解答；试题文本与解答正文均出自竞赛组委会与各科命题教师之手。本书是这些英文资料的中文译本，收录范围、题号编排与内容均严格对应原档。
+
+翻译方法上，本书以人工智能（AI）为主完成：先由 AI 对全部英文原档逐题翻译整理，生成公式规范、术语统一的中文初稿；再由译者进行人工抽检与把关，抽查核对题意的忠实度、公式的准确性与关键术语的译法，并对发现的疏漏予以修正。需要坦陈的是，由于本卷题量庞大、年份跨度长，人工抽检难以做到逐字逐句覆盖全部内容，个别措辞或细节可能未尽完善；疏漏与不当之处在所难免，译者虽已尽力甄别，仍恳请读者在使用时对照原档甄别，并欢迎不吝指正，以便今后修订完善。
+
+本卷分为两编：第一编为历年笔试真题，第二编为历年总决赛口试真题。各编内按学科分章编排，每章内按年份先后排列，各卷（个人、综合、团体）分节呈现并加以标注。衷心希望本书能够帮助广大数学爱好者、参赛者与指导教师更好地欣赏丘成桐大学生数学竞赛的魅力，从这些优美而深刻的试题与解答中获得启发与乐趣。
+
+\begin{flushright}
+译者：三千弱水\\
+联系方式：\texttt{1511246666@qq.com}\\
+2026 年 8 月
+\end{flushright}
+
+\tableofcontents
+
+\mainmatter
+
+\part{历年笔试真题}
+
+\input{written}
+
+\part{历年总决赛口试真题}
+
+\input{oral}
+
+\end{document}
