@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 进度：第01--09批历届试题题号齐全；第1--68届，共847个题号，尚待终审。
+% 进度：第01--09批历届试题题号齐全；第1--68届，共847个题号；第10批培训第1--21题，尚待终审。
 % 编译依赖复用仓库 books/chen-zhong-contest-2024/elegantbook.cls
 \documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
 \usepackage{amsmath,amssymb,mathtools,tikz}
@@ -14,7 +14,7 @@
 \vspace{1cm}{\LARGE 1938--2007\par}
 \vspace{2cm}{\large ElegantBook 可编辑 LaTeX 整理稿\par}
 \vfill
-{\small 第一编历届试题题号齐全：已录第1--68届共847题；非原书全文复制或最终校定版。\par}
+{\small 第一编历届试题题号齐全：已录第1--68届共847题及培训第1--21题；非原书全文复制或最终校定版。\par}
 \end{titlepage}
 \frontmatter
 \chapter*{编校说明}
@@ -8198,4 +8198,367 @@ $R\overline R=x^{2n}+1$。
  \le Cn\log n.
 \]
 取指数即得所需双侧界。如果必须把 $n=1$ 纳入，可将上界乘以统一因子 $e^{1/4}$，原式本身则不能包含 $n=1$。
+
+\part{培训}
+\chapter{培训题}
+\noindent 原书第二编署名侯晋川编译（扫描PDF第648页；第649页为重现的分隔题名页）。以下按原书连续题号整理题面及数学解析，标注物理页码。解析为校勘后的数学重述，不等于原书全文逐字转录；分隔页装饰画尚未复绘。
+
+\newcommand{\ptntraining}[2]{\ptnproblem{培训第#1题}{#2}}
+\ptntraining{1}{650--651}
+设 $p$ 是奇素数，$\omega=e^{2\pi i/p}$。令 $r_1,\ldots,r_q$ 为模 $p$ 的全部非零二次剩余，$n_1,\ldots,n_q$ 为全部二次非剩余，其中 $q=(p-1)/2$。求
+\[
+ E(p)=\left(\sum_{i=1}^{q}\omega^{r_i}\right)
+       \left(\sum_{j=1}^{q}\omega^{n_j}\right).
+\]
+\ptnsolution
+按原书计数方法，令 $N(k)$ 为满足 $r_i+n_j\equiv k\pmod p$ 的有序下标对数。对任意非零 $k$，将和为1的两项同时乘以 $k$；若 $k$ 是非剩余则交换剩余与非剩余的角色，得到双射。因此 $N(k)=N(1)$。
+记 $\varepsilon=0$（$p\equiv1\pmod4$）或 $\varepsilon=1$（$p\equiv3\pmod4$）。由 $-1$ 的二次剩余判据，$N(0)=\varepsilon q$。全部下标对数为 $q^2$，故 $\varepsilon q+2qN(1)=q^2$，即 $N(1)=(q-\varepsilon)/2$。最后利用 $\sum_{k=1}^{p-1}\omega^k=-1$，有
+\[
+ E(p)=\sum_{k=0}^{p-1}N(k)\omega^k
+ =\varepsilon q-\frac{q-\varepsilon}{2}
+ =\begin{cases}
+ (1-p)/4,&p\equiv1\pmod4,\\
+ (1+p)/4,&p\equiv3\pmod4.
+ \end{cases}
+\]
+这也包含 $p=3$ 的情形。
+
+\ptntraining{2}{651--652}
+设 $k$ 为正整数，求满足
+\[
+ |x|,|y|,|z|\le k,\qquad
+ |x-y|,|y-z|,|z-x|\le k
+\]
+的整数三元组 $(x,y,z)$ 数目。
+\ptnsolution
+原书按 $x,y$ 的符号与大小分六部分计数，结果为 $4k^3+6k^2+4k+1$。以下给出等价的独立双射。条件恰为
+$\max(0,x,y,z)-\min(0,x,y,z)\le k$。
+令 $m=\min(0,x,y,z)$，将 $(0,x,y,z)$ 的各分量减去 $m$，得到四元组 $(u_0,u_1,u_2,u_3)$，各分量属于 $\{0,\ldots,k\}$，且最小值为0。反之任意这样的四元组唯一给出
+$(x,y,z)=(u_1-u_0,u_2-u_0,u_3-u_0)$，因为 $\min(0,x,y,z)=-u_0$。
+故所求为
+\[
+ (k+1)^4-k^4=4k^3+6k^2+4k+1.
+\]
+此式与原书六部分求和结果一致，且避免各子区间端点重复计数。
+
+\ptntraining{3}{653--654}
+设素数 $p\equiv1\pmod4$，$w=w(p)$ 为满足 $w^2\equiv-1\pmod p$、$0<w<p/2$ 的唯一整数。证明存在整数 $a,b,c,d$，满足 $ad-bc=1$ 及
+\[
+ pX^2+2wXY+\frac{w^2+1}{p}Y^2
+  =(aX+bY)^2+(cX+dY)^2.
+\]
+原书举例 $w(5)=2,w(13)=5$。
+\ptnsolution
+由 $-1$ 的二次剩余判据及域中二次方程的根数上界，模 $p$ 的两个根互为相反数，恰一根代表在 $(0,p/2)$ 内。
+沿用原书有理逼近构造。令 $N=\lfloor\sqrt p\rfloor$，考虑 $0,w/p,\ldots,Nw/p$ 的分数部分在单位圆周上的 $N+1$ 个点。它们互异，最小相邻弧长至多 $1/(N+1)$。两点之差给出整数 $1\le a\le N$ 与整数 $c\equiv wa\pmod p$，满足 $|c|\le p/(N+1)<\sqrt p$。同时 $a<\sqrt p$，故
+$0<a^2+c^2<2p$ 且 $p\mid a^2+c^2$，于是 $a^2+c^2=p$。特别地 $\gcd(a,c)=1$。
+由 Bezout 恒等式选整数 $s,t$ 使 $at-cs=1$。令 $q=as+ct$。模 $p$ 有
+$wq\equiv a(ws-t)\equiv-1$，所以 $q\equiv w\pmod p$。写 $q=w+hp$，取 $b=s-ha,d=t-hc$，则 $ad-bc=1,ab+cd=w$。Lagrange 恒等式给出
+\[
+ p(b^2+d^2)=(ab+cd)^2+(ad-bc)^2=w^2+1.
+\]
+展开两个平方即得所求。这里不需原书最后另行分类符号，且明确了逼近所得的严格界。
+
+\ptntraining{4}{654}
+设 $d_r(n)$（$r=0,1,2,3$）为 $n$ 的正因数中模4余 $r$ 的个数。对正整数 $m$，证明
+\[
+ \sum_{n=1}^{m}(d_1(n)-d_3(n))
+ =\sum_{j=0}^{\infty}(-1)^j
+     \left\lfloor\frac m{2j+1}\right\rfloor.
+\]
+\ptnsolution
+令 $\chi(d)=0$（$d$ 偶）及 $\chi(2j+1)=(-1)^j$。则
+$d_1(n)-d_3(n)=\sum_{d\mid n}\chi(d)$。有限求和换序得
+\[
+ \sum_{n=1}^m\sum_{d\mid n}\chi(d)
+ =\sum_{d=1}^m\chi(d)\sum_{\substack{n\le m\\d\mid n}}1
+ =\sum_{d=1}^m\chi(d)\lfloor m/d\rfloor .
+\]
+只保留奇数 $d$ 即得结论；右侧表面为无穷和，实际仅有限项非零。
+
+\ptntraining{5}{654--655}
+证明方程 $y^2=x^3+23$ 没有整数解。
+\ptnsolution
+模4可知 $x$ 为偶数时右侧为3，$x\equiv3\pmod4$ 时右侧为2，均非平方剩余。因此仅可能 $x\equiv1\pmod4$。
+此时 $M=x^2-3x+9=(x-3/2)^2+27/4>0$，且 $M\equiv3\pmod4$，所以 $M$ 至少含有一个模4余3的素因子 $p$。由于 $x^3+27=(x+3)M$，有 $x^3\equiv-27\pmod p$，进而 $y^2\equiv-4\pmod p$。$p$ 为奇素数，除以非零平方4后意味着 $-1$ 为模 $p$ 的二次剩余，与 $p\equiv3\pmod4$ 矛盾。
+
+\ptntraining{6}{655--656}
+设 $f(x,y)=ax^2+2bxy+cy^2$ 是正定二次型。证明对任意实数 $x_1,x_2,y_1,y_2$，
+\[
+ \sqrt{f(x_1,y_1)f(x_2,y_2)}\,f(x_1-x_2,y_1-y_2)
+ \ge(ac-b^2)(x_1y_2-x_2y_1)^2.
+\]
+\ptnsolution
+设 $u=(x_1,y_1),v=(x_2,y_2)$，以正定矩阵
+$M=\begin{pmatrix}a&b\\b&c\end{pmatrix}$ 定义内积。记
+$E_1=u^TMu,E_2=v^TMv,H=u^TMv,R=\sqrt{E_1E_2}$。
+直接展开 Gram 行列式得
+\[
+ R^2-H^2=(ac-b^2)(x_1y_2-x_2y_1)^2.
+\]
+而 $f(u-v)=E_1+E_2-2H\ge2R-2H$，故
+\[
+ Rf(u-v)-(R^2-H^2)\ge
+ 2R(R-H)-(R^2-H^2)=(R-H)^2\ge0.
+\]
+本证使用原书的二次型恒等式，但避免其末段除以 $|H|^2$，因此 $H=0$ 或任一向量为零时也成立。
+
+\ptntraining{7}{656--657}
+设 $R,S,T$ 是三个不全相同的实数。给出一个条件，使下列三元组恰有一个满足该条件：
+\[
+ (R,S,T),\qquad(T,-S+2T,R-S+T),\qquad
+ (R-S+T,2R-S,R).
+\]
+\ptnsolution
+采用原书条件：三元组 $(a,b,c)$ 满足 $a\le b<c$ 或 $a\ge b>c$。
+令 $x=S-R,y=T-S,z=R-T$，则 $x+y+z=0$，且不全为0。三个三元组的相邻差依次为 $(x,y),(y,z),(z,x)$。所求条件等价于第一差非负、第二差正，或第一差非正、第二差负。
+若三差皆非零，由和为零知恰有两个同号、第三个反号；在三个循环相邻有序对中，恰一个由这两个同号差组成。若有一个差为零，另外两个非零且反号；恰有一个有序对以零为第一差、非零为第二差，满足条件，其余两个不满足。因此恰有一个三元组符合，包含原书六种排序中的等值边界。
+
+\ptntraining{8}{657}
+设 $ax^2+bxy+cy^2$ 与 $Ax^2+Bxy+Cy^2$ 为两个不成比例的正定二次型。证明
+\[
+ (aB-bA)x^2+2(aC-cA)xy+(bC-cB)y^2
+\]
+是不定二次型。
+\ptnsolution
+记 $U=aB-bA,V=aC-cA,W=bC-cB$。由正定性，$a>0$ 且 $4ac-b^2>0$。由 $aW=bV-cU$，目标判别式 $D=4V^2-4UW$ 满足
+\[
+ a^2D=(2aV-bU)^2+(4ac-b^2)U^2.
+\]
+若 $D=0$，则 $U=V=0$，意味着 $(A,B,C)=(A/a)(a,b,c)$，违反不成比例假设。因此 $D>0$，目标型对应的对称矩阵行列式 $UW-V^2=-D/4<0$，两特征值异号，即为不定型。这也处理了原书最后比例式中可能出现 $b=B=0$ 的情况，无须除以 $b$ 或 $B$。
+
+\ptntraining{9}{658}
+求极限
+\[
+ L=\lim_{n\to\infty}\frac n{2^n}\sum_{k=1}^n\frac{2^k}{k}.
+\]
+\ptnsolution
+将下标换为 $j=n-k$，有限和等于
+\[
+ \sum_{j=0}^{n-1}2^{-j}
+ +\sum_{j=1}^{n-1}\frac{j}{2^j(n-j)} .
+\]
+第一项趋于2。按原书估计，$2^j\ge j(j-1)$ 对 $j\ge2$ 成立（直接验算 $j=2,3$，再归纳）。因而对于 $n\ge3$，第二项非负且至多
+\[
+ \frac1{2(n-1)}+\sum_{j=2}^{n-1}
+ \frac1{(j-1)(n-j)}
+ =\frac1{2(n-1)}+\frac2{n-1}\sum_{i=1}^{n-2}\frac1i
+ \longrightarrow0 .
+\]
+故 $L=2$。
+
+\ptntraining{10}{658--659}
+证明不存在实常数 $c\ge1$，使所有正整数 $n\ge m$ 都满足 $n^c\varphi(n)\ge m^c\varphi(m)$，其中 $\varphi$ 为 Euler 函数。
+\ptnsolution
+反设这样的 $c$ 存在，选素数 $p>4c$。取 $n=p+1,m=p$，由假设有
+\[
+ \frac{\varphi(p+1)}{\varphi(p)}
+ \ge\left(\frac p{p+1}\right)^c
+ \ge1-\frac c{p+1}>\frac34.
+\]
+第二个不等式为 Bernoulli 不等式，适用于实指数 $c\ge1$。然而 $p$ 为奇素数，故 $\varphi(p)=p-1$，而 $p+1$ 为偶数，$\varphi(p+1)\le(p+1)/2$，所以左侧至多
+$(p+1)/(2(p-1))\le3/4$（$p\ge5$），矛盾。
+
+\ptntraining{11}{659--660}
+设 $D>1$ 为无平方因子的整数，并有正整数 $A_1,A_2,B_1,B_2$ 满足
+\[
+ D=A_1^2+B_1^2=A_2^2+B_2^2,\qquad
+ (A_1,B_1)\ne(A_2,B_2).
+\]
+证明 $2D(D+A_1A_2+B_1B_2)$ 与
+$2D(D+A_1A_2-B_1B_2)$ 均非整数平方。
+\ptnsolution
+对 $\epsilon=\pm1$，令 $q=A_1A_2+\epsilon B_1B_2$，
+$h=A_1B_2-\epsilon A_2B_1$。Lagrange 恒等式给出 $q^2+h^2=D^2$。
+两向量 $(A_1,B_1)$ 与 $(A_2,\epsilon B_2)$ 都有长度 $\sqrt D$，且不可能相同或互为相反向量：正坐标及原题的不同条件保证这一点。故 $-D<q<D$。
+若 $2D(D+q)=X^2$，则 $X\ne0$，且
+\[
+ 2D(D-q)=\left(\frac{2Dh}{X}\right)^2.
+\]
+整数若为有理数的平方，必为整数的平方，故 $2D(D-q)=Y^2$。
+若 $D$ 奇，$2D$ 无平方因子，故 $2D\mid X,Y$；存在非零整数 $u,v$ 使 $D+q=2Du^2,D-q=2Dv^2$，相加得到 $u^2+v^2=1$，矛盾。
+若 $D=2d$ 偶，则 $d$ 奇且无平方因子。由 $X^2=4d(D+q)$ 和 $Y^2=4d(D-q)$ 可得 $X=2du,Y=2dv$，其中 $u,v$ 为非零整数。于是 $D+q=du^2,D-q=dv^2$，相加得到 $u^2+v^2=4$。模4考察或直接分类可知两个非零整数不可能满足此式。矛盾。原书只详证奇数 $D$，这里补出偶数情形。
+
+\ptntraining{12}{660--661}
+记 $\mathbb Q,\mathbb R$ 分别为有理数域和实数域。设 $K$ 是 $\mathbb R$ 中包含 $\mathbb Q$ 与 $\sqrt{1985+31\sqrt{1985}}$ 的最小子域，$L$ 是包含 $\mathbb Q$ 与 $\sqrt{3970+64\sqrt{1985}}$ 的最小子域。证明 $K=L$。
+\ptnsolution
+令 $s=\sqrt{1985}$，并取正平方根
+$\alpha_\pm=\sqrt{1985\pm31s}$、
+$\beta_\pm=\sqrt{3970\pm64s}$。各根号内均正（例如 $1985>32^2$）。由 $1985-31^2=1024=32^2$ 与 $1985-32^2=961=31^2$，得
+\[
+ \alpha_+\alpha_-=32s,\qquad
+ \beta_+\beta_-=62s,\qquad
+ \beta_+=\alpha_++\alpha_-,\quad
+ \beta_-=\alpha_+-\alpha_- .
+\]
+后两式由平方及正号确定。由于 $s=(\alpha_+^2-1985)/31$，有 $s\in K$，故 $\alpha_-=32s/\alpha_+\in K$，从而 $\beta_+\in K$，即 $L\subseteq K$。
+同理 $s=(\beta_+^2-3970)/64\in L$，$\beta_-=62s/\beta_+\in L$，从而 $\alpha_+=(\beta_++\beta_-)/2\in L$。因此 $K\subseteq L$，结论成立。
+
+\ptntraining{13}{661--663}
+设正整数 $k,l$ 满足
+\[
+ \gcd(k,5)=\gcd(l,5)=\gcd(k,l)=1,\qquad
+ -k^2+3kl-l^2=F^2,\quad \gcd(F,5)=1
+\]
+（$F$ 为整数）。证明方程组
+\[
+ k=x^2+y^2,\qquad l=x^2+2xy+2y^2
+\]
+恰有两组整数解。
+\ptnsolution
+沿用原书构造。模5有 $F^2\equiv4(k+l)^2$，故可选择 $F$ 的符号使 $F\equiv2(k+l)\pmod5$。令
+\[
+ R=\frac{4k-l-2F}{5},\quad
+ S=\frac{-3k+2l-F}{5},\quad
+ T=\frac{k+l+2F}{5}.
+\]
+由同余知三者皆整数，直接展开及题设平方恒等式给出
+\[
+ RT=S^2,\qquad R+T=k,\qquad R+2S+2T=l.
+\]
+由于 $RT\ge0$ 且 $R+T>0$，有 $R,T\ge0$。若某个素数同时整除 $R,T$，由 $RT=S^2$ 也必整除 $S$，于是同时整除 $k,l$，矛盾。故 $\gcd(R,T)=1$。
+若 $R,T>0$，互素且乘积为平方，说明两者均为整数平方；若某个为0，另一个因互素必为1，$S=0$。因此存在整数 $x_0,y_0$ 使 $R=x_0^2,T=y_0^2,S=x_0y_0$（选择符号即可），得到一组解。
+对于任意解 $(x,y)$，恒等式
+\[
+ -k^2+3kl-l^2=(x^2+xy-y^2)^2
+\]
+表明 $t=x^2+xy-y^2=\pm F$。又 $2t\equiv k+l\pmod5$，故 $t\equiv-2(k+l)\equiv-F\pmod5$，而 $5\nmid F$，因此 $t=-F$。联立 $k,l,t$ 的三个线性关系可解得 $x^2=R,xy=S,y^2=T$。由于 $k>0$，这三个量唯一确定 $(x,y)$ 至同时变号，故恰有 $(x_0,y_0)$ 与 $(-x_0,-y_0)$ 两组不同解。
+本证保留原书 $R,S,T$ 构造，以互素性直接替代其较长的2进赋值分类。
+
+\ptntraining{14}{663--664}
+设 $r,s$ 为非零整数，证明方程
+\[
+ (r^2-s^2)x^2-4rsxy-(r^2-s^2)y^2=1
+\]
+没有整数解。
+\ptnsolution
+左端等于 $(rx-sy)^2-(sx+ry)^2$。若有整数解，则两个整数
+$u=rx-sy,v=sx+ry$ 满足 $(u-v)(u+v)=1$。两因子必须同为1或同为 $-1$，故 $u=\pm1,v=0$。但是
+\[
+ 1=u^2+v^2=(r^2+s^2)(x^2+y^2).
+\]
+因 $r,s$ 均非零，第一因子至少为2，第二因子为非负整数，矛盾。
+
+\ptntraining{15}{664--667}
+计算反常积分
+\[
+ I=\int_0^1\ln x\,\ln(1-x)\,dx .
+\]
+\ptnsolution
+在 $0<x<1$ 上，$-\ln(1-x)=\sum_{k\ge1}x^k/k$。乘以非负的 $-\ln x$ 后可由单调收敛定理逐项积分，即使尚未预知积分有限也合法。对 $k\ge1$，分部积分（使用 $\lim_{x\to0^+}x^{k+1}\ln x=0$）得
+\[
+ \int_0^1x^k(-\ln x)\,dx=\frac1{(k+1)^2}.
+\]
+从而
+\[
+ I=\sum_{k=1}^{\infty}\frac1{k(k+1)^2}
+  =\sum_{k=1}^{\infty}
+    \left(\frac1k-\frac1{k+1}-\frac1{(k+1)^2}\right)
+  =2-\frac{\pi^2}{6}.
+\]
+末式由有限部分和的望远镜消去及 Basel 级数求和得到，值有限也证明原反常积分收敛。原书采用截断积分与 Abel 定理，本稿保留其级数分解而用单调收敛定理简化端点论证。
+
+\ptntraining{16}{667}
+求解递推关系
+\[
+ \sum_{k=1}^n\binom nk a(k)=\frac n{n+1},
+ \qquad n=1,2,\ldots .
+\]
+\ptnsolution
+因为 $\binom nn=1$，各方程依次唯一确定 $a(n)$。验证候选
+$a(k)=(-1)^{k+1}/(k+1)$：
+\[
+ \sum_{k=1}^n\binom nk\frac{(-1)^{k+1}}{k+1}
+ =\int_0^1[1-(1-t)^n]\,dt
+ =1-\frac1{n+1}.
+\]
+此处使用有限二项式展开及逐项积分，故候选确为唯一解：
+$a(n)=(-1)^{n+1}/(n+1)$。
+
+\ptntraining{17}{668}
+令 $n,k$ 为正整数，$p$ 为素数，且
+$p>(n^2+n+k)^2+k$。证明从 $n^2$ 至 $(n^2+n+k)^2+k$ 的连续整数序列中，存在一对整数 $m,m+k$，使其 Legendre 符号均为1。
+\ptnsolution
+所有考虑的整数均严格介于0和 $p$ 之间，故 Legendre 符号非零。
+若 $\left(\frac{n^2+k}{p}\right)=1$，取 $m=n^2$；若
+$\left(\frac{(n+1)^2+k}{p}\right)=1$，取 $m=(n+1)^2$。两种情况下 $m$ 本身为非零平方，且 $m,m+k$ 均在指定区间。
+若两符号都为 $-1$，由恒等式
+\[
+ (n^2+k)((n+1)^2+k)=(n^2+n+k)^2+k
+\]
+及 Legendre 符号乘法性，右端的符号为1。因此取 $m=(n^2+n+k)^2$，即得所求。这三个候选的最小值及最大值均在原书规定区间内。
+
+\ptntraining{18}{668--669}
+令
+\[
+ a_n=\frac1{4n+1}+\frac1{4n+3}-\frac1{2n+2},
+ \qquad n=0,1,\ldots .
+\]
+判断 $\sum_{n=0}^\infty a_n$ 是否收敛；若收敛求其和。
+\ptnsolution
+按原书对有限部分和作拆分：
+\[
+ \begin{aligned}
+ \sum_{n=0}^N a_n
+ &=\sum_{n=0}^N\left(\frac1{4n+1}-\frac1{4n+2}
+                     +\frac1{4n+3}-\frac1{4n+4}\right)\\
+ &\quad+\frac12\sum_{n=0}^N
+                 \left(\frac1{2n+1}-\frac1{2n+2}\right).
+ \end{aligned}
+\]
+两项分别为交错调和级数的第 $4N+4$ 项及第 $2N+2$ 项部分和（后一项乘 $1/2$）。由于交错调和级数收敛至 $\ln2$，原级数收敛，其和为 $\frac32\ln2$。这一论证仅拆分有限和，不交换条件收敛级数的项。原书末行误将总和的起始下标写为1；按题面 $n=0$ 起算。
+
+\ptntraining{19}{669--670}
+设 $a_1,\ldots,a_m$ 为实数，$m\ge2$，记 $A_n=\sum_{i=1}^na_i$。证明
+\[
+ \sum_{n=2}^m(A_n/n)^2\le12\sum_{n=1}^ma_n^2.
+\]
+\ptnsolution
+按原书的有限求和证明，令 $A_0=0$。由 $(u+v)^2\le2u^2+2v^2$，
+\[
+ (A_n/n)^2\le4a_n^2+2(A_n/n)^2-4a_n A_n/n.
+\]
+又 $-2a_nA_n=-(A_n^2-A_{n-1}^2)-a_n^2\le-(A_n^2-A_{n-1}^2)$。分部求和得到
+\[
+ -2\sum_{n=1}^m a_nA_n/n
+ \le-\sum_{n=1}^{m-1}\frac{A_n^2}{n(n+1)}-\frac{A_m^2}{m}
+ \le-\sum_{n=1}^m\frac{A_n^2}{n(n+1)}.
+\]
+将其代入第一式的求和结果并整理，有
+\[
+ \sum_{n=1}^m\left(1-\frac2{n+1}\right)(A_n/n)^2
+ \le4\sum_{n=1}^m a_n^2.
+\]
+其中 $n=1$ 的系数为零，而 $n\ge2$ 时系数至少 $1/3$，故结论成立。这里只证明原书常数12，不宣称为最佳常数。
+
+\ptntraining{20}{670}
+对任意正整数 $n$，求
+\[
+ \sum_{k=0}^n\frac{\binom nk}{\binom{2n-1}k}.
+\]
+\ptnsolution
+令 $R_k=\binom nk/\binom{2n}k$（$0\le k\le n$），另令 $R_{n+1}=0$。对 $0\le k\le n$，由组合数相邻项关系，
+\[
+ R_k-R_{k+1}
+ =R_k\left(1-\frac{n-k}{2n-k}\right)
+ =\frac12\frac{\binom nk}{\binom{2n-1}k}.
+\]
+最后一个下标 $k=n$ 也满足该式，不需要负整数阶乘。故有限望远镜求和给出所求为 $2(R_0-R_{n+1})=2$。
+
+\ptntraining{21}{670--671}
+设 $a,b$ 为互素正整数，$N(k)$ 为方程 $ax+by=k$ 的非负整数解数。求 $\lim_{k\to\infty}N(k)/k$（$k$ 为正整数）。
+\ptnsolution
+由 Bezout 恒等式，对每个 $k$ 存在整数特解 $(g,h)$，使 $ag+bh=k$。全部整数解为
+$x=g+bt,y=h-at$，其中 $t\in\mathbb Z$。非负条件等价于
+$-g/b\le t\le h/a$。区间长度为
+\[
+ h/a+g/b=\frac{k}{ab}>0.
+\]
+闭区间内整数个数为
+$\lfloor h/a\rfloor-\lceil-g/b\rceil+1$，其与区间长度的差的绝对值至多1。故
+\[
+ \left|\frac{N(k)}k-\frac1{ab}\right|\le\frac1k
+ \longrightarrow0.
+\]
+所以所求极限为 $1/(ab)$。该估计比原书取整误差上界4更紧，且允许较小的 $k$ 时区间内无整数。
 \end{document}
