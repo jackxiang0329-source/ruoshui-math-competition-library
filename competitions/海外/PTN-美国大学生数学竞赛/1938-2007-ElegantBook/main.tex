@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 进度：第04批进行中；第1--18届，共239个题号，尚待终审。
+% 进度：第04批进行中；第1--19届，共253个题号，尚待终审。
 % 编译依赖复用仓库 books/chen-zhong-contest-2024/elegantbook.cls
 \documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
 \usepackage{amsmath,amssymb,mathtools,tikz}
@@ -14,7 +14,7 @@
 \vspace{1cm}{\LARGE 1938--2007\par}
 \vspace{2cm}{\large ElegantBook 可编辑 LaTeX 整理稿\par}
 \vfill
-{\small 第04批进行中：已录第1--18届题号；非原书全文复制或最终校定版。\par}
+{\small 第04批进行中：已录第1--19届题号；非原书全文复制或最终校定版。\par}
 \end{titlepage}
 \frontmatter
 \chapter*{编校说明}
@@ -2144,4 +2144,129 @@ $y''-(f''/f')y'=-g$，即 $(y'/f')'=-g/f'$。积分一次，再对 $f'(t)\int dt
  \le(b-a)\|f\|_\infty\|f-p_k\|_\infty\longrightarrow0.
 \]
 连续非负函数 $f^2$ 的积分为零只能处处为零，结论成立。若 $a=b$，所有积分自动为零，须排除退化区间。
+
+\chapter{第19届美国大学生数学竞赛}
+\section{上午试题}
+\ptnproblem{A-1}{231}
+设 $f(m,1)=f(1,n)=1$（$m,n\ge1$），当 $m,n>1$ 时
+$f(m,n)=f(m-1,n)+f(m,n-1)+f(m-1,n-1)$。定义
+$S(k)=\sum_{a+b=k,\ a,b\ge1}f(a,b)$，证明 $n\ge2$ 时 $S(n+2)=2S(n+1)+S(n)$。
+\ptnsolution
+将 $S(n+2)$ 的两个端点项 $f(n+1,1),f(1,n+1)$ 单独列出，其和为2。对中间的 $n-1$ 项应用递推。第一组 $\sum_{a+b=n+2,\ a,b>1}f(a-1,b)$ 等于 $S(n+1)-1$，第二组 $\sum f(a,b-1)$ 同样等于 $S(n+1)-1$；第三组 $\sum f(a-1,b-1)$ 恰等于 $S(n)$。相加便得结论。初值 $S(2)=1,S(3)=2$，与递推一致。
+\ptnproblem{A-2}{231--232}
+设 $R_1=1$，$R_{n+1}=1+n/R_n$，证明每个 $n\ge1$ 均有 $\sqrt n\le R_n\le\sqrt n+1$。
+\ptnsolution
+初值满足不等式。若结论对 $n=k$ 成立，则 $R_k>0$，且
+\[
+ \sqrt{k+1}-1=\frac{k}{\sqrt{k+1}+1}
+ <\frac{k}{\sqrt k+1}\le\frac{k}{R_k}
+ \le\sqrt k<\sqrt{k+1}.
+\]
+各项加1得 $\sqrt{k+1}<R_{k+1}<\sqrt{k+1}+1$，归纳完成。
+\ptnproblem{A-3}{232}
+求微积分方程 $u'(t)=u(t)+\int_0^1u(s)\,ds,\ u(0)=1$ 的解。原题假定解唯一。
+\ptnsolution
+记 $b=\int_0^1u(s)\,ds$。解常系数方程得 $u(t)=Ce^t-b$。初值及积分条件分别给出 $C-b=1$ 与 $2b=C(e-1)$。由于 $e<3$，线性方程组非奇异，故
+\[
+ C=\frac2{3-e},\quad b=\frac{e-1}{3-e},\quad
+ u(t)=\frac{2e^t-e+1}{3-e}.
+\]
+直接代入验证初值、导数及积分条件，因此不仅确定解，而且证明了存在唯一性。
+\ptnproblem{A-4}{232--233}
+四个年级分别用 $A,B,C,D$ 表示，按 $AA,AB,AC,BB,BC,AD,CC,BD,CD,DD$ 的顺序安排两人宿舍。给四年级赋实数权值，使相应两权值和严格递减。求一般解与最小正整数解。
+\ptnsolution
+要求
+$2A>A+B>A+C>2B>B+C>A+D>2C>B+D>C+D>2D$。
+置 $\alpha=A-B,\beta=B-C,\gamma=C-D$，则等价于
+$\alpha,\beta,\gamma>0,\ \alpha>\beta,\ \gamma>\alpha,\ \alpha+\beta>\gamma$；另外 $\gamma>\beta$ 已由前式推出。令 $\delta=\alpha-\beta>0,\varepsilon=\gamma-\alpha>0,\zeta=\beta-\varepsilon>0$，得到
+\[
+ A=D+2\delta+4\varepsilon+3\zeta,\quad
+ B=D+\delta+3\varepsilon+2\zeta,\quad
+ C=D+\delta+2\varepsilon+\zeta .
+\]
+其中 $D$ 任意实数，$\delta,\varepsilon,\zeta$ 任意正实数，反向代入即满足全部严格不等式。若四权值为正整数，则四参数均为正整数，各系数非负，故取 $D=\delta=\varepsilon=\zeta=1$ 同时使四权值达到各自最小值，得 $(A,B,C,D)=(10,7,5,1)$。
+\ptnproblem{A-5}{233--234}
+$n$ 阶行列式主对角线元素全为0，其余元素均非零。证明其展开式中非零单项的数目为 $n!\sum_{k=0}^n(-1)^k/k!$。
+\ptnsolution
+行列式的 Leibniz 展开中，置换 $\sigma$ 所对应乘积非零当且仅当没有不动点。记 $E_i$ 为满足 $\sigma(i)=i$ 的置换集合。固定任意 $k$ 个不动点时共有 $(n-k)!$ 个置换。由容斥原理，不含不动点的置换数为
+\[
+ \sum_{k=0}^n(-1)^k\binom nk(n-k)!
+ =n!\sum_{k=0}^n\frac{(-1)^k}{k!}.
+\]
+计数的是合并同类项之前的带符号单项，不能把其数目与行列式的值混淆。
+\ptnproblem{A-6}{234--235}
+连续函数 $a(x),b(x)$ 定义于 $[0,1]$，且 $0\le a(x)\le\alpha<1$。问方程
+$u=\max_{0\le x\le1}(b(x)+a(x)u)$ 的解由
+$u=\max_{0\le x\le1}b(x)/(1-a(x))$ 确定，还需附加什么条件？
+\ptnsolution
+不需要附加条件。记 $U=\max_x b(x)/(1-a(x))$，连续性与正分母保证最大值取得。对所有 $x$ 有 $(1-a(x))U\ge b(x)$，且在某点取等号，故 $\max_x(b(x)+a(x)U)=U$。反之若 $u$ 满足原方程，则 $u\ge b(x)+a(x)u$ 对所有 $x$ 成立，并在某点取等号。因 $1-a(x)>0$，等价于 $u\ge b(x)/(1-a(x))$ 且某处等号，因此 $u=U$。这同时证明唯一性。
+\ptnproblem{A-7}{235--236}
+设 $a,b$ 为互素正整数，$b$ 为偶数。对每个正整数 $q$，取非负整数 $p=p(q)$ 使 $|p/q-a/b|$ 最小。证明
+\[
+ \lim_{n\to\infty}\frac1n\sum_{q=1}^n q\left|\frac{p(q)}q-\frac ab\right|=\frac14.
+\]
+\ptnsolution
+所求单项等于 $\operatorname{dist}(qa/b,\mathbb Z)$，因为 $qa/b>0$，其最近整数可取非负。该项以 $b$ 为周期，且因 $\gcd(a,b)=1$，每个周期的余数遍历 $0,\ldots,b-1$。置 $b=2c$，则一个周期内各项之和为
+$\big(0+1+\cdots+(c-1)+c+(c-1)+\cdots+1\big)/b=c^2/b=b/4$。
+每项不超过 $1/2$，不完整周期的总贡献有界，故 Cesàro 平均趋于周期平均 $1/4$。最近整数有两个时，两者产生的误差相同，不影响结果。
+\section{下午试题}
+\ptnproblem{B-1}{236--237}
+设 $b_n=\sum_{k=0}^n\binom nk^{-1}$，$n\ge1$。证明 $b_n=1+\frac{n+1}{2n}b_{n-1}$（$n\ge2$），并求 $\lim b_n$。
+\ptnsolution
+将 $n!b_n=\sum_{k=0}^n k!(n-k)!$ 与其移位副本相加，得
+\[
+ 2n!b_n=2n!+\sum_{k=1}^n
+ [k!(n-k)!+(k-1)!(n-k+1)!]
+ =2n!+(n+1)(n-1)!b_{n-1}.
+\]
+除以 $2n!$ 得递推式。另对 $n\ge4$，由二项式系数的单峰性，$2\le k\le n-2$ 时 $\binom nk\ge\binom n2$。因此
+$2+2/n\le b_n\le2+2/n+(n-3)/\binom n2$。两端趋于2，夹逼得极限2。
+\ptnproblem{B-2}{237}
+任取 $n+1$ 个不大于 $2n$ 的互异正整数，证明其中至少有一个整除另一个。
+\ptnsolution
+每个正整数唯一写成 $2^kq$，其中 $k\ge0$、$q$ 为正奇数。区间 $[1,2n]$ 内仅有 $n$ 个奇数，所以 $n+1$ 个数中至少有两个具有相同奇数部分。它们互异，故可写为 $2^iq,2^jq$，$i<j$，前者整除后者。若原题允许重复，两个相等的选取值已给出整除关系。
+\ptnproblem{B-3}{237}
+单位闭正方形被划分为两个点集，证明至少一个点集的直径（两点距离的上确界）不小于 $\sqrt5/2$；并给出使二者直径均不超过此值的划分。
+\ptnsolution
+按循环次序记四顶点为 $A,B,C,D$，令 $E,F$ 分别为 $AB,BC$ 的中点。五条线段 $AF,FD,DE,EC,CA$ 长度分别为 $\sqrt5/2,\sqrt5/2,\sqrt5/2,\sqrt5/2,\sqrt2$，形成五边的奇循环。若两个点集直径都严格小于 $\sqrt5/2$，每条线段的两个端点必须分属不同点集，但奇循环不能二染色，矛盾。
+沿一条中线把正方形分成两个 $1\times1/2$ 的矩形，中线点按任意规则归属一边。两个点集均包含于相应闭矩形，其直径至多为矩形对角线 $\sqrt5/2$，故界可达到。
+\ptnproblem{B-4}{237--238}
+设三阶可微函数 $f$ 在充分大的实数上有定义，且 $f(x)\to C$、$f'''(x)\to0$（$x\to+\infty$）。证明 $f'(x)\to0$ 及 $f''(x)\to0$。
+\ptnsolution
+对 $x+1$ 和 $x-1$ 分别使用带 Lagrange 余项的二阶 Taylor 公式，存在 $\xi_+\in(x,x+1),\xi_-\in(x-1,x)$，使
+\[
+ f(x+1)=f(x)+f'(x)+\tfrac12f''(x)+\tfrac16f'''(\xi_+),
+\quad
+ f(x-1)=f(x)-f'(x)+\tfrac12f''(x)-\tfrac16f'''(\xi_-).
+\]
+两式相加减分别表示 $f''(x)$ 与 $2f'(x)$ 为有限差分加趋于零的余项。由于 $f(x\pm1)\to C$ 且 $\xi_\pm\to+\infty$，两个有限差分均趋零，结论成立。这里不需要额外假设 $f'''$ 连续。
+\ptnproblem{B-5}{238--239}
+平面折线的第 $n$ 段长为 $1/n$，从第二段起，每段相对前一段按同一转向转过角 $\theta$。若折线终点序列有极限，求起点至极限点的距离和方向。
+\ptnsolution
+以起点为0、第一段沿实轴正向，令 $z=e^{i\theta}$，第 $n$ 个终点为 $S_n=\sum_{k=1}^n z^{k-1}/k$。当 $z=1$，调和级数发散；否则几何级数部分和有界，Dirichlet 判别法给出收敛。由 Abel 极限定理与单位圆内的对数幂级数，
+\[
+ S=\lim_{r\uparrow1}\sum_{k\ge1}\frac{r^kz^{k-1}}k
+ =-e^{-i\theta}\operatorname{Log}(1-e^{i\theta}),
+\]
+其中 $\operatorname{Log}$ 为主值。将 $\theta$ 化到 $0<\theta<2\pi$，则
+$1-e^{i\theta}=2\sin(\theta/2)e^{i(\theta-\pi)/2}$。
+故距离为
+\[
+ |S|=\sqrt{\log^2(2\sin(\theta/2))+(\theta-\pi)^2/4}.
+\]
+方向相对第一段的辐角为
+$\pi-\theta+\arg\{\log(2\sin(\theta/2))+i(\theta-\pi)/2\}$（模 $2\pi$）。复数不为零，因为虚部为零仅在 $\theta=\pi$，此时实部为 $\log2$。原书中对数前的幂因子有一处印为 $e^{i\theta}$，由级数直接移项可知应为 $e^{-i\theta}$。若各段可任意改变转向，仅给无向夹角不足以确定极限，此处采用原书同向转角约定。
+\ptnproblem{B-6}{239--240}
+一个完全定向图有 $n$ 个顶点，每对不同顶点间恰有一个方向的边。证明存在全体顶点的排列 $a_1,\ldots,a_n$，满足 $a_1\to a_2\to\cdots\to a_n$。
+\ptnsolution
+对 $n$ 归纳，$n=1$ 显然。任选顶点 $v$，令 $U=\{x:x\to v\}$、$W=\{x:v\to x\}$。二者构成其余顶点的划分，各诱导子图仍为完全定向图。按归纳假设分别有覆盖各自全部顶点的有向路径。若两者均非空，将 $U$ 的路径、$v$、$W$ 的路径顺次连接；连接处的边方向由定义保证。若一组为空，略去该组即可。所得路径遍历全部顶点且不重复，即所求。
+\ptnproblem{B-7}{240}
+在 $1,\ldots,n$ 的一个排列 $a_1,\ldots,a_n$ 中，若 $a_i>a_j$ 对所有 $j>i$ 成立，则称 $a_i$ 为一个“大”数。求在全部 $n!$ 个排列中“大”数个数的平均值。
+\ptnsolution
+令排列均匀随机，$I_i$ 为事件 $a_i$ 是后缀 $a_i,\ldots,a_n$ 中最大数的指示变量。由于后缀中 $n-i+1$ 个互异数的位置对称，最大数位于首位的概率为 $1/(n-i+1)$。最后一个数自动符合定义。由期望线性性，平均个数为
+\[
+ \mathbb E\sum_{i=1}^n I_i=\sum_{i=1}^n\frac1{n-i+1}
+ =1+\frac12+\cdots+\frac1n.
+\]
+不需要不同位置的指示变量相互独立。
 \end{document}
