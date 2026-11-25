@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 进度：第01--09批历届试题题号齐全；第1--68届，共847个题号；第10批培训第1--21题，尚待终审。
+% 进度：第01--09批历届试题题号齐全；第1--68届，共847个题号；第10批培训第1--42题，尚待终审。
 % 编译依赖复用仓库 books/chen-zhong-contest-2024/elegantbook.cls
 \documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
 \usepackage{amsmath,amssymb,mathtools,tikz}
@@ -14,7 +14,7 @@
 \vspace{1cm}{\LARGE 1938--2007\par}
 \vspace{2cm}{\large ElegantBook 可编辑 LaTeX 整理稿\par}
 \vfill
-{\small 第一编历届试题题号齐全：已录第1--68届共847题及培训第1--21题；非原书全文复制或最终校定版。\par}
+{\small 第一编历届试题题号齐全：已录第1--68届共847题及培训第1--42题；非原书全文复制或最终校定版。\par}
 \end{titlepage}
 \frontmatter
 \chapter*{编校说明}
@@ -8561,4 +8561,232 @@ $\lfloor h/a\rfloor-\lceil-g/b\rceil+1$，其与区间长度的差的绝对值�
  \longrightarrow0.
 \]
 所以所求极限为 $1/(ab)$。该估计比原书取整误差上界4更紧，且允许较小的 $k$ 时区间内无整数。
+
+\ptntraining{22}{671--672}
+设 $a,d,r$ 为正整数，$u_k=1/\prod_{j=0}^r(a+(k+j)d)$（$k\ge0$）。求 $S=\sum_{k=0}^n u_k$，其中 $n$ 为正整数。
+\ptnsolution
+令 $v_k=1/(rd\prod_{j=0}^{r-1}(a+(k+j)d))$。通分得 $v_k-v_{k+1}=u_k$，故
+\[
+ S=\frac1{rd}\left[
+ \frac1{\prod_{j=0}^{r-1}(a+jd)}
+ -\frac1{\prod_{j=1}^{r}(a+(n+j)d)}
+ \right].
+\]
+这与原书下标平移后的望远镜求和一致；所有分母均正，$r=1$ 亦成立。
+
+\ptntraining{23}{672}
+设 $n>1$，$x_1,\ldots,x_n$ 为实数，记 $x_{ij}=x_i-x_j$。若实值函数 $F$ 对所有这样的实数组均满足
+$F(x_{12},x_{13},\ldots,x_{(n-1)n})\le\sum_{k=1}^nx_k^2$，证明当 $\sum_kx_k\ne0$ 时不等式严格成立。
+\ptnsolution
+令 $M=\sum_kx_k/n$。用 $x_k-M$ 代替 $x_k$ 不改变任何差，故
+\[
+ F\le\sum_{k=1}^n(x_k-M)^2
+ =\sum_{k=1}^nx_k^2-\frac1n\left(\sum_{k=1}^nx_k\right)^2.
+\]
+若总和非零，最后被减项严格为正，即得结论。
+
+\ptntraining{24}{672--673}
+设 $m\ge1$，实数 $a_1,\ldots,a_m$ 满足 $\sum_{n=1}^m a_n\ne0$。证明
+\[
+ \frac{\sum_{n=1}^m n a_n^2}{(\sum_{n=1}^m a_n)^2}>
+ \frac1{2\sqrt m}.
+\]
+\ptnsolution
+Cauchy--Schwarz 不等式给出
+$(\sum a_n)^2\le(\sum na_n^2)(\sum 1/n)$。又
+\[
+ \sum_{n=1}^m1/n\le1+\int_1^m\frac{dt}{t}
+ \le1+\int_1^m\frac{dt}{\sqrt t}=2\sqrt m-1<2\sqrt m.
+\]
+因为原分母非零，可以取倒数比较，得所求严格界。
+
+\ptntraining{25}{673}
+证明存在无穷多个不能表示为 $n^2+p$ 的正整数，其中 $n$ 为整数，$p$ 为素数。
+\ptnsolution
+取 $N=(3m+2)^2$，$m\ge1$。若 $N=n^2+p$，可令 $t=|n|$，则 $0\le t<3m+2$ 且
+$p=(3m+2-t)(3m+2+t)$。若 $t=0$，两因子相同且大于1，不可能为素数；若 $t>0$，素性迫使较小因子为1，即 $t=3m+1$，于是 $p=6m+3=3(2m+1)$ 仍为合数。故每个这样的 $N$ 均不可能，且它们两两不同。补足原解未单列的 $n=0$。
+
+\ptntraining{26}{673--674}
+求 $S=\sum_{n=1}^{\infty}\arctan(2/n^2)$。
+\ptnsolution
+对于 $n\ge2$，由反正切差角公式（两角均在 $(0,\pi/2)$ 且差在该区间）有
+\[
+ \arctan(2/n^2)=\arctan(1/(n-1))-\arctan(1/(n+1)).
+\]
+有限求和至 $N$ 后，余项为 $\arctan1+\arctan(1/2)-\arctan(1/N)-\arctan(1/(N+1))$。令 $N\to\infty$，再加首项 $\arctan2$，由 $\arctan2+\arctan(1/2)=\pi/2$ 得 $S=3\pi/4$。有限部分和同时证明收敛。
+
+\ptntraining{27}{674}
+设 $p_1,\ldots,p_n$ 为互异整数（$n\ge1$），$f_n(x)=\prod_{i=1}^n(x-p_i)$。证明 $g_n(x)=f_n(x)^2+1$ 不能分解为两个非常数整系数多项式的积。
+\ptnsolution
+若 $g_n=hk$，则两因子在实轴无根且同号；同时变号后可设均正。因 $g_n(p_i)=1$ 且因子取整数值，必有 $h(p_i)=k(p_i)=1$。两个非常数多项式 $h-1,k-1$ 都有至少 $n$ 个不同根，故 $\deg h,\deg k\ge n$；次数之和为 $2n$，只能均为 $n$。于是 $h=1+af_n,k=1+bf_n$，其中 $a,b$ 为非零整数。代回并比较最高次项得 $ab=1$，再消去平方项得 $a+b=0$，矛盾。原书题面首处下标上限印作 $p$，按 $n$ 个根的条件统一为 $n$。
+
+\ptntraining{28}{675}
+甲、乙比赛，甲胜、乙胜、平局的概率分别为 $p,q,r$，$p+q+r=1$。初始甲有 $m$ 元、乙有 $n$ 元（均为正整数），每场胜方从负方取1元，直至一方输光。求甲赢得全部钱的概率。
+\ptnsolution
+按原解所用模型，假设各场独立且概率恒定。记 $L=m+n$，$u(k)$ 为甲有 $k$ 元时最终全胜概率。若 $p+q>0$，游戏几乎必然终止：取一个正概率的非平局方向，连续 $L$ 次出现该方向必导致吸收，每块 $L$ 场的吸收机会有统一正下界。因此
+\[
+ u(0)=0,\quad u(L)=1,\quad
+ p u(k+1)-(p+q)u(k)+q u(k-1)=0.
+\]
+若 $p,q>0$，令 $\Delta_k=u(k)-u(k-1)$，得 $\Delta_{k+1}=(q/p)\Delta_k$。归一化 $\sum_{k=1}^L\Delta_k=1$ 后得
+\[
+ u(m)=\begin{cases}
+ m/L,&p=q>0,\\
+ (1-(q/p)^m)/(1-(q/p)^L),&p,q>0,\ p\ne q.
+ \end{cases}
+\]
+若 $p=0<q$ 则为0，若 $q=0<p$ 则为1；若 $p=q=0$，比赛永不结束，甲赢得全部钱的事件概率为0。原书差分式改用 $a,b,c$，这里统一为题面符号并补边界情形。
+
+\ptntraining{29}{675--676}
+设 $f$ 为首一 $n$ 次复系数多项式，根为 $x_1,\ldots,x_n$，判别式 $D(f)=\prod_{i<j}(x_i-x_j)^2$。求 $f(x^2)$ 的判别式。
+\ptnsolution
+任取 $s_i$ 满足 $s_i^2=x_i$，则 $f(x^2)$ 的根（计重数）为 $s_i,-s_i$。同一对的贡献为 $(2s_i)^2=4x_i$；不同两对 $i,j$ 的四个平方差之积为
+$(s_i-s_j)^4(s_i+s_j)^4=(x_i-x_j)^4$。因此
+\[
+ D(f(x^2))=4^n\prod_i x_i\,D(f)^2
+ =(-1)^n4^nf(0)D(f)^2.
+\]
+重根或零根时两侧均为零，公式仍成立。原题称用 $D(f)$ 表示，但原解实际还需 $f(0)$；仅知判别式不足以确定答案，例如 $f(x)=x-a$ 的判别式恒为1而结果为 $4a$。
+
+\ptntraining{30}{676}
+证明每个正整数 $n$ 都存在恰含 $n$ 个格点的平面圆盘。
+\ptnsolution
+取圆心 $P=(\sqrt2,1/3)$。若两个格点 $(x_1,y_1),(x_2,y_2)$ 到 $P$ 的距离相同，平方展开后有 $2\sqrt2(x_2-x_1)$ 等于一个有理数，故 $x_1=x_2$。再得 $(y_2-y_1)(y_2+y_1-2/3)=0$，而后一因子非零，所以 $y_1=y_2$。于是不同格点的距离互异。每个有界圆盘内格点有限，且半径趋于无穷时格点数无界，故可将距离从小到大列出。取半径严格介于第 $n$ 和第 $n+1$ 小距离之间，开、闭圆盘都恰含 $n$ 个格点，且无边界格点。
+
+\ptntraining{31}{677}
+设 $n$ 为非负整数，求 $x+2y+2z=n$ 的非负整数解组数 $S(n)$。
+\ptnsolution
+令 $m=\lfloor n/2\rfloor$。每一对 $y,z\ge0$ 且 $y+z=t\le m$ 唯一确定 $x=n-2t$，共有 $t+1$ 对。因此
+\[
+ S(n)=\sum_{t=0}^m(t+1)=\frac{(m+1)(m+2)}2
+ =\begin{cases}
+ n(n+6)/8+1,&n\text{ 偶},\\
+ (n+1)(n+3)/8,&n\text{ 奇}.
+ \end{cases}
+\]
+与原书生成函数展开一致，包括 $n=0$。
+
+\ptntraining{32}{677--678}
+设整数 $n\ge2$，$a>0$。求在 $(0,a)$ 上有界且满足
+\[
+ f(x)=\frac1{n^2}\sum_{j=0}^{n-1}f((x+ja)/n)
+\]
+的全部函数。
+\ptnsolution
+所有参数 $(x+ja)/n$ 均在 $(0,a)$ 内。设 $M=\sup_{0<x<a}|f(x)|<\infty$，则由方程 $|f(x)|\le M/n$，取上确界得 $M\le M/n$，故 $M=0$。零函数满足方程，且是唯一有界解；不要求连续性。
+
+\ptntraining{33}{678--679}
+在闭区间 $I=[a,b]$（$a<b$）上，Riccati 方程 $y'=y^2+q(x)y+r(x)$ 有四个解 $y_1,y_2,y_3,z$，任意两解在每点均不相等。证明存在常数 $k$ 使
+\[
+ z=\frac{y_1(ky_2-y_3)+(1-k)y_2y_3}
+          {(k-1)y_1+y_2-ky_3}.
+\]
+\ptnsolution
+任两解 $u,v$ 满足 $(u-v)'=(u-v)(u+v+q)$。因为各差不为零，交比
+$K=(y_1-y_2)(y_3-z)/((y_1-y_3)(y_2-z))$ 定义良好且非零。计算 $K'/K$，四个对数导数相消：
+\[
+ (y_1+y_2+q)+(y_3+z+q)-(y_1+y_3+q)-(y_2+z+q)=0.
+\]
+因此 $K=k$ 为常数，且 $k\ne1$，否则交比等式化为 $(y_1-z)(y_3-y_2)=0$。解该交比方程即得题式。分母不可能为零：若 $(y_1-y_2)=k(y_1-y_3)$，交比等式便推出 $(y_1-y_2)(y_3-y_2)=0$，矛盾。此处补原书未单独验证的分母条件。
+
+\ptntraining{34}{679--680}
+设 $a_n$ 为保持因子顺序的乘积 $b_1\cdots b_n$ 的完全二元加括号方式数，$n\ge2$；如 $a_2=1,a_3=2$。求 $a_n$。
+\ptnsolution
+置 $a_1=1$。最外层乘法将因子唯一分为前 $i$ 个和后 $n-i$ 个，故 $a_n=\sum_{i=1}^{n-1}a_i a_{n-i}$。在形式幂级数环中令 $A(x)=\sum_{n\ge1}a_nx^n$，得到 $A=x+A^2$。取常数项为零的分支，
+\[
+ A(x)=\frac{1-\sqrt{1-4x}}2,\qquad
+ a_n=\frac1n\binom{2n-2}{n-1}
+ =\frac{2^{n-1}(2n-3)!!}{n!}\quad(n\ge2).
+\]
+这是 Catalan 数 $C_{n-1}$；使用形式二项式展开无需预先证明级数收敛。
+
+\ptntraining{35}{680--681}
+求 $\lim_{y\to0}y^{-1}\int_0^\pi\tan(y\sin x)\,dx$。
+\ptnsolution
+定义连续函数 $h(t)=\tan(t)/t$（$t\ne0$），$h(0)=1$，在 $|t|<\pi/2$ 内连续。因为 $|y\sin x|\le|y|$，$h(y\sin x)\to1$ 在 $[0,\pi]$ 上一致成立。故
+\[
+ \frac1y\int_0^\pi\tan(y\sin x)\,dx
+ =\int_0^\pi\sin x\,h(y\sin x)\,dx\longrightarrow2.
+\]
+此证明同时处理左右极限及 $\sin x=0$ 的端点；原书使用三次误差上界，本稿采用连续性的一致估计。
+
+\ptntraining{36}{681--682}
+设 $0<\varepsilon<1$，证明存在无穷多个整数 $n$ 满足 $\cos n\ge1-\varepsilon$。
+\ptnsolution
+由 Dirichlet 逼近定理，对于无理数 $2\pi$，存在无穷多个正整数 $k$ 及整数 $n$ 满足 $|2\pi k-n|<1/k$。为完整说明，可将 $0,2\pi,\ldots,Q(2\pi)$ 的分数部分置于 $Q$ 个等长区间，得到 $1\le k\le Q$ 及 $|2\pi k-n|<1/Q\le1/k$；无理性使所得 $k$ 随 $Q$ 无界，否则有限个非零误差不可能趋于零。由 $1-\cos t\le t^2/2$，
+$1-\cos n=1-\cos(n-2\pi k)<1/(2k^2)$，对充分大的 $k$ 即小于 $\varepsilon$，且相应 $n$ 无界。
+原书引用 Hurwitz 定理，但将对 $\pi$ 的逼近直接改写为对 $2\pi$ 的逼近不等价；应直接逼近 $2\pi$。此处使用上述初等逼近替代。
+
+\ptntraining{37}{682}
+求处处可微函数 $f:\mathbb R\to\mathbb R$，使对所有实数 $x,y$ 且 $xy\ne1$ 有
+\[
+ f(x)+f(y)=f((x+y)/(1-xy)).
+\]
+\ptnsolution
+取 $y=0$ 得 $f(0)=0$。对 $y$ 在0处求导得到 $f'(0)=(1+x^2)f'(x)$，故 $f(x)=C\arctan x$，其中 $C=f'(0)$。
+然而原书断言任意常数 $C$ 均可，忽略反正切主值的分支。取 $x=y=2$，由
+$2\arctan2=\pi+\arctan(-4/3)$，原方程要求 $C\pi=0$，即 $C=0$。反之零函数显然满足全域方程，故唯一解为 $f\equiv0$。若只在 $xy<1$ 上要求等式，则原书所列常数倍反正切才均为解。
+
+\ptntraining{38}{682--683}
+在半径为 $R>0$ 的圆内或圆周上取点 $X$，过 $X$ 作互相垂直的弦 $AC,BD$。允许圆周上的退化弦。求 $S=|AC|+|BD|$ 的最大、最小值。
+\ptnsolution
+取圆心为原点、两弦平行于坐标轴，$X=(r,s)$，则 $r^2+s^2\le R^2$。弦长和为
+$S=2(\sqrt{R^2-r^2}+\sqrt{R^2-s^2})$。每个根式不超过 $R$，故 $S\le4R$，在圆心处取等。另一方面
+\[
+ (S/2)^2\ge (R^2-r^2)+(R^2-s^2)\ge R^2.
+\]
+故 $S\ge2R$，等号恰在 $r^2+s^2=R^2$ 且至少一个根式为零时成立，即一弦为直径、另一弦退化。故最小值 $2R$，最大值 $4R$。
+
+\ptntraining{39}{684}
+对 $n\ge1$，定义集合
+\[
+ A_n=\begin{cases}
+ \{0,2,4,\ldots\},&n\text{ 偶},\\
+ \{0,3,6,\ldots,3(n-1)/2\},&n\text{ 奇}.
+ \end{cases}
+\]
+问 $\bigcup_{n\ge1}\bigcap_{k\ge1}A_{n+k}=\bigcap_{n\ge1}\bigcup_{k\ge1}A_{n+k}$ 是否成立。
+\ptnsolution
+记 $X=2\mathbb Z_{\ge0},Y=3\mathbb Z_{\ge0}$。偶下标集合恒为 $X$，奇下标集合递增且并为 $Y$。任一尾部的并集为 $X\cup Y$，故右边为 $X\cup Y$。任一尾部的交集为 $X$ 与该尾部最早奇下标集合的交；再对所有尾部取并得 $X\cap Y=6\mathbb Z_{\ge0}$。由于 $2$ 在右边而不在左边，故不成立。
+
+\ptntraining{40}{684--685}
+独立重复试验，每次成功概率为 $p$，失败概率为 $q=1-p$，直到连续 $n$ 次成功（$n\ge1$）为止。令 $X$ 为所需试验次数，$p_k=\Pr(X=k)$，求概率生成函数 $P(x)=\sum_{k\ge0}p_kx^k$。
+\ptnsolution
+对 $0<p\le1$，连续 $n$ 次成功的等待时间几乎必然有限，因为分成不交的 $n$ 次试验块，各块全成功的概率为 $p^n>0$。若前 $n$ 次均成功，贡献 $(px)^n$；否则首次失败前有 $j$ 次成功（$0\le j<n$），贡献 $q p^j x^{j+1}$，失败后由独立性重新开始。故对 $|x|<1$，
+\[
+ P(x)=(px)^n+qx\sum_{j=0}^{n-1}(px)^j P(x).
+\]
+解得
+\[
+ P(x)=\frac{(px)^n}{1-qx\sum_{j=0}^{n-1}(px)^j}
+ =\frac{(1-px)p^n x^n}{1-x+qp^n x^{n+1}}.
+\]
+这与原书直接求和结果一致。$p=1$ 时 $P(x)=x^n$；$p=0$ 时 $X=\infty$ 几乎必然，有限次数的概率全为零，此时级数为0而非通常归一化的概率生成函数。
+
+\ptntraining{41}{686--688}
+凸四边形 $ABCD$ 内接于圆，边长依次为 $a,b,c,d$。用这四个边长表示外接圆半径。
+\ptnsolution
+令 $\theta=\angle ABC$、$e=|AC|$，则 $\angle CDA=\pi-\theta$。由余弦定理
+$e^2=a^2+b^2-2ab\cos\theta=c^2+d^2+2cd\cos\theta$，故
+\[
+ \cos\theta=\frac{a^2+b^2-c^2-d^2}{2(ab+cd)},\quad
+ e^2=\frac{(ac+bd)(ad+bc)}{ab+cd}.
+\]
+由正弦定理 $R=e/(2\sin\theta)$，其中 $\sin\theta>0$。代入并因式分解得
+\[
+ R=\sqrt{\frac{(ab+cd)(ac+bd)(ad+bc)}
+ {(-a+b+c+d)(a-b+c+d)(a+b-c+d)(a+b+c-d)}}.
+\]
+凸非退化四边形的每条边严格小于其余三边之和，分母为正。此证明保留原书余弦定理消元，直接应用正弦定理，避免原书预备引理中对钝角三角形的余弦符号选择问题。
+
+\ptntraining{42}{688}
+设 $ABCD$ 为凸四边形，在各边外侧分别作等腰直角三角形 $APB,BQC,CRD,DSA$，直角顶点分别为 $P,Q,R,S$。证明 $PR$ 和 $QS$ 长度相等且垂直。
+\ptnsolution
+按原书解答的向外作图约定，将四边形顶点依顺时针排列，对应复数 $a,b,c,d$。每个外侧直角顶点由边中点沿外法向移动半边长得到，故
+\[
+ p=\frac{1-i}{2}(a+ib),\quad q=\frac{1-i}{2}(b+ic),
+ \quad r=\frac{1-i}{2}(c+id),\quad s=\frac{1-i}{2}(d+ia).
+\]
+因而 $q-s=-i(p-r)$，即两线段长度相等、方向相差直角。对凸四边形，$p=r$ 不可能：否则由式子得 $a-c=-i(b-d)$，而顺时针排列的凸四边形两条定向对角线 $c-a,d-b$ 的有向行列式为负，这一等式却要求它为正。故两线段均非零。
+原书题面仅写点在四边形外面，若不要求在相应边的外侧则结论未必成立。例如取矩形 $(0,0),(4,0),(4,1),(0,1)$，令 $P=(2,2)$（在矩形外却在边 $AB$ 的内侧半平面），其余三点向外作得 $Q=(4.5,0.5),R=(2,3),S=(-0.5,0.5)$，则 $PR=1,QS=5$。故正文明确原解实际使用的外侧约定。
 \end{document}
