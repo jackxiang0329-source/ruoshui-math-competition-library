@@ -4,14 +4,17 @@
 \ex{1}{194}
 计算 $\int_0^\infty xe^{-x}/(1+e^{-x})^2dx$。
 \sol 被积式非负且不超过 $xe^{-x}$，故收敛。利用 $(1/(1+e^x))'=-e^{-x}/(1+e^{-x})^2$，在有限区间分部积分，边界项 $-x/(1+e^x)$ 两端趋零。剩余 $\int_0^\infty (1+e^x)^{-1}dx=[-\ln(1+e^{-x})]_0^\infty=\ln2$。
+\par\noindent\textbf{独立复核补注} 边界项满足 $0\le R/(1+e^R)\le Re^{-R}\to0$；因此先作有限区间分部积分再令 $R\to\infty$，不存在未定式相减。
 \ex{2}{194--195}
 计算 $I=\int_0^\infty t^{-1/2}e^{-(t+1/t)}dt$。
 \sol 两端由指数衰减可积。置 $t=x^2$，$I=2e^{-2}\int_0^\infty e^{-(x-1/x)^2}dx$。记后一积分为 $J$，倒数换元也给 $J=\int_0^\infty x^{-2}e^{-(x-1/x)^2}dx$。相加，利用 $u=x-1/x$ 严格递增且值域为实轴，得 $2J=\int_{\mathbb R}e^{-u^2}du=\sqrt\pi$，故 $I=e^{-2}\sqrt\pi$。Gaussian 积分可由非负二重积分和极坐标求得：平方为 $2\pi\int_0^\infty re^{-r^2}dr=\pi$，正根确定。
+\par\noindent\textbf{独立复核补注} 倒数换元在截断区间 $[\varepsilon,R]$ 中使上下限反向，取极限后得到第二个 $J$ 表达式。$u=x-1/x$ 的导数 $1+x^{-2}>0$，故相加正好消除 Jacobian。
 \ex{3}{195}
 计算 $\int_1^\infty\{x\}x^{-3}dx$，其中 $\{x\}=x-\lfloor x\rfloor$。
 \sol 由 $0\le\{x\}<1$ 得绝对收敛。逐段有
 $\int_k^{k+1}(x-k)x^{-3}dx=\frac12(1/k-1/(k+1)-1/(k+1)^2)$。
 从 $k=1$ 求和，望远镜和及 Basel 公式 $\sum k^{-2}=\pi^2/6$ 给 $1-\pi^2/12$。尾段积分不超过 $\int_N^\infty x^{-3}dx$，故整数截断与一般截断极限一致。
+\par\noindent\textbf{独立复核补注} 对整数截断 $N+1$，部分和为 $\frac12[1-1/(N+1)-\sum_{j=2}^{N+1}j^{-2}]$，故用 Basel 公式得到 $1-\pi^2/12$；非整数截断误差至多 $1/(2N^2)$。
 \ex{4}{195--196}
 已知 $f(x^2-1)=\ln(x^2/(x^2-2))$，且 $f(\varphi(x))=\ln x$，求 $\int_0^2\varphi'(x)/(4+\varphi(x)^2)dx$。
 \sol 第一式在实对数自然定义域 $x^2>2$ 仅确定 $f(u)=\ln((u+1)/(u-1))$ 于 $u>1$，不能据此推断 $u<-1$ 的值。若采用原书意图，即将该公式延拓到 $|u|>1$，且 $x\ne1$，则 $\varphi(x)=(x+1)/(x-1)$ 唯一。代入被积式为 $-2/[4(x-1)^2+(x+1)^2]$，在 $x=1$ 甚至可去。分段积分得到
@@ -20,11 +23,13 @@ $\int_k^{k+1}(x-k)x^{-3}dx=\frac12(1/k-1/(k+1)-1/(k+1)^2)$。
  =\frac12(\arctan8-\pi).
 \]
 但原条件并未指定此延拓。反例：在 $u>1$ 保持原公式，在 $u\le1$ 定义 $f(u)=u-1$；取 $\varphi(x)=1+\ln x$（$0<x<1$），$\varphi(1)=1$，$\varphi(x)=(x+1)/(x-1)$（$x>1$）。满足两复合关系在其自然定义域成立，且分别在积分分段可导。第一段积分变为 $\frac12\arctan(1/2)+\pi/4$，与原书值相差 $\pi/2$，第二段不变。故原条件下按分段反常积分理解无唯一答案；若要求 $\varphi$ 全区间可导，还须重新明确题设。上述原书数值仅为指定延拓和分支后的答案。
+\par\noindent\textbf{独立复核补注} 指定延拓后，反正切原函数必须分别取左右极限：$\varphi(0^+)=-1,\varphi(1^-)=-\infty,\varphi(1^+)=+\infty,\varphi(2)=3$。两段各自收敛，不能将跨越无穷的 $\varphi$ 当作普通连续换元。反例第一段 $\varphi(0^+)=-\infty,\varphi(1^-)=1$，其值与指定延拓不同。
 \ex{5}{196}
 计算 $I=\int_0^{\pi/2}\sqrt{\tan x}\,dx$。
 \sol 右端被积式等价于 $(\pi/2-x)^{-1/2}$，可积；左端连续延拓。反射 $x\mapsto\pi/2-x$ 得 $I=\int\sqrt{\cot x}$，相加取半并置 $u=\sqrt{\tan x}$，得
 $I=\int_0^\infty(1+u^2)/(1+u^4)du$。
 再置 $v=u-1/u$，得 $\int_{\mathbb R}dv/(v^2+2)=\pi/\sqrt2$。
+\par\noindent\textbf{独立复核补注} 由 $v=u-1/u$ 有 $dv=(1+u^{-2})du$，而 $v^2+2=u^2+u^{-2}$，所以 $dv/(v^2+2)=(1+u^2)du/(1+u^4)$；$v$ 从负无穷严格增至正无穷。
 \ex{6}{196--197}
 计算 $\int_0^{\pi/4}\ln\sin2x\,dx$。
 \sol $\ln\sin t=\ln t+o(1)$ 于零端，故绝对可积。记 $J=\int_0^{\pi/2}\ln\sin t\,dt$，反射得 $J=\int_0^{\pi/2}\ln\cos t\,dt$。二者相加，$2J=\int_0^{\pi/2}\ln\sin2t\,dt-(\pi/2)\ln2=J-(\pi/2)\ln2$（倍角及关于 $\pi/2$ 对称）。故原积分 $J/2=-(\pi/4)\ln2$。先证收敛才可进行反常积分加法。
@@ -34,42 +39,54 @@ $I=\int_0^\infty(1+u^2)/(1+u^4)du$。
 \ex{8}{197}
 计算 $\int_0^\infty dx/[x^3(e^{\pi/x}-1)]$。
 \sol 倒数换元 $u=1/x$ 得 $\int_0^\infty u/(e^{\pi u}-1)du$。零端极限 $1/\pi$，无穷端指数衰减。对 $u>0$ 展开 $u\sum_{k\ge1}e^{-k\pi u}$，各项非负，单调收敛定理保证逐项积分合法（或有限截断后用原可积函数支配）。$\int_0^\infty ue^{-k\pi u}du=1/(k\pi)^2$，故答案 $1/6$。
+\par\noindent\textbf{独立复核补注} 在 $u>0$ 有 $e^{\pi u}-1\ge\pi u$，故零端有界；当 $u\ge1$ 时 $u/(e^{\pi u}-1)\le(1-e^{-\pi})^{-1}ue^{-\pi u}$，这给出支配函数的显式尾界。
 \ex{9}{197--198}
 讨论 $\int_0^{\pi/2}dx/(\sin^px\cos^qx)$ 的收敛性（$p,q>0$）。
 \sol 在 $\pi/4$ 分割。零端被积式等价于 $x^{-p}$，右端等价于 $(\pi/2-x)^{-q}$，故当且仅当 $p<1,q<1$ 同时成立时收敛，其余发散至正无穷。两个端点不得相互抵消。
+\par\noindent\textbf{独立复核补注} 若 $p=1$ 或 $q=1$，对应端点是对数发散；若超过1则为幂次发散。两个端点必须各自检验，即使引入对称截断也不会改变非负积分的发散结论。
 \ex{10}{198--199}
 讨论 $\int_0^1\sqrt[m]{\ln^2(1-x)}/\sqrt[n]x\,dx$（正整数 $m,n$）。
 \sol 零端等价于 $x^{2/m-1/n}$，指数严格大于 $-1$（即使 $n=1$ 也成立）。右端令 $s=1-x$，$x^{-1/n}$ 有界，$\int_0^{1/2}|\ln s|^{2/m}ds$ 置 $s=e^{-t}$ 化为指数衰减积分，故收敛。对正实参数推广的充要条件为 $2/m-1/n>-1$。
 \ex{11}{199}
 $I(n)=\int_0^\infty\ln x/(a^2+x^n)dx$（$a,n>0$），讨论敛散性并求 $I(2)$。
 \sol 零端绝对值被 $a^{-2}|\ln x|$ 控制，恒可积。无穷端等价于 $x^{-n}\ln x$；$n>1$ 时用 $\ln x=O(x^\varepsilon)$、$0<\varepsilon<n-1$ 得收敛，$n\le1$ 时最终下界为常数倍 $1/x$，发散。$n=2$ 置 $x=at$，得 $a^{-1}[(\pi/2)\ln a+\int_0^\infty\ln t/(1+t^2)dt]$；后一积分绝对收敛，分于1后倒数换元相消。答案 $\pi\ln a/(2a)$。
+\par\noindent\textbf{独立复核补注} 当 $n>1$ 取 $\varepsilon=(n-1)/2$ 可使无穷端比较指数 $-n+\varepsilon<-1$；$n=1$ 时 $\ln x/x$ 的积分发散。$n=2$ 时倒数换元使 $\int_1^\infty\ln t/(1+t^2)dt=-\int_0^1\ln t/(1+t^2)dt$。
 \ex{12}{200}
 $f\in C^1[0,\infty),f(0)>0,f'\ge0$，且 $\int_0^\infty dx/(f+f')$ 收敛。证 $\int_0^\infty dx/f$ 收敛。
 \sol $f\ge f(0)>0$，任意 $N>0$，
 $0\le\int_0^N(1/f-1/(f+f'))=\int_0^N f'/[f(f+f')]\le\int_0^N f'/f^2=1/f(0)-1/f(N)<1/f(0)$。
 故 $\int_0^N1/f$ 单调有界，收敛。差值未必对每个 $N$ 严格正，因 $f$ 可能在初始区间恒定。反向由逐点比较立即成立。
+\par\noindent\textbf{独立复核补注} 从有限区间估计可直接得到 $\int_0^\infty 1/f\le\int_0^\infty1/(f+f')+1/f(0)$；反向比较成立，因此两积分收敛性等价。
 \ex{13}{200--201}
 证明 $\int_0^\infty\sin x/x\,dx$ 不绝对收敛。
 \sol 零端连续延拓。对 $B>A>0$，分部积分给 $|\int_A^B\sin x/x\,dx|\le 2/A$，故由 Cauchy 准则收敛。另一方面 $\int_{k\pi}^{(k+1)\pi}|\sin x|/x\,dx\ge2/[(k+1)\pi]$，调和级数发散，故为条件收敛。
+\par\noindent\textbf{独立复核补注} 有限尾段分部积分给 $|\int_A^B\sin x/x\,dx|\le 1/A+1/B+\int_A^B x^{-2}dx=2/A$，这是对任意 $B>A$ 的一致 Cauchy 界，而非仅沿整数倍 $\pi$ 收敛。
 \ex{14}{201}
 $f$ 在 $[0,\infty)$ 非负可导，$f(0)=0,f'\le1/2$，且 $\int_0^\infty f$ 收敛。证 $\alpha>1$ 时 $\int_0^\infty f^\alpha\le(\int_0^\infty f)^{(\alpha+1)/2}$，并收敛。
 \sol 令 $A(t)=\int_0^t f$，则 $(A-f^2)'=f(1-2f')\ge0$，初值为0，故 $f^2\le A$。设 $\beta=(\alpha+1)/2>1$，有 $f^\alpha=f(f^2)^{\beta-1}\le A'A^{\beta-1}$。在 $[0,T]$ 积分得更强界 $\int_0^T f^\alpha\le A(T)^\beta/\beta$。令 $T\to\infty$ 即得。无需假设 $f'$ 连续或 $f$ 单调。
+\par\noindent\textbf{独立复核补注} 在 $A=0$ 的点，$f^2\le A$ 迫使 $f=0$，且 $\beta>1$ 保证 $A^{\beta-1}$ 连续，链式积分公式在这些点仍有效。若 $A(\infty)>0$，较强界中的 $1/\beta<1$ 还给题设严格号。
 \ex{15}{201}
 $f\in C^1(\mathbb R)$ 有界，$|f-f'|\le1$，证 $|f|\le1$。
 \sol $(e^{-x}f)'=e^{-x}(f'-f)$，对 $R>t$ 积分取绝对值，有 $|e^{-R}f(R)-e^{-t}f(t)|\le e^{-t}-e^{-R}$。有界性使首项趋0，故 $|f(t)|\le1$。常函数 $\pm1$ 取等。
+\par\noindent\textbf{独立复核补注} 也可写 $f(t)=\int_t^\infty e^{t-x}(f(x)-f'(x))dx$，其核质量为1，故 $|f(t)|\le1$。有界条件不可省，例如 $f=e^x$ 满足 $f-f'=0$ 却无界。
 \ex{16}{202}
 $f>0$ 在实轴连续，且对任意实数 $t$ 有 $\int_{\mathbb R}e^{-|t-x|}f(x)dx\le1$，证 $a<b$ 时 $\int_a^bf\le(b-a)/2+1$。
 \sol 在有限矩形交换积分，记 $K(t)=\int_a^b e^{-|t-x|}f(x)dx\le1$。则
 $\int_a^b K(t)dt=\int_a^b(2-e^{a-x}-e^{x-b})f(x)dx$。
 两端权积分分别为 $K(a),K(b)\le1$，故 $2\int_a^bf=\int_a^bK+K(a)+K(b)\le b-a+2$。实际上 $f>0$ 保证每个 $K(t)<1$。
+\par\noindent\textbf{独立复核补注} 外部积分严格正是因为 $f$ 连续严格正且核处处正；故 $K(a),K(b)<1$，实际对每个有限非退化区间有 $\int_a^b f<(b-a)/2+1$。交换的仅是有限矩形上的连续积分。
 \ex{17}{202--203}
 若 $\int_a^\infty f$ 收敛且 $f$ 单调，证明 $f(x)=o(1/x)$。
 \sol 不妨非增（否则取 $-f$）。若某点为负，则其后恒不超过该负值，积分发散，故 $f\ge0$。当 $x/2\ge a$，$0\le xf(x)/2\le\int_{x/2}^x f\to0$，由 Cauchy 准则得结论。
+\par\noindent\textbf{独立复核补注} 若 $f$ 单调非减，改对 $-f$ 应用同一论证；原积分收敛迫使非增情形 $f\ge0$，所以这里不需要预设绝对收敛。
 \ex{18}{203}
 $f\ge0$ 于 $[0,\infty)$ 可导，$|f'|\le2$，且 $\int_0^\infty f$ 收敛，问 $f(x)\to0$ 是否成立？
 \sol 成立。任意 $x$，设 $h=f(x)/2$，中值定理给 $f(x+t)\ge f(x)-2t$（$0\le t\le h$），故 $\int_x^\infty f\ge f(x)^2/4$。尾积分趋0，直接得全变量极限而非仅某子列。若去掉斜率界，可取中心 $n$、半宽 $1/(10n^2)$ 的互不相交的高度1光滑紧支撑峰之和，面积总和有限，但 $f(n)=1$，故结论不再成立。
+\par\noindent\textbf{独立复核补注} 斜率界还给定量尾估计 $f(x)\le2\sqrt{\int_x^\infty f}$。若将2换为一般 Lipschitz 常数 $L>0$，同理得 $f(x)^2\le2L\int_x^\infty f$；$L=0$ 时可积常函数只能为零。
 \ex{19}{203--204}
 $f$ 为实轴连续的 $T>0$ 周期函数，证 $\lim_{n\to\infty} n\int_n^\infty f(x)x^{-2}dx=T^{-1}\int_0^T f$。
 \sol 记 $\mu=T^{-1}\int_0^T f$，$G(x)=\int_0^x(f-\mu)$ 为连续周期函数，故有界。对 $R>n>0$ 分部积分并取极限，
 $\int_n^\infty(f-\mu)x^{-2}dx=-G(n)n^{-2}+2\int_n^\infty G(x)x^{-3}dx$，
 绝对值不超过 $2\|G\|_\infty/n^2$。乘 $n$ 趋0，而 $n\int_n^\infty\mu x^{-2}dx=\mu$。原积分因 $f$ 有界而绝对收敛。
+
+\par\noindent\textbf{独立复核补注} 误差界可直接写成 $|n\int_n^\infty f(x)x^{-2}dx-\mu|\le2\|G\|_\infty/n$，所以 $n$ 可推广为任意趋于正无穷的实参数。
