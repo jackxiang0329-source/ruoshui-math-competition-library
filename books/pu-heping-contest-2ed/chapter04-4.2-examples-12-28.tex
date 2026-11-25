@@ -3,61 +3,79 @@
 \ex{12}{224}
 $f$ 在 $(1,1)$ 可微，$f(1,1)=1,f_x(1,1)=2,f_y(1,1)=3$，$\varphi(x)=f(x,f(x,x))$，求 $(\varphi^3)'(1)$。
 \sol 内层 $g(x)=f(x,x)$ 在1可微，$g(1)=1,g'(1)=2+3=5$。外层链式法则给 $\varphi(1)=1,\varphi'(1)=2+3\cdot5=17$，故答案51。只需在指定点可微，不需邻域处处可微。
+\par\noindent\textbf{独立复核补注} 外层增量为 $(h,5h+o(|h|))$，其范数为 $O(|h|)$，故可微展开给 $\varphi(1+h)=1+17h+o(|h|)$；再立方得到 $1+51h+o(|h|)$，验证不依赖邻域偏导连续性。
 \ex{13}{224--225}
 $f\in C^1$，$z=f(u,v)$，$u=x^2-y^2,v=\cos(xy)$，$x=\rho\cos\varphi,y=\rho\sin\varphi$。证 $\cos\varphi\,z_\rho-\rho^{-1}\sin\varphi\,z_\varphi=2xf_u-yf_v\sin(xy)$。
 \sol $\rho>0$ 时链式法则给 $z_\rho=z_x\cos\varphi+z_y\sin\varphi$，$z_\varphi=\rho(-z_x\sin\varphi+z_y\cos\varphi)$。左边恰为 $z_x$，再按 $u,v$ 求导即证。$\rho=0$ 的极坐标表达式本身无定义。
+\par\noindent\textbf{独立复核补注} 极坐标逆变换的 Jacobian 为 $\rho$，故仅在 $\rho>0$ 可反解两个偏导；直接相消 $z_y$ 项给 $z_x$，不要求在极点人为选定角坐标。
 \ex{14}{225}
 $u=f(x,y,z)$ 可微，若 $f_x/x=f_y/y=f_z/z$，证 $u$ 仅依赖 $r=\sqrt{x^2+y^2+z^2}$。
 \sol 在全空间或完整球壳上，若条件解释为 $\nabla f$ 与位置向量平行，则沿每条球面上的光滑弧 $\gamma$ 有 $(f\circ\gamma)'=\nabla f\cdot\gamma'=0$，由球面道路连通性得每个球面上恒定。若原比值条件仅在 $xyz\ne0$ 有意义，则同一球面的每个开卦限内恒定；连续性使相邻卦限的常数在公共边界一致。原点单独赋值。若定义域仅是若干卦限的并且不含坐标面，各连通分支可有不同径向函数，故全局结论须相应定义域条件。
+\par\noindent\textbf{独立复核补注} 若定义域为完整球壳且只在 $xyz\ne0$ 给比值条件，对固定半径，球面被三坐标面分成八个连通开球面片；各片相邻关系连通，连续性使相邻片常数一致。原点处不使用任何除以坐标的表达式。
 \ex{15}{225--226}
 $f\in C^1$，$xf_x=kyf_y$，$k$ 为正整数，$f(1,1)=1$，求 $f(10,10^{-k})$。
 \sol 沿 $\gamma(t)=(t,t^{-k})$（$1\le t\le10$），链式法则给 $(f\circ\gamma)'=f_x-kt^{-k-1}f_y=0$。故所求为1。一般在 $x>0$ 的特征曲线 $x^ky=C$ 上函数恒定；不混淆原坐标与新坐标的偏导。
+\par\noindent\textbf{独立复核补注} 曲线参数 $t>0$ 保证 $t^{-k}$ 合法，且 $x^ky$ 沿曲线恒为1。须假定该整段特征曲线在定义域内；若只给零散局部定义域，不能跨域比较函数值。
 \ex{16}{226}
 $z\in C^2$，在变换 $u=x+a\sqrt y,v=x+2\sqrt y$ 下，将 $z_{xx}-yz_{yy}-z_y/2=0$ 化为 $z_{uv}=0$，求 $a$。
 \sol 在 $y>0$，令 $t=\sqrt y$，则 $y\partial_y^2+\frac12\partial_y=\frac14\partial_t^2$。在 $(x,t)$ 坐标，$\partial_x=\partial_u+\partial_v,\partial_t=a\partial_u+2\partial_v$，故原算子为 $(1-a^2/4)\partial_u^2+(2-a)\partial_u\partial_v$。需 $a^2=4,a\ne2$（后者也保证 Jacobian 非零），答案 $a=-2$。此时算子等于 $4\partial_u\partial_v$。在完整 $y>0$ 半平面上解为 $F(x-2\sqrt y)+G(x+2\sqrt y)$，其中 $F,G\in C^2$；在一般局部区域按坐标邻域理解。$y=0$ 不能直接使用该坐标变换。
+\par\noindent\textbf{独立复核补注} Jacobian $\partial(u,v)/\partial(x,t)=2-a$；当 $a=2$ 时两个新变量相同，不能把原方程变成二变量偏微分方程。$a=-2$ 时像域为 $v>u$，固定 $u$ 的 $v$ 截面为连通半轴，所以 $z_{uv}=0$ 确能推出全域的 $F(u)+G(v)$。
 \ex{17}{226--227}
 $\varphi\in C^2$，$z=\varphi(e^x\cos y,e^x\sin y)$，求 $\Delta z$。
 \sol 记 $u=e^x\cos y,v=e^x\sin y$。有 $\nabla u=(u,-v),\nabla v=(v,u)$，二者正交且模平方均为 $e^{2x}$，又 $\Delta u=\Delta v=0$。二阶链式法则给 $\Delta z=e^{2x}(\varphi_{uu}+\varphi_{vv})$，各导数在 $(u,v)$ 取值。
+\par\noindent\textbf{独立复核补注} 展开二阶链式法则时混合项系数为 $2\nabla u\cdot\nabla v=0$，一阶项系数分别为 $\Delta u=\Delta v=0$；这验证了没有遗留一阶或混合二阶项。
 \ex{18}{227--228}
 $x^2+y^2-z=\varphi(x+y+z)$ 确定隐函数 $z$，$\varphi$ 二阶可导且 $\varphi'\ne-1$。(1) 求 $dz$；(2) $u=(z_x-z_y)/(x-y)$，求 $u_x$。
 \sol 记 $s=x+y+z,p=\varphi'(s),q=\varphi''(s)$。隐函数定理（$\varphi'$ 连续）给局部可微分支。全微分为
 $dz=[(2x-p)dx+(2y-p)dy]/(1+p)$。
 原书全微分的 $dy$ 项误印为负号；由原方程直接移项应为正号。$x\ne y$ 时 $u=2/(1+p)$，故 $u_x=-2q(1+z_x)/(1+p)^2=-2(1+2x)q/(1+p)^3$。若要在 $x=y$ 上定义 $u$，须按右式作可去延拓，原商并无定义。
+\par\noindent\textbf{独立复核补注} 对 $x=y$ 的延拓若采用 $2/(1+p)$，其 $x$ 偏导仍为所给式，因为分母非零且 $p$ 可微；原差商在该直线上无定义，延拓结论必须与原题区分。
 \ex{19}{228}
 $z$ 满足 $x^2z_x+y^2z_y=z^2$。令 $u=x,v=1/y-1/x,\psi=1/z-1/x$，证 $\psi_u=0$。
 \sol 在 $xyz\ne0$ 的区域，变换反解为 $x=u,y=u/(1+uv)$，故固定 $v$ 时 $y_u=(1+uv)^{-2}=y^2/x^2$。链式法则给
 $\psi_u=1/x^2-(x^2z_x+y^2z_y)/(z^2x^2)=0$。
 原方程若在其他点有意义，也不能在那里直接使用这些倒数坐标。
+\par\noindent\textbf{独立复核补注} 反解要求 $u\ne0,1+uv\ne0$，且原函数值 $z\ne0$。固定 $v$ 时 $\partial_u(1/z)=-[z_x+z_y y_u]/z^2$，加上 $\partial_u(-1/x)=1/x^2$ 后恰与原 PDE 抵消。
 \ex{20}{228--229}
 $z=f(x,y)\in C^1$，由 $u=x^2+y^2,v=1/x+1/y,z=e^{w+x+y}$ 定义 $w(u,v)$。将 $yz_x-xz_y=(y-x)z$ 化为新坐标方程（$x\ne y$）。
 \sol 须 $xy\ne0$ 且 $z>0$。Jacobian $2(y/x^2-x/y^2)\ne0$ 当 $x\ne y$，故局部反解存在。$z_x=z(1+2xw_u-w_v/x^2)$，$z_y=z(1+2yw_u-w_v/y^2)$。代入得 $z(x/y^2-y/x^2)w_v=0$，系数非零，等价于 $w_v=0$。由于坐标可能全局多对一，只在选定反解分支上无条件成立。
+\par\noindent\textbf{独立复核补注} Jacobian 可写为 $2(y^3-x^3)/(x^2y^2)$，实数范围内在 $x\ne y$ 时确实非零；交换 $x,y$ 不改变 $(u,v)$，说明全域并非单射。即使两个分支的 $w$ 不同，局部方程仍为 $w_v=0$。
 \ex{21}{229--230}
 $f\in C^2,f_y\ne0$，证等值线 $f(x,y)=C$ 为直线的充要条件为 $f_{xx}f_y^2-2f_xf_yf_{xy}+f_{yy}f_x^2=0$。
 \sol 严格理解为每条正则等值线的局部弧是直线段（若有多个不连通分支，不要求共属一条直线）。由隐函数定理 $y=g(x)$，$g'=-f_x/f_y$，再求导得
 $g''=-(f_{xx}f_y^2-2f_xf_yf_{xy}+f_{yy}f_x^2)/f_y^3$。
 局部直线弧等价于 $g''\equiv0$，两方向同时成立。原书必要性声称直线等值线导致所有二阶偏导为零，这是错误的，例如 $f=e^y$ 的等值线均为水平线而 $f_{yy}=e^y>0$。正确必要性由上面的隐函数恒等式直接得到。
+\par\noindent\textbf{独立复核补注} 若等式只在某一孤立点成立，只能说明该点的等值线二阶导为0，不能推出整条直线；直线结论要求沿连通正则弧恒成立。反向若弧是直线且 $f_y\ne0$，其局部斜率有限，$g''\equiv0$。
 \ex{22}{230}
 $f\in C^2,f_x\ne0$，$z=f(x,y)$ 满足 $f_{xx}f_{yy}-f_{xy}^2=0$。若 $x=X(y,z)$，证 $X_{yy}X_{zz}-X_{yz}^2=0$。
 \sol 设 $p=f_x,q=f_y,A=f_{xx},B=f_{xy},C=f_{yy}$。由 $f(X(y,z),y)=z$，有 $X_y=-q/p,X_z=1/p$。再微分得 $X_{yy}=(2Bpq-Aq^2-Cp^2)/p^3,\ X_{zz}=-A/p^3,\ X_{yz}=(Aq-Bp)/p^3$。相乘相减得 $(AC-B^2)/p^4=0$。计算在局部正则隐函数分支成立。
+\par\noindent\textbf{独立复核补注} 将分子展开：$-A(2Bpq-Aq^2-Cp^2)-(Aq-Bp)^2=(AC-B^2)p^2$，除以 $p^6$ 得所示 $p^{-4}$ 因子；$p\ne0$ 是必要的坐标正则条件。
 \ex{23}{231--232}
 $z\in C^2$，$\operatorname{div}(\operatorname{grad}z)-2z_{yy}=0$。(1) 置 $u=x-y,v=x+y$ 化简；(2) 已知 $z(x,2x)=x,z_x(x,2x)=x^2$，求 $z$。
 \sol 方程为 $z_{xx}-z_{yy}=0$，变换后为 $4z_{uv}=0$。在全平面上 $z=F(u)+G(v)$。边界给 $F(-x)+G(3x)=x$，求导得 $-F'(-x)+3G'(3x)=1$；另 $F'(-x)+G'(3x)=x^2$。解得 $F'(s)=(3s^2-1)/4,G'(s)=1/4+s^2/36$，积分且两常数和为0，故
 $z=(x-y)^3/4+(x+y)^3/108+y/2$。
 代入原方程及两个边界条件均成立，且上述确定过程证明唯一性（全平面假设）。
+\par\noindent\textbf{独立复核补注} 令 $u=x-y,v=x+y$，显式解给 $z_x=3u^2/4+v^2/36$，在 $y=2x$ 时为 $x^2$；函数值在该直线上为 $-x^3/4+27x^3/108+x=x$。两个初值均已直接回验。
 \ex{24}{232}
 $u=f(z)$，$z=x+y\varphi(z)$，$f,\varphi$ 任意阶可微，证 $\partial_y^n u=\partial_x^{n-1}[\varphi(z)^n u_x]$（$n\ge1$）。
 \sol 在 $1-y\varphi'(z)\ne0$ 的正则分支上，隐函数定理给光滑性，且 $z_y=\varphi(z)z_x,u_y=\varphi(z)u_x$。令 $q=\varphi(z)$，则 $q_y=q q_x$。直接展开得 $\partial_y(q^n u_x)=\partial_x(q^{n+1}u_x)$：两边皆为 $(n+1)q^n q_xu_x+q^{n+1}u_{xx}$。$n=1$ 已成立，再利用偏导可交换归纳即证。原书未写出正则条件；如 $z^3=x$（取 $y=1,\varphi(z)=z-z^3$），在 $z=0$ 处不能保证隐函数可微，故不能无条件使用公式。
 \subsection{Taylor 公式}
+\par\noindent\textbf{独立复核补注} 归纳步为 $\partial_y^{n+1}u=\partial_x^{n-1}\partial_y(q^nu_x)=\partial_x^n(q^{n+1}u_x)$，其中交换偏导由正则隐函数分支的光滑性保证。若 $q=0$ 也无须除以 $q$。
 \ex{25}{233}
 $f\in C^1$，$f(0,0,0)=1$，在球 $x^2+y^2+z^2\le9$ 内 $\|\nabla f\|\le1$，证 $|f|\le4$。
 \sol 令 $P=(x,y,z)$，沿线段 $tP$，$0\le t\le1$，有 $|(f(tP))'|\le\|P\|$。一元中值定理得 $|f(P)-1|\le\|P\|\le3$，故结论。中值点在整条径向线段上，而不是三个可独立选择的坐标值。
+\par\noindent\textbf{独立复核补注} 常数4可达：取 $f(x,y,z)=1+x$，在半径3的球上梯度模恒为1，且 $f(3,0,0)=4$。同一估计也给下界 $f\ge-2$。
 \ex{26}{233}
 $f\in C^2(\mathbb R^2)$，$g_\alpha(t)=f(t\cos\alpha,t\sin\alpha)$，对所有 $\alpha$ 有 $g_\alpha'(0)=0,g_\alpha''(0)>0$，证明原点为极小点。
 \sol 第一条件给 $\nabla f(0)=0$。第二条件为单位向量 $v$ 上 $v^THv>0$，$H=D^2f(0)$。由单位圆紧性与连续性有统一下界 $\lambda>0$。Taylor--Peano 公式给 $f(P)-f(0)=\frac12P^THP+o(\|P\|^2)\ge(\lambda/2)\|P\|^2+o(\|P\|^2)>0$ 对充分小的非零 $P$ 成立。原书展开漏了二阶系数 $1/2$，这里予以修正，并补足统一正定界。
+\par\noindent\textbf{独立复核补注} 令 $\lambda=\min_{\|v\|=1}v^THv>0$；选邻域使 Taylor 余项绝对值不超过 $\lambda\|P\|^2/4$，即得 $f(P)-f(0)\ge\lambda\|P\|^2/4>0$，该邻域与方向无关。
 \ex{27}{233--235}
 $f\in C^1$，$f(tu,tv)=t^2f(u,v)$，$f(1,2)=0,f_u(1,2)=3$。求
 $\lim_{x\to0}x^{-1}\int_0^x[1+f(t-\sin t+1,\sqrt{1+t^3}+1)]^{1/\ln(1+t^3)}dt$。
 \sol 齐次式对 $t$ 求导并在1取值，得 $uf_u+vf_v=2f$，故 $f_v(1,2)=-3/2$。内层增量分别为 $t^3/6+O(t^5),t^3/2+O(t^6)$，范数为 $O(|t|^3)$。可微展开得复合函数 $=-t^3/4+o(|t|^3)$。底数最终正，取对数后除以 $\ln(1+t^3)=t^3+O(t^6)$，极限 $-1/4$。因此被积函数可连续延拓至0，双侧积分平均极限均为 $e^{-1/4}$。
+\par\noindent\textbf{独立复核补注} 由 $f_u=3,f_v=-3/2$，线性主项为 $3t^3/6-3t^3/4=-t^3/4$；对数的二次余项为 $O(t^6)$。延拓后的被积函数连续，故即使 $x<0$，有向积分平均也趋同一值。
 \ex{28}{235--236}
 $f\in C^3$ 于凸区域 $D$，任意 $P,P+H\in D$ 满足 $f(P+H)-f(P)=\nabla f(P+H/2)\cdot H$，证 $f$ 为二元二次多项式。
 \sol 按区域为开凸集理解。固定 $P$ 与方向 $v$，令 $g(t)=f(P+tv)$。条件给 $g(t)-g(0)=tg'(t/2)$。Taylor 展开左侧的三次系数为 $g'''(0)/6$，右侧为 $g'''(0)/8$，故 $g'''(0)=0$。这对所有 $v=(a,b)$ 成立，即 $a^3f_{xxx}+3a^2bf_{xxy}+3ab^2f_{xyy}+b^3f_{yyy}=0$，多项式各系数为0。于是 Hessian 在连通凸域上恒定，再沿线段 Taylor 展开得次数至多2的多项式。常数及一次函数也满足原条件，故不能要求次数恰为2。
+
+\par\noindent\textbf{独立复核补注} 比较系数得到 $(1/6-1/8)g'''(0)=g'''(0)/24=0$。对所有 $v$ 成立的齐次三次多项式恒等为0，四个三阶偏导均为0；由连通性 Hessian 恒定。反之任意次数至多2的多项式沿线段限制为一元二次式，确满足中点公式。
