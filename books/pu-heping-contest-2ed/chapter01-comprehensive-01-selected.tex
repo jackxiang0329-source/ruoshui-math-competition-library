@@ -2,9 +2,11 @@
 \exercise{综合1-1}{54}
 求 $y=\sqrt[3]{x+\sqrt{1+x^2}}+\sqrt[3]{x-\sqrt{1+x^2}}$ 的反函数。
 \sol 两个实立方根之积为 $-1$，故立方得 $y^3=2x-3y$，即 $x=(y^3+3y)/2$。右侧作为 $y$ 的函数严格递增、两端趋异号无穷，因此是实轴双射；原式满足该关系，故其反函数在 $\mathbb R$ 上为 $f^{-1}(y)=(y^3+3y)/2$。
+\par\noindent\textbf{复核补注} 两个立方根均按实立方根定义。由 $H(y)=(y^3+3y)/2$ 严格增且满射，可知对每个 $x$，方程 $H(y)=x$ 的根唯一；故原式确为 $H^{-1}$，不是仅证明一个必要关系。
 \exercise{综合1-2}{54}
 设任意实数 $x,y$ 满足 $(f(x)+f(y))/2\le f((x+y)/2)$，且 $f(x)\ge0,f(0)=c$。证明 $f(x)\equiv c$。
 \sol 不需要额外连续性。任取 $u,v$，若 $f(v)>f(u)$，令 $z_k=v+k(u-v)$（$k\ge0$）。中点凹性给 $f(z_{k+1})-f(z_k)\le f(z_k)-f(z_{k-1})$，故 $f(z_k)\le f(v)+k(f(u)-f(v))$，充分大的 $k$ 使右侧为负，矛盾。交换 $u,v$ 同样排除相反不等式，故 $f$ 为常数，取0知常数为 $c$。
+\par\noindent\textbf{复核补注} 全实轴定义与全局非负性在反证中均不可缺少。若只在有界区间内非负，中点凹函数可以非常数，例如 $f(x)=x+1$ 于 $[0,1]$。
 \exercise{综合1-3}{54}
 构造整数系数二次多项式 $ax^2+bx+c$，在 $(0,1)$ 内有两个不同根，并使正整数 $a$ 最小。
 \sol 设两根为 $0<r<s<1$，则 $c=ars$ 及 $d=a+b+c=a(1-r)(1-s)$ 均为正整数。Cauchy--Schwarz 不等式给
@@ -12,6 +14,7 @@
  \sqrt c+\sqrt d=\sqrt a\big(\sqrt{rs}+\sqrt{(1-r)(1-s)}\big)<\sqrt a.
 \]
 严格性源于 $r\ne s$，两个单位向量 $(\sqrt r,\sqrt{1-r})$ 与 $(\sqrt s,\sqrt{1-s})$ 不相同。故 $a>(\sqrt c+\sqrt d)^2\ge4$，即 $a\ge5$。取 $5x^2-5x+1$，根为 $(5\pm\sqrt5)/10$，均在 $(0,1)$ 且不同，最小值5可达。
+\par\noindent\textbf{复核补注} 这里 $d=P(1)$、$c=P(0)$ 均为正整数，故下界与整数系数约束相联系；若两根重合，Cauchy--Schwarz 的严格性消失，不能沿用同一结论。
 \exercise{综合1-5}{54}
 设 $a_{n+1}=a_n+a_n^2/n^2$，$0<a_1<1$，证明数列有界。
 \sol 置 $b_n=a_n/n$，则 $b_{n+1}=b_n(n+b_n)/(n+1)$。从 $b_1=a_1<1$ 归纳得 $0<b_n\le a_1$，进而
@@ -22,6 +25,7 @@ $a_{n+1}/a_n=1+b_n/n\le1+a_1/n$。取对数求和，用调和和上界 $1+\ln n$
  \le C\sum_{k=1}^\infty k^{a_1-2}<\infty.
 \]
 最后一项收敛，因为 $a_1<1$。指数化得统一上界，且数列递增，所以也收敛。边界 $a_1=1$ 时恰有 $a_n=n$，显示严格条件不可省略。
+\par\noindent\textbf{复核补注} 更精确地，$b_{n+1}/b_n=(n+b_n)/(n+1)<1$；用 $a_{n+1}/a_n\le1+a_1/n$ 后，$a_n\le a_1\exp(a_1H_{n-1})\le a_1e^{a_1}n^{a_1}$。这先给粗幂界，再代回递推得到统一常数界，不是循环假定有界。
 \exercise{综合1-6}{54}
 设 $a,b\in(0,1/2)$，$f\in C(\mathbb R)$，满足 $f(f(x))=af(x)+bx$。证明唯一不动点为0。
 \sol 本题与1.3例15同一命题，仍保留原书综合题编号。若连续函数 $f(x)-x$ 无零点，则恒正或恒负。恒正推出 $(1-a)f(x)<bx$，在 $x=1$ 与 $f(1)>1$ 矛盾；恒负推出 $(1-a)f(x)>bx$，在 $x=-1$ 与 $f(-1)<-1$ 矛盾。故有不动点 $u$，代入方程得 $(1-a-b)u=0$，从 $a+b<1$ 知 $u=0$。
@@ -33,10 +37,12 @@ $|\sum a_k\sin kx|\le\sum a_k|\sin kx|\le|\sin x|\sum ka_k\le|\sin x|$。该证�
 \exercise{综合1-9}{54}
 判断是否存在自然数 $n$，使 $(2+\sqrt2)^n$ 的小数部分大于小数点后2023个9组成的数。
 \sol 存在。二项式展开知 $(2+\sqrt2)^n+(2-\sqrt2)^n=M_n\in\mathbb Z$。因 $0<2-\sqrt2<1$，其 $n$ 次幂属于 $(0,1)$，故前者的小数部分为 $1-(2-\sqrt2)^n$。取任意满足
-$n>2023\ln10/[-\ln(2-\sqrt2)]$ 的正整数，即使 $(2-\sqrt2)^n<10^{-2023}$，所求严格不等式成立。
+$n>2023\ln10/[-\ln(2-\sqrt2)]$ 的正整数，即可使 $(2-\sqrt2)^n<10^{-2023}$，所求严格不等式成立。
+\par\noindent\textbf{复核补注} 小数点后2023个9对应 $1-10^{-2023}$，共轭项严格小于该误差阈值才满足原题严格不等式。无需实际计算巨大幂。
 \exercise{综合1-10}{54}
 设 $0\le x_{n+m}\le x_n+x_m$ 对所有正整数 $m,n$ 成立，证明 $x_n/n$ 收敛。
 \sol 对 $n\ge2$ 由条件知 $x_n\ge0$，且 $x_2\le2x_1$ 蕴含 $x_1\ge0$。令 $L=\inf_{k\ge1}x_k/k\in[0,x_1]$。固定 $k$，写 $n=qk+r$，$0\le r<k$。若 $r=0$，反复次可加性给 $x_n\le qx_k$；否则 $x_n\le qx_k+x_r$。取 $n\to\infty$ 得 $\limsup x_n/n\le x_k/k$。对所有 $k$ 取下确界得到上极限不超过 $L$，而下极限不小于 $L$。故极限存在且等于 $L$。
+\par\noindent\textbf{复核补注} 为使带余除法的上界统一，可置 $C_k=\max(0,x_1,\ldots,x_{k-1})$（$k=1$ 时取0），则 $x_n\le qx_k+C_k$。固定 $k$ 后再令 $n\to\infty$，避免同时改变分块长度。
 \exercise{综合1-11}{54}
 设 $f:(0,1)\to\mathbb R$，当 $x\to0^+$ 时 $f(x)\to0$ 且 $f(x)-f(x/2)=o(x)$，证明 $f(x)=o(x)$。
 \sol 任给 $\varepsilon>0$，选 $\delta>0$ 使 $0<t<\delta$ 时 $|f(t)-f(t/2)|\le\varepsilon t$。对 $0<x<\delta$，有限望远镜求和给
@@ -47,6 +53,7 @@ $|f(x)-f(x/2^m)|\le\varepsilon x\sum_{j=0}^{m-1}2^{-j}\le2\varepsilon x$。
 \sol 令 $\theta=\arccos x_0\in(0,\pi)$。因半角余弦正，归纳有 $x_n=\cos(\theta/2^n)$。于是
 $4^n(1-x_n)\to\theta^2/2$。由倍角公式反复分解，
 $\prod_{k=1}^n\cos(\theta/2^k)=\sin\theta/[2^n\sin(\theta/2^n)]\to\sin\theta/\theta$。
+\par\noindent\textbf{复核补注} 由于 $\theta\in(0,\pi)$，所有半角余弦均正，选取平方根正支合法；乘积恒等式分母 $\sin(\theta/2^n)>0$，两个极限分别由 $(1-\cos t)/t^2\to1/2$ 和 $\sin t/t\to1$ 给出。
 \exercise{综合1-13}{54}
 求
 \[
