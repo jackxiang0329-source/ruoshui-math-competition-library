@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 进度：第08批进行中；第1--60届，共751个题号，尚待终审。
+% 进度：第08批试题题号齐全；第1--61届，共763个题号，尚待终审。
 % 编译依赖复用仓库 books/chen-zhong-contest-2024/elegantbook.cls
 \documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
 \usepackage{amsmath,amssymb,mathtools,tikz}
@@ -14,7 +14,7 @@
 \vspace{1cm}{\LARGE 1938--2007\par}
 \vspace{2cm}{\large ElegantBook 可编辑 LaTeX 整理稿\par}
 \vfill
-{\small 第08批进行中：已录第1--60届题号；非原书全文复制或最终校定版。\par}
+{\small 第08批试题题号齐全：已录第1--61届题号；非原书全文复制或最终校定版。\par}
 \end{titlepage}
 \frontmatter
 \chapter*{编校说明}
@@ -6762,4 +6762,157 @@ $G'(t)=(t-c)^2 f'''(t)/2\ge0$，在 $t\ne c$ 时严格为正。对任意 $y>0$�
  p_k\mid t,\qquad t\mid p_kM_{k-1},\qquad p_k\mid s_k.
 \]
 平方自由性及互素条件推出 $\gcd(t,s_k)=p_k$，即证。若强制 $s\ne t$，单元素集合 $\{2\}$ 即为反例，故题面未要求互异。
+
+\chapter{第61届美国大学生数学竞赛}
+\section{上午试题}
+\ptnproblem{A-1}{562}
+给定正实数 $A$。设 $x_0,x_1,\ldots$ 均为正实数且 $\sum_{j\ge0}x_j=A$，求 $\sum_{j\ge0}x_j^2$ 的全部可能取值。
+\ptnsolution
+因为 $0<x_j\le A$，平方级数收敛，且
+$0<\sum_jx_j^2\le A^2-2x_0x_1<A^2$。反之，取 $0<r<1$ 并令 $x_j=A(1-r)r^j$，则各项严格为正，和为 $A$，且
+\[
+ \sum_{j\ge0}x_j^2=A^2\frac{1-r}{1+r}.
+\]
+对任意 $0<T<A^2$，取 $r=(A^2-T)/(A^2+T)$ 即使平方和等于 $T$。故值域恰为 $(0,A^2)$，两端均不取到。此构造比原书的拆项与连续插值更直接。
+\ptnproblem{A-2}{562--563}
+证明存在无穷多个整数 $n$，使 $n,n+1,n+2$ 都是两个整数的平方和。
+\ptnsolution
+令正整数 $k$ 满足 $r_k+s_k\sqrt2=(3+2\sqrt2)^k$，展开或递推可知 $r_k,s_k$ 均为正整数，且
+\[
+ r_k^2-2s_k^2=(3+2\sqrt2)^k(3-2\sqrt2)^k=1.
+\]
+取 $n_k=r_k^2-1$，便有
+$n_k=s_k^2+s_k^2,\ n_k+1=r_k^2+0^2,\ n_k+2=r_k^2+1^2$。
+递推 $r_{k+1}=3r_k+4s_k>r_k$，故得到无穷多个不同的正整数。例如 $k=1$ 给出 $8,9,10$。
+另可沿用原书第一种方法：若 $n,n+2$ 都是平方和，二平方和乘积恒等式说明 $n(n+2)$ 亦为平方和，而后两整数为 $(n+1)^2$ 和 $(n+1)^2+1$，故从 $n=8$ 出发迭代 $n\mapsto n(n+2)$ 也可得到严格递增的解列。
+\ptnproblem{A-3}{563--564}
+八边形 $P_1P_2\cdots P_8$ 内接同一圆，顶点按所列顺序排列。已知 $P_1P_3P_5P_7$ 是面积5的正方形，$P_2P_4P_6P_8$ 是面积4的矩形，求八边形面积的最大值。
+\ptnsolution
+圆半径 $R=\sqrt{5/2}$。矩形边长记为 $a,b$，则 $ab=4$、$a^2+b^2=4R^2=10$，故两边长为 $\sqrt2,2\sqrt2$。
+八边形面积是矩形面积加上四个以矩形各边为底的外侧三角形面积。对于长度为 $l$ 的弦，圆心到弦的距离为 $\sqrt{R^2-l^2/4}$，外侧圆弧上的点到弦的最大距离为
+$R-\sqrt{R^2-l^2/4}$，且恰在该弧中点取到。因此
+\[
+ \begin{aligned}
+ K&\le4+\sqrt2(R-\sqrt2)
+       +2\sqrt2(R-1/\sqrt2)\\
+ &=3\sqrt5.
+ \end{aligned}
+\]
+此上界可同时达到：将矩形四个顶点取为 $(\pm\sqrt2,\pm1/\sqrt2)$，其四条外侧圆弧的中点为 $(R,0),(0,R),(-R,0),(0,-R)$，正好构成面积 $2R^2=5$ 的正方形，且八点交替排列。因此最大值为 $3\sqrt5$。
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+\pgfmathsetmacro{\rad}{sqrt(2.5)}
+\pgfmathsetmacro{\rx}{sqrt(2)}
+\pgfmathsetmacro{\ry}{1/sqrt(2)}
+\draw[gray] (0,0) circle (\rad);
+\coordinate (P1) at (0,\rad);
+\coordinate (P2) at (\rx,\ry);
+\coordinate (P3) at (\rad,0);
+\coordinate (P4) at (\rx,-\ry);
+\coordinate (P5) at (0,-\rad);
+\coordinate (P6) at (-\rx,-\ry);
+\coordinate (P7) at (-\rad,0);
+\coordinate (P8) at (-\rx,\ry);
+\fill[blue!8] (P1)--(P2)--(P3)--(P4)--(P5)--(P6)--(P7)--(P8)--cycle;
+\draw[blue,thick] (P1)--(P2)--(P3)--(P4)--(P5)--(P6)--(P7)--(P8)--cycle;
+\draw[red,dashed] (P1)--(P3)--(P5)--(P7)--cycle;
+\draw[teal,dashed] (P2)--(P4)--(P6)--(P8)--cycle;
+\foreach \i/\pos in {1/above,2/above right,3/right,4/below right,5/below,6/below left,7/left,8/above left}
+{\fill (P\i) circle (.018) node[\pos]{$P_{\i}$};}
+\end{tikzpicture}
+\end{center}
+图为独立绘制的取等构型。
+\ptnproblem{A-4}{564--565}
+证明广义积分 $\lim_{B\to\infty}\int_0^B\sin x\sin(x^2)\,dx$ 收敛。
+\ptnsolution
+有限区间上的积分存在。由积化和差，
+\[
+ \sin x\sin(x^2)=\tfrac12\{\cos(x^2-x)-\cos(x^2+x)\}.
+\]
+对两种相位 $\phi_\pm(x)=x^2\pm x$，在 $x\ge1$ 时有 $\phi'_\pm(x)=2x\pm1\ge1$。分部积分给出
+\[
+ \int_1^B\cos\phi_\pm(x)\,dx
+ =\left[\frac{\sin\phi_\pm(x)}{2x\pm1}\right]_1^B
+ +\int_1^B\frac{2\sin\phi_\pm(x)}{(2x\pm1)^2}\,dx.
+\]
+上限边界项趋于零，余积分由 $2/(2x\pm1)^2$ 控制而绝对收敛，故原积分收敛。此证仅断言原广义积分收敛，并未将余项的绝对收敛误作原积分的绝对收敛。
+\ptnproblem{A-5}{565}
+平面上三个互不相同的整点在半径 $r>0$ 的同一圆上。证明其中两点的距离至少为 $r^{1/3}$。
+\ptnsolution
+三个不同圆周点不共线。设三角形边长为 $a,b,c$，面积为 $K$。由整点坐标的行列式面积公式，$2K$ 是非零整数的绝对值，故 $K\ge1/2$。外接圆半径公式 $abc=4rK$ 给出 $abc\ge2r$。于是
+\[
+ \max(a,b,c)\ge(abc)^{1/3}\ge(2r)^{1/3}>r^{1/3}.
+\]
+这实际上给出比题设稍强的下界。
+\ptnproblem{A-6}{566}
+设 $f\in\mathbb Z[x]$，定义 $a_0=0,a_{n+1}=f(a_n)$。若存在正整数 $m$ 使 $a_m=0$，证明 $a_1=0$ 或 $a_2=0$。
+\ptnsolution
+对任意整数 $u,v$，$f(u)-f(v)$ 是 $u-v$ 的整数倍（由逐项因式分解）。令 $d_j=a_{j+1}-a_j$，则 $d_{j+1}$ 是 $d_j$ 的整数倍。又 $a_m=a_0$，故 $a_{m+1}=a_1$，从而 $d_m=d_0$。
+若 $d_0=0$ 即 $a_1=0$。否则所有 $d_j$（$0\le j\le m$）均非零，且 $|d_j|$ 单调不减并在首尾相等，因而都等于 $|d_0|$。由于 $\sum_{j=0}^{m-1}d_j=a_m-a_0=0$，这些非零差中必须有相反符号，故有某个 $0\le j\le m-2$ 满足 $d_{j+1}=-d_j$，于是 $a_{j+2}=a_j$。对等式两端迭代 $m-j$ 次 $f$ 得 $a_{m+2}=a_m=0$；而 $a_{m+2}=a_2$，故 $a_2=0$。所有零差情形已单独处理。
+\section{下午试题}
+\ptnproblem{B-1}{566}
+给定 $N$ 组三元整数 $(a_j,b_j,c_j)$（$1\le j\le N$），每组至少有一个奇数。证明存在整数 $r,s,t$，使 $ra_j+sb_j+tc_j$ 对至少 $4N/7$ 个 $j$ 为奇数。
+\ptnsolution
+在 $\mathbb F_2^3$ 中记 $v_j=(a_j,b_j,c_j)\bmod2\ne0$。对七个非零向量 $w=(r,s,t)$，记 $D(w)$ 为 $w\cdot v_j=1$ 的下标数。对固定 $j$，非零线性泛函 $w\mapsto w\cdot v_j$ 在全部八个向量中恰有四个取值1（可固定另外两坐标并解一个非零系数对应坐标），零向量不在其中。双重计数得
+\[
+ \sum_{w\ne0}D(w)=4N,\qquad
+ \max_{w\ne0}D(w)\ge4N/7.
+\]
+取达到最大值的 $w$ 的0、1整数代表即得。若 $N=7$，七组恰为所有非零向量，则每个非零 $w$ 只能使四项为奇数，故比例 $4/7$ 不可统一提高。
+\ptnproblem{B-2}{567}
+对正整数 $n\ge m\ge1$，证明
+$\dfrac{\gcd(m,n)}{n}\binom nm$ 是整数。
+\ptnsolution
+由 Bezout 恒等式，存在整数 $u,v$ 使 $\gcd(m,n)=um+vn$。利用
+$\frac mn\binom nm=\binom{n-1}{m-1}$，得到
+\[
+ \frac{\gcd(m,n)}n\binom nm
+ =u\binom{n-1}{m-1}+v\binom nm\in\mathbb Z.
+\]
+此式同样适用于 $m=n$ 及 $m=1$。原书还有素因子赋值证明，此处保留简短的整数线性组合论证。
+\ptnproblem{B-3}{567--568}
+令 $f(t)=\sum_{j=1}^N a_j\sin(2\pi jt)$，其中 $a_j$ 为实数且 $a_N\ne0$。记 $N_k$ 为 $f^{(k)}$ 在 $[0,1)$ 内的零点数（计重数）。证明
+\[
+ N_0\le N_1\le N_2\le\cdots,\qquad
+ \lim_{k\to\infty}N_k=2N.
+\]
+\ptnsolution
+每阶导数是非零实解析周期函数。令 $z=e^{2\pi it}$，用指数形式表示正弦和余弦并乘以 $z^N$，得到次数恰为 $2N$ 的复多项式（最高频系数非零）。因 $dz/dt\ne0$，零点重数保持；$[0,1)$ 与单位圆一一对应，故 $N_k\le2N$ 且零点数有限。
+设 $f^{(k)}$ 在圆周上有 $l$ 个不同零点，重数为 $m_1,\ldots,m_l$。每个重数至少2的零点为下一阶导数贡献 $m_i-1$ 个重数；每对相邻零点之间的开弧由 Rolle 定理至少再贡献一个零点，最后一条弧使用周期延拓。若 $l=1$，则在该零点至一周期后同点之间应用 Rolle 定理。故 $N_{k+1}\ge\sum_i(m_i-1)+l=N_k$。若 $l=0$，不等式显然成立。
+最后对 $k=4q+1$，将导数除以 $a_N(2\pi N)^k$：
+\[
+ g_k(t)=\cos(2\pi Nt)+
+ \sum_{j=1}^{N-1}\frac{a_j}{a_N}(j/N)^k\cos(2\pi jt).
+\]
+余项一致趋于零。充分大的 $q$ 使余项绝对值处处小于1。在 $t_i=i/(2N)$（$0\le i\le2N$）处，$g_k(t_i)$ 的符号交替，因此每个相邻开区间至少一个零点。故 $N_k\ge2N$。结合上界与单调性，$N_k$ 最终恒等于 $2N$，所求极限成立。此处明确区间半开以免重复计算周期端点。
+\ptnproblem{B-4}{568--569}
+连续函数 $f$ 对所有实数 $x$ 满足 $f(2x^2-1)=2xf(x)$。证明 $f(x)=0$ 对所有 $-1\le x\le1$ 成立。
+\ptnsolution
+代入 $x=-1/2$ 得 $f(-1/2)=-f(-1/2)$，即 $f(-1/2)=0$。令 $T(x)=2x^2-1$，则 $T(\cos\theta)=\cos2\theta$。若 $T^k(x)=-1/2$，那么中间各点 $T^j(x)$（$0\le j<k$）不可能为0，因为 $0$ 的后续轨道为 $-1,1,1,\ldots$。由函数方程逐次除以非零的 $2T^j(x)$，得 $f(x)=0$。
+对每个 $k\ge1$ 与整数 $m$，取
+\[
+ x_{k,m}=\cos\left(\frac{2\pi/3+2m\pi}{2^k}\right).
+\]
+倍角公式表明 $T^k(x_{k,m})=-1/2$，故 $f(x_{k,m})=0$。这些角度模 $2\pi$ 的网格间距为 $2\pi/2^k$，随 $k$ 增大趋于零，所以它们的余弦值在 $[-1,1]$ 中稠密。由连续性，$f$ 在整个该区间上为零。原书解法一的除法非零条件由上述轨道论证补足。
+\ptnproblem{B-5}{569--570}
+设 $S_0$ 是正整数的有限集合，定义 $S_{j+1}$ 为满足 $a-1,a$ 中恰有一个属于 $S_j$ 的所有正整数 $a$ 的集合。证明存在无穷多个整数 $N$ 使
+\[
+ S_N=S_0\cup\{N+a:a\in S_0\}.
+\]
+\ptnsolution
+若 $S_0=\varnothing$，全部集合为空，任意正整数 $N$ 均可。否则在 $\mathbb F_2[x]$ 中令
+$P_j(x)=\sum_{a\in S_j}x^a$。系数模2相加正对应恰有一个元素属于 $S_j$，故 $P_{j+1}=(1+x)P_j$，进而 $P_N=(1+x)^NP_0$。
+在特征2中反复平方有 $(1+x)^{2^k}=1+x^{2^k}$。取任意 $N=2^k>\max S_0$，则
+\[
+ P_N=P_0+x^NP_0.
+\]
+两个多项式的支集不交，不发生模2抵消，故支集恰为所求并集。满足条件的二的幂无穷多。
+\ptnproblem{B-6}{570}
+设 $n\ge3$，集合 $B$ 由 $n$ 维空间中坐标均为 $\pm1$ 的不同点构成，且 $|B|>2^{n+1}/n$。证明 $B$ 含有一个等边三角形的三个不同顶点。
+\ptnsolution
+令 $A=\{-1,1\}^n$。对每个 $b\in B$，定义 $N(b)$ 为恰与 $b$ 有一个坐标不同的所有 $A$ 中的点，则 $|N(b)|=n$。计算关联对数
+\[
+ |\{(a,b)\in A\times B:a\in N(b)\}|=n|B|>2^{n+1}=2|A|.
+\]
+由抽屉原理，有某个 $a\in A$ 属于至少三个不同的 $N(b_1),N(b_2),N(b_3)$。三个 $b_i$ 分别由 $a$ 翻转一个坐标得到，由于它们互异，翻转坐标两两不同。任意两个 $b_i,b_j$ 恰在两个坐标上不同，故欧氏距离为 $2\sqrt2$。因此三点构成非退化等边三角形。严格基数不等式是得到至少三个关联点的关键。
 \end{document}
