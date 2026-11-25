@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 进度：第07批进行中；第1--47届，共595个题号，尚待终审。
+% 进度：第07批进行中；第1--48届，共607个题号，尚待终审。
 % 编译依赖复用仓库 books/chen-zhong-contest-2024/elegantbook.cls
 \documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
 \usepackage{amsmath,amssymb,mathtools,tikz}
@@ -14,7 +14,7 @@
 \vspace{1cm}{\LARGE 1938--2007\par}
 \vspace{2cm}{\large ElegantBook 可编辑 LaTeX 整理稿\par}
 \vfill
-{\small 第07批进行中：已录第1--47届题号；非原书全文复制或最终校定版。\par}
+{\small 第07批进行中：已录第1--48届题号；非原书全文复制或最终校定版。\par}
 \end{titlepage}
 \frontmatter
 \chapter*{编校说明}
@@ -5332,4 +5332,137 @@ $f(p,q,r)=x^2+y^2+(z+xy)^2-xy(z+xy)=x^2+y^2+z^2+xyz$。但 $r$ 含非零二次�
  =\begin{pmatrix}I&0\\0&I\end{pmatrix}.
 \]
 两个方阵乘积为单位阵，故互为逆矩阵（例如由行列式乘法性知均可逆），交换乘法次序仍为单位阵。比较交换后乘积的右下分块，即得 $-C^{\mathsf T}B+A^{\mathsf T}D=I$。证明对任意域成立。
+
+\chapter{第48届美国大学生数学竞赛}
+\section{上午试题}
+\ptnproblem{A-1}{450}
+原书定义平面曲线
+\[
+ \begin{aligned}
+ A&=\{(x,y):x^2-y^2=x/(x^2+y^2)\},\\
+ B&=\{(x,y):2xy+x/(x^2+y^2)=3\},\\
+ C&=\{(x,y):x^3-3xy^2+3y=1\},\\
+ D&=\{(x,y):3x^2y-3x-y^3=0\}.
+ \end{aligned}
+\]
+要求证明 $A\cap B=C\cap D$。原解析对应的是 $B$ 中分子为 $y$ 而非 $x$ 的版本。
+\ptnsolution
+记订正后的第二条曲线为 $B'=\{(x,y):2xy+y/(x^2+y^2)=3\}$，两条分式曲线均排除原点。设 $z=x+iy$，则
+\[
+ (x,y)\in A\cap B'\iff z^2=3i+1/z
+ \iff z^3-3iz=1\iff (x,y)\in C\cap D.
+\]
+最后一个等价关系由取实部、虚部得到，且三次方程的根不为零，所以逆向除以 $z$ 合法。
+按原书题面字面，等式不成立。事实上 $C\cap D$ 非空（复三次多项式有根），其中任一点若又属于 $B$，比较 $B,B'$ 得 $x=y=t$。但 $C,D$ 此时分别给出 $-2t^3+3t=1$ 和 $2t^3-3t=0$，矛盾。因此字面版本的两个交集不可能相等。此处保留原印刷式并明确勘误，不将订正默认为原题。
+\ptnproblem{A-2}{451}
+将所有正整数的十进制数字顺序拼接成无限串 $123456789101112\cdots$。若第 $10^n$ 个数字属于某个 $m$ 位正整数，定义 $f(n)=m$。求 $f(1987)$。
+\ptnsolution
+所有不超过 $r$ 位的正整数共贡献
+\[
+ g(r)=\sum_{j=1}^r9j10^{j-1}
+ =r10^r-\frac{10^r-1}{9}
+\]
+个数字。因而 $(r-1)10^r<g(r)<r10^r$。特别地
+$g(1983)<1983\cdot10^{1983}<10^{1987}$，
+而 $g(1984)>1983\cdot10^{1984}>10^{1987}$。所以第 $10^{1987}$ 个数字位于1984位整数中，即 $f(1987)=1984$。原解在第二个比较中将 $g(1984)$ 后的不等号误写为小于号，以上为正确方向。
+\ptnproblem{A-3}{451--452}
+设实函数 $f$ 在全实轴满足 $f''-2f'+f=2e^x$。判断：(1) 若处处 $f>0$，是否必处处 $f'>0$？(2) 若处处 $f'>0$，是否必处处 $f>0$？
+\ptnsolution
+置 $f=e^x u$，则方程化为 $u''=2$，故 $f=(x^2+bx+c)e^x$，其中 $b,c\in\mathbb R$。其导数为 $[x^2+(b+2)x+b+c]e^x$。两个首一二次式的判别式分别为 $D=b^2-4c$ 和 $D'=b^2-4c+4=D+4$。首一二次式在全实轴严格为正当且仅当判别式严格为负。
+所以(1)不成立，例如 $b=c=1$ 时 $D=-3<0$，而 $f'(-1)=0$。(2)成立，因为 $D'<0$ 蕴含 $D<0$。原书脚注已将第一判别式中的多余因子 $a$ 订正为 $b^2-4c$。
+\ptnproblem{A-4}{452}
+实系数三元多项式 $P$ 和二元函数 $F$ 满足 $P(ux,uy,uz)=u^2F(y-x,z-x)$ 对任意实数 $x,y,z,u$ 成立，且 $P(1,0,0)=4,P(0,1,0)=5,P(0,0,1)=6$。若复数 $A,B,C$ 满足 $P(A,B,C)=0,|B-A|=10$，求 $|C-A|$。
+\ptnsolution
+令 $u=1,x=0$，得 $F(y,z)=P(0,y,z)$，故 $F$ 为多项式。再由原恒等式得 $F(uy,uz)=u^2F(y,z)$；比较 $u$ 的幂次可知 $F$ 为二次齐次多项式。所以
+$P(x,y,z)=a(y-x)^2+b(y-x)(z-x)+c(z-x)^2$。
+代入三个给定值，得到 $a=5,c=6,b=-7$。该实多项式恒等式也对复数成立。因 $B-A\ne0$，令 $m=(C-A)/(B-A)$，则 $6m^2-7m+5=0$。判别式 $49-120<0$，两根互为共轭，乘积为 $5/6$，故 $|m|=\sqrt{5/6}$。最终
+$|C-A|=10\sqrt{5/6}=5\sqrt{30}/3$。
+\ptnproblem{A-5}{452--453}
+给定 $G(x,y)=(-y/(x^2+4y^2),x/(x^2+4y^2),0)$（$(x,y)\ne(0,0)$）。判断能否在 $\mathbb R^3\setminus\{0\}$ 上构造具有连续一阶偏导的向量场 $F$，满足 $\operatorname{curl}F=0$ 及 $F(x,y,0)=G(x,y)$。
+\ptnsolution
+不能。取椭圆 $C:x^2+4y^2=1,z=0$，按从上方俯视逆时针定向。它是上半椭球面 $S:x^2+4y^2+z^2=1,z\ge0$ 的定向边界，$S$ 不经过原点。若 $F$ 存在，由 Stokes 定理
+$\oint_C F\cdot d\boldsymbol r=\iint_S\operatorname{curl}F\cdot\boldsymbol n\,dS=0$。
+另一方面参数化 $x=\cos t,y=\frac12\sin t$（$0\le t\le2\pi$），则
+\[
+ \oint_C G\cdot d\boldsymbol r=\oint_C(-y\,dx+x\,dy)
+ =\int_0^{2\pi}\tfrac12\,dt=\pi,
+\]
+矛盾。这里利用上半椭球而非穿过奇点的平面椭圆内部对 $F$ 应用 Stokes 定理。
+\ptnproblem{A-6}{453}
+令 $a(n)$ 为正整数 $n$ 的三进制表示中数字0的个数。确定正实数 $x$ 使级数 $\sum_{n\ge1}x^{a(n)}/n^3$ 收敛。
+\ptnsolution
+对 $k\ge0$，$3^k\le n\le3^{k+1}-1$ 恰是 $k+1$ 位三进制整数，首位有1、2两种选择，其余 $k$ 位每位贡献权重 $x+2$。故该段的权重和为 $2(x+2)^k$，并有
+\[
+ \frac2{27}\left(\frac{x+2}{27}\right)^k
+ \le\sum_{n=3^k}^{3^{k+1}-1}\frac{x^{a(n)}}{n^3}
+ \le2\left(\frac{x+2}{27}\right)^k .
+\]
+由正项级数比较判别法，收敛当且仅当 $(x+2)/27<1$，即 $0<x<25$；特别地 $x=25$ 发散。原书分段上界的一处严格不等号应允许等号，$k=0$ 时即有取等情况。
+\section{下午试题}
+\ptnproblem{B-1}{453--454}
+计算 $\int_2^4\frac{\sqrt{\log(9-x)}}{\sqrt{\log(9-x)}+\sqrt{\log(x+3)}}\,dx$。
+\ptnsolution
+在区间上两个根式均为正。令积分为 $I$，作反射换元 $u=6-x$，积分区间不变，而分子变为 $\sqrt{\log(u+3)}$，分母不变。将两式相加，得到 $2I=\int_2^4 1\,du=2$，故 $I=1$。
+\ptnproblem{B-2}{454--456}
+设整数 $r,s,t$ 满足 $r,s\ge0,r+s\le t$。原书印刷的组合数恒等式在第一项之后的分母下标写成 $t+1,t+2,\ldots,t+s$，原解析使用的则是 $r+1,r+2,\ldots,r+s$。证明订正后的恒等式
+\[
+ \sum_{i=0}^s\frac{\binom si}{\binom t{r+i}}
+ =\frac{t+1}{(t+1-s)\binom{t-s}r}.
+\]
+\ptnsolution
+由整数参数的 Beta 积分（反复分部积分可得）
+$\binom tj^{-1}=(t+1)\int_0^1u^j(1-u)^{t-j}du$（$0\le j\le t$）。因此有限求和与积分交换后，利用二项式定理，
+\[
+ \begin{aligned}
+ \sum_{i=0}^s\frac{\binom si}{\binom t{r+i}}
+ &=(t+1)\int_0^1 u^r(1-u)^{t-r-s}
+ \sum_{i=0}^s\binom si u^i(1-u)^{s-i}du\\
+ &=(t+1)\int_0^1u^r(1-u)^{t-r-s}du\\
+ &=\frac{t+1}{(t+1-s)\binom{t-s}r}.
+ \end{aligned}
+\]
+条件保证所有分母非零。原印刷下标若按通常越界组合数为零的约定，则 $s\ge1$ 时分母含 $\binom t{t+1}=0$，故字面式无定义；不可将其作为正确恒等式。
+\ptnproblem{B-3}{456}
+设 $F$ 为特征不为2的域。证明 $x^2+y^2=1$ 的全部域内解为 $(1,0)$ 及
+$(x,y)=((r^2-1)/(r^2+1),2r/(r^2+1))$，其中 $r\in F,r^2\ne-1$。
+\ptnsolution
+直接平方相加验证所列参数点都满足方程。反之若 $x=1$，则 $y^2=0$，所以 $y=0$。其余取 $r=y/(1-x)$，由原方程有
+$r^2+1=[y^2+(1-x)^2]/(1-x)^2=2/(1-x)\ne0$。
+代回参数式，分别得 $(r^2-1)/(r^2+1)=x,2r/(r^2+1)=y$。故覆盖全部解，且非例外点的参数唯一。原解析开头的 $r^2\ne1$ 应为 $r^2\ne-1$。
+\ptnproblem{B-4}{457}
+初值 $(x_1,y_1)=(0.8,0.6)$。原书印刷递推为
+\[
+ x_{n+1}=x_n\cos y_n-y_n\sin x_n,\qquad
+ y_{n+1}=x_n\sin y_n+y_n\cos x_n .
+\]
+原解析却将两式所有三角函数自变量都取为 $y_n$。分别讨论收敛性。
+\ptnsolution
+先按原解析对应的订正版。令 $\theta_1=\arccos(4/5)\in(0,\pi/2)$。订正后递推是将单位向量旋转 $y_n$ 弧度，故 $x_n=\cos\theta_n,y_n=\sin\theta_n$，$\theta_{n+1}=\theta_n+\sin\theta_n$。因对 $0<\theta<\pi$ 有 $0<\sin\theta<\pi-\theta$，角度严格递增而小于 $\pi$。其极限 $L$ 满足 $\sin L=0,L>0$，故 $L=\pi$，得到 $(x_n,y_n)\to(-1,0)$。
+字面递推不是保模旋转。以下另作独立收敛证明。用初值递推四次可得 $-0.011<x_5<-0.010$、$0.998<y_5<1.001$；这些界可用正弦、余弦 Taylor 展开至16阶并按交错余项外包得到，另以35位区间算术核对。
+在 $|x|\le0.011,0.95\le y\le1.05$ 内，令 $\operatorname{sinc}x=\sin x/x$（零处取1）。有 $1-x^2/6\le\operatorname{sinc}x\le1$ 及 $0.49<\cos y<0.63$，因此
+\[
+ |x_{n+1}|=|x_n||\cos y_n-y_n\operatorname{sinc}x_n|
+ \le0.6|x_n|,
+ \qquad |y_{n+1}-y_n|\le1.006|x_n|.
+\]
+第二式来自 $|\sin y|\le1,1-\cos x\le x^2/2$。从第5项起，按归纳，累计纵坐标变化至多
+$1.006\cdot0.011\sum_{j\ge0}0.6^j<0.028$，故始终留在 $[0.95,1.05]$ 内，以上界可持续应用。因此 $x_n\to0$，$y_n$ 由绝对可和的增量收敛于
+\[
+ Y=y_5+\sum_{n=5}^{\infty}
+ [x_n\sin y_n+y_n(\cos x_n-1)].
+\]
+这是字面递推极限的收敛级数表示，尾项有显式几何误差界 $|Y-y_N|\le1.006|x_N|/(1-0.6)$（$N\ge5$）。区间计算得 $-2.693\cdot10^{-8}<x_{21}<-2.692\cdot10^{-8}$、$0.9929750422<y_{21}<0.9929750423$，故 $0.99297497<Y<0.99297512$。字面版本的极限并非 $(-1,0)$；本稿给出可任意精度逼近的级数及误差界，不声称存在初等闭式。
+\ptnproblem{B-5}{457--458}
+设 $M$ 为 $2n\times n$ 复矩阵。原书左零向量写为 $(z_1,\ldots,z_n)M=O_n$，维数不合；且文字写各 $z_i$ 都不为零。原解析实际要求不存在非零实左零向量。证明在后一个条件下，对任意 $r\in\mathbb R^{2n}$，存在 $w\in\mathbb C^n$ 使 $\operatorname{Re}(Mw)=r$。
+\ptnsolution
+写 $M=A+iB$、$w=u+iv$，其中各块为实数，则 $\operatorname{Re}(Mw)=Au-Bv$。若实方阵 $N=(A,-B)$ 不可逆，则有非零实左向量 $z\in\mathbb R^{2n}$ 使 $zN=0$，即 $zA=zB=0$，故 $zM=0$，与订正假设矛盾。因此 $N$ 可逆，对任何实向量 $r$ 唯一解出 $(u,v)$，给出所求 $w$。
+若仅把原题的维数订正，却仍按字面要求每个坐标都非零的复左零向量至少有一个非实坐标，则结论不成立。例如 $n=1,M=(0,1)^{\mathsf T}$，左零向量第二坐标必为零，故该条件空真，而 $\operatorname{Re}(Mw)$ 的第一坐标恒为零。应将“都不为零”订正为“不全为零”，并明确左向量长度为 $2n$。
+\ptnproblem{B-6}{458}
+设 $F$ 是含 $p^2$ 个元素的有限域，$p$ 为奇素数。集合 $S\subset F^\times$ 从每对 $\{a,-a\}$ 中恰取一个元素。证明 $N=|S\cap2S|$ 为偶数。
+\ptnsolution
+对 $a\in S$，唯一写 $2a=\epsilon_a s_a$，其中 $\epsilon_a=\pm1,s_a\in S$。若 $s_a=s_b$，则 $a=\pm b$，由代表元条件必 $a=b$。故 $a\mapsto s_a$ 是 $S$ 上置换。令 $m=|S|=(p^2-1)/2$，$M$ 为 $\epsilon_a=-1$ 的数目。因为乘2是双射，$N=m-M$。将所有等式相乘并消去非零乘积，得到
+\[
+ (-1)^M=2^m=(2^{p-1})^{(p+1)/2}=1.
+\]
+最后一步在特征 $p$ 的素子域内使用 Fermat 小定理。由于 $p$ 奇，$-1\ne1$，故 $M$ 偶；又 $p^2-1$ 被8整除，所以 $m$ 偶，最终 $N$ 偶。
 \end{document}
