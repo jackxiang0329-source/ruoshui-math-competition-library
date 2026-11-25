@@ -1,0 +1,103 @@
+% 印刷383--402页（PDF390--409），按原书编号重述，独立解析。
+\chapter{无穷级数}
+\section{正项级数}
+\paragraph{编校说明} 先检查通项趋零，再依据比较、比值、根值、积分判别或部分和有界性论证。边界参数与无穷求和交换须单独核验；几何级数的公比判别以首项非零为前提。
+\ex{1}{384}
+判别 $\sum n^{n+1/n}/(n+1/n)^n$、$\sum(n\sin(1/n))^{n^3}$、$\sum_{n=3}^\infty(\ln n)^q/n^p$（$p,q>0$）。
+\sol 第一通项为 $\exp[(\ln n)/n-n\ln(1+1/n^2)]\to1$，发散。第二通项的 $n$ 次方根的对数为 $n^2\ln(n\sin(1/n))=-1/6+O(n^{-2})$，根值判别得收敛。第三式在 $p>1$ 时取 $1<r<p$，有 $(\ln n)^q/n^p=o(n^{-r})$；在 $p\le1$ 时通项不小于 $1/n$（充分大 $n$），故恰当且仅当 $p>1$ 收敛。
+\ex{2}{385}
+判别 $\sum3^{-H_n}$（$H_n=\sum_{k=1}^n1/k$）及 $\sum\ln(n!)/n^\alpha$。
+\sol $H_n\ge\ln(n+1)$，故第一式不超过 $\sum(n+1)^{-\ln3}$，收敛。第二式由 $\lfloor n/2\rfloor\ln(n/2)\le\ln(n!)\le n\ln n$，与 $n^{1-\alpha}\ln n$ 同阶；由例1，恰在 $\alpha>2$ 时收敛。
+\ex{3}{385--386}
+判断 $\sqrt2+\sqrt{2-\sqrt2}+\sqrt{2-\sqrt{2+\sqrt2}}+\cdots$ 的敛散性。
+\sol 令 $A_1=\sqrt2,A_{n+1}=\sqrt{2+A_n}$。由归纳 $A_n=2\cos(\pi/2^{n+1})$，故 $\sqrt{2-A_n}=2\sin(\pi/2^{n+2})\le\pi/2^{n+1}$。几何级数比较得收敛；不需先假设根式递推有极限。
+\ex{4}{386}
+$a_n>0,\ln a_n/\ln n\to q$，证 $q<-1$ 时 $\sum a_n$ 收敛，$q>-1$ 时发散。
+\sol 给定 $\varepsilon>0$，充分大 $n$ 时 $n^{q-\varepsilon}<a_n<n^{q+\varepsilon}$。分别选择 $q+\varepsilon<-1$ 或 $q-\varepsilon>-1$，由幂级数比较得结论。临界 $q=-1$ 无法判定，例如 $1/n$ 与 $1/[n(\ln n)^2]$（$n\ge2$）分别发散和收敛。
+\ex{5}{386--387}
+$x>0$ 时判别 $\sum_{n\ge1}x^n/\prod_{k=1}^n(1+x^k)$，并求 $x\ge1$ 时的和。
+\sol 设 $P_0=1,P_n=\prod_{k=1}^n(1+x^k)$，则通项为 $1/P_{n-1}-1/P_n$，部分和 $1-1/P_n$ 单调且不超过1。$x\ge1$ 时 $P_n\ge2^n$，故和为1；$0<x<1$ 时 $\sum\ln(1+x^k)\le\sum x^k<\infty$，故和为 $1-\exp[-\sum_{k\ge1}\ln(1+x^k)]$。
+\ex{6}{387}
+$m\ge1$ 为整数，$a_n$ 为 $(1+x)^{n+m}$ 中 $x^n$ 的系数。原题要求证明 $\sum_{n\ge0}1/a_n$ 收敛并求和。
+\sol $a_n=\binom{n+m}m$。若 $m=1$，原式即 $\sum_{n\ge0}1/(n+1)$，发散，故原命题有误。若 $m\ge2$，利用
+\[
+\frac1{a_n}=\frac{m!}{m-1}\left(\frac1{(n+1)\cdots(n+m-1)}-\frac1{(n+2)\cdots(n+m)}\right)
+\]
+有限项求和后令 $N\to\infty$，尾项趋零，和为 $m/(m-1)$。
+\ex{7}{387--388}
+求 $\sum_{n\ge1}\ln(1+1/(2n))\ln(1+1/(2n+1))$。
+\sol 令 $b_n=\ln(1+1/n)$，则 $b_n=b_{2n}+b_{2n+1}$，且 $0<b_n\le1/n$。有限和恒等式
+$2\sum_{n=1}^N b_{2n}b_{2n+1}=b_1^2-\sum_{j=N+1}^{2N+1}b_j^2$。
+尾项和不超过 $(N+1)/(N+1)^2\to0$，故收敛且和为 $(\ln2)^2/2$。原书尾项有 $N+1$ 项，估计不能径直写作 $N$ 项。
+\ex{8}{388--389}
+$\{a_n\}$ 单调且 $\sum a_n$ 收敛，证 $\sum n(a_n-a_{n+1})$ 收敛。
+\sol $a_n\to0$，故可将全体变号使 $a_n\ge0$ 且非增。对 $n\ge2$，$(n-\lfloor n/2\rfloor)a_n\le\sum_{k=\lfloor n/2\rfloor+1}^n a_k\to0$，所以 $na_n\to0$。有限求和分部给 $\sum_{k=1}^N k(a_k-a_{k+1})=\sum_{k=1}^N a_k-Na_{N+1}$，取极限得两级数和相等。
+\ex{9}{389}
+求 $\sum_{n\ge1}\ln[n(n+1)^a(n+2)^b]$ 收敛的实参数 $a,b$。
+\sol 通项为 $(1+a+b)\ln n+(a+2b)/n+O(n^{-2})$。若首系数不为零，通项不趋零；若首系数为零而第二系数不为零，则通项同号且与调和项同阶，发散。故恰在 $a=-2,b=1$ 时绝对收敛，此时部分和 $\ln[(N+2)/(2(N+1))]$，和为 $-\ln2$。
+\ex{10}{389--390}
+$\alpha>1$，证 $\sum n/(1^\alpha+\cdots+n^\alpha)$ 收敛。
+\sol $\frac1{n^{\alpha+1}}\sum_{k=1}^n k^\alpha=\frac1n\sum_{k=1}^n(k/n)^\alpha\to\int_0^1t^\alpha dt=1/(\alpha+1)$。故通项与 $(\alpha+1)n^{-\alpha}$ 等价，收敛。相应 Riemann 和的归一化因子必须是 $1/n^{\alpha+1}$。
+\ex{11}{390}
+$u_n,v_n>0$，若 $u_nv_n/u_{n+1}-v_{n+1}$ 的极限为正数或 $+\infty$，证 $\sum u_n$ 收敛。
+\sol 存在 $\delta>0,N$，使 $u_nv_n-u_{n+1}v_{n+1}\ge\delta u_{n+1}$（$n\ge N$）。有限项求和得 $\delta\sum_{n=N}^M u_{n+1}\le u_Nv_N-u_{M+1}v_{M+1}<u_Nv_N$，故正项部分和有界。这是 Kummer 判别法的收敛部分，实际上只需最终下界为正。
+\ex{12}{390--391}
+$e^{a_n}=a_n+e^{b_n}$，$a_n>0$ 且 $\sum a_n$ 收敛，证 $\sum b_n/a_n$ 收敛。
+\sol $e^x>1+x$（$x>0$），故 $b_n=\ln(e^{a_n}-a_n)>0$。又 $a_n\to0$，Taylor 展开给 $\ln(e^x-x)=x^2/2+O(x^3)$，故 $(b_n/a_n)/a_n\to1/2$。由极限比较判别法得结论。
+\ex{13}{391--393}
+$a_1=a_2=1,a_n=a_{n-1}+a_{n-2}$，求 $\sum a_n/2^n$。
+\sol 令 $\phi=(1+\sqrt5)/2<2$。归纳得 $0<a_n\le\phi^{n-1}$，故收敛。设和为 $S$，在已知收敛的前提下移项求和得 $S-3/4=(S-1/2)/2+S/4$，解得 $S=2$。原书比值极限的中间式漏因子2；正确为 $\phi/2$。
+\ex{14}{393}
+$a_n\ge0$ 单调非增，证 $\sum a_n$ 与 $\sum 2^n a_{2^n}$ 同敛散。
+\sol 对 $j\ge0$，$2^j a_{2^{j+1}}\le\sum_{k=2^j}^{2^{j+1}-1}a_k\le2^j a_{2^j}$。有限块求和并用正项部分和单调性，即得两边同时有界或无界。首项 $j=0$ 的有无不影响敛散性。
+\ex{15}{393--394}
+$a_k,b_k>0,b_{k+1}-b_k\ge\delta>0$，若 $\sum a_k$ 收敛，证 $\sum k(\prod_{j=1}^ka_jb_j)^{1/k}/(b_{k+1}b_k)$ 收敛。
+\sol AM--GM 给分子 $\le S_k=\sum_{j=1}^k a_jb_j$，而 $1/(b_kb_{k+1})\le\delta^{-1}(1/b_k-1/b_{k+1})$。有限 Abel 求和得上界
+$\delta^{-1}[S_1/b_1-S_N/b_{N+1}+\sum_{k=1}^{N-1}(S_{k+1}-S_k)/b_{k+1}]\le\delta^{-1}\sum_{k=1}^N a_k$。
+故部分和有界。
+\ex{16}{394}
+$f$ 定义于 $[-1,1]$，在0附近 $C^2$，$f(x)\ne0$（$x\ne0$），$f=o(x)$，且 $|b_{n+1}/b_n|\le|f(1/(n+1))/f(1/n)|$，证 $\sum\sqrt{|b_nb_{n+1}|}$ 收敛。
+\sol 题中商要求 $b_n\ne0$。由 $f(0)=f'(0)=0$ 及局部二阶导有界，$|f(1/n)|\le C/n^2$（充分大 $n$）。逐项乘比值不等式得 $|b_n|\le |b_1/f(1)|\,|f(1/n)|$，故 $\sum|b_n|$ 收敛。最后 $\sqrt{|b_nb_{n+1}|}\le(|b_n|+|b_{n+1}|)/2$，结论成立。若将条件写成交叉乘积不等式，零项也可允许，且后续项均为零。
+\ex{17}{394--395}
+若 $\sum a_n$ 为收敛正项级数，证 $\sum a_n^{n/(n+1)}$ 收敛。
+\sol 每个 $n$ 或有 $a_n^{1/(n+1)}\ge1/2$，此时 $a_n^{n/(n+1)}\le2a_n$；或有 $a_n^{1/(n+1)}<1/2$，此时 $a_n^{n/(n+1)}<2^{-n}$。故通项统一不超过 $2a_n+2^{-n}$，结论成立。
+\ex{18}{395--396}
+$a>1,p_n>0,p_n\ge p_{n-1}$，证 $\sum_{n\ge1}(p_n-p_{n-1})/(p_n p_{n-1}^a)$ 收敛。
+\sol 令 $t=p_{n-1}/p_n\in(0,1]$，则通项为 $p_{n-1}^{-a}(1-t)\le p_{n-1}^{-a}(1-t^a)=p_{n-1}^{-a}-p_n^{-a}$。有限求和上界为 $p_0^{-a}$。不需区分 $p_n$ 有界与趋无穷。
+\ex{19}{396--397}
+$u_n>0,S_n=\sum_{k=1}^nu_k$，证 $\alpha>1$ 时 $\sum u_n/S_n^\alpha$ 收敛；若 $S_n\to\infty$ 且 $\alpha\le1$ 则发散。
+\sol $\alpha>1$ 时，对 $n\ge2$，$u_n/S_n^\alpha\le\int_{S_{n-1}}^{S_n}t^{-\alpha}dt$，故尾和有限。若 $S_n\to\infty$，对任意 $N$ 可取 $M>N$ 使 $S_M\ge2S_N$，于是 $\sum_{n=N+1}^M u_n/S_n\ge(S_M-S_N)/S_M\ge1/2$，违反 Cauchy 准则。$\alpha\le1$ 时最终 $S_n\ge1$，故 $u_n/S_n^\alpha\ge u_n/S_n$，同样发散。原书方法2未覆盖比值不收敛情形且 $\alpha<0$ 时单调方向不适用，本证明覆盖全部实参数。
+\ex{20}{397}
+$p_n>0,\sum1/p_n<\infty$，证 $\sum n^2p_n/(p_1+\cdots+p_n)^2$ 收敛。
+\sol 写 $q_n=\sum_{k=1}^np_k,T=\sum1/p_n$，$A_N=\sum_{n=1}^N n^2p_n/q_n^2$。对 $n\ge2$，$p_n/q_n^2\le1/q_{n-1}-1/q_n$。有限求和分部给
+$A_N\le5/p_1+\sum_{n=2}^{N}(2n+1)/q_n\le5/p_1+2\sqrt{A_NT}+T$，
+其中 Cauchy--Schwarz 用于 $\sum n/q_n=\sum(n\sqrt{p_n}/q_n)(1/\sqrt{p_n})$，且 $1/q_n\le1/p_n$。解二次不等式得 $\sqrt{A_N}\le\sqrt T+\sqrt{2T+5/p_1}$，故有界。
+\ex{21}{397--398}
+$\sum_{n\ge0}a_n$ 为收敛正项级数，证存在 $c_n>0,c_n\to\infty$，且 $\sum c_na_n$ 收敛。
+\sol 由尾和趋零，递归选严格递增整数 $N_k$，使 $\sum_{n\ge N_k}a_n\le 2^{-k}/k$。令 $c_n=1$（$n<N_1$），$c_n=k$（$N_k\le n<N_{k+1}$）。则 $c_n\to\infty$，且加权各块的和 $\le2^{-k}$；加上有限首块即收敛。
+\ex{22}{398--399}
+$a_n=H_n-\ln n$，证 $a_n\to C$，讨论 $\sum(a_n-C)$。
+\sol $a_n\ge0$（积分比较），且 $a_{n+1}-a_n=1/(n+1)-\ln(1+1/n)<0$，故极限存在。又
+$a_n-C=\sum_{k=n+1}^\infty[-\ln(1-1/k)-1/k]$。
+由 Taylor 展开，括号为 $1/(2k^2)+O(k^{-3})$，积分比较得 $\sum_{k>n}k^{-2}\sim1/n$，$\sum_{k>n}k^{-3}=O(n^{-2})$，所以 $a_n-C\sim1/(2n)$，级数发散。原书初步等价替换忽略抵消，正确系数为 $1/2$。
+\ex{23}{399--400}
+整数 $b\ge2$，$f(1)=1,f(2)=2$，对 $n\ge3$ 定义 $f(n)=nf(d)$，$d$ 为 $n$ 的 $b$ 进制位数。讨论 $\sum1/f(n)$。
+\sol 原书求和从 $n=0$ 起，但 $f(0)$ 未定义；按正整数起算。$d<n$（$n\ge3$），递推良定义。记 $W_d=\sum_{b^{d-1}\le n<b^d}1/n$，则 $W_d>\ln b$。当 $b\ge3$，$n=1,2$ 也恰满足递推式，若总和 $S$ 有限，正项分组给 $S=\sum_d W_d/f(d)\ge(\ln b)S>S$，矛盾。当 $b=2$，$n=2$ 是递推例外；对 $d\ge3$，$W_d\le5/6$（区间平分，分别用左端倒数估计）。设 $S_N=\sum_{n=1}^N1/f(n)$，$N\ge4$，则 $S_N\le S_3+(5/6)S_N$，因为 $n\le N$ 的位数 $d\le N$，故 $S_N\le6S_3$，收敛。答案仅 $b=2$。
+\ex{24}{400}
+原题要求 $p\ge1$ 时 $\sum_{n\ge1}1/[(n+1)n^{1/p}]<p$。
+\sol 若 $p=1$，通项 $1/n-1/(n+1)$，和恰为1，严格不等式错误。若 $p>1$，令 $u=n^{-1/p},v=(n+1)^{-1/p}$，均值定理给 $u^p-v^p=p\xi^{p-1}(u-v)$，$v<\xi<u$。乘 $n^{(p-1)/p}$ 得通项严格小于 $p(u-v)$。首项存在严格正差，故求和后仍严格小于 $p$。正确为 $p\ge1$ 时 $\le p$，等号当且仅当 $p=1$。
+\ex{25}{400--401}
+$\{a_n\}$ 满足 $0\le a_k\le100a_n$（$n\le k\le2n$），$\sum_{n\ge0}a_n$ 收敛，证 $na_n\to0$。
+\sol 对任意 $m\ge2$ 和 $\lceil m/2\rceil\le j\le m$，$a_m\le100a_j$。故 $(m-\lceil m/2\rceil+1)a_m\le100\sum_{j=\lceil m/2\rceil}^m a_j\to0$，从而 $ma_m\to0$。原书奇数项证明中 $a_{2n-1}\le a_{2n}$ 并非题设所保证，本估计统一覆盖奇偶项。
+\ex{26}{401}
+若 $\sum na_n$ 为收敛正项级数，令 $t_n=\sum_{k\ge1}ka_{n+k}$，证 $t_n\to0$。
+\sol $0\le t_n=\sum_{j>n}(j-n)a_j\le\sum_{j>n}ja_j$，右端是收敛级数的尾和，既保证每个 $t_n$ 存在，又给极限0。
+\ex{27}{401--402}
+$B(n)$ 为 $n$ 的二进制表示中1的个数，判断 $\exp(\sum_{n\ge1} B(n)/(n(n+1)))$ 是否为有理数。
+\sol $B(n)\le1+\log_2 n$，由比较得 $S=\sum B(n)/(n(n+1))$ 收敛。置 $B(0)=0$，则 $B(2m)=B(m),B(2m+1)=1+B(m)$。按奇偶分组后，
+\[
+ S=\sum_{m\ge0}\left(\frac1{2m+1}-\frac1{2m+2}\right)
+ +\sum_{m\ge1}B(m)\left(\frac1{2m}-\frac1{2m+2}\right)
+ =\ln2+\frac12S.
+\]
+第一和可由交错调和级数或积分有限几何和得到；分组合法因原级数为收敛正项级数。故 $S=\ln4$，$e^S=4$ 为有理数。
