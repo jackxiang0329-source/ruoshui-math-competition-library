@@ -37,6 +37,31 @@ for name, src in sources:
             ex.update((group.group(1), int(n), pages(pg)) for n, pg in examples)
     hw.update((n, pages(pg)) for n, pg in re.findall(r"\\exercise\{([^}]+)\}\{([^}]+)\}", src))
     sol += len(re.findall(r"\\sol\b", src)) - len(re.findall(r"\\newcommand\{\\sol\}", src))
+    # 每道题必须恰有一个独立解析入口；总数相等不能替代逐题检查。
+    markers = list(re.finditer(r"\\(?:ex|exercise)\{([^}]+)\}\{([^}]+)\}", src))
+    for index, marker in enumerate(markers):
+        end = markers[index + 1].start() if index + 1 < len(markers) else len(src)
+        block = src[marker.end():end]
+        count = len(re.findall(r"\\sol\b", block))
+        assert count == 1, f"{name}: record {marker.group(1)} has {count} solution markers"
+    # 仅作静态配对检查；TeX 宏展开、条件分支及最终版式仍需实际编译。
+    assert len(re.findall(r"(?<!\\)\$", src)) % 2 == 0, f"{name}: unmatched dollar delimiter"
+    assert len(re.findall(r"\\\[", src)) == len(re.findall(r"\\\]", src)), f"{name}: unmatched display delimiter"
+    depth = 0
+    for brace in re.finditer(r"(?<!\\)[{}]", src):
+        depth += 1 if brace.group() == "{" else -1
+        assert depth >= 0, f"{name}: closing brace before opening brace"
+    assert depth == 0, f"{name}: unmatched braces"
+    stack = []
+    for match in re.finditer(r"\\(begin|end)\{([^}]+)\}", src):
+        kind, env = match.groups()
+        if kind == "begin":
+            stack.append(env)
+        else:
+            assert stack and stack[-1] == env, f"{name}: mismatched environment {env}"
+            stack.pop()
+    assert not stack, f"{name}: unclosed environments {stack}"
+
 expected_ex = Counter((key, int(row["id"]), pages(row["printed_pages"])) for key, rows in ledger["sections"].items() for row in rows)
 expected_hw = Counter()
 for key, rows in ledger["exercises"].items():
@@ -50,4 +75,5 @@ assert all(v == 1 for v in ex.values()) and all(v == 1 for v in hw.values()), "R
 assert sum(ex.values()) + sum(hw.values()) == ledger["source_records"], "Ledger total mismatch"
 assert sum(len(v) for v in ledger["appendix"].values()) == ledger["appendix_records"], "Appendix total mismatch"
 print(f"Source index OK: {len(files)} included files, {sum(ex.values())} examples, {sum(hw.values())} exercises/appendix, {ledger['source_records']} total.")
-print(f"Independent-analysis markers: {sol}; this is a structural statistic, not mathematical verification.")
+assert sol == ledger["source_records"], "Independent-analysis marker total mismatch"
+print(f"Independent-analysis markers: {sol}; per-record marker and static delimiter/environment checks enabled, not mathematical or compilation verification.")
