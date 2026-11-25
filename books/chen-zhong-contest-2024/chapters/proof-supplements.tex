@@ -1,0 +1,996 @@
+% SOURCE-PART chapters/59-deep-proof-audit-12.tex 6ce0e05aa1716c8e5c11730e61fd726f5f9df6f2
+% 陈仲《高等数学竞赛题解析教程（2024）》12则已有原题的原创严格补证。
+% 本附录不转录任何新原题号；不得计入PROGRESS的cumulative_example_count。
+\section{原有十二题的严格补证与量词复核}
+\noindent\textbf{编校说明：}以下仅针对已录入的原例题，补上
+收敛方式、统一余项、区间端点或不等号严格性论证。
+原题面请查本书相应题号；此处不是原书新增题目。
+
+% QC-PROOF: chen-1.11
+\subsection*{补证1：原例1.11（双数列卷积的 Ces\`aro 极限）}
+令 $a_n=A+\alpha_n$、$b_n=B+\beta_n$，其中
+$\alpha_n,\beta_n\to0$。乘积和除以 $n$ 后有
+\[
+ \frac1n\sum_{k=1}^na_kb_{n+1-k}
+ =AB+\frac Bn\sum_{k=1}^n\alpha_k
+ +\frac An\sum_{k=1}^n\beta_k
+ +\frac1n\sum_{k=1}^n\alpha_k\beta_{n+1-k}.
+\]
+前两项由 Ces\`aro 定理趋零。由于收敛数列必有界，
+取 $K=\sup_j|\beta_j|<\infty$，则
+\[
+ \left|\frac1n\sum_{k=1}^n\alpha_k\beta_{n+1-k}\right|
+ \le K\frac1n\sum_{k=1}^n|\alpha_k|\longrightarrow0.
+\]
+最后一步是对收敛到零的非负数列 $|\alpha_k|$
+再次使用 Ces\`aro 定理；无需假定两数列收敛速度相同，
+也不需要交换任何无穷级数。这证明原极限为 $AB$。
+
+% QC-PROOF: chen-1.14
+\subsection*{补证2：原例1.14（逐行极限与无穷乘积极限不能交换）}
+定义 $f_1(k)=1/k$，对 $j\ge2$ 定义
+\[
+ f_j(k)=
+ \begin{cases}
+ 1,&k<j,\\
+ j^{j-1},&k=j,\\
+ 1/k,&k>j.
+ \end{cases}
+\]
+固定任何 $j$，当 $k>j$ 时 $f_j(k)=1/k$，
+故 $\lim_{k\to\infty}f_j(k)=0$。
+反过来固定 $k$，对于 $n\ge\max\{2,k\}$，
+只有 $j=1,\ldots,k-1$ 的因子等于 $1/k$；
+$j=k$（当 $k\ge2$）的因子为 $k^{k-1}$，
+而 $j>k$ 时因子恒等于 $1$。
+因此
+\[
+ \prod_{j=1}^nf_j(k)=k^{-(k-1)}k^{k-1}=1,
+\]
+$k=1$ 时等式同样成立。这同时说明内层
+$n\to\infty$ 极限对每个固定 $k$ 均存在且为 $1$，
+从而外层 $k\to\infty$ 极限是 $1$ 而不是 $0$。
+被否定的是\emph{交换两种极限的合法性}，
+并非任何一个单独的逐行收敛事实。
+
+% QC-PROOF: chen-1.16
+\subsection*{补证3：原例1.16（跨两个下标的压缩迭代）}
+记
+\[
+ T(t)=\sqrt{3-\sqrt{3+t}},\qquad 0\le t\le3.
+\]
+内层根式在该区间取值于 $[\sqrt3,\sqrt6]$，
+故 $T([0,3])\subset(0,3)$；而 $T(1)=1$。
+有理化给出
+\[
+ |T(t)-1|=
+ \frac{|t-1|}
+ {(\sqrt{3+t}+2)(T(t)+1)}
+ \le\frac{|t-1|}{2}.
+\]
+初始值 $x_1=\sqrt3$ 和
+$x_2=\sqrt{3-\sqrt3}$ 均在 $(0,3)$。
+由 $x_{n+2}=T(x_n)$，
+\[
+ |x_{2m+1}-1|\le2^{-m}|x_1-1|,\qquad
+ |x_{2m+2}-1|\le2^{-m}|x_2-1|.
+\]
+两条子列各自趋于 $1$，故全数列趋于 $1$。
+这里不可以直接使用普通的一步压缩迭代定理，
+因为原递推跨越的是\emph{两个}下标。
+\textbf{定义域提示：}上述根式运算在 $[0,3]$
+内合法；不能无条件声称 $T(t)$ 对一切 $t\ge0$
+均为实数函数。
+
+% QC-PROOF: chen-3.19
+\subsection*{补证4：原例3.19（右端点黎曼和的一阶修正）}
+令 $L=b-a$、$h=L/n$、$x_k=a+kh$。
+用牛顿--莱布尼茨与 Fubini 的有限区间换序，
+\[
+ \begin{aligned}
+ \int_{x_{k-1}}^{x_k}[f(x)-f(x_k)]\,\mathrm dx
+ &=-\int_{x_{k-1}}^{x_k}\int_x^{x_k}f'(t)\,\mathrm dt\,\mathrm dx\\
+ &=-\int_{x_{k-1}}^{x_k}(t-x_{k-1})f'(t)\,\mathrm dt.
+ \end{aligned}
+\]
+因 $f'$ 连续，带非负权 $(t-x_{k-1})$ 的积分
+等于 $-\frac12h^2f'(\xi_k)$，
+其中 $\xi_k\in(x_{k-1},x_k)$。
+故整个误差乘以 $n$ 恰为
+\[
+ -\frac{nh^2}{2}\sum_{k=1}^nf'(\xi_k)
+ =-\frac L2\left(h\sum_{k=1}^nf'(\xi_k)\right).
+\]
+括号为网格趋零、采样点任取的黎曼和，
+因此趋于 $f(b)-f(a)$，得到
+$L[f(a)-f(b)]/2$。这一步不需要 $f''$ 存在。
+
+% QC-PROOF: chen-3.20
+\subsection*{补证5：原例3.20（中点求积公式的统一误差）}
+记 $m_k$ 为长度 $h=(b-a)/n$ 的第 $k$ 段中点，
+$\omega(\delta)=\sup_{|s-t|\le\delta}|f''(s)-f''(t)|$。
+由 $f''\in C[a,b]$，$\omega(\delta)\to0$。
+对于 $|u|\le h/2$，利用积分型泰勒余项写成
+\[
+ f(m_k+u)=f(m_k)+u f'(m_k)
+ +\frac{u^2}{2}f''(m_k)+u^2\varepsilon_{k}(u),
+ \quad |\varepsilon_k(u)|\le\frac12\omega(h).
+\]
+在对称区间积分后，线性项消失；每段误差是
+\[
+ \int_{-h/2}^{h/2}[f(m_k+u)-f(m_k)]\,\mathrm du
+ =\frac{h^3}{24}f''(m_k)+r_{k,n},
+ \quad |r_{k,n}|\le\frac{h^3}{24}\omega(h).
+\]
+因此总误差
+\[
+ B_n=\frac{h^3}{24}\sum_{k=1}^nf''(m_k)+R_n,\quad
+ |n^2R_n|\le\frac{(b-a)^3}{24}\omega(h)\to0.
+\]
+又中点黎曼和 $h\sum f''(m_k)\to f'(b)-f'(a)$，
+且 $n^2h^3\sum f''=(b-a)^2h\sum f''$，
+故
+\[
+ \boxed{\lim_{n\to\infty}n^2B_n
+ =\frac{(b-a)^2}{24}[f'(b)-f'(a)]}.
+\]
+关键是\emph{全体小区间统一}的余项控制，
+不能只对每个固定 $k$ 写一个不带统一性的 $o(h^3)$。
+
+% QC-PROOF: chen-3.22
+\subsection*{补证6：原例3.22（零均值严格凸函数的双边界）}
+设 $f''>0$、$\int_0^1f=0$，
+$d=\max\{f(0),f(1)\}$。
+由凸性，任意 $x\in[0,1]$ 满足
+$f(x)\le(1-x)f(0)+xf(1)\le d$。
+若 $d<0$，则 $\int_0^1f<0$，矛盾，故 $d\ge0$。
+固定任意 $c\in(0,1)$，过
+$(0,f(0)),(c,f(c)),(1,f(1))$
+作分段线性函数 $P_c$。
+凸性意味着 $f(x)\le P_c(x)$，于是
+\[
+ 0=\int_0^1f(x)\,\mathrm dx
+ \le\int_0^1P_c(x)\,\mathrm dx
+ =\frac12\bigl[f(c)+cf(0)+(1-c)f(1)\bigr].
+\]
+因 $cf(0)+(1-c)f(1)\le d$，可得
+$f(c)\ge-d$。端点也满足 $\pm d$ 的界限，
+故 $|f(x)|\le d$ 对所有 $x\in[0,1]$ 成立。
+这里无需猜测 $f$ 的最小值点在哪里。
+
+% QC-PROOF: chen-3.26
+\subsection*{补证7：原例3.26（双指标极限，不依赖趋近路径）}
+以有限几何和写成
+\[
+ S_{m,n}=\int_0^1
+ \frac{x[1-(-x)^m][1-(-x)^n]}{(1+x)^2}\,\mathrm dx.
+\]
+对于任意 $m,n\ge1$ 和 $0\le x\le1$，
+\[
+ \left|\frac{x[1-(-x)^m][1-(-x)^n]}{(1+x)^2}\right|
+ \le\frac{4x}{(1+x)^2}.
+\]
+右端在 $[0,1]$ 可积。
+任取整数对序列 $(m_j,n_j)$，只要
+$m_j\to\infty$、$n_j\to\infty$，就对每个
+$0\le x<1$ 有积分核趋于 $x/(1+x)^2$；
+$x=1$ 是零测度单点，允许忽略。
+由控制收敛定理，沿\emph{任意}双指标趋近路径都得到
+\[
+ \int_0^1\frac{x}{(1+x)^2}\,\mathrm dx
+ =\boxed{\ln2-\frac12}.
+\]
+因此这是双重联合极限，而不只是
+先令 $m\to\infty$、再令 $n\to\infty$ 的迭代极限。
+
+% QC-PROOF: chen-3.28
+\subsection*{补证8：原例3.28（正交矩条件与零点计数）}
+设 $f$ 连续且 $\int_a^b x^kf(x)\,\mathrm dx=0$
+（$k=0,\ldots,n$）。
+若 $f\equiv0$，结论显然。
+若其内点零点已有至少 $n+1$ 个，亦无须再证。
+否则内点零点有限，至多 $n$ 个；
+其中真正引起 $f$ 正负号改变的点为
+$c_1<\cdots<c_r$（$r\le n$）。
+令 $P(x)=\prod_{j=1}^r(x-c_j)$，
+再按需要整体乘以 $-1$。
+由于 $f$ 的符号只能在零点处改变，且
+$P$ 在每个 $c_j$ 处恰变号一次，
+可使 $P(x)f(x)\ge0$ 对全部 $x\in[a,b]$ 成立。
+又因 $f$ 非恒零，存在内点小区间上 $Pf>0$，
+故 $\int_a^bPf>0$。
+但 $P$ 的次数不超过 $n$，题设的矩条件使
+$\int_a^bPf=0$，矛盾。
+这里必须区别「不同零点的个数」与「变号次数」，
+并排除零点无限多的平凡情形。
+
+% QC-PROOF: chen-3.38
+\subsection*{补证9：原例3.38（非零积分对应的两段中值点）}
+令 $A=\int_0^1f(t)\,\mathrm dt\ne0$，
+$F(x)=\arctan x\int_0^xf(t)\,\mathrm dt$。
+则 $F\in C^1[0,1]$，
+$F(0)=0$、$F(1)=\pi A/4$。
+即使 $A<0$，中间值 $\pi A/8$ 仍严格处于
+$0$ 和 $\pi A/4$ 之间。
+由介值定理存在 $x_3\in(0,1)$
+使 $F(x_3)=\pi A/8$。
+分别对 $[0,x_3]$、$[x_3,1]$ 使用拉格朗日中值定理，
+获得 $0<x_1<x_3<x_2<1$ 且
+\[
+ x_3 F'(x_1)=\frac{\pi A}{8}
+ =(1-x_3)F'(x_2).
+\]
+最后把
+\[
+ F'(x)=\frac1{1+x^2}\int_0^xf(t)\,\mathrm dt
+ +f(x)\arctan x
+\]
+逐一代回，即为原题的两条等式。
+此处严格先选 $x_3$，再在两个互不交叠的
+开区间选 $x_1,x_2$，保证题设的序关系。
+
+% QC-PROOF: chen-3.74
+\subsection*{补证10：原例3.74（积分估计中严格大于4的原因）}
+假定 $f$ 在 $[0,1]$ 上 $C^2$，
+两端点为零、内部从不为零。
+必要时把 $f$ 换成 $-f$，可设内部 $f>0$。
+令 $M=f(x_0)>0$，其中 $x_0\in(0,1)$。
+在 $[0,x_0]$、$[x_0,1]$ 各用一次中值定理，
+存在 $\alpha<x_0<\beta$ 满足
+$f'(\alpha)=M/x_0$、
+$f'(\beta)=-M/(1-x_0)$。
+故
+\[
+ \int_0^1|f''(t)|\,\mathrm dt
+ \ge|f'(\beta)-f'(\alpha)|
+ =M\left(\frac1{x_0}+\frac1{1-x_0}\right)
+ \ge4M.
+\]
+为得到\emph{严格}不等号，观察
+$f'(\alpha)\ne f'(\beta)$，故连续的 $f''$
+不恒为零；存在非退化开区间 $J\subset(0,1)$，
+其上 $|f''|>0$。而 $f(x)<M$ 除可能的最大值点
+或最大值区间外严格成立；在 $J$ 中必可找到
+仍有 $|f''|>0$ 且 $f<M$ 的非退化小区间，
+因为若 $f=M$ 在整个 $J$ 上恒成立则 $f''=0$。
+因此
+\[
+ \int_0^1\frac{|f''|}{f}\,\mathrm dx
+ >\frac1M\int_0^1|f''|\,\mathrm dx\ge4.
+\]
+若左侧反常积分发散为 $+\infty$，结论也成立。
+
+% QC-PROOF: chen-3.83
+\subsection*{补证11：原例3.83（复合积分比较及常数项）}
+设连续非减 $f:[0,1]\to[0,1]$，
+$f(0)=0,f(1)=1$，并令 $F(t)=f(t)-t$。
+取 $x_0\in[0,1]$ 使
+$k=F(x_0)=\max F\ge0$。
+当 $t\le x_0$，由 $f(t)\ge0$ 有 $F(t)\ge-t$；
+当 $t\ge x_0$，由 $f$ 非减有
+$F(t)\ge f(x_0)-t=k+x_0-t$。
+分段积分即得
+\[
+ \int_0^1F(t)\,\mathrm dt
+ \ge k-\frac12+x_0(1-x_0-k)\ge k-\frac12,
+\]
+因为 $k=f(x_0)-x_0\le1-x_0$。
+另一方面 $F(g(x))\le k$，于是
+\[
+ \begin{aligned}
+ \int_0^1 f(g(x))\,\mathrm dx
+ &=\int_0^1F(g(x))\,\mathrm dx+\int_0^1g(x)\,\mathrm dx\\
+ &\le k+\int_0^1g(x)\,\mathrm dx\\
+ &\le\int_0^1f(t)\,\mathrm dt+\int_0^1g(x)\,\mathrm dx.
+ \end{aligned}
+\]
+这里出现的 $1/2$ 在
+$\int F=\int f-1/2$ 中正好抵消；
+若忽略这一常数将无法得到题设的精确界。
+
+% QC-PROOF: chen-3.84
+\subsection*{补证12：原例3.84（三角核的全参数上界）}
+令 $n\in\mathbb N^*$、$x_0=\pi/(2n)$。
+通过归纳及
+$|\sin((n+1)x)|\le|\sin(nx)|\,|\cos x|
+ +|\cos(nx)|\,\sin x$，
+对 $0\le x\le\pi/2$ 可得
+$|\sin(nx)|\le n\sin x$；
+又 $|\sin(nx)|\le1$。
+由正弦在 $[0,\pi/2]$ 凹，$\sin x\ge2x/\pi$。
+在第一段 $[0,x_0]$，
+\[
+ \int_0^{x_0}x
+ \left(\frac{\sin nx}{\sin x}\right)^4\,\mathrm dx
+ \le n^4\frac{x_0^2}{2}=\frac{\pi^2n^2}{8}.
+\]
+在第二段 $[x_0,\pi/2]$，
+\[
+ \int_{x_0}^{\pi/2}x
+ \left(\frac{\sin nx}{\sin x}\right)^4\,\mathrm dx
+ \le\frac{\pi^4}{16}\int_{x_0}^{\pi/2}x^{-3}\,\mathrm dx
+ =\frac{\pi^2}{8}(n^2-1).
+\]
+合并得
+\[
+ \boxed{\int_0^{\pi/2}x
+ \left(\frac{\sin nx}{\sin x}\right)^4\,\mathrm dx
+ \le\pi^2\left(\frac{n^2}{4}-\frac18\right)}.
+\]
+$n=1$ 时商恒为 $1$，两侧同为 $\pi^2/8$。
+$x=0$ 处以连续极限解释商，不会影响积分。
+% SOURCE-PART chapters/60-additional-proof-audit-7.tex 9ea4eaddab301c45908f06fa02aaf24ebe41d950
+% 陈仲2024：追加7份已有原题的严格证明，不计新题号。
+\section{原有七题的第二组严格补证}
+\noindent\textbf{口径：}本节针对既有题号给出独立数学证明，
+不新增原书题面或扫描页码，不重复计入例题数。
+
+% QC-PROOF: chen-1.13
+\subsection*{补证13：原例1.13（二次迭代与乘积的精确恒等式）}
+令 $b=3+2\sqrt2>1$，则
+$b^{-1}=3-2\sqrt2$ 且 $(b+b^{-1})/2=3$。
+递推 $a_{n+1}=2a_n^2-1$ 可由恒等式
+$2[(t+t^{-1})/2]^2-1=(t^2+t^{-2})/2$ 归纳得
+\[
+ a_n=\frac12\left(b^{2^{n-1}}+b^{-2^{n-1}}\right).
+\]
+另一方面，分解平方差给出
+\[
+ \prod_{k=0}^{n-2}
+ \left(b^{2^k}+b^{-2^k}\right)
+ =\frac{b^{2^{n-1}}-b^{-2^{n-1}}}{b-b^{-1}}.
+\]
+注意分母 $2^n\prod_{k=1}^{n-1}a_k$
+中的每个 $a_k$ 都含 $1/2$；
+结合上述乘积恰得
+\[
+ \frac{a_n}{2^n a_1\cdots a_{n-1}}
+ =\frac{b-b^{-1}}4
+ \frac{b^{2^{n-1}}+b^{-2^{n-1}}}
+ {b^{2^{n-1}}-b^{-2^{n-1}}}.
+\]
+因为 $b>1$，最后的分式趋于 $1$，
+而 $(b-b^{-1})/4=\sqrt2$，故极限为
+$\boxed{\sqrt2}$。特别是常数因子 $2$
+不可在连乘积中漏掉。
+
+% QC-PROOF: chen-1.18
+\subsection*{补证14：原例1.18（牛顿迭代的单调起始下标）}
+由题设解出
+$x_{n+1}=(x_n^2+2021)/[2(x_n+1)]$。
+设 $y_n=x_n+1$，则
+\[
+ y_1=2022,\qquad
+ y_{n+1}=\frac12\left(y_n+\frac{2022}{y_n}\right).
+\]
+$y_n>0$，AM--GM 对所有 $n$ 给出
+$y_{n+1}\ge\sqrt{2022}$。
+因此从 $n\ge2$ 起，
+\[
+ y_{n+1}-y_n
+ =\frac{2022-y_n^2}{2y_n}\le0.
+\]
+所以 $\{y_n\}_{n\ge2}$ 单调下降，
+下界为 $\sqrt{2022}$，极限存在。
+把极限 $L>0$ 代回得 $L^2=2022$，
+于是
+\[
+ \boxed{x_n=y_n-1\longrightarrow\sqrt{2022}-1}.
+\]
+必须说明单调性\emph{从第二项起}已得到保证，
+不能在未检查初项是否越过固定点时直接断言。
+
+% QC-PROOF: chen-2.61
+\subsection*{补证15：原例2.61（三点泰勒消去系数的唯一性）}
+令 $f_j=f(jh)$（$j=1,2,3$）。
+在 $0$ 处逐点应用二阶 Peano 展开：
+\[
+ f(jh)=f(0)+jh f'(0)
+ +\frac12j^2h^2f''(0)+o(h^2).
+\]
+设 $k_1,k_2,k_3$ 满足题目要求，则
+\[
+ \begin{aligned}
+ \sum_{j=1}^3k_jf(jh)-f(0)
+ ={}&\left(\sum k_j-1\right)f(0)
+ +h\left(\sum jk_j\right)f'(0)\\
+ &+\frac{h^2}2\left(\sum j^2k_j\right)f''(0)
+ +o(h^2).
+ \end{aligned}
+\]
+由于 $f(0),f'(0),f''(0)$ 均不为零，
+整个表达式除以 $h^2$ 后趋于零
+当且仅当前三个系数依次全部消失，即
+\[
+ \begin{pmatrix}
+ 1&1&1\\1&2&3\\1&4&9
+ \end{pmatrix}
+ \begin{pmatrix}k_1\\k_2\\k_3\end{pmatrix}
+ =\begin{pmatrix}1\\0\\0\end{pmatrix}.
+\]
+矩阵是三点 $1,2,3$ 的 Vandermonde 矩阵，
+行列式 $(2-1)(3-1)(3-2)=2\ne0$，
+故唯一解
+$\boxed{(k_1,k_2,k_3)=(3,-3,1)}$。
+代入可得分子为 $o(h^2)$，充分性亦证毕。
+
+% QC-PROOF: chen-3.21
+\subsection*{补证16：原例3.21（两个三角矩约束与驻点）}
+设
+\[
+ \int_0^\pi f(x)\sin x\,\mathrm dx
+ =\int_0^\pi f(x)\cos x\,\mathrm dx=0.
+\]
+若 $f\equiv0$，任意内点都是所求驻点。
+否则因 $\sin x>0$（$0<x<\pi$），
+第一积分为零强迫连续函数 $f$
+在 $(0,\pi)$ 内同时取正值和负值，故至少有一个内点零点。
+假定只有一个内点零点 $c$，
+那么 $f$ 在 $(0,c)$ 和 $(c,\pi)$ 上
+分别符号固定且相反。
+由于 $\sin(x-c)$ 在两侧也严格异号，
+连续函数 $f(x)\sin(x-c)$ 在这两个区间上
+保持同一个非零符号，其积分不可能为零。
+然而由加法公式，
+\[
+ \begin{aligned}
+ \int_0^\pi f(x)\sin(x-c)\,\mathrm dx
+ &=\cos c\int_0^\pi f(x)\sin x\,\mathrm dx\\
+ &\quad-\sin c\int_0^\pi f(x)\cos x\,\mathrm dx=0,
+ \end{aligned}
+\]
+矛盾。所以存在至少两个不同内点零点
+$u<v$。在 $[u,v]$ 应用罗尔定理，
+得到 $\xi\in(u,v)$ 使 $\boxed{f'(\xi)=0}$。
+关键是两个三角矩同时为零，而不只是 $\int f=0$。
+
+% QC-PROOF: chen-3.60
+\subsection*{补证17：原例3.60（整除判别与根的单位和）}
+对任意正整数 $m,n$，
+把 $\int_0^m\cos(2\pi n\lfloor x+1\rfloor/m)\,dx$
+分成 $m$ 个单位小区间。
+除了有限个端点（不影响积分），在
+$[j-1,j)$ 有 $\lfloor x+1\rfloor=j$，
+所以积分等于
+\[
+ A_m(n)=\sum_{j=1}^m\cos\frac{2\pi nj}{m}.
+\]
+令 $\zeta=\exp(2\pi in/m)$。若 $m\mid n$，
+则 $\zeta=1$，故 $A_m(n)=m$；
+若 $m\nmid n$，则 $\zeta\ne1$，
+但 $\zeta^m=1$，从而
+\[
+ \sum_{j=1}^m\zeta^j
+ =\zeta\frac{1-\zeta^m}{1-\zeta}=0
+ \quad\Longrightarrow\quad A_m(n)=0.
+\]
+因此题中外层和
+$\sum_{m=1}^nA_m(n)=\sum_{m\mid n}m$
+是正因子之和。
+对 $2021=43\cdot47$（互异素数），
+正因子为 $1,43,47,2021$，
+故答案为 $\boxed{2112}$。
+本推导没有把「求和项为余弦」误当成
+「每段积分为单一连续余弦积分」。
+
+% QC-PROOF: chen-3.69
+\subsection*{补证18：原例3.69（一次 MVT 与总变差控制）}
+已知 $f\in C^2[0,1]$，
+$\xi\in(0,1/3)$、$\eta\in(2/3,1)$，
+所以 $\eta-\xi>1/3$。
+由拉格朗日中值定理，存在
+$\alpha\in(\xi,\eta)$ 使
+\[
+ f'(\alpha)=\frac{f(\eta)-f(\xi)}{\eta-\xi},
+ \qquad |f'(\alpha)|\le3|f(\eta)-f(\xi)|.
+\]
+若两函数值不等，则由于 $\eta-\xi>1/3$
+上述不等式实际上严格；若两函数值相等，
+两侧同为零，取等号。
+对任意 $x\in[0,1]$，由微积分基本定理，
+\[
+ f'(x)=f'(\alpha)+\int_\alpha^xf''(t)\,\mathrm dt.
+\]
+取绝对值并以整段积分控制变动，
+得到
+\[
+ \boxed{|f'(x)|\le3|f(\eta)-f(\xi)|
+ +\int_0^1|f''(t)|\,\mathrm dt}.
+\]
+无需假定 $f'$ 单调或 $f''$ 保持同号。
+
+% QC-PROOF: chen-3.87
+\subsection*{补证19：原例3.87（积分插值点及收缩区间极限）}
+设 $f$ 在 $[a,b]$ 可导且 $f'$ 处处非零。
+导数具有 Darboux 性质，不能在区间内换号而不取零，
+故 $f$ 严格单调，且 $f(b)-f(a)\ne0$。
+将题设等式
+\[
+ \int_a^b f(x)\,\mathrm dx
+ =f(b)(\xi-a)+f(a)(b-\xi)
+\]
+移项，得到唯一候选点
+\[
+ \xi-a=
+ \frac{\int_a^b[f(x)-f(a)]\,\mathrm dx}
+ {f(b)-f(a)}.
+\]
+由于严格单调，
+$\int_a^b f$ 严格介于
+$(b-a)f(a)$ 与 $(b-a)f(b)$ 之间；
+因此不论 $f$ 增减，都有 $0<\xi-a<b-a$。
+当 $h=b-a\to0^+$，利用在 $a$ 的可导性
+\[
+ f(a+t)-f(a)=t f'(a)+o(t)\quad(t\to0^+).
+\]
+对 $0\le t\le h$ 积分得到
+\[
+ \int_a^{a+h}[f(x)-f(a)]\,dx
+ =\frac12f'(a)h^2+o(h^2),
+ \quad
+ f(a+h)-f(a)=f'(a)h+o(h).
+\]
+因为 $f'(a)\ne0$，可相除，故
+\[
+ \boxed{\lim_{b\to a^+}\frac{\xi-a}{b-a}=\frac12}.
+\]
+这里 $\xi$ 由精确积分方程唯一确定，
+而不是任意选择一个中值点后取其极限。
+% SOURCE-PART chapters/61-topic2-rigorous-audit-20.tex 12d4614e3f0ec8d89429948b5deac88125aa9651
+% 陈仲(2024) 专题二原有20道例题的补充证明，全部对应已录题号。
+% 不包含新转录原书例题；不可增加累计原书题号。
+\section{专题二已录二十道例题的补充严格推导}
+\noindent\textbf{编校口径：}本节逐一注明原例题号，补强原有计算、
+充分性与必要性、极限的统一性或定理适用前提；不将本节
+作为任何新原书题目计数。
+
+% QC-PROOF: chen-topic2-ex2.4
+\subsection*{补证20：例2.4，二倍差商不能漏掉连续性}
+设 $f(0)$ 存在且 $f$ 在0连续，
+并令 $\lim_{x\to0}[f(2x)-f(x)]/x=a$。
+置 $g(x)=f(x)-ax$，则
+\[
+ \frac{g(2x)-g(x)}x
+ =\frac{f(2x)-f(x)}x-a\longrightarrow0.
+\]
+对任意 $\varepsilon>0$，存在 $\delta>0$，
+使 $0<|t|<\delta$ 时
+$|g(2t)-g(t)|\le\varepsilon|t|$。
+固定 $0<|x|<\delta$，逐项望远镜并利用连续性：
+\[
+ \begin{aligned}
+ |g(x)-g(0)|
+ &=\lim_{N\to\infty}
+ \left|\sum_{j=1}^N[g(x/2^{j-1})-g(x/2^j)]\right|\\
+ &\le\varepsilon|x|\sum_{j=1}^\infty2^{-j}
+ =\varepsilon|x|.
+ \end{aligned}
+\]
+故 $g'(0)=0$，即 $\boxed{f'(0)=a}$。
+若去掉连续性，取 $f(0)=0$、
+$f(x)=1$（$x\ne0$），二倍差商始终为0，
+但 $f'(0)$ 不存在。这证明连续性是实质前提。
+
+% QC-PROOF: chen-topic2-ex2.7
+\subsection*{补证21：例2.7，复合函数二阶导数只需已给假设}
+设 $f'(0)=1$、$f''(0)=0$，
+$F(x)=f(x^2)$、$H(x)=f(x)^2$。
+可导性给出 $F'(x)=2xf'(x^2)$，
+因 $f'$ 在0连续，
+\[
+ F''(0)=\lim_{x\to0}\frac{F'(x)-F'(0)}x
+ =\lim_{x\to0}2f'(x^2)=2.
+\]
+另一方面 $H'=2ff'$，且
+\[
+ \begin{aligned}
+ H''(0)&=2\lim_{x\to0}
+ \frac{f(x)f'(x)-f(0)f'(0)}x\\
+ &=2\left[f'(0)^2+f(0)f''(0)\right]=2.
+ \end{aligned}
+\]
+这里在求 $F''(0)$ 时不能先假定
+$f'''$ 或 $f''$ 在整邻域连续；已知条件已经充分。
+
+% QC-PROOF: chen-topic2-ex2.8
+\subsection*{补证22：例2.8，复合映射的固定点与负平方}
+设
+\[
+ g(x)=1+x^2+x^4-x^3-x^5,\quad
+ f(f(x))=g(x)
+\]
+且 $f$ 在实轴可微。注意
+\[
+ g(x)-x=(1-x)(1+x^2+x^4),
+\]
+括号始终严格正，故 $g$ 在实轴只有
+固定点 $x=1$。
+因 $g=f\circ f$，
+$g(f(1))=f(g(1))=f(1)$，
+于是 $f(1)$ 也是 $g$ 的固定点，
+所以 $f(1)=1$。由链式法则
+\[
+ g'(1)=f'(f(1))f'(1)=[f'(1)]^2\ge0.
+\]
+但多项式直接求导得
+$g'(1)=2+4-3-5=-2$，矛盾。
+因此\textbf{不存在}实值可微的 $f$；
+仅计算 $g'(1)$ 而不先证明 $f(1)=1$
+并不足以完成此反证。
+
+% QC-PROOF: chen-topic2-ex2.9
+\subsection*{补证23：例2.9，有界衰减和负的内部极小值}
+设 $f(0)=1$、$|f(x)|\le e^{-x}$（$x\ge0$），
+令 $G(x)=f(x)-e^{-x}$。
+则 $G(0)=0$、$G(x)\le0$，且
+$G(x)\to0$（$x\to\infty$）。
+若 $G\equiv0$，则任意正 $\xi$
+满足 $f'(\xi)=-e^{-\xi}$。
+否则存在 $c>0$ 使 $G(c)<0$。
+从 $G(x)\to0$ 可选 $R>c$ 使
+$G(R)>G(c)$。连续函数 $G$ 在 $[0,R]$
+取最小值，其值小于两个端点值，
+因此最小点 $\xi\in(0,R)$。
+费马定理给出 $G'(\xi)=0$，
+从而
+\[
+ \boxed{f'(\xi)=-e^{-\xi}}.
+\]
+不能直接把「$G(\infty)=0$」当作
+有限闭区间上的端点使用罗尔定理；
+这里先截成有限区间才是合法应用。
+
+% QC-PROOF: chen-topic2-ex2.10
+\subsection*{补证24：例2.10，两个内点构造避免端点导数}
+设 $f\in C[0,1]$、在 $(0,1)$ 可导且
+$f(0)=f(1)=0$。
+固定 $x_0\in(0,1)$。
+当 $f(x_0)=0$，直接在 $[0,x_0]$ 用罗尔定理
+得到导数零点，结论成立。
+当 $f(x_0)\ne0$，定义
+$F(x)=f(x)-x f(x_0)$，
+则
+\[
+ F(0)=0,\quad
+ F(x_0)=(1-x_0)f(x_0),\quad
+ F(1)=-f(x_0).
+\]
+后二者严格异号，由介值定理有
+$c\in(x_0,1)$ 使 $F(c)=0$。
+再对 $[0,c]$ 应用罗尔定理，存在
+$\xi\in(0,c)$ 满足
+$F'(\xi)=f'(\xi)-f(x_0)=0$。
+于是 $\boxed{f'(\xi)=f(x_0)}$，
+全程没有假定 $f'(0)$ 或 $f'(1)$ 存在。
+
+% QC-PROOF: chen-topic2-ex2.11
+\subsection*{补证25：例2.11，按重数计算多项式的导数实根}
+设 $P$ 有 $r$ 个不同单根和 $\ell$ 个不同重根，
+重根重数为 $k_1,\ldots,k_\ell\ge2$，
+于是 $r+\sum k_j=n$。
+每个 $k_j$ 重根至少令 $P'$ 具有
+同点的 $k_j-1$ 重根。
+而 $r+\ell$ 个不同实根从小到大排列后，
+其相邻的 $r+\ell-1$ 个开区间分别由罗尔定理
+给出 $P'$ 的不同新实根。
+新根不与原端点处的重根重复，故
+$P'$ 至少有
+\[
+ \sum_{j=1}^\ell(k_j-1)+r+\ell-1=n-1
+\]
+个实根（按重数计）。
+但 $\deg P'=n-1$，所以它的所有根
+\emph{恰好}都已找到且均为实数。
+这也是高斯--卢卡现象在实根情形的直接 Rolle 证明。
+
+% QC-PROOF: chen-topic2-ex2.12
+\subsection*{补证26：例2.12，拉格朗日插值余项的多零点法}
+设 $a_1<\cdots<a_n$、$f(a_j)=0$，
+$f$ 在 $[a_1,a_n]$ 上有 $n$ 阶导数。
+给定 $c\in[a_1,a_n]$。
+如果 $c=a_j$，待证等式左右均为零，
+任取内部 $\xi$ 即可。
+否则令 $P(x)=\prod_{j=1}^n(x-a_j)$ 并定义
+\[
+ H(x)=f(c)P(x)-P(c)f(x).
+\]
+$H$ 在 $n+1$ 个互异点
+$a_1,\ldots,a_n,c$ 处为零。
+将这些点按大小重新排序，
+连续应用 $n$ 次罗尔定理，可在最外端点之间
+找到 $\xi\in(a_1,a_n)$ 使 $H^{(n)}(\xi)=0$。
+因为 $P^{(n)}(x)=n!$，这给出
+\[
+ \boxed{f(c)=\frac{P(c)}{n!}f^{(n)}(\xi)}.
+\]
+这里不需要猜测拉格朗日余项的 $\xi$
+在某个特定子区间内。
+
+% QC-PROOF: chen-topic2-ex2.13
+\subsection*{补证27：例2.13，四阶 Rolle 链所需的全部零点}
+记 $k=\int_0^1f$，
+令
+\[
+ H(x)=\int_0^xf(t)\,\mathrm dt-kx^3.
+\]
+由 $\int_0^2 f=8k$，有
+$H(0)=H(1)=H(2)=0$；
+且由 $f(0)=f'(0)=0$，有
+$H'(0)=H''(0)=0$。
+先用 Rolle 在 $(0,1)$、$(1,2)$
+分别得到 $H'$ 的零点 $u,v$。
+结合 $H'(0)=0$，再用 Rolle 得
+$H''$ 在 $(0,u)$、$(u,v)$ 的零点 $s,t$。
+结合 $H''(0)=0$，得到
+$H'''$ 在 $(0,s)$、$(s,t)$ 的零点 $r,q$。
+最终在 $(r,q)$ 再用一次 Rolle，
+\[
+ H^{(4)}(\xi)=0\quad\text{某 }\xi\in(0,2).
+\]
+但 $H^{(4)}=f'''$（因为三次多项式的四阶导数为0），
+故 $\boxed{f'''(\xi)=0}$。
+每次应用 Rolle 的节点均相互不同并处于开区间。
+
+% QC-PROOF: chen-topic2-ex2.14
+\subsection*{补证28：例2.14，二个驻点与一次二阶导数归零}
+已知
+$f(a)=f(b)=0$ 且 $\int_a^bf=0$。
+积分中值定理给出 $c\in(a,b)$ 使 $f(c)=0$。
+定义
+$F(x)=e^{-x}f(x)$，
+则 $F(a)=F(c)=F(b)=0$。
+分别对 $[a,c]$ 与 $[c,b]$ 使用 Rolle，
+得不同 $u<v$，满足
+\[
+ 0=F'(u)=e^{-u}[f'(u)-f(u)],\qquad
+ 0=F'(v)=e^{-v}[f'(v)-f(v)].
+\]
+故 $f'(u)=f(u)$、$f'(v)=f(v)$。
+再令 $G(x)=e^x[f'(x)-f(x)]$，
+则 $G(u)=G(v)=0$，且
+\[
+ G'(x)=e^x[f''(x)-f(x)].
+\]
+由 Rolle 存在 $\xi\in(u,v)$，
+有 $\boxed{f''(\xi)=f(\xi)}$。
+积分等式的意义是制造\emph{第三个}
+$f$ 的零点，而不是直接制造 $f'$ 的零点。
+
+% QC-PROOF: chen-topic2-ex2.17
+\subsection*{补证29：例2.17，三阶插值余项的待定常数}
+固定 $s\in(0,1)$，令
+\[
+ k=\frac{6[f(s)+1-s^2]}{s^2(s-1)},\quad
+ H(t)=f(t)+1-t^2-\frac{k}{6}t^2(t-1).
+\]
+则 $H(0)=H(s)=H(1)=0$，同时
+$H'(0)=f'(0)=0$。
+对 $[0,s]$、$[s,1]$ 用 Rolle
+得到 $H'$ 的两个内点零点；
+连同 $0$ 处零点再用两次 Rolle，
+得到 $H''$ 的两个零点；
+再用一次 Rolle 得 $H'''(\xi)=0$。
+由于三次多项式 $t^2(t-1)$ 的三阶导数为 $6$，
+$H'''(\xi)=f'''(\xi)-k$，所以
+\[
+ \boxed{f(s)=-1+s^2+
+ \frac{s^2(s-1)}{3!}f'''(\xi)}.
+\]
+本证明对每个给定 $s$ 都构造自己的 $\xi$；
+未无依据地声称同一个 $\xi$ 适用于所有 $s$。
+
+% QC-PROOF: chen-topic2-ex2.18
+\subsection*{补证30：例2.18，极值点排除导数因子的零值}
+设 $|f|\le1$、$f(0)^2+f'(0)^2=4$。
+记 $H=f^2+(f')^2$，则 $H(0)=4$。
+分别在 $[-2,0]$ 和 $[0,2]$ 使用中值定理，
+得到 $u<0<v$，并有
+\[
+ |f'(u)|=\tfrac12|f(0)-f(-2)|\le1,\quad
+ |f'(v)|=\tfrac12|f(2)-f(0)|\le1.
+\]
+因此 $H(u),H(v)\le2$。
+连续的 $H$ 在 $[u,v]$ 取得最大值，
+且最大值至少为 $4$，
+故最大点 $\xi$ 不在端点。
+由费马定理，
+\[
+ 0=H'(\xi)=2f'(\xi)[f(\xi)+f''(\xi)].
+\]
+因为 $H(\xi)\ge4$ 及 $f(\xi)^2\le1$，
+必有 $|f'(\xi)|\ge\sqrt3>0$；
+故可合法消去因子 $f'(\xi)$，得到
+$\boxed{f(\xi)+f''(\xi)=0}$。
+
+% QC-PROOF: chen-topic2-ex2.19
+\subsection*{补证31：例2.19，互异中值点不用附加单调性}
+设 $f(0)=0,f(1)=1/2$。
+令 $H(x)=f(x)-x^2/2$，
+则 $H(0)=H(1)=0$。
+在 $[0,1/2]$ 使用中值定理，得
+$u\in(0,1/2)$：
+\[
+ H'(u)=2H(1/2).
+\]
+在 $[1/2,1]$ 使用中值定理，
+得 $v\in(1/2,1)$：
+\[
+ H'(v)=-2H(1/2).
+\]
+所以 $H'(u)+H'(v)=0$，
+而 $H'(x)=f'(x)-x$，即
+\[
+ \boxed{f'(u)+f'(v)=u+v,\qquad0<u<1/2<v<1}.
+\]
+这里两个点的严格互异性来自不重合的开区间，
+与 $H(1/2)$ 是否为零无关。
+
+% QC-PROOF: chen-topic2-ex2.20
+\subsection*{补证32：例2.20，带指数积分因子的中值点}
+设 $f(0)=0,f(1)=1$ 且 $f$ 二阶可导。
+对 $[0,1]$ 用中值定理存在 $c\in(0,1)$
+满足 $f'(c)=1$。
+定义
+\[
+ H(t)=t e^t[f'(t)-1].
+\]
+因 $t=0$ 时前面因子为零、$f'(0)$ 存在，
+$H(0)=0$；又 $H(c)=0$。
+对 $[0,c]$ 用 Rolle，
+有 $\xi\in(0,c)$ 满足
+\[
+ \begin{aligned}
+ 0=H'(\xi)
+ &=e^\xi\bigl[\xi f''(\xi)
+ +(1+\xi)(f'(\xi)-1)\bigr].
+ \end{aligned}
+\]
+从而
+$\boxed{\xi f''(\xi)+(1+\xi)f'(\xi)=1+\xi}$。
+这里不要求端点 $f''(0)$ 的存在或连续。
+
+% QC-PROOF: chen-topic2-ex2.21
+\subsection*{补证33：例2.21，凸凹术语不影响真正的极限结论}
+设 $f'\!$ 在 $(0,\infty)$ 单调且
+$\lim_{x\to\infty}f(x)=A\in\mathbb R$。
+若 $f'$ 非减，则对 $x>1$，
+\[
+ f(x)-f(x-1)\le f'(x)\le f(x+1)-f(x).
+\]
+若 $f'$ 非增，左右两端反向：
+\[
+ f(x+1)-f(x)\le f'(x)\le f(x)-f(x-1).
+\]
+因为这两个单位增量都趋于 $A-A=0$，
+两种情形均由夹逼定理得到
+\[
+ \boxed{\lim_{x\to+\infty}f'(x)=0}.
+\]
+原书「凸向上」的汉语方向术语可能随绘图约定改变；
+真正需要的是 $f'$ 单调，且不需要事先假设
+$f'$ 的极限存在。
+
+% QC-PROOF: chen-topic2-ex2.22
+\subsection*{补证34：例2.22，积分大于凸函数最大可能值}
+设 $f(0)=0,f(1)=1,\int_0^1 f=1$。
+（1）由于连续性与积分中值定理，
+存在 $c\in(0,1)$ 使 $f(c)=1=f(1)$，
+由 Rolle 存在 $\xi\in(c,1)$ 使 $f'(\xi)=0$。
+（2）若不存在 $f''<-2$ 的点，
+则 $f''(x)\ge-2$ 对所有内点成立，
+故 $G(x)=f(x)+x^2$ 凸。
+由于 $G(0)=0,G(1)=2$，凸性给出
+$G(x)\le2x$，即
+$f(x)\le2x-x^2$。
+两边积分后
+\[
+ 1=\int_0^1f(x)\,\mathrm dx
+ \le\int_0^1(2x-x^2)\,\mathrm dx
+ =\frac23,
+\]
+矛盾。因此 $\boxed{\exists\eta\in(0,1):f''(\eta)<-2}$。
+这个定量常数 $-2$ 来源于二次函数修正，
+不能仅用普通 Rolle 推出。
+
+% QC-PROOF: chen-topic2-ex2.24
+\subsection*{补证35：例2.24，有界函数不可能处处有非零二阶导数}
+设 $f:\mathbb R\to\mathbb R$ 有界且二阶可导。
+反设 $f''$ 在全实轴处处非零。
+因 $f''$ 是 $f'$ 的导函数，具有 Darboux 介值性质，
+所以 $f''$ 要么处处为正，要么处处为负。
+于是 $f'$ 在整个实轴严格单调。
+若在某 $x_0$ 有 $f'(x_0)>0$，
+那么当 $f'$ 递增时，对 $x>x_0$ 有
+$f'(x)\ge f'(x_0)>0$，迫使
+$f(x)\to+\infty$；
+当 $f'$ 递减时，对 $x<x_0$ 有
+$f'(x)\ge f'(x_0)>0$，迫使
+$f(x)\to-\infty$。
+若某处 $f'(x_0)<0$，同理沿另一条无界射线
+得到无界的 $f$。
+而 $f'\equiv0$ 又意味着 $f''\equiv0$，
+与反设冲突。所以
+$\boxed{\exists\xi\in\mathbb R:f''(\xi)=0}$。
+
+% QC-PROOF: chen-topic2-ex2.25
+\subsection*{补证36：例2.25，稳定一阶线性方程的零强迫极限}
+记 $r(x)=f'(x)+f(x)-k\to0$，
+$g(x)=f(x)-k$，则 $g'+g=r$。
+对固定 $x_0$，积分因子给出
+\[
+ g(x)=e^{-(x-x_0)}g(x_0)
+ +\int_{x_0}^xe^{-(x-t)}r(t)\,\mathrm dt.
+\]
+任给 $\varepsilon>0$，取 $T$ 使
+$t\ge T$ 时 $|r(t)|\le\varepsilon$。
+上式的积分分成 $[x_0,T]$ 和 $[T,x]$：
+前半部分的绝对值由
+$e^{-x}\int_{x_0}^Te^t|r(t)|\,dt\to0$
+控制，后半部分不超过
+$\varepsilon(1-e^{-(x-T)})\le\varepsilon$。
+所以 $g(x)\to0$，即 $f(x)\to k$，
+再由 $f'=k+r-f$ 得 $f'(x)\to0$。
+这是一个\emph{非自治衰减强迫}的稳定性估计，
+不需要假定 $r$ 可积。
+
+% QC-PROOF: chen-topic2-ex2.26
+\subsection*{补证37：例2.26，全实轴压缩映射与对数定义域}
+已知 $|f'(x)|<m f(x)$ 对所有实数成立，
+且 $0<m<1$。因为左端非负，
+严格不等号立即强迫 $f(x)>0$，
+从而 $g(x)=\ln f(x)$ 对所有 $x$ 有定义。
+有 $|g'(x)|<m$，所以由中值定理
+\[
+ |g(x)-g(y)|\le m|x-y|
+ \qquad(x,y\in\mathbb R).
+\]
+完备空间 $\mathbb R$ 上的压缩映射定理保证
+存在唯一不动点 $A$ 满足 $g(A)=A$。
+也可令 $H(x)=g(x)-x$，利用
+$H'(x)<m-1<0$ 与两侧线性界证明唯一零点。
+递推 $a_{n+1}=g(a_n)$ 给出
+\[
+ |a_n-A|\le m^n|a_0-A|\to0,
+\]
+因此 $\boxed{a_n\to A}$。
+这里不能在证明 $f>0$ 之前就使用 $\ln f$。
+
+% QC-PROOF: chen-topic2-ex2.27
+\subsection*{补证38：例2.27，导数被函数值控制时的唯一零解}
+设 $f(0)=0$ 且
+$|f'(x)|\le A|f(x)|$（$x\ge0,A>0$）。
+令 $h=1/(2A)$。
+在 $[0,h]$ 上，紧区间的最大值
+$M_0=\max|f|$ 存在。
+由中值定理，
+$|f(x)-f(0)|\le Ah M_0=M_0/2$，
+因此取最大值得 $M_0\le M_0/2$，
+故 $M_0=0$。
+若已知 $f$ 在 $[0,kh]$ 恒为0，
+在下一段 $[kh,(k+1)h]$ 以 $f(kh)=0$
+重复同一估计，可得下一段也恒为0。
+由数学归纳法，
+$f$ 在每个有限段 $[0,Nh]$ 恒为0。
+因任意 $x\ge0$ 都落在某个这样的有限段内，
+所以 $\boxed{f\equiv0}$。
+无需假定 $f'$ 连续；关键是对每段采用
+\emph{该段自己的}最大值。
+
+% QC-PROOF: chen-topic2-ex2.30
+\subsection*{补证39：例2.30，柯西中值定理消去三阶小量}
+令 $u_x=\sin x,v_x=\tan x$。
+当 $x$ 充分小且非零时，$u_x\ne v_x$，
+而二者均趋零。
+设 $F(t)=(1+t)^5$、$G(t)=\sin t$，
+在 $u_x,v_x$ 之间 $G'(t)=\cos t\ne0$，
+所以柯西中值定理适用：
+\[
+ \frac{F(v_x)-F(u_x)}{G(v_x)-G(u_x)}
+ =\frac{F'(\xi_x)}{G'(\xi_x)}
+ =\frac{5(1+\xi_x)^4}{\cos\xi_x},
+\]
+其中 $\xi_x$ 位于 $u_x,v_x$ 之间，
+因而 $\xi_x\to0$。
+取极限得 $\boxed5$。
+这比同时把分子分母展开到三阶更简洁；
+但必须检查 $G'$ 在相应小区间不为零。

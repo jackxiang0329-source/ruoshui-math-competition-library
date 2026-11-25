@@ -1,5 +1,10 @@
 # 陈仲《高等数学竞赛题解析教程（2024）》 · ElegantBook
 
+## 正式章节合稿（2026-11-25）
+
+112份主入口分片归并为14份按专题命名的正式正文，原第3专题十三小问嵌套文件保持不动。原文件名、Git blob 标识及顺序保留于 `% SOURCE-PART` 标记；`PROGRESS.json` 维护路径映射。后续直接维护对应专题。原始分片见 [整理前固定快照](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/tree/57bf25bf008b3c34adcebc2b115c0f16ad8345bc/books/chen-zhong-contest-2024/)。本轮仅重整源码布局，不改变627道原题号及其审核状态。
+
+
 ## 当前状态（2026-11-24，第19轮数学复核后）
 
 当前收录九个专题：例题分别为35、83、111、35、42、41、24、52、21道，习题分别为23、35、33、22、14、11、17、16、12道；合计444道例题与183道习题，共627道。 已有627道独立数学复核记录，修订补证123道，题号去重覆盖率100%。尚未取得本轮原扫描，整书编译与逐页视觉验收仍待确认。
@@ -23,14 +28,14 @@
 ## 2026-11-23 专题一章末练习解析补齐
 
 新增16份独立详细解析：练习1、2、3、7、8、9、10、12、14、15、16、17、19、20、22、23；连同此前7份，专题一已录23个习题号均具备独立解析或条件说明。练习8含13个极限小问，仍按一原书习题计数。
-[查看新增LaTeX解析](chapters/58-topic1-worked-exercises-completion.tex) · [数学质检与题目定义域标记](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/books/QC_2026-11-23-59-worked-solutions.md)。
+[查看新增LaTeX解析](chapters/topic-01.tex) · [数学质检与题目定义域标记](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/books/QC_2026-11-23-59-worked-solutions.md)。
 
 本轮新增的是16份既有题目的解析，**不是16个新的教材题号**；全书源题累计仍为301条，整页终审及XeLaTeX完整编译尚未通过。
 
 ### 数学复核续轮：专题二例2.70
 
 已修复例2.70中把不等价条件强行等同的证明缺口，补足严格凹性、幂函数比较及导数单调性论证。
-详见[原生LaTeX例2.69–2.75](chapters/26-topic2-examples-2-69-to-2-75.tex)和[本批报告](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/books/QC_2026-11-23-followup-ode-derivative-regressions.md)。
+详见[原生LaTeX例2.69–2.75](chapters/topic-02-b.tex)和[本批报告](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/books/QC_2026-11-23-followup-ode-derivative-regressions.md)。
 本轮没有新增原书题号，累计仍为301条；GitHub Actions尚未获得可用runner。
 
 ### 2026-11-23 进一步数学质检
@@ -40,13 +45,13 @@
 
 ### 2026-11-23 高密度数学补证追加
 
-直接提交两份可编译进本书主文件的原生LaTeX附录：[12则推导](chapters/59-deep-proof-audit-12.tex)、[7则推导](chapters/60-additional-proof-audit-7.tex)，共**19份已有原题的严格补证**。
+直接提交两份可编译进本书主文件的原生LaTeX附录：[12则推导](chapters/proof-supplements.tex)、[7则推导](chapters/proof-supplements.tex)，共**19份已有原题的严格补证**。
 覆盖卷积、数列递推、Vandermonde唯一性、联合极限、正交矩零点、积分求积误差、积分不等式和严格边界等。全部使用独立原题关联标记，不增加原书例题计数；累计仍为228例＋73练＝301原题号。
 [本轮40份双书补证总质检](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/books/QC_2026-11-23-40-deep-proofs.md)。源扫描未恢复、全文终审和XeLaTeX成功编译尚未确认。
 
 ### 2026-11-23 晚间进一步严格推进
 
-新增[专题二20例独立严格推导](chapters/61-topic2-rigorous-audit-20.tex)，涉及例2.4、2.7—2.14、2.17—2.22、2.24—2.27和2.30。另在原章节直接修正例1.8转角假设与例2.21凸性术语方向歧义。目前本书已累计39份独立证明补充、62个被main.tex引用的章节tex文件，原书不同题号仍为**228例＋73练＝301个**。本轮仅数学推导推进，不作原扫描已重新核验或XeLaTeX已成功构建的承诺。
+新增[专题二20例独立严格推导](chapters/proof-supplements.tex)，涉及例2.4、2.7—2.14、2.17—2.22、2.24—2.27和2.30。另在原章节直接修正例1.8转角假设与例2.21凸性术语方向歧义。目前本书已累计39份独立证明补充、62个被main.tex引用的章节tex文件，原书不同题号仍为**228例＋73练＝301个**。本轮仅数学推导推进，不作原扫描已重新核验或XeLaTeX已成功构建的承诺。
 [双书本轮QC详单](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/books/QC_2026-11-23-topic2-additional-40-proofs.md)。
 
 ### 2026-11-23：原扫描恢复，严格新增32个原题
@@ -57,15 +62,15 @@
 
 ### 2026-11-23 专题四完成原题号贯通（新增26题）
 
-新增真实源书原例4.32—4.35的[4题解析](chapters/67-topic4-original-examples-4-32-to-4-35.tex)；
-新增专题四[练习1—9](chapters/68-topic4-original-exercises-01-to-09.tex)、[练习10全12小问](chapters/69-topic4-original-exercise-10-twelve-subparts.tex)、[练习11—16](chapters/70-topic4-original-exercises-11-to-16.tex)、[练习17—22](chapters/71-topic4-original-exercises-17-to-22.tex)，原书练习题号22个。全部直接GitHub原生LaTeX，main.tex已接入。
+新增真实源书原例4.32—4.35的[4题解析](chapters/topic-04.tex)；
+新增专题四[练习1—9](chapters/topic-04.tex)、[练习10全12小问](chapters/topic-04.tex)、[练习11—16](chapters/topic-04.tex)、[练习17—22](chapters/topic-04.tex)，原书练习题号22个。全部直接GitHub原生LaTeX，main.tex已接入。
 
 现在专题四原例1—35及原书练习1—22均已有题面及独立解答，累计**264例＋95练＝359原书题号**；历史39条额外证明不算新题。
 [本轮源扫描与QC报告](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/books/QC_2026-11-23-continue-topic4-chapter5-source-grounded.md)。整页理论、配图、XeLaTeX构建成功仍待严格核验。
 
 ### 2026-11-23：专题五前26道真实原例已全部编录
 
-从完整源扫描物理页207—222新录专题五原例5.1—5.26，共26个原书题号和26份独立可编辑LaTeX证明：依次见[例1—6](chapters/72-topic5-original-examples-5-01-to-5-06.tex)、[例7—10](chapters/73-topic5-original-examples-5-07-to-5-10.tex)、[例11—14](chapters/74-topic5-original-examples-5-11-to-5-14.tex)、[例15—19](chapters/75-topic5-original-examples-5-15-to-5-19.tex)、[例20—23](chapters/76-topic5-original-examples-5-20-to-5-23.tex)、[例24—26](chapters/77-topic5-original-examples-5-24-to-5-26.tex)，六章节均已在main.tex顺序引用。
+从完整源扫描物理页207—222新录专题五原例5.1—5.26，共26个原书题号和26份独立可编辑LaTeX证明：依次见[例1—6](chapters/topic-05-examples.tex)、[例7—10](chapters/topic-05-examples.tex)、[例11—14](chapters/topic-05-examples.tex)、[例15—19](chapters/topic-05-examples.tex)、[例20—23](chapters/topic-05-examples.tex)、[例24—26](chapters/topic-05-examples.tex)，六章节均已在main.tex顺序引用。
 
 全书累计**290例＋95原书练习＝385个不同原题号**，既有39份旧例独立补证不重复计数。下一段从5.27起继续。
 [详细扫描来源与本轮QC报告](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/books/QC_2026-11-23-new-51-source-problems-topic5-and-cai-chapter5-exercises.md)。整页全文／配图／真实XeLaTeX构建成功尚未确认。

@@ -1,0 +1,1805 @@
+% SOURCE-PART chapters/23-topic2-examples-2-54-to-2-58.tex 592a6a751fe1a12f1e87c3eb9c1c9f373ff3da02
+% 陈仲（2024），PDF物理页71--74，原例2.54--2.61。
+\subsection{利用洛必达法则和高阶展开计算极限}
+
+\origexample{2.54}{71}
+（南京大学1996年竞赛题）求
+\[
+ \lim_{x\to+\infty}\left(
+ \sqrt[3]{x^3+2x^2+1}-x\mathrm e^{1/x}\right).
+\]
+\origsolution
+令 $t=1/x\to0^+$，原式化为
+\[
+ \lim_{t\to0^+}
+ \frac{(1+2t+t^3)^{1/3}-\mathrm e^t}{t}.
+\]
+因分子在 $t=0$ 为零，利用导数定义，
+该极限等于 $2/3-1=\boxed{-1/3}$。
+
+\origexample{2.55}{71}
+（浙江省2006年竞赛题）求（$x$ 为固定实数）
+\[
+ \lim_{n\to\infty}n\left[
+ \left(1+\frac xn\right)^n-\mathrm e^x\right].
+\]
+\origsolution
+由对数展开，
+\[
+ n\ln(1+x/n)
+ =x-\frac{x^2}{2n}+O(n^{-2}).
+\]
+所以
+\[
+ \left(1+\frac xn\right)^n
+ =\mathrm e^x\left(1-\frac{x^2}{2n}+O(n^{-2})\right),
+\]
+由此原极限为 $\boxed{-\frac12x^2\mathrm e^x}$。
+
+\origexample{2.56}{71}
+（全国2018年初赛题）求
+\[
+ \lim_{x\to0}
+ \frac{1-\cos x\sqrt{\cos2x}\,\sqrt[3]{\cos3x}}{x^2}.
+\]
+\origsolution
+取充分小 $x$，各余弦为正。由于
+\[
+ \ln\left(\cos x\sqrt{\cos2x}\sqrt[3]{\cos3x}\right)
+ =\ln\cos x+\frac12\ln\cos2x+\frac13\ln\cos3x,
+\]
+且 $\ln\cos y=-y^2/2+O(y^4)$，故
+对数为
+$-(\frac12+1+\frac32)x^2+O(x^4)=-3x^2+O(x^4)$。
+指数化得乘积 $=1-3x^2+O(x^4)$，故极限为 $\boxed3$。
+
+\origexample{2.57}{71--72}
+（同济大学2014年竞赛题）求
+\[
+ L=\lim_{x\to0^+}
+ \frac{x^x-(\sin x)^x}{x^2\ln(1-x)}.
+\]
+\origsolution
+因 $x^x=\exp(x\ln x)\to1$，
+而 $\sin x>0$ 当 $x>0$ 足够小，
+\[
+ (\sin x)^x
+ =x^x\exp\left(x\ln\frac{\sin x}{x}\right).
+\]
+利用 $\ln(\sin x/x)=-x^2/6+O(x^4)$，
+得分子
+\[
+ x^x\left[1-\exp\left(-\frac{x^3}{6}+O(x^5)\right)\right]
+ =\frac{x^3}{6}(1+o(1)).
+\]
+分母 $x^2\ln(1-x)=-x^3(1+o(1))$，
+故 $\boxed{L=-1/6}$。
+
+\origexample{2.58}{72}
+（南京大学1995年竞赛题）求
+\[
+ \lim_{x\to0}
+ \frac{2\ln(2-\cos x)-3\bigl[(1+\sin^2x)^{1/3}-1\bigr]}
+ {\bigl[x\ln(1+x)\bigr]^2}.
+\]
+\origsolution
+用泰勒展开至四阶，
+\[
+ 2-\cos x=1+\frac{x^2}{2}-\frac{x^4}{24}+O(x^6),\quad
+ \sin^2x=x^2-\frac{x^4}{3}+O(x^6).
+\]
+于是
+\[
+ 2\ln(2-\cos x)=x^2-\frac{x^4}{3}+O(x^6),
+\]
+\[
+ 3\bigl[(1+\sin^2x)^{1/3}-1\bigr]
+ =x^2-\frac{2x^4}{3}+O(x^6).
+\]
+分子 $=\frac13x^4+O(x^6)$，而分母
+$=x^4(1+O(x))$，所以所求极限为
+$\boxed{\frac13}$。
+\origcomment
+已用符号展开对四阶系数复核，与原书第62页的答案一致。
+% SOURCE-PART chapters/24-topic2-examples-2-59-to-2-61.tex 5a95493ba0466137639ea522318c4b71dd5218fd
+% 陈仲（2024），PDF物理页72--74，原例2.59--2.61。
+\origexample{2.59}{72--73}
+（江苏省2012年竞赛题）设 $f$ 在 $0$ 处三阶可导，
+$f'(0)=0,f''(0)=3$，求
+\[
+ \lim_{x\to0}\frac{f(\mathrm e^x-1)-f(x)}{x^3}.
+\]
+\origsolution
+记 $h=\mathrm e^x-1=x+\frac12x^2+\frac16x^3+o(x^3)$。
+泰勒公式给出
+$f(h)-f(x)=\frac12f''(0)(h^2-x^2)
++\frac16f'''(0)(h^3-x^3)+o(x^3)$。
+因为 $h^2-x^2=x^3+o(x^3)$、
+$h^3-x^3=o(x^3)$，所以
+所求极限为 $\boxed{\frac12 f''(0)=\frac32}$。
+
+\origcomment
+实际上二阶导数在零点存在已经足够。
+对充分小的非零 $x$，$x$ 与 $e^x-1$
+均处于可导邻域。由中值定理，分子等于
+$f'(\xi_x)(e^x-1-x)$，其中 $\xi_x/x\to1$。
+由 $f'(0)=0,f''(0)=3$ 得
+$f'(\xi_x)/x\to3$，而
+$(e^x-1-x)/x^2\to1/2$，相乘即得 $3/2$。
+此法不要求第三阶导数。
+
+\origexample{2.60}{73}
+（北京市1999年竞赛题）设 $f$ 有连续二阶导数，
+且
+\[
+ \lim_{x\to0}\left(1+x+\frac{f(x)}x\right)^{1/x}
+ =\mathrm e^3.
+\]
+求 $f(0),f'(0),f''(0)$ 与
+$\displaystyle\lim_{x\to0}(1+f(x)/x)^{1/x}$。
+\origsolution
+对正的底数取对数，
+\[
+ \lim_{x\to0}\frac1x
+ \ln\left(1+x+\frac{f(x)}x\right)=3.
+\]
+由此括号内趋于 $1$，即 $f(x)/x\to0$。
+由连续性与导数定义得
+$f(0)=0,f'(0)=0$。
+再由 $\ln(1+t)\sim t$ 得
+\[
+ 3=\lim_{x\to0}\left(1+\frac{f(x)}{x^2}\right),
+ \qquad \lim_{x\to0}\frac{f(x)}{x^2}=2.
+\]
+二阶泰勒展开推出 $f''(0)=4$。
+最后
+\[
+ \ln\left[(1+f(x)/x)^{1/x}\right]
+ =\frac{\ln(1+f(x)/x)}x\longrightarrow2,
+\]
+所以结果为
+\[
+ \boxed{f(0)=f'(0)=0,\quad f''(0)=4,\quad
+ \lim_{x\to0}(1+f(x)/x)^{1/x}=\mathrm e^2}.
+\]
+
+\origexample{2.61}{73--74}
+（全国2011年决赛题）设 $f$ 在 $0$ 的邻域内具有二阶
+连续导数，且 $f(0),f'(0),f''(0)$ 均不为零。
+证明存在唯一实数组 $(k_1,k_2,k_3)$，使
+\[
+ \lim_{h\to0}
+ \frac{k_1 f(h)+k_2 f(2h)+k_3 f(3h)-f(0)}{h^2}=0.
+\]
+\origsolution
+在 $0$ 处分别对 $f(jh)$（$j=1,2,3$）
+应用二阶佩亚诺泰勒公式，
+\[
+ f(jh)=f(0)+jh f'(0)
+       +\frac{j^2h^2}{2}f''(0)+o(h^2).
+\]
+代入并依次比较常数、一次、二次项。
+由于 $f(0),f'(0),f''(0)$ 都非零，必要且充分的条件为
+\[
+ \begin{cases}
+ k_1+k_2+k_3=1,\\
+ k_1+2k_2+3k_3=0,\\
+ k_1+4k_2+9k_3=0.
+ \end{cases}
+\]
+该范德蒙德型方程组行列式非零，
+唯一解为
+$\boxed{k_1=3,\quad k_2=-3,\quad k_3=1}$。
+代回展开式，分子确为 $o(h^2)$，故原极限为零。
+% SOURCE-PART chapters/37-topic2-backfill-example-2-62.tex 95e1c6c836b2ba336e06e56530d36c07a5570299
+% 陈仲2024，专题2原例2.62，扫描PDF物理页74--75。
+% 回填此前缺号；不能将theta假定与x无关（这是与例2.63的区别）。
+\origexample{2.62}{74--75}
+（莫斯科大学1977年竞赛题）
+设 $f$ 在 $(-1,1)$ 上任意阶可导，
+$f^{(n)}(0)\ne0$（$n=1,2,\ldots$）。
+给定正整数 $n$，对 $0<|x|<1$ 有泰勒公式
+\[
+ f(x)=f(0)+f'(0)x+\cdots+
+ \frac{f^{(n-1)}(0)}{(n-1)!}x^{n-1}
+ +\frac{f^{(n)}(\theta x)}{n!}x^n,
+ \qquad0<\theta=\theta(x)<1.
+\]
+求 $\displaystyle\lim_{x\to0}\theta(x)$。
+\origsolution
+另一方面，由 $f$ 在零点存在 $n+1$ 阶导数，
+可使用佩亚诺型泰勒公式
+\[
+ f(x)=\sum_{k=0}^{n}
+ \frac{f^{(k)}(0)}{k!}x^k+
+ \frac{f^{(n+1)}(0)}{(n+1)!}x^{n+1}
+ +o(x^{n+1}).
+\]
+将两种展开相减并约去 $x^n/n!$，得
+\[
+ f^{(n)}(\theta x)-f^{(n)}(0)
+ =\frac{f^{(n+1)}(0)}{n+1}x+o(x).
+\]
+又由于 $0<\theta<1$、$\theta x\to0$，并且
+$f^{(n)}$ 在零点可导，
+\[
+ f^{(n)}(\theta x)-f^{(n)}(0)
+ =f^{(n+1)}(0)\theta x+o(\theta x)
+ =f^{(n+1)}(0)\theta x+o(x).
+\]
+因题设 $f^{(n+1)}(0)\ne0$，
+对两边除以 $xf^{(n+1)}(0)$，
+得到
+$\theta(x)+o(1)=1/(n+1)+o(1)$。
+故
+\[
+ \boxed{\lim_{x\to0}\theta(x)=\frac1{n+1}}.
+\]
+\origcomment
+此题中 $\theta$ 是依赖 $x$ 的中值参数，
+结论与例2.63“固定常数$\theta$”的前提不同。
+% SOURCE-PART chapters/25-topic2-examples-2-63-to-2-68.tex 8e82c3823be7d3cd5725dd2cf64e025be5d1b6bf
+% 陈仲2024，扫描 PDF 物理页75--78，专题2例2.63--2.68。
+% 题面依用户提供的扫描本；解法可编辑，数学初校，非全文终审。
+\subsection{泰勒公式中值点与导数不等式}
+
+\origexample{2.63}{75--76}
+（全国2014年决赛题）设 $f\in C^{(4)}(\mathbb R)$，
+且存在与 $x,h$ 无关的常数 $\theta$，使得对任意 $x,h$ 有
+\[
+ f(x+h)=f(x)+f'(x)h+\frac12f''(x+\theta h)h^2.
+\]
+证明 $f$ 是不超过三次的多项式。
+\origsolution
+由右端中值点的条件及 $h\to0$ 的比较，$\theta$
+在 $h\ne0$ 时为固定值。把两边按 $h$ 展开至四阶，
+利用 $f\in C^4$，有
+\[
+ f(x+h)=f(x)+f'(x)h+\frac{f''(x)}2h^2+
+ \frac{f'''(x)}6h^3+\frac{f^{(4)}(x)}{24}h^4+o(h^4),
+\]
+而右端的最后一项等于
+\[
+ \frac12h^2\left[f''(x)+\theta h f'''(x)+
+ \frac{\theta^2h^2}{2}f^{(4)}(x)+o(h^2)\right].
+\]
+比较三次、四次项可得
+\[
+ (1-3\theta)f'''(x)=0,\qquad
+ (1-6\theta^2)f^{(4)}(x)=0.
+\]
+若 $\theta\ne1/3$，则 $f'''\equiv0$；
+若 $\theta=1/3$，由于 $1-6/9\ne0$，
+则 $f^{(4)}\equiv0$。
+两种情形都说明 $f$ 至多为三次多项式。
+
+\origcomment
+反向分类也成立：次数不超过二的任意多项式
+对所有固定实数 $\theta$ 均满足原恒等式；
+真正的三次多项式则恰在 $\theta=1/3$
+时满足。直接代入多项式的有限 Taylor 展开
+即可验证，故所得次数上界不能降到二。
+
+\subsection{2.2.7\quad 与导数有关的不等式证明}
+
+\origexample{2.64}{76}
+（南京大学1995年竞赛题）设 $f\in C^2[0,2]$，
+且 $f(a)\ge f(a+b)$，$f''(x)\le0$。
+证明当 $0<a<b<a+b<2$ 时
+\[
+ \frac{af(a)+bf(b)}{a+b}\ge f(a+b).
+\]
+\origsolution
+由 $f''\le0$，函数 $f'$ 单调不增，故两段割线满足
+\[
+ \frac{f(b)-f(a)}{b-a}
+ \ge\frac{f(a+b)-f(b)}{a}.
+\]
+整理得
+\[
+ b f(b)\ge a f(a)+(b-a)f(a+b).
+\]
+再利用 $f(a)\ge f(a+b)$，便有
+\[
+ af(a)+bf(b)
+ \ge2af(a)+(b-a)f(a+b)
+ \ge(a+b)f(a+b).
+\]
+两边除以 $a+b>0$ 即得结论。
+
+\origcomment
+等号当且仅当 $f$ 在 $[a,a+b]$ 上为常数。
+若取等，链式不等式迫使 $f(a)=f(a+b)$
+以及 $f(b)$ 等于两端点连线在 $b$ 的值，
+即三点同高。凹函数位于端点连线上方；
+若某个内部点严格高于该线，连接它与相对端点
+的线段会迫使 $f(b)$ 严格大于该线（若该点
+在 $b$ 左侧，连接右端点，反之连接左端点），
+矛盾。因此整个区间恒定。反向代入显然取等。
+
+\origexample{2.65}{76--77}
+（江苏省1991年竞赛题）设常数 $a_1,\dots,a_n$ 满足
+\[
+ \left|\sum_{k=1}^na_k\sin kx\right|\le|\sin x|,
+ \qquad
+ \left|\sum_{j=1}^na_{n-j+1}\sin jx\right|\le|\sin x|
+\]
+对所有 $x$ 成立。证明
+\[
+ \left|\sum_{k=1}^n a_k\right|\le\frac2{n+1}.
+\]
+\origsolution
+令 $F(x)=\sum_{k=1}^na_k\sin kx$，
+$G(x)=\sum_{j=1}^na_{n-j+1}\sin jx$。
+两函数在 $0$ 均为零，于是由差商极限
+\[
+ |F'(0)|=\left|\sum_{k=1}^nka_k\right|\le1,\qquad
+ |G'(0)|=\left|\sum_{k=1}^n(n-k+1)a_k\right|\le1.
+\]
+两和相加为 $(n+1)\sum a_k$，用三角不等式即得
+$(n+1)|\sum a_k|\le2$。
+
+\origcomment
+常数 $2/(n+1)$ 可达。令全部系数中
+仅 $a_1=a_n=1/(n+1)$ 非零（$n\ge2$）。
+由 $|\sin nx|\le n|\sin x|$，两个题设和
+都满足界 $|\sin x|$，且系数和恰为 $2/(n+1)$。
+所用正弦界由加法公式与归纳直接得到：
+$|\sin((k+1)x)|\le|\sin kx|+|\sin x|$。
+$n=1$ 时取 $a_1=1$ 即可。
+
+\origexample{2.66}{77--78}
+（全国2017年决赛题）证明：当 $0<x<\pi/2$ 时
+\[
+ \frac4{\pi^2}<
+ \frac1{x^2}-\frac1{\tan^2x}<\frac23.
+\]
+\origsolution
+令 $F(x)=x^{-2}-\cot^2x$，则
+\[
+ F'(x)=-\frac2{x^3}+\frac{2\cos x}{\sin^3x}
+ =\frac{2(\cos x\,x^3-\sin^3x)}{x^3\sin^3x}.
+\]
+为证 $F'(x)<0$，只需证
+$\sin x>x\sqrt[3]{\cos x}$。
+取 $H(x)=\sin x(\cos x)^{-1/3}-x$，有 $H(0)=0$，
+且
+\[
+ H'(x)=\frac{1+2\cos^2x-3(\cos^2x)^{2/3}}
+ {3(\cos x)^{4/3}}>0
+\]
+（严格的算术—几何平均不等式
+$[1+2t]/3>t^{2/3}$ 对 $0<t<1$ 成立）。
+于是 $F$ 在 $(0,\pi/2)$ 严格递减。
+其端点极限由泰勒展开和 $\cot(\pi/2)=0$ 得
+\[
+ \lim_{x\to0^+}F(x)=\frac23,\qquad
+ \lim_{x\to(\pi/2)^-}F(x)=\frac4{\pi^2}.
+\]
+由严格单调性便得到两侧严格不等式。
+
+\origexample{2.67}{78}
+（精选题）设 $f$ 在 $[a,+\infty)$ 二阶可导，
+$|f(x)|\le M_1$、$|f''(x)|\le M_2$，
+其中 $M_1,M_2>0$。证明
+\[
+ |f'(x)|\le2\sqrt{M_1M_2}\qquad(x\ge a).
+\]
+\origsolution
+任取 $x\ge a$ 及 $h>0$，对 $f(x+h)$ 在 $x$ 作
+二阶拉格朗日展开：
+\[
+ f(x+h)=f(x)+hf'(x)+\tfrac12h^2 f''(\xi).
+\]
+故
+\[
+ |f'(x)|\le\frac{|f(x+h)|+|f(x)|}{h}
+   +\frac h2M_2
+ \le\frac{2M_1}{h}+\frac{M_2h}{2}.
+\]
+右端对 $h>0$ 的最小值在
+$h=2\sqrt{M_1/M_2}$ 取得，为 $2\sqrt{M_1M_2}$。
+由于 $x+h$ 一直处于定义域内，结论对所有 $x\ge a$ 成立。
+
+\origexample{2.68}{78--79}
+（浙江省2003年、江苏省2021年竞赛题）求最小实数 $\beta$，
+使对每个正整数 $n$ 都有
+\[
+ \mathrm e\le\left(1+\frac1n\right)^{n+\beta}.
+\]
+\origsolution
+对数化简为
+\[
+ \beta\ge\frac1{\ln(1+1/n)}-n.
+\]
+令 $t=1/n\in(0,1]$。函数
+$B(t)=1/\ln(1+t)-1/t$ 的导数为
+\[
+ B'(t)=\frac1{t^2}-\frac1{(1+t)\ln^2(1+t)}<0.
+\]
+最后的不等式等价于
+$\ln(1+t)<t/\sqrt{1+t}$，可由
+$Q(t)=t/\sqrt{1+t}-\ln(1+t)$ 在 $t=0$ 取零
+且 $Q'(t)>0$（$t>0$）证明。
+又
+$\lim_{t\to0^+}B(t)=1/2$，故
+$B(1/n)<1/2$ 且随 $n\to\infty$ 趋 $1/2$。
+所以满足全部 $n$ 的最小实数为
+$\boxed{\beta=\tfrac12}$。
+% SOURCE-PART chapters/26-topic2-examples-2-69-to-2-75.tex 6130784f7e57eb85050c8afa0aeee5b3e2eb69f2
+% 陈仲2024，PDF物理页79--84；原例2.69--2.75。
+% 独立核对推导。例2.75与蔡燧林第二章一题同题，但属不同原书条目。
+\subsection{指数与凸函数不等式}
+
+\origexample{2.69}{79--80}
+（全国2022年初赛补赛题）证明：当 $\alpha>0$ 时
+\[
+ \left(\frac{2\alpha+2}{2\alpha+1}\right)^{\sqrt{\alpha+1}}
+ >
+ \left(\frac{2\alpha+1}{2\alpha}\right)^{\sqrt{\alpha}}.
+\]
+\origsolution
+令
+\[
+ F(t)=\sqrt{t(t+1)}\ln\frac{t+1}{t}\quad(t>0).
+\]
+两边取对数后，并将相邻因子乘以正数
+$\sqrt{2\alpha+1}$，原不等式等价于
+$F(2\alpha+1)>F(2\alpha)$。
+直接求导：
+\[
+ F'(t)=\frac{(2t+1)\ln(1+1/t)-2}{2\sqrt{t(t+1)}}.
+\]
+对 $u=1/(2t+1)\in(0,1)$，有
+\[
+ \ln\frac{t+1}{t}=\ln\frac{1+u}{1-u}
+ =2\operatorname{artanh}u>2u,
+\]
+于是 $F'(t)>0$，命题成立。
+
+\origexample{2.70}{80}
+（全国2022年决赛题）设 $a,b>0$、$a+b=1$，证明
+\[
+ a^b+b^a\le\sqrt a+\sqrt b\le a^a+b^b.
+\]
+\origsolution
+不妨设 $0<a\le b<1$，所以
+$a\le\frac12\le b$。若 $a=b=\frac12$，
+两边均为等号；以下考虑 $a<b$。
+
+先证明一个关键的比较不等式
+\[
+ \boxed{a^a<b^b}. \tag{1}
+\]
+在 $0\le t\le\frac12$ 定义
+\[
+ H(t)=(1-t)\ln(1-t)-t\ln t,
+\]
+端点 $t=0$ 按 $t\ln t\to0$ 连续延拓。
+计算得
+\[
+ H(0)=H\left(\frac12\right)=0,\qquad
+ H''(t)=\frac1{1-t}-\frac1t<0
+ \quad(0<t<\tfrac12).
+\]
+所以 $H$ 在该区间严格凹，严格位于两个端点的
+连接线之上，即 $H(t)>0$（$0<t<1/2$）。
+取 $t=a$，便有
+$b\ln b-a\ln a>0$，指数化得到（1）。
+
+定义
+\[
+ F(t)=a^t+b^{1-t}\quad(a\le t\le b).
+\]
+显然
+\[
+ F''(t)=a^t(\ln a)^2+b^{1-t}(\ln b)^2>0.
+\]
+下面严格核对 $F'(b)\le0$。
+由（1）及 $\ln a,\ln b<0$，
+\[
+ -a\ln a>-b\ln b
+ \quad\Longrightarrow\quad
+ \frac{-\ln a}{-\ln b}>\frac ba.
+\]
+因此
+\[
+ \begin{aligned}
+ \frac{a^b(-\ln a)}{b^a(-\ln b)}
+ &=\frac{a^b}{b^a}\,
+   \frac{-\ln a}{-\ln b}\\
+ &>\frac{a^b}{b^a}\cdot\frac ba
+   =\frac{b^b}{a^a}>1.
+ \end{aligned}
+\]
+也即
+$a^b(-\ln a)>b^a(-\ln b)$，
+故
+\[
+ F'(b)=a^b\ln a-b^a\ln b<0.
+\]
+由于 $F''>0$，$F'$ 严格递增，
+从而对整个 $[a,b]$ 都有
+$F'(t)\le F'(b)<0$。所以 $F$ 严格递减。
+注意 $a\le1/2\le b$，
+\[
+ F(b)\le F(\tfrac12)\le F(a),
+\]
+而
+\[
+ F(b)=a^b+b^a,\quad
+ F(\tfrac12)=\sqrt a+\sqrt b,\quad
+ F(a)=a^a+b^b.
+\]
+这就证明了所需的两个不等式，并且在 $a\ne b$
+时两个不等号均严格。
+\origcomment
+先前编校稿将
+$F'(b)\le0$ 与
+$\ln a/a^a\le\ln b/b^b$
+直接称为等价，但两式幂指数不同，
+这一步缺乏合法的代数等价推导。
+现采用严格凹函数 $H(t)$ 与正量比值的
+逐步估计修复证明缺口；原书题号及结论不变。
+
+\origexample{2.71}{81}
+（东南大学2021年竞赛题）
+（1）证明当 $0<x<1$ 时
+$x-1/x<2\ln x$；
+（2）若 $f$ 在 $(0,+\infty)$ 上可导且严格递减，
+$0<f(x)<|f'(x)|$，证明对 $0<x<1$ 有
+\[
+ xf(x)>\frac1x f(1/x).
+\]
+\origsolution
+（1）令 $G(x)=2\ln x-x+x^{-1}$，
+则 $G'(x)=-(x-1)^2/x^2<0$（$0<x<1$），
+$G(1)=0$，故 $G(x)>0$，即第（1）式。
+
+（2）因为 $f'<0$ 且 $0<f<-f'$，
+故 $(\ln f)'=f'/f<-1$。
+在 $[x,1/x]$ 用拉格朗日中值定理，
+\[
+ \ln f(1/x)-\ln f(x)<-\bigl(1/x-x\bigr)
+ <2\ln x
+\]
+（第二个严格不等式由第（1）式）。
+指数化得到 $f(1/x)/f(x)<x^2$，
+即 $f(1/x)/x<xf(x)$。
+
+\origexample{2.72}{81--82}
+（精选题）设 $f$ 在 $[0,+\infty)$ 二阶可导，
+$f(0)=1$、$f'(0)\le1$，且 $f''(x)<f(x)$。
+证明 $f(x)<\mathrm e^x$（$x>0$）。
+\origsolution
+令
+\[
+ G(x)=\mathrm e^x(f'(x)-f(x)),\qquad
+ H(x)=\mathrm e^{-x}f(x).
+\]
+有
+\[
+ G'(x)=\mathrm e^x(f''(x)-f(x))<0,
+\quad
+ G(0)=f'(0)-1\le0.
+\]
+故 $x>0$ 时 $G(x)<0$。
+于是
+$H'(x)=\mathrm e^{-2x}G(x)<0$，
+又 $H(0)=1$，得 $f(x)\mathrm e^{-x}<1$，
+即所证结论。
+
+\origexample{2.73}{82}
+（莫斯科国立师范学院1977年竞赛题）
+确定全部实数 $\alpha$，使对一切 $x,y>0$ 有
+\[
+ x\le\frac{\alpha-1}{\alpha}y+
+       \frac1{\alpha}x^\alpha y^{1-\alpha}.
+\]
+\origsolution
+当 $\alpha=0$ 时原式无定义；令 $t=x/y>0$，
+则对 $\alpha\ne0$，原式等价于
+\[
+ t^\alpha-\alpha t+\alpha-1\ge0
+ \quad\text{若 }\alpha>0,
+\]
+若 $\alpha<0$，乘以负数时不等号需反向。
+对 $\alpha>1$，函数 $t^\alpha$ 严格凸，
+切线不等式给出
+$t^\alpha\ge1+\alpha(t-1)$；
+$\alpha=1$ 时取等号。
+对 $0<\alpha<1$，$t^\alpha$ 严格凹，
+上述不等式方向相反，除 $t=1$ 外不成立。
+若 $\alpha<0$，则函数 $t^\alpha$ 凸，
+而乘以 $\alpha$ 后要求其在切线之下，亦不成立。
+故答案为
+$\boxed{\alpha\in[1,+\infty)}$。
+
+\origcomment
+等号分类：$\alpha=1$ 时对所有 $x,y>0$
+恒取等；$\alpha>1$ 时由于严格凸性，
+等号当且仅当 $x=y$。
+其余允许定义的 $\alpha$ 对 $x\ne y$
+均给出相反的严格不等式。
+
+\origexample{2.74}{82--83}
+（美国高校竞赛题）
+设 $0<x_i<\pi$（$i=1,\ldots,n$），
+$x=(x_1+\cdots+x_n)/n$。证明
+\[
+ \prod_{i=1}^n\frac{\sin x_i}{x_i}
+ \le\left(\frac{\sin x}{x}\right)^n.
+\]
+\origsolution
+取 $F(t)=\ln(\sin t/t)$（$0<t<\pi$），则
+\[
+ F''(t)=\frac1{t^2}-\frac1{\sin^2t}<0,
+\]
+因为 $\sin t<t$。所以 $F$ 严格凹。
+Jensen 不等式给出
+\[
+ \frac1n\sum_{i=1}^n F(x_i)\le F(x).
+\]
+指数化并取 $n$ 次方，得到所需乘积不等式，
+等号当且仅当 $x_1=\cdots=x_n$。
+
+\origexample{2.75}{83--84}
+（北京市2007年竞赛题）
+在 $(0,\pi/2)$ 上比较
+$\tan(\sin x)$ 与 $\sin(\tan x)$ 的大小，并证明。
+\origsolution
+设 $x_0=\arctan(\pi/2)$。当 $x\ge x_0$ 时，
+$\tan x\ge\pi/2$，且
+$\sin x\ge\sin x_0=\pi/\sqrt{\pi^2+4}>\pi/4$，
+故 $\tan(\sin x)>1\ge\sin(\tan x)$。
+当 $0<x<x_0$ 时，令
+$D(x)=\tan(\sin x)-\sin(\tan x)$，
+\[
+ D'(x)=\frac{\cos^3x-\cos(\tan x)\cos^2(\sin x)}
+ {\cos^2x\cos^2(\sin x)}.
+\]
+由算术—几何平均不等式及 $\cos$ 在 $(0,\pi/2)$
+上的严格凹性，
+\[
+ \sqrt[3]{\cos(\tan x)\cos^2(\sin x)}
+ \le\frac{\cos(\tan x)+2\cos(\sin x)}3
+ \le\cos\frac{\tan x+2\sin x}{3}.
+\]
+又
+\[
+ \frac{\mathrm d}{\mathrm dx}
+ [\tan x+2\sin x-3x]
+ =\frac{(\cos x-1)^2(2\cos x+1)}{\cos^2x}>0,
+\]
+故 $(\tan x+2\sin x)/3>x$；
+由余弦的严格递减性得到
+$\cos^3x>\cos(\tan x)\cos^2(\sin x)$。
+于是 $D'(x)>0$，$D(0)=0$，
+故 $D(x)>0$。合并两段得到
+$\boxed{\tan(\sin x)>\sin(\tan x)}$。
+% SOURCE-PART chapters/27-topic2-examples-2-76-to-2-82.tex c416bd389bbc5053c09e6bba5b80d11ad1b01345
+% 陈仲2024，扫描PDF物理页84--88，专题2例2.76--2.82。
+\subsection{2.2.8\quad 导数的应用}
+
+\origexample{2.76}{84}
+（江苏省2017年竞赛题）已知函数 $f$ 在 $[a,b]$ 可导，
+且 $f'(a)>0$。是否必存在 $c\in(a,b)$，使 $f$ 在
+$[a,c]$ 上单调递增？请证明或举反例。
+\origsolution
+结论不成立。取 $a=0,b=1$，
+\[
+ f(x)=\begin{cases}
+ \frac12x+x^2\sin(1/x),&0<x\le1,\\
+ 0,&x=0.
+ \end{cases}
+\]
+由导数定义，$f'_+(0)=1/2>0$，
+且 $0<x\le1$ 时
+$f'(x)=1/2+2x\sin(1/x)-\cos(1/x)$。
+对充分大的正整数 $n$，点
+$x_n=1/(2n\pi)\in(0,c)$ 且
+$f'(x_n)=1/2-1=-1/2<0$。
+可导递增函数在内部导数非负，
+所以不存在使 $f$ 在 $[0,c]$ 单调递增的 $c>0$。
+
+\origexample{2.77}{84--85}
+（全国2018年考研题）设 $x_1>0$，
+$x_ne^{x_{n+1}}=e^{x_n}-1$（$n\ge1$）。
+证明 $\{x_n\}$ 收敛并求其极限。
+\origsolution
+递推式等价于
+\[
+ x_{n+1}=\ln\frac{e^{x_n}-1}{x_n}.
+\]
+对任意 $t>0$ 有
+$e^t-1>t$，因此 $x_{n+1}>0$。
+又
+\[
+ \frac{e^t-1}{te^t}=\frac{1-e^{-t}}t<1,
+\]
+故 $x_{n+1}<x_n$。正数列严格递减有下界，
+设极限为 $L\ge0$。
+令 $n\to\infty$，由递推式的连续性，
+得到 $Le^L=e^L-1$。
+函数 $h(t)=te^t-e^t+1$ 在 $t\ge0$ 上
+满足 $h(0)=0$、$h'(t)=te^t>0$（$t>0$），
+故唯一非负零点为 $0$。所以 $\boxed{L=0}$。
+
+\origcomment
+进一步，$x_{n+1}/x_n\to1/2$，且存在
+依初值而定的常数 $C>0$ 使 $x_n\sim C2^{-n}$。
+事实上 $T(t)=\ln[(e^t-1)/t]=t/2+O(t^2)$，
+故充分大 $n$ 时 $0<x_{n+1}\le3x_n/4$，
+从而 $\sum x_n<\infty$。
+又 $2x_{n+1}/x_n=1+O(x_n)>0$，
+其对数尾和绝对收敛。因此
+$2^nx_n=2x_1\prod_{k=1}^{n-1}(2x_{k+1}/x_k)$
+趋于有限正数。
+
+\origexample{2.78}{85}
+（江苏省2012年竞赛题）
+（1）是否存在函数在 $x=0$ 可导，
+但在 $0$ 的任一去心邻域内处处不可导？
+（2）是否存在二阶可导函数在 $x=0$ 有极值，
+而曲线 $(0,f(0))$ 为拐点？
+\origsolution
+（1）存在。例如
+\[
+ f(x)=\begin{cases}
+ x^2,&x\in\mathbb Q,\\
+ 0,&x\notin\mathbb Q.
+ \end{cases}
+\]
+因 $|f(x)|\le x^2$，由夹逼定理 $f'(0)=0$。
+对任意 $x_0\ne0$，函数在 $x_0$ 不连续，
+故不可导。
+
+（2）不存在。若 $f$ 在 $0$ 二阶可导并有内点极值，
+则费马定理给出 $f'(0)=0$。
+若 $(0,f(0))$ 是拐点，则在左右某邻域
+函数相对切线（此时是水平线 $y=f(0)$）的符号相反；
+但局部极大或极小值要求两侧差值同号，矛盾。
+所以所述两种性质不能同时成立。
+
+\origexample{2.79}{86}
+（莫斯科技术物理学院1977年竞赛题）
+对实数参数 $a$，讨论方程
+\[
+ e^x=ax^2
+\]
+的实根个数。
+\origsolution
+当 $a\le0$ 时无实根。若 $a>0$，
+令 $H(x)=e^x/x^2$（$x\ne0$），则
+\[
+ H'(x)=\frac{e^x(x-2)}{x^3}.
+\]
+在 $(-\infty,0)$ 上 $H$ 从 $0$ 严格增至
+$+\infty$，故该区间总有一个负根。
+在 $(0,+\infty)$ 上，$H$ 在 $(0,2)$ 递减、
+在 $(2,+\infty)$ 递增，于 $2$ 取最小值 $e^2/4$。
+因而
+\[
+ \boxed{\begin{array}{c|c}
+ a\text{ 的范围}&\text{实根个数}\\ \hline
+ a\le0&0\\
+ 0<a<e^2/4&1\\
+ a=e^2/4&2\\
+ a>e^2/4&3
+ \end{array}}
+\]
+（等号情形的正根 $x=2$ 为切触根）。
+
+\origcomment
+临界参数 $a=e^2/4$ 时，正根 $x=2$
+的重数恰为2：对 $G(x)=e^x-ax^2$，
+有 $G(2)=G'(2)=0$，且
+$G''(2)=e^2-2a=e^2/2>0$。
+其他参数下各根均为单根，因为同时满足
+$G=G'=0$ 必有 $x=2,a=e^2/4$。
+
+\origexample{2.80}{86--87}
+（江苏省2021年竞赛题）求使曲线
+\[
+ y=\frac1{\ln(1+x)},\qquad y=k+\frac1x
+\]
+在第一象限相交的所有实数 $k$。
+\origsolution
+第一象限的交点须满足 $x>0$，
+且
+\[
+ k=H(x):=\frac1{\ln(1+x)}-\frac1x.
+\]
+由 $0<\ln(1+x)<x$，有 $H(x)>0$。
+又
+\[
+ H'(x)=\frac1{x^2}
+ -\frac1{(1+x)\ln^2(1+x)}<0,
+\]
+因为 $\ln(1+x)<x/\sqrt{1+x}$（$x>0$）。
+端点极限为
+\[
+ \lim_{x\to0^+}H(x)=\frac12,\qquad
+ \lim_{x\to+\infty}H(x)=0.
+\]
+由连续严格递减性，
+$\boxed{k\in(0,\tfrac12)}$。
+
+\origexample{2.81}{87}
+（江苏省1996年竞赛题）设
+$f(x)=x^2(x-1)^2(x-3)^2$。
+求曲线 $y=f(x)$ 的拐点个数。
+\origsolution
+令 $u(x)=x(x-1)(x-3)$，则 $f=u^2$，
+\[
+ f'(x)=2u(x)u'(x),\qquad
+ u'(x)=3x^2-8x+3.
+\]
+因此 $f'$ 在五个相异点
+\[
+ 0,\quad\frac{4-\sqrt7}{3},\quad1,\quad
+ \frac{4+\sqrt7}{3},\quad3
+\]
+为零。由罗尔定理，$f''$ 在这五个点之间
+至少各有一个零点，合计至少四个。
+而 $f''$ 为四次多项式，所以恰有四个相异实根，
+且每根均为单根；因而 $f''$ 在根两侧变号，
+故曲线恰有 $\boxed4$ 个拐点。
+
+\origexample{2.82}{87--88}
+（莫斯科工业学院1977年竞赛题）两条宽为
+$a,b>0$ 的走廊垂直相交，求能够水平通过转角
+的直梯最大长度。
+\origsolution
+以下证明采用理想的、无限长且允许接触墙壁的
+平面直角走廊。取内角为原点，可将走廊写成
+\[
+ K=([-b,\infty)\times[0,a])
+ \ \cup\ ([-b,0]\times(-\infty,a]).
+\]
+设梯子长度为 $L$，其无向直线与水平轴的
+正斜率方向夹角为 $\theta\in(0,\pi/2)$。
+令 $u=(\cos\theta,\sin\theta)$，
+$A=a/\sin\theta,\ B=b/\cos\theta$。
+
+\textbf{必要性。}
+若梯子同时进入水平臂的 $x>0$ 部分和竖直臂的
+$y<0$ 部分，其直线必以正斜率从左下指向右上。
+取梯子上 $x=0$ 的点为 $(0,y_0)$；
+由于它向右延伸到水平臂且向左下延伸到竖直臂，
+必须有 $0\le y_0\le a$。
+从此点到右端的长度至多 $(a-y_0)/\sin\theta$，
+到左端的长度至多 $b/\cos\theta$。
+故 $L\le A+B$。
+若梯子没有同时进入这两个部分，则完全包含于
+其中一个直走廊，相应长度至多 $A$ 或 $B$，
+同样有 $L\le A+B$。
+对于斜率为负、与水平轴的锐角仍为 $\theta$
+的梯子，不可能同时进入上述两臂（两点的坐标
+差须同号），故更有 $L\le\max(A,B)$。
+
+水平至竖直的任一连续转动，其无向方向角可连续
+提升为实角度，起始为0，终值为 $\pi/2$ 模 $\pi$。
+由介值定理，必经过角度 $\theta$ 或 $-\theta$
+模 $\pi$。于是对每个 $\theta\in(0,\pi/2)$，
+可通过的长度均须满足 $L\le A+B$。
+因此
+\[
+ L\le\inf_{0<\theta<\pi/2}
+ \left(\frac a{\sin\theta}+\frac b{\cos\theta}\right).
+\]
+
+\textbf{充分性。}
+若 $L$ 不超过上述下确界，令
+\[
+ p(\theta)=\min(A,L),\quad q(\theta)=L-p(\theta),
+ \qquad
+ P=p(\theta)u,\quad Q=-q(\theta)u.
+\]
+因为 $0\le p\le A$、$0\le q\le B$，
+从原点至 $P$ 的线段位于水平臂，
+从 $Q$ 至原点的线段位于竖直臂，
+故整条长为 $L$ 的梯子在 $K$ 中。
+两端点随 $\theta$ 连续变化；当 $\theta\downarrow0$，
+有 $p\to L,q\to0$，即梯子水平位于水平臂。
+当 $\theta\uparrow\pi/2$，有
+$p\to\min(a,L),q\to L-\min(a,L)$，
+梯子竖直且位于竖直臂的闭边界上。
+在两个极限姿态下分别沿相应直走廊平移即可
+与进入及离开的状态连接；允许接触时上述路径合法。
+
+\textbf{求下确界。}
+令 $k=\tan\theta>0$，则
+\[
+ (A+B)^2=(a/k+b)^2+(a+bk)^2,
+ \qquad
+ \frac{\mathrm d(A+B)^2}{\mathrm dk}
+ =2(a+bk)(b-a/k^3).
+\]
+导数在 $k=(a/b)^{1/3}$ 左负右正，
+故唯一最小值给出
+\[
+ \boxed{L_{\max}=(a^{2/3}+b^{2/3})^{3/2}}.
+\]
+\origcomment
+若要求严格正间隙，则取任意 $L<L_{\max}$，
+选足够小的 $\delta>0$，使宽度 $a-2\delta,b-2\delta$
+对应的临界长度仍大于 $L$。
+将上述较窄走廊构造整体平移至原走廊内侧
+（横向平移 $-\delta$、纵向平移 $+\delta$），
+其各臂均与原外墙及内角留有正间隙；
+故同一临界值是严格正间隙模型的上确界。
+在临界方向，取等迫使接触墙壁，因而此时
+不能实现该上确界。原扫描示意图仍待校勘。
+
+% SOURCE-PART chapters/34-topic2-example-2-83.tex 81d6e415f77db84b7ac8ecb10b24072da086c02d
+% 陈仲2024，原扫描PDF第88--89页；专题2最后一例2.83。
+\subsection{专题二最后一例：凸函数的渐近线}
+\origexample{2.83}{88--89}
+（莫斯科建筑工程学院1977年竞赛题）
+设 $y=f(x)$ 有一条渐近线，且
+$f''(x)>0$。证明：$y=f(x)$ 的图形从上方趋近于此渐近线。
+\origsolution
+设渐近线为 $y=ax+b$，令
+$F(x)=f(x)-ax-b$。
+当右端或左端为渐近方向时，分别有
+$F(x)\to0$（$x\to+\infty$ 或 $x\to-\infty$），
+且 $F''(x)=f''(x)>0$，故 $F'$ 严格递增。
+
+若 $F(x)\to0$（$x\to+\infty$），则对任意充分大的 $c$，
+必有 $F'(c)<0$：否则由于 $F'$ 严格递增，
+在 $x>c$ 的整条射线上 $F'(x)>F'(c)\ge0$，
+从而 $F$ 无法收敛于零。
+因此 $F$ 在右侧严格递减，且极限为零，
+故在此侧 $F(x)>0$。
+若 $F(x)\to0$（$x\to-\infty$），相同论证显示
+在充分左侧 $F'(x)>0$，故从左端零极限严格增加，
+仍有 $F(x)>0$。
+于是图像在相应渐近方向位于直线 $y=ax+b$ 上方。
+
+\origcomment
+更精确地，若定义域是一个区间且在其右端
+无穷远有非竖直渐近线，则任一点 $c$ 均须
+$F'(c)<0$：若 $F'(c)\ge0$，取 $d>c$，
+便有 $F'(d)>0$，从 $d$ 起由中值定理推出
+$F(x)\ge F(d)+F'(d)(x-d)\to+\infty$，
+矛盾。因此 $F$ 在整个区间严格递减且恒正。
+左端无穷远情形同理严格递增且恒正。
+所谓“从上方”只针对水平或斜渐近线；
+竖直渐近线无此上下比较意义。
+
+% SOURCE-PART chapters/29-topic2-exercises-01-to-11.tex b3714a607b27ff2b9ddc7feddc9a895e525f34c6
+% 陈仲《高等数学竞赛题解析教程（2024）》专题2章末练习1--11，
+% 原扫描PDF物理页89--90；不同于专题2的示例例2.x。
+\section{专题二章末练习：微分与导数（原题号选录）}
+\providecommand{\chenTwoExercise}[2]{\par\medskip\noindent
+ \textbf{专题二练习~#1}\srcpage{#2}\par\smallskip}
+
+\chenTwoExercise{1}{89}
+已知 $f(0)=0$ 且
+$\displaystyle\lim_{x\to0}\frac{f(2x)-f(x)}x=a$。
+判断是否必有 $f'(0)=a$。
+\origsolution
+不一定。取 $f(0)=0$，而 $x\ne0$ 时 $f(x)=1$，
+则对每个非零 $x$ 均有 $f(2x)-f(x)=0$，
+故题设极限存在且 $a=0$；
+但 $f$ 在 $0$ 不连续，自然不可导。
+若增加 $f$ 在 $0$ 连续的条件，才可利用
+$x,x/2,x/4,\ldots$ 的望远镜求和法证明结论。
+
+\chenTwoExercise{2}{89}
+设
+\[
+ f(x)=\begin{cases}
+ \dfrac{|x^2-1|}{x-1},&x\ne1,\\
+ 2,&x=1.
+ \end{cases}
+\]
+判断 $f$ 在 $x=1$ 处的连续性与可导性。
+\origsolution
+当 $x\to1^-$ 时 $x^2-1<0$，故
+$f(x)=-(x+1)\to-2$；当 $x\to1^+$ 时
+$f(x)=x+1\to2=f(1)$。左、右极限不同，
+$f$ 不连续，因而不可导。对应原选择题答案
+$\boxed{\mathrm A}$。
+
+\chenTwoExercise{3}{89}
+曲线 $y=x^2+ax+b$ 与 $2y=xy^3-1$
+在 $(1,-1)$ 处相切，求 $a,b$。
+\origsolution
+代入第一条曲线给出 $1+a+b=-1$。
+对第二条曲线隐式求导，
+\[
+ 2y'=y^3+3xy^2y'
+ \quad\Rightarrow\quad
+ y'=\frac{y^3}{2-3xy^2}.
+\]
+在 $(1,-1)$ 处 $y'=1$，
+因此第一条曲线的斜率 $2+a=1$，
+即 $a=-1$，再解得 $b=-1$。
+故 $\boxed{a=-1,\ b=-1}$（原选项D）。
+
+\chenTwoExercise{4}{89}
+设 $f(x)=\max\{3x,x^3\}$，$0<x<2$，求 $f'(x)$。
+\origsolution
+因为 $3x\ge x^3$ 当且仅当 $0<x\le\sqrt3$，
+故
+\[
+ f(x)=\begin{cases}3x,&0<x\le\sqrt3,\\
+ x^3,&\sqrt3<x<2.\end{cases}
+\]
+在交点左右导数分别为 $3,3(\sqrt3)^2=9$，
+所以在 $\sqrt3$ 处不可导；其余各点
+\[
+ \boxed{f'(x)=
+ \begin{cases}3,&0<x<\sqrt3,\\
+ 3x^2,&\sqrt3<x<2.\end{cases}}
+\]
+
+\chenTwoExercise{5}{89}
+设
+$f(x)=\ln(x^2+a^2)$（$x>1$），
+$f(x)=\sin(b(x-1))$（$x\le1$）。
+求使 $f$ 在 $\mathbb R$ 上可导的 $a,b$。
+\origsolution
+在 $x=1$ 连续要求
+$\ln(1+a^2)=\sin0=0$，即 $a=0$。
+此时右导数为
+$2/(1+0)=2$，左导数为 $b$，
+故 $b=2$。其他点均可导，因此
+$\boxed{a=0,\ b=2}$。
+
+\chenTwoExercise{6}{89}
+求 $f(x)=(x^2+3x+2)|x^3-x|$ 的不可导点。
+\origsolution
+仅需检查 $x^3-x$ 的零点 $-1,0,1$。
+在 $x=-1$，两个因子都含 $x+1$，
+故 $f(x)=(x+2)(x+1)|x(x-1)(x+1)|$
+在 $-1$ 的差商极限为零，因而可导。
+在 $0$，第一因子等于 $2\ne0$，
+而 $|x^3-x|\sim|x|$，故不可导。
+在 $1$，第一因子等于 $6\ne0$，
+而 $|x^3-x|\sim2|x-1|$，亦不可导。
+所以不可导点为 $\boxed{x=0,1}$。
+
+\chenTwoExercise{7}{89}
+设 $f(1+x)=af(x)$ 且 $f'(0)=b$，
+其中 $ab\ne0$，求 $f'(1)$。
+\origsolution
+题设只明确给 $f'(0)$，故直接从差商出发，
+而不预先假设 $f$ 在1附近可导。
+由函数等式在 $x=h$ 与 $x=0$ 的两个值，
+\[
+ \frac{f(1+h)-f(1)}h
+ =a\frac{f(h)-f(0)}h\longrightarrow ab.
+\]
+这同时证明 $f'(1)$ 存在，且
+$\boxed{f'(1)=ab}$。
+\origcomment
+本证明替代原先直接对函数等式求导的写法，
+避免在证明可导性之前先使用待证导数。
+
+\chenTwoExercise{8}{90}
+设
+$f(x)=x\arctan(1/|x|)$（$x\ne0$），$f(0)=0$，
+求 $f'(x)$。
+\origsolution
+当 $x\ne0$ 时
+$\dfrac{\mathrm d}{\mathrm dx}\arctan(1/|x|)
+=-\operatorname{sgn}(x)/(1+x^2)$，所以
+\[
+ f'(x)=\arctan\frac1{|x|}-\frac{|x|}{1+x^2}
+ \quad(x\ne0).
+\]
+当 $x=0$ 时，由导数定义
+\[
+ f'(0)=\lim_{h\to0}\frac{f(h)-f(0)}h
+ =\lim_{h\to0}\arctan\frac1{|h|}
+ =\boxed{\frac\pi2}.
+\]
+导数在零点亦连续。
+
+\chenTwoExercise{9}{90}
+求下列各函数的导数：
+\begin{enumerate}[label=(\arabic*)]
+\item $f(x)=x\arcsin(x^2+\frac14)$，求 $f'(0)$；
+\item $f(x)=1/\tan^2(2x)$，求 $f'(x)$；
+\item $f(x)=(x+\sqrt{1+x^2})^x$，求 $f'(x)$；
+\item $\arctan y=xe^y$，求 $y'$；
+\item $\arctan\frac{x-y}{x+y}=\ln\sqrt{x^2+y^2}$，求 $y'$；
+\item $x=\arcsin\frac{t}{\sqrt{1+t^2}}$，
+$y=\arccos\frac1{\sqrt{1+t^2}}$，求 $\mathrm dy/\mathrm dx$；
+\item $f(x)=x\lim_{t\to\infty}(1+2x/t)^t$，求 $f'(x)$。
+\end{enumerate}
+\origsolution
+（1）按乘积求导，在 $x=0$ 仅第一因子求导项不为零：
+$\boxed{f'(0)=\arcsin(1/4)}$。
+
+（2）$f=\cot^2(2x)$，所以
+$\boxed{f'=-4\cot(2x)\csc^2(2x)}$。
+
+（3）$\ln f=x\operatorname{arsinh}x$，
+因而
+$\boxed{f'=f[\operatorname{arsinh}x+x/\sqrt{1+x^2}]}$。
+
+（4）隐式求导，
+$y'/(1+y^2)=e^y+xe^yy'$，故
+$\boxed{y'=e^y/[1/(1+y^2)-xe^y]}$，
+在分母非零的可导分支成立。
+
+（5）将左侧比值记为 $A=(x-y)/(x+y)$，
+求导并约去公共因子得到
+$(y-xy')/(x^2+y^2)=(x+yy')/(x^2+y^2)$；
+因此
+$\boxed{y'=(y-x)/(x+y)}$，其中 $x+y\ne0$。
+
+（6）$x=\arctan t$，$y=\arctan|t|$。
+在 $t\ne0$ 时
+$\boxed{\mathrm dy/\mathrm dx=\operatorname{sgn}t}$；
+$t=0$ 的参数曲线有角点，左右斜率不同。
+
+（7）括号内极限为 $e^{2x}$，
+因此 $f(x)=xe^{2x}$，故
+$\boxed{f'(x)=(1+2x)e^{2x}}$。
+
+\origcomment
+第（2）问原式的定义域须同时排除
+$\sin2x=0$ 与 $\cos2x=0$，因为原式含
+$\tan2x$ 的倒数。改写成 $\cot^2(2x)$
+可在 $\cos2x=0$ 处连续延拓，却不能把
+延拓点冒充原函数定义域内的可导点。
+第（6）问的曲线精确为 $y=|x|$，
+在原点为角点，左右导数分别为 $-1,1$。
+
+\chenTwoExercise{10}{90}
+设
+\[
+ g(x)=\begin{cases}(x-1)^2\cos\frac1{x-1},&x\ne1,\\
+ 0,&x=1,\end{cases}
+\]
+$f$ 在 $0$ 可导，$F(x)=f(g(x))$，求 $F'(1)$。
+\origsolution
+由
+$g'(1)=\lim_{h\to0}h\cos(1/h)=0$，
+且 $f$ 在零点可导，链式法则得
+$\boxed{F'(1)=f'(0)g'(1)=0}$。
+
+\chenTwoExercise{11}{90}
+设 $P(x)=\frac{\mathrm d^n}{\mathrm dx^n}(1-x^m)^n$，
+其中 $m,n$ 为正整数，求 $P(1)$。
+\origsolution
+在 $x=1$ 附近，
+$1-x^m=-m(x-1)+O((x-1)^2)$；
+所以
+$(1-x^m)^n=(-m)^n(x-1)^n+O((x-1)^{n+1})$。
+因此
+$\boxed{P(1)=(-m)^nn!}$。
+% SOURCE-PART chapters/30-topic2-exercises-13-to-18.tex e6524ab818949e1f2d9062e8a468c078c967af8e
+% 陈仲专题2章末练习13--18，扫描PDF物理页90--91。
+\chenTwoExercise{13}{90}
+设 $f(x)=x^2(2+|x|)$，
+求 $f^{(n)}(0)$ 存在的最高阶数 $n$。
+\origsolution
+$f(x)=2x^2+|x|^3$。
+在零点一、二阶导数存在，
+$f'(0)=0,\ f''(0)=4$。
+对 $x>0$，$f'''(x)=6$；对 $x<0$，
+$f'''(x)=-6$，在零点三阶导数不存在，
+故 $\boxed{n=2}$。
+
+\origcomment
+严格检查第三阶导数须对 $f''$ 使用差商。
+对所有实数 $x$，二阶导数为 $4+6|x|$
+（零点按定义核验），故
+$[f''(h)-f''(0)]/h=6|h|/h$。
+左右极限相反，直接证明三阶导数不存在。
+
+\chenTwoExercise{14}{90}
+设 $f(x)=x(2x+5)^2(3-x)^3$，求 $f^{(6)}(0)$。
+\origsolution
+该多项式次数恰为 $6$，最高次项是
+$x\cdot4x^2\cdot(-x^3)=-4x^6$。
+因此 $\boxed{f^{(6)}(0)=-4\cdot6!=-2880}$。
+
+\chenTwoExercise{15}{90}
+设 $f(x)=\arctan\frac{1-x}{1+x}$，
+求 $f^{(n)}(0)$（$n\ge1$）。
+\origsolution
+在零点附近按反正切的连续主值取支，
+\[
+ f(x)=\frac\pi4-\arctan x.
+\]
+由 $\arctan x=\sum_{k\ge0}(-1)^kx^{2k+1}/(2k+1)$，
+得
+\[
+ \boxed{f^{(n)}(0)=
+ \begin{cases}
+ 0,&n=2k,\ k\ge1,\\
+ (-1)^{k+1}(2k)!,&n=2k+1,\ k\ge0.
+ \end{cases}}
+\]
+
+\chenTwoExercise{16}{90}
+设 $f(x)=\sin^2(3x)\cos(5x)$，
+求 $f^{(n)}(x)$。
+\origsolution
+利用倍角与积化和差，
+\[
+ f(x)=\frac12\cos5x-\frac14\cos11x-\frac14\cos x.
+\]
+故对 $n\ge0$，
+\[
+ \boxed{f^{(n)}(x)=
+ \frac{5^n}{2}\cos\left(5x+\frac{n\pi}2\right)
+ -\frac{11^n}{4}\cos\left(11x+\frac{n\pi}2\right)
+ -\frac14\cos\left(x+\frac{n\pi}2\right)}.
+\]
+
+\chenTwoExercise{17}{90}
+设函数 $f:\mathbb R\to\mathbb R$ 满足
+$f(x+y)=f(x)f(y)$ 且 $f'(0)=1$，求 $f(x)$。
+\origsolution
+由 $f'(0)=1$ 可知 $f$ 不恒为零，
+所以由 $f(x+0)=f(x)f(0)$ 得 $f(0)=1$。
+对固定 $x$，令 $y\to0$，
+\[
+ f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h
+ =f(x)\lim_{h\to0}\frac{f(h)-1}h=f(x).
+\]
+初值问题 $f'=f,\ f(0)=1$ 的唯一解为
+$\boxed{f(x)=e^x}$。
+
+\chenTwoExercise{18}{90--91}
+求下列八个极限：
+\begin{enumerate}[label=(\arabic*)]
+\item $\lim_{x\to0}(\tan x-x-\frac13x^3)/x^5$；
+\item $\lim_{x\to0}
+[\sin^2x-x^2\cos^2x]/[x(e^{2x}-1)\ln(1+\tan^2x)]$；
+\item $\lim_{x\to1}[x/(x-1)-1/\ln x]$；
+\item $\lim_{x\to1}(x^x-x)/(\ln x-x+1)$；
+\item $\lim_{x\to0}
+[\sin(\sin x)-\sin(\sin(\sin x))]/
+[\sin x\sin(\sin x)\sin(\sin(\sin x))]$；
+\item $\lim_{x\to0}[x^3-(\arcsin x)^3]/x^5$；
+\item $\lim_{x\to0}
+[(e^x+e^{2x}+\cdots+e^{nx})/n]^{1/x}$（$n$ 固定）；
+\item $\lim_{n\to\infty}\sum_{k=1}^nf(k/n^2)$，
+其中 $f(0)=0,f'(0)=1$。
+\end{enumerate}
+\origsolution
+（1）$\tan x=x+\frac13x^3+\frac{2}{15}x^5+O(x^7)$，
+极限 $\boxed{2/15}$。
+
+（2）$\sin^2x-x^2\cos^2x
+=\frac23x^4+O(x^6)$；
+分母 $x(e^{2x}-1)\ln(1+\tan^2x)=2x^4+O(x^5)$，
+极限 $\boxed{1/3}$。
+
+（3）令 $t=x-1$，
+$1/\ln(1+t)=1/t+1/2+O(t)$，
+而 $x/(x-1)=1/t+1$，故 $\boxed{1/2}$。
+
+（4）$x^x-x=(x-1)^2+O((x-1)^3)$，
+$\ln x-x+1=-\frac12(x-1)^2+O((x-1)^3)$，
+故 $\boxed{-2}$。
+
+（5）记 $u=\sin x$，则
+$\sin u-\sin(\sin u)\sim u^3/6$，
+分母与 $u^3$ 等价，极限 $\boxed{1/6}$。
+
+（6）$\arcsin x=x+x^3/6+O(x^5)$，
+从而 $(\arcsin x)^3=x^3+\frac12x^5+O(x^7)$，
+极限 $\boxed{-1/2}$。
+
+（7）底数在零点展开为
+$1+\frac{n+1}{2}x+O(x^2)$，
+取对数并除以 $x$ 后趋于 $(n+1)/2$，
+极限 $\boxed{\exp[(n+1)/2]}$。
+
+（8）由 $f(t)=t+o(t)$，
+且 $\max_{1\le k\le n}k/n^2=1/n\to0$，
+余项对整组求和一致可控，故
+\[
+ \sum_{k=1}^nf(k/n^2)
+ =\sum_{k=1}^n\frac{k}{n^2}+o(1)
+ =\frac{n+1}{2n}+o(1)\to\boxed{\frac12}.
+\]
+% SOURCE-PART chapters/35-topic2-exercises-19-to-26.tex 247bcfd96496c0c8a8627325a5eb726ab3ca85fc
+% 陈仲2024专题2章末练习19--26，用户原扫描PDF第91页及第92页首。
+\chenTwoExercise{19}{91}
+设 $f$ 在 $[1,+\infty)$ 连续可导，满足
+\[
+ f'(x)=\frac{\sqrt{1/x}-\sqrt{\ln(1+1/x)}}{1+f^2(x)}.
+\]
+证明 $\lim_{x\to+\infty}f(x)$ 存在且有限。
+\origsolution
+由 $\ln(1+t)<t$（$t>0$），有 $f'(x)>0$，
+故 $f$ 单调递增。又
+\[
+ 0\le f'(x)\le\sqrt{1/x}-\sqrt{\ln(1+1/x)}
+ =\frac{1/x-\ln(1+1/x)}
+ {\sqrt{1/x}+\sqrt{\ln(1+1/x)}}.
+\]
+对 $0<t\le1$ 有 $0<t-\ln(1+t)\le t^2/2$；
+据此
+$f'(x)\le \frac12x^{-3/2}$（$x\ge1$）。
+因此
+\[
+ 0\le f(x)-f(1)=\int_1^xf'(t)\mathrm dt
+ \le\frac12\int_1^\infty t^{-3/2}\mathrm dt=1.
+\]
+所以 $f$ 单调且有界，极限存在且有限。
+
+\origcomment
+还可确定有限极限 $L$ 的趋近速度。
+由 $\ln(1+t)=t-t^2/2+O(t^3)$，
+有
+\[
+ \sqrt{t}-\sqrt{\ln(1+t)}
+ =\tfrac14t^{3/2}(1+O(t)).
+\]
+结合已证 $f(x)\to L$，得
+$f'(x)\sim [4(1+L^2)]^{-1}x^{-3/2}$。
+将尾部两侧相对误差界积分，并令误差趋零，
+得到 $L-f(x)\sim[2(1+L^2)\sqrt x]^{-1}$。
+
+\chenTwoExercise{20}{91}
+设
+\[
+ f(x)=\begin{cases}
+ \sqrt{1-4x-x^2},&-4\le x<0,\\
+ x^3-x^2-2x+1,&0\le x\le1.
+ \end{cases}
+\]
+判断是否满足 $[-4,1]$ 的拉格朗日中值定理条件；
+若满足，求相应 $\xi$。
+\origsolution
+两段均在相应内部可导。
+在接缝 $0$ 两侧函数值均趋于 $1=f(0)$；
+左导数为 $-2$，右导数亦为 $-2$，
+所以 $f$ 在 $[-4,1]$ 连续、内部可导。
+两端函数值为 $f(-4)=1,\ f(1)=-1$，
+割线斜率为 $-2/5$。
+左段导数为
+$-(x+2)/\sqrt{5-(x+2)^2}$。
+方程
+\[
+ -\frac{x+2}{\sqrt{5-(x+2)^2}}=-\frac25
+\]
+在 $-2<x<0$ 的唯一解为
+$\xi=-2+\sqrt{20/29}$。
+右段导数为 $3x^2-2x-2\le-1$（$0\le x\le1$），
+不等于 $-2/5$。所以
+$\boxed{\xi=-2+\sqrt{20/29}}$ 为所求中值点。
+
+\chenTwoExercise{21}{91}
+设 $f,g$ 在 $[a,b]$ 可微，且 $g'(x)\ne0$，
+证明存在 $c\in(a,b)$ 使
+\[
+ \frac{f(a)-f(c)}{g(c)-g(b)}=\frac{f'(c)}{g'(c)}.
+\]
+\origsolution
+构造
+$H(x)=[f(a)-f(x)][g(x)-g(b)]$。
+有 $H(a)=H(b)=0$，故由罗尔定理
+存在 $c\in(a,b)$ 使
+\[
+ 0=H'(c)=-f'(c)[g(c)-g(b)]
+ +[f(a)-f(c)]g'(c).
+\]
+由 $g'$ 在区间不为零且具有达布性质，
+$g$ 严格单调，故 $g(c)\ne g(b)$。
+对相应非零因子作除法，即得结论。
+
+\chenTwoExercise{22}{91}
+设 $f\in C[0,1]$ 且在 $(0,1)$ 可导，
+$f(0)=0,f(1)=1$，$a,b>0$。
+证明存在不同的 $\xi,\eta\in(0,1)$，使
+$\frac a{f'(\xi)}+\frac b{f'(\eta)}=a+b$。
+\origsolution
+由介值定理取 $c\in(0,1)$ 使
+$f(c)=a/(a+b)$。在 $[0,c]$ 与 $[c,1]$
+分别用中值定理，可找到
+$\xi\in(0,c)$、$\eta\in(c,1)$ 满足
+\[
+ f'(\xi)=\frac{a}{(a+b)c},\qquad
+ f'(\eta)=\frac{b}{(a+b)(1-c)}.
+\]
+故
+$a/f'(\xi)+b/f'(\eta)
+ =(a+b)c+(a+b)(1-c)=a+b$，
+且两点显然不同。
+
+\chenTwoExercise{23}{91}
+设 $f\in C[0,1]$，在 $(0,1)$ 可导，
+$f(0)=0,f(1)=1$。证明存在三个互异的
+$\xi_1,\xi_2,\xi_3\in(0,1)$，使
+\[
+ \frac1{f'(\xi_1)}+
+ \frac1{f'(\xi_2)}+
+ \frac1{f'(\xi_3)}=3.
+\]
+\origsolution
+利用介值定理可按从左到右首次达到各水平值的方式，
+取 $0=t_0<t_1<t_2<t_3=1$，使
+$f(t_j)=j/3$。
+在三个互不重叠的开区间
+$(t_{j-1},t_j)$ 内分别用中值定理，
+得到 $\xi_j$ 使
+$f'(\xi_j)=1/[3(t_j-t_{j-1})]>0$。
+三点互异，且
+\[
+ \sum_{j=1}^3\frac1{f'(\xi_j)}
+ =3\sum_{j=1}^3(t_j-t_{j-1})=\boxed3.
+\]
+
+\origcomment
+同一构造适用于任意正整数 $m$。
+取水平值 $j/m$ 的首次到达点（最后一个端点
+仍取1），按介值定理依次严格递增，
+再在 $m$ 个子区间各取中值点。
+因此存在 $m$ 个互异的 $\xi_j$，其导数均正，
+且 $\sum_{j=1}^m1/f'(\xi_j)=m$。
+
+\chenTwoExercise{24}{91}
+设 $f$ 在 $[0,2]$ 连续、在 $(0,2)$ 二阶可导，
+$f(0)=f(2)=0,f(1)=1$。
+证明存在 $\xi\in(0,2)$ 使 $f''(\xi)=-2$。
+\origsolution
+令 $P(x)=2x-x^2$，
+$H(x)=f(x)-P(x)$。
+由条件 $H(0)=H(1)=H(2)=0$。
+对 $H$ 先在 $(0,1)$、$(1,2)$ 各用一次罗尔定理，
+再对 $H'$ 使用罗尔定理，
+得到 $\xi\in(0,2)$ 使 $H''(\xi)=0$。
+因为 $P''=-2$，所以
+$\boxed{f''(\xi)=-2}$。
+
+\chenTwoExercise{25}{91}
+设 $f$ 在 $[a,b]$ 可导，$f'(x)\ne0$。
+证明存在 $\xi,\eta\in(a,b)$（可相同），使
+\[
+ (b-a)e^\eta f'(\xi)=(e^b-e^a)f'(\eta).
+\]
+\origsolution
+拉格朗日中值定理给出某 $\xi$，
+$f(b)-f(a)=(b-a)f'(\xi)$。
+柯西中值定理对 $f$ 与 $g(x)=e^x$ 给出某 $\eta$，
+\[
+ \frac{f(b)-f(a)}{e^b-e^a}=\frac{f'(\eta)}{e^\eta}.
+\]
+将两个等式联立即得结论。
+此处两中值点不要求互不相同。
+
+\chenTwoExercise{26}{91--92}
+设 $f$ 在 $[a,b]$ 二阶可导，
+$f(a)=f(b)$，且 $|f''(x)|\le M$（$a<x<b$）。
+证明任意 $x\in(a,b)$ 有
+\[
+ |f'(x)|\le\frac M2(b-a).
+\]
+\origsolution
+由牛顿—莱布尼茨公式
+$\int_a^bf'(t)\mathrm dt=f(b)-f(a)=0$，
+故
+\[
+ (b-a)f'(x)=\int_a^b[f'(x)-f'(t)]\,\mathrm dt.
+\]
+因 $|f''|\le M$，中值定理给出
+$|f'(x)-f'(t)|\le M|x-t|$，于是
+\[
+ |f'(x)|\le\frac M{b-a}\int_a^b|x-t|\,\mathrm dt
+ =\frac M{2(b-a)}[(x-a)^2+(b-x)^2]
+ \le\boxed{\frac M2(b-a)}.
+\]
+
+\origcomment
+若 $M>0$，对每个内点 $x$，因为
+$(x-a)^2+(b-x)^2<(b-a)^2$，
+原不等式实际上严格。
+但常数 $1/2$ 仍是最佳统一常数：
+取 $f(x)=M(x-a)(x-b)/2$，
+则 $|f''|=M$，且 $|f'(x)|$ 当 $x\to a^+$
+时趋于 $M(b-a)/2$。
+若 $M=0$，$f$ 恒定，所有点均取等。
+
+% SOURCE-PART chapters/36-topic2-exercises-27-to-35-selected.tex 87ac9d603ca48599da5372ea4615174747b5621b
+% 陈仲专题2练习27--32、35，原扫描PDF第92页。
+\chenTwoExercise{27}{92}
+设 $f$ 在 $[0,1]$ 二阶可导，
+$f(0)=0,f(1)=1$，证明存在 $\xi\in(0,1)$ 使
+$\xi f''(\xi)+f'(\xi)=1$。
+\origsolution
+由中值定理存在 $c\in(0,1)$ 使
+$f'(c)=f(1)-f(0)=1$。
+令 $H(x)=x[f'(x)-1]$，
+则 $H(0)=H(c)=0$，
+故存在 $\xi\in(0,c)$ 使
+\[
+ 0=H'(\xi)=f'(\xi)-1+\xi f''(\xi).
+\]
+移项即证。
+
+\chenTwoExercise{28}{92}
+设 $f''$ 在 $[2,4]$ 连续，且 $f(3)=0$，
+证明存在 $\xi\in(2,4)$ 使
+\[
+ f''(\xi)=3\int_2^4f(t)\,\mathrm dt.
+\]
+\origsolution
+令 $t=3+u$。二阶泰勒公式的积分余项给出
+\[
+ f(3+u)=uf'(3)+
+ \begin{cases}
+ \int_0^u(u-s)f''(3+s)\,\mathrm ds,&u\ge0,\\
+ \int_u^0(s-u)f''(3+s)\,\mathrm ds,&u<0.
+ \end{cases}
+\]
+对 $u\in[-1,1]$ 积分，线性项因对称而消失；
+交换积分次序得到
+\[
+ \int_2^4f(t)\,\mathrm dt
+ =\frac12\int_0^1(1-s)^2
+ [f''(3+s)+f''(3-s)]\,\mathrm ds.
+\]
+右侧是 $f''$ 在 $(2,4)$ 的非负加权平均，
+其总权重为
+$\frac12\cdot2\int_0^1(1-s)^2\mathrm ds=1/3$。
+由积分中值定理及连续性，存在 $\xi$ 使右侧
+$=f''(\xi)/3$，即证。
+
+\chenTwoExercise{29}{92}
+求次数最低的多项式 $P$，使
+$P(1)=2$ 且在 $x=1$ 取严格极大值，
+并使 $(2,0)$ 是曲线 $y=P(x)$ 的拐点。
+\origsolution
+一次及二次多项式不可能同时具有严格极大与拐点，
+故次数至少为三。设
+\[
+ P(x)=2+A(x-1)^2+B(x-1)^3.
+\]
+由 $P(2)=0$ 得 $A+B=-2$；
+由 $P''(2)=2A+6B=0$ 得 $A=-3B$。
+解得 $A=-3,B=1$，于是
+\[
+ \boxed{P(x)=2-3(x-1)^2+(x-1)^3}.
+\]
+有 $P''(1)=-6<0$，故 $1$ 是严格极大值点；
+而 $P''(2)=0,\ P'''(2)=6\ne0$，
+故 $(2,0)$ 是拐点。
+
+\chenTwoExercise{30}{92}
+设 $f$ 在 $[0,+\infty)$ 二阶可导，
+$f(0)>0,f'(0)<0$，且 $f''(x)<0$（$x>0$）。
+证明 $f$ 在 $(0,+\infty)$ 恰有一个零点。
+\origsolution
+由 $f''<0$，$f'$ 在 $x>0$ 严格递减，
+因而 $f'(x)<f'(0)<0$，$f$ 严格递减。
+对 $x>0$ 利用中值定理，
+\[
+ f(x)\le f(0)+xf'(0)\longrightarrow-\infty.
+\]
+故存在某 $R>0$ 使 $f(R)<0$。
+因 $f(0)>0$ 且 $f$ 连续，介值定理保证
+$(0,R)$ 内至少一个零点；
+严格递减性保证至多一个。
+
+\chenTwoExercise{31}{92}
+设 $k$ 为实常数，求方程
+$kx^2-1/x+1=0$ 在 $(0,+\infty)$ 恰有一个根时
+$k$ 的取值范围。
+\origsolution
+乘以正数 $x$，研究
+$F(x)=kx^3+x-1$ 的正根。
+若 $k\ge0$，则 $F'(x)=3kx^2+1>0$，
+$F(0)=-1$ 且 $F(+\infty)>0$，
+故恰有一个正根。
+若 $k<0$，$F$ 在
+$x_0=1/\sqrt{-3k}$ 取唯一最大值，
+且 $F(0)=-1,F(+\infty)=-\infty$。
+因此恰有一个正根恰当且仅当其最大值为零。
+由 $k=-1/(3x_0^2)$，
+$F(x_0)=(2/3)x_0-1=0$，
+得到 $x_0=3/2,k=-4/27$。
+综合可知
+$\boxed{k\in[0,+\infty)\cup\{-4/27\}}$。
+
+\origcomment
+全部正根数分类：$k<-4/27$ 时最大值负，
+无正根；$k=-4/27$ 时一个二重正根；
+$-4/27<k<0$ 时两个不同正根；
+$k\ge0$ 时一个单正根。
+临界重数由 $F'(3/2)=0$、
+$F''(3/2)\ne0$ 验证。
+
+\chenTwoExercise{32}{92}
+设 $a>1,b>0$，求方程 $\log_a x=x^b$
+有实根的必要充分条件。
+\origsolution
+右侧恒正，所以有根必需 $x>1$。
+令 $t=\ln x>0$，方程等价于
+$t e^{-bt}=\ln a$。
+函数 $q(t)=t e^{-bt}$ 在 $t=1/b$ 取
+最大值 $1/(be)$，且 $q(0^+)=q(+\infty)=0$。
+由连续性，正根存在当且仅当
+$\ln a\le1/(be)$，即
+$\boxed{b\ln a\le1/e}$。
+严格小于时有两个不同的正 $t$，
+等号时只有一个。
+
+\chenTwoExercise{35}{92}
+求下列曲线的渐近线：
+\begin{enumerate}[label=(\arabic*)]
+\item $y=e^{1/x}\arctan\frac{x^2+x+1}{x-2}$；
+\item $y=|x+2|e^{1/x}$。
+\end{enumerate}
+\origsolution
+（1）当 $x\to0^+$ 时，
+$e^{1/x}\to+\infty$，而反正切因子
+趋于 $\arctan(-1/2)<0$，
+所以 $x=0$ 是一条单侧铅直渐近线。
+当 $x\to+\infty$ 时，比值趋于 $+\infty$，
+故 $y\to\pi/2$；当 $x\to-\infty$ 时，
+比值趋于 $-\infty$，故 $y\to-\pi/2$。
+因此还有水平渐近线
+$\boxed{y=\pi/2\text{（右）},\ y=-\pi/2\text{（左）}}$。
+点 $x=2$ 虽有间断，但两侧函数值有限，
+不是铅直渐近线。
+
+（2）当 $x\to0^+$ 时，
+$|x+2|e^{1/x}\to+\infty$，故 $x=0$
+为单侧铅直渐近线。
+当 $x\to+\infty$ 时
+$|x+2|=x+2$，用
+$e^{1/x}=1+1/x+O(x^{-2})$，
+得到 $y=x+3+o(1)$。
+当 $x\to-\infty$ 时 $|x+2|=-x-2$，
+故 $y=-x-3+o(1)$。
+所以右、左两端斜渐近线分别为
+$\boxed{y=x+3,\ y=-x-3}$。
+% SOURCE-PART chapters/38-topic2-exercises-12-33-34-backfill.tex 65f91225d0932c68e337abef6c0a646cea2fa0ac
+% 陈仲《高等数学竞赛题解析教程》（2024），专题2章末习题12、33、34。
+% 原扫描PDF物理页90、92；核对原题并编写独立详细证明。
+\section{专题二章末练习：缺号补录}
+
+\chenTwoExercise{12}{90}
+设 $y=y(x)$ 由方程
+\[
+ x\,\mathrm e^{f(y)}=\mathrm e^y\ln29
+\]
+确定，其中 $f$ 具有二阶导数，且 $f'(y)\ne1$。
+求 $y''=\mathrm d^2y/\mathrm dx^2$。
+\origsolution
+方程左、右两端均为正数，因此 $x>0$。
+取对数并整理：
+\[
+ \ln x+f(y)-y=\ln(\ln29).
+\]
+对 $x$ 求导得
+\[
+ \frac1x+[f'(y)-1]y'=0,
+ \qquad y'=\frac1{x[1-f'(y)]}.
+\]
+再求导：
+\[
+ -\frac1{x^2}+f''(y)(y')^2+[f'(y)-1]y''=0.
+\]
+记 $D=1-f'(y)\ne0$，代入 $y'=1/(xD)$，
+得到
+\[
+ \boxed{y''=\frac{f''(y)-[1-f'(y)]^2}
+ {x^2[1-f'(y)]^3}}.
+\]
+\origcomment
+本题须保留 $x>0$ 与 $f'(y)\ne1$ 的局部隐函数条件。
+
+\chenTwoExercise{33}{92}
+设
+\[
+ a_n=(\sqrt{n^2+1}-\sqrt{n^2-1})\sqrt n\ln n.
+\]
+求 $\lim_{n\to\infty}a_n$，并证明当 $n\ge9$
+时数列 $\{a_n\}$ 严格递减。
+\origsolution
+有理化得到
+\[
+ a_n=\frac{2\sqrt n\ln n}
+ {\sqrt{n^2+1}+\sqrt{n^2-1}}
+ =\frac{\ln n}{\sqrt n}
+ \frac2{\sqrt{1+n^{-2}}+\sqrt{1-n^{-2}}}.
+\]
+第二因子趋于 $1$，而 $\ln n/\sqrt n\to0$，
+故 $\boxed{\lim_{n\to\infty}a_n=0}$。
+
+为了证明单调性，把 $n$ 换成实变量 $x>1$。
+设
+\[
+ g(x)=\frac{\ln x}{\sqrt x},\qquad
+ h(x)=\frac2{\sqrt{1+x^{-2}}+\sqrt{1-x^{-2}}}.
+\]
+则 $a_n=g(n)h(n)$。
+由
+\[
+ g'(x)=x^{-3/2}\left(1-\tfrac12\ln x\right)<0
+ \qquad(x\ge9>\mathrm e^2),
+\]
+且 $g(x)>0$。
+再令 $v=x^{-2}\in(0,1)$，
+$H(v)=\sqrt{1+v}+\sqrt{1-v}$，有
+\[
+ H'(v)=\frac1{2\sqrt{1+v}}-
+ \frac1{2\sqrt{1-v}}<0.
+\]
+因 $v=x^{-2}$ 严格递减，$H(x^{-2})$ 严格递增，
+所以 $h(x)=2/H(x^{-2})$ 严格递减且为正。
+两个正的严格递减函数之积亦严格递减，
+故 $\boxed{a_{n+1}<a_n\quad(n\ge9)}$。
+
+\chenTwoExercise{34}{92}
+证明以下五个不等式：
+\begin{enumerate}[label=(\arabic*)]
+\item $x\ln^2x<(x-1)^2$，$1<x<2$；
+\item $\displaystyle\frac{x}{1+2x}<\ln\sqrt{1+2x}<x$，$x>0$；
+\item $\displaystyle\frac{\ln x}{x-1}\le\frac1{\sqrt x}$，$x>0,\ x\ne1$；
+\item $\displaystyle\frac{\mathrm e^b-\mathrm e^a}{b-a}<
+ \frac{\mathrm e^b+\mathrm e^a}{2}$，$a\ne b$；
+\item $\cos(\sqrt2x)\le -x^2+\sqrt{1+x^4}$，
+ $0<x<\sqrt2\pi/4$。
+\end{enumerate}
+\origsolution
+（1）令 $t=\sqrt x>1$，所需不等式等价于
+$2t\ln t<t^2-1$。设
+$G(t)=t^2-1-2t\ln t$，则
+$G(1)=0$，
+$G'(t)=2(t-1-\ln t)>0$（$t>1$）。
+所以结论成立。
+
+（2）对 $u>0$，比较
+$\ln(1+u)$ 与 $u/(1+u)$、$u$：
+\[
+ \frac{u}{1+u}<\ln(1+u)<u,
+\]
+两侧由对正的导函数
+$1/(1+u)^2$、$1/(1+u)$ 积分即得。
+令 $u=2x$，再除以 $2$，得所需不等式。
+
+（3）等价于
+\[
+ \frac{2t\ln t}{t^2-1}\le1,\qquad t=\sqrt x>0,\quad t\ne1.
+\]
+当 $t>1$ 时，由（1）证明中对任意 $t>1$ 均成立的
+$2t\ln t<t^2-1$，得到原式；
+当 $0<t<1$ 时，取 $u=1/t>1$，
+上述不等式对 $u$ 的形式与 $t$ 的形式完全相同，
+故原式仍成立；严格小于亦成立。
+
+（4）$\mathrm e^x$ 严格凸。
+其在 $[a,b]$ 端点所连的割线严格位于曲线之上，
+故由积分得到
+\[
+ \int_a^b\mathrm e^x\,\mathrm dx<
+ \frac{b-a}{2}(\mathrm e^a+\mathrm e^b)
+ \quad(a<b).
+\]
+对 $a>b$ 交换端点后相同结论成立。
+除以正的区间长度，得到所证式。
+
+（5）令 $t=\sqrt2x$，则 $0<t<\pi/2$。
+由余弦的交错泰勒级数，
+\[
+ \cos t\le1-\frac{t^2}2+\frac{t^4}{24}.
+\]
+再由 $t^4<(\pi/2)^4<96$，
+\[
+ \left(1+\frac{t^4}{24}\right)^2
+ =1+\frac{t^4}{12}+\frac{t^8}{576}
+ \le1+\frac{t^4}{4}.
+\]
+两边取正平方根，
+$1+t^4/24\le\sqrt{1+t^4/4}$。
+合并得
+\[
+ \cos t\le-\frac{t^2}2+\sqrt{1+\frac{t^4}4}
+ =-x^2+\sqrt{1+x^4},
+\]
+证毕。

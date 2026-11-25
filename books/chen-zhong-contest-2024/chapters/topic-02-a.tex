@@ -1,0 +1,1519 @@
+% SOURCE-PART chapters/11-topic2-theory-pp36-41.tex 4c4838d207141f2737743a1c46ea3b3b53c05a4d
+% 陈仲(2024) 专题2，原扫描 PDF 第36--41页：基础概念与主要公式；
+% 按原书 2.1.1--2.1.10 次序整理，未声明所有页的正文全文录完。
+\chapter{专题 2\quad 一元函数微分学}
+\section{基本概念与内容提要}
+\subsection{2.1.1\quad 导数的定义}
+函数 $f$ 在点 $a$ 的导数定义为
+\[
+ f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h
+      =\lim_{x\to a}\frac{f(x)-f(a)}{x-a},
+\]
+其中两个极限存在且有限时称 $f$ 在 $a$ 处可导。特别地，
+\[
+ f'(0)=\lim_{x\to0}\frac{f(x)-f(0)}x.
+\]
+\subsection{2.1.2\quad 左、右导数的定义}
+\[
+ f'_{-}(a)=\lim_{h\to0^-}\frac{f(a+h)-f(a)}h,\qquad
+ f'_{+}(a)=\lim_{h\to0^+}\frac{f(a+h)-f(a)}h.
+\]
+$f'(a)$ 存在当且仅当两个单侧导数均存在并相等。
+应注意单侧导数与导函数 $f'(x)$ 的单侧极限不是同一个概念。
+\subsection{2.1.3\quad 微分概念}
+若
+\[
+ f(a+\Delta x)-f(a)=A\Delta x+o(\Delta x)\quad(\Delta x\to0),
+\]
+则称 $f$ 在 $a$ 处可微。可微等价于可导，且 $A=f'(a)$。
+因此
+\[
+ \left.\mathrm df(x)\right|_{x=a}=f'(a)\,\mathrm dx,
+ \qquad \mathrm df(x)=f'(x)\,\mathrm dx.
+\]
+\subsection{2.1.4\quad 基本初等函数的导数公式}
+\begin{align*}
+ (x^\alpha)'&=\alpha x^{\alpha-1},&
+ (a^x)'&=a^x\ln a,& (\mathrm e^x)'&=\mathrm e^x,\\
+ (\log_a|x|)'&=\frac1{x\ln a},&
+ (\ln|x|)'&=\frac1x,\\
+ (\sin x)'&=\cos x,&(\cos x)'&=-\sin x,\\
+ (\tan x)'&=\sec^2x,&(\cot x)'&=-\csc^2x,\\
+ (\sec x)'&=\sec x\tan x,&
+ (\csc x)'&=-\csc x\cot x,\\
+ (\arcsin x)'&=\frac1{\sqrt{1-x^2}},&
+ (\arccos x)'&=-\frac1{\sqrt{1-x^2}},\\
+ (\arctan x)'&=\frac1{1+x^2},&
+ (\operatorname{arccot}x)'&=-\frac1{1+x^2}.
+\end{align*}
+尤其应记住
+$(\sqrt x)'=1/(2\sqrt x)$ 与 $(1/x)'=-1/x^2$。
+\subsection{2.1.5\quad 求导法则}
+设 $u,v$ 可导，则
+\[
+ (u\pm v)'=u'\pm v',\qquad
+ (uv)'=u'v+uv',\qquad
+ (cu)'=cu',\qquad
+ \left(\frac uv\right)'=\frac{u'v-uv'}{v^2}\quad(v\ne0).
+\]
+复合函数链锁法则：
+\[
+ \bigl(f(\varphi(x))\bigr)'=f'(\varphi(x))\,\varphi'(x).
+\]
+反函数、隐函数、参数式函数也可依相应关系求导；
+对数求导法为
+\[
+ f'(x)=f(x)\bigl(\ln|f(x)|\bigr)'
+ \qquad\bigl(f(x)\ne0\bigr).
+\]
+\subsection{2.1.6\quad 高阶导数}
+对正整数 $n$，
+\[
+ (\sin x)^{(n)}=\sin\!\left(x+\frac{n\pi}{2}\right),\quad
+ (\cos x)^{(n)}=\cos\!\left(x+\frac{n\pi}{2}\right),
+\]
+\[
+ \left(\frac1x\right)^{(n)}=(-1)^n\frac{n!}{x^{n+1}},
+ \qquad
+ (\ln x)^{(n+1)}=(-1)^n\frac{n!}{x^{n+1}}.
+\]
+当 $k\le n$ 时，
+$(x^n)^{(k)}=n!x^{n-k}/(n-k)!$；当 $k>n$ 时为零。
+若 $u,v$ 具有 $n$ 阶导数，则莱布尼茨公式为
+\[
+ (uv)^{(n)}
+ =\sum_{k=0}^n\binom nk u^{(k)}v^{(n-k)}.
+\]
+\subsection{2.1.7\quad 微分中值定理}
+\textbf{费马定理：}内点 $a$ 为极值点且 $f'(a)$ 存在，则 $f'(a)=0$。
+
+\textbf{罗尔定理：}若 $f\in C[a,b]$ 且在 $(a,b)$ 可导，
+$f(a)=f(b)$，则存在 $\xi\in(a,b)$ 使 $f'(\xi)=0$。
+
+\textbf{拉格朗日中值定理：}相同连续可导条件下，存在 $\xi\in(a,b)$ 使
+\[
+ f(b)-f(a)=f'(\xi)(b-a).
+\]
+\textbf{柯西中值定理：}若 $f,g$ 在 $[a,b]$ 连续、在 $(a,b)$ 可导，
+且 $g'(x)\ne0$，则存在 $\xi\in(a,b)$ 使
+\[
+ \frac{f(b)-f(a)}{g(b)-g(a)}
+ =\frac{f'(\xi)}{g'(\xi)}.
+\]
+\subsection{2.1.8\quad 泰勒公式与麦克劳林公式}
+在相应可导性条件下，
+\[
+ f(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k+R_n(x),
+\]
+其中拉格朗日型余项
+\[
+ R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1},
+\]
+或用佩亚诺型余项 $R_n(x)=o((x-a)^n)$ 表示。
+取 $a=0$ 得麦克劳林公式。常用展开：
+\begin{align*}
+ \mathrm e^x&=\sum_{k=0}^n\frac{x^k}{k!}+o(x^n),\\
+ \sin x&=\sum_{k=0}^n\frac{(-1)^kx^{2k+1}}{(2k+1)!}+o(x^{2n+1}),\\
+ \cos x&=\sum_{k=0}^n\frac{(-1)^kx^{2k}}{(2k)!}+o(x^{2n}),\\
+ \frac1{1-x}&=\sum_{k=0}^nx^k+o(x^n),\\
+ \ln(1-x)&=-\sum_{k=1}^n\frac{x^k}{k}+o(x^n).
+\end{align*}
+\subsection{2.1.9\quad 洛必达法则}
+对 $0/0$ 或 $\infty/\infty$ 未定式，若分子与分母可导，
+分母的导数在相应去心邻域内不为零，且导数之比的极限存在
+（或趋于无穷），则可用
+\[
+ \lim\frac{f(x)}{g(x)}=\lim\frac{f'(x)}{g'(x)}.
+\]
+其他未定式 $0\cdot\infty,\ \infty-\infty,\ 1^\infty,\
+0^0,\ \infty^0$ 需先化为可适用形式。
+\subsection{2.1.10\quad 导数在几何上的应用}
+可导函数的导数符号决定单调性；
+极值的必要条件（内点可导）是 $f'(a)=0$，
+而二阶导数可辅助判断极值与凹凸性。
+对曲线 $y=f(x)$，若
+\[
+ \lim_{x\to+\infty}\frac{f(x)}x=a,\quad
+ \lim_{x\to+\infty}(f(x)-ax)=b,
+\]
+则 $y=ax+b$ 为其右端的斜渐近线；左端类似。
+亦可由单侧函数值发散判定铅直渐近线，
+由有限水平极限判定水平渐近线。
+% SOURCE-PART chapters/12-topic2-examples-2-01-to-2-06.tex 60bb52f701740f1a28b44a60100b23846e6a67c3
+% 陈仲(2024) 专题2竞赛例题 2.1--2.8；原扫描 PDF 41--46页。
+\section{竞赛题与精选题解析}
+\subsection{2.2.1\quad 利用导数的定义解题}
+\origexample{2.1}{41}
+（全国2010年决赛题）
+设函数 $f$ 在 $x=1$ 附近有定义，且
+$f(1)=0$、$f'(1)=2$，求
+\[
+ \lim_{x\to0}
+ \frac{f(\sin^2x+\cos x)}{x^2+x\tan x}.
+\]
+\origsolution
+令 $u=\sin^2x+\cos x$，则 $u\to1$。
+利用导数定义和等价无穷小替换，
+\[
+ \lim_{x\to0}\frac{f(u)}{x^2+x\tan x}
+ =f'(1)\lim_{x\to0}
+ \frac{\sin^2x+\cos x-1}{x^2+x\tan x}
+ =2\frac{1-\frac12}{1+1}
+ =\boxed{\frac12}.
+\]
+
+\origexample{2.2}{41--42}
+（江苏省2006年竞赛题）设
+\[
+ f(x)=
+ \begin{cases}
+ ax^2+b\sin x+c,&x\le0,\\
+ \ln(1+x),&x>0.
+ \end{cases}
+\]
+问 $a,b,c$ 满足什么条件时，$f$ 在 $0$ 处一阶导数连续，
+而二阶导数不存在？
+\origsolution
+连续性给出 $c=0$。单侧一阶导数分别为
+$f'_{-}(0)=b,\ f'_{+}(0)=1$，故 $b=1$，$f'(0)=1$。
+此时
+\[
+ f''_{-}(0)=\lim_{x\to0^-}\frac{2ax+\cos x-1}{x}=2a,
+ \quad
+ f''_{+}(0)=\lim_{x\to0^+}\frac{1/(1+x)-1}{x}=-1.
+\]
+所以二阶导数不存在当且仅当 $2a\ne-1$。
+答案为
+$\boxed{c=0,\ b=1,\ a\ne-\tfrac12}$。
+
+\origexample{2.3}{42--43}
+（江苏省2018年竞赛题）若 $f$ 在 $a\in\mathbb R$ 可导，
+$x_n<a<y_n$，且 $x_n\to a,\ y_n\to a$，求
+\[
+ \lim_{n\to\infty}
+ \frac{x_nf(y_n)-y_nf(x_n)}{y_n-x_n}.
+\]
+\origsolution
+由可导性，
+$f(t)=f(a)+f'(a)(t-a)+r(t)(t-a)$，
+其中 $r(t)\to0$（$t\to a$）。
+代入后化简得到
+\[
+ -f(a)+af'(a)+
+ \frac{x_nr(y_n)(y_n-a)+y_nr(x_n)(a-x_n)}
+ {y_n-x_n}.
+\]
+因为 $x_n,y_n\to a$，且
+$0<(y_n-a)/(y_n-x_n)<1$，
+$0<(a-x_n)/(y_n-x_n)<1$，
+故余项趋零。因此极限为
+$\boxed{af'(a)-f(a)}$。
+
+\origcomment
+跨越 $a$ 的条件不可直接省略。例如 $a=1$，
+取 $f(1+h)=h^2\sin(1/h)$（$h\ne0$）且 $f(1)=0$。
+有 $f'(1)=0$，但在 $h_k=1/(2k\pi)$ 处
+$f'(1+h_k)=-1$。按导数定义选
+$0<\delta_k<h_k^2$ 使
+$[f(1+h_k+\delta_k)-f(1+h_k)]/\delta_k\to-1$。
+取 $x_k=1+h_k,y_k=x_k+\delta_k$，
+则题中商等于
+$x_k[f(y_k)-f(x_k)]/(y_k-x_k)-f(x_k)$，
+趋于 $-1$，而 $af'(a)-f(a)=0$。
+这说明仅在 $a$ 可导不能保证同侧割线的极限。
+
+\origexample{2.4}{43--44}
+（江苏省2016年竞赛题）
+若 $f$ 在 $0$ 处连续，并且
+\[
+ \lim_{x\to0}\frac{f(2x)-f(x)}x=a,
+\]
+判断是否必有 $f'(0)=a$，并证明或举反例。
+\origsolution
+结论成立。记 $g(x)=f(x)-ax$，则 $g$ 在 $0$ 连续，
+且
+\[
+ \lim_{x\to0}\frac{g(2x)-g(x)}x=0.
+\]
+对任意 $\varepsilon>0$，取 $\delta>0$，
+当 $0<|t|<\delta$ 时
+$|g(2t)-g(t)|\le\varepsilon|t|$。
+对于 $0<|x|<\delta$，将 $x,x/2,x/4,\ldots$ 逐项望远镜：
+\[
+ g(x)-g(x/2^n)
+ =\sum_{k=1}^n
+ \left(g(x/2^{k-1})-g(x/2^k)\right).
+\]
+用 $t=x/2^k$ 估计并令 $n\to\infty$，
+\[
+ |g(x)-g(0)|
+ \le\varepsilon|x|\sum_{k=1}^{\infty}2^{-k}
+ =\varepsilon|x|.
+\]
+故 $g'(0)=0$，因而 $\boxed{f'(0)=a}$。
+
+\origcomment
+零点连续性亦为实质条件。若令
+$f(x)=ax+1$（$x\ne0$），$f(0)=0$，
+则去心邻域内 $(f(2x)-f(x))/x=a$，
+而 $f$ 在零点不连续，当然不可导。
+
+\subsection{2.2.2\quad 利用求导法则解题}
+\origexample{2.5}{44}
+（浙江省2003年竞赛题）求
+\[
+ \lim_{n\to\infty}
+ \frac{2^{-n}}{n(n+1)}
+ \sum_{k=1}^n\binom nk\,k^2.
+\]
+\origsolution
+对二项式恒等式
+$(1+x)^n=\sum_{k=0}^n\binom nk x^k$
+求导，再乘以 $x$ 后求导，得
+\[
+ n(1+x)^{n-1}
+ +n(n-1)x(1+x)^{n-2}
+ =\sum_{k=1}^n\binom nk k^2x^{k-1}.
+\]
+令 $x=1$，
+\[
+ \sum_{k=1}^n\binom nk k^2
+ =n2^{n-1}+n(n-1)2^{n-2}
+ =n(n+1)2^{n-2}.
+\]
+故所求极限为 $\boxed{1/4}$。
+
+\origexample{2.6}{44--45}
+（全国2021年决赛题）设 $n$ 为正整数，求
+\[
+ \lim_{x\to0}
+ \frac{\displaystyle\prod_{k=1}^{n}
+ \left(\frac{1+kx}{1-kx}\right)^{1/(2k)}-1}
+ {3\pi\arcsin x-(x^2+1)(\arctan x)^3}.
+\]
+\origsolution
+记
+\[
+ F(x)=\prod_{k=1}^{n}
+ \left(\frac{1+kx}{1-kx}\right)^{1/(2k)}.
+\]
+有 $F(0)=1$，且分母为
+$3\pi x+o(x)$。将 $F$ 作对数求导：
+\begin{align*}
+ \frac{F'(x)}{F(x)}
+ &=\sum_{k=1}^n\frac1{2k}
+ \left(\frac{k}{1+kx}+\frac{k}{1-kx}\right),\\
+ F'(0)&=F(0)\sum_{k=1}^n1=n.
+\end{align*}
+因此，利用导数的定义，
+\[
+ \lim_{x\to0}
+ \frac{F(x)-F(0)}
+ {3\pi\arcsin x-(x^2+1)(\arctan x)^3}
+ =\frac{F'(0)}{3\pi}
+ =\boxed{\frac{n}{3\pi}}.
+\]
+% SOURCE-PART chapters/13-topic2-examples-2-07-to-2-14.tex 4fb5bb2f6f0a68cb53cac652ba6b4a87e18bfced
+% 陈仲(2024) 专题2：例2.7--2.14；PDF 物理页45--49。
+\origexample{2.7}{45--46}
+（南京大学1995年竞赛题）设 $f'(0)=1,\ f''(0)=0$。
+证明在 $x=0$ 处，
+\[
+ \left.\frac{\mathrm d^2}{\mathrm dx^2}f(x^2)\right|_{x=0}
+ =
+ \left.\frac{\mathrm d^2}{\mathrm dx^2}f^2(x)\right|_{x=0}.
+\]
+\origsolution
+令 $F(x)=f(x^2)$ 与 $G(x)=f(x)^2$。
+由导数定义，
+\[
+ F'(x)=2xf'(x^2),\quad F'(0)=0,\quad
+ F''(0)=\lim_{x\to0}\frac{2xf'(x^2)}x=2f'(0)=2.
+\]
+又
+$G'(x)=2f(x)f'(x)$，故 $G'(0)=2f(0)$。
+因为 $f''(0)=0$、$f'(0)=1$，所以
+\[
+ G''(0)=2\lim_{x\to0}
+ \frac{f(x)f'(x)-f(0)}x
+ =2f(0)f''(0)+2[f'(0)]^2=2.
+\]
+二者相等。
+
+\origexample{2.8}{46}
+（全国2010年决赛题）是否存在 $\mathbb R$ 上可微函数 $f$ 满足
+\[
+ f(f(x))=1+x^2+x^4-x^3-x^5?
+\]
+\origsolution
+不存在。令右侧为 $g(x)$。
+因为
+\[
+ g(x)-x=(1-x)(1+x^2+x^4),
+\]
+故 $g(x)=x$ 当且仅当 $x=1$。
+又 $g(f(x))=f(g(x))$（两者都是 $f$ 的三次复合），
+故 $g(f(1))=f(g(1))=f(1)$。
+由不动点唯一性，$f(1)=1$。
+对 $f(f(x))=g(x)$ 在 $x=1$ 求导，
+\[
+ [f'(1)]^2=g'(1)=2+4-3-5=-2,
+\]
+与实数的平方非负矛盾。故不存在这样的实值可微函数。
+
+\subsection{2.2.3\quad 费马定理与微分中值定理的应用}
+\origexample{2.9}{46--47}
+（莫斯科大学1975年竞赛题）设 $f$ 在 $[0,+\infty)$ 上连续可导，
+$f(0)=1$，且对一切 $x\ge0$ 有
+$|f(x)|\le\mathrm e^{-x}$。
+证明存在 $\xi>0$ 使
+$f'(\xi)=-\mathrm e^{-\xi}$。
+\origsolution
+令 $F(x)=f(x)-\mathrm e^{-x}$，则 $F(0)=0$，且
+$\lim_{x\to+\infty}F(x)=0$。
+若 $F\equiv0$，则任取 $\xi>0$ 都有
+$F'(\xi)=0$，结论成立。
+否则由 $|f(x)|\le\mathrm e^{-x}$，
+知 $F(x)\le0$ 且某个 $c>0$ 满足 $F(c)<0$。
+取 $R>c$ 使 $F(R)>F(c)$，由连续性，
+$F$ 在 $[0,R]$ 上的最小值由内点 $\xi\in(0,R)$ 取得，
+所以 $F'(\xi)=0$，即
+$f'(\xi)+\mathrm e^{-\xi}=0$。证毕。
+
+\origexample{2.10}{47}
+（浙江省2013年竞赛题）设 $f$ 在 $[0,1]$ 连续，
+在 $(0,1)$ 可导，且 $f(0)=f(1)=0$。
+证明对每个 $x_0\in(0,1)$，存在 $\xi\in(0,1)$ 使
+$f'(\xi)=f(x_0)$。
+\origsolution
+若 $f(x_0)=0$，由罗尔定理即可。
+若 $f(x_0)\ne0$，令
+$F(x)=f(x)-xf(x_0)$。
+由
+\[
+ F(x_0)F(1)=f(x_0)(1-x_0)\cdot[-f(x_0)]<0
+\]
+以及零点定理，在 $(x_0,1)$ 存在 $c$ 使 $F(c)=0$。
+又 $F(0)=0$，在 $[0,c]$ 上应用罗尔定理，得
+$F'(\xi)=0$，即 $f'(\xi)=f(x_0)$。
+
+\origexample{2.11}{47--48}
+（莫斯科石油工业学院1976年竞赛题）
+设实系数 $n$ 次多项式 $P(x)$（$n\ge2$）
+的全部 $n$ 个根均为实数（按重数计）。
+证明 $P'(x)$ 的 $n-1$ 个根也均为实数。
+\origsolution
+设 $P$ 的 $r$ 个单根及 $\ell$ 个不同的重根，
+各重根的重数分别为 $k_1,\ldots,k_\ell$，
+则 $r+\sum_{j=1}^\ell k_j=n$。
+每个重根在 $P'$ 中至少有 $k_j-1$ 重；
+而 $P$ 的 $r+\ell$ 个不同实根两两相邻的区间，
+由罗尔定理各给出 $P'$ 的一个新实根。
+故 $P'$ 实根的总数（按重数计）至少为
+\[
+ \sum_{j=1}^{\ell}(k_j-1)+(r+\ell-1)
+ =n-1.
+\]
+因 $P'$ 恰为 $n-1$ 次，结论成立。
+
+\origexample{2.12}{48}
+（东南大学2006年竞赛题）设 $a_1<\cdots<a_n$
+为不同实数，$f$ 在 $[a_1,a_n]$ 上有 $n$ 阶导数，
+且 $f(a_1)=\cdots=f(a_n)=0$。证明任取
+$c\in[a_1,a_n]$，存在 $\xi\in(a_1,a_n)$ 使
+\[
+ f(c)=\frac{(c-a_1)\cdots(c-a_n)}{n!}f^{(n)}(\xi).
+\]
+\origsolution
+当 $c=a_j$ 时等式显然成立。
+否则令 $g(x)=\prod_{j=1}^n(x-a_j)$ 并设
+\[
+ F(x)=f(c)g(x)-g(c)f(x).
+\]
+在 $a_1,\ldots,a_n,c$ 这 $n+1$ 个点上有 $F=0$。
+反复应用罗尔定理 $n$ 次，存在
+$\xi\in(a_1,a_n)$ 使 $F^{(n)}(\xi)=0$。
+因 $g^{(n)}=n!$，得到
+$f(c)n!-g(c)f^{(n)}(\xi)=0$，证毕。
+
+\origexample{2.13}{48--49}
+（东南大学2021年竞赛题）
+设 $f$ 在 $[0,2]$ 可导，在 $(0,2)$ 有三阶导数，
+且 $f(0)=f'(0)=0$，
+\[
+ \int_0^2 f(x)\,\mathrm dx=8\int_0^1 f(x)\,\mathrm dx.
+\]
+证明存在 $\xi\in(0,2)$ 使 $f'''(\xi)=0$。
+\origsolution
+令 $k=\int_0^1f(x)\,\mathrm dx$，
+$F(x)=\int_0^x f(t)\,\mathrm dt-kx^3$，
+则
+$F(0)=F(1)=F(2)=0$，并且
+$F'(0)=f(0)=0,\ F''(0)=f'(0)=0$。
+对 $F$ 分别在 $[0,1]$ 与 $[1,2]$ 应用罗尔定理，
+得到 $0<u<1<v<2$，使 $F'(u)=F'(v)=0$。
+结合 $F'(0)=0$，再在区间 $[0,u]$ 与 $[u,v]$
+使用罗尔定理，得到
+$0<s<u<t<v$，且 $F''(s)=F''(t)=0$。
+由于 $F''(0)=0$，可在 $(0,s)$ 与 $(s,t)$
+分别得到 $F'''(r)=F'''(q)=0$（零点端的
+严格论证见下方校注），其中 $0<r<s<q<t$。
+最后对 $F'''$ 在 $[r,q]$ 使用罗尔定理，
+存在 $\xi\in(r,q)\subset(0,2)$，使
+\[
+ F^{(4)}(\xi)=f'''(\xi)=0.
+\]
+因此命题成立。
+
+\origcomment
+此处须避免在 $0$ 点未经证明地假设 $F''$
+连续。前两轮 Rolle 定理仍成立，因为 $F'$
+在零点连续。得到 $F''(s)=F''(t)=0$ 后，
+在 $[s,t]$ 用 Rolle 得 $F'''(q)=0$。
+对于 $[0,s]$，若 $F'''$ 在 $(0,s)$ 无零点，
+由导数的 Darboux 性知其严格同号，
+故 $F''$ 在 $(0,s)$ 严格单调。
+于是 $F''$ 在 $0$ 右侧存在广义极限。
+对 $F'$ 在 $[0,h]$ 用中值定理，结合
+$F''(0)=\lim_{h\downarrow0}(F'(h)-F'(0))/h=0$，
+知该右极限必为0。
+由 $F''(s)=0$ 和严格单调性即得矛盾。
+因此存在 $r\in(0,s)$ 使 $F'''(r)=0$。
+最后在 $[r,q]$ 用 Rolle 得原结论。
+此论证只使用题面所给的端点可导性。
+
+\origexample{2.14}{49}
+（全国2021年决赛题）设 $f\in C[a,b]$，
+在 $(a,b)$ 二阶可导，$f(a)=f(b)=0$，
+且 $\int_a^bf(x)\,\mathrm dx=0$。证明：
+（1）存在互不相同的 $x_1,x_2\in(a,b)$ 使
+$f'(x_i)=f(x_i)$；
+（2）存在 $\xi\in(a,b)$ 使 $f''(\xi)=f(\xi)$。
+\origsolution
+由积分中值定理存在 $c\in(a,b)$ 使
+$f(c)=\frac1{b-a}\int_a^bf=0$。
+令 $F(x)=\mathrm e^{-x}f(x)$，
+则 $F(a)=F(c)=F(b)=0$。
+分别在 $[a,c]$ 和 $[c,b]$ 用罗尔定理，
+得 $x_1<x_2$ 且
+$F'(x_i)=\mathrm e^{-x_i}(f'(x_i)-f(x_i))=0$。
+再令 $G(x)=\mathrm e^x(f'(x)-f(x))$。
+有 $G(x_1)=G(x_2)=0$，
+故存在 $\xi\in(x_1,x_2)$ 使
+\[
+ G'(\xi)=\mathrm e^\xi(f''(\xi)-f(\xi))=0.
+\]
+这就证明了两项结论。
+% SOURCE-PART chapters/14-topic2-examples-2-17-to-2-22.tex b742676466c3f584b88f7c82ac679f39d4f8bafe
+% 陈仲《高等数学竞赛题解析教程》（2024），原 PDF 物理页 51--54。
+% 例2.17--2.22：题面按扫描页重录；证明为可编辑整理稿，未作全页终审。
+\subsection{微分中值定理与辅助函数（续）}
+
+\origexample{2.17}{51}
+（浙江省2004年竞赛题）设 $f$ 在 $[0,1]$ 上三阶可导，
+$f(0)=-1,\ f(1)=0,\ f'(0)=0$。证明：任取 $x\in(0,1)$，
+存在 $\xi\in(0,1)$，使
+\[
+ f(x)=-1+x^2+\frac{x^2(x-1)}{3!}f'''(\xi).
+\]
+\origsolution
+固定 $x_0\in(0,1)$，令
+\[
+ k=\frac{6[f(x_0)+1-x_0^2]}{x_0^2(x_0-1)},\quad
+ F(t)=f(t)+1-t^2-\frac{k}{6}t^2(t-1).
+\]
+由条件得 $F(0)=F(x_0)=F(1)=0$，且 $F'(0)=0$。
+分别在 $(0,x_0)$、$(x_0,1)$ 用罗尔定理，
+得 $u<v$ 且 $F'(u)=F'(v)=0$。
+再结合 $F'(0)=0$，两次使用罗尔定理，
+得 $s<t$ 且 $F''(s)=F''(t)=0$；再次使用罗尔定理，
+得到 $\xi\in(s,t)$ 使 $F'''(\xi)=0$。
+因为 $F'''(t)=f'''(t)-k$，所以 $k=f'''(\xi)$，
+代入 $k$ 的定义即得结论。
+
+\origexample{2.18}{51--52}
+（全国2013年决赛题）设 $f$ 在 $[-2,2]$ 上二阶可导，
+$|f(x)|\le1$，且
+\[
+ [f(0)]^2+[f'(0)]^2=4.
+\]
+证明在 $(-2,2)$ 内至少存在一点 $\xi$，
+使 $f(\xi)+f''(\xi)=0$。
+\origsolution
+记 $H(x)=f(x)^2+f'(x)^2$，则 $H(0)=4$。
+在 $[-2,0]$、$[0,2]$ 上分别由拉格朗日中值定理，
+取 $u\in(-2,0),v\in(0,2)$ 使
+\[
+ f'(u)=\frac{f(0)-f(-2)}2,\qquad
+ f'(v)=\frac{f(2)-f(0)}2.
+\]
+由 $|f|\le1$ 得 $|f'(u)|,|f'(v)|\le1$，
+所以 $H(u),H(v)\le2$。
+函数 $H$ 在 $[u,v]$ 上连续，且 $H(0)=4$，
+故在某内点 $\xi\in(u,v)$ 取最大值，
+有 $H'(\xi)=0$。从而
+\[
+ 2f'(\xi)[f(\xi)+f''(\xi)]=0.
+\]
+又 $H(\xi)\ge4$ 而 $|f(\xi)|\le1$，
+所以 $f'(\xi)\ne0$，因此
+$\boxed{f(\xi)+f''(\xi)=0}$。
+
+\origexample{2.19}{52}
+（东南大学2005年竞赛题）设 $f\in C[0,1]$，
+且在 $(0,1)$ 可导，$f(0)=0,\ f(1)=1/2$。
+证明存在不同的 $\xi,\eta\in(0,1)$，使
+$f'(\xi)+f'(\eta)=\xi+\eta$。
+\origsolution
+令 $F(t)=f(t)-t^2/2$，则 $F(0)=F(1)=0$。
+在 $[0,1/2]$ 及 $[1/2,1]$ 上分别使用中值定理，
+存在 $\xi\in(0,1/2)$、$\eta\in(1/2,1)$，
+使
+\[
+ F'(\xi)=2F(1/2),\qquad F'(\eta)=-2F(1/2).
+\]
+于是 $F'(\xi)+F'(\eta)=0$。
+由于 $F'(t)=f'(t)-t$，
+便得 $f'(\xi)+f'(\eta)=\xi+\eta$。
+
+\origexample{2.20}{52--53}
+（江苏省2016年竞赛题）设 $f$ 在 $[0,1]$ 上二阶可导，
+$f(0)=0,\ f(1)=1$。证明存在 $\xi\in(0,1)$，使
+\[
+ \xi f''(\xi)+(1+\xi)f'(\xi)=1+\xi.
+\]
+\origsolution
+由拉格朗日中值定理存在 $c\in(0,1)$，使
+$f'(c)=[f(1)-f(0)]/(1-0)=1$。
+令
+\[
+ G(t)=\mathrm e^t\,t[f'(t)-1].
+\]
+有 $G(0)=G(c)=0$，且 $G$ 在 $[0,c]$ 连续、在
+$(0,c)$ 可导。由罗尔定理存在 $\xi\in(0,c)$ 使
+\[
+ 0=G'(\xi)=\mathrm e^\xi
+ \{\xi f''(\xi)+(1+\xi)[f'(\xi)-1]\},
+\]
+整理即证。
+
+\origexample{2.21}{53}
+（莫斯科钢铁与合金学院1975年竞赛题）
+设 $f$ 在 $(0,+\infty)$ 上连续可导，
+曲线在该区间内是凸向上的，且
+$\lim_{x\to+\infty}f(x)=A$ 有限。
+证明 $\lim_{x\to+\infty}f'(x)=0$。
+\origsolution
+\textbf{凸凹方向的术语核验。}
+中文「凸向上」在不同教材中可能对应不同的
+图形称谓；此题真正要用的条件是
+\emph{$f'$ 单调}，无论其单调递增或递减均成立。
+以下不预设两种定义孰为原书约定。
+
+若 $f'$ 单调不减，则对 $x>1$ 由积分平均斜率
+与单调性（或中值定理）得
+\[
+ f(x)-f(x-1)\le f'(x)\le f(x+1)-f(x).
+\]
+若 $f'$ 单调不增，同理得到反向夹逼
+\[
+ f(x+1)-f(x)\le f'(x)\le f(x)-f(x-1).
+\]
+因为 $\lim_{x\to+\infty}f(x)=A$，
+有
+\[
+ f(x)-f(x-1)\to0,\qquad
+ f(x+1)-f(x)\to0.
+\]
+两种情况下都可由夹逼定理得
+\[
+ \boxed{\lim_{x\to+\infty}f'(x)=0}.
+\]
+\origcomment
+原编校稿仅以「凸向上即导数递减」证明，
+易与通常 $f''\ge0$ 的凸性术语产生冲突。
+现把递增、递减两种方向均写明，且每一步
+不需要假定 $f'$ 的极限先已存在。
+
+\origexample{2.22}{53--54}
+（全国2019年考研题）设 $f$ 在 $[0,1]$ 上有二阶导数，
+且
+\[
+ f(0)=0,\quad f(1)=1,\quad\int_0^1 f(t)\,\mathrm dt=1.
+\]
+证明：（1）存在 $\xi\in(0,1)$ 使 $f'(\xi)=0$；
+（2）存在 $\eta\in(0,1)$ 使 $f''(\eta)<-2$。
+\origsolution
+由积分中值定理，存在 $c\in(0,1)$ 使 $f(c)=1=f(1)$。
+对 $[c,1]$ 用罗尔定理即得（1）。
+
+为证（2），给出一个与原扫描书中多次中值定理法不同、
+但更短且严格的反证法。若对每个 $t\in(0,1)$ 都有
+$f''(t)\ge-2$，令 $G(t)=f(t)+t^2$，则
+$G''(t)=f''(t)+2\ge0$，故 $G$ 为 $[0,1]$ 上的凸函数。
+又 $G(0)=0,\ G(1)=2$，凸函数位于端点连线之下，故
+\[
+ G(t)\le (1-t)G(0)+tG(1)=2t,
+ \qquad f(t)\le2t-t^2.
+\]
+两边从 $0$ 到 $1$ 积分，
+\[
+ 1=\int_0^1 f(t)\,\mathrm dt
+ \le\int_0^1(2t-t^2)\,\mathrm dt
+ =\frac23<1,
+\]
+矛盾。因此存在 $\eta\in(0,1)$ 使
+$\boxed{f''(\eta)<-2}$。
+\origcomment
+第（2）问采用独立验证的凸性反证法；原书使用多次
+拉格朗日中值定理，本稿没有逐字替换原证明。
+
+\origcomment
+第二问还能加强为存在 $\eta$ 使
+$f''(\eta)\le-6$，且常数6最优。
+若处处 $f''>-6$，则 $G(t)=f(t)+3t^2$
+严格凸，故 $G(t)<4t$ 对 $0<t<1$ 成立。
+从而 $\int_0^1f<\int_0^1(4t-3t^2)dt=1$，
+矛盾。取 $f(t)=4t-3t^2$ 满足全部原题条件，
+且 $f''\equiv-6$，证明不能统一加强为严格小于
+$-6$。
+
+% SOURCE-PART chapters/15-topic2-examples-2-24-to-2-30.tex 85bf52cfeec7ad22629853399cd3baaa7b0410a7
+% 陈仲2024，扫描 PDF 物理页 55--58；专题2例2.24--2.30
+% 源题号与题设据扫描核对；解析为独立整理，不等同逐字复制原书。
+\subsection{中值定理、压缩映射与复合三角极限}
+
+\origexample{2.24}{55}
+（莫斯科大学1975年竞赛题）设 $f$ 在实数轴上有界且二阶可导。
+证明存在 $\xi\in\mathbb R$ 使 $f''(\xi)=0$。
+\origsolution
+反设 $f''(x)$ 在 $\mathbb R$ 上处处不为零。
+导数具有达布性质，因此 $f''$ 在实数轴上符号不变；
+故 $f'$ 严格单调。若 $f'$ 在某点非零，
+则至少在某条无穷长射线上与零保持定号且绝对值有正下界，
+由中值定理将迫使 $f$ 在该射线上无界，矛盾。
+于是 $f'$ 只能恒为零，但这又给出 $f''\equiv0$，矛盾。
+所以必存在所需的 $\xi$。
+
+\origexample{2.25}{55--56}
+（精选题）设 $f$ 在 $[0,+\infty)$ 上可导，且
+$\lim_{x\to+\infty}[f(x)+f'(x)]=k$（$k\in\mathbb R$）。
+求 $\lim_{x\to+\infty}f(x)$ 与 $\lim_{x\to+\infty}f'(x)$。
+\origsolution
+令 $g=f-k$、$r=g'+g$，则 $r(x)\to0$。
+任给 $\varepsilon>0$，取 $T$ 使 $|r(x)|\le\varepsilon$
+对 $x\ge T$ 成立。函数
+$e^x(g(x)-\varepsilon)$ 的导数
+$e^x(r(x)-\varepsilon)\le0$，
+而 $e^x(g(x)+\varepsilon)$ 的导数
+$e^x(r(x)+\varepsilon)\ge0$。
+由中值定理，前者非增、后者非减。因此
+\[
+ -\varepsilon+e^{T-x}(g(T)+\varepsilon)
+ \le g(x)\le
+ \varepsilon+e^{T-x}(g(T)-\varepsilon),\quad x\ge T.
+\]
+先令 $x\to\infty$ 再令 $\varepsilon\downarrow0$，
+得 $g(x)\to0$，再由 $g'=r-g\to0$ 得
+\[
+ \boxed{\lim f(x)=k,\qquad\lim f'(x)=0.}
+\]
+\origcomment
+原题只给可导，未保证导数连续或黎曼可积。
+本证明以单调性取代未经许可的积分因子求积，
+不需要额外可积性假设。
+
+\origexample{2.26}{56--57}
+（东南大学2014年竞赛题）设 $f$ 在 $\mathbb R$ 上可微，
+$|f'(x)|<m f(x)$，其中 $0<m<1$。
+任取 $a_0\in\mathbb R$ 并令
+$a_n=\ln f(a_{n-1})$（$n\ge1$）。
+证明数列 $\{a_n\}$ 收敛。
+\origsolution
+题设不等式首先给出 $f(x)>0$。
+令 $g(x)=\ln f(x)$，则
+$|g'(x)|=|f'(x)/f(x)|<m<1$。
+取 $H(x)=g(x)-x$，有 $H'(x)=g'(x)-1\le m-1<0$。
+由中值定理，
+$x\to-\infty$ 时 $H(x)\to+\infty$，
+$x\to+\infty$ 时 $H(x)\to-\infty$。
+因此存在唯一 $A$ 使 $g(A)=A$。
+对任意 $n\ge1$，由中值定理，
+\[
+ |a_n-A|=|g(a_{n-1})-g(A)|
+ \le m|a_{n-1}-A|\le m^n|a_0-A|.
+\]
+因 $0<m<1$，故 $a_n\to A$，即证。
+
+\origexample{2.27}{57}
+（全国2019年初赛题）设 $f$ 在 $[0,+\infty)$ 可微，
+$f(0)=0$，且存在常数 $A>0$ 使
+$|f'(x)|\le A|f(x)|$ 对所有 $x\ge0$ 成立。
+证明 $f(x)\equiv0$。
+\origsolution
+任取 $R>0$，在 $[0,R]$ 上令
+$M=\max_{0\le t\le R}|f(t)|$。
+取步长 $h=1/(2A)$。首先在 $[0,h]$ 上任取 $x$，
+由 $f(0)=0$ 与中值定理可得
+$|f(x)|\le Ah M_0$，其中
+$M_0=\max_{0\le t\le h}|f(t)|$。
+取最大值得 $M_0\le M_0/2$，故 $M_0=0$。
+归纳地，若 $f$ 在 $[0,nh]$ 上恒为零，
+则对任意 $x\in[nh,(n+1)h]$ 有
+$|f(x)|\le Ah M_n=M_n/2$，
+其中 $M_n$ 为该区间的 $|f|$ 最大值；
+故 $M_n=0$。于是 $f$ 在 $[0,+\infty)$ 恒等于零。
+
+\origexample{2.28}{57--58}
+（江苏省2016年竞赛题）求
+\[
+ \lim_{x\to0}
+ \frac{\tan(\tan x)-\tan(\tan(\tan x))}
+ {\tan x\,\tan(\tan x)\,\tan(\tan(\tan x))}.
+\]
+\origsolution
+令 $y=\tan(\tan x)$，则 $y\to0$。
+分子为 $y-\tan y=-y^3/3+o(y^3)$；
+同时 $\tan x\sim y\sim\tan y\sim x$。
+因此原式
+\[
+ \sim\frac{-y^3/3}{y^3}
+ \longrightarrow\boxed{-\frac13}.
+\]
+
+\origexample{2.29}{58}
+（莫斯科电子技术学院1977年竞赛题）求
+\[
+ \lim_{x\to0}
+ \frac{\tan(\tan x)-\sin(\sin x)}{\tan x-\sin x}.
+\]
+\origsolution
+将分子分成
+\[
+ [\tan(\tan x)-\tan(\sin x)]
+ +[\tan(\sin x)-\sin(\sin x)].
+\]
+第一项对分母之比由中值定理趋于 $1$。
+第二项中令 $u=\sin x$，利用
+$\tan u-\sin u\sim u^3/2$、
+$\tan x-\sin x\sim x^3/2$，
+其比值亦趋于 $1$，因此
+$\boxed{\text{原极限}=2}$。
+
+\origexample{2.30}{58}
+（厦门大学2012年竞赛题）求
+\[
+ \lim_{x\to0}
+ \frac{(1+\tan x)^5-(1+\sin x)^5}
+ {\sin(\tan x)-\sin(\sin x)}.
+\]
+\origsolution
+记 $F(t)=(1+t)^5$、$G(t)=\sin t$。
+由柯西中值定理，在 $\sin x$ 和 $\tan x$ 之间
+存在 $\xi_x$，使
+\[
+ \frac{F(\tan x)-F(\sin x)}
+ {G(\tan x)-G(\sin x)}
+ =\frac{F'(\xi_x)}{G'(\xi_x)}
+ =\frac{5(1+\xi_x)^4}{\cos\xi_x}.
+\]
+因为 $\xi_x\to0$，所求极限为 $\boxed5$。
+% SOURCE-PART chapters/16-topic2-examples-2-31-to-2-33.tex bb002ebef963a68225299886aafc64346b73e4f3
+% 陈仲2024，扫描PDF第59--60页；例2.31--2.33
+\subsection{柯西中值定理与麦克劳林展开}
+\origexample{2.31}{59}
+（北京市1998年与2010年竞赛题）设 $f\in C[a,b]$
+且在 $(a,b)$ 可导，$0\le a<b\le\pi/2$。
+证明至少存在 $\xi_1,\xi_2\in(a,b)$，使
+\[
+ f'(\xi_2)\tan\frac{a+b}{2}
+ =f'(\xi_1)\frac{\sin\xi_2}{\cos\xi_1}.
+\]
+\origsolution
+分别将柯西中值定理用于函数对
+$(f,\sin)$ 与 $(f,\cos)$：
+\[
+ \frac{f(b)-f(a)}{\sin b-\sin a}
+ =\frac{f'(\xi_1)}{\cos\xi_1},\qquad
+ \frac{f(b)-f(a)}{\cos b-\cos a}
+ =-\frac{f'(\xi_2)}{\sin\xi_2}.
+\]
+若 $f(b)=f(a)$，可分别取使 $f'=0$ 的点，
+结论成立；一般情形下交叉相乘，并使用
+\[
+ -\frac{\cos b-\cos a}{\sin b-\sin a}
+ =\tan\frac{a+b}{2},
+\]
+便得到题设等式。端点在所给区间内，
+$\sin b-\sin a>0$，相应计算合法。
+
+\origexample{2.32}{59}
+（同济大学2015年竞赛题）求 $A,B,C,D$，使当
+$x\to0$ 时
+\[
+ (1+x)^{1/x}=A+Bx+Cx^2+Dx^3+o(x^3).
+\]
+\origsolution
+因为
+\[
+ \frac{\ln(1+x)}x
+ =1-\frac x2+\frac{x^2}3-\frac{x^3}4+o(x^3),
+\]
+所以
+\[
+ (1+x)^{1/x}=\mathrm e
+ \exp\left(-\frac x2+\frac{x^2}3-\frac{x^3}4+o(x^3)\right).
+\]
+将指数按三阶展开并合并同次项：
+\[
+ (1+x)^{1/x}
+ =\mathrm e\left(1-\frac x2+\frac{11x^2}{24}
+ -\frac{7x^3}{16}+o(x^3)\right).
+\]
+故
+\[
+ \boxed{A=\mathrm e,\quad B=-\frac{\mathrm e}2,\quad
+ C=\frac{11\mathrm e}{24},\quad D=-\frac{7\mathrm e}{16}}.
+\]
+
+\origexample{2.33}{60}
+（全国2010年决赛题）求
+\[
+ \lim_{n\to\infty}\sum_{k=1}^{n-1}
+ \left(1+\frac kn\right)\sin\frac{k\pi}{n^2}.
+\]
+\origsolution
+当 $1\le k\le n-1$ 时，
+$0\le k\pi/n^2\le\pi/n$，故
+$\sin u=u+O(u^3)$ 的余项可对各项一致估计。
+于是
+\begin{align*}
+ S_n
+ &=\sum_{k=1}^{n-1}\left(1+\frac kn\right)
+ \left(\frac{k\pi}{n^2}+O\!\left(\frac{k^3}{n^6}\right)\right)\\
+ &=\frac{\pi}{n^2}\frac{n(n-1)}2
+   +\frac{\pi}{n^3}\frac{n(n-1)(2n-1)}6+O(n^{-2}).
+\end{align*}
+取极限得
+$\boxed{\lim_{n\to\infty}S_n=\pi/2+\pi/3=5\pi/6}$。
+% SOURCE-PART chapters/17-topic2-examples-2-34-to-2-36.tex 8f2be4d57b65f23a2ca30c7c673e6b925dd56a3f
+% 陈仲2024，PDF物理页60--61；例2.34--2.36。
+% 2.34 源书注释明确原题未加绝对值时极限不存在，保留此勘误而不改写题意。
+\subsection{高阶展开与极限（续）}
+\origexample{2.34}{60--61}
+（全国2016年决赛题）原始题目考察
+\[
+ \lim_{n\to\infty}n\sin(\pi n!\,\mathrm e).
+\]
+原书编者指出该有符号极限事实上不存在，并将修订题目写为
+$\displaystyle\lim_{n\to\infty}n|\sin(\pi n!\,\mathrm e)|$。
+求修订后极限，并说明原题的问题。
+\origsolution
+由指数函数的泰勒公式，
+\[
+ \mathrm e=\sum_{k=0}^{n}\frac1{k!}
+  +\frac1{(n+1)!}+O\!\left(\frac1{(n+2)!}\right).
+\]
+乘以 $n!$ 得
+\[
+ n!\,\mathrm e=M_n+\frac1{n+1}+O(n^{-2}),\qquad
+ M_n=\sum_{k=0}^{n}\frac{n!}{k!}\in\mathbb Z.
+\]
+因此
+\[
+ n|\sin(\pi n!\,\mathrm e)|
+ =n\left|\sin\left(\frac{\pi}{n+1}+O(n^{-2})\right)\right|
+ \longrightarrow\boxed{\pi}.
+\]
+当 $n\ge2$ 时，$M_n$ 与 $n+1$ 同奇偶性：
+因为对 $k\le n-2$，整数 $n!/k!$ 均为偶数，
+余下两项为 $n+1$。故
+\[
+ \lim_{m\to\infty}(2m)\sin(\pi(2m)!\mathrm e)=-\pi,\quad
+ \lim_{m\to\infty}(2m+1)\sin(\pi(2m+1)!\mathrm e)=\pi.
+\]
+两个子列极限不同，所以\textbf{原题未加绝对值时极限不存在}。
+\origcomment
+本节忠实保留原书第51页“点拨”中的勘误说明：
+修订题与原题不能混淆。
+
+\origexample{2.35}{61}
+（全国2011年初赛题）设 $f$ 在 $[-1,1]$ 有连续三阶导数，
+$f(-1)=0,\ f(1)=1,\ f'(0)=0$。
+证明存在 $x_0\in(-1,1)$，使 $f'''(x_0)=3$。
+\origsolution
+令 $F(x)=f(x)-x^3/2$。
+有
+\[
+ F(-1)=\tfrac12,\quad F(1)=\tfrac12,\quad F'(0)=0.
+\]
+在零点作二阶泰勒展开，分别取 $x=-1$ 与 $x=1$：
+\[
+ \tfrac12=F(0)+\tfrac12F''(\xi_1),\qquad
+ \tfrac12=F(0)+\tfrac12F''(\xi_2),
+\]
+其中 $\xi_1\in(-1,0),\ \xi_2\in(0,1)$。
+故 $F''(\xi_1)=F''(\xi_2)$。
+由罗尔定理存在 $x_0\in(\xi_1,\xi_2)$，
+使 $F'''(x_0)=0$，即 $f'''(x_0)=3$。
+
+\origexample{2.36}{61}
+（同济大学2017年竞赛题）设 $f$ 三阶可导，
+$\lim_{x\to+\infty}f(x)=A\in\mathbb R$，
+$\lim_{x\to+\infty}f'''(x)=0$。
+证明
+\[
+ \lim_{x\to+\infty}f'(x)
+ =\lim_{x\to+\infty}f''(x)=0.
+\]
+\origsolution
+在 $x$ 作泰勒展开，分别取 $x+1$ 和 $x-1$：
+\begin{align*}
+ f(x+1)&=f(x)+f'(x)+\tfrac12f''(x)
+              +\tfrac16f'''(\xi_1),\\
+ f(x-1)&=f(x)-f'(x)+\tfrac12f''(x)
+              -\tfrac16f'''(\xi_2),
+\end{align*}
+其中 $\xi_1\in(x,x+1)$、$\xi_2\in(x-1,x)$。
+相减和相加，分别得到
+\[
+ 2f'(x)=f(x+1)-f(x-1)
+        -\tfrac16[f'''(\xi_1)+f'''(\xi_2)],
+\]
+\[
+ f''(x)=f(x+1)+f(x-1)-2f(x)
+        -\tfrac16[f'''(\xi_1)-f'''(\xi_2)].
+\]
+因各个 $\xi_i\to+\infty$，而 $f(x\pm1)\to A$，
+上面两式右侧均趋于零，从而结论成立。
+% SOURCE-PART chapters/18-topic2-backfill-2-15-2-16.tex ed49df03e246176586d434c6e048eaac32e2879b
+% 陈仲2024，扫描PDF第49--51页，回填例2.15和2.16；
+% 按原题号与数学条件转写；证明独立检查。
+\subsection{专题2中值定理两例补录}
+
+\origexample{2.15}{49--50}
+（南京大学1995年竞赛题）设 $f$ 在 $(0,1)$ 三阶可导，
+$0<a<b<1$。证明存在 $\xi\in(a,b)$，使
+\[
+ f(b)=f(a)+\frac{b-a}{2}[f'(a)+f'(b)]
+       -\frac{(b-a)^3}{12}f'''(\xi).
+\]
+\origsolution
+令 $h=b-a$，且
+\[
+ k=\frac{12}{h^3}
+ \left[f(a)-f(b)+\frac h2(f'(a)+f'(b))\right].
+\]
+构造
+\[
+ F(x)=f(a)-f(x)+\frac{x-a}{2}[f'(a)+f'(x)]
+ -\frac{(x-a)^3}{12}k.
+\]
+由 $k$ 的定义，$F(a)=F(b)=0$，而 $F'(a)=0$。
+先对 $F$ 在 $[a,b]$ 使用罗尔定理，
+有 $\eta\in(a,b)$ 使 $F'(\eta)=0$；
+再对 $F'$ 在 $[a,\eta]$ 使用罗尔定理，
+有 $\xi\in(a,\eta)$ 使 $F''(\xi)=0$。
+直接求导：
+\[
+ F''(x)=\frac12(x-a)\bigl(f'''(x)-k\bigr).
+\]
+因 $\xi>a$，$F''(\xi)=0$ 给出 $f'''(\xi)=k$。
+代入 $k$ 即得待证公式。
+
+\origexample{2.16}{50--51}
+（厦门大学2018年竞赛题）设 $f$ 在 $[a,b]$ 连续、
+在 $(a,b)$ 二阶可导，证明存在 $\xi\in(a,b)$，使
+\[
+ f(a)+f(b)-2f\left(\frac{a+b}{2}\right)
+ =\frac{(b-a)^2}{4}f''(\xi).
+\]
+\origsolution
+令 $m=(a+b)/2,\ h=(b-a)/2>0$。
+在 $m$ 分别向 $a=m-h$ 和 $b=m+h$ 作二阶拉格朗日展开：
+\[
+ f(a)=f(m)-hf'(m)+\frac{h^2}{2}f''(\xi_1),
+\quad
+ f(b)=f(m)+hf'(m)+\frac{h^2}{2}f''(\xi_2),
+\]
+其中 $\xi_1\in(a,m)$、$\xi_2\in(m,b)$。
+相加得
+\[
+ f(a)+f(b)-2f(m)
+ =\frac{h^2}{2}[f''(\xi_1)+f''(\xi_2)].
+\]
+若 $f''(\xi_1)=f''(\xi_2)$，直接取 $\xi=\xi_1$
+即可。否则由导数的达布性质，在
+$(\xi_1,\xi_2)$ 内取得两值的算术平均，
+故有 $\xi$ 使
+$f''(\xi)=[f''(\xi_1)+f''(\xi_2)]/2$。
+所以左侧等于 $h^2 f''(\xi)=(b-a)^2f''(\xi)/4$。
+% SOURCE-PART chapters/19-topic2-backfill-2-23.tex 3fe3971c58e1a81aa71b241ccf4978ecb80dfdda
+% 陈仲2024，扫描PDF第54--55页，补录例2.23
+\subsection{中值定理应用补录}
+\origexample{2.23}{54--55}
+（江苏省2019年竞赛题）
+设 $f\in C[0,1]$，在 $(0,1)$ 内可导，
+$f(0)=f(1)=0$，并存在 $a\in(0,1)$ 使 $f(a)>0$。
+证明在 $(0,1)$ 存在 $\xi$ 满足
+\[
+ |f'(\xi)|>2f(a).
+\]
+\origsolution
+若 $a\ne1/2$，在 $[0,a]$ 或 $[a,1]$ 上用中值定理，
+分别得某点导数的绝对值为
+$f(a)/a$ 或 $f(a)/(1-a)$。
+因 $\min(a,1-a)<1/2$，两者至少一个严格大于 $2f(a)$。
+
+现设 $a=1/2$。
+在 $[0,a]$、$[a,1]$ 上的端点连线分别是
+$L_1(x)=2xf(a)$、$L_2(x)=2(1-x)f(a)$。
+若存在 $c\in(0,a)$ 使 $f(c)\ne L_1(c)$，
+则当 $f(c)>L_1(c)$ 时，
+$[0,c]$ 上的割线斜率大于 $2f(a)$；
+当 $f(c)<L_1(c)$ 时，
+$[c,a]$ 上的割线斜率大于 $2f(a)$。
+两种情况均由中值定理得结论。
+
+若 $f$ 在 $[0,a]$ 恰与 $L_1$ 相同，
+则 $f'_-(a)=2f(a)$。
+因 $f$ 在 $a$ 可导，$f'_+(a)=2f(a)$。
+但右侧端点连线 $L_2$ 的斜率为 $-2f(a)$，
+故 $f$ 在 $(a,1)$ 不可能处处等于 $L_2$。
+取 $c\in(a,1)$ 使 $f(c)\ne L_2(c)$：
+当 $f(c)>L_2(c)$，$[c,1]$ 上割线斜率小于
+$-2f(a)$；当 $f(c)<L_2(c)$，$[a,c]$
+上割线斜率小于 $-2f(a)$。
+再由中值定理得到 $|f'(\xi)|>2f(a)$。
+故两种情形均得证。
+% SOURCE-PART chapters/20-topic2-examples-2-37-to-2-42.tex 0edc7f9d78eb67692f9217d6f527067cacf0f609
+% 陈仲（2024），原扫描PDF物理页62--65；例2.37--2.42。
+% 题面逐页目视核对；证明按原书方法整理成可编辑LaTeX，并非逐字影印。
+\subsection{二阶导数与泰勒中值定理的应用}
+
+\origexample{2.37}{62}
+（精选题）设函数 $f$ 在 $[a,b]$ 上二阶可导，
+$f'(a)=f'(b)=0$。证明存在 $\xi\in(a,b)$ 使
+\[
+ |f''(\xi)|\geqslant
+ \frac{4|f(b)-f(a)|}{(b-a)^2}.
+\]
+\origsolution
+令 $c=(a+b)/2$。在 $a,b$ 两端向 $c$ 作二阶
+拉格朗日余项泰勒展开，分别存在
+$\xi_1\in(a,c),\xi_2\in(c,b)$，使
+\[
+ f(c)=f(a)+\frac{(b-a)^2}{8}f''(\xi_1),\qquad
+ f(c)=f(b)+\frac{(b-a)^2}{8}f''(\xi_2).
+\]
+相减并取绝对值，
+\[
+ \frac{8|f(b)-f(a)|}{(b-a)^2}
+ =|f''(\xi_1)-f''(\xi_2)|
+ \le |f''(\xi_1)|+|f''(\xi_2)|.
+\]
+故两点中至少一点满足所需不等式。
+
+\origcomment
+常数4是最优统一常数。为证明这一点，先在
+$[0,1]$ 定义
+\[
+ g_\varepsilon(t)=\sqrt{1/4+\varepsilon^2}
+ -\sqrt{(t-1/2)^2+\varepsilon^2},\qquad
+ f_\varepsilon(x)=\int_0^xg_\varepsilon(t)dt
+ \quad(\varepsilon>0).
+\]
+有 $f_\varepsilon'(0)=f_\varepsilon'(1)=0$，
+$|f_\varepsilon''(t)|\le1$。而
+$g_\varepsilon$ 一致趋于 $\min(t,1-t)$，
+故 $f_\varepsilon(1)-f_\varepsilon(0)\to1/4$。
+任意大于4的常数在充分小的 $\varepsilon$ 下
+将要求某点二阶导数绝对值大于1，矛盾。
+一般区间可用仿射变换得到同样的最优性。
+
+\origexample{2.38}{63}
+（浙江省2007年竞赛题）设 $f$ 二阶可导，并且在
+$\mathbb R$ 上满足
+\[
+ f(x)>0,\qquad f''(x)f(x)-[f'(x)]^2>0.
+\]
+（1）证明任意 $x_1,x_2\in\mathbb R$，
+\[
+ f(x_1)f(x_2)\ge f^2\!\left(\frac{x_1+x_2}{2}\right).
+\]
+（2）若 $f(0)=1$，证明对一切 $x\in\mathbb R$，
+$f(x)\ge\mathrm e^{f'(0)x}$。
+\origsolution
+令 $F(x)=\ln f(x)$，则
+\[
+ F''(x)=\frac{f''(x)f(x)-[f'(x)]^2}{f(x)^2}>0.
+\]
+由凸函数中点不等式，
+$F((x_1+x_2)/2)\le[F(x_1)+F(x_2)]/2$；
+两侧指数化即得（1）。
+又 $F(0)=0,F'(0)=f'(0)$，凸函数位于切线之上，
+\[
+ F(x)\ge F(0)+F'(0)x=f'(0)x,
+\]
+指数化即为（2）。
+
+\origcomment
+由于 $F''>0$，$F$ 严格凸。
+第一问等号当且仅当 $x_1=x_2$；
+第二问等号当且仅当 $x=0$。
+确切地说，若 $x\ne0$，由中值定理及
+$F'$ 严格递增，得
+$F(x)-F(0)>F'(0)x$（负 $x$ 时乘法反向）。
+指数函数严格递增，故等号条件得以保留。
+
+\origexample{2.39}{63--64}
+（全国2012年决赛题）设 $f$ 在 $\mathbb R$ 上无穷次可导，
+存在 $M>0$，使对任意 $k\ge1$ 与任意 $x\in\mathbb R$，
+\[
+ |f^{(k)}(x)|\le M,
+\]
+并且 $f(2^{-n})=0$（$n=1,2,\ldots$）。
+证明 $f(x)\equiv0$。
+\origsolution
+因为零点列 $2^{-n}\to0$，由连续性得 $f(0)=0$。
+在每两个相邻零点之间应用罗尔定理，可得到
+趋于 $0$ 的 $f'$ 零点列，由连续性 $f'(0)=0$。
+对此过程反复归纳（每一阶导数均连续可导），
+得 $f^{(k)}(0)=0$（$k=1,2,\ldots$）。
+任取 $x\ne0$，在 $0$ 处作带拉格朗日余项的
+$n-1$ 阶泰勒公式，存在位于 $0$ 与 $x$ 间的 $\xi_n$，使
+\[
+ f(x)=\frac{f^{(n)}(\xi_n)}{n!}x^n,\qquad
+ |f(x)|\le\frac{M|x|^n}{n!}.
+\]
+令 $n\to\infty$ 得 $f(x)=0$。结合 $f(0)=0$，证毕。
+\origcomment
+原扫描第63页的一处排式误写成 $2^n$；题目零点列及
+其余推导均明确为 $2^{-n}$，本稿据此核录。
+
+\origexample{2.40}{64}
+（北京市电大赛1996年题）设 $f$ 在 $x_0$ 某邻域内
+有 $n$ 阶连续导数，$n\ge2$，且
+$f^{(k)}(x_0)=0$（$k=2,\ldots,n-1$），
+$f^{(n)}(x_0)\ne0$。
+若由拉格朗日中值定理，
+\[
+ f(x_0+h)-f(x_0)=h f'(x_0+\theta h),
+ \quad 0<\theta<1,
+\]
+求 $\lim_{h\to0}\theta$。
+\origsolution
+由泰勒展开，
+\[
+ \frac{f(x_0+h)-f(x_0)}h
+ =f'(x_0)+\frac{f^{(n)}(x_0)}{n!}h^{n-1}
+  +o(h^{n-1}),
+\]
+\[
+ f'(x_0+\theta h)
+ =f'(x_0)+\frac{f^{(n)}(x_0)}{(n-1)!}
+ (\theta h)^{n-1}+o(h^{n-1}),
+\]
+第二个余项在 $0<\theta<1$ 时仍为 $o(h^{n-1})$。
+两式相等、消去首项并除以非零的
+$f^{(n)}(x_0)h^{n-1}$，得
+$\theta^{n-1}\to1/n$，因此
+\[
+ \boxed{\lim_{h\to0}\theta=n^{-1/(n-1)}}.
+\]
+
+\origexample{2.41}{65}
+（莫斯科电子技术学院1977年竞赛题）设 $f$ 在
+$[0,1]$ 二阶可导，$f(0)=f(1)=0$，
+且 $\min_{[0,1]}f=-1$。证明存在 $\xi\in(0,1)$，
+使 $f''(\xi)\ge8$。
+\origsolution
+设最小值在内点 $c\in(0,1)$ 取得，
+则 $f(c)=-1,f'(c)=0$。若 $c\le1/2$，
+在 $c$ 到 $0$ 作二阶泰勒展开，得到
+$0=-1+\frac12f''(\xi)c^2$，
+从而 $f''(\xi)=2/c^2\ge8$。
+若 $c>1/2$，改在 $c$ 到 $1$ 展开，
+则 $f''(\xi)=2/(1-c)^2>8$。证毕。
+
+\origcomment
+常数8最优：取 $f(x)=-4x(1-x)$，
+满足端点及最小值条件，且 $f''\equiv8$。
+若最小值点不在 $1/2$，沿较短一侧作
+Taylor 展开可得严格大于8的二阶导数值。
+
+\origexample{2.42}{65}
+（江苏省2006年竞赛题）汽车从甲地静止出发，
+沿直线行驶，历时 $2$ 小时到乙地静止停车，
+途中最大速度为 $100\,\mathrm{km}/\mathrm h$。
+假设速度 $v(t)$ 二阶可导，证明加速度的变化率
+$v''(t)$ 至少有一处不大于
+$-200\,\mathrm{km}/\mathrm h^3$。
+\origsolution
+由题设 $v(0)=v(2)=0$，存在 $c\in(0,2)$
+满足 $v(c)=100$；在最大点 $v'(c)=0$。
+若 $c\le1$，沿 $c$ 到 $0$ 的二阶泰勒公式给出
+$0=100+\frac12v''(\xi)c^2$，
+故 $v''(\xi)=-200/c^2\le-200$。
+若 $c>1$，沿 $c$ 到 $2$ 展开得到
+$v''(\xi)=-200/(2-c)^2\le-200$。证毕。
+% SOURCE-PART chapters/21-topic2-examples-2-43-to-2-49.tex 217db4da69254f0b8a4b7e5e5ebe2d3ffd33ad37
+% 陈仲（2024）PDF物理页66--68；原书例2.43--2.49。
+% 高阶导数题，利用莱布尼茨公式与麦克劳林系数法核算。
+\subsection{高阶导数：分解与幂级数}
+
+\origexample{2.43}{66}
+（江苏省1994年竞赛题）设
+\[
+ f(x)=(x^2-3x+2)^n\cos\frac{\pi x^2}{16},
+\]
+求 $f^{(n)}(2)$。
+\origsolution
+写作 $f(x)=(x-2)^n g(x)$，其中
+$g(x)=(x-1)^n\cos(\pi x^2/16)$。
+莱布尼茨公式中，计算 $x=2$ 的 $n$ 阶导数时，
+仅 $(x-2)^n$ 的 $n$ 阶导数项非零，故
+\[
+ f^{(n)}(2)=n!g(2)
+ =n!\cos\frac{\pi}{4}
+ =\boxed{\frac{\sqrt2}{2}\,n!}.
+\]
+
+\origexample{2.44}{66}
+（广东省1991年竞赛题）设
+$f(x)=x^n/(x^2-1)$，$n=1,2,\ldots$，
+求 $f^{(n)}(x)$（$x\ne\pm1$）。
+\origsolution
+由多项式除法及部分分式分解，可把 $f$ 写成次数
+不高于 $n-2$ 的多项式与两个简单分式之和：
+\[
+ \frac{x^n}{x^2-1}
+ =P_{n-2}(x)+\frac12
+ \left(\frac1{x-1}-\frac{(-1)^n}{x+1}\right).
+\]
+当 $n=1$ 时视 $P_{-1}=0$。
+因多项式的 $n$ 阶导数为零，直接求导得
+\[
+ \boxed{f^{(n)}(x)=\frac{n!}{2}
+ \left(\frac{(-1)^n}{(x-1)^{n+1}}
+             -\frac1{(x+1)^{n+1}}\right)}.
+\]
+
+\origexample{2.45}{66--67}
+（浙江省2016年竞赛题）设
+$f(x)=1/(1+x^2)^2$，求 $f^{(n)}(0)$。
+\origsolution
+由
+\[
+ \frac1{(1+z)^2}=\sum_{k=0}^\infty(-1)^k(k+1)z^k
+ \quad(|z|<1),
+\]
+令 $z=x^2$ 得
+$f(x)=\sum_{k\ge0}(-1)^k(k+1)x^{2k}$。
+因此
+\[
+ \boxed{f^{(n)}(0)=
+ \begin{cases}
+ (-1)^k(k+1)(2k)!,&n=2k,\\
+ 0,&n=2k+1.
+ \end{cases}}
+\]
+
+\origexample{2.46}{67}
+（北京市2006年竞赛题）设
+$f(x)=1/(1+2x+4x^2)$，求 $f^{(100)}(0)$。
+\origsolution
+因为
+\[
+ f(x)=\frac{1-2x}{1-(2x)^3}
+ =\sum_{k=0}^\infty2^{3k}x^{3k}
+  -\sum_{k=0}^\infty2^{3k+1}x^{3k+1}
+ \quad(|x|<1/2),
+\]
+而 $100=3\cdot33+1$，所以 $x^{100}$ 项系数为
+$-2^{100}$。故
+\[
+ \boxed{f^{(100)}(0)=-2^{100}\,100!}.
+\]
+
+\origexample{2.47}{67}
+（浙江省2016年竞赛题）
+$f(x)=(1+x\mathrm e^x)/(1+x)$，求 $f^{(5)}(0)$。
+\origsolution
+令 $g(x)=(1-\mathrm e^x)/(1+x)$，
+则 $f(x)=\mathrm e^x+g(x)$，
+\[
+ (1+x)g(x)=1-\mathrm e^x,\quad
+ g(0)=0,\quad
+ g^{(n)}(0)+n g^{(n-1)}(0)=-1.
+\]
+递推得 $g'(0)=-1,g''(0)=1,g'''(0)=-4,
+g^{(4)}(0)=15,g^{(5)}(0)=-76$。
+因而 $f^{(5)}(0)=1-76=\boxed{-75}$。
+
+\origexample{2.48}{67--68}
+（精选题）设
+$y(x)=\arcsin x/\sqrt{1-x^2}$，
+求 $y^{(n)}(0)$。
+\origsolution
+直接求导得到
+\[
+ (1-x^2)y'(x)=1+xy(x),\qquad
+ y(0)=0,\quad y'(0)=1.
+\]
+对该恒等式求 $n$ 阶导数（$n\ge1$），并令
+$x=0$，得到
+\[
+ y^{(n+1)}(0)=n^2\,y^{(n-1)}(0).
+\]
+因为 $y(0)=0,y'(0)=1$，
+故所有偶数阶值为零，而
+\[
+ y^{(2k+1)}(0)=
+ (2k)^2(2k-2)^2\cdots2^2=4^k(k!)^2.
+\]
+即
+\[
+ \boxed{y^{(n)}(0)=
+ \begin{cases}
+ 0,&n\text{为偶数},\\
+ 4^k(k!)^2,&n=2k+1.
+ \end{cases}}
+\]
+
+\origexample{2.49}{68}
+（东南大学2021年竞赛题）设
+$f(x)=(x\mathrm e^{x^2}+\mathrm e^x)\sin x$，
+求 $f^{(2021)}(0)$。
+\origsolution
+分拆
+$f_1=x\mathrm e^{x^2}\sin x$ 与
+$f_2=\mathrm e^x\sin x$。
+$f_1$ 为偶函数，故全部奇数阶导数在零点为零。
+又
+\[
+ f_2^{(n)}(x)=2^{n/2}\mathrm e^x
+ \sin\left(x+\frac{n\pi}{4}\right).
+\]
+由 $2021=4\cdot505+1$，
+\[
+ f^{(2021)}(0)=2^{2021/2}\sin(505\pi+\pi/4)
+ =\boxed{-2^{1010}}.
+\]
+% SOURCE-PART chapters/22-topic2-examples-2-50-to-2-53.tex d344f43dd0b6dfbd36e879873428cbd79059fd8b
+% 陈仲（2024）PDF物理页68--70；例2.50--2.53。
+\subsection{高阶导数：平移、积分与递推}
+
+\origexample{2.50}{68--69}
+（浙江省2014年竞赛题）设
+$f(x)=x\ln(x+\sqrt{1+x^2})$，
+求 $f^{(2014)}(0)$。
+\origsolution
+记 $g(x)=\operatorname{arsinh}x
+=\ln(x+\sqrt{1+x^2})$，则
+\[
+ g'(x)=(1+x^2)^{-1/2}
+ =\sum_{k=0}^\infty
+ (-1)^k\frac{(2k)!}{4^k(k!)^2}x^{2k},
+\]
+因此
+\[
+ g(x)=\sum_{k=0}^\infty
+ (-1)^k\frac{(2k)!}{4^k(k!)^2(2k+1)}x^{2k+1}.
+\]
+$f(x)=xg(x)$，所以当 $2k+2=2014$ 时 $k=1006$，
+由泰勒系数公式
+\[
+ \boxed{f^{(2014)}(0)=
+ \frac{2014!\cdot2012!}{4^{1006}(1006!)^2\cdot2013}}.
+\]
+
+\origexample{2.51}{69}
+（江苏省2019年竞赛题）设
+\[
+ f(x)=x^2\int_1^x\frac{\mathrm dt}{t^3-3t^2+3t},
+\]
+求 $f^{(2019)}(1)$。
+\origsolution
+令 $y=x-1$，则 $t^3-3t^2+3t=1+(t-1)^3$，
+并且
+\[
+ f(1+y)=(1+y)^2\int_0^y\frac{\mathrm ds}{1+s^3}.
+\]
+在 $y=0$ 附近，
+\[
+ f(1+y)=(1+2y+y^2)
+ \sum_{k\ge0}\frac{(-1)^k}{3k+1}y^{3k+1}.
+\]
+因为 $2019=3\cdot672+3$，
+只有前因子中的 $y^2$ 项能与 $y^{3k+1}$
+相乘得到 $y^{2019}$，其系数为 $1/2017$。
+故
+\[
+ \boxed{f^{(2019)}(1)=\frac{2019!}{2017}}.
+\]
+
+\origexample{2.52}{69--70}
+（东南大学2019年竞赛题）设 $f$ 无穷次可导。
+对任意 $n\ge1$，证明
+\[
+ \left(x^{n-1}f\!\left(\frac1x\right)\right)^{(n)}
+ =\frac{(-1)^n}{x^{n+1}}f^{(n)}\!\left(\frac1x\right),
+ \qquad x\ne0.
+\]
+\origsolution
+对 $n=1$，由链锁法则结论成立。
+设结论对 $n$ 成立，记
+$H_n(x)=x^{n-1}f(1/x)$。
+由于 $H_{n+1}(x)=xH_n(x)$，莱布尼茨法则给出
+\[
+ H_{n+1}^{(n+1)}
+ =x(H_n^{(n)})'+(n+1)H_n^{(n)}.
+\]
+代入归纳假设
+$H_n^{(n)}=(-1)^nx^{-n-1}f^{(n)}(1/x)$，
+求导后两项中含 $f^{(n)}$ 的部分相消，剩
+\[
+ H_{n+1}^{(n+1)}
+ =(-1)^{n+1}x^{-n-2}f^{(n+1)}(1/x).
+\]
+故由数学归纳法得证。
+
+\origexample{2.53}{70}
+（浙江省2013年竞赛题）设
+$f_n(x)=x^n\ln x$（$n\in\mathbb N^*$，$x>0$），
+求
+\[
+ \lim_{n\to\infty}\frac1{n!}
+ f_n^{(n-1)}\!\left(\frac1n\right).
+\]
+\origsolution
+由 $f_n'=n f_{n-1}+x^{n-1}$，
+递推求导得到
+\[
+ \frac1{n!}f_n^{(n-1)}(x)
+ =x\left(\ln x+\frac12+\frac13+\cdots+\frac1n\right).
+\]
+令 $x=1/n$，
+\[
+ \frac1{n!}f_n^{(n-1)}(1/n)
+ =\frac{H_n-1-\ln n}{n},
+ \quad H_n=\sum_{k=1}^n\frac1k.
+\]
+由积分比较，$0\le H_n-\ln n\le1+1/n$
+（粗界已足够），因此所求极限为
+$\boxed0$。
+
+\origcomment
+还可精确求出乘以 $n$ 后的极限。
+设 $\gamma=\lim(H_n-\ln n)$，其存在性
+由 $\ln(1+1/n)>1/(n+1)$ 和积分下界得到。
+因此
+\[
+ \frac{n}{n!}f_n^{(n-1)}(1/n)\longrightarrow\gamma-1.
+\]
+又 $H_n-\ln n-\gamma
+=\sum_{k=n}^\infty[\ln(1+1/k)-1/(k+1)]$，
+各项介于0和 $1/k-1/(k+1)$ 之间，
+故原表达式为 $(\gamma-1)/n+O(n^{-2})$。
+

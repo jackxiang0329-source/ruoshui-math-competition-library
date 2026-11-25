@@ -13,7 +13,58 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+# 合稿源码以临时只读式兼容视图复用原有逐分片数学回归；
+# 不在仓库生成历史批次文件，不跳过原有题号/证明检查。
+import shutil
+import tempfile
+
+_SOURCE_VIEW = None
+
+def source_view(repo: Path) -> Path:
+    global _SOURCE_VIEW
+    books = ("chen-zhong-contest-2024", "cai-suilin-training-2ed")
+    layouts = {}
+    for book in books:
+        folder = repo / "books" / book
+        ledger = json.loads((folder / "PROGRESS.json").read_text(encoding="utf-8"))
+        layout = ledger.get("source_layout")
+        if layout and "historical_to_current" in layout:
+            layouts[book] = layout
+    if not layouts:
+        return repo
+    _SOURCE_VIEW = tempfile.TemporaryDirectory(prefix="math-book-qc-")
+    view = Path(_SOURCE_VIEW.name)
+    shutil.copytree(repo / "books", view / "books", ignore=shutil.ignore_patterns("*.aux", "*.log", "*.pdf", "*.fls", "*.fdb_latexmk", "__pycache__"))
+    for book, layout in layouts.items():
+        folder = view / "books" / book
+        mapping = layout["historical_to_current"]
+        main_file = folder / "main.tex"
+        master = main_file.read_text(encoding="utf-8")
+        seen = set()
+        actual = re.findall(r"^\\input\{([^}]+)\}", master, flags=re.M)
+        targets = set(mapping.values())
+        assert targets == {r + ".tex" for r in actual}, f"{book}: compact inputs mismatch"
+        for ref in actual:
+            target = ref + ".tex"
+            assert target.startswith("chapters/") and (folder / target).is_file(), target
+            raw = (folder / target).read_text(encoding="utf-8")
+            pieces = re.split(r"^% SOURCE-PART (chapters/[^/\n]+\.tex) ([0-9a-f]{40})\n", raw, flags=re.M)
+            assert not pieces[0].strip() and len(pieces) > 1 and (len(pieces)-1) % 3 == 0, target
+            expanded = []
+            for i in range(1, len(pieces), 3):
+                name, original_sha, body = pieces[i:i+3]
+                assert name not in seen and mapping.get(name) == target, name
+                assert not (folder / name).exists(), f"Conflicting legacy path: {name}"
+                seen.add(name)
+                (folder / name).write_text(body, encoding="utf-8")
+                expanded.append(r"\input{" + name[:-4] + "}")
+            master = master.replace(r"\input{" + ref + "}", "\n".join(expanded), 1)
+            (folder / target).unlink()
+        assert seen == set(mapping), f"{book}: missing source segments"
+        main_file.write_text(master, encoding="utf-8")
+    return view
+
+ROOT = source_view(Path(__file__).resolve().parents[1])
 BOOKS = (
     "chen-zhong-contest-2024",
     "cai-suilin-training-2ed",

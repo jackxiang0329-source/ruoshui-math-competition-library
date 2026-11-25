@@ -1,0 +1,1707 @@
+% SOURCE-PART chapters/47-topic3-examples-3-66-to-3-72.tex 058c70371af16996fc6abbb84c52219ef341820b
+% 陈仲2024，专题3例3.66--3.72，原PDF物理页137--140。
+% 独立数学证明；例3.67的分母须有a!=b，记录原题潜在遗漏。
+\subsection{积分不等式、导数估计与Young不等式}
+
+\origexample{3.66}{137}
+（北京市1996年、全国2016年竞赛题）
+设 $f$ 在 $[0,1]$ 连续可导，
+$f(0)=0$，且 $0<f'(x)<1$（$0<x<1$）。
+证明
+\[
+ \int_0^1f^3(x)\,\mathrm dx
+ <\left(\int_0^1f(x)\,\mathrm dx\right)^2
+ <\int_0^1f^2(x)\,\mathrm dx.
+\]
+\origsolution
+由 $f'>0$、$f(0)=0$，得 $f(x)>0$（$x>0$）。
+令
+\[
+ F(x)=\left(\int_0^xf(t)\,\mathrm dt\right)^2
+      -\int_0^xf^3(t)\,\mathrm dt,\quad
+ G(x)=2\int_0^xf(t)\,\mathrm dt-f^2(x).
+\]
+有 $G(0)=0$ 且
+$G'(x)=2f(x)[1-f'(x)]>0$，故 $G(x)>0$。
+于是 $F'(x)=f(x)G(x)>0$，
+所以 $F(1)>F(0)=0$，证明第一个严格不等式。
+再由柯西—施瓦茨不等式
+$(\int_0^1f)^2\le\int_0^1f^2$。
+等号要求 $f$ 为常数，与 $f'>0$ 矛盾，
+所以第二个不等式亦严格。
+
+\origexample{3.67}{137--138}
+（浙江省2011年竞赛题）设 $a,b>0$ 且 $a\ne b$，
+$f:[0,1]\to[-a,b]$ 连续，
+$\int_0^1f^2(x)\,\mathrm dx=ab$。证明
+\[
+ 0\le\frac1{b-a}\int_0^1f(x)\,\mathrm dx
+ \le\frac14\left(\frac{a+b}{a-b}\right)^2.
+\]
+\origsolution
+记 $I=\int_0^1f$，
+$d=(b-a)/2$，$h=(a+b)/2$。
+由 $-a\le f\le b$ 得
+$0\le(f(x)-d)^2\le h^2$。
+积分展开，
+\[
+ 0\le ab-(b-a)I+\frac{(b-a)^2}4
+ \le\frac{(a+b)^2}4.
+\]
+由于
+$(a+b)^2-(b-a)^2=4ab$，
+整理得到
+\[
+ 0\le(b-a)I\le\frac{(a+b)^2}4.
+\]
+再除以 $(b-a)^2>0$ 即得结论。
+\origcomment
+原书点评指出题设可能允许$a=b$，但原不等式中
+含$(b-a)^{-1}$，须补充$a\ne b$使公式有定义。
+
+\origexample{3.68}{138}
+（全国2018年初赛题）设 $f\in C[0,1]$，
+$1\le f(x)\le3$。证明
+\[
+ 1\le\left(\int_0^1 f(x)\,\mathrm dx\right)
+ \left(\int_0^1\frac{\mathrm dx}{f(x)}\right)
+ \le\frac43.
+\]
+\origsolution
+左侧由柯西—施瓦茨不等式，
+$(\int_0^1\sqrt f/\sqrt f)^2\le(\int f)(\int1/f)$。
+对右侧，由 $(f-1)(3-f)\ge0$ 得
+$f+3/f\le4$。记 $A=\int f,B=\int1/f$，
+则 $A+3B\le4$，而由 AM–GM，
+$A+3B\ge2\sqrt{3AB}$。
+故 $AB\le16/12=4/3$。
+左侧等号当且仅当 $f$ 为常数；右侧等号要求
+$f(x)+3/f(x)\equiv4$ 及 $A=3B$ 同时成立。
+前者迫使连续函数 $f$ 恒取 $1$ 或恒取 $3$，
+均与后者矛盾，故右侧实际上严格。
+用左半段近似常值 $1$、右半段近似常值 $3$、
+中点附近以趋于零宽度作线性过渡的函数列，
+有 $A\to2,\ B\to2/3$，从而 $4/3$ 仍为最优上界。
+
+\origexample{3.69}{138--139}
+（东南大学2006年竞赛题）设 $f\in C^2[0,1]$。
+证明对任意 $\xi\in(0,1/3)$、
+$\eta\in(2/3,1)$ 及 $x\in[0,1]$，
+\[
+ |f'(x)|\le3|f(\xi)-f(\eta)|
+ +\int_0^1|f''(t)|\,\mathrm dt.
+\]
+\origsolution
+在 $[\xi,\eta]$ 上使用拉格朗日中值定理，
+存在 $\alpha\in(\xi,\eta)$ 使
+$f'(\alpha)=[f(\eta)-f(\xi)]/(\eta-\xi)$。
+因 $\eta-\xi>1/3$，有
+$|f'(\alpha)|\le3|f(\eta)-f(\xi)|$。
+又由牛顿—莱布尼茨公式
+$f'(x)=f'(\alpha)+\int_\alpha^xf''(t)\,\mathrm dt$，
+故
+\[
+ |f'(x)|\le|f'(\alpha)|
+ +\int_0^1|f''(t)|\,\mathrm dt,
+\]
+即所证式。
+
+\origexample{3.70}{139}
+（江苏省2008年竞赛题）设 $f\in C^1[a,b]$。
+证明
+\[
+ \max_{a\le x\le b}|f(x)|
+ \le\frac1{b-a}\left|\int_a^bf(x)\,\mathrm dx\right|
+ +\int_a^b|f'(x)|\,\mathrm dx.
+\]
+\origsolution
+由积分中值定理，存在 $\xi\in[a,b]$，
+使 $f(\xi)=(b-a)^{-1}\int_a^bf$。
+任取 $x\in[a,b]$，
+\[
+ |f(x)|\le|f(\xi)|+
+ \left|\int_\xi^xf'(t)\,\mathrm dt\right|
+ \le\frac1{b-a}\left|\int_a^bf\right|
+ +\int_a^b|f'(t)|\,\mathrm dt.
+\]
+取最大值即得结论。
+
+\origexample{3.71}{139--140}
+（南京大学1996年竞赛题）设
+$f:[0,+\infty)\to[0,+\infty)$ 连续严格递增，
+$f(0)=0$，其反函数记为 $f^{-1}$。
+证明对任意 $a,b>0$，
+\[
+ \int_0^af(x)\,\mathrm dx+
+ \int_0^bf^{-1}(y)\,\mathrm dy\ge ab.
+\]
+\origcomment
+\textbf{原题量词所需的定义域补充：}
+只假设 $f:[0,\infty)\to[0,\infty)$ 严格递增，
+并不保证它的值域等于 $[0,\infty)$。
+例如 $f(x)=1-e^{-x}$ 也满足连续、严格递增、
+$f(0)=0$，但其反函数仅定义在 $[0,1)$，
+当 $b>1$ 时上述第二积分无定义；
+$b=1$ 时须另行采用端点反常积分口径，
+不能当作反函数在闭区间上连续的普通积分。
+因此若要求结论对\emph{所有} $a,b>0$ 有意义，
+必须补充 $\lim_{x\to\infty}f(x)=+\infty$
+（即 $f$ 映满 $[0,\infty)$）。
+在未补充这一条件时，正确适用范围是
+$a>0$ 且 $0<b<\sup_{x\ge0}f(x)$。
+下述证明在上述任一合法定义域口径下成立。
+\origsolution
+由于 $f$ 连续严格递增，且 $f(0)=0$，
+在其实际值域内具有连续反函数。
+以下用面积恒等式，避免对仅连续的 $f$
+使用需要可微性的换元及分部积分。
+在矩形 $[0,a]\times[0,f(a)]$ 中，
+曲线 $y=f(x)$ 下方的面积为 $\int_0^af(x)\,\mathrm dx$；
+上方区域按水平截线计算，其长度为 $f^{-1}(y)$，
+因为 $f$ 严格递增。曲线本身面积为零，
+两部分面积之和等于矩形面积，因此
+\[
+ \int_0^{f(a)}f^{-1}(y)\,\mathrm dy
+ =af(a)-\int_0^af(x)\,\mathrm dx.
+\]
+因此题设左侧减去 $ab$ 可写为
+\[
+ \int_{f(a)}^b[f^{-1}(y)-a]\,\mathrm dy.
+\]
+由于 $f^{-1}$ 严格递增，若 $b>f(a)$，
+积分核在积分区间非负；若 $b<f(a)$，
+则积分核非正而积分上下限倒置。
+故两种情形均非负，且等号当且仅当
+$\boxed{b=f(a)}$ 成立。
+\origcomment
+此结论是 Young 积分不等式。
+原书题号与数学推导保持不变，
+仅补明反函数必须在 $[0,b]$ 定义这一必要条件。
+
+\origexample{3.72}{140}
+（东南大学2017年竞赛题）设
+$f\in C^1[a,b]$，$|f(x)|\le\pi$，并且
+$f'(x)\ge m>0$。证明
+\[
+ \left|\int_a^b\sin f(x)\,\mathrm dx\right|\le\frac2m.
+\]
+\origsolution
+$f$ 严格递增，作 $u=f(x)$，得到
+\[
+ I=\int_{f(a)}^{f(b)}
+ \frac{\sin u}{f'(f^{-1}(u))}\,\mathrm du.
+\]
+权函数非负且至多 $1/m$。
+在 $[-\pi,\pi]$ 上 $\sin u$ 的正部及负部各自
+面积为 $2$，所以
+$-2/m\le I\le2/m$。
+即得
+$\boxed{|I|\le2/m}$。
+% SOURCE-PART chapters/48-topic3-examples-3-73-to-3-80.tex 70cbfb7f2d8af29a681539c9ed4c952175fc0dea
+% 陈仲2024，原扫描PDF物理页141--146；专题3例3.73--3.80。
+% 以可编辑LaTeX保留原题，独立证明与必要的数学勘误明确标注。
+\subsection{积分条件、凸性与导数控制}
+
+\origexample{3.73}{141}
+（全国2015年初赛题）设 $f\in C[0,1]$，
+\[
+ \int_0^1f(x)\,\mathrm dx=0,\qquad
+ \int_0^1xf(x)\,\mathrm dx=1.
+\]
+证明：（1）存在 $\xi\in[0,1]$ 使
+$|f(\xi)|>4$；（2）存在 $\eta\in[0,1]$ 使
+$|f(\eta)|=4$。
+\origsolution
+由积分条件
+\[
+ 1=\left|\int_0^1(x-\tfrac12)f(x)\,\mathrm dx\right|
+ \le \|f\|_\infty\int_0^1|x-\tfrac12|\,\mathrm dx
+ =\frac14\|f\|_\infty.
+\]
+若 $\|f\|_\infty=4$，要取等号必须在
+$x\ne1/2$ 处几乎处处有 $|f(x)|=4$。
+但由 $\int f=0$ 与连续性，$f$ 必在某处为零；
+在其非退化邻域内 $|f|<4$，
+所以上述积分估计严格，矛盾。
+故 $\|f\|_\infty>4$，证明（1）。
+又连续性保证存在点 $c$ 使 $f(c)=0$，
+沿连接 $c$ 与达到最大模值点的区间应用介值定理，
+即可取到 $|f(\eta)|=4$。
+
+\origexample{3.74}{141--142}
+（精选题）设 $f\in C^2[0,1]$，
+$f(0)=f(1)=0$，$f(x)\ne0$（$0<x<1$），
+且 $f''(x)/f(x)$ 在 $(0,1)$ 可积。
+证明
+\[
+ \int_0^1\left|\frac{f''(x)}{f(x)}\right|
+ \,\mathrm dx>4.
+\]
+\origsolution
+由于连续且内点不为零，可将 $f$ 整体变号，
+设 $f>0$ 于 $(0,1)$。
+记 $M=\max f=f(x_0)>0$，其中 $0<x_0<1$。
+拉格朗日中值定理分别在 $[0,x_0]$ 与
+$[x_0,1]$ 上给出 $\alpha<x_0<\beta$，且
+\[
+ f'(\alpha)=\frac M{x_0},\qquad
+ f'(\beta)=-\frac M{1-x_0}.
+\]
+所以
+\[
+ \int_0^1|f''(x)|\,\mathrm dx
+ \ge |f'(\beta)-f'(\alpha)|
+ =\frac M{x_0(1-x_0)}\ge4M.
+\]
+由 $f'(\alpha)>0>f'(\beta)$ 和中值定理，
+存在内点 $z$ 使 $f''(z)<0$。
+连续性给出一个开区间 $U$，其上 $f''<0$。
+若 $U$ 内处处 $f=M$，则 $f''=0$，矛盾。
+故存在 $u\in U$ 使 $f(u)<M$，再由连续性，
+有正长度子区间同时满足 $f<M$ 与 $|f''|>0$；
+故
+\[
+ \int_0^1\frac{|f''(x)|}{f(x)}\,\mathrm dx
+ >\frac1M\int_0^1|f''(x)|\,\mathrm dx\ge4.
+\]
+若左侧本为 $+\infty$，亦显然大于4。
+
+\origcomment
+常数4虽为严格下界，却不能统一增大。
+取 $0<\varepsilon<1/2$，令
+\[
+ w_\varepsilon(t)=\frac2\varepsilon
+ \max\{1-|t-1/2|/\varepsilon,0\},\qquad
+ f_\varepsilon(x)=x-\int_0^x(x-t)w_\varepsilon(t)dt .
+\]
+函数 $w_\varepsilon$ 连续、关于 $1/2$ 对称，
+其积分为2、第一矩为1。
+故 $f_\varepsilon\in C^2[0,1]$，
+$f_\varepsilon(0)=f_\varepsilon(1)=0$，
+$f_\varepsilon''=-w_\varepsilon\le0$，
+且在左端邻域 $f_\varepsilon(x)=x$。
+由凹性（或对称性及导数单调性）知内点严格为正。
+其二阶导数仅在中点邻域非零，所以所求商
+在两个端点附近恒为零，绝对可积。
+又由 $|f_\varepsilon'|\le1$ 及
+$f_\varepsilon(1/2-\varepsilon)=1/2-\varepsilon$，
+在 $|x-1/2|\le\varepsilon$ 上，
+$f_\varepsilon(x)$ 一致趋于 $1/2$。
+因此
+\[
+ \int_0^1\frac{|f_\varepsilon''|}{f_\varepsilon}\,dx
+ =\int_{1/2-\varepsilon}^{1/2+\varepsilon}
+ \frac{w_\varepsilon(x)}{f_\varepsilon(x)}\,dx
+ \longrightarrow 2\cdot2=4.
+\]
+这给出符合全部原题正则性和可积性条件的逼近族，
+严格证明4是最优下确界，但不取到。
+
+
+\origexample{3.75}{142--143}
+（精选题）设 $f$ 在 $[a,b]$ 可导，
+$f'(x)$ 单调不增且 $f(x)>0$。证明
+\[
+ \max_{a\le x\le b}f(x)
+ <\frac2{b-a}\int_a^bf(x)\,\mathrm dx.
+\]
+\origsolution
+令 $M=f(x_0)=\max_{[a,b]}f$。
+由导数单调不增及中值定理，$f$ 为凹函数。
+当 $a<x_0<b$ 时，图像位于两段割线上方，
+故
+\[
+ \int_a^b f(x)\,\mathrm dx
+ \ge\frac{x_0-a}{2}[f(a)+M]
+     +\frac{b-x_0}{2}[M+f(b)].
+\]
+当 $x_0$ 为端点时，直接使用整个区间的割线，
+同一不等式仍成立（零长度项按零计）。
+由于 $a<b$ 且两个端点值严格为正，
+右端严格大于 $(b-a)M/2$，即证。
+此证明不需额外假设 $f'$ 连续或使用导数的积分。
+
+\origexample{3.76}{143--144}
+（莫斯科大学1977年竞赛题）设
+$f\in C^1[a,b]$ 且 $f(a)=f(b)=0$。证明
+\[
+ \int_a^b|f(x)|\,\mathrm dx
+ \le\frac{(b-a)^2}4
+ \max_{a\le x\le b}|f'(x)|.
+\]
+\origsolution
+记 $M=\max|f'|$。
+中值定理分别与左右端点比较，得
+\[
+ |f(x)|\le M\min\{x-a,b-x\}.
+\]
+在区间上积分得到
+\[
+ \int_a^b|f(x)|\,\mathrm dx
+ \le M\int_a^b\min\{x-a,b-x\}\,\mathrm dx
+ =\frac{M(b-a)^2}4.
+\]
+当 $a<b$ 时，若 $M>0$ 且取等，则由连续性
+$|f(x)|=M\min\{x-a,b-x\}$ 在全区间成立。
+$f$ 内点不为零，符号固定，因而在中点有折角，
+与 $C^1$ 矛盾。故等号仅在 $f\equiv0$ 时成立。
+但常数 $1/4$ 不可降低：设 $L=b-a$、$m=(a+b)/2$，
+取
+\[
+ f_\delta(x)=\sqrt{(L/2)^2+\delta^2}
+              -\sqrt{(x-m)^2+\delta^2},\quad \delta>0.
+\]
+它满足端点条件、$\max|f_\delta'|\le1$，
+且一致趋于三角形函数 $\min\{x-a,b-x\}$，
+积分趋于 $L^2/4$，故所给常数最优。
+
+\origexample{3.77}{144--145}
+（东南大学2018年竞赛题）设
+$f\in C^1[0,1]$，
+$\int_0^1f(t)\,\mathrm dt=0$。
+证明任意 $a\in[0,1]$ 满足
+\[
+ \left|\int_0^af(t)\,\mathrm dt\right|
+ \le\frac18\max_{0\le t\le1}|f'(t)|.
+\]
+\origsolution
+令 $F(x)=\int_0^xf(t)\,\mathrm dt$，
+则 $F(0)=F(1)=0$，且 $F''=f'$。
+记 $M=\max|f'|$。
+把 $F$ 的端点零值代入 Green 核表示，
+\[
+ F(x)=-(1-x)\int_0^x tF''(t)\,\mathrm dt
+      -x\int_x^1(1-t)F''(t)\,\mathrm dt.
+\]
+因此
+\[
+ \begin{aligned}
+ |F(x)|&\le
+ M\left[(1-x)\frac{x^2}2+
+ x\frac{(1-x)^2}2\right]\\
+ &=\frac M2x(1-x)\le\frac M8.
+ \end{aligned}
+\]
+令 $x=a$ 即得结论。
+常数 $1/8$ 最优：取 $f(t)=t-1/2$ 与 $a=1/2$，
+则 $\max|f'|=1$，左端恰为 $1/8$。
+若 $M>0$，取等必须有 $a=1/2$，且 Green 核
+在内点为正，故由连续性 $f'$ 必恒为 $M$ 或 $-M$；
+结合零积分，$f(t)=\pm M(t-1/2)$。
+若 $M=0$，则 $f\equiv0$，任意 $a$ 均取等。
+
+\origexample{3.78}{145--146}
+（北京市1990年竞赛题）设 $f$ 在 $[a,b]$
+连续且凸，即对任意 $x,y\in[a,b]$、
+$\lambda\in[0,1]$ 有
+\[
+ f(\lambda x+(1-\lambda)y)
+ \le\lambda f(x)+(1-\lambda)f(y).
+\]
+证明
+\[
+ f\left(\frac{a+b}2\right)
+ \le\frac1{b-a}\int_a^bf(x)\,\mathrm dx
+ \le\frac{f(a)+f(b)}2.
+\]
+\origsolution
+对每个 $x\in[a,b]$，由凸性
+\[
+ f(x)+f(a+b-x)\ge2f((a+b)/2).
+\]
+积分并利用对称换元，得到左侧不等式。
+另一方面，以端点 $a,b$ 表示
+$x=\lambda a+(1-\lambda)b$，得
+\[
+ f(x)\le\frac{b-x}{b-a}f(a)
+       +\frac{x-a}{b-a}f(b).
+\]
+积分后得右侧不等式。即 Hermite--Hadamard 公式。
+
+\origexample{3.79}{145--146}
+（全国2022年考研题）设 $f\in C^2(\mathbb R)$。
+证明以下条件等价：
+（1）$f''(x)\ge0$ 对所有 $x$ 成立；
+（2）任意 $a<b$ 均有
+\[
+ f((a+b)/2)\le\frac1{b-a}\int_a^bf(x)\,\mathrm dx.
+\]
+\origsolution
+（1）成立时 $f$ 凸，直接由例3.78得（2）。
+反过来固定 $x\in\mathbb R$，令 $a=x-h,b=x+h$。
+由（2）
+\[
+ 0\le\frac1{2h}\int_{-h}^h
+ [f(x+t)-f(x)]\,\mathrm dt.
+\]
+使用二阶Taylor展开并用连续性控制余项，
+\[
+ \frac1{2h}\int_{-h}^h[f(x+t)-f(x)]\,\mathrm dt
+ =\frac{h^2}{6}f''(x)+o(h^2).
+\]
+两边除以 $h^2$ 并令 $h\to0$，得
+$f''(x)\ge0$。由于 $x$ 任意，（1）成立。
+
+\origexample{3.80}{146}
+（北京市、江苏省2012年竞赛题）设
+$f\in C^1[a,b]$ 且 $f(a)=0$。证明
+\[
+ \int_a^b|f(x)f'(x)|\,\mathrm dx
+ \le\frac{b-a}{2}\int_a^b[f'(x)]^2\,\mathrm dx.
+\]
+\origsolution
+令 $G(x)=\int_a^x|f'(t)|\,\mathrm dt$，
+则 $G(a)=0$、$G'(x)=|f'(x)|$，
+且 $|f(x)|\le G(x)$。
+所以
+\[
+ \int_a^b|f(x)f'(x)|\,\mathrm dx
+ \le\int_a^bG(x)G'(x)\,\mathrm dx
+ =\frac12G(b)^2.
+\]
+对 $G(b)=\int_a^b|f'|$ 再用
+柯西—施瓦茨不等式，
+$G(b)^2\le(b-a)\int_a^b(f')^2$。
+合并即得。
+若 $a<b$，柯西不等式取等要求 $|f'|$ 为常数。
+因 $f'$ 连续，若该常数非零，$f'$ 必保持固定符号，
+故 $f(x)=c(x-a)$；常数为零时同样得到 $c=0$。
+反之代入任意实数 $c$ 均取等，所以常数 $1/2$
+为最优且等号情形恰为上述线性函数。
+% SOURCE-PART chapters/49-topic3-examples-3-81-to-3-84.tex ca10082124f1966a88db2d07291328c4bbb05629
+% 陈仲2024，原扫描PDF物理页147--149，专题三例3.81--3.84。
+\subsection{积分不等式的进一步应用}
+
+\origexample{3.81}{147}
+（东南大学2019年竞赛题）设 $f,g\in C[0,1]$
+同向单调。证明
+\[
+ \int_0^1f(x)g(x)\,\mathrm dx
+ \ge\left(\int_0^1f(x)\,\mathrm dx\right)
+      \left(\int_0^1g(x)\,\mathrm dx\right).
+\]
+\origsolution
+同向单调说明对任意 $x,y\in[0,1]$，
+$[f(x)-f(y)][g(x)-g(y)]\ge0$。
+在单位正方形上二重积分并展开得到
+\[
+ \begin{aligned}
+ 0&\le\int_0^1\!\int_0^1
+ [f(x)-f(y)][g(x)-g(y)]\,\mathrm dx\,\mathrm dy\\
+ &=2\int_0^1fg-2\left(\int_0^1f\right)
+                          \left(\int_0^1g\right).
+ \end{aligned}
+\]
+除以 $2$ 即证。等号当且仅当至少一个函数为常数：若二者均非恒定，由同向单调性知 $[f(1)-f(0)][g(1)-g(0)]>0$，连续性使该乘积在正面积的端点邻域上严格正，故不等式严格；反向代入常数即可。
+
+\origexample{3.82}{147--148}
+（精选题）设 $f$ 二阶可导且
+$f''(x)\ge0$；$g$ 在 $[0,a]$ 连续，$a>0$。
+证明
+\[
+ \frac1a\int_0^af(g(x))\,\mathrm dx
+ \ge f\left(\frac1a\int_0^ag(x)\,\mathrm dx\right).
+\]
+\origsolution
+令 $u_0=a^{-1}\int_0^ag$。
+由于 $f''\ge0$，由中值定理 $f'$ 非减。再对 $f$ 应用中值定理（对 $u<u_0$ 注意乘以负数时改变不等号），得到 $f(u)\ge f(u_0)+f'(u_0)(u-u_0)$。这不要求 $f''$ 连续，且恢复原题二阶可导条件。
+取 $u=g(x)$ 并在 $[0,a]$ 积分，
+\[
+ \frac1a\int_0^af(g(x))\,\mathrm dx
+ \ge f(u_0)+f'(u_0)\left(\frac1a\int_0^ag-u_0\right)
+ =f(u_0).
+\]
+故所需 Jensen 积分不等式成立。若 $f''>0$，则除 $u=u_0$ 外切线不等式严格；由 $g$ 连续，等号当且仅当 $g$ 恒定。一般凸函数取等当且仅当 $f$ 在 $g$ 的值域区间上为仿射函数（非负连续的切线差积分为零迫使处处为零）。
+
+\origexample{3.83}{148--149}
+（全国2021年决赛题）设 $f,g:[0,1]\to[0,1]$
+连续，且 $f$ 单调增加。
+证明
+\[
+ \int_0^1f(g(x))\,\mathrm dx
+ \le\int_0^1f(x)\,\mathrm dx+\int_0^1g(x)\,\mathrm dx.
+\]
+\origsolution
+令 $F(t)=f(t)-t$。仅由值域 $[0,1]$ 即有 $-t\le F(t)\le1-t$、$F(0)\ge0,F(1)\le0$。原书物理页148的解析将这两个端点不等式写成等式，但原题并没有要求满射或端点值，故不擅自增加条件。
+取 $x_0$ 使 $k=F(x_0)=\max_{[0,1]}F\ge0$。
+因 $f$ 非减，当 $t\le x_0$ 时 $F(t)\ge-t$；
+当 $t\ge x_0$ 时
+$F(t)\ge f(x_0)-t=k+x_0-t$。
+因此
+\[
+ \begin{aligned}
+ \int_0^1F(t)\,\mathrm dt
+ &\ge-\int_0^{x_0}t\,\mathrm dt+
+       \int_{x_0}^1(k+x_0-t)\,\mathrm dt\\
+ &=k-\frac12+x_0(1-x_0-k)\ge k-\frac12,
+ \end{aligned}
+\]
+最后一步因 $k=f(x_0)-x_0\le1-x_0$；即使最大值点为端点，以上分段积分仍成立，因此无需预设最大值点在开区间内。
+又 $F(g(x))\le k$，故
+\[
+ \begin{aligned}
+ \int_0^1f(g(x))\,\mathrm dx
+ &=\int_0^1F(g(x))\,\mathrm dx+\int_0^1g(x)\,\mathrm dx\\
+ &\le k+\int_0^1g(x)\,\mathrm dx\\
+ &\le\int_0^1F(x)\,\mathrm dx+\frac12+
+       \int_0^1g(x)\,\mathrm dx\\
+ &=\int_0^1f(x)\,\mathrm dx+\int_0^1g(x)\,\mathrm dx.
+ \end{aligned}
+\]
+
+\origcomment
+还可确定原不等式的完整等号条件。
+若取等，则证明中的两个非负差均为零，
+尤其 $\int_0^1F=k-1/2$。
+分段估计中的连续非负差在各分段内部均须为零。
+若 $x_0>0$，第一段迫使 $f(t)=0$ 于
+$[0,x_0]$（用连续性包含端点），于是
+$k=f(x_0)-x_0=-x_0<0$，矛盾。
+故 $x_0=0$，第二段取等迫使 $f\equiv k$。
+此时原式取等当且仅当 $\int_0^1g=0$，
+由 $g$ 非负连续即 $g\equiv0$。
+反之 $f$ 为任意 $[0,1]$ 内的常数、
+$g\equiv0$，直接代入取等。
+若单调增加指严格递增，则不等式必严格。
+
+\origexample{3.84}{149}
+（全国2022年初赛题）证明：对任意正整数 $n$，
+\[
+ \int_0^{\pi/2}
+ x\left(\frac{\sin(nx)}{\sin x}\right)^4\,\mathrm dx
+ \le\left(\frac{n^2}4-\frac18\right)\pi^2.
+\]
+\origsolution
+对 $0<x\le\pi/2$，由三角函数和角公式归纳得到
+$|\sin(nx)|\le n\sin x$。
+同时 $|\sin(nx)|\le1$，而
+$\sin x\ge2x/\pi$（由正弦在该区间的凹性）。
+将积分在 $x_0=\pi/(2n)$ 分开。
+在 $0\le x\le x_0$，
+\[
+ \int_0^{x_0}x\left(\frac{\sin nx}{\sin x}\right)^4
+ \mathrm dx\le n^4\frac{x_0^2}2
+ =\frac{n^2\pi^2}8.
+\]
+在 $x_0\le x\le\pi/2$，
+\[
+ \begin{aligned}
+ \int_{x_0}^{\pi/2}
+ x\left(\frac{\sin nx}{\sin x}\right)^4\mathrm dx
+ &\le\frac{\pi^4}{16}\int_{x_0}^{\pi/2}x^{-3}\mathrm dx\\
+ &=\frac{\pi^2}{8}(n^2-1).
+ \end{aligned}
+\]
+两段相加等于
+$\frac{\pi^2}{8}(2n^2-1)$，即题述上界。
+$n=1$ 时恰取等号。$n>1$ 时 $0<x<\pi/(2n)$ 上的三角归纳估计严格（$|\sin((k+1)x)|\le|\sin kx|\cos x+\sin x$，且 $\cos x<1$），故第一段积分严格小于其上界。因此等号当且仅当 $n=1$。在 $x=0$ 处比值按极限延拓为 $n$，原积分连续可积。
+% SOURCE-PART chapters/50-topic3-examples-3-85-to-3-89.tex 684c04b05e221fda34baf7bbd9db5b1371d6e88a
+% 陈仲《高等数学竞赛题解析教程（2024）》专题三原例3.85--3.89
+% 源扫描PDF物理页149--153。数学推导为独立编校稿。
+\section{积分等式的证明}
+\subsection{积分中值点与求积余项}
+
+\origexample{3.85}{149--150}
+\textit{（原书来源：精选题）}\par
+设 $f\in C^2[a,b]$，$a<b$。
+证明存在 $\xi\in(a,b)$，使
+\[
+ \int_a^bf(x)\,\mathrm dx
+ =(b-a)f\left(\frac{a+b}{2}\right)
+ +\frac{(b-a)^3}{24}f''(\xi).
+\]
+\origsolution
+记 $m=(a+b)/2$、$h=(b-a)/2$。
+对于 $0\le t\le h$，两次应用微积分基本定理：
+\[
+ f(m+t)+f(m-t)-2f(m)
+ =\int_0^t(t-s)[f''(m+s)+f''(m-s)]\,\mathrm ds.
+\]
+对 $t\in[0,h]$ 积分；三角域内被积函数连续，故有限积分换序合法，
+\[
+ \int_a^bf(x)\,\mathrm dx-2hf(m)
+ =\frac12\int_0^h(h-s)^2
+ [f''(m+s)+f''(m-s)]\,\mathrm ds.
+\]
+右端是连续函数 $f''$ 的非负加权平均，
+总权重为 $h^3/3$。
+若 $f''$ 非常数，则连续性及权重在 $(a,b)$ 内严格正使加权平均严格介于最小值与最大值之间，故介值定理给出内点；若 $f''$ 为常数则任取内点。因此存在 $\xi\in(a,b)$，使右端等于
+$\frac{h^3}3f''(\xi)$。
+因为 $h^3/3=(b-a)^3/24$，结论成立。
+
+\origexample{3.86}{150--151}
+\textit{（原书来源：精选题）}\par
+（1）若 $f$ 在 $[a,b]$ 上二阶可导，证明存在 $\xi\in(a,b)$，使
+\[
+ \int_a^bf(x)\,\mathrm dx
+ =(b-a)\frac{f(a)+f(b)}2
+ -\frac{(b-a)^3}{12}f''(\xi).
+\]
+（2）若 $f\in C^2[a,b]$ 且 $f'(a)=f'(b)=0$，
+证明存在 $\eta\in(a,b)$，使
+\[
+ \int_a^bf(x)\,\mathrm dx
+ =(b-a)\frac{f(a)+f(b)}2
+ +\frac{(b-a)^3}{6}f''(\eta).
+\]
+\origsolution
+（1）原书只要求二阶可导，不能直接假设 $f''$ 连续或可积。令
+\[
+ k=-\frac{12}{(b-a)^3}\left(\int_a^bf(t)dt-(b-a)\frac{f(a)+f(b)}2\right),
+\quad
+ H(x)=\int_a^x f(t)dt-\frac{x-a}{2}[f(a)+f(x)]+\frac{k(x-a)^3}{12}.
+\]
+由定义 $H(a)=H(b)=0$，Rolle 定理给 $c\in(a,b)$ 使 $H'(c)=0$；直接求导又有 $H'(a)=0$。再对 $H'$ 应用 Rolle 定理，得 $\xi\in(a,c)$ 满足
+\[
+ 0=H''(\xi)=\tfrac12(\xi-a)[k-f''(\xi)].
+\]
+因 $\xi>a$，得 $f''(\xi)=k$，代回即所证。此证明仅要求原书的二阶可导条件。若另有 $f''$ 连续，也可用两次分部积分得到误差恒等式 $-\frac12\int_a^b(x-a)(b-x)f''(x)dx$ 后用加权中值定理。
+
+（2）在 $a,b$ 两端用泰勒积分余项展开，
+\[
+ f(x)=f(a)+\int_a^x(x-t)f''(t)\,\mathrm dt,\qquad
+ f(x)=f(b)+\int_x^b(t-x)f''(t)\,\mathrm dt.
+\]
+两式相加并除以 $2$，再对 $[a,b]$ 积分，
+得到
+\[
+ \int_a^bf(x)\,\mathrm dx
+ =(b-a)\frac{f(a)+f(b)}2
+ +\frac14\int_a^b\!\left[(b-t)^2+(t-a)^2\right]
+ f''(t)\,\mathrm dt.
+\]
+核为非负且内部严格正，总权重为
+$\frac14\cdot\frac{2(b-a)^3}{3}=(b-a)^3/6$。
+再次用加权积分中值定理即得（2）。
+
+\origexample{3.87}{151--152}
+\textit{（原书来源：江苏省2020年竞赛题）}\par
+设 $f$ 在 $[a,b]$ 可导，且处处 $f'(x)\ne0$。
+（1）证明存在 $\xi\in(a,b)$，使
+\[
+ \int_a^bf(x)\,\mathrm dx
+ =f(b)(\xi-a)+f(a)(b-\xi).
+\]
+（2）当 $b\to a^+$ 时，求
+$\displaystyle\lim\frac{\xi-a}{b-a}$。
+\origsolution
+（1）导数具有达布性质，所以 $f'$ 不变号；
+由中值定理 $f$ 严格单调。
+假设 $f$ 递增（递减情形交换不等式即可），
+\[
+ (b-a)f(a)<\int_a^bf(x)\,\mathrm dx<(b-a)f(b).
+\]
+因此由连续插值，存在唯一 $\xi\in(a,b)$ 满足题式，
+且
+\[
+ \frac{\xi-a}{b-a}
+ =\frac{\frac1{b-a}\int_a^bf(x)\,\mathrm dx-f(a)}
+ {f(b)-f(a)}.
+\]
+（2）由 $f$ 在 $a$ 可导，
+\[
+ \int_a^b[f(x)-f(a)]\,\mathrm dx
+ =\frac12f'(a)(b-a)^2+o((b-a)^2),
+\]
+积分余项确为 $o((b-a)^2)$：由可导性，对任意 $\varepsilon>0$，充分小的 $b-a$ 使余项绝对值至多 $\varepsilon(x-a)$，积分不超过 $\varepsilon(b-a)^2/2$。同时
+$f(b)-f(a)=f'(a)(b-a)+o(b-a)$。
+因为 $f'(a)\ne0$，
+故
+$\boxed{\lim_{b\to a^+}(\xi-a)/(b-a)=1/2}$。
+
+\origexample{3.88}{152--153}
+\textit{（原书来源：东南大学2015年竞赛题）}\par
+设 $f\in C[a,b]$ 非负且单调增加（按严格递增理解）。
+若对每个正整数 $n$ 存在 $x_n\in[a,b]$ 使
+\[
+ f(x_n)^n=\frac1{b-a}\int_a^bf(x)^n\,\mathrm dx,
+\]
+求 $\lim_{n\to\infty}x_n$。
+\origsolution
+设 $M=f(b)>0$。由 $L^n$ 均值极限，
+\[
+ \left(\frac1{b-a}\int_a^bf(x)^n\,\mathrm dx\right)^{1/n}
+ \longrightarrow M.
+\]
+为严谨起见，上界由 $f(x)\le M$ 立即得到；
+下界则对任意 $0<\varepsilon<M$ 选靠近 $b$
+的一段正长度区间 $J$，使其上
+$f(x)>M-\varepsilon$，从而
+\[
+ \left(\frac1{b-a}\int_a^bf^n\right)^{1/n}
+ \ge(M-\varepsilon)
+ \left(\frac{|J|}{b-a}\right)^{1/n}\to M-\varepsilon.
+\]
+故 $f(x_n)\to f(b)$。
+因 $f$ 连续严格递增，必有
+$\boxed{x_n\to b}$。
+\origcomment
+原书使用“单调增加”，其证明实际依赖严格递增。若仅作非减理解，原结论不必成立：$f\equiv1$ 时任意 $x_n\in[a,b]$ 都满足条件。故严格递增是此处明确的原题解释，而不是由非减性自动推出。
+
+\origcomment
+对于更一般的非减连续、非负且非常数的 $f$，
+其实仍可确定 $x_n$ 的极限。
+令 $c=\min\{x\in[a,b]:f(x)=M\}$。
+由于非常数且连续，在一段正长度区间上
+$f<M$，故每个 $n$ 的积分均值严格小于 $M^n$，
+从而 $x_n<c$。另一方面 $f(x_n)\to M$；
+若有子列 $x_n\le c-\varepsilon$，
+则 $f(x_n)\le f(c-\varepsilon)<M$，矛盾。
+因此 $x_n\to c$，即最大值平台的左端点，
+而非必然趋于 $b$。若 $f$ 为常数（包括零函数），
+所有 $x_n$ 都可任取，极限无法确定。
+
+\origcomment
+若再假设 $f$ 在右端有左导数 $d=f'_-(b)>0$，
+则还可得到严格递增情形下的精确收敛速度。
+记 $L=b-a>0$、$M=f(b)>0$、$c=d/M$。
+由 $f(b-t)/M=1-ct+o(t)$，
+对任意 $0<\eta<c$，在充分小的 $t\in[0,\delta]$
+有
+\[
+ 1-(c+\eta)t\le f(b-t)/M\le1-(c-\eta)t,
+\]
+并可取 $\delta$ 使两边均正。
+对上述两边的 $n$ 次幂积分，
+利用 $\int_0^\delta(1-kt)^n dt
+=[1-(1-k\delta)^{n+1}]/[k(n+1)]$，
+以及 $[a,b-\delta]$ 上 $f/M$ 的最大值严格小于1，
+得到
+\[
+ n\int_a^b(f(x)/M)^n dx\longrightarrow 1/c
+\]
+（先令 $n\to\infty$，再令 $\eta\downarrow0$）。
+所以 $n\ln(f(x_n)/M)=-\ln n+O(1)$。
+结合 $x_n\to b$ 及
+$\ln(f(x_n)/M)\sim-c(b-x_n)$，有
+\[
+ \boxed{b-x_n\sim\frac{M}{d}\frac{\ln n}{n}} .
+\]
+这是附加端点导数条件下的加强结论，
+并非仅凭连续严格递增即可断言的速度。
+
+\origexample{3.89}{153}
+\textit{（原书来源：北京市2009年竞赛题）}\par
+对任意正整数 $n$，利用定积分证明
+\[
+ \binom n1-\frac12\binom n2+\cdots+
+ \frac{(-1)^{n+1}}n\binom nn
+ =1+\frac12+\cdots+\frac1n.
+\]
+\origsolution
+利用有限等比恒等式
+\[
+ \frac{1-(1-x)^n}{x}
+ =\sum_{k=0}^{n-1}(1-x)^k
+\]
+（$x=0$ 处按连续延拓）。
+在 $x\in[0,1]$ 积分，右边为
+$\sum_{k=0}^{n-1}1/(k+1)$。
+而由二项式定理，左端也等于
+$\sum_{j=1}^n(-1)^{j+1}\binom nj x^{j-1}$，
+积分后得到
+$\sum_{j=1}^n(-1)^{j+1}\binom nj/j$。
+两者相等即证。
+% SOURCE-PART chapters/51-topic3-examples-3-90-to-3-92.tex 6b8d9b1de016a172590236cbe0e64b3c00f823c6
+% 陈仲2024，专题三“定积分在几何上的应用”原例3.90--3.92
+% 来源：用户上传PDF物理页153--155，题设与计算均已按扫描页复核。
+\section{定积分在几何上的应用}
+
+\origexample{3.90}{153--154}
+\textit{（原书来源：江苏省2000年竞赛题）}\par
+过抛物线 $y=x^2$ 上一点 $(a,a^2)$ 作切线，
+问 $a$ 为何值时，该切线与另一抛物线
+$y=-x^2+4x-1$ 所围成的平面图形面积最小？
+\origsolution
+切线方程为 $y=2ax-a^2$。
+与另一抛物线的交点横坐标 $x_1<x_2$ 满足
+\[
+ x^2+2(a-2)x+1-a^2=0,
+\]
+判别式为 $4[2(a-1)^2+1]>0$，故对每个实数 $a$ 都有两个不同交点，且
+$x_2-x_1=2\sqrt{2a^2-4a+3}$。
+两曲线的竖直差为
+$(x-x_1)(x_2-x)$，所以
+\[
+ \begin{aligned}
+ S(a)&=\int_{x_1}^{x_2}(x-x_1)(x_2-x)\,\mathrm dx\\
+ &=\frac{(x_2-x_1)^3}{6}
+ =\frac43(2a^2-4a+3)^{3/2}.
+ \end{aligned}
+\]
+由于
+$2a^2-4a+3=2(a-1)^2+1$，
+当且仅当 $\boxed{a=1}$ 时面积最小，
+其最小值为 $\boxed{S_{\min}=4/3}$。
+
+\origexample{3.91}{154}
+\textit{（原书来源：东南大学2021年竞赛题）}\par
+设极坐标曲线 $C:\rho=\rho(\theta)$
+（$0\le\theta\le\pi$），其中 $\rho$ 连续且非负。
+已知 $C$ 上任意两点间距离均不超过 $1$。
+证明曲线 $C$ 与射线 $\theta=0,\theta=\pi$
+围成的扇形区域面积 $S\le\pi/4$。
+\origsolution
+极坐标面积公式给出
+\[
+ S=\frac12\int_0^\pi\rho^2(\theta)\,\mathrm d\theta
+ =\frac12\int_0^{\pi/2}
+ [\rho^2(\theta)+\rho^2(\theta+\pi/2)]\,\mathrm d\theta.
+\]
+对每个 $\theta\in[0,\pi/2]$，
+曲线在极角 $\theta$ 与 $\theta+\pi/2$
+处的两点射线相互垂直，
+由余弦定理两点距离的平方恰为
+$\rho^2(\theta)+\rho^2(\theta+\pi/2)$。
+题设距离不超过 $1$，故括号内不超过 $1$。
+因此
+\[
+ \boxed{S\le\frac12\int_0^{\pi/2}1\,\mathrm d\theta
+ =\frac\pi4}.
+\]
+
+\origcomment
+上界确实可达到：取 $\rho(\theta)=\sin\theta$。
+对应曲线为 $x^2+(y-1/2)^2=1/4$，
+是一条直径1的圆，且由 $0\le\theta\le\pi$
+完整遍历（两端同为原点）。任意两点距离
+不超过1，而所围区域面积为
+$\frac12\int_0^\pi\sin^2\theta\,d\theta=\pi/4$。
+故题给常数不能统一减小。
+
+\origexample{3.92}{154--155}
+（全国2022年初赛补赛题）
+设曲线
+\[
+ C:\quad x^3+y^3-\frac32xy=0.
+\]
+（1）求 $C$ 的斜渐近线；
+（2）求曲线所围成的有限平面区域面积。
+\origsolution
+（1）先不预设渐近线存在：所有非原点的曲线点均可写成 $x=3t/[2(1+t^3)],\,y=tx$（$t\ne-1,0$）；因为 $x=0$ 强制 $y=0$，此参数化无遗漏。参数趋向0或无穷时曲线回到原点，而 $t$ 在远离 $-1$ 的有界闭区间上坐标有界。因此任一无界分支必有 $t\to-1$，且 $x\to+\infty$ 或 $-\infty$，$y/x=t\to-1$。
+再利用恒等式
+\[
+ (x+y)(x^2-xy+y^2)=\frac32xy,
+\]
+得到
+\[
+ \lim_{|x|\to\infty}(x+y)
+ =\lim\frac{3xy}{2(x^2-xy+y^2)}
+ =-\frac12.
+\]
+所以斜渐近线为
+$\boxed{y=-x-\frac12}$。
+
+（2）参数 $t>0$ 时两坐标均正，且极角 $\arctan t$ 严格递增，两个端点均回到原点；$t<0$ 的两段分别趋向无穷，不形成其他有界闭叶。因此第一象限的有界叶形上可令 $y=tx$，
+由曲线方程得
+\[
+ x(t)=\frac{3t}{2(1+t^3)},\qquad
+ y(t)=\frac{3t^2}{2(1+t^3)},\quad 0<t<\infty.
+\]
+对整条闭合叶形求面积时必须遵循曲线走向，
+不能将非单调的 $x(t)$ 直接作为一段普通横坐标积分。
+改用极坐标更直接。令
+$x=\rho\cos\theta,y=\rho\sin\theta$，
+在 $0\le\theta\le\pi/2$ 的闭合叶形上，
+\[
+ \rho=\frac{3\sin\theta\cos\theta}
+ {2(\sin^3\theta+\cos^3\theta)}.
+\]
+由关于 $\theta=\pi/4$ 的对称性，
+\[
+ S=\frac12\int_0^{\pi/2}\rho^2\,\mathrm d\theta
+ =\int_0^{\pi/4}\rho^2\,\mathrm d\theta.
+\]
+令 $u=\tan\theta$，
+$\rho^2\,\mathrm d\theta=
+\frac{9u^2}{4(1+u^3)^2}\,\mathrm du$。
+故
+\[
+ S=\frac94\int_0^1\frac{u^2}{(1+u^3)^2}\,\mathrm du
+ =\frac34\left[-\frac1{1+u^3}\right]_0^1
+ =\boxed{\frac38}.
+\]
+另由参数式直接得到 $xy'-yx'=x^2=9t^2/[4(1+t^3)^2]$（导数针对 $t$），所以 $S=\frac98\int_0^\infty t^2/(1+t^3)^2dt=3/8$，独立核验，无须把 $x(t)$ 当单调变量。
+% SOURCE-PART chapters/66-topic3-original-example-3-93-geometry-backfill.tex 6af33b6cf0edacfc94ad90922f66d0d07385c929
+% 陈仲《高等数学竞赛题解析教程（2024）》原例3.93。
+% 直接核读用户上传原PDF物理页156（印刷页146）；原书附草地与绳子示意图。
+% 原题此前因缺图而未纳入例题索引；本次补入原创TikZ示意及解析。
+\subsection{补录原例3.93：绳长变化与渐开线围成的草地面积}
+
+\origexample{3.93}{156}
+（浙江省2012年竞赛题）在草地中间有一座圆柱形房子，
+外墙脚处拴了一只山羊，已知拴山羊的绳子长为 $\pi\,\mathrm m$，
+外墙底面半径为 $3\,\mathrm m$。
+求山羊能吃到草的草地面积。
+
+\origsolution
+以房屋底面圆心 $O$ 为原点，把拴绳点取为
+$O_1=(3,0)$。因绳长 $\pi$ 小于半周长 $3\pi$（甚至小于四分之一周长 $3\pi/2$），
+绳子沿墙面向上、向下绕行时仅接触圆周
+各不超过 $\pi/3$ 的中心角。
+可吃草区域由
+$O_1$ 右侧半径为 $\pi$ 的半圆 $D_1$，
+以及圆外上、下对称的两片渐开线区域
+$D_2,D_3$ 组成。圆障碍外的最短绳路若不与房屋相交则为直线；若受障碍遮挡，则由贴圆弧及离开圆的切线段组成（自由段直线化可缩短路径，离开点若不相切则可移动接触点进一步缩短）。上半绕行的点可以写为
+\[
+ P(\theta,s)=(3\cos\theta-s\sin\theta,\ 3\sin\theta+s\cos\theta),\quad
+ 0\le\theta\le\pi/3,\quad 0\le s\le\pi-3\theta.
+\]
+其相对房心的极径为 $\sqrt{9+s^2}$，极角为 $\theta+\arctan(s/3)$，因此在 $s>0$ 时参数唯一；横坐标不超过3、纵坐标非负，和右半圆内部不重叠。下半绕行由反射得到，三块仅可能共享边界。其中
+\[
+ |D_1|=\frac{\pi(\pi)^2}{2}=\frac{\pi^3}{2}.
+\]
+
+\medskip
+\noindent\textbf{上半片的渐开线参数化。}
+令绳子从拴点沿墙面展开至圆周上的切点
+$C=(3\cos\theta,3\sin\theta)$，其中
+$0\le\theta\le\pi/3$。沿墙面的绳长为 $3\theta$，
+剩余绳段长
+\[
+ \ell(\theta)=\pi-3\theta.
+\]
+切线方向取 $(-\sin\theta,\cos\theta)$，
+因此可达边界点为
+\[
+ \boxed{
+ \begin{aligned}
+ x(\theta)&=3\cos\theta-\ell(\theta)\sin\theta,\\
+ y(\theta)&=3\sin\theta+\ell(\theta)\cos\theta,
+ \end{aligned}}
+ \qquad 0\le\theta\le\pi/3.
+\]
+两端分别是
+$B=(3,\pi)$ 和
+$A=(3/2,3\sqrt3/2)$。
+求导时注意 $\ell'=-3$，有优美的抵消：
+\[
+ x'(\theta)=-\ell(\theta)\cos\theta,\qquad
+ y'(\theta)=-\ell(\theta)\sin\theta.
+\]
+
+\medskip
+\noindent\textbf{使用 Green 公式求面积。}
+$D_2$ 的有向边界依次为
+$O_1\to B$（竖直绳端）、
+$B\to A$（上述渐开线）、
+$A\to O_1$（半径为 $3$ 的圆弧）。
+其面积由
+\[
+ |D_2|=\frac12\oint_{\partial D_2}(x\,dy-y\,dx)
+\]
+计算。竖直线段的贡献为
+$\int_0^\pi 3\,dy=3\pi$；
+在渐开线上，
+\[
+ \begin{aligned}
+ xy'-yx'
+ &=(3\cos\theta-\ell\sin\theta)(-\ell\sin\theta)\\
+ &\quad-(3\sin\theta+\ell\cos\theta)(-\ell\cos\theta)\\
+ &=\ell^2(\theta),
+ \end{aligned}
+\]
+故其贡献为
+\[
+ \int_0^{\pi/3}(\pi-3\theta)^2\,d\theta
+ =\frac{\pi^3}{9}.
+\]
+在从 $\theta=\pi/3$ 到 $\theta=0$
+的圆周弧上，
+$x=3\cos\theta,y=3\sin\theta$，
+所以 $x\,dy-y\,dx=9\,d\theta$，
+其贡献为 $-3\pi$。
+三段相加，
+\[
+ \boxed{|D_2|=\frac12
+ \left(3\pi+\frac{\pi^3}{9}-3\pi\right)
+ =\frac{\pi^3}{18}}.
+\]
+独立用面积换元核验：$\det(\partial_\theta P,\partial_s P)=-s$，故
+$|D_2|=\int_0^{\pi/3}\int_0^{\pi-3\theta}s\,ds\,d\theta=\pi^3/18$。
+参数域内部 $s>0$ 时逆映射唯一且光滑，$s=0$ 的退化仅在边界。由于 $D_3$ 与 $D_2$ 对称，所求总面积为
+\[
+ \boxed{
+ S=|D_1|+|D_2|+|D_3|
+ =\frac{\pi^3}{2}+2\cdot\frac{\pi^3}{18}
+ =\frac{11\pi^3}{18}\ \mathrm m^2}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=.65]
+\fill[blue!12] (3,0)--(3,{pi}) arc[start angle=90,end angle=-90,radius=pi]--cycle;
+\fill[blue!18] (3,0)--(3,{pi}) plot[domain=0:60,samples=60,variable=\t] ({3*cos(\t)-(pi-3*\t*pi/180)*sin(\t)},{3*sin(\t)+(pi-3*\t*pi/180)*cos(\t)}) arc[start angle=60,end angle=0,radius=3]--cycle;
+\begin{scope}[yscale=-1]
+\fill[blue!18] (3,0)--(3,{pi}) plot[domain=0:60,samples=60,variable=\t] ({3*cos(\t)-(pi-3*\t*pi/180)*sin(\t)},{3*sin(\t)+(pi-3*\t*pi/180)*cos(\t)}) arc[start angle=60,end angle=0,radius=3]--cycle;
+\end{scope}
+\filldraw[fill=gray!25,draw=black] (0,0) circle (3);
+\draw[->] (-3.7,0)--(6.7,0) node[right] {$x$};
+\draw[->] (0,-3.6)--(0,3.7) node[above] {$y$};
+\draw[thick] (3,{pi}) arc[start angle=90,end angle=-90,radius=pi];
+\draw[thick,domain=0:60,samples=60,variable=\t] plot ({3*cos(\t)-(pi-3*\t*pi/180)*sin(\t)},{3*sin(\t)+(pi-3*\t*pi/180)*cos(\t)});
+\begin{scope}[yscale=-1]
+\draw[thick,domain=0:60,samples=60,variable=\t] plot ({3*cos(\t)-(pi-3*\t*pi/180)*sin(\t)},{3*sin(\t)+(pi-3*\t*pi/180)*cos(\t)});
+\end{scope}
+\draw[dashed] (3,{-pi})--(3,{pi});
+\node[below left] at (0,0) {$O$};
+\node[below right] at (3,0) {$O_1$};
+\node[above] at (3,{pi}) {$B$};
+\node[above left] at (1.5,{3*sqrt(3)/2}) {$A$};
+\node at (4.6,1) {$D_1$}; \node at (2.65,2.6) {$D_2$}; \node at (2.65,-2.6) {$D_3$};
+\end{tikzpicture}
+\par\small 据原书图及渐开线参数重绘。
+\end{center}
+\origcomment
+本例完整恢复自本次上传的原书扫描 PDF 第156页
+（印刷页146）；原稿旧索引曾因示意图未能读取
+而空缺。本解保留原书的半圆加两片对称区域的
+几何分解，同时将逐项积分化为
+Green 公式和渐开线的精确导数恒等式，
+避免转录时漏掉上下两片或墙体遮挡条件。
+% SOURCE-PART chapters/52-topic3-examples-3-94-to-3-97.tex b80c283f698d03f5779b5d6fbbce9c9d42b062d8
+% 陈仲（2024）专题3几何应用原例3.94--3.97；
+% 用户提供源扫描PDF物理页157--159。例3.93另见66号补录章节。
+\subsection{几何旋转与立体体积}
+
+\origexample{3.94}{157}
+\textit{（原书来源：莫斯科电气学院1977年竞赛题）}\par
+圆周半径为 $a>0$，点 $A$ 在圆内且距圆心为
+$b$（$0<b<a$）。从 $A$ 向圆上所有点的切线作垂线，
+求所有垂足围成的平面图形面积。
+\origsolution
+取圆心为原点、$A=(b,0)$，圆周上的切点
+$P=(a\cos t,a\sin t)$。切线方程为
+$x\cos t+y\sin t=a$，由 $A$ 到该切线的垂足
+$Q(t)$ 为
+\[
+ x(t)=b+(a-b\cos t)\cos t,\qquad
+ y(t)=(a-b\cos t)\sin t.
+\]
+展开成傅里叶形式，
+\[
+ x(t)=\frac b2+a\cos t-\frac b2\cos2t,\qquad
+ y(t)=a\sin t-\frac b2\sin2t.
+\]
+利用有向面积公式
+$S=\frac12\int_0^{2\pi}(x y'-y x')\,\mathrm dt$，
+常数平移对面积无影响，混合不同频率的三角项
+在一周期积分为零，得到
+\[
+ S=\pi a^2+\frac{\pi b^2}{2}.
+\]
+因 $0<b<a$，相对于 $A$ 的极径为 $a-b\cos t>0$，每一方向恰有一个点，故为正向简单闭曲线（其相对 $A$ 的有向面积密度为 $(a-b\cos t)^2/2$）。独立计算
+$S=\tfrac12\int_0^{2\pi}(a-b\cos t)^2dt=\pi(a^2+b^2/2)$。
+注意当 $b>a/2$ 时 $x'(t)=\sin t(2b\cos t-a)$ 在上半弧可能变号，原书写成单值高度积分的表述须按有向曲线积分理解；上述极径法不要求 $x$ 单调。因此
+故
+$\boxed{S=\pi(a^2+b^2/2)}$。
+\origcomment
+原书图的圆、切线及垂足轨迹可据参数式独立重绘如下（示例取 $a=1.6,b=0.9$）：
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+\draw[->] (-2,0)--(2.4,0) node[right] {$x$};
+\draw[->] (0,-2.25)--(0,2.25) node[above] {$y$};
+\draw[gray] (0,0) circle (1.6);
+\draw[thick,blue,domain=0:360,samples=120,smooth,variable=\t] plot ({.9+(1.6-.9*cos(\t))*cos(\t)},{(1.6-.9*cos(\t))*sin(\t)});
+\coordinate (A) at (.9,0); \coordinate (P) at ({1.6*cos(50)},{1.6*sin(50)});
+\coordinate (Q) at ({.9+(1.6-.9*cos(50))*cos(50)},{(1.6-.9*cos(50))*sin(50)});
+\draw[dashed] (0,0)--(P); \draw (A)--(Q);
+\draw (P)--++({-1.3*sin(50)},{1.3*cos(50)});
+\draw (P)--++({1.3*sin(50)},{-1.3*cos(50)});
+\fill (A) circle (1pt) node[below] {$A$};
+\fill (P) circle (1pt) node[above left] {$P$};
+\fill (Q) circle (1pt) node[right] {$Q$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\par\small 圆与垂足轨迹示意（非等比题设参数）。
+\end{center}
+
+\origexample{3.95}{157--158}
+\textit{（原书来源：精选题）}\par
+设区域 $D$ 由抛物线 $y=2x-x^2$ 与 $x$ 轴围成，
+直线 $y=kx$ 将 $D$ 分成 $D_1,D_2$ 两部分，
+面积比为 $S_1:S_2=1:7$（$D_1$ 为两曲线夹出的上部小区域）。
+求 $D_1$ 的周长，以及 $D_1$ 绕 $y$ 轴旋转一周的体积。
+\origsolution
+交点为 $O=(0,0)$、
+$A=(2-k,k(2-k))$（$0<k<2$）。
+\[
+ S_1=\int_0^{2-k}[(2x-x^2)-kx]\,\mathrm dx
+ =\frac{(2-k)^3}{6}.
+\]
+$S_1+S_2=\int_0^2(2x-x^2)\,\mathrm dx=4/3$，
+故 $S_1=1/6$，从而 $k=1,A=(1,1)$。
+$D_1$ 的边界由线段 $OA$ 和抛物线弧组成，
+因此周长
+\[
+ \begin{aligned}
+ L&=\sqrt2+\int_0^1\sqrt{1+(2-2x)^2}\,\mathrm dx\\
+ &=\boxed{\sqrt2+\frac{\sqrt5}{2}
+ +\frac14\ln(2+\sqrt5)}.
+ \end{aligned}
+\]
+绕 $y$ 轴的旋转体可按 $0\le y\le1$ 的截面计算：
+在固定 $y\in[0,1]$ 时，$D_1$ 的水平截线为 $1-\sqrt{1-y}\le x\le y$（右支 $1+\sqrt{1-y}$ 不在 $D_1$）。故外半径为 $y$，内半径为 $1-\sqrt{1-y}$；圆锥减去内侧旋转体的体积为
+\[
+ \begin{aligned}
+ V&=\frac\pi3-\pi\int_0^1(1-\sqrt{1-y})^2\,\mathrm dy\\
+ &=\boxed{\frac\pi6}.
+ \end{aligned}
+\]
+\origcomment
+旋转轴和区域分支必须按原书第157页的阴影图理解，
+不能将抛物线右分支误用为内半径。独立以柱壳法验证：$V=2\pi\int_0^1x[(2x-x^2)-x]dx=2\pi(1/3-1/4)=\pi/6$。
+
+\origexample{3.96}{158--159}
+\textit{（原书来源：同济大学2013年竞赛题）}\par
+开口向上的旋转抛物面 $z=y^2$（绕 $Oz$ 轴）
+构成一容器，将半径 $r$ 的球放入其中。
+（1）确定静止球的球心；
+（2）若 $r=\sqrt5/2$，求球与容器间的空隙体积。
+\origsolution
+（1）在 $yOz$ 截面，抛物线为 $z=y^2$，
+球截圆为
+$y^2+(z-h)^2=r^2$，先证明最低球心必在轴上。若球心水平偏移距离为 $d\ge0$，沿偏移方向取相对于球心水平距离 $s\in[0,r]$ 的下半球点，其高度为 $h-\sqrt{r^2-s^2}$，必须不低于容器表面 $(d+s)^2$。因此 $h\ge\max_{0\le s\le r}[(d+s)^2+\sqrt{r^2-s^2}]$。反之该条件对所有方位成立，因水平距离至多 $d+s$，故也是容纳球的充分条件。若 $d>0$，该最大值比 $d=0$ 的最大值至少多 $d^2$，故最低球心唯一在轴上。轴上令 $v=\sqrt{r^2-s^2}\in[0,r]$，待最大化的是 $r^2-v^2+v=r^2+1/4-(v-1/2)^2$，故当 $r\le1/2$ 时取 $v=r$，否则取 $v=1/2$。以下原书切点法与此全局最低高度完全一致。
+若 $0<r\le1/2$，仅在抛物线顶点接触，
+最低点坐标为零，所以 $h=r$。
+若 $r>1/2$，发生左右两个切点，由
+抛物线斜率与圆斜率相等得到
+$2y=-y/(z-h)$，从而 $z-h=-1/2$。
+利用 $z=y^2$ 和圆方程，
+$y^2=r^2-1/4$，于是
+$h=r^2+1/4$。
+故球心为
+\[
+ \boxed{(0,0,h),\quad
+ h=\begin{cases}r,&0<r\le1/2,\\r^2+1/4,&r>1/2.\end{cases}}
+\]
+
+（2）取 $r=\sqrt5/2$，则 $h=3/2$，
+接触高度 $z=1$，球底点高度
+$a=(3-\sqrt5)/2$。
+在高度 $0\le z\le a$ 的截面，
+空隙半径平方为 $z$；
+在 $a\le z\le1$，
+圆球截面半径平方为
+$r^2-(z-h)^2=3z-z^2-1$，
+故空隙为圆环，外半径平方减内半径平方为
+$z-(3z-z^2-1)=(z-1)^2$。
+于是
+\[
+ \begin{aligned}
+ V&=\pi\int_0^a z\,\mathrm dz+
+ \pi\int_a^1(z-1)^2\,\mathrm dz\\
+ &=\pi\left(\frac{a^2}{2}+\frac{(1-a)^3}{3}\right)
+ =\boxed{\frac{13-5\sqrt5}{12}\pi}.
+ \end{aligned}
+\]
+
+\origexample{3.97}{159}
+\textit{（原书来源：东南大学2017年竞赛题）}\par
+设 $L:x+y=1$，曲线
+$S:\sqrt x+\sqrt y=1$（$x,y\ge0$）。
+求 $L$ 与 $S$ 围成的平面图形绕直线 $L$
+旋转一周所得旋转体体积。
+\origsolution
+在 $0\le x\le1$，曲线为
+$y=(1-\sqrt x)^2$。
+到 $L$ 的距离为
+\[
+ d(x)=\frac{|x+y-1|}{\sqrt2}
+ =\sqrt2(\sqrt x-x)\ge0.
+\]
+这里 $x+y-1=2x-2\sqrt x\le0$，
+所以距离必须取绝对值，不能直接把带符号的
+$x+y-1$ 当作非负距离。
+沿 $L$ 的投影坐标增量
+$\mathrm ds_{\parallel}
+ =\frac{1-y'(x)}{\sqrt2}\,\mathrm dx
+ =\frac{\mathrm dx}{\sqrt{2x}}$。
+沿轴的投影坐标 $s=(x-y)/\sqrt2=(2\sqrt{x}-1)/\sqrt2$ 连续严格递增，从 $-1/\sqrt2$ 到 $1/\sqrt2$，故垂直于轴的截面与曲线仅交一次，旋转后的横截面恰为半径 $d(x)$ 的圆盘；在 $x=0$ 的换元导数奇性可通过先截断再取极限处理，故
+\[
+ \begin{aligned}
+ V&=\pi\int_0^1d(x)^2\,\mathrm ds_{\parallel}\\
+ &=\sqrt2\pi\int_0^1
+ \bigl(x^{1/2}-2x+x^{3/2}\bigr)\,\mathrm dx\\
+ &=\sqrt2\pi\left(\frac23-1+\frac25\right)
+ =\boxed{\frac{\sqrt2\pi}{15}}.
+ \end{aligned}
+\]
+% SOURCE-PART chapters/53-topic3-examples-3-98-to-3-100.tex 16ac707b44a040d3e497f6830f3d6105cb43dd73
+% 陈仲（2024）专题三原例3.98--3.100；
+% 源扫描PDF物理页160--161，旋转体体积与曲面面积。
+\origexample{3.98}{160}
+\textit{（原书来源：江苏省2004年竞赛题）}\par
+设
+\[
+ D:\quad y^2-x^2\le4,\quad y\ge x,\quad
+ 2\le x+y\le4.
+\]
+在 $D$ 的边界线段 $y=x$ 上取点 $P$，令 $t$ 为其到原点距离；
+过 $P$ 作 $PQ$ 垂直于 $y=x$ 并交 $D$ 边界
+$y^2-x^2=4$ 于 $Q$。
+（1）将 $|PQ|$ 写成 $t$ 的函数；
+（2）求 $D$ 绕 $y=x$ 旋转一周所得体积。
+\origsolution
+进行正交变换
+\[
+ t=\frac{x+y}{\sqrt2},\qquad
+ u=\frac{y-x}{\sqrt2}.
+\]
+有 $y^2-x^2=2tu$，所以区域变成
+\[
+ \sqrt2\le t\le2\sqrt2,\qquad
+ 0\le u\le\frac2t.
+\]
+该正交变换行列式为1，保持长度；$t>0$，即原书所指 $P$ 到原点的距离。沿 $y=x$ 的法线距离就是 $u$，因此
+$\boxed{|PQ|=2/t}$。
+绕 $t$ 轴旋转所得体积为
+\[
+ V=\pi\int_{\sqrt2}^{2\sqrt2}\left(\frac2t\right)^2
+ \,\mathrm dt
+ =\boxed{\sqrt2\pi}.
+\]
+
+\origexample{3.99}{160--161}
+\textit{（原书来源：全国2016年考研题）}\par
+设 $D$ 为半圆弧
+$y=\sqrt{1-x^2}$（$0\le x\le1$）与星形线
+\[
+ x=\cos^3t,\quad y=\sin^3t,\quad 0\le t\le\pi/2
+\]
+围成的区域。
+求 $D$ 绕 $x$ 轴旋转一周所得旋转体的体积及表面积。
+\origsolution
+星形线在 $0<t<\pi/2$ 时有 $x^2+y^2=\cos^6t+\sin^6t=1-3\sin^2t\cos^2t<1$，两曲线仅在端点相交，且 $x(t)$ 严格递减，故内外边界确如所述。外侧圆弧旋转形成半径 $1$ 的半球部分，
+其体积为
+$\pi\int_0^1(1-x^2)\,\mathrm dx=2\pi/3$。
+内侧星形线所围旋转体体积为
+\[
+ \pi\int_0^1 y_{\rm star}(x)^2\,\mathrm dx
+ =3\pi\int_0^{\pi/2}\sin^7t\cos^2t\,\mathrm dt
+ =3\pi(I_7-I_9),
+\]
+其中 $I_k=\int_0^{\pi/2}\sin^kt\,\mathrm dt$。
+利用 Wallis 递推，
+$I_7=6!!/7!!=16/35$、
+$I_9=8!!/9!!=128/315$，
+故差为 $16/315$，
+\[
+ \boxed{V=\frac{2\pi}{3}-3\pi\frac{16}{315}
+ =\frac{18\pi}{35}}.
+\]
+外侧半球的曲面面积为 $2\pi$。
+内侧星形线有
+\[
+ \sqrt{(x'(t))^2+(y'(t))^2}
+ =3\sin t\cos t,
+\]
+因此其绕 $x$ 轴的曲面面积为
+\[
+ S_{\rm inner}=2\pi\int_0^{\pi/2}
+ \sin^3t\cdot3\sin t\cos t\,\mathrm dt
+ =\frac{6\pi}{5}.
+\]
+两曲面在 $x=0$ 处仅共享半径1的圆周，在 $x=1$ 处共享轴上的一点，并无另外的平面端面；共享部分面积为零。星形线端点参数导数退化，但截断积分有限，故总表面积
+$\boxed{S=2\pi+6\pi/5=16\pi/5}$。
+
+\origexample{3.100}{161}
+（全国2017年决赛题）
+求曲线
+\[
+ y=\frac13x^3+2x,\qquad 0\le x\le1
+\]
+绕直线 $y=\frac43x$ 旋转一周生成的曲面面积。
+\origsolution
+曲线在旋转轴上方，其到轴线
+$4x-3y=0$ 的距离为
+\[
+ d(x)=\frac{3y-4x}{5}
+ =\frac{x(x^2+2)}5\ge0\quad(0\le x\le1),
+\]
+弧长微元
+$\mathrm ds=\sqrt{1+(y')^2}\,\mathrm dx
+ =\sqrt{1+(x^2+2)^2}\,\mathrm dx$。
+在 $x>0$ 时距离严格正。沿轴坐标 $s=(3x+4y)/5$ 的导数为 $(3+4y')/5>0$，故旋转参数 $(s(x),d(x)\cos t,d(x)\sin t)$ 在 $x>0,0<t<2\pi$ 上一一对应，面积元为 $d(x)\sqrt{s'(x)^2+d'(x)^2}dxdt=d(x)\,ds\,dt$（末式 $ds$ 指原曲线弧长）。除端点及接缝外没有重计，旋转曲面面积
+\[
+ \begin{aligned}
+ S&=2\pi\int_0^1d(x)\,\mathrm ds\\
+ &=\frac{2\pi}{5}\int_0^1x(x^2+2)
+ \sqrt{1+(x^2+2)^2}\,\mathrm dx\\
+ &=\frac{\pi}{15}
+ \left[(1+(x^2+2)^2)^{3/2}\right]_0^1\\
+ &=\boxed{\frac{\sqrt5\pi}{3}(2\sqrt2-1)}.
+ \end{aligned}
+\]
+% SOURCE-PART chapters/54-topic3-examples-3-101-to-3-105.tex 4c84087c85ce3128ada8506de4e9c525e6afc273
+% 陈仲（2024），专题3原例3.101--3.105，扫描PDF物理页162--164。
+\section{反常积分}
+\subsection{积分比较、取值及参数积分}
+
+\origexample{3.101}{162}
+\textit{（原书来源：莫斯科钢铁与合金学院1977年竞赛题）}\par
+证明
+\[
+ \int_0^1\frac{\cos x}{\sqrt{1-x^2}}\,\mathrm dx
+ >
+ \int_0^1\frac{\sin x}{\sqrt{1-x^2}}\,\mathrm dx.
+\]
+\origsolution
+两个被积函数的绝对值均不超过 $(1-x^2)^{-1/2}$，其积分为 $\pi/2$，故分别绝对收敛。先截断再作 $x=\sin t$ 换元，两积分之差为
+\[
+ I=\int_0^{\pi/2}[\cos(\sin t)-\sin(\sin t)]\,\mathrm dt.
+\]
+对第二项再令 $t\mapsto\pi/2-t$，得
+\[
+ I=\int_0^{\pi/2}[\cos(\sin t)-\sin(\cos t)]\,\mathrm dt.
+\]
+由于
+$\sin t+\cos t\le\sqrt2<\pi/2$，
+$\pi/2-\sin t>\cos t$。
+两数均位于 $[0,\pi/2]$，且正弦在该区间严格递增，
+因此
+\[
+ \cos(\sin t)=\sin(\pi/2-\sin t)>\sin(\cos t)
+\]
+对整个区间都成立。积分得 $I>0$。
+
+\origexample{3.102}{162}
+\textit{（原书来源：江苏省2006年竞赛题）}\par
+设 $f:\mathbb R\to\mathbb R$ 有连续导数并且
+是有界函数，满足
+$|f'(x)-f(x)|\le1$（$x\in\mathbb R$）。
+证明 $|f(x)|\le1$。
+\origsolution
+令 $F(x)=e^{-x}f(x)$，则
+\[
+ F'(x)=e^{-x}[f'(x)-f(x)],
+ \qquad |F'(x)|\le e^{-x}.
+\]
+因 $f$ 在实轴有界，$F(t)\to0$（$t\to+\infty$）。
+由微积分基本定理，
+\[
+ -F(x)=\int_x^\infty F'(t)\,\mathrm dt,
+\]
+故
+\[
+ |f(x)|=e^x|F(x)|
+ \le e^x\int_x^\infty e^{-t}\,\mathrm dt=1.
+\]
+\origcomment
+原题的“有界函数”是必不可少的条件：
+若漏掉它，$f(x)=e^x$ 满足$f'-f=0$却无界。实际上只需 $e^{-t}f(t)\to0$ 于 $t\to+\infty$；常数函数 $f\equiv\pm1$ 证明界1最优。
+
+\origcomment
+点态取等条件也可由积分表示给出。
+记 $q=f'-f$，则
+$f(x)=-\int_x^\infty e^{x-t}q(t)\,dt$。
+若某点 $f(x_0)=1$，则连续非负函数
+$e^{x_0-t}(1+q(t))$ 在 $[x_0,\infty)$
+积分为零，故 $q(t)\equiv-1$ 于该半轴。
+由有界性及一阶线性方程知 $f(t)\equiv1$
+于 $t\ge x_0$。同理 $f(x_0)=-1$ 时
+必有 $f(t)\equiv-1$ 于该半轴。
+反向显然成立。不能只由一个取等点断言
+$f$ 在整个实轴恒为常数。
+
+\origexample{3.103}{163}
+\textit{（原书来源：北京市2004年竞赛题）}\par
+设 $a>0$，计算
+\[
+ I(a)=\int_0^\infty\frac{\ln x}{x^2+a^2}\,\mathrm dx.
+\]
+\origsolution
+当 $x\to0^+$ 时被积函数为 $O(|\ln x|)$，
+当 $x\to\infty$ 为 $O(\ln x/x^2)$，
+所以反常积分绝对收敛。
+令 $x=a t$，得到
+\[
+ I(a)=\frac1a\left[
+ \ln a\int_0^\infty\frac{\mathrm dt}{1+t^2}
+ +\int_0^\infty\frac{\ln t}{1+t^2}\,\mathrm dt\right].
+\]
+后一个积分经 $t\mapsto1/t$ 变为其相反数，
+因此为零。原书直接作 $x=a^2/u$ 换元也得到 $I(a)=2\ln a\int_0^\infty (u^2+a^2)^{-1}du-I(a)$；绝对收敛保证倒数换元和拆项合法。第一个积分为 $\pi/2$。
+故
+$\boxed{I(a)=\pi\ln a/(2a)}$。
+
+\origexample{3.104}{163}
+\textit{（原书来源：精选题）}\par
+证明反常积分
+\[
+ I=\int_0^\infty
+ \frac{1-x+x^2-\cdots+x^{2020}-x^{2021}}
+ {(1+x)^{2023}}\,\mathrm dx
+\]
+收敛，并求值。
+\origsolution
+由于有限几何级数
+$1-x+x^2-\cdots-x^{2021}=(1-x^{2022})/(1+x)$，
+\[
+ I=\int_0^\infty\frac{1-x^{2022}}{(1+x)^{2024}}\,\mathrm dx.
+\]
+在 $0$ 附近连续；在无穷远被积函数为
+$O(x^{-2})$，故绝对收敛。
+记
+$A=\int_0^\infty(1+x)^{-2024}\mathrm dx$，
+$B=\int_0^\infty x^{2022}(1+x)^{-2024}\mathrm dx$。
+对 $B$ 作 $x=1/t$ 的换元，恰好得到 $B=A=1/2023$。反向可由 $u=x/(1+x)$ 直接算出 $B=\int_0^1u^{2022}du=1/2023$，独立校验。
+因此
+$\boxed{I=A-B=0}$。
+
+\origexample{3.105}{164}
+\textit{（原书来源：同济大学2019年竞赛题）}\par
+设实常数 $\alpha>-2$，讨论
+\[
+ I_\alpha=\int_0^\infty
+ \frac{\mathrm dx}{1+\alpha x^2+x^4}
+\]
+的收敛性，并计算其值。
+\origsolution
+对任意 $x\ge0$，因
+$x^4+\alpha x^2+1=(x^2-1)^2+(\alpha+2)x^2>0$，
+分母不为零；在 $+\infty$ 被积函数为 $O(x^{-4})$，
+故积分绝对收敛。
+代换 $x\mapsto1/x$，得
+\[
+ I_\alpha=\int_0^\infty
+ \frac{x^2}{1+\alpha x^2+x^4}\,\mathrm dx,
+\]
+所以
+\[
+ 2I_\alpha=
+ \int_0^\infty\frac{1+x^2}{x^4+\alpha x^2+1}\,\mathrm dx.
+\]
+在 $x>0$ 令 $t=x-1/x$，
+$\mathrm dt=(1+x^{-2})\mathrm dx$，且
+$x^4+\alpha x^2+1=x^2[t^2+\alpha+2]$。
+因此
+\[
+ 2I_\alpha=\int_{-\infty}^{+\infty}
+ \frac{\mathrm dt}{t^2+\alpha+2}
+ =\frac{\pi}{\sqrt{\alpha+2}}.
+\]
+故
+$\boxed{I_\alpha=\pi/[2\sqrt{\alpha+2}]}$。
+\origcomment
+补充讨论（不另计原题）：$\alpha=-2$ 时分母为 $(x-1)^2(x+1)^2$，在1处二阶极点导致发散；$\alpha<-2$ 时关于 $x^2$ 的二次方程有两个互异正根，故在两个正实根处有简单极点，通常反常积分亦不收敛（不能以主值抵消替代收敛）。
+% SOURCE-PART chapters/55-topic3-examples-3-106-to-3-111.tex 8446d4f006a2202683370cda95ddb268b0deeb51
+% 陈仲2024专题3原例3.106--3.111，PDF物理页164--168。
+% 例3.111端点x=0的严格不等号须改为等号，已明确校勘。
+\subsection{反常积分、无穷级数与阶乘极限}
+
+\origexample{3.106}{164--165}
+\textit{（原书来源：厦门大学2022年竞赛题）}\par
+证明
+\[
+ \lim_{x\to+\infty}
+ \sum_{n=1}^{\infty}\frac{x}{n^2+x^2}=\frac\pi2.
+\]
+\origsolution
+对固定 $x>0$，函数
+$h_x(t)=x/(t^2+x^2)$ 在 $t\ge0$ 单调递减。
+由积分判别法的上下估计，
+\[
+ \int_1^\infty h_x(t)\,\mathrm dt
+ \le\sum_{n=1}^\infty h_x(n)
+ \le\int_0^\infty h_x(t)\,\mathrm dt.
+\]
+两端分别为
+$\pi/2-\arctan(1/x)$ 和 $\pi/2$，故误差在 $[0,\arctan(1/x)]\subset[0,1/x]$ 中。固定 $x>0$ 时，级数由 $h_x(n)\le x/n^2$ 绝对收敛；先对有限和估计再取极限，无需交换 $x$ 极限与无穷和。
+令 $x\to+\infty$，由夹逼定理得到
+$\boxed{\pi/2}$。
+
+\origexample{3.107}{165}
+（江苏省2012年竞赛题）
+过原点向曲线 $\Gamma:y=e^{-x}$ 作切线 $L$，
+令 $D$ 为 $\Gamma$、$L$ 与 $x$ 轴围成的无界区域。
+（1）求 $L$；（2）求 $D$ 的面积；
+（3）求 $D$ 绕 $x$ 轴旋转一周的体积。
+\origsolution
+设切点为 $(a,e^{-a})$，切线是
+$y-e^{-a}=-e^{-a}(x-a)$。
+代入原点得 $a=-1$，故
+$\boxed{L:y=-ex}$。
+切点为 $(-1,e)$。由 $e^{-x}$ 严格凸（其二阶导为 $e^{-x}>0$），曲线在切线之上；在 $[-1,0]$ 两者均非负，而 $[0,\infty)$ 的下边界为横轴。因此区域面积由曲线下方面积
+减去直角三角形面积：
+\[
+ S=\int_{-1}^\infty e^{-x}\,\mathrm dx-\frac e2
+ =e-\frac e2=\boxed{\frac e2}.
+\]
+同理用圆盘法得到旋转体体积
+\[
+ V=\pi\int_{-1}^\infty e^{-2x}\,\mathrm dx
+ -\frac{\pi e^2}{3}
+ =\frac{\pi e^2}{2}-\frac{\pi e^2}{3}
+ =\boxed{\frac{\pi e^2}{6}}.
+\]
+
+\origexample{3.108}{165}
+（全国2019年考研题）求曲线
+$y=e^{-x}\sin x$（$x\ge0$）与 $x$ 轴之间
+所有区域的总面积。
+\origsolution
+面积为收敛反常积分
+$S=\int_0^\infty e^{-x}|\sin x|\,\mathrm dx$。
+由于 $0\le e^{-x}|\sin x|\le e^{-x}$，绝对收敛，且截到 $N\pi$ 的剩余面积不超过 $e^{-N\pi}$。利用 $|\sin x|$ 的周期 $\pi$，
+\[
+ S=\sum_{k=0}^\infty e^{-k\pi}
+ \int_0^\pi e^{-t}\sin t\,\mathrm dt.
+\]
+而
+\[
+ \int_0^\pi e^{-t}\sin t\,\mathrm dt
+ =\frac{1+e^{-\pi}}2,
+\]
+所以
+\[
+ \boxed{S=\frac{1+e^{-\pi}}{2(1-e^{-\pi})}
+ =\frac{e^\pi+1}{2(e^\pi-1)}}.
+\]
+
+\origexample{3.109}{165--166}
+（全国2018年决赛题）求
+\[
+ \lim_{n\to\infty}\left(
+ \sqrt[n+1]{(n+1)!}-\sqrt[n]{n!}
+ \right).
+\]
+\origsolution
+记 $A_n=(n!)^{1/n}$、
+$B_n=((n+1)!)^{1/(n+1)}$。
+为严格处理原书的瑕积分黎曼和，利用 $\ln t$ 递增，得
+\[
+\int_0^1\ln t\,dt\le \frac1n\sum_{k=1}^n\ln(k/n)
+\le \int_{1/n}^1\ln t\,dt
+\]
+（右界取前 $n-1$ 个左端点及末项 $\ln1=0$）。两边差为 $(1+\ln n)/n\to0$。因此
+\[
+ \ln\frac{A_n}{n}
+ =\frac1n\sum_{k=1}^n\ln\frac kn
+ \longrightarrow\int_0^1\ln t\,\mathrm dt=-1,
+\]
+从而 $A_n/n\to e^{-1}$。
+又
+\[
+ \delta_n=\ln\frac{B_n}{A_n}
+ =\frac1{n+1}\left[
+ \ln\left(1+\frac1n\right)
+ -\frac1n\sum_{k=1}^n\ln\frac kn
+ \right].
+\]
+因此 $n\delta_n\to1$，且 $\delta_n\to0$。
+因为 $(e^{\delta_n}-1)/\delta_n\to1$，
+\[
+ B_n-A_n
+ =A_n(e^{\delta_n}-1)
+ =\frac{A_n}{n}\,
+ (n\delta_n)\frac{e^{\delta_n}-1}{\delta_n}
+ \longrightarrow\boxed{\frac1e}.
+\]
+
+\origexample{3.110}{166--167}
+（全国2009年初赛题）当 $x\to1^-$ 时，
+求与
+$\displaystyle\sum_{n=0}^\infty x^{n^2}$
+等价的无穷大量。
+\origsolution
+对 $0<x<1$，令 $q=-\ln x>0$，
+$h(t)=e^{-qt^2}$（$t\ge0$），则 $h$ 单调递减。
+故
+\[
+ J(q):=\int_0^\infty e^{-qt^2}\,\mathrm dt
+ \le\sum_{n=0}^\infty e^{-qn^2}
+ \le J(q)+1.
+\]
+利用高斯积分，
+$J(q)=\sqrt\pi/(2\sqrt q)$。
+当 $x\to1^-$，$q\to0^+$，
+$J(q)\to\infty$，故上下界相对误差趋零；更精确地，$0\le\sum_{n=0}^\infty e^{-qn^2}-J(q)\le1$。这里先对固定 $q>0$ 的有限和使用积分夹逼，后取项数极限，故不需要把参数极限移入级数：
+\[
+ \sum_{n=0}^\infty x^{n^2}
+ \sim\frac{\sqrt\pi}{2\sqrt{-\ln x}}
+ \sim\boxed{\frac{\sqrt\pi}{2\sqrt{1-x}}}.
+\]
+
+\origcomment
+还可取得常数项精确到 $1/2$ 的渐近式。
+令 $g(t)=e^{-t^2}$、$h=\sqrt q$。
+对每个区间 $[kh,(k+1)h]$，
+梯形求积误差的积分核恒等式给
+\[
+ \left|\frac h2[g(kh)+g((k+1)h)]
+ -\int_{kh}^{(k+1)h}g(t)dt\right|
+ \le\frac{h^2}{8}\int_{kh}^{(k+1)h}|g''(t)|dt .
+\]
+该式来自两次分部积分，核为
+$(t-kh)((k+1)h-t)/2$。
+对有限区间求和后令区间端点趋于无穷，
+利用 $g\to0$、$g''\in L^1(0,\infty)$，
+再除以 $h$，得
+\[
+ \sum_{k=0}^{\infty}e^{-qk^2}
+ =\frac{\sqrt\pi}{2\sqrt q}+\frac12+O(\sqrt q).
+\]
+这在原等价式之外提供了严格误差估计。
+
+\origexample{3.111}{167--168}
+\textit{（原书来源：精选题）}\par
+设正整数 $n$。证明：
+\[
+ \text{(1)}\quad\int_0^\infty e^{-t}t^n\,\mathrm dt=n!;
+\]
+\[
+ \text{(2)}\quad
+ e^x=\sum_{k=0}^n\frac{x^k}{k!}
+ +\frac1{n!}\int_0^xe^t(x-t)^n\,\mathrm dt
+ \qquad(0\le x\le n);
+\]
+并证明对 $0\le x\le n$ 有
+\[
+ \text{(3)}\quad
+ \frac12e^x<\sum_{k=0}^n\frac{x^k}{k!}\le e^x,
+\]
+其中右侧在 $x>0$ 时严格成立。
+\origsolution
+（1）先在 $[0,R]$ 分部积分，再令 $R\to\infty$；边界项 $R^n e^{-R}\to0$，由 $n=0$ 时积分为1递推保证各阶收敛。对该伽马积分反复分部积分：
+\[
+ \int_0^\infty e^{-t}t^n\,\mathrm dt
+ =n\int_0^\infty e^{-t}t^{n-1}\,\mathrm dt
+ =\cdots=n!.
+\]
+
+（2）对余项
+$R_n(x)=n!^{-1}\int_0^xe^t(x-t)^n\mathrm dt$
+连续分部积分，或利用Taylor积分余项公式，
+即得 $e^x=\sum_{k=0}^nx^k/k!+R_n(x)$。
+若 $x>0$，有 $R_n(x)>0$；
+若 $x=0$，则 $R_n(0)=0$。
+
+（3）对 $0\le x\le n$，
+令 $p_n(t)=e^{-t}t^n/n!$，这是积分为 $1$
+的非负函数。令 $u=x-t$，
+\[
+ \frac{R_n(x)}{e^x}
+ =\int_0^xp_n(u)\,\mathrm du.
+\]
+只需证明 $\int_0^np_n<1/2$。
+对 $0<u<n$，
+\[
+ \ln\frac{p_n(n+u)}{p_n(n-u)}
+ =n\ln\frac{n+u}{n-u}-2u>0,
+\]
+因为
+$\ln\frac{1+v}{1-v}-2v$ 在 $v=0$ 为零，而导数为 $2v^2/(1-v^2)>0$（$0<v<1$）。
+所以
+\[
+ \int_n^\infty p_n(t)\,\mathrm dt
+ >\int_0^np_n(t)\,\mathrm dt,
+\]
+推出 $\int_0^np_n<1/2$，于是
+$R_n(x)/e^x<1/2$。
+故 $\sum_{k=0}^n x^k/k!>\frac12e^x$，
+结合（2）得到所证的双边界。
+\origcomment
+原书PDF物理页167--168（印刷页157--158）把第（3）式右侧写作
+严格不等号，并同时标明$0\le x\le n$。
+当$x=0$时两边都等于$1$，必须改为“$\le$”；
+若限制$0<x\le n$，则右侧严格小于$e^x$。

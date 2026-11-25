@@ -1,0 +1,1909 @@
+% SOURCE-PART chapters/28-topic3-integration-theory-pp93-to-98.tex aebcc0a62f8f60da1ca057bd7eecb9760153cea1
+% 陈仲2024《高等数学竞赛题解析教程》，用户扫描PDF物理页93--98。
+% 专题3积分学基础知识：按原书3.1.1--3.1.9结构整理，
+% 个别印刷命题的必要附加条件用编校注说明；并非完整页终审。
+\chapter{专题 3\quad 一元函数积分学}
+\section{基本概念与内容提要}
+
+\subsection{3.1.1\quad 不定积分基本概念}
+若 $F'(x)=f(x)$，则称 $F$ 是 $f$ 的一个原函数。
+若 $f$ 有原函数，则所有原函数相差一个常数，
+记为
+\[
+ \int f(x)\,\mathrm dx=F(x)+C.
+\]
+由此
+\[
+ \int f'(x)\,\mathrm dx=f(x)+C,\qquad
+ \left(\int f(x)\,\mathrm dx\right)'=f(x),\qquad
+ \mathrm d\!\left(\int f(x)\,\mathrm dx\right)=f(x)\,\mathrm dx.
+\]
+
+\subsection{3.1.2\quad 基本积分公式}
+常用基本积分公式为
+\begin{align*}
+ \int x^\alpha\,\mathrm dx&=\frac{x^{\alpha+1}}{\alpha+1}+C
+ \quad(\alpha\ne-1),&
+ \int\frac{\mathrm dx}{x}&=\ln|x|+C,\\
+ \int a^x\,\mathrm dx&=\frac{a^x}{\ln a}+C
+ \quad(a>0,\ a\ne1),&
+ \int e^x\,\mathrm dx&=e^x+C,\\
+ \int\sin x\,\mathrm dx&=-\cos x+C,&
+ \int\cos x\,\mathrm dx&=\sin x+C,\\
+ \int\sec^2x\,\mathrm dx&=\tan x+C,&
+ \int\csc^2x\,\mathrm dx&=-\cot x+C,\\
+ \int\sec x\tan x\,\mathrm dx&=\sec x+C,&
+ \int\csc x\cot x\,\mathrm dx&=-\csc x+C,\\
+ \int\sec x\,\mathrm dx&=\ln|\sec x+\tan x|+C,&
+ \int\csc x\,\mathrm dx&=\ln|\csc x-\cot x|+C,\\
+ \int\frac{\mathrm dx}{\sqrt{a^2-x^2}}&=\arcsin\frac xa+C
+ \quad(a>0),&
+ \int\frac{\mathrm dx}{a^2+x^2}&=\frac1a\arctan\frac xa+C,\\
+ \int\frac{\mathrm dx}{\sqrt{x^2+a^2}}
+ &=\ln|x+\sqrt{x^2+a^2}|+C\quad(a>0),&
+ \int\frac{\mathrm dx}{a^2-x^2}
+ &=\frac1{2a}\ln\left|\frac{a+x}{a-x}\right|+C.
+\end{align*}
+
+\subsection{3.1.3\quad 不定积分的计算}
+第一换元积分法：
+若 $\int f(u)\,\mathrm du=F(u)+C$，
+则
+\[
+ \int f(\varphi(x))\varphi'(x)\,\mathrm dx
+ =F(\varphi(x))+C.
+\]
+第二换元积分法：
+在适当区间，$x=\varphi(t)$ 可逆且可导时，
+\[
+ \int f(x)\,\mathrm dx
+ =\left.\int f(\varphi(t))\varphi'(t)\,\mathrm dt
+ \right|_{t=\varphi^{-1}(x)}.
+\]
+分部积分法：
+\[
+ \int u\,\mathrm dv=uv-\int v\,\mathrm du.
+\]
+对有理函数可用多项式除法、部分分式分解、
+一次因子与不可约二次因子的积分公式。
+三角有理式常可通过万能代换
+\[
+ t=\tan\frac x2,\quad
+ \sin x=\frac{2t}{1+t^2},\quad
+ \cos x=\frac{1-t^2}{1+t^2},\quad
+ \mathrm dx=\frac{2\,\mathrm dt}{1+t^2}
+\]
+化为有理函数积分（在代换无奇点的区间内）。
+
+\subsection{3.1.4\quad 定积分基本概念}
+将 $[a,b]$ 作分割
+$a=x_0<\cdots<x_n=b$，令
+$\Delta x_i=x_i-x_{i-1}$，网格宽
+$\lambda=\max_i\Delta x_i$，若极限与取样点无关，
+则
+\[
+ \int_a^bf(x)\,\mathrm dx
+ =\lim_{\lambda\to0}\sum_{i=1}^nf(\xi_i)\Delta x_i,
+ \quad \xi_i\in[x_{i-1},x_i].
+\]
+连续函数可积；有界且仅有有限间断点的函数亦可积。
+对可积 $f\le g$ 有保号性
+$\int_a^bf\le\int_a^bg$，以及区间可加性
+$\int_a^bf=\int_a^cf+\int_c^bf$。
+\origcomment
+原扫描第95页的“严格保号性”仅给出单点严格不等式；
+若不补充连续性（或某正测度集合上严格差值）则结论
+在一般黎曼可积函数上不成立。本稿将该命题登记为待勘误，
+不在此无条件声称严格积分不等式。
+
+\subsection{3.1.5\quad 定积分中值定理}
+若 $f\in C[a,b]$，则存在 $\xi\in(a,b)$，
+满足
+\[
+ \int_a^bf(x)\,\mathrm dx=f(\xi)(b-a).
+\]
+若 $f,g\in C[a,b]$，且 $g$ 在区间保持同号，
+则在适当条件下有
+\[
+ \int_a^bf(x)g(x)\,\mathrm dx
+ =f(\xi)\int_a^bg(x)\,\mathrm dx.
+\]
+
+\subsection{3.1.6\quad 变限积分}
+若 $f$ 连续、$\varphi,\psi$ 可导，则
+\[
+ \frac{\mathrm d}{\mathrm dx}\int_a^x f(t)\,\mathrm dt=f(x),
+\quad
+ \frac{\mathrm d}{\mathrm dx}\int_a^{\varphi(x)}f(t)\,\mathrm dt
+ =f(\varphi(x))\varphi'(x),
+\]
+\[
+ \frac{\mathrm d}{\mathrm dx}\int_{\psi(x)}^{\varphi(x)}
+ f(t)\,\mathrm dt
+ =f(\varphi(x))\varphi'(x)-f(\psi(x))\psi'(x).
+\]
+
+\subsection{3.1.7\quad 定积分的计算}
+牛顿—莱布尼茨公式：
+若 $F'=f$ 且 $f\in C[a,b]$，则
+\[
+ \int_a^bf(x)\,\mathrm dx=F(b)-F(a).
+\]
+换元积分与分部积分：
+\[
+ \int_a^bf(x)\,\mathrm dx
+ =\int_\alpha^\beta f(\varphi(t))\varphi'(t)\,\mathrm dt,
+\quad
+ \int_a^bu(x)\,\mathrm dv(x)
+ =[uv]_a^b-\int_a^bv(x)\,\mathrm du(x).
+\]
+
+\subsection{3.1.8\quad 奇偶函数与周期函数定积分的性质}
+对连续函数，
+\[
+ \int_{-a}^af(x)\,\mathrm dx=
+ \begin{cases}
+ 0,&f\text{ 为奇函数},\\
+ 2\int_0^af(x)\,\mathrm dx,&f\text{ 为偶函数}.
+ \end{cases}
+\]
+若 $f$ 具有周期 $T>0$，则
+\[
+ \int_a^{a+T}f(x)\,\mathrm dx=\int_0^Tf(x)\,\mathrm dx,
+\quad
+ \int_a^{a+nT}f(x)\,\mathrm dx
+ =n\int_0^Tf(x)\,\mathrm dx.
+\]
+
+\subsection{3.1.9\quad 定积分在几何与物理上的应用}
+两曲线之间的面积：
+\[
+ S=\int_a^b[f(x)-g(x)]\,\mathrm dx\quad(f\ge g);
+\]
+若由 $x=\varphi(y)\le\psi(y)$ 确定，则
+$S=\int_c^d[\psi(y)-\varphi(y)]\,\mathrm dy$。
+极坐标扇环面积：
+\[
+ S=\frac12\int_\alpha^\beta
+ [\rho_2^2(\theta)-\rho_1^2(\theta)]\,\mathrm d\theta.
+\]
+截面面积法：
+$V=\int_a^b A(x)\,\mathrm dx$。
+绕 $x$ 轴旋转的圆盘与圆环体积：
+\[
+ V=\pi\int_a^b[f^2(x)-g^2(x)]\,\mathrm dx
+ \quad(f\ge g\ge0).
+\]
+绕 $y$ 轴旋转的柱壳法：
+\[
+ V=2\pi\int_a^b x[f(x)-g(x)]\,\mathrm dx
+ \quad(0\le a<b).
+\]
+常见弧长公式：
+\[
+ \ell=\int_a^b\sqrt{1+[f'(x)]^2}\,\mathrm dx,\quad
+ \ell=\int_\alpha^\beta\sqrt{[\varphi'(t)]^2+
+ [\psi'(t)]^2}\,\mathrm dt,
+\]
+\[
+ \ell=\int_\alpha^\beta\sqrt{\rho^2(\theta)+
+ [\rho'(\theta)]^2}\,\mathrm d\theta.
+\]
+绕 $x$ 轴的旋转曲面面积（$f\ge0$）为
+\[
+ S=2\pi\int_a^bf(x)\sqrt{1+[f'(x)]^2}\,\mathrm dx.
+\]
+% SOURCE-PART chapters/31-topic3-examples-3-01-to-3-07.tex eaaa5ce5e2441c3140a454af830c5a8ff4b5afac
+% 陈仲（2024）原书专题3例3.1--3.7
+% 依所上传扫描PDF物理页100--102转写题设、公式及可编辑推导。
+\section{竞赛题与精选题解析}
+\subsection{3.2.1\quad 求不定积分}
+
+\origexample{3.1}{100}
+（浙江省2020年竞赛题）$n$ 为正整数，求
+$\displaystyle\int(1+x^n)^{-(1+1/n)}\,\mathrm dx$。
+\origsolution
+令 $r(x)=\sqrt[n]{1+x^n}$，采用实根约定。
+偶数 $n$ 时 $r>0$ 在实轴成立；奇数 $n$ 时
+分别在 $(-\infty,-1)$、$(-1,\infty)$ 上有 $r\ne0$。
+由 $r^n=1+x^n$ 得 $r^{n-1}r'=x^{n-1}$，
+因此
+\[
+ \left(\frac{x}{r}\right)'
+ =\frac{r^n-x^n}{r^{n+1}}
+ =\frac1{r^{n+1}}=(1+x^n)^{-1-1/n}.
+\]
+故在每个实值连通区间上，
+\[
+ \boxed{\int(1+x^n)^{-(1+1/n)}\,\mathrm dx
+ =\frac{x}{\sqrt[n]{1+x^n}}+C}.
+\]
+不同连通分支的积分常数独立。若将幂严格定义为
+正底数的实指数幂，则只取 $1+x^n>0$ 的区间。
+此证明无需 $x^{-n}$ 换元，且包含 $x=0$。
+
+\origexample{3.2}{101}
+（江苏省2000年竞赛题）求
+$\displaystyle\int\frac{x^5-x}{x^8+1}\,\mathrm dx$。
+\origsolution
+令 $t=x^2$，则原式为
+\[
+ \frac12\int\frac{t^2-1}{t^4+1}\,\mathrm dt.
+\]
+再令 $u=t+t^{-1}$（$t>0$，其余区间由连续延拓），
+因为
+$\mathrm du=(t^2-1)t^{-2}\mathrm dt$，且
+$t^4+1=t^2(u^2-2)$，有
+\[
+ \frac12\int\frac{\mathrm du}{u^2-2}
+ =\frac1{4\sqrt2}
+  \ln\left|\frac{u-\sqrt2}{u+\sqrt2}\right|+C.
+\]
+所以
+\[
+ \boxed{\frac1{4\sqrt2}
+ \ln\left|
+ \frac{x^4-\sqrt2x^2+1}{x^4+\sqrt2x^2+1}
+ \right|+C}.
+\]
+在 $x=0$ 两侧可选取积分常数使原函数连续。
+
+\origexample{3.3}{101}
+（浙江省2015年竞赛题）求
+$\displaystyle\int\frac{x+1}{(x^2+4)^2}\,\mathrm dx$。
+\origsolution
+拆为两项：
+\[
+ \int\frac{x\,\mathrm dx}{(x^2+4)^2}
+ =-\frac1{2(x^2+4)},
+\]
+\[
+ \int\frac{\mathrm dx}{(x^2+4)^2}
+ =\frac{x}{8(x^2+4)}+\frac1{16}\arctan\frac x2+C.
+\]
+相加整理为
+$\boxed{\frac{x-4}{8(x^2+4)}
+ +\frac1{16}\arctan(x/2)+C}$。
+该式与原书使用拆项与部分分式所得形式等价。
+
+\origexample{3.4}{101}
+（江苏省2004年竞赛题）求
+$\displaystyle\int\frac{e^x(x-1)}{(x-e^x)^2}\,\mathrm dx$。
+\origsolution
+直接求导可得
+\[
+ \frac{\mathrm d}{\mathrm dx}\frac{x}{x-e^x}
+ =\frac{e^x(x-1)}{(x-e^x)^2}.
+\]
+故所求为
+$\boxed{\frac{x}{x-e^x}+C}$。
+
+\origexample{3.5}{101}
+（浙江省2009年竞赛题）求
+\[
+ \int\frac{\ln x}
+ {\sqrt{1+x^2(\ln x-1)^2}}\,\mathrm dx,\qquad x>0.
+\]
+\origsolution
+令 $u=x(\ln x-1)$，则 $\mathrm du=\ln x\,\mathrm dx$，
+因此原积分等于
+\[
+ \int\frac{\mathrm du}{\sqrt{1+u^2}}
+ =\operatorname{arsinh}u+C
+ =\boxed{\ln\!\left(u+\sqrt{1+u^2}\right)+C},
+\quad u=x(\ln x-1).
+\]
+
+\origexample{3.6}{102}
+（浙江省2016年竞赛题）求
+$\displaystyle\int\frac{1-x^2\cos x}
+ {(1+x\sin x)^2}\,\mathrm dx$。
+\origsolution
+利用乘积与商的求导公式，
+\[
+ \frac{\mathrm d}{\mathrm dx}\frac{x}{1+x\sin x}
+ =\frac{1+x\sin x-x(\sin x+x\cos x)}
+ {(1+x\sin x)^2}
+ =\frac{1-x^2\cos x}{(1+x\sin x)^2}.
+\]
+故原积分为
+$\boxed{\frac{x}{1+x\sin x}+C}$，
+在任一分母非零的连通区间成立。
+
+\origexample{3.7}{102}
+（南京大学1996年竞赛题）
+设 $f\in C^2$ 且 $f'(x)\ne0$，求
+\[
+ \int\left[\frac{f(x)}{f'(x)}
+ -\frac{f^2(x)f''(x)}{[f'(x)]^3}\right]\mathrm dx.
+\]
+\origsolution
+观察复合商的导数：
+\[
+ \frac{\mathrm d}{\mathrm dx}\frac{f^2(x)}{2[f'(x)]^2}
+ =\frac{f(x)}{f'(x)}
+  -\frac{f^2(x)f''(x)}{[f'(x)]^3}.
+\]
+所以原积分为
+$\boxed{\frac{f^2(x)}{2[f'(x)]^2}+C}$。
+% SOURCE-PART chapters/32-topic3-examples-3-08-to-3-14.tex b5ec872a7b29fd8537b7918b9af545b9d4488e46
+% 陈仲（2024）原书专题3例3.8--3.14
+% 依所上传扫描PDF物理页102--106转写；保留原有序号与页码。
+\origexample{3.8}{102--103}
+（解放军院校1992年竞赛题）求
+$\displaystyle\int\sqrt{\frac{e^x-1}{e^x+1}}\,\mathrm dx$，
+取 $x>0$ 的实值分支。
+\origsolution
+令 $t=\sqrt{(e^x-1)/(e^x+1)}\in(0,1)$，
+则 $e^x=(1+t^2)/(1-t^2)$，并且
+\[
+ \mathrm dx=\left(\frac{2t}{1+t^2}
+                 +\frac{2t}{1-t^2}\right)\mathrm dt.
+\]
+原式为
+\[
+ \int\left(\frac{2t^2}{1+t^2}
+           +\frac{2t^2}{1-t^2}\right)\mathrm dt
+ =\ln\frac{1+t}{1-t}-2\arctan t+C.
+\]
+由 $\ln[(1+t)/(1-t)]
+ =\ln(e^x+\sqrt{e^{2x}-1})$，得
+\[
+ \boxed{\ln(e^x+\sqrt{e^{2x}-1})
+ -2\arctan\sqrt{\frac{e^x-1}{e^x+1}}+C}.
+\]
+
+\origexample{3.9}{103}
+（全国2018年初赛题）求
+\[
+ \int\frac{\ln(x+\sqrt{1+x^2})}
+ {(1+x^2)^{3/2}}\,\mathrm dx.
+\]
+\origsolution
+设 $u=\operatorname{arsinh}x$，
+$\mathrm dv=(1+x^2)^{-3/2}\mathrm dx$，
+则 $\mathrm du=(1+x^2)^{-1/2}\mathrm dx$，
+$v=x/\sqrt{1+x^2}$。
+分部积分得
+\[
+ I=\frac{x\operatorname{arsinh}x}{\sqrt{1+x^2}}
+ -\int\frac{x}{1+x^2}\,\mathrm dx
+ =\boxed{
+ \frac{x\ln(x+\sqrt{1+x^2})}{\sqrt{1+x^2}}
+ -\frac12\ln(1+x^2)+C}.
+\]
+
+\origexample{3.10}{103}
+（全国2013年决赛题）求
+$\displaystyle\int x\arctan x\ln(1+x^2)\,\mathrm dx$。
+\origsolution
+令 $u=\arctan x$，
+$\mathrm dv=x\ln(1+x^2)\,\mathrm dx$。由换元得
+\[
+ v=\frac12[(1+x^2)\ln(1+x^2)-x^2].
+\]
+因此
+\[
+ I=\frac12[(1+x^2)\ln(1+x^2)-x^2]\arctan x
+ -\frac12\int\left[\ln(1+x^2)-\frac{x^2}{1+x^2}\right]\mathrm dx.
+\]
+又
+$\int\ln(1+x^2)\,\mathrm dx
+ =x\ln(1+x^2)-2x+2\arctan x$，
+$\int x^2/(1+x^2)\,\mathrm dx=x-\arctan x$。
+合并得
+\[
+ \boxed{I=\frac12[(1+x^2)\ln(1+x^2)-x^2-3]\arctan x
+ -\frac12[x\ln(1+x^2)-3x]+C}.
+\]
+
+\origexample{3.11}{104}
+（江苏省2023年竞赛题）在 $|x|<1$ 求
+$\displaystyle\int\frac{x\arctan x}{\sqrt{1-x^2}}\,\mathrm dx$。
+\origsolution
+取 $u=\arctan x$，
+$\mathrm dv=x(1-x^2)^{-1/2}\mathrm dx$，
+则 $v=-\sqrt{1-x^2}$。故
+\[
+ I=-\sqrt{1-x^2}\arctan x+
+   \int\frac{\sqrt{1-x^2}}{1+x^2}\,\mathrm dx.
+\]
+再令 $x=\sin t$，进而 $z=\tan t
+=x/\sqrt{1-x^2}$，可得
+\[
+ \int\frac{\sqrt{1-x^2}}{1+x^2}\,\mathrm dx
+ =\int\frac{\mathrm dz}{(1+z^2)(1+2z^2)}
+ =\sqrt2\arctan(\sqrt2 z)-\arctan z+C.
+\]
+因 $\arctan z=\arcsin x$，故
+\[
+ \boxed{I=-\sqrt{1-x^2}\arctan x+
+ \sqrt2\arctan\frac{\sqrt2x}{\sqrt{1-x^2}}
+ -\arcsin x+C}.
+\]
+
+\origexample{3.12}{104}
+（全国2010年决赛题）设
+$f'(x)=1/(\sin^3x+\cos^3x)$，
+$x\in(1/4,1/2)$（单位弧度），求 $f(x)$。
+\origsolution
+令 $t=\pi/4-x>0$，$u=\sin t$，
+则 $0<u<1$ 且
+\[
+ \sin^3x+\cos^3x
+ =\frac{\cos t}{\sqrt2}(1+2\sin^2t).
+\]
+因此
+\[
+ \mathrm df=-\sqrt2
+ \frac{\mathrm du}{(1-u^2)(1+2u^2)}
+ =-\sqrt2\left[
+ \frac1{3(1-u^2)}+\frac2{3(1+2u^2)}\right]\mathrm du.
+\]
+积分并还原 $u=\sin(\pi/4-x)$，得
+\[
+ \boxed{f(x)=
+ -\frac{\sqrt2}{6}\ln\frac{1+\sin(\pi/4-x)}
+ {1-\sin(\pi/4-x)}
+ -\frac23\arctan[\sqrt2\sin(\pi/4-x)]+C}.
+\]
+
+\origexample{3.13}{105}
+（北京市1995年竞赛题）
+设 $y$ 是 $y^3(x+y)=x^3$ 所确定的隐函数，
+求 $\displaystyle\int y^{-3}\,\mathrm dx$。
+\origsolution
+令 $x=ty$。在 $y\ne0$ 的可解区间，原方程给出
+$y=t^3/(1+t)$，$x=t^4/(1+t)$，
+$\mathrm dx=t^3(3t+4)/(1+t)^2\,\mathrm dt$。
+于是
+\[
+ \int\frac{\mathrm dx}{y^3}
+ =\int\frac{(1+t)(3t+4)}{t^6}\,\mathrm dt
+ =\int\left(\frac3{t^4}+\frac7{t^5}+\frac4{t^6}\right)\mathrm dt.
+\]
+从而
+\[
+ \boxed{-\left(\frac1{t^3}+\frac7{4t^4}
+ +\frac4{5t^5}\right)+C,\qquad t=\frac xy}.
+\]
+
+\origexample{3.14}{105--106}
+（江苏省2018年竞赛题）设
+\[
+ f(x)=\begin{cases}
+ x\sin(1/x)-\frac12\cos(1/x),&-1\le x<0\text{ 或 }0<x\le1,\\
+ 0,&x=0.
+ \end{cases}
+\]
+（1）判断在 $[-1,1]$ 的连续性与间断点类型；
+（2）判断是否有原函数并给出；
+（3）判断黎曼可积性并计算 $\int_{-1}^{1}f(x)\,\mathrm dx$。
+\origsolution
+（1）当 $x\to0$，$x\sin(1/x)\to0$，
+而 $\cos(1/x)$ 无极限，
+故 $0$ 是第二类振荡间断点；其余点连续。
+
+（2）令
+\[
+ F(x)=\begin{cases}\frac12x^2\sin(1/x),&x\ne0,\\
+ 0,&x=0.\end{cases}
+\]
+对 $x\ne0$，直接求导有 $F'(x)=f(x)$。
+在 $0$，差商
+$[F(h)-F(0)]/h=\frac12h\sin(1/h)\to0=f(0)$。
+所以 $F$ 在全区间是 $f$ 的原函数。
+
+（3）$f$ 有界，除 $0$ 外处处连续，
+故黎曼可积，由牛顿—莱布尼茨公式
+\[
+ \int_{-1}^{1}f(x)\,\mathrm dx=F(1)-F(-1)
+ =\boxed{\sin1}.
+\]
+% SOURCE-PART chapters/33-topic3-examples-3-15-to-3-20.tex 1b9ea3a1772e2e46c250a1daa8fc778128432a19
+% 陈仲（2024）专题3原例3.15--3.20
+% 用户上传扫描PDF物理页106--110。
+\subsection{3.2.2\quad 利用定积分定义求极限}
+
+\origexample{3.15}{106}
+（东南大学2018年竞赛题）求
+\[
+ \lim_{n\to\infty}
+ \frac{\sqrt1+\sqrt2+\cdots+\sqrt n}
+ {\sqrt{1^2+2^2+\cdots+n^2}}.
+\]
+\origsolution
+因 $\sum_{k=1}^nk^2=n(n+1)(2n+1)/6$，
+将分子与分母同除以 $n^{3/2}$，
+\[
+ \frac{\sum_{k=1}^n\sqrt k}{n^{3/2}}
+ =\frac1n\sum_{k=1}^n\sqrt{k/n}
+ \to\int_0^1\sqrt x\,\mathrm dx=\frac23,
+\]
+而
+$\sqrt{\sum k^2}/n^{3/2}\to1/\sqrt3$。
+所以所求极限为
+$\boxed{2\sqrt3/3}$。
+
+\origexample{3.16}{106--107}
+（浙江省2007年竞赛题）设
+\[
+ u_n=\sum_{k=1}^n
+ \left(\frac1{3k-2}+\frac1{3k-1}-\frac2{3k}\right),\qquad
+ v_n=\sum_{k=n+1}^{3n}\frac1k.
+\]
+求 $u_{10}/v_{10}$ 及 $\lim_{n\to\infty}u_n$。
+\origsolution
+逐项补成三个连续的调和项，
+\[
+ u_n=\sum_{k=1}^n
+ \left(\frac1{3k-2}+\frac1{3k-1}+\frac1{3k}\right)
+ -\sum_{k=1}^n\frac1k
+ =H_{3n}-H_n
+ =\sum_{k=n+1}^{3n}\frac1k=v_n.
+\]
+因此 $\boxed{u_{10}/v_{10}=1}$。
+又
+\[
+ u_n=\frac1n\sum_{j=1}^{2n}\frac1{1+j/n}
+ \longrightarrow\int_0^2\frac{\mathrm dx}{1+x}
+ =\boxed{\ln3}.
+\]
+
+\origexample{3.17}{107}
+（全国2020年决赛题）求
+\[
+ \lim_{n\to\infty}\sqrt n
+ \left(1-\sum_{k=1}^n\frac1{n+\sqrt k}\right).
+\]
+\origsolution
+注意
+\[
+ \sqrt n\left(1-\sum_{k=1}^n\frac1{n+\sqrt k}\right)
+ =\sum_{k=1}^n
+ \frac{\sqrt{k/n}}{n+\sqrt k}.
+\]
+由于 $n\le n+\sqrt k\le n+\sqrt n$，所以
+\[
+ \frac{n}{n+\sqrt n}\cdot\frac1n\sum_{k=1}^n\sqrt{k/n}
+ \le\text{原式}\le
+ \frac1n\sum_{k=1}^n\sqrt{k/n}.
+\]
+左右两端均趋于
+$\int_0^1\sqrt x\,\mathrm dx=2/3$，
+故答案为 $\boxed{2/3}$。
+
+\origexample{3.18}{107--108}
+（江苏省1996年竞赛题）设
+\[
+ f(x)=\begin{cases}
+ \displaystyle\lim_{n\to\infty}\frac1n
+ \sum_{k=0}^{n-1}\cos\frac{kx}{n},&x>0,\\[3pt]
+ \displaystyle1+\lim_{n\to\infty}
+ \frac1{n!}\left(\int_0^1\sqrt{t^5+t^3+1}\,\mathrm dt\right)^n,&x=0,\\
+ f(-x),&x<0.
+ \end{cases}
+\]
+（1）讨论 $x=0$ 的可导性；（2）求 $[-\pi,\pi]$ 上的最大值。
+\origsolution
+对 $x>0$，黎曼和趋于
+$\int_0^1\cos(tx)\,\mathrm dt=\sin x/x$。
+在 $0$，积分值 $A$ 是固定有限常数，
+$A^n/n!\to0$，故 $f(0)=1$。
+由题设的偶延拓，
+\[
+ f(x)=\begin{cases}\sin x/x,&x\ne0,\\1,&x=0.\end{cases}
+\]
+展开 $\sin x/x=1-x^2/6+O(x^4)$，
+有 $f'(0)=0$。又
+$\sin x<x$ 当 $x>0$，且
+$\sin x/x\le1$ 在 $[-\pi,\pi]$ 成立，
+故最大值为 $\boxed{f(0)=1}$，唯一取于 $x=0$。
+
+\origexample{3.19}{108--109}
+（全国2016年初赛、北京市1997年竞赛题）
+设 $f\in C^1[a,b]$，证明
+\[
+ \lim_{n\to\infty}n\left[
+ \int_a^bf(x)\,\mathrm dx
+ -\frac{b-a}{n}\sum_{k=1}^n
+ f\left(a+\frac{k(b-a)}n\right)\right]
+ =\frac{b-a}{2}[f(a)-f(b)].
+\]
+\origsolution
+令 $L=b-a,h=L/n,x_k=a+kh$。
+对每个 $[x_{k-1},x_k]$，
+\[
+ \int_{x_{k-1}}^{x_k}[f(x)-f(x_k)]\,\mathrm dx
+ =-\int_{x_{k-1}}^{x_k}(t-x_{k-1})f'(t)\,\mathrm dt.
+\]
+由加权积分中值定理存在 $\xi_k$ 于小区间内，
+使上式等于 $-\frac12h^2f'(\xi_k)$。
+故题设表达式等于
+\[
+ -\frac{nh^2}{2}\sum_{k=1}^n f'(\xi_k)
+ =-\frac L2\left(h\sum_{k=1}^n f'(\xi_k)\right).
+\]
+因 $f'$ 连续，上述黎曼和趋于
+$\int_a^bf'(x)\mathrm dx=f(b)-f(a)$，
+即得结论。
+
+\origexample{3.20}{109--110}
+（东南大学2012年竞赛题）
+设 $f\in C^2[a,b]$，定义中点求积误差
+\[
+ B_n=\int_a^bf(x)\,\mathrm dx-
+ \frac{b-a}{n}\sum_{k=1}^n
+ f\left(a+\frac{(2k-1)(b-a)}{2n}\right).
+\]
+证明
+\[
+ \lim_{n\to\infty}n^2B_n
+ =\frac{(b-a)^2}{24}[f'(b)-f'(a)].
+\]
+\origsolution
+令 $L=b-a$，$h=L/n$，$m_k$ 为每个小区间的中点。
+因 $f''$ 连续，泰勒公式的余项可在 $[a,b]$ 一致估计，
+\[
+ f(m_k+t)=f(m_k)+tf'(m_k)+\frac12t^2f''(m_k)
+  +t^2r_k(t),
+\]
+其中 $\sup_{k,|t|\le h/2}|r_k(t)|\to0$。
+对 $-h/2\le t\le h/2$ 积分，奇项积分为零，
+得每段误差
+\[
+ \int_{m_k-h/2}^{m_k+h/2}f(x)\,\mathrm dx-hf(m_k)
+ =\frac{h^3}{24}f''(m_k)+o(h^3),
+\]
+且余项对 $k$ 一致。求和并乘以 $n^2$，
+\[
+ n^2B_n
+ =\frac{L^2}{24}
+ \left(h\sum_{k=1}^nf''(m_k)\right)+o(1).
+\]
+括号内黎曼和趋于
+$\int_a^bf''(x)\mathrm dx=f'(b)-f'(a)$，
+故得所证公式。
+% SOURCE-PART chapters/39-topic3-examples-3-21-to-3-26.tex 330ea52893722e9bf4ff4c7ed0b100742966ae01
+% 陈仲2024原扫描PDF物理页110--114：专题3例3.21--3.26。
+% 题面及题号以原扫描为准；推导为独立编辑的LaTeX证明稿。
+\subsection{3.2.3\quad 利用定积分的性质解题}
+
+\origexample{3.21}{110--111}
+（北京市1992年竞赛题）设 $f$ 在 $[0,\pi]$ 连续，
+在 $(0,\pi)$ 可导，且
+\[
+ \int_0^\pi f(x)\cos x\,\mathrm dx
+ =\int_0^\pi f(x)\sin x\,\mathrm dx=0.
+\]
+证明存在 $\xi\in(0,\pi)$，使 $f'(\xi)=0$。
+\origsolution
+若 $f\equiv0$，结论显然。
+因为 $\sin x>0$（$0<x<\pi$）且
+$\int_0^\pi f(x)\sin x\,\mathrm dx=0$，
+连续函数 $f$ 若非恒零必在内点取正负两类值，
+因而有内点零点。
+若内点零点只有一个 $c$，
+$f$ 在 $c$ 左右必各保持固定且相反的符号。
+此时 $f(x)\sin(x-c)$ 在两个子区间上保持同一严格符号
+（若有零区间则存在无数零点，已不属于本情形），
+与
+\[
+ \int_0^\pi f(x)\sin(x-c)\,\mathrm dx
+ =\cos c\int_0^\pi f(x)\sin x\,\mathrm dx
+ -\sin c\int_0^\pi f(x)\cos x\,\mathrm dx=0
+\]
+矛盾。故 $f$ 至少存在两个不同的内点零点
+$x_1<x_2$。对 $[x_1,x_2]$ 用罗尔定理，
+得 $\xi\in(x_1,x_2)$ 满足 $f'(\xi)=0$。
+
+\origexample{3.22}{111}
+（浙江省2009年竞赛题）设 $f''(x)>0$，且
+$\int_0^1f(x)\,\mathrm dx=0$。
+证明对所有 $x\in[0,1]$，
+\[
+ |f(x)|\le\max\{f(0),f(1)\}.
+\]
+\origsolution
+令 $d=\max\{f(0),f(1)\}$。
+因 $f$ 凸，
+$f(x)\le(1-x)f(0)+xf(1)\le d$。
+特别有 $d\ge0$（否则积分严格为负）。
+任取 $c\in(0,1)$，把
+$(0,f(0))$、$(c,f(c))$、$(1,f(1))$
+依次连成折线 $g$。凸函数的图形位于割线之下，
+所以 $f(x)\le g(x)$；故
+\[
+ 0=\int_0^1f(x)\,\mathrm dx
+ \le\int_0^1g(x)\,\mathrm dx
+ =\tfrac12\{f(c)+cf(0)+(1-c)f(1)\}
+ \le\tfrac12[f(c)+d].
+\]
+于是 $f(c)\ge-d$。结合上界及端点连续性，
+得到 $-d\le f(x)\le d$，即所证结论。
+
+\origexample{3.23}{112}
+（全国2012年决赛题）证明
+\[
+ \lim_{n\to\infty}\int_0^1
+ \frac{n\,\mathrm e^{x^2}}{n^2x^2+1}\,\mathrm dx
+ =\frac\pi2.
+\]
+\origsolution
+对 $0\le x\le1$，中值定理给出
+$0\le\mathrm e^{x^2}-1\le2\mathrm ex$。
+故
+\[
+ \arctan n
+ \le\int_0^1\frac{n\mathrm e^{x^2}}{n^2x^2+1}\,\mathrm dx
+ \le\arctan n+
+ 2\mathrm en\int_0^1\frac{x}{n^2x^2+1}\,\mathrm dx.
+\]
+右侧增加项为
+$\mathrm e\,\ln(1+n^2)/n\to0$，
+而 $\arctan n\to\pi/2$，
+由夹逼定理结论成立。
+
+\origexample{3.24}{112--113}
+（江苏省2019年竞赛题）设 $f(t)=t|\sin t|$，
+求（1）$\int_0^{2\pi}f(t)\,\mathrm dt$；
+（2）$\displaystyle\lim_{x\to+\infty}
+ \frac{\int_0^xf(t)\,\mathrm dt}{x^2}$。
+\origsolution
+（1）按 $\pi$ 分段，使用
+$\int t\sin t\,\mathrm dt=\sin t-t\cos t$，
+得
+\[
+ \int_0^{2\pi}t|\sin t|\,\mathrm dt
+ =\int_0^\pi t\sin t\,\mathrm dt
+  -\int_\pi^{2\pi}t\sin t\,\mathrm dt
+ =\boxed{4\pi}.
+\]
+（2）当 $N$ 为正整数时，
+\[
+ \int_0^{N\pi}t|\sin t|\,\mathrm dt
+ =\sum_{k=1}^N(2k-1)\pi=N^2\pi.
+\]
+若 $N\pi\le x<(N+1)\pi$，由正性，
+\[
+ \frac{N^2\pi}{(N+1)^2\pi^2}
+ \le\frac{\int_0^xt|\sin t|\,\mathrm dt}{x^2}
+ \le\frac{(N+1)^2\pi}{N^2\pi^2}.
+\]
+两侧随 $N\to\infty$ 都趋于 $1/\pi$，
+故极限为 $\boxed{1/\pi}$。
+
+\origexample{3.25}{113--114}
+（湖南大学2021年竞赛题）设 $f,g$ 在 $[a,b]$
+连续，$f(x)\ge0$，$g(x)>0$。证明
+\[
+ \lim_{n\to\infty}
+ \left(\int_a^b[f(x)]^ng(x)\,\mathrm dx\right)^{1/n}
+ =\max_{x\in[a,b]}f(x).
+\]
+\origsolution
+以下取非退化区间 $a<b$；若允许 $a=b$，
+取 $f=g=1$ 即知原结论并不普遍成立。
+令 $M=\max_{[a,b]}f$。若 $M=0$，立即成立。
+若 $M>0$，上界为
+\[
+ \left(\int_a^bf^ng\right)^{1/n}
+ \le M\left(\int_a^bg\right)^{1/n}\to M.
+\]
+对任意 $\varepsilon\in(0,M)$，
+利用连续性及最大值点，在正长度子区间 $J$
+上有 $f(x)>M-\varepsilon$。
+因 $g>0$ 连续，有 $\int_Jg>0$，从而
+\[
+ \left(\int_a^bf^ng\right)^{1/n}
+ \ge(M-\varepsilon)\left(\int_Jg\right)^{1/n}
+ \to M-\varepsilon.
+\]
+任意 $\varepsilon$ 夹逼即得结论。
+
+\origexample{3.26}{114}
+（北京市1988年竞赛题）求双指标极限
+\[
+ \lim_{\substack{m\to\infty\\n\to\infty}}
+ \sum_{i=1}^m\sum_{j=1}^n
+ \frac{(-1)^{i+j}}{i+j}.
+\]
+\origsolution
+因 $1/(i+j)=\int_0^1x^{i+j-1}\,\mathrm dx$，
+有限求和后可交换次序：
+\[
+ S_{m,n}
+ =\int_0^1\frac1x
+ \left(\sum_{i=1}^m(-x)^i\right)
+ \left(\sum_{j=1}^n(-x)^j\right)\mathrm dx.
+\]
+几何级数给出
+\[
+ S_{m,n}=\int_0^1\frac{x[1-(-x)^m][1-(-x)^n]}
+ {(1+x)^2}\,\mathrm dx.
+\]
+为直接验证双指标极限而不依赖先后取极限，
+展开乘积并估计误差：
+\[
+ \left|S_{m,n}-\int_0^1\frac{x}{(1+x)^2}\,\mathrm dx\right|
+ \le\int_0^1(x^{m+1}+x^{n+1}+x^{m+n+1})\,\mathrm dx
+ =\frac1{m+2}+\frac1{n+2}+\frac1{m+n+2}.
+\]
+右侧在 $m,n$ 独立趋于无穷时趋于零，故
+\[
+ \lim S_{m,n}=\int_0^1\frac{x}{(1+x)^2}\,\mathrm dx
+ =\left[\ln(1+x)+\frac1{1+x}\right]_0^1
+ =\boxed{\ln2-\frac12}.
+\]
+% SOURCE-PART chapters/40-topic3-examples-3-27-to-3-30.tex ce0a6e8ce672b1e2c0d2e34e1962f14bbe80f3c6
+% 陈仲2024，专题3原例3.27--3.30，PDF物理页114--117。
+\subsection{3.2.4\quad 应用积分中值定理解题}
+
+\origexample{3.27}{114--115}
+（全国2020年决赛题）设 $f$ 在 $[0,1]$ 具有
+连续导数，满足
+\[
+ \int_0^1f(x)\,\mathrm dx=\frac52,\qquad
+ \int_0^1xf(x)\,\mathrm dx=\frac32.
+\]
+证明存在 $\xi\in(0,1)$ 使 $f'(\xi)=3$。
+\origsolution
+令 $H(x)=x(1-x)[f'(x)-3]$。
+由分部积分，
+\[
+ \begin{aligned}
+ \int_0^1H(x)\,\mathrm dx
+ &=\int_0^1x(1-x)\,\mathrm d[f(x)-3x]\\
+ &=-\int_0^1(1-2x)[f(x)-3x]\,\mathrm dx\\
+ &=-\frac52+2\cdot\frac32+
+ 3\int_0^1x(1-2x)\,\mathrm dx=0.
+ \end{aligned}
+\]
+若 $f'(x)-3$ 在 $(0,1)$ 内无零点，
+由连续性必恒正或恒负；由于 $x(1-x)>0$，
+$H$ 在开区间内同样具有严格固定符号，
+其积分不可能为零。故确有
+$\xi\in(0,1)$ 使 $f'(\xi)=3$。
+这样避免仅凭端点 $H(0)=H(1)=0$ 误判内点存在。
+
+\origexample{3.28}{115--116}
+（同济大学2013年竞赛题）设 $f\in C[a,b]$，
+且
+\[
+ \int_a^b x^k f(x)\,\mathrm dx=0
+ \qquad(k=0,1,\ldots,n).
+\]
+证明 $f$ 在 $(a,b)$ 至少有 $n+1$ 个
+互不相同的零点。
+\origsolution
+设 $a<b$，若 $f$ 有无穷多个内点零点，
+结论直接成立。反设内点零点至多 $n$ 个。
+这些有限零点将开区间划分为若干无零点的区间，
+$f$ 在各区间恒正或恒负。把相邻区间符号相反的
+零点记为 $c_1<\cdots<c_r$（$r\le n$）。
+令 $P(x)=\prod_{j=1}^r(x-c_j)$
+（若 $r=0$ 则取 $P\equiv1$），
+并选择其整体符号，使 $P(x)f(x)\ge0$。
+在 $f$ 不为零的某个非退化小区间，
+$P f>0$，故
+$\int_a^bP(x)f(x)\,\mathrm dx>0$。
+但 $P$ 的次数不超过 $n$，
+根据题设各矩为零，
+$\int_a^bPf=0$，矛盾。
+所以“内点零点至多 $n$ 个”的假设不成立，
+即 $f$ 至少有 $n+1$ 个互异内点零点。
+\origcomment
+上述反证只针对内点零点有限且至多 $n$ 个的
+情形。若零点无限多，原题结论直接成立，
+但不能由零点无限多直接断言变号次数。
+例如 $f\equiv0$ 满足全部矩条件，
+却没有严格变号点。故原题的零点结论
+不能无条件改写为严格变号结论。
+
+\origexample{3.29}{116}
+（江苏省2004年竞赛题）设 $f$ 在 $[a,b]$
+连续、在 $(a,b)$ 可导，且
+\[
+ f(a)=a,\qquad
+ \int_a^bf(x)\,\mathrm dx=\frac12(b^2-a^2).
+\]
+证明存在 $\xi\in(a,b)$ 使
+$f'(\xi)=f(\xi)-\xi+1$。
+\origsolution
+由积分条件，连续函数 $f(x)-x$ 的积分为零，
+故存在 $c\in(a,b)$ 使 $f(c)=c$。
+构造 $F(x)=e^{-x}[f(x)-x]$，
+则 $F(a)=F(c)=0$。
+由罗尔定理存在 $\xi\in(a,c)$ 使
+$F'(\xi)=0$。而
+\[
+ F'(x)=e^{-x}[f'(x)-1-f(x)+x],
+\]
+所以 $f'(\xi)=f(\xi)-\xi+1$。
+
+\origexample{3.30}{116--117}
+（江苏省2022年竞赛题）
+（1）设 $f,g$ 在 $[a,b]$ 连续，$g(x)\ge0$，
+证明存在 $\xi\in[a,b]$ 满足
+\[
+ \int_a^bf(x)g(x)\,\mathrm dx
+ =f(\xi)\int_a^bg(x)\,\mathrm dx.
+\]
+（2）求
+$\displaystyle\lim_{n\to\infty}\int_0^\pi
+ x^{2022}|\sin nx|\,\mathrm dx$。
+\origsolution
+（1）令 $m=\min f,M=\max f$，
+有 $mg(x)\le f(x)g(x)\le Mg(x)$。
+积分后若 $G=\int_a^bg>0$，则
+\[
+ m\le\frac{\int_a^bfg}{G}\le M,
+\]
+由连续函数介值定理存在所需 $\xi$。
+若 $G=0$，则 $\int fg=0$，任取 $\xi$ 即得。
+
+（2）$|\sin t|$ 为周期 $\pi$ 的可积函数，
+其周期平均值为
+$\mu=\pi^{-1}\int_0^\pi\sin t\,\mathrm dt=2/\pi$。
+对任意连续 $h$，将 $[0,\pi]$ 等分成 $n$ 个
+长为 $\pi/n$ 的小区间，记左端点 $x_k=k\pi/n$（$0\le k<n$），
+连续模 $\omega_h(\delta)=
+\sup_{|s-t|\le\delta}|h(s)-h(t)|$。
+各段上 $|\sin(nx)|$ 的积分均为 $2/n$，所以
+\[
+ \left|\int_0^\pi h(x)|\sin(nx)|\,\mathrm dx
+ -\frac2n\sum_{k=0}^{n-1}h(x_k)\right|
+ \le2\omega_h(\pi/n).
+\]
+而左端点黎曼和的误差亦不超过
+$\pi\omega_h(\pi/n)$，故
+\[
+ \left|\int_0^\pi h(x)|\sin(nx)|\,\mathrm dx
+ -\frac2\pi\int_0^\pi h(x)\,\mathrm dx\right|
+ \le4\omega_h(\pi/n)\longrightarrow0.
+\]
+令 $h(x)=x^{2022}$，得到
+\[
+ \boxed{\lim_{n\to\infty}\int_0^\pi x^{2022}
+ |\sin(nx)|\,\mathrm dx
+ =\frac{2\pi^{2022}}{2023}}.
+\]
+% SOURCE-PART chapters/41-topic3-examples-3-31-to-3-38.tex aab0f440c642a33de10e8d8b8bab2e04781e688c
+% 陈仲（2024）专题3例3.31--3.38，原扫描PDF物理页117--121。
+% 按扫描原题号转录并补独立证明；非所有页面文字逐字转录。
+\subsection{3.2.5\quad 变限的定积分的应用}
+
+\origexample{3.31}{117--118}
+（全国2020年考研题）当 $x\to0^+$ 时，
+求下列无穷小中阶数最高的一项：
+\[
+ \begin{array}{ll}
+ \mathrm A:\ \int_0^x(e^{t^2}-1)\,\mathrm dt,&
+ \mathrm B:\ \int_0^x\ln(1+\sqrt{t^3})\,\mathrm dt,\\
+ \mathrm C:\ \int_0^{\sin x}\sin(t^2)\,\mathrm dt,&
+ \mathrm D:\ \int_0^{1-\cos x}\sqrt{\sin(t^3)}\,\mathrm dt.
+ \end{array}
+\]
+\origsolution
+利用初等函数零点展开与积分等价无穷小，
+\[
+ \mathrm A\sim\frac{x^3}{3},\quad
+ \mathrm B\sim\frac25x^{5/2},\quad
+ \mathrm C\sim\frac{x^3}{3}.
+\]
+对 D，$\sqrt{\sin(t^3)}\sim t^{3/2}$，
+且 $1-\cos x\sim x^2/2$，所以
+\[
+ \mathrm D\sim\frac25(1-\cos x)^{5/2}
+ \sim\frac{x^5}{5\cdot2^{3/2}}.
+\]
+因此阶数最大的是
+$\boxed{\mathrm D\ (5\text{阶})}$。
+
+\origexample{3.32}{118}
+（全国2021年初赛题）设 $f$ 连续、$f(0)\ne0$，
+求
+\[
+ \lim_{x\to0}
+ \frac{2\int_0^x(x-t)f(t)\,\mathrm dt}
+ {x\int_0^xf(x-t)\,\mathrm dt}.
+\]
+\origsolution
+令 $t=xu$，则对 $x\ne0$，
+\[
+ \int_0^x(x-t)f(t)\,\mathrm dt
+ =x^2\int_0^1(1-u)f(xu)\,\mathrm du,
+\]
+而
+$\int_0^xf(x-t)\,\mathrm dt=x\int_0^1f(xu)\,\mathrm du$。
+由 $f$ 在零点连续，
+\[
+ \lim_{x\to0}
+ \frac{2\int_0^1(1-u)f(xu)\,\mathrm du}
+ {\int_0^1f(xu)\,\mathrm du}
+ =\frac{2f(0)\int_0^1(1-u)\,\mathrm du}{f(0)}
+ =\boxed1.
+\]
+
+\origexample{3.33}{118--119}
+（江苏省2000年竞赛题）设 $f(x)=x$，并定义
+\[
+ g(x)=\begin{cases}
+ \sin x,&0\le x\le\pi/2,\\
+ 0,&x>\pi/2.
+ \end{cases}
+\]
+求
+$F(x)=\int_0^x f(t)g(x-t)\,\mathrm dt$（$x\ge0$）。
+\origsolution
+换元 $u=x-t$，
+\[
+ F(x)=\int_0^x(x-u)g(u)\,\mathrm du
+ =\int_0^{\min(x,\pi/2)}(x-u)\sin u\,\mathrm du.
+\]
+直接积分，
+\[
+ \int_0^c(x-u)\sin u\,\mathrm du
+ =x(1-\cos c)+c\cos c-\sin c.
+\]
+分别令 $c=x$ 或 $c=\pi/2$，得
+\[
+ \boxed{F(x)=
+ \begin{cases}
+ x-\sin x,&0\le x\le\pi/2,\\
+ x-1,&x>\pi/2.
+ \end{cases}}
+\]
+
+\origexample{3.34}{119}
+（全国2009年初赛题）设 $f$ 连续，
+$g(x)=\int_0^1f(xt)\,\mathrm dt$，
+且 $\lim_{x\to0}f(x)/x=A$（$A$ 为常数）。
+求 $g'(x)$，并讨论 $g'$ 在 $x=0$ 的连续性。
+\origsolution
+由条件 $f(0)=0$。当 $x\ne0$ 时换元，
+\[
+ g(x)=\frac1x\int_0^xf(u)\,\mathrm du,
+\quad
+ g'(x)=\frac{xf(x)-\int_0^xf(u)\,\mathrm du}{x^2}.
+\]
+又 $g(0)=0$。由 $f(u)/u\to A$，
+$\int_0^xf(u)\,\mathrm du=\frac12Ax^2+o(x^2)$，
+所以
+\[
+ g'(0)=\lim_{x\to0}\frac{g(x)}x=\boxed{\frac A2}.
+\]
+而上式表明当 $x\to0$ 时
+\[
+ g'(x)=\frac{f(x)}x-
+ \frac1{x^2}\int_0^xf(u)\,\mathrm du
+ \to A-\frac A2=\frac A2=g'(0).
+\]
+故 $g'$ 在零点连续。
+
+\origexample{3.35}{119--120}
+（浙江省2017年竞赛题）设 $f$ 连续，且
+$f(x+2)-f(x)=\sin x$、
+$\int_0^2f(x)\,\mathrm dx=0$。
+求 $\int_1^3f(x)\,\mathrm dx$。
+\origsolution
+令 $H(x)=\int_x^{x+2}f(t)\,\mathrm dt$，
+则 $H(0)=0$，并且
+\[
+ H'(x)=f(x+2)-f(x)=\sin x.
+\]
+因此
+$H(1)-H(0)=\int_0^1\sin x\,\mathrm dx=1-\cos1$，
+故
+$\boxed{\int_1^3f(x)\,\mathrm dx=1-\cos1}$。
+
+\origexample{3.36}{120}
+（浙江省2002年竞赛题）设 $f$ 在 $x>-1$ 连续，
+并满足
+\[
+ f(x)\left(1+\int_0^xf(t)\,\mathrm dt\right)
+ =\frac{x\,e^x}{2(1+x)^2}.
+\]
+求 $f(x)$。
+\origsolution
+令 $F(x)=1+\int_0^xf(t)\,\mathrm dt$，
+则 $F(0)=1,F'=f$，方程成为
+$(F^2)'=x e^x/(1+x)^2$。
+利用
+\[
+ \frac{\mathrm d}{\mathrm dx}\frac{e^x}{1+x}
+ =\frac{x e^x}{(1+x)^2},
+\]
+积分得 $F(x)^2=e^x/(1+x)$。
+由 $F(0)=1$ 和连续性，在连通区间 $x>-1$
+有 $F(x)=\sqrt{e^x/(1+x)}$。
+故
+\[
+ \boxed{f(x)=F'(x)=\frac{x\sqrt{e^x}}{2(1+x)^{3/2}}}.
+\]
+
+\origexample{3.37}{120--121}
+（江苏省2019年竞赛题）设 $f\in C[a,b]$，
+在 $(a,b)$ 二阶可导，且
+\[
+ \int_a^bf(x)\,\mathrm dx=(b-a)f\left(\frac{a+b}2\right).
+\]
+证明存在 $\xi\in(a,b)$ 使 $f''(\xi)=0$。
+\origsolution
+构造
+\[
+ H(x)=\int_a^xf(t)\,\mathrm dt
+ -(x-a)f\left(\frac{a+x}2\right).
+\]
+有 $H(a)=H(b)=0$，
+由罗尔定理存在 $c\in(a,b)$ 使 $H'(c)=0$。
+直接求导得到
+\[
+ f(c)-f\left(\frac{a+c}2\right)
+ =\frac{c-a}2 f'\left(\frac{a+c}2\right).
+\]
+而对 $f$ 在 $[(a+c)/2,c]$ 使用中值定理，
+存在 $d\in((a+c)/2,c)$ 使
+\[
+ f(c)-f\left(\frac{a+c}2\right)
+ =\frac{c-a}2f'(d).
+\]
+因此 $f'((a+c)/2)=f'(d)$；
+再对 $f'$ 应用罗尔定理即得 $\xi$ 使
+$f''(\xi)=0$。
+
+\origexample{3.38}{121}
+（全国2018年决赛题）设 $f\in C[0,1]$，
+$A=\int_0^1f(x)\,\mathrm dx\ne0$。
+证明存在 $0<x_1<x_3<x_2<1$，使
+\[
+ \frac\pi8A
+ =x_3\left[\frac1{1+x_1^2}\int_0^{x_1}f(x)\,\mathrm dx
+ +f(x_1)\arctan x_1\right]
+\]
+以及
+\[
+ \frac\pi8A
+ =(1-x_3)\left[\frac1{1+x_2^2}\int_0^{x_2}f(x)\,\mathrm dx
+ +f(x_2)\arctan x_2\right].
+\]
+\origsolution
+令
+$F(x)=\arctan x\int_0^xf(t)\,\mathrm dt$，
+则 $F(0)=0$，
+$F(1)=(\pi/4)A\ne0$。
+连续性与介值定理给出
+$x_3\in(0,1)$ 使 $F(x_3)=(\pi/8)A$。
+在 $[0,x_3]$、$[x_3,1]$
+分别用中值定理，得到
+$0<x_1<x_3<x_2<1$，满足
+\[
+ F(x_3)-F(0)=x_3F'(x_1),\qquad
+ F(1)-F(x_3)=(1-x_3)F'(x_2).
+\]
+注意
+\[
+ F'(x)=\frac1{1+x^2}\int_0^xf(t)\,\mathrm dt
+ +f(x)\arctan x.
+\]
+将两段相同的增量 $(\pi/8)A$ 代入，即证。
+% SOURCE-PART chapters/43-topic3-example-3-39.tex d342674c4b6cee3ddd2257f10f4cf086ce1b8c3a
+% 陈仲2024，专题3例3.39，原扫描PDF物理页122。
+% 原题f''(x)>0按其定义邻域内每个x成立，包括x=0；
+% 这个条件推出f''(0)>0，不能省掉后直接使用二次泰勒等价式。
+\origexample{3.39}{122}
+（北京市1992年与2008年竞赛题）
+设 $f$ 在 $0$ 的邻域具有连续二阶导数，且
+\[
+ f(0)=f'(0)=0,\qquad f''(x)>0
+\]
+在该邻域内成立。记
+\[
+ u(x)=x-\frac{f(x)}{f'(x)}
+\]
+为曲线 $y=f(x)$ 在 $(x,f(x))$ 处切线的横截距。
+求
+\[
+ \lim_{x\to0^+}
+ \frac{\int_0^{u(x)}f(t)\,\mathrm dt}
+ {\int_0^xf(t)\,\mathrm dt}.
+\]
+\origsolution
+由于题设对 $x=0$ 也有 $f''(0)>0$，
+零点泰勒公式给出
+\[
+ f(x)=\frac12f''(0)x^2+o(x^2),\qquad
+ f'(x)=f''(0)x+o(x).
+\]
+故对充分小的 $x>0$，$f'(x)>0$，
+\[
+ \frac{u(x)}x=1-\frac{f(x)}{xf'(x)}
+ \longrightarrow1-\frac12=\frac12.
+\]
+另由
+$\int_0^y f(t)\,\mathrm dt
+ =f''(0)y^3/6+o(y^3)$（$y\to0$），有
+\[
+ \frac{\int_0^{u(x)}f(t)\,\mathrm dt}
+ {\int_0^xf(t)\,\mathrm dt}
+ =\frac{[u(x)]^3}{x^3}(1+o(1))
+ \longrightarrow\boxed{\frac18}.
+\]
+\origcomment
+此题关键是题设的$f''>0$在定义邻域内
+包括零点，因而$f''(0)>0$。
+若只知$x>0$时$f''(x)>0$而不要求$f''(0)>0$，
+则不能直接得到上述普遍极限：
+例如$f(x)=x^4$给出的比例为$(3/4)^5$。
+% SOURCE-PART chapters/42-topic3-examples-3-40-to-3-42.tex 8de2600e48f0d5a84a7ed75390d1a71bb2683c85
+% 陈仲2024，原扫描PDF物理页122--125：例3.40--3.42。
+% 例3.39已单独录入并注明f''(0)>0这一关键条件。
+\subsection{变限积分与定积分计算（续）}
+
+\origexample{3.40}{122--123}
+（全国2010年决赛题）设整数 $n>1$，
+\[
+ F(x)=\int_0^x e^{-t}
+ \left(1+t+\frac{t^2}{2!}+\cdots+\frac{t^n}{n!}\right)\mathrm dt.
+\]
+证明方程 $F(x)=n/2$ 在 $(n/2,n)$ 中至少有一个根。
+\origsolution
+对 $t>0$，有限指数级数
+$\sum_{k=0}^n t^k/k!<e^t$，
+故 $0<F'(t)<1$，从而 $F(n/2)<n/2$。
+为证明另一端的严格不等式，
+设
+$p(t)=t^ne^{-t}/n!$（$t>0$），则
+$\int_0^\infty p(t)\,\mathrm dt=1$，
+且分部积分给出
+\[
+ F'(n)=e^{-n}\sum_{k=0}^n\frac{n^k}{k!}
+ =\int_n^\infty p(t)\,\mathrm dt.
+\]
+对 $0<u<n$，
+\[
+ \frac{p(n+u)}{p(n-u)}
+ =\exp\left(n\ln\frac{n+u}{n-u}-2u\right)>1,
+\]
+因为 $\ln((1+v)/(1-v))>2v$（$0<v<1$）。
+于是
+\[
+ \int_n^\infty p(t)\,\mathrm dt
+ >\int_0^n p(t)\,\mathrm dt,
+\quad\text{故 }F'(n)>\frac12.
+\]
+而 $F''(t)=-p(t)<0$，
+故 $0<t<n$ 时 $F'(t)>F'(n)>1/2$。
+因此
+$F(n)=\int_0^nF'(t)\,\mathrm dt>n/2$。
+由连续性，$F(n/2)<n/2<F(n)$，
+存在 $\xi\in(n/2,n)$ 满足
+$\boxed{F(\xi)=n/2}$。
+
+\origexample{3.41}{124}
+（清华大学1985年竞赛题）求函数
+\[
+ H(x)=\int_0^x
+ \left[1+(x-t)+\frac{(x-t)^2}{2!}+
+ \cdots+\frac{(x-t)^{n-1}}{(n-1)!}\right]e^{nt}\,\mathrm dt
+\]
+关于 $x$ 的 $n$ 阶导数（正整数 $n$）。
+\origsolution
+令
+$f_k(x)=\int_0^x(x-t)^ke^{nt}/k!\,\mathrm dt$
+（$k=0,1,\ldots,n-1$），则 $H=\sum_{k=0}^{n-1}f_k$。
+由莱布尼茨公式，
+$f_k'(x)=f_{k-1}(x)$（$k\ge1$），而
+$f_0'(x)=e^{nx}$。
+因此对 $0\le k\le n-1$，
+\[
+ f_k^{(n)}(x)
+ =f_0^{(n-k)}(x)
+ =n^{n-k-1}e^{nx}.
+\]
+逐项求和，得到
+\[
+ \boxed{H^{(n)}(x)
+ =e^{nx}\sum_{j=0}^{n-1}n^j
+ =(1+n+\cdots+n^{n-1})e^{nx}}.
+\]
+
+\subsection{3.2.6\quad 定积分的计算}
+\origexample{3.42}{124--125}
+（北京市2010年竞赛题）求
+\[
+ I=\int_0^4x(x-1)(x-2)(x-3)(x-4)\,\mathrm dx.
+\]
+\origsolution
+令 $t=x-2$，则积分区域变为 $[-2,2]$，
+而
+\[
+ x(x-1)(x-2)(x-3)(x-4)
+ =(t+2)(t+1)t(t-1)(t-2)
+ =t(t^2-1)(t^2-4).
+\]
+这是关于 $t$ 的奇函数，在对称区间的积分为零，
+故
+$\boxed{I=0}$。
+% SOURCE-PART chapters/44-topic3-examples-3-43-to-3-52.tex eac784a9f8075d4d1e28a54b0a862de25f6e5875
+% 陈仲《高等数学竞赛题解析教程》专题3例3.43--3.52
+% 来源：用户上传的图片扫描PDF物理页125--128；
+% 题设按原扫描核对，解答采用原生LaTeX独立推导。
+\subsection{定积分计算：对称换元与积分方程}
+
+\origexample{3.43}{125}
+（东南大学2019年竞赛题）计算
+\[
+ I=\int_3^9\frac{\sqrt{x-3}}{\sqrt{x-3}+\sqrt{9-x}}\,\mathrm dx.
+\]
+\origsolution
+作对称换元 $x=12-t$，得
+\[
+ I=\int_3^9\frac{\sqrt{9-t}}{\sqrt{9-t}+\sqrt{t-3}}\,\mathrm dt.
+\]
+两表达式相加，$2I=\int_3^9 1\,\mathrm dx=6$，
+故 $\boxed{I=3}$。
+
+\origexample{3.44}{125}
+（精选题）对任意实数 $\lambda$，求
+\[
+ I_\lambda=\int_0^{\pi/2}\frac{\mathrm dx}
+ {1+(\tan x)^\lambda}.
+\]
+\origsolution
+端点取单侧极限，被积函数始终位于 $[0,1]$，
+故作为广义积分收敛。置 $x=\pi/2-t$，
+利用 $\cot^\lambda t=(\tan^\lambda t)^{-1}$，有
+\[
+ I_\lambda=\int_0^{\pi/2}
+ \frac{(\tan t)^\lambda}{1+(\tan t)^\lambda}\,\mathrm dt.
+\]
+与原式相加，$2I_\lambda=\pi/2$，
+所以对所有 $\lambda\in\mathbb R$，
+$\boxed{I_\lambda=\pi/4}$。
+
+\origexample{3.45}{125--126}
+（江苏省1998年竞赛题）连续函数 $f$ 满足
+\[
+ f(x)=x+x^2\int_0^1f(t)\,\mathrm dt
+       +x^3\int_0^2f(t)\,\mathrm dt.
+\]
+求 $f$。
+\origsolution
+记 $A=\int_0^1f(t)\,\mathrm dt$，
+$B=\int_0^2f(t)\,\mathrm dt$，则
+$f(x)=x+Ax^2+Bx^3$。逐项积分得到
+\[
+ A=\frac12+\frac A3+\frac B4,\qquad
+ B=2+\frac83A+4B.
+\]
+解这个线性方程组得 $A=3/8,B=-1$，因此
+$\boxed{f(x)=x+\frac38x^2-x^3}$。
+\origcomment
+此处系数 $A=3/8$，由联立积分条件直接验证，
+不能误写成 $3/2$。
+
+\origexample{3.46}{126}
+（全国2020年决赛题）设 $f'\in C[0,1]$，
+$f(0)=f(1)=0$ 且
+\[
+ \int_0^1[f'(x)]^2\,\mathrm dx
+ -8\int_0^1f(x)\,\mathrm dx+\frac43=0.
+\]
+求 $f$。
+\origsolution
+分部积分并用边界条件，
+$\int_0^1f(x)\,\mathrm dx=-\int_0^1xf'(x)\,\mathrm dx$，
+且 $\int_0^1f'(x)\,\mathrm dx=0$。
+故
+\[
+ \begin{aligned}
+ 0&=\int_0^1([f'(x)]^2+8xf'(x)-4f'(x)+4/3)\,\mathrm dx\\
+ &=\int_0^1[f'(x)+4x-2]^2\,\mathrm dx.
+ \end{aligned}
+\]
+被积函数非负连续，因此恒为零。
+于是 $f'(x)=2-4x$，利用 $f(0)=0$，得
+$\boxed{f(x)=2x-2x^2}$。
+反向核验：该函数满足两个端点条件，
+$\int_0^1[f'(x)]^2\,\mathrm dx=4/3$，
+$\int_0^1 f(x)\,\mathrm dx=1/3$，
+故原等式左端为 $4/3-8/3+4/3=0$。
+配方证明必要性，代回证明存在性，解唯一。
+
+\origexample{3.47}{126--127}
+（江苏省2000年竞赛题）可微函数 $f$ 在 $x>0$
+有定义，其反函数为 $g=f^{-1}$，并满足
+\[
+ \int_1^{f(x)}g(t)\,\mathrm dt
+ =\frac13(x^{3/2}-8).
+\]
+求 $f$。
+\origsolution
+对 $x$ 求导，并利用 $g(f(x))=x$：
+\[
+ xf'(x)=\frac12\sqrt x,\qquad
+ f'(x)=\frac1{2\sqrt x}.
+\]
+故 $f(x)=\sqrt x+C$。原积分有意义要求
+$1$ 属于反函数的定义域（或有相应的端点延拓）。
+在 $x=4$ 时原积分为零。由于反函数
+$g(t)>0$ 在其值域对应的内点成立，
+从 $1$ 到 $f(4)$ 的有向积分为零只能有 $f(4)=1$。
+于是 $C=-1$，得到
+$\boxed{f(x)=\sqrt x-1}$。
+反向核验：该函数严格递增，值域为 $(-1,\infty)$，
+$g(t)=(t+1)^2$，且
+\[
+ \int_1^{\sqrt x-1}(t+1)^2\,\mathrm dt
+ =\frac{x^{3/2}-8}{3}.
+\]
+故所得解满足全部条件并且唯一。
+
+\origexample{3.48}{127}
+（浙江省2020年竞赛题）求
+\[
+ \int_0^1
+ \frac{x^2+6x+3}{(x+3)^2+(x^2+x)^2}\,\mathrm dx.
+\]
+\origsolution
+作换元
+$t=(x^2+x)/(x+3)$，则
+\[
+ \mathrm dt=\frac{x^2+6x+3}{(x+3)^2}\,\mathrm dx,
+\quad t(0)=0,\quad t(1)=\frac12.
+\]
+所以
+\[
+ I=\int_0^{1/2}\frac{\mathrm dt}{1+t^2}
+ =\boxed{\arctan\frac12}.
+\]
+
+\origexample{3.49}{127}
+（江苏省2017年竞赛题）
+$\lfloor u\rfloor$ 表示不超过 $u$ 的最大整数。
+求
+\[
+ \int_{1/6}^{6}\frac1x\left\lfloor\frac1{\sqrt x}
+ \right\rfloor\,\mathrm dx.
+\]
+\origsolution
+令 $t=1/\sqrt x$，$x=t^{-2}$，
+$\mathrm dx/x=-2\,\mathrm dt/t$。于是
+\[
+ I=2\int_{1/\sqrt6}^{\sqrt6}\frac{\lfloor t\rfloor}{t}\,\mathrm dt
+ =2\left[\int_1^2\frac{\mathrm dt}{t}
+       +2\int_2^{\sqrt6}\frac{\mathrm dt}{t}\right]
+ =\boxed{2\ln3}.
+\]
+
+\origexample{3.50}{127}
+（江苏省2006年竞赛题）求
+\[
+ I=\int_0^1\frac{\arctan x}{(1+x)^2}\,\mathrm dx.
+\]
+\origsolution
+分部积分，
+\[
+ I=-\frac\pi8+\int_0^1\frac{\mathrm dx}{(1+x)(1+x^2)}.
+\]
+部分分式分解
+\[
+ \frac1{(1+x)(1+x^2)}
+ =\frac1{2(1+x)}+\frac{1-x}{2(1+x^2)}.
+\]
+故后一积分为
+$\frac12\ln2-\frac14\ln2+\frac\pi8$，
+最终 $\boxed{I=\frac14\ln2}$。
+
+\origexample{3.51}{127--128}
+（江苏省2016年竞赛题）求
+\[
+ I=\int_0^\pi\frac{x\sin^2x}{1+\cos^2x}\,\mathrm dx.
+\]
+\origsolution
+设 $w(x)=\sin^2x/(1+\cos^2x)$，
+则 $w(\pi-x)=w(x)$，所以
+$I=\frac\pi2\int_0^\pi w(x)\,\mathrm dx$。
+又 $w=2/(1+\cos^2x)-1$。
+为避免正切在 $\pi/2$ 的极点，先按对称性折半，
+再在 $[0,\pi/2)$ 令 $t=\tan x$，得
+\[
+ \int_0^\pi\frac{\mathrm dx}{1+\cos^2x}
+ =2\int_0^\infty\frac{\mathrm dt}{t^2+2}
+ =\frac{\pi}{\sqrt2}.
+\]
+故
+\[
+ \boxed{I=\frac{\pi^2}{2}(\sqrt2-1)}.
+\]
+
+\origexample{3.52}{128}
+（全国2013年初赛题）求
+\[
+ I=\int_{-\pi}^\pi
+ \frac{x\sin x\,\arctan(e^x)}{1+\cos^2x}\,\mathrm dx.
+\]
+\origsolution
+由 $\arctan(e^x)+\arctan(e^{-x})=\pi/2$，
+并利用 $x\sin x/(1+\cos^2x)$ 的偶性，
+\[
+ I=\frac\pi4\int_{-\pi}^\pi\frac{x\sin x}{1+\cos^2x}\,\mathrm dx
+ =\frac\pi2\int_0^\pi\frac{x\sin x}{1+\cos^2x}\,\mathrm dx.
+\]
+对后一积分再以 $x\mapsto\pi-x$ 对称换元，
+\[
+ 2\int_0^\pi\frac{x\sin x}{1+\cos^2x}\,\mathrm dx
+ =\pi\int_0^\pi\frac{\sin x}{1+\cos^2x}\,\mathrm dx
+ =\frac{\pi^2}{2},
+\]
+因为 $u=\cos x$ 后最后一个积分为
+$\int_{-1}^1(1+u^2)^{-1}\mathrm du=\pi/2$。
+故 $\boxed{I=\pi^3/8}$。
+% SOURCE-PART chapters/45-topic3-examples-3-53-to-3-58.tex 463a6e722f8d2de3c28e7916826e7cda2d2167c3
+% 陈仲2024，原扫描PDF物理页129--131，专题3例3.53--3.58。
+\subsection{定积分计算：三角对称、分部积分及复合函数}
+
+\origexample{3.53}{129}
+（南京大学1995年竞赛题）
+（1）证明
+\[
+ \int_0^{\pi/4}\ln\sin(x+\pi/4)\,\mathrm dx
+ =\int_0^{\pi/4}\ln\cos x\,\mathrm dx;
+\]
+（2）计算
+$\displaystyle I=\int_0^{\pi/4}\ln(1+\tan x)\,\mathrm dx$。
+\origsolution
+（1）换元 $t=\pi/4-x$，
+$\sin(x+\pi/4)=\cos t$，立即得到第一式。
+（2）由
+\[
+ \ln(1+\tan x)=\tfrac12\ln2+
+ \ln\sin(x+\pi/4)-\ln\cos x,
+\]
+并利用（1）消去后两项的积分，得
+$\boxed{I=\pi\ln2/8}$。
+
+\origexample{3.54}{129}
+（北京市2000年、浙江省2002年竞赛题）求
+\[
+ I=\int_{1/2}^{2}(1+x-x^{-1})e^{x+1/x}\,\mathrm dx.
+\]
+\origsolution
+把被积函数写为
+\[
+ (1+x-x^{-1})e^{x+1/x}
+ =e^{x+1/x}+x\left(e^{x+1/x}\right)'.
+\]
+积分等于乘积的边界值，
+\[
+ I=[xe^{x+1/x}]_{1/2}^{2}
+ =\boxed{\frac32e^{5/2}}.
+\]
+
+\origexample{3.55}{129}
+（江苏省2002年竞赛题）求
+\[
+ I=\int_0^{\pi/2}e^x\frac{1+\sin x}{1+\cos x}
+ \,\mathrm dx.
+\]
+\origsolution
+利用半角恒等式
+\[
+ \frac{1+\sin x}{1+\cos x}
+ =\frac12\left(1+\tan\frac x2\right)^2
+ =\left(\tan\frac x2\right)'
+    +\tan\frac x2.
+\]
+故被积函数为
+$\left(e^x\tan(x/2)\right)'$。
+由上下限得到
+$\boxed{I=e^{\pi/2}}$。
+
+\origexample{3.56}{130}
+（江苏省2022年竞赛题）已知 $f$ 的一个原函数为
+\[
+ F(x)=x\sqrt{1-x^2}+x^2+\arcsin x,
+\]
+求 $\displaystyle\int_0^1\frac{x^4}{f(x)}\,\mathrm dx$。
+\origsolution
+求导得
+\[
+ f(x)=F'(x)=2(x+\sqrt{1-x^2})\qquad(0<x<1).
+\]
+右端连续延拓至 $[0,1]$，且处处为正。
+若需核验 $F$ 在 $1$ 的左导数，先在 $[x,1]$
+用中值定理，再令 $x\to1^-$，由内点导数极限
+得到左导数为 $2$。这避免分别代入两个在端点
+具有奇性的导数项。
+令所求为 $I$，并作 $x=\sin t$：
+\[
+ I=\frac12\int_0^{\pi/2}
+ \frac{\sin^4t\cos t}{\sin t+\cos t}\,\mathrm dt.
+\]
+再作 $t\mapsto\pi/2-t$，将两种表达式相加，
+\[
+ 2I=\frac12\int_0^{\pi/2}
+ \frac{\sin t\cos t(\sin^3t+\cos^3t)}
+ {\sin t+\cos t}\,\mathrm dt.
+\]
+因
+$(a^3+b^3)/(a+b)=a^2-ab+b^2=1-ab$
+（当 $a=\sin t,b=\cos t$），于是
+\[
+ I=\frac14\int_0^{\pi/2}
+ [\sin t\cos t-\sin^2t\cos^2t]\,\mathrm dt
+ =\boxed{\frac18-\frac\pi{64}}.
+\]
+
+\origexample{3.57}{130--131}
+（厦门大学2018年竞赛题）求
+\[
+ I=\int_0^1\arctan x\,\ln(1+x^2)\,\mathrm dx.
+\]
+\origsolution
+取 $u=\arctan x$，
+$\mathrm dv=\ln(1+x^2)\,\mathrm dx$，
+其原函数为
+\[
+ v=x\ln(1+x^2)-2x+2\arctan x.
+\]
+由分部积分，
+\[
+ \begin{aligned}
+ I
+ &=[uv]_0^1-\int_0^1\frac{v(x)}{1+x^2}\,\mathrm dx\\
+ &=\frac\pi4\left(\ln2-2+\frac\pi2\right)
+   -\int_0^1\frac{x\ln(1+x^2)}{1+x^2}\,\mathrm dx\\
+ &\qquad
+   +2\int_0^1\frac{x}{1+x^2}\,\mathrm dx
+   -2\int_0^1\frac{\arctan x}{1+x^2}\,\mathrm dx\\
+ &=\frac\pi4(\ln2-2)+\frac{\pi^2}{8}
+   -\frac14\ln^22+\ln2-\frac{\pi^2}{16}\\
+ &=\frac\pi4(\ln2-2)-\frac14\ln^22
+   +\ln2+\frac{\pi^2}{16}.
+ \end{aligned}
+\]
+特别地，
+\[
+ \int_0^1\frac{\arctan x}{1+x^2}\,\mathrm dx
+ =\left[\frac12(\arctan x)^2\right]_0^1
+ =\frac{\pi^2}{32}.
+\]
+所以答案为
+$\boxed{\frac\pi4(\ln2-2)-\frac14\ln^22+\ln2+\frac{\pi^2}{16}}$。
+\origcomment
+先前编校稿的分部积分中漏写端点项
+$\pi^2/8$，并把 $-2\int\arctan x/(1+x^2)$
+误写为正号，两处错误恰好抵消，
+使最终数值碰巧正确。现已改成每一步
+都可逐项微分和复算的严格推导。
+
+\origexample{3.58}{131}
+（江苏省2016年竞赛题）定义
+\[
+ f(x)=\int_0^x\frac{\ln(1+t)}{1+t^2}\,\mathrm dt,
+\]
+求 $\displaystyle I=\int_0^1xf(x)\,\mathrm dx$。
+\origsolution
+分部积分给出
+\[
+ I=\frac12f(1)-\frac12\int_0^1x^2f'(x)\,\mathrm dx
+ =f(1)-\frac12\int_0^1\ln(1+x)\,\mathrm dx
+ =f(1)-\ln2+\frac12.
+\]
+再令 $x=\tan u$，
+\[
+ f(1)=\int_0^{\pi/4}\ln(1+\tan u)\,\mathrm du
+ =\frac\pi8\ln2,
+\]
+其中最后一步由例3.53的对称换元得到。
+所以
+$\boxed{I=\frac\pi8\ln2-\ln2+\frac12}$。
+% SOURCE-PART chapters/46-topic3-examples-3-59-to-3-65.tex ff9d0e1ea117282bb64e045ffbc2ca6b1017ee4d
+% 陈仲2024，源PDF物理页131--136，专题三例3.59--3.65。
+% 保留原书题号和主要公式，解析为独立可编辑LaTeX。
+\subsection{三角正交、积分与数列、积分不等式}
+
+\origexample{3.59}{131--132}
+（浙江省2016年竞赛题）记
+$y_n(x)=\cos(n\arccos x)$（$n=0,1,\ldots$）。
+（1）当 $m\ne n$ 时证明
+\[
+ \int_{-1}^1\frac{y_m(x)y_n(x)}{\sqrt{1-x^2}}\,\mathrm dx=0;
+\]
+（2）求系数 $c_n$，使
+$\displaystyle e^{\arccos x}=\sum_{n=0}^\infty c_ny_n(x)$。
+\origsolution
+令 $x=\cos t$，$t\in[0,\pi]$，
+被积式变成 $\int_0^\pi\cos(mt)\cos(nt)\,\mathrm dt$，
+由余弦正交性，$m\ne n$ 时为零。
+对于第（2）问，令 $g(t)=e^t$，
+其在 $[0,\pi]$ 的余弦级数系数为
+\[
+ c_0=\frac1\pi\int_0^\pi e^t\,\mathrm dt
+ =\boxed{\frac{e^\pi-1}{\pi}},
+\]
+\[
+ c_n=\frac2\pi\int_0^\pi e^t\cos(nt)\,\mathrm dt
+ =\boxed{\frac{2[(-1)^ne^\pi-1]}{\pi(1+n^2)}}
+ \qquad(n\ge1).
+\]
+将 $e^t$ 在 $[0,\pi]$ 偶延拓为 $e^{|t|}$
+并作 $2\pi$ 周期延拓。该周期函数连续且分段光滑，
+由傅里叶级数的狄利克雷收敛定理，级数在每一点
+（包括 $0,\pi$）均收敛于函数值。
+另外 $c_n=O(n^{-2})$，由 Weierstrass 判别法
+知余弦级数绝对一致收敛，
+故还原 $t=\arccos x$ 即得所求。
+
+\origexample{3.60}{132--133}
+（全国2020年初赛题）记
+$\lfloor x+1\rfloor$ 为不超过 $x+1$ 的最大整数。
+定义
+\[
+ f(n)=\sum_{m=1}^{n}\int_0^m
+ \cos\left(\frac{2\pi n\lfloor x+1\rfloor}{m}\right)
+ \,\mathrm dx,\qquad n\in\mathbb N.
+\]
+证明 $f(n)$ 等于 $n$ 的全部正因子之和，并求 $f(2021)$。
+\origsolution
+记第 $m$ 项为 $a_m$，则区间 $[j-1,j)$ 上
+$\lfloor x+1\rfloor=j$（$j=1,\ldots,m$），从而
+\[
+ a_m=\sum_{j=1}^m\cos\frac{2\pi nj}{m}.
+\]
+若 $m\mid n$，每项为1，故 $a_m=m$。
+否则取 $z=e^{2\pi i n/m}\ne1$，且 $z^m=1$，
+则
+$\sum_{j=1}^m z^j=z(1-z^m)/(1-z)=0$。
+取实部得 $a_m=0$。
+因此 $f(n)=\sum_{m\mid n}m$。
+因 $2021=43\cdot47$，
+其正因子为 $1,43,47,2021$，
+故 $\boxed{f(2021)=2112}$。
+
+\origexample{3.61}{133--134}
+（东南大学2016年竞赛题）
+对正整数 $n$，证明
+\[
+ I_n=\int_0^{\pi/2}\cos^nx\sin(nx)\,\mathrm dx
+ =\frac1{2^{n+1}}\sum_{k=1}^n\frac{2^k}{k}.
+\]
+\origsolution
+对 $\sin(nx)$ 作分部积分，得
+\[
+ I_n=\frac1n-J_n,\qquad
+ J_n=\int_0^{\pi/2}\cos^{n-1}x\sin x\cos(nx)\,\mathrm dx.
+\]
+再由
+$\sin((n-1)x)=\sin(nx)\cos x-\cos(nx)\sin x$，
+有 $I_{n-1}=I_n-J_n$。消去 $J_n$ 得递推关系
+\[
+ 2I_n=\frac1n+I_{n-1}\quad(n\ge2).
+\]
+而 $I_1=\int_0^{\pi/2}\sin x\cos x\,\mathrm dx=1/2$。
+将递推式乘以 $2^{n-1}$，由 $n=2$ 起累加，
+\[
+ 2^nI_n=1+\sum_{k=2}^n\frac{2^{k-1}}k
+ =\frac12\sum_{k=1}^n\frac{2^k}{k}.
+\]
+移项即证。
+
+\origexample{3.62}{134--135}
+（东南大学2018年竞赛题）定义
+\[
+ I_n=\int_0^{\pi/2}\frac{\sin^2(nt)}{\sin t}\,\mathrm dt,
+ \qquad n\ge1.
+\]
+证明数列 $x_n=2I_n-\ln n$ 存在有限极限。
+\origsolution
+平方差和积化和差给出
+\[
+ I_n-I_{n-1}
+ =\int_0^{\pi/2}\sin((2n-1)t)\,\mathrm dt
+ =\frac1{2n-1}.
+\]
+因 $I_1=1$，所以
+$I_n=\sum_{k=1}^n(2k-1)^{-1}$。
+于是
+\[
+ x_{n+1}-x_n=\frac2{2n+1}
+ -\ln\left(1+\frac1n\right)<0,
+\]
+其中严格不等式来自严格凸函数 $1/t$ 在
+$[n,n+1]$ 上的中点积分不等式：
+$\ln(1+1/n)=\int_n^{n+1}\mathrm dt/t>1/(n+1/2)$。
+另一方面
+\[
+ 2I_n=\sum_{k=1}^n\frac2{2k-1}
+ >\sum_{k=1}^n\int_{2k-1}^{2k+1}\frac{\mathrm dt}{t}
+ =\ln(2n+1).
+\]
+故 $x_n>\ln((2n+1)/n)>0$。
+单调递减且有下界，极限有限存在。
+进一步记 $H_n=\sum_{k=1}^n1/k$，则
+\[
+ x_n=2H_{2n}-H_n-\ln n
+ =2\ln2+2(H_{2n}-\ln(2n))-(H_n-\ln n).
+\]
+用 Euler 常数 $\gamma=\lim_{n\to\infty}(H_n-\ln n)$
+的定义，即得极限为 $2\ln2+\gamma$。
+
+\subsection{3.2.7\quad 积分不等式的证明}
+
+\origexample{3.63}{135}
+（全国2018年初赛题）设 $f$ 在 $[0,1]$
+连续且严格正，证明
+\[
+ \int_0^1\ln f(x)\,\mathrm dx
+ \le\ln\left(\int_0^1f(x)\,\mathrm dx\right).
+\]
+\origsolution
+由 $\ln$ 的凹性与 Jensen 积分不等式，
+\[
+ \int_0^1\ln f(x)\,\mathrm dx
+ \le\ln\left(\int_0^1f(x)\,\mathrm dx\right).
+\]
+等号当且仅当 $f$ 为常数。
+亦可由黎曼和上使用算术—几何平均不等式，
+再令网格趋零得到。
+
+\origexample{3.64}{135--136}
+（全国2014年决赛题）设 $f\in C[0,1]$，
+$\int_0^1f(x)\,\mathrm dx=1$。
+求
+\[
+ I[f]=\int_0^1(1+x^2)f^2(x)\,\mathrm dx
+\]
+的最小值及取到最小值的 $f$。
+\origsolution
+柯西—施瓦茨不等式给出
+\[
+ 1=\left(\int_0^1\sqrt{1+x^2}\,f(x)
+ \frac{\mathrm dx}{\sqrt{1+x^2}}\right)^2
+ \le I[f]\int_0^1\frac{\mathrm dx}{1+x^2}
+ =\frac\pi4I[f].
+\]
+所以 $I[f]\ge4/\pi$。
+等号当且仅当
+$\sqrt{1+x^2}f(x)$ 与 $(1+x^2)^{-1/2}$
+成比例，即 $f(x)=C/(1+x^2)$。
+由积分约束 $C=4/\pi$，故
+\[
+ \boxed{\min I[f]=4/\pi,\qquad
+ f(x)=\frac4{\pi(1+x^2)}}.
+\]
+
+\origexample{3.65}{136--137}
+（江苏省2017年竞赛题）设连续函数 $f$
+在 $[a,b]$ 单调增加，$a<b$。
+对任意正整数 $n$，证明
+\[
+ \int_a^b\left(\frac{b-x}{b-a}\right)^n
+ f(x)\,\mathrm dx
+ \le\frac1{n+1}\int_a^bf(x)\,\mathrm dx.
+\]
+\origsolution
+令 $L=b-a>0$，取
+$w(x)=((b-x)/L)^n$；$w$ 单调递减，
+而 $f$ 单调增加。
+对任意 $x,y\in[a,b]$，
+$(f(x)-f(y))(w(x)-w(y))\le0$。
+对正方形 $[a,b]^2$ 积分并展开，得到
+\[
+ 2L\int_a^b fw-2\left(\int_a^b f\right)
+ \left(\int_a^b w\right)\le0.
+\]
+这就是本题所需的反向 Chebyshev 积分不等式，故
+\[
+ \frac1L\int_a^bf(x)w(x)\,\mathrm dx
+ \le\left(\frac1L\int_a^bf(x)\,\mathrm dx\right)
+    \left(\frac1L\int_a^bw(x)\,\mathrm dx\right).
+\]
+又
+$\int_a^bw(x)\,\mathrm dx=L/(n+1)$，
+故整理即得。
+因 $n\ge1$，$w$ 严格递减；若 $f$ 非常数，
+存在两段正长度子区间使上述乘积严格为负，
+故等号当且仅当 $f$ 恒为常数。
