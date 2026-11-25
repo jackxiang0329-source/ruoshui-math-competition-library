@@ -22,7 +22,95 @@
 \mainmatter
 
 \part{基础篇}
-\setcounter{chapter}{1}
+\chapter{知识点}
+\section{极限与连续}
+\src{16--18（印刷3--5页）}
+本节按原书七个主题及补充知识顺序编排，为校勘后的知识摘要，不计入题号。
+\subsection{一元函数与极限}
+一元函数的基本性质包括奇偶性、单调性、有界性、周期性；常见表示包括初等函数、复合函数、反函数、参数式、隐函数及分段函数。反函数存在须限制在一一对应的定义域上。
+数列收敛于 $A$ 指任意 $\varepsilon>0$，存在正整数 $N$，使 $n>N$ 时 $|x_n-A|<\varepsilon$。收敛数列的极限唯一，数列有界；若 $A>0$（或 $A<0$），则从某项起各项同号。
+函数极限分别考察 $x\to x_0,x_0^+,x_0^-,+\infty,-\infty,\infty$（最后一种表示 $|x|\to\infty$）。在两侧均有定义域聚点时，双侧极限存在当且仅当两个单侧极限存在且相等；无穷远的双向极限同理。有限极限唯一，函数在相应去心邻域（或充分远处）有界，且有非零有限极限时最终保号。
+\subsection{存在性判别与无穷小}
+夹逼原理：若最终有 $y_n\le x_n\le z_n$，且 $y_n,z_n$ 均趋 $A$，则 $x_n\to A$。函数极限同理。
+单调有界原理：单调递增且有上界的实数列收敛于其上确界，单调递减且有下界的实数列收敛于其下确界。PDF17的同名定理误印成前一页的函数局部有界性，特此校正。
+在给定极限过程中，$\alpha\to0$ 称为无穷小，$f\to A$ 等价于 $f=A+\alpha$。无穷小与有界量之积仍为无穷小。若 $\beta$ 最终非零，则 $\alpha/\beta\to0$ 表示 $\alpha=o(\beta)$；若商的绝对值趋无穷，则 $\alpha$ 为较低阶无穷小；商趋非零有限值表示同阶；商趋1表示 $\alpha\sim\beta$。无穷小等价替换须检验乘除结构，不能在有主项抵消的加减式中任意替换。
+当 $x\to+\infty$、$m>0,a>1$，有 $\ln x=o(x^m)$、$x^m=o(a^x)$、$a^x=o(x^x)$。求极限的常用办法包括四则运算、夹逼、单调有界、等价无穷小、L'Hospital 法则、Taylor 公式、导数定义与定积分的 Riemann 和。基本极限与等价式：
+\[
+\lim_{t\to0}\frac{\sin t}{t}=1,\qquad
+\lim_{t\to0}(1+t)^{1/t}=e,
+\]
+\[
+t\sim\sin t\sim\arcsin t\sim\tan t\sim\arctan t
+\sim\ln(1+t)\sim e^t-1,\qquad
+1-\cos t\sim t^2/2.
+\]
+原书列出 $\lambda>0$ 时 $(1+t)^\lambda-1\sim\lambda t$；事实上任意固定实数 $\lambda\ne0$ 也成立。
+\subsection{补充知识}
+Cauchy 收敛准则：实数列收敛当且仅当对任意 $\varepsilon>0$，存在 $N$，当 $m,n>N$ 时 $|x_m-x_n|<\varepsilon$。原书写成收敛于指定 $A$ 的等价式，右侧不含 $A$，应理解为存在某有限极限，而非确定其值。
+Stolz 定理：若 $x_n$ 严格递增且趋 $+\infty$，或 $x_n$ 严格递减且 $x_n,y_n\to0$，并且
+\[
+\frac{y_n-y_{n-1}}{x_n-x_{n-1}}\longrightarrow L,
+\]
+则 $y_n/x_n\to L$，其中 $L$ 可以是有限实数或带符号的无穷大；后一情形利用趋零尾和进行加权比较。
+一致连续性要求任意 $\varepsilon>0$ 存在与两点位置无关的 $\delta>0$，使 $u,v\in I,|u-v|<\delta$ 时 $|f(u)-f(v)|<\varepsilon$。Cantor 定理保证闭有界区间上的连续函数一致连续。
+
+\section{一元函数微分学}
+\src{19--22（印刷6--9页）}
+\subsection{连续性、导数及微分}
+$f$ 在 $x_0$ 连续等价于 $\lim_{x\to x_0}f(x)=f(x_0)$。左右有限极限均存在但函数不连续时为第一类间断点；两极限相同为可去间断，互异为跳跃间断。若至少一个单侧有限极限不存在，则为第二类间断。上述分类按内点的双侧定义域讨论。闭区间连续函数有最大、最小值，具有介值性；若 $f(a)f(b)<0$，则至少有一个内点零点，若乘积为0则至少有闭区间零点。
+\[
+f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}h.
+\]
+导数存在当且仅当左右导数均存在且相等。在一元情形可导与可微等价，且推出连续；$\Delta y=f'(x)\Delta x+o(\Delta x)$，微分为 $dy=f'(x)dx$。
+\subsection{基本求导公式及法则}
+\[
+\begin{aligned}
+&(c)'=0,\quad (x)'=1,\quad (x^\mu)'=\mu x^{\mu-1},\\
+&(\sin x)'=\cos x,\quad(\cos x)'=-\sin x,\quad
+(\tan x)'=\sec^2x,\quad(\cot x)'=-\csc^2x,\\
+&(a^x)'=a^x\ln a,\quad(e^x)'=e^x,\quad
+(\ln x)'=1/x,\quad(\log_a x)'=1/(x\ln a),\\
+&(\arcsin x)'=(1-x^2)^{-1/2},\quad
+(\arccos x)'=-(1-x^2)^{-1/2},\\
+&(\arctan x)'=(1+x^2)^{-1},\quad
+(\operatorname{arccot}x)'=-(1+x^2)^{-1}.
+\end{aligned}
+\]
+公式按各自实定义域使用；$a>0$ 对指数函数足够，对 $\log_a x$ 还须 $a\ne1$。PDF20的指数底数条件印为 $a=1$，不能作为对数底数条件。幂函数通用实指数公式在 $x>0$ 上成立；平方根导数为 $1/(2\sqrt x)$，倒数导数为 $-1/x^2$。
+和差逐项求导，积的导数为 $f'g+fg'$，商的导数为 $(f'g-fg')/g^2$（$g\ne0$），复合函数导数为 $f'(g(x))g'(x)$。反函数在原函数局部可逆且对应导数非零时有 $(f^{-1})'(y)=1/f'(x)$。参数方程 $x=\varphi(t),y=\psi(t)$ 在 $\varphi'(t)\ne0$ 时有 $dy/dx=\psi'/\varphi'$。实幂 $f(x)^{g(x)}$ 在 $f>0$ 时导数为 $f^g(g\ln f)'$。连续被积函数及可导上下限给
+\[
+\frac{d}{dx}\int_{\varphi(x)}^{\psi(x)}f(t)dt
+=\psi'(x)f(\psi(x))-\varphi'(x)f(\varphi(x)).
+\]
+隐函数 $F(x,y)=0$ 在 $F$ 连续可微、$F_y\ne0$ 的正则点附近有 $y'=-F_x/F_y$。
+\subsection{高阶导数与中值定理}
+\[
+(fg)^{(n)}=\sum_{k=0}^n\binom nk f^{(n-k)}g^{(k)},\qquad
+[f(ax+b)]^{(n)}=a^nf^{(n)}(ax+b).
+\]
+\[
+\begin{aligned}
+&(x^\alpha)^{(n)}=\alpha(\alpha-1)\cdots(\alpha-n+1)x^{\alpha-n},\\
+&(1/x)^{(n)}=(-1)^n n!/x^{n+1},\quad
+(a^x)^{(n)}=a^x(\ln a)^n,\quad
+(\ln x)^{(n)}=(-1)^{n-1}(n-1)!/x^n,\\
+&(\sin x)^{(n)}=\sin(x+n\pi/2),\quad
+(\cos x)^{(n)}=\cos(x+n\pi/2).
+\end{aligned}
+\]
+PDF21的幂函数高阶公式把自变量写成 $a$，此处统一为 $x$。
+Fermat 定理：内点局部极值且可导，则导数为零。Rolle 定理要求闭区间连续、内部可导及两端值相等，得到内点导数为零。Lagrange 中值定理在前两项条件下给 $f(b)-f(a)=f'(\xi)(b-a)$。Cauchy 中值定理对两函数给
+$(f(b)-f(a))g'(\xi)=(g(b)-g(a))f'(\xi)$；若 $g'$ 在内部处处非零，才可写成商式。
+Taylor 公式：若在所考察邻域具有 $n+1$ 阶导数，则对 $x\ne x_0$ 存在两点之间的 $\xi$，使
+\[
+f(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+
+\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}.
+\]
+$x_0=0$ 称 Maclaurin 公式。
+\subsection{几何应用（续）}
+切线为 $y-f(x_0)=f'(x_0)(x-x_0)$；当 $f'(x_0)\ne0$ 时法线斜率为 $-1/f'(x_0)$，否则法线为 $x=x_0$。导数由正变负给极大值，由负变正给极小值；驻点二阶导数严格正或负分别给极小或极大。二阶导数严格正表示现代凸函数（原书称曲线凹），严格负表示现代凹函数（原书称曲线凸）。若 $x\to c$ 某侧时 $|f(x)|\to\infty$，则 $x=c$ 为铅直渐近线；若 $x\to+\infty$ 或 $-\infty$ 时 $f(x)\to d$，则 $y=d$ 是相应方向的水平渐近线。
+\par\noindent\textbf{第70批编校断点：} 第二部分尚未录完，后续从PDF23继续。PDF453核验为封底，无新增题号；实战篇最后一套试卷已止于PDF452。本章为知识摘要及条件校勘，非逐字转写。
+
 \chapter{基础自测题}
 \section{极限与连续}
 \src{71（印刷第58页）}
