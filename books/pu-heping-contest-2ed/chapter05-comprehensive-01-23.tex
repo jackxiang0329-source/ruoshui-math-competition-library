@@ -1,0 +1,90 @@
+% 印刷304--306页（PDF311--313），按原书编号重述，独立解析。
+\section*{综合题5及独立解析}
+\addcontentsline{toc}{section}{综合题5及独立解析}
+\exercise{综合5-1}{304}
+求 $\iint_{x^2\le y\le4}\sqrt{\lfloor y-x^2\rfloor}\,dx\,dy$。
+\sol 取 $t=y-x^2$，Jacobian 为1，范围 $0\le t\le4,|x|\le\sqrt{4-t}$。按整数分段（端点零面积），答案为
+$\frac43\sum_{j=1}^3\sqrt j[(4-j)^{3/2}-(3-j)^{3/2}]$。
+\exercise{综合5-2}{304}
+(1) 求单位圆盘上 $\int|(x+y)/\sqrt2-x^2-y^2|dA$；
+(2) 求 $y\ge x^2+1$ 上 $\int (x^4+y^2)^{-1}dA$。
+\sol (1) 旋转极角使 $(x+y)/\sqrt2=r\cos\theta$。$r^2-r\cos\theta$ 的有符号积分为 $\pi/2$，其负区绝对积分为
+$\int_{-\pi/2}^{\pi/2}\int_0^{\cos\theta}(r\cos\theta-r^2)rdrd\theta=\frac1{12}\int_{-\pi/2}^{\pi/2}\cos^4\theta d\theta=\pi/32$。故答案 $9\pi/16$。
+(2) 取 $x=\sqrt y\,t$，$-1<t<1,y\ge1/(1-t^2)$，由非负换序得
+$I=2\int_{-1}^1\sqrt{1-t^2}/(1+t^4)dt$。
+置 $t=\sin\theta$ 后再置 $s=\tan\theta$，得到 $4\int_0^\infty ds/(1+2s^2+2s^4)$。用缩放 $w=2^{1/4}s$ 及
+$\int_0^\infty dw/(w^4+Aw^2+1)=\pi/(2\sqrt{2+A})$（$A>-2$；先作 $w\mapsto1/w$，将两式相加，再置 $v=w-1/w$），得 $2\pi/[2^{1/4}\sqrt{2+\sqrt2}]$。此计算同时证明反常积分有限。
+\exercise{综合5-3}{305}
+设 $f(x,t)$ 的分子为 $\int_0^{\sqrt t}du\int_{u^2}^t\sin(y^2)dy$，分母为 $[(\frac2\pi\arctan(x/t^2))^x-1]\arctan(t^{3/2})$，求 $\lim_{t\downarrow0}\lim_{x\to+\infty} f(x,t)$。
+\sol 将分子中的积分哑变量改为 $u$，以区别外部自变量 $x$。固定 $t>0$，$\frac2\pi\arctan(x/t^2)=1-2t^2/(\pi x)+O(x^{-3})$，故内极限分母为 $(e^{-2t^2/\pi}-1)\arctan(t^{3/2})\ne0$。分子换序为 $\int_0^t\sqrt y\sin(y^2)dy=\frac27 t^{7/2}+O(t^{15/2})$。分母在 $t\downarrow0$ 时等价于 $-2t^{7/2}/\pi$，故二次极限为 $-\pi/7$。
+\exercise{综合5-4}{305}
+求 $\lim_{x\to\infty}x^4e^{-x^3}\int_0^x\int_0^{x-v}e^{u^3+v^3}du\,dv$。
+\sol 积分三角形关于 $u,v$ 对称，取 $u\ge v$ 半域再乘2。在半域置 $s=x^2(x-u),t=x^2v$，Jacobian 绝对值 $x^{-4}$，故归一化积分为两倍的 $\int e^{(x-s/x^2)^3+(t/x^2)^3-x^3}dsdt$，其中 $0\le t\le s,\ s\le x^3,\ t+s\le x^3$。固定 $s,t$ 在 $0\le t\le s$ 上时，域最终覆盖该点，指数趋 $-3s$。又因 $u\ge v\ge0,u+v\le x$，有 $u^3+v^3\le u^2(u+v)\le xu^2$，从而 $x^3-u^3-v^3\ge x^2(x-u)=s$。以 $e^{-s}\mathbf1_{0\le t\le s}$ 支配（积分有限），得极限 $2\int_0^\infty se^{-3s}ds=2/9$。两个角点均须计入。
+\exercise{综合5-5}{305}
+$f\in C^2$ 于单位圆盘且 $\Delta f=x^2+y^2$，求
+$\lim_{r\downarrow0}\int_{x^2+y^2\le r^2}(xf_x+yf_y)dA/(\tan r-\sin r)^2$。
+\sol 令 $w=(r^2-x^2-y^2)/2$，由零边界权函数的散度公式，分子为 $\int w\Delta f=\pi\int_0^r(r^2-s^2)s^3ds=\pi r^6/12$。Taylor 展开 $\tan r-\sin r=r^3/2+O(r^5)$，故极限 $\pi/3$。
+\exercise{综合5-6}{305}
+定义 $I=\lim_{\varepsilon\downarrow0}\iint_{[0,1-\varepsilon]^2}(1-xy)^{-1}dA$。证明 $I=\sum_{n\ge1}n^{-2}$，再用 $u=(x+y)/2,v=(y-x)/2$ 求值。
+\sol 非负单调收敛使截断极限等于全方形非负积分。展开几何级数并再次用单调收敛，得 $I=\sum_{k\ge0}(\int_0^1x^k dx)^2$。所给换元逆为 $x=u-v,y=u+v$，Jacobian 为2，区域 $0\le u\le1,|v|\le\min(u,1-u)$。由偶性，
+$I=4\int_0^1(1-u^2)^{-1/2}\arctan(\min(u,1-u)/\sqrt{1-u^2})du$。
+置 $u=\sin\theta$，分段点为 $\pi/6$。第一段反正切为 $\theta$，第二段为 $\pi/4-\theta/2$（由半角恒等式）。故
+$I=4[\int_0^{\pi/6}\theta d\theta+\int_{\pi/6}^{\pi/2}(\pi/4-\theta/2)d\theta]=\pi^2/6$。同时证明收敛及 Basel 恒等式，未预先调用该级数值。
+\exercise{综合5-7}{305}
+证单位圆盘上 $\frac{61}{165}\pi\le\int\sin((x^2+y^2)^{3/2})dA\le2\pi/5$。
+\sol 对 $0\le s\le1$ 有 $s-s^3/6\le\sin s\le s$（Taylor 交错余项或逐次积分）。极坐标得下界 $2\pi(1/5-1/66)=61\pi/165$，上界 $2\pi/5$。在 $0<r\le1$ 两个比较均严格，故原不等式实际可取严格号。
+\exercise{综合5-8}{305}
+$f\in C[0,1]$，$\int_{x^2}^x f(t)dt\ge(x^2-x^4)/2$ 对所有 $x\in[0,1]$ 成立，证 $\int_0^1f\ge1/10$。
+\sol 固定 $0<x<1$，依次以 $x^{2^j}$（$0\le j<m$）代入并相加，得到 $\int_{x^{2^m}}^xf\ge(x^2-x^{2^{m+1}})/2$。令 $m\to\infty$ 再令 $x\uparrow1$，得更强的 $\int_0^1f\ge1/2$。$f(t)=t$ 达界，故加强后的常数最优。与综合3-25为同一命题，保留原书两处编号。
+\exercise{综合5-9}{305}
+$D=\{a\le x\le b,\varphi(x)\le y\le\phi(x)\}$，上下边界连续，$f$ 可微且 $f(x,\varphi(x))=0$，证存在 $K>0$ 使 $\int_D f^2\le K\int_D f_y^2$。
+\sol 令 $L=\max_{[a,b]}(\phi-\varphi)\ge0$。若右侧积分有限，则对几乎每个固定 $x$，$f_y(x,\cdot)$ 平方可积，且原函数沿该竖段处处可微、连续至端点，故可用微积分基本定理（对连续偏导直接成立；仅处处可微且导数 Lebesgue 可积时，用广义 Newton--Leibniz 定理，导数的 Henstock--Kurzweil 积分等于增量且与 Lebesgue 积分相容）。Cauchy--Schwarz 给 $|f(x,y)|^2\le(y-\varphi(x))\int_{\varphi(x)}^{\phi(x)} f_y(x,t)^2dt$。再积 $y,x$，得常数 $L^2/2$，可取 $K=1+L^2/2>0$。若右侧为正无穷，不等式按扩展实数自然成立。若教材坚持 Riemann 积分，须右侧可积；仅可微并不自动保证平方偏导 Riemann 可积。
+\exercise{综合5-10}{305}
+$f\in C[0,1]$ 实值，证 $\int_0^1\int_0^1|f(x)+f(y)|dxdy\ge\int_0^1|f|$。
+\sol 令 $p(t)=|\{x:f(x)>t\}|,q(t)=|\{x:f(x)<-t\}|$（$t\ge0$，长度测度），则 $p+q\le1$。由 $|a+b|=|a|+|b|-2\min(|a|,|b|)\mathbf1_{ab<0}$ 及非负层积分，左侧等于 $2\int_0^\infty(p+q)dt-4\int_0^\infty pqdt$。因 $4pq\le(p+q)^2\le p+q$，左侧至少 $\int_0^\infty(p+q)dt=\int_0^1|f|$。全部积分有限（$f$ 有界）。
+\exercise{综合5-11}{305}
+$f$ 连续于单位正方形，每个以域内点为中心、边平行于坐标轴且包含于域内的最大正方形上积分均为0，证 $f\equiv0$。
+\sol 记 $F(s,t)=\int_0^s\int_0^t f(x,y)dydx$。所有接触外正方形至少一条边的轴平行内正方形均为其中心的最大正方形。因此左边贴边的 $[0,s]\times[t-s,t]$（$t\ge s$）给 $F(s,t)=F(s,t-s)$；底边贴边的 $[s-t,s]\times[0,t]$（$s\ge t$）给 $F(s,t)=F(s-t,t)$。反复从较大坐标减去较小坐标，$F$ 值不变。若过程有限终止于零坐标，$F=0$；否则每步两坐标和减少当前较小坐标，而总和非负，故较小坐标趋0。因 $|F(s,t)|\le\max|f|\,st$ 且两坐标至多1，极限仍0。于是 $F\equiv0$，内点用连续性及微积分基本定理得 $f=F_{st}=0$，边界由连续性得零。
+\exercise{综合5-12}{305}
+$D$ 为光滑简单闭曲线 $L$ 围成的有界域，$f\in C^1(\overline D)$ 且边界为0。证 $\int_D f^2\le\max_{\overline D}(x^2+y^2)\int_D(f_x^2+f_y^2)$。
+\sol 对 $f^2(x,y)$ 乘位置向量应用散度定理，零边界通量给 $\int f^2=-\int f(xf_x+yf_y)$。令 $R=\max_{\overline D}\sqrt{x^2+y^2}$，Cauchy--Schwarz 给右边绝对值至多 $R(\int f^2)^{1/2}(\int|\nabla f|^2)^{1/2}$。若 $\int f^2=0$ 显然，否则除以其平方根后平方即证。最大值按闭包取，若 $D$ 仅指开域则写上确界。
+\exercise{综合5-13}{305}
+曲线 $x^2+z^2=x,\ y=\sqrt{x^2+z^2}$ 绕 $z$ 轴旋转围成立体，求 $\int_\Omega\sqrt{x^2+y^2+z^2}\,dV$。
+\sol 在母线上 $0\le x\le1,y^2=x$，绕轴后的柱半径 $\rho$ 满足 $\rho^2=x^2+x$，而 $z^2=x-x^2$。$\rho^2$ 对 $x\ge0$ 严格增，内部由 $z^2\le x-x^2$ 描述。设球半径 $r$、极角 $\theta$，则内域等价 $r^2\le2x$，再用 $\rho^2=x^2+x$ 得 $r^2\le2-4\cos^2\theta$（$r>0$）。故 $|\cos\theta|\le1/\sqrt2$，积分
+$I=\frac\pi2\int_{-1/\sqrt2}^{1/\sqrt2}(2-4u^2)^2du=16\sqrt2\pi/15$。轴和原点为零体积集。
+\exercise{综合5-14}{306}
+$f$ 在 $[0,\infty)$ 连续可导且非零，$xf'/f\to c>0$。令 $F(t)=\int_{B_t^3}f(r)dV,G(t)=\int_{B_t^2}f(r)dA$，求使 $F/(hG)\to1$ 的 $h$。
+\sol $f$ 恒同号，可将负函数整体变号。对正函数，充分大的 $x$ 有 $(\ln f)' \ge c/(2x)$，故 $f(x)\to\infty$。记 $A_j(t)=\int_0^t r^j f(r)dr$，$j=1,2$。分子、分母均趋无穷，且 $[t^{j+1}f(t)]'=t^j f(t)(j+1+tf'/f)$ 最终正。L'Hospital 法则给 $A_j/(t^{j+1}f(t))\to1/(c+j+1)$。由 $F=4\pi A_2,G=2\pi A_1$，可取 $h(t)=2(c+2)t/(c+3)$，所有与之渐近等价且最终非零的函数亦可。
+\exercise{综合5-15}{306}
+$F(t)=\int_{[0,t]^3}f(xyz)dV$，$f\in C^1$，证 $F'(t)=3t^{-1}[F(t)+\int_{[0,t]^3}xyzf'(xyz)dV]$。
+\sol $t>0$ 时取 $(x,y,z)=t(u,v,w)$，得到 $F=t^3\int_{[0,1]^3}f(t^3uvw)dudvdw$。在任意紧的正参数邻域，被积函数及参数导数连续，故可逐项求导。将结果逆换元即所求。$t=0$ 的右式未定义，但原函数右导数为0。
+\exercise{综合5-16}{306}
+单位密度椭球 $x^2/a^2+y^2/b^2+z^2/c^2\le1$（$a>b>c>0$）绕过原点单位方向 $(l,m,n)$ 的轴的转动惯量及最值。
+\sol 质量 $M=4\pi abc/3$。坐标反射使混合二阶矩为0，缩放单位球得 $\int x^2dV=Ma^2/5$，其余循环。距离平方为 $x^2+y^2+z^2-(lx+my+nz)^2$，故
+$I=M[a^2+b^2+c^2-a^2l^2-b^2m^2-c^2n^2]/5$。
+因 $l^2+m^2+n^2=1$，最小 $M(b^2+c^2)/5$ 仅沿长轴，最大 $M(a^2+b^2)/5$ 仅沿短轴（方向正负表示同一轴）。
+\exercise{综合5-17}{306}
+$f\in C^2(\overline\Omega)$，$\Omega$ 为光滑闭曲面围成的有界域且 $f=0$ 于边界，证明任意 $C>0$ 有 $C\int f^2+C^{-1}\int(\Delta f)^2\ge2\int|\nabla f|^2$。
+\sol Green 第一恒等式给 $\int|\nabla f|^2=-\int f\Delta f$。所以左边减右边恰为 $\int(\sqrt C f+\Delta f/\sqrt C)^2\ge0$。等号恰 $-\Delta f=Cf$（连续性使几乎处处等价处处），包括零函数。
+\exercise{综合5-18}{306}
+$y=x^3/3+2x$（$0\le x\le1$）绕直线 $y=4x/3$ 旋转，求面积。
+\sol 距轴为 $(x^3+2x)/5$，弧长元 $\sqrt{1+(x^2+2)^2}dx$。曲线在轴向单位方向 $(3,4)/5$ 上的投影严格递增，故各旋转圆位于不同轴向截面，不重复覆盖。面积为
+$\frac{2\pi}{5}\int_0^1x(x^2+2)\sqrt{1+(x^2+2)^2}dx=\frac{\pi}{15}(10\sqrt{10}-5\sqrt5)$，
+末步置 $u=x^2+2$。
+\exercise{综合5-19}{306}
+$C:y=\sin x,0\le x\le\pi$，证 $\frac{3\sqrt2}{8}\pi^2\le\int_C xds\le\frac{\sqrt2}{2}\pi^2$。
+\sol 弧长密度 $g(x)=\sqrt{1+\cos^2x}$ 关于 $\pi/2$ 对称，故 $\int xg=(\pi/2)\int g$。因为 $(1+\cos^2x)/\sqrt2\le g(x)\le\sqrt2$，积分得上下界。除有限点外两比较均严格，所以实际为严格不等式。
+\exercise{综合5-20}{306}
+求 $\int_0^{\pi/2}\int_0^{\pi/2}\sin\theta\ln(2-\sin\theta\cos\varphi)/(2-2\sin\theta\cos\varphi+\sin^2\theta\cos^2\varphi)d\theta d\varphi$。
+\sol 这是单位球面第一卦限上仅依赖 $x=\sin\theta\cos\varphi$ 的面积积分。改以 $x$ 为极轴，球带在第一卦限的面积元角积分为 $(\pi/2)dx$。故 $I=\frac\pi2\int_0^1\ln(1+t)/(1+t^2)dt$（$t=1-x$）。置 $t=\tan u$，$\ln(1+\tan u)=\frac12\ln2+\ln\cos(\pi/4-u)-\ln\cos u$，后两项在 $[0,\pi/4]$ 积分抵消，得 $I=\pi^2\ln2/16$。
+\exercise{综合5-21}{306}
+求球面 $x^2+y^2+z^2=2(x+y+z)$ 上 $\int(x+y+1)^2dS$。
+\sol 平移球心 $(1,1,1)$ 得半径 $\sqrt3$，面积 $12\pi$。写 $x=1+u,y=1+v$，反射消去一次项与 $uv$ 项，球面平均 $u^2,v^2$ 均为1。故积分 $12\pi(9+1+1)=132\pi$。
+\exercise{综合5-22}{306}
+球面 $x^2+y^2+z^2=a^2$（$a>0$），$M_0$ 为空间任意点，求 $\int_S |P-M_0|^{-1}dS$。
+\sol 记 $d=|M_0|$。$d=0$ 时直接得 $4\pi a$。$d>0$ 时取指向 $M_0$ 的极轴，得到
+$2\pi a^2\int_{-1}^1(a^2+d^2-2ad u)^{-1/2}du=2\pi a(d+a-|d-a|)/d$。
+故结果为 $4\pi a$（$0\le d\le a$），或 $4\pi a^2/d$（$d>a$）。$d=a$ 时端点奇性为 $(1-u)^{-1/2}$，反常积分绝对收敛，公式仍成立。
+\exercise{综合5-23}{306}
+$A=(3,1,-1)$ 位于球面 $S_1:x^2+y^2+z^2-2x-6y+4z=10$ 内，求以 $A$ 为球心的球面 $S_2$ 使其位于 $S_1$ 内的部分面积最大。
+\sol $S_1$ 心 $(1,3,-2)$，半径 $R=2\sqrt6$，心距 $d=3$。$S_2$ 半径 $r>0$。若 $r\le R-d$，面积为 $4\pi r^2$；若 $r\ge R+d$，面积为0（相切点零面积）。中间情形以指向大球心为极轴，球冠条件 $\cos\theta\ge(r^2+d^2-R^2)/(2rd)$，故面积 $\pi r(15+6r-r^2)/3$。其导数为 $\pi(5+4r-r^2)$，在 $r=5$ 由正变负，而 $R-d<5<R+d$。连接点面积连续，故全局唯一最优半径5，最大面积 $100\pi/3$。
