@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 进度：第01--09批历届试题题号齐全；第1--68届，共847个题号；第11批培训第1--60题，尚待终审。
+% 进度：第01--09批历届试题题号齐全；第1--68届，共847个题号；第11批培训第1--77题，尚待终审。
 % 编译依赖复用仓库 books/chen-zhong-contest-2024/elegantbook.cls
 \documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
 \usepackage{amsmath,amssymb,mathtools,tikz}
@@ -14,7 +14,7 @@
 \vspace{1cm}{\LARGE 1938--2007\par}
 \vspace{2cm}{\large ElegantBook 可编辑 LaTeX 整理稿\par}
 \vfill
-{\small 第一编历届试题题号齐全：已录第1--68届共847题及培训第1--60题；非原书全文复制或最终校定版。\par}
+{\small 第一编历届试题题号齐全：已录第1--68届共847题及培训第1--77题；非原书全文复制或最终校定版。\par}
 \end{titlepage}
 \frontmatter
 \chapter*{编校说明}
@@ -8967,4 +8967,188 @@ $2^k\sin(kx)\cos^k x=\sum_{r=1}^k\binom kr\sin(2rx)$。每项除以 $x$ 后在�
  =\frac\pi2(1-2^{-k}).
 \]
 原书引用经典 Dirichlet 积分，本稿同样直接引用，并补明收敛性。
+
+\ptntraining{61}{702--703}
+证明对每个正整数 $n$，数 $\dfrac1{n+1}\binom{2n}{n}$ 为整数。
+\ptnsolution
+原书两种证明分别使用以下两个等价的整数差：
+\[
+ \frac1{n+1}\binom{2n}{n}
+ =2\binom{2n}{n}-\binom{2n+1}{n}
+ =\binom{2n}{n}-\binom{2n}{n-1}.
+\]
+第一式由 $\binom{2n+1}{n}=(2n+1)\binom{2n}{n}/(n+1)$ 得到，第二式由 $\binom{2n}{n-1}=n\binom{2n}{n}/(n+1)$ 得到。右端皆为整数。该数即 Catalan 数 $C_n$，与培训第34题的结果相联系。
+
+\ptntraining{62}{703}
+设 $a>1$，求 $\displaystyle\sum_{n=0}^{\infty}\frac{2^n}{a^{2^n}+1}$。
+\ptnsolution
+由分母平方差恒等式，
+\[
+ \frac{2^n}{a^{2^n}+1}
+ =\frac{2^n}{a^{2^n}-1}
+ -\frac{2^{n+1}}{a^{2^{n+1}}-1}.
+\]
+因此前 $N+1$ 项的和为
+$1/(a-1)-2^{N+1}/(a^{2^{N+1}}-1)$。因为 $a>1$，后一项趋于0，故级数收敛至 $1/(a-1)$。原书中间望远镜项的分子形似 $a^{n+1}$，依通分恒等式应为 $2^{n+1}$，原书最终求和式亦为此值。
+
+\ptntraining{63}{703--704}
+设 $k$ 为整数。证明形式幂级数
+$\sqrt{1+kx}=1+a_1x+a_2x^2+\cdots$ 的系数全为整数，当且仅当 $4\mid k$。
+\ptnsolution
+形式二项式展开给出 $a_1=k/2,a_2=-k^2/8$。若 $k$ 为奇数则 $a_1$ 非整数；若 $k\equiv2\pmod4$，则 $a_2$ 非整数。因此必要条件为 $4\mid k$。
+反之，若 $k=4t$，$t\in\mathbb Z$，对 $n\ge1$ 有
+\[
+ a_n=\binom{1/2}{n}k^n
+ =2(-1)^{n-1}t^n\frac1n\binom{2n-2}{n-1}.
+\]
+由第61题（以及 $C_0=1$），末因子为整数，故所有系数均为整数。此证在 $\mathbb Q[[x]]$ 内成立，不涉及实函数平方根的收敛域，且 $k=0$ 也包括在内。
+
+\ptntraining{64}{704}
+设 $m$ 为正整数，矩阵 $M_m$ 的 $(i,j)$ 元为 $\gcd(i,j)$（$1\le i,j\le m$）。求 $\det M_m$。
+\ptnsolution
+采用独立的矩阵分解证明。Euler 函数满足 $\sum_{d\mid r}\varphi(d)=r$，这是按 $\gcd(j,r)$ 对 $1\le j\le r$ 分类计数的结果。令 $L$ 为 $m\times m$ 矩阵，$L_{id}=1$ 若 $d\mid i$，否则为0；令 $D=\operatorname{diag}(\varphi(1),\ldots,\varphi(m))$。则
+\[
+ (LDL^T)_{ij}=\sum_{d\mid i,\ d\mid j}\varphi(d)=\gcd(i,j).
+\]
+矩阵 $L$ 为对角元全1的下三角矩阵，故
+$\det M_m=\det D=\prod_{j=1}^m\varphi(j)$。
+原书使用按素因子作列线性组合的递推方法；此处的分解给出同一结论并避免重复的素数幂计算。
+
+\ptntraining{65}{705}
+设 $l,m$ 为正整数，$l$ 为奇数，且存在整数 $x,y$ 使
+$l=x^2+y^2,\ m=x^2+8xy+17y^2$。证明不存在整数 $u,v$ 使
+$l=u^2+v^2,\ m=5u^2+16uv+13v^2$。
+\ptnsolution
+第一组表示给出 $m\equiv x^2+y^2=l\pmod8$。若第二组也成立，则 $m=5l+8(2uv+v^2)$，故 $m\equiv5l\pmod8$。因此 $4l\equiv0\pmod8$，即 $l$ 为偶数，与题设矛盾。
+
+\ptntraining{66}{705--706}
+令 $a_n=\sum_{j=1}^n(-1)^{j-1}/j-\ln2$。证明 $\sum_{n=1}^\infty a_n$ 收敛，并求其和。
+\ptnsolution
+由有限几何级数积分，
+\[
+ a_n=(-1)^{n-1}\int_0^1\frac{x^n}{1+x}\,dx.
+\]
+对 $1\le n\le N$ 作有限求和得
+\[
+ \sum_{n=1}^N a_n=\int_0^1\frac{x}{(1+x)^2}\,dx+
+ (-1)^{N+1}\int_0^1\frac{x^{N+1}}{(1+x)^2}\,dx.
+\]
+后一项的绝对值不超过 $1/(N+2)$，趋于0。故所求为
+$\int_0^1((1+x)^{-1}-(1+x)^{-2})\,dx=\ln2-1/2$。
+本证保留原书的有限求和与误差估计，无需交换条件收敛的无穷级数。
+
+\ptntraining{67}{706}
+设七个整数构成非降序列 $0=a_0\le a_1\le\cdots\le a_6\le6$，记 $N_i$ 为等于 $i$ 的项数（$0\le i\le6$）。求满足 $N_i=a_{6-i}$ 的全部序列。
+\ptnsolution
+令 $k=N_0=a_6$，则 $1\le k\le6$。由于最大值恰为 $k$，有 $N_k\ge1$，$N_{k+1}=\cdots=N_6=0$，由题设知 $a_{6-k}=N_k\ge1$，而其前面恰有 $6-k$ 个零项。因此 $k=6-k$，即 $k=3$。
+序列必形如 $(0,0,0,a_3,a_4,a_5,3)$，且 $1\le a_3\le a_4\le a_5\le3$。由 $N_1=a_5$，知 $N_1\ge1$ 且 $N_1\le3$。若 $N_1=1$，则 $a_5=1$，迫使三项均为1，矛盾；若 $N_1=3$，三项均为1，反得 $a_5=1$，亦矛盾。因此 $N_1=2$，$a_5=2$，$a_3=a_4=1$。唯一候选为 $(0,0,0,1,1,2,3)$，其计数向量 $(3,2,1,1,0,0,0)$ 恰为倒序，确实满足题设。
+
+\ptntraining{68}{707}
+设有限群 $G$ 的单位元为 $e$，且存在 $g,h\in G$ 满足 $g^5=e,\ ghg^{-1}=h^2$。确定 $h$ 的可能阶数。
+\ptnsolution
+共轭保持乘法，归纳得 $g^jhg^{-j}=h^{2^j}$。取 $j=5$，得 $h=h^{32}$，故 $h^{31}=e$。因31为素数，$h$ 的阶只能为1或31。
+阶1由 $h=e$ 达到；阶31也确可达到：在 $\mathbb F_{31}$ 上取有限仿射变换群，令 $g(x)=2x,h(x)=x+1$。因 $2^5\equiv1\pmod{31}$，有 $g^5=e$，并且 $ghg^{-1}(x)=x+2=h^2(x)$。平移 $h$ 的阶为31。原书证明给出必要性，本稿另补两种可能均可实现。
+
+\ptntraining{69}{707--708}
+设正整数 $a,b$ 互素且奇偶性不同。若集合 $S$ 含 $a,b$，且 $x,y,z\in S$ 蕴含 $x+y+z\in S$，证明每个大于 $2ab$ 的整数均属于 $S$。
+\ptnsolution
+由三元加法封闭性归纳可知，任意奇数个来自 $\{a,b\}$ 的项的和属于 $S$：一项为初始情形，若有 $2j+1$ 项，可把前 $2j-1$ 项先相加，再加剩余两项。
+对 $N>2ab$，由互素性存在整数 $u,v$ 使 $au+bv=N$。全部整数解形如 $x=u+bt,y=v-at$。非负条件为 $-u/b\le t\le v/a$，区间长度 $N/(ab)>2$，故其中至少含两个相邻整数 $t,t+1$。对应的 $x+y$ 相差 $b-a$，为奇数，故至少一个解有 $x+y$ 为奇数。该和非负且不能为0，于是 $N$ 是奇数个 $a,b$ 之和，属于 $S$。
+
+\ptntraining{70}{708}
+证明每个整数都可表示为 $x^2+y^2-5z^2$，其中 $x,y,z$ 为整数。
+\ptnsolution
+按原书 L. Smith 的两个恒等式，对任意整数 $n$，
+\[
+ \begin{aligned}
+ 2n&=(n-2)^2+(2n-1)^2-5(n-1)^2,\\
+ 2n+1&=(n+1)^2+(2n)^2-5n^2.
+ \end{aligned}
+\]
+逐项展开可直接核对。任意整数恰属于偶、奇之一，故两式覆盖包括负数和0在内的全部整数。
+
+\ptntraining{71}{708--709}
+求无穷级数 $\ln2/2-\ln3/3+\ln4/4-\ln5/5+\cdots$ 的和。
+\ptnsolution
+记 $H_n=\sum_{j=1}^n1/j$，$T_n=\sum_{j=1}^n(\ln j)/j$，$\gamma=\lim_{n\to\infty}(H_n-\ln n)$ 为 Euler 常数。原书使用 Euler--Maclaurin 公式说明 $E_n=T_n-(\ln n)^2/2$ 有有限极限；也可直接证明：令 $f(x)=\ln x/x$，则
+\[
+ E_n=f(n)+\sum_{j=1}^{n-1}
+       \left(f(j)-\int_j^{j+1}f(x)\,dx\right).
+\]
+括号绝对值至多 $\int_j^{j+1}|f'(x)|\,dx$，且 $\int_1^\infty |1-\ln x|/x^2\,dx<\infty$，而 $f(n)\to0$，故极限存在。
+所求级数的偶数下标部分和（包含 $\ln1=0$）为
+\[
+ \sum_{r=1}^{2n}(-1)^r\frac{\ln r}{r}
+ =(\ln2)H_n+T_n-T_{2n}
+ =(\ln2)(H_n-\ln n)-\tfrac12(\ln2)^2+E_n-E_{2n}.
+\]
+令 $n\to\infty$，得 $\gamma\ln2-\tfrac12(\ln2)^2$。奇数下标部分和与相邻偶数下标部分和之差趋于0，故全级数收敛至此值。有限求和及绝对可积误差使证明无需对原条件收敛级数任意重排。
+
+\ptntraining{72}{710}
+确定实常数 $a,b,c$，使对每个正整数 $n$ 均成立
+\[
+ \sqrt n=\sum_{k=0}^{n-1}\sqrt[3]{
+   \sqrt{ak^3+bk^2+ck+1}-\sqrt{ak^3+bk^2+ck}} .
+\]
+\ptnsolution
+令 $A_k=ak^3+bk^2+ck$，题意要求所有相关平方根均为实数。对相邻的 $n$ 作差（$n=1$ 对应 $k=0$），得
+$\sqrt{A_k+1}-\sqrt{A_k}=(\sqrt{k+1}-\sqrt k)^3$。原书展开右侧为
+\[
+ (\sqrt{k+1}-\sqrt k)^3
+ =(4k+1)\sqrt{k+1}-(4k+3)\sqrt k
+ =\sqrt{16k^3+24k^2+9k+1}-\sqrt{16k^3+24k^2+9k}.
+\]
+所以 $a=16,b=24,c=9$ 确能使原和望远镜消去至 $\sqrt n$。此外函数 $t\mapsto\sqrt{t+1}-\sqrt t=1/(\sqrt{t+1}+\sqrt t)$ 在 $t\ge0$ 严格递减，故各 $A_k$ 被逐项唯一确定。两组三次多项式在所有非负整数 $k$ 上相同，必为同一多项式。因此上述参数也是唯一解，补足原书仅构造一组参数的部分。
+
+\ptntraining{73}{710--711}
+设 $n$ 为正整数，$a,b$ 为整数且 $\gcd(a,b,n)=1$。证明存在整数 $a_1,b_1$，使 $a_1\equiv a\pmod n,\ b_1\equiv b\pmod n,\ \gcd(a_1,b_1)=1$。
+\ptnsolution
+任选非零整数 $a_1\equiv a\pmod n$。令 $r$ 为所有整除 $a_1$ 而不整除 $bn$ 的不同素数之积（若无则取1）。取 $b_1=b+rn$。若有素数 $p\mid a_1,b_1$，分情况：
+若 $p\mid n$，则 $p\mid a,b,n$，矛盾；
+若 $p\nmid n$ 但 $p\mid b$，则由 $p\mid b_1-b=rn$ 得 $p\mid r$，与 $r$ 的定义矛盾；
+若 $p\nmid bn$，则 $p\mid r$，故 $p\mid b_1$ 蕴含 $p\mid b$，亦矛盾。
+故两数互素。原书证明使用素因子乘积，本稿明确空乘积及三个互斥情形。
+
+\ptntraining{74}{711}
+记 $s(n)$ 为 $2^n$ 的十进制各位数字之和（$n\ge1$）。求满足 $s(n)=s(n+1)$ 的所有正整数 $n$。
+\ptnsolution
+因为 $10\equiv1\pmod3$，有 $s(n)\equiv2^n\pmod3$，$s(n+1)\equiv2^{n+1}\equiv2s(n)\pmod3$。若二者相等，则 $3\mid s(n)$，从而 $3\mid2^n$，不可能。因此没有满足条件的正整数。
+
+\ptntraining{75}{711--712}
+求 $\displaystyle S=\sum_{\substack{m,n\ge1\\\gcd(m,n)=1}}\frac1{mn(m+n)}$。
+\ptnsolution
+先计算所有正整数对的和 $T$。由非负项积分及 Tonelli 定理，
+\[
+ T=\int_0^1\frac{\ln^2(1-x)}x\,dx
+ =\int_0^\infty\frac{u^2e^{-u}}{1-e^{-u}}\,du
+ =\sum_{j=1}^\infty\int_0^\infty u^2e^{-ju}\,du
+ =2\sum_{j=1}^\infty j^{-3}.
+\]
+第二式取 $x=1-e^{-u}$，第三式用非负几何级数，末式经两次分部积分得到，且右边有限。另一方面每一对 $(m,n)$ 唯一写成 $(dr,ds)$，其中 $d=\gcd(m,n)$、$\gcd(r,s)=1$。由于各项非负，
+$T=(\sum_{d\ge1}d^{-3})S$。该级数有限且严格为正，约去得 $S=2$。原书的两次换序均由非负性严格支持。
+
+\ptntraining{76}{712}
+一名越野赛运动员在50分钟内跑完10英里。证明赛程中存在一段恰用10分钟跑完2英里的时间区间。
+\ptnsolution
+令 $D(t)$ 为到第 $t$ 分钟时的累计跑程，按物理运动模型连续，$D(0)=0,D(50)=10$。定义 $F(t)=D(t+10)-D(t)$（$0\le t\le40$），为连续函数，且
+\[
+ F(0)+F(10)+F(20)+F(30)+F(40)=10.
+\]
+故这五个值中至少一个不大于2，至少一个不小于2。由介值定理存在 $t$ 使 $F(t)=2$，即得结论。原书按路程参数定义耗时函数；本稿改用时间参数，避免在运动员停顿时预设路程到时间的连续反函数。
+
+\ptntraining{77}{712--713}
+设线段 $AB$ 的中点为 $O$，点 $R$ 位于 $A,O$ 之间。在 $AB$ 同侧作三个半圆：$S_1$ 以 $O$ 为圆心、$OA$ 为半径；$S_2$ 以 $R$ 为圆心、$AR$ 为半径，交 $RB$ 于 $C$；$S_3$ 以 $CB$ 中点 $S$ 为圆心、$CS$ 为半径。$S_2,S_3$ 的上方外公切线的切点分别为 $P,Q$，过 $C$ 作 $AB$ 的垂线与 $S_1$ 交于 $D$。证明 $PCQD$ 为矩形。
+\ptnsolution
+取相似坐标使 $A=(-1,0),O=(0,0),B=(1,0),R=(-a,0)$，其中 $0<a<1$。则 $C=(1-2a,0),S=(1-a,0)$，令 $h=\sqrt{a(1-a)}>0$，有 $D=(1-2a,2h)$。外公切线的单位外法向量可取 $u=(1-2a,2h)$：它的长度为1，且两圆心之差 $(1,0)$ 在该方向的投影恰等于半径之差 $1-2a$。因此两个圆的支撑直线相同，切点为
+\[
+ P=R+(1-a)u=(1-4a+2a^2,2(1-a)h),\quad
+ Q=S+au=(1-2a^2,2ah).
+\]
+有 $P+Q=C+D$，故四点按 $P,C,Q,D$ 顺序组成平行四边形。同时
+\[
+ (C-P)\cdot(D-P)
+ =(2a(1-a),-2(1-a)h)\cdot(2a(1-a),2ah)=0
+\]
+因为 $h^2=a(1-a)$。两邻边长度均非零，故为非退化矩形。
+原书证明末行把顶点顺序写成 $PDQC$，与 $PCQD$ 是同一矩形的逆序。这里用向量内积代替四次斜率计算，避免斜率分母条件。
 \end{document}
