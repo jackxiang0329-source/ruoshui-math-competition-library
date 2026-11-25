@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 进度：第04批进行中；第1--21届，共281个题号，尚待终审。
+% 进度：第04批进行中；第1--22届，共295个题号，尚待终审。
 % 编译依赖复用仓库 books/chen-zhong-contest-2024/elegantbook.cls
 \documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
 \usepackage{amsmath,amssymb,mathtools,tikz}
@@ -14,7 +14,7 @@
 \vspace{1cm}{\LARGE 1938--2007\par}
 \vspace{2cm}{\large ElegantBook 可编辑 LaTeX 整理稿\par}
 \vfill
-{\small 第04批进行中：已录第1--21届题号；非原书全文复制或最终校定版。\par}
+{\small 第04批进行中：已录第1--22届题号；非原书全文复制或最终校定版。\par}
 \end{titlepage}
 \frontmatter
 \chapter*{编校说明}
@@ -2581,4 +2581,119 @@ $[e^{G(t)}(v(t)-u(t))]'\ge0$，且初值为零，因此 $v\ge u$。这一比较�
  -\int_0^t\frac{I_w(s)}{I_w(t)}w(s)^2\,ds .
 \]
 取 $w=v$，则逐步等号成立，故对所有 $w$ 的上确界实际取得，等于题设极大值。指数中的积分下限为 $s$、上限为 $t$，由积分因子之比明确得到。解可能有限时爆破，所以不能无条件将该表达式延伸到全半轴。
+
+\chapter{第22届美国大学生数学竞赛}
+\section{上午试题}
+\ptnproblem{A-1}{263}
+证明方程 $x^y=y^x$ 位于第一象限内的图形由一条直线和一条曲线组成，确定两者交点。
+\ptnsolution
+对 $x,y>0$ 取对数，原式等价于 $h(x)=h(y)$，其中 $h(t)=\log t/t$。由于 $h'(t)=(1-\log t)/t^2$，$h$ 在 $(0,e]$ 严格递增，在 $[e,\infty)$ 严格递减，且 $h(1)=0,h(e)=1/e,\lim_{t\to\infty}h(t)=0$。故除直线 $x=y$ 外，非对角解必由一个 $(1,e)$ 中的数和一个 $(e,\infty)$ 中的数配对构成，且对每个 $h$ 值在 $(0,1/e)$ 内有唯一这样的配对。两支关于 $x=y$ 对称，并在 $h$ 值趋于 $1/e$ 时共同趋于 $(e,e)$。把该点并入非对角支的闭合曲线，即为所求另一条曲线；它与直线唯一交于 $(e,e)$。当 $h$ 值趋零时，两坐标分别趋于1及正无穷，故渐近线为 $x=1,y=1$。也可由 $y=tx$ 参数化得到 $x=t^{1/(t-1)},y=t^{t/(t-1)}$（$t>0,t\ne1$），在 $t=1$ 连续延拓为 $(e,e)$。
+\begin{center}
+\begin{tikzpicture}[scale=.65]
+\draw[->] (0,0)--(8,0) node[right]{$x$};
+\draw[->] (0,0)--(0,8) node[above]{$y$};
+\draw[gray,dashed] (1,0)--(1,7.8) (0,1)--(7.8,1);
+\draw[blue] (0,0)--(7.6,7.6) node[right]{$y=x$};
+\draw[red,thick,domain=1.025:4.5,samples=100,variable=\t] plot ({exp(ln(\t)/(\t-1))},{exp(\t*ln(\t)/(\t-1))});
+\draw[red,thick,domain=1.025:4.5,samples=100,variable=\t] plot ({exp(\t*ln(\t)/(\t-1))},{exp(ln(\t)/(\t-1))});
+\fill ({exp(1)},{exp(1)}) circle (.065) node[above right]{$(e,e)$};
+\end{tikzpicture}
+\end{center}
+\ptnproblem{A-2}{263--264}
+设 $f(x,y)$ 定义于第一象限。若存在统一正数 $k$，对任意 $x,y>0$ 有 $|f(x,y)|<k(x+y)$，称其线性有界。求 $x^\alpha y^\beta$ 线性有界的充要条件。
+\ptnsolution
+令 $x=y=t$，则 $t^{\alpha+\beta-1}<2k$ 对所有 $t>0$ 成立。令 $t$ 分别趋零和正无穷，得 $\alpha+\beta=1$。再令 $x=s,y=1-s$，$0<s<1$，分别令 $s\to0,1$，得 $\alpha,\beta\ge0$。反之若三个条件成立，令 $s=x/(x+y)$，则 $x^\alpha y^\beta=(x+y)s^\alpha(1-s)^\beta<x+y$，因为至少一个指数为正。因此可取 $k=1$。校注：原文定义中量词次序容易读成 $k$ 可依赖 $x,y$；按印刷解答必须理解为统一常数，否则任何有限值函数都满足该条件。
+\ptnproblem{A-3}{264}
+求 $\lim_{n\to\infty}\sum_{j=1}^{n^2}n/(n^2+j^2)$。
+\ptnsolution
+记 $h(t)=1/(1+t^2)$，在非负半轴递减。所求和为 $S_n=n^{-1}\sum_{j=1}^{n^2}h(j/n)$，故
+\[
+ \int_{1/n}^{n+1/n}h(t)\,dt\le S_n\le\int_0^n h(t)\,dt.
+\]
+两端均趋于 $\pi/2$，夹逼得结论。
+\ptnproblem{A-4}{264--265}
+定义 $f(1)=1$，$f(n)=(-1)^{\Omega(n)}$，其中 $\Omega(n)$ 是计重数的素因子数。令 $F(n)=\sum_{d\mid n}f(d)$，证明 $F(n)$ 只能为0或1，并确定取1的条件。
+\ptnsolution
+写 $n=\prod p_i^{a_i}$。每个正因数唯一写为 $\prod p_i^{b_i}$，$0\le b_i\le a_i$。因此
+\[
+ F(n)=\prod_i\left(\sum_{b=0}^{a_i}(-1)^b\right).
+\]
+括号在 $a_i$ 偶数时为1，奇数时为0，故 $F(n)=1$ 当且仅当 $n$ 为完全平方数（含1）；其余为0。原书举 $f(9)=1,f(20)=-1$，说明素因子应按重数计；其素数幂求和式中指数误印为2处按一般指数 $a_i$ 校正。
+\ptnproblem{A-5}{265--266}
+设 $\Omega$ 为含 $n$ 个元素的集合，$\Sigma$ 为其幂集的非空子集，对交、并及相对 $\Omega$ 取补封闭。求 $|\Sigma|$ 的所有可能值。
+\ptnsolution
+由于 $\Sigma$ 非空且封闭，$\varnothing,\Omega\in\Sigma$。当 $n>0$，取 $\Sigma$ 中按包含关系极小的非空集合（原子）$B_1,\ldots,B_p$。两个不同原子的交仍在 $\Sigma$ 中，若非空则由极小性两者相等，矛盾。其并若不等于 $\Omega$，补集是非空成员，因有限性必包含一个原子，又与原子并不交，矛盾。故这些原子构成 $\Omega$ 的划分。
+任意 $C\in\Sigma$ 是所有 $C\cap B_j$ 的并；各交集或为空或为 $B_j$。反之任意原子的并均在 $\Sigma$ 内。于是 $|\Sigma|=2^p$，$1\le p\le n$。任意这样的 $p$ 都可由将 $\Omega$ 划分为 $p$ 个非空块并取所有块的并来实现，故取值恰为 $2,4,\ldots,2^n$。若允许 $n=0$，唯一可能为1。
+\ptnproblem{A-6}{266}
+在 $\mathbb F_2[x]$ 中，证明当 $n+1$ 为合数时，$p(x)=1+x+\cdots+x^n$ 可约。若 $n+1$ 为素数，$p(x)$ 是否一定不可约？
+\ptnsolution
+若 $n+1=rs$，$r,s>1$，则
+$p(x)=(1+x+\cdots+x^{r-1})(1+x^r+\cdots+x^{(s-1)r})$，两个因子次数均正，故可约。反过来不成立：$n+1=7$ 时在 $\mathbb F_2[x]$ 中有
+\[
+ 1+x+\cdots+x^6=(1+x+x^3)(1+x^2+x^3).
+\]
+直接展开，$x^3$ 的系数为3，在模2下为1，其他各次系数为1，故确为反例。
+\ptnproblem{A-7}{266--267}
+闭圆盘 $D$ 包含非空闭集 $S$，且 $D$ 是每个包含 $S$ 的闭圆盘的子集。证明 $D$ 内任一点都是 $S$ 中某两点连线的中点。
+\ptnsolution
+先证 $\partial D\subseteq S$。若半径 $a>0$，而某边界点 $P\notin S$，取坐标使 $D=\{x^2+y^2\le a^2\},P=(a,0)$。由闭性，存在 $0<\varepsilon<a$ 使 $S$ 与以 $P$ 为中心、半径 $\varepsilon$ 的开圆盘不交。设
+\[
+ \phi(x,y)=x^2+y^2-a^2-\tfrac12((x-a)^2+y^2-\varepsilon^2).
+\]
+集合 $F=\{\phi\le0\}$ 是闭圆盘（配方得 $(x+a)^2+y^2\le4a^2-\varepsilon^2$）。在 $S$ 上第一项非正、被减括号非负，故 $S\subseteq F$；但 $\phi(P)=\varepsilon^2/2>0$，故 $P\notin F$，与 $D\subseteq F$ 矛盾。
+现在对任一点 $X\in D$，作过 $X$ 且垂直于圆心到 $X$ 的直线（若 $X$ 为圆心，任取直径），与圆周交成一条以 $X$ 为中点的弦。两端点均在 $S$。边界点可取重合端点；若要求两点互异，则边界点的结论不成立，须限于内部。半径为0时 $S=D$，同样按允许重合端点理解。原书将某处单向包含误写为等价，以上仅用所需的包含。
+\section{下午试题}
+\ptnproblem{B-1}{267}
+给定正数列 $a_n$，令 $s_n=n^{-1}\sum_{j=1}^n a_j,r_n=n^{-1}\sum_{j=1}^n a_j^{-1}$。若两者有有限极限，证明极限的乘积不小于1。
+\ptnsolution
+由 Cauchy--Schwarz 不等式，
+$n^2=(\sum\sqrt{a_j}\,a_j^{-1/2})^2\le(\sum a_j)(\sum a_j^{-1})$，所以每个 $n$ 均有 $s_nr_n\ge1$，取极限即得。有限极限假设下两极限也必均为正。
+\ptnproblem{B-2}{267}
+已知 $0<\alpha<\beta$，在线段 $[0,\beta]$ 上独立均匀选取两点，求两点距离不小于 $\alpha$ 的概率。
+\ptnsolution
+两坐标 $(x,y)$ 在正方形 $[0,\beta]^2$ 上均匀分布。区域 $|x-y|\ge\alpha$ 由对角带之外两个直角三角形组成，每个面积为 $(\beta-\alpha)^2/2$。故概率为 $(1-\alpha/\beta)^2$。等号边界面积为零，严格与非严格条件概率一致。
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\fill[blue!20] (0,.35)--(0,1)--(.65,1)--cycle;
+\fill[blue!20] (.35,0)--(1,0)--(1,.65)--cycle;
+\draw (0,0) rectangle (1,1);
+\draw (.35,0)--(1,.65) node[midway,below right]{$x-y=\alpha$};
+\draw (0,.35)--(.65,1) node[midway,above left]{$y-x=\alpha$};
+\draw[->] (0,0)--(1.2,0) node[right]{$x$};
+\draw[->] (0,0)--(0,1.2) node[above]{$y$};
+\node[below] at (1,0) {$\beta$};\node[left] at (0,1) {$\beta$};
+\end{tikzpicture}
+\end{center}
+\ptnproblem{B-3}{268}
+平面上四点中任意三点不共线，四点不共圆。证明至少有一点位于其余三点的外接圆内部。
+\ptnsolution
+若一点位于其余三点组成的三角形内部，由圆盘凸性及三角形内部的严格性，该点必在其外接圆内部。否则四点组成凸四边形 $ABCD$。因不共圆，其两对对角和不相等，且总和为 $2\pi$。不妨 $\angle ABC+\angle ADC>\pi$。点 $B,D$ 位于弦 $AC$ 两侧；过 $A,B,C$ 的圆在 $D$ 一侧的圆周角为 $\pi-\angle ABC$。在此半平面，张角 $\angle ADC$ 严格大于该圆周角的点恰在圆内（由圆周角定理及同弦圆内角、圆外角比较）。故 $D$ 在三角形 $ABC$ 的外接圆内，证毕。
+\ptnproblem{B-4}{268}
+设 $0\le x_i\le1$（$1\le i\le n$），求 $\sum_{i<j}|x_i-x_j|$ 的最大值。
+\ptnsolution
+固定其他变量，目标函数关于任一 $x_i$ 为凸函数，故在区间 $[0,1]$ 上其值不超过两端值的最大者。逐坐标将变量替换为0或1，目标值不会下降，故至少一个最大点为立方体顶点。若有 $p$ 个0及 $n-p$ 个1，目标值为 $p(n-p)=n^2/4-(p-n/2)^2$。取最接近 $n/2$ 的整数 $p$，最大值为 $\lfloor n^2/4\rfloor$。原书所称“下凸”即此处的凸性，不必断言所有最大点均为顶点。
+\ptnproblem{B-5}{268--269}
+设 $n>2$ 为整数，$f_1(n)=n,f_{j+1}(n)=n^{f_j(n)}$。记 $g_1(n)=n!,g_{j+1}(n)=g_j(n)!$ 为迭代阶乘，证明对每个正整数 $k$ 有 $f_k(n)<g_k(n)<f_{k+1}(n)$。
+\ptnsolution
+左侧：当整数 $t\ge2n^2$ 时，
+$t!>(n^2)^{t-n^2}\ge n^t$，因为最后 $t-n^2$ 个因子均大于 $n^2$。有 $f_1(n)<n!$；若 $n\ge5$，则 $g_1(n)\ge n(n-1)(n-2)>2n^2$。对 $n=3,4$，直接验证 $f_2(n)\le4^4<720\le g_2(n)$，且 $g_2(n)\ge2n^2$。此后 $g_k$ 严格递增，一旦 $f_k<g_k$ 且 $g_k\ge2n^2$，就有 $f_{k+1}=n^{f_k}<n^{g_k}<g_k!=g_{k+1}$，归纳得左侧。
+右侧：置 $g_0(n)=n$，$P_k(n)=\prod_{j=0}^kg_j(n)$。证明对所有 $n>2,k\ge1$ 有 $P_k(n)<n^{P_{k-1}(n)}$。当 $k=1$，$nn!<n^n$（在 $n!$ 的因子中去掉1后与 $n^{n-1}$ 比较）。若结论对所有 $n>2$ 的固定 $k$ 成立，则利用 $g_j(n!)=g_{j+1}(n)$，
+\[
+ P_{k+1}(n)=nP_k(n!)<n(n!)^{P_{k-1}(n!)}
+ \le n^{1+(n-1)P_k(n)/n}<n^{P_k(n)}.
+\]
+最后不等式因 $P_k(n)>n$，且 $n!\le n^{n-1}$。再由 $P_0(n)=f_1(n)$ 及已证不等式归纳得 $P_k(n)<f_{k+1}(n)$，因此 $g_k(n)<f_{k+1}(n)$。两部分合并即得。这里将原书右侧辅助乘积的归纳指标统一，避免印刷基例中多出一个因子的疑点。
+\ptnproblem{B-6}{270}
+设 $y''=-(1+\sqrt x)y$，$y(0)=1,y'(0)=0$，证明 $y$ 在 $(0,\pi/2)$ 内恰有一个零点。
+\ptnsolution
+系数在 $[0,\pi/2]$ 连续，初值解存在唯一。令 $q(x)=1+\sqrt x$，则 $1<q(x)<3$ 对 $0<x<\pi/2$ 成立。与同初值的 $v=\cos x$ 比较：若 $y$ 在 $(0,\pi/2)$ 内无零点，则 $y>0$ 于该区间，Wronskian $W=y'v-yv'$ 满足 $W'=(1-q)yv<0$，且 $W(0)=0$，所以 $W(\pi/2)<0$；但 $W(\pi/2)=y(\pi/2)\ge0$，矛盾。因此首个正零点 $\xi<\pi/2$ 存在。
+与 $u=\cos(\sqrt3 x)$ 比较，同样用 Wronskian：若 $\xi\le\pi/(2\sqrt3)$，在 $(0,\xi)$ 中 $u,y>0$，$(u'y-uy')'=(q-3)uy<0$，而在 $\xi$ 处该式原函数为 $-u(\xi)y'(\xi)\ge0$，矛盾。故 $\xi>\pi/(2\sqrt3)$。若另有零点 $\eta\in(\xi,\pi/2)$，取相邻零点，则严格 Sturm 比较定理要求 $u$ 在 $(\xi,\eta)$ 内有零点。但 $u$ 在 $(0,\pi/2)$ 内唯一零点 $\pi/(2\sqrt3)$ 已在 $\xi$ 之前，矛盾。故恰有一个零点。
+\ptnproblem{B-7}{270--271}
+非负实数列满足 $a_{m+n}\le a_ma_n$（$m,n$ 为正整数），证明 $\lim_{n\to\infty}a_n^{1/n}$ 存在且有限。
+\ptnsolution
+若 $a_p=0$，则 $a_{p+m}=0$ 对每个正整数 $m$ 成立，极限为0。否则令 $b_n=\log a_n$，有 $b_{m+n}\le b_m+b_n$。补定义 $b_0=0$。固定正整数 $m$，写 $n=qm+r,0\le r<m$，则 $b_n\le qb_m+b_r$。令 $C=\max_{0\le r<m}b_r$，于是
+\[
+ \limsup_{n\to\infty}b_n/n\le b_m/m.
+\]
+对 $m$ 取下确界，结合 $\inf_m b_m/m\le\liminf_n b_n/n$，得扩展实数极限 $L=\inf_m b_m/m\le b_1<\infty$。故 $a_n^{1/n}\to e^L$，若 $L=-\infty$ 则按0解释。原书末页将上界写为1，实际只能保证不超过 $b_1$（例如 $a_n=3^n$），但有限性结论不变。
 \end{document}
