@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 进度：第01--09批历届试题题号齐全；第1--68届，共847个题号；第10--11批培训第1--100题及题源齐全，尚待终审。
+% 进度：第01--09批历届试题题号齐全；第1--68届，共847个题号；第10--11批培训第1--100题及题源齐全；第12批研究前两篇已整理，尚待终审。
 % 编译依赖复用仓库 books/chen-zhong-contest-2024/elegantbook.cls
 \documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
 \usepackage{amsmath,amssymb,mathtools,tikz}
@@ -14,7 +14,7 @@
 \vspace{1cm}{\LARGE 1938--2007\par}
 \vspace{2cm}{\large ElegantBook 可编辑 LaTeX 整理稿\par}
 \vfill
-{\small 第一编历届试题题号齐全：已录第1--68届共847题及培训第1--100题；非原书全文复制或最终校定版。\par}
+{\small 第一编历届试题题号齐全：已录第1--68届共847题及培训第1--100题、研究前两篇；非原书全文复制或最终校定版。\par}
 \end{titlepage}
 \frontmatter
 \chapter*{编校说明}
@@ -9418,5 +9418,287 @@ $S(2)=1/2$。对 $N\ge3$，新加入的是 $(m,N)$，删除的是 $(m,N-m)$，�
 \item[{[95]}] W.~L. Ferrar, \emph{Higher Algebra}, Oxford University Press (1950), p.~219, problem 2。
 \item[{[98]}] E.~W. Hobson, \emph{A Treatise on Plane and Advanced Trigonometry}, Dover Publications, New York (1957), p.~123, problem 29。
 \end{description}
-\noindent 第二编培训题号至此结束。扫描PDF第732页为第三编研究分隔页，研究篇正文尚待整理。
+\noindent 第二编培训题号至此结束。扫描PDF第732页为第三编研究分隔页。
+
+\part{研究}
+\noindent 原书第三编署名刘培杰著（扫描PDF第732页；733页为分隔页背印）。本编依原书文章及节次作数学内容整理，保留来源页码、定理、例题和文献线索。历史叙述为原书所述，不视为已核验的现代研究进展；订正及补证明确标示。原书对话体以内容重述为主，非逐字复制，分隔页装饰图未复绘。
+
+\chapter{Mendeleev 问题}
+\noindent 来源：扫描PDF第734--737页（印刷第713--716页）。
+\section{引言}
+原书以1946年6月1日第6届普特南数学竞赛的二次多项式问题为起点：设实系数 $f(x)=ax^2+bx+c$ 满足 $|f(x)|\le1$（$|x|\le1$），证明
+\begin{equation}\label{eq:ptn-research-mend}
+ |f'(x)|\le4\quad(|x|\le1).
+\end{equation}
+原书将问题的背景追溯至 Mendeleev 对溶液体积质量与体积分数关系的研究。为了用分段抛物线拟合实验数据，需要判断相邻区间上斜率变化是否可能由同一二次多项式描述。由此提出更一般的问题：若已知二次多项式在一段区间上的模的最大值，能否估计其导数的最大值？
+
+设区间长度为 $2L>0$，$M=\max_{[a,b]}|P|$，则二次多项式满足
+\[
+ \max_{[a,b]}|P'|\le\frac{4M}{L}.
+\]
+常数4最佳。原书第734页印作 $4ML$，与缩放律及下一节公式矛盾；以 $Q(t)=P((a+b)/2+Lt)$ 代入式 \eqref{eq:ptn-research-mend} 的齐次版本，因 $Q'(t)=LP'(x)$，可严格得到上式。
+
+\section{A. A. Markoff 定理}
+原书叙述 A.~A. Markoff 将 Mendeleev 的结果推广到任意次数。对实系数次数不超过 $n$ 的多项式 $P$，若 $M=\max_{[a,b]}|P|$，则
+\[
+ |P'(x)|\le\frac{2Mn^2}{b-a}\quad(a\le x\le b).
+\]
+最佳性来自 Chebyshev 多项式 $T_n(x)=\cos(n\arccos x)$，$-1\le x\le1$。它满足 $T_0=1,T_1=x,T_{n+1}=2xT_n-T_{n-1}$，故确为多项式；$\|T_n\|_\infty=1$，且 $T_n'(1)=n^2$，其中端点导数可由 $\lim_{t\to0}n\sin(nt)/\sin t=n^2$ 得到。原书在此将导数的端点值写成 $T_n'(x)=n^2$，并非全区间恒等式。
+其显式式子为
+\[
+ T_n(x)=\frac n2\sum_{\ell=0}^{\lfloor n/2\rfloor}
+ \frac{(-1)^\ell(n-\ell-1)!}{\ell!(n-2\ell)!}(2x)^{n-2\ell}
+ \quad(n\ge1).
+\]
+前六项为
+\[
+ \begin{gathered}
+ T_0=1,\ T_1=x,\ T_2=2x^2-1,\ T_3=4x^3-3x,\\
+ T_4=8x^4-8x^2+1,\ T_5=16x^5-20x^3+5x .
+ \end{gathered}
+\]
+原书接着引用 W.~A. Markoff 的高阶导数界（$1\le k\le n$）：
+\[
+ |P^{(k)}(x)|\le
+ \frac{M\,2^{2k}k!n}{(b-a)^k(n+k)}
+ \binom{n+k}{n-k}.
+\]
+此系数也可写为 $(2/(b-a))^kM T_n^{(k)}(1)$，$k=1$ 正好回到一阶界。原书并述有附加条件时的 Schur、Erdős 型估计：
+\[
+ \begin{array}{ll}
+ P(a)=P(b)=0:&
+ |P'|\le \dfrac{2n\cot(\pi/(2n))}{b-a}M,\\[3pt]
+ P\text{仅有实零点且}(a,b)\text{内无零点}:&
+ |P'|<\dfrac{en}{b-a}M .
+ \end{array}
+\]
+第二个严格不等式按原书的非零正次数情形理解；引用条件及最佳性尚待原文核实。原书另提到复单位圆盘上的 Bernstein 界 $\max_{|z|=1}|P'(z)|\le n\max_{|z|=1}|P(z)|$，以及在开单位圆盘无零点时的 Lax 型改进，右侧系数变为 $n/2$。以上一般性定理是原书引用，本稿未重新证明。
+
+\paragraph{回到竞赛题的独立证明。}
+若 $a=0$，则 $|b|=|f(1)-f(-1)|/2\le1$。若 $a\ne0$，可用 $f\mapsto-f$ 和 $x\mapsto-x$ 将 $a,b$ 化为 $a>0,b\ge0$，不改变模的上界。此时
+\[
+ \max_{|x|\le1}|2ax+b|=2a+b,\qquad
+ a+b=f(1)-f(0)\le2.
+\]
+因此 $2a+b\le2(a+b)\le4$。取 $T_2=2x^2-1$ 在端点达到4，故最佳。
+
+\paragraph{依赖于点的位置的估计。}
+原书再讨论导数在指定内点的极值。Bernstein 的实多项式不等式经区间仿射变换写为
+\[
+ |P'(x)|\le\frac{nM}{\sqrt{(x-a)(b-x)}}\quad(a<x<b).
+\]
+第736页根号中印作 $(x-a)(x-b)$，区间内部为负，故订正为 $(x-a)(b-x)$。在标准区间、$M=1,n=2$ 时，上界为 $2/\sqrt{1-x^2}$；它在中部可能优于4，靠近端点时则不如 Markoff 界。原书将这个上界直接等同于点态最优值 $M_n(x)$，该等式没有由所引不等式推出；本稿仅保留为上界。
+原书引用1938年 Schaeffer--Duffin 的高阶估计：当 $x=\cos t$、$-1<x<1$，有
+\[
+ |P^{(k)}(x)|^2\le
+ \left(\frac{d^k}{dx^k}\cos nt\right)^2+
+ \left(\frac{d^k}{dx^k}\sin nt\right)^2
+ \quad(1\le k\le n),
+\]
+其中 $P$ 次数不超过 $n$ 且 $\|P\|_{[-1,1]}\le1$。端点处须按适当极限理解，不将含反余弦的导数直接代入端点。
+
+\section{E. V. Voronovskaya 定理}
+原书联系 Voronovskaya 在20世纪30年代初关于 Hausdorff 矩量问题的工作，描述区间内点态导数极值的分段结构。其叙述指出在不同子区间上，极值多项式可能来自缩放、反射后的 Chebyshev 多项式，也可能来自 Zolotarev 多项式。第736--737页关于三类区间的具体参数、极值阶次及原式中的下标并不完整；此处保留定性描述，不把缺失条件补成已证精确定理。
+
+原书脚注由一般矩量问题引入：给定赋范空间 $X$ 中线性无关序列 $x_n$ 及数列 $\mu_n$，求连续线性泛函 $f$ 使 $f(x_n)=\mu_n$。在 $X=C[0,1]$、$x_n(t)=t^n$ 时，Riesz 表示可将问题写为求有界变差函数 $H$，使
+\[
+ \mu_n=\int_0^1 t^n\,dH(t)\quad(n=1,2,\ldots).
+\]
+该表示需要相应线性泛函连续等条件；此处只记录原书的问题形式。脚注还列出 Voronovskaya 1932年的 Bernstein 多项式逼近渐近行为研究，外文篇名、刊卷页码扫描较小，暂不作精确书目认定。
+
+原书结语强调一道竞赛题可以成为进一步研究的起点，其数学价值不局限于解出该题。
+
+\section*{参考文献（按原书）}
+\begin{enumerate}
+\item G. Meinardus，函数逼近：理论与数值方法，赵根榕、赵冰译，北京：高等教育出版社，1986。
+\item 嘉德克 B. K.，多项式一致逼近函数导论，沈燮昌译，北京：北京大学出版社，1982。
+\item G. G. Lorentz，函数逼近论，谢庭藩、施咸亮译，上海：上海科学技术出版社，1981。
+\item 沈燮昌，多项式最佳逼近的实现，上海：上海科学技术出版社，1981。
+\end{enumerate}
+书目信息据第737页，未逐项查询外部版本。
+
+\chapter{Thue--Siegel--Roth 定理}
+\noindent 来源：扫描PDF第738--749页（印刷第717--728页）。原书采用师生对话，以下保留七节结构、主要公式、例题及问题线索，历史性不等式的完整假设待文献核验。
+\section{引言}
+原书从第29届 IMO 关于有界点列间距的题目引入二次无理数的有理逼近：任给实二次无理数 $\alpha$，存在 $c=c(\alpha)>0$，使
+\begin{equation}\label{eq:ptn-quad-approx}
+ |\alpha-q/p|\ge c/|p|^2\qquad(p,q\in\mathbb Z,\ p\ne0).
+\end{equation}
+令 $x_i=c^{-1}(\alpha i-\lfloor\alpha i\rfloor)$，则 $0\le x_i<c^{-1}$，且不同下标满足 $|x_i-x_j|\ge1/|i-j|$。这是将式 \eqref{eq:ptn-quad-approx} 应用于分母 $i-j$ 的直接结果。
+原书取 $\alpha=\sqrt2,c=(2+\sqrt2)^{-1}$，得到
+$x_i=(2+\sqrt2)(i\sqrt2-\lfloor i\sqrt2\rfloor)$。
+补证：若 $|q/p|\le2$，利用 $|2p^2-q^2|\ge1$ 及 $|\sqrt2+q/p|\le\sqrt2+2$ 即得；若 $|q/p|>2$，则差至少 $2-\sqrt2>c$，同样成立。
+
+原书联系 Liouville 定理。正确的一般代数无理数形式为：若 $\alpha$ 的次数为 $d\ge2$，则存在 $C>0$ 使 $|\alpha-p/q|\ge C/q^d$（$q>0$）。第738页公式(2)的指数写为2、次数记号亦有误，不能直接推广到全部代数数。简要补证：取 $\alpha$ 的整系数最小多项式 $P$，则 $P(p/q)\ne0$ 且 $|P(p/q)|\ge q^{-d}$；对距 $\alpha$ 不超过1的有理数应用中值定理及该紧区间的导数上界，其余有理数的距离本已大于1。
+原书进一步列出 Lang 1965年关于次数至少3的代数数的猜想线索：
+\[
+ |\alpha-p/q|<\frac1{q^2(\ln q)^k}.
+\]
+原文称在适当的 $k>1$ 或 $k>k_0(\alpha)$ 下应只有有限个解；具体量词及现今状态未核验。
+
+\section{Roth 定理与菲尔兹奖}
+原书举第9届（1949年）B-1为例：以 $(0,1)$ 中每个既约分数 $p/q$ 为中心，覆盖长度 $1/(2q^2)$ 的闭区间。证明 $\sqrt2/2$ 不在其中。等价于
+$|\sqrt2/2-p/q|>1/(4q^2)$。
+若反之，则因 $0<p/q<1$，
+\[
+ |q^2-2p^2|
+ =2q^2|\sqrt2/2+p/q|\,|\sqrt2/2-p/q|<1,
+\]
+与左侧是非零整数矛盾。
+
+对无理数 $\alpha$，定义无理性指数
+\[
+ \mu(\alpha)=\sup\{u:\ |\alpha-p/q|<q^{-u}
+ \text{ 对无穷多个既约分数 }p/q,\ q>0\text{ 成立}\}.
+\]
+Dirichlet 逼近给出 $\mu(\alpha)\ge2$。原书按 Liouville、Thue、Siegel、Dyson、Gelfond、Roth 的研究历程叙述上界的改进。第740页 Thue、Siegel、Dyson 三处写成大于号，与这一上界改进的意义不合；以下只按通常上界方向记录该历史线索：
+\[
+ \mu(\alpha)\le d,\quad
+ \mu(\alpha)\le d/2+1,\quad
+ \mu(\alpha)\le2\sqrt d,\quad
+ \mu(\alpha)\le\sqrt{2d}.
+\]
+其中 Siegel 的式子为原书所列粗略形式，各年份与精确常数未作原始文献复核。Roth 的1955年结论为：实代数无理数 $\alpha$ 及任意 $\varepsilon>0$，不等式
+\[
+ |\alpha-p/q|<q^{-2-\varepsilon}
+\]
+仅有有限多个既约有理数解。因此 $\mu(\alpha)=2$；原书联系 Roth 获1958年菲尔兹奖的工作，以及 Waring 问题和柯召关于某些 $x^p-y^q=1$ 整数解有限性的研究。后者的具体附加条件按原书为不同奇素数 $p,q$ 且 $q>2(p-1)$ 或 $p>2(q-1)$，未独立核验引用。
+
+定义 $\|\theta\|=\min_{z\in\mathbb Z}|\theta-z|$。原书列 Schmidt 的乘积型逼近定理：若 $1,\alpha_1,\ldots,\alpha_n$ 为线性无关的实代数数（这里线性无关指在 $\mathbb Q$ 上），对 $\varepsilon>0$，
+\[
+ q^{1+\varepsilon}\prod_{i=1}^n\|q\alpha_i\|<1
+\]
+只有有限多个正整数 $q$。第740页独立性列表中多出未定义的 $\theta$，此处不将其作为额外假设。原书第741页还列所谓对偶定理，其左端写成
+\[
+ \|q_1\alpha_1+\cdots+q_n\alpha_n\|
+       |q_1+\cdots+q_n|^{1+\varepsilon}.
+\]
+若照此式，当 $n\ge2$ 且 $q_1=-q_2$、其余为0时左端恒零，故字面有限解命题错误。确切的对偶高度或乘积形式待查 Schmidt 原文，暂不擅自指定替代公式。
+原书还引 Chebyshev、Hermite、Minkowski 的非齐次逼近线索，分别列出形如
+\[
+ |x-ay-b|<\frac1{2|y|},\quad
+ |x-ay-b|\le\sqrt{2/27}\,|y|^{-1},\quad
+ |(\alpha x+\beta y-\xi_0)(\gamma x-\delta y-\eta_0)|<1/4
+\]
+的估计；原书未完整给出无理性、行列式归一化等假设，保留为历史公式线索而非无条件定理。
+
+\section{几个重要无理数的逼近}
+原书列举 $\pi$ 无理、超越及非 Liouville 数的历史研究，给出 Mahler、Wirsing、Mignotte、Chudnovsky 等的逼近界。以 $|\pi-p/q|>q^{-u}$ 为统一形式，原书依次列 $u=42,30,21,20,14.65$，各条对分母范围有不同要求（第二、四、五条需达到相应阈值）。第741页首条 $q\ge0$ 含无定义的 $q=0$，必须排除；也不能将这些历史指数称为现代最佳结果。
+Liouville 数的定义中须有 $q>1$，即对每个正整数 $n$ 存在整数 $p,q$（$q>1$）使 $0<|\beta-p/q|<q^{-n}$；原书仅写整数 $p,q$，此处补定义域。
+
+对 $e$、$e^r$，原书的历史线索包括 Borel、Popken、Mahler 的下界，统一记作
+\[
+ \begin{gathered}
+ |e-p/q|>|q|^{-c\ln\ln|q|},\\
+ |e-p/q|>|q|^{-2-\lambda/\ln\ln|q|},\\
+ |e^r-p/q|>|q|^{-2-c(r)/\ln\ln|q|}\quad(r\in\mathbb Q,\ r\ne0).
+ \end{gathered}
+\]
+这些式子至少需分母充分大使对数有意义。原书还列1979年 Chudnovsky 对 $e$ 与 $e^{1/n}$ 的界，形式分别为
+$|q|^{-2}\ln\ln|q|/\ln|q|$ 和其乘以正系数 $c_1(n)$；保留为未经外部核实的书目线索。
+
+对于正代数数 $\alpha\ne1$ 的实对数，原书列 Popken 的指数型下界及 Mahler、Baker 的幂次型下界：
+\[
+ |\ln\alpha-p/q|>e^{-c_2(\alpha)|q|},\quad
+ |\ln\alpha-p/q|>|q|^{-c_3(\alpha)},\quad
+ |\ln\alpha-p/q|>|q|^{-c_3d^2\ln H(\alpha)}.
+\]
+这里 $d$ 为次数，$H(\alpha)$ 为原书所称高度，精确归一化待核。原书对有理数另列 $c_4\le70$ 的高度相关形式，不将其未经核验的常数用于后文证明。
+原书另讨论多重对数 $L_k(1/n)$，列出形如 $|q|^{-(k+1)(1+\varepsilon)}$ 的下界；其中二重对数专式印成 $|q|^{-1+\varepsilon}$，与无理数的 Dirichlet 逼近不相容，保留疑点而不将其作为结论。函数定义、常数和适用范围均待原始论文核验。
+
+\section{推广到复数域后}
+记 Gauss 整数 $\mathbb Z[i]=\{a+bi:a,b\in\mathbb Z\}$，Gauss 有理数 $\mathbb Q(i)=\{a+bi:a,b\in\mathbb Q\}$，亦即 Gauss 整数的商（分母非零）。原书定理3讨论复无理数的逼近；其陈述右端的常数形似 $\alpha$，原解实际导出2。
+\paragraph{独立重述原书抽屉原理证明。}
+设 $\alpha\notin\mathbb Q(i)$。对每个 $n\ge1$，取 $v=a+bi$（$0\le a,b\le n$）的 $(n+1)^2$ 个点 $\alpha v$ 模 $\mathbb Z[i]$ 的代表于半开单位正方形。它们互异，否则 $\alpha$ 为 Gauss 有理数。将正方形划为 $n^2$ 个半开小方格，同一格有两个不同代表，故存在 $u,v\in\mathbb Z[i],v\ne0$ 使
+\[
+ |\alpha v-u|<\sqrt2/n,\qquad |v|\le\sqrt2 n,
+ \qquad|\alpha-u/v|<2/|v|^2.
+\]
+利用 Gauss 整数 Euclid 算法约分不会减弱末式。实际上所得有理数无穷多：误差 $|\alpha v-u|<\sqrt2/n$ 迫使约分后的分母无界，否则有限个有界分母的有理数在 $\alpha$ 邻域的距离有正下界；也可直接由 $|\alpha-u/v|<\sqrt2/n$ 得到矛盾。故结论成立。
+原书引用 Ford 1925年的最佳常数 $1/\sqrt3$，其定理4印作大于号，若意在加强上述存在性逼近界，方向应为小于：
+\[
+ |\alpha-u/v|<1/(\sqrt3|v|^2).
+\]
+精确严格性及最佳性的证明未见原书给出，待核原文。原书随后列两个复线性形式的估计，令 $\Delta=|\alpha_1\beta_2-\alpha_2\beta_1|$，其形式为
+\[
+ |\alpha_1 k+\beta_1 h|\,|\alpha_2 k+\beta_2 h|
+ <\Delta/\sqrt3+\varepsilon .
+\]
+完整的非退化条件、量词及最优性待查。
+
+\section{分形几何学的逼近问题}
+原书引 Hausdorff 维数，将快速增长序列上的逼近问题与分形几何联系起来。所列定理5的形式为：$\alpha>0$，正数序列满足 $n_{j+1}\ge n_j^j$，定义
+\[
+ F=\{x:\|n_jx\|\le n_j^{-\alpha}\ \forall j\},\qquad
+ E=\{(x,y):\|n_jx\|,\|n_jy\|\le n_j^{-\alpha}\ \forall j\}.
+\]
+原书列 $\dim F=1/(1+\alpha),\dim E=2/(1+\alpha)$，并列 Jarník、Besicovitch、Eggleston、Kaufman 的工作线索。字面条件不足：$n_j=1$ 恒满足所列增长关系，但 $F=\mathbb R,E=\mathbb R^2$，维数与所列值不同。因此至少需严格的无界增长及适当整数序列等条件。原书无详细证明，本稿不将这些缺条件的等式作为已验证定理。
+
+\section{与逼近有关的竞赛问题}
+\paragraph{试题B（原书称1987年美国数学奥林匹克第4题）。}
+对非负有理数 $R$，求一组整数 $a,b,c,d,e,f$ 使
+\[
+ \left|\frac{aR^2+bR+c}{dR^2+eR+f}-\sqrt[3]2\right|
+ <|R-\sqrt[3]2|.
+\]
+令 $s=\sqrt[3]2$。按原书取 $d=1,a=b=c=e=f=2$，则分式在 $R=s$ 时等于 $s$，并有
+\[
+ \frac{2R^2+2R+2}{R^2+2R+2}-s
+ =(R-s)\frac{(2-s)R+2-s^2}{R^2+2R+2}.
+\]
+因 $1<s<\sqrt2$，对 $R\ge0$ 分子严格正且小于分母；$R$ 有理故 $R\ne s$，所求严格不等式成立。
+
+\paragraph{试题C（原书称罗马尼亚1978年数学奥林匹克）。}
+正整数 $m,n$ 满足 $\sqrt7-m/n>0$，证明 $\sqrt7-m/n>1/(mn)$。
+令 $u=n\sqrt7-m>0$，若 $u\ge1$ 则 $u>1/m$（$u=1$ 因 $\sqrt7$ 无理不可能）。若 $0<u<1$，正整数 $7n^2-m^2=u(2m+u)$ 模7只能为 $0,3,5,6$，故至少为3。于是 $u>3/(2m+1)\ge1/m$。除以 $n$ 即得。原书模7枚举之后未完整写出此末段，以上补足。
+
+\paragraph{试题D（原书引 The Red Book, 1988）。}
+给定 $0<\varepsilon<1$，证明 $\cos n\ge1-\varepsilon$ 对无穷多个整数 $n$ 成立。这与培训第36题相同。原书使用 Hurwitz 逼近，须直接对 $2\pi$ 使用：存在无穷多个 $n,k$（$k>0$）满足
+$|2\pi k-n|<1/(\sqrt5k)$。分母无界，故 $1-\cos n\le(2\pi k-n)^2/2<1/(10k^2)$，充分大的 $k$ 即可。原书第746页一处写 $\pi$，一处 $\alpha\pi$，并出现 $0>\varepsilon<1$ 的误印；此处统一为 $2\pi$、$0<\varepsilon<1$。
+
+\paragraph{试题E（原书所列培训题）。}
+设 $p\equiv1\pmod4$ 为素数，$w^2\equiv-1\pmod p$ 且 $0<w<p/2$。证明存在整数 $a,b,c,d$，$ad-bc=1$，使
+\[
+ pz^2+2wzy+\frac{w^2+1}{p}y^2=(az+by)^2+(cz+dy)^2.
+\]
+该题与培训第3题相同。原书从 Dirichlet 有限逼近 $|r-h/k|\le1/(k(N+1))$（$1\le k\le N$）着手，取 $r=-w/p,N=\lfloor\sqrt p\rfloor$，得 $1\le a<\sqrt p$ 与整数 $e$，使 $|wa+pe|<\sqrt p$。令 $c=wa+pe$，则 $p\mid a^2+c^2$ 且 $0<a^2+c^2<2p$，故 $a^2+c^2=p$。取 $s,t$ 使 $at-cs=1$，由 $c\equiv wa$ 得 $w(as+ct)\equiv-1$，故 $as+ct\equiv w\pmod p$。令 $g=(as+ct-w)/p,b=s-ag,d=t-cg$，则 $ab+cd=w,ad-bc=1$。Lagrange 恒等式给出 $p(b^2+d^2)=w^2+1$，展开即得结论。此证明直接确定符号，避免原书末段同时变号的歧义。
+
+\paragraph{试题F（原书称1979年罗马尼亚数学竞赛决赛）。}
+第747页印刷题面定义 $f(x)=0$（$x$ 无理），$f(p/q)=1/q^2$（既约分数、$q>0$），求证 $f$ 在无理点 $\sqrt k$ 处可微，其中 $k$ 为自然数。第748页证明却使用 $1/q^3$。二者必须区分。
+对于字面平方分母版本，Dirichlet 逼近给出无穷多个既约 $p/q\to\sqrt k$ 使 $0<|\sqrt k-p/q|<1/q^2$，差商绝对值大于1；沿无理数趋近差商恒为0，所以不可微。原书的字面命题为假。
+若按解析订正为 $f(p/q)=1/q^3$，则由二次无理数逼近下界，或者直接使用
+\[
+ q^3|\sqrt k-p/q|=\frac{q|kq^2-p^2|}{|\sqrt k+p/q|}
+ \ge\frac{q}{2\sqrt k+1}\longrightarrow\infty
+\]
+（$p/q$ 充分接近 $\sqrt k$ 且 $k$ 非平方），差商趋于0。沿无理数趋近也为0，故导数为0。原书实际证明的是立方分母版本。
+
+\section{几个未解决的问题}
+原书按成书时的认识列出三组研究线索，以下不是当前未解决问题的核验清单。
+第一组询问任意无理数 $\alpha$、任意 $\varepsilon>0$ 是否存在无穷多素数对 $p,q$ 使
+$|\alpha-p/q|<q^{-2+\varepsilon}$。字面未限制 $\alpha>0$，对负无理数与正素数分数显然不成立；正数情形的确切范围和现状待核。
+
+第二组涉及递推 $a_1=1,a_{n+1}=a_n+a_n^{-2}$ 与
+$G(n)=2n+\tfrac12\ln n-a_n^2$，原书设 $c=\lim G(n)$ 并提出其超越性及逼近猜想，列
+$|c-m/n|<1/(10n^2)$ 和素数对逼近式。
+这里递推与有限极限存在性不相容：由 $a_n\ge1$，展开得
+$a_{n+1}^3-a_n^3=3+3a_n^{-3}+a_n^{-6}\le7$，因此 $a_n^2=O(n^{2/3})$，$G(n)\to+\infty$。原式不能定义有限的 $c$，需核对原递推指数及量词，暂不把这些猜想当作良定义的命题。
+
+第三组从 Hurwitz 定理
+$|\alpha-m/n|<1/(\sqrt5n^2)$ 的最佳常数出发，联系构造有理近似以判定无理性的思路。原书随后称 Apéry 1978年证明 $\sum_{n\ge1}1/n^2$ 无理，结合后续关于奇数阶 $\sum n^{-(2k+1)}$ 的讨论，此处应明确著名 Apéry 定理是 $\zeta(3)$ 的无理性，而 $\zeta(2)=\pi^2/6$ 的无理性来自 $\pi$ 的超越性。对其他奇数阶 zeta 值的现代研究进展不作未经核验的陈述。
+
+原书最后列实数及复数的联立逼近形式。实数部分给出
+\[
+ |\alpha_j-k_j/m|\le\frac n{n+1}m^{-1-1/n},
+ \qquad 1\le j\le n.
+\]
+复数部分列出形式
+\[
+ |\alpha_k-z_k/w|\le\frac n{n+1}\frac2{\sqrt n}
+ \left(\frac{2n+1}{n+1}\frac4\pi\right)^{1/(2n)}
+ |w|^{-1-1/n}.
+\]
+原书的非零整数元组条件、复整数分母的定义及常数适用条件未详证，作为待核研究线索保留。
+
+\noindent 本章结束于扫描PDF第749页；下一篇为第750页的函数唯一性理论。
 \end{document}
