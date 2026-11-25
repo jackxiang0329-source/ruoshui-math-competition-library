@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import fitz
 
-for f in ['PutnamFull.pdf', 'PutnamMath.pdf', 'PutnamProblems.pdf']:
+for f in ['main.pdf', 'solutions-only.pdf', 'problems-only.pdf']:
     print('=' * 20, f, '=' * 20)
     doc = fitz.open(f)
     page = doc[0]

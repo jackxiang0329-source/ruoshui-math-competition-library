@@ -1,0 +1,909 @@
+% ===== 原文件 chapters/s01.tex | Git blob 6b1205cf9027f62e8a6d694d3d73fd3a04b6d0e5 =====
+\chapter{2001 年解答}
+
+第 36 届竞赛在印第安纳波利斯大学举行。
+
+2001 年的试卷由瓦巴学院（Wabash College）的 Mike Axtell 教授和埃文斯维尔大学（University of Evansville）的 Joe Stickles 教授编写。
+
+\section*{S2001-1}
+前 $a$ 个正整数的和由三角数序列 $(0,1,3,6,10,\ldots,T_a,\ldots)$ 给出，其中 $T_a=\frac12a(a+1)$，或递推地由 $T_0=0$、$T_{a+1}=T_a+a+1$ 给出。于是任何一串连续正整数的和都是三角数之差：对 $0\le a<b$，
+\begin{align}
+(a+1)+(a+2)+(a+3)+\cdots+(b-1)+b
+&=T_b-T_a\label{eq:s2001-1a}\\
+&=\frac12b(b+1)-\frac12a(a+1)\nonumber\\
+&=\frac12(b+a+1)(b-a).\label{eq:s2001-1b}
+\end{align}
+对不是 $2$ 的幂的正整数 $n$，存在某些数 $k\ge0$ 和 $m\ge1$，使 $n=2^{k}(2m+1)$。因子 $2^{k}$ 和 $2m+1$ 可以对应 \eqref{eq:s2001-1b} 中的两个因子，所以解出 $a$ 和 $b$ 可得到以下两种情形：
+
+\textbf{情形 1.} 若 $m+1\le2^{k}$，则从 $2^{k}-m$ 到 $2^{k}+m$ 的正数之和为
+\begin{align*}
+T_{2^{k}+m}-T_{2^{k}-m-1}
+&=\frac12\bigl((2^{k}+m)+(2^{k}-m-1)+1\bigr)\bigl((2^{k}+m)-(2^{k}-m-1)\bigr)\\
+&=\frac12(2^{k+1})(2m+1)=n.
+\end{align*}
+
+\textbf{情形 2.} 若 $m+1>2^{k}$，则从 $m+1-2^{k}$ 到 $m+2^{k}$ 的正数之和为
+\begin{align*}
+T_{2^{k}+m}-T_{m-2^{k}}
+&=\frac12\bigl((2^{k}+m)+(m-2^{k})+1\bigr)\bigl((2^{k}+m)-(m-2^{k})\bigr)\\
+&=\frac12(2m+1)(2^{k+1})=n.
+\end{align*}
+
+无论哪种情形，和式 \eqref{eq:s2001-1a} 中至少有两个连续的数；特别是，若 $n$ 是奇数，则 $k=0$ 且 $n=m+(m+1)$。
+
+在 \eqref{eq:s2001-1b} 中，两个因子之一必为奇数，所以若乘积是 $2$ 的幂，则 $b-a=1$ 且和式 \eqref{eq:s2001-1a} 只有一项。
+
+\textbf{编者注} 这个著名的问题出现在 [RL] 中，在那里它被归于 1976 年加拿大奥林匹克。
+
+\section*{S2001-2}
+光滑函数的拐点就是 $f''(x)$ 变号处。对 $x>0$，$x^{1/x}/x^{4}>0$，所以我们必须确定 $g(x)=\bigl((\ln x)^{2}+(2x-2)\ln x+(1-3x)\bigr)$ 变号的次数。设 $h(x)=g(e^{x})=x^{2}+(2e^{x}-2)x+1-3e^{x}$，$x\in\R$。$h(x)$ 在 $g(e^{x})$ 变号时变号。我们看到 $h'(x)=(e^{x}+1)(2x-1)-1$，$h''(x)=e^{x}(2x+1)+2>0$，所以 $h'$ 递增且至多有一个零点。$h'(1/2)=-1<0$、$h'(1)=e>0$，所以 $h'(x)$ 恰好有一个零点。由罗尔定理，$h(x)$ 至多有两个零点。$h(-1)=4-\frac5e>0$、$h(0)=-2<0$、$h(2)=1+e^{2}>0$。因此 $h(x)$ 恰好变号两次。从而 $f''(x)$ 恰好变号两次，$f(x)$ 恰好有两个拐点。
+
+\section*{S2001-3}
+在每个槽中放入一个球，剩下 $k-n$ 个球。现在问题是有多少种方式可以把剩下的 $k-n$ 个球分配进 $n$ 个槽中。这个问题与 $k-n$ 个球和 $n-1$ 个"隔板"的排列一一对应。
+
+为了看一个例子，假定 $k=8$、$n=4$，意味着剩下四个球（我们用 $o$ 表示）和三个"隔板"（我们用 $x$ 表示）。注意排列
+\[
+ooxooxooxooxoox
+\]
+对应于给第一个槽加两个球、第二个加一个、第三个加一个、第四个加零个。类似地，排列
+\[
+xxoooxxoooxxooox
+\]
+对应于给第一个槽加零个球、第二个加零个、第三个加四个、第四个加零个。在这种情况下，可能排列的数目是 $\binom{7}{3}$。
+
+一般地，排列数就是从 $(k-n)+(n-1)=k-1$ 个位置中选出 $n-1$ 个隔板的方式数，即 $\binom{k-1}{n-1}$。
+
+\section*{S2001-4A}
+(a) 我们把欧拉恒等式 $e^{i\theta}=\cos\theta+i\sin\theta$ 应用于 $\theta$ 和 $3\theta$，得到
+\begin{align*}
+\cos(3\theta)+i\sin(3\theta)&=e^{3i\theta}=(e^{i\theta})^{3}\\
+&=(\cos\theta+i\sin\theta)^{3}\\
+&=\cos^{3}\theta-3\cos\theta\sin^{2}\theta+i\bigl(3\cos^{2}\theta\sin\theta-\sin^{3}\theta\bigr).
+\end{align*}
+因此
+\begin{align*}
+\cos(3\theta)&=\cos^{3}\theta-3\cos\theta\sin^{2}\theta\\
+&=\cos^{3}\theta-3\cos\theta(1-\cos^{2}\theta)\\
+&=4\cos^{3}\theta-3\cos\theta.
+\end{align*}
+于是 $f(x)=4x^{3}-3x$。
+
+(b) $\frac12=\cos(\pi/3)=f(\cos(\pi/9))$。因此 $\cos(\pi/9)$ 是整系数多项式 $p(x)=2(4x^{3}-3x-\frac12)$ 的根，它可以改写成复合函数 $g(2x)=(2x)^{3}-3(2x)-1$。由有理根定理，$g(x)=x^{3}-3x-1$ 的任何有理根必为 $\pm1$。由于 $g(1)=-3$、$g(-1)=1$，$g(2x)$ 没有有理根，$\cos(\pi/9)$ 是无理数。
+
+\section*{S2001-4B}
+这种 (a) 的替代方法不使用复数，但假定已知余弦的和角公式和正弦的倍角公式。
+\begin{align*}
+\cos(3\theta)&=\cos(2\theta+\theta)\\
+&=\cos(2\theta)\cos\theta-\sin(2\theta)\sin\theta\\
+&=(\cos^{2}\theta-\sin^{2}\theta)\cos\theta-(2\sin\theta\cos\theta)\sin\theta\\
+&=\cos^{3}\theta-3\sin^{2}\theta\cos\theta,
+\end{align*}
+这与 \eqref{eq:s2001-1a} 后的 (24.3) 一致。
+
+\textbf{编者注} 有理根定理的陈述是：若次数 $n$、整系数的多项式 $a_nx^{n}+\cdots+a_1x+a_0$ 有一个等于最简分数 $r/s$ 的有理根，则 $r$ 整除 $a_0$，$s$ 整除 $a_n$。这个定理的讨论出现在匈牙利 1907 年 Eötvös 竞赛第 1 题的解答中 [K2]，也出现在 [RL] 中。
+
+\section*{S2001-5}
+设 $Q=(0,0)$ 是大圆 $C_2$ 的圆心，不失一般性我们可以旋转圆使路径经过点 $(2,0)$。设 $O_t$ 是时刻 $t$ 时 $C_1$ 圆心处的点，其位置向量 $\overrightarrow{QO_t}$ 用 $(\cos t,\sin t)$（$0\le t\le2\pi$）参数化。在时刻 $t=0$，设 $P=(2,0)$，所以 $\angle QO_0P=\pi$ 弧度。在绕 $Q$ 转一圈的过程中，小圆沿长度为其周长两倍的路径滚动，所以（如图）在时刻 $t$，$\angle QO_tP=\pi-2t$，且 $\overrightarrow{O_tP}$ 的方向是 $(\cos(-t),\sin(-t))$。把向量相加，
+\[
+\overrightarrow{QP}=\overrightarrow{QO_t}+\overrightarrow{O_tP}=(\cos t,\sin t)+(\cos(-t),\sin(-t))=(2\cos t,0),
+\]
+所以点 $P$ 在一条直径线段上来回振动。
+
+\textbf{编者注} 这个问题类似匈牙利 1926 年 Eötvös 竞赛的第 3 题 [K2]。
+
+\section*{S2001-6}
+我们观察到，对每个整数 $k$，区间 $[k\pi+\pi/3,\,k\pi+2\pi/3]$ 的长度为 $\pi/3>1$，所以必至少包含一个整数。当 $k>1$ 时，该整数的绝对值小于 $4k$。对位于 $[k\pi+\pi/3,\,k\pi+2\pi/3]$ 内、对应某个 $k$ 的整数，我们看到
+\[
+\frac{|\sin n|}{n}>\frac{\sqrt{3}/2}{4k}.
+\]
+因此
+\[
+\sum_{n=1}^{\infty}\frac{|\sin n|}{n}\ge\sum_{k=2}^{\infty}\frac{\sqrt{3}/8}{k}.
+\]
+由于调和级数发散到无穷，比较判别法表明 $\displaystyle\sum_{n=1}^{\infty}\frac{|\sin n|}{n}$ 是无穷的。
+
+% ===== 原文件 chapters/s02.tex | Git blob ed1a126704f96819019ff49121b0f6957233e560 =====
+\chapter{2002 年解答}
+
+第 37 届竞赛在安德森大学（Anderson University）举行。
+
+2002 年的试卷由瓦巴学院的 Mike Axtell 教授和埃文斯维尔大学的 Joe Stickles 教授编写。
+
+\section*{S2002-1}
+(a) 这样一个函数的一个例子是 $f(x)=x-\frac{b}{2}$。
+
+(b) 注意，$f$ 在 $[0,b]$ 上恒正且连续的假设意味着该表达式有定义且可积。我们有
+\begin{align*}
+\int_{0}^{b}\frac{f(x)}{f(x)+f(b-x)}\,\dd x
+&=\int_{0}^{b}\frac{f(x)+f(b-x)-f(b-x)}{f(x)+f(b-x)}\,\dd x\\
+&=\int_{0}^{b}\Bigl(1-\frac{f(b-x)}{f(x)+f(b-x)}\Bigr)\dd x\\
+&=b-\int_{0}^{b}\frac{f(b-x)}{f(x)+f(b-x)}\,\dd x.
+\end{align*}
+现在设 $u=b-x$。则 $\dd u=-\dd x$。而且当 $x=0$ 时 $u=b$，当 $x=b$ 时 $u=0$。因此
+\[
+\int_{0}^{b}\frac{f(x)}{f(x)+f(b-x)}\,\dd x=b-\int_{b}^{0}\frac{f(u)}{f(b-u)+f(u)}(-\dd u),
+\]
+即
+\[
+\int_{0}^{b}\frac{f(x)}{f(x)+f(b-x)}\,\dd x=b-\int_{0}^{b}\frac{f(u)}{f(u)+f(b-u)}\,\dd u.
+\]
+于是
+\[
+\int_{0}^{b}\frac{f(x)}{f(x)+f(b-x)}\,\dd x+\int_{0}^{b}\frac{f(u)}{f(u)+f(b-u)}\,\dd u=b.
+\]
+变量对积分没有影响，所以左端变为
+\[
+2\int_{0}^{b}\frac{f(x)}{f(x)+f(b-x)}\,\dd x=b
+\quad\Longrightarrow\quad
+\int_{0}^{b}\frac{f(x)}{f(x)+f(b-x)}\,\dd x=\frac{b}{2}.
+\]
+
+\textbf{编者注} 这个问题及其解答类似于 [HWi] 中的第 5 题。
+
+\section*{S2002-2}
+由于对每个 $i\ge1$ 有 $a_i>0$，我们得到
+\[
+b_n=\frac{a_1+a_2+\cdots+a_n}{n}\ge\frac{a_1}{n}=a_1\cdot\frac{1}{n}.
+\]
+因为级数 $\sum\dfrac{1}{n}$ 发散，级数 $\sum\dfrac{a_1}{n}$ 发散（利用 $a_1\ne0$），因此由直接比较判别法，$\sum b_n$ 发散。
+
+\section*{S2002-3}
+设 $p$ 和 $q$ 是相邻奇素数，$p<q$。则 $p+q$ 是偶数，可以分解成下列两个正整数：
+\[
+p+q=2\left(\frac{p+q}{2}\right).
+\]
+现在，分数 $\dfrac{p+q}{2}$ 表示 $p$ 和 $q$ 的平均值，且由于 $p<q$，我们有
+\[
+p<\frac{p+q}{2}<q.
+\]
+由于这两个素数相邻，$\dfrac{p+q}{2}$ 必为合数，因此它至少有（可能重复的）两个素因子。于是两个相邻奇素数之和至少有三个素因子。这些因子可能重复，例如 $3+5=2^{3}$、$5+7=2^{2}\cdot3$、$7+11=2\cdot3^{2}$，也可能恰好有三个互异的素因子，如 $13+17=2\cdot3\cdot5$。
+
+\textbf{编者注} 这个问题与 [HWi] 中的第 80 题类似，并有类似解答。
+
+\section*{S2002-4}
+设 $a_n$ 表示从第 1 天到第 $n$ 天售出的书的总数。于是我们有
+\[
+1\le a_1<a_2<a_3<\cdots<a_{100}=140.
+\]
+把 59 加到上面每一项上，得到
+\[
+60\le a_1+59<a_2+59<a_3+59<\cdots<a_{100}+59=199.
+\]
+现在，列表 $a_1,a_2,\ldots,a_{100},a_1+59,a_2+59,\ldots,a_{100}+59$ 是 200 个落在 1 到 199（含端点）之间的数。由鸽巢原理（也称为狄利克雷抽屉原理），列表中有两个数的值必完全相同。由于 $a_1<a_2<\cdots<a_{100}$，我们知道对任何 $i\ne j$ 有 $a_i\ne a_j$。类似地，对 $i\ne j$ 不能有 $a_i+59=a_j+59$。因此对某个 $i,j$ 必有 $a_i=a_j+59$，由列表的递增性知 $i>j$，于是 $a_i-a_j=59$。
+
+由于 $a_i-a_j$ 表示从第 $j+1$ 天到第 $i$ 天售出的书数，故从第 $j+1$ 天到第 $i$ 天恰好售出 59 本书。
+
+\textbf{编者注} 这个问题及其解答类似于 [HWi] 中的第 22 题。
+
+\section*{S2002-5}
+在若干步骤中，乘法用点号 $\cdot$ 表示。
+
+(a) 设 $e$ 是 $S$ 的单位元。若存在 $x\in S$ 使得 $\phi(x)=0$，则
+\[
+\phi(e)=\phi(xx^{-1})=\phi(x)\phi(x^{-1})=0\cdot\phi(x^{-1})=0,
+\]
+并且对任何其他 $y\in S$，
+\[
+\phi(y)=\phi(ey)=\phi(e)\phi(y)=0\cdot\phi(y)=0,
+\]
+因此对 $S$ 中所有 $x$ 有 $\phi(x)=0$。
+
+现在假设对 $S$ 中所有 $x$ 有 $\phi(x)\ne0$。则
+\begin{align*}
+\phi(e)&=\phi(ee)=\phi(e)\phi(e)\\
+\Longrightarrow0&=\phi(e)\phi(e)-\phi(e)=(\phi(e)-1)\phi(e)\\
+\Longrightarrow\phi(e)&=1\quad(\text{由于 }\phi(e)\ne0),
+\end{align*}
+且对任何 $x\in S$，
+\begin{align*}
+\phi(e)&=\phi(xx^{-1})\\
+\Longrightarrow1&=\phi(x)\phi(x^{-1}).
+\end{align*}
+由于 $\phi(x)$ 和 $\phi(x^{-1})$ 是乘积为 1 的非负整数，必有 $\phi(x)=1$。因此对 $S$ 中所有 $x$ 有 $\phi(x)=1$。
+
+(b) 若 $\phi(0_S)\ne0$，则对 $S$ 中所有 $x$ 得到
+\begin{align*}
+\phi(0_S)&=\phi(0_S\cdot x)=\phi(0_S)\phi(x)\\
+\Longrightarrow\phi(x)&=1,
+\end{align*}
+这与 $\phi$ 不是常值函数相矛盾。因此必有 $\phi(0_S)=0$。
+
+\section*{S2002-6}
+首先，为了内接正方形的四个顶点落在三角形的三条边上，必有两个顶点落在同一条边上，且它们不能是对角顶点，所以（至少）一条正方形边是某条三角形边的一个子区间，如图。其次，我们需要如下事实：对任何数 $b$ 和 $h$，有
+\begin{align*}
+(b-h)^{2}&\ge0\\
+b^{2}-2bh+h^{2}&\ge0\\
+b^{2}+h^{2}&\ge2bh.
+\end{align*}
+现在，我们注意到正方形把三角形"分割"成一个上底 $b$、下底 $s$、高 $s$ 的梯形和一个底 $s$、高 $h-s$ 的三角形。这两块面积之和必须等于三角形的总面积，因此
+\begin{align*}
+\frac12s(b+s)+\frac12s(h-s)&=\frac12bh\\
+bs+s^{2}+sh-s^{2}&=bh\\
+s(b+h)&=bh\\
+s^{2}(b+h)^{2}&=b^{2}h^{2}\\
+s^{2}(b^{2}+2bh+h^{2})&=b^{2}h^{2}\\
+s^{2}(2bh+2bh)&\le b^{2}h^{2}\qquad\text{(由上)} \\
+s^{2}(4bh)&\le b^{2}h^{2}\\
+s^{2}&\le\frac14bh=\frac12\Bigl(\frac12bh\Bigr).
+\end{align*}
+因此正方形的面积至多等于三角形面积的一半。
+
+% ===== 原文件 chapters/s03.tex | Git blob a01a31474f94735f8e33c8754d37e7bedceb06b7 =====
+\chapter{2003 年解答}
+
+第 38 届竞赛在巴特勒大学（Butler University）举行。
+
+2003 年的试卷由瓦巴学院的 Mike Axtell 教授和埃文斯维尔大学的 Joe Stickles 教授编写。
+
+\section*{S2003-1}
+(a) 由于 $(a*b)*(a*b)=a*b$（由给定性质），用 $c$ 代换 $a*b$，我们得到 $c*c=c$。
+
+(b) 由给定性质，$(a*b)*(c*y)=a*y$。利用假设，得到 $c*(c*y)=a*y$。由 (a)，可以用 $c*c$ 代换 $c$，得到
+\[
+(c*c)*(c*y)=a*y.
+\]
+最后，再次利用给定性质，得到 $c*y=a*y$。
+
+\section*{S2003-2}
+设 $p_k$ 表示在含 $2^{k}$ 名选手的比赛中，某对特定的选手相互对阵的概率。对 $k$ 归纳，$k=1$：只有 $2^{1}$ 名选手，所以 $p_1=1=\dfrac{1}{2^{k-1}}$。假设对 $k\le n$ 有 $p_k=\dfrac{1}{2^{k-1}}$。
+
+对 $k=n+1$，一名选手在第一轮遇到任何其他选手的概率是 $\dfrac{1}{2^{k+1}-1}$。他们在后续轮次相遇的概率是他们在第一轮不相遇、两人都在第一轮获胜、然后在后续轮次相遇的概率。这由
+\[
+\left(1-\frac{1}{2^{k+1}-1}\right)\left(\frac12\right)\left(\frac12\right)p_n
+\]
+给出。所以
+\begin{align*}
+p_{n+1}
+&=\frac{1}{2^{n+1}-1}+\left(1-\frac{1}{2^{n+1}-1}\right)\left(\frac12\right)\left(\frac12\right)p_n\\
+&=\frac{1}{2^{n+1}-1}+\frac{2^{n+1}-2}{2^{n+1}-1}\cdot\frac14\cdot\frac{1}{2^{n-1}}\qquad\text{由归纳假设}\\
+&=\frac{1}{2^{n+1}-1}+\frac{2^{n}-1}{2^{n}(2^{n+1}-1)}\\
+&=\frac{2^{n}+2^{n}-1}{2^{n}(2^{n+1}-1)}\\
+&=\frac{1}{2^{n}}.
+\end{align*}
+由归纳，对所有的 $k\ge1$ 有 $p_k=\dfrac{1}{2^{k-1}}$。
+
+\section*{S2003-3A}
+如果把单位圆上的五个点连起来，就得到一个正五边形。因此，长度 $a$ 与下图所示的相同。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\draw (0,0) circle (1);
+\draw (0:1) -- (72:1) -- (144:1) -- (216:1) -- (288:1) -- cycle;
+\draw (0:1) -- (144:1);
+\node[above] at (0:1) {$a$};
+\node[left] at (1,0.0) {};
+\end{tikzpicture}
+\end{center}
+
+由余弦定理，$a=\sqrt{2-2\cos72^{\circ}}$。回到给定的弦，我们得到下图：
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\draw (0:1.6) -- (144:1.6) -- (72:1.6) -- cycle;
+\node[above] at (0:1.6) {$a$};
+\node[left] at (144:1.6) {$a$};
+\node[right] at (72:1.6) {$b$};
+\end{tikzpicture}
+\end{center}
+
+再次使用余弦定理，我们得到
+\begin{align*}
+b^{2}&=2a^{2}-2a^{2}\cos108^{\circ}\\
+&=4-4\cos72^{\circ}-(4-4\cos72^{\circ})\cos108^{\circ}\\
+&=4-4\cos72^{\circ}+(4-4\cos72^{\circ})\cos72^{\circ}\\
+&=4-4\cos^{2}72^{\circ}=4\sin^{2}72^{\circ},
+\end{align*}
+所以 $b=2\sin72^{\circ}$。利用正弦定理，我们得到
+\begin{align*}
+\frac{\sin108^{\circ}}{b}&=\frac{\sin36^{\circ}}{a}\\
+\frac{\sin72^{\circ}}{2\sin72^{\circ}}&=\frac{\sin36^{\circ}}{a}\\
+a&=2\sin36^{\circ}.
+\end{align*}
+于是
+\begin{align}
+ab&=(2\sin36^{\circ})(2\sin72^{\circ})=4(2\sin18^{\circ}\cos18^{\circ})(\cos18^{\circ})\nonumber\\
+&=8\sin18^{\circ}\cos^{2}18^{\circ}\label{eq:s2003-3-1}\\
+&=8\sin18^{\circ}(1-\sin^{2}18^{\circ}).\nonumber
+\end{align}
+
+\section*{S2003-3B}
+在上面的第一幅图中，画出平分长度为 $a$ 的线段的直径，可以找到一个直角三角形，它有一个 $18^{\circ}$ 角对着边长为 $\frac12a$ 的直角边，斜边为 $b$，所以 $\sin18^{\circ}=\dfrac{a}{2b}$。在第二幅图中，画出平分长度为 $b$ 的线段的半径，得到一个 $18^{\circ}$ 角邻接边长为 $\frac12b$ 的直角边、斜边为 $1$ 的直角三角形，所以 $\cos18^{\circ}=\dfrac{b}{2}$。
+
+于是 $ab=(2b\sin18^{\circ})(2\cos18^{\circ})$，得出上面的式子 \eqref{eq:s2003-3-1}。
+
+\section*{S2003-4}
+把幻方写成一个阵列：
+\[
+\begin{pmatrix}
+a&b&c\\
+d&e&f\\
+g&h&i
+\end{pmatrix}
+\]
+则 $k=aei=beh=ceg$。所以 $a=\dfrac{k}{ei}$、$b=\dfrac{k}{eh}$、$c=\dfrac{k}{eg}$。现在，
+\[
+k=abc=\frac{k}{ei}\cdot\frac{k}{eh}\cdot\frac{k}{eig}=\frac{k^{3}}{e^{3}ghi}=\frac{k^{2}}{e^{3}},
+\]
+解出 $k$ 得 $k=e^{3}$。因此幻积 $k$ 是完全立方数，且它是中间元素 $e$ 的立方。
+
+\textbf{编者注} 另见第 40 章中 S2017-4 的另一种解答。
+
+\section*{S2003-5}
+考虑若干部分和，
+\begin{align*}
+S_3&=1+\left(\frac12-\frac13\right)\ge1\\
+S_6&=1+\left(\frac12-\frac13\right)+\frac14+\left(\frac15-\frac16\right)\ge1+\frac14\\
+S_9&=1+\left(\frac12-\frac13\right)+\frac14+\left(\frac15-\frac16\right)+\frac17+\left(\frac18-\frac19\right)\ge1+\frac14+\frac17.
+\end{align*}
+这个模式是
+\[
+S_{3n}\ge1+\frac14+\frac17+\cdots+\frac{1}{3n-2}.
+\]
+与 $\sum\dfrac{1}{n}$ 的极限比较判别法表明 $\sum\dfrac{1}{3n-2}$ 发散。因此，直接比较表明给定的级数有无限增大的部分和，从而发散。
+
+\section*{S2003-6}
+(a) 对 $n$ 归纳。对 $n=2$，
+\[
+Q^{2}=\begin{pmatrix}2&1\\1&1\end{pmatrix}=\begin{pmatrix}f_3&f_2\\f_2&f_1\end{pmatrix}.
+\]
+假设 $Q^{n}=\begin{pmatrix}f_{n+1}&f_n\\f_n&f_{n-1}\end{pmatrix}$。对 $n+1$，
+\[
+Q^{n+1}=Q^{n}Q=\begin{pmatrix}f_{n+1}&f_n\\f_n&f_{n-1}\end{pmatrix}\begin{pmatrix}1&1\\1&0\end{pmatrix}=\begin{pmatrix}f_{n+2}&f_{n+1}\\f_{n+1}&f_n\end{pmatrix}.
+\]
+所以结论成立。
+
+(b) 由 (a)，
+\[
+Q^{3n}=\begin{pmatrix}f_{3n+1}&f_{3n}\\f_{3n}&f_{3n-1}\end{pmatrix}.
+\]
+另外，
+\[
+Q^{3n}=Q^{n}Q^{n}Q^{n}=\begin{pmatrix}f_{n+1}&f_n\\f_n&f_{n-1}\end{pmatrix}^{3}.
+\]
+直接计算表明，对这个矩阵求立方时右上角元素是
+\[
+(f_{n+1}^{2}+f_n^{2})f_n+f_{n+1}f_nf_{n-1}+f_nf_{n-1}^{2}.
+\]
+把它与第一个矩阵的右上角元素相等，得到
+\begin{align*}
+f_{3n}&=(f_{n+1}^{2}+f_n^{2})f_n+f_{n+1}f_nf_{n-1}+f_nf_{n-1}^{2}\\
+&=f_{n+1}^{2}f_n+f_n^{3}+f_{n+1}f_nf_{n-1}+f_nf_{n-1}^{2}\\
+&=f_{n+1}^{2}(f_{n+1}-f_{n-1})+f_n^{3}\\
+&\quad+f_{n+1}(f_{n+1}-f_{n-1})f_{n-1}+(f_{n+1}-f_{n-1})f_{n-1}^{2}\\
+&=f_{n+1}^{3}-f_{n+1}^{2}f_{n-1}+f_n^{3}+f_{n+1}^{2}f_{n-1}\\
+&\quad-f_{n+1}f_{n-1}^{2}+f_{n+1}f_{n-1}^{2}-f_{n-1}^{3}\\
+&=f_{n+1}^{3}+f_n^{3}-f_{n-1}^{3}.
+\end{align*}
+
+% ===== 原文件 chapters/s04.tex | Git blob d0270b9882a2d6401064bb2221e2d302c1922f4e =====
+\chapter{2004 年解答}
+
+第 39 届竞赛在印第安纳州立大学（Indiana State University）举行。
+
+2004 年的试卷由瓦巴学院的 Mike Axtell 教授和埃文斯维尔大学的 Joe Stickles 教授编写。
+
+\section*{S2004-1}
+我们试图把 $\{1,2,3,4,5\}$ 分成两个集合 $A$ 和 $B$，使得任何集合都不包含两个数以及它们的差。于是，$2$ 不能与 $1$ 或 $4$ 同在一个集合，否则会有 $2-1=1$ 或 $4-2=2$。所以把 $2$ 放进 $A$，把 $1$ 和 $4$ 放进 $B$。若把 $3$ 放进 $B$，则有 $4-3=1$。所以 $3$ 必须放进 $A$。类似地，把 $5$ 放进 $B$ 会导致 $5-4=1$；因此 $5$ 不能在 $B$。然而，$5$ 也不能在 $A$，因为 $5-3=2$。我们得到了矛盾。因此，无论这两个集合如何构造，两个集合中必有一个包含两个数以及它们的差。
+
+\textbf{编者注} 这个问题及其解答作为 1916 年匈牙利 Eötvös 竞赛的第 3 题出现 [K2]。
+
+\section*{S2004-2}
+(a) 由于
+\begin{align*}
+\lim_{n\to\infty}\left|\left(\frac{2^{n+1}}{a^{2^{n+1}}+1}\right)\middle/\left(\frac{2^{n}}{a^{2^{n}}+1}\right)\right|
+&=\lim_{n\to\infty}\left(\frac{2^{n+1}}{2^{n}}\cdot\frac{a^{2^{n}}+1}{a^{2^{n+1}}+1}\right)\\
+&=2\lim_{n\to\infty}\left[\frac{(1+\frac{1}{a^{2^{n}}})}{(a^{2^{n}}+\frac{1}{a^{2^{n}}})}\right]\\
+&=2(0)=0,
+\end{align*}
+由比值判别法，这个级数收敛。
+
+(b) 由于
+\begin{align*}
+\frac{2^{n}}{a^{2^{n}}+1}
+&=\frac{2^{n}(a^{2^{n}}-1)}{(a^{2^{n}}+1)(a^{2^{n}}-1)}\\
+&=\frac{2^{n}(a^{2^{n}}-1)+2^{n+1}-2^{n+1}}{(a^{2^{n}}+1)(a^{2^{n}}-1)}\\
+&=\frac{2^{n}(a^{2^{n}}+1)-2^{n+1}}{(a^{2^{n}}+1)(a^{2^{n}}-1)}\\
+&=\frac{2^{n}}{a^{2^{n}}-1}-\frac{2^{n+1}}{a^{2^{n+1}}-1},
+\end{align*}
+和
+\[
+\sum_{n=0}^{\infty}\frac{2^{n}}{a^{2^{n}}+1}=\sum_{n=0}^{\infty}\left(\frac{2^{n}}{a^{2^{n}}-1}-\frac{2^{n+1}}{a^{2^{n+1}}-1}\right)
+\]
+是望远镜式的（部分和的末项由 (a) 趋于 $0$）。因此
+\[
+\sum_{n=0}^{\infty}\frac{2^{n}}{a^{2^{n}}+1}=\frac{2^{0}}{a^{2^{0}}-1}=\frac{1}{a-1}.
+\]
+
+\section*{S2004-3}
+设 $B$ 是从 $A$ 中把 $A$ 的第一行从其他三行中各减去所得的矩阵。则 $\det A=\det B$。$B$ 的后三行的每个元素是 $-3$、$0$ 或 $3$，因此能被 $3$ 整除。现在设 $C$ 是从 $B$ 中把 $B$ 的后三行的每个元素除以 $3$ 所得的矩阵。$C$ 的所有元素都是整数，从而 $\det C$ 是整数；而且 $\det A=\det B=3^{3}\det C$。所以 $\det A$ 能被 $27$ 整除。
+
+\textbf{编者注} 这个问题及其解答作为 [GKL] 中的第 10 题出现。
+
+\section*{S2004-4}
+对长度 $n$ 归纳，从 $n=1$ 开始，此时序列为
+\[
+a_1=\frac{\sum_{i=0}^{1-1}\binom{1-1}{i}a_{i+1}}{2^{1-1}}.
+\]
+假设对任何长度 $k$（$k\le n$）的序列，末项为
+\[
+\frac{\sum_{i=0}^{k-1}\binom{k-1}{i}a_{i+1}}{2^{k-1}}.
+\]
+对 $k=n+1$，第一步之后得到序列
+\[
+\frac{a_1+a_2}{2},\,\frac{a_2+a_3}{2},\,\ldots,\,\frac{a_n+a_{n+1}}{2},
+\]
+它是长度为 $n$ 的序列。因此，由归纳假设，末项为
+\begin{align*}
+\frac{\sum_{i=0}^{n-1}\binom{n-1}{i}\left(\frac{a_{i+1}+a_{i+2}}{2}\right)}{2^{n-1}}
+&=\frac{\left(\sum_{i=0}^{n-1}\binom{n-1}{i}a_{i+1}\right)+\left(\sum_{i=0}^{n-1}\binom{n-1}{i}a_{i+2}\right)}{2^{n}}\\
+&=\frac{a_1+a_{n+1}+\left(\sum_{i=1}^{n-1}\binom{n-1}{i}a_{i+1}\right)+\left(\sum_{i=0}^{n-2}\binom{n-1}{i}a_{i+2}\right)}{2^{n}}\\
+&=\frac{a_1+a_{n+1}+\left(\sum_{i=0}^{n-2}\binom{n-1}{i+1}a_{i+2}\right)+\left(\sum_{i=0}^{n-2}\binom{n-1}{i}a_{i+2}\right)}{2^{n}}\\
+&=\frac{a_1+a_{n+1}+\sum_{i=0}^{n-2}\left(\binom{n-1}{i+1}+\binom{n-1}{i}\right)a_{i+2}}{2^{n}}\\
+&=\frac{a_1+a_{n+1}+\sum_{i=0}^{n-2}\binom{n}{i+1}a_{i+2}}{2^{n}}\\
+&=\frac{a_1+a_{n+1}+\sum_{i=1}^{n-1}\binom{n}{i}a_{i+1}}{2^{n}}\\
+&=\frac{\sum_{i=0}^{n}\binom{n}{i}a_{i+1}}{2^{n}}.
+\end{align*}
+
+\section*{S2004-5}
+由于 $P$ 是正方形的中心，$\triangle APC$ 也是直角三角形。构造以 $AC$ 为直径的圆；点 $B$ 和 $P$ 都在这个圆上。（这是因为外接一个直角三角形的圆以斜边中点为圆心。）由于 $AP$ 和 $PC$ 是这个圆的相等弦，弧 $AP$ 和 $PC$ 相等。因此 $\angle ABP=\angle CBP$。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (A) at (0,0);
+\coordinate (B) at (3,-0.5);
+\coordinate (C) at (2,2);
+\coordinate (P) at (1,1);
+\draw (A) -- (B) -- (C) -- cycle;
+\draw (A) -- (P) -- (C);
+\node[left] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[above] at (C) {$C$};
+\node[right] at (P) {$P$};
+\end{tikzpicture}
+\end{center}
+
+\section*{S2004-6}
+由于两艘船在同一泊位停留相同的时间，这个信息不会进入问题的解答。两艘船第一次相遇时，它们行驶的总距离等于河的宽度。两艘船到达对岸时，它们行驶的总距离等于两倍河宽。它们第二次相遇时，行驶的总距离等于三倍河宽。由于两船匀速行驶，每艘船行驶的距离都是第一次相遇时（此时总距离为一个河宽）的三倍。慢船第一次相遇时行驶了 $720$ 码。因此到第二次相遇时，慢船行驶了 $3\times720=2160$ 码。由于第二次相遇发生在慢船离远岸 $400$ 码处，故河宽由 $2160-400=1760$ 码给出。
+
+% ===== 原文件 chapters/s05.tex | Git blob abc2a03f01ff366d70471f24fcf66d9c061a0855 =====
+\chapter{2005 年解答}
+
+第 40 届竞赛首次在印第安纳大学—普渡大学韦恩堡分校（Indiana University--Purdue University Fort Wayne）举行。
+
+2005 年的试卷由主办院校的 Dan Coroian 教授编写。
+
+\section*{S2005-1}
+由于 $x\in[-1,1]$，我们可以作替换 $\theta=\cos^{-1}x$，其中 $\theta\in[0,\pi]$。积分变为
+\[
+\int_{-1}^{1}\frac{|\sin(n\cos^{-1}x)|}{\sqrt{1-x^{2}}}\,\dd x=-\int_{\pi}^{0}|\sin n\theta|\,\dd\theta=\int_{0}^{\pi}|\sin n\theta|\,\dd\theta.
+\]
+从 $|\sin n\theta|$ 的图象（上图对 $n=3$）可以看出，积分可以计算为
+\[
+\int_{0}^{\pi}|\sin n\theta|\,\dd\theta=n\int_{0}^{\pi/n}\sin n\theta\,\dd\theta=-n\frac{\cos n\theta}{n}\Big|_{0}^{\pi/n}=2.
+\]
+
+\section*{S2005-2}
+反设存在一种平面的红—白—蓝着色，使得没有两个同色的点相距 $1$。我们将证明对这样的着色，不可能有两个异色的点相距 $\sqrt3$ 个单位。事实上，假设这样的一对点存在。不失一般性，可以假设它们是红—白对，分别记为 $R$ 和 $W$。如果我们构造一个边长 $1$、对角线为 $RW$ 的菱形 $RBWA$，则另外两个顶点 $A$ 和 $B$ 必须染成蓝色。然而，容易看出对角线 $AB$ 的长度为 $1$，这与我们的原始假设矛盾。因此，对所述的着色，所有相距 $\sqrt3$ 的点都有相同的颜色。这意味着圆 $x^{2}+y^{2}=3$ 必须与原点同色，这导致与"没有两个同色点相距 $1$"的假设相矛盾（只须在这条圆上选择两个相距 $1$ 的点即可）。
+
+\section*{S2005-3}
+我们有
+\begin{align*}
+0\le a_n&=\frac{1}{n^{3}}\sum_{k=1}^{n}\ln(1+kn)=\frac{1}{n^{3}}\ln\prod_{k=1}^{n}(1+kn)\\
+&\le\frac{1}{n^{3}}\ln\prod_{k=1}^{n}(1+n^{2})=\frac{1}{n^{3}}\ln(1+n^{2})^{n}=\frac{1}{n^{2}}\ln(1+n^{2})\\
+&\le\frac{1}{n^{2}}\ln(1+n)^{2}=\frac{2}{n^{2}}\ln(1+n)\le\frac{2}{n^{2}}(1+n)=\frac{2n+2}{n^{2}}.
+\end{align*}
+因此 $0\le a_n\le\dfrac{2n+2}{n^{2}}$，利用夹逼定理，$\displaystyle\lim_{n\to\infty}a_n=0$。
+
+\section*{S2005-4A}
+如果在第一个方程中令 $b=a$、$d=1/a$，则得到
+\[
+(a*a)(c*(1/a))=(ac)*1=ac,
+\]
+即 $c*(1/a)=ca$。如果现在用 $1/a$ 代替 $a$，则得到 $c*a=c/a$，所以运算 $*$ 就是有理数的通常除法。因此
+\[
+((6/5)*(8/15))*2=((6/5)\div(8/15))\div2=(6/5)(15/8)(1/2)=9/8.
+\]
+
+\section*{S2005-4B}
+\textbf{引理}：$x*y=x\div y$。
+
+\textbf{证明}：
+\textbf{第 1 步}：$y\cdot(1*y)=(y*1)\cdot(1*y)=(y\cdot1)*(1\cdot y)=y*y=1$，所以 $1*y$ 是 $y$ 的倒数（由 $\Q^{+}$ 中逆元的唯一性）。
+
+\textbf{第 2 步}：$x*y=(x\cdot1)*(1\cdot y)=(x*1)\cdot(1*y)=x\cdot y^{-1}$。
+
+由引理，
+\[
+((6/5)*(8/15))*2=((6/5)\div(8/15))\div2=(6/5)(15/8)(1/2)=9/8.
+\]
+
+\textbf{编者注} 在上述两种解答中，证明运算与除法 $\div$ 相同，同时也表明这样的运算 $*$ 存在，因此这三个给定性质在逻辑上并不矛盾。
+
+\section*{S2005-5A}
+由于 $B=I-A$，
+\[
+AB+I=A(I-A)+I=I+A-A^{2},
+\]
+且 $I-A+A^{2}$ 是一个逆：
+\begin{align*}
+&(I+A-A^{2})(I-A+A^{2})\\
+&=(I-A+A^{2})+A(I-A+A^{2})-A^{2}(I-A+A^{2})\\
+&=I-A+A^{2}+A-A^{2}+A^{3}-A^{2}+A^{3}-A^{4}\\
+&=I-A^{2}+A^{3}+A^{3}-A^{4}.
+\end{align*}
+最后四项抵消，因为 $A^{4}=A^{3}A=A^{2}A=A^{3}=A^{2}$。还应该引用线性代数事实：在环 $M_n(\R)$ 中只需检验一个乘积，或者显式地验证另一个次序的乘积也给出单位矩阵（通过类似计算；这样这个解答对任何环都成立）。
+
+\section*{S2005-5B}
+把 $A+B=I$ 两边同乘 $A$，并利用假设 $A^{2}=A^{3}$，看到 $ABA=0$。则 $I-AB$ 是一个逆：
+\[
+(AB+I)(I-AB)=AB-(AB)(AB)+I^{2}-AB=I-(ABA)B=I
+\]
+（另一个次序的乘积也类似）。
+
+\section*{S2005-6}
+我们有
+\[
+\sqrt{9x^{4}-24x^{3}+6x^{2}+5}-(ax^{p}+bx+c)
+=x^{2}\left[\sqrt{9-\frac{24}{x}+\frac{6}{x^{2}}+\frac{5}{x^{4}}}-x^{p-2}\left(a+\frac{b}{x^{p-1}}+\frac{c}{x^{p}}\right)\right].
+\]
+若 $p\ne2$，或 $p=2$ 且 $a\ne3$，则极限是 $\pm\infty$，所以 $p=2$、$a=3$。代入这些值并对分子有理化，极限变为
+\[
+\lim_{x\to\infty}\frac{9x^{4}-24x^{3}+6x^{2}+5-(3x^{2}+bx+c)^{2}}{\sqrt{9x^{4}-24x^{3}+6x^{2}+5}+(3x^{2}+bx+c)}
+=\lim_{x\to\infty}\frac{(-24-6b)x^{3}+(6-b^{2}-6c)x^{2}+\cdots}{x^{2}\left(\sqrt{9-\frac{24}{x}+\frac{6}{x^{2}}+\frac{5}{x^{4}}}+3+\frac{b}{x}+\frac{c}{x^{2}}\right)}.
+\]
+为了使极限等于 $\dfrac73$，必须有 $-24-6b=0$ 和 $\dfrac{6-b^{2}-6c}{6}=\dfrac73$，这给出 $b=-4$、$c=-4$。
+
+\section*{S2005-7}
+延长 $AM$ 与 $DC$ 交于 $D'$，延长 $BN$ 与 $AD$ 交于 $A'$。三角形 $ABP$ 与 $D'NP$ 相似（因为 $D'N$ 平行于 $AB$）。则
+\[
+\frac{BP}{NP}=\frac{AB}{ND'}=\frac{AB}{NC+CD'}=\frac{AB}{\frac12AB+AB}=\frac23,
+\]
+因为 $CD'=AB$（由于三角形 $MCD'$ 和 $MBA$ 全等，A.S.A.）。但由这个等式我们得到
+\[
+\frac{BP}{NP+BP}=\frac{2}{3+2},
+\]
+即 $\dfrac{BP}{BN}=\dfrac25$。同样地，由于三角形 $BPM$ 和 $PAA'$ 相似，我们有
+\[
+\frac{MP}{AP}=\frac{BP}{PA'}=\frac{MB}{AA'}=\frac{MB}{2AD}=\frac{\frac12AD}{2AD}=\frac14.
+\]
+（这里用到了 $AD=DA'$ 这一事实，因为三角形 $A'DN$ 和 $BNC$ 全等。）因此
+\[
+\frac{MP+AP}{AP}=\frac{1+4}{4},
+\]
+即 $\dfrac{AP}{AM}=\dfrac45$。
+
+\section*{S2005-8}
+我们写 $x=5k+x_1$、$y=5l+y_1$、$z=5m+z_1$，其中 $k,l,m,x_1,y_1,z_1$ 是整数，且不失一般性可以假设 $0\le x_1\le y_1\le z_1<5$。若 $25$ 整除 $x^{5}+y^{5}+z^{5}$，则利用二项式定理我们看到 $25$ 必整除 $x_1^{5}+y_1^{5}+z_1^{5}$。我们将证明 $x_1=0$，这意味着 $25$ 整除 $y^{5}+z^{5}$。由展开多项式 $(x_1+y_1+z_1)^{5}$ 可知，由于 $5$ 整除 $x_1^{5}+y_1^{5}+z_1^{5}$，$5$ 也整除 $(x_1+y_1+z_1)^{5}$。对任何整数 $a$，由费马小定理（见 [HWr] 或 [M]）有 $a^{5}\equiv a\pmod5$，因此 $5$ 必整除 $x_1+y_1+z_1$。反设 $x_1>0$。则 $3\le x_1+y_1+z_1\le12$，且三元组 $(x_1,y_1,z_1)$ 只有四种选择使 $5$ 整除 $x_1+y_1+z_1$，即
+\[
+(1,1,3),\ (1,2,2),\ (2,4,4),\ (3,3,4).
+\]
+我们有
+\[
+1^{5}\equiv1\pmod{25},\quad
+2^{5}\equiv7\pmod{25},\quad
+3^{5}\equiv-7\pmod{25},\quad
+4^{5}\equiv-1\pmod{25}.
+\]
+通过检查，对上述四种选择中的任何一种，和 $x_1^{5}+y_1^{5}+z_1^{5}$ 都不能被 $25$ 整除，这是一个矛盾。因此 $x_1=0$，结论成立。
+
+% ===== 原文件 chapters/s06.tex | Git blob 094f9714ca6ed67b778c7dcdc7eaeeeb82575b6b =====
+\chapter{2006 年解答}
+
+第 41 届竞赛首次在泰勒大学（Taylor University）举行。
+
+2006 年的试卷由瓦巴学院的 Mike Axtell 教授和埃文斯维尔大学的 Joe Stickles 教授编写。
+
+\section*{S2006-1}
+改写后，我们注意到
+\[
+f(x)=\sqrt{16-(x-2)^{2}}-\sqrt{1-(x-5)^{2}}.
+\]
+所以 $f(x)$ 的值是两个半圆的 $y$ 坐标之差，且这两个半圆在点 $(6,0)$ 内切。此外，$f(x)$ 的定义域是 $[4,6]$。由于函数 $g(x)=\sqrt{16-(x-2)^{2}}$ 在 $[4,6]$ 上递减，表达式 $\sqrt{4x-x^{2}+12}$ 在 $x=4$ 处取得最大值，且在这一点 $g(4)=\sqrt{4(4)-4^{2}+12}=2\sqrt3$。而且，在 $x=4$ 处，函数 $h(x)=\sqrt{1-(x-5)^{2}}$ 尽可能小；即 $h(4)=0$。因此 $f(x)=g(x)-h(x)$ 的最大值是 $f(4)=2\sqrt3$。
+
+\section*{S2006-2}
+利用提示，我们看到对 $n\ge1$，
+\begin{align*}
+\arctan(1/n)-\arctan(1/(n+2))
+&=\arctan\left(\frac{\frac{1}{n}-\frac{1}{n+2}}{1+\frac{1}{n(n+2)}}\right)\\
+&=\arctan(2/(n+1)^{2}).
+\end{align*}
+设 $S_N$ 表示给定级数的第 $N$ 个部分和。对 $N\ge3$，
+\begin{align*}
+S_N&=\sum_{n=1}^{N}\arctan\left(\frac{2}{n^{2}}\right)=\arctan2+\sum_{n=2}^{N}\arctan\left(\frac{2}{n^{2}}\right)\\
+&=\arctan2+\sum_{n=1}^{N-1}\arctan\left(\frac{2}{(n+1)^{2}}\right)\\
+&=\arctan2+\sum_{n=1}^{N-1}\left(\arctan\left(\frac{1}{n}\right)-\arctan\left(\frac{1}{n+2}\right)\right)\\
+&=\arctan2+\arctan1+\arctan\left(\frac12\right)-\arctan\left(\frac{1}{N}\right)-\arctan\left(\frac{1}{N+1}\right).
+\end{align*}
+当 $N\to\infty$ 时，
+\[
+S_N\to\arctan2+\arctan1+\arctan\left(\frac12\right)=\frac{3\pi}{4}.
+\]
+最后的等式成立，因为 $\arctan1=\dfrac{\pi}{4}$，且对 $x>0$ 有 $\arctan(x)+\arctan\left(\dfrac{1}{x}\right)=\dfrac{\pi}{2}$。
+
+\section*{S2006-3}
+为了使 $\bigl[\sqrt{10X}\,\bigr]=20$，我们需要 $20\le\sqrt{10X}<21$，即 $40\le X<44.1$。给定 $\bigl[\sqrt[3]{X}\,\bigr]=3$，我们知道 $3\le\sqrt[3]{X}<4$，即 $27\le X<64$。所以我们求得
+\begin{align*}
+P\left(\bigl[\sqrt{10X}\,\bigr]=20\;\middle|\;\bigl[\sqrt[3]{X}\,\bigr]=3\right)
+&=\frac{\int_{40}^{44.1}\frac{1}{x^{2}}\,\dd x}{\int_{27}^{64}\frac{1}{x^{2}}\,\dd x}\\
+&=\frac{\left(\frac{1}{40}-\frac{1}{44.1}\right)}{\left(\frac{1}{27}-\frac{1}{64}\right)}=\frac{984}{9065}.
+\end{align*}
+
+\section*{S2006-4}
+用连续递增函数 $f(t)$ 建模位置 $x$，时间 $0\le t\le72$，且 $f(0)=0$、$f(72)=18$，则反函数 $t=f^{-1}(x)$ 在 $0\le x\le18$ 上连续且递增（反函数的连续性是一个众所周知的微积分事实，此处不证）。设 $T(x)$ 是骑车人从点 $x$ 到点 $x+3$ 所需的时间（分钟）。显然，$T(x)=f^{-1}(x+3)-f^{-1}(x)$ 在 $[0,15]$ 上连续。注意
+\[
+T(0)+T(3)+T(6)+T(9)+T(12)+T(15)=72.
+\]
+左边的所有值不可能都严格大于 $12$，也不可能都严格小于 $12$。因此，存在 $r,s\in\{0,3,6,9,12,15\}$，使 $T(r)\le12$ 且 $T(s)\ge12$。由于 $T(x)$ 连续，介值定理保证存在一个位于 $r$ 和 $s$ 之间（或 $k=r$ 或 $k=s$）的 $k$，使得 $T(k)=12$。换句话说，存在一点 $k$，使骑车人恰好用 12 分钟从点 $k$ 到点 $k+3$。
+
+\textbf{编者注} 这个解答本质上用到了 $18$ 英里是 $3$ 英里的整数倍这一事实 [W]。
+
+\section*{S2006-5}
+反设 $T$ 和 $U$ 都不对乘法封闭。于是存在 $t_1,t_2\in T$ 使 $t_1t_2\notin T$，以及 $u_1,u_2\in U$ 使 $u_1u_2\notin U$。由于 $S=T\cup U$，我们有 $t_1t_2\in U$ 和 $u_1u_2\in T$。考虑元素 $t_1t_2u_1u_2$。由于 $T$（分别地，$U$）中任意三个元素的乘积在 $T$（分别地，$U$）中，我们有
+\[
+t_1t_2u_1u_2=(t_1t_2)u_1u_2\in U
+\]
+且
+\[
+t_1t_2u_1u_2=t_1t_2(u_1u_2)\in T.
+\]
+所以 $t_1t_2u_1u_2\in T\cap U$。然而，$T$ 和 $U$ 不相交，矛盾。因此 $T$ 或 $U$ 至少有一个对乘法封闭。
+
+\section*{S2006-6}
+假设 $x$ 和 $y$ 是满足给定方程的整数。对方程左边因式分解，我们看到
+\[
+((r-s)x-(r+s)y)((r+s)x+(r-s)y)=1.
+\]
+由于 $r,s,x,y$ 是整数，我们得到两个整数的乘积，这个乘积必为 $1$。因此，乘积中的两个因子要么都是 $1$，要么都是 $-1$。解方程组
+\[
+(r-s)x-(r+s)y=\delta,\qquad (r+s)x+(r-s)y=\delta,
+\]
+其中 $\delta=\pm1$，我们得到 $x=\dfrac{r\delta}{r^{2}+s^{2}}$、$y=\dfrac{-s\delta}{r^{2}+s^{2}}$。对非零整数 $r,s$，这些解满足 $0<|x|<1$ 和 $0<|y|<1$，所以 $x$ 和 $y$ 都不是整数，矛盾。
+
+\section*{S2006-7}
+设 $x=PA=PA'$、$y=QA=QA'$。则 $PB=3-x$、$QC=3-y$。对 $\triangle PBA'$ 应用余弦定理，有
+\[
+x^{2}=1^{2}+(3-x)^{2}-2(1)(3-x)\cos60^{\circ}.
+\]
+解出 $x$，得到 $x=\dfrac75$。对 $\triangle QCA'$ 应用余弦定理，有
+\[
+y^{2}=2^{2}+(3-y)^{2}-2(2)(3-y)\cos60^{\circ}.
+\]
+解出 $y$，得到 $y=\dfrac74$。最后，对 $\triangle PA'Q$ 应用余弦定理，有
+\[
+PQ^{2}=\left(\frac75\right)^{2}+\left(\frac74\right)^{2}-2\left(\frac75\right)\left(\frac74\right)\cos60^{\circ}.
+\]
+解出 $PQ$，得到 $PQ=\dfrac{7\sqrt{21}}{20}$。
+
+\section*{S2006-8}
+给十二块石头编号 $\{A,B,C,D,E,F,G,H,I,J,K,L\}$。称量 1 是 $\{A,B,C,D\}$ 对 $\{E,F,G,H\}$。若天平平衡，转到 1；若不平衡，转到 2。
+
+\textbf{1.} 天平平衡，说明异常的石头在 $\{I,J,K,L\}$ 中。称量 2 是 $\{I,J,K\}$ 对好石头 $\{A,B,C\}$。若平衡，转到 1a；若不平衡，转到 1b。
+
+\textbf{1a.} 异常石头必为 $L$。把 $L$ 与任何其他石头称量，将确定 $L$ 比其他的重还是轻。
+
+\textbf{1b.} 异常石头在 $\{I,J,K\}$ 中，且它是轻的（或重的），因为 $\{I,J,K\}$ 比 $\{A,B,C\}$ 轻（或重）。称量 3 是 $I$ 对 $J$。若平衡，则 $K$ 是异常石头且是轻的（或重的）。若不平衡，则较轻（或较重）的一侧是异常石头。
+
+\textbf{2.} 天平倾斜。不失一般性，假设 $\{A,B,C,D\}$ 是较重的一侧。于是我们或者在 $\{A,B,C,D\}$ 中有一个异常的重石头，或者在 $\{E,F,G,H\}$ 中有一个异常的轻石头。称量 2 是 $\{A,B,E\}$ 对 $\{F,C,D\}$。若平衡，转到 2a；若 $\{A,B,E\}$ 比 $\{F,C,D\}$ 重，转到 2b；若 $\{A,B,E\}$ 比 $\{F,C,D\}$ 轻，转到 2c。
+
+\textbf{2a.} 异常石头必在 $\{G,H\}$ 中，且它是轻的，因为 $\{G,H\}$ 在第一次称量中位于较轻一侧。称 $G$ 对 $H$；较轻的一侧是那个异常的轻石头。
+
+\textbf{2b.} $\{A,B,E\}$ 比 $\{F,C,D\}$ 重。$C$ 或 $D$ 不可能是异常的重石头，$E$ 不可能是异常的轻石头。因此，要么 $A$ 或 $B$ 是异常的重石头，要么 $F$ 是异常的轻石头。称量 3 是 $\{A,F\}$ 对任意两个正常石头（例如 $\{G,H\}$）。若 $\{A,F\}$ 较重，则 $A$ 是异常的重石头。若 $\{A,F\}$ 较轻，则 $\{F\}$ 是异常的轻石头。若平衡，则 $\{B\}$ 是异常的重石头。
+
+\textbf{2c.} $\{A,B,E\}$ 比 $\{F,C,D\}$ 轻。$A$ 或 $B$ 不可能是异常的重石头，$F$ 不可能是异常的轻石头。因此，要么 $C$ 或 $D$ 是异常的重石头，要么 $E$ 是异常的轻石头。称量 3 是 $\{C,E\}$ 对任意两个正常石头（例如 $\{G,H\}$）。若 $\{C,E\}$ 较重，则 $C$ 是异常的重石头。若 $\{C,E\}$ 较轻，则 $E$ 是异常的轻石头。若平衡，则 $D$ 是异常的重石头。
+
+\textbf{编者注} 这类硬币称重问题是众所周知的；综述见 [GN]。这个 12 枚硬币的版本归功于 H. Grossman [G]。
+
+% ===== 原文件 chapters/s07.tex | Git blob 58ed3b7909fb83fdbcf88b389685db3372dbf556 =====
+\chapter{2007 年解答}
+
+第 42 届竞赛在印第安纳波利斯大学（University of Indianapolis）举行。
+
+2007 年的试卷由瓦巴学院的 Mike Axtell 教授和米利金大学（Millikin University）的 Joe Stickles 教授编写。
+
+\section*{S2007-1}
+若 $x=\sqrt{p}+\sqrt{q}$，则 $x-\sqrt{p}=\sqrt{q}$。两边平方，得到
+\[
+x^{2}-2x\sqrt{p}+p=q,
+\]
+即 $-2x\sqrt{p}=q-p-x^{2}=-x^{2}+(q-p)$。再次两边平方，得到
+\[
+4px^{2}=x^{4}-2(q-p)x^{2}+(q-p)^{2},
+\]
+所以 $f(x)=x^{4}-2(q+p)x^{2}+(q-p)^{2}$ 即可满足要求。
+
+\section*{S2007-2}
+我们知道 $\gcd(36,n)=x$、$\lcm(36,n)=500+x$。现在，由于 $x$ 是 $36$ 的约数，$x$ 的可能值有：$1,2,3,4,6,9,12,18,36$。现在，$36$ 也必须整除 $500+x$，通过尝试得到 $x=4$。这说明 $n=4b$ 且 $4b$ 必须整除 $504$。因此 $b$ 必须整除 $126$。然而，$n=4b$ 不能有因子 $3$，且由于 $126=2\cdot3^{2}\cdot7$，$b$ 的可能值为 $1,2,7,14$。我们很快看到 $14$ 是唯一可能。因此 $n=4\cdot2\cdot7=56$。
+
+\section*{S2007-3}
+对 $x\le t<3x$，有 $0<\dfrac{1}{t\sqrt{t^{4}+1}}\le\dfrac{1}{x\sqrt{x^{4}+1}}$。因此
+\begin{align*}
+0&<\int_{x}^{3x}\frac{\dd t}{t\sqrt{t^{4}+1}}\le\int_{x}^{3x}\frac{\dd t}{x\sqrt{x^{4}+1}}\\
+&=\frac{1}{x\sqrt{x^{4}+1}}\int_{x}^{3x}\dd t=\frac{1}{x\sqrt{x^{4}+1}}\cdot(2x)=\frac{2}{\sqrt{x^{4}+1}}.
+\end{align*}
+因此
+\[
+0\le\lim_{x\to\infty}(x+2)\cdot\int_{x}^{3x}\frac{\dd t}{t\sqrt{t^{4}+1}}\le\lim_{x\to\infty}(x+2)\cdot\frac{2}{\sqrt{x^{4}+1}}=0.
+\]
+所以 $\displaystyle\lim_{x\to\infty}(x+2)\cdot\int_{x}^{3x}\frac{\dd t}{t\sqrt{t^{4}+1}}=0$。
+
+\section*{S2007-4}
+(a) 把整数模 $p$ 化简，得到在 $Np$ 个余数 $(1,2,\ldots,p-1,0,1,2,\ldots,p-1,0,1,2\ldots,p-1,0)$ 的有序列表上的均匀分布。对任何 $N$，$a$ 能被 $p$ 整除的概率与从 $(1,2,\ldots,p-1,0)$ 中选中 $0$ 的概率相同，即 $\dfrac1p$。
+
+(b) $a$ 的选择和 $b$ 的选择是独立事件。所以，利用 (a)，概率是 $\dfrac1p\cdot\dfrac1p=\dfrac1{p^{2}}$。
+
+(c) 部分 (b) 适用：$K=2\cdot3\cdots p_k$ 对前 $k$ 个素数中的任何 $p$ 都具有 $Np$ 的形式。对每个这样的素数 $p$，$a$ 和 $b$ 都以 $p$ 为因子的概率是 $\dfrac1{p^{2}}$；因此 $a$ 和 $b$ 不都被 $p$ 整除的概率是 $1-\dfrac1{p^{2}}$。现在，若 $p_1$ 和 $p_2$ 是互异素数，则 $p_1$ 是否同时整除 $a$ 和 $b$ 与 $p_2$ 是否整除 $a$ 和 $b$ 相互独立。因此，$p_1$ 和 $p_2$ 都不同时整除 $a$ 和 $b$ 的概率是
+\[
+\left(1-\frac1{p_1^{2}}\right)\left(1-\frac1{p_2^{2}}\right).
+\]
+继续下去，我们看到 $a$ 和 $b$ 在前 $k$ 个素数中没有公因子的概率是
+\[
+P(k)=\left(1-\frac1{2^{2}}\right)\left(1-\frac1{3^{2}}\right)\cdots\left(1-\frac1{p_k^{2}}\right).
+\]
+对充分大的 $k$，这与 $k\to\infty$ 的极限以及对所有素数求积的
+\[
+\prod_{p\in\mathcal{P}}\left(1-\frac1{p^{2}}\right)
+\]
+任意接近。
+
+\textbf{编者注} 这个无穷乘积已知收敛到 $\dfrac{6}{\pi^{2}}$（见 [HWr]）。
+
+\section*{S2007-5}
+首先注意 $A=B-I$，其中 $I$ 是 $n\times n$ 单位矩阵，且 $B^{2}=nB$。对任何实数 $r$，我们看到
+\[
+(B-I)(rB-I)=rB^{2}-(r+1)B+I=(rn-(r+1))B+I,
+\]
+所以当 $rn-(r+1)=0$，即 $r=\dfrac1{n-1}$ 时，$rB-I$ 将是 $B-I$ 的逆。因此
+\[
+A^{-1}=\frac1{n-1}B-I
+=\begin{pmatrix}
+\frac{2-n}{n-1}&\frac{1}{n-1}&\cdots&\frac{1}{n-1}\\
+\frac{1}{n-1}&\frac{2-n}{n-1}&\cdots&\frac{1}{n-1}\\
+\vdots&\vdots&\ddots&\vdots\\
+\frac{1}{n-1}&\frac{1}{n-1}&\cdots&\frac{2-n}{n-1}
+\end{pmatrix}.
+\]
+
+\section*{S2007-6}
+注意 $h^{9}=(ghg^{-1})^{3}=gh^{3}g^{-1}=g(ghg^{-1})g^{-1}$。所以
+\[
+h^{27}=(ghg^{-1})^{9}=gh^{9}g^{-1}=g(g^{2}hg^{-2})g^{-1}=g^{3}hg^{-3}.
+\]
+由于 $g^{3}=e$，$h^{27}=h$，即 $h^{26}=e$。由于群的阶是奇数，$h$ 的阶的可能值只有 $1$ 和 $13$。由于 $g$ 和 $h$ 不可交换，$h\ne e$；因此 $|h|=13$。
+
+% ===== 原文件 chapters/s08.tex | Git blob 4666ffd0a610e192e20f901dcc1fade5d3fd7f50 =====
+\chapter{2008 年解答}
+
+第 43 届竞赛在圣玛丽学院（Saint Mary's College）举行。
+
+2008 年的试卷由瓦巴学院的 Mike Axtell 教授和米利金大学的 Joe Stickles 教授编写。
+
+\section*{S2008-1}
+我们有
+\begin{align*}
+yx&=(yx)^{3}=(yx)^{2}(yx)=((yx)^{2}y)x\\
+&=y(yx)^{2}x=y(yx)(yx)x\\
+&=xy^{2}yx^{2}=xyx^{2}\\
+&=xx^{2}y=x^{3}y=xy.
+\end{align*}
+
+\textbf{命题者注} 这个问题及其解答都改编自 ICMC 的 P1974-2 [AFMC]。
+
+\section*{S2008-2}
+考虑集合 $[0,4]\times[0,4]$。画入直线 $y=x$，它代表两位学生在完全相同的时间到达。若 $x$ 在时刻 $t$ 到达，则 $y$ 可以在 $t-0.5$ 到 $t+0.5$ 之间的任何时刻到达，两位学生就会相遇。类似地，若 $y$ 在时刻 $t'$ 到达，则 $x$ 可以在 $t'-0.5$ 到 $t'+0.5$ 之间到达，两位学生就会相遇。所以，把直线 $y=x$ 加宽，使它在横竖方向上都为 $1$ 小时宽，形成一个代表所有可能的"成功"相遇时间的区域。$4\times4$ 正方形的面积代表两位学生选择时间的全部可能情况。
+
+阴影区域的面积是 $16-2\left(\frac12\right)\left(\frac72\right)^{2}=\dfrac{15}{4}$。所以在这 $4$ 小时内两位学生相遇的概率是 $\dfrac{15/4}{16}=\dfrac{15}{64}$。
+
+\section*{S2008-3}
+设三角形的角分别记为 $\alpha,\beta,\gamma$ 和 $\alpha',\beta',\gamma'$，并设 $\alpha=\alpha'$。我们问在什么条件下下列不等式成立：
+\[
+\sin\alpha+\sin\beta+\sin\gamma<\sin\alpha'+\sin\beta'+\sin\gamma',
+\]
+或者（由于 $\sin\alpha=\sin\alpha'$）$\sin\beta+\sin\gamma<\sin\beta'+\sin\gamma'$。由提示，这个不等式可以写成
+\[
+2\sin\left(\frac{\beta+\gamma}{2}\right)\cos\left(\frac{\beta-\gamma}{2}\right)<2\sin\left(\frac{\beta'+\gamma'}{2}\right)\cos\left(\frac{\beta'-\gamma'}{2}\right).
+\]
+由于 $\alpha=\alpha'$，有 $\beta+\gamma=\beta'+\gamma'<180^{\circ}$，所以 $2\sin\left(\frac{\beta+\gamma}{2}\right)=2\sin\left(\frac{\beta'+\gamma'}{2}\right)>0$。两边除以 $2\sin\left(\frac{\beta+\gamma}{2}\right)$，得到
+\[
+\cos\left(\frac{\beta-\gamma}{2}\right)<\cos\left(\frac{\beta'-\gamma'}{2}\right).
+\]
+由于 $\cos\theta=\cos|\theta|$ 且 $y=\cos\theta$ 在 $0^{\circ}\le\theta\le180^{\circ}$ 上递减，上述不等式成立当且仅当
+\[
+\left|\frac{\beta'-\gamma'}{2}\right|<\left|\frac{\beta-\gamma}{2}\right|,
+\]
+即等价地 $|\beta'-\gamma'|<|\beta-\gamma|$。
+
+\textbf{命题者注} 这个问题及其解答都改编自 1898 年匈牙利 Eötvös 竞赛的第 2 题 [K1]。
+
+\section*{S2008-4}
+在高度 $y_i$ 处，截面面积是 $\frac12\pi(\sqrt{2y_i})^{2}=\pi y_i$。一个"鼓起来的"截面的体积是 $\pi y_i\Delta y_i$，我们把它们加起来得到近似体积 $\sum\pi y_i\Delta y_i$。这很快导出由下式给出的精确体积：
+\[
+\int_{0}^{2}\pi y\,\dd y=2\pi.
+\]
+
+\section*{S2008-5}
+首先，我们注意到
+\begin{align*}
+x_n&=\frac{x_{n-1}+(n-1)x_{n-2}}{n}\\
+&=\frac{nx_{n-1}-(n-1)x_{n-1}+(n-1)x_{n-2}}{n}\\
+&=x_{n-1}+\frac{-(n-1)x_{n-1}+(n-1)x_{n-2}}{n},
+\end{align*}
+即
+\[
+x_n-x_{n-1}=-\frac{n-1}{n}(x_{n-1}-x_{n-2}).
+\]
+类似的论证表明
+\[
+x_{n-1}-x_{n-2}=-\frac{n-2}{n-1}(x_{n-2}-x_{n-3}),\quad
+x_{n-2}-x_{n-3}=-\frac{n-3}{n-2}(x_{n-3}-x_{n-4}),\quad\ldots,\quad
+x_2-x_1=-\frac12(x_1-x_0).
+\]
+代入，我们看到对 $n\ge2$，
+\begin{align*}
+x_n-x_{n-1}
+&=\left(-\frac{n-1}{n}\right)\cdot\left(-\frac{n-2}{n-1}\right)\cdot\left(-\frac{n-3}{n-2}\right)\cdot\ldots\cdot\left(-\frac12\right)(x_1-x_0)\\
+&=\frac{(-1)^{n-1}}{n}.
+\end{align*}
+我们还注意到上面的等式在 $n=1$ 时也成立。由于 $x_0=0$，我们可以写
+\begin{align*}
+x_n&=x_n-x_0\\
+&=(x_n-x_{n-1})+(x_{n-1}-x_{n-2})+\cdots+(x_1-x_0)\\
+&=\sum_{k=1}^{n}(x_k-x_{k-1})\\
+&=\sum_{k=1}^{n}\frac{(-1)^{k-1}}{k}\\
+&=\sum_{k=0}^{n-1}\frac{(-1)^{k}}{k+1}.
+\end{align*}
+因此
+\[
+\lim_{n\to\infty}x_n=\sum_{k=0}^{\infty}\frac{(-1)^{k}}{k+1}=\ln2.
+\]
+
+\section*{S2008-6}
+我们有
+\begin{align*}
+\frac{1}{n+1}\binom{2n}{n}
+&=\frac{1}{n+1}\cdot\frac{(2n)!}{(n!)^{2}}=\frac{(2n)!}{(n+1)!n!}\\
+&=\frac{(2n)!(2n+1-2n)}{(n+1)!n!}\\
+&=\frac{(2n)!(2n+1)}{(n+1)!n!}-\frac{(2n)!(2n)}{(n+1)!n!}\\
+&=\frac{(2n+1)!}{(n+1)!n!}-\frac{2n}{n}\cdot\frac{(2n)!}{(n+1)!(n-1)!}\\
+&=\frac{(2n+1)!}{(n+1)!((2n+1)-(n+1))!}-2\cdot\frac{(2n)!}{(n+1)!(2n-(n+1))!}\\
+&=\binom{2n+1}{n+1}-2\binom{2n}{n+1}.
+\end{align*}
+由于对所有的整数 $n\ge1$，$\binom{2n+1}{n+1}$ 和 $\binom{2n}{n+1}$ 都是整数，所以对所有的整数 $n\ge1$，$\dfrac{1}{n+1}\binom{2n}{n}$ 也是整数。
+
+\section*{S2008-7A}
+设 $A=\begin{pmatrix}1&-1\\0&5\end{pmatrix}$。则 $A$ 的特征多项式是 $\lambda^{2}-6\lambda+5$。由 Cayley--Hamilton 定理，有 $A^{2}-6A+5I=0$。两边乘以 $A$，得到 $A^{3}-6A^{2}+5A=0$。现在考虑 $(A-2I)^{3}$。我们有
+\begin{align*}
+(A-2I)^{3}&=A^{3}-6A^{2}+12A-8I\\
+&=A^{3}-6A^{2}+5A+7A-8I=7A-8I.
+\end{align*}
+所以，$7A=(A-2I)^{3}+8I$，即
+\[
+A=\left(\frac{1}{\sqrt[3]{7}}(A-2I)\right)^{3}+\left(\frac{2}{\sqrt[3]{7}}I\right)^{3}.
+\]
+因此，令
+\[
+B=\frac{1}{\sqrt[3]{7}}(A-2I)
+=\begin{pmatrix}-\frac{1}{\sqrt[3]{7}}&-\frac{1}{\sqrt[3]{7}}\\
+0&\frac{3}{\sqrt[3]{7}}\end{pmatrix}
+\]
+和
+\[
+C=\frac{2}{\sqrt[3]{7}}I
+=\begin{pmatrix}\frac{2}{\sqrt[3]{7}}&0\\
+0&\frac{2}{\sqrt[3]{7}}\end{pmatrix}.
+\]
+
+\section*{S2008-7B}
+和 $B^{3}+C^{3}$ 是上三角的，所以尝试上三角矩阵
+\[
+B=\begin{pmatrix}a&b\\0&c\end{pmatrix},\qquad C=\begin{pmatrix}0&0\\0&0\end{pmatrix}.
+\]
+展开得到
+\[
+B^{3}+C^{3}=B^{3}=\begin{pmatrix}a^{3}&a^{2}b+abc+bc^{2}\\
+0&c^{3}\end{pmatrix}=\begin{pmatrix}1&-1\\0&5\end{pmatrix},
+\]
+令 $a=1$、$c=5^{1/3}$。令右上角元素相等，$b+5^{1/3}b+5^{2/3}b=-1$，$b$ 有解，这就给出了所需矩阵的一个例子：
+\[
+B=\begin{pmatrix}1&-1/(1+5^{1/3}+5^{2/3})\\
+0&5^{1/3}\end{pmatrix},\qquad C=\begin{pmatrix}0&0\\0&0\end{pmatrix}.
+\]

@@ -22,10 +22,10 @@
 | 前苏联大学生数学奥林匹克·上编 | [LaTeX 入口](%E6%B5%B7%E5%A4%96/Soviet-Russian-3Books/USSR-I-%E4%B8%8A%E7%BC%96/main.tex) | 164 页扫描本 · ElegantBook / 8 批 |
 | 前苏联大学生数学奥林匹克·下编 | [LaTeX 入口](%E6%B5%B7%E5%A4%96/Soviet-Russian-3Books/USSR-II-%E4%B8%8B%E7%BC%96/main.tex) | 273 页扫描本 · ElegantBook / 8 批 |
 | 546 个早期俄罗斯大学生数学竞赛题 | [LaTeX 入口](%E6%B5%B7%E5%A4%96/Soviet-Russian-3Books/Russia-546-%E6%97%A9%E6%9C%9F%E4%BF%84%E7%BD%97%E6%96%AF/main.tex) | 252 页扫描本 · ElegantBook / 8 批 |
-| 美国普特南大学生数学竞赛 | [查看](%E6%B5%B7%E5%A4%96/Putnam-%E6%99%AE%E7%89%B9%E5%8D%97%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/PutnamFull.tex) | 试题与解答 |
+| 美国普特南大学生数学竞赛 | [查看](%E6%B5%B7%E5%A4%96/Putnam-%E6%99%AE%E7%89%B9%E5%8D%97%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/main.tex) | 1995–2025 试题与解答；[专书及分卷入口](海外/Putnam-普特南数学竞赛/README.md) |
 | 普特南 PTN 1938–2007 专书 | [进度及工程](海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/README.md) | 同一赛事的独立书籍录入工程 |
 | 匈牙利 Schweitzer | [查看](%E6%B5%B7%E5%A4%96/Schweitzer-%E5%8C%88%E7%89%99%E5%88%A9%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E7%94%9F%E6%88%90/schweitzer.tex) | 历年文本与整理稿 |
-| 印第安纳大学数学竞赛 | [查看](%E6%B5%B7%E5%A4%96/Indiana-%E5%8D%B0%E7%AC%AC%E5%AE%89%E7%BA%B3%E5%A4%A7%E5%AD%A6%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/IndianaMath.tex) | 历年试题 |
+| 印第安纳大学数学竞赛 | [查看](%E6%B5%B7%E5%A4%96/Indiana-%E5%8D%B0%E7%AC%AC%E5%AE%89%E7%BA%B3%E5%A4%A7%E5%AD%A6%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/main.tex) | 历年试题 |
 | 基辅大学数学竞赛 | [查看](%E6%B5%B7%E5%A4%96/Kyiv-%E5%9F%BA%E8%BE%85%E5%A4%A7%E5%AD%A6%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/KyivMath.tex) | 历年试题与原文 |
 | 多伦多大学数学竞赛 | [查看](%E6%B5%B7%E5%A4%96/Toronto-%E5%A4%9A%E4%BC%A6%E5%A4%9A%E5%A4%A7%E5%AD%A6%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/TorontoMathAll.tex) | 汇编源码 |
 | 法国大学生数学竞赛 | [查看](%E6%B5%B7%E5%A4%96/France-%E6%B3%95%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E6%B3%95%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98.tex) | 综合汇编 |
