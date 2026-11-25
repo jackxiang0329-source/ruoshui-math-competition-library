@@ -23,7 +23,14 @@ $\Omega=\{x^2+y^2+2z^2\le x+y+2z\}$，密度 $x^2+y^2+z^2$，求质量。
 \sol 平移中心 $(1/2,1/2,1/2)$，再令 $(x,y,z)=(1/2+u,1/2+v,1/2+w/\sqrt2)$，像为单位球且体积因子 $1/\sqrt2$。奇项抵消，质量 $1/\sqrt2[(3/4)(4\pi/3)+(1+1+1/2)(4\pi/15)]=5\sqrt2\pi/6$。
 \ex{7}{286--287}
 $f\in C^2(B_R)$，$\Delta f=\sqrt{x^2+y^2+z^2}$。求 $\iiint_{B_R}(xf_x+yf_y+zf_z)dV$。
-\sol 取 $w=(R^2-r^2)/2$，在球面 $w=0$。散度定理对 $w\nabla f$ 给 $I=\int w\Delta f=2\pi\int_0^R(R^2-r^2)r^3dr=\pi R^6/6$。该权函数证明无须处理球坐标原点的退化。
+\sol 若 $B_R$ 表示开球，仅有 $f\in C^2(B_R)$ 时不能直接在外球面使用散度定理。先取 $0<\rho<R$，令 $w_\rho=(\rho^2-r^2)/2$，其中 $r=\sqrt{x^2+y^2+z^2}$。在闭子球上 $w_\rho\nabla f$ 为 $C^1$ 且边界通量为零，故
+\[
+ I(\rho)=\int_{B_\rho}(xf_x+yf_y+zf_z)\,dV
+ =\int_{B_\rho}w_\rho\Delta f\,dV
+ =2\pi\int_0^\rho(\rho^2-r^2)r^3\,dr
+ =\frac{\pi\rho^6}{6}.
+\]
+令 $\rho\uparrow R$，球形截断反常积分必收敛至 $\pi R^6/6$。若 $f\in C^2(\overline B_R)$，或题中被积函数在 $B_R$ 上绝对可积，则此值也等于通常全域积分（后一情形用支配收敛）。仅在开球二阶连续可微并不足以无条件使用外球面的边界公式；应区分通常积分与球形截断。
 \ex{8}{288}
 证 $\int_0^x dv\int_0^vdu\int_0^uf(t)dt=\frac12\int_0^x(x-t)^2f(t)dt$。
 \sol 若 $x\ge0$ 且 $f$ 可积，三重单纯形 $0\le t\le u\le v\le x$ 固定 $t$ 的截面积为 $(x-t)^2/2$，Fubini 即得。对负 $x$，置每个积分变量为其相反数，三个有向积分的符号与右侧单积分一致，故同样成立（$f$ 在相应区间可积）。
