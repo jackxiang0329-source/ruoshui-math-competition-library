@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 进度：第09批进行中；第1--63届，共787个题号，尚待终审。
+% 进度：第09批进行中；第1--64届，共799个题号，尚待终审。
 % 编译依赖复用仓库 books/chen-zhong-contest-2024/elegantbook.cls
 \documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
 \usepackage{amsmath,amssymb,mathtools,tikz}
@@ -14,7 +14,7 @@
 \vspace{1cm}{\LARGE 1938--2007\par}
 \vspace{2cm}{\large ElegantBook 可编辑 LaTeX 整理稿\par}
 \vfill
-{\small 第09批进行中：已录第1--63届题号；非原书全文复制或最终校定版。\par}
+{\small 第09批进行中：已录第1--64届题号；非原书全文复制或最终校定版。\par}
 \end{titlepage}
 \frontmatter
 \chapter*{编校说明}
@@ -7302,4 +7302,170 @@ $(N+2m-1)(N+2m-2)>(N+2m)(N+m-1)$ 对 $m=2002$、$N>0$ 成立（展开即可验�
 在 $\mathbb F_p[x,y,z]$ 内工作。对任意非零系数向量 $(a,b,c)\in\mathbb F_p^3$，记 $L=ax+by+cz$。由 Frobenius 恒等式，矩阵与列向量 $(a,b,c)^T$ 的乘积为 $(L,L^p,L^{p^2})^T$。在商环 $\mathbb F_p[x,y,z]/(L)$ 中该向量为零；由于 $L$ 非零线性式，商环同构于二元多项式环，是整环。转到分式域，系数向量非零，故行列式为零。于是 $L$ 整除 $D$。
 不计非零标量倍的线性式恰有 $(p^3-1)/(p-1)=p^2+p+1$ 个，且互不相伴，在唯一分解整环中其乘积整除 $D$。而 $D$ 是非零齐次多项式，次数为 $1+p+p^2$；非零性可由单项式 $xy^pz^{p^2}$ 的系数为1直接看出。
 故 $D$ 等于这些线性式的乘积乘以某个非零常数。具体选择每个线性式最后一个非零系数为1，则代表为 $x$、$y+ax$（$a\in\mathbb F_p$）、$z+ax+by$（$a,b\in\mathbb F_p$）。按 $z>y>x$ 字典序，乘积和 $D$ 的首项均为 $xy^pz^{p^2}$ 且系数为1，故常数也等于1。取各系数的整数代表，即得题目所需按系数模 $p$ 的同余。
+
+\chapter{第64届美国大学生数学竞赛}
+\section{上午试题}
+\ptnproblem{A-1}{589}
+给定正整数 $n$，求将 $n$ 表为正整数之和 $a_1+\cdots+a_k$ 的方法数，其中 $k\ge1$，且 $a_1\le\cdots\le a_k\le a_1+1$。
+\ptnsolution
+固定 $k$，必有 $1\le k\le n$。作带余除法 $n=kq+r$，$0\le r<k$，则 $q\ge1$。满足条件的序列只能由 $k-r$ 个 $q$ 和 $r$ 个 $q+1$ 按非降序组成，反之此序列符合要求。每个 $k$ 对应唯一分法，故共有 $n$ 种。原书通过将最小项加1并移至末尾构造相邻整数分法间的双射，本稿采用固定项数直接计数。
+\ptnproblem{A-2}{589--590}
+设 $a_1,\ldots,a_n,b_1,\ldots,b_n$ 均为非负实数，证明
+\[
+ \left(\prod_{i=1}^na_i\right)^{1/n}+
+ \left(\prod_{i=1}^nb_i\right)^{1/n}
+ \le\left(\prod_{i=1}^n(a_i+b_i)\right)^{1/n}.
+\]
+\ptnsolution
+若某 $a_i+b_i=0$，则两边均为0。否则令 $s_i=a_i+b_i>0$、$t_i=a_i/s_i\in[0,1]$，除以 $\left(\prod s_i\right)^{1/n}$ 后，所求化为
+\[
+ \left(\prod t_i\right)^{1/n}+
+ \left(\prod(1-t_i)\right)^{1/n}
+ \le\frac1n\sum t_i+\frac1n\sum(1-t_i)=1,
+\]
+其中两次应用算术--几何平均不等式。若所有 $s_i>0$，等号当且仅当 $t_i$ 全部相等；含 $s_i=0$ 时自动取等。原书另有初等对称多项式、Jensen及Hölder归纳三种方法，此处给出不需严格正性假设的独立证明。
+\ptnproblem{A-3}{590--591}
+求表达式
+\[
+ |\sin x+\cos x+\tan x+\cot x+\sec x+\csc x|
+\]
+在其有定义的实数 $x$ 上的最小值。原书题面末项印作 ces，按同页解析确定为 $\csc x$。
+\ptnsolution
+定义域为 $\sin x\cos x\ne0$。令 $t=\sin x+\cos x-1$，则 $t\in[-1-\sqrt2,\sqrt2-1]\setminus\{-2,0\}$，且
+\[
+ \tan x+\cot x+\sec x+\csc x
+ =\frac{1+\sin x+\cos x}{\sin x\cos x}=\frac2t.
+\]
+故求 $|1+t+2/t|$ 的最小值。若 $t>0$，因 $t\le\sqrt2-1<\sqrt2$，函数 $1+t+2/t$ 严格递减，最小为 $2+3\sqrt2$。若 $t<0$，令 $u=-t>0$，则 $u+2/u\ge2\sqrt2$，故绝对值为 $u+2/u-1\ge2\sqrt2-1$，等号恰在 $u=\sqrt2$。该值合法且 $\sin x+\cos x=1-\sqrt2$ 有实解，因此全局最小值为 $2\sqrt2-1$。
+\ptnproblem{A-4}{591--593}
+设 $a,b,c,A,B,C$ 为实数，$aA\ne0$，且对每个实数 $x$ 有
+$|ax^2+bx+c|\le|Ax^2+Bx+C|$。证明
+$|b^2-4ac|\le|B^2-4AC|$。
+\ptnsolution
+记两多项式为 $f,F$，判别式为 $d,D$。分别改变符号不影响假设及判别式，可设 $0<a\le A$（后一个不等式由 $|x|\to\infty$ 得到）。
+若 $D>0$，$F$ 有两个不同实根，亦为 $f$ 的根，故 $f=(a/A)F$，于是 $d=(a/A)^2D\le D$。
+若 $D\le0$，则 $F\ge0$。当 $d<0$ 时 $f>0$，所以在 $F$ 的最小点有
+\[
+ -D/(4A)=\min F\ge\min f=-d/(4a).
+\]
+结合 $a\le A$ 得 $-d\le-D$。
+当 $d\ge0$ 时，$F\pm f$ 均非负；它们的判别式均非正，即使二次项消失亦成立，因为全实轴非负的仿射函数只能为常数。故
+\[
+ (B\pm b)^2-4(A\pm a)(C\pm c)\le0.
+\]
+相加得到 $2(D+d)\le0$，即 $0\le d\le-D$。所有情形均得结论，特别地 $D=0$ 时必有 $d=0$。原书另有二次型和椭圆面积解法，未逐式转录。
+\ptnproblem{A-5}{593}
+Dyck $n$ 路由从原点出发的 $n$ 个上行步 $U=(1,1)$ 与 $n$ 个下行步 $D=(1,-1)$ 组成，且从不落到横轴之下。称以横轴为终点的极大连续下行步序列为回归，其长度为下行步数。证明没有偶长度回归的 Dyck $n$ 路与全部 Dyck $(n-1)$ 路之间存在双射（$n\ge1$）。
+\ptnsolution
+将非空 Dyck 路分解为按顺序排列的首次回到横轴的不可再分段，每段末尾的连续下行步对应一个回归。设 $P$ 无偶长度回归。
+若第一段为 $UD$，删除该段，所得路没有偶长度回归。
+否则第一段写为 $UQD$，其中 $Q$ 为非空 Dyck 路，末尾下降长度比第一段少1，因而为正偶数。删去最外面的 $U,D$，所得为 $Q$ 与余下各段的拼接。$Q$ 内部可能另有偶回归，但其末回归必为偶长度，而其后的原路各回归全为奇长度；故这一末回归正是所得路径最后一个偶回归。
+逆向：若给定的 Dyck $(n-1)$ 路无偶回归，则前置 $UD$；否则取从起点至最后一个偶回归终点的整个前缀 $Q$，用 $UQD$ 替换。$Q$ 内部各落到原横轴的点现在高度为1，不再形成横轴回归；新段末回归长度为原末回归长度加1，故为奇数，后续回归也均为奇数。两种操作互逆，空路也纳入第一种逆向情形。
+\begin{center}
+\begin{tikzpicture}[scale=.48]
+\draw[gray] (0,0)--(10,0);
+\draw[blue,thick] (0,0)--(1,1)--(2,2)--(3,1)--(4,2)--(5,3)--(6,2)--(7,1)--(8,0)--(9,1)--(10,0);
+\node[below] at (0,0){$O$};
+\node[below] at (8,0){$3$};
+\node[below] at (10,0){$1$};
+\end{tikzpicture}
+\end{center}
+按原图重绘示例，两个回归的长度分别为3和1。
+\ptnproblem{A-6}{593--594}
+对非负整数集 $S$，令 $r_S(n)$ 表示满足 $s_1,s_2\in S,\ s_1\ne s_2,\ s_1+s_2=n$ 的有序对数。能否将所有非负整数分成两集合 $A,B$，使对所有非负整数 $n$ 都有 $r_A(n)=r_B(n)$？
+\ptnsolution
+可以，且除交换 $A,B$ 外唯一。在形式幂级数环中记 $f(z)=\sum_{a\in A}z^a,\ g(z)=\sum_{b\in B}z^b$。分割条件给出 $f+g=1/(1-z)$；排除相等项的有序对计数条件等价于 $f(z)^2-f(z^2)=g(z)^2-g(z^2)$。
+令 $h=f-g$，两条件推出
+\[
+ h(z)=(1-z)h(z^2).
+\]
+不妨 $0\in A$，则 $h(0)=1$。反复迭代得到
+$h(z)=\prod_{j=0}^{K-1}(1-z^{2^j})h(z^{2^K})$。任意固定次数的系数在 $2^K$ 大于该次数后稳定，因此
+\[
+ h(z)=\prod_{j\ge0}(1-z^{2^j})
+     =\sum_{n\ge0}(-1)^{w(n)}z^n,
+\]
+其中 $w(n)$ 为 $n$ 的二进制数字1的个数，最后一步来自二进制表示唯一性。
+这唯一确定 $A=\{n:w(n)\text{ 偶}\}$、$B=\{n:w(n)\text{ 奇}\}$。反过来，上述乘积满足 $h(z)=(1-z)h(z^2)$，两集合显然构成分割，反向代入便得到表示数相等。形式级数论证既补足存在性，也无需原书校者注所用的 $|z|<1$ 收敛限制。
+\section{下午试题}
+\ptnproblem{B-1}{594}
+是否存在多项式 $a(x),b(x),c(y),d(y)$，使
+$1+xy+x^2y^2=a(x)c(y)+b(x)d(y)$ 恒成立？
+\ptnsolution
+不存在。假设存在，取 $a_i,b_i$ 为 $a,b$ 的 $x^i$ 项系数（缺项按零计）。比较 $i=0,1,2$ 的系数得
+\[
+ a_0c+b_0d=1,\quad a_1c+b_1d=y,\quad
+ a_2c+b_2d=y^2.
+\]
+于是 $1,y,y^2$ 属于由 $c,d$ 张成的至多二维的多项式子空间，然而三者线性无关，矛盾。本证对任意系数域都有效，不限于原书所写的有理系数。
+\ptnproblem{B-2}{595}
+从序列 $1,1/2,\ldots,1/n$ 开始，反复以相邻两项的算术平均组成缩短一项的新序列，最后余下单项 $x_n$。证明 $x_n<2/n$。
+\ptnsolution
+由 Pascal 恒等式归纳，连续平均 $k$ 次后第 $j$ 项为
+$2^{-k}\sum_{i=0}^k\binom ki/(j+i)$。故
+\[
+ \begin{aligned}
+ x_n&=\frac1{2^{n-1}}\sum_{i=0}^{n-1}
+   \frac{\binom{n-1}{i}}{i+1}\\
+ &=\frac1{n2^{n-1}}\sum_{i=0}^{n-1}\binom n{i+1}
+ =\frac{2^n-1}{n2^{n-1}}<\frac2n.
+ \end{aligned}
+\]
+$n=1$ 时不需要任何平均操作，所得公式仍为1。
+\ptnproblem{B-3}{595--596}
+证明每个正整数 $n$ 满足
+\[
+ n!=\prod_{i=1}^n\operatorname{lcm}
+       \{1,2,\ldots,\lfloor n/i\rfloor\}.
+\]
+\ptnsolution
+固定素数 $p$，记 $v_p$ 为其赋值。右边的赋值等于满足 $i\ge1,j\ge1,ip^j\le n$ 的整数对 $(i,j)$ 的数目：因为第 $i$ 个最小公倍数的赋值恰为满足 $p^j\le\lfloor n/i\rfloor$ 的正整数 $j$ 的个数。按 $j$ 计数，此数为
+$\sum_{j\ge1}\lfloor n/p^j\rfloor$，等于 $v_p(n!)$（逐个计数阶乘中 $p$ 的幂因子）。和实际只有有限非零项。所有素数的赋值相等，由唯一分解即得恒等式。这是原书 Ferrers 图双重计数的代数表述。
+\ptnproblem{B-4}{596}
+设 $f(z)=az^4+bz^3+cz^2+dz+e=a\prod_{i=1}^4(z-r_i)$，其中系数为整数，$a\ne0$。若 $r_1+r_2$ 为有理数且 $r_1+r_2\ne r_3+r_4$，证明 $r_1r_2$ 为有理数。
+\ptnsolution
+记 $s=r_1+r_2,t=r_3+r_4,u=r_1r_2,v=r_3r_4$。由 Vieta 公式，$s+t=-b/a$，故 $s,t$ 均为有理数。展开
+$f(z)/a=(z^2-sz+u)(z^2-tz+v)$，比较系数有
+\[
+ u+v=c/a-st,\qquad tu+sv=-d/a.
+\]
+消去 $v$ 得
+\[
+ (t-s)u=-d/a-s(c/a-st).
+\]
+由于 $t-s\ne0$，右边与系数皆为有理数，所以 $u\in\mathbb Q$。同时 $v\in\mathbb Q$。根允许复数及重根；该证明不依赖根互异。不同和的条件不能去掉，例如 $z^4-2$ 的两对相反根之和同为0，乘积可为 $-\sqrt2$。
+\ptnproblem{B-5}{597}
+$A,B,C$ 为圆心 $O$ 的单位圆上的三个等距点，$P$ 为圆内任一点，记 $a=|PA|,b=|PB|,c=|PC|$。证明存在以 $a,b,c$ 为三边长的三角形，且其面积仅依赖于 $|PO|$。
+\ptnsolution
+在复平面中取 $A=1,B=\omega,C=\omega^2$，其中 $\omega=e^{2\pi i/3}$；$P$ 对应 $z$，$|z|<1$。采用原书的 Möbius 变换 $T(w)=(1+w)/(1-w)$，则
+\[
+ T(\omega)=i/\sqrt3,\quad T(\omega^2)=-i/\sqrt3,\quad
+ T(v)-T(w)=\frac{2(v-w)}{(1-v)(1-w)}.
+\]
+又 $|1-\omega|=|1-\omega^2|=|\omega-\omega^2|=\sqrt3$，故三点 $T(z),T(\omega),T(\omega^2)$ 的边长依次为 $a,b,c$ 的同一正倍数 $2/(\sqrt3\,a)$（允许重排）。
+因 $\operatorname{Re}T(z)=(1-|z|^2)/|1-z|^2>0$，这三点不共线，确实构成非退化三角形。将其面积除以相似比平方，得到所求
+\[
+ K=\frac{3a^2}{4}\cdot\frac12\cdot
+ \frac2{\sqrt3}\cdot\frac{1-|z|^2}{a^2}
+ =\frac{\sqrt3}{4}(1-|PO|^2).
+\]
+原书附注的圆外情形同理，面积为 $\sqrt3(|PO|^2-1)/4$；圆周上的极限为零，不再构成非退化三角形。
+\ptnproblem{B-6}{598}
+设 $f$ 是 $[0,1]$ 上实值连续函数。证明
+\[
+ \int_0^1\int_0^1|f(x)+f(y)|\,dx\,dy
+ \ge\int_0^1|f(x)|\,dx.
+\]
+\ptnsolution
+按原书将区间分为 $P=\{x:f(x)\ge0\}$、$N=\{x:f(x)<0\}$，记测度为 $p,q$，则 $p+q=1$。若有一方测度为0，则左边等于右边的两倍。否则令
+$\alpha=p^{-1}\int_P f,\ \beta=-q^{-1}\int_N f$。必要时交换正负两区域的角色（即改取 $-f$ 并将零点划归相应区域），可设 $\alpha\ge\beta$；这种交换不改变两边积分。
+同号区域贡献恰为 $2p^2\alpha+2q^2\beta$，异号区域由积分三角不等式至少贡献 $2pq|\alpha-\beta|$。因此左边减去右边不小于
+\[
+ \begin{aligned}
+ &2p^2\alpha+2q^2\beta+2pq(\alpha-\beta)
+       -(p\alpha+q\beta)\\
+ &=p(\alpha-\beta)+(p-q)^2\beta\ge0.
+ \end{aligned}
+\]
+证毕。整个论证只用可积性和非负测度分割，连续性足以确保这些操作合法。
 \end{document}
