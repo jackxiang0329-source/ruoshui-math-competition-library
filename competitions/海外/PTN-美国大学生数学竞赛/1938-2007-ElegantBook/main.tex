@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 进度：第01--09批历届试题题号齐全；第1--68届，共847个题号；第10--11批培训第1--100题及题源齐全；第12批研究前四篇已整理，尚待终审。
+% 进度：第01--09批历届试题题号齐全；第1--68届，共847个题号；第10--11批培训第1--100题及题源齐全；第12批研究前四篇及第五篇至例8已整理，尚待终审。
 % 编译依赖复用仓库 books/chen-zhong-contest-2024/elegantbook.cls
 \documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
 \usepackage{amsmath,amssymb,mathtools,tikz}
@@ -14,7 +14,7 @@
 \vspace{1cm}{\LARGE 1938--2007\par}
 \vspace{2cm}{\large ElegantBook 可编辑 LaTeX 整理稿\par}
 \vfill
-{\small 第一编历届试题题号齐全：已录第1--68届共847题及培训第1--100题、研究前四篇；非原书全文复制或最终校定版。\par}
+{\small 第一编历届试题题号齐全：已录第1--68届共847题及培训第1--100题、研究前四篇及第五篇部分；非原书全文复制或最终校定版。\par}
 \end{titlepage}
 \frontmatter
 \chapter*{编校说明}
@@ -9812,4 +9812,258 @@ $n!\sum_{r=0}^n(-1)^r/r!$。
 补证：任一排列按其最左强不动点分解为左侧无强不动点的排列、一个强不动点、右侧任意排列；若无强不动点则整个排列属于 $g(n)$。因此 $F=G+xGF$，解得 $G=F/(1+xF)$。由于 $F$ 的解析收敛半径为0，必须在形式幂级数环中解释，常数项为1保证分母可逆。原书第754页给出结论，以上补足证明。
 
 \noindent 本章结束于扫描PDF第754页，下一篇为第755页的 Beatty 定理与 Lambek--Moser 定理。
+
+\chapter{Beatty 定理与 Lambek--Moser 定理}
+\noindent 来源：扫描PDF第755页起（印刷第734页起）。本次整理至物理第780页例8，后续定理13、14待续。保留原书节次、定理编号、例题和历史线索，证明为数学重述，原书误印和补充假设另行说明。以下 $\mathbb N=\{1,2,\ldots\}$，$\lfloor x\rfloor^-=\lceil x\rceil-1$ 表示严格小于 $x$ 的最大整数。
+
+\section{引言}
+原书由第20届普特南竞赛试题A（后文注明B-6）引出互补序列问题：若正无理数 $\alpha,\beta$ 满足
+\begin{equation}\label{eq:ptn-beatty}
+ \frac1\alpha+\frac1\beta=1,
+\end{equation}
+证明序列 $\{\lfloor n\alpha\rfloor\}$ 与 $\{\lfloor n\beta\rfloor\}$ 合起来恰好不重复地构成自然数集。原书述及 M.~S. Klamkin 从已有研究成果改造竞赛题的命题思路，追溯到 Sam Beatty 1926年的结果。
+
+\paragraph{定理1（Beatty）。}
+若 $x>0$ 为无理数，$y=1/x$，则序列 $n(1+x),n(1+y)$（$n\ge1$）合起来在每个相邻正整数间的开区间 $(k,k+1)$ 恰有一个数。
+取 $\alpha=1+x,\beta=1+y$ 即满足式 \eqref{eq:ptn-beatty}；反之由该式得 $\alpha,\beta>1$，$(\alpha-1)(\beta-1)=1$，故两种陈述等价。
+
+\section{题目的证明}
+\paragraph{证法1：前缀计数。}
+原书提到1927年 A. Ostrowski 与 A.~C. Aitken 的证明。给定 $k\ge0$，两序列不超过 $k$ 的项数分别为
+\[
+ p=\left\lfloor\frac{k+1}{\alpha}\right\rfloor,\quad
+ q=\left\lfloor\frac{k+1}{\beta}\right\rfloor.
+\]
+两商均为无理数且和为 $k+1$，故 $p+q=k$。相邻两个前缀计数之差为1，即每个正整数恰出现一次。这里允许 $p,q=0$，原书最大下标的定义在空集合时需要此约定；原书首行右侧应为严格的 $k<\lfloor(p+1)\alpha\rfloor$。
+
+\paragraph{证法2：分别证明无重与无漏。}
+因为 $\alpha,\beta>1$，各序列严格递增。若 $\lfloor m\alpha\rfloor=\lfloor n\beta\rfloor=k$，则
+$k<m\alpha<k+1,\ k<n\beta<k+1$，两式分别除以 $\alpha,\beta$ 后相加得 $k<m+n<k+1$，矛盾。
+若某正整数 $k$ 遗漏，存在非负整数 $m,n$ 使
+$m\alpha<k<k+1<(m+1)\alpha$、
+$n\beta<k<k+1<(n+1)\beta$。相加相应比例式得 $m+n<k<k+1<m+n+2$，同样不可能。原书取 $m,n\in\mathbb N$，此处补允许0以涵盖第一项之前的空前缀。
+
+\section{题目的加强}
+\paragraph{定理2（混合取整）。}
+设 $\alpha,\beta\ge1$，则每个正整数在 $\lfloor m\alpha\rfloor,\lfloor n\beta\rfloor^-$（$m,n\ge1$）中恰好出现一次的充要条件为式 \eqref{eq:ptn-beatty}。
+先排除边界：若 $\alpha=1$，第一列已遍历所有正整数，第二列最终必有正项而重复；若 $\beta=1$，第二列也遍历所有正整数，第一列必重复。因此必要性可设 $\alpha,\beta>1$。这时两列均为正整数。其不超过 $k$ 的总项数为
+\[
+ M(k)=\left\lfloor\frac{k+1}{\alpha}\right\rfloor^-
+       +\left\lfloor\frac{k+1}{\beta}\right\rfloor .
+\]
+设 $\theta=\alpha^{-1}+\beta^{-1}$，则 $M(k)=(k+1)\theta+O(1)$，若 $M(k)=k$ 对所有 $k$ 成立，令 $k\to\infty$ 得 $\theta=1$。充分性由恒等式 $\lfloor t\rfloor^-+\lfloor N-t\rfloor=N-1$（$N$ 整数）知 $M(k)=k$，再取差即得。原书第757页下界一处分子为 $k-1$，后文实际使用 $k+1$；本证统一用有界误差。
+
+\paragraph{定理3（闵嗣鹤，原书署名）。}
+原书设递增函数 $\alpha(x),\beta(x)$ 的逆函数满足 $\alpha^{-1}(x)+\beta^{-1}(x)=lx$，$l\in\mathbb N$，断言 $\lfloor\alpha(n)\rfloor,\lfloor\beta(n)\rfloor^-$ 中每个正整数出现 $l$ 次，0出现 $l-1$ 次。原印的起点条件为 $\alpha(0)\ge1,\beta(1)\ge0$，仅要求 $x\ge1$ 时严格递增，未明确反函数的定义域，也不足以直接保证第二列无负项。
+以下是与原书前缀证明一致的充分条件：在所需的非负自变量区间严格递增，$\alpha(1)\ge0,\beta(1)>0$，对每个整数 $k\ge0$，两反函数在 $k+1$ 有定义且取非负值，并确实给出正整数下标的阈值计数。于是
+\[
+ M(k)=\lfloor\alpha^{-1}(k+1)\rfloor^-+
+      \lfloor\beta^{-1}(k+1)\rfloor=l(k+1)-1,
+\]
+其中严格阈值的反函数值须为正（若为0，应将该计数截为0）。在这些计数条件下 $M(0)=l-1$、$M(k)-M(k-1)=l$，即结论。原书本节的 $k$ 与 $k+1$、反函数下标有混用，此处按实际计数恢复，原定理完整定义域仍待原始文献核对。
+
+\paragraph{定理4。}
+若 $a,b,\gamma>0$，则下列两序列互补：
+\[
+ \left\lfloor n+a(n/b)^\gamma\right\rfloor,\qquad
+ \left\lfloor n+b(n/a)^{1/\gamma}\right\rfloor^-.
+\]
+原书留作练习。补证：令 $\phi(t)=a(t/b)^\gamma$，其在 $[0,\infty)$ 的反函数为 $\psi(t)=b(t/a)^{1/\gamma}$。函数 $A(t)=t+\phi(t),B(t)=t+\psi(t)$ 严格递增，连续且映 $[0,\infty)$ 到自身。若 $s=A^{-1}(x)$，则 $x-s=\phi(s)$，所以 $B(x-s)=x$，即 $A^{-1}(x)+B^{-1}(x)=x$。应用定理3的上述计数证明（$l=1$）即可。
+
+\paragraph{定理5（第26届IMO候选题，原书所述）。}
+记 $S(x,y)=\{\lfloor nx+y\rfloor:n\in\mathbb N\}$。若有理数 $r>1$，存在 $u,v\in\mathbb R$ 使 $S(r,0),S(u,v)$ 不交且并为 $\mathbb N$。
+写 $r=p/q$，$p>q>0$，$(p,q)=1$。令
+\[
+ u=\frac p{p-q},\qquad -\frac1{p-q}\le v<0.
+\]
+因为 $nu$ 的分数部分为 $1/(p-q)$ 的整数倍，故 $\lfloor nu+v\rfloor=\lfloor nu\rfloor^-$。应用定理2即得。原书用分别证明无重与无漏的方法，其中第759页式(4)的不等号方向有误；以上用混合取整直接验证，并保留原书构造的完整区间。
+
+\paragraph{定理6（平移推广）。}
+设正无理数 $\alpha,\beta$ 满足式 \eqref{eq:ptn-beatty}，有理数 $a,b$ 满足 $1-\alpha<a<1$、$b=-\beta a/\alpha$。则 $\lfloor n\alpha+a\rfloor,\lfloor n\beta+b\rfloor$ 互补。第759页条件形似 $1-a<1$，下一页明确使用 $1-\alpha<a<1$，据此整理。
+由 $a>1-\alpha$ 与 $b>-\beta/\alpha=1-\beta$，两列第一项均至少1。对 $k\ge0$，两列不超过 $k$ 的项数为
+\[
+ \left\lfloor\frac{k+1-a}{\alpha}\right\rfloor+
+ \left\lfloor\frac{k+1-b}{\beta}\right\rfloor=k .
+\]
+两商正且无理（分子非零有理数），其和为 $k+1$。故前缀差为1，结论成立。
+
+\section{应用}
+\paragraph{例1（不同进位制的位数）。}
+将 $10^k$（$k\ge1$）分别写成二进制与五进制，证明每个 $n>1$ 恰为其中一个表示的位数。
+二进制、五进制位数分别为 $\lfloor k\log_2 10\rfloor+1,\lfloor k\log_5 10\rfloor+1$。两对数均无理（否则产生不同素因数分解的正整数幂相等），且 $\log_{10}2+\log_{10}5=1$，应用定理1。
+原书表中 $100$ 的五进制表示误印为 $40$；校正示例如下：
+\[
+ \begin{array}{c|r|r}
+ 10\text{进制}&2\text{进制}&5\text{进制}\\\hline
+ 10&1010&20\\100&1100100&400\\1000&1111101000&13000
+ \end{array}
+\]
+
+\paragraph{例2（第20届IMO）。}
+设 $f,g:\mathbb N\to\mathbb N$ 严格递增，像集互补，且 $g(m)=f(f(m))+1$，求 $f(2m)$。原书构造 $\phi=(1+\sqrt5)/2,\ \beta=\phi+1=\phi^2$，
+$f(m)=\lfloor m\phi\rfloor,g(m)=\lfloor m\beta\rfloor$。
+补充唯一性：由于 $g(m)>f(m)$，在 $g(m)-1=f(f(m))$ 以前恰有 $f(m)$ 个 $f$ 项及 $m-1$ 个 $g$ 项，因此 $g(m)=f(m)+m$。每个 $f(m)$ 必为前面 $f(j),g(j)$（$j<m$）尚未出现的最小正整数，否则遗漏者既不能是以后递增的 $f$ 项也不能是以后的 $g$ 项。故递推唯一。
+Beatty 定理保证上述构造互补，且令 $r=\{m\phi\}\in(0,1)$，有
+\[
+ \phi\lfloor m\phi\rfloor=m\beta-\phi r
+ =\lfloor m\beta\rfloor-(\phi-1)r.
+\]
+取整得 $f(f(m))=g(m)-1$，且 $g(m)=f(m)+m$。故所求 $f(2m)=m+\lfloor m\sqrt5\rfloor$。这补足原书仅验证一个构造的唯一性论证。
+
+\paragraph{例3与定理7（Wythoff 游戏）。}
+两堆各有非负整数个物体，双方轮流从任一堆取任意正数个，或同时从两堆取相同的正数个，取尽最后物体者胜。原书称后手必胜局势为奇异局势。
+令 $a_n=\lfloor n\phi\rfloor,b_n=\lfloor n\beta\rfloor$（$n\ge0$），则 $a_0=b_0=0$，$b_n-a_n=n$，每个正整数恰出现在一对坐标中；$a_n$ 是前 $n$ 对未出现的最小非负整数。后一性质来自互补性与两列递增，因任何更小而未使用的数若出现在以后任何坐标中，必至少为 $a_n$。
+校正原书第762页局势表（$a_6$ 印为8，正确为9）：
+\[
+ \begin{array}{c|rrrrrrrrr}
+ n&0&1&2&3&4&5&6&7&8\\\hline
+ a_n&0&1&3&4&6&8&9&11&12\\
+ b_n&0&2&5&7&10&13&15&18&20
+ \end{array}
+\]
+又 $(a_{100},b_{100})=(161,261)$。
+原书引理1的两部分为：(i) 从任一奇异局势不能一步到另一奇异局势；(ii) 从任何非奇异局势能一步到奇异局势。
+(i) 单堆移动保持另一坐标，互补性排除另一对（终局单独处理）；双堆移动保持差 $n$，也排除另一对。
+(ii) 设局势排序为 $(m,k)$，$m\le k$。若 $m=0$ 或 $m=k>0$，可一步到 $(0,0)$。否则 $m>0$。若 $m=b_j$，将较大堆减至 $a_j$ 即得奇异局势（允许重新排序）；若 $m=a_j$ 且 $k>b_j$，将较大堆减到 $b_j$；若 $a_j<k<b_j$，设 $l=k-m<j$，同时减去 $a_j-a_l$，得 $(a_l,b_l)$。这些动作均合法。
+因每步两堆总数严格减少，游戏终止。由引理对总数归纳，奇异局势必败，其余必胜。这是定理7的完整策略证明。
+
+\section{互补序列与可逆序列}
+\paragraph{定理8（Lambek--Moser）与定理9。}
+原书第763页把定义域记为含0的 $Z'$，而证明与例4实际使用正整数下标；若两列都从0开始且 $f(0)=0$，0会重复。以下采用与后文例题一致的正整数版本。
+设 $f:\mathbb N\to\mathbb Z_{\ge0}$ 非递减且趋于无穷，定义
+\[
+ f^*(n)=|\{k\in\mathbb N:f(k)<n\}|,\quad
+ F(n)=f(n)+n,\quad G(n)=f^*(n)+n.
+\]
+允许空集计数为0；有界 $f$ 将使某些 $f^*(n)$ 无穷，必须排除或采用扩充整数版本。两列严格递增。
+补证：对任意 $n,m\ge1$，
+\[
+ f(m)<n\ \Longleftrightarrow\ m\le f^*(n).
+\]
+若 $F(m)=G(n)$，则 $f(m)-n=f^*(n)-m$。若 $f(m)<n$，左边负而右边非负；若 $f(m)\ge n$，左边非负而右边负，均矛盾。对任一未在 $F$ 中的正整数 $k$，令 $m$ 为 $F$ 中小于 $k$ 的项数。置 $n=k-m\ge1$。若 $m>0$，$F(m)<k<F(m+1)$ 给出 $f(m)<n\le f(m+1)$，故 $f^*(n)=m$；若 $m=0$，则 $k<F(1)=1+f(1)$，所以 $f^*(k)=0$。两种情形均得 $G(n)=k$。
+由上述等价关系亦有 $(f^*)^*(m)=f(m)$，因为 $f^*(n)<m$ 等价于 $n\le f(m)$，这样的正整数恰有 $f(m)$ 个。这里的离散广义逆不是普通严格递增函数的反函数。反过来（定理9），若严格递增正整数序列 $F,G$ 互补，令 $f(n)=F(n)-n,g(n)=G(n)-n$，则 $f,g$ 非负非递减，并由两个像集都无穷可知两者趋于无穷。已证 $n+f^*(n)$ 是 $F$ 的严格递增补列，其枚举唯一，故 $g=f^*,f=g^*$。第764页定理9的前件印作互逆序列，依上下文应为互补序列。
+
+\paragraph{例4。}
+删去正整数列中的完全平方数，求余下第 $n$ 项。取 $F(m)=m^2$，则 $f(m)=m(m-1)$。因此
+\[
+ f^*(n)=|\{m\ge1:m(m-1)<n\}|=\left\lfloor\sqrt n+\frac12\right\rfloor.
+\]
+最后等价性来自整数 $m(m-1)<n$ 等价于 $(m-1/2)^2<n$，且 $\sqrt n+1/2$ 不为整数。故第 $n$ 个非平方数为 $n+\lfloor\sqrt n+1/2\rfloor$，即 $n$ 加上最接近 $\sqrt n$ 的整数。原书第765页 $G(n)$ 中间漏等号，以上恢复。
+
+\section{再谈数列的 N--互补性}
+原书引严华祥研究的两对互补序列：
+\[
+ (3n,\ n+\lfloor(2n-1)/4\rfloor),\qquad
+ (n+\lfloor\ln n\rfloor,\ n+\lfloor e^n\rfloor).
+\]
+第一对由定理8取 $f(n)=2n$，则 $f^*(n)=\lfloor(n-1)/2\rfloor=\lfloor(2n-1)/4\rfloor$。第二对取 $f(n)=\lfloor\ln n\rfloor$，则 $f^*(n)$ 为正整数 $m<e^n$ 的个数，等于 $\lfloor e^n\rfloor$（$e^n$ 为超越数，非整数）。原书表中若干数值可直接由通项重算；本稿不照录未经计算的表格。
+
+\paragraph{定理10。}
+原书设 $\varphi:(0,\infty)\to\mathbb R$ 严格递增、值域含 $[1,\infty)$，且 $\varphi(n)\notin\mathbb Z$，断言 $n+\lfloor\varphi(n)\rfloor$ 与 $n+\lfloor\varphi^{-1}(n)\rfloor$ 互补。字面缺少非负条件：例如 $\varphi(x)=x-100+1/2$ 满足所列条件，却有第一列首项为负。补充 $\varphi(n)\ge0$ 对正整数 $n$ 成立后，可用定理8证明：取 $f(m)=\lfloor\varphi(m)\rfloor$，则
+\[
+ f^*(n)=|\{m\ge1:\varphi(m)<n\}|
+ =\lfloor\varphi^{-1}(n)\rfloor,
+\]
+因为反函数值为正且不是整数（否则违背非整值假设）。故互补。
+对于 $\varphi(x)=(\alpha-1)x$、$\alpha,\beta$ 为定理1中的两无理数，$\varphi^{-1}(x)=(\beta-1)x$，由此再得 Beatty 定理。
+原书还用 $\varphi(x)=\sqrt{x^3+1}$ 与 $\varphi^{-1}(x)=\sqrt[3]{x^2-1}$ 说明整值边界的影响：$a_n=n+\lfloor\sqrt{n^3+1}\rfloor$ 与 $b_n=n+\lfloor\sqrt[3]{n^2-1}\rfloor$ 都含5（$a_2=b_3$），且遗漏4。原书称正整数方程 $y^2=x^3+1$ 只有 $(2,3)$，其证明需要进一步数论论证，此处不凭原书括注认定。改为 $\varphi(x)=\sqrt{x^3+1/2}$ 后不可能在整数点取整数，反函数 $\sqrt[3]{x^2-1/2}$，定理10的修正版适用。
+
+\paragraph{例5（筛选数列）。}
+固定正整数 $k$，取 $a_1=1,b_1=a_1+k$；一般 $a_n$ 为前面所有 $a_j,b_j$ 未出现的最小正整数，$b_n=a_n+nk$。求 $a_n$。
+取
+\[
+ \alpha=\frac{2-k+\sqrt{k^2+4}}2,\quad \beta=\alpha+k .
+\]
+有 $\alpha>1,\beta>1,\alpha^{-1}+\beta^{-1}=1$；$k^2+4$ 非平方，因为 $k\ge2$ 时在 $k^2,(k+1)^2$ 之间，$k=1$ 时为5。故 $\lfloor n\alpha\rfloor,\lfloor n\beta\rfloor$ 互补且差 $nk$，前者递增、是尚未出现的最小正整数，首项1。递推唯一，得 $a_n=\lfloor n\alpha\rfloor$。
+
+原书第768页列四项进一步应用。按定理8可严格给出如下形式：
+\begin{enumerate}
+\item 首项 $a_1>0$、公差 $d\ge2$ 的等差数列 $F(n)=a_1+(n-1)d$，取 $f(n)=(d-1)n+a_1-d$，则 $G(n)=n+\max(0,\lfloor(n+d-a_1-1)/(d-1)\rfloor)$。原书所给正无理平移量须限制在合适区间，且 $d=1$ 时补集有限，不能写成无穷互补列。
+\item 原书写 $a_n=n+\lfloor\csc(\pi/(2(n+1)))\rfloor$，$b_n=n-1+\lfloor (2/\pi)\arcsin(1/n)\rfloor$，后者 $b_2=1,b_3=2$ 而 $a_1=2$，已经重复。按实际反函数与严格取整，正确的补列为 $n+|\{m\ge1:\csc(\pi/(2(m+1)))<n\}|$；即 $n+\max(0,\lceil\pi/(2\arcsin(1/n))-1\rceil-1)$。这由正角区间上正弦严格递增直接解不等式得到。
+\item $F(n)=3n^2-2n$，故 $f(n)=3n(n-1)$，补列为 $n+\lfloor\sqrt{n/3}+1/2\rfloor$（等价于计数 $3m(m-1)<n$）。
+\item $F(n)=n+\lfloor\sqrt{3n}+1/2\rfloor$，由 $f(m)<n$ 等价于 $m<(n-1/2)^2/3$，后者不为整数，得到
+$G(n)=n+\lfloor(n-1/2)^2/3\rfloor=\lfloor(n^2+2n)/3\rfloor$。原书称平移常数 $1/2$ 可任换为小于1的正数，该断言未给限定；例如取很小正数会改变某些取整值，不应无条件推广。
+\end{enumerate}
+
+\section{Beatty 定理与一道第34届IMO试题}
+\paragraph{试题B（1993年第34届IMO第5题）。}
+是否存在严格递增 $h:\mathbb N\to\mathbb N$，使 $h(1)=2$、$h(h(n))=h(n)+n$？
+由例2的 $f(f(n))=f(n)+n-1$，令
+\[
+ h(n)=f(n+1)-1=\lfloor\phi n+\phi-1\rfloor.
+\]
+有 $h(1)=2$、严格递增，且
+$h(h(n))=f(f(n+1))-1=f(n+1)+n-1=h(n)+n$。故存在。
+原书还介绍另一种探索过程：先尝试 $h(n)=an$ 或 $an+b$。若实线性函数满足迭代等式，系数比较给出 $a^2=a+1,ab=0$，故正斜率为 $\phi$，但不能直接作为整数值函数。更高次多项式的复合次数与右端次数不合。尝试 $h(n)=\lfloor\phi n\rfloor+1$ 时，迭代等式多出1，故将常数调整为 $b\in(0,1)$。令 $r_n=\{\phi n+b\}$，则
+\[
+ h(h(n))=h(n)+n+\lfloor \phi b-(\phi-1)r_n\rfloor.
+\]
+选 $b=\phi-1=1/\phi$ 时 $0<r_n<1$，方括号内介于0与1，取整为0，故得到同一解。原书第769页称 $f(n)+1$ 未满足条件(3)，实际它仍递增而不满足条件(2)，按第771页计算订正。
+
+\section{数学竞赛命题的一条捷径}
+\paragraph{定理11。}
+存在两个函数 $f,g:\mathbb N\to\mathbb N$，满足 $f(g(n))=f(n)+g(n)$。取例2中的 $f(n)=\lfloor n\phi\rfloor,g(n)=\lfloor n\beta\rfloor$，由于 $\alpha=\phi,\alpha\beta=\alpha+\beta,\beta=\alpha+1$，令 $\theta=\{n\alpha\}=\{n\beta\}\in(0,1)$，则
+\[
+ \alpha\lfloor n\beta\rfloor
+ =\lfloor n\alpha\rfloor+\lfloor n\beta\rfloor+(2-\alpha)\theta.
+\]
+因 $0<(2-\alpha)\theta<1$，取整即得。原书第772页再次联系 Wythoff 游戏，并提到闵嗣鹤1931年的相关研究（刊物历史待外部核验）。
+
+\paragraph{例6（取火柴游戏）。}
+两堆有 $m>n>0$ 根火柴，轮流从一堆取走另一堆数量的正整数倍，取尽任一堆者胜。证明 $m>2n$ 时先手必胜，并求常数 $\alpha$ 的条件，使 $m>\alpha n$ 总能保证先手获胜。原书给出 $\alpha\ge\phi$ 而未详证，以下补证。
+对 $m>n$ 以总数归纳，比例 $r=m/n>\phi$ 是必胜，$1<r<\phi$ 是必败，$m=n$ 时一步取尽即胜。若 $1<r<\phi$，唯一合法倍数为1，移动后新比 $1/(r-1)>\phi$，由归纳必胜，故原局必败。若 $r>\phi$ 且 $r$ 为整数，可一步取尽；否则写 $r=k+t$，$k=\lfloor r\rfloor,0<t<1$。若 $k=1$，只能取1倍，此后比 $1/t<\phi$。若 $k\ge2$，可取 $k$ 倍或 $k-1$ 倍，新比分别为 $1/t$ 与 $1+t$，至少一个在 $(1,\phi)$，因为 $t=1/\phi$ 为无理数不可能，且阈值两侧分别满足相应不等式。故能移至必败局势。由此 $m>2n$ 必胜，且 $\alpha\ge\phi$ 充分；若 $\alpha<\phi$，可在 $(\max(1,\alpha),\phi)$ 选有理比例，构成必败反例，故亦必要。
+
+\section{两个《美国数学月刊》征解题}
+\paragraph{问题1。}
+原书引1952年 \emph{American Mathematical Monthly} 第59卷第1期问题4399：给定整数 $a>4$，设 $f(1)=1,g(n)=na-1-f(n)$，$f(n+1)$ 为不在此前 $2n$ 个数中的最小正整数，证明存在常数 $\alpha,\beta$ 使 $f(n)=\lfloor n\alpha\rfloor,g(n)=\lfloor n\beta\rfloor$。
+取 $X^2-aX+a=0$ 两根 $\alpha<\beta$。由于多项式在1、2处值分别为1、$4-a<0$，知 $1<\alpha<2<\beta$；若根有理则为整数，与 $1<\alpha<2$ 矛盾。Vieta 公式给出 $\alpha+\beta=\alpha\beta=a$，故互补且
+$\lfloor n\beta\rfloor=na-1-\lfloor n\alpha\rfloor$。前者较后者大，互补性和递增性保证 $f$ 满足最小未用数递推（同例2），递推唯一。故结论成立。原书第774页关于 $\lfloor\beta\rfloor$ 的一处式子排印混乱，以上仅用所需严格递增性。
+\paragraph{问题2（Beatty，1926，问题3177）。}
+原书再次引定理1的原始形式，并给出有理逼近证明。其引理2为：若 $0<p<q$、互素，令
+\[
+ a_i=i(1+p/q)\ (1\le i<q),\quad
+ b_j=j(1+q/p)\ (1\le j<p),
+\]
+则 $\lfloor a_i\rfloor,\lfloor b_j\rfloor$ 恰排列 $1,\ldots,p+q-2$。可由定理2直接验证：这两个有限范围内 $a_i,b_j$ 均非整数，故严格取整与通常取整一致；下一项均为 $p+q$，严格取整后为 $p+q-1$，后续更大，故指定范围内恰有每个正整数一次。
+原书以互为倒数的有理数 $p/q,q/p$ 逼近 $z,1/z$，由连分数收敛分数的误差（倒数误差亦可沿子列取得所需界）得到有限排列过渡到无理数的结论。严格过渡只需要 $p/q\to z>0$ 且分子分母无界：对任意固定上界 $K$，两列中不超过 $K$ 的项均在有限下标范围内，各对应无理值距整数边界为正，故充分接近时取整值稳定；再应用引理2。若 $z>1$ 交换角色即可。原书第775页使用同时的误差常数1，以上不依赖该额外估计。
+\paragraph{问题3（Vinogradov，《数论基础》第二章问题3，原书所引）。}
+正实数 $\alpha,\beta$ 的两通常取整序列互补，当且仅当 $\alpha$ 为无理数且满足式 \eqref{eq:ptn-beatty}。
+必要性：首先两者必大于1，否则有0、重复或一列已占尽正整数；由前缀计数的渐近密度得倒数和1。若 $\alpha=p/q$ 为有理数，则 $\beta=p/(p-q)$ 也为有理数，第 $q$ 项与第 $p-q$ 项均为 $p$，重复。充分性即定理1。
+原书另列 Grossman 1962年、Golomb 1976年及 Vinogradov 1952年的研究或著作，具体卷页及译名尚未核查外文原件。
+
+\section{Beatty 定理与两道竞赛题}
+\paragraph{试题C（第28届IMO预选题，原书所述）。}
+求 $\lfloor n\sqrt2\rfloor=\lfloor2+m\sqrt2\rfloor$ 的所有整数解。原书解仅处理正整数，并把某些取整差的严格界写错；下面直接处理全部整数。
+令 $r=\{m\sqrt2\}$，因 $\sqrt2>1$，$n=m+1$ 或 $m+2$。若 $n=m+1$，当且仅当 $r+\sqrt2\ge2$，即 $r\ge2-\sqrt2$；若 $n=m+2$，当且仅当 $r+2\sqrt2<3$，即 $r<3-2\sqrt2$。两条件不交，且这就是全部整数解的显式分类（包括 $m=0,n=2$）。对于正整数 $m$，原书利用 $\sqrt2,2+\sqrt2$ 的互补性将两类分别参数化为 $m=\lfloor(1+\sqrt2)h\rfloor$ 与 $m=\lfloor(1+\sqrt2)h\rfloor+1$（第二类并非所有 $h$ 都可取，仍须上述分数部分条件）。本稿保留无遗漏的判别式，不直接采用原书第777页的无条件参数化。
+原书随后引 H.~W. Gould 在 \emph{Fibonacci Quarterly} 3卷117页的 Non-Fibonacci Numbers，将互补序列联系到 Fibonacci 基表示。原书以不相邻的 Fibonacci 数之和唯一表示正整数为基础，区分表示末尾0的个数奇偶，并尝试计算例2的 $f(240)$。按照已严格证明的闭式，
+$f(240)=\lfloor240\phi\rfloor=388$，与原书末值一致。原书 Fibonacci 基方法的枚举顺序和映射满射性未逐项论证，本稿保留其思路及结果，暂不将其视为已完成的另一独立证明。
+
+\section{互补序列的进一步研究及其在数学竞赛中的应用}
+\paragraph{定理12。}
+原书再次引用1954年 Lambek 与 Moser 的结果：$F(n)=f(n)+n,G(n)=g(n)+n$ 互补，当且仅当 $f,g$ 互为广义逆。按定理8、9的非负非递减无界序列条件，已经证明 $g=f^*,f=g^*$。第778页又把实函数的通常反函数 $\max\{x:f(x)\le y\}$ 与离散严格计数混用；两者并不相同，不可直接代换。
+原书联系 Krasnosel'skii 的互补 $N$ 函数：$A(u)=\int_0^{|u|}p(t)\,dt,\ B(v)=\int_0^{|v|}q(s)\,ds$，$q(s)=\sup\{t\ge0:p(t)\le s\}$，其中 $p$ 非递减、右连续、$p(0)=0$、$p(t)>0$（$t>0$）且 $p(t)\to\infty$ 当 $t\to\infty$。原印末极限为 $t\to+0$，与右连续及 $p(0)=0$ 矛盾，应为无穷远；$q$ 是广义反函数。互补 $N$ 函数的完整理论条件与原引用待核。
+
+\paragraph{试题D（第26届IMO预选题）。}
+令 $a=(3-\sqrt5)/2$，$f(n)=\lfloor an\rfloor$（需延拓至非负整数，因为可能为0），$F(k)=\min\{n\ge1:f^{\circ k}(n)>0\}$，证明 $F(k+2)=3F(k+1)-F(k)$。原书上标星号与复合次数混用，以下用 $\circ k$ 区分。
+对 $m\ge1$ 令 $G(m)=\min\{n\ge1:f(n)\ge m\}=\lceil m/a\rceil$。因 $1/a=3-a$ 且 $am$ 无理，$G(m)=3m-f(m)$，同时 $f(G(m))=m$（$m\le aG(m)<m+a<m+1$）。因 $f$ 非递减，$F(k+1)=G(F(k))$，取 $F(0)=1$。因此
+$F(k+2)=3F(k+1)-f(G(F(k)))=3F(k+1)-F(k)$。原书第779页称 $G(m)=\max\{n:f(n)\le m\}$，一般不相等，必须使用上述最小阈值。
+
+\paragraph{类型一：已知 $F$ 求其补列。}
+定理8给出 $G(n)=n+(F-\operatorname{id})^*(n)$。原书举 $F(n)=n^2$、$F(n)=3n^2-2n$ 和 $\lfloor(n^2+2n)/3\rfloor$，分别与例4及第6节的例题相联系。
+
+\paragraph{类型二及试题E、F。}
+试题E与定理5相同；用 $u=p/(p-q),v=-\varepsilon/(p-q),0<\varepsilon\le1$，可使 $f(n)=\lfloor(p-q)n/q\rfloor$ 的广义逆为 $\lfloor(qn-\varepsilon)/(p-q)\rfloor$，由严格整数阈值立即得到互补。这里 $\varepsilon$ 可以统一选取，不需要依赖各个 $n,m$ 的连续性论证。
+试题F（原书称1989年捷克和斯洛伐克数学奥林匹克）进一步要求对互素正整数 $p>q$，求所有实数 $c,d$ 使 $A=\{\lfloor np/q\rfloor:n\ge1\}$、$B=\{\lfloor cn+d\rfloor:n\ge1\}$ 互补。补证：$c\le0$ 不能产生无界正整数补集；$0<c\le1$ 则包含全部充分大的整数，与 $A$ 相交。故 $c>1$，由计数密度得 $c=p/(p-q)$。补列严格递增枚举唯一，定理5已给出 $\lfloor nc\rfloor^-$ 为补列。令 $s=p-q$，因 $(p,s)=1$，$\{nc\}$ 遍历 $0,1/s,\ldots,(s-1)/s$。对余数0要求 $-1\le d<0$，对非零余数 $r/s$ 要求 $-r/s\le d<1-r/s$。综合得 $-1/s\le d<0$，$s=1$ 时只有第一条件，亦相同。故全部参数为 $c=p/(p-q),-1/(p-q)\le d<0$。原书仅列题目和参考出处，此处为独立完整证明。
+
+\paragraph{例7。}
+原书给出第 $n$ 个不是 $\lfloor e^m\rfloor$（$m\ge1$）形式的正整数：
+\[
+ G(n)=n+\lfloor\ln(n+1+\lfloor\ln(n+1)\rfloor)\rfloor.
+\]
+证明：$F(m)=\lfloor e^m\rfloor$，$f^*(n)$ 是满足 $e^m<n+m$ 的正整数个数。设 $L=\lfloor\ln(n+1)\rfloor$。若 $L\ge1$，则 $m=L$ 满足不等式（$e^L<n+1\le n+L$）；若 $L=0$，允许空前缀。$m=L+2$ 不满足，因为 $n+1<e^{L+1}$ 且 $e^{L+2}-e^{L+1}>L+1$。函数 $e^m-m$ 严格增加，所以计数只能是 $L$ 或 $L+1$，由 $e^{L+1}<n+L+1$ 判定。又 $\lfloor\ln(n+1+L)\rfloor$ 正好按同一条件取 $L$ 或 $L+1$（整数 $n+1+L$ 不等于 $e^{L+1}$），即原式。
+
+\paragraph{例8。}
+若 $F(m)=m(m+1)/2$ 为三角形数，则 $f(m)=m(m-1)/2$，故
+$f^*(n)=|\{m\ge1:m(m-1)<2n\}|=\lfloor\sqrt{2n}+1/2\rfloor$。第 $n$ 个非三角形数为 $n+\lfloor\sqrt{2n}+1/2\rfloor$。证明与例4完全相同。
+\noindent 本次整理止于物理第780页末；第781页定理13及其连分数证明从下一段续录。原书历史叙述、全部表格和 Fibonacci 基另解尚待逐项终审。
 \end{document}
