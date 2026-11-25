@@ -1,0 +1,761 @@
+% SOURCE-PART chapter05-5.1-examples-01-05.tex 45bc8f63e427a6ccc6c0069dd2f4430425779094
+% 原书印刷260--263页（PDF267--270），至例5题面；独立解析。
+\chapter{多元数量值函数积分学}
+\section{二重积分}
+\subsection{二重积分的计算与简单应用}
+\ex{1}{260--261}
+连续函数 $f(x,y)=e^{x^2+y^2}+xy\iint_{[0,1]^2}uvf(u,v)\,du\,dv$，求其在第一象限单位圆盘上的积分。
+\sol 记常数 $A=\iint_{[0,1]^2}uvf(u,v)\,du\,dv$。代入方程并分离变量，得 $A=(\int_0^1ue^{u^2}du)^2+A(\int_0^1u^2du)^2=(e-1)^2/4+A/9$，故 $A=9(e-1)^2/32$，唯一确定 $f$，反代即验证。极坐标给
+\[
+ \int_0^{\pi/2}\int_0^1(e^{r^2}+Ar^2\cos\theta\sin\theta)r\,dr\,d\theta
+ =\frac\pi4(e-1)+\frac9{256}(e-1)^2 .
+\]
+圆盘轴上的边界取舍不影响积分。
+\par\noindent\textbf{独立复核补注} 系数方程为 $(8/9)A=(e-1)^2/4$，所以解唯一。圆盘上的混合项积分为 $A(\int_0^1r^3dr)(\int_0^{\pi/2}\cos\theta\sin\theta d\theta)=A/8$，独立核验系数。
+\ex{2}{261}
+计算 $\int_{1/4}^{1/2}dy\int_{1/2}^{\sqrt y}e^{y/x}dx+\int_{1/2}^{1}dy\int_y^{\sqrt y}e^{y/x}dx$。
+\sol 两区域并集（忽略公共边界）恰为 $\{1/2\le x\le1,x^2\le y\le x\}$，被积函数在其上连续。换序得 $\int_{1/2}^1 x(e-e^x)dx=3e/8-\sqrt e/2$。图5.1以准确区域不等式替代。
+\par\noindent\textbf{独立复核补注} 合并区域时 $y$ 在固定 $x$ 下同时满足 $y\ge x^2$ 和 $y\le x$，且 $x\ge1/2$；换序后内积分为 $[xe^{y/x}]_{x^2}^x$。再利用 $(xe^x-e^x)'=xe^x$ 得结果。
+\ex{3}{261--262}
+求 $\lim_{n\to\infty}\sum_{i=1}^n\sum_{j=1}^{2n}(2/n^2)\lfloor(2i+j)/n\rfloor$。
+\sol 此为 $[0,2]^2$ 上 $g(x,y)=\lfloor x+y\rfloor$ 的右上端点 Riemann 和，网格边长 $2/n,1/n$。$g$ 有界，间断仅在有限条直线上，故 Riemann 可积（穿越间断线的网格总面积 $O(1/n)$）。由 $x+y=1,2,3$ 划分的四段区域面积依次为 $1/2,3/2,3/2,1/2$，内部函数值依次为0,1,2,3，故极限 $0/2+3/2+3+3/2=6$。
+\par\noindent\textbf{独立复核补注} 每条斜线 $x+y=k$ 穿过至多 $O(n)$ 个网格，每格面积 $2/n^2$，故间断线附近的总误差为 $O(n^{-1})$；其余网格上取整函数恒定，右端点取值不会改变极限。
+\ex{4}{262--263}
+设 $f=3xy\max(x,y)$ 于 $[0,1]^2$，其余为0，求 $F(t)=\iint_{x+y\le t}f\,dx\,dy$。
+\sol 对称性允许只积 $x\le y$ 半区域再乘2。$t\le0$ 时为0，$t\ge2$ 时为 $2\int_0^1x(1-x^3)dx=3/5$。若 $0<t\le1$，
+\[
+ F(t)=2\int_0^{t/2}x[(t-x)^3-x^3]dx=\frac{11}{160}t^5.
+\]
+若 $1<t<2$，从全方形积分扣除 $x+y>t$ 的部分，得到
+\[
+ F(t)=\frac35-2\int_{t/2}^1\int_{t-y}^y3xy^2\,dx\,dy
+ =\frac35-\frac32t+t^2-\frac1{32}t^5.
+\]
+故正确分段式为
+\[
+ F(t)=\begin{cases}0&t\le0,\\11t^5/160&0<t\le1,\\
+ 3/5-3t/2+t^2-t^5/32&1<t<2,\\3/5&t\ge2.\end{cases}
+\]
+在 $t=1$ 两表达式均为 $11/160$，在 $t=2$ 均为 $3/5$；且中段导数 $-3/2+2t-5t^4/32$ 在区间非负（它为截线上的非负积分）。原书前段误为 $3t^5/32$、中段常数误为 $5/3$，原式在分界点不相容，不能沿用。图5.3以区域和分段界限替代。
+\par\noindent\textbf{独立复核补注} 在 $1<t<2$ 时，扣除量的内积分为 $\frac32y^2[y^2-(t-y)^2]$；乘2再对 $y$ 积分得到 $3t/2-t^2+t^5/32$。分段导数在 $t=1$ 两侧同为 $11/32$，在 $t=2$ 左侧为0，故分布函数及一阶导连续。
+\ex{5}{263}
+设 $f(s)=s$（$0\le s\le2$），其余为0。求 $\iint_{x^2+y^2\le4} f(x+y)/f(\sqrt{x^2+y^2})\,dx\,dy$。
+\sol 原点分母为0，可任意赋有限值，不影响积分；其余圆盘上分母为 $r>0$，且被积函数绝对值不超过 $\sqrt2$。非零区域为 $0\le x+y\le2,r\le2$。采用旋转极角 $\theta$，令 $x+y=\sqrt2r\cos\theta$，则 $-\pi/2\le\theta\le\pi/2$，$0\le r\le\min(2,\sqrt2/\cos\theta)$，端点按 $r\le2$ 解释。被积函数为 $\sqrt2\cos\theta$，故
+\[
+ I=2\sqrt2\int_0^{\pi/4}\sec\theta\,d\theta
+   +4\sqrt2\int_{\pi/4}^{\pi/2}\cos\theta\,d\theta
+ =2\sqrt2\ln(1+\sqrt2)+4\sqrt2-4.
+\]
+该坐标一次覆盖全部非零区域，轴与分段曲线均为零面积边界；图5.4暂以不等式说明。
+
+\par\noindent\textbf{独立复核补注} 切换半径发生在 $\cos\theta=1/\sqrt2$，即 $|\theta|=\pi/4$；积分先对 $r$ 积分给 $\sqrt2\cos\theta\,r_{\max}^2/2$，再由角度偶性乘2，确认两个分段系数。
+% SOURCE-PART chapter05-5.1-examples-06-25.tex c6f2cc6a44778474465f3ce0f359ead835426674
+% 印刷264--277页（PDF271--284）；题面重述，独立解析。
+\ex{6}{264--265}
+求 $\iint_D x^2y^2\,dx\,dy$，其中 $D$ 由 $y=0,y=2,x=-2,x=-\sqrt{2y-y^2}$ 围成。
+\sol 矩形 $[-2,0]\times[0,2]$ 的积分为 $64/9$。扣去半圆 $x\le0,x^2+(y-1)^2\le1$。置 $v=y-1$，因关于 $v$ 对称，$2x^2v$ 积分为零。半圆上 $\int x^2=\pi/8,\int x^2v^2=\pi/48$（极坐标直接求得），故答案 $64/9-7\pi/48$。
+\par\noindent\textbf{独立复核补注} 半圆上偶函数积分为完整单位圆盘积分的一半，$\int x^2v^2=\frac12\int_0^1r^5dr\int_0^{2\pi}\cos^2\theta\sin^2\theta d\theta=\pi/48$；$x^2$ 项为 $\pi/8$，合计扣除 $7\pi/48$。
+\ex{7}{265}
+$f$ 连续，求 $\iint_D x[1+yf(x^2+y^2)]dx\,dy$，其中 $D=\{-1\le x\le1,x^3\le y\le1\}$。
+\sol 取 $F'=f$。先对 $y$ 积分，得到 $\int_{-1}^1[x(1-x^3)+\frac x2(F(x^2+1)-F(x^2+x^6))]dx$。第二项为奇函数，第一项的奇部分亦抵消，故答案 $-2/5$。
+\par\noindent\textbf{独立复核补注} 上下限 $x^2+1,x^2+x^6$ 均是偶函数，所以含 $F$ 的整项为奇函数，不需要 $f$ 本身具有奇偶性；剩余项为 $x-x^4$，积分为 $-2/5$。
+\ex{8}{266}
+求 $\iint_D dx\,dy/(xy)$，$D$ 由 $2\le x/(x^2+y^2)\le4,\ 2\le y/(x^2+y^2)\le4$ 定义。
+\sol 采用反演 $(u,v)=(x,y)/(x^2+y^2)$，它在去原点平面为自身的逆，目标域恰为 $[2,4]^2$。逆变换绝对 Jacobian 为 $(u^2+v^2)^{-2}$，而 $xy=uv/(u^2+v^2)^2$，因此积分为 $\int_2^4 du/u\int_2^4 dv/v=(\ln2)^2$。变换在此紧矩形上无奇点且一一对应。
+\par\noindent\textbf{独立复核补注} 反演的导数在径向与切向上的特征值分别为 $-1/(u^2+v^2)$ 与 $1/(u^2+v^2)$，所以取绝对行列式后是 $(u^2+v^2)^{-2}$，不可保留负的定向符号。
+\ex{9}{266--267}
+求 $\iint_{x^2+y^2\le1}|x^2+y^2-x-y|dx\,dy$。
+\sol 旋转极角使 $x+y=\sqrt2r\cos\theta$。不加绝对值的积分为 $\pi/2$。负值部分的绝对积分为
+\[
+ N=2\int_0^{\pi/4}(\sqrt2\cos\theta/3-1/4)d\theta+
+ 2\int_{\pi/4}^{\pi/2}\tfrac13\cos^4\theta\,d\theta
+ =1/2-\pi/16.
+\]
+这里在 $\cos\theta>0$ 的半圆内负区径向上界为 $\min(1,\sqrt2\cos\theta)$。故原积分 $\pi/2+2N=1+3\pi/8$。
+\par\noindent\textbf{独立复核补注} 在 $r<\sqrt2\cos\theta$ 的负区，径向积分为 $\sqrt2\cos\theta\,R^3/3-R^4/4$。当 $R=1$ 得第一段，当 $R=\sqrt2\cos\theta$ 得 $\cos^4\theta/3$；由 $\cos^4\theta=(3+4\cos2\theta+\cos4\theta)/8$ 得所示 $N$。
+\ex{10}{267--268}
+求 $\iint_D\cos((x-y)/(x+y))dx\,dy$，$D=\{x,y\ge0,x+y\le1\}$。
+\sol 原点可任意赋有限值。置 $u=x-y,v=x+y$，逆变换绝对 Jacobian 为 $1/2$，区域 $0\le v\le1,-v\le u\le v$。故积分为 $\frac12\int_0^1 2v\sin1\,dv=\frac12\sin1$。换元定理须注意全局单射或分区单射；仅 Jacobian 非零只保证局部可逆，例如 $(e^u\cos v,e^u\sin v)$ 在超过一周的角区间并非单射。
+\par\noindent\textbf{独立复核补注} 进一步取 $s=u/v$（$v>0$），有 $du=v\,ds$，故积分为 $\frac12\int_0^1v\,dv\int_{-1}^1\cos s\,ds$。$v=0$ 仅对应原点，零面积边界不影响积分。
+\ex{11}{268--269}
+求 $\iint_D\arctan(\sqrt{(x-c)/a}+\sqrt{(y-c)/b})dx\,dy$，$D$ 为两个坐标平移边界 $x=c,y=c$ 与两根号和为1所围区域，$a,b,c>0$。
+\sol 置 $p=\sqrt{(x-c)/a},q=\sqrt{(y-c)/b}$，得到 $p,q\ge0,p+q\le1$，面积因子 $4abpq$。再置 $t=p+q$，积分为 $4ab\int_0^1\arctan t\int_0^t p(t-p)dp\,dt=\frac{2ab}{3}\int_0^1t^3\arctan t\,dt=ab/9$。末步由分部积分及 $t^4/(1+t^2)=t^2-1+1/(1+t^2)$。边界 Jacobian 为零不影响内域一一换元；等值线的上界应为 $y=c+b(t-p)^2$，原书第二方法的展开符号有误。
+\par\noindent\textbf{独立复核补注} 分部积分给 $\int_0^1t^3\arctan t\,dt=\pi/16-\frac14(1/3-1+\pi/4)=1/6$，乘 $2ab/3$ 得 $ab/9$。内域换元行列式为 $4abpq>0$，退化边界面积为0。
+\ex{12}{269--270}
+求 $\int_0^{2\pi}\int_0^\pi e^{\sin\theta(\cos\varphi-\sin\varphi)}\sin\theta\,d\theta\,d\varphi$。
+\sol 这是单位球面上 $e^{x-y}$ 的面积积分。正交变换令新竖坐标 $w=(x-y)/\sqrt2$，球面与面积不变。球带面积元为 $d\phi\,dw$（除两极外由球坐标 $w=\cos\theta$ 得出），故答案 $2\pi\int_{-1}^1e^{\sqrt2 w}dw=\sqrt2\pi(e^{\sqrt2}-e^{-\sqrt2})$。
+\par\noindent\textbf{独立复核补注} 正交变换把方向向量 $(1,-1,0)/\sqrt2$ 映到新坐标轴，并保持球面面积；新纬度坐标 $w\in[-1,1]$ 的面积带为 $2\pi\,dw$，其总质量 $4\pi$ 与单位球面面积一致。
+\ex{13}{270}
+$D$ 为半径 $r>0$ 的圆盘，$l_\delta(P)$ 为以 $P\in D$ 为圆心、半径 $\delta$ 的圆在 $D$ 外的弧长，求 $\lim_{\delta\downarrow0}\delta^{-2}\iint_D l_\delta(P)dA$。
+\sol 取 $0<\delta<r/2$。距中心 $\rho\le r-\delta$ 时弧长0；其余由余弦定理为 $2\delta\arccos((r^2-\rho^2-\delta^2)/(2\rho\delta))$。置 $\rho=r-\delta u$，归一化积分为
+\[
+ 4\pi\int_0^1(r-\delta u)\arccos\frac{2ru-\delta(1+u^2)}{2(r-\delta u)}du.
+\]
+反余弦参数属于 $[-1,1]$，被积函数有统一界 $\pi r$，且逐点趋 $r\arccos u$。支配收敛给 $4\pi r\int_0^1\arccos u\,du=4\pi r$。
+\par\noindent\textbf{独立复核补注} 对 $0\le u\le1$，$\rho=r-\delta u$ 位于 $[r-\delta,r]$，圆与边界相交或内切，反余弦参数合法；$\int_0^1\arccos u\,du=1$ 可由分部积分核验。由于支配函数与 $\delta$ 无关，可严格交换极限与积分。
+\ex{14}{270--271}
+在抛物面 $z=1+x^2+y^2$ 的切平面中，求与该曲面及柱面 $(x-1)^2+y^2=1$ 围成立体体积最小者。
+\sol 在 $(s,t,1+s^2+t^2)$ 的切平面为 $z=1-s^2-t^2+2sx+2ty$，其与曲面高度差为 $(x-s)^2+(y-t)^2\ge0$。在圆盘 $D$ 上积分，平移至圆心 $(1,0)$ 后一次项积分为0，故 $V=\pi/2+\pi[(s-1)^2+t^2]$。唯一最小平面 $z=2x$，体积 $\pi/2$。
+\par\noindent\textbf{独立复核补注} 平移后 $V=\int_{\xi^2+\eta^2\le1}[\xi^2+\eta^2+2(1-s)\xi-2t\eta+(1-s)^2+t^2]dA$，奇项消失。常数项系数为圆盘面积 $\pi$，二次径向积分为 $\pi/2$。
+\ex{15}{271--272}
+求 $x^2+y^2=cz,x^2-y^2=\pm a^2,xy=\pm b^2,z=0$ 所围中央区域体积（$a,b,c>0$）。
+\sol 底域为 $|x^2-y^2|\le a^2,|xy|\le b^2$，高度 $(x^2+y^2)/c$。按八个对称扇区分割，仅需 $x\ge y\ge0$。变换 $u=x^2-y^2,v=xy$ 在其内部单射，逆由 $x^2+y^2=\sqrt{u^2+4v^2}$ 唯一确定；像为 $[0,a^2]\times[0,b^2]$，Jacobian $2(x^2+y^2)$。原点退化可先截去邻域再取极限（原被积函数连续，变换后为常数）。故体积 $8/(2c)\int_0^{a^2}\int_0^{b^2}dv\,du=4a^2b^2/c$。
+\par\noindent\textbf{独立复核补注} 在扇区内可用 $x^2=(\sqrt{u^2+4v^2}+u)/2$、$y^2=(\sqrt{u^2+4v^2}-u)/2$ 恢复非负的 $x,y$。两条扇区边界及原点均为零面积，不会造成八倍计数的误差。
+\ex{16}{272}
+均匀薄板 $y^2\le x\le1$，求过原点任意直线的转动惯量及最值。
+\sol 设面密度 $\sigma>0$，轴单位方向 $(\cos\theta,\sin\theta)$，距离平方 $(y\cos\theta-x\sin\theta)^2$。由于关于 $y=0$ 对称，混合矩为0；直接积分 $\int_D y^2=4/15,\int_D x^2=4/7$。故 $I=\sigma(4\cos^2\theta/15+4\sin^2\theta/7)$，绕 $x$ 轴最小 $4\sigma/15$，绕 $y$ 轴最大 $4\sigma/7$。单位密度取 $\sigma=1$，不遗漏竖直轴。
+\par\noindent\textbf{独立复核补注} 先固定 $y\in[-1,1]$，$x\in[y^2,1]$，故 $\int y^2dA=\int_{-1}^1 y^2(1-y^2)dy=4/15$，$\int x^2dA=\frac13\int_{-1}^1(1-y^6)dy=4/7$。两系数不同，最优轴方向模 $\pi$ 唯一。
+\ex{17}{272--273}
+均匀平面薄板完全浸没于静止均匀液体中，证其一侧液体压力大小等于面积相同、深度等于质心深度的液柱重量。
+\sol 设液体密度 $\rho$，重力加速度 $g$，表压为 $\rho g d(P)$，其中深度 $d(P)$ 为位置的仿射函数。各力元方向相同（固定面法线），故合力大小 $\rho g\int_D d(P)dA=\rho g\,|D|\,d(\overline P)$，其中 $\overline P$ 为均匀薄板质心。右端即所述液柱重量。此式为静水表压合力，不包含气压贡献；不意味着合力作用点必在质心，也包括水平板情况。
+\par\noindent\textbf{独立复核补注} 若薄板均匀，则面积形心与质量质心重合；深度的仿射性保证积分平均值等于形心深度。若面密度不均匀，应使用面积形心而不是质量质心来计算静水压力合力大小。
+\subsection{重积分的相关证明}
+\ex{18}{273}
+$f$ 在闭单位圆盘有连续一阶偏导且边界值0，证明
+$\lim_{\varepsilon\downarrow0}\iint_{\varepsilon^2\le x^2+y^2\le1}(xf_x+yf_y)/(x^2+y^2)dx\,dy=-2\pi f(0,0)$。
+\sol 极坐标中 $xf_x+yf_y=r\partial_r f$，面积因子 $r$ 抵消分母。径向积分得到 $-\int_0^{2\pi} f(\varepsilon\cos\theta,\varepsilon\sin\theta)d\theta$。由原点连续性，圆周值一致趋 $f(0,0)$，即证。原被积函数绝对值至多 $\|\nabla f\|_\infty/r$，在圆盘上绝对可积，故此极限不是仅有主值。
+\par\noindent\textbf{独立复核补注} 绝对积分的零端尾界为 $2\pi\|\nabla f\|_\infty\varepsilon$，故圆形截断极限确实对应绝对可积的函数，不依赖截断路径。
+\ex{19}{273--274}
+$f$ 在 $[0,1]^2$ 连续，原点可微，$f(0,0)=0,f_y(0,0)=1$。证
+$\lim_{x\downarrow0}\frac{\int_0^{x^2}dt\int_x^{\sqrt t}f(t,u)du}{1-e^{-x^4/4}}=-1$。
+\sol 注意内层为反向积分。设 $A=f_x(0,0)$，可微性给 $f(t,u)=At+u+o(\sqrt{t^2+u^2})$。在 $0\le t\le x^2,\sqrt t\le u\le x$ 内，余项一致为 $o(x)$，区域面积 $O(x^3)$，故余项积分 $o(x^4)$；$At$ 项为 $O(x^5)$。主项 $\int_0^{x^2}(t-x^2)/2\,dt=-x^4/4$，分母 $\sim x^4/4$，故极限 $-1$。不需选择积分中值点或额外的邻域可微性。
+\par\noindent\textbf{独立复核补注} 积分域面积为 $\int_0^{x^2}(x-\sqrt t)dt=x^3/3$；$At$ 项绝对值至多 $|A|x^2$ 乘该面积。可微余项在该域满足 $|R|\le\epsilon(Cx)Cx$，故乘面积为 $o(x^4)$。
+\ex{20}{274}
+$K=\sqrt{a^2+b^2}$，$0<K<r<R$，$D=\{r^2\le x^2+y^2\le R^2\}$。证明
+$\pi(R^2-r^2)/(R+K)\le\iint_D[(x-a)^2+(y-b)^2]^{-1/2}dA\le\pi(R^2-r^2)/(r-K)$。
+\sol 三角不等式及反三角不等式给 $r-K\le\|(x,y)-(a,b)\|\le R+K$，取倒数并乘积分面积即证。区域内部距离严格处于两个界之间，故实际上两个积分不等号均严格。
+\par\noindent\textbf{独立复核补注} 因为 $R>r>K$，两个分母均严格正；在区域内部 $r<\|(x,y)\|<R$，距离的两个界严格成立，且内部有正面积，所以积分比较实际上严格。
+\ex{21}{274--275}
+$f>0$ 在 $[a,b]$ 连续，$A=\int_a^bf$，证 $(\int_a^b fe^f)(\int_a^b1/f)\ge(b-a)(b-a+A)$。
+\sol $a<b$ 时由 Cauchy--Schwarz 左侧至少 $(\int_a^b e^{f/2})^2$。Jensen 再给至少 $(b-a)^2e^{A/(b-a)}>(b-a)^2+(b-a)A$，严格号因 $A>0$。紧区间正性保证 $1/f$ 有界。退化区间则两侧均为0。
+\par\noindent\textbf{独立复核补注} Cauchy--Schwarz 取两函数 $\sqrt{fe^f}$ 与 $1/\sqrt f$，乘积为 $e^{f/2}$；即使 $f$ 恒定，最终指数切线不等式仍因平均值正而严格，故非退化区间原式无等号。
+\ex{22}{275}
+$f\in C^2$ 于单位圆盘，$f(0)=f_x(0)=f_y(0)=0$，$f_{xx}^2+2f_{xy}^2+f_{yy}^2\le M$。证 $|\iint_D f|\le\pi\sqrt M/4$。
+\sol 沿 $tP$ 用二阶积分余项，$f(P)=\int_0^1(1-t)P^{\mathsf T}D^2f(tP)P\,dt$。Frobenius 内积的 Cauchy--Schwarz 给二次型绝对值至多 $\sqrt M\|P\|^2$。故 $|f(P)|\le\sqrt M\|P\|^2/2$，圆盘上积分即 $\pi\sqrt M/4$。不用假设 Taylor 中值参数依赖于点的连续性。
+\par\noindent\textbf{独立复核补注} 二次型界来自 $\|PP^{\mathsf T}\|_F=\|P\|^2$；随后 $\int_D\|P\|^2dA=\pi/2$，再乘 Taylor 积分权质量 $1/2$，得 $\pi\sqrt M/4$。若 $M=0$，Hessian 恒零且初值为零，故 $f=0$。
+\ex{23}{275--276}
+$u\in C[0,1]$ 且 $u(x)=1+\lambda\int_x^1u(y)u(y-x)dy$，证实数 $\lambda\le1/2$。
+\sol 令 $A=\int_0^1u$。在三角域换序、置 $t=y-x$，得到 $A=1+\lambda\int_{0\le t\le y\le1}u(y)u(t)dt\,dy=1+\lambda A^2/2$（被积函数关于交换两变量对称，公共对角线零面积）。因此 $A\ne0$ 且 $\lambda=2(A-1)/A^2\le1/2$，等价于 $(A-2)^2\ge0$。无需假设 $u$ 正值；该结论是存在连续解的必要条件，并不宣称充分。
+\par\noindent\textbf{独立复核补注} 若 $A=0$，代入 $A=1+\lambda A^2/2$ 得 $0=1$，故可除以 $A^2$。当 $\lambda=1/2$ 时必要条件为 $A=2$；仅由标量方程不能证明存在满足原积分方程的连续解。
+\ex{24}{276}
+$f\in C^1$ 于 $D=\{x^2+y^2\le a^2\}$，$a>0$，边界上 $f=a^2$，且 $\max_D(f_x^2+f_y^2)=a^2$。证 $|\iint_D f|\le4\pi a^4/3$。
+\sol 任取半径 $r$ 上的点，沿同方向到边界的线段长度 $a-r$，中值定理给 $|f-a^2|\le a(a-r)$，原点任取径向方向亦成立。于是 $ar\le f\le2a^2-ar$，故 $0\le\int_D f\le2\pi a^4-a(2\pi a^3/3)=4\pi a^4/3$。避免调用尚未学习的 Green 公式。
+\par\noindent\textbf{独立复核补注} 由边界到内点的径向距离估计得 $f\ge ar\ge0$，因此绝对积分值就是积分值。积分上界来自圆锥形包络 $2a^2-ar$，该包络在原点一般不可微，不应据此声称上界一定由合法函数取到。
+\ex{25}{277}
+四阶可微 $f$ 在单位正方形边界为0，且 $|f_{xxyy}|\le b$。证 $|\iint_{[0,1]^2}f|\le b/144$。
+\sol 使用一元比较引理：若 $h(0)=h(1)=0,|h''|\le L$，则 $|h(t)|\le Lt(1-t)/2$，因为 $Lt(1-t)/2\pm h(t)$ 均为凹函数且端点零。固定 $y$，对 $h(x)=f_{yy}(x,y)$ 应用该引理（$x=0,1$ 上 $f$ 恒零，沿边求两次 $y$ 导数也为零），得 $|f_{yy}(x,y)|\le bx(1-x)/2$。固定 $x$ 再对 $f(x,y)$ 应用引理，得 $|f(x,y)|\le bx(1-x)y(1-y)/4$，积分即 $b/144$。取 $f=\pm bx(1-x)y(1-y)/4$ 达界，常数最优。该证明不要求四阶偏导连续；按通常四阶可微的含义使用相应混合导数，边界按单侧延拓理解。
+
+\par\noindent\textbf{独立复核补注} 一元引理中 $(Lt(1-t)/2\pm h)''=-L\pm h''\le0$，故凹函数位于零端点弦之上。两次应用后 $\int_0^1x(1-x)dx=1/6$，所以总系数 $1/(4\cdot36)=1/144$。
+% SOURCE-PART chapter05-5.1-examples-26-27.tex 242c83156509519f1c0c84ce7156c43aaa868f3d
+% 印刷277--279页（PDF284--286）；独立解析。
+\ex{26}{277--278}
+$f\in C^2(D)$，$D$ 为闭单位圆盘，$\Delta f=e^{-x^2-y^2}$。求证 $\iint_D(xf_x+yf_y)dA=\pi/(2e)$。
+\sol 令 $w=(1-x^2-y^2)/2$，则 $w=0$ 于边界，$\nabla w=-(x,y)$。对向量场 $w\nabla f$ 应用散度公式（二维 Green 公式），边界通量为0，故所求为 $\int_Dw\Delta f$。极坐标置 $s=r^2$，得到 $\frac\pi2\int_0^1(1-s)e^{-s}ds=\pi/(2e)$。边界及原点均无奇性。
+\par\noindent\textbf{独立复核补注} 也可不用散度公式：设 $J(r)=r\int_0^{2\pi}f_r(r,\theta)d\theta$，极坐标 Laplace 公式给 $J'(r)=2\pi r e^{-r^2}$ 且 $J(0)=0$，故 $J(r)=\pi(1-e^{-r^2})$。所求为 $\int_0^1rJ(r)dr=\pi/(2e)$，与正文一致。
+\ex{27}{279}
+证明 $f(x,y)=1+\int_0^x\int_0^y f(u,v)dv\,du$ 在单位正方形至多有一个连续解。
+\sol 若 $g$ 为两解之差，$M=\max|g|$，由积分方程迭代归纳得 $|g(x,y)|\le M(xy)^n/(n!)^2$ 对所有非负整数 $n$ 成立。令 $n\to\infty$ 得 $g=0$。进一步，$f=\sum_{n=0}^\infty(xy)^n/(n!)^2$ 在闭正方形绝对一致收敛，可逐项积分验证，故实际上恰有一个连续解。
+
+\par\noindent\textbf{独立复核补注} 归纳步将 $(uv)^n$ 对 $[0,x]\times[0,y]$ 积分，恰得 $(xy)^{n+1}/(n+1)^2$；级数的每项绝对值至多 $1/(n!)^2$，由 Weierstrass 判别法一致收敛。逐项积分后下标平移即恢复原方程。
+% SOURCE-PART chapter05-5.1-exercises-01-36.tex 90851297beee49a402e73d811ca45141ba1593dc
+% 印刷279--282页（PDF286--289）；题面重述及独立解析。
+\section*{习题5.1及独立解析}
+\addcontentsline{toc}{section}{习题5.1及独立解析}
+\exercise{5.1-1}{279}
+在第一象限半径2圆盘 $D$ 上求 $\iint_D(a\sqrt{f(x)}+b\sqrt{f(y)})/(\sqrt{f(x)}+\sqrt{f(y)})dA$。
+\sol 假设 $f$ 非负且商可积、分母几乎处处非零。交换 $x,y$ 后两被积式相加为 $a+b$，故积分为 $\pi(a+b)/2$。原题未给出根号定义与分母条件；例如 $f\equiv0$ 时原商全域无定义，必须补条件，不能直接宣称任意 $f$ 均成立。
+\par\noindent\textbf{独立复核补注} 第一象限半径2圆盘面积为 $\pi$，对称平均被积式恒为 $(a+b)/2$（几乎处处）；在分母为零的集合上若另规定延拓值，应确保该集合零面积或延拓仍满足对称恒等式。
+\exercise{5.1-2}{279}
+计算 (1) $\iint_{x^2+y^2\le\pi}(\sin x^2\cos y^2+x\sqrt{x^2+y^2})dA$；(2) $\iint_{[0,1]^2}x^2y/[e^x(ye^x+xe^y)]dA$。
+\sol (1) 后项关于 $x$ 奇；交换前项的变量并相加得 $\frac12\int_D\sin(x^2+y^2)dA=\frac\pi2\int_0^\pi\sin t\,dt=\pi$。(2) 除原点外分母正，商可在原点连续补0（绝对值不超过 $x^2$）。对称两被积式之和为 $xy e^{-(x+y)}$，故答案 $\frac12(\int_0^1xe^{-x}dx)^2=\frac12(1-2/e)^2$。
+\par\noindent\textbf{独立复核补注} 第二问交换后的两项提取公因子 $xy$ 后，分子为 $xe^{-x}+ye^{-y}=e^{-x-y}(xe^y+ye^x)$，与共同分母精确抵消。第一问对称化使用 $\sin x^2\cos y^2+\sin y^2\cos x^2=\sin(x^2+y^2)$。
+\exercise{5.1-3}{279}
+求 $\iint_D(x+y)dA$，$D=\{x^2+y^2\le2x+2y\}$。
+\sol 圆心 $(1,1)$，半径 $\sqrt2$；平移后奇项为0，积分为 $2|D|=4\pi$。
+\exercise{5.1-4}{279}
+$D=\{|x|+|y|\le2\}$，内菱形 $|x|+|y|<1$ 上 $f=x^2$，其余为 $1/\sqrt{x^2+y^2}$，求积分。
+\sol 四象限对称，内区为 $4\int_0^1x^2(1-x)dx=1/3$。外区第一象限径向上下界为 $1/(\cos\theta+\sin\theta),2/(\cos\theta+\sin\theta)$，故外区为 $4\int_0^{\pi/2}d\theta/(\cos\theta+\sin\theta)=4\sqrt2\ln(1+\sqrt2)$。合计 $1/3+4\sqrt2\ln(1+\sqrt2)$。
+\par\noindent\textbf{独立复核补注} 外菱形区域与内菱形之间的径向长度为 $1/(\cos\theta+\sin\theta)$；置 $\phi=\theta-\pi/4$，角积分化为 $\frac1{\sqrt2}\int_{-\pi/4}^{\pi/4}\sec\phi\,d\phi=\sqrt2\ln(1+\sqrt2)$。
+\exercise{5.1-5}{279}
+$D=\{x^2+y^2\le1,y\ge x\}$，若 $\iint_D x(a+\arctan y)dA+\int_0^1dy\int_y^1(e^{x^2}/x-e^{y^2})dx=0$，求 $a$。
+\sol 对固定 $y$，$\int_{D_y}x\,dx$ 在 $|y|\le1/\sqrt2$ 为 $(2y^2-1)/2$，其余为0。因此与 $\arctan y$ 的乘积积分为0，常数项为 $-a\sqrt2/3$。第二积分换序后为 $\int_0^1e^{x^2}dx-\int_0^1(1-y)e^{y^2}dy=(e-1)/2$。换序合法，因为第一项的绝对积分为 $\int_0^1e^{x^2}dx$，第二项有界。故 $a=3(e-1)/(2\sqrt2)$。
+\par\noindent\textbf{独立复核补注} 固定 $y$ 时，若 $y<-1/\sqrt2$ 则截面为空，若 $y>1/\sqrt2$ 则是完整对称弦，故 $x$ 的截面积分都为0。中间段积分为 $\int_{-1/\sqrt2}^{1/\sqrt2}(2y^2-1)dy/2=-\sqrt2/3$，并且与奇函数 $\arctan y$ 的乘积积分为0。
+\exercise{5.1-6}{279}
+$f\in C[0,1]$，$f(x)=x+\int_x^1f(y)f(y-x)dy$，求 $\int_0^1f$。
+\sol 记 $A=\int_0^1f$。对方程积分，置 $t=y-x$，三角域 $0\le t\le y\le1$ 上对称被积式积分为 $A^2/2$，故 $A=1/2+A^2/2$，即 $(A-1)^2=0$，答案1。无需假定 $f$ 正值。
+\par\noindent\textbf{独立复核补注} 标量必要条件给 $A=1$，但不能由此独立推出积分方程的解存在或唯一；本题在假定已有连续解的条件下只求其积分值。
+\exercise{5.1-7}{280}
+求 $(z+1)^2=(x-z-1)^2+y^2$ 与 $z=0$ 所围有界立体体积。
+\sol 展开得 $2xz=x^2+y^2-2x$，有界底域为 $(x-1)^2+y^2\le1$，除原点外 $x>0$，下界 $z=r/(2\cos\theta)-1$。极坐标 $-\pi/2<\theta<\pi/2,0<r\le2\cos\theta$，体积
+$\int_{-\pi/2}^{\pi/2}\int_0^{2\cos\theta}(1-r/(2\cos\theta))r\,dr\,d\theta=\pi/3$。原点所在整条竖线是方程退化集，有界立体取上述区域闭包，退化集零体积，不应纳入无限延伸部分。
+\par\noindent\textbf{独立复核补注} 径向积分为 $R^2/2-R^3/(6\cos\theta)$，其中 $R=2\cos\theta$，故为 $2\cos^2\theta/3$，角积分为 $\pi/3$。在底域内 $-1\le z\le0$，验证有界区域的选取。
+\exercise{5.1-8}{280}
+求 $\iint_{0\le x\le y\le2\pi}|\sin(x-y)|dA$。
+\sol 置 $u=y-x$，交换积分得 $\int_0^{2\pi}(2\pi-u)|\sin u|du$。关于 $\pi$ 对称，等于 $\pi\int_0^{2\pi}|\sin u|du=4\pi$。
+\exercise{5.1-9}{280}
+求 $\iint_{[0,2]^2}\operatorname{sgn}(xy-1)dA$。
+\sol 负区面积为 $\int_0^{1/2}2dx+\int_{1/2}^2dx/x=1+\ln4$；零值双曲线零面积。故积分 $4-2(1+\ln4)=2-2\ln4$。
+\par\noindent\textbf{独立复核补注} 零水平集 $xy=1$ 是光滑曲线，面积为0，符号函数在该集取0或其他有限值均不改变积分。负区面积为 $1+\ln4$，正区面积为 $3-\ln4$。
+\exercise{5.1-10}{280}
+求 $\iint_D(x+y)dA$，$D=\{y^2\le x+2,x^2\le y+2\}$。
+\sol 取 $s=x+y,d=x-y$，绝对 Jacobian 为 $1/2$。两个约束合为 $d^2+2|s+1||d|+s^2-2s-8\le0$，故 $-2\le s\le4,\ |d|\le\sqrt{4s+9}-|s+1|$。积分为 $\int_{-2}^4 s(\sqrt{4s+9}-|s+1|)ds$。在 $s=-1$ 分段，逐段积分得答案 $49/15$。
+\par\noindent\textbf{独立复核补注} 原约束变换后为 $d^2+s^2-2s-8\pm2(s+1)d\le0$，故需同时满足 $|d|+|s+1|\le\sqrt{4s+9}$；可行的 $s$ 区间由 $(s+1)^2\le4s+9$ 得 $[-2,4]$。
+\exercise{5.1-11}{280}
+求 $\iint_{x,y\ge0,x+y\le1}|x^2+y^2-x|dA$。
+\sol 不加绝对值的积分为 $1/12+1/12-1/6=0$，故所求为负区绝对积分的2倍。负区由 $y^2<x-x^2$ 限定；在 $0\le x\le1/2$ 上界为 $\sqrt{x-x^2}$，在 $1/2\le x\le1$ 上界为 $1-x$。因此
+\[
+ I=\frac43\int_0^{1/2}(x-x^2)^{3/2}dx+
+ 2\int_{1/2}^1[(x-x^2)(1-x)-(1-x)^3/3]dx
+ =\frac{\pi}{64}+\frac1{24}.
+\]
+第一积分置 $2x-1=\sin\theta$，第二直接积分。
+\par\noindent\textbf{独立复核补注} 直线与圆弧的交点满足 $(1-x)^2=x-x^2$，即 $(1-x)(1-2x)=0$，故内部分界为 $x=1/2$；不加绝对值的积分恰为0，乘2只针对负值区的绝对积分。
+\exercise{5.1-12}{280}
+求 $\iint_{x,y\ge0,x+y\le1}(x+y)\ln(1+y/x)/\sqrt{1-x-y}\,dA$。
+\sol 置 $s=x+y,t=x/(x+y)$，内域逆为 $(st,s(1-t))$，绝对 Jacobian 为 $s$。被积式非负，故即使边界有奇性也可先截断或用 Tonelli 定理，得到 $\int_0^1s^2/\sqrt{1-s}\,ds\int_0^1-\ln t\,dt=16/15$，同时证明绝对收敛。
+\par\noindent\textbf{独立复核补注} 变换后边界奇性分别为 $-\ln t$ 在0端及 $(1-s)^{-1/2}$ 在1端，二者均可积；$\int_0^1s^2(1-s)^{-1/2}ds=16/15$ 可置 $v=\sqrt{1-s}$ 后积分验证。
+\exercise{5.1-13}{280}
+求 $\iint_D (x^2/y)\sin(xy)dA$，$D=\{0<\pi y/2\le x^2\le\pi y,0<x\le y^2\le2x\}$。
+\sol 置 $u=x^2/y,v=y^2/x$，则 $xy=uv$，正象限内逆为 $x=(u^2v)^{1/3},y=(uv^2)^{1/3}$，Jacobian $\partial(u,v)/\partial(x,y)=3$，故积分
+$\frac13\int_{\pi/2}^\pi du\int_1^2u\sin(uv)dv=\frac13\int_{\pi/2}^\pi(\cos u-\cos2u)du=-1/3$。
+\par\noindent\textbf{独立复核补注} 正象限 Jacobian 直接计算为 $(2x/y)(2y/x)-(-x^2/y^2)(-y^2/x^2)=3$，且反解唯一。积分内层 $\int_1^2u\sin(uv)dv=\cos u-\cos2u$，端点代入给 $-1/3$。
+\exercise{5.1-14}{280}
+求 $\iint_{\sqrt x+\sqrt y\le1}\sqrt[3]{\sqrt x+\sqrt y}\,dA$（$x,y\ge0$）。
+\sol 置 $p=\sqrt x,q=\sqrt y$，面积因子 $4pq$。再令 $t=p+q$，得 $4\int_0^1t^{1/3}\int_0^tp(t-p)dp\,dt=(2/3)\int_0^1t^{10/3}dt=2/13$。
+\par\noindent\textbf{独立复核补注} 内层 $\int_0^tp(t-p)dp=t^3/6$，故外层幂指数为 $3+1/3=10/3$；积分后 $ (2/3)(3/13)=2/13$，确认指数和系数。
+\exercise{5.1-15}{280}
+$P,Q\in C^1(\mathbb R^2)$，非原点处 $\sqrt{P^2+Q^2}\le M/(x^2+y^2)$，证明以同心圆盘截断定义的 $\iint_{\mathbb R^2}(Q_x-P_y)dA=0$。
+\sol Green 公式给半径 $R$ 圆盘积分等于逆时针圆周上的 $\oint(Pdx+Qdy)$。绝对值至多 $2\pi R\cdot M/R^2=2\pi M/R\to0$。这是题设特定圆盘截断下的反常积分；导数未给绝对可积控制，故不宣称任意截断或绝对收敛。
+\par\noindent\textbf{独立复核补注} 若另假定 $Q_x-P_y$ 在全平面绝对可积，则圆盘极限等于通常 Lebesgue 积分，结论也适用于任意穷尽区域。题设仅控制向量场本身，不能直接推出其偏导绝对可积。
+\exercise{5.1-16}{280}
+计算 $\int_0^\infty\int_0^\infty e^{-x-y}\cos(2k\sqrt{xy})/\sqrt{xy}\,dx\,dy$。
+\sol 绝对值由 $e^{-x-y}/\sqrt{xy}$ 支配，可积。置 $x=u^2,y=v^2$，得到 $4\int_0^\infty\int_0^\infty e^{-u^2-v^2}\cos(2kuv)du\,dv$。由偶性可改为全平面积分。Gaussian Fourier 恒等式 $\int_{\mathbb R}e^{-u^2}\cos(2su)du=\sqrt\pi e^{-s^2}$ 可由参数求导及分部积分得到（导数由 $2|u|e^{-u^2}$ 支配，得到 $G'=-2sG,G(0)=\sqrt\pi$）。故答案 $\pi/\sqrt{1+k^2}$。
+\par\noindent\textbf{独立复核补注} 全平面上的余弦核关于两个变量分别为偶函数，故四倍第一象限积分恰等于全平面积分。先积 $u$ 后得 $\sqrt\pi\int_{\mathbb R}e^{-(1+k^2)v^2}dv=\pi/\sqrt{1+k^2}$，对任意实 $k$ 均成立。
+\exercise{5.1-17}{280}
+求印刷式 $\iint_{\mathbb R^2}\exp[(x^2-2\mu xy+y^2)/(2(1-\mu^2))]dx\,dy$，$0\le\mu<1$。
+\sol 按印刷的正指数，二次型为 $(x-\mu y)^2+(1-\mu^2)y^2\ge0$，被积式至少1，故发散至正无穷。若题目本意是二维 Gaussian 积分，须在指数前补负号：令 $u=(x-\mu y)/\sqrt{1-\mu^2},v=y$，面积因子 $\sqrt{1-\mu^2}$，则修正版积分为 $2\pi\sqrt{1-\mu^2}$。不能把修正版数值当作原印刷式的答案。
+\par\noindent\textbf{独立复核补注} 原印刷式的二次型严格正定（除原点外），但即使只用被积函数不小于1，也足以证明无限面积区域上发散。负号修正版的 Jacobian 是 $\sqrt{1-\mu^2}$，与正指数原题应分开记录。
+\exercise{5.1-18}{280}
+$f\in C^2$ 于闭单位圆盘，$\Delta f=x^2y^2$。求 $I=\int_D(xf_x+yf_y)/\sqrt{x^2+y^2}\,dA$。
+\sol 原点可任意赋值， integrand 由梯度模控制。半径 $r$ 的圆周通量 $J(r)=\int_0^{2\pi}r f_r\,d\theta=\int_{D_r}x^2y^2dA=\pi r^6/24$（角积分为 $\pi/4$）。极坐标给 $I=\int_0^1J(r)dr=\pi/168$。
+\par\noindent\textbf{独立复核补注} 极坐标下 $\int_0^{2\pi}\cos^2\theta\sin^2\theta d\theta=\pi/4$，径向积分 $\int_0^r s^5ds=r^6/6$，故通量 $\pi r^6/24$；再对 $r\in[0,1]$ 积分得 $\pi/168$。
+\exercise{5.1-19}{280}
+$f\in C(\mathbb R)$，$f(t)=2\iint_{x^2+y^2\le t^2}(x^2+y^2)f(\sqrt{x^2+y^2})dA+t^4$，求 $f$。
+\sol 右侧为偶函数，$f(0)=0$。在 $t\ge0$，$f(t)=4\pi\int_0^tr^3f(r)dr+t^4$，故 $f'=4\pi t^3f+4t^3$。解初值问题得 $f=(e^{\pi t^4}-1)/\pi$，偶延拓给全实轴唯一解；代回积分方程可验。
+\par\noindent\textbf{独立复核补注} 令 $g=1+\pi f$，则 $g'=4\pi t^3g,g(0)=1$，故 $g=e^{\pi t^4}$。所得函数偶且连续，直接积分恢复原方程，因此不仅是必要的微分方程解，也是充分解。
+\exercise{5.1-20}{280--281}
+(1) $f\in C[0,\infty)$，$f(t)=e^{4\pi t^2}+\iint_{x^2+y^2\le4t^2}f(\sqrt{x^2+y^2}/2)dA$，求 $\lim_{t\downarrow0}f(t)^{1/t^2}$。
+(2) $f(x,y)$ 连续，在原点可微，$f(0,0)=0,f_y(0,0)=1$，求 $\lim_{x\downarrow0}\{\int_0^{x^3}dt\int_{\sqrt[3]t}^{x}f(t,u)du\}/(1-\sqrt[3]{1-x^5})$。
+\sol (1) 极坐标得 $f(t)=e^{4\pi t^2}+8\pi\int_0^tu f(u)du$，$f(0)=1$，故 $f=1+8\pi t^2+o(t^2)$，底数最终正，取对数得 $e^{8\pi}$。
+(2) 记 $A=f_x(0,0)$，$f(t,u)=At+u+o(\sqrt{t^2+u^2})$。积分域内余项一致 $o(x)$，面积 $O(x^4)$，$At$ 项 $O(x^7)$。主项 $\frac12\int_0^{x^3}(x^2-t^{2/3})dt=x^5/5$，分母 $\sim x^5/3$，故极限 $3/5$。
+\par\noindent\textbf{独立复核补注} 第一问极坐标的积分项由 $f(0)=1$ 得 $8\pi\int_0^tu f(u)du=4\pi t^2+o(t^2)$，与指数项的一阶增量相加为 $8\pi t^2$。第二问区域面积为 $x^4/4$，主项为 $x^5/5$，可微余项统一为 $o(x)$，因此总余项 $o(x^5)$。
+\exercise{5.1-21}{281}
+$f(t)=t^t$（$t>0$），$f(0)=1$。证明 $\int_{[0,1]^2}f(xy)dA=\int_0^1f(t)dt$。
+\sol 对 $x>0$ 置 $t=xy$，再换序（非负且有界），左侧为 $\int_0^1(-\ln t)t^t dt$。这不是任意 $f$ 的一般恒等式。利用 $t^t=\sum_{n=0}^\infty(t\ln t)^n/n!$ 在 $[0,1]$ 绝对一致收敛，乘 $-\ln t$ 后亦由 $e^{1/e}|\ln t|$ 支配。对非负整数 $m$，$\int_0^1t^n(-\ln t)^m dt=m!/(n+1)^{m+1}$（置 $t=e^{-s}$ 并分部积分）。两侧逐项积分均为 $\sum_{n=0}^\infty(-1)^n/(n+1)^{n+1}$，故证。
+\par\noindent\textbf{独立复核补注} 由于 $|t\ln t|\le1/e$，指数级数的绝对和受 $e^{1/e}$ 控制；乘 $|\ln t|$ 后仍可积。两边逐项积分时，带对数权的一边第 $n$ 项为 $(-1)^n(n+1)!/[n!(n+1)^{n+2}]$，与无权一边第 $n$ 项相等。
+\exercise{5.1-22}{281}
+$f\in C[a,b]$，证明 $(\int_a^bf)^2\le(b-a)\int_a^bf^2$。
+\sol Cauchy--Schwarz 作用于 $f,1$ 即证；非退化区间等号恰 $f$ 恒定。也可将差写成 $\frac12\int_a^b\int_a^b(f(x)-f(y))^2dxdy$。
+\exercise{5.1-23}{281}
+$f>0$ 连续，$A=\int_a^bf$，证 $(\int_a^bfe^f)(\int_a^b1/f)\ge(b-a)(b-a+A)$。
+\sol 见本节例21的独立证明：Cauchy--Schwarz 与 Jensen 得左侧至少 $(b-a)^2e^{A/(b-a)}$，在 $a<b$ 时严格大于右侧。退化区间恒等。
+\exercise{5.1-24}{281}
+$D=[0,2]^2$。(1) 求 $B=\iint_D|xy-1|dA$；(2) 连续 $f$ 满足 $\iint_Df=0,\iint_Dxyf=1$，证存在 $|f(\xi,\eta)|\ge1/B$。
+\sol (1) 有符号积分为0，故 $B=2\int_{xy<1}(1-xy)dA=2[\int_0^{1/2}(2-2x)dx+\int_{1/2}^2dx/(2x)]=3/2+2\ln2$。第一积分为 $3/4$，第二为 $\ln2$。(2) $1=\int_D(xy-1)f\le B\max_D|f|$，紧性保证最大值取得。上述负区积分精确计算为 $3/4+\ln2$，不能误把第一段的积分多乘2。
+\par\noindent\textbf{独立复核补注} 负区在 $x\le1/2$ 的截面积分为 $\int_0^2(1-xy)dy=2-2x$；在 $x\ge1/2$ 为 $1/(2x)$。有符号积分为 $(\int_0^2x\,dx)^2-4=0$，故绝对积分为负区的两倍。
+\exercise{5.1-25}{281}
+$f>0$ 在 $[0,1]$ 连续非增，证 $\int xf^2/\int xf\le\int f^2/\int f$（积分均在 $[0,1]$）。
+\sol 以 $f(x)dx$ 作正权。由于 $x$ 非减、$f(x)$ 非增，$\int\int f(x)f(y)(x-y)(f(x)-f(y))dxdy\le0$。展开为 $2[(\int xf^2)(\int f)-(\int xf)(\int f^2)]\le0$。分母严格正，交叉相乘合法。若 $f$ 非常数，则由连续性积分严格负。
+\par\noindent\textbf{独立复核补注} 若 $f$ 连续且非恒定，由单调性可选 $x<y$ 使 $f(x)>f(y)$，在相应正面积矩形上核严格负；正权 $f(x)f(y)$ 不消失。因此取等当且仅当 $f$ 恒定。
+\exercise{5.1-26}{281}
+$f\in C[a,b]$，区间外赋0，$\varphi(x)=(2h)^{-1}\int_{x-h}^{x+h}f(t)dt$，$h>0$，证 $\int_a^b|\varphi|\le\int_a^b|f|$。
+\sol 三角不等式及非负换序给 $\int_a^b|\varphi(x)|dx\le(2h)^{-1}\int_a^b|f(t)|\,|[a,b]\cap[t-h,t+h]|dt\le\int_a^b|f|$。零延拓在端点可能不连续，但仍可积，不影响证明。
+\par\noindent\textbf{独立复核补注} 对固定 $t$，可贡献的中心 $x$ 恰为 $[a,b]\cap[t-h,t+h]$，长度至多 $2h$，所以零延拓的平均算子在 $L^1$ 上不扩张。该证明也适用于任意局部可积且区间内绝对可积的 $f$。
+\exercise{5.1-27}{281}
+证明 $\frac\pi4(1-e^{-1})<(\int_0^1e^{-x^2}dx)^2<\frac\pi4(1-e^{-4/\pi})$。
+\sol 中间量为单位正方形上的 $e^{-r^2}$ 积分。第一象限单位圆盘严格包含于正方形，给严格下界。令 $R=2/\sqrt\pi$，第一象限半径 $R$ 的圆盘与正方形等面积。圆盘内但方形外的区域上 $e^{-r^2}>e^{-R^2}$（除边界），方形内但圆盘外则小于该值；两差集等面积且均正面积，故方形积分严格小于等面积圆盘积分。极坐标计算两圆盘积分即所求。
+\par\noindent\textbf{独立复核补注} 等面积圆盘半径 $R=2/\sqrt\pi$ 严格位于1与 $\sqrt2$ 之间，因此两个差集均含正面积区域。被积函数径向严格递减，使同面积交换产生严格不等式，而非仅非严格的面积比较。
+\exercise{5.1-28}{281}
+$p\ge0$ 连续，$f,g$ 同向单调且连续，证 $\iint_{[a,b]^2}p(x)f(x)p(y)g(y)dA\le\iint_{[a,b]^2}p(x)f(y)p(y)g(y)dA$。
+\sol 右减左为 $\frac12\iint p(x)p(y)(f(x)-f(y))(g(x)-g(y))dA\ge0$，由同向单调即证。无需 $f,g$ 本身非负。
+\par\noindent\textbf{独立复核补注} 右减左的对称展开为 $\frac12\iint p(x)p(y)[f(x)g(x)+f(y)g(y)-f(x)g(y)-f(y)g(x)]dA$，逐项换变量即核对方向。取等条件是该非负核几乎处处为0；不能在 $p$ 可为零时直接断言某函数恒定。
+\exercise{5.1-29}{281}
+$f\in C^2([0,1]^2)$，$f(0,y)=f(x,0)=0,f_{xy}\le A$，证 $\iint f\le A/4$。
+\sol 两次微积分基本定理给 $f(x,y)=\int_0^x\int_0^y f_{xy}(s,t)dt\,ds\le Axy$，积分即 $A/4$。任意实数 $A$ 均可，$f=Axy$ 取等。
+\par\noindent\textbf{独立复核补注} 即使 $A<0$，积分区域的面积 $xy\ge0$，故逐点积分比较仍给 $f\le Axy$。若取等，则连续非负差 $Axy-f$ 在正方形上积分为0而恒零，因而等号函数唯一为 $Axy$。
+\exercise{5.1-30}{281}
+证 $1\le\iint_{[0,1]^2}(\cos x^2+\sin y^2)dA\le\sqrt2$。
+\sol 两项分别积分后合为 $\int_0^1(\cos t^2+\sin t^2)dt$。因 $0\le t^2\le1<\pi/2$，和在 $[1,\sqrt2]$，积分即证；实际两不等号均严格，因为函数不恒为端值。
+\exercise{5.1-31}{281}
+$f\in C[0,\infty)$ 且 $f(x)f(y)\le xf(y/2)+yf(x/2)$，证 $\int_0^xf\le2x^2$。
+\sol 取 $x=y=0$ 得 $f(0)=0$；取 $x=y=2t>0$ 得 $f(t)\ge0$。记 $r(t)=f(t)/t$，取 $x=y=t$ 得 $r(t)^2\le r(t/2)$。迭代 $r(t)^{2^n}\le r(t/2^n)\le M2^n/t$，其中 $M=\max_{[0,t]}|f|$。若 $r(t)>1$，左侧双指数增长而右侧至多指数增长，矛盾。因此 $0\le f(t)\le t$，积分给更强界 $x^2/2\le2x^2$。取 $f(t)=t$ 满足原条件且强界取等。
+\par\noindent\textbf{独立复核补注} 代入 $x=y=t$ 得 $f(t)^2\le2t f(t/2)$，除以 $t^2$ 后正好为 $r(t)^2\le r(t/2)$。若 $r(t)>1$，取对数后 $2^n\ln r(t)\le n\ln2+\ln(M/t)$ 矛盾，故无需假设 $f$ 可微。
+\exercise{5.1-32}{281}
+求 $1-z=\sqrt{x^2+y^2},x=z,x=0$ 所围有界立体体积。
+\sol 有界区域为 $0\le x\le z\le1-\sqrt{x^2+y^2}$。投影极角 $-\pi/2\le\theta\le\pi/2$，径向上界 $1/(1+\cos\theta)$。体积为
+$\int_{-\pi/2}^{\pi/2}\int_0^{1/(1+\cos\theta)}[1-r(1+\cos\theta)]r\,drd\theta=\frac16\int_{-\pi/2}^{\pi/2}(1+\cos\theta)^{-2}d\theta=2/9$。
+末式置 $t=\tan(\theta/2)$，得 $\frac1{12}\int_{-1}^1(1+t^2)dt$。另一侧的面延拓不围成有界区域。
+\par\noindent\textbf{独立复核补注} 径向积分为 $1/[6(1+\cos\theta)^2]$；置 $t=\tan(\theta/2)$，$1+\cos\theta=2/(1+t^2),d\theta=2dt/(1+t^2)$，故角积分转化为 $\frac1{12}\int_{-1}^1(1+t^2)dt=2/9$。
+\exercise{5.1-33}{281}
+半径 $R$、高 $H$ 的圆柱容器原盛水高 $2H/3$，旋转形成抛物面液面，恰要溢出时求最低点。
+\sol 稳定轴对称旋转模型下液面为 $z=z_0+kr^2$，$k\ge0$。刚要溢出时 $z_0+kR^2=H$。若整个底面有水，守恒平均高度给 $z_0+kR^2/2=2H/3$，故 $z_0=H/3>0$，自洽地验证了无干底假设。若假定有干底，则液面正部分的平均高度不超过 $H/2$（当 $z_0\le0$ 时逐点不超过 $Hr^2/R^2$），与 $2H/3$ 矛盾。最低点在中心轴上、距底 $H/3$。
+\par\noindent\textbf{独立复核补注} 水量守恒中的面积平均为 $z_0+k(\int_0^Rr^3dr)/(\int_0^Rr\,dr)=z_0+kR^2/2$。若有干底，正部液面逐点不高于 $Hr^2/R^2$，其平均至多 $H/2$，所以无干底并非预先未经验证的假设。
+\exercise{5.1-34}{282}
+均匀薄片由 $y=a(1-x^2)$（$a>0$）及 $x$ 轴围成，以 $(1,0)$ 为支点向右倾斜，要求倾角不超过 $45^\circ$ 时不向右翻倒，求 $a$ 上界。
+\sol 面积 $4a/3$，关于 $y$ 轴对称，质心纵坐标 $\bar y=(\frac12 a^2\int_{-1}^1(1-x^2)^2dx)/(4a/3)=2a/5$。顺时针转角 $\theta$ 后，质心相对支点的水平分量为 $-\cos\theta+(2a/5)\sin\theta$。静态重力矩不向右翻倒恰该分量非正；在 $0\le\theta\le\pi/4$ 全成立当且仅当 $2a/5\le1$，故 $a\le5/2$。等号在最大倾角时中性平衡，不保证抗扰稳定。图5.16以坐标和力矩说明。
+\par\noindent\textbf{独立复核补注} 重力矩的符号由质心相对支点的水平坐标决定；等号在 $\theta=\pi/4$ 时恰使重力作用线通过支点，属于临界状态。若要求严格抗倾覆余量，则应取 $a<5/2$。
+\exercise{5.1-35}{282}
+单位面密度薄板 $D=\{x^2\le y\le1\}$，求经过质心和 $(1,1)$ 的直线及转动惯量。
+\sol 面积 $4/3$，$\bar x=0,\bar y=(\int_0^1 2y\sqrt y\,dy)/(4/3)=3/5$。所求线为 $2x-5y+3=0$。惯量为 $\int_D(2x-5y+3)^2/29\,dA$；混合项因 $x$ 奇性消失，$\int_Dx^2=4/15,\int_D(y-3/5)^2=4/7-(3/5)^2(4/3)=16/175$。故 $I=(16/15+16/7)/29=352/3045$。
+\par\noindent\textbf{独立复核补注} 转轴直线通过 $(0,3/5)$ 与 $(1,1)$，斜率为 $2/5$；距离平方分母为 $2^2+(-5)^2=29$。关于 $x$ 的奇混合项消失，中心二阶矩 $16/175$ 乘25后为 $16/7$，核对最终分数。
+\exercise{5.1-36}{282}
+椭圆薄板 $x^2/a^2+y^2/b^2\le1$，$a>b>0$，面密度 $\mu>0$，绕过焦点 $(-c,0)$ 且垂直板面的轴旋转，$c^2=a^2-b^2$。(1) 求惯量；(2) 固定惯量讨论面积最值。
+\sol (1) $\int_Dx=0,\int_Dx^2=\pi a^3b/4,\int_Dy^2=\pi ab^3/4$，故 $J=\mu\int_D[(x+c)^2+y^2]dA=\mu\pi ab(5a^2-3b^2)/4$。
+(2) 固定 $J>0,\mu>0$，令 $q=a/b>1,S=\pi ab$，得 $S^2=4\pi J/[\mu(5q-3/q)]$。分母严格递增，从 $2$（不取到）到正无穷。故面积无最大、最小值，上确界 $\sqrt{2\pi J/\mu}$，下确界0；任意 $q>1$ 均可由该式反解正的 $a,b$，所以确界真实可逼近。若允许 $a=b$，上确界可在圆取到。
+
+\par\noindent\textbf{独立复核补注} 固定 $J$ 时 $5q-3/q$ 的导数为 $5+3/q^2>0$；由 $S=\pi qb^2$ 可反解 $b=\sqrt{S/(\pi q)}>0,a=qb$，故每个 $q>1$ 对应真实椭圆。面积上确界仅在允许圆的扩展类别中取得。
+% SOURCE-PART chapter05-5.2-examples-01-14.tex 40408d7ff49629f447db344ca6b57127c43569ce
+% 原书印刷282--292页（PDF289--299）；独立解析。
+\section{三重积分}
+\ex{1}{282--283}
+三棱锥台顶点为 $(1,0,0),(1,1,0),(1,1,2),(2,0,0),(2,2,0),(2,2,4)$，求 $\iiint_\Omega (x^2+y^2)^{-1}dV$。
+\sol 六顶点的凸包为 $1\le x\le2,0\le y\le x,0\le z\le2y$。先对 $z$ 积分，得 $\int_1^2dx\int_0^x2y/(x^2+y^2)dy=\ln2$。分母在区域上至少1。
+\par\noindent\textbf{独立复核补注} 截面 $x=t$（$1\le t\le2$）是顶点 $(y,z)=(0,0),(t,0),(t,2t)$ 的三角形；它随 $t$ 线性缩放，故确为六顶点凸包。内积分 $[\ln(x^2+y^2)]_0^x=\ln2$，外区间长度1。
+\ex{2}{283--284}
+$\Omega=\{x^2+y^2+(z-a)^2\le a^2,z\ge\sqrt{x^2+y^2}\}$（$a>0$），求 $\iiint_\Omega(x-y)^2dV$。
+\sol 奇对称消去 $xy$。球坐标以 $z$ 轴为极轴，$0\le r\le2a\cos\theta,0\le\theta\le\pi/4,0\le\phi\le2\pi$，故 $I=64\pi a^5/5\int_0^{\pi/4}\cos^5\theta\sin^3\theta d\theta=11\pi a^5/30$（置 $u=\cos^2\theta$）。亦可用水平截面：半径平方在 $0\le z\le a$ 为 $z^2$，在 $a\le z\le2a$ 为 $2az-z^2$，积分为 $\pi/2[\int_0^az^4dz+\int_a^{2a}(2az-z^2)^2dz]$，同值。
+\par\noindent\textbf{独立复核补注} 角向积分 $\int_0^{2\pi}(\cos\phi-\sin\phi)^2d\phi=2\pi$；径向积分为 $(2a\cos\theta)^5/5$。置 $u=\cos^2\theta$ 后角积分为 $\frac12\int_{1/2}^1u^2(1-u)du=11/384$，故总值 $11\pi a^5/30$。
+\ex{3}{284}
+求 $\int_{-1}^1dx\int_0^{\sqrt{1-x^2}}dy\int_1^{1+\sqrt{1-x^2-y^2}}dz/\sqrt{x^2+y^2+z^2}$。
+\sol 区域为球心 $(0,0,1)$、半径1的球内且 $z\ge1,y\ge0$。球坐标界为 $0\le\phi\le\pi,0\le\theta\le\pi/4,\sec\theta\le r\le2\cos\theta$。积分为 $\pi/2\int_0^{\pi/4}(4\cos^2\theta-\sec^2\theta)\sin\theta d\theta=\pi(7-4\sqrt2)/6$。
+\par\noindent\textbf{独立复核补注} 径向下界由 $z\ge1$ 给出 $r\ge\sec\theta$，上界由球面给出 $r\le2\cos\theta$；两者相容恰需 $\cos^2\theta\ge1/2$。分母为 $r\ge1$，所以这里没有原点奇性。
+\ex{4}{284--285}
+求半径 $R$ 球内 $\iiint (x/a+y/b+z/c)^2dV$（$abc\ne0$）。
+\sol 混合项因坐标反射而消失，三个平方矩相等，各为 $\frac13\int_{B_R}r^2dV=4\pi R^5/15$，故答案 $4\pi R^5(a^{-2}+b^{-2}+c^{-2})/15$。
+\par\noindent\textbf{独立复核补注} 这里球应以坐标原点为中心，否则三个混合矩不一定为零。中心球的径向二阶矩 $\int_{B_R}r^2dV=4\pi R^5/5$，均分至三个坐标平方项。
+\ex{5}{285}
+$\Omega$ 由 $z=y^2,z=4y^2$（$y>0$），$z=x,z=2x,z=2$ 围成。求 (1) $\iiint x^2dV$；(2) $\iiint z\sqrt z\,y^{-3}\cos(z/y^2)dV$。
+\sol (1) 界为 $0\le z\le2,\sqrt z/2\le y\le\sqrt z,z/2\le x\le z$。积分为 $(7/48)\int_0^2z^{7/2}dz=14\sqrt2/27$。
+(2) 内域取 $u=z/y^2,v=z/x$，逆为 $x=z/v,y=\sqrt{z/u}$，范围 $1<u<4,1<v<2,0<z<2$。绝对 Jacobian 为 $z^{3/2}/(2v^2u^{3/2})$，原书误将其中 $z$ 的幂次写大1。乘被积式 $u^{3/2}\cos u$ 后得到
+$\frac12\int_1^4\cos u\,du\int_1^2v^{-2}dv\int_0^2z^{3/2}dz=\frac{2\sqrt2}{5}(\sin4-\sin1)$。
+在 $z=0$ 先截断后取极限，因变换后绝对可积，结论合法。
+\par\noindent\textbf{独立复核补注} 第(2)问固定 $z$ 时，$|x_v|=z/v^2,|y_u|=\sqrt z/(2u^{3/2})$，所以逆 Jacobian 为两者乘积。被积式化为 $u^{3/2}\cos u$，与行列式中的 $u^{-3/2}$ 抵消；剩余绝对积分有限。
+\ex{6}{286}
+$\Omega=\{x^2+y^2+2z^2\le x+y+2z\}$，密度 $x^2+y^2+z^2$，求质量。
+\sol 平移中心 $(1/2,1/2,1/2)$，再令 $(x,y,z)=(1/2+u,1/2+v,1/2+w/\sqrt2)$，像为单位球且体积因子 $1/\sqrt2$。奇项抵消，质量 $1/\sqrt2[(3/4)(4\pi/3)+(1+1+1/2)(4\pi/15)]=5\sqrt2\pi/6$。
+\par\noindent\textbf{独立复核补注} 完成平方得到 $(x-1/2)^2+(y-1/2)^2+2(z-1/2)^2\le1$；奇项消去后密度为 $3/4+u^2+v^2+w^2/2$ 的积分，单位球各二阶矩为 $4\pi/15$。
+\ex{7}{286--287}
+$f\in C^2(B_R)$，$\Delta f=\sqrt{x^2+y^2+z^2}$。求 $\iiint_{B_R}(xf_x+yf_y+zf_z)dV$。
+\sol 若 $B_R$ 表示开球，仅有 $f\in C^2(B_R)$ 时不能直接在外球面使用散度定理。先取 $0<\rho<R$，令 $w_\rho=(\rho^2-r^2)/2$，其中 $r=\sqrt{x^2+y^2+z^2}$。在闭子球上 $w_\rho\nabla f$ 为 $C^1$ 且边界通量为零，故
+\[
+ I(\rho)=\int_{B_\rho}(xf_x+yf_y+zf_z)\,dV
+ =\int_{B_\rho}w_\rho\Delta f\,dV
+ =2\pi\int_0^\rho(\rho^2-r^2)r^3\,dr
+ =\frac{\pi\rho^6}{6}.
+\]
+令 $\rho\uparrow R$，球形截断反常积分必收敛至 $\pi R^6/6$。若 $f\in C^2(\overline B_R)$，或题中被积函数在 $B_R$ 上绝对可积，则此值也等于通常全域积分（后一情形用支配收敛）。仅在开球二阶连续可微并不足以无条件使用外球面的边界公式；应区分通常积分与球形截断。
+\par\noindent\textbf{独立复核补注} 有限截断值中的径向积分为 $2\pi[\rho^2\cdot\rho^4/4-\rho^6/6]=\pi\rho^6/6$；若仅在开球光滑，本计算保证球形截断极限，不给出绝对可积性的独立证明。
+\ex{8}{288}
+证 $\int_0^x dv\int_0^vdu\int_0^uf(t)dt=\frac12\int_0^x(x-t)^2f(t)dt$。
+\sol 若 $x\ge0$ 且 $f$ 可积，三重单纯形 $0\le t\le u\le v\le x$ 固定 $t$ 的截面积为 $(x-t)^2/2$，Fubini 即得。对负 $x$，置每个积分变量为其相反数，三个有向积分的符号与右侧单积分一致，故同样成立（$f$ 在相应区间可积）。
+\par\noindent\textbf{独立复核补注} 对 $x<0$ 写 $x=-X$，三个变量取负后左侧成为 $-1$ 倍在 $[0,X]$ 上对 $f(-t)$ 的三重积分；右侧有向积分亦产生 $-1$，且平方核变为 $(X-t)^2$。
+\ex{9}{288--289}
+$f$ 连续，$\delta=\sqrt{a^2+b^2+c^2}>0$，证 $\int_{B_1}f(ax+by+cz)dV=\pi\int_{-1}^1(1-u^2)f(\delta u)du$。
+\sol 正交坐标取第三单位轴为 $(a,b,c)/\delta$，变换保持球及体积。高度 $u$ 的截面面积为 $\pi(1-u^2)$，故结论。若 $\delta=0$，两侧亦同为 $4\pi f(0)/3$。
+\par\noindent\textbf{独立复核补注} 正交变换的绝对行列式为1；固定轴向坐标 $u$ 后，横截面是半径 $\sqrt{1-u^2}$ 的圆盘，所以面积因子为 $\pi(1-u^2)$。当 $f\equiv1$ 时两侧同为 $4\pi/3$，可作归一化校验。
+\ex{10}{289}
+证 $\frac{4\pi}{3}\sqrt[3]2\le\int_{B_1}\sqrt[3]{x+2y-2z+5}dV\le8\pi/3$。
+\sol Cauchy--Schwarz 给 $|x+2y-2z|\le3r\le3$，故根号内在 $[2,8]$。乘球体积即证；内点两侧均严格，故积分的两个不等号实际均严格。
+\par\noindent\textbf{独立复核补注} 线性形式的系数向量模为3，Cauchy--Schwarz 给绝对值至多 $3r$。在开球内 $r<1$，两个端值均无法达到，故由正体积内域上的严格比较得到严格积分界。
+\ex{11}{289}
+球面 $x^2+y^2+(z+1)^2=4$，从原点向任意切平面作垂线，求垂足轨迹围成的体积。
+\sol 设球心 $C=(0,0,-1)$，外单位法线 $n$，切平面 $n\cdot P=2-n_z$，垂足恰 $(2-n_z)n$。该系数始终正，每个方向恰有一点，故径向曲面 $r=2-\cos\theta$，体积 $2\pi/3\int_{-1}^1(2-u)^3du=40\pi/3$。直接参数化避免消元引入原点。
+\par\noindent\textbf{独立复核补注} 径向体积公式为 $\frac13\int_{S^2}(2-n_z)^3dS$，此处半径始终在 $[1,3]$，故每个方向的径向边界唯一；$\int_{-1}^1(2-u)^3du=20$，确认体积。
+\ex{12}{289--290}
+无盖圆柱桶半径1、高6，侧壁在距底2处有一对直径两端的出水孔。任意倾斜且不漏水时，最大盛水量为何？
+\sol 用桶自身坐标，孔为 $(\pm1,0,2)$。轴朝上且具有正竖直分量时，水平液面在此坐标为 $z=c+px+qy$，水位不得超过两孔及桶口最低处，故 $c\le\min(2-|p|,6-s)$，其中 $s=\sqrt{p^2+q^2}$。固定 $s$ 时容量随 $c$ 非减，圆盘旋转对称，最优可取 $p=0,q=s,c=\min(2,6-s)$；因最高液面不超过6，体积为 $\int_D(c+sy)_+dA$。
+若 $0\le s\le4$，配对 $y,-y$ 得 $(2+sy)_++(2-sy)_+$ 随 $s$ 非减。若 $s\ge4$，$c+sy=6-s(1-y)$ 逐点非增。因此最大在 $s=4$ 取得，容量
+$2\int_{-1/2}^1(2+4y)\sqrt{1-y^2}dy=4\pi/3+3\sqrt3/2$（立方厘米）。
+轴水平或倒向下时，沿桶轴至开口不升高，静态不能留存正体积水。原书在小倾角时下限可能小于 $-1$，须截断；本证明也覆盖倾斜方位和超过原书范围的倾角。采用理想静水、无表面张力模型。
+\par\noindent\textbf{独立复核补注} 最优时 $s=4,c=2$，液面最高高度为6，最低正液面对应 $y=-1/2$；计算 $\int_{-1/2}^1\sqrt{1-y^2}dy=\pi/3+\sqrt3/8$ 与 $\int_{-1/2}^1y\sqrt{1-y^2}dy=\sqrt3/8$，得到 $4\pi/3+3\sqrt3/2$。
+\ex{13}{290--291}
+半径 $a$ 圆盘绕同平面内距圆心 $b>a$ 的轴旋转半周，何时生成均匀立体的质心位于表面？
+\sol 取旋转轴为 $z$ 轴，柱坐标 $0\le\phi\le\pi,(\rho-b)^2+z^2\le a^2$。由对称性质心为 $(0,\bar y,0)$，其中
+$\bar y=\frac2\pi\frac{\int_E\rho^2d\rho dz}{\int_E\rho\,d\rho dz}=(a^2+4b^2)/(2\pi b)$，
+$E$ 为上述圆盘，平方矩由平移得出。由于 $\bar y<b+a$（甚至 $\bar y<b$，因 $a<b$ 且 $5/(2\pi)<1$），质心在表面只可能 $\bar y=b-a$，而 $\bar y>0$ 排除两个端面。令 $c=b/a>1$，得 $(2\pi-4)c^2-2\pi c-1=0$，唯一正根
+$c=(\pi+\sqrt{\pi^2+2\pi-4})/(2\pi-4)$，且根大于1（多项式在1为负）。
+\par\noindent\textbf{独立复核补注} 横截面矩为 $\int_E\rho=\pi a^2b$，$\int_E\rho^2=\pi a^2b^2+\pi a^4/4$，角积分分别为 $\pi$ 与2，故质心公式成立。$\bar y/b<(5)/(2\pi)<1$，所以只需检查内侧径向边界。
+\ex{14}{291--292}
+均匀物体 $x^2+y^2\le z\le1$ 斜放在桌面，求稳定斜置时轴与桌面夹角。
+\sol 截面积为 $\pi z$，质心 $(0,0,2/3)$。侧面在径向坐标 $r\in[0,1]$ 的切平面距质心 $d=(r^2+2/3)/\sqrt{1+4r^2}$。令 $s=r^2$，导数为 $(2s-1/3)/(1+4s)^{3/2}$，故侧面支撑的唯一极小半径 $r=1/\sqrt6$，为稳定斜置（绕对称轴方位中性）。切面与轴夹角满足 $\tan\theta=1/(2r)=\sqrt{3/2}$，即 $\theta=\arctan\sqrt{3/2}$。在此支撑方位的邻域接触点仍为光滑侧面，因此是局部势能极小；若允许倒置于平坦顶面，质心距桌面仅 $1/3$，更低于侧面最小距离 $\sqrt{5/12}$，不能把斜置解称作所有姿态的全局最低点。静态稳定分析不含滚动阻力或碰撞过程。
+
+\par\noindent\textbf{独立复核补注} 距离函数对 $s=r^2$ 的导数为 $(2s-1/3)/(1+4s)^{3/2}$，在 $s=1/6$ 由负转正。最小距离平方为 $(5/6)^2/(5/3)=5/12$；顶面平放时距离 $1/3$ 更小，因此斜置只属于局部稳定姿态。
+% SOURCE-PART chapter05-5.2-exercises-01-20.tex b12cb0ac770a305f36620c69d3a2dc3fe586a826
+% 原书印刷292--293页（PDF299--300）；独立解析。
+\section*{习题5.2及独立解析}
+\addcontentsline{toc}{section}{习题5.2及独立解析}
+\exercise{5.2-1}{292}
+求椭球 $x^2/a^2+y^2/b^2+z^2/c^2=1$ 与抛物面 $x^2/a^2+y^2/b^2=z/c$ 所围内部公共体积（$a,b,c>0$）。
+\sol 令 $x=au,y=bv,z=cw$，体积因子 $abc$。公共区域 $0\le w\le1,u^2+v^2\le\min(w,1-w^2)$。交点高度 $w_0=(\sqrt5-1)/2$，故
+$V=\pi abc[w_0^2/2+2/3-w_0+w_0^3/3]=5\pi abc(3-\sqrt5)/12$。
+若题意指球内抛物面外的另一部分，则体积为 $4\pi abc/3-V$；这里明确采用椭球内且抛物面上方的公共区域。
+\par\noindent\textbf{独立复核补注} 交点满足 $w_0^2+w_0=1$，故 $w_0^3=2w_0-1$，将体积括号化简为 $5(1-w_0)/6=5(3-\sqrt5)/12$。这里公共区域明确取 $u^2+v^2\le w$ 与球内部的交。
+\exercise{5.2-2}{292}
+求 $\int_0^1dx\int_0^{1-x}dz\int_0^{1-x-z}(1-y)e^{-(1-y-z)^2}dy$。
+\sol 取 $t=y+z$，$0\le t\le1,0\le y\le t,0\le x\le1-t$，Jacobian 为1。积分为 $\int_0^1(1-t)(t-t^2/2)e^{-(1-t)^2}dt$。再置 $s=1-t,u=s^2$，得 $\frac14\int_0^1(1-u)e^{-u}du=1/(4e)$。
+\par\noindent\textbf{独立复核补注} 固定 $t=y+z$ 后，$x$ 的区间长度为 $1-t$，而 $\int_0^t(1-y)dy=t-t^2/2$。置 $s=1-t$ 后乘积为 $s(1-s^2)/2$，再代 $u=s^2$ 得正文因子 $1/4$。
+\exercise{5.2-3}{292}
+求 $\iiint_\Omega(x+y+z)dV$，$\Omega=\{0\le x+y+z\le\sqrt3,x^2+y^2+z^2\le4\}$。
+\sol 取沿 $(1,1,1)/\sqrt3$ 的正交坐标 $u$，范围 $[0,1]$，截面积 $\pi(4-u^2)$，故 $I=\sqrt3\pi\int_0^1u(4-u^2)du=7\sqrt3\pi/4$。
+\par\noindent\textbf{独立复核补注} 约束 $0\le x+y+z\le\sqrt3$ 正好变为 $0\le u\le1$，而被积函数为 $\sqrt3u$；截面圆盘半径为 $\sqrt{4-u^2}$，积分 $\int_0^1u(4-u^2)du=7/4$。
+\exercise{5.2-4}{292}
+$f\in C[0,1],\int_0^1f=m$，求在 $0\le x\le z\le y\le1$ 上 $f(x)f(y)f(z)$ 的三重积分。
+\sol 题面积分限中的 $x,y$ 与印刷微分次序 $dx\,dy\,dz$ 不相容，按限的依赖关系改为 $dz\,dy\,dx$。立方体除去变量相等的零测集后分为六个全等排序区域，被积式对置换不变，故每区积分为 $m^3/6$。无需 $f$ 非负。
+\par\noindent\textbf{独立复核补注} 六个排序区域在立方体中仅在坐标相等的平面上重叠，重叠集零体积。即使 $m$ 为负，被积式对坐标置换不变，六个积分仍相等，因此无需正性。
+\exercise{5.2-5}{292}
+$\Omega=\{x,y\ge0,x^2+y^2\le1,(x^2+y^2)/4\le z\le1/4\}$，求边界上切平面经过 $Q_1=(1/2,0,0),Q_2=(1,-1,-1/8)$ 的点。
+\sol 平面边界 $x=0,y=0,z=1/4$ 均不能同时包含两点。光滑抛物面在 $(u,v,(u^2+v^2)/4)$ 的切平面为 $2uX+2vY-4Z=u^2+v^2$。代入两点得 $u=u^2+v^2, v=u/2+1/4$，故 $20u^2-12u+1=0$，解 $u=1/10,1/2$，对应 $v=3/10,1/2$。两点为 $(1/10,3/10,1/40)$、$(1/2,1/2,1/8)$，均处在抛物面正则内部。棱边无唯一切平面，不额外计入。
+\par\noindent\textbf{独立复核补注} 两个候选的 $u,v$ 均严格正且 $u^2+v^2<1$，所以确处在抛物面光滑面片内部；将 $z=(u^2+v^2)/4$ 代回即可核查两个切平面同时经过 $Q_1,Q_2$。
+\exercise{5.2-6}{292}
+$t>0$，$\Omega$ 为球 $r\le t$ 内且 $z\ge x^2+y^2$ 的区域，$F(t)=\int_\Omega f(r^2)dV$，求 $F'(t)$（$f$ 连续）。
+\sol 球坐标令 $u=\cos\theta$，条件为 $u\ge r(1-u^2)$，所以 $u\ge U(r)=(\sqrt{1+4r^2}-1)/(2r)$。$U(0)$ 按连续延拓取0。固定 $r$ 的立体角 $2\pi(1-U(r))$，故 $F(t)=2\pi\int_0^t r^2f(r^2)(1-U(r))dr$，基本定理给 $F'(t)=2\pi t^2f(t^2)(1-U(t))$。
+\par\noindent\textbf{独立复核补注} 当 $r>0$，二次不等式 $ru^2+u-r\ge0$ 的负根小于 $-1$，正根 $U(r)\in(0,1)$，故可行角域恰为 $U(r)\le u\le1$。有理化得 $U(r)=2r/(1+\sqrt{1+4r^2})$，零端连续。
+\exercise{5.2-7}{292}
+$V=\{x^2+y^2+(z-2)^2\ge4,\ x^2+y^2+(z-1)^2\le9,z\ge0\}$，求 $\iiint_V(x^2+y^2)dV$。
+\sol $0\le z\le4$，水平环域外内半径平方分别 $A=9-(z-1)^2,B=4-(z-2)^2$，且 $A-B=8-2z\ge0$。故 $I=\frac\pi2\int_0^4(A^2-B^2)dz=256\pi/3$。
+\par\noindent\textbf{独立复核补注} 在 $0\le z\le4$，$A=8+2z-z^2$、$B=4z-z^2$，二者均非负且 $A-B=8-2z$。于是 $A^2-B^2=(8-2z)(8+6z-2z^2)$，积分为 $512/3$，乘 $\pi/2$ 得结果。
+\exercise{5.2-8}{292}
+$b\ge a>0$，圆盘 $(y-b)^2+z^2\le a^2$ 绕 $z$ 轴旋转成实心环体，求 $\iiint(x+y)^2dV$。
+\sol 柱坐标 $\rho\ge0,(\rho-b)^2+z^2\le a^2$，角积分 $\int_0^{2\pi}(\cos\phi+\sin\phi)^2d\phi=2\pi$。故 $I=2\pi\int_E\rho^3d\rho dz=2\pi^2a^2(b^3+3ba^2/4)$，利用平移圆盘的奇矩零及平方矩 $\pi a^4/4$。$a=b$ 时轴上退化为零体积集。
+\par\noindent\textbf{独立复核补注} 平移 $\rho=b+s$ 后，$\rho^3=b^3+3b^2s+3bs^2+s^3$；奇矩消失，$\int_E s^2=\pi a^4/4$。当 $a=b$，圆盘仅在轴上与 $\rho=0$ 相切，退化集不影响体积分。
+\exercise{5.2-9}{293}
+(1) 求 $\int_{[0,1]^3}(1+x^2+y^2+z^2)^{-2}dV$；(2) 求 $\int_{B_1}(\cos x+\sin y+z)^2/(1+x^2+y^2)dV$。
+\sol (1) 将 $(x,y,z)$ 映到单位三维球面 $S^3\subset\mathbb R^4$ 上的 $(x,y,z,1)/\sqrt{1+x^2+y^2+z^2}$。Gram 矩阵为 $(1+r^2)^{-1}I-(1+r^2)^{-2}PP^{\mathsf T}$，行列式 $(1+r^2)^{-4}$，故面积因子恰为被积式。像为正卦限中第四坐标最大的部分；四个最大坐标区域等面积，边界平局集零面积。$S^3$ 总面积 $2\pi^2$（由四维 Gaussian 积分 $\pi^2=|S^3|\int_0^\infty r^3e^{-r^2}dr$ 得到），正卦限面积占 $1/16$，所以答案 $\pi^2/32$。
+(2) 坐标反射使混合项积分为零；交换 $x,y$ 将 $\cos^2x+\sin^2y$ 的积分化为1的积分。用柱坐标并置 $t=\sqrt{1-\rho^2}$，得到
+$I=4\pi\int_0^1(t^2+t^4/3)/(2-t^2)dt
+=4\pi[10\ln(1+\sqrt2)/(3\sqrt2)-16/9]$。
+\par\noindent\textbf{独立复核补注} 第一问 Gram 矩阵在径向的特征值为 $(1+r^2)^{-2}$，两个正交切向为 $(1+r^2)^{-1}$，故面积因子为 $(1+r^2)^{-2}$。第二问有理式可分解为 $-\frac13t^2-\frac53+\frac{10}{3(2-t^2)}$，逐项积分即得所列结果。
+\exercise{5.2-10}{293}
+求第一卦限中 $(x^2+y^2+z^2)^2\le2xy$ 上 $\iiint xyz/(x^2+y^2)dV$。
+\sol 球坐标中 $0\le\theta,\phi\le\pi/2,0\le r\le\sin\theta\sqrt{\sin2\phi}$。轴上商可任意赋值，因为 $|xy/(x^2+y^2)|\le1/2$，整体有界。径向积分后为
+$\frac14\int_0^{\pi/2}\sin^5\theta\cos\theta d\theta\int_0^{\pi/2}\cos\phi\sin\phi\sin^22\phi d\phi=1/72$。
+\par\noindent\textbf{独立复核补注} 被积函数乘体积元后为 $r^3\sin\theta\cos\theta\cos\phi\sin\phi$；径向上限的四次方给 $\sin^4\theta\sin^22\phi$。两个角积分分别为 $1/6$ 与 $1/3$，再乘 $1/4$ 得 $1/72$。
+\exercise{5.2-11}{293}
+求 $\iiint_{x^2+y^2+z^2\le2}[(x-1)^2+(y-1)^2+z^2]^{-1}dV$。
+\sol 奇点 $(1,1,0)$ 在球面，移至原点并将极轴指向旧球心，球半径 $\sqrt2$，径向上界 $2\sqrt2\cos\theta$，$0\le\theta\le\pi/2$。面积因子消去 $r^{-2}$，积分 $2\pi\int_0^{\pi/2}2\sqrt2\cos\theta\sin\theta d\theta=2\sqrt2\pi$。可先截除 $r<\varepsilon$，其余项至多 $4\pi\varepsilon$，故绝对收敛。
+\par\noindent\textbf{独立复核补注} 奇点位于边界；以奇点为新原点后，局部绝对积分至多 $\int_0^\varepsilon4\pi dr=4\pi\varepsilon$，因此既可先截去奇点再换元，也可直接按非负可积函数处理。
+\exercise{5.2-12}{293}
+$a,b>0$，$\Omega=\{a\le xy/z,yz/x,zx/y\le b\}$，求 $\iiint_\Omega(x^2+y^2+z^2)dV$。
+\sol 若 $a>b$ 区域空，若 $a=b$ 零体积。设 $a<b$。置 $u=xy/z,v=yz/x,w=zx/y$，三商正要求 $xyz>0$，故有四个符号分支；在每支 $|x|=\sqrt{uw},|y|=\sqrt{uv},|z|=\sqrt{vw}$，符号固定，一一对应于正立方体。对数微分矩阵行列式绝对值 $1/4$，又 $|xyz|=uvw$，故每支逆 Jacobian 为 $1/4$。四支相加得 $\int_{[a,b]^3}(uw+uv+vw)dudvdw=3(b-a)(b^2-a^2)^2/4$。仅积第一卦限会漏掉因子4。
+\par\noindent\textbf{独立复核补注} 正商条件给 $\operatorname{sgn}(xyz)=+1$，故符号组合恰有四种。逆变换的对数 Jacobian 为矩阵 $\frac12\begin{pmatrix}1&0&1\\1&1&0\\0&1&1\end{pmatrix}$，行列式 $1/4$；再乘 $|xyz|/(uvw)=1$ 得每支相同体积因子。
+\exercise{5.2-13}{293}
+$f$ 连续正值，$F(t)=\int_{B_t^3}f(r^2)dV/\int_{B_t^2}f(r^2)dA$，$G(t)=\int_{B_t^2}f(r^2)dA/\int_{-t}^tf(x^2)dx$。讨论 $F$ 单调性并证 $F(t)>2G(t)/\pi$。
+\sol 记 $A_j(t)=\int_0^t r^jf(r^2)dr$，则 $F=2A_2/A_1,G=\pi A_1/A_0$。$F'=2tf(t^2)(tA_1-A_2)/A_1^2>0$，因为 $tA_1-A_2=\int_0^tr(t-r)f(r^2)dr>0$。加权 Cauchy--Schwarz 给 $A_1^2<A_0A_2$，严格性因 $r$ 非恒定且权正，即第二式。
+\par\noindent\textbf{独立复核补注} 所有 $A_j(t)>0$（$t>0$），故比值求导和交叉相乘均合法。加权 Cauchy--Schwarz 的等号要求 $r$ 在正权下几乎处处恒定，这在非退化区间不可能，故第二个不等式严格。
+\exercise{5.2-14}{293}
+半径 $R$ 的球体，密度为 $1/|PP_0|$，$P_0$ 距球心 $r_0>R$，求质量。
+\sol 以球心为原点，极轴指向 $P_0$。固定球壳半径 $r>0$，角积分
+$2\pi\int_{-1}^1(r_0^2+r^2-2r_0ru)^{-1/2}du=4\pi/r_0$（因 $r<r_0$）。乘 $r^2dr$ 积分得 $4\pi R^3/(3r_0)$。无奇点，$r=0$ 由连续延拓解释。
+\par\noindent\textbf{独立复核补注} 角积分的原函数为 $-\sqrt{r_0^2+r^2-2r_0ru}/(r_0r)$；上下端差为 $[(r_0+r)-(r_0-r)]/(r_0r)=2/r_0$，再乘 $2\pi$ 得球壳角积分。$r_0>R$ 保证距离统一正下界。
+\exercise{5.2-15}{293}
+正曲线 $y=f(x)$ 下方从0截至 $x=b$ 的区域绕 $x$ 轴旋转，要求形心横坐标为 $4b/5$，求曲线。
+\sol 按条件对每个 $b>0$ 成立理解。令 $H(b)=\int_0^bf^2$，则 $\int_0^bxf(x)^2dx=(4b/5)H(b)$。求导得 $bH'=4H$，所以 $H=Cb^4$，$f(x)=Kx^{3/2}$（$K>0$），代回形心比确为 $4/5$。若只对一个固定端点 $B$ 要求，则仅有一个积分约束，不能唯一确定曲线；例如在 $[0,b]$ 内给 $f^2=K^2x^3$ 增添任意足够小且支撑远离0、满足 $\int_0^b(x-4b/5)h(x)dx=0$ 的非零扰动，仍满足条件。
+\par\noindent\textbf{独立复核补注} 形心条件对所有 $b>0$ 成立时，求导得 $b f(b)^2=(4/5)H(b)+(4b/5)f(b)^2$，即 $bH'=4H$，正解为 $H=Cb^4$。由 $H'=4Cb^3$ 恢复 $f=2\sqrt C\,b^{3/2}$。
+\exercise{5.2-16}{293}
+曲线 $y^2+z^4-z^3=0$ 绕 $z$ 轴旋转一周生成均匀立体，求形心。
+\sol 非孤立部分 $0\le z\le1,y^2=z^3(1-z)$，水平截面积 $\pi z^3(1-z)$。由对称性 $\bar x=\bar y=0$，$\bar z=\int_0^1z^4(1-z)dz/\int_0^1z^3(1-z)dz=(1/30)/(1/20)=2/3$。
+\par\noindent\textbf{独立复核补注} 由 $y^2=z^3(1-z)\ge0$ 得非孤立可行区间 $[0,1]$。体积为 $\pi/20$，关于底面的第一矩为 $\pi/30$，两者相除为 $2/3$。
+\exercise{5.2-17}{293}
+密度常数 $\mu$、半径 $R$ 的球体，求绕一条切线的转动惯量。
+\sol 球质量 $M=4\pi\mu R^3/3$。过球心平行轴惯量为 $2\mu(4\pi R^5/15)=2MR^2/5$；平行轴定理（平移展开，奇一次矩为零）再加 $MR^2$，得 $7MR^2/5=28\pi\mu R^5/15$。
+\par\noindent\textbf{独立复核补注} 平行轴定理适用因为球心是均匀球的质心；展开到切轴的距离平方时一次矩为0，剩余增量恰为 $MR^2$。若密度单位为质量每体积，则结果量纲为质量乘长度平方。
+\exercise{5.2-18}{293}
+$1-z=\sqrt{x^2+y^2},x=z,x=0$ 所围有界立体绕 $z$ 轴惯量。
+\sol 取单位密度（若密度为常数 $\mu$ 则乘 $\mu$）。区域 $0\le x\le z\le1-\rho$，柱坐标 $-\pi/2\le\phi\le\pi/2,0\le\rho\le(1+\cos\phi)^{-1}$。积分 $\int\rho^3[1-\rho(1+\cos\phi)]d\rho d\phi=\frac1{20}\int_{-\pi/2}^{\pi/2}(1+\cos\phi)^{-4}d\phi$。置 $t=\tan(\phi/2)$，得 $\frac1{160}\int_{-1}^1(1+t^2)^3dt=6/175$。
+\par\noindent\textbf{独立复核补注} 径向积分为 $[20(1+\cos\phi)^4]^{-1}$，半角代换后 $\int_{-1}^1(1+t^2)^3dt=2(1+1+3/5+1/7)=192/35$，乘 $1/160$ 得 $6/175$。
+\exercise{5.2-19}{293}
+坑上部为半径、高均为 $a$ 的圆柱，下部为半径 $a$ 的半球，土密度 $\mu=\rho^2/a^2$（$\rho$ 为距轴距离）。求将土挖至地面的功。
+\sol 按理想准静态提升模型，深度 $d$ 处提升距离为 $d$，重力加速度为 $g$。横截面半径 $R(d)=a$ 于 $[0,a]$，$R(d)=\sqrt{a^2-(d-a)^2}$ 于 $[a,2a]$。功为
+$W=\pi g/(2a^2)\int_0^{2a}dR(d)^4dd$。第一段为 $a^6/2$，第二段置 $t=(d-a)/a$ 得 $a^6\int_0^1(1+t)(1-t^2)^2dt=7a^6/10$，故 $W=3\pi ga^4/5$。不含破土、摩擦、设备能耗。
+\par\noindent\textbf{独立复核补注} 固定深度的质量面密度积分为 $2\pi\int_0^{R(d)}\rho^3/a^2\,d\rho=\pi R(d)^4/(2a^2)$。下半球的无量纲积分为 $8/15+1/6=7/10$；与圆柱贡献 $1/2$ 相加得 $6/5$。
+\exercise{5.2-20}{293}
+均匀圆锥高 $h>0$、半顶角 $0<\alpha<\pi/2$，求对位于顶点质量 $m$ 的质点的引力。
+\sol 设体密度 $\mu$，顶点为原点，轴正向指向底面。对称性消去横向分量。球坐标 $0\le\theta\le\alpha,0\le r\le h/\cos\theta$，引力轴向分量为
+$2\pi Gm\mu\int_0^\alpha\cos\theta\sin\theta d\theta\int_0^{h/\cos\theta}dr=2\pi Gm\mu h(1-\cos\alpha)$。
+奇点处力元大小的绝对积分有限（径向 $r^{-2}$ 与体积因子抵消），故对称及换序合法。若原书省略引力常数，取 $G=1$。
+
+\par\noindent\textbf{独立复核补注} 固定极角时力元的轴向分量乘 $\cos\theta$，径向积分长度为 $h/\cos\theta$，两者恰消去。由于 $\alpha<\pi/2$，上限有界，且绝对积分在原点附近有限，因此横向分量的对称抵消合法。
+% SOURCE-PART chapter05-5.3-examples-01-14.tex 3d81324c78b8ab213c2c1f085af392c64d02fc98
+% 印刷294--303页（PDF301--310），按原书编号重述，独立解析。
+\section{第一型曲线与曲面积分}
+\ex{1}{294}
+求 $x^2+y^2=z,\ y=x\tan z$ 从原点到第一卦限点 $(a,b,c)$ 的弧长。
+\sol 对原点出发且始终在第一卦限的分支，取 $x=t\cos t^2,y=t\sin t^2,z=t^2$，$0\le t\le\sqrt c$，速度模为 $1+2t^2$，故 $L=\sqrt c(3+2c)/3$。原式含 $\tan z$，从原点连续到达第一处极点以前须 $0<c<\pi/2$；若允许跨过极点，应将方程改为 $y\cos z=x\sin z$ 并指定连续延拓分支。仅说终点在第一卦限不足以保证原式的连通性。
+\par\noindent\textbf{独立复核补注} 参数速度平方为 $(\cos t^2-2t^2\sin t^2)^2+(\sin t^2+2t^2\cos t^2)^2+4t^2=(1+2t^2)^2$，故弧长积分为 $[t+2t^3/3]_0^{\sqrt c}$。终点还须满足 $a=\sqrt c\cos c,b=\sqrt c\sin c$ 才位于所选分支。
+\ex{2}{295}
+求 $\int_\Gamma [(x+2)^2+(y-3)^2]/[(x-1)^2+(y-1)^2+z^2]\,ds$，其中 $\Gamma:\ x^2+y^2+z^2=a^2,\ x+y=0$，$a>0$。
+\sol 分母恒为 $a^2+2$。圆周参数 $(x,y,z)=(a\cos t/\sqrt2,-a\cos t/\sqrt2,a\sin t)$，$ds=a\,dt$。一次项积分为零，$x^2+y^2=a^2\cos^2t$，故结果 $\pi a(a^2+26)/(a^2+2)$。
+\par\noindent\textbf{独立复核补注} 分母展开为 $x^2+y^2+z^2-2(x+y)+2=a^2+2$；分子为 $a^2\cos^2t+4x-6y+13$，一次项整周积分为0。
+\ex{3}{295--296}
+求 $\int_\Gamma(x^3+2xy^2)ds$，$\Gamma$ 为单位球与平面 $x+y+z=1$ 的交圆。
+\sol 圆周在全部坐标置换下不变，弧长测度也不变；故六个 $xy^2$ 型单项式的积分相同，三个纯三次项的积分相同。由此所求等于 $\frac13\int_\Gamma(x+y+z)(x^2+y^2+z^2)ds$。圆半径 $\sqrt{2/3}$，故答案 $2\pi\sqrt{2/3}/3$。这里使用完整置换对称，而非仅循环置换。
+\par\noindent\textbf{独立复核补注} 展开 $(x+y+z)(x^2+y^2+z^2)$，得到三个纯三次项及六个混合项；由置换不变性，积分恰为 $3\int(x^3+2xy^2)ds$。交平面距原点 $1/\sqrt3$，故圆半径 $\sqrt{2/3}$。
+\ex{4}{296}
+求圆柱面 $x^2+y^2=ax$ 在球 $x^2+y^2+z^2\le a^2$ 内的面积（$a>0$）。
+\sol 取 $x=a(1+\cos t)/2,y=a\sin t/2$，$0\le t<2\pi$，投影弧长元 $(a/2)dt$，竖向范围 $|z|\le a|\sin(t/2)|$。圆柱的竖向参数与圆周切向正交，故面积为 $a^2\int_0^{2\pi}|\sin(t/2)|dt=4a^2$。无需使用在投影边界发散的图面导数；原书方法1的中间式多写了因子2，结果本身正确。
+\par\noindent\textbf{独立复核补注} 参数化圆柱面 $(a(1+\cos t)/2,a\sin t/2,z)$ 的两个切向量正交，叉积模恒为 $a/2$。竖向区间长度为 $2a|\sin(t/2)|$；参数接缝和两端退化点均零面积。
+\ex{5}{296--297}
+双纽线 $L:(x^2+y^2)^2=a^2(x^2-y^2)$，$a>0$，右叶绕 $x$ 轴旋转所得曲面 $S$。求 (1) $\int_L |x|(x^2-y^2)/(x^2+y^2)ds$；(2) $S$ 面积；(3) $\int_Sx^2dS$。
+\sol 第一象限弧取 $r=a\sqrt{\cos2t},0\le t\le\pi/4$，弧长元 $ds=a^2dt/r$。端点 $r=0$ 的弧长奇性为可积的平方根型，原商可赋0（绝对值不超过 $|x|$）。
+(1) 四象限对称给 $4a^2\int_0^{\pi/4}\cos2t\cos t\,dt=4\sqrt2a^2/3$。
+(2) 只旋转第一象限弧即覆盖右叶旋转面一次，面积 $2\pi\int y\,ds=2\pi a^2\int_0^{\pi/4}\sin t\,dt=\pi a^2(2-\sqrt2)$，不能再乘2。
+(3) $2\pi\int x^2y\,ds=2\pi a^4\int_0^{\pi/4}\cos2t\cos^2t\sin t\,dt=\pi a^4(2+\sqrt2)/15$。
+\par\noindent\textbf{独立复核补注} 由 $r^2=a^2\cos2t$ 得 $r'=-a^2\sin2t/r$，故 $r'^2+r^2=a^4/r^2$。第(3)问置 $u=\cos t$，积分变成 $2\pi a^4\int_{1/\sqrt2}^1(2u^4-u^2)du$，核对结果。
+\ex{6}{297}
+求八面体表面 $|x|+|y|+|z|=1$ 上 $\int[\tan(xy)+|y|]dS$。
+\sol $|xy|\le1/4$，正切无极点；反射 $x$ 消去奇项。坐标置换使三个绝对值的面积积分相等，故 $\int|y|dS=|S|/3$。八个等边三角形面各面积 $\sqrt3/2$，答案 $4\sqrt3/3$。
+\par\noindent\textbf{独立复核补注} 每个三角形的三边长为 $\sqrt2$，面积 $\sqrt3/2$；总面积 $4\sqrt3$。反射 $x\mapsto-x$ 保持面元且令 $\tan(xy)$ 变号，正切在整个表面无奇点。
+\ex{7}{297--298}
+求球面 $x^2+y^2+z^2=2(x+y+z)$ 上 $\int(x^2+2y^2-z^2)dS$。
+\sol 球心 $(1,1,1)$，半径 $\sqrt3$，面积 $12\pi$。平移后 $y=1+v$，$\int v\,dS=0$，且 $\int v^2dS=(3/3)12\pi=12\pi$，故 $\int y^2dS=24\pi$。坐标置换后原积分为 $2\int y^2dS=48\pi$。原书代入球面方程时将 $(2/3)(x^2+y^2+z^2)$ 错化为 $(2/3)(x+y+z)$，漏了因子2，故其 $24\pi$ 不是原题答案。
+\par\noindent\textbf{独立复核补注} 另一校验：置换对称给原积分等于 $(2/3)\int(x^2+y^2+z^2)dS$，由球面方程为 $(4/3)\int(x+y+z)dS$；坐标平均均为1，故为 $48\pi$。
+\ex{8}{298}
+$f(P)=(1-\|P\|^2)_+$，求平面 $x+y+z=t$ 上 $I(t)=\int f\,dS$。
+\sol 平面距原点 $|t|/\sqrt3$。若 $|t|\ge\sqrt3$ 则积分为0。否则在平面正交坐标中，以垂足为中心，$R^2=1-t^2/3$，径向被积式 $R^2-r^2$，故 $I=2\pi\int_0^R(R^2-r^2)rdr=\pi(3-t^2)^2/18$。切点为零面积，分段连续。
+\par\noindent\textbf{独立复核补注} 平面内正交坐标 $Q$ 满足 $\|P\|^2=t^2/3+\|Q\|^2$，所以积分仅支持在半径 $R$ 的圆盘。径向积分为 $\pi R^4/2$，在 $|t|=\sqrt3$ 连续趋0。
+\ex{9}{298--299}
+求椭球面 $x^2/a^2+y^2/b^2+z^2/c^2=1$ 上原点到各切平面距离 $d(P)$ 的面积积分（$a,b,c>0$）。
+\sol 记 $D=\operatorname{diag}(a^{-2},b^{-2},c^{-2})$，单位外法线 $n=DP/\|DP\|$。由于 $P^{\mathsf T}DP=1$，切平面距原点 $d=1/\|DP\|=P\cdot n$。散度定理给 $\int d\,dS=\int_{\Omega}\operatorname{div}P\,dV=3|\Omega|=4\pi abc$。也可由椭球上线性变换 $P=Lq$ 的面积因子 $abc\|L^{-1}q\|$ 与 $d$ 直接抵消。
+\par\noindent\textbf{独立复核补注} 令 $L=\operatorname{diag}(a,b,c)$，球面单位法向为 $q$，线性变换的面积因子为 $|\det L|\|L^{-\mathsf T}q\|$；而椭球切面距离为 $\|L^{-\mathsf T}q\|^{-1}$。两者抵消后积分为 $abc\int_{S^2}1\,dS$。
+\ex{10}{299--300}
+$f=2x^4-y^4+3z^4+x^2y^2-2x^2z^2+y^2z^2$，求半径2、球心原点的球面上 $\int f\,dS$。
+\sol 由置换对称，三个混合项系数之和0，纯四次项系数和4。半径 $R$ 球面以 $x$ 为极轴，球带面积元 $2\pi R\,dx$，所以 $\int x^4dS=2\pi R\int_{-R}^Rx^4dx=4\pi R^6/5$。取 $R=2$ 乘4，得 $1024\pi/5$。
+\par\noindent\textbf{独立复核补注} 混合项消失的原因是三个混合矩相同且系数相加为0，而非每个混合矩自身为0。球带法给四次矩随半径按 $R^6$ 缩放，与四次被积式及二维面积量纲一致。
+\ex{11}{300--301}
+椭球面 $x^2+y^2+z^2-yz=1$ 上求切平面与 $xy$ 平面垂直的点的轨迹 $C$，以及 $C$ 上方曲面 $\Sigma$ 上
+$\int_\Sigma (x+\sqrt3)|y-2z|/\sqrt{4+y^2+z^2-4yz}\,dS$。
+\sol 法向量 $(2x,2y-z,2z-y)$ 非零，垂直条件为 $y=2z$，与原椭球联立即 $C$。上方分支为 $z=y/2+\sqrt{1-x^2-3y^2/4}$，投影 $D:x^2+3y^2/4\le1$。原法向量模平方在椭球上等于 $4+y^2+z^2-4yz$，因此 $|n_z|dS=dxdy$，其中 $n$ 为单位法线；投影内部合法，边界曲线零面积。积分化为 $\int_D(x+\sqrt3)dxdy=2\pi$，奇项消失。
+\par\noindent\textbf{独立复核补注} 原法向量模平方为 $4x^2+5y^2+5z^2-8yz=4+y^2+z^2-4yz$，利用了椭球方程。在上方分支 $2z-y>0$ 于投影内部，故投影面积公式可用；投影椭圆半轴为 $1,2/\sqrt3$。
+\ex{12}{301--302}
+$\Sigma:z=(x^2+y^2)/2$ 位于 $x^2+y^2+4z^2\le2$ 内，证明 $\frac{2\pi}{3}(2-\sqrt2/2)<\int_\Sigma\sqrt{x+y+2z+1}\,dS\le3\pi/2$。
+\sol 投影为单位圆盘，面积元 $\sqrt{1+x^2+y^2}dxdy$，总面积 $2\pi(2\sqrt2-1)/3$。根号内为 $(x+1/2)^2+(y+1/2)^2+1/2$，仅一投影点取最小，故下界严格。令 $A=1+x^2+y^2+x+y,B=1+x^2+y^2$，Cauchy--Schwarz 给 $\int_D\sqrt{AB}\le\sqrt{\int_D A\int_D B}=3\pi/2$，两积分相等来自奇对称。实际上上界也严格，因为 $A,B$ 不成常数比例。
+\par\noindent\textbf{独立复核补注} 曲面面积为 $2\pi\int_0^1r\sqrt{1+r^2}dr=2\pi(2\sqrt2-1)/3$。乘根号下界 $1/\sqrt2$ 得题设下界；上界中 $\int_D A=\int_D B=3\pi/2$，两正函数不成比例，故不能取等。
+\ex{13}{302}
+雪堆侧面 $z=h(t)-2(x^2+y^2)/h(t)$，$z\ge0$，体积减少速率为侧面积的0.9倍，初高130厘米，求融尽时间（小时）。
+\sol 在 $h>0$ 时底半径 $h/\sqrt2$，体积 $V=2\pi\int_0^{h/\sqrt2}(h-2r^2/h)rdr=\pi h^3/4$；侧面积 $S=2\pi\int_0^{h/\sqrt2}\sqrt{1+16r^2/h^2}\,rdr=13\pi h^2/12$。由 $V'=-0.9S$ 得 $h'=-13/10$，故 $h=130-13t/10$ 至首次为0，即100小时。仅在 $h>0$ 约去 $h^2$，融尽后不延拓负高度。
+\par\noindent\textbf{独立复核补注} 侧面积积分置 $u=1+16r^2/h^2$，范围 $[1,9]$，得 $2\pi(h^2/32)(2/3)(27-1)=13\pi h^2/12$。体积导数为 $3\pi h^2 h'/4$，所以高度下降速率为常数。
+\ex{14}{302--303}
+证明均匀薄球壳对外部质点的引力等效于球壳全部质量集中在球心。
+\sol 球壳半径 $R$、面密度 $\sigma$，质点质量 $m$，位置 $P=ae_z$，$a>R$。先算 $J(a)=\int_S|P-Q|^{-1}dS=2\pi R^2\int_{-1}^1(a^2+R^2-2aRu)^{-1/2}du=4\pi R^2/a$。因质点距球面正，任意局部紧参数区间内导数可由常数支配，故轴向力 $Gm\sigma J'(a)=-4\pi Gm\sigma R^2/a^2$；横向分量由反射消失。总质量 $M=4\pi R^2\sigma$，即 $-GMm e_z/a^2$。原书力元分母的印刷减号应为 $x^2+y^2+(z-a)^2$，且显式保留质量与面密度。
+
+\par\noindent\textbf{独立复核补注} 角积分的原函数为 $-\sqrt{a^2+R^2-2aRu}/(aR)$，上下端差为 $2/a$。对外部点 $a>R$ 可在任意局部紧参数区间内对势积分求导，所得负号表示沿轴指向球心。
+% SOURCE-PART chapter05-5.3-exercises-01-21.tex 8afbebc6cb9ce0c36135457691751e4158af961d
+% 印刷303--304页（PDF310--311）；独立解析。
+\section*{习题5.3及独立解析}
+\addcontentsline{toc}{section}{习题5.3及独立解析}
+\exercise{5.3-1}{303}
+求 $y^2=x^2(1-4x)/3,\ y>0,\ 0\le x\le1/4$ 的弧长。
+\sol 对内点 $y=x\sqrt{(1-4x)/3}$，$y'=(1-6x)/\sqrt{3(1-4x)}$，故 $ds=(2-6x)dx/\sqrt{3(1-4x)}$。置 $u=\sqrt{1-4x}$，得 $L=(2\sqrt3)^{-1}\int_0^1(1/2+3u^2/2)du=1/(2\sqrt3)$。端点由反常积分极限处理，是否包含端点不改变弧长。
+\par\noindent\textbf{独立复核补注} 由 $1+y'^2=[3(1-4x)+(1-6x)^2]/[3(1-4x)]=(2-6x)^2/[3(1-4x)]$，且分子正，可直接取平方根。端点 $x=1/4$ 的奇性为 $(1-4x)^{-1/2}$，可积。
+\exercise{5.3-2}{303}
+圆 $x^2+y^2=2(x+y)$ 上求 $\int(2x^2+3y^2)ds$。
+\sol 圆心 $(1,1)$，半径 $\sqrt2$，每个坐标平方的弧长平均均为 $1+2/2=2$（一次项抵消），结果 $20\pi\sqrt2$。
+\exercise{5.3-3}{303}
+求圆柱 $x^2+y^2=x$ 与锥面 $z=\sqrt{x^2+y^2}$ 的交线 $L$ 上 $\int_L(x^3+z)ds$。
+\sol 单次参数化 $x=\cos^2t,y=\sin t\cos t,z=\cos t$，$-\pi/2\le t\le\pi/2$，$ds=\sqrt{1+\sin^2t}dt$。由 $u=\sin t$ 得 $z$ 项为 $\sqrt2+\ln(1+\sqrt2)$。$x^3$ 项为 $\int_{-1}^1(1-u^2)^{5/2}\sqrt{1+u^2}du$，再以 $v=u^2$ 变换，Euler 型超几何积分给
+\[
+ I=\sqrt2+\ln(1+\sqrt2)+\frac{5\pi}{16}\,{}_2F_1(-1/2,1/2;4;-1).
+\]
+此为精确特殊函数值；也可用上述无奇异有限积分计算，不把非初等积分误作初等积分。Euler 表示中 Beta 因子为 $B(1/2,7/2)=5\pi/16$。
+\par\noindent\textbf{独立复核补注} 参数速度平方为 $\sin^22t+\cos^22t+\sin^2t=1+\sin^2t$。端点同为原点但内部参数单射。超几何表示的积分为 $\int_0^1v^{-1/2}(1-v)^{5/2}(1+v)^{1/2}dv$，其 Beta 参数为 $1/2,7/2$，两端均收敛。
+\exercise{5.3-4}{303}
+求半径 $R>0$ 球面第一卦限部分边界曲线的均匀质心。
+\sol 边界由三个四分之一大圆弧组成，总长 $3\pi R/2$。每个坐标在两条弧上的一阶矩各为 $R^2\int_0^{\pi/2}\cos t\,dt=R^2$，第三条为0，故质心三坐标均为 $4R/(3\pi)$。边界交点不重复贡献质量。
+\par\noindent\textbf{独立复核补注} 每个坐标仅在两条大圆弧上非零，故该坐标的一阶弧长矩为 $2R^2$；除以总长 $3\pi R/2$ 得 $4R/(3\pi)$。这里不是球面面积质心。
+\exercise{5.3-5}{303}
+求星形线柱面 $x^{2/3}+y^{2/3}=1$ 位于 $z=0$ 与 $z=xy$ 之间的面积。
+\sol 实数幂按立方根平方理解。取 $x=\cos^3t,y=\sin^3t$，弧长元 $3|\sin t\cos t|dt$，竖向高度 $|xy|$。由四象限对称，面积 $12\int_0^{\pi/2}\cos^4t\sin^4t\,dt=9\pi/64$。尖点为零弧长集，不影响面积。
+\par\noindent\textbf{独立复核补注} 柱面面积元为平面星形线弧长元乘竖向长度；当 $xy<0$ 时仍须取绝对高度 $|xy|$。利用 $\cos^4t\sin^4t=\sin^42t/16$，角积分为 $3\pi/256$，乘12 得 $9\pi/64$。
+\exercise{5.3-6}{303}
+$\Gamma:x^2+y^2+z^2=4,\ x+y+z=1$，求 $\int_\Gamma(xy+yz+zx)ds$。
+\sol 被积式恒为 $(1-4)/2=-3/2$；圆半径 $\sqrt{4-1/3}=\sqrt{11/3}$。故答案 $-3\pi\sqrt{11/3}$。
+\exercise{5.3-7}{303}
+求球面 $x^2+y^2+z^2=a^2$ 在柱面 $x^2/a^2+y^2/b^2\le1$ 内的面积，$0<b\le a$。
+\sol 以极角 $\phi$ 表示投影，径向上界 $r_0=ab/\sqrt{b^2\cos^2\phi+a^2\sin^2\phi}$。两半球面积合计 $2a\int_0^{2\pi}(a-\sqrt{a^2-r_0^2})d\phi$。由四象限对称及 $u=\cos\phi$，
+$\int_0^{2\pi}\sqrt{a^2-r_0^2}d\phi=4a\arcsin(\sqrt{a^2-b^2}/a)$。
+故面积为 $8a^2\arcsin(b/a)$，$b=a$ 时由直接全球面积或连续延拓得到 $4\pi a^2$。
+\par\noindent\textbf{独立复核补注} 对于 $b<a$，第一象限中 $\sqrt{a^2-r_0^2}=a\sqrt{a^2-b^2}\sin\phi/\sqrt{b^2\cos^2\phi+a^2\sin^2\phi}$，令 $u=\cos\phi$ 后得到反正弦积分。$b=a$ 时应直接使用全球面积，避免中间式的零因子除法。
+\exercise{5.3-8}{303}
+半径 $R>0$ 球 $A$ 表面上有半径 $0<r<2R$ 的球 $B$ 的球心，求 $B$ 位于 $A$ 内的球面面积及其最大值。
+\sol 以 $B$ 心为原点、指向 $A$ 心为极轴。$B$ 面上距 $A$ 心平方为 $R^2+r^2-2Rr\cos\theta$，故球冠条件 $\cos\theta\ge r/(2R)$。面积 $S(r)=2\pi r^2(1-r/(2R))$，导数 $2\pi r(2-3r/(2R))$，唯一最大在 $r=4R/3$，值 $32\pi R^2/27$。
+\par\noindent\textbf{独立复核补注} 球冠高度为 $r(1-r/(2R))$，面积为 $2\pi r$ 乘冠高；两端 $r\downarrow0,r\uparrow2R$ 面积均趋0，唯一驻点 $4R/3$ 处为全局最大。
+\exercise{5.3-9}{303}
+求单位球面上 $\int(ax+by+cz)^2dS$。
+\sol 反射消去混合项，$\int x^2dS=\int y^2dS=\int z^2dS=4\pi/3$，故结果 $4\pi(a^2+b^2+c^2)/3$。
+\exercise{5.3-10}{303}
+球面 $x^2+y^2+z^2=t^2$ 上，$z\ge\sqrt{x^2+y^2}$ 时 $f=x^2+y^2$，否则 $f=0$，求 $\int f\,dS$。
+\sol 当 $t\ne0$，球坐标半径 $|t|$，有效极角 $0\le\theta\le\pi/4$，故 $2\pi t^4\int_0^{\pi/4}\sin^3\theta\,d\theta=\pi t^4(8-5\sqrt2)/6$。$t=0$ 为退化点面，按零面积或连续延拓取0。
+\par\noindent\textbf{独立复核补注} 角积分为 $[-\cos\theta+\cos^3\theta/3]_0^{\pi/4}=2/3-5\sqrt2/12$，乘 $2\pi t^4$ 得结果。半径为 $|t|$，四次幂使公式对负 $t$ 同样成立。
+\exercise{5.3-11}{303}
+椭球 $x^2/2+y^2/2+z^2=1$ 的上半面，$\rho(P)$ 为原点到切平面距离，求 $\int z/\rho(P)dS$。
+\sol $\rho^{-1}=\sqrt{(x^2+y^2)/4+z^2}$，在 $z>0$ 的图面上 $dS=\rho^{-1}dxdy/z$。积分化为半径 $\sqrt2$ 圆盘上的 $\int(1-(x^2+y^2)/4)dxdy=3\pi/2$。赤道零面积，投影退化不影响结果。
+\par\noindent\textbf{独立复核补注} 椭球方程给 $z^2=1-(x^2+y^2)/2$，故 $\rho^{-2}=1-(x^2+y^2)/4$。投影后积分为 $2\pi\int_0^{\sqrt2}(1-r^2/4)r\,dr=3\pi/2$，无剩余赤道奇性。
+\exercise{5.3-12}{303}
+求圆锥面 $z=\sqrt{x^2+y^2}$ 在平面 $x+y+2z=1,2$ 之间的部分上 $\int dS/z$。
+\sol 参数 $(r\cos\phi,r\sin\phi,r)$，$dS=\sqrt2 r\,dr\,d\phi$，$r\in[1/A,2/A]$，$A=2+\cos\phi+\sin\phi\ge2-\sqrt2>0$。结果 $\sqrt2\int_0^{2\pi}A^{-1}d\phi=2\pi$；末式平移角度后用半角正切换元 $\int_0^{2\pi}(a+b\cos t)^{-1}dt=2\pi/\sqrt{a^2-b^2}$（$a>|b|$）。
+\par\noindent\textbf{独立复核补注} 半角换元可先将角度平移至 $2+\sqrt2\cos t$，再分段换元覆盖完整周期，得 $2\int_{\mathbb R}[(2+\sqrt2)+(2-\sqrt2)u^2]^{-1}du=\sqrt2\pi$；外乘 $\sqrt2$ 后为 $2\pi$。
+\exercise{5.3-13}{303--304}
+求半径 $a>0$ 球面的第一卦限上 $\int xyz(y^2z^2+z^2x^2+x^2y^2)dS$。
+\sol 由坐标置换，对三个单项式积分相同。球面投影到 $xy$ 平面，$dS=a\,dxdy/z$，故 $\int xy^3z^3dS=a\int_{x,y\ge0,x^2+y^2\le a^2}xy^3(a^2-x^2-y^2)dxdy$。令 $u=x^2,v=y^2$，得 $a/4\int_{u,v\ge0,u+v\le a^2}v(a^2-u-v)dudv=a^9/96$，总值 $a^9/32$。赤道取极限即可。
+\par\noindent\textbf{独立复核补注} 在 $u+v\le a^2$ 的三角域，先积 $u$ 得 $v(a^2-v)^2/2$，再积 $v$ 得 $a^8/24$；外乘 $a/4$ 和三个对称项，即 $a^9/32$。
+\exercise{5.3-14}{304}
+椭球 $x^2/a^2+y^2/b^2+z^2/c^2=1$ 上半面，外单位法线方向余弦 $(\alpha,\beta,\gamma)$，求 $\int z(\alpha x/a^2+\beta y/b^2+\gamma z/c^2)dS$（$a,b,c>0$）。
+\sol 令 $N=(x/a^2,y/b^2,z/c^2)$。被积式为 $z\|N\|$，图面面积元为 $c^2\|N\|dxdy/z$。投影椭圆上 $\|N\|^2=x^2/a^4+y^2/b^4+(1-x^2/a^2-y^2/b^2)/c^2$。利用椭圆面积 $\pi ab$、平方矩 $\pi a^3b/4,\pi ab^3/4$，得
+$\pi ab(1/2+c^2/(4a^2)+c^2/(4b^2))$。
+\par\noindent\textbf{独立复核补注} 上半面 $z>0$ 时外法线第三分量为 $z/(c^2\|N\|)$，故 $dS=c^2\|N\|dxdy/z$。乘原被积式后投影被积函数 为 $c^2\|N\|^2$，并在投影边界有连续延拓。
+\exercise{5.3-15}{304}
+$f=a_1x^4+a_2y^4+a_3z^4+3a_4x^2y^2+3a_5y^2z^2+3a_6x^2z^2$，求单位球面上的积分。
+\sol 球带公式得 $\int x^4dS=4\pi/5$，置换对称给其余两纯矩。由 $\int(x^2+y^2+z^2)^2dS=4\pi$，得各混合矩为 $4\pi/15$。所以 $\int f\,dS=(4\pi/5)\sum_{k=1}^6a_k$。
+\par\noindent\textbf{独立复核补注} 记纯矩 $A=4\pi/5$、混合矩 $B$，则 $3A+6B=4\pi$，故 $B=4\pi/15$。题设混合项系数含3，乘后与纯矩的系数一致。
+\exercise{5.3-16}{304}
+椭圆 $x^2+3y^2=1,z=0$ 绕 $y$ 轴旋转生成椭球，$S$ 为 $z\ge0$ 部分，$d$ 为原点到切平面距离，$(\lambda,\mu,\nu)$ 为外单位法向余弦。求 (1) $\int_S z/d\,dS$；(2) $\int_S z(\lambda x+3\mu y+\nu z)dS$。
+\sol 椭球方程 $x^2+3y^2+z^2=1$，两被积式相同，均为 $z\sqrt{x^2+9y^2+z^2}$。应用习题14的图面计算，取 $a=c=1,b=1/\sqrt3$，两积分均为 $\sqrt3\pi/2$。
+\par\noindent\textbf{独立复核补注} 将 $a=c=1,b=1/\sqrt3$ 代入习题14的公式，括号为 $1/2+1/4+3/4=3/2$，乘 $\pi/\sqrt3$ 得 $\sqrt3\pi/2$。单位外法向的定义保证 $\lambda x+3\mu y+\nu z=\sqrt{x^2+9y^2+z^2}$。
+\exercise{5.3-17}{304}
+$f$ 连续，证单位球面上的 $\int f(ax+by+cz)dS=2\pi\int_{-1}^1f(\sqrt{a^2+b^2+c^2}\,u)du$，并求 $\int(2x+3y+6z)^{2/3}dS$。
+\sol 若系数向量非零，正交变换以该单位向量为极轴，面积元对方位角积分后为 $2\pi du$；若为零，双方均为 $4\pi f(0)$。第二问按实立方根平方，系数模7，结果 $2\pi7^{2/3}\int_{-1}^1|u|^{2/3}du=12\pi7^{2/3}/5$。
+\par\noindent\textbf{独立复核补注} 对任意连续 $f$，球面测度在正交变换下不变，沿系数向量方向的坐标分布为常密度 $2\pi$；第二问负数底数的 $2/3$ 次幂按实立方根平方，故 $\int_{-1}^1|u|^{2/3}du=6/5$。
+\exercise{5.3-18}{304}
+两球 $x^2+y^2+z^2\le R^2$ 与 $x^2+y^2+z^2\le2Rz$ 的公共体积为 $5\pi/12$，求第一球表面位于第二球内的面积。
+\sol 两球半径同为 $R$、心距 $R$，交平面 $z=R/2$，公共体积为两个同样的高 $R/2$ 球冠体积之和。即 $2\pi\int_{R/2}^R(R^2-z^2)dz=5\pi R^3/12$，故 $R=1$。所求球冠面积为 $2\pi R(R-R/2)=\pi$。
+\par\noindent\textbf{独立复核补注} 在第一球表面，第二球不等式化为 $R^2\le2Rz$，即 $z\ge R/2$。共同体积的两个球冠相等，由心距和半径相同得到；所求仅是第一球一个球冠面积而非两者之和。
+\exercise{5.3-19}{304}
+半径 $R$ 的圆柱上钻半径 $0<r\le R$ 的贯穿圆孔，两轴垂直相交。证原大圆柱面被孔截去的面积 $S=8r^2\int_0^1(1-v^2)/\sqrt{(1-v^2)(1-m^2v^2)}\,dv$，$m=r/R$；并用题给完全椭圆积分 $K,E$ 表示。
+\sol 大圆柱轴为 $z$，孔轴为 $x$。大圆柱两面 $x=\pm\sqrt{R^2-y^2}$，投影条件 $y^2+z^2\le r^2$，面积因子 $R/\sqrt{R^2-y^2}$。两面、$y$ 对称及竖直高度合计 $S=8R\int_0^r\sqrt{r^2-y^2}/\sqrt{R^2-y^2}dy$，置 $y=rv$ 即第一式。当 $m<1$，定义
+$K=\int_0^1[(1-v^2)(1-m^2v^2)]^{-1/2}dv,\ E=\int_0^1\sqrt{(1-m^2v^2)/(1-v^2)}dv$。
+利用 $r^2(1-v^2)=R^2(1-m^2v^2)-(R^2-r^2)$，得 $S=8[R^2E-(R^2-r^2)K]$。当 $r=R$，第一式化为 $S=8R^2$；此时 $K$ 发散，第二式必须按 $m\uparrow1$ 的整体极限解释，不可直接写 $0\cdot\infty$。该极限由第一式的被积比值 $\sqrt{(1-v^2)/(1-m^2v^2)}\le1$ 及支配收敛保证。
+\par\noindent\textbf{独立复核补注} 当 $m\uparrow1$，第一式中比值 $\sqrt{(1-v^2)/(1-m^2v^2)}$ 在 $v<1$ 趋1且不超过1，故极限为 $8R^2$。这同时说明椭圆积分组合的整体极限存在，不需要分别对发散的 $K(1)$ 赋值。
+\exercise{5.3-20}{304}
+高度 $2h$、半径 $R$ 的均匀正圆柱面，求绕中央横截面一条直径的转动惯量。
+\sol 按题意为侧面薄壳，不含端盖。取面密度 $\sigma$，轴为 $x$ 轴，$P=(R\cos\theta,R\sin\theta,z)$，$-h\le z\le h$，$dS=R\,d\theta dz$。惯量 $\sigma R\int_0^{2\pi}\int_{-h}^h(R^2\sin^2\theta+z^2)dz\,d\theta=4\pi Rh\sigma(R^2/2+h^2/3)$。若以总质量 $M$ 表示，答案 $M(R^2/2+h^2/3)$。
+\par\noindent\textbf{独立复核补注} 侧面总质量 $M=4\pi Rh\sigma$；周向 $\sin^2\theta$ 的平均为 $1/2$，轴向 $z^2$ 的平均为 $h^2/3$。两项相加即惯量除以质量，量纲为长度平方。
+\exercise{5.3-21}{304}
+球面 $x^2+y^2+z^2=a^2$ 面密度为到 $xy$ 平面的距离，求其位于柱面 $x^2+y^2\le ax$ 内部分的重心（$a>0$）。
+\sol 上下半面对称使 $\bar z=0$。在两半面图面上 $dS=a\,dxdy/|z|$，乘面密度 $|z|$ 后均变为 $a\,dxdy$。投影为圆盘 $(x-a/2)^2+y^2\le a^2/4$，因此水平重心为该盘圆心。答案 $(a/2,0,0)$；赤道只在投影边缘点接触，不影响质量。
+
+\par\noindent\textbf{独立复核补注} 投影圆盘内除边缘点外 $|z|>0$，两面质量测度均为 $a\,dxdy$，总质量为 $2a\cdot\pi a^2/4=\pi a^3/2>0$；水平质心为投影盘圆心，竖直矩由反射抵消。
+% SOURCE-PART chapter05-comprehensive-01-23.tex 334686004f3734520dc5ce67ca3fea06be26ec20
+% 印刷304--306页（PDF311--313），按原书编号重述，独立解析。
+\section*{综合题5及独立解析}
+\addcontentsline{toc}{section}{综合题5及独立解析}
+\exercise{综合5-1}{304}
+求 $\iint_{x^2\le y\le4}\sqrt{\lfloor y-x^2\rfloor}\,dx\,dy$。
+\sol 取 $t=y-x^2$，Jacobian 为1，范围 $0\le t\le4,|x|\le\sqrt{4-t}$。按整数分段（端点零面积），答案为
+$\frac43\sum_{j=1}^3\sqrt j[(4-j)^{3/2}-(3-j)^{3/2}]$。
+\par\noindent\textbf{独立复核补注} 固定 $t$ 的截面宽度为 $2\sqrt{4-t}$，且 $t\in[j,j+1)$ 时取整为 $j$；$j=0$ 的积分为0，$t=4$ 仅为零面积边界。逐段积分 $2\sqrt j\int_j^{j+1}\sqrt{4-t}dt$ 即所给有限和。
+\exercise{综合5-2}{304}
+(1) 求单位圆盘上 $\int|(x+y)/\sqrt2-x^2-y^2|dA$；
+(2) 求 $y\ge x^2+1$ 上 $\int (x^4+y^2)^{-1}dA$。
+\sol (1) 旋转极角使 $(x+y)/\sqrt2=r\cos\theta$。$r^2-r\cos\theta$ 的有符号积分为 $\pi/2$，其负区绝对积分为
+$\int_{-\pi/2}^{\pi/2}\int_0^{\cos\theta}(r\cos\theta-r^2)rdrd\theta=\frac1{12}\int_{-\pi/2}^{\pi/2}\cos^4\theta d\theta=\pi/32$。故答案 $9\pi/16$。
+(2) 取 $x=\sqrt y\,t$，$-1<t<1,y\ge1/(1-t^2)$，由非负换序得
+$I=2\int_{-1}^1\sqrt{1-t^2}/(1+t^4)dt$。
+置 $t=\sin\theta$ 后再置 $s=\tan\theta$，得到 $4\int_0^\infty ds/(1+2s^2+2s^4)$。用缩放 $w=2^{1/4}s$ 及
+$\int_0^\infty dw/(w^4+Aw^2+1)=\pi/(2\sqrt{2+A})$（$A>-2$；先作 $w\mapsto1/w$，将两式相加，再置 $v=w-1/w$），得 $2\pi/[2^{1/4}\sqrt{2+\sqrt2}]$。此计算同时证明反常积分有限。
+\par\noindent\textbf{独立复核补注} 第二问 $x=\sqrt y\,t$ 时面积因子为 $\sqrt y$，分母为 $y^2(1+t^4)$；对 $y\ge(1-t^2)^{-1}$ 积分后为 $2\sqrt{1-t^2}/(1+t^4)$。因所有被积式非负，换序不预设收敛，最终有限值同时证明可积。
+\exercise{综合5-3}{305}
+设 $f(x,t)$ 的分子为 $\int_0^{\sqrt t}du\int_{u^2}^t\sin(y^2)dy$，分母为 $[(\frac2\pi\arctan(x/t^2))^x-1]\arctan(t^{3/2})$，求 $\lim_{t\downarrow0}\lim_{x\to+\infty} f(x,t)$。
+\sol 将分子中的积分哑变量改为 $u$，以区别外部自变量 $x$。固定 $t>0$，$\frac2\pi\arctan(x/t^2)=1-2t^2/(\pi x)+O(x^{-3})$，故内极限分母为 $(e^{-2t^2/\pi}-1)\arctan(t^{3/2})\ne0$。分子换序为 $\int_0^t\sqrt y\sin(y^2)dy=\frac27 t^{7/2}+O(t^{15/2})$。分母在 $t\downarrow0$ 时等价于 $-2t^{7/2}/\pi$，故二次极限为 $-\pi/7$。
+\par\noindent\textbf{独立复核补注} 内极限先固定 $t>0$，故 $O(x^{-3})$ 的常数允许依赖 $t$，不需要一致于 $t$。随后 $\sin(y^2)=y^2+O(y^6)$，积分余项为 $O(t^{15/2})$，与分母主阶 $t^{7/2}$ 相比可忽略。
+\exercise{综合5-4}{305}
+求 $\lim_{x\to\infty}x^4e^{-x^3}\int_0^x\int_0^{x-v}e^{u^3+v^3}du\,dv$。
+\sol 积分三角形关于 $u,v$ 对称，取 $u\ge v$ 半域再乘2。在半域置 $s=x^2(x-u),t=x^2v$，Jacobian 绝对值 $x^{-4}$，故归一化积分为两倍的 $\int e^{(x-s/x^2)^3+(t/x^2)^3-x^3}dsdt$，其中 $0\le t\le s,\ s\le x^3,\ t+s\le x^3$。固定 $s,t$ 在 $0\le t\le s$ 上时，域最终覆盖该点，指数趋 $-3s$。又因 $u\ge v\ge0,u+v\le x$，有 $u^3+v^3\le u^2(u+v)\le xu^2$，从而 $x^3-u^3-v^3\ge x^2(x-u)=s$。以 $e^{-s}\mathbf1_{0\le t\le s}$ 支配（积分有限），得极限 $2\int_0^\infty se^{-3s}ds=2/9$。两个角点均须计入。
+\par\noindent\textbf{独立复核补注} 归一化换元中 $u=x-s/x^2,v=t/x^2$，半域条件给 $t\le s,t+s\le x^3$。固定 $s,t$ 时 $u^3+v^3-x^3=-3s+O(x^{-3})$；支配核在无限三角域上的积分为 $\int_0^\infty se^{-s}ds=1$，故支配收敛适用。
+\exercise{综合5-5}{305}
+$f\in C^2$ 于单位圆盘且 $\Delta f=x^2+y^2$，求
+$\lim_{r\downarrow0}\int_{x^2+y^2\le r^2}(xf_x+yf_y)dA/(\tan r-\sin r)^2$。
+\sol 令 $w=(r^2-x^2-y^2)/2$，由零边界权函数的散度公式，分子为 $\int w\Delta f=\pi\int_0^r(r^2-s^2)s^3ds=\pi r^6/12$。Taylor 展开 $\tan r-\sin r=r^3/2+O(r^5)$，故极限 $\pi/3$。
+\par\noindent\textbf{独立复核补注} 权函数的边界值为0，且 $\nabla w=-(x,y)$，故没有边界项。径向积分 $\pi[r^2(r^4/4)-r^6/6]=\pi r^6/12$；分母主项为 $r^6/4$，核对极限。
+\exercise{综合5-6}{305}
+定义 $I=\lim_{\varepsilon\downarrow0}\iint_{[0,1-\varepsilon]^2}(1-xy)^{-1}dA$。证明 $I=\sum_{n\ge1}n^{-2}$，再用 $u=(x+y)/2,v=(y-x)/2$ 求值。
+\sol 非负单调收敛使截断极限等于全方形非负积分。展开几何级数并再次用单调收敛，得 $I=\sum_{k\ge0}(\int_0^1x^k dx)^2$。所给换元逆为 $x=u-v,y=u+v$，Jacobian 为2，区域 $0\le u\le1,|v|\le\min(u,1-u)$。由偶性，
+$I=4\int_0^1(1-u^2)^{-1/2}\arctan(\min(u,1-u)/\sqrt{1-u^2})du$。
+置 $u=\sin\theta$，分段点为 $\pi/6$。第一段反正切为 $\theta$，第二段为 $\pi/4-\theta/2$（由半角恒等式）。故
+$I=4[\int_0^{\pi/6}\theta d\theta+\int_{\pi/6}^{\pi/2}(\pi/4-\theta/2)d\theta]=\pi^2/6$。同时证明收敛及 Basel 恒等式，未预先调用该级数值。
+\par\noindent\textbf{独立复核补注} 第二段 $u=\sin\theta$ 时 $(1-u)/\sqrt{1-u^2}=\tan(\pi/4-\theta/2)$，角度在 $[0,\pi/6]$ 内，反正切分支正确。两个分段积分分别为 $\pi^2/72$ 与 $\pi^2/36$，乘4 得 $\pi^2/6$。
+\exercise{综合5-7}{305}
+证单位圆盘上 $\frac{61}{165}\pi\le\int\sin((x^2+y^2)^{3/2})dA\le2\pi/5$。
+\sol 对 $0\le s\le1$ 有 $s-s^3/6\le\sin s\le s$（Taylor 交错余项或逐次积分）。极坐标得下界 $2\pi(1/5-1/66)=61\pi/165$，上界 $2\pi/5$。在 $0<r\le1$ 两个比较均严格，故原不等式实际可取严格号。
+\par\noindent\textbf{独立复核补注} 在 $0<s\le1$ 时 $\sin s<s$，并且 $\sin s>s-s^3/6$ 可由 Taylor 交错级数的严格余项得到。取 $s=r^3$ 后，积分下界的两项径向幂分别为 $r^4,r^{10}$。
+\exercise{综合5-8}{305}
+$f\in C[0,1]$，$\int_{x^2}^x f(t)dt\ge(x^2-x^4)/2$ 对所有 $x\in[0,1]$ 成立，证 $\int_0^1f\ge1/10$。
+\sol 固定 $0<x<1$，依次以 $x^{2^j}$（$0\le j<m$）代入并相加，得到 $\int_{x^{2^m}}^xf\ge(x^2-x^{2^{m+1}})/2$。令 $m\to\infty$ 再令 $x\uparrow1$，得更强的 $\int_0^1f\ge1/2$。$f(t)=t$ 达界，故加强后的常数最优。与综合3-25为同一命题，保留原书两处编号。
+\par\noindent\textbf{独立复核补注} 有限望远镜相加时积分区间首尾相接，右端同样望远镜；连续性保证下限趋0时积分收敛。此处重复出现的是原书不同编号，保留两个编号并交叉说明，而不把它们计作额外新题。
+\exercise{综合5-9}{305}
+$D=\{a\le x\le b,\varphi(x)\le y\le\phi(x)\}$，上下边界连续，$f$ 可微且 $f(x,\varphi(x))=0$，证存在 $K>0$ 使 $\int_D f^2\le K\int_D f_y^2$。
+\sol 令 $L=\max_{[a,b]}(\phi-\varphi)\ge0$。若右侧积分有限，则对几乎每个固定 $x$，$f_y(x,\cdot)$ 平方可积，且原函数沿该竖段处处可微、连续至端点，故可用微积分基本定理（对连续偏导直接成立；仅处处可微且导数 Lebesgue 可积时，用广义 Newton--Leibniz 定理，导数的 Henstock--Kurzweil 积分等于增量且与 Lebesgue 积分相容）。Cauchy--Schwarz 给 $|f(x,y)|^2\le(y-\varphi(x))\int_{\varphi(x)}^{\phi(x)} f_y(x,t)^2dt$。再积 $y,x$，得常数 $L^2/2$，可取 $K=1+L^2/2>0$。若右侧为正无穷，不等式按扩展实数自然成立。若教材坚持 Riemann 积分，须右侧可积；仅可微并不自动保证平方偏导 Riemann 可积。
+\par\noindent\textbf{独立复核补注} 常数 $K$ 只依赖竖截面最大高度 $L$：固定 $x$ 时 $\int_{\varphi}^{\phi}(y-\varphi)dy=(\phi-\varphi)^2/2\le L^2/2$。若采用 Lebesgue 积分且右端有限，Fubini 给几乎处处的可积截面；沿这些截面使用正文说明的广义 Newton--Leibniz 条件。
+\exercise{综合5-10}{305}
+$f\in C[0,1]$ 实值，证 $\int_0^1\int_0^1|f(x)+f(y)|dxdy\ge\int_0^1|f|$。
+\sol 令 $p(t)=|\{x:f(x)>t\}|,q(t)=|\{x:f(x)<-t\}|$（$t\ge0$，长度测度），则 $p+q\le1$。由 $|a+b|=|a|+|b|-2\min(|a|,|b|)\mathbf1_{ab<0}$ 及非负层积分，左侧等于 $2\int_0^\infty(p+q)dt-4\int_0^\infty pqdt$。因 $4pq\le(p+q)^2\le p+q$，左侧至少 $\int_0^\infty(p+q)dt=\int_0^1|f|$。全部积分有限（$f$ 有界）。
+\par\noindent\textbf{独立复核补注} 等号若成立，则对几乎每个 $t$ 必有 $p(t)+q(t)\in\{0,1\}$ 且 $p(t)=q(t)$。若连续 $f$ 非恒零且有正负值，由介值定理存在开区间使 $0<p+q<1$（可取一段正长度的阈值），故实际严格。若 $f$ 恒同号且非零，左边等于右边的两倍。
+\exercise{综合5-11}{305}
+$f$ 连续于单位正方形，每个以域内点为中心、边平行于坐标轴且包含于域内的最大正方形上积分均为0，证 $f\equiv0$。
+\sol 记 $F(s,t)=\int_0^s\int_0^t f(x,y)dydx$。所有接触外正方形至少一条边的轴平行内正方形均为其中心的最大正方形。因此左边贴边的 $[0,s]\times[t-s,t]$（$t\ge s$）给 $F(s,t)=F(s,t-s)$；底边贴边的 $[s-t,s]\times[0,t]$（$s\ge t$）给 $F(s,t)=F(s-t,t)$。反复从较大坐标减去较小坐标，$F$ 值不变。若过程有限终止于零坐标，$F=0$；否则每步两坐标和减少当前较小坐标，而总和非负，故较小坐标趋0。因 $|F(s,t)|\le\max|f|\,st$ 且两坐标至多1，极限仍0。于是 $F\equiv0$，内点用连续性及微积分基本定理得 $f=F_{st}=0$，边界由连续性得零。
+\par\noindent\textbf{独立复核补注} 减法过程可能无限（坐标比为无理数时），但每步坐标和减少较小坐标；其和有下界0，故减量必趋0。利用 $|F(s,t)|\le\|f\|_\infty st\le\|f\|_\infty\min(s,t)$，可直接推出初值为0，不需要假定算法有限终止。
+\exercise{综合5-12}{305}
+$D$ 为光滑简单闭曲线 $L$ 围成的有界域，$f\in C^1(\overline D)$ 且边界为0。证 $\int_D f^2\le\max_{\overline D}(x^2+y^2)\int_D(f_x^2+f_y^2)$。
+\sol 对 $f^2(x,y)$ 乘位置向量应用散度定理，零边界通量给 $\int f^2=-\int f(xf_x+yf_y)$。令 $R=\max_{\overline D}\sqrt{x^2+y^2}$，Cauchy--Schwarz 给右边绝对值至多 $R(\int f^2)^{1/2}(\int|\nabla f|^2)^{1/2}$。若 $\int f^2=0$ 显然，否则除以其平方根后平方即证。最大值按闭包取，若 $D$ 仅指开域则写上确界。
+\par\noindent\textbf{独立复核补注} 散度 $\operatorname{div}(f^2P)=2f^2+2fP\cdot\nabla f$，零通量积分给正文恒等式。估计用 $|P\cdot\nabla f|\le R|\nabla f|$；若 $R$ 写成开域上的最大值，可能不取得，故应采用闭包最大值。
+\exercise{综合5-13}{305}
+曲线 $x^2+z^2=x,\ y=\sqrt{x^2+z^2}$ 绕 $z$ 轴旋转围成立体，求 $\int_\Omega\sqrt{x^2+y^2+z^2}\,dV$。
+\sol 在母线上 $0\le x\le1,y^2=x$，绕轴后的柱半径 $\rho$ 满足 $\rho^2=x^2+x$，而 $z^2=x-x^2$。$\rho^2$ 对 $x\ge0$ 严格增，内部由 $z^2\le x-x^2$ 描述。设球半径 $r$、极角 $\theta$，则内域等价 $r^2\le2x$，再用 $\rho^2=x^2+x$ 得 $r^2\le2-4\cos^2\theta$（$r>0$）。故 $|\cos\theta|\le1/\sqrt2$，积分
+$I=\frac\pi2\int_{-1/\sqrt2}^{1/\sqrt2}(2-4u^2)^2du=16\sqrt2\pi/15$。轴和原点为零体积集。
+\par\noindent\textbf{独立复核补注} 令 $X(\rho)$ 为 $\rho^2=x^2+x$ 的非负反解。内部约束 $z^2\le X-X^2$ 等价于 $r^2\le2X$，再由单调性等价于 $\rho^2\ge r^4/4+r^2/2$。对 $r>0$ 除以 $r^2$ 得所给球坐标上界，确保没有额外分支。
+\exercise{综合5-14}{306}
+$f$ 在 $[0,\infty)$ 连续可导且非零，$xf'/f\to c>0$。令 $F(t)=\int_{B_t^3}f(r)dV,G(t)=\int_{B_t^2}f(r)dA$，求使 $F/(hG)\to1$ 的 $h$。
+\sol $f$ 恒同号，可将负函数整体变号。对正函数，充分大的 $x$ 有 $(\ln f)' \ge c/(2x)$，故 $f(x)\to\infty$。记 $A_j(t)=\int_0^t r^j f(r)dr$，$j=1,2$。分子、分母均趋无穷，且 $[t^{j+1}f(t)]'=t^j f(t)(j+1+tf'/f)$ 最终正。L'Hospital 法则给 $A_j/(t^{j+1}f(t))\to1/(c+j+1)$。由 $F=4\pi A_2,G=2\pi A_1$，可取 $h(t)=2(c+2)t/(c+3)$，所有与之渐近等价且最终非零的函数亦可。
+\par\noindent\textbf{独立复核补注} 令 $t$ 足够大使 $tf'/f\ge c/2$，积分对数导数得到 $f(t)\ge Kt^{c/2}$（正函数情形），从而 L'Hospital 所需两个量确实发散。若 $f<0$，整体变号不改变 $F/G$。
+\exercise{综合5-15}{306}
+$F(t)=\int_{[0,t]^3}f(xyz)dV$，$f\in C^1$，证 $F'(t)=3t^{-1}[F(t)+\int_{[0,t]^3}xyzf'(xyz)dV]$。
+\sol $t>0$ 时取 $(x,y,z)=t(u,v,w)$，得到 $F=t^3\int_{[0,1]^3}f(t^3uvw)dudvdw$。在任意紧的正参数邻域，被积函数及参数导数连续，故可逐项求导。将结果逆换元即所求。$t=0$ 的右式未定义，但原函数右导数为0。
+\par\noindent\textbf{独立复核补注} 求导后两个项分别为 $3t^2\int f(t^3uvw)$ 与 $3t^5\int uvw f'(t^3uvw)$；逆换元给 $3F/t$ 和 $3t^{-1}\int xyz f'(xyz)$。若 $t\downarrow0$，$F=O(t^3)$，故右导数为0。
+\exercise{综合5-16}{306}
+单位密度椭球 $x^2/a^2+y^2/b^2+z^2/c^2\le1$（$a>b>c>0$）绕过原点单位方向 $(l,m,n)$ 的轴的转动惯量及最值。
+\sol 质量 $M=4\pi abc/3$。坐标反射使混合二阶矩为0，缩放单位球得 $\int x^2dV=Ma^2/5$，其余循环。距离平方为 $x^2+y^2+z^2-(lx+my+nz)^2$，故
+$I=M[a^2+b^2+c^2-a^2l^2-b^2m^2-c^2n^2]/5$。
+因 $l^2+m^2+n^2=1$，最小 $M(b^2+c^2)/5$ 仅沿长轴，最大 $M(a^2+b^2)/5$ 仅沿短轴（方向正负表示同一轴）。
+\par\noindent\textbf{独立复核补注} 轴方向的平方权重 $l^2,m^2,n^2$ 非负且和为1，故 $a^2l^2+b^2m^2+c^2n^2$ 的最大最小分别为 $a^2,c^2$。严格半轴顺序使等号轴方向唯一（正负视为同轴）。
+\exercise{综合5-17}{306}
+$f\in C^2(\overline\Omega)$，$\Omega$ 为光滑闭曲面围成的有界域且 $f=0$ 于边界，证明任意 $C>0$ 有 $C\int f^2+C^{-1}\int(\Delta f)^2\ge2\int|\nabla f|^2$。
+\sol Green 第一恒等式给 $\int|\nabla f|^2=-\int f\Delta f$。所以左边减右边恰为 $\int(\sqrt C f+\Delta f/\sqrt C)^2\ge0$。等号恰 $-\Delta f=Cf$（连续性使几乎处处等价处处），包括零函数。
+\par\noindent\textbf{独立复核补注} 等号条件为 $-\Delta f=Cf$ 且边界为0；这并不保证任意给定 $C>0$ 都有非零等号函数。若存在非零等号函数，则 $C$ 必为相应 Dirichlet Laplace 特征值。
+\exercise{综合5-18}{306}
+$y=x^3/3+2x$（$0\le x\le1$）绕直线 $y=4x/3$ 旋转，求面积。
+\sol 距轴为 $(x^3+2x)/5$，弧长元 $\sqrt{1+(x^2+2)^2}dx$。曲线在轴向单位方向 $(3,4)/5$ 上的投影严格递增，故各旋转圆位于不同轴向截面，不重复覆盖。面积为
+$\frac{2\pi}{5}\int_0^1x(x^2+2)\sqrt{1+(x^2+2)^2}dx=\frac{\pi}{15}(10\sqrt{10}-5\sqrt5)$，
+末步置 $u=x^2+2$。
+\par\noindent\textbf{独立复核补注} 轴向投影坐标为 $(3x+4y)/5$，导数 $(3+4(x^2+2))/5>0$，故旋转曲面无重复覆盖。置 $u=x^2+2$ 后面积为 $\pi/5\int_2^3u\sqrt{1+u^2}du$，直接给所列值。
+\exercise{综合5-19}{306}
+$C:y=\sin x,0\le x\le\pi$，证 $\frac{3\sqrt2}{8}\pi^2\le\int_C xds\le\frac{\sqrt2}{2}\pi^2$。
+\sol 弧长密度 $g(x)=\sqrt{1+\cos^2x}$ 关于 $\pi/2$ 对称，故 $\int xg=(\pi/2)\int g$。因为 $(1+\cos^2x)/\sqrt2\le g(x)\le\sqrt2$，积分得上下界。除有限点外两比较均严格，所以实际为严格不等式。
+\par\noindent\textbf{独立复核补注} 对称性给 $\int_0^\pi xg(x)dx=\int_0^\pi(\pi-x)g(x)dx$；相加后得 $\pi\int g$。下界来自 $\sqrt q\ge q/\sqrt2$（$q\in[1,2]$），仅 $q=2$ 取等，所以积分下界严格。
+\exercise{综合5-20}{306}
+求 $\int_0^{\pi/2}\int_0^{\pi/2}\sin\theta\ln(2-\sin\theta\cos\varphi)/(2-2\sin\theta\cos\varphi+\sin^2\theta\cos^2\varphi)d\theta d\varphi$。
+\sol 这是单位球面第一卦限上仅依赖 $x=\sin\theta\cos\varphi$ 的面积积分。改以 $x$ 为极轴，球带在第一卦限的面积元角积分为 $(\pi/2)dx$。故 $I=\frac\pi2\int_0^1\ln(1+t)/(1+t^2)dt$（$t=1-x$）。置 $t=\tan u$，$\ln(1+\tan u)=\frac12\ln2+\ln\cos(\pi/4-u)-\ln\cos u$，后两项在 $[0,\pi/4]$ 积分抵消，得 $I=\pi^2\ln2/16$。
+\par\noindent\textbf{独立复核补注} 改极轴后固定 $x\in[0,1]$ 的方位角范围为 $[0,\pi/2]$，故球带面积因子为 $\pi/2$。分母 $2-2x+x^2=1+(1-x)^2>0$，对数真数也正；半角替换后的两个余弦对数积分由 $u\mapsto\pi/4-u$ 抵消。
+\exercise{综合5-21}{306}
+求球面 $x^2+y^2+z^2=2(x+y+z)$ 上 $\int(x+y+1)^2dS$。
+\sol 平移球心 $(1,1,1)$ 得半径 $\sqrt3$，面积 $12\pi$。写 $x=1+u,y=1+v$，反射消去一次项与 $uv$ 项，球面平均 $u^2,v^2$ 均为1。故积分 $12\pi(9+1+1)=132\pi$。
+\par\noindent\textbf{独立复核补注} 平移后 $x+y+1=3+u+v$，其平方中的一次项与 $uv$ 项均由球面对称性消失。球面平方矩为 $(R^2/3)|S|=12\pi$，两个矩各贡献 $12\pi$，常数项贡献 $108\pi$。
+\exercise{综合5-22}{306}
+球面 $x^2+y^2+z^2=a^2$（$a>0$），$M_0$ 为空间任意点，求 $\int_S |P-M_0|^{-1}dS$。
+\sol 记 $d=|M_0|$。$d=0$ 时直接得 $4\pi a$。$d>0$ 时取指向 $M_0$ 的极轴，得到
+$2\pi a^2\int_{-1}^1(a^2+d^2-2ad u)^{-1/2}du=2\pi a(d+a-|d-a|)/d$。
+故结果为 $4\pi a$（$0\le d\le a$），或 $4\pi a^2/d$（$d>a$）。$d=a$ 时端点奇性为 $(1-u)^{-1/2}$，反常积分绝对收敛，公式仍成立。
+\par\noindent\textbf{独立复核补注} 当 $d=a$，若截去 $u>1-\varepsilon$ 的球冠，则省略积分至多常数乘 $\sqrt\varepsilon$，故奇点绝对可积。对 $d<a$，绝对值差 $d+a-|d-a|=2d$；对 $d>a$ 则为 $2a$，两支在 $d=a$ 连续。
+\exercise{综合5-23}{306}
+$A=(3,1,-1)$ 位于球面 $S_1:x^2+y^2+z^2-2x-6y+4z=10$ 内，求以 $A$ 为球心的球面 $S_2$ 使其位于 $S_1$ 内的部分面积最大。
+\sol $S_1$ 心 $(1,3,-2)$，半径 $R=2\sqrt6$，心距 $d=3$。$S_2$ 半径 $r>0$。若 $r\le R-d$，面积为 $4\pi r^2$；若 $r\ge R+d$，面积为0（相切点零面积）。中间情形以指向大球心为极轴，球冠条件 $\cos\theta\ge(r^2+d^2-R^2)/(2rd)$，故面积 $\pi r(15+6r-r^2)/3$。其导数为 $\pi(5+4r-r^2)$，在 $r=5$ 由正变负，而 $R-d<5<R+d$。连接点面积连续，故全局唯一最优半径5，最大面积 $100\pi/3$。
+
+\par\noindent\textbf{独立复核补注} 将大球方程配方得到半径平方24、心距平方9，所以球冠面积为 $2\pi r^2[1-(r^2-15)/(6r)]$。中间段导数为 $-\pi(r-5)(r+1)$，在正半轴仅有驻点5；结合整球段单调增和外侧零面积，证全局最优。

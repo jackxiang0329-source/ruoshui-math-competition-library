@@ -18,7 +18,21 @@ files = [ROOT / (n + ".tex") for n in names]
 assert len(set(names)) == len(names), "Duplicate input reference"
 assert all(f.is_file() for f in files), "Missing input file"
 assert set(files) == set(ROOT.glob("*.tex")) - {ROOT / "main.tex"}, "Unreferenced TeX source"
-sources = [("main.tex", main)] + [(f.name, clean(read(f))) for f in files]
+# 合稿按原分段复用原有逐题核验逻辑，避免丢失小节编号。
+sources = [("main.tex", main)]
+seen_parts = set()
+for f in files:
+    raw = read(f)
+    parts = re.split(r"^% SOURCE-PART ([^\n ]+\.tex) ([0-9a-f]{40})\s*$", raw, flags=re.M)
+    assert not parts[0].strip() and len(parts) > 1 and (len(parts) - 1) % 3 == 0, f"Invalid source-part layout: {f}"
+    for i in range(1, len(parts), 3):
+        name, original_sha, body = parts[i:i+3]
+        assert name not in seen_parts, f"Duplicate original segment {name}"
+        seen_parts.add(name)
+        sources.append((name, clean(body)))
+assert seen_parts == set(ledger["source_layout"]["historical_to_current"]), "Missing or unexpected original segment"
+assert all(ledger["source_layout"]["historical_to_current"][name] == f.name
+           for f in files for name in re.findall(r"^% SOURCE-PART ([^\n ]+\.tex) ", read(f), re.M)), "Segment in wrong chapter"
 ex = Counter()
 hw = Counter()
 sol = 0
