@@ -26,10 +26,10 @@
 | 普特南 PTN 1938–2007 专书 | [进度及工程](海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/README.md) | 同一赛事的独立书籍录入工程 |
 | 匈牙利 Schweitzer | [查看](%E6%B5%B7%E5%A4%96/Schweitzer-%E5%8C%88%E7%89%99%E5%88%A9%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E7%94%9F%E6%88%90/schweitzer.tex) | 历年文本与整理稿 |
 | 印第安纳大学数学竞赛 | [查看](%E6%B5%B7%E5%A4%96/Indiana-%E5%8D%B0%E7%AC%AC%E5%AE%89%E7%BA%B3%E5%A4%A7%E5%AD%A6%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/main.tex) | 历年试题 |
-| 基辅大学数学竞赛 | [查看](%E6%B5%B7%E5%A4%96/Kyiv-%E5%9F%BA%E8%BE%85%E5%A4%A7%E5%AD%A6%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/KyivMath.tex) | 历年试题与原文 |
+| 基辅大学数学竞赛 | [查看](%E6%B5%B7%E5%A4%96/Kyiv-%E5%9F%BA%E8%BE%85%E5%A4%A7%E5%AD%A6%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/main.tex) | 历年试题与原文 |
 | 多伦多大学数学竞赛 | [查看](%E6%B5%B7%E5%A4%96/Toronto-%E5%A4%9A%E4%BC%A6%E5%A4%9A%E5%A4%A7%E5%AD%A6%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/TorontoMathAll.tex) | 汇编源码 |
 | 法国大学生数学竞赛 | [查看](%E6%B5%B7%E5%A4%96/France-%E6%B3%95%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E6%B3%95%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98.tex) | 综合汇编 |
-| 莫斯科大学数学竞赛 | [查看](%E6%B5%B7%E5%A4%96/Moscow-%E8%8E%AB%E6%96%AF%E7%A7%91%E5%A4%A7%E5%AD%A6%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/MoscowMath.tex) | 历年原题及分册 |
+| 莫斯科大学数学竞赛 | [查看](%E6%B5%B7%E5%A4%96/Moscow-%E8%8E%AB%E6%96%AF%E7%A7%91%E5%A4%A7%E5%AD%A6%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/main.tex) | [六编及独立题集导航](海外/Moscow-莫斯科大学数学竞赛/README.md) |
 | 越南大学生数学竞赛 | [查看](%E6%B5%B7%E5%A4%96/Vietnam-%E8%B6%8A%E5%8D%97%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E8%B6%8A%E5%8D%97%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B.tex) | 汇编 |
 | 韩国大学生数学竞赛 | [查看](%E6%B5%B7%E5%A4%96/Korea-%E9%9F%A9%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E9%9F%A9%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B.tex) | 翻译与汇编 |
 | Konhauser Problemfest | [查看](%E6%B5%B7%E5%A4%96/Konhauser-Problemfest/README.md) | 年度试题 |
