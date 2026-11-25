@@ -7,7 +7,12 @@ root=Path(__file__).resolve().parents[1]
 (root / 'stats').mkdir(exist_ok=True)
 papers=[]
 for i in range(1,18):
-    txt=(root/'chapters'/f'round{i:02}.tex').read_text(encoding='utf-8')
+    bundle = root / ('rounds-01-08.tex' if i <= 8 else 'rounds-09-17.tex')
+    raw = bundle.read_text(encoding='utf-8')
+    part = f'chapters/round{i:02}.tex'
+    matches = re.findall(r'^% SOURCE-PART ' + re.escape(part) + r' [0-9a-f]{40}\n(.*?)^% END-SOURCE-PART\n', raw, flags=re.M | re.S)
+    assert len(matches) == 1, part
+    txt = matches[0]
     for sec in re.split(r'(?=\\section\{)',txt):
         m=re.match(r'\\section\{([^}]*)\}',sec)
         if not m: continue
@@ -49,7 +54,7 @@ assert sum(x['prelim'] for x in by_year)==20
 assert sum(x['makeup'] for x in by_year)==3
 assert sum(x['finals'] for x in by_year)==19
 summary_data={
- 'scope':'17 rounds, 42 paper sections, source TeX in chapters/',
+ 'scope':'17 rounds, 42 paper sections, source TeX in rounds-01-08.tex / rounds-09-17.tex',
  'total':42,'preliminary':20,'makeup':3,'finals':19,'AB_A':5,'AB_B':5,
  'standard_unclassified':32,'base_1_15':34,'added_16_17':8,
  'by_year':by_year,

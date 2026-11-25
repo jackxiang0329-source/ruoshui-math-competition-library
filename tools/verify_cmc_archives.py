@@ -3,6 +3,7 @@
 from pathlib import Path
 import hashlib
 import json
+import re
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,7 +27,17 @@ def main() -> None:
                 original = zf.read(entry["archive_member"])
                 if sha256(original) != entry["sha256"]:
                     raise ValueError("Archive member SHA mismatch: " + entry["archive_member"])
-                if "consolidated_into" in entry:
+                if "source_part" in entry:
+                    # Compare exact preserved source bytes with the ZIP member.
+                    target = ROOT / entry["consolidated_into"]
+                    part = entry["source_part"]
+                    payload = target.read_bytes()
+                    marker = b"^% SOURCE-PART " + re.escape(part.encode("utf-8")) + b" " + entry["original_git_blob_sha"].encode("ascii") + b"\n"
+                    matches = re.findall(marker + rb"(.*?)^% END-SOURCE-PART\n", payload, flags=re.M | re.S)
+                    if len(matches) != 1 or matches[0] not in (original, original + b"\n"):
+                        raise ValueError("Consolidated source bytes mismatch: " + part)
+                    merged += 1
+                elif "consolidated_into" in entry:
                     merged += 1
                     if not (ROOT / entry["consolidated_into"]).is_file():
                         raise FileNotFoundError(entry["consolidated_into"])

@@ -1,8 +1,12 @@
 # 全国大学生数学竞赛 · 非数学专业类 · 第 1—17 届
 
-主文件：`main.tex`；成品：`main.pdf`；试卷源码：`chapters/`；分届统计：`stats/by-round.csv`；分卷统计：`stats/by-paper.csv`；统计脚本：`scripts/reproduce-stats.py`。
+主文件：`main.tex`；成品：`main.pdf`；试卷源码：`rounds-01-08.tex`、`rounds-09-17.tex`；分届统计：`stats/by-round.csv`；分卷统计：`stats/by-paper.csv`；统计脚本：`scripts/reproduce-stats.py`。
 
 > 来源原件：`archives/国内/CMC/CMC-非数学专业类-2009至2026-原始汇编.zip`。文件完整性已经核验；原卷真实性、解答正确性仍待严格复核。
+
+## 2026-11-25 源码合稿
+
+17届42套试卷归并为两份正文，前言和分析归并为一份，原路径、Git blob 与原文保留在 SOURCE-PART 标记。统计脚本按原届次分段读取，原 ZIP 不变，校验工具逐分段比对 ZIP 原件。原 `main.pdf` 为整理前编译快照，本次合稿尚未重新编译；以下旧文件名及编译结果属于历史记录。
 
 ## 项目原始说明
 
@@ -15,8 +19,8 @@
 编译：在本目录运行 `latexmk -xelatex -interaction=nonstopmode main.tex` （需 XeLaTeX、ctex、Noto CJK 与 STIX Math）。
 
 内容：
-- `chapters/round01.tex`—`round17.tex`：按届次与卷别收录的试题；
-- `frontmatter/`：一页前言、最新版范围及历届统计；
+- `rounds-01-08.tex`、`rounds-09-17.tex`：按届次与卷别收录的试题；
+- `frontmatter.tex`：一页前言、最新版范围及历届统计；
 - `ANALYSIS_*`：统计表格；`DETAILED_STATS_*`：可复算数据；
 - `STYLE_NOTES.md`：专业组版式的对应项及改动范围；
 - `main.pdf`：编译后的完整试题汇编。
