@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 进度：第03批进行中；第1--15届，共197个题号，前两批尚待终审。
+% 进度：第03批进行中；第1--16届，共211个题号，前两批尚待终审。
 % 编译依赖复用仓库 books/chen-zhong-contest-2024/elegantbook.cls
 \documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
 \usepackage{amsmath,amssymb,mathtools,tikz}
@@ -14,7 +14,7 @@
 \vspace{1cm}{\LARGE 1938--2007\par}
 \vspace{2cm}{\large ElegantBook 可编辑 LaTeX 整理稿\par}
 \vfill
-{\small 第03批进行中：已录第1--15届题号；非原书全文复制或最终校定版。\par}
+{\small 第03批进行中：已录第1--16届题号；非原书全文复制或最终校定版。\par}
 \end{titlepage}
 \frontmatter
 \chapter*{编校说明}
@@ -1793,4 +1793,117 @@ $l_1:[u:0],\,l_2:[0:v],\,l_3:[u:u]$，其中 $u,v$ 为二维向量。与前三�
 \]
 确实，方程等价于 $u,v$ 线性相关；其梯度在非零齐次向量上不可能全零。前三线都包含于 $Q$。不同 $m_w$ 两两不交；第四线与每条 $m_w$ 相交，因此它与 $Q$ 至少有三个不同射影交点。将二次方程限制到第四线，三处零点迫使该二次式恒为零，故第四线也包含于 $Q$。
 在原仿射空间取其有限部分，非退化且含两族实直母线的二次曲面只能是单叶双曲面或双曲抛物面（由实二次曲面的标准分类）。故四作用线均为其母线。原书射影论证中省略的无穷远交点已纳入上述证明。
+
+\chapter{第16届美国大学生数学竞赛}
+\section{上午试题}
+\ptnproblem{A-1}{200}
+设 $a>0,a\ne1$，计算
+\[
+ \lim_{x\to+\infty}\left(\frac{a^x-1}{x(a-1)}\right)^{1/x}.
+\]
+\ptnsolution
+括号内在 $x>0$ 时为正。若 $a>1$，其对数除以 $x$ 等于
+$\log a+[\log(1-a^{-x})-\log x-\log(a-1)]/x$，趋于 $\log a$。
+若 $0<a<1$，则为 $[\log(1-a^x)-\log x-\log(1-a)]/x\to0$。
+取指数得极限 $\max(a,1)$。
+\ptnproblem{A-2}{200--201}
+证明每个正整数都有一个包含全部十个阿拉伯数字的正整数倍数。
+\ptnsolution
+给定正整数 $n$，选正整数 $k$ 使 $10^k>n$。令 $B=1234567890\cdot10^k$。连续整数 $B+1,\ldots,B+n$ 模 $n$ 恰遍历全部剩余类，故其中有一个为 $n$ 的倍数。它的十进制表示以 $1234567890$ 为前缀，因此包含全部数字。
+\ptnproblem{A-3}{201}
+质点在竖直平面内从静止开始运动，受重力与垂直于速度且大小与速率成正比的力作用。求轨迹并说明曲线类型。
+\ptnsolution
+取初始位置为原点、竖直向上为 $y$ 正向，按原书采用固定转向的力，即单位质量加速度满足
+$x''=cy',\ y''=-cx'-g$，其中 $c$ 为带符号常数，初始位置及速度均为零。若 $c\ne0$，由 $x'''+c^2x'=-cg$ 及 $x'(0)=x''(0)=0$ 得
+\[
+ x(t)=\frac{g}{c^2}(\sin ct-ct),\qquad
+ y(t)=\frac{g}{c^2}(\cos ct-1).
+\]
+直接代入两式与初值验证。令 $\theta=ct$，这是一条半径 $g/c^2$ 的圆在水平直线下方滚动产生的摆线，水平滚动速度为 $-g/c$。$c=0$ 时退化为竖直自由落体。题面若允许垂直力随意改变转向，则仅凭大小不能唯一确定轨迹；此处明确采用印刷解答的固定转向模型。
+\ptnproblem{A-4}{202}
+设 $n$ 阶可微实函数 $f$ 在 $[a,b]$ 内至少有 $n+1$ 个不同零点，首一 $n$ 次多项式 $P(z)$ 的零点全为实数。证明 $P(D)f$ 在区间内至少有一个零点，其中 $D=d/dx$。
+\ptnsolution
+若 $h$ 在区间内有 $m+1$ 个不同零点且可微，则对任意实数 $\lambda$，函数 $e^{-\lambda x}h(x)$ 有相同零点。相邻零点之间由罗尔定理至少存在一个导数零点。利用
+$(D-\lambda)h=e^{\lambda x}(e^{-\lambda x}h)'$，知 $(D-\lambda)h$ 至少有 $m$ 个不同零点。
+将 $P(z)=\prod_{j=1}^n(z-\lambda_j)$（计重数）分解，依次应用上述论证，每一步至多减少一个保证的不同零点，且剩余可微阶数足够。因常系数算子可交换，最后所得正是 $P(D)f$，至少有一个零点，实际位于 $(a,b)$。
+\ptnproblem{A-5}{202--203}
+将 $n$ 个物体排列为一行，若一个子集合中任意两个元素均不相邻，称为不亲切子集合。证明含 $k$ 个元素的这种子集合数为 $\binom{n-k+1}{k}$。
+\ptnsolution
+选择下标满足 $1\le i_1<\cdots<i_k\le n$ 且 $i_{j+1}-i_j\ge2$。令 $j_s=i_s-(s-1)$，则
+$1\le j_1<\cdots<j_k\le n-k+1$。反之令 $i_s=j_s+s-1$ 即还原原选择，构成双射。故所求为 $\binom{n-k+1}{k}$。$k=0$ 时为空集一种；$k>\lceil n/2\rceil$ 时无解，组合数按通常越界取零约定理解（$0\le k\le n$）。
+\ptnproblem{A-6}{203}
+(1) 平面到自身的映射保持所有有理距离不变，证明它保持所有距离。
+(2) 证明直线上的相应结论不成立。
+\ptnsolution
+(1) 给定两不同点 $A,B$，令 $d=|AB|>0$。任取 $0<\varepsilon<d$，取有理数 $r\in(d-\varepsilon,d)$ 及 $s\in(d-r,\varepsilon)$。于是 $|r-s|<d<r+s$，以 $A,B$ 为圆心、$r,s$ 为半径的两圆有交点 $C$。设映射为 $T$，由有理距离保持及三角不等式，
+$d-2\varepsilon<r-s\le|T(A)T(B)|\le r+s<d+\varepsilon$。
+令 $\varepsilon\to0$ 即得等距性，重合点显然。无需预设连续性或双射性。
+(2) 在实直线上定义 $T(x)=x$（$x$ 有理），$T(x)=x+1$（$x$ 无理）。若两点之差为有理数，二者同为有理或同为无理，因而距离不变。但 $|T(\sqrt2)-T(0)|=\sqrt2+1\ne\sqrt2$。此反例甚至是双射。
+\ptnproblem{A-7}{204}
+证明任意有限二项式展开 $(1+x)^n$ 中，奇数系数的个数为2的幂。
+\ptnsolution
+在 $\mathbb F_2[x]$ 中，$(1+x)^{2^j}=1+x^{2^j}$。将非负整数 $n$ 的二进制展开写为 $n=\sum_{j\in I}2^j$，其中 $I$ 为有限下标集合。故
+$(1+x)^n=\prod_{j\in I}(1+x^{2^j})$ 在模2意义下成立。乘积展开中的指数恰是 $I$ 的各子集对应的二进制和，互不相同，因而每项系数为1。故奇数系数恰有 $2^{|I|}$ 个，$n=0$ 时亦为1。
+\section{下午试题}
+\ptnproblem{B-1}{204--205}
+设微分方程 $M(x,y)\,dx+N(x,y)\,dy=0$ 齐次且恰当。证明其解满足 $xM+yN=C$（常数）。
+\ptnsolution
+按原书令 $M,N$ 为同次数 $k$ 的一阶连续可微齐次函数，且 $M_y=N_x$。欧拉齐次函数定理给出 $xM_x+yM_y=kM$、$xN_x+yN_y=kN$。于是
+\[
+ d(xM+yN)=(k+1)(M\,dx+N\,dy).
+\]
+沿任一连通积分曲线右边为零，故 $xM+yN$ 恒定。若 $k\ne-1$，反向也成立（在正则部分）；若 $k=-1$，左边本来恒为零，关系仅为必要条件，不能作为完整通解。
+\ptnproblem{B-2}{205--206}
+设平面上每个点集 $X$ 有伴随点集 $\overline X$，称为它的覆盖。假设任意 $X,Y$ 有
+\[
+ (*)\quad \overline{X\cup Y}\supseteq
+ \overline{\overline X}\cup\overline Y\cup Y.
+\]
+证明它等价于 (1) $\overline X\supseteq X$；(2) $\overline{\overline X}=\overline X$；(3) $X\supseteq Y$ 蕴含 $\overline X\supseteq\overline Y$。
+\ptnsolution
+在 $(*)$ 中取 $Y=X$ 得 $\overline X\supseteq X$ 且 $\overline X\supseteq\overline{\overline X}$。再将第一性质应用于 $\overline X$，得逆包含，故(2)。若 $Y\subseteq X$，则 $X\cup Y=X$，由 $(*)$ 即有 $\overline X\supseteq\overline Y$。
+反之由(3)，$\overline X,\overline Y\subseteq\overline{X\cup Y}$；由(2)及(1)，分别将 $\overline X$ 替换为 $\overline{\overline X}$，并知 $Y\subseteq\overline Y$，合并即得 $(*)$。包含符号按非严格包含理解。
+\ptnproblem{B-3}{206}
+球内切于非退化四面体，连接每个切点与所在面的三个顶点。证明四个面上以切点为顶点的三角度集合彼此相等。
+\ptnsolution
+记顶点为 $P_i$，其对面切点为 $Q_i$。同一顶点引向球的各切线长度相等，故对任意不同 $i,j$，边 $P_iP_j$ 所在的两个面中，由该边与切点组成的两个三角形三边对应相等。以切点为顶点的夹角相等，记为 $\alpha_{ij}=\alpha_{ji}$。
+内切球切点在每个三角形面的内部，故每个面的三个角度和为 $2\pi$。四式分别为
+\[
+ \alpha_{23}+\alpha_{24}+\alpha_{34}=
+ \alpha_{13}+\alpha_{14}+\alpha_{34}=
+ \alpha_{12}+\alpha_{14}+\alpha_{24}=
+ \alpha_{12}+\alpha_{13}+\alpha_{23}=2\pi.
+\]
+相加减得 $\alpha_{12}=\alpha_{34}$、$\alpha_{13}=\alpha_{24}$、$\alpha_{14}=\alpha_{23}$。每面角度均恰取这三个值各一次（计重数），所以四个集合相等。
+\ptnproblem{B-4}{206}
+设 $A,B,C$ 为三角形三个内角，均以弧度计，证明 $A\cos B+\sin A\cos C>0$。
+\ptnsolution
+若 $B<\pi/2$，则 $A>\sin A$ 且 $\cos B>0$，又 $C<\pi-B$，所以 $\cos B+\cos C>0$，从而
+$A\cos B+\sin A\cos C>\sin A(\cos B+\cos C)>0$。
+若 $B\ge\pi/2$，则 $0<A<\pi/2$ 且 $A<\tan A$，由于 $\cos B\le0$，
+\[
+ A\cos B+\sin A\cos C
+ \ge\tan A(\cos B+\cos A\cos C)
+ =\tan A\sin A\sin C>0.
+\]
+最后一步使用 $B=\pi-A-C$。印刷解析中将 $\sin A\sin C$ 写作 $\sin A\sin B$，按恒等式校正。
+\ptnproblem{B-5}{207}
+空间中 $2n$ 个点（$n>1$），其间至少连接 $n^2+1$ 条不同线段。证明至少形成一个三角形；并证明 $n^2$ 条线段时可能无三角形。
+\ptnsolution
+按原书将连线关系解释为简单图，三角形指三个顶点之间三条边俱在。设图无三角形且存在边 $uv$，两端点邻居集合不相交，故 $\deg u+\deg v\le2n$。删除 $u,v$ 后删除边至多 $2n-1$ 条。对 $n=1$，至多一条边；归纳假设剩余 $2(n-1)$ 个顶点至多 $(n-1)^2$ 条边，则原图至多 $(n-1)^2+2n-1=n^2$ 条。无边情形显然。反之将顶点均分为两组，仅连接不同组的所有点对，完全二部图有 $n^2$ 条边且无三角形。
+若要求三角形在几何上非退化，须另加无三点共线等条件；任意共线点即为原题字面的反例。原书证明使用的正是图论意义。
+\ptnproblem{B-6}{207--208}
+设 $T_1=2,T_{n+1}=T_n^2-T_n+1$，证明 (1) 不同项两两互素；(2) $\sum_{i\ge1}1/T_i=1$。
+\ptnsolution
+由 $T_{n+1}-1=T_n(T_n-1)$ 归纳得 $T_{n+1}-1=\prod_{i=1}^n T_i$。故对 $m<n$，有 $T_n\equiv1\pmod{T_m}$，从而互素。
+又
+\[
+ \frac1{T_n}=\frac1{T_n-1}-\frac1{T_{n+1}-1}.
+\]
+求和得 $\sum_{i=1}^n1/T_i=1-1/(T_{n+1}-1)$。因为 $T_n\ge2$ 且 $T_{n+1}-T_n=(T_n-1)^2\ge1$，故 $T_n\to\infty$，极限为1。
+\ptnproblem{B-7}{208}
+复系数多项式 $P,Q$ 有相同零点集合（重数不要求相同），且 $P+1,Q+1$ 亦有相同零点集合。证明 $P=Q$。
+\ptnsolution
+原书解析明确指出两个常数多项式时命题不成立：例如 $P=2,Q=3$，两组零点集合皆空。以下假设至少一个非常数。不妨 $m=\deg P\ge\deg Q$，$m>0$。令 $P$ 与 $P+1$ 分别有 $r,s$ 个不同零点，两集合互不相交。若一个零点重数为 $k$，则它对导数 $P'$ 贡献 $k-1$ 重零点；由于 $(P+1)'=P'$，两集合合计至少贡献 $(m-r)+(m-s)$ 重零点。因此 $2m-r-s\le m-1$，即 $r+s\ge m+1$。印刷解析一处将 $m-r$ 误写为 $m+r$，据次数校正。
+两集合中每个点均为 $P-Q$ 的零点：第一组二者值皆0，第二组二者值皆 $-1$。而 $P-Q$ 次数至多 $m$，至少有 $m+1$ 个不同零点，故恒为零。若 $P,Q$ 都是常数，则当它们均非0且非 $-1$ 时条件不能区分，故需保留上述例外。
 \end{document}
