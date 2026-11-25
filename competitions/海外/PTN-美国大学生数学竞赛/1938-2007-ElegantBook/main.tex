@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 进度：第07批进行中；第1--48届，共607个题号，尚待终审。
+% 进度：第07批进行中；第1--49届，共619个题号，尚待终审。
 % 编译依赖复用仓库 books/chen-zhong-contest-2024/elegantbook.cls
 \documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
 \usepackage{amsmath,amssymb,mathtools,tikz}
@@ -14,7 +14,7 @@
 \vspace{1cm}{\LARGE 1938--2007\par}
 \vspace{2cm}{\large ElegantBook 可编辑 LaTeX 整理稿\par}
 \vfill
-{\small 第07批进行中：已录第1--48届题号；非原书全文复制或最终校定版。\par}
+{\small 第07批进行中：已录第1--49届题号；非原书全文复制或最终校定版。\par}
 \end{titlepage}
 \frontmatter
 \chapter*{编校说明}
@@ -5465,4 +5465,98 @@ $1.006\cdot0.011\sum_{j\ge0}0.6^j<0.028$，故始终留在 $[0.95,1.05]$ 内，�
  (-1)^M=2^m=(2^{p-1})^{(p+1)/2}=1.
 \]
 最后一步在特征 $p$ 的素子域内使用 Fermat 小定理。由于 $p$ 奇，$-1\ne1$，故 $M$ 偶；又 $p^2-1$ 被8整除，所以 $m$ 偶，最终 $N$ 偶。
+
+\chapter{第49届美国大学生数学竞赛}
+\section{上午试题}
+\ptnproblem{A-1}{459}
+绘出区域 $R=\{(x,y):|x|-|y|\le1,\ |y|\le1\}$ 并求其面积。
+\ptnsolution
+固定 $y\in[-1,1]$，横截线为 $[-1-|y|,1+|y|]$，宽度为 $2(1+|y|)$。故
+\[
+ |R|=\int_{-1}^1 2(1+|y|)\,dy=6.
+\]
+边界为顶点依次为 $(-2,-1),(2,-1),(1,0),(2,1),(-2,1),(-1,0)$ 的六边形。
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+\filldraw[fill=blue!12,draw=blue!80!black,thick] (-2,-1)--(2,-1)--(1,0)--(2,1)--(-2,1)--(-1,0)--cycle;
+\draw[->] (-2.6,0)--(2.6,0) node[right]{$x$};
+\draw[->] (0,-1.4)--(0,1.4) node[above]{$y$};
+\foreach \x/\y/\pos in {-2/-1/below left,2/-1/below right,1/0/below right,2/1/above right,-2/1/above left,-1/0/below left}
+{\fill (\x,\y) circle (.025) node[\pos]{$(\x,\y)$};}
+\end{tikzpicture}
+\end{center}
+图按原书区域及顶点重绘。
+\ptnproblem{A-2}{459--460}
+设 $f(x)=e^{x^2}$。是否存在开区间 $(a,b)$ 上的非零可微函数 $g$，使通常错误的乘积求导式 $(fg)'=f'g'$ 在该区间成立？
+\ptnsolution
+用正确的乘积法则展开，约去 $f(x)>0$，原式等价于 $(2x-1)g'=2xg$。在不含 $1/2$ 的开区间上，取
+$g(x)=Ce^x\sqrt{|2x-1|}$（$C\ne0$），直接求导得 $g'/g=1+1/(2x-1)=2x/(2x-1)$，因此满足要求。例如取 $(1,2)$ 及 $C=1$ 即可。反之，在这样的区间上将方程写成一阶线性齐次方程可知上述形式给出全部解（含 $C=0$）。如果要求在含 $1/2$ 的开区间上可微，则方程迫使 $g(1/2)=0$，而左右非零分支的差商在该点无界，故只能为零解。
+\ptnproblem{A-3}{460}
+确定实参数 $x$ 使 $\sum_{n=1}^{\infty}(n^{-1}\csc(1/n)-1)^x$ 收敛。
+\ptnsolution
+设 $a_n=(n\sin(1/n))^{-1}-1>0$，正性来自 $0<\sin t<t$（$0<t\le1$）。Taylor 展开给出
+\[
+ a_n=\frac{1}{6n^2}+O(n^{-4}),\qquad
+ \lim_{n\to\infty}\frac{a_n^x}{n^{-2x}}=6^{-x}>0.
+\]
+对每个固定实数 $x$，后一式由正数幂函数的连续性成立，包括零及负指数。由极限比较判别，收敛恰当且仅当 $2x>1$，即 $x>1/2$。
+\ptnproblem{A-4}{460--461}
+若将平面每个点染为三种颜色之一，是否必有相距1的同色点？若允许九种颜色，结论是否仍成立？
+\ptnsolution
+三色时成立。反设无单位距离同色点。任取 $A,A'$ 距离为 $\sqrt3$，则两个以它们为圆心的单位圆有两个交点 $B,C$，且 $BC=1$。于是 $B,C$ 颜色不同，$A,A'$ 都须取剩余的第三种颜色。固定 $A$ 后，以 $A$ 为圆心、半径 $\sqrt3$ 的圆周全部与 $A$ 同色；该圆上存在长1的弦，矛盾。
+九色时不成立。取边长 $s=2/3$ 的半开正方形网格，第 $(i,j)$ 格定义为 $[is,(i+1)s)\times[js,(j+1)s)$，用 $(i\bmod3,j\bmod3)$ 染色。每个格内部两点距离至多 $\sqrt2s<1$；不同同色格在至少一个坐标方向上的间隔至少 $2s>1$。因此不存在距离为1的同色点。半开约定保证每个边界点亦被唯一染色。
+\ptnproblem{A-5}{461}
+证明存在唯一函数 $f:(0,\infty)\to(0,\infty)$ 满足 $f(f(x))=6x-f(x)$。原书题面开头把函数名称写成 $g$，随后均用 $f$，此处统一为 $f$。
+\ptnsolution
+任取 $x>0$，令 $a_0=x,a_{n+1}=f(a_n)$。题设保证各项正，且 $a_{n+2}+a_{n+1}-6a_n=0$。特征根为 $2,-3$，故 $a_n=C2^n+D(-3)^n$。若 $D\ne0$，则除以 $3^n$ 后两奇偶子列极限分别为 $D,-D$，其中一个为负，违反各项正性。故 $D=0,C=x$，于是 $f(x)=a_1=2x$。反向验证 $f(x)=2x$ 映正实数到正实数，且复合为 $4x=6x-2x$，所以确为唯一解，无需连续性假设。
+\ptnproblem{A-6}{461--462}
+$n$ 维向量空间的线性变换 $A$ 有 $n+1$ 个特征向量 $v_i$，其中任意 $n$ 个线性无关。证明 $A$ 是恒等变换的数量倍。
+\ptnsolution
+设相应特征值为 $\lambda_i$。对每个 $i$，去掉 $v_i$ 后的向量构成一组基，$A$ 在该基下为对角矩阵，所以 $\operatorname{tr}A=\sum_{j\ne i}\lambda_j$。迹与基无关，比较任意两个下标所得等式，得 $\lambda_i=\lambda_k$。因此所有特征值同为 $\lambda$，而任选 $n$ 个特征向量构成基，故 $A=\lambda I$。此证明亦适用于任意域上的有限维向量空间。
+\section{下午试题}
+\ptnproblem{B-1}{462}
+证明每个合数都可写成 $xy+xz+yz+1$，其中 $x,y,z$ 为正整数。
+\ptnsolution
+任一合数 $N=ab$ 可取整数 $a,b\ge2$，置 $x=a-1,y=b-1,z=1$，则 $xy+xz+yz+1=(x+1)(y+1)=ab=N$。原书末句的“所有的正和”应理解为所有合数，所给构造并不表示每个正整数均可如此表达。
+\ptnproblem{B-2}{462}
+设 $x,y$ 为实数，$y\ge0$ 且 $y(y+1)\le(x+1)^2$。证明或否定 $y(y-1)\le x^2$。
+\ptnsolution
+结论成立。当 $0\le y\le1$，左侧非正。若 $y>1$，设 $u=|x|$，则 $(x+1)^2\le(u+1)^2$，所以 $u\ge\sqrt{y(y+1)}-1$。又
+\[
+ y(y+1)-(1+\sqrt{y(y-1)})^2
+ =2y-1-2\sqrt{y(y-1)}
+ =(\sqrt y-\sqrt{y-1})^2>0.
+\]
+因各平方根非负，得 $u>\sqrt{y(y-1)}$，故所求成立。这里以绝对值显式处理原解略去的 $x<0$ 情形，且 $y>1$ 时实际为严格不等式。
+\ptnproblem{B-3}{462--463}
+令 $r_n=\min\{|c-d\sqrt3|:c,d\in\mathbb Z_{\ge0},c+d=n\}$。求对所有正整数 $n$ 都有 $r_n\le g$ 的最小正实数 $g$。
+\ptnsolution
+置 $\alpha=1+\sqrt3$。有 $r_n=\min_{0\le d\le n}|n-\alpha d|=\alpha\|n/\alpha\|$，其中 $\|t\|$ 为到最近整数的距离。最近整数必在 $[0,n]$，所以有限范围限制不改变最小值。故 $r_n\le\alpha/2$。
+为证明最佳性，令 $\beta=1/\alpha$，它无理。任给 $\varepsilon>0$，对足够大的 $N$ 将 $0,\beta,\ldots,N\beta$ 的小数部分分入 $N$ 个等长半开区间。抽屉原理给出正整数 $q\le N$，使 $0<\delta=\|q\beta\|<\varepsilon$（取 $1/N<\varepsilon$）。取正整数 $j$ 为最接近 $1/(2\delta)$ 的整数（可令 $\varepsilon<1/4$），则 $|j\delta-1/2|\le\delta/2$，且 $j\delta\in(0,1)$。因为 $q\beta$ 模1等于 $\delta$ 或 $-\delta$，所以 $\|jq\beta\|\ge1/2-\delta/2$。由 $\varepsilon$ 任意，$\sup_n r_n=\alpha/2=(1+\sqrt3)/2$。无理性还表明任一 $r_n$ 都不取到该上界。
+\ptnproblem{B-4}{463}
+若 $\sum_{n\ge1}a_n$ 为正项收敛级数，证明 $\sum_{n\ge1}a_n^{n/(n+1)}$ 也收敛。
+\ptnsolution
+逐项分类。若 $a_n\ge2^{-(n+1)}$，则 $a_n^{-1/(n+1)}\le2$，因而 $a_n^{n/(n+1)}\le2a_n$；否则 $a_n^{n/(n+1)}<2^{-n}$。合并得统一估计
+\[
+ a_n^{n/(n+1)}\le2a_n+2^{-n}.
+\]
+右侧级数收敛，故由比较判别法结论成立。原书最后比较式中的第一项求和前漏写系数2，按此式订正。
+\ptnproblem{B-5}{463--464}
+设 $M_n$ 为 $k=2n+1$ 阶斜对称矩阵，主对角线下方距离为 $1,\ldots,n$ 的各条次对角线元素为1，其余下方元素为 $-1$。求秩。
+\ptnsolution
+按模 $k$ 编号 $0,\ldots,k-1$，每行是第一行循环移位：$(M_n)_{ij}$ 在 $j-i\bmod k$ 属于 $1,\ldots,n$ 时为 $-1$，属于 $n+1,\ldots,2n$ 时为1，其余为0。对每个 $k$ 次单位根 $z$，向量 $(1,z,\ldots,z^{k-1})^{\mathsf T}$ 是特征向量，相应特征值为
+$\lambda(z)=-\sum_{j=1}^nz^j+\sum_{j=n+1}^{2n}z^j$。
+当 $z=1$，$\lambda=0$；当 $z\ne1$，利用 $\sum_{j=0}^{2n}z^j=0$ 得
+\[
+ (1-z)\lambda(z)=2z^{n+1}-1-z.
+\]
+若 $\lambda(z)=0$，则 $|1+z|=2$，而单位圆上仅 $z=1$ 才有此等号，矛盾。不同单位根对应的向量组成可逆 Vandermonde 矩阵，故恰有一个零特征值，复数域上秩为 $2n$；因矩阵为实矩阵，实秩与复秩相同（均由非零子式判定）。原解只断言非平凡单位根对应特征值非零，此处补出具体论证。
+\ptnproblem{B-6}{464}
+证明存在无穷多个整数有序对 $(a,b)$，使对每个正整数 $t$，$t$ 为三角形数当且仅当 $at+b$ 为三角形数。三角形数指 $j(j+1)/2$（$j\ge0$ 为整数）。
+\ptnsolution
+非负整数 $t$ 为三角形数当且仅当 $8t+1$ 为奇整数的平方。对任一正整数 $r$，取 $b=r(r+1)/2,a=8b+1=(2r+1)^2$。则
+\[
+ 8(at+b)+1=(2r+1)^2(8t+1).
+\]
+若 $8t+1$ 为奇平方，则右侧亦为奇平方。反之若右侧为平方，由素因子分解的指数奇偶性知 $8t+1$ 为平方，且其为奇数。因此双向等价。随着 $r$ 增大，$a,b$ 严格增大，给出无穷多组。
 \end{document}
