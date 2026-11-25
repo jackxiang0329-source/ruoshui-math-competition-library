@@ -1,0 +1,75 @@
+% 印刷264--277页（PDF271--284）；题面重述，独立解析。
+\ex{6}{264--265}
+求 $\iint_D x^2y^2\,dx\,dy$，其中 $D$ 由 $y=0,y=2,x=-2,x=-\sqrt{2y-y^2}$ 围成。
+\sol 矩形 $[-2,0]\times[0,2]$ 的积分为 $64/9$。扣去半圆 $x\le0,x^2+(y-1)^2\le1$。置 $v=y-1$，因关于 $v$ 对称，$2x^2v$ 积分为零。半圆上 $\int x^2=\pi/8,\int x^2v^2=\pi/48$（极坐标直接求得），故答案 $64/9-7\pi/48$。
+\ex{7}{265}
+$f$ 连续，求 $\iint_D x[1+yf(x^2+y^2)]dx\,dy$，其中 $D=\{-1\le x\le1,x^3\le y\le1\}$。
+\sol 取 $F'=f$。先对 $y$ 积分，得到 $\int_{-1}^1[x(1-x^3)+\frac x2(F(x^2+1)-F(x^2+x^6))]dx$。第二项为奇函数，第一项的奇部分亦抵消，故答案 $-2/5$。
+\ex{8}{266}
+求 $\iint_D dx\,dy/(xy)$，$D$ 由 $2\le x/(x^2+y^2)\le4,\ 2\le y/(x^2+y^2)\le4$ 定义。
+\sol 采用反演 $(u,v)=(x,y)/(x^2+y^2)$，它在去原点平面为自身的逆，目标域恰为 $[2,4]^2$。逆变换绝对 Jacobian 为 $(u^2+v^2)^{-2}$，而 $xy=uv/(u^2+v^2)^2$，因此积分为 $\int_2^4 du/u\int_2^4 dv/v=(\ln2)^2$。变换在此紧矩形上无奇点且一一对应。
+\ex{9}{266--267}
+求 $\iint_{x^2+y^2\le1}|x^2+y^2-x-y|dx\,dy$。
+\sol 旋转极角使 $x+y=\sqrt2r\cos\theta$。不加绝对值的积分为 $\pi/2$。负值部分的绝对积分为
+\[
+ N=2\int_0^{\pi/4}(\sqrt2\cos\theta/3-1/4)d\theta+
+ 2\int_{\pi/4}^{\pi/2}\tfrac13\cos^4\theta\,d\theta
+ =1/2-\pi/16.
+\]
+这里在 $\cos\theta>0$ 的半圆内负区径向上界为 $\min(1,\sqrt2\cos\theta)$。故原积分 $\pi/2+2N=1+3\pi/8$。
+\ex{10}{267--268}
+求 $\iint_D\cos((x-y)/(x+y))dx\,dy$，$D=\{x,y\ge0,x+y\le1\}$。
+\sol 原点可任意赋有限值。置 $u=x-y,v=x+y$，逆变换绝对 Jacobian 为 $1/2$，区域 $0\le v\le1,-v\le u\le v$。故积分为 $\frac12\int_0^1 2v\sin1\,dv=\frac12\sin1$。换元定理须注意全局单射或分区单射；仅 Jacobian 非零只保证局部可逆，例如 $(e^u\cos v,e^u\sin v)$ 在超过一周的角区间并非单射。
+\ex{11}{268--269}
+求 $\iint_D\arctan(\sqrt{(x-c)/a}+\sqrt{(y-c)/b})dx\,dy$，$D$ 为两个坐标平移边界 $x=c,y=c$ 与两根号和为1所围区域，$a,b,c>0$。
+\sol 置 $p=\sqrt{(x-c)/a},q=\sqrt{(y-c)/b}$，得到 $p,q\ge0,p+q\le1$，面积因子 $4abpq$。再置 $t=p+q$，积分为 $4ab\int_0^1\arctan t\int_0^t p(t-p)dp\,dt=\frac{2ab}{3}\int_0^1t^3\arctan t\,dt=ab/9$。末步由分部积分及 $t^4/(1+t^2)=t^2-1+1/(1+t^2)$。边界 Jacobian 为零不影响内域一一换元；等值线的上界应为 $y=c+b(t-p)^2$，原书第二方法的展开符号有误。
+\ex{12}{269--270}
+求 $\int_0^{2\pi}\int_0^\pi e^{\sin\theta(\cos\varphi-\sin\varphi)}\sin\theta\,d\theta\,d\varphi$。
+\sol 这是单位球面上 $e^{x-y}$ 的面积积分。正交变换令新竖坐标 $w=(x-y)/\sqrt2$，球面与面积不变。球带面积元为 $d\phi\,dw$（除两极外由球坐标 $w=\cos\theta$ 得出），故答案 $2\pi\int_{-1}^1e^{\sqrt2 w}dw=\sqrt2\pi(e^{\sqrt2}-e^{-\sqrt2})$。
+\ex{13}{270}
+$D$ 为半径 $r>0$ 的圆盘，$l_\delta(P)$ 为以 $P\in D$ 为圆心、半径 $\delta$ 的圆在 $D$ 外的弧长，求 $\lim_{\delta\downarrow0}\delta^{-2}\iint_D l_\delta(P)dA$。
+\sol 取 $0<\delta<r/2$。距中心 $\rho\le r-\delta$ 时弧长0；其余由余弦定理为 $2\delta\arccos((r^2-\rho^2-\delta^2)/(2\rho\delta))$。置 $\rho=r-\delta u$，归一化积分为
+\[
+ 4\pi\int_0^1(r-\delta u)\arccos\frac{2ru-\delta(1+u^2)}{2(r-\delta u)}du.
+\]
+反余弦参数属于 $[-1,1]$，被积函数有统一界 $\pi r$，且逐点趋 $r\arccos u$。支配收敛给 $4\pi r\int_0^1\arccos u\,du=4\pi r$。
+\ex{14}{270--271}
+在抛物面 $z=1+x^2+y^2$ 的切平面中，求与该曲面及柱面 $(x-1)^2+y^2=1$ 围成立体体积最小者。
+\sol 在 $(s,t,1+s^2+t^2)$ 的切平面为 $z=1-s^2-t^2+2sx+2ty$，其与曲面高度差为 $(x-s)^2+(y-t)^2\ge0$。在圆盘 $D$ 上积分，平移至圆心 $(1,0)$ 后一次项积分为0，故 $V=\pi/2+\pi[(s-1)^2+t^2]$。唯一最小平面 $z=2x$，体积 $\pi/2$。
+\ex{15}{271--272}
+求 $x^2+y^2=cz,x^2-y^2=\pm a^2,xy=\pm b^2,z=0$ 所围中央区域体积（$a,b,c>0$）。
+\sol 底域为 $|x^2-y^2|\le a^2,|xy|\le b^2$，高度 $(x^2+y^2)/c$。按八个对称扇区分割，仅需 $x\ge y\ge0$。变换 $u=x^2-y^2,v=xy$ 在其内部单射，逆由 $x^2+y^2=\sqrt{u^2+4v^2}$ 唯一确定；像为 $[0,a^2]\times[0,b^2]$，Jacobian $2(x^2+y^2)$。原点退化可先截去邻域再取极限（原被积函数连续，变换后为常数）。故体积 $8/(2c)\int_0^{a^2}\int_0^{b^2}dv\,du=4a^2b^2/c$。
+\ex{16}{272}
+均匀薄板 $y^2\le x\le1$，求过原点任意直线的转动惯量及最值。
+\sol 设面密度 $\sigma>0$，轴单位方向 $(\cos\theta,\sin\theta)$，距离平方 $(y\cos\theta-x\sin\theta)^2$。由于关于 $y=0$ 对称，混合矩为0；直接积分 $\int_D y^2=4/15,\int_D x^2=4/7$。故 $I=\sigma(4\cos^2\theta/15+4\sin^2\theta/7)$，绕 $x$ 轴最小 $4\sigma/15$，绕 $y$ 轴最大 $4\sigma/7$。单位密度取 $\sigma=1$，不遗漏竖直轴。
+\ex{17}{272--273}
+均匀平面薄板完全浸没于静止均匀液体中，证其一侧液体压力大小等于面积相同、深度等于质心深度的液柱重量。
+\sol 设液体密度 $\rho$，重力加速度 $g$，表压为 $\rho g d(P)$，其中深度 $d(P)$ 为位置的仿射函数。各力元方向相同（固定面法线），故合力大小 $\rho g\int_D d(P)dA=\rho g\,|D|\,d(\overline P)$，其中 $\overline P$ 为均匀薄板质心。右端即所述液柱重量。此式为静水表压合力，不包含气压贡献；不意味着合力作用点必在质心，也包括水平板情况。
+\subsection{重积分的相关证明}
+\ex{18}{273}
+$f$ 在闭单位圆盘有连续一阶偏导且边界值0，证明
+$\lim_{\varepsilon\downarrow0}\iint_{\varepsilon^2\le x^2+y^2\le1}(xf_x+yf_y)/(x^2+y^2)dx\,dy=-2\pi f(0,0)$。
+\sol 极坐标中 $xf_x+yf_y=r\partial_r f$，面积因子 $r$ 抵消分母。径向积分得到 $-\int_0^{2\pi} f(\varepsilon\cos\theta,\varepsilon\sin\theta)d\theta$。由原点连续性，圆周值一致趋 $f(0,0)$，即证。原被积函数绝对值至多 $\|\nabla f\|_\infty/r$，在圆盘上绝对可积，故此极限不是仅有主值。
+\ex{19}{273--274}
+$f$ 在 $[0,1]^2$ 连续，原点可微，$f(0,0)=0,f_y(0,0)=1$。证
+$\lim_{x\downarrow0}\frac{\int_0^{x^2}dt\int_x^{\sqrt t}f(t,u)du}{1-e^{-x^4/4}}=-1$。
+\sol 注意内层为反向积分。设 $A=f_x(0,0)$，可微性给 $f(t,u)=At+u+o(\sqrt{t^2+u^2})$。在 $0\le t\le x^2,\sqrt t\le u\le x$ 内，余项一致为 $o(x)$，区域面积 $O(x^3)$，故余项积分 $o(x^4)$；$At$ 项为 $O(x^5)$。主项 $\int_0^{x^2}(t-x^2)/2\,dt=-x^4/4$，分母 $\sim x^4/4$，故极限 $-1$。不需选择积分中值点或额外的邻域可微性。
+\ex{20}{274}
+$K=\sqrt{a^2+b^2}$，$0<K<r<R$，$D=\{r^2\le x^2+y^2\le R^2\}$。证明
+$\pi(R^2-r^2)/(R+K)\le\iint_D[(x-a)^2+(y-b)^2]^{-1/2}dA\le\pi(R^2-r^2)/(r-K)$。
+\sol 三角不等式及反三角不等式给 $r-K\le\|(x,y)-(a,b)\|\le R+K$，取倒数并乘积分面积即证。区域内部距离严格处于两个界之间，故实际上两个积分不等号均严格。
+\ex{21}{274--275}
+$f>0$ 在 $[a,b]$ 连续，$A=\int_a^bf$，证 $(\int_a^b fe^f)(\int_a^b1/f)\ge(b-a)(b-a+A)$。
+\sol $a<b$ 时由 Cauchy--Schwarz 左侧至少 $(\int_a^b e^{f/2})^2$。Jensen 再给至少 $(b-a)^2e^{A/(b-a)}>(b-a)^2+(b-a)A$，严格号因 $A>0$。紧区间正性保证 $1/f$ 有界。退化区间则两侧均为0。
+\ex{22}{275}
+$f\in C^2$ 于单位圆盘，$f(0)=f_x(0)=f_y(0)=0$，$f_{xx}^2+2f_{xy}^2+f_{yy}^2\le M$。证 $|\iint_D f|\le\pi\sqrt M/4$。
+\sol 沿 $tP$ 用二阶积分余项，$f(P)=\int_0^1(1-t)P^{\mathsf T}D^2f(tP)P\,dt$。Frobenius 内积的 Cauchy--Schwarz 给二次型绝对值至多 $\sqrt M\|P\|^2$。故 $|f(P)|\le\sqrt M\|P\|^2/2$，圆盘上积分即 $\pi\sqrt M/4$。不用假设 Taylor 中值参数依赖于点的连续性。
+\ex{23}{275--276}
+$u\in C[0,1]$ 且 $u(x)=1+\lambda\int_x^1u(y)u(y-x)dy$，证实数 $\lambda\le1/2$。
+\sol 令 $A=\int_0^1u$。在三角域换序、置 $t=y-x$，得到 $A=1+\lambda\int_{0\le t\le y\le1}u(y)u(t)dt\,dy=1+\lambda A^2/2$（被积函数关于交换两变量对称，公共对角线零面积）。因此 $A\ne0$ 且 $\lambda=2(A-1)/A^2\le1/2$，等价于 $(A-2)^2\ge0$。无需假设 $u$ 正值；该结论是存在连续解的必要条件，并不宣称充分。
+\ex{24}{276}
+$f\in C^1$ 于 $D=\{x^2+y^2\le a^2\}$，$a>0$，边界上 $f=a^2$，且 $\max_D(f_x^2+f_y^2)=a^2$。证 $|\iint_D f|\le4\pi a^4/3$。
+\sol 任取半径 $r$ 上的点，沿同方向到边界的线段长度 $a-r$，中值定理给 $|f-a^2|\le a(a-r)$，原点任取径向方向亦成立。于是 $ar\le f\le2a^2-ar$，故 $0\le\int_D f\le2\pi a^4-a(2\pi a^3/3)=4\pi a^4/3$。避免调用尚未学习的 Green 公式。
+\ex{25}{277}
+四阶可微 $f$ 在单位正方形边界为0，且 $|f_{xxyy}|\le b$。证 $|\iint_{[0,1]^2}f|\le b/144$。
+\sol 使用一元比较引理：若 $h(0)=h(1)=0,|h''|\le L$，则 $|h(t)|\le Lt(1-t)/2$，因为 $Lt(1-t)/2\pm h(t)$ 均为凹函数且端点零。固定 $y$，对 $h(x)=f_{yy}(x,y)$ 应用该引理（$x=0,1$ 上 $f$ 恒零，沿边求两次 $y$ 导数也为零），得 $|f_{yy}(x,y)|\le bx(1-x)/2$。固定 $x$ 再对 $f(x,y)$ 应用引理，得 $|f(x,y)|\le bx(1-x)y(1-y)/4$，积分即 $b/144$。取 $f=\pm bx(1-x)y(1-y)/4$ 达界，常数最优。该证明不要求四阶偏导连续；按通常四阶可微的含义使用相应混合导数，边界按单侧延拓理解。
