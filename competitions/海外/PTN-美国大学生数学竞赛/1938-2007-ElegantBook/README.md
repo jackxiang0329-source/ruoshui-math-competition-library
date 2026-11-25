@@ -210,3 +210,21 @@ TEXINPUTS="../../../../books/chen-zhong-contest-2024//:" xelatex -interaction=no
 
 
 收尾第一段：重新核验原件803页，SHA-256 0b218dfce61f62873801f9f1d29563067ee755024812408c4cccd05b97d54dcc。扫描PDF1–29页已检查：1–4页书名、编译归属、CIP、ISBN、出版及版次信息；5–15页前言按四段主题和页码重述，保留原作者署名及历史书目线索，13–14页39名数学专业出身大学校长原表待逐字复校；16–17页出版书目附页仅记录位置；18–21页原目录68届起始印刷页及物理页索引、三编与研究六篇及后记起始页；22–23页分隔和背印；24–29页Gallian竞赛简介按原五节整理，补前64届参赛人数表、45行院校成绩表、1967–2003年前五名及中位数37行表。已读回核验68届目录起点与首题物理页逐一一致，64届人数合计96534与原文一致，原有847+100题不变，唯一文档结束标记。成书时历史规则与当前规则分列，外文原刊及人物资料未逐条核验。前置资料为整理稿而非完整逐字转写；原图、附页、801页、全部原解及实际XeLaTeX编译仍待验收。主稿提交97d7d171d6c6312c15c321de455e4461faad9594。
+
+
+## 收尾静态检查与编译入口
+
+本轮收尾复审修正Catalan试题D幂差下界：对p>q≥1、z≥1，使用p^{z+1}−q^{z+1}≥p²−q²≥3，替代不普遍成立的下界5。提交83f701d90bf444aa350eed80b78119d15f7ed4d1。
+
+读回源码进行静态配对检查：947题号不变，68届起始页全一致；显式begin/end环境、未转义花括号、显示数学起止标记、行内美元符号奇偶、标签唯一性及显式交叉引用均未发现异常；表格换行可选间距不计入显示数学起止标记。静态检查不等于XeLaTeX编译，更不等于数学终审。
+
+已确认仓库共用模板 `books/chen-zhong-contest-2024/elegantbook.cls` 存在（blob ad8bb9ce1d0669c8846cc90708901b823aedb72e）。建议在完整仓库根目录执行（需安装含中文支持的TeX Live及相应字体）：
+
+```bash
+cd 'competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook'
+export TEXINPUTS='../../../../books/chen-zhong-contest-2024//:'
+xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+```
+
+本轮环境具备XeLaTeX、ctex及Noto Serif CJK SC，但不能解析github.com，无法获取完整仓库供实际编译；未生成或宣称验证PDF。下一阶段按第1届开始逐题对照原扫描复审，同时优先闭合实际XeLaTeX编译、字体、溢出及交叉引用验收。原书16–17页出版附页、13–14页39名人员表、801页模糊页和全部附解/图形逐项复校仍待完成。
