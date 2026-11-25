@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 进度：第03批进行中；第1--12届，共155个题号，前两批尚待终审。
+% 进度：第03批进行中；第1--13届，共169个题号，前两批尚待终审。
 % 编译依赖复用仓库 books/chen-zhong-contest-2024/elegantbook.cls
 \documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
 \usepackage{amsmath,amssymb,mathtools,tikz}
@@ -14,7 +14,7 @@
 \vspace{1cm}{\LARGE 1938--2007\par}
 \vspace{2cm}{\large ElegantBook 可编辑 LaTeX 整理稿\par}
 \vfill
-{\small 第03批进行中：已录第1--12届题号；非原书全文复制或最终校定版。\par}
+{\small 第03批进行中：已录第1--13届题号；非原书全文复制或最终校定版。\par}
 \end{titlepage}
 \frontmatter
 \chapter*{编校说明}
@@ -1478,4 +1478,131 @@ $\lfloor n/2\rfloor a_n\le\sum_{k=\lceil n/2\rceil}^{n}a_k\to0$，故 $na_n\to0$
 $N_1\in[-1,1]$，$N_2\in[\cos1,1]\subset[0,1]$，此后始终位于 $[0,1]$。函数 $x-\cos x$ 在该区间严格递增且两端异号，故有唯一零点 $\xi$。由中值定理，对 $x\in[0,1]$ 有
 $|\cos x-\cos\xi|\le(\sin1)|x-\xi|$。因此
 $|N_j-\xi|\le(\sin1)^{j-2}|N_2-\xi|\to0$。极限就是固定点 $\xi$，与初值无关。
+
+\chapter{第13届美国大学生数学竞赛}
+\section{上午试题}
+\ptnproblem{A-1}{168}
+证明对每个正整数 $n$，
+\[
+ \frac23 n\sqrt n<\sum_{k=1}^n\sqrt k<\frac{4n+3}{6}\sqrt n.
+\]
+\ptnsolution
+由于 $\sqrt x$ 严格递增，在每个 $[k-1,k]$ 上，积分严格小于右端点函数值 $\sqrt k$；求和得左侧不等式。又 $\sqrt x$ 严格凹，其图像严格位于两端点连线之上，故
+$\int_{k-1}^k\sqrt x\,dx>(\sqrt{k-1}+\sqrt k)/2$。
+求和得 $\int_0^n\sqrt x\,dx>\sum_{k=1}^n\sqrt k-\sqrt n/2$，即右侧不等式。凹性论证在 $k=1$ 时亦有效，不需要端点处二阶导数存在。
+\ptnproblem{A-2}{169}
+空间六点中无三点共线、无四点共面。将连接两点的15条线段各染红或蓝，证明存在以其中三点为顶点的同色边三角形。
+\ptnsolution
+任选一点 $P$，由抽屉原理，连接其余五点的边中至少三条同色，不妨为蓝色，另一端为 $Q,R,S$。若 $QR,RS,SQ$ 中有蓝边，则它与连接 $P$ 的两条蓝边构成蓝三角形；否则这三条边全红，构成红三角形。无三点共线保证三角形非退化；不要求无四点共面。
+\ptnproblem{A-3}{169}
+原扫描题面：实数 $x_1,x_2,x_3$ 任意两数之和大于3，证明
+\[
+ \frac23\left(\sum_{i=1}^3x_i\right)\left(\sum_{j=1}^3x_j^2\right)>
+ \sum_{i=1}^3x_i^3+x_1x_2x_3.
+\]
+\ptnsolution
+按扫描题面，该命题不成立。取 $(10,2,2)$，任意两数之和均大于3，而左端为 $1008$，右端为 $1056$。
+原书解析置 $2a=x_2+x_3-x_1,2b=x_3+x_1-x_2,2c=x_1+x_2-x_3$ 并假设 $a,b,c>0$；这需要任意两数之和大于第三数，而不是大于常数3。在这一修正假设下，$x_1=b+c,x_2=c+a,x_3=a+b$。将所证不等式乘以3并移项，展开得到
+\[
+ 2\sum_{\rm cyc}a^3+4\sum_{\rm sym}a^2b+18abc>0,
+\]
+其中对称和含六项 $a^2b,a^2c,b^2a,b^2c,c^2a,c^2b$。因 $a,b,c>0$，严格成立。原题与修正命题分别保留。
+\ptnproblem{A-4}{170}
+利用恒等式 $\sin2x=2\sin x\cos x$，计算 $\int_0^{\pi/2}\log\sin x\,dx$。
+\ptnsolution
+在 $(0,\pi/2]$ 上由凹性有 $2x/\pi\le\sin x\le1$，故 $\log\sin x$ 的绝对值被可积函数 $-\log(2x/\pi)$ 控制，反常积分存在。记其值为 $I$，换元 $u=\pi/2-x$ 得 $\int_0^{\pi/2}\log\cos x\,dx=I$。又由倍角换元及对称性，
+$\int_0^{\pi/2}\log\sin2x\,dx=\tfrac12\int_0^\pi\log\sin u\,du=I$。
+将对数倍角恒等式积分得 $I=(\pi/2)\log2+2I$，故 $I=-\pi\log2/2$。
+\ptnproblem{A-5}{170--171}
+从点 $P$ 可向抛物线作三条法线。证明这三条法线的倾角之和与连接 $P$ 和焦点的直线的倾角相差 $\pi$ 的整数倍。
+\ptnsolution
+取抛物线 $y^2=4ax$（$a>0$），法点为 $(at^2,2at)$，对应法线斜率 $-t$、方程 $tx+y-at^3-2at=0$。设 $P=(h,k)$，则三个参数是 $at^3+(2a-h)t-k=0$ 的三根。因此 $\sum t_i=0,\sum_{i<j}t_it_j=(2a-h)/a,\prod t_i=k/a$。代表三条法线方向的复数 $1-it_i$ 满足
+\[
+ \prod_{i=1}^3(1-it_i)=1-\sum_{i<j}t_it_j+i\prod_i t_i
+ =\frac{h-a+ik}{a}.
+\]
+右端正是焦点 $(a,0)$ 指向 $P$ 的方向的正比例表示。取辐角模 $\pi$ 即证，且不需除以 $h-a$，故竖直方向亦适用。焦点自身不能作三条互异实法线。
+\ptnproblem{A-6}{171--172}
+证明交替正负号的嵌套根式数列
+$\sqrt7,\sqrt{7-\sqrt7},\sqrt{7-\sqrt{7+\sqrt7}},\sqrt{7-\sqrt{7+\sqrt{7-\sqrt7}}},\ldots$
+收敛并求极限。
+\ptnsolution
+按原书令 $x_0=\sqrt7,x_1=\sqrt{7-\sqrt7}$，$x_{n+2}=F(x_n)$，其中 $F(t)=\sqrt{7-\sqrt{7+t}}$。映射 $F$ 将 $[0,7]$ 映入自身，且
+\[
+ |F'(t)|=\frac1{4\sqrt{7+t}\sqrt{7-\sqrt{7+t}}}
+ \le\frac1{4\sqrt7\sqrt{7-\sqrt{14}}}=q<1.
+\]
+直接验证 $F(2)=2$。故偶数和奇数子序列分别满足 $|x_{2k}-2|\le q^k|x_0-2|$、$|x_{2k+1}-2|\le q^k|x_1-2|$，都趋于0，原序列极限为2。
+\ptnproblem{A-7}{172--173}
+设 $x^3+px^2+qx+r=0$ 的三个根均为正实数，求使它们成为一个三角形三个内角余弦值的充要关系。
+\ptnsolution
+三角形内角满足 $\cos^2 A+\cos^2 B+\cos^2 C+2\cos A\cos B\cos C=1$。由韦达定理，必要关系为 $p^2-2q-2r=1$。
+反之若此关系成立，设正根为 $u,v,w$，则 $u^2+v^2+w^2+2uvw=1$，从而每个根严格位于 $(0,1)$。令 $A=\arccos u,B=\arccos v,C=\arccos w$，均为锐角。原恒等式可写为
+$(\cos C+\cos A\cos B)^2=\sin^2A\sin^2B$。
+两边开正平方根得 $\cos C=-\cos(A+B)=\cos(\pi-A-B)$。因为 $A+B\in(0,\pi)$ 且余弦在 $(0,\pi)$ 上严格单调，得 $A+B+C=\pi$。故充分性成立。
+\section{下午试题}
+\ptnproblem{B-1}{173}
+判断 $\sum_{n=1}^\infty 1/n^{(n+1)/n}$ 的敛散性。
+\ptnsolution
+因 $n<2^n$ 对所有正整数成立，$n^{1/n}<2$，所以 $1/n^{1+1/n}>1/(2n)$，由调和级数发散及比较判别法得原正项级数发散。
+\ptnproblem{B-2}{173--174}
+设 $f(x)=\sum_{k=0}^n a_kx^k$ 为实系数多项式，且对每个整数 $i$，$f(i)$ 为整数。证明 $n!a_k$ 均为整数。
+\ptnsolution
+令 $\Delta f(x)=f(x+1)-f(x)$，并定义 $\binom{x}{j}=x(x-1)\cdots(x-j+1)/j!$（$j=0$ 时为1）。由 $\Delta\binom{x}{j}=\binom{x}{j-1}$ 得牛顿有限差分展开
+\[
+ f(x)=\sum_{j=0}^n\Delta^j f(0)\binom{x}{j}.
+\]
+事实上右端与左端在0处的前 $n$ 阶差分值相同，因而在 $0,\ldots,n$ 处取值相同，次数至多 $n$，故恒等。每个 $\Delta^j f(0)$ 是整数值的整系数线性组合，且 $n!/j!$ 为整数。因此 $n!f(x)$ 是整系数多项式，结论成立。
+\ptnproblem{B-3}{174--175}
+求初值问题 $y'=z(y+z)^n,\ z'=y(y+z)^n,\ y(0)=1,z(0)=0$ 的解。
+\ptnsolution
+设 $n$ 为实参数，在 $y+z>0$ 的初值连通区域内讨论通常实幂。令 $u=y+z,v=y-z$，得到 $u'=u^{n+1},v'=-vu^n$，且 $u(0)=v(0)=1$。因此 $(uv)'=0$，$v=1/u$。若 $n\ne0$，分离变量得到
+\[
+ u=(1-nx)^{-1/n},\quad v=(1-nx)^{1/n},\quad
+ y=(u+v)/2,\quad z=(u-v)/2,\qquad 1-nx>0.
+\]
+若 $n=0$，则 $u=e^x,v=e^{-x}$，故 $y=\cosh x,z=\sinh x$，定义于全实轴。原向量场在 $u>0$ 上光滑，初值解唯一。$n\ne0$ 时趋向有限端点 $x=1/n$，$u$ 或 $v$ 至少一者无界，故该初值解不能以有限实值连续延拓过此端点。原书对负指数时单独标量方程 $u'=u^{n+1}$ 的可能延拓有附注；那不构成此二元初值解的延拓。
+\ptnproblem{B-4}{175}
+求通过 $(1,1,1)$ 的正则曲面，使其在任一点 $P$ 的切平面与三个坐标轴交于三不同点 $A,B,C$，而 $P$ 为三角形 $ABC$ 的垂心。
+\ptnsolution
+因为 $A,B,C$ 分别位于互相垂直的轴上，有 $A\cdot(B-C)=B\cdot(C-A)=C\cdot(A-B)=0$。故垂心条件等价于 $P\cdot(B-C)=P\cdot(C-A)=P\cdot(A-B)=0$，即位置向量 $P$ 垂直于切平面。于是沿任意曲面上的光滑路径 $P(s)$ 有 $d|P(s)|^2/ds=2P\cdot P'=0$。通过 $(1,1,1)$ 的连通曲面必须包含在球面 $x^2+y^2+z^2=3$。
+球面在 $P=(x,y,z)$ 处切平面为 $xX+yY+zZ=3$，与三轴有有限交点当且仅当 $xyz\ne0$，此时上述条件反向成立。故所求最大连通曲面为球面位于 $x,y,z>0$ 的部分；其含初始点的连通开子曲面同样满足性质。若不要求连通，可另加其他合条件的球面片。
+\ptnproblem{B-5}{176}
+设 $x^4+ax^3+bx^2+cx+d=0$ 满足 $a^2d=c^2\ne0$，证明可适当编号四根使 $r_1/r_2=r_3/r_4$。
+\ptnsolution
+由韦达定理及展开恒等式，
+\[
+ (r_1r_2-r_3r_4)(r_1r_3-r_2r_4)(r_1r_4-r_2r_3)
+ =a^2d-c^2=0.
+\]
+例如将左侧展开，得到 $d\sum_i r_i^2-\sum_{i<j<k}(r_ir_jr_k)^2$；由 $(\sum_i r_i)^2d-(\sum_{i<j<k}r_ir_jr_k)^2$ 展开交叉项相互抵消，正是该式。因此有一组配对乘积相等；重编号为 $r_1r_4=r_2r_3$。因 $d\ne0$，各根非零，除以 $r_2r_4$ 即得。根按重数计。
+\ptnproblem{B-6}{176--178}
+圆 $(C)$ 内有点 $P,Q$，满足 $CP=CQ$。确定圆周点 $Z$，使 $PZ+QZ$ 最小。
+\ptnsolution
+若 $P=Q=C$，所有圆周点均最小；若 $P=Q\ne C$，取沿 $CP$ 正向的圆周点。以下设 $P\ne Q$，令 $C$ 为原点、圆半径 $R$，对称地写 $P=(d,e),Q=(-d,e)$，$d>0,e\ge0$，$\rho^2=d^2+e^2<R^2$。
+将两点对圆反演，得 $P'=(D,E),Q'=(-D,E)$，其中 $(D,E)=(R^2/\rho^2)(d,e)$。对圆周点 $Z$ 有 $|Z-P|=(\rho/R)|Z-P'|$，$Q$ 同理。因此只须最小化 $|Z-P'|+|Z-Q'|$。
+若 $E\le R$，水平直线 $y=E$ 与圆相交；两个反演点在圆外且分居交点两侧（因为 $D^2+E^2>R^2$）。三角不等式的等号条件表明所有交点（相切时一个）恰为最小点。
+若 $E>R$，对 $Z=(x,y)$，由范数凸性及关于 $x$ 的对称性，
+\[
+ |Z-P'|+|Z-Q'|\ge 2\sqrt{D^2+(E-y)^2}
+ \ge 2\sqrt{D^2+(E-R)^2}.
+\]
+在 $Z=(0,R)$ 取等号，且第二个不等式在其他圆周点严格，故最小点唯一。几何上，若过 $P,Q,C$ 的圆（共线时为直线）与原圆相交，则交点为所求；否则取 $PQ$ 中垂线与原圆的较近交点。反演构造包括 $e=0$ 的共线情形。
+\ptnproblem{B-7}{178--180}
+设 $W$ 为无理数且 $0<W<1$。证明存在唯一收敛展开
+\[
+ W=\sum_{k=0}^{\infty}\frac{(-1)^k}{p_0p_1\cdots p_k},
+ \qquad 1\le p_0<p_1<p_2<\cdots,\quad p_k\in\mathbb Z.
+\]
+当 $W=\sqrt2/2$ 时求 $p_0,p_1,p_2$。
+\ptnsolution
+令 $w_0=W$，递归定义 $p_k=\lfloor1/w_k\rfloor,\ w_{k+1}=1-p_kw_k$。若 $w_k$ 是 $(0,1)$ 中无理数，则 $1/(p_k+1)<w_k<1/p_k$，从而 $w_{k+1}$ 仍为无理数且 $0<w_{k+1}<1/(p_k+1)$，故 $p_{k+1}\ge p_k+1$。反复代入 $w_k=(1-w_{k+1})/p_k$ 得
+\[
+ W=\sum_{k=0}^m\frac{(-1)^k}{p_0\cdots p_k}
+ +\frac{(-1)^{m+1}w_{m+1}}{p_0\cdots p_m}.
+\]
+由于分母不小于 $(m+1)!$，余项趋零且级数绝对收敛。
+反之任一满足严格递增条件的展开，由交错级数严格余项界，有
+$1/p_0>W>1/p_0-1/(p_0p_1)\ge1/(p_0+1)$。故 $p_0=\lfloor1/W\rfloor$ 唯一；对剩余展开 $1-p_0W$ 重复即可逐个唯一确定全部 $p_k$。
+对于 $W=\sqrt2/2$，$p_0=1$，$w_1=1-\sqrt2/2$，故 $p_1=\lfloor2+\sqrt2\rfloor=3$。再算 $w_2=3\sqrt2/2-2$，$1/w_2=4+3\sqrt2$，所以 $p_2=8$。扫描末页有明显噪声，末式以独立计算复核。
 \end{document}
