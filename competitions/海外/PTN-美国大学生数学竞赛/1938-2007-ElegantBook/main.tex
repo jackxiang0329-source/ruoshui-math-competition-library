@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 进度：第01--09批历届试题题号齐全；第1--68届，共847个题号；第10批培训第1--43题，尚待终审。
+% 进度：第01--09批历届试题题号齐全；第1--68届，共847个题号；第11批培训第1--60题，尚待终审。
 % 编译依赖复用仓库 books/chen-zhong-contest-2024/elegantbook.cls
 \documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
 \usepackage{amsmath,amssymb,mathtools,tikz}
@@ -14,7 +14,7 @@
 \vspace{1cm}{\LARGE 1938--2007\par}
 \vspace{2cm}{\large ElegantBook 可编辑 LaTeX 整理稿\par}
 \vfill
-{\small 第一编历届试题题号齐全：已录第1--68届共847题及培训第1--43题；非原书全文复制或最终校定版。\par}
+{\small 第一编历届试题题号齐全：已录第1--68届共847题及培训第1--60题；非原书全文复制或最终校定版。\par}
 \end{titlepage}
 \frontmatter
 \chapter*{编校说明}
@@ -8811,4 +8811,160 @@ $p=xy+x^2-z+w,\ q=x+y$，它不满足上述印刷题面。与原解的系数比�
  =(xy+z+w)^2-(x^2-2z)(y^2-2w).
 \]
 故订正版本确有原书所列的一组多项式解 $(P,Q)$（任一因子可独立变号）。原书仅构造一组解，并未证明任意解必具有其预设形式；本稿也不宣称已对订正版本的全部多项式解作分类。上述两个题面符号改动是根据原解反推的校勘建议，非原书印刷文字。
+
+\ptntraining{44}{689--690}
+设 $f:\mathbb C\to\mathbb C$ 满足 $f(0)=0$，且对所有 $z\in\mathbb C$ 和 $w\in\{0,1,i\}$，有 $|f(z)-f(w)|=|z-w|$。证明 $f(z)=f(1)z$ 或 $f(z)=f(1)\overline z$，其中 $|f(1)|=1$。
+\ptnsolution
+令 $\alpha=f(1),\beta=f(i)$，则 $|\alpha|=|\beta|=1$，$|\alpha-\beta|=\sqrt2$，故 $\operatorname{Re}(\overline\alpha\beta)=0$，从而 $\beta=\varepsilon i\alpha$，其中 $\varepsilon=\pm1$。令 $u=\overline\alpha f(z)$。由 $|u|=|z|$ 与 $|u-1|=|z-1|$，平方作差得 $\operatorname{Re}u=\operatorname{Re}z$。再由 $|u-\varepsilon i|=|z-i|$，平方作差得 $\varepsilon\operatorname{Im}u=\operatorname{Im}z$。因此当 $\varepsilon=1$ 时 $u=z$，当 $\varepsilon=-1$ 时 $u=\overline z$。反向验证两类函数均满足所有距离条件，且无需连续性假设。
+
+\ptntraining{45}{690--692}
+若 $x,y$ 均为有理数且 $\tan(\pi x)=y$，证明存在整数 $k$ 使 $x=k/4$，且 $k\not\equiv2\pmod4$。
+\ptnsolution
+采用原书第二解的余弦递推。令 $u=2\cos(2\pi x)=2(1-y^2)/(1+y^2)\in\mathbb Q$。定义 $P_0(t)=2,P_1(t)=t,P_{j+1}(t)=tP_j(t)-P_{j-1}(t)$，则 $P_j(2\cos\theta)=2\cos(j\theta)$，且 $j\ge1$ 时 $P_j$ 为首一整系数 $j$ 次多项式。写 $x=a/b$，$b\ge1$，则 $P_b(u)=2$；有理根定理给出 $u\in\mathbb Z$。因 $|u|\le2$，只可能为 $-2,-1,0,1,2$。$u=-2$ 对应正切无定义；$u=\pm1$ 分别要求 $y^2=3$ 或 $1/3$，均非有理平方。因此 $u=0$ 或 $2$，分别得到 $x$ 为奇数的四分之一或整数。反之这些 $x$ 的正切值为 $\pm1$ 或0。原书第二解初值 $c(2,1)$ 印为2，应为 $-2$，因为 $P_2(t)=t^2-2$。
+
+\ptntraining{46}{692}
+设 $P$ 在三角形 $ABC$ 内部，$AP,BP,CP$ 分别交 $BC,CA,AB$ 于 $D,E,F$。证明
+\[
+ \frac{|PA||PB|}{|PD||PE|}+
+ \frac{|PB||PC|}{|PE||PF|}+
+ \frac{|PC||PA|}{|PF||PD|}\ge12.
+\]
+\ptnsolution
+令 $S_1=[PBC],S_2=[PCA],S_3=[PAB]$，均严格为正。由共底面积比，$|PA|/|PD|=(S_2+S_3)/S_1$，其余两式循环得到。所求左边展开为
+\[
+ 3+\sum_{i\ne j}S_i/S_j+
+ \frac{S_1^2}{S_2S_3}+\frac{S_2^2}{S_3S_1}+\frac{S_3^2}{S_1S_2}.
+\]
+由三组互为倒数的项及最后三项乘积为1，算术--几何平均不等式给出下界 $3+6+3=12$。等号恰在 $S_1=S_2=S_3$，即 $P$ 为重心。
+
+\ptntraining{47}{693}
+设 $1\le l<n,\gcd(l,n)=1$，取唯一的整数 $1\le k<n$ 使 $kl\equiv-1\pmod n$。令 $M$ 为 $k\times l$ 矩阵，$M_{ij}=(i-1)l+j$。原书称 $N$ 为 $k\times l$ 矩阵，由 $M$ 的每一列倒序后作为 $N$ 的行得到，求相应元素的模 $n$ 关系。
+\ptnsolution
+先指出原题的尺寸冲突：按所述操作，$N$ 实际为 $l\times k$，不一定与 $M$ 同型。由互素性，$k$ 的存在唯一性无疑。按操作的字面定义，
+\[
+ N_{ij}=M_{k+1-j,i}=(k-j)l+i
+ \equiv i-1-jl\pmod n\quad(1\le i\le l,\ 1\le j\le k).
+\]
+这给出每个有效下标的确切关系。若将两矩阵均按行展开为长度 $kl$ 的序列，令 $t=(i-1)k+j$，则 $N_{ij}\equiv-lt\pmod n$，因为 $kl\equiv-1$。原书结论称对应元素乘以 $l$，与字面倒序操作不一致。例如 $n=7,l=2,k=3$ 时 $M$ 的首项为1，而 $N$ 的首项为5，模7不是2。故保留原操作和上述推导，原书同型矩阵结论需另行确定排列约定，未作无依据改写。
+
+\ptntraining{48}{693--694}
+设 $1\le m<n$，$a_{ij}$ 为不全为零的整数，$a=\max_{i,j}|a_{ij}|$。证明齐次方程组 $\sum_{j=1}^n a_{ij}x_j=0$（$1\le i\le m$）存在非零整数解，且
+\[
+ |x_j|\le\left\lfloor(2na)^{m/(n-m)}\right\rfloor.
+\]
+\ptnsolution
+令 $N=\lfloor(2na)^{m/(n-m)}\rfloor$。有 $(N+1)^{n-m}>(2na)^m$，所以
+$(N+1)^n>(2na(N+1))^m\ge(2naN+1)^m$（$a\ge1$）。
+对 $(N+1)^n$ 个向量 $u\in\{0,\ldots,N\}^n$，其整数像 $Au$ 各坐标在 $[-naN,naN]$ 中，像至多 $(2naN+1)^m$ 个。由抽屉原理有不同 $u,v$ 满足 $Au=Av$。取 $x=u-v$ 即得所求，且 $x\ne0$。原书像数上界的一处排印漏掉因子 $a$，本稿保留完整上界。
+
+\ptntraining{49}{694--695}
+利用原题给出的 Liouville 结果：若 $f,g$ 为有理函数，$g$ 非常数，且 $\int f(x)e^{g(x)}\,dx$ 为初等函数，则存在有理函数 $h$ 使其某个原函数为 $h(x)e^{g(x)}$。证明 $\int e^{-x^2}\,dx$ 不是初等函数。
+\ptnsolution
+假设存在初等原函数，由给定结论得有理函数 $h$ 满足 $h'-2xh=1$。若 $h$ 有有限复极点 $c$、阶为 $r\ge1$，则 $h'$ 在该点有 $r+1$ 阶极点，而 $2xh$ 的极点阶至多 $r$，最高阶项不可能抵消，与右侧常数矛盾。因此 $h$ 无有限极点，必为多项式。若 $h=0$，方程显然不成立；若 $h$ 非零、次数为 $d\ge0$，则 $h'-2xh$ 的次数为 $d+1$，仍不可能等于1。故不存在该有理函数，结论成立。这里明确将题设 Liouville 结果作为已给定定理使用。
+
+\ptntraining{50}{695}
+设 $x_0=0,x_1=1$，$x_{n+1}=(x_n+nx_{n-1})/(n+1)$（$n\ge1$），求 $\lim_{n\to\infty}x_n$。
+\ptnsolution
+令 $d_n=x_{n+1}-x_n$，则 $d_0=1$，$d_n=-n d_{n-1}/(n+1)$，归纳得 $d_n=(-1)^n/(n+1)$。因而
+$x_N=\sum_{n=0}^{N-1}(-1)^n/(n+1)$。交错调和级数收敛至 $\ln2$，故极限为 $\ln2$。
+
+\ptntraining{51}{695--696}
+求证：若整数 $N\ge3$ 满足对每个整数 $1<k\le N$，$\gcd(k,N)=1$ 时 $k$ 为素数，则 $N$ 恰为 $3,4,6,8,12,18,24,30$ 中之一。原书题面将条件中的 $N$ 写作 $n$，按同页解答统一记号。
+\ptnsolution
+条件等价于每个不超过 $\sqrt N$ 的素数均整除 $N$：必要性取 $k=p^2$；充分性来自任一合数 $k\le N$ 有素因子 $p\le\sqrt k\le\sqrt N$。
+若 $N\ge121$，设 $p_r\le\sqrt N<p_{r+1}$，其中 $p_j$ 为第 $j$ 个素数，则 $r\ge5$ 且
+$\prod_{j=1}^r p_j\le N<p_{r+1}^2$。由 Bertrand 定理，$p_{r+1}<2p_r<4p_{r-1}$，故
+$p_{r-1}p_r>p_{r+1}^2/8$。于是 $\prod_{j=1}^{r-2}p_j<8$，与 $r-2\ge3$ 时乘积至少30矛盾。
+剩余范围按 $\sqrt N$ 分段检查：$3\le N<4$ 无限制；$4\le N<9$ 要求2整除，得4、6、8；$9\le N<25$ 要求6整除，得12、18、24；$25\le N<49$ 要求30整除，得30；$49\le N<121$ 要求210整除，无解。以上每个候选均满足充分条件，故列表完整。
+
+\ptntraining{52}{696--698}
+求无穷级数 $S=1-1/4+1/6-1/9+1/11-1/14+\cdots$ 的和。
+\ptnsolution
+相邻正负项配对为 $1/(5j+1)-1/(5j+4)$（$j\ge0$），其积分形式为 $\int_0^1 x^{5j}(1-x^3)\,dx$。各项非负，故单调收敛允许交换积分和求和；奇数项部分和与配对部分和之差趋于0。于是
+\[
+ S=\int_0^1\frac{1-x^3}{1-x^5}\,dx
+ =\int_0^1\frac{x^2+x+1}{x^4+x^3+x^2+x+1}\,dx .
+\]
+沿用原书部分分式，令 $c=(1-\sqrt5)/2,d=(1+\sqrt5)/2$，
+$A=(5+\sqrt5)/10,B=(5-\sqrt5)/10$，则被积式为
+$A/(x^2+cx+1)+B/(x^2+dx+1)$，可由通分验证。对于 $t=\cos\theta$、$0<\theta<\pi$，配方并取反正切主值得
+\[
+ \int_0^1\frac{dx}{x^2+2tx+1}=
+ \frac{\theta}{2\sin\theta}.
+\]
+这里反正切端点之差为 $\theta/2$，位于 $(0,\pi/2)$。由于 $c/2=\cos(3\pi/5)$、$d/2=\cos(\pi/5)$，代入化简得
+\[
+ S=\frac{\pi}{50}
+       (3\sqrt{10+2\sqrt5}+\sqrt{10-2\sqrt5}).
+\]
+此为原书末式，且上述配对证明同时保证原级数收敛。
+
+\ptntraining{53}{698}
+在三角形外以每边为直径作半圆，记三对相邻半圆所在圆的外公切线两切点之间的长度为 $l,m,n$。求 $lm/n+mn/l+nl/m$ 与原三角形边长的关系。
+\ptnsolution
+按原书记三角形边长为 $2a,2b,2c$，三个圆心是边中点，半径分别为 $a,b,c$。对半径为 $b,c$ 的两圆，圆心距为 $a$。外公切线的切点连线与两半径垂直，故由勾股定理其长度
+$l=\sqrt{a^2-(b-c)^2}$。循环得到
+\[
+ m=\sqrt{b^2-(c-a)^2},\qquad n=\sqrt{c^2-(a-b)^2}.
+\]
+设 $u=-a+b+c,v=a-b+c,w=a+b-c$，非退化三角形保证三者均正。于是 $l=\sqrt{vw},m=\sqrt{wu},n=\sqrt{uv}$，故 $lm/n=w,mn/l=u,nl/m=v$，相加得 $a+b+c$，即原三角形半周长。此处明确原书计算使用外公切线的切点间线段，而非整条无限长直线。
+
+\ptntraining{54}{698--699}
+求满足以下性质的全部函数 $H:\mathbb R^4\to\mathbb R$：
+\[
+ \begin{gathered}
+ H(1,0,0,1)=1,\quad H(\lambda a,b,\lambda c,d)=\lambda H(a,b,c,d),\\
+ H(a,b,c,d)=-H(b,a,d,c),\\
+ H(a+e,b,c+f,d)=H(a,b,c,d)+H(e,b,f,d).
+ \end{gathered}
+\]
+其中各参数均为实数。
+\ptnsolution
+将 $H$ 写为以两个列向量为参数的函数 $B(u,v)$，$u=(a,c),v=(b,d)$。第二、四条件说明对第一列实线性；第三条件说明交换列变号，故对第二列也实线性，且 $B(u,u)=0$。令标准基为 $e_1,e_2$，第一条件给出 $B(e_1,e_2)=1$，第三条件给出 $B(e_2,e_1)=-1$。展开双线性式便得 $H(a,b,c,d)=ad-bc$。直接验证其满足全部条件，故唯一。本证不需另假定连续性，因为题设的齐次性针对所有实数。
+
+\ptntraining{55}{699}
+设 $z_1,\ldots,z_n$ 为方程 $z^n+a_1z^{n-1}+\cdots+a_n=0$ 的复根，其中 $n\ge1$，$A=\max_{1\le k\le n}|a_k|$。证明 $|z_j|\le1+A$。
+\ptnsolution
+反设某根 $z$ 满足 $r=|z|>1+A$。因 $z\ne0$，除以 $z^n$ 并取绝对值，
+\[
+ 1\le\sum_{k=1}^n |a_k|r^{-k}
+ \le A\sum_{k=1}^\infty r^{-k}=\frac A{r-1}<1,
+\]
+矛盾。故所有根均满足 Cauchy 根界，零根及 $A=0$ 均自然包括。
+
+\ptntraining{56}{700}
+设 $m,n$ 为正整数且 $m$ 为奇数，求 $d=\gcd(2^m-1,2^n+1)$。
+\ptnsolution
+模 $d$ 有 $2^m\equiv1,2^n\equiv-1$。分别取 $n$ 次幂及 $m$ 次幂，得 $2^{mn}\equiv1\equiv-1\pmod d$，故 $d\mid2$。又 $2^m-1$ 为奇数，故 $d=1$。
+
+\ptntraining{57}{700}
+设 $f(x)$ 为 $2m+1$ 次整系数多项式，且有 $2m+1$ 个整数 $k_i$ 使 $f(k_i)=1$。证明 $f$ 不可分解为两个非常数整系数多项式之积。
+\ptnsolution
+按原书解答，须理解为 $k_i$ 两两不同（否则命题不成立，例如 $f(x)=(x+1)(x^2+1)$，反复取 $k_i=0$）。若存在分解 $f=gh$，不妨 $1\le\deg g\le m$。每个 $g(k_i)$ 为整数且整除1，所以只能为 $\pm1$。由抽屉原理至少 $m+1$ 个不同的 $k_i$ 有同一个值 $\varepsilon=\pm1$，因此 $g-\varepsilon$ 有超过其次数的根，只能恒为零，矛盾。$m=0$ 时一次多项式自然不能如此分解。
+
+\ptntraining{58}{700--701}
+证明方程 $a^2+5b^2-2c^2-2cd-3d^2=0$ 没有不全为零的整数解。
+\ptnsolution
+若存在非零整数解，除以四数最大公因数，取本原解。改写方程为
+$2(a^2+5b^2)=(2c+d)^2+5d^2$。模5有 $2a^2\equiv(2c+d)^2$。因为2是模5二次非剩余，必有 $5\mid a,\,5\mid(2c+d)$。写 $a=5u,2c+d=5v$，代入并除以5得
+$2(5u^2+b^2)=5v^2+d^2$。再模5，由同一非剩余判据得 $5\mid b,d$，从而 $5\mid c$。四数均被5整除与本原性矛盾，故只有零解。
+
+\ptntraining{59}{701}
+证明有无穷多个正整数不能表示为少于十个奇自然数的平方和。
+\ptnsolution
+取 $N=72k+42$，$k\ge0$。若 $N$ 是 $s$ 个奇数平方之和，$1\le s<10$，由于奇数平方模8恒为1，有 $s\equiv N\equiv2\pmod8$，故 $s=2$。写 $N=x^2+y^2$，模3知 $x^2+y^2\equiv0$，而模3平方仅为0或1，故 $3\mid x,y$。这将导致 $9\mid N$，但 $N\equiv6\pmod9$，矛盾。所构造整数两两不同。
+
+\ptntraining{60}{702}
+对正整数 $k$，求反常积分
+\[
+ I(k)=\int_0^\infty\frac{\sin(kx)\cos^k x}{x}\,dx.
+\]
+\ptnsolution
+取 $(1+e^{2ix})^k=2^k e^{ikx}\cos^k x$ 的虚部，得
+$2^k\sin(kx)\cos^k x=\sum_{r=1}^k\binom kr\sin(2rx)$。每项除以 $x$ 后在零点有可去奇点，在无穷远由 Dirichlet 积分收敛，且换元 $t=2rx$ 给出 $\int_0^\infty\sin(2rx)/x\,dx=\pi/2$。有限线性组合允许逐项积分，因此
+\[
+ I(k)=\frac\pi{2^{k+1}}\sum_{r=1}^k\binom kr
+ =\frac\pi2(1-2^{-k}).
+\]
+原书引用经典 Dirichlet 积分，本稿同样直接引用，并补明收敛性。
 \end{document}
