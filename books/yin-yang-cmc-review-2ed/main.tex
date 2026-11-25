@@ -109,7 +109,100 @@ f(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+
 $x_0=0$ 称 Maclaurin 公式。
 \subsection{几何应用（续）}
 切线为 $y-f(x_0)=f'(x_0)(x-x_0)$；当 $f'(x_0)\ne0$ 时法线斜率为 $-1/f'(x_0)$，否则法线为 $x=x_0$。导数由正变负给极大值，由负变正给极小值；驻点二阶导数严格正或负分别给极小或极大。二阶导数严格正表示现代凸函数（原书称曲线凹），严格负表示现代凹函数（原书称曲线凸）。若 $x\to c$ 某侧时 $|f(x)|\to\infty$，则 $x=c$ 为铅直渐近线；若 $x\to+\infty$ 或 $-\infty$ 时 $f(x)\to d$，则 $y=d$ 是相应方向的水平渐近线。
-\par\noindent\textbf{第70批编校断点：} 第二部分尚未录完，后续从PDF23继续。PDF453核验为封底，无新增题号；实战篇最后一套试卷已止于PDF452。本章为知识摘要及条件校勘，非逐字转写。
+\src{23（印刷10页）}
+若沿某一无穷方向 $f(x)/x\to a\ne0$ 且 $f(x)-ax\to b$，则 $y=ax+b$ 是斜渐近线。对于二阶可导的曲线 $y=y(x)$，曲率为
+\[
+K=\frac{|y''|}{(1+(y')^2)^{3/2}}.
+\]
+当 $y''\ne0$ 时曲率半径为 $1/K$，曲率中心为
+\[
+(\xi,\eta)=\left(x-\frac{(1+(y')^2)y'}{y''},
+y+\frac{1+(y')^2}{y''}\right).
+\]
+PDF23横坐标首项印为1，应为 $x$。该公式由单位法向量和有符号曲率得到；当 $y''=0$ 时不定义有限曲率中心。
+常用 Maclaurin 公式（以下余项采用 Lagrange 形式，$\theta\in(0,1)$ 可随公式及 $x$ 改变）：
+\[
+\begin{aligned}
+e^x&=\sum_{k=0}^n x^k/k!+e^{\theta x}x^{n+1}/(n+1)!,\\
+\sin x&=\sum_{k=0}^{n-1}(-1)^k x^{2k+1}/(2k+1)!
+ +\frac{\sin(\theta x+(2n+1)\pi/2)}{(2n+1)!}x^{2n+1},\\
+\cos x&=\sum_{k=0}^{n}(-1)^k x^{2k}/(2k)!
+ +\frac{\cos(\theta x+(2n+2)\pi/2)}{(2n+2)!}x^{2n+2},\\
+\ln(1+x)&=\sum_{k=1}^n(-1)^{k-1}x^k/k+
+ \frac{(-1)^nx^{n+1}}{(n+1)(1+\theta x)^{n+1}},\\
+(1+x)^\mu&=\sum_{k=0}^n\binom{\mu}{k}x^k+
+ \binom{\mu}{n+1}(1+\theta x)^{\mu-n-1}x^{n+1}.
+\end{aligned}
+\]
+最后两式取 $x>-1$，$\binom{\mu}{k}=\mu(\mu-1)\cdots(\mu-k+1)/k!$（$k=0$ 时为1）。正弦、余弦公式实际利用零系数项将 Taylor 阶数提高一级。
+Darboux 定理：导数具有介值性，即使导数不连续；在两个点的导数值之间的任一值可由中间点的导数取得，端点有定义的单侧导数亦可纳入相应表述。至此第二部分知识摘要补齐。
+
+\section{一元函数积分学}
+\src{24--25（印刷11--12页）}
+\subsection{原函数及基本积分}
+在区间 $I$ 上若 $F'=f$，则全体原函数为 $F+C$，不同原函数相差常数由中值定理保证。非连通定义域上常数可因连通分支而异。下列公式省略公共加项 $C$，在被积函数的实定义域内逐个连通区间使用，含参数 $a$ 的根式和反三角式取 $a>0$。
+\[
+\begin{aligned}
+&\int x^n dx=x^{n+1}/(n+1)\ (n\ne-1),\quad
+ \int dx/x=\ln|x|,\\
+&\int a^x dx=a^x/\ln a\ (a>0,a\ne1),\quad \int e^x dx=e^x,\\
+&\int\sin x\,dx=-\cos x,\quad\int\cos x\,dx=\sin x,\\
+&\int\sec^2 x\,dx=\tan x,\quad\int\csc^2 x\,dx=-\cot x,\\
+&\int\frac{dx}{\sqrt{a^2-x^2}}=\arcsin(x/a),\quad
+ \int\frac{dx}{a^2+x^2}=a^{-1}\arctan(x/a),\\
+&\int\tan x\,dx=-\ln|\cos x|,\quad
+ \int\cot x\,dx=\ln|\sin x|,\\
+&\int\sec x\,dx=\ln|\sec x+\tan x|,\quad
+ \int\csc x\,dx=\ln|\csc x-\cot x|,\\
+&\int\frac{dx}{x^2-a^2}=\frac1{2a}\ln\left|\frac{x-a}{x+a}\right|,\\
+&\int\frac{dx}{\sqrt{x^2\pm a^2}}=\ln|x+\sqrt{x^2\pm a^2}|,\\
+&\int\sqrt{a^2-x^2}\,dx=\frac{x}{2}\sqrt{a^2-x^2}
+ +\frac{a^2}{2}\arcsin(x/a),\\
+&\int\sqrt{x^2\pm a^2}\,dx=\frac{x}{2}\sqrt{x^2\pm a^2}
+ \pm\frac{a^2}{2}\ln|x+\sqrt{x^2\pm a^2}|.
+\end{aligned}
+\]
+第一换元法来自链式法则，$\int f(\varphi(x))\varphi'(x)dx=F(\varphi(x))+C$；第二换元法令 $x=\varphi(t)$，求出原函数后须在适当可逆分支上还原 $t$。分部积分为 $\int u'v=uv-\int uv'$（等式按相差常数理解）。
+实有理函数先作多项式除法，再按实不可约因式分解为部分分式，其典型项为 $A/(x-a)^n$ 与 $(Ax+B)/(x^2+px+q)^n$，$n\ge1,p^2<4q$。后者先配方、拆分分子，常需递推或三角换元；不能笼统断言均可仅靠一次凑微分完成。
+
+\src{25--27（印刷12--14页）}
+\subsection{定积分定义、性质及计算}
+分割 $a=x_0<\cdots<x_n=b$，记 $\Delta x_i=x_i-x_{i-1}$，取 $\xi_i\in[x_{i-1},x_i]$。若当 $\max_i\Delta x_i\to0$ 时积分和 $\sum_i f(\xi_i)\Delta x_i$ 有与分割和取点无关的有限极限，则为 Riemann 积分 $\int_a^bf$。在非退化闭区间上可积必有界；连续函数及仅有限个间断点的有界函数可积。区间可加性（外部分点须额外保证相关积分存在）、线性、保序性及 $|\int_a^bf|\le\int_a^b|f|$ 均成立，保序与绝对值比较取 $a<b$。连续函数的积分平均值等于某点的函数值。
+连续函数的变上限积分导数为被积函数；若上下限均可导且取值在连续域内，则按链式法则求导。Newton--Leibniz 公式 $\int_a^bf=F(b)-F(a)$。若 $\varphi\in C^1$ 且像位于连续被积函数的定义区间，$\varphi(\alpha)=a,\varphi(\beta)=b$，则
+\[
+\int_a^bf(x)dx=\int_\alpha^\beta f(\varphi(t))\varphi'(t)dt.
+\]
+此定积分换元公式本身不要求 $\varphi$ 单调；分部积分为 $\int_a^buv'=[uv]_a^b-\int_a^bu'v$。
+偶函数对称区间积分为两倍右半区间积分，奇函数积分为0；周期可积函数在任意一个完整周期上的积分相同。利用 $x\mapsto\pi-x$ 得
+\[
+\int_0^\pi xf(\sin x)dx
+ =\frac\pi2\int_0^\pi f(\sin x)dx
+ =\pi\int_0^{\pi/2} f(\sin x)dx.
+\]
+Wallis 递推：$I_n=\int_0^{\pi/2}\sin^nx\,dx=\int_0^{\pi/2}\cos^nx\,dx$，$I_0=\pi/2,I_1=1,I_n=(n-1)I_{n-2}/n$（$n\ge2$）。由此得到原书奇偶双阶乘式。整数 $k_1<k_2$、非零整数 $n$ 时，$\sin^2(nx),\cos^2(nx)$ 在 $[k_1\pi/2,k_2\pi/2]$ 上的积分均为区间长度的一半。PDF27称 $n$ 为任意整数，须排除 $n=0$，否则分别为0和区间长度。三角函数系 $1,\sin nx,\cos nx$（$n\ge1$）在 $[0,2\pi]$ 上正交。
+
+\src{27--29（印刷14--16页）}
+\subsection{几何与物理应用}
+在适用的几何条件下，面积、体积和弧长为
+\[
+\begin{aligned}
+&A=\int_a^b(f-g)dx\quad(f\ge g),\\
+&A=\tfrac12\int_\alpha^\beta(r_2^2-r_1^2)d\theta\quad(0\le r_1\le r_2),\\
+&V=\int_a^b S(x)dx,\quad
+ V_{\rm rot}=\pi\int_a^b(f^2-g^2)dx\quad(f\ge g\ge0),\\
+&L=\int_a^b\sqrt{1+(f')^2}dx,\qquad
+ L_{\rm polar}=\int_\alpha^\beta\sqrt{r^2+(r')^2}d\theta,\\
+&L_{\rm param}=\int_{t_1}^{t_2}\sqrt{(\varphi')^2+(\psi')^2}dt,\qquad
+ S_{\rm rot}=2\pi\int_a^bf\sqrt{1+(f')^2}dx\quad(f\ge0).
+\end{aligned}
+\]
+极坐标面积公式假定角度区间不重复覆盖区域；弧长按参数遍历计数；旋转侧面积不含端面。物理应用须根据密度、力等实际定义建立积分。
+\subsection{广义积分}
+无穷区间积分定义为有限截断积分的极限，如 $\int_a^\infty f=\lim_{b\to\infty}\int_a^b f$。右端瑕点类似地定义为 $\lim_{\varepsilon\downarrow0}\int_a^{b-\varepsilon} f$。存在有限极限才称收敛；双端无穷或多个瑕点须分别收敛，不能用对称主值替代。若存在原函数，可在截断区间用 Newton--Leibniz 再取极限。
+$\int_1^\infty x^{-p}dx$ 收敛当且仅当 $p>1$；$\int_a^b(b-x)^{-\lambda}dx$ 与 $\int_a^b(x-a)^{-\lambda}dx$（$a<b$）收敛当且仅当 $\lambda<1$。
+非负连续函数的无穷区间积分收敛当且仅当截断积分有界。若最终 $0\le f\le g$，则 $g$ 可积推出 $f$ 可积，$f$ 发散推出 $g$ 发散。极限比较须设最终 $f\ge0,g>0$；当 $f/g\to c$ 且 $0<c<\infty$ 时同敛散，当 $c=0$ 时仅有 $g$ 收敛推出 $f$ 收敛，当 $c=+\infty$ 时仅有 $g$ 发散推出 $f$ 发散。PDF29将非零极限（包括无穷大）一概列为同敛散，条件不充分；例如 $f(x)=1/x,g(x)=1/x^2$ 在 $[1,\infty)$ 上即为反例。
+\par\noindent\textbf{第71批编校断点：} PDF23--29已核读；第三部分补充知识的余页从PDF30继续。以上为校勘后的知识摘要，不增加题号。
+
 
 \chapter{基础自测题}
 \section{极限与连续}
