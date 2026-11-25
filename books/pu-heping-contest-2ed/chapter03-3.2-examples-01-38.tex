@@ -4,9 +4,11 @@
 \ex{1}{140}
 $f$ 连续，$\int_0^x tf(2x-t)dt=\tfrac12\arctan(x^2)$，且 $f(1)=1$。求 $\int_1^2 f$。
 \sol 置 $u=2x-t$，左侧为 $2x\int_x^{2x}f(u)du-\int_x^{2x}uf(u)du$。连续性足以使用变限积分求导，得到 $2\int_x^{2x}f(u)du-xf(x)=x/(1+x^4)$。代 $x=1$ 得 $3/4$。无需假设 $f'$ 存在。
+\par\noindent\textbf{独立复核补注} 求导时上端 $2x$ 的两项边界贡献恰好相消，下端合并为 $-xf(x)$，故只需 $f$ 连续；在 $x=1$ 代入得到 $2\int_1^2 f=1+1/2$。
 \ex{2}{141}
 $f$ 是实轴连续严格递增奇函数，$F(x)=\int_0^x(2t-x)f(x-t)dt$。讨论奇偶性及单调性。
 \sol 换元得 $F=x\int_0^x f-2\int_0^x uf(u)du$。两积分分别为偶函数和奇函数，故 $F$ 为奇函数。$F'=\int_0^x f(u)du-xf(x)$；正半轴严格小于0，因 $F'$ 偶性，负半轴亦然。因此全轴严格递减。若单调递增按非严格理解，则只能保证非增（例如 $f\equiv0$）。
+\par\noindent\textbf{独立复核补注} 当 $x>0$ 时，$\int_0^x[f(u)-f(x)]du<0$；当 $x<0$ 时可利用 $F'$ 的偶性。虽然 $F'(0)=0$，任意非退化区间仍含有导数严格负的子区间，因此 $F$ 全轴严格递减。
 \ex{3}{141--142}
 $f$ 为周期 $T>0$ 的连续函数，证 $F(x)=\int_a^x[Tf(t)-\int_0^T f(u)du]dt$ 也以 $T$ 为周期。
 \sol 令 $k=\int_0^T f$，$g=Tf-k$。周期性及分段平移给 $\int_x^{x+T}g=\int_0^Tg=Tk-Tk=0$，故 $F(x+T)=F(x)$。这里只证明 $T$ 是周期，不声称它是最小正周期。
@@ -16,21 +18,26 @@ $F(x)=-\tfrac12(1+e^{-1})+\int_{-1}^1|x-t|e^{-t^2}dt$。求其在 $(-1,1)$ 内�
 \ex{5}{142--143}
 设对任意实数 $x$ 及 $a\ne0$ 有 $\frac1{2a}\int_{x-a}^{x+a}f(t)dt=f(x)$。证 $f$ 为仿射函数。
 \sol 按普通定积分解释，$f$ 局部 Riemann 可积。其积分原函数局部 Lipschitz；固定 $a=1$，等式先推出 $f$ 连续，再由微积分基本定理推出 $f\in C^1$。对 $a\ne0$ 求导得 $f(x+a)+f(x-a)=2f(x)$，再求导得 $f'(x+a)=f'(x-a)$。对任意不同点选其中心和半差即知导数恒定，故 $f=kx+c$；反向代入成立。
+\par\noindent\textbf{独立复核补注} 先由固定 $a=1$ 的等式写成 $f(x)=[G(x+1)-G(x-1)]/2$，其中 $G(x)=\int_0^x f$；这先给连续性，再给一阶可导性。第二次对 $a$ 求导是在已取得 $C^1$ 后进行。
 \ex{6}{143}
 求 $\lim_{x\to0}\dfrac{\int_0^x\int_0^{u^2}\arctan(1+t)dt\,du}{\sin x\int_0^1\tan((xt)^2)dt}$。
 \sol 按印刷解答的换元，分母是 $\tan((xt)^2)$，不是 $\tan^2(xt)$。由 $\arctan(1+t)=\pi/4+O(t)$，分子为 $\pi x^3/12+O(|x|^5)$。对 $0\le t\le1$，$\tan((xt)^2)=(xt)^2+O(|x|^6)$ 一致成立，故分母为 $x^3/3+O(|x|^5)$，极限 $\pi/4$。若改读为 $\tan^2(xt)$，主项仍相同，极限不变。
+\par\noindent\textbf{独立复核补注} 对 $|x|$ 充分小，$\arctan(1+t)-\pi/4=O(t)$ 在 $0\le t\le x^2$ 统一成立；外层有向积分余项的绝对值至多常数乘 $\int_0^{|x|}u^4du$，故双侧极限均合法。
 \ex{7}{143}
 求 $\lim_{x\to+\infty}x^{-1}\int_0^x|\sin t|dt$。
 \sol 写 $x=n\pi+r$，$0\le r<\pi$。积分为 $2n+\int_0^r\sin t\,dt=2n+O(1)$，且 $x=n\pi+O(1)$，故极限 $2/\pi$。不能直接用洛必达，因为导数比没有极限。
 \ex{8}{143--144}
 $f$ 在 $[0,\infty)$ 单调，证明有限极限 $\lim_{x\to\infty}f(x)=a$ 与 $\lim_{x\to\infty}x^{-1}\int_0^x f=a$ 等价。
 \sol 充分性对局部可积函数即成立：给定 $\varepsilon>0$ 取 $R$ 使尾段 $|f-a|<\varepsilon$，则平均误差不超过 $x^{-1}\int_0^R|f-a|+\varepsilon$。必要性不妨 $f$ 非减，记 $A(x)=x^{-1}\int_0^x f$，则 $A(x)\le f(x)\le2A(2x)-A(x)$，夹逼得 $f\to a$；非增时对 $-f$ 应用即可。
+\par\noindent\textbf{独立复核补注} 若 $f$ 非减，$\int_x^{2x}f(t)dt\ge xf(x)$，而 $\int_0^xf(t)dt\le xf(x)$，即正文两侧夹逼；不需要单调函数连续。
 \ex{9}{144--145}
 $f\in C[-1,1]$，求 $\lim_{h\to0^+}\int_{-1}^1 h f(x)/(h^2+x^2)dx$。
 \sol 记 $K_h=h/(h^2+x^2)$，质量 $\int_{-1}^1K_h=2\arctan(1/h)\to\pi$。给定 $\varepsilon>0$ 取 $\delta>0$ 使 $|f(x)-f(0)|<\varepsilon$ 当 $|x|<\delta$。内段误差至多 $\pi\varepsilon$，外段至多 $2h\|f-f(0)\|_\infty/\delta^2\to0$。故极限 $\pi f(0)$。逐点极限在非零点为0却不能交换积分；此核质量集中于0。
+\par\noindent\textbf{独立复核补注} 更一般，若 $f$ 有界且仅在0处连续，同样的内外分段估计仍成立（另需可积）；不能用有界常函数支配 $K_h$，因为 $K_h(0)=1/h$。
 \ex{10}{145}
 $f$ 为正值连续函数，$g(x)=\int_0^x tf(t)dt/\int_0^x f(t)dt$（$x\ne0$），$g(0)=0$。求 $g'$ 及其连续性。
 \sol 记 $A=\int_0^x f,B=\int_0^x tf$；正性给 $A\ne0$（$x\ne0$）。商法则给 $g'=f(x)(xA-B)/A^2$。换元 $t=xs$ 对双侧均有 $A=x\int_0^1 f(xs)ds,B=x^2\int_0^1 sf(xs)ds$。连续性给 $A/x\to f(0)>0,B/x^2\to f(0)/2$，故 $g'(0)=\lim g(x)/x=1/2$，上述商式亦趋 $1/2$。因此 $g\in C^1$。
+\par\noindent\textbf{独立复核补注} 由 $xA-B=x^2\int_0^1(1-s)f(xs)ds>0$ 可知 $g'(x)>0$（$x\ne0$），结合 $g'(0)=1/2$，实际还得到严格递增。
 \ex{11}{145--146}
 $n\ge1$，$f(x)=\int_0^x[\sum_{k=0}^{n-1}(x-t)^k/k!]e^{nt}dt$。求 $f^{(n)}$。
 \sol 设 $\phi_k=\int_0^x (x-t)^ke^{nt}dt/k!$，$k\ge1$ 时 Leibniz 公式给 $\phi_k'=\phi_{k-1}$；$\phi_0' =e^{nx}$，故 $\phi_k^{(n)}=n^{n-k-1}e^{nx}$。相加得 $f^{(n)}=e^{nx}\sum_{j=0}^{n-1}n^j$，即 $n>1$ 时 $(n^n-1)e^{nx}/(n-1)$，$n=1$ 时 $e^x$。
@@ -41,21 +48,25 @@ $f\in C[-\pi,\pi]$，$f(x)=x/(1+\cos^2x)+\int_{-\pi}^{\pi} f(t)\sin t\,dt$。求
 \ex{13}{146--147}
 $f$ 满足 $xf'(x)-f(x)=\sqrt{2x-x^2}$，$f(1)=0$。求 $\int_0^1 f(x)dx$。
 \sol 在 $0<x\le1$，$(f/x)'=\sqrt{2x-x^2}/x^2$，故 $f(x)=-x\int_x^1\sqrt{2t-t^2}/t^2dt=O(\sqrt x)$。因此在0处可连续延拓，且 $xf(x)\to0$。先在 $[\delta,1]$ 分部积分，令 $\delta\downarrow0$，得 $2\int_0^1 f=-\int_0^1\sqrt{2x-x^2}dx=-\pi/4$。答案 $-\pi/8$。不能未经证明就假定方程在奇点0处可微。
+\par\noindent\textbf{独立复核补注} 当 $0<t\le1$ 时 $\sqrt{2t-t^2}/t^2\le\sqrt2\,t^{-3/2}$，故 $|f(x)|\le2\sqrt2(\sqrt x-x)$，这给出了边界项消失和积分收敛的显式依据。
 \ex{14}{147}
 $f$ 在 $[0,\pi/2]$ 连续，求 $\int_0^{\pi/2} f(\sin x)/[f(\cos x)+f(\sin x)]dx$。
 \sol 原条件不足以保证积分存在，例如 $f\equiv0$。补充 $f(\sin x)+f(\cos x)\ne0$ 对所有 $x$ 成立（例如 $f>0$），或要求该商可积且分母零点集为零测集。置 $x\mapsto\pi/2-x$，原积分等于交换分子所得积分，两者相加为 $\pi/2$，故答案 $\pi/4$。若零点集含区间，不能任意填补后仍宣称结论。
+\par\noindent\textbf{独立复核补注} 若允许分母有零点，必须事先指定积分意义及零点处延拓规则；例如仅零测集上改变可积商的值不影响 Lebesgue 积分，且对称关系几乎处处仍成立。
 \ex{15}{147--148}
 求 $\int_0^{\pi/4}(1-\sin2x)/(1+\sin2x)dx$。
 \sol 置 $t=\pi/4-x$，被积式变为 $(1-\cos2t)/(1+\cos2t)=\tan^2t$。积分为 $[\tan t-t]_0^{\pi/4}=1-\pi/4$。整个区间分母正。
 \ex{16}{148}
 求 $\int_0^1\arcsin\sqrt x/\sqrt{1-x(1-x)}dx$。
 \sol 置 $x\mapsto1-x$，两分子和为 $\pi/2$。故积分等于 $\frac\pi4\int_0^1[(x-\frac12)^2+\frac34]^{-1/2}dx=\frac\pi4\ln3$，由反双曲正弦或对数原函数计算。
+\par\noindent\textbf{独立复核补注} 配方后令 $u=(2x-1)/\sqrt3$，所得积分为 $2\operatorname{arsinh}(1/\sqrt3)=\ln3$，核对常数因子。
 \ex{17}{148}
 求 $I=\int_0^{\pi/2}\sin x/(1+\tan x)dx,\ J=\int_0^{\pi/2}\cos x/(1+\tan x)dx$。
 \sol 在右端点作连续延拓。$I+J=\int_0^{\pi/2}\cos x\,dx=1$。又
 $I=\frac12\int_0^{\pi/2}[\sin x+\cos x-(\sin x+\cos x)^{-1}]dx$。
 利用 $\sin x+\cos x=\sqrt2\sin(x+\pi/4)$，得
 $J=\frac1{2\sqrt2}\ln[(\sqrt2+1)/(\sqrt2-1)]$，$I=1-J$。
+\par\noindent\textbf{独立复核补注} 右端原式含 $\tan x$ 的未定义点，改写为 $I$ 的被积式 $\sin x\cos x/(\sin x+\cos x)$、$J$ 的被积式 $\cos^2x/(\sin x+\cos x)$ 后可连续延拓，两者端点均取0。
 \ex{18}{149--150}
 设 $f(y)=\int_0^y \ln(1+x)/(1+x^2)dx$。求 $f(1)$ 与 $\int_0^1xf(x)dx$。
 \sol 置 $x=\tan t$，$f(1)=\int_0^{\pi/4}\ln(1+\tan t)dt$。因 $(1+\tan t)(1+\tan(\pi/4-t))=2$，对称相加得 $f(1)=\pi\ln2/8$。分部积分得第二问
@@ -69,12 +80,14 @@ $\frac12f(1)-\frac12\int_0^1x^2\ln(1+x)/(1+x^2)dx=f(1)-\frac12\int_0^1\ln(1+x)dx
 \ex{21}{151}
 曲线 $(x^2+y^2)^2=x^2-y^2$ 的正 $y$ 分支，求 $\int_0^1xy^2dx$。
 \sol 置 $u=x^2,v=y^2$，得 $v^2+(2u+1)v+u^2-u=0$。在 $0<u<1$ 唯一正根 $v=(\sqrt{1+8u}-1-2u)/2$，两端连续延拓为0。因此积分为 $\frac14\int_0^1(\sqrt{1+8u}-1-2u)du=\frac14(13/6-2)=1/24$。
+\par\noindent\textbf{独立复核补注} 在 $0<u<1$ 时 $\sqrt{1+8u}>1+2u$，因平方后差为 $4u(1-u)>0$；故所选根确为唯一非负平方分支。
 \ex{22}{151}
 $f(t)=t$（$0\le t\le1$），$f(t)=2-t$（$1<t\le2$）。求 $I_n=\int_{2n}^{2n+2} f(x-2n)e^{-x}dx$（$n\ge2$）。
 \sol 置 $t=x-2n$，得到 $e^{-2n}[\int_0^1te^{-t}dt+\int_1^2(2-t)e^{-t}dt]$。直接分部积分，两个值为 $1-2/e$ 与 $e^{-2}$，故 $I_n=e^{-2n}(1-e^{-1})^2$。
 \ex{23}{152}
 原书要求实轴函数满足 $f(x)=f(x-\pi)+\sin x$ 且 $f(x)=x$ 于闭区间 $[0,\pi]$，求 $\int_\pi^{3\pi} f$。
 \sol 原条件矛盾：代 $x=\pi$ 得 $f(\pi)=f(0)=0$，但闭区间条件给 $f(\pi)=\pi$，故不存在此函数。若将初始区间修正为 $[0,\pi)$（或 $(0,\pi]$），递推唯一延拓；两次迭代得 $f(x)=f(x-2\pi)$。在 $(\pi,2\pi)$ 上 $f=x-\pi+\sin x$，在 $(2\pi,3\pi)$ 上 $f=x-2\pi$。端点值不影响定积分，修正版的答案为 $\pi^2-2$。保留原题错误与修正版答案之区分。
+\par\noindent\textbf{独立复核补注} 半开初值区间的修正版在整数倍 $\pi$ 处可以有跳跃，但每个有限区间只含有限个此类点，定积分不受端点取值影响。
 \ex{24}{152--153}
 $n$ 为正整数，求 $\int_{e^{-2n\pi}}^1 |[\cos(\ln(1/x))]'|\ln(1/x)dx$。
 \sol 置 $u=\ln(1/x)$，积分化为 $\int_0^{2n\pi}u|\sin u|du$。权函数关于 $n\pi$ 对称，故等于 $n\pi\int_0^{2n\pi}|\sin u|du=4n^2\pi$。绝对值及积分方向均已计入。
@@ -86,24 +99,29 @@ $F=\begin{cases}z^3/3-2/3,&z<-1,\\ z,&|z|\le1,\\ z^3/3+2/3,&z>1.\end{cases}$
 \ex{26}{153}
 求 $\int_0^1|x-1/2|^5 x^n(1-x)^n dx$（正整数 $n$）。
 \sol 置 $t=x-1/2$，用偶性化为 $2\int_0^{1/2}t^5(1/4-t^2)^n dt$。再置 $u=4t^2$，得到 $4^{-n-3}\int_0^1u^2(1-u)^n du$。两次分部积分得后一积分为 $2/[(n+1)(n+2)(n+3)]$，故答案 $2\cdot4^{-n-3}/[(n+1)(n+2)(n+3)]$。
+\par\noindent\textbf{独立复核补注} 换元 $u=4t^2$ 时 $2t^5dt=u^2du/64$，再乘 $(1-u)^n/4^n$，可独立核对 $4^{-n-3}$ 的系数。
 \ex{27}{154}
 求 $\int_0^1x^m(\ln x)^n dx$（非负整数 $m,n$）。
 \sol 置 $x=e^{-t}$ 得 $(-1)^n\int_0^\infty t^n e^{-(m+1)t}dt$，指数衰减保证绝对收敛。分部积分（无穷端边界项为零）递推，初值 $1/(m+1)$，故答案 $(-1)^nn!/(m+1)^{n+1}$。更一般地 $m>-1$ 亦成立；$m=0,n>0$ 应视为端点反常积分。
+\par\noindent\textbf{独立复核补注} 对实参数 $m>-1$，指数尾项 $t^ne^{-(m+1)t}$ 可积且趋0，故递推仍成立；若 $m\le-1$ 且 $n$ 为非负整数，则绝对积分发散。
 \ex{28}{154}
 求 $I_n=\int_0^{\pi/2}\cos^n x\sin(nx)dx$（自然数 $n$）。
 \sol $I_0=0$。对 $n\ge1$ 分部积分得 $I_n=1/n-J_n$，$J_n=\int_0^{\pi/2}\cos^{n-1}x\sin x\cos(nx)dx$。由 $\sin((n-1)x)=\sin(nx)\cos x-\cos(nx)\sin x$ 得 $I_{n-1}=I_n-J_n$。联立 $I_n=(I_{n-1}+1/n)/2$。迭代得 $I_n=\sum_{k=1}^n2^{-(n-k+1)}/k$。
 \ex{29}{155}
 $b>a>0$，求 $\int_0^1\sin(\ln(1/x))(x^b-x^a)/\ln x\,dx$。
 \sol 对 $0<x<1$，商等于 $\int_a^b x^s ds$。联合被积式绝对值不超过 $x^a$，积分有限，故可换序；也可在截断矩形换序后控制尾部。置 $x=e^{-t}$，内积分为 $\int_0^\infty e^{-(s+1)t}\sin t\,dt=1/[1+(s+1)^2]$（直接求原函数）。外积分给 $\arctan(b+1)-\arctan(a+1)$。
+\par\noindent\textbf{独立复核补注} 截断到 $[\varepsilon,1]$ 后积分函数在参数矩形连续；被省去部分的绝对积分不超过 $(b-a)\varepsilon^{a+1}/(a+1)$，故换序可完全用正常积分及尾部估计论证。
 \ex{30}{155--156}
 计算 $I(a)=\int_0^\pi\ln(1-2a\cos x+a^2)dx$（原书 $a\ne1$）。
 \sol 若 $|a|<1$，利用 $\ln|1-ae^{ix}|^2=-2\sum_{k\ge1}a^k\cos(kx)/k$，级数在整个积分区间绝对一致收敛，逐项积分为0。若 $|a|>1$，因式分解得 $I(a)=2\pi\ln|a|+I(1/a)=2\pi\ln|a|$。
 原书漏掉 $a=-1$：此时被积式在右端为对数奇点，作为反常积分仍收敛。事实上 $I(1)=\pi\ln4+4\int_0^{\pi/2}\ln\sin t\,dt=0$，其中 $\ln\sin t$ 的端点可积性来自 $\sin t\sim t$，由对称性及二倍角公式得该积分 $-(\pi/2)\ln2$。再置 $x\mapsto\pi-x$ 得 $I(-1)=I(1)=0$。若只允许正常 Riemann 积分，必须排除 $\pm1$。
 \subsection{积分等式的证明}
+\par\noindent\textbf{独立复核补注} 设 $J=\int_0^{\pi/2}\ln\sin t\,dt$。由 $\int\ln\cos=J$ 以及 $\sin t\cos t=\sin(2t)/2$ 得 $2J=J-(\pi/2)\ln2$，所以 $J=-(\pi/2)\ln2$；两端奇点均可积，换元合法。
 \ex{31}{156--157}
 $f\in C^1[a,b]$，证
 $\lim_{n\to\infty}n[\int_a^b f-(b-a)n^{-1}\sum_{k=1}^n f(a+k(b-a)/n)]=(b-a)[f(a)-f(b)]/2$。
 \sol 设 $h=(b-a)/n,x_k=a+kh$。$f'$ 一致连续，记连续模为 $\omega(h)\to0$。对 $x\in[x_{k-1},x_k]$，$f(x)-f(x_k)=f'(x_k)(x-x_k)+r_k(x)$，$|r_k|\le h\omega(h)$。积分求和乘 $n$ 后，主项为 $-nh^2\sum f'(x_k)/2$，误差不超过 $n^2h^2\omega(h)\to0$。由 Riemann 和收敛，主项趋 $-(b-a)\int_a^b f'/2$，即结论。避免任意选择中值点函数的连续性问题。
+\par\noindent\textbf{独立复核补注} 当 $a<b$，更精细的单段误差估计为 $|r_k(x)|\le (x_k-x)\omega(h)$，因此乘 $n$ 后总误差不超过 $(b-a)^2\omega(h)/2$；若 $a=b$ 原结论两侧均为0。
 \ex{32}{157--158}
 $f$ 在 $[a,b]$ 连续，关于 $x=(a+b)/2$ 对称。证 $\int_a^b f=2\int_a^{(a+b)/2}f$。
 \sol 令 $c=(a+b)/2$，由 $f(a+b-x)=f(x)$，在右半区间换 $u=a+b-x$ 得 $\int_c^b f=\int_a^c f$。相加即证；不要求 $f$ 非负。
@@ -117,6 +135,7 @@ $f\in C[a,b]$，$a<b$。证：(1) $f\ge0$ 且非恒零，则 $\int f>0$；(2) �
 \ex{35}{159}
 $f\in C^1[0,1]$，$f(0)=f(1)=0$ 且 $\int_0^1(f')^2-8\int_0^1f+4/3=0$。求 $f$。
 \sol 分部积分给 $\int_0^1xf'=-\int_0^1 f$，另 $\int_0^1f'=0$。展开并使用 $\int_0^1(4x-2)^2=4/3$，题设正是 $\int_0^1(f'+4x-2)^2=0$。连续非负函数积分为零迫使 $f'=2-4x$，初值给 $f=2x-2x^2$。代回满足全部条件。
+\par\noindent\textbf{独立复核补注} 完成平方后若积分为零，由连续性每一点平方均为0；这给出唯一函数。其 $f(0)=f(1)=0$，且 $\int f=1/3,\int(f')^2=4/3$，代回为0。
 \ex{36}{159--160}
 $f$ 为 $[a,b]$ 上非负连续函数，$M=\max f$。证 $\lim_{n\to\infty}(\int_a^b f^n)^{1/n}=M$。
 \sol 须有 $a<b$；退化区间时左侧恒零。若 $M=0$ 显然。任给 $0<\varepsilon<M$，由取到最大值和连续性，在一个正长度 $\ell$ 的子区间上 $f\ge M-\varepsilon$（最大点即使在端点也成立）。于是 $\ell^{1/n}(M-\varepsilon)\le(\int f^n)^{1/n}\le(b-a)^{1/n}M$。取上下极限再令 $\varepsilon\downarrow0$。最小值的对应公式可写作：若 $f>0$，则 $(\int f^{-n})^{-1/n}\to\min f$。
@@ -128,3 +147,5 @@ $f\in C^1(\mathbb R)$，$|f|\le1,f'>0$。对 $0<\alpha<\beta$，证 $\lim_{n\to\
 \sol 令 $u=nx-1/x$，则 $du/dx=n+1/x^2\ge n>0$。因 $f'\ge0$，
 $0\le\int_\alpha^\beta f'(nx-1/x)dx\le n^{-1}\int_{n\alpha-1/\alpha}^{n\beta-1/\beta}f'(u)du\le2/n$。
 夹逼即得，且给出了显式误差界。无需额外假设 $f'(x)\to0$。
+
+\par\noindent\textbf{独立复核补注} 实际上只需 $f$ 有界且 $f'\ge0$ 连续：若 $|f|\le M$，同一证明给 $0\le I_n\le2M/n$；无需由函数有界推出导数在无穷远有极限。
