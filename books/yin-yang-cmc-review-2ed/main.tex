@@ -1,6 +1,7 @@
 % !TeX program = xelatex
 \documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
 \usepackage{amsmath,amssymb,mathtools}
+\usepackage{tikz}
 \hypersetup{hidelinks}
 \newcommand{\src}[1]{\par\noindent{\small 原扫描 PDF 第 #1 页。}\par}
 \newcommand{\prob}[1]{\par\medskip\noindent\textbf{#1}\quad}
@@ -1972,7 +1973,72 @@ H=\frac{pA^2+qB^2}{2C^2}-\frac DC.
 \int_0^1\frac{(1-t)^4}{1+t^2}dt=\int_0^1(t^2-4t+5-4/(1+t^2))dt=10/3-\pi.
 \]
 \prob{六} 讨论三个平面 $a_ix+b_iy+c_iz=d_i$（$i=1,2,3$）的全部位置关系并说明理由。
-\sol 假定每个法向量非零，否则不是通常平面。记系数矩阵 $A$、增广矩阵 $[A|d]$。若两秩相同为 $r$，公共交集为维数 $3-r$ 的仿射空间：$r=3$ 三面共一点，$r=2$ 共一条直线（可有两面重合），$r=1$ 三面重合。若增广秩大于系数秩则无公共点：$r=1$ 为平行面族且至少两面不同；$r=2$ 时若有一对不同的平行平面，第三面与它们分别交于平行直线；若无平行法向量，则三条两两交线互相平行且不同（例如 $x=0,y=0,x+y=1$）。证明后一结论：所有法向量在同一个二维子空间内，任两不同方向的法向量张成该空间，所以任两平面交线的方向都是它的正交补。几何示意可由标准型 $x=0,y=0,z=0$（一点），$x=0,y=0,x+y=0$（一线），$x=0$ 三次（重合），$x=0,x=1,x=2$（平行），$x=0,x=1,y=0$（一对平行），以及上述三平面三条平行交线构成。图形要求在本稿以可直接绘制的标准方程代替，尚未绘制插图。
+\sol 假定每个法向量非零，否则不是通常平面。记系数矩阵 $A$、增广矩阵 $[A|d]$。若两秩相同为 $r$，公共交集为维数 $3-r$ 的仿射空间：$r=3$ 三面共一点，$r=2$ 共一条直线（可有两面重合），$r=1$ 三面重合。若增广秩大于系数秩则无公共点：$r=1$ 为平行面族且至少两面不同；$r=2$ 时若有一对不同的平行平面，第三面与它们分别交于平行直线；若无平行法向量，则三条两两交线互相平行且不同（例如 $x=0,y=0,x+y=1$）。证明后一结论：所有法向量在同一个二维子空间内，任两不同方向的法向量张成该空间，所以任两平面交线的方向都是它的正交补。几何示意可由标准型 $x=0,y=0,z=0$（一点），$x=0,y=0,x+y=0$（一线），$x=0$ 三次（重合），$x=0,x=1,x=2$（平行），$x=0,x=1,y=0$（一对平行），以及上述三平面三条平行交线构成。第55批补绘下列八种独立几何示意。除最后一种采用轴测投影外，其余均为垂直于公共平行方向的截面图；截面中的每一条直线代表一个平面，重合者用共同标注表示，交点在三维中代表公共直线。
+\begin{center}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{cc}
+\begin{tikzpicture}[scale=.85]
+\path[use as bounding box] (-2,-1) rectangle (2,1);
+\draw[very thick,blue] (-1.5,0)--(1.5,0) node[above left] {$P_1=P_2=P_3$};
+\end{tikzpicture}&
+\begin{tikzpicture}[scale=.85]
+\path[use as bounding box] (-2,-1) rectangle (2,1);
+\draw[very thick,blue] (-1.5,-.45)--(1.5,-.45) node[below left] {$P_1=P_2$};
+\draw[thick,red] (-1.5,.45)--(1.5,.45) node[above left] {$P_3$};
+\end{tikzpicture}\\
+(a) 三面重合 & (b) 两面重合，第三面平行\\[5pt]
+\begin{tikzpicture}[scale=.85]
+\path[use as bounding box] (-2,-1) rectangle (2,1);
+\draw[thick,blue] (-1.5,-.65)--(1.5,-.65) node[right] {$P_1$};
+\draw[thick,red] (-1.5,0)--(1.5,0) node[right] {$P_2$};
+\draw[thick,teal] (-1.5,.65)--(1.5,.65) node[right] {$P_3$};
+\end{tikzpicture}&
+\begin{tikzpicture}[scale=.85]
+\path[use as bounding box] (-2,-1) rectangle (2,1);
+\draw[very thick,blue] (-1.5,0)--(1.5,0) node[below left] {$P_1=P_2$};
+\draw[thick,red] (-.65,-.9)--(.65,.9) node[above right] {$P_3$};
+\fill (0,0) circle (1.7pt);
+\end{tikzpicture}\\
+(c) 三个不同平行面 & (d) 两面重合，第三面相交\\[5pt]
+\begin{tikzpicture}[scale=.85]
+\path[use as bounding box] (-2,-1) rectangle (2,1);
+\draw[thick,blue] (-1.5,0)--(1.5,0) node[right] {$P_1$};
+\draw[thick,red] (-.8,-.8)--(.8,.8) node[above right] {$P_2$};
+\draw[thick,teal] (-.8,.8)--(.8,-.8) node[below right] {$P_3$};
+\fill (0,0) circle (1.7pt);
+\end{tikzpicture}&
+\begin{tikzpicture}[scale=.85]
+\path[use as bounding box] (-2,-1) rectangle (2,1);
+\draw[thick,blue] (-1.5,-.45)--(1.5,-.45) node[right] {$P_1$};
+\draw[thick,red] (-1.5,.45)--(1.5,.45) node[right] {$P_2$};
+\draw[thick,teal] (-.8,-.8)--(.8,.8) node[above] {$P_3$};
+\fill (-.45,-.45) circle (1.7pt);
+\fill (.45,.45) circle (1.7pt);
+\end{tikzpicture}\\
+(e) 三个不同平面共线 & (f) 两平面平行，第三面相交\\[5pt]
+\begin{tikzpicture}[scale=.85]
+\path[use as bounding box] (-2,-1.2) rectangle (2,1.2);
+\draw[thick,blue] (-1.5,-.55)--(1.5,-.55) node[right] {$P_1$};
+\draw[thick,red] (-1.3,-.95)--(.9,1.05) node[above right] {$P_2$};
+\draw[thick,teal] (-.9,1.05)--(1.3,-.95) node[below right] {$P_3$};
+\fill (-.86,-.55) circle (1.7pt);
+\fill (.86,-.55) circle (1.7pt);
+\fill (0,.232) circle (1.7pt);
+\end{tikzpicture}&
+\begin{tikzpicture}[scale=.85,x={(1.05cm,.25cm)},y={(-.8cm,.45cm)},z={(0cm,1cm)}]
+\path[use as bounding box] (-1.9,-1.2) rectangle (1.9,1.2);
+\filldraw[blue,fill opacity=.13] (-1,-1,0)--(1,-1,0)--(1,1,0)--(-1,1,0)--cycle;
+\filldraw[red,fill opacity=.13] (0,-1,-1)--(0,1,-1)--(0,1,1)--(0,-1,1)--cycle;
+\filldraw[teal,fill opacity=.13] (-1,0,-1)--(1,0,-1)--(1,0,1)--(-1,0,1)--cycle;
+\draw[thick] (-1,0,0)--(1,0,0);
+\draw[thick] (0,-1,0)--(0,1,0);
+\draw[thick] (0,0,-1)--(0,0,1);
+\fill (0,0,0) circle (2pt) node[below right] {$O$};
+\end{tikzpicture}\\
+(g) 三条两两交线平行 & (h) 三面共一点
+\end{tabular}
+\end{center}
+这八型按重合数、平行关系及公共交集维数分类，已穷尽。最后一型的三个法向量线性无关，任两平面交线经过同一个点且方向不可能全部相同。
 \prob{七} $f$ 在 $(0,\infty)$ 连续，$\Omega(t)$ 为半径 $t$ 的上半球体，$S(t)$ 为其完整表面，$D(t)$ 为其投影圆盘，$L(t)=\partial D(t)$。若题给恒等式
 \[
 \oint_L f(x^2+y^2)\sqrt{x^2+y^2}\,ds+\iint_S(x^2+y^2+z^2)dS
@@ -2093,6 +2159,23 @@ V/\pi=\int_0^1y^2dx=\frac{2}{135}(a+5/4)^2+\frac18.
 \item 六：另一种最优性验证：设 $y_*(x)=-5x^2/4+3x/2$，$w=x^2-2x/3$。有 $\int_0^1y_*w=0$ 且 $\int_0^1w^2=2/135$，因此对所有满足面积约束的参数，$\int_0^1y^2-\int_0^1y_*^2=(2/135)(a+5/4)^2$。$y_*$ 非负且 $a\ne0$，故即使按非退化抛物线定义，最优点仍唯一。
 \item 七：积分因子给 $(e^{-x}u_n)'=x^{n-1}$，初值使积分常数为0。$x=-1$ 用交错级数，且其和可由 $\int_0^1(1+t)^{-1}dt$ 的有限几何展开取极限得到 $-\ln2$，不必引用 Abel 定理。$x=1$ 为调和级数乘 $e$，其余 $|x|>1$ 通项不趋零。
 \item 八：对任意 $t>0$，递减函数积分比较给 $0\le\sum_{n\ge0}e^{-tn^2}-\sqrt{\pi}/(2\sqrt t)\le1$。乘 $\sqrt{1-x}$ 并用 $-\ln x\sim1-x$，得极限 $\sqrt{\pi}/2$，不仅是数量级估计。
+\end{enumerate}
+
+
+\subsection{第55批：模拟试卷一的独立数学复核}
+依据已有题面复核11个来源编号，不计新题或印刷对读。
+\begin{enumerate}
+\item 一、1：显式公式在 $n=0$ 还原两个初值，代入两递推均成立；故不只验证极限，还验证完整解的唯一性。
+\item 一、2：保留末项 $1/(3n+1)$，将其余 $n$ 项视为中点和，避免把 $n+1$ 项误当成 $n$ 项的等距分割。
+\item 一、3：每个小区间的严格单调性给出积分夹逼；上界的唯一等号情形为 $n=1$。
+\item 一、4：幂级数在任意紧区间绝对一致收敛；首个积分非零系数为 $-1/(3\cdot3!)=-1/18$，分母三次项为 $-2/3$，故两侧均为 $1/12$。
+\item 一、5：单位球上 $\int u^2\,dV=\frac13\int r^2\,dV=4\pi/15$，平移项的三个常数均为1，不能漏乘3。球半径1的通量核验为 $72\pi/5$。
+\item 二：$k=1$ 时积分因子为 $e^{-(x-a)}$；$k>1$ 时连续性足够确保原函数可导，辅助函数在端点为零。不需先除以可能为零的 $f$。
+\item 三：$H<0$ 无交点；$H=0$ 只有相切点且退化面积体积为零；$H>0$ 可积分。投影面积为 $2\pi H\sqrt{pq}$，平面面积系数由图面梯度的平方和得到，体积由圆盘的二次径向矩计算。
+\item 四：通项系数可独立由 $(1+x)^3(1-x)^{-3}$ 的 Cauchy 乘积核验。对 $n\ge3$ 为 $\binom{n+2}{2}+3\binom{n+1}{2}+3\binom n2+\binom{n-1}2=4n^2+2$，$n=1,2$ 直接核验。
+\item 五：第二个级数绝对收敛（通项为 $O(n^{-5})$），有限几何余项乘 $(1-t)^4$ 后积分绝对值不超过 $1/(2N+1)$。因此即使不引用 Abel 定理也能在端点取极限。
+\item 六：补绘八种位置关系；按 $\operatorname{rank}A$ 与 $\operatorname{rank}[A|d]$ 分类，并分辨重合与不同平行面。图示为自行绘制的示意而非原印刷插图。
+\item 七：完整半球体表面积分包含底盘。若 $f(u)=C/\sqrt u-4u/3$，则 $\int_0^u f(s)ds=2C\sqrt u-2u^2/3$，故 $\int_0^u f-2u^2=2uf(u)$，反代验证所有实常数均可。
 \end{enumerate}
 
 \end{document}
