@@ -262,7 +262,80 @@ $z_x=f_u u_x+f_v v_x,\ z_y=f_u u_y+f_v v_y$。若 $F\in C^1$ 于 $(a,b)$ 邻域�
 可微函数在内点取局部极值时各偏导为0。设驻点附近 $f\in C^2$，记 $A=f_{xx},B=f_{xy},C=f_{yy}$，$\Delta=AC-B^2$。若 $\Delta>0,A>0$ 为严格局部极小；若 $\Delta>0,A<0$ 为严格局部极大；若 $\Delta<0$ 不是极值；若 $\Delta=0$ 此判别法不能确定。这里 $\Delta$ 与原书 $B^2-AC$ 的符号相反，结论等价。
 约束 $\varphi(X)=0$ 下，若 $f,\varphi$ 连续可微且约束点 $\nabla\varphi\ne0$，局部条件极值满足 $\nabla f+\lambda\nabla\varphi=0$ 及 $\varphi=0$。原书此处未注明正则条件，独立反例：在 $\varphi(x,y)=x^2+y^2=0$ 的约束下，$f(x,y)=x$ 在唯一可行点取极值，但不存在满足乘子方程的 $\lambda$。
 最值问题应先建立目标函数与可行域，再检查存在性，比较内点驻点、光滑边界乘子候选及边界端点、奇点。最值存在并不必在内部，例如 $f(x,y)=x$ 在闭单位圆盘上的最大值在边界；PDF36的应用步骤只能在题意另外保证最值点位于内部时使用。对于闭有界域上的连续函数，最值存在，但仍须完整检查边界候选。
-\par\noindent\textbf{第72批编校断点：} PDF30--36已核读，第四、第五部分知识摘要齐备；第六部分仅核读标题及开头，下一断点为PDF36末（续PDF37）。以上为原书主题下的独立知识摘要与条件校勘，不增加题号。
+
+\section{多元函数积分学}
+\src{36--38（印刷23--25页）}
+\subsection{重积分的性质与计算}
+重积分满足线性、区域可加性和保序性；区域分块可在零面积边界上重合。若 $D$ 是紧致连通区域、面积 $|D|>0$ 且 $f$ 连续，则存在 $P\in D$ 使 $\iint_D f\,dA=f(P)|D|$。连通性保证平均值属于函数值域。对称区域上奇函数积分为零，偶函数积分为相应半区域积分的两倍；关于 $y=x$ 对称时可交换变量。平移的 Jacobian 为1。一般换元在适当的一一对应、连续可微且非奇异的参数域上给出
+\[
+\iint_D f(x,y)\,dx\,dy=\iint_{D'}f(x(u,v),y(u,v))
+\left|\frac{\partial(x,y)}{\partial(u,v)}\right|\,du\,dv .
+\]
+PDF37右端印作 $dx\,dy$，应为 $du\,dv$。非单射参数须分片以避免重复计数。
+若 $D=\{(x,y):a\le x\le b,\varphi_1(x)\le y\le\varphi_2(x)\}$，则
+\[
+\iint_Df\,dA=\int_a^b\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)\,dy\,dx .
+\]
+反向次序同理，复杂区域须分片。极坐标 $x=r\cos\theta,y=r\sin\theta$ 的面积元为 $r\,dr\,d\theta$，其中 $r\ge0$。三重积分可先沿 $z$ 方向积分再对投影域积分，或按高度 $z$ 对截面积分：
+\[
+\iiint_\Omega f\,dV=\iint_D\int_{\varphi_1(x,y)}^{\varphi_2(x,y)}f(x,y,z)\,dz\,dA
+=\int_a^b\iint_{D_z}f\,dA\,dz .
+\]
+两式分别适用于对应的区域表示。球坐标 $x=\rho\sin\varphi\cos\theta,y=\rho\sin\varphi\sin\theta,z=\rho\cos\varphi$ 的体积元为 $\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$，$\rho\ge0,0\le\varphi\le\pi$。
+\src{38--39（印刷25--26页）}
+\subsection{重积分的应用}
+图形曲面 $z=g(x,y)$ 的面积为 $\iint_D\sqrt{1+g_x^2+g_y^2}\,dA$（$g\in C^1$）。体密度 $\rho\ge0$ 的质量为 $m=\iiint_\Omega\rho\,dV$；当 $m>0$ 且一阶矩存在时，
+\[
+(\bar x,\bar y,\bar z)=\frac1m\iiint_\Omega(x,y,z)\rho\,dV.
+\]
+关于直线 $l$ 的转动惯量为 $\iiint_\Omega d(X,l)^2\rho(X)\,dV$，其中 $d(X,l)$ 是垂直距离。
+\subsection{曲线积分}
+\src{39--41（印刷26--28页）}
+分段光滑曲线 $\gamma:[a,b]\to\mathbb R^3$（$a<b$）上两类曲线积分为
+\[
+\int_C f\,ds=\int_a^bf(\gamma(t))\|\gamma'(t)\|dt,\qquad
+\int_C\boldsymbol v\cdot d\boldsymbol r=\int_a^b\boldsymbol v(\gamma(t))\cdot\gamma'(t)dt .
+\]
+第一型与方向无关，可表示弧长、线密度质量或以平面曲线为准线的侧面积；第二型反向变号，可表示力的功。正规弧段上 $d\boldsymbol r=\boldsymbol\tau\,ds$，其中 $\boldsymbol\tau$ 为定向单位切向量。
+对分段光滑正向边界 $C=\partial D$ 及定义在相关邻域的 $C^1$ 场，Green 公式为
+\[
+\oint_C P\,dx+Q\,dy=\iint_D(Q_x-P_y)\,dA .
+\]
+有孔区域内外边界均须取诱导方向。对定向分段光滑曲面及其诱导边界，Stokes 公式为
+\[
+\oint_{\partial\Sigma}\boldsymbol v\cdot d\boldsymbol r
+=\iint_\Sigma(\nabla\times\boldsymbol v)\cdot\boldsymbol n\,dS .
+\]
+场在相关邻域 $C^1$，边界和法向遵从右手规则。
+路径连通开域上，路径无关、闭曲线积分为0、存在势函数 $u$ 使 $du=Pdx+Qdy$ 三者等价。二维单连通开域上的 $C^1$ 场还可等价判定 $Q_x=P_y$。独立反例：穿孔平面上的 $(-y\,dx+x\,dy)/(x^2+y^2)$ 交叉偏导相等但单位圆积分为 $2\pi$，故不能去掉全局拓扑条件。势函数可由固定基点到目标点的路径积分定义，另加常数。三维对应无旋条件亦须检查定义域。
+\subsection{曲面积分}
+\src{41--42（印刷28--29页）}
+第一型曲面积分不依赖取向；图形 $z=g(x,y)$ 上
+\[
+\iint_\Sigma f\,dS=\iint_Df(x,y,g(x,y))\sqrt{1+g_x^2+g_y^2}\,dA .
+\]
+一般正规参数面 $X(u,v)$ 的面积元为 $\|X_u\times X_v\|du\,dv$。第二型曲面积分表示定向通量：
+\[
+\iint_\Sigma P\,dy\,dz+Q\,dz\,dx+R\,dx\,dy=\iint_\Sigma(P,Q,R)\cdot\boldsymbol n\,dS.
+\]
+上侧图形 $z=g(x,y)$ 的通量为 $\iint_D(-Pg_x-Qg_y+R)\,dA$，下侧取反号；其他投影同理。对有分段光滑边界的有界实体及外侧法向，Gauss 公式为
+\[
+\iint_{\partial\Omega}\boldsymbol v\cdot\boldsymbol n\,dS=\iiint_\Omega(P_x+Q_y+R_z)\,dV .
+\]
+场须在封闭区域及相关邻域满足连续可微条件；开曲面补成闭曲面时须统一取向，再减去辅助面通量。PDF42的反射对称规则还须指定相容取向：例如对称实体外侧法向满足 $n_x(-x,y,z)=-n_x(x,y,z)$，于是 $P$ 关于 $x$ 偶时该分量通量为0，奇时为右半面两倍。任意取向不能直接应用。母线平行 $x$ 轴的正规柱面有 $n_x=0$。
+\subsection{补充知识：含参变量积分的可微性}
+\src{42--43（印刷29--30页）}
+若 $f,f_t$ 在紧矩形 $[\alpha,\beta]\times[a,b]$ 连续，且 $\varphi,\psi$ 连续可微并取值于 $[a,b]$，则定向积分 $I(t)=\int_{\varphi(t)}^{\psi(t)}f(t,x)dx$ 满足
+\[
+I'(t)=\int_{\varphi(t)}^{\psi(t)}f_t(t,x)dx
++f(t,\psi(t))\psi'(t)-f(t,\varphi(t))\varphi'(t).
+\]
+固定上下限时只剩积分项。紧矩形连续性保证差商的统一积分控制。第六部分知识摘要至此齐备。
+\section{微分方程}
+\src{43（印刷30页）}
+常微分方程联系自变量、未知函数及其导数，阶数为实际出现的最高阶导数阶数。满足方程的足够光滑函数为解；正规 $n$ 阶方程的通解通常含 $n$ 个独立任意常数，奇解与退化分支须另查。指定函数与相应导数值为初值条件。解曲线及解族分别对应原书的积分曲线与积分曲线族。可分离变量型方程 $y'=f(x)g(y)$ 的解法续下页。
+\par\noindent\textbf{第73批编校断点：} PDF36末--43已核读，第六部分摘要齐备，第七部分已录基本概念；下一断点PDF44。独立知识摘要不计新增题号。
+
 
 
 
