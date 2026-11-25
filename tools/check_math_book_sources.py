@@ -2,7 +2,7 @@
 """Static, source-faithful preflight for the two ElegantBook mathematics projects.
 
 Only checks repository contents. It does NOT verify textbook source scans, proofs,
-or PDF compilation. Run: python3 scripts/check_math_book_sources.py
+or PDF compilation. Run: python3 tools/check_math_book_sources.py
 """
 from __future__ import annotations
 
@@ -1247,7 +1247,19 @@ def check_review_ledger(directory: Path, progress: dict) -> None:
         if not report.is_file():
             fail(f"{directory.name}: {key} missing review report")
             continue
-        rows = {line.split("|")[1].strip() for line in report.read_text(encoding="utf-8").splitlines()
+        report_text = report.read_text(encoding="utf-8")
+        section = record.get("report_section")
+        if section:
+            start, end = f"<!-- QC-SECTION:{section} -->", f"<!-- QC-END:{section} -->"
+            if report_text.count(start) != 1 or report_text.count(end) != 1:
+                fail(f"{directory.name}: {key} missing/duplicate report section {section}")
+                continue
+            before, after = report_text.split(start, 1)
+            if end in before or end not in after:
+                fail(f"{directory.name}: {key} invalid report section {section}")
+                continue
+            report_text = after.split(end, 1)[0]
+        rows = {line.split("|")[1].strip() for line in report_text.splitlines()
                 if line.startswith("|") and line.count("|") >= 2}
         if not set(ids).issubset(rows):
             fail(f"{directory.name}: {key} report missing review IDs {sorted(set(ids) - rows)}")

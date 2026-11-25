@@ -1,5 +1,7 @@
 # 前苏联与早期俄罗斯大学生数学竞赛 · 三书数字化
 
+[历轮质检归档索引](QC_HISTORY.md) · [最新第19轮](QC_CONTINUATION_19.md)
+
 本项目以已上传的三本扫描著作为底本，用 **ElegantBook / XeLaTeX** 维护原题、对应原书解答（待逐页对照）以及单独标记的**新编严谨解答**。
 
 ## 书籍与主编译入口
@@ -29,7 +31,7 @@
 - 原书第131题（上编）行列式、原第221题（上编）级数构造、下编微分第4题存在按扫描字面可给出的反例，已列来源复核，不当作已证明的正确命题。
 - 纠正上编第155题“循环函数”、第159题“不减”的前轮误录。
 - XeLaTeX **未在本修订执行真实编译**，目录引用与 TeX 结构只做静态检查。
-- 详见 [本轮质量记录](QC_ROUND3.md)。
+- 详见 [本轮质量记录](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/competitions/%E6%B5%B7%E5%A4%96/Soviet-Russian-3Books/QC_ROUND3.md)。
 
 ## 第四轮新增（2026-11-22）
 
@@ -49,7 +51,7 @@
 - 下编第52题按原文条件不能成立，保留题面并列出严格证伪；多处原书隐含假设以 `\qcflag` 标识。
 - 三册 `main.tex` 已整理为先全部题目、后各批新编解析的输入顺序。
 - 原 PDF SHA-256 再次核对相符；**XeLaTeX 真正编译未执行**，与原书后部答案的逐题映射尚未完成。
-- 详见 [第五轮质检](QC_ROUND5.md)。
+- 详见 [第五轮质检](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/competitions/%E6%B5%B7%E5%A4%96/Soviet-Russian-3Books/QC_ROUND5.md)。
 
 ## 第六轮源 PDF 继续录入（2026-11-22）
 
@@ -60,7 +62,7 @@
 - 特别质检：上编双数题第20题写“**没有整根**”而非“重根”；上编第62题按印刷式递推无法得到有限极限，解析为证伪；部分依赖图示及跨页的题目只保留待核记录，不虚报完整覆盖。
 - 新增三个文件组均已接入原有 ElegantBook 工程，源码标题仍采用 `\srcproblem` 与 `\solproblem`。
 - 源 PDF SHA-256 核对一致；**本轮未实际执行整个仓库的 XeLaTeX 编译**，也没有宣称原书答案逐题核验完成。
-- 具体见 [第六轮质量记录](QC_ROUND6.md)。
+- 具体见 [第六轮质量记录](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/competitions/%E6%B5%B7%E5%A4%96/Soviet-Russian-3Books/QC_ROUND6.md)。
 
 ## 六轮加速第1轮（2026-11-22）
 
@@ -70,7 +72,7 @@
 - 下编 PDF34–42：36条正式题目，18条独立证明或证伪，41条另存草稿；
 - 《546题》PDF43–51：61条正式题目，42条独立证明或证伪，12条另存草稿。
 
-**合计170条正式来源条目、108条新编解析及证伪，74条待核草稿。** 提升录入速度的同时，不能将全部初稿误算作严格质检通过。原 PDF 校验值已重核，原始扫描件未上传至 GitHub。原书答案核对和真实 XeLaTeX 编译仍待完成。详见 [加速第1轮质量记录](QC_ACCEL_01.md)。
+**合计170条正式来源条目、108条新编解析及证伪，74条待核草稿。** 提升录入速度的同时，不能将全部初稿误算作严格质检通过。原 PDF 校验值已重核，原始扫描件未上传至 GitHub。原书答案核对和真实 XeLaTeX 编译仍待完成。详见 [加速第1轮质量记录](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/competitions/%E6%B5%B7%E5%A4%96/Soviet-Russian-3Books/QC_ACCEL_01.md)。
 
 ## 六轮加速第2轮（2026-11-22）
 
@@ -80,7 +82,7 @@
 - 本轮合计 **153题、111条独立数学解析与反证**，另有**18条待核草稿**，累计正式题 **912**、解析 **621**。
 - **首次建立8条来自原书解答页的题号对应**：上编2、下编2、《546题》4。分别提交至各卷 \`original_answers/\`，并新增 [原著答案交叉索引](ORIGINAL_ANSWER_CROSSWALK.md)；其余书后大部分答案尚未整理。
 - 核实上编312题与《546题》298题属于**不同印刷版本**：上编分母为 \`1+(1/n)^n\`，按字面不等式为假；《546题》分母为 \`(1+1/n)^n\`，该版本已给完整证明。没有以另一来源覆盖上编。
-- 结果仅通过 LaTeX 静态检查，**真实 XeLaTeX 编译未执行**；不得把入库与数学终审混同。详情见 [第二轮质检](QC_ACCEL_02.md)。
+- 结果仅通过 LaTeX 静态检查，**真实 XeLaTeX 编译未执行**；不得把入库与数学终审混同。详情见 [第二轮质检](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/competitions/%E6%B5%B7%E5%A4%96/Soviet-Russian-3Books/QC_ACCEL_02.md)。
 
 ## 六轮加速第3轮（2026-11-22）
 
@@ -91,7 +93,7 @@
 - 原书答案对应新增8条（上编5、《546题》3；其中《546题》191题仅定位跨页证明开头），累计16条来源索引。
 - 上编第479题扫描不等号为 `≤`，字面命题不成立；下编MAT-57候选题条件错误，整条移至草稿。所有确有异议的题目标注质检，不静默修订印刷本。
 - 本轮真实PDF SHA-256核对一致，新增文件的题号与TeX静态检查完成；**未在完整仓库运行XeLaTeX，也未完成原书答案逐题终审**。
-- 详见 [第3轮来源及数学质检](QC_ACCEL_03.md) 与 [六轮计划](SIX_ROUND_ACCELERATION.md)。
+- 详见 [第3轮来源及数学质检](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/competitions/%E6%B5%B7%E5%A4%96/Soviet-Russian-3Books/QC_ACCEL_03.md) 与 [六轮计划](SIX_ROUND_ACCELERATION.md)。
 
 
 ## 六轮加速第4轮（2026-11-22）
@@ -111,7 +113,7 @@
 原答案映射新增上编397/399/403、《546题》401/403，其中上编403跨页仅部分确认。
 
 未实际完成三本书XeLaTeX编译，也没有宣称原著后半部答案完整录完。
-详见 [第4轮质检](QC_ACCEL_04.md)。
+详见 [第4轮质检](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/competitions/%E6%B5%B7%E5%A4%96/Soviet-Russian-3Books/QC_ACCEL_04.md)。
 
 ## 六轮加速第5轮（2026-11-22）
 
@@ -120,7 +122,7 @@
 - **《546题》新增27个原书来源题号与22条独立新编证明**；另有原536、546两条放入 `drafts/`，不计为正式题目。
 - **新增19处准确的印刷答案来源对应**：上编10题、下编1题、《546题》8题，累计40处（其中约5条仍有图片、跨页或正则性缺口）。原著只写“略”的题目不计入完整印刷答案证明。
 - **原书结构发现**：《546题》扫描PDF第81页结束原书第546题，第82—185页为主体题解，**第186页起为其他高校竞赛附录**。此前六轮计划把PDF186–252视为原书后续答案，已纠正；附录需独立编目。
-- 新编解析与印刷答案摘要分目录；源图疑点与未复绘图形均保留待核说明。详细记录见 [第5轮质检](QC_ACCEL_05.md)。
+- 新编解析与印刷答案摘要分目录；源图疑点与未复绘图形均保留待核说明。详细记录见 [第5轮质检](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/competitions/%E6%B5%B7%E5%A4%96/Soviet-Russian-3Books/QC_ACCEL_05.md)。
 - 尚未完成全书严格终审或真实XeLaTeX编译，不能把推进至5/6误读为完成度83%。
 
 ## 六轮加速第6轮（2026-11-22）
@@ -130,7 +132,7 @@
 - **《546题》高校竞赛附录独立编目**：PDF188–194扫描，清华大学八九级9题/9解、华东工学院八八级10题/9解、华东工学院八九级8题/8解，计27条附录来源和26条独立分析。附录印刷提示有17项页码对应（包括原书写“略”的位置，不能算完整证明）。见 [附录目录](Russia-546-早期俄罗斯/appendices/README.md)。
 - 高分辨率核实华东工学院八九级第6题第二指数为 `√2`，从待核草稿升级正式题目；同卷第2题原印刷提示似漏计实轴负根，已保留异文并附严格分类。
 - 仓库新增 [静态复核脚本](qa/check_repository.py) 和 [GitHub Actions真实XeLaTeX构建工作流](../../../.github/workflows/soviet-russian-tex.yml)；构建结果必须以实际运行状态与日志为准。
-- **第6工作包已经实施，但三书尚未全部录完或逐题终审。** 尤其上编剩余答案、下编大量后部解答、《546题》主体原答案以及高校附录其他页段仍有空缺。详见 [第6轮质检报告](QC_ACCEL_06.md)。
+- **第6工作包已经实施，但三书尚未全部录完或逐题终审。** 尤其上编剩余答案、下编大量后部解答、《546题》主体原答案以及高校附录其他页段仍有空缺。详见 [第6轮质检报告](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/competitions/%E6%B5%B7%E5%A4%96/Soviet-Russian-3Books/QC_ACCEL_06.md)。
 
 ### 第6轮真实CI结果（不是通过）
 
@@ -153,7 +155,7 @@ GitHub Actions尝试 [44999078810](https://github.com/jackxiang0329-source/ruosh
 - 各卷新增文件：`solutions/continuation07-proof-repairs.tex`，已接入该卷 `main.tex`。
 - 新编证明重点涉及上编递推与概率、下编多元微积分与几何、《546题》的列紧性、测度、ODE 和 PDE。
 - 原书印刷答案新增核对数仍为 **0**；第7轮未重新核验源 PDF 的哈希或逐页阅读，也未执行真实 XeLaTeX 编译。
-- 本轮质量边界、题号及静态复核见 [第7轮质量记录](QC_CONTINUATION_07.md)，完整进度见 [progress.json](progress.json)。
+- 本轮质量边界、题号及静态复核见 [第7轮质量记录](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/competitions/%E6%B5%B7%E5%A4%96/Soviet-Russian-3Books/QC_CONTINUATION_07.md)，完整进度见 [progress.json](progress.json)。
 
 
 
@@ -174,7 +176,7 @@ GitHub Actions尝试 [44999078810](https://github.com/jackxiang0329-source/ruosh
 - 本轮新录题号均在仓库原题中找到**唯一来源记录**，并检查了重复与输入路径；新证明不属于原著答案逐字转录。
 - 严格纠错包括上编131（符号）、241（`p=1` 等号）、307（`x=0` 等号）、372（维数假设不足），俄书64（下极限反例）、303（积分上界反例）。上编239的原先新编求和推导经二次质检，已改为正确值 `\(\ln(8/\pi^2)\)`。
 - 原著印刷答案新核对数**0**；本轮既未逐页复看三个原 PDF，也未实际执行完整 XeLaTeX 编译。未经真实构建的文件不能标记为“编译通过”。
-- 尚未解决的跨页、图形、条件歧义按 [第8轮质检记录](QC_CONTINUATION_08.md) 继续跟踪；最新计数以 [progress.json](progress.json) 为准。
+- 尚未解决的跨页、图形、条件歧义按 [第8轮质检记录](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/competitions/%E6%B5%B7%E5%A4%96/Soviet-Russian-3Books/QC_CONTINUATION_08.md) 继续跟踪；最新计数以 [progress.json](progress.json) 为准。
 
 
 
@@ -194,7 +196,7 @@ GitHub Actions尝试 [44999078810](https://github.com/jackxiang0329-source/ruosh
 - 上编重点补齐函数、多项式、极限、正弦迭代、原函数、几何与广义积分；下编包含整系数多项式可约性、复函数、拓扑、微分方程、级数反例；《546题》包含旋转数、概率、积分、参数方程、方程根数等。
 - 其中若干原题需要澄清条件。例如上编15题的「最大／最小值」只在局部解释下可由三次多项式实现；下编ODE-31中「某时刻反对称」不能推出全部时刻正交；俄罗斯155的面积条件按字面只有退化解。
 - 与原书扫描未重新核对的题目及其数学分析不能称为「原著完整答案已复核」。新增分析与严格证伪之间也必须区别。
-- 进度统计见 [progress.json](progress.json)，待核问题与静态质量检查详见 [第9轮质检记录](QC_CONTINUATION_09.md)。
+- 进度统计见 [progress.json](progress.json)，待核问题与静态质量检查详见 [第9轮质检记录](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/competitions/%E6%B5%B7%E5%A4%96/Soviet-Russian-3Books/QC_CONTINUATION_09.md)。
 - **本轮仍未验证真实 XeLaTeX 构建成功。** 实际编译日志及 PDF 渲染须作为独立验收环节。
 
 
@@ -218,7 +220,7 @@ GitHub Actions尝试 [44999078810](https://github.com/jackxiang0329-source/ruosh
 - 本轮包括不受印刷歧义影响的严格计算（上编59、88、335、366、388；下编MAT-5、MV-45、ALG-10；俄书369、370、374、380、398）及条件性问题或反例。
 - 重要来源质检：上编209题的 signed-distance 积分对于正方形与光滑曲线不同；下编MV-42题按递增自然数列无法满足 n^{2/3} 上界；下编EUC-12题须明确子集非空条件；俄书144给出全部正导数而 Taylor 级数在另一内部点发散的例子。
 - 新增题号均在对应卷已有章节中恰好找到一个题面记录，且已检查没有同卷旧解析号重复；数学推导尚需持续复核，LaTeX 真实构建与 PDF 排版验收未执行。
-- 明细及待质检风险见 [第10轮质检记录](QC_CONTINUATION_10.md) 和 [progress.json](progress.json)。
+- 明细及待质检风险见 [第10轮质检记录](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/competitions/%E6%B5%B7%E5%A4%96/Soviet-Russian-3Books/QC_CONTINUATION_10.md) 和 [progress.json](progress.json)。
 
 
 ## 第11轮补录：35条已有来源题目的独立新解与严格反证（2026-11-22）
@@ -238,7 +240,7 @@ GitHub Actions尝试 [44999078810](https://github.com/jackxiang0329-source/ruosh
 - 上编补证包括1975阶非零行列式的归纳法、有限维交换子和Fitting分解、约化环零积、积分几何三等分、格点二次型最小值5、严格凸集合的放大格点及轮赛概率。
 - 下编包含多项式整根重值的轴对称性、三角多项式Bernstein估计、双曲线与单位圆的接触弦、六边形中点连线共点、格点三角形总面积不等式及Bessel估计。
 - 《546题》补全第146题要求的单调点列构造、五立方表示任意整数、两点连续正函数比较、微分方程区域界、线段等距轨迹，以及用Zorn引理否定平面分割成两两不交圆周。
-- 已完成新录 **35个题号**在所在书章节的唯一来源核验及同卷历史解答去重；已增补代码审计规则，详见 [第11轮质量记录](QC_CONTINUATION_11.md) 与 [progress.json](progress.json)。
+- 已完成新录 **35个题号**在所在书章节的唯一来源核验及同卷历史解答去重；已增补代码审计规则，详见 [第11轮质量记录](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/competitions/%E6%B5%B7%E5%A4%96/Soviet-Russian-3Books/QC_CONTINUATION_11.md) 与 [progress.json](progress.json)。
 - 原扫描逐页回查、原书印刷答案逐题核准、每道新解的第二数学复核及真实 XeLaTeX/PDF 构建仍需继续；没有构建成功记录不标记为通过。
 
 
@@ -260,7 +262,7 @@ GitHub Actions尝试 [44999078810](https://github.com/jackxiang0329-source/ruosh
 
 本轮特别完成：上编526用 Tribonacci 代数根构造永不有限归零的四元绝对差序列；上编518按 Moore 平面三叉树定理排除不可数个互不相交的T形集合；下编MAT-60给出元素仅为0、±1的十二阶行列式恰等于1981的**显式矩阵**；下编CA-12构造三条Cauchy边界积分分解；下编POLY-26证明四象限各有两个复根；《546题》第5题分离负参数的奇偶实根极限，第42题使用连分数证明零为极限点，第48题依印刷递推严格判定发散并推出立方渐近式。
 
-**验收限制：** 新增条目为独立数学分析，不等于原著答案逐题复核。原始三份PDF此轮未重新读取；部分证明依赖公认的拓扑、凸性定理，或须核查源题表达（详见 [第12轮质检记录](QC_CONTINUATION_12.md)）。新增题号的来源唯一性及历史解答去重已建立审计规则，仍需真实XeLaTeX编译和逐页检查。
+**验收限制：** 新增条目为独立数学分析，不等于原著答案逐题复核。原始三份PDF此轮未重新读取；部分证明依赖公认的拓扑、凸性定理，或须核查源题表达（详见 [第12轮质检记录](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/competitions/%E6%B5%B7%E5%A4%96/Soviet-Russian-3Books/QC_CONTINUATION_12.md)）。新增题号的来源唯一性及历史解答去重已建立审计规则，仍需真实XeLaTeX编译和逐页检查。
 
 ## 第13轮最大量续录及历史同号治理（2026-11-22）
 
@@ -281,7 +283,7 @@ GitHub Actions尝试 [44999078810](https://github.com/jackxiang0329-source/ruosh
 - 下编新增 `solutions/continuation13-unique.tex`（5条）和 `solutions/continuation13-page-qualified.tex`（8条），包括逆函数二次积分下界、椭圆内外切周长四阶渐近、二阶喷流泛函、全部正初值二阶递推趋1、有理数集上恰发散到正无穷的连续函数列、三函数乘积有符号条件的严格反例。
 - 俄书新增 `solutions/continuation13-remaining.tex`（2条）：第372题计算 `x^1976` 的最短加法链恰为14次，附可运行穷举下界证书；第530题用群论关系得奇阶元素 `b=e`。
 - 三册新增分析已接入 `main.tex`；`progress.json` 与 `qa/check_repository.py` 已增补第13轮审计。源号唯一性、与旧题解去重、累计守恒及 LaTeX 结构仍需一起检查。
-- 当前没有重新核验原扫描、原著答案，没有真实 XeLaTeX 完整构建日志。数学上的终审状态应遵循 [第13轮质检记录](QC_CONTINUATION_13.md)，不能用累计数冒充完全通过的答案数。
+- 当前没有重新核验原扫描、原著答案，没有真实 XeLaTeX 完整构建日志。数学上的终审状态应遵循 [第13轮质检记录](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/competitions/%E6%B5%B7%E5%A4%96/Soviet-Russian-3Books/QC_CONTINUATION_13.md)，不能用累计数冒充完全通过的答案数。
 
 ## 第14轮高难余题补录、反例及来源核查（2026-11-22）
 
@@ -306,7 +308,7 @@ GitHub Actions尝试 [44999078810](https://github.com/jackxiang0329-source/ruosh
 
 **剩余独立源题键（待进一步质检／完全证明）**：上编 `423`；下编 `GEO-6`、`16-p22`、`27-p13`；俄书 `262`。其中 `27-p13` 的题面注明「同上题」，属于第26题的别号，不能重复计算为新的数学独立解答。此处的「剩余键」基于现有仓库已录入的来源记录，并非声称三本扫描书的**全部题目**已经录完。
 
-目前原始三份 PDF 未能从历史文件库检索到；本轮未执行真实 XeLaTeX 编译。所有新增条目及审计范围见 [第14轮质检报告](QC_CONTINUATION_14.md)，此前已录历史证明仍有待独立数学终审和源页比对。
+目前原始三份 PDF 未能从历史文件库检索到；本轮未执行真实 XeLaTeX 编译。所有新增条目及审计范围见 [第14轮质检报告](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/competitions/%E6%B5%B7%E5%A4%96/Soviet-Russian-3Books/QC_CONTINUATION_14.md)，此前已录历史证明仍有待独立数学终审和源页比对。
 
 ## 第15轮最大量补录：8条数学分析＋20条页码化来源绑定（2026-11-22）
 
@@ -327,7 +329,7 @@ GitHub Actions尝试 [44999078810](https://github.com/jackxiang0329-source/ruosh
 
 **未算完成的项目：** 下编 `27-p13` 原文明确是同章节第26题的别号，已有第26题证明，故仅交叉引用；俄书262是尚未完整求解的非线性微分方程，只在 [未完成备忘](qa/ROUND15_UNRESOLVED_NOTES.md) 中记录严格降阶与局部性质，不虚增解题数量。
 
-本轮新增解析已分别从适用的 `main.tex` 引入，并扩展 `qa/check_repository.py` 第15轮审计。由于三份原扫描 PDF 本轮仍不可用，所有图形歧义结果一律标为**条件性分析/待原书核对**。真实 Python 脚本执行、XeLaTeX 编译及PDF逐页视觉验收未获成功记录。详见 [第15轮质检报告](QC_CONTINUATION_15.md)。
+本轮新增解析已分别从适用的 `main.tex` 引入，并扩展 `qa/check_repository.py` 第15轮审计。由于三份原扫描 PDF 本轮仍不可用，所有图形歧义结果一律标为**条件性分析/待原书核对**。真实 Python 脚本执行、XeLaTeX 编译及PDF逐页视觉验收未获成功记录。详见 [第15轮质检报告](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/competitions/%E6%B5%B7%E5%A4%96/Soviet-Russian-3Books/QC_CONTINUATION_15.md)。
 
 ## 第16轮完成下编源题编号唯一化、23条高质量分析（2026-11-22）
 
@@ -350,7 +352,7 @@ GitHub Actions尝试 [44999078810](https://github.com/jackxiang0329-source/ruosh
 
 四份TeX路径分别为：`USSR-II-下编/solutions/continuation16-rekeyed-analyses.tex`、`continuation16-further-proofs.tex`、`continuation16-counterexamples-and-analysis.tex`、`continuation16-periodic-rearrangement.tex`。
 
-特别要注意三项历史来源 `POLY-52`、`POLY-53`、`POLY-54` 在既有解析文件中各有两条备选推导，因此**303是下编解析记录条数，而不是303道互不重复的已解原题数**。另外`7-p11(1)`表示子问，`27-p13`是`26-p13`的明确原题别号。详细质检见 [QC_CONTINUATION_16.md](QC_CONTINUATION_16.md)。
+特别要注意三项历史来源 `POLY-52`、`POLY-53`、`POLY-54` 在既有解析文件中各有两条备选推导，因此**303是下编解析记录条数，而不是303道互不重复的已解原题数**。另外`7-p11(1)`表示子问，`27-p13`是`26-p13`的明确原题别号。详细质检见 [QC_CONTINUATION_16.md](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/competitions/%E6%B5%B7%E5%A4%96/Soviet-Russian-3Books/QC_CONTINUATION_16.md)。
 
 本轮数学分析已在GitHub源文件层进行ID、LaTeX结构、主文件入口和进度复核；**仍未重新取得三份原扫描进行逐页核对，也未得到Python审计脚本真实执行结果、XeLaTeX编译日志或完整数学终审**。
 

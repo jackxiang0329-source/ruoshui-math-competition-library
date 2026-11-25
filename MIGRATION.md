@@ -39,3 +39,7 @@
 - CMC 两份 ZIP 的原始文件 SHA-256、每个条目的文件名和迁移后路径见 `datasets/qc/undergraduate/domestic-cmc-archives/manifest.json`。
 - 新校验脚本：`python tools/verify_cmc_archives.py`，检查 ZIP CRC、SHA-256 与整理后文件一致性。
 - 本轮按文件字节和目录引用组织迁移，尚不能宣称所有 LaTeX 工程已经编译通过或数学证明通过严格质检。
+
+## 2026-11-25 第一轮全仓库精简
+
+整理前完整快照：`f0f661b0d7ecb53492cca3ba05c345772e1ad017`，归档分支 `archive/pre-cleanup-2026-11-25`。主分支撤下93份教材散列质检报告、20份苏俄历史报告，原文件与 blob 均保留在固定快照；分别建立历史索引，19份教材数学复核报告按原报告名合并到两份汇编，检查脚本改为验证对应分段。苏俄第17–19轮报告仍保留原路径。工具 `scripts/check_math_book_sources.py` 迁移到 `tools/check_math_book_sources.py`，同步更新工作流与已查阅的说明。仓库首页精简、教材入口统一，原历史首页在快照可查。未改动任何 TeX、PDF、ZIP、图片及题库数据，不声称构建通过。
