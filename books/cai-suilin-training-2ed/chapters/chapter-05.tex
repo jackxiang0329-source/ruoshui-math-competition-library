@@ -1,0 +1,1957 @@
+% SOURCE-PART chapters/56-chapter5-vector-geometry-examples-01-to-05.tex 9eb5e98a28bda2656558b95b5f41fbfd6150018b
+% 蔡燧林《高等数学竞赛培训教程》第2版，第五章5.1原例1--5。
+% 对照本次上传PDF物理页182--184，原书印刷页173--175。
+\section{第五章：向量代数与空间解析几何}
+\subsection{向量运算、投影与共面判据（原例1—5）}
+
+\origexample{1}{182}
+已知非零向量 $\boldsymbol a,\boldsymbol b$ 满足
+$\boldsymbol a+3\boldsymbol b$ 与
+$7\boldsymbol a-5\boldsymbol b$ 垂直，
+$\boldsymbol a-4\boldsymbol b$ 与
+$7\boldsymbol a-2\boldsymbol b$ 垂直。
+求两向量的夹角 $\varphi$。
+\origsolution
+设 $A=|\boldsymbol a|^2$、
+$B=|\boldsymbol b|^2$、
+$C=\boldsymbol a\cdot\boldsymbol b$。
+两个垂直条件展开为
+\[
+ 7A-15B+16C=0,\qquad
+ 7A+8B-30C=0.
+\]
+相减得 $23B-46C=0$，即 $B=2C$；
+代回得到 $A=2C$。
+因 $\boldsymbol a,\boldsymbol b$ 非零，
+$A,B>0$，故 $C>0$。因此
+\[
+ \cos\varphi=\frac{C}{\sqrt{AB}}
+ =\frac{C}{2C}=\frac12,\qquad
+ \boxed{\varphi=\frac\pi3}.
+\]
+反向核验：当 $|\boldsymbol a|=|\boldsymbol b|>0$ 且夹角为 $\pi/3$ 时，$A=B=2C$，两个原垂直条件的左端均为零。因此夹角结论与所给垂直条件相容。
+
+\origexample{2}{182--183}
+设 $\boldsymbol a,\boldsymbol b$ 为两个非零且不共线的向量，
+求它们夹角平分线上的单位向量。
+\origsolution
+写单位向量
+$\boldsymbol u=\boldsymbol a/|\boldsymbol a|$、
+$\boldsymbol v=\boldsymbol b/|\boldsymbol b|$。
+因两者不共线且夹角属于 $(0,\pi)$，
+$\boldsymbol u+\boldsymbol v\ne0$；
+其与 $\boldsymbol u,\boldsymbol v$ 的内积均为
+$1+\boldsymbol u\cdot\boldsymbol v$，
+故它与两者夹角相等，且朝向内部角平分线。
+归一化得到
+\[
+ \boxed{\boldsymbol e=
+ \frac{|\boldsymbol b|\,\boldsymbol a
+       +|\boldsymbol a|\,\boldsymbol b}
+ {\bigl||\boldsymbol b|\,\boldsymbol a
+       +|\boldsymbol a|\,\boldsymbol b\bigr|}}.
+\]
+原式表示原题所求的内部角平分方向，且其与 $\boldsymbol u$ 的内积为 $\sqrt{(1+\boldsymbol u\cdot\boldsymbol v)/2}=\cos(\varphi/2)>0$。若将「平分线」理解为无向直线，该直线的两单位向量为 $\pm\boldsymbol e$；若讨论两条原直线所成外角的平分线，则其方向为 $\boldsymbol u-\boldsymbol v$，不是 $-\boldsymbol e$。
+外角平分线的两个单位向量明确为
+\[
+ \pm\frac{\boldsymbol u-\boldsymbol v}
+ {\sqrt{2(1-\boldsymbol u\cdot\boldsymbol v)}}.
+\]
+它们与内部平分线垂直，因为
+$(\boldsymbol u+\boldsymbol v)\cdot
+(\boldsymbol u-\boldsymbol v)=|\boldsymbol u|^2-|\boldsymbol v|^2=0$。
+以上平分线均位于两原向量张成的平面内；
+在三维空间中，仅要求与两个向量夹角相等
+并不足以唯一指定该平面内的平分方向。
+
+\origexample{3}{183}
+设 $\boldsymbol e_1,\boldsymbol e_2,\boldsymbol e_3$
+是三个不共面的向量，
+\[
+ \boldsymbol a=3\boldsymbol e_1+\boldsymbol e_2,\quad
+ \boldsymbol b=4\boldsymbol e_2+3\boldsymbol e_3,\quad
+ \boldsymbol c=m\boldsymbol e_1+\boldsymbol e_3.
+\]
+求 $\boldsymbol a,\boldsymbol b,\boldsymbol c$
+共面的充要条件所对应的 $m$。
+\origsolution
+以不共面的 $\boldsymbol e_1,\boldsymbol e_2,
+\boldsymbol e_3$ 为基，
+$\boldsymbol a,\boldsymbol b,\boldsymbol c$
+共面当且仅当它们的系数矩阵行列式为零：
+\[
+ \begin{vmatrix}3&1&0\\0&4&3\\m&0&1\end{vmatrix}
+ =12+3m=0.
+\]
+因为基变换的行列式非零，该判别既必要又充分，
+故 $\boxed{m=-4}$。代入时有 $\boldsymbol c=(\boldsymbol b-4\boldsymbol a)/3$，验证充分性。原书采用混合积展开，实际上 $\det(\boldsymbol a,\boldsymbol b,\boldsymbol c)=(12+3m)\det(\boldsymbol e_1,\boldsymbol e_2,\boldsymbol e_3)$，无需假设基向量单位正交。
+
+\origexample{4}{183}
+设 $\boldsymbol e_1,\boldsymbol e_2$ 是单位向量，
+$\boldsymbol e_1\cdot\boldsymbol e_2=\frac12$，
+且
+\[
+ \boldsymbol a\cdot\boldsymbol e_1=3,\qquad
+ \boldsymbol a\cdot\boldsymbol e_2=5.
+\]
+若
+\[
+ |\boldsymbol a-(x_0\boldsymbol e_1+y_0\boldsymbol e_2)|
+ =\min_{(x,y)\in\mathbb R^2}
+ |\boldsymbol a-(x\boldsymbol e_1+y\boldsymbol e_2)|=2,
+\]
+求 $x_0,y_0$ 及 $|\boldsymbol a|$。
+\origsolution
+设 $\boldsymbol p=x_0\boldsymbol e_1+
+y_0\boldsymbol e_2$ 为正交投影。
+残差 $\boldsymbol a-\boldsymbol p$ 同时垂直于
+$\boldsymbol e_1,\boldsymbol e_2$，
+故满足正规方程
+\[
+ x_0+\frac12y_0=3,\qquad
+ \frac12x_0+y_0=5.
+\]
+解得
+$\boxed{x_0=2/3,\ y_0=14/3}$。
+Gram 矩阵 $\begin{psmallmatrix}1&1/2\\1/2&1
+\end{psmallmatrix}$ 正定，因此该最小投影唯一。亦可由勾股恒等式直接证明：任取 $q=x\boldsymbol e_1+y\boldsymbol e_2$，因 $\boldsymbol a-\boldsymbol p$ 垂直于 $\boldsymbol p-q$，有 $|\boldsymbol a-q|^2=|\boldsymbol a-\boldsymbol p|^2+|\boldsymbol p-q|^2$，等号仅在 $q=\boldsymbol p$ 时取得。
+又
+\[
+ |\boldsymbol p|^2=\boldsymbol a\cdot\boldsymbol p
+ =3x_0+5y_0=\frac{76}{3}.
+\]
+由勾股定理，
+\[
+ |\boldsymbol a|^2=|\boldsymbol p|^2+
+ |\boldsymbol a-\boldsymbol p|^2
+ =\frac{76}{3}+4=\frac{88}{3},
+\]
+所以 $\boxed{|\boldsymbol a|=2\sqrt{22/3}}$。
+
+\origexample{5}{184}
+设不共面的向量 $\boldsymbol a,\boldsymbol b,\boldsymbol c$
+有共同起点 $O$，记
+\[
+ \overrightarrow{OP}=\lambda\boldsymbol a+
+ \mu\boldsymbol b+\gamma\boldsymbol c.
+\]
+求各终点 $A,B,C,P$ 共面的充要条件。
+\origsolution
+$P$ 属于仿射平面 $ABC$
+当且仅当存在 $\alpha,\beta,\delta$
+使 $\alpha+\beta+\delta=1$ 且
+$\overrightarrow{OP}=
+\alpha\boldsymbol a+\beta\boldsymbol b+\delta\boldsymbol c$。
+由于三个向量不共面，表示唯一，
+必有
+$\lambda=\alpha$、$\mu=\beta$、
+$\gamma=\delta$。
+于是所求条件为
+\[
+ \boxed{\lambda+\mu+\gamma=1}.
+\]
+反向若该等式成立，
+$P=A+\mu(B-A)+\gamma(C-A)$，
+故 $P$ 确在 $ABC$ 平面内。三个基向量线性无关还保证 $B-A,C-A$ 线性无关，所以该仿射平面并未退化。原书混合积法也可简化为 $\det(a-p,b-p,c-p)=\det(a,b,c)(1-\lambda-\mu-\gamma)$，由三重线性展开即得。
+% SOURCE-PART chapters/57-chapter5-vector-geometry-examples-06-to-10.tex 7c10fb47cef33126d7a7c054a4827604d91319ad
+% 蔡燧林第2版第五章5.1原例6--10：PDF物理页184--187，
+% 原书印刷175--178页。含原书图5-1对应的纯向量推导。
+\section{第五章：空间几何的叉积、投影和直线共面条件}
+\subsection{空间点线面（原例6—10）}
+
+\origexample{6}{184--185}
+设 $\overrightarrow{OA}=\boldsymbol a$、
+$\overrightarrow{OB}=\boldsymbol b$、
+$\overrightarrow{OC}=\boldsymbol c$ 三个向量不共面，
+且从 $\boldsymbol a$ 到 $\boldsymbol b$ 再到
+$\boldsymbol c$ 符合右手定向。
+$O$ 在平面 $ABC$ 上的正交投影为 $O'$，
+$C$ 在平面 $OAB$ 上的正交投影为 $C'$。
+记 $\triangle ABC$ 面积为 $S$，
+四面体 $OABC$ 体积为 $V$。
+用 $\boldsymbol a,\boldsymbol b,\boldsymbol c$
+表示 $V,S,\overrightarrow{OO'},\overrightarrow{CC'}$。
+\origsolution
+记
+\[
+ T=(\boldsymbol a\times\boldsymbol b)\cdot\boldsymbol c>0,
+ \quad
+ \boldsymbol N=(\boldsymbol b-\boldsymbol a)\times
+                (\boldsymbol c-\boldsymbol a)
+ =\boldsymbol a\times\boldsymbol b+
+  \boldsymbol b\times\boldsymbol c+
+  \boldsymbol c\times\boldsymbol a.
+\]
+右手定向说明 $T>0$，因此四面体体积、三角形面积为
+\[
+ \boxed{V=\frac T6},\qquad
+ \boxed{S=\frac{|\boldsymbol N|}{2}}.
+\]
+平面 $ABC$ 为
+$\boldsymbol N\cdot(\boldsymbol r-\boldsymbol a)=0$。
+由于 $\boldsymbol a\cdot\boldsymbol N=T$，
+从原点作垂线得到
+\[
+ \boxed{\overrightarrow{OO'}=
+ \frac{T}{|\boldsymbol N|^2}\boldsymbol N}.
+\]
+平面 $OAB$ 的法向量为
+$\boldsymbol a\times\boldsymbol b$，
+$C'$ 是 $C$ 到该平面的正交投影，故
+\[
+ \boxed{\overrightarrow{CC'}=
+ -\frac{T}{|\boldsymbol a\times\boldsymbol b|^2}
+ (\boldsymbol a\times\boldsymbol b)
+ =\frac{T}{|\boldsymbol a\times\boldsymbol b|^2}
+ (\boldsymbol b\times\boldsymbol a)}.
+\]
+分母不为零，因为三向量不共面；
+式中法向量与负号由几何投影方向确定，
+不能把 $\overrightarrow{CC'}$ 误记成 $\overrightarrow{C'C}$。独立核验：$|\overrightarrow{OO'}|=T/|N|$，故 $\frac13 S|\overrightarrow{OO'}|=T/6=V$；而 $C+\overrightarrow{CC'}$ 与 $a\times b$ 点积为0，且投影位移平行法向，确为唯一垂足。
+\origcomment
+原书此题附有图5-1。这里把依赖示意图的步骤改用
+平面法向量、正交投影逐项推导，原图仍需在整页
+视觉排版终审阶段按版权允许的方式重绘。
+
+\origexample{7}{185}
+已知 $\boldsymbol a=(0,1,2)$、
+$\boldsymbol b=(-2,1,3)$，
+$\boldsymbol c$ 与二者共面，
+且 $\boldsymbol c$ 在 $\boldsymbol a$ 上的
+\emph{数量投影}为 $\sqrt5$，
+在 $\boldsymbol b$ 上的数量投影为 $-\sqrt{14}$。
+求 $\boldsymbol c$。
+\origsolution
+设 $\boldsymbol c=(x,y,z)$。
+因 $|\boldsymbol a|=\sqrt5$、
+$|\boldsymbol b|=\sqrt{14}$，
+投影条件化为
+\[
+ y+2z=5,\qquad -2x+y+3z=-14.
+\]
+共面性要求
+$(\boldsymbol a\times\boldsymbol b)\cdot\boldsymbol c=0$。
+由于
+$\boldsymbol a\times\boldsymbol b=(1,-4,2)$，
+第三个方程是 $x-4y+2z=0$。
+系数行列式为 $|\boldsymbol a\times\boldsymbol b|^2=21\ne0$，因为三行为 $a,b,a\times b$。因此线性方程组唯一解为
+\[
+ \boxed{\boldsymbol c=(10,3,1)}.
+\]
+验算：
+$\boldsymbol a\cdot\boldsymbol c=5$、
+$\boldsymbol b\cdot\boldsymbol c=-14$，
+且 $\boldsymbol c=8\boldsymbol a-5\boldsymbol b$，
+故两个有向投影及共面性同时成立。
+
+\origexample{8}{185--186}
+给定空间 $n\ge4$ 个点
+$P_i=(x_i,y_i,z_i)$，讨论它们共面的充要条件，
+并以坐标表示。
+\origsolution
+所有点都在某个平面
+$\alpha x+\beta y+\gamma z+\delta=0$
+（$(\alpha,\beta,\gamma)\ne(0,0,0)$）内，
+当且仅当增广坐标矩阵
+\[
+ A_n=
+ \begin{pmatrix}
+ x_1&y_1&z_1&1\\
+ x_2&y_2&z_2&1\\
+ \vdots&\vdots&\vdots&\vdots\\
+ x_n&y_n&z_n&1
+ \end{pmatrix}
+\]
+有一条非零的右零向量
+$(\alpha,\beta,\gamma,\delta)^T$。
+由于末列恒为 $1$，右零向量不可能只有
+$\delta\ne0$ 而其他系数为零。
+于是条件等价于
+\[
+ \boxed{\operatorname{rank} A_n\le3}.
+\]
+也即所有由任取四点构成的
+$4\times4$ 行列式均为零。
+从第二行起逐行减去第一行，得到秩 $1+\operatorname{rank}(P_2-P_1,\ldots,P_n-P_1)$（差向量按行排列），故仿射维数恰等于 $\operatorname{rank}A_n-1$。当秩恰为3时，点集的仿射维数为2，
+确定唯一平面；秩为2时共线，秩为1时点重合，
+后二者均位于无穷多个平面内。
+\origcomment
+只取\emph{一组}四点行列式为零
+不足以保证全部 $n$ 个点共面；
+须对所有四点成立，或使用整体矩阵秩判据。
+
+\origexample{9}{186--187}
+判断两直线
+\[
+ L_1:\ \begin{cases}
+ x+2y-2z=5,\\5x-2y-z=0,
+ \end{cases}\qquad
+ L_2:\ \frac{x+3}{2}=\frac y3=\frac{z-1}{4}
+\]
+能否共处一平面；若能，求平面方程。
+\origsolution
+$L_1$ 两平面法向量的叉积为
+$(1,2,-2)\times(5,-2,-1)=-3(2,3,4)$，
+与 $L_2$ 的方向 $(2,3,4)$ 平行。
+在 $L_1$ 上可取
+$M_1=(0,5/6,-5/3)$，而
+$M_0=(-3,0,1)$ 位于 $L_2$ 上。
+代入 $M_0=(-3,0,1)$ 得 $x+2y-2z=-5\ne5$，故 $M_0\notin L_1$，两条平行直线不重合（仅证明所取两点不同并不足以推出这一点），
+必可决定唯一平面。
+取法向量
+$\boldsymbol n=(17,-26,11)$，
+直接验证
+\[
+ \boldsymbol n\cdot(2,3,4)=34-78+44=0,
+\]
+\[
+ \boldsymbol n\cdot(M_1-M_0)
+ =17\cdot3-26\cdot\frac56+
+ 11\left(-\frac83\right)=0.
+\]
+故平面方程为
+$\boldsymbol n\cdot((x,y,z)-M_0)=0$，
+化简得
+\[
+ \boxed{17x-26y+11z+40=0}.
+\]
+
+\origexample{10}{187}
+判断两直线
+\[
+ L_1:\ \frac{x-2}{1}=\frac{y-2}{3}=\frac{z-3}{1},
+ \qquad
+ L_2:\ \frac{x-2}{1}=\frac{y-3}{4}=\frac{z-4}{2}
+\]
+能否共处一平面；若能，求平面方程。
+\origsolution
+令
+$L_1:(x,y,z)=(2,2,3)+t(1,3,1)$，
+$L_2:(x,y,z)=(2,3,4)+s(1,4,2)$。
+令两线坐标相等，第一式 $t=s$，
+第二式 $2+3t=3+4t$ 给出 $t=s=-1$；
+第三式也成立，故交点为 $P=(1,-1,2)$。
+方向向量分别为
+$\boldsymbol d_1=(1,3,1)$、
+$\boldsymbol d_2=(1,4,2)$，
+其叉积为
+\[
+ \boldsymbol n=\boldsymbol d_1\times\boldsymbol d_2
+ =(2,-1,1)\ne0.
+\]
+故经过交点且包含两条直线的唯一平面为
+\[
+ 2(x-1)-(y+1)+(z-2)=0,
+\]
+即
+\[
+ \boxed{2x-y+z-5=0}.
+\]
+\origcomment
+原书附注的共面判据：两非零方向向量 $d_1,d_2$ 及线上基点差 $p_2-p_1$ 的混合积为零，当且仅当三向量张成的线性空间至多二维；于是存在一个仿射平面包含两直线，平行或重合也涵盖在内。若两直线各由两个独立平面方程确定，则其共面等价于四个平面系数行向量 $(A_i,B_i,C_i,D_i)$ 的四阶行列式为零。证明：在齐次四维坐标下，两个二维零空间有非零交集当且仅当四阶矩阵奇异；若公共向量末坐标非零，归一化即实际交点；若末坐标为零，则其前三分量为公共非零方向，二线平行。反之相交或平行均产生这样的非零零向量。此为原书物理页187--188附注的独立证明。
+% SOURCE-PART chapters/58-chapter5-vector-geometry-examples-11-to-17.tex 51e892e75ee2e5c033da4ded6f72966114a9b747
+% 蔡燧林第2版第五章5.1原例11--17，
+% 来源用户上传PDF物理页188--192（印刷179--183页）。
+\section{第五章：二面角、对称、异面直线与投影}
+
+\origexample{11}{188--189}
+求两平面
+\[
+ P_1:x-2y+2z-4=0,\qquad
+ P_2:2x-y-2z-5=0
+\]
+的夹角 $\varphi$，并求它们二面角的
+两个平分面方程。
+\origsolution
+两个法向量分别为
+$\boldsymbol n_1=(1,-2,2)$、
+$\boldsymbol n_2=(2,-1,-2)$。
+其模均为3，内积为
+$2+2-4=0$，故
+$\boxed{\varphi=\pi/2}$。
+角平分面的点到两原平面距离相等：
+\[
+ \frac{|x-2y+2z-4|}{3}
+ =\frac{|2x-y-2z-5|}{3}.
+\]
+因此存在正负两种符号。
+当两式相加、相减分别为零时得到
+\[
+ \boxed{x-y-3=0},\qquad
+ \boxed{x+y-4z-1=0}.
+\]
+两个平面都经过原平面的交线；
+这也解释了二面角通常有两个平分面。两平分面的法向量分别为 $(1,-1,0)$ 与 $(1,1,-4)$，内积为零。原书平面束法也可用齐次参数 $\mu F_1+\nu F_2=0$：因两原法向等长且正交，等角条件恰为 $|\mu|=|\nu|$，故没有漏掉参数无穷处的解。
+
+\origexample{12}{189--190}
+求点 $M_1=(x_1,y_1,z_1)$
+关于平面 $P:Ax+By+Cz+D=0$ 的对称点坐标。
+\origsolution
+设 $\boldsymbol n=(A,B,C)\ne0$，
+点 $M_1$ 的有向平面距离分子为
+$d_0=Ax_1+By_1+Cz_1+D$。
+正交投影的足点为
+$H=M_1-\frac{d_0}{|\boldsymbol n|^2}\boldsymbol n$。
+镜像点是 $M_2=2H-M_1$，
+所以
+\[
+ \boxed{
+ \begin{aligned}
+ x_2&=x_1-\frac{2A\,d_0}{A^2+B^2+C^2},\\
+ y_2&=y_1-\frac{2B\,d_0}{A^2+B^2+C^2},\\
+ z_2&=z_1-\frac{2C\,d_0}{A^2+B^2+C^2}.
+ \end{aligned}}
+\]
+若 $M_1$ 已位于平面，则 $d_0=0$，
+公式给出自身，符合几何定义。直接验证 $F(M_2)=-F(M_1)$，且 $M_2-M_1$ 平行于 $\boldsymbol n$，故中点在平面内、连线垂直平面；这些条件也是对称的充分条件。
+
+\origexample{13}{190}
+过点 $M_0=(1,-1,1)$ 作直线 $L$，
+使其同时与
+\[
+ L_1:\frac x1=\frac{y+2}{-2}=\frac{z-3}{1},
+ \qquad
+ L_2:\frac{x-2}{-1}=\frac y1=\frac{z+1}{2}
+\]
+相交，求 $L$ 的方程。
+\origsolution
+$L_1$ 的方向为
+$\boldsymbol d_1=(1,-2,1)$；
+$L_2$ 的方向为
+$\boldsymbol d_2=(-1,1,2)$。
+令 $P_1$ 为通过 $M_0,L_1$ 的平面，
+注意 $L_1$ 上点 $(0,-2,3)$，
+故平面方程可取
+\[
+ P_1:\ x+y+z-1=0.
+\]
+令 $P_2$ 为通过 $M_0,L_2$ 的平面，
+注意 $L_2$ 上点 $(2,0,-1)$，
+故
+\[
+ P_2:\ 2x+z-3=0.
+\]
+$P_1,P_2$ 的法向量
+$(1,1,1)$、$(2,0,1)$ 不平行，
+所以它们交于唯一一条直线，
+其方向可取 $(-1,-1,2)$。
+因此
+\[
+ \boxed{\frac{x-1}{-1}=\frac{y+1}{-1}
+ =\frac{z-1}{2}}.
+\]
+验算该线与 $L_1$ 交于 $(0,-2,3)$，与 $L_2$ 交于 $(2,0,-1)$，确实满足题意。两平面各由给定点与不包含该点的原直线唯一确定，因此任何候选线都必须落在其交线上；上述交点检验保证存在而非仅有共面必要条件。一般情形若候选线平行于其中一条原直线且不重合，则不满足相交条件，不能只求平面交线而不验证。
+
+\origexample{14}{191}
+求异面直线
+\[
+ L_1:\frac{x-1}1=\frac{y-2}0=\frac{z-3}{-1},
+ \qquad
+ L_2:\frac{x+2}2=\frac{y-1}1=\frac z1
+\]
+的公垂线方程。
+\origsolution
+原题第一条直线的对称式含形式上的零分母，
+应按方向分量为零的约定理解为
+$y=2,\ x-1=-(z-3)$，而不是实数除以零。
+取两线的方向
+$\boldsymbol d_1=(1,0,-1)$、
+$\boldsymbol d_2=(2,1,1)$。
+公垂线方向垂直于两者，可取
+$\boldsymbol t=\boldsymbol d_1\times\boldsymbol d_2
+ =(1,-3,1)$。
+取 $L_1$ 上点 $A=(1,2,3)$，
+$L_2$ 上点 $B=(-2,1,0)$。
+由两直线方向与 $\boldsymbol t$
+分别组成的平面，其法向量可取
+\[
+ \boldsymbol n_1=\boldsymbol d_1\times\boldsymbol t
+ =(-3,-2,-3),\quad
+ \boldsymbol n_2=\boldsymbol d_2\times\boldsymbol t
+ =(4,-1,-7).
+\]
+故公垂线是两个平面的交线：
+\[
+ \boxed{
+ \begin{cases}
+ 3x+2y+3z-16=0,\\
+ 4x-y-7z+9=0.
+ \end{cases}}
+\]
+二平面的交线方向确为 $\boldsymbol t$，
+且与原两直线均垂直相交。
+本题两原直线不平行，因而公垂线唯一。直接代入 $L_1:A+s\boldsymbol d_1$ 至第二平面、$L_2:B+u\boldsymbol d_2$ 至第一平面，得 $s=10/11,u=20/11$。两垂足分别为 $(21/11,2,23/11)$ 与 $(18/11,31/11,20/11)$，其差为 $-3\boldsymbol t/11$，非零且确与两原线垂直。
+
+\origexample{15}{191--192}
+求例14中两条异面直线之间的距离。
+\origsolution
+沿用例14中
+$A=(1,2,3)$、$B=(-2,1,0)$、
+$\boldsymbol d_1=(1,0,-1)$、
+$\boldsymbol d_2=(2,1,1)$。
+设 $\boldsymbol t=\boldsymbol d_1\times\boldsymbol d_2
+ =(1,-3,1)$，模长 $|\boldsymbol t|=\sqrt{11}$。
+两异面直线的最短距离是连接两线任意两点
+的差向量在共同垂向上的投影绝对值，即
+\[
+ d=\frac{|(B-A)\cdot\boldsymbol t|}{|\boldsymbol t|}.
+\]
+由于 $B-A=(-3,-1,-3)$，
+$(B-A)\cdot\boldsymbol t=-3+3-3=-3$，
+故
+\[
+ \boxed{d=\frac3{\sqrt{11}}}.
+\]
+由例14的垂足差也得长度 $3|\boldsymbol t|/11=3/\sqrt{11}$。一般对不平行两线，所有连线向量在 $\boldsymbol t$ 上的投影相同，故其模不小于该投影绝对值；当两切向分量均消去时取等，由非奇异的二阶 Gram 方程保证垂足存在且唯一。这给出原书图5-2体积除以底面积公式的严格最短性证明。
+
+\origexample{16}{192}
+求点 $M_0=(1,2,3)$ 到直线
+\[
+ L:\quad x-y+z=1,\qquad 2x+z=3
+\]
+的距离。
+\origsolution
+解直线方程可取两点
+$P_1=(1,1,1)$、
+$P_2=(2,0,-1)$，
+故直线方向
+$\boldsymbol d=P_2-P_1=(1,-1,-2)$。
+由点线距离的向量公式
+\[
+ d=\frac{|(M_0-P_1)\times\boldsymbol d|}
+ {|\boldsymbol d|}.
+\]
+其中 $M_0-P_1=(0,1,2)$，
+叉积为 $(0,2,-1)$，模长 $\sqrt5$，
+而 $|\boldsymbol d|=\sqrt6$，
+所以
+\[
+ \boxed{d=\sqrt{\frac56}=\frac{\sqrt{30}}6}.
+\]
+原书另提到垂足法：$H=P_1+\tau\boldsymbol d$，其中 $\tau=(M_0-P_1)\cdot\boldsymbol d/|\boldsymbol d|^2=-5/6$，故 $H=(1/6,11/6,8/3)$，代回两平面方程均成立，$|M_0-H|^2=5/6$。原书(5.3)的叉积公式即平行四边形面积除以底边长度，(5.4)由其坐标展开得到。
+
+\origexample{17}{192--193}
+已知空间曲线以
+$(x(t),y(t),z(t))$ 参数化，
+求该曲线向平面 $P:Ax+By+Cz+D=0$
+作正交投影所得曲线的参数方程。
+\origsolution
+设 $\boldsymbol r(t)=(x(t),y(t),z(t))$、
+$\boldsymbol n=(A,B,C)\ne0$。
+投影足沿法向量的位移参数为
+\[
+ s(t)=-\frac{\boldsymbol n\cdot\boldsymbol r(t)+D}
+ {|\boldsymbol n|^2}.
+\]
+因此投影曲线是
+\[
+ \boxed{
+ \begin{aligned}
+ X(t)&=x(t)-\frac{A(Ax(t)+By(t)+Cz(t)+D)}
+ {A^2+B^2+C^2},\\
+ Y(t)&=y(t)-\frac{B(Ax(t)+By(t)+Cz(t)+D)}
+ {A^2+B^2+C^2},\\
+ Z(t)&=z(t)-\frac{C(Ax(t)+By(t)+Cz(t)+D)}
+ {A^2+B^2+C^2}.
+ \end{aligned}}
+\]
+代入可验证投影点满足平面方程，
+且投影点与对应的原曲线点之差平行于平面法向量（不是与坐标原点之差）。由于法线与平面唯一相交，上式对原参数域内每个 $t$ 给出唯一投影点，遍历原参数域即得到全部投影。原书附注：投影到 $xOy$ 平面只需置 $Z(t)=0$、保留 $x(t),y(t)$；参数曲面 $\boldsymbol r(t)+s\boldsymbol n$ 与原平面联立即是同一投影轨迹，若曲线方向退化为法向，也可能投影成点。
+更一般地，若原曲线可微，则投影导数为
+\[
+ \boldsymbol r_{\Pi}'(t)=
+ \boldsymbol r'(t)-
+ \frac{\boldsymbol n\cdot\boldsymbol r'(t)}{|\boldsymbol n|^2}
+ \boldsymbol n.
+\]
+即使原曲线在某点正则，投影在该点也可能不正则：
+当且仅当原切向量平行于法向量时，上式为零。
+因此所得参数方程描述完整投影轨迹，
+但不保证投影曲线处处具有非零速度。
+% SOURCE-PART chapters/59-chapter5-vector-geometry-example-18.tex 4f9b1e3be2fd6c60cdc758c33ec2ce283870b341
+% 蔡燧林第2版，第五章5.1原例18，扫描PDF物理页193。
+\section{第五章：距离和最短折线的反射原理}
+
+\origexample{18}{193}
+在平面
+$\Pi:x-2y+2z=8$ 上求点 $M$ 的坐标，
+使 $|MP|+|MQ|$ 最小，其中
+$P=(1,0,-1)$、$Q=(2,1,2)$。
+\origsolution
+先计算平面方程的带符号值
+$F(x,y,z)=x-2y+2z-8$：
+$F(P)=-9$、$F(Q)=-4$，
+故两点位于平面的\emph{同侧}。
+平面法向量 $\boldsymbol n=(1,-2,2)$，
+$|\boldsymbol n|^2=9$。
+把 $P$ 关于平面反射得 $P'$：
+\[
+ P'=P-\frac{2F(P)}{|\boldsymbol n|^2}
+ \boldsymbol n
+ =(1,0,-1)+2(1,-2,2)
+ =(3,-4,3).
+\]
+对任意 $M$ 在平面上，
+反射保距性给出 $|MP|=|MP'|$，
+由三角不等式
+\[
+ |MP|+|MQ|=|MP'|+|MQ|\ge|P'Q|.
+\]
+等号当且仅当 $M$ 位于线段 $P'Q$ 上。
+参数化该线段：
+\[
+ M=(3,-4,3)+s(-1,5,-1),\qquad 0\le s\le1.
+\]
+代入平面方程
+$17-13s=8$，故 $s=9/13\in(0,1)$。
+因此唯一极小点为
+\[
+ \boxed{M=\left(\frac{30}{13},-\frac7{13},
+                \frac{30}{13}\right)},
+\]
+且最小距离和为
+$\boxed{|P'Q|=\sqrt{1+25+1}=3\sqrt3}$。
+\origcomment
+若两给定点位于平面异侧，直线段 $PQ$
+可能直接与平面相交，此时不应照搬
+同侧情况下的反射步骤；本题已先验证同侧。原书附注提出可用极值法，本解已由线段等号条件证明全局最优且唯一。反射点 $P'$ 在平面正侧，$F(P')=9$，而 $F(Q)=-4$，故交点必在线段内部。
+% SOURCE-PART chapters/60-chapter5-surfaces-examples-01-to-03.tex f838bb1a1d657339ddb57008569c32f3c7f142cf
+% 蔡燧林第2版第五章5.2「曲面与曲线」原例1--3；
+% 扫描物理页195--196（印刷186--187页），独立推导旋转曲面。
+\section{第五章：旋转曲面的精确方程}
+\subsection{绕坐标轴与一般直线旋转（原例1—3）}
+
+\origexample{1}{195}
+过两点 $A(1,0,0)$、$B(0,1,1)$ 的直线
+绕 $z$ 轴旋转一周，求所成旋转曲面的方程。
+\origsolution
+直线 $AB$ 可参数化为
+\[
+ (X,Y,Z)=(1-t,t,t),\qquad t\in\mathbb R.
+\]
+旋转绕 $z$ 轴时，轴向坐标 $z=Z=t$
+及径向距离平方 $x^2+y^2=X^2+Y^2$
+保持不变。消去 $t$，得到
+\[
+ x^2+y^2=(1-z)^2+z^2,
+\]
+即
+\[
+ \boxed{x^2+y^2-2z^2+2z-1=0}.
+\]
+反之对任意满足该式的点 $(x,y,z)$，
+令 $t=z$，其径向距离与直线上点 $(1-t,t,t)$
+一致，因此确为旋转所得的某一点，充分性成立。配方得 $x^2+y^2=2(z-1/2)^2+1/2$，故为单叶旋转双曲面，腰圆半径为 $1/\sqrt2$。
+
+\origexample{2}{195--196}
+曲线
+\[
+ y=1,\qquad x^2+z^2=3
+\]
+绕 $z$ 轴旋转一周，求所成曲面方程
+及其取值范围。
+\origsolution
+原曲线上 $|z|\le\sqrt3$，且
+$x^2=3-z^2$。
+旋转保持 $z$ 不变，并使径向距离平方
+等于原坐标的 $x^2+y^2$，因此
+\[
+ x_{\rm rot}^2+y_{\rm rot}^2
+ =3-z^2+1=4-z^2.
+\]
+所以所求不是整球，而是限制高度的球带：
+\[
+ \boxed{x^2+y^2+z^2=4,\qquad |z|\le\sqrt3}.
+\]
+充分性也成立，因为任意此球带上的点
+取相同 $z$、原曲线上 $x=\pm\sqrt{3-z^2},y=1$
+即可得到同一径向距离，旋转到给定方位角。原书第二法也可核验：母线参数 $(\sqrt3\cos t,1,\sqrt3\sin t)$，旋转后径向长度平方为 $1+3\cos^2t$，轴向坐标为 $\sqrt3\sin t$，二者平方和恒为4；所有 $|z|\le\sqrt3$ 均可取得。
+
+\origexample{3}{196}
+求直线
+\[
+ L:\frac{x-1}1=\frac y1=\frac z{-1}
+\]
+绕直线 $L_0:x=y=z$ 旋转一周所得曲面的方程。
+\origsolution
+将原直线参数化为
+$\boldsymbol r(t)=(1+t,t,-t)$。
+旋转轴的单位向量是
+$\boldsymbol e=(1,1,1)/\sqrt3$。
+旋转保持两个标量：
+轴向坐标 $\boldsymbol e\cdot\boldsymbol r$
+和到原点的距离 $|\boldsymbol r|$。
+对旋转后点 $\boldsymbol p=(x,y,z)$，
+记 $s=x+y+z$，
+由轴向坐标相等有
+\[
+ s=1+t,\qquad t=s-1.
+\]
+于是由原点距离相等
+\[
+ x^2+y^2+z^2=
+ |\boldsymbol r(t)|^2
+ =(1+t)^2+2t^2
+ =3s^2-4s+2.
+\]
+代入 $s=x+y+z$ 并整理，等价于
+\[
+ \boxed{x^2+y^2+z^2
+ +3(xy+yz+zx)-2(x+y+z)+1=0}.
+\]
+\textbf{充分性：}
+上式与上述两个旋转不变量完全等价；
+对任意满足方程的点，取 $t=s-1$ 后，
+它与原直线点具有相同的轴向坐标及轴外半径，
+故可绕 $L_0$ 旋转到该点。令 $s=x+y+z$，轴外距离平方为 $3s^2-4s+2-s^2/3=(8/3)(s-3/4)^2+1/2>0$，所以该曲面为单叶旋转双曲面，轴为 $x=y=z$，腰圆中心 $(1/4,1/4,1/4)$，半径 $1/\sqrt2$。
+\origcomment
+上述不变量法是原书(5.13)--(5.16)的几何形式：对经过 $p_0$、单位方向为 $e$ 的轴，点 $p$ 能由母线点 $q$ 旋转得到，当且仅当 $e\cdot(p-q)=0$ 且 $|(p-p_0)\times e|=|(q-p_0)\times e|$；轴向相同、径向长度相同即足以构造旋转，半径为零时两点重合。消元时须保留母线参数的可行范围，避免将例2误扩为整球。
+% SOURCE-PART chapters/64-chapter5-surfaces-original-examples-04-to-08.tex 75011f4f70aeb88f980de6546748aaba7f386ad1
+% 蔡燧林《高等数学竞赛培训教程》第2版，第五章5.2原例4--8。
+% 用户上传PDF与既录SHA256相符；源PDF物理页197--202（原书188--193）。
+% 各例直接取自图像原题并提供可检查的独立数学解析。
+\section{第五章5.2：柱面、投影曲线和锥面（源扫描续录）}
+
+\origexample{4}{197--198}
+以曲线
+\[
+ C_0:\begin{cases}X^2+Y^2+Z^2=1,\\X+Y+Z=0\end{cases}
+\]
+为准线，母线方向向量为 $(1,1,1)$。
+求柱面 $S$ 的方程。
+\origsolution
+令 $\boldsymbol e=(1,1,1)$。
+柱面上的点 $\boldsymbol p=(x,y,z)$
+可表示为 $\boldsymbol p=\boldsymbol q+t\boldsymbol e$，
+其中 $\boldsymbol q\in C_0$。
+由 $\boldsymbol q\cdot\boldsymbol e=0$，
+取内积得 $t=(x+y+z)/3$。
+原准线圆的条件 $\|\boldsymbol q\|^2=1$ 化成
+\[
+ \left\|\boldsymbol p-\frac{x+y+z}{3}(1,1,1)
+ \right\|^2=1.
+\]
+化简得
+\[
+ 3(x^2+y^2+z^2)-(x+y+z)^2=3,
+\]
+即
+\[
+ \boxed{x^2+y^2+z^2-xy-yz-zx-\frac32=0}.
+\]
+由反向构造 $\boldsymbol q$ 可知此条件也是充分的；
+它是轴线 $x=y=z$、半径1的圆柱面；截面平面 $x+y+z=0$ 与母线垂直。
+
+\origexample{5}{198--199}
+求经过三条平行直线
+\[
+ L_1:x=y=z,\quad
+ L_2:x-1=y=z+1,\quad
+ L_3:x=y+1=z-1
+\]
+的圆柱面方程。（2010年全国大学生数学竞赛数学类决赛题）
+\origsolution
+直线公共方向为 $\boldsymbol e=(1,1,1)$。
+用与 $\boldsymbol e$ 垂直的平面
+$P:x+y+z=0$ 截三直线，截点依次为
+\[
+ A_1=(0,0,0),\quad A_2=(1,0,-1),\quad
+ A_3=(0,-1,1).
+\]
+它们构成非共线三点，外接圆圆心由 $C\cdot e=0,\ 2C\cdot A_2=|A_2|^2,\ 2C\cdot A_3=|A_3|^2$ 唯一确定为 $C=(1,-1,0)$，半径平方为 $R^2=2$，
+且 $C\cdot\boldsymbol e=0$。
+柱面是「到中心轴 $C+t\boldsymbol e$ 距离为
+$\sqrt2$」的点集，故
+\[
+ \left\|\boldsymbol p-C-
+ \frac{(\boldsymbol p-C)\cdot\boldsymbol e}
+ {\|\boldsymbol e\|^2}\boldsymbol e\right\|^2=2.
+\]
+展开为
+\[
+ \boxed{x^2+y^2+z^2-xy-yz-zx-3x+3y=0}.
+\]
+代入 $L_1,L_2,L_3$ 的参数方程均恒为零，
+反向也恰是一条圆柱面方程。
+
+\origexample{6}{200}
+求直线
+\[
+ C_0:\frac{x-1}{1}=\frac y1=\frac{z-1}{-1}
+\]
+在平面 $P:x-y+2z-1=0$ 上的正交投影直线 $L$。
+\origsolution
+平面 $P$ 的法向量为
+$\boldsymbol n=(1,-1,2)$；原直线的方向向量为
+$\boldsymbol d=(1,1,-1)$，过 $(1,0,1)$。
+将原直线沿法向量平移得到一个辅助平面，
+其法向量为
+\[
+ \boldsymbol d\times\boldsymbol n=(1,-3,-2).
+\]
+故辅助平面方程为
+$x-3y-2z+1=0$。
+正交投影后的点必同时位于辅助平面和 $P$，
+所以投影线的联立方程为
+\[
+ \boxed{\begin{cases}
+ x-3y-2z+1=0,\\
+ x-y+2z-1=0.
+ \end{cases}}
+\]
+验证两平面法向量不平行，
+所以交集确为一条直线，而非整个平面。独立用正交投影公式：原直线上的点 $p(t)=(1+t,t,1-t)$，$p_0(t)=p(t)-[(n\cdot p(t)-1)/6]n$，化为 $(2/3+4t/3,1/3+2t/3,1/3-t/3)$，方向非零，且恰满足两个平面方程。
+
+\origexample{7}{201}
+以 $O=(0,0,0)$ 为顶点，
+以球面和截平面的交线
+\[
+ C_0:\begin{cases}
+ x^2+y^2+z^2=1,\\
+ x+y+z=1
+ \end{cases}
+\]
+为准线，求锥面方程。
+\origsolution
+锥面上每点 $\boldsymbol p$ 可写成
+$\boldsymbol p=t\boldsymbol q$，
+其中 $\boldsymbol q\in C_0$。
+因 $\boldsymbol q$ 的长度为1且
+$q_x+q_y+q_z=1$，有
+$\|\boldsymbol p\|^2=t^2$、
+$x+y+z=t$。消去 $t$：
+\[
+ x^2+y^2+z^2=(x+y+z)^2.
+\]
+故
+\[
+ \boxed{xy+yz+zx=0}.
+\]
+反向若 $\boldsymbol p$ 满足方程且非原点，
+则 $t=x+y+z$ 不为零，
+$\boldsymbol q=\boldsymbol p/t$ 在两条准线
+方程上；原点是锥顶。因此此式充要成立
+（母线参数取全体实数）。
+若只取顶点指向准线的射线，则参数 $t\ge0$，
+相应需加 $x+y+z\ge0$。
+并且对非零点，令 $\boldsymbol e=(1,1,1)/\sqrt3$，
+有 $(\boldsymbol p\cdot\boldsymbol e)^2/|\boldsymbol p|^2=1/3$，
+故这是半顶角 $\arccos(1/\sqrt3)$ 的圆锥面。
+
+\origexample{8}{201--202}
+设 $\Gamma$ 为椭圆抛物面
+$z=3x^2+4y^2+1$，求从原点出发的
+$\Gamma$ 的切锥面方程。（2012年全国大学生数学竞赛数学类预赛题）
+\origsolution
+设切点为 $(X,Y,Z)$，
+则 $Z=3X^2+4Y^2+1$，
+切平面方程为
+\[
+ z=6Xx+8Yy-(3X^2+4Y^2)+1.
+\]
+切平面通过原点当且仅当
+$3X^2+4Y^2=1$，此时 $Z=2$。
+因此所有切点都位于平面 $z=2$ 上的椭圆
+$3X^2+4Y^2=1$。
+从原点连接切点并延长，
+线上的任意点为 $(x,y,z)=t(X,Y,2)$，
+于是
+\[
+ 3x^2+4y^2=t^2,\qquad z^2=4t^2.
+\]
+所以切线的完整延长所成二次锥面为
+\[
+ \boxed{z^2=12x^2+16y^2}.
+\]
+\origcomment
+原书写二次锥面方程，包括 $z<0$ 的另一半；
+若严格把「从原点出发」解释为朝向实际切点的
+\emph{射线}而不包含反向延长，
+应再加 $z\ge0$。这一区分不影响原书的
+代数锥面方程。
+\origcomment
+原书第二法的判别式证明：非零母线方向 $p=(x,y,z)$ 上的交点参数满足 $(3x^2+4y^2)t^2-zt+1=0$。若 $x=y=0$，仅为一次方程，虽可能有唯一交点，却不相切；其方向与该点切平面法向不垂直，须排除。若 $3x^2+4y^2>0$，相切等价于重根，即 $z^2=4(3x^2+4y^2)$。反过来，对满足锥面式的任一非零点必有 $z\ne0$，取 $(X,Y,Z)=(2x/z,2y/z,2)$，满足切点条件，因此可重建实际切线，顶点另计。
+% SOURCE-PART chapters/65-chapter5-surfaces-original-examples-09-to-14.tex 1cb3c568cfdffa4dadeb00cac91a7384b14116bc
+% 蔡燧林第2版第五章5.2原例9--14，扫描PDF物理页202--209
+% （印刷193--200页）。保持原例编号并作独立严格核算。
+\section{第五章5.2：交线参数、二次曲面分类与空间轨迹}
+
+\origexample{9}{202--203}
+圆形交线
+\[
+ C:\begin{cases}
+ x^2+y^2+z^2=a^2,\\
+ x+y+z=a
+ \end{cases}\qquad(a>0)
+\]
+求（1）$C$ 的一种参数式；
+（2）$C$ 的半径及圆心。
+\origsolution
+平面法向量 $\boldsymbol n=(1,1,1)$；
+原点在此平面上的垂足为
+$\boldsymbol c=(a/3,a/3,a/3)$，故为圆心。
+球半径为 $a$，圆心到球心距离 $a/\sqrt3$，
+因此圆半径
+\[
+ \boxed{R=a\sqrt{\frac23}}.
+\]
+取平面内的单位正交基
+$\boldsymbol u=(1,1,-2)/\sqrt6$、
+$\boldsymbol v=(-1,1,0)/\sqrt2$。
+于是全部交线点由
+$\boldsymbol p(t)=\boldsymbol c+
+R(\boldsymbol u\cos t+\boldsymbol v\sin t)$
+给出，展开为
+\[
+ \boxed{\begin{aligned}
+ x(t)&=\frac a3+\frac a3\cos t-
+       \frac a{\sqrt3}\sin t,\\
+ y(t)&=\frac a3+\frac a3\cos t+
+       \frac a{\sqrt3}\sin t,\\
+ z(t)&=\frac a3-\frac{2a}3\cos t,
+ \end{aligned}\qquad 0\le t<2\pi.}
+\]
+平方求和得到 $a^2$、三坐标求和得到 $a$，
+反向由单位正交基可知该参数无遗漏。
+
+\origexample{10}{203}
+求曲线
+\[
+ C:\begin{cases}
+ x^2+y^2+z^2=11,\\
+ z=x^2+y^2+1
+ \end{cases}
+\]
+的一种参数式。
+\origsolution
+设 $r^2=x^2+y^2\ge0$，则 $z=r^2+1$。
+代入球面方程
+\[
+ r^2+(r^2+1)^2=11
+ \ \Longleftrightarrow\
+ (r^2-2)(r^2+5)=0.
+\]
+因为 $r^2\ge0$，只能取 $r^2=2$，所以 $z=3$。
+交线正好是水平圆
+$x^2+y^2=2,z=3$，一种无重参数化为
+\[
+ \boxed{x=\sqrt2\cos t,\quad
+ y=\sqrt2\sin t,\quad z=3,\quad0\le t<2\pi}.
+\]
+
+\origexample{11}{203--207}
+分别判定下列四个二次曲面的类型：
+\[
+\begin{array}{ll}
+(1)\ xy-xz-yz+1=0;&
+(2)\ 2x^2+y^2+z^2+2xz-2xy+z=0;\\
+(3)\ x^2+y^2+z^2-xy-yz-zx=1;&
+(4)\ xy+yz+2xz+8z=8.
+\end{array}
+\]
+若是柱面，再求其母线方向向量，并给出一条准线的方程，要求准线所在平面与母线垂直。原书只对柱面提出此附加要求。
+\origsolution
+（1）令
+$\xi=(x+y)/2,\eta=(y-x)/2,\zeta=z$，
+则方程变为
+$\xi^2-\eta^2-2\xi\zeta+1=0$。
+再令 $X=\xi-\zeta,Y=\eta,Z=\zeta$，
+有
+\[
+ -X^2+Y^2+Z^2=1,
+\]
+故为\textbf{单叶双曲面}，非柱锥面。
+
+（2）配方得到
+\[
+ (x-y)^2+(x+z)^2+z=0.
+\]
+取 $\xi=x-y,\eta=x+z,\zeta=z$
+是非奇异线性变换，
+在新坐标下是
+$\xi^2+\eta^2+\zeta=0$，
+故为\textbf{椭圆抛物面}。
+
+（3）注意
+\[
+ x^2+y^2+z^2-xy-yz-zx
+ =\frac32\left(\|\boldsymbol p\|^2-
+ \frac{(x+y+z)^2}{3}\right).
+\]
+因此为到过原点、方向
+$\boldsymbol d=(1,1,1)$ 的直线距离
+恒为 $\sqrt{2/3}$ 的\textbf{圆柱面}
+（圆柱面亦是特殊的椭圆柱面）。
+准线可取与轴垂直且过原点的截面圆：
+\[
+ \boxed{\begin{cases}
+ x^2+y^2+z^2-xy-yz-zx=1,\\
+ x+y+z=0.
+ \end{cases}}
+\]
+母线方向 $\boxed{(1,1,1)}$。原书物理页205将方向误写为 $(3/2,1,1)$；由其自身方程 $x-(y+z)/2=0,\ y-z=0$ 联立即得 $x=y=z$，直接否定印刷向量。正确横截面为圆，而非仅由非正交坐标推断的普通椭圆。
+
+（4）设 $x=\xi+\eta,y=\xi-\eta,z=\zeta$，
+原式为
+$\xi^2-\eta^2+(3\xi+\eta+8)\zeta-8=0$。
+再令
+$X=\xi+\frac32\zeta,\,
+Y=\eta-\frac12\zeta,\,Z=\zeta$，
+得到标准型
+\[
+ \boxed{X^2-Y^2-2(Z-2)^2=0},
+\]
+故是\textbf{二次锥面}。其顶点在新坐标中为
+$(X,Y,Z)=(0,0,2)$，但回到原坐标时是
+\[
+ \boxed{V=(-2,-4,2)}
+\]
+而非 $(-3,1,2)$。沿锥面任意生成方向的母线
+都通过该顶点；由于其为二次锥面，
+母线方向并不唯一，可由上式中
+$(X,Y,Z-2)=(s,t,u)$ 且 $s^2=t^2+2u^2$
+的所有非零三元组给出：
+\[
+ (dx,dy,dz)=(s+t-u,\ s-t-2u,\ u).
+\]
+\origcomment
+原书第206物理页将新坐标中
+$\xi=-3,\eta=1,\zeta=2$ 误当成原坐标，
+写顶点 $(-3,1,2)$；但变换
+$x=\xi+\eta,y=\xi-\eta$ 给出真实顶点
+$(-2,-4,2)$。代回原式左边 $xy+yz+2xz+8z=8$，梯度 $(y+2z,x+z,y+2x+8)$ 在该点为零，验证顶点。原书附加要求仅针对柱面；此处锥面母线参数为额外补充。
+\origcomment
+原书物理页206--207附有二次曲面判别表。可用统一的对称矩阵方法独立核验：写 $Q(p)=p^\mathsf{T}Ap+2b^\mathsf{T}p+c$，正交对角化 $A$，对非零特征值方向配方；零特征值方向若仍有非零线性项，旋转零空间使仅一项线性，得到相应抛物面或抛物柱面；若零空间线性项全为零，则剩余方程只含非零特征方向的平方项和常数，根据正负惯性及常数符号分类，并保留空集、点、直线、平面对等退化情况。非正交可逆变换保持仿射类型，但不保持圆与椭圆的欧氏区别。
+
+\origexample{12}{207--208}
+曲面 $S:x^2+y^2+z^2-yz=1$ 上的动点 $P$
+满足：在 $P$ 处的切平面与 $xOy$ 平面垂直。
+（1）求点 $P$ 的轨迹 $C$；
+（2）证明 $C$ 为一条平面封闭曲线，并求其
+在所在平面上围成的面积。
+\origsolution
+曲面的法向量为
+$\boldsymbol n=(2x,2y-z,2z-y)$。
+切平面与 $xOy$ 平面垂直，
+等价于两法向量与 $\boldsymbol k=(0,0,1)$
+垂直，即 $2z-y=0$。
+代入原曲面得
+$x^2+\frac34y^2=1$。故
+\[
+ \boxed{C:\ \begin{cases}
+ 2z-y=0,\\ x^2+\frac34y^2=1.
+ \end{cases}}
+\]
+原二次型 $x^2+(y-z/2)^2+3z^2/4$ 正定，故梯度在曲面上非零。反向满足上述两个方程的点也满足原条件。它是平面 $2z-y=0$ 上的封闭椭圆。
+其在 $xOy$ 平面上的投影面积
+$A_{xy}=2\pi/\sqrt3$。
+平面法向量 $(0,-1,2)$ 与 $z$ 轴
+夹角的余弦绝对值为 $2/\sqrt5$。
+因此真实平面面积为
+\[
+ \boxed{A=A_{xy}\frac{\sqrt5}{2}
+ =\pi\sqrt{\frac53}}.
+\]
+
+\origexample{13}{208}
+经过定点 $M_0=(x_0,0,0)$（$x_0>a>0$）
+作椭球
+\[
+ S:\frac{x^2}{a^2}+\frac{y^2}{b^2}
+ +\frac{z^2}{c^2}=1,\qquad b,c>0
+\]
+的切平面；当切点沿椭球运动时，
+求直线 $M_0M$（包含延长线）所生成的锥面。
+\origsolution
+设切点为 $M=(X,Y,Z)$，
+其切平面是
+\[
+ \frac{Xx}{a^2}+\frac{Yy}{b^2}
+ +\frac{Zz}{c^2}=1.
+\]
+因为该平面经过 $M_0$，
+$x_0X/a^2=1$，即 $X=a^2/x_0$。
+又切点属于椭球，故
+\[
+ \frac{Y^2}{b^2}+\frac{Z^2}{c^2}
+ =1-\frac{a^2}{x_0^2}
+ =\frac{\Delta}{x_0^2},\quad
+ \Delta=x_0^2-a^2>0.
+\]
+沿母线点满足
+$(x,y,z)=(x_0,0,0)+t(X-x_0,Y,Z)$；
+由于 $X-x_0=-\Delta/x_0$，
+从第一坐标得
+$t=-x_0(x-x_0)/\Delta$。
+用 $y=tY,z=tZ$ 消去切点参数，得到
+\[
+ \boxed{(x-x_0)^2
+ -\frac{x_0^2-a^2}{b^2}y^2
+ -\frac{x_0^2-a^2}{c^2}z^2=0}.
+\]
+反向任一点若满足该式，可按上式重建
+$t$ 和椭球上的切点，锥顶点单独成立，
+所以没有因消元而虚添线支。
+
+\origexample{14}{208--209}
+（原书来源：2011年全国大学生数学竞赛数学类决赛题）求过原点且与椭球
+$4x^2+5y^2+6z^2=1$ 交成圆的平面。
+共有几个？求其方程和圆的半径。
+\origsolution
+设过原点平面为二维线性子空间 $V$。
+交成圆当且仅当二次型
+$Q(x,y,z)=4x^2+5y^2+6z^2$
+在 $V$ 上是欧氏内积的常数倍，
+$Q|_V=\lambda\|\cdot\|^2$。
+无需引用交错定理：二维平面 $V$ 与平面 $x=0$ 有非零公共向量，代入得 $\lambda\ge5$；与平面 $z=0$ 亦有非零公共向量，代入得 $\lambda\le5$。故 $\lambda=5$。
+于是 $V$ 上所有向量都满足
+\[
+ Q(x,y,z)-5(x^2+y^2+z^2)=z^2-x^2=0.
+\]
+一个二维线性平面若包含在两个平面
+$x=z$ 与 $x=-z$ 的并集中，
+必全部包含于其中一个。
+事实上，若 $V$ 不包含于任一平面，
+可取 $p,q\in V$ 使 $p_x-p_z\ne0$、
+$q_x+q_z\ne0$。由每个向量都满足
+$(x-z)(x+z)=0$，得 $p_x+p_z=0$、
+$q_x-q_z=0$，于是 $p+q$ 的两个因子均非零，
+矛盾。因此 $V$ 包含于其中之一，
+又因二者维数同为2，必与之相等；故唯有
+\[
+ \boxed{P_1:x=z,\qquad P_2:x=-z}.
+\]
+在这两个平面上均有
+$Q=5(x^2+y^2+z^2)$，
+故截圆半径均为
+$\boxed{R=1/\sqrt5}$。
+直接代入可验证两个平面确实满足条件。
+% SOURCE-PART chapters/66-chapter5-surfaces-original-example-15.tex 1b73acc8419268c99ab9fdf054417e0749155fcd
+% 蔡燧林《高等数学竞赛培训教程》第2版，5.2原例15。
+% 本轮直接核对扫描PDF物理页209--211（书内印刷200--202）。
+% 保留九个指定点与原例号；完整给出三维解空间而不虚称唯一曲面。
+\section{第五章5.2原例15：过九个空间点的二次曲面族}
+
+\origexample{15}{209--211}
+已知二次曲面 $S$ 通过以下九点：
+\[
+\begin{gathered}
+ A(1,0,0),\ B(1,1,2),\ C(1,-1,-2),\ D(3,0,0),\\
+ E(3,1,2),\ F(3,-2,-4),\ G(0,1,4),\
+ H(3,-1,-2),\ I(5,2\sqrt2,8).
+\end{gathered}
+\]
+求曲面 $S$ 的方程。（原书注：改写自2010年全国大学生数学竞赛数学类预赛题。）
+
+\origsolution
+\textbf{首先说明为何不能凭九个点断定唯一二次曲面。}
+空间一般二次式有十个系数，整体同乘非零常数
+不改变零点集。由于
+$A,B,C$ 共处直线
+$L_1:(x,y,z)=(1,t,2t)$，
+而 $D,E,F,H$ 共处
+$L_2:(x,y,z)=(3,t,2t)$，
+任意二次多项式在 $L_1$、
+$L_2$ 上分别化为关于 $t$ 的至多二次多项式；
+它在每条直线上的三个不同点为零，
+就必须在整条相应直线上恒为零。
+
+任意二次式写为
+\[
+ Q=a_{11}x^2+a_{22}y^2+a_{33}z^2+
+ 2a_{12}xy+2a_{23}yz+2a_{13}xz+
+ 2a_{14}x+2a_{24}y+2a_{34}z+a_{44}.
+\]
+将 $(x,y,z)=(1,t,2t)$ 与 $(3,t,2t)$
+逐项代入，对 $t^2,t,1$ 的系数取零，
+只得到五个线性独立条件；
+更明确地，令 $w=z-2y$，限制到 $w=0$ 后，二次多项式必须在 $x=1,3$ 上恒为零，因此必为 $k(x-1)(x-3)$，故原多项式恰为 $k(x-1)(x-3)+w(\ell_1x+\ell_2y+\ell_3w+\ell_0)$，共有五个自由系数。代入 $G,I$ 时，两点的 $w$ 均非零而 $x$ 分别为0、5，因此在 $\ell_0,\ell_1$ 两列上的系数矩阵非奇异，两条件独立。于是约束秩为7，十个未知系数的解空间维数为 $10-7=3$。
+
+为了给出\emph{全部}曲面而非随便举出一个，
+定义下列三个二次多项式：
+\[
+\begin{aligned}
+ P(x,y,z)&=(x-2)^2+y^2-\frac{z^2}{4}-1,\\
+ R(x,y,z)&=(2y-z)\left[
+ 8x-20(1+\sqrt2)y+5(1+\sqrt2)z\right],\\
+ T(x,y,z)&=(2y-z)\left[
+ 4(1+\sqrt2)y-(3+\sqrt2)z+8\right].
+\end{aligned}
+\]
+将九个点逐个代入均有
+$P=R=T=0$：
+对于 $A,B,C,D,E,F,H$，
+$2y-z=0$ 且 $P=0$；
+对于 $G$ 与 $I$，分别直接计算：
+\[
+ P(G)=4+1-4-1=0,\qquad
+ P(I)=9+8-16-1=0.
+\]
+$R$ 的第二因子在 $G$ 为零，在 $I$ 为
+$40-40\sqrt2(1+\sqrt2)+40(1+\sqrt2)=0$；
+$T$ 的第二因子在 $G$ 为
+$4(1+\sqrt2)-4(3+\sqrt2)+8=0$，
+在 $I$ 为 $8\sqrt2(1+\sqrt2)-8(3+\sqrt2)+8=0$。
+故三个多项式确实均在九点消失。
+$P,R,T$ 线性无关：$P$ 的 $x^2$ 系数非零，
+而 $R$ 的 $xy$ 系数非零，
+$T$ 没有 $x^2$、$xy$ 项，却有 $y$ 一次项。
+由于它们构成三维零空间中的三个独立成员，
+故\emph{全部二次方程}恰为
+\[
+ \boxed{\alpha P(x,y,z)+
+ \beta R(x,y,z)+\gamma T(x,y,z)=0,
+ \qquad(\alpha,\beta,\gamma)\ne(0,0,0).}
+\]
+
+取 $(\alpha,\beta,\gamma)=(1,0,0)$
+得到原书列出的一个非退化例子
+\[
+ \boxed{(x-2)^2+y^2-\frac{z^2}{4}=1},
+\]
+这是以 $x$ 方向平移中心的\textbf{单叶双曲面}。
+取 $\alpha=0$ 时，非零组合必为
+$(2y-z)(\beta L_R+\gamma L_T)$，
+其中 $L_R,L_T$ 为上述第二因子。
+若 $\beta\ne0$，第二因子含非零的 $x$ 项；
+若 $\beta=0$，则 $\gamma\ne0$，第二因子含
+非零常数项。故第二因子总定义一个与 $2y-z=0$
+不同的平面，该情形恰为两个平面的并集，
+属于退化二次曲面。即便另行要求非退化，
+也不能推出唯一性：$P$ 的二次型矩阵可逆，
+且其齐次四维二次型矩阵也可逆；
+行列式连续，故 $P+\varepsilon R$ 对充分小的
+非零 $\varepsilon$ 仍为非退化二次曲面。
+它包含指定九点，且不等于 $P=0$：
+例如 $M=(2,-1,0)$ 在 $P=0$ 上但 $R(M)\ne0$。
+因此非退化限制仍保留无穷多种选择。
+本解给出全部系数族，并没有把一组特殊系数
+误说成题目的唯一答案。
+\origcomment
+用户上传原PDF物理页209--212（印刷页200--203）
+含本题原书九点、原书七个独立约束和若干不同曲面的
+示例。本稿以三条显式零空间基向量压缩完整答案，
+保留原书「存在不唯一」的核心数学结构。
+% SOURCE-PART chapters/104-chapter5-surfaces-original-example-16.tex 8a6ec29df1b35d8021d23a6d0b9a7fa48aab8846
+% 蔡燧林第2版5.2例16，物理页211--212（印刷202--203）。
+% 2026-11-24源扫描复核发现原题号遗漏，补入独立解答。
+\section{第五章5.2原例16：两二次曲面的公共圆截面}
+\origexample{16}{211--212}
+设 $0<a<1,\ b>0$。若过原点的平面 $Ax+By+Cz=0$（$(A,B,C)\ne(0,0,0)$）与下列两个曲面的交线均为圆：
+\[
+ \frac{x^2}{a^2}+y^2-\frac{z^2}{4}=1,\qquad
+ \frac{x^2}{b^2}+y^2+\frac{z^2}{4}=1,
+\]
+求 $A,B,C$ 的条件及 $a,b$ 的关系。
+\origsolution
+记该平面的二维方向空间为 $V$。因两个曲面均关于原点中心对称，截圆也关于原点中心对称，故其圆心必为原点。记第一截圆半径为 $r>0$。其二次型
+\[
+ Q_1(x,y,z)=a^{-2}x^2+y^2-z^2/4
+\]
+在 $V$ 上恒有 $Q_1(p)=r^{-2}|p|^2$：对任意非零 $p\in V$，将其缩放到半径 $r$ 的截圆上即可推出此等式。反之，如果此等式成立且系数为正，则截线确为圆。
+
+由于 $V$ 是二维空间，它与 $z=0$ 的坐标平面至少有一条公共直线。在该公共直线上，$a^{-2}>1$ 给出 $Q_1(p)\ge |p|^2$，故 $r^{-2}\ge1$。同理，$V$ 与 $x=0$ 的平面有非零公共向量，而在该平面上 $Q_1(p)\le |p|^2$，故 $r^{-2}\le1$。因此
+\[
+ r=1,\qquad Q_1(p)-|p|^2
+ =(a^{-2}-1)x^2-\frac54z^2=0\quad(p\in V).
+\]
+令 $k=\sqrt{\frac45(a^{-2}-1)}>0$，则 $V$ 包含在两个平面 $z=kx$ 与 $z=-kx$ 的并集中。线性空间不能是两个真线性子空间的并：若各取一个仅属于其中一个子空间的向量，则它们的和不属于任一个。故 $V$ 必为这两个平面之一。
+换回原方程，即
+\[
+ B=0,\quad AC\ne0,\quad \frac{A^2}{C^2}=\frac45(a^{-2}-1).
+\]
+在任一这样的平面内，$y$ 轴均属于 $V$。若第二个截面为半径 $R$ 的圆，则其二次型 $Q_2=b^{-2}x^2+y^2+z^2/4$ 在 $V$ 上等于 $R^{-2}|p|^2$，取 $p=(0,1,0)$ 得 $R=1$。代入 $z=\pm kx$，得到
+\[
+ Q_2(p)-|p|^2
+ =\left(b^{-2}-1-\frac34k^2\right)x^2,
+\]
+故 $b^{-2}-1=3k^2/4=3(a^{-2}-1)/5$。
+综上必要条件为
+\[
+ \boxed{B=0,\quad AC\ne0,\quad
+ \frac{A^2}{C^2}=\frac45(a^{-2}-1)=\frac43(b^{-2}-1),
+ \qquad \frac5{b^2}-\frac3{a^2}=2.}
+\]
+反之，满足这些条件时，两个二次型在该平面内均等于 $x^2+y^2+z^2$，故两个截面均为半径1的同一个圆。条件充分，且两个不同的平面均可取得。
+等价地，$b=\sqrt{5a^2/(3+2a^2)}$；因为 $0<a<1$，确有 $a<b<1$，满足原题 $b>0$ 的约束。
+\origcomment
+原书物理页211开始例16，物理页212给出条件。原书采用投影二次型系数比较；本解直接在平面上比较欧氏二次型，无需先设 $C\ne0$，并补齐充分性与两圆重合的说明。此题不属于前一例15的附注，按单独原书例号补计一次。
+% SOURCE-PART chapters/67-chapter5-original-exercises-01-to-12.tex 2d78df860c10093e528a495947f44f6204bf1674
+% 蔡燧林第2版第五章原书习题1--12（填空题）。
+% 用户提供原PDF物理页213，印刷204；均保留原题号并给独立严谨解析。
+\section{第五章习题：向量、平面、空间直线与公垂线（1—12）}
+\newcommand{\caiFiveExercise}[1]{\par\medskip\noindent\textbf{第五章原练习 #1}\quad}
+\newcommand{\caiFiveSolution}{\par\smallskip\noindent\textbf{解析}\quad}
+
+\caiFiveExercise{1}
+已知 $\boldsymbol A=3\boldsymbol a+2\boldsymbol b-\boldsymbol c$，
+$|\boldsymbol a|=1$、$|\boldsymbol b|=2$、
+$|\boldsymbol c|=\sqrt3$；
+夹角 $\angle(a,b)=\pi/3$、
+$\angle(b,c)=5\pi/6$、
+$\angle(c,a)=\pi/2$。求 $|\boldsymbol A|$。
+\caiFiveSolution
+由内积条件
+$\boldsymbol a\cdot\boldsymbol b=1$、
+$\boldsymbol b\cdot\boldsymbol c=-3$、
+$\boldsymbol c\cdot\boldsymbol a=0$。
+因此
+\[
+ |\boldsymbol A|^2=9+16+3+
+ 12(\boldsymbol a\cdot\boldsymbol b)
+ -6(\boldsymbol a\cdot\boldsymbol c)
+ -4(\boldsymbol b\cdot\boldsymbol c)
+ =52.
+\]
+故 $\boxed{|\boldsymbol A|=2\sqrt{13}}$。
+
+\caiFiveExercise{2}
+$|\boldsymbol a|=1$，$|\boldsymbol b|=2$，
+两向量夹角 $\pi/3$，
+$\boldsymbol c=2\boldsymbol a-3\boldsymbol b$。
+求 $\boldsymbol c$ 在 $\boldsymbol a$ 上的数量投影。
+\caiFiveSolution
+\[
+ \operatorname{prj}_{a}\boldsymbol c
+ =\frac{\boldsymbol c\cdot\boldsymbol a}{|\boldsymbol a|}
+ =2|\boldsymbol a|-3|\boldsymbol b|\cos(\pi/3)
+ =\boxed{-1}.
+\]
+
+\caiFiveExercise{3}
+$\boldsymbol a,\boldsymbol b,\boldsymbol c$ 不共线，
+求
+$\boldsymbol a\times\boldsymbol b
+=\boldsymbol b\times\boldsymbol c
+=\boldsymbol c\times\boldsymbol a$ 的充要条件。
+\caiFiveSolution
+令 $\boldsymbol s=\boldsymbol a+\boldsymbol b+\boldsymbol c$。
+三叉积相等给出
+$\boldsymbol s\times\boldsymbol a=
+\boldsymbol s\times\boldsymbol b=0$；
+同理 $\boldsymbol s\times\boldsymbol c=0$。若 $\boldsymbol s\ne0$，三向量均与 $\boldsymbol s$ 平行（零向量也属于该直线），这与不共线矛盾，故 $\boldsymbol s=0$。
+反之 $\boldsymbol c=-\boldsymbol a-\boldsymbol b$ 时，$\boldsymbol b\times\boldsymbol c=-\boldsymbol b\times\boldsymbol a=\boldsymbol a\times\boldsymbol b$，$\boldsymbol c\times\boldsymbol a=-\boldsymbol b\times\boldsymbol a$，三叉积确实相等，
+因此
+$\boxed{\boldsymbol a+\boldsymbol b+\boldsymbol c=0}$。
+
+\caiFiveExercise{4}
+$\boldsymbol a,\boldsymbol b,\boldsymbol c$ 不共面，
+\[
+ \boldsymbol\alpha=3\boldsymbol a+\boldsymbol b-7\boldsymbol c,\quad
+ \boldsymbol\beta=\boldsymbol a-3\boldsymbol b+k\boldsymbol c,\quad
+ \boldsymbol\gamma=\boldsymbol a+\boldsymbol b-3\boldsymbol c.
+\]
+若 $\alpha,\beta,\gamma$ 共面，求 $k$；
+并将 $\alpha$ 表为 $\beta,\gamma$ 的线性组合。
+\caiFiveSolution
+以 $a,b,c$ 为基，三向量的系数行列式为
+\[
+ \begin{vmatrix}3&1&-7\\1&-3&k\\1&1&-3\end{vmatrix}
+ =-2(k-1).
+\]
+共面等价于行列式为零，故
+$\boxed{k=1}$。
+此时逐项比较三个基向量的系数得
+$\boxed{\alpha=\frac12\beta+\frac52\gamma}$。
+
+\caiFiveExercise{5}
+求原点到过
+$A(5,2,0)$、$B(2,5,0)$、$C(1,2,4)$
+的平面的距离。
+\caiFiveSolution
+\[
+ (B-A)\times(C-A)=(12,12,12),
+\]
+故该平面为 $x+y+z=7$，
+原点到平面的距离是
+$\boxed{7/\sqrt3=7\sqrt3/3}$。
+
+\caiFiveExercise{6}
+直线
+\[
+ \frac{x-1}{1}=\frac{y+1}{2}=\frac{z-1}{\lambda}
+ \quad\text{与}\quad
+ \frac{x+1}{1}=\frac{y-1}{1}=\frac z1
+\]
+相交，求 $\lambda$。
+\caiFiveSolution
+令参数分别为 $t,u$，
+由前两坐标的等式得
+$1+t=-1+u$、$-1+2t=1+u$，
+所以 $t=4,u=6$。
+第三坐标要求 $1+4\lambda=6$，
+故 $\boxed{\lambda=5/4}$；两参数代回共同点 $(5,7,6)$，验证充分性。
+
+\caiFiveExercise{7}
+过点 $M(2,-1,4)$，作与两条平行直线
+\[
+ L_1:\frac{x-1}{1}=\frac{y+3}{-2}=\frac{z-2}{1},
+ \qquad
+ L_2:\frac{x-2}{-1}=\frac{y-1}{2}=\frac z{-1}
+\]
+所确定的平面平行的平面，求方程。
+\caiFiveSolution
+两直线共有方向 $(1,-2,1)$。
+取各线上点 $(1,-3,2)$ 和 $(2,1,0)$，
+其连接向量为 $(1,4,-2)$。
+二者叉积为 $(0,3,6)$，非零说明两平行线不重合且唯一确定一个平面。对应平面法向量可取
+$(0,1,2)$。过 $M$ 的平行平面为
+\[
+ \boxed{y+2z-7=0}.
+\]
+
+\caiFiveExercise{8}
+过点 $M(2,1,3)$ 作与直线
+$\frac{x+1}3=\frac{y-1}2=\frac z{-1}$
+垂直且相交的直线，求方程。
+\caiFiveSolution
+原直线经过 $P=(-1,1,0)$，方向
+$d=(3,2,-1)$。
+垂足是 $H=P+t d$，
+$t=(M-P)\cdot d/|d|^2=3/7$。
+故 $H=(2/7,13/7,-3/7)$，
+$H-M=(-12/7,6/7,-24/7)$ 与 $(-2,1,-4)$ 平行，且该向量与 $d$ 的点积为0；因此原直线上的垂足确实唯一。
+所求直线为
+\[
+ \boxed{\frac{x-2}{-2}=\frac{y-1}1=\frac{z-3}{-4}}.
+\]
+
+\caiFiveExercise{9}
+过点 $M(-3,5,-9)$
+且与两条直线
+\[
+ \begin{cases}y=3x+5\\z=2x-3\end{cases},
+ \qquad
+ \begin{cases}y=4x-7\\z=5x+10\end{cases}
+\]
+均相交，求直线方程。
+\caiFiveSolution
+包含 $M$ 与第一条直线的平面为
+$-2x+z=-3$；
+包含 $M$ 与第二条直线的平面为
+$-34x+y+6z=53$。
+这两个平面交线方向为 $(1,22,2)$，
+且包含 $M$。于是
+\[
+ \boxed{\frac{x+3}1=\frac{y-5}{22}=\frac{z+9}2}.
+\]
+以 $x$ 为参数，候选直线为 $y=22x+71,z=2x-3$。与第一条直线交于 $x=-66/19$，与第二条直线交于 $x=-13/3$（两条坐标方程均满足），
+所以不是仅满足共面而不相交的伪解。
+
+\caiFiveExercise{10}
+求直线
+\[
+ L_1:\ \frac{x+1}3=\frac{y+3}2=z,\qquad
+ L_2:\ x=\frac{y+5}2=\frac{z-2}7
+\]
+的公垂线方程。
+\caiFiveSolution
+方向向量为
+$d_1=(3,2,1),d_2=(1,2,7)$，
+公共垂向取
+$d_1\times d_2=4(3,-5,1)$。
+令垂足分别为
+$A=(-1,-3,0)+t d_1$、
+$B=(0,-5,2)+u d_2$。
+要求 $(A-B)\cdot d_1=(A-B)\cdot d_2=0$，
+解得 $t=-5/28,u=-1/4$，
+因此 $A=(-43/28,-47/14,-5/28)$，$B=(-1/4,-11/2,1/4)$，差向量 $B-A=(9/7,-15/7,3/7)$ 与 $(3,-5,1)$ 平行且非零。两垂足方程组系数非奇异，故公垂线唯一。
+所求公垂线为
+\[
+ \boxed{\frac{x+43/28}3
+ =\frac{y+47/14}{-5}
+ =\frac{z+5/28}1}.
+\]
+
+\caiFiveExercise{11}
+过 $(1,2,3)$ 与 $z$ 轴相交，
+又与直线 $x=y=z$ 垂直，求该直线。
+\caiFiveSolution
+与 $z$ 轴交于 $(0,0,t)$，
+连接方向 $(1,2,3-t)$。
+由垂直性
+$(1,2,3-t)\cdot(1,1,1)=6-t=0$，
+故 $t=6$。由于给定点不在 $z$ 轴上，
+每个 $t$ 唯一决定一条候选直线，故所得唯一。
+这里的“与直线垂直”按空间方向向量内积为零
+理解，不要求两条直线实际相交。
+若另要求与 $x=y=z$ 相交，则本题无解：
+所得候选直线参数式为 $(1+s,2+2s,3-3s)$，
+前两坐标相等迫使 $s=-1$，此时第三坐标为6，
+故它与 $x=y=z$ 并不相交。
+按题设通常的方向垂直含义，所求为
+\[
+ \boxed{\frac{x-1}1=\frac{y-2}2=\frac{z-3}{-3}}.
+\]
+
+\caiFiveExercise{12}
+过 $(-2,0,0)$ 与 $(0,-2,0)$
+作一平面，与锥面 $x^2+y^2=z^2$
+交成抛物线，求平面方程。
+\caiFiveSolution
+过给定两点的平面除 $z=0$ 外可写为 $x+y+cz+2=0$；$z=0$ 仅与锥面交于顶点，排除。取 $u=x+y,v=x-y$，由锥面得 $u^2+v^2=2z^2$，代入平面式得
+\[
+v^2=(2-c^2)z^2-4cz-4.
+\]
+坐标 $(v,z)$ 在线性平面内为非奇异仿射坐标，截线是非退化抛物线当且仅当二次型秩为1，即 $c^2=2$；此时 $-4c\ne0$，截线确为 $z=-(v^2+4)/(4c)$。若 $c^2\ne2$，二次型秩为2，不可能是抛物线。这样避免把平行于某一条母线错误地当作充分条件（双曲截面也可能具有这种平行方向）。故 $c=\pm\sqrt2$。
+两条合法答案是
+\[
+ \boxed{x+y+\sqrt2\,z+2=0
+ \quad\text{或}\quad
+ x+y-\sqrt2\,z+2=0}.
+\]
+两平面不通过锥顶点，截线确为非退化抛物线。
+% SOURCE-PART chapters/68-chapter5-original-exercises-13-to-18.tex b3343951d9564275e8ff4dd24fc5eb13bb05ab27
+% 蔡燧林第2版，第五章原习题13--18。
+% PDF物理页213--214（印刷204--205），直接读取扫描原题。
+% 题目与解答分离，每一原书题号只计一次。
+\section{第五章原练习13—18：旋转曲面与二次曲面分类}
+
+\caiFiveExercise{13}
+直线
+$\frac xa=\frac{y-b}{0}=\frac z1$
+绕 $z$ 轴旋转一周，求旋转曲面方程，
+并讨论 $a,b$ 不同时为零时曲面的名称。
+\caiFiveSolution
+原书分式中的零分母按方向向量记号理解，原直线为 $(x,y,z)=(at,b,t)$，包括 $a=0$ 的情形，不作除零运算。
+绕 $z$ 轴旋转时保持轴向坐标 $z=t$ 及
+径向距离平方 $x^2+y^2=a^2t^2+b^2$，
+故
+\[
+ \boxed{x^2+y^2-a^2z^2=b^2}.
+\]
+反向对任一满足方程的点，取 $t=z$，其水平向量与母线在该高度的水平向量等长，故可由绕轴旋转获得；半径为零时点本身就在轴上。因此没有增根。若 $a,b\ne0$，是\textbf{单叶双曲面}；
+若 $a=0,b\ne0$，是圆柱面；
+若 $a\ne0,b=0$，是圆锥面。
+$a=b=0$ 时退化为旋转轴本身，
+故原题专门排除了两者同时为零。
+
+\caiFiveExercise{14}
+求一条直线，使它与三条平行直线
+\[
+ L_1:x=y=z,\quad
+ L_2:x+1=y=z-1,\quad
+ L_3:x=y-1=z+1
+\]
+之间的距离相等。
+\caiFiveSolution
+取与共同方向 $\boldsymbol e=(1,1,1)$
+垂直的截面 $x+y+z=0$，
+三个交点分别是
+$A=(0,0,0)$、$B=(-1,0,1)$、
+$C=(0,1,-1)$。
+截面中到三点等距的外接圆圆心 $O$
+满足
+\[
+ O\cdot(1,1,1)=0,\quad
+ 2O\cdot B=|B|^2=2,\quad
+ 2O\cdot C=|C|^2=2.
+\]
+线性方程组给出 $O=(-1,1,0)$。
+过圆心并沿三个原直线共同方向的直线
+因此为
+\[
+ \boxed{x+1=y-1=z}.
+\]
+它到三条平行线的距离均为 $\sqrt2$。
+在“待求直线也平行”的限制下，此解唯一：
+任一平行候选直线与截面恰交于一点，
+三条线间距离等于相应截面点之间的欧氏距离。
+三个截点非共线，外接圆圆心唯一。
+\origcomment
+上述是与原有三条直线\emph{也平行}的
+等距离中心轴；若题面不要求待求直线平行于
+它们，仅以三条异面线的最短距离相同作为条件，
+问题确有更多解。例如截面平面 $x+y+z=0$ 内的直线 $x+y+z=0,\ y=1/2$ 到三条平行线的距离都为 $\sqrt{3/8}$：它们与截面的交点 $A,B,C$ 的 $y$ 坐标分别为 $0,0,1$，截面内 $y$ 的梯度长度为 $\sqrt{2/3}$。任一原直线与截面内直线的最短距离恰等于其截面交点到该直线的距离。这里保留原书常用的
+「三条平行线的中心轴」解释，不虚称无条件唯一。
+
+\origcomment
+实际上可以列出所有非平行解。
+记 $E=\{x+y+z=0\}$，$\pi_E$ 为正交投影。
+若待求直线 $L$ 不平行于共同方向 $e=(1,1,1)$，
+则其投影 $\ell=\pi_E(L)$ 是 $E$ 内一条直线。
+对 $L_i=A_i+\mathbb R e$（$A_i=A,B,C$），
+固定 $P\in L$ 后在 $L_i$ 上取最近点，
+得到 $\operatorname{dist}(P,L_i)=|\pi_E(P)-A_i|$。
+再对 $P\in L$ 取下确界，即
+$\operatorname{dist}(L,L_i)=\operatorname{dist}(\ell,A_i)$。
+
+设 $\ell$ 的单位法向量在 $E$ 内为 $n$，
+方程为 $n\cdot X=h$。三个点的有向距离
+$n\cdot A_i-h$ 的绝对值若相同，公共值不可能
+为零，否则三个非共线点都在 $\ell$ 上。
+在三个非零有向距离中至少两个同号，
+所以这两个点的有向距离相等，
+即 $\ell$ 平行于连接这两个点的边。
+第三个点必在另一侧，否则三点将共线。
+于是 $\ell$ 恰为该边所在直线与经过第三个点的
+平行直线之间的中间线。
+反之，这三条中间线均使三个距离相等。
+
+因此除前述唯一平行中心轴外，全部非平行解
+恰为投影等于上述三条中间线的所有空间直线。
+具体地，对每条中间线取一点 $P_0\in E$
+及其非零方向 $d\in E$，则全部提升为
+\[
+ L=P_0+\lambda e+t(d+\mu e),\qquad
+ \lambda,\mu\in\mathbb R,\quad t\in\mathbb R.
+\]
+其中边 $AB,AC$ 对应的中间线分别为
+$y=1/2$、$x=-1/2$（均与 $E$ 联立）。
+对边 $BC$，
+$B,C$ 的中点为 $(-1/2,1/2,0)$，
+$B-C=(-1,-1,2)$，在 $E$ 内的法向可取
+$(1,-1,0)$，故第三条中间线实际为
+$x-y=-1/2$。
+综上三条投影线的准确方程为
+\[
+ E\cap\{y=1/2\},\qquad E\cap\{x=-1/2\},
+ \qquad E\cap\{x-y=-1/2\}.
+\]
+此分类覆盖所有与三条给定平行线等距的直线。
+
+\caiFiveExercise{15}
+求通过两点 $A(1,0,0),B(0,0,1)$ 的直线
+绕 $L_0:x=1,y=1$ 旋转一周的曲面方程及名称。
+\caiFiveSolution
+母线为 $(1-t,0,t)$；旋转轴是一条
+通过 $(1,1,0)$、平行于 $z$ 轴的直线。
+旋转保持高度 $z=t$ 和到该轴的距离平方
+$(x-1)^2+(y-1)^2$。原母线到轴的距离平方是
+$(1-t-1)^2+(0-1)^2=t^2+1$。
+故旋转曲面为
+\[
+ \boxed{(x-1)^2+(y-1)^2-z^2=1},
+\]
+即以 $L_0$ 为轴的\textbf{单叶旋转双曲面}。原书物理页215答案误写为 $(x-1)^2+y^2-z^2=1$，遗漏了 $y$ 方向的轴平移。母线点 $A=(1,0,0)$ 代入印刷答案左端为0而非1，直接否定该答案。正确式的腰圆位于 $z=0$，圆心 $(1,1,0)$、半径1，与旋转轴一致。
+
+\caiFiveExercise{16}
+求直线 $L_1:x=0,y=0$
+绕 $L_0:x=y=z$ 旋转一周的曲面方程及名称。
+\caiFiveSolution
+原直线上点 $P=(0,0,t)$。
+绕过原点、方向 $(1,1,1)$ 的直线旋转，
+保持 $\sigma=x+y+z=t$ 以及原点距离
+$x^2+y^2+z^2=t^2$，
+故
+\[
+ x^2+y^2+z^2=(x+y+z)^2
+ \iff \boxed{xy+yz+zx=0}.
+\]
+这是一条以 $x=y=z$ 为轴的
+\textbf{圆锥面}（完整双锥），
+原点为锥顶。令单位轴向量 $e=(1,1,1)/\sqrt3$，对非零点有 $(e\cdot r)^2/|r|^2=1/3$，因此两半锥的半顶角均为 $\arccos(1/\sqrt3)$。反向由轴向投影及径向长度相同可知，方程上每一点均可由母线点 $(0,0,\sigma)$ 旋转取得。
+
+\caiFiveExercise{17}
+求直线 $L_1:x=1,y=0$
+绕 $L_0:x=y=z$ 旋转一周的曲面方程及名称。
+\caiFiveSolution
+原母线为 $(1,0,t)$。
+旋转保持
+$\sigma=x+y+z=1+t$ 与
+$\rho^2=x^2+y^2+z^2=1+t^2$，
+故
+\[
+ \rho^2=1+(\sigma-1)^2
+ \iff \boxed{xy+yz+zx-x-y-z+1=0}.
+\]
+令 $(X,Y,Z)=(x-\frac12,y-\frac12,z-\frac12)$，
+该式可改写为
+\[
+ \frac12(X^2+Y^2+Z^2)
+ -\frac12(X+Y+Z)^2=\frac14.
+\]
+沿轴 $(1,1,1)$ 的主方向二次型为负，
+其垂直二维方向为正，常数项为正；
+故为以 $x=y=z$ 为轴的
+\textbf{单叶旋转双曲面}。
+\origcomment
+\textbf{原书习题答案存在明显的代数错误。}
+直接核读原扫描物理页215可见，
+印刷答案将此处写为
+$xy+yz+zx-3(x+y+z)+3=0$。
+但本题母线上的 $(1,0,1)$ 代入该式，
+得到 $1-6+3=-2\ne0$，
+故它不可能是本题旋转面。
+上面的 $xy+yz+zx-x-y-z+1=0$
+从轴向分量与到原点距离两个旋转不变量
+严格推出，且包含母线的每一点。反向对方程上任一点，取 $t=\sigma-1$，则该点与 $(1,0,t)$ 的轴向投影和到原点距离相同，径向长度也相同，故存在绕轴旋转将两点对应。
+本勘误保留了原题给定母线和旋转轴。
+
+\caiFiveExercise{18}
+讨论参数 $a$ 取不同值时，二次曲面
+\[
+ (1-a)x^2+(1-a)y^2+2z^2+
+ 2(1+a)xy=1
+\]
+的类型。
+\caiFiveSolution
+作正交变换
+$u=(x+y)/\sqrt2,\ v=(x-y)/\sqrt2$，
+得到
+\[
+ 2u^2-2av^2+2z^2=1.
+\]
+由系数符号立即区分：
+\[
+ \boxed{\begin{array}{ll}
+ a=-1:&\text{球面（半径 }1/\sqrt2\text{）},\\
+ a<0,\ a\ne-1:&\text{椭球面},\\
+ a=0:&\text{沿 }v\text{ 方向的圆柱面},\\
+ a>0:&\text{单叶双曲面}.
+ \end{array}}
+\]
+此处 $a=0$ 时截面为 $2u^2+2z^2=1$，
+正是圆而非一般椭圆；其母线方向为 $(1,-1,0)$。
+% SOURCE-PART chapters/69-chapter5-original-exercises-19-to-24.tex f400b91632a49fb1d4e3982ab8807bccde742855
+% 蔡燧林第2版第五章原习题19--24（解答题）。
+% 原PDF物理页214（印刷205）；忠实记录题设，新增逐题严格解析。
+\section{第五章原练习19—24：参数分类、切锥、锥柱面与旋转面}
+
+\caiFiveExercise{19}
+讨论二次曲面
+\[
+ 2x^2-2xy+(5-a)y^2+2z^2-6y+1=0
+\]
+随实参数 $a$ 变化的类型。
+\caiFiveSolution
+令 $u=x-y/2$、$b=9/2-a$，
+方程化为
+\[
+ 2u^2+2z^2+b y^2-6y+1=0.
+\]
+若 $b\ne0$，配方得
+\[
+ 2u^2+2z^2+b(y-3/b)^2=\frac9b-1.
+\]
+分情况：
+当 $b>9$，右端负、左端非负，\emph{无实点}；
+$b=9$ 时仅一点；
+$0<b<9$ 时为椭球面；
+$b=0$ 时原式化为
+$2u^2+2z^2-6y+1=0$，是椭圆抛物面；
+$b<0$ 时改写为
+$|b|(y-3/b)^2-2u^2-2z^2=1-9/b>0$，
+是两叶双曲面。因此
+\[
+ \boxed{\begin{array}{ll}
+ a<-9/2:&\text{无实点},\\
+ a=-9/2:&\text{单点},\\
+ -9/2<a<9/2:&\text{椭球面},\\
+ a=9/2:&\text{椭圆抛物面},\\
+ a>9/2:&\text{两叶双曲面}.
+ \end{array}}
+\]
+各临界值来自二次型正负惯性和常数符号，
+不能漏掉退化为点及无实点两种情形。
+
+
+% QA-20261124-8EXISTING: 第五章习题19——退化点坐标核查
+\origcomment
+临界值 $a=-9/2$（即 $b=9$）时，
+配方等式左侧是三个非负平方项之和且右侧为零，
+故实点\emph{唯一}，而非一条退化曲线。
+由 $u=x-y/2=0$、$y=3/b=1/3$、$z=0$
+得到原坐标
+\[
+ \boxed{(x,y,z)=\left(\frac16,\frac13,0\right)}.
+\]
+代回原二次方程恰为零。本补证只确定已录
+习题19退化情形的确切位置，不新增题号。
+
+\caiFiveExercise{20}
+设曲面 $S:z=1+x^2/a^2+y^2/b^2$
+（$a,b>0$）。从 $O=(0,0,0)$ 作过动点
+$M=(X,Y,Z)\in S$ 的切平面；
+当该切平面经过 $O$ 时，求直线 $OM$
+（含反向延长）所生成曲面的方程，并说明类型。
+\caiFiveSolution
+在 $M$ 处的切平面为
+\[
+ z=1+\frac{2Xx-X^2}{a^2}
+     +\frac{2Yy-Y^2}{b^2}.
+\]
+其经过 $O$ 当且仅当
+$X^2/a^2+Y^2/b^2=1$，
+此时 $Z=2$。反之平面 $Z=2$ 内每个满足 $X^2/a^2+Y^2/b^2=1$ 的点都在 $S$ 上且其切平面经过原点。因此题目要求的切点轨迹恰是该平面内的椭圆。
+直线 $OM$ 上的点可写为
+$(x,y,z)=t(X,Y,2)$。消去切点与 $t$ 得
+\[
+ \boxed{\frac{x^2}{a^2}+\frac{y^2}{b^2}
+ =\frac{z^2}{4}}.
+\]
+因此为顶点在原点、轴是 $z$ 轴的
+\textbf{椭圆锥面}。
+若只计从原点朝向切点的射线，则需另加
+$z\ge0$；本题明确将母线向两端延长，
+所以完整双锥的代数方程成立；对 $z\ne0$ 的锥面点，取 $t=z/2$、$X=x/t,Y=y/t$ 可反向构造切点，$z=0$ 时只有顶点。
+
+\caiFiveExercise{21}
+设 $a,b,c>0$，参数
+$\theta\in[0,2\pi]$，$t\in\mathbb R$，
+\[
+ x=a\cos\theta-a\sin\theta\,t,\quad
+ y=b\sin\theta+b\cos\theta\,t,\quad
+ z=ct.
+\]
+（1）固定 $\theta$、改变 $t$；
+（2）固定 $t$、改变 $\theta$；
+（3）两参数均改变时，分别讨论所成轨迹。
+\caiFiveSolution
+（1）固定 $\theta$ 时，
+$(x,y,z)=(a\cos\theta,b\sin\theta,0)
+ +t(-a\sin\theta,b\cos\theta,c)$，
+故为一条\textbf{直线}。用直角坐标表示可消去 $t$：$x=a\cos\theta-(a/c)z\sin\theta$、$y=b\sin\theta+(b/c)z\cos\theta$，其中 $z\in\mathbb R$；该表示不因 $\sin\theta$ 或 $\cos\theta$ 为零而失效。
+（2）固定 $t$ 时，$z=ct$；
+并且
+\[
+ \left(\frac xa,\frac yb\right)
+ =(\cos\theta-t\sin\theta,\,
+   \sin\theta+t\cos\theta)
+\]
+的长度平方为 $1+t^2$，
+由于该二维变换矩阵的两列正交且长度为 $\sqrt{1+t^2}>0$，遍历 $\theta\in[0,2\pi]$ 恰覆盖整条圆；再按 $a,b$ 缩放，故为平面 $z=ct$ 上的\textbf{椭圆}（当 $a=b$ 时为圆）
+\[
+ \frac{x^2}{a^2(1+t^2)}
+ +\frac{y^2}{b^2(1+t^2)}=1.
+\]
+（3）由 $t=z/c$ 消去参数，得到
+\[
+ \boxed{\frac{x^2}{a^2}+\frac{y^2}{b^2}
+       -\frac{z^2}{c^2}=1},
+\]
+是单叶双曲面；反向任意满足该式的点都能
+选 $t=z/c$ 再选 $\theta$ 找到参数表示，
+故无遗漏。
+
+\caiFiveExercise{22}
+求以原点为顶点、以曲线
+\[
+ C_0:\begin{cases}
+ x^2-2z+1=0,\\ y+z=1
+ \end{cases}
+\]
+为准线的锥面方程。
+\caiFiveSolution
+在一条母线上令 $(x,y,z)=t(X,Y,Z)$，
+其中 $(X,Y,Z)\in C_0$。
+有 $Y+Z=1$，故 $t=y+z$；
+又 $X^2-2Z+1=0$，
+乘 $t^2$ 得
+\[
+ x^2-2zt+t^2=0.
+\]
+代入 $t=y+z$，
+\[
+ \boxed{x^2+y^2-z^2=0}.
+\]
+\origcomment
+这是\emph{包含母线极限}的标准代数锥面。
+若严格把「所有实际准线点连至原点」
+定义为未经闭包的直线并集，
+则非零点 $(0,-z,z)$ 虽满足二次式，
+却对应 $t=y+z=0$，无法来自任何
+有限准线点；它们应单独排除。
+原书题目通常采用完整代数锥面方程，
+本稿特别区分几何并集与其代数闭包。
+\textbf{原书印刷答案勘误：}
+重新对照物理PDF第215页，印刷简答写成
+「去掉此锥面上 $y+z=1$ 的点」，这与原准线
+$C_0$ 自身的条件 $y+z=1$ 直接冲突：
+例如 $(0,\frac12,\frac12)\in C_0$，
+显然不应被去掉。由母线参数
+$t=y+z$ 可严格推出，未经闭包的直线并集
+应排除的是
+$\{x=0,\ y=-z,\ (y,z)\ne(0,0)\}$，
+其上 $y+z=0$，不是 $1$。若 $t=y+z\ne0$，则 $(X,Y,Z)=(x,y,z)/t$ 满足 $Y+Z=1$，且锥面式给 $X^2-2Z+1=0$，故这些点全部属于实际母线并集；顶点也包含在每条母线上。
+为严格验证遗漏直线确是实际母线并集的极限，
+任取其非零点 $(0,-z_0,z_0)$，取
+$t_j\to0$ 且 $t_jz_0>0$、$|t_j|<2|z_0|$。
+令
+\[
+ p_j=\bigl(\sqrt{2z_0t_j-t_j^2},\ t_j-z_0,\ z_0\bigr).
+\]
+直接计算有 $x_j^2+y_j^2-z_j^2=0$，
+且 $y_j+z_j=t_j\ne0$，故 $p_j$ 属于实际母线并集。
+又 $p_j\to(0,-z_0,z_0)$，从而完整二次锥面
+恰为该并集的欧氏闭包，而非仅凭形式消元推测。
+该错误已与原版题面明确区分。
+
+\caiFiveExercise{23}
+求以
+\[
+ C_0:\begin{cases}
+ x^2+y^2+z^2=1,\\x+y+z=1
+ \end{cases}
+\]
+为准线、母线平行 $z$ 轴的柱面方程。
+\caiFiveSolution
+柱面上 $(x,y,z)$ 有与其相同 $(x,y)$
+的点 $(x,y,Z)$ 在准线上。
+由平面式 $Z=1-x-y$，
+代入球面方程得
+\[
+ x^2+y^2+(1-x-y)^2=1.
+\]
+整理为
+\[
+ \boxed{x^2+y^2+xy-x-y=0},
+ \qquad z\text{ 任意}.
+\]
+配方取 $u=x-1/3,v=y-1/3$，得 $u^2+uv+v^2=1/3$。再取正交坐标 $(u+v)/\sqrt2,(u-v)/\sqrt2$，二次型特征值为 $3/2,1/2$，故其横截线是非退化椭圆，故属于椭圆柱面；
+本题不应再额外保留球面的 $z$ 约束。
+
+\caiFiveExercise{24}
+给定直线
+$\ell:\frac{x-1}{1}=\frac y1=\frac{z-1}{-1}$
+与平面 $\pi:x-y+2z=1$。
+求 $\ell$ 在 $\pi$ 上的正交投影直线 $\ell_0$，
+再求 $\ell_0$ 绕 $y$ 轴旋转一周所成曲面的方程。
+\caiFiveSolution
+取原直线
+$p(t)=(1+t,t,1-t)$，
+法向量 $n=(1,-1,2)$，
+则 $n\cdot p(t)-1=2-2t$，
+$|n|^2=6$。
+其正交投影是
+\[
+ p_0(t)=p(t)-\frac{2-2t}{6}n
+ =\left(\frac23+\frac{4t}{3},
+         \frac13+\frac{2t}{3},
+         \frac13-\frac t3\right).
+\]
+消去 $t$，投影线可写成
+\[
+ \boxed{\ell_0:\quad x=2y,\qquad
+ z=\frac{1-y}{2}}.
+\]
+其参数方向 $(4,2,-1)/3$ 非零，且原直线点与投影点的位移 $p(t)-p_0(t)$平行法向 $n$。它确在 $\pi$ 上，因为
+$x-y+2z=2y-y+(1-y)=1$。
+绕 $y$ 轴旋转保持 $y$ 与
+$r^2=x^2+z^2$，原投影线的径向距离平方为
+\[
+ (2y)^2+\left(\frac{1-y}{2}\right)^2
+ =\frac{17y^2-2y+1}{4}.
+\]
+因此旋转曲面为
+\[
+ \boxed{4x^2+4z^2-17y^2+2y-1=0},
+\]
+其沿 $y$ 轴的正截面半径处处正，
+是\textbf{单叶旋转双曲面}。
+
+
+% QA-20261124-8EXISTING: 第五章习题24——腰圆精确半径检验
+\origcomment
+对习题24所得旋转曲面还可完成平方：
+\[
+ x^2+z^2
+ =\frac{17y^2-2y+1}{4}
+ =\frac{17}{4}\left(y-\frac1{17}\right)^2
+  +\frac4{17}.
+\]
+因此全部 $y\in\mathbb R$ 的横截面皆为非退化圆，
+最小截面位于 $y=1/17$，其半径为
+$\boxed{2/\sqrt{17}}$，严格证实是单叶旋转双曲面，
+而非双叶双曲面或圆锥面。
+

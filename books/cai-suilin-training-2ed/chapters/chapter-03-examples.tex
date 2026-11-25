@@ -1,0 +1,1392 @@
+% SOURCE-PART chapters/23-chapter3-integration-examples-01-to-04.tex a5239f1c02345f4efa4d1cfa9bcea7b619207013
+% 蔡燧林《高等数学竞赛培训教程》第2版，用户上传扫描PDF
+% 物理页92--95，第三章3.1原例1--4，均为原生可编辑LaTeX。
+\chapter{一元函数积分学}
+\section{不定积分、定积分与反常积分}
+\subsection{分段函数的积分与奇偶性}
+
+\origexample{1}{92--93}
+求不定积分
+\[
+ \int |1-|x||\,\mathrm dx.
+\]
+\origsolution
+由于
+\[
+ |1-|x||=
+ \begin{cases}
+ -x-1,&x\le-1,\\
+ x+1,&-1<x\le0,\\
+ 1-x,&0<x\le1,\\
+ x-1,&x>1,
+ \end{cases}
+\]
+先分别积分，再在 $x=-1,0,1$ 处拼接连续，
+得到一个统一积分常数 $C$ 的原函数：
+\[
+ \boxed{\int |1-|x||\,\mathrm dx=
+ \begin{cases}
+ -x^2/2-x-1+C,&x\le-1,\\
+ x^2/2+x+C,&-1<x\le0,\\
+ x-x^2/2+C,&0<x\le1,\\
+ x^2/2-x+1+C,&x>1.
+ \end{cases}}
+\]
+原函数在各拼接点连续且处处导数等于给定被积函数。
+
+\origexample{2}{93}
+在平面单位正方形
+$D=\{(x,y):0\le x\le1,\ 0\le y\le1\}$
+内，以 $S(t)$ 表示正方形位于直线
+$x+2y=t$ 下方部分的面积（$t\ge0$），求
+$\displaystyle\int_0^x S(t)\,\mathrm dt$（$x\ge0$）。
+\origsolution
+直线依次通过正方形的三个临界高度 $t=1,2,3$，
+用三角形及梯形面积计算可得
+\[
+ S(t)=
+ \begin{cases}
+ t^2/4,&0\le t\le1,\\
+ t^2/4-(t-1)^2/4,&1<t\le2,\\
+ 1-(3-t)^2/4,&2<t\le3,\\
+ 1,&t>3.
+ \end{cases}
+\]
+分段积分并在 $1,2,3$ 处拼接，
+\[
+ \boxed{\int_0^x S(t)\,\mathrm dt=
+ \begin{cases}
+ x^3/12,&0\le x\le1,\\
+ x^2/4-x/4+1/12,&1<x\le2,\\
+ -x^3/12+3x^2/4-5x/4+3/4,&2<x\le3,\\
+ x-3/2,&x>3.
+ \end{cases}}
+\]
+
+\origexample{3}{93--94}
+设 $f$ 在 $\mathbb R$ 上连续，$F$ 是 $f$ 的任一原函数。
+判定下列推理是否为双向等价：
+（1）$F$ 奇 $\Rightarrow f$ 偶；
+（2）$F$ 偶 $\Leftrightarrow f$ 奇；
+（3）$F$ 有周期 $T$ $\Rightarrow f$ 有周期 $T$。
+\origsolution
+（1）仅单向成立。奇函数 $F$ 的导数 $f$ 是偶函数；
+但若 $f(x)=\cos x$，原函数 $F(x)=\sin x+1$
+并不是奇函数。
+（2）双向成立：$F$ 偶可推出 $f=F'$ 奇；
+若 $f$ 奇，则
+$\Phi(x)=\int_0^x f(t)\,\mathrm dt$ 为偶函数，
+且任一原函数均形如 $\Phi+C$，仍是偶函数。
+（3）仅单向成立：$T$ 周期的 $F$ 的导数 $f$
+仍有周期 $T$；逆命题取 $f\equiv1$，
+原函数 $F(x)=x+C$ 不是周期函数。
+更精确地说，设 $T>0$ 且 $f$ 本身为 $T$ 周期函数，
+则任意原函数 $F$ 满足
+\[
+ F(x+T)-F(x)=\int_x^{x+T}f(t)\,\mathrm dt
+ =\int_0^T f(t)\,\mathrm dt.
+\]
+后一等式由周期性成立（亦可对左侧积分关于 $x$
+求导得到零）。因此在该周期性前提下，
+$F$ 为 $T$ 周期函数当且仅当
+$\int_0^T f(t)\,\mathrm dt=0$；
+不能在未假定 $f$ 周期的情形仅用一次积分为零判断。
+
+\origexample{4}{94--95}
+设 $f$ 连续、$a$ 为常数，判断下列含参数积分
+关于 $x$ 的奇偶性：
+\begin{enumerate}[label=(\arabic*)]
+ \item $\displaystyle\int_a^x
+  \left[\int_0^u f(t^2)\,\mathrm dt\right]\mathrm du$；
+ \item $\displaystyle\int_0^x
+  \left[\int_a^u(f(t)-f(-t))\,\mathrm dt\right]\mathrm du$；
+ \item 若 $f$ 为奇函数，
+ $\displaystyle\int_0^x
+  \left[\int_x^y f(t^3)\,\mathrm dt\right]\mathrm dy$；
+ \item $\displaystyle\int_a^x
+  \left[\int_{-y}^{y}f(t)\,\mathrm dt\right]\mathrm dy$。
+\end{enumerate}
+\origsolution
+（1）因为 $t\mapsto f(t^2)$ 为偶函数，
+$\int_0^u f(t^2)\,\mathrm dt$ 关于 $u$ 为奇函数，
+其从常数 $a$ 到 $x$ 的原函数关于 $x$ 为偶函数。
+
+（2）$f(t)-f(-t)$ 是奇函数，
+从 $a$ 到 $u$ 的积分关于 $u$ 为偶函数
+（相差一个常数不改变偶性），
+再从 $0$ 到 $x$ 积分得到奇函数。
+
+（3）若 $f$ 奇，则 $f(t^3)$ 奇。
+取一个偶的原函数 $G'(t)=f(t^3)$，
+则内层等于 $G(y)-G(x)$；
+外层为
+$\int_0^xG(y)\,\mathrm dy-xG(x)$，关于 $x$ 奇。
+
+（4）令 $H(y)=\int_{-y}^y f(t)\,\mathrm dt$，
+则 $H(-y)=-H(y)$，
+因此 $\int_a^xH(y)\,\mathrm dy$ 关于 $x$ 偶。
+最终答案依次是
+$\boxed{\text{偶、奇、奇、偶}}$。
+% SOURCE-PART chapters/24-chapter3-integration-examples-05-to-09.tex aa04f52e57e2ea8dcbe4383b840c1e943b137343
+% 蔡燧林第2版，PDF物理页95--97；第三章3.1原例5--9。
+\subsection{定积分的对称性、换元与分部积分}
+
+\origexample{5}{95--96}
+计算
+\[
+ I=\int_0^{2\pi}\frac{\mathrm dx}{1+\cos^2x}.
+\]
+\origsolution
+被积函数具有周期 $\pi$ 且关于 $\pi/2$ 对称，
+故
+\[
+ I=4\int_0^{\pi/2}\frac{\mathrm dx}{1+\cos^2x}.
+\]
+令 $t=\tan x$，则
+$\cos^2x=(1+t^2)^{-1}$，$\mathrm dx=\mathrm dt/(1+t^2)$，
+\[
+ I=4\int_0^\infty\frac{\mathrm dt}{t^2+2}
+ =\frac4{\sqrt2}\left[\arctan\frac t{\sqrt2}\right]_0^\infty
+ =\boxed{\sqrt2\pi}.
+\]
+
+\origexample{6}{96}
+计算
+$\displaystyle\int_{-1}^1x\ln(1+\mathrm e^x)\,\mathrm dx$。
+\origsolution
+将负半轴换元 $x=-t$ 并与正半轴合并：
+\[
+ \begin{aligned}
+ I&=\int_0^1x\bigl[\ln(1+\mathrm e^x)
+                  -\ln(1+\mathrm e^{-x})\bigr]\,\mathrm dx\\
+  &=\int_0^1x\ln(\mathrm e^x)\,\mathrm dx
+  =\int_0^1x^2\,\mathrm dx=\boxed{\frac13}.
+ \end{aligned}
+\]
+
+\origexample{7}{96}
+计算
+$\displaystyle\int_0^{\pi/4}\ln(1+\tan x)\,\mathrm dx$。
+\origsolution
+因为
+\[
+ 1+\tan x=\frac{\cos x+\sin x}{\cos x}
+ =\frac{\sqrt2\cos(x-\pi/4)}{\cos x},
+\]
+故
+\[
+ I=\frac\pi8\ln2+
+ \int_0^{\pi/4}\ln\cos(x-\pi/4)\,\mathrm dx
+ -\int_0^{\pi/4}\ln\cos x\,\mathrm dx.
+\]
+对中间一项令 $t=\pi/4-x$，可与最后一项抵消，
+因此 $\boxed{I=\pi\ln2/8}$。
+
+\origexample{8}{96--97}
+设
+\[
+ G(x)=\int_{x^2}^1\frac{t}{\sqrt{1+t^3}}\,\mathrm dt,
+\]
+求 $\displaystyle\int_0^1xG(x)\,\mathrm dx$。
+\origsolution
+在区域
+$0\le x\le1,\ x^2\le t\le1$
+交换积分次序：
+\[
+ \begin{aligned}
+ I&=\int_0^1\frac{t}{\sqrt{1+t^3}}
+                 \left(\int_0^{\sqrt t}x\,\mathrm dx\right)\mathrm dt\\
+ &=\frac12\int_0^1\frac{t^2}{\sqrt{1+t^3}}\,\mathrm dt\\
+ &=\frac13\left[\sqrt{1+t^3}\right]_{0}^{1}
+ =\boxed{\frac{\sqrt2-1}{3}}.
+ \end{aligned}
+\]
+也可对 $x^2G(x)$ 分部积分。
+
+\origexample{9}{97}
+求不定积分
+\[
+ \int\frac{x+\sin x}{1+\cos x}\,\mathrm dx.
+\]
+\origsolution
+由于 $1+\cos x=2\cos^2(x/2)$、
+$\sin x=2\sin(x/2)\cos(x/2)$，
+且
+\[
+ \frac{\mathrm d}{\mathrm dx}\tan(x/2)
+ =\frac1{2\cos^2(x/2)},
+\]
+所以
+\[
+ \frac{x+\sin x}{1+\cos x}
+ =x\frac{\mathrm d}{\mathrm dx}\tan(x/2)+\tan(x/2).
+\]
+由乘积求导公式，
+$\boxed{\int\frac{x+\sin x}{1+\cos x}\,\mathrm dx
+ =x\tan(x/2)+C}$
+（在避开分母零点的每个连通区间内成立）。
+% SOURCE-PART chapters/25-chapter3-integration-examples-10-to-13.tex 96b2c39af0b35dc6f90dab8bdf4b17b3b4cfe46b
+% 蔡燧林第2版，PDF物理页97--99，第三章3.1原例10--13。
+\subsection{三角换元、二重积分与绝对值积分}
+
+\origexample{10}{97--98}
+计算
+$\displaystyle\int\frac{\mathrm dx}{\sin^3x+\cos^3x}$。
+\origsolution
+由立方和分解及恒等变换，
+\[
+ \frac1{\sin^3x+\cos^3x}
+ =\frac23\frac1{\sin x+\cos x}
+  +\frac13\frac{\sin x+\cos x}{1-\sin x\cos x}.
+\]
+第一项积分可写为
+\[
+ \frac{\sqrt2}{3}
+ \ln\left|\sec\left(x-\frac\pi4\right)
+ +\tan\left(x-\frac\pi4\right)\right|.
+\]
+对第二项令 $u=\cos x-\sin x$，注意
+$1-\sin x\cos x=(1+u^2)/2$ 与
+$\mathrm du=-(\sin x+\cos x)\mathrm dx$，
+故其积分为 $-\frac23\arctan u$。
+因此一个原函数为
+\[
+ \boxed{\begin{aligned}
+ F(x)={}&\frac{\sqrt2}{3}
+ \ln\left|\sec\left(x-\frac\pi4\right)
+ +\tan\left(x-\frac\pi4\right)\right|\\
+ &-\frac23\arctan(\cos x-\sin x)+C.
+ \end{aligned}}
+\]
+在积分区间不跨越奇点时，另由分支选择吸收入常数。
+\origcomment
+本稿选用原书注释中的第二种三角化简思路，
+并用直接求导核对所给原函数。
+
+\origexample{11}{98--99}
+设 $a,b>0$，计算
+\[
+ I=\int_0^1\frac{x^b-x^a}{\ln x}\,\mathrm dx.
+\]
+\origsolution
+利用恒等式
+\[
+ \frac{x^b-x^a}{\ln x}=\int_a^b x^t\,\mathrm dt
+ \qquad(0<x<1),
+\]
+并交换紧区间上连续函数的积分次序，
+\[
+ I=\int_a^b\left(\int_0^1x^t\,\mathrm dx\right)\mathrm dt
+ =\int_a^b\frac{\mathrm dt}{1+t}
+ =\boxed{\ln\frac{b+1}{a+1}}.
+\]
+在 $x=0$、$x=1$ 的表面奇性可按极限连续延拓。
+
+\origexample{12}{99}
+计算
+\[
+ \int \frac{\mathrm e^{-\sin x}\sin2x}
+ {\sin^4(\pi/4-x/2)}\,\mathrm dx.
+\]
+\origsolution
+由
+$\sin^2(\pi/4-x/2)=(1-\sin x)/2$，
+原式等于
+\[
+ 8\int\frac{\mathrm e^{-\sin x}\sin x\cos x}
+ {(1-\sin x)^2}\,\mathrm dx.
+\]
+令 $u=-\sin x$，则 $\mathrm du=-\cos x\,\mathrm dx$，
+积分变为
+$8\int \mathrm e^u\,u/(1+u)^2\,\mathrm du$。
+由于
+\[
+ \frac{\mathrm d}{\mathrm du}
+ \frac{\mathrm e^u}{1+u}
+ =\frac{\mathrm e^u u}{(1+u)^2},
+\]
+故
+$\boxed{I=8\mathrm e^{-\sin x}/(1-\sin x)+C}$。
+原式在 $x=\pi/2+2k\pi$（$k\in\mathbb Z$）无定义，
+应在其余每个连通区间内分别选取积分常数。
+直接对答案求导即可验证，包括区间内 $\cos x=0$
+但 $\sin x=-1$ 的点，不需要换元全局可逆。
+
+\origexample{13}{99}
+设 $n$ 为正整数，计算
+\[
+ I_n=\int_{\mathrm e^{-2n\pi}}^1
+ \left|\frac{\mathrm d}{\mathrm dx}
+ \cos\left(\ln\frac1x\right)\right|\mathrm dx.
+\]
+\origsolution
+直接求导，
+\[
+ \left|\frac{\mathrm d}{\mathrm dx}
+ \cos\left(\ln\frac1x\right)\right|
+ =\frac{|\sin(\ln(1/x))|}{x}.
+\]
+令 $t=\ln(1/x)$，得到
+\[
+ I_n=\int_0^{2n\pi}|\sin t|\,\mathrm dt
+ =n\int_0^{2\pi}|\sin t|\,\mathrm dt
+ =\boxed{4n}.
+\]
+% SOURCE-PART chapters/28-chapter3-integration-example-14.tex 1e055763e3cbee4c0a14d7ece31c7307078c6700
+% 蔡燧林第2版，扫描PDF物理页100；第三章3.1原例14。
+\origexample{14}{100}
+求
+\[
+ I=\int_0^\pi\frac{x\sin x+\sin x}{1+\sin x}\,\mathrm dx.
+\]
+\origsolution
+令 $J=\int_0^\pi \sin x/(1+\sin x)\,\mathrm dx$。
+由变量替换 $x\mapsto\pi-x$，
+\[
+ \int_0^\pi\frac{x\sin x}{1+\sin x}\,\mathrm dx
+ =\frac\pi2J.
+\]
+又
+\[
+ J=\pi-\int_0^\pi\frac{\mathrm dx}{1+\sin x}.
+\]
+在后一积分中令 $t=\tan(x/2)$，可得
+\[
+ \int_0^\pi\frac{\mathrm dx}{1+\sin x}
+ =2\int_0^\infty\frac{\mathrm dt}{(1+t)^2}=2.
+\]
+所以 $J=\pi-2$，故
+\[
+ \boxed{I=\left(\frac\pi2+1\right)(\pi-2)
+ =\frac{\pi^2}{2}-2}.
+\]
+% SOURCE-PART chapters/29-chapter3-integral-inequality-examples-01-to-09.tex 0992142e26194b61a9a59eff71d242146d2838f4
+% 蔡燧林第2版，第三章3.2原例1--9；扫描PDF物理页101--108。
+\section{积分的证明题}
+\subsection{积分不等式与微积分基本定理}
+
+\origexample{1}{101--102}
+设 $f$ 在 $[0,1]$ 连续并严格递减，证明对
+$0<\lambda<1$ 有
+\[
+ \int_0^\lambda f(x)\,\mathrm dx
+ >\lambda\int_0^1 f(x)\,\mathrm dx.
+\]
+\origsolution
+令 $x=\lambda t$，得到
+$\int_0^\lambda f(x)\,\mathrm dx
+ =\lambda\int_0^1 f(\lambda t)\,\mathrm dt$。
+对每个 $0<t\le1$，由于 $0<\lambda t<t$
+且 $f$ 严格递减，有 $f(\lambda t)>f(t)$。
+积分即得严格不等式。
+
+\origexample{2}{102}
+设 $f,g$ 在 $[a,b]$ 连续，证明柯西—施瓦茨积分不等式
+\[
+ \left(\int_a^bf(x)g(x)\,\mathrm dx\right)^2
+ \le\left(\int_a^bf^2(x)\,\mathrm dx\right)
+ \left(\int_a^bg^2(x)\,\mathrm dx\right).
+\]
+\origsolution
+对任意实数 $u$，
+\[
+ 0\le\int_a^b(uf(x)-g(x))^2\,\mathrm dx
+ =Au^2-2Bu+C,
+\]
+其中 $A=\int f^2$、$B=\int fg$、$C=\int g^2$。
+若 $A>0$，非负二次式的判别式不大于零，
+得到 $B^2\le AC$；
+若 $A=0$，由连续性 $f\equiv0$，也成立。
+等号当且仅当 $f,g$ 在区间上线性相关。
+
+\origexample{3}{102--103}
+设 $f\in C[0,1]$，证明
+\[
+ \left(\int_0^1f(x)\,\mathrm dx\right)^2
+ \le\int_0^1f^2(x)\,\mathrm dx.
+\]
+\origsolution
+在例2取 $g\equiv1$，
+由于 $\int_0^1g^2=1$，
+即得所需不等式。等号当且仅当 $f$ 为常数函数。
+
+\origexample{4}{103}
+设 $f\in C^1[a,b]$，且 $f(a)=0$。证明
+\[
+ \int_a^bf^2(x)\,\mathrm dx
+ \le\frac{(b-a)^2}{2}\int_a^b[f'(x)]^2\,\mathrm dx.
+\]
+\origsolution
+由微积分基本定理，
+$f(x)=\int_a^xf'(t)\,\mathrm dt$。
+柯西—施瓦茨不等式给出
+\[
+ f^2(x)\le(x-a)\int_a^x[f'(t)]^2\,\mathrm dt
+ \le(x-a)\int_a^b[f'(t)]^2\,\mathrm dt.
+\]
+两侧对 $x\in[a,b]$ 积分，利用
+$\int_a^b(x-a)\,\mathrm dx=(b-a)^2/2$，结论成立。
+若 $a<b$，等号当且仅当 $f\equiv0$：
+若 $f'$ 不恒零，由连续性存在一个内点附近的小区间
+使 $[f']^2$ 积分严格为正。于是对该区间左侧一段
+$x>a$，有
+$\int_a^x[f'(t)]^2\,\mathrm dt<
+\int_a^b[f'(t)]^2\,\mathrm dt$，
+积分后的第二个不等式严格。
+若 $f'\equiv0$，由 $f(a)=0$ 得 $f\equiv0$，反之显然。
+
+\origcomment
+原题常数 $1/2$ 并非最优。对 $a<b$，
+令 $L=b-a$、$k=\pi/(2L)$、
+$\phi(x)=\sin(k(x-a))$。
+则 $\phi(a)=0,\phi'(b)=0$，
+$\phi''=-k^2\phi$，且 $\phi>0$ 于 $(a,b]$。
+置 $q=\phi'/\phi$，在 $[a+\varepsilon,b]$ 上
+展开平方并分部积分，利用
+$q'+q^2=-k^2$，得
+\[
+ \int_{a+\varepsilon}^b(f'-qf)^2dx
+ =\int_{a+\varepsilon}^b(f'^2-k^2f^2)dx
+   +q(a+\varepsilon) f(a+\varepsilon)^2.
+\]
+因为 $f(a)=0$、$f\in C^1$，有
+$f(a+\varepsilon)=O(\varepsilon)$，
+$q(a+\varepsilon)=O(1/\varepsilon)$，
+故末项趋零。令 $\varepsilon\downarrow0$，
+左端非负，得到更强的不等式
+\[
+ \boxed{\int_a^bf^2dx
+ \le\frac{4(b-a)^2}{\pi^2}\int_a^b f'^2dx}.
+\]
+若取等，非负平方在任意远离 $a$ 的闭子区间
+积分为零，故 $f'-qf=0$ 于 $(a,b]$，
+即 $f/\phi$ 为常数。
+反向代入 $f=C\phi$，直接积分或分部积分
+验证取等。所以最优常数为 $4/\pi^2$，
+全部取等函数为 $f(x)=C\sin(\pi(x-a)/(2L))$。
+原题较弱的 $1/2$ 界仍正确，且其等号仅为零函数。
+
+
+\origexample{5}{103--104}
+设 $f$ 在 $[a,b]$ 可导，且 $|f'(x)|\le M$，
+证明
+\[
+ \left|\int_a^bf(x)\,\mathrm dx-(b-a)f(a)\right|
+ \le\frac M2(b-a)^2.
+\]
+\origsolution
+由中值定理，$|f(x)-f(a)|\le M(x-a)$。
+因而
+\[
+ \left|\int_a^b[f(x)-f(a)]\,\mathrm dx\right|
+ \le\int_a^b|f(x)-f(a)|\,\mathrm dx
+ \le M\int_a^b(x-a)\,\mathrm dx
+ =\frac M2(b-a)^2.
+\]
+
+\origexample{6}{104}
+设 $f\in C[a,b]$，$0<m\le f(x)\le M$。
+证明
+\[
+ (b-a)^2\le
+ \left(\int_a^bf(x)\,\mathrm dx\right)
+ \left(\int_a^b\frac{\mathrm dx}{f(x)}\right)
+ \le\frac{(m+M)^2}{4mM}(b-a)^2.
+\]
+\origsolution
+左边由柯西—施瓦茨不等式
+$\int_a^b\sqrt f\,(1/\sqrt f)\,\mathrm dx=b-a$
+立得。
+为证右边，利用
+$(f-m)(f-M)\le0$，可得
+$f+mM/f\le m+M$。
+积分给出
+\[
+ A+mMB\le(m+M)(b-a),
+\quad A=\int_a^bf,\quad B=\int_a^b1/f.
+\]
+又 $A+mMB\ge2\sqrt{mMAB}$，
+故
+$AB\le(m+M)^2(b-a)^2/(4mM)$。
+
+\textbf{等号条件与常数的最优性（$a<b$）。}
+左侧柯西不等式取等当且仅当 $f$ 为常数函数。
+右侧取等必须同时满足：
+$f(x)\in\{m,M\}$ 对所有 $x$ 成立，以及 $A=mMB$。
+若 $m=M$，显然两侧均取等；若 $m<M$，
+连续性与区间连通性迫使 $f$ 恒为 $m$ 或 $M$，
+而这两种情形均不满足 $A=mMB$。
+所以 $m<M$ 时右端对连续函数为严格上界。
+但常数仍不可统一降低：取在区间左、右半段
+分别趋近常值 $m,M$、在中点附近以宽度趋零的
+线性过渡连接的连续函数列，则
+$A\to(b-a)(m+M)/2$，
+$B\to(b-a)(1/m+1/M)/2$，
+从而乘积趋于所给右端。
+
+\origexample{7}{105--106}
+设连续函数 $f$ 在 $[a,b]$ 上严格凸，证明
+\[
+ f\left(\frac{a+b}{2}\right)
+ <\frac1{b-a}\int_a^bf(x)\,\mathrm dx
+ <\frac{f(a)+f(b)}2.
+\]
+\origsolution
+对 $a<x<b$，严格凸性给出
+\[
+ f(x)<\frac{b-x}{b-a}f(a)+\frac{x-a}{b-a}f(b).
+\]
+积分即得右侧严格不等式。
+而对 $x\ne(a+b)/2$，严格凸性又给出
+$f(x)+f(a+b-x)>2f((a+b)/2)$。
+两侧对半个区间积分并利用换元对称，得到左侧严格不等式。
+这就是 Hermite—Hadamard 不等式。
+
+\origexample{8}{106--107}
+设 $f''(x)>0$，$u$ 在 $[0,a]$（或 $[a,0]$）
+连续，其中 $a\ne0$。证明
+\[
+ \frac1a\int_0^af(u(t))\,\mathrm dt
+ \ge f\left(\frac1a\int_0^a u(t)\,\mathrm dt\right).
+\]
+\origsolution
+记 $\bar u=a^{-1}\int_0^au(t)\,\mathrm dt$，
+由凸函数切线不等式
+$f(y)\ge f(\bar u)+f'(\bar u)(y-\bar u)$，
+取 $y=u(t)$，对从 $0$ 到 $a$ 的均匀归一化积分
+（$a<0$ 时除以负数使平均测度仍为正），得
+\[
+ \frac1a\int_0^af(u(t))\,\mathrm dt
+ \ge f(\bar u)+f'(\bar u)
+ \left(\frac1a\int_0^a u(t)\,\mathrm dt-\bar u\right)
+ =f(\bar u).
+\]
+若 $u$ 非常数，由严格凸性有严格不等号。
+
+\origexample{9}{107--108}
+设 $f\in C^1[0,+\infty)$，$f(0)=0$，
+$f'(x)>0$，且其值域为 $[0,+\infty)$，
+反函数为 $\varphi$。证明对 $a,b>0$，
+\[
+ \int_0^af(x)\,\mathrm dx+
+ \int_0^b\varphi(y)\,\mathrm dy-ab\ge0,
+\]
+且等号当且仅当 $a=\varphi(b)$。
+\origsolution
+对第二项积分令 $y=f(t)$，分部积分得到
+\[
+ \int_0^b\varphi(y)\,\mathrm dy
+ =b\varphi(b)-\int_0^{\varphi(b)}f(t)\,\mathrm dt.
+\]
+因此左侧化为
+\[
+ \int_{\varphi(b)}^a[f(t)-b]\,\mathrm dt.
+\]
+由于 $f$ 严格递增、$f(\varphi(b))=b$，
+当 $a>\varphi(b)$ 时被积函数非负；
+当 $a<\varphi(b)$ 时积分方向倒转且被积函数非正，
+故两种情况下都非负，等号仅在
+$a=\varphi(b)$ 时成立。
+% SOURCE-PART chapters/30-chapter3-proof-examples-10-to-16.tex c78606ef6cb3b28281017cd95e505375df1d0db1
+% 蔡燧林《高等数学竞赛培训教程（第2版）》
+% 第三章3.2证明题例10--16，原扫描PDF物理页108--111。
+\subsection{积分与导数估计（续）}
+
+\origexample{10}{108--109}
+设 $f\in C^2[a,b]$，$f(a)=f(b)=0$，
+并且 $f(x)\ne0$（$a<x<b$）。证明广义积分
+\[
+ \int_a^b\left|\frac{f''(x)}{f(x)}\right|\mathrm dx
+ \ge\frac4{b-a}.
+\]
+\origsolution
+若该非负广义积分发散，则结论显然。
+设积分收敛，取 $x_0\in(a,b)$ 使
+$|f(x_0)|=\max_{[a,b]}|f|=:M>0$，
+则 $f'(x_0)=0$。
+在 $[a,x_0]$ 与 $[x_0,b]$ 分别用中值定理，
+得 $\xi_1<x_0<\xi_2$，且
+\[
+ f'(\xi_1)=\frac{f(x_0)}{x_0-a},\qquad
+ f'(\xi_2)=-\frac{f(x_0)}{b-x_0}.
+\]
+于是
+\[
+ \begin{aligned}
+ \int_a^b\left|\frac{f''}{f}\right|\mathrm dx
+ &\ge \frac1M\int_{\xi_1}^{\xi_2}|f''|\,\mathrm dx\\
+ &\ge\frac{|f'(\xi_2)-f'(\xi_1)|}{M}\\
+ &=\frac1{x_0-a}+\frac1{b-x_0}
+ =\frac{b-a}{(x_0-a)(b-x_0)}
+ \ge\frac4{b-a},
+ \end{aligned}
+\]
+最后用 $(x_0-a)(b-x_0)\le(b-a)^2/4$。
+实际上在非退化区间且题设条件下严格大于。
+不妨将 $f$ 整体变号使 $f>0$ 于内点，
+则 $f'(\xi_1)>0>f'(\xi_2)$。
+由中值定理及 $f''$ 连续性，存在开区间 $U$
+使 $f''<0$。$f$ 不可能在 $U$ 恒等于 $M$，
+故有正长度子区间同时满足 $f<M$ 及 $|f''|>0$。
+从而
+\[
+ \int_a^b |f''/f|>\frac1M\int_a^b|f''|
+ \ge\frac4{b-a}.
+\]
+因此原题非严格不等式成立，且有限积分情形也无等号。
+
+\origcomment
+常数 $4/(b-a)$ 是最优下确界。
+令 $L=b-a>0$、$u=(x-a)/L$。
+对 $0<\varepsilon<1/2$，设
+\[
+ w_\varepsilon(t)=\frac2\varepsilon
+ \max\{1-|t-1/2|/\varepsilon,0\},\qquad
+ F_\varepsilon(u)=u-\int_0^u(u-t)w_\varepsilon(t)\,dt .
+\]
+则 $F_\varepsilon\in C^2[0,1]$，其二阶导数为
+$-w_\varepsilon$，且 $\int_0^1w_\varepsilon=2$、
+$\int_0^1tw_\varepsilon=1$。
+故 $F_\varepsilon(0)=F_\varepsilon(1)=0$，
+由凹性及左端附近 $F_\varepsilon(u)=u$，
+知其在内点严格为正。又 $|F_\varepsilon'|\le1$，
+所以在 $|u-1/2|\le\varepsilon$ 上，
+$F_\varepsilon(u)$ 一致趋于 $1/2$。
+因 $w_\varepsilon$ 在该小区间外恒零，
+\[
+ \int_0^1\left|\frac{F_\varepsilon''}{F_\varepsilon}\right|du
+ =\int_{1/2-\varepsilon}^{1/2+\varepsilon}
+ \frac{w_\varepsilon(u)}{F_\varepsilon(u)}\,du
+ \longrightarrow4.
+\]
+取 $f_\varepsilon(x)=F_\varepsilon((x-a)/L)$，
+换元即得原积分趋于 $4/L$。
+每个逼近函数均满足原题条件，且商在两端附近
+恒为零，因此不存在端点可积性问题。
+结合严格不等式，所给常数最优但不能取到。
+
+\origexample{11}{109}
+比较
+$\displaystyle\int_0^{\pi/4}\frac{\tan x}{x}\,\mathrm dx$
+与 $1$ 的大小。
+\origsolution
+令 $h(x)=\tan x/x$（$x>0$）。因
+\[
+ h'(x)=\frac{x\sec^2x-\tan x}{x^2}
+ =\frac{2x-\sin2x}{2x^2\cos^2x}>0,
+\]
+所以在 $0<x<\pi/4$ 有
+$h(x)<h(\pi/4)=4/\pi$。
+积分可得
+\[
+ \boxed{\int_0^{\pi/4}\frac{\tan x}{x}\,\mathrm dx
+ <\int_0^{\pi/4}\frac4\pi\,\mathrm dx=1}.
+\]
+
+\origexample{12}{109}
+比较
+\[
+ I_2=\int_0^1(e^{x^2}+e^{-x^2})\,\mathrm dx,\qquad
+ I_3=\int_0^1(e^{x^3}+e^{-x^3})\,\mathrm dx.
+\]
+\origsolution
+函数 $q(u)=e^u+e^{-u}=2\cosh u$
+在 $u>0$ 严格递增。
+对 $0<x<1$，有 $x^2>x^3>0$，
+故 $q(x^2)>q(x^3)$。积分得到
+$\boxed{I_2>I_3}$。
+
+\origexample{13}{109--110}
+证明
+\[
+ \sqrt{1-e^{-1}}
+ <\frac1{\sqrt\pi}\int_{-1}^{1}e^{-x^2}\,\mathrm dx
+ <\sqrt{1-e^{-2}}.
+\]
+并由此给出高斯函数泰勒积分级数的双边界。
+\origsolution
+记 $I=\int_{-1}^{1}e^{-x^2}\mathrm dx>0$。
+则
+\[
+ I^2=\iint_{[-1,1]^2}e^{-(x^2+y^2)}\,\mathrm dx\,\mathrm dy.
+\]
+半径 $1$ 的圆盘严格包含于正方形，
+后者严格包含于半径 $\sqrt2$ 的圆盘；
+由于被积函数严格为正，极坐标计算给出
+\[
+ \pi(1-e^{-1})<I^2<\pi(1-e^{-2}).
+\]
+开平方即得所证的不等式。
+又逐项积分一致收敛的指数级数，
+\[
+ I=2\sum_{n=0}^{\infty}\frac{(-1)^n}{n!(2n+1)},
+\]
+所以
+\[
+ \sqrt{\pi(1-e^{-1})}
+ <\sum_{n=0}^{\infty}\frac{2(-1)^n}{n!(2n+1)}
+ <\sqrt{\pi(1-e^{-2})}.
+\]
+
+\origexample{14}{110}
+设 $a\in\mathbb R$，证明
+\[
+ \int_a^{a+2\pi}\ln(2+\cos x)\cos x\,\mathrm dx>0.
+\]
+\origsolution
+被积函数以 $2\pi$ 为周期，积分与 $a$ 无关。
+对 $\ln(2+\cos x)\sin x$ 分部积分，
+\[
+ \begin{aligned}
+ I&=\bigl[\ln(2+\cos x)\sin x\bigr]_a^{a+2\pi}
+  +\int_a^{a+2\pi}\frac{\sin^2x}{2+\cos x}\,\mathrm dx\\
+ &=\int_a^{a+2\pi}\frac{\sin^2x}{2+\cos x}\,\mathrm dx>0.
+ \end{aligned}
+\]
+分母为正，被积函数不恒为零，故严格大于零。
+
+\origexample{15}{111}
+证明
+\[
+ \left|\int_{2015}^{2016}\sin(x^2)\,\mathrm dx\right|
+ <\frac1{2015}.
+\]
+\origsolution
+使用 $\sin(x^2)\mathrm dx=-(2x)^{-1}\mathrm d(\cos x^2)$，
+分部积分得
+\[
+ I=-\left[\frac{\cos(x^2)}{2x}\right]_{2015}^{2016}
+ -\int_{2015}^{2016}\frac{\cos(x^2)}{2x^2}\,\mathrm dx.
+\]
+由三角不等式，
+\[
+ |I|\le\frac1{2\cdot2015}+\frac1{2\cdot2016}
+ +\frac12\left(\frac1{2015}-\frac1{2016}\right)
+ =\frac1{2015}.
+\]
+因为 $\cos(x^2)$ 在整个非退化区间内不恒为
+同一个 $+1$ 或 $-1$，上述绝对值估计严格，
+故 $|I|<1/2015$。
+
+\origexample{16}{111}
+求最小常数 $C$，使对所有 $f\in C[0,1]$ 有
+\[
+ \int_0^1f(\sqrt x)\,\mathrm dx
+ \le C\int_0^1|f(x)|\,\mathrm dx.
+\]
+\origsolution
+令 $x=t^2$，得
+\[
+ \int_0^1f(\sqrt x)\,\mathrm dx
+ =2\int_0^1tf(t)\,\mathrm dt
+ \le2\int_0^1|f(t)|\,\mathrm dt.
+\]
+所以 $C=2$ 可行。
+取连续函数 $f_n(t)=t^n\ge0$，则
+\[
+ \frac{\int_0^1f_n(\sqrt x)\,\mathrm dx}
+ {\int_0^1|f_n(x)|\,\mathrm dx}
+ =\frac{2(n+1)}{n+2}\longrightarrow2.
+\]
+故任何 $C<2$ 不可行，最小值
+$\boxed{C_{\min}=2}$。
+% SOURCE-PART chapters/31-chapter3-proof-examples-18-to-26-selected.tex 6a14edca98385122fd34dd9337339157ec5532dc
+% 蔡燧林第三章3.2证明题例18--22、24--26。
+% 源扫描PDF物理页113--122；例17、23暂未核录，不能计数。
+\subsection{积分方程的零点与极限}
+
+\origexample{18}{113--114}
+设 $f\in C[0,1]$ 且 $f(x)\ge0$。
+（1）证明存在 $x_0\in(0,1)$ 使
+\[
+ x_0f(x_0)=\int_{x_0}^{1}f(t)\,\mathrm dt.
+\]
+（2）若另有 $f$ 在 $(0,1)$ 可导且
+$xf'(x)>-2f(x)$，证明此 $x_0$ 唯一。
+\origsolution
+令
+$\phi(x)=xf(x)-\int_x^1f(t)\mathrm dt$，
+并构造
+$\psi(x)=-x\int_x^1f(t)\mathrm dt$。
+则
+$\psi(0)=\psi(1)=0$，
+且 $\psi'(x)=\phi(x)$。
+由罗尔定理，存在 $x_0\in(0,1)$ 满足
+$\phi(x_0)=0$，这证明（1）。
+由可导性
+\[
+ \phi'(x)=xf'(x)+2f(x)>0\qquad(0<x<1).
+\]
+因此 $\phi$ 严格递增，其零点至多一个；
+结合（1），该零点唯一。
+
+\origexample{19}{114--115}
+设 $f\in C[0,1]$，
+$\int_0^1 f(x)\mathrm dx=0$、
+$\int_0^1xf(x)\mathrm dx=1$。
+证明：（1）存在 $x_1$ 使 $|f(x_1)|>4$；
+（2）存在 $x_2$ 使 $|f(x_2)|=4$。
+\origsolution
+记 $M=\max_{[0,1]}|f|$。由条件
+\[
+ 1=\left|\int_0^1(x-\tfrac12)f(x)\,\mathrm dx\right|
+ \le\int_0^1|x-\tfrac12|\,|f(x)|\,\mathrm dx
+ \le\frac M4.
+\]
+由于 $\int f=0$ 而 $\int xf=1$，
+$f$ 必变号并在某点为零，
+故 $|f|$ 不可能恒为其最大值 $M$。
+连续性使最后一个积分估计严格，因此 $M>4$，
+证明（1）。又由变号性存在 $y$ 使 $f(y)=0$，
+连通区间上 $|f|$ 连续且取到 $M>4$，
+故必存在 $x_2$ 满足 $|f(x_2)|=4$。
+
+\origexample{20}{115--116}
+设 $f$ 在 $[a,b]$ 具有二阶导数。
+证明存在 $\xi,\eta\in(a,b)$ 使
+\[
+ \int_a^bf(t)\,\mathrm dt
+ =f\left(\frac{a+b}2\right)(b-a)
+   +\frac{(b-a)^3}{24}f''(\xi),
+\]
+\[
+ \int_a^bf(t)\,\mathrm dt
+ =\frac{f(a)+f(b)}2(b-a)
+   -\frac{(b-a)^3}{12}f''(\eta).
+\]
+\origsolution
+这分别是中点求积公式与梯形求积公式的
+拉格朗日型余项。令 $m=(a+b)/2$，$h=(b-a)/2$，
+并令 $\Phi(x)=\int_m^xf(t)\,\mathrm dt$。
+对 $\Phi$ 在 $m$ 处作至二阶的泰勒公式：
+\[
+ \Phi(x)=f(m)(x-m)+\frac12f'(m)(x-m)^2+
+ \frac16f''(\zeta_x)(x-m)^3,
+\]
+其中 $\zeta_x$ 位于 $m$ 与 $x$ 之间。
+分别取 $x=b=m+h$ 与 $x=a=m-h$，相减得
+\[
+ \int_a^bf(t)\,\mathrm dt
+ =2hf(m)+\frac{h^3}{6}
+ [f''(\zeta_b)+f''(\zeta_a)].
+\]
+因为二阶导数具有达布性质，在
+$\zeta_a$ 与 $\zeta_b$ 之间存在 $\xi$ 满足
+$f''(\xi)=[f''(\zeta_a)+f''(\zeta_b)]/2$，
+从而
+\[
+ \int_a^bf(t)\,\mathrm dt
+ =(b-a)f(m)+\frac{(b-a)^3}{24}f''(\xi).
+\]
+此法仅需题设的二阶可导条件，不要求额外假设
+$f''$ 连续或可积。
+梯形公式令
+\[
+ k=\frac{\int_a^bf(t)\mathrm dt-
+ \frac{b-a}{2}[f(a)+f(b)]}{(b-a)^3},\qquad
+ Q(x)=\int_a^xf(t)\mathrm dt-
+ \frac{x-a}{2}[f(a)+f(x)]-k(x-a)^3.
+\]
+由构造有 $Q(a)=Q'(a)=Q(b)=0$。
+在 $[a,b]$ 对 $Q$ 用一次罗尔定理，
+存在 $c\in(a,b)$ 使 $Q'(c)=0$；
+再在 $[a,c]$ 对 $Q'$ 用罗尔定理，
+存在 $\eta\in(a,c)$ 使 $Q''(\eta)=0$。
+直接求导（只需 $f$ 二阶可导）：
+\[
+ Q''(x)=-(x-a)\left[\frac12f''(x)+6k\right].
+\]
+因 $\eta>a$，得到 $f''(\eta)=-12k$，
+代回 $k$ 的定义即得第二个公式。
+\origcomment
+其中余项取值的严格依据是二阶导数的达布性质、
+广义罗尔定理，而非假定 $f''$ 处处连续。
+
+\origexample{21}{116--117}
+设 $f\in C[0,\pi]$，并满足
+\[
+ \int_0^\pi f(x)\,\mathrm dx=0,\qquad
+ \int_0^\pi f(x)\cos x\,\mathrm dx=0.
+\]
+证明在 $(0,\pi)$ 至少存在两个互不相同的零点。
+\origsolution
+若 $f\equiv0$，任取两个不同内点即可。
+否则 $\int f=0$ 说明 $f$ 在区间内取正负值，
+因而至少有一个内点零点。
+反设只有一个内点零点 $c$。
+则 $f$ 在 $(0,c)$ 与 $(c,\pi)$ 的符号分别不变，
+且必须相反。由于 $\cos x$ 严格递减，
+乘积
+$f(x)[\cos x-\cos c]$ 在区间内除零点外
+保持同一严格符号，故
+\[
+ \int_0^\pi f(x)[\cos x-\cos c]\,\mathrm dx\ne0.
+\]
+但由两个积分条件左侧恰为零，矛盾。
+所以至少有两个不同的内点零点。
+
+\origexample{22}{117--119}
+设 $f$ 是连续的 $T$ 周期函数（$T>0$）。
+（1）证明 $\int_0^x f(t)\mathrm dt$
+可写为某个 $T$ 周期函数 $\phi(x)$ 与线性函数之和；
+（2）求
+$\lim_{x\to+\infty}\frac1x\int_0^xf(t)\mathrm dt$；
+（3）若 $g(x)=x-\lfloor x\rfloor$，
+求 $\lim_{x\to+\infty}\frac1x\int_0^xg(t)\mathrm dt$。
+\origsolution
+记
+$\mu=T^{-1}\int_0^Tf(t)\mathrm dt$，
+$\phi(x)=\int_0^x[f(t)-\mu]\mathrm dt$。
+由周期性，
+\[
+ \phi(x+T)-\phi(x)=\int_x^{x+T}[f(t)-\mu]\mathrm dt=0.
+\]
+因此
+$\int_0^xf(t)\mathrm dt=\phi(x)+\mu x$，
+这证明（1）。$\phi$ 连续周期从而有界，
+故（2）的极限为
+$\boxed{\mu=\frac1T\int_0^Tf(t)\mathrm dt}$。
+对（3），$g$ 是周期为 $1$ 的可积锯齿函数，
+一个周期积分为 $\int_0^1t\,\mathrm dt=1/2$。
+由于 $g$ 在整数点不连续，不能直接套用前面
+以连续性为假设的结论；可令 $x=N+r$，
+$N=\lfloor x\rfloor,\ 0\le r<1$，直接得
+\[
+ \int_0^xg(t)\,\mathrm dt=\frac N2+\frac{r^2}{2}.
+\]
+除以 $x=N+r$ 并令 $x\to+\infty$，
+即得极限 $\boxed{1/2}$。
+
+\origexample{24}{119--120}
+设 $f\in C[a,b]$，$f(x)\ge0$，
+$M=\max_{[a,b]}f(x)$，证明
+\[
+ \lim_{n\to\infty}
+ \left(\int_a^b[f(x)]^n\,\mathrm dx\right)^{1/n}=M.
+\]
+\origsolution
+取 $a<b$；若区间退化为一点且 $M>0$，结论不成立。
+若 $M=0$，结论显然。设 $M>0$。
+由上界
+$\int_a^bf^n\le(b-a)M^n$，
+故极限上界不超过 $M$。
+任取 $\varepsilon\in(0,M)$，
+在最大值点的某个非退化单侧或双侧邻域 $J$
+内有 $f(x)\ge M-\varepsilon$。
+记 $|J|=\delta>0$，则
+\[
+ \left(\int_a^bf^n\right)^{1/n}
+ \ge\delta^{1/n}(M-\varepsilon)
+ \longrightarrow M-\varepsilon.
+\]
+令 $\varepsilon\to0^+$，用夹逼定理得所证极限。
+
+\origexample{25}{120--121}
+设 $\varphi\in C[-1,1]$。证明
+\[
+ \lim_{\varepsilon\to0^+}
+ \int_{-1}^{1}
+ \frac{\varepsilon\varphi(x)}{\varepsilon^2+x^2}
+ \,\mathrm dx=\pi\varphi(0).
+\]
+\origsolution
+写为
+$\varphi(0)A_\varepsilon+R_\varepsilon$，其中
+\[
+ A_\varepsilon
+ =\int_{-1}^1\frac{\varepsilon}{\varepsilon^2+x^2}\mathrm dx
+ =2\arctan(1/\varepsilon)\to\pi.
+\]
+给定 $\eta>0$，由连续性取 $\delta>0$，
+当 $|x|<\delta$ 时
+$|\varphi(x)-\varphi(0)|<\eta$。
+内段余项绝对值至多 $\eta A_\varepsilon\le\pi\eta$；
+外段则以
+$2\|\varphi-\varphi(0)\|_\infty
+ \varepsilon\int_\delta^1x^{-2}\mathrm dx\to0$
+控制。令 $\eta\to0$，得到 $R_\varepsilon\to0$，
+故极限为 $\pi\varphi(0)$。
+
+\origexample{26}{121--122}
+设 $f\in C[a,b]$，$f(x)>0$ 且严格单调递增。
+对每个整数 $n\ge1$，证明存在唯一
+$x_n\in(a,b)$ 使
+\[
+ [f(x_n)]^n=\frac1{b-a}\int_a^b[f(x)]^n\,\mathrm dx;
+\]
+并求 $\lim_{n\to\infty}x_n$。
+\origsolution
+因为 $f^n$ 连续且严格递增，其平均值
+严格介于 $f(a)^n$ 与 $f(b)^n$ 之间；
+由介值定理且函数一一对应，存在唯一 $x_n\in(a,b)$。
+再由例24的 $L^n$ 极限结论，
+\[
+ f(x_n)=
+ \left(\frac1{b-a}\int_a^bf(x)^n\,\mathrm dx\right)^{1/n}
+ \longrightarrow f(b).
+\]
+由于 $f$ 严格递增且连续，只有 $x_n\to b$
+才能使 $f(x_n)\to f(b)$。
+故 $\boxed{\lim_{n\to\infty}x_n=b}$。
+% SOURCE-PART chapters/32-chapter3-improper-integrals-01-03-to-07.tex 9dabbf3cc496606616808d178eadcd997a6047fc
+% 蔡燧林《高等数学竞赛培训教程》第2版
+% 第三章3.3反常积分原例1、3、4、5、6、7，扫描PDF物理页122--127。
+% 例2为配图面积题，尚待图形还原，不在本文件内计数。
+\section{反常积分的计算与判敛}
+\subsection{反常积分的计算}
+
+\origexample{1}{122--123}
+证明
+$\displaystyle\int_0^\infty e^{-2x}|\sin x|\,\mathrm dx>0$，
+并计算该反常积分。
+\origsolution
+利用 $|\sin x|$ 的周期为 $\pi$，
+\[
+ \begin{aligned}
+ I&=\sum_{k=0}^\infty
+ \int_{k\pi}^{(k+1)\pi}e^{-2x}|\sin x|\,\mathrm dx\\
+ &=\left(\sum_{k=0}^\infty e^{-2k\pi}\right)
+   \int_0^\pi e^{-2t}\sin t\,\mathrm dt.
+ \end{aligned}
+\]
+而
+$\int_0^\pi e^{-2t}\sin t\,\mathrm dt=(1+e^{-2\pi})/5$，
+所以
+\[
+ \boxed{I=\frac{1+e^{-2\pi}}{5(1-e^{-2\pi})}>0}.
+\]
+
+\origexample{3}{124}
+（Frullani 型积分）设 $f\in C[0,+\infty)$，
+$0<a<b$，且 $\int_A^\infty f(t)/t\,\mathrm dt$
+对某个 $A>0$ 收敛。证明
+\[
+ \int_0^\infty\frac{f(ax)-f(bx)}x\,\mathrm dx
+ =f(0)\ln\frac ba.
+\]
+\origsolution
+先作有界区间截断和换元：
+\[
+ \begin{aligned}
+ I_{\varepsilon,R}
+ &=\int_{a\varepsilon}^{aR}\frac{f(u)}u\,\mathrm du
+  -\int_{b\varepsilon}^{bR}\frac{f(u)}u\,\mathrm du\\
+ &=\int_{a\varepsilon}^{b\varepsilon}\frac{f(u)}u\,\mathrm du
+  -\int_{aR}^{bR}\frac{f(u)}u\,\mathrm du.
+ \end{aligned}
+\]
+由 $f$ 在零点连续，
+第一项在 $\varepsilon\to0^+$ 时趋于
+$f(0)\ln(b/a)$；第二项是同一收敛反常积分
+的尾部之差，在 $R\to+\infty$ 时趋于零。
+为了明确这不是把两端奇点耦合后取得的主值，
+固定任意 $c>0$，在截断式中先令 $R=c$、
+$\varepsilon\to0^+$，即证明零点一侧独立收敛；
+再令 $\varepsilon=c$、$R\to+\infty$，
+即证明无穷远一侧独立收敛。
+两极限相加，固定中间项恰好抵消，
+故原反常积分收敛且等于所述值。
+
+\origexample{4}{124--125}
+求
+$\displaystyle\int_1^\infty
+\frac{\mathrm dx}{x\sqrt{x^2-1}}$。
+\origsolution
+令 $x=\sec t$，$0\le t<\pi/2$，
+则
+\[
+ \frac{\mathrm dx}{x\sqrt{x^2-1}}
+ =\frac{\sec t\tan t\,\mathrm dt}{\sec t\tan t}
+ =\mathrm dt.
+\]
+故所求
+$\boxed{\int_0^{\pi/2}\mathrm dt=\pi/2}$。
+
+\origexample{5}{125}
+计算
+$\displaystyle\int_1^\infty\frac{\arctan x}{x^2}\,\mathrm dx$。
+\origsolution
+分部积分，
+\[
+ \begin{aligned}
+ I&=\left[-\frac{\arctan x}{x}\right]_1^\infty
+ +\int_1^\infty\frac{\mathrm dx}{x(1+x^2)}\\
+ &=\frac\pi4+
+ \left[\ln x-\frac12\ln(1+x^2)\right]_1^\infty.
+ \end{aligned}
+\]
+括号内的上端极限为零、下端为
+$-\frac12\ln2$，故
+$\boxed{I=\frac\pi4+\frac12\ln2}$。
+
+\subsection{反常积分的敛散性与级数判别}
+
+\origexample{6}{125--126}
+设 $f$ 在 $[1,+\infty)$ 连续、非负且单调递减，
+令
+\[
+ a_n=\sum_{k=1}^nf(k)-\int_1^nf(x)\,\mathrm dx.
+\]
+证明：（1）$\lim_{n\to\infty}a_n$ 存在；
+（2）$\sum_{k=1}^\infty f(k)$ 与
+$\int_1^\infty f(x)\,\mathrm dx$ 同敛散。
+\origsolution
+由于 $f$ 递减，对每个整数 $k\ge1$，
+\[
+ f(k+1)\le\int_k^{k+1}f(x)\,\mathrm dx\le f(k).
+\]
+因此
+\[
+ a_{n+1}-a_n=f(n+1)-\int_n^{n+1}f(x)\,\mathrm dx\le0.
+\]
+又
+$\int_1^nf\le\sum_{k=1}^{n-1}f(k)$，
+所以 $a_n\ge f(n)\ge0$。
+故 $a_n$ 单调有下界，极限存在，证明（1）。
+由上述不等式逐段求和，
+\[
+ \int_1^{n+1}f(x)\,\mathrm dx
+ \le\sum_{k=1}^nf(k)
+ \le f(1)+\int_1^nf(x)\,\mathrm dx.
+\]
+因两侧均为非负递增量，夹逼给出两者同敛散，
+证明（2）。
+
+\origexample{7}{127}
+设常数 $a>0$，判断
+$\displaystyle\int_0^\infty\frac{\ln x}{x^2+a^2}\,\mathrm dx$
+的敛散性并求值。
+\origsolution
+当 $x\to0^+$ 时被积函数为 $O(|\ln x|)$；
+当 $x\to+\infty$ 时为 $O(\ln x/x^2)$，
+故两端均绝对可积。
+令 $x=at$，
+\[
+ I=\frac1a\int_0^\infty
+ \frac{\ln a+\ln t}{1+t^2}\,\mathrm dt.
+\]
+其中
+$\int_0^\infty \frac{\mathrm dt}{1+t^2}=\pi/2$；
+而
+$J=\int_0^\infty \frac{\ln t}{1+t^2}\,\mathrm dt=0$，
+因为代换 $t=1/u$ 将 $J$ 变为 $-J$，
+且该积分绝对收敛。
+故
+$\boxed{I=\frac{\pi\ln a}{2a}}$。
+% SOURCE-PART chapters/33-chapter3-improper-integrals-08-to-14.tex 354b9d06033798496975532ad7ff76ba5c815127
+% 蔡燧林《高等数学竞赛培训教程》第2版，第三章3.3例8--14。
+% 用户提供扫描PDF物理页128--133；原题与编校证明均为原生LaTeX。
+\subsection{反常积分：三角换元、幂对数比较与条件收敛}
+
+\origexample{8}{128--129}
+判断
+\[
+ I=\int_0^{+\infty}\frac{\mathrm dx}{1+x^4}
+\]
+的敛散性；若收敛，求其值。
+\origsolution
+被积函数在 $0$ 附近有界，在无穷远为
+$O(x^{-4})$，所以收敛。
+令 $x=1/t$，得
+\[
+ I=\int_0^\infty\frac{t^2}{1+t^4}\,\mathrm dt
+ =\frac12\int_0^\infty\frac{1+x^2}{1+x^4}\,\mathrm dx.
+\]
+注意
+\[
+ \frac{1+x^2}{1+x^4}
+ =\frac{1+x^{-2}}{x^2+x^{-2}}
+ =\frac{(x-x^{-1})'}{(x-x^{-1})^2+2}.
+\]
+令 $u=x-x^{-1}$，它从 $-\infty$ 增至 $+\infty$，
+于是
+\[
+ I=\frac12\int_{-\infty}^{+\infty}
+ \frac{\mathrm du}{u^2+2}
+ =\boxed{\frac{\pi}{2\sqrt2}}.
+\]
+
+\origexample{9}{129--130}
+设 $m,n$ 是正整数，讨论反常积分
+\[
+ \int_0^1\frac{\sqrt[m]{\ln^2(1-x)}}{\sqrt[n]{x}}
+ \,\mathrm dx
+\]
+的敛散性。
+\origsolution
+被积函数为
+$|\ln(1-x)|^{2/m}x^{-1/n}\ge0$。
+当 $x\to0^+$ 时，
+$|\ln(1-x)|\sim x$，故
+\[
+ \frac{|\ln(1-x)|^{2/m}}{x^{1/n}}
+ \sim x^{2/m-1/n}.
+\]
+因 $m,n\ge1$，指数
+$2/m-1/n>-1$，由 $p$ 型比较在 $0$ 附近收敛。
+当 $x\to1^-$，令 $t=1-x$，
+$x^{-1/n}$ 有界，而
+\[
+ \int_0^{1/2}|\ln t|^{2/m}\,\mathrm dt<\infty
+\]
+可由 $t=e^{-u}$ 换元得到。
+因此对一切正整数 $m,n$，原积分
+$\boxed{\text{收敛}}$。
+
+\origexample{10}{130--131}
+（1）证明
+$\displaystyle\int_0^\infty\frac{\sin x}{x}\,\mathrm dx$
+条件收敛（非绝对收敛）；
+（2）利用
+$\displaystyle\int_0^\infty\frac{\sin x}{x}\,\mathrm dx
+ =\pi/2$
+求
+$\displaystyle\int_0^\infty\frac{\sin^2x}{x^2}\,\mathrm dx$。
+\origsolution
+（1）在 $0$ 处 $\sin x/x\to1$，不存在奇性。
+在无穷远，$\int_0^R\sin x\,\mathrm dx=1-\cos R$
+有界，$1/x$ 单调趋零；
+由狄利克雷判别法，原积分收敛。
+另一方面，
+\[
+ \int_0^{N\pi}\frac{|\sin x|}{x}\,\mathrm dx
+ \ge\sum_{k=1}^{N-1}\frac1{(k+1)\pi}
+ \int_{k\pi}^{(k+1)\pi}|\sin x|\,\mathrm dx
+ =\sum_{k=1}^{N-1}\frac2{(k+1)\pi}\to\infty.
+\]
+故只能条件收敛。
+
+（2）对 $0<\varepsilon<R$ 分部积分：
+\[
+ \begin{aligned}
+ \int_\varepsilon^R\frac{\sin^2x}{x^2}\,\mathrm dx
+ &=-\left[\frac{\sin^2x}{x}\right]_\varepsilon^R
+ +\int_\varepsilon^R\frac{\sin2x}{x}\,\mathrm dx.
+ \end{aligned}
+\]
+边界项在 $\varepsilon\to0^+,R\to\infty$ 消失。
+令 $u=2x$，第二项趋于 $\pi/2$，所以
+$\boxed{\int_0^\infty(\sin x/x)^2\,\mathrm dx=\pi/2}$。
+
+\origexample{11}{131}
+若 $a\le x<\infty$ 时
+$f(x)\le h(x)\le g(x)$，并且
+$\int_a^\infty f(x)\,\mathrm dx$、
+$\int_a^\infty g(x)\,\mathrm dx$ 都收敛，
+证明 $\int_a^\infty h(x)\,\mathrm dx$ 也收敛。
+\origcomment
+按通常的反常黎曼积分定义，须另外假设 $h$ 在
+每个有限截断区间上可积，否则结论未必有意义。
+例如在 $a=0$ 时取 $f(x)=0,\ g(x)=e^{-x}$，
+$h(x)=e^{-x}\mathbf{1}_{\mathbb Q}(x)$。
+它满足逐点夹逼，但在任一正长度有限区间上
+不黎曼可积，故不能定义所述反常黎曼积分。
+若改用勒贝格积分，则应明确 $h$ 的可测性。
+\origsolution
+在所述局部可积性前提下，由不等式
+$0\le h-f\le g-f$，
+且右端的反常积分等于两个已收敛积分之差，
+故 $\int_a^\infty(g-f)$ 收敛。
+由非负函数的比较判别法，
+$\int_a^\infty(h-f)$ 收敛。
+再由
+$h=(h-f)+f$，
+得 $\int_a^\infty h$ 收敛。
+
+\origexample{12}{131--132}
+判断
+\[
+ \int_0^{+\infty}\frac{x+1}{x+2}\sin(x^2)\,\mathrm dx
+\]
+的敛散性；若收敛，判断绝对或条件收敛。
+\origsolution
+在 $0$ 处被积函数连续。无穷远时令 $u=x^2$，
+则
+\[
+ \int_1^R\frac{x+1}{x+2}\sin(x^2)\,\mathrm dx
+ =\frac12\int_1^{R^2}
+ \frac{\sqrt u+1}{\sqrt u+2}\frac{\sin u}{\sqrt u}\,\mathrm du.
+\]
+乘在 $\sin u$ 前的正因子
+$\frac{\sqrt u+1}{\sqrt u+2}u^{-1/2}$
+从某个 $u$ 起严格递减且趋于 $0$：
+令 $t=\sqrt u$，该函数为
+\[
+ \frac{t+1}{t(t+2)},\qquad
+ \frac{\mathrm d}{\mathrm dt}\frac{t+1}{t(t+2)}
+ =-\frac{t^2+2t+2}{t^2(t+2)^2}<0.
+\]
+故由狄利克雷判别法收敛。
+又因为对 $x\ge0$，
+$(x+1)/(x+2)\ge1/2$，所以
+\[
+ \int_0^\infty\left|\frac{x+1}{x+2}\sin(x^2)\right|
+ \mathrm dx\ge\frac12\int_0^\infty|\sin(x^2)|\,\mathrm dx.
+\]
+令 $u=x^2$ 后，右端为
+$\frac14\int_0^\infty|\sin u|u^{-1/2}\mathrm du$，
+对每个整数 $k\ge1$，有
+\[
+ \int_{k\pi}^{(k+1)\pi}\frac{|\sin u|}{\sqrt u}\,\mathrm du
+ \ge\frac{2}{\sqrt{(k+1)\pi}}.
+\]
+右侧求和为发散的 $p=1/2$ 级数，
+因此绝对值积分发散。
+故原积分 $\boxed{\text{条件收敛}}$。
+
+\origexample{13}{132}
+设 $0<f(x)<1$（$x\ge0$），且
+$\int_0^\infty f(x)\mathrm dx$ 和
+$\int_0^\infty xf(x)\mathrm dx$ 都收敛。
+证明
+\[
+ \int_0^\infty xf(x)\,\mathrm dx
+ >\frac12\left(\int_0^\infty f(x)\,\mathrm dx\right)^2.
+\]
+\origsolution
+记 $A=\int_0^\infty f(x)\,\mathrm dx>0$。
+利用 $x\ge A$ 以及 $f(x)>0$，
+\[
+ \begin{aligned}
+ \int_0^\infty xf(x)\,\mathrm dx
+ &=\int_0^Axf(x)\,\mathrm dx+\int_A^\infty xf(x)\,\mathrm dx\\
+ &\ge\int_0^Axf(x)\,\mathrm dx+
+ A\int_A^\infty f(x)\,\mathrm dx\\
+ &=\int_0^Axf(x)\,\mathrm dx+
+ A\left(A-\int_0^Af(x)\,\mathrm dx\right)\\
+ &=A^2-\int_0^A(A-x)f(x)\,\mathrm dx\\
+ &>A^2-\int_0^A(A-x)\,\mathrm dx
+ =\frac{A^2}{2}.
+ \end{aligned}
+\]
+最后一个严格不等号利用 $f(x)<1$ 和 $A>0$。
+
+\origexample{14}{132--133}
+设 $f\in C^1[0,+\infty)$，
+$f(0)>0$、$f'(x)\ge0$。
+若
+$\int_0^\infty\frac{\mathrm dx}{f(x)+f'(x)}$
+收敛，证明
+$\int_0^\infty\frac{\mathrm dx}{f(x)}$ 也收敛。
+\origsolution
+由单调性 $f(x)\ge f(0)>0$。
+对任意 $R>0$，
+\[
+ \begin{aligned}
+ 0&\le\int_0^R\left(\frac1{f(x)}
+ -\frac1{f(x)+f'(x)}\right)\mathrm dx\\
+ &=\int_0^R\frac{f'(x)}
+ {f(x)[f(x)+f'(x)]}\,\mathrm dx\\
+ &\le\int_0^R\frac{f'(x)}{f(x)^2}\,\mathrm dx
+ =\frac1{f(0)}-\frac1{f(R)}
+ \le\frac1{f(0)}.
+ \end{aligned}
+\]
+所以
+\[
+ \int_0^R\frac{\mathrm dx}{f(x)}
+ \le\int_0^R\frac{\mathrm dx}{f(x)+f'(x)}
+ +\frac1{f(0)}.
+\]
+左端随 $R$ 单调增加且一致有界，
+故反常积分收敛。

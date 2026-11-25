@@ -1,0 +1,1202 @@
+% SOURCE-PART chapters/53-deep-proof-audit-15.tex bf04740d76e0c3bf8e63452e958ab9fbdaf1acdb
+% 蔡燧林《高等数学竞赛培训教程（第2版）》15则已录题号的原创严格补证。
+% 保持原题数183例+147练不变；本文件不含\origexample / 原书新题号。
+\section{原有十五题的严格补证与疑点说明}
+\noindent\textbf{编校声明：}
+本节只加强仓库中已有题目的证明和条件审计；
+原教材扫描本在本批不可重新核对，绝不按此附录增加原书题号。
+
+% QC-PROOF: cai-c1-ex9
+\subsection*{补证1：第一章习题9（阶乘根式与端点反常积分）}
+记
+\[
+ A_n=\frac{(n!)^{1/n}}n,\qquad
+ \ln A_n=\frac1n\sum_{k=1}^n\ln(k/n).
+\]
+由于 $\ln t$ 在 $(0,1]$ 严格递增，
+对于每个 $k\ge2$，
+\[
+ \int_{(k-1)/n}^{k/n}\ln t\,\mathrm dt
+ \le\frac1n\ln(k/n)
+ \le\int_{k/n}^{(k+1)/n}\ln t\,\mathrm dt
+\]
+（最后一项只在 $k\le n-1$ 采用）。
+更简洁的统一估计是利用右端点黎曼和：
+\[
+ \int_0^1\ln t\,\mathrm dt
+ \le\frac1n\sum_{k=1}^n\ln(k/n)
+ \le\int_{1/n}^{1+1/n}\ln t\,\mathrm dt.
+\]
+右端积分虽跨过 $1$，但单调性仍保证不等式。
+两端积分都趋于 $\int_0^1\ln t\,dt=-1$；
+右端与该积分的差来自长度 $O(1/n)$ 的端部，
+其中 $\int_0^{1/n}|\ln t|\,dt
+ =(1+\ln n)/n\to0$。
+故 $\ln A_n\to-1$，因此
+\[
+ \boxed{A_n\to e^{-1}}.
+\]
+普通连续函数的黎曼和定理不能直接套用于
+在零点无界的 $\ln t$；以上比较补足了端点处理。
+
+% QC-PROOF: cai-c1-ex26
+\subsection*{补证2：第一章习题26（牛顿迭代与望远镜型和）}
+给定 $x_1>0$，
+\[
+ x_{n+1}=\frac12\left(x_n+\frac1{x_n}\right).
+\]
+AM--GM 表明 $x_2\ge1$，
+并且从 $n\ge2$ 起 $x_n\ge1$，且
+\[
+ x_{n+1}-1=\frac{(x_n-1)^2}{2x_n}\ge0,\qquad
+ x_n-x_{n+1}=\frac{x_n^2-1}{2x_n}\ge0.
+\]
+因此 $\{x_n\}_{n\ge2}$ 递减下有界，极限
+$\ell\ge1$ 满足 $\ell=(\ell+\ell^{-1})/2$，
+故 $\ell=1$。
+对题设部分和
+\[
+ S_N=\sum_{n=1}^N\left(1-\frac{x_{n+1}}{x_n}\right)
+\]
+第一项只是一个有限常数；对 $n\ge2$，
+因 $x_n\ge1$，
+\[
+ 0\le1-\frac{x_{n+1}}{x_n}
+ =\frac{x_n-x_{n+1}}{x_n}
+ \le x_n-x_{n+1}.
+\]
+所以
+\[
+ 0\le\sum_{n=2}^N\left(1-\frac{x_{n+1}}{x_n}\right)
+ \le x_2-x_{N+1}\le x_2-1.
+\]
+后段部分和单调有界，因而整个 $S_N$ 收敛。
+即使 $x_1<1$ 导致首项可能为负，也完全不影响收敛性。
+
+% QC-PROOF: cai-c1-ex37
+\subsection*{补证3：第一章习题37（复合函数发散的量词）}
+设 $f:\mathbb R\to\mathbb R$ 连续。
+若 $|f(f(x))|\to\infty$（$x\to+\infty$），
+则必有 $|f(x)|\to\infty$。
+事实上若后者不成立，就存在 $M>0$ 和
+$x_j\to+\infty$ 使 $|f(x_j)|\le M$。
+连续函数 $f$ 在紧区间 $[-M,M]$ 上有界，
+于是 $f(f(x_j))$ 有界，与假设矛盾。
+但这只能推出 $f(x)$ 的\emph{绝对值}趋于无穷大，
+不能推出 $f(x)\to+\infty$。
+反例是 $f(x)=-x$：
+\[
+ f(f(x))=x\to+\infty,\qquad f(x)=-x\to-\infty.
+\]
+所以如果原题第二问声称
+$f(f(x))\to+\infty$ 必推出 $f(x)\to+\infty$，
+则在当前转录条件下命题\textbf{不成立}。
+保留此反例，等待能再次核验原扫描时检查是否漏抄必要条件。
+
+% QC-PROOF: cai-c1-ex40
+\subsection*{补证4：第一章习题40（固定步长介值法的边界）}
+已知 $f\in C[0,1]$ 且 $f(0)=f(1)$。
+当整数 $n\ge2$ 时设 $h=1/n$，
+在 $[0,1-h]$ 定义
+$G(x)=f(x)-f(x+h)$。
+其网格采样满足
+\[
+ \sum_{k=0}^{n-1}G(kh)
+ =\sum_{k=0}^{n-1}[f(kh)-f((k+1)h)]
+ =f(0)-f(1)=0.
+\]
+如果存在 $k\ge1$ 使 $G(kh)=0$，
+则 $x=kh\in(0,1)$ 已满足结论。
+否则 $G(h),\ldots,G((n-1)h)$ 均非零，
+若它们不全同号，可在两个网格点之间应用介值定理；
+如果它们全同号，则总和为零强迫 $G(0)$
+取相反符号，也由介值定理给出一个
+$x\in(0,1-h)$ 的零点。
+因此对每个 $n\ge2$ 结论正确。
+但当 $n=1$ 时，任意 $x\in(0,1)$ 都使
+$x+1>1$，超出 $f$ 的定义域 $[0,1]$。
+所以若原题确写「任意正整数 $n$」，
+需在题面明确排除 $n=1$ 或改写定义域。
+这一点属于\emph{定义不完整}，不是已有证明能修复的结论。
+
+% QC-PROOF: cai-c1-ex42
+\subsection*{补证5：第一章习题42（先 $m$ 后 $n$ 的嵌套极限）}
+令 $a_n(x)=\lim_{m\to\infty}[\cos(n!x)]^m$，
+其中内极限只在存在时定义。
+当 $x/\pi$ 是无理数时，对每个 $n$ 都有
+$\cos(n!x)\ne\pm1$，因此 $|\cos(n!x)|<1$
+且 $a_n(x)=0$。于是外层极限为 $0$。
+当 $x/\pi=p/q$ 为有理数（$p\in\mathbb Z$、
+$q\in\mathbb N^*$）时，
+对充分大的 $n$，$n!p/q$ 为\emph{偶整数}，
+因此 $\cos(n!x)=1$、$a_n(x)=1$；
+即使较小的有限个 $n$ 恰出现 $\cos(n!x)=-1$
+使内层极限不定义，它们不影响外层
+$n\to\infty$ 的最终尾段极限。
+故按「在充分大 $n$ 上有定义」的标准极限约定，
+\[
+ \boxed{f(x)=
+ \begin{cases}1,&x/\pi\in\mathbb Q,\\
+ 0,&x/\pi\notin\mathbb Q.\end{cases}}
+\]
+且 $\varphi(x)=x f(x)$ 只在 $x=0$ 连续。
+若题设另外要求内层极限\emph{对每个正整数 $n$}
+都存在，则必须额外说明有限个出现 $-1$ 的点
+如何处置，不能无条件称全部内层序列均有定义。
+
+% QC-PROOF: cai-c2-ex11
+\subsection*{补证6：第二章2.2节例11（严格凸性与严格切线不等式）}
+对于可导函数 $f$，严格凸性所蕴含的
+切线严格不等式可直接从中点严格凸性证明，
+不必把非严格极限直接称为严格极限。
+固定 $x_0\ne x$，置 $z=(x+x_0)/2$。
+可导凸函数的一般切线不等式说明
+\[
+ f'(x_0)(z-x_0)\le f(z)-f(x_0).
+\]
+而严格凸性给出
+$f(z)<[f(x)+f(x_0)]/2$。
+合并得到
+\[
+ \frac12f'(x_0)(x-x_0)
+ <\frac12[f(x)-f(x_0)],
+\]
+即
+\[
+ \boxed{f(x)>f(x_0)+f'(x_0)(x-x_0)}.
+\]
+反过来，把这个严格切线不等式先后
+取 $(x_0,x)=(u,v)$、$(v,u)$，相加即得
+$(f'(v)-f'(u))(v-u)>0$。
+再由严格单调的 $f'$、左右割线斜率比较，
+推出任意内部加权点的严格 Jensen 不等式。
+故三种刻画之间的每个「严格」号都有独立依据。
+
+% QC-PROOF: cai-c2-ex65
+\subsection*{补证7：第二章习题65（拉格朗日中值点的极限）}
+原题假设 $n\ge3$、
+$f''(x_0)=\cdots=f^{(n-1)}(x_0)=0$、
+$f^{(n)}(x_0)\ne0$。
+从
+\[
+ f(x_0+h)-f(x_0)=h f'(x_0+\theta(h)h),
+ \qquad0<\theta(h)<1,
+\]
+由 Peano 公式分开展开左右两边：
+\[
+ f'(x_0)+\frac{f^{(n)}(x_0)}{n!}h^{n-1}
+ +o(h^{n-1})
+ =f'(x_0)+
+ \frac{f^{(n)}(x_0)}{(n-1)!}
+ [\theta(h)h]^{n-1}
+ +o(h^{n-1}).
+\]
+右侧的最后一个 $o(h^{n-1})$ 的确\emph{一致}：
+写为 $[\theta h]^{n-1}\rho(\theta h)$，
+其中 $\rho(t)\to0$ 且 $0<\theta<1$，
+便有绝对值不超过
+$|h|^{n-1}\sup_{|t|\le|h|}|\rho(t)|$。
+消去非零首系数后，
+\[
+ \theta(h)^{n-1}\longrightarrow\frac1n,
+ \qquad
+ \boxed{\theta(h)\longrightarrow n^{-1/(n-1)}}.
+\]
+即使中值点不是唯一的，该极限也对
+\emph{任意一种满足中值等式的选取}成立。
+
+% QC-PROOF: cai-c2-ex68
+\subsection*{补证8：第二章习题68（不要求 $f$ 单调的分层中值法）}
+设 $f\in C[0,1]$、$(0,1)$ 可导、
+$f(0)=0,f(1)=1$，但\textbf{不假设} $f$ 单调。
+对 $i=1,\ldots,n-1$，
+可按从左至右的\emph{首次到达}顺序
+递归选取 $t_i$ 使
+\[
+ 0=t_0<t_1<\cdots<t_{n-1}<t_n=1,
+ \qquad f(t_i)=i/n.
+\]
+更严格地，给定 $t_{i-1}$ 后，由 $f(1)=1>i/n$
+和 $f(t_{i-1})=(i-1)/n<i/n$，
+集合
+$\{t\in[t_{i-1},1]:f(t)=i/n\}$
+闭且非空，可选其最小元 $t_i>t_{i-1}$。
+对每个 $[t_{i-1},t_i]$ 使用中值定理，
+得互异的 $x_i\in(t_{i-1},t_i)$，并满足
+\[
+ f'(x_i)=\frac{1/n}{t_i-t_{i-1}}>0.
+\]
+故
+\[
+ \boxed{\sum_{i=1}^n\frac1{f'(x_i)}
+ =n\sum_{i=1}^n(t_i-t_{i-1})=n}.
+\]
+本证明容许 $f$ 在这些点之间任意振荡，
+没有暗中增加单调条件。
+
+% QC-PROOF: cai-c3-ex20
+\subsection*{补证9：第三章3.2节例20（仅二阶可导的求积余项）}
+令 $m=(a+b)/2$、$h=(b-a)/2$，
+且 $\Phi(x)=\int_m^x f(t)\,\mathrm dt$。
+在 $m$ 向 $m+h$ 与 $m-h$ 分别应用
+三阶拉格朗日型余项：
+\[
+ \begin{aligned}
+ \Phi(m+h)&=hf(m)+\frac{h^2}2f'(m)
+                 +\frac{h^3}6 f''(\xi_+),\\
+ \Phi(m-h)&=-hf(m)+\frac{h^2}2f'(m)
+                 -\frac{h^3}6 f''(\xi_-).
+ \end{aligned}
+\]
+相减得
+\[
+ \int_a^b f
+ =(b-a)f(m)+\frac{h^3}6
+ [f''(\xi_+)+f''(\xi_-)].
+\]
+由于 $f''$ 是 $f'$ 的导函数，具有 Darboux
+介值性质；故二值均值亦为某内点
+$f''(\xi)$，中点余项系数成为
+$h^3/3=(b-a)^3/24$。
+梯形公式可由
+\[
+ Q(x)=\int_a^xf(t)\,\mathrm dt
+ -\frac{x-a}{2}[f(a)+f(x)]-k(x-a)^3,
+\]
+其中 $k$ 调整成 $Q(b)=0$，而
+$Q(a)=Q'(a)=0$。
+在 $[a,b]$、$[a,c]$ 连续两次使用罗尔定理，
+得到内点 $\eta$ 满足
+\[
+ 0=Q''(\eta)=-(\eta-a)
+ \left[\frac12f''(\eta)+6k\right].
+\]
+于是 $k=-f''(\eta)/12$，回代就是原题
+梯形求积余项。此法\emph{未要求 $f''$ 连续}；
+中点公式需要的均值存在性由 Darboux 性质确保。
+
+% QC-PROOF: cai-c3-ex25
+\subsection*{补证10：第三章3.2节例25（柯西核的近似单位）}
+记
+\[
+ I_\varepsilon=\int_{-1}^1
+ \frac{\varepsilon\varphi(x)}{\varepsilon^2+x^2}\,\mathrm dx
+\quad(\varepsilon>0),
+\qquad \varphi\in C[-1,1].
+\]
+常数部分满足
+\[
+ \int_{-1}^1\frac{\varepsilon}{\varepsilon^2+x^2}\,\mathrm dx
+ =2\arctan(1/\varepsilon)\to\pi.
+\]
+固定 $\eta>0$，由 $\varphi$ 在 $0$ 连续，
+取 $\delta\in(0,1)$ 使
+$|x|<\delta\Rightarrow|\varphi(x)-\varphi(0)|<\eta$。
+对误差 $R_\varepsilon$ 按 $|x|<\delta$、
+$\delta\le|x|\le1$ 分裂积分，则
+\[
+ |R_\varepsilon|
+ \le\pi\eta+
+ 2\varepsilon
+ \|\varphi-\varphi(0)\|_\infty
+ \int_{\delta}^1\frac{\mathrm dx}{x^2}
+ \le\pi\eta+
+ \frac{2\varepsilon}{\delta}
+ \|\varphi-\varphi(0)\|_\infty.
+\]
+先令 $\varepsilon\to0$，后令 $\eta\to0$，
+得到 $\boxed{I_\varepsilon\to\pi\varphi(0)}$。
+仅仅说「核趋于 Dirac 函数」并不是
+严格极限证明；上述估计明确给出所需的两段控制。
+
+% QC-PROOF: cai-c3-ex12-improper
+\subsection*{补证11：第三章3.3节例12（条件收敛而非绝对收敛）}
+原积分为
+\[
+ \int_0^\infty\frac{x+1}{x+2}\sin(x^2)\,\mathrm dx.
+\]
+近零点被积函数连续。
+对 $x\ge1$ 令 $u=x^2$，得
+\[
+ \frac12\int_1^\infty
+ q(u)\sin u\,\mathrm du,\qquad
+ q(u)=\frac{\sqrt u+1}{\sqrt u(\sqrt u+2)}.
+\]
+写 $t=\sqrt u$，函数
+$(t+1)/[t(t+2)]$ 的导数为
+$-(t^2+2t+2)/[t^2(t+2)^2]<0$，
+故 $q$ 最终递减趋零，狄利克雷判别法给出收敛。
+对于绝对值，利用 $(x+1)/(x+2)\ge1/2$，
+其绝对积分不小于
+\[
+ \frac14\int_1^\infty\frac{|\sin u|}{\sqrt u}\,\mathrm du
+ \ge\frac14\sum_{k=1}^\infty
+ \frac1{\sqrt{(k+1)\pi}}
+ \int_{k\pi}^{(k+1)\pi}|\sin u|\,\mathrm du.
+\]
+右侧等于正常数乘
+$\sum_{k\ge1}(k+1)^{-1/2}=+\infty$。
+所以积分恰是\textbf{条件收敛}。
+这里必须分别论证普通积分与绝对值积分，
+不能从振荡因子存在就直接推出条件收敛。
+
+% QC-PROOF: cai-c4-ex9
+\subsection*{补证12：第四章4.2节例9（退化二阶方程的双侧积分常数）}
+原方程
+$x^2f''-(f')^2=x^2/4$ 在 $x=0$ 给出
+$f'(0)=0$。
+在每一非零半轴上令 $u(x)=f'(x)/x$，则
+\[
+ x u'=(u-\tfrac12)^2.
+\]
+其常值解 $u\equiv1/2$ 及所有非常值解为
+\[
+ u=\frac12-\frac1{C_\pm+\ln|x|}.
+\]
+若要求在整个 $(-a,a)$ 上无极点，
+每侧有限参数都必须满足
+$C_\pm\le-\ln a$；常值解可单独记为
+$C_\pm=\infty$。
+令
+\[
+ h(x)=
+ \begin{cases}
+ x/(C_++\ln x),&x>0,\ C_+<\infty,\\
+ x/(C_-+\ln(-x)),&x<0,\ C_-<\infty,\\
+ 0,&x=0\text{ 或对应参数为 }\infty.
+ \end{cases}
+\]
+则全体 $C^2(-a,a)$ 解为
+\[
+ \boxed{f(x)=C_0+\frac{x^2}{4}-\int_0^x h(t)\,\mathrm dt}.
+\]
+因为 $h(x)=o(x)$、$h'(x)\to0$（$x\to0^\pm$），
+该式在零点有连续二阶导数，并满足
+$f'(0)=0,f''(0)=1/2$。
+反之，每侧的 Riccati 型一阶降阶已穷尽所有支，
+所以 $C_+$ 与 $C_-$ \emph{确实可以互不相等}。
+只给同一个参数 $C$ 会遗漏合法的跨零点解。
+
+% QC-PROOF: cai-c4-ex3-periodic
+\subsection*{补证13：第四章4.3节例3（周期解的 monodromy 分类）}
+对周期 $T>0$ 的连续函数 $f,g$，考虑
+$y'=g(x)y+f(x)$。
+令 $G(x)=\int_0^xg$、
+$A=G(T)$、
+$J=\int_0^Te^{-G(t)}f(t)\,\mathrm dt$。
+全部解写为
+\[
+ y(x)=e^{G(x)}
+ \left[y_0+\int_0^xe^{-G(t)}f(t)\,\mathrm dt\right].
+\]
+经过一个周期后的初值变换是
+\[
+ y(T)=e^A(y_0+J),
+\]
+因此周期边界方程为
+$(1-e^A)y_0=e^A J$。
+若 $A\ne0$，有唯一初值，故唯一周期解；
+若 $A=0,J=0$，任意初值均满足，故所有解都周期；
+若 $A=0,J\ne0$，无初值满足，故一个也没有。
+由于系数 $T$ 周期，初值唯一性还保证
+$y(T)=y(0)$ 足以推出 $y(x+T)=y(x)$ 对全体 $x$ 成立。
+这完成了三个情况的必要性和充分性，而非仅给示例。
+
+% QC-PROOF: cai-c4-ex4-bounded
+\subsection*{补证14：第四章4.3节例4（整个实轴唯一有界解）}
+当 $|f(x)|\le M$、$f\in C(\mathbb R)$ 时，
+方程 $y'+y=f$ 的所有解为
+$y(x)=e^{-x}[C+\int_0^xe^tf(t)\,\mathrm dt]$。
+令
+\[
+ C_*=\int_{-\infty}^0e^tf(t)\,\mathrm dt,
+\]
+该积分绝对收敛，因为
+$|e^tf(t)|\le Me^t$ 于 $t\le0$。
+对应解为
+\[
+ y_*(x)=e^{-x}\int_{-\infty}^xe^tf(t)\,\mathrm dt,
+ \qquad |y_*(x)|\le M.
+\]
+任意其他解与之差为 $(C-C_*)e^{-x}$。
+若 $C\ne C_*$，当 $x\to-\infty$ 时此差无界；
+因 $y_*$ 有界，其和也无界。
+所以唯一的全实轴有界解恰为 $y_*$。
+若只研究 $[0,\infty)$，任意 $Ce^{-x}$
+却都保持有界，唯一性就失效；
+这说明「整个实轴」是不可删除的题设条件。
+
+% QC-PROOF: cai-c4-ex7-green
+\subsection*{补证15：第四章4.3节例7（稳定二阶方程的 Green 核）}
+考虑 $y''+5y'+4y=f(x)$，$x\ge a$，
+其中 $f$ 连续且 $|f(x)|\le M$。
+齐次特征根为 $-1$ 和 $-4$，
+因而任意解可表示为
+\[
+ y(x)=Ae^{-(x-a)}+Be^{-4(x-a)}
+ +\int_a^xK(x-t)f(t)\,\mathrm dt,
+\]
+其中
+\[
+ K(s)=\frac{e^{-s}-e^{-4s}}3
+ \quad(s\ge0).
+\]
+核满足 $K(0)=0$、$K'(0)=1$，
+且对 $s>0$ 有 $K''+5K'+4K=0$，
+所以该卷积确实是零初值的特解。
+又 $K(s)\ge0$，
+\[
+ \int_0^\infty K(s)\,\mathrm ds
+ =\frac13\left(1-\frac14\right)=\frac14.
+\]
+因此
+\[
+ \left|\int_a^xK(x-t)f(t)\,\mathrm dt\right|
+ \le M\int_0^{x-a}K(s)\,\mathrm ds\le\frac M4.
+\]
+两个齐次指数衰减项同样有界，所以原方程的
+\emph{每一个}解在半轴 $[a,\infty)$ 上都有界。
+% SOURCE-PART chapters/54-additional-proof-audit-6.tex a0596d2295ce19a09a09b28df009cebfe7d3601b
+% 蔡燧林第2版：6份既有原题的独立补证，不能算新原题号。
+\section{原有六题的第二组严格补证}
+\noindent\textbf{口径：}以下证明对应已录入原题，
+增强必要的数学推导与条件，未扩充原书题号清单。
+
+% QC-PROOF: cai-c1-ex9-root
+\subsection*{补证16：第一章连续性例9（正根的单调性与极限）}
+令
+\[
+ P_n(x)=x+x^2+\cdots+x^n-1,\qquad n\ge2.
+\]
+在 $x\ge0$ 上有 $P_n'(x)=1+2x+\cdots+nx^{n-1}>0$，
+且 $P_n(0)=-1$、$P_n(1)=n-1>0$，
+所以存在唯一正根 $r_n\in(0,1)$。
+在该根处
+\[
+ P_{n+1}(r_n)=P_n(r_n)+r_n^{n+1}=r_n^{n+1}>0.
+\]
+而 $P_{n+1}$ 严格递增，故 $r_{n+1}<r_n$。
+于是 $r_n$ 单调下降且下有界，设极限为
+$L\in[0,r_2]\subset[0,1)$。
+又因 $r_n\le r_2<1$，有
+$0\le r_n^n\le r_2^n\to0$。
+利用根方程的有限几何和形式，
+\[
+ 1=\sum_{k=1}^nr_n^k
+ =\frac{r_n(1-r_n^n)}{1-r_n},
+\]
+令 $n\to\infty$ 得
+$1=L/(1-L)$，因此
+$\boxed{L=1/2}$。
+此处对 $r_n^n$ 使用统一上界 $r_2^n$，
+避免未经证明便断言可变底数的幂趋于零。
+
+% QC-PROOF: cai-c2-ex50-roots
+\subsection*{补证17：第二章习题50（严格凸函数实根的准确个数）}
+设 $f\in C^2(\mathbb R)$、$f''>0$、
+$f(0)<0$。首先严格凸性保证
+$f$ 在任意三个不同零点
+$r_1<r_2<r_3$ 的中间点必须满足
+\[
+ f(r_2)<
+ \frac{r_3-r_2}{r_3-r_1}f(r_1)
+ +\frac{r_2-r_1}{r_3-r_1}f(r_3)=0,
+\]
+与 $f(r_2)=0$ 矛盾，故\emph{至多两个}零点。
+
+其次证明必有零点。若无零点，则连续性与
+$f(0)<0$ 迫使 $f(x)<0$ 对所有实数成立，
+即 $f$ 在整条实轴有上界 $0$。
+但严格凸性意味着 $f'$ 严格递增。
+若某点 $f'(x_0)>0$，则当 $x\ge x_0$，
+$f'(x)\ge f'(x_0)>0$，由中值定理
+$f(x)\to+\infty$（$x\to+\infty$）；
+若某点 $f'(x_0)<0$，则对 $x\le x_0$，
+$f'(x)\le f'(x_0)<0$，使
+$f(x)\to+\infty$（$x\to-\infty$）。
+而 $f'$ 不可能处处为零，所以都导致矛盾。
+从而\emph{至少有一个}实零点。
+
+若恰有两个零点 $r_1<r_2$，
+严格凸性给出 $f<0$ 于 $(r_1,r_2)$，
+而两侧均有 $f>0$（由割线斜率严格递增）。
+因 $f(0)<0$，只能
+$\boxed{r_1<0<r_2}$。
+
+% QC-PROOF: cai-c3-ex2-area
+\subsection*{补证18：第三章3.1节例2（面积函数的统一闭式）}
+设 $D=[0,1]^2$，
+$S(t)=\mathrm{area}\{(u,v)\in D:u+2v\le t\}$，
+$t\ge0$。记正部 $z_+=\max\{z,0\}$。
+沿 $u$ 方向积分、或看作区间卷积的分布函数，
+可统一写为
+\[
+ \boxed{S(t)=\frac14
+ \left[t_+^2-(t-1)_+^2-(t-2)_+^2+(t-3)_+^2\right]}.
+\]
+当 $0\le t\le1$，只有第一项；
+当 $1<t\le2$，再扣除越过右边界 $u=1$ 的三角形；
+当 $2<t\le3$，继续扣除越过上边界 $v=1$ 的三角形；
+$t\ge3$ 时四项抵消到 $S(t)=1$。
+逐段对 $S$ 积分，得到无需多次拼接常数的统一表达：
+\[
+ \boxed{\int_0^xS(t)\,\mathrm dt
+ =\frac1{12}
+ \left[x_+^3-(x-1)_+^3-(x-2)_+^3+(x-3)_+^3\right]},
+ \qquad x\ge0.
+\]
+例如当 $x\ge3$，括号严格化为 $12x-18$，
+故表达式是 $x-3/2$，与整个正方形全被包含后的
+线性增长完全一致。正部表达式亦保证各转折点的
+函数值和一阶导数按几何意义自然拼接。
+
+% QC-PROOF: cai-c3-ex19-moment
+\subsection*{补证19：第三章3.2节例19（严格最大模界与中间值）}
+设 $f\in C[0,1]$ 且
+\[
+ \int_0^1f(x)\,\mathrm dx=0,\qquad
+ \int_0^1xf(x)\,\mathrm dx=1.
+\]
+记 $M=\max_{[0,1]}|f|$。由于零阶矩为零，
+\[
+ \begin{aligned}
+ 1&=\left|\int_0^1(x-\tfrac12)f(x)\,\mathrm dx\right|\\
+ &\le\int_0^1|x-\tfrac12|\,|f(x)|\,\mathrm dx
+ \le M\int_0^1|x-\tfrac12|\,\mathrm dx
+ =\frac M4.
+ \end{aligned}
+\]
+所以 $M\ge4$。要证明\emph{严格}大于，
+注意积分条件说明 $f$ 必在区间内取正值与负值，
+否则若 $f\ge0$ 或 $f\le0$，
+积分为零只可能 $f\equiv0$，与一阶矩为1矛盾。
+因 $f$ 连续，存在内点 $c$ 满足 $f(c)=0$。
+取 $c$ 的非退化小邻域 $J$，
+有 $|f(x)|<M$ 于 $J$；
+权函数 $|x-1/2|$ 除至多一个点外严格为正，
+所以最后一条积分不等式\emph{严格}，
+推出 $M>4$。
+由连续函数 $|f|$ 在零点 $c$ 取值0、
+在某点取值 $M>4$，介值定理进一步给出
+$\boxed{\exists x_0:\ |f(x_0)|=4}$。
+不能仅由 $M\ge4$ 草率声称一定存在
+模值\emph{严格大于}4的点。
+
+% QC-PROOF: cai-c3-ex14-tailed
+\subsection*{补证20：第三章3.3节例14（比较反常积分的缺口）}
+已知 $f\in C^1[0,\infty)$、$f(0)>0$、
+$f'(x)\ge0$，且
+$\int_0^\infty [f(x)+f'(x)]^{-1}\,\mathrm dx$ 收敛。
+因 $f(x)\ge f(0)>0$，所有分母均正。
+对任意 $R>0$，
+\[
+ \begin{aligned}
+ 0&\le\int_0^R\left[\frac1{f(x)}
+ -\frac1{f(x)+f'(x)}\right]\mathrm dx\\
+ &=\int_0^R\frac{f'(x)}
+ {f(x)[f(x)+f'(x)]}\,\mathrm dx\\
+ &\le\int_0^R\frac{f'(x)}{f(x)^2}\,\mathrm dx\\
+ &=\frac1{f(0)}-\frac1{f(R)}
+ \le\frac1{f(0)}.
+ \end{aligned}
+\]
+从而
+\[
+ 0\le\int_0^R\frac{\mathrm dx}{f(x)}
+ \le\int_0^R\frac{\mathrm dx}{f(x)+f'(x)}
+ +\frac1{f(0)}.
+\]
+右侧对全部 $R$ 有一致上界，
+左侧随 $R$ 单调不减，故极限存在且有限，
+\[
+ \boxed{\int_0^\infty\frac{\mathrm dx}{f(x)}<\infty}.
+\]
+本结论并非简单因为 $f+f'\ge f$ 就可推出：
+后一个不等式只给
+$1/(f+f')\le1/f$，方向不足以直接使用比较判别。
+上述导数积分补项是必要的关键论证。
+
+% QC-PROOF: cai-c4-ex8-zero
+\subsection*{补证21：第四章4.1节例8（零解不能与非零解拼接）}
+考虑
+\[
+ y y''-(y')^2=y^4
+\]
+的实值 $C^2$ 解。恒零函数确为一个解。
+在任一非零连通分支上，令
+$u=y'/y$、$w=1/y$，
+方程推出
+$u'=y^2$，故
+\[
+ (u^2-y^2)'=0.
+\]
+存在常数 $\lambda$ 使
+$u^2-y^2=\lambda$。
+改用 $w$ 即有
+$(w')^2-\lambda w^2=1$；
+而原式直接给
+$(w')^2-ww''=1$。相减，利用 $w\ne0$，
+得到 $w''=\lambda w$。
+所以 $w$ 在该分支上是\emph{常系数线性方程}
+的解，必形如双曲函数、线性函数或三角函数的
+有限线性组合，无法在有限 $x_*$ 发散。
+若该分支有某个有限零值端点 $x_*$，
+由于 $y(x)\to0$，
+便会有 $|w(x)|=|1/y(x)|\to+\infty$，
+与上述线性方程解的有限延拓矛盾。
+因此在任意连通区间上，一个 $C^2$ 解要么恒零，
+要么始终非零，不能把两种分支在有限点拼接。
+非零解须同时满足
+$w''=\lambda w$ 和
+$(w')^2-\lambda w^2=1$，
+不能只解线性方程而忽略限制解幅度的第一积分。
+% SOURCE-PART chapters/55-chapter2-rigorous-audit-20.tex 2a8585230b7b2537974a6dce96850f6e6679f708
+% 蔡燧林（第2版）第二章20道既有例题的高密度原创证明补强。
+% 未新转录任何教材源题；例题数量仍为183，章末习题147。
+\section{第二章已有二十道题的严格推导补全}
+\noindent\textbf{校勘说明：}所列各例的题面已见此前
+章节文件，本节仅补齐常被省略的中值、极值、极限
+及唯一性论证；原扫描本轮不可复核，不主张新增源书题号。
+
+% QC-PROOF: cai-topic2-ex13
+\subsection*{补证22：第二章§2.2例13，对称幂乘积的严格最大值}
+对 $x>0$ 设
+\[
+ \varphi(x)=x\ln(1+1/x)+x^{-1}\ln(1+x)-\ln4.
+\]
+注意 $\varphi(1/x)=\varphi(x)$，
+所以仅需考察 $0<x\le1$。
+求导得
+\[
+ \varphi(1)=\varphi'(1)=0,\qquad
+ \varphi''(x)=\frac2{x^3}
+ \left[\ln(1+x)-\frac{x(2x+1)}{(1+x)^2}\right].
+\]
+令括号为 $\psi(x)$，有
+$\psi(0^+)=0$，且
+\[
+ \psi'(x)=\frac{x(x-1)}{(1+x)^3}<0
+ \quad(0<x<1).
+\]
+故 $\varphi''(x)<0$ 于 $(0,1)$；
+由 $\varphi'(1)=0$，知 $\varphi'(x)>0$，
+于是 $\varphi(x)<\varphi(1)=0$。
+指数化并使用 $x\leftrightarrow1/x$ 对称性，
+得到
+\[
+ \boxed{(1+1/x)^x(1+x)^{1/x}\le4},
+\]
+且等号仅在 $x=1$ 取到。
+
+% QC-PROOF: cai-topic2-ex14
+\subsection*{补证23：第二章§2.2例14，对数平方导数的定量下界}
+令 $F(x)=(\ln x)^2$，
+在 $e<x<e^2$ 有
+\[
+ F'(x)=\frac{2\ln x}{x},\qquad
+ F''(x)=\frac{2(1-\ln x)}{x^2}<0.
+\]
+因此 $F'$ 严格下降。
+对任意 $e<a<b<e^2$，由中值定理存在
+$\xi\in(a,b)$ 使
+\[
+ F(b)-F(a)=F'(\xi)(b-a).
+\]
+由于 $\xi<e^2$，严格单调性给出
+$F'(\xi)>F'(e^2)=4/e^2$。
+因 $b-a>0$，
+\[
+ \boxed{\ln^2b-\ln^2a>
+ \frac4{e^2}(b-a)}.
+\]
+严格号来自 \emph{$b<e^2$}，
+不应直接把终点 $e^2$ 当作中值点。
+
+% QC-PROOF: cai-topic2-ex15
+\subsection*{补证24：第二章§2.2例15，所有正整数同时成立的最小参数}
+令 $x=1/n$。原不等式
+$e<(1+1/n)^{n+\beta}$ 等价于
+\[
+ \beta>\vartheta(x):=
+ \frac1{\ln(1+x)}-\frac1x.
+\]
+由于
+\[
+ h(x)=\ln(1+x)-\frac{2x}{2+x},\qquad
+ h(0)=0,\quad
+ h'(x)=\frac{x^2}{(1+x)(2+x)^2}>0,
+\]
+故对每个 $x>0$ 有
+$\ln(1+x)>2x/(2+x)$，
+从而
+\[
+ \vartheta(x)<\frac{2+x}{2x}-\frac1x=\frac12.
+\]
+因此 $\beta=1/2$ 对\emph{每一个}
+有限正整数 $n$ 均满足严格不等式。
+另一方面由
+$\ln(1+x)=x-x^2/2+O(x^3)$，
+知 $\vartheta(x)\to1/2$（$x\to0^+$）。
+若 $\beta<1/2$，取足够大的整数 $n$
+就有 $\beta\le\vartheta(1/n)$，
+使原严格不等式失败。
+故 $\boxed{\beta_{\min}=1/2}$；
+「上确界没被有限 $n$ 取到」
+与「参数的最小值能取到」并不矛盾。
+
+% QC-PROOF: cai-topic2-ex16
+\subsection*{补证25：第二章§2.2例16，严格凸性推出超可加性}
+设 $f(0)=0$，$f$ 在 $[0,\infty)$ 连续，
+在 $(0,\infty)$ 二阶可导且 $f''>0$。
+固定 $b>0$，定义
+$H(x)=f(x+b)-f(x)-f(b)$，$x\ge0$。
+因 $f'$ 在正半轴严格递增，
+对 $x>0$ 有
+\[
+ H'(x)=f'(x+b)-f'(x)>0.
+\]
+且 $H(0)=f(b)-f(0)-f(b)=0$。
+因此对每个 $a>0$，
+\[
+ \boxed{f(a+b)>f(a)+f(b)}.
+\]
+这里只需要 $f'$ 在正半轴单调，
+并未假定 $f'$ 在端点0处有定义；
+严格性也不依赖于 $f(a),f(b)$ 的正负号。
+
+% QC-PROOF: cai-topic2-ex17
+\subsection*{补证26：第二章§2.2例17，导数的全区间定量估计}
+设 $|f|\le a$、$|f''|\le b$
+于 $[0,1]$，其中 $a,b\ge0$。
+固定 $s\in(0,1)$，
+分别从 $s$ 向0、1使用带二阶拉格朗日余项的
+Taylor 公式：
+\[
+ \begin{aligned}
+ f(0)&=f(s)-s f'(s)+\tfrac{s^2}{2}f''(\xi_0),\\
+ f(1)&=f(s)+(1-s)f'(s)
+       +\tfrac{(1-s)^2}{2}f''(\xi_1).
+ \end{aligned}
+\]
+相减并整理得
+\[
+ f'(s)=f(1)-f(0)+\frac{s^2}{2}f''(\xi_0)
+ -\frac{(1-s)^2}{2}f''(\xi_1).
+\]
+所以
+\[
+ |f'(s)|
+ \le2a+\frac b2[s^2+(1-s)^2]
+ \le2a+\frac b2.
+\]
+该界对全体 $s\in(0,1)$ 同时成立，
+因为 $s^2+(1-s)^2\le1$。
+对仅存在二阶导数的情形不需暗加 $f'''$ 的条件。
+
+% QC-PROOF: cai-topic2-ex18
+\subsection*{补证27：第二章§2.2例18，最大值点强迫大的负曲率}
+设 $f(0)=f(1)=0$、
+$\max_{[0,1]}f=2$。最大值必在某
+$s\in(0,1)$ 取得，且 $f(s)=2,f'(s)=0$。
+以 $s$ 为展开点向左右端点
+使用二阶 Lagrange Taylor 公式，
+\[
+ 0=2+\frac{s^2}{2}f''(\xi_0),\qquad
+ 0=2+\frac{(1-s)^2}{2}f''(\xi_1).
+\]
+故
+$f''(\xi_0)=-4/s^2$、
+$f''(\xi_1)=-4/(1-s)^2$。
+由于 $\min\{s,1-s\}\le1/2$，
+两者中至少一个不大于 $-16$，
+从而
+\[
+ \boxed{\exists\xi\in(0,1):f''(\xi)\le-16}.
+\]
+无须保证最大值点唯一；选任何一个内部最大值点
+都能完成此论证。
+
+% QC-PROOF: cai-topic2-ex19
+\subsection*{补证28：第二章§2.2例19，反正切的总振幅小于区间长度}
+设 $f$ 于 $(a,b)$ 可导且 $b-a>\pi$。
+可取内部点 $a<u<v<b$ 且 $v-u>\pi$。
+令 $G(x)=\arctan f(x)$，则
+\[
+ G'(x)=\frac{f'(x)}{1+f(x)^2}.
+\]
+由于 $\arctan$ 的值域为
+$(-\pi/2,\pi/2)$，有
+$G(v)-G(u)<\pi$。
+MVT 给出 $\xi\in(u,v)$ 使
+\[
+ \frac{f'(\xi)}{1+f(\xi)^2}
+ =\frac{G(v)-G(u)}{v-u}<1.
+\]
+分母正，因而
+\[
+ \boxed{f'(\xi)<1+f(\xi)^2}.
+\]
+这里结论只要求\emph{存在一点}，
+不用错误地声称所有点都满足该严格不等式。
+
+% QC-PROOF: cai-topic2-ex20
+\subsection*{补证29：第二章§2.2例20，复合三角不等式的全区间拆分}
+设 $0<x<\pi/2$，目标为
+$\tan(\sin x)>\sin(\tan x)$。
+首先当
+$0<x<\arctan(\pi/2)$，
+令 $H(x)=\tan(\sin x)-\sin(\tan x)$。
+直接求导：
+\[
+ H'(x)=\frac{\cos x}{\cos^2(\sin x)}
+ -\frac{\cos(\tan x)}{\cos^2x}.
+\]
+因 $\ln\cos t$ 在 $(0,\pi/2)$ 严格凹，
+\[
+ \cos^3\frac{\tan x+2\sin x}{3}
+ \ge\cos(\tan x)\cos^2(\sin x).
+\]
+又
+\[
+ \frac{d}{dx}[\tan x+2\sin x-3x]
+ =\frac{(\cos x-1)^2(2\cos x+1)}{\cos^2x}>0.
+\]
+所以 $(\tan x+2\sin x)/3>x$；
+由于 $\cos$ 严格递减，
+$\cos^3x>\cos(\tan x)\cos^2(\sin x)$，
+从而 $H'(x)>0$，且 $H(0)=0$，
+因此 $H(x)>0$。
+若 $x\ge\arctan(\pi/2)$，
+$\sin x\ge\pi/\sqrt{4+\pi^2}>\pi/4$，
+故 $\tan(\sin x)>1\ge\sin(\tan x)$。
+这严格覆盖整个区间；
+前段的对数余弦 Jensen 证明
+\emph{不能}直接延伸到 $\tan x\ge\pi/2$ 之后。
+
+% QC-PROOF: cai-topic2-ex21
+\subsection*{补证30：第二章§2.2例21，对数线性函数的恰好两个零点}
+设 $k>0$，
+$F(x)=\ln x-x/e+k$（$x>0$）。
+有
+\[
+ F'(x)=\frac1x-\frac1e
+ =\frac{e-x}{ex}.
+\]
+因此 $F$ 在 $(0,e)$ 严格递增，
+在 $(e,\infty)$ 严格递减。
+又
+\[
+ \lim_{x\to0^+}F(x)=-\infty,\quad
+ F(e)=1-1+k=k>0,\quad
+ \lim_{x\to\infty}F(x)=-\infty.
+\]
+连续性保证在两段各有一根，
+严格单调性保证在各段最多一根，
+故全正半轴\emph{恰有两个}实零点。
+若 $k=0$，最大值为0，只剩切触单根；
+这正是原题规定 $k>0$ 的用途。
+
+% QC-PROOF: cai-topic2-ex22
+\subsection*{补证31：第二章§2.2例22，求根个数的临界参数不是区间}
+考虑
+\[
+ F(x)=kx+x^{-2}-1,\qquad x>0.
+\]
+若 $k\le0$，则
+$F'(x)=k-2x^{-3}<0$，
+并且 $F(0^+)=+\infty$，
+$F(\infty)=-\infty$（$k<0$）或 $-1$（$k=0$），
+故恰有一个正根。
+若 $k>0$，则
+$F''(x)=6x^{-4}>0$，
+在 $s=(2/k)^{1/3}$ 处唯一达到最小值
+\[
+ F(s)=3(k/2)^{2/3}-1.
+\]
+此时 $F$ 在两端均趋于 $+\infty$。
+若最小值大于0，零根；小于0，两根；
+等于0，恰好一个（重）根。
+等式
+$3(k/2)^{2/3}=1$ 解得
+$k=2/(3\sqrt3)$。故
+\[
+ \boxed{k\in(-\infty,0]\cup\{2/(3\sqrt3)\}}.
+\]
+注意「恰有一个不同的正实根」
+与「方程在正半轴有实根」是不同问题；
+当前转录题面与印刷简答若不一致，须留待源页核查。
+
+% QC-PROOF: cai-topic2-ex23
+\subsection*{补证32：第二章§2.2例23，无穷区间的推广 Rolle 定理}
+设 $f\in C[a,\infty)$ 且在 $(a,\infty)$ 可导，
+$\lim_{x\to\infty}f(x)=f(a)$。
+令
+\[
+ x=a+\frac{t}{1-t}\quad(0\le t<1),\qquad
+ H(t)=f\!\left(a+\frac{t}{1-t}\right),\quad H(1)=f(a).
+\]
+该代换把 $[a,\infty]$ 紧化成 $[0,1]$；
+由无穷远极限存在，$H$ 在整个
+$[0,1]$ 连续，在 $(0,1)$ 可导，且
+$H(0)=H(1)$。
+Rolle 定理给出 $s\in(0,1)$ 使
+\[
+ 0=H'(s)=\frac{f'(a+s/(1-s))}{(1-s)^2}.
+\]
+取 $\xi=a+s/(1-s)\in(a,\infty)$，
+则 $\boxed{f'(\xi)=0}$。
+无需错误地在无穷远点「直接求导」。
+
+% QC-PROOF: cai-topic2-ex24
+\subsection*{补证33：第二章§2.2例24，指数多项式与参数的单根分界}
+设
+$F(x)=ae^x-1-x-x^2/2$。
+因为 $e^{-x}>0$，零点等价于
+\[
+ G(x)=a-(1+x+x^2/2)e^{-x}=0.
+\]
+有
+\[
+ G'(x)=\frac{x^2}{2}e^{-x}\ge0.
+\]
+在任何非退化区间中，$G'$ 除至多一个点外正，
+因此 $G$ 实际上\emph{严格递增}。
+又
+\[
+ \lim_{x\to-\infty}G(x)=-\infty,\qquad
+ \lim_{x\to+\infty}G(x)=a.
+\]
+当 $a>0$ 时，$G$ 从负值严格增至正的极限，
+故恰有一个零点。
+当 $a\le0$ 时，
+$1+x+x^2/2=\frac12[(x+1)^2+1]>0$，
+所以 $G(x)<a\le0$，没有零点。
+故正参数恰一根、非正参数无根；
+不能只凭 $G'\ge0$ 而不验证严格性和端点极限。
+
+% QC-PROOF: cai-topic2-ex25
+\subsection*{补证34：第二章§2.2例25，除以自变量的 Rolle 构造}
+设 $f$ 在 $[0,1]$ 连续、在 $(0,1)$ 可导，
+且
+\[
+ \lim_{x\to0^+}\frac{f(x)}x=f(1).
+\]
+定义
+\[
+ H(x)=
+ \begin{cases}
+ f(x)/x,&0<x\le1,\\
+ f(1),&x=0.
+ \end{cases}
+\]
+该极限保证 $H$ 在0连续；
+且 $H(1)=f(1)=H(0)$。
+故 Rolle 给出 $\xi\in(0,1)$ 使
+\[
+ 0=H'(\xi)
+ =\frac{\xi f'(\xi)-f(\xi)}{\xi^2}.
+\]
+由于 $\xi\ne0$，
+$\boxed{f'(\xi)=f(\xi)/\xi}$。
+无需额外假设 $f'(0)$ 存在或为某个特定值。
+
+% QC-PROOF: cai-topic2-ex26
+\subsection*{补证35：第二章§2.2例26，柯西中值定理精确匹配权重}
+设 $f\in C[0,b]$、在 $(0,b)$ 可导、
+$f(0)=0$，且 $b>0$。
+对 $f$ 与
+$g(x)=\ln(1+x)$ 应用柯西中值定理；
+因 $g'(x)=1/(1+x)>0$，分母不会为零：
+\[
+ \frac{f(b)-f(0)}{g(b)-g(0)}
+ =\frac{f'(\xi)}{g'(\xi)}
+ =(1+\xi)f'(\xi)
+\]
+对于某 $\xi\in(0,b)$ 成立。
+代入 $f(0)=0$、$g(b)=\ln(1+b)$，
+得到
+\[
+ \boxed{f(b)=(1+\xi)\ln(1+b)\,f'(\xi)}.
+\]
+这里系数 $1+\xi$ 来自 $1/g'(\xi)$，
+不能误写为 $1/(1+\xi)$。
+
+% QC-PROOF: cai-topic2-ex27
+\subsection*{补证36：第二章§2.2例27，三阶导数值的 Rolle 计数}
+设 $f\in C^3[-1,1]$，
+$f(-1)=0,f(1)=1,f'(0)=0$。
+令
+\[
+ H(x)=f(x)-\frac{x^3}{2}
+ -\left(\frac12-f(0)\right)x^2-f(0).
+\]
+直接核对有
+$H(-1)=H(0)=H(1)=0$、
+$H'(0)=0$。
+在 $(-1,0)$、$(0,1)$ 分别用 Rolle 得
+$H'$ 的两个内点零点，加上0处自身零点，
+于是 $H'$ 至少有三个不同零点。
+再对相邻零点两次使用 Rolle，
+存在 $\xi\in(-1,1)$ 使 $H'''(\xi)=0$。
+但
+$H'''=f'''-3$，所以
+\[
+ \boxed{f'''(\xi)=3}.
+\]
+辅助三次多项式的系数并非随意选择，
+它们用于强制三个插值零点及一个导数零点。
+
+% QC-PROOF: cai-topic2-ex28
+\subsection*{补证37：第二章§2.2例28，不假设单调的两段中值点}
+设 $a,b>0$、$f(0)=0,f(1)=1$，
+$f$ 连续可导。
+令 $\lambda=a/(a+b)\in(0,1)$。
+由介值定理有 $c\in(0,1)$ 满足 $f(c)=\lambda$，
+无须 $f$ 单调。
+分别在 $[0,c]$、$[c,1]$ 用中值定理，
+存在 $u\in(0,c)$、$v\in(c,1)$，满足
+\[
+ f'(u)=\frac{a}{(a+b)c}>0,\qquad
+ f'(v)=\frac{b}{(a+b)(1-c)}>0.
+\]
+因此两个分母都非零，且
+\[
+ \boxed{\frac a{f'(u)}+\frac b{f'(v)}
+ =(a+b)c+(a+b)(1-c)=a+b}.
+\]
+由 $u<c<v$，两点严格不同。
+
+% QC-PROOF: cai-topic2-ex29
+\subsection*{补证38：第二章§2.2例29，正根与偶次负根的相反单调}
+考虑 $P_n(x)=x^n+x-1$。
+当 $x>0$，有
+$P_n'(x)=nx^{n-1}+1>0$，
+且 $P_n(0)=-1,P_n(1)=1$，
+故唯一正根 $r_n\in(0,1)$。
+并且
+\[
+ P_{n+1}(r_n)=r_n^{n+1}+r_n-1
+ =r_n^n(r_n-1)<0,
+\]
+所以 $r_{n+1}>r_n$。
+设 $L=\lim r_n\le1$；
+若 $L<1$，由
+$1-r_n=r_n^n\le L^n\to0$，矛盾。
+故 $\boxed{r_n\uparrow1}$。
+
+当 $n$ 为偶数，令负根为 $-s_n$，
+则 $s_n>1$ 且 $s_n^n=s_n+1$。
+函数 $Q_n(s)=s^n-s-1$ 在 $s>1$ 严格递增，
+且
+$Q_{n+2}(s_n)=s_n^{n+2}-s_n-1
+ =(s_n^2-1)(s_n+1)>0$，
+所以 $1<s_{n+2}<s_n$。
+若极限 $S>1$，则 $s_n^n\ge S^n\to\infty$，
+却有 $s_n+1$ 有界，矛盾。
+故沿偶数下标有
+\[
+ \boxed{s_n\downarrow1,\qquad -s_n\uparrow-1}.
+\]
+注意正根是 $r_n$，负根是 $-s_n$，
+两者属于不同根序列。
+当 $n=1$ 时只有正根；
+负根的递增结论仅沿偶数下标成立。
+
+% QC-PROOF: cai-topic2-ex30
+\subsection*{补证39：第二章§2.2例30，不完全伽马尾的严格半边界}
+令
+\[
+ F(x)=\int_0^xe^{-t}\sum_{j=0}^n\frac{t^j}{j!}\,dt,
+ \qquad n>1.
+\]
+$F'(x)>0$。
+因 $\sum_{j=0}^nt^j/j!<e^t$ 对 $t>0$ 成立，
+$F(n/2)<n/2$。
+要证 $F(n)>n/2$，令
+$p_n(t)=e^{-t}t^n/n!$。
+反复积分分部给出
+\[
+ F'(x)=\int_x^\infty p_n(t)\,dt,\qquad
+ \int_0^\infty p_n(t)\,dt=1.
+\]
+对 $0<u<n$，
+\[
+ \ln\frac{p_n(n+u)}{p_n(n-u)}
+ =n\ln\frac{n+u}{n-u}-2u>0,
+\]
+因为对 $v\in(0,1)$，
+$\ln[(1+v)/(1-v)]>2v$。
+因此
+\[
+ \int_n^\infty p_n(t)\,dt
+ >\int_0^n p_n(t)\,dt,\quad
+ F'(n)>1/2.
+\]
+又 $F''(x)=-p_n(x)<0$，
+故 $0<t<n$ 时 $F'(t)>F'(n)>1/2$。
+于是 $F(n)>n/2$。
+介值定理与严格单调性证明
+$F(x)=n/2$ 在 $(n/2,n)$
+\emph{存在且仅存在}一个根。
+
+% QC-PROOF: cai-topic2-ex31
+\subsection*{补证40：第二章§2.2例31，多项式零系数两侧异号}
+设 $n$ 次实多项式
+$f(x)=\sum_{j=0}^na_jx^j$
+具有 $n$ 个互异实根，
+且 $a_k=0$（$1\le k\le n-1$），
+$a_{k-1},a_{k+1}\ne0$。
+反复使用 Rolle，$g=f^{(k-1)}$
+有 $m=n-k+1\ge2$ 个互异实根
+$r_1,\ldots,r_m$。
+因 $g(0)=(k-1)!a_{k-1}\ne0$，
+各 $r_j\ne0$。
+写作
+\[
+ g(x)=g(0)\prod_{j=1}^m(1-x/r_j).
+\]
+因 $g'(0)=k!a_k=0$，比较一次项得
+$\sum_jr_j^{-1}=0$。
+再比较二次项得到
+\[
+ \frac{(k+1)!a_{k+1}}{2(k-1)!a_{k-1}}
+ =\sum_{i<j}\frac1{r_ir_j}
+ =-\frac12\sum_{j=1}^m\frac1{r_j^2}<0.
+\]
+阶乘系数为正，
+所以 $\boxed{a_{k-1}a_{k+1}<0}$。
+本证明并未假设根的位置、系数绝对值或
+多项式首项系数的符号。
+
+% QC-PROOF: cai-topic2-ex33
+\subsection*{补证41：第二章§2.2例33，Taylor余项中值点的相对极限}
+设 $f$ 在 $x_0$ 邻域具有 $n+1$ 阶导数，
+且 $f^{(n+1)}(x_0)\ne0$。
+在 $(n-1)$ 阶 Taylor 公式中，
+拉格朗日型余项可写为
+\[
+ \frac{f^{(n)}(\xi)}{n!}(x-x_0)^n,
+ \quad \xi\text{ 介于 }x_0\text{ 与 }x\text{ 之间}.
+\]
+记 $h=x-x_0$。将完整 $n+1$ 阶 Peano 展开
+与上述式比较，得到
+\[
+ f^{(n)}(\xi)
+ =f^{(n)}(x_0)+
+ \frac{f^{(n+1)}(x_0)}{n+1}h+o(h).
+\]
+另一方面 $f^{(n)}$ 在 $x_0$ 可导，
+\[
+ f^{(n)}(\xi)=f^{(n)}(x_0)
+ +f^{(n+1)}(x_0)(\xi-x_0)+o(|\xi-x_0|).
+\]
+由于 $|\xi-x_0|\le|h|$，后一个余项
+亦为 $o(|h|)$。
+相减、除以非零的
+$f^{(n+1)}(x_0)h$，推出
+\[
+ \boxed{\lim_{x\to x_0}
+ \frac{\xi-x_0}{x-x_0}=\frac1{n+1}}.
+\]
+即使中值点的选择不唯一，
+该估计也适用于\emph{任意合法的} $\xi(x)$。

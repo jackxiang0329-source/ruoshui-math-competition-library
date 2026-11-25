@@ -102,7 +102,7 @@
 
 ### 2026-11-24 第六章两题严格补证（新增原题0）
 
-直接在蔡燧林第六章已录6.1原例11、12基础上增加[两份严格推导](cai-suilin-training-2ed/chapters/73-chapter6-examples-11-12-rigorous-extensions.tex)，并接入 `main.tex`。例11补上隐函数定理的非退化局部支与高阶偏导归纳；例12给出双曲型常系数PDE的完整局部通解及全局定义域限制。[逐式数学QC](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/books/QC_2026-11-24-hourly-chapter6-11-12.md)。
+直接在蔡燧林第六章已录6.1原例11、12基础上增加[两份严格推导](cai-suilin-training-2ed/chapters/chapter-06.tex)，并接入 `main.tex`。例11补上隐函数定理的非退化局部支与高阶偏导归纳；例12给出双曲型常系数PDE的完整局部通解及全局定义域限制。[逐式数学QC](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/books/QC_2026-11-24-hourly-chapter6-11-12.md)。
 
 **本轮新原书题号0；累计仍为陈仲415＋蔡燧林404＝819题。** 本轮没有原扫描新页、完整XeLaTeX编译成功或整页图文终审凭据。
 
@@ -201,14 +201,14 @@
 这是现有631条原书题号上的数学补强，不是40道新原书题，故统计仍为**411例题＋220习题＝631条**，不虚增书内题目。
 
 - 陈仲第一批：[12则](chen-zhong-contest-2024/chapters/proof-supplements.tex)，第二批：[7则](chen-zhong-contest-2024/chapters/proof-supplements.tex)
-- 蔡燧林第一批：[15则](cai-suilin-training-2ed/chapters/53-deep-proof-audit-15.tex)，第二批：[6则](cai-suilin-training-2ed/chapters/54-additional-proof-audit-6.tex)
+- 蔡燧林第一批：[15则](cai-suilin-training-2ed/chapters/proof-supplements.tex)，第二批：[6则](cai-suilin-training-2ed/chapters/proof-supplements.tex)
 - [逐题清单、数学说明、静态检查和未完成事项](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/blob/f0f661b0d7ecb53492cca3ba05c345772e1ad017/books/QC_2026-11-23-40-deep-proofs.md)
 
 本轮主文件已从112个链接章节扩充至116个；四份新增补证源码的数学环境和括号配平，并添加40个唯一题号关联标记的自动回归检查。**原扫描仍不可读取，原题号新转录0，完整整页终审0/756，GitHub Actions尚无真实成功构建的证据。**
 
 ### 2026-11-23 晚间继续：新增40份专题二严格补证及两处正文勘误
 
-直接写入GitHub新编校附录：陈仲 [专题二20例补证](chen-zhong-contest-2024/chapters/proof-supplements.tex)、蔡燧林 [第二章§2.2的20例补证](cai-suilin-training-2ed/chapters/55-chapter2-rigorous-audit-20.tex)。两本主文件均已通过 \input 引用新附录，累计已引用章节tex为陈仲62＋蔡燧林56＝118份。
+直接写入GitHub新编校附录：陈仲 [专题二20例补证](chen-zhong-contest-2024/chapters/proof-supplements.tex)、蔡燧林 [第二章§2.2的20例补证](cai-suilin-training-2ed/chapters/proof-supplements.tex)。两本主文件均已通过 \input 引用新附录，累计已引用章节tex为陈仲62＋蔡燧林56＝118份。
 
 本轮还直接修复陈仲例1.8的“每次左转是否恰90度”假设（补一般角θ的几何级数解）及例2.21“凸向上”术语方向混淆（对f'递增/递减两情况均给夹逼证明）。新批40个原例的题号已与原有章节源代码逐条对照，累计独立补证80份（陈仲39、蔡燧林41），原书实际题号仍为411例＋220练＝631个。**无新原书题面转录，无真实扫描复核，无编译通过声明。**
 
