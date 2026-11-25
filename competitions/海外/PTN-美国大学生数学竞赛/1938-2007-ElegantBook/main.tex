@@ -1,0 +1,172 @@
+% !TeX program = xelatex
+% 进度：第01批进行中；第1届 A1--A7、B1--B6，共13个题号。
+% 编译依赖复用仓库 books/chen-zhong-contest-2024/elegantbook.cls
+\documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools,tikz}
+\IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}{}
+\hypersetup{hidelinks}
+\newcommand{\ptnproblem}[2]{\par\medskip\noindent\textbf{#1}\quad\textcolor{gray}{\footnotesize（扫描 PDF 第 #2 页）}\par\smallskip}
+\newcommand{\ptnsolution}{\par\smallskip\noindent\textbf{整理解析}\quad}
+\begin{document}
+\begin{titlepage}
+\centering\vspace*{4cm}
+{\Huge\bfseries 历届 PTN 美国大学生数学竞赛试题集\par}
+\vspace{1cm}{\LARGE 1938--2007\par}
+\vspace{2cm}{\large ElegantBook 可编辑 LaTeX 整理稿\par}
+\vfill
+{\small 第01批进行中：仅第1届已录题号；非原书全文复制或最终校定版。\par}
+\end{titlepage}
+\frontmatter
+\chapter*{编校说明}
+来源为用户上传的同名扫描 PDF，共803个物理页。第一编试题正文印刷页码加21等于扫描物理页码。保留届次与A、B题号，题面据扫描整理，解析以独立数学推导为主，不冒充原书逐字解答。原图重绘和印刷原文逐页终审尚待完成；编译尚未验收。
+\tableofcontents
+\mainmatter
+\part{试题}
+\chapter{第1届美国大学生数学竞赛}
+\section{上午试题}
+\ptnproblem{A-1}{30--31}
+一立体两底位于水平面 $z=h/2$ 与 $z=-h/2$，其水平截面面积为
+$A(z)=a_0z^3+a_1z^2+a_2z+a_3$。设两底面积为 $B_1,B_2$，中截面面积为 $M$。证明 $V=h(B_1+B_2+4M)/6$，并说明 $a_0=0$ 时包含锥和球的体积公式。
+\ptnsolution
+由截面积积分及奇函数对称性，
+\[
+ V=\int_{-h/2}^{h/2}A(z)\,dz=\frac{a_1h^3}{12}+a_3h.
+\]
+另一方面 $B_1+B_2=a_1h^2/2+2a_3$，$M=a_3$，代入即得。锥的截面积为 $B(z-h/2)^2/h^2$，故 $V=Bh/3$。球半径 $r=h/2$ 时 $A(z)=\pi(r^2-z^2)$，故 $V=4\pi r^3/3$。
+\ptnproblem{A-2}{31}
+浮标由一个圆筒和两相等圆锥组成，各锥高等于圆筒高。表面积给定，求最大体积时的形状。
+\ptnsolution
+令半径 $r>0$、各段高 $h>0$，外表面积 $S=2\pi r(h+\sqrt{h^2+r^2})$，体积 $V=5\pi r^2h/3$。消元得
+\[
+ h=\frac{S^2-4\pi^2r^4}{4\pi rS},\qquad
+ V=\frac{5r(S^2-4\pi^2r^4)}{12S}.
+\]
+定义域 $0<r<\sqrt{S/(2\pi)}$。导数 $V'=5(S^2-20\pi^2r^4)/(12S)$ 唯一变号，且两端体积趋零。因此 $r^4=S^2/(20\pi^2)$，最优比为 $h/r=2/\sqrt5$。
+\ptnproblem{A-3}{31--32}
+质点的坐标为 $x=t^3-t,\ y=t^4+t$。证明 $t=0$ 为曲线的拐点，且该处速度大小有局部极大值。
+\ptnsolution
+$x'(0)=-1\ne0$，故局部可将 $y$ 看成 $x$ 的函数。由
+\[
+ \frac{d^2y}{dx^2}
+ =\frac{12t^2(3t^2-1)-6t(4t^3+1)}{(3t^2-1)^3}
+ =6t+O(t^2)
+\]
+知两侧凹凸性相反。速率平方
+\[
+ v^2=(3t^2-1)^2+(4t^3+1)^2
+ =2-6t^2+8t^3+9t^4+16t^6
+\]
+在零点严格局部最大，故速率亦然。
+\ptnproblem{A-4}{32}
+均匀圆柱形树干上砍出 V 形槽，两面交于通过圆柱轴的一条水平直线，二面角为 $\theta$。证明给定 $\theta$ 时，角平分面水平则砍去体积最小。
+\ptnsolution
+取交线为 $y$ 轴、圆柱轴为 $z$ 轴。设槽从同侧 $x\ge0$ 切入，两平面为 $z=x\tan\alpha$ 和 $z=x\tan(\alpha+\theta)$，其中 $-\pi/2<\alpha<\alpha+\theta<\pi/2$。体积为
+\[
+ \int_{-R}^R\int_0^{\sqrt{R^2-y^2}}x\,dx\,dy
+ [\tan(\alpha+\theta)-\tan\alpha]
+ =\frac{2R^3}{3}\frac{\sin\theta}{\cos\alpha\cos(\alpha+\theta)}.
+\]
+因 $\cos\alpha\cos(\alpha+\theta)=[\cos(2\alpha+\theta)+\cos\theta]/2$，分母在 $\alpha=-\theta/2$ 最大，所求成立。这里采用原图所示的单侧开槽模型。
+\ptnproblem{A-5}{32--33}
+求 $\lim_{n\to\infty} n^2/e^n$ 和
+$\lim_{x\to0}x^{-1}\int_0^x(1+\sin 2t)^{1/t}\,dt$。
+\ptnsolution
+第一式由 $e^n\ge n^3/6$ 得零。第二式先计算
+\[
+ \lim_{t\to0}\frac{\log(1+\sin 2t)}{t}=2,
+\]
+故被积函数可在零点连续延拓为 $e^2$，积分平均值趋于 $e^2$。
+\ptnproblem{A-6}{33}
+游泳者从正方形泳池一角到对角，步速 $w$，泳速 $s<w$。分别讨论 $w/s<\sqrt2$ 与 $w/s>\sqrt2$ 的最短时间路径。
+\ptnsolution
+设边长为 $\ell$、沿池边步行总长 $W$、游泳总长 $L$。终点相对起点的两个坐标位移绝对值之和为 $2\ell$，由三角不等式有 $W+\sqrt2 L\ge2\ell$。于是
+\[
+ T=W/w+L/s\ge 2\ell\min\{1/w,1/(\sqrt2 s)\}.
+\]
+沿对角线游泳耗时 $\sqrt2\ell/s$，沿两邻边步行耗时 $2\ell/w$，均可达到对应下界。故比值小于 $\sqrt2$ 时直游，大于时沿边步行；等号时还存在步行与平行于对角线的游泳组合。
+\ptnproblem{A-7}{33--34}
+(1) 证明均匀薄球壳对球外一点的引力等同于质量集中于球心时的引力。
+(2) 确定曲面 $z=xy$ 上所有直线，并图示。
+\ptnsolution
+(1) 球对称性给出 $\mathbf g=-g(R)\mathbf n$；由牛顿引力场的高斯定律，
+$\int_{S_R}\mathbf g\cdot\mathbf n\,dA=-4\pi GM$，故 $g(R)=GM/R^2$。
+(2) 设直线为 $(x,y,z)=(x_0,y_0,z_0)+t(\alpha,\beta,\gamma)$。代入并比较系数得 $z_0=x_0y_0,\ \gamma=\alpha y_0+\beta x_0,\ \alpha\beta=0$。因此恰为两族 $x=c,\ z=cy$ 及 $y=d,\ z=dx$。
+\begin{center}
+\begin{tikzpicture}[x={(1cm,-.24cm)},y={(-.52cm,-.35cm)},z={(0cm,.85cm)},scale=1.2]
+\foreach \a in {-1,-.5,0,.5,1}{
+ \draw[blue] (\a,-1,{-\a}) -- (\a,1,\a);
+ \draw[red!75!black] (-1,\a,{-\a}) -- (1,\a,\a);
+}
+\draw[->] (0,0,0)--(1.6,0,0) node[right]{$x$};
+\draw[->] (0,0,0)--(0,1.6,0) node[left]{$y$};
+\draw[->] (0,0,0)--(0,0,1.5) node[above]{$z$};
+\end{tikzpicture}
+\end{center}
+\section{下午试题}
+\ptnproblem{B-1}{34--35}
+(1) 四阶行列式 $d=\det(a_{ij})$ 的代数余子式为 $A_{ij}$，证明 $D=\det(A_{ij})=d^3$。
+(2) 若二次多项式 $P(y)=Ay^2+By+C$ 的不动点方程 $P(y)=y$ 有两个不同根 $a,b$，证明它们也是 $P(P(y))=y$ 的根，求剩余二次因子，应用于
+\[
+ (y^2-3y+2)^2-3(y^2-3y+2)+2-y=0.
+\]
+\ptnsolution
+(1) 令 $M=(a_{ij})$，有 $M\operatorname{adj}M=dI$，故 $dD=d^4$。在矩阵元素的多项式环内约去非零多项式 $d$，恒等式亦适用于奇异矩阵。
+(2) 由
+\[
+ P(P(y))-y=(P(y)-y)[A(P(y)+y)+B+1]
+\]
+可知所求因子为 $A^2y^2+A(B+1)y+AC+B+1$。例中 $P(y)-y=y^2-4y+2$，另一因子为 $y^2-2y$，四根为 $2\pm\sqrt2,0,2$。一般情形根按重数计。
+\ptnproblem{B-2}{35}
+求微分方程 $yy''-2(y')^2=0$ 通过 $(1,1)$ 的所有解。
+\ptnsolution
+在包含 $x=1$ 的非零区间，
+$(y'/y^2)'=0$，积分并用初值得
+\[
+ y=\frac{1}{1+C(1-x)},\qquad C\in\mathbb R.
+\]
+直接求导验证。$C=0$ 时定义域为全实轴；否则取包含 $1$ 的分母非零连通分支作为最大定义域。解不可能在有限点连续达到零，故没有额外的拼接解。
+\ptnproblem{B-3}{36}
+直径3寸的水平圆盘每分钟转4周；远处同平面光源发光，昆虫从离光源最远的边缘点开始，以每秒1寸相对圆盘爬向光源，求运动微分方程与再次到达盘边的位置。
+\ptnsolution
+依原书将远处光源视作无穷远的平行方向光源，取光源方向为负 $x$ 轴，圆盘逆时针，$\omega=2\pi/15$，初值 $(x,y)=(3/2,0)$。有
+\[
+ \dot x=-1-\omega y,\quad \dot y=\omega x.
+\]
+从而 $x^2+(y+1/\omega)^2=9/4+1/\omega^2$。与盘边 $x^2+y^2=9/4$ 联立得 $y=0$、$x=\pm3/2$。初始时 $d(x^2+y^2)/dt=-2x<0$，轨道先进入盘内，第一次再次交边在 $(-3/2,0)$。有限距离光源不是同一模型，不能无条件使用这个结论。
+\ptnproblem{B-4}{36--37}
+在抛物线 $y^2=2mx$ 上，与曲线在一端点的法线重合的弦中，求最短弦（$m\ne0$）。
+\ptnsolution
+参数化 $A=(2mt^2,2mt),B=(2ms^2,2ms)$。顶点法线无另一交点；故 $t\ne0$。由法线条件 $s+t=-1/(2t)$，得到
+\[
+ L^2=4m^2(s-t)^2[(s+t)^2+1]
+ =\frac{m^2(4t^2+1)^3}{4t^4}.
+\]
+令 $u=t^2>0$，对 $(4u+1)^3/u^2$ 取对数求导得 $12/(4u+1)-2/u$，在 $u=1/2$ 唯一由负变正。故最短弦长为 $3\sqrt3|m|$，端点由 $t=\pm1/\sqrt2,\ s=-2t$ 给出。
+\ptnproblem{B-5}{37}
+从等轴双曲线中心向各切线作垂线，求垂足的极坐标轨迹并作图。
+\ptnsolution
+令双曲线为 $xy=a^2$（$a>0$），在 $(h,k)$ 处切线为 $kx+hy=2hk$。垂足 $P=(r\cos\theta,r\sin\theta)$ 的法向与 $(k,h)$ 平行，且满足切线方程，由此得
+\[
+ r^2=2a^2\sin2\theta.
+\]
+反过来，对满足此式且 $r>0$ 的点，取 $h=r/(2\cos\theta),\ k=r/(2\sin\theta)$，有 $hk=a^2$，并验证 $P$ 为对应垂足。故轨迹为第一、第三象限双纽线，原点仅为极限点，不属于实际垂足集合。
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+\draw[->] (-1.7,0)--(1.7,0) node[right]{$x$};
+\draw[->] (0,-1.7)--(0,1.7) node[above]{$y$};
+\foreach \b in {0,180}{
+ \draw[blue,thick,domain=.01:89.99,samples=100,variable=\t]
+ plot ({sqrt(2*sin(2*\t))*cos(\t+\b)},{sqrt(2*sin(2*\t))*sin(\t+\b)});
+}
+\draw[fill=white] (0,0) circle (.035);
+\end{tikzpicture}
+\end{center}
+\ptnproblem{B-6}{37--38}
+求平面 $Ax+By+Cz+1=0$ 与椭球 $x^2/a^2+y^2/b^2+z^2/c^2=1$ 的最短距离。令 $h=(A^2+B^2+C^2)^{-1/2}$、$m=\sqrt{a^2A^2+b^2B^2+c^2C^2}$，并讨论平面在椭球外的条件。
+\ptnsolution
+设半轴均正、法向非零。由柯西不等式，线性泛函 $Ax+By+Cz$ 在椭球面上的值域为 $[-m,m]$，端点可取到，中间值由连通性取得。因此
+\[
+ d=h\min_{t\in[-m,m]}|1+t|=h\max\{1-m,0\}.
+\]
+当 $m<1$ 平面与椭球严格分离；$m=1$ 相切；$m>1$ 相交。
+\end{document}
