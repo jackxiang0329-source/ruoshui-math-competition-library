@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 进度：第04批进行中；第1--20届，共267个题号，尚待终审。
+% 进度：第04批进行中；第1--21届，共281个题号，尚待终审。
 % 编译依赖复用仓库 books/chen-zhong-contest-2024/elegantbook.cls
 \documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
 \usepackage{amsmath,amssymb,mathtools,tikz}
@@ -14,7 +14,7 @@
 \vspace{1cm}{\LARGE 1938--2007\par}
 \vspace{2cm}{\large ElegantBook 可编辑 LaTeX 整理稿\par}
 \vfill
-{\small 第04批进行中：已录第1--20届题号；非原书全文复制或最终校定版。\par}
+{\small 第04批进行中：已录第1--21届题号；非原书全文复制或最终校定版。\par}
 \end{titlepage}
 \frontmatter
 \chapter*{编校说明}
@@ -2401,4 +2401,184 @@ $(x,y,z)=(-12,8,17)+t(4,-1,1)$
 \ptnsolution
 奇性给出 $f_1(0)=0$，平移性质给出 $f_1(x)=x$。对任意 $n\ge2$，对称性与奇性推出 $f_n(c,0,\ldots,0,-c)=0$。
 假设 $f_k$ 已是算术平均，则第三个条件说明 $f_{k+1}$ 只依赖于前 $k$ 个变量之和及末变量。若 $\sum_{j=1}^{k+1}a_j=0$，将前 $k$ 个变量改为 $-a_{k+1},0,\ldots,0$ 不改变其和，于是 $f_{k+1}(a_1,\ldots,a_{k+1})=0$。对一般输入令 $t=\sum x_j/(k+1)$，应用平移性质与零和结论即得 $f_{k+1}(x_1,\ldots,x_{k+1})=t$。归纳完成；算术平均直接满足三个条件，不需要任何连续性假设。
+
+\chapter{第21届美国大学生数学竞赛}
+\section{上午试题}
+\ptnproblem{A-1}{252}
+给定正整数 $n$，求 $xy/(x+y)=n$ 的有序正整数解 $(x,y)$ 的个数。
+\ptnsolution
+因 $xy/(x+y)<\min(x,y)$，必有 $x,y>n$。方程等价于 $(x-n)(y-n)=n^2$，所以每个正因数 $d\mid n^2$ 唯一给出解 $(n+d,n+n^2/d)$，反之亦然。若 $n=\prod_{j=1}^k p_j^{a_j}$ 为素因数分解，则解数为
+\[
+ \tau(n^2)=\prod_{j=1}^k(2a_j+1).
+\]
+当 $n=1$，空乘积为1，唯一解为 $(2,2)$。有序性使交换两个不同坐标的解分别计数。
+\ptnproblem{A-2}{252--253}
+证明单位闭正方形内任意三点中至少有两点距离不超过 $\sqrt6-\sqrt2$。
+\ptnsolution
+令 $a=\sqrt6-\sqrt2$，$d=\sqrt{a^2-1}=2-\sqrt3$。由三点的最小轴平行包围矩形至多四条边，每条边均含一点，至少有一点同时落在两条相邻边上（若包围矩形退化为线段，三点最小距离至多为正方形对角线的一半，已小于 $a$）。平移及反射三点，可使这个角点位于单位正方形的原点 $O$，其余点仍在正方形内，距离不变。
+若另两点 $P,Q$ 至 $O$ 的距离均大于 $a$，则它们位于三角形 $BDE$ 内，其中 $B=(1,1),D=(1,d),E=(d,1)$。理由是半径 $a$ 的闭圆盘包含弦 $DE$ 及原点与该弦之间的正方形部分：该部分为凸多边形，所有顶点均在圆盘内。三角形直径等于最长边，且
+\[
+ |DE|=\sqrt2(1-d)=a,\qquad |BD|=|BE|=1-d<a.
+\]
+故 $|PQ|\le a$。取三点 $O,D,E$，三个距离皆为 $a$，表明该界最佳。
+\begin{center}
+\begin{tikzpicture}[scale=3]
+\draw (0,0) rectangle (1,1);
+\draw[blue,thick,domain=15:75,samples=80] plot ({(sqrt(6)-sqrt(2))*cos(\x)},{(sqrt(6)-sqrt(2))*sin(\x)});
+\draw[red,thick] (1,{2-sqrt(3)})--({2-sqrt(3)},1);
+\foreach \x/\y/\p/\pos in {0/0/O/below left,1/0/A/below right,1/1/B/above right,0/1/C/above left,1/{2-sqrt(3)}/D/right,{2-sqrt(3)}/1/E/above}{
+ \fill (\x,\y) circle (.012) node[\pos] {$\p$};
+}
+\end{tikzpicture}
+\end{center}
+图据原书几何构造重绘，圆弧、弦与方形均按解析坐标绘制。
+\ptnproblem{A-3}{253}
+设 $t_1,\ldots,t_5$ 为实数，证明
+\[
+ \sum_{j=1}^5(1-t_j)\exp\left(\sum_{k=1}^jt_k\right)
+ \le e^{e^{e^e}}.
+\]
+\ptnsolution
+对任意实数 $u$ 与 $A$，函数 $(1-u+A)e^u$ 的导数为 $(A-u)e^u$，故在 $u=A$ 取得全局最大值 $e^A$。定义 $M_0=0,M_{k+1}=e^{M_k}$。从最后一项开始，依次利用
+$(1-t_j+M_k)e^{t_j}\le M_{k+1}$，把后缀和从右向左估计，得整个和不超过 $M_5=e^{e^{e^e}}$。取 $t_5=0,t_4=1,t_3=e,t_2=e^e,t_1=e^{e^e}$ 时每步均取等号，故上界最佳。原书中间不等式一处印成 $(1+x+a)e^x\le e^a$，按其导数及后续使用应为 $(1-x+a)e^x\le e^a$。
+\ptnproblem{A-4}{253--255}
+平面上定点 $P,Q$ 位于定直线 $L$ 同侧。求点 $R$，使 $PR+RQ+RS$ 最小，其中 $S$ 为 $R$ 在 $L$ 上的垂足。
+\ptnsolution
+取 $L$ 为横轴，经平移反射及交换 $P,Q$，令 $P=(0,a),Q=(c,b)$，$a\ge b>0,c\ge0$。待最小化函数为
+$\Phi(R)=|R-P|+|R-Q|+|y_R|$，是凸函数，且随 $|R|\to\infty$ 而趋于无穷。用凸函数的一阶最优性条件可直接验证原书三种区域的结论：
+\[
+ R=
+ \begin{cases}
+ Q,&0\le c\le\sqrt3(a-b),\\
+ (\tfrac c2+\tfrac{\sqrt3}2(a-b),
+  \tfrac{a+b}2-\tfrac{c}{2\sqrt3}),&
+  \sqrt3(a-b)<c<\sqrt3(a+b),\\
+ (\tfrac{ac}{a+b},0),&c\ge\sqrt3(a+b).
+ \end{cases}
+\]
+第一种情形 $P\ne Q$ 时，$|R-Q|$ 在 $Q$ 的次梯度为闭单位圆盘；其余两项的梯度之和为
+$(Q-P)/|Q-P|+(0,1)$，模长平方为 $2-2(a-b)/\sqrt{c^2+(a-b)^2}\le1$，故可选次梯度使总和为零。$P=Q$ 时三角不等式直接给出最优点 $R=Q$。
+中间情形的给定坐标满足 $y_R>0$，且 $x_R=\sqrt3(a-y_R),\ c-x_R=\sqrt3(b-y_R)$，所以两距离项的单位梯度分别为 $(\sqrt3/2,-1/2),(-\sqrt3/2,-1/2)$，与 $(0,1)$ 相加为零。此时 $\Phi(R)=(a+b+\sqrt3 c)/2$。
+第三种情形取 $K=(ac/(a+b),0)$，即 $P$ 与 $Q$ 关于 $L$ 的镜像连线同 $L$ 的交点。令 $D=\sqrt{c^2+(a+b)^2}$，两距离项在 $K$ 的梯度和为 $(0,-2(a+b)/D)$，而 $|y|$ 的次梯度为 $\{(0,s):|s|\le1\}$。由于 $c\ge\sqrt3(a+b)$，总次梯度可取零，故 $K$ 最优，最小值为 $D$。
+这些条件对凸函数给出全局最小值，无需额外比较局部驻点。第一种最小值为 $b+\sqrt{c^2+(a-b)^2}$；边界公式相互衔接。原书区域(I)末段的不等号与前文分区相反，按实际最优性条件校正。
+\ptnproblem{A-5}{255}
+求满足对任意实系数多项式 $g$ 都有 $f(g(x))=g(f(x))$ 的实系数多项式 $f$。
+\ptnsolution
+取 $g(x)\equiv a$ 为任意常数多项式，得到 $f(a)=a$。因 $a$ 任意，$f(x)=x$ 恒成立。反向代入可见恒等多项式确与任意 $g$ 交换。
+\ptnproblem{A-6}{255--256}
+不断独立投掷公平六面骰，累加点数，直至总分达到或超过正整数 $n$。记恰好达到 $n$ 的概率为 $p(n)$，求 $\lim_{n\to\infty}p(n)$。
+\ptnsolution
+令 $p(0)=1,p(k)=0$（$k<0$）。按第一次投掷分类，$p(n)=\frac16\sum_{j=1}^6p(n-j)$。在形式幂级数意义下，其生成函数为
+\[
+ P(z)=\sum_{n\ge0}p(n)z^n
+ =\frac6{6-z-z^2-\cdots-z^6}
+ =\frac6{(1-z)D(z)},
+\quad D(z)=6+5z+4z^2+3z^3+2z^4+z^5.
+\]
+若 $D(z)=0,|z|\le1$，则 $z+\cdots+z^6=6$，三角不等式取等号迫使 $|z|=1$ 且六个加数均为正实数，故 $z=1$，但 $D(1)=21\ne0$，矛盾。
+由于 $P(z)-2/[7(1-z)]$ 在 $z=1$ 的极点可去，其余可能极点皆在单位圆外，故该差函数在某个半径大于1的圆盘解析。由 Cauchy 系数估计，$p(n)-2/7\to0$。因此所求极限为 $2/7$。原书一处因式分解遗漏常数项，按后一行完整的 $D(z)$ 校正。
+\ptnproblem{A-7}{256--257}
+令 $N(n)$ 为使所有 $n$ 元置换 $x$ 均满足 $x^{N(n)}=I$ 的最小正整数。证明 $n>1$ 时，若 $n$ 为素数 $p$ 的幂，则 $N(n)/N(n-1)=p$；若 $n$ 有两个不同的素因子，则比值为1。
+\ptnsolution
+每个置换可分解为互不相交的循环，故其阶整除 $L_n=\operatorname{lcm}(1,\ldots,n)$。反之对每个 $1\le j\le n$ 存在一个 $j$ 循环，其阶为 $j$，所以任何公共指数必被每个 $j$ 整除，得到 $N(n)=L_n$。
+对任一素数 $q$，$L_n$ 中的 $q$ 指数等于满足 $q^k\le n$ 的最大非负整数 $k$。从 $n-1$ 到 $n$ 时指数增加当且仅当 $n=q^k$，且只增加1。因此比值如题所述。
+\section{下午试题}
+\ptnproblem{B-1}{257}
+求不相等整数 $m,n$ 满足 $n^m=m^n$ 的全部解，并证明完备性。
+\ptnsolution
+零作为底数且指数非正时不定义；若另一个整数为正，等式两边分别为1和0。因此含零的情形无解。
+若 $m,n>0$，取对数得 $\log m/m=\log n/n$。函数 $\log x/x$ 在 $(0,e)$ 严格递增，在 $(e,\infty)$ 严格递减。因此互异正整数解中较小者只能为1或2。若为1，另一整数也须为1，矛盾；若为2，则4满足条件，且大于 $e$ 的解由严格递减性唯一。
+若一正一负，写 $m=-k<0,n>0$。取绝对值得 $n^{-k}=k^n$，仅可能 $n=k=1$，但代回时符号相反，故无解。
+若均为负，令 $m=-k,n=-l$，取绝对值后等价于 $k^l=l^k$，故 $\{k,l\}=\{2,4\}$。两指数均为偶数，符号条件亦满足。全部解为 $(2,4),(4,2),(-2,-4),(-4,-2)$。
+\ptnproblem{B-2}{257--258}
+求 $\sum_{j=0}^\infty\sum_{k=0}^\infty 2^{-3k-j-(k+j)^2}$。
+\ptnsolution
+各项非负，可用 Tonelli 定理按 $n=j+k$ 重组，再计算有限几何和：
+\[
+ \begin{aligned}
+ \sum_{j,k\ge0}2^{-3k-j-(k+j)^2}
+ &=\sum_{n\ge0}2^{-n(n+1)}\sum_{k=0}^n4^{-k}\\
+ &=\frac43\sum_{n\ge0}
+ \left(2^{-n(n+1)}-2^{-(n+1)(n+2)}\right)=\frac43.
+ \end{aligned}
+\]
+最后一式为望远镜求和，故同时证明原级数收敛，不必预设重组后的级数可拆分。
+\ptnproblem{B-3}{258--259}
+平面流体质点的速度满足
+\[
+ \dot x=y+2x(1-x^2-y^2),\qquad \dot y=-x.
+\]
+作原点附近轨线图，讨论各质点在 $t\to+\infty$ 时的运动并证明。
+\ptnsolution
+唯一平衡点为 $(0,0)$。线性化矩阵
+$\begin{pmatrix}2&1\\-1&0\end{pmatrix}$ 有二重特征值1和一维特征空间 $x+y=0$，其解为 $x=(At+B)e^t,y=(A-At-B)e^t$。原点为双曲不稳定结点；由双曲平衡点的 Hartman--Grobman 定理，非线性相图在原点附近与此线性不稳定结点拓扑等价。原书线性近似的示意只用于局部相图，不作为全局结论的依据。
+对非零解置 $r^2=x^2+y^2$。由微分方程直接得
+\[
+ r\dot r=2x^2(1-r^2),\qquad
+ \dot\theta=-1+(r^2-1)\sin2\theta .
+\]
+单位圆为不变集，其解为 $(x,y)=(\cos(t+\phi),-\sin(t+\phi))$，顺时针匀速旋转；原书印刷的 $y=\sin t$ 与 $\dot y=-x$ 不符。
+对 $0<r(0)<1$，半径非减且不超过1；对 $r(0)>1$，半径非增且不低于1。轨道始终处于紧环带中，向量场光滑，故正向解全局存在。为严格证明极限，取 Lyapunov 函数 $V=(r^2-1)^2$，有
+$\dot V=-8x^2(r^2-1)^2\le0$。
+在该紧正向不变环带上应用 LaSalle 不变性原理，$\omega$ 极限集位于 $\dot V=0$ 的最大不变子集。除单位圆外，只可能在 $x=0$ 上；但在 $x=0,y\ne0$ 时 $\dot x=y\ne0$，所以该直线没有非零完整不变轨道。原点已被环带排除，故 $r(t)\to1$。当 $r$ 充分接近1，$\dot\theta<-1/2$，故非圆上的轨线无限次顺时针转动，圆内向外趋近，圆外向内趋近；圆上则保持周期运动，原点始终静止。
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\draw[->] (-1.65,0)--(1.65,0) node[right]{$x$};
+\draw[->] (0,-1.65)--(0,1.65) node[above]{$y$};
+\foreach \i in {-3,-2,-1,0,1,2,3}{\foreach \j in {-3,-2,-1,0,1,2,3}{
+ \pgfmathsetmacro{\xx}{.4*\i}
+ \pgfmathsetmacro{\yy}{.4*\j}
+ \pgfmathsetmacro{\u}{\yy+2*\xx*(1-\xx*\xx-\yy*\yy)}
+ \pgfmathsetmacro{\v}{-\xx}
+ \pgfmathsetmacro{\nn}{sqrt(\u*\u+\v*\v)}
+ \ifdim\nn pt>.01pt
+ \draw[gray!75,->,thin] (\xx,\yy)--({\xx+.18*\u/\nn},{\yy+.18*\v/\nn});
+ \fi
+}}
+\draw[blue,thick] (0,0) circle (1);
+\draw[blue,thick,->] (45:1) arc (45:15:1);
+\draw[blue,thick,->] (225:1) arc (225:195:1);
+\fill (0,0) circle (.025);
+\draw[dashed] (-.35,.35)--(.35,-.35);
+\end{tikzpicture}
+\end{center}
+图为按原方程计算的归一化方向场、单位圆极限环与原点线性特征方向，不将方向场误称为精确积分曲线。原书完整轨线图仍待逐幅校对。
+\ptnproblem{B-4}{259--260}
+设 $a,d$ 均为正整数。证明对任意正整数 $k$，无限等差数列 $a,a+d,a+2d,\ldots$ 或不含整数的 $k$ 次幂，或含无穷多个整数的 $k$ 次幂。
+\ptnsolution
+若某项为 $m^k$，则取 $m$ 的绝对值可保证底数为正（奇数 $k$ 时正数项已迫使 $m>0$）。对任意非负整数 $j$，
+$(m+jd)^k\equiv m^k\equiv a\pmod d$。
+又 $(m+jd)^k\ge m^k\ge a$，故每个这样的幂均为该等差数列的一项。由于 $m,d,k>0$，这些幂严格递增，因此有无穷多项。若本来无幂，则第一种情形成立。原书末尾以 $2,6,10,\ldots$ 作无幂示例，仅对 $k\ge2$ 成立；对 $k=1$，每项当然均为一次幂。
+\ptnproblem{B-5}{260}
+数列 $a_0=0,a_n=1+\sin(a_{n-1}-1)$（$n\ge1$）。求 $\lim_{n\to\infty}n^{-1}\sum_{k=1}^n a_k$。
+\ptnsolution
+令 $b_n=a_n-1$，则 $b_0=-1,b_n=\sin b_{n-1}$。对 $-1\le x<0$ 有 $x<\sin x<0$，故 $b_n$ 严格递增且以0为上界。极限 $b$ 满足 $b=\sin b$，在 $[-1,0]$ 中唯一解为0（严格不等式已排除负值）。所以 $a_n\to1$。由 Cesàro 平均定理，所求极限为1。
+\ptnproblem{B-6}{260--261}
+每个正整数唯一写为 $n=2^k(2l+1)$（$k,l$ 非负整数）。令 $a_n=e^{-k}$，$b_n=\prod_{j=1}^n a_j$。证明 $\sum_{n\ge1}b_n$ 收敛。
+\ptnsolution
+若 $j$ 为奇数则 $a_j=1$，若为偶数则 $a_j\le e^{-1}$。前 $n$ 个正整数中有 $\lfloor n/2\rfloor$ 个偶数，故
+$0<b_n\le e^{-\lfloor n/2\rfloor}$。右侧级数为首项1与其后每个 $e^{-k}$ 重复两次组成的几何级数，和为 $1+2/(e-1)$，由比较判别法得原级数收敛。
+补充：实际上 $b_n=\exp(-v_2(n!))$，其中 $v_2(n!)=\sum_{j\ge1}\lfloor n/2^j\rfloor$，这给出了更精确的单项表达式。
+\ptnproblem{B-7}{261--262}
+设 $g,h$ 为 $t\ge0$ 上的连续实函数。原题印作 $v'+gv\ge h,u'+gu\ge h$，且 $v(0)=u(0)=c$，要求证明 $v(t)\ge u(t)$。原解将第二个关系作为等式。另证明初值问题 $v'+gv=v^2,v(0)=c_1$ 的局部解具有下列极大值表示：
+\[
+ v(t)=\max_{w\in C[0,t_0]}\left\{
+ c_1e^{-\int_0^t(g(s)-2w(s))\,ds}
+ -\int_0^t e^{-\int_s^t(g(\tau)-2w(\tau))\,d\tau}w(s)^2\,ds
+ \right\},
+\]
+其中 $[0,t_0]$ 位于解的存在区间。
+\ptnsolution
+若两个关系均为不等式，第一命题为假：取 $g=h=0,c=0,v(t)=0,u(t)=t$ 即为反例。按印刷解析所采用的修正条件 $u'+gu=h$，令 $G(t)=\int_0^t g(s)\,ds$，则
+$[e^{G(t)}(v(t)-u(t))]'\ge0$，且初值为零，因此 $v\ge u$。这一比较结论对两函数共同定义的区间成立。
+对第二问，右端向量场关于 $v$ 局部 Lipschitz，故初值问题存在唯一局部解。固定其任一紧存在区间 $[0,t_0]$，对任意连续函数 $w$ 有
+\[
+ v'+(g-2w)v=v^2-2wv=(v-w)^2-w^2\ge-w^2.
+\]
+乘正积分因子 $I_w(t)=\exp(\int_0^t(g(s)-2w(s))\,ds)$，由 $(I_wv)'\ge-I_ww^2$ 积分得
+\[
+ v(t)\ge \frac{c_1}{I_w(t)}
+ -\int_0^t\frac{I_w(s)}{I_w(t)}w(s)^2\,ds .
+\]
+取 $w=v$，则逐步等号成立，故对所有 $w$ 的上确界实际取得，等于题设极大值。指数中的积分下限为 $s$、上限为 $t$，由积分因子之比明确得到。解可能有限时爆破，所以不能无条件将该表达式延伸到全半轴。
 \end{document}
