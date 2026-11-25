@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 进度：第09批进行中；第1--64届，共799个题号，尚待终审。
+% 进度：第09批进行中；第1--65届，共811个题号，尚待终审。
 % 编译依赖复用仓库 books/chen-zhong-contest-2024/elegantbook.cls
 \documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
 \usepackage{amsmath,amssymb,mathtools,tikz}
@@ -14,7 +14,7 @@
 \vspace{1cm}{\LARGE 1938--2007\par}
 \vspace{2cm}{\large ElegantBook 可编辑 LaTeX 整理稿\par}
 \vfill
-{\small 第09批进行中：已录第1--64届题号；非原书全文复制或最终校定版。\par}
+{\small 第09批进行中：已录第1--65届题号；非原书全文复制或最终校定版。\par}
 \end{titlepage}
 \frontmatter
 \chapter*{编校说明}
@@ -7468,4 +7468,188 @@ $\alpha=p^{-1}\int_P f,\ \beta=-q^{-1}\int_N f$。必要时交换正负两区域
  \end{aligned}
 \]
 证毕。整个论证只用可积性和非负测度分割，连续性足以确保这些操作合法。
+
+\chapter{第65届美国大学生数学竞赛}
+\section{上午试题}
+\ptnproblem{A-1}{599}
+篮球运动员在前 $N$ 次罚球中命中 $S(N)$ 次。赛季早期某时刻命中率不足 $80\%$，后期某时刻超过 $80\%$。问中间是否必有时刻命中率恰为 $80\%$？
+\ptnsolution
+答案为是。令 $d_N=5S(N)-4N$，它为整数。每增加一次罚球，若命中则 $d_N$ 增加1，否则减少4。由题设存在 $N_0<N_1$ 使 $d_{N_0}<0<d_{N_1}$。取 $N$ 为此区间内使 $d_N\ge0$ 的最小下标，则 $d_{N-1}\le-1$，且该步必须为命中。于是 $0\le d_N=d_{N-1}+1\le0$，故 $5S(N)=4N$，即 $S(N)/N=4/5$。这与原书首次跨越阈值的证明等价。
+\ptnproblem{A-2}{599}
+对 $i=1,2$，三角形 $T_i$ 的三边长分别为 $a_i,b_i,c_i$，面积为 $A_i$。设 $a_1\le a_2,b_1\le b_2,c_1\le c_2$，且 $T_2$ 是锐角三角形。是否必有 $A_1\le A_2$？
+\ptnsolution
+是。令 $\alpha_i,\beta_i,\gamma_i$ 为对应三边所对的内角。由于两组三角形的内角和都是 $\pi$，至少有一个对应角满足第一组不大于第二组。不妨设 $\alpha_1\le\alpha_2$。又 $\alpha_2<\pi/2$，正弦函数在 $[0,\pi/2]$ 单调递增，故
+\[
+ A_1=\tfrac12 b_1c_1\sin\alpha_1
+ \le\tfrac12 b_2c_2\sin\alpha_2=A_2.
+\]
+若取等，则两条对应邻边相等且 $\alpha_1=\alpha_2$，由余弦定理第三条边也相等。原题的锐角条件亦可放宽为非钝角。
+\ptnproblem{A-3}{600}
+令 $u_0=u_1=u_2=1$，再由
+\[
+ \det\begin{pmatrix}u_n&u_{n+1}\\u_{n+2}&u_{n+3}\end{pmatrix}=n!
+ \qquad(n\ge0)
+\]
+定义数列。证明所有 $u_n$ 都是整数，约定 $0!=1$。
+\ptnsolution
+为避免在未证明非零之前作除法，先构造 $v_0=v_1=1$，$v_{n+2}=(n+1)v_n$（$n\ge0$）。各项均为正整数，且 $v_2=1$。由归纳有
+$v_nv_{n+1}=n!$，因为
+$v_{n+1}v_{n+2}=(n+1)v_nv_{n+1}=(n+1)!$。
+于是
+\[
+ v_nv_{n+3}-v_{n+1}v_{n+2}
+ =(n+2)n!-(n+1)n!=n!.
+\]
+原题的行列式方程在 $u_n\ne0$ 时唯一确定 $u_{n+3}$。初始三项与 $v$ 相同，故逐项归纳可知 $u_n=v_n$，并且始终可递推。特别地 $u_n=(n-1)!!$（$n\ge1$），以及 $u_0=1$。这补足原书相邻项乘积归纳中的非零性。
+\ptnproblem{A-4}{600--603}
+证明对任意正整数 $n$，存在整数 $N$，使乘积 $x_1\cdots x_n$ 恒可表示为
+\[
+ \sum_{i=1}^N c_i(a_{i1}x_1+\cdots+a_{in}x_n)^n,
+\]
+其中 $c_i$ 为有理数，而每个 $a_{ij}$ 属于 $\{-1,0,1\}$。
+\ptnsolution
+原书第一种方法为容斥恒等式：
+\[
+ x_1\cdots x_n=\frac1{n!}
+ \sum_{\varnothing\ne S\subseteq\{1,\ldots,n\}}
+ (-1)^{n-|S|}\left(\sum_{j\in S}x_j\right)^n.
+\]
+事实上，对任一总次数为 $n$ 的单项式，记 $J$ 为指数非零的下标集。它在右端求和中的系数为多项式系数乘以
+$\sum_{S\supseteq J}(-1)^{n-|S|}=(1-1)^{n-|J|}$，再除以 $n!$。仅 $|J|=n$ 时系数非零，这时每个指数都为1，故系数为1。由此取 $N=2^n-1$。
+原书第二种方法使用符号矩阵；其正交性也可直接写成更短的公式：
+\[
+ x_1\cdots x_n=
+ \frac1{2^{n-1}n!}
+ \sum_{\varepsilon_1,\ldots,\varepsilon_{n-1}\in\{-1,1\}}
+ \left(\prod_{j=1}^{n-1}\varepsilon_j\right)
+ \left(x_n+\sum_{j=1}^{n-1}\varepsilon_jx_j\right)^n.
+\]
+展开后，符号求和使前 $n-1$ 个变量的指数都必须为奇数。总次数为 $n$，故它们只能均为1，最后一个变量的指数也为1。该项系数正好是 $2^{n-1}n!$。故还可取 $N=2^{n-1}$，所有线性式的系数均为 $\pm1$。$n=1$ 时空符号积为1，公式仍成立。
+\ptnproblem{A-5}{603--604}
+在 $m\times n$ 棋盘上独立地以概率 $1/2$ 将每个格子染成红色或黑色。两个同色格子若能以相邻格共享一条边的同色格序列连接，就属于同一个单色连通区域。证明单色连通区域数的期望严格大于 $mn/8$。
+\ptnsolution
+将棋盘外部视为第三种颜色。以所有分隔不同颜色格子的单位边及棋盘外边界构成平面图 $G$，只保留这些边的端点为顶点。记顶点数、边数、图的连通分支数分别为 $V,E,C$，单色连通区域数为 $R$。平面图的有界面恰对应棋盘的单色连通区域：不同颜色被边隔开，格子仅在角点接触时不能穿过该顶点；反之相邻同色格子之间的公共边不在图中，故其内部连通。外部为唯一无界面。由允许非连通图的 Euler 公式 $V-E+(R+1)=1+C$，有 $R=E-V+C$。
+棋盘边界的 $2m+2n$ 条单位边必被保留；内部 $2mn-m-n$ 条边各以概率 $1/2$ 被保留。因此
+\[
+ \mathbb E E=mn+\tfrac32(m+n).
+\]
+边界上有 $2m+2n$ 个不同格点，必为图顶点；每个内部格点周围有四格，仅在四格全同色时不是图顶点，故成为顶点的概率为 $1-2(1/2)^4=7/8$。于是
+\[
+ \mathbb E V=2m+2n+\tfrac78(m-1)(n-1).
+\]
+因边界非空且连通，$C\ge1$。综合得到
+\[
+ \mathbb E R=\tfrac18mn+\tfrac38(m+n)-\tfrac78+\mathbb E C
+ \ge\tfrac18mn+\tfrac38(m+n)+\tfrac18>\tfrac18mn .
+\]
+此证保留原书的平面图方法，并明确连通分支修正项及单行单列棋盘的适用性。
+\ptnproblem{A-6}{604}
+设 $f(x,y)$ 是单位正方形 $[0,1]^2$ 上的实值连续函数。证明
+\[
+ \int_0^1\left(\int_0^1 f(x,y)\,dx\right)^2dy
+ +\int_0^1\left(\int_0^1 f(x,y)\,dy\right)^2dx
+ \le
+ \left(\int_0^1\int_0^1 f(x,y)\,dx\,dy\right)^2
+ +\int_0^1\int_0^1 f(x,y)^2\,dx\,dy.
+\]
+\ptnsolution
+令 $g(x)=\int_0^1 f(x,y)\,dy$，$h(y)=\int_0^1 f(x,y)\,dx$，$M=\iint f$，并令
+$F(x,y)=f(x,y)-g(x)-h(y)+M$。由连续性与 Fubini 定理，
+$\int F(x,y)\,dy=0$ 对每个 $x$ 成立，$\int F(x,y)\,dx=0$ 对每个 $y$ 成立。故 $F$ 与常数函数及仅依赖一个变量的函数在 $L^2$ 内正交。
+直接展开平方并积分得
+\[
+ \iint F^2=\iint f^2-\int_0^1g^2-\int_0^1h^2+M^2\ge0,
+\]
+这就是所求。等号当且仅当 $F\equiv0$（连续非负平方积分为零），即 $f(x,y)=g(x)+h(y)-M$，亦即 $f$ 可分解为两个单变量连续函数之和。原书采用二维 Fourier 系数与 Parseval 恒等式，本稿使用等价的正交分解，无须周期延拓。
+\section{下午试题}
+\ptnproblem{B-1}{604--605}
+设 $P(x)=c_nx^n+c_{n-1}x^{n-1}+\cdots+c_0$ 是整系数多项式，且有理数 $r$ 满足 $P(r)=0$。证明对 $1\le k\le n$，数
+\[
+ S_k=c_nr^k+c_{n-1}r^{k-1}+\cdots+c_{n-k+1}r
+\]
+均为整数。
+\ptnsolution
+写 $r=a/q$，其中 $q>0,\gcd(a,q)=1$。若 $r=0$，结论显然。否则由 $q^nP(a/q)=0$，模 $q^k$ 得
+\[
+ a^{n-k}(c_na^k+c_{n-1}a^{k-1}q+
+ \cdots+c_{n-k+1}aq^{k-1})\equiv0\pmod{q^k}.
+\]
+由于 $a$ 与 $q$ 互素，括号内即 $q^kS_k$ 的整数表达式被 $q^k$ 整除，故 $S_k\in\mathbb Z$。这对应原书第一种解法。
+亦可按原书第二种方法从 $S_n=-c_0$ 逆向归纳：若 $S_k$ 为整数，则 $a\mid q^kS_k$，故 $a\mid S_k$，从而
+$S_{k-1}=qS_k/a-c_{n-k+1}$ 为整数（$k\ge2$）。此处除以 $a$ 前已单列 $r=0$。
+\ptnproblem{B-2}{605--606}
+设 $m,n$ 为正整数，证明
+\[
+ \frac{(m+n)!}{(m+n)^{m+n}}<
+ \frac{m!}{m^m}\frac{n!}{n^n}.
+\]
+\ptnsolution
+令 $p=m/(m+n),q=n/(m+n)$，二者严格为正且 $p+q=1$。由二项式定理，
+\[
+ 1=(p+q)^{m+n}
+ =\sum_{j=0}^{m+n}\binom{m+n}{j}p^jq^{m+n-j}
+ >\binom{m+n}{m}p^mq^n.
+\]
+最后的严格性来自其余项皆正。整理即得题设。这是原书第一种方法；第二种方法可由 Vandermonde 恒等式得到：展开
+$(1+n/m)^m(1+m/n)^n$，仅保留双重求和中两个指标相等的项，其和为 $\sum_j\binom mj\binom nj=\binom{m+n}m$，其余项均正，故同样得到严格不等式。
+\ptnproblem{B-3}{606--607}
+确定全部实数 $a>0$，使存在定义于 $[0,a]$ 的非负连续函数 $f$ 和实数 $k$，令区域
+$R=\{(x,y):0\le x\le a,\ 0\le y\le f(x)\}$ 的周长为 $k$ 个单位，同时面积为 $k$ 个平方单位。
+\ptnsolution
+按原书，周长指区域沿底边、两端竖直边及函数图线所成的闭合边界曲线长度；若图线不可求长，则不满足有限 $k$ 的要求。设 $M=\max_{[0,a]} f$，在 $c\in[0,a]$ 处取得。若 $M=0$，区域退化，面积为0，但底边有正长度，不可能相等。
+若 $M>0$，面积 $k\le aM$。从 $(0,0)$ 沿上侧边界经过 $(c,M)$ 到 $(a,0)$ 的长度至少为两点间距离之和，故
+\[
+ k\ge a+\sqrt{c^2+M^2}+\sqrt{(a-c)^2+M^2}
+ \ge a+2M>2M.
+\]
+因此 $aM>2M$，即 $a>2$。即使 $f$ 在部分区间为零，采用原书所计闭合边界长度的约定，此论证仍成立。
+反之若 $a>2$，取常数函数 $f(x)=2a/(a-2)>0$。所得矩形面积和周长均为 $2a^2/(a-2)$。故恰为 $a\in(2,\infty)$。
+\ptnproblem{B-4}{607}
+设整数 $n\ge2$，$\theta=2\pi/n$。在平面上令 $P_k=(k,0)$，$k=1,\ldots,n$；$R_k$ 表示绕 $P_k$ 逆时针旋转 $\theta$ 的映射。求依次施行 $R_1,\ldots,R_n$ 后任一点 $(x,y)$ 的坐标。
+\ptnsolution
+用复数 $z=x+iy$ 表示点，记 $\zeta=e^{i\theta}$。则 $R_k(z)=\zeta z+k(1-\zeta)$。归纳可得
+\[
+ R_k\circ\cdots\circ R_1(z)=\zeta^kz+k-\sum_{j=1}^k\zeta^j.
+\]
+初始 $k=1$ 显然，归纳步骤只须将上式乘 $\zeta$ 再加 $(k+1)(1-\zeta)$。当 $k=n$ 时，$\zeta^n=1$ 且 $\zeta\ne1$，故 $\sum_{j=1}^n\zeta^j=0$。因此复合映射是 $z\mapsto z+n$，所求为 $(x+n,y)$。原书译者注所订正的第二次旋转项 $2(1-\zeta)$ 与本递推一致。
+\ptnproblem{B-5}{607--609}
+求
+\[
+ \lim_{x\to1^-}\prod_{n=0}^{\infty}
+ \left(\frac{1+x^{n+1}}{1+x^n}\right)^{x^n}.
+\]
+\ptnsolution
+固定 $0<x<1$，取有限乘积的自然对数并换指标：
+\[
+ \begin{aligned}
+ L_N(x)
+ &=\sum_{n=0}^{N}x^n
+       [\log(1+x^{n+1})-\log(1+x^n)]\\
+ &=-\log2+\sum_{n=1}^{N}(x^{n-1}-x^n)\log(1+x^n)
+       +x^N\log(1+x^{N+1}).
+ \end{aligned}
+\]
+原书第608页末边界项的对数内指数印为 $N$；直接换指标应为 $N+1$。它趋于零，故不影响结论。中间正项级数收敛，因为权重之和为1且对数不超过 $\log2$。因此无穷乘积存在且为正，其对数等于 $-\log2+S(x)$，其中
+$S(x)=\sum_{n\ge1}(x^{n-1}-x^n)\log(1+x^n)$。
+这是对 $I=\int_0^1\log(1+t)\,dt$ 的左端点型几何分割求和。为定量控制误差，注意 $\log(1+t)$ 在 $[0,1]$ 上的导数至多为1。每个区间 $[x^n,x^{n-1}]$ 的长度为 $\Delta_n=(1-x)x^{n-1}$，从而
+\[
+ 0\le I-S(x)\le\sum_{n\ge1}\tfrac12\Delta_n^2
+ =\frac{1-x}{2(1+x)}\longrightarrow0.
+\]
+最后 $I=2\log2-1$，故原极限为 $\exp(I-\log2)=2/e$。此证补足原书的有限乘积边界及两个极限的独立收敛控制。
+\ptnproblem{B-6}{609--610}
+令 $A$ 为正整数的非空集合，$N(x)=|\{a\in A:a\le x\}|$。设 $B$ 是 $A$ 的所有正差组成的集合，按递增顺序列为 $b_1<b_2<\cdots$。证明若相邻差 $b_{i+1}-b_i$ 无界，则 $\lim_{x\to\infty}N(x)/x=0$。
+\ptnsolution
+以逆否命题证明。若极限不为零，则因 $0\le N(x)/x\le1$，有 $\delta=\limsup_{x\to\infty}N(x)/x>0$。特别地 $A$ 无穷，固定 $a_0\in A$ 即可知 $B$ 无穷。
+令 $D=A-A$，它包含0，且对非零整数 $d$，$d\in D$ 当且仅当 $|d|\in B$。若有限集 $S$ 由不同正整数组成，且任何两元素的非零差都不属于 $D$，则平移集 $s+A$ 两两不交。记 $s_{\max}=\max S$，对正整数 $x$ 有
+\[
+ |S|N(x)=\left|\bigcup_{s\in S}\bigl(s+(A\cap[1,x])\bigr)\right|
+ \le x+s_{\max}.
+\]
+沿使 $N(x)/x\to\delta$ 的整数子列取极限，得 $|S|\le1/\delta$。故满足差条件的有限集的基数有统一上界，且单元素集合满足条件。可取一个基数最大的有限集 $S$。记 $M=\max S$。
+若 $b_{i+1}-b_i>M$，则 $b_{i+1}>M$，不在 $S$ 内。由最大性，$S\cup\{b_{i+1}\}$ 不再满足差条件，故某个 $s\in S$ 有 $b_{i+1}-s\in B$。然而
+\[
+ b_i<b_{i+1}-M\le b_{i+1}-s<b_{i+1},
+\]
+与 $b_i,b_{i+1}$ 在 $B$ 中相邻矛盾。故所有相邻间隔均不超过 $M$。逆否命题成立，从而证明题设结论。若 $A$ 有限，则密度极限直接为0。本证保留原书平移集合的证明，并将最大集合的存在性建立在有限基数上界上。
 \end{document}
