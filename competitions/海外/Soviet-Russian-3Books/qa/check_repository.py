@@ -7,7 +7,68 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+# 合稿后在临时兼容目录复原原有分片；不改仓库、不跳过历史校验。
+import shutil
+import tempfile
+
+_SOURCE_VIEW = None
+
+def source_view(project: Path) -> Path:
+    global _SOURCE_VIEW
+    ledger = json.loads((project / "progress.json").read_text(encoding="utf-8"))
+    layout = ledger.get("source_layout", {}).get("volumes")
+    if not layout:
+        return project
+    _SOURCE_VIEW = tempfile.TemporaryDirectory(prefix="soviet-russian-qc-")
+    repo = project.parents[2]
+    view_repo = Path(_SOURCE_VIEW.name)
+    view = view_repo / project.relative_to(repo)
+    shutil.copytree(project, view, ignore=shutil.ignore_patterns("build", "*.pdf", "*.aux", "*.log", "__pycache__"))
+    workflow = Path(".github/workflows/soviet-russian-tex.yml")
+    (view_repo / workflow).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(repo / workflow, view_repo / workflow)
+    for volume, plan in layout.items():
+        folder = view / volume
+        mapping = plan["historical_to_current"]
+        main_file = folder / "main.tex"
+        master = main_file.read_text(encoding="utf-8")
+        actual = re.findall(r"^\\input\{([^}]+)\}", master, flags=re.M)
+        assert actual == plan["compiled_inputs"], f"{volume}: compact inputs/order mismatch"
+        quarantine = plan["quarantine_file"]
+        assert quarantine not in actual, f"{volume}: draft accidentally compiled"
+        targets = actual + [quarantine]
+        assert len(set(targets)) == len(targets) and set(mapping.values()) == set(targets), volume
+        assert {f.relative_to(folder).as_posix() for f in folder.rglob("*.tex")} == set(targets) | {"main.tex"}, f"{volume}: unexpected TeX source"
+        seen = set()
+        original_order = []
+        for target in targets:
+            assert re.fullmatch(r"[a-z0-9-]+\.tex", target), target
+            raw = (folder / target).read_text(encoding="utf-8")
+            pieces = re.split(r"^% SOURCE-PART ([^\n ]+\.tex) ([0-9a-f]{40})\n", raw, flags=re.M)
+            assert not pieces[0].strip() and len(pieces) > 1 and (len(pieces)-1) % 3 == 0, target
+            expanded = []
+            for i in range(1, len(pieces), 3):
+                name, original_sha, body = pieces[i:i+3]
+                path = Path(name)
+                assert not path.is_absolute() and ".." not in path.parts, name
+                assert name not in seen and mapping.get(name) == target, name
+                assert ("drafts" in path.parts) == (target == quarantine), name
+                assert not (folder / name).exists(), f"Conflicting legacy path: {name}"
+                seen.add(name)
+                (folder / name).parent.mkdir(parents=True, exist_ok=True)
+                (folder / name).write_text(body, encoding="utf-8")
+                if target != quarantine:
+                    expanded.append(r"\input{" + name + "}")
+                    original_order.append(name)
+            if target != quarantine:
+                master = master.replace(r"\input{" + target + "}", "\n".join(expanded), 1)
+            (folder / target).unlink()
+        assert seen == set(mapping), f"{volume}: missing source segments"
+        assert original_order == plan["original_input_order"], f"{volume}: original order changed"
+        main_file.write_text(master, encoding="utf-8")
+    return view
+
+ROOT = source_view(Path(__file__).resolve().parent.parent)
 BOOKS = ("USSR-I-上编", "USSR-II-下编", "Russia-546-早期俄罗斯")
 QUESTION = re.compile(r"\\(?:appsrcproblem|srcproblem)\{([^}]+)\}")
 SOLUTION = re.compile(r"\\(?:appsolproblem|solproblem)\{([^}]+)\}")

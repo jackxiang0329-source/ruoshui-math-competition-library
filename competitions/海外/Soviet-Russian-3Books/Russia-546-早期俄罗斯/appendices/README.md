@@ -21,9 +21,9 @@ PDF185 结束，PDF186 出现“附录”，随后从 PDF187 起列出其他院�
 
 ## 可浏览的文件
 
-- [清华大学来源题](tsinghua-1989-questions.tex) 与 [独立解析](tsinghua-1989-solutions.tex)
-- [华东工学院八八级题](huadong-1988-questions.tex)、[独立解析](huadong-1988-solutions.tex)、[原印刷提示](huadong-1988-printed-hints.tex)
-- [华东工学院八九级题](huadong-1989-questions.tex)、[独立解析](huadong-1989-solutions.tex)、[原印刷提示](huadong-1989-printed-hints.tex)
+- [清华大学来源题](../appendix.tex) 与 [独立解析](../appendix.tex)
+- [华东工学院八八级题](../appendix.tex)、[独立解析](../appendix.tex)、[原印刷提示](../appendix.tex)
+- [华东工学院八九级题](../appendix.tex)、[独立解析](../appendix.tex)、[原印刷提示](../appendix.tex)
 - [印刷提示逐题索引](PRINTED_HINT_CROSSWALK.md)
 
 **仍未完成：**PDF187及PDF195–252的其他附录试卷整体数字化、

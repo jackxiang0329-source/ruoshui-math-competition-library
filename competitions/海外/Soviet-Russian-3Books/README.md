@@ -1,5 +1,10 @@
 # 前苏联与早期俄罗斯大学生数学竞赛 · 三书数字化
 
+## 正式合稿目录（2026-11-25）
+
+每册采用 `main.tex`、`questions.tex`、`solutions-01.tex` 等正式源码，俄罗斯卷另含 `appendix.tex`。原书答案保持原先与解析交错的输入顺序，所有历史分片的原名和 Git blob 标识保留在 `% SOURCE-PART`。研究稿统一保存在 `research-drafts.tex`，不参与主稿编译、不计正式题号。`progress.json` 提供旧路径映射；原历史分片见 [固定快照](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/tree/529c5b368e27bb4ec5d352ef3b730fa2d3898e36/competitions/海外/Soviet-Russian-3Books/)。本轮仅重整布局，主体1155条来源和1157条解析、附录27题和26条解析及其未决状态不变。
+
+
 [历轮质检归档索引](QC_HISTORY.md) · [最新第19轮](QC_CONTINUATION_19.md)
 
 本项目以已上传的三本扫描著作为底本，用 **ElegantBook / XeLaTeX** 维护原题、对应原书解答（待逐页对照）以及单独标记的**新编严谨解答**。
@@ -384,7 +389,7 @@ GitHub Actions尝试 [44999078810](https://github.com/jackxiang0329-source/ruosh
 本轮提交后的GitHub回读静态检查覆盖3个新解文件、4个源题章节、下编主文件、统计账本和质检脚本，共10文件；**尚未真实运行Python审计、XeLaTeX构建或原PDF逐页复核**。原始三份扫描件无法重新访问，正式新增原著题源0条、原著印刷答案新核准0条。部分条目需恢复原图或确认正则性条件，**17-p12现已通过第19轮自包含推导补证**：直接由分母双阶乘和相邻比值差推出Leibniz级数，并给出精确积分误差公式；不再依赖外部Brouncker公式。
 
 
-**俄罗斯第262题专项补证：** [零点刚性与双参数局部解析级数研究稿](Russia-546-早期俄罗斯/drafts/rus262-zero-rigidity-and-analytic-series.draft.tex) 已推送，保持`drafts/`未计数状态，不冒充原书完整终审通解。
+**俄罗斯第262题专项补证：** [零点刚性与双参数局部解析级数研究稿](Russia-546-早期俄罗斯/research-drafts.tex) 已推送，保持`drafts/`未计数状态，不冒充原书完整终审通解。
 [查看第18轮质检说明](QC_CONTINUATION_18.md) · [三书全部已录来源ID交叉审计](qa/ROUND18_THREE_VOLUME_SOURCE_MATCH.md) · [最新进度账本](progress.json)
 
 ## 第19轮：严格质检升级与第262题定性证明（2026-11-22）

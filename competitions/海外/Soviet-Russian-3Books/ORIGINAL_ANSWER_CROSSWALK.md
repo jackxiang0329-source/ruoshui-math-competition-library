@@ -16,9 +16,9 @@
 
 ## 目录
 
-- [上编原书答案摘要](USSR-I-上编/original_answers/round02-early-answer-p073.tex)
-- [下编原书答案摘要](USSR-II-下编/original_answers/round02-early-answer-p077-p078.tex)
-- [546题原书答案摘要](Russia-546-早期俄罗斯/original_answers/round02-early-answer-p082-p083.tex)
+- [上编原书答案摘要](USSR-I-上编/solutions-01.tex)
+- [下编原书答案摘要](USSR-II-下编/solutions-01.tex)
+- [546题原书答案摘要](Russia-546-早期俄罗斯/solutions-01.tex)
 
 三册题面、独立新解和原书答案分别保存在
 \`chapters/\`、\`solutions/\`、\`original_answers/\`。
@@ -46,8 +46,8 @@
 | 546题 | 191 | 40 | 112–113 | Taylor 展开只核到PDF112页的开头 | **部分定位，余页待核** |
 
 具体数学整理见：
-- [上编第3轮原书答案页102整理](USSR-I-上编/original_answers/accelerated03-source-p026-answers-p102.tex)
-- [546题第3轮原书答案页112整理](Russia-546-早期俄罗斯/original_answers/accelerated03-source-p040-answers-p112.tex)
+- [上编第3轮原书答案页102整理](USSR-I-上编/solutions-01.tex)
+- [546题第3轮原书答案页112整理](Russia-546-早期俄罗斯/solutions-01.tex)
 
 **累计来源索引16条（其中1条仅部分定位）**；
 8条新对应并不意味着第3轮指定的书后答案页段已全部完成，
@@ -64,8 +64,8 @@
 | 546题 | 401 | 65 | 146 | 四面体重心 \((a+b+c)/4\) | 已核原页 |
 | 546题 | 403 | 65 | 146 | 重心平方距离分解 \(C=n|OM|^2+C_0\) | 已核原页 |
 
-- [上编印刷答案PDF126摘录](USSR-I-上编/original_answers/accelerated04-printed-p126.tex)
-- [546题印刷答案PDF146摘录](Russia-546-早期俄罗斯/original_answers/accelerated04-printed-p146.tex)
+- [上编印刷答案PDF126摘录](USSR-I-上编/solutions-02.tex)
+- [546题印刷答案PDF146摘录](Russia-546-早期俄罗斯/solutions-02.tex)
 
 累计原书答案页索引**21条，其中2条跨页仅部分核验**。
 本轮另检视下编PDF138，但相关级数题未可靠匹配具体来源编号，故没有新增下编的原书答案映射。
@@ -106,4 +106,4 @@
 | 上编 | 495 | 62 | 148–149 | 二重非负级数比较 \(\sum c_n/n\) |
 | 上编 | 496 | 62 | 149 | 正定二次型的整数格最短向量约化 |
 
-这五题见 [上编PDF147–149印刷答案摘要](USSR-I-上编/original_answers/accelerated06-printed-p147-p149.tex)；本次同时新增了更完整的[新编独立补证](USSR-I-上编/solutions/accelerated06-backfill.tex)。**主体原著答案题号页码对应累计45条**，与 [高校附录17条印刷提示](Russia-546-早期俄罗斯/appendices/PRINTED_HINT_CROSSWALK.md) 分开统计。未逐题核准者仍为 PENDING。
+这五题见 [上编PDF147–149印刷答案摘要](USSR-I-上编/solutions-02.tex)；本次同时新增了更完整的[新编独立补证](USSR-I-上编/solutions-02.tex)。**主体原著答案题号页码对应累计45条**，与 [高校附录17条印刷提示](Russia-546-早期俄罗斯/appendices/PRINTED_HINT_CROSSWALK.md) 分开统计。未逐题核准者仍为 PENDING。
