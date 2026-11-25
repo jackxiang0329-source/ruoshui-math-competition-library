@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 进度：第08批进行中；第1--58届，共727个题号，尚待终审。
+% 进度：第08批进行中；第1--59届，共739个题号，尚待终审。
 % 编译依赖复用仓库 books/chen-zhong-contest-2024/elegantbook.cls
 \documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
 \usepackage{amsmath,amssymb,mathtools,tikz}
@@ -14,7 +14,7 @@
 \vspace{1cm}{\LARGE 1938--2007\par}
 \vspace{2cm}{\large ElegantBook 可编辑 LaTeX 整理稿\par}
 \vfill
-{\small 第08批进行中：已录第1--58届题号；非原书全文复制或最终校定版。\par}
+{\small 第08批进行中：已录第1--59届题号；非原书全文复制或最终校定版。\par}
 \end{titlepage}
 \frontmatter
 \chapter*{编校说明}
@@ -6430,4 +6430,156 @@ $H_n=T_n+T_{\lfloor n/5\rfloor}/5+1/12\equiv T_n+3\pmod5$。每段从整5倍数�
 \end{tikzpicture}
 \end{center}
 图按原书取点方案及精确坐标重绘；不要求各部分面积相等。
+
+\chapter{第59届美国大学生数学竞赛}
+\section{上午试题}
+\ptnproblem{A-1}{546}
+底面半径为1、高为3的直圆锥内接一个正方体，其一面位于圆锥的底面内，求正方体的边长。
+\ptnsolution
+设边长为 $s$。圆锥在距底面 $s$ 的高度处的截面半径为 $1-s/3$。正方体上表面的四个顶点均在这一截面圆周上，因此该圆是正方形的外接圆，半径为 $s/\sqrt2$。故
+\[
+ \frac{s}{\sqrt2}=1-\frac{s}{3},\qquad
+ s=\frac{3\sqrt2}{3+\sqrt2}=\frac{9\sqrt2-6}{7}.
+\]
+反之该值满足 $0<s<3$；将正方体与圆锥同轴放置，由圆锥截面半径随高度递减可知整个正方体均在圆锥内，故此值确实可取。若仅要求包含而非四个上顶点相切，则该值是最大边长。
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\coordinate (A) at (0,3);
+\coordinate (B) at (-1,0); \coordinate (C) at (1,0);
+\pgfmathsetmacro{\s}{3*sqrt(2)/(3+sqrt(2))}
+\pgfmathsetmacro{\r}{1-\s/3}
+\draw[thick] (B)--(A)--(C)--cycle;
+\draw[blue,thick] (-\r,0) rectangle (\r,\s);
+\draw[dashed] (0,0)--(A);
+\draw[<->] (1.3,0)--(1.3,3) node[midway,right]{$3$};
+\draw[<->] (-1.3,0)--(-1.3,\s) node[midway,left]{$s$};
+\draw[<->] (-\r,\s+.12)--(\r,\s+.12) node[midway,above]{$\sqrt2s$};
+\node[below] at (0,0) {$G$};
+\end{tikzpicture}
+\end{center}
+图为过轴及正方体上表面对角线的截面示意。
+\ptnproblem{A-2}{546}
+单位圆周上取一段完全位于第一象限的弧 $s$。设弧与其在 $x$ 轴上的投影之间面积为 $A$，与其在 $y$ 轴上的投影之间面积为 $B$。证明 $A+B$ 只与弧长有关，与弧的位置无关。
+\ptnsolution
+设弧的两端极角为 $0\le\alpha\le\beta\le\pi/2$，用参数 $x=\cos t,\ y=\sin t$，得到
+\[
+ A=\int_{\cos\beta}^{\cos\alpha}\sqrt{1-x^2}\,dx
+   =\int_\alpha^\beta\sin^2t\,dt,\qquad
+ B=\int_\alpha^\beta\cos^2t\,dt.
+\]
+故 $A+B=\beta-\alpha$，恰为单位圆上的弧长。端点在坐标轴上时同一积分仍成立。
+\ptnproblem{A-3}{546--547}
+设 $f:\mathbb R\to\mathbb R$ 具有连续三阶导数，证明存在 $a\in\mathbb R$，使 $f(a)f'(a)f''(a)f'''(a)\ge0$。
+\ptnsolution
+反设乘积处处为负。四个因子皆连续且无零点，故各自在实轴上符号恒定。通过以 $-f(x)$、$f(-x)$ 或 $-f(-x)$ 替换 $f$，可令 $f>0$ 且 $f'>0$；这些变换不改变所讨论乘积的符号。于是 $f''f'''<0$。若 $f''<0$，取 $g=f$；若 $f''>0$，取 $g=f'$。两种情形均有 $g>0,g'>0,g''<0$ 在全实轴成立。
+固定 $x_0$，由 $g''<0$ 知 $g'$ 严格递减，因此对 $x<x_0$，
+\[
+ g(x_0)-g(x)=\int_x^{x_0}g'(t)\,dt
+ \ge (x_0-x)g'(x_0).
+\]
+当 $x\to-\infty$ 时右侧无界，左侧却小于 $g(x_0)$，矛盾。
+\ptnproblem{A-4}{547}
+定义十进制数字串 $A_1=0,A_2=1$，$n>2$ 时将 $A_{n-1}$ 和 $A_{n-2}$ 依此顺序连接成 $A_n$，如 $A_3=10,A_4=101,A_5=10110$。求所有使 $11\mid A_n$ 的正整数 $n$。
+\ptnsolution
+令 $r_n$ 为串的长度（初始串0的长度为1），则 $r_1=r_2=1,r_n=r_{n-1}+r_{n-2}$，其奇偶性以3为周期，依次为奇、奇、偶。设 $d_n$ 为从左端起第一位取正号的交错数字和，则
+\[
+ d_n=d_{n-1}+(-1)^{r_{n-1}}d_{n-2}.
+\]
+注意原书递推式的指数印为 $r_n$，应为前一串的长度 $r_{n-1}$。从 $d_1=0,d_2=1$ 依次得
+\[
+ (d_1,\ldots,d_8)=(0,1,1,2,1,-1,0,1).
+\]
+由于系数以3为周期且相隔6位的一对初值相同，递推唯一确定 $d_{n+6}=d_n$。十进制有 $10\equiv-1\pmod{11}$，故 $11\mid A_n$ 当且仅当 $11\mid d_n$。六个周期值中只有0可被11整除，因此答案为 $n\equiv1\pmod6$，包括 $n=1$。
+\ptnproblem{A-5}{548}
+设 $\mathcal J$ 为 $\mathbb R^2$ 中有限个开圆盘组成的族，其并覆盖集合 $E$。证明可从中选出两两不交的圆盘 $D_1,\ldots,D_k$，使 $E\subseteq\bigcup_{j=1}^k3D_j$，其中 $3D_j$ 表示同心且半径为原来三倍的开圆盘。
+\ptnsolution
+若族为空则 $E$ 为空，取空子族即可。否则先取半径最大的圆盘，删除它及与它相交的所有圆盘；反复从剩余族取半径最大的圆盘，直至无剩余。因族有限，过程终止且所选圆盘两两不交。
+对任一未选圆盘 $D$，设它被 $D_j$ 删除，圆心分别为 $p,q$，半径分别为 $r,R$。有 $r\le R$ 且 $|p-q|<r+R$。任意 $x\in D$ 满足
+\[
+ |x-q|\le |x-p|+|p-q|<2r+R\le3R.
+\]
+故 $D\subseteq3D_j$。已选圆盘自身亦包含在其三倍圆盘内，从而 $\bigcup_{D\in\mathcal J}D\subseteq\bigcup_j3D_j$，结论成立。严格不等号保证开圆盘的边界无遗漏。
+\ptnproblem{A-6}{548}
+设 $A,B,C$ 是平面上三个不同的整点。证明若
+\[
+ (|AB|+|BC|)^2<8[ABC]+1,
+\]
+则它们为一个正方形的三个顶点，其中 $[ABC]$ 表示三角形的面积。
+\ptnsolution
+令 $u=A-B,v=C-B$，并取 $w$ 为 $u$ 旋转 $90^\circ$ 或 $-90^\circ$ 所得的向量，使 $w\cdot v=|\det(u,v)|$。于是 $w$ 仍为整向量，$|w|=|u|$，且 $[ABC]=|\det(u,v)|/2$。记 $a=|u|,b=|v|$，则
+\[
+ (a+b)^2-8[ABC]
+ =|v-w|^2+2(ab-w\cdot v)\ge |v-w|^2,
+\]
+最后一步由柯西不等式成立。题设使 $|v-w|^2<1$；它又是非负整数，故只能为0。于是 $v=w$，两边等长且互相垂直，三点确为正方形的三个顶点。反过来这种构型也满足严格不等式。
+\section{下午试题}
+\ptnproblem{B-1}{549}
+对 $x>0$，求下式的最小值：
+\[
+ \frac{(x+x^{-1})^6-(x^6+x^{-6})-2}
+ {(x+x^{-1})^3+(x^3+x^{-3})}.
+\]
+\ptnsolution
+设 $U=(x+x^{-1})^3,V=x^3+x^{-3}$。分子为 $U^2-V^2$，分母 $U+V>0$，故原式化为
+\[
+ U-V=3(x+x^{-1})\ge6.
+\]
+等号当且仅当 $x=1$，故最小值为6。原书一处写 $x+x^{-1}-2=(x-x^{-1})^2$，正确恒等式是 $(\sqrt{x}-1/\sqrt{x})^2$。
+\ptnproblem{B-2}{549}
+给定 $P=(a,b)$，其中 $0<b<a$。求以 $P$ 为一个顶点、另两个顶点分别在 $x$ 轴和直线 $y=x$ 上的三角形的最小周长。
+\ptnsolution
+分别将 $P$ 关于 $x$ 轴及 $y=x$ 反射为 $P'=(a,-b)$ 与 $P''=(b,a)$。若 $Q$ 在 $x$ 轴、$R$ 在 $y=x$，则周长等于 $|P'Q|+|QR|+|RP''|\ge|P'P''|=\sqrt{2(a^2+b^2)}$。
+参数化线段 $P'P''$ 为 $(a+(b-a)t,-b+(a+b)t)$，$0\le t\le1$。它依次与两直线交于参数 $t_1=b/(a+b)$ 和 $t_2=(a+b)/(2a)$，满足 $0<t_1<t_2<1$。取对应的 $Q,R$ 即达到等号；两点分别在正 $x$ 轴和第一象限对角线上，且 $P$ 不在 $QR$ 所在直线上（否则 $P,P'$ 和 $Q$ 共线将迫使 $Q=(a,0)$，与 $t_1>0$ 矛盾）。故该构型非退化，最小周长为所述下界。
+\ptnproblem{B-3}{549--550}
+令 $H=\{(x,y,z):x^2+y^2+z^2=1,\ z\ge0\}$，$P$ 为赤道单位圆的内接正五边形。求 $H$ 中位于 $P$ 内部平面区域正上方的曲面面积，并写成 $A\sin\alpha+B\cos\beta$ 的形式。
+\ptnsolution
+正五边形每条边到圆心的距离为 $d=\cos(\pi/5)$。令五条边外法向为平面单位向量 $u_j$。投影不在五边形内的球面点恰属于某个球帽 $u_j\cdot(x,y)>d$。五个开球帽两两不交：两法向夹角至少 $2\pi/5$（取较小夹角 $\theta$），若同时满足两个严格不等式，则
+\[
+ 2d<(u_i+u_j)\cdot(x,y)\le2\cos(\theta/2)\le2d,
+\]
+矛盾。球帽边界的面积为零。每个完整单位球帽的面积为 $2\pi(1-d)$，且关于赤道平面对称，故上半球部分面积为 $\pi(1-d)$。所求面积为
+\[
+ 2\pi-5\pi(1-d)=5\pi\cos(\pi/5)-3\pi.
+\]
+例如取 $A=-3\pi,\alpha=\pi/2,B=5\pi,\beta=\pi/5$。此处补足原解中五个球帽内部不交的依据。
+\ptnproblem{B-4}{550}
+求正整数 $m,n$ 满足
+\[
+ \sum_{i=0}^{mn-1}(-1)^{\lfloor i/m\rfloor+\lfloor i/n\rfloor}=0
+\]
+的充要条件。
+\ptnsolution
+设 $c=\gcd(m,n)$，$m=ac,n=bc$，则 $\gcd(a,b)=1$。把 $i$ 写为 $cj+r$，$0\le r<c$，可得 $\lfloor i/m\rfloor=\lfloor j/a\rfloor$，另一项类似。再写 $j=kab+t$，$0\le t<ab$，于是原和为
+\[
+ c\sum_{k=0}^{c-1}(-1)^{k(a+b)}
+ \sum_{t=0}^{ab-1}(-1)^{\lfloor t/a\rfloor+\lfloor t/b\rfloor}.
+\]
+若 $ab$ 为奇数，则 $a+b$ 偶，第一和为 $c$；第二和含奇数个 $\pm1$，非零。若 $ab$ 偶，则因互素知 $a+b$ 奇。令 $t'=ab-1-t$，有
+\[
+ \lfloor t/a\rfloor+\lfloor t'/a\rfloor=b-1,\quad
+ \lfloor t/b\rfloor+\lfloor t'/b\rfloor=a-1.
+\]
+故两项符号相反，且没有固定下标，第二和为零。因此充要条件为 $mn/\gcd(m,n)^2$ 是偶数，亦即 $m,n$ 的2进赋值不同。原书展开式中的一处指数 $k(b+c)$ 应为 $k(a+b)$。
+\ptnproblem{B-5}{550--551}
+设 $N$ 是由1998个数字1组成的十进制正整数。求 $\sqrt N$ 的小数点后第1000位。
+\ptnsolution
+令 $T=10^{1998}$，则 $N=(T-1)/9$。利用有理化，
+\[
+ 10^{999}\sqrt N=\frac{\sqrt{T(T-1)}}3
+ =\frac{T-1}{3}+\frac{1}{3(1+\sqrt{1-1/T})}.
+\]
+由于 $T\equiv1\pmod3$，第一项为整数。又 $T>2$，从而
+\[
+ \frac16<\frac1{3(1+\sqrt{1-1/T})}<\frac15
+\]
+（右界只需 $\sqrt{1-1/T}>2/3$）。因此乘以 $10^{999}$ 后的小数点后第一位是1，也就是原数小数点后第1000位。此证明不依赖原书 Taylor 余项的符号和估计；另用整数平方根 $\lfloor\sqrt{10^{2000}N}\rfloor\bmod10$ 精确核验为1。
+\ptnproblem{B-6}{551}
+证明对任意整数 $a,b,c$，存在正整数 $n$，使 $\sqrt{n^3+an^2+bn+c}$ 不是整数。
+\ptnsolution
+取 $n=4m^2$，令 $K=8m^3+am$。有
+\[
+ n^3+an^2+bn+c=K^2+(4b-a^2)m^2+c.
+\]
+对充分大的正整数 $m$，$K$ 为正整数，且余项绝对值小于 $K$。由于相邻平方数与 $K^2$ 的距离分别为 $2K-1,2K+1$，只要余项非零，就严格落在相邻平方之间且为正数。若 $(4b-a^2,c)\ne(0,0)$，余项作为 $m$ 的非零多项式只有有限个零点，故可选充分大的 $m$。
+余下 $4b=a^2,c=0$ 的情形：$a$ 必为偶数，原多项式为 $n(n+a/2)^2$。取充分大的非平方正整数 $n$，令 $n+a/2>0$。若平方根为整数，则 $\sqrt n$ 为有理数，进而 $n$ 是完全平方数，矛盾。原书后段将余项写成一次式，正确为 $(4b-a^2)m^2+c$；此处同时补足退化情形。
 \end{document}
