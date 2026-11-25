@@ -2028,3 +2028,24 @@ done
 - 夏令营保持第106批 blob `fda32132116fc7377ff6a45a5814e9e9baa2c3c0`，不重复添加解析。
 
 实查第110批主稿触发的构建 [45589686952](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/actions/runs/45589686952) 为 completed/failure；尚无本轮编译成功或 PDF 视觉验收证据。原扫描断点保持 PDF74、PDF196、PDF380；未新增文件、未修改定时任务。
+
+
+## 第112批：40题首次独立复算
+
+依据现有 main 主稿，未取得原扫描，未增加原书题号或原件终审数。
+
+| 工程 | 本批复算 | 首次覆盖累计（第79批起） | 题号/解析 | 下一断点 |
+|---|---:|---:|---:|---|
+| 复习全书 | 20 | 664 | 735/735 | \section{第七届全国大学生数学竞赛预赛（非数学类，2015）} \prob{一、3} |
+| 夏令营 | 0 | 80 | 80/80 | 三轮完成，待实际构建和原件终审 |
+| 习题精讲 | 20 | 769 | 845/845 | \subsection{习题汇编：几何应用} \prob{习题8} |
+| 合计 | 40 | 1513 | 1660/1660 | — |
+
+第79–112批累计1673题次，去重覆盖1513题，剩余147题。复习全书20题补望远镜误差、实幂极限、周期积分、导数界、球冠通量、积分中值点、Riemann 和误差、Gaussian 型积分渐近、ODE 最大区间、矩阵幂、Green 公式、几何平均扩展极限、矩阵相似、Fourier 级数和正交二次型积分。习题精讲20题补 Rolle 内点、隐函数仿射条件、屏障极值法、Euler 齐次性、切线法平面、包络线正则性、偏置曲率、距离极值、退化参数及曲面切平面完整性。
+
+主稿提交及回读 blob：
+- books/yin-yang-cmc-review-2ed/main.tex：`1b62d1bbd7ec95cabd515800fa77cc70c9d315a7`；`9056b671239a5c17f519ee927daf8a3dc96ec87f`。题号/解析 735/735，括号余额 0，环境错误 0，独立公式 210/210，美元符号 21492。
+- books/chen-cmc-exercises-3ed/main.tex：`b019cd016833ae7a66857babfb40051c89c5fd94`；`b4d20615fd36fbe2eee405158cc8c9beb1618ae7`。题号/解析 845/845，括号余额 0，环境错误 0，独立公式 122/122，美元符号 26412。
+- 夏令营保持第106批 blob `fda32132116fc7377ff6a45a5814e9e9baa2c3c0`，不重复添加解析。
+
+实查第111批主稿触发的构建 [45590098679](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/actions/runs/45590098679) 为 completed/failure；尚无本轮编译成功或 PDF 视觉验收证据。原扫描断点保持 PDF74、PDF196、PDF380；未新增文件、未修改定时任务。
