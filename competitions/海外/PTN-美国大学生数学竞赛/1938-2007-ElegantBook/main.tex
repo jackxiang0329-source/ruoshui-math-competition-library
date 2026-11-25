@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 进度：第01--09批历届试题题号齐全；第1--68届，共847个题号；第11批培训第1--77题，尚待终审。
+% 进度：第01--09批历届试题题号齐全；第1--68届，共847个题号；第10--11批培训第1--100题及题源齐全，尚待终审。
 % 编译依赖复用仓库 books/chen-zhong-contest-2024/elegantbook.cls
 \documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
 \usepackage{amsmath,amssymb,mathtools,tikz}
@@ -14,7 +14,7 @@
 \vspace{1cm}{\LARGE 1938--2007\par}
 \vspace{2cm}{\large ElegantBook 可编辑 LaTeX 整理稿\par}
 \vfill
-{\small 第一编历届试题题号齐全：已录第1--68届共847题及培训第1--77题；非原书全文复制或最终校定版。\par}
+{\small 第一编历届试题题号齐全：已录第1--68届共847题及培训第1--100题；非原书全文复制或最终校定版。\par}
 \end{titlepage}
 \frontmatter
 \chapter*{编校说明}
@@ -9151,4 +9151,272 @@ $T=(\sum_{d\ge1}d^{-3})S$。该级数有限且严格为正，约去得 $S=2$。�
 \]
 因为 $h^2=a(1-a)$。两邻边长度均非零，故为非退化矩形。
 原书证明末行把顶点顺序写成 $PDQC$，与 $PCQD$ 是同一矩形的逆序。这里用向量内积代替四次斜率计算，避免斜率分母条件。
+
+\ptntraining{78}{713--714}
+设 $n\ge2$，求对角元全为0、其余元素全为1的 $n\times n$ 矩阵 $S$ 的逆矩阵。
+\ptnsolution
+令 $U$ 为全1矩阵、$I$ 为单位矩阵，则 $S=U-I,U^2=nU$，故
+\[
+ (U-I)(U/(n-1)-I)=I.
+\]
+两因子可交换，所以 $S^{-1}=U/(n-1)-I$，其对角元为 $(2-n)/(n-1)$，非对角元为 $1/(n-1)$。$n=2$ 时逆矩阵即原矩阵；$n=1$ 时不可逆。
+
+\ptntraining{79}{714}
+对正整数 $n$，求 $S(n)=\sum_{k=0}^{n-1}(-1)^k\cos^n(k\pi/n)$。
+\ptnsolution
+置 $\omega=e^{\pi i/n}$，则 $\omega^{kn}=(-1)^k$。由二项式定理，
+\[
+ S(n)=2^{-n}\sum_{j=0}^n\binom nj\sum_{k=0}^{n-1}\omega^{2k(n-j)}.
+\]
+内和为有限几何和，仅当 $n\mid j$ 时等于 $n$，否则为0。因此只有 $j=0,n$ 两项贡献，得 $S(n)=n/2^{n-1}$，包括 $n=1$。
+
+\ptntraining{80}{714--715}
+求两个 $2\times2$ 整数矩阵 $B,C$，使 $\begin{pmatrix}-1&1\\0&-2\end{pmatrix}=B^3+C^3$。
+\ptnsolution
+设左侧为 $A$，直接计算 $A^2+3A+2I=0$，从而 $(A+I)^3=A+I$。可取
+\[
+ B=A+I=\begin{pmatrix}0&1\\0&-1\end{pmatrix},\qquad C=-I.
+\]
+因 $B^3=B,C^3=-I$，其和即 $A$。这里依原解构造一组解，不宣称穷尽全部表示。
+
+\ptntraining{81}{715}
+举出两个非全等的相似三角形，其边长均为整数，且一个三角形的两条边分别与另一个三角形的两条边等长。
+\ptnsolution
+取边长 $(8,12,18)$ 与 $(12,18,27)$，均满足严格三角不等式，相似比为 $3/2$，公共边长为12、18。原书从四项等比数列构造，公比 $r>1$ 满足 $r^2<1+r$，可选 $r=3/2$ 并清除分母得到上述例子。
+
+\ptntraining{82}{716}
+设 $a<b<c$。原书印刷条件为 $f$ 在 $[a,c]$ 连续、在 $(a,b)$ 可微且 $f'$ 在 $(a,b)$ 严格增加，求证
+\[
+ (c-b)f(a)+(b-a)f(c)>(c-a)f(b).
+\]
+\ptnsolution
+字面条件不足。取 $a=0,b=1,c=2$，令 $f(x)=x^2$（$0\le x\le1$），$f(x)=3-2x$（$1\le x\le2$）。此函数满足印刷条件，但 $f(0)+f(2)=-1<2f(1)=2$。
+原解实际使用 $f$ 在 $(a,c)$ 可微且 $f'$ 在 $(a,c)$ 严格增加，故两处 $(a,b)$ 应订正为 $(a,c)$。在该条件下，中值定理给出 $a<u<b<v<c$，使
+\[
+ \frac{f(b)-f(a)}{b-a}=f'(u)<f'(v)=\frac{f(c)-f(b)}{c-b}.
+\]
+整理即得结论。原式反例与订正条件分别保留。
+
+\ptntraining{83}{716--717}
+设 $a_m>a_{m+1}>0$（$m\ge1$），且 $\sum_{m\ge1}a_m$ 收敛。证明 $\sum_{m\ge1}m(a_m-a_{m+1})$ 收敛并求其和。
+\ptnsolution
+由单调性，$(n-\lfloor n/2\rfloor)a_n\le\sum_{k=\lfloor n/2\rfloor+1}^{n}a_k\to0$，故 $na_n\to0$。有限求和得
+\[
+ \sum_{m=1}^N m(a_m-a_{m+1})=\sum_{m=1}^Na_m-Na_{N+1}.
+\]
+令 $N\to\infty$，即知原级数收敛且与 $\sum_{m\ge1}a_m$ 同和。原书末行有限上限应按极限恢复为无穷上限。
+
+\ptntraining{84}{717--718}
+设 $D>5$ 为非平方奇整数，$\sqrt D$ 的简单连分数最小周期长度为1，求 $(1+\sqrt D)/2$ 的简单连分数最小周期长度。
+\ptnsolution
+记 $\sqrt D=[a;\overline b]$，则 $(\sqrt D-a)(b+\sqrt D-a)=1$。展开并比较有理、无理部分，得 $b=2a,D=a^2+1$；避免原书直接除以可能为零的 $2a-b$。
+由于 $D$ 奇且大于5，$a=2c,c\ge2$。置 $s=\sqrt{4c^2+1}$，则 $2c<s<2c+1$。$\alpha=(1+s)/2$ 的整数部分为 $c$，依次取分数部分倒数得到
+\[
+ \frac{s+2c-1}{2c},\quad\frac{s+1}{2c},\quad\frac{s+2c-1}{2}.
+\]
+其整数部分依次为 $1,1,2c-1$，第三次分数部分倒数回到第一式。因此 $\alpha=[c;\overline{1,1,2c-1}]$。由于 $2c-1\ge3$，最小周期为3。
+
+\ptntraining{85}{718}
+设群 $G$ 不含2阶元，且任意 $x,y\in G$ 满足 $(xy)^2=(yx)^2$。证明 $G$ 为阿贝尔群。
+\ptnsolution
+以 $xy^{-1}$ 替换条件中的 $x$，得 $x^2=(yxy^{-1})^2=yx^2y^{-1}$，故每个平方元均在中心。交换子 $c=xyx^{-1}y^{-1}$ 满足
+\[
+ c=(xy)^2x^{-2}y^{-2},\qquad c^{-1}=(yx)^2y^{-2}x^{-2}.
+\]
+两式由题设和中心元可交换而相等，故 $c^2=e$。无2阶元意味着 $c=e$，即 $xy=yx$。本证不要求群有限。
+
+\ptntraining{86}{719}
+设 $A=(a_{ij})$ 为 $n\times n$ 实对称矩阵，且 $a_{ii}=1,\sum_{j=1}^n|a_{ij}|<2$ 对每行成立。证明 $0\le\det A\le1$。
+\ptnsolution
+对任一特征值 $\lambda$ 的非零特征向量 $x$，选 $|x_i|=\max_j|x_j|>0$，特征方程给出
+$|\lambda-1|\le\sum_{j\ne i}|a_{ij}|<1$。实对称性保证所有特征值为实数，故皆在 $(0,2)$，且 $\sum_i\lambda_i=\operatorname{tr}A=n$。由均值不等式，
+\[
+ 0<\det A=\prod_i\lambda_i\le(\sum_i\lambda_i/n)^n=1.
+\]
+因此实际为严格正性，且上界取等当且仅当所有特征值为1，即 $A=I$。
+
+\ptntraining{87}{719--720}
+设有限环 $R$ 含有不是零因子的元素 $r$。证明 $R$ 有乘法单位元（不预设单位元）。
+\ptnsolution
+按原解，非零因子指左右乘以 $r$ 均为单射。由有限性左乘为双射，取 $e$ 使 $re=r$。任意 $x$ 满足 $r(ex-x)=0$，由左消去得 $ex=x$，特别有 $er=r$。再由 $(xe-x)r=0$ 及右消去得 $xe=x$。故 $e$ 是双侧单位元。明确双侧消去条件；交换环中自然满足。
+
+\ptntraining{88}{720--721}
+令 $J_n=\{1,\ldots,n\}$，对非空子集 $S$ 定义 $W(S)=\max S-\min S$，求所有非空子集的 $W(S)$ 平均值。
+\ptnsolution
+用独立分割线计数：$W(S)$ 等于使 $S$ 在 $\{1,\ldots,k\}$ 及 $\{k+1,\ldots,n\}$ 均有元素的分割线 $k$ 数（$1\le k<n$）。每条线对应 $(2^k-1)(2^{n-k}-1)$ 个子集，故
+\[
+ \sum_{S\ne\varnothing}W(S)=\sum_{k=1}^{n-1}(2^k-1)(2^{n-k}-1)
+ =(n-3)2^n+n+3.
+\]
+除以 $2^n-1$ 得平均值 $\bigl((n-3)2^n+n+3\bigr)/(2^n-1)$，包括 $n=1$ 时为0。与原书端点分类法一致。
+
+\ptntraining{89}{721}
+证明 Pascal 三角形（杨辉三角形）每一行的奇二项式系数个数为2的幂。
+\ptnsolution
+将第 $n$ 行理解为 $(1+x)^n$ 的系数。写 $n=\sum_{j=1}^k2^{e_j}$，各 $e_j$ 互异，$n=0$ 时 $k=0$。在 $\mathbb F_2[x]$ 中
+\[
+ (1+x)^n=\prod_{j=1}^k(1+x^{2^{e_j}}).
+\]
+展开的 $2^k$ 项指数由二进制表示唯一性而互异，无模2抵消，故奇系数恰有 $2^k$ 个。
+
+\ptntraining{90}{722}
+在 $n\times n$ 方阵中按行填入 $1,\ldots,n^2$，依次选取一个数 $x_i$ 并删除其所在行、列，直至选出 $n$ 个数。求其和。
+\ptnsolution
+设 $x_i=(r_i-1)n+s_i$。由于每行每列恰选一次，两下标序列均为 $1,\ldots,n$ 的置换，故
+\[
+ \sum_i x_i=n\frac{n(n+1)}2-n^2+\frac{n(n+1)}2=\frac{n(n^2+1)}2.
+\]
+答案与选择顺序无关。
+
+\ptntraining{91}{722--723}
+圆周上有 $p$ 个 $X$ 点、$q$ 个 $O$ 点，循环相邻的 $XX,OO$ 出现次数分别为 $a,b$。用 $p,q$ 表示 $a-b$。
+\ptnsolution
+记异类相邻对数为 $N_{XO},N_{OX}$。沿圆周闭合绕行一周，$X$ 到 $O$ 与 $O$ 到 $X$ 的转换次数必相同（指示变量的总变化为零）。又 $a+N_{XO}=p,b+N_{OX}=q$，故 $a-b=p-q$。只有一类标记时异类次数为0，仍成立。
+
+\ptntraining{92}{723--724}
+三角形阵列首行为1，每个下一行元素为上一行正上方及其左右两项之和，缺项为0；前四行为 $(1),(1,1,1),(1,2,3,2,1),(1,3,6,7,6,3,1)$。证明第二行之后每行都含偶数。
+\ptnsolution
+第 $r+1$ 行为 $(1+x+x^2)^r$ 的系数。若 $r\ge2$ 而全为奇数，则在 $\mathbb F_2[x]$ 中 $(1+x+x^2)^r=1+x+\cdots+x^{2r}$。乘 $1+x$ 得
+\[
+ (1+x)(1+x+x^2)^r=1+x^{2r+1}.
+\]
+左边含非恒定因子的平方，右边形式导数为 $x^{2r}$，与自身互素，故无重因子，矛盾。此为独立多项式证明，替代原书模2阵列重复图案论证。
+
+\ptntraining{93}{724}
+设实数 $x_1,\ldots,x_n$ 满足 $x_1=0,|x_i|=|x_{i-1}+c|$（$2\le i\le n$），$c>0$。求其平均值仅用 $c$ 表示的下界。
+\ptnsolution
+任取 $x_{n+1}$ 使 $x_{n+1}^2=(x_n+c)^2$，则 $x_{i+1}^2-x_i^2=2cx_i+c^2$。相加得到
+$0\le x_{n+1}^2=2c\sum_{i=1}^nx_i+nc^2$，所以平均值 $\ge-c/2$。当 $n$ 为偶数时，序列 $0,-c,0,-c,\ldots$ 取等，故这是不依赖 $n$ 的最佳统一下界。
+
+\ptntraining{94}{724--725}
+证明 $n\ge4$ 时 $f(x)=x^n+x^3+x^2+x+5$ 在 $\mathbb Z[x]$ 中不可约。
+\ptnsolution
+若 $f=gh$ 为两个非常数整系数多项式的积，可同时调整符号使两者首一。因 $g(0)h(0)=5$，不妨 $|g(0)|=1$，故 $g$ 的复根绝对值乘积为1，至少一根 $\beta$ 满足 $|\beta|\le1$。但
+$|f(\beta)|\ge5-|\beta|^n-|\beta|^3-|\beta|^2-|\beta|\ge1$，与 $g(\beta)=0$ 矛盾。首一性亦排除非单位常数因子。
+
+\ptntraining{95}{725--726}
+设 $a_1,\ldots,a_n$ 为互异实数，$n\ge4$，求方程组 $\sum_{i=1}^n a_i^k x_i=0$（$k=0,\ldots,n-3$，$k=0$ 的系数均为1）的通解。
+\ptnsolution
+令 $f(t)=\prod_i(t-a_i)$。由 Lagrange 插值，对 $0\le k\le n-1$，
+$t^k=\sum_i a_i^k f(t)/((t-a_i)f'(a_i))$。
+比较 $t^{n-1}$ 系数，得 $\sum_i a_i^k/f'(a_i)=0$（$k<n-1$），$k=n-1$ 时为1。因此
+\[
+ x_i=\frac{\alpha+\beta a_i}{f'(a_i)}\quad(1\le i\le n)
+\]
+是解，其中 $\alpha,\beta$ 任意实数。两参数向量线性无关，因为 $a_i$ 互异。系数矩阵前 $n-2$ 列组成非奇异 Vandermonde 矩阵，秩为 $n-2$，解空间维数2，故上式为全部解。原书末行分母形似 $f(a_i)$，应为 $f'(a_i)\ne0$。
+
+\ptntraining{96}{726}
+对整数 $N\ge2$，求
+\[
+ S(N)=\sum_{\substack{1\le m<n\le N\\m+n>N\\\gcd(m,n)=1}}\frac1{mn}.
+\]
+\ptnsolution
+$S(2)=1/2$。对 $N\ge3$，新加入的是 $(m,N)$，删除的是 $(m,N-m)$，故
+\[
+ S(N)-S(N-1)=\frac1N\sum_{\substack{1\le m<N\\(m,N)=1}}\frac1m
+ -\sum_{\substack{1\le m<N/2\\(m,N)=1}}\frac1{m(N-m)}.
+\]
+由 $1/[m(N-m)]=(1/m+1/(N-m))/N$ 及互素下标配对 $m\leftrightarrow N-m$，两项相等（偶数 $N\ge4$ 的固定点不互素），故差为0，答案恒为 $1/2$。
+
+\ptntraining{97}{727}
+求 $L=\lim_{n\to\infty}n^{-1}\sum_{j=1}^n\sum_{k=1}^n j/(j^2+k^2)$。
+\ptnsolution
+原书将其视为 $f(x,y)=x/(x^2+y^2)$ 的网格 Riemann 和，但原点无界，需补证。固定 $0<\delta<1$，截去方形 $[0,\delta]^2$ 后，被积函数有界且 Riemann 可积，网格和收敛。靠近原点的离散项按 $m=\max(j,k)$ 分层，每层至多 $2m-1$ 项且 $j/(j^2+k^2)\le1/m$，故 $j,k\le\lfloor n\delta\rfloor$ 的贡献不超过 $2\delta$；积分的相应部分也至多 $\iint_{[0,\delta]^2}1/\max(x,y)\,dx\,dy=2\delta$。令 $\delta\downarrow0$ 即得
+\[
+ \begin{aligned}
+ L&=\iint_{[0,1]^2}\frac{x}{x^2+y^2}\,dx\,dy\\
+ &=\int_0^{\pi/4}\int_0^{\sec\theta}\cos\theta\,dr\,d\theta
+ +\int_{\pi/4}^{\pi/2}\int_0^{\csc\theta}\cos\theta\,dr\,d\theta\\
+ &=\frac\pi4+\int_{\pi/4}^{\pi/2}\cot\theta\,d\theta
+ =\frac\pi4+\frac{\ln2}{2}.
+ \end{aligned}
+\]
+原书第二段径向上限印作 $\sec\theta$，应为 $\csc\theta$。
+
+\ptntraining{98}{727--728}
+证明 $\tan(3\pi/11)+4\sin(2\pi/11)=\sqrt{11}$。
+\ptnsolution
+置 $p=\pi/11,s=\sin p,c=\cos p,t=s^2$。由 $\operatorname{Im}(c+is)^{11}=0$，除以 $s\ne0$ 并代入 $c^2=1-s^2$，得
+\[
+ 11-220t+1232t^2-2816t^3+2816t^4-1024t^5=0.
+\]
+直接展开可核验
+\[
+ 11(1-t)(1-4t)^2-t(11-44t+32t^2)^2
+ =11-220t+1232t^2-2816t^3+2816t^4-1024t^5.
+\]
+故 $(11s-44s^3+32s^5)^2=11c^2(1-4s^2)^2$。由三倍角、二倍角公式，
+\[
+ \tan3p+4\sin2p=\frac{3s-4s^3}{c(1-4s^2)}+8sc
+ =\frac{11s-44s^3+32s^5}{c(1-4s^2)}.
+\]
+因 $0<p<\pi/6$，分母非零，两三角函数项均正，故所求平方为11且取正根。原书第728页中间式的符号、次数及系数有排印不一致，以上按二项式展开恢复。
+
+\ptntraining{99}{728--729}
+令 $c_n=1+1/2+\cdots+1/n$，求 $S=\sum_{n=1}^\infty c_n/[n(n+1)]$。
+\ptnsolution
+设 $c_0=0$，有限分部求和给出
+\[
+ \sum_{n=1}^N\frac{c_n}{n(n+1)}=\sum_{n=1}^N\frac1{n^2}-\frac{c_N}{N+1}.
+\]
+由 $c_N\le1+\ln N$，末项趋零。引用原书所用 Basel 级数和，得 $S=\pi^2/6$。
+
+\ptntraining{100}{729}
+对 $x>1$，求
+\[
+ \frac{x}{x+1}+\frac{x^2}{(x+1)(x^2+1)}
+ +\frac{x^4}{(x+1)(x^2+1)(x^4+1)}+\cdots
+\]
+之和。
+\ptnsolution
+令 $P_k=\prod_{j=0}^k(1+x^{2^j}),P_{-1}=1$。第 $k+1$ 项等于 $x^{2^k}/P_k=1/P_{k-1}-1/P_k$，有限和为 $1-1/P_N$。由平方差公式 $P_N=(x^{2^{N+1}}-1)/(x-1)\to\infty$，故级数收敛且和为1。按统一的 $2^k$ 指数恢复原书有限和下标。
+
+\section{题源}
+\noindent 以下为扫描PDF第730--731页所列题源的书目整理，保留原题号。仅表示原书所列来源或启发线索，尚未逐条查阅外文原件；可疑年份与页码按原书保留。
+\begin{description}
+\item[{[1]}] Gauss 的二次 Gauss 和：非零二次剩余及非剩余的单位根和分别为 $(-1+i^{((p-1)/2)^2}\sqrt p)/2$ 与 $(-1-i^{((p-1)/2)^2}\sqrt p)/2$。见 \emph{Werke}, vol.~2, Göttingen (1876), pp.~11--45。
+\item[{[4]}] Gauss, \emph{Werke}, vol.~2, Göttingen (1876), p.~292。
+\item[{[5]}] L.~J. Mordell, \emph{Diophantine Equations}, Academic Press (1969), pp.~238--239；更一般的 $y^2=x^3+((4a-1)^3-4a^2)$，其中 $a$ 不含模4余3的素因子。
+\item[{[9]}] \emph{The Green Book}, problem 97；\emph{American Mathematical Monthly} 75 (1968), p.~897, E2115；G.~V. McWilliams 的解见同刊 76 (1969), p.~828。
+\item[{[10]}] 南卡罗来纳大学 Charles A. Nicol 教授。
+\item[{[11]}] 另一解见 \emph{Crux Mathematicorum} 14 (1988), pp.~12--20。
+\item[{[14]}] K. Hardy and K.~S. Williams, On the solvability of the diophantine $dV^2-2eVW-dW^2=1$, \emph{Pacific Journal of Mathematics} 124 (1986), pp.~145--158。
+\item[{[17]}] 对素数 $p\ge11$，序列 $1,\ldots,10$ 中相邻二次剩余的存在性；原书举候选 $(1,2),(4,5),(9,10)$。
+\item[{[19]}] G.~H. Hardy, Note on some points in the integral calculus, \emph{Messenger of Mathematics} 48 (1919), pp.~107--112, Theorem A。
+\item[{[20]}] H.~W. Gould, \emph{Combinatorial Identities}, Morgantown, W.~Va. (1982), p.~47。
+\item[{[21]}] Hua Loo Keng（华罗庚）, \emph{Introduction to Number Theory}, Springer-Verlag (1982), p.~276, Theorem 2.1。
+\item[{[22]}] W.~L. Ferrar, \emph{Higher Algebra}, Oxford University Press (1950), Chapter 15。
+\item[{[25]}] W. Sierpinski, \emph{Elementary Theory of Numbers}, Warsaw (1964), p.~113, problem 2。
+\item[{[26]}] 第47届 William Lowell Putnam 数学竞赛（1986年12月）A-3。
+\item[{[29]}] R.~L. Goodstein, The discriminant of a certain polynomial, \emph{Mathematical Gazette} 53 (1969), pp.~60--61；涉及 $f(x^k)$（$k\ge2$）的判别式。
+\item[{[30]}] H. Steinhaus, Zadanie 498, \emph{Matematyka} 10 (1957), No.~2, p.~58（波兰）。
+\item[{[34]}] 第7届 Carleton 大学数学竞赛（1979），B部分第3题。
+\item[{[37]}] 牛津大学1975年奖学金和入学考试数学试题。
+\item[{[38]}] 牛津大学1972年奖学金和入学考试数学试题。
+\item[{[39]}] 牛津大学1973年奖学金和入学考试数学试题。
+\item[{[40]}] 牛津大学1973年奖学金和入学考试数学试题。
+\item[{[41]}] H.~S.~M. Coxeter and S.~L. Greitzer, \emph{Geometry Revisited}, Mathematical Association of America (1967), pp.~57, 60。
+\item[{[45]}] T.~S. Chu, Angles with rational tangents, \emph{American Mathematical Monthly} 57 (1950), pp.~407--408。
+\item[{[47]}] W. Gross, P. Hilton, J. Pedersen and K.~Y. Yap, An algorithm for multiplication in modular arithmetic, \emph{Mathematics Magazine} 59 (1986), pp.~167--170。
+\item[{[48]}] Th. Skolem, \emph{Diophantische Gleichungen}, Chelsea Publishing Co., New York (1950), p.~8, Satz 3。
+\item[{[49]}] D.~G. Mead, Integration, \emph{American Mathematical Monthly} 68 (1961), pp.~152--156, Example 1。
+\item[{[52]}] L.~C. Larson, \emph{Problem-Solving Through Problems}, Springer-Verlag (1985), 5.4.5（年份按原书）。
+\item[{[53]}] Lewis Carroll, \emph{Pillow Problems}, problem 48。
+\item[{[56]}] W. Sierpinski, \emph{Elementary Theory of Numbers}, Warsaw (1964), p.~13, problem 1。
+\item[{[59]}] W. Sierpinski, \emph{Elementary Theory of Numbers}, Warsaw (1964), p.~368, problem 12。
+\item[{[62]}] 第38届 William Lowell Putnam 数学竞赛（1977年12月）A-4。
+\item[{[63]}] 南卡罗来纳大学 David Richman 和 Michael Filaseta 教授。
+\item[{[64]}] H.~J.~S. Smith, On the value of a certain arithmetical determinant, \emph{Proceedings of the London Mathematical Society} 7 (1876), pp.~208--212。
+\item[{[68]}] L.~C. Larson, \emph{Problem-Solving Through Problems}, Springer-Verlag (1983), Example 4.4.4（与第52题所列年份不同，按原书分别记录）。
+\item[{[69]}] 第15届 Carleton 大学数学竞赛（1987），第3题。
+\item[{[70]}] L.~E. Dickson, The forms $ax^2+by^2+cz^2$ which represent all integers, \emph{Bulletin of the American Mathematical Society} 35 (1929), pp.~55--59。
+\item[{[75]}] \emph{The Green Book}, problem 95。
+\item[{[82]}] K.~A. Bush, On an application of the mean value theorem, \emph{American Mathematical Monthly} 62 (1955), pp.~557--578（按原书页码，待核）。
+\item[{[86]}] L. Mirsky, \emph{An Introduction to Linear Algebra}, Oxford University Press (1972), \S7.5, Estimates of characteristic roots。
+\item[{[89]}] H.~D. Ruderman, Problem 1255, \emph{Mathematics Magazine} 61 (1988), pp.~52--54。
+\item[{[94]}] Michael Filaseta 教授1987年10月在 Carleton 大学报告中的例子。
+\item[{[95]}] W.~L. Ferrar, \emph{Higher Algebra}, Oxford University Press (1950), p.~219, problem 2。
+\item[{[98]}] E.~W. Hobson, \emph{A Treatise on Plane and Advanced Trigonometry}, Dover Publications, New York (1957), p.~123, problem 29。
+\end{description}
+\noindent 第二编培训题号至此结束。扫描PDF第732页为第三编研究分隔页，研究篇正文尚待整理。
 \end{document}
