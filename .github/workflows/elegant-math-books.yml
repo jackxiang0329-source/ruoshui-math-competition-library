@@ -1,9 +1,13 @@
-name: Build two ElegantBook math book starters
+name: Build ElegantBook math books
 on:
   push:
     paths:
       - 'books/chen-zhong-contest-2024/**'
       - 'books/cai-suilin-training-2ed/**'
+      - 'books/yin-yang-cmc-review-2ed/**'
+      - 'books/xu-lu-summer-camp-contest/**'
+      - 'books/chen-cmc-exercises-3ed/**'
+      - 'books/build-cmc-three-books.sh'
       - '.github/workflows/elegant-math-books.yml'
   workflow_dispatch:
 jobs:
@@ -63,3 +67,33 @@ jobs:
         with:
           name: cai-suilin-elegantbook-preview
           path: books/cai-suilin-training-2ed/main.pdf
+
+  cmc-three-books:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Chinese XeLaTeX and PDF tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-latex-extra texlive-lang-chinese texlive-fonts-recommended texlive-fonts-extra fonts-noto-cjk poppler-utils
+      - name: Build and check all three CMC books
+        run: bash books/build-cmc-three-books.sh
+      - name: Upload build evidence and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cmc-three-books-build-evidence
+          if-no-files-found: warn
+          path: |
+            build/cmc-three-books/**/main.log
+            build/cmc-three-books/**/build.log
+            build/cmc-three-books/**/pdfinfo.txt
+            build/cmc-three-books/**/layout-warnings.txt
+      - name: Upload three compiled PDFs
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cmc-three-books-pdfs
+          if-no-files-found: error
+          path: build/cmc-three-books/**/main.pdf
