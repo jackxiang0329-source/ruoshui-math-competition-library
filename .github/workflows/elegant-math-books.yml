@@ -8,6 +8,7 @@ on:
       - 'books/xu-lu-summer-camp-contest/**'
       - 'books/chen-cmc-exercises-3ed/**'
       - 'books/build-cmc-three-books.sh'
+      - 'competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/**'
       - '.github/workflows/elegant-math-books.yml'
   workflow_dispatch:
 jobs:
@@ -97,3 +98,45 @@ jobs:
           name: cmc-three-books-pdfs
           if-no-files-found: error
           path: build/cmc-three-books/**/main.pdf
+
+  ptn-1938-2007:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Chinese XeLaTeX and PDF tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-latex-extra texlive-lang-chinese texlive-fonts-recommended texlive-fonts-extra fonts-noto-cjk poppler-utils
+      - name: Compile PTN ElegantBook
+        run: |
+          export TEXINPUTS="${GITHUB_WORKSPACE}/books/chen-zhong-contest-2024//:"
+          latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+          test -s main.pdf
+          pdfinfo main.pdf > pdfinfo.txt
+          pdftotext -enc UTF-8 main.pdf main-text.txt
+          grep -m1 '历届' main-text.txt > chinese-text-check.txt
+          grep -E 'Overfull|Underfull|Missing character|undefined references|multiply defined' main.log > layout-warnings.txt || true
+          if grep -E 'Missing character|undefined references|multiply defined' main.log; then exit 1; fi
+      - name: Upload PTN compilation diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ptn-1938-2007-build-evidence
+          if-no-files-found: warn
+          path: |
+            competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/main.log
+            competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/main.fls
+            competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/pdfinfo.txt
+            competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/chinese-text-check.txt
+            competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/layout-warnings.txt
+      - name: Upload compiled PTN PDF
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ptn-1938-2007-elegantbook
+          if-no-files-found: error
+          path: competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/main.pdf
