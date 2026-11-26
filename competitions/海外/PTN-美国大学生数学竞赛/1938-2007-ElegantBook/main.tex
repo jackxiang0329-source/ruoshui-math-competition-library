@@ -10269,9 +10269,44 @@ $|q|^{-2}\ln\ln|q|/\ln|q|$ 和其乘以正系数 $c_1(n)$；保留为未经外�
  F=\{x:\|n_jx\|\le n_j^{-\alpha}\ \forall j\},\qquad
  E=\{(x,y):\|n_jx\|,\|n_jy\|\le n_j^{-\alpha}\ \forall j\}.
 \]
-原书列 $\dim F=1/(1+\alpha),\dim E=2/(1+\alpha)$，并列 Jarník、Besicovitch、Eggleston、Kaufman 的工作线索。字面条件不足：$n_j=1$ 恒满足所列增长关系，但 $F=\mathbb R,E=\mathbb R^2$，维数与所列值不同。因此至少需严格的无界增长及适当整数序列等条件。原书无详细证明，本稿不将这些缺条件的等式作为已验证定理。
+原书列 $\dim F=1/(1+\alpha),\dim E=2/(1+\alpha)$，并列 Jarník、Besicovitch、Eggleston、Kaufman 的工作线索。字面条件不足：$n_j=1$ 恒满足所列增长关系，但 $F=\mathbb R,E=\mathbb R^2$，维数与所列值不同。因此至少需严格的无界增长及适当整数序列等条件。原书无详细证明，本稿不将这些缺条件的等式作为无条件定理；下文在明确的附加条件下独立证明。
 
-附加 $n_j$ 为趋于无穷的正整数这一条件后，可独立证明维数上界：在任意有界区间，单一条件 $\|n_jx\|\le n_j^{-\alpha}$ 可由 $O(n_j)$ 个长度为 $2n_j^{-1-\alpha}$ 的区间覆盖。当 $s>1/(1+\alpha)$ 时，直径的 $s$ 次幂和为 $O(n_j^{1-(1+\alpha)s})\to0$，故 $\dim_H F\le1/(1+\alpha)$。二维情形使用 $O(n_j^2)$ 个边长为 $2n_j^{-1-\alpha}$ 的小方形，得 $\dim_H E\le2/(1+\alpha)$。全空间取可数个有界块。下界须另行证明层间相容性，仍不认定等式已证。对二维集合另注意 $E=F\times F$，但不能仅凭这一乘积关系就断言 $\dim_H E=2\dim_H F$；一般 Hausdorff 维数的乘积上界还涉及 packing 维数。故上面的二维覆盖证明是独立必要的。
+附加 $n_j$ 为趋于无穷的正整数这一条件后，可独立证明维数上界：在任意有界区间，单一条件 $\|n_jx\|\le n_j^{-\alpha}$ 可由 $O(n_j)$ 个长度为 $2n_j^{-1-\alpha}$ 的区间覆盖。当 $s>1/(1+\alpha)$ 时，直径的 $s$ 次幂和为 $O(n_j^{1-(1+\alpha)s})\to0$，故 $\dim_H F\le1/(1+\alpha)$。二维情形使用 $O(n_j^2)$ 个边长为 $2n_j^{-1-\alpha}$ 的小方形，得 $\dim_H E\le2/(1+\alpha)$。全空间取可数个有界块。以下在明确的附加条件下独立补全下界，不作为原书缺失文字的恢复。
+
+\paragraph{快速增长整数序列情形的维数下界。}
+设 $\alpha>0$，正整数 $n_j\to\infty$ 且 $n_{j+1}\ge n_j^j$。记 $A=1+\alpha$，$\rho_j=\tfrac14 n_j^{-A}$。由于 $\log n_{j+1}\ge j\log n_j$，有 $n_j\rho_{j-1}\to\infty$、$\rho_j/\rho_{j-1}\to0$，并且
+\[
+ \sum_{i=1}^{j-1}\log n_i=o(\log n_j).
+\]
+最后一式可由充分大下标处 $\log n_{i+1}\ge2\log n_i$ 知前项和为 $O(\log n_{j-1})$，再用 $\log n_j\ge(j-1)\log n_{j-1}$ 得到。
+
+选足够大的 $J$，以 $I_J=[-\rho_J,\rho_J]$ 为初始闭区间。对所有 $i\le J$，因充分大 $J$ 时 $n_J$ 不小于此前各项，$|n_ix|\le n_i\rho_J\le n_i^{-\alpha}$ 对 $x\in I_J$ 成立。对每个 $j>J$，在每个上一层闭区间 $I$（长 $2\rho_{j-1}$）中选取所有完整包含于 $I$ 的区间
+\[
+ I_{j,k}=[k/n_j-\rho_j,k/n_j+\rho_j],\qquad k\in\mathbb Z.
+\]
+各层子区间互不相交，相邻中心相距 $1/n_j$，且每个父区间的子区间数 $b_j(I)$ 满足
+\[
+ c n_j\rho_{j-1}\le b_j(I)\le C n_j\rho_{j-1}
+\]
+（$c,C>0$ 为统一常数）：可选中心的区间长为 $2(\rho_{j-1}-\rho_j)$，其中网格点数与 $2n_j(\rho_{j-1}-\rho_j)$ 相差至多2；取 $J$ 足够大即可。每层非空，嵌套紧集的交 $K$ 非空且包含于 $F$，因为第 $j$ 层上 $\|n_jx\|\le n_j\rho_j\le n_j^{-\alpha}$。
+
+令初始区间质量为1，每个父区间将质量均分给其所有子区间，得到支持于 $K$ 的概率测度 $\mu$。其存在性可由树上的一致有限层概率分布取极限（亦可在每层选代表点取弱收敛子列）得到。记第 $j$ 层区间最大质量为 $M_j$。由子区间数下界，
+\[
+ M_j\le \prod_{i=J+1}^j(c n_i\rho_{i-1})^{-1},
+ \qquad
+ \log M_j\le-\log n_j+O\left(j+\sum_{i<j}\log n_i\right).
+\]
+故 $M_j\le n_j^{-1+o(1)}$。任取 $0<s<1/A$，增大统一常数后可令 $M_j\le C_s\rho_j^s$ 对所有 $j\ge J$ 成立。
+
+现取任意长度 $r$ 的区间 $U$，其中 $\rho_j\le r<\rho_{j-1}$。若 $r<1/n_j$，则 $U$ 至多交有限个（至多3个）第 $j$ 层区间，故 $\mu(U)\le3M_j\le3C_s r^s$。若 $r\ge1/n_j$，则 $U$ 至多交3个父区间（父区间互不相交且中心位于间距 $1/n_{j-1}$ 的网格上），且至多交 $O(n_j r)$ 个第 $j$ 层区间。每个子区间质量至多 $M_{j-1}/(c n_j\rho_{j-1})$，所以
+\[
+ \mu(U)\le C M_{j-1}\frac r{\rho_{j-1}}
+ \le CC_s r^s\left(\frac r{\rho_{j-1}}\right)^{1-s}
+ \le CC_s r^s .
+\]
+以上覆盖任意充分小的 $r$；较大的 $r$ 通过增大常数亦满足同一估计。质量分布原理（对任意覆盖 $K$ 的区间族求和即得）给出 $\dim_H K\ge s$。令 $s\uparrow1/A$，再结合已证上界，得到 $\dim_H F=1/(1+\alpha)$。
+
+对于二维，$\mu\times\mu$ 支持于 $K\times K\subset E$，任意直径 $r$ 的平面集合都包含于两个长度不超过 $2r$ 的区间的直积，故其外测度至多 $C_s' r^{2s}$。同一质量分布原理给出 $\dim_H E\ge2s$；结合二维上界即得 $\dim_H E=2/(1+\alpha)$。至此在所声明的快速增长且趋于无穷的正整数序列条件下，两式均已闭合。常数序列反例仍说明原印的无条件版本不能直接成立。对二维集合另注意 $E=F\times F$，但不能仅凭这一乘积关系就断言 $\dim_H E=2\dim_H F$；一般 Hausdorff 维数的乘积上界还涉及 packing 维数。故上面的二维覆盖证明是独立必要的。
 
 \section{与逼近有关的竞赛问题}
 \paragraph{试题B（原书称1987年美国数学奥林匹克第4题）。}
@@ -10349,6 +10384,10 @@ $|\alpha-m/n|<1/(\sqrt5n^2)$ 的最佳常数出发，联系构造有理近似以
 原书的非零整数元组条件、复整数分母的定义及常数适用条件未详证，作为待核研究线索保留。
 
 \noindent 本章结束于扫描PDF第749页；下一篇为第750页的函数唯一性理论。
+
+
+\paragraph{校勘依据。}
+上述培训第82题的文献出处已据期刊当期目录复核：K. A. Bush, \emph{On an Application of the Mean Value Theorem}, American Mathematical Monthly 62, no.~8 (1955), 577--578，\url{https://doi.org/10.2307/2307253}。Schmidt 论文的出版页面亦确认 Journal of Number Theory 3 (1971), 253--277，\url{https://www.sciencedirect.com/science/article/pii/0022314X71900011}。这里只确认书目元数据，未将未查阅的全文当成原书公式的直接证据。
 
 \chapter{函数唯一性理论}
 \noindent 来源：扫描PDF第750--751页（印刷第729--730页）。
