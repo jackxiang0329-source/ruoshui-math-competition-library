@@ -8,7 +8,7 @@ on:
       - 'books/xu-lu-summer-camp-contest/**'
       - 'books/chen-cmc-exercises-3ed/**'
       - 'books/build-cmc-three-books.sh'
-      - 'competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/**'
+      - 'competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/main.tex'
       - '.github/workflows/elegant-math-books.yml'
   workflow_dispatch:
 jobs:
@@ -117,6 +117,39 @@ jobs:
             wc -l -c main.tex
             ls -l "${GITHUB_WORKSPACE}/books/chen-zhong-contest-2024/elegantbook.cls"
           } > runner-evidence.txt
+      - name: Validate PTN problem and solution inventory
+        run: |
+          python3 - <<'PY' > source-audit.txt
+          from pathlib import Path
+          import re
+          s = Path("main.tex").read_text(encoding="utf-8")
+          hist, rest = s.split(r"\part{培训}", 1)
+          training, research = rest.split(r"\part{研究}", 1)
+          chapters = re.split(r"\\chapter\{第(\d+)届美国大学生数学竞赛\}", hist)
+          assert [int(n) for n in chapters[1::2]] == list(range(1, 69))
+          expected = [13,14,15,14,11] + [12]*5 + [14]*12 + [12]*46
+          total = 0
+          for n, body in zip(chapters[1::2], chapters[2::2]):
+              keys = re.findall(r"(?m)^\\ptnproblem\{([AB]-\d+)\}\{(\d+(?:--\d+)?)\}", body)
+              assert len(keys) == expected[int(n)-1], (n, len(keys))
+              assert len({k for k,p in keys}) == len(keys), n
+              for side in "AB":
+                  nums = [int(k[2:]) for k,p in keys if k.startswith(side+"-")]
+                  assert nums == list(range(1,len(nums)+1)), (n, side, nums)
+              entries = re.split(r"(?m)^\\ptnproblem\{[AB]-\d+\}\{[^}]+\}", body)[1:]
+              assert all(len(re.findall(r"(?m)^\\ptnsolution\b", e)) == 1 for e in entries), n
+              total += len(keys)
+              print(f"chapter {n}: {len(keys)} problems, unique IDs and one solution marker per problem")
+          assert total == 847
+          nums = re.findall(r"(?m)^\\ptntraining\{(\d+)\}\{\d+(?:--\d+)?\}", training)
+          assert list(map(int,nums)) == list(range(1,101))
+          entries = re.split(r"(?m)^\\ptntraining\{\d+\}\{[^}]+\}", training)[1:]
+          assert all(len(re.findall(r"(?m)^\\ptnsolution\b", e)) == 1 for e in entries)
+          assert len(re.findall(r"\\chapter\{[^}]+\}", research)) == 6
+          assert s.count(r"\end{document}") == 1
+          print("847 historical problems + 100 training problems; 6 research chapters")
+          PY
+          cat source-audit.txt
       - name: Install Chinese XeLaTeX and PDF tools
         run: |
           set -o pipefail
@@ -154,6 +187,7 @@ jobs:
           path: |
             competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/main.log
             competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/runner-evidence.txt
+            competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/source-audit.txt
             competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/apt-update.log
             competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/apt-install.log
             competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/tex-environment.txt
