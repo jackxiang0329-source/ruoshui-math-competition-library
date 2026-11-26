@@ -3623,6 +3623,19 @@ $f_x^2+f_y^2=16(x_0^2+y_0^2)<16$。
 \]
 从而梯度模的下确界不超过1；常数1在下确界意义下最佳，因为 $f(x,y)=x$ 的梯度模恒为1。此结论不声称下确界必取得，亦不将联合连续性从偏导数存在性中推出。
 
+\paragraph{弱化充分条件及来源核查。}
+原题不必要求闭盘上联合连续。甚至只要 $f$ 在开盘上联合下半连续或联合上半连续（二者任一），且内部偏导数存在，即可证明题设不等式。若为上半连续则用 $-f$ 代替 $f$，故只证下半连续情形。任取 $\lambda>2$、$R\in(2/\lambda,1)$，再取充分小的 $\delta>0$，使 $\lambda(\sqrt{R^2+\delta^2}-\delta)>2$。在半径 $R$ 的闭盘上，函数
+\[
+ h=f+\lambda(\sqrt{x^2+y^2+\delta^2}-\delta)
+\]
+下半连续，故取得最小值；边界处 $h>-1+2=1\ge h(0,0)$，故极小点在内部。由偏导数的一元极值必要条件，梯度模严格小于 $\lambda$。取 $\lambda=4$ 即得原不等式；令 $\lambda\downarrow2$ 则知此较弱充分条件下梯度模下确界至多2。另一个可检验的充分条件是任一偏导数在开盘局部有界。例如 $|f_x|\le M$ 在某点的矩形邻域内成立时，
+\[
+ |f(x,y)-f(a,b)|\le M|x-a|+|f(a,y)-f(a,b)|,
+\]
+由中值定理及固定 $x=a$ 的一元连续性得该点联合连续。若每个内点均有这种邻域，便可应用前述开盘联合连续版本。这里没有从偏导数存在本身推断局部有界或半连续性。
+
+文献校勘：J. H. McKay, \emph{The William Lowell Putnam Mathematical Competition}, American Mathematical Monthly 75, no.~7 (1968), 732--739, DOI \url{https://doi.org/10.2307/2315185}，卷期及页码由 JSTOR 当期目录核对。英文题面和独立题解索引可见 \url{https://prase.cz/kalva/putnam/putn67.html} 与 \url{https://prase.cz/kalva/putnam/psoln/psol6712.html}；后者同样直接假定辅助函数取得极小值。另查 PutnamBench 的公开 Lean 题面镜像（\url{https://huggingface.co/datasets/ChristianZ97/putnambench-satp/viewer}，题号 \texttt{putnam\_1967\_b6}），其声明额外含有闭单位圆盘上的 \texttt{ContinuousOn} 假设。因此该形式化命题与仅存在偏导数的字面命题不完全相同；即使前者有核验通过的证明，也不能据此宣布后者闭合。此处没有取得官方论文全文，不把公开题解转述称为官方原文复核。
+
 \chapter{第29届美国大学生数学竞赛}
 \section{上午试题}
 \ptnproblem{A-1}{319}
@@ -10076,7 +10089,17 @@ $S(2)=1/2$。对 $N\ge3$，新加入的是 $(m,N)$，删除的是 $(m,N-m)$，�
  \frac{M\,2^{2k}k!n}{(b-a)^k(n+k)}
  \binom{n+k}{n-k}.
 \]
-此系数也可写为 $(2/(b-a))^kM T_n^{(k)}(1)$，$k=1$ 正好回到一阶界。原书并述有附加条件时的 Schur、Erdős 型估计：
+此系数也可写为 $(2/(b-a))^kM T_n^{(k)}(1)$，$k=1$ 正好回到一阶界。 该常数的显式表达可独立核验：由 $T_n(\cos\theta)=\cos n\theta$ 在开区间内求导可得 $(1-x^2)T_n''-xT_n'+n^2T_n=0$；这是多项式恒等式，故也适用于端点。对它求 $j$ 阶导数，得到
+\[
+ (1-x^2)T_n^{(j+2)}-(2j+1)xT_n^{(j+1)}
+ +(n^2-j^2)T_n^{(j)}=0.
+\]
+令 $x=1$，以 $T_n(1)=1$ 递推，
+\[
+ T_n^{(k)}(1)=\prod_{j=0}^{k-1}\frac{n^2-j^2}{2j+1}
+ =\frac{2^k k!n}{n+k}\binom{n+k}{n-k}.
+\]
+最后一式由分子拆为 $n$ 及连续整数乘积、分母用 $(2k-1)!!=(2k)!/(2^kk!)$ 化简。对任意 $1\le k\le n$，将 $P(x)=M T_n((2x-a-b)/(b-a))$ 代入，右端在 $x=b$ 取得等号。因此在引用 W.~A. Markoff 不等式的前提下，其常数的最佳性及区间缩放均已独立核对。原书并述有附加条件时的 Schur、Erdős 型估计：
 \[
  \begin{array}{ll}
  P(a)=P(b)=0:&
