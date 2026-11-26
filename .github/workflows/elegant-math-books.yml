@@ -107,14 +107,38 @@ jobs:
         working-directory: competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook
     steps:
       - uses: actions/checkout@v4
+      - name: Capture runner and source metadata
+        run: |
+          {
+            git rev-parse HEAD
+            uname -a
+            cat /etc/os-release
+            df -h .
+            wc -l -c main.tex
+            ls -l "${GITHUB_WORKSPACE}/books/chen-zhong-contest-2024/elegantbook.cls"
+          } > runner-evidence.txt
       - name: Install Chinese XeLaTeX and PDF tools
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-latex-extra texlive-lang-chinese texlive-fonts-recommended texlive-fonts-extra fonts-noto-cjk poppler-utils
-      - name: Compile PTN ElegantBook
+          set -o pipefail
+          sudo apt-get update -qq 2>&1 | tee apt-update.log
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-latex-extra texlive-lang-chinese texlive-fonts-recommended texlive-fonts-extra fonts-noto-cjk poppler-utils 2>&1 | tee apt-install.log
+      - name: Check template and font resolution
         run: |
           export TEXINPUTS="${GITHUB_WORKSPACE}/books/chen-zhong-contest-2024//:"
-          latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+          {
+            xelatex --version
+            latexmk -v
+            kpsewhich elegantbook.cls
+            kpsewhich ctex.sty
+            kpsewhich TeXGyreTermesX-Regular.otf || true
+            fc-match "Noto Serif CJK SC"
+          } > tex-environment.txt
+          test -s "$(kpsewhich elegantbook.cls)"
+      - name: Compile PTN ElegantBook
+        run: |
+          set -o pipefail
+          export TEXINPUTS="${GITHUB_WORKSPACE}/books/chen-zhong-contest-2024//:"
+          latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex 2>&1 | tee build.log
           test -s main.pdf
           pdfinfo main.pdf > pdfinfo.txt
           pdftotext -enc UTF-8 main.pdf main-text.txt
@@ -129,6 +153,11 @@ jobs:
           if-no-files-found: warn
           path: |
             competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/main.log
+            competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/runner-evidence.txt
+            competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/apt-update.log
+            competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/apt-install.log
+            competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/tex-environment.txt
+            competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/build.log
             competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/main.fls
             competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/pdfinfo.txt
             competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/chinese-text-check.txt
