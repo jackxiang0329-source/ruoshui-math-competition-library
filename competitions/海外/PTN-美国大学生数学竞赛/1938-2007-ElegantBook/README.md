@@ -333,3 +333,9 @@ xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 静态检查：68届连续、847历届题、100连续培训题、6篇研究、唯一文档结束；去除未转义注释后，LaTeX 大括号及 begin/end 环境栈平衡，3个显式标签无重复，显式引用无缺失。上述检查不是实际 XeLaTeX 编译。
 
 编译方面：运行45727607066及本轮主稿触发的45727872020均为 failure；四个并列任务均失败，PTN没有可用产物，步骤列表为空，首次日志下载返回404 BlobNotFound。不能从这些证据确定源码错误、字体错误或runner/账户问题。已在既有工作流添加运行环境、依赖安装、类与字体解析及真实编译的分段诊断文件收集，保持 pipefail、非空PDF及中文提取检查，提交 `cb5abe891e151ac83ed3578e6f074927ab35840d`。最新查询：运行 45727948145，状态 completed，结论 failure，https://github.com/jackxiang0329-source/ruoshui-college-math-competition/actions/runs/45727948145。如果runner未启动，新增诊断也无法生成。没有新增仓库文件。第28届B-6仅偏导存在版本未闭合；原扫描803页仍未重新取得，原图及原文逐页终审未完成；最终编译验收未通过。
+
+## 2026-11-26：梯度题弱充分条件、高阶常数及逐题配对门禁
+
+第28届B-6在联合上半连续或下半连续任一附加条件下，证明梯度模下确界至多2，任意大于2的界可在内点严格满足；补任一偏导局部有界蕴含联合连续的充分条件。核对 McKay 1968年竞赛报告目录及 DOI 10.2307/2315185，英文公开题解仍依赖极小值，PutnamBench 公开 Lean 题面镜像明确额外含 ContinuousOn，不能作为仅偏导存在版本的证明。原弱假设仍未闭合，未取得官方全文。Mendeleev 章节由 Chebyshev 微分方程推导高阶端点导数乘积、组合式及区间缩放最优性（引用 W. A. Markoff 不等式）。主稿提交 `8fb259569ceec28aa7ad5c487ccb4d69a9f8a92c`。
+
+逐题结构检查：68届各自题号连续、无重复；847历届题及100培训题分别与947个解析标记一对一，6研究篇完整。将相同清单门禁纳入现有工作流，在依赖安装前检查，并收集 source-audit.txt；PTN路径触发由全目录缩小至主稿，避免单纯README记录重复启动编译。工作流提交 `5e9327a01428a95cf5f0388793db0ba9a3d547c1`。本轮工作流查询 45728257632，completed，failure，https://github.com/jackxiang0329-source/ruoshui-college-math-competition/actions/runs/45728257632。此前运行45727948145仍全任务失败，无步骤、日志地址或产物；故障根因未定位，未声称真实编译成功。新增文件0，原803页未重新取得，最终验收仍未完成。
