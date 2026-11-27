@@ -21,10 +21,12 @@
 
 ## 归档与同步
 
-- 2026 高中竞赛批次已汇入[高中竞赛目录](%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/README.md)。旧目录映射与 OCR 缓存位置见[本次整理记录](FILE_CONSOLIDATION.md)。
-- [数学交付包](https://github.com/jackxiang0329-source/math-delivery-packs)保存历届汇编的 PDF 与 ZIP。[目录迁移记录](MIGRATION_2026-10-24.md)说明旧本地镜像的路径映射，重同步前请核对。
+- 2026 高中竞赛批次已汇入[高中竞赛目录](%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/README.md)。旧目录映射与 OCR 缓存位置见[本次整理记录](docs/file_consolidation.md)。
+- [数学交付包](https://github.com/jackxiang0329-source/math-delivery-packs)保存历届汇编的 PDF 与 ZIP。[目录迁移记录](docs/migration_2026_10_24.md)说明旧本地镜像的路径映射，重同步前请核对。
 - [三个原独立仓库的 Git 历史包](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-round2-consolidation/_history)保留在归档分支。
 
 ## 相关仓库
 
 [全部仓库索引](https://github.com/jackxiang0329-source/math-delivery-packs/blob/main/MATH_REPOSITORIES.md) · [数学翻译](https://github.com/jackxiang0329-source/ruoshui_math_tran) · [数学专题笔记](https://github.com/jackxiang0329-source/ruoshui-math-notes) · [QQ 群试题](https://github.com/jackxiang0329-source/ruoshui-math-qq-problems)
+
+[编辑器历史记录](docs/editor_history.md) · [目录归并记录](docs/file_consolidation.md) · [迁移说明](docs/migration_2026_10_24.md)
