@@ -65,3 +65,38 @@
 - 题库优先集中至 `bank/`，图书至 `books/` 或已有 `textbooks/`，编译与维护工具集中至 `scripts/` 或已有 `tools/`，报告与旧记录归入现有 `docs/` 或归档目录。现存功能目录须核验引用后再迁移；不强行统一框架约定。
 - 各项目以最新默认分支为基线；逐一验证原题号、Git blob、交叉引用、构建依赖与生成物版本，不合并未经核验的旧分支，不把旧 PDF 标为最新。
 - 本次全国竞赛镜像已将 282 份根目录 JSON 移到 `bank/`；原上游索引键保留。其余仓库的深层文件命名和生成物须逐库核验，本规范不代表迁移或编译已全部完成。
+
+
+## 2026-11-27 深层目录审计基线
+
+全20库默认分支递归 Git tree 均完整返回（QQ机器人为 master，其余 main）。以下为本轮修改前的固定提交统计：跟踪文件按 blob 计，不含子模块目标内文件、ZIP 内部文件及历史分支。重复项为同 SHA 的额外路径数，不代表可以删除；中文/空白路径仅是迁移候选，不等同于错误。
+
+| 仓库 | 基线提交 | 文件 | 目录 | TeX | 同SHA额外文件 | 含汉字或空白路径文件 |
+|---|---|---:|---:|---:|---:|---:|
+| ruoshui_math_tran | [4f90b03](https://github.com/jackxiang0329-source/ruoshui_math_tran/tree/4f90b03) | 1065 | 90 | 574 | 20 | 6 |
+| ruoshui-math-notes | [87609de](https://github.com/jackxiang0329-source/ruoshui-math-notes/tree/87609de) | 1294 | 62 | 1199 | 0 | 29 |
+| ruoshui-math-problem-archive | [f75e5f4](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/f75e5f4) | 5473 | 227 | 855 | 123 | 5467 |
+| math-delivery-packs | [a3c3941](https://github.com/jackxiang0329-source/math-delivery-packs/tree/a3c3941) | 120 | 45 | 8 | 0 | 103 |
+| ruoshui-math-exam | [33a1286](https://github.com/jackxiang0329-source/ruoshui-math-exam/tree/33a1286) | 150 | 16 | 0 | 0 | 0 |
+| ruoshui-math-qq-problems | [0ac943e](https://github.com/jackxiang0329-source/ruoshui-math-qq-problems/tree/0ac943e) | 25 | 11 | 3 | 0 | 1 |
+| ruoshui-gaokao-math-archive | [b38766c](https://github.com/jackxiang0329-source/ruoshui-gaokao-math-archive/tree/b38766c) | 1432 | 68 | 276 | 0 | 272 |
+| ruoshui-physics-bank | [11f7977](https://github.com/jackxiang0329-source/ruoshui-physics-bank/tree/11f7977) | 96 | 28 | 7 | 0 | 4 |
+| ruoshui-chemistry-bank | [69d92ec](https://github.com/jackxiang0329-source/ruoshui-chemistry-bank/tree/69d92ec) | 195 | 27 | 17 | 0 | 0 |
+| ruoshui_math_kaoyan | [d88e51d](https://github.com/jackxiang0329-source/ruoshui_math_kaoyan/tree/d88e51d) | 1492 | 73 | 1134 | 2 | 1045 |
+| ruoshui-physics-trans | [5336278](https://github.com/jackxiang0329-source/ruoshui-physics-trans/tree/5336278) | 1456 | 29 | 972 | 0 | 3 |
+| ruoshui-qqbot | [59262c8](https://github.com/jackxiang0329-source/ruoshui-qqbot/tree/59262c8) | 114 | 9 | 0 | 0 | 0 |
+| ruoshui-highschool-math | [bd49bdb](https://github.com/jackxiang0329-source/ruoshui-highschool-math/tree/bd49bdb) | 430 | 30 | 334 | 0 | 2 |
+| ruoshui-national-olympiads-bank | [3d82bce](https://github.com/jackxiang0329-source/ruoshui-national-olympiads-bank/tree/3d82bce) | 5968 | 23 | 1 | 88 | 0 |
+| ruoshui-math-analysis | [e7472ba](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/e7472ba) | 1023 | 103 | 565 | 22 | 91 |
+| ruoshui-website | [fc12302](https://github.com/jackxiang0329-source/ruoshui-website/tree/fc12302) | 314 | 40 | 0 | 1 | 0 |
+| ruoshui-linear-algebra | [4532289](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/tree/4532289) | 56 | 39 | 37 | 0 | 0 |
+| NapCatQQ | [105f38e](https://github.com/jackxiang0329-source/NapCatQQ/tree/105f38e) | 1 | 0 | 0 | 0 | 0 |
+| ruoshui-college-math-competition | [77fe9f2](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/tree/77fe9f2) | 354 | 60 | 175 | 37 | 251 |
+| ruoshui-analytic-geometry | [82c8a92](https://github.com/jackxiang0329-source/ruoshui-analytic-geometry/tree/82c8a92) | 19 | 11 | 16 | 0 | 0 |
+| 合计 | 20库 | 21077 | 991 | 6173 | 293 | 7274 |
+
+本轮实际修订：
+- 数学分析：[75de6ad](https://github.com/jackxiang0329-source/ruoshui-math-analysis/commit/75de6ad902c76b0fa60b6bdc42482da8bea7f862)，消除唯一发现的大小写归一冲突（Aksoy 进度台账），权威原 blob 不变，修正目录及书目指向；文件净减1。
+- QQ数学试题：[c72c5da](https://github.com/jackxiang0329-source/ruoshui-math-qq-problems/commit/c72c5da8471e2dcf243bad928b571ebdac36986e)，按现存题面重新推导3道独立题，补齐原像边界与不等式措辞，规范合订TeX名称并扩展PDF/TeX路径校验；专题合订本60题未在本轮逐题审查，原照片与PDF未重验。
+
+逐题质量要求：以题号和确切源稿提交为单位，核对条件、解答、边界、独立推导和反例；另记来源核对、编译、视觉验收、版权与专家复核状态。结构审计不计为数学、物理或化学逐题审核。不得把旧PDF或历史CI结果当作新源码验收证据。软件仓库按功能测试与安全回归验收，不适用数学逐题计数。所有20库的深层命名迁移及完整逐题审核均尚未完成。
