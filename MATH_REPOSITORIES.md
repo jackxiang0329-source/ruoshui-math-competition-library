@@ -56,7 +56,7 @@
 ## 旧链接与归档
 
 - 数学翻译仓库的[历史译稿恢复说明](https://github.com/jackxiang0329-source/ruoshui_math_tran/blob/main/docs/legacy-books-branch-status.md)记录旧翻译工程的去向与待核内容。
-- 数学题库的[目录迁移记录](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/main/MIGRATION_2026-10-24.md)保留旧路径与备份分支对应。
+- 数学题库的[目录迁移记录](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/main/docs/migration_2026_10_24.md)保留旧路径与备份分支对应。
 - [旧版仓库索引及压缩包归档说明](https://github.com/jackxiang0329-source/math-delivery-packs/blob/bb60b9173ecae40aeaf5279d7b86e39e476232fe/MATH_REPOSITORIES.md)可用于核对历史名称、旧仓库快照与既有资料迁移。
 
 ## 跨仓库命名及首页精简规范
