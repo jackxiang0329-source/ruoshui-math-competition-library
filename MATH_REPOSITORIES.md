@@ -1,6 +1,6 @@
 # 三千弱水 · GitHub 仓库总索引
 
-按用途查找 `jackxiang0329-source` 名下已核对的 15 个仓库。私有仓库需要使用有权限的 GitHub 账号打开。
+按用途查找 `jackxiang0329-source` 名下截至 2026-11-27 已核对的 20 个仓库。私有仓库需要使用有权限的 GitHub 账号打开。
 
 ## 竞赛与考试
 
@@ -10,7 +10,9 @@
 | [高中数学竞赛工作库](https://github.com/jackxiang0329-source/ruoshui-highschool-math) · `ruoshui-highschool-math` | 联赛、CMO 和 2026 全球高中竞赛的编排与核验 | [高中联赛](https://github.com/jackxiang0329-source/ruoshui-highschool-math/blob/main/projects/national-high-school-math-league/README.md) · [CMO](https://github.com/jackxiang0329-source/ruoshui-highschool-math/blob/main/projects/cmo/README.md) · [2026 全球竞赛](https://github.com/jackxiang0329-source/ruoshui-highschool-math/blob/main/projects/international-2026/README.md) |
 | [高考数学真题](https://github.com/jackxiang0329-source/ruoshui-gaokao-math-archive) · `ruoshui-gaokao-math-archive` | 历年高考卷、专题题解与旧卷精排 | [历年试卷](https://github.com/jackxiang0329-source/ruoshui-gaokao-math-archive/tree/main/papers) · [卷目与命名](https://github.com/jackxiang0329-source/ruoshui-gaokao-math-archive/blob/main/catalog/README.md) · [专题索引](https://github.com/jackxiang0329-source/ruoshui-gaokao-math-archive/blob/main/topics/INDEX.md) |
 | [考研数学资料库](https://github.com/jackxiang0329-source/ruoshui_math_kaoyan) · `ruoshui_math_kaoyan` | 书级真题、习题解析、参考 PDF 和审校台账 | [逐书目录](https://github.com/jackxiang0329-source/ruoshui_math_kaoyan/blob/main/books/README.md) · [书目映射](https://github.com/jackxiang0329-source/ruoshui_math_kaoyan/blob/main/catalog/books.json) · [原始参考 PDF](https://github.com/jackxiang0329-source/ruoshui_math_kaoyan/tree/main/pdf) |
-| [国际奥赛资料镜像](https://github.com/jackxiang0329-source/ruoshui-national-olympiads-bank) · `ruoshui-national-olympiads-bank` | 第三方 Pythagoras 英文数据与网站资源 | [网站入口](https://github.com/jackxiang0329-source/ruoshui-national-olympiads-bank/blob/main/index.html) · [大学竞赛数据](https://github.com/jackxiang0329-source/ruoshui-national-olympiads-bank/tree/main/undergraduate) · [原许可说明](https://github.com/jackxiang0329-source/ruoshui-national-olympiads-bank/blob/main/LICENSE) |
+| [国际奥赛资料镜像](https://github.com/jackxiang0329-source/ruoshui-national-olympiads-bank) · `ruoshui-national-olympiads-bank` | 第三方 Pythagoras 英文数据与网站资源 | [网站入口](https://github.com/jackxiang0329-source/ruoshui-national-olympiads-bank/blob/main/index.html) · [本地竞赛数据](https://github.com/jackxiang0329-source/ruoshui-national-olympiads-bank/tree/main/bank) · [大学竞赛数据](https://github.com/jackxiang0329-source/ruoshui-national-olympiads-bank/tree/main/undergraduate) · [原许可说明](https://github.com/jackxiang0329-source/ruoshui-national-olympiads-bank/blob/main/LICENSE) |
+
+| [大学生数学竞赛](https://github.com/jackxiang0329-source/ruoshui-college-math-competition) · `ruoshui-college-math-competition` | 赛事试题、独立解析与竞赛教材 | [仓库首页](https://github.com/jackxiang0329-source/ruoshui-college-math-competition) |
 
 ## 学科题库与讲义
 
@@ -21,6 +23,9 @@
 | [大学化学原创题库](https://github.com/jackxiang0329-source/ruoshui-chemistry-bank) · `ruoshui-chemistry-bank` | 无机、分析、有机、物化四科高阶综合题与待审解析 | [各辑题解与审校材料](https://github.com/jackxiang0329-source/ruoshui-chemistry-bank/tree/main/editorial) · [续编与验收规程](https://github.com/jackxiang0329-source/ruoshui-chemistry-bank/blob/main/editorial/NEXT_BATCH_100_QA_POLICY.md) · [正式发布清单](https://github.com/jackxiang0329-source/ruoshui-chemistry-bank/blob/main/release/chemistry-approved-manifest.json) |
 | [数学讲义与专题笔记](https://github.com/jackxiang0329-source/ruoshui-math-notes) · `ruoshui-math-notes` | 百图讲义、合订本和专题研究笔记 | [百图合订本](https://github.com/jackxiang0329-source/ruoshui-math-notes/blob/main/projects/collected-atlases/README.md) · [专题笔记](https://github.com/jackxiang0329-source/ruoshui-math-notes/blob/main/notes/README.md) · [讲义项目](https://github.com/jackxiang0329-source/ruoshui-math-notes/tree/main/projects) |
 | [QQ 群数学试题](https://github.com/jackxiang0329-source/ruoshui-math-qq-problems) · `ruoshui-math-qq-problems` | 群内及读者分享题目的题面、解析与质检 | [题目目录](https://github.com/jackxiang0329-source/ruoshui-math-qq-problems/tree/main/problems) · [结构化目录](https://github.com/jackxiang0329-source/ruoshui-math-qq-problems/blob/main/catalog.json) · [收录与质检规范](https://github.com/jackxiang0329-source/ruoshui-math-qq-problems/blob/main/CONTRIBUTING.md) |
+
+| [线性代数与高等代数](https://github.com/jackxiang0329-source/ruoshui-linear-algebra) · `ruoshui-linear-algebra` | 教材、习题及证明详解 | [仓库首页](https://github.com/jackxiang0329-source/ruoshui-linear-algebra) |
+| [解析几何](https://github.com/jackxiang0329-source/ruoshui-analytic-geometry) · `ruoshui-analytic-geometry` | 教材与习题源码 | [仓库首页](https://github.com/jackxiang0329-source/ruoshui-analytic-geometry) |
 
 ## 翻译与成品
 
@@ -37,6 +42,9 @@
 | [考研数学组卷应用](https://github.com/jackxiang0329-source/ruoshui-math-exam) · `ruoshui-math-exam` | 组卷、题源索引、审题、PDF 导出与部署 | [项目路线图](https://github.com/jackxiang0329-source/ruoshui-math-exam/blob/main/ROADMAP.md) · [题目认证](https://github.com/jackxiang0329-source/ruoshui-math-exam/blob/main/docs/QUESTION-CERTIFICATION.md) · [PDF 验收](https://github.com/jackxiang0329-source/ruoshui-math-exam/blob/main/docs/PDF-ACCEPTANCE.md) |
 | [QQ 机器人](https://github.com/jackxiang0329-source/ruoshui-qqbot) · `ruoshui-qqbot` | NoneBot2 与 NapCat 配合的新闻、数学推送及群管理 | [机器人入口](https://github.com/jackxiang0329-source/ruoshui-qqbot/blob/master/bot.py) · [插件目录](https://github.com/jackxiang0329-source/ruoshui-qqbot/tree/master/plugins) · [运行与维护脚本](https://github.com/jackxiang0329-source/ruoshui-qqbot/tree/master/ops) |
 
+| [若水综合网站](https://github.com/jackxiang0329-source/ruoshui-website) · `ruoshui-website` | 网站、服务及部署源码 | [仓库首页](https://github.com/jackxiang0329-source/ruoshui-website) |
+| [NapCatQQ](https://github.com/jackxiang0329-source/NapCatQQ) · `NapCatQQ` | 独立项目入口（当前仅 README） | [仓库首页](https://github.com/jackxiang0329-source/NapCatQQ) |
+
 ## 相近项目怎么找
 
 - **全国大学生数学竞赛**：从[历届竞赛索引](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/main/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/README.md)进入。第 18 届五类初赛题解源码在数学题库，第 1–17 届的数学组和非数学组 ZIP 在交付仓库。
@@ -50,3 +58,10 @@
 - 数学翻译仓库的[历史译稿恢复说明](https://github.com/jackxiang0329-source/ruoshui_math_tran/blob/main/docs/legacy-books-branch-status.md)记录旧翻译工程的去向与待核内容。
 - 数学题库的[目录迁移记录](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/main/MIGRATION_2026-10-24.md)保留旧路径与备份分支对应。
 - [旧版仓库索引及压缩包归档说明](https://github.com/jackxiang0329-source/math-delivery-packs/blob/bb60b9173ecae40aeaf5279d7b86e39e476232fe/MATH_REPOSITORIES.md)可用于核对历史名称、旧仓库快照与既有资料迁移。
+
+## 跨仓库命名及首页精简规范
+
+- 新建普通文件与目录采用小写英文 `snake_case`；GitHub Actions 工作流用 `kebab-case`，`README.md`、`LICENSE`、`AGENTS.md` 等标准入口和框架指定名称保持原样。
+- 题库优先集中至 `bank/`，图书至 `books/` 或已有 `textbooks/`，编译与维护工具集中至 `scripts/` 或已有 `tools/`，报告与旧记录归入现有 `docs/` 或归档目录。现存功能目录须核验引用后再迁移；不强行统一框架约定。
+- 各项目以最新默认分支为基线；逐一验证原题号、Git blob、交叉引用、构建依赖与生成物版本，不合并未经核验的旧分支，不把旧 PDF 标为最新。
+- 本次全国竞赛镜像已将 282 份根目录 JSON 移到 `bank/`；原上游索引键保留。其余仓库的深层文件命名和生成物须逐库核验，本规范不代表迁移或编译已全部完成。
