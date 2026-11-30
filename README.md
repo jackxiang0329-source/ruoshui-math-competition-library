@@ -32,3 +32,7 @@
 [全部仓库索引](https://github.com/jackxiang0329-source/math-delivery-packs/blob/main/MATH_REPOSITORIES.md) · [数学翻译](https://github.com/jackxiang0329-source/ruoshui_math_tran) · [数学专题笔记](https://github.com/jackxiang0329-source/ruoshui-math-notes) · [QQ 群试题](https://github.com/jackxiang0329-source/ruoshui-math-qq-problems)
 
 [编辑器历史记录](docs/editor_history.md) · [目录归并记录](docs/file_consolidation.md) · [迁移说明](docs/migration_2026_10_24.md)
+
+## 国际数学硕博考试资源
+
+- [全球50所院校数学硕博考试资源导航](资格考试/全球数学硕博考试资源导航.md)：50所院校及研究机构，按实际考试类型标注，含归档状态与转载限制。
