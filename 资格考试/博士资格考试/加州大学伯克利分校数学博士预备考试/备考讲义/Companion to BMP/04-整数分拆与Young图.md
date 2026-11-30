@@ -1,8 +1,8 @@
-# 整数分拆、Young 图与 Jordan 标准形
+# 04-整数分拆与Young图
 
-> 来自原文 The Companion to BMP 的备考讲义片段；保留原稿内容，不代表已完成数学审校。
+> 英文 OCR 来源文本，尚未进行逐题数学终审、完整中文翻译或正式编译。
 
-<!-- 来源文件：MinerU_markdown_1977-2026年UBC数学系博资考PDF合并_601-677_2127270201065054208.md；原稿行 1541–1914 -->
+<!-- 原稿 04（601-677页段）L1539–L1912；依据正文标题重新校正边界 -->
 
 ## 5.1 Partitions of Integers
 
@@ -377,6 +377,5 @@ If $G \cong \mathbb { Z } / p ^ { 2 } \mathbb { Z }$ ˚ $\mathbb { Z } / p \math
 
 
 The rank of this group is 3 (the length of the first column), and its exponent is $p ^ { 2 }$ (the length of the first row). 
-
 
 

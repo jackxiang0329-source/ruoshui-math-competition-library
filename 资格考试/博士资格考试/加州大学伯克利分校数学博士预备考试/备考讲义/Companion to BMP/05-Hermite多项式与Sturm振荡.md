@@ -1,8 +1,8 @@
-# Hermite 多项式与 Sturm 振荡
+# 05-Hermite多项式与Sturm振荡
 
-> 来自原文 The Companion to BMP 的备考讲义片段；保留原稿内容，不代表已完成数学审校。
+> 英文 OCR 来源文本，尚未进行逐题数学终审、完整中文翻译或正式编译。
 
-<!-- 来源文件：MinerU_markdown_1977-2026年UBC数学系博资考PDF合并_601-677_2127270201065054208.md；原稿行 1915–1994 -->
+<!-- 原稿 04（601-677页段）L1913–L1992；依据正文标题重新校正边界 -->
 
 ## 6.1 Problem Fa19-7: Hermite polynomials: three– term recurrence and Sturm oscillation
 
@@ -83,6 +83,5 @@ But deg $P _ { n + 1 } = n + 1 , \mathrm { { s o } } P _ { n + 1 }$ has exactly 
 Therefore $P _ { n }$ has n distinct real zeros for all $n \geqslant 0$ . Since $H _ { n }$ difers from $P _ { n }$ only by a nonzero scalar factor, the same holds for $H _ { n }$ 
 
 $H _ { n }$ has exactly n distinct real zeros. 
-
 
 
