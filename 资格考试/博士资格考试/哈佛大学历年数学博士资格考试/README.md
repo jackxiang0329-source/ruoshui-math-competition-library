@@ -2,6 +2,11 @@
 
 来源：[哈佛大学数学系历年资格考试资料](https://www.math.harvard.edu/graduate/study-the-qualifying-exam/some-old-qualifying-exams/)。本批依据用户上传的合并 PDF 的 MinerU Markdown，保留原始 OCR 顺序，不把文件名页段视作已核对的 PDF 实际页码；其中既有历年试题、解答，也有专题资料，年份和题目数量尚待逐项去重核实。
 
+## 分类导航
+
+- [历年试卷、题解与学科分类索引](分类索引.md)：按年份/场次和资料类型定位原稿；题头缺失、疑似重复及命题草稿单独标注。
+- 本资料属于博士阶段资格考试，与大学入学考试分开，不并入STEP、ENS等入学试题。
+
 ## 原稿导航
 
 | 合并 PDF 标注页段 | 原始 Markdown | 字节 | 行数 | 图片引用次数 |
