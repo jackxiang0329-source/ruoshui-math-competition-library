@@ -2,9 +2,10 @@
 r"""_xls_update.py —— 把本轮的复核结论回填到用户给的清单 xlsx 的"状态"列。
 
 不引入 openpyxl：直接改 zip 里的 sheet2.xml（"修改清单"表），H 列写成 inlineStr。
-输出到 成品\数学推文合集_逐页质检与修改清单_已复核.xlsx。
+输出到项目根目录的 数学推文合集_逐页质检与修改清单_已复核.xlsx。
 """
 import io
+import os
 import re
 import shutil
 import sys
@@ -12,7 +13,7 @@ import zipfile
 sys.stdout.reconfigure(encoding='utf-8')
 SRC = (r"C:\Users\zyx12\AppData\Local\Temp\codebuddy-dropped-files"
        r"\4246e026-7a13-4e6c-8c92-875cc28349df\数学推文合集_逐页质检与修改清单.xlsx")
-DST = r"..\成品\数学推文合集_逐页质检与修改清单_已复核.xlsx"
+DST = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "数学推文合集_逐页质检与修改清单_已复核.xlsx")
 
 DONE = '已修（本轮）'
 VERI = '已核实：新版已无此问题'

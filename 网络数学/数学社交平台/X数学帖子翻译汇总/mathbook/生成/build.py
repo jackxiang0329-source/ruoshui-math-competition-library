@@ -1,11 +1,10 @@
 # -*- coding: utf-8 -*-
 """编译流程：复制主文件为 _main.tex（ASCII 名）-> xelatex 两遍
--> 输出 PDF 到 ..\\成品\\ -> 日志质检 -> 清理中间文件。
+-> 输出 PDF 到项目根目录 -> 日志质检 -> 清理中间文件。
 
 用法：python build.py [--pilot]
     --pilot 时不动内容（试点范围由 mathbook.tex 里的 \\includeonly 控制）。
 """
-import ctypes
 import glob
 import io
 import os
@@ -20,7 +19,7 @@ D = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(D)                      # c:\MathTrans\mathbook
 MAIN = os.path.join(D, "mathbook.tex")
 TMP = os.path.join(D, "_main.tex")
-OUTPDF = os.path.join(ROOT, "成品")
+OUTPDF = ROOT
 PDF_NAME = "X数学推文合集.pdf"
 
 os.makedirs(OUTPDF, exist_ok=True)
@@ -56,8 +55,6 @@ for i in range(PASSES):
         raise SystemExit("xelatex 未产出 PDF")
 
 dst = os.path.join(OUTPDF, PDF_NAME)
-if os.path.exists(dst):
-    os.remove(dst)
 os.replace(os.path.join(D, "_main.pdf"), dst)
 
 # 留一份末遍 log 供 qa_check.py 做"错误块回收"（_main.* 稍后会被清掉）
@@ -88,8 +85,7 @@ io.open(os.path.join(D, "_build_report.txt"), "w", encoding="utf-8").write("\n".
 print("\n".join(rep[:3]))
 
 # ---- 清理 _main.* ----
-k32 = ctypes.windll.kernel32
 for f in glob.glob(os.path.join(D, "_main.*")) + [CONSOLE]:
     if os.path.exists(f):
-        k32.DeleteFileW(f)
+        os.remove(f)
 print("OK ->", dst)

@@ -1074,3 +1074,10 @@ xelatex -interaction=nonstopmode Gorbachev.tex
 - 2023年STEP考试资料.tex：`2b746dbeb1970ad638aa440035906f15c6a0be30`
 - 2024年STEP考试资料.tex：`f85a3acbec8832aea7b39174ac5aae70e0a52f79`
 - 2025年STEP考试资料.tex：`ed1e7071e80323257e0313b614a05e3fdcd48195`
+
+
+## 2026-12-03：X数学推文重复OCR散件首批无损合订及成品目录扁平化
+
+扫描全部散件，识别38组完全一致的Git blob（76份原Markdown）。按既有 format=1 账号JSON格式归并：BuzzFrenzyTV 2份、Diarytells 50份、MaureenNeesp6k 10份、USDescartes 2份、chris_juravich 10份、fpmarin 2份。全部76条保留原账号、日期编号、UTF-8原文、原Git blob SHA，逐条重新计算 Git blob SHA-1 一致；相同正文的独立来源记录未删除。6个账号JSON新建，76份散件移除，净减70文件；剩余散件仍由既有 ocr_text.py 兼容读取，已有两账号JSON、生成TEX、索引及原始资料保持原样。此次非逐题语义去重。
+
+成品目录仅有一份PDF，原样迁至 mathbook/X数学推文合集.pdf，原blob `7a087636273c605e47675c77b9db7333e32461f1` 不变，取消成品目录。build.py 和 _xls_update.py 输出路径同步，build.py 清理改用 os.remove，原质检逻辑保留。未执行编译及脚本；历史绝对路径输入、外部旧链接仍待核验。原文件可由父提交恢复。
