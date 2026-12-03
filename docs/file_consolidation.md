@@ -1096,3 +1096,8 @@ xelatex -interaction=nonstopmode Gorbachev.tex
 ## 2026-12-03：MaureenNeesp6k 账号 OCR 全部无损合订
 
 将剩余159份 Markdown 散件与既有10条合订记录按原始日期编号统一归入 `MaureenNeesp6k.json`（format=1），总计169条，正文共125770 UTF-8字节。159份散件与原树 Git blob SHA-1 及字节长度逐一比对；已有10条也校验原合订 blob 及各记录 Git blob SHA-1；重新解析新 JSON 后169条 SHA-1 全部一致，无编号冲突。删除159份散件，原合订文件就地更新，净减159个文件、1个目录。新合订blob `cc6bd45d0e3daef7399edeb54882dbefbe92e141`。除合订和此审计日志外，其他原文件 blob 保持不变。兼容既有 OCR 读取接口；未执行 LaTeX 编译、数学内容终审或外部旧链接检查。父提交可恢复全部原件。
+
+
+## 2026-12-03：matheorems 账号 OCR 全部无损合订
+
+将161份 Markdown 散件按原日期编号合订为 `matheorems.json`（format=1），正文共102040 UTF-8字节。逐份核验原树 Git blob SHA-1 与 UTF-8 字节长度，重新解析新 JSON 后161条 SHA-1 全部一致，无编号冲突。删除161份散件、新建1份同名合订文件，净减160个文件、取消1个散件目录。新合订blob `2514294d649a95be52d1099e75860e9b77a22372`。除合订和审计日志外其余原文件 blob 保持不变；沿用现有 OCR 读取格式。未执行 LaTeX 编译、逐题数学终审或外部旧链接检查。父提交可恢复全部原件。
