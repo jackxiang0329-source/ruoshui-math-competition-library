@@ -166,3 +166,10 @@ FEMSSISA 第102、103、105轮的6份Markdown原文并入现有赛事历史质�
 | [eight_question_QA.csv](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/e85bf0e293a5daec9c6c399a5196b110239a18fe/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E8%B5%9B%E4%BA%8B%E5%88%86%E5%8D%B7/Romania/ONM/round90/eight_question_QA.csv) | `竞赛试题/2026全球高中数学竞赛/历史批次/赛事分卷/Romania/第90轮_ONM_八题逐题质检.csv` |
 | [progress_50sets.csv](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/e85bf0e293a5daec9c6c399a5196b110239a18fe/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E8%B5%9B%E4%BA%8B%E5%88%86%E5%8D%B7/Romania/ONM/round90/progress_50sets.csv) | `竞赛试题/2026全球高中数学竞赛/历史批次/赛事分卷/Romania/第90轮_ONM_50套进度.csv` |
 | [issues_and_copyright.md](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/e85bf0e293a5daec9c6c399a5196b110239a18fe/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E8%B5%9B%E4%BA%8B%E5%88%86%E5%8D%B7/Romania/ONM/round90/issues_and_copyright.md) | `竞赛试题/2026全球高中数学竞赛/历史批次/赛事分卷/Romania/第90轮_ONM_质检与版权记录.md` |
+
+
+## 2026-12-03：伯克利、哈佛博士资格考试配套资料归并
+
+伯克利8份指南和讲义合订为1份，哈佛4份指南合订为1份、6份命题草稿及待核资料合订为1份。共18份原文合订为3份，净减少15个文件、6个目录。各资料块保留原文件全字节、原类别、固定快照和SHA，场次待核不升级认证；README入口、18条精确来源行号、既有进度记录同步更新。原有图片引用保留，未重新下载图片或编译。历年试题、原版试卷、参考题解及哈佛专题样题本轮不动。
+
+[整理前快照](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/0c77e8006bd01960a57cd01a459b62ced12e01e5)
