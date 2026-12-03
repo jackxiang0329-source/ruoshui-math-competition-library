@@ -118,3 +118,7 @@
 ## 2026-12-03：网络数学 OCR 按账号合订
 
 首批 `sonukg4india2` 的78份 Markdown OCR 正文合订为 `文本/sonukg4india2.json`，以原始文件名为键，保留每条 `git_blob` 和完整 UTF-8 文本，逐条重算原 Git blob SHA 一致。原账号目录取消；索引编号、来源链接、TeX 和 PDF 不变。`生成/ocr_text.py` 提供共享读取入口，`make_content.py` 和 `filter_cn.py` 兼容散件及合订格式，散件优先。历史原件见[合订前快照](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/96ff16d52b835ff3e5ca353d2d2c8b8d700e5c58/%E7%BD%91%E7%BB%9C%E6%95%B0%E5%AD%A6/%E6%95%B0%E5%AD%A6%E7%A4%BE%E4%BA%A4%E5%B9%B3%E5%8F%B0/X%E6%95%B0%E5%AD%A6%E5%B8%96%E5%AD%90%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/mathbook/%E6%96%87%E6%9C%AC/sonukg4india2)。本轮仅做文本存储与读取适配，不重新评价 OCR 数学正确性。
+
+## 2026-12-03：SeriesIntegral OCR 正文继续合订
+
+沿用现行 `ocr_text.py` 读取协议，将 `文本/SeriesIntegral/` 下94份 Markdown 合订为 `文本/SeriesIntegral.json`。保留原文件名、完整正文与 Git blob SHA；逐条重算 SHA-1 及 UTF-8 字节数，94/94 一致。来源编号、索引、TeX、PDF 及其他账号文件不动；内容相同但来源不同的记录亦各自保留。原目录撤销，净减少93个文件、1个目录；本次不评价 OCR 数学正确性，不声明已重新编译。原路径可由[合订前快照](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/481fe1c1e2241cc38246b95466edfb3a93aab6e2/%E7%BD%91%E7%BB%9C%E6%95%B0%E5%AD%A6/%E6%95%B0%E5%AD%A6%E7%A4%BE%E4%BA%A4%E5%B9%B3%E5%8F%B0/X%E6%95%B0%E5%AD%A6%E5%B8%96%E5%AD%90%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/mathbook/%E6%96%87%E6%9C%AC/SeriesIntegral)回溯。
