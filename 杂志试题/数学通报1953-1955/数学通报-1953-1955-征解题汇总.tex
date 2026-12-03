@@ -1,3 +1,177 @@
+% !TeX program = xelatex
+% ============================================================
+% 《数学通报》“数学问题及解答”问题汇编（1953--1955）
+% 原始素材：《数学通报》1953--1955 年各期“数学问题及解答”栏目
+% 编译方式：xelatex 编译两次（生成目录）
+% 模板：elegantbook（沿用哥德巴赫猜想：选论项目模板）
+% 内容：正文直接合订（据原始文本整理）
+% 录入规范：
+%   (1) 短公式（<20 字符）行内 $...$；≥20 字符居中；过长者断行居中。
+%   (2) 引文一律使用中文引号 “ ”；不使用英文半角引号。
+%   (3) 反三角函数统一用 \arcsin / \arccos / \arctan。
+%   (4) 原题残缺者标注“待补”，不臆造内容。
+% ============================================================
+\documentclass[lang=cn,newtx,10pt,scheme=chinese]{elegantbook}
+
+% -------- 书籍信息 --------
+\title{数学通报“数学问题及解答”\\问题汇编}
+\author{《数学通报》“数学问题及解答”栏目\\[4pt]
+        {\normalsize 资料整理：三千弱水\quad AI 辅助：GPT、DeepSeek}}
+\date{2026 年 9 月}
+\subtitle{1953--1955 年现存资料整理稿}
+\version{2.0}
+\extrainfo{\footnotesize 原题著作权归原作者及原出版机构所有；\\
+本稿仅供学习与研究之用。}
+
+% 封面图
+\cover{cover.jpg}
+
+\setcounter{tocdepth}{1}
+
+% 目录压缩：缩小条目间距与字号，尽量控制在一页
+\makeatletter
+\patchcmd{\tableofcontents}{\@starttoc{toc}}{\small\@starttoc{toc}}{}{}
+\makeatother
+\setlength{\cftbeforechapskip}{0pt plus 1pt}
+\setlength{\cftbeforesecskip}{0pt plus 1pt}
+
+% -------- 中文字体（正文宋体、标题黑体）--------
+\setCJKmainfont[BoldFont=SimHei]{SimSun}
+\setCJKsansfont{SimHei}
+
+% -------- 常用数学宏 --------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\diag}{diag}
+
+\allowdisplaybreaks
+
+% ===== 插图支持：TikZ 库 =====
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds,calc,shadows,positioning,fit,
+                patterns,patterns.meta,decorations.pathreplacing,
+                angles,quotes,through,intersections,datavisualization}
+
+% ===== 排版统一规范 =====
+% 1. 定理框蓝色体系
+\definecolor{thmblue}{RGB}{32,120,200}
+\tcbset{
+  thmstyle/.style={
+    common,
+    colframe=thmblue,
+    colback=thmblue!5,
+    colbacktitle=thmblue,
+    overlay unbroken and last={}
+  }
+}
+
+% 2. 公式上下间距
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{3pt plus 1pt minus 1pt}%
+}
+
+% 3. 行距
+\linespread{1.3}
+
+% 4. 分页参数
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=10000
+
+% 5. 标题层级：年份章 > 期次节 > 题目小节
+\usepackage{titlesec}
+\titleformat{\section}[hang]{\bfseries\large\color{structurecolor}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 1pt}{4pt plus 1pt}
+\titleformat{name=\subsection,numberless}[hang]
+  {\bfseries\color{structurecolor}}{}{0pt}{}
+\titlespacing*{name=\subsection,numberless}{0pt}{7pt plus 2pt}{2pt plus 1pt}
+
+% 6. 放宽行宽
+\setlength{\emergencystretch}{3em}
+
+% 7. 封面主标题字号
+\makeatletter
+\patchcmd{\maketitle}{\Huge}{\LARGE}{}{}
+\makeatother
+
+\urlstyle{rm}
+
+% 10. 水印（仅正文页显示）
+\usepackage{draftwatermark}
+\SetWatermarkText{}
+\SetWatermarkAngle{50}
+\SetWatermarkScale{0.32}
+\SetWatermarkLightness{0.9}
+
+% 9. 小题列表（编号竖向对齐）
+\usepackage{enumitem}
+
+% 8. 页眉（仅章节/节名）与页脚（公众号 + 页码）
+\renewcommand{\chaptername}{第 \thechapter 章}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\; #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{#1}{}}
+\fancyhead[ER]{\color{main}\nouppercase\leftmark}
+\fancyhead[OL]{\color{main}\nouppercase\rightmark}
+\fancyfoot[C]{\footnotesize 公众号：三千弱水杂谈}
+\fancyfoot[LE,RO]{\thepage}
+\fancyfoot[RE,LO]{}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+\maketitle
+\frontmatter
+
+\chapter*{整理说明}
+\addcontentsline{toc}{chapter}{整理说明}
+
+本书系《数学通报》1953 年至 1955 年“数学问题及解答”栏目所刊问题的整理稿，按年份与期次编排：年份为章，期次为节，共 33 个期次单元，另附统计。内容包括代数、几何、三角、数论、组合与数学游戏等，既有初等的巧思，也有需要一定技巧的证明题，大体反映了那个年代数学爱好者的问题趣味与训练路数。
+
+需要特别说明的是，本稿据现存扫描件整理，\textbf{并非严格意义上的“全部问题汇编”}。原稿中“第六次问题答案公布”等处存在重复录入，已按题号去重（计 3 道），实收 213 题；少数题目（第 40、103、180、184--186、213 题）原文残缺或仅有存目，正文中已标注“待补”，留待据原刊补齐；部分题目原刊配有插图（如三平方格、方格路径图、几何构形图等），因扫描件不清暂未录入，正文中保留了“右图”“图中”等原题表述。
+
+整理时以原题文字为准，仅作必要的排版规范化：算式改写为通行数学记号，统一标点、引号与函数记号，补全明显残缺的符号。限于学力与资料条件，个别题目仍可能有误读或识别不当之处。
+
+本书的录入、识别与整理工作主要由人工智能（AI）辅助完成，人工只做了大概抽检，未能逐题精校。旧刊文字模糊、符号写法与今不同，识别与转写难免存在疏漏。恳请各位读者在发现任何错误时，通过公众号「三千弱水杂谈」留言指正，以便后续修订更正，不胜感激。
+
+\begin{center}
+\includegraphics[width=0.24\textwidth]{三千弱水杂谈公众号.jpg}\\
+{\small 公众号：三千弱水杂谈}
+\end{center}
+
+\begin{flushright}
+资料整理：三千弱水\\
+AI 辅助：GPT、DeepSeek\\
+2026 年 9 月
+\end{flushright}
+
+\cleardoublepage
+\pagestyle{plain}
+\tableofcontents
+
+\mainmatter
+\SetWatermarkText{公众号：三千弱水杂谈}
+\pagestyle{fancy}
+
+% ============================================================
+% 合订正文
+% ============================================================
 \chapter{年份待考期次}
 
 \section*{第一期（年份待考）}
@@ -2331,3 +2505,6 @@ a^{n+2}+(a+1)^{2n+1}
 \end{center}
 
 **实收共计：213题（已去重）**
+
+
+\end{document}

@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
 """中文与公式质检：标点、错漏、括号平衡、公式异常。"""
 import io, re
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent
 
-S = io.open(r"C:\MathTrans\content.tex", encoding="utf-8").read()
+S = io.open(ROOT / "数学通报-1953-1955-征解题汇总.tex", encoding="utf-8").read().split(r"\mainmatter", 1)[-1]
 lines = S.split("\n")
-out = io.open(r"C:\MathTrans\_qc.txt", "w", encoding="utf-8")
+out = io.open(ROOT / "_qc.txt", "w", encoding="utf-8")
 
 # 统计
 out.write("=== 概览 ===\n")

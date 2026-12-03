@@ -1,35 +1,21 @@
 # -*- coding: utf-8 -*-
-"""编译流程：复制主文件为 _main.tex -> xelatex 两遍 -> 重命名回中文名 -> 清理。"""
-import os, shutil, subprocess, glob, ctypes, io
+"""编译合订主文件，两遍成功后更新同名 PDF。"""
+from pathlib import Path
+import subprocess
+import tempfile
+import shutil
 
-D = r"C:\MathTrans"
-MAIN = os.path.join(D, "数学通报1953-1955.tex")
-TMP = os.path.join(D, "_main.tex")
-PDF = os.path.join(D, "数学通报1953-1955.pdf")
-
-shutil.copy2(MAIN, TMP)
-os.chdir(D)
-for _ in range(2):
-    r = subprocess.run(["xelatex", "-interaction=nonstopmode", "-halt-on-error",
-                        "_main.tex"], capture_output=True, text=True, encoding="utf-8", errors="replace")
-    if r.returncode != 0:
-        print(r.stdout[-4000:])
-        raise SystemExit("xelatex 失败")
-if os.path.exists(PDF):
-    os.remove(PDF)
-os.replace(os.path.join(D, "_main.pdf"), PDF)
-
-# 日志质检
-log = io.open(os.path.join(D, "_main.log"), encoding="utf-8", errors="replace").read()
-errs = [l for l in log.split("\n") if l.startswith("!")]
-miss = [l for l in log.split("\n") if "Missing character" in l]
-over = [l for l in log.split("\n") if "Overfull" in l]
-print("错误:%d 缺字:%d Overfull:%d" % (len(errs), len(miss), len(over)))
-for l in (errs + miss + over)[:30]:
-    print("  ", l.strip()[:160])
-
-# 清理 _main.*（用 DeleteFileW 永久删除）
-k32 = ctypes.windll.kernel32
-for f in glob.glob(os.path.join(D, "_main.*")):
-    k32.DeleteFileW(f)
+ROOT = Path(__file__).resolve().parent
+MAIN = ROOT / "数学通报-1953-1955-征解题汇总.tex"
+PDF = ROOT / "数学通报-1953-1955-征解题汇总.pdf"
+with tempfile.TemporaryDirectory(prefix="tongbao-") as tmp:
+    for _ in range(2):
+        subprocess.run(["xelatex", "-interaction=nonstopmode", "-halt-on-error", "-jobname=tongbao", "-output-directory=" + tmp, str(MAIN)], cwd=ROOT, check=True)
+    log = (Path(tmp) / "tongbao.log").read_text(encoding="utf-8", errors="replace")
+    for label, pattern in [("错误", "!"), ("缺字", "Missing character"), ("Overfull", "Overfull")]:
+        lines = [line for line in log.splitlines() if (line.startswith(pattern) if pattern == "!" else pattern in line)]
+        print(label, len(lines))
+        for line in lines[:10]:
+            print(line)
+    shutil.copyfile(Path(tmp) / "tongbao.pdf", PDF)
 print("OK ->", PDF)

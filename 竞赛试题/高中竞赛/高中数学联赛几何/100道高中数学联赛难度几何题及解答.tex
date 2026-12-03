@@ -1,3 +1,163 @@
+% !TeX program = xelatex
+% ============================================================
+% 《100道高联难度几何题解答》
+% 原书: 高中联赛难度几何100题及其解答（文武光华数学工作室 田开斌）
+% 编译方式: xelatex 编译两次
+% 模板: elegantbook（沿用哥德巴赫猜想：选论项目模板）
+% 内容: 已直接合订（OCR 识别 + 翻译整理）
+% ============================================================
+\documentclass[lang=cn,newtx,10pt,scheme=chinese]{elegantbook}
+
+% -------- 书籍信息 --------
+\title{100道高联难度几何题解答}
+\author{文武光华数学工作室\,田开斌\\[6pt] AI 整理：三千弱水}
+\date{2026 年 9 月}
+\version{1.0}
+\extrainfo{\footnotesize 几何是数学之魂，\\(Geometry is the soul of mathematics.)}
+
+\setcounter{tocdepth}{1}
+% 题目小节进入目录，但不显示自动编号（标题本身已含“第 X 题”）
+\setcounter{secnumdepth}{-1}
+
+% -------- 全书水印 --------
+\usepackage{draftwatermark}
+\SetWatermarkText{公众号：三千弱水杂谈}
+\SetWatermarkFontSize{40pt}
+\SetWatermarkAngle{45}
+\SetWatermarkLightness{0.85}
+
+\logo{logo-blue.png}
+\cover{cover.jpg}
+
+% 修改标题页的橙色带
+\definecolor{customcolor}{RGB}{32,178,170}
+\colorlet{coverlinecolor}{customcolor}
+
+% -------- 常用数学宏 --------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+
+% 几何记号
+\newcommand{\ang}[1]{\angle #1}
+\newcommand{\seg}[1]{\overline{#1}}
+\newcommand{\tri}[1]{\triangle #1}
+\newcommand{\para}{\parallel}
+\newcommand{\bigO}{\odot}
+\newcommand{\arc}[1]{\overset{\frown}{#1}}
+
+% 补定义证明结束符（amsthm 未提供时兜底）
+\AtBeginDocument{\providecommand{\qed}{\hfill\ensuremath{\square}}}
+
+\allowdisplaybreaks
+
+% ===== 插图支持：TikZ 库 =====
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds,calc,shadows,positioning,fit,
+                patterns,patterns.meta,decorations.pathreplacing,
+                angles,quotes,through,intersections,datavisualization}
+
+% ===== 排版统一规范 =====
+% 引理框改为蓝色体系、去掉 ♥ 图标（覆盖 elegantbook 的 thmstyle）
+\definecolor{thmblue}{RGB}{32,120,200}
+\tcbset{
+  thmstyle/.style={
+    common,
+    colframe=thmblue,
+    colback=thmblue!5,
+    colbacktitle=thmblue,
+    overlay unbroken and last={}
+  }
+}
+
+% 公式上下间距统一
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{3pt plus 1pt}%
+}
+
+% 正文行距约 1.2 倍
+\linespread{1.2}
+
+% 分页参数：减少孤行孤页
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=10000
+
+% 题目标题字号调小
+\usepackage{titlesec}
+\titleformat{\section}[hang]{\bfseries}{
+  \large\bfseries{\color{structurecolor}\thesection}\enspace}{1pt}{%
+  \color{structurecolor}\large\bfseries\filright}
+% 无编号小节（本书 100 道题目即采用此格式）
+\titleformat{name=\section,numberless}[hang]{\bfseries}{}{0pt}{%
+  \color{structurecolor}\large\bfseries\filright}
+\titlespacing*{\section}{0pt}{3pt plus 1pt minus 1pt}{3pt plus 1pt minus 1pt}
+
+% 紧缩 center/list 等环境的上下留白，减少题目与图之间的空白
+\AtBeginDocument{%
+  \setlength{\topsep}{3pt plus 1pt minus 1pt}%
+  \setlength{\partopsep}{0pt plus 0pt minus 0pt}%
+  \setlength{\parskip}{2pt plus 1pt minus 1pt}%
+}
+
+% 允许轻微放宽行宽，减少行内公式溢出
+\setlength{\emergencystretch}{3em}
+
+% 封面主标题字号调小
+\makeatletter
+\patchcmd{\maketitle}{\Huge}{\LARGE}{}{}
+\makeatother
+
+% URL 用罗马字体
+\urlstyle{rm}
+
+% 页眉与章标题编号
+\renewcommand{\chaptername}{第 \thechapter 章}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\; #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{#1}{}}
+\fancyhead[ER]{\color{main}\nouppercase\leftmark}
+\fancyhead[OL]{\color{main}\nouppercase\rightmark}
+
+\begin{document}
+
+\maketitle
+\frontmatter
+
+\chapter*{前言}
+\addcontentsline{toc}{chapter}{前言}
+
+大约十年前，我在网上看到这份《高中联赛难度几何 100 题及其解答》，当时便觉得这是一份难得的好材料，一直想用 \LaTeX{} 重新排版；然而一百道题的录排与绘图工作量太大，只能一搁再搁。如今有了 AI 的加持，这个搁置多年的项目终于重新启动。
+
+本书共 100 道平面几何题，难度相当于全国高中数学联赛（高联）二试水平，题型以证明为主，涵盖三角形、圆、四边形与完全四边形等常见构型。所用方法兼顾经典与技巧：既有西姆松线、九点圆、根轴与蒙日定理、托勒密定理、牛顿线、帕斯卡定理、塞瓦与梅涅劳斯定理等常规工具，也有反演、位似、调和点列、陪位中线等进阶手法，并涉及内心、旁心、垂心、外心与混切圆等专题。部分题目附有出处，包括中国国家队集训题、全俄数学奥林匹克、越南与保加利亚国家队选拔题、IMO 预选题及短名单题等。
+
+全书每题独立成页，含题面图与证明图，目录可按小主题检索。所有图形均依据题设精确构造，并对结论逐题做过数值校验；原稿扫描不清或疑有讹误之处已按数学自洽性修正，重要修正以“译注”标出。原书第 57 题因扫描件缺页无从辨认，为存“百题”之数，自 AoPS 论坛选入一道难度相当的经典题替补，该题页脚已作说明。
+
+本书的录入、翻译与绘图主要由 AI 完成，人工只做了大概抽检，因此个别文字、图形标注或推理细节仍可能有误，欢迎通过公众号「三千弱水杂谈」留言指正。
+
+\begin{center}
+\includegraphics[width=0.32\textwidth]{三千弱水杂谈公众号.jpg}\\
+{\small 公众号：三千弱水杂谈}
+\end{center}
+
+\begin{flushright}
+整理：三千弱水\\
+2026 年 9 月
+\end{flushright}
+
+\tableofcontents
+
+\mainmatter
+
+% ============================================================
+% 合订正文
+% ============================================================
 %% ============================================================
 %% 《100道高联难度几何题解答》正文
 %% ============================================================
@@ -10242,3 +10402,6 @@ AF\cdot\sin\angle OAE+AE\cdot\sin\angle OAF
 \end{ptblsol}
 
 
+
+
+\end{document}

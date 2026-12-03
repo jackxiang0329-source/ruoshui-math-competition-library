@@ -1,8 +1,11 @@
 # -*- coding: utf-8 -*-
 """为 md 定稿中“有图无题”的题目补回题面文字（取自原始 txt，转 LaTeX）。"""
 import io, re
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent
 
-SRC = r"C:\MathTrans\数学通报1953-1955_v2.md"
+SRC = ROOT / "历史校勘稿.md"
+DST = ROOT / "补题候选稿.md"
 
 TEXT = {
 27: [r"在矩形弹子台上有二球 \(A\) 与 \(B\)，今欲将 \(A\) 球打出，使 \(A\) 球与弹子台四边相碰，然后击中 \(B\) 球，问应把 \(A\) 球向什么方向打出？"],
@@ -59,7 +62,7 @@ def main():
                     out.append(t)
                 done.append(num)
         i += 1
-    io.open(SRC, "w", encoding="utf-8").write("\n".join(out))
+    io.open(DST, "w", encoding="utf-8").write("\n".join(out))
     print("已补题面:", done)
 
 

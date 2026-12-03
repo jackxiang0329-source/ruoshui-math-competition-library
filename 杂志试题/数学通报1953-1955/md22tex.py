@@ -1,15 +1,17 @@
 # -*- coding: utf-8 -*-
-"""把重排定稿（Markdown，公式已为 LaTeX）转换为 content.tex。
+"""把重排定稿（Markdown，公式已为 LaTeX）转换为独立候选正文，不覆盖正式主文件。
 
 规则：# 章（年份）-> \chapter；## 期次 -> \section*（入目录）；
 **问题N** -> \subsection*；公式块 \[...\] 原样保留；表格 -> tabular；
 “整理说明”与手写“目录”跳过（由主文件负责）。
 """
 import io, re
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent
 
-SRC = r"C:\MathTrans\数学通报1953-1955_v2.md"
-DST = r"C:\MathTrans\content.tex"
-LOG = r"C:\MathTrans\md22tex_log.txt"
+SRC = ROOT / "历史校勘稿.md"
+DST = ROOT / "转换候选正文.tex"
+LOG = ROOT / "md22tex_log.txt"
 
 
 def fix_array(txt):
