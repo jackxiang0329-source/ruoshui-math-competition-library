@@ -555,3 +555,11 @@ FEMSSISA 第102、103、105轮的6份Markdown原文并入现有赛事历史质�
 - [补充卷/2026-CEMC-Fermat-Grade11/quality-audit.json](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/26345367bdb43f7469bce4cb43ea5c57c0beedc6/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E8%A1%A5%E5%85%85%E5%8D%B7/2026-CEMC-Fermat-Grade11/quality-audit.json) → `竞赛试题/2026全球高中数学竞赛/补充卷/第41轮_CEMC_Fermat_编译质检.json`（原blob迁移）。
 - [补充卷/2026-CEMC-Fermat-Grade11/round41-summary.md](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/26345367bdb43f7469bce4cb43ea5c57c0beedc6/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E8%A1%A5%E5%85%85%E5%8D%B7/2026-CEMC-Fermat-Grade11/round41-summary.md) → `竞赛试题/2026全球高中数学竞赛/补充卷/README.md`（原说明合订）。
 - [补充卷/2026-CEMC-Fermat-Grade11/source-and-copyright.md](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/26345367bdb43f7469bce4cb43ea5c57c0beedc6/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E8%A1%A5%E5%85%85%E5%8D%B7/2026-CEMC-Fermat-Grade11/source-and-copyright.md) → `竞赛试题/2026全球高中数学竞赛/补充卷/README.md`（原说明合订）。
+
+
+## 2026-12-03：日期批次机器可读审计合订与早期摘要归并
+
+2026-11-06、07、08三日期的41份JSON与TXT合订为3份 `历史审计与校验档案.json`，保留原文件名、Git blob、字节数、原始全文及JSON解析数据；历史质检记录链接改指合订档案。第28轮交付摘要和第30轮南非审计摘要合入既有记录，候选卷CSV统一轮次前缀且原blob不变。独立数学正文、CSV及编译源码不改动，不重新编译。旧文件由基线 `b3a9969956ae1b26008e94940f58c4cae80ecd56` 恢复。净减少40个文件。
+- `竞赛试题/2026全球高中数学竞赛/第28轮_交付摘要.md` → `竞赛试题/2026全球高中数学竞赛/第28轮_来源与疑题日志.md`。
+- `竞赛试题/2026全球高中数学竞赛/历史批次/早期赛事与台账/第30轮_南非60题审计摘要.md` → `竞赛试题/2026全球高中数学竞赛/历史批次/早期赛事与台账/历史质检记录.md`。
+- `竞赛试题/2026全球高中数学竞赛/全球高中竞赛候选卷登记_第28轮.csv` → `竞赛试题/2026全球高中数学竞赛/第28轮_全球高中竞赛候选卷登记.csv`。
