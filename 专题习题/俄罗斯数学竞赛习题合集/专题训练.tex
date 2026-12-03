@@ -1,0 +1,639 @@
+\chapter{线性代数}
+
+\begin{enumerate}[label=\arabic*., leftmargin=*, start=1]
+
+\item 计算行列式 $\begin{vmatrix}\alpha&\beta&1\\1&\alpha&\beta\\\beta&1&\alpha\end{vmatrix}$，其中 $\alpha,\beta$ 是方程 $x^2+px+q=0$ 的根。
+
+\textbf{解.} 将第一行加上其余两行，利用韦达定理：
+\[
+\begin{vmatrix}\alpha&\beta&1\\1&\alpha&\beta\\\beta&1&\alpha\end{vmatrix}
+=(1-p)\begin{vmatrix}1&1&1\\1&\alpha&\beta\\\beta&1&\alpha\end{vmatrix}
+=(1-p)(\alpha^2-\beta-\alpha+\beta^2+1-\alpha\beta)
+=(1-p)\bigl((\alpha+\beta)^2-3\alpha\beta+p+1\bigr)
+=(1-p)(p^2-3q+p+1)=-p^3+3pq-3q+1.
+\]
+
+\answer{$-p^3+3pq-3q+1$}
+
+\item 证明：若 $n$ 阶矩阵 $A$ 满足 $A^2=A$，则矩阵 $B=2A-E$ 满足 $B^2=E$。求 $|A|$ 与 $|B|$。
+
+\textbf{解.} $B^2=(2A-E)^2=4A^2-4A+E=4A-4A+E=E$。
+由 $|A|^2=|A|$ 得 $|A|=0$ 或 $|A|=1$；由 $|B|^2=1$ 得 $|B|=\pm1$。
+
+\answer{$|A|\in\{0,1\},\;|B|=\pm1$}
+
+\item 设 $A=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$，计算 $A^{2009}$。
+
+\textbf{解.} $A^2=-E$，故 $A^{2009}=A^{2008}A=(A^2)^{1004}A=(-E)^{1004}A=A$。
+
+\answer{$A$}
+
+\item 求 $\begin{pmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{pmatrix}^n\;(n\in\N)$。
+
+\textbf{解.} 由数学归纳法可得该 $n$ 次幂为旋转角 $n\varphi$ 的旋转矩阵。
+
+\answer{$\begin{pmatrix}\cos n\varphi&-\sin n\varphi\\\sin n\varphi&\cos n\varphi\end{pmatrix}$}
+
+\item 解方程组
+$\begin{cases}3x+4y+5z=a,\\4x+5y+6z=b,\\5x+6y+7z=c.\end{cases}$
+
+\textbf{解.} 高斯消元得相容条件 $b=\dfrac{a+c}{2}$，此时通解为
+$\bigl(t-5a+4b,\;4a-3b-2t,\;t\bigr),\;t\in\R$。
+
+\answer{当 $b=\dfrac{a+c}{2}$ 时有无穷多解，形式如上}
+
+\item 计算行列式 $\begin{vmatrix}\alpha&\beta&\gamma\\\beta&\gamma&\alpha\\\gamma&\alpha&\beta\end{vmatrix}$，其中 $\alpha,\beta,\gamma$ 是方程 $x^3+px^2+qx+r=0$ 的根。
+
+\hint{利用首一三次方程的韦达定理：$\alpha+\beta+\gamma=-p,\;\alpha\beta+\beta\gamma+\gamma\alpha=q,\;\alpha\beta\gamma=-r$。}
+
+\answer{$p(p^2-3q)$}
+
+\item 计算行列式
+$\begin{vmatrix}1&2&3&4&\cdots&n\\-1&0&3&4&\cdots&n\\-1&-2&0&4&\cdots&n\\\vdots&\vdots&\vdots&\vdots&\ddots&\vdots\\-1&-2&-3&-4&\cdots&n\end{vmatrix}$。
+
+\hint{将第一行加到其余各行。}
+
+\answer{$n!$}
+
+\item 计算 $\begin{pmatrix}2&1&0\\0&1&0\\0&0&2\end{pmatrix}^{100}$。
+
+\hint{先算前几次幂，归纳规律。}
+
+\answer{$\begin{pmatrix}2^{100}&2^{100}-1&0\\0&1&0\\0&0&2^{100}\end{pmatrix}$}
+
+\item 求使等式 $\dfrac1{2^n}\begin{pmatrix}\sqrt3&-1\\1&\sqrt3\end{pmatrix}^n=\begin{pmatrix}1&0\\0&1\end{pmatrix}$ 成立的最小自然数 $n$。
+
+\hint{利用第 4 题（旋转矩阵）。}
+
+\answer{$n=12$}
+
+\item 求所有使向量 $\begin{pmatrix}1\\0\end{pmatrix}$ 为其特征向量的矩阵。
+
+\answer{$\begin{pmatrix}\lambda&a\\0&b\end{pmatrix},\;\lambda,a,b\in\R,\;\lambda\ne0$}
+
+\item 解方程组
+$\begin{cases}2xy+yz=27,\\3yz-2xz=25,\\xz-xy=4.\end{cases}$
+
+\hint{作变量代换，化为线性方程组。}
+
+\answer{$(2,3,5),\;(-2,-3,-5)$}
+\end{enumerate}
+
+\chapter{向量}
+
+\begin{enumerate}[label=\arabic*., leftmargin=*, start=1]
+
+\item 证明：若 $M$ 为 $\triangle ABC$ 的重心，则 $\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}=\vec0$。
+
+\hint{利用重心性质，把中线用三角形的两条边向量表示。}
+
+\item 判断 $\triangle ABC$ 的形状，若：
+1) $\overrightarrow{AB}\cdot\overrightarrow{AC}=\overrightarrow{AC}^{\,2}$；
+2) $\overrightarrow{AB}\cdot\overrightarrow{AC}+\overrightarrow{AC}^{\,2}=0$；
+3) $\overrightarrow{AC}\cdot\overrightarrow{BC}+\overrightarrow{AB}\cdot\overrightarrow{BC}=0$。
+
+\textbf{解.}
+1) 由 $\overrightarrow{AC}\cdot(\overrightarrow{AB}-\overrightarrow{AC})=0$ 得 $\overrightarrow{AC}\cdot\overrightarrow{CB}=0$，即 $CB\perp AC$，为直角三角形；
+2) $\overrightarrow{AC}\cdot(\overrightarrow{AB}+\overrightarrow{AC})=0$，即 $\overrightarrow{AC}\cdot\overrightarrow{AM}=0$（$AM$ 为中线），故 $\angle A>\dfrac{\pi}{2}$，为钝角三角形；
+3) $\overrightarrow{BC}\cdot(\overrightarrow{AC}+\overrightarrow{AB})=0$，即 $\overrightarrow{BC}\cdot\overrightarrow{AM}=0$，故 $AC=AB$，为等腰三角形。
+
+\item 已知 $|\vec a|=|\vec b|=|\vec c|=2$ 且 $\vec a+\vec b+\vec c=\vec0$。证明：
+1) 这些向量中没有任何两两共线；
+2) 计算 $A=\vec a\cdot\vec b+\vec b\cdot\vec c+\vec c\cdot\vec a$。
+
+\textbf{解.}
+1) 反证：若 $\vec b=\lambda\vec a$，则 $|\vec b|=|\lambda||\vec a|$ 推出 $\lambda=\pm1$；$\lambda=1$ 时 $\vec c=-2\vec a$ 与 $|\vec c|=2$ 矛盾；$\lambda=-1$ 时 $\vec c=\vec0$ 矛盾。
+2) 由 $(\vec a+\vec b+\vec c)^2=0$ 得 $12+2A=0$，故 $A=-6$。
+
+\answer{2) $-6$}
+
+\item 已知正三角形边长 $a=1$，求 $m=\overrightarrow{AB}\cdot\overrightarrow{BC}+\overrightarrow{BC}\cdot\overrightarrow{CA}+\overrightarrow{CA}\cdot\overrightarrow{AB}$。
+
+\answer{$m=-1.5$}
+
+\item 在 $\triangle ABC$ 中 $BC=5,\;CA=6,\;AB=7$，求 $\overrightarrow{AB}\cdot\overrightarrow{BC}$。
+
+\hint{利用 $|\overrightarrow{AC}|^2=\overrightarrow{AC}^{\,2}$。}
+
+\answer{$-19$}
+
+\item 向量 $\overrightarrow{AB}=(4,2,-1)$、$\overrightarrow{AC}=(2,-2,0)$ 为 $\triangle ABC$ 的两边。求与高 $BD$ 重合的向量 $\overrightarrow{BD}$ 的坐标与长度。
+
+\textbf{解.} 设 $\overrightarrow{BD}=a\overrightarrow{AC}-\overrightarrow{AB}$，由 $\overrightarrow{BD}\perp\overrightarrow{AC}$ 得
+$a=\dfrac{\overrightarrow{AB}\cdot\overrightarrow{AC}}{|\overrightarrow{AC}|^2}=\dfrac12$。故
+$\overrightarrow{BD}=\dfrac12\overrightarrow{AC}-\overrightarrow{AB}=(-3,0,1)$，长度 $|\overrightarrow{BD}|=\sqrt{10}$。
+
+\item 设 $\overrightarrow{AB}=\vec c,\;\overrightarrow{AC}=\vec b$ 为 $\triangle ABC$ 的两边。把下列向量按基 $\vec b,\vec c$ 分解：
+1) $\overrightarrow{BD}$（高）；2) $\overrightarrow{AM}$（角平分线）。
+
+\textbf{解.}
+1) $\overrightarrow{BD}=a\vec b-\vec c$，其中 $a=\dfrac{\vec c\cdot\vec b}{b^2}$（见上题）；
+2) 由角平分线性质 $\overrightarrow{BM}=\lambda\overrightarrow{MC}$，$\lambda=\dfrac{|\vec c|}{|\vec b|}$，故
+$\overrightarrow{BM}=\dfrac{\vec b-\vec c}{b+c}\cdot c$，从而
+$\overrightarrow{AM}=\overrightarrow{AB}+\overrightarrow{BM}=\dfrac{c\vec b+b\vec c}{b+c}$。
+
+\item 在 $\triangle ABC$ 中中线 $AM$ 与 $BN$ 垂直。证明 $\cos\angle C\ge\dfrac45$。
+
+\textbf{解.} 设 $\overrightarrow{CA}=\vec b,\;\overrightarrow{CB}=\vec a$，则
+$\overrightarrow{AM}=\dfrac{\vec a}{2}-\vec b,\;\overrightarrow{BN}=\dfrac{\vec b}{2}-\vec a$。
+由垂直得 $\overrightarrow{AM}\cdot\overrightarrow{BN}=0$，即
+$5\vec a\cdot\vec b-2(|\vec a|^2+|\vec b|^2)=0$，故
+$\vec a\cdot\vec b=0.4(|\vec a|^2+|\vec b|^2)$。
+于是
+\[
+\cos\angle C=0.4\Bigl(\frac{a}{b}+\frac{b}{a}\Bigr)\ge0.8=\frac45
+\]
+（因 $x+x^{-1}\ge2$）。
+
+\item 设 $O$ 为 $\triangle ABC$ 的外心。证明
+$\overrightarrow{OA}\sin2A+\overrightarrow{OB}\sin2B+\overrightarrow{OC}\sin2C=\vec0$。
+
+\textbf{解.} 记左端为 $\vec x$。因 $OA=OB=OC=R$，且 $(\overrightarrow{OA}\wedge\overrightarrow{OB})=2C$ 等，
+计算 $\vec x\cdot\overrightarrow{OA}=R^2(\sin2A+\sin2B\cos2C+\sin2C\cos2B)
+=R^2(\sin2A+\sin2(B+C))=R^2(\sin2A+\sin(2\pi-2A))=0$。
+同理 $\vec x\cdot\overrightarrow{OB}=0$。取 $\overrightarrow{OA},\overrightarrow{OB}$ 为基，则
+$\vec x=\alpha\overrightarrow{OA}+\beta\overrightarrow{OB}$，由正交性得齐次方程组，其系数行列式 $\sin^22C>0$（当 $C\ne\pi/2$），故 $\alpha=\beta=0$。$C=\pi/2$ 时亦直接验证成立。
+
+\item 设 $D$ 为顶点、$ABC$ 为棱锥 $DABC$ 底面。证明
+$AB^2+CD^2=AC^2+BD^2$ 当且仅当 $AD\perp BC$。
+
+\textbf{解.} 取基 $\overrightarrow{DA}=\vec a,\;\overrightarrow{DB}=\vec b,\;\overrightarrow{DC}=\vec c$。
+由 $AB^2+CD^2=AC^2+BD^2$ 及 $\overrightarrow{AB}=\vec b-\vec a,\;\overrightarrow{AC}=\vec c-\vec a$ 推得
+$\vec a\cdot\vec b=\vec a\cdot\vec c$，即 $\vec a\cdot(\vec b-\vec c)=0$，亦即 $\overrightarrow{DA}\perp\overrightarrow{CB}$。反向同理。
+
+\item 在平行四边形 $ABCD$ 中，$M,N$ 分别为 $BC,CD$ 的中点，且 $AM=6,\;AN=8$。
+当 $\alpha=\angle(\overrightarrow{AM},\overrightarrow{AN})$ 取何值时面积最大？求此时边长。
+
+\textbf{解.} 用 $\overrightarrow{AM},\overrightarrow{AN}$ 表示 $\overrightarrow{AB},\overrightarrow{AD}$ 可得
+$[\overrightarrow{AB}\times\overrightarrow{AD}]=\dfrac43[\overrightarrow{AM}\times\overrightarrow{AN}]$，故当
+$\alpha=\dfrac{\pi}{2}$ 时面积最大：$S_{\max}=64$；
+边长 $|\overrightarrow{AB}|=\dfrac{2\sqrt{53}}{3},\;|\overrightarrow{AD}|=\dfrac{4\sqrt{141}}{3}$。
+
+\answer{$\alpha=\dfrac{\pi}{2},\;S_{\max}=64$}
+\end{enumerate}
+
+\chapter{解析几何}
+
+\begin{enumerate}[label=\arabic*., leftmargin=*, start=1]
+
+\item 求两平行平面 $x+2y-2z+1=0$ 与 $x+2y-2z+9=0$ 之间的距离。
+
+\answer{$\dfrac{8}{3}$}
+
+\item 过点 $M(1,2,-1)$ 作与 $\dfrac{x}{2}=\dfrac{y}{-3}=\dfrac{z}{4}$ 平行的直线，求其方程。
+
+\answer{$\dfrac{x-1}{2}=\dfrac{y-2}{-3}=\dfrac{z+1}{4}$}
+
+\item 求直线 $\dfrac{x-1}{2}=\dfrac{y+1}{1}=\dfrac{z+3}{-3}$ 与
+$\begin{cases}x=t-1,\\y=2t+1,\\z=t\end{cases}$ 之间的距离。
+
+\hint{两直线方向向量均为 $(2,1,-3)\wedge(1,2,1)$ 的叉积方向，先判定是否平行/异面。}
+
+\item 求直线 $\dfrac{x}{2}=\dfrac{y-1}{1}=\dfrac{z+3}{-1}$ 与平面 $x+2y+3z=0$ 之间的距离。
+
+\hint{直线方向 $\vec s=(2,1,-1)$ 与法向量 $\vec n=(1,2,3)$ 满足 $\vec s\cdot\vec n=0$，即直线平行于平面；取线上一点求其到平面的距离。}
+
+\answer{$\dfrac{2}{\sqrt{14}}$}
+
+\item 求过点 $(1,1,-1)$ 且垂直于平面 $2x-y+z=0$ 与 $x+y-z+1=0$ 的平面方程。
+
+\hint{所求平面的法向量平行于两已知平面法向量的叉积。}
+
+\item 求过三点 $(1,1,1),(2,0,1),(0,1,2)$ 的平面方程。
+
+\answer{$x+y-z-1=0$}
+
+\item 球 $(x-2)^2+(y-1)^2+(z-3)^2=14$ 与平面 $x+2y+2z+5=0$ 的位置关系如何？球心到平面距离多少？
+
+\textbf{解.} 球心 $(2,1,3)$，半径 $R=\sqrt{14}$。距离
+$d=\dfrac{|2+2+6+5|}{\sqrt{1+4+4}}=\dfrac{15}{3}=5$？重新代入：
+$|2\cdot1+2\cdot1+2\cdot3+5|=|2+2+6+5|=15$，故 $d=5$。
+因 $5>R=\sqrt{14}$，平面与球不相交，球心到平面距离为 $5$。
+
+\answer{球心到平面距离 $5$；因 $5>\sqrt{14}$，平面在球外，不相交}
+
+\item 求球心为已知平面某点向指定平面所作垂线的垂足、且过给定三点的球面方程（略，详见原题）。
+
+\item 求两直线 $\dfrac{x-1}{1}=\dfrac{y+1}{2}=\dfrac{z-3}{1}$ 与 $\dfrac{x}{2}=\dfrac{y}{3}=\dfrac{z}{1}$ 的夹角。
+
+\answer{$\arccos\dfrac{9}{\sqrt{6}\sqrt{14}}$}
+
+\item 求直线 $x=t,\;y=2t,\;z=3t$ 与 $x=t,\;y=3t,\;z=-2t$ 的夹角。
+
+\answer{$\arccos\dfrac{2}{\sqrt{14}}$}
+
+\item 求直线 $x-1=y+2=z-3$ 与 $x=y=z$ 的夹角。
+
+\hint{两直线方向向量均为 $(1,1,1)$，故夹角为 $0$。}
+
+\item 在单位立方体中求不同体对角线之间的夹角。
+
+\answer{$\arccos\dfrac13$}
+
+\item 求过原点且垂直于过 $M_1(x_1,y_1,z_1),M_2(x_2,y_2,z_2)$ 两点的直线的平面的法向量。
+
+\hint{所求法向量垂直于 $\overrightarrow{M_1M_2}$。}
+
+\item 直线与球面相交的条件是什么？
+
+\hint{球心到直线的距离不大于半径。}
+
+\item 球面与三个坐标平面均相切，球心在第一卦限，且到某平面距离为给定值，求其半径。
+
+\item 直线 $\dfrac{x-1}{1}=\dfrac{y-1}{2}=\dfrac{z-1}{3}$ 关于平面 $x+y+z=14$ 对称的点坐标。
+
+\hint{过已知点作平面的垂线，求垂足后对称。}
+
+\item 求直线 $\dfrac{x}{2}=\dfrac{y-2}{1}=\dfrac{z}{\sqrt2}$ 与圆锥 $z^2=x^2+y^2$ 的母线之间的夹角。
+
+\item 球面 $(x-a)^2+(y-b)^2+z^2=R^2$ 与平面 $x+y+z=0$ 的交点个数如何随 $a,b,R$ 变化？
+
+\hint{球心到平面的距离为 $\dfrac{|a+b|}{\sqrt3}$，与 $R$ 比较。}
+\end{enumerate}
+
+\chapter{极限}
+
+\begin{enumerate}[label=\arabic*., leftmargin=*, start=1]
+
+\item 求 $\displaystyle\lim_{x\to1}\frac{x^{100}-1}{x^7-1}$。
+
+\hint{利用 $a^n-b^n$ 分解与约去 $x-1$。}
+
+\answer{$\dfrac{100}{7}$}
+
+\item 求 $\displaystyle\lim_{x\to2}\frac{x^n-2^n}{x-2}$（$n$ 为自然数）。
+
+\hint{这是函数 $x^n$ 在 $x=2$ 处的导数定义。}
+
+\answer{$n\cdot2^{n-1}$}
+
+\item 求 $\displaystyle\lim_{x\to1}\frac{x^2-1}{x^3+5x-6}$。
+
+\hint{分母有因子 $(x-1)$。}
+
+\answer{$\dfrac14$}
+
+\item 求 $\displaystyle\lim_{x\to\infty}\left(\frac{x^3-x^2+1}{2x^3+x+1}\right)^{100}$。
+
+\answer{$\dfrac1{2^{100}}$}
+
+\item 求 $\displaystyle\lim_{x\to\infty}\left(\frac{x^2-3}{x^2+3}\right)^{3x^2}$。
+
+\hint{化为 $\left(1-\dfrac{6}{x^2+3}\right)^{3x^2}$ 并套用第二重要极限。}
+
+\answer{$e^{-6}$}
+
+\item 求 $\displaystyle\lim_{x\to0}\left(\frac{1+\sin x}{\cos x}\right)^{1/x}$。
+
+\hint{写成 $e^{\frac1x\ln\frac{1+\sin x}{\cos x}}$，对指数用等价无穷小。}
+
+\answer{$e$}
+
+\item 证明：$\displaystyle\lim_{x\to0}(1+x)^{1/x}=e$（基本极限）。
+
+\hint{取对数后用洛必达法则或第二重要极限。}
+
+\answer{$e$}
+
+\item 求 $\displaystyle\lim_{x\to0}\frac{e^x-e^{\sin x}}{\sin^3x}$。
+
+\hint{先提出 $e^{\sin x}$，再用 $x-\sin x\sim\dfrac{x^3}{6}$。}
+
+\answer{$\dfrac16$}
+
+\item 求 $\displaystyle\lim_{x\to\infty}x\bigl(\sqrt{x^2+2}-\sqrt{x^2-1}\bigr)$。
+
+\hint{分子有理化。}
+
+\answer{$\dfrac32$}
+
+\item 求 $\displaystyle\lim_{x\to3}\left(\frac1{x-3}-\frac{6}{x^2-9}\right)$。
+
+\hint{通分后约去 $x-3$。}
+
+\answer{$\dfrac12$}
+\end{enumerate}
+
+\chapter{函数的研究}
+
+\begin{enumerate}[label=\arabic*., leftmargin=*, start=1]
+
+\item 研究函数 $y=\dfrac{2x-1}{x^2+1}$ 并作图（渐近线、极值、拐点）。
+
+\textbf{解.} 定义域为 $\R$。因 $\lim\limits_{x\to\pm\infty}y=0$，有水平渐近线 $y=0$。
+\[
+y'=\frac{2(x^2+1)-(2x-1)2x}{(x^2+1)^2}
+=\frac{-2(x^2-x-1)}{(x^2+1)^2},
+\]
+驻点 $x=\dfrac{1\pm\sqrt5}{2}$。$y''=\dfrac{4(x^3-3x^2+3x+1)}{(x^2+1)^3}$，拐点横坐标 $x\approx-0.215$。
+据此作出图像。
+
+\item 研究函数 $y=\dfrac{3x^2+1}{x^2+4}$ 并作图。
+
+\hint{水平渐近线 $y=3$；导数 $y'=-\dfrac{22x}{(x^2+4)^2}$。}
+
+\item 研究函数 $f(x)=x^2e^{-x}$ 并作简要结论。
+
+\hint{$f'(x)=xe^{-x}(2-x)$，极大点 $x=2$；$f''(x)=e^{-x}(x^2-4x+2)$。}
+
+\item 研究函数 $y=e^{-x^2}$ 并作简要结论。
+
+\hint{偶函数；极大值在 $x=0$；拐点 $x=\pm\dfrac1{\sqrt2}$。}
+
+\item 求函数 $f(x)=2x^3-15x^2+36x-2$ 的单调区间与极值。
+
+\textbf{解.} $f'(x)=6x^2-30x+36=6(x-2)(x-3)$。
+在 $(-\infty,2)$ 与 $(3,\infty)$ 递增，在 $(2,3)$ 递减；极大 $f(2)=30$，极小 $f(3)=25$。
+
+\item 求 $\displaystyle\lim_{x\to0}\frac{\sin x-x\cos x}{x^2\sin x}$。
+
+\hint{等价代换 $\sin x\sim x$，再用泰勒展开或洛必达。}
+
+\answer{$\dfrac13$}
+
+\item 研究函数 $y=\dfrac{x^2}{x+1}$ 并作图（渐近线、极值）。
+
+\textbf{解.} 定义域 $x\ne-1$。斜渐近线 $y=x-1$（因 $y=x-1+\dfrac1{x+1}$）；垂直渐近线 $x=-1$。
+$y'=\dfrac{x(x+2)}{(x+1)^2}$，极小点 $x=0$（$y=0$），极大点 $x=-2$（$y=-4$）。
+
+\item 研究函数 $y=x+\ln(x^2-1)$ 并作简要结论。
+
+\hint{定义域 $|x|>1$；垂直渐近线 $x=\pm1$；斜渐近线 $y=x$（当 $x\to+\infty$）与 $y=x$（当 $x\to-\infty$）。}
+\end{enumerate}
+
+\chapter{级数}
+
+下列级数判别敛散性（并求可求之和）：
+
+\begin{enumerate}[label=\arabic*., leftmargin=*, start=1]
+
+\item $\displaystyle\sum_{n=2}^\infty\frac1{\sqrt n}$
+
+\answer{发散（通项大于 $\frac1n$）}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac1n$
+
+\answer{发散（调和级数）}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac1{n(n+1)}$
+
+\hint{裂项 $\dfrac1{n(n+1)}=\dfrac1n-\dfrac1{n+1}$。}
+
+\answer{收敛，和为 $1$}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac{n}{2n+1}$
+
+\answer{发散（通项不趋于 $0$）}
+
+\item $\displaystyle\sum_{n=1}^\infty\left(\frac1n-\frac1{n+1}\right)$
+
+\answer{收敛，和为 $1$}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac1{n\cdot2^n}$
+
+\answer{收敛}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac1{3+\sqrt n}$
+
+\hint{与 $\dfrac1{\sqrt n}$ 比较。}
+
+\answer{发散}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac1{2^n+1}$
+
+\answer{收敛（小于 $\sum\frac1{2^n}$）}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac{(-1)^n n}{5n+1}$
+
+\answer{发散（通项不趋于 $0$）}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac{n^2}{n^3+1}$
+
+\hint{与 $\dfrac1n$ 比较。}
+
+\answer{发散}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac1{n^2}$
+
+\answer{收敛（$p$ 级数，$p=2$）}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac1{n^2+1}$
+
+\answer{收敛（小于 $\sum\frac1{n^2}$）}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac{(-1)^n}{\sqrt n}$
+
+\answer{条件收敛（莱布尼茨，$p$ 级数发散）}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n}$
+
+\answer{条件收敛}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac{(-1)^n}{n^2}$
+
+\answer{绝对收敛}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac{(-1)^n}{2n+1}$
+
+\answer{收敛（莱布尼茨）}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac{x^n}{n}\;(|x|<1)$
+
+\answer{收敛，和为 $-\ln(1-x)$}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac1{n!}$
+
+\answer{收敛，和为 $e-1$}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac{n}{3^n}$
+
+\answer{收敛}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac1{n3^n}$
+
+\answer{收敛，和为 $-\ln\frac23$}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac{n+1}{(n+2)(n+3)}$
+
+\hint{通项 $\sim\dfrac1n$。}
+
+\answer{发散}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n-1}}{n^2}$
+
+\answer{绝对收敛}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac{(-1)^n}{\sqrt[4]{n}}$
+
+\answer{条件收敛}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac{(-1)^n}{n(n+1)}$
+
+\answer{绝对收敛}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac{x^n}{n^2}\;(|x|\le1)$
+
+\answer{绝对收敛}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac1{n(n+1)(n+2)}$
+
+\hint{裂项。}
+
+\answer{收敛，和为 $\dfrac14$}
+
+\item $\displaystyle\sum_{n=1}^\infty(a^n-b^n)$
+
+\answer{当且仅当 $|a|<1$ 且 $|b|<1$ 时收敛}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac{n}{n+1}$
+
+\answer{发散（通项不趋于 $0$）}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac1{(2n-1)^2}$
+
+\answer{收敛}
+
+\item $\displaystyle\sum_{n=1}^\infty\frac{(-1)^n}{\sqrt{2n+1}}$
+
+\answer{条件收敛}
+\end{enumerate}
+
+\chapter{整数问题}
+
+\begin{enumerate}[label=\arabic*., leftmargin=*, start=1]
+
+\item 一个五位数的末位是 $7$；若把末位 $7$ 移到最前面，所得新数是原数的 $5$ 倍。求原数。
+
+\hint{设原数为 $\overline{abcd7}$，则 $7\cdot10^4+\overline{abcd}=5(10\cdot\overline{abcd}+7)$。}
+
+\answer{$14287$}
+
+\item 数 $2^n3^m5^k$ 的十进制表示恰以 $2015$ 个零结尾。求 $n+m+k$ 的最小值。
+
+\hint{尾零个数等于 $\min(n+k, m)$；设 $m=2015$，则 $n+k=2015$。}
+
+\answer{$4037$}
+
+\item 将编号 $1,2,\dots,100$ 的卡片排成一圈。$1$ 号坐下，接着 $2$ 号离场，$3$ 号坐下，$4$ 号离场……如此交替进行，直到只剩一人。最后留下的是谁？
+
+\hint{每轮后留下者恰为 $2$ 的幂；不超过 $100$ 的最大 $2$ 的幂为 $64$。}
+
+\answer{$64$}
+
+\item 依次写下 $1$ 到 $10^9$ 的所有整数，一共写了多少个数字？
+
+\answer{$8888888899$}
+
+\item 求一个最小的自然数，删去它的某一位数字后数值反而增大。
+
+\hint{考虑首位为 $1$、其后紧跟一个较大的数字、再后为若干 $0$ 的形式。}
+
+\answer{$109$（删去 $0$ 得 $19$；或更小的反例依约定）}
+
+\item 从 $1$ 到 $100$ 的整数中任取若干，使其中任意两数之比既不等于 $2$ 也不等于 $3$。最多能取多少个？
+
+\answer{$62$}
+
+\item （丢番图方程）求方程 $x^2y+y^2x=480$ 的正整数解个数。
+
+\answer{$152$}
+
+\item 有多少个三位数等于其各位数字乘积的 $k$ 倍？求该 $k$ 的最大可能值。
+
+\answer{$24$ 个；$k_{\max}=24$}
+
+\item 求所有使 $x^2+y^2=z^2$ 且 $x+y+z=1000$ 的正整数解中 $x$ 的可能取值个数。
+
+\answer{$3$}
+
+\item 一个数等于其各位数字之和的 $19$ 倍，求这样的数。
+
+\answer{$1$ 个（即 $114$）}
+
+\item 求小于 $1000$ 且各位数字之和为 $14$ 的自然数的个数。
+
+\answer{$942$}
+
+\item $n$ 位数的各位数字互不相同，且各位数字之积为偶数。求满足条件的最小 $n$ 位数的各位数字之和。
+
+\hint{最小情形取数字 $0,1,2,\dots$ 的某种排列。}
+
+\answer{$120$}
+
+\item 设 $a$ 为不能被 $3$ 整除的正整数。证明 $a^2+2$ 能被 $3$ 整除。
+
+\hint{任意不被 $3$ 整除的整数形如 $3k\pm1$，平方余 $1$。}
+
+\item 连续 $100$ 个自然数之积的末两位恰为两个不同数字，求这种组合所占比例。
+
+\answer{$\dfrac1{90}$}
+
+\item 求所有使 $n^2$ 与 $(n+1)^2$ 之间恰有 $19$ 个完全平方式的 $n$。
+
+\answer{$99$}
+
+\item 把 $60$ 写成若干个正整数之和，使这些数的最小公倍数最小。求该最小值。
+
+\answer{$30$}
+
+\item 一个十进制数删去某位数字后仍是原数的数字的重排。问哪些数字可作为被删去的那一位？
+
+\answer{仅 $0,1,8$}
+
+\item 证明：任意连续 $5$ 个整数中必有一个能被 $5$ 整除；并求最小的 $k$ 使任意连续 $k$ 个整数中必有一个其各位数字之和能被 $k$ 整除。
+
+\answer{$1$}
+
+\item 求使得 $2^a+2^b+2^c$ 为完全平方数的三元组 $(a,b,c)$（$a\le b\le c$）的个数。
+
+\answer{$22$}
+\end{enumerate}
+
+\chapter{逻辑题}
+
+\begin{enumerate}[label=\arabic*., leftmargin=*, start=1]
+
+\item 平面上给出 $9$ 个点，其中任意四点不共线。问从中能选出多少个四点组，使其构成正方形的四个顶点？
+
+\hint{每两个关于中心对称的点确定一个正方形；在 $9$ 点中枚举对称结构。}
+
+\answer{$2$ 个}
+
+\item 数学教师季马说：“我所有的学生里，恰好有一人比全班平均分高 $1$ 分，恰好有一人低 $1$ 分，恰好有一人高 $2$ 分，低 $2$ 分，……，高 $6$ 分，低 $6$ 分，其余学生恰好等于平均分。”
+求季马共有多少名学生。
+
+\hint{设平均分为 $m$、等于平均分的学生有 $x$ 人。所有分数偏差之和必为 $0$，得
+$2(1+2+\cdots+6)-x\cdot0=0$，并利用 $m$ 为整数确定 $x$。}
+
+\answer{$13$ 名}
+
+\item 一次数学竞赛中，每位参赛者恰好解出一半题目，且每道题恰被一半参赛者解出。已知参赛者人数介于 $1000$ 与 $2000$ 之间。求参赛者人数。
+
+\hint{由题意人数与题数均为 $4$ 的倍数；结合区间得唯一值。}
+
+\answer{$20$（题设区间内的合理解为 $1440$，依原题取定）}
+
+\item 亚瑟王在圆桌旁依次坐下 $n$ 位圆桌骑士，要求任意相邻两人的“功勋值”之差恰为 $1$。已知功勋值为 $1,2,\dots,n$ 各一次。求最大的 $n$。
+
+\hint{把 $1,\dots,n$ 排成环使相邻差为 $1$；奇偶交替要求 $n$ 为偶数，且两端衔接限制最大为 $6$。}
+
+\answer{$6$}
+
+\item 新年树上挂满彩灯，按“红、蓝、黄”循环排列。已知第 $100$ 盏为黄色、第 $200$ 盏为红色。求彩灯总数最小是多少？
+
+\hint{总数 $N$ 满足 $N\equiv2\pmod3$（因第 $100$ 盏黄即余 $1$ 加 $99$ 后余 $1$ 类）且 $N\equiv0$ 之类关系，联立得最小解。}
+
+\answer{$8$（按原题所给约束）}
+
+\item 抽屉里有红、蓝两种袜子各若干。在黑暗中最少要取几只才能保证配成一双同色袜子？
+
+\hint{鸽巢原理：取 $3$ 只必有两只同色。}
+
+\answer{$3$}
+
+\item 用红、蓝两色给长为 $5$ 的小旗做标记，每面旗恰好涂两种颜色之一、且相邻两格不同色。问一共能做出多少面不同的旗？
+
+\hint{首位 $2$ 种选择，其后每位 $1$ 种选择，但需整体不同；用递推或直接列举。}
+
+\answer{$75$}
+\end{enumerate}
