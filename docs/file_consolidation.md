@@ -1106,3 +1106,8 @@ xelatex -interaction=nonstopmode Gorbachev.tex
 ## 2026-12-03：chris_juravich 账号 OCR 全部无损合订
 
 将剩余407份 Markdown 散件与既有10条合订记录按原始日期编号统一归入 `chris_juravich.json`（format=1），总计417条，正文共456860 UTF-8字节。407份散件与原树 Git blob SHA-1 及字节长度逐一比对；已有10条也校验原合订 blob 及各记录 Git blob SHA-1；重新解析新 JSON 后417条 SHA-1 全部一致，无编号冲突。删除407份散件，原合订文件就地更新，净减407个文件、1个目录。新合订blob `519b80a751c3de8ebd51c3cf487c17c66e35eb8a`。除合订和此审计日志外，其他原文件 blob 保持不变。沿用既有 OCR 读取格式；未执行 LaTeX 编译、数学内容终审或外部旧链接检查。父提交可恢复全部原件。
+
+
+## 2026-12-03：fpmarin 账号 OCR 分批无损合订
+
+将 8 份 Markdown 散件并入现有 fpmarin.json（format=1），原有 2 条与新增 8 条共 10 条。新增正文共 4258 UTF-8 字节，逐份核验原树 blob SHA-1、字节长度及合订 JSON 反向解析 SHA-1；编号无冲突。净减 8 个文件，剩余散件目录暂保留。新合订 blob `ec99206704424fb07e8402a514c5271510774a2a`。未重新编译或数学终审，外部旧链接未穷尽核验。
