@@ -1,3 +1,174 @@
+% !TeX program = xelatex
+% ============================================================
+% 《X-ENS 入学考试数学试题翻译》
+% 编译方式: xelatex（需编译两次以生成目录）
+%   xelatex 法国X-ENS数学入学考试.tex
+%   xelatex 法国X-ENS数学入学考试.tex
+% 模板来源: elegantbook（与《征解习题解答》一致）
+% ============================================================
+\documentclass[green,hang]{elegantbook}
+
+% -------- 书籍信息 --------
+\author{翻译整理 ZYX}
+\date{\today}
+\zhtitle{X-ENS 入学考试}
+\zhend{数学试题翻译（2000--2026）}
+\entitle{X-ENS Concours d'entr\'ee}
+\enend{\'Epreuves de Math\'ematiques}
+\email{1511246666@qq.com}
+\version{1.0}
+\myquote{La math\'ematique est l'art de donner le m\^eme nom \`a des choses diff\'erentes.\\[4pt]
+数学是赋予不同事物以相同名称的艺术。\\[2pt]
+{\small --- 庞加莱（Henri Poincar\'e）}}
+
+% -------- 常用宏 --------
+\newcommand{\CC}{\mathbb{C}}\newcommand{\RR}{\mathbb{R}}\newcommand{\ZZ}{\mathbb{Z}}\newcommand{\NN}{\mathbb{N}}
+\newcommand{\QQ}{\mathbb{Q}}\newcommand{\PP}{\mathbb{P}}\newcommand{\TT}{\mathbb{T}}
+\DeclareMathOperator{\Card}{Card}\DeclareMathOperator{\Conv}{Conv}
+\DeclareMathOperator{\Int}{Int}\DeclareMathOperator{\Aut}{Aut}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\GL}{GL}\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\val}{val}\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\MD}{MD}\DeclareMathOperator{\DM}{DM}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\ch}{ch}\DeclareMathOperator{\sh}{sh}\DeclareMathOperator{\arch}{arch}
+\DeclareMathOperator{\pl}{pli}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rg}{rg}
+\DeclareMathOperator{\Pol}{Pol}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\XX}{\mathrm{X}}
+
+% -------- 额外宏包 --------
+\usepackage{extarrows}
+\usepackage{cancel}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{tikz}
+
+% -------- URL 用罗马字体（避免触发仿宋等宽字体加载） --------
+\urlstyle{rm}
+
+% -------- 背景水印 --------
+\AddToHook{shipout/background}{%
+\begin{tikzpicture}[remember picture,overlay]
+\node[
+    rotate=45,
+    font={\itshape\fontsize{22}{26}\selectfont},
+    text=gray!18,
+    opacity=0.25,
+    inner sep=0pt,
+    minimum width=\textwidth,
+    minimum height=\textheight
+] at (current page.center)
+{公众号：学习资料杂货铺};
+\end{tikzpicture}
+}
+
+% -------- 排版优化 --------
+\everymath{\displaystyle}
+\allowdisplaybreaks
+
+% -------- 修复 \maketitle 中未定义的 \@logo --------
+\makeatletter
+\newcommand{\@logo}{}
+\makeatother
+
+% -------- 页眉与章标题编号 --------
+\renewcommand{\chaptername}{第 \thechapter 章}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\; #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\; #1}{}}
+\fancyhead[ER]{\color{main}\nouppercase\leftmark}
+\fancyhead[OL]{\color{main}\nouppercase\rightmark}
+
+% -------- 目录设置 --------
+\setcounter{tocdepth}{1}
+\makeatletter
+\newcommand{\buildtoc}{\tableofcontents}
+\makeatother
+
+\begin{document}
+
+\maketitle
+\buildtoc
+
+% ============================================================
+% 前言
+% ============================================================
+\chapter*{前言}
+\markboth{前言}{}
+
+\paragraph*{关于本书}
+
+本书汇集了2000年至2026年间法国X-ENS联合入学考试（Concours commun X-ENS）MP-MPI赛道的全部数学笔试试题的中文翻译。考试由两大法国顶尖工程师大学校集团联合命题，其数学试题以深度、广度和创造性闻名于世，是全球最具挑战性的大学入学数学考试之一。
+
+本书收录的考试科目如下：
+
+\begin{itemize}
+\item \textbf{数学A（试卷一，XULSR）}：由巴黎综合理工学院（\'Ecole Polytechnique）和巴黎高等师范学院共同命题，考查线性代数、多项式理论、矩阵分析等代数核心领域。试题常以一条理论主线贯穿，从基础概念逐步推进至深刻结论，兼顾计算技巧与抽象思维。
+\item \textbf{数学B（试卷三，X）}：由巴黎综合理工学院单独命题，融合分析、代数和几何多方面知识，强调数学各分支间的内在联系。题目设计注重实际应用背景，如正交多项式、逼近理论、概率方法等。
+\item \textbf{数学C（ULSR）}：由巴黎高等师范学院单独命题，聚焦大学高阶数学的某一专题（如概率论、泛函分析、复分析、数论等），进行深入而系统的探讨。每年一个主题，层层递进，最终导向前沿研究课题。
+\item \textbf{数学D（U）}：由巴黎高等师范学院单独命题（ULSR赛道），与数学C类似，每年围绕一个核心主题展开深度探索，涵盖代数、表示论、组合数学、动力系统、数论等广泛领域，体现法国高等数学教育的精髓。
+\end{itemize}
+
+每份试卷时长为四小时，不允许使用计算器，要求考生在有限时间内展现扎实的数学基础、灵活的思维能力和严谨的论证功底。
+
+\paragraph*{关于巴黎高等师范学校}
+
+巴黎高等师范学校（\'Ecole Normale Sup\'erieure，简称ENS Paris或Ulm）是法国最负盛名的精英大学校（Grande \'Ecole）之一，成立于1794年法国大革命时期，位于巴黎第五区（拉丁区）的乌尔姆街（Rue d'Ulm）。作为法国高等教育皇冠上的明珠，ENS以培养顶尖科研与教学人才为使命，在数学、物理、哲学、文学、社会科学等领域享有世界级声誉。
+
+ENS的数学传统尤为辉煌。19世纪，Henri Poincar\'e在这里奠定了代数拓扑和动力系统的基础；20世纪，Laurent Schwartz创立了分布理论，Jean-Pierre Serre在代数拓扑和数论领域做出了开创性工作，Ren\'e Thom创立了突变论，Alain Connes开启了非交换几何的研究。进入21世纪，ENS的数学实力依然位居世界前列：Laurent Lafforgue（2002年Fields奖）、Ngo B\^{a}u Ch\^{a}u（2010年Fields奖）、Hugo Duminil-Copin（2022年Fields奖）均与ENS有着深厚的渊源。截至2026年，ENS共培养了12位Fields奖得主，是全球培养Fields奖得主最多的机构之一。
+
+ENS的入学考试（Concours d'entr\'ee）以其卓越的选拔标准著称。每年数以千计的法国最优秀的学生经过两年艰苦的预科班（Classes Pr\'eparatoires）学习后参加考试，最终仅百余人能够进入ENS学习。数学笔试作为选拔的重要组成部分，不仅考查考生对基础理论的掌握程度，更注重其数学直觉、创造性思维和严谨论证的能力。
+
+\paragraph*{关于巴黎综合理工学院}
+
+巴黎综合理工学院（\'Ecole Polytechnique，俗称X）成立于1794年，是法国另一所享誉世界的精英工程师大学校。X以其严格的科学训练、交叉学科培养和军事传统而闻名。在数学领域，X与ENS共同命题的试卷一（数学A）和X独立命题的试卷三（数学B）代表了法国数学教育的最高水准。X的校友包括多位Fields奖得主和著名数学家，如Augustin-Louis Cauchy、Henri Poincar\'e（同时与ENS关联）、以及Laurent Schwartz等。
+
+\paragraph*{考试体系说明}
+
+X-ENS联合入学考试面向MP（Math\'ematiques-Physique，数学-物理）和MPI（Math\'ematiques-Physique-Informatique，数学-物理-信息学）赛道的学生。考试通常于每年四月举行，数学科目分为三至四场笔试：
+
+\begin{itemize}
+\item \textbf{第一场（数学A）}：由X和ENS联合命题，侧重代数与线性代数，满分20分。
+\item \textbf{第二场}：物理或化学（视赛道而定）。
+\item \textbf{第三场（数学B）}：由X单独命题，涵盖分析与代数的综合应用，满分20分。
+\item \textbf{数学C（ENS单独）}：由ENS命题，面向报考ENS的考生，每年一个主题。
+\item \textbf{数学D（U）（ENS单独）}：由ENS命题（ULSR赛道），也面向报考ENS的考生。
+\end{itemize}
+
+考生可根据报考院校选择参加不同的科目组合。报考X的考生参加数学A和数学B；报考ENS的考生则需额外参加数学C或数学D。
+
+\paragraph*{本书说明}
+
+本书整理了2000年至2026年间X-ENS入学考试数学科目（数学A、数学B、数学C、数学D）的完整中文翻译，涵盖超过80道独立试题。翻译力求忠实于法文原意，同时兼顾中文数学文献的表达习惯，术语力求准确统一。由于篇幅和版权限制，本书不包含官方解答，但所有题目的数学表述均已仔细核对，确保逻辑通顺、表述严谨。
+
+本书适合以下读者群体：
+\begin{itemize}
+\item 备战ENS、X等法国精英大学校入学考试的学生；
+\item 对法国数学教育体系感兴趣的大学数学系师生；
+\item 希望接触高水平数学问题、拓展数学视野的数学爱好者；
+\item 从事数学竞赛、面试辅导的教学人员。
+\end{itemize}
+
+本书仅供学习参考使用，不可用于商业用途。
+
+\begin{flushright}
+\today
+\end{flushright}
+
+% ============================================================
+% 正文（由 xens_content.tex 录入）
+% ============================================================
+\mainmatter
+% BEGIN-INLINED xens_content.tex 67551bbfb17a1e86d4b5f5cf9fbba108c544f229
 % ============================================================
 % 主体内容：X-ENS 入学考试数学试题翻译（2000--2026）
 % 由 XENS_2000_2003.tex 提取生成
@@ -4786,3 +4957,19 @@ MP赛道面向数学-物理预科班(MPSI/MP)学生。
 \addcontentsline{toc}{chapter}{法--中数学术语对照表}
 \section*{法--中数学术语对照表}\small\subsection*{分析}\textbf{limite} --- 极限\\\textbf{continuité} --- 连续性\\\textbf{dérivée} --- 导数\\\textbf{intégrale} --- 积分\\\textbf{série} --- 级数\\\textbf{convergence} --- 收敛\\\textbf{suite} --- 数列\\\textbf{fonction} --- 函数\\\textbf{uniforme} --- 一致\\\textbf{complet} --- 完备\\\textbf{développement limité} --- 有限展开\\\textbf{équation différentielle} --- 微分方程\\\textbf{série entière} --- 幂级数\\\textbf{holomorphe} --- 全纯\\\textbf{analytique} --- 解析\\\textbf{résidu} --- 留数\\\textbf{pôle} --- 极点\\\textbf{exponentielle} --- 指数函数\\\textbf{logarithme} --- 对数\\\textbf{trigonométrique} --- 三角函数\\\textbf{équivalent} --- 等价\\\textbf{formule de Taylor} --- 泰勒公式\\\textbf{inégalité} --- 不等式\\\textbf{extremum} --- 极值\\\subsection*{常用命令}\textbf{démontrer} --- 证明\\\textbf{montrer} --- 证明/说明\\\textbf{en déduire} --- 由此推出\\\textbf{on suppose} --- 假设\\\textbf{soit} --- 设\\\textbf{il existe} --- 存在\\\textbf{pour tout} --- 对所有\\\textbf{tel que} --- 使得\\\textbf{d'après} --- 根据\\\textbf{définir} --- 定义\\\textbf{noter} --- 记作\\\textbf{considérer} --- 考虑\\\textbf{vérifier} --- 验证\\\textbf{calculer} --- 计算\\\textbf{déterminer} --- 确定\\\textbf{exprimer} --- 表示\\\textbf{simplifier} --- 化简\\\textbf{comparer} --- 比较\\\textbf{poser} --- 置/设\\\textbf{remarquer} --- 注意\\\textbf{conclure} --- 得出结论\\\textbf{généraliser} --- 推广\\\textbf{réciproque} --- 逆命题\\\textbf{contre-exemple} --- 反例\\\textbf{nécessaire} --- 必要\\\textbf{suffisant} --- 充分\\\textbf{condition nécessaire et suffisante} --- 充要条件\\\subsection*{拓扑几何}\textbf{ouvert} --- 开集\\\textbf{fermé} --- 闭集\\\textbf{compact} --- 紧致\\\textbf{connexe} --- 连通\\\textbf{voisinage} --- 邻域\\\textbf{espace vectoriel normé} --- 赋范向量空间\\\textbf{variété} --- 流形\\\textbf{forme différentielle} --- 微分形式\\\textbf{homotopie} --- 同伦\\\textbf{homologie} --- 同调\\\textbf{revêtement} --- 覆叠\\\textbf{courbure} --- 曲率\\\textbf{géodésique} --- 测地线\\\textbf{surface} --- 曲面\\\subsection*{数论}\textbf{nombre premier} --- 素数\\\textbf{congruence} --- 同余\\\textbf{modulo} --- 模\\\textbf{indicatrice d'Euler} --- 欧拉函数\\\textbf{forme quadratique} --- 二次型\\\textbf{courbe elliptique} --- 椭圆曲线\\\subsection*{概率统计}\textbf{probabilité} --- 概率\\\textbf{variable aléatoire} --- 随机变量\\\textbf{espérance} --- 期望\\\textbf{variance} --- 方差\\\textbf{loi} --- 分布律\\\textbf{indépendant} --- 独立\\\textbf{convergence en probabilité} --- 依概率收敛\\\textbf{loi des grands nombres} --- 大数定律\\\textbf{martingale} --- 鞅\\\textbf{chaîne de Markov} --- 马尔可夫链\\\textbf{densité} --- 密度\\\textbf{covariance} --- 协方差\\\subsection*{环与域}\textbf{anneau} --- 环\\\textbf{corps} --- 域\\\textbf{idéal} --- 理想\\\textbf{premier} --- 素\\\textbf{maximal} --- 极大\\\textbf{quotient} --- 商\\\textbf{polynôme} --- 多项式\\\textbf{racine} --- 根\\\textbf{corps fini} --- 有限域\\\textbf{caractéristique} --- 特征\\\textbf{intègre} --- 整的\\\textbf{principal} --- 主理想\\\textbf{euclidien} --- 欧几里得\\\subsection*{线性代数}\textbf{espace vectoriel} --- 向量空间\\\textbf{sous-espace} --- 子空间\\\textbf{base} --- 基\\\textbf{dimension} --- 维数\\\textbf{famille libre} --- 自由族\\\textbf{famille liée} --- 相关族\\\textbf{application linéaire} --- 线性映射\\\textbf{noyau} --- 核\\\textbf{image} --- 像\\\textbf{forme linéaire} --- 线性形式\\\textbf{dual} --- 对偶\\\textbf{matrice} --- 矩阵\\\textbf{déterminant} --- 行列式\\\textbf{trace} --- 迹\\\textbf{rang} --- 秩\\\textbf{valeur propre} --- 特征值\\\textbf{vecteur propre} --- 特征向量\\\textbf{polynôme caractéristique} --- 特征多项式\\\textbf{diagonalisation} --- 对角化\\\textbf{nilpotent} --- 幂零\\\textbf{symétrique} --- 对称\\\textbf{orthogonal} --- 正交\\\textbf{produit scalaire} --- 内积\\\textbf{norme} --- 范数\\\textbf{endomorphisme} --- 自同态\\\textbf{isomorphisme} --- 同构\\\textbf{somme directe} --- 直和\\\textbf{projecteur} --- 投影\\\textbf{inversible} --- 可逆\\\textbf{transposée} --- 转置\\\textbf{affine} --- 仿射\\\textbf{convexe} --- 凸的\\\textbf{degré} --- 次数\\\subsection*{群论}\textbf{groupe} --- 群\\\textbf{sous-groupe} --- 子群\\\textbf{abélien} --- 阿贝尔\\\textbf{cyclique} --- 循环\\\textbf{ordre} --- 阶\\\textbf{morphisme} --- 态射\\\textbf{groupe quotient} --- 商群\\\textbf{groupe symétrique} --- 对称群\\\textbf{permutation} --- 置换\\\textbf{transposition} --- 对换\\\textbf{signature} --- 符号\\\textbf{action de groupe} --- 群作用\\\textbf{orbite} --- 轨道\\\textbf{conjugaison} --- 共轭\\\textbf{centre} --- 中心\\\textbf{sous-groupe distingué} --- 正规子群\\\textbf{résoluble} --- 可解\\\textbf{représentation} --- 表示\\\textbf{caractère} --- 特征标\\\textbf{irréductible} --- 不可约\\
 
+
+% END-INLINED xens_content.tex
+
+% ============================================================
+% 参考文献
+% ============================================================
+\backmatter
+\chapter*{参考文献}
+\addcontentsline{toc}{chapter}{参考文献}
+\begin{enumerate}
+\item X-ENS Concours d'entr\'ee, \'Epreuves de Math\'ematiques, MP-MPI, 2000--2026.
+\item ENS Notice d'admission, session 2025.
+\item vmaths.fr --- Annales X-ENS, \url{https://www.vmaths.fr}.
+\end{enumerate}
+
+\end{document}

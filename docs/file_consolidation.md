@@ -1047,3 +1047,10 @@ cd /d C:\mbuild1
 xelatex -interaction=nonstopmode Gorbachev.tex
 xelatex -interaction=nonstopmode Gorbachev.tex
 ```
+
+
+## 2026-12-03：剑桥STEP与法国X-ENS统一归入大学入学考试
+
+- 剑桥STEP：`资格考试/剑桥大学数学系入学考试及解析（Step 2&3）` → `资格考试/大学入学考试/剑桥大学STEP数学入学考试`，整棵 Git 子树 `21c5bcb074353e0c2b63d614356faad3ee3b200c` 原样迁移，266份文件（含原PDF、文本提取、生成源码、模板及脚本）不变；旧目录名称只保留在历史记录。STEP脚本原有本地绝对路径依赖尚待单独修复。
+- 法国X-ENS：`资格考试/大学入学考试/ENS-MathD` → `资格考试/大学入学考试/法国X-ENS数学入学考试`；原主文件 XENS_Book.tex 与正文 xens_content.tex 按原输入位置逐字合订，正文反向截取一致，原正文 blob SHA `67551bbfb17a1e86d4b5f5cf9fbba108c544f229`；主稿及PDF统一为 法国X-ENS数学入学考试.tex/pdf，原 PDF blob `99c1d22085aebeacf2d4e0f52ada833041c8ac31` 不变，独立术语表、记号表、招生简章、模板和工具保留。主稿编译命令注释同步改名。
+- 根导航更新，历史归并记录中的旧路径保持原样；未重新编译、未做数学终审，跨仓库旧链接未穷尽核验。
