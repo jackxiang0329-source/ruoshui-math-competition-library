@@ -1176,3 +1176,8 @@ xelatex -interaction=nonstopmode Gorbachev.tex
 ## 2026-12-03：fpmarin 账号 OCR 第十四批无损合订
 
 将 13 份 Markdown 散件并入现有 fpmarin.json（format=1），原有 156 条与新增 13 条共 169 条。新增正文共 17080 UTF-8 字节，逐份核验原树 blob SHA-1、字节长度及合订 JSON 反向解析 SHA-1；编号无冲突。净减 13 个文件，剩余散件目录暂保留。新合订 blob `637ca788094c4035bb05486ec0e4b578e7adf63b`。未重新编译或数学终审，外部旧链接未穷尽核验。
+
+
+## 2026-12-03：fpmarin 账号 OCR 第十五批无损合订
+
+将 13 份 Markdown 散件并入现有 fpmarin.json（format=1），原有 169 条与新增 13 条共 182 条。新增正文共 15380 UTF-8 字节，逐份核验原树 blob SHA-1、字节长度及合订 JSON 反向解析 SHA-1；编号无冲突。净减 13 个文件，剩余散件目录暂保留。新合订 blob `c93c669ec65b9f98d3f9364a44c077fe9300bcfa`。未重新编译或数学终审，外部旧链接未穷尽核验。
