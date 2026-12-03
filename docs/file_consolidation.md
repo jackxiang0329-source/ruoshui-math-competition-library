@@ -1091,3 +1091,8 @@ xelatex -interaction=nonstopmode Gorbachev.tex
 ## 2026-12-03：LCW872账号OCR文本全部合订
 
 将 LCW872 账号全部108份Markdown散件按原日期编号归入同名 `LCW872.json`（format=1），原始正文共193812字节。逐份核对原树blob SHA、UTF-8字节长度，并从合订JSON重新解析计算Git blob SHA-1，108条全部一致。移除108份散件并新增1份合订，净减107文件，取消该账号散件目录；新合订blob `9c981e23975b0668f8163923272572fed2e87172`。保留所有来源编号、原图、生成TEX、PDF及索引；现有 `ocr_text.py`、`make_content.py`、`filter_cn.py` 兼容，无需修改接口。未执行编译或生成脚本，未做数学终审，外部旧链接未穷尽核验。原文件可由父提交恢复。
+
+
+## 2026-12-03：MaureenNeesp6k 账号 OCR 全部无损合订
+
+将剩余159份 Markdown 散件与既有10条合订记录按原始日期编号统一归入 `MaureenNeesp6k.json`（format=1），总计169条，正文共125770 UTF-8字节。159份散件与原树 Git blob SHA-1 及字节长度逐一比对；已有10条也校验原合订 blob 及各记录 Git blob SHA-1；重新解析新 JSON 后169条 SHA-1 全部一致，无编号冲突。删除159份散件，原合订文件就地更新，净减159个文件、1个目录。新合订blob `cc6bd45d0e3daef7399edeb54882dbefbe92e141`。除合订和此审计日志外，其他原文件 blob 保持不变。兼容既有 OCR 读取接口；未执行 LaTeX 编译、数学内容终审或外部旧链接检查。父提交可恢复全部原件。
