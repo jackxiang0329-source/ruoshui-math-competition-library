@@ -3,7 +3,7 @@
 ## 资料入口
 
 - [按赛事归档](%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E8%B5%9B%E4%BA%8B%E5%88%86%E5%8D%B7/) · ETEAM、FEMSSISA、NZMO、罗马尼亚、TFJM、USAMTS。
-- [早期赛事与台账](%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E6%97%A9%E6%9C%9F%E8%B5%9B%E4%BA%8B%E4%B8%8E%E5%8F%B0%E8%B4%A6/) · Math Prize for Girls、Purple Comet 和第 11、29–32、40 轮记录。
+- [早期赛事与台账](%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E6%97%A9%E6%9C%9F%E8%B5%9B%E4%BA%8B%E4%B8%8E%E5%8F%B0%E8%B4%A6/) · Math Prize for Girls、Purple Comet 和第 11、29–32、40 轮记录；[第29轮合订记录及源码索引](历史批次/早期赛事与台账/历史质检记录.md#第29轮mpg与purple-comet历史资料归并)。
 - [按日期归档](%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E6%97%A5%E6%9C%9F%E6%89%B9%E6%AC%A1/) · 各轮记录。[第 40 轮 AIME II](历史批次/早期赛事与台账/历史质检记录.md#第40轮)已并入早期台账。
 - [补充卷](%E8%A1%A5%E5%85%85%E5%8D%B7/) · CEMC Euclid、Fermat。
 
