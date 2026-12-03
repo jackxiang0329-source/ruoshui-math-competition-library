@@ -24,7 +24,7 @@ Run results: 10 questions / 25 subparts newly translated; 1 complete supplementa
 
 ### 当前文件索引
 
-- [第39轮_CEMC_Euclid_25项分问质检.csv](%E7%AC%AC39%E8%BD%AE_CEMC_Euclid_25%E9%A1%B9%E5%88%86%E9%97%AE%E8%B4%A8%E6%A3%80.csv)（原 `2026_CEMC_Euclid_25小问逐题翻译与图形质检.csv`，blob `47a35468a895ffa1f916d09fe514a58fbad2b592`）。
+- [第39轮_CEMC_Euclid_25项分问质检.csv](历史审计与校验档案.json)（[归并前原件](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/0e2977baf0ffba0c15a0cd95701af351db47fe2d/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E8%A1%A5%E5%85%85%E5%8D%B7/%E7%AC%AC39%E8%BD%AE_CEMC_Euclid_25%E9%A1%B9%E5%88%86%E9%97%AE%E8%B4%A8%E6%A3%80.csv)）（原 `2026_CEMC_Euclid_25小问逐题翻译与图形质检.csv`，blob `47a35468a895ffa1f916d09fe514a58fbad2b592`）。
 - [第39轮_CEMC_Euclid_Grade12_中文题面.tex.gz](%E7%AC%AC39%E8%BD%AE_CEMC_Euclid_Grade12_%E4%B8%AD%E6%96%87%E9%A2%98%E9%9D%A2.tex.gz)（原 `2026_CEMC_Euclid_Grade12_中文题面.tex.gz`，blob `9788f63d13635ca2f1d36e3e914da2d5ea6c1075`）。
 
 
@@ -79,6 +79,15 @@ Run results: 10 questions / 25 subparts newly translated; 1 complete supplementa
 ### 当前文件索引
 
 - [第41轮_CEMC_Fermat_Grade11_中文题面.tex](%E7%AC%AC41%E8%BD%AE_CEMC_Fermat_Grade11_%E4%B8%AD%E6%96%87%E9%A2%98%E9%9D%A2.tex)（原 `2026_CEMC_Fermat_Grade11_中文题面.tex`，blob `0ca7941e9f867daac51738586931f047906c0859`）。
-- [第41轮_CEMC_Fermat_43套待办.csv](%E7%AC%AC41%E8%BD%AE_CEMC_Fermat_43%E5%A5%97%E5%BE%85%E5%8A%9E.csv)（原 `plan-43-pending.csv`，blob `49ad86216afcf74dd4355e0470fae1a69e4a644b`）。
-- [第41轮_CEMC_Fermat_逐题质检.csv](%E7%AC%AC41%E8%BD%AE_CEMC_Fermat_%E9%80%90%E9%A2%98%E8%B4%A8%E6%A3%80.csv)（原 `progress.csv`，blob `21ab80601163719b9ad9bc95f3c3e46a60b82f3e`）。
-- [第41轮_CEMC_Fermat_编译质检.json](%E7%AC%AC41%E8%BD%AE_CEMC_Fermat_%E7%BC%96%E8%AF%91%E8%B4%A8%E6%A3%80.json)（原 `quality-audit.json`，blob `2593c282b4f946e2756d434a8131044d54368d48`）。
+- [第41轮_CEMC_Fermat_43套待办.csv](历史审计与校验档案.json)（[归并前原件](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/0e2977baf0ffba0c15a0cd95701af351db47fe2d/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E8%A1%A5%E5%85%85%E5%8D%B7/%E7%AC%AC41%E8%BD%AE_CEMC_Fermat_43%E5%A5%97%E5%BE%85%E5%8A%9E.csv)）（原 `plan-43-pending.csv`，blob `49ad86216afcf74dd4355e0470fae1a69e4a644b`）。
+- [第41轮_CEMC_Fermat_逐题质检.csv](历史审计与校验档案.json)（[归并前原件](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/0e2977baf0ffba0c15a0cd95701af351db47fe2d/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E8%A1%A5%E5%85%85%E5%8D%B7/%E7%AC%AC41%E8%BD%AE_CEMC_Fermat_%E9%80%90%E9%A2%98%E8%B4%A8%E6%A3%80.csv)）（原 `progress.csv`，blob `21ab80601163719b9ad9bc95f3c3e46a60b82f3e`）。
+- [第41轮_CEMC_Fermat_编译质检.json](历史审计与校验档案.json)（[归并前原件](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/0e2977baf0ffba0c15a0cd95701af351db47fe2d/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E8%A1%A5%E5%85%85%E5%8D%B7/%E7%AC%AC41%E8%BD%AE_CEMC_Fermat_%E7%BC%96%E8%AF%91%E8%B4%A8%E6%A3%80.json)）（原 `quality-audit.json`，blob `2593c282b4f946e2756d434a8131044d54368d48`）。
+
+
+## 历史结构化台账合订
+
+原4份结构化记录已合入[历史审计与校验档案.json](历史审计与校验档案.json)，保留原始全文、路径、Git blob、字节数及机器可读数据，原历史结论不变。原件：
+- [第39轮_CEMC_Euclid_25项分问质检.csv](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/0e2977baf0ffba0c15a0cd95701af351db47fe2d/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E8%A1%A5%E5%85%85%E5%8D%B7/%E7%AC%AC39%E8%BD%AE_CEMC_Euclid_25%E9%A1%B9%E5%88%86%E9%97%AE%E8%B4%A8%E6%A3%80.csv)
+- [第41轮_CEMC_Fermat_43套待办.csv](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/0e2977baf0ffba0c15a0cd95701af351db47fe2d/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E8%A1%A5%E5%85%85%E5%8D%B7/%E7%AC%AC41%E8%BD%AE_CEMC_Fermat_43%E5%A5%97%E5%BE%85%E5%8A%9E.csv)
+- [第41轮_CEMC_Fermat_编译质检.json](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/0e2977baf0ffba0c15a0cd95701af351db47fe2d/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E8%A1%A5%E5%85%85%E5%8D%B7/%E7%AC%AC41%E8%BD%AE_CEMC_Fermat_%E7%BC%96%E8%AF%91%E8%B4%A8%E6%A3%80.json)
+- [第41轮_CEMC_Fermat_逐题质检.csv](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/0e2977baf0ffba0c15a0cd95701af351db47fe2d/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E8%A1%A5%E5%85%85%E5%8D%B7/%E7%AC%AC41%E8%BD%AE_CEMC_Fermat_%E9%80%90%E9%A2%98%E8%B4%A8%E6%A3%80.csv)

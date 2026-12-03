@@ -45,7 +45,7 @@ ETEAM、FEMSSISA、NZMO、TFJM、USAMTS的独立历史CSV已合为各赛事的 `
 ### 第 28 轮
 - [IMO 2026 第67届国际数学奥林匹克六题中文整卷](第28轮_来源与疑题日志.md#imo-2026)：官方两页原卷；Problem 1—6全部翻译；3页PDF通过XeLaTeX及视觉检查。
 - [墨西哥 OMM 2026 Nivel 4 第15题图形修订](第28轮_来源与疑题日志.md#omm-nivel-4-2026)：原15题中文稿不重复计题；第15题蜘蛛网图按官方第4页截图补正可见连线并更新TikZ。
-- [第28轮全球43套进度CSV](第28轮_全球43套与南非进度.csv)；[候选卷登记CSV](第28轮_全球高中竞赛候选卷登记.csv)。
+- [第28轮全球43套进度CSV](第28轮_历史审计与校验档案.json)（[归并前原件](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/0e2977baf0ffba0c15a0cd95701af351db47fe2d/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E7%AC%AC28%E8%BD%AE_%E5%85%A8%E7%90%8343%E5%A5%97%E4%B8%8E%E5%8D%97%E9%9D%9E%E8%BF%9B%E5%BA%A6.csv)）；[候选卷登记CSV](第28轮_历史审计与校验档案.json)（[归并前原件](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/0e2977baf0ffba0c15a0cd95701af351db47fe2d/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E7%AC%AC28%E8%BD%AE_%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E7%AB%9E%E8%B5%9B%E5%80%99%E9%80%89%E5%8D%B7%E7%99%BB%E8%AE%B0.csv)）。
 
 第 28 轮净新增中文翻译6题（IMO 2026）；新增完整候选卷1套。OMM第15题只作既有题图形修订，不重复计题。原43套正式验收数不变：历史声称37套完成、6套待核仍需逐卷终审。南非Grade 10 Q17原印疑点仍未解决。
 
@@ -70,3 +70,10 @@ ETEAM、FEMSSISA、NZMO、TFJM、USAMTS的独立历史CSV已合为各赛事的 `
 - [第11轮台账口径纠偏说明](历史批次/早期赛事与台账/历史质检记录.md#第11轮43套台账与其他未决事项)。
  
 - [FEMSSISA 第89轮 Grade 10 20题译稿与历史记录](历史批次/赛事分卷/FEMSSISA/历史质检记录.md#第89轮grade-10-完整中文译稿历史记录)
+
+
+## 结构化历史台账统一入口
+
+- [早期赛事与台账](历史批次/早期赛事与台账/历史审计与校验档案.json)
+- [第28轮](第28轮_历史审计与校验档案.json)
+- [补充卷](补充卷/历史审计与校验档案.json)

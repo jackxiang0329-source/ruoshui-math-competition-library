@@ -635,3 +635,11 @@ FEMSSISA 第102、103、105轮的6份Markdown原文并入现有赛事历史质�
 ETEAM 16份、FEMSSISA 17份、TFJM 17份、NZMO 4份、USAMTS 3份，共57份历史CSV分别合为5份统一命名的JSON档案。ONM 2份CSV合入原质检记录并改名 `ONM_历史质检记录.md`，原Romania子目录取消。全部59份CSV保存原文、原路径、原Git blob、字节数及逐行解析数据，原件通过固定提交恢复。独立数学源码、构建脚本、历史验收口径不变；未重新编译。本轮净减54个文件及1个目录。
 
 - [整理前赛事分卷](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/efd015ff8a78ac054fd59da6dd3d95c4b5699b6f/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E8%B5%9B%E4%BA%8B%E5%88%86%E5%8D%B7)。
+
+
+## 2026-12-03：早期赛事、第28轮与补充卷台账合订
+
+早期赛事16份CSV、第28轮5份CSV、补充卷3份CSV及1份JSON，共25份原记录分别合为3份统一命名的档案；全文、路径、Git blob、字节数、逐行或原JSON数据完整保存，质检与导航链接同步。独立数学源码及压缩稿不变，未重新编译。净减少22个文件。
+
+- [早期赛事归并前目录](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/f9b013f6db90ed76beeb84d64c1fea2c7c4fd7d0/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E6%97%A9%E6%9C%9F%E8%B5%9B%E4%BA%8B%E4%B8%8E%E5%8F%B0%E8%B4%A6)。
+- [第28轮与补充卷归并前目录](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/0e2977baf0ffba0c15a0cd95701af351db47fe2d/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B)。
