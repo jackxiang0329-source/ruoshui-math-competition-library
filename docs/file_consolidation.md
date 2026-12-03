@@ -643,3 +643,11 @@ ETEAM 16份、FEMSSISA 17份、TFJM 17份、NZMO 4份、USAMTS 3份，共57份�
 
 - [早期赛事归并前目录](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/f9b013f6db90ed76beeb84d64c1fea2c7c4fd7d0/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E6%97%A9%E6%9C%9F%E8%B5%9B%E4%BA%8B%E4%B8%8E%E5%8F%B0%E8%B4%A6)。
 - [第28轮与补充卷归并前目录](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/0e2977baf0ffba0c15a0cd95701af351db47fe2d/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B)。
+
+
+## 2026-12-03：RMM历史说明合订与USAMTS单轮目录扁平化
+
+- RMM与RSME来源不同，保留两套数学正文和各自工程；纠正RMM索引误置，将旧README和翻译质检规范原文完整保留在现有README中，取消独立规范文件。未解答主文件与PDF统一为同名，正文不改。
+- USAMTS单轮目录取消，历史质检记录和结构化档案增加赛事名前缀；第120轮TeX、构建脚本及JSON原Git blob迁移至赛事分卷同级，更新现行链接，历史固定提交链接不改。
+- 本轮净减1个文件、1个目录；未新增数学题目，未重新编译，不改变历史验收状态。
+- [整理前RMM目录](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/6d9184ae2556b51585d7be9e5bd81e199dc78426/%E6%9D%82%E5%BF%97%E8%AF%95%E9%A2%98/RMM%E5%BE%81%E8%A7%A3%E4%B9%A0%E9%A2%98%E8%A7%A3%E7%AD%94)；[整理前USAMTS目录](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/6d9184ae2556b51585d7be9e5bd81e199dc78426/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E8%B5%9B%E4%BA%8B%E5%88%86%E5%8D%B7/USAMTS)。
