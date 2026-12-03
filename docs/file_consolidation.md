@@ -173,3 +173,16 @@ FEMSSISA 第102、103、105轮的6份Markdown原文并入现有赛事历史质�
 伯克利8份指南和讲义合订为1份，哈佛4份指南合订为1份、6份命题草稿及待核资料合订为1份。共18份原文合订为3份，净减少15个文件、6个目录。各资料块保留原文件全字节、原类别、固定快照和SHA，场次待核不升级认证；README入口、18条精确来源行号、既有进度记录同步更新。原有图片引用保留，未重新下载图片或编译。历年试题、原版试卷、参考题解及哈佛专题样题本轮不动。
 
 [整理前快照](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/0c77e8006bd01960a57cd01a459b62ced12e01e5)
+
+
+## 2026-12-03：FEMSSISA 第89轮与 CEMC 第42轮资料归并
+
+第89轮 README 原文并入 FEMSSISA 既有历史质检记录，三份 TeX/CSV 原 blob 移入赛事目录并统一采用第89轮前缀，取消 Grade_10/round89 两层目录。第42轮来源版权日志原文并入该轮既有 README。两份独立 Markdown 净减少，数学正文、逐题 CSV 和历史版权结论不变；本轮未重新编译。
+
+[整理前固定快照](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/f15ae67c69693f237ac88218a053549fd9cb65a8)。
+
+- [20_question_QA.csv](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/f15ae67c69693f237ac88218a053549fd9cb65a8/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E8%B5%9B%E4%BA%8B%E5%88%86%E5%8D%B7/FEMSSISA/Grade_10/round89/20_question_QA.csv) → `竞赛试题/2026全球高中数学竞赛/历史批次/赛事分卷/FEMSSISA/第89轮_Grade10逐题质检.csv`
+- [FEMSSISA_2026_G10_all20_chinese.tex](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/f15ae67c69693f237ac88218a053549fd9cb65a8/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E8%B5%9B%E4%BA%8B%E5%88%86%E5%8D%B7/FEMSSISA/Grade_10/round89/FEMSSISA_2026_G10_all20_chinese.tex) → `竞赛试题/2026全球高中数学竞赛/历史批次/赛事分卷/FEMSSISA/第89轮_FEMSSISA2026_Grade10_20题中文译稿.tex`
+- [round89_50set_progress.csv](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/f15ae67c69693f237ac88218a053549fd9cb65a8/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E8%B5%9B%E4%BA%8B%E5%88%86%E5%8D%B7/FEMSSISA/Grade_10/round89/round89_50set_progress.csv) → `竞赛试题/2026全球高中数学竞赛/历史批次/赛事分卷/FEMSSISA/第89轮_50套进度.csv`
+- [竞赛试题/2026全球高中数学竞赛/历史批次/赛事分卷/FEMSSISA/Grade_10/round89/README.md](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/f15ae67c69693f237ac88218a053549fd9cb65a8/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E8%B5%9B%E4%BA%8B%E5%88%86%E5%8D%B7/FEMSSISA/Grade_10/round89/README.md) → `竞赛试题/2026全球高中数学竞赛/历史批次/赛事分卷/FEMSSISA/历史质检记录.md`
+- [竞赛试题/2026全球高中数学竞赛/历史批次/日期批次/2026-11-07/run-42/source-copyright-log.md](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/f15ae67c69693f237ac88218a053549fd9cb65a8/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E6%97%A5%E6%9C%9F%E6%89%B9%E6%AC%A1/2026-11-07/run-42/source-copyright-log.md) → `竞赛试题/2026全球高中数学竞赛/历史批次/日期批次/2026-11-07/run-42/README.md`
