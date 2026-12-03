@@ -1054,3 +1054,23 @@ xelatex -interaction=nonstopmode Gorbachev.tex
 - 剑桥STEP：`资格考试/剑桥大学数学系入学考试及解析（Step 2&3）` → `资格考试/大学入学考试/剑桥大学STEP数学入学考试`，整棵 Git 子树 `21c5bcb074353e0c2b63d614356faad3ee3b200c` 原样迁移，266份文件（含原PDF、文本提取、生成源码、模板及脚本）不变；旧目录名称只保留在历史记录。STEP脚本原有本地绝对路径依赖尚待单独修复。
 - 法国X-ENS：`资格考试/大学入学考试/ENS-MathD` → `资格考试/大学入学考试/法国X-ENS数学入学考试`；原主文件 XENS_Book.tex 与正文 xens_content.tex 按原输入位置逐字合订，正文反向截取一致，原正文 blob SHA `67551bbfb17a1e86d4b5f5cf9fbba108c544f229`；主稿及PDF统一为 法国X-ENS数学入学考试.tex/pdf，原 PDF blob `99c1d22085aebeacf2d4e0f52ada833041c8ac31` 不变，独立术语表、记号表、招生简章、模板和工具保留。主稿编译命令注释同步改名。
 - 根导航更新，历史归并记录中的旧路径保持原样；未重新编译、未做数学终审，跨仓库旧链接未穷尽核验。
+
+
+## 2026-12-03：剑桥 STEP 全部分卷按年度无损合订
+
+原 62 份分卷（2011、2014—2025 年，共 2,117,155 字节）按 content.tex 既有顺序归入 13 个年度 TEX 文件，逐份反向截取与原文一致，保留原文件路径及 Git blob SHA 注记，取消 papers 子目录及中间 content.tex。主入口与成品统一为 剑桥大学STEP数学入学考试.tex/pdf，PDF blob 不变。年度文件留在生成目录，不新增层级；考虑正文超过 2 MB，保留年度编辑边界，未进行单文件强制拼接。原始 PDF、两类文本提取、模板和图片保持原 blob。build.py、progress.py、qc.py 切换年度结构与相对项目路径；make_content.py 改为仅向项目外新建暂存目录生成骨架，extract.py、xml2text.py 改用 PATH 或环境变量配置 Poppler。脚本及 LaTeX 未实际运行或编译，原有字体依赖仍保留；外部旧链接未穷尽验证，未进行数学终审。原文件可由父提交恢复。
+
+年度合订文件 Git blob SHA：
+- 2011年STEP考试资料.tex：`92af3e74a61085e47fdb731b14b29ab77cf6689c`
+- 2014年STEP考试资料.tex：`1a15aab928e49142e53814fd09e780278de72f50`
+- 2015年STEP考试资料.tex：`5b1fe77c71143cfb3e941e786fb10e091d911559`
+- 2016年STEP考试资料.tex：`60eb7af8407d6f1234978da3fde4446bb9d71867`
+- 2017年STEP考试资料.tex：`a85ce5cde9937f93bac6409b7d50a50b12164cd2`
+- 2018年STEP考试资料.tex：`2c4954ca0bbebe6d9d5c5ce97c3a7f11250ab8d6`
+- 2019年STEP考试资料.tex：`c18e7e2a989dd403b251eb371c7a5eb7b6a251dd`
+- 2020年STEP考试资料.tex：`b9c8727f4c8aa85591c2b331e87301372a9ba4d6`
+- 2021年STEP考试资料.tex：`7a4f6e4643e0103ff0fc055f3b0eb01044d4b37a`
+- 2022年STEP考试资料.tex：`4d8e9c29e4a1bd69970cbbb404ad1fddf518e514`
+- 2023年STEP考试资料.tex：`2b746dbeb1970ad638aa440035906f15c6a0be30`
+- 2024年STEP考试资料.tex：`f85a3acbec8832aea7b39174ac5aae70e0a52f79`
+- 2025年STEP考试资料.tex：`ed1e7071e80323257e0313b614a05e3fdcd48195`

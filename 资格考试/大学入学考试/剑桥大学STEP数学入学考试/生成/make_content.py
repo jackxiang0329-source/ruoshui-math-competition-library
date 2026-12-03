@@ -5,7 +5,7 @@
     papers/<同名>.tex    —— 每份源文件一个正文文件（含分题占位）
 
 已存在的 papers/*.tex **不会覆盖**（保护已录入的译文）。
-用法：python _make_scaffold.py
+用法：python make_content.py 新建暂存目录（不会改写已合订正文）
 """
 import io
 import os
@@ -15,12 +15,18 @@ import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-D = r"C:\MathTrans\step\生成"
-ROOT = os.path.dirname(D)
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if len(sys.argv) != 2:
+    raise SystemExit("请指定尚不存在的暂存目录；已合订的年度正文不会被改写。")
+D = os.path.abspath(sys.argv[1])
+if os.path.commonpath([D, ROOT]) == ROOT:
+    raise SystemExit("暂存目录必须位于本项目之外。")
+os.makedirs(D, exist_ok=False)
 PDF_DIR = os.path.join(ROOT, "PDF")
 TXT_DIR = os.path.join(ROOT, "文本")
 PAPERS = os.path.join(D, "papers")
-PDFINFO = r"C:\soft\MiKTeX\miktex\bin\x64\pdfinfo.exe"
+os.makedirs(PAPERS, exist_ok=False)
+PDFINFO = os.environ.get("PDFINFO", "pdfinfo")
 
 
 def pdf_pages(base):

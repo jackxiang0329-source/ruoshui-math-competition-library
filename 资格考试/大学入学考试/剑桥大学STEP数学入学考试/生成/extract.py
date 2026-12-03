@@ -18,9 +18,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PDF_DIR = os.path.join(ROOT, "PDF")
 TXT_DIR = os.path.join(ROOT, "文本")
 
-BIN = r"C:\soft\MiKTeX\miktex\bin\x64"
-PDFINFO = os.path.join(BIN, "pdfinfo.exe")
-PDFTOTEXT = os.path.join(BIN, "pdftotext.exe")
+PDFINFO = os.environ.get("PDFINFO", "pdfinfo")
+PDFTOTEXT = os.environ.get("PDFTOTEXT", "pdftotext")
 
 
 def run(cmd):

@@ -22,7 +22,7 @@ from collections import Counter
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-PDFTOHTML = r"C:\soft\MiKTeX\miktex\bin\x64\pdftohtml.exe"
+PDFTOHTML = os.environ.get("PDFTOHTML", "pdftohtml")
 
 FONTSPEC = re.compile(r'<fontspec id="(\d+)" size="(\d+)"[^>]*family="([^"]*)"')
 TEXT = re.compile(r'<text top="(-?\d+)" left="(-?\d+)" width="(\d+)" '

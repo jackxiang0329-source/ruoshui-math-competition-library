@@ -1,16 +1,15 @@
 # -*- coding: utf-8 -*-
 """编译流程：复制主文件为 _main.tex（ASCII 名）-> xelatex 两遍 -> 输出中文名 -> 日志质检 -> 清理。"""
-import ctypes
 import glob
 import io
 import os
 import shutil
 import subprocess
 
-D = r"C:\MathTrans\step\生成"
-MAIN = os.path.join(D, "step.tex")
+D = os.path.dirname(os.path.abspath(__file__))
+MAIN = os.path.join(D, "剑桥大学STEP数学入学考试.tex")
 TMP = os.path.join(D, "_main.tex")
-PDF = os.path.join(D, "剑桥STEP数学入学考试题及解答.pdf")
+PDF = os.path.join(D, "剑桥大学STEP数学入学考试.pdf")
 
 shutil.copy2(MAIN, TMP)
 os.chdir(D)
@@ -24,8 +23,6 @@ for _ in range(2):
         txt = io.open(OUT, encoding="utf-8", errors="replace").read()
         print(txt[-4000:])
         raise SystemExit("xelatex 失败")
-if os.path.exists(PDF):
-    os.remove(PDF)
 os.replace(os.path.join(D, "_main.pdf"), PDF)
 
 # 日志质检
@@ -37,9 +34,8 @@ print("错误:%d 缺字:%d Overfull:%d" % (len(errs), len(miss), len(over)))
 for l in (errs + miss + over)[:30]:
     print("  ", l.strip()[:160])
 
-# 清理 _main.*（用 DeleteFileW 永久删除）
-k32 = ctypes.windll.kernel32
+# 清理本次编译临时文件
 for f in glob.glob(os.path.join(D, "_main.*")) + [OUT]:
     if os.path.exists(f):
-        k32.DeleteFileW(f)
+        os.remove(f)
 print("OK ->", PDF)

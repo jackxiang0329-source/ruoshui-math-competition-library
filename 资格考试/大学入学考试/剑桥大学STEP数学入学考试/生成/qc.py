@@ -1,15 +1,16 @@
 # -*- coding: utf-8 -*-
 """中译稿质检：标点、错漏、括号平衡、公式异常、非译残留。
-扫描 content.tex 与 papers/*.tex，报告写入 文本/_qc.txt。"""
+扫描按年度合订的 STEP 正文，报告写入 文本/_qc.txt。"""
 import glob
 import io
 import os
 import re
 
-D = r"C:\MathTrans\step\生成"
-TXT = r"C:\MathTrans\step\文本"
-files = ([os.path.join(D, "content.tex")]
-         + sorted(glob.glob(os.path.join(D, "papers", "*.tex"))))
+D = os.path.dirname(os.path.abspath(__file__))
+TXT = os.path.join(os.path.dirname(D), "文本")
+files = sorted(glob.glob(os.path.join(D, "????年STEP考试资料.tex")), reverse=True)
+if not files:
+    raise SystemExit("没有找到年度正文")
 S = "\n".join(io.open(f, encoding="utf-8").read() for f in files)
 lines = S.split("\n")
 out = io.open(os.path.join(TXT, "_qc.txt"), "w", encoding="utf-8")
