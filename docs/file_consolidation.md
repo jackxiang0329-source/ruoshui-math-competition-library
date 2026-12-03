@@ -563,3 +563,42 @@ FEMSSISA 第102、103、105轮的6份Markdown原文并入现有赛事历史质�
 - `竞赛试题/2026全球高中数学竞赛/第28轮_交付摘要.md` → `竞赛试题/2026全球高中数学竞赛/第28轮_来源与疑题日志.md`。
 - `竞赛试题/2026全球高中数学竞赛/历史批次/早期赛事与台账/第30轮_南非60题审计摘要.md` → `竞赛试题/2026全球高中数学竞赛/历史批次/早期赛事与台账/历史质检记录.md`。
 - `竞赛试题/2026全球高中数学竞赛/全球高中竞赛候选卷登记_第28轮.csv` → `竞赛试题/2026全球高中数学竞赛/第28轮_全球高中竞赛候选卷登记.csv`。
+
+
+## 2026-12-03：仓库管理文档归并
+
+统一管理入口：旧编辑器历史记录和目录迁移说明并入本文件，哈佛与伯克利的进度文件并入各自 README。原文正文保留，标题调整为二级或三级，原始文件可通过下列链接恢复。独立试题、题解、来源索引、PDF、TeX及构建脚本均不改动。
+
+- [原 docs/editor_history.md](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/b28f28a212cb5b81aa461825655f4eb3b88607b6/docs/editor_history.md) → `docs/file_consolidation.md`。
+- [原 docs/migration_2026_10_24.md](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/b28f28a212cb5b81aa461825655f4eb3b88607b6/docs/migration_2026_10_24.md) → `docs/file_consolidation.md`。
+- [原 资格考试/博士资格考试/加州大学伯克利分校数学博士预备考试/PROGRESS.md](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/b28f28a212cb5b81aa461825655f4eb3b88607b6/%E8%B5%84%E6%A0%BC%E8%80%83%E8%AF%95/%E5%8D%9A%E5%A3%AB%E8%B5%84%E6%A0%BC%E8%80%83%E8%AF%95/%E5%8A%A0%E5%B7%9E%E5%A4%A7%E5%AD%A6%E4%BC%AF%E5%85%8B%E5%88%A9%E5%88%86%E6%A0%A1%E6%95%B0%E5%AD%A6%E5%8D%9A%E5%A3%AB%E9%A2%84%E5%A4%87%E8%80%83%E8%AF%95/PROGRESS.md) → `资格考试/博士资格考试/加州大学伯克利分校数学博士预备考试/README.md`。
+- [原 资格考试/博士资格考试/哈佛大学历年数学博士资格考试/PROGRESS.md](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/b28f28a212cb5b81aa461825655f4eb3b88607b6/%E8%B5%84%E6%A0%BC%E8%80%83%E8%AF%95/%E5%8D%9A%E5%A3%AB%E8%B5%84%E6%A0%BC%E8%80%83%E8%AF%95/%E5%93%88%E4%BD%9B%E5%A4%A7%E5%AD%A6%E5%8E%86%E5%B9%B4%E6%95%B0%E5%AD%A6%E5%8D%9A%E5%A3%AB%E8%B5%84%E6%A0%BC%E8%80%83%E8%AF%95/PROGRESS.md) → `资格考试/博士资格考试/哈佛大学历年数学博士资格考试/README.md`。
+
+## 题库重新分类：2026-10-24
+
+按资料来源分类：竞赛、期刊征解、资格/入学考试、网络数学、个人习题和数学文献分别管理。保留原 Git tree SHA，未重新编码或删除任何子文件。
+
+| 旧目录 | 新目录 | 文件数 | 原 tree SHA |
+|---|---|---:|---|
+| `杂志试题/X数学帖子翻译汇总` | `网络数学/数学社交平台/X数学帖子翻译汇总` | 6826 | `a1cf74a35b35af7435913b5329386317e0bf0390` |
+| `杂志试题/个人习题整理` | `专题习题/个人习题整理` | 7 | `d0a37788e7c9c2b3cc3110311bcd14d4e5f4ce9c` |
+| `杂志试题/拉玛努金早期文章选译` | `研究与文献/拉玛努金早期文章选译` | 83 | `bfbb63477815946a4d49473b00fece734f50a970` |
+| `竞赛试题/入学试题` | `资格考试/大学入学考试` | 10 | `ce2a4911be57a832d23a2b22dd4467dcbc1f404f` |
+| `竞赛试题/大学竞赛/四本习题合集（合并文件）` | `专题习题/四本习题合集（合并文件）` | 70 | `494f14de996fa07e5625f0d5baae8def62ebefee` |
+
+备份分支：`backup/pre-classification-2026-10-24`。原有 3 个 Git 历史包可在[归档分支的 `_history/`](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-round2-consolidation/_history)获取。下次同步本地 Windows 资料前，必须先应用此目录映射，避免旧路径重新出现。
+
+## 编辑器历史记录
+
+原有 `.codebuddy/` 记录保存在[整理前的归档分支](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-report-and-draft-cleanup)。以下链接可直接打开原目录。
+
+- [竞赛试题/大学竞赛/丘成桐大学生数学竞赛](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-report-and-draft-cleanup/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E4%B8%98%E6%88%90%E6%A1%90%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/.codebuddy)
+- [竞赛试题/大学竞赛/印第安纳大学数学竞赛](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-report-and-draft-cleanup/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%8D%B0%E7%AC%AC%E5%AE%89%E7%BA%B3%E5%A4%A7%E5%AD%A6%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/.codebuddy)
+- [竞赛试题/大学竞赛/国际大学生数学竞赛试题](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-report-and-draft-cleanup/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%9B%BD%E9%99%85%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/.codebuddy)
+- [竞赛试题/大学竞赛/基辅国立大学数学竞赛](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-report-and-draft-cleanup/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%9F%BA%E8%BE%85%E5%9B%BD%E7%AB%8B%E5%A4%A7%E5%AD%A6%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/.codebuddy)
+- [竞赛试题/大学竞赛/多伦多大学数学竞赛试题](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-report-and-draft-cleanup/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%A4%9A%E4%BC%A6%E5%A4%9A%E5%A4%A7%E5%AD%A6%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/.codebuddy)
+- [竞赛试题/大学竞赛/美国普特南大学生数学竞赛](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-report-and-draft-cleanup/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E7%BE%8E%E5%9B%BD%E6%99%AE%E7%89%B9%E5%8D%97%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/.codebuddy)
+- [竞赛试题/大学竞赛/莫斯科大学数学竞赛试题](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-report-and-draft-cleanup/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E8%8E%AB%E6%96%AF%E7%A7%91%E5%A4%A7%E5%AD%A6%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/.codebuddy)
+- [竞赛试题/大学竞赛/近畿大学数学竞赛试题](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-report-and-draft-cleanup/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E8%BF%91%E7%95%BF%E5%A4%A7%E5%AD%A6%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/.codebuddy)
+- [网络数学/数学社交平台/X数学帖子翻译汇总/mathbook](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-report-and-draft-cleanup/%E7%BD%91%E7%BB%9C%E6%95%B0%E5%AD%A6/%E6%95%B0%E5%AD%A6%E7%A4%BE%E4%BA%A4%E5%B9%B3%E5%8F%B0/X%E6%95%B0%E5%AD%A6%E5%B8%96%E5%AD%90%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/mathbook/.codebuddy)
+- [资格考试/剑桥大学数学系入学考试及解析（Step 2&3）](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-report-and-draft-cleanup/%E8%B5%84%E6%A0%BC%E8%80%83%E8%AF%95/%E5%89%91%E6%A1%A5%E5%A4%A7%E5%AD%A6%E6%95%B0%E5%AD%A6%E7%B3%BB%E5%85%A5%E5%AD%A6%E8%80%83%E8%AF%95%E5%8F%8A%E8%A7%A3%E6%9E%90%EF%BC%88Step%202%263%EF%BC%89/.codebuddy)
