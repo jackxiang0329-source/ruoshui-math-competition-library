@@ -20,3 +20,17 @@
 - [三个 Git 历史包](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-round2-consolidation/_history)保存原独立仓库的提交历史，按原文件名下载。
 - [大学物理 24 题样板](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-round2-consolidation/university-physics)与[当时的构建工作流](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/archive/pre-round2-consolidation/.github/workflows/ruoshui-physics.yml)一并归档。现行题库见[大学物理题库](https://github.com/jackxiang0329-source/ruoshui-physics-bank)。
 - 网络数学的 `_cache_sync.txt` 与 `_cache_vs_images.txt` 由扫描工具输出，旧结果见[归档分支](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-round2-consolidation/%E7%BD%91%E7%BB%9C%E6%95%B0%E5%AD%A6/%E6%95%B0%E5%AD%A6%E7%A4%BE%E4%BA%A4%E5%B9%B3%E5%8F%B0/X%E6%95%B0%E5%AD%A6%E5%B8%96%E5%AD%90%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/X_Images/_xtools)。
+
+## 2026-12-03：字节级去重与冗余入口归并
+
+本轮以 Git blob SHA 相等为正文副本合并的必要条件；保留常规文本、XML 抽取文本的不同版本，不删除任何独立试题、解析、PDF、图片或正式 LaTeX 工程。原始提交：[整理前快照](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/23f8f50914b0814df9f3afe13f899b9233b3393c)。
+
+| 移除的原路径 | 保留位置或说明 |
+| --- | --- |
+| `资格考试/剑桥大学数学系入学考试及解析（Step 2&3）/文本/2018_STEP3_ExaminersReport+Solutions+MarkScheme.xml.txt` | `资格考试/剑桥大学数学系入学考试及解析（Step 2&3）/文本/xml/2018_STEP3_ExaminersReport+Solutions+MarkScheme.txt`（相同 blob：`4a8a43d45ede846a7cce176b3c56c16b74ec4679`） |
+| `资格考试/剑桥大学数学系入学考试及解析（Step 2&3）/文本/2019_STEP2_ExaminersReport+Solutions+MarkScheme.xml.txt` | `资格考试/剑桥大学数学系入学考试及解析（Step 2&3）/文本/xml/2019_STEP2_ExaminersReport+Solutions+MarkScheme.txt`（相同 blob：`08cabb57069569d7166b7789fe96adfee775df5e`） |
+| `资格考试/剑桥大学数学系入学考试及解析（Step 2&3）/文本/2019_STEP3_ExaminersReport+Solutions+MarkScheme.xml.txt` | `资格考试/剑桥大学数学系入学考试及解析（Step 2&3）/文本/xml/2019_STEP3_ExaminersReport+Solutions+MarkScheme.txt`（相同 blob：`1f6dc859fbf0c0abc70460a0446846259920d0bc`） |
+| `pku-thu-calculus/README.md` | 根目录 `README.md` 的北大、清华微积分入口，合并迁移及历史版本说明 | 
+| `专题习题/四本习题合集（合并文件）/testimg.tex` | 仅封面图测试，无试题或解析，正式模板、封面和构建脚本不变；可由整理前快照恢复 |
+
+命名规则：STEP XML 抽取底本统一使用 `文本/xml/<原试卷文件名>.txt`，取消根文本目录的 `.xml.txt` 重复命名。历史记录、不同帖子来源编号、空抽取状态和独立工程的同内容模板不直接删除；需验证索引、构建和来源关系后另行处理。
