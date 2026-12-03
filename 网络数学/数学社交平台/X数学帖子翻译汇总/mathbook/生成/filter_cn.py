@@ -18,6 +18,7 @@ import os
 import re
 import sys
 from collections import Counter, defaultdict
+from ocr_text import read_ocr_text
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -243,9 +244,9 @@ def main():
     en_words = 0
 
     for acct, name, img in rows:
-        md_path = os.path.join(TXT, acct, name + ".md")
-        md = io.open(md_path, encoding="utf-8", errors="replace").read() \
-            if os.path.exists(md_path) else ""
+        md = read_ocr_text(TXT, acct, name, errors="replace")
+        if md is None:
+            md = ""
         sc, why = score(md)
         dist[max(-9, min(9, sc))] += 1
         pr = prose_text(md)

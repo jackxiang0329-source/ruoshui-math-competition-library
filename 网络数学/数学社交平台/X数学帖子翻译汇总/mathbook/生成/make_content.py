@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""make_content.py -- rebuild accounts/<acct>.tex + content.tex from
-   文本/<acct>/<entry>.md  (GLM-OCR text layer).
+   文本/<acct>.json or 文本/<acct>/<entry>.md (GLM-OCR text layer).
 
 Text-only by default: entries are typeset from the OCR text layer, no image
 is embedded.  Pass --with-images to also emit \includegraphics of the original
@@ -47,6 +47,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cn_translate
 import llm_translate
+from ocr_text import read_ocr_text
 
 D = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(D)
@@ -2233,11 +2234,11 @@ def main():
                 L.append("")
                 cur_date = date
                 seq = 0
-            md = os.path.join(TXT, acct, name + ".md")
+            md_text = read_ocr_text(TXT, acct, name)
             CUR["acct"], CUR["name"] = acct, name
             CUR["math_seen"] = False   # 题面标记：每条重新计
-            if os.path.exists(md):
-                els = parse_md(io.open(md, encoding="utf-8").read())
+            if md_text is not None:
+                els = parse_md(md_text)
                 if TRANSLATE:
                     els = apply_tr(els)
                 body = render_els(els)

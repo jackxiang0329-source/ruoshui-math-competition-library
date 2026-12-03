@@ -114,3 +114,7 @@
 ## 2026-12-03：11月8日历史审计批次归并
 
 将第61—78轮的19个纯审计子目录归并到日期目录；36份Markdown原文合订为1份，42份CSV、JSON及历史校验清单原始字节不变。第66轮两组记录使用独立语义前缀，避免覆盖。所有原路径、原文链接、现行结构化台账链接见[历史质检记录](../%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E6%97%A5%E6%9C%9F%E6%89%B9%E6%AC%A1/2026-11-08/%E5%8E%86%E5%8F%B2%E8%B4%A8%E6%A3%80%E8%AE%B0%E5%BD%95.md)。原校验清单保留历史交付文件名，不直接作为当前目录的校验命令。试卷源码与独立工程未移动。整理前[完整快照](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/6c6d2b91f40d7fbd5f759bcccd1f32ab957727fb)。
+
+## 2026-12-03：网络数学 OCR 按账号合订
+
+首批 `sonukg4india2` 的78份 Markdown OCR 正文合订为 `文本/sonukg4india2.json`，以原始文件名为键，保留每条 `git_blob` 和完整 UTF-8 文本，逐条重算原 Git blob SHA 一致。原账号目录取消；索引编号、来源链接、TeX 和 PDF 不变。`生成/ocr_text.py` 提供共享读取入口，`make_content.py` 和 `filter_cn.py` 兼容散件及合订格式，散件优先。历史原件见[合订前快照](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/96ff16d52b835ff3e5ca353d2d2c8b8d700e5c58/%E7%BD%91%E7%BB%9C%E6%95%B0%E5%AD%A6/%E6%95%B0%E5%AD%A6%E7%A4%BE%E4%BA%A4%E5%B9%B3%E5%8F%B0/X%E6%95%B0%E5%AD%A6%E5%B8%96%E5%AD%90%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/mathbook/%E6%96%87%E6%9C%AC/sonukg4india2)。本轮仅做文本存储与读取适配，不重新评价 OCR 数学正确性。
