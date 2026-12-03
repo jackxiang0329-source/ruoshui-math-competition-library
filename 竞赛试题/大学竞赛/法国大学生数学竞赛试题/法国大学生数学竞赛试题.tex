@@ -329,7 +329,5953 @@ sorting=nty
 \mainmatter
 \pagenumbering{arabic}
 
-\input{content}
+% BEGIN 合订原文 content.tex Git blob d3161fe91f466ca7e0ef1771ed067965da7e3502
+% 法国大学生数学竞赛试题（Concours SMF Junior）内容文件
+% 2017--2022 年试题与解答
+
+\chapter{2017 年试题}
+
+\section*{竞赛须知}
+
+\sloppy
+竞赛于 2017 年 5 月 11 日 23:59 截止。答卷以 PDF 文件形式提交至网站
+
+\centerline{\url{https://concourssmf2017.sciencesconf.org}}
+
+不要求解答全部问题。每个问题一个文件，
+文件名以队名的缩写开头，后接 \texttt{\_solution}，再接问题编号（须与题号一致）。
+例如 \texttt{ACrO\_solution8.pdf}。提交前请先准备好 PDF 文件并阅读提交指南，
+严格按说明操作：每个问题单独提交。不要等到最后一刻才提交。原则上，在竞赛
+结束前您可以访问自己的提交并修改。颁奖仪式将于 6 月 10 日（周六）16:30 在
+巴黎拉丁区的庞加莱研究所（Institut Henri Poincaré）举行，欢迎所有参赛者参加！
+\fussy
+
+\section{问题一：代数}
+
+设 $p,q\ge 2$ 为两个乘法独立（multiplicativement indépendants）的整数，即对任意
+正整数对 $(a,b)$，都有 $p^a\neq q^b$。设 $f(x)$ 与 $g(x)$ 是两个无常数项的复系数
+多项式，满足
+
+\[
+f(x^q)-f(x)=g(x^p)-g(x).
+\tag{1}
+\]
+
+证明：存在复系数多项式 $h(x)$，使得
+
+\[
+h(x^p)-h(x)=f(x),\qquad h(x^q)-h(x)=g(x).
+\tag{2}
+\]
+
+\section{问题二：分析}
+
+\subsection*{记号与问题目标}
+
+设 $T:=\mathbb{R}/2\pi\mathbb{Z}$ 为模 $2\pi$ 的实数集。设 $d$ 为正整数。$\mathbb{T}^d$ 上的函数
+与各变量均为 $2\pi$ 周期的函数等同。可积函数 $f$ 在 $\mathbb{T}^d$ 上的积分可写作
+$\int_{\mathbb{T}^d} f(x)\,dx$ 或 $\int_{(-\pi,+\pi)^d} f(x)\,dx$。对 $p\ge 1$，$L^p(\mathbb{T}^d)$
+是各变量均为 $2\pi$ 周期的可测函数 $f$（的等价类）的全体，满足
+
+\[
+\|f\|_p^p:=\frac{1}{(2\pi)^d}\int_{\mathbb{T}^d}|f(x)|^p\,dx<\infty.
+\]
+
+函数 $f\in L^1(\mathbb{T}^d)$ 的傅里叶（Fourier）系数序列定义为
+
+\[
+\widehat{f}(n):=\frac{1}{(2\pi)^d}\int_{\mathbb{T}^d} f(x)e^{-in\cdot x}\,dx,\qquad n\in\mathbb{Z}^d.
+\]
+
+这里 $n\cdot x$ 是数量积 $\sum n_jx_j$。记 $|x|$ 为 $\mathbb{R}^d$ 中向量 $x$ 的
+Euclid 范数。傅里叶系数的定义可推广到 $\mathbb{T}^d$ 上的有界 Borel 测度。对这样的测度
+$\mu$，令
+
+\[
+\widehat{\mu}(n):=\frac{1}{(2\pi)^d}\int_{\mathbb{T}^d} e^{-in\cdot x}\,\mu(dx),\qquad n\in\mathbb{Z}^d.
+\]
+
+设 $B$ 是 $\mathbb{T}^d$ 上可积函数的 Banach 空间，其中三角多项式稠密。称序列
+$(m(n))_{n\in\mathbb{Z}^d}$ 是 $B$ 的傅里叶乘子（multiplicateur），简称乘子，
+若存在常数 $C$，使得对任意三角多项式 $f$，三角多项式
+
+\[
+T_m f(x):=\sum_{n\in\mathbb{Z}^d} m(n)\widehat{f}(n)e^{in\cdot x}
+\]
+
+满足不等式
+
+\[
+\|T_m f\|_B\le C\|f\|_B.
+\]
+
+乘子的范数 $\|m\|$ 是使上述不等式成立的所有常数 $C$ 的下确界。
+
+当 $B=L^1(\mathbb{T}^d)$ 时，乘子空间与有界测度的傅里叶系数空间一致。与乘子 $m$
+对应的测度 $\mu$ 满足 $T_m f=\mu\ast f$（卷积）。
+
+Sobolev 空间 $W^{1,1}(\mathbb{T}^d)$ 是三角多项式空间按范数
+
+\[
+\|f\|_{W^{1,1}(\mathbb{T}^d)}:=\|f\|_1+\|\nabla f\|_1
+\]
+
+的完备化。本题的目标是证明：$W^{1,1}(\mathbb{T})$ 的傅里叶乘子空间与 $L^1(\mathbb{T})$ 的
+乘子空间一致，但在更高维时不再如此。反例的构造将基于加利亚多–尼伦伯格
+（Gagliardo--Nirenberg）不等式。
+
+\subsection*{A. 预备结果}
+
+\begin{enumerate}
+\item 证明：有界测度的傅里叶系数序列是 $W^{1,1}(\mathbb{T}^d)$ 的乘子，对任意维数 $d$ 成立。
+\item 证明：若 $m$ 是 $W^{1,1}(\mathbb{T}^d)$ 的乘子，则 $\sup_{n\in\mathbb{Z}^d}|m(n)|\le\|m\|$。
+\item 证明：当维数为 $1$ 时，$W^{1,1}(\mathbb{T}^d)$ 的乘子只有有界测度的傅里叶系数序列。
+\item 证明：只需在维数 $2$ 找到反例，即可构造任意维数 $d>1$ 的反例。
+\end{enumerate}
+
+\subsection*{B. 反例}
+
+\begin{enumerate}
+\item 可证明或承认 $W^{1,1}(T^2)$ 的 Gagliardo--Nirenberg 不等式：存在常数 $C$，
+使得对任意三角多项式，
+
+\[
+\|f\|_2\le C\|f\|_{W^{1,1}(T^2)}.
+\]
+
+\item 以下 Khintchine 不等式可以直接引用：设 $X_j$ 是一列独立的 Bernoulli 随机变量，即取
+值 $1$ 与 $-1$ 的概率各为 $1/2$。存在常数 $C$，使得对任意有限序列 $a_n$ 有
+
+\[
+\Bigl(\sum_j |a_j|^2\Bigr)^{1/2}\le C\,E\Bigl(\Bigl|\sum_j a_jX_j\Bigr|\Bigr).
+\]
+
+\item 证明存在常数 $C$，使得对任意取值 $\pm1$ 的系数序列 $(\varepsilon_n)_{n\in\mathbb{Z}^d}$，
+序列 $\varepsilon_n/(|n|^2+1)^{1/2}$ 是范数以 $C$ 为界的乘子。
+\item 由此推出：存在不是有界测度的傅里叶系数的乘子。
+\end{enumerate}
+
+\section{问题三：组合—密码学}
+
+给定整数 $p\ge 1$，$n\ge 2$，$k_i\ge 1$（$i=1,\dots,n$），满足
+
+\[
+k_1+\cdots+k_n=2p.
+\]
+
+设 $S$ 为方程
+
+\[
+x_1+\cdots+x_n=p,\qquad 0\le x_i\le k_i
+\]
+
+的解的集合。目标是对 $c_p:=\#S=|S|$（即集合 $S$ 的基数）给出一个下界。特别地，
+当 $p$ 较大时，希望得到一个关于 $k_1,\dots,k_n$ 的显式下界。证明例如有
+
+\[
+c_p\ge C_n\frac{\prod_{i=1}^n k_i}{\sqrt{\sum_{i=1}^n k_i^2}},
+\]
+
+其中 $C_n>0$ 为常数，可给出其表达式或计算方法。允许提出 $c_p$ 的更好的下界，
+甚至在 $p$ 很大时的简单等价式。
+
+\section{问题四：几何}
+
+在由等边三角形铺砌的平面上，移动一个正多面体（各面均为三角形），其面与铺砌的
+砖大小相同。多面体放置在一块砖上，要移动到相邻的砖上时，它绕前后两块砖的公共
+棱翻倒。从初始位置出发，可以到达哪些位置（砖的位置与多面体的朝向）？研究下列
+正多面体：
+
+\begin{enumerate}
+\item 正四面体；
+\item 正八面体；
+\item 正二十面体。
+\item 补充问题：正四面体在正二十面体上滚动时，可到达哪些位置？
+\end{enumerate}
+
+\section{问题五：建模}
+
+一个人站在一条东西走向的笔直长路的南侧人行道上，需要过马路，同时向西移动
+一段（固定的、非零的）距离。他以规定的恒定速度行走，希望尽快到达目的地。
+然而，只要他走在车道上，就有被车撞倒的风险，该风险（单位时间）是距人行道
+距离的增函数（因此在车道中央最大，越靠近中央越大；还假设该“风险”函数是其
+所在位置的函数）。因此他决定选择一条轨迹，使时间与一个与全程被撞总风险成正比
+的成本之和最小。证明这样的最优轨迹存在，并讨论其定性性质：
+
+\begin{itemize}
+\item 它是否是一个函数的图像？
+\item 曲线和/或图像满足什么微分方程？
+\item 关于该轨迹的曲率能说什么（图像的凹凸性）？
+\end{itemize}
+
+并证明该最优轨迹的唯一性。
+
+\section{问题六：概率}
+
+设 $\mu$ 是 $\mathbb{Z}$ 上固定的概率分布。对 $k\in\mathbb{Z}$，称从 $k$ 出发、
+步长分布为 $\mu$ 的随机游走为定义在概率空间 $(\Omega,\mathcal{F},P)$ 上的随机变量
+序列 $(S_n)_{n\ge 0}$，满足
+
+\begin{itemize}
+\item $S_0=k$ 几乎必然成立；
+\item 步长 $X_n:=S_n-S_{n-1}$（$n\ge 1$）组成的序列 $(X_n)_{n\ge 1}$
+是独立同分布随机变量序列，其共同分布为 $\mu$。
+\end{itemize}
+
+下文中，记 $P_k$ 为 $(\Omega,\mathcal{F})$ 上使 $(S_n)_{n\ge 0}$ 成为从 $k$ 出发、
+步长分布为 $\mu$ 的随机游走的概率测度。本题的目标是描述确定序列
+$(u_k)_{k\in\mathbb{Z}}$ 的方法，该序列定义为
+
+\[
+\forall k\in\mathbb{Z},\qquad u_k=P_k(\forall n\ge 0,\ S_n\ge 0).
+\]
+
+\begin{enumerate}
+\item 先研究如下特殊情形：
+
+\[
+\mu=\frac{3}{4}\delta_1+\frac{1}{4}\delta_{(-2)}.
+\]
+
+证明序列 $(u_k)_{k\in\mathbb{Z}}$ 满足一个线性递推关系，并确定之。证明
+$\lim_{k\to+\infty}u_k=1$，然后用 $k$ 表示 $u_k$。
+
+\item 现在假设 $\mu$ 的支集包含在有限集 $\{-p,\dots,q\}\subset\mathbb{Z}$ 中，
+且 $E(X_1)>0$。确定尽可能一般的方法，用 $k$ 表示 $u_k$。
+\end{enumerate}
+
+\section{问题七：动力系统}
+
+设 $\mathbb{R}^2$ 中一个区域（即连通开集）上的向量场的极限环（cycle limite）
+是一条闭轨道，且是孤立的：这意味着它有一个邻域，其中没有其他周期轨道。
+设 $f(x+iy)=f_1(x,y)+if_2(x,y)$ 是区域 $\mathbb{R}^2=\mathbb{C}$ 上的全纯函数，
+并考虑该区域上由 $X=(f_1,f_2)$ 定义的向量场。证明：向量场 $X$ 不可能有极限环。
+
+\section{问题八：测度论}
+
+设 $n\ge 2$ 为整数，$a_1,a_2,\dots,a_n$ 为实数，$b_1,b_2,\dots,b_n$ 为严格正实数。
+假设
+
+\[
+a_1+a_2+\cdots+a_n=0.
+\]
+
+\begin{enumerate}
+\item 证明不等式
+
+\[
+\Bigl|\sum_{k=1}^n a_kb_k\Bigr|\le\frac{M-m}{M+m}\sum_{k=1}^n |a_kb_k|,
+\tag{3}
+\]
+
+其中 $m=\min_{1\le k\le n} b_k$，$M=\max_{1\le k\le n} b_k$。
+
+\item 证明不等式 (3) 中的常数 $\frac{M-m}{M+m}$ 是最优的。
+
+\item 更一般地，设 $(X,\mathcal{A},\mu)$ 为测度空间，$f\in L^1(\mu)$，
+$g\in L^\infty(\mu)$ 为两个实值函数。假设
+
+\[
+\int_X f(x)\,d\mu(x)=0,
+\]
+
+且 $\alpha\le g(x)\le\beta$ $\mu$-几乎处处成立，其中常数满足 $0<\alpha<\beta<\infty$。
+证明
+
+\[
+\Bigl|\int_X fg\,d\mu\Bigr|\le\frac{\beta-\alpha}{\beta+\alpha}\int_X |fg|\,d\mu.
+\]
+\end{enumerate}
+
+\section{问题九：数论}
+
+对给定的整数 $n\ge 2$，确定最小的整数 $\sigma(n)$，使得 $\mathbb{Z}/n\mathbb{Z}$
+中每个元素都是 $\sigma(n)$ 个平方数之和。
+
+\section{问题十：拓扑}
+
+称度量空间 $(X,d)$ 是测地空间（géodésique），若对任意两点 $x,y\in X$，存在
+（至少）一条连接 $x$ 与 $y$ 的测地线段，即映射 $\gamma:[0,d(x,y)]\to X$，满足
+$\gamma(0)=x$，$\gamma(d(x,y))=y$，且对一切 $0\le s,t\le d(x,y)$ 有
+$d(\gamma(s),\gamma(t))=|s-t|$。
+
+设 $(X,d)$ 是局部紧度量空间。设 $G$ 是通过等距作用在 $X$ 上左作用的群。将作用
+简记为 $(g,x)\mapsto gx$。称该作用是真不连续（proprement discontinue）的，若对任意
+紧集 $K\subset X$，集合
+
+\[
+\{g\in G;\ gK\cap K\neq\varnothing\}
+\]
+
+是有限的。
+
+固定一个局部紧测地度量空间 $(X,d)$。设群 $G$ 通过等距在 $(X,d)$ 上左作用且作用
+真不连续。假设商空间 $X/G$ 是紧的。
+
+\begin{enumerate}
+\item 证明：对任意 $x\in X$ 与任意 $R>0$，数
+
+\[
+N_G(x,R):=\#\{g\in G;\ d(x,g(x))\le R\}
+\]
+
+是有限的。
+
+\item 证明极限
+
+\[
+\delta_G:=\lim_{R\to\infty}\frac{1}{R}\ln N_G(x,R)
+\]
+
+存在，且存在常数 $C$，使得对一切 $R>0$ 有
+
+\[
+N_G(x,R)\ge Ce^{\delta_G R}.
+\]
+
+提示：设 $\Lambda$ 是足够大的实数，使得球 $B(gx,\Lambda)$ 在 $g$ 遍历 $G$ 时覆盖
+$X$。证明函数 $R\mapsto\#\{g\in G;\ R-2\Lambda\le d(x,g(x))\le R+2\Lambda\}$
+是次乘性的。
+\end{enumerate}
+
+\section*{本章小结}
+
+2017 年是 \emph{Concours SMF Junior} 的首届竞赛，共设十道问题，覆盖代数、分析、
+组合—密码学、几何、建模、概率、动力系统、测度论、数论与拓扑十个方向，命题范围
+最广。作为首届竞赛，题目整体注重考察本科阶段的数学基础与基本技巧，同时通过
+密码学、建模等应用型题目，展示了数学在现实问题中的力量。从本章起，竞赛确立了
+「每题先列题面、再附作者解答」的体例，此后各届沿用。
+
+\chapter{2018 年试题}
+
+\section*{竞赛须知}
+
+2018 年 SMF 大学生竞赛（Concours SMF Junior）共设 10 道问题。以下给出每道问题的
+题目、作者本人的解答，以及（若有）评审团在参赛队伍提交的解答中评出的最出色者。
+
+\section{问题一：几何}
+
+设 $C\subset\mathbb{R}^2$ 为 Von Koch（冯·科赫）雪花。对于连续函数
+$f:[0,1]\to\mathbb{R}$，记 $\Gamma_f=\{(x,f(x)):x\in[0,1]\}$ 为其图像。是否存在
+可数多个连续函数 $f_n:[0,1]\to\mathbb{R}$ 和平面等距变换
+$T_n:\mathbb{R}^2\to\mathbb{R}^2$，使得
+
+\[
+C\subset\bigcup_{n\in\mathbb{N}}T_n(\Gamma_{f_n})
+\]
+
+成立？
+
+关于 Von Koch 雪花的参考资料：\url{http://staff.math.su.se/lenb/dok/von-Koch-1904.pdf}
+
+\subsection*{作者解答}
+
+答案是否定的。设 $K$ 为满足
+
+\[
+K=\bigcup_{i=1}^{4}\phi_i(K)
+\]
+
+的唯一非空紧自相似集，其中 $\phi_1(z)=z/3$，
+$\phi_2(z)=(e^{i\pi/3}z+1)/3$，
+$\phi_3(z)=(e^{-i\pi/3}z+e^{i\pi/3}+1)/3$，
+$\phi_4(z)=(z+2)/3$。曲线 $\mathcal{C}$ 是如下得到的连通集：在边长为 1 的
+等边三角形的每条边上放置 $K$ 的一个副本，使 $\mathcal{C}$ 位于三角形外部。
+$\mathcal{C}$ 配备平面欧氏距离诱导的拓扑。不失一般性，可设 $K\subset\mathcal{C}$，
+我们就这样假设。
+
+我们将证明：对任意连续函数 $f:[0,1]\to\mathbb{R}$ 和任意等距变换
+$T:\mathbb{R}^2\to\mathbb{R}^2$，集合 $C\cap T(\Gamma_f)$ 是 $C$ 中的闭集，且在 $C$
+中无处稠密。于是由贝尔（Baire）定理，形如 $C\cap T_n(\Gamma_{f_n})$ 的集合的
+任何可数并仍在完备空间 $C$ 中无处稠密，因此不能覆盖 $C$。
+
+假设 $\mathcal{C}\cap T(\Gamma_f)$ 在 $\mathcal{C}$ 中并非无处稠密。此时，由于
+$T(\Gamma_f)$ 是闭集，存在一点 $c\in\mathcal{C}$ 和一个球 $B(c,r)$（$r>0$）使得
+$\mathcal{C}\cap B(c,r)\subset T(\Gamma_f)$。不失一般性可设
+$\emptyset\neq K\cap B(c,r)\subset T(\Gamma_f)$。此外，存在整数 $j$，使得 $K$
+在相似变换 $S_j$（比例系数 $3^{-j}$）下的像包含在 $K\cap B(c,r)$ 中。
+
+下面证明：在平面的任何方向都能找到一条直线，与 $K$ 至少交于两点；从而由相似性，
+存在一条直线与 $S_j(K)$ 至少交于两点。这将与 $\Gamma_f$ 是函数图像这一性质矛盾
+（因为 $S_j(K)\subset\Gamma_f$），从而证明 $\mathcal{C}\cap T(\Gamma_f)$ 在
+$\mathcal{C}$ 中无处稠密。
+
+首先注意，0 和 1 在系统 $\{\phi_1,\phi_2,\phi_3,\phi_4\}$ 的迭代下的像全部属于
+$K$。特别地，$P_1=\phi_1(0)$，$Q_1=\phi_1(1)=\phi_2(0)$，$Q_2=\phi_2(1)$ 均属于
+$K$。设 $g$ 为从 $\phi_2(K)$（不含 $P_1$）到 $\mathbb{S}^1$ 的映射，把 $Q$ 映为
+$\frac{\overrightarrow{P_1Q}}{\|\overrightarrow{P_1Q}\|}$。由于 $\phi_2(K)$
+连通，$g$ 的像包含 0 与 $\pi/6$ 之间的全部方向，这两个值分别由 $g$ 在 $Q_1$、
+$Q_2$ 处的辐角取到。对 $P_1'=\phi_2(P_1)$、$Q_1'=\phi_2(Q_1)$、
+$Q_2'=\phi_2(Q_2)$ 与 $\phi_2(\phi_2(K))$ 同样处理，可得到在 $\pi/3$ 与 $\pi/2$
+之间所有方向上截 $K$ 至少两点的直线。为覆盖区间 $[\pi/6,\pi/3]$，只需考虑
+$P_1''=\phi_2(1)$、$Q_1''=\phi_2\circ\phi_3(0)$、$Q_2''=\phi_2\circ\phi_3(1)$
+以及把 $\phi_2\circ\phi_3(K)$ 中的 $Q$ 映为
+$\frac{\overrightarrow{QP_1}}{\|\overrightarrow{QP_1}\|}$ 的映射。随后，由于 $K$
+具有竖直对称轴，用角度介于 $-\pi/2$ 与 0 之间的方向补全，即得所证性质。
+
+\subsection*{队伍 ramarov2 的解答（不使用 Baire 定理）}
+
+反设存在这样的序列 $(f_n)_{n\in\mathbb{N}}$ 与 $(T_n)_{n\in\mathbb{N}}$。
+
+如所附参考资料所述，变换 $\Omega$ 把一条线段变为如下曲线：用朝外的等边三角形
+替换其中间的三分之一。$\Omega$ 可作用于折线，只需对折线的每条线段分别作用。
+正是这个变换构造出收敛到 $C$ 的折线序列 $(C_n)_{n\in\mathbb{N}}$。换言之，
+$C_0$ 是任意边长为 1 的等边三角形，$C_{n+1}=\Omega(C_n)$。已知 $C_n$ 由 $4^n$
+条长度为 $3^{-n}$ 的线段组成。
+
+定义变换 $\Phi$：把线段变为（作为曲面的）闭等腰三角形，其顶点为该线段的两个
+端点以及 $\Omega$ 所加等边三角形的不在线段上的那个顶点。$\Phi$ 作用于折线时，
+取对每条线段作用所得三角形的并。记 $F_n=\Phi(C_n)$。
+
+\begin{quote}
+\textbf{引理.} 若 $S$ 是长度为 $r$ 的线段，则 $\Phi(S)$ 是以 $S$ 为底、高为
+$r\sqrt{3}/6$ 的等腰三角形，因而直径为 $r$。
+
+\[
+\Omega(S)\subset\Phi(S),\qquad \Phi(\Omega(S))\subset\Phi(S).
+\]
+
+此外，组成 $\Phi(\Omega(S))$ 的三角形只可能在位于 $\Omega(S)$ 上的底端点处相交，
+且 $\Phi(\Omega(S))$ 包含 $\Phi(S)$ 的所有顶点。
+\end{quote}
+
+\textbf{证明.} 记 $a,b,c,d,e$ 为 $\Omega(S)$ 的相继点，其中 $S=[a,e]$。$\Phi(S)$
+是以 $a,c,e$ 为顶点的三角形围成的曲面。对线段 $[a,b]$ 与 $[b,c]$ 施加 $\Omega$，
+分别得到点 $a'$ 与 $c'$。
+
+若证明点 $a'$ 与 $c'$ 位于线段 $[a,c]$ 上，则三角形 $aa'b$ 与 $bc'c$ 由凸性包含
+在三角形 $ace$ 内。其余情形由轴对称处理。
+
+可设 $a=(0,0)$，$e=(6,0)$，则由勾股定理，$c=(3,\sqrt{3})$，$b=(2,0)$。此外
+$a'=(1,1/\sqrt{3})$，$c'=(2,2/\sqrt{3})$。故 $a',c'\in[a,c]$。
+
+于是对任意线段 $S$ 已证 $\Phi(\Omega(S))\subset\Phi(S)$。此外由凸性，
+$\Omega(S)\subset\Phi(S)$。引理其余部分只需注意 $aa'b$ 与 $bc'c$ 的交恰为 $b$，
+同时 $\{c\}$ 也是 $bc'c$ 与底为 $[c,d]$ 的三角形的交点。
+
+\begin{quote}
+\textbf{引理.} $(F_n)_{n\in\mathbb{N}}$ 是递减的弧连通紧集序列，且 $C\subset F_n$。
+\end{quote}
+
+\textbf{证明.} 对任意 $n\in\mathbb{N}$，$C_n$ 由有限条线段组成，故 $F_n$ 是有限个
+紧集的并，从而是紧集。
+
+设 $n\in\mathbb{N}$，$(S_i)_{i\in I}$ 为描述 $C_n$ 的有限线段族。
+
+\[
+C_{n+1}=\Omega(C_n)=\bigcup_{i\in I}\Omega(S_i)\subset\bigcup_{i\in I}\Phi(S_i)=\Phi(C_n)=F_n
+\]
+
+\[
+F_{n+1}=\Phi(\Omega(C_n))=\bigcup_{i\in I}\Phi(\Omega(S_i))\subset\bigcup_{i\in I}\Phi(S_i)=\Phi(C_n)=F_n
+\]
+
+注意等式 $\Phi(\Omega(C_n))=\bigcup_{i\in I}\Phi(\Omega(S_i))$ 成立，因为
+$\Omega(S_i)$ 对组成 $\Omega(C_n)$ 的线段构成一个划分。
+
+设 $n\in\mathbb{N}$。由参考资料，$C$ 的每一点都是某点列 $x_k\in C_k$ 的极限，
+故 $C$ 的每一点都是 $F_n$ 中点的极限；而 $F_n$ 紧，因而是闭的。所以
+$C\subset F_n$。
+
+弧连通性由归纳证明，注意 $F_1$ 是弧连通的。
+
+首先观察：组成 $F_k$ 的三角形是以 $C_k$ 的某条线段为底的等腰三角形，底长为
+$3^{-k}$，高为 $3^{-k}\sqrt{3}/6$。故存在与 $k$ 无关的常数 $c>0$，使 $F_k$ 的
+每个三角形都含一个直径为 $c3^{-k}$ 的开球。此外 $F_k$ 由 $4^n$ 个三角形组成。
+又取 $m\in\mathbb{N}^*$ 使 $c4^m\geqslant 4\times 3^m$。
+
+\begin{quote}
+\textbf{定理.} 存在递减三角形序列 $(\Delta_n)_{n\in\mathbb{N}}$ 与严格递增整数
+序列 $(a_n)_{n\in\mathbb{N}}$，使得对任意 $n\in\mathbb{N}$，$\Delta_n$ 是组成
+$F_{a_n}$ 的一个三角形，且
+
+\[
+\Delta_n\cap\bigcup_{i=0}^{n-1}T_i(\Gamma_{f_i})=\emptyset
+\]
+\end{quote}
+
+\textbf{证明.} 用归纳构造该序列。取 $a_0=0$，$\Delta_0$ 为组成 $F_0$ 的三个三角形
+中任意一个。假设 $\Delta_n$ 与 $a_n$ 已构造：
+
+由归纳假设，$\Delta_n=\Phi(S)$，其中 $S$ 是组成 $C_{a_n}$ 的一条线段。可设 $S$
+长度为 1。于是 $\Phi(\Omega^m(S))\subset\Delta_n$，且 $\Phi(\Omega^m(S))$ 由 $4^m$
+个三角形组成，它们都进入 $F_{a_n+m}$ 的组成，底长为 $3^{-m}$，每个含一个直径为
+$c3^{-m}$ 的球 $B_i$（$1\leqslant i\leqslant 4^m$）。
+
+若 $p$ 是到直线 $T_n(\{(x,0):x\in[0,1]\})$ 的正交投影，则 $p(\Delta_n)$ 是长度
+$\leqslant 1$ 的区间，包含所有 $p(B_i)$。由于 $p$ 正交且 $T_n$ 是等距，$p(B_i)$
+是长度为 $c3^{-m}$ 的区间。故至少有 4 个 $p(B_i)$ 相交。事实上，否则
+
+\[
+4\leqslant\frac{c4^m}{3^m}\leqslant\sum_{i=1}^{4^m}\int\mathbb{1}_{p(B_i)}\,d\lambda=\int\sum_{i=1}^{4^m}\mathbb{1}_{p(B_i)}\,d\lambda\leqslant 3\int\mathbb{1}_{p(\Delta_n)}\,d\lambda\leqslant 3
+\]
+
+矛盾。于是得到 4 个三角形，其内部被同一条平行于
+$T_n(\{(0,x):x\in[0,1]\})$ 的直线穿过。由引理 1，组成 $F_{a_n+m}$ 的三角形只
+可能在底端点处相交。故存在 $F_{a_n+m}$ 的两个三角形包含在 $\Delta_n$ 中，底长为
+$3^{-m}$（因设 $S$ 长度为 1），其内部被同一条直线 $D$（平行于
+$T_n(\{(0,x):x\in[0,1]\})$）穿过，且相距 $\varepsilon>0$（因为两个三角形是不相交
+的紧集）。记它们为 $\Phi(U)$ 与 $\Phi(V)$，其中 $U$、$V$ 分别为其底。
+
+函数 $f_n$ 在 $[0,1]$ 上连续，故一致连续。存在 $\eta\leqslant\varepsilon/2$，使得
+$|x-y|\leqslant\eta$ 蕴含 $|f_n(x)-f_n(y)|<\varepsilon/2$。下面用一致连续性找一个
+$f_n$ 达不到的小三角形。
+
+取 $k\in\mathbb{N}$ 使 $3^{-m-k}\leqslant\eta/2$。组成 $\Phi(\Omega^k(U))$ 与
+$\Phi(\Omega^k(V))$ 的三角形直径均小于 $\eta/2$。$\Phi(\Omega^k(U))\subset\Phi(U)$
+弧连通且包含 $\Phi(U)$ 的顶点。$D$ 穿过 $\Phi(U)$ 的内部，把平面分成两个开半平面，
+故 $\Phi(U)$ 有一对顶点分居两个半平面。$\Phi(\Omega^k(U))$ 是连通集，与两个开
+半平面都相交，由“过境定理”（théorème des passages des douanes，即连通集穿越分割其边界的基本拓扑性质），它与它们的
+边界 $D$ 相交。于是存在进入 $\Phi(\Omega^k(U))\subset\Phi(U)$ 组成的三角形 $A_U$
+与 $D$ 相交。同理，存在进入 $\Phi(\Omega^k(V))\subset\Phi(V)$ 组成的三角形 $A_V$
+与 $D$ 相交。
+
+反设存在 $x,y\in[0,1]$ 使得 $T_n((x,f_n(x)))\in A_U$ 且
+$T_n((y,f_n(y)))\in A_V$。$T_n$ 是等距，$D$ 平行于
+$T_n(\{(0,x):x\in[0,1]\})$，故
+
+\[
+|x-y|\leqslant d(T_n((x,f_n(x))),D)+d(T_n((y,f_n(y))),D)\leqslant\mathrm{diam}\,A_U+\mathrm{diam}\,A_V\leqslant\eta
+\]
+
+因此 $|f_n(x)-f_n(y)|<\varepsilon/2$。然而，由于 $A_U$ 与 $A_V$ 相距至少
+$\varepsilon$，
+
+\[
+|f_n(x)-f_n(y)|\geqslant d(T_n((x,f_n(x))),T_n((y,f_n(y))))-|x-y|\geqslant\varepsilon-\eta\geqslant\varepsilon/2
+\]
+
+矛盾。故可设 $A_U\cap T_n(\Gamma_{f_n})=\emptyset$。于是令 $\Delta_{n+1}=A_U$，
+$a_{n+1}=a_n+m+k>a_n$。$\Delta_{n+1}$ 是组成 $\Phi(\Omega^k(U))$ 的三角形；由于
+$U$ 是组成 $C_{a_n+m}$ 的线段，$\Delta_{n+1}$ 是组成
+$\Phi(\Omega^k(C_{a_n+m}))=F_{a_n+m+k}=F_{a_{n+1}}$ 的三角形。此外
+
+\[
+\Delta_{n+1}\subset\Phi(\Omega^k(U))\subset\Phi(U)\subset\Delta_n
+\]
+
+最后，
+
+\[
+\Delta_{n+1}\cap\bigcup_{i=0}^{(n+1)-1}T_i(\Gamma_{f_i})\subset\left(\Delta_{n+1}\cap T_n(\Gamma_{f_n})\right)\cup\left(\Delta_n\cap\bigcup_{i=0}^{n-1}T_i(\Gamma_{f_i})\right)=\emptyset
+\]
+
+由题目所附参考资料，$C$ 是 $[0,1]$ 的连续像，故紧，且包含所有 $C_n$ 的顶点。
+三角形 $\Delta_n$ 的一个顶点是组成 $C_{a_n}$ 的某条线段的端点，因而是 $C_{a_n}$
+的顶点。由此得 $C\cap\Delta_n\neq\emptyset$，且作为紧集的交是紧集。此外
+$(a_n)_{n\geqslant 0}$ 是严格递增的整数值序列，故发散。
+
+序列 $(C\cap\Delta_n)_{n\geqslant 0}$ 是递减的非空紧集序列，其直径序列以
+$3^{-a_n}$ 为下界，故趋于 0。由完备性，闭集套定理给出点 $z\in\mathbb{R}^2$，
+使得
+
+\[
+\bigcap_{n\geqslant 0}C\cap\Delta_n=\{z\}
+\]
+
+故对任意 $n\in\mathbb{N}$，$z\notin T_n(\Gamma_{f_n})$，但 $z\in C$。这与初始假设
+$C\subset\bigcup T_n(\Gamma_{f_n})$ 矛盾。
+
+\section{问题二：数论}
+
+证明：对任意两两不同的素数三元组 $(p,q,r)$，方程 $x^p+y^q=z^r$ 存在正整数解
+$(x,y,z)$。
+
+\subsection*{作者解答}
+
+由于 $pq$ 与 $r$ 互素，存在 $s$ 使 $pqs\equiv-1\pmod r$。设 $t$ 满足
+$pqs+1=tr$。另一方面设 $a,b$ 为两个正整数。令 $c=a^p+b^q$，取
+
+\[
+z=c^t,\qquad x=c^{qs}a,\qquad y=c^{ps}b.
+\]
+
+取 $a=b=1$，即得解
+
+\[
+(2^{qs})^p+(2^{qs})^q=2^{pqs+1}=(2^t)^r.
+\]
+
+注：Beal 猜想（由 Beal（比尔）、Tijdeman、Zagier 分别提出）断言：若
+$x^p+y^q=z^r$（$p,q,r>2$）且 $x,y,z$ 两两互素，则不存在正整数解。
+特别地，当三个素数 $p,q,r$ 均为奇数时，本题方程不应有两两互素的正整数解。
+
+\subsection*{队伍 Maly 的解答}
+
+先给一个显然的引理。
+
+\begin{quote}
+\textbf{引理.} 设 $a,b$ 为两个互素的正整数，则存在两个正整数 $c,d$ 使得
+$ac+1=db$。
+\end{quote}
+
+\textbf{证明.} 由 Bézout（贝祖）定理，存在 $\alpha,\beta\in\mathbb{Z}$ 使
+$\alpha a+\beta b=1$，可见 $\alpha$ 与 $\beta$ 符号相反。若 $\alpha$ 为负，证明
+完毕。否则，由于对任意整数 $k$，$(\alpha-kb,\beta+ka)$ 都是方程的解，只需取
+足够大的 $k$ 即得所求解。
+
+设 $c,d$ 为正整数使 $pqc+1=dr$。
+
+\begin{quote}
+\textbf{命题.} 三元组 $(2^{qc},2^{pc},2^d)$ 是方程 $x^p+y^q=z^r$ 的解。
+\end{quote}
+
+\textbf{证明.} 验证是平凡的：
+
+\[
+(2^{qc})^p+(2^{pc})^q=2^{qcp}+2^{pcq}=2^{pqc+1}=2^{dr}=(2^d)^r
+\]
+
+\subsection*{一个推广}
+
+我们提出如下推广。
+
+\begin{quote}
+\textbf{命题.} 设 $a_1,\dots,a_n,r$ 为两两互素的正整数，$n>1$。则方程
+
+\[
+x_1^{a_1}+\cdots+x_n^{a_n}=z^r
+\]
+
+在 $\mathbb{N}^{n+1}$ 中有无穷多解。
+\end{quote}
+
+一切仍归结为存在正整数 $c,d$ 使得 $ca_1\cdots a_n+1=dr$。
+
+\textbf{证明.} 设 $\alpha$ 为严格正整数。对每个 $1\leqslant i\leqslant n$，令
+
+\[
+x_i=n^{c\prod_{j\neq i}a_j}\cdot\alpha^{r\prod_{j\neq i}a_j}
+\]
+
+$z$ 的选择随之确定：
+
+\[
+z=n^d\cdot\alpha^{\prod_j a_j}
+\]
+
+容易验证对每个 $\alpha$ 都得到方程的一个解。
+
+注. 解的无穷性无需引入 $\alpha$ 即可得到：只需注意满足
+$ca_1\cdots a_n+1=dr$（$c,d$ 为正）的 $(c,d)$ 有无穷多对。
+
+\section{问题三：遍历论与鞅}
+
+设 $(X,\mathcal{B},\mu)$ 为概率空间，$T:X\to X$ 为保测可测映射，即
+$\mu\circ T^{-1}=\mu$。四元组 $(X,\mathcal{B},\mu,T)$ 称为可测动力系统。
+
+$\mathcal{B}$ 的元素 $A$ 称为不变的，若 $T^{-1}(A)=A$。由不变集构成的
+$\mathcal{B}$ 的子 $\sigma$-代数记为 $\mathcal{J}$。
+
+Birkhoff（伯克霍夫）遍历定理：对任意 $f\in L^1(\mu)$，对 $\mu$-几乎处处的 $x$，
+有
+
+\[
+\lim_{N\to\infty}\frac{1}{N}\sum_{n=0}^{N-1}f(T^n x)=\mathbb{E}(f|\mathcal{J}).
+\]
+
+此外，若 $f\in L^p(\mu)$，$1\leqslant p<\infty$，则上述极限也在 $L^p$ 意义下存在。
+
+定义在 $(X,\mathcal{B},\mu)$ 上的随机变量序列 $(M_n)_{n\geqslant 1}$ 称为鞅，若
+
+\[
+\forall n\geqslant 1,\quad \mathbb{E}(M_{n+1}\mid M_1,\dots,M_n)=M_n.
+\]
+
+Doob（杜布）定理：若鞅 $(M_n)_{n\geqslant 1}$ 满足
+$\sup_{n\geqslant 1}\mathbb{E}|M_n|<\infty$，则 $M_n$ 几乎必然收敛。此外，若
+$\sup_{n\geqslant 1}\mathbb{E}|M_n|^p<\infty$（$1<p<\infty$），则 $M_n$ 也在 $L^p$
+意义下收敛。
+
+下面给定 $(p_n)_{n\in\mathbb{N}}$ 为 $[0,1]$ 中递减序列，满足 $\sum p_n=\infty$；
+且独立于 $(X,\mathcal{B},\mu)$，给定独立随机变量序列 $(\xi_n)_{n\in\mathbb{N}}$，
+其中 $\xi_n\sim\operatorname{Bernoulli}(p_n)$，即
+$\mathbb{P}(\xi_n=1)=p_n=1-\mathbb{P}(\xi_n=0)$。
+
+考虑随机集合
+
+\[
+\chi=\{n\in\mathbb{N}:\xi_n=1\}.
+\]
+
+\begin{enumerate}
+\item 研究级数 $\sum_{n=1}^{\infty}\frac{p_n}{(p_1+\cdots+p_n)^c}$ 在 $c>0$ 时的
+收敛性。
+
+\item 证明：对任意 $f\in L^2(\mu)$，几乎必然地，对 $\mu$-几乎处处的 $x$，
+
+\[
+\lim_{N\to\infty}\frac{1}{|\chi\cap[1,N]|}\sum_{n\in\chi\cap[1,N]}f(T^n x)=\mathbb{E}(f|\mathcal{J}),
+\]
+
+且极限也在 $L^2(\mu)$ 意义下存在。
+\end{enumerate}
+
+\subsection*{作者解答}
+
+\textbf{1.} 设 $c>0$，$f:\mathbb{R}_+\to\mathbb{R}_+^*$ 连续递减，且对一切整数
+$n\geqslant 1$ 有 $f(n)=p_n$。设 $F$ 为 $f$ 的严格正原函数。函数 $f/F^c=F'/F^c$
+递减。将 $\sum_{k=1}^n f(k)$ 与 $F(n)$ 比较，再将
+$\sum_{k=1}^n f(k)/F(k)^c$ 与 $F'/F^c$ 的任一在 1 与 $n$ 之间取值的原函数（例如
+$c\neq 1$ 时取 $F^{1-c}/(1-c)$，$c=1$ 时取 $\log F$）比较，即得
+$\lim_{n\to\infty}F(n)=+\infty$，进而级数
+$\sum_{n=1}^{\infty}p_n/(p_1+\cdots+p_n)^c$ 收敛当且仅当 $c>1$。
+
+$c>1$ 情形的另一途径. 设 $s_k=p_1+\cdots+p_k$。不失一般性，此处假设 $p_1>1$，
+使对所有 $k\geqslant 1$ 有 $s_k>1$。
+
+情形 $c=2$：收敛性来自不等式
+
+\[
+\sum_{k=1}^{\infty}\frac{p_k}{s_k^2}\leqslant\frac{1}{p_1}+\sum_{k=2}^{\infty}\frac{p_k}{s_ks_{k-1}}=\frac{1}{p_1}+\sum_{k=2}^{\infty}\left(\frac{1}{s_{k-1}}-\frac{1}{s_k}\right)=\frac{2}{p_1}.
+\]
+
+情形 $c=1+\frac{1}{m}$：由于级数通项是 $c$ 的递减函数，只需对一列递减趋于 1 的
+$c>1$ 证明收敛。取 $c=1+\frac{1}{m}$（$m=1,2,\dots$）。用与情形 $c=2$ 类似的
+想法证明收敛。公式
+
+\[
+a^m-b^m=(a-b)(a^{m-1}+a^{m-2}b+\cdots+ab^{m-2}+b^{m-1})
+\]
+
+给出
+
+\[
+p_k=s_k-s_{k-1}\leqslant ms_k^{1-1/m}(s_k^{1/m}-s_{k-1}^{1/m}).
+\]
+
+于是
+
+\[
+\sum_{k=2}^{\infty}\frac{p_k}{s_k^{1+1/m}}\leqslant m\sum_{k=2}^{\infty}\frac{s_k^{1/m}-s_{k-1}^{1/m}}{s_k^{1/m}s_{k-1}^{1/m}}=m\sum_{k=2}^{\infty}\left(\frac{1}{s_{k-1}^{1/m}}-\frac{1}{s_k^{1/m}}\right)=\frac{m}{p_1^{1/m}}.
+\]
+
+\textbf{2.} 固定 $x\in X$，考虑鞅
+
+\[
+X_n^x=\sum_{k=1}^n\frac{(\xi_k-p_k)f(T^k x)}{s_k},
+\]
+
+它是独立中心化随机变量之和。由于 $\mathbb{E}(\xi_n-p_n)^2=p_n(1-p_n)$，
+
+\[
+\mathbb{E}|X_n^x|^2=\sum_{k=1}^n\frac{|f(T^k x)|^2p_k(1-p_k)}{s_k^2}
+\]
+
+从而
+
+\[
+\int\sup_n\mathbb{E}|X_n^x|^2\,d\mu(x)\leqslant\|f\|_2^2\sum_{k=1}^{\infty}\frac{p_k(1-p_k)}{s_k^2}<\infty.
+\]
+
+最后一个不等式来自第 1 问及 $f\in L^2(\mu)$，倒数第二个不等式用到 $\mu$ 的
+$T$-不变性。因此，对 $\mu$-几乎处处的 $x$，鞅 $X_n^x$ 是 $L^2$-有界的，从而由
+Doob 定理几乎必然收敛。换言之，级数 $\sum_n\frac{(\xi_n-p_n)f(T^n x)}{s_n}$ 对
+$\mu$-几乎处处 $x$ 几乎必然收敛，由 Fubini 定理即几乎必然地 $\mu$-几乎处处收敛。
+于是，由于 $\lim_{n\to\infty}s_n=+\infty$，由 Kronecker（克罗内克）引理，几乎必然地
+$\mu$-几乎处处有
+
+\[
+\lim_{n\to\infty}\frac{\sum_{k=1}^n(\xi_k-p_k)f(T^k x)}{\sum_{k=1}^n p_k}=0.
+\]
+
+另一方面，由于 $p_n\downarrow 0$ 且 $\sum p_k=\infty$，Birkhoff 遍历定理推出
+
+\[
+\mu\text{-几乎处处}\quad \lim_{n\to\infty}\frac{\sum_{k=1}^n p_k f(T^k x)}{\sum_{k=1}^n p_k}=\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^n f(T^k x)=\mathbb{E}(f|\mathcal{J})
+\]
+
+（第一个等号用 Abel 变换得到，其中用到：对任意 $\epsilon>0$，当 $n$ 足够大时有
+$n(\mathbb{E}(f|\mathcal{J})-\epsilon)\leqslant\sum_{k=1}^n f(T^k x)\leqslant
+n(\mathbb{E}(f|\mathcal{J})+\epsilon)$，再反向做 Abel 变换）。
+
+现在可由上面两式及下列等式对几乎必然的 $\mu$-几乎处处极限作出结论：
+
+\[
+\sum_{n\in\chi\cap[1,N]}f(T^n x)=\sum_{k=1}^N\xi_k f(T^k x);\qquad \lim\frac{|\chi\cap[1,N]|}{\sum_{k=1}^N p_k}=1.
+\]
+
+最后一个等式是第 2 问中 $f\equiv 1$ 的特殊情形。
+
+$L^2$ 收敛同样证明，因为上面两式对 $L^2$ 收敛仍然成立。
+
+注. 如下问题仍然开放：求 $(p_n)$ 上的充要条件，使得下述性质成立：存在概率为 1
+的事件 $\Omega_0$，使对任意 $\omega\in\Omega_0$、任意动力系统
+$(X,\mathcal{B},\mu,T)$ 与任意 $f\in L^2(\mu)$，问题 2 中考虑的极限在
+$\mu$-几乎处处意义下（或 $L^2$ 意义下）存在。
+
+\subsection*{队伍 ALE 的解答}
+
+\subsubsection*{第 1 问}
+
+分 $c>1$ 与 $c\leqslant 1$ 两种情形处理，记 $S_n=p_1+\cdots+p_n$。
+
+$c>1$：用级数--积分比较。函数 $t\mapsto\frac{1}{t}$ 在 $\mathbb{R}_+^*$ 上递减，
+故
+
+\[
+\frac{p_n}{S_n^c}=\frac{S_n-S_{n-1}}{S_n^c}=\int_{S_{n-1}}^{S_n}\frac{dt}{S_n^c}\leqslant\int_{S_{n-1}}^{S_n}\frac{dt}{t^c}
+\]
+
+于是
+
+\[
+\sum_{n=1}^{N}\frac{p_n}{S_n^c}\leqslant\frac{p_1}{S_1^c}+\int_{S_1}^{S_N}\frac{dt}{t^c}\leqslant p_1^{1-c}+\int_{S_1}^{\infty}\frac{dt}{t^c}<\infty.
+\]
+
+级数收敛。
+
+$c\leqslant 1$：由于 $S_n$ 趋于无穷，从某一项起
+$\frac{p_n}{S_n^c}\geqslant\frac{p_n}{S_n}\geqslant 0$。故若级数在 $c=1$ 时发散，
+则对所有 $c\leqslant 1$ 都发散。
+
+证明部分和序列不是 Cauchy 列：
+
+\[
+\sum_{n}^{n+p}\frac{p_n}{S_n}=\sum_{k=n+1}^{n+p}\frac{S_k-S_{k-1}}{S_k}\geqslant\frac{1}{S_{n+p}}\sum_{k=n+1}^{n+p}(S_k-S_{k-1})=1-\frac{S_n}{S_{n+p}}
+\]
+
+对任意 $n$，可取 $p$ 足够大使 $S_n\leqslant\frac{S_{n+p}}{2}$，故
+
+\[
+\sup_p|S_{n+p}-S_n|\geqslant\frac{1}{2}
+\]
+
+级数 $\sum\frac{p_n}{(p_1+\cdots+p_n)^c}$ 收敛当且仅当 $c>1$。
+
+\subsubsection*{第 2 问}
+
+先去掉系统的动力学方面，先看一个非动力学且确定性的版本，再看一个非动力学但
+概率性的版本，由此推出结果。
+
+先给一个非常有用的技术结果。
+
+\begin{quote}
+\textbf{引理.} 设 $(p_n)_{n\geqslant 1}$ 为严格正且递减趋于 0 的序列，
+$(u_n)_{n\geqslant 1}$ 为 Cesàro 收敛到实数 $l\in\mathbb{R}$ 的序列。则
+
+\begin{itemize}
+\item 若 $\sum_{k=1}^{\infty}p_k=\infty$，则
+
+\[
+\frac{\sum_{k=1}^n p_k u_k}{\sum_{k=1}^n p_k}\to l.
+\]
+
+\item 若 $\sum_{k=1}^{\infty}p_k<\infty$，则级数 $\sum_{k\geqslant 1}p_k u_k$
+收敛。
+\end{itemize}
+\end{quote}
+
+\textbf{证明.} 显然可设 $l=0$。对 $n\geqslant 1$ 令
+
+\[
+C_n=\frac{1}{n}\sum_{k=1}^n u_k,\qquad S_n=\sum_{k=1}^n u_k,\qquad S_0=0,
+\]
+
+观察到
+
+\[
+\sum_{k=1}^{N}p_k u_k=\sum_{k=1}^{N}p_k(S_k-S_{k-1})=\sum_{k=1}^{N}p_k S_k-\sum_{k=1}^{N-1}p_{k+1}S_k
+=p_NS_N+\sum_{k=1}^{N-1}k(p_k-p_{k+1})C_k
+=p_NS_N+Z_n
+\]
+
+假设 $\sum p_n$ 发散。由于 $C$ 趋于 0 且 $Np_N\leqslant\sum_{k=1}^N p_k$，
+$p_NS_N$ 相对于 $\sum_{k=1}^N p_k$ 可忽略。注意序列 $k(p_k-p_{k+1})$ 非负，且对
+任意 $q\geqslant 1$，
+
+\[
+\sup_N\sum_{k=1}^{N}k(p_k-p_{k+1})=\sup_N\left(\sum_{k=1}^{N}p_k-p_{N+1}\right)\geqslant\sup_N\left(\sum_{k=1}^{q}p_k-qp_{N+1}\right)=\sum_{k=1}^{q}p_k.
+\]
+
+故级数 $\sum k(p_k-p_{k+1})$ 也发散，从而 $Z_n$ 相对于该级数的部分和可忽略，而
+该部分和又被 $\sum p_k$ 的部分和所控制。
+
+于是
+
+\[
+\sum_{k=1}^{N}p_k u_k=o\left(\sum_{k=1}^{N}p_k\right).
+\]
+
+假设 $\sum p_n$ 收敛。则如上，$k(p_k-p_{k+1})$ 非负且可和，故因 $C_k=o(1)$，
+族 $k(p_k-p_{k+1})C_k$ 可和。另一方面，$Np_{2N}\leqslant\sum_{k=N+1}^{2N}p_k=o(1)$，
+故由 $p$ 的递减性及 $C_n=O(1)$，$Np_NC_N=o(1)$，证毕。
+
+\begin{quote}
+\textbf{引理.} 设 $u$ 为序列，$u$ 与 $u^2$ 都 Cesàro 收敛。设
+$v_n=(p_1+\cdots+p_n)^{-2/3}$。则几乎必然地
+
+\[
+\sum_{k=1}^{N}(\xi_k-p_k)u_k=o\left(\frac{1}{v_n}\right).
+\]
+\end{quote}
+
+\textbf{证明.} 对 $n\geqslant 1$ 令 $T_n=(\xi_n-p_n)u_nv_n$。$T_n$ 独立、中心化，
+且
+
+\[
+\mathbb{E}[T_n^2]=p_n(1-p_n)v_n^2u_n^2\leqslant p_nv_n^2u_n^2.
+\]
+
+由于序列 $pv^2$ 递减、级数 $\sum p_nv_n^2$ 收敛，且 $u^2$ Cesàro 收敛，有
+
+\[
+\sum_{k=1}^{\infty}\mathbb{E}[T_k^2]<\infty.
+\]
+
+特别地，$S_n=\sum_{k=1}^n T_k$ 是鞅，几乎必然且在 $L^2$ 中收敛到 $L^2$ 随机变量
+$S_\infty$。于是
+
+\[
+\sum_{k=1}^{n}\frac{T_k}{v_k}=\sum_{k=1}^{n}\frac{S_k-S_{k-1}}{v_k}=\sum_{k=1}^{n}\frac{S_k}{v_k}-\sum_{k=0}^{n-1}\frac{S_k}{v_{k+1}}
+=\frac{S_n}{v_n}+\sum_{k=1}^{n}(-S_k)\left(\frac{1}{v_{k+1}}-\frac{1}{v_k}\right)
+\]
+
+序列 $v_{k+1}^{-1}-v_k^{-1}$ 非负、递减（斜率不等式，因 $x\mapsto x^{2/3}$ 凹），
+且从 1 到 $n$ 的和等价于 $v_n^{-1}$，故发散到无穷。由于 $S_k\to S_\infty$ 几乎
+必然，故几乎必然地
+
+\[
+\sum_{k=1}^{n}(-S_k)\left(\frac{1}{v_{k+1}}-\frac{1}{v_k}\right)=\frac{-S_\infty+o(1)}{v_n}=\frac{-S_n+o(1)}{v_n},
+\]
+
+证毕。
+
+特别地，取 $u=1$，可见 $\sum_{k=1}^n\xi_k$ 几乎必然等价于 $p_1+\cdots+p_n$，故
+$v_n^{-1}$ 相对于该和可忽略。
+
+由此得：
+
+\begin{quote}
+\textbf{命题.} 设 $u$ 为 Cesàro 收敛到 $l\in\mathbb{R}$ 的序列，且 $u^2$ 也
+Cesàro 收敛。则几乎必然地：
+
+\[
+\frac{\sum_{k=1}^{N}\xi_k u_k}{\sum_{k=1}^{N}\xi_k}\to l.
+\]
+\end{quote}
+
+\textbf{证明.} 由前述，只需在分母为 $\sum_{k=1}^n p_k$ 时证明。而由前一结果与
+技术引理，
+
+\[
+\sum_{k=1}^{n}\xi_k u_k=o(v_n^{-1})+\sum_{k=1}^{n}p_k u_k=(l+o(1))\sum_{k=1}^{n}p_k.
+\]
+
+现在设 $f\in L^2(\mu)$。设 $Y$ 为使对 $g\in\{f,f^2\}$ 有
+
+\[
+\frac{1}{n}\sum_{k=1}^n g(T^k(x))\to\mathbb{E}[g|\mathcal{I}](x)
+\]
+
+的 $x$ 的集合。由命题，几乎必然地
+
+\[
+\frac{1}{|\chi\cap[1;n]|}\sum_{k=1}^n\xi_k f(T^k(x))\to\mathbb{E}[f|\mathcal{I}].
+\]
+
+而使得 $x\in Y$ 且上述性质成立的 $(x,\xi)\in X\times\{0;1\}^{\mathbb{N}}$ 的集合
+$C$ 对自然乘积 $\sigma$-代数可测。又已见对 $\mu$-几乎处处 $x$，
+$\{\xi\in\{0;1\}^{\mathbb{N}}:(x,\xi)\in C\}$ 是满测度的。故 $C$ 是（乘积）满测度
+的，从而
+
+\[
+1=\int_{\{0;1\}^{\mathbb{N}}}\mu(C_\xi)\,dP(\xi)
+\]
+
+其中 $C_\xi=\{x\in Y:(x,\xi)\in C\}$。由于 $\mu$ 总质量为 1，故几乎必然地
+$\mu(C_\xi)=1$，即几乎必然地 $\mu$-几乎处处：
+
+\[
+\frac{1}{|\chi\cap[1;n]|}\sum_{k=1}^n\xi_k(f\circ T^k)\to\mathbb{E}[f|\mathscr{I}].
+\]
+
+现在设 $f\in L^\infty$。则该（$L^2$ 函数）序列的每一项都被
+$\|f\|_{L^\infty}$ 控制，故可应用控制收敛定理，使得几乎必然地在 $L^2$ 中：
+
+\[
+\frac{1}{|\chi\cap[1;n]|}\sum_{k=1}^n\xi_k(f\circ T^k)\to\mathbb{E}[f|\mathscr{I}].
+\]
+
+最后，若 $f\in L^2$，$\epsilon>0$，则存在 $g\in L^\infty$ 使
+$\|g-f\|_{L^2}\leqslant\epsilon$。则几乎必然地
+
+\[
+\left\|\frac{1}{|\chi\cap[1;n]|}\sum_{k=1}^n\xi_k(f\circ T^k)-\mathbb{E}[f|\mathcal{I}]\right\|_{L^2}\leqslant\left\|\frac{1}{|\chi\cap[1;n]|}\sum_{k=1}^n\xi_k(f-g)\circ T^k\right\|_{L^2}+\|\mathbb{E}[f-g|\mathcal{I}]\|_{L^2}+\left\|\frac{1}{|\chi\cap[1;n]|}\sum_{k=1}^n\xi_k(g\circ T^k)-\mathbb{E}[g|\mathcal{I}]\right\|_{L^2}\leqslant 2\epsilon+o(1)
+\]
+
+故几乎必然地对任意 $p$ 有
+
+\[
+\left\|\frac{1}{|\chi\cap[1;n]|}\sum_{k=1}^n\xi_k(f\circ T^k)-\mathbb{E}[f|\mathcal{I}]\right\|_{L^2}\leqslant 2^{-p}+o(1),
+\]
+
+从而几乎必然地
+
+\[
+\left\|\frac{1}{|\chi\cap[1;n]|}\sum_{k=1}^n\xi_k(f\circ T^k)-\mathbb{E}[f|\mathcal{I}]\right\|_{L^2}\to 0.
+\]
+
+\section{问题四：博弈论}
+
+Pedro 和 Dilma 在 $\mathbb{R}^2$ 的闭单位球（欧氏）$B$ 中玩如下游戏。Pedro 先
+选择一点 $P_1\in B$，Dilma 回应以一条经过 $P_1$ 的直线 $D_1$。Pedro 接着在 $D_1$
+上选择一点 $P_2\in B$，Dilma 回应以一条经过 $P_2$ 的直线 $D_2$。两人如此无限进行，
+产生两个序列 $(P_n)_{n\geqslant 1}$（$B$ 中的点）与 $(D_n)_{n\geqslant 1}$（直线）。
+若序列 $(P_n)_{n\geqslant 1}$ 收敛，则宣布 Dilma 获胜；否则宣布 Pedro 获胜。
+
+两人中是否有人拥有必胜策略？若有，是谁？
+
+\subsection*{作者解答}
+
+下面的解答取自文章：
+
+J. Maly 和 M. Zeleny，\emph{A note on Buczolich's solution of the Weil gradient problem: A construction based on an infinite game}，Acta. Math. Hungar. 113(1-2), 2006, 145--158.
+
+并不期望参赛者能构思出如此精巧的证明，事实上没有队伍解出此题。相反，几支队伍
+得到了一些部分结果，并因此获奖。
+
+这类结果的一个例子是研究如下情形：Dilma 总是走经过 $P_n$ 且垂直于直线
+$(0_{\mathbb{R}^2}P_n)$ 的直线。人们可能期望这个策略对 Dilma 是必胜的，因为它似乎
+能迫使 Pedro 在单位圆上收敛。然而，可以证明 Pedro 能够通过无限旋转而逃脱。
+
+尽管这个结果相当反直觉，仍可证明 Dilma 确实拥有必胜策略。这意味着无论 Pedro 如何
+行动，她都能使序列 $(P_n)_{n\geqslant 1}$ 收敛。
+
+在欧氏平面中定义以下概念：
+
+\begin{enumerate}
+\item $B(x,r)$（分别地 $\bar{B}(x,r)$）表示中心在 $x$、半径为 $r$ 的开（分别地
+闭）球。
+
+\item 对 $z\in\mathbb{R}^2$，$r>0$，
+$w\in B(0_{\mathbb{R}^2},r)\setminus\{0_{\mathbb{R}^2}\}$，
+
+\[
+E(z,r,w)=\left\{x\in\bar{B}(z,r):(w-z)\cdot w>\|w\|^2\right\}
+\]
+
+这种形式的集合以后称为贴纸（gommette）。它由闭球 $\bar{B}(z,r)$ 与一条与球相交
+但不经过 $z$ 的直线得到。在球内，该直线确定两个连通分量。$E(z,r,w)$ 是 $z$ 所在
+连通分量的闭包的补集。
+
+\item 贴纸的边界自然分解为直边（弦，形式地
+$L(z,r,w)=\{x\in\bar{B}(z,r):(w-z)\cdot w=\|w\|^2\}$）与曲边（边界的其余部分）。
+
+\item 若 $E(z,r,w)\subset E(z',r',w')$ 是两个共享同一弦的贴纸，则差集
+$E(z',r',w')\setminus E(z,r,w)$ 称为香蕉（banane）。
+
+\item 当贴纸的曲边包含在外层香蕉的外边界中，且其直边与内边界相切时，称该贴纸
+内接于香蕉。
+
+\item 直线 $d$ 相对于贴纸可容许（admissible），若它与贴纸相交但不与其直边相交。
+\end{enumerate}
+
+证明所依赖的关键结果是下面的引理（其证明有点冗长但并不困难，此处不给出）：
+
+\begin{quote}
+\textbf{引理.} 设 $E$ 为一张贴纸。则它可按如下方案划分为可数无穷多个香蕉
+$(B_n)_{n\in\mathbb{N}}$：使得内接于划分中任一香蕉的贴纸直径至多为
+$\frac{1}{2}\mathrm{diam}(E)$。
+
+注：这个划分在“直边一侧”是无穷的，但在“曲边一侧”是有限的。
+\end{quote}
+
+证明进行如下：考虑 Dilma 与 Pedro 的一局。Pedro 想要发散，故他在某一步会走一个
+不同于 $0_{\mathbb{R}^2}$ 的点 $P$。Dilma 于是如下回应：她取一张贴纸 $E$，其直边
+把 $P$ 与 $0_{\mathbb{R}^2}$ 分开。她按引理所规定的方式划分这张贴纸。点 $P$ 属于
+划分中的某张香蕉，在其中内接一张含 $P$ 的贴纸 $E'$，且满足
+$\mathrm{diam}(E')\leqslant\frac{1}{2}\mathrm{diam}(E)$。Dilma 最后走一条经过 $P$
+且对 $E'$ 可容许的直线 $d$。
+
+于是 Pedro 面临两种选择：要么他以后所有步都留在 $E'$ 内，要么他离开。第一种情形，
+Dilma 在 $E'$ 内重复上述策略，她最终获胜，因为 Pedro 的点包含在一列递减的紧集中，
+其直径趋于 0。第二种情形，Pedro 离开 $E'$，但相对于 Dilma 所做的香蕉划分，这使他
+靠近边界，因此他将留在某个外部香蕉（其数目有限）内走完所有步。Dilma 于是再次应用
+上述策略。
+
+此题没有任何队伍解出（参见解答开头的评论）。
+
+\section{问题五：概率}
+
+设 $(\Omega,\mathcal{F},\mathbb{P})$ 为概率空间。$\mathbb{Z}$ 上的随机游走是随机
+序列 $S=(S_n)_{n\in\mathbb{N}}$，满足 $S_0=0$ 且
+
+\[
+S_n=X_1+\cdots+X_n
+\]
+
+其中 $(X_i)_{i\geqslant 1}$ 是定义在 $\Omega$ 上、取值于 $\mathbb{Z}$、独立同分布
+的随机变量序列。若
+
+\[
+\forall n\in\mathbb{N}\quad \mathbb{P}(X_1=n)=\mathbb{P}(X_1=-n),
+\]
+
+则称该游走是对称的。
+
+可以证明（此处承认）随机游走只可能有两种行为：
+
+\begin{itemize}
+\item 或者，几乎必然地，随机游走无限多次经过 0，此时称游走是常返的
+（récurrente）。
+
+\item 或者，几乎必然地，随机游走只有限次经过 $\mathbb{Z}$ 的每个位置，此时称
+游走是暂态的（transitoire）。
+\end{itemize}
+
+本题研究：把两个独立的暂态随机游走相加能否得到常返游走？把两个独立的常返随机
+游走相加能否得到暂态游走？
+
+为根据 $X_1$ 的分布判定游走行为，有 Chung（钟开莱）和 Fuchs 的分析准则（承认）：
+
+\[
+S\text{ 是暂态的}\iff\Re\left(\int_0^1\frac{dy}{1-\mathbb{E}[e^{iyX_1}]}\right)<+\infty.
+\]
+
+在对称随机游走的情形，该准则改写为：
+
+\[
+S\text{ 是暂态的}\iff\int_0^1\left(\sum_{n\geqslant 1}\mathbb{P}(X_1=n)(1-\cos(yn))\right)^{-1}dy<+\infty.
+\]
+
+\begin{enumerate}
+\item 设 $X_1$ 可积。证明随机游走 $S$ 常返当且仅当 $\mathbb{E}[X_1]=0$。
+
+\item 在本问中，设存在 $\alpha>0$ 和 $c>0$，使得当 $n\to+\infty$ 时
+
+\[
+\mathbb{P}[X_1=n]=\mathbb{P}[X_1=-n]\sim\frac{c}{n^{1+\alpha}}.
+\]
+
+对哪些 $\alpha$ 值随机游走 $S$ 是常返的？
+
+\item 能否构造 $\mathbb{Z}$ 上两个暂态、独立但分布不同的随机游走 $S$ 和 $S'$，
+使得 $S+S'$ 常返？若 $S$ 和 $S'$ 是对称游走，是否可能？
+
+\item 能否构造 $\mathbb{Z}$ 上两个对称、常返、独立但分布不同的随机游走 $S$ 和
+$S'$，使得 $S+S'$ 暂态？
+\end{enumerate}
+
+\subsection*{作者解答}
+
+$\mathbb{Z}$ 上的随机游走是随机序列 $(S_n)_{n\in\mathbb{N}}$，满足 $S_0=0$ 且
+$S_n=X_1+\cdots+X_n$，其中 $(X_i)_{i\geqslant 0}$ 是取值于 $\mathbb{Z}$、独立同分布
+的随机变量序列。若对一切整数 $n$ 有 $\mathbb{P}(X_1=n)=\mathbb{P}(X_1=-n)$，则称
+游走是对称的。
+
+为研究 $S$ 的行为，可考察 $S$ 经过位置 $k\in\mathbb{N}$ 的次数：
+$N_k^S=\sum_{n=1}^{\infty}\mathbf{1}_{S_n=k}$。已知（根据 $X_1$ 的分布）$S$ 的行为
+只有两种可能：
+
+\begin{enumerate}
+\item 或者，几乎必然地，对一切 $k\in\mathbb{Z}$，$N_k^S=+\infty$。此时称游走是
+常返的。例如简单随机游走即如此。
+
+\item 或者，几乎必然地，对一切 $k\in\mathbb{Z}$，$N_k^S<+\infty$（甚至此时
+$\mathbb{E}[N_k^S]<+\infty$）。此时称游走是暂态的（此时几乎必然有
+$\liminf|S_n|=+\infty$）。
+\end{enumerate}
+
+判定游走常返或暂态的经典准则归功于 Chung 和 Fuchs：
+
+\[
+\Re\left(\int_0^1\frac{dy}{1-\mathbb{E}[e^{iyX_1}]}\right)<\infty\iff(S\text{ 是暂态的})
+\]
+
+在对称游走的情形，可改写为：
+
+\[
+\int_0^1\frac{dy}{\sum_{n\geqslant 1}\mathbb{P}(X_1=n)(1-\cos(ynt))}<\infty\iff(S\text{ 是暂态的})
+\]
+
+\textbf{1.} 若 $\mathbb{E}[X_1]=0$，用 Chung--Fuchs 准则。在期望号下求导，可知
+$\mathbb{E}[e^{iyX_1}]$ 可导，且其在 0 处的导数为 $\mathbb{E}[X_1]=0$，故
+$1-\mathbb{E}[e^{iyX_1}]=_{y\sim 0}o(y)$，于是其倒数的实部不可积，游走常返。
+
+若 $\mathbb{E}[X_1]\neq 0$，强大数定律保证几乎必然 $S_n\sim\mathbb{E}[X_1]n$，
+从而 $S_n$ 趋于无穷，游走暂态。
+
+\textbf{2.} 若 $f\asymp g$ 表示在 0 的邻域内存在常数 $c,C>0$ 使
+$cg(t)\leqslant f(t)\leqslant Cg(t)$，则
+
+\[
+\sum_{n\geqslant 1}\mathbb{P}(X_1=n)(1-\cos(ynt))\asymp\sum_{1\leqslant n\leqslant\lfloor 1/t\rfloor}\frac{yn^2t^2}{n^{1+\alpha}}+O\left(\sum_{n>\lfloor 1/t\rfloor}\frac{2}{n^{1+\alpha}}\right)\asymp t^\alpha
+\]
+
+其倒数可积当且仅当 $\alpha<1$，这证明游走常返当且仅当 $\alpha\geqslant 1$。
+
+\textbf{3.} $S_n=n$ 和 $S_n'=-n$ 是两个独立暂态随机游走，其和是常返游走 $S_n=0$。
+
+在对称情形，证明不可能。对对称游走，$\mathbb{E}[e^{itX_1}]$ 自动是 $[-1,1]$ 中的
+实数，且由控制收敛，对足够小的 $t$ 为正（$\mathbb{E}[e^{itX_1}]\to
+\mathbb{E}[e^{i0X_1}]=1$）。对 0 与 1 之间的数总有
+$1-ab\geqslant\frac{1-a+1-b}{2}$，故对足够小的 $t$，
+
+\[
+1-\mathbb{E}[e^{it(X_1+X_1')}]=1-\mathbb{E}[e^{itX_1}]\mathbb{E}[e^{itX_1'}]\geqslant\frac{1}{2}\left(1-\mathbb{E}[e^{itX_1}]\right).
+\]
+
+若第一个游走暂态，则最后一项的倒数可积，从而第一项亦然。因此，若它们对称，则
+只要两个游走之一暂态，其和也暂态。
+
+\textbf{4.} 构造两个独立对称游走 $S$（步长为 $(X_i)_{i\geqslant 1}$）与 $S'$
+（步长为 $(X_i')_{i\geqslant 1}$），使得对两个常数 $c$ 和 $c'$ 有
+
+\[
+c\mathbb{P}(X_i=n)+c'\mathbb{P}(X_i'=n)=\frac{1}{n^{3/2}}.
+\]
+
+这已保证 $S+S'$ 暂态，事实上：
+
+\[
+1-\mathbb{E}[e^{it(X_1+X_1')}]\geqslant\frac{1}{2}\left(1-\mathbb{E}[e^{itX_1}]+1-\mathbb{E}[e^{itX_1'}]\right)\asymp\sum_{n\geqslant 1}n^{-3/2}(1-\cos(ynt))\asymp t^{3/2}
+\]
+
+是可积的（重用了第 2 问的推理）。
+
+现在需要正确选择 $X_1$ 与 $X_1'$ 的分布。用递推定义整数序列
+$1=A_0<A_1<A_2<\cdots$。设 $I$ 为 $\mathbb{N}$ 的子集，是区间
+$\{A_{2i},A_{2i}+1,\dots,A_{2i+1}-1\}$ 的并，并令
+
+\[
+\mathbb{P}(X_i=-n)=\mathbb{P}(X_i=n)=\frac{c}{n^{3/2}}\mathbf{1}_{n\in I}
+\]
+
+\[
+\mathbb{P}(X_i'=-n)=\mathbb{P}(X_i'=n)=\frac{c'}{n^{3/2}}\mathbf{1}_{n\notin I}
+\]
+
+其中 $c$ 和 $c'$ 为归一化常数。这些分布满足使两者之和暂态的条件。
+
+证明适当选择 $A_i$ 可使这些游走常返：
+
+\[
+\begin{aligned}
+&\int_0^1\left(\sum_{n\geqslant 1}\mathbb{P}(X_1=n)(1-\cos(ynt))\right)^{-1}dy\\
+&\geqslant\int_0^1\left(\sum_{1\leqslant n\leqslant A_{2i-1}}\mathbb{P}(X_1=n)\frac{y^2n^2t^2}{2}+\sum_{n>A_{2i}}\mathbb{P}(X_1=n)2\right)^{-1}dy\\
+&\geqslant\int_0^1\left(c\sum_{1\leqslant n\leqslant A_{2i-1}}\frac{yn^2t^2}{n^{3/2}}+c\sum_{n>A_{2i}}\frac{2}{n^{3/2}}\right)^{-1}dy
+\end{aligned}
+\]
+
+但在最后这个表达式中，若固定 $A_{2i-1}$，当 $A_{2i}$ 趋于无穷时，由单调收敛定理
+积分趋于无穷。故可固定 $A_{2i}$ 的值（取决于 $A_{2i-1}$）使该积分大于 $i$。对每个
+$i$ 都这样做，积分对每个 $i$ 都大于 $i$，故为无穷。需同时进行同样的步骤以保证
+$X_1'$ 常返，这将把 $A_{2i+1}$ 固定为 $A_{2i}$ 的函数。
+
+直观上：步长 $<A_{2i-1}$ 的游走是常返的（因为支集有限），因此只要增大 $A_{2i}$
+就减小大跳跃发生的概率，并且可把概率减得如此之小，以至于在游走 $A_{2i}$ 多次经过
+0 之前，这些大跳跃几乎不可能发生。每个跳跃尺度都有时间“常返”，然后下一个尺度
+才开始活动。
+
+此题没有任何队伍完全解出；对第 4 问没有队伍给出满意的回答。
+
+\section{问题六：流体力学}
+
+考虑一滴球形（在二维情形为圆形）墨滴沉浸在流体中。流体处于运动之中，其速度场
+已知、不随时间变化，且关于空间变量是正则的。还假设流体被包含在一个有界结构中，
+且流体沿该结构的速度为零。
+
+墨滴被速度场输运并变形（扩散与重力效应假设可忽略）。问题是描述墨滴在演化过程中
+的定性与定量特征。具体地，考虑下列问题：
+
+\begin{enumerate}
+\item 证明墨滴永不接触结构。
+
+\item 墨滴的连通性在其演化过程中被保持吗？其单连通性呢？
+
+\item 墨滴的体积如何随时间变化？
+
+\item 找一个现实的速度场例子（其现实性需加以论证），使得墨滴从某一时刻起失去
+凸性。
+
+\item 证明在二维情形且时间较小时，墨滴保持凸性。根据速度场或由速度场导出的量，
+刻画墨滴保持凸性的最大时间。
+
+\item 速度场在任意时刻都保持墨滴的某些性质，如紧性、边界的正则性等。找一个
+（或多个）速度场，使得墨滴在长时间渐近地趋于一个几何形状，对该形状上述性质中的
+一条或多条不再成立。这里并不要求找“现实的”速度场。
+\end{enumerate}
+
+\subsection*{作者解答}
+
+全部建模基于与流体速度场 $\vec{u}$ 相联系的流（flot），即函数
+$t\mapsto F_t(\vec{x})$（$\vec{x}$ 位于流体所覆盖的区域），它是常微分方程
+
+\[
+\frac{dF_t}{dt}(\vec{x})=\vec{u}\left(F_t(\vec{x})\right),\qquad F_0(\vec{x})=\vec{x}
+\]
+
+的解。这个流描述物质被流体的输运。确切地说，$F_t(\vec{x})$ 是初始时刻位于
+$\vec{x}$ 的物质点在时刻 $t$ 的位置。若 $B$ 是墨滴的初始区域，则 $F_t(B)$ 是它
+在时刻 $t$ 占据的区域，于是各问题都归结为描述 $F_t(B)$ 的性质。
+
+\textbf{1. 墨滴不接触结构.} 设 $\Omega$ 是流体演化的区域，$\partial\Omega$ 是
+容纳它的结构。假设说明 $u=0$ 在 $\partial\Omega$ 上成立。由常微分方程解的唯一性，
+这蕴含
+
+\[
+\forall \vec{y}\in\partial\Omega,\ \forall t\in\mathbb{R},\quad F_t(\vec{y})=\vec{y}
+\]
+
+（即 $\vec{y}$ 是速度场的驻点：$\vec{u}(\vec{y})=0$）。于是，若
+$\vec{x}\in\Omega$，则不可能存在时刻 $t$ 使 $F_t(\vec{x})\in\partial\Omega$。否则，
+设 $\vec{y}=F_t(\vec{x})\in\partial\Omega$，由流的性质得
+$\vec{y}=F_{-t}(\vec{y})=\vec{x}\in\partial\Omega$，矛盾。
+
+因此，$B\subset\Omega$ 的任何点都不可能被流输运到结构上，墨滴始终包含在 $\Omega$
+中。
+
+这也说明流始终包含在紧集 $\overline{\Omega}$ 中（$\vec{u}$ 在其上正则），从而
+$t\mapsto F_t(\vec{x})$ 对一切 $t\in\mathbb{R}$ 都有定义。
+
+\textbf{2. 连通性.} 连通性的保持是平凡的：由于 $\vec{x}\mapsto F_t(\vec{x})$
+连续（流的正则性），而 $B$ 连通，故 $F_t(B)$ 连通。
+
+单连通性不那么平凡。一般而言，连续函数的像未必保持单连通性；例如 $[0,2\pi]$ 单
+连通，但 $\exp(i[0,2\pi])$（$\mathbb{R}^2$ 中的单位圆）不单连通。然而 $F_t$ 不
+只是连续函数，它实际上是 $\Omega$ 的同胚，且 $F_t^{-1}=F_{-t}$。
+
+若取闭曲线 $\gamma:[0,1]\to F_t(B)$，则 $F_{-t}\circ\gamma:[0,1]\to B$ 是闭曲线，
+由 $B$ 的单连通性，存在同伦 $h:[0,1]\times[0,1]\to B$ 使得 $h(0,\cdot)=F_{-t}\circ\gamma$
+且 $h(1,\cdot)=a$（$B$ 中固定点）。于是函数 $F_t\circ h:[0,1]\times[0,1]\to F_t(B)$
+良定义，且是 $\gamma$ 与常值函数 $F_t(a)\in F_t(B)$ 之间的同伦。这证明 $F_t(B)$
+单连通。
+
+\textbf{3. 体积.} 确定 $F_t(B)$ 的体积演化不那么显然。流体力学中著名的 Liouville
+（刘维尔）定理说：体积被零散度速度场保持。但此处并不假设这一点……需要建立一个
+广义的（比零散度情形少为人知的）Liouville 定理。
+
+以 $|\cdot|$ 记体积，该定理在我们情形中说的是
+
+\[
+\frac{d}{dt}\left|F_t(B)\right|=\int_{F_t(B)}\mathrm{div}\,\vec{u}(\vec{x})\,d\vec{x}.
+\]
+
+证明这一点有若干途径。可以用很几何的方式，描述 $F_t(B)$ 在其边界处的无穷小运动。
+但最简单的是对 $F_t$ 的 Jacobi 行列式 $JF_t$ 建立一个常微分方程，从而得到该
+Jacobi 行列式的表示。
+
+\begin{quote}
+\textbf{引理（$JF_t$ 的表示）.} 流 $F_t$ 的 Jacobi 行列式对 $x\in\Omega$ 与
+$t\in\mathbb{R}$ 满足
+
+\[
+JF_t(\vec{x})=\exp\left(-\int_0^t\mathrm{div}\,\vec{u}\left(F_s(\vec{x})\right)ds\right).
+\]
+\end{quote}
+
+\textbf{证明.} 行列式在矩阵 $A$ 处的微分是线性形式
+$D\det_A:\mathcal{M}_d(\mathbb{R})\to\mathbb{R}$，定义为
+
+\[
+\forall H\in\mathcal{M}_d(\mathbb{R}),\quad D\det_A(H)=\mathrm{tr}\left((A')^T H\right),
+\]
+
+其中 $(A')^T$ 是 $A$ 的余子式矩阵的转置。微分流的性质
+$\mathrm{Id}=F_{-t}\circ F_t$ 表明 $DF_t$ 可逆，且
+$(DF_t(\vec{x}))^{-1}=(DF_{-t})(F_t(\vec{x}))$。于是余子式矩阵与逆矩阵的关系给出
+$((DF_t(\vec{x}))')^T=\det(DF_t(\vec{x}))(DF_t(\vec{x}))^{-1}$，从而对 $\det$ 与
+$DF_t$ 的复合微分，
+
+\[
+\frac{d}{dt}JF_t(\vec{x})=\frac{d}{dt}\det\left(DF_t(\vec{x})\right)=JF_t(\vec{x})\,\mathrm{tr}\left((DF_t(\vec{x}))^{-1}\frac{d}{dt}DF_t(\vec{x})\right).
+\]
+
+对 $F_t$ 的常微分方程关于空间变量微分，得
+
+\[
+\frac{d}{dt}DF_t(\vec{x})=D\vec{u}\left(F_t(\vec{x})\right)DF_t(\vec{x})
+\]
+
+再由迹的性质，
+
+\[
+\frac{d}{dt}JF_t(\vec{x})=JF_t(\vec{x})\,\mathrm{tr}\left((DF_t(\vec{x}))^{-1}D\vec{u}\left(F_t(\vec{x})\right)DF_t(\vec{x})\right)=JF_t(\vec{x})\,\mathrm{tr}\left(D\vec{u}\left(F_t(\vec{x})\right)\right)=JF_t(\vec{x})\,\mathrm{div}\,\vec{u}\left(F_t(\vec{x})\right).
+\]
+
+换言之，$F_t$ 的 Jacobi 行列式满足常微分方程
+
+\[
+\frac{d}{dt}JF_t(\vec{x})=\mathrm{div}\,\vec{u}\left(F_t(\vec{x})\right)JF_t(\vec{x}).
+\]
+
+积分这个（一阶线性齐次）常微分方程并利用 $JF_0=\det(DF_0)=\det\mathrm{Id}=1$，
+即得引理中的公式。
+
+为建立体积公式，再由变量替换（$F_t$ 是 $\Omega$ 的微分同胚），
+
+\[
+\frac{d}{dt}\left|F_t(B)\right|=\frac{d}{dt}\int_B JF_t(\vec{x})\,d\vec{x}=\int_B\mathrm{div}\,\vec{u}\left(F_t(\vec{x})\right)JF_t(\vec{x})\,d\vec{x}=\int_{F_t(B)}\mathrm{div}\,\vec{u}(\vec{y})\,d\vec{y}.
+\]
+
+于是 $|F_t(B)|$ 为
+
+\[
+\left|F_t(B)\right|=|B|+\int_0^t\left(\int_{F_s(B)}\mathrm{div}\,\vec{u}(\vec{x})\,d\vec{x}\right)ds=|B|+\int_B\left(\int_0^t JF_s(\vec{x})\,\mathrm{div}\,\vec{u}\left(F_s(\vec{x})\right)ds\right)d\vec{x}.
+\]
+
+若 $\mathrm{div}\,\vec{u}=0$，则重新得到 $|F_t(B)|=|B|$。若 $\mathrm{div}\,\vec{u}$
+在 $\Omega$ 上为常数，即 $\mathrm{div}\,\vec{u}=C$（$C\in\mathbb{R}$），则
+$\frac{d}{dt}|F_t(B)|=C|F_t(B)|$ 给出
+
+\[
+\left|F_t(B)\right|=|B|e^{Ct}.
+\]
+
+\textbf{4 与 5. 凸性.} 为得到凸性的丧失，只需考虑 Poiseuille（泊肃叶）流。该流在
+许多情形被用作原型，其现实性由它满足不可压缩 Navier--Stokes（纳维--斯托克斯）
+方程（带齐次边界条件）所保证。
+
+若管道水平地位于 $y=-1$ 与 $y=1$ 之间，则 $u(x,y)=(V(1-y^2),0)$，其中 $V>0$ 为
+常数。若取球 $B=B(0,1/2)$，则从某一时刻起，连接 $(0,1/3)$ 与 $(0,-1/3)$ 的线段
+不再包含在球内，因为最右边的点 $(-1/2,0)$ 已经移到连接 $F_t(0,1/3)$ 与
+$F_t(0,-1/3)$ 的线段的右侧。图 1 说明了这一点（数值模拟见图 2）。
+
+更严格地看：对该流动，$F_t(x,y)=(x+V(1-y^2)t,y)$。于是
+$F_t(-1/2,0)=(-1/2+Vt,0)$，而 $F_t(0,\pm 1/3)=(V(1-(1/3)^2)t,\pm 1/3)$。因此，
+线段 $[F_t(0,1/3),F_t(0,-1/3)]$ 的所有点的横坐标都是
+$V(1-(1/3)^2)t=\frac{8}{9}Vt$，它小于 $F_t(-1/2,0)$ 的横坐标 $-1/2+Vt$，只要
+$t>9/(2V)$ 即可。
+
+$F_t(B)$ 凸性的保持可在二维情形用其边界的曲率来研究（$F_t$ 是微分同胚，故其边界
+是简单闭曲线）。首先注意 $F_t(\partial B)=\partial F_t(B)$，因为 $F_t$ 是微分同胚。
+
+$F_t(B)$ 的边界的一条参数化由 $F_t$ 作用于 $B$ 的边界的参数化（设半径为 $r$、
+中心在 0）得到，例如
+
+\[
+\gamma_t:s\in[0,2\pi]\to F_t(\mu(s))\in\mathbb{R}^2
+\]
+
+其中 $\mu(s)=re^{is}$。由于 $F_t$ 保持定向（由公式知 $JF_t>0$），$\gamma_t$ 沿
+逆时针方向遍历 $\partial F_t(B)$，于是 $F_t(B)$ 的凸性由条件
+$\det\left(\gamma_t'(s),\gamma_t''(s)\right)\geqslant 0$（对所有
+$s\in[0,2\pi]$）保证。有
+$\gamma_t'(s)=DF_t(\mu(s))\mu'(s)$ 与
+$\gamma_t''(s)=DF_t(\mu(s))\mu''(s)+D^2F_t(\mu(s))(\mu'(s),\mu'(s))$，故
+
+\[
+\begin{aligned}
+\det\left(\gamma_t'(s),\gamma_t''(s)\right)
+&=\det\left(DF_t(\mu(s))\mu'(s),DF_t(\mu(s))\mu''(s)\right)\\
+&\quad+\det\left[DF_t(\mu(s))\mu'(s),D^2F_t(\mu(s))(\mu'(s),\mu'(s))\right]\\
+&=\det\left(DF_t(\mu(s))\right)\det\left(\mu'(s),\mu''(s)\right)\\
+&\quad+\det\left[DF_t(\mu(s))\mu'(s),D^2F_t(\mu(s))(\mu'(s),\mu'(s))\right]\\
+&=r^2JF_t(\mu(s))+\det\left[DF_t(\mu(s))\mu'(s),D^2F_t(\mu(s))(\mu'(s),\mu'(s))\right]
+\end{aligned}
+\]
+
+因为 $\det(\mu'(s),\mu''(s))=r^2$（$\mu(s)=re^{is}$）。
+
+有 $D^2F_0(\vec{x})=D^2\mathrm{Id}=0$，故对小的 $t$，$D^2F_t(\vec{x})$ 保持很小，
+关于 $\vec{x}$ 一致（由 $(t,\vec{x})\mapsto D^2F_t(\vec{x})$ 的一致连续性）。又
+$JF_0(\vec{x})=1$，故只要 $t$ 足够小，上式右端对所有 $s$ 保持为正。右端项首次对
+某个 $s$ 变为负的时刻（该时刻可仅由 $\vec{u}$ 确定，因为 $F_t$ 由该向量场给出）
+即对应墨滴失去凸性的时刻。
+
+\textbf{6. 渐近行为.} 可考虑一个把墨滴变成正方形的速度场（正方形的边界不光滑，
+与球的边界不同）。例如在开集 $(-1.5,1.5)^2$ 中
+
+\[
+u(x,y)=(x+1)(1-x)(y+1)(1-y)\begin{bmatrix}x\\ y\end{bmatrix},
+\]
+
+在正方形 $[-1,1]^2$ 之外以 0 延拓。见图 3。该场只是 Lipschitz 连续的，但通过
+修改截断因子 $(x+1)(1-x)(y+1)(1-y)$ 不难得到光滑版本。
+
+\subsection*{队伍 Oubama 的解答}
+
+首先描述我们将在下文使用的数学模型，以便研究墨滴的定性性质。为此，用 $\Omega$
+记结构，视为 $\mathbb{R}^2$ 或 $\mathbb{R}^3$ 的有界（并假设为开的）子集，并按
+常微分方程组的形式把墨滴的运动建模如下：
+
+对结构内流体的一颗粒子 $x\in\Omega$，记 $v(x)\in\mathbb{R}^d$ 为该点流体的速度。
+假设墨滴对流体速度的影响可忽略，因此所考虑的速度场不随时间变化。
+
+——于是认为墨滴的一颗粒子随流体演化，即若 $x(t)$ 是墨滴某颗粒子的位置，其空间
+演化由微分方程
+
+\[
+\dot{x}(t)=v(x(t))
+\]
+
+描述。假设速度场正则。更确切地说，要求 $v$ 满足：$v$ 在结构的闭包
+$\overline{\Omega}$ 上光滑（$C^\infty$ 类）；它在结构之外的零延拓也光滑。在这些
+条件下，Cauchy--Lipschitz（柯西--利普希茨）定理保证对任意 $x\in\mathbb{R}^d$，
+Cauchy 问题
+
+\[
+\begin{cases}\dot{x}(t)=v(x(t))\\ x(0)=x\end{cases}
+\]
+
+存在唯一解。由于该方程的解保持在紧集内（对 $x_0\in\Omega$ 保持在 $\Omega$ 的
+紧闭包内；否则解是常数），由紧集退出引理，这些解对一切正时间都有定义。
+
+因此可以定义与微分方程相联系的流 $(\phi_t)_{t\in\mathbb{R}}$，即从 $\Omega$ 到
+$\overline{\Omega}$ 的一族映射，把 $x$ 映为 $\phi_t(x)$（定义为 $y(t)$，其中 $y$
+是满足 $y(0)=x$ 的微分方程的唯一解；对负的 $t$ 考虑方程
+$\dot{x}(t)=-v(x(t))$）。这族映射在下面的研究中至关重要，因为它使我们能够整体
+地研究墨滴，而不必逐颗粒子地跟踪。
+
+\subsubsection*{墨滴性质的演化}
+
+首先研究微分方程流的一些性质。由流的正则性将得到墨滴的几何性质。
+
+\paragraph{流的性质.} 由于速度场假设光滑，首先给出流的正则性：
+
+\begin{quote}
+\textbf{命题.} 对任意正或负的时间 $t$，流 $\phi_t$（作为 $\mathbb{R}^d$ 到
+$\mathbb{R}^d$ 的函数）是全局微分同胚。
+\end{quote}
+
+\textbf{证明.} 首先注意，Cauchy 问题解的唯一性给出：对一切实数 $t,s$ 有
+$\phi_{t+s}=\phi_t\circ\phi_s$。因此流 $\phi_t$ 是 $\mathbb{R}^d$ 到
+$\mathbb{R}^d$ 的双射，逆为 $\phi_{-t}$。
+
+此外该映射光滑，且每点的微分可逆：流的正则性来自速度场的正则性，对 $k\geqslant 1$
+归纳证明流是 $C^k$ 类的。另外，对任意 $x\in\mathbb{R}^d$ 与使 $D\phi_t(x)$ 可微的
+$t$（$D\phi_t(x)$ 是 $\phi_t$ 在点 $x$ 的微分），
+
+\[
+\frac{d}{dt}\det\left(D\phi_t(x)\right)=\det\left(D\phi_t(x)\right)\mathrm{Tr}\left(D\phi_t(x)^{-1}Dv(x)\right)
+\]
+
+因为行列式映射在任何可逆矩阵 $M$ 处可微，且
+$D\det(M)\cdot H=\det(M)\mathrm{Tr}(M^{-1}H)$（此处 $M$ 是矩阵
+$D\phi_t(x)$，$H$ 是矩阵 $Dv(x)$）。
+
+由于 $\phi_0=\mathrm{Id}$ 可微，推得 $\det(D\phi_t(x))>0$ 对一切时间 $t$ 成立，
+从而 $D\phi_t(x)$ 对一切 $x\in\mathbb{R}^d$ 可逆。由全局反函数定理即得 $\phi_t$
+是全局微分同胚。
+
+由这些正则性可推出集合的拓扑性质，如以下结果所示：
+
+\begin{quote}
+\textbf{命题.} 设 $\psi$ 为局部微分同胚。则：
+\begin{itemize}
+\item 连通空间经 $\psi$ 的直接像是连通的；
+\item 单连通空间经 $\psi$ 的直接像是单连通的；
+\item 紧空间经 $\psi$ 的直接像是紧的；
+\item 带光滑边界的有界开集经 $\psi$ 的直接像是带光滑边界的有界开集。
+\end{itemize}
+\end{quote}
+
+\textbf{证明.} 已知若 $f$ 连续（分别地连续且取值于分离空间），且 $C$ 连通（分别地
+紧），则 $f(C)$ 连通（分别地紧）。
+
+若 $f$ 还是同胚（$f^{-1}$ 连续）且 $C$ 单连通，则 $f(C)$ 也单连通，因为此时 $f$
+在 $C$ 的基本群（平凡）与 $f(C)$ 的基本群之间诱导同构，即
+$f_*:[\gamma]\mapsto[f\circ\gamma]$。
+
+对最后一条断言，先定义带光滑边界的区域的概念。约定：开集 $\Omega\subset\mathbb{R}^d$
+具有 $C^k$ 类边界，若对任意 $x\in\overline{\Omega}$，存在 $x$ 在 $\mathbb{R}^d$
+中的邻域 $U$、$\mathbb{R}^d$ 的开集 $V$ 以及 $U$ 与 $V$ 之间的 $C^k$ 类微分同胚
+$\phi$，使得 $\phi(U\cap\Omega)=V\cap\{y_n>0\}$ 且
+$\phi(U\cap\partial\Omega)=V\cap\{y_n=0\}$。此时在 $\psi(\Omega)$ 上取
+$\phi\circ\psi^{-1}$ 即得结果。
+
+\paragraph{墨滴的几何性质.} 记 $S$ 为墨滴的初始范围。由流的定义，浸在流体中的墨滴
+在时刻 $t$ 占据范围 $\phi_t(S)$。结合前面看到的性质，推得：
+
+\begin{quote}
+\textbf{命题.} 墨滴的下列特征在有限时间内被保持：其连通性与单连通性；其紧性；
+其边界的正则性。
+\end{quote}
+
+值得注意的是，这些性质与墨滴初始的球形/圆形形状无关。
+
+墨滴的另一个值得考虑的几何性质是凸性。但此时该性质不随时间保持，如下例所示：
+
+\textbf{例.} 考虑一条有水流力的河流。一般地，河流中心的水流比岸边强。考虑墨滴
+放在河面上时的演化，采用如下建模：结构取为带状 $[-l,l]\times[-L,L]$，其中速度场
+为 $v(x,y)=(0,-v_0(l^2-x^2))$。
+
+显然，对初始在墨滴（单位圆盘）内的任意粒子 $(x,y)$，有
+$\phi_t(x,y)=(x,y-v_0t(l^2-x^2))$，特别地，初始在球面上、$x,y>0$ 的粒子 $(x,y)$
+将在时间 $t=\frac{1-(1-x^2)^{1/2}}{v_0(1-x^2)}$ 穿过初始在 $(-1,0)$ 与 $(1,0)$
+的点之间的线段，从而只要
+$t>\frac{1-(1-x^2)^{1/2}}{v_0(1-x^2)}$ 就破坏墨滴的凸性（因为对一切
+$t>\frac{1-(1-x^2)^{1/2}}{v_0(1-x^2)}$，初始在 $(x,0)$ 的粒子不属于墨滴，但属于
+它的凸包）。因此凸性不随时间保持。
+
+可见墨滴的凸性是随时间不保持的几何性质。不过仍可估计墨滴保持凸性的持续时间，
+其意义由下列命题给出：
+
+\begin{quote}
+\textbf{命题.} 设 $\Omega$ 为 $\mathbb{R}^2$ 的有界开集，$S$ 为含于 $\Omega$ 的
+圆盘。设 $a,b,c$ 为 $S$ 边界上三个不同的点，并设
+$\cos\theta_0=\left\langle\frac{b-a}{\|b-a\|},\frac{x-a}{\|x-a\|}\right\rangle$
+为角 $\widehat{BAX}$ 的余弦。
+
+则初始在 $x$ 的粒子只在时间大于
+
+\[
+T_{\mathrm{conv}}=\frac{\theta_0}{2\|\nabla v\|}
+\]
+
+时才穿过连接初始在 $a$ 与 $b$ 的粒子的线段，其中
+$\|\nabla v\|=\sup_{x\neq y\in\Omega}\frac{|v(x)-v(y)|}{|x-y|}$，由于 $v$ 是
+Lipschitz 的，该上确界有限。
+\end{quote}
+
+值得注意的是，这个性质也不依赖于墨滴的初始形状。
+
+\textbf{证明.} 设
+
+\[
+\cos(\theta_t)=\left\langle\frac{\phi_t(b)-\phi_t(a)}{\|\phi_t(b)-\phi_t(a)\|},\frac{\phi_t(x)-\phi_t(a)}{\|\phi_t(x)-\phi_t(a)\|}\right\rangle
+\]
+
+为这三个点所成角的余弦。由构造，只要 $\cos\theta_t<1$，$x$ 就不能穿过由 $a$ 和
+$b$ 形成的线段。
+
+而 $\cos\theta_t$ 可微，且
+
+\[
+\frac{d}{dt}\cos\theta_t=\sin\theta_t\left(\langle V_b,U_x\rangle+\langle V_x,U_b\rangle\right)
+\]
+
+其中 $V_b=\frac{v(\phi_t(b))-v(\phi_t(a))}{\|\phi_t(b)-\phi_t(a)\|}$，$U_x$ 模长为 1
+且与 $\frac{\phi_t(x)-\phi_t(a)}{\|\phi_t(x)-\phi_t(a)\|}-\frac{\phi_t(b)-\phi_t(a)}{\|\phi_t(b)-\phi_t(a)\|}\cos\theta_t$
+共线（$V_x$ 与 $U_b$ 同样定义），因为
+
+\[
+\left\|\frac{\phi_t(x)-\phi_t(a)}{\|\phi_t(x)-\phi_t(a)\|}-\frac{\phi_t(b)-\phi_t(a)}{\|\phi_t(b)-\phi_t(a)\|}\cos\theta_t\right\|^2=1-\cos(\theta_t)^2=\sin(\theta_t)^2.
+\]
+
+于是推得
+
+\[
+\frac{d}{dt}\theta_t=\langle V_b,U_x\rangle+\langle V_x,U_b\rangle
+\]
+
+然后在 $\theta_0>0$ 的情形，$\theta_t\geqslant\theta_0-2\|\nabla v\|t$，从而
+$\theta_t=0$ 迫使 $t\geqslant\frac{\theta_0}{2\|\nabla v\|}$。由此得到所期望的结果。
+
+\subsubsection*{墨滴的定量性质}
+
+这部分研究墨滴更定量的性质，如其表面范围的大小。这些量的演化可用速度场的某个
+函数来度量，方式如下：
+
+\begin{quote}
+\textbf{命题.} 记 $V_t=\mathrm{vol}(\phi_t(S))$ 为墨滴在时刻 $t$ 的体积，
+$P_t$ 为其周长。则
+
+\[
+\frac{d}{dt}V_t=\int_{\phi_t(S)}\mathrm{div}(v)(x)\,d\lambda(x)
+\]
+
+其中 $\lambda$ 是 Lebesgue 测度，$\mathrm{div}(v)=\sum_{i=1}^{d}\frac{\partial v_i}{\partial x_i}$
+是速度场的散度。
+
+特别地，若速度场散度为零，则墨滴体积守恒。
+\end{quote}
+
+\textbf{证明.} 由变量替换公式，
+
+\[
+V_t=\int_{\phi_t(S)}d\lambda(x)=\int_S\left|\det\left(\frac{\partial(\phi_t)_i}{\partial x_j}\right)\right|d\lambda(x)
+\]
+
+其中 $\det\left(\frac{\partial(\phi_t)_i}{\partial x_j}\right)$ 是 $\phi_t$ 的
+Jacobi 行列式。而已知
+
+\[
+\frac{d}{dt}\det\left(\frac{\partial(\phi_t)_i}{\partial x_j}\right)=\det\left(\frac{\partial(\phi_t)_i}{\partial x_j}\right)\mathrm{Tr}\left(\left(\frac{\partial v_i}{\partial x_j}\right)\circ\phi_t\right)=\det\left(\frac{\partial(\phi_t)_i}{\partial x_j}\right)\mathrm{div}(v)\circ\phi_t
+\]
+
+因为行列式映射在任何可逆矩阵 $M$ 处可微，且
+$D\det(M)\cdot H=\det(M)\mathrm{Tr}(M^{-1}H)$（此处 $M$ 是矩阵
+$\left(\frac{\partial(\phi_t)_i}{\partial x_j}\right)$，$H$ 是矩阵
+$\left(\frac{\partial(v\circ\phi_t)_i}{\partial x_j}\right)=M\left(\frac{\partial v_i}{\partial x_j}\right)\circ\phi_t$）。
+
+于是
+
+\[
+\frac{d}{dt}V_t=\int_S\left|\det\left(\frac{\partial(\phi_t)_i}{\partial x_j}\right)\right|\mathrm{div}(v)\circ\phi_t\,d\lambda(x)=\int_{\phi_t(S)}\mathrm{div}(v)(x)\,d\lambda(x).
+\]
+
+另一个值得考虑的墨滴的量是直径，即墨滴两点之间的最大距离：
+
+\begin{quote}
+\textbf{命题.} 对一切时间 $t$，记 $D_t=\sup_{a,b\in S}|\phi_t(b)-\phi_t(a)|$ 为
+墨滴的直径。则
+
+\[
+D_0e^{-\|\nabla v\|t}\leqslant D_t\leqslant D_0e^{\|\nabla v\|t}.
+\]
+\end{quote}
+
+\textbf{证明.} 设 $a,b$ 为墨滴的两点。则
+
+\[
+\frac{d}{dt}\left\|\phi_t(b)-\phi_t(a)\right\|=\left\langle\frac{v(\phi_t(b))-v(\phi_t(a))}{\|\phi_t(b)-\phi_t(a)\|},\phi_t(b)-\phi_t(a)\right\rangle\leqslant\|\nabla v\|\cdot\|\phi_t(b)-\phi_t(a)\|
+\]
+
+由 Gronwall（格朗沃尔）引理得到估计
+$\|b-a\|e^{-\|\nabla v\|t}\leqslant\|\phi_t(b)-\phi_t(a)\|\leqslant\|b-a\|e^{\|\nabla v\|t}$。
+因此正是所期望的结果。
+
+用同样的证明，同样可以量化结构边界与墨滴之间的距离：
+
+\begin{quote}
+\textbf{命题.} 对一切时间 $t$，记 $d_t=\inf_{a\in S,b\in\partial\Omega}|b-\phi_t(a)|$
+为墨滴与结构边界之间的距离。则
+
+\[
+d_0e^{-\|\nabla v\|t}\leqslant d_t\leqslant d_0e^{\|\nabla v\|t}.
+\]
+
+特别地，墨滴在有限时间内不会接触结构的边界。
+\end{quote}
+
+\subsubsection*{结果的推广}
+
+在前面的研究中，我们研究了浸在平面或三维结构所含流体中的墨滴的情形。同样值得
+追问：若流体不再含于这样的结构，而是含于某个曲面或某个固体，或更一般地含于一个
+2 维或 3 维的实（光滑）流形 $M$ 中，这些结果是否仍然成立？
+
+在此背景下，问题以同样的方式建模，只是速度场 $v:\Omega\to\Omega$ 换成光滑向量场
+$X:M\to TM$，其中 $TM$ 是 $M$ 的切空间。流的正则性在此背景下仍然成立（这些性质
+是局部的，可借助局部坐标卡化归到 $\mathbb{R}^d$，而那里的结果已在上文看到）。
+因此可应用与上文相同的方法得到：
+
+\begin{quote}
+\textbf{命题.} 在光滑流形的情形，墨滴的下列几何特征在有限时间内被保持：其连通性
+与单连通性；其紧性；其边界的正则性。体积、直径等量的演化由方程
+
+\[
+\frac{d}{dt}\mathrm{vol}\left(\phi_t(S)\right)=\int_{\phi_t(S)}\mathrm{div}\,X\,dg
+\]
+
+（其中 $\mathrm{div}\,X$ 是向量场 $X$ 的散度）以及
+
+\[
+D_0e^{-\|\nabla v\|t}\leqslant D_t\leqslant D_0e^{\|\nabla v\|t}
+\]
+
+描述。
+\end{quote}
+
+\subsubsection*{墨滴形状的渐近研究}
+
+前面研究的性质涉及墨滴在有限时间的状态。因此自然要问：若考察墨滴的渐近行为，
+这些性质会变成什么样？我们将证明，当考虑无穷时间系统时，前面看到的性质不再
+成立，依据如下例子。
+
+\textbf{例.} 假设流体含于一个关于原点旋转对称的结构中，原点处有一个“颈”，半径 2
+的圆上有一个“谷”，半径 4 的圆上又有一个“颈”。
+
+在该结构中，流体的速度场是径向的，方向从原点指向半径 2 的圆，例如可考虑
+$r<2$ 时形如 $v(r)=r(2-r)$ 的函数，或 $v(r)=\sin(\pi r)$。
+
+此时显然，若墨滴初始占据中心在原点、半径为 $1/2$ 的圆盘，则除中心粒子外的所有
+粒子都将迁移到“谷”，即结构的唯一稳定平衡位置。因此渐近得到的墨滴由中心在原点、
+半径为 2 的圆与原点之并描述。这个对象不连通（特别地不单连通），且其内边界不光滑。
+
+\section{问题七：几何概率}
+
+是否存在欧氏平面上的概率测度“偏爱”锐角三角形（即三个角都严格为锐角的三角形）？
+换言之，是否存在平面上的概率测度，使得随机独立选取的三个点构成非退化锐角三角形
+的概率超过 $\frac{1}{2}$？
+
+\subsection*{作者解答}
+
+答案是“是”。
+
+给定由平面 $N$ 个点组成的配置 $S=\{x_1,\dots,x_N\}$，设 $a(S)$ 为顶点在 $S$ 中的
+锐角三角形个数。考虑计数测度 $\mu(S)=\frac{1}{N}\sum_{k=1}^{N}\delta_{x_k}$，其中
+$\delta_x$ 是 Dirac（狄拉克）分布。则按该测度随机独立选取的三个点位于不同位置的概率
+为 $(N-1)(N-2)/N^2$，因此它们构成锐角三角形的概率为
+
+\[
+p(S)=\frac{(N-1)(N-2)}{N^2\binom{N}{3}}a(S)=\frac{6}{N^3}a(S).
+\]
+
+下面为每个整数 $n\geqslant 4$ 构造一个 $N=3n$ 个点的配置 $S$，使得
+
+\[
+a(S)=3\binom{n}{2}n+n^3\sim\frac{5}{2}n^3=\frac{5}{9}\frac{N^3}{6},
+\]
+
+从而当 $n$ 足够大时 $p(S)$ 可任意接近 $5/9$。我在文末的注释中说明：若关于超图的
+最著名的猜想成立，则 $5/9$ 是最优的。在向 SMF 竞赛提出本题之后，我了解到文献 [2]，
+其中包含一个非常相近的构造。该文献还（定理 4）给出了上界 $P\leqslant\frac{2}{3}$。
+奇怪的是，[1] 的作者没有把它与这个猜想联系起来，尽管他们必然知道该猜想，而该
+猜想本可让他们改进这个上界。
+
+\textbf{记号.} 平面是 $\mathbb{R}^2$，配备欧氏范数 $\|\cdot\|$。对
+$X\subset\mathbb{R}^2$，记 $\mathrm{Int}\,X$ 为 $X$ 的内部，$\mathrm{bd}\,X$ 为其
+边界，$\mathrm{conv}\,X$ 为其凸包，$\mathrm{aff}\,X$ 为其仿射包（包含 $X$ 的最小
+仿射子空间）。线段 $\mathrm{conv}\{x,y\}$ 记为 $xy$，三角形
+$\mathrm{conv}\{x,y,z\}$ 记为 $xyz$。三角形称为非退化的，若其内部非空。角称为
+锐角，若其度量严格小于 $\pi/2$。
+
+对 $\omega\in\mathbb{R}^2$，$r>0$，$\mathcal{D}(\omega,r)$ 表示中心在 $\omega$、
+半径为 $r$ 的闭圆盘。
+
+对 $x\neq y\in\mathbb{R}^2$，$\mathcal{S}(x,y)$ 表示宽度为 $\|x-y\|$、边界含 $x$
+与 $y$ 的开带。设
+
+\[
+\mathcal{H}(x,y)=\mathcal{S}(x,y)\setminus\mathcal{D}\left(\frac{x+y}{2},\frac{\|x-y\|}{2}\right).
+\]
+
+这样，对任意 $z\in\mathbb{R}^2$ 有：三角形 $xyz$ 是锐角三角形当且仅当
+$z\in\mathcal{H}(x,y)$。
+
+有向线段 $xy$ 与 $xz$ 之间的有向角记为 $\widehat{yxz}$。角的度量一律取在
+$]-\pi,\pi]$ 中。为行文流畅，有时将“角”与“角的度量”混用。
+
+对 $p,q\in\mathbb{R}^2$ 与 $\delta>0$，设
+
+\[
+\mathcal{A}(p,q,\delta)=\left\{m\in\mathbb{R}^2:\|m-p\|=\|q-p\|\ \text{且}\ \left|\widehat{mpq}\right|\leqslant\delta\right\};
+\]
+
+$\mathcal{A}(p,q,\delta)$ 是张角为 $2\delta$ 的闭圆弧；$p$ 是圆心，$q$ 是弧的中点。
+
+设 $p_1p_2p_3$ 为锐角三角形，其在 $p_i$ 处的角记为 $\alpha_i$，边长记为
+$r_i=\|p_{i+1}-p_i\|$（$i$ 取模 3）。
+
+取 $\delta_1>0$ 足够小，在弧 $\mathcal{A}(p_2,p_1,\delta_1)$ 上取前 $n$ 个点
+$x_1,\dots,x_n$ 等距分布，其中 $x_1$ 与 $x_n$ 在弧的两端。令
+$\varepsilon_1=\frac{\delta_1}{n-1}$，$h_1=r_1\sin\varepsilon_1$，则
+$\|x_{k+1}-x_k\|=2h_1$。
+
+在直线 $\mathrm{aff}(p_1p_2)$ 上，设 $p_2'\neq p_2''$ 满足
+$\|p_2-p_2'\|=\|p_2-p_2''\|=\frac{h_1}{\sin(\delta_1-\varepsilon_1)}$，且
+$p_2'\in p_1p_2$（从而 $p_2\in p_1p_2''$）。
+
+设 $R_2$ 为如下定义的“菱形”型图形：
+
+\[
+R_2=\mathrm{Int}\,\mathrm{conv}\left(\{p_2',p_2''\}\cup\mathcal{D}(p_2,h_1)\right).
+\]
+
+取 $n\geqslant 4$ 且 $\delta_1$ 足够小，使
+$\frac{\sin\varepsilon_1}{\sin(\delta_1-\varepsilon_1)}\leqslant\cos\delta_1-\sin\delta_1$。
+这蕴含 $R_2$ 不碰到以 $x_1x_n$ 为直径的圆盘
+$\mathcal{D}\left(\frac{x_1+x_n}{2},\frac{\|x_1-x_n\|}{2}\right)$。于是对任意
+$i,j\in\{1,\dots,n\}$，$i\neq j$，$\mathcal{H}(x_i,x_j)$ 包含 $R_2$。
+
+现在求 $\delta_2>0$ 使 $R_2$ 包含弧 $\mathcal{A}(p_3,p_2,\delta_2)$。设 $u$ 为
+$\mathrm{bd}\,R_2$ 的圆弧部分的端点，满足 $\widehat{p_2''up_2}=\frac{\pi}{2}$，
+$v$ 为 $\mathrm{bd}\,R_2$ 与 $\mathrm{bd}\,\mathcal{D}(p_3,r_2)$ 的交点，且
+$v\in p_2''u$。令 $\delta=\widehat{p_2p_3v}$。则三角形 $uvp_2$ 在 $u$ 处为直角，
+有一个角 $\widehat{up_2v}=\alpha_2-\frac{\delta}{2}-\delta_1+\varepsilon_1$，一条边
+$up_2$ 长度为 $h_1$，斜边 $vp_2$ 长度为 $2r_2\sin\frac{\delta}{2}$，因此
+
+\[
+2r_2\sin\frac{\delta}{2}\cos\left(\alpha_2-\frac{\delta}{2}-\delta_1+\varepsilon_1\right)=h_1=r_1\sin\varepsilon_1.
+\]
+
+由于 $\varepsilon_1=\frac{\delta_1}{n-1}<\frac{\delta_1}{2}$，且函数
+$u\mapsto\frac{\sin u}{u}$ 在 $[0,\pi]$ 上递减，有
+
+\[
+\frac{1}{\varepsilon_1}\sin\varepsilon_1>\frac{2}{\delta_1}\sin\frac{\delta_1}{2}.
+\]
+
+得到
+
+\[
+\frac{2r_1}{n-1}\sin\frac{\delta_1}{2}<h_1<2r_2\sin\frac{\delta}{2}\cos\alpha_2.
+\]
+
+于是选取 $\delta_2$ 使
+
+\[
+\frac{r_1}{n-1}\sin\frac{\delta_1}{2}=r_2\sin\frac{\delta_2}{2}\cos\alpha_2.
+\]
+
+在弧 $\mathcal{A}(p_3,p_2,\delta_2)$ 上，像前面一样选取点 $x_{n+1},\dots,x_{2n}$
+（即等距分布，$x_{n+1}$ 与 $x_{2n}$ 在弧的两端）。则对任意
+$i,j\in\{n+1,\dots,2n\}$，$i\neq j$，$\mathcal{H}(x_i,x_j)$ 包含
+
+\[
+R_3=\mathrm{Int}\,\mathrm{conv}\left(\{p_3',p_3''\}\cup\mathcal{D}(p_3,h_2)\right)
+\]
+
+其中 $h_2=r_2\sin\varepsilon_2$，$\varepsilon_2=\frac{\delta_2}{n-1}$，
+$p_3'\in p_2p_3$，$p_3\in p_3'p_3''$，且
+$\|p_3-p_3'\|=\|p_3-p_3''\|=\frac{h_2}{\sin(\delta_2-\varepsilon_2)}$。设
+$\delta_3$ 满足
+
+\[
+\frac{r_2}{n-1}\sin\frac{\delta_2}{2}=r_3\sin\frac{\delta_3}{2}\cos\alpha_3;
+\]
+
+则 $R_3$ 包含弧 $\mathcal{A}(p_1,p_3,\delta_3)$。在 $\mathcal{A}(p_1,p_3,\delta_3)$
+上像前面一样选取点 $x_{2n+1},\dots,x_{3n}$，则只要
+
+\[
+\frac{r_3}{n-1}\sin\frac{\delta_3}{2}\geqslant r_1\sin\frac{\delta_1}{2}\cos\alpha_1,
+\]
+
+对任意 $i,j\in\{2n+1,\dots,3n\}$，$i\neq j$，$\mathcal{H}(x_i,x_j)$ 就包含
+$\{x_1,\dots,x_n\}$。
+
+将三个等式相乘，得到这个条件只要
+
+\[
+\cos\alpha_1\cos\alpha_2\cos\alpha_3\leqslant\frac{1}{(n-1)^3}
+\]
+
+即满足。例如取 $\alpha_1=n^{-3/2}$，$\alpha_2=\alpha_3=\frac{\pi-\alpha_1}{2}$，
+以及 $\delta_1>0$ 足够小。于是点 $x_ix_jx_k$ 在下列四种情形（且仅在这四种情形）
+构成锐角三角形：
+
+\begin{enumerate}
+\item $0<i,j\leqslant n<k\leqslant 2n$，
+\item $n<i,j\leqslant 2n<k\leqslant 3n$，
+\item $0<k\leqslant n<2n<i,j\leqslant 3n$，
+\item $0<i\leqslant n<j\leqslant 2n<k\leqslant 3n$，
+\end{enumerate}
+
+这证明 $a(S)=3\binom{n}{2}n+n^3$。
+
+\subsection*{注释：Turán 的 $(3,4)$-猜想与最优性}
+
+Turán（图兰）的 $(3,4)$-猜想[7]无疑是超图领域最著名的猜想。本注释的目的是回顾
+这个猜想，并证明若该猜想成立，则上述构造在如下意义下是最优的：在一切 $n$ 点配置
+$S$ 上，锐角三角形个数 $a(S)$ 的最大值等于 $3\binom{n}{2}n+n^3$。
+
+由此推出 $5/9$ 在如下意义下是最优的：给定平面上的概率测度 $\mu$，随机独立选取
+三点 $a,b,c$，记 $P(\mu)$ 为三角形 $abc$ 为锐角的概率。则若 Turán 的 $(3,4)$-猜想
+成立，$P(\mu)$ 在 $\mathbb{R}^2$ 上一切概率测度 $\mu$ 上的上确界等于 $5/9$。
+
+\textbf{1.} 给定整数 $n\geqslant 3$，设 $A_n$ 为一切 $n$ 点配置 $S$ 上 $a(S)$ 的
+最大值。配置 $S$ 称为最优的，若 $a(S)=A_n$。
+
+对每个 $n\geqslant 3$，设 $p_n$ 为 $n$ 点最优配置中锐角三角形的比例：
+$p_n=A_n/\binom{n}{3}$。容易证明序列 $(p_n)_{n\geqslant 3}$ 单调不增；论证与下文
+证明中的相同。令 $p=\lim_{n\to+\infty}p_n$。
+
+则我断言：对 $\mathbb{R}^2$ 上的任意概率测度 $\mu$，$P(\mu)\leqslant p$。事实上，
+设 $\mu$ 为平面上任意概率测度。对任意大的 $n$，随机独立选取 $n$ 个点。由线性性，
+锐角三角形个数的期望为 $\binom{n}{3}P(\mu)$，而这个数至多为最大值 $A_n$，这证明
+对任意整数 $n$ 有 $P(\mu)\leqslant p_n$。
+
+\textbf{2.} 一个均匀 $3$-超图，或简称 $3$-图，是集合 $V$（顶点）与 $V$ 的三元子集
+族 $E$（边）的给定。设 $t_3(n,4)$ 为 $n$ 个顶点、不含 4 个顶点上的完全 $3$-图作为
+诱导子图的 $3$-图的最大边数。一个含很多边且不含 4 顶点完全 $3$-图的 $n$ 顶点
+$3$-图可如下构造：把 $V$ 分成尽量相等的三部分 $A,B,C$，即基数分别为 $a,b,c$，
+使得 $|a-b|,|b-c|,|c-a|$ 都不超过 1。现在对每个三元组 $(x,y,z)$——并且只对这些
+三元组——放一条边：或者 $x\neq y\in A$ 且 $z\in B$；或者 $x\neq y\in B$ 且
+$z\in C$；或者 $x\neq y\in C$ 且 $z\in A$；或者 $x\in A$，$y\in B$ 且 $z\in C$。
+相加得到
+
+\[
+t_3(n,4)\geqslant T_n:=\max_{a+b+c=n}\left(\binom{a}{2}b+\binom{b}{2}c+\binom{c}{2}a+abc\right).
+\]
+
+Turán 的 $(3,4)$-猜想是：对一切 $n\in\mathbb{N}$，$t_3(n,4)=T_n$。它已对一切
+$n\leqslant 13$ 验证[6]。这个猜想蕴含
+
+\[
+L:=\lim_{n\to+\infty}t_3(n,4)/\binom{n}{3}=\frac{5}{9}\approx 0.555.
+\]
+
+$L$ 已发表的最佳上界是 $\frac{3+\sqrt{17}}{12}\approx 0.597$[1]。上界 $0.56166$
+在 [5] 中被宣布。一个困难在于：若 $n\geqslant 7$，则有多个其他 $3$-图达到这个
+猜测的最大值[3,4]。
+
+我们上面的构造证明对一切整数 $n\geqslant 3$ 有 $A_n\geqslant T_n$（若 $n$ 不是 3
+的倍数，或 $n\leqslant 12$，则取较少的点数）。反过来，上界 $A_n\leqslant t_3(n,4)$
+是直接的：给定欧氏平面中四个点 $a,b,c,d$，三角形 $abc,abd,acd,bcd$ 中至少有一个
+不是锐角三角形。
+
+\begin{thebibliography}{9}
+\itemsep0pt
+\bibitem{1} F. Chung, L. Lu, \emph{An upper bound for the Turán number $t_3(n,4)$}, J. Combin. Th. 87 (1999) 381--389.
+\bibitem{2} P. Erdős, M.J.T. Guy, J.H. Conway, H. T. Croft, \emph{On the distribution of values of angles determined by coplanar points}, J. London Math. Soc. 19, 1979.
+\bibitem{3} D. G. Fon-Der-Flaass, \emph{Method for construction of (3,4)-graphs}, Mat. Zametki 44 (4), 546--550 (1988) [Math. Notes 44 (4), 781--783 (1988)].
+\bibitem{4} A. V. Kostochka, \emph{A class of constructions for Turán's (3,4)-problem}, Combinatorica 2 (1982) 187--192.
+\bibitem{5} A. A. Razborov, \emph{On 3-hypergraphs with forbidden 4-vertex configurations}, SIAM J. Discrete Math. 24 (2010) 946--963.
+\bibitem{6} T. H. Spencer, \emph{On the size of independent sets in hypergraphs}, Coding theory, design theory, group theory, Wiley-Intersci. Publ., Wiley, New York (1993) 263--273.
+\bibitem{7} P. Turán, \emph{Eine Extremalaufgabe aus der Graphentheorie}, Mat. Fiz. Lapok 48 (1941) 436--452.
+\bibitem{8} P. Turán, Research problem.
+\end{thebibliography}
+
+此题没有任何队伍完全满意地解出，尽管几支队伍给出了正确而实质的部分结果。
+
+\section{问题八：代数}
+
+次数 $n\geqslant 1$ 的多项式 $P$ 称为反称的（antisymétrique），若对一切非零实数
+$x$ 有
+
+\[
+P(-x)=x^{n}P\left(\frac{1}{x}\right).
+\]
+
+证明：系数为奇整数的反称多项式在复数单位圆上没有根。
+
+\subsection*{作者解答}
+
+把 $P$ 写成
+
+\[
+P(x)=a_0+a_1x+\cdots+a_nx^n,
+\]
+
+由反称性推出关系
+
+\[
+a_{n-k}=(-1)^{k}a_k\qquad\text{对一切 }k=0,\dots,n.
+\]
+
+特别地，$a_n=a_0=(-1)^{n}a_n$；由于 $a_n\neq 0$，推出 $n$ 是偶数。
+
+其次，$a_{n/2}=(-1)^{n/2}a_{n/2}$；由于 $a_{n/2}\neq 0$，推出 $n/2$ 也是偶数。
+于是 $n=4m$，其中 $m$ 为严格正整数。
+
+用反证法，假设 $P$ 存在模为 1 的根 $u$。于是，利用上述关系，有
+
+\[
+0=u^{-2m}P(u)=a_{2m}+\sum_{j=1}^{m}a_{2m+2j}\left(u^{2j}+u^{-2j}\right)+\sum_{j=1}^{m}a_{2m+2j-1}\left(u^{2j-1}-u^{-2j+1}\right).
+\]
+
+由于第一个和是实数，第二个和是纯虚数，必然有
+
+\[
+a_{2m}+\sum_{j=1}^{m}a_{2m+2j}\left(u^{2j}+u^{-2j}\right)=\sum_{j=1}^{m}a_{2m+2j-1}\left(u^{2j-1}-u^{-2j+1}\right)=0,
+\]
+
+从而 $u$ 是多项式
+
+\[
+Q(z):=\sum_{j=0}^{2m}a_{2j}z^{2j}\qquad\text{与}\qquad R(z):=\sum_{j=1}^{2m}a_{2j-1}z^{2j-1}
+\]
+
+的公共根。因此它们有一个次数 $\geqslant 1$ 的公因子 $M(z)$：即 $u$ 的最小多项式。
+
+选择 $M$ 使其系数的最大公因数为 1，则其首项系数是奇数，故即使把 $M$ 看作
+$\mathbf{F}_2:=\{0,1\}$ 二元素域上的多项式，仍有 $\deg M\geqslant 1$。
+
+作为 $\mathbf{F}_2[z]$ 中的多项式，$Q$ 与 $R$ 写成
+
+\[
+Q(z)=\sum_{j=0}^{2m}z^{2j}\qquad\text{与}\qquad R(z)=\sum_{j=1}^{2m}z^{2j-1}.
+\]
+
+于是 $M(z)$ 整除 $zR(z)-Q(z)=1$，这与关系 $\deg M\geqslant 1$ 矛盾。
+
+注. Pál Péter Pálfy 提出了一个不使用域 $\mathbf{F}_2[z]$ 的替代证明结尾：由于 $u$
+是 $Q(z)$ 与 $R(z)/z$ 的根，它也是 $Q(z)+R(z)/z$ 与 $Q(z)-R(z)/z$ 的根。它们的
+首项系数是奇数，其余系数是偶数，且其中之一的常数项不是 4 的倍数。由
+Schönemann--Eisenstein（舍内曼--艾森斯坦）准则，这个多项式是 $u$ 的最小多项式。
+但它不可能整除 $R(z)/z$，因为后者的次数更小。这个矛盾证明了所求结果。
+
+\subsection*{队伍 Tigré 的解答}
+
+设 $P$ 为奇系数的反称多项式。用反证法，假设 $P$ 有模为 1 的根 $z$。
+
+有
+
+\[
+P(X)=(-X)^{\deg P}P\left(-\frac{1}{X}\right)=(-X)^{\deg P}\left(\frac{1}{X}\right)^{\deg P}P(X)=(-1)^{\deg P}P(X).
+\]
+
+于是，由于 $P$ 不恒为零，其次数为偶数，记为 $2n$。
+
+记 $Q:=(P(X)+P(-X))/2$，$R:=(P(X)-P(-X))/2$。多项式 $Q$ 与 $R$ 分别是次数为
+$2n$ 的偶多项式与次数为 $2n-1$ 的奇多项式。此外 $P=Q+R$，故
+
+\[
+Q(z)+R(z)=0.
+\]
+
+而 $z$ 模为 1，$P$ 反称且实系数，故
+
+\[
+P(-z)=P\left(-\frac{1}{\bar{z}}\right)=\frac{1}{\bar{z}^{n}}P(\bar{z})=\frac{1}{\bar{z}^{n}}\overline{P(z)}=0.
+\]
+
+因此 $-z$ 也是 $P$ 的根，从而 $Q(z)-R(z)=0$。由此推出 $z$ 是 $Q+R$ 与 $Q-R$ 的
+公共根，进而 $z$ 同时是 $Q$ 与 $R$ 的根。
+
+而 $Q$ 与 $X^{-1}R$ 是两个偶多项式（即奇指标系数为零），其偶指标系数为奇数，因为
+它们取自 $P$ 的系数序列。换言之，存在奇系数多项式 $\tilde{Q}$（次数 $n$）与
+$\tilde{R}$（次数 $n-1$）满足
+
+\[
+Q(X)=\tilde{Q}(X^2)\qquad\text{与}\qquad X^{-1}R(X)=\tilde{R}(X^2).
+\]
+
+在这些等式中代入 $z$，可见 $z^{2}$ 是 $\tilde{Q}$ 与 $\tilde{R}$ 的公共根。
+
+另一方面，系数的奇性写成
+
+\[
+\tilde{Q}\equiv\sum_{k=0}^{n}X^{k}\pmod 2\qquad\text{与}\qquad \tilde{R}\equiv\sum_{k=0}^{n-1}X^{k}\pmod 2.
+\]
+
+故可写（结果视为 $\mathbb{Z}[X]$ 中的多项式）一方面：
+
+\[
+\mathrm{Res}\left(\tilde{R},\tilde{Q}\right)\equiv\mathrm{Res}\left(\sum_{k=0}^{n-1}X^{k},\sum_{k=0}^{n}X^{k}\right)\pmod 2
+\]
+
+（只需在矩阵意义下逐系数模 2 即可），另一方面：
+
+\[
+\begin{aligned}
+\mathrm{Res}\left(\sum_{k=0}^{n-1}X^{k},\sum_{k=0}^{n}X^{k}\right)
+&=\prod_{k=1}^{n-1}\prod_{l=1}^{n}\left(e^{\frac{2\mathrm{i}k\pi}{n}}-e^{\frac{2\mathrm{i}l\pi}{n+1}}\right)\\
+&=\prod_{k=1}^{n-1}\sum_{l=0}^{n}\left(e^{\frac{2\mathrm{i}k\pi}{n}}\right)^{l}\\
+&=\prod_{k=1}^{n-1}\frac{e^{\frac{2\mathrm{i}k(n+1)\pi}{n}}-1}{e^{\frac{2\mathrm{i}k\pi}{n}}-1}\\
+&=1,
+\end{aligned}
+\]
+
+于是结式 $\mathrm{Res}(\tilde{R},\tilde{Q})$ 是奇数，特别地非零。因此 $\tilde{Q}$
+与 $\tilde{R}$ 没有公共根。这就给出了所要的矛盾。
+
+\section{问题九：词论}
+
+设 $A$ 为有限集。$A$ 上的有限词是 $A$ 中元素组成的有限序列
+$u=(u_n)_{1\leqslant n\leqslant l}$，通常以拼接方式记为 $u=u_1\dots u_l$。整数 $l$
+称为 $u$ 的长度，记为 $|u|$。$A$ 上的无限词是序列 $a=(a_n)_{n\geqslant 1}$，其中
+$a_n\in A$。有限词 $u$ 称为词（有限或无限）$v$ 的因子，若存在整数 $j$ 使
+$u=v_j\dots v_{j+|u|-1}$。
+
+无限词 $a$ 称为有界间隙的（à lacunes bornées），若对 $a$ 的每个因子 $u$，存在整数
+$l$，使对 $a$ 的每个长度为 $l$ 的因子 $v$，$u$ 都是 $v$ 的因子。
+
+无限词 $a$ 称为 $T$-词，若它满足如下性质：
+
+\[
+\forall n\in\mathbb{N},\ \exists p\in\mathbb{N}\setminus\{0\},\ \forall k\in\mathbb{N},\quad a_{n+kp}=a_p.
+\]
+
+设 $a,b$ 分别为字母表 $A$ 与 $B$ 上的两个无限词。$a$ 与 $b$ 的乘积是字母表
+$A\times B$ 上的无限词 $c$，其中 $c_n=(a_n,b_n)$。
+
+\begin{enumerate}
+\item 证明每个 $T$-词都是有界间隙的。
+
+\item 设 $d$ 为如下定义的无限词：
+
+\[
+d_n=\begin{cases}1,&\text{若 }s_2(n)\not\equiv s_2(n+1)\pmod 2,\\ 0,&\text{否则},\end{cases}
+\]
+
+其中 $s_2(n)$ 是 $n$ 的二进制表示的数字和。证明 $d$ 是 $T$-词。
+
+\item 证明：若 $a\in A^{\mathbb{N}}$ 是 $T$-词，$b\in B^{\mathbb{N}}$ 有界间隙，
+则 $a\times b$ 有界间隙。
+\end{enumerate}
+
+\subsection*{作者解答}
+
+\textbf{1.} 设 $a=(a_n)_{n\in\mathbb{N}}\in A^{\mathbb{N}}$ 为 $T$-词，设
+$u=u_1\cdots u_\ell$ 为 $a$ 的因子。存在 $n\in\mathbb{N}$ 使
+$a_na_{n+1}\cdots a_{n+\ell-1}=u$。
+
+由于词 $a$ 是 $T$-词，对每个 $i\in\{n,n+1,\dots,n+\ell-1\}$，存在
+$p_i\in\mathbb{N}\setminus\{0\}$ 使
+
+\[
+a_{i+kp_i}=a_i\qquad\text{对一切 }k\in\mathbb{N}.
+\]
+
+考虑 $p=\mathrm{ppcm}(\{p_n,p_{n+1},\dots,p_{n+\ell-1}\})$。于是对一切
+$k\in\mathbb{N}$，
+
+\[
+a_{n+kp}a_{n+kp+1}\dots a_{n+kp+\ell-1}=u.
+\]
+
+因此，对 $L=\max\{p,n\}+\ell$，$a$ 的每个长度为 $L$ 的因子都含有词 $u$ 的一次出现。
+
+\textbf{2.} 对 $n\in\mathbb{N}$，记 $\mathrm{rep}_2(n)$ 为字母表 $\{0,1\}$ 上的词
+$a_\ell a_{\ell-1}\cdots a_0$，其中 $a_\ell\neq 0$ 且
+
+\[
+n=\sum_{i=0}^{\ell}a_i2^i.
+\]
+
+再记 $\varepsilon$ 为唯一的长度为 0 的词；有 $\mathrm{rep}_2(0)=\varepsilon$。
+
+设 $n\in\mathbb{N}$。记 $k$ 为使 $1^k$ 是 $\mathrm{rep}_2(n)$ 后缀的最大整数。于是
+$\mathrm{rep}_2(n)=1^k$ 或 $\mathrm{rep}_2(n)=u01^k$（$u$ 为 $\{0,1\}$ 上的词）。
+相应地有 $\mathrm{rep}_2(n+1)=10^k$ 与 $\mathrm{rep}_2(n+1)=u10^k$。由此得到
+
+\[
+d_n=\begin{cases}1,&\text{若 }k\text{ 为偶数};\\ 0,&\text{否则}.\end{cases}
+\]
+
+取 $p=2^{k+1}$，于是 $\mathrm{rep}_2(p)=10^{k+1}$，且对一切整数 $m>0$，
+$0^{k+1}$ 是 $\mathrm{rep}_2(mp)$ 的后缀。对一切 $m\in\mathbb{N}$，存在 $\{0,1\}$
+上的词 $v$ 使 $\mathrm{rep}_2(n+mp)=v10^k$。由此推出对一切 $m\in\mathbb{N}$ 有
+$d_{n+mp}=d_n$。
+
+\textbf{3.} 设 $u=(v,w)$ 为 $a\times b$ 的长度为 $\ell$ 的因子。设 $N\in\mathbb{N}$
+为 $u$ 在 $a\times b$ 中的第一个位置，即 $N$ 是满足
+
+\[
+a_Na_{N+1}\dots a_{N+\ell-1}=v\qquad\text{与}\qquad b_Nb_{N+1}\dots b_{N+\ell-1}=w
+\]
+
+的最小整数。
+
+由于词 $b$ 是 $T$-词，与第 1 点相同的论证表明存在常数 $p>0$，使对一切
+$n\in\mathbb{N}$，
+
+\[
+b_{N+np}b_{N+np+1}\dots b_{N+np+\ell-1}=w.
+\]
+
+我们将证明存在常数 $K$，使对一切 $n\in\mathbb{N}$，若 $v$ 在 $a$ 的位置 $N+np$
+出现，则存在 $0<n'<K$ 使 $v$ 又在位置 $N+np+n'p$ 出现。在此情形，因子 $u$ 出现在
+$a\times b$ 的每个长度为 $|u|+\max\{N,Kp\}$ 的因子中。
+
+在 $\{0,1\}$ 上定义无限词 $d=(d_n)_{n\in\mathbb{N}}$：
+
+\[
+d_n=\begin{cases}1,&\text{若 }a_n\dots a_{n+\ell-1}=v;\\ 0,&\text{否则}.\end{cases}
+\]
+
+有 $d_N=1$，且由于词 $a$ 有界间隙，词 $d$ 也有界间隙。
+
+考虑整数 $n\in\mathbb{N}$ 使 $d_{N+np}=1$。由于词 $d$ 有界间隙，存在常数 $K(p)$
+使 $d$ 的每个长度为 $p$ 的因子出现在 $d$ 的每个长度为 $K(p)$ 的因子中。因此因子
+$d_{[N+np,N+np+p-1]}$ 在因子 $d_{[N+np,N+np+K(p)]}$ 中至少出现两次。迭代此论证，
+构造词序列 $u_0,u_1,\dots,u_p$，其中
+
+\begin{itemize}
+\item 对一切 $i\geqslant 1$，$u_i$ 是 $(d_{N+np+m})_{m\in\mathbb{N}}$ 的包含 $u_{i-1}$
+两次出现的最短前缀。
+\end{itemize}
+
+再定义常数序列 $K_0,K_1,\dots,K_p$，其中
+
+\begin{itemize}
+\item $K_0=p-1$;
+\item 对一切 $i\geqslant 1$，$K_i$ 是使 $d$ 的每个长度为 $1+K_{i-1}$ 的因子出现在
+$d$ 的每个长度为 $K_i$ 的因子中的最小整数。
+\end{itemize}
+
+注意常数序列 $K_0,K_1,\dots,K_p$ 不依赖于词序列 $u_0,u_1,\dots,u_p$，而只依赖于
+$p$。换言之，常数 $K_p$ 不依赖于最初选取的位置 $N+np$。此外，对一切
+$i\in\{0,1,2,\dots,p\}$，因子 $u_i$ 的长度至多为 $1+K_i$。事实上，$(d_{N+np+m})_{m\in\mathbb{N}}$
+的长度为 $1+K_i$ 的前缀至少含有 $u_{i-1}$ 的两次出现：一次作为前缀，一次在因子
+$d_{[N+np+1,N+np+K_i]}$ 中。
+
+对一切 $p\geqslant j\geqslant i\geqslant 0$，记 $m(i,j)$ 为满足
+
+\[
+d_{[N+np+m(i,j),N+np+m(i,j)+|u_i|-1]}=u_i\qquad\text{且}\qquad m(i,j)+|u_i|\leqslant|u_j|
+\]
+
+的最大整数。换言之，$m(i,j)$ 是 $u_i$ 作为 $(d_{N+np+m})_{m\in\mathbb{N}}$ 的前缀
+$u_j$ 的因子的最后位置。由于对一切 $i\leqslant j$，$u_i$ 是 $u_j$ 的后缀，对一切
+$k\leqslant i\leqslant j$ 有
+
+\[
+m(k,j)=m(k,i)+m(i,j).
+\]
+
+由抽屉原理，存在 $0\leqslant I<J\leqslant p$ 使
+
+\[
+m(0,I)\equiv m(0,J)\pmod p.
+\]
+
+于是对一切 $k\leqslant I$，
+
+\[
+m(k,I)=m(0,I)-m(0,k)\qquad\text{与}\qquad m(k,J)=m(0,J)-m(0,k),
+\]
+
+从而
+
+\[
+m(k,I)\equiv m(k,J)\pmod p.
+\]
+
+特别地，取 $k=I$，有
+
+\[
+0=m(I,I)\equiv m(I,J)\pmod p.
+\]
+
+由于 $J>0$，$m(I,J)=n'p$ 对某个整数 $n'>0$ 成立。由定义，词 $u_I$ 在 $d$ 的位置
+$N+np+n'p$ 出现，且 $n'p\leqslant K_p$。
+
+于是已证明常数 $K=K_p/p$ 具有如下性质：对一切 $n\in\mathbb{N}$，若 $d_{N+np}=1$，
+则存在整数 $0<n'\leqslant K$ 使 $d_{N+np+n'p}=1$，这就完成了证明。
+
+\subsection*{队伍 Team Parc 的解答}
+
+\subsubsection*{第 1 问}
+
+设 $a$ 为 $T$-词，$u=a_na_{n+1}\dots a_{n+r}$ 为 $a$ 的因子。对每个
+$i\in[\![0,r]\!]$，存在严格正整数 $p_i$，使对一切 $k_i\in\mathbb{N}$ 有
+$a_{n+i+k_ip_i}=a_{n+i}$。令 $p=\prod_{i=0}^{r}p_i$。特别地，取
+$k_i=c\frac{p}{p_i}$（$c$ 为任意正整数），注意到对一切 $i\in[\![0,r]\!]$ 有
+$a_{n+i+cp}=a_{n+i}$。
+
+令 $l=n+p+r$。设 $v$ 为 $a$ 的长度为 $l$ 的因子，证明 $u$ 是 $v$ 的因子。首先忽略
+$v$ 的前 $n$ 个字母（对它们可能没有任何信息）。$v$ 中存在形如
+$a_{n+k_0}\cdots a_{n+k_0+p+r-1}$ 的因子（$k_0$ 为某个正整数）。在 $p$ 个整数
+$\{k_0,k_0+1,\dots,k_0+p-1\}$ 中，记 $k_1$ 为被 $p$ 整除的那个。如此，
+$a_{n+k_1}\cdots a_{n+r+k_1}$ 是 $v$ 的因子。记 $c$ 为使 $k_1=cp$ 的正整数，注意：
+
+\[
+a_{n+k_1}\dots a_{n+r+k_1}=a_{n+cp}\dots a_{n+r+cp}=a_n\dots a_{n+r}=u.
+\]
+
+总之，$u$ 是 $v$ 的因子，这证明 $a$ 有界间隙。
+
+\subsubsection*{第 2 问}
+
+首先证明 $d_n=1$ 当且仅当 $n$ 的二进制表示以偶数个 1 结尾。设 $n\in\mathbb{N}$，
+$\overline{c_dc_{d-1}\cdots c_0}^{\,2}$ 为其二进制写法。假设至少有一个数字为零
+（否则在数前补一个零）。记 $r$ 为最后一个零的指标，于是
+
+\[
+n=\overline{c_d\cdots c_{r+1}0\underbrace{1\cdots 1}_{r\text{ 个数字 }1}}^{\,2}.
+\]
+
+注意到 $n+1$ 写成
+
+\[
+n+1=\overline{c_d\cdots c_{r+1}1\underbrace{0\cdots 0}_{r\text{ 个数字 }0}}^{\,2}.
+\]
+
+显然 $n$ 与 $n+1$ 的二进制数字和模 2 不同当且仅当 $r$ 为偶数。
+
+现在证明 $d$ 是 $T$-词。设 $n\in\mathbb{N}$，令 $p=2(n+1)$。证明对 $k\in\mathbb{N}$
+有 $d_{n+kp}=d_n$。不考虑最后一个零之前的数字，写
+
+\[
+n=\overline{\cdots 0\underbrace{1\cdots 1}_{r\text{ 个数字 }1}}^{\,2}.
+\]
+
+于是对 $k\in\mathbb{N}$：
+
+\[
+\begin{aligned}
+n+kp&=n+2k(n+1)\\
+&=\overline{\cdots 0\underbrace{1\cdots 1}_{r\text{ 个数字 }1}}^{\,2}+2k\times\overline{\cdots 1\underbrace{0\cdots 0}_{r\text{ 个数字 }0}}^{\,2}\\
+&=\overline{\cdots 0\underbrace{1\cdots 1}_{r\text{ 个数字 }1}}^{\,2}+k\times\overline{\cdots 1\underbrace{0\cdots 0}_{r+1\text{ 个数字 }0}}^{\,2}\\
+&=\overline{\cdots 0\underbrace{1\cdots 1}_{r\text{ 个数字 }1}}^{\,2}.
+\end{aligned}
+\]
+
+于是 $n$ 与 $n+kp$ 的二进制写法末尾的 1 的个数相同，这证明 $d_{n+kp}=d_n$，从而
+$d$ 是 $T$-词。
+
+\subsubsection*{第 3 问}
+
+设 $a\in A^{\mathbb{N}}$ 为 $T$-词，$b\in B^{\mathbb{N}}$ 有界间隙。设
+$u=(a_n,b_n)(a_{n+1},b_{n+1})\cdots(a_{n+r},b_{n+r})$ 为 $a\times b$ 的因子。在第 1
+问中已证明存在严格正整数 $p$，使对一切自然数 $k$：
+
+\[
+a_{n+kp}\dots a_{n+r+kp}=a_n\dots a_{n+r}.
+\]
+
+记 $P$ 为满足如下条件的类 $\omega\in\mathbb{Z}/p\mathbb{Z}$ 的集合：存在指标
+$i\geqslant n$，其类为 $\omega$，且 $b_i\cdots b_{i+r}=b_n\cdots b_{n+r}$。
+特别地，$\overline{n}\in P$。记 $m$ 为 $P$ 的基数。选取 $m$ 个类互异的指标
+$n=i_0<\cdots<i_{m-1}$，使得对每个 $j\in[\![0,m-1]\!]$：
+
+\[
+b_{i_j}\dots b_{i_j+r}=b_n\dots b_{n+r}.
+\]
+
+如此，$\{\overline{i_0},\dots,\overline{i_{m-1}}\}=P$。
+
+由于 $b$ 有界间隙，存在 $l_0\in\mathbb{N}$，使 $b$ 的每个长度为 $l_0$ 的因子都以
+$b_{i_0}b_{i_0+1}\dots b_{i_{m-1}+r}$ 为因子。令 $l=n+l_0$，考虑 $a\times b$ 的长度
+为 $l$ 的因子 $v$。我们将证明 $u$ 是 $v$ 的因子。首先忽略 $v$ 的前 $n$ 个字母，得到
+$v$ 的长度为 $l_0$ 的因子。于是存在正整数 $d$ 使
+
+\[
+b_{i_0+d}\dots b_{i_{m-1}+r+d}=b_{i_0}\dots b_{i_{m-1}+r},
+\]
+
+其中 $(a_{i_0+d},b_{i_0+d})\cdots(a_{i_{m-1}+r+d},b_{i_{m-1}+r+d})$ 是 $v$ 的因子。
+
+注意 $\{i_0+d,i_1+d,\dots,i_{m-1}+d\}=P$。事实上，上面的等式表明，对
+$j\in[0,m-1]$：
+
+\[
+b_{i_j+d}\dots b_{i_j+r+d}=b_{i_j}\dots b_{i_j+r},
+\]
+
+按定义它等于 $b_n\cdots b_{n+r}$。于是 $\overline{i_j+d}\in P$，这证明
+$\{\overline{i_0+d},\overline{i_1+d},\dots,\overline{i_{m-1}+d}\}\subset P$。
+反向包含由基数相等自动成立。
+
+由于 $\overline{n}\in P$，由前面的等式推出存在 $j\in[\![0,m-1]\!]$ 使
+$\overline{i_j+d}=\overline{n}$。记 $k$ 为满足 $i_j+d=n+kp$ 的正整数。注意到一方面：
+
+\[
+a_{i_j+d}\dots a_{i_j+r+d}=a_{n+kp}\dots a_{n+r+kp}=a_n\dots a_{n+r},
+\]
+
+另一方面：
+
+\[
+b_{i_j+d}\dots b_{i_j+r+d}=b_n\dots b_{n+r}.
+\]
+
+总之，得到
+
+\[
+(a_{i_j+d},b_{i_j+d})\dots(a_{i_j+r+d},b_{i_j+r+d})=u,
+\]
+
+其中 $(a_{i_j+d},b_{i_j+d})\cdots(a_{i_j+r+d},b_{i_j+r+d})$ 是 $v$ 的因子。这证明
+$a\times b$ 有界间隙。
+
+\section{问题十：组合几何}
+
+能否在 $\mathbb{R}^2$ 中找到有限个白点和黑点的配置，使得如下性质成立？
+
+\begin{enumerate}
+\item 对每个白点，恰好有 10 个黑点与它的距离为 1。
+
+\item 白点的个数严格大于黑点的个数。
+\end{enumerate}
+
+\subsection*{作者解答}
+
+能，这样的配置存在。
+
+对 $\mathbb{R}^2$ 中白点和黑点的每个有限配置 $C$，考察比值 $r(C)$，即 $C$ 中白点
+个数与黑点个数之比。
+
+设 $C$ 为 $\mathbb{R}^2$ 中白点和黑点的有限配置，满足所要求的第一条性质。（例如，
+可取 $C_1$ 为一个白点和 10 个与该白点距离为 1 的黑点组成的配置；此时
+$r(C_1)=\frac{1}{10}$。）考虑 $\mathbb{R}^2$ 中长度 1 的向量的一般位置集合
+$v_1,\dots,v_{10}$（一般位置的含义将在下面说明），并按如下方式构造新配置
+$C'$：
+
+\begin{itemize}
+\item 对 $C$ 中每个白点 $P$，取 10 个白点
+
+\[
+P,\ t_{v_2-v_1}(P),\ \dots,\ t_{v_{10}-v_1}(P),
+\]
+
+其中 $t_v$ 是向量 $v$ 的平移；
+
+\item 对 $C$ 中每个黑点 $Q$，取 10 个黑点
+
+\[
+Q,\ t_{v_2-v_1}(Q),\ \dots,\ t_{v_{10}-v_1}(Q),
+\]
+
+以及一个额外的白点，即包含点 $Q,t_{v_2-v_1}(Q),\dots,t_{v_{10}-v_1}(Q)$ 的半径
+为 1 的圆的圆心。
+\end{itemize}
+
+新配置 $C'$ 满足所要求的第一条性质（由构造，对 $C'$ 中每个白点，至少有 10 个黑点
+与它的距离为 1，而所选向量 $v_1,\dots,v_{10}$ 的一般位置保证对 $C'$ 中每个白点，
+与它距离为 1 的黑点个数恰好等于 10）。
+
+此外，$r(C')=r(C)+\frac{1}{10}$。因此，把这个构造重复 10 次（例如从配置 $C_1$
+开始），就得到满足所要求的两条性质的配置。
+
+此题被多支队伍处理过；评审团认为，在队伍提出的正确解答中，没有一支特别突出。
+
+\section*{本章小结}
+
+2018 年竞赛延续十道问题的规模，学科分布较首届更加多元，新增了博弈论、流体力学、
+词论等方向，其中遍历论与鞅、几何概率等题目引入了较现代的概率与动力系统工具。
+本届竞赛评审团在参赛队伍提交的解答中评选最出色者，为读者提供了多种解题思路的
+比较与借鉴。
+
+\chapter{2020 年试题}
+
+\section*{竞赛须知}
+
+2020 年 SMF 大学生竞赛（Concours SMF Junior）共设 10 道问题，按学科编号。以下给出
+每道问题的题目与作者本人的解答。
+
+\section{问题一：代数}
+
+设 $G$ 为有限群。记 $T$ 为 $G$ 的特征表：即给出 $G$ 的复不可约特征标取值的表，
+此后把 $T$ 看作 $\mathbb{C}$ 系数的方阵。（$T$ 的行由 $G$ 的不可约特征标索引，
+列由 $G$ 的共轭类索引。）
+
+$T$ 的行或列称为实的，若它由实数组成。
+
+\begin{enumerate}
+\item 证明 $T$ 的实行数等于实列数。由此推出：$G$ 的阶为奇数当且仅当 $T$ 恰有一行
+实。
+
+现在关注 $T$ 的整行与整列，即由整数组成的行与列。容易证明（怎么做？）一行或一列
+是整的当且仅当它由有理数组成。称 $G$ 满足性质 (E)，若 $T$ 的整行数等于整列数。
+
+\item 假设 $G$ 的指数$^{1}$为 $p^{\alpha}$ 或 $2p^{\alpha}$ 的形式，其中 $p$ 为奇
+素数，$\alpha$ 为自然数。证明 $G$ 满足性质 (E)。
+
+\item 你能给出其他满足性质 (E) 的群类吗？
+
+\item （极其困难）你能给出一个不满足性质 (E) 的有限群 $G$ 吗？
+\end{enumerate}
+
+\textbf{脚注：} 1. 有限群的指数是其所有元素阶的最小公倍数。
+
+\subsection*{解答}
+
+\textbf{(1)} 用通常的横线表示复共轭。若 $\chi$ 是不可约表示
+$\rho:G\to\mathrm{GL}_n(\mathbb{C})$ 的特征标，则 $\overline{\chi}:g\mapsto\overline{\chi(g)}$
+也是不可约特征标，即表示 $g\mapsto\overline{\rho(g)}$ 的特征标。因此存在置换矩阵
+$P$ 使 $\overline{T}=PT$。$T$ 的第 $i$ 行实当且仅当矩阵 $P$ 在位置 $(i,i)$ 处有
+1。
+
+另一方面，对 $\chi$ 与 $\rho$ 采用同样的记号，若 $g$ 是阶为 $d$ 的元素，则
+$\rho(g)$ 的特征值是 $d$ 次单位根；于是 $\rho(g^{-1})$ 与 $\overline{\rho(g)}$ 有
+相同的特征值（含重数），故 $\overline{\chi(g)}=\chi(g^{-1})$。因此存在置换矩阵 $Q$
+使 $\overline{T}=TQ$。$T$ 的第 $j$ 列实当且仅当矩阵 $Q$ 在位置 $(j,j)$ 处有 1。
+
+正交关系蕴含 $T$ 可逆。于是矩阵 $P$ 与 $Q$ 共轭。特别地，它们有相同的迹：$T$ 的
+实行数等于实列数。
+
+设 $G$ 的阶为奇数。取一个非平凡共轭类，比如 $g$ 的共轭类 $\mathcal{C}_g$，它对反演
+$\iota:h\mapsto h^{-1}$ 稳定。则 $\iota$ 诱导 $\mathcal{C}_g$ 上的一个置换，由
+Lagrange（拉格朗日）定理，这个置换没有不动点，因此 $|\mathcal{C}_g|$ 为偶数，这
+荒谬，因为 $\mathcal{C}_g$ 是奇阶群作用的轨道。于是 $T$ 只有一列实（$\mathcal{C}_e$
+那一列），从而只有一行实（平凡特征标那一行）。反过来只需用 Cauchy（柯西）引理：
+偶阶群中有 2 阶元素，从而有非平凡、对 $\iota$ 稳定的共轭类。
+
+\textbf{(2)} 第二个问题基于同样的策略，但有技术上的复杂化。第一个观察是 $T$ 中
+出现的每个数都是单位根的和：它是代数整数。因此它是有理数当且仅当它是整数（用
+高深的语言说：$\mathbb{Q}$ 是整闭的）。这就回答了正文中插入的“怎么做？”。
+
+第二个观察是：在有限群的特征理论中，可以把 $\mathbb{C}$ 换成任何特征为零的代数闭
+域$^{2}$，因此至少可以换成代数数域（$\mathbb{Q}$ 的代数闭包）。设
+$\rho_1,\dots,\rho_r$ 为给出不可约特征标 $\chi_1,\dots,\chi_r$ 的矩阵表示；设 $K$
+为由各矩阵 $\rho_i(g)$ 的系数（$(i,g)\in\{1,\dots,r\}\times G$）生成的域。则 $K$
+是 $\mathbb{Q}$ 的有限扩张，选取包含它的 $\mathbb{Q}$ 的正规扩张 $L$。
+
+设 $m$ 为 $G$ 的指数。可假设 $L$ 包含 $\mathbb{C}$ 中所有的 $m$ 次单位根，即包含
+由这些单位根生成的分圆扩张 $\mathbb{Q}(\sqrt[m]{1})$。设 $\Gamma$ 为该分圆扩张的
+Galois（伽罗瓦）群。每个 $\gamma\in\Gamma$ 延拓为域 $L$ 的自同构
+$\tilde{\gamma}$。另一方面，众所周知，群 $U_m=\{\zeta\in\mathbb{C}\mid\zeta^m=1\}$
+的自同构群同构于环 $\mathbb{Z}/m\mathbb{Z}$ 的可逆元群
+$(\mathbb{Z}/m\mathbb{Z})^{\times}$；于是有同构
+
+\[
+\Gamma\xrightarrow{\Psi_1}\mathrm{Aut}(U_m)\xleftarrow{\Psi_2}(\mathbb{Z}/m\mathbb{Z})^{\times}
+\]
+
+其中 $\Psi_1(\gamma)=\gamma|_{U_m}$，$\Psi_2(\bar{a})=(\zeta\mapsto\zeta^{a})$，对一切
+$\gamma\in\Gamma$ 与一切与 $m$ 互素的 $a\in\mathbb{Z}$。
+
+设 $\gamma\in\Gamma$。对每个 $i\in\{1,\dots,r\}$，函数
+$\gamma(\chi_i):g\mapsto\gamma(\chi_i(g))$ 是不可约特征标，即表示
+$g\mapsto\tilde{\gamma}(\rho_i(g))$ 的特征标。因此存在置换矩阵 $P_\gamma$ 使
+$\gamma(T)=P_\gamma T$。$T$ 的第 $i$ 行有理当且仅当它被每个 $\gamma\in\Gamma$ 固定，
+换言之当且仅当每个矩阵 $P_\gamma$ 在位置 $(i,i)$ 处有 1。
+
+另一方面，采用同样的记号，$\rho_i(g)$ 的特征值属于 $U_m$。令
+$\bar{a}=(\Psi_2)^{-1}\circ\Psi_1(\gamma)$，则矩阵 $\rho_i(g^{a})$ 与
+$\gamma(\rho_i(g))$ 有相同的特征值（含重数）。于是
+$\gamma(\chi_i(g))=\chi_i(g^{a})$，从而存在置换矩阵 $Q_\gamma$ 使
+$\gamma(T)=TQ_\gamma$。$T$ 的第 $j$ 列有理当且仅当每个矩阵 $Q_\gamma$ 在位置
+$(j,j)$ 处有 1。
+
+同第 1 问，$T$ 的可逆性使我们能断言矩阵 $P_\gamma$ 与 $Q_\gamma$ 共轭。（甚至有
+更强的结论：$\gamma\mapsto P_\gamma$ 与 $\gamma\mapsto Q_\gamma$ 是交换群 $\Gamma$
+的两个等价（或同构）表示。）它们有相同的迹。但这个论证不足以让我们得出结论，因为
+有理行（分别地，有理列）是所有矩阵 $P_\gamma$（分别地，$Q_\gamma$）的公共不动点。
+但我们还没有用到关于 $G$ 的指数的假设：由于 $m$ 为 $p^{\alpha}$ 或 $2p^{\alpha}$
+的形式，群 $(\mathbb{Z}/m\mathbb{Z})^{\times}$ 是循环的。于是只需把前面的论证应用
+到 $\Gamma$ 的一个生成元上，即得所期望的结果。
+
+\textbf{(3)} 在进一步推测之前，我们先用群作用的语言重新表述前面的研究。我们构造了
+群 $(\mathbb{Z}/m\mathbb{Z})^{\times}$ 的两个作用。一个作用在 $G$ 的共轭类集合
+$\mathrm{Cl}(G)$ 上，由 $a\cdot g:=g^{a}$ 取商得到；另一个作用在 $G$ 的不可约特征标
+集合 $\mathrm{irr}(G)$ 上，由 $(a\cdot\chi)(g)=\chi(g^{a})$ 给出。这样得到两个置换
+表示，并且借助矩阵 $T$ 看到，$\Gamma$ 的这两个表示是同构的。我们还看到，整列数
+分别地整行数，等于 $\Gamma$-不变类集合 $\mathrm{Cl}(G)^{\Gamma}$ 分别地
+$\Gamma$-不变不可约特征标集合 $\mathrm{irr}(G)^{\Gamma}$ 的基数。然而，不能从置换
+表示的同构推出等式 $|\mathrm{Cl}(G)^{\Gamma}|=|\mathrm{irr}(G)^{\Gamma}|$。不过，这个
+同构保证平凡表示的重数对两个表示相同，因此由经典结果，两个作用的 $\Gamma$-轨道数
+相等。为得出结论，有 $|\mathrm{Cl}(G)/\Gamma|=|\mathrm{irr}(G)/\Gamma|$，而我们想要
+$|\mathrm{Cl}(G)^{\Gamma}|=|\mathrm{irr}(G)^{\Gamma}|$。遗憾的是，必须承认这两个等式
+并不等价，即使对有限交换群的作用亦然。不过下面给出一些可以得出结论的情形。
+
+(a) 已经看到：若 $\Gamma$ 循环，则性质 (E) 由迹公式保证。但可注意如下更长的替代
+证明。$\Gamma$ 的子群都是循环的，与它的阶的因子对应。若 $\Gamma$ 作用在集合 $X$
+上，则对 $\Gamma$ 的每个子群 $H$ 应用 Burnside（伯恩赛德）公式，得到 $X/H$ 的
+基数元组与 $X^{H}$ 的基数元组之间的可逆三角方程组。于是确实得到所期望的结果。
+但我们并没有前进。
+
+(b) 在刚才的表述中，可以看到可以把 $\Gamma$ 换成 $\Gamma$ 在 $\mathrm{Cl}(G)$ 上
+作用的像 $\Gamma'$。$\Gamma$ 在 $\mathrm{irr}(G)$ 上作用的像其实包含在 $\Gamma'$
+中（甚至相等）。于是当 $\Gamma'$ 循环时性质 (E) 成立。这大大推进了我们。在具有
+性质 (E) 的群中，我们得到：对称群与 8 阶四元数群（$\Gamma'$ 平凡），以及某些交错
+群，如 $\mathfrak{A}_5$、$\mathfrak{A}_6$（$\Gamma'\simeq\mathbb{Z}/2\mathbb{Z}$）。
+
+(c) 可以从存在 $\mathrm{Cl}(G)$ 到 $\mathrm{irr}(G)$ 的、与 $\Gamma$ 作用交换的双射
+直接推出等式 $|\mathrm{Cl}(G)^{\Gamma}|=|\mathrm{irr}(G)^{\Gamma}|$。这覆盖了 $G$
+为有限交换群的情形，因为不可约特征标等同于 $G$ 到 $U_m$ 的态射，而这些态射构成一个
+乘法群，记为 $\widehat{G}$，由有限交换群的对偶同构于 $G$。双射 $G\simeq\widehat{G}$
+与 $\Gamma$ 交换，因为 $a\cdot\chi=\chi^{a}$。这也覆盖了 $G$ 为二面体群的情形，此时
+$\mathrm{Cl}(G)$ 到 $\mathrm{irr}(G)$ 的 $\Gamma$-等变双射可以手工构造。
+
+\textbf{(4)} 是 John G. Thompson（汤普森）$^{4}$ 找到了一个 32 阶有限群的反例，它
+不满足性质 (E)，见 [Journal of Algebra, 14, (1970)]。该群由两个生成元 $x$ 与 $y$
+给出，满足关系
+
+\[
+x^{2}=y^{8}=(xy)^{4}=(xy)^{2}(yx)^{-2}=1.
+\]
+
+该群的特征表中有 8 列整列，却只有 6 行整行。
+
+\section{问题二：分析}
+
+$\mathbb{Z}^2$ 的点 $X=(i,j)$ 有四个邻居：
+
+\[
+X_d:=(i+1,j),\quad X_g:=(i-1,j),\quad X_h:=(i,j+1),\quad X_b:=(i,j-1).
+\]
+
+考虑未知函数 $f:\mathbb{Z}^2\to]0,\infty[$ 的函数方程
+
+\[
+f(X)=\gamma_df(X_d)+\gamma_gf(X_g)+\gamma_hf(X_h)+\gamma_bf(X_b),\qquad\forall X\in\mathbb{Z}^2,
+\]
+
+其中常数 $\gamma_d,\gamma_g,\gamma_h,\gamma_b$ 满足条件
+
+\[
+\gamma_d,\gamma_g,\gamma_h,\gamma_b>0,\qquad \gamma_d+\gamma_g+\gamma_h+\gamma_b=1.
+\]
+
+\begin{enumerate}
+\item 显然，若 $f$ 是严格正常数，则 $f$ 是 (EF) 的解。给出 $\gamma_d,\gamma_g,\gamma_h,\gamma_b$ 的例子，使 (EF) 有非常数解。
+
+对 $f:\mathbb{Z}^2\to]0,\infty[$，设
+
+\[
+M(f):=\sup\left\{\frac{f(Y)}{f(X)};\ X\in\mathbb{Z}^2,\ Y\text{ 是 }X\text{ 的邻居}\right\}.
+\]
+
+\item 若 $\gamma_d=\gamma_g$ 且 $\gamma_h=\gamma_b$，求 (EF) 的使 $M(f)$ 定义中的上确界被达到的解。
+
+\item 对哪些 $\gamma_d,\gamma_g,\gamma_h,\gamma_b$ 的值，(EF) 的一切解都是常数？
+\end{enumerate}
+
+\subsection*{解答}
+
+\textbf{(1)} 类比 $\mathbb{Z}$ 上形如 $x_i=\gamma_dx_{i+1}+\gamma_gx_{i-1}$（$\forall i\in\mathbb{Z}$）的递推，寻找形如 $f(i,j)=K^{i}$（$\forall i,j\in\mathbb{Z}$，$K>0$，$K\neq 1$）的特解。(EF) 于是变为
+
+\[
+1=K\gamma_d+K^{-1}\gamma_g+\gamma_h+\gamma_b.
+\]
+
+例如 $K=2$，$\gamma_d=1/6$，$\gamma_g=1/3$，$\gamma_h=1/4$，$\gamma_b=1/4$ 时，这个条件与 (G) 都被满足。
+
+\textbf{(2)} 设 $M:=M(f)\geqslant 1$。不失一般性，可假设 $M=\frac{f(0,1)}{f(0,0)}$。
+
+\textbf{步骤 1.} 仅在假设 (G) 下，先证明
+
+\[
+f(X_h)=Mf(X),\qquad\forall X\in\mathbb{Z}^2.
+\]
+
+暂时承认 (2.2)，则得到
+
+\[
+f(i,j)=M^{j}x_i,\qquad\forall(i,j)\in\mathbb{Z}^2,
+\]
+
+其中（考虑到 (EF)）序列 $(x_i)_{i\in\mathbb{Z}}:=(f(i,0))_{i\in\mathbb{Z}}$ 由递推给出：
+
+\[
+\left[1-M\gamma_h-M^{-1}\gamma_b\right]x_i=\gamma_dx_{i+1}+\gamma_gx_{i-1},\qquad\forall i\in\mathbb{Z}.
+\]
+
+现在回到 (2.2) 的证明。设
+
+\[
+A:=\{X\in\mathbb{Z}^2;\ f(X_h)=Mf(X)\}.
+\]
+
+有 $(0,0)\in A$。只需证明
+
+\[
+[X\in A,\ Y\text{ 是 }X\text{ 的邻居}]\Longrightarrow Y\in A;
+\]
+
+对 $|X|:=|i|+|j|$ 作直接归纳，这就推出 (2.2)。
+
+(2.5) 的成立来自
+
+\[
+\begin{aligned}
+f(X_h)&=\gamma_df((X_h)_d)+\gamma_gf((X_h)_g)+\gamma_hf((X_h)_h)+\gamma_bf((X_h)_b)\\
+&=\gamma_df((X_d)_h)+\gamma_gf((X_g)_h)+\gamma_hf((X_h)_h)+\gamma_bf((X_b)_h)\\
+&\leqslant M\left[\gamma_df(X_d)+\gamma_gf(X_g)+\gamma_hf(X_h)+\gamma_bf(X_b)\right]\\
+&=Mf(X)=f(X_h).
+\end{aligned}
+\]
+
+\textbf{步骤 2.} 现在作假设 $\gamma_d=\gamma_g$ 与 $\gamma_h=\gamma_b$。此时我们将证明：若 $(x_i)_{i\in\mathbb{Z}}$ 是 (2.4) 的严格正解，则 $M=1$ 且 $(x_i)_{i\in\mathbb{Z}}$ 是常数；于是由 (2.3)，$f$ 是常数。（反过来亦然。）事实上，有
+
+\[
+1-M\gamma_h-M^{-1}\gamma_b=1-\underbrace{(M+M^{-1})}_{>2}\gamma_h\leqslant 1-2\gamma_h=2\gamma_d,
+\]
+
+从而（通过 (2.4)）
+
+\[
+x_i\geqslant\frac{x_{i-1}+x_{i+1}}{2},\qquad\forall i\in\mathbb{Z}.
+\]
+
+下面的引理蕴含 (2.7) 中取等号，从而（考察 (2.6) 中的等号情形）$M=1$，本步骤结论成立。
+
+\textbf{(3) 步骤 1.} 若 $\gamma_d\neq\gamma_g$ 或 $\gamma_h\neq\gamma_b$，则 (EF) 有非常数解。事实上，例如假设 $\gamma_d\neq\gamma_g$。记 $F(K)$ 为 (2.1) 的右端。则 $F(1)=1$ 且 $F'(1)\neq 0$。由此方程 $F(K)=1$ 有解 $K>0$，$K\neq 1$。得到 $f(i,j):=K^{i}$ 是 (EF) 的非常数解。
+
+\textbf{步骤 2.} 若 $\gamma_d=\gamma_g$ 且 $\gamma_h=\gamma_b$，则 (EF) 的一切解都是常数。事实上，令
+
+\[
+N:=\sup\{M(f);\ f\text{ 是 (EF) 的解}\}.
+\]
+
+注意 $N<\infty$。事实上，若 $f$ 是 (EF) 的解，则
+
+\[
+\frac{f(Y)}{f(X)}\leqslant M:=\frac{1}{\min\{\gamma_d,\gamma_g,\gamma_h,\gamma_b\}},\qquad\forall X\in\mathbb{Z}^2,\ \forall Y\text{ 是 }X\text{ 的邻居}.
+\]
+
+我们将证明存在 (EF) 的解 $g$，使 $M(g)=N$ 且 $M(g)$ 被达到。由 b) 得 $N=M(g)=1$，从而对 (EF) 的一切解有 $M(f)\leqslant 1$，于是 (EF) 的一切解都是常数。
+
+只需证明 $g$ 的存在性。存在序列：$f_n$ 为 (EF) 的解，$X_n$ 为 $\mathbb{Z}^2$ 的点，$Y_n$ 为 $X_n$ 的邻居（$\forall n$），使得 $\frac{f_n(Y_n)}{f_n(X_n)}\to N$。不失一般性，可假设（利用 (EF) 的线性性并平移 $f_n$ 的自变量）$X_n=(0,0)$ 且 $f_n(0,0)=1$（$\forall n$）。必要时取子列，例如可假设 $Y_n=(0,1)$（$\forall n$）。暂且承认：必要时取子列，$f_n$ 简单收敛到 $g:\mathbb{Z}^2\to]0,\infty[$。则显然 $g$ 是 (EF) 的解且 $\frac{g(0,1)}{g(0,0)}=N$，由此得结论。
+
+为完成证明，只需证明：任何满足 $f_n(0,0)=1$ 的 (EF) 的解序列 $(f_n)$ 都含有简单收敛到严格正函数的子列。由 (2.9)，对 $|X|$ 作直接归纳得到
+
+\[
+M^{-|X|}\leqslant f_n(X)\leqslant M^{|X|},\qquad\forall X\in\mathbb{Z}^2,\ \forall n.
+\]
+
+由 (2.10)，$(f_n(0,1))$ 含有一个收敛子列，记其极限为 $g(0,1)$。序列 $(f_{n_k}(1,0))$ 含有收敛子列 $(f_{n_{k_\ell}}(1,0))$，记其极限为 $g(1,0)$。迭代（即对角化过程），得到 $(f_n)$ 的一个子列，其简单极限 $g$ 满足
+
+\[
+M^{-|X|}\leqslant g(X)\leqslant M^{|X|},\qquad\forall X\in\mathbb{Z}^2.
+\]
+
+\begin{quote}
+\textbf{引理 2.1.} 满足 (2.7) 的正序列 $(x_i)_{i\in\mathbb{Z}}$ 是常数。
+\end{quote}
+
+\textbf{证明.} 设 $y_i:=x_{i+1}-x_i$（$\forall i\in\mathbb{Z}$）。由 (2.7)，$(y_i)_{i\in\mathbb{Z}}$ 递减。若 $j>i$，则
+
+\[
+-x_i\leqslant x_j-x_i=y_i+\dots+y_{j-1}\leqslant(j-i)y_i,
+\]
+
+从而（令 $j\to\infty$）$y_i\geqslant 0$（$\forall i\in\mathbb{Z}$）。同理有
+$(j-i)y_j\leqslant x_{j+1}-x_i\leqslant x_{j+1}$，令 $i\to-\infty$ 得 $y_j\leqslant 0$（$\forall j\in\mathbb{Z}$）。
+
+最终 $y_i\equiv 0$，由此得结论。
+
+\textbf{脚注：} 2. 事实上只需假设该域包含 $G$ 的指数次单位根，且对 $G$ 的阶的每个
+素因子 $p$，方程 $X^p=1$ 在其中可解。3. 因为 $L$ 正规。4. 感谢 John G. Thompson
+允许我们引用他的例子。
+
+\section{问题三：组合数学}
+
+设 $\mathbb{N}=\{0,1,2,\ldots\}$。求所有满足以下条件的函数 $f:\mathbb{N}\to\mathbb{N}$：
+\[
+f(x+1)+1=f(f(x)+1)
+\]
+对所有 $x\in\mathbb{N}$。
+
+\subsection*{解答}
+
+唯一解是移位函数 $s:x\mapsto x+1$。
+
+首先注意到 $f$ 是解当且仅当 $sfs=fsf$（组合乘积，为简洁省略组合记号）。
+
+设 $f:\mathbb{N}\to\mathbb{N}$ 是解。则 $s$ 与 $h=sfsfsf=fsfsfs$ 交换，因此
+$h=s^{m}$，其中 $m=h(0)$。一个推论是 $f$ 是单射，且 $f$ 的像包含所有大于等于 $m$
+的整数。
+
+对任意单射 $u:\mathbb{N}\to\mathbb{N}$，记 $M_u=\mathbb{N}\setminus u(\mathbb{N})$。
+特别地 $M_s=\{0\}$ 且 $M_f$ 是有限的。容易验证 $M(uv)$ 是 $M_u$ 与 $u(M_v)$ 的不交并
+（若 $u$ 和 $v$ 是单射），这给出基数关系 $|M(uv)|=|M_u|+|M_v|$。关系 $sfs=fsf$
+给出 $|M_f|+2=2|M_f|+1$，因此 $|M_f|=1$。设 $a\in\mathbb{N}$ 使得 $M_f=\{a\}$。
+关系 $sfs=fsf$ 也给出
+
+\[
+M_s\cup s(M_f)\cup sf(M_s)=M_f\cup f(M_s)\cup fs(M_f),
+\]
+
+即 $\{0,a+1,f(0)+1\}=\{a,f(0),f(a+1)\}$，该集合的基数为 3。
+
+此外，$f(0)=0$ 将推出 $sfs(0)=f(1)+1>f(1)=fsf(0)$，矛盾；因此 $f(0)\neq 0$，
+故 $f(0)=a+1$。这意味着 $a\neq f(0)+1$，故 $a=0$。由此推出 $f(0)=1$，故
+$f(1)=f(0)+1=2$。最后，等式 $sfs=fsf$ 通过归纳给出 $f(x)=x+1$ 对所有
+$x\in\mathbb{N}$ 成立，即 $f=s$。
+
+\section{问题四：几何}
+
+设 $n\geqslant 2$ 与 $k\geqslant 1$ 为两个整数。定义集合 $\mathcal{C}_{n,k}$ 为定义在
+$\mathbb{R}^{n}\setminus\{0\}$ 上、取值于 $\mathbb{R}^{n}\setminus\{0\}$ 的
+$\mathcal{C}^{\infty}$ 类函数 $f:=(f_{1},\dots,f_{n})$ 的全体，满足
+
+\[
+\sum_{j=1}^{n}(x_{j})^{k}f_{j}(x_{1},\dots,x_{n})=0,\qquad
+\forall(x_{1},\dots,x_{n})\in\mathbb{R}^{n}\setminus\{0\}.
+\]
+
+\begin{enumerate}
+\item 证明：若 $n$ 为偶数，则 $\mathcal{C}_{n,k}$ 非空。
+\item 证明：若 $k$ 为偶数，则 $\mathcal{C}_{n,k}$ 非空。
+\item 证明：若 $n$ 与 $k$ 均为奇数，则 $\mathcal{C}_{n,k}$ 为空。
+\end{enumerate}
+
+\subsection*{解答}
+
+\textbf{(1)} 若 $n=2m$，函数 $f:=(f_{1},\dots,f_{2m})$ 对一切
+$(x_{1},\dots,x_{n})\in\mathbb{R}^{n}\setminus\{0\}$ 由
+
+\[
+f_{2\ell-1}(x_{1},\dots,x_{n}):=(x_{2\ell})^{k},\qquad
+f_{2\ell}(x_{1},\dots,x_{n}):=-(x_{2\ell-1})^{k},\qquad
+\forall\ell\in\{1,\dots,m\}
+\]
+
+定义，属于 $\mathcal{C}_{n,k}$。事实上，$f$ 在 $\mathbb{R}^{n}\setminus\{0\}$ 上不取
+零值，且满足 (4.1)。
+
+\textbf{(2)} 若 $k$ 为偶数，函数 $f:=(f_{1},\dots,f_{n})$ 对一切
+$(x_{1},\dots,x_{n})\in\mathbb{R}^{n}\setminus\{0\}$ 由
+
+\[
+f_{1}(x_{1},\dots,x_{n}):=\sum_{j=2}^{n}(x_{j})^{k},\qquad
+f_{\ell}(x_{1},\dots,x_{n}):=-(x_{1})^{k},\qquad
+\forall\ell\in\{2,\dots,n\}
+\]
+
+定义，属于 $\mathcal{C}_{n,k}$，因为 $f$ 在 $\mathbb{R}^{n}\setminus\{0\}$ 上不取零值，
+且满足 (4.1)。
+
+\textbf{(3)} 函数 $\varphi_{n,k}:\mathbb{R}^{n}\setminus\{0\}\to\mathbb{R}$ 由
+
+\[
+\varphi(x_{1},\dots,x_{n}):=\sum_{j=1}^{n}(x_{j})^{k+1}
+\]
+
+定义，显然是一个淹没（submersion）。因此集合 $M_{n,k}:=(\varphi_{n,k})^{-1}(1)$
+是 $\mathbb{R}^{n}$ 的 $n-1$ 维光滑子流形，其在每一点的切空间是 $\mathrm{d}\varphi$
+的核。由于
+
+\[
+\mathrm{d}\varphi_{x}(y)=(k+1)\sum_{j=1}^{n}(x_{j})^{k}y_{j},
+\]
+
+若 $\mathcal{C}_{n,k}$ 非空，则 $\mathcal{C}_{n,k}$ 的每个元素 $f$ 定义了 $M_{n,k}$
+上的 $\mathcal{C}^{\infty}$ 类切向量场 $X_{f}$，它在任何点都不取零值。
+
+若 $k=2p-1$ 为奇数，则流形 $M_{n,k}$ 与球面 $S^{n-1}$ 微分同胚。事实上，函数
+$F,G:\mathbb{R}^{n}\setminus\{0\}\to\mathbb{R}^{n}\setminus\{0\}$ 由
+
+\[
+F(x):=\frac{x}{|x|_{2}},\qquad G(x):=\frac{x}{|x|_{2p}}
+\]
+
+定义，显然是 $\mathcal{C}^{\infty}$ 类的，且它们分别限制在 $M_{n,k}$ 与 $S^{n-1}$
+上定义了光滑函数 $\tilde{F}:M_{n,k}\to S^{n-1}$ 与 $\tilde{G}:S^{n-1}\to M_{n,k}$，
+它们显然互为逆。
+
+因此向量场 $X_{f}$ 定义了 $S^{n-1}$ 上的 $\mathcal{C}^{\infty}$ 类切向量场，它从不
+取零值。由于偶维球面上的任何光滑向量场至少在某点取零值（毛球定理），当 $n$ 为奇数
+时得到矛盾。
+
+\section{问题五：建模}
+
+考虑一家买卖二手物品（可以想成书、DVD 或电子游戏）的公司。为简化，假设只有一种
+物品，且始终处于良好状态。本问题关注该公司最优的购买与销售策略。
+
+考虑时间区间 $[0,T]$（其中 $T>0$）和一个参考价格 $P$。在每个时刻
+$t\in[0,T]$，记 $S_{t}$ 为公司库存中的物品数量。假设在 $t$ 与 $t+dt$ 之间，若公司
+提出以价格 $P-\delta_{t}^{\mathrm{achat}}$ 购买一单位物品，则该时段内发生这样一次
+购买的概率为 $e^{-\delta_{t}^{\mathrm{achat}}}\,dt$。类似地，在 $t$ 与 $t+dt$ 之间，
+若公司提出以价格 $P+\delta_{t}^{\mathrm{vente}}$ 出售一单位物品，则该时段内发生这样
+一次销售的概率为 $e^{-\delta_{t}^{\mathrm{vente}}}\,dt$。
+
+\textbf{注：} 为简化，我们假设 $\delta_{t}^{\mathrm{achat}}$ 与
+$\delta_{t}^{\mathrm{vente}}$ 的值可以为正也可以为负（即使价格会因此变为负）。
+
+我们假设：当且仅当库存为 $0$ 时，公司停止提出销售价格；当且仅当库存等于最大值
+$N$ 时，公司停止提出购买价格。
+
+存储物品需要空间，我们假设公司在 $t$ 与 $t+dt$ 之间支付存储成本 $c(S_{t})\,dt$，
+其中 $c:\{0,\dots,N\}\to\mathbb{R}$ 是一个（a priori 递增的）函数。
+
+公司的目标是最优地选择其定价策略，以最大化其在区间 $[0,T]$ 上利润的期望，假设在
+时刻 $T$ 仍库存的物品将按价格 $P$ 估值。
+
+\begin{enumerate}
+\item 对问题进行建模，并确定公司最优的购买/销售策略。
+\item 证明单位时间的最大期望收益，即 $[0,T]$ 上的最大期望收益除以 $T$，在时间范围
+$T$ 趋于无穷时收敛到一个有限极限。简单刻画这个极限。
+\end{enumerate}
+
+\textbf{提示：} 为处理此问题，可引入 $u_{0}^{T},u_{1}^{T},\dots,u_{N}^{T}:[0,T]\to\mathbb{R}$
+这 $N+1$ 个函数，称为值函数，使得对 $n\in\{0,\dots,N\}$ 与 $t\in[0,T]$，
+$u_{n}^{T}(t)$ 表示若公司在时刻 $t$ 有 $n$ 件库存，则在 $t$ 与 $T$ 之间所能获得的
+最大期望收益。特别地，可以（首先启发式地）证明 $u_{0}^{T},u_{1}^{T},\dots,u_{N}^{T}$
+满足
+
+\[
+\begin{array}{l}
+0=\dfrac{d}{dt}u_{n}^{T}(t)-c(n)
++\mathbf{1}_{0\leqslant n<N}\max_{\delta^{\mathrm{achat}}}
+\left\{e^{-\delta^{\mathrm{achat}}}\left(u_{n+1}^{T}(t)-u_{n}^{T}(t)-P+\delta^{\mathrm{achat}}\right)\right\}\tag{5.1}\\
+\qquad+\mathbf{1}_{0<n\leqslant N}\max_{\delta^{\mathrm{vente}}}
+\left\{e^{-\delta^{\mathrm{vente}}}\left(u_{n-1}^{T}(t)-u_{n}^{T}(t)+P+\delta^{\mathrm{vente}}\right)\right\},\qquad
+\forall(t,n)\in[0,T]\times\{0,\dots,N\}
+\end{array}
+\]
+
+并实现终端条件
+
+\[
+u_{n}^{T}(T)=nP,\qquad\forall n\in\{0,\dots,N\}.
+\]
+
+\subsection*{解答}
+
+\textbf{启发式推理.} 在时刻 $T$，题目说明剩余物品按价格 $P$ 估值，因此必有
+$u_{n}^{T}(T)=nP$ 对所有 $n$ 成立。
+
+现在考虑时间 $t\in[0,T[$，假设 $S_{t}=n\in\{1,\dots,N-1\}$。在 $t$ 与 $t+dt$ 之间，
+若购买/销售策略由 $\delta^{\mathrm{achat}}$ 与 $\delta^{\mathrm{vente}}$ 给出，则有
+三种情形：
+
+\begin{itemize}
+\item 公司以价格 $P-\delta^{\mathrm{achat}}$ 进行一次购买（概率
+$e^{-\delta^{\mathrm{achat}}}\,dt$）；
+\item 公司以价格 $P+\delta^{\mathrm{vente}}$ 进行一次销售（概率
+$e^{-\delta^{\mathrm{vente}}}\,dt$）；
+\item 没有交易发生（概率 $1-e^{-\delta^{\mathrm{achat}}}\,dt-e^{-\delta^{\mathrm{vente}}}\,dt$）。
+\end{itemize}
+
+在任何情况下，都要支付成本 $c(n)\,dt$。因此必须有
+
+\[
+\begin{array}{l}
+u_{n}^{T}(t)=-c(n)\,dt+\max_{\delta^{\mathrm{achat}},\delta^{\mathrm{vente}}}
+\left\{e^{-\delta^{\mathrm{achat}}}\,dt\left(u_{n+1}^{T}(t+dt)-(P-\delta^{\mathrm{achat}})\right)\right.\\
+\qquad+e^{-\delta^{\mathrm{vente}}}\,dt\left(u_{n-1}^{T}(t+dt)+(P+\delta^{\mathrm{vente}})\right)\\
+\qquad+\left(1-e^{-\delta^{\mathrm{achat}}}\,dt-e^{-\delta^{\mathrm{vente}}}\,dt\right)u_{n}^{T}(t+dt)\Big\},
+\end{array}
+\]
+
+即
+
+\[
+\begin{array}{l}
+u_{n}^{T}(t)=-c(n)\,dt+\max_{\delta^{\mathrm{achat}},\delta^{\mathrm{vente}}}
+\left\{e^{-\delta^{\mathrm{achat}}}\,dt\left(u_{n+1}^{T}(t)-u_{n}^{T}(t)-(P-\delta^{\mathrm{achat}})\right)\right.\\
+\qquad+e^{-\delta^{\mathrm{vente}}}\,dt\left(u_{n-1}^{T}(t)-u_{n}^{T}(t)+(P+\delta^{\mathrm{vente}})\right)\\
+\qquad+u_{n}^{T}(t)+\frac{d}{dt}u_{n}^{T}(t)+o(dt)\Big\}.
+\end{array}
+\]
+
+化简得
+
+\[
+\begin{array}{l}
+0=\dfrac{d}{dt}u_{n}^{T}(t)-c(n)
++\max_{\delta^{\mathrm{achat}}}\left\{e^{-\delta^{\mathrm{achat}}}\left(u_{n+1}^{T}(t)-u_{n}^{T}(t)-P+\delta^{\mathrm{achat}}\right)\right\}\\
+\qquad+\max_{\delta^{\mathrm{vente}}}\left\{e^{-\delta^{\mathrm{vente}}}\left(u_{n-1}^{T}(t)-u_{n}^{T}(t)+P+\delta^{\mathrm{vente}}\right)\right\}.
+\end{array}
+\]
+
+$n=0$（不能销售）与 $n=N$（不能购买）的情形可同样处理，得到所宣称的方程。
+
+容易看出 $\max_{\delta}\left\{e^{-\delta}(x+\delta)\right\}$ 可以显式计算。事实上，
+给定 $x$，最大化元为 $\delta=1-x$，最大值为 $e^{x-1}$。因此方程 (5.1) 变为
+
+\[
+\begin{array}{l}
+0=\dfrac{d}{dt}u_{n}^{T}(t)-c(n)
++\mathbf{1}_{0\leqslant n<N}\,e^{-1}\exp\left(u_{n+1}^{T}(t)-u_{n}^{T}(t)-P\right)\\
+\qquad+\mathbf{1}_{0<n\leqslant N}\,e^{-1}\exp\left(u_{n-1}^{T}(t)-u_{n}^{T}(t)+P\right),
+\end{array}
+\]
+
+即
+
+\[
+\begin{array}{l}
+0=\exp\left(u_{n}^{T}(t)\right)\dfrac{d}{dt}u_{n}^{T}(t)-c(n)\exp\left(u_{n}^{T}(t)\right)\\
+\qquad+\mathbf{1}_{0\leqslant n<N}\,e^{-1-P}\exp\left(u_{n+1}^{T}(t)\right)
++\mathbf{1}_{0<n\leqslant N}\,e^{-1+P}\exp\left(u_{n-1}^{T}(t)\right).
+\end{array}
+\]
+
+\textbf{ODE 系统的求解.} 若方程
+
+\[
+\begin{array}{l}
+0=\exp\left(v_{n}^{T}(t)\right)\dfrac{d}{dt}v_{n}^{T}(t)-c(n)\exp\left(v_{n}^{T}(t)\right)\\
+\qquad+\mathbf{1}_{0\leqslant n<N}\,e^{-1-P}\exp\left(v_{n+1}^{T}(t)\right)
++\mathbf{1}_{0<n\leqslant N}\,e^{-1+P}\exp\left(v_{n-1}^{T}(t)\right),\tag{5.3}
+\end{array}
+\]
+
+带终端条件
+
+\[
+v_{n}^{T}(T)=nP,\qquad\forall n\in\{0,\dots,N\},\tag{5.4}
+\]
+
+有解 $(\tilde{v}_{0}^{T},\dots,\tilde{v}_{N}^{T})$ 在 $[0,T]$ 上关于时间
+$\mathcal{C}^{1}$ 类，则令 $\tilde{w}_{n}^{T}(t)=\exp\left(\tilde{v}_{n}^{T}(t)\right)$
+得到
+
+\[
+0=\frac{d}{dt}\tilde{w}_{n}^{T}(t)-c(n)\tilde{w}_{n}^{T}(t)
++\mathbf{1}_{0\leqslant n<N}\,e^{-1-P}\tilde{w}_{n+1}^{T}(t)
++\mathbf{1}_{0<n\leqslant N}\,e^{-1+P}\tilde{w}_{n-1}^{T}(t)
+\]
+
+带终端条件 $\tilde{w}_{n}^{T}(T)=\exp(nP)$，即一个线性微分方程组。
+
+考虑该线性微分方程组的唯一解 $w^{T}=(w_{0}^{T},\dots,w_{N}^{T})^{\prime}$，定义为
+$w^{T}(t)=\exp(B(T-t))f$，其中 $f=(1,e^{P},\dots,e^{NP})^{\prime}$，$B$ 是大小为
+$N+1$ 的三对角矩阵，定义为：
+
+\begin{itemize}
+\item 对角线项为 $-c(0),\dots,-c(N)$；
+\item 上对角线为常数 $e^{-1-P}$；
+\item 下对角线为常数 $e^{-1+P}$。
+\end{itemize}
+
+取 $C>\max_{0\leqslant n\leqslant N}c(n)$，容易看出 $e^{C(T-t)}w^{T}(t)$ 只由严格正
+的项组成（由矩阵指数的定义），因此对每个 $n\in\{0,\dots,N\}$ 与每个 $t\in[0,T]$，
+有 $w_{n}^{T}(t)>0$。
+
+于是可以对每个 $n\in\{0,\dots,N\}$ 定义函数
+$v_{n}^{T}:t\in[0,T]\mapsto\log\left(w_{n}^{T}(t)\right)$，则
+$(v_{0}^{T},\dots,v_{N}^{T})^{\prime}$ 显然是 (5.3) 带终端条件 (5.4) 在 $[0,T]$ 上
+唯一的 $\mathcal{C}^{1}$ 类解。
+
+\textbf{与值函数的等同及最优策略的确定.} 对 $t\in[0,T)$，令
+
+\[
+\mathcal{A}_{t}^{\mathrm{achat}}=\left\{\delta^{\mathrm{achat}}=(\delta_{0}^{\mathrm{achat}},\dots,\delta_{N-1}^{\mathrm{achat}})
+\in L^{\infty}([t,T],\mathbb{R}^{N})\right\}
+\]
+
+与
+
+\[
+\mathcal{A}_{t}^{\mathrm{vente}}=\left\{\delta^{\mathrm{vente}}=(\delta_{1}^{\mathrm{vente}},\dots,\delta_{N}^{\mathrm{vente}})
+\in L^{\infty}([t,T],\mathbb{R}^{N})\right\}
+\]
+
+为购买与销售策略函数（时间的函数，库存作为下标）的集合。
+
+考虑 $t\in[0,T]$，$n\in\{0,\dots,N\}$，$\delta=(\delta^{\mathrm{achat}},\delta^{\mathrm{vente}})
+\in\mathcal{A}_{t}^{\mathrm{achat}}\times\mathcal{A}_{t}^{\mathrm{vente}}$，购买过程
+$\left(N_{s}^{\mathrm{achat},t,0,\delta^{\mathrm{achat}}}\right)_{s\in[t,T]}$ 与销售过程
+$\left(N_{s}^{\mathrm{vente},t,0,\delta^{\mathrm{vente}}}\right)_{s\in[t,T]}$ 从时刻
+$t$ 的 $0$ 出发，其动态与给定策略 $\delta^{\mathrm{achat}}$ 与 $\delta^{\mathrm{vente}}$
+相关，库存过程 $\left(S_{s}^{t,n,\delta}\right)_{s\in[t,T]}$ 定义为
+$S_{s}^{t,n,\delta}=n+N_{s}^{\mathrm{achat},t,0,\delta^{\mathrm{achat}}}
+-N_{s}^{\mathrm{vente},t,0,\delta^{\mathrm{vente}}}$。
+
+\textbf{注：} 上述定义并非循环的，尽管表面上看是，因为跳跃强度依赖于取左极限的库存
+过程。为了在此完全严格，需要用基本点过程（Poisson 型）定义过程，并进行概率测度变换
+以获得适当的强度。竞赛评分当然不会对此吹毛求疵。
+
+写出 $v_{S^{t,n,\delta}}^{T}(s)$ 在 $s=t$ 与 $s=T$ 之间的动态：
+
+\[
+v_{S_{T-}^{t,n,\delta}}^{T}(T)-v_{n}^{T}(t)=\int_{t}^{T}\left(\frac{d}{ds}v_{S_{s}^{t,n,\delta}}^{T}(s)\,ds
++\left(v_{S_{s}^{t,n,\delta}}^{T}(s)-v_{S_{s-}^{t,n,\delta}}^{T}(s)\right)dS_{s}^{t,n,\delta}\right).
+\]
+
+利用终端条件并取期望，得到
+
+\[
+\begin{array}{l}
+v_{n}^{T}(t)=\mathbb{E}\left[PS_{T-}^{t,n,\delta}-\int_{t}^{T}\left(\frac{d}{ds}v_{S_{s}^{t,n,\delta}}^{T}(s)\,ds\right.\right.\\
+\qquad+\mathbf{1}_{0\leqslant S_{s-}^{t,n,\delta}<N}\exp\left(-\delta_{S_{s-}^{t,n,\delta}}^{\mathrm{achat}}(s)\right)
+\left(v_{S_{s-}^{t,n,\delta}+1}^{T}(s)-v_{S_{s-}^{t,n,\delta}}^{T}(s)\right)ds\\
+\qquad+\mathbf{1}_{0<S_{s-}^{t,n,\delta}\leqslant N}\exp\left(-\delta_{S_{s-}^{t,n,\delta}}^{\mathrm{vente}}(s)\right)
+\left(v_{S_{s-}^{t,n,\delta}-1}^{T}(s)-v_{S_{s-}^{t,n,\delta}}^{T}(s)\right)ds\Bigg)\Bigg].
+\end{array}
+\]
+
+从方程 (5.1) 推出
+
+\[
+\begin{array}{l}
+v_{n}^{T}(t)\geqslant\mathbb{E}\left[\int_{t}^{T}-\left(P-\delta_{S_{s-}}^{\mathrm{achat}}(s)\right)
+dN_{s}^{\mathrm{achat},t,0,\delta^{\mathrm{achat}}}
++\left(P+\delta_{S_{s-}}^{\mathrm{vente}}(s)\right)dN_{s}^{\mathrm{vente},t,0,\delta^{\mathrm{vente}}}\right.\\
+\qquad\left.-c\left(S_{s-}^{t,n,\delta}\right)ds\right]+PS_{T}^{t,n,\delta},
+\end{array}
+\]
+
+当购买/销售策略是（从此最优的）策略时取等号，该策略定义为
+
+\[
+\delta_{n}^{\mathrm{achat}*}(t)=1-\left(v_{n+1}^{T}(t)-v_{n}^{T}(t)-P\right),\qquad
+\forall n\in\{0,\dots,N-1\},
+\]
+
+\[
+\delta_{n}^{\mathrm{vente}*}(t)=1-\left(v_{n-1}^{T}(t)-v_{n}^{T}(t)+P\right),\qquad
+\forall n\in\{1,\dots,N\}.
+\]
+
+特别地，如果这次严格地定义
+
+\[
+\begin{array}{l}
+u_{n}^{T}(t):=\sup_{\delta=(\delta^{\mathrm{achat}},\delta^{\mathrm{vente}})
+\in\mathcal{A}_{t}^{\mathrm{achat}}\times\mathcal{A}_{t}^{\mathrm{vente}}}
+\mathbb{E}\left[\int_{t}^{T}\left(-\left(P-\delta_{S_{s-}^{t,n,\delta}}^{\mathrm{achat}}\right)
+dN_{s}^{\mathrm{achat},t,0,\delta^{\mathrm{achat}}}\right.\right.\\
+\qquad+\left(P+\delta_{S_{s-}^{t,n,\delta}}^{\mathrm{vente}}(s)\right)
+dN_{s}^{\mathrm{vente},t,0,\delta^{\mathrm{vente}}}-c\left(S_{s-}^{t,n,\delta}\right)ds\Bigg)
++PS_{T-}^{t,n,\delta}\Bigg],
+\end{array}
+\]
+
+则有 $(u_{0}^{T},\dots,u_{N}^{T})=(v_{0}^{T},\dots,v_{N}^{T})$。
+
+也许一种更优雅地写出最优购买/销售策略的方式是使用
+
+\[
+v_{n}^{T}(t)-nP=u_{n}^{T}(t)-nP=\log\left(w_{n}^{T}(t)e^{-nP}\right)=\log\left(\omega_{n}^{T}(t)\right),
+\]
+
+其中 $\omega^{T}(t)=\exp(\tilde{B}(T-t))\tilde{f}$，$\tilde{f}=(1,\dots,1)^{\prime}$，
+$\tilde{B}$ 是大小为 $N+1$ 的三对角矩阵，定义为：
+
+\begin{itemize}
+\item 对角线项为 $-c(0),\dots,-c(N)$；
+\item 上对角线与下对角线为常数 $e^{-1}$。
+\end{itemize}
+
+于是有
+
+\[
+\delta_{n}^{\mathrm{achat}*}(t)=1-\log\left(\frac{\omega_{n+1}^{T}(t)}{\omega_{n}^{T}(t)}\right),\qquad
+\forall n\in\{0,\dots,N-1\},
+\]
+
+与
+
+\[
+\delta_{n}^{\mathrm{vente}*}(t)=1-\log\left(\frac{\omega_{n-1}^{T}(t)}{\omega_{n}^{T}(t)}\right),\qquad
+\forall n\in\{1,\dots,N\}.
+\]
+
+\textbf{渐近分析.} 取 $C>\max_{0\leqslant n\leqslant N}c(n)$，容易看出
+$B_{C}=B+CI_{N+1}$ 满足 Perron--Frobenius（佩龙—弗罗贝尼乌斯）定理的假设，因此其
+谱半径 $\rho$ 是代数单特征值，可取 $\nu$ 为对应的所有系数严格正的向量。
+
+$f$ 可写为 $\alpha\nu+\omega$，其中
+$\omega\in\operatorname{Im}(B_{C}-\rho I_{N+1})=\operatorname{Ker}(B_{C}^{\prime}-\rho I_{N+1})^{\perp}$。
+由应用于 $B_{C}^{\prime}$ 的 Perron--Frobenius 定理，$\omega=f-\alpha\nu$ 正交于一个
+所有系数严格正的向量，因此 $\alpha>0$。
+
+最终，对固定的 $t$，
+
+\[
+e^{(C-\rho)(T-t)}w^{T}(t)=\exp\left((B_{C}-\rho I_{N+1})(T-t)\right)f
+\xrightarrow[T\to+\infty]{}\alpha\nu.
+\]
+
+由此得出结论：与 $n$ 无关，$\dfrac{u_{n}^{T}(0)}{T}\xrightarrow[T\to+\infty]{}\rho-C$。
+特别地，这个极限是矩阵 $B$ 的实谱的最大值。
+
+\textbf{注：} $B$ 与 $\tilde{B}$ 相似，因此也可以用 $\tilde{B}$ 代替 $B$ 来写判据
+（特别地，极限与 $P$ 无关）。
+
+\section{问题六：概率统计}
+
+多臂老虎机问题出现在我们试图在一系列实验中优化收益时，其中每个时刻都有一定数量的
+选择（在原问题中，选择玩哪台老虎机）。例如，当试图通过在两种治疗方案之间选择来尽快
+优化患者的治疗时。
+
+这里考虑多臂老虎机问题的一个变体，其中臂的数量可以随时间增加。臂 $i$ 的奖励服从
+$\mathcal{N}(\mu_{i},1)$ 分布。称 $\mu_{i}$ 为臂的特征。在初始时刻 $t=0$，老虎机只有
+一个臂，其特征为 $\mu_{1}=0$。在时刻 $t\geqslant 1$，可以选择：
+
+\begin{itemize}
+\item 拉一个臂（选择臂 $i$，观察随机变量 $Y_{t}\sim\mathcal{N}(\mu_{i},1)$。在给定
+$\mu_{i}$ 的条件下，该观察 $Y_{t}$ 与之前的所有观察 $(Y_{s})_{1\leqslant s<t}$ 以及
+其它臂的特征独立）；
+\item 从现有臂生成一个新臂然后拉它：选择臂 $i$，生成一个新臂 $j$，其特征
+$\mu_{j}\sim\mathcal{N}(\mu_{i},\sigma^{2})$，其中 $\sigma>0$ 为已知实数。在给定
+$\mu_{i}$ 的条件下，该特征 $\mu_{j}$ 与之前的所有观察 $(Y_{s})_{1\leqslant s<t}$
+以及其它臂的特征独立。然后拉这个新臂。
+\end{itemize}
+
+目标是最大化总和 $\sum_{s=1}^{t}Y_{s}$ 的增长。
+
+\begin{enumerate}
+\item 提出一个算法和一个增长尽可能快的函数 $f$，使得存在常数 $c>0$，按照该算法，
+\[
+\mathbb{P}\left(\sum_{s=1}^{t}Y_{s}\geqslant cf(t)\right)\xrightarrow[t\to\infty]{}1.
+\]
+一个算法在每一步只能使用之前步骤获得的观察，以及可能的内部随机性，来做决定。
+
+\item 找一个增长尽可能慢的函数 $g$，使得存在常数 $C<\infty$，无论选择什么算法，
+\[
+\mathbb{P}\left(\sum_{s=1}^{t}Y_{s}\leqslant Cg(t)\right)\xrightarrow[t\to\infty]{}1.
+\]
+将 $f(t)$ 与 $g(t)$ 写成尽可能简单的形式，例如 $t$ 的幂与 $\log t$ 的乘积。力求使
+$f$ 与 $g$ 尽可能接近。
+\end{enumerate}
+
+\subsection*{解答}
+
+一个解是 $f(t)=g(t)=t^{2}$。
+
+问题可重新表述如下：设 $(\varepsilon_{s})_{s\geqslant 1}$ 与
+$(\eta_{s})_{s\geqslant 1}$ 为两个独立的 i.i.d.\ 随机变量序列，分布分别为
+$\mathcal{N}(0,1)$ 与 $\mathcal{N}(0,\sigma^{2})$。记 $I_{t}$ 为时刻 $t-1$ 的臂的
+集合，$|I_{t}|$ 为其基数。
+
+在时刻 $t$，要么选择臂 $i$ 并观察 $Y_{t}=\mu_{i}+\varepsilon_{t}$；要么选择臂 $i$，
+生成臂 $j$（特征 $\mu_{j}=\mu_{i}+\eta_{|I_{t}|}$）加入集合（因此
+$I_{t+1}=I_{t}\cup\{j\}$），并观察 $Y_{t}=\mu_{j}+\varepsilon_{t}$。
+
+\textbf{(1)} 提出如下算法。开始时，定义当前臂为集合中唯一的臂。然后对每个
+$t\geqslant 1$：在时刻 $2t-1$ 与 $2t$，从当前臂生成一个新臂，并对这些新臂做一次实验；
+定义新的当前臂为两个新臂中观察值较大的那个。
+
+记 $S_{t}$ 为时刻 $2t-1$ 与 $2t$ 期间的当前臂。
+
+\[
+\begin{array}{l}
+\sum_{s=1}^{2t}Y_{s}=\sum_{s=1}^{t}\left(\mu_{S_{s}}+\eta_{2s-1}+\mu_{S_{s}}+\eta_{2s}\right)
++\sum_{s=1}^{2t}\varepsilon_{s}\\
+\qquad=2\sum_{s=1}^{t}\mu_{S_{s}}+\sum_{s=1}^{2t}\left(\eta_{s}+\varepsilon_{s}\right).
+\end{array}
+\]
+
+由大数定律，$\mathbb{P}\left(\sum_{s=1}^{2t}(\eta_{s}+\varepsilon_{s})\geqslant -t\right)\to 1$。
+
+记 $\Delta_{t}=\mu_{S_{t+1}}-\mu_{S_{t}}$，则
+
+\[
+\Delta_{t}=\max(\eta_{2t-1},\eta_{2t})\mathbf{1}_{\text{max 选择正确}}
++\min(\eta_{2t-1},\eta_{2t})\left(1-\mathbf{1}_{\text{max 选择正确}}\right),
+\]
+
+其中事件“max 选择正确”$=\{\operatorname{sign}(Y_{2t-1}-Y_{2t})=\operatorname{sign}(\eta_{2t-1}-\eta_{2t})\}$
+对应于观察 $Y_{2t-1}$ 与 $Y_{2t}$ 的顺序与臂的特征的顺序相同。
+
+每个 $\Delta_{t}$ 只依赖于 $\eta_{2t-1}$、$\eta_{2t}$、$\varepsilon_{2t-1}$ 与
+$\varepsilon_{2t}$，因此这些变量是 i.i.d.\ 的。此外，
+$Y_{2t-1}-Y_{2t}=(\eta_{2t-1}-\eta_{2t})+(\varepsilon_{2t-1}-\varepsilon_{2t})$，而
+$\varepsilon_{2t-1}-\varepsilon_{2t}$ 服从中心高斯分布，因此
+$\mathbb{P}(\text{max 选择正确})>1/2$，故 $\mathbb{E}[\Delta_{t}]>0$。
+
+由于 $\mu_{S_{1}}=\mu_{1}=0$，推得
+
+\[
+\sum_{s=1}^{t}\mu_{S_{t}}=\sum_{s=1}^{t-1}(t-s)\Delta_{s}
+\stackrel{\text{分布}}{=}t\sum_{s=1}^{t-1}\frac{s}{t}\Delta_{s}.
+\]
+
+记 $v=\operatorname{Var}(\Delta_{1})$，则
+$\operatorname{Var}\left(\sum_{s=1}^{t-1}\frac{s}{t}\Delta_{s}\right)\leqslant vt/3$，
+因此由 Bienaymé--Tchebychev（比奈梅—切比雪夫）不等式，对任意 $\delta>0$，
+
+\[
+\mathbb{P}\left(\sum_{s=1}^{t-1}\frac{s}{t}\Delta_{s}
+\geqslant\frac{t-1}{2}\mathbb{E}[\Delta_{1}]-\delta t\right)
+\geqslant 1-\frac{vt/3}{\delta^{2}t^{2}}.
+\]
+
+由此推出：对任意常数 $c<\mathbb{E}[\Delta_{1}]/2$，
+
+\[
+\mathbb{P}\left(\sum_{s=1}^{t}\mu_{S_{t}}\geqslant ct^{2}\right)
+\xrightarrow[t\to\infty]{}1,
+\]
+
+即得结果。
+
+\textbf{(2)} 记 $i_{t}$ 为时刻 $t$ 观察到观察值 $Y_{i_{t}}$ 的臂，则
+
+\[
+\sum_{s=1}^{t}Y_{s}=\sum_{s=1}^{t}\mu_{i_{t}}+\sum_{s=1}^{t}\varepsilon_{s},
+\]
+
+由大数定律 $\mathbb{P}\left(\sum_{s=1}^{t}\varepsilon_{s}\leqslant t\right)\to 1$。
+由归纳法，
+
+\[
+\max_{i\in I_{t}}\mu_{i}\leqslant\sum_{s=1}^{t}\max(\eta_{s},0).
+\]
+
+由此推出：无论选择什么算法，
+
+\[
+\begin{array}{l}
+\sum_{s=1}^{t}\mu_{i_{t}}\leqslant\sum_{s=1}^{t}(t+1-s)\max(\eta_{s},0)\\
+\qquad\stackrel{\text{分布}}{=}t\sum_{s=1}^{t}\frac{s}{t}\max(\eta_{s},0)
+\leqslant t\sum_{s=1}^{t}\max(\eta_{s},0).
+\end{array}
+\]
+
+由大数定律，对任意常数 $C>\dfrac{1}{\sqrt{2\pi}}$，
+
+\[
+\mathbb{P}\left(\sum_{s=1}^{t}\mu_{i_{t}}\leqslant Ct^{2}\right)\to 1.
+\]
+
+由此推出结果：$g:t\mapsto t^{2}$，且任意 $C>\dfrac{1}{\sqrt{2\pi}}$。
+
+\section{问题七：动力系统}
+
+本问题旨在给出 Milnor（米尔诺）和 Thurston（瑟斯顿）关于区间某些映射的熵的一个公式
+的新证明。问题 (1) 研究分段仿射映射的模型情形，问题 (2) 处理更微妙的二次映射情形。
+
+设 $f$ 是 $I=[a,b]$ 上的连续函数，满足 $f(I)\subseteq I$。称 $f$ 是分段单调的，若存在
+有限细分 $a=c_{0}<c_{1}<\dots<c_{K}=b$ 使得 $f$ 在每个 $[c_{i},c_{i+1}]$ 上单调。记
+$\operatorname{Mon}(f)$ 为具有此性质的最小整数 $K\geqslant 1$。可以用两个等价公式定义
+$f$ 的熵：
+
+\[
+h(f):=\lim_{n\to\infty}\frac{1}{n}\ln\operatorname{Mon}(f^{n})
+=\lim_{n\to\infty}\frac{1}{n}\ln\operatorname{Var}(f^{n}),
+\]
+
+其中 $f^{n}=f\circ\dots\circ f$（复合 $n$ 次），$\operatorname{Var}(g)$ 是 $g$ 的全变差。
+在前面的公式中，我们承认极限的存在性和相等性（Misiurewicz（米休列维奇）和 Szlenk
+（斯泽兰克）的结果）。按约定，函数 $x\mapsto|x|$ 的导数为
+
+\[
+\operatorname{sgn}(x)=\begin{cases}\dfrac{x}{|x|} & \text{若 }x\neq 0,\\ 0 & \text{若 }x=0\end{cases}
+\in\{\pm1,0\}.
+\]
+
+如有必要，某问的结果可以被承认以继续本问题。
+
+\textbf{(1) 帐篷映射.} 对 $s\in]1,2]$ 和 $q=\dfrac{1}{s-1}$，考虑映射
+$T_{s}:[-q,q]\to[-q,q]$ 定义为 $T_{s}(x)=s|x|-1$。
+
+\begin{enumerate}
+\item[(a)] 证明 $h(T_{s})=\ln s$。
+\item[(b)] 在本问中假设存在最小整数 $m\geqslant 0$ 使得 $T_{s}^{m+1}(0)=0$。求 $T_{s}^{n}$
+对 $n\geqslant 1$ 的显式公式。由此推出 $\dfrac{1}{s}$ 是多项式
+\[
+D_{s}(t)=1+d_{1}t+d_{2}t^{2}+\dots+d_{m}t^{m}
+\]
+的根，其中 $d_{i}=\operatorname{sgn}(T_{s}^{i})^{\prime}(-1)\in\{-1,1\}$ 对
+$i=0,\dots,m$。
+\item[(c)] 令 $\phi_{n}(s)=T_{s}^{n}(0)$。证明：若对所有 $k=1,\dots,n-1$ 有
+$\phi_{k}(s)\neq 0$，则 $\phi_{n}$ 在 $s$ 处可导。证明：对所有 $s\in]1,2]$ 和
+$n\geqslant 1$ 使得 $\phi_{n}$ 在 $s$ 处可导，
+\[
+|\phi_{n}^{\prime}(s)|<q_{s}^{2}s^{n}.
+\]
+然后，假设 $|\phi_{n}^{\prime}(s)|>q^{2}$，证明存在 $\alpha>0$ 使得若 $\phi_{k}^{\prime}(s)$
+在 $s$ 处可导且 $k\geqslant n$，则
+\[
+\alpha s^{k}<|\phi_{k}^{\prime}(s)|.
+\]
+为继续，我们承认：对每个 $s_{0}>1$，存在常数 $C,N>0$ 使得对所有 $s>s_{0}$ 和
+$n\geqslant N$，若 $\phi_{n}$ 在 $s$ 处可导，则
+$C^{-1}s^{n}<|\phi_{n}^{\prime}(s)|<Cs^{n}$。
+\item[(d)] 对固定的 $s\in]1,2]$，在本问中假设 $T_{s}^{n}(0)\neq 0$ 对所有 $n\geqslant 1$。
+考虑单位圆盘上的映射 $D_{s}(t)=\sum_{i\geqslant 0}d_{i}t^{i}$。证明
+\[
+D_{s}\left(\frac{1}{s}\right)=0.
+\]
+\end{enumerate}
+
+\textbf{(2) 二次映射.} 对 $c\in[-2,1/4]$ 和 $p=\dfrac{1}{2}(1+\sqrt{1-4c})$，考虑映射
+$f_{c}:[-p,p]\to[-p,p]$ 定义为
+
+\[
+f_{c}(x)=x^{2}+c.
+\]
+
+注意 $f_{c}(p)=p>0$。我们承认存在 $c_{F}\approx-1.4$ 使得：若 $c\in[c_{F},1/4]$ 则
+$h(f_{c})=0$；若 $c\in[-2,c_{F}]$ 则 $h(f_{c})>0$。为继续，假设 $c\in[-2,c_{F}]$。记
+$C_{c}:=\bigcup_{n\geqslant 0}f_{c}^{-n}(0)$ 为临界点 $0$ 的前像集合。
+
+\begin{enumerate}
+\item[(a)] 在本问中假设 $\overline{C_{c}}=[-p,p]$ 且存在 $s\in[1,2]$ 使得
+\[
+\operatorname{sgn}(f_{c}^{n})^{\prime}(c)=\operatorname{sgn}(T_{s}^{n})^{\prime}(-1)\neq 0
+\]
+对所有 $n\geqslant 0$。证明 $T_{s}$ 与 $f_{c}$ 共轭，即存在同胚
+$g:[-q,q]\to[-p,p]$ 使得 $g\circ T_{s}=f_{c}\circ g$。由此推出在此情形下
+$h(f_{c})=\ln s$。
+
+\item[(b)] 对 $s\in]1,2]$，称 $T_{s}$ 是 $n\geqslant 2$ 阶可重整化的，若存在以 $0$ 为
+中心的区间 $I$ 和参数 $s^{\prime}\in]1,2]$ 使得 $T_{s}^{n}:I\to I$ 与 $T_{s^{\prime}}$
+共轭，且 $I,T_{s}(I),\dots,T_{s}^{n-1}(I)$ 的内部互不相交。证明在此情形下
+$s^{\prime}=s^{n}$。若 $s\in]1,\sqrt{2}]$，证明 $T_{s}$ 是 $2$ 阶可重整化的。由此推出：
+$T_{s}$ 恰好 $n$ 次 $2$ 阶可重整化当且仅当 $s\in]1,2^{2^{-n}}]$。证明 $T_{s}$ 的唯一
+可能的重整化阶是 $2$ 的幂。
+
+\item[(c)]（难题）假设 $\overline{C_{c}}\neq[-p,p]$。我们承认存在 $J=[-r,r]$ 和整数
+$n\geqslant 3$ 不是 $2$ 的幂，使得 $f_{c}^{n}(J)\subseteq J$，
+$f_{c}^{n}(\partial J)\subseteq\partial J$，且集合 $J,f_{c}(J),\dots,f_{c}^{n-1}(J)$
+互不相交。假设 $n$ 是具有这些性质的最小整数。令 $W:=\bigcup_{k\geqslant 0}f_{c}^{-k}(J)$。
+观察 $C_{c}\subseteq W$。我们承认 $\overline{W}=[-p,p]$ 且存在 $s\in]1,2]$ 使得
+$T_{s}^{n}(0)=0$ 且 $\operatorname{sgn}(f_{c}^{i})^{\prime}(c)=\operatorname{sgn}(T_{s}^{i})^{\prime}(-1)$
+对所有 $i=0,\dots,n-2$。
+
+证明存在单调、单射的映射 $g:[-q,q]\to[-p,p]$ 使得 $\overline{\operatorname{Im}g}=\partial W$
+且满足 $g\circ T_{s}=f_{c}\circ g$。称 $g$ 是 $T_{s}$ 与 $f_{c}$ 之间的半共轭。
+
+\item[(d)]（非常难）证明在此情形下仍有 $h(f_{c})=\ln s$。
+\end{enumerate}
+
+再多做一些工作（此处不要求）可以证明：对所有 $c\in[-2,c_{F}]$，$f_{c}$ 与 $T_{s}$
+共轭或半共轭，其中 $s=e^{h(f_{c})}$。于是得到：对所有 $c\in[-2,c_{F}]$，点
+$e^{-h(f_{c})}$ 是函数 $D_{c}(t)=\sum_{i\geqslant 0}t^{i}\operatorname{sgn}(f_{c}^{i})^{\prime}(c)$
+的第一个零点。这是 Milnor 和 Thurston 公式的一个变体。
+
+\subsection*{解答}
+
+\textbf{(1) 模型：帐篷映射 $T_{s}$ 的研究}
+
+\textbf{(a) $T_{s}$ 的熵.} 分段 $\mathcal{C}^{1}(a,b)$ 类函数 $g$ 的全变差由
+
+\[
+\operatorname{Var}(g)=\int_{a}^{b}|g^{\prime}(t)|\,dt
+\]
+
+给出。观察到对 $x\neq 0$，$T_{s}^{\prime}(x)=s\operatorname{sgn}(x)$。按约定，
+$T_{s}^{\prime}(0)=\operatorname{sgn}(0)=0$。于是对所有 $x\in\mathbb{R}$ 和所有
+$n\geqslant 0$，
+
+\[
+(T_{s}^{n})^{\prime}(x)=s^{n}\operatorname{sgn}(x)\operatorname{sgn}(T_{s}(x))\dots
+\operatorname{sgn}(T_{s}^{n-1}(x)).\tag{7.3}
+\]
+
+因此 $\dfrac{1}{n}\ln\operatorname{Var}(T_{s}^{n})=\dfrac{1}{n}\ln(2qs^{n})=\ln(s)+o(1)$，
+(7.1) 蕴含 $h(T_{s})=\ln s$。
+
+\textbf{(b) 显式计算与多项式情形.} 观察到 $T_{s}(x)=sx\operatorname{sgn}(x)-1$。在复合的
+计算中，可以用 (7.3) 紧凑地表达符号的乘积：
+
+\[
+\begin{array}{l}
+T_{s}^{2}(x)=sT_{s}(x)\operatorname{sgn}(T_{s}(x))-1\\
+\qquad=s\left((sx\operatorname{sgn}(x)-1)\operatorname{sgn}(T_{s}(x))\right)-1\\
+\qquad=s^{2}x\operatorname{sgn}(x)\operatorname{sgn}(T_{s}(x))-s\operatorname{sgn}(T_{s}(x))-1\\
+\qquad=s^{2}x\operatorname{sgn}(T_{s}^{2})^{\prime}(x)-s\operatorname{sgn}(T_{s}^{\prime}(T_{s}(x)))-1.
+\end{array}
+\]
+
+由归纳法，对任意整数 $n\geqslant 1$ 得到显式公式
+
+\[
+\begin{array}{l}
+T_{s}^{n}(x)=s^{n}x\operatorname{sgn}(T_{s}^{n})^{\prime}(x)-s^{n-1}\operatorname{sgn}(T_{s}^{n-1})^{\prime}(T_{s}(x))-\dots\\
+\qquad-s\operatorname{sgn}(T_{s}^{\prime})(T_{s}^{n-1}(x))-1,
+\end{array}
+\]
+
+即
+
+\[
+T_{s}^{n}(x)=s^{n}x\operatorname{sgn}(T_{s}^{n})^{\prime}(x)
+-\sum_{j=1}^{n-1}s^{j}\operatorname{sgn}(T_{s}^{j})^{\prime}(T_{s}^{n-j}(x))-1.
+\]
+
+假设 $T_{s}^{m+1}(0)=0$ 且 $m\geqslant 0$ 是具有此性质的最小整数。则 $T_{s}^{m}(-1)=0$，
+但对所有 $i=0,\dots,m$ 有 $T_{s}^{i}(-1)\neq 0$，因此由 (7.3)，$d_{i}=\operatorname{sgn}(T_{s}^{i})^{\prime}(-1)\neq 0$。
+仍由 (7.3)，观察到
+
+\[
+\operatorname{sgn}(T_{s}^{m-i})^{\prime}(T_{s}^{i}(-1))=d_{m}/d_{i}=d_{m}d_{i}.
+\]
+
+恒等式 $T_{s}^{m+1}(0)=0$ 于是变为
+
+\[
+d_{m}d_{0}s^{m}+d_{m}d_{1}s^{m-1}+\dots+d_{m}d_{m-1}s+d_{m}^{2}=0.
+\]
+
+由于 $d_{m}\neq 0$，得到 $D_{s}(1/s)=0$。
+
+\textbf{(c) 对参数的依赖性.} 观察到 $\phi_{1}(s)=-1$，$\phi_{2}(s)=s-1$。对 $n\geqslant 3$，
+有 $\phi_{n}(s)=T_{s}^{n}(0)=T_{s}(\phi_{n-1}(s))$，因此
+
+\[
+\phi_{n}^{\prime}(s)=(\partial_{s}T_{s})(\phi_{n-1}(s))+\phi_{n-1}^{\prime}(s)T_{s}^{\prime}(\phi_{n-1}(s))
+=|\phi_{n-1}(s)|+\phi_{n-1}^{\prime}(s)T_{s}^{\prime}(\phi_{n-1}(s)),
+\]
+
+因此若 $\phi_{n-1}^{\prime}(s)$ 有定义且 $\phi_{n-1}(s)\neq 0$，则 $\phi_{n}^{\prime}(s)$
+有定义。由归纳法，$\phi_{n}$ 在 $s$ 处可导当且仅当对所有 $k=1,\dots,n-1$ 有
+$\phi_{k}(s)\neq 0$（即只要临界点的轨道不回到零）。
+
+由 $\phi_{n}^{\prime}(s)$ 的前述公式，还有：对所有 $n\geqslant 3$ 和 $s\in]1,2]$，
+
+\[
+\bigl||\phi_{n}^{\prime}(s)|-s|\phi_{n-1}^{\prime}(s)|\bigr|\leqslant q.
+\]
+
+由归纳法，若 $k>n$，
+
+\[
+\bigl||\phi_{k}^{\prime}(s)|-s^{k-n}|\phi_{n}^{\prime}(s)|\bigr|
+\leqslant q\frac{s^{k-n}-1}{s-1}<q^{2}s^{k-n},
+\]
+
+由此推出最后两个断言。
+
+\textbf{(d) 全纯情形（直接证明，由 Gaël \& Remi、Aleph 和 Bestial 队伍找到）.}
+恒等式 (7.4b)--(7.5) 这次变为：
+
+\[
+T_{s}^{n+1}(0)=-\sum_{k=0}^{n}d_{n}d_{n-k}s^{k}\in[-q,q].
+\]
+
+乘以 $-d_{n}/s^{n}$ 并将 $k$ 换成 $n-k$，得到：
+
+\[
+\left|\sum_{k=0}^{n}d_{n-k}s^{-(n-k)}\right|
+=\left|\sum_{k=0}^{n}d_{k}s^{-k}\right|
+=\left|\frac{d_{n}T_{s}^{n+1}(0)}{s^{n}}\right|\leqslant\frac{q}{s^{n}}\to 0.
+\]
+
+取极限，得到 $D_{s}(1/s)=0$。
+
+\textbf{全纯情形（第二种证明）.} 单独处理 $s=2$ 的情形。由于 $T_{2}(-1)=1=T_{2}(1)$，
+(7.3) 给出 $D_{2}(t)=1-t-t^{2}-t^{3}-\dots=1-\dfrac{t}{1-t}$，因此 $D_{2}(1/2)=0$。
+
+假设 $T_{s}^{n}(0)\neq 0$ 对所有 $n\geqslant 1$，其中 $s\in]1,2[$。固定 $\varepsilon>0$，
+证明 $|D_{s}(1/s)|<\varepsilon$。
+
+首先固定 $s_{0}\in]1,s[$，记 $U_{n}=]a_{n},b_{n}[$ 为 $\phi_{n}^{\prime}$ 的包含 $s$ 的
+最大定义区间，其中 $a_{n}\geqslant s_{0}$；由 1c，存在最小的 $1\leqslant k_{n}<n$ 使得
+$T_{b_{n}}^{k_{n}}(0)=0$（否则 $\phi_{n}$ 在 $b_{n}$ 处可导）。由 1b，$D_{b_{n}}$ 是
+$k_{n}-1$ 次多项式且 $D_{b_{n}}(1/b_{n})=0$。由 1c 中承认的不等式，存在 $C,N>0$ 使得若
+$n\geqslant N$，则 $C^{-1}s^{n}<|\phi_{n}^{\prime}(s)|<Cs^{n}$。由于
+$T_{s}([-q,q])\subseteq[-q,q]\subseteq[-1/(s_{0}-1),1/(s_{0}-1)]$，有
+
+\[
+C^{-1}s_{0}^{n}(b_{n}-a_{n})\leqslant\int_{a_{n}}^{b_{n}}|\phi_{n}^{\prime}(s)|\,ds
+=|\phi_{n}(b_{n})-\phi_{n}(a_{n})|\leqslant\frac{2}{s_{0}-1},
+\]
+
+由此推出
+
+\[
+b_{n}-a_{n}\leqslant\delta_{n}:=\frac{2C}{s_{0}^{n}(s_{0}-1)}.
+\]
+
+观察到 $a_{n},b_{n}\to s$，因此若 $n$ 足够大，则 $a_{n}>s_{0}$ 且 $b_{n}<2$。
+
+固定 $M\geqslant 1$ 足够大，使得
+
+\[
+\sum_{k\geqslant M}s_{0}^{-k}<\frac{\varepsilon}{4},\qquad M^{2}\delta_{M}<\frac{\varepsilon}{2}.
+\]
+
+选择 $n\geqslant N$ 使得方程 $\phi_{k}(s)=0$ 在 $\overline{U_{n}}$ 上对任何 $k\leqslant M$
+都没有解。特别地，$k_{n}>M$ 且 $\deg D_{b_{n}}=k_{n}-1\geqslant M$，因此 $D_{b_{n}}$ 是
+$D_{s}$ 的 $k_{n}-1$ 阶泰勒展开（系数相同，因为任何 $k\leqslant k_{n}-1$ 的 $\phi_{k}$
+都不取零，因此不可能改变符号）。记 $P$ 为 $D_{s}$ 的 $M$ 阶泰勒展开。由不等式 (7.6)，
+得到
+
+\[
+\begin{array}{l}
+|D_{s}(s^{-1})|=|D_{s}(s^{-1})-D_{b_{n}}(b_{n}^{-1})|\\
+\qquad\leqslant|P(s^{-1})-P(b_{n}^{-1})|+|(D_{s}-P)(s^{-1})|+|(D_{b_{n}}-P)(b_{n}^{-1})|\\
+\qquad<|P(s^{-1})-P(b_{n}^{-1})|+2\sum_{k\geqslant M}s_{0}^{-k}\qquad(\text{因为 }s_{0}<s<b_{n})\\
+\qquad<|P(s^{-1})-P(b_{n}^{-1})|+\frac{\varepsilon}{2}.
+\end{array}
+\]
+
+另一方面，$|d_{k}s^{-k}-d_{k}b_{n}^{-k}|=|s^{-1}-b_{n}^{-1}|\left|\sum_{i=0}^{k-1}s^{i+1-k}b_{n}^{-i}\right|<k\delta_{M}$，
+且不等式 (7.7) 给出
+
+\[
+|P(s^{-1})-P(b_{n}^{-1})|<M^{2}\delta_{M}<\frac{\varepsilon}{2}.
+\]
+
+于是可以得出结论 $D_{s}(1/s)=0$。
+
+\textbf{(2) 二次映射：与 $T_{s}$ 共轭的情形}
+
+\textbf{(a)} 我们将给出 $g$ 存在性的构造性证明。思路是：符号所强加的刚性提供了一个
+框架，它决定了共轭在零的前像上的值，而由假设，零的前像是 $[-p,p]$ 的稠密子集。
+
+首先观察到 $T_{s}(-q)=T_{s}(q)=q$ 且 $f_{c}(-p)=f_{c}(p)=p$。由 $g$ 的定义，必须有
+$g(q)=p$，从而 $g(-q)=-p<g(q)$。由于 $g$ 必须是同胚，它必然严格递增。
+
+在 $g\circ T_{s}=f_{c}\circ g$ 中左复合 $f_{c}$（或右复合 $T_{s}$），得到
+
+\[
+g\circ T_{s}^{n}=f_{c}^{n}\circ g,
+\]
+
+因此 $g$ 把 $T_{s}^{n}$ 的单调区间映到 $f_{c}^{n}$ 的单调区间（单调映射的复合）。
+特别地，对 $n=1$，推出 $g(0)=0$，然后对所有 $n\geqslant 0$：
+
+\[
+T_{s}^{n}(x)=0\quad\text{当且仅当}\quad f_{c}^{n}(g(x))=0.
+\]
+
+对 $n\geqslant 1$，令 $S_{n}=\bigcup_{i=0}^{n-1}T_{s}^{-i}(0)$，
+$C_{n}=\bigcup_{i=0}^{n-1}f_{c}^{-i}(0)$。有 $S_{1}=C_{1}=\{0\}$。由于
+$T_{s}(0)<0<T_{s}(\pm q)$ 且 $f_{c}(0)<0<f_{c}(\pm p)$，由介值定理，
+$|S_{2}|=|C_{2}|=3$，其中 $|A|$ 是集合 $A$ 的基数。我们将用这个原理通过归纳证明
+$|S_{n}|=|C_{n}|$。
+
+$T_{s}^{n}$ 的单调区间 $I=[a,b]$ 以 $S_{n}\cup\{-q,q\}$ 中的点为界（事实上，在其他点
+的邻域内，复合的是单调映射）。同样，$I$ 也是 $T_{s}^{n+1}$ 的单调区间当且仅当
+$]a,b[\cap S_{n+1}=\varnothing$，这（由介值定理）也等价于
+
+\[
+T_{s}^{n}(a)T_{s}^{n}(b)\geqslant 0.
+\]
+
+若 $a\in\{-q,q\}$（或 $b\in\{-q,q\}$），有 $T_{s}^{n}(a)=q$（分别地
+$T_{s}^{n}(b)=q$），在这两种情形下 $T_{s}^{n}(a)>0$。相反，若 $a,b\notin\{-q,q\}$，
+存在 $k,l\in\{0,\dots,n-1\}$ 使得 $T_{s}^{k}(a)=0$ 和 $T_{s}^{l}(b)=0$。由于（由假设和
+(7.3)）对所有 $i>0$，$T_{s}^{i}(0)=T_{s}^{i-1}(-1)\neq 0$，推出
+$T_{s}^{n}(a)\neq 0\neq T_{s}^{n}(b)$；事实上，$T_{s}^{n}(a)=T_{s}^{n-k}(0)$ 且
+$T_{s}^{n}(b)=T_{s}^{n-l}(0)$。因此，由于 $T_{s}(0)=-1$，条件
+$]a,b[\cap S_{n+1}=\varnothing$ 等价于（当 $\{a,b\}\cap\{-q,q\}\neq\varnothing$ 时）
+
+\[
+\operatorname{sgn}(T_{s}^{n-1-k}(-1))=\operatorname{sgn}(T_{s}^{n-1-l}(-1)).
+\]
+
+对 $f_{c}$ 可作完全相同的分析 和 $C_{n}\cup\{-p,p\}$。由于对所有 $i\geqslant 0$，
+$\operatorname{sgn}(f_{c}^{i})^{\prime}(c)=\operatorname{sgn}(T_{s}^{i})^{\prime}(-1)\neq 0$，
+关系 (7.3) 和 (7.8) 表明集合 $S_{n}$、$S_{n+1}\setminus S_{n}$ 与 $C_{n}$、
+$C_{n+1}\setminus C_{n}$ 对所有 $n\geqslant 1$ 具有相同的相对结构。于是可以定义递增双射
+的递增序列 $g_{n}:S_{n}\to C_{n}$。由于 $T_{s}(S_{n})\subseteq S_{n-1}\cup\{-1\}$，
+仍由归纳法，对所有 $x\in S_{n}\setminus\{0\}$，
+
+\[
+g_{n}\circ T_{s}(x)=f_{c}\circ g_{n}(x).
+\]
+
+最后观察到 $\bigcup_{n\geqslant 1}S_{n}$ 在 $[-q,q]$ 中稠密，因为在
+$[-q,q]\setminus S_{n}$ 的每个区间上 $|(T_{s}^{n})^{\prime}|=s^{n}\to\infty$；但
+$T_{s}^{n}$ 在这些区间的每一个上单调且 $\operatorname{Im}T_{s}^{n}\subseteq[-q,q]$
+保持有界。$g$ 作为 $g_{n}$ 的极限得到：对 $x\in]-q,q[\setminus\bigcup_{n\geqslant 1}S_{n}$，
+有两个相邻序列 $(a_{n})_{n\geqslant 1}$、$(b_{n})_{n\geqslant 1}$ 使得对所有足够大的
+$n$，$x\in]a_{n},b_{n}[$ 且 $a_{n},b_{n}\in S_{n}$。令
+
+\[
+g(x)=\lim_{n\to\infty}g_{n}(a_{n})=\lim_{n\to\infty}g_{n}(b_{n}).
+\]
+
+这个定义是自洽的，因为 $]g_{n}(a_{n}),g_{n}(b_{n})[\subseteq[-p,p]\setminus C_{n}$ 且
+$C_{c}=\bigcup_{n\geqslant 1}C_{n}$ 由假设在 $[-p,p]$ 中稠密。在关系 $g_{n}\circ T_{s}=f_{c}\circ g_{n}$
+中取极限，看到 $g$ 是 $T_{s}$ 与 $f_{c}$ 之间的共轭。
+
+观察到 $\operatorname{Mon}(f_{c}^{n})=\operatorname{Mon}(T_{s}^{n})$ 对所有 $n\geqslant 1$，
+因此 $h(f_{c})=h(T_{s})=\ln s$。
+
+\textbf{二次映射：与 $T_{s}$ 半共轭的情形.} 问题剩余部分的思路是：某些二次映射不能与
+帐篷映射共轭（由于可能的重整化阶的不一致）。然而，半共轭是可能的，它不影响熵计算中
+的主项。记 $q_{s}=1/(s-1)$。
+
+\textbf{(b) 帐篷映射的重整化.} 设 $T_{s}$ 在区间 $I$ 上是 $m$ 阶可重整化的。则
+$\operatorname{Var}(T_{s}^{mn})=s^{mn}|I|$，其中 $|I|$ 是区间 $I$ 的长度。另一方面，
+直接计算给出 $\operatorname{Var}(T_{s^{\prime}}^{n})=2q_{s^{\prime}}(s^{\prime})^{n}$。
+由于 $T_{s}^{m}$ 与 $T_{s^{\prime}}$ 共轭，由公式 (7.1) 有
+
+\[
+m\ln s=h(T_{s}^{m})=h(T_{s^{\prime}})=\ln s^{\prime},
+\]
+
+由此 $s^{\prime}=s^{m}$。
+
+设 $s\in]1,\sqrt{2}]$ 且 $-\theta<0$ 是 $T_{s}$ 的一个不动点。则
+$-\theta=T_{s}(-\theta)=s\theta-1$，由此 $\theta=\dfrac{1}{s+1}$。有
+$T_{s}^{2}(-\theta)=-\theta$。第二个临界值 $T_{s}^{2}(0)=T_{s}(-1)=s-1$ 属于
+$[-\theta,\theta]$ 当且仅当 $\theta\geqslant s-1$，这成立因为 $s\leqslant\sqrt{2}$。由于
+$T_{s}^{-1}(0)=\{-1/s,1/s\}$，看到 $T_{s}^{2}$ 在 $I:=[-\theta,\theta]$ 上有两条单调
+分支，$T_{s}^{2}(-\theta)=T_{s}^{2}(\theta)=-\theta$ 且
+$T_{s}^{2}([-\theta,\theta])\subseteq[-\theta,\theta]$。设
+$g_{s}:[-\theta,\theta]\to[-q_{s^{2}},q_{s^{2}}]$ 定义为
+$g_{s}(x)=\dfrac{-q_{s^{2}}}{\theta}x=\dfrac{-x}{s-1}$。对 $x\in[-\theta,\theta]$，
+得到
+
+\[
+\begin{array}{l}
+T_{s}^{2}(x)=-sT_{s}(x)-1=-s(s|x|-1)-1=-s^{2}|x|+s-1\\
+\qquad=-(s-1)T_{s^{2}}\left(\frac{-x}{s-1}\right)=g_{s}^{-1}\circ T_{s^{2}}\circ g_{s}(x),
+\end{array}
+\]
+
+因此 $T_{s}$ 是 $2$ 阶可重整化的。
+
+反之，假设对 $s\in]\sqrt{2},2]$，$T_{s}$ 在区间 $I$ 上是 $n\geqslant 2$ 阶可重整化的。
+则 $T_{s}^{n}$ 有（恰好）两条单调分支，导数 $\pm s^{n}$。由于 $s^{n}\geqslant s^{2}>2$，
+将有 $T_{s}^{n}(I)\nsubseteq I$，矛盾。
+
+现在固定 $s\in]1,\sqrt{2}]$。假设 $T_{s}$ 在闭区间 $I$ 上是 $n>2$ 阶可重整化的。由于
+$-\theta$ 是 $T_{s}$ 的不动点且 $I$ 与 $T_{s}(I)$ 的内部（由假设）不相交，$-\theta$ 不在
+$I$ 的内部。换言之，$I\subseteq[-\theta,\theta]$。观察到
+$T_{s}([-\theta,\theta])=[-1,-\theta]$。因此，$T_{s}^{n}(I)\subseteq I$ 当且仅当 $n$
+为偶数，否则 $T_{s}^{n}(I)\subseteq[-1,-\theta]$。于是有
+$T_{s}^{n}=g_{s}^{-1}\circ T_{s^{2}}^{n/2}\circ g_{s}$，因此 $g_{s}(I)$ 是 $T_{s^{2}}$
+的 $n/2$ 阶重整化区间。由归纳法，$n$ 是 $2$ 的幂。
+
+特别地，当 $s\in]2^{2^{-n-1}},2^{2^{-n}}]$ 时，映射 $T_{s}$ 恰好 $n$ 次 $2$ 阶可重整化。
+
+\textbf{(c) 半共轭的构造.} 观察到：若区间 $I\subseteq[-p,p]$ 使得
+$0\notin I\cup f_{c}(I)\cup f_{c}^{2}(I)\cup\dots\cup f_{c}^{k-1}(I)$，则 $f_{c}^{k}$
+在 $I$ 上单调。特别地，在本问的假设下，$f_{c}^{n}$ 在 $J$ 上恰好有两条单调分支。
+
+证明：对 $W$ 的每个连通分量 $I$，存在 $m(I)\geqslant 0$ 使得 $f_{c}^{m(I)}(I)\subseteq J$，
+且对所有 $0\leqslant k<m(I)$，$f_{c}^{k}(I)\cap J=\varnothing$。这将蕴含 $f_{c}^{m(I)}$
+在 $I$ 上单调且 $f_{c}^{m(I)}(I)=J$。
+
+设 $1\leqslant k<m$，$I$ 和 $L$ 为两个最大闭区间，使得 $f_{c}^{k}(I)\subseteq J$ 和
+$f_{c}^{m}(L)\subseteq J$，且 $I,f_{c}(I),\dots,f_{c}^{k-1}(I)$ 与 $J$ 不相交。若
+$I\cap L\neq\varnothing$，则 $L\subseteq I$ 且 $m-k$ 是 $n$ 的倍数。事实上，若
+$x\in I\cap L$ 且 $y:=f_{c}^{k}(x)\in J$，也有 $f_{c}^{m-k}(y)=f_{c}^{m}(x)\in J$。
+由最小性假设，$n$ 整除 $m-k$。
+
+假设 $L\nsubseteq I$，则存在 $x\in\partial I$ 使得 $x\in\overline{L\setminus I}$。因此，
+由 $k$ 的选择，$f_{c}^{k}$ 在 $I$ 上单调，故 $f_{c}^{k}(x)\in\partial J$。此外
+$f_{c}^{m}(x)\in\partial J$，因为 $n$ 整除 $m-k$ 且 $f_{c}^{n}(\partial J)\subseteq\partial J$。
+由于 $f_{c}^{m}$ 在 $x$ 的邻域上单调且 $f_{c}^{m}(I)\subseteq J$，这与 $f_{c}^{m}(L)\subseteq J$
+矛盾。事实上，设 $y\in L\setminus I$ 靠近 $x$，则由 $f_{c}^{m}$ 的单调性，
+$f_{c}^{m}(y)\notin J$。
+
+在 $[-p,p]$ 上定义等价关系：$x\sim y$ 当且仅当 $[x,y]\subseteq W$ 或 $x=y$。换言之，
+$X:=[-p,p]/\sim$ 把 $W$ 的连通分量压成点。在 $X$ 上，得到由 $[-p,p]$ 的拓扑和序诱导的
+拓扑和序。注意 $f_{c}(W)\subseteq W$（因为 $f_{c}^{n}(J)\subseteq J$ 所以
+$f_{c}(J)\subseteq f_{c}^{-(n-1)}(J)$）且 $f_{c}^{-1}(W)\subseteq W$，因此 $f_{c}$ 诱导
+一个映射 $\tilde{f}_{c}:X\to X$，有两条单调分支（在 $\hat{0}$ 处有最小值）。
+
+由假设，$\tilde{f}_{c}^{n}(\hat{0})=\hat{0}$ 且 $\bigcup_{j\geqslant 0}\tilde{f}_{c}^{-j}(\hat{0})$
+在 $X$ 中稠密，因为 $\overline{W}=[-p,p]$。可以重做问题 2 的构造以得到 $T_{s}$ 与
+$\tilde{f}_{c}$ 之间的共轭 $\tilde{g}:[-q,q]\to X$：
+
+\[
+\tilde{g}\circ T_{s}=\tilde{f}_{c}\circ\tilde{g}.
+\]
+
+由于 $T_{s}^{n}(0)=0$ 且 $\tilde{f}_{c}^{n}(\hat{0})=\hat{0}$，两条临界轨道 (7.8) 的符号
+计算将对模 $n$ 的迭代进行。
+
+设 $u:X\to[-p,p]$ 使得对所有 $\hat{x}\in X$，$u(\hat{x})\sim x$，是一个代表元选择映射。
+只需对所有 $x\in W$ 明确 $u$。由于 $f_{c}^{n}(\partial J)\subseteq\partial J$ 且 $f_{c}^{n}$
+在 $J$ 上有两条单调分支，$f_{c}^{n}$ 有唯一不动点 $o\in\partial J$。令 $u(\hat{0})=o$，
+对 $W$ 的每个分量 $I$，$u(I)=f_{c}^{-m(I)}(o)$。有（对 $\hat{0}$ 验证）
+
+\[
+u\circ\tilde{f}_{c}=f_{c}\circ u.
+\]
+
+由于 $\tilde{g}$ 把 $T_{s}$ 共轭到 $\tilde{f}_{c}$，得到
+
+\[
+(u\circ\tilde{g})\circ T_{s}=f_{c}\circ(u\circ\tilde{g}).
+\]
+
+\textbf{(d) 熵的计算.} 首先证明 $h(f_{c})\geqslant\ln s$。只需观察到对所有 $k\geqslant 1$，
+$\operatorname{Mon}(f_{c}^{k})\geqslant\operatorname{Mon}(T_{s}^{k})$。事实上，
+$\operatorname{Mon}(T_{s}^{k})=\operatorname{Mon}(\tilde{f}_{c}^{k})$，这是
+$\operatorname{Mon}(f_{c}^{k})$ 的下界，因为通过取商、压扁 $W$ 的连通分量，不能创造
+$\tilde{f}_{c}$ 迭代的新的单调分支。
+
+为证明反向不等式，找 $\operatorname{Mon}(f_{c}^{k})-\operatorname{Mon}(\tilde{f}_{c}^{k})$
+的上界。设 $I$ 是 $W$ 的连通分量。若 $m(I)\geqslant k$，$f_{c}^{k}$ 在 $I$ 上单调。
+$\partial I$ 的点的轨道（终止于 $\partial J$ 的一个周期点）不包含临界点 $0$。于是若
+$f_{c}^{k}$ 在 $I$ 上单调，$I$ 位于 $f_{c}^{k}$ 的一条单调分支的内部。换言之，$I$ 对
+$\operatorname{Mon}(f_{c}^{k})-\operatorname{Mon}(\tilde{f}_{c}^{k})$ 没有贡献。回忆
+$f_{c}^{n}(J)\subseteq J$ 且 $\operatorname{Mon}(f_{c}^{n}|_{J})=2$。由于一般地
+
+\[
+\operatorname{Mon}(u\circ v)\leqslant\operatorname{Mon}(u)\operatorname{Mon}(v),
+\]
+
+得到
+
+\[
+\operatorname{Mon}(f_{c}^{k}|_{J})\leqslant 2^{[(k-1)/n]+1},
+\]
+
+其中 $[x]=\lfloor x\rfloor$ 表示 $x$ 的整数部分（向下取整）。由于 $f_{c}^{m(I)}$ 在 $I$ 上单调，对 $W$ 的每个分量 $I$
+和所有 $k\geqslant m(I)$，
+
+\[
+\operatorname{Mon}(f_{c}^{k}|_{I})\leqslant 2^{[(k-1-m(I))/n]+1}.
+\]
+
+容易推出：对 $k\geqslant 1$，
+
+\[
+\begin{array}{l}
+\operatorname{Mon}(f_{c}^{k})-\operatorname{Mon}(\tilde{f}_{c}^{k})
+\leqslant\sum_{m(I)\leqslant k}2^{[(k-1-m(I))/n]+1}\\
+\qquad=\sum_{j=0}^{k}|\{I:m(I)=j\}|\,2^{[(k-1-j)/n]+1}\\
+\qquad=\sum_{j=0}^{k}\operatorname{Mon}(\tilde{f}_{c}^{j})\,2^{[(k-1-j)/n]+1}.
+\end{array}
+\]
+
+因此可以直接估计
+
+\[
+\begin{array}{l}
+h(f_{c})=\lim_{k\to\infty}\frac{1}{k}\ln\operatorname{Mon}(f_{c}^{k})\\
+\qquad\leqslant\max\left(\lim_{k\to\infty}\frac{1}{k}\ln\operatorname{Mon}(\tilde{f}_{c}^{k}),\;
+\lim_{k\to\infty}\frac{1}{k}\ln\left(\operatorname{Mon}(f_{c}^{k})-\operatorname{Mon}(\tilde{f}_{c}^{k})\right)\right)\\
+\qquad\leqslant\max\left(\ln s,\;\lim_{k\to\infty}\frac{1}{k}\left(\ln k+\ln\max_{0\leqslant j\leqslant k}
+\operatorname{Mon}(\tilde{f}_{c}^{j})\,2^{[(k-1-j)/n]+1}\right)\right).
+\end{array}
+\]
+
+暂时假设 $s>\sqrt{2}$，则 $T_{s}$ 不是 $2$ 阶可重整化的。由于 $n>2$，
+$\lim_{k\to\infty}\frac{1}{k}\ln 2^{[(k-1)/n]+1}\leqslant\ln 2^{1/3}<\ln s$。另一方面，
+$\lim_{k\to\infty}\frac{1}{k}\ln\operatorname{Mon}(\tilde{f}_{c}^{k})=\ln s$，因为
+$\tilde{f}_{c}^{k}$ 与 $T_{s}$ 共轭。由此得出结论
+
+\[
+h(f_{c})\leqslant\ln s.
+\]
+
+还需处理 $s\in]1,\sqrt{2}]$ 的情形。设 $t>0$ 使得 $f_{c}(-t)=-t$，$J^{\prime}=[-t,t]$。
+首先证明 $f_{c}^{2}(J^{\prime})\subseteq J^{\prime}$。有 $f_{c}(J^{\prime})=[c,-t]$ 且
+$f_{c}^{2}(J^{\prime})=[-t,f_{c}^{2}(0)]$。因此只需证明 $f_{c}^{2}(0)\leqslant t$。由问题
+3a，知道 $T_{s}$ 是 $2$ 阶可重整化的。若 $-\theta<0$ 是 $T_{s}$ 的不动点，
+$T_{s}^{2}([-\theta,\theta])\subseteq[-\theta,\theta]$，因此 $T_{s}^{2}(0)\leqslant\theta$。
+由于 $T_{s}$ 与 $\tilde{f}_{c}$ 由问题 3b 共轭，且 $-\theta$ 与 $-t$ 是它们唯一的负不动点，
+有 $\tilde{g}(-\theta)=-\hat{t}$，由对称性，$\tilde{g}(\theta)=\hat{t}$。这蕴含
+$\tilde{f}_{c}^{2}(\hat{0})\leqslant\hat{t}$。若 $\hat{x}\leqslant\hat{y}$，可以得出结论
+$x\leqslant y$，若其中一个类是单点，即 $\hat{x}=\{x\}$ 或 $\hat{y}=\{y\}$。
+
+若 $t\in W$，则某个像 $f_{c}^{k}(-t)=-t\in J$，因此 $f_{c}(-t)=-t\in f_{c}(J)$，矛盾。
+这表明 $\hat{t}$ 是单点，由 $\tilde{f}_{c}^{2}(\hat{0})\leqslant\hat{t}$ 可以得出结论
+$f_{c}^{2}(0)\leqslant t$。令 $t_{0}:=t$。由于对所有 $x\in[0,p[$，$f_{c}(x)<x$，对所有
+$k\geqslant 1$，存在 $t_{k}>t_{k-1}$ 使得 $f_{c}(t_{k})=t_{k-1}$。由对称性，也有
+$f_{c}(-t_{k})=t_{k-1}$。显然 $t_{k}\to p$ 当 $k\to\infty$，且
+$[-p,-t_{k}],[-t_{k},-t_{k-1}],\dots,[-t_{1},-t_{0}[,J^{\prime},]t_{0},t_{1}],\dots,]t_{k},p]$
+构成 $[-p,p]$ 的一个分划。令 $J_{0}:=J^{\prime}$，$J_{k}:=[t_{k-1},t_{k}]$，
+$-J_{k}:=[-t_{k},-t_{k-1}]$ 对所有 $k\geqslant 1$。
+
+对所有 $j\geqslant 1$，$f_{c}(-J_{j})=f_{c}(J_{j})=J_{j-1}$。因此 $f_{c}^{j}$ 在 $J_{j}$
+和 $-J_{j}$ 上单调（也在 $[-p,-t_{j-1}]$ 和 $[t_{j-1},p]$ 上单调）。对所有 $k\geqslant 1$，
+因此可以（仍由对称性，并利用
+$\operatorname{Mon}(f_{c}^{2j}|_{J^{\prime}})=\operatorname{Mon}(f_{c}^{2j+1}|_{J^{\prime}})$）界定：
+
+\[
+\operatorname{Mon}(f_{c}^{k})\leqslant 2\sum_{j=0}^{k}\operatorname{Mon}(f_{c}^{k}|_{J_{j}})
+=2\sum_{j=0}^{k}\operatorname{Mon}(f_{c}^{k-j}|_{J^{\prime}})
+\leqslant 4\sum_{\ell=0}^{[k/2]}\operatorname{Mon}(f_{c}^{2\ell}|_{J^{\prime}}).
+\]
+
+前面已见 $h(f_{c})\geqslant\ln s>0$。类似地，$f_{c}^{2}|_{J^{\prime}}$ 与
+$T_{s}^{2}|_{[-\theta,\theta]}$ 半共轭，因此与 $T_{s^{2}}$ 半共轭，具有正熵。由熵的定义，
+分支数 $\operatorname{Mon}(f_{c}^{2\ell}|_{J^{\prime}})$ 关于 $\ell$ 指数增长。因此可以
+在前面的不等式中取极限，得到
+
+\[
+h(f_{c})\leqslant\frac{1}{2}h(f_{c}^{2}|_{J^{\prime}}).
+\]
+
+在证明 3b 和 3c 中，我们只使用了 $f_{c}$ 的拓扑性质。映射 $f_{c}^{2}|_{J^{\prime}}$ 具有
+同样的性质，且在其定义区间适当缩放后，是 $f_{c}$ 的 $2$ 阶重整化（可以给出形式定义，但
+这超出了本问题的范围）。我们把问题归结为 $f_{c}$ 的 $n/2$ 阶重整化，其中 $s$ 换成
+$s^{2}$，熵乘以 $2$。由归纳法，有 $m\geqslant 1$ 和区间 $0\in I$ 被 $f_{c}^{2^{m}}$ 稳定，
+使得 $s^{m}>\sqrt{2}$，由不等式 (7.10)，
+
+\[
+h(f_{c})\leqslant\frac{1}{2^{m}}h(f_{c}^{2^{m}}|_{I})
+\leqslant\frac{1}{2^{m}}\ln s^{2^{m}}=\ln s.
+\]
+
+\textbf{结论：} $c\mapsto h(f_{c})$ 连续、单调，且在稠密开集上局部常数。
+
+\section{问题八：测度论}
+
+记 $\mathbb{P}$ 为参考概率空间 $\Omega$（$\omega$ 为 $\Omega$ 的生成元）的概率测度。
+设 $(\varepsilon_{n})_{n\in\mathbb{N}}$ 为一列独立的 Rademacher（拉德马赫）随机变量：
+
+\[
+\forall n\in\mathbb{N}\quad \mathbb{P}(\varepsilon_{n}=1)=\mathbb{P}(\varepsilon_{n}=-1)=\frac{1}{2}.
+\]
+
+再记 $(g_{n})_{n\in\mathbb{N}}$ 为一列独立的标准高斯随机变量：
+
+\[
+\forall n\in\mathbb{N}\quad \forall t\in\mathbb{R}\quad
+\mathbb{P}(g_{n}\leqslant t)=\int_{-\infty}^{t}e^{-x^{2}/2}\frac{dx}{\sqrt{2\pi}}.
+\]
+
+Marcus（马库斯）和 Pisier（皮西耶）的一个定理（1977）断言：对任何系数序列
+$(c_{n})_{n\in\mathbb{N}}$，下列两个性质等价：
+
+\begin{enumerate}
+\item[(i)] 以概率 1，函数项级数
+$x\mapsto\sum_{n\in\mathbb{N}}\varepsilon_{n}(\omega)c_{n}e^{inx}$ 在 $[-\pi,\pi]$ 上一致收敛；
+\item[(ii)] 以概率 1，函数项级数
+$x\mapsto\sum_{n\in\mathbb{N}}g_{n}(\omega)c_{n}e^{inx}$ 在 $[-\pi,\pi]$ 上一致收敛。
+\end{enumerate}
+
+我们在此构造一个二维的特殊反例，它呼应了如下事实：某些 Laplacian 型算子的特征函数
+可能具有集中性质。
+
+在 $\mathbb{R}^{2}$ 上赋予范数 $\|(x,y)\|=\max(|x|,|y|)$，记 $B(M,r)$ 为相应的开球
+（中心 $M\in\mathbb{R}^{2}$，半径 $r>0$）。
+
+\begin{enumerate}
+\item 考虑实数列 $(r_{n})_{n\in\mathbb{N}}$，递减、严格正，且满足
+$\sum_{n\in\mathbb{N}}r_{n}^{2}<+\infty$。证明存在显式数值常数 $C>0$ 和点列
+$(M_{n})_{n\in\mathbb{N}}\subset\mathbb{R}^{2}$，使得开球 $B(M_{n},r_{n})$ 满足下列两个
+性质：
+\begin{itemize}
+\item 球 $B(M_{n},r_{n})$ 两两不相交；
+\item 球 $B(M_{n},r_{n})$ 都包含在一个半径为 $C\sqrt{\sum_{n\in\mathbb{N}}r_{n}^{2}}$
+的球内（不要求找出最优常数 $C$）。
+\end{itemize}
+\item 对任何整数 $T\in\mathbb{N}^{\star}$，证明
+\[
+\sup_{N\geqslant 3}\sum_{n=N}^{2N}\mathbb{P}\left(\frac{g_{n}}{T}\geqslant\sqrt{\ln(\ln(n))}\right)=+\infty,
+\]
+并借助 Borel--Cantelli（博雷尔—坎泰利）引理推出
+\[
+\mathbb{P}\left(\sup_{n\geqslant 3}\frac{|g_{n}|}{\sqrt{\ln(\ln(n))}}=+\infty\right)=1.
+\]
+\item 证明存在数列 $(r_{n})_{n\in\mathbb{N}}$、两两不相交且都包含在闭单位球
+$\overline{B((0,0),1)}$ 内的开球列 $B(M_{n},r_{n})$，以及数列 $(c_{n})_{n\in\mathbb{N}}$，
+使得若 $F_{n}$ 是开球 $B(M_{n},r_{n})$ 的示性函数，则
+\begin{itemize}
+\item 以概率 1，函数项级数
+$x\mapsto\sum_{n\in\mathbb{N}}\varepsilon_{n}(\omega)c_{n}F_{n}(x)$ 在 $B((0,0),1)$ 内一致收敛；
+\item 以概率 1，函数项级数
+$x\mapsto\sum_{n\in\mathbb{N}}g_{n}(\omega)c_{n}F_{n}(x)$ 在 $B((0,0),1)$ 内不一致收敛。
+\end{itemize}
+\end{enumerate}
+
+\subsection*{解答}
+
+\textbf{(1)} 首先要注意，开球 $B(M,r)$ 是边长为 $2r$ 的正方形，或更确切地说是正方形
+$]x-r,x+r[\times]y-r,y+r[$ 的内部，其中 $M=(x,y)$。因此问题要求把边长为 $2r_{n}$ 的
+两两不相交的正方形注入到一个边长为 $2C\sqrt{\sum_{n\in\mathbb{N}}r_{n}^{2}}$ 的大正方形
+中，其中 $C>0$ 是稍后确定的正常数。为简化，记 $R=\sqrt{\sum_{n\in\mathbb{N}}r_{n}^{2}}$。
+通过比较正方形 $B(M_{n},r_{n})$ 的面积和 $\sum_{n\in\mathbb{N}}4r_{n}^{2}=4R^{2}$ 与所求
+大正方形的面积 $4C^{2}R^{2}$，可以理解必须有 $C\geqslant 1$（用更高级的语言说，我们刚
+援引了 Lebesgue（勒贝格）测度的次可加性）。为了留有余地，我们将尝试寻找严格大于 $1$
+的 $C$。
+
+思路如下：把边长 $2r_{n}$ 的正方形排成一行，直到边长之和超过 $2CR$，形成第一层。多余的
+正方形放在第二层，直到耗尽 $2CR$ 的上界，如此继续。要证明这种“盖楼”的构造方法确实可行。
+
+严格考察第一层。第一个正方形 $]0,2r_{0}[\times]0,2r_{0}[$ 确实可以放进第一层，因为
+$2r_{0}<2CR$。第一层的构造在 $n_{1}$ 个正方形处停止，一旦我们找到最大的整数
+$n_{1}\in\mathbb{N}^{\star}\cup\{+\infty\}$ 使得
+
+\[
+2r_{0}+\dots+2r_{n_{1}-1}\leqslant 2CR.
+\]
+
+现在着手第二层（即若 $n_{1}<+\infty$）：寻找最大的整数 $n_{2}\in\mathbb{N}\cup\{+\infty\}$
+满足 $n_{2}>n_{1}$ 且
+
+\[
+2r_{n_{1}}+\dots+2r_{n_{2}-1}\leqslant 2CR.
+\]
+
+在最有利的情况下，这种方法给出有限层。我们考虑最坏情况：无穷多层（估计将涵盖有限情形）。
+于是存在严格递增的整数列 $(n_{k})_{k\in\mathbb{N}}$（约定 $n_{0}=0$）满足
+
+\[
+\sum_{n_{k}\leqslant\ell<n_{k+1}}r_{\ell}\leqslant CR
+\quad\text{且}\quad
+\sum_{n_{k}\leqslant\ell\leqslant n_{k+1}}r_{\ell}>CR.
+\]
+
+第二个条件只是说明 $n_{k+1}$ 是满足第一个条件的最大整数。
+
+用这种方法，我们所有的正方形都放在带状区域 $[0,2CR]\times[0,+\infty[$ 内，需要验证我们
+构造的“楼”（即使是无穷多层的！）具有有限高度，且高度受 $R$ 的某个倍数控制。各层高度之和
+显然是
+
+\[
+2r_{n_{0}}+2r_{n_{1}}+2r_{n_{2}}+\dots=\sum_{k\in\mathbb{N}}2r_{n_{k}}.
+\]
+
+为控制这个高度，首先援引 $(r_{n})$ 的递减性：
+
+\[
+\sum_{n_{k}\leqslant\ell<n_{k+1}}r_{\ell}^{2}
+\geqslant r_{n_{k+1}}\sum_{n_{k}\leqslant\ell<n_{k+1}}r_{\ell}
+=r_{n_{k+1}}\left(\sum_{n_{k}\leqslant\ell\leqslant n_{k+1}}r_{\ell}\right)-r_{n_{k+1}}^{2}.
+\]
+
+而关于 $(n_{k+1})$ 的第二个条件保证
+
+\[
+\sum_{n_{k}\leqslant\ell<n_{k+1}}r_{\ell}^{2}\geqslant CRr_{n_{k+1}}-r_{n_{k+1}}^{2}.
+\]
+
+现在利用如下想法：二次项 $r_{n_{k+1}}^{2}$ 在道义上可以被一阶项控制（必要时修改涉及的
+常数）。事实上我们有下面的引理：
+
+\textbf{引理 8.1.} 对所有 $R>0$ 和 $x\in[0,R]$，有 $xCR-x^{2}\geqslant(C-1)Rx$。
+
+\textbf{证明：} 有 $xCR-x^{2}-(C-1)Rx=Rx-x^{2}=x(R-x)\geqslant 0$。
+
+由此得
+
+\[
+\sum_{n_{k}\leqslant\ell<n_{k+1}}r_{\ell}^{2}\geqslant(C-1)R\times r_{n_{k+1}}.
+\]
+
+对 $k$ 求和，并考虑平凡不等式 $2r_{n_{0}}=2r_{0}\leqslant 2R$，就可以控制我们“楼”的高度：
+
+\[
+\begin{array}{l}
+2r_{n_{0}}+2r_{n_{1}}+2r_{n_{2}}+\dots
+\leqslant 2R+2\sum_{k\in\mathbb{N}}r_{n_{k+1}}\\
+\qquad\leqslant 2R+\dfrac{2}{(C-1)R}\sum_{k\in\mathbb{N}}\sum_{n_{k}\leqslant\ell<n_{k+1}}r_{\ell}^{2}\\
+\qquad\leqslant 2R+\dfrac{2}{(C-1)R}\times R^{2}\\
+\qquad\leqslant\left(2+\dfrac{2}{C-1}\right)R.
+\end{array}
+\]
+
+最终，对任何 $C>1$，所有正方形都已被注入矩形
+$]0,2CR[\times]0,(2+\frac{2}{C-1})R[$ 中，该矩形包含在半径为
+$\max\left(C,1+\frac{1}{C-1}\right)R$ 的球内。这个半径在 $C=2$ 时最小，等于 $2R$。
+
+\textbf{(2)} 由所研究概率的递减性，有
+
+\[
+\begin{array}{l}
+\sum_{n=N}^{2N}\mathbb{P}\left(g_{n}\geqslant T\sqrt{\ln(\ln(n))}\right)
+\geqslant(N+1)\mathbb{P}\left(g_{2N}\geqslant T\sqrt{\ln(\ln(2N))}\right)\\
+\qquad\geqslant(N+1)\int_{T\sqrt{\ln(\ln(2N))}}^{+\infty}e^{-x^{2}/2}\frac{dx}{\sqrt{2\pi}}.
+\end{array}
+\]
+
+高斯积分余项的等价量可以通过分部积分计算，例如：
+
+\[
+\begin{array}{l}
+\int_{t}^{+\infty}e^{-x^{2}/2}\,dx=\int_{t}^{+\infty}\frac{1}{x}\times xe^{-x^{2}/2}\,dx\\
+\qquad=\left[\frac{-1}{x}e^{-x^{2}/2}\right]_{t}^{+\infty}-\int_{t}^{+\infty}\frac{1}{x^{2}}\times e^{-x^{2}/2}\,dx\\
+\qquad=\frac{e^{-t^{2}/2}}{t}-\int_{t}^{+\infty}\frac{1}{x^{2}}\times e^{-x^{2}/2}\,dx.
+\end{array}
+\]
+
+根据积分定义的函数的比较定理，第二个积分相对于第一个可忽略。因此
+
+\[
+\int_{t}^{+\infty}e^{-x^{2}/2}\,dx\sim\frac{e^{-t^{2}/2}}{t},
+\]
+
+从而对预先固定的任何整数 $T\in\mathbb{N}^{\star}$，当 $N\to+\infty$ 时有极限
+
+\[
+(N+1)\int_{T\sqrt{\ln(\ln(2N))}}^{+\infty}e^{-x^{2}/2}\frac{dx}{\sqrt{2\pi}}
+\sim\frac{N}{\sqrt{2\pi}\times T\sqrt{\ln(\ln(2N))}\times(\ln(2N))^{T^{2}/2}}\to+\infty.
+\]
+
+这就回答了所问的问题。为作结，注意到上述结果蕴含级数
+$\sum\mathbb{P}\left(\frac{g_{n}}{T}\geqslant\sqrt{\ln\ln(n)}\right)$ 发散。根据第二个
+Borel--Cantelli 引理（独立事件版本），推出：几乎必然地，事件
+$\left(\frac{g_{n}}{T}\geqslant\sqrt{\ln\ln(n)}\right)=\left(\frac{g_{n}}{\sqrt{\ln(\ln(n))}}\geqslant T\right)$
+发生无穷多次。由于 $T$ 遍历可数集 $\mathbb{N}^{\star}$，且可数个概率为 1 的事件的交仍
+概率为 1，可以理解我们刚刚证明了随机变量
+$\sup_{n\geqslant 3}\frac{|g_{n}|}{\sqrt{\ln(\ln(n))}}$ 几乎必然大于任何整数
+$T\in\mathbb{N}^{\star}$。换言之，
+
+\[
+\mathbb{P}\left(\sup_{n\geqslant 3}\frac{|g_{n}|}{\sqrt{\ln(\ln(n))}}=+\infty\right)=1.
+\]
+
+\textbf{(3)} 鉴于第 (2) 问的形式，我们想尝试 $c_{n}=\dfrac{1}{\sqrt{\ln(\ln(n))}}$
+（对 $n\geqslant 3$ 完全有定义）。只要把半径放大并把中心 $M_{n}$ 平移，第 (1) 问保证存在
+点列 $M_{n}$ 使得开球 $B\left(M_{n},\frac{c}{n+1}\right)$（$c>0$ 充分小）两两不相交且都
+包含在闭单位球内。于是注意到：对所有 $n\geqslant 3$ 和 $\omega\in\Omega$，
+
+\[
+\sup_{\|x\|\leqslant 1}|g_{n}(\omega)c_{n}F_{n}(x)|=\frac{|g_{n}(\omega)|}{\sqrt{\ln(\ln(n))}}.
+\]
+
+一致收敛应当蕴含上述项趋于 0。第 (2) 问保证：几乎必然地，函数项级数
+$x\mapsto\sum_{n\in\mathbb{N}}g_{n}(\omega)c_{n}F_{n}(x)$ 在闭单位球上不一致收敛。
+
+反之，验证 $\sum_{n\in\mathbb{N}}\varepsilon_{n}(\omega)c_{n}F_{n}(x)$ 确实一致收敛。实际上
+甚至不需要概率论证。考察 Cauchy 片段并利用示性函数 $F_{n}$ 具有不相交支集的事实：对所有
+整数 $q\geqslant p\geqslant 3$，
+
+\[
+\sup_{\|x\|\leqslant 1}\left|\sum_{n=p}^{q}\varepsilon_{n}(\omega)c_{n}F_{n}(x)\right|
+=\max\{c_{p},c_{p+1},\dots,c_{q}\}=\frac{1}{\sqrt{\ln(\ln(p))}}.
+\]
+
+显然，当 $p\to+\infty$、$q\to+\infty$ 时，Cauchy 片段序列趋于 0。根据 Cauchy（柯西）
+准则，这确实蕴含 $\sum\varepsilon_{n}(\omega)c_{n}F_{n}$ 在闭单位球上一致收敛。
+
+\subsection*{命题作者评注}
+
+在收到的全部解答中，五支队伍（6991、ALEPH、Bestial、LLPro Yes、Madbeth）基本上得到了
+令人满意的解答。
+
+第一问预期的是想象力：需要提出一种方法，把边长 $2r_{n}$ 的给定正方形限制（confiner，
+2020 年已流行的动词）在一个受限空间内，即边长
+$2C\sqrt{\sum_{n\in\mathbb{N}}r_{n}^{2}}$ 的正方形内，$C$ 尽可能小。就半径序列
+$(r_{n})_{n\in\mathbb{N}}$ 作几点评论：
+
+\begin{enumerate}
+\item[(i)] 对序列 $(r_{n})$ 的递减假设纯粹是技术性的，为简化书写。事实上，任何趋于 0
+的严格正序列都可以重排成同样趋于 0 的严格正递减序列。
+\item[(ii)] 题设中 $r_{n}>0$ 的假设完全不是必不可少的，所有收到的证明在只处理有限个
+正方形的情形下仍然有效。
+\item[(iii)] Bestial 和 LLPro Yes 队伍建议先处理半径是 2 的幂的情形，然后通过把每个半径
+$r_{n}$ 的正方形注入半径 $2^{a(n)}$（$a(n)\in\mathbb{Z}$）的二进制（dyadique）正方形来
+归结到一般情形，如下：
+\[
+2^{a(n)-1}<r_{n}\leqslant 2^{a(n)}.
+\]
+这种方法是有效的，因为级数 $\sum r_{n}^{2}$ 与 $\sum 2^{2a(n)}$ 同敛散（且它们的和容易
+比较）。二进制方法给出的常数 $C$ 必然大于最优常数可能值的两倍，因为我们选择把每个半径
+$r_{n}$ 的球注入半径 $2^{a(n)}$ 的球，即使 $r_{n}$ 危险地接近 $2^{a(n)-1}$。
+\end{enumerate}
+
+下面讨论收到的解答中找到的最优常数。常数 $C=2$ 由 Bestial 队伍（二进制情形）和 MadBeth
+队伍（一般情形）找到。事实上，MadBeth 队伍的解答使命题作者得以改进其最初的解答。
+
+还要提到，Bestial 队伍的解答给出了下列结果的严格证明（利用 Borel--Cantelli 引理）：
+
+\[
+\mathbb{P}\left(\limsup_{n\to+\infty}\frac{g_{n}}{\sqrt{2\ln(n)}}=1\right)=1.
+\]
+
+\section{问题九：数论}
+
+设 $B$ 为一个严格正的自然数。证明存在子集 $\mathcal{S}\subseteq\mathbb{N}$，使得对每个
+素数 $p$，$\mathbb{Z}/p\mathbb{Z}$ 的每个类（除一个外）在 $\mathcal{S}$ 中恰好有 $B$
+个代表元。
+
+是否存在这样的 $B$ 值：可以在不同的有限域 $\mathbb{Z}/p\mathbb{Z}$ 中任意选择那个具有
+无穷多个代表元的类？
+
+\subsection*{解答}
+
+首先假设 $B=1$。我们将构造一个严格递增的自然数列 $s_{1}<s_{2}<\dots$，满足下列两个性质：
+
+\begin{itemize}
+\item 对每个素数 $p$ 和每个整数 $n\geqslant 1$，$\mathbb{Z}/p\mathbb{Z}$ 中至多有一个类在
+$\{s_{1},\dots,s_{n}\}$ 中有多个代表元。
+\item 对每个整数 $n\geqslant 1$ 和每个素数 $p<n$，集合 $\{s_{1},\dots,s_{n}\}$ 表示
+$\mathbb{Z}/p\mathbb{Z}$ 的所有类。
+\end{itemize}
+
+证明任何满足这两个条件的有限序列都可以延长：假设 $s_{1},\dots,s_{n}$ 已构造。设
+$\mathcal{P}_{n}$ 为整除多项式 $\prod_{i=1}^{n}(X-s_{i})$ 的判别式
+$\prod_{1\leqslant i<j\leqslant n}(s_{j}-s_{i})^{2}$ 的有限素数集。注意到
+$\mathcal{P}_{n}$ 包含所有严格小于 $p$ 的素数，因为若 $p<n$，则 $\{s_{1},\dots,s_{n}\}$
+必然在同一个类中至少有两个代表元。
+
+对 $\mathcal{P}_{n}$ 中的每个素数 $p$，按如下方式选择 $\mathbb{Z}/p\mathbb{Z}$ 的一个类
+$\alpha_{p}$：
+
+若 $p\geqslant n$，为 $\alpha_{p}$ 选择 $\{s_{1},\dots,s_{n}\}$ 未表示的
+$\mathbb{Z}/p\mathbb{Z}$ 的类（由于按判别式的定义，有一个类至少被表示了两次，这样的类对
+$p=n$ 也存在）。若 $p<n$，$\alpha_{p}$ 是 $\{s_{1},\dots,s_{n}\}$ 中至少有
+两个代表元的唯一类。然后取 $s_{n+1}$ 为大于 $s_{n}$ 的自然数，它表示 $\mathcal{P}_{n}$
+中每个素数 $p$ 的类 $\alpha_{p}$。
+
+证明在观察到任何只含一个元素的序列 $(s_{1})$ 都满足上述两个条件后即告完成。
+
+若 $B\geqslant 2$，可以在不同的有限域 $\mathbb{Z}/p\mathbb{Z}$ 中任意选择例外类 $e_{p}$
+（由 $\mathcal{S}$ 的无穷多个元素表示）。
+
+事实上，可以类似地进行，只需稍微改变 $\alpha_{p}$ 的确定方式，其中 $p$ 是
+$\prod_{i=1}^{n}(X-s_{i})$ 的判别式的一个素因子。
+
+若 $pB>n$，为 $\alpha_{p}$ 选择 $\{s_{1},\dots,s_{n}\}$ 中少于 $B$ 个代表元的
+$\mathbb{Z}/p\mathbb{Z}$ 的类。若 $pB\leqslant n$，为 $\alpha_{p}$ 选择
+$\mathbb{Z}/p\mathbb{Z}$ 的例外类 $e_{p}$。
+
+观察到对 $B\geqslant 2$，使用判别式仅仅是为了定义一个有限的素数集，它包含在选择
+$s_{n+1}$ 时需要小心的所有素数。
+
+\textbf{补充.} 若 $B=1$，则不能在不同有限域 $\mathbb{Z}/p\mathbb{Z}$ 中强加例外类（具有
+无穷多个代表元）：事实上，不存在 $\mathbb{N}$ 的无穷子集，使得它在每个 $\mathbb{Z}/p\mathbb{Z}$
+的每个可逆（非零）类中至多有一个代表元（对每个素数 $p$）。
+
+L'UPP 队伍利用 Hiroshi Kobayashi（小林博）的一个结果（《On Existence of Infinitely Many
+Prime Divisors in a Given Set》，Tokyo J. Math., Vol. 4, No. 2, 1981, 379--380，可下载于
+https://projecteuclid.org/download/pdf\_1/euclid.tjm/1270215162）给出了这一事实的证明。
+下面的证明稍详细些，本质上使用同样的想法，借助 Faltings（法尔廷斯）著名的有限性结果：
+
+设 $\mathcal{S}=\{s_{0},s_{1},\dots\}$ 为 $\mathbb{N}$ 的无穷子集，使得对每个素数 $p$，
+$\mathbb{Z}/p\mathbb{Z}$ 的每个非零类在 $\mathcal{S}$ 中至多有一个代表元。
+
+对 $\mathcal{S}$ 中两个不同的非零元素 $s_{i},s_{j}$，$s_{i}-s_{j}$ 的任何素因子也必须整除
+$s_{i}$（从而也整除 $s_{j}$）。
+
+必要时重新编号集合 $S$，我们假设 $s_{0}$ 与 $s_{1}$ 是 $S$ 的两个非零（且不同）的元素。
+记 $\mathcal{P}$ 为 $s_{0}s_{1}$ 的所有素因子的有限集。$S$ 的平移 $S-s_{0}$ 与 $S-s_{1}$
+只包含乘法幺半群 $\mathcal{P}^{*}$ 的元素。
+
+对每个 $p\in\mathcal{P}$，选择整数 $a_{p}\in\{0,1\}$ 和 $b_{p}\in\{0,1,2,3,4\}$，使得
+
+\[
+\mathcal{I}=\left\{n\;\middle|\;\forall p\in\mathcal{P},\;
+v_{p}(s_{n}-s_{0})\equiv a_{p}\pmod{2},\;
+v_{p}(s_{n}-s_{1})\equiv b_{p}\pmod{5}\right\}
+\]
+
+是无穷集。（这里 $v_{p}(x)$ 表示整除 $x$ 的 $p$ 的最大幂的指数。）
+
+置 $A=\prod_{p\in\mathcal{P}}p^{a_{p}}$，$B=\prod_{p\in\mathcal{P}}p^{b_{p}}$，考虑仿射曲线
+$\mathcal{C}$，其方程为
+
+\[
+Ax^{2}-By^{5}=s_{1}-s_{0}.
+\]
+
+这是亏格 2 的超椭圆曲线，其唯一奇点是无穷远点。由 Faltings 的著名结果，它在 $\mathbb{Q}^{2}$
+中只有有限个点。
+
+而由 Faltings 的结论，对任何 $n\in\mathcal{I}$ 且 $s_{n}>s_{0}$，整点
+
+\[
+\left(\sqrt{\frac{s_{n}-s_{0}}{A}},\;\sqrt[5]{\frac{s_{n}-s_{1}}{B}}\right)
+\]
+
+属于 $\mathcal{C}$，这与 Faltings 定理矛盾。
+
+\section{问题十：拓扑}
+
+设 $E=\mathbb{R}^{n}$，$n\in\mathbb{N}$，赋予通常拓扑。设 $f:E\to E$ 为函数，其迭代记为
+$f^{k}$，$k\in\mathbb{N}$（$f^{k+1}=f\circ f^{k}$，$f^{0}$ 为恒等映射）。
+
+称 $f$ 是 $E$ 上的弱有界动力系统，若 $f$ 连续，且 $f$ 的任何轨道，即任何形如
+$\left\{f^{k}(x)\mid k\in\mathbb{N}\right\}$（$x\in E$）的集合，都包含在 $E$ 的一个紧集内。
+称 $f$ 是 $E$ 上的强有界动力系统，若 $f$ 连续，且对 $E$ 的任何紧集 $K$，迭代之并
+$\bigcup_{k\in\mathbb{N}}f^{k}(K)$ 包含在 $E$ 的一个紧集内。根据 $n$ 确定：$\mathbb{R}^{n}$
+上的任何弱有界动力系统是否必然是强有界的。
+
+随后，若愿意，可以研究其他拓扑空间。
+
+\subsection*{解答}
+
+我们首先处理 $n=1$ 的情形，证明 $\mathbb{R}$ 上的任何弱有界动力系统确实是强有界的。然后
+构造 $n=2$ 情形的反例，即 $\mathbb{R}^{2}$ 上弱有界但非强有界的动力系统。该反例容易推广到
+$n>2$ 的情形。
+
+先固定一些记号。在下文中，$E$ 总是拓扑空间。若 $F$ 是 $E$ 的子集，则 $\overline{F}$ 表示
+其闭包。此外，若 $(F_{k})_{k\in\mathbb{N}}$ 是 $E$ 的子集序列，则称 $(F_{k})_{k\in\mathbb{N}}$
+部分发散（resp.\ 强发散），若对任何紧集 $K$，存在无穷多个整数 $k$ 使得 $F_{k}\not\subset K$
+（resp.\ $F_{k}\neq\varnothing$ 且 $F_{k}\cap K=\varnothing$）。观察到当 $F_{k}$ 都是点时
+（稍作滥用，把点与单点集混同），这两个概念等价，此时简称为序列发散。
+
+\textbf{情形 $n=1$.} 首先研究 $E=\mathbb{R}$ 的情形。用反证法：设 $f:E\to E$ 是连续函数，
+但不是强有界动力系统。这意味着存在紧集 $K_{0}$ 使得 $\left(f^{k}(K_{0})\right)_{k\in\mathbb{N}}$
+部分发散。
+
+证明的思路是找到按包含关系递减的紧集序列 $(P_{k})_{k\in\mathbb{N}}$，使得
+$\left(f^{k}(P_{k})\right)_{k\in\mathbb{N}}$ 强发散。于是由紧集套定理得到交
+$\bigcap_{k\in\mathbb{N}}P_{k}$ 中的一点 $x$，并验证 $\left(f^{k}(x)\right)_{k\in\mathbb{N}}$
+发散；从而 $f$ 不是 $\mathbb{R}$ 上的弱有界动力系统。
+
+容易看出由 $F_{k}=f^{k}(K_{0})\setminus f^{k-1}(K_{0}$)（$k\in\mathbb{N}$）定义的序列
+$(F_{k})_{k\in\mathbb{N}}$ 部分发散，且
+$\left(\overline{f^{-k}(F_{k})\cap K_{0}}\right)_{k\in\mathbb{N}}$ 是非空紧集的递减序列
+（证明将在后面类似的情形中给出）。现在所有的困难在于修改 $K_{0}$ 和序列 $(F_{k})_{k\in\mathbb{N}}$，
+使它们强发散而非部分发散。
+
+继续证明。若 $\left(f^{k}(K_{0})\right)_{k\in\mathbb{N}}$ 强发散，则对 $K_{0}$ 的任何点
+$x$，$\left(f^{k}(x)\right)_{k\in\mathbb{N}}$ 发散，从而 $f$ 不是弱有界动力系统。否则，存在
+$K_{1}$ 使得 $f^{k}(K_{0})$ 与 $K_{1}$ 相交于每个 $k$。
+
+设 $K_{2}$ 为 $K_{1}\cup K_{0}$ 的凸包；它是线段，使得 $\left(f^{k}(K_{2})\right)_{k\in\mathbb{N}}$
+部分发散，且 $f^{k}(K_{2})$ 与 $K_{2}$ 相交于每个 $k$。由此推出
+$\bigcup_{k\in\mathbb{N}}f^{k}(K_{2})$ 是 $\mathbb{R}$ 的无界区间，且被 $f$ 稳定；其闭包记
+为 $G$，也被 $f$ 稳定。置
+
+\[
+m=\begin{cases}\inf(G) & \text{若 }\inf(G)\neq-\infty,\\
+\inf(K_{2}) & \text{否则},\end{cases}
+\qquad
+M=\begin{cases}\sup(G) & \text{若 }\sup(G)\neq+\infty,\\
+\sup(K_{2}) & \text{否则}.\end{cases}
+\]
+
+最后置 $K=[m,M]$。注意到 $K_{2}\subset K\subset G$。
+
+对 $k\in\mathbb{N}$，考虑线段 $L_{k}=\bigcup_{i=0}^{k}f^{i}(K)$。序列 $(L_{k})_{k\in\mathbb{N}}$
+递增并趋于 $G$，其含义是：若对 $k\in\mathbb{N}$ 记 $m_{k}=\min L_{k}$、$M_{k}=\max L_{k}$
+（从而 $L_{k}=[m_{k},M_{k}]$），则 $(m_{k})_{k\in\mathbb{N}}$ 趋于 $\inf(G)$，
+$(M_{k})_{k\in\mathbb{N}}$ 趋于 $\sup(G)$。
+
+对 $k\in\mathbb{N}$，置 $F_{0}=K$，$F_{k+1}=L_{k+1}\setminus L_{k}$，即
+
+\[
+F_{k+1}=[m_{k+1},m_{k}[\;\cup\;]M_{k},M_{k+1}].
+\]
+
+注意到，例如若 $\inf(G)\neq-\infty$，则 $m_{k+1}=m_{k}=m$，从而 $[m_{k+1},m_{k}[$ 为空。
+在任何情形下，$(F_{k})_{k\in\mathbb{N}}$ 强发散。
+
+对 $k\in\mathbb{N}$ 置
+
+\[
+Q_{k}=f^{-k}(F_{k})\cap K=\{x\in K\mid f^{k}(x)\in F_{k}\}.
+\]
+
+则 $(Q_{k})_{k\in\mathbb{N}}$ 是递减序列。事实上，对任何整数 $k\geqslant 0$，若
+$x\in Q_{k+1}$，则 $f^{k+1}(x)\notin L_{k}$，故 $f^{k}(x)\notin L_{k-1}$，由此推出
+$f^{k}(x)\in F_{k}$ 且 $x\in Q_{k}$。
+
+然后对 $k\in\mathbb{N}$ 置 $P_{k}=\overline{Q_{k}}$。得到的序列 $(P_{k})_{k\in\mathbb{N}}$
+递减且由非空紧集构成。由紧集套定理，交 $\bigcap_{k}P_{k}$ 中存在一点 $x$；其像
+$f^{k}(x)$ 对每个 $k\in\mathbb{N}$ 属于 $\overline{F_{k}}$。由于 $(F_{k})_{k\in\mathbb{N}}$
+强发散，$\left(\overline{F_{k}}\right)_{k\in\mathbb{N}}$ 也强发散，从而
+$\left(f^{k}(x)\right)_{k\in\mathbb{N}}$ 强发散。最终，$f$ 不是弱有界的。
+
+总之，$\mathbb{R}$ 上的任何弱有界动力系统都是强有界的。
+
+\textbf{情形 $n=2$.} 对 $E=\mathbb{R}^{2}$，只需给出一个反例，即 $\mathbb{R}^{2}$ 上弱有界
+但非强有界的动力系统。下面就是一个：
+
+\[
+\begin{array}{rcl}
+f:\mathbb{R}^{2} & \longrightarrow & \mathbb{R}^{2},\\
+(x,y) & \longmapsto & (g(|x|)x,\;g(|x|)y),
+\end{array}
+\]
+
+其中 $g:\mathbb{R}_{\geqslant 0}\to\mathbb{R}_{>0}$ 是连续函数，满足 $g(0)=g(1)=1$，
+对 $0<x<1$ 有 $1/x>g(x)>1$，对 $x>1$ 有 $1/x<g(x)<1$。例如可取
+
+\[
+g:x\longmapsto\frac{1+x}{1+x^{2}}.
+\]
+
+容易证明 $f$ 连续，且对任何 $(x,y)\in\mathbb{R}^{2}$，
+
+\[
+\lim_{k\to\infty}f^{k}(x,y)=
+\begin{cases}
+(1,y/x) & \text{若 }x>0,\\
+(-1,-y/x) & \text{若 }x<0,\\
+(0,y) & \text{若 }x=0.
+\end{cases}
+\]
+
+因此 $f$ 是弱有界动力系统。反之，线段 $K=[(0,1),(1,1)]$ 是紧集，其迭代序列
+$\left(f^{k}(K)\right)_{k\in\mathbb{N}}$ 的聚值中，除了别的以外，还有对 $x\in]0,1]$
+的序列 $\left(f^{k}(x,1)\right)_{k\in\mathbb{N}}$ 的极限，即集合
+
+\[
+\{(1,1/x)\mid x\in]0,1]\}=\{1\}\times[1,+\infty[
+\]
+
+中的点，它显然不包含在任何紧集内。因此序列 $\left(f^{k}(K)\right)_{k\in\mathbb{N}}$ 部分
+发散，$f$ 不是强有界动力系统。
+
+\textbf{注：} 把 $x$ 映到 $f(x)-x$ 的向量场定义了连续流 $(\phi_{t})_{t\geqslant 0}$，使得
+$\phi_{1}$ 弱有界但非强有界。
+
+总之，存在 $\mathbb{R}^{2}$ 上弱有界但非强有界的动力系统。
+
+\textbf{情形 $n>2$.} 设 $F$ 为 $E=\mathbb{R}^{n}$ 的二维向量子空间。再给出从 $\mathbb{R}^{2}$
+到 $F$ 的线性同构 $i$ 和从 $E$ 到 $F$ 的满线性投影 $\pi$。沿用上面在 $\mathbb{R}^{2}$ 上定义
+的反例 $f$。则容易看出 $i\circ f\circ i^{-1}\circ\pi$ 是 $\mathbb{R}^{n}$ 中弱有界但非强有界
+的动力系统。
+
+\textbf{结论.} 设 $\mathcal{E}$ 为所有弱有界动力系统都是强有界的拓扑空间的集合。
+$\mathcal{E}$ 包含 $\mathbb{R}$ 和所有紧空间。相反，$\mathcal{E}$ 不包含 $n\geqslant 2$ 的
+$\mathbb{R}^{n}$。此外，通过改编 $n>2$ 的情形，可以看到：若 $\mathcal{E}$ 不包含拓扑空间
+$E$，则 $\mathcal{E}$ 也不包含所有收缩到与 $E$ 同胚的子空间上的空间。
+
+\section*{本章小结}
+
+2020 年竞赛共设十道问题，按学科编号，学科分布与 2017 年基本一致，命题难度与
+区分度趋于稳定。题目在保持基础性的同时，部分问题深入当代数学研究的活跃领域，
+体现了竞赛一贯的「从基础出发、向前沿延伸」的命题风格。
+
+\chapter{2022 年试题}
+
+\section*{竞赛须知}
+
+2022 年 SMF 大学生竞赛（Concours SMF Junior）共设 7 道问题，由七位来自法国不同高校的数学家分别命题，每题均注明命题人及所属院校。以下给出每道问题的题目与作者本人的解答。
+
+\section{问题一：代数}
+
+\textit{（命题人：Philippe Caldero，里昂第一大学）}
+
+设 $\mathbb{K}$ 为有限域，$E$ 为 $\mathbb{K}$ 上的有限维向量空间，$u$ 为 $E$ 的幂零
+自同态。我们关注 $u$ 的稳定子空间的数量。
+
+记 $q$ 为 $\mathbb{K}$ 的基数，$n$ 为 $E$ 的维数。在 $E$ 的适当基底下，$u$ 的矩阵是
+分块对角的，对角线上有大小为 $\lambda_{1},\lambda_{2},\dots,\lambda_{\ell}$ 的 Jordan
+块。（由构造，$n=\lambda_{1}+\lambda_{2}+\dots+\lambda_{\ell}$。）我们假设 $\lambda_{i}$
+按递减顺序排列：因此划分 $\lambda=(\lambda_{1},\lambda_{2},\dots,\lambda_{\ell})$ 由 $u$
+决定。$u$ 的稳定子空间的数量只依赖于 $\lambda$ 与 $q$，记为 $a_{\lambda}(q)$。
+
+$u$ 循环的情形（即 $\ell=1$ 且 $\lambda=(n)$）是经典的：$u$ 的稳定子空间是形如
+$\ker u^{d}$ 的子空间，其中 $d$ 是满足 $0\leqslant d\leqslant n$ 的整数（注意这里我们有
+等式 $\ker u^{d}=\operatorname{im}u^{n-d}$）。因此 $a_{(n)}(q)=n+1$。
+
+$u=0$ 的情形（即 $\ell=n$ 且 $\lambda=(1,1,\dots,1)$）也是众所周知的：若
+$0\leqslant d\leqslant n$，则 $E$ 的 $d$ 维向量子空间的数量由高斯二项式系数给出
+
+\[
+\binom{n}{d}_{q}=\frac{(1-q^{n})(1-q^{n-1})\cdots(1-q^{n-d+1})}{(1-q^{d})(1-q^{d-1})\cdots(1-q)},
+\]
+
+因此
+
+\[
+a_{(1,1,\dots,1)}(q)=\sum_{d=0}^{n}\binom{n}{d}_{q}.
+\]
+
+练习在于研究下列论断：$a_{\lambda}(q)$ 是关于 $q$ 的整系数正多项式，且该多项式在 $0$
+和 $1$ 处的值为 $a_{\lambda}(0)=n+1$ 和
+
+\[
+a_{\lambda}(1)=(\lambda_{1}+1)(\lambda_{2}+1)\cdots(\lambda_{\ell}+1).
+\]
+
+\textbf{注.} 你可以先看小维数的例子。若不能证明一般情形（这很难），你可以专注于特殊
+情况，例如 $\lambda$ 只有两个部分（即 $\ell=2$）的情形或 $u^{2}=0$ 的情形（即所有
+$\lambda_{i}$ 都小于或等于 $2$）。写出例子或部分解答将得到加分。
+
+\textbf{附加问题.} 省略 $u$ 是幂零的假设。那么如何用 $u$ 的不变因子来表达 $u$ 的稳定
+子空间的数量？
+
+\subsection*{解答}
+
+一段介绍本题及其解法的视频可在作者的 YouTube 频道上获取。以下笔记构成书面讲解。
+
+处理本题需要克服的主要困难是：找到一种能够处理组合复杂性并允许严格书写论证的方法。我们
+提出两种方法，第二种本质上是视频中介绍的方法（这两种方法都在答卷中找到）。我们以对附加
+问题的回答纲要作结。
+
+\textbf{第一种方法.} 我们用其图（diagramme）表示分区 $\lambda$，图的第 $p$ 行（从底部
+开始）有 $\lambda_{p}$ 个格子。例如，$\lambda=(4,3,3)$ 的图是
+
+\[
+\begin{array}{cccc}
+\blacksquare & \blacksquare & \blacksquare & \blacksquare\\
+\blacksquare & \blacksquare & \blacksquare\\
+\blacksquare & \blacksquare & \blacksquare
+\end{array}
+\]
+
+（图有 $\ell$ 行，其中 $\ell$ 是 $\lambda$ 中非零部分的个数。）记 $D$ 为图中不在最左列
+的格子的集合，若 $b\in D$ 记 $b^{-}$ 为 $b$ 正左方的格子。用这些记号，存在 $E$ 的由图的
+格子索引的基 $(e_{b})$，使得若 $b\in D$ 则 $u(e_{b})=e_{b^{-}}$，否则 $u(e_{b})=0$。为简化
+后面的书写，即使 $b\notin D$ 我们有时也滥写 $e_{b^{-}}$；这时应理解 $e_{b^{-}}$ 是零向量。
+
+我们按列从下到上、从最右列开始，把图的格子从 $1$ 编号到 $n$。例如：
+
+\[
+\begin{array}{cccc}
+10 & 7 & 4\\
+9 & 6 & 3\\
+8 & 5 & 2 & 1
+\end{array}
+\]
+
+为简化叙述，我们把图的格子与其编号混同，例如若格子 $b$ 得到编号 $j$，记 $e_{j}$ 而非
+$e_{b}$。同样，记 $j^{-}$ 为格子 $b^{-}$ 的编号。我们观察到：若 $j,k\in D$ 且 $k>j$，则
+$k^{-}>j^{-}$。
+
+回忆：$m$ 行 $n$ 列、系数在 $\mathbb{K}$ 中、秩为 $m$ 的矩阵称为阶梯化简化矩阵
+（échelonnée réduite），若：
+
+\begin{itemize}
+\item 每行第一个非零系数（称为主元）是 $1$；
+\item 一行的主元严格位于前一行的主元的右边；
+\item 当一列包含主元时，该列的所有其它系数为零。
+\end{itemize}
+
+设 $F$ 为 $E$ 的 $m$ 维向量子空间。我们可以选择 $F$ 的基 $(f_{1},f_{2},\dots,f_{m})$。
+设 $M$ 为 $m$ 行 $n$ 列的矩阵，其第 $i$ 行由 $f_{i}$ 在基 $(e_{1},e_{2},\dots,e_{n})$ 中的
+坐标构成。矩阵 $M$ 显然依赖于 $F$ 的基的选择：另一个选择表现为 $M$ 左乘
+$\mathrm{GL}_{m}(\mathbb{K})$ 中的矩阵，即对 $M$ 的行实施一系列初等行操作。而 Gauss 算法
+可以用同样的操作把 $M$ 化为阶梯化简化形式；且这种阶梯化简化形式是唯一的。因此 $E$ 的
+每个 $m$ 维向量子空间 $F$ 可以由 $m$ 行 $n$ 列、秩为 $m$ 的阶梯化简化矩阵 $M_{F}$ 唯一
+表示。
+
+在我们的例子（10 维空间）中，$5$ 维子空间 $F$ 的阶梯化简化矩阵 $M_{F}$ 的一种可能形式是
+
+\[
+\begin{pmatrix}
+0 & 0 & 1 & * & * & 0 & * & 0 & 0 & 0\\
+0 & 0 & 0 & 0 & 0 & 1 & * & 0 & 0 & 0\\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0\\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0\\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1
+\end{pmatrix}
+\]
+
+$M_{F}$ 的列与图的格子一一对应。一种指示 $M_{F}$ 中主元位置的方式是把图的相应格子涂灰。
+
+现在考察 $F$ 被 $u$ 稳定的条件如何在 $M_{F}$ 上体现。取 $M_{F}$ 的第 $i$ 行，其系数是向量
+$f_{i}$ 在基 $(e_{1},e_{2},\dots,e_{n})$ 中的坐标。设 $j$ 为该行主元所在列的编号；由于
+$M_{F}$ 是阶梯化的，$f_{i}$ 等于 $e_{j}$ 加上 $k>j$ 的向量 $e_{k}$ 的线性组合。假设
+$j\in D$。对每个 $k>j$ 有 $k^{-}>j^{-}$；由此推出 $u(f_{i})$ 等于 $e_{j^{-}}$ 加上
+$k^{\prime}>j^{-}$ 的向量 $e_{k^{\prime}}$ 的线性组合。而这个向量 $u(f_{i})$ 属于 $F$，
+因此是 $M_{F}$ 的行的线性组合。因此必须 $j^{-}$ 是 $M_{F}$ 的一行的主元。
+
+为方便，我们把图的一个格子集 $S$ 称为钥匙（clé），若对每个 $j\in D$ 有
+$(j\in S\Rightarrow j^{-}\in S)$。前面的讨论表明：若 $F$ 是 $u$ 的稳定子空间，由阶梯化
+简化矩阵 $M_{F}$ 描述，则 $M_{F}$ 的主元集合（图的涂灰格子）是一个钥匙。我们称之为 $F$
+的钥匙。
+
+固定一个钥匙 $S$。如何描述钥匙为 $S$ 的 $u$ 稳定子空间的集合
+$\mathcal{E}_{S}$？
+
+明确记号：设 $m$ 为 $S$ 的基数，$s_{1},s_{2},\dots,s_{m}$ 为 $S$ 的元素按递增顺序枚举。
+对每个 $p\in[1,\ell]$，记 $j(p)$ 为 $S$ 在图的第 $p$ 行上的最后一个格子的编号，记 $i(p)$
+为使 $s_{i(p)}=j(p)$ 的下标，称 $B_{S}(p)$ 为图中不属于 $S$ 且编号严格大于 $j(p)$ 的格子
+的集合。（若钥匙的格子没有出现在图的第 $p$ 行上，则 $i(p)$ 与 $j(p)$ 未定义且
+$B_{S}(p)=\varnothing$。）在我们的例子中：
+
+\[
+\begin{array}{c|c|c|c}
+p & i(p) & j(p) & B_{S}(p)\\
+\hline
+1 & 3 & 8 & \varnothing\\
+2 & 1 & 3 & \{4,5,7\}\\
+3 & 5 & 10 & \varnothing
+\end{array}
+\]
+
+用这些记号，若 $M$ 是 $m\times n$ 的阶梯化简化矩阵，秩为 $m$，且 $S$ 是 $M$ 的主元所在列
+的编号集合，则：
+
+\begin{itemize}
+\item $M$ 在位置 $(i(p),j(p))$ 有主元；
+\item $B_{S}(p)$ 是对应于矩阵系数 $m_{i(p),k}$ 不受阶梯化条件固定的下标 $k$ 的集合。
+\end{itemize}
+
+我们现在断言：对每个 $(a_{p,k})\in\prod_{p=1}^{\ell}\mathbb{K}^{B_{S}(p)}$，存在唯一的
+稳定子空间 $F\in\mathcal{E}_{S}$ 包含向量
+
+\[
+f_{i(p)}=e_{j(p)}+\sum_{k\in B_{S}(p)}a_{p,k}\,e_{k}
+\]
+
+对 $p\in[\![1,\ell]\!]$。因此 $\mathcal{E}(S)$ 的基数为 $q^{\mathcal{N}(S)}$，其中
+$\mathcal{N}(S)=\sum_{p=1}^{\ell}|B_{S}(p)|$。
+
+证明我们的断言。数据 $(*)$ 固定 $M_{F}$ 的系数 $m_{i(p),k}=a_{p,k}$（$p\in[1,\ell]$，
+$k\in B_{S}(p)$），即固定 $M_{F}$ 中对应于 $S$ 的最右格子的行。我们想看到 $M_{F}$ 的其它
+行由 $F$ 被 $u$ 稳定的条件决定。在钥匙中从右到左递归进行，需要考察下列情形：选择钥匙的
+一个格子 $j$，$j\in D$；记 $i$（分别地 $i^{\prime}$）为 $M_{F}$ 中主元在列 $j$（分别地
+$j^{-}$）上的行的编号。我们假设已知 $M_{F}$ 的第 $i$ 行，想求第 $i^{\prime}$ 行。已知第
+$i$ 行意味着已确定线性组合的系数
+
+\[
+f_{i}=e_{j}+\sum_{\substack{k>j\\ k\notin S}}b_{k}\,e_{k}.
+\]
+
+于是有
+
+\[
+u(f_{i})=e_{j^{-}}+\sum_{\substack{k>j\\ k\in D\setminus S}}b_{k}\,e_{k^{-}}.
+\]
+
+若 $k^{-}$ 属于钥匙，则它在钥匙上是行末（因为 $k$ 不属于钥匙），因此是某个 $p\in[1,\ell]$
+的 $j(p)$ 形式。数据 $(*)$ 告诉我们
+
+\[
+e_{k^{-}}=f_{i(p)}-\sum_{k^{\prime}\in B_{S}(p)}a_{p,k^{\prime}}\,e_{k^{\prime}},
+\]
+
+我们可以把这个等式代入 $u(f_{i})$ 的表达式中。对所有相关的 $k$ 这样做之后，得到形如
+
+\[
+u(f_{i})=e_{j^{-}}+\sum_{\substack{k^{\prime}>j^{-}\\ k^{\prime}\notin S}}c_{k^{\prime}}\,e_{k^{\prime}}
++\sum_{p=1}^{\ell}d_{p}f_{i(p)}
+\]
+
+的表达式，其中系数 $c_{k^{\prime}}$ 与 $d_{p}$ 由 $b_{k}$ 和 $(*)$ 决定。这个向量必须属于
+$F$，因此必须是 $M_{F}$ 的行的线性组合。这当且仅当 $M_{F}$ 的第 $i^{\prime}$ 行是
+
+\[
+f_{i^{\prime}}=e_{j^{-}}+\sum_{\substack{k^{\prime}>j^{-}\\ k^{\prime}\notin S}}c_{k^{\prime}}\,e_{k^{\prime}}.
+\]
+
+由此可见，可以在递归中无歧义、无约束地前进。矩阵 $M_{F}$ 完全由数据 $(*)$ 和 $F$ 被
+$u$ 稳定的条件决定。这证明了我们的断言及其推论：$\mathcal{E}_{S}$ 有 $q^{\mathcal{N}(S)}$
+个元素。因此 $E$ 的 $u$ 稳定子空间的总数等于
+
+\[
+a_{\lambda}(q)=\sum_{S\text{ 钥匙}}q^{\mathcal{N}(S)}.
+\]
+
+根据上一问得到的公式，$a_{\lambda}(0)$ 等于包含在 $\lambda$ 的图中且满足
+$\mathcal{N}(S)=0$ 的钥匙 $S$ 的数量。这样的钥匙 $S$ 具有如下形式：存在整数
+$j\in[0,\dim E]$ 使得 $S$ 是编号严格大于 $j$ 的格子的集合。因此
+$a_{\lambda}(0)=\dim E+1$。
+
+$a_{\lambda}(1)$ 则等于包含在 $\lambda$ 的图中的钥匙的数量。而选择一把钥匙就是选择钥匙
+在每行上的“齿”的长度：第一行 $\lambda_{1}+1$ 种选择，第二行 $\lambda_{2}+1$ 种，总共
+$(\lambda_{1}+1)(\lambda_{2}+1)\cdots(\lambda_{\ell}+1)$ 把钥匙。
+
+第一种方法借自 Naohisa Shimomura（下村直久）的文章《A theorem on the fixed point set of
+a unipotent transformation on the flag manifold》，J. Math. Soc. Japan 32 (1980), 55--64。
+
+\textbf{第二种方法.} 在第二种方法中，我们证明：对每个分区 $\mu$，$E$ 中被 $u$ 稳定且限制
+$u|_{F}$ 的类型为 $\mu$ 的向量子空间 $F$ 的数量 $b_{\lambda,\mu}(q)$ 是 $q$ 的整系数正
+多项式。于是只需写
+
+\[
+a_{\lambda}(q)=\sum_{\mu}b_{\lambda,\mu}(q)
+\]
+
+即可回答本题。
+
+引入 $\lambda$ 的共轭分区 $\lambda^{\prime}=(\lambda_{1}^{\prime},\lambda_{2}^{\prime},\dots,\lambda_{\ell^{\prime}}^{\prime})$：
+按定义，
+
+\[
+\ell^{\prime}=\lambda_{1}\quad\text{且}\quad
+\lambda_{j}^{\prime}=\operatorname{Card}\{i\in[1,\ell]\mid\lambda_{i}\geqslant j\}
+\]
+
+对 $j\in[1,\ell^{\prime}]$。换言之，$\lambda$ 的分部 $\lambda_{1},\dots,\lambda_{\ell}$ 是
+$\lambda$ 的图的行长，而 $\lambda^{\prime}$ 的分部 $\lambda_{1}^{\prime},\dots,\lambda_{\ell^{\prime}}^{\prime}$
+是该图的列高。$\lambda^{\prime}$ 的分部给出 $u$ 的迭代核的维数：
+
+\[
+\dim\ker u^{j}=\lambda_{1}^{\prime}+\lambda_{2}^{\prime}+\dots+\lambda_{j}^{\prime}.
+\]
+
+（若对 $j>\ell^{\prime}$ 定义 $\lambda_{j}^{\prime}=0$，则此等式对所有 $j\geqslant 0$ 成立。）
+
+固定第二个分区 $\mu=(\mu_{1},\mu_{2},\dots,\mu_{m})$，记 $\mu^{\prime}=(\mu_{1}^{\prime},\mu_{2}^{\prime},\dots,\mu_{m^{\prime}}^{\prime})$
+为 $\mu$ 的共轭分区。被 $u$ 稳定且限制 $u|_{F}$ 的类型为 $\mu$ 的子空间 $F$ 写成
+
+\[
+\begin{aligned}
+F={}&\operatorname{Vect}\left\{u^{k}(x_{1})\mid k\in[0,\mu_{1}-1]\right\}\\
+&+\operatorname{Vect}\left\{u^{k}(x_{2})\mid k\in[0,\mu_{2}-1]\right\}\\
+&+\dots+\operatorname{Vect}\left\{u^{k}(x_{m})\mid k\in[0,\mu_{m}-1]\right\}
+\end{aligned}
+\]
+
+其中族 $(x_{1},x_{2},\dots,x_{m})$ 使得和 $(‡)$ 是直和，且对每个 $i\in[1,m]$ 有
+$u^{\mu_{i}}(x_{i})=0$ 和 $u^{\mu_{i}-1}(x_{i})\neq 0$。
+
+在假设 $x_{1},\dots,x_{i-1}$ 已选定的情况下，通过计算 $x_{i}$ 的可能性数来数这些族
+$(x_{1},\dots,x_{m})$。我们精确的假设是：对 $j\in[1,i-1]$，
+$x_{j}\in\ker u^{\mu_{j}}\setminus\ker u^{\mu_{j}-1}$，且和
+
+\[
+V=\operatorname{Vect}\left\{u^{k}(x_{1})\mid k\geqslant 0\right\}
++\operatorname{Vect}\left\{u^{k}(x_{2})\mid k\geqslant 0\right\}
++\dots+\operatorname{Vect}\left\{u^{k}(x_{i-1})\mid k\geqslant 0\right\}
+\]
+
+是直和。
+
+\textbf{命题.} 在这些条件下：
+
+\begin{enumerate}
+\item[(a)] 设 $x_{i}$ 为 $\ker u^{\mu_{i}}$ 的元素。要使其满足 $u^{\mu_{i}-1}(x_{i})\neq 0$
+且和 $V+\operatorname{Vect}\left\{u^{k}(x_{i})\mid k\geqslant 0\right\}$ 是直和，当且仅当
+$x_{i}$ 不属于 $\left(\ker u^{\mu_{i}-1}\right)+V$。
+
+\item[(b)] 向量空间 $\left(\ker u^{\mu_{i}}\right)\cap\left(\ker u^{\mu_{i}-1}+V\right)$
+的维数是
+\[
+\lambda_{1}^{\prime}+\lambda_{2}^{\prime}+\dots+\lambda_{\mu_{i}-1}^{\prime}+i-1.
+\]
+\end{enumerate}
+
+\textbf{命题的证明.} \textbf{(a)} 利用 $\mu_{i}$ 小于 $\mu_{1},\mu_{2},\dots,\mu_{i-1}$，
+观察到
+
+\[
+(\ker u)\cap V=\operatorname{Vect}\left\{u^{\mu_{j}-1}(x_{j})\mid j\in[1,i-1]\right\}
+\subset u^{\mu_{i}-1}(V).
+\]
+
+现在，若 $u^{\mu_{i}-1}(x_{i})=0$ 或交 $V\cap\operatorname{Vect}\left\{u^{k}(x_{i})\mid k\geqslant 0\right\}$
+不限于 $\{0\}$，则 $u^{\mu_{i}-1}(x_{i})$ 属于 $V$，因此属于 $(\ker u)\cap V$，因此属于
+$u^{\mu_{i}-1}(V)$，从而 $x_{i}\in\left(\ker u^{\mu_{i}-1}\right)+V$。反之，若
+$x_{i}\in\left(\ker u^{\mu_{i}-1}\right)+V$，则 $u^{\mu_{i}-1}(x_{i})\in V$，因此要么
+$u^{\mu_{i}-1}(x_{i})=0$，要么 $V\cap\operatorname{Vect}\left\{u^{k}(x_{i})\mid k\geqslant 0\right\}\neq\{0\}$。
+
+\textbf{(b)} 向量空间
+
+\[
+\left(\ker u^{\mu_{i}}\right)\cap\left(\ker u^{\mu_{i}-1}+V\right)
+=\left(\ker u^{\mu_{i}-1}\right)+\left(\ker u^{\mu_{i}}\cap V\right)
+\]
+
+的维数是
+
+\[
+\dim\left(\ker u^{\mu_{i}-1}\right)+\dim\left(\ker u^{\mu_{i}}\cap V\right)
+-\dim\left(\ker u^{\mu_{i}-1}\cap V\right).
+\]
+
+利用 $\mu_{i}$ 小于 $\mu_{1},\mu_{2},\dots,\mu_{i-1}$，验证
+
+\[
+\dim\left(\ker u^{\mu_{i}}\cap V\right)-\dim\left(\ker u^{\mu_{i}-1}\cap V\right)=i-1
+\]
+
+（直和 $(‡)$ 的 $i-1$ 项各贡献 $1$）。
+
+回到我们的问题，看到 $x_{i}$ 有
+
+\[
+q^{\lambda_{1}^{\prime}+\lambda_{2}^{\prime}+\dots+\lambda_{\mu_{i}-1}^{\prime}}
+\left(q^{\lambda_{\mu_{i}}^{\prime}}-q^{i-1}\right)
+\]
+
+种选择。整个过程于是给出恰好
+
+\[
+\prod_{i=1}^{m}q^{\lambda_{1}^{\prime}+\lambda_{2}^{\prime}+\dots+\lambda_{\mu_{i}-1}^{\prime}}
+\left(q^{\lambda_{\mu_{i}}^{\prime}}-q^{i-1}\right)
+\]
+
+个满足所加条件的向量族 $(x_{1},\dots,x_{m})$。对每个 $j\geqslant 1$ 把 $\mu_{i}=j$ 的因子
+归并，把这个数重写为
+
+\[
+\prod_{j\geqslant 1}\prod_{i=\mu_{j+1}^{\prime}+1}^{\mu_{j}^{\prime}}
+\left(q^{\lambda_{1}^{\prime}+\lambda_{2}^{\prime}+\dots+\lambda_{j-1}^{\prime}}
+\left(q^{\lambda_{j}^{\prime}}-q^{i-1}\right)\right),
+\]
+
+其中约定 $j>m^{\prime}$ 时 $\mu_{j}^{\prime}=0$。
+
+然而映射 $(x_{1},\dots,x_{m})\mapsto F$ 不是单射：把上面的推理应用于子空间 $F$ 而非空间
+$E$，证明每个 $F$ 包含
+
+\[
+\prod_{j\geqslant 1}\prod_{i=\mu_{j+1}^{\prime}+1}^{\mu_{j}^{\prime}}
+\left(q^{\mu_{1}^{\prime}+\mu_{2}^{\prime}+\dots+\mu_{j-1}^{\prime}}
+\left(q^{\mu_{j}^{\prime}}-q^{i-1}\right)\right)
+\]
+
+个族 $(x_{1},\dots,x_{m})$。应用牧羊人引理（lemme des bergers），推出
+
+\[
+b_{\lambda,\mu}(q)=\prod_{j\geqslant 1}\prod_{i=\mu_{j+1}^{\prime}+1}^{\mu_{j}^{\prime}}
+\frac{q^{\lambda_{1}^{\prime}+\lambda_{2}^{\prime}+\dots+\lambda_{j-1}^{\prime}}
+\left(q^{\lambda_{j}^{\prime}}-q^{i-1}\right)}
+{q^{\mu_{1}^{\prime}+\mu_{2}^{\prime}+\dots+\mu_{j-1}^{\prime}}
+\left(q^{\mu_{j}^{\prime}}-q^{i-1}\right)},
+\]
+
+即
+
+\[
+b_{\lambda,\mu}(q)=\prod_{j\geqslant 1}
+q^{\mu_{j+1}^{\prime}\left(\lambda_{j}^{\prime}-\mu_{j}^{\prime}\right)}
+\binom{\lambda_{j}^{\prime}-\mu_{j+1}^{\prime}}{\mu_{j}^{\prime}-\mu_{j+1}^{\prime}}_{q}.
+\]
+
+而高斯二项式系数是 $q$ 的整系数正多项式；参见例如专为其设立的维基百科页面。因此
+$b_{\lambda,\mu}(q)$ 也是整系数正多项式。
+
+高斯二项式系数在 $q=1$ 处取值即普通二项式系数。$a_{\lambda}(1)$ 所要求的等式于是呈现为
+涉及二项式系数乘积之和的恒等式；这个和来自表达式 $(\dagger)$，对满足每个
+$j\in[1,\ell^{\prime}]$ 都有 $\mu_{j}^{\prime}\in[0,\lambda_{j}^{\prime}]$ 的所有递减序列
+$(\mu_{1}^{\prime},\mu_{2}^{\prime},\dots,\mu_{\ell^{\prime}}^{\prime})$ 求和。这个计算初看
+吓人，但实际上只要从正确的角度入手就非常简单，即先对 $\mu_{1}^{\prime}$ 求和，再对
+$\mu_{2}^{\prime}$ 求和，直到 $\mu_{\ell^{\prime}}^{\prime}$。正式地说，利用牛顿二项式公式，
+对 $i\in[1,\ell^{\prime}]$ 用归纳法验证：对任何 $\mu_{i+1}^{\prime}\in[0,\lambda_{i}^{\prime}]$，
+
+\[
+\sum_{\mu^{\prime}}\prod_{j=1}^{i}\binom{\lambda_{j}^{\prime}-\mu_{j+1}^{\prime}}{\mu_{j}^{\prime}-\mu_{j+1}^{\prime}}
+=\left(\prod_{j=1}^{i-1}(j+1)^{\lambda_{j}^{\prime}-\lambda_{j+1}^{\prime}}\right)
+\times(i+1)^{\lambda_{i}^{\prime}-\mu_{i+1}^{\prime}},
+\]
+
+其中左边和式对满足 $\mu_{1}^{\prime}\geqslant\mu_{2}^{\prime}\geqslant\dots\geqslant\mu_{i}^{\prime}\geqslant\mu_{i+1}^{\prime}$
+且每个 $j\in[1,i]$ 都有 $\mu_{j}^{\prime}\in[0,\lambda_{j}^{\prime}]$ 的序列
+$(\mu_{1}^{\prime},\dots,\mu_{i}^{\prime})$ 求和。$i=\ell^{\prime}$ 且
+$\mu_{\ell^{\prime}+1}^{\prime}=0$ 的特殊情形给出
+
+\[
+a_{\lambda}(1)=\prod_{j\geqslant 1}(j+1)^{\lambda_{j}^{\prime}-\lambda_{j+1}^{\prime}},
+\]
+
+这就是所要求的等式 $a_{\lambda}(1)=(\lambda_{1}+1)(\lambda_{2}+1)\cdots(\lambda_{\ell}+1)$，
+因为 $\lambda_{j}^{\prime}-\lambda_{j+1}^{\prime}$ 是 $\lambda$ 中等于 $j$ 的分部个数。
+关于 $a_{\lambda}(0)$ 值的验证是一个留给读者的小组合练习。
+
+第二种方法的原理出现在 G. A. Miller 的文章《Number of the subgroups of any given abelian
+group》，Proc. Nat. Acad. Sci. 25 (1939), 258--262 中。我们记为 $b_{\lambda,\mu}(q)$ 的数的
+显式公式出现在许多参考文献中，包括 Lynne M. Butler 的著作《Subgroup Lattices and Symmetric
+Functions》，Mem. Amer. Math. Soc. vol. 112, nr. 539 (1994) 和 Thomas Stehling 的文章
+《On computing the number of subgroups of a finite abelian group》，Combinatorica 12 (1992),
+475--479。
+
+\textbf{附加问题.} Frobenius 分解可以把 $E$ 写成循环子空间 $E_{1}\oplus E_{2}\oplus\dots\oplus E_{\ell}$
+的直和，$u|_{E_{i}}$ 的矩阵是多项式 $P_{i}\in\mathbb{K}[X]$ 的友矩阵，且
+$P_{\ell}\mid\dots\mid P_{2}\mid P_{1}$。这些多项式 $P_{i}$ 是 $u$ 的不变因子。
+
+设 $\Pi$ 为 $\mathbb{K}[X]$ 中不可约多项式的集合。对每个 $f\in\Pi$，记 $\lambda(f)$ 为分区
+$(\lambda_{1},\lambda_{2},\dots,\lambda_{\ell})$，其中 $f^{\lambda_{i}}$ 是整除 $P_{i}$ 的
+$f$ 的最大幂。那么可以证明 $u$ 的稳定子空间的数量等于乘积
+
+\[
+\prod_{f\in\Pi}a_{\lambda(f)}\left(q^{\deg(f)}\right).
+\]
+
+（当 $f$ 不整除 $P_{1}$ 时，分区 $\lambda(f)$ 是空的：它的全部分部都化为零。此时
+$a_{\lambda(f)}$ 是恒等于 $1$ 的常数多项式。因此上面的乘积只含有限个非平凡因子。）
+
+证明在于按 $u$ 的特征子空间分解 $E$：
+
+\[
+E=\ker P_{1}(u)=\bigoplus_{f\in\Pi}E_{f}\quad\text{其中}\quad
+E_{f}=\ker f^{\lambda_{1}(f)}(u).
+\]
+
+那么 $E$ 的任何被 $u$ 稳定的向量子空间 $F$ 必然具有 $\bigoplus_{f\in\Pi}F_{f}$ 的形式，其中
+$F_{f}$ 是 $E_{f}$ 中被 $u|_{E_{f}}$ 稳定的子空间：事实上，$F_{f}=F\cap E_{f}$ 是诱导自同态
+$u|_{F}$ 的特征子空间。
+
+还需要理解如何把这些子空间 $F_{f}$ 的计数归结为我们对幂零自同态情形的研究，以便让
+$a_{\lambda(f)}$ 出现。这里至少有三种方法可行。但影片已经够长了，是喊“杀青”的好时机。
+
+\textbf{最终注.} 设 $p$ 为素数。对每个有限阿贝尔 $p$-群 $G$，存在唯一分区
+$\lambda=(\lambda_{1},\lambda_{2},\dots,\lambda_{\ell})$ 使得 $G$ 同构于
+
+\[
+\mathbb{Z}/p^{\lambda_{1}}\mathbb{Z}\times\mathbb{Z}/p^{\lambda_{2}}\mathbb{Z}
+\times\dots\times\mathbb{Z}/p^{\lambda_{\ell}}\mathbb{Z}.
+\]
+
+则 $a_{\lambda}(p)$ 是 $G$ 的子群数。
+
+\section{问题二：分析}
+
+\textit{（命题人：Dominique Malicet，居斯塔夫·埃菲尔大学）}
+
+我们提出关于级数
+
+\[
+\sum_{n\geqslant 1}\frac{1}{n^{1+|\sin(nt)|}}\qquad(t\in\mathbb{R})
+\]
+
+的敛散性问题。这个级数让人想起黎曼级数，但指数在 $1$ 和 $2$ 之间振荡，先验地不易猜测其
+敛散性。目标是在更一般的背景下回答这个问题，其中正弦函数被任意周期函数替代。
+
+研究这类通项用周期函数估值（如 $x\mapsto\sin(xt)$ 和 $x\mapsto\cos(xt)$）表示的级数的
+敛散性往往很微妙。它常常与圆周旋转动力学的精细估计相关。有时级数的敛散性取决于周期的
+算术性质（例如连分数展开）。许多例子中的几个示例：
+
+\begin{itemize}
+\item $\sum_{n\geqslant 1}\dfrac{\sin(nt)}{n}$ 对任何 $t$ 都收敛，这是容易且经典的练习。
+\item Hardy（哈代）和 Littlewood（利特尔伍德）确定了在 $t$ 的哪些精确算术条件下级数
+$\sum_{n\geqslant 1}\frac{\sin(n^{2}t)}{n}$ 收敛（特别是，级数的敛散性取决于 $t$）。
+\item Hardy 和 Littlewood 还证明了：若 $t/2\pi$ 是无理数，则级数
+$\sum_{n\geqslant 1}\frac{\sin(n^{2}t)}{\sqrt{n}}$ 总是发散。
+\item 更近期，已证明级数 $\sum_{n\geqslant 1}\frac{\sin(n^{3}t)}{n}$ 总是收敛。
+\item 对 $\alpha>0$，级数 $\sum_{n\geqslant 1}\dfrac{(-1)^{n}}{n^{\alpha}+\sin(nt)}$
+对 $t\in[0,2\pi]$ 除有限个值外收敛（相当初等的练习），而级数
+$\sum_{n\geqslant 1}\dfrac{(-1)^{n}}{\ln(n)+\sin(nt)}$ 例如对 $t=1$ 借助 $\pi$ 的某些算术
+性质（无理性次数）收敛，但存在不可数多个 $t$ 的值使级数发散。
+\end{itemize}
+
+所提问题不像上面列举的某些例子那样复杂，但确实依赖于序列 $(nt)_{n\in\mathbb{N}}$ 模 $1$
+分布的某些微妙之处。
+
+\subsection*{问题}
+
+给定周期函数 $f:\mathbb{R}\to\mathbb{R}$，考虑级数
+
+\[
+\sum_{n\geqslant 1}\frac{1}{n^{1+f(n)}}.
+\]
+
+\begin{enumerate}
+\item[(a)] 假设 $f$ 是 Lipschitz（利普希茨）的且满足 $f(0)=0$。研究级数的敛散性。
+\item[(b)] 假设 $f$ 是 Lipschitz 的，在某点（不一定是 $0$）取零，且周期是无理数。研究级数
+的敛散性。
+\item[(c)] 设 $\alpha<1$。对 $t>0$ 置 $f(x)=|\sin(2\pi tx)|^{\alpha}$。证明：存在至少一个
+无理数 $t$ 使级数发散，且至少一个无理数 $t$ 使级数收敛。
+\end{enumerate}
+
+\subsection*{解答}
+
+\textbf{问题 1.} 我们将证明级数总是发散。设 $T$ 为 $f$ 的周期，$L$ 为它的 Lipschitz 常数。
+对任何实数 $x$，记 $r(x)$ 为 $x$ 模 $T$ 在 $[-T/2,T/2]$ 中的代表元。相当明显，困难的情形是
+$T$ 无理且 $f$ 非负（但我们这里提出的方法不需要区分情形）。有多种方法证明级数发散，事实上
+参赛队伍提出了几种不同且正确的方法。这些方法都基于同一个想法：充分精细且定量地证明存在许多
+整数 $n$ 使得 $r(n)$ 的代表元充分接近 $0$，从而指数 $1+f(n)$ 接近 $1$。
+
+先从一个引理开始：
+
+\textbf{引理 1.} 对任何 $n\in\mathbb{N}$ 和任何 $\varepsilon\in]0,\frac{1}{2}]$，存在 $n$ 个
+不同的正整数 $p_{1},\dots,p_{n}$ 满足 $p_{i}\leqslant\dfrac{n}{\varepsilon}$ 且
+$|r(p_{i})|\leqslant 2T\varepsilon$。
+
+\textbf{证明.} 把 $[-T/2,T/2]$ 分成 $N=\left[\frac{1}{\varepsilon}\right]$ 个长度为
+$\frac{T}{N}\leqslant 2T\varepsilon$ 的区间。在 $Nn+1$ 个数 $0,1,\dots,Nn$ 中，由推广的抽屉
+原理可以找到 $n+1$ 个数 $m_{0}<m_{1}<\dots<m_{n}$ 使得 $r(m_{0}),\dots,r(m_{n})$ 在同一个
+区间内。于是令 $p_{k}=m_{k}-m_{0}$（$k=1,\dots,n$），有 $|r(p_{k})|\leqslant 2T\varepsilon$
+且 $p_{k}\leqslant nN\leqslant\dfrac{n}{\varepsilon}$。
+
+现在设 $(\varepsilon_{k})_{k\in\mathbb{N}}$ 为 $]0,\frac{1}{2}]$ 中的实数序列。递归定义序列
+$(n_{k})_{k\geqslant 1}$：一旦 $n_{1},\dots,n_{k-1}$ 已定义，借助引理选择与
+$n_{1},\dots,n_{k-1}$ 不同的整数 $n_{k}$ 满足 $n_{k}\leqslant\dfrac{k}{\varepsilon_{k}}$ 且
+$r(n_{k})\leqslant 2T\varepsilon_{k}$。这样得到两两不同的整数序列 $(n_{k})_{k\geqslant 1}$，
+一方面满足
+
+\[
+\forall k\geqslant 1,\quad n_{k}\leqslant\frac{k}{\varepsilon_{k}},
+\]
+
+另一方面满足
+
+\[
+\forall k\geqslant 1,\quad f(n_{k})=f(r(n_{k}))\leqslant C\varepsilon_{k}
+\]
+
+其中 $C=2TL$。因此可以把要研究的和式如下下界：
+
+\[
+\sum_{n=1}^{+\infty}\frac{1}{n^{1+f(n)}}
+\geqslant\sum_{k=1}^{+\infty}\frac{1}{n_{k}^{1+f(n_{k})}}
+\geqslant\sum_{k=1}^{+\infty}\left(\frac{\varepsilon_{k}}{k}\right)^{1+C\varepsilon_{k}}.
+\]
+
+选择 $\varepsilon_{k}=\dfrac{1}{\ln(k)}$（对 $k\geqslant 8$，使得 $\varepsilon_{k}\in]0,\frac{1}{2}]$），
+例如 $\varepsilon_{k}=\frac{1}{2}$ 对 $k<8$。于是当 $k$ 趋于 $+\infty$ 时，
+
+\[
+\left(\frac{\varepsilon_{k}}{k}\right)^{1+C\varepsilon_{k}}
+=\frac{1}{\left(k\ln(k)\right)^{1+\frac{C}{\ln(k)}}}
+\sim\frac{e^{-C}}{k\ln(k)},
+\]
+
+最后这个项是发散级数的通项，因此
+$\sum_{k=1}^{+\infty}\left(\frac{\varepsilon_{k}}{k}\right)^{1+C\varepsilon_{k}}=+\infty$，
+从而
+
+\[
+\sum_{n=1}^{+\infty}\frac{1}{n^{1+f(n)}}=+\infty.
+\]
+
+\textbf{问题 2.} 我们将再次证明级数总是发散。想法相同：若记 $x$ 为 $f$ 取零的点，要证明
+存在足够多的整数 $n$ 使得 $r(n-x)$ 接近 $0$，从而指数 $1+f(n)$ 接近 $1$。但当 $x$ 非零时这
+更难量化，因为抽屉原理不再够用。这里 $T$ 的无理性将起重要作用，否则结论不成立（例如
+$f(x)=\cos\left(\frac{2\pi x}{3}\right)$）。
+
+沿用前面的记号，证明一个新引理：
+
+\textbf{引理 2.} 存在集合 $E\subset]0,\frac{1}{2}[$ 在 $0$ 处聚点，使得对任何 $\varepsilon\in E$
+和任何实数 $x$，存在正整数 $m$ 满足 $m\leqslant\dfrac{1}{\varepsilon}$ 且
+$|r(m-x)|\leqslant 2T\varepsilon$。
+
+\textbf{证明.} 由于 $\frac{1}{T}$ 是无理数，由 Dirichlet（狄利克雷）丢番图逼近引理，存在趋于
+$\frac{1}{T}$ 的有理数序列，将其写成 $\frac{p}{q}$ 形式（$p\wedge q=1$），有
+$\left|\frac{1}{T}-\frac{p}{q}\right|\leqslant\frac{1}{q^{2}}$。于是对任何整数 $m\leqslant q$，
+$\left|m-\frac{mp}{q}T\right|\leqslant\frac{T}{q}$。若 $x$ 是任何实数，可以找到整数 $a$ 使得
+$\left|\frac{a}{q}T-x\right|\leqslant\frac{T}{q}$，再找到 $m\leqslant q$ 使得
+$mp\equiv a\pmod{q}$。于是得到 $|r(m-x)|\leqslant\frac{2T}{q}$。这给出对特殊数
+$\varepsilon=\frac{1}{q}$ 的所要结果。但 $q$ 可以任意大，因此得到在 $0$ 处聚点的数集。
+
+固定引理给出的集合 $E$。把该引理与引理 1 结合，推出下面的引理：
+
+\textbf{引理 3.} 对任何 $n\in\mathbb{N}$、任何 $\varepsilon\in E$ 和任何实数 $x$，存在 $n$ 个
+不同的正整数 $p_{1},\dots,p_{n}$ 满足 $p_{i}\leqslant\dfrac{n+2}{\varepsilon}$ 且
+$0<|r(p_{i}-x)|\leqslant 4T\varepsilon$。
+
+\textbf{证明.} 取 $p_{i}=m+p_{i}^{\prime}$，其中 $m$ 由引理 2 给出，$p_{1}^{\prime},\dots,p_{n+1}^{\prime}$
+由引理 1 给出。有 $p_{i}\leqslant\dfrac{n+2}{\varepsilon}$ 且 $|r(p_{i}-x)|\leqslant 4T\varepsilon$。
+此外，至多存在一个整数 $p_{i}$ 使得 $r(p_{i}-x)=0$（因为 $T$ 无理），必要时把这个整数排除。
+必要时重新编号，得到满足所需性质的 $n$ 个数 $p_{1},\dots,p_{n}$。
+
+现在可以证明级数发散。设 $x$ 为 $f$ 取零的点。设 $\varepsilon\in E$。置
+
+\[
+A_{\varepsilon}=\{n\in\mathbb{N},\;0<|r(n-x)|\leqslant 4T\varepsilon\}.
+\]
+
+递归构造序列 $(n_{k})_{k\geqslant 1}$：若 $n_{1},\dots,n_{k-1}$ 已定义，借助引理 3 选择与
+$n_{1},\dots,n_{k-1}$ 不同的整数 $n_{k}$ 满足 $n_{k}\leqslant\dfrac{k+2}{\varepsilon}$ 且
+$0<|r(n_{k}-x)|\leqslant 4T\varepsilon$。这蕴含
+
+\[
+\forall k\geqslant 1,\quad f(n_{k})=f(n_{k})-f(x)\leqslant L|r(n_{k}-x)|\leqslant C\varepsilon
+\]
+
+其中 $C=4TL$。于是得到下界：
+
+\[
+\sum_{n\in A_{\varepsilon}}\frac{1}{n^{1+f(n)}}
+\geqslant\sum_{k=1}^{+\infty}\left(\frac{\varepsilon}{k+2}\right)^{1+C\varepsilon}
+\geqslant\int_{3}^{+\infty}\left(\frac{\varepsilon}{t}\right)^{1+C\varepsilon}dt
+=\frac{1}{C}\left(\frac{\varepsilon}{3}\right)^{C\varepsilon}.
+\]
+
+当 $\varepsilon$ 趋于 $0$ 时，右边趋于一个严格正的常数。但若和
+$\sum_{n=1}^{+\infty}\frac{1}{n^{1+f(n)}}$ 有限，由控制收敛推出
+
+\[
+\sum_{n\in A_{\varepsilon}}\frac{1}{n^{1+f(n)}}
+=\sum_{n=1}^{+\infty}\chi_{A_{\varepsilon}}(n)\frac{1}{n^{1+f(n)}}
+\]
+
+当 $\varepsilon$ 趋于 $0$ 时趋于 $0$。这是矛盾，因此级数发散。
+
+\textbf{问题 3.} 这里我们提出一种非构造性的方法回答问题。不过，也可以（虽然稍更技术性）
+显式定义满足问题的实数 $t$，几支队伍做到了。
+
+置
+
+\[
+S(t)=\sum_{n=1}^{\infty}\frac{1}{n^{1+|\sin(2\pi tn)|^{\alpha}}},\qquad
+A=\{S=+\infty\}.
+\]
+
+若 $t=\frac{p}{q}$ 是有理数，则当 $n$ 是 $q$ 的倍数时 $|\sin(2\pi tn)|^{\alpha}=0$，因此推出
+$S(t)=+\infty$，所以 $\mathbb{Q}\subset A$。此外，对任何 $k\in\mathbb{N}$，集合 $\{S>k\}$
+是开集，因此 $A$ 是 $G_{\delta}$ 集。但由 Baire（贝尔）引理，$\mathbb{Q}$ 不是 $G_{\delta}$
+集（经典结论）。因此 $A$ 含有无理数。
+
+另一方面，
+
+\[
+\begin{array}{l}
+\int_{0}^{1}S(t)\,dt=\sum_{n=1}^{+\infty}\int_{0}^{1}\frac{1}{n^{1+|\sin(2\pi tn)|^{\alpha}}}\,dt\\
+\qquad=\sum_{n=1}^{+\infty}\int_{0}^{1}\frac{1}{n^{1+|\sin(2\pi s)|^{\alpha}}}\,ds
+\leqslant 1+\int_{0}^{1}\frac{1}{|\sin(2\pi s)|^{\alpha}}\,ds
+\end{array}
+\]
+
+（最后一个不等式例如由级数—积分比较得到）。由于最后这个积分有限，推出 $S(t)<+\infty$ 对
+$[0,1]$ 中几乎所有 $t$ 成立。因此 $A^{c}$ 在 $[0,1]$ 中零测，故含有无理数。
+
+\section{问题三：算术}
+
+\textit{（命题人：Jean-Paul Allouche，索邦大学）}
+
+\textbf{记号：} 设 $\varphi$ 为欧拉函数：对整数 $k\geqslant 1$，$\varphi(k)$ 是区间 $[1,k]$
+中与 $k$ 互素的整数个数。
+
+设 $r$ 为大于 $1$ 的奇数，$\mathfrak{o}_{2}(r)$ 为 $2$ 模 $r$ 的乘法阶，即满足
+$2^{\ell}\equiv 1\pmod{r}$ 的最小整数 $\ell>0$。
+
+若 $a$ 和 $b$ 是两个整数 $\geqslant 1$，记 $\gcd(a,b)$ 为它们的最大公约数。还约定：若 $b$
+非零，$\gcd(0,b)=b$。
+
+记 $\operatorname{Card}A$ 或 $|A|$ 为有限集合 $A$ 的元素个数：
+$\operatorname{Card}A=|A|=\sum_{k\in A}1$。
+
+\begin{enumerate}
+\item 证明：对任何整数 $n\geqslant 0$，
+\[
+\sum_{\substack{d\mid 2n+1\\ d\neq 1}}\frac{\varphi(d)}{\mathfrak{o}_{2}(d)}
+=\left(\frac{1}{\mathfrak{o}_{2}(2n+1)}\sum_{j=0}^{\mathfrak{o}_{2}(2n+1)-1}
+\gcd\left(2^{j}-1,2n+1\right)\right)-1.
+\]
+\item 记 $(e_{1},e_{2},\dots,e_{2n})$ 为 $\mathbb{R}^{2n}$ 的标准基。设 $f$ 为
+$\mathbb{R}^{2n}$ 的自同态，定义为：
+\[
+f(e_{j}):=\begin{cases}
+e_{2j} & \text{若 }1\leqslant j\leqslant n;\\
+e_{2j-(2n+1)} & \text{若 }n+1\leqslant j\leqslant 2n.
+\end{cases}
+\]
+证明 $f$ 的特征多项式等于
+\[
+\prod_{\substack{d\mid 2n+1\\ d\neq 1}}\left(X^{\mathfrak{o}_{2}(d)}-1\right)^{\varphi(d)/\mathfrak{o}_{2}(d)}.
+\]
+\item 记 $\log$ 为自然对数。证明
+\[
+\sum_{\substack{d\mid 2n+1\\ d\neq 1}}\frac{\varphi(d)}{\mathfrak{o}_{2}(d)}
+=O\left(\frac{n}{\log n}\right).
+\]
+\end{enumerate}
+\subsection*{解答}
+
+\textbf{问题 1.} 我们将给出两种证明。
+
+\textbf{a) 「算术」证明.} 对 $n\geqslant 1$，定义量 $U(n)$：
+
+\[
+U(n):=\sum_{1\leqslant x\leqslant 2n}A(x),\qquad
+A(x):=\operatorname{Card}\{j\in[0,\mathfrak{o}_{2}(2n+1)-1]:(2^{j}-1)x\equiv 0\pmod{2n+1}\}.
+\]
+
+这个和的每一项都可以写成下面的形式：
+
+\[
+\begin{array}{l}
+A(x)=\operatorname{Card}\left\{j\in[0,\mathfrak{o}_{2}(2n+1)-1]:(2^{j}-1)x'\equiv 0\pmod{\frac{2n+1}{\gcd(x,2n+1)}}\right\}\\
+\qquad\text{其中 }x':=\frac{x}{\gcd(x,2n+1)}\\
+=\operatorname{Card}\left\{j\in[0,\mathfrak{o}_{2}(2n+1)-1]:(2^{j}-1)\equiv 0\pmod{\frac{2n+1}{\gcd(x,2n+1)}}\right\}\\
+\qquad\text{因为 }\gcd\left(x',\frac{2n+1}{\gcd(x,2n+1)}\right)=1\\
+=\operatorname{Card}\left\{j\in[0,\mathfrak{o}_{2}(2n+1)-1]:j\text{ 是 }\mathfrak{o}_{2}\left(\frac{2n+1}{\gcd(x,2n+1)}\right)\text{ 的倍数}\right\}\\
+=\frac{\mathfrak{o}_{2}(2n+1)}{\mathfrak{o}_{2}\left(\frac{2n+1}{\gcd(x,2n+1)}\right)}.
+\end{array}
+\]
+
+（若较真，容易验证 $\mathfrak{o}_{2}\!\left(\frac{2n+1}{\gcd(x,2n+1)}\right)$ 整除 $\mathfrak{o}_{2}(2n+1)$。）
+
+于是注意到 $x\in[1,2n]\Longrightarrow\gcd(x,2n+1)<2n+1$，得
+
+\[
+\begin{array}{l}
+\frac{U(n)}{\mathfrak{o}_{2}(2n+1)}
+=\sum_{1\leqslant x\leqslant 2n}\frac{1}{\mathfrak{o}_{2}\!\left(\frac{2n+1}{\gcd(x,2n+1)}\right)}
+=\sum_{\substack{d\mid 2n+1\\ d\neq 2n+1}}\ \sum_{\substack{1\leqslant x\leqslant 2n\\ \gcd(x,2n+1)=d}}\frac{1}{\mathfrak{o}_{2}\!\left(\frac{2n+1}{d}\right)}\\
+=\sum_{\substack{d\mid 2n+1\\ d\neq 2n+1}}\frac{1}{\mathfrak{o}_{2}\!\left(\frac{2n+1}{d}\right)}\sum_{\substack{1\leqslant x<2n+1\\ \gcd(x,2n+1)=d}}1
+=\sum_{\substack{d\mid 2n+1\\ d\neq 2n+1}}\frac{1}{\mathfrak{o}_{2}\!\left(\frac{2n+1}{d}\right)}\sum_{\substack{1\leqslant x'<(2n+1)/d\\ \gcd(x',(2n+1)/d)=1}}1\\
+=\sum_{\substack{d\mid 2n+1\\ d\neq 2n+1}}\frac{\varphi\!\left(\frac{2n+1}{d}\right)}{\mathfrak{o}_{2}\!\left(\frac{2n+1}{d}\right)}
+\end{array}
+\]
+
+（最后一个等号作了换指标 $x'=x/d$）。再作换指标 $e=(2n+1)/d$，得
+
+\[
+\frac{U(n)}{\mathfrak{o}_{2}(2n+1)}=\sum_{\substack{e\mid 2n+1\\ e\neq 1}}\frac{\varphi(e)}{\mathfrak{o}_{2}(e)}.\tag{1}
+\]
+
+但我们也可以用另一种方式计算 $U(n)$。事实上显然：
+
+\[
+U(n)=\operatorname{Card}\{(j,x)\in[0,\mathfrak{o}_{2}(2n+1)-1]\times[1,2n]:(2^{j}-1)x\equiv 0\pmod{2n+1}\},
+\]
+
+因此
+
+\[
+U(n)=\sum_{j=0}^{\mathfrak{o}_{2}(2n+1)-1}\operatorname{Card}\{x\in[1,2n]:(2^{j}-1)x\equiv 0\pmod{2n+1}\}.\tag{2}
+\]
+
+对区间 $[0,\mathfrak{o}_{2}(2n+1)-1]$ 中固定的 $j$，设 $d:=\gcd(2^{j}-1,2n+1)$。同余
+$(2^{j}-1)x\equiv 0\pmod{2n+1}$（$x\in[1,2n]$）蕴含
+$\frac{2^{j}-1}{d}x\equiv 0\pmod{\frac{2n+1}{d}}$，因此 $x\equiv 0\pmod{\frac{2n+1}{d}}$，
+因为 $\frac{2^{j}-1}{d}$ 与 $\frac{2n+1}{d}$ 互素。$x$ 是 $\frac{2n+1}{d}$ 的倍数且满足
+$x\in[1,2n]=[1,2n+1[$，因此存在整数 $\lambda\in[1,d[$ 使得 $x=\lambda\frac{2n+1}{d}$。
+
+反过来，若 $x=\lambda\frac{2n+1}{d}$，其中 $\lambda\in[1,d-1]$，则 $x\in[1,2n+1]=[1,2n]$，且
+
+\[
+(2^{j}-1)x=(2^{j}-1)\lambda\frac{2n+1}{d}=\frac{2^{j}-1}{d}\lambda(2n+1)\equiv 0\pmod{2n+1}.
+\]
+
+总之：
+
+\[
+\begin{aligned}
+\operatorname{Card}\{x\in[1,2n]:(2^{j}-1)x\equiv 0\pmod{2n+1}\}
+&=\operatorname{Card}\{\lambda\in[1,d-1]\}\\
+&=d-1=\gcd(2^{j}-1,2n+1)-1,
+\end{aligned}
+\]
+
+从而利用等式 (2)：
+
+\[
+\frac{U(n)}{\mathfrak{o}_{2}(2n+1)}
+=\frac{1}{\mathfrak{o}_{2}(2n+1)}\left(\sum_{j=0}^{\mathfrak{o}_{2}(2n+1)-1}\gcd(2^{j}-1,2n+1)\right)-1.\tag{3}
+\]
+
+比较等式 (1) 与 (3) 即得所证结果。
+
+\textbf{b) 代数证明.} 设 $m:=2n+1$。要证的等式是
+
+\[
+\sum_{d\mid m}\varphi(d)\frac{\mathfrak{o}_{2}(m)}{\mathfrak{o}_{2}(d)}
+=\sum_{j=0}^{\mathfrak{o}_{2}(m)-1}\gcd(2^{j}-1,m).\tag{4}
+\]
+
+由于 $m$ 是奇数，$2$ 属于群 $(\mathbb{Z}/m\mathbb{Z})^{\times}$（$\mathbb{Z}/m\mathbb{Z}$ 的可逆元群）。记 $\langle 2\rangle_{m}$ 为 $(\mathbb{Z}/m\mathbb{Z})^{\times}$ 中由 $2$ 生成的子群：它是 $\mathfrak{o}_{2}(m)$ 阶群。
+
+设 $d$ 是 $m$ 的因子。存在唯一的环同态 $\mathbb{Z}/m\mathbb{Z}\to\mathbb{Z}/d\mathbb{Z}$。这个同态是满射，其核是理想 $d\mathbb{Z}/m\mathbb{Z}$。由它诱导的群同态 $(\mathbb{Z}/m\mathbb{Z})^{\times}\to(\mathbb{Z}/d\mathbb{Z})^{\times}$ 把 $\langle 2\rangle_{m}$ 映到 $\langle 2\rangle_{d}$。因此 $\langle 2\rangle_{d}$ 是 $\langle 2\rangle_{m}$ 除以子群
+$\{y\in\langle 2\rangle_{m}:y\equiv 1\pmod d\}$ 的商。Lagrange（拉格朗日）定理告诉我们，(4) 的左端等于
+
+\[
+\sum_{d\mid m}\varphi(d)\frac{|\langle 2\rangle_{m}|}{|\langle 2\rangle_{d}|}
+=\sum_{d\mid m}\varphi(d)\times|\{y\in\langle 2\rangle_{m}:y\equiv 1\pmod d\}|.
+\]
+
+我们可以把该等式的右端写成
+
+\[
+\begin{array}{l}
+\sum_{d\mid m}\varphi(d)\times|\{j\in[0,\mathfrak{o}_{2}(m)-1]:d\mid(2^{j}-1)\}|
+=\sum_{0\leqslant j\leqslant\mathfrak{o}_{2}(m)-1}\ \sum_{\substack{d\mid m\\ d\mid 2^{j}-1}}\varphi(d)\\
+=\sum_{0\leqslant j\leqslant\mathfrak{o}_{2}(m)-1}\ \sum_{d\mid\gcd(2^{j}-1,m)}\varphi(d).
+\end{array}
+\]
+
+Euler（欧拉）公式 $\sum_{d\mid k}\varphi(d)=k$ 给出所要结果。$\square$
+
+\textbf{注记.} 这里证明的等式最初来自对置换 $\sigma$（$[1,2n]$ 上的）的循环分解中循环个数的两种不同计算，其中
+
+\[
+\sigma:=\begin{pmatrix}
+1 & 2 & \cdots & n & n+1 & n+2 & \cdots & 2n\\
+2 & 4 & \cdots & 2n & 1 & 3 & \cdots & 2n-1
+\end{pmatrix}.
+\]
+
+还可以看到这些量给出映射“模 $(2n+1)$ 加倍”，即 $x\mapsto 2x$，在
+$\mathbb{Z}/(2n+1)\mathbb{Z}\setminus\{0\}$ 上的轨道数。它们还给出（加 $1$ 后）多项式
+$Z^{2n+1}-1$ 在二元域 $\mathbb{F}_{2}$ 上的不可约因子个数。
+
+\textbf{问题 2.} 为证明关于 $f$ 的特征多项式的断言，像上面的注记那样考虑 $[1,2n]$ 上的置换 $\sigma$：
+
+\[
+\sigma:=\begin{pmatrix}
+1 & 2 & \cdots & n & n+1 & n+2 & \cdots & 2n\\
+2 & 4 & \cdots & 2n & 1 & 3 & \cdots & 2n-1
+\end{pmatrix}.
+\]
+
+显然，对任何 $j\in[1,2n]$，有 $\sigma(j)\equiv 2j\pmod{2n+1}$，且 $f(e_{j})=e_{\sigma(j)}$。关于置换矩阵（这里是在 $\mathbb{R}^{2n}$ 标准基下与 $f$ 关联的矩阵）特征多项式的一个经典结果给出：
+
+\[
+\det(X\operatorname{Id}-f)=\prod_{1\leqslant k\leqslant n}\left(X^{k}-1\right)^{c_{k}},
+\]
+
+其中 $c_{k}$ 是 $\sigma$ 分解为循环乘积时长度为 $k$ 的循环个数（要重新证明这个结果，只需按 $\sigma$ 的循环重排 $(e_{j})$：从 $e_{1},e_{\sigma(1)},e_{\sigma^{2}(1)},\dots,e_{\sigma^{t}(1)}$ 开始，其中 $t$ 是含 $1$ 的循环的长度，然后在 $e_{\sigma^{t}(1)}$ 之后选择尚未用过的向量 $e_{\ell}$，等等）。而 $j$ 在 $\sigma$ 下的轨道基数为 $\mathfrak{o}_{2}\!\left(\frac{2n+1}{\gcd(j,2n+1)}\right)$，因此 $\sigma$ 的循环分解中的循环长度为 $\mathfrak{o}_{2}\!\left(\frac{2n+1}{d}\right)$，其中 $d$ 整除 $2n+1$ 且 $d\neq 2n+1$（因为 $\sigma$ 没有不动点）。
+
+此外，对这样的 $d$，长度为 $\mathfrak{o}_{2}\!\left(\frac{2n+1}{d}\right)$ 的循环个数是
+$\varphi\!\left(\frac{2n+1}{d}\right)\big/\mathfrak{o}_{2}\!\left(\frac{2n+1}{d}\right)$。于是
+
+\[
+\det(X\operatorname{Id}-f)=\prod_{\substack{d\mid 2n+1\\ d\neq 2n+1}}
+\left(X^{\mathfrak{o}_{2}((2n+1)/d)}-1\right)^{\varphi((2n+1)/d)/\mathfrak{o}_{2}((2n+1)/d)},
+\]
+
+再作换指标 $d'=\frac{2n+1}{d}$，得
+
+\[
+\det(X\operatorname{Id}-f)=\prod_{\substack{d\mid 2n+1\\ d\neq 1}}
+\left(X^{\mathfrak{o}_{2}(d)}-1\right)^{\varphi(d)/\mathfrak{o}_{2}(d)}.
+\]
+
+\textbf{问题 3.} 为证明第 3 问，我们把和式按 $2n+1$ 的“小”因子与“大”因子切分。更确切地说，对
+某个稍后选取的“小”$\alpha>0$，按因子 $\leqslant(2n+1)^{\alpha}$ 与 $>(2n+1)^{\alpha}$ 分界。记
+
+\[
+\sum_{\substack{d\mid 2n+1\\ d\neq 1}}\frac{\varphi(d)}{\mathfrak{o}_{2}(d)}=S_{1}(n)+S_{2}(n),
+\]
+
+其中
+
+\[
+S_{1}(n):=\sum_{\substack{d\mid 2n+1\\ d\neq 1,\ d\leqslant(2n+1)^{\alpha}}}\frac{\varphi(d)}{\mathfrak{o}_{2}(d)}
+\]
+
+且
+
+\[
+S_{2}(n):=\sum_{\substack{d\mid 2n+1\\ d>(2n+1)^{\alpha}}}\frac{\varphi(d)}{\mathfrak{o}_{2}(d)}.
+\]
+
+对 $S_{1}$，把 $\mathfrak{o}_{2}(d)$ 下界为 $1$，并注意到对 $d\leqslant(2n+1)^{\alpha}$，有
+$\varphi(d)\leqslant d\leqslant(2n+1)^{\alpha}$。由此
+
+\[
+S_{1}(n)\leqslant(2n+1)^{\alpha}\sum_{\substack{d\mid 2n+1\\ d\neq 1,\ d\leqslant(2n+1)^{\alpha}}}1
+\leqslant(2n+1)^{\alpha}\operatorname{Card}\{d:d\mid 2n+1\}.
+\]
+
+而一个整数的因子个数满足不等式
+
+\[
+\operatorname{Card}\{d:d\mid m\}\leqslant 2\sqrt{m}
+\]
+
+（把 $m$ 的因子两两配对，$d$ 与 $m/d$）。总之
+
+\[
+S_{1}(n)\leqslant 2(2n+1)^{\alpha+1/2}=O\left(n^{\alpha+1/2}\right)
+=O\left(\frac{n}{\log n}\right)\qquad\text{当 }\alpha<\frac{1}{2}.
+\]
+
+对和式 $S_{2}$，注意到若 $2^{k}\equiv 1\pmod d$ 且 $k\neq 0$、$d\neq 1$，则 $2^{k}\geqslant d+1$，
+因此 $k\geqslant\frac{\log(d+1)}{\log 2}$。所以，对出现在和式 $S_{2}$ 中的 $d$，有
+
+\[
+\mathfrak{o}_{2}(d)\geqslant\frac{\log(d+1)}{\log 2}
+\geqslant\frac{\log(2n+1)}{\alpha\log 2}.
+\]
+
+由此推出
+
+\[
+\begin{aligned}
+S_{2}(n)&\leqslant\left(\sum_{\substack{d\mid 2n+1\\ d>(2n+1)^{\alpha}}}\varphi(d)\right)O(1/\log n)\\
+&\leqslant\left(\sum_{d\mid 2n+1}\varphi(d)\right)O(1/\log n)
+=(2n+1)O(1/\log n)=O(n/\log n).
+\end{aligned}
+\]
+
+于是 $S_{2}(n)=O(n/\log n)$。剩下的只需证明：对任意整数 $m\geqslant 1$，有
+$\sum_{d\mid m}\varphi(d)=m$。为建立这个等式，可以如下进行：
+
+\[
+m=\sum_{1\leqslant k\leqslant m}1
+=\sum_{d\mid m}\ \sum_{\substack{1\leqslant k\leqslant m\\ \gcd(k,m)=d}}1
+=\sum_{d\mid m}\ \sum_{\substack{1\leqslant k'\leqslant m/d\\ \gcd(k',m/d)=1}}1
+=\sum_{d\mid m}\varphi(m/d)
+=\sum_{d'\mid m}\varphi(d'),
+\]
+
+其中最后一个和式由换指标 $d'=m/d$ 从倒数第二个和式得到。$\square$
+
+\section{问题四：组合}
+
+\textit{（命题人：Lingmin Liao，巴黎东克雷泰伊大学）}
+
+我们希望按下述规则把网格 $\mathbb{Z}^{2}$ 染成蓝色和红色：不能同时把两个点 $(x,y)$ 和
+$(2x,2y)$ 染成红色。对 $n\in\mathbb{N}$，$n\geqslant 1$，记 $X_{n}$ 为给
+$\mathbb{Z}^{2}\cap[-n,n]^{2}$ 中所有点染色的方式数。证明数列 $\frac{1}{n^{2}}\log X_{n}$
+收敛并计算其极限。
+
+\subsection*{解答}
+
+\textbf{1. $\mathbb{Z}^{2}\cap[-n,n]^{2}$ 的分划.} 根据染色规则，考虑
+$\mathbb{Z}^{2}\cap[-n,n]^{2}$ 的一个分划。设
+
+\[
+\mathcal{B}_{n}:=\left\{(i,j)\in\mathbb{Z}^{2}\cap[-n,n]^{2}:2\nmid i\ \text{或}\ 2\nmid j\right\}.
+\]
+
+那么
+
+\[
+\mathbb{Z}^{2}\cap[-n,n]^{2}=\{(0,0)\}\cup\bigsqcup_{(i,j)\in\mathcal{B}_{n}}\mathcal{N}(i,j),
+\]
+
+其中
+
+\[
+\mathcal{N}(i,j):=\left\{(2^{k}i,2^{k}j):k\geqslant 0\ \text{且}\ -n\leqslant 2^{k}i\leqslant n,\ -n\leqslant 2^{k}j\leqslant n\right\}.
+\]
+
+注意，对不同的 $(i,j),(i',j')\in\mathcal{B}_{n}$，$\mathcal{N}(i,j)$ 的染色方法不涉及
+$\mathcal{N}(i',j')$ 的染色。因此，若我们能计算给 $\mathcal{N}(i,j)$ 染色的方式数
+$N(i,j)$，则
+
+\[
+X_{n}=2\cdot\prod_{(i,j)\in\mathcal{B}_{n}}N(i,j),
+\]
+
+其中因子 $2$ 来自给点 $(0,0)$ 染色有两种方式。
+
+对每个 $(i,j)\in\mathcal{B}_{n}$，记
+
+\[
+\ell(i,j)=\max\left\{k\geqslant 1:-n\leqslant 2^{k-1}i\leqslant n,\ -n\leqslant 2^{k-1}j\leqslant n\right\}.
+\]
+
+我们将在下一步看到 $N(i,j)$ 只依赖于 $\ell(i,j)$。确切地说，若 $\ell(i,j)=m\geqslant 1$，
+则 $N(i,j)=F_{m}$，其中 $(F_{m})$ 是由
+
+\[
+F_{1}=2,\qquad F_{2}=3,\qquad F_{m+2}=F_{m+1}+F_{m}\quad(\forall m\geqslant 1)
+\]
+
+定义的 Fibonacci（斐波那契）数列。
+
+因此我们把具有相同 $\ell$ 值的点 $(i,j)$ 分组：
+
+\[
+\mathbb{Z}^{2}\cap[-n,n]^{2}=\{(0,0)\}\cup
+\bigsqcup_{m=1}^{\lfloor\log_{2}n\rfloor+1}\ \bigsqcup_{(i,j)\in\mathcal{B}_{n},\ \ell(i,j)=m}\mathcal{N}(i,j).
+\]
+
+记 $K_{n,m}$ 为集合 $\{(i,j)\in\mathcal{B}_{n},\ \ell(i,j)=m\}$ 的基数。则
+
+\[
+X_{n}=2\cdot\prod_{m=1}^{\lfloor\log_{2}n\rfloor+1}F_{m}^{K_{n,m}}.
+\]
+
+\textbf{2. 对 $N(i,j)$ 的计数.} 我们将证明若 $\ell(i,j)=m\geqslant 1$，则 $N(i,j)=F_{m}$。事实上，
+我们计算给点
+
+\[
+(i,j),\ (2i,2j),\ (2^{2}i,2^{2}j),\ \dots,\ (2^{m-1}i,2^{m-1}j)
+\]
+
+染色的方式数，规则是上表中不能有两个连续的点同时染成红色。
+
+对 $m$ 用归纳法。若 $m=1$，显然给唯一的点 $(i,j)$ 染色有两种方式，故 $N(i,j)=F_{1}$。若
+$m=2$，给两个点 $(i,j)$ 和 $(2i,2j)$ 染色有三种方式，因为必须排除 $(i,j)$ 与 $(2i,2j)$
+同时为红色的情形。
+
+假设对 $m$ 和 $m+1$ 的结论正确。那么对 $\ell(i,j)=m+2$，考虑最后一个点
+$(2^{m-1}i,2^{m-1}j)$ 的染色。若把这个点染成蓝色，则对前 $m+1$ 个点没有约束，由归纳假设有
+$F_{m+1}$ 种方式。若把最后一个点染成红色，则必须把前一个点 $(2^{m-2}i,2^{m-2}j)$ 染成蓝色，
+然后对前 $m$ 个点没有约束，故有 $F_{m}$ 种方式。总共有 $F_{m+1}+F_{m}$ 种方式。证毕。
+
+\textbf{3. 对 $K_{n,m}$ 的计数.} 我们计算集合 $\{(i,j)\in\mathcal{B}_{n},\ \ell(i,j)=m\}$ 的基数。
+为此，注意到
+
+\[
+\begin{array}{l}
+\{(i,j)\in\mathbb{Z}^{2}\cap[-n,n]^{2}:\ell(i,j)=m\}\\
+=\left\{(i,j):\frac{n}{2^{m}}<|i|\leqslant\frac{n}{2^{m-1}},\ |j|\leqslant\frac{n}{2^{m}}\right\}
+\sqcup\left\{(i,j):|i|\leqslant\frac{n}{2^{m}},\ \frac{n}{2^{m}}<|j|\leqslant\frac{n}{2^{m-1}}\right\}\\
+\sqcup\left\{(i,j):\frac{n}{2^{m}}<|i|\leqslant\frac{n}{2^{m-1}},\ \frac{n}{2^{m}}<|j|\leqslant\frac{n}{2^{m-1}}\right\}.
+\end{array}
+\]
+
+因此
+
+\[
+\begin{array}{l}
+\sharp\{(i,j)\in\mathbb{Z}^{2}\cap[-n,n]^{2}:\ell(i,j)=m\}\\
+=2\cdot\left(2\cdot\left(\frac{n}{2^{m-1}}-\frac{n}{2^{m}}\right)+\epsilon_{1}\right)\cdot
+\left(2\cdot\frac{n}{2^{m}}+\epsilon_{2}\right)
++\left(2\cdot\left(\frac{n}{2^{m-1}}-\frac{n}{2^{m}}\right)+\epsilon_{1}\right)^{2},
+\end{array}
+\]
+
+其中 $\epsilon_{1},\epsilon_{2}$ 是满足 $|\epsilon_{1}|,|\epsilon_{2}|<2$ 的某些实数（为了使公式中的数
+成为我们想要的整数）。由此推出
+
+\[
+\sharp\{(i,j)\in\mathbb{Z}^{2}\cap[-n,n]^{2}:\ell(i,j)=m\}
+=\frac{12n^{2}}{2^{2m}}+\epsilon\frac{n}{2^{m}},\qquad |\epsilon|<48.
+\]
+
+此外，
+
+\[
+\begin{aligned}
+&\{(i,j)\in\mathbb{Z}^{2}\cap[-n,n]^{2}\setminus\mathcal{B}_{n}:\ell(i,j)=m\}\\
+&=\left\{(i,j):2\mid i,\ \frac{n}{2^{m}}<|i|\leqslant\frac{n}{2^{m-1}},\ 2\mid j,\ |j|\leqslant\frac{n}{2^{m}}\right\}\\
+&\quad\sqcup\left\{(i,j):2\mid i,\ |i|\leqslant\frac{n}{2^{m}},\ 2\mid j,\ \frac{n}{2^{m}}<|j|\leqslant\frac{n}{2^{m-1}}\right\}\\
+&\quad\sqcup\left\{(i,j):2\mid i,\ \frac{n}{2^{m}}<|i|\leqslant\frac{n}{2^{m-1}},\ 2\mid j,\ \frac{n}{2^{m}}<|j|\leqslant\frac{n}{2^{m-1}}\right\}.
+\end{aligned}
+\]
+
+作类似的计算，得到
+
+\[
+\sharp\{(i,j)\in\mathbb{Z}^{2}\cap[-n,n]^{2}\setminus\mathcal{B}_{n}:\ell(i,j)=m\}
+=\frac{3n^{2}}{2^{2m}}+\epsilon'\frac{n}{2^{m}},\qquad |\epsilon'|<12.
+\]
+
+因此
+
+\[
+K_{n,m}=\frac{12n^{2}}{2^{2m}}+\epsilon\frac{n}{2^{m}}-\frac{3n^{2}}{2^{2m}}-\epsilon'\frac{n}{2^{m}}
+=\frac{9n^{2}}{2^{2m}}+\epsilon''\frac{n}{2^{m}},\qquad |\epsilon''|<60.
+\]
+
+\textbf{4. 极限的计算.} 我们有
+
+\[
+\frac{1}{n^{2}}\log X_{n}
+=\frac{1}{n^{2}}\log\left(2\cdot\prod_{m=1}^{\lfloor\log_{2}n\rfloor+1}F_{m}^{K_{m}}\right)
+=\frac{1}{n^{2}}\left(\log 2+\sum_{m=1}^{\lfloor\log_{2}n\rfloor+1}K_{m}\log F_{m}\right).
+\]
+
+注意到 $F_{m}\leqslant C\beta^{m}$，其中 $\beta=\frac{\sqrt{5}+1}{2}$，$C$ 为正常数，由此推出级数
+
+\[
+\sum_{m=1}^{\infty}K_{n,m}\mathbf{1}_{\{m\leqslant\lfloor\log_{2}n\rfloor+1\}}\log F_{m}
+\]
+
+一致收敛。因此
+
+\[
+\begin{array}{l}
+\lim_{n\to\infty}\frac{1}{n^{2}}\log X_{n}
+=\lim_{n\to\infty}\frac{1}{n^{2}}\sum_{m=1}^{\lfloor\log_{2}n\rfloor+1}K_{n,m}\log F_{m}\\
+=\sum_{m=1}^{\infty}\lim_{n\to\infty}\frac{K_{n,m}\mathbf{1}_{\{m\leqslant\lfloor\log_{2}n\rfloor+1\}}}{n^{2}}\log F_{m}
+=\sum_{m=1}^{\infty}\frac{9}{2^{2m}}\log F_{m}.
+\end{array}
+\]
+
+\textbf{对提交解答的评论.} 在提交的解答中，Mathadors 队伍的解答非常出色。该队甚至找到了问题在
+任意维数下的解答。使用赋值（valuation）记号简化了论证。把计数归结为计算环带中 $2$-adic 赋值大于
+某个固定整数的向量个数的想法非常聪明。事实上，该队给出了 $X_{n}$ 的一个更简单的公式：
+
+\[
+X_{n}=\prod_{k=0}^{\infty}\left(\frac{F_{k+1}}{F_{k}}\right)^{\sharp\{x\in\Gamma_{n}:v_{2}(x)\geqslant k\}},
+\]
+
+其中 $\Gamma_{n}=\mathbb{Z}^{d}\cap([-n,n]^{d}\setminus[-n/2,n/2]^{d})$，$v_{2}(\cdot)$ 是
+$2$-adic 赋值。那么数
+
+\[
+\sharp\{x\in\Gamma_{n}:v_{2}(x)\geqslant k\}
+\]
+
+更容易计算。
+
+\section{问题五：建模}
+
+\textit{（命题人：Filippo Santambrogio，里昂第一大学）}
+
+为庆祝生日，像往常一样在这种场合，一个孩子带了一块巧克力蛋糕和一块果仁蛋糕到班上，两块蛋糕一样大。
+
+学年开始时，在这种情形下，老师会问每个孩子他更喜欢哪种蛋糕。例如，20 名学生选择巧克力，5 名选择果仁。然后老师宣布巧克力蛋糕将分成 20 等份，果仁蛋糕只分成 5 份。但是 $1/20$ 的蛋糕实在不多，老师总是给每个孩子一点时间改变主意，可能多次，然后才切蛋糕。
+
+现在，老师很了解她的学生，她希望在分这两块蛋糕时不再需要给孩子时间改变主意。她需要一开始就找到一个每个人都会接受的分法。
+
+每个孩子有自己的偏好，形式是吃一单位巧克力蛋糕的愉悦系数（称孩子 $i$ 的系数为 $c_{i}>0$）和吃一单位果仁蛋糕的愉悦系数（称孩子 $i$ 的系数为 $p_{i}>0$）：在大小为 $t_{c}$ 的巧克力份额和大小为 $t_{p}$ 的果仁份额之间，孩子 $i$ 在 $c_{i}t_{c}>p_{i}t_{p}$ 时更喜欢巧克力，在 $c_{i}t_{c}<p_{i}t_{p}$ 时更喜欢果仁。
+
+孩子们不能聚在一起讨论他们的选择，每个人宣布他的选择（巧克力或果仁），每个人都根据这样做是否能增加他的满意度来决定是否改变主意，假设其他人的选择不变。我们寻找一个稳定的选择配置，即其中没有孩子想改变主意的配置。老师要做的就是把一个选择（巧克力或果仁）分配给每个孩子；然后她独立地问每个人，根据提出的分配，他是否更愿意改变，她希望确保没有人改变，因为她找到了一个稳定配置（也称为均衡）。
+
+\begin{enumerate}
+\item[(a)] 证明这样的稳定配置总是存在。
+\item[(b)] 构造一个稳定配置的例子，其中一种蛋糕没有被任何孩子选择。
+\item[(c)] 构造稳定配置不唯一的例子。
+\item[(d)] 在稳定配置中，能否找到一对孩子，他们（各自单独）有兴趣交换他们的份额，但由于禁止商量而无法做到？
+\item[(e)] 我们想象孩子们彼此还不太熟悉，不能马上达到稳定配置。假设一开始每个孩子选择他最喜欢的蛋糕（根据 $p_{i}>c_{i}$ 或 $p_{i}<c_{i}$，不考虑份额大小），然后每次老师同时向所有人提出改变主意时，他重新计算他更喜欢的，想象其他人不会改变主意：这给出一个选择配置的序列；能否说它必然收敛（如果能，是有限次迭代还是渐近地？）到一个稳定配置？
+\end{enumerate}
+
+现在假设孩子的选择不是二元的：他们不是在选择巧克力和果仁之间二选一，而是可以给出两个比例 $\sigma_{i}$ 和 $\pi_{i}$，其中 $\sigma_{i},\pi_{i}\geqslant 0$ 且 $\sigma_{i}+\pi_{i}=1$，这表示一个混合选择。选择 $(\sigma_{i},\pi_{i})$ 的孩子将得到大小为 $\frac{\sigma_{i}}{\sum_{j}\sigma_{j}}$ 的巧克力蛋糕份额和大小为 $\frac{\pi_{i}}{\sum_{j}\pi_{j}}$ 的果仁蛋糕份额。我们再次寻找稳定配置。
+
+\begin{enumerate}
+\item[(f)] 证明在稳定配置中每种蛋糕确实至少被两个不同的孩子吃。
+\item[(g)] 证明稳定配置总是存在。
+\item[(h)] 证明在稳定配置中不可能有一个孩子只吃巧克力、另一个只吃果仁，但两者都宁愿交换他们的份额。
+\end{enumerate}
+
+最后讨论孩子数量无限的情形，每个孩子有可忽略的重量，以及这个情形与这里呈现的两种情形（二元或混合选择）在孩子数量趋于无穷时的联系。
+
+\subsection*{解答}
+
+在二元情形中，孩子必须在巧克力和果仁之间选择，我们考虑一个配置并问它是否是均衡。定义
+
+\[
+\mathcal{P}:=\{i:\text{孩子 }i\text{ 选择果仁}\},\qquad
+\mathcal{C}:=\{i:\text{孩子 }i\text{ 选择巧克力}\}
+\]
+
+以及
+
+\[
+P:=\#\mathcal{P},\qquad C:=\#\mathcal{C}.
+\]
+
+那么这个配置是均衡的，如果对每个 $i\in\mathcal{P}$ 有 $\frac{p_{i}}{P}\geqslant\frac{c_{i}}{C+1}$（当自己是 $P$ 个吃果仁的人之一时吃一份果仁的愉悦，不超过如果同一个孩子加入已经选择巧克力的 $C$ 个人时吃一份巧克力的愉悦），并且对每个 $i\in\mathcal{C}$ 有 $\frac{p_{i}}{P+1}\leqslant\frac{c_{i}}{C}$。
+
+为回答 (a)（均衡的存在性），我们如下构造一个配置：给定 $t\in\mathbb{R}$，把果仁分配给所有满足 $\frac{p_{i}}{c_{i}}>t$ 的孩子，把巧克力分配给所有满足 $\frac{p_{i}}{c_{i}}<t$ 的孩子，把满足 $\frac{p_{i}}{c_{i}}=t$ 的孩子按待选的比例分到两种选择之间。要使其成为均衡，只需 $P$、$C$ 和 $t$ 满足 $t\in\left[\frac{P}{C+1},\frac{P+1}{C}\right]$（如果分母 $C$ 为零，认为这个区间是半直线）。如果记 $P(t):=\#\left\{i:\frac{p_{i}}{c_{i}}>t\right\}$，$C(t):=\#\left\{i:\frac{p_{i}}{c_{i}}<t\right\}$，$E(t):=\#\left\{i:\frac{p_{i}}{c_{i}}=t\right\}$，我们可以如下选择 $P$ 和 $C$：取整数 $j\in[P(t),P(t)+E(t)]$，定义 $P=j$，$C=N-j$，其中 $N$ 是孩子总数（因此 $P(t)+E(t)=N-C(t)$）。$t$ 给出均衡的条件因此是 $t\in\Gamma(t)$，即
+
+\[
+\Gamma(t)=\bigcup_{j=P(t),\dots,P(t)+E(t)}\left[\frac{j}{N+1-j},\frac{j+1}{N-j}\right]
+=\left[\frac{P(t)}{N+1-P(t)},\frac{N+1-C(t)}{C(t)}\right].
+\]
+
+函数 $t\mapsto P(t)$ 和 $t\mapsto C(t)$ 是下半连续的，这蕴含 $t\mapsto\frac{P(t)}{N+1-P(t)}$ 也是下半连续的，而 $t\mapsto\frac{N+1-C(t)}{C(t)}$ 是上半连续的。作为集值函数（多值函数），$\Gamma$ 因此是上半连续的（因为 $\Gamma(t)$ 包含当 $t_{n}\to t$ 时 $\Gamma(t_{n})$ 的极限）。此外，它的取值是凸的。我们可以固定一个大于所有比值 $\frac{p_{i}}{c_{i}}$ 的 $T$，并考虑 $[0,T]\ni t\mapsto\Gamma(t)\cap[0,T]$。这个取值于非空紧凸集的多值函数满足角谷不动点定理（Kakutani fixed-point theorem）的假设，因此存在 $t$ 使得 $t\in\Gamma(t)$，从而存在均衡。
+
+上述方案是合理的：它详细说明了 $t$ 给出均衡的条件，将其归结为一个多值不动点条件，并通过一般定理证明其存在性。但它大概不是最直观的，参与者提交的解答中没有基于角谷不动点定理的。实际上可以用更显式的构造。我们把孩子按比值 $\frac{p_{i}}{c_{i}}$ 排序，从最喜爱果仁的（$\frac{p_{i}}{c_{i}}$ 最大）开始往下。先给所有孩子分配巧克力，然后问第一个孩子他是否满意或是否更愿意改变。如果他满意，那么所有其他比他更爱巧克力的孩子就更满意了，因此得到一个均衡。否则把这个孩子的蛋糕改为果仁，然后问第二个孩子同样的问题，依此类推。当我们遇到一个不想改变的孩子时停止，容易验证这给出一个均衡。
+
+更精确地说，这个构造对任何这样的博弈都给出均衡：选择果仁的孩子的满意度形如 $p_{i}f(P,C)$，选择巧克力的孩子的满意度为 $c_{i}g(P,C)$，不一定要取 $f(P,C)=1/P$ 和 $g(P,C)=1/C$（这一点没有被参与者观察到，而是被一位同事观察到）。
+
+(b) 为构造巧克力蛋糕没有被任何孩子选择的例子，只需取 $p_{i},c_{i}$ 使得对所有 $i$ 有 $\frac{p_{i}}{c_{i}}>N$：这样每个孩子宁愿和所有人分享果仁蛋糕，也不愿独自拥有巧克力蛋糕。
+
+接着考虑 $N=2$ 且对所有 $i$ 有 $\frac{p_{i}}{c_{i}}\in\,]{1}/{2},2[$ 的情形：这样每个孩子总是更喜欢整个蛋糕而不是另一半。这意味着我们可以任意分配蛋糕，一人一个，他们不会改变主意。这同时给出一个不唯一的例子，并且如果 $\frac{1}{2}<\frac{p_{1}}{c_{1}}<1<\frac{p_{2}}{c_{2}}<2$，也是一个可以把果仁蛋糕分配给更喜欢巧克力的孩子、反之亦然的例子。这回答了 (c) 和 (d)。
+
+对于 (e) 关于孩子选择的演化，可以考虑下面的例子：
+
+\[
+N=4,\qquad \frac{p_{1}}{c_{1}}=5,\qquad \frac{p_{2}}{c_{2}}=1.2,\qquad \frac{p_{3}}{c_{3}}=1.1,\qquad \frac{p_{4}}{c_{4}}=0.2.
+\]
+
+这样，孩子 $i=1$ 无论别人怎么做总是选择果仁，孩子 $i=4$ 总是选择巧克力。一开始另外两个也选择果仁，但他们得到 $1/3$ 大小的份额，因此他们各自更喜欢一半的巧克力蛋糕。他们改变主意，但由于他们两人同时改变，他们得到的不是这块蛋糕的一半而只是三分之一，这不如果仁蛋糕的一半好。他们再次改变主意，但……
+
+因此不能说这个演化总是收敛到一个稳定配置。
+
+现在我们转向混合选择的情形。(f) 的答案相当简单。我们先证明每种蛋糕至少被一个孩子吃。如果没有人吃巧克力，即对所有 $i$ 有 $\sigma_{i}=0,\pi_{i}=1$，那么任何孩子都会有兴趣改为 $\sigma_{i}=\varepsilon,\pi_{i}=1-\varepsilon$。这样，他可以指望吃整个巧克力蛋糕，从而在愉悦上获得 $c_{i}$，而在果仁愉悦上只损失 $O(\varepsilon)$。接着证明每种蛋糕至少被两个孩子吃。如果只有一个孩子吃巧克力，那么这个孩子有 $\sigma_{i}>0$ 而对 $j\neq i$ 有 $\sigma_{j}=0$。那么吃巧克力蛋糕的孩子可以自由地减小他的 $\sigma_{i}$ 而不损失巧克力；但与此同时，他可以增大 $\pi_{i}$，从而提高自己从果仁蛋糕中获得的份额，因此原配置不可能是稳定配置。
+
+为回答其余问题，需要精确写出配置 $(\pi_{i},\sigma_{i})_{i}$ 稳定的条件。定义 $P=\sum_{i}\pi_{i}$，$C=\sum_{i}\sigma_{i}$，按博弈论的典型记号 $P_{-i}=P-\pi_{i}=\sum_{j\neq i}\pi_{j}$，$C_{-i}=C-\sigma_{i}=\sum_{j\neq i}\sigma_{j}$。每个孩子，如果知道别人的选择，求解下面的优化问题
+
+\[
+\max_{\sigma,\pi\in[0,1]:\ \sigma+\pi=1}p_{i}\frac{\pi}{P_{-i}+\pi}+c_{i}\frac{\sigma}{C_{-i}+\sigma}.
+\]
+
+我们注意到如果 $P_{-i}$ 或 $C_{-i}$ 为零，这个优化问题不是适定的，因为在这种情况下需要定义这个函数在 $\pi=0$ 或 $\sigma=0$ 时的值。合理的做法是认为选择 $\pi=0$ 在果仁方面带来零效用（同样 $\sigma=0$ 在巧克力方面），但如果这样定义要优化的函数，它将是间断的，且没有极小值。我们暂时假设 $P_{-i},C_{-i}>0$。
+
+由于这可以（去掉常数并改变符号）改写为
+
+\[
+\min_{\sigma,\pi\in[0,1]:\ \sigma+\pi=1}p_{i}\frac{P_{-i}}{P_{-i}+\pi}+c_{i}\frac{C_{-i}}{C_{-i}+\sigma},
+\]
+
+这是严格凸函数的最小化，因此有唯一极小值点。
+
+求导（并利用 $\sigma=1-\pi$）得到下面优化问题的解，它由点 $(\sigma_{i}^{*},\pi_{i}^{*})$ 给出，其特征为
+
+\[
+p_{i}\frac{P_{-i}}{(P_{-i}+\pi_{i}^{*})^{2}}=c_{i}\frac{C_{-i}}{(C_{-i}+\sigma_{i}^{*})^{2}}\qquad\text{若 }\pi_{i}^{*},\sigma_{i}^{*}>0,
+\]
+
+\[
+p_{i}\frac{P_{-i}}{(P_{-i}+\pi_{i}^{*})^{2}}\leqslant c_{i}\frac{C_{-i}}{(C_{-i}+\sigma_{i}^{*})^{2}}\qquad\text{若 }\pi_{i}^{*}=0,
+\]
+
+\[
+p_{i}\frac{P_{-i}}{(P_{-i}+\pi_{i}^{*})^{2}}\geqslant c_{i}\frac{C_{-i}}{(C_{-i}+\sigma_{i}^{*})^{2}}\qquad\text{若 }\sigma_{i}^{*}=0.
+\]
+
+实际上，可以取函数 $\sigma\mapsto p_{i}\frac{P_{-i}}{P_{-i}+1-\sigma}+c_{i}\frac{C_{-i}}{C_{-i}+\sigma}$ 在开区间 $]-C_{-i},P_{-i}+1[$ 上的极小点来求 $\sigma_{i}^{*}$（从而用 $\pi_{i}^{*}=1-\sigma_{i}^{*}$ 求 $\pi_{i}^{*}$），该极小点由 (5) 刻画，如果它为负则取其正部，如果超过 $1$ 则截断到 $1$。由此看出优化子 $\sigma_{i}^{*}$ 连续依赖于 $P_{-i}$（参数 $C_{-i}$ 是 $P_{-i}$ 的连续函数）。这一切在假设 $P_{-i},C_{-i}>0$ 下成立。
+
+如果 $C_{-i}=0$，可以定义 $\sigma_{i}^{*}=0$，同样如果 $P_{-i}=0$ 取 $\sigma_{i}^{*}=1$（等价于 $\pi_{i}^{*}=0$）。这个定义保持映射 $\sigma=(\sigma_{1},\dots,\sigma_{N})\mapsto\sigma^{*}=(\sigma_{1}^{*},\dots,\sigma_{N}^{*})$ 的连续性。为看到这一点，只需取序列 $\sigma(n)$ 使得 $C_{-i}(\sigma(n))\to 0$ 并证明 $\sigma_{i}^{*}(n)\to 0$。如果 $\sigma_{i}^{*}(n)\geqslant\varepsilon>0$，可以应用关系 (5) 和 (6)，看到右边趋于 $0$，而左边被 $p_{i}P_{-i}/(P_{-i}+1)^{2}$ 从下方界定，由于 $P_{-i}+C_{-i}=N-1$，它不趋于 $0$。$P_{-i}=0$ 情形的证明类似。
+
+因此我们定义了连续映射 $Z:[0,1]^{N}\to[0,1]^{N}$，它把每个 $\sigma$ 映到对应数据 $(\sigma_{1},\dots,\sigma_{N})$ 的最佳响应的向量 $\sigma^{*}$。我们寻找一个不动点，使得对所有 $i$ 有 $P_{-i},C_{-i}>0$。函数 $Z$ 作为紧凸集到自身的连续函数，当然至少有一个不动点，但由于 $\sigma=(0,\dots,0)$ 和 $\sigma=(1,\dots,1)$ 是不可接受的不动点，需要产生其他的。
+
+为此，固定 $\varepsilon>0$ 并考虑 $K:=\{\sigma\in[0,1]^{N}:\sum_{i}\sigma_{i}\in[\varepsilon,N-\varepsilon]\}$。这个集合也是凸的，但我们不知道 $Z(K)\subset K$。因此考虑 $\tilde{Z}=\Pi_{K}\circ Z$，其中 $\Pi_{K}$ 是到闭凸集 $K$ 上的投影，它是连续的。因此存在 $\tilde{Z}$ 的不动点 $\sigma$，我们想证明，对适当选取的 $\varepsilon>0$，这个点也是 $Z$ 的不动点，并且满足对所有 $i$ 有 $P_{-i},C_{-i}>0$。
+
+假设不动点 $\sigma$ 使得某个 $C_{-i}$ 为零（$P_{-i}=0$ 的情形同样处理）。于是对所有 $j\neq i$ 有 $\sigma_{j}=0$，从而 $\sigma_{i}\geqslant\varepsilon$。但是这种类型的点（只有一个非零分量）只能是它自己在 $K$ 上的投影（没有其他 $[0,1]^{N}$ 中的点会投影到这个点上）。因此 $\sigma$ 是 $Z$ 的不动点，但 $C_{-i}=0$ 将蕴含 $\sigma_{i}^{*}=0$，这与 $\sigma_{i}\geqslant\varepsilon$ 和 $\sigma=\sigma^{*}$ 矛盾。
+
+现在我们知道 $Z$ 的不动点 $\sigma$ 使得对所有 $i$ 有 $P_{-i},C_{-i}>0$，这让我们可以使用关系 (5)(6)(7)。如果假设 $\sigma\neq Z(\sigma)$，条件 $\sigma=\Pi_{K}(Z(\sigma))$ 蕴含 $\sigma\in\partial K$ 且 $\sigma^{*}=Z(\sigma)\notin K$。可以假设 $\sum_{i}\sigma_{i}^{*}<\varepsilon$（总和大于 $N-\varepsilon$ 的情形同样处理）且 $\sum_{i}\sigma_{i}=\varepsilon$（因为投影把分量总和小于 $\varepsilon$ 的点送到总和等于 $\varepsilon$ 的点，而不是 $N-\varepsilon$）。特别地，对所有 $i$ 有 $\sigma_{i}^{*}<\varepsilon$。此外，可以选择 $i$ 使得 $C_{-i}=O(\varepsilon)$（更精确地，总有 $C_{-i}\leqslant\varepsilon$，但至少有一个指标 $i$ 有 $C_{-i}\geqslant\frac{N-1}{N}\varepsilon$）且 $P_{-i}\geqslant 1-\varepsilon$。应用 (5) 或 (7)，在一切情形下
+
+\[
+\frac{p_{i}}{P_{-i}}\geqslant p_{i}\frac{P_{-i}}{(P_{-i}+\pi_{i}^{*})^{2}}\geqslant c_{i}\frac{C_{-i}}{(C_{-i}+\sigma_{i}^{*})^{2}}.
+\]
+
+右边是 $O(\varepsilon^{-1})$，而左边有界，这显示对小的 $\varepsilon$ 这是不可能的。因此，如果 $\varepsilon$ 足够小，$\tilde{Z}$ 在 $K$ 中的不动点也是 $Z$ 的不动点，最终是均衡。这回答了 (g)。
+
+尽管参与者提交的一个解答确实通过参数 $\varepsilon\to 0$ 的逼近，大多数参与者提交的正确解答基于一个不同的想法。这个想法可概述如下：对任何 $P_{-i}$ 的值（因此取 $C_{-i}:=N-1-P_{-i}$），孩子 $i$ 有唯一的优化选择 $\pi_{i}$，可记为 $\pi_{i}^{*}(P_{-i})$：给定一个 $P>0$ 的值，对每个 $i$，寻找一个值 $\pi_{i}\in(0,P)$ 使得 $\pi_{i}^{*}(P-\pi_{i})=\pi_{i}$；证明这个值存在且唯一，记作 $\pi^{**}(P)$；然后寻找一个 $P$ 的值使得 $P=\sum_{i}\pi^{**}(P)$ 且 $P\in(0,N)$；为此，证明函数 $P\mapsto\sum_{i}\pi^{**}(P)$ 在 $P>0$ 接近 $0$ 时位于恒等函数之上，在 $P<N$ 接近 $N$ 时位于恒等函数之下，这蕴含存在一个不动点 $P$。一旦找到这样的 $P$ 值，每个孩子将选择 $\pi_{i}:=\pi_{i}^{**}(P)$，$\sigma_{i}:=1-\pi_{i}$。这将是一个均衡，因为有了这个选择，条件 $\pi_{i}^{*}(P-\pi_{i})=\pi_{i}$ 恰好表明如果 $P_{-i}=P-\pi_{i}$，这个 $\pi_{i}$ 的选择是最优的。
+
+关于 (h)，假设有映射 $Z$ 的不动点 $\sigma$，且对某个对 $(i,j)$，$i\neq j$，有 $\sigma_{i}=1$ 和 $\pi_{j}=1$。于是，用 $i$ 的 (6) 和 $j$ 的 (7)，
+
+\[
+\frac{p_{i}}{P_{-i}}\leqslant c_{i}\frac{C_{-i}}{(C_{-i}+1)^{2}}\qquad\text{且}\qquad p_{j}\frac{P_{-j}}{(P_{-j}+1)^{2}}\geqslant\frac{c_{j}}{C_{-j}}.
+\]
+
+而“两个孩子宁愿交换份额”的条件意味着
+
+\[
+\frac{c_{i}}{C}<\frac{p_{i}}{P}\qquad\text{且}\qquad\frac{c_{j}}{C}\geqslant\frac{p_{j}}{P}.
+\]
+
+还有 $C=C_{-i}+\sigma_{i}=C_{-i}+1$ 以及 $P=P_{-j}+\pi_{j}=P_{-j}+1$。因此，把它代入上式，
+
+\[
+\frac{p_{i}}{P}\leqslant\frac{p_{i}}{P_{-i}}\leqslant c_{i}\frac{C_{-i}}{C^{2}}\leqslant\frac{c_{i}}{C}\qquad\text{且}\qquad\frac{p_{j}}{P}\geqslant p_{j}\frac{P_{-j}}{P^{2}}\geqslant\frac{c_{j}}{C_{-j}}\geqslant\frac{c_{j}}{C}.
+\]
+
+这些条件与“两个孩子宁愿交换份额”的条件矛盾。
+
+最后，在考虑可忽略的孩子的情形时可以有若干考虑。主要区别在于，当他们改变主意时，他们不影响 $P$ 或 $C$ 的值，这使均衡条件更简单，因为 (5) 被 $\frac{p_{i}}{P}=\frac{c_{i}}{C}$ 取代。可以形式地把问题定义为在集合 $R\times\{\text{果仁},\text{巧克力}\}$ 上寻找一个测度，其中 $R$ 是孩子的类型集合（由比值 $p_{i}/c_{i}$ 刻画），且 $R$ 上的边缘分布是给定的。这类博弈中，代理有不同的类型，其效用由类型与选择的一个函数和仅依赖于选择及测度另一边缘分布的拥塞项之和组成，被称为 Cournot–Nash（古诺–纳什）均衡，甚至承认一个势函数。可以考虑 $N$ 个初始孩子的 $M$ 份拷贝并让 $M$ 趋于无穷来得到类似的东西。这将非常像混合选择的情形，但有一个重要区别：一个玩家对份额数计算的贡献与 $M$ 个独立玩家（每个优化自己的利益且不与同类型的其他玩家商量）各自贡献 $M$ 分之一不是一回事。
+
+关于可忽略孩子情形的一个有趣考虑（参与者没有发现）是可以用变分方法找到均衡。$R\times\{\text{果仁},\text{巧克力}\}$ 上具有给定 $R$ 边缘分布 $\rho$ 的测度（为简单固定 $\int_{R}d\rho=1$）可以等同于函数 $\pi:R\to[0,1]$，我们寻找这样的函数 $\pi$，考虑孩子的偏好函数 $p,c:R\to\mathbb{R}_{+}$，使得
+
+\[
+\frac{p}{\int_{R}\pi\,d\rho}=\frac{c}{1-\int_{R}\pi\,d\rho}\qquad\text{在 }\{\pi\in(0,1)\}\text{ 上几乎处处成立},
+\]
+
+\[
+\frac{p}{\int_{R}\pi\,d\rho}\geqslant\frac{c}{1-\int_{R}\pi\,d\rho}\qquad\text{在 }\{\pi=1\}\text{ 上几乎处处成立},
+\]
+
+\[
+\frac{p}{\int_{R}\pi\,d\rho}\leqslant\frac{c}{1-\int_{R}\pi\,d\rho}\qquad\text{在 }\{\pi=0\}\text{ 上几乎处处成立}.
+\]
+
+这样的函数 $\pi$ 可以作为凸函数
+
+\[
+\begin{aligned}
+\pi\mapsto{}&-\int_{R}[\pi\log p+(1-\pi)\log c]\,d\rho\\
+&+\left(\int_{R}\pi\,d\rho\right)\log\left(\int_{R}\pi\,d\rho\right)\\
+&+\left(\int_{R}(1-\pi)\,d\rho\right)\log\left(\int_{R}(1-\pi)\,d\rho\right)
+\end{aligned}
+\]
+
+的极小值点找到。
+
+\section{问题六：概率}
+
+\textit{（命题人：Thomas Budzinski，里昂高等师范学校）}
+
+Bienaymé–Galton–Watson（比内梅–高尔顿–沃森）过程是用于模拟种群演化的经典过程之一，种群以无性、均匀且时间平稳的方式繁殖。它有一个显著的相变：如果 $m$ 表示一个个体的平均子女数，则当 $m\leqslant 1$ 时种群几乎必然灭绝（排除一个个体的子女数总是 $1$ 的特殊情形），当 $m>1$ 时以严格正的概率存活。
+
+这里要研究这个过程的“热带化”（tropicale），其中 Bienaymé–Galton–Watson 过程定义中的和被 $\max$ 取代，并问这如何影响相变。
+
+更精确地说，固定自然数集 $\mathbb{N}$ 上的一个概率测度 $\mu$，满足 $\mu(0)>0$。设 $(Z_{n,i})_{n\geqslant 1,i\geqslant 1}$ 为独立同分布、分布为 $\mu$ 的随机变量。我们递归地定义随机变量序列 $(X_{n})_{n\geqslant 0}$：$X_{0}=1$，对 $n\geqslant 1$：
+
+\[
+X_{n}=\max\left\{Z_{n,i}\mid 1\leqslant i\leqslant X_{n-1}\right\},
+\]
+
+约定 $\max\varnothing=0$。我们问，根据 $\mu$，存活概率 $\mathbb{P}(\forall n,\ X_{n}>0)$ 是否为 $0$。
+
+\begin{enumerate}
+\item[(a)] 证明若 $\mu$ 有有限支撑，则 $\mathbb{P}(\forall n,\ X_{n}>0)=0$。
+\item[(b)] 证明若 $\sum_{i=1}^{\infty}i\mu(i)<1$，则 $\mathbb{P}(\forall n,\ X_{n}>0)=0$。
+\item[(c)] 证明若 $\sum_{i=1}^{\infty}i\mu(i)<+\infty$，则 $\mathbb{P}(\forall n,\ X_{n}>0)=0$。
+\item[(d)] 证明若当 $i\to+\infty$ 时 $\mu(i)\sim\frac{c}{i^{\alpha}}$，其中 $c>0$ 且 $1<\alpha<2$，则 $\mathbb{P}(\forall n,\ X_{n}>0)>0$。
+\item[(e)] 研究当 $i\to+\infty$ 时 $\mu(i)\sim\frac{c}{i^{2}}$（$c>0$）的情形。
+\end{enumerate}
+
+\subsection*{解答}
+
+(a) 最快的方法是调用马尔可夫链的状态分类。因为 $X_{n}$ 写成 $X_{n-1}$ 和与之前一切独立的随机变量的函数，$(X_{n})$ 是状态空间 $\mathrm{supp}(\mu)$ 上的马尔可夫链，记 $Q$ 为其转移矩阵。状态空间有限，因此链至少有一个常返点 $x$。那么 $0$ 从 $x$ 可达（因为 $Q(x,0)=\mu(0)^{x}>0$），所以 $0$ 也是常返的，因此 $X_{n}$ 几乎必然到达 $0$。
+
+如果不熟悉马尔可夫链理论，可以用更计算性的方法解决：记 $m$ 为 $\mu$ 的支撑的最大值。对任何 $n\geqslant 1$，若 $X_{0},\dots,X_{n-1}>0$，则
+
+\[
+\mathbb{P}(X_{n}=0\mid X_{0},\dots,X_{n-1})=\mu(0)^{X_{n-1}}\geqslant\mu(0)^{m}.
+\]
+
+于是对 $n$ 归纳：
+
+\[
+\mathbb{P}(X_{0},\dots,X_{n}>0)\leqslant(1-\mu(0)^{m})^{n}\xrightarrow[n\to+\infty]{}0,
+\]
+
+所以 $\mathbb{P}(\forall n\geqslant 0,\ X_{n}>0)=0$。
+
+(b) 这种情况下，最快的是用经典 Galton–Watson 过程“控制”$(X_{n})$。用同样的变量 $Z_{n,i}$，递归定义变量 $Y_{n}$：$Y_{0}=1$，对 $n\geqslant 1$：
+
+\[
+Y_{n}=\sum_{i=1}^{Y_{n-1}}Z_{n,i}.
+\]
+
+则 $Y_{n}$ 是繁殖分布为 $\mu$ 的 Galton–Watson 过程。因为 $\mu$ 的期望至多为 $1$，我们知道 $Y$ 几乎必然灭绝，即对足够大的 $n$ 有 $Y_{n}=0$。另一方面，对 $n$ 归纳验证对一切 $n$ 有 $X_{n}\leqslant Y_{n}$，由此得结果。
+
+如果不熟悉 Galton–Watson 过程，也可以考虑 $X_{n}$ 的期望来解决问题。这里也是同样的想法，把 $Z_{n,i}$ 的 $\max$ 用它们的和来界定：
+
+\[
+\mathbb{E}[X_{n}\mid X_{0},\dots,X_{n-1}]\leqslant\sum_{i=1}^{X_{n-1}}\mathbb{E}[Z_{n,i}]=X_{n-1}\times\sum_{i}i\mu(i).
+\]
+
+两边取期望，得 $\mathbb{E}[X_{n}]\leqslant\mathbb{E}[X_{n-1}]\times\sum_{i}i\mu(i)$，由归纳法
+
+\[
+\mathbb{E}[X_{n}]\leqslant\left(\sum_{i}i\mu(i)\right)^{n}\xrightarrow[n\to+\infty]{}0.
+\]
+
+用 Markov（马尔可夫）不等式，$\mathbb{P}(X_{n}\geqslant 1)\leqslant\mathbb{E}[X_{n}]\to 0$，所以 $\mathbb{P}(X_{n}>0)\to 0$，这就证明了结论。
+
+(c) 我们想复用上一问的想法，但这次用和来界定 $\max$ 太粗糙了。原因是小的值出现很多次对 $\max$ 没有贡献，但对和贡献很多次。因此想法是只把小于 $a$ 的值计一次，其中 $a$ 是一个大的常数。
+
+更精确地说，对 $x\in\mathbb{Z}$，记 $x^{+}=\max(x,0)$。固定一个足够大的常数 $a>0$ 使得 $\sum_{i>a}i\mu(i)<1$。我们关注 $\mathbb{E}[(X_{n}-a)^{+}]$。对一切 $x\geqslant 1$，有
+
+\[
+\mathbb{P}(X_{n}\geqslant x+a\mid X_{n-1})
+=\mathbb{P}\left(\bigcup_{i=1}^{X_{n-1}}\{Z_{n,i}\geqslant x+a\}\right)
+\leqslant X_{n-1}\times\mathbb{P}(Z\geqslant x+a),
+\]
+
+其中 $Z$ 是分布为 $\mu$ 的变量。取期望，得
+
+\[
+\mathbb{P}(X_{n}\geqslant x+a)\leqslant\mathbb{E}[X_{n-1}]\mathbb{P}(Z\geqslant x+a).
+\]
+
+而任何整数变量 $X$ 满足
+
+\[
+\mathbb{E}[(X-a)^{+}]=\sum_{x\geqslant 1}\mathbb{P}((X-a)^{+}\geqslant x)=\sum_{x\geqslant 1}\mathbb{P}(X\geqslant x+a).
+\]
+
+把前面的等式对 $x\geqslant 1$ 求和，得
+
+\[
+\mathbb{E}[(X_{n}-a)^{+}]\leqslant\mathbb{E}[X_{n-1}]\mathbb{E}[(Z-a)^{+}],
+\]
+
+因此
+
+\[
+\mathbb{E}[(X_{n}-a)^{+}]\leqslant\left(a+\mathbb{E}[(X_{n-1}-a)^{+}]\right)\times\mathbb{E}[(Z-a)^{+}],
+\]
+
+其中 $\mathbb{E}[(Z-a)^{+}]=\sum_{i>a}(i-a)\mu(i)<1$（由 $a$ 的选取）。因此我们把 $\mathbb{E}[(X_{n}-a)^{+}]$ 界定为一个满足公比严格小于 $1$ 的算术-几何递推关系的序列，这显示 $\mathbb{E}[(X_{n}-a)^{+}]$ 有界。
+
+更精确地说，若 $u_{n}$ 满足 $u_{0}=1$ 且对 $n\geqslant 1$ 有 $u_{n}=(a+u_{n-1})\times\mathbb{E}[(Z-a)^{+}]$，则对 $n$ 归纳有 $\mathbb{E}[(X_{n}-a)^{+}]\leqslant u_{n}$。另一方面，可以显式计算 $u_{n}$ 并得到
+
+\[
+u_{n}\xrightarrow[n\to+\infty]{}\frac{a\mathbb{E}[(Z-a)^{+}]}{1-\mathbb{E}[(Z-a)^{+}]},
+\]
+
+所以 $\mathbb{E}[(X_{n}-a)^{+}]$ 有界。
+
+我们得出结论 $\mathbb{P}(X_{n}\to+\infty)=0$，因此马尔可夫链 $(X_{n})$ 至少有一个常返状态 $x$（即被访问无穷多次）。和 (a) 一样，状态 $0$ 从 $x$ 可达，所以 $X_{n}$ 几乎必然到达 $0$。
+
+(d) 设 $f(x)=\mathbb{P}(X_{n}\leqslant X_{n-1}\mid X_{n-1}=x)$（注意这个量只依赖于 $x$ 而不依赖于 $n$，因为 $(X_{n})$ 是马尔可夫链）。我们将证明 $f(x)$ 在 $x\to+\infty$ 时非常快地趋于 $0$。
+
+事实上，
+
+\[
+f(x)=\mathbb{P}(Z_{n,1},\dots,Z_{n,x}\leqslant x)=\mu([0,x])^{x}.
+\]
+
+我们知道当 $x\to+\infty$ 时
+
+\[
+\mu([0,x])=1-\frac{c}{\alpha-1}\frac{1}{x^{\alpha-1}}+o\left(\frac{1}{x^{\alpha-1}}\right),
+\]
+
+所以
+
+\[
+f(x)=\exp\left(-\frac{c}{\alpha-1}x^{2-\alpha}+o(x^{2-\alpha})\right).
+\]
+
+特别地 $\sum_{x>1}f(x)<+\infty$。
+
+想法如下：以严格正的概率，$X_{1}$ 取一个很大的值 $x$。一旦如此，以很大的概率有 $X_{2}>X_{1}$，然后 $X_{2}$ 也很大，所以以很大的概率有 $X_{3}>X_{2}$，依此类推。我们要界定概率 $\mathbb{P}(X_{1}=x$ 很大但 $(X_{n})$ 不是严格递增的$)$。为此，按序列第一次不增的步分解：
+
+\[
+\mathbb{P}(X_{1}=x\text{ 但 }(X_{n})\text{ 不是递增的})
+=\sum_{n\geqslant 2}\mathbb{P}(X_{1}=x\text{ 且 }X_{1}<X_{2}<\dots<X_{n-1}\text{ 但 }X_{n}\leqslant X_{n-1}).
+\]
+
+在给定 $X_{1},\dots,X_{n-1}$ 的条件下，$X_{n}\leqslant X_{n-1}$ 的概率为 $f(X_{n-1})$。此外，若 $X_{1}=x$ 且 $X_{1}<X_{2}<\dots<X_{n-1}$，则 $X_{n-1}\geqslant x+n-2$。因此，
+
+\[
+\mathbb{P}(X_{1}=x\text{ 且 }X_{1}<X_{2}<\dots<X_{n-1}\text{ 但 }X_{n}\leqslant X_{n-1})
+\leqslant\mu(x)\times\max_{y>x+n-2}f(y),
+\]
+
+求和得
+
+\[
+\mathbb{P}(X_{1}=x\text{ 但 }(X_{n})\text{ 不是递增的})
+\leqslant\mu(x)\sum_{n'\geqslant 0}\max_{y\geqslant x+n'}f(y).
+\]
+
+根据我们对 $f(x)$ 的界定，当 $x\to+\infty$ 时这个和趋于 $0$。特别地，存在 $x$ 使得这个和严格小于 $1$。此时，
+
+\[
+\mathbb{P}(x=X_{1}<X_{2}<\dots)>0,
+\]
+
+特别地 $\mathbb{P}(\forall n\geqslant 0,\ X_{n}>0)>0$。
+
+注记：对最后一问，更精确的分析显示 $X_{n+1}$ 的量级为 $X_{n}^{1/(\alpha-1)}$。因此 $X_{n}$ 的增长实际上非常快。
+
+(e) 这种情况下，对大的 $X_{n}$，$\frac{X_{n+1}}{X_{n}}$ 接近一个变量 $R$，其分布关于 $\mathbb{R}^{+}$ 上的 Lebesgue 测度有密度
+
+\[
+\frac{d}{da}e^{-c/a}=\frac{c}{a^{2}}e^{-c/a}.
+\]
+
+然后需要研究 $\mathbb{E}[\log R]$ 的符号。用指数积分函数，计算得 $\mathbb{E}[\log R]=\log(c)+\gamma$。因此若 $c<e^{-\gamma}$ 则几乎必然灭绝，若 $c>e^{-\gamma}$ 则存活，其中
+
+\[
+\gamma=\lim_{k\to+\infty}\left(\log k-\left(1+\frac{1}{2}+\cdots+\frac{1}{k}\right)\right).
+\]
+
+只有 Mathadors 队伍完全解决了这个问题。他们的解答用非常优雅的耦合论证把下面描述的想法严格化。这支队伍甚至在临界窗口得到了更精确的结果：若 $\mu(i)$ 形如
+
+\[
+\mu(i)=\frac{e^{-\gamma}}{i^{2}}+\frac{b}{i^{2}\log i}+o\left(\frac{1}{i^{2}\log i}\right),
+\]
+
+则当 $b<b_{c}$ 时几乎必然灭绝，当 $b>b_{c}$ 时以严格正概率存活，其中
+
+\[
+b_{c}=e^{\gamma}\left(\gamma^{2}+\frac{\pi^{2}}{12}+1\right).
+\]
+
+\section{问题七：拓扑}
+
+\textit{（命题人：Ramanujan Santharoubane，巴黎-萨克雷大学）}
+
+在 $\mathbb{R}^{3}$ 中考虑一条直线 $D$ 和一个圆
+$C=\{(x,y,z)\in\mathbb{R}^{3}\mid x^{2}+y^{2}=1,\ z=0\}$。记 $X$ 为 $\mathbb{R}^{3}$ 中 $D$ 的补集，
+$Y$ 为 $\mathbb{R}^{3}$ 中 $C$ 的补集。
+
+\begin{enumerate}
+\item[(a)] 计算 $X$ 和 $Y$ 的基本群。
+\item[(b)] 找一个递增的开集序列，其闭包紧致，且其并集覆盖 $X$。对 $Y$ 问同样的问题。
+\item[(c)] 拓扑空间 $X$ 和 $Y$ 是否同胚？
+\item[(d)] 考虑 $L_{1}$ 为下面的无穷链环，$L_{2}$ 为下面的无穷圆链。$\mathbb{R}^{3}-L_{1}$ 是否与
+$\mathbb{R}^{3}-L_{2}$ 同胚？
+\end{enumerate}
+
+\subsection*{解答}
+
+\textbf{问题 1.} $\mathbb{Z}$ 是 $X$ 和 $Y$ 的基本群，例如可以用 Van Kampen（范坎彭）定理来证明。
+
+\textbf{问题 2.} 通过改变下面紧集的高度和半径，可以构造一个递增紧集序列 $(K_{n})$，使得 $K_{n}$
+的内部之并等于 $X$。注意 $K_{n}$ 的补集是连通的。
+
+同样可以构造一个紧集序列 $(L_{n})$，使得 $L_{n}$ 的内部之并等于 $Y$。紧集 $L_{n}$ 位于环面 $T_{n}$
+的外部、球面 $S_{n}$ 的内部。注意 $L_{n}$ 的补集有两个连通分支。对每个 $n$，记 $(Y-L_{n})^{0}$ 为球内
+的连通分支，$(Y-L_{n})^{1}$ 为球外的连通分支。
+
+\textbf{问题 3.} 假设存在同胚 $f:X\to Y$。固定整数 $n$。因为 $f$ 是同胚，$f(\operatorname{Int}(K_{n}))$
+是开集，且
+
+\[
+L_{n}\subset\bigcup_{k=0}^{\infty}f(\operatorname{Int}(K_{k})).
+\]
+
+由 $L_{n}$ 的紧性，可以找到 $k_{n}$ 使得 $L_{n}\subseteq f(K_{k_{n}})$，且可以假设序列 $(k_{n})$ 严格
+递增。为简化，把序列 $(f(K_{k_{n}}))$ 重新命名为 $(K_{n}')$。可以看出序列 $(K_{n}')$ 仍是递增紧集序列，
+其内部覆盖 $Y$ 且补集连通。我们已经证明 $L_{n}\subseteq K_{n}'$，这蕴含 $Y-K_{n}'\subseteq Y-L_{n}$。
+因为 $Y-K_{n}'$ 连通，这蕴含 $Y-K_{n}'\subseteq(Y-L_{n})^{0}$ 或 $Y-K_{n}'\subseteq(Y-L_{n})^{1}$。
+序列 $Y-K_{n}'$ 递减，可以验证
+
+\[
+(\forall n\ Y-K_{n}'\subseteq(Y-L_{n})^{0})\qquad\text{或}\qquad(\forall n\ Y-K_{n}'\subseteq(Y-L_{n})^{1}).
+\]
+
+假设对所有 $n$ 有 $Y-K_{n}'\subseteq(Y-L_{n})^{0}$（另一种情形类似）。现在，重复上面的推理，可以看到
+对所有 $n$ 存在 $l_{n}$ 使得 $(Y-L_{l_{n}})\subseteq(Y-K_{n}')$（$K_{n}'$ 是被 $L_{k}$ 的内部覆盖的紧集）。
+且可以选序列 $(l_{n})$ 严格递增。这导致 $(Y-L_{l_{n}})\subseteq(Y-K_{n}')\subseteq(Y-L_{n})^{0}$，
+特别地
+
+\[
+(Y-L_{l_{n}})^{1}\subseteq(Y-L_{n})^{0}.
+\]
+
+矛盾来自事实 $(Y-L_{a})^{1}\cap(Y-L_{b})^{0}=\varnothing$ 对一切 $a,b$ 成立。总之 $X$ 和 $Y$ 不同胚。
+
+一些候选者用同调证明 $X$ 与 $Y$ 不同胚，事实上 $H_{2}(X,\mathbb{Z})=0$ 而 $H_{2}(Y,\mathbb{Z})=\mathbb{Z}$。
+这个解答完全有效。
+
+\textbf{问题 4.} 设 $D_{n}$ 为 $\mathbb{R}^{3}$ 中半径 $n\geqslant 1$ 的闭球。球序列 $(D_{n})$ 允许在
+$\mathbb{R}^{3}-L_{1}$ 中构造一个递增紧集序列 $A_{n}$，使得
+
+\[
+\bigcup_{k=0}^{\infty}\operatorname{Int}(A_{k})=\mathbb{R}^{3}-L_{1}.
+\]
+
+同样可以构造一个递增紧集序列 $B_{n}$，使得
+
+\[
+\bigcup_{k=0}^{\infty}\operatorname{Int}(B_{k})=\mathbb{R}^{3}-L_{2}.
+\]
+
+注意对一切 $n$，$B_{n}$ 的补集连通，而 $A_{n}$ 的连通分支数在 $n$ 趋于无穷时趋于无穷。与问题 3 类似的
+推理可以得出结论：$\mathbb{R}^{3}-L_{1}$ 与 $\mathbb{R}^{3}-L_{2}$ 不同胚。这里隐藏的概念是拓扑空间在
+无穷远处的端（bouts à l'infini）。若 $X$ 是一个拓扑空间，$(K_{n})$ 是内部覆盖 $X$ 的递增紧集序列，则
+$X$ 在无穷远处的一个端是递增开集序列 $(U_{n})$，使得对一切 $n$，$U_{n}$ 是 $X-K_{n}$ 的一个连通分支。
+重要之处在于 $X$ 的端集合的基数不依赖于序列 $(K_{n})$。因此拓扑空间端集合的基数构成一个拓扑不变量。
+
+\section*{本章小结}
+
+2022 年竞赛改为七道问题，由七位来自法国不同高校的数学家分别命题，每题均注明
+命题人及所属院校。题目取材更加多元，代数、概率等题目与当代数学研究的前沿话题
+密切相关，体现了法国数学界培养青年人才的开放理念。本章的命题人信息亦为读者
+进一步检索相关领域文献提供了线索。
+% END 合订原文 content.tex
 
 \nocite{*}
 \printbibliography[heading=bibintoc,title=参考文献]\thispagestyle{empty}
