@@ -1032,3 +1032,18 @@ print('updated')
 ## 2026-12-03：戈尔巴乔夫题集首批正文合订
 
 译者前言、原前言及前10份专题源文件共12份逐字内联，逐份反向提取一致，原blob SHA保留。其余11份仍保持原编译输入。未重新编译或数学终审。
+
+
+## 2026-12-03：戈尔巴乔夫题集全部正文合订并统一名称
+
+剩余10份专题及1份答案源文件按原输入位置逐字内联，逐份反向提取一致；累计23份合订，原blob SHA保留，取消 chapters 目录。主文件及PDF改为与目录同名中文名称，PDF blob不变。make.bat 改为在本目录寻找唯一TEX入口，保留两遍XeLaTeX编译，取消固定C盘目录联接；原脚本SHA `bb1733af7bc2b5cc2a59298678bac4350aa6c4a7`，见下方原文。项目29个文件减至6个。未重新编译、未运行新脚本或数学终审，外部旧链接未穷尽核验。
+
+```bat
+@echo off
+cd /d %~dp0
+if exist C:\mbuild1 rmdir C:\mbuild1 >nul 2>&1
+mklink /J C:\mbuild1 "%CD%" >nul 2>&1
+cd /d C:\mbuild1
+xelatex -interaction=nonstopmode Gorbachev.tex
+xelatex -interaction=nonstopmode Gorbachev.tex
+```
