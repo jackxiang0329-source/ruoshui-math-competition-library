@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import fitz
 
-for f in ['PutnamFull.pdf', 'PutnamMath.pdf', 'PutnamProblems.pdf']:
+for f in ['美国普特南大学生数学竞赛-试题与题解.pdf', '美国普特南大学生数学竞赛-题解.pdf', '美国普特南大学生数学竞赛-试题.pdf']:
     print('=' * 20, f, '=' * 20)
     doc = fitz.open(f)
     page = doc[0]
