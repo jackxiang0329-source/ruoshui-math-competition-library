@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """稳健下载 Schweitzer PDF：加重试、UA、分块写入、校验 PDF 头。"""
 import urllib.request, os, time, shutil
+from pathlib import Path
 
 BASE = "https://www.math.u-szeged.hu/~mmaroti/schweitzer/"
-OUT = r"C:\MathTrans\schweitzer\PDF"
+OUT = str(Path(__file__).resolve().parent / "原始资料")
 os.makedirs(OUT, exist_ok=True)
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 
@@ -35,7 +36,9 @@ def fetch(url, dst, tries=6):
     return False
 
 for f in files:
-    dst = os.path.join(OUT, f)
+    year = f.split("-")[1].split(".")[0]
+    kind = "英文试题" if "-eng." in f else "原文题解" if "-meg." in f else "原文试题"
+    dst = os.path.join(OUT, f"{year}-{kind}.pdf")
     if os.path.exists(dst) and os.path.getsize(dst) > 1000 and open(dst,"rb").read(4)==b"%PDF":
         print("skip", f); continue
     if os.path.exists(dst):

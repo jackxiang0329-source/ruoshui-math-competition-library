@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
 """中文与公式质检：标点、错漏、括号平衡、公式异常。
-适配施魏策尔工程：扫描 content.tex 与 years/*.tex。"""
-import io, re, glob, os
+适配合订工程：扫描中文主文件。"""
+import io, re, os
+from pathlib import Path
 
-D = r"C:\MathTrans\schweitzer\生成"
-TXT = r"C:\MathTrans\schweitzer\文本"
-files = [os.path.join(D, "content.tex")] + sorted(glob.glob(os.path.join(D, "years", "*.tex")))
+D = str(Path(__file__).resolve().parent)
+TXT = D
+files = [os.path.join(D, "匈牙利大学生数学竞赛.tex")]
 S = "\n".join(io.open(f, encoding="utf-8").read() for f in files)
 lines = S.split("\n")
 out = io.open(os.path.join(TXT, "_qc.txt"), "w", encoding="utf-8")
