@@ -1086,3 +1086,8 @@ xelatex -interaction=nonstopmode Gorbachev.tex
 ## 2026-12-03：BuzzFrenzyTV账号OCR文本全部合订
 
 将该账号剩余100份Markdown散件全部归入既有 BuzzFrenzyTV.json，连同上一轮已合订2份共102条，按原日期编号排序；每条保留原UTF-8正文及Git blob SHA，102条重新计算Git blob SHA-1全部一致。原散件总69,378字节，取消 BuzzFrenzyTV/ 子目录，不新增文件。新合订文件blob `59baeeaa1cd44c56e004fe52404415ea70b185c4`；原合订文件及原散件可由父提交恢复。保留全部独立来源记录、原图、生成TEX、PDF及索引；既有 ocr_text.py 支持该格式，不更改读取接口。未执行编译或生成脚本，未作数学终审，外部旧链接未穷尽核验。
+
+
+## 2026-12-03：LCW872账号OCR文本全部合订
+
+将 LCW872 账号全部108份Markdown散件按原日期编号归入同名 `LCW872.json`（format=1），原始正文共193812字节。逐份核对原树blob SHA、UTF-8字节长度，并从合订JSON重新解析计算Git blob SHA-1，108条全部一致。移除108份散件并新增1份合订，净减107文件，取消该账号散件目录；新合订blob `9c981e23975b0668f8163923272572fed2e87172`。保留所有来源编号、原图、生成TEX、PDF及索引；现有 `ocr_text.py`、`make_content.py`、`filter_cn.py` 兼容，无需修改接口。未执行编译或生成脚本，未做数学终审，外部旧链接未穷尽核验。原文件可由父提交恢复。
