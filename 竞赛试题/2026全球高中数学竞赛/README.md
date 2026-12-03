@@ -58,7 +58,7 @@ ETEAM、FEMSSISA、NZMO、TFJM、USAMTS的独立历史CSV已合为各赛事的 `
 
 ### 第 11 轮（2026-11-07）：Purple Comet! 高中组
 - [2026 Purple Comet! 高中组 30题逐题核验与补录记录](历史批次/早期赛事与台账/历史质检记录.md#第11轮)：官方5页原卷逐页核对；历史19题复核，第 11 轮净新增11题，整卷30/30。
-- [逐题核验CSV](历史批次/早期赛事与台账/第11轮_PurpleComet_30题逐题核验.csv)；[来源与版权记录](历史批次/早期赛事与台账/历史质检记录.md#来源与版权记录)。
+- [逐题核验CSV](历史批次/早期赛事与台账/历史审计与校验档案.json)（[原件](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/f9b013f6db90ed76beeb84d64c1fea2c7c4fd7d0/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E6%97%A9%E6%9C%9F%E8%B5%9B%E4%BA%8B%E4%B8%8E%E5%8F%B0%E8%B4%A6/%E7%AC%AC11%E8%BD%AE_PurpleComet_30%E9%A2%98%E9%80%90%E9%A2%98%E6%A0%B8%E9%AA%8C.csv)）；[来源与版权记录](历史批次/早期赛事与台账/历史质检记录.md#来源与版权记录)。
 - 版权：原卷标注 © Titu Andreescu and Jonathan Kane；未找到中文翻译公开再版许可，因此仅推送元数据，不推送题目正文、TeX或PDF。
 - 第 11 轮不据此更改历史43套声称37/6基线；该基线仍需逐卷映射。最新可读工作台账（2026-11-05）与历史口径存在差异，详见本轮对话交付的纠偏说明。
 
