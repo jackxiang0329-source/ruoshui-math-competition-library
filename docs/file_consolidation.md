@@ -1081,3 +1081,8 @@ xelatex -interaction=nonstopmode Gorbachev.tex
 扫描全部散件，识别38组完全一致的Git blob（76份原Markdown）。按既有 format=1 账号JSON格式归并：BuzzFrenzyTV 2份、Diarytells 50份、MaureenNeesp6k 10份、USDescartes 2份、chris_juravich 10份、fpmarin 2份。全部76条保留原账号、日期编号、UTF-8原文、原Git blob SHA，逐条重新计算 Git blob SHA-1 一致；相同正文的独立来源记录未删除。6个账号JSON新建，76份散件移除，净减70文件；剩余散件仍由既有 ocr_text.py 兼容读取，已有两账号JSON、生成TEX、索引及原始资料保持原样。此次非逐题语义去重。
 
 成品目录仅有一份PDF，原样迁至 mathbook/X数学推文合集.pdf，原blob `7a087636273c605e47675c77b9db7333e32461f1` 不变，取消成品目录。build.py 和 _xls_update.py 输出路径同步，build.py 清理改用 os.remove，原质检逻辑保留。未执行编译及脚本；历史绝对路径输入、外部旧链接仍待核验。原文件可由父提交恢复。
+
+
+## 2026-12-03：BuzzFrenzyTV账号OCR文本全部合订
+
+将该账号剩余100份Markdown散件全部归入既有 BuzzFrenzyTV.json，连同上一轮已合订2份共102条，按原日期编号排序；每条保留原UTF-8正文及Git blob SHA，102条重新计算Git blob SHA-1全部一致。原散件总69,378字节，取消 BuzzFrenzyTV/ 子目录，不新增文件。新合订文件blob `59baeeaa1cd44c56e004fe52404415ea70b185c4`；原合订文件及原散件可由父提交恢复。保留全部独立来源记录、原图、生成TEX、PDF及索引；既有 ocr_text.py 支持该格式，不更改读取接口。未执行编译或生成脚本，未作数学终审，外部旧链接未穷尽核验。
