@@ -602,3 +602,10 @@ FEMSSISA 第102、103、105轮的6份Markdown原文并入现有赛事历史质�
 - [竞赛试题/大学竞赛/近畿大学数学竞赛试题](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-report-and-draft-cleanup/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E8%BF%91%E7%95%BF%E5%A4%A7%E5%AD%A6%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/.codebuddy)
 - [网络数学/数学社交平台/X数学帖子翻译汇总/mathbook](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-report-and-draft-cleanup/%E7%BD%91%E7%BB%9C%E6%95%B0%E5%AD%A6/%E6%95%B0%E5%AD%A6%E7%A4%BE%E4%BA%A4%E5%B9%B3%E5%8F%B0/X%E6%95%B0%E5%AD%A6%E5%B8%96%E5%AD%90%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/mathbook/.codebuddy)
 - [资格考试/剑桥大学数学系入学考试及解析（Step 2&3）](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/archive/pre-report-and-draft-cleanup/%E8%B5%84%E6%A0%BC%E8%80%83%E8%AF%95/%E5%89%91%E6%A1%A5%E5%A4%A7%E5%AD%A6%E6%95%B0%E5%AD%A6%E7%B3%BB%E5%85%A5%E5%AD%A6%E8%80%83%E8%AF%95%E5%8F%8A%E8%A7%A3%E6%9E%90%EF%BC%88Step%202%263%EF%BC%89/.codebuddy)
+
+
+## 2026-12-03：11月6日历史台账合订与日期目录扁平化
+
+原13份文件中的11份CSV合入既有JSON档案，保存原文件名、路径、字节数、Git blob、CSV全文及解析后的行数组。原JSON记录不变，质检记录的当前链接同步指向新档案并保留CSV原件链接。原日期子目录取消，两个保留文件采用日期前缀命名。本轮不动任何独立试题、译稿或编译源码，不更改历史质检状态。
+
+- [2026-11-06 整目录原件](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/79bc96bc0b2cb08240c0debb2ca7a2a57f4486e0/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/2026%E5%85%A8%E7%90%83%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E6%97%A5%E6%9C%9F%E6%89%B9%E6%AC%A1/2026-11-06) → `竞赛试题/2026全球高中数学竞赛/历史批次/日期批次/2026-11-06_历史质检记录.md`、`竞赛试题/2026全球高中数学竞赛/历史批次/日期批次/2026-11-06_历史审计与校验档案.json`。
