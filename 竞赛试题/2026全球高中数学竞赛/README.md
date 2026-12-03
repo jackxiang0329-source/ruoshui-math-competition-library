@@ -7,6 +7,11 @@
 - [按日期归档](%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/%E6%97%A5%E6%9C%9F%E6%89%B9%E6%AC%A1/) · 各轮记录。[第 40 轮 AIME II](%E5%8E%86%E5%8F%B2%E6%89%B9%E6%AC%A1/AIME-II-%E7%AC%AC40%E8%BD%AE/summary.md)单独存放。
 - [补充卷](%E8%A1%A5%E5%85%85%E5%8D%B7/) · CEMC Fermat。
 
+## 历史质检合订记录
+
+- [TFJM 2026 历史质检记录](历史批次/赛事分卷/TFJM/历史质检记录.md)：第92—96、100、101轮原文。
+- [FEMSSISA 2026 历史质检记录](历史批次/赛事分卷/FEMSSISA/历史质检记录.md)：第86、104、106—108轮原文。
+
 ## 本目录的后续记录
 
 - [第 39 轮 CEMC Euclid 补充卷](%E8%A1%A5%E5%85%85%E5%8D%B7_CEMC_Euclid2026_%E7%AC%AC39%E8%BD%AE/README.md)
