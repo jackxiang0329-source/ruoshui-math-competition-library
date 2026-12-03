@@ -5725,13 +5725,932 @@ m^{3}=\sum\{a^{3}:a\in S\}+3\sum\{a^{2}b:a,b\in S\}+6\sum\{abc:a,b,c\in S\}=m+3(
 \section*{\hypertarget{sol-2015-2}{}2015:2}
 \textbf{（解答见第 8 章。）}
 % 原文件结束：chapters/ch10.tex
-\input{chapters/ch11}
+% 原文件：chapters/ch11.tex；Git blob：54d44c67588662ae7093946c27538959bfb0e442
+\chapter{数论}
+
+\section*{\hypertarget{sol-2002-3}{}2002:3}
+有理数 $2002/2001$ 有多少种方式写成两个形如 $(n+1)/n$（$n$ 为正整数）的有理数之积？
+
+\begin{solution}
+先证一个更一般的结果。设 $m$ 为正整数，记 $\tau(m)$、$\tau(m+1)$ 分别为 $m$ 与 $m+1$ 的正因子个数。设
+\[
+\frac{m+1}{m}=\frac{p+1}{p}\cdot\frac{q+1}{q},
+\]
+其中 $p,q$ 为大于 $m$ 的正整数。则 $(m+1)pq=m(p+1)(q+1)$，化简为 $(p-m)(q-m)=m(m+1)$。故 $p=m+u$，$q=m+v$，其中 $uv=m(m+1)$。故 $(m+1)/m$ 的每个表示对应 $m(m+1)$ 的一个因子分解。
+
+另一方面，若 $uv=m(m+1)$，则
+\[
+\frac{m+u+1}{m+u}\cdot\frac{m+v+1}{m+v}
+=\frac{m^{2}+m(u+v+2)+uv+(u+v)+1}{m^{2}+m(u+v)+uv}
+\]
+\[
+=\frac{m^{2}+(m+1)(u+v)+m(m+1)+2m+1}{m^{2}+m(u+v)+m(m+1)}
+=\frac{(m+1)[(m+1)+(u+v)+m]}{m[m+(u+v)+m+1]}=\frac{m+1}{m}.
+\]
+故表示与 $m(m+1)$ 的互补因子无序对 $(u,v)$ 一一对应。因 $m(m+1)$ 不是平方数，$u,v$ 总互异。因 $m$ 与 $m+1$ 互素，$m(m+1)$ 的因子数为 $\tau(m)\tau(m+1)$，故表示数为 $\frac12\tau(m)\tau(m+1)$。
+
+现考虑 $m=2001$。因 $2001=3\times 23\times 29$，$\tau(2001)=8$；因 $2002=2\times 7\times 11\times 13$，$\tau(2002)=16$。故所求表示数为 $64$。
+\end{solution}
+
+\section*{\hypertarget{sol-2003-4}{}2003:4}
+\textbf{（解答见第 4 章。）}
+
+\section*{\hypertarget{sol-2004-3}{}2004:3}
+设 $u$ 与 $v$ 为正整数 $n$ 的正整数因子，且 $uv<n$。是否必有 $n/u$ 与 $n/v$ 的最大公约数大于 $1$？
+
+\begin{solution}
+\textbf{解法 1.} 设 $n=ur=vs$。则 $uv<n\Rightarrow v<r$，$u<s$，故 $n^{2}=uvrs\Rightarrow rs>n$。设 $r$ 与 $s$ 的最大公约数为 $g$，最小公倍数为 $m$。则 $m\le n<rs=gm$，故 $g>1$。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 2.} 设 $g=\gcd(u,v)$，$u=gs$，$v=gt$。则 $gst\le g^{2}st<n$，故 $st<n/g$。$s$ 与 $t$ 是互素整数，且都整除 $n/g$。故 $n/g=dst$ 对某 $d>1$。故 $n/u=n/(gs)=dt$ 且 $n/v=n/(gt)=ds$，故 $n/u$ 与 $n/v$ 都被 $d$ 整除，其最大公约数大于 $1$。
+\end{solution}
+
+\section*{\hypertarget{sol-2004-9}{}2004:9}
+\textbf{（解答见第 8 章。）}
+
+\section*{\hypertarget{sol-2005-7}{}2005:7}
+设 $f(x)$ 为非零次多项式，当 $x$ 为整数时只取整数值，设 $P$ 为所有至少整除某个 $f(m)$（$m$ 为整数）的素数之集合。证明 $P$ 为无限集合。
+
+\begin{solution}
+\textbf{解法 1.} 设 $r$ 为整除所有 $f(m)$（$m\in\Z$）的最大整数，令 $g(x)=f(x)/r$。则 $g(x)$ 是满足题设条件的非常数多项式，且整除某个 $f(m)$ 的素数集是整除某个 $g(m)$ 的素数集与整除 $r$ 的有限素数集之并。故只需处理 $g(x)$。
+
+设 $\{p_1,p_2,\ldots,p_k\}$ 为有限个互异素数。因 $g(m)$（$m\in\Z$）的最大公约数为 $1$，存在数集 $S_1$ 使 $g(m)$ 不被 $p_1$ 整除。作为归纳假设，设 $1\le i\le k-1$ 且已证存在整数集 $S_i$ 使 $g(m)$ 不被 $p_1,\ldots,p_i$ 中任何一个整除。对任何整数 $n,s$，$g(n)\equiv g(n+sp_1p_2\cdots p_i)\pmod{p_1p_2\cdots p_i}$。设 $a\in S_i$，则 $a+sp_1p_2\cdots p_i$ 也属于 $S_i$（对所有 $s$）。
+
+存在整数 $b$ 使 $g(b)$ 不被 $p_{i+1}$ 整除。则当 $n\equiv b\pmod{p_{i+1}}$ 时 $g(n)$ 也不被 $p_{i+1}$ 整除。因 $p_1\cdots p_i$ 与 $p_{i+1}$ 互素，$a+sp_1\cdots p_i$ 随 $s$ 取遍完整剩余系，特别地对某些 $s$ 与 $b$ 同余。故 $S_i$ 含某数 $n$ 使 $g(n)$ 不被 $p_{i+1}$ 整除。故 $S_{i+1}=\{m:g(m)$ 不被 $p_j\ (1\le j\le i+1)$ 整除$\}$ 非空。
+
+故对任意素数集 $\{p_1,\ldots,p_k\}$，存在整数 $m$ 使 $g(m)$ 不被其中任何一个整除，结论得证。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 2.} 设 $f(x)=\sum_{k=0}^{n}a_kx^{k}$。数 $a_0=f(0)$ 为有理数。事实上，$f(0),f(1),\ldots,f(n)$ 都是整数；写出这些条件得关于系数 $a_0,\ldots,a_n$ 的、整数系数且行列式非零的 $n+1$ 元线性方程组，其解为有理值。故 $f(x)$ 的所有系数都是有理数。将 $f(x)$ 乘以各分母的最小公倍数得多项式 $g(x)$，当 $x$ 为整数时取整数值。
+
+若可能，设 $f(x)$（$x$ 为整数）的值只被有限集 $Q$ 中的素数整除。则 $g(x)$ 亦然，其素数集 $P$ 由 $Q$ 中素数与最小公倍数的素因子组成。对每个 $p\in P$，选正整数 $a_p$ 使 $p^{a_p}$ 不整除 $g(0)$。设 $N=\prod\{p^{a_p}:p\in P\}$。则对每个整数 $u$，$g(Nu)\equiv g(0)\not\equiv 0\pmod N$。然而对所有 $u$，$g(Nu)=\prod p^{b_p}$（$0\le b_p\le a_p$）。因这种数只有有限个，某数必被 $g$ 无穷多次取到，矛盾。（或者：可推出对所有 $u$ 有 $g(Nu)\le N$，与 $|g(Nu)|$ 随 $u$ 趋于无穷矛盾。）
+\end{solution}
+
+\section*{\hypertarget{sol-2007-2}{}2007:2}
+确定互异的正整数 $a,b,c,d,e$，使五个数 $a,b^{2},c^{3},d^{4},e^{5}$ 构成等差数列。
+
+\begin{solution}
+\textbf{解法 1.} 一个例子由等差数列 $(1,9,17,25,33)$ 乘以 $3^{24}5^{30}11^{24}17^{20}$ 得到：
+\[
+(a,b,c,d,e)=(3^{24}5^{30}11^{24}17^{20},\,3^{13}5^{15}11^{12}17^{10},\,3^{8}5^{10}11^{8}17^{7},\,3^{6}5^{8}11^{6}17^{5},\,3^{5}5^{6}11^{5}17^{4}).
+\]
+\end{solution}
+
+\begin{solution}
+\textbf{解法 2.} [G. Siu] 设
+\[
+(a,b,c,d,e)=(3^{3}\times 97^{24}\times 65^{20},\,7\times 97^{12}\times 65^{10},\,65^{7}\times 97^{8},\,3\times 97^{6}\times 65^{5},\,97^{5}\times 65^{4}).
+\]
+则
+\[
+(a,b^{2},c^{3},d^{4},e^{5})=(3^{3}k,\,49k,\,65k,\,81k,\,97k),
+\]
+其中 $k=65^{20}\times 97^{24}$。
+\end{solution}
+
+\begin{remark}
+两位解题者发现公差本身可为常数（即等差数列可恒等），给出例子 $(a,b,c,d,e)=(n^{60},n^{30},n^{20},n^{15},n^{12})$（整数 $n\ge 2$）。
+\end{remark}
+
+\section*{\hypertarget{sol-2007-6}{}2007:6}
+\textbf{（解答见第 4 章。）}
+
+\section*{\hypertarget{sol-2007-9}{}2007:9}
+哪些整数可以写成
+\[
+\frac{(x+y+z)^{2}}{xyz}
+\]
+的形式，其中 $x,y,z$ 为正整数？
+
+\begin{solution}
+设 $F(x,y,z)$ 为所述表达式。不失一般性设 $x\le y\le z$。设 $F(x,y,z)=n$。则
+\[
+nxyz=(x+y+z)^{2}=(x+y)^{2}+2z(x+y)+z^{2},
+\]
+故 $z$ 整除 $(x+y)^{2}$。设 $w=(x+y)^{2}/z$。则
+\[
+F(x,y,w)=\frac{(z+x+y)^{2}}{zxy}=\frac{(zx+zy+(x+y)^{2})^{2}}{zxy(x+y)^{2}}=F(x,y,z).
+\]
+若 $x+y\le z$，则 $w\le x+y$。故若 $n$ 有表示，可找到使 $z\le x+y$ 的表示。则
+\[
+n=\frac{x}{yz}+\frac{y}{xz}+\frac{z}{xy}+2\left(\frac1x+\frac1y+\frac1z\right)
+\le\frac1z+\frac1x+\frac2x+\frac2y+\frac1y+\frac1z\le\frac3x+\frac7z.
+\]
+若 $(x,y,z)=(1,1,1)$，则 $n=9$。否则 $n<9$。有 $F(9,9,9)=1$，$F(4,4,8)=2$，$F(3,3,3)=3$，$F(2,2,4)=4$，$F(1,4,5)=5$，$F(1,2,3)=6$，$F(1,1,2)=8$。
+
+然而 $F(x,y,z)$ 不能等于 $7$。设 $2\le x\le y\le z\le x+y\le 2y$，则
+\[
+F(x,y,z)\le 6.
+\]
+再设 $x=1$ 且 $y\le z\le 1+y$。因 $F(1,1,1)$ 与 $F(1,1,2)$ 不等于 $7$，$y\ge 2$。但
+\[
+F(1,y,y)=\frac{(2y+1)^{2}}{y^{2}}=4+\frac4y+\frac1{y^{2}}<7,
+\]
+且
+\[
+F(1,y,y+1)=\frac{(2y+2)^{2}}{y(y+1)}=\frac{4(y+1)}y=4+\frac4y<7.
+\]
+故 $F(x,y,z)=7$ 不可能。因此只能表示整数 $1,2,3,4,5,6,8$。
+\end{solution}
+
+\section*{\hypertarget{sol-2008-8}{}2008:8}
+设 $b\ge 2$ 为整数进位制基数，$1\le r\le b-1$。确定所有形如
+\[
+\overline{a_{r-1}a_{r-2}\ldots a_2a_1a_0}\equiv a_{r-1}b^{r-1}+a_{r-2}b^{r-2}+\cdots+a_1 b+a_0
+\]
+的 $r$ 位数之和，其中各位数字从左到右严格递增：$1\le a_{r-1}<a_{r-2}<\cdots<a_1<a_0\le b-1$。
+
+\begin{solution}
+答案为 $\binom{b}{r+1}\overline{12\ldots r}$，即 $\binom{b}{r+1}$ 乘以数 $\overline{12\ldots r}$。
+
+设 $n_s$ 表示 $s$ 位数 $\overline{12\ldots s}$。用双重归纳证明：对 $b-1\ge k\ge r$，所有个位数字为 $k$ 的 $r$ 位数之和为 $n_r\binom{k}{r}$。
+
+当 $r=1$ 时，只有一个以 $k$ 结尾的数，即 $k$ 本身，所求和为 $k=1\times\binom k1$。对任意 $r$ 与 $k=r$，唯一符合条件的数是 $\overline{12\ldots r}=n_r$。
+
+设结果对 $r-1$ 与 $k$ 成立。以 $k+1$ 结尾的 $r$ 位数分两类：(a) 倒数第二位不超过 $k-1$ 的，与 (b) 最后两位为 $k$ 与 $k+1$ 的。类 (a) 有 $\binom{k-1}{r-1}$ 个数，类 (b) 有 $\binom{k-1}{r-2}$ 个数。类 (a) 中的数可由所有个位为 $k$ 的 $r$ 位数把最后一位加 $1$ 得到（其余位不变），故类 (a) 之和为（归纳假设的值加上相应的 $1$ 的贡献）。
+
+最终对所有 $k$ 求和，得所有符合条件的 $r$ 位数之和为
+\[
+n_r\binom b{r+1}.
+\]
+\end{solution}
+
+\section*{\hypertarget{sol-2009-3}{}2009:3}
+对每个正整数 $n$，设 $p(n)$ 为 $n$ 的所有正因子之积。能否找到两个互异的正整数 $m$ 与 $n$，使 $p(m)=p(n)$？
+
+\begin{solution}
+答案是否定的。函数 $p(n)$ 是一一的。观察到，因每个因子 $d$ 可与 $n/d$ 配对（除非 $n$ 为平方数且 $d$ 为其平方根），$p(n)=n^{\tau(n)/2}$，其中 $\tau(n)$ 为 $n$ 的因子数。
+
+设 $p(m)=p(n)$ 且 $q$ 为任意素数。设整除 $m$ 与 $n$ 的 $q$ 的最高次幂分别为 $q^{u}$ 与 $q^{v}$。整除 $p(m)$ 的 $q$ 的最高次幂指数为 $(u\tau(m))/2$，整除 $p(n)$ 的为 $(v\tau(n))/2$。（指数确为整数，因 $\tau(n)$ 为奇数当且仅当所有 $u$ 为偶数。）
+
+因 $p(m)=p(n)$，得 $u\tau(m)=v\tau(n)$。若对某素数 $q$ 有 $u<v$，则对所有素数 $q$ 都是如此，故 $m<n$ 且 $\tau(m)<\tau(n)$。故 $u<v$ 不可能，$u>v$ 亦然。故对每个素数 $q$ 有 $u=v$，即 $m=n$。
+\end{solution}
+
+\section*{\hypertarget{sol-2009-6}{}2009:6}
+确定方程
+\[
+2^{x}3^{y}-5^{z}7^{w}=1
+\]
+的所有非负整数解 $(x,y,z,w)$。
+
+\begin{solution}
+由奇偶性，必有 $x\ge 1$。先设 $y\ge 1$，$z\ge 1$，$w\ge 1$。因 $2^{x}3^{y}=6^{y}2^{x-y}\equiv 2^{x-y}\equiv 1\pmod 5$，故 $x\equiv y\pmod 4$，$x$ 与 $y$ 同奇偶。因 $2^{x}3^{y}\equiv 1\pmod 7$，得 $(x,y)\equiv(0,0),(1,4),(2,2),(3,0),(4,4),(5,2)\pmod 6$。故 $x,y$ 均为偶数。设 $x=2u$，$y=2v$。则
+\[
+5^{z}7^{w}=2^{2u}3^{2v}-1=(2^{u}3^{v}-1)(2^{u}3^{v}+1).
+\]
+右边两因子互素（为相邻奇数），故一个为 $5$ 的幂、另一个为 $7$ 的幂。于是 $2^{u}3^{v}\pm 1=5^{z}$ 且 $2^{u}3^{v}\mp 1=7^{w}$，得 $7^{w}-5^{z}=\mp 2$。观察到 $7^{w}$ 模 $25$ 同余于 $1,7,-1,-7$ 之一，故 $7^{w}\mp 2$ 永不被 $25$ 整除。故 $z=1$，从而 $w=1$，得解 $(x,y,z,w)=(2,2,1,1)$。
+
+现考虑 $y,z,w$ 至少一个为零的情形。设 $y=0$。则 $2^{x}-1=5^{z}7^{w}$。若 $x$ 为偶，则左边被 $3$ 整除。故 $x$ 为奇。但 $x$ 为奇时左边不被 $5$ 整除。故 $z=0$ 且 $2^{x}-7^{w}=1$。这蕴含 $w=0$ 或 $x$ 被 $3$ 整除。两个直接可能为 $(x,w)=(1,0)$ 与 $(3,1)$。设 $x=3r$（$r\ge 2$）。则 $7^{w}=(2^{r})^{3}-1=(2^{r}-1)(2^{2r}+2^{r}+1)$，右边两因子都是 $7$ 的非平凡幂。但右边两因子不可能都被 $7$ 整除，无更多解。
+
+故 $y=0$ 时只有解 $(x,y,z,w)=(1,0,0,0),(3,0,0,1)$。
+
+$x,y$ 都为正而 $z=0$ 不可能，否则 $2^{x}3^{y}-5^{z}7^{w}\equiv-1\pmod 3$。
+
+最后设 $x,y$ 都为正且 $w=0$。因 $5^{z}+1\equiv 2\pmod 4$，必有 $x=1$。观察到 $5^{z}+1\equiv 0\pmod 9$ 仅当 $z\equiv 3\pmod 6$；而当 $z\equiv 3\pmod 6$ 时 $5^{z}+1\equiv 0\pmod 7$。故要么 $5^{z}+1$ 不被 $9$ 整除，要么被 $7$ 整除。两种情形都不能是 $2^{x}3^{y}$（$y\ge 2$）的形式。故 $y=1$。得唯一解 $(x,y,z,w)=(1,1,1,0)$。
+
+综上，方程共有四个整数解：
+\[
+(x,y,z,w)=(2,2,1,1),(1,1,1,0),(3,0,0,1),(1,0,0,0).
+\]
+\end{solution}
+
+\section*{\hypertarget{sol-2009-9}{}2009:9}
+设 $p$ 为模 $4$ 余 $1$ 的素数。对每个实数 $x$，设 $\{x\}=x-\lfloor x\rfloor$ 表示 $x$ 的小数部分。确定
+\[
+\sum\left\{\frac{k^{2}}{p}:1\le k\le\frac{p-1}{2}\right\}.
+\]
+
+\begin{solution}
+当 $x$ 不被 $p$ 整除时，$x\not\equiv-x\pmod p$（因 $p$ 为奇）。又 $x^{2}\equiv y^{2}\pmod p$ 当且仅当 $x\equiv y$ 或 $x\equiv-y\pmod p$，故映射 $x\to x^{2}$ 在 $\Z_p^{*}$（模 $p$ 与 $p$ 互素的整数）上是二对一的；故 $\Z_p^{*}$ 恰有 $\frac12(p-1)$ 个元素是平方元。
+
+先证 $m$ 是模 $p$ 平方元当且仅当 $p-m$ 是模 $p$ 平方元。
+
+若 $s$ 是 $\Z_p^{*}$ 中的平方元，$r^{2}=s$，则 $s^{-1}=(r^{-1})^{2}$ 也是平方元，故可把平方元分成不相交的逆元集。$s=s^{-1}$ 仅当 $s^{2}=1$ 或 $s=\pm 1$（在 $\Z_p$ 中）。故这些不相交集在平方元不为 $1$ 或 $-1$ 时恰含两个元素。因有偶数个 $\frac12(p-1)$ 个平方元且 $1$ 是平方元，必有另一个逆平方元的单元素集，它只能是 $-1$。故 $-1$ 是 $\Z_p^{*}$ 中的平方元。因此若 $m$ 是 $\Z_p^{*}$ 中的平方元，则 $-m=(-1)m$ 也是。换言之，$m$ 是模 $p$ 平方元当且仅当 $p-m$ 是模 $p$ 平方元。
+
+集合 $\{k^{2}:1\le k\le\frac12(p-1)\}$ 恰含每个非零平方元一次，故有 $\frac14(p-1)$ 对形如 $\{m,p-m\}$ 的平方元（$1\le m\le\frac12(p-1)$）。若 $k^{2}\equiv r$（$1\le r\le p-1$），则 $\{k^{2}/p\}=r/p$。因此
+\[
+\sum_{k=1}^{(p-1)/2}\left\{\frac{k^{2}}p\right\}
+=\sum\left\{\frac mp+\frac{p-m}{p}:1\le m\le\frac12(p-1),\ m\ \text{是模}\ p\ \text{平方元}\right\}
+=\frac{p-1}{4}.
+\]
+\end{solution}
+
+\section*{\hypertarget{sol-2011-10}{}2011:10}
+\textbf{（解答见第 2 章。）}
+
+\section*{\hypertarget{sol-2012-2}{}2012:2}
+设 $f$ 为定义于整数集 $\Z$ 上、取整数值的函数，满足：对每对整数 $a,b$，$f(b)-f(a)$ 是 $b-a$ 的倍数。又设 $p$ 为整系数多项式，使对无穷多个整数 $n$ 有 $p(n)=f(n)$。证明对每个正整数 $x$，$p(x)=f(x)$。
+
+\begin{solution}
+设 $q(x)=f(x)-p(x)$（$x$ 为整数）。函数 $q(x)$ 在无限整数集 $M$ 上为零，且对每对整数 $a,b$，$q(a)-q(b)$ 被 $a-b$ 整除（因 $p(x)$ 亦然：若 $p(x)=\sum c_i x^{i}$，则 $p(a)-p(b)=\sum c_i(a^{i}-b^{i})=(a-b)\sum c_i(a^{i-1}+a^{i-2}b+\cdots+b^{i-1})$）。
+
+设 $n$ 为任意整数。则 $q(n)=q(n)-q(m)$ 被 $n-m$ 整除，对每个 $m\in M$。于是要么 $q(n)=0$，要么 $|q(n)|\ge|n-m|$ 对无穷多个整数 $m$ 成立。后一情形不可能（因 $M$ 无限，$|n-m|$ 可任意大）。故 $q(n)=0$，结论得证。
+\end{solution}
+
+\begin{remark}
+函数 $f(x)$ 本身不必是多项式。例如可取 $f(x)=x+\sin\pi x$。
+\end{remark}
+
+\section*{\hypertarget{sol-2012-4}{}2012:4}
+(a) 设 $n,k$ 为正整数。证明 $\{n,n+1,n+2,\ldots,n+k\}$ 的最小公倍数等于
+\[
+r\,n\binom{n+k}{k}
+\]
+对于某个正整数 $r$。
+(b) 对每个正整数 $k$，证明存在无穷多个正整数 $n$，使 (a) 中定义的数 $r$ 等于 $1$。
+
+\begin{solution}
+\textbf{解法 1.} (a) 观察到
+\[
+n\binom{n+k}{k}=\frac{n(n+1)(n+2)\cdots(n+k)}{(1)(2)(3)\cdots(k)}.
+\]
+设 $p$ 为任意素数，$p^{b}$ 为整除 $n,n+1,\ldots,n+k$ 中某个数的 $p$ 的最高次幂；即 $p^{b}$ 是 $n,\ldots,n+k$ 的最小公倍数的素因子分解中 $p$ 的幂。需证 $p$ 整除 $n\binom{n+k}{k}$ 的幂不超过 $b$。
+
+设 $n+u$ 被 $p^{b}$ 整除（$0\le u\le k$）。写 $n\binom{n+k}{k}=(n+u)\times A\times B$，其中
+\[
+A=\frac{(n+u+1)(n+u+2)\cdots(n+k)}{(1)(2)\cdots(k-u)}
+\]
+与
+\[
+B=\frac{(n+u-1)(n+u-2)\cdots n}{(k-u+1)(k-u+2)\cdots k}.
+\]
+因 $n+u+i\equiv i\pmod{p^{b}}$，$p$ 以相同幂整除 $n+u+i$ 与 $i$（$1\le i\le k-u$）。故 $A$ 化为最简后分子不被 $p$ 整除。因 $n+u-i\equiv-i\pmod{p^{b}}$（$1\le i\le u$）且 $k-u+1,\ldots,k$ 构成 $u$ 个连续整数，对每个幂 $p^{a}$（$a\le b$），$p^{a}$ 在 $k-u+1,\ldots,k$ 中整除一个数的次数至多比在 $-1,\ldots,-u$ 或 $n+u-1,\ldots,n$ 中多一次。故整除 $B$ 分母的 $p$ 的幂至多比整除其分子的幂大 $b$。因 $n+u$ 恰被 $p^{b}$ 整除，整除 $n\binom{n+k}{k}$ 的 $p$ 的最高幂不超过 $b$。结论得证。
+
+(b) 设 $n=r\times k!$（$r$ 为任意正整数）。则 $n\binom{n+k}{k}=rn(n+1)\cdots(n+k)/k!=r\cdot r k!(n+1)\cdots(n+k)$，它是 $n,n+1,\ldots,n+k$ 的公倍数，且是它们最小公倍数的因子，故必等于最小公倍数（此时 $r$ 为 $1$）。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 2.} [J. Zung] (a) 对素数 $p$，设 $f_p(m)$ 为整除整数 $m$ 的 $p$ 的最高次幂的指数。需证
+\[
+f_p(n(n+1)\cdots(n+k))-f_p(k!)=f_p\left(n\binom{n+k}{k}\right)
+\le f_p(\operatorname{lcm}(n,n+1,\ldots,n+k))=\max\{f_p(m):n\le m\le n+k\}.
+\]
+设 $M$ 为 $f_p(m)$（$n\le m\le n+k$）的最大值。则 $f_p(n(n+1)\cdots(n+k))$ 是 $i$ 从 $1$ 到 $M$ 时 $\{n,\ldots,n+k\}$ 中 $p^{i}$ 的倍数个数之和。这至多比 $\{1,2,\ldots,k\}$ 中 $p^{i}$ 的倍数个数多一次（当 $n$ 是 $p^{i}$ 的倍数时取等）。故
+\[
+f_p(n(n+1)\cdots(n+k))\le\sum_{1\le i\le M}\left(\left\lfloor\frac{k}{p^{i}}\right\rfloor+1\right)=f_p(k!)+M,
+\]
+结论得证。
+
+(b) 当 $n$ 对每个素数 $p$ 都是 $p^{f_p(k!)}$ 的倍数时取等。
+\end{solution}
+
+\section*{\hypertarget{sol-2013-1}{}2013:1}
+(a) 设 $a$ 为大于 $3$ 的奇正整数，$n$ 为正整数。证明
+\[
+a^{2^{n}}-1
+\]
+至少有 $n+1$ 个互异的素因子。
+(b) 当 $a=3$ 时，确定所有使 (a) 中断言不成立的正整数 $n$。
+
+\begin{solution}
+\textbf{解法 1.} (a) 对 $n=1$，注意 $a^{2}-1=uv$，其中 $u=a-1$，$v=a+1$。因 $u,v$ 是相邻偶数，其一是 $2$ 与一个奇整数的乘积。故 $a^{2}-1$ 至少有两个素因子。
+
+归纳完成证明。设对指数 $n$ 成立。观察到
+\[
+a^{2^{n}}-1=(a^{2^{n-1}}+1)(a^{2^{n-1}}-1).
+\]
+右边第二因子由归纳假设至少有 $n$ 个互异素因子。第一因子模 $4$ 余 $2$，必有大于 $1$ 的奇因子。整除第一因子的任何奇素数不能整除第二因子，故共有至少 $n+1$ 个素因子。
+
+(b) 观察到 $3^{2}-1=2^{3}$，$3^{2^{2}}-1=3^{4}-1=2^{4}\times 5$，
+\[
+3^{2^{3}}-1=(3^{4}-1)(3^{4}+1)=(2^{4}\times 5)\times(2\times 41)=2^{5}\times 5\times 41,
+\]
+且
+\[
+3^{2^{4}}-1=(3^{8}-1)(3^{8}+1)=(2^{5}\times 5\times 41)\times(2\times 17\times 193)=2^{6}\times 5\times 17\times 41\times 193.
+\]
+如 (a) 归纳可证当 $n\ge 4$ 时 $3^{2^{n}}-1$ 有 $n+1$ 个互异素因子。当 $n=1,2,3$ 时恰有 $n$ 个互异素因子。
+\end{solution}
+
+\begin{solution}
+\textbf{解法 2.} [J. Love] (a) 观察到对每个正整数 $n$，
+\[
+a^{2^{n}}-1=(a-1)(a+1)(a^{2}+1)\cdots(a^{2^{n-1}}+1).
+\]
+该量被 $2$ 整除。因 $a$ 为奇，$a^{2}\equiv 1\pmod 4$，故右边乘积的最后 $n-1$ 项等于 $2$ 乘一个奇数，故至少有一个奇素因子。因 $a>3$，$a-1$ 与 $a+1$ 中至少一个等于 $2$ 乘一个奇素数。
+
+剩下证右边各因子不能同时被同一奇素数整除。若 $p$ 是 $a-1$ 的奇素因子，则其余各因子模 $p$ 都余 $2$。若 $i<j$ 且 $p$ 整除 $a^{2^{i}}+1$ 与 $a^{2^{j}}+1$，则因 $a^{2^{i}}+1$ 整除 $a^{2^{j}}-1$，$p$ 也整除它。但 $p$ 整除 $2=(a^{2^{j}}+1)-(a^{2^{j}}-1)$，矛盾。故 $a^{2^{n}}-1$ 被 $2$ 与 $n$ 个奇素数整除，它们分别是 $a^{2}-1$ 与 $a^{2^{i}}+1$（$1\le i\le n-1$）的互异因子。
+
+(b) 如 (a) 可证 $2$ 整除 $N\equiv 3^{2^{n}}-1$，且互异奇素数分别整除 $N$ 的 $n-1$ 个因子 $3^{2}+1,3^{4}+1,\ldots,3^{2^{n-1}}+1$。故至少有 $n$ 个互异素数整除 $N$。但 $3^{2^{3}}+1=6562=2\times 17\times 193$ 被两个奇素数整除，故当 $n\ge 4$ 时 $N$ 被 $n+1$ 个互异素数整除。因 $3^{2}-1=2^{3}$，$3^{4}-1=2^{4}\times 5$，$3^{8}-1=6560=2^{5}\times 5\times 41$，(a) 的断言对 $a=3$ 与 $n=1,2,3$ 不成立。
+\end{solution}
+
+\section*{\hypertarget{sol-2013-4}{}2013:4}
+设 $S$ 为形如 $x^{2}+xy+y^{2}$（$x,y$ 为整数）的整数之集合。
+\begin{enumerate}[(a)]
+\item 证明 $S$ 中的任何素数 $p$ 要么等于 $3$，要么模 $6$ 余 $1$。
+\item 证明 $S$ 包含所有平方数。
+\item 证明 $S$ 对乘法封闭。
+\end{enumerate}
+
+\begin{solution}
+(a) 设 $f(x,y)=x^{2}+xy+y^{2}$。则 $3=f(1,1)$ 可表示。可直接证 $2$ 不可表示（若 $x^{2}+xy+y^{2}=2$，则 $(2x+y)^{2}+3y^{2}=8$）。设 $p$ 为大于 $3$ 的素数且 $p=f(u,v)$。则模 $3$，
+\[
+0\equiv p\equiv 4p=4(u^{2}+uv+v^{2})=(2u+v)^{2}+3v^{2}\equiv(2u+v)^{2}\equiv 1.
+\]
+因 $p$ 为奇，结论得证。（或者模 $3$ 有 $0\equiv p=(u-v)^{2}+3uv\equiv(u-v)^{2}\equiv 1$。）
+
+(b) 观察到对每个整数 $a$，$a^{2}=f(a,0)=f(a,-a)$。
+
+(c) 观察到 $x^{2}+xy+y^{2}=(x-y\omega)(x-y\omega^{2})$，其中 $\omega$ 为虚三次单位根（$1+\omega+\omega^{2}=0$，可由 $x^{3}-y^{3}$ 在 $\C$ 上的线性因式分解推出）。则因 $\omega^{2}=-1-\omega$ 且 $\omega^{3}=1$，
+\[
+(x^{2}+xy+y^{2})(u^{2}+uv+v^{2})=[(x-y\omega)(x-y\omega^{2})][(u-v\omega)(u-v\omega^{2})]
+\]
+\[
+=[xu-(xv+yu)\omega+yv\omega^{2}][xu-(xv+yu)\omega^{2}+yv\omega]
+=[(xu-yv)-(xv+yu+yv)\omega][(xu-yv)-(xv+yu+yv)\omega^{2}].
+\]
+可直接验证
+\[
+f(x,y)f(u,v)=f(xu-yv,\,xv+yu+yv).
+\]
+\end{solution}
+
+\section*{\hypertarget{sol-2014-2}{}2014:2}
+对以十进制表示的正整数 $N$，$\bar N$ 表示将 $N$ 的数字逆序书写所得的整数。存在整数对 $(A,B)$，使 $A,\bar A,B,\bar B$ 均互异，且 $A\times B=\bar B\times\bar A$。例如，$3516\times 8274=4728\times 6153$。
+\begin{enumerate}[(a)]
+\item 确定如上所述的一对 $(A,B)$，使 $A$ 与 $B$ 均为两位数，且涉及的四个数字均互异。
+\item 是否存在如上所述的对 $(A,B)$，使 $A$ 有两位而 $B$ 有三位？
+\end{enumerate}
+
+\begin{solution}
+(a) 设 $A=10a+b$，$B=10u+v$，其中 $1\le a,b,u,v\le 9$。条件 $AB=\bar B\bar A$ 导致 $99(au-bv)=0$，故必要条件为 $au=bv$。有许多可能，包括 $(a,b;u,v)=(1,3;6,2)$。例如 $13\times 62=26\times 31$。（可能组合包括 $(A,B)=(12,42),(12,63),(13,62),(12,84),(14,82),(23,64),(24,63),(24,84),(23,96),(26,93),(34,86),(46,96),(48,63)$。）
+
+(b) 设 $A=10a+b$，$B=100u+10v+w$，其中 $abuw\ne 0$ 且 $0\le a,b,u,v,w\le 9$。条件 $AB=\bar B\bar A$ 导致
+\[
+111(au-bw)+10[a(v-w)+b(u-v)]=0.
+\]
+故 $a(v-w)+b(u-v)$ 必是 $111$ 的倍数。若和的两项异号，则和的绝对值不超过 $9\times 9=81$。若两项同号，则 $v-w$ 与 $u-v$ 同号，和的绝对值不超过
+\[
+|a(v-w)+b(u-v)|\le 9|(v-w)+(u-v)|=9|u-w|=81.
+\]
+故 $a(v-w)+b(u-v)=0$，即 $au=bw$。若 $v-w$ 与 $u-v$ 非零，则必异号。这些条件对例子必要且充分。试错得 $(a,b;u,v,w)=(1,2;2,3,1)$。故
+\[
+12\times 231=2772=132\times 21.
+\]
+事实上可用无进位倍数替换，得例子 $(12s,231t)$（$1\le s\le 4$，$1\le t\le 3$）。其他例子有 $(13,682),(28,451)$。
+\end{solution}
+
+\begin{remark}
+在更高层次上，有
+\[
+992\times 483\times 156=651\times 384\times 299=2^{7}\times 3^{2}\times 7\times 13\times 23\times 31.
+\]
+\end{remark}
+
+\section*{\hypertarget{sol-2014-3}{}2014:3}
+设 $n$ 为正整数。正整数有限序列 $\{a_1,a_2,\ldots,a_n\}$ 称为紧的，当且仅当 $1\le a_1<a_2<\cdots<a_n$，所有 $\binom n2$ 个差 $a_j-a_i$（$i<j$）均互异，且 $a_n$ 尽可能小。
+\begin{enumerate}[(a)]
+\item 确定 $n=5$ 的一个紧序列。
+\item 证明存在次数不超过 $3$ 的多项式 $p(n)$，使对每个含 $n$ 项的紧序列 $\{a_i\}$ 有 $a_n\le p(n)$。
+\end{enumerate}
+
+\begin{solution}
+(a) 所有差互异的序列在每项加减同一整数后仍保持此性质。故任何紧序列有 $a_1=1$。因含五项的紧序列有 $\binom52=10$ 个差，$a_5\ge 11$。证明 $a_5=11$ 不可能。
+
+若可能，设 $a_1=1$ 且 $a_5=11$。因从 $1$ 到 $10$ 的每个差必出现，且最大差 $10$ 是四个相邻项差之和，相邻项差必以某顺序为 $1,2,3,4$。差 $1$ 不能紧邻差 $2$ 或 $3$，否则会分别有非相邻项差 $3$ 或 $4$。故差 $1$ 是……（据此可推出矛盾）。
+
+(b) 构造一个使 $a_n$ 达到 $O(n^{3})$ 的序列即可。原书给出如下构造：对 $1\le i\le n$ 取
+\[
+a_i=i+(i-1)(n-1)(i-2),
+\]
+并验证所有差互异，从而 $a_n\le\frac12(n^{3}-4n^{2}+5n-2)$。故存在次数不超过 $3$ 的多项式 $p(n)=\frac12(n^{3}-4n^{2}+5n-2)$ 使 $a_n\le p(n)$。
+
+\begin{remark}
+这个上界无疑过于宽泛，可能存在关于 $n$ 的二次上界。
+\end{remark}
+\end{solution}
+
+\section*{\hypertarget{sol-2014-5}{}2014:5}
+\textbf{（解答见第 4 章。）}
+
+\section*{\hypertarget{sol-2015-6}{}2015:6}
+使用数字 $1,2,3,4,5,6,7,8$ 各恰好一次，构造两个数并求其积。例如，$472\times 83{,}156=39{,}249{,}632$。这样的乘积的最小值和最大值分别是多少？
+
+\begin{solution}
+观察到当 $a>b>0$，$c>0$ 时，$(10b+c)a-(10a+c)b=c(a-b)>0$。若 $a$ 与 $10b+c$（$c\le 9$）位数相同且 $a>10b+c>b$，则把 $10b+c$ 的末位移到 $a$ 得乘积 $(10a+c)b<(10b+c)a$。由此见，若两数位数不等或位数相同，把较小数的末位移到较大数会使乘积更小。故最小乘积发生在一个数一位、另一个数七位时。两个因子的数字都按递增顺序排列。易见最小乘积为 $1\times 2{,}345{,}678=2{,}345{,}678$。
+
+同理，若两因子位数不等，把较大因子的末位移到较小因子会使乘积更大。故最大乘积发生在两因子都是四位、数字递减排列时。观察到 $(a+c)(b+d)-(a+d)(b+c)=(a-b)(d-c)$。若 $a>b$，这为正当且仅当 $c<d$。一个数以 $8$ 开头，另一个以 $7$ 或 $6$ 开头。但因 $87pq\times 6mcd<8mrs\times 67pq<8mrs\times 76pq$，一个数以 $8$ 开头、另一个以 $7$ 开头。进一步应用该结果，得 $8$ 开头数中首位后的每个数字都小于 $7$ 开头数中对应的数字。故最大乘积为 $8531\times 7642=65{,}193{,}902$。
+\end{solution}
+% 原文件结束：chapters/ch11.tex
 
 % ==== 第二部分 2016--2023 ====
 \part{历年竞赛（2016--2023）}
 
-\input{chapters2/y2016}
-\input{chapters2/y2017}
+% 原文件：chapters2/y2016.tex；Git blob：afc39099a2cf284a4caa0015969cd278e185588f
+\chapter{2016 年竞赛}
+\section{2016 年 3 月 5 日（星期六）}
+
+\emph{为纪念 Robert Barrington Leigh 而设。时限：$3\frac12$ 小时。不允许使用任何辅助工具或计算器。评分旨在鼓励只有较强的学生尝试超过五道题。每道解答满分 $10$ 分。若五道最佳题得分之和不超过 $30$，则以此和为最终成绩；若超过 $30$，则计入全部解答的分数。}
+
+\begin{enumerate}[label=\arabic*.]
+\item \hyperlink{sol-2016-1}{[解答]}\hypertarget{prob-2016-1}{} 设 $a$ 为正实数且不是整数，设
+\[
+n=\left\lfloor\frac{1}{a-\lfloor a\rfloor}\right\rfloor .
+\]
+证明 $\lfloor(n+1)a\rfloor-1$ 被 $n+1$ 整除。[\textbf{注：} $\lfloor x\rfloor$ 表示不大于 $x$ 的最大整数，故 $\lfloor x\rfloor\le x<\lfloor x\rfloor+1$。]
+
+\item \hyperlink{sol-2016-2}{[解答]}\hypertarget{prob-2016-2}{} 求所有满足恒等式
+\[
+f(x+y-xy)=f(x)f(y)
+\]
+的多项式解 $f(x)$。
+
+\item \hyperlink{sol-2016-3}{[解答]}\hypertarget{prob-2016-3}{} 设 $n=\prod p^{a}$ 为正整数 $n$ 的素因子分解，定义 $s(n)=\sum ap$ 为分解中所有素数（计重数）之和。对每个大于 $1$ 的正整数 $m$，设 $h(m)$ 为满足 $s(n)=m$ 的正整数 $n$ 的个数。
+\begin{enumerate}[(a)]
+\item 证明 $\lim_{n\to\infty}s(n)=\infty$。
+\item 证明 $s(n)$ 取到每个大于 $4$ 的值至少两次，且 $\lim_{n\to\infty}h(n)=\infty$。
+\end{enumerate}
+
+\item \hyperlink{sol-2016-4}{[解答]}\hypertarget{prob-2016-4}{} 设 $p(x)$ 为首一三次多项式，具有三个互异实根。多项式 $(p'(x))^{2}-2p(x)p''(x)$ 有多少个实根？
+
+\item \hyperlink{sol-2016-5}{[解答]}\hypertarget{prob-2016-5}{} (a) 确定使下列命题\textbf{不}成立的最大正整数 $n$：
+存在有限集 $\{a_1,a_2,\ldots,a_k\}$（$k\ge 1$）的正整数，使 $n<a_1<a_2<\cdots<a_k\le 2n$ 且 $n\times a_1\times a_2\times\cdots\times a_k$ 是完全平方数。
+(b) 确定无穷多个整数 $n$，使若 $n<a_1<a_2<\cdots<a_k$ 且 $n\times a_1\times\cdots\times a_k$ 为平方数，则必有 $a_k\ge 2n$。
+(c) 设 $n=m^{2}$。能否确定整数 $m$，使可在开区间 $(m^{2},(m+1)^{2})$ 内选取整数 $a_1,\ldots,a_k$，使乘积 $a_1\times\cdots\times a_k$ 为平方数？
+
+\item \hyperlink{sol-2016-6}{[解答]}\hypertarget{prob-2016-6}{} 设 $f$ 为 $[0,1]$ 上严格递增的凸实值连续函数，满足 $f(0)=0$ 与 $f(1)=1$，$g(x)$ 为满足 $g(f(x))=x$（$x\in[0,1]$）的函数。证明
+\[
+\int_{0}^{1}f(x)g(x)\,\dd x\le\frac13.
+\]
+何时取等号？
+
+\item \hyperlink{sol-2016-7}{[解答]}\hypertarget{prob-2016-7}{} 设 $m,n$ 为满足 $0\le m<n$ 的整数，$p(x)$ 为域 $\F$ 上的 $n$ 次多项式。由函数集 $\{1,x,x^{2},\ldots,x^{n-m-1},p(x),p(x+1),\ldots,p(x+m)\}$ 生成的向量空间在 $\F$ 上的维数是多少？
+
+\item \hyperlink{sol-2016-8}{[解答]}\hypertarget{prob-2016-8}{} 设 $S$ 为对加法封闭的正整数集（即 $x,y\in S\Rightarrow x+y\in S$），且不含于 $S$ 的正整数集 $T$ 是有限的，含 $m\ge 1$ 个元素。证明 $T$ 中数之和不超过 $m^{2}$，并确定使此和等于 $m^{2}$ 的所有集合 $S$。
+
+\item \hyperlink{sol-2016-9}{[解答]}\hypertarget{prob-2016-9}{} (a) 证明每个多面体至少有两个面具有相同数目的边。
+(b) 设 $k\ge 3$ 且多面体的所有面至少有 $k$ 条边。证明有 $k$ 对面具有相同数目的边（各对不必不相交）。
+
+\item \hyperlink{sol-2016-10}{[解答]}\hypertarget{prob-2016-10}{} 设 $X$ 为群 $G$ 的子集，使
+\[
+\bigcap\{x^{-1}X:x\in X\}
+\]
+含一个除单位元外具有有限阶的元素 $a$。证明 $X$ 是 $G$ 的某个非平凡子群的陪集之并。
+\end{enumerate}
+
+\section{2016 年解答}
+
+\begin{enumerate}[label=\arabic*.]
+\item \hyperlink{prob-2016-1}{[题目]}\hypertarget{sol-2016-1}{} 由于
+\[
+n\le\frac{1}{a-\lfloor a\rfloor}<n+1,
+\]
+有 $n(a-\lfloor a\rfloor)\le 1<(n+1)(a-\lfloor a\rfloor)$。因此
+\[
+1+(n+1)\lfloor a\rfloor<(n+1)a\le 1+n\lfloor a\rfloor+a<2+(n+1)\lfloor a\rfloor,
+\]
+故 $\lfloor(n+1)a\rfloor=1+(n+1)\lfloor a\rfloor$。于是 $\lfloor(n+1)a\rfloor-1=(n+1)\lfloor a\rfloor$ 被 $n+1$ 整除。
+
+\item \hyperlink{prob-2016-2}{[题目]}\hypertarget{sol-2016-2}{} \textbf{解法 1.} [M. Chow] 容易验证满足方程的常数多项式只有 $0$ 与 $1$。设 $f$ 为非常数多项式且有根 $r$。令 $y=r$，得 $f(r+(1-r)x)=0$ 对每个 $x$。若 $1-r\ne 0$，则每个数都是 $f$ 的根，不可能。故 $r=1$，$f(x)=c(1-x)^{n}$（$c$ 为非零常数，$n$ 为正整数）。代入方程得 $c=c^{2}$，故 $c=1$。确实 $f(x)=(1-x)^{n}$ 满足方程。
+
+\item \textbf{解法 2.} 零多项式是解。以下设 $f(x)$ 为非零多项式解。令 $y=1$ 得 $f(1)=f(x)f(1)$ 对每个 $x$。若 $f(1)\ne 0$，则 $f(x)\equiv 1$ 是方程的解，且这是唯一满足方程的非常数多项式。否则 $f(1)=0$，故 $f(x)=(1-x)g(x)$ 对某多项式 $g(x)$。代入方程得
+\[
+(1-x-y+xy)g(x+y-xy)=(1-x)(1-y)g(x)g(y),
+\]
+故
+\[
+g(x+y-xy)=g(x)g(y).
+\]
+这与原方程相同，故要么 $g(x)\equiv 1$，要么 $g(x)$ 有因子 $(1-x)$，从而 $f(x)$ 被 $(1-x)^{2}$ 整除。如此继续。因 $(1-x)$ 作为 $f(x)$ 的因子最多出现有限重，得 $f(x)=(1-x)^{n}$（$n$ 为非负整数）。
+
+\item \textbf{解法 3.} 设 $g(x)=f(1-x)$。则 $g(x)$ 满足方程 $g(xy)=g(x)g(y)$（所有 $x,y$）。被常数多项式 $0$ 与 $1$ 满足。设 $g(x)=\sum_{k=0}^{n}a_kx^{k}$（$n\ge 1$，$a_n\ne 0$）。则
+\[
+\sum_{k=0}^{n}(a_ky^{k})x^{k}=\sum_{k=0}^{n}(a_kg(y))x^{k}
+\]
+对每个 $x,y$。对固定 $y$，这是对所有 $x$ 满足的多项式方程，故对应系数相等：$y^{k}=g(y)$ 或 $a_k=0$（$k=0,\ldots,n$）。因 $a_n\ne 0$，$g(y)=y^{n}$ 恒等，$a_0=\cdots=a_{n-1}=0$。故 $g(x)=x^{n}$，$f(x)=(1-x)^{n}$。易验证这些确实都是解。
+
+\item \textbf{解法 4.} 代入 $y=0$ 与 $y=1$，得 $f(x)=f(x)f(0)$ 与 $f(1)=f(x)f(1)$ 对所有 $x$。这导致可能 $f(x)\equiv 0$、$f(x)\equiv 1$，或 $f(x)$ 是非常数多项式且 $f(0)=1$、$f(1)=0$。
+
+令 $y=-x$ 得 $f(x^{2})=f(x)f(-x)$。设 $r$ 为 $f(x)$ 的根。则 $f(r^{2^{k}})=0$ 对所有正整数 $k$。因 $0$ 不是根且多项式只有有限多个根，$r=1$ 或 $r=-1$，故
+\[
+f(x)=(1-x)^{b}(1+x)^{c},
+\]
+$b,c$ 为非负整数。因 $f(x^{2})=f(x)f(-x)$，
+\[
+(1-x^{2})^{b}(1+x^{2})^{c}=(1-x)^{b}(1+x)^{c}\cdot(1+x)^{b}(1-x)^{c}=(1-x^{2})^{b+c}.
+\]
+故 $c=0$ 且 $f(x)=(1-x)^{b}$。可验证它满足方程。
+
+\item \hyperlink{prob-2016-3}{[题目]}\hypertarget{sol-2016-3}{} \textbf{题 3 (a) 解法 1.} 因 $\log x<x$（$x>0$），
+\[
+\log n=\sum a\log p<\sum ap=s(n),
+\]
+故 $\lim_{n\to\infty}s(n)=\infty$。
+
+\item \textbf{(b) 解法 1.} 每个整数 $m\ge 4$ 可写成 $m=2x+3y$（$x,y$ 为非负整数）。$m$ 为偶时取 $(x,y)=((m/2)-3k,2k)$（$0\le k\le\lfloor m/6\rfloor$），至少有 $m/6$ 种可能；$m$ 为奇时取 $(x,y)=(\frac12(m-3)-3k,1+2k)$（$0\le k\le\lfloor(m-3)/6\rfloor$），至少有 $(m-3)/6$ 种可能。对每种表示，$s(2^{x}\cdot 3^{y})=m$，故 $h(m)\ge(m-3)/6$ 且 $\lim_{m\to\infty}h(m)=\infty$。
+
+这也证得对偶 $m\ge 12$ 与奇 $m\ge 15$ 有 $h(m)\ge 2$。对较小的 $m$，$s(5)=s(6)=5$，$s(8)=s(9)=6$，$s(7)=s(12)=7$，$s(15)=s(18)=8$，$s(24)=s(27)=9$，$s(32)=s(36)=10$，$s(11)=s(45)=11$，$s(13)=s(108)=13$。
+
+\item \textbf{(a) 解法 2.} 证明：若 $2^{u}\le n<2^{u+1}$，则 $u\le s(n)$。归纳证明。若 $p$ 是超过 $2^{v}$ 的素数，则 $s(p)=p>2^{v}\ge 2v$。$u=1$ 时成立；设对 $u-1$ 成立。设 $n=2k$。则 $2^{u-1}<k$，故 $s(n)=2+s(k)\ge 2+(u-1)>u$。设 $n$ 为奇。若 $n$ 为素数，则 $s(n)=n>2^{u}>u$。否则设 $p$ 为 $n$ 的奇素因子，$n=pq$（$q>1$）。设 $2^{t}<p<2^{t+1}$，则 $2^{u-t-1}<q$。由归纳假设，$s(n)=s(p)+s(q)\ge 2t+(u-t-1)=u+(t-1)\ge u$。
+
+\item \textbf{(b) 解法 2.} 观察到若 $n=2^{r}$ 与 $n=2^{r-3}3^{2}$（$r\ge 3$），则 $s(n)=2r$；若 $n=2^{r-1}3$ 与 $n=2^{r-2}5$（$r\ge 2$），则 $s(n)=2r+1$。故每个大于 $4$ 的整数被 $s(n)$ 至少取到两次。
+
+$h(m)$ 是 $m$ 表示成素数之和（允许重复）的方式数。证明对 $m\ge 8$ 有 $h(m+2)\ge h(m)+1$。可在每个 $h(m)$ 的和后追加一个 $2$ 得 $h(m+2)$ 的一个和。此外，每个大于 $7$ 的数可写成 $3a+5b$ 的形式。由此得所需结果。
+
+\item \textbf{(b) 解法 3.} 对每个整数 $m\ge 4$，设 $f(m)$ 为不超过 $m-2$ 的素数个数。因素数无限多，$\lim_{m\to\infty}f(m)=\infty$。
+
+对给定 $m\ge 4$，设 $p$ 为不超过 $m-2$ 的素数，$q$ 为整除 $m-p$ 的素数。则
+\[
+s\left(p\times q^{(m-p)/q}\right)=p+q\cdot\frac{m-p}{q}=m.
+\]
+当 $m=p+q$（两素数之和）时，数 $p\times q^{(m-p)/q}=pq$ 被计两次；否则被计一次。故至少有 $\lfloor\frac12 f(m)\rfloor$ 个使 $s$ 取 $m$ 的数。观察到 $s(5)=s(6)=5$，$s(8)=s(9)=6$，$s(7)=s(12)=7$，$s(15)=s(16)=8$，且对 $m\ge 9$ 有 $f(m)\ge 4$。故 $m\ge 5$ 时 $h(m)\ge 2$。因 $h(m)\ge\lfloor\frac12 f(m)\rfloor$，$\lim_{m\to\infty}h(m)=\infty$。
+
+\item \hyperlink{prob-2016-4}{[题目]}\hypertarget{sol-2016-4}{} \textbf{题 4.} 设 $f(x)=(p'(x))^{2}-2p(x)p''(x)$。则 $f'(x)=-12p(x)$。故 $f(x)$ 在 $p(x)$ 的三个根处取得三个极值，且 $f$ 在这些极值处的值都为正。因 $f(x)$ 为四次多项式、首项系数为 $9-12=-3$，当 $|x|$ 较大时 $f(x)$ 为负。故 $f(x)$ 有两个实根：一个小于 $p(x)$ 的最小根，一个大于 $p(x)$ 的最大根。在 $p(x)$ 的最小与最大根之间，$f(x)$ 为正。
+
+[此题曾出现在 1988 年瑞典数学奥林匹克中。]
+
+\item \hyperlink{prob-2016-5}{[题目]}\hypertarget{sol-2016-5}{} \textbf{题 5 (a) 解法 1.} 定义 $x_k=2k^{2}$，注意对 $k\ge 3$ 有 $x_k<x_{k+1}<2x_k$。设 $n\ge 18$，选 $k$ 使 $x_k\le n<x_{k+1}$。则因 $n<x_{k+1}<2x_k\le 2n$，乘积 $n\times x_{k+1}\times 2n$ 是平方数，命题成立。若 $10\le n\le 17$，则因 $n\times 18\times 2n$ 是平方数，命题成立。若 $n=5,6,7$，则 $n\times 8\times 2n$ 是平方数。因 $8\times 10\times 12\times 15$ 与 $9\times 16$ 是平方数，命题对 $8,9$ 成立。但可验证对 $n=1,2,3,4$ 不成立，故 $4$ 是使命题失败的最大数。
+
+\item \textbf{题 5 (a) 解法 2.} 定义序列 $x_1=18=2\times 3^{2}$，$x_2=32=2^{5}$，$x_3=50=2\times 5^{2}$，且 $x_m=4\times x_{m-3}$（$m\ge 4$）。则每个 $x_m$ 是 $2$ 的奇次幂与一个平方数之积。又注意 $x_1<x_2<2x_1$，$x_2<x_3<2x_2$，$x_3<x_4<2x_3$，故对每个 $m\ge 1$ 有 $x_m<x_{m+1}<2x_m$。设 $10\le n\le 17$，则 $n\times 18\times 2n$ 是平方数。设 $n\ge 18$，设 $m$ 为使 $a_m\le n$ 的最大整数，则 $n<a_{m+1}<2a_m\le 2n$，$n\times a_{m+1}\times 2n$ 是平方数。故 $n\ge 10$ 时命题成立。
+
+对小于 $10$ 的整数，检查使乘积为平方数的最小最大数：$2\times 3\times 6=6^{2}$，$3\times 6\times 8=12^{2}$，$4\times 9=6^{2}$，$5\times 8\times 10=20^{2}$，$6\times 8\times 12=24^{2}$，$7\times 8\times 14=28^{2}$，$8\times 10\times 12\times 15=120^{2}$，$9\times 16=12^{2}$。（不失一般性可设除 $n$ 本身为平方数外，各因子非平方。当 $1\le n\le 4$ 时，需要一个大于 $2n$ 的因子，命题对这些值失败。）
+
+\item \textbf{题 5 (b).} 若 $p$ 为素数，则需要一个也被 $p$ 整除的因子，故至少需要 $2p$。
+
+\item \textbf{题 5 (c).} 区间 $(5^{2},6^{2})$ 含整数 $27,28,30,32,35$，其乘积为 $(2^{4}\times 3^{3}\times 5\times 7)^{2}=(7!)^{2}$；区间 $(7^{2},8^{2})$ 含 $50,56,63$，其乘积为 $(2^{2}\times 3\times 5\times 7)^{2}$；区间 $(8^{2},9^{2})$ 含 $66,70,75,77,80$，其乘积为 $(2^{3}\times 3\times 5^{2}\times 7\times 11)^{2}$，以及 $65,72,78,80$，其乘积为 $(2^{4}\times 3\times 5\times 13)^{2}$。
+
+\item \hyperlink{prob-2016-6}{[题目]}\hypertarget{sol-2016-6}{} \textbf{题 6.} 等号在 $f(x)=g(x)=x$ 时成立，故以下设 $f(x)$ 不恒等于 $x$。因 $f$ 连续，其像恰为区间 $[0,1]$。因 $f(g(f(x)))=f(x)$，$f(g(x))=x$ 在区间上成立，故 $f$ 与 $g$ 互为复合逆。$g$ 连续、递增且凹。存在 $w\in(0,1)$ 使 $f(w)\ne w$。因 $w=(1-w)\cdot 0+w\cdot 1$，由凸性 $f(w)<w$。设 $0<u<w<v<1$。则 $wf(u)\le(w-u)f(0)+uf(w)<wu$，故 $f(u)<u$。又
+\[
+v=\frac{1-v}{1-w}w+\frac{v-w}{1-w},
+\]
+故
+\[
+f(v)\le\frac{1-v}{1-w}f(w)+\frac{v-w}{1-w}f(1)<\frac{1-v}{1-w}w+\frac{v-w}{1-w}\cdot 1=v.
+\]
+故在 $(0,1)$ 上 $f(x)<x$。同理因 $g$ 凹，在 $(0,1)$ 上 $g(x)>x$。设 $0<u<v\le 1$。则对某正 $t<1$，$u=tv=(1-t)0+tv$，故 $f(u)\le(1-t)f(0)+tf(v)=tf(v)$。除以 $u=tv$，得
+\[
+\frac{f(u)}{u}<\frac{f(v)}{v}.
+\]
+取 $u=x$，$v=g(x)$，得
+\[
+\frac{f(x)}{x}\cdot\frac{g(x)}{f(g(x))}<1,
+\]
+故对 $x\in(0,1)$ 有 $f(x)g(x)<x^{2}$。于是
+\[
+\int_{0}^{1}f(x)g(x)\,\dd x<\int_{0}^{1}x^{2}\,\dd x=\frac13.
+\]
+等号成立当且仅当 $f(x)=x$。
+
+\begin{remark}
+当 $f(x)=x^{n}$ 且 $g(x)=x^{1/n}$ 时可验证该结果。
+\end{remark}
+
+\item \hyperlink{prob-2016-7}{[题目]}\hypertarget{sol-2016-7}{} \textbf{题 7.} 对向量集 $S$，记 $\langle S\rangle$ 为由 $S$ 生成的线性空间。当 $m=0$ 时，
+\[
+\langle 1,x,x^{2},\ldots,x^{n-1},p(x)\rangle=\langle 1,x,x^{2},\ldots,x^{n-1},x^{n}\rangle
+\]
+的维数为 $n+1$，$\langle 1,x,\ldots,x^{n-2},p(x),p(x+1)\rangle=\langle 1,x,\ldots,x^{n-2},p(x)-p(x+1),p(x)\rangle$ 的维数也为 $n+1$（后两多项式的次数分别为 $n-1$ 与 $n$）。
+
+对任何 $k$ 次多项式 $q(x)=c_kx^{k}+c_{k-1}x^{k-1}+\cdots+c_1x+c_0$，定义 $\Delta q(x)=q(x+1)-q(x)$ 且 $\Delta^{j}q(x)=\Delta(\Delta^{j-1}q(x))$（$j\ge 2$）。因 $\Delta q(x)=kc_kx^{k-1}+\cdots$，$\Delta q(x)$ 的次数为 $k-1$。更一般地，对 $1\le j\le k$，$\Delta^{j}q(x)$ 的次数为 $k-j$。
+
+观察到
+\[
+\begin{aligned}
+&\langle 1,x,x^{2},\ldots,p(x),p(x+1),\ldots,p(x+m)\rangle\\
+&=\langle 1,x,\ldots,x^{n-m-1},p(x),\Delta p(x),\Delta p(x+1),\ldots,\Delta p(x+m-1)\rangle\\
+&=\langle 1,x,\ldots,x^{n-m-1},p(x),\Delta p(x),\Delta^{2}p(x),\ldots,\Delta^{2}p(x+m-2)\rangle\\
+&=\cdots=\langle 1,x,\ldots,x^{n-m-1},\Delta^{m}p(x),\ldots,\Delta p(x),p(x)\rangle\\
+&=\langle 1,x,\ldots,x^{n-m-1},x^{n-m},\ldots,x^{n-1},x^{n}\rangle.
+\end{aligned}
+\]
+故题中空间维数为 $n+1$。
+
+\item \hyperlink{prob-2016-8}{[题目]}\hypertarget{sol-2016-8}{} \textbf{题 8.} 对 $m$ 归纳。因 $S$ 不含所有正整数，必不含 $1$。故 $1\in T$，$m=1$ 时结果成立。先证 $T$ 中最大元素不超过 $2m-1$。设 $n\ge 2m$，考虑对 $(1,n-1),(2,n-2),\ldots,(m,n-m)$。有 $m$ 对，若 $n\in T$，则每对至少含 $T$ 的一个元素。但连同 $n$ 会给 $T$ 至少 $m+1$ 个元素，矛盾。
+
+设 $u$ 为 $T$ 的最大元素且结果对 $m-1$ 成立。则 $S\cup\{u\}$ 对加法封闭，由归纳假设 $\sum\{x:x\in T\setminus\{u\}\}\le(m-1)^{2}$。故
+\[
+\sum\{x:x\in T\}\le(m-1)^{2}+(2m-1)=m^{2}.
+\]
+等号要求 $u=2m-1$。回溯到 $m$ 的前面值，得等号时 $2m-1$ 之前的所有奇数都属于 $T$。等号只对集合
+\[
+S=\{2,4,6,\ldots,2m-2,2m,2m+1,2m+2,\ldots\}
+\]
+成立。
+
+\item \hyperlink{prob-2016-9}{[题目]}\hypertarget{sol-2016-9}{} \textbf{题 9 (a).} 设多面体的面数为 $F$。假设结论为假。将面按边数排列，使第 $i+1$ 个面的边数 $E_{i+1}$ 超过第 $i$ 个面的边数 $E_i$：$E_{i+1}-E_i\ge 1$（$i=1,\ldots,F-1$）。注意到 $E_1\ge 3$，
+\[
+E_F-3\ge E_F-E_1=\sum_{i=1}^{F-1}(E_{i+1}-E_i)\ge F-1,
+\]
+故 $E_F\ge F+2$。这说明与边数最多的面相邻的面数多于多面体的面数，显然为假。故结论成立。
+
+\item \textbf{题 9 (b).} 仿照 (a) 的论证得
+\[
+E_F-k\ge(E_2-E_1)+(E_3-E_2)+\cdots+(E_F-E_{F-1}).
+\]
+右边有 $F-1$ 项，但不超过 $E_F-k\le(F-1)-k$。故至少有 $k$ 个 $i$ 使 $E_{i+1}-E_i=0$。
+
+\item \hyperlink{prob-2016-10}{[题目]}\hypertarget{sol-2016-10}{} \textbf{题 10.} 因对每个 $x\in X$ 有 $xa\in X$，$Xa\subseteq X$。故若 $a^{n}=e$（单位元），
+\[
+X\supseteq Xa\supseteq Xa^{2}\supseteq\cdots\supseteq Xa^{n}=X,
+\]
+故 $Xa=X$。
+
+设 $H$ 为由 $a$ 生成的循环子群。则对 $H$ 的每个元素 $h=a^{i}$，$Xh=X$。故对每个 $x\in X$，$xH\subseteq X$。另一方面，$X$ 的每个元素形如 $yh$（$y\in X$），故属于 $yH$。因此
+\[
+X=\bigcup\{xH:x\in X\}.
+\]
+\end{enumerate}
+% 原文件结束：chapters2/y2016.tex
+% 原文件：chapters2/y2017.tex；Git blob：8c510b15a9df74cee5347b3510975e128e1837b0
+\chapter{2017 年竞赛}
+\section{2017 年 3 月 12 日（星期日）}
+
+\emph{为纪念 Robert Barrington Leigh 而设。时限：$3\frac12$ 小时。不允许使用任何辅助工具或计算器。}
+
+\begin{enumerate}[label=\arabic*.]
+\item \hyperlink{sol-2017-1}{[解答]}\hypertarget{prob-2017-1}{} 确定无穷乘积
+\[
+\prod_{n=2}^{\infty}\left(1-\frac{2}{1+n^{3}}\right)
+\]
+的值。
+
+\item \hyperlink{sol-2017-2}{[解答]}\hypertarget{prob-2017-2}{} 设 $S$ 为平面上的 $n$ 个点，任意两点距离互不相同。每个点用直线段连接到离它最近的点；不画其他线段。证明：
+(a) 没有任何两条线段有公共点，除非该点是 $S$ 中的点；
+(b) 没有任何点连接到多于五个其他点；
+(c) 线段集合不含回路。换言之，不存在 $S$ 中的点集 $\{A_1,A_2,\ldots,A_k\}$（$k\ge 3$）使 $A_k$ 连接到 $A_1$ 且 $A_i$ 连接到 $A_{i+1}$（$1\le i\le k-1$）。
+
+\item \hyperlink{sol-2017-3}{[解答]}\hypertarget{prob-2017-3}{} (a) 给定六个无理实数，证明总存在两个三元子集（不必不相交），使每个子集中任意两个数之和都是无理数。
+(b) 给出一个六元无理数集合的例子，使恰有两个三元子集的所有成对和都是无理数。
+
+\item \hyperlink{sol-2017-4}{[解答]}\hypertarget{prob-2017-4}{} $54$ 与 $96$ 是两个乘积为平方数的非平方正整数，平方数 $64$ 与 $81$ 位于它们之间。证明或反驳：若 $m,n$ 是两个互异的非平方正整数且 $mn$ 是平方数，则它们之间存在一个平方整数。
+
+\item \hyperlink{sol-2017-5}{[解答]}\hypertarget{prob-2017-5}{} 设 $f(x)$ 为定义于实数上、具有周期的实值连续周期函数，使对每个正整数 $n$，
+\[
+\frac{|f(1)|}{1}+\frac{|f(2)|}{2}+\cdots+\frac{|f(n)|}{n}\le 1.
+\]
+证明存在实数 $r$ 使 $f(r)=f(r+1)=0$。
+
+\item \hyperlink{sol-2017-6}{[解答]}\hypertarget{prob-2017-6}{} 设 $n\ge 2$，$M$ 为 $n\times n$ 矩阵，具有 $n$ 个互异特征值，其中恰有一个为 $0$。设 $u$ 为非零行 $n$ 维向量，$v$ 为非零列 $n$ 维向量，且 $uM$ 与 $Mv$ 为零向量。证明 $uv\ne O$（即 $u$ 与 $v$ 不正交）。
+
+\item \hyperlink{sol-2017-7}{[解答]}\hypertarget{prob-2017-7}{} 设 $p(z)$ 为 $n$ 次多项式，其所有根的绝对值均为 $1$。证明 $|p'(1)|\ge\frac n2|p(1)|$。
+
+\item \hyperlink{sol-2017-8}{[解答]}\hypertarget{prob-2017-8}{} 设定义于 $[0,\infty)$ 上的实函数 $y=f(x)$ 满足微分方程
+\[
+y'=\frac{1}{x^{2}+y^{2}}
+\]
+且初值条件 $f(0)>0$。证明 $\lim_{x\to\infty}f(x)$ 存在且该极限大于 $1$。
+
+\item \hyperlink{sol-2017-9}{[解答]}\hypertarget{prob-2017-9}{} 设 $f(x)$ 为定义于闭区间 $[0,1]$ 上的实值连续函数，满足
+\[
+1=\int_{0}^{1}f(x)\,\dd x=\int_{0}^{1}xf(x)\,\dd x.
+\]
+证明
+\[
+\int_{0}^{1}(f(x))^{2}\,\dd x\ge 4.
+\]
+
+\item \hyperlink{sol-2017-10}{[解答]}\hypertarget{prob-2017-10}{} 证明
+\[
+0<\int_{\pi/8}^{3\pi/8}\frac{\cos 2x}{1+\tan x}\,\dd x<\frac{\pi}{8\sqrt2}.
+\]
+\end{enumerate}
+
+\section{2017 年解答}
+
+\begin{enumerate}[label=\arabic*.]
+\item \hyperlink{prob-2017-1}{[题目]}\hypertarget{sol-2017-1}{} \textbf{题 1.} 观察到
+\[
+1-\frac{2}{1+n^{3}}=\frac{n^{3}-1}{n^{3}+1}=\frac{(n-1)(n^{2}+n+1)}{(n+1)(n^{2}-n+1)}.
+\]
+注意 $n^{2}-n+1=(n-1)^{2}+(n-1)+1$，故乘积可望远镜式相消。有
+\[
+\prod_{n=2}^{N}\frac{(n-1)(n^{2}+n+1)}{(n+1)(n^{2}-n+1)}
+=\frac{1\cdot 2}{N(N+1)}\cdot\frac{N^{2}+N+1}{3}.
+\]
+令 $N\to\infty$，因 $\frac{N^{2}+N+1}{N^{2}+N}\to 1$，得
+\[
+\prod_{n=2}^{\infty}\left(1-\frac{2}{1+n^{3}}\right)=\frac23.
+\]
+
+\item \hyperlink{prob-2017-2}{[题目]}\hypertarget{sol-2017-2}{} \textbf{题 2 (a).} 设 $AB$ 与 $CD$ 为两条线段，$A,B,C,D$ 互异，且它们的内点相交于某点 $P$。$B$ 是 $A$ 的最近点，$D$ 是 $C$ 的最近点。则
+\[
+|AB|<|AC|+|CB|<|AD|+|DB|
+\]
+且
+\[
+|CD|<|CA|+|AD|<|CB|+|BD|.
+\]
+（第二、三个不等式由三角形不等式，且 $AB<AD$、$CD<CB$，因 $D$ 是 $C$ 的最近点、$B$ 是 $A$ 的最近点。）相加得 $|AB|+|CD|<|AD|+|DB|+|CB|+|BD|$，矛盾。故线段不相交。
+
+\item \textbf{题 2 (b).} 设 $A$ 连接到 $B_1,\ldots,B_k$。这些点都在以 $A$ 为圆心、以 $|AB_1|$（设 $B_1$ 为最近点）为半径的圆内，且关于 $A$ 的角度差至少 $60^{\circ}$（否则两 $B_i$ 之间的距离小于它们到 $A$ 的距离，矛盾于它们都选择 $A$ 为最近点）。故 $k\le 6$。因 $k=6$ 时各点恰在 $60^{\circ}$ 处，距离会相等，矛盾于距离互异。故 $k\le 5$。
+
+\item \textbf{题 2 (c).} 若有回路 $A_1A_2\cdots A_kA_1$，考虑连接。因 $A_1$ 是 $A_k$ 的最近点，$|A_kA_1|<|A_kA_{k-1}|$。同理沿回路倒推得严格递减序列 $|A_1A_k|>|A_kA_{k-1}|>\cdots>|A_3A_2|>|A_2A_1|>|A_1A_k|$，矛盾。
+
+\item \hyperlink{prob-2017-3}{[题目]}\hypertarget{sol-2017-3}{} \textbf{题 3 (a).} 不存在三个数使每对之和都为有理数。（若 $a,b,c$ 为这样的三个数，则 $2a=(a+b)+(a+c)-(b+c)$ 为有理数，矛盾。）设四个数使 $a+b,a+c,a+d$ 为无理数。因 $b+c,b+d,c+d$ 中至少一个为无理数，它与 $a$ 一起可得所需三元组。
+
+否则，与 $a$ 之和为无理数的数至多两个，故有三个数 $u,v,w$ 使 $a+u,a+v,a+w$ 都为有理数。但此时 $u+v,u+w,v+w$ 必为无理数。
+
+现需找第二个三元组。设 $a,b,c$ 为使每对和都为无理数的三个数。其余三个数记为 $d,e,f$。若这三数的每对和都为无理数，则得两个三元组。否则设 $d+e$ 为有理数。则 $a+d,a+e$、$b+d,b+e$、$c+d,c+e$ 每对至少一个为无理数。故 $\{a+d,b+d,c+d\}$ 或 $\{a+e,b+e,c+e\}$ 中至少一个含两个无理数。若 $a+d$ 与 $b+d$ 为无理数，则 $\{a,b,d\}$ 的所有成对和都是无理数。结论得证。
+
+\item \textbf{题 3 (b).} 一个例子是集合
+\[
+\{1+\sqrt2,\,2+\sqrt2,\,3+\sqrt2,\,1-\sqrt2,\,2-\sqrt2,\,3-\sqrt2\}.
+\]
+
+\item \hyperlink{prob-2017-4}{[题目]}\hypertarget{sol-2017-4}{} \textbf{题 4 解法 1.} 断言为真。建立引理：设 $k$ 为任何非平方正整数。则对每个正整数 $r$，存在整数 $v\ge r+1$ 使 $kr^{2}<v^{2}<k(r+1)^{2}$。
+
+归纳证明。基例 $2r=1$ 时，存在整数 $u$ 使 $\sqrt k<u<2\sqrt k$，因为 $\sqrt k=2\sqrt k-\sqrt k>1$。故 $u\ge 2$ 且 $k<u^{2}<4k$。
+
+设 $r\ge 1$ 且 $kr^{2}<v^{2}<k(r+1)^{2}$（$v\ge r+1$）。则 $v+1\ge r+2$，$\frac{v+1}{v}=1+\frac1v\le 1+\frac1{r+1}=\frac{r+2}{r+1}$，且
+\[
+(v+1)^{2}=\left(\frac{v+1}{v}\right)^{2}v^{2}<\left(\frac{r+2}{r+1}\right)^{2}v^{2}<k(r+2)^{2}.
+\]
+若 $k(r+1)^{2}<(v+1)^{2}$，则归纳步完成。否则以 $v+1$ 代替 $v$ 重复，直到得到某 $s\ge 0$ 使
+\[
+(v+s)^{2}<k(r+1)^{2}<(v+s+1)^{2}<k(r+2)^{2}.
+\]
+现设 $m,n$ 为题中所述，$m<n$。可写 $m=ca^{2}$，$n=db^{2}$，其中 $c,d$ 分别为 $m,n$ 的最大无平方因子部分。它们都互异于 $1$ 且是互异素数之积。因 $cd$ 是平方数，它们恰有相同的素因子，故 $c=d$。于是 $a<b$。
+
+对 $k=c$ 与 $r=a$ 应用引理，得平方数 $v$ 使
+\[
+m=ca^{2}<v^{2}<c(a+1)^{2}\le cb^{2}=n.
+\]
+
+\item \textbf{题 4 解法 2.} 设 $m=x$，$n=x+r$（$r>0$）。存在 $y$ 使 $y^{2}=x(x+r)$。因二次方程 $x^{2}+rx-y^{2}=0$ 有整数根，其判别式为平方数，故 $r^{2}+4y^{2}=z^{2}$ 对某整数 $z$。因 $(r,2y,z)$ 是勾股三元组，存在正整数 $k,m,n$（$m>n$）使 $(r,2y,z)=(k(m^{2}-n^{2}),2k(mn),k(m^{2}+n^{2}))$。于是二次方程变为
+\[
+0=x^{2}+k(m^{2}-n^{2})x-k^{2}m^{2}n^{2}=(x+km^{2})(x-kn^{2}).
+\]
+故 $x=kn^{2}$ 且 $x+r=km^{2}$。
+
+观察到 $k\ne 1$，故 $k\ge 2$。又
+\[
+\sqrt{x+r}-\sqrt x=(m-n)\sqrt k>1,
+\]
+故 $\sqrt x$ 与 $\sqrt{x+r}$ 之间必有整数 $c$。但此时 $x<c^{2}<x+r$。
+
+\item \hyperlink{prob-2017-5}{[题目]}\hypertarget{sol-2017-5}{} \textbf{题 5.} 设函数有周期 $p>0$。则在闭区间 $[0,p]$ 上被某数 $M>0$ 界定，从而在 $\R$ 上被 $M$ 界定。设 $g(x)=|f(x)|+|f(x+1)|$。若题断为假，则 $g(x)$ 恒不为零，故在 $[0,p]$ 上取得正最小值 $m$，从而在 $\R$ 上亦然。故
+\[
+\sum_{k=1}^{n}\frac{g(k)}{k}\ge m\sum_{k=1}^{n}\frac1k,
+\]
+左边随 $n$ 增大而任意增大。
+
+另一方面，
+\[
+\sum_{k=1}^{n}\frac{g(k)}{k}=\sum_{k=1}^{n}\frac{|f(k)|}{k}+\sum_{k=1}^{n}\frac{|f(k+1)|}{k}
+\le2+M\sum_{k=1}^{n}\left(\frac1k-\frac1{k+1}\right)<2+M.
+\]
+（第二个和通过重排指标，并用题设关于 $\sum|f(k)|/k$ 的界，以及 $|f(k+1)|\le M$。）这与前一定理矛盾，故题断成立。
+
+\item \hyperlink{prob-2017-6}{[题目]}\hypertarget{sol-2017-6}{} \textbf{题 6 解法 1.} 设特征值为 $\lambda_1=0,\lambda_2,\ldots,\lambda_n$。可选取 $\F^n$（$\F$ 为底层标量域）的一组特征向量基 $\{v_1=v,v_2,\ldots,v_n\}$，使 $Mv_i=\lambda_iv_i$。则对 $i\ge 2$，
+\[
+\lambda_iuv_i=u(\lambda_iv_i)=u(Mv_i)=(uM)v_i=O.
+\]
+因 $u$ 非零，它不可能与每个基元素都正交，故 $uv=uv_1$ 不能为零。
+
+\item \textbf{题 6 解法 2.} 因特征值互异，存在可逆 $n\times n$ 矩阵 $A$ 使 $A^{-1}MA$ 为对角矩阵。对角矩阵对称，行特征向量与列特征向量的转置对应。设 $p=uA$，$q=A^{-1}v$。有
+\[
+p(A^{-1}MA)=uMA=O\quad\text{且}\quad(A^{-1}MA)q=A^{-1}Mv=0,
+\]
+故 $p$ 与 $q$ 分别是对角矩阵特征值 $0$ 对应的行与列特征向量。因特征子空间一维，$q$ 的转置是 $p$ 的非平凡倍数，故 $pq\ne O$。因此
+\[
+uv=(pA^{-1})(Aq)=pq\ne O.
+\]
+
+\item \hyperlink{prob-2017-7}{[题目]}\hypertarget{sol-2017-7}{} \textbf{题 7 解法 1.} 若 $p(1)=0$，结果平凡。以下设 $p(1)\ne 0$。有
+\[
+\frac{p'(z)}{p(z)}=\sum\frac{1}{z-w},
+\]
+其中求和（$n$ 项）遍历 $p(z)$ 的根 $w$，每项按根的重数重复。
+
+注意到当 $|w|=1$ 时 $w\bar w=1$，故
+\[
+\frac{1+w}{1-w}=-\frac{1+\bar w}{1-\bar w},
+\]
+所以 $(1+w)/(1-w)$ 的实部为零。
+
+因为
+\[
+\frac1{1-w}=\frac{1+\bar w}{(1-w)(1+\bar w)},
+\]
+而 $(1+w)/(1-w)$ 为纯虚数，可得 $\frac1{1-w}$ 的实部为 $\frac12$。
+
+于是
+\[
+\frac{p'(1)}{p(1)}=\sum\frac{1}{1-w}
+\]
+的实部为 $n/2$。因复数的绝对值不小于其实部的绝对值，结论得证。
+
+\item \textbf{题 7 解法 2.} [Michael Chow; Gal Gross] 可设 $p$ 为首一的。设 $p(z)=\prod_{k=1}^{n}(z-a_k)$，$|a_k|=1$。设 $u(z)=p'(z)/p(z)=\sum_{k=1}^{n}\frac{1}{z-a_k}$ 且 $v(z)=\overline{u(\bar z)}=\sum_{k=1}^{n}\frac{1}{z-\bar a_k}$。则
+\[
+2\operatorname{Re}u(1)=u(1)+\overline{u(1)}=\sum_{k=1}^{n}\frac{1}{1-a_k}+\sum_{k=1}^{n}\frac{1}{1-\bar a_k}
+=\sum_{k=1}^{n}\frac{2-a_k-\bar a_k}{1-a_k-\bar a_k+a_k\bar a_k}=n.
+\]
+结论如解法 1 得证。
+
+\begin{remark}
+若 $p(z)=(z+1)^{n}$，则取等号。
+\end{remark}
+
+\item \hyperlink{prob-2017-8}{[题目]}\hypertarget{sol-2017-8}{} \textbf{题 8.} 因导数为正，$f(x)$ 在 $[0,\infty)$ 上递增，只需证它有界。
+
+先设 $u\ge 1$。则
+\[
+f'(x)\le\frac{1}{x^{2}+1},
+\]
+故
+\[
+f(x)=u+\int_{0}^{x}\frac{\dd t}{t^{2}+f^{2}(t)}\le u+\int_{0}^{x}\frac{\dd t}{t^{2}+1}=u+\arctan x<u+\frac\pi2.
+\]
+另一方面，若 $0<u<1$ 且 $f(x)\le 1$ 于闭区间 $[0,a]$，则
+\[
+f(a)=u+\int_{0}^{a}\frac{\dd t}{t^{2}+f^{2}(t)}\ge u+\int_{0}^{a}\frac{\dd t}{t^{2}+1}=u+\arctan a.
+\]
+故 $\arctan a\le f(a)-u<1$，$a<\pi/4$。因此 $f(\pi/4)>1$，且存在 $c\in(0,\pi/4)$ 使 $f(c)=1$。
+
+因此
+\[
+f'(x)\le\begin{cases}1/u^{2},& 0\le x\le c;\\ 1/(x^{2}+1),& x>c.\end{cases}
+\]
+于是
+\[
+f(x)\le u+\int_{0}^{c}\frac{\dd t}{u^{2}}+\int_{c}^{x}\frac{\dd t}{t^{2}+1}<u+\frac{c}{u^{2}}+\arctan x<1+\frac{\pi}{4u^{2}}+\frac\pi2.
+\]
+因 $f(x)$ 递增且有界，$\lim_{x\to\infty}f(x)$ 存在且超过 $1$。
+
+\item \hyperlink{prob-2017-9}{[题目]}\hypertarget{sol-2017-9}{} \textbf{题 9 解法 1.} 用待定系数法，可找线性多项式 $g(x)=2(3x-1)$ 使 $\int_{0}^{1}g(x)\,\dd x=\int_{0}^{1}xg(x)\,\dd x=1$。则
+\[
+\int_{0}^{1}(g(x))^{2}\,\dd x=2\left(3\int_{0}^{1}xg(x)\,\dd x-\int_{0}^{1}g(x)\,\dd x\right)=2\times 2=4.
+\]
+又
+\[
+0\le\int_{0}^{1}(f(x)-g(x))^{2}\,\dd x
+=\int_{0}^{1}(f(x))^{2}\,\dd x-12+4+4=\int_{0}^{1}(f(x))^{2}\,\dd x-4,
+\]
+结论由此得证。
+
+\begin{remark}
+结果可推广。若 $1=\int_{0}^{1}x^{k}f(x)\,\dd x$（$k=0,1,2$），则条件被 $g(x)=3(10x^{2}-8x+1)$ 满足且 $\int_{0}^{1}(g(x))^{2}\,\dd x=9$，可证 $\int_{0}^{1}(f(x))^{2}\,\dd x\ge 9$。若对 $0\le k\le 3$ 施加条件并取 $g(x)=4(35x^{3}-45x^{2}+15x-1)$，得 $\int_{0}^{1}(f(x))^{2}\,\dd x\ge 16$。
+\end{remark}
+
+\item \textbf{题 9 解法 2.} [Michael Chow] 设 $a,b$ 为任意实数。则
+\[
+0\le\int_{0}^{1}(f(x)+ax+b)^{2}\,\dd x,
+\]
+展开并代入已知积分，得
+\[
+\int_{0}^{1}(f(x))^{2}\,\dd x\ge-\frac13(6a+6b+a^{2}+3ab+3b^{2})\equiv g(a,b).
+\]
+因 $\partial g/\partial a=\partial g/\partial b=0$ 当且仅当 $(a,b)=(-6,2)$，$g$ 在该点有临界值。故
+\[
+\int_{0}^{1}(f(x))^{2}\,\dd x\ge g(-6,2)=-\frac13(-12)=4,
+\]
+即为所求。
+
+\item \textbf{题 9 解法 3.} [Shuyang Shen] 回顾柯西--施瓦茨不等式。取 $[a,b]=[0,1]$，$(u(x),v(x))=(f(x)+kx,1)$（$k$ 任意实数），得
+\[
+\int_{0}^{1}(f(x)+kx)^{2}\,\dd x\ge\left(\int_{0}^{1}(f(x)+kx)\,\dd x\right)^{2}.
+\]
+故
+\[
+\int_{0}^{1}(f(x))^{2}\,\dd x+2k\int_{0}^{1}xf(x)\,\dd x+\frac{k^{2}}{3}\ge\left(1+\frac k2\right)^{2},
+\]
+从而
+\[
+\int_{0}^{1}(f(x))^{2}\,\dd x\ge1+k+\frac{k^{2}}{4}-2k-\frac{k^{2}}{3}=\frac1{12}[12-12k-k^{2}]=4-\frac{(k-6)^{2}}{12}.
+\]
+令 $k=6$ 即得所求结果。
+
+\item \hyperlink{prob-2017-10}{[题目]}\hypertarget{sol-2017-10}{} \textbf{题 10 解法 1.}
+\[
+\int_{\pi/8}^{3\pi/8}\frac{\cos 2x}{1+\tan x}\,\dd x
+=\int_{\pi/8}^{3\pi/8}\frac{\cos^{2}x-\sin^{2}x}{(\cos x+\sin x)/\cos x}\,\dd x
+=\int_{\pi/8}^{3\pi/8}(\cos x-\sin x)\cos x\,\dd x
+\]
+\[
+=\int_{\pi/8}^{3\pi/8}(\cos^{2}x-\sin x\cos x)\,\dd x
+=\left.\frac12\left(x+\frac12\sin 2x+\frac12\cos 2x\right)\right|_{\pi/8}^{3\pi/8}
+=\frac18[\pi-2\sqrt2].
+\]
+现
+\[
+\frac{\pi}{8\sqrt2}-\frac18[\pi-2\sqrt2]=\frac1{8\sqrt2}[(1-\sqrt2)\pi+4]>\frac1{8\sqrt2}[-\pi+4]>0.
+\]
+又 $\frac18[\pi-2\sqrt2]>0$（因 $\pi>2\sqrt2$）。结论得证。
+
+\item \textbf{题 10 解法 2.}
+\[
+\int_{\pi/8}^{3\pi/8}\frac{\cos 2x}{1+\tan x}\,\dd x
+=\int_{\pi/8}^{\pi/4}\frac{\cos 2x}{1+\tan x}\,\dd x+\int_{\pi/4}^{3\pi/8}\frac{\cos 2x}{1+\tan x}\,\dd x.
+\]
+对第二个积分作代换 $y=\pi/2-x$，得
+\[
+=\int_{\pi/8}^{\pi/4}\frac{\cos 2x}{1+\tan x}\,\dd x+\int_{\pi/8}^{\pi/4}\frac{\cos 2y}{1+\cot y}\,\dd y
+=\int_{\pi/8}^{\pi/4}\frac{\cos 2x(1-\tan x)}{1+\tan x}\,\dd x>0.
+\]
+因 $\cos 2x$ 在 $[\pi/8,3\pi/8]$ 上递减，
+\[
+\int_{\pi/8}^{3\pi/8}\frac{\cos 2x}{1+\tan x}\,\dd x\le\cos(\pi/4)\int_{\pi/8}^{3\pi/8}\frac{\dd x}{1+\tan x}.
+\]
+作代换 $y=\pi/2-x$，
+\[
+\int_{\pi/8}^{3\pi/8}\frac{\dd x}{1+\tan x}=\int_{\pi/8}^{3\pi/8}\frac{\tan x}{1+\tan x}\,\dd x
+=\frac12\int_{\pi/8}^{3\pi/8}\frac{1+\tan x}{1+\tan x}\,\dd x=\frac{\pi}{8},
+\]
+结论得证。
+\end{enumerate}
+% 原文件结束：chapters2/y2017.tex
 \input{chapters2/y2018}
 \input{chapters2/y2019}
 \input{chapters2/y2020}
@@ -5741,10 +6660,507 @@ m^{3}=\sum\{a^{3}:a\in S\}+3\sum\{a^{2}b:a,b\in S\}+6\sum\{abc:a,b,c\in S\}=m+3(
 
 % ==== 附录 ====
 \appendix
-\input{chapters/appendixA}
-\input{chapters/appendixB}
+% 原文件：chapters/appendixA.tex；Git blob：92aa6b24d5d50f44ad6fbdea42c26ae33975d785
+\chapter{定义、约定、记号与基础}
+
+\section{一般约定}
+
+\textbf{1.1. Wolog} $=$ 不失一般性（Without loss of generality）。
+
+\textbf{1.2. 克罗内克记号} 对指标 $(i,j)$，克罗内克 $\delta$ 函数定义为
+\[
+\delta_{ij}=\begin{cases}1,& i=j;\\ 0,& i\ne j.\end{cases}
+\]
+
+\textbf{1.3. 对数} 记号 $\log$ 指自然对数（以 $e$ 为底）。以 $b$ 为底的对数记为 $\log_b$。
+
+\textbf{1.4. 下取整与上取整} 对任何实数 $x$，$x$ 的下取整 $\lfloor x\rfloor$ 是不超过 $x$ 的最大整数；$x$ 的上取整 $\lceil x\rceil$ 是不小于 $x$ 的最小整数。
+
+\section{代数}
+
+\textbf{2.1. 二项式记号} 设 $x$ 为任意实数，$n$ 为正整数。二项式记号定义为
+\[
+\binom xn=\frac{x(x-1)\cdots(x-n+1)}{n!}.
+\]
+一个基本恒等式为：对 $n\ge 1$，
+\[
+\binom{x+1}{n}=\binom xn+\binom x{n-1}.
+\]
+
+\textbf{2.2. 单位根} 方程 $z^{n}-1=0$ 的解称为 $n$ 次单位根，是复数 $\cos(2k\pi/n)+i\sin(2k\pi/n)=e^{(2k\pi/n)i}$，其中 $0\le k\le n-1$。这是集合 $\{1,\zeta,\zeta^{2},\ldots,\zeta^{n-1}\}$，其中 $\zeta=\cos(2\pi/n)+i\sin(2\pi/n)$ 是本原 $n$ 次单位根。除 $1$ 本身外，每个 $n$ 次单位根都满足方程 $1+z+z^{2}+\cdots+z^{n-1}=0$。
+
+\textbf{2.3. 代数基本定理} 每个具有复系数、正次数 $n$ 的多项式 $p(z)$ 可写成乘积
+\[
+a(z-r_1)^{m_1}(z-r_2)^{m_2}\cdots(z-r_k)^{m_k},
+\]
+其中 $m_1+m_2+\cdots+m_k=n$。对每个 $i$，$r_i$ 是 $p(z)$ 的重数为 $m_i$ 的根。
+
+\textbf{2.4. 根的对称函数} 设 $r_1,r_2,\ldots,r_n$ 为多项式 $z^{n}+a_{n-1}z^{n-1}+\cdots+a_1z+a_0$ 的 $n$ 个根。则 $r_1+r_2+\cdots+r_n=-a_{n-1}$，$r_1r_2\cdots r_n=(-1)^{n}a_0$，且对 $1\le k\le n$，所有 $\binom nk$ 个 $k$ 重根乘积之和为 $(-1)^{k}a_{n-k}$。
+
+\textbf{2.5. 根的幂和} 沿用前述记号，设 $p_k=r_1^{k}+r_2^{k}+\cdots+r_n^{k}$ 为非负整数 $k$ 的根的 $k$ 次幂之和。故 $p_0=n$，$p_1=-a_{n-1}$，$p_2=a_{n-1}^{2}-2a_{n-2}$。更一般地，当 $1\le k\le n-1$ 时，
+\[
+p_k+a_{n-1}p_{k-1}+a_{n-2}p_{k-2}+\cdots+a_{n-k+1}p_1+ka_{n-k}=0.
+\]
+对 $k=n+r\ge n$，
+\[
+p_{n+r}+a_{n-1}p_{n+r-1}+a_{n-2}p_{n+r-2}+\cdots+a_1p_{r+1}+a_0p_r=0.
+\]
+
+\textbf{2.6. 有理函数} 有理函数是两个多项式之比。分子的根是有理函数的根，分母的根是有理函数的极点。
+
+\textbf{2.7. 最大公因式与欧几里得算法} 两个多项式的最大公因式是整除两者的次数最高的多项式。两多项式互素当且仅当其最大公因式为常数。给定多项式 $f(z)$ 与 $g(z)$，可确定多项式 $q(z)$ 与 $r(z)$（$r$ 的次数小于 $q$）使 $f(z)=q(z)g(z)+r(z)$。$(f,g)$ 的最大公因式等于 $(g,r)$ 的最大公因式。用 $r$ 除 $g$ 并继续，得一系列方程
+\[
+f=qg+r,\quad g=q_1r+r_1,\quad r=q_2r_1+r_2,\quad\cdots,\quad r_{i-1}=q_{i+1}r_i+r_{i+1},\quad\cdots,\quad r_{k-1}=q_{k+1}r_k,
+\]
+其中余式次数严格递减，过程最终以整除终止。$r_k(z)$ 是 $f$ 与 $g$ 的最大公因式。此求最大公因式的方法即欧几里得算法。
+
+\textbf{2.8. 三项式定理} 三项式定理为
+\[
+(a+b+c)^{n}=\sum\left\{\frac{(i+j+k)!}{i!j!k!}a^{i}b^{j}c^{k}:i,j,k\ge 0,\ i+j+k=n\right\}.
+\]
+
+\section{不等式}
+
+\textbf{3.1. 算术--几何平均不等式} 设 $a_1,a_2,\ldots,a_n$ 为非负实数。则
+\[
+(a_1a_2\cdots a_n)^{1/n}\le\frac{a_1+a_2+\cdots+a_n}{n},
+\]
+等号成立当且仅当 $a_1=a_2=\cdots=a_n$。这可推广为加权版本。设 $\lambda_1,\ldots,\lambda_n$ 为正实数且 $\lambda_1+\cdots+\lambda_n=1$。则
+\[
+a_1^{\lambda_1}a_2^{\lambda_2}\cdots a_n^{\lambda_n}\le\lambda_1a_1+\lambda_2a_2+\cdots+\lambda_na_n.
+\]
+
+\textbf{3.2. 幂平均不等式} 设 $a_1,\ldots,a_n$ 为非负实数，$m$ 为非零整数。第 $m$ 次幂平均 $M_m$ 定义为
+\[
+M_m=\left(\frac{a_1^{m}+a_2^{m}+\cdots+a_n^{m}}{n}\right)^{1/m}.
+\]
+又定义 $M_0$ 为 $a_i$ 的几何平均 $\left(\prod a_i\right)^{1/n}$。则对 $r<s$，
+\[
+\min(a_i)\le M_r\le M_s\le\max a_i.
+\]
+$M_2$ 为均方根，$M_1$ 为算术平均，$M_0$ 为几何平均，$M_{-1}$ 为调和平均。
+
+\textbf{3.3. 柯西--施瓦茨不等式} 设 $a_i,b_i$ 为实数（$1\le i\le n$）。则
+\[
+(a_1b_1+\cdots+a_nb_n)^{2}\le(a_1^{2}+\cdots+a_n^{2})(b_1^{2}+\cdots+b_n^{2}),
+\]
+等号成立当且仅当存在常数使 $a_i=cb_i$ 对每个 $i$。还有积分版本：
+\[
+\left(\int_a^b f(x)g(x)\,\dd x\right)^{2}\le\left(\int_a^b f(x)^{2}\,\dd x\right)\left(\int_a^b g(x)^{2}\,\dd x\right).
+\]
+
+\textbf{3.4. Jensen 不等式} 有凸函数与凹函数两个版本。
+
+定义于 $\R$ 上的实值函数为凸函数，当且仅当对任何实数 $x,y$ 与 $0\le t\le 1$，$f((1-t)x+ty)\le(1-t)f(x)+tf(y)$。则对任何实数集 $\{x_1,\ldots,x_n\}$ 与正实数集 $\{\lambda_1,\ldots,\lambda_n\}$（$\lambda_1+\cdots+\lambda_n=1$），
+\[
+f(\lambda_1x_1+\cdots+\lambda_nx_n)\le\lambda_1f(x_1)+\cdots+\lambda_nf(x_n).
+\]
+开区间上二阶导数非负的二次可微函数是凸函数。
+
+定义于 $\R$ 上的实值函数为凹函数，当且仅当对任何实数 $x,y$ 与 $0\le t\le 1$，$f((1-t)x+ty)\ge(1-t)f(x)+tf(y)$。则
+\[
+f(\lambda_1x_1+\cdots+\lambda_nx_n)\ge\lambda_1f(x_1)+\cdots+\lambda_nf(x_n).
+\]
+开区间上二阶导数非正的二次可微函数是凹函数。
+
+\section{数列与级数}
+
+\textbf{4.1. 单调序列的收敛} 有界单调（递增或递减）序列收敛。
+
+\textbf{4.2. 上下极限} 设 $\{x_n\}$ 为实无穷序列。则 $a=\limsup_{n\to\infty}x_n$ 当且仅当：给定 $\epsilon>0$，存在无穷多个 $n$ 使 $x_n>a-\epsilon$，且存在指标 $N$ 使 $n\ge N$ 时 $x_n<a+\epsilon$。
+
+又 $a=\liminf_{n\to\infty}x_n$ 当且仅当：给定 $\epsilon>0$，存在无穷多个 $n$ 使 $x_n<a+\epsilon$，且存在指标 $N$ 使 $n\ge N$ 时 $x_n>a-\epsilon$。
+
+\textbf{4.3. 阿贝尔分部求和公式}
+\[
+\sum_{k=1}^{n}x_ky_k=(x_1+\cdots+x_n)y_{n+1}+\sum_{k=1}^{n}(x_1+\cdots+x_k)(y_k-y_{k+1}).
+\]
+
+\section{分析}
+
+\textbf{5.1. 基本定理} 设 $f(x)$ 为实闭区间 $[a,b]$ 上的连续实值函数。介值定理断言：在 $[a,b]$ 内，函数取 $f(a)$ 与 $f(b)$ 之间的每个值。极值定理断言 $f(x)$ 在 $[a,b]$ 上有界且取得其最小上界与最大下界。
+
+进一步设 $f(x)$ 在开区间 $(a,b)$ 上可微。中值定理断言存在数 $c\in(a,b)$ 使
+\[
+f'(c)=\frac{f(b)-f(a)}{b-a}.
+\]
+特例为罗尔定理：若 $f(a)=f(b)$，则存在 $c\in(a,b)$ 使 $f'(c)=0$。若 $f(x)$ 在含 $a$ 的开区间上 $n$ 次可微，则泰勒定理断言：若 $a+u$ 属于该区间，存在 $a$ 与 $a+u$ 之间的数 $v$ 使
+\[
+f(a+u)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}u^{k}+\frac{f^{(n+1)}(v)}{(n+1)!}u^{n+1}.
+\]
+最后一项称为余项，有多种写法。
+
+若两实值函数 $f(x)$ 与 $g(x)$ 在 $a$ 的邻域上定义且可微，$\lim_{x\to a}f(x)=\lim_{x\to a}g(x)=0$ 且 $\lim_{x\to a}(f'(x)/g'(x))=c$，则由洛必达法则，$\lim_{x\to a}(f(x)/g(x))=c$。
+
+若 $f(x)$ 是闭区间 $[a,b]$ 上的连续实值函数，则积分中值定理断言存在点 $c\in[a,b]$ 使 $f(c)(b-a)=\int_a^b f(x)\,\dd x$。
+
+\textbf{5.2. 不动点} 设 $f:S\to S$ 为集合到自身的函数。$f$ 的不动点是使 $f(s)=s$ 的元素 $s\in S$。
+
+\textbf{5.3. 单调函数的连续性} 设 $f$ 为开区间 $I$ 上定义的单调实值函数。则对每个 $a\in I$，两个单侧极限 $\lim_{x\downarrow a}f(x)$ 与 $\lim_{x\uparrow a}f(x)$ 都存在。若相等，$f$ 在 $a$ 处连续；若不等，$f$ 在 $a$ 处有跳跃间断。单调函数的每个间断都是这种类型。
+
+\textbf{5.4. 涉及对数的极限}
+\[
+\lim_{t\downarrow 0}t\log t=0,\qquad \lim_{t\downarrow 0}\frac{\log(1+t)}{t}=1.
+\]
+
+\section{线性代数}
+
+\textbf{6.1. 线性无关；基} 向量集 $\{v_1,v_2,\ldots,v_n\}$ 线性无关，当且仅当条件 $c_1v_1+\cdots+c_nv_n=0$（$c_i$ 为标量）蕴含 $c_1=\cdots=c_n=0$。向量集 $\{v_1,\ldots,v_n\}$ 的张成是所有线性组合 $c_1v_1+\cdots+c_nv_n$ 的集合。向量空间的基是其张成为整个空间的线性无关集。向量空间的维数是任何基的元素个数。
+
+\textbf{6.2. 矩阵与向量约定} 矩阵对向量的作用以列向量出现在矩阵右边表示。矩阵乘法从左到右进行。
+
+\textbf{6.3. 线性变换} 从向量空间 $V$ 到 $W$ 的线性变换 $T$ 是满足 $T(ax+by)=aT(x)+bT(y)$ 的映射。线性变换的核是被变换映到 $0$ 的向量集，核的维数是变换的零度。变换的秩是其像空间的维数。
+
+\textbf{6.4. 转置} $m\times n$ 矩阵 $M=(a_{ij})$ 的转置是第 $(i,j)$ 个元素为 $a_{ji}$ 的 $n\times m$ 矩阵，记为 $M^{t}$。对称矩阵是等于其转置的矩阵。
+
+\textbf{6.5. 行列式与伴随矩阵} 设 $M=(m_{i,j})$ 为 $n\times n$ 方阵。$M$ 的行列式记为 $\det M$ 或 $|M|$，等于 $n!$ 项之和
+\[
+\sum(-1)^{\epsilon(\sigma)}m_{1,\sigma(1)}m_{2,\sigma(2)}\cdots m_{n,\sigma(n)},
+\]
+其中 $\sigma$ 取遍 $\{1,2,\ldots,n\}$ 的所有置换，$\epsilon(\sigma)$ 当 $\sigma$ 可写成偶数个对换之积时为 $1$、奇数个时为 $-1$。
+
+（其余线性代数定义见原书 6.6--6.12，包括逆矩阵、特征值、最小多项式、伴随矩阵、Jordan 标准形、埃尔米特转置与三维向量等。）
+
+\section{几何}
+
+\textbf{7.1. 托勒密定理} 圆内接四边形对边长度乘积之和等于对角线长度之积。
+
+\textbf{7.2. 西尔维斯特定理} 设平面上给定 $n\ge 2$ 个点，不全共线。则存在一条直线恰含其中两个点。证明：选取点 $P$ 与过集合中两点、不含 $P$ 且使 $P$ 到直线距离最小的直线 $m$。若 $m$ 恰含集合中两点，则得证。否则设 $T$ 为 $P$ 到 $m$ 的垂足，在 $m$ 上 $T$ 同侧取两点 $Q,R$（$Q$ 在 $T$ 与 $R$ 之间）。设 $S$ 为 $Q$ 到直线 $PR$ 的垂足。因直角三角形 $PTR$ 与 $QSR$ 相似，且第一三角形的斜边 $PS$ 长于 $TR$ 从而长于 $QR$，故 $PT$ 必长于 $QS$。于是 $Q$ 与 $PR$ 的距离小于 $P$ 与 $m$ 的距离，矛盾于 $P,m$ 的选取。
+
+\textbf{7.3. 凸集} 凸集是平面或空间中这样的集合：它含任意两点的同时也含连接这两点的线段内所有点。
+
+\textbf{7.4. 海伦公式} 设三角形边长为 $a,b,c$，半周长为 $s=\frac12(a+b+c)$。则三角形面积 $F$ 为
+\[
+F=\sqrt{s(s-a)(s-b)(s-c)},
+\]
+且有
+\[
+16F^{2}=2(a^{2}b^{2}+b^{2}c^{2}+c^{2}a^{2})-(a^{4}+b^{4}+c^{4}).
+\]
+
+\textbf{7.5. 抛物线} 给定平面内一点 $F$（焦点）与不含 $F$ 的直线 $d$（准线），到点 $F$ 与直线 $d$ 等距的点的轨迹称为抛物线。平面内所有抛物线都相似。方程 $y=ax^{2}+bx+c$（$a\ne 0$）的图像是抛物线。抛物线的一个特征是反射性质：对抛物线上任何点 $P$，$FP$ 关于 $P$ 处法线的反射是平行于其轴的直线。
+
+\textbf{7.6. 椭圆} 椭圆是使 $PF$（到焦点 $F$ 的距离）除以到准线 $d$ 的距离为常数 $e\in(0,1)$ 的点 $P$ 的轨迹，此常数称离心率。等价地，椭圆可描述为到两个固定点（焦点）$F_1,F_2$ 距离之和为常数的点的轨迹。椭圆有反射性质：对椭圆上任何点 $P$，直线 $PF_1$ 与 $PF_2$ 关于 $P$ 处法线互为反射。
+
+椭圆的一个标准方程为 $x^{2}/a^{2}+y^{2}/b^{2}=1$（$a>b>0$），焦点在 $(\pm c,0)$，其中 $c=\sqrt{a^{2}-b^{2}}$。含焦点的弦称长轴，长 $2a$；垂直于长轴的弦称短轴，长 $2b$。
+
+\textbf{7.7. 双曲线} 双曲线是使 $PF$ 与到准线 $d$ 距离之比为常数 $e>1$ 的点 $P$ 的轨迹。
+% 原文件结束：chapters/appendixA.tex
+% 原文件：chapters/appendixB.tex；Git blob：a108b559133129c15ba40294c80218140e4cec17
+\chapter{排名学生名单}
+
+一般地，奖项颁发给竞赛中排名前五的学生。由于各年份最高分之间的接近程度不同，学生的认可方式每年并不一致。
+
+每道题满分为 $10$ 分。前几届之后，为避免学生在过多题目上分散精力，除非五题最高分之和超过 $30$ 分（此时计入全部题目的分数），否则只计最高的五题分数。
+
+\section*{第 1 届：2001 年 3 月 18 日（13 名参赛者）}
+\begin{enumerate}[label=\arabic*.]
+\item Jonathan Sparling
+\item Jimmy Chui
+\item Pavel Gyrya
+\end{enumerate}
+荣誉提名：Ari Brodsky, Nicholas Martin, Al Momin
+
+\section*{第 2 届：2002 年 3 月 9 日（11 名参赛者）}
+\begin{enumerate}[label=\arabic*.]
+\item Jimmy Chui
+\item David Varodayan
+\item Isaac Li
+\item Fred Dupuis; Robert Ziman（并列）
+\item Emily Redelmeier
+\end{enumerate}
+
+\section*{第 3 届：2003 年 3 月 16 日（20 名参赛者）}
+\begin{enumerate}[label=\arabic*.]
+\item Jonathan Sparling
+\item David Varodayan
+\item Garry Goldstein
+\item Benjamin Moull
+\item Jimmy Chui
+\end{enumerate}
+荣誉提名：Samuel Huang, Emily Redelmeier, Robert Ziman
+
+\section*{第 4 届：2004 年 3 月 14 日（18 名参赛者）}
+\begin{enumerate}[label=\arabic*.]
+\item Garry Goldstein
+\item Ali Feiz Mohammadi
+\item Robert Barrington Leigh
+\item Roger Mong
+\end{enumerate}
+荣誉提名：Samuel Huang, Emily Redelmeier, David Shirokoff, Ilya Sutskever
+
+\section*{第 5 届：2005 年 3 月 12 日（21 名参赛者）}
+\begin{enumerate}[label=\arabic*.]
+\item Robert Barrington Leigh
+\item Jacob Tsimerman
+\item Garry Goldstein
+\end{enumerate}
+荣誉提名：Ali Feizmohammadi, Tianyi David Han, Samuel Huang, Emily Redelmeier, Ilya Sutskever
+
+\section*{第 6 届：2006 年 3 月 12 日（17 名参赛者）}
+\begin{enumerate}[label=\arabic*.]
+\item Jacob Tsimerman
+\item Robert Barrington Leigh
+\item Janos Kramar
+\item Garry Goldstein
+\item Ali Feizmohammadi
+\end{enumerate}
+
+\section*{第 7 届：2007 年 3 月 11 日（10 名参赛者）}
+\begin{enumerate}[label=\arabic*.]
+\item Janos Kramar
+\item Mu Cai
+\item Geoffrey Siu
+\end{enumerate}
+荣誉提名：Zhiqiang Li, Samuel Huang, Elena Flat
+
+\section*{第 8 届：2008 年 3 月 9 日（14 名参赛者）}
+\begin{enumerate}[label=\arabic*.]
+\item Janos Kramar
+\item Konstantin Matveev
+\item Sida Wang
+\item Oleg Ivrii
+\end{enumerate}
+荣誉提名：Viktoriya Krakovna
+
+\section*{第 9 届：2009 年 3 月 8 日（21 名参赛者）}
+\begin{enumerate}[label=\arabic*.]
+\item Konstantin Matveev
+\item Alexander Remorov
+\item Viktoriya Krakovna
+\item Junjiajia Long
+\item Sergio DaSilva
+\end{enumerate}
+
+\section*{第 10 届：2010 年 3 月 7 日（31 名参赛者）}
+\begin{enumerate}[label=\arabic*.]
+\item Alexander Remorov
+\item Sida Wang
+\item Keith Ng
+\item Viktoriya Krakovna
+\item Sergei Sagatov
+\end{enumerate}
+
+\section*{第 11 届：2011 年 3 月 6 日（26 名参赛者）}
+\begin{enumerate}[label=\arabic*.]
+\item Keith Ng; Alexander Remorov（并列）
+\item Sergei Sagatov
+\item Philip Chen
+\item Fengwei Sun
+\item Jungwei Huo
+\item Mengdi Hua
+\end{enumerate}
+
+\section*{第 12 届：2012 年 3 月 10 日（38 名参赛者）}
+\begin{enumerate}[label=\arabic*.]
+\item Jonathan Zung
+\item Yu Wu
+\item Keith Ng
+\item Jialin Song
+\item Jonathan Love
+\end{enumerate}
+
+\section*{第 13 届：2013 年 3 月 9 日（38 名参赛者）}
+前三名学生分数非常接近，按字母顺序列出：
+\begin{center}
+Jonathan Love，Jialin Song，Jonathan Zung
+\end{center}
+接下来三名学生也按字母顺序列出：
+\begin{center}
+RongXi (Bill) Guo，Shia Xiao Li，Ruize Luo
+\end{center}
+
+\section*{第 14 届：2014 年 3 月 9 日（31 名参赛者）}
+\begin{enumerate}[label=\arabic*.]
+\item Jonathan Love
+\item Brian Bi
+\item Shijie Xiu
+\item Yizhou Sheng
+\item David Perchersky
+\end{enumerate}
+
+\section*{第 15 届：2015 年 3 月 8 日（33 名参赛者）}
+\begin{enumerate}[label=\arabic*.]
+\item Jonathan Love
+\item Shijie Xiu
+\item Michael Chow
+\item Chengyuan Yao
+\item Jerry Jia Wang
+\item Gal Gross
+\end{enumerate}
+
+自 2007 年起，竞赛试卷为纪念 Robert M. Barrington Leigh（1986--2006）而设。他是一位来自阿尔伯塔省埃德蒙顿、才华横溢且前途无量的数学学生，2006 年 8 月的不幸离世令他的朋友、导师与教授们深感悲痛。
+% 原文件结束：chapters/appendixB.tex
 
 % ==== 索引 ====
-\input{chapters/index}
+% 原文件：chapters/index.tex；Git blob：4b663dddc29175eace9189833693fd6768407f38
+\chapter*{索引}
+\markboth{索引}{索引}
+
+\noindent\textbf{A}\\
+阿贝尔分部求和公式 68\\
+算术--几何平均不等式 189\\
+算数--几何平均不等式 51\\
+
+\noindent\textbf{B}\\
+羽毛球 54\\
+双曲线 142, 146, 196\\
+
+\noindent\textbf{C}\\
+柯西--施瓦茨不等式 122, 129\\
+圆 141\\
+组合数学 153--170\\
+复数 23, 26, 43, 121\\
+复 数 26\\
+凸函数 102\\
+凸集 195\\
+计数 155, 160, 161, 167\\
+
+\noindent\textbf{D}\\
+行列式 111--115, 119--121, 192\\
+微分方程 49, 76\\
+多米诺骨牌 158\\
+二元运算 151\\
+
+\noindent\textbf{E}\\
+离心率 195\\
+椭圆 140, 146, 195\\
+欧拉公式 165\\
+欧拉公式 153, 160\\
+偶回路 156--157\\
+极值定理 100\\
+
+\noindent\textbf{F}\\
+因子分解 171\\
+斐波那契数列 46\\
+不动点 103, 192\\
+下取整 187\\
+
+\noindent\textbf{G}\\
+几何 133--148\\
+几何 48\\
+图 153, 156, 165\\
+最大公约数 189\\
+
+\noindent\textbf{H}\\
+七边形 24, 139\\
+埃尔米特 127, 194\\
+海伦面积公式 195\\
+同态 197\\
+双曲线 142, 146, 196\\
+
+\noindent\textbf{I}\\
+拐点 82\\
+内积 122, 129\\
+分部积分 64, 90\\
+介值定理 91, 95, 96, 99, 100, 104\\
+可逆矩阵 108, 111, 113, 117, 125, 126, 192\\
+
+\noindent\textbf{J}\\
+Jensen 不等式 190\\
+Jensen 不等式 51\\
+Jordan 标准形 118, 193\\
+
+\noindent\textbf{K}\\
+核 107, 192, 197\\
+
+\noindent\textbf{L}\\
+洛必达法则 78, 82\\
+拉格朗日定理 149, 197\\
+格点 153\\
+余弦定理 25, 76\\
+最小公倍数 172, 180, 198\\
+线性相关 126\\
+线性无关 107, 123, 131, 192\\
+轨迹 141, 146\\
+
+\noindent\textbf{M}\\
+最大值与最小值 86, 87\\
+中值定理 86, 93, 97, 103, 106\\
+积分中值定理 106\\
+均值不等式 189\\
+最小多项式 128\\
+
+\noindent\textbf{N}\\
+非可逆矩阵 192\\
+零度 116, 192\\
+
+\noindent\textbf{O}\\
+最优化 52, 54, 55, 75, 81, 146, 185\\
+正交矩阵 193\\
+正交投影 116, 122\\
+
+\noindent\textbf{P}\\
+回文 90\\
+抛物线 50, 76, 136, 195\\
+平行四边形 123\\
+划分 161, 167\\
+路径 165\\
+积和式 130\\
+置换 151\\
+置换 52, 197\\
+鸽巢原理 108\\
+多项式\\
+\quad 复合 37\\
+\quad 最大公因式 189\\
+\quad 整数值 172, 179, 182\\
+\quad 根 33, 43, 86, 88, 188\\
+\quad 多变量 121\\
+\quad 根的对称函数 35\\
+素数 178, 180--182\\
+素数 172\\
+概率 139\\
+托勒密定理 26, 194\\
+
+\noindent\textbf{Q}\\
+二次方程 45, 75\\
+二次函数 96\\
+二次多项式 98\\
+四边形 135\\
+
+\noindent\textbf{R}\\
+秩 110, 115, 125, 192\\
+有理函数 188\\
+有理函数 35\\
+有理长度 172\\
+递归 46, 70, 154\\
+反射性质 196\\
+可去奇点 78\\
+罗尔定理 92\\
+单位根 26, 27, 41\\
+
+\noindent\textbf{S}\\
+数积 194\\
+Sherman--Morrison 公式 109\\
+奇异矩阵 见非可逆矩阵\\
+张成 121\\
+向量集的张成 192\\
+根式方程 33\\
+西尔维斯特定理 139\\
+西尔维斯特定理 195\\
+对称群 126, 149, 151, 197\\
+对称矩阵 125\\
+
+\noindent\textbf{T}\\
+泰勒定理 63, 93\\
+四面体 133\\
+紧序列 69\\
+锦标赛 169\\
+迹 128\\
+转置 192\\
+对换 149, 151\\
+树 198\\
+三项式定理 189\\
+
+\noindent\textbf{U}\\
+一致收敛级数 64\\
+酉 127\\
+上三角 127\\
+
+\noindent\textbf{V}\\
+向量方程 113, 123\\
+向量积 194\\
+向量空间 98
+% 原文件结束：chapters/index.tex
 
 \end{document}
