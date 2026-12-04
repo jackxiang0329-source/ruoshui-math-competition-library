@@ -12,6 +12,7 @@ import os
 import re
 import subprocess
 import sys
+from text_archive import read_text, archive_path
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -64,8 +65,8 @@ def parse(base):
 def qcount_of(year, paper):
     """取该年该卷试题的题目数（用于生成分题占位）"""
     cand = f"{year}_STEP{paper}_QuestionPaper-版式.txt" if paper else None
-    if cand and os.path.exists(os.path.join(TXT_DIR, cand)):
-        s = io.open(os.path.join(TXT_DIR, cand), encoding="utf-8", errors="ignore").read()
+    s = read_text(TXT_DIR, cand) if cand else None
+    if s is not None:
         m = re.search(r"There are\s+(\d+)\s+questions", s, re.I)
         if m:
             return int(m.group(1))
@@ -92,7 +93,8 @@ def section_title(year, paper, kinds):
 
 def make_stub(year, paper, kinds, base, pages):
     src_pdf = f"原始资料/{base}.pdf"
-    src_txt = f"原始资料/{base}-版式.txt"
+    key = base + "-版式.txt"
+    src_txt = f"原始资料/{archive_path(TXT_DIR, key).name}::{key}（未迁移时为同名散件）"
     cn = " · ".join(TYPE_CN.get(k, k) for k in kinds)
     head = [
         "% " + "=" * 70,

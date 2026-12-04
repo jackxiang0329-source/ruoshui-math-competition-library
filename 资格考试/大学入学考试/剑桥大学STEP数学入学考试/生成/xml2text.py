@@ -19,6 +19,7 @@ import re
 import subprocess
 import sys
 from collections import Counter
+from text_archive import save_text
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -32,7 +33,7 @@ TAG = re.compile(r"<[^>]+>")
 
 def run_xml(pdf):
     r = subprocess.run([PDFTOHTML, "-xml", "-i", "-stdout", pdf],
-                       capture_output=True)
+                       capture_output=True, check=True)
     return r.stdout.decode("utf-8", "replace")
 
 
@@ -157,10 +158,8 @@ def main():
             except Exception as e:                 # noqa: BLE001
                 print(f"[{i}/{len(names)}] 失败 {name}: {e}")
                 continue
-            with open(os.path.join(out_dir, base + "-上下标.txt"), "w",
-                      encoding="utf-8", newline="\n") as f:
-                f.write(text)
-            print(f"[{i}/{len(names)}] {base}-上下标.txt  ({npages} 页, {len(text)} 字符)")
+            dst = save_text(out_dir, base + "-上下标.txt", text)
+            print(f"[{i}/{len(names)}] {dst.name}::{base}-上下标.txt  ({npages} 页, {len(text)} 字符)")
         print(f"\n全部完成 -> {out_dir}")
         return
 

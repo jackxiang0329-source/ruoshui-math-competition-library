@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-把 原始资料/ 下的每份 PDF 抽取为同目录的 -版式.txt，作为翻译底本。
+把原始 PDF 的版式提取文本写入年度 JSON 归档，保留历史版本。
 
 用的是 MiKTeX 自带的 poppler 工具（无需额外安装）：
     pdfinfo   取页数
@@ -11,6 +11,7 @@
 import os
 import subprocess
 import sys
+from text_archive import save_text
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -36,7 +37,6 @@ def main():
     for name in pdfs:
         src = os.path.join(PDF_DIR, name)
         base = os.path.splitext(name)[0]
-        dst = os.path.join(TXT_DIR, base + "-版式.txt")
 
         out, _ = run([PDFINFO, src])
         pages = ""
@@ -45,15 +45,16 @@ def main():
                 pages = line.split(":", 1)[1].strip()
                 break
 
-        with open(dst, "w", encoding="utf-8", newline="\n") as f:
-            subprocess.run([PDFTOTEXT, "-layout", "-enc", "UTF-8", src, dst],
-                           capture_output=True, timeout=180)
-        size = os.path.getsize(dst)
+        result = subprocess.run([PDFTOTEXT, "-layout", "-enc", "UTF-8", src, "-"],
+                                capture_output=True, timeout=180, check=True)
+        text = result.stdout.decode("utf-8")
+        dst = save_text(TXT_DIR, base + "-版式.txt", text)
+        size = len(result.stdout)
         ok += 1
         flag = ""
         if size < 500:
             flag = "   <-- 文本极少，可能是扫描件/需 OCR"
-        print(f"  {name}\n      {pages} 页 -> {base}-版式.txt  ({size} bytes){flag}")
+        print(f"  {name}\n      {pages} 页 -> {dst.name}::{base}-版式.txt  ({size} bytes){flag}")
 
     print(f"\n完成：{ok} 份")
 
