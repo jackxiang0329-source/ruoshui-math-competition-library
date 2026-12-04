@@ -146,8 +146,8 @@ def main():
 
     if sys.argv[1] == "--all":
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        pdf_dir = os.path.join(root, "PDF")
-        out_dir = os.path.join(root, "文本", "xml")
+        pdf_dir = os.path.join(root, "原始资料")
+        out_dir = os.path.join(root, "原始资料")
         os.makedirs(out_dir, exist_ok=True)
         names = sorted(f for f in os.listdir(pdf_dir) if f.lower().endswith(".pdf"))
         for i, name in enumerate(names, 1):
@@ -157,10 +157,10 @@ def main():
             except Exception as e:                 # noqa: BLE001
                 print(f"[{i}/{len(names)}] 失败 {name}: {e}")
                 continue
-            with open(os.path.join(out_dir, base + ".txt"), "w",
+            with open(os.path.join(out_dir, base + "-上下标.txt"), "w",
                       encoding="utf-8", newline="\n") as f:
                 f.write(text)
-            print(f"[{i}/{len(names)}] {base}.txt  ({npages} 页, {len(text)} 字符)")
+            print(f"[{i}/{len(names)}] {base}-上下标.txt  ({npages} 页, {len(text)} 字符)")
         print(f"\n全部完成 -> {out_dir}")
         return
 

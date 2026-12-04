@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-根据 PDF/ 下的 63 份文件，生成 LaTeX 骨架：
+根据 原始资料/ 下的 63 份 PDF，生成 LaTeX 骨架：
     content.tex          —— 章（年份）—节（文档）—\\input 汇总
     papers/<同名>.tex    —— 每份源文件一个正文文件（含分题占位）
 
@@ -22,8 +22,8 @@ D = os.path.abspath(sys.argv[1])
 if os.path.commonpath([D, ROOT]) == ROOT:
     raise SystemExit("暂存目录必须位于本项目之外。")
 os.makedirs(D, exist_ok=False)
-PDF_DIR = os.path.join(ROOT, "PDF")
-TXT_DIR = os.path.join(ROOT, "文本")
+PDF_DIR = os.path.join(ROOT, "原始资料")
+TXT_DIR = os.path.join(ROOT, "原始资料")
 PAPERS = os.path.join(D, "papers")
 os.makedirs(PAPERS, exist_ok=False)
 PDFINFO = os.environ.get("PDFINFO", "pdfinfo")
@@ -63,7 +63,7 @@ def parse(base):
 
 def qcount_of(year, paper):
     """取该年该卷试题的题目数（用于生成分题占位）"""
-    cand = f"{year}_STEP{paper}_QuestionPaper.txt" if paper else None
+    cand = f"{year}_STEP{paper}_QuestionPaper-版式.txt" if paper else None
     if cand and os.path.exists(os.path.join(TXT_DIR, cand)):
         s = io.open(os.path.join(TXT_DIR, cand), encoding="utf-8", errors="ignore").read()
         m = re.search(r"There are\s+(\d+)\s+questions", s, re.I)
@@ -91,8 +91,8 @@ def section_title(year, paper, kinds):
 
 
 def make_stub(year, paper, kinds, base, pages):
-    src_pdf = f"PDF\\{base}.pdf"
-    src_txt = f"文本\\{base}.txt"
+    src_pdf = f"原始资料/{base}.pdf"
+    src_txt = f"原始资料/{base}-版式.txt"
     cn = " · ".join(TYPE_CN.get(k, k) for k in kinds)
     head = [
         "% " + "=" * 70,
@@ -183,7 +183,7 @@ def main():
         if year == "0000":
             txt = ["% " + "=" * 70,
                    f"% 附录：{base}（STEP 通用答题册）",
-                   f"% 源 PDF ：PDF\\{base}.pdf",
+                   f"% 源 PDF ：原始资料/{base}.pdf",
                    "% " + "=" * 70, "",
                    "% 待录入（答题册为表单，可只作说明或不收录）", ""]
             io.open(path, "w", encoding="utf-8", newline="\n").write("\n".join(txt))

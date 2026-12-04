@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """中译稿质检：标点、错漏、括号平衡、公式异常、非译残留。
-扫描按年度合订的 STEP 正文，报告写入 文本/_qc.txt。"""
+扫描按年度合订的 STEP 正文，报告写入 原始资料/_qc.txt。"""
 import glob
 import io
 import os
 import re
 
 D = os.path.dirname(os.path.abspath(__file__))
-TXT = os.path.join(os.path.dirname(D), "文本")
+TXT = os.path.join(os.path.dirname(D), "原始资料")
 files = sorted(glob.glob(os.path.join(D, "????年STEP考试资料.tex")), reverse=True)
 if not files:
     raise SystemExit("没有找到年度正文")
@@ -140,4 +140,4 @@ for i, l in enumerate(lines, 1):
 report("疑似未翻译的英文行", res, limit=25)
 
 out.close()
-print("qc 完成 -> 文本/_qc.txt")
+print("qc 完成 -> 原始资料/_qc.txt")

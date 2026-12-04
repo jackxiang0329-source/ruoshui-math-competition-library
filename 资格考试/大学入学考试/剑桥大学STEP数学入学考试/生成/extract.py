@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-把 PDF/ 下的每份试卷抽取为纯文本，存到 文本/ ，作为翻译底本。
+把 原始资料/ 下的每份 PDF 抽取为同目录的 -版式.txt，作为翻译底本。
 
 用的是 MiKTeX 自带的 poppler 工具（无需额外安装）：
     pdfinfo   取页数
@@ -15,8 +15,8 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PDF_DIR = os.path.join(ROOT, "PDF")
-TXT_DIR = os.path.join(ROOT, "文本")
+PDF_DIR = os.path.join(ROOT, "原始资料")
+TXT_DIR = os.path.join(ROOT, "原始资料")
 
 PDFINFO = os.environ.get("PDFINFO", "pdfinfo")
 PDFTOTEXT = os.environ.get("PDFTOTEXT", "pdftotext")
@@ -36,7 +36,7 @@ def main():
     for name in pdfs:
         src = os.path.join(PDF_DIR, name)
         base = os.path.splitext(name)[0]
-        dst = os.path.join(TXT_DIR, base + ".txt")
+        dst = os.path.join(TXT_DIR, base + "-版式.txt")
 
         out, _ = run([PDFINFO, src])
         pages = ""
@@ -53,7 +53,7 @@ def main():
         flag = ""
         if size < 500:
             flag = "   <-- 文本极少，可能是扫描件/需 OCR"
-        print(f"  {name}\n      {pages} 页 -> {base}.txt  ({size} bytes){flag}")
+        print(f"  {name}\n      {pages} 页 -> {base}-版式.txt  ({size} bytes){flag}")
 
     print(f"\n完成：{ok} 份")
 
