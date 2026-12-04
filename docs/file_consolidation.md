@@ -1602,3 +1602,8 @@ xelatex -interaction=nonstopmode Gorbachev.tex
 - `pdf/imc2026-day2-solutions.pdf` → `原始资料/2026-第2天-题解.pdf`（同名TXT相同映射）
 - `pdf/marking_schemes_day1.pdf` → `原始资料/评分标准-第1天.pdf`（同名TXT相同映射）
 - `pdf/marking_schemes_day2.pdf` → `原始资料/评分标准-第2天.pdf`（同名TXT相同映射）
+
+
+## 2026-12-04：IMC原档提取文本无损合订（1994—1998）
+
+将7份原提取TXT合订为 `原始资料/原档提取文本-1994-1998.txt`，原文共 74752 UTF-8 字节，逐份核验原树blob SHA-1、字节数与反向截取SHA-1。净减6个文件，不新增目录；原始PDF、主TeX和历史题解均不改。更新大学竞赛README。未重新编译、逐题数学终审或穷尽外部链接；父提交可恢复散件。
