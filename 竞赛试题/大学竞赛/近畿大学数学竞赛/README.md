@@ -10,9 +10,9 @@
 ## 目录结构
 
 ```
-近畿大学数学竞赛试题/
-├── 近畿大学数学竞赛试题.tex   # 主文件，含前言、27回试题及2020特别版
-├── 近畿大学数学竞赛试题.pdf   # 原有编译产物（未重新编译）
+近畿大学数学竞赛/
+├── 近畿大学数学竞赛.tex   # 主文件，含前言、27回试题及2020特别版
+├── 近畿大学数学竞赛.pdf   # 原有编译产物（未重新编译）
 ├── elegantbook.cls
 ├── cover.jpg / logo-blue.png
 └── 原始资料/
@@ -23,8 +23,8 @@
 ## 编译方法
 
 ```bash
-xelatex -interaction=nonstopmode 近畿大学数学竞赛试题.tex
-xelatex -interaction=nonstopmode 近畿大学数学竞赛试题.tex   # 需编译两次生成目录
+xelatex -interaction=nonstopmode 近畿大学数学竞赛.tex
+xelatex -interaction=nonstopmode 近畿大学数学竞赛.tex   # 需编译两次生成目录
 ```
 
 ## 说明
