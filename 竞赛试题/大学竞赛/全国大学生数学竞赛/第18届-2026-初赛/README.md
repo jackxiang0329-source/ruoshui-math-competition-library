@@ -14,8 +14,8 @@ latexmk -xelatex -bibtex- main.tex
 
 - `main.tex`：目录、正文版式与各章入口
 - `cover.tex`：封面、整理署名及内页水印
-- `papers/`：五套试卷的题面
-- `solutions/`：与试卷一一对应的五套参考解答
+- `初赛试卷.tex`：五套试卷合订题面
+- `参考解答.tex`：与试卷一一对应的五套合订参考解答
 - `elegantbook.cls`：原版文档类，许可见文件头，项目主页为 <https://ctan.org/pkg/elegantbook>
 
 ## 原图索引
