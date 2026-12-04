@@ -1501,3 +1501,104 @@ xelatex -interaction=nonstopmode Gorbachev.tex
 ## 2026-12-04：匈牙利大学生数学竞赛原文题解提取文本无损合订（2022—2025）
 
 将4份原提取TXT合订为 `原始资料/原文题解提取文本-2022-2025.txt`，原文共 170941 UTF-8 字节，逐份核验原树blob SHA-1、字节数与反向截取SHA-1。净减3个文件；18份原文题解（含另稿）全部归并为4份，累计净减14个文件。三种提取文本合计67份归并为12份，净减55个文件。原始PDF、主TeX、OCR图片、旧中文稿及提取脚本均不改。更新README。未重新编译、逐题数学终审或穷尽外部链接；父提交可恢复散件。
+
+
+## 2026-12-04：IMC 原始资料目录统一与文件命名规范化
+
+将 `pdf/`、`txt/` 合并为 `原始资料/`，共迁移190份文件（95份PDF、95份TXT），全部沿用原blob SHA-1，不改原文。按年份、天次、试题/题解/原档及评分标准命名，未知类型不猜测。净减1个目录，文件数不变；核查8份TeX源码未发现旧目录或原文件显式依赖，更新大学竞赛README及项目.gitignore（保留原始PDF跟踪）。历史迁移记录保持原样；外部旧链接未穷尽核验，未重新编译或数学终审。原路径可从父提交恢复。命名对应表（旧文件 → 新文件）：
+
+- `pdf/imc1994.pdf` → `原始资料/1994-原档.pdf`（同名TXT相同映射）
+- `pdf/imc1995.pdf` → `原始资料/1995-原档.pdf`（同名TXT相同映射）
+- `pdf/imc1996.pdf` → `原始资料/1996-原档.pdf`（同名TXT相同映射）
+- `pdf/imc1997-day1.pdf` → `原始资料/1997-第1天-原档.pdf`（同名TXT相同映射）
+- `pdf/imc1997-day2.pdf` → `原始资料/1997-第2天-原档.pdf`（同名TXT相同映射）
+- `pdf/imc1998-day1.pdf` → `原始资料/1998-第1天-原档.pdf`（同名TXT相同映射）
+- `pdf/imc1998-day2.pdf` → `原始资料/1998-第2天-原档.pdf`（同名TXT相同映射）
+- `pdf/imc1999-day1.pdf` → `原始资料/1999-第1天-原档.pdf`（同名TXT相同映射）
+- `pdf/imc1999-day2.pdf` → `原始资料/1999-第2天-原档.pdf`（同名TXT相同映射）
+- `pdf/imc2000-day1.pdf` → `原始资料/2000-第1天-原档.pdf`（同名TXT相同映射）
+- `pdf/imc2000-day2.pdf` → `原始资料/2000-第2天-原档.pdf`（同名TXT相同映射）
+- `pdf/imc2001-day1.pdf` → `原始资料/2001-第1天-原档.pdf`（同名TXT相同映射）
+- `pdf/imc2001-day2.pdf` → `原始资料/2001-第2天-原档.pdf`（同名TXT相同映射）
+- `pdf/imc2002-day1.pdf` → `原始资料/2002-第1天-原档.pdf`（同名TXT相同映射）
+- `pdf/imc2002-day2.pdf` → `原始资料/2002-第2天-原档.pdf`（同名TXT相同映射）
+- `pdf/imc2003-day1-solutions.pdf` → `原始资料/2003-第1天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2003-day2-solutions.pdf` → `原始资料/2003-第2天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2004-day1-solutions.pdf` → `原始资料/2004-第1天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2004-day2-solutions.pdf` → `原始资料/2004-第2天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2005-day1-solutions.pdf` → `原始资料/2005-第1天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2005-day2-solutions.pdf` → `原始资料/2005-第2天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2006-day1-solutions.pdf` → `原始资料/2006-第1天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2006-day2-solutions.pdf` → `原始资料/2006-第2天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2007-day1-solutions.pdf` → `原始资料/2007-第1天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2007-day2-solutions.pdf` → `原始资料/2007-第2天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2008-day1-solutions.pdf` → `原始资料/2008-第1天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2008-day2-solutions.pdf` → `原始资料/2008-第2天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2009-day1-solutions.pdf` → `原始资料/2009-第1天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2009-day2-solutions.pdf` → `原始资料/2009-第2天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2010-day1-solutions.pdf` → `原始资料/2010-第1天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2010-day2-solutions.pdf` → `原始资料/2010-第2天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2011-day1-solutions.pdf` → `原始资料/2011-第1天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2011-day2-solutions.pdf` → `原始资料/2011-第2天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2012-day1-questions.pdf` → `原始资料/2012-第1天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2012-day1-solutions.pdf` → `原始资料/2012-第1天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2012-day2-questions.pdf` → `原始资料/2012-第2天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2012-day2-solutions.pdf` → `原始资料/2012-第2天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2013-day1-questions.pdf` → `原始资料/2013-第1天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2013-day1-solutions.pdf` → `原始资料/2013-第1天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2013-day2-questions.pdf` → `原始资料/2013-第2天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2013-day2-solutions.pdf` → `原始资料/2013-第2天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2014-day1-questions.pdf` → `原始资料/2014-第1天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2014-day1-solutions.pdf` → `原始资料/2014-第1天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2014-day2-questions.pdf` → `原始资料/2014-第2天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2014-day2-solutions.pdf` → `原始资料/2014-第2天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2015-day1-questions.pdf` → `原始资料/2015-第1天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2015-day1-solutions.pdf` → `原始资料/2015-第1天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2015-day2-questions.pdf` → `原始资料/2015-第2天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2015-day2-solutions.pdf` → `原始资料/2015-第2天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2016-day1-questions.pdf` → `原始资料/2016-第1天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2016-day1-solutions.pdf` → `原始资料/2016-第1天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2016-day2-questions.pdf` → `原始资料/2016-第2天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2016-day2-solutions.pdf` → `原始资料/2016-第2天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2017-day1-questions.pdf` → `原始资料/2017-第1天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2017-day1-solutions.pdf` → `原始资料/2017-第1天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2017-day2-questions.pdf` → `原始资料/2017-第2天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2017-day2-solutions.pdf` → `原始资料/2017-第2天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2018-day1-questions.pdf` → `原始资料/2018-第1天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2018-day1-solutions.pdf` → `原始资料/2018-第1天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2018-day2-questions.pdf` → `原始资料/2018-第2天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2018-day2-solutions.pdf` → `原始资料/2018-第2天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2019-day1-questions.pdf` → `原始资料/2019-第1天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2019-day1-solutions.pdf` → `原始资料/2019-第1天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2019-day2-questions.pdf` → `原始资料/2019-第2天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2019-day2-solutions.pdf` → `原始资料/2019-第2天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2020-day1-questions.pdf` → `原始资料/2020-第1天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2020-day1-solutions.pdf` → `原始资料/2020-第1天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2020-day2-questions.pdf` → `原始资料/2020-第2天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2020-day2-solutions.pdf` → `原始资料/2020-第2天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2021-day1-questions.pdf` → `原始资料/2021-第1天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2021-day1-solutions.pdf` → `原始资料/2021-第1天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2021-day2-questions.pdf` → `原始资料/2021-第2天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2021-day2-solutions.pdf` → `原始资料/2021-第2天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2022-day1-questions.pdf` → `原始资料/2022-第1天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2022-day1-solutions.pdf` → `原始资料/2022-第1天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2022-day2-questions.pdf` → `原始资料/2022-第2天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2022-day2-solutions.pdf` → `原始资料/2022-第2天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2023-day1-questions.pdf` → `原始资料/2023-第1天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2023-day1-solutions.pdf` → `原始资料/2023-第1天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2023-day2-questions.pdf` → `原始资料/2023-第2天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2023-day2-solutions.pdf` → `原始资料/2023-第2天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2024-day1-questions.pdf` → `原始资料/2024-第1天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2024-day1-solutions.pdf` → `原始资料/2024-第1天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2024-day2-questions.pdf` → `原始资料/2024-第2天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2024-day2-solutions.pdf` → `原始资料/2024-第2天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2025-day1-questions.pdf` → `原始资料/2025-第1天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2025-day1-solutions.pdf` → `原始资料/2025-第1天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2025-day2-questions.pdf` → `原始资料/2025-第2天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2025-day2-solutions.pdf` → `原始资料/2025-第2天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2026-day1-questions.pdf` → `原始资料/2026-第1天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2026-day1-solutions.pdf` → `原始资料/2026-第1天-题解.pdf`（同名TXT相同映射）
+- `pdf/imc2026-day2-questions.pdf` → `原始资料/2026-第2天-试题.pdf`（同名TXT相同映射）
+- `pdf/imc2026-day2-solutions.pdf` → `原始资料/2026-第2天-题解.pdf`（同名TXT相同映射）
+- `pdf/marking_schemes_day1.pdf` → `原始资料/评分标准-第1天.pdf`（同名TXT相同映射）
+- `pdf/marking_schemes_day2.pdf` → `原始资料/评分标准-第2天.pdf`（同名TXT相同映射）
