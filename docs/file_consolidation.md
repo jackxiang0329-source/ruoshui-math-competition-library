@@ -1296,3 +1296,8 @@ xelatex -interaction=nonstopmode Gorbachev.tex
 ## 2026-12-03：Diarytells 账号 OCR 第二批剩余正文无损合订
 
 将 13 份 Markdown 散件并入现有 Diarytells.json（format=1），原有 63 条与新增 13 条共 76 条。新增正文共 1548 UTF-8 字节；逐条核验原树 SHA-1、字节长度、编号唯一性及键名格式、原有及新增正文 JSON 反向解析 SHA-1。净减 13 个文件，剩余 722 份散件。不新增汇总目录。新合订 blob `45464f3b54a0784492e8172f6bd1474e3e39a20e`。未重新编译、数学终审或穷尽核验外部旧链接。
+
+
+## 2026-12-04：Diarytells 账号 OCR 第三批无损合订
+
+将 13 份 Markdown 散件并入现有 Diarytells.json（format=1），原有 76 条与新增 13 条共 89 条。新增正文共 1859 UTF-8 字节；逐条核验原树 blob SHA-1、字节长度、编号唯一性及键名格式、合订 JSON 反向解析后的全部正文 SHA-1。净减 13 个文件，剩余 709 份散件；不新增目录。新合订 blob `dce9b8e75916cd0720e7e9c313e69e21cc5bb2b7`。原图、索引、生成源码、其他数学文件不修改；未重新编译、数学终审或穷尽核验外部旧链接。
