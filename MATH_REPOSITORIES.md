@@ -83,6 +83,10 @@
 
 抽样比较 main：ruoshui-physics-bank 的 compact-bank-six-topics 为 behind（ahead=0、behind=35），列为待查 PR、保护和引用的删除候选；ruoshui-math-notes 的 audit/beautiful-integrals-round80、ruoshui_math_tran 的 calculus-qa-round1-20261021、ruoshui-website 的 chat-android-1.0.1、ruoshui-math-analysis 的 build/problem-solving-guide-pdf 均有 1 个独有提交（diverged），须查明是否已等价迁入或保留后再处理。当前连接未提供删除远端 Git ref 操作，本轮仅完成分支盘点和抽样比较，未实际删除分支。全量候选鉴定、引用检查与安全删除仍待执行。
 
+#### 2026-12-14 续审：高数500题跨仓库重复稿清理
+
+- [数学分析仓库 0188f42](https://github.com/jackxiang0329-source/ruoshui-math-analysis/commit/0188f423c800621f01222356b9d1cbb3378c5730)：删除已迁入数学讲义仓库的五份第63—67轮候选稿副本（57,899字节），保留一个迁移入口、逐文件固定历史链接与原 Git blob SHA；正式归档仍位于 [数学讲义仓库](https://github.com/jackxiang0329-source/ruoshui-math-notes/tree/main/gaoshu-upper-final-500/audit/imported-math-analysis)。前后完整 Git tree 对比通过：跟踪文件954→949，只有五份重复稿删除及一份 README 更新，其他 blob 不变，目标现行五份文件 SHA 与原稿完全一致。两个当时开放的数学分析 PR 均未修改该路径。未执行 XeLaTeX（未改编译源），旧 main 文件级链接需使用迁移入口中的固定历史链接。没有删除分支。
+
 ### 旧索引说明
 
 下面保留 2026-11-27 的详细路径索引与历史审计记录，供迁移追溯。旧列表中 ruoshui-math-qq-problems 和 NapCatQQ 未出现在本次连接可见清单，不据此判断其已删除；旧链接及 QQ 机器人 master 分支路径须重新核对。当前仓库清单以上表为准。
