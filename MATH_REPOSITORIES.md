@@ -166,6 +166,12 @@
 - [数学分析 8077e61](https://github.com/jackxiang0329-source/ruoshui-math-analysis/commit/8077e61cc1c5f3dbfdade51557abc0687bd2f880)：数学译著仓库 [docs/math-book-quality-standard.md](https://github.com/jackxiang0329-source/ruoshui_math_tran/blob/main/docs/math-book-quality-standard.md) 作为唯一维护规范，原blob `812ab6d7a5a80d168c4cace452992b0ea5a0ee91` 完整保留。数学分析同路径改为兼容入口（8846→1197字节），保留同库固定历史回退链接；不因跨库访问差异而放宽质检。
 - 同一提交将 repository-organization.md 中3个 backup 分支链接改为固定祖先提交 cbb28ecc21d097f8f8a3ca3f993855e4b4655972、ba6e6ad4fbdbff51b981a8cc064f025df2afd8be、e32b19f30117f8f9331c424e31cf0ce2d8743c2a；逐一 compare 确认 ahead=0。主分支回读，该文档旧 backup 链接0处，完整树仅两份管理文档变化，跟踪文件948不变，两个开放PR不涉及两份文件。此举仅解除已核实文档的分支依赖，不代表全库或外部引用均已清除；未删除分支，未改数学或编译源码，未执行XeLaTeX。
 
+#### 2026-12-14 续审：组卷历史入口与本地编译回归
+
+- 核对22库清单，扫描数学分析、综合题库、大学竞赛、交付归档、QQ机器人5库共4,444个跟踪文件，并专项核查组卷系统150文件、README及12份顶层docs Markdown。 [组卷系统 1d73cf0](https://github.com/jackxiang0329-source/ruoshui-math-exam/commit/1d73cf0d7fdb36a81e21d2bf63e56c292ba135da) 仅将历史样卷入口由 archive/pre-file-consolidation 改为固定提交 [0e4feaf](https://github.com/jackxiang0329-source/ruoshui-math-exam/tree/0e4feaf7d642d7113ee3320e57fd22e9c1fb976a/examples)，比较确认 ahead=0、behind=5，8份历史PDF全部存在。前后完整树150→150，仅README变化，主分支回读通过。未清理远端分支。
+- 实际在 Node v22.16.0、XeLaTeX/CTeX 本地环境，取现行组卷源码 src/latex.js (blob a9f46eee399d2a2242288cd285f61a4c10a839b0) 及 src/blueprints.js (blob 2d87a4a4f9086c2d9787e0127aa186d020db3890)，本地 git hash-object 分别与GitHub一致。用四个 BLUEPRINTS 的 slots、分值、题型构造合成测试卷：选择题使用积分、填空使用标准极限、解答使用平方非负，填充题号、答案及评分细则。对每轨道调用 paperToTex 两次（有/无答案），每输出检查QTitle计数、答案计数、评分细则计数、卷ID，共32项通过。每份实际以 xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex 编译两轮，8/8份成功，16次；试题/解析页数分别 analysis 2/2、math1 4/5、math2 4/5、math3 4/5，共31页。pdfinfo 均为A4，最终日志匹配 Missing character、Overfull、Undefined control sequence、LaTeX Error 为0；pdftotext均能提取测试卷ID。
+- 实际渲染math1试题与解析第一页：中文和公式可读，但试题第5题选项跨页、解析第3题评分细则标题落在页尾，视觉终验未通过。这是局部排版缺陷，非全书编译失败。未修改生成器，未运行仓库8份真实demo验收、全量npm测试或生产浏览器验收；合成试卷仅供回归，不入题库或发布。未完成全部22仓库编译。当前连接缺少删除远端分支操作，实际删除0个。
+
 ### 旧索引说明
 
 下面保留 2026-11-27 的详细路径索引与历史审计记录，供迁移追溯。旧列表中 ruoshui-math-qq-problems 和 NapCatQQ 未出现在本次连接可见清单，不据此判断其已删除；旧链接及 QQ 机器人 master 分支路径须重新核对。当前仓库清单以上表为准。
