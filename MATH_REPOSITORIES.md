@@ -154,6 +154,12 @@
 
 均未报告分支保护，但有开放 PR #1；需核对其 head、规则、外部引用与并行写入。连接不支持删除远程 Git ref，本轮未实际删除分支。所有删除候选保留至可安全执行，不改变仓库可见性或重写历史。
 
+#### 2026-12-14 续审：分支筛查工具
+
+- 本轮重新核对22库清单，深审线性代数、解析几何、复分析、概率统计、组卷、电工电子、物理题库、化学题库、高考数学、国际奥赛、弱水百宝箱及RHMath-Micro共12库，10,663个跟踪文件（非原子快照）。未删除文件：保留上游题号映射和不同用途图标。
+- 复用综合题库既有工具目录，新增 [branch_candidates.py](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/main/docs/consolidation/branch_candidates.py)，提交 [eae9d37](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/commit/eae9d37caf75689061ee908218de44e312fdf662)。Python字节码编译及真实临时Git仓库9项检查通过，回读blob与本地一致。详见[验收记录](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/main/docs/consolidation/QA-2026-12-14.md)。只读筛查不替代删除前核验，未实际删除分支。
+- 电工电子远端失败任务49265337401的步骤为空，日志请求返回BlobNotFound，无法确定失败原因；不重复登记先前已记录的构建失败。本轮未完成全仓LaTeX编译。
+
 ### 旧索引说明
 
 下面保留 2026-11-27 的详细路径索引与历史审计记录，供迁移追溯。旧列表中 ruoshui-math-qq-problems 和 NapCatQQ 未出现在本次连接可见清单，不据此判断其已删除；旧链接及 QQ 机器人 master 分支路径须重新核对。当前仓库清单以上表为准。
