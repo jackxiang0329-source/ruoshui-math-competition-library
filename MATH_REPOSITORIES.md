@@ -184,6 +184,11 @@
 - [组卷系统 6bad0ed](https://github.com/jackxiang0329-source/ruoshui-math-exam/commit/6bad0ed5d8a4344aa933b0b8bbcce015afc7b833)：原离线构建器在XeLaTeX缺失时可能错误返回成功，现复用既有PDF完整性检查，独立临时目录编译两份文档，均通过后复制产物；失败保留诊断，不将旧输出当新产物。仅修改 tools/build_pdf.mjs，150→150文件，远端blob dbca2d8d707195ff955a9dafc9495c20cf067689 与本地测试文件一致。
 - 实际 Node 22.16.0 语法检查通过；缺少编译器、编译非零退出、假成功但无PDF、截断PDF四种故障均返回非零，预置旧PDF保持不变；正常合成测试卷实际双轮XeLaTeX共4次，2份A4 PDF均1页、卷ID可提取，最终日志无匹配缺字、越界、Undefined control sequence、LaTeX Error，成功后临时目录清除。输出复制并非事务性发布；未验证复制中断、并发输出、全量题库、人工逐页视觉或生产部署。[远端CI 49272457255](https://github.com/jackxiang0329-source/ruoshui-math-exam/actions/runs/49272457255) failure，作业无步骤记录；未执行22库全部编译，远端分支删除接口仍不可用。
 
+#### 2026-12-14 续审：构建回归固化及三库分支审计
+
+- 核对22库清单，专项核查组卷系统、交付归档、高中数学、数学分析、大学竞赛、化学题库、RHMath-Micro。[组卷系统 596af54](https://github.com/jackxiang0329-source/ruoshui-math-exam/commit/596af54752d4cfcf8e8b7eeb460e760c75ba4036) 新增 tests/build-pdf.test.js（blob 16250be1e1bf9d0e436ec89d72b8480bf38b5366），远端与本地实际测试一致；150→151文件，仅新增必要回归入口。Node --test 实际6/6通过：缺编译器、非零退出、无输出、截断、第二份失败、两份包络通过后清理临时目录。模拟编译器只检查流程与包络，不能冒充真实PDF；Windows跳过POSIX夹具。另用已核对远端指纹的实际构建器与生成器，独立目录真实XeLaTeX双轮编译两份合成测试卷（4次），2份均1页A4、ID QA-BUILD-001可提取、匹配缺字/越界/Undefined control sequence/LaTeX Error为0，成功目录仅6份tex/pdf/log。未做全量题库或逐页视觉终验、复制中断或并发测试。[远端CI 49273828197](https://github.com/jackxiang0329-source/ruoshui-math-exam/actions/runs/49273828197) failure，作业151598672941未返回步骤明细，原因未确定。
+- 逐一比较大学竞赛25、化学12、RHMath-Micro 2个非主分支，共39；以各库主分支固定SHA为基线，15个祖先候选、24个独有提交暂保留。大学竞赛基线6f99d15bc77bdb2921a34ff2215a1338d47fd32e：11个archive/pre-*清理备份分支全部ahead=0（behind依次205、206、204、203、202、197、194、189、184、173、166），MIGRATION.md 已保留各固定SHA；13个intake和1个refactor分支均ahead>0。化学基线69d92ecef5b501cf29e57261d8ed870887808a6e：archive/pre-advanced-only-cleanup-2026-10-28 (f797f3dfe4ffe4ada31e193459840f8b09512b88)、archive/pre-report-and-draft-cleanup (d4079a0e0ca8bcc70fa213f36c65124e9f355d42)、archive/pre-round2-consolidation (04d58d868e14f47aac80ee78697341ad3dbae2f6)、archive/pre-round3-consolidation (615162c92ed853f4b91a4b60279a71bad68771a4) ahead=0，其余8个feat分支均有独有提交（6个开放PR）。RHMath-Micro基线ecfb57da4a00e3834c24411f2dd1fc77ab96ec5b：两个研发分支均ahead=1。候选不等于可立即删除，需复核引用、保护规则、并行工作和最新head。当前连接无删除远端分支操作，本轮实际删除文件0、分支0，未执行全22库编译。
+
 ### 旧索引说明
 
 下面保留 2026-11-27 的详细路径索引与历史审计记录，供迁移追溯。旧列表中 ruoshui-math-qq-problems 和 NapCatQQ 未出现在本次连接可见清单，不据此判断其已删除；旧链接及 QQ 机器人 master 分支路径须重新核对。当前仓库清单以上表为准。
