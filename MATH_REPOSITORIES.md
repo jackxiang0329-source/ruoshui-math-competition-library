@@ -109,6 +109,30 @@
 
 分支列表均报告未保护；但删除前仍需复核 ruleset、文档/工作流引用、当前 head 和并行工作。连接缺少远端分支删除操作，本轮未删除任何分支。22库清单已重新核对，重点扫描5库；不将其表述为22库全量新编译。
 
+#### 2026-12-14 续审：电工电子图像复用及六库分支核查
+
+- [电工电子 4da1794](https://github.com/jackxiang0329-source/ruoshui-electrical-electronics/commit/4da1794af91d8110ca1a2c02bbffcd5e2a3d5a11)：国家电网2000题工程的 image_177.jpg 与 image_018.jpg 同 blob `eccfbe00b2bc8312a8a2e9dd106ca1f31b1c5a78`（36,599字节），删除前者并将正文唯一一次旧路径引用改用后者。完整树对比853→852个文件，仅一份 TeX、一份 README、一个图像发生变动；新旧 TeX 文本除单个路径替换外完全一致。六份 TeX 的574处匹配到的显式 images/ 图像路径（573个不同路径）全部存在；主入口5个 input 文件全部存在。历史图片可由原提交恢复。README 旧编译成绩不代表新编译；本地 GitHub 域名无法解析、无法完整检出私有仓库，提交后未查询到 push workflow，未完成本次全书 XeLaTeX 验收。
+- 本轮重新核对22库清单、完整扫描数学译著、物理译著、高中数学、考研数学、数学讲义、电工电子六库（7,486个跟踪文件，非原子快照）；未发现本轮匹配的常见编译缓存。高数500题的两组历史相似度 TSV 共86份同 blob 文件，其中现行校验脚本依赖第106轮文件，且开放PR #55 正在修改该项目 README、校验脚本及正文；保留全部轮次证据，不与活跃修订并行清理。后续宜统一历史轮次映射而非直接删除。
+- 另逐一比较6库15个非主分支，9个已是 main 祖先、6个有独有提交。以下以固定分支头为依据，所有删除候选仍须核对最新 head、引用、保护规则和并行工作；未实际删除分支。
+
+| 仓库 | 分支 | 固定 head | ahead | behind | 结论 |
+| --- | --- | --- | ---: | ---: | --- |
+| ruoshui-math-exam | archive/pre-file-consolidation | 0e4feaf7d642d7113ee3320e57fd22e9c1fb976a | 0 | 5 | 候选 |
+| ruoshui-math-exam | exam/federated-practice-20261206 | 0360823e92994c6d292f750ae65fa09c33b4bf50 | 30 | 0 | 开放PR #5 |
+| ruoshui-math-exam | feat/four-chemistry-bank-foundation-20261026 | 92724845232e7ee325d552c31a02392119ca9ce6 | 20 | 9 | 保留待核 |
+| ruoshui-math-exam | feat/syllabus-source-wave-2027-oct24 | a938d62bd22c22174d8cded37ea9c6a5ef9815a8 | 613 | 9 | 开放PR #2 |
+| math-delivery-packs | archive/pre-file-consolidation | 4ffaf7f3ee9d2f0b5b6715eea0e3f2110cbcc5c6 | 0 | 22 | 候选 |
+| math-delivery-packs | audit/repository-consolidation-2026-10-26 | 24f221c3ac2b50b52e71f7ffb0df8b08c5ff765d | 3 | 23 | 开放PR #1 |
+| math-delivery-packs | backup/pre-classification-2026-10-24 | daa7218eb73053877bd3062265b58ad2df676410 | 0 | 40 | 候选 |
+| math-delivery-packs | backup/pre-classification-qa2-2026-10-24 | ac67a2241e9e9d68c4df350066cbdf7e191c161e | 0 | 35 | 候选 |
+| math-delivery-packs | backup/pre-classification-qa4-2026-10-24 | 45f5e9bf0005ab2028e65afbe97bd1c3e2c68889 | 0 | 25 | 候选 |
+| math-delivery-packs | backup/pre-classification-qa5-2026-10-24 | b579a341bb50ebbb2491c11c11ae239753900a93 | 0 | 24 | 候选 |
+| math-delivery-packs | consolidation/route-deliveries-20261214 | 0b6c787eca765f1a040da0af5c7fd7bc347f5aaa | 0 | 7 | 候选 |
+| ruoshui-highschool-math | archive/pre-round2-consolidation | 8c4a224d7fc12ef0901b7a54ef1816dfaa6ed028 | 0 | 75 | 候选 |
+| ruoshui-qqbot | consolidation/napcatqq-20261214 | 4ad406df614953a5226d49d0f42ff96ac6739e1e | 0 | 3 | 候选 |
+| ruoshui-linear-algebra | consolidation/analytic-geometry-notes-20261214 | 38288547722b73df8d82a5bba32958f39cadd9c8 | 2 | 0 | 开放PR #1 |
+| ruoshui-analytic-geometry | consolidation/pinned-template-20261214 | 048187aea8352bf6e3ce3d7f2b3e3b603ae3bcef | 3 | 0 | 开放PR #1 |
+
 ### 旧索引说明
 
 下面保留 2026-11-27 的详细路径索引与历史审计记录，供迁移追溯。旧列表中 ruoshui-math-qq-problems 和 NapCatQQ 未出现在本次连接可见清单，不据此判断其已删除；旧链接及 QQ 机器人 master 分支路径须重新核对。当前仓库清单以上表为准。
