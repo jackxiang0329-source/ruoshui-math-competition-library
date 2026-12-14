@@ -40,6 +40,49 @@
 - 分批指纹比较发现模板、许可证、封面/logo、试题配图及迁移审校稿的相同 blob。典型候选：数学讲义与数学分析两库高数上 500 题第63–67轮审校原稿；综合数学资料归档与大学竞赛库匈牙利竞赛 1992–2000 中文原稿；QQ机器人两份手册的四张同源截图。均须核对引用及职责后再去重，不将相同 blob 自动视为垃圾。Git 本身已在单仓对象库中复用相同 blob，路径精简不等于历史仓库磁盘缩减。
 - math-delivery-packs 仅作为现有总索引和交付入口，非各学科的唯一源码库。新增版本以原项目权威源码为准，发布包只保留必要交付版本。先做可回滚的小批次整理，不改变公开/私有属性。
 
+### 全仓长期治理总原则（2026-12-14 补充）
+
+**仓库可以独立，正式源码必须唯一，公共规范必须统一，无用重复文件必须清理，有价值的历史成果必须保留。所有仓库的文件、目录和名称必须精简、简单、清晰；无用分支尽可能全部清理。** 本原则适用于全部现有及新建仓库的开发、译著、题库、讲义、交付和维护工作。
+
+- 文件结构：按项目职责选择必要的现有目录（如 src、books、bank、docs、tools、tests、assets、vendor），不为统一形式而新建空目录；根目录仅留主要入口、构建配置和必要功能目录。减少无意义层级，不设置僵硬深度上限；按真实项目边界组织内容。
+- 命名：新建普通文件、目录沿用小写英文 snake_case，工作流沿用 kebab-case；短、准确、稳定，必要时保留学科、题号、版本、原卷年份和语言标识。README.md、LICENSE、AGENTS.md、main.tex 及框架、上游数据约定优先。避免 final_final、new_new、copy、临时批次堆叠等无意义名称。存量路径改名必须检查大小写冲突、链接、引用、CI、部署及本地兼容，不能一键粗暴改名。
+- 内容：同一成果只有一个正式维护源。保留独立编译必需依赖、合法授权、原始文献、可追溯审校证据及独立证明。历史报告优先追加既有账本或汇编并保留原提交；可重建产物、空壳、无引用副本及失效临时脚本按证据删除。不把重复字节等同于无用。
+- 分支：main 为唯一默认正式维护分支。活跃工作使用简短的 feat/<topic>、fix/<topic>、qa/<topic>、docs/<topic> 等临时分支；避免每轮质检永久新建分支。已合并且无未保留成果、无活跃 PR、无保护规则、无部署/工作流/文档引用的分支及时删除。长期维护或发布分支按实际需要保留；备份分支的独有历史先验证可恢复的固定引用或授权归档，再精简。
+- 分支清理门槛：逐一记录仓库、分支、最新 head SHA、main SHA、比较结果、PR、保护和外部引用。ahead_by=0 仅为可清理候选；squash/rebase 合并需要核查等价补丁及合并记录。存在未合并提交、独有资料、当前 Agent 并行写入或用途不明时不得直接删除。删除前重新确认远端 head 未变化；不得强推、重写历史、删除 main 或为了降低数量而牺牲可恢复性。
+- 验收：每轮推进同时检查重复、目录、命名和分支，不另外制造重复规范文件；小批次提交、复核改动与引用，执行相关构建和测试。明确已提交、已测试、已发布、待核与权限受限的状态。
+
+#### 分支初始盘点（2026-12-14）
+
+通过 GitHub branches API 逐库分页读取全部 22 库，共 602 个分支，其中 580 个非默认分支。分批读取非原子快照，数量可随并行工作变化；不代表 580 个均可删除。
+
+| 仓库 | 分支数 |
+| --- | ---: |
+| [ruoshui_math_tran](https://github.com/jackxiang0329-source/ruoshui_math_tran/branches) | 105 |
+| [ruoshui-math-notes](https://github.com/jackxiang0329-source/ruoshui-math-notes/branches) | 106 |
+| [ruoshui-math-problem-archive](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/branches) | 14 |
+| [math-delivery-packs](https://github.com/jackxiang0329-source/math-delivery-packs/branches) | 8 |
+| [ruoshui-math-exam](https://github.com/jackxiang0329-source/ruoshui-math-exam/branches) | 5 |
+| [ruoshui-gaokao-math-archive](https://github.com/jackxiang0329-source/ruoshui-gaokao-math-archive/branches) | 11 |
+| [ruoshui-physics-bank](https://github.com/jackxiang0329-source/ruoshui-physics-bank/branches) | 77 |
+| [ruoshui-chemistry-bank](https://github.com/jackxiang0329-source/ruoshui-chemistry-bank/branches) | 13 |
+| [ruoshui_math_kaoyan](https://github.com/jackxiang0329-source/ruoshui_math_kaoyan/branches) | 34 |
+| [ruoshui-physics-trans](https://github.com/jackxiang0329-source/ruoshui-physics-trans/branches) | 1 |
+| [ruoshui-highschool-math](https://github.com/jackxiang0329-source/ruoshui-highschool-math/branches) | 2 |
+| [ruoshui-national-olympiads-bank](https://github.com/jackxiang0329-source/ruoshui-national-olympiads-bank/branches) | 1 |
+| [ruoshui-math-analysis](https://github.com/jackxiang0329-source/ruoshui-math-analysis/branches) | 9 |
+| [ruoshui-website](https://github.com/jackxiang0329-source/ruoshui-website/branches) | 178 |
+| [ruoshui-linear-algebra](https://github.com/jackxiang0329-source/ruoshui-linear-algebra/branches) | 2 |
+| [ruoshui-college-math-competition](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/branches) | 26 |
+| [ruoshui-analytic-geometry](https://github.com/jackxiang0329-source/ruoshui-analytic-geometry/branches) | 2 |
+| [ruoshui-qqbot](https://github.com/jackxiang0329-source/ruoshui-qqbot/branches) | 2 |
+| [ruoshui-complex-analysis](https://github.com/jackxiang0329-source/ruoshui-complex-analysis/branches) | 1 |
+| [ruoshui-electrical-electronics](https://github.com/jackxiang0329-source/ruoshui-electrical-electronics/branches) | 1 |
+| [ruoshui-probability-statistics](https://github.com/jackxiang0329-source/ruoshui-probability-statistics/branches) | 1 |
+| [RHMath-Micro](https://github.com/jackxiang0329-source/RHMath-Micro/branches) | 3 |
+| 合计 | 602 |
+
+抽样比较 main：ruoshui-physics-bank 的 compact-bank-six-topics 为 behind（ahead=0、behind=35），列为待查 PR、保护和引用的删除候选；ruoshui-math-notes 的 audit/beautiful-integrals-round80、ruoshui_math_tran 的 calculus-qa-round1-20261021、ruoshui-website 的 chat-android-1.0.1、ruoshui-math-analysis 的 build/problem-solving-guide-pdf 均有 1 个独有提交（diverged），须查明是否已等价迁入或保留后再处理。当前连接未提供删除远端 Git ref 操作，本轮仅完成分支盘点和抽样比较，未实际删除分支。全量候选鉴定、引用检查与安全删除仍待执行。
+
 ### 旧索引说明
 
 下面保留 2026-11-27 的详细路径索引与历史审计记录，供迁移追溯。旧列表中 ruoshui-math-qq-problems 和 NapCatQQ 未出现在本次连接可见清单，不据此判断其已删除；旧链接及 QQ 机器人 master 分支路径须重新核对。当前仓库清单以上表为准。
