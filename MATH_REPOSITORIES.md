@@ -1,6 +1,52 @@
 # 三千弱水 · GitHub 仓库总索引
 
-按用途查找 `jackxiang0329-source` 名下截至 2026-11-27 已核对的 20 个仓库。私有仓库需要使用有权限的 GitHub 账号打开。
+## 2026-12-14 当前仓库与整理原则
+
+通过 GitHub 仓库列表与默认分支递归 Git tree 分批核查：22 个未归档仓库，17 个私有、5 个公开；全部默认分支为 main。以下为本轮扫描时点的文件数（非原子快照；并行维护可使数字变化），不含目录、历史分支、子模块内部与压缩包内部。
+
+| 仓库 | 职责 | 可见性 | 跟踪文件 |
+| --- | --- | --- | ---: |
+| [ruoshui_math_tran](https://github.com/jackxiang0329-source/ruoshui_math_tran) | 数学译著 | 私有 | 1080 |
+| [ruoshui-math-notes](https://github.com/jackxiang0329-source/ruoshui-math-notes) | 数学讲义与研究 | 私有 | 3078 |
+| [ruoshui-math-problem-archive](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive) | 数学综合资料归档 | 私有 | 2403 |
+| [math-delivery-packs](https://github.com/jackxiang0329-source/math-delivery-packs) | 交付成品与总索引 | 私有 | 136 |
+| [ruoshui-math-exam](https://github.com/jackxiang0329-source/ruoshui-math-exam) | 组卷应用 | 私有 | 150 |
+| [ruoshui-gaokao-math-archive](https://github.com/jackxiang0329-source/ruoshui-gaokao-math-archive) | 高考数学 | 私有 | 1518 |
+| [ruoshui-physics-bank](https://github.com/jackxiang0329-source/ruoshui-physics-bank) | 物理题库 | 公开 | 111 |
+| [ruoshui-chemistry-bank](https://github.com/jackxiang0329-source/ruoshui-chemistry-bank) | 化学题库 | 公开 | 195 |
+| [ruoshui_math_kaoyan](https://github.com/jackxiang0329-source/ruoshui_math_kaoyan) | 考研数学 | 私有 | 540 |
+| [ruoshui-physics-trans](https://github.com/jackxiang0329-source/ruoshui-physics-trans) | 物理译著 | 私有 | 1471 |
+| [ruoshui-highschool-math](https://github.com/jackxiang0329-source/ruoshui-highschool-math) | 高中数学 | 私有 | 445 |
+| [ruoshui-national-olympiads-bank](https://github.com/jackxiang0329-source/ruoshui-national-olympiads-bank) | 奥赛上游资料镜像 | 公开 | 5968 |
+| [ruoshui-math-analysis](https://github.com/jackxiang0329-source/ruoshui-math-analysis) | 数学分析 | 私有 | 954 |
+| [ruoshui-website](https://github.com/jackxiang0329-source/ruoshui-website) | 弱水百宝箱 | 公开 | 1267 |
+| [ruoshui-linear-algebra](https://github.com/jackxiang0329-source/ruoshui-linear-algebra) | 线性代数 | 私有 | 80 |
+| [ruoshui-college-math-competition](https://github.com/jackxiang0329-source/ruoshui-college-math-competition) | 大学数学竞赛 | 私有 | 373 |
+| [ruoshui-analytic-geometry](https://github.com/jackxiang0329-source/ruoshui-analytic-geometry) | 解析几何 | 私有 | 37 |
+| [ruoshui-qqbot](https://github.com/jackxiang0329-source/ruoshui-qqbot) | QQ机器人 | 私有 | 586 |
+| [ruoshui-complex-analysis](https://github.com/jackxiang0329-source/ruoshui-complex-analysis) | 复分析 | 私有 | 107 |
+| [ruoshui-electrical-electronics](https://github.com/jackxiang0329-source/ruoshui-electrical-electronics) | 电工电子 | 私有 | 853 |
+| [ruoshui-probability-statistics](https://github.com/jackxiang0329-source/ruoshui-probability-statistics) | 概率统计 | 私有 | 83 |
+| [RHMath-Micro](https://github.com/jackxiang0329-source/RHMath-Micro) | 独立公开项目（具体职责待核） | 公开 | 295 |
+| 合计 | 22 库 | 17 私有 / 5 公开 | 21730 |
+
+### 去重与架构治理（当前执行口径）
+
+- 暂停以仓库数量为指标的大规模合并；保留独立学科、应用、上游镜像与交付仓库。统一入口、版本化模板、质检方法及编译说明，优先复用现有 vendor 与 templates 结构。
+- 按 Git blob SHA 识别完全相同的内容；同名、同尺寸、相似题干或不同版本均不足以证明重复。先核对权威源、文件引用、构建、版权、访问级别及历史来源，再合并或移除。保留独立编译所需的类文件、字体、图像、许可和发布包；不要将私有内容或路径索引公开。
+- 冻结审校证据及原始扫描件；跨仓库的重复审校记录只有在确认无需离线读取、固定来源提交和旧路径兼容后才能改成引用。不同版本的题解不按重复处理；同一题的不同独立证明应保留。
+- 优先清理经验证的无引用重复副本、临时文件和可重建缓存。路径变化需同步修改引用；建立可回滚提交，执行实际测试和构建后才能称为验收通过。不重写 Git 历史、不强推、不删除整个仓库。
+- 本轮默认分支扫描未发现匹配 .DS_Store、Thumbs.db、desktop.ini、__pycache__ 文件、.aux、.synctex.gz、.fls、.fdb_latexmk、.pyc 的跟踪文件。此结论不涵盖其他缓存类型或未跟踪文件。
+- 分批指纹比较发现模板、许可证、封面/logo、试题配图及迁移审校稿的相同 blob。典型候选：数学讲义与数学分析两库高数上 500 题第63–67轮审校原稿；综合数学资料归档与大学竞赛库匈牙利竞赛 1992–2000 中文原稿；QQ机器人两份手册的四张同源截图。均须核对引用及职责后再去重，不将相同 blob 自动视为垃圾。Git 本身已在单仓对象库中复用相同 blob，路径精简不等于历史仓库磁盘缩减。
+- math-delivery-packs 仅作为现有总索引和交付入口，非各学科的唯一源码库。新增版本以原项目权威源码为准，发布包只保留必要交付版本。先做可回滚的小批次整理，不改变公开/私有属性。
+
+### 旧索引说明
+
+下面保留 2026-11-27 的详细路径索引与历史审计记录，供迁移追溯。旧列表中 ruoshui-math-qq-problems 和 NapCatQQ 未出现在本次连接可见清单，不据此判断其已删除；旧链接及 QQ 机器人 master 分支路径须重新核对。当前仓库清单以上表为准。
+
+## 历史详细索引（2026-11-27）
+
+按用途查找当时已核对的 20 个仓库。私有仓库需要使用有权限的 GitHub 账号打开。
 
 ## 竞赛与考试
 
