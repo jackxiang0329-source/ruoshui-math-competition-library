@@ -91,6 +91,24 @@
 
 - [大学数学竞赛仓库 6f99d15](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/commit/6f99d15bc77bdb2921a34ff2215a1338d47fd32e)：删除与综合题库完全相同的1992—2000历史中文稿副本（70,761字节，blob `30a02e1e8af704ffb156b4094f1c76d875ba38b1`），保留本库历史固定链接及综合题库原始资料固定链接。前后完整 Git tree 对比通过，373→372文件，仅修改 README 和删除一份重复稿；五个 LaTeX 文件及其他所有文件 blob 不变。四份年代正文合计34章；独立程序实际校验六份 JSON 原文包中全部67份原文的路径唯一性、UTF-8 字节数及 Git blob SHA-1，共929,974字节，全部通过；同时回读两个历史稿并确认正文完全一致。本轮未运行原 Python 恢复工具或 XeLaTeX，不等同于数学证明或排版终审。综合题库其他赛事独有原始PDF和编译依赖不动；跨库不同版本的正式正文尚待逐项目比对，不因同名删除。
 
+#### 2026-12-14 续审：共享质检规范与数学分析分支清单
+
+- [数学分析 6b99414](https://github.com/jackxiang0329-source/ruoshui-math-analysis/commit/6b9941462cedaf7075e443fe9ec9b4e5d2230373)：撤下专题 open-analysis-and-number-theory 中重复的翻译质检规范（4,765字节，blob `5aa38c99d3777e0d4719d1c1287c58854e013a47`），复用 Gärding 译著原规范；保留固定历史链接。完整树对比949→948个文件，仅删除该副本并更新专题 README；新 README 的全部三个相对链接解析均存在。两个开放 PR 的文件列表均未涉及该目录。TeX、PDF 及其他文件保持原 blob；未执行 XeLaTeX，未查到该提交触发的 push workflow。
+- 数学分析仓库8个非默认分支逐一按固定 head 与 main 比较（main `6b9941462cedaf7075e443fe9ec9b4e5d2230373`）。3个纯祖先备份分支列为优先清理候选，5个有独有提交，暂保留：
+
+| 分支 | head | ahead | behind | 结论 |
+| --- | --- | ---: | ---: | --- |
+| backup/pre-deep-simplify-2026-11-22 | cbb28ecc21d097f8f8a3ca3f993855e4b4655972 | 0 | 415 | 祖先，待查引用 |
+| backup/pre-simplify-2026-11-22 | ba6e6ad4fbdbff51b981a8cc064f025df2afd8be | 0 | 424 | 祖先，待查引用 |
+| backup/pre-topic-3003-refactor-2026-11-22 | e32b19f30117f8f9331c424e31cf0ce2d8743c2a | 0 | 353 | 祖先，待查引用 |
+| build/problem-solving-guide-pdf | ed91ff8fd82d77e7e8950f9d3e9de24da49e5e34 | 1 | 1433 | 保留待核 |
+| integration/biler-analysis-solutions | aa4003c6d96c92ad455ee93c6e3588efb8228596 | 25 | 1345 | 开放PR #1 |
+| qa/publishing-audit-3003-20261122 | 73d4a1c6fffd57c76164285021687f4afd189cdf | 10 | 286 | 开放PR #3 |
+| refactor/graduate-analysis-algebra-20261122 | 056dd2cad6d012f419faec8bc6a01a0707ecb51a | 1 | 287 | 保留待核 |
+| verify/problem-solving-guide-123 | 052460ff40b8fe4bc57a3d7a1c16bc1759f81cbf | 1 | 1408 | 保留待核 |
+
+分支列表均报告未保护；但删除前仍需复核 ruleset、文档/工作流引用、当前 head 和并行工作。连接缺少远端分支删除操作，本轮未删除任何分支。22库清单已重新核对，重点扫描5库；不将其表述为22库全量新编译。
+
 ### 旧索引说明
 
 下面保留 2026-11-27 的详细路径索引与历史审计记录，供迁移追溯。旧列表中 ruoshui-math-qq-problems 和 NapCatQQ 未出现在本次连接可见清单，不据此判断其已删除；旧链接及 QQ 机器人 master 分支路径须重新核对。当前仓库清单以上表为准。
