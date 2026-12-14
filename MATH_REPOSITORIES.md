@@ -178,6 +178,12 @@
 - 复用上轮四轨道合成输入及实际 blueprint 源码，本地 Node 语法检查与32项生成断言通过，实际8份PDF双轮XeLaTeX共16次通过。页数 analysis 2/2、math1 4/6、math2 4/6、math3 4/6，合计34页，均为A4；最终日志匹配 Missing character、Overfull、Undefined control sequence、LaTeX Error 为0。对新旧真实PDF逐页文本提取对比：合成卷60组四选项全部同页、76处评分标题后同页出现步骤正文；上轮3处选项跨页及3处孤立标题均归零。9行预留仅为一般布局启发式，复杂长题仍可能跨页，未宣称实际全部题库或逐页人工视觉终验。
 - 新提交 [远端CI 49270774959](https://github.com/jackxiang0329-source/ruoshui-math-exam/actions/runs/49270774959) 返回failure，job 151588202272无步骤记录，不能确定原因；本轮未运行仓库全量npm测试、真实demo PDF全套或生产浏览器验收，未执行22库全量编译。当前连接不支持远端分支删除；本轮实际删除文件0、分支0。
 
+#### 2026-12-14 续审：全库文件树扫描与构建失败门禁
+
+- 本轮分批取得22库全部主分支完整文件树，共21,755个跟踪文件（非原子快照）。相同迁移标记、独立编译输入与参考文献等保留，未实际删除文件或分支。
+- [组卷系统 6bad0ed](https://github.com/jackxiang0329-source/ruoshui-math-exam/commit/6bad0ed5d8a4344aa933b0b8bbcce015afc7b833)：原离线构建器在XeLaTeX缺失时可能错误返回成功，现复用既有PDF完整性检查，独立临时目录编译两份文档，均通过后复制产物；失败保留诊断，不将旧输出当新产物。仅修改 tools/build_pdf.mjs，150→150文件，远端blob dbca2d8d707195ff955a9dafc9495c20cf067689 与本地测试文件一致。
+- 实际 Node 22.16.0 语法检查通过；缺少编译器、编译非零退出、假成功但无PDF、截断PDF四种故障均返回非零，预置旧PDF保持不变；正常合成测试卷实际双轮XeLaTeX共4次，2份A4 PDF均1页、卷ID可提取，最终日志无匹配缺字、越界、Undefined control sequence、LaTeX Error，成功后临时目录清除。输出复制并非事务性发布；未验证复制中断、并发输出、全量题库、人工逐页视觉或生产部署。[远端CI 49272457255](https://github.com/jackxiang0329-source/ruoshui-math-exam/actions/runs/49272457255) failure，作业无步骤记录；未执行22库全部编译，远端分支删除接口仍不可用。
+
 ### 旧索引说明
 
 下面保留 2026-11-27 的详细路径索引与历史审计记录，供迁移追溯。旧列表中 ruoshui-math-qq-problems 和 NapCatQQ 未出现在本次连接可见清单，不据此判断其已删除；旧链接及 QQ 机器人 master 分支路径须重新核对。当前仓库清单以上表为准。
