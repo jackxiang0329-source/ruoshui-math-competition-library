@@ -87,6 +87,10 @@
 
 - [数学分析仓库 0188f42](https://github.com/jackxiang0329-source/ruoshui-math-analysis/commit/0188f423c800621f01222356b9d1cbb3378c5730)：删除已迁入数学讲义仓库的五份第63—67轮候选稿副本（57,899字节），保留一个迁移入口、逐文件固定历史链接与原 Git blob SHA；正式归档仍位于 [数学讲义仓库](https://github.com/jackxiang0329-source/ruoshui-math-notes/tree/main/gaoshu-upper-final-500/audit/imported-math-analysis)。前后完整 Git tree 对比通过：跟踪文件954→949，只有五份重复稿删除及一份 README 更新，其他 blob 不变，目标现行五份文件 SHA 与原稿完全一致。两个当时开放的数学分析 PR 均未修改该路径。未执行 XeLaTeX（未改编译源），旧 main 文件级链接需使用迁移入口中的固定历史链接。没有删除分支。
 
+#### 2026-12-14 续审：施魏策尔竞赛历史稿去重
+
+- [大学数学竞赛仓库 6f99d15](https://github.com/jackxiang0329-source/ruoshui-college-math-competition/commit/6f99d15bc77bdb2921a34ff2215a1338d47fd32e)：删除与综合题库完全相同的1992—2000历史中文稿副本（70,761字节，blob `30a02e1e8af704ffb156b4094f1c76d875ba38b1`），保留本库历史固定链接及综合题库原始资料固定链接。前后完整 Git tree 对比通过，373→372文件，仅修改 README 和删除一份重复稿；五个 LaTeX 文件及其他所有文件 blob 不变。四份年代正文合计34章；独立程序实际校验六份 JSON 原文包中全部67份原文的路径唯一性、UTF-8 字节数及 Git blob SHA-1，共929,974字节，全部通过；同时回读两个历史稿并确认正文完全一致。本轮未运行原 Python 恢复工具或 XeLaTeX，不等同于数学证明或排版终审。综合题库其他赛事独有原始PDF和编译依赖不动；跨库不同版本的正式正文尚待逐项目比对，不因同名删除。
+
 ### 旧索引说明
 
 下面保留 2026-11-27 的详细路径索引与历史审计记录，供迁移追溯。旧列表中 ruoshui-math-qq-problems 和 NapCatQQ 未出现在本次连接可见清单，不据此判断其已删除；旧链接及 QQ 机器人 master 分支路径须重新核对。当前仓库清单以上表为准。
