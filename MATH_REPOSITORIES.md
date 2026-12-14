@@ -172,6 +172,12 @@
 - 实际在 Node v22.16.0、XeLaTeX/CTeX 本地环境，取现行组卷源码 src/latex.js (blob a9f46eee399d2a2242288cd285f61a4c10a839b0) 及 src/blueprints.js (blob 2d87a4a4f9086c2d9787e0127aa186d020db3890)，本地 git hash-object 分别与GitHub一致。用四个 BLUEPRINTS 的 slots、分值、题型构造合成测试卷：选择题使用积分、填空使用标准极限、解答使用平方非负，填充题号、答案及评分细则。对每轨道调用 paperToTex 两次（有/无答案），每输出检查QTitle计数、答案计数、评分细则计数、卷ID，共32项通过。每份实际以 xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex 编译两轮，8/8份成功，16次；试题/解析页数分别 analysis 2/2、math1 4/5、math2 4/5、math3 4/5，共31页。pdfinfo 均为A4，最终日志匹配 Missing character、Overfull、Undefined control sequence、LaTeX Error 为0；pdftotext均能提取测试卷ID。
 - 实际渲染math1试题与解析第一页：中文和公式可读，但试题第5题选项跨页、解析第3题评分细则标题落在页尾，视觉终验未通过。这是局部排版缺陷，非全书编译失败。未修改生成器，未运行仓库8份真实demo验收、全量npm测试或生产浏览器验收；合成试卷仅供回归，不入题库或发布。未完成全部22仓库编译。当前连接缺少删除远端分支操作，实际删除0个。
 
+#### 2026-12-14 续审：组卷唯一 TeX 生成器实编修复
+
+- 核对22库清单；组卷系统 main 150文件，两开放PR的 src/latex.js 和 tests/demo-tex-generation.test.js 均与修改前主分支blob相同。 [8ed8535](https://github.com/jackxiang0329-source/ruoshui-math-exam/commit/8ed853530b8352debc767fa71e3709c055d81176) 仅更新 src/latex.js，删除未使用 LABELS import，普通选择题预留9行空间（其他题保持4行），完整评分细则标题预留3行并紧跟下一段，避免孤立标题。不新增文件、平行生成器或不可分页的大盒子。前后Git tree 150→150，唯一修改文件符合预期；远端回读新blob b4b6074d187852e870d22c400c905110893d02ba 与本地实测一致。
+- 复用上轮四轨道合成输入及实际 blueprint 源码，本地 Node 语法检查与32项生成断言通过，实际8份PDF双轮XeLaTeX共16次通过。页数 analysis 2/2、math1 4/6、math2 4/6、math3 4/6，合计34页，均为A4；最终日志匹配 Missing character、Overfull、Undefined control sequence、LaTeX Error 为0。对新旧真实PDF逐页文本提取对比：合成卷60组四选项全部同页、76处评分标题后同页出现步骤正文；上轮3处选项跨页及3处孤立标题均归零。9行预留仅为一般布局启发式，复杂长题仍可能跨页，未宣称实际全部题库或逐页人工视觉终验。
+- 新提交 [远端CI 49270774959](https://github.com/jackxiang0329-source/ruoshui-math-exam/actions/runs/49270774959) 返回failure，job 151588202272无步骤记录，不能确定原因；本轮未运行仓库全量npm测试、真实demo PDF全套或生产浏览器验收，未执行22库全量编译。当前连接不支持远端分支删除；本轮实际删除文件0、分支0。
+
 ### 旧索引说明
 
 下面保留 2026-11-27 的详细路径索引与历史审计记录，供迁移追溯。旧列表中 ruoshui-math-qq-problems 和 NapCatQQ 未出现在本次连接可见清单，不据此判断其已删除；旧链接及 QQ 机器人 master 分支路径须重新核对。当前仓库清单以上表为准。
