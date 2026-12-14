@@ -160,6 +160,12 @@
 - 复用综合题库既有工具目录，新增 [branch_candidates.py](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/main/docs/consolidation/branch_candidates.py)，提交 [eae9d37](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/commit/eae9d37caf75689061ee908218de44e312fdf662)。Python字节码编译及真实临时Git仓库9项检查通过，回读blob与本地一致。详见[验收记录](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/main/docs/consolidation/QA-2026-12-14.md)。只读筛查不替代删除前核验，未实际删除分支。
 - 电工电子远端失败任务49265337401的步骤为空，日志请求返回BlobNotFound，无法确定失败原因；不重复登记先前已记录的构建失败。本轮未完成全仓LaTeX编译。
 
+#### 2026-12-14 续审：统一书稿质量规范及固定历史引用
+
+- 核对22库清单，完整扫描数学译著、数学分析、数学讲义、交付归档、综合题库5库共7,671个跟踪文件（分批非原子快照）。两库书稿质量规范完全同字节；跨库同字节 glossary_math.tex 属独立TeX依赖候选，本轮保留。
+- [数学分析 8077e61](https://github.com/jackxiang0329-source/ruoshui-math-analysis/commit/8077e61cc1c5f3dbfdade51557abc0687bd2f880)：数学译著仓库 [docs/math-book-quality-standard.md](https://github.com/jackxiang0329-source/ruoshui_math_tran/blob/main/docs/math-book-quality-standard.md) 作为唯一维护规范，原blob `812ab6d7a5a80d168c4cace452992b0ea5a0ee91` 完整保留。数学分析同路径改为兼容入口（8846→1197字节），保留同库固定历史回退链接；不因跨库访问差异而放宽质检。
+- 同一提交将 repository-organization.md 中3个 backup 分支链接改为固定祖先提交 cbb28ecc21d097f8f8a3ca3f993855e4b4655972、ba6e6ad4fbdbff51b981a8cc064f025df2afd8be、e32b19f30117f8f9331c424e31cf0ce2d8743c2a；逐一 compare 确认 ahead=0。主分支回读，该文档旧 backup 链接0处，完整树仅两份管理文档变化，跟踪文件948不变，两个开放PR不涉及两份文件。此举仅解除已核实文档的分支依赖，不代表全库或外部引用均已清除；未删除分支，未改数学或编译源码，未执行XeLaTeX。
+
 ### 旧索引说明
 
 下面保留 2026-11-27 的详细路径索引与历史审计记录，供迁移追溯。旧列表中 ruoshui-math-qq-problems 和 NapCatQQ 未出现在本次连接可见清单，不据此判断其已删除；旧链接及 QQ 机器人 master 分支路径须重新核对。当前仓库清单以上表为准。
