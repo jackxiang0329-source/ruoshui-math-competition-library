@@ -39,6 +39,11 @@ def mapping_chain():
                 records.append(row)
     return edges, records
 
+def moved_to_analysis():
+    path = ROOT / "GPT翻译汇总" / "_管理" / "迁往数学分析仓库.tsv"
+    with path.open(encoding="utf-8", newline="") as fp:
+        return {row["source_path"]: row for row in csv.DictReader(fp, delimiter="\t")}
+
 def final_destination(start, edges):
     visited = set()
     while start in edges:
@@ -78,6 +83,7 @@ def main():
     except (OSError, KeyError, ValueError) as exc:
         print(f"ERROR: invalid migration mapping: {exc}", file=sys.stderr)
         return 1
+    moved = moved_to_analysis()
     by_final = {}
     for row, target in zip(records, targets):
         if target in by_final and by_final[target] != row["原GitBlobSHA"]:
@@ -86,7 +92,10 @@ def main():
         if (ROOT / row["旧路径"]).exists():
             errors.append(f"obsolete path reappeared: {row['旧路径']}")
         path = ROOT / target
-        if not path.is_file():
+        if target in moved:
+            if moved[target]["blob_sha"] != row["原GitBlobSHA"]:
+                errors.append(f"moved archive SHA differs: {target}")
+        elif not path.is_file():
             errors.append(f"missing migrated target: {target}")
         elif args.verify_hash and (git_blob_sha(path) != row["原GitBlobSHA"] or path.stat().st_size != int(row["字节数"])):
             errors.append(f"blob integrity mismatch: {target}")
@@ -100,6 +109,9 @@ def main():
     else:
         catalog_text = catalog.read_text(encoding="utf-8")
     linked_paths = {unquote(match) for match in re.findall(r"\]\(([^)]+)\)", catalog_text) if not match.startswith(("https://", "http://"))}
+    for source, destination in moved.items():
+        if (ROOT / source).exists() or destination["destination_url"] not in catalog_text:
+            errors.append(f"migrated analysis file has a stale copy or catalog link: {source}")
     for path in indexed_files:
         if path.relative_to(ROOT).as_posix() not in linked_paths:
             errors.append(f"math file missing from CATALOG.md: {path.relative_to(ROOT)}")

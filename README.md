@@ -2,12 +2,9 @@
 
 本仓库保存 **数学交付成品与压缩交付包**，不等同于正在开发的翻译源码库。2026-10-24 第一轮调整 **91 个文件（含 60 个 ZIP）**，第二轮又修正 **5 个错分位置**；不改变二进制字节，原 Git 历史和撤销备份分支保留。仓库内少量非数学资料隔离在 `非数学资料/`，不计入数学分类。
 
-- **[查看 11 个数学相关仓库总导航](MATH_REPOSITORIES.md)**：各仓库职责、压缩包与历史备份区别、后续资料归类原则。
-- **[查看数学交付完整目录](CATALOG.md)**：列出 99 个数学类文件（含 58 个数学 ZIP），不再把管理台账和计算机资料混入作品清单。
-- **[第五轮 ZIP 内部实检：22 包 / 208 个成员](QA_ZIP_CONTENTS_2026-10-24.md)**：确认一个竞赛级别存疑问题与一个 300/360 题数命名冲突。
-- **[第四轮分类质检及 ZIP 内容清单工具](QA_CLASSIFICATION_ROUND4.md)**：修订习题资料归档，新增压缩包成员级安全审核和风险清单。
-- **[第三轮分类质检及跨仓库重复核验](QA_CLASSIFICATION_ROUND3.md)**：列出待确认分类、内容完整性边界和重点数学真伪风险。
-- **[查看第二轮分类质检](QA_CLASSIFICATION_ROUND2.md)**：纠错依据、与首轮迁移路径衔接、未完成的 ZIP 内部检查。
+- **[全部 22 个仓库总索引](MATH_REPOSITORIES.md)**：按用途查找题库、译稿、成品和软件，并查看当前仓库清单及安全去重规范。
+- **[查看数学交付完整目录](CATALOG.md)**：列出 99 个数学作品条目，含已迁往数学分析仓库的成品。
+- **[归类与 ZIP 质检报告](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/_%E7%AE%A1%E7%90%86/%E8%B4%A8%E6%A3%80%E6%8A%A5%E5%91%8A/README.md)**：按轮次查看历次分类和压缩包核验记录。
 - `GPT翻译汇总/01_竞赛试题/`：中学竞赛、大学竞赛、竞赛训练。
 - `GPT翻译汇总/02_考研与考试/`：考研数学、其他考试。
 - `GPT翻译汇总/03_期刊征解/`：AMM、SSMA、数学启蒙等刊物的题解。
@@ -22,6 +19,10 @@
 
 ---
 
+## 数学分析资料
+
+16 项已迁至[数学分析仓库](https://github.com/jackxiang0329-source/ruoshui-math-analysis)，可从[本库目录](CATALOG.md)跳转。原始版本保留于[迁移前提交](https://github.com/jackxiang0329-source/math-delivery-packs/tree/8d6a9c8fece1cc0e1132d9e8d8993f2660846141)。
+
 ## 本地镜像迁移与验证
 
 ```powershell
@@ -35,5 +36,3 @@ python scripts/check_classification.py --verify-hash
 ```
 
 路径迁移基线保存在 `backup/pre-classification-2026-10-24`，第二轮前的基线另存于 `backup/pre-classification-qa2-2026-10-24`。所有既有 ZIP 保留为 ZIP，没有以 PDF 替换，也没有删除历史备份。
-
-**其他仓库导航**：[译著源码 math_tran](https://github.com/jackxiang0329-source/math_tran) · [历史翻译工程 math-book-translations](https://github.com/jackxiang0329-source/math-book-translations) · [竞赛/期刊题库 math-problem-bank](https://github.com/jackxiang0329-source/math-problem-bank) · [专题笔记 math-misc-notes](https://github.com/jackxiang0329-source/math-misc-notes) · [QQ 群试题](https://github.com/jackxiang0329-source/ruoshui-qq-mathproblems)

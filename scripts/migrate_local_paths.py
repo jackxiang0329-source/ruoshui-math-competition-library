@@ -6,6 +6,8 @@ import pathlib
 import shutil
 import sys
 
+from check_classification import moved_to_analysis
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MAPS = (
     ROOT / "GPT翻译汇总" / "_管理" / "归类对照_2026-10-24.tsv",
@@ -31,6 +33,7 @@ def main():
                 destinations.add(after)
     roots = [p for p in edges if p not in destinations]
     problems = moves = already = 0
+    moved = moved_to_analysis()
     for initial in roots:
         chain = [initial]
         while chain[-1] in edges:
@@ -38,6 +41,9 @@ def main():
             if nxt in chain:
                 raise ValueError(f"cyclic migration for {initial}")
             chain.append(nxt)
+        if chain[-1] in moved:
+            print(f"EXTERNAL: {chain[-1]} => {moved[chain[-1]]['destination_url']}")
+            continue
         found = [location / p for p in chain if (location / p).exists()]
         goal = location / chain[-1]
         if len(found) > 1:
