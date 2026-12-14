@@ -27,7 +27,7 @@
 | [ruoshui-complex-analysis](https://github.com/jackxiang0329-source/ruoshui-complex-analysis) | 复分析 | 私有 | 107 |
 | [ruoshui-electrical-electronics](https://github.com/jackxiang0329-source/ruoshui-electrical-electronics) | 电工电子 | 私有 | 853 |
 | [ruoshui-probability-statistics](https://github.com/jackxiang0329-source/ruoshui-probability-statistics) | 概率统计 | 私有 | 83 |
-| [RHMath-Micro](https://github.com/jackxiang0329-source/RHMath-Micro) | 独立公开项目（具体职责待核） | 公开 | 295 |
+| [RHMath-Micro](https://github.com/jackxiang0329-source/RHMath-Micro) | 中文数学专用小模型研发 | 公开 | 295 |
 | 合计 | 22 库 | 17 私有 / 5 公开 | 21730 |
 
 ### 去重与架构治理（当前执行口径）
@@ -132,6 +132,27 @@
 | ruoshui-qqbot | consolidation/napcatqq-20261214 | 4ad406df614953a5226d49d0f42ff96ac6739e1e | 0 | 3 | 候选 |
 | ruoshui-linear-algebra | consolidation/analytic-geometry-notes-20261214 | 38288547722b73df8d82a5bba32958f39cadd9c8 | 2 | 0 | 开放PR #1 |
 | ruoshui-analytic-geometry | consolidation/pinned-template-20261214 | 048187aea8352bf6e3ce3d7f2b3e3b603ae3bcef | 3 | 0 | 开放PR #1 |
+
+#### 2026-12-14 续审：全仓复查、电工电子图片去重与交付分支
+
+- 本轮再次从当前连接读取22个仓库的默认分支递归 Git tree，均完整返回（非原子快照；并行更新可能使数字变化），共观察到 21739 个跟踪 blob 路径（含本次去重后的电工电子树；未读取 ZIP 内部、子模块内部或全部历史分支）。常见系统缓存、TeX 临时产物、Python 字节码以及 `.bak`、`.tmp`、`.swp`、`.log` 匹配项均未发现。分支分页观察共 603 个，其中 581 个非默认分支；不代表全部可删除。
+- [电工电子仓库 4da1794](https://github.com/jackxiang0329-source/ruoshui-electrical-electronics/commit/4da1794af91d8110ca1a2c02bbffcd5e2a3d5a11)：国家电网2000题项目删除一个36,599字节的同 SHA 图片副本，保留 `image_018.jpg`（blob `eccfbe00b2bc8312a8a2e9dd106ca1f31b1c5a78`），原 `image_177.jpg` 可从固定旧提交 `d69d699fe69df53c5a9f25b5268180c5e0c67d5c` 恢复。完整树比对853→852个文件，仅一处正文引用、项目 README 和删除图片三项变化；正文除路径替换外完全一致。实际复核6个 TeX 文件574处匹配的显式图片引用均存在，旧路径无残留。[远程构建49265337401](https://github.com/jackxiang0329-source/ruoshui-electrical-electronics/actions/runs/49265337401) 为failure，作业未提供步骤；本地克隆因 github.com DNS 解析失败而不可用，未完成本次整书编译，不能以历史641页构建冒充此次验收。
+- 数学讲义仓库高数500题审计目录发现两组相同 blob 的历轮相似度报告，其中一组为仅含表头的报告；活跃构建脚本仍引用第106轮报告，其他历史记录有链接。暂保留，后续须先建立固定历史映射并更新全部引用。独立图书入口、许可、模板和必要资产即使字节一致也不直接删除。
+- 当前活跃入口校正：[QQ机器人 main 入口](https://github.com/jackxiang0329-source/ruoshui-qqbot/blob/main/bot.py)、[插件](https://github.com/jackxiang0329-source/ruoshui-qqbot/tree/main/plugins)、[运行工具](https://github.com/jackxiang0329-source/ruoshui-qqbot/tree/main/ops)。NapCatQQ 的旧 README 快照已在[机器人历史文档](https://github.com/jackxiang0329-source/ruoshui-qqbot/tree/main/docs/legacy-napcatqq)；不据此声称原仓库全部历史已迁入。QQ 数学试题的 [迁移分支](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/tree/consolidation/qq-problems-20261214) 与综合数学资料 main 比较仍有6个独有提交、落后8个提交，保持独立待验，不将分支稿视为正式源码。RHMath-Micro 是中文数学专用小模型研发项目，独立保留。
+
+交付仓库7个非默认分支的固定 head 比较（main `c5e1c2b44ae9266f3996d7150fc1d5540309c542`）：
+
+| 分支 | head | ahead | behind | 处置 |
+| --- | --- | ---: | ---: | --- |
+| archive/pre-file-consolidation | 4ffaf7f3ee9d2f0b5b6715eea0e3f2110cbcc5c6 | 0 | 23 | 候选，检查引用 |
+| audit/repository-consolidation-2026-10-26 | 24f221c3ac2b50b52e71f7ffb0df8b08c5ff765d | 3 | 24 | 保留独有提交 |
+| backup/pre-classification-2026-10-24 | daa7218eb73053877bd3062265b58ad2df676410 | 0 | 41 | 候选，README有历史引用 |
+| backup/pre-classification-qa2-2026-10-24 | ac67a2241e9e9d68c4df350066cbdf7e191c161e | 0 | 36 | 候选，README有历史引用 |
+| backup/pre-classification-qa4-2026-10-24 | 45f5e9bf0005ab2028e65afbe97bd1c3e2c68889 | 0 | 26 | 候选，检查引用 |
+| backup/pre-classification-qa5-2026-10-24 | b579a341bb50ebbb2491c11c11ae239753900a93 | 0 | 25 | 候选，检查引用 |
+| consolidation/route-deliveries-20261214 | 0b6c787eca765f1a040da0af5c7fd7bc347f5aaa | 0 | 8 | 候选，检查引用 |
+
+均未报告分支保护，但有开放 PR #1；需核对其 head、规则、外部引用与并行写入。连接不支持删除远程 Git ref，本轮未实际删除分支。所有删除候选保留至可安全执行，不改变仓库可见性或重写历史。
 
 ### 旧索引说明
 
