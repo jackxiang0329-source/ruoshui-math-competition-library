@@ -11,7 +11,8 @@
 | [archives](archives/) | 原始 ZIP 资料，不改字节 |
 | [datasets](datasets/) | 结构化题库与来源质检数据 |
 | [tools](tools/) | 构建、校验与来源检查脚本 |
-| [.github/workflows](.github/workflows/) | GitHub Actions 自动构建与检查 |
+| [根工作流](../.github/workflows/) | 当前 GitHub Actions 构建与检查 | 
+| [历史工作流](../docs/migration-audit/workflows/nested-workflow-index.md) | 迁移保留的旧配置，非执行入口 |
 
 ## 当前项目
 
