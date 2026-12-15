@@ -35,3 +35,14 @@
 - [高考数学资料库](https://github.com/jackxiang0329-source/ruoshui-gaokao-math-library) · [考研数学资料库](https://github.com/jackxiang0329-source/ruoshui-postgraduate-math-library)
 
 > 本轮重整不改变原始书稿或二进制内容；容量报告及链接修复以工作流实际结果为准。
+
+## 公共排版依赖
+
+[根 vendor/](vendor/) 是固定版本 ElegantBook 与弱水排版模板的唯一维护源。原子项目 `vendor/` 路径均使用 Git 相对符号链接兼容，不再复制模板；新项目直接引用根依赖。
+
+- `delivery-packs/vendor` → `../vendor`
+- `highschool/vendor` → `../vendor`
+- `problem-collections/vendor` → `../vendor`
+- `university/vendor` → `../vendor`
+
+整理前提交：`1dd5ec09ad33f186d5233867290734d4ffac7e66`，原始模板树 SHA：`557139327cc98b973e112876c287f4d6736c8013`。Linux/macOS 正常检出；Windows 需启用支持符号链接的 Git 检出（开发者模式及 `core.symlinks=true`），否则请直接使用根 `vendor/`。单独下载子目录时需同时获取根依赖。未完成复编前不视为出版验收。
