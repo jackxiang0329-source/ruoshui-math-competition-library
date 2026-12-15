@@ -1,0 +1,130 @@
+name: Library organization and capacity audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/library-maintenance.yml'
+permissions:
+  contents: write
+concurrency:
+  group: library-import
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: false
+      - name: Repair navigation and measure capacity without deleting files
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYTHON'
+          import collections, os, pathlib, re, subprocess
+          MAP = {"ruoshui_math_tran":["ruoshui-academic-library","mathematics/translations"],"ruoshui-math-notes":["ruoshui-academic-library","mathematics/lecture-notes"],"ruoshui-math-analysis":["ruoshui-academic-library","mathematics/analysis"],"ruoshui-linear-algebra":["ruoshui-academic-library","mathematics/linear-algebra"],"ruoshui-analytic-geometry":["ruoshui-academic-library","mathematics/analytic-geometry"],"ruoshui-complex-analysis":["ruoshui-academic-library","mathematics/complex-analysis"],"ruoshui-probability-statistics":["ruoshui-academic-library","mathematics/probability-statistics"],"ruoshui-physics-trans":["ruoshui-academic-library","physics/translations"],"ruoshui-electrical-electronics":["ruoshui-academic-library","engineering/electrical-electronics"],"ruoshui-gaokao-math-archive":["ruoshui-math-exam-library","gaokao"],"ruoshui_math_kaoyan":["ruoshui-math-exam-library","postgraduate"],"ruoshui-highschool-math":["ruoshui-math-competition-library","highschool"],"ruoshui-college-math-competition":["ruoshui-math-competition-library","university"],"ruoshui-math-problem-archive":["ruoshui-math-competition-library","problem-collections"],"math-delivery-packs":["ruoshui-math-competition-library","delivery-packs"]}
+          OWNER = "jackxiang0329-source"
+          def git(*args):
+              return subprocess.check_output(["git", *args])
+          base = git("rev-parse", "HEAD").decode().strip()
+          files = git("ls-files", "-z").decode("utf-8", "surrogateescape").split("\0")
+          entries = []
+          links = 0
+          for item in git("ls-tree", "-r", "-l", "-z", "HEAD").split(b"\0"):
+              if not item:
+                  continue
+              meta, path = item.split(b"\t", 1)
+              mode, typ, sha, size = meta.split()
+              if typ == b"blob":
+                  entries.append((int(size), sha.decode(), path.decode("utf-8","replace")))
+              elif typ == b"commit":
+                  links += 1
+          total = sum(x[0] for x in entries)
+          unique = {}
+          counts = collections.Counter()
+          for size, sha, path in entries:
+              unique[sha] = size
+              counts[sha] += 1
+          dupes = total - sum(unique.values())
+          mib = lambda n: f"{n / 1048576:.2f} MiB"
+          pack = git("count-objects", "-v").decode()
+          status = "OVER 800 MiB" if total > 800*1048576 else "WARNING" if total >= 700*1048576 else "WATCH" if total >= 600*1048576 else "OK"
+          if total > 800*1048576:
+              print("::warning::Tracked file bytes exceed the 800 MiB soft target. No deletion is performed.")
+          # Only current-main explicit Markdown hyperlinks in navigation files.
+          # Historical references, source audit ledgers, binary files and code stay intact.
+          pattern = re.compile(r"(?<=\]\()https://github\.com/"+OWNER+r"/([A-Za-z0-9_.-]+)(/[^\s)#?]*)?(?=[\s)#?])")
+          changed = []
+          edits = 0
+          for name in files:
+              if not name or name.startswith(("migration-audit/",".github/","maintenance/")):
+                  continue
+              p = pathlib.Path(name)
+              if p.name.lower() not in {"readme.md","catalog.md","index.md","math_repositories.md"}:
+                  continue
+              if any(x.lower() in {"history","archive","archives","archived","backup","backups","migration-audit"} for x in p.parts[:-1]):
+                  continue
+              if not p.is_file() or p.is_symlink() or p.stat().st_size > 4*1024*1024:
+                  continue
+              try:
+                  old = p.read_bytes().decode("utf-8")
+              except UnicodeError:
+                  continue
+              def replace(m):
+                  source, suffix = m.group(1), m.group(2) or ""
+                  if source not in MAP:
+                      return m.group(0)
+                  target, prefix = MAP[source]
+                  root = f"https://github.com/{OWNER}/{target}"
+                  if suffix in ("","/"):
+                      return f"{root}/tree/main/{prefix}"
+                  for route in ("/tree/main","/blob/main"):
+                      if suffix == route or suffix.startswith(route+"/"):
+                          rest = suffix[len(route):]
+                          return f"{root}{route}/{prefix}{rest}"
+                  return m.group(0)
+              new, n = pattern.subn(replace, old)
+              if new != old:
+                  p.write_bytes(new.encode("utf-8"))
+                  changed.append(name)
+                  edits += sum(1 for a,b in zip(pattern.finditer(old),pattern.finditer(new)) if a.group(0)!=b.group(0))
+          # Report describes the checked commit, not new report bytes or LFS payloads.
+          out = [
+              "# Repository capacity audit", "", f"- Audited commit: {base}",
+              f"- Current tracked blob bytes (including repeated paths): {total:,} ({mib(total)})",
+              f"- Unique current Git blob bytes: {sum(unique.values()):,} ({mib(sum(unique.values()))})",
+              f"- Exact duplicate path bytes (not automatically removable): {dupes:,} ({mib(dupes)})",
+              f"- Tracked blobs: {len(entries):,}; gitlinks: {links}", f"- Current tracked-size status: {status}",
+              f"- Navigation files repaired: {len(changed)}",
+              "- 800 MiB soft cap; no files, branches, tags or history are deleted.",
+              "- LFS pointer sizes are included in Git blobs; payloads are not downloaded or included in this total.",
+              "- Local packed history is a separate estimate; it is not the GitHub storage accounting.",
+              "", "## Local Git object statistics", "", "~~~text", pack.rstrip(), "~~~",
+              "", "## Largest tracked files", "", "| MiB | Path |", "|---:|---|"]
+          for size, sha, path in sorted(entries, reverse=True)[:30]:
+              out.append(f"| {size/1048576:.2f} | {path.replace('|','&#124;').replace(chr(10),' ')} |")
+          out += ["", "## Exact duplicate blobs (largest first)", "", "| MiB per copy | Copies | Blob |", "|---:|---:|---|"]
+          for sha in sorted((s for s,c in counts.items() if c>1),key=lambda s:unique[s]*(counts[s]-1),reverse=True)[:30]:
+              out.append(f"| {unique[sha]/1048576:.2f} | {counts[sha]} | {sha} |")
+          out += ["", "## Navigation files changed", ""] + [f"- {p}" for p in changed]
+          report = "\n".join(out)+"\n"
+          dest = pathlib.Path("maintenance/capacity-report.md")
+          dest.parent.mkdir(exist_ok=True)
+          dest.write_text(report,encoding="utf-8")
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as f:
+              f.write(report)
+          for name in changed + [str(dest)]:
+              subprocess.run(["git","add","--",name],check=True)
+          print(f"Audited {len(entries)} tracked blobs; {mib(total)}; repaired {len(changed)} navigation files.")
+          PYTHON
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Repair migrated navigation and record capacity audit"
+            git push origin HEAD:main
+          fi
