@@ -1,0 +1,14 @@
+\begin{tikzpicture}[line cap=round,line join=round,scale=1.02,every node/.style={font=\small}]
+% 取 n=4，所有小三角形的真实边长均为 1。
+\coordinate (A) at (0,3.464101615);\coordinate (B) at (-2,0);\coordinate (C) at (2,0);
+\draw[cmoedge,line width=.9pt] (A)--(B)--(C)--cycle;
+\foreach \k in {1,2,3}{
+  \pgfmathsetmacro{\t}{\k/4}
+  \draw[cmoaux] ($(A)!\t!(B)$)--($(A)!\t!(C)$);
+  \draw[cmoaux] ($(B)!\t!(A)$)--($(B)!\t!(C)$);
+  \draw[cmoaux] ($(C)!\t!(A)$)--($(C)!\t!(B)$);
+}
+\path (A) node[cmovertex] {}; \path (B) node[cmovertex] {}; \path (C) node[cmovertex] {}; 
+\node[cmolabel,above] at (A) {$A:a$};\node[cmolabel,below left] at (B) {$B:b$};\node[cmolabel,below right] at (C) {$C:c$};
+\node[below] at (0,-.38) {$n=4$ 时的正三角形网格示例};
+\end{tikzpicture}

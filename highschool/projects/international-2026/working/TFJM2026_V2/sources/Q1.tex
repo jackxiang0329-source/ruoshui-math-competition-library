@@ -1,0 +1,114 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,tikz,xcolor,enumitem,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}
+\setlist[enumerate]{leftmargin=2.4em,itemsep=5pt}
+\title{2026年第16届法国青年数学家锦标赛 TFJM²\\第1题：茶点时的争夺（官方 V2 中文译稿）}
+\author{原题：TFJM² / Animath 命题委员会；中文翻译整理：三千弱水数学竞赛档案}
+\date{原卷 V2：2026年1月8日修订；印刷第2—3页}
+
+% Round 109: six-source-stage TikZ diagrams; blue chips can be eaten on that turn.
+% Original source: 2026 TFJM2 V2, pp.2-3, CC BY-SA 4.0.
+\newcommand{\rchip}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+  \filldraw[fill=#3,draw=black!85,line width=.34pt]
+    (-.31,-.13) .. controls (-.49,.04) and (-.26,.10) .. (-.13,.12)
+    .. controls (-.03,.14) and (.05,.30) .. (.20,.18)
+    .. controls (.38,.08) and (.35,-.08) .. (.24,-.14)
+    .. controls (.07,-.24) and (-.17,-.21) .. cycle;
+  \draw[black!50,line width=.25pt] (-.27,-.10) .. controls (-.07,-.16) and (.09,-.08) .. (.24,-.12);
+  \end{scope}}
+\newcommand{\rstackstate}[3]{%
+   \draw[black,line width=.65pt] (-.56,-.20) .. controls (-.6,-.52) and (2.8,-.52) .. (2.74,-.20);
+   \foreach \height/\xx in {#1/0,#2/1,#3/2}{%
+     \ifnum\height>0
+       \foreach \level in {1,...,\height}{%
+         \pgfmathsetmacro{\ypos}{(\level-1)*.30}
+         \ifnum\level=\height\def\chcolor{cyan!75!blue}\else\def\chcolor{orange!88}\fi
+         \rchip{\xx}{\ypos}{\chcolor}
+       }
+     \fi}
+}
+\newcommand{\rpanel}[5]{%
+ \begin{scope}[shift={(#1,#2)}]
+ \rstackstate{#3}{#4}{#5}
+ \end{scope}}
+\newcommand{\rbase}[2]{\rchip{#1}{#2}{orange!88}}
+\newcommand{\rblue}[2]{\rchip{#1}{#2}{cyan!75!blue}}
+\newcommand{\rpyramidstate}[1]{%
+ \draw[black,line width=.6pt](-.48,-.2)..controls(-.5,-.5)and(2.7,-.5)..(2.62,-.2);
+ \ifcase#1
+ \or
+   \foreach \x in {0,.7,1.4,2.1}{\rbase{\x}{0}}
+   \foreach \x in {.35,1.05,1.75}{\rbase{\x}{.31}}
+   \foreach \x in {.7,1.4}{\rbase{\x}{.62}}
+   \rblue{1.05}{.93}
+ \or
+   \foreach \x in {0,.7,1.4,2.1}{\rbase{\x}{0}}
+   \foreach \x in {.35,1.05,1.75}{\rbase{\x}{.31}}
+   \foreach \x in {.7,1.4}{\rblue{\x}{.62}}
+ \or
+   \foreach \x in {0,.7,1.4,2.1}{\rbase{\x}{0}}
+   \foreach \x in {.35,1.05,1.75}{\rblue{\x}{.31}}
+ \or
+   \rblue{0}{0}\rblue{.7}{0}\rbase{1.4}{0}\rbase{2.1}{0}\rblue{1.75}{.31}
+ \or
+   \rblue{0}{0}\rblue{1.4}{0}\rblue{2.1}{0}
+ \or
+ \fi
+}
+\begin{document}\maketitle
+\noindent\textbf{来源：}\url{https://tfjm.org/wp-content/uploads/2026/01/index.pdf}。原题版权 CC BY-SA 4.0；本中文翻译与示意图改编同样按 CC BY-SA 4.0 共享，非官方译本。不含解答。
+\section*{第1题　茶点时的争夺（Guerre à l'apéro）}
+Anita 与 Auriane 一起吃茶点。她们面前有一堆传统原味薯片，由 $n$ 摞薯片组成，每摞有 $n$ 片，其中 $n>1$ 为整数。两人轮流从这堆薯片中取食：每人在自己回合开始时，可以从当时\textbf{露出}的薯片中任意取走若干片；这里“露出”是指处于某摞顶部的薯片。每回合必须至少取走一片。游戏持续到桌上没有薯片为止。Anita 先手。
+
+原卷图1展示一局游戏。在每一步，蓝色薯片表示此时可以拿取的薯片。在这局游戏中，Anita共吃掉7片，Auriane共吃掉2片。下方依原卷\textbf{完整六阶段}重绘每摞的高度与可拿取状态：
+\begin{center}
+\begin{tikzpicture}[x=.93cm,y=.90cm]
+\rpanel{0}{2.05}{3}{3}{3}
+\rpanel{4.0}{2.05}{3}{2}{2}
+\rpanel{8.0}{2.05}{3}{1}{2}
+\rpanel{0}{-.30}{2}{0}{1}
+\rpanel{4.0}{-.30}{1}{0}{1}
+\rpanel{8.0}{-.30}{0}{0}{0}
+\foreach \x/\n/\v in {0/1/9,4/2/7,8/3/6}{\node[font=\scriptsize] at (\x+1.1,1.24){阶段\n：\v 片};}
+\foreach \x/\n/\v in {0/4/3,4/5/2,8/6/0}{\node[font=\scriptsize] at (\x+1.1,-1.08){阶段\n：\v 片};}
+\end{tikzpicture}
+\end{center}
+\noindent\textit{图1：按官方V2第2页的六幅状态逐片重绘（橙色为未露出的薯片，蓝色为当时可取的薯片）；仅简化外轮廓。各阶段剩余9、7、6、3、2、0片。}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item 这堆薯片共有多少种可能的状态？
+\item Anita 和 Auriane 都很贪吃，因此都希望在整局游戏中吃到尽可能多的薯片。
+\begin{enumerate}[label=\alph*)]
+\item 在这一问中，Auriane 采用贪心策略：轮到她时，取走所有能够取走的薯片。以 $n$ 表示，Anita 最多能够保证自己吃到多少片？
+\item 现在 Auriane 会在行动前进行思考。无论 Auriane 如何行动，以 $n$ 表示，Anita 最多能够保证自己吃到多少片？
+\end{enumerate}
+\item 在这一问中，最左下方的薯片是一片美味的烧烤味薯片，Anita 和 Auriane 都非常想吃到它。以 $n$ 表示，Anita 能否保证自己吃到这片薯片？
+\item 在这一问中，从底部向上数第 $k$ 层的薯片具有特殊口味，其价值为 $v$。一局结束时，若一名玩家吃了 $C$ 片普通薯片和 $S$ 片特殊薯片，则其\textbf{满意度}为 $C+Sv$。以 $n,k$ 表示，无论 Auriane 如何行动，Anita 能够保证达到的最大满意度是多少？分别考虑特殊薯片为：
+\begin{enumerate}[label=\alph*)]
+\item 不太好吃的醋味薯片，价值 $v=-1$；
+\item 特别美味的奶酪味薯片，价值 $v=3$。
+\end{enumerate}
+\end{enumerate}
+现在薯片堆改为\textbf{金字塔形}：最底层有 $n$ 片，其上一层有 $n-1$ 片，再上一层有 $n-2$ 片，依此类推，堆高为 $n$ 层。只有当某片薯片已露出时才能吃掉它；也就是说，其正上方的一片或两片薯片均已被吃掉时，该薯片才能被吃掉。
+
+原卷图2展示另一局游戏：每一步蓝色薯片表示当时可以吃掉的薯片。Anita在该局中吃掉6片，Auriane吃掉4片。依官方V2第3页重绘\textbf{全部六个阶段}：
+\begin{center}
+\begin{tikzpicture}[x=1.00cm,y=.98cm]
+\foreach \x/\y/\n/\left in {0/2/1/10,3.8/2/2/9,7.6/2/3/7,0/-.2/4/5,3.8/-.2/5/3,7.6/-.2/6/0}{%
+  \begin{scope}[shift={(\x,\y)}]
+   \rpyramidstate{\n}
+   \node[font=\scriptsize] at (1.1,-.66){阶段\n：\left 片};
+  \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+\noindent\textit{图2：依原卷重绘金字塔示例六个阶段，剩余10、9、7、5、3、0片；蓝色为已露出可取的薯片，外形为简化TikZ绘制。}
+\begin{enumerate}[label=\textbf{\arabic*.},start=5]
+\item 在金字塔薯片堆的情形下，重新回答第1至第3问。
+\end{enumerate}
+\noindent\textbf{补充研究问题：}提出并研究其他可能的研究方向。
+\vfill\noindent\small\textbf{校对注：}第5问引用第1—3问（包含第2问的两个子问）；原卷的图1与图2均为多阶段具体示例。本轮根据官方V2第2—3页逐阶段重绘图1与图2，并保留全部文字与数学条件；蓝色表示每回合可取、橙色表示暂不可取。为便于重编译，薯片外观采用简化轮廓，不据图形比例推断新条件。
+\end{document}

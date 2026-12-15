@@ -1,0 +1,17 @@
+% Non-equilateral triangle on the unit circle (drawn radius 2):
+% A=90°, B=200°, C=330°. Opposite midpoint arcs A1=265°, B1=30°, C1=145°
+% give exact intersections of the three internal angle bisectors with circle.
+\begin{tikzpicture}[scale=1.06,line join=round,line cap=round]
+\coordinate (O) at (0,0);\coordinate (A) at (90:2);
+\coordinate (B) at (200:2);\coordinate (C) at (330:2);
+\coordinate (Aone) at (265:2);\coordinate (Bone) at (30:2);
+\coordinate (Cone) at (145:2);
+\draw[rsblue,thick] (O) circle (2);
+\fill[rsblue!10] (A)--(B)--(C)--cycle;
+\draw[rsdark,very thick] (A)--(B)--(C)--cycle;
+\draw[rsblue,thick,dashed] (A)--(Aone) (B)--(Bone) (C)--(Cone);
+\foreach \v/\txt/\pos in {
+ A/A/above,B/B/below left,C/C/below right,
+ Aone/{A_1}/below,Bone/{B_1}/above right,Cone/{C_1}/above left}
+ {\fill[rsdark] (\v) circle (1pt) node[\pos,inner sep=1.6pt] {$\txt$};}
+\end{tikzpicture}

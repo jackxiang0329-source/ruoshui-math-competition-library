@@ -1,0 +1,17 @@
+% Exact sampled points A=(1,sqrt6),B=(3,3sqrt2)
+% are on y²=6x and have x_A+x_B=4.
+% Their perpendicular bisector meets x-axis at C=(5,0).
+\begin{tikzpicture}[scale=.98,line join=round,line cap=round]
+\coordinate (A) at (1,{sqrt(6)});
+\coordinate (B) at (3,{3*sqrt(2)});
+\coordinate (C) at (5,0);
+\coordinate (M) at (2,{(sqrt(6)+3*sqrt(2))/2});
+\draw[->,rsgray] (-.35,0)--(5.65,0) node[right] {$x$};
+\draw[->,rsgray] (0,-1.35)--(0,4.8) node[above] {$y$};
+\draw[rsblue,thick,domain=-2.4:4.65,samples=90,variable=\t]
+ plot ({\t*\t/6},{\t});
+\draw[rsdark,thick] (A)--(B)--(C)--cycle;
+\draw[rsblue!75!black,dashed] (M)--(C);
+\foreach \v/\pos in {A/above left,B/above right,C/below right,M/left}
+ {\fill[rsdark] (\v) circle (1pt) node[\pos,inner sep=1.7pt] {$\v$};}
+\end{tikzpicture}

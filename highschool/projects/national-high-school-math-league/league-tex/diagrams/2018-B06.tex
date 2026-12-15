@@ -1,0 +1,17 @@
+% Exact auxiliary. Parabola y^2=2x, A=(-1/2,0),B=(-1,0),
+% K=(1,sqrt2), tangent BK: x=sqrt2*y-1.
+% Parallel line through A intersects at y=sqrt2±1, x=(3±2sqrt2)/2.
+\begin{center}\begin{tikzpicture}[scale=.82,line join=round]
+\coordinate (A) at (-.5,0);\coordinate (B) at (-1,0);
+\coordinate (K) at (1,{sqrt(2)});
+\coordinate (M) at ({(3+2*sqrt(2))/2},{sqrt(2)+1});
+\coordinate (N) at ({(3-2*sqrt(2))/2},{sqrt(2)-1});
+\draw[->] (-1.55,0)--(5.5,0) node[right]{$x$};
+\draw[->] (0,-.65)--(0,3.7) node[above]{$y$};
+\draw[very thick,domain=-1:3.1,samples=100] plot ({\x*\x/2},\x);
+\draw[thick] (B)--(K);
+\draw[thick] (A)--(M);
+\draw[thick,densely dashed] (K)--(M)--(N)--cycle;
+\foreach \q/\loc in {A/below,B/below,K/above left,M/above right,N/below right}
+ {\fill (\q) circle (1.5pt) node[\loc]{$\q$};}
+\end{tikzpicture}\end{center}

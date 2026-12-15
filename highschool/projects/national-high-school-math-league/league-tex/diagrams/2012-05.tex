@@ -1,0 +1,19 @@
+% Two regular triangular pyramids sharing one equilateral base,
+% A=(2,0,0), B=(-1,sqrt3,0), C=(-1,-sqrt3,0),
+% P=(0,0,1),Q=(0,0,-4); common sphere center (0,0,-3/2)
+% and radius 5/2. Base apothem=1, so P side/base angle=45 deg.
+% Affine screen projection (x,y,z)->(x+.36y,.35y+.65z).
+\begin{tikzpicture}[scale=.95,line join=round,line cap=round]
+\coordinate (A) at (2,0);
+\coordinate (B) at ({-1+.36*sqrt(3)},{.35*sqrt(3)});
+\coordinate (C) at ({-1-.36*sqrt(3)},{-.35*sqrt(3)});
+\coordinate (P) at (0,.65);
+\coordinate (Q) at (0,-2.6);
+\coordinate (O) at (0,-.975);
+\draw[rsdark,thick] (A)--(B)--(C)--cycle;
+\draw[rsblue,thick] (P)--(A) (P)--(B) (P)--(C);
+\draw[rsdark,thick] (Q)--(A) (Q)--(C);
+\draw[rsgray,dashed] (Q)--(B) (P)--(Q);
+\foreach \v/\pos in {A/right,B/above left,C/below left,P/above,Q/below,O/left}
+ {\fill[rsdark] (\v) circle (1.05pt) node[\pos,inner sep=1.4pt] {$\v$};}
+\end{tikzpicture}

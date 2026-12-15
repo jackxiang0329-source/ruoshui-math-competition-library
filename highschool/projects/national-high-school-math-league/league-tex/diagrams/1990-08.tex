@@ -1,0 +1,19 @@
+% Independent auxiliary swept region for t in [15,45] degrees; S1 p.27 has no printed graphic.
+% P(theta)=(sin(theta),cos(theta)), theta=2t-60 in [-30,30] degrees, A=(2,0).
+\begin{center}
+\begin{tikzpicture}[scale=1.45,line cap=round,line join=round]
+\coordinate (A) at (2,0);
+\coordinate (Pleft) at (-.5,{sqrt(3)/2});
+\coordinate (Pright) at (.5,{sqrt(3)/2});
+\fill[gray!18] (A)--(Pleft) plot[domain=-30:30,samples=80,variable=\t]
+ ({sin(\t)},{cos(\t)})--cycle;
+\draw[->] (-1.25,0)--(2.35,0) node[right] {$x$};
+\draw[->] (0,-.15)--(0,1.4) node[above] {$y$};
+\draw[very thick] (A)--(Pleft) plot[domain=-30:30,samples=80,variable=\t]
+ ({sin(\t)},{cos(\t)})--(A);
+\fill (A) circle (1pt) node[below] {$A$};
+\fill (Pleft) circle (1pt) node[above left] {$P_{15^\circ}$};
+\fill (Pright) circle (1pt) node[above right] {$P_{45^\circ}$};
+\fill (0,1) circle (.8pt);
+\end{tikzpicture}
+\end{center}

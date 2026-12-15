@@ -1,0 +1,61 @@
+% Independent exact analytic circle instance (not S2 original facsimile).
+% A,B,C lie at 110,210,330 degrees; M=270 degrees and N=40 degrees.
+% P=C+lambda(N-M), lambda=-2(C dot (N-M))/|N-M|^2.
+% I is triangle ABC's side-length-weighted incenter; T is the other
+% intersection of line PI with unit circle. Q=140 degrees.
+\begin{center}
+\begin{tikzpicture}[scale=1,line cap=round,line join=round]
+\pgfmathsetmacro{\Ax}{cos(110)} \pgfmathsetmacro{\Ay}{sin(110)}
+\pgfmathsetmacro{\Bx}{cos(210)} \pgfmathsetmacro{\By}{sin(210)}
+\pgfmathsetmacro{\Cx}{cos(330)} \pgfmathsetmacro{\Cy}{sin(330)}
+\pgfmathsetmacro{\Mx}{cos(270)} \pgfmathsetmacro{\My}{sin(270)}
+\pgfmathsetmacro{\Nx}{cos(40)} \pgfmathsetmacro{\Ny}{sin(40)}
+\pgfmathsetmacro{\Qx}{cos(140)} \pgfmathsetmacro{\Qy}{sin(140)}
+\pgfmathsetmacro{\sideA}{veclen(\Bx-\Cx,\By-\Cy)}
+\pgfmathsetmacro{\sideB}{veclen(\Cx-\Ax,\Cy-\Ay)}
+\pgfmathsetmacro{\sideC}{veclen(\Ax-\Bx,\Ay-\By)}
+\pgfmathsetmacro{\Ix}{(\sideA*\Ax+\sideB*\Bx+\sideC*\Cx)/(\sideA+\sideB+\sideC)}
+\pgfmathsetmacro{\Iy}{(\sideA*\Ay+\sideB*\By+\sideC*\Cy)/(\sideA+\sideB+\sideC)}
+\pgfmathsetmacro{\vx}{\Nx-\Mx} \pgfmathsetmacro{\vy}{\Ny-\My}
+\pgfmathsetmacro{\lam}{-2*(\Cx*\vx+\Cy*\vy)/(\vx*\vx+\vy*\vy)}
+\pgfmathsetmacro{\Px}{\Cx+\lam*\vx} \pgfmathsetmacro{\Py}{\Cy+\lam*\vy}
+\pgfmathsetmacro{\wx}{\Ix-\Px} \pgfmathsetmacro{\wy}{\Iy-\Py}
+\pgfmathsetmacro{\muPar}{-2*(\Px*\wx+\Py*\wy)/(\wx*\wx+\wy*\wy)}
+\pgfmathsetmacro{\Tx}{\Px+\muPar*\wx} \pgfmathsetmacro{\Ty}{\Py+\muPar*\wy}
+% Triangle AQC incenter I_1.
+\pgfmathsetmacro{\sAone}{veclen(\Qx-\Cx,\Qy-\Cy)}
+\pgfmathsetmacro{\sBone}{veclen(\Cx-\Ax,\Cy-\Ay)}
+\pgfmathsetmacro{\sCone}{veclen(\Ax-\Qx,\Ay-\Qy)}
+\pgfmathsetmacro{\IoneX}{(\sAone*\Ax+\sBone*\Qx+\sCone*\Cx)/(\sAone+\sBone+\sCone)}
+\pgfmathsetmacro{\IoneY}{(\sAone*\Ay+\sBone*\Qy+\sCone*\Cy)/(\sAone+\sBone+\sCone)}
+% Triangle QCB incenter I_2.
+\pgfmathsetmacro{\sAtwo}{veclen(\Cx-\Bx,\Cy-\By)}
+\pgfmathsetmacro{\sBtwo}{veclen(\Bx-\Qx,\By-\Qy)}
+\pgfmathsetmacro{\sCtwo}{veclen(\Qx-\Cx,\Qy-\Cy)}
+\pgfmathsetmacro{\ItwoX}{(\sAtwo*\Qx+\sBtwo*\Cx+\sCtwo*\Bx)/(\sAtwo+\sBtwo+\sCtwo)}
+\pgfmathsetmacro{\ItwoY}{(\sAtwo*\Qy+\sBtwo*\Cy+\sCtwo*\By)/(\sAtwo+\sBtwo+\sCtwo)}
+\coordinate (A) at ({3*\Ax},{3*\Ay});
+\coordinate (B) at ({3*\Bx},{3*\By});
+\coordinate (C) at ({3*\Cx},{3*\Cy});
+\coordinate (M) at ({3*\Mx},{3*\My});
+\coordinate (N) at ({3*\Nx},{3*\Ny});
+\coordinate (P) at ({3*\Px},{3*\Py});
+\coordinate (Q) at ({3*\Qx},{3*\Qy});
+\coordinate (T) at ({3*\Tx},{3*\Ty});
+\coordinate (I) at ({3*\Ix},{3*\Iy});
+\coordinate (Ione) at ({3*\IoneX},{3*\IoneY});
+\coordinate (Itwo) at ({3*\ItwoX},{3*\ItwoY});
+\draw[thick] (0,0) circle (3);
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw[thin] (M)--(N) (C)--(P) (P)--(T) (A)--(Q)--(B);
+\draw[densely dashed] (Q)--(Ione)--(Itwo)--(T)--cycle;
+\fill (I) circle (1.3pt) node[below right] {$I$};
+\fill (Ione) circle (1.3pt) node[right] {$I_1$};
+\fill (Itwo) circle (1.3pt) node[below] {$I_2$};
+\foreach \Pt/\position/\txt in {
+ A/above left/A,B/below left/B,C/below right/C,
+ M/below/M,N/above right/N,P/right/P,Q/above left/Q,T/above/T}
+ {\fill (\Pt) circle (1.3pt) node[\position] {$\txt$};}
+\node at (2.7,2.65) {$\Gamma$};
+\end{tikzpicture}
+\end{center}

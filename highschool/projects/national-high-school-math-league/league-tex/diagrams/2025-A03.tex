@@ -1,0 +1,20 @@
+% Confocal ellipses: x²/20+y²/25=1, x²/9+y²/14=1,
+% common foci F1=(0,-sqrt5), F2=(0,sqrt5).
+% Q=(6/sqrt5,sqrt(14/5)) on inner ellipse, with QF1-QF2=2.
+% P on ray F1Q intersecting outer ellipse:
+% P=(3.585685828003176,2.988071523335977).
+% The triangle F2PQ has perimeter 8, exactly.
+\begin{tikzpicture}[scale=.79,line cap=round,line join=round]
+\coordinate (Fone) at (0,{-sqrt(5)});
+\coordinate (Ftwo) at (0,{sqrt(5)});
+\coordinate (Q) at ({6/sqrt(5)},{sqrt(14/5)});
+\coordinate (P) at (3.585685828,2.988071523);
+\draw[->,rsgray] (-5.2,0)--(5.2,0) node[right] {$x$};
+\draw[->,rsgray] (0,-5.55)--(0,5.55) node[above] {$y$};
+\draw[rsblue,very thick] (0,0) ellipse ({sqrt(20)} and 5);
+\draw[rsdark,thick] (0,0) ellipse (3 and {sqrt(14)});
+\draw[rsblue,very thick] (Fone)--(Q)--(P)--(Ftwo)--(Q);
+\foreach \v/\n/\pos in {Fone/{F_1}/below left,Ftwo/{F_2}/left,
+ P/P/above right,Q/Q/below right}
+ {\fill[rsdark] (\v) circle (1.1pt) node[\pos,inner sep=1.5pt] {$\n$};}
+\end{tikzpicture}

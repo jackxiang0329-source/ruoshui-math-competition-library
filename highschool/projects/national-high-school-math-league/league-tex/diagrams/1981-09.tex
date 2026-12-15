@@ -1,0 +1,20 @@
+% A unit circle (drawn at radius 2 for legibility); two exactly parallel 45-degree chords.
+% For each chord y=x-t, the circle intersections solve 2x^2-2tx+t^2=4.
+\begin{tikzpicture}[scale=1.1,line cap=round,line join=round]
+\pgfmathsetmacro{\firstx}{-.65}
+\pgfmathsetmacro{\secondx}{.55}
+\coordinate (O) at (0,0);
+\coordinate (A) at (-2,0); \coordinate (B) at (2,0);
+\coordinate (P) at (\firstx,0); \coordinate (Q) at (\secondx,0);
+\coordinate (C) at ({(\firstx+sqrt(8-\firstx*\firstx))/2},{(-\firstx+sqrt(8-\firstx*\firstx))/2});
+\coordinate (D) at ({(\firstx-sqrt(8-\firstx*\firstx))/2},{(-\firstx-sqrt(8-\firstx*\firstx))/2});
+\coordinate (E) at ({(\secondx+sqrt(8-\secondx*\secondx))/2},{(-\secondx+sqrt(8-\secondx*\secondx))/2});
+\coordinate (F) at ({(\secondx-sqrt(8-\secondx*\secondx))/2},{(-\secondx-sqrt(8-\secondx*\secondx))/2});
+\draw[rsblue,thick] (O) circle (2);
+\draw[rsgray] (A)--(B);
+\draw[rsdark,very thick] (C)--(D) (E)--(F);
+\foreach \v/\pos in {A/left,B/right,O/below,P/below left,Q/below right,
+ C/above right,D/below left,E/above left,F/below right}
+ {\fill[rsdark] (\v) circle (1pt) node[\pos,inner sep=2pt] {$\v$};}
+\node[rsgray,above] at (0,2.15) {$CD\parallel EF$};
+\end{tikzpicture}

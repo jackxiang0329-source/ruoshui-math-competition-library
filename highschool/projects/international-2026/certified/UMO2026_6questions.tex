@@ -1,0 +1,108 @@
+\documentclass[UTF8,12pt,a4paper,fontset=none]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,geometry,xurl,hyperref,xcolor,tikz,enumitem,fancyhdr,needspace,microtype}
+\usetikzlibrary{arrows.meta,calc,shapes.geometric}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\geometry{left=24mm,right=24mm,top=23mm,bottom=23mm}
+\linespread{1.22}
+\definecolor{navy}{HTML}{213A59}
+\definecolor{muted}{HTML}{5A6676}
+\definecolor{orangecube}{HTML}{E98A19}
+\hypersetup{colorlinks=true,urlcolor=navy,linkcolor=navy,pdftitle={2026 UMO 犹他数学奥林匹克六题中文译卷},pdfauthor={中文试题整理与独立翻译}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize UMO 2026 · 中文译卷}\fancyhead[R]{\footnotesize 非官方学习译本 · 6题}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{2em}\setlength{\parskip}{5pt}
+\setlist[enumerate,1]{label=\textbf{第\arabic*题.},leftmargin=*,itemsep=14pt,parsep=2pt,topsep=6pt}
+\setlist[enumerate,2]{label=（\arabic*）,leftmargin=2.5em,itemsep=3pt,topsep=4pt}
+\newcommand{\examhead}[3]{\section*{#1}\noindent\textcolor{muted}{#2}\\\noindent\textbf{官方试题：}\href{#3}{点击查看原卷 PDF}\\[4pt]}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 2026 美国犹他数学奥林匹克（UMO）}\par
+{\large 4 月 11 日正式试题｜6 题中文译录}\par
+{\small Utah Mathematical Olympiad Committee 发布｜非官方中文改编}
+\end{center}
+\noindent\rule{\linewidth}{.5pt}\par
+\small\noindent 原卷：\url{https://utahmath.org/doc/2026UtahMathOlympiad.pdf}。\par
+许可：主办方允许\textbf{署名、非商业教育用途}传播，禁止商业使用；\url{https://utahmath.org/problems/}。本文件保留原6题的题号、数学条件及3组非官方TikZ示意图。\normalsize
+\medskip
+\examhead{正式试卷｜2026 美国犹他数学奥林匹克（UMO）}{Utah Mathematical Olympiad 2026 \quad · \quad 比赛日期：2026 年 4 月 11 日 \quad · \quad 6 道题}{https://utahmath.org/doc/2026UtahMathOlympiad.pdf}
+\begin{enumerate}
+\item 求所有整数有序对 $(n,k)$，满足 $n\ge0$、$1\le k\le10$，且
+\[
+ n!+1=(kn+1)^2.
+\]
+要求给出证明。
+\item 詹姆斯（James）在院子里追赶自己的狗布鲁图斯（Brutus）。院子由一个 $N\times N$ 的格点网组成。詹姆斯从左上角的格点出发，而布鲁图斯随机选取一个\textbf{不同于詹姆斯起点}的格点作为起点。每一回合先由布鲁图斯移动一步，它只能沿水平或竖直方向移动到一个相邻格点；随后詹姆斯移动一步，可以沿水平、竖直或对角线方向移动到一个相邻格点，如下图所示。二者始终不得离开院子。\\
+\begin{center}
+\begin{tikzpicture}[scale=.69,>=Stealth]
+\begin{scope}
+\foreach \x in {-1,0,1}{\foreach \y in {-1,0,1}{\fill (\x,\y) circle(2pt);}}
+\foreach \a in {0,90,180,270}{\draw[-{Stealth[length=2.8mm]},very thick,green!55!black] (0,0)--(\a:0.95);}
+\node at (0,-1.48){\small 布鲁图斯：四向移动};
+\end{scope}
+\begin{scope}[xshift=6cm]
+\foreach \x in {-1,0,1}{\foreach \y in {-1,0,1}{\fill (\x,\y) circle(2pt);}}
+\foreach \a in {0,45,90,135,180,225,270,315}{\draw[-{Stealth[length=2.5mm]},very thick,red!75!black] (0,0)--(\a:{(mod(\a,90)==0)?0.95:1.3});}
+\node at (0,-1.48){\small 詹姆斯：八向移动};
+\end{scope}
+\end{tikzpicture}\\[-2pt]
+{\footnotesize\color{muted}图 2. 从内部格点出发的合法移动方向（位于边界时不能出界）。}
+\end{center}
+一旦两者在任意时刻占据同一个格点，詹姆斯就抓住了布鲁图斯。假定布鲁图斯总是采用最优策略来尽可能\textbf{推迟}被抓住，而詹姆斯总是采用最优策略来尽可能\textbf{尽早}抓住它。求詹姆斯抓住布鲁图斯所需\textbf{移动步数}的期望值。
+\item 将若干个\textbf{橙色单位立方体}放在一个 $3\times3\times3$ 的立方体格架中。要求从\textbf{正面、上方、左侧}观察时，所得正交投影分别与下图的三幅图一致。\\
+\begin{center}
+\begin{tikzpicture}[scale=.70]
+\foreach \shift/\head/\left/\right/\top/\bottom in {0/正视图/左侧/右侧/上方/下方,4.15/俯视图/左侧/右侧/后方/前方,8.3/左视图/后方/前方/上方/下方}{
+\begin{scope}[xshift=\shift cm]
+\foreach \x in {0,1,2}{\foreach \y in {0,1,2}{\ifnum\x<\y\else\fill[orangecube] (\x,\y) rectangle ++(1,1);\fi\draw[black!65,thin] (\x,\y) rectangle ++(1,1);}}
+\node[font=\scriptsize,above] at (1.5,3.25){\top};
+\node[font=\scriptsize,below] at (1.5,-.26){\bottom};
+\node[font=\scriptsize,rotate=90] at (-.27,1.5){\left};
+\node[font=\scriptsize,rotate=270] at (3.27,1.5){\right};
+\node[font=\small] at (1.5,-1.05){\head};
+\end{scope}
+}
+\end{tikzpicture}\\[-2pt]
+{\footnotesize\color{muted}图 3. 三个方向的投影；橙色区域表示从该方向看到立方体。}
+\end{center}
+不要求这些小立方体受重力支撑，因此它们可以悬浮在空中。问：符合条件的立方体放置方式一共有多少种？
+\item 设 $a_0,a_1,a_2,a_3,\ldots$ 是一个严格递增的非负整数序列。若每个非负整数 $n$ 都可以表示成
+\[
+ n=a_i+a_j
+\]
+其中 $i,j$ 可相同，则称该序列具有\textbf{二数和性质}。例如 $0,1,3,5,7,\ldots$（之后依次为所有奇数）具有此性质。证明或举反例否定以下断言：若序列 $a_0,a_1,a_2,\ldots$ 具有二数和性质，那么存在常数 $K$，使对每个 $i$ 都有
+\[
+ a_i\le Ki.
+\]
+\item 菲奥娜（Fiona）站在一片大沼泽中的树桩上，拿着 $2n$ 根\textbf{长度两两不同}的直木头。起初她可面向任意方向，然后将以下四步动作重复 $n$ 次：
+\begin{enumerate}
+\item 转身，面向\textbf{背离树桩中心}的方向；
+\item 在脚下沿正前方放下一根木头，走到木头另一端；
+\item 向左转 $90^\circ$；
+\item 从当前位置沿正前方再放下一根新木头，并走到它的另一端。
+\end{enumerate}
+应当按照什么顺序放下这些木头，才能在全部木头放完后使她距离树桩\textbf{尽可能远}？求出一切使最终距离达到最大值的排列。\\
+例如，若木头长度满足 $x_1<x_2<\cdots<x_{2n}$，而她按长度从短到长放下木头，对应排列为 $(x_1,x_2,\ldots,x_{2n})$。下面给出 $n=2$ 时的一条示意路径：\\
+\begin{center}
+\begin{tikzpicture}[scale=.87,>=Stealth]
+\draw[fill=brown!30,draw=brown!70!black] (0,0) circle(.28);
+\fill (0,0) circle(1.8pt);
+\draw[line width=1pt] (0,0)--(2,1)--(1.2,2.6)--(1.66,3.59)--(.56,4.1);
+\draw[densely dashed,gray] (0,0)--(1.2,2.6);
+\node[below,font=\scriptsize] at (0,-.3){树桩};
+\fill (.56,4.1) circle (2pt);\node[above,font=\scriptsize] at (.56,4.1){终点};
+\end{tikzpicture}\\[-1pt]
+{\footnotesize\color{muted}图 4. $n=2$ 时的路径示意，重绘仅用于说明移动规则。}
+\end{center}
+\needspace{13\baselineskip}\item 四个\textbf{互不相同}的圆 $\omega_1,\omega_2,\omega_3,\omega_4$ 中，每个圆都与其余三个圆相切。设 $O_i$ 为 $\omega_i$ 的圆心。存在唯一的点 $P_1\ne O_1$，使得 $P_1$ 在圆 $\omega_2,\omega_3,\omega_4$ 的外部，且 $P_1$ 对这三个圆的\textbf{幂}相等。类似地定义 $P_2,P_3,P_4$：对于每个 $i$，点 $P_i\ne O_i$ 在所有 $\omega_j\,(j\ne i)$ 的外部，并且它对这些圆的幂都相等。\\
+证明：由 $i,j\in\{1,2,3,4\}$ 所确定的 $16$ 条直线 $\overleftrightarrow{O_iP_j}$ 可以划分为四个集合 $S_1,S_2,S_3,S_4$，使得对于每个 $k$：
+\begin{enumerate}
+\item $S_k$ 中的全部直线或者\textbf{共点}，或者\textbf{相互平行}；
+\item 八个点 $O_1,O_2,O_3,O_4,P_1,P_2,P_3,P_4$ 都位于 $S_k$ 中各条直线的并集上。
+\end{enumerate}
+\textbf{圆幂说明：}若点 $Z$ 位于圆 $\omega$ 的外部，直线 $ZAB$ 与 $\omega$ 交于 $A,B$，则 $ZA\cdot ZB$ 称为点 $Z$ 关于圆 $\omega$ 的幂；它仅取决于 $Z$ 与 $\omega$，不随割线改变。例如，若 $Z,C,D$ 共线且 $C,D\in\omega$，则 $ZC\cdot ZD=ZA\cdot ZB$。
+\end{enumerate}
+
+\section*{说明与复核范围}
+本译本根据 UMO 组委会 2026 年 4 月 11 日官方两页 PDF 翻译整理。\textbf{仅题干，不包含答案、提示或题解}。图示为根据官方空间结构及箭头方向重新绘制的数学示意（非原始图片）。原作者保留版权，中文文字与插图为学习用途改编，非官方认可版本。
+\end{document}

@@ -1,0 +1,24 @@
+% Exact cyclic quadrilateral on the unit circle, doubled for display:
+% A=(1,0), B=(0,1), C=(-1,0), D=(3/5,-4/5), P=(1/3,0).
+% The circumcenters of ABP,BCP,CDP,DAP respectively are
+% (2/3,2/3),(-1/3,1/3),(-1/3,-2/3),(2/3,-1/3).
+% The line O1O3 meets O2O4 and OP at (1/6,0).
+\begin{tikzpicture}[scale=1.14,line cap=round,line join=round]
+\coordinate (O) at (0,0);
+\coordinate (A) at (2,0); \coordinate (B) at (0,2);
+\coordinate (C) at (-2,0); \coordinate (D) at ({6/5},{-8/5});
+\coordinate (P) at ({2/3},0);
+\coordinate (Oone) at ({4/3},{4/3});
+\coordinate (Otwo) at ({-2/3},{2/3});
+\coordinate (Othree) at ({-2/3},{-4/3});
+\coordinate (Ofour) at ({4/3},{-2/3});
+\draw[rsblue,thick] (O) circle (2);
+\draw[rsdark,thick] (A)--(B)--(C)--(D)--cycle;
+\draw[rsgray] (A)--(C) (B)--(D);
+\draw[rsblue,thick,dashed] (Oone)--(Othree) (Otwo)--(Ofour) (O)--(P);
+\foreach \v/\pos in {A/right,B/above,C/left,D/below right,P/below,O/below left}
+ {\fill[rsdark] (\v) circle (.9pt) node[\pos,inner sep=2pt] {$\v$};}
+\foreach \v/\txt/\pos in {Oone/{O_1}/above right,Otwo/{O_2}/above left,
+ Othree/{O_3}/below left,Ofour/{O_4}/below right}
+ {\fill[rsblue] (\v) circle (1.2pt) node[\pos,inner sep=2pt] {$\txt$};}
+\end{tikzpicture}

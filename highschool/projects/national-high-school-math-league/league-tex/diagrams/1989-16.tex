@@ -1,0 +1,16 @@
+% Exact cyclic triangle example: A=(0,0),B=(4,0),C=(1,2).
+% O=(2,1/4), radius sqrt(65)/4. Exterior A-bisector meets the circle
+% at E=((4-sqrt5)/2, -(1+sqrt5)*(4-sqrt5)/4); F is its foot on AB.
+\begin{tikzpicture}[scale=1.05,line join=round,line cap=round]
+\coordinate (O) at (2,.25);
+\coordinate (A) at (0,0);\coordinate (B) at (4,0);\coordinate (C) at (1,2);
+\coordinate (F) at ({(4-sqrt(5))/2},0);
+\coordinate (E) at ({(4-sqrt(5))/2},{-(1+sqrt(5))*(4-sqrt(5))/4});
+\draw[rsblue,thick] (O) circle ({sqrt(65)/4});
+\draw[rsdark,very thick] (A)--(B)--(C)--cycle;
+\draw[rsgray,dashed] (A)--(E);
+\draw[rsdark,thick] (E)--(F);
+\foreach \v/\pos in {A/left,B/right,C/above,E/below,F/above right,O/above right}
+ {\fill[rsdark] (\v) circle (1pt) node[\pos,inner sep=2pt] {$\v$};}
+\draw[rsgray] ($(F)+(-.12,0)$)--($(F)+(-.12,-.12)$)--($(F)+(0,-.12)$);
+\end{tikzpicture}

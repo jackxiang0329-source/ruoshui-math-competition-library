@@ -1,0 +1,18 @@
+% True 3D model: P=(0,0,3), O=(0,0,0), A=(0,2,0),
+% B=(-2,-1,0),C=(2,-1,0), M=(0,0,3/2).
+% The plane through A,M parallel to BC meets PB,PC at E,F, each
+% at fraction 2/5 from P. Section AEF contains M.
+% Affine screen projection (x,y,z)->(x+.4y,.35y+.8z).
+\begin{tikzpicture}[scale=1.18,line cap=round,line join=round]
+\coordinate (A) at (.8,.7); \coordinate (B) at (-2.4,-.35);
+\coordinate (C) at (1.6,-.35); \coordinate (P) at (0,2.4);
+\coordinate (O) at (0,0); \coordinate (M) at (0,1.2);
+\coordinate (E) at (-.96,1.30); \coordinate (F) at (.64,1.30);
+\fill[rsblue!16] (A)--(E)--(F)--cycle;
+\draw[rsdark,very thick] (P)--(A)--(B)--(P)--(C)--(A);
+\draw[rsgray,dashed] (B)--(C) (P)--(O);
+\draw[rsblue,very thick] (A)--(E)--(F)--cycle;
+\draw[rsgray,thick,dashed] (A)--(M);
+\foreach \v/\pos in {A/right,B/below left,C/below right,P/above,O/below,M/left}
+ {\fill[rsdark] (\v) circle (1pt) node[\pos,inner sep=2pt] {$\v$};}
+\end{tikzpicture}

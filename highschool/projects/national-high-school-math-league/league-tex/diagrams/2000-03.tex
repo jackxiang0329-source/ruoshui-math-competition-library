@@ -1,0 +1,12 @@
+% Independent exact example. A=(-1,0), B=(2,sqrt3), C=(2,-sqrt3).
+% B,C on x^2-y^2=1, AB=BC=CA=2sqrt3.
+\begin{center}\begin{tikzpicture}[scale=.89,line join=round]
+\draw[->] (-3.35,0)--(3.45,0) node[right]{$x$};
+\draw[->] (0,-2.9)--(0,2.95) node[above]{$y$};
+\draw[thick,domain=-2.75:2.75,samples=75] plot ({sqrt(1+\x*\x)},\x)
+ plot ({-sqrt(1+\x*\x)},\x);
+\coordinate (A) at (-1,0);
+\coordinate (B) at (2,{sqrt(3)});\coordinate (C) at (2,{-sqrt(3)});
+\draw[very thick] (A)--(B)--(C)--cycle;
+\foreach \n/\loc in {A/left,B/above right,C/below right}{\fill (\n) circle (1.7pt) node[\loc]{$\n$};}
+\end{tikzpicture}\end{center}

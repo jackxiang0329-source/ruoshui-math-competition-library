@@ -1,0 +1,20 @@
+% Hyperbola x²-y²/3=1, F1=(-2,0),F2=(2,0).
+% P=(2,3) satisfies F1F2 dot F1P=4*4=16.
+% Other intersection of F1P with hyperbola Q=(-14/13,9/13).
+\begin{tikzpicture}[scale=.82,line cap=round,line join=round]
+\coordinate (Fone) at (-2,0);\coordinate (Ftwo) at (2,0);
+\coordinate (P) at (2,3);\coordinate (Q) at ({-14/13},{9/13});
+\draw[->,rsgray] (-3.4,0)--(3.6,0) node[right] {$x$};
+\draw[->,rsgray] (0,-3.4)--(0,3.7) node[above] {$y$};
+\foreach \sx in {-1,1}{
+ \foreach \sy in {-1,1}{
+  \draw[rsblue,thick,domain=1.01:2.65,samples=85,variable=\t]
+   plot ({\sx*\t},{\sy*sqrt(3*(\t*\t-1))});
+ }
+}
+\draw[rsdark,very thick] (Fone)--(P);
+\draw[rsgray,dashed] (Fone)--(Ftwo);
+\foreach \v/\n/\pos in {Fone/{F_1}/below left,Ftwo/{F_2}/below right,
+ P/P/above right,Q/Q/above left}
+ {\fill[rsdark] (\v) circle (1pt) node[\pos,inner sep=1.5pt] {$\n$};}
+\end{tikzpicture}

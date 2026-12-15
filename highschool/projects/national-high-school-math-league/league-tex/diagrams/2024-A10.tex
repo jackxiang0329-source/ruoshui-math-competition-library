@@ -1,0 +1,21 @@
+% One valid 'good circle' with center (0,2), radius sqrt3:
+% x²+(y-2)²=3. Substituting x²-y²=1 gives 2(y-1)²=0;
+% the circle touches both hyperbola branches at (±sqrt2,1).
+% The right vertex of the hyperbola is A=(1,0).
+\begin{tikzpicture}[scale=.93,line cap=round,line join=round]
+\coordinate (O) at (0,2);\coordinate (A) at (1,0);
+\coordinate (U) at ({sqrt(2)},1);
+\coordinate (V) at ({-sqrt(2)},1);
+\draw[->,rsgray] (-3.4,0)--(3.4,0) node[right] {$x$};
+\draw[->,rsgray] (0,-2.4)--(0,4.25) node[above] {$y$};
+\foreach \sx in {-1,1}{
+ \foreach \sy in {-1,1}{
+  \draw[rsdark,thick,domain=1.01:2.75,samples=90,variable=\t]
+   plot ({\sx*\t},{\sy*sqrt(\t*\t-1)});
+ }
+}
+\draw[rsblue,very thick] (O) circle ({sqrt(3)});
+\draw[rsgray,dashed] (O)--(U) (O)--(V);
+\foreach \v/\pos in {O/above,A/below right,U/right,V/left}
+ {\fill[rsdark] (\v) circle (1pt) node[\pos,inner sep=1.5pt] {$\v$};}
+\end{tikzpicture}

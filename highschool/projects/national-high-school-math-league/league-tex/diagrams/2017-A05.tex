@@ -1,0 +1,15 @@
+% A plane through AB and T=midpoint(PC) bisects tetrahedron PABC
+% by equal heights/volumes relative to the shared ABT section.
+% This is an affine projection of the 3D configuration, not metric scale.
+\begin{tikzpicture}[scale=.95,line cap=round,line join=round]
+\coordinate (A) at (-2,-.6);\coordinate (B) at (2,-.6);
+\coordinate (C) at (.4,.4);\coordinate (P) at (0,2.55);
+\coordinate (T) at ($(P)!.5!(C)$);
+\fill[rsblue!13] (A)--(B)--(T)--cycle;
+\draw[rsdark,very thick] (P)--(A)--(B)--(P)--(C);
+\draw[rsgray,dashed] (A)--(C)--(B);
+\draw[rsblue,very thick] (A)--(T)--(B);
+\foreach \v/\pos in {A/left,B/right,C/below right,P/above,T/right}
+ {\fill[rsdark] (\v) circle (1pt) node[\pos,inner sep=1.6pt] {$\v$};}
+\node[rsgray,below] at (0,-.73) {$\alpha$ 过 $AB$};
+\end{tikzpicture}

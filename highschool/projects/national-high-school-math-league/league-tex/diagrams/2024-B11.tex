@@ -1,0 +1,22 @@
+% Two 'good circles' centered at (0,±sqrt2), both radius sqrt2,
+% externally tangent at P=(0,0); d=2sqrt2. Their respective
+% tangencies with x²-y²=1 are (±sqrt(3/2),±1/sqrt2).
+\begin{tikzpicture}[scale=.83,line cap=round,line join=round]
+\coordinate (Oone) at (0,{sqrt(2)});
+\coordinate (Otwo) at (0,{-sqrt(2)});
+\coordinate (P) at (0,0);
+\draw[->,rsgray] (-3.35,0)--(3.35,0) node[right] {$x$};
+\draw[->,rsgray] (0,-3.55)--(0,3.55) node[above] {$y$};
+\foreach \sx in {-1,1}{
+ \foreach \sy in {-1,1}{
+  \draw[rsgray,thick,domain=1.01:2.6,samples=80,variable=\t]
+    plot ({\sx*\t},{\sy*sqrt(\t*\t-1)});
+ }
+}
+\draw[rsblue,very thick] (Oone) circle ({sqrt(2)});
+\draw[rsdark,very thick] (Otwo) circle ({sqrt(2)});
+\draw[rsblue,dashed] (Oone)--(Otwo);
+\fill[rsdark] (P) circle (1.4pt) node[right] {$P$};
+\fill[rsdark] (Oone) circle (1pt) node[above left] {$O_1$};
+\fill[rsdark] (Otwo) circle (1pt) node[below left] {$O_2$};
+\end{tikzpicture}

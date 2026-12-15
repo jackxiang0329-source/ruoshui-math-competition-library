@@ -1,0 +1,26 @@
+% B=(0,0), C=(7,0), D=(4,0), A=(16/7,24sqrt5/7).
+% BD=4, CD=3, AB=8, AC=9.
+% Ellipse with foci A,D and major axis 12 contains both B,C:
+% AB+BD=AC+CD=12. Its center and axis are computed exactly.
+\begin{tikzpicture}[scale=.55,line cap=round,line join=round]
+\pgfmathsetmacro{\ax}{16/7}
+\pgfmathsetmacro{\ay}{24*sqrt(5)/7}
+\pgfmathsetmacro{\dx}{4-\ax}
+\pgfmathsetmacro{\dy}{-\ay}
+\pgfmathsetmacro{\dd}{sqrt(\dx*\dx+\dy*\dy)}
+\pgfmathsetmacro{\ux}{\dx/\dd}
+\pgfmathsetmacro{\uy}{\dy/\dd}
+\pgfmathsetmacro{\semiB}{sqrt(36-\dd*\dd/4)}
+\pgfmathsetmacro{\cx}{(\ax+4)/2}
+\pgfmathsetmacro{\cy}{\ay/2}
+\coordinate (A) at (\ax,\ay);
+\coordinate (B) at (0,0);\coordinate (C) at (7,0);
+\coordinate (D) at (4,0);
+\draw[rsblue,very thick,domain=0:360,samples=160,variable=\t]
+  plot ({\cx+6*cos(\t)*\ux-\semiB*sin(\t)*\uy},
+        {\cy+6*cos(\t)*\uy+\semiB*sin(\t)*\ux});
+\draw[rsdark,thick] (A)--(B)--(C)--cycle;
+\draw[rsgray,dashed] (A)--(D);
+\foreach \v/\pos in {A/above,B/below left,C/below right,D/below}
+ {\fill[rsdark] (\v) circle (1.15pt) node[\pos,inner sep=1.5pt] {$\v$};}
+\end{tikzpicture}

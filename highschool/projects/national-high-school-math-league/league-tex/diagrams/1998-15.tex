@@ -1,0 +1,17 @@
+% Example p=2, A=(3,1), B=(-3,0), M=(4,4), y^2=4x.
+% Exact second intersections: M1=(16/9,-8/3), M2=(9/4,3).
+\begin{tikzpicture}[scale=.80,line join=round,line cap=round]
+\coordinate (A) at (3,1);\coordinate (B) at (-3,0);
+\coordinate (M) at (4,4);\coordinate (Mone) at ({16/9},{-8/3});
+\coordinate (Mtwo) at ({9/4},3);
+\draw[->,rsgray] (-3.5,0)--(5.8,0) node[right] {$x$};
+\draw[->,rsgray] (0,-3.0)--(0,4.5) node[above] {$y$};
+\draw[rsblue,very thick,domain=-3:4.3,samples=90,variable=\t]
+ plot ({\t*\t/4},{\t});
+\draw[rsdark,thick] (Mone)--(M) (B)--(M);
+\draw[rsblue!65!black,dashed] (Mone)--(Mtwo);
+\foreach \v/\pos in {A/right,B/below,M/above right,
+ Mone/below right,Mtwo/above left}
+ {\fill[rsdark] (\v) circle (1pt) node[\pos,inner sep=1.5pt] {$\v$};}
+\node[rsgray,above left] at (1.2,3.4) {$y^2=4x$};
+\end{tikzpicture}

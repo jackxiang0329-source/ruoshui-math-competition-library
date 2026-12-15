@@ -1,0 +1,33 @@
+\begin{tikzpicture}[line cap=round,line join=round,x=.76cm,y=.76cm,every node/.style={font=\footnotesize}]
+\coordinate (A) at (-3.585661,1.772861);
+\coordinate (B) at (3.683873,1.558551);
+\coordinate (C) at (3.855723,-1.064613);
+\coordinate (D) at (1.447344,-3.728967);
+\coordinate (P) at (2.752290,-0.643863);
+\coordinate (Q) at (1.061929,-1.699858);
+\coordinate (O) at (0.000000,0.000000);
+\coordinate (U) at (0.052951,1.796140);
+\coordinate (V) at (2.699339,-2.440002);
+\coordinate (T1) at (0.929473,-1.487832);
+\coordinate (T2) at (1.141500,-1.355375);
+\coordinate (T3) at (1.273956,-1.567402);
+
+% 两辅助圆分别过 A,B,P 与 C,D,P；Q 为二者除 P 外的交点。
+\begin{scope}
+ \clip (-4.8,-4.6) rectangle (4.9,4.65);
+ \draw[ElegantGold!72,dashed,line width=.8pt] (U) circle (3.638687);
+ \draw[cmohidden,draw=teal!60!black] (V) circle (1.796920);
+\end{scope}
+\draw[cmoedge] (O) circle (4);
+\fill[ElegantBlue!6] (A)--(B)--(C)--(D)--cycle;
+\draw[cmoedge] (A)--(B)--(C)--(D)--cycle;
+\draw[cmoaux] (A)--(C) (B)--(D);
+\draw[cmomain] (Q)--(P);
+\draw[cmodashed] (Q)--(O);
+\draw[ElegantGold,line width=.8pt] (T1)--(T2)--(T3);
+\foreach \p in {A,B,C,D,P,Q,O}{\path (\p) node[cmovertex] {}; }
+\node[cmolabel,above left] at (A) {$A$};\node[cmolabel,above right] at (B) {$B$};
+\node[cmolabel,right] at (C) {$C$};\node[cmolabel,below] at (D) {$D$};
+\node[cmolabel,above right] at (P) {$P$};\node[cmolabel,below left] at (Q) {$Q$};
+\node[cmolabel,left] at (O) {$O$};
+\end{tikzpicture}

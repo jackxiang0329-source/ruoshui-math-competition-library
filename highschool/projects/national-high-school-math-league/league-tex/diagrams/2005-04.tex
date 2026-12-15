@@ -1,0 +1,20 @@
+% Independent exact coordinate section: cube [0,1]^3, AC=(1,1,0), alpha: x+y=1.
+% Intersects all six cube faces, section is the rectangle B-D-D'-B'.
+\begin{center}
+\begin{tikzpicture}[scale=.95,line join=round]
+\coordinate (A) at (0,0);\coordinate (B) at (3,0);
+\coordinate (C) at (4.2,1.5);\coordinate (D) at (1.2,1.5);
+\coordinate (Aa) at (0,2.8);\coordinate (Bb) at (3,2.8);
+\coordinate (Cc) at (4.2,4.3);\coordinate (Dd) at (1.2,4.3);
+\fill[black!15] (B)--(D)--(Dd)--(Bb)--cycle;
+\draw[densely dashed] (A)--(D)--(C) (D)--(Dd) (A)--(C);
+\draw[thick] (A)--(B)--(C)--(Cc)--(Bb)--(Aa)--cycle
+  (Aa)--(Dd)--(Cc) (B)--(Bb);
+\draw[very thick] (B)--(D)--(Dd)--(Bb)--cycle;
+\foreach \Pt/\position/\txt in {
+ A/below/A,B/below/B,C/right/C,D/left/D,
+ Aa/left/{A'},Bb/right/{B'},Cc/right/{C'},Dd/above/{D'}}
+ {\fill (\Pt) circle (1.3pt) node[\position] {$\txt$};}
+\node at (2.15,2.3) {$\alpha$};
+\end{tikzpicture}
+\end{center}

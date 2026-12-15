@@ -1,0 +1,18 @@
+% Exact quadrilateral base:
+% A=(0,sqrt(2/3),0),B=(2/sqrt3,0,0),
+% C=(0,-sqrt(2/3),0),D=(-1/sqrt3,0,0).
+% AB=BC=sqrt2, AD=CD=1; P=(1/(2sqrt3),0,1/2).
+% PA=PB=PC=PD=1. Project (x,y,z)->(x+.3y,.6y+2z).
+\begin{tikzpicture}[scale=1.35,line cap=round,line join=round]
+\coordinate (A) at ({.3*sqrt(2/3)},{.6*sqrt(2/3)});
+\coordinate (B) at ({2/sqrt(3)},0);
+\coordinate (C) at ({-.3*sqrt(2/3)},{-.6*sqrt(2/3)});
+\coordinate (D) at ({-1/sqrt(3)},0);
+\coordinate (P) at ({1/(2*sqrt(3))},1);
+\fill[rsblue!11] (A)--(B)--(C)--(D)--cycle;
+\draw[rsdark,thick] (A)--(B)--(C)--(D)--cycle;
+\draw[rsblue,thick] (P)--(A) (P)--(B) (P)--(C);
+\draw[rsgray,dashed] (P)--(D);
+\foreach \v/\pos in {A/left,B/right,C/below,D/left,P/above}
+ {\fill[rsdark] (\v) circle (1pt) node[\pos,inner sep=1.5pt] {$\v$};}
+\end{tikzpicture}

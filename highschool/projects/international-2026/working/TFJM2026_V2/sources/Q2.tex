@@ -1,0 +1,71 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,tikz,enumitem,xcolor,hyperref,caption}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}{\LARGE\bfseries 2026年第16届法国青年数学家竞赛 TFJM²}\\[5pt]{\Large 第2题：磨坊游戏（Jeu du Moulin）}\\[4pt]\small 官方V2（2026年1月8日）\quad 原卷印刷第3—4页\end{center}
+阿尔方斯（Alphonse）和贝阿特丽丝（Béatrice）对磨坊游戏的棋盘（见图3）产生了兴趣。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.73, every node/.style={circle,draw,fill=white,inner sep=1.5pt}]
+% 三个同心正方形与四条连接中点的直线；所有24个交点均为原图棋点。
+\foreach \r in {1,2,3}{\draw (-\r,-\r) rectangle (\r,\r);}
+\draw (0,3)--(0,1) (0,-3)--(0,-1) (-3,0)--(-1,0) (3,0)--(1,0);
+\foreach \r in {1,2,3}{\foreach \x/\y in {-1/-1,-1/1,1/-1,1/1}{\node at ({\x*\r},{\y*\r}) {}; }\node at (0,\r) {};\node at (0,-\r) {};\node at (\r,0) {};\node at (-\r,0) {};}
+\end{tikzpicture}
+\caption*{图3：经典磨坊游戏棋盘（TikZ重绘）。}\end{figure}
+他们发现，这是一种由点和直线线段（下称“棒”）构成的几何图形，满足：
+\begin{enumerate}[label=\alph*)]
+\item 每根棒恰好包含3个点；
+\item 每个点恰好属于2根棒；
+\item 若两根棒相交，则它们不共线。
+\end{enumerate}
+他们想知道是否还存在满足上述性质的其他图形，并将其称为\textbf{磨坊图形}。对给定的磨坊图形，以 $p$ 表示其中点的总数。
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em]
+\item 使得存在一个具有 $p$ 个点的磨坊图形的最小 $p$ 是多少？
+\end{enumerate}
+如果沿着棒可以从一个点到达任意其他点，则称该磨坊图形是\textbf{连通的}。
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=2]
+\item 确定所有满足下述条件的 $p\in\mathbb N^*$：存在一个具有 $p$ 个点的连通磨坊图形。
+\end{enumerate}
+贝阿特丽丝指出，在经典磨坊游戏中，一根棒上的3个点恰好是它的两个端点与中点。
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=3]
+\item 加入这一限制，重新回答上一问。
+\end{enumerate}
+现在恢复原来的条件a)、b)、c)。阿尔方斯发现，有些看起来不同的图形实际上不会改变游戏：如果两个图形的点之间存在一个保持各根棒的对应关系的双射，就称这两个图形\textbf{相似}。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.80,line width=.65pt]
+% Official printed p.4 fig.4: 24 nodes and 16 straight sticks.
+% Exact geometric collinearity (round122): L-Mone-Mtwo; Mtwo-Mthree-T;
+% T-Mfour-R; L-H-R; each vertical stick passes through exactly 3 aligned nodes.
+\foreach \shift in {0,2.25,4.5}{%
+ \begin{scope}[yshift=\shift cm]
+  \coordinate (L) at (0,0);
+  \coordinate (Mone) at (.85,.4375);
+  \coordinate (H) at (1.275,0);
+  \coordinate (Mtwo) at (1.70,.875);
+  \coordinate (Mthree) at (2.125,1.2875);
+  \coordinate (T) at (2.55,1.70);
+  \coordinate (Mfour) at (2.975,.85);
+  \coordinate (R) at (3.40,0);
+  \draw (L)--(Mtwo)--(T)--(R)--(L);
+  \foreach \point in {L,Mone,H,Mtwo,Mthree,T,Mfour,R}{\filldraw[fill=black] (\point) circle (2.6pt);}
+ \end{scope}}
+\foreach \x/\y in {.85/.4375,1.275/0,2.125/1.2875,2.975/.85}{%
+  \draw (\x,\y)--(\x,\y+4.5);}
+\end{tikzpicture}
+\caption*{图4：与经典棋盘相似的磨坊图形（官方V2第4页）。依原图重绘24个节点、16根直棒及它们的关联关系；绘图比例不作为附加条件。}\end{figure}
+例如，图4所示的磨坊图形与图3的经典棋盘相似。
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=4]
+\item 将相似图形视为同一个图形，具有 $p$ 个点的磨坊图形有多少种？
+\end{enumerate}
+贝阿特丽丝提议改变条件：现在要求每根棒上恰好有 $k$ 个点（$k\ge 3$），并且每个点恰好属于 $\ell$ 根棒（$\ell\ge 2$）。
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.4em,start=5]
+\item 在这一新条件下，重新回答第2问和第4问。
+\end{enumerate}
+\textbf{补充问题：}提出并研究其他可能的研究方向。
+\vspace{7pt}\hrule\vspace{5pt}
+{\footnotesize\noindent 原文：\url{https://tfjm.org/wp-content/uploads/2026/01/index.pdf}；官方V2第3—4页，图3、图4。\par\noindent 版权所有：TFJM²题目委员会；原卷明确采用 CC BY-SA 4.0。本中文译文按同一许可共享；不包含解答。第109轮依据V2第4页核对图4的三层节点和四根纵向连接棒，共24节点及16根直棒；不改变题面。}
+\end{document}

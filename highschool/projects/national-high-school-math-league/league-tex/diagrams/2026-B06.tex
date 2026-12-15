@@ -1,0 +1,18 @@
+% The hyperbola through (1,0),(7,12) is x²-y²/3=1:
+% right focus F=(2,0). Parallel distinct lines:
+% l1 through P=(1,0): y=3(x-1);
+% l2 through Q=(7,12): y=3x-9.
+% Distances from F to both lines equal 3/sqrt10.
+\begin{tikzpicture}[scale=.41,line cap=round,line join=round]
+\coordinate (P) at (1,0);\coordinate (Q) at (7,12);\coordinate (F) at (2,0);
+\draw[->,rsgray] (-8.4,0)--(8.4,0) node[right] {$x$};
+\draw[->,rsgray] (0,-12.6)--(0,12.8) node[above] {$y$};
+\foreach \sx in {-1,1}{
+ \draw[rsblue,very thick,domain=-12:12,samples=105,variable=\t]
+  plot ({\sx*sqrt(1+\t*\t/3)},{\t});
+}
+\draw[rsdark,thick] (-2,-9)--(5,12) node[above] {$l_1$};
+\draw[rsgray,thick,dashed] (0,-9)--(7,12) node[right] {$l_2$};
+\foreach \v/\pos in {P/above left,Q/right,F/below right}
+ {\fill[rsdark] (\v) circle (1.3pt) node[\pos,inner sep=1.6pt] {$\v$};}
+\end{tikzpicture}

@@ -1,0 +1,35 @@
+% Independently calculated TikZ for 2022-A2-13; not original scan facsimile.
+% Ordered unit-circle angles A=0, B=100, C=180, D=200, E=260 degrees.
+% AB=BD and BC=CE. With s=sin(10), c=cos(10):
+% P=(-s,0), Q=(1,-2c), A'=(-1-2s,2c).
+% The circle (A,P,Q) has center W=((1-s)/2,-c), radius |W-A|.
+% T is its other intersection with the original unit circle.
+\begin{center}
+\begin{tikzpicture}[scale=.65,line cap=round,line join=round]
+\pgfmathsetmacro{\s}{sin(10)}
+\pgfmathsetmacro{\c}{cos(10)}
+\pgfmathsetmacro{\Wx}{(1-\s)/2}
+\pgfmathsetmacro{\Wy}{-\c}
+\pgfmathsetmacro{\rad}{sqrt((1+\s)*(1+\s)/4+\c*\c)}
+\pgfmathsetmacro{\Txx}{2*\Wx*\Wx/(\Wx*\Wx+\Wy*\Wy)-1}
+\pgfmathsetmacro{\Tyy}{2*\Wx*\Wy/(\Wx*\Wx+\Wy*\Wy)}
+\coordinate (A) at (3,0);
+\coordinate (B) at ({-3*\s},{3*\c});
+\coordinate (C) at (-3,0);
+\coordinate (D) at ({3*cos(200)},{3*sin(200)});
+\coordinate (E) at ({-3*\s},{-3*\c});
+\coordinate (P) at ({-3*\s},0);
+\coordinate (Q) at (3,{-6*\c});
+\coordinate (T) at ({3*\Txx},{3*\Tyy});
+\coordinate (Aprime) at ({-3*(1+2*\s)},{6*\c});
+\draw[thick] (0,0) circle (3);
+\draw[densely dashed] ({3*\Wx},{3*\Wy}) circle ({3*\rad});
+\draw[thin] (A)--(C) (B)--(E) (A)--(Q) (D)--(Q);
+\draw[thin,densely dotted] (A)--(Aprime) (B)--(C);
+\foreach \Pt/\where/\txt in {
+ A/right/A,B/above/B,C/left/C,D/left/D,E/below/E,
+ P/above right/P,Q/below/Q,T/below left/T,Aprime/above left/{A'}}
+ {\fill (\Pt) circle (1.5pt) node[\where] {$\txt$};}
+\node at (2.8,2.8) {$\omega$};
+\end{tikzpicture}
+\end{center}

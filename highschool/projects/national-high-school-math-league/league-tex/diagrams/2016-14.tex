@@ -1,0 +1,21 @@
+% Petersen graph, a 10-vertex graph with girth 5 (no triangles
+% or 4-cycles). Abstract incidence drawing, not a spatial embedding;
+% actual vertices can be placed in general 3D position.
+\begin{tikzpicture}[scale=1.0,line cap=round,line join=round]
+\foreach \i in {0,...,4}{
+  \pgfmathsetmacro{\angle}{90+72*\i}
+  \coordinate (v\i) at (\angle:2.0);
+  \coordinate (w\i) at (\angle:.9);
+}
+\foreach \i in {0,...,4}{
+  \pgfmathtruncatemacro{\j}{mod(\i+1,5)}
+  \pgfmathtruncatemacro{\k}{mod(\i+2,5)}
+  \draw[rsdark,thick] (v\i)--(v\j);
+  \draw[rsblue,thick] (w\i)--(w\k);
+  \draw[rsgray] (v\i)--(w\i);
+}
+\foreach \i in {0,...,4}{
+  \fill[rsdark] (v\i) circle (1.7pt);
+  \fill[rsblue] (w\i) circle (1.7pt);
+}
+\end{tikzpicture}
