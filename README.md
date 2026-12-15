@@ -1,5 +1,7 @@
 # 三千弱水 · 数学竞赛资源库
 
+[统一目录与命名规范](docs/library-layout-standard.md)
+
 本仓库为合并后的正式研发入口。各项目保留独立源码、书目、质量记录和构建入口；迁入不代表数学终审或实际编译通过。
 
 ## 内容导航
@@ -21,6 +23,6 @@
 ## 综合仓库导航
 
 - [综合学术文库](https://github.com/jackxiang0329-source/ruoshui-academic-library)
-- [数学升学考试资料库](https://github.com/jackxiang0329-source/ruoshui-math-exam-library)
+- [高考数学资料库](https://github.com/jackxiang0329-source/ruoshui-gaokao-math-library) · [考研数学资料库](https://github.com/jackxiang0329-source/ruoshui-postgraduate-math-library)
 
 > 本轮重整不改变原始书稿或二进制内容；容量报告及链接修复以工作流实际结果为准。
