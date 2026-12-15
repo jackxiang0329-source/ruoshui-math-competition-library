@@ -6,10 +6,19 @@
 
 ## 内容导航
 
-- [高中数学竞赛](highschool/README.md) · [目录](highschool/)
-- [大学生数学竞赛](university/README.md) · [目录](university/)
-- [综合数学题库](problem-collections/README.md) · [目录](problem-collections/)
-- [数学交付成品](delivery-packs/README.md) · [目录](delivery-packs/)
+### 按学习阶段
+
+- [高中数学竞赛](highschool/README.md)
+- [大学生数学竞赛](university/README.md)
+
+### 按资源用途
+
+- [综合数学题库](problem-collections/README.md)
+- [数学交付成品](delivery-packs/README.md)
+
+## 维护与审计
+
+[容量报告](maintenance/capacity-report.md) · [迁移审计](docs/migration-audit/) · [研发指令](AGENTS.md)
 
 ## 统一研发与容量规范
 
