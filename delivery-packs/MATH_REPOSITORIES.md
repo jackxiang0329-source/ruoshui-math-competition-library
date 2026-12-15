@@ -17,7 +17,7 @@
 | [ruoshui-physics-bank](https://github.com/jackxiang0329-source/ruoshui-physics-bank) | 物理题库 | 公开 | 111 |
 | [ruoshui-chemistry-bank](https://github.com/jackxiang0329-source/ruoshui-chemistry-bank) | 化学题库 | 公开 | 195 |
 | [ruoshui_math_kaoyan](https://github.com/jackxiang0329-source/ruoshui-math-exam-library/tree/main/postgraduate) | 考研数学 | 私有 | 540 |
-| [ruoshui-physics-trans](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/physics/translations) | 物理译著 | 私有 | 1471 |
+| [ruoshui-physics-trans](https://github.com/jackxiang0329-source/ruoshui-physics-bank/tree/main/translations) | 物理译著 | 私有 | 1471 |
 | [ruoshui-highschool-math](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/main/highschool) | 高中数学 | 私有 | 445 |
 | [ruoshui-national-olympiads-bank](https://github.com/jackxiang0329-source/ruoshui-national-olympiads-bank) | 奥赛上游资料镜像 | 公开 | 5968 |
 | [ruoshui-math-analysis](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/analysis) | 数学分析 | 私有 | 954 |
@@ -236,7 +236,7 @@
 | 仓库 | 用途 | 主要入口 |
 | --- | --- | --- |
 | [数学图书翻译源码](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/translations) · `ruoshui_math_tran` | 逐书维护译稿、图形、术语与审校记录 | [双语书目](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/main/mathematics/translations/CATALOG.md) · [图书项目](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/main/mathematics/translations/books/README.md) · [翻译流程](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/main/mathematics/translations/docs/translation-workflow.md) |
-| [物理图书翻译源码](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/physics/translations) · `ruoshui-physics-trans` | 逐书维护物理与数学物理译稿及排版 | [双语书目](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/main/physics/translations/CATALOG.md) · [图书项目](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/main/physics/translations/books/README.md) · [翻译流程](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/main/physics/translations/docs/translation-workflow.md) |
+| [物理图书翻译源码](https://github.com/jackxiang0329-source/ruoshui-physics-bank/tree/main/translations) · `ruoshui-physics-trans` | 逐书维护物理与数学物理译稿及排版 | [双语书目](https://github.com/jackxiang0329-source/ruoshui-physics-bank/blob/main/translations/CATALOG.md) · [图书项目](https://github.com/jackxiang0329-source/ruoshui-physics-bank/blob/main/translations/books/README.md) · [翻译流程](https://github.com/jackxiang0329-source/ruoshui-physics-bank/blob/main/translations/docs/translation-workflow.md) |
 | [数学交付成品](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/main/delivery-packs) · `math-delivery-packs` | 按主题归档的 PDF、ZIP 和交付目录 | [成品目录](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/blob/main/delivery-packs/CATALOG.md) · [竞赛交付包](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/main/delivery-packs/GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/01_%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98) · [历届大学生竞赛交付包](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/main/delivery-packs/GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/01_%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B) |
 
 ## 软件与自动化
