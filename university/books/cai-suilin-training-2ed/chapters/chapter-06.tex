@@ -1,0 +1,1182 @@
+% SOURCE-PART chapters/70-chapter6-limits-original-examples-01-to-05.tex 1cf9107b1060efc43c37c88d64fd3b8ddff09b2e
+% 蔡燧林《高等数学竞赛培训教程》第2版第六章6.1原例1—5。
+% 逐页核对用户上传原PDF物理页218—222（书内209—213页）。
+% 本稿保留原例的题意与四个小问，将数学解析独立编写。
+\section{第六章：多元函数微分学——极限、连续与方向变化}
+\subsection{6.1原例1—5：极限、逐次极限与连续介值性}
+
+\origexample{1}{218--219}
+对下列二元函数，分别讨论
+$\lim_{(x,y)\to(0,0)}f(x,y)$、
+$\lim_{x\to0}\lim_{y\to0}f(x,y)$、
+$\lim_{y\to0}\lim_{x\to0}f(x,y)$
+的存在性并说明理由（以下记 $L_{xy}=\lim_{x\to0}\lim_{y\to0}f$，$L_{yx}=\lim_{y\to0}\lim_{x\to0}f$）：
+\[
+\begin{array}{ll}
+(1)\ f(x,y)=\dfrac{x^2y^2}{x^4+y^2},&
+(2)\ f(x,y)=\dfrac{x-y}{x+y},\\
+(3)\ f(x,y)=\dfrac{x^2y^2}{x^2y^2+(x-y)^2},&
+(4)\ f(x,y)=(x+y)\sin\dfrac1x\sin\dfrac1y.
+\end{array}
+\]
+\origsolution
+（1）由 $2x^2|y|\le x^4+y^2$，
+$0\le f(x,y)\le |y|/2\to0$，故
+二重极限为0。先让 $x$ 或 $y$ 单独趋0，
+函数均趋0，所以两种逐次极限均为0。
+\[
+ \boxed{(1):\quad L=L_{xy}=L_{yx}=0}.
+\]
+（2）沿 $y=kx$（$k\ne-1$），
+$f=(1-k)/(1+k)$，随斜率而异，
+故二重极限不存在。固定 $x\ne0$ 先令
+$y\to0$，内层极限为1，随后 $x\to0$
+仍为1；反序先令 $x\to0$ 内层为$-1$。
+\[
+ \boxed{(2):\quad L\text{ 不存在},\quad
+ L_{xy}=1,\ L_{yx}=-1}.
+\]
+（3）沿 $y=x$，$f=1$；
+沿 $y=0$，$f=0$，故二重极限不存在。
+对任意固定 $x$ 先令 $y\to0$，
+内层极限为0，反序同理（包括坐标0处按
+相应定义域中的可用值计算），所以
+\[
+ \boxed{(3):\quad L\text{ 不存在},\
+ L_{xy}=L_{yx}=0}.
+\]
+（4）由
+$|f(x,y)|\le|x|+|y|\to0$，
+二重极限为0。但固定一般的 $x\ne0$，
+\[
+ (x+y)\sin(1/x)\sin(1/y)
+\]
+随 $y\to0$ 振荡且无极限
+（选取 $\sin(1/x)\ne0$ 即可）；
+反序也一样，故两种逐次极限都
+不满足通常教材要求的内层极限在整个去心邻域内存在的条件。
+确切地说，内层极限仅在固定外层变量属于
+$E=\{1/(k\pi):k\in\mathbb Z\setminus\{0\}\}$ 时存在且为0。
+若 $\sin(1/x)\ne0$，取
+$y_m=(2m\pi+\pi/2)^{-1}$、
+$\widetilde y_m=(2m\pi+3\pi/2)^{-1}$，
+内层函数的两个子列极限分别为
+$x\sin(1/x)$ 与 $-x\sin(1/x)$，互不相等。
+因此以下结论采用教材的去心邻域约定；
+若另行允许外层极限仅相对于内层极限的实际定义域 $E$ 计算，
+则两种相对逐次极限均为0，因为 $E$ 上内层极限恒为0。
+两种定义必须区分。
+\[
+ \boxed{(4):\quad L=0,\quad
+ L_{xy},L_{yx}\text{ 均不存在}}.
+\]
+这些例子证明：二重极限与逐次极限并不能
+仅凭形式交换，而且两种逐次极限可以不同。原书附注还指出联合极限存在而仅一类逐次极限存在、联合极限不存在而仅一类逐次极限存在等情况；本章习题1、2正分别给出这些例子。
+
+\origexample{2}{219}
+求
+$\displaystyle\lim_{(x,y)\to(0,0)}
+x^2y^2\ln(x^2+y^2)$。
+\origsolution
+记 $r^2=x^2+y^2$。
+由 AM--GM 有
+$0\le x^2y^2\le r^4/4$，因此
+\[
+ |x^2y^2\ln(x^2+y^2)|
+ \le\tfrac14 r^4|\ln r^2|
+ \longrightarrow0,
+\]
+由于令 $s=-\ln r$ 时 $r^\alpha|\ln r|=se^{-\alpha s}\to0$（$\alpha>0$）。
+故极限为 $\boxed0$；估计对所有路径
+统一有效，而非仅检查固定方向。
+
+\origexample{3}{220}
+求
+\[
+ \lim_{\substack{x\to+\infty\\y\to+\infty}}
+ \left(1+\frac1x\right)^{\frac{x^2y}{1+xy}}.
+\]
+\origsolution
+取自然对数，令 $u=1/x$、$v=1/y$，
+则 $u,v\to0^+$，而
+\[
+ \frac{x^2y}{1+xy}
+ =\frac{1}{u(1+uv)}.
+\]
+所以原式等于
+\[
+ \left[(1+u)^{1/u}\right]^{1/(1+uv)}.
+\]
+底数趋于 $e$，外层指数趋1，
+故 $\boxed e$。
+也可直接计算对数
+$\frac{x^2y}{1+xy}\ln(1+1/x)\to1$。
+
+\origexample{4}{220--221}
+设
+$\displaystyle f(x,y)=\frac{x^2y}{x^4+y^2}$。
+（1）证明沿原点任意固定方向直线
+$x=t\cos\alpha,y=t\sin\alpha$，$t\to0^+$，
+函数极限为零；
+（2）讨论二元极限
+$\lim_{(x,y)\to(0,0)} f(x,y)$。
+\origsolution
+若 $\sin\alpha\ne0$，则
+\[
+ f(t\cos\alpha,t\sin\alpha)=
+ \frac{t\cos^2\alpha\sin\alpha}
+ {t^2\cos^4\alpha+\sin^2\alpha}
+ \longrightarrow0.
+\]
+若 $\sin\alpha=0$，沿 $y=0$ 函数恒为0；
+若 $\cos\alpha=0$，沿 $x=0$ 也恒为0。
+因此所有固定方向的射线极限确为0。
+但沿抛物线 $y=kx^2$，$k\ne0$，
+\[
+ f(x,kx^2)=\frac{k}{1+k^2},
+\]
+取 $k=1$ 得 $1/2$，
+与沿 $y=0$ 的0不同。
+故 $\boxed{\text{二元极限不存在}}$。
+原书说明：极坐标中仅令 $r\to0$
+而把 $\theta$ 错当固定，
+不能排除 $\theta$ 随 $r$ 变化的路径。对联合极限，要求对所有角度统一控制；本例沿 $y=x^2$ 有 $\theta=\arctan x$ 随 $x\to0^+$ 而变化，正是固定角度论证遗漏的情形。原书还区分方向极限与逐次极限：前者固定射线上的点，后者先取一层极限，二者不能无条件等同。
+
+\origexample{5}{222}
+设 $f(x,y)$ 在单位圆盘
+$D=\{x^2+y^2\le1\}$ 上连续，
+$f(1,0)=1$，$f(0,1)=-1$。
+证明单位圆周上至少存在两点不同的点
+$(\xi_i,\eta_i)$ 使
+$\xi_i^2+\eta_i^2=1$ 且
+$f(\xi_i,\eta_i)=0$（$i=1,2$）。
+\origsolution
+令 $\varphi(t)=f(\cos t,\sin t)$，
+它在 $[0,2\pi]$ 连续，且
+$\varphi(0)=\varphi(2\pi)=1$、
+$\varphi(\pi/2)=-1$。
+在 $(0,\pi/2)$ 和 $(\pi/2,2\pi)$
+两段各使用介值定理，分别得到
+$\theta_1,\theta_2$ 满足
+$\varphi(\theta_i)=0$。
+由于两区间不交，对应圆周点必不同，
+即结论成立。实际上证明只需要 $f$ 在单位圆周上的限制连续，而不需要圆盘内部连续；这是对原题条件的补充说明。
+% SOURCE-PART chapters/71-chapter6-differentiability-original-examples-06-to-10.tex 978cc1f1a0ee2f5935ed880e37b848f1130a24b0
+% 蔡燧林第2版第六章6.1原例6—10，原PDF物理页224—227
+% （书内215—218页），据扫描核对原题并独立严谨写出解析。
+\section{第六章6.1：方向导数、混合偏导及函数结构}
+\subsection{源书原例6—10}
+
+\origexample{6}{224--225}
+讨论三元函数
+$u(x,y,z)=\sqrt{x^2+y^2+z^2}$
+在原点 $O(0,0,0)$ 的偏导数存在性；
+并求其沿任意单位方向
+$\boldsymbol l=(\cos\alpha,\cos\beta,\cos\gamma)$
+（方向余弦平方和为1）的方向导数。
+\origsolution
+沿 $x$ 轴的双侧偏导差商为
+\[
+ \frac{u(h,0,0)-u(0,0,0)}h=\frac{|h|}{h},
+\]
+在 $h\to0^+,h\to0^-$ 时分别趋于
+$1,-1$，故 $u_x(O)$ 不存在；
+由对称性 $u_y(O),u_z(O)$ 也不存在。
+但按原书采用的\emph{单侧}方向导数定义，
+$t\to0^+$ 时
+\[
+ D_{\boldsymbol l}u(O)=
+ \lim_{t\to0^+}\frac{u(t\boldsymbol l)-u(O)}t
+ =\lim_{t\to0^+}\frac{\sqrt{t^2}}t=\boxed1.
+\]
+所以所有单位方向上的单侧方向导数都存在，
+却不推出双侧坐标偏导存在，更不推出可微性。原书公式(6.13) $D_{\boldsymbol l}u=\nabla u\cdot\boldsymbol l$ 的前提是可微；在本例原点不能使用。若改用双侧方向差商，则任一单位方向上的两侧极限分别为 $1,-1$，均不存在。
+
+\origexample{7}{225--226}
+定义
+\[
+ f(x,y)=\begin{cases}
+ \dfrac{x^2y^2}{(x^2+y^2)^{3/2}},&(x,y)\ne(0,0),\\
+ 0,&(x,y)=(0,0),
+ \end{cases}\qquad
+ g(x,y)=\begin{cases}
+ (x^2+y^2)\sin\dfrac1{x^2+y^2},&(x,y)\ne(0,0),\\
+ 0,&(x,y)=(0,0).
+ \end{cases}
+\]
+对两者在原点的：①偏导存在性、
+②连续性、③方向导数存在性、
+④可微性逐项讨论。
+\origsolution
+对 $f$：沿坐标轴函数恒零，
+故 $f_x(0,0)=f_y(0,0)=0$。
+由 $x^2y^2\le r^4/4$，
+$|f|\le r/4\to0$，故连续。
+沿单位方向 $\boldsymbol e=(\cos\alpha,\sin\alpha)$
+及 $t\to0^+$，
+\[
+ \frac{f(t\boldsymbol e)}t
+ =\cos^2\alpha\sin^2\alpha,
+\]
+按原书单侧定义，每条方向导数均存在；若采用双侧定义，当 $\cos\alpha\sin\alpha\ne0$ 时，负侧差商与正侧符号相反，因而不存在。
+然而若可微，因两个偏导均为0，应有
+$f(x,y)=o(r)$；沿 $x=y$，
+$\frac{f(x,x)}{\sqrt{2}|x|}
+ =1/4\ne0$，矛盾，所以不可微。
+
+对 $g$：轴上均有
+$|g(h,0)|\le h^2$，
+所以 $g_x(0,0)=0$，同理 $g_y=0$。
+$|g(x,y)|\le r^2\to0$，故连续。
+对于任意单位方向，
+$\bigl|g(t\boldsymbol e)/t\bigr|\le t\to0$，
+故方向导数均为0。并且
+$|g|/r\le r\to0$，故
+$\boxed{g\text{ 在原点可微，}\ dg=0}$。
+结论：$f$ 具备前三性质却不可微，
+$g$ 四种性质均具备。
+进一步，$g$ 在原点可微并不意味着其偏导连续。
+在 $r>0$ 处，
+\[
+ g_x=2x\sin(r^{-2})-2xr^{-2}\cos(r^{-2}).
+\]
+取 $x_m=(2\pi m)^{-1/2},\ y_m=0$，则
+$g_x(x_m,0)=-2/x_m\to-\infty$，
+而 $g_x(0,0)=0$。故 $g$ 在原点可微但不属于原点邻域的 $C^1$ 类。
+
+\origexample{8}{226}
+设
+\[
+ f(x,y)=\begin{cases}
+ \dfrac{xy^3}{x^2+y^2},&(x,y)\ne(0,0),\\
+ 0,&(x,y)=(0,0).
+ \end{cases}
+\]
+求 $f_{xy}(0,0)$ 和 $f_{yx}(0,0)$。
+\origsolution
+在 $x=0$ 上，固定 $y\ne0$ 时
+$f_x(0,y)=\lim_{h\to0}f(h,y)/h=y$；
+而 $f_x(0,0)=0$。因此
+\[
+ f_{xy}(0,0)=\lim_{y\to0}
+ \frac{f_x(0,y)-f_x(0,0)}y=\boxed1.
+\]
+另一方面，不能仅由 $f(x,0)\equiv0$ 推出垂直于
+该轴的偏导为零。直接计算：固定 $x\ne0$，
+\[
+ f_y(x,0)=\lim_{h\to0}\frac{f(x,h)-f(x,0)}h
+ =\lim_{h\to0}\frac{xh^2}{x^2+h^2}=0.
+\]
+当 $x=0$ 时，由 $f(0,h)\equiv0$ 也得 $f_y(0,0)=0$。
+因此对任意 $x$ 有 $f_y(x,0)=0$，
+特别 $f_y(0,0)=0$，于是
+\[
+ f_{yx}(0,0)=\lim_{x\to0}
+ \frac{f_y(x,0)-f_y(0,0)}x=\boxed0.
+\]
+两个混合偏导不相等，
+因为混合二阶偏导在原点附近
+缺少相应的连续性保障；
+不能无条件交换求导次序。原书物理页226的 $f_y$ 分子印为 $xy^2(3x^2-y^2)$，直接商法则得到的是 $xy^2(3x^2+y^2)$；该符号误印不改变 $y=0$ 上的值，故原点混合偏导答案仍正确。
+
+\origexample{9}{226--227}
+设 $f(x,y,z)$ 可微，证明：
+$f$ 为 $n$ 次齐次函数的充要条件是
+\[
+ xf_x+yf_y+zf_z=nf(x,y,z).
+\]
+\origsolution
+必要性：设
+$f(tx,ty,tz)=t^n f(x,y,z)$（$t>0$）。
+对 $t$ 求导、再令 $t=1$，即得
+$x f_x+y f_y+z f_z=nf$。
+充分性：在任一固定非零
+$(x,y,z)$ 的正射线上定义
+$h(t)=t^{-n}f(tx,ty,tz)$（$t>0$）。
+按链式法则，
+\[
+ h'(t)=t^{-n-1}
+ [\,t(xf_x+yf_y+zf_z)(tx,ty,tz)-n f(tx,ty,tz)\,]
+ =0.
+\]
+故 $h(t)=h(1)$，即
+$f(tx,ty,tz)=t^n f(x,y,z)$。
+本结论在原书默认的整个适当锥形定义域
+成立。若定义域包含原点，原点处的 Euler 恒等式是 $nf(0)=0$，恰好保证该点的齐次等式（$n=0$ 时自动成立）；若定义域不包含完整射线，只能先在
+射线的每一连通区间得到相同结论。
+
+\origcomment
+上述 $h(t)=h(1)$ 只能在包含 $1$ 的射线参数
+连通区间内直接推出。跨射线缺口的全局结论
+需要额外域条件。例如在 $\mathbb R^3$ 的开域
+$\{1<r<2\}\cup\{3<r<4\}$，$r=|(x,y,z)|$，
+分别令 $f=r^n$ 和 $f=2r^n$，则 Euler 恒等式
+在全域成立，却对 $(3/2,0,0)$ 与其
+$7/3$ 倍点不满足齐次等式。
+
+\origexample{10}{227}
+设二元函数 $f(x,y)$ 具有连续二阶混合偏导，
+且 $f(x,y)\ne0$。
+证明在矩形型连通定义域上
+$f(x,y)=g(x)h(y)$ 的充要条件为
+\[
+ f f_{xy}=f_xf_y.
+\]
+\origsolution
+若 $f=g(x)h(y)$，则
+$f_x=g'h,\ f_y=gh',\ f_{xy}=g'h'$，
+故 $f f_{xy}=g h g'h'=f_xf_y$。
+反之 $f\ne0$，可对
+$L(x,y)=\ln|f(x,y)|$ 求导，
+\[
+ L_{xy}=\frac{f f_{xy}-f_xf_y}{f^2}=0.
+\]
+在一个连通矩形上，
+$L_x$ 与 $y$ 无关，
+所以存在一元函数 $A(x),B(y)$ 使
+$L(x,y)=A(x)+B(y)$。
+因 $f$ 连续且从不为0，
+其符号在连通矩形上不变，
+于是 $f(x,y)=\pm e^{A(x)}e^{B(y)}$，
+将固定符号并入其中一因子，
+得到 $f=g(x)h(y)$。
+如果原定义域不是矩形或不具备合适的
+连通截线，偏微分等式通常先给出
+\emph{局部}可分离性，全局因子分解还须核验域的几何。
+
+
+% QA-20261124-8EXISTING: 第六章6.1原例10——显式全局乘积分解
+\origcomment
+在上述补明的连通开矩形 $I\times J$ 上，
+原条件还推出\emph{可直接检验}的显式公式。
+任取 $(x_0,y_0)\in I\times J$，由
+$\partial_{xy}\ln|f|=0$ 先后积分可得
+\[
+ \ln|f(x,y)|-\ln|f(x,y_0)|
+ -\ln|f(x_0,y)|+\ln|f(x_0,y_0)|=0.
+\]
+由于连续非零函数在矩形上符号恒定，
+指数化并恢复符号给出
+\[
+ \boxed{\displaystyle
+ f(x,y)=\frac{f(x,y_0)\,f(x_0,y)}{f(x_0,y_0)}}.
+\]
+从而可直接取 $g(x)=f(x,y_0)$、
+$h(y)=f(x_0,y)/f(x_0,y_0)$。
+矩形的全部水平、竖直连线都留在域内，
+这正是该全局公式所需而不能随意省略的条件。
+
+% SOURCE-PART chapters/72-chapter6-original-examples-11-to-13.tex 634d60c4183321e0a266d3543e6071ccd492d0c0
+% 蔡燧林第2版第六章6.1原例11—13，源PDF物理页228—231
+% （印刷219—222页）。尤其例13按链式法则独立核验印刷偏导公式。
+\section{第六章6.1：复合高阶导、PDE化简与分别连续（原例11—13）}
+
+\origexample{11}{228}
+设 $u=x+y\sin u$ 确定可微函数 $u=u(x,y)$，证明：
+\[
+ (1)\quad u_y=\sin u\cdot u_x,\qquad
+ (2)\quad
+ \frac{\partial^n u}{\partial y^n}
+ =\frac{\partial^{n-1}}{\partial x^{n-1}}
+ \left(\sin^n u\cdot\frac{\partial u}{\partial x}\right)
+ \quad(n=1,2,\ldots),
+\]
+在所需阶数偏导存在的条件下成立。
+\origsolution
+对等式分别关于 $x,y$ 求偏导，
+\[
+ (1-y\cos u)u_x=1,\qquad
+ (1-y\cos u)u_y=\sin u,
+\]
+第一式右端为1，因此原题的可微性本身已强制 $1-y\cos u\ne0$，无需作为额外题设。由光滑隐函数定理，连续的可微支在每一点附近均为光滑支，故以下高阶混合偏导可交换。于是 $u_y=\sin u\,u_x$，证（1）。
+对（2）归纳：$n=1$ 即刚证等式。
+若第 $n$ 阶公式成立，则
+\[
+ \begin{aligned}
+ u_{y^{n+1}}
+ &=\partial_x^{\,n-1}
+   \partial_y(\sin^n u\,u_x)\\
+ &=\partial_x^{\,n-1}
+ \left[n\sin^{n-1}u\cos u\,u_yu_x
+ +\sin^n u\,u_{xy}\right].
+ \end{aligned}
+\]
+利用 $u_y=\sin u\,u_x$ 以及
+$u_{xy}=\partial_x(\sin u\,u_x)
+=\cos u\,u_x^2+\sin u\,u_{xx}$，
+括号即
+$\partial_x(\sin^{n+1}u\,u_x)$，
+所以
+$u_{y^{n+1}}=
+ \partial_x^{\,n}(\sin^{n+1}u\,u_x)$。
+归纳完成。题设源书通常默认
+所需要的高阶偏导存在且可交换；由局部
+隐函数的光滑性在实解析隐式式子下确可满足。
+
+\origexample{12}{228--229}
+设 $A,B,C$ 为常数，
+$B^2-AC>0$，$A\ne0$。
+若 $u(x,y)$ 有连续二阶偏导，
+证明存在非奇异线性变换
+$\xi=\lambda_1x+y,\ \eta=\lambda_2x+y$
+把
+\[
+ Au_{xx}+2Bu_{xy}+Cu_{yy}=0
+\]
+化为 $u_{\xi\eta}=0$。
+\origsolution
+对复合函数应用链式法则，主部系数为
+\[
+ \begin{aligned}
+ u_{\xi\xi}:\ &A\lambda_1^2+2B\lambda_1+C,\\
+ u_{\eta\eta}:\ &A\lambda_2^2+2B\lambda_2+C,\\
+ u_{\xi\eta}:\ &2[A\lambda_1\lambda_2
+ +B(\lambda_1+\lambda_2)+C].
+ \end{aligned}
+\]
+取二次方程
+$A\lambda^2+2B\lambda+C=0$
+的两个不同实根
+\[
+ \boxed{\lambda_{1,2}
+ =\frac{-B\pm\sqrt{B^2-AC}}A}.
+\]
+则前两项为零。由韦达关系
+$\lambda_1+\lambda_2=-2B/A$、
+$\lambda_1\lambda_2=C/A$，
+混合项系数化为
+$4(AC-B^2)/A\ne0$。
+变换的 Jacobian 为
+$\lambda_1-\lambda_2\ne0$，
+所以方程等价于
+$\boxed{u_{\xi\eta}=0}$。
+这是双曲型二阶常系数方程的特征坐标化。
+\origcomment
+恢复原书附注的剩余情形：若 $A=0,C\ne0$，则 $B\ne0$，取 $\xi=x,\eta=x-2By/C$，Jacobian 为 $-2B/C\ne0$，混合项系数为 $-4B^2/C\ne0$，两个纯二阶项系数为零；若 $A=C=0$，则 $B\ne0$，原式已等价于 $u_{xy}=0$。故所有 $B^2-AC>0$ 的情形均可化为混合二阶方程。
+
+\origexample{13}{229--231}
+设
+\[
+ f(x,y)=\begin{cases}
+ x\sin\!\left(4\arctan\frac yx\right),&x\ne0,\\
+ 0,&x=0.
+ \end{cases}
+\]
+（1）讨论 $f$ 在原点某邻域 $U$ 的连续性；
+（2）求 $f_x,f_y$ 并证明在 $U$ 中有界；
+（3）证明 $f_x$ 分别关于 $x,y$ 连续；
+（4）证明 $f$ 在原点不可微。
+\origsolution
+（1）$x\ne0$ 时为光滑函数；对任意
+$(0,y_0)$，
+$|f(x,y)-f(0,y_0)|\le|x|\to0$，
+所以 $f$ 在全平面连续。
+（2）当 $x\ne0$ 时，由链式法则
+\[
+ \boxed{\begin{aligned}
+ f_x(x,y)&=
+ \sin\!\left(4\arctan\frac yx\right)
+ -\frac{4xy}{x^2+y^2}
+   \cos\!\left(4\arctan\frac yx\right),\\
+ f_y(x,y)&=\frac{4x^2}{x^2+y^2}
+   \cos\!\left(4\arctan\frac yx\right).
+ \end{aligned}}
+\]
+当 $x=0$ 时，沿 $x$ 轴取差商，
+$f_x(0,y)=\lim_{h\to0}
+ \sin(4\arctan(y/h))=0$：
+若 $y\ne0$，两侧角趋
+$\pm2\pi$，正弦均趋0；
+$y=0$ 亦显然。同理因
+$f(0,y)\equiv0$，$f_y(0,y)=0$。
+所以
+$|f_x|\le1+4|xy|/(x^2+y^2)\le3$，
+$|f_y|\le4$。
+（3）对 $x_0\ne0$，两偏导表达式光滑；
+对 $x_0=0,y_0\ne0$，固定 $y=y_0$
+并让 $x\to0$，正弦项趋0，
+交叉分式项也趋0，
+故 $f_x(x,y_0)\to0=f_x(0,y_0)$。
+对 $y_0=0$，$f_x(x,0)=0$。
+又固定 $x=x_0\ne0$ 时，
+$f_x(x_0,y)$ 关于 $y$ 显然连续；
+固定 $x=0$ 时 $f_x(0,y)\equiv0$。
+所以 $f_x$ 分别关于 $x$ 与 $y$ 连续。
+（4）在原点已有 $f_x=f_y=0$；
+若可微，必须 $f(x,y)=o(\sqrt{x^2+y^2})$。
+更直接地，由恒等式
+\[
+ \sin(4\arctan s)=\frac{4s(1-s^2)}{(1+s^2)^2}
+\]
+可得对 $(x,y)\ne(0,0)$，
+\[
+ f(x,y)=\frac{4x^2y(x^2-y^2)}{(x^2+y^2)^2}.
+\]
+该式在 $x=0$ 也与原定义相符。沿 $x=t>0,\ y=t/2$，
+\[
+ \frac{f(t,t/2)}{\sqrt{t^2+(t/2)^2}}
+ =\frac{24/25}{\sqrt5/2}
+ =\boxed{\frac{48}{25\sqrt5}}\ne0.
+\]
+原点偏导数均为零，故若可微，其线性主部只能为零，
+与上述非零方向极限矛盾。于是
+$\boxed{f\text{ 在原点不可微}}$。
+
+\origcomment
+“$f_x$ 分别关于 $x,y$ 连续”不等于“$f_x$ 作为二元函数联合连续”。
+事实上，沿 $(x,y)=(t,t/2)$（$t\ne0$），
+\[
+ \sin(4\arctan\tfrac12)=\frac{24}{25},\qquad
+ \cos(4\arctan\tfrac12)=-\frac7{25},
+\]
+故
+\[
+ f_x(t,t/2)
+ =\frac{24}{25}-\frac85\left(-\frac7{25}\right)
+ =\boxed{\frac{176}{125}},
+ \qquad f_x(0,0)=0.
+\]
+因此 $f_x$ 在原点不联合连续；
+同理 $f_y(t,t/2)=-112/125$，而 $f_y(0,0)=0$。
+这与前面证明的分别连续性并不矛盾。
+
+\origcomment
+原PDF物理页230的印刷步骤
+对 $f_y(x,y)$ 使用了
+$\partial_y\arctan(y/x)=1/x$ 的不完整写法；
+准确链式法则应是
+$\partial_y\arctan(y/x)=x/(x^2+y^2)$。
+本稿给出不遗漏系数4及反正切导数的准确偏导。进一步由上述有理式可见 $f$ 在去掉原点的全平面光滑，包括 $x=0,y\ne0$；原点的分别连续性不能升级为联合连续性。本稿同时保留原书需要证明的四项结论。
+
+\origcomment
+此外 $f_y(x,0)=4$ 对 $x\ne0$ 成立，
+故 $f_y$ 甚至不在原点关于 $x$ 分别连续；
+原题的分别连续结论仅针对 $f_x$。
+虽然 $f$ 在原点不可微，但全平面两偏导分别
+有界为3与4。沿两段坐标平行线应用一元中值定理，
+对任意两点得到
+\[
+ |f(x_1,y_1)-f(x_2,y_2)|
+ \le3|x_1-x_2|+4|y_1-y_2|
+ \le5\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}.
+\]
+故 $f$ 全局 Lipschitz 连续，这仍不能推出
+在每一点可微。
+
+% SOURCE-PART chapters/73-chapter6-examples-11-12-rigorous-extensions.tex 529ba9a0199ab23bcde0840c87cf3d19389f9640
+% 2026-11-24：对已经录入的第六章6.1原例11、12补充严格证明。
+% 不是新原书题面；不得计入新增教材题号。
+\section{第六章6.1原例11、12：算子归纳与双曲方程通解补证}
+
+\noindent\textbf{补证一（对应6.1原例11，扫描物理页228）}\quad
+设 $u=x+y\sin u$ 且 $D=1-y\cos u\ne0$。
+原题只假设可微，由 $D u_x=1$ 可知 $D\ne0$ 自动成立。由隐函数定理，$u$ 在 $D\ne0$ 的每个局部支上为
+$C^\infty$，故下列偏导交换均有依据。记
+$q=\sin u$，$p=u_x$，则 $u_y=qp$。
+对任意光滑的复合函数 $H(u)$，有
+\[
+ \partial_y(H(u)p)
+ =H'(u)u_yp+H(u)p_y
+ =H'(u)qp^2+H(u)\partial_x(qp)
+ =\partial_x(qH(u)p).
+\]
+其中最后一步使用
+$\partial_x(qH(u)p)
+=(q'H+qH')p^2+qHp_x$，
+而 $\partial_x(qp)=q'p^2+qp_x$。
+特别取 $H(u)=\sin^n u=q^n$，
+便有
+\[
+ \partial_y(q^np)=\partial_x(q^{n+1}p).
+\]
+因此对任意整数 $n\ge1$，递推得到
+\[
+ \partial_y^n u
+ =\partial_x^{n-1}(q^np).
+\]
+这一证明不要求在整个平面上选择单值的隐函数支，
+只在 $D\ne0$ 的局部支内成立。
+
+\medskip
+\noindent\textbf{补证二（对应6.1原例12，扫描物理页228--229）}\quad
+设 $A\ne0$、$B^2-AC>0$，
+$\lambda_{1,2}=(-B\pm\sqrt{B^2-AC})/A$，
+$\xi=\lambda_1x+y$，$\eta=\lambda_2x+y$。
+Jacobian 为 $\lambda_1-\lambda_2\ne0$，
+所以该变换为全局可逆线性映射。
+写 $u(x,y)=v(\xi,\eta)$，
+则原方程等价于
+\[
+ \frac{4(AC-B^2)}A\,v_{\xi\eta}=0.
+\]
+在任一坐标矩形上，若 $v\in C^2$，
+则 $v_{\xi\eta}=0$ 意味着 $v_\xi$ 与 $\eta$ 无关；
+先对 $\xi$ 积分再对 $\eta$ 积分，得到全部局部解
+\[
+ \boxed{u(x,y)=F(\lambda_1x+y)+G(\lambda_2x+y)},
+ \qquad F,G\in C^2.
+\]
+反向代入亦成立。对非矩形或非单连通定义域，
+该分解先是局部结论；未经额外拓扑条件，
+不能直接断言存在一对全域单值的 $F,G$。
+% SOURCE-PART chapters/74-chapter6-2-original-examples-01-to-04.tex 9b563804d94e32b2910652e767a163b0ff863588
+% 蔡燧林第2版，原扫描物理页232--234，书内223--225；6.2原例1--4。
+\section{6.2 多元函数微分学的应用}
+\subsection{曲面的切平面与曲线的切线}
+\origexample{1}{232--233}
+求经过直线 $L:(x-6)/2=(y-3)/1=(2z-1)/(-2)$ 且与椭球 $x^2+2y^2+3z^2=21$ 相切的平面。
+\origsolution
+切点 $(u,v,w)$ 处梯度非零，切平面为 $ux+2vy+3wz=21$。代入直线上两点 $(6,3,1/2),(4,2,3/2)$，解得 $u+v=3,w=2$。椭球方程化为 $u^2+2(3-u)^2=9$，即 $(u-1)(u-3)=0$。故全部切点为 $(1,2,2),(3,0,2)$，两切平面
+\[
+\boxed{x+4y+6z=21,\quad x+2z=7}.
+\]
+两点均在椭球上，平面包含两不同直线点，故均满足题设。
+\origcomment
+原书平面束法可用齐次参数避免漏解：经过 $L$ 的平面为 $\mu(x-2y)+\nu(x+2z-7)=0$，$(\mu,\nu)\ne(0,0)$。对椭球，切平面的充要条件为 $49\nu^2=21[(\mu+\nu)^2+2\mu^2+4\nu^2/3]$（缩放成单位球后用点到平面的距离）。化简得 $\mu(3\mu+2\nu)=0$。$\mu=0$ 给 $x+2z=7$；$3\mu+2\nu=0$ 给 $x+4y+6z=21$。不可在最初设 $\mu=1$ 而漏去第一解。
+\origexample{2}{233}
+在曲面 $3x^2+6y^2+9z^2+4xy+6xz+12yz-24=0$ 上求切平面垂直于 $xOy$ 的点的轨迹及其在 $xOy$ 的投影。
+\origsolution
+曲面方程可化为 $2x^2+2y^2+(x+2y+3z)^2=24$，左侧正定，梯度只在原点为零，而原点不在面上。原书附注以圆锥 $x^2+y^2-z^2=0$ 为反例：若机械令 $F_z=0$ 得 $z=0$，与原式联立只得锥顶；但锥顶没有唯一切平面，因为该点处所有母线方向 $(\cos t,\sin t,1)$ 不能包含于同一个二维线性平面。故必须检查正则性。切平面垂直于 $xOy$ 等价于梯度的 $z$ 分量为零，即 $x+2y+3z=0$。代入得 $x^2+y^2=12$。反之每个该圆上的 $(x,y)$ 唯一提升为 $z=-(x+2y)/3$，故
+\[
+C:\begin{cases}x^2+y^2=12\\x+2y+3z=0\end{cases},\qquad
+C_{xOy}:\begin{cases}x^2+y^2=12\\z=0.\end{cases}
+\]
+\origexample{3}{234}
+求交线 $3x^2+2y^2-2z-1=0,\ x^2+y^2+z^2-4y-2z+2=0$ 在 $M(1,1,2)$ 的切线。
+\origsolution
+代入验证 $M$ 在两曲面上，法向量分别为 $(6,4,-2),(2,-2,2)$，叉积 $(4,-16,-20)$ 非零，故由隐函数定理交线在该点附近为正则曲线，切向量可取 $(1,-4,-5)$。故
+\[
+\boxed{\frac{x-1}{1}=\frac{y-1}{-4}=\frac{z-2}{-5}}.
+\]
+等价的两个切平面为 $3x+2y-z-3=0$、$x-y+z-2=0$。原书第三法亦可验证：关于 $(y,z)$ 的方程 Jacobian 在 $M$ 为 $\begin{vmatrix}4&-2\\-2&2\end{vmatrix}=4\ne0$，故可局部以 $x$ 为参数；微分方程 $6+4y'-2z'=0,\ 2-2y'+2z'=0$ 给 $y'=-4,z'=-5$，切向量仍为 $(1,-4,-5)$。
+\origexample{4}{234--235}
+设 $F(u,v)$ 可微且两个偏导不同时为零，$a,b,c$ 为常数，$a\ne0$。证明曲面 $F(ax-bz,ay-cz)=0$ 的任一切平面均与某固定方向平行，求其方向向量。
+\origsolution
+记 $G(x,y,z)=F(ax-bz,ay-cz)$，链式法则给出
+\[
+\nabla G=(aF_u,aF_v,-bF_u-cF_v).
+\]
+因 $a\ne0$ 且 $(F_u,F_v)\ne(0,0)$，该向量非零，且 $\boldsymbol d$ 的第三分量为 $a\ne0$，所以是非零固定方向，并恒与 $\boldsymbol d=(b,c,a)$ 正交。故 $\boldsymbol d$ 属于每一切平面的方向空间。更强地，沿 $\boldsymbol d$ 平移任意实参数时，两个自变量不变，因此曲面由这一方向的直线生成（限于相应定义域）。这里平行按方向意义理解，固定直线也可能恰位于某个切平面。
+
+\origcomment
+这里固定方向定义为 $\boldsymbol d=(b,c,a)$，
+由 $a\ne0$ 知其非零。若 $F$ 为 $C^1$，
+非零梯度保证局部正则曲面及切平面存在。
+若只假定 $F$ 可微，原题应理解为对已经存在的
+正则切平面的断言，不能无条件援引经典
+$C^1$ 隐函数定理。由于沿 $\boldsymbol d$
+的局部直线段实际位于曲面内，任何存在的
+切平面都必须包含这一非零方向。
+
+% SOURCE-PART chapters/75-chapter6-2-original-examples-05-to-11.tex 7ee71eb8630290b3eaf41b8977571223621ee9ac
+% 蔡燧林第2版，物理页235--239（书页226--230），6.2原例5--11。
+\subsection{曲线交角、极值与最值}
+\origexample{5}{235--236}
+证明曲线 $C:(x,y,z)=ae^t(\cos t,\sin t,1)$（$a>0,t\in\mathbb R$）位于锥面 $x^2+y^2=z^2$ 上，且与锥面的任意母线交成定角。
+\origsolution
+直接平方相加即得锥面方程。上锥面每条母线方向可取 $(\cos\theta,\sin\theta,1)$；令 $t=\theta+2k\pi$ 即得到交点。下半锥的射线本身不与 $C$ 相交；原书母线应按穿过锥顶的整条直线理解。
+交点处 $C'(t)=ae^t(\cos t-\sin t,\sin t+\cos t,1)$，与母线向量的内积为 $2ae^t$，模长分别为 $\sqrt3ae^t,\sqrt2$，故锐交角余弦为 $\boxed{\sqrt6/3}$，与交点无关。具体地，$C'(t)$ 与母线向量的点积为 $ae^t[(\cos t-\sin t)\cos t+(\sin t+\cos t)\sin t+1]=2ae^t$；且 $|C'(t)|>0$，因此交角有定义。
+\origexample{6}{236--237}
+沿经过 $M_0$ 的任一直线均有极小值，是否足以推出二元函数在 $M_0$ 有极小值？考察 $f(x,y)=(x-y^2)(2x-y^2)$ 在原点。
+\origsolution
+沿直线 $(x,y)=(t\cos\alpha,t\sin\alpha)$，
+\[
+f=2t^2\cos^2\alpha-3t^3\cos\alpha\sin^2\alpha+t^4\sin^4\alpha.
+\]
+若 $\cos\alpha\ne0$，首项系数正，充分小的非零 $t$ 时 $f>0$；若 $\cos\alpha=0$，$f=t^4>0$。所以每条直线上原点均为严格局部极小点。
+但沿 $x=2y^2/3$ 有 $f=-y^4/9<0$，故原点不是二元局部极小点。反向命题成立（原书附注）：若 $M_0$ 是二元函数局部极小点，则其某邻域内所有点的函数值均不小于 $f(M_0)$；限制到任意经过 $M_0$ 的连续参数曲线，参数充分接近对应值时曲线点仍在该邻域内，故限制函数也有局部极小值。
+\origexample{7}{237}
+$f$ 在原点邻域连续，且 $\lim_{(x,y)\to0}[f(x,y)-xy]/(x^2+y^2)=a>1/2$，讨论原点极值。
+\origsolution
+令 $r^2=x^2+y^2$，则 $f=xy+(a+o(1))r^2$，由连续性 $f(0,0)=0$。
+由 $xy\ge-r^2/2$，得 $f\ge(a-1/2+o(1))r^2$，故充分小的非零 $r$ 时为正，原点是严格极小点。
+例如取误差项的绝对值小于 $(a-1/2)/2$ 即得严格正下界。临界 $a=1/2$ 不能保证结论，例如 $f=(x+y)^2/2-r^4$ 沿 $y=-x$ 为负，沿 $y=x$ 充分近时为正。
+
+\origcomment
+临界 $a=1/2$ 时三种性质都可能出现：
+$f=(x+y)^2/2-r^4$ 为鞍点；
+$f=(x+y)^2/2+r^4$ 为严格极小；
+$f=(x+y)^2/2$ 为非严格极小。
+三例均满足同一临界极限，故不能仅凭该极限
+断定临界情形的极值性质。
+
+\origexample{8}{237--238}
+连续隐函数 $z=z(x,y)$ 由 $x^2-6xy+10y^2-2yz-z^2+18=0$ 确定，求极值点及极值。
+\origsolution
+配方得 $(z+y)^2=(x-3y)^2+2y^2+18$，根号严格为正，故两光滑支为
+$z_\pm=-y\pm\sqrt{(x-3y)^2+2y^2+18}$，分别正、负。连续支在连通定义域内不能换支。
+由隐式方程 $F_z=-2(y+z)\ne0$，驻点满足 $F_x=F_y=0$，即 $x=3y,z=y$，代入得 $y=\pm3$。
+进一步原方程化为 $(x-3y)^2+(y-z)^2+18=2z^2$，故 $|z|\ge3$，等号仅在 $x=3y,y=z=\pm3$。
+正支在 $(9,3)$ 取唯一全局最小值 $3$；负支在 $(-9,-3)$ 取唯一全局最大值 $-3$（在全平面定义时）。不存在其他内部局部极值。原书二阶导数法亦可复核：在驻点处一阶偏导均为零，故 $z_{ij}=-F_{ij}/F_z$（$i,j=x,y$）。正支驻点 $F_z=-12$，Hessian 为 $\frac16\begin{pmatrix}1&-3\\-3&10\end{pmatrix}$，行列式 $1/36>0$；负支驻点 Hessian 为其相反数。与上述全局配方结论一致。
+\origexample{9}{238}
+求 $f=x^2+2y^2-x^2y^2$ 在 $D:x^2+y^2\le4,\ y\ge0$ 的最大、最小值。
+\origsolution
+紧域上极值存在。内部驻点满足 $x(1-y^2)=0,\ y(2-x^2)=0$，因 $y>0$ 得 $(\pm\sqrt2,1)$，函数值2。
+直径边界 $y=0$ 上值域 $[0,4]$；上半圆令 $u=x^2\in[0,4]$，函数为 $u^2-5u+8=(u-5/2)^2+7/4$，最大8（$u=0$），最小 $7/4$（$u=5/2$）；最大值的唯一性可由 $8-(u^2-5u+8)=u(5-u)>0$ 对 $0<u\le4$ 成立直接验证。
+比较所有候选，$\boxed{\max f=8,\ \min f=0}$，分别唯一在 $(0,2),(0,0)$ 取得。
+\origexample{10}{238--239}
+求三角形内一点到三边距离乘积的最大值，并据此证明对正数 $x,y,z$ 有 $\sqrt[3]{xyz}\le(x+y+z)/3$。
+\origsolution
+三边长 $a,b,c$，面积 $S$，对应距离 $x,y,z$ 满足 $ax+by+cz=2S$。
+任意正的 $(ax,by,cz)/(2S)$ 且和为1 都是三角形内某点的面积重心坐标，故约束无遗漏。
+乘积在闭三角形上连续，边界为零，最大值在内部。拉格朗日方程 $yz=\lambda a,xz=\lambda b,xy=\lambda c$ 推出 $ax=by=cz=2S/3$。唯一点为重心（因为三个面积重心坐标都等于 $1/3$），最大值 $\boxed{8S^3/(27abc)}$。
+证明任意正数的三元均值不等式时，取边长1且高为 $H_0$ 的等边三角形，将任意正数 $(X,Y,Z)$ 同比缩放为 $(x,y,z)=H_0(X,Y,Z)/(X+Y+Z)$。上述面积坐标保证它们为某内点距离，因此 $xyz\le H_0^3/27$。消去缩放因子即得所需不等式，等号当且仅当 $X=Y=Z$。
+\origexample{11}{239--241}
+三角形周长固定为 $2p$，绕一边旋转成实体，求其体积最大时的边长、旋转轴及最大体积。
+\origsolution
+固定旋转边长 $B\in(0,p)$，顶点到其两端距离和 $2p-B$；顶点在以端点为焦点的椭圆上，故高 $H\le\sqrt{(p-B/2)^2-(B/2)^2}=\sqrt{p^2-pB}$，等号当且仅当另外两边相等。
+体积公式 $V=\pi BH^2/3$ 对钝角三角形也成立：若垂足在底边内，旋转体由两个共底圆锥构成；若在底边延长线上，则为两个共底圆锥的差，其轴向高之差为 $B$；直角为边界情形。
+因此
+\[
+V\le\frac{\pi p}{3}B(p-B)\le\boxed{\pi p^3/12},
+\]
+等号在 $B=p/2$ 且其余两边均为 $3p/4$ 时取得。旋转轴是短边 $p/2$。
+\origcomment
+原书物理页240的第一种解法末行误印 $p^3/12$，缺少 $\pi$；其第二种解法在物理页241给出正确的 $\pi p^3/12$。用原书海伦公式另作全局证明：设另外两边为 $s,t$，$s+t=2p-B$，面积平方为 $p(p-B)(p-s)(p-t)$。因 $p-s,p-t>0$ 且和为 $B$，乘积不超过 $B^2/4$，于是 $V=4\pi S^2/(3B)\le\pi pB(p-B)/3$。再配方 $B(p-B)=p^2/4-(B-p/2)^2$ 即得同一全局最大值和唯一的边长组合，不需预先假设最大值存在。
+% SOURCE-PART chapters/76-chapter6-2-original-examples-12-to-14.tex 3a14547e5b93b8fcecff65d8f1d0748b406d5b1d
+% 原扫描物理页241--243，书页232--234；第6.2节原例12--14。
+\subsection{约束极值与平面截面}
+\origexample{12}{241}
+在第一卦限球面 $x^2+y^2+z^2=5R^2$（$R>0$）上求 $xyz^3$ 最大值，并证明正数 $a,b,c$ 满足 $abc^3\le27((a+b+c)/5)^5$。
+\origsolution
+将均值不等式用于五个正数 $x^2,y^2,z^2/3,z^2/3,z^2/3$，得
+$ x^2 y^2 z^6/27\le R^{10}$，故最大值 $\sqrt{27}R^5$，仅在 $(R,R,\sqrt3R)$ 取得。边界乘积为零。所用五个数之和恰为 $5R^2$，其乘积为 $x^2y^2z^6/27$，因此均值不等式的等号条件恰为 $x^2=y^2=z^2/3=R^2$。令 $x=\sqrt a,y=\sqrt b,z=\sqrt c,R^2=(a+b+c)/5$ 即得第二问，等号当且仅当 $a=b=c/3$。
+\origexample{13}{241--242}
+平面 $Ax+By+Cz+D=0$（$C\ne0$）被椭圆柱 $x^2/a^2+y^2/b^2=1$（$a,b>0$）截下有限部分的面积。
+\origsolution
+平面是图形 $z=-(Ax+By+D)/C$，投影为椭圆盘，面积元常数 $\sqrt{1+(A/C)^2+(B/C)^2}dxdy$。故
+$\boxed{\pi ab\sqrt{A^2+B^2+C^2}/|C|}$。
+另可令 $x=au,y=bv$，得到线性嵌入的 Gram 矩阵
+\[
+G=\begin{pmatrix}a^2(1+A^2/C^2)&abAB/C^2\\abAB/C^2&b^2(1+B^2/C^2)\end{pmatrix}.
+\]
+该线性嵌入的两列为 $(a,0,-aA/C)$ 与 $(0,b,-bB/C)$，叉积模长平方即 $\det G=a^2b^2(1+(A^2+B^2)/C^2)>0$，故面积为 $\pi\sqrt{\det G}$；此法无需假设两特征值相异，也不必除以可能为零的特征方程因子。原书第二解所称重根仅在 $a=b,A=B=0$ 不成立：例如 $a=1,b=2,A=\sqrt3,B=0,C=1$ 给 $G=4I$。更一般地，重根当且仅当 $AB=0$ 且 $a^2(1+A^2/C^2)=b^2(1+B^2/C^2)$。原书(6.36)的二次方程可无除法地由 $\det(\lambda I-G)=0$ 乘 $C^2$ 得到。原书物理页242在由(6.34)消元时把分母 $a^2-\lambda,b^2-\lambda$ 印成了加号；即便改为减号也不能排除分母为零的情况，故保留无除法的矩阵推导。
+\origexample{14}{243}
+在 $2x^2+2y^2+z^2=1$ 上求点 $P$，使 $u=x^2+y^2+z^2$ 沿方向 $(1,-1,0)$ 的方向导数最大。
+\origsolution
+单位方向为 $(1,-1,0)/\sqrt2$，故导数为 $\sqrt2(x-y)$。由 $(x-y)^2\le2(x^2+y^2)\le1$，最大值为 $\sqrt2$，取等要求 $z=0,y=-x,x-y=1$，即唯一点 $\boxed{(1/2,-1/2,0)}$。反向代入椭球方程及方向导数确认达到 $\sqrt2$；由中心对称性，最小值为 $-\sqrt2$，在相反点唯一达到。
+% SOURCE-PART chapters/77-chapter6-original-exercises-01-to-22.tex bc0500743fd6f8706614b16756a70a45f5787121
+% 第六章原练习1--22，原扫描物理页243--245（书页234--236）。
+\section{第六章原习题1--22}
+\newcommand{\caiSixExercise}[1]{\par\medskip\noindent\textbf{练习~#1}\par\smallskip}
+\newcommand{\caiSixSolution}{\par\smallskip\noindent\textbf{解析}\quad}
+以下逐次极限按教材惯例要求内层极限在外层变量的整个去心邻域存在。若采用相对定义域极限，将另作说明。习题1--3三项依次为二重极限、先 $x$ 后 $y$、先 $y$ 后 $x$；习题9原书后两空的次序相反，下文另行标注。
+\caiSixExercise{1}
+$f=(x^4+y^4\sin(1/y)\sin(1/x))/(x^2+y^2)$，求三种极限。
+\caiSixSolution
+$|f|\le x^2+y^2$，联合极限为0。固定 $y\ne0$ 且 $\sin(1/y)\ne0$，令 $x\to0$ 时振荡（分别取 $x_n=1/(2n\pi+\pi/2)$、$x'_n=1/(2n\pi+3\pi/2)$，得到相反且非零的内层子列极限），故第一种逐次极限不存在；固定 $x\ne0$ 令 $y\to0$ 得 $x^2$，再令 $x\to0$ 得0。若允许相对定义域，则前者在 $y=1/(k\pi)$ 上内层值恒为0，外层相对极限为0。
+\caiSixExercise{2}
+$f=(x^2+y^2\sin(1/x))/(x^2+y^2)$，求三种极限。
+\caiSixSolution
+沿 $y=x$ 为 $(1+\sin(1/x))/2$，联合极限不存在。固定 $y\ne0$ 令 $x\to0$ 振荡，第一种逐次极限不存在；先 $y\to0$ 得1，再 $x\to0$ 仍为1。
+\caiSixExercise{3}
+$f=(x^2\sin(1/y)+y^2\sin(1/x))/(x^2+y^2)$，求三种极限。
+\caiSixSolution
+沿 $x=y$ 为 $\sin(1/x)$，联合极限不存在。固定非零 $y$ 令 $x\to0$ 时第二项振荡且系数趋1，另一项趋0；交换变量同理。两种逐次极限均不存在。
+\caiSixExercise{4}
+求 $\lim_{(x,y)\to(0,0)}\sin(xy)/x$。
+\caiSixSolution
+在定义域 $x\ne0$ 上绝对值 $\le |y|\to0$，故为 $\boxed0$。
+\caiSixExercise{5}
+求 $\lim_{(x,y)\to(+\infty,+\infty)}(x^2+y^2)e^{-(x+y)}$。
+\caiSixSolution
+充分大时 $x,y>0$，上界 $(x+y)^2e^{-(x+y)}\to0$，故为0。
+\caiSixExercise{6}
+求 $\lim_{(x,y)\to(+\infty,+\infty)}(xy/(x^2+y^2))^x$。
+\caiSixSolution
+$0<xy/(x^2+y^2)\le1/2$，故夹逼得0。
+\caiSixExercise{7}
+求 $\lim_{(x,y)\to(+\infty,a)}(1+1/x)^{x^2/(x+y)}$。
+\caiSixSolution
+对数为 $[x/(x+y)] [x\ln(1+1/x)]\to1$（$y\to a$ 有界），故为 $e$。
+\caiSixExercise{8}
+求 $\lim_{(x,y)\to0}(x^2+y^2)/(\sqrt{1+|x|+|y|}-1)$。
+\caiSixSolution
+有理化后绝对值不超过 $(|x|+|y|)(\sqrt{1+|x|+|y|}+1)\to0$。
+\caiSixExercise{9}
+$f=(\sin(x^4)+3x^2y^2+2xy^3)/(x^2+y^2)^2$，求二重极限及两种逐次极限。
+\caiSixSolution
+沿 $y=0$ 为 $\sin(x^4)/x^4\to1$，沿 $x=0$ 为0，故联合极限不存在。先 $x\to0$ 再 $y\to0$ 得0，先 $y\to0$ 再 $x\to0$ 得1。注意原书物理页244的第二空为先 $y$ 后 $x$，第三空为先 $x$ 后 $y$，故按原书空格顺序为“不存在、1、0”。
+\caiSixExercise{10}
+$f=x^3y/(x^6+y^2)$（非原点），$f(0,0)=0$。证明每条固定射线上在原点连续，但联合不连续。
+\caiSixSolution
+令 $x=tc,y=ts$，$c=\cos\alpha,s=\sin\alpha$。$s=0$ 时恒零；否则 $f=t^2c^3s/(t^4c^6+s^2)\to0$。沿 $y=x^3$ 且 $x\ne0$ 时 $f=1/2$，故不连续。
+\caiSixExercise{11}
+$x\ne0$ 时 $f=\ln(1+xy)/x$，$x=0$ 时 $f=y$，讨论原点连续性。
+\caiSixSolution
+在 $|xy|<1/2$ 内，$|\ln(1+xy)|\le2|xy|$，故全邻域 $|f|\le2|y|$，极限为0，与原点值相同。
+\caiSixExercise{12}
+$f=1$ 当 $0<y<x^2$，其他处为0。讨论原点连续性及各方向连续性。
+\caiSixSolution
+沿 $y=x^2/2$ 值为1，不连续。对固定方向 $x=tc,y=ts$，若 $s\le0$ 不入带状区域；若 $s>0$，充分小的 $t>0$ 时 $ts\ge t^2c^2$，亦在区域外，故沿每条射线连续。
+\caiSixExercise{13}
+在 $D=\{x,y\ge0\}$，$xy\ne0$ 时 $f=(x^2+y^2)/(x^2y^2)\,e^{-(x+y)/(xy)}$，$xy=0$ 时 $f=0$，讨论连续性。
+\caiSixSolution
+内部显然连续；令 $s=1/x+1/y$，有 $0\le f=(x^{-2}+y^{-2})e^{-s}\le s^2e^{-s}$。趋于任何坐标轴上的有限点时至少一个正坐标趋零，$s\to\infty$，故连续延拓值为0。
+\caiSixExercise{14}
+$f=x^2y/(x^4+y^2)$（非原点），$f(0,0)=0$。求原点偏导及沿 $(\cos\alpha,\sin\alpha)$ 的方向导数。
+\caiSixSolution
+两轴上恒零，两个偏导均0。若 $s=\sin\alpha=0$ 则方向导数0；否则
+$f(tc,ts)/t=c^2s/(t^2c^4+s^2)\to c^2/s$。因此方向导数均存在但不由零梯度线性表示。进一步沿 $y=x^2$ 有 $f(x,x^2)=1/2$（$x\ne0$），所以函数甚至在原点不连续；方向导数存在并不能保证连续性。
+\caiSixExercise{15}
+$u\in C^2$，$u_{xx}=u_{yy}$，$u(x,2x)=x,\ u_x(x,2x)=x^2$，求直线上的三个二阶偏导。
+\caiSixSolution
+令 $A=u_{xx}=u_{yy},B=u_{xy}$（均在直线上）。对 $u_x(x,2x)=x^2$ 求导得 $A+2B=2x$；对 $u(x,2x)=x$ 求两次导数得 $u_{xx}+4u_{xy}+4u_{yy}=0$，即 $5A+4B=0$，解得
+$\boxed{u_{xx}=u_{yy}=-4x/3,\ u_{xy}=5x/3}$。
+\caiSixExercise{16}
+若 $f_x$ 在 $(x_0,y_0)$ 连续，$f_y(x_0,y_0)$ 存在，证明 $f$ 在该点可微。
+\caiSixSolution
+按先改变 $y$ 再改变 $x$ 分解增量。后一段用一元中值定理，得
+$\Delta f=h f_x(x_0+\theta h,y_0+k)+k f_y(x_0,y_0)+o(|k|)$。
+由 $f_x$ 在该点连续，减去线性项余量为 $h\,o(1)+o(|k|)=o(\sqrt{h^2+k^2})$，故可微。
+
+\origcomment
+中值定理所用前提是 $f_x$ 在该点的某开邻域
+内存在，并在该点连续；这也是通常“$f_x$
+在该点连续”的教材含义。对每个小 $k$，
+水平线段上的一元限制函数因偏导存在而连续，
+故中值定理合法；若 $h=0$ 该段增量直接为零。
+垂直线段仅使用 $f_y(x_0,y_0)$ 存在所给的
+一元可微余项，无须假设邻域内 $f_y$ 连续。
+
+\caiSixExercise{17}
+$f,\varphi$ 可任意次求导，$z$ 由 $z=x+y\varphi(z)$ 确定且可微，$u=f(z)$。证明
+$\partial_y^n u=\partial_x^{n-1}[(\varphi(z))^n u_x]$。
+\caiSixSolution
+对隐式方程求 $x$ 导数得 $(1-y\varphi'(z))z_x=1$，非退化；隐函数定理及逐次求导使 $z$ 具有所需阶数导数。再求 $y$ 导数得 $z_y=\varphi(z)z_x$，从而 $u_y=\varphi(z)u_x$。记 $v=\varphi(z)$，则 $v_y=vv_x$，并有
+$\partial_y(v^n u_x)=nv^{n-1}v_yu_x+v^n\partial_x(vu_x)=\partial_x(v^{n+1}u_x)$。
+由 $n=1$ 出发，若 $\partial_y^n u=\partial_x^{n-1}(v^n u_x)$，则 $\partial_y^{n+1}u=\partial_x^{n-1}\partial_y(v^n u_x)=\partial_x^n(v^{n+1}u_x)$，故归纳对所有正整数 $n$ 成立。
+\caiSixExercise{18}
+证明 $f=\sqrt{|xy|}$ 在原点两偏导存在但不可微。
+\caiSixSolution
+两轴上恒零，两偏导皆0；沿 $x=y=t$，$f/(\sqrt2|t|)=1/\sqrt2$，不是 $o(1)$，故不可微。
+\caiSixExercise{19}
+$f=xy/\sqrt{x^2+y^2}$（非原点），原点值0。证明连续，偏导存在且有界，但原点不可微。
+\caiSixSolution
+$|f|\le r/2$，故连续。原点偏导为0；非原点 $f_x=y^3/r^3,f_y=x^3/r^3$，均绝对值不超过1。沿 $x=y=t$，$f/r=1/2$，故不可微。
+
+\origcomment
+更强地，在非原点
+$|\nabla f|^2=(x^6+y^6)/(x^2+y^2)^3\le1$。
+对任意两点的连线，若不经过原点，
+一元中值定理给 $|f(p)-f(q)|\le|p-q|$；
+若经过原点，则分为两个线段并利用原点连续性，
+仍得相同估计。因此 $f$ 全局 Lipschitz 连续，
+但并非处处可微。
+
+\origcomment
+全局 Lipschitz 常数1也是最优的。
+固定任意 $y_0>0$，在 $(0,y_0)$ 处，
+$f_x(0,y_0)=1$。若全局 Lipschitz 常数为 $K$，
+则水平差商的绝对值必不超过 $K$，
+令差商步长趋零即得 $K\ge1$。
+结合前述全局估计，最优常数恰为1。
+
+\caiSixExercise{20}
+$f=xy(x^2-y^2)/(x^2+y^2)$（非原点），原点值0。求原点 $f_{xy},f_{yx}$。
+\caiSixSolution
+按 $f_{xy}=\partial_y(f_x)$ 约定，固定 $y\ne0$ 求差商得 $f_x(0,y)=-y$，固定 $x\ne0$ 得 $f_y(x,0)=x$，原点两一阶偏导为0。故 $\boxed{f_{xy}=-1,\ f_{yx}=1}$。
+\caiSixExercise{21}
+$f=(x+y)^2\sin(1/\sqrt{x^2+y^2})$（非原点），原点值0。求偏导，证明偏导在原点不连续而函数可微。
+\caiSixSolution
+记 $r=\sqrt{x^2+y^2}$。非原点
+$f_x=2(x+y)\sin(1/r)-(x+y)^2x r^{-3}\cos(1/r)$，
+$f_y=2(x+y)\sin(1/r)-(x+y)^2y r^{-3}\cos(1/r)$。
+因 $|f|\le2r^2$，原点可微、两偏导0。取 $t_n=1/(2\pi n)$，在 $(t_n,0)$ 处 $f_x=-1$，在 $(0,t_n)$ 处 $f_y=-1$，故均不连续。
+\caiSixExercise{22}
+讨论常系数二阶方程在判别式 $B^2-AC$ 为负、零、正时的非奇异线性变换标准型。
+\caiSixSolution
+原扫描中 $2B$ 后的分母印为 $\partial x^2$；按判别式及6.1例12，拟校为混合项 $2Bu_{xy}$，并保留此印刷疑点。若完全按印刷式 $(A+2B)u_{xx}+Cu_{yy}=0$ 理解，则原判别式结论不成立：取 $A=C=1,B=-3/4$，有 $B^2-AC=-7/16<0$，但实际系数矩阵为 $\operatorname{diag}(-1/2,1)$，两个特征值异号，任何非奇异实线性变换都不能将其化为正定的拉普拉斯型。对于校正后的 $Au_{xx}+2Bu_{xy}+Cu_{yy}=0$，令对称矩阵 $M=\begin{pmatrix}A&B\\B&C\end{pmatrix}$，正交对角化为 $\operatorname{diag}(\lambda_1,\lambda_2)$。设原坐标为 $Q\operatorname{diag}(s_1,s_2)(\xi,\eta)^\mathsf{T}$，其中 $Q$ 为正交特征基矩阵，非零特征值方向取 $s_i=\sqrt{|\lambda_i|}$、零特征方向取 $s_i=1$。由链式法则新二阶系数为 $\lambda_i/s_i^2$，故坐标旋转后再以 $\sqrt{|\lambda_i|}$ 缩放各非零特征方向，使系数成为 $\pm1$；零特征方向不缩放。
+若 $B^2-AC<0$，特征值同号且非零，乘以总体符号后为 $u_{\xi\xi}+u_{\eta\eta}=0$。
+若 $B^2-AC=0$ 且 $M\ne0$，秩一，交换方向后为 $u_{\eta\eta}=0$；若 $A=B=C=0$，原式恒等零，不能化成非零秩方程。
+若 $B^2-AC>0$，异号，化为 $u_{\xi\xi}-u_{\eta\eta}=0$；再取特征坐标 $\alpha=\xi+\eta,\beta=\xi-\eta$，得 $u_{\alpha\beta}=0$。各变换均非奇异，秩及惯性不变。
+% SOURCE-PART chapters/78-chapter6-original-exercises-23-to-36.tex d2b21d5eee8856e29bc9954f73ca3d13525858f2
+% 蔡燧林第2版，第六章习题23--36；物理页246（书页237）。
+\section{第六章习题23--36：坐标变换、切平面与驻点}
+\caiSixExercise{23}
+方程组 $u+v=x+y,\ y\sin u=x\sin v$ 确定可微函数 $u,v$。求 $u_xv_y-u_yv_x-u_x+u_y$。
+\caiSixSolution
+第一式给 $v_x=1-u_x,\ v_y=1-u_y$，直接代入得 $u_x(1-u_y)-u_y(1-u_x)-u_x+u_y=\boxed0$。不需要除以第二式导出的任何系数。
+\caiSixExercise{24}
+$x=\cos\varphi\cos\theta,y=\cos\varphi\sin\theta,z=\sin\varphi$ 确定可微函数 $z(x,y)$，用两种方法求 $z_{xx}$。
+\caiSixSolution
+第一法：由 $x^2+y^2+z^2=1$，在 $z\ne0$ 处 $z_x=-x/z$，故 $z_{xx}=-(z^2+x^2)/z^3$。第二法：在极坐标图可用处，固定 $y$，有 $\varphi_x=-\cos\theta/\sin\varphi,\ \theta_x=-\sin\theta/\cos\varphi$，故 $z_x=-\cot\varphi\cos\theta$；再求导得
+$z_{xx}=-\cos^2\theta/\sin^3\varphi-\sin^2\theta/\sin\varphi=-(\sin^2\varphi+\cos^2\varphi\cos^2\theta)/\sin^3\varphi$。两式一致；极点由第一法覆盖，赤道处不存在全邻域可微图形：若在 $z=0$ 处有可微图形，则对球面恒等式求一阶偏导会强制 $x=y=0$，与 $x^2+y^2=1$ 矛盾。
+
+\origcomment
+这里第二种坐标算法只在 $\sin\varphi\ne0$
+且 $\cos\varphi\ne0$ 的局部坐标图内合法。
+在两极 $(0,0,\pm1)$，球面本身仍可写为
+$z=\pm\sqrt{1-x^2-y^2}$，从第一法得
+$z_{xx}=-1/z=\mp1$，参数奇性不是曲面奇性。
+
+\caiSixExercise{25}
+将 $u_x^2+u_y^2$ 和 $u_{xx}+u_{yy}$ 写成极坐标形式（第二问 $u\in C^2$）。
+\caiSixSolution
+在 $r>0$ 处令 $U(r,\theta)=u(r\cos\theta,r\sin\theta)$。链式法则给 $u_x=\cos\theta U_r-r^{-1}\sin\theta U_\theta,\ u_y=\sin\theta U_r+r^{-1}\cos\theta U_\theta$。平方相加得 $U_r^2+r^{-2}U_\theta^2$。记 $X=\cos\theta\,\partial_r-(\sin\theta/r)\partial_\theta$，$Y=\sin\theta\,\partial_r+(\cos\theta/r)\partial_\theta$。直接展开 $X^2+Y^2$，二阶交叉系数为 $2(-\cos\theta\sin\theta+\sin\theta\cos\theta)/r=0$，径向一阶系数为 $(\sin^2\theta+\cos^2\theta)/r=1/r$，角向一阶系数相消，故
+$\Delta u=U_{rr}+r^{-1}U_r+r^{-2}U_{\theta\theta}$。原点应另以直角坐标或极限处理。
+\caiSixExercise{26}
+在球坐标 $x=r\sin\varphi\cos\theta,y=r\sin\varphi\sin\theta,z=r\cos\varphi$ 下表示梯度模平方及拉普拉斯算子。
+\caiSixSolution
+第一问只需可微，第二问沿用原书连续二阶偏导条件。在 $r>0,0<\varphi<\pi$ 的正则坐标区，三个正交坐标切向量的长度为 $1,r,r\sin\varphi$。由梯度与坐标切向量的内积等于相应偏导，得
+\[
+|\nabla u|^2=U_r^2+r^{-2}U_\varphi^2+(r^2\sin^2\varphi)^{-1}U_\theta^2.
+\]
+为导出二阶式，对任意紧支撑测试函数 $\psi$ 使用直角坐标分部积分，再换元（雅可比 $J=r^2\sin\varphi$），以正交基表示 $\nabla u\cdot\nabla\psi$，分别对 $r,\varphi,\theta$ 分部积分：
+\[
+\Delta u=J^{-1}\left[\partial_r(JU_r)+\partial_\varphi(Jr^{-2}U_\varphi)+\partial_\theta(Jr^{-2}\sin^{-2}\varphi\,U_\theta)\right].
+\]
+由于 $u\in C^2$，连续函数的分布恒等式即逐点恒等式；展开即
+$\Delta u=r^{-2}\partial_r(r^2U_r)+(r^2\sin\varphi)^{-1}\partial_\varphi(\sin\varphi U_\varphi)+(r^2\sin^2\varphi)^{-1}U_{\theta\theta}$。坐标退化处不直接除零。
+\caiSixExercise{27}
+可微变换 $x=x(u,v),y=y(u,v)$ 的逆变换一阶偏导，设有关分母非零。
+\caiSixSolution
+若可微逆存在，复合映射的导数矩阵互逆。设 $J=x_u y_v-x_v y_u\ne0$，由 $(\partial(x,y)/\partial(u,v))(\partial(u,v)/\partial(x,y))=I_2$ 和二阶矩阵求逆得
+$u_x=y_v/J,u_y=-x_v/J,v_x=-y_u/J,v_y=x_u/J$。若仅假设原变换逐点可微，$J\ne0$ 本身不能保证邻域逆存在；通常附 $C^1$ 条件使用逆函数定理。
+\caiSixExercise{28}
+曲线 $3x^2+2y^2=12,z=0$ 绕 $y$ 轴所得旋转面在 $(0,\sqrt3,\sqrt2)$ 处的外单位法向量。
+\caiSixSolution
+旋转面 $3(x^2+z^2)+2y^2=12$。该点满足方程，梯度 $(0,4\sqrt3,6\sqrt2)$，模长 $\sqrt{120}$。故外单位法向为 $\boxed{(0,2\sqrt3,3\sqrt2)/\sqrt{30}}$。原书答案 $(0,\sqrt2,\sqrt3)/\sqrt5$ 与此等价（平方比及符号一致）。
+\caiSixExercise{29}
+$a,b,c>0$，曲面 $xyz=\lambda$ 与椭球 $x^2/a^2+y^2/b^2+z^2/c^2=1$ 在第一卦限相切，求 $\lambda$、切点、公共切平面。
+\caiSixSolution
+相切意味着两个非零梯度平行，故 $a^2yz/x=b^2xz/y=c^2xy/z$；正坐标给 $x^2/a^2=y^2/b^2=z^2/c^2=1/3$。故切点 $(a,b,c)/\sqrt3$，$\lambda=abc/(3\sqrt3)$，切平面 $x/a+y/b+z/c=\sqrt3$。代回两曲面且梯度平行，亦证充分；因切点各坐标均正，两曲面在该点的梯度均非零。公共平面由椭球切平面公式 $x_0x/a^2+y_0y/b^2+z_0z/c^2=1$ 得到。
+\caiSixExercise{30}
+求椭球 $x^2+y^2+z^2-yz=1$ 在 $xOy$ 平面上的投影闭域。
+\caiSixSolution
+配方为 $(z-y/2)^2+x^2+3y^2/4=1$。存在实数 $z$ 当且仅当 $1-x^2-3y^2/4\ge0$；反向取 $z=y/2\pm\sqrt{1-x^2-3y^2/4}$ 即可实现投影中每一点。因此投影为 $\boxed{x^2+3y^2/4\le1}$。
+\caiSixExercise{31}
+椭球 $x^2/a^2+y^2/b^2+z^2/c^2=1$ 上的法向量与 $x,z$ 正轴夹角相等，求轨迹及其 $xOy$ 投影。
+\caiSixSolution
+取外法向，其两个方向余弦相等当且仅当 $x/a^2=z/c^2$。轨迹为此平面与椭球交线，消去 $z$ 得投影
+$\boxed{(a^{-2}+c^2a^{-4})x^2+y^2/b^2=1,\ z=0}$。若角度定义为与无向轴的最小夹角，则条件是 $|x|/a^2=|z|/c^2$，需另加负号分支（两分支投影相同）；教材答案采用正轴方向。
+\caiSixExercise{32}
+$F\in C^1$ 且 $F_u,F_v$ 不同时为零，求曲面 $F((x-a)/(z-c),(y-b)/(z-c))=0$ 在任一点的切平面，并证明均经过固定点。
+\caiSixSolution
+在 $P_0=(x_0,y_0,z_0),z_0\ne c$，记 $u_0=(x_0-a)/(z_0-c),v_0=(y_0-b)/(z_0-c)$。乘去非零公共因子后，法向为 $(F_u,F_v,-u_0F_u-v_0F_v)$，偏导在 $(u_0,v_0)$ 取值。切平面为
+$F_u(x-x_0)+F_v(y-y_0)-(u_0F_u+v_0F_v)(z-z_0)=0$。代入 $(a,b,c)$ 左端为零。该定点无需位于原曲面的定义域。原题只要求找出一个公共固定点，并不保证唯一，例如 $F(u,v)=u$ 时曲面是去掉 $z=c$ 的平面 $x=a$，所有切平面重合，该平面的每一点都是公共点。
+\caiSixExercise{33}
+$\Phi\in C^1$，证明曲面 $ax+by+cz=\Phi(x^2+y^2+z^2)$ 在 $(x_0,y_0,z_0)$ 的法向与 $(x_0,y_0,z_0),(a,b,c)$ 共面。
+\caiSixSolution
+隐式函数的梯度为 $(a,b,c)-2\Phi'(r_0^2)(x_0,y_0,z_0)$，是后二向量的线性组合。正则点处即为非零法向，结论成立；若梯度为零，题设不能保证由该方程确定正则切平面，须附正则性条件。例如 $a=b=c=0,\Phi(t)=t$ 时，原方程只给出原点，根本不是具有切平面的正则曲面。
+\caiSixExercise{34}
+$u,v$ 在 $p_0$ 可微，求等值面 $v=v(p_0)$ 沿 $v$ 增大方向的法向量、$\nabla u(p_0)$ 及两者夹角余弦。
+\caiSixSolution
+若等值面在该点正则且 $\nabla v\ne0$，取 $\boldsymbol n=\nabla v(p_0)=(v_x,v_y,v_z)$，沿单位向量 $\boldsymbol n/|\boldsymbol n|$ 的方向导数为 $|\nabla v|>0$，且对等值面内任一可微曲线的切向量 $w$，链式法则给 $\nabla v\cdot w=0$；$\nabla u=(u_x,u_y,u_z)$，均在 $p_0$ 取值。当两梯度非零时 $\cos\theta=(u_xv_x+u_yv_y+u_zv_z)/(|\nabla u||\nabla v|)$。若某梯度为零，相应方向或夹角未定义，原题不能无条件使用该式。
+
+\origcomment
+若 $\nabla v=0$，不必断言等值面一定没有
+切平面，例如 $v(x,y,z)=z^3$ 的零等值面
+是平面 $z=0$；但所有方向的一阶方向导数
+均为零，不能由梯度确定严格增大方向。
+故应将曲面的几何正则性与给定定义函数的
+梯度非零条件分别说明。
+
+\caiSixExercise{35}
+可微函数 $u$ 由 $e^{z+u}-xy-yz-zu=0$ 确定，求 $p=(1,1,0)$ 处方向导数的最小值。
+\caiSixSolution
+在 $p$ 有 $e^u=1$ 故 $u=0$。隐式方程 $G=0$ 的 $G_u=e^{z+u}-z=1$，$(G_x,G_y,G_z)=(-1,-1,0)$，故 $\nabla u=(1,1,0)$。对任意单位方向 $\boldsymbol l$，$\nabla u\cdot\boldsymbol l\ge-|\nabla u|$，取唯一单位反梯度方向 $(-1,-1,0)/\sqrt2$ 达到 $\boxed{-\sqrt2}$。
+\caiSixExercise{36}
+求 $f=x+y+4\sin x\sin y$ 的极大值点及极小值点。
+\caiSixSolution
+可逆线性变换 $s=x+y,d=x-y$ 后 $f=s+2\cos d-2\cos s$。驻点满足 $\sin s=-1/2,\sin d=0$，即 $d=n\pi$，$s=-\pi/6+2k\pi$ 或 $s=7\pi/6+2k\pi$，$n,k\in\mathbb Z$。Hessian 在 $(s,d)$ 中为对角阵 $(2\cos s,-2\cos d)$，两项均非零。故 $s=-\pi/6+2k\pi$ 且 $n$ 奇数时为严格极小；$s=7\pi/6+2k\pi$ 且 $n$ 偶数时为严格极大；其余为鞍点。各点坐标 $((s+d)/2,(s-d)/2)$，无其他极值点。对应局部极小值为 $-\pi/6+2k\pi-2-\sqrt3$，局部极大值为 $7\pi/6+2k\pi+2+\sqrt3$。函数沿 $y=0$ 为 $f(x,0)=x$，故不存在全局最大值或最小值。
+% SOURCE-PART chapters/79-chapter6-original-exercises-37-to-50.tex e54d4fca684d8d8d4e476890ad8de94d32be4568
+% 蔡燧林第2版，第六章习题37--50；物理页247（书页238），参照原答案页249--250。
+\section{第六章习题37--50：极值、距离与椭球截面}
+\caiSixExercise{37}
+$z=z(x,y)$ 由 $(x+y)^2+(y+z)^2+(z+x)^2=3$ 确定且可微，求极值点及极值。
+\caiSixSolution
+令 $F=(x+y)^2+(y+z)^2+(z+x)^2-3$。对局部可微支的恒等式 $F(x,y,z(x,y))=0$ 求偏导得 $F_x+F_zz_x=F_y+F_zz_y=0$，所以内部极值点必有 $F_x=F_y=0$，不需事先假设 $F_z\ne0$，即 $2x+y+z=0,\ x+2y+z=0$，故 $x=y=-z/3$。配方令 $X=x+z/3,Y=y+z/3$，则原式为
+\[
+2(X^2+XY+Y^2)+4z^2/3=3.
+\]
+因二次型正定，$|z|\le3/2$，仅在 $x=y=-z/3$ 取等。两点 $(x,y,z)=(-1/2,-1/2,3/2),(1/2,1/2,-3/2)$ 处 $F_z=2(x+y+2z)=8z/3=\pm4$，由隐函数定理确有局部光滑支，分别为严格极大和极小值点；在包含相应点的支上还是全局最大和最小。没有其他内部局部极值。
+\caiSixExercise{38}
+求 $u=x^2+2y^2+3z^2$ 在闭球 $x^2+y^2+z^2\le100$ 上的最大、最小值。
+\caiSixSolution
+$0\le u\le3(x^2+y^2+z^2)\le300$，且 $3(x^2+y^2+z^2)-u=2x^2+y^2$，最小值0仅在原点取得，最大值300仅在 $(0,0,\pm10)$ 取得。
+\caiSixExercise{39}
+求 $u=x^2+y^2-12x+16y$ 在 $x^2+y^2\le25$ 上的最大、最小值。
+\caiSixSolution
+$u=(x-6)^2+(y+8)^2-100$。记 $A=(6,-8)$，$|A|=10$。圆盘内点到 $A$ 的距离介于5和15，分别由三角不等式与反三角不等式给出。等号分别在 $(3,-4)$ 与 $(-3,4)$ 达到，故 $\boxed{\min u=-75,\ \max u=125}$。
+\caiSixExercise{40}
+过第一卦限点 $(a,b,c)$ 作平面，与三坐标轴的正半轴相交，使它与三个坐标平面围成的四面体体积最小，求平面。
+\caiSixSolution
+设三截距 $p,q,r>0$，则 $a/p+b/q+c/r=1$。令 $s=a/p,t=b/q,w=c/r$，均正且和为1，故 $stw\le1/27$。体积 $pqr/6=abc/(6stw)\ge9abc/2$，等号仅当 $s=t=w=1/3$。最优平面为 $\boxed{x/(3a)+y/(3b)+z/(3c)=1}$。
+\caiSixExercise{41}
+在第一卦限内作椭球 $x^2/a^2+y^2/b^2+z^2/c^2=1$ 的切平面，使其与坐标平面围成的四面体体积最小，求切点。
+\caiSixSolution
+在正坐标切点 $(x_0,y_0,z_0)$，截距分别为 $a^2/x_0,b^2/y_0,c^2/z_0$，体积为 $a^2b^2c^2/(6x_0y_0z_0)$。对三个正数 $x_0^2/a^2,y_0^2/b^2,z_0^2/c^2$ 使用算术--几何平均不等式，其和为1，故 $(x_0y_0z_0/abc)^2\le1/27$，即 $x_0y_0z_0\le abc/(3\sqrt3)$，等号仅在 $\boxed{(a,b,c)/\sqrt3}$ 达到。最小体积为 $\sqrt3 abc/2$。
+\caiSixExercise{42}
+求曲面 $4z=3x^2-2xy+3y^2$ 到平面 $x+y-4z=1$ 的最短距离。
+\caiSixSolution
+曲面上点的距离为 $|x+y-3x^2+2xy-3y^2-1|/\sqrt{18}$。令 $X=x-1/4,Y=y-1/4$，绝对值内恰为 $-3/4-(3X^2-2XY+3Y^2)$，二次型 $3X^2-2XY+3Y^2=2X^2+2Y^2+(X-Y)^2$ 正定，绝对值内恒负，故最短距离 $\boxed{(3/4)/\sqrt{18}=\sqrt2/8}$，在 $(1/4,1/4,1/16)$ 唯一达到。
+\caiSixExercise{43}
+原点到曲线 $x^2+y^2-z^2=0,\ 3x+z-1=0$ 上点的距离有无最长、最短？
+\caiSixSolution
+距离为 $\sqrt2|z|$。消去 $x=(1-z)/3$，存在实数 $y$ 当且仅当 $z^2-(1-z)^2/9\ge0$，即 $(4z-1)(2z+1)\ge0$，所以 $z\in(-\infty,-1/2]\cup[1/4,\infty)$。对于可行的每个 $z$，取 $x=(1-z)/3,\ y=\pm\sqrt{z^2-(1-z)^2/9}$ 即得到曲线上点，故 $z$ 可无界增大，无最大距离；最小为 $\boxed{\sqrt2/4}$，仅在 $(1/4,0,1/4)$ 达到。
+\caiSixExercise{44}
+$u=75-x^2-y^2+xy$，$D:x^2+y^2-xy\le75$。
+(1) 在 $M_0\in D$ 求使方向导数最大的单位方向，并以 $g(x_0,y_0)$ 记其最大值；
+(2) 在边界上求 $g$ 最大值。
+\caiSixSolution
+$\nabla u=(y-2x,x-2y)$，非零时最大方向为 $\nabla u/|\nabla u|$，$g=\sqrt{5x^2+5y^2-8xy}$；原点梯度为零时任一方向导数均为零。边界上的最大方向指向域内（沿负约束梯度），故相对域亦可取。
+令 $p=(x+y)/\sqrt2,q=(x-y)/\sqrt2$，则边界为 $p^2/2+3q^2/2=75$，而 $g^2=p^2+9q^2\le6(p^2/2+3q^2/2)=450$。等号在 $p=0,q=\pm\sqrt{50}$，即 $(5,-5),(-5,5)$ 达到。因此 $\boxed{\max g=15\sqrt2}$。原书物理页250的答案450实际是 $\max g^2$，并非题设中的 $\max g$。独立验算：边界上 $x^2+y^2=75+xy$，所以 $g^2=375-3xy$；又 $(x+y)^2=75+3xy\ge0$，得 $xy\ge-25$，于是 $g^2\le450$。取 $x=-y=\pm5$ 达到上界，故原书答案必须开平方。
+\caiSixExercise{45}
+求曲线 $x^2+y^2-2z^2=0,\ x+y+3z=5$ 上离 $xOy$ 平面最远、最近的点。
+\caiSixSolution
+由 $(x+y)^2\le2(x^2+y^2)=4z^2$ 得 $|5-3z|\le2|z|$，等价于 $(z-1)(z-5)\le0$，故 $1\le z\le5$。反过来对于任意 $z\in[1,5]$，令 $s=5-3z$、$d=\pm\sqrt{4z^2-s^2}$，则 $(x,y)=((s+d)/2,(s-d)/2)$ 满足两约束，故所给区间是精确的可行投影。端点均可实现，且等号要求 $x=y$。距离 $|z|=z$，最近点 $\boxed{(1,1,1)}$，最远点 $\boxed{(-5,-5,5)}$，分别唯一。
+\caiSixExercise{46}
+$u=x+y+z$，球面 $S:x^2+y^2+z^2=1$ 上何点沿外法线方向的方向导数最大？
+\caiSixSolution
+外单位法向为 $(x,y,z)$，故该导数为 $x+y+z\le\sqrt3\sqrt{x^2+y^2+z^2}=\sqrt3$，等号仅在 $\boxed{(1,1,1)/\sqrt3}$ 达到。
+\caiSixExercise{47}
+实数 $x,y,z$ 满足 $e^x+y^2+|z|=3$，证明 $e^xy^2|z|\le1$。
+\caiSixSolution
+三项非负且和3，算术--几何均值不等式给乘积不超过1，等号当且仅当三项均为1，即 $x=0,y=\pm1,z=\pm1$。
+\caiSixExercise{48}
+在 $x^2+y^2+z^2=1,\ x+y+z=0$ 下求 $u=xyz$ 最大、最小值。
+\caiSixSolution
+可行集为圆，紧致且两约束梯度线性无关（若平行则 $x=y=z$，与约束矛盾）。驻点满足 $yz=2\lambda x+\mu$ 等循环方程；两两相减得 $(y-x)(z+2\lambda)=0$ 等式。若三个坐标互异，从三条相减后的等式依次得到 $z=x=y=-2\lambda$，与互异假设矛盾，故至少两个坐标相等。不妨 $x=y=t,z=-2t$，由约束 $t=\pm1/\sqrt6$。比较得 $\boxed{\min u=-1/(3\sqrt6),\ \max u=1/(3\sqrt6)}$，取等点为上述两组及其坐标轮换。
+\caiSixExercise{49}
+在 $x^2+y^2+z^2=1,\ x\cos\alpha+y\cos\beta+z\cos\gamma=0$ 下求 $u=x^2/a^2+y^2/b^2+z^2/c^2$ 极值，其中 $a>b>c>0$，方向余弦平方和为1。
+\caiSixSolution
+令 $D=\operatorname{diag}(a^{-2},b^{-2},c^{-2})$，$n=(\cos\alpha,\cos\beta,\cos\gamma)$。取 $n^\perp$ 正交单位基组成 $3\times2$ 矩阵 $E$，约束化为 $v=Et,\ |t|=1$，目标 $t^\mathsf{T}Mt$，$M=E^\mathsf{T}DE$ 为实对称矩阵。故极值为其两特征值（按非降序）。
+迹 $T=\operatorname{tr}D-n^\mathsf{T}Dn$，即
+$T=\sin^2\alpha/a^2+\sin^2\beta/b^2+\sin^2\gamma/c^2$。
+在正交基 $(E,n)$ 中取末位主余子式，得
+$K=\det M=n^\mathsf{T}\operatorname{adj}(D)n
+=\cos^2\alpha/(b^2c^2)+\cos^2\beta/(a^2c^2)+\cos^2\gamma/(a^2b^2)$。
+因此
+\[
+\boxed{u_{\min}=(T-\sqrt{T^2-4K})/2,\qquad u_{\max}=(T+\sqrt{T^2-4K})/2}.
+\]
+原书答案要求两根严格不等，但并非总成立：取 $q=(\cos t,0,\sin t)$，使 $a^{-2}\cos^2t+c^{-2}\sin^2t=b^{-2}$（由严格介于两端可选 $t$），令 $n$ 垂直于 $q$ 及 $y$ 轴，则限制矩阵为 $b^{-2}I_2$，具体可取 $d_1=a^{-2},d_2=b^{-2},d_3=c^{-2}$，$q=(\sqrt{(d_3-d_2)/(d_3-d_1)},0,\sqrt{(d_2-d_1)/(d_3-d_1)})$，并取 $n=(-q_z,0,q_x)$。此时 $q$ 和 $(0,1,0)$ 构成约束平面的正交单位基，限制矩阵的两对角元均为 $d_2$、非对角元为0，故两根相等，整个约束圆上函数为常数。若两根不同，取对应单位特征向量 $t_\pm$，极值点为 $\pm Et_\pm$；若重根，则全部可行点取同一值。
+
+\origcomment
+重根条件亦可完全分类。记
+$d_1=a^{-2}<d_2=b^{-2}<d_3=c^{-2}$。
+若限制二次型为 $\lambda$ 倍欧氏平方模，
+二维平面 $n^\perp$ 与 $x=0$、$z=0$
+分别存在非零公共向量，故 $\lambda\ge d_2$
+及 $\lambda\le d_2$，即 $\lambda=d_2$。
+于是平面上恒有
+$(d_3-d_2)z^2=(d_2-d_1)x^2$。
+由线性空间不能是两个真线性子空间的并，
+整个平面必须为
+$z=\pm\sqrt{(d_2-d_1)/(d_3-d_2)}\,x$
+之一。反向直接代入即得限制二次型为
+$d_2$ 倍平方模。等价的单位法向条件是
+\[
+ n_y=0,\qquad
+ n_x^2=\frac{d_2-d_1}{d_3-d_1},\quad
+ n_z^2=\frac{d_3-d_2}{d_3-d_1}.
+\]
+除此之外两根严格不同。这给出重根的完整
+必要充分条件，而不只是一个反例。
+
+\caiSixExercise{50}
+求过原点的平面 $x\cos\alpha+y\cos\beta+z\cos\gamma=0$ 被椭球 $x^2/a^2+y^2/b^2+z^2/c^2=1$ 截下的面积。
+\caiSixSolution
+令 $L=\operatorname{diag}(a,b,c)$，$n=(\cos\alpha,\cos\beta,\cos\gamma)$ 为单位法向。逆像为单位球的中心圆盘，法向 $m=L^\mathsf{T}n/|L^\mathsf{T}n|$。对圆盘正交单位基 $e_1,e_2$ 取叉积 $e_1\times e_2=m$，线性映射的面积倍率
+$|(Le_1)\times(Le_2)|=\det L\,|L^{-\mathsf{T}}m|=abc/|L^\mathsf{T}n|$。该叉积恒等式可与任意向量 $Lv$ 作内积验证：两边均为 $\det L\,\det(e_1,e_2,v)$，且 $L$ 可逆。
+故截面面积
+\[
+\boxed{\frac{\pi abc}{\sqrt{a^2\cos^2\alpha+b^2\cos^2\beta+c^2\cos^2\gamma}}}.
+\]
+% SOURCE-PART chapters/81-chapter6-exercise51-pending-orientation.tex 8dd78290f602407df68da830b1653eb4ae119db0
+% 原扫描物理页247（印刷238页），原书答案物理页250（印刷241页）。
+% 历史文件名保留；全方向全局最优性现已证明。
+\section{第六章习题51：任意方向长方体的体积极值}
+\noindent\textbf{习题51}\srcpage{247}\par\smallskip
+在椭圆抛物面 $z/c=x^2/a^2+y^2/b^2$ 与平面 $z=c$ 围成的区域中，求可放入的长方体的最大体积，其中 $a,b,c>0$。
+\origsolution
+原书未限定长方体的朝向。下面证明更强的结论：即使允许任意平行六面体，最大体积仍为 $abc/2$。
+
+\textbf{第一步：归一化。}
+令 $(X,Y,Z)=(x/a,y/b,z/c)$，原区域化为
+$K=\{(X,Y,Z):X^2+Y^2\le Z\le1\}$。
+体积缩放因子为 $1/(abc)$。长方体的像为平行六面体，因此只需证明 $K$ 中任意平行六面体的体积不超过 $1/2$。
+
+设非退化平行六面体为
+$P=\{p+t_1v_1+t_2v_2+t_3v_3:0\le t_i\le1\}$，
+其中 $v_i=(h_i,w_i)$、$h_i\in\mathbb R^2$、$w_i\in\mathbb R$。
+通过反向选取棱向量并相应移动基点，再重编号，可设 $w_1\ge w_2\ge w_3\ge0$。
+记 $W=w_1+w_2+w_3$、$z_0=p_Z$、$D=|\det(v_1,v_2,v_3)|$。
+因为 $P\subset K$，有 $0\le z_0$、$z_0+W\le1$。
+非退化保证 $w_1>0$；退化时体积为零，无须讨论。
+
+\textbf{第二步：水平截面的面积与体积。}
+在水平面 $Z=z_0+\ell$ 内，消去
+$t_1=(\ell-w_2t_2-w_3t_3)/w_1$，
+所得水平坐标关于 $(t_2,t_3)$ 的仿射映射，其线性列向量为
+$h_2-(w_2/w_1)h_1,\ h_3-(w_3/w_1)h_1$。
+由行列式的列消元，这个二维映射的面积倍率恰为 $D/w_1$。
+任何该截面内的四边形均位于半径 $\sqrt{z_0+\ell}$ 的圆盘中，面积至多 $2(z_0+\ell)$：其两条对角线长度均不超过 $2\sqrt{z_0+\ell}$，面积为对角线叉积绝对值的一半。允许一个顶点落在边上的退化四边形，结论仍成立。
+
+\textbf{第三步：按竖直棱分量分两类。}
+
+若 $w_1\ge w_2+w_3$，取 $\ell=w_2+w_3$。对所有 $(t_2,t_3)\in[0,1]^2$，均有 $0\le t_1\le1$。该水平截面含整个参数正方形的像，面积为 $D/w_1$，因此
+\[
+D\le 2w_1(z_0+w_2+w_3)\le2w_1(1-w_1)\le\tfrac12.
+\]
+
+若 $w_1<w_2+w_3$，记 $s=w_2+w_3$、$r=w_1/s$，则 $1/2\le r<1$。取 $\ell=w_1$。
+在 $(t_2,t_3)$ 平面选取四点
+$(0,0),(1,0),(r,r),(0,1)$。
+四点满足 $0\le t_2,t_3\le1$ 与 $0\le w_2t_2+w_3t_3\le w_1$，故对应的 $t_1$ 均在 $[0,1]$。由凸性，整个四边形均在可行参数域内。四边形面积为 $r$（鞋带公式；$r=1/2$ 时允许退化为三角形）。其水平像面积为 $rD/w_1=D/s$。
+应用圆盘四边形面积上界，得
+\[
+D\le2s(z_0+w_1)\le2s(1-s)\le\tfrac12.
+\]
+两类均覆盖任意非退化平行六面体；其中最后的不等式来自 $2u(1-u)=1/2-2(u-1/2)^2$。
+
+\textbf{第四步：等号可达。}
+在原坐标中取长方体
+$[-a/2,a/2]\times[-b/2,b/2]\times[c/2,c]$。
+其中 $x^2/a^2+y^2/b^2\le1/2\le z/c\le1$，确实包含于原区域，体积为 $abc/2$。
+结合全局上界，得到
+\[
+\boxed{V_{\max}=\frac{abc}{2}}.
+\]
+这证明了原书答案，不需要棱与坐标轴平行的附加假设。
+
+\origcomment
+还可从上述两类截面估计确定原长方体的取等方向。
+若达到 $D=1/2$，所选截面内四边形必须为
+圆内最大面积四边形，即四个不同顶点均在圆周上、
+两条对角线为相互垂直的直径，因而是正方形。
+这样的顶点都在抛物面 $Z=|H|^2$ 上。
+若一个顶点的参数 $t_1$ 严格介于0和1，
+它便位于平行六面体沿 $v_1$ 的一条非退化线段内部。
+若 $h_1\ne0$，严格凸性使该内点满足 $Z>|H|^2$；
+若 $h_1=0$，由于 $w_1>0$，内点也严格高于
+该线段下端的高度，故仍有 $Z>|H|^2$。
+两者都矛盾。因此四顶点的 $t_1$ 均为0或1。
+
+第二类中 $(1,0),(0,1)$ 对应
+$t_1=1-w_2/w_1,1-w_3/w_1$，
+故 $w_2,w_3$ 各为0或 $w_1$。
+由 $w_2+w_3>w_1$ 得二者均为 $w_1$，
+此时 $r=1/2$，四边形退化为三角形，
+不能达到正方形面积上界。因此第二类不能取等。
+
+第一类中四顶点的 $t_1$ 分别为
+$(w_2+w_3)/w_1,w_2/w_1,w_3/w_1,0$，
+故或者 $w_2=w_3=0$，或者 $w_2=w_1,w_3=0$。
+后一情形若取等，则 $w_1=1/2$ 且 $z_0=0$，
+从而基点及基点加 $v_3$ 均在 $Z=0$ 的唯一点
+$(0,0,0)$，迫使 $v_3=0$，矛盾。
+故只有 $w_2=w_3=0,w_1=1/2,z_0=1/2$。
+
+对于原坐标中的长方体，两条水平棱张成水平面，
+第三条棱与二者垂直，必为竖直棱。
+归一化底面是半径 $1/\sqrt2$ 圆盘内的内接正方形。
+若 $a\ne b$，其相邻单位方向可写为
+$(\cos t,\sin t),(-\sin t,\cos t)$，
+经逆缩放后内积为 $(b^2-a^2)\sin t\cos t$，
+正交性迫使 $\sin t\cos t=0$，即棱沿坐标轴。
+若 $a=b$，底面正方形可绕竖轴任意旋转。
+所以原长方体的最优高度均为 $c/2$，
+底面中心在轴上，且底面位于 $z=c/2$，
+其余取等自由度仅如上所述。

@@ -1,0 +1,2968 @@
+% ===== 原文件 chapters/s2010.tex | Git blob 5f5547795a7461607b535698863b045e00e1db74 =====
+\chapter{2010 年解答}
+
+第 71 届普特南数学竞赛于 2010 年 12 月 4 日（星期六）举行。
+
+\section*{A--1}\label{sol:2010A1}\qquad{\small（见试题第 \pageref{prob:2010A1} 页）}
+最大的这样的 $k$ 是 $\lfloor\frac{n+1}{2}\rfloor=\lceil\frac n2\rceil$。对偶数 $n$，此值由划分
+\[
+\{1,n\},\{2,n-1\},\dots
+\]
+达到；对奇数 $n$，由划分
+\[
+\{n\},\{1,n-1\},\{2,n-2\},\dots
+\]
+达到。
+
+看出这是最优的一种方式是：公共和永不能小于 $n$，因为 $n$ 本身属于某个盒子。这推出 $k\le(1+\cdots+n)/n=(n+1)/2$。另一种论证是：若 $k>(n+1)/2$，则由鸽巢原理会有两个各含一个数的盒子，但这样的盒子不可能有相同和。
+
+\noindent\textbf{注：}一个微妙得多的问题是：求使这样的排列不存在的、最小的 $k$（作为 $n$ 的函数）。
+
+\section*{A--2}\label{sol:2010A2}\qquad{\small（见试题第 \pageref{prob:2010A2} 页）}
+仅有的这样的函数是 $f(x)=cx+d$ 这种形式（$c,d$ 为实数），它们显然满足性质。为证此事，假设 $f$ 具有所需性质。则对任意 $x\in\mathbb{R}$，
+\begin{align*}
+2f'(x)&=f(x+2)-f(x)\\
+&=(f(x+2)-f(x+1))+(f(x+1)-f(x))\\
+&=f'(x+1)+f'(x).
+\end{align*}
+故 $f'(x+1)=f'(x)$。
+
+定义函数 $g:\mathbb{R}\to\mathbb{R}$ 为 $g(x)=f(x+1)-f(x)$，令 $c=g(0)$，$d=f(0)$。对所有 $x\in\mathbb{R}$，$g'(x)=f'(x+1)-f'(x)=0$，故 $g(x)=c$ 恒成立，且 $f'(x)=f(x+1)-f(x)=g(x)=c$，故 $f(x)=cx+d$ 恒成立，正是所求。
+
+\section*{A--3}\label{sol:2010A3}\qquad{\small（见试题第 \pageref{prob:2010A3} 页）}
+若 $a=b=0$，则所求结果平凡成立，故假设 $a,b$ 至少一个非零。取任意点 $(a_{0},b_{0})\in\mathbb{R}^{2}$，设 $L$ 是由参数方程 $L(t)=(a_{0},b_{0})+(a,b)t$（$t\in\mathbb{R}$）给出的直线。由链式法则与所给方程，有 $\frac{d}{dt}(h\circ L)=h\circ L$。若写 $f=h\circ L:\mathbb{R}\to\mathbb{R}$，则对所有 $t$ 有 $f'(t)=f(t)$。由此推出对某个常数 $C$ 有 $f(t)=Ce^{t}$。由于对所有 $t$ 有 $|f(t)|\le M$，必须有 $C=0$。故 $h(a_{0},b_{0})=0$；由于 $(a_{0},b_{0})$ 是任意点，$h$ 在整个 $\mathbb{R}^{2}$ 上恒为零。
+
+\section*{A--4}\label{sol:2010A4}\qquad{\small（见试题第 \pageref{prob:2010A4} 页）}
+令
+\[
+N=10^{10^{10^{n}}}+10^{10^{n}}+10^{n}-1.
+\]
+写 $n=2^{m}k$（$m$ 为非负整数，$k$ 为正奇数）。对任何非负整数 $j$，
+\[
+10^{2^{m}j}\equiv(-1)^{j}\pmod{10^{2^{m}}+1}.
+\]
+由于 $10^{n}\ge n\ge2^{m}\ge m+1$，$10^{n}$ 被 $2^{n}$ 整除、从而被 $2^{m+1}$ 整除，且类似地 $10^{10^{n}}$ 被 $2^{10^{n}}$ 整除、从而被 $2^{m+1}$ 整除。故
+\[
+N\equiv1+1+(-1)+(-1)\equiv0\pmod{10^{2^{m}}+1}.
+\]
+由于 $N\ge10^{10^{n}}>10^{n}+1\ge10^{2^{m}}+1$，推出 $N$ 是合数。
+
+\section*{A--5}\label{sol:2010A5}\qquad{\small（见试题第 \pageref{prob:2010A5} 页）}
+先从三个引理开始。
+
+\begin{lemma}
+若 $\mathbf{x},\mathbf{y}\in G$ 是非零正交向量，则 $\mathbf{x}*\mathbf{x}$ 平行于 $\mathbf{y}$。
+\end{lemma}
+\begin{proof}
+令 $\mathbf{z}=\mathbf{x}\times\mathbf{y}\ne0$，使 $\mathbf{x},\mathbf{y}$ 与 $\mathbf{z}=\mathbf{x}*\mathbf{y}$ 非零且两两正交。则 $\mathbf{w}=\mathbf{x}\times\mathbf{z}\ne0$，故 $\mathbf{w}=\mathbf{x}*\mathbf{z}$ 非零且与 $\mathbf{x}$、$\mathbf{z}$ 正交。然而若 $(\mathbf{x}*\mathbf{x})\times\mathbf{y}\ne0$，则 $\mathbf{w}=\mathbf{x}*(\mathbf{x}*\mathbf{y})=(\mathbf{x}*\mathbf{x})*\mathbf{y}=(\mathbf{x}*\mathbf{x})\times\mathbf{y}$ 也与 $\mathbf{y}$ 正交，矛盾。
+\end{proof}
+
+\begin{lemma}
+若 $\mathbf{x}\in G$ 非零，且存在非零的 $\mathbf{y}\in G$ 与 $\mathbf{x}$ 正交，则 $\mathbf{x}*\mathbf{x}=0$。
+\end{lemma}
+\begin{proof}
+引理 1 推出 $\mathbf{x}*\mathbf{x}$ 既平行于 $\mathbf{y}$ 又平行于 $\mathbf{x}\times\mathbf{y}$，故它必为零。
+\end{proof}
+
+\begin{lemma}
+若 $\mathbf{x},\mathbf{y}\in G$ 可交换，则 $\mathbf{x}\times\mathbf{y}=0$。
+\end{lemma}
+\begin{proof}
+若 $\mathbf{x}\times\mathbf{y}\ne0$，则 $\mathbf{y}\times\mathbf{x}$ 非零且与 $\mathbf{x}\times\mathbf{y}$ 不同。故 $\mathbf{x}*\mathbf{y}=\mathbf{x}\times\mathbf{y}$ 且 $\mathbf{y}*\mathbf{x}=\mathbf{y}\times\mathbf{x}\ne\mathbf{x}*\mathbf{y}$。
+\end{proof}
+
+现在开始证明。反设存在 $\mathbf{a},\mathbf{b}\in G$ 使 $\mathbf{a}\times\mathbf{b}\ne0$。令 $\mathbf{c}=\mathbf{a}\times\mathbf{b}=\mathbf{a}*\mathbf{b}$，使 $\mathbf{a},\mathbf{b},\mathbf{c}$ 非零且线性无关。设 $\mathbf{e}$ 是 $G$ 的单位元。由于 $\mathbf{e}$ 与 $\mathbf{a},\mathbf{b},\mathbf{c}$ 可交换，由引理 3 有 $\mathbf{e}\times\mathbf{a}=\mathbf{e}\times\mathbf{b}=\mathbf{e}\times\mathbf{c}=0$。由于 $\mathbf{a},\mathbf{b},\mathbf{c}$ 张成 $\mathbb{R}^{3}$，对所有 $\mathbf{x}\in\mathbb{R}^{3}$ 有 $\mathbf{e}\times\mathbf{x}=0$，故 $\mathbf{e}=0$。
+
+由于 $\mathbf{b},\mathbf{c}$ 与 $\mathbf{b}\times\mathbf{c}=\mathbf{b}*\mathbf{c}$ 非零且两两正交，引理 2 推出
+\[
+\mathbf{b}*\mathbf{b}=\mathbf{c}*\mathbf{c}=(\mathbf{b}*\mathbf{c})*(\mathbf{b}*\mathbf{c})=0=\mathbf{e}.
+\]
+故 $\mathbf{b}*\mathbf{c}=\mathbf{c}*\mathbf{b}$；但由引理 3 这将推出 $\mathbf{b}\times\mathbf{c}=0$，与 $\mathbf{b}\times\mathbf{c}\ne0$ 矛盾。所求结果成立。
+
+\section*{A--6}\label{sol:2010A6}\qquad{\small（见试题第 \pageref{prob:2010A6} 页）}
+\noindent\textbf{解法一：}注意对 $f$ 的假设推出对所有 $x\in[0,+\infty)$ 有 $f(x)>0$，故被积函数是 $f$ 的连续函数，积分有意义。把积分改写为
+\[
+\int_{0}^{\infty}\left(1-\frac{f(x+1)}{f(x)}\right)\,dx,
+\]
+反设它收敛到有限极限 $L$。对 $n\ge0$，定义勒贝格可测集
+\[
+I_{n}=\{x\in[0,1]:1-\frac{f(x+n+1)}{f(x+n)}\le1/2\}.
+\]
+则 $L\ge\sum_{n=0}^{\infty}\frac12(1-\mu(I_{n}))$，故后者收敛。特别地，存在非负整数 $N$ 使 $\sum_{n=N}^{\infty}(1-\mu(I_{n}))<1$；则交集
+\[
+I=\bigcap_{n=N}^{\infty}I_{n}=[0,1]-\bigcup_{n=N}^{\infty}([0,1]-I_{n})
+\]
+有正的勒贝格测度（其测度至少为 $1-\sum_{n=N}^{\infty}(1-\mu(I_{n}))>0$）。（译注：原文虽称``交集''，却写成并集 $I=\bigcup_{n\ge N}I_{n}$；下文需要对每个 $i\ge N$ 都在 $I$ 上有 $1-f(x+i+1)/f(x+i)\le1/2$，故应为交集。）
+
+由带余项的泰勒定理，对 $t\in[0,1/2]$，
+\begin{align*}
+-\log(1-t)&\le t+\frac{t^{2}}{2}\sup_{t\in[0,1/2]}\left\{\frac{1}{(1-t)^{2}}\right\}\\
+&=t+2t^{2}\le2t.
+\end{align*}
+对每个非负整数 $n\ge N$，有
+\begin{align*}
+L&\ge\int_{N}^{n}\left(1-\frac{f(x+1)}{f(x)}\right)\,dx\\
+&=\sum_{i=N}^{n-1}\int_{0}^{1}\left(1-\frac{f(x+i+1)}{f(x+i)}\right)\,dx\\
+&\ge\sum_{i=N}^{n-1}\int_{I}\left(1-\frac{f(x+i+1)}{f(x+i)}\right)\,dx\\
+&\ge\frac12\sum_{i=N}^{n-1}\int_{I}\log\frac{f(x+i)}{f(x+i+1)}\,dx\\
+&=\frac12\int_{I}\left(\sum_{i=N}^{n-1}\log\frac{f(x+i)}{f(x+i+1)}\right)\,dx\\
+&=\frac12\int_{I}\log\frac{f(x+N)}{f(x+n)}\,dx.
+\end{align*}
+对每个 $x\in I$，$\log f(x+N)/f(x+n)$ 是 $n$ 的严格递增无界函数。由单调收敛定理，当 $n\to+\infty$ 时积分 $\int_{I}\log(f(x+N)/f(x+n))\,dx$ 无限增长，矛盾。故原积分发散，正是所求。
+
+\noindent\textbf{注：}此解受如下常用事实启发：无穷乘积 $(1+x_{1})(1+x_{2})\cdots$ 绝对收敛当且仅当级数 $x_{1}+x_{2}+\cdots$ 绝对收敛。开头需要额外的测度论证，因为不能对 $[0,1)$ 中所有 $t$ 一致地把 $-\log(1-t)$ 用 $t$ 的固定倍数界定。
+
+Greg Martin 建议一个避免使用勒贝格测度的变体解。先注意若 $f(y)>2f(y+1)$，则要么 $f(y)>\sqrt2 f(y+1/2)$、要么 $f(y+1/2)>\sqrt2 f(y+1)$，两种情形都推出
+\[
+\int_{y-1/2}^{y+1/2}\frac{f(x)-f(x+1)}{f(x)}\,dx>\frac12\left(1-\frac{1}{\sqrt2}\right)>\frac17.
+\]
+若存在任意大的 $y$ 使 $f(y)>2f(y+1)$，则推出原积分大于 $1/7$ 的任何倍数，故发散。否则对大的 $x$ 可如上解论证
+\[
+\frac{f(x)-f(x+1)}{f(x)}>\frac35\log\frac{f(x)}{f(x+1)},
+\]
+再用裂项和得到发散。
+
+\noindent\textbf{解法二：}（Paul Allen 传达）设 $b>a$ 是非负整数。则
+\begin{align*}
+\int_{a}^{b}\frac{f(x)-f(x+1)}{f(x)}\,dx&=
+\sum_{k=a}^{b-1}\int_{0}^{1}\frac{f(x+k)-f(x+k+1)}{f(x+k)}\,dx\\
+&=\int_{0}^{1}\sum_{k=a}^{b-1}\frac{f(x+k)-f(x+k+1)}{f(x+k)}\,dx\\
+&\ge\int_{0}^{1}\sum_{k=a}^{b-1}\frac{f(x+k)-f(x+k+1)}{f(x+a)}\,dx\\
+&=\int_{0}^{1}\frac{f(x+a)-f(x+b)}{f(x+a)}\,dx.
+\end{align*}
+由于 $f(x)\to0$，给定 $a$ 可选整数 $l(a)>a$ 使 $f(l(a))<f(a+1)/2$；则对所有 $x\in[0,1]$ 有 $\frac{f(x+a)-f(x+l(a))}{f(x+a)}\ge1-\frac{f(l(a))}{f(a+1)}>1/2$。故若定义整数序列 $a_{n}$ 为 $a_{0}=0$、$a_{n+1}=l(a_{n})$，则
+\begin{align*}
+\int_{0}^{\infty}\frac{f(x)-f(x+1)}{f(x)}\,dx&=
+\sum_{n=0}^{\infty}\int_{a_{n}}^{a_{n+1}}\frac{f(x)-f(x+1)}{f(x)}\,dx\\
+&>\sum_{n=0}^{\infty}\int_{0}^{1}(1/2)\,dx,
+\end{align*}
+最后的和显然发散。
+
+\noindent\textbf{解法三：}（Joshua Rosenberg 给出，Catalin Zara 传达）若原积分收敛，则一方面被积函数 $(f(x)-f(x+1))/f(x)=1-f(x+1)/f(x)$ 不能随 $x\to\infty$ 趋于 $1$。另一方面，对任何 $a\ge0$，
+\begin{align*}
+0&<\frac{f(a+1)}{f(a)}\\
+&<\frac{1}{f(a)}\int_{a}^{a+1}f(x)\,dx\\
+&=\frac{1}{f(a)}\int_{a}^{\infty}(f(x)-f(x+1))\,dx\\
+&\le\int_{a}^{\infty}\frac{f(x)-f(x+1)}{f(x)}\,dx,
+\end{align*}
+最后的表达式随 $a\to\infty$ 趋于 $0$。故由夹逼定理，随 $a\to\infty$ 有 $f(a+1)/f(a)\to0$，矛盾。
+
+\section*{B--1}\label{sol:2010B1}\qquad{\small（见试题第 \pageref{prob:2010B1} 页）}
+\noindent\textbf{解法一：}不存在这样的序列。若存在，则 Cauchy--Schwarz 不等式推出
+\begin{align*}
+8&=(a_{1}^{2}+a_{2}^{2}+\cdots)(a_{1}^{4}+a_{2}^{4}+\cdots)\\
+&\ge(a_{1}^{3}+a_{2}^{3}+\cdots)^{2}=9,
+\end{align*}
+矛盾。
+
+\noindent\textbf{解法二：}（Catalin Zara 传达）假设存在这样的序列。若对所有 $k$ 有 $a_{k}^{2}\in[0,1]$，则对所有 $k$ 有 $a_{k}^{4}\le a_{k}^{2}$，故
+\[
+4=a_{1}^{4}+a_{2}^{4}+\cdots\le a_{1}^{2}+a_{2}^{2}+\cdots=2,
+\]
+矛盾。故存在正整数 $k$ 使 $a_{k}^{2}\ge1$。此时对大的 $m$，$a_{k}^{2m}>2m$，故 $a_{1}^{2m}+a_{2}^{2m}+\cdots\ne2m$。
+
+\noindent\textbf{解法三：}推广第二解：对任何正整数 $k$，在级数 $a_{1}^{k}+a_{2}^{k}+\cdots$ 绝对收敛的情形下，复数序列 $a_{1},a_{2},\dots$ 不可能满足所给条件。这包含原题，只要取 $k=2$，此时级数 $a_{1}^{2}+a_{2}^{2}+\cdots$ 由非负实数构成，故只要收敛就绝对收敛。
+
+由于 $\sum_{i=1}^{\infty}|a_{i}|^{k}$ 收敛，可找到正整数 $n$ 使 $\sum_{i=n+1}^{\infty}|a_{i}|^{k}<1$。则对每个正整数 $d$，
+\[
+\left|kd-\sum_{i=1}^{n}a_{i}^{kd}\right|
+\le\sum_{i=n+1}^{\infty}|a_{i}|^{kd}<1.
+\]
+故不可能有 $|a_{1}|,\dots,|a_{n}|\le1$，否则和 $\sum_{i=1}^{n}a_{i}^{kd}$ 的绝对值将被 $n$ 独立于 $d$ 地界定。但若令 $r=\max\{|a_{1}|,\dots,|a_{n}|\}>1$，又得另一个矛盾，因为对任何 $\epsilon>0$，
+\[
+\limsup_{d\to\infty}(r-\epsilon)^{-kd}\left|\sum_{i=1}^{n}a_{i}^{kd}\right|>0.
+\]
+例如，这由对有理函数
+\[
+\sum_{i=1}^{n}\frac{1}{1-a_{i}^{k}z}=\sum_{d=0}^{\infty}\left(\sum_{i=1}^{n}a_{i}^{kd}\right)z^{d}
+\]
+应用根检验得出，后者在圆 $|z|\le r^{-1/k}$ 内有极点。（也可给出初等证明。）
+
+\noindent\textbf{第四解：}（Noam Elkies 传达）由于 $\sum_{k}a_{k}^{2}=2$，对每个正整数 $k$ 有 $a_{k}^{2}\le2$，故 $a_{k}^{4}\le2a_{k}^{2}$，仅当 $a_{k}^{2}\in\{0,2\}$ 时取等。故要有 $\sum_{k}a_{k}^{4}=4$，必须存在唯一指标 $k$ 使 $a_{k}^{2}=2$，其余 $a_{k}$ 全为 $0$。但那样对任何正整数 $m>2$ 有 $\sum_{k}a_{k}^{2m}=2^{m}\ne2m$。
+
+\noindent\textbf{注：}Manjul Bhargava 指出，若去掉绝对收敛条件，容易构造具有所需性质的复数序列。这里给出一个归纳构造（可有若干变体）。对 $n=1,2,\dots$ 与 $z\in\mathbb{C}$，定义有限序列
+\[
+s_{n,z}=\left(\frac1z e^{2\pi ij/n}:j=0,\dots,n-1\right).
+\]
+此序列具有如下性质：对任何正整数 $j$，$s_{n,z}$ 各项的 $j$ 次幂之和在 $j$ 被 $n$ 整除时等于 $1/z^{j}$、否则为 $0$。此外，$j$ 次幂的任何部分和被 $n/|z|^{j}$ 界定。
+
+所需序列如下构造。假设有对 $j=1,\dots,m$ 具有正确 $j$ 次幂和的有限序列。（例如对 $m=1$，可从单元素序列 $1$ 开始。）然后追加 $s_{m+1,z}$ 的 $k$ 份（$k$ 为正整数，$z$ 为 $|z|<m^{-2}$ 的合适复数），把它扩展成对 $j=1,\dots,m+1$ 具有正确 $j$ 次幂和的新序列。最后一个限制确保所得无穷序列 $a_{1},a_{2},\dots$ 满足：对每个正整数 $m$，级数 $a_{1}^{m}+a_{2}^{m}+\cdots$ 收敛（虽然不绝对收敛）。其部分和含等于常数 $m$ 的子序列，故级数和必等于 $m$，正是所求。
+
+\section*{B--2}\label{sol:2010B2}\qquad{\small（见试题第 \pageref{prob:2010B2} 页）}
+最小距离为 $3$，由 $A=(0,0)$，$B=(3,0)$，$C=(0,4)$ 达到。为验证此事，只需验证 $AB$ 不能等于 $1$ 或 $2$。（不能等于 $0$，因为若两点重合，则三点共线。）
+
+三角形不等式推出 $|AC-BC|\le AB$，当且仅当 $A,B,C$ 共线时取等。若 $AB=1$，不失一般性设 $A=(0,0)$，$B=(1,0)$。为避免共线，必须有 $AC=BC$，但这迫使对某个 $y\in\mathbb{R}$ 有 $C=(1/2,y)$，矛盾。（也可用放大 $2$ 倍化归到下段的 $AB=2$ 情形。）
+
+若 $AB=2$，不失一般性设 $A=(0,0),B=(2,0)$。三角形不等式推出 $|AC-BC|\in\{0,1\}$。又对 $C=(x,y)$，$AC^{2}=x^{2}+y^{2}$ 与 $BC^{2}=(2-x)^{2}+y^{2}$ 同奇偶；由此推出 $AC=BC$。故对某个 $y\in\mathbb{R}$ 有 $C=(1,y)$，于是 $y^{2}$ 与 $y^{2}+1=BC^{2}$ 是连续完全平方数。这只有在 $y=0$ 时发生，但那样 $A,B,C$ 共线，又矛盾。
+
+\noindent\textbf{注：}Manjul Bhargava 指出，更一般地，\textit{海伦三角形}（整数边长、有理面积的三角形）不可能有长度为 $1$ 或 $2$ 的边（同样只需处理长度为 $2$ 的情形）。原题由此得出，因为顶点坐标为整数的三角形面积为半整数（由 Pick 公式或面积的显式行列式公式）。
+
+\section*{B--3}\label{sol:2010B3}\qquad{\small（见试题第 \pageref{prob:2010B3} 页）}
+可行当且仅当 $n\ge1005$。由于
+\[
+1+\cdots+2009=\frac{2009\times2010}{2}=2010\times1004.5,
+\]
+对 $n\le1004$，可从每个盒子 $B_{i}$ 起初至多 $i-1$ 个球的初始分布出发（特别 $B_{1}$ 为空）。从这样的分布没有任何可行操作，故不能达到所需最终分布。
+
+假设 $n\ge1005$。由鸽巢原理，任何时刻都存在至少一个指标 $i$ 使盒子 $B_{i}$ 含至少 $i$ 个球。我们称任何这样的指标为\textit{合格}的。下列操作序列就具有所需效果。
+\begin{itemize}
+\item[(a)] 找到最大的合格指标 $i$。若 $i=1$，转到 (b)。否则从 $B_{i}$ 移 $i$ 个球到 $B_{1}$，然后重复 (a)。
+\item[(b)] 此时只有指标 $i=1$ 可能合格（故它必须合格）。找到使 $B_{j}$ 非空的最大指标 $j$。若 $j=1$，转到 (c)。否则从 $B_{1}$ 移 $1$ 个球到 $B_{j}$；若这使 $j$ 合格，则从 $B_{j}$ 移 $j$ 个球到 $B_{1}$。然后重复 (b)。
+\item[(c)] 此时所有球都在 $B_{1}$。对 $i=2,\dots,2010$，从 $B_{1}$ 向 $B_{i}$ 移 $n$ 次、每次一个球。
+\end{itemize}
+经过这些操作后，得到所需分布。
+
+\section*{B--4}\label{sol:2010B4}\qquad{\small（见试题第 \pageref{prob:2010B4} 页）}
+\noindent\textbf{解法一：}满足所给方程的 $(p,q)$ 恰是 $p(x)=ax+b$、$q(x)=cx+d$ 这种形式（$a,b,c,d\in\mathbb{R}$ 且 $bc-ad=1$）。稍后我们将看到这些确实给出解。
+
+假设 $p,q$ 满足所给方程；注意 $p,q$ 都不能恒为零。由两式相减
+\begin{align*}
+p(x)q(x+1)-p(x+1)q(x)&=1\\
+p(x-1)q(x)-p(x)q(x-1)&=1,
+\end{align*}
+得到方程
+\[
+p(x)(q(x+1)+q(x-1))=q(x)(p(x+1)+p(x-1)).
+\]
+原方程推出 $p(x)$ 与 $q(x)$ 无公共非常数因子，故 $p(x)$ 整除 $p(x+1)+p(x-1)$。由于 $p(x+1)$ 与 $p(x-1)$ 都与 $p$ 同次数、同首项系数，必须有
+\[
+p(x+1)+p(x-1)=2p(x).
+\]
+若定义多项式 $r(x)=p(x+1)-p(x)$，$s(x)=q(x+1)-q(x)$，则 $r(x+1)=r(x)$，$s(x+1)=s(x)$ 同理。令
+\[
+a=r(0),\ b=p(0),\ c=s(0),\ d=q(0).
+\]
+则对所有 $x\in\mathbb{Z}$ 有 $r(x)=a$、$s(x)=c$，从而恒成立；故对所有 $x\in\mathbb{Z}$ 有 $p(x)=ax+b$、$q(x)=cx+d$，从而恒成立。对这种形式的 $p,q$，
+\[
+p(x)q(x+1)-p(x+1)q(x)=bc-ad,
+\]
+故当且仅当 $bc-ad=1$ 时得到解，正如所断言。
+
+\noindent\textbf{解法二：}（Catalin Zara 传达）同样注意 $p,q$ 必非零。写
+\begin{align*}
+p(x)&=p_{0}+p_{1}x+\cdots+p_{m}x^{m}\\
+q(x)&=q_{0}+q_{1}x+\cdots+q_{n}x^{n}
+\end{align*}
+（$p_{m},q_{n}\ne0$），使 $m=\deg(p)$，$n=\deg(q)$。只需假设 $\max\{m,n\}>1$ 推出矛盾，其余情形如第一解处理。
+
+令 $R(x)=p(x)q(x+1)-p(x+1)q(x)$。由于 $m+n\ge2$，$R(x)$ 中 $x^{m+n-1}$ 的系数必为零。由简单代数，该系数等于 $(n-m)p_{m}q_{n}$，故必须有 $m=n>1$。（译注：原文作 $(m-n)p_{m}q_{n}$，符号有误；因该项必须为零，结论 $m=n$ 不变。）
+
+对 $k=1,\dots,2m-2$，$R(x)$ 中 $x^{k}$ 的系数是
+\[
+\sum_{i+j>k,\ j>i}\left(\binom{j}{k-i}-\binom{i}{k-j}\right)(p_{i}q_{j}-p_{j}q_{i})
+\]
+且必为零。对 $k=2m-2$，唯一的求和项是 $(i,j)=(m-1,m)$，故 $p_{m-1}q_{m}=p_{m}q_{m-1}$。
+
+现假设 $h\ge1$，且已知当 $j>i\ge h$ 时 $p_{i}q_{j}=p_{j}q_{i}$。（由上一段，起初对 $h=m-1$ 有此事。）取 $k=m+h-2$，注意条件 $i+j>k=m+h-2$、$j\le m$ 迫使 $i\ge h-1$。由假设，$R(x)$ 中 $x^{k}$ 系数唯一可能的非零贡献来自 $(i,j)=(h-1,m)$。故 $p_{h-1}q_{m}=p_{m}q_{h-1}$；由于 $p_{m},q_{m}\ne0$，这推出当 $j>h-1$ 时 $p_{h-1}q_{j}=p_{j}q_{h-1}$。
+
+由下降归纳，推出当 $j>i\ge0$ 时 $p_{i}q_{j}=p_{j}q_{i}$。故 $p(x)$ 与 $q(x)$ 互为标量倍数，迫使 $R(x)=0$，矛盾。
+
+\noindent\textbf{解法三：}（David Feldman 传达）如第二解，注意当 $m=\deg(p)$、$n=\deg(q)$ 不同且 $m+n\ge2$ 时没有解。假设 $p,q$ 构成 $m=n\ge2$ 的解。所求恒等式断言矩阵
+\[
+\begin{pmatrix}p(x)&p(x+1)\\q(x)&q(x+1)\end{pmatrix}
+\]
+的行列式为 $1$。此条件在把 $q(x)$ 换成 $q(x)-tp(x)$（$t$ 为任何实数）时保持不变。特别地，可选 $t$ 使 $\deg(q(x)-tp(x))<m$；则得到矛盾。
+
+\section*{B--5}\label{sol:2010B5}\qquad{\small（见试题第 \pageref{prob:2010B5} 页）}
+\noindent\textbf{解法一：}答案是否定的。反设不然。为使条件有意义，$f$ 必须可微。由于 $f$ 严格递增，对所有 $x$ 必须有 $f'(x)\ge0$。且函数 $f'(x)$ 严格递增：若 $y>x$ 则 $f'(y)=f(f(y))>f(f(x))=f'(x)$。特别地，对所有 $y\in\mathbb{R}$ 有 $f'(y)>0$。
+
+对任何 $x_{0}\ge-1$，若 $f(x_{0})=b$ 且 $f'(x_{0})=a>0$，则对 $x>x_{0}$ 有 $f'(x)>a$，从而对 $x\ge x_{0}$ 有 $f(x)\ge a(x-x_{0})+b$。则要么 $b<x_{0}$，要么 $a=f'(x_{0})=f(f(x_{0}))=f(b)\ge a(b-x_{0})+b$。后者情形 $b\le a(x_{0}+1)/(a+1)\le x_{0}+1$。两种情形都得出结论：对所有 $x_{0}\ge-1$ 有 $f(x_{0})\le x_{0}+1$。
+
+则必有对所有 $x$ 有 $f(f(x))=f'(x)\le1$，否则对大的 $x$ 有 $f(x)>x+1$。由上述推理，若 $f(0)=b_{0}$ 且 $f'(0)=a_{0}>0$，则对 $x>0$ 有 $f(x)>a_{0}x+b_{0}$。故对 $x>\max\{0,-b_{0}/a_{0}\}$，有 $f(x)>0$，且把 $f(y)>a_{0}y+b_{0}$ 用于 $y=f(x)$ 得 $f(f(x))>a_{0}f(x)+b_{0}>a_{0}(a_{0}x+b_{0})+b_{0}$。（译注：原文直接写作 $f(f(x))>a_{0}x+b_{0}$，这一步在 $a_{0}<1$ 时未必可由前式推出；改用上面的估计，结论不变。）但那样对足够大的 $x$ 有 $f(f(x))>1$，矛盾。
+
+\noindent\textbf{解法二：}（Catalin Zara 传达）假设存在这样的函数。由于 $f$ 严格递增且可微，$f\circ f=f'$ 也如此。特别地，$f$ 二阶可微；且 $f''(x)=f'(f(x))f'(x)$ 是两个严格递增非负函数之积，故也严格递增且非负。特别地，可选 $\alpha>0$ 与 $M\in\mathbb{R}$ 使对所有 $x\ge M$ 有 $f''(x)>4\alpha$。则对所有 $x\ge M$，
+\[
+f(x)\ge f(M)+f'(M)(x-M)+2\alpha(x-M)^{2}.
+\]
+特别地，对某个 $M'>M$，对所有 $x\ge M'$ 有 $f(x)\ge\alpha x^{2}$。
+
+选 $T>0$ 使 $\alpha T^{2}>M'$。则对 $x\ge T$，$f(x)>M'$，故 $f'(x)=f(f(x))\ge\alpha f(x)^{2}$。于是
+\[
+\frac{1}{f(T)}-\frac{1}{f(2T)}
+=\int_{T}^{2T}\frac{f'(t)}{f(t)^{2}}\,dt\ge\int_{T}^{2T}\alpha\,dt;
+\]
+但当 $T\to\infty$ 时，此不等式左边趋于 $0$ 而右边趋于 $+\infty$，矛盾。
+
+\noindent\textbf{解法三：}（Noam Elkies 传达）由于 $f$ 严格递增，对某个 $y_{0}$ 可定义 $f$ 的反函数 $g(y)$（$y\ge y_{0}$）。则 $x=g(f(x))$，求导得 $1=g'(f(x))f'(x)=g'(f(x))f(f(x))$。故对 $y\ge y_{0}$ 有 $g'(y)=1/f(y)$；由于 $g$ 取任意大的值，积分 $\int_{y_{0}}^{\infty}dy/f(y)$ 必须发散。然后由对大的 $y$ 处 $f(y)$ 的任何合理下界（例如第二解中 $f(x)\ge\alpha x^{2}$ 的界）得到矛盾。（也可从线性下界 $f(x)\ge\beta x$ 出发，用 $g$ 的积分表达式推出 $g(x)\le\gamma\log x$，后者又迫使 $f(x)$ 指数增长。）
+
+\section*{B--6}\label{sol:2010B6}\qquad{\small（见试题第 \pageref{prob:2010B6} 页）}
+对任何多项式 $p(x)$，用 $[p(x)]A$ 表示把 $A$ 的每个元素 $A_{ij}$ 换成 $p(A_{ij})$ 得到的 $n\times n$ 矩阵；故 $A^{[k]}=[x^{k}]A$。设 $P(x)=x^{n}+a_{n-1}x^{n-1}+\cdots+a_{0}$ 是 $A$ 的特征多项式。由 Cayley--Hamilton 定理，
+\begin{align*}
+0&=A\cdot P(A)\\
+&=A^{n+1}+a_{n-1}A^{n}+\cdots+a_{0}A\\
+&=A^{[n+1]}+a_{n-1}A^{[n]}+\cdots+a_{0}A^{[1]}\\
+&=[xP(x)]A.
+\end{align*}
+故 $A$ 的每个元素都是多项式 $xP(x)$ 的根。
+
+现假设 $m\ge n+1$。则
+\begin{align*}
+0&=[x^{m+1-n}P(x)]A\\
+&=A^{[m+1]}+a_{n-1}A^{[m]}+\cdots+a_{0}A^{[m+1-n]}
+\end{align*}
+因为 $A$ 的每个元素都是 $x^{m+1-n}P(x)$ 的根。另一方面，
+\begin{align*}
+0&=A^{m+1-n}\cdot P(A)\\
+&=A^{m+1}+a_{n-1}A^{m}+\cdots+a_{0}A^{m+1-n}.
+\end{align*}
+因此若对 $m+1-n\le k\le m$ 有 $A^{k}=A^{[k]}$，则 $A^{m+1}=A^{[m+1]}$。对 $m$ 归纳即得所求结果。
+
+\noindent\textbf{注：}David Feldman 指出此结果在如下意义下是最优的：存在 $n\times n$ 矩阵 $A$ 的例子，使对 $k=1,\dots,n$ 有 $A^{k}=A^{[k]}$ 但 $A^{n+1}\ne A^{[n+1]}$。
+
+% ===== 原文件 chapters/s2011.tex | Git blob 7691a46c73d94256735c2e6b8274673757dee063 =====
+\chapter{2011 年解答}
+
+第 72 届普特南数学竞赛于 2011 年 12 月 3 日（星期六）举行。
+
+\section*{A--1}\label{sol:2011A1}\qquad{\small（见试题第 \pageref{prob:2011A1} 页）}
+我们断言满足 $0\le x\le2011$、$0\le y\le2011$、且不能成为增长螺旋最后一点的点集如下：$(0,y)$（$0\le y\le2011$）；$(x,0)$ 与 $(x,1)$（$1\le x\le2011$）；$(x,2)$（$2\le x\le2011$）；$(x,3)$（$3\le x\le2011$）。这给出总数
+\[
+2012+2011+2011+2010+2009=10053
+\]
+个被排除的点。
+
+此集合的补集是满足 $0<x<y$ 的 $(x,y)$，连同满足 $x\ge y\ge4$ 的 $(x,y)$。显然前者可作为增长螺旋中的 $P_{2}$ 达到，而后者的点 $(x,y)$ 是增长螺旋中的 $P_{6}$（连续长度为 $1,2,3,x+1,x+2,x+y-1$）。
+
+现在需排除其他情形。写 $x_{1}<y_{1}<x_{2}<y_{2}<\ldots$ 表示螺旋中各线段的长度（按顺序），使 $P_{1}=(x_{1},0)$，$P_{2}=(x_{1},y_{1})$，$P_{3}=(x_{1}-x_{2},y_{1})$，依此类推。任何在 $P_{0}$ 之后的点的 $x$ 坐标形如 $x_{1}-x_{2}+\cdots+(-1)^{n-1}x_{n}$（$n\ge1$）；若 $n$ 为奇数，可写成 $x_{1}+(-x_{2}+x_{3})+\cdots+(-x_{n-1}+x_{n})>0$；若 $n$ 为偶数，可写成 $(x_{1}-x_{2})+\cdots+(x_{n-1}-x_{n})<0$。故 $P_{0}$ 之后的任何点 $x$ 坐标不可能为 $0$，于是排除了 $(0,y)$（$0\le y\le2011$）。
+
+其次断言 $P_{3}$ 之后的任何点 $y$ 坐标要么为负、要么 $\ge4$。确实，这样的每个点 $y$ 坐标形如 $y_{1}-y_{2}+\cdots+(-1)^{n-1}y_{n}$（$n\ge2$），若 $n$ 为偶数可写成 $(y_{1}-y_{2})+\cdots+(y_{n-1}-y_{n})<0$，若 $n\ge3$ 为奇数可写成
+\[
+y_{1}+(-y_{2}+y_{3})+\cdots+(-y_{n-1}+y_{n})\ge y_{1}+2\ge4.
+\]
+故要排除其余禁点，只需验证它们不能是任何增长螺旋的 $P_{2}$ 或 $P_{3}$。但它们中没有一个能是 $P_{3}=(x_{1}-x_{2},y_{1})$（因为 $x_{1}-x_{2}<0$），也没有一个能是 $P_{2}=(x_{1},y_{1})$（因为它们的 $y$ 坐标都至多等于 $x$ 坐标）。
+
+\section*{A--2}\label{sol:2011A2}\qquad{\small（见试题第 \pageref{prob:2011A2} 页）}
+对 $m\ge1$，写
+\[
+S_{m}=\frac32\left(1-\frac{b_{1}\cdots b_{m}}{(b_{1}+2)\cdots(b_{m}+2)}\right).
+\]
+则 $S_{1}=1=1/a_{1}$，且由快速计算，
+\[
+S_{m}-S_{m-1}=\frac{b_{1}\cdots b_{m-1}}{(b_{2}+2)\cdots(b_{m}+2)}=\frac{1}{a_{1}\cdots a_{m}}
+\]
+对 $m\ge2$ 成立，因为对 $j\ge2$ 有 $a_{j}=(b_{j}+2)/b_{j-1}$。故 $S_{m}=\sum_{n=1}^{m}1/(a_{1}\cdots a_{n})$。
+
+现若 $(b_{j})$ 被 $B$ 从上方界定，则对所有 $j$ 有 $\frac{b_{j}}{b_{j}+2}\le\frac{B}{B+2}$，故 $3/2>S_{m}\ge3/2(1-(\frac{B}{B+2})^{m})$。由于 $\frac{B}{B+2}<1$，推出序列 $(S_{m})$ 收敛到 $S=3/2$。
+
+\section*{A--3}\label{sol:2011A3}\qquad{\small（见试题第 \pageref{prob:2011A3} 页）}
+我们断言 $(c,L)=(-1,2/\pi)$ 有效。写 $f(r)=\int_{0}^{\pi/2}x^{r}\sin x\,dx$。则
+\[
+f(r)<\int_{0}^{\pi/2}x^{r}\,dx=\frac{(\pi/2)^{r+1}}{r+1}
+\]
+而由于对 $x\le\pi/2$ 有 $\sin x\ge2x/\pi$，
+\[
+f(r)>\int_{0}^{\pi/2}\frac{2x^{r+1}}{\pi}\,dx=\frac{(\pi/2)^{r+1}}{r+2}.
+\]
+故
+\[
+\lim_{r\to\infty}r\left(\frac2\pi\right)^{r+1}f(r)=1,
+\]
+由此
+\[
+\lim_{r\to\infty}\frac{f(r)}{f(r+1)}=\lim_{r\to\infty}
+\frac{r(2/\pi)^{r+1}f(r)}{(r+1)(2/\pi)^{r+2}f(r+1)}\cdot
+\frac{2(r+1)}{\pi r}=\frac2\pi.
+\]
+
+现由分部积分，
+\[
+\int_{0}^{\pi/2}x^{r}\cos x\,dx=\frac{1}{r+1}\int_{0}^{\pi/2}x^{r+1}\sin x\,dx
+=\frac{f(r+1)}{r+1}.
+\]
+故在所给极限中令 $c=-1$，得
+\[
+\lim_{r\to\infty}\frac{(r+1)f(r)}{r\,f(r+1)}=\frac2\pi,
+\]
+正是所求。
+
+\section*{A--4}\label{sol:2011A4}\qquad{\small（见试题第 \pageref{prob:2011A4} 页）}
+答案为 $n$ 为奇数。设 $I$ 为 $n\times n$ 单位矩阵，$A$ 为元素全为 $1$ 的 $n\times n$ 矩阵。若 $n$ 为奇数，则矩阵 $A-I$ 满足题目条件：任何行与自身的点积为 $n-1$，任意两不同行的点积为 $n-2$。
+
+反之，假设 $n$ 为偶数且矩阵 $M$ 满足题目条件。考虑所有矩阵与向量模 $2$。由于行与自身的点积模 $2$ 等于该行元素之和，有 $Mv=0$，其中 $v$ 是向量 $(1,1,\ldots,1)$，故 $M$ 奇异。另一方面，$MM^{T}=A-I$；由于
+\[
+(A-I)^{2}=A^{2}-2A+I=(n-2)A+I=I,
+\]
+有 $(\det M)^{2}=\det(A-I)=1$ 且 $\det M=1$，与 $M$ 奇异矛盾。
+
+\section*{A--5}\label{sol:2011A5}\qquad{\small（见试题第 \pageref{prob:2011A5} 页）}
+（Abhinav Kumar 给出）定义 $G:\mathbb{R}\to\mathbb{R}$ 为 $G(x)=\int_{0}^{x}g(t)\,dt$。由假设，$G$ 是严格递增、三次连续可微的函数。它也有界：对 $x>1$，
+\[
+0<G(x)-G(1)=\int_{1}^{x}g(t)\,dt\le\int_{1}^{x}dt/t^{2}=1,
+\]
+类似地对 $x<-1$，$0>G(x)-G(-1)\ge-1$。故 $G$ 的像是某个开区间 $(A,B)$，且 $G^{-1}:(A,B)\to\mathbb{R}$ 也三次连续可微。
+
+定义 $H:(A,B)\times(A,B)\to\mathbb{R}$ 为 $H(x,y)=F(G^{-1}(x),G^{-1}(y))$；由于 $F$ 与 $G^{-1}$ 都二次连续可微，$H$ 也二次连续可微。由对 $F$ 的假设，
+\begin{multline*}
+\frac{\partial H}{\partial x}+\frac{\partial H}{\partial y}=
+\frac{\partial F}{\partial x}(G^{-1}(x),G^{-1}(y))\cdot\frac{1}{g(G^{-1}(x))}\\
++\frac{\partial F}{\partial y}(G^{-1}(x),G^{-1}(y))\cdot\frac{1}{g(G^{-1}(y))}=0.
+\end{multline*}
+因此 $H$ 沿任何平行于向量 $(1,1)$ 的直线为常数，等价地 $H(x,y)$ 只依赖 $x-y$。故可写 $H(x,y)=h(x-y)$（$h$ 是 $(-(B-A),B-A)$ 上的某个函数），从而 $F(x,y)=h(G(x)-G(y))$。由于 $F(u,u)=0$，有 $h(0)=0$。且 $h$ 二次连续可微（因为它可写成 $h(x)=H((A+B+x)/2,(A+B-x)/2)$），故 $|h'|$ 在闭区间 $[-(B-A)/2,(B-A)/2]$ 上有界，设为 $M$。
+
+给定 $x_{1},\dots,x_{n+1}\in\mathbb{R}$（$n\ge2$），数 $G(x_{1}),\dots,G(x_{n+1})$ 都属于 $(A,B)$，故可选指标 $i,j$ 使 $|G(x_{i})-G(x_{j})|\le(B-A)/n\le(B-A)/2$。由中值定理，
+\[
+|F(x_{i},x_{j})|=|h(G(x_{i})-G(x_{j}))|\le M\frac{B-A}{n},
+\]
+故取 $C=M(B-A)$ 断言成立。
+
+\section*{A--6}\label{sol:2011A6}\qquad{\small（见试题第 \pageref{prob:2011A6} 页）}
+选 $G$ 的元素的一个排序 $h_{1},\dots,h_{n}$，其中 $h_{1}=e$。定义 $n\times n$ 矩阵 $M$：若对某个 $g\in\{g_{1},\dots,g_{k}\}$ 有 $h_{j}=h_{i}g$，则 $M_{ij}=1/k$，否则 $M_{ij}=0$。设 $v$ 为列向量 $(1,0,\dots,0)$。$\{g_{1},\dots,g_{k}\}$ 中 $m$ 个随机元素的乘积等于 $h_{i}$ 的概率可解释为向量 $M^{m}v$ 的第 $i$ 个分量。
+
+设 $\hat{G}$ 为 $G$ 的对偶群，即 $G$ 的复值特征群。设 $\hat{e}\in\hat{G}$ 为平凡特征。对每个 $\chi\in\hat{G}$，向量 $v_{\chi}=(\chi(h_{i}))_{i=1}^{n}$ 是 $M$ 的、特征值为 $\lambda_{\chi}=(\chi(g_{1})+\cdots+\chi(g_{k}))/k$ 的特征向量。特别地，$v_{\hat{e}}$ 是全 $1$ 向量且 $\lambda_{\hat{e}}=1$。令
+\[
+b=\max\{|\lambda_{\chi}|:\chi\in\hat{G}-\{\hat{e}\}\};
+\]
+如下证明 $b\in(0,1)$。先设 $b=0$；则
+\[
+1=\sum_{\chi\in\hat{G}}\lambda_{\chi}
+=\frac1k\sum_{i=1}^{k}\sum_{\chi\in\hat{G}}\chi(g_{i})=\frac{n}{k}
+\]
+因为 $\sum_{\chi\in\hat{G}}\chi(g_{i})$ 在 $i=1$ 时等于 $n$、否则为 $0$。但这与 $\{g_{1},\dots,g_{k}\}$ 不是全部 $G$ 的假设矛盾。故 $b>0$。其次设 $b=1$，选 $|\lambda_{\chi}|=1$ 的 $\chi\in\hat{G}-\{\hat{e}\}$。由于 $\chi(g_{1}),\dots,\chi(g_{k})$ 每个都是范数 $1$ 的复数，三角形不等式迫使它们全相等。由于 $\chi(g_{1})=\chi(e)=1$，$\chi$ 必把 $g_{1},\dots,g_{k}$ 每个映到 $1$，但这不可能，因为 $\chi$ 是非平凡特征且 $g_{1},\dots,g_{k}$ 构成 $G$ 的一组生成元。此矛盾给出 $b<1$。
+
+由于 $v=\frac1n\sum_{\chi\in\hat{G}}v_{\chi}$ 且 $Mv_{\chi}=\lambda_{\chi}v_{\chi}$，有
+\[
+M^{m}v-\frac1n v_{\hat{e}}
+=\frac1n\sum_{\chi\in\hat{G}-\{\hat{e}\}}\lambda_{\chi}^{m}v_{\chi}.
+\]
+由于向量 $v_{\chi}$ 两两正交，我们关心的极限可写成
+\[
+\lim_{m\to\infty}\frac{1}{b^{2m}}\left(M^{m}v-\frac1n v_{\hat{e}}\right)\cdot\left(M^{m}v-\frac1n v_{\hat{e}}\right)
+\]
+再改写成
+\[
+\lim_{m\to\infty}\frac{1}{b^{2m}}\sum_{\chi\in\hat{G}-\{\hat{e}\}}|\lambda_{\chi}|^{2m}
+=\#\{\chi\in\hat{G}:|\lambda_{\chi}|=b\}.
+\]
+由构造，最后这个量非零且有限。
+
+\noindent\textbf{注：}容易看出若不假设 $g_{1}=e$，结论不成立：取 $G=\mathbb{Z}/2\mathbb{Z}$，$n=1$，$g_{1}=1$。
+
+\noindent\textbf{注：}Harm Derksen 指出，即使不假设 $G$ 阿贝尔，只要群代数 $\mathbb{Z}[G]$ 中的算子 $g_{1}+\cdots+g_{k}$ 是\textit{正规}的（即与算子 $g_{1}^{-1}+\cdots+g_{k}^{-1}$ 可交换），类似的论证也适用。这包括 $\{g_{1},\dots,g_{k}\}$ 在取逆下封闭、以及它是共轭类之并（后者又包含 $G$ 阿贝尔的情形）。
+
+\noindent\textbf{注：}上面用到的矩阵 $M$ 有非负元素且行和为 $1$（即它对应一个马尔可夫链），且存在正整数 $m$ 使 $M^{m}$ 有正元素。对任何这样的矩阵，Perron--Frobenius 定理推出向量序列 $M^{m}v$ 收敛到极限 $w$，且存在 $b\in[0,1)$ 使
+\[
+\limsup_{m\to\infty}\frac{1}{b^{2m}}\sum_{i=1}^{n}((M^{m}v-w)_{i})^{2}
+\]
+非零且有限。（在 $b=0$ 时预期的解释是 $M^{m}v=w$ 对大的 $m$ 成立。）然而极限一般未必存在。
+
+\section*{B--1}\label{sol:2011B1}\qquad{\small（见试题第 \pageref{prob:2011B1} 页）}
+由于有理数在实数中稠密，可找到正整数 $a,b$ 使
+\[
+\frac{3\epsilon}{hk}<\frac{b}{a}<\frac{4\epsilon}{hk}.
+\]
+把 $a,b$ 乘以足够大的正整数，还可确保 $3a^{2}>b$。于是
+\[
+\frac{\epsilon}{hk}<\frac{b}{3a}<\frac{b}{\sqrt{a^{2}+b}+a}=\sqrt{a^{2}+b}-a
+\]
+且
+\[
+\sqrt{a^{2}+b}-a=\frac{b}{\sqrt{a^{2}+b}+a}\le\frac{b}{2a}<2\frac{\epsilon}{hk}.
+\]
+然后可取 $m=k^{2}(a^{2}+b)$，$n=h^{2}a^{2}$。
+
+\section*{B--2}\label{sol:2011B2}\qquad{\small（见试题第 \pageref{prob:2011B2} 页）}
+只有素数 $2$ 与 $5$ 出现七次或更多。这些素数出现的例证是
+\[
+(2,5,2),(2,5,3),(2,7,5),(2,11,5)
+\]
+及其反序。
+
+还需证明：若 $\ell=3$ 或 $\ell$ 是大于 $5$ 的素数，则 $\ell$ 作为 $S$ 中三元组的一个元素至多出现六次。注意 $(p,q,r)\in S$ 当且仅当对某个整数 $a$ 有 $q^{2}-4pr=a^{2}$；特别地，由于 $4pr\ge16$，这迫使 $q\ge5$。特别地，$q$ 为奇数，$a$ 亦然，故 $q^{2}\equiv a^{2}\equiv1\pmod8$；故 $p,r$ 中必有一个等于 $2$。若 $r=2$，则 $8p=q^{2}-a^{2}=(q+a)(q-a)$；由于两个因子同号且其和为正数 $2q$，两因子都为正。由于它们也都为偶数，有 $q+a\in\{2,4,2p,4p\}$，故 $q\in\{2p+1,p+2\}$。类似地，若 $p=2$，则 $q\in\{2r+1,r+2\}$。故 $\ell$ 出现的次数至多为下列列表中素数个数的两倍：
+\[
+2\ell+1,\ \ell+2,\ \frac{\ell-1}{2},\ \ell-2.
+\]
+对 $\ell=3$，$\ell-2=1$ 不是素数。对 $\ell\ge7$，$\ell-2,\ell,\ell+2$ 不可能都是素数，因为其中总有一个是 $3$ 的非平凡倍数。
+
+\noindent\textbf{注：}上述论证表明对 $5$ 列出的情形是唯一可能发生的。相比之下，若孪生素数猜想成立或存在无穷多个 Sophie Germain 素数（两者都预计为真），则 $2$ 出现的情形有无穷多个。
+
+\section*{B--3}\label{sol:2011B3}\qquad{\small（见试题第 \pageref{prob:2011B3} 页）}
+是的，可推出 $f$ 可微。
+
+\noindent\textbf{解法一：}先注意在 $0$ 处 $f/g$ 与 $g$ 都连续，故其乘积 $f$ 也连续。若 $f(0)\ne0$，则在 $0$ 的某个邻域内 $f$ 要么恒正要么恒负。故可选 $\epsilon\in\{\pm1\}$，使 $\epsilon f$ 成为可微函数 $(fg)\cdot(f/g)$ 与平方根函数的复合。由链式法则，$f$ 在 $0$ 处可微。
+
+若 $f(0)=0$，则 $(f/g)(0)=0$，故
+\[
+(f/g)'(0)=\lim_{x\to0}\frac{f(x)}{xg(x)}.
+\]
+由于 $g$ 在 $0$ 处连续，可相乘极限推出 $\lim_{x\to0}f(x)/x$ 存在。
+
+\noindent\textbf{解法二：}选 $0$ 的一个邻域 $N$，在其上 $g(x)\ne0$。在 $N\setminus\{0\}$ 上定义如下函数：
+$h_{1}(x)=\frac{f(x)g(x)-f(0)g(0)}{x}$；
+$h_{2}(x)=\frac{f(x)g(0)-f(0)g(x)}{xg(0)g(x)}$；
+$h_{3}(x)=g(0)g(x)$；
+$h_{4}(x)=\frac{1}{g(x)+g(0)}$。则由假设，$h_{1},h_{2},h_{3},h_{4}$ 在 $x\to0$ 时都有极限。另一方面，
+\[
+\frac{f(x)-f(0)}{x}=(h_{1}(x)+h_{2}(x)h_{3}(x))h_{4}(x),
+\]
+由此推出 $\lim_{x\to0}\frac{f(x)-f(0)}{x}$ 存在，正是所求。
+
+\section*{B--4}\label{sol:2011B4}\qquad{\small（见试题第 \pageref{prob:2011B4} 页）}
+把各局编号为 $1,\ldots,2011$，设 $A=(a_{jk})$ 是 $2011\times2011$ 矩阵，其 $jk$ 元素在选手 $k$ 赢得第 $j$ 局时为 $1$、选手 $k$ 输掉第 $j$ 局时为 $i=\sqrt{-1}$。则 $\overline{a_{hj}}a_{jk}$ 在选手 $h,k$ 第 $j$ 局打平时为 $1$、选手 $h$ 赢选手 $k$ 输时为 $i$、$h$ 输 $k$ 赢时为 $-i$。故 $T+iW=\overline{A}^{T}A$。
+
+若从 $A$ 的每个其他行减去第一行，$A$ 的行列式不变，所得矩阵除第一行外的各行是 $(1-i)$ 乘以整数行。故可写 $\det A=(1-i)^{2010}(a+bi)$（$a,b$ 为整数）。则
+\[
+\det(T+iW)=\det(\overline{A}^{T}A)=2^{2010}(a^{2}+b^{2})
+\]
+是 $2^{2010}$ 的非负整数倍，正是所求。
+
+\section*{B--5}\label{sol:2011B5}\qquad{\small（见试题第 \pageref{prob:2011B5} 页）}
+定义函数
+\[
+f(y)=\int_{-\infty}^{\infty}\frac{dx}{(1+x^{2})(1+(x+y)^{2})}.
+\]
+对 $y\ge0$，在范围 $-1\le x\le0$ 内，
+\begin{align*}
+(1+x^{2})(1+(x+y)^{2})&\le(1+1)(1+(1+y)^{2})=2y^{2}+4y+4\\
+&\le2y^{2}+4+2(y^{2}+1)\le6+6y^{2}.
+\end{align*}
+故有下界
+\[
+f(y)\ge\frac{1}{6(1+y^{2})};
+\]
+由于 $f(y)=f(-y)$，此界对 $y\le0$ 也成立。
+
+原假设可写成
+\[
+\sum_{i,j=1}^{n}f(a_{i}-a_{j})\le An
+\]
+故推出
+\[
+\sum_{i,j=1}^{n}\frac{1}{1+(a_{i}-a_{j})^{2}}\le6An.
+\]
+由 Cauchy--Schwarz 不等式，这推出
+\[
+\sum_{i,j=1}^{n}(1+(a_{i}-a_{j})^{2})\ge Bn^{3}
+\]
+其中 $B=1/(6A)$。
+
+\noindent\textbf{注：}也可显式计算（用部分分式、傅里叶变换或围道积分）$f(y)=\frac{2\pi}{4+y^{2}}$。
+
+\noindent\textbf{注：}Praveen Venkataramana 指出下界可改进为 $Bn^{4}$，如下。对每个 $z\in\mathbb{Z}$，令 $Q_{z,n}=\{i\in\{1,\dots,n\}:a_{i}\in[z,z+1)\}$，$q_{z,n}=\#Q_{z,n}$。则 $\sum_{z}q_{z,n}=n$ 且
+\[
+6An\ge\sum_{i,j=1}^{n}\frac{1}{1+(a_{i}-a_{j})^{2}}\ge\sum_{z\in\mathbb{Z}}\frac12q_{z,n}^{2}.
+\]
+若 $q_{z,n}$ 恰有 $k$ 个非零，则 $\sum_{z\in\mathbb{Z}}q_{z,n}^{2}\ge n^{2}/k$（由 Jensen 不等式或其他方法），故必须有 $k\ge n/(6A)$。则
+\begin{align*}
+\sum_{i,j=1}^{n}(1+(a_{i}-a_{j})^{2})&\ge
+n^{2}+\sum_{i,j=1}^{k}\max\{0,(|i-j|-1)^{2}\}\\
+&\ge n^{2}+\frac{k^{4}}{6}-\frac{2k^{3}}{3}+\frac{5k^{2}}{6}-\frac{k}{3}.
+\end{align*}
+这对某个 $B>0$ 被 $Bn^{4}$ 从下方界定。
+
+反方向，可把初始上界减弱到 $An^{4/3}$ 仍导出 $Bn^{3}$ 的下界。论证类似。
+
+\section*{B--6}\label{sol:2011B6}\qquad{\small（见试题第 \pageref{prob:2011B6} 页）}
+为解释题目陈述，必须先为 $0^{0}$ 的值选定一个约定；我们取它等于 $1$。（若取 $0^{0}=0$，则 $p=3$ 时题目结论不成立。）
+
+\noindent\textbf{解法一：}由 Wilson 定理，
+\[
+k!(p-1-k)!\equiv(-1)^{k}(p-1)!\equiv(-1)^{k+1}\pmod p,
+\]
+故有 Laurent 多项式同余
+\begin{align*}
+\sum_{k=0}^{p-1}k!\,x^{k}&\equiv\sum_{k=0}^{p-1}\frac{(-1)^{k+1}x^{k}}{(p-1-k)!}\pmod p\\
+&\equiv-x^{p-1}\sum_{k=0}^{p-1}\frac{(-x)^{-k}}{k!}\pmod p.
+\end{align*}
+把 $x$ 换成 $-1/x$，把原题化归为证明 $\mathbb{F}_{p}$ 上多项式
+\[
+g(x)=\sum_{k=0}^{p-1}\frac{x^{k}}{k!}
+\]
+在 $\mathbb{F}_{p}$ 中至多有 $(p-1)/2$ 个非零根。为证此事，写
+\[
+h(x)=x^{p}-x+g(x)
+\]
+并注意再由 Wilson 定理，
+\[
+h'(x)=1+\sum_{k=1}^{p-1}\frac{x^{k-1}}{(k-1)!}=x^{p-1}-1+g(x).
+\]
+若 $z\in\mathbb{F}_{p}$ 满足 $g(z)=0$，则 $z\ne0$ 因为 $g(0)=1$。故 $z^{p-1}=1$，从而 $h(z)=h'(z)=0$，于是 $z$ 至少是 $h$ 的二重根。由于 $h$ 是 $p$ 次多项式，$g$ 在 $\mathbb{F}_{p}$ 中至多有 $(p-1)/2$ 个零点，正是所求。
+
+\noindent\textbf{解法二：}（Noam Elkies 给出）在 $\mathbb{F}_{p}$ 上定义多项式
+\[
+f(x)=\sum_{k=0}^{p-1}k!\,x^{k}.
+\]
+令 $t=(p-1)/2$；题目陈述是 $f$ 模 $p$ 至多有 $t$ 个根。反设不然；由于 $f(0)=1$，这意味着 $f(x)$ 在 $\mathbb{F}_{p}^{*}$ 中至多对 $t-1$ 个 $x$ 值非零。把这些值记为 $x_{1},\dots,x_{m}$（由假设 $m<t$），在 $\mathbb{F}_{p}$ 上定义多项式
+\[
+Q(x)=\prod_{k=1}^{m}(x-x_{k})=\sum_{k=0}^{t-1}Q_{k}x^{k}.
+\]
+（译注：原题解此处写作 $x-x_{m}$，显系笔误，已订正为 $x-x_{k}$。）
+则可写
+\[
+f(x)=\frac{P(x)}{Q(x)}(1-x^{p-1})
+\]
+其中 $P(x)$ 是某个次数至多 $m$ 的多项式。这意味着 $f(x)$ 与 $P(x)/Q(x)$ 的幂级数展开模 $x^{p-1}$ 一致，故 $f(x)Q(x)$ 中 $x^{t},\dots,x^{2t-1}$ 的系数为零。换言之，方阵
+\[
+A=((i+j+1)!)_{i,j=0}^{t-1}
+\]
+与非零列向量 $(Q_{t-1},\dots,Q_{0})$ 之积为零。然而由下列引理，$\det(A)$ 模 $p$ 非零，矛盾。
+
+\begin{lemma}
+对任何非负整数 $m$ 与任何整数 $n$，
+\[
+\det((i+j+n)!)_{i,j=0}^{m}=\prod_{k=0}^{m}k!(k+n)!.
+\]
+\end{lemma}
+\begin{proof}
+定义 $(m+1)\times(m+1)$ 矩阵 $A_{m,n}$ 为 $(A_{m,n})_{i,j}=\binom{i+j+n}{i}$；则所求结果即 $\det(A_{m,n})=1$。注意
+\[
+(A_{m,n-1})_{ij}=\begin{cases}
+(A_{m,n})_{ij}&i=0\\
+(A_{m,n})_{ij}-(A_{m,n})_{(i-1)j}&i>0;
+\end{cases}
+\]
+即 $A_{m,n-1}$ 可由 $A_{m,n}$ 通过初等行变换得到。故 $\det(A_{m,n})=\det(A_{m,n-1})$，于是 $\det(A_{m,n})$ 只依赖 $m$。由观察 $A_{0,0}$ 是元素为 $1$ 的 $1\times1$ 矩阵、且 $A_{m,-1}$ 有分块表示 $\begin{pmatrix}1&*\\0&A_{m-1,0}\end{pmatrix}$，断言由此得出。
+\end{proof}
+
+\noindent\textbf{注：}Elkies 已给出此解在正交多项式理论中来源的更详细讨论。
+
+% ===== 原文件 chapters/s2012.tex | Git blob 239268588369e02c0cab09a92784afc948b78cc0 =====
+\chapter{2012 年解答}
+
+第 73 届普特南数学竞赛于 2012 年 12 月 1 日（星期六）举行。
+
+\section*{A--1}\label{sol:2012A1}\qquad{\small（见试题第 \pageref{prob:2012A1} 页）}
+不失一般性设 $d_{1}\le d_{2}\le\cdots\le d_{12}$。若对某个 $i\le10$ 有 $d_{i+2}^{2}<d_{i}^{2}+d_{i+1}^{2}$，则 $d_{i},d_{i+1},d_{i+2}$ 是某锐角三角形的边长，因为此时 $d_{i}^{2}<d_{i+1}^{2}+d_{i+2}^{2}$ 且 $d_{i+1}^{2}<d_{i}^{2}+d_{i+2}^{2}$ 也成立。故可假设对所有 $i$ 有 $d_{i+2}^{2}\ge d_{i}^{2}+d_{i+1}^{2}$。但由归纳法，对所有 $i$ 有 $d_{i}^{2}\ge F_{i}d_{1}^{2}$，其中 $F_{i}$ 是第 $i$ 个斐波那契数（$F_{1}=F_{2}=1$）：$i=1$ 显然，$i=2$ 由 $d_{2}\ge d_{1}$ 得出，归纳步由所假设的不等式得出。令 $i=12$ 得 $d_{12}^{2}\ge144d_{1}^{2}$，与 $d_{1}>1$ 和 $d_{12}<12$ 矛盾。
+
+\noindent\textbf{注：}一个实质等价的题目出现在 2012 年美国数学奥林匹克与美国少年数学奥林匹克上。
+
+\section*{A--2}\label{sol:2012A2}\qquad{\small（见试题第 \pageref{prob:2012A2} 页）}
+写 $d$ 表示 $a*c=b*c\in S$。对某个 $e\in S$，$d*e=a$，故对 $f=c*e$，有 $a*f=a*c*e=d*e=a$ 且 $b*f=b*c*e=d*e=a$。设 $g\in S$ 满足 $g*a=b$；则 $b=g*a=g*(a*f)=(g*a)*f=b*f=a$，正是所求。
+
+\noindent\textbf{注：}稍加工作可证 $S$ 关于运算 $*$ 构成阿贝尔群。
+
+\section*{A--3}\label{sol:2012A3}\qquad{\small（见试题第 \pageref{prob:2012A3} 页）}
+我们将证明对所有 $x\in[-1,1]$ 有 $f(x)=\sqrt{1-x^{2}}$。定义 $g:(-1,1)\to\mathbb{R}$ 为 $g(x)=f(x)/\sqrt{1-x^{2}}$。把 $f(x)=g(x)\sqrt{1-x^{2}}$ 代入方程 (i) 并化简得
+\begin{equation}\label{eq:g}
+g(x)=g\left(\frac{x^{2}}{2-x^{2}}\right)
+\end{equation}
+对所有 $x\in(-1,1)$ 成立。现固定 $x\in(-1,1)$，定义序列 $\{a_{n}\}_{n=1}^{\infty}$：$a_{1}=x$，$a_{n+1}=\frac{a_{n}^{2}}{2-a_{n}^{2}}$。则 $a_{n}\in(-1,1)$，从而对所有 $n$ 有 $|a_{n+1}|\le|a_{n}|^{2}$。故 $\{|a_{n}|\}$ 是递减序列且对所有 $n$ 有 $|a_{n}|\le|x|^{n}$，于是 $\lim_{n\to\infty}a_{n}=0$。由于由 \eqref{eq:g} 对所有 $n$ 有 $g(a_{n})=g(x)$，且 $g$ 在 $0$ 处连续，得出 $g(x)=g(0)=f(0)=1$。这对所有 $x\in(-1,1)$ 成立，从而由连续性对 $x=\pm1$ 也成立。结果由此得出。
+
+\noindent\textbf{注：}如 Noam Elkies 所指出的，条件 (iii) 不必要。但可用它通过反向运行递推得到略有不同的解。
+
+\section*{A--4}\label{sol:2012A4}\qquad{\small（见试题第 \pageref{prob:2012A4} 页）}
+从一个容易的引理开始。
+
+\begin{lemma*}
+设 $S$ 是有限整数集，具有如下性质：对所有满足 $a\le b\le c$ 的 $a,b,c\in S$，也有 $a+c-b\in S$。则 $S$ 是等差数列。
+\end{lemma*}
+\begin{proof}
+可假设 $\#S\ge3$，否则 $S$ 平凡地是等差数列。设 $a_{1},a_{2}$ 分别是 $S$ 的最小与次小元素，令 $d=a_{2}-a_{1}$。设 $m$ 是使 $a_{1}+md\notin S$ 的最小正整数。假设存在整数 $n\in S$ 但 $n\notin\{a_{1},a_{1}+d,\dots,a_{1}+(m-1)d\}$，选最小的这样的 $n$。把假设用于 $(a,b,c)=(a_{1},a_{2},n)$，可见 $n-d$ 也具有该性质，矛盾。
+\end{proof}
+
+现在回到原题。必要时用 $B,q,r$ 除以 $\gcd(q,r)$，可化归到 $\gcd(q,r)=1$。可假设 $\#S\ge3$，否则 $S$ 平凡地是等差数列。设 $a_{1},a_{2},a_{3}$ 是 $S$ 的三个不同元素，标号使 $a_{1}<a_{2}<a_{3}$，写 $ra_{i}=b_{i}+m_{i}q$（$b_{i},m_{i}\in\mathbb{Z}$，$b_{i}\in B$）。注意 $b_{1},b_{2},b_{3}$ 也必互异，故差 $b_{2}-b_{1},b_{3}-b_{1},b_{3}-b_{2}$ 都非零；故其中有两个同号。若 $b_{i}-b_{j}$ 与 $b_{k}-b_{l}$ 同号，则必须有
+\[
+(a_{i}-a_{j})(b_{k}-b_{l})=(b_{i}-b_{j})(a_{k}-a_{l})
+\]
+因为两边同号、绝对值小于 $q$、且模 $q$ 同余。换言之，$\mathbb{R}^{2}$ 中的点 $(a_{1},b_{1}),(a_{2},b_{2}),(a_{3},b_{3})$ 共线。由此推出 $a_{4}=a_{1}+a_{3}-a_{2}$ 也属于 $S$（取 $b_{4}=b_{1}+b_{3}-b_{2}$），故 $S$ 满足引理的条件。因此它是等差数列。
+
+\noindent\textbf{重述：}此论证也可用叉积几何地解释（Noam Elkies 建议），或直接用同余解释（Karl Mahlburg 建议）。
+
+\noindent\textbf{注：}题目表述有些混乱：说``$S$ 是 $A$ 与一个等差数列的交''与说``$S$ 是空集或等差数列''是一回事，除非隐含等差数列必为无穷。但在那种解释下，题目变成假的；例如对
+\[
+q=5,\ r=1,\ A=[1,3],\ B=[0,2],
+\]
+有
+\[
+T=\{\cdots,0,1,2,5,6,7,\dots\},\quad S=\{1,2\}.
+\]
+
+\section*{A--5}\label{sol:2012A5}\qquad{\small（见试题第 \pageref{prob:2012A5} 页）}
+具有指定性质的 $(p,n)$ 是 $n=1$ 的那些对，连同单对 $(2,2)$。先验证这些确实有效。对 $n=1$，显然取 $v=(1)$、$M=(0)$ 具有所需效果。对 $(p,n)=(2,2)$，取 $v=\begin{pmatrix}0&1\end{pmatrix}$，$M=\begin{pmatrix}1&1\\0&1\end{pmatrix}$，然后观察
+\[
+G^{(k)}(0)=\begin{pmatrix}0\\0\end{pmatrix},\begin{pmatrix}0\\1\end{pmatrix},\begin{pmatrix}1\\0\end{pmatrix},\begin{pmatrix}1\\1\end{pmatrix}\quad(k=0,1,2,3).
+\]
+
+其次验证没有其他对有效，记住所需条件意味着 $G$ 在 $\mathbb{F}_{p}^{n}$ 上作为循环置换作用。反设 $(p,n)$ 具有所需性质但不在我们的列表中。特别地，$n\ge2$。
+
+设 $I$ 是 $\mathbb{F}_{p}$ 上的 $n\times n$ 单位矩阵。把 $\mathbb{F}_{p}^{n}$ 分解为两个子空间 $V,W$ 的直和，使 $M-I$ 在 $V$ 上幂零、在 $W$ 上可逆。假设 $W\ne0$。把 $v$ 分成 $v_{1}+v_{2}$（$v_{1}\in V$，$v_{2}\in W$）。由于 $M-I$ 在 $W$ 上可逆，存在唯一的 $w\in W$ 使 $(M-I)w=-v_{2}$。则对所有非负整数 $k$ 有 $G^{(k)}(w)-w\in V$。设 $k$ 是使 $G^{(k)}(w)=w$ 的最小正整数；则 $k$ 至多为 $V$ 的基数，后者因 $W\ne0$ 而严格小于 $p^{n}$。这给出矛盾，从而迫使 $W=0$。
+
+换言之，矩阵 $N=M-I$ 幂零；故 $N^{n}=0$。对任何正整数 $k$，
+\begin{align*}
+G^{(k)}(0)&=v+Mv+\cdots+M^{k-1}v\\
+&=\sum_{j=0}^{k-1}\sum_{i=0}^{n-1}\binom{j}{i}N^{i}v\\
+&=\sum_{i=0}^{n-1}\binom{k}{i+1}N^{i}v.
+\end{align*}
+若 $n\ge2$ 且 $(p,n)\ne(2,2)$，则 $p^{n-1}>n$，故对 $k=p^{n-1}$ 有 $G^{k}(0)=0$（因为所有二项式系数都被 $p$ 整除）。此矛盾完成证明。
+
+\section*{A--6}\label{sol:2012A6}\qquad{\small（见试题第 \pageref{prob:2012A6} 页）}
+\noindent\textbf{解法一：}是的，$f(x,y)$ 必恒为零。我们用一系列引理进行。
+
+\begin{lemma}
+设 $R$ 是面积 $1$ 的矩形区域，角 $A,B,C,D$ 按逆时针标号。则 $f(A)+f(C)=f(B)+f(D)$。
+\end{lemma}
+\begin{proof}
+可选坐标使对某个 $c>0$，
+\[
+A=(0,0),\ B=(c,0),\ C=(c,1/c),\ D=(0,1/c).
+\]
+定义函数
+\begin{align*}
+g(x,y)&=\int_{x}^{x+c}f(t,y)\,dt,\\
+h(x,y)&=\int_{0}^{y}g(x,u)\,du.
+\end{align*}
+对任意 $x,y\in\mathbb{R}$，
+\[
+h(x,y+1/c)-h(x,y)=\int_{x}^{x+c}\int_{y}^{y+1/c}f(t,u)\,dt\,du=0
+\]
+由假设，故 $h(x,y+1/c)=h(x,y)$。由微积分基本定理，可对此恒等式两边对 $y$ 求导推出 $g(x,y+1/c)=g(x,y)$。再对此新恒等式对 $x$ 求导即得所求等式。
+\end{proof}
+
+\begin{lemma}
+设 $C$ 是直径 $d\ge\sqrt2$ 的圆，$AB$ 与 $A'B'$ 是 $C$ 的两个直径。则 $f(A)+f(B)=f(A')+f(B')$。
+\end{lemma}
+\begin{proof}
+由连续性，只需验证 $\alpha=\arcsin\frac{2}{d^{2}}$ 是 $2\pi$ 的无理倍数的情形。设 $\beta$ 是从 $A$ 到 $A'$ 的逆时针弧的弧度测度。由引理 1，$\beta=\alpha$ 时断言成立。由归纳，对任何正整数 $n$，当 $\beta\equiv n\alpha\pmod{2\pi}$ 时断言也成立。由于 $\alpha$ 是 $2\pi$ 的无理倍数，$\alpha$ 的正倍数铺满模 $2\pi$ 的实数的一个稠密子集，故由连续性对所有 $\beta$ 断言成立。
+\end{proof}
+
+\begin{lemma}
+设 $R$ 是任意（正）面积的矩形区域，角 $A,B,C,D$ 按逆时针标号。则 $f(A)+f(C)=f(B)+f(D)$。
+\end{lemma}
+\begin{proof}
+设 $EF$ 是使 $AEFD$ 与 $BEFC$ 都是对角线长度至少为 $\sqrt2$ 的矩形的线段。由引理 2，
+\begin{align*}
+f(A)+f(F)&=f(D)+f(E),\\
+f(C)+f(E)&=f(B)+f(F),
+\end{align*}
+给出所求。
+\end{proof}
+
+\begin{lemma}
+$f$ 在任意直线上的限制是常数。
+\end{lemma}
+\begin{proof}
+可选坐标使所考虑的直线是 $x$ 轴。定义函数 $g(y)$ 为
+\[
+g(y)=f(0,y)-f(0,0).
+\]
+由引理 3，对所有 $x\in\mathbb{R}$，
+\[
+f(x,y)=f(x,0)+g(y).
+\]
+对任意 $c>0$，由原假设
+\begin{align*}
+0&=\int_{x}^{x+c}\int_{y}^{y+1/c}f(u,v)\,du\,dv\\
+&=\int_{x}^{x+c}\int_{y}^{y+1/c}(f(u,0)+g(v))\,du\,dv\\
+&=\frac1c\int_{x}^{x+c}f(u,0)\,du+c\int_{y}^{y+1/c}g(v)\,dv.
+\end{align*}
+特别地，函数 $F(x)=\int_{x}^{x+c}f(u,0)\,du$ 是常数。由微积分基本定理，可求导得出结论：对所有 $x\in\mathbb{R}$ 有 $f(x+c,0)=f(x,0)$。由于 $c$ 也是任意的，推出断言。
+\end{proof}
+
+为完成证明，注意由于 $\mathbb{R}^{2}$ 中任意两点由直线相连，引理 4 推出 $f$ 是常数。此常数等于 $f$ 在任何面积 $1$ 的矩形区域上的积分，故必为 $0$，正是所求。
+
+\noindent\textbf{解法二}（Eric Larson 给出，Noam Elkies 传达）：本解固定坐标，只假设二重积分在每个边平行于坐标轴的面积 $1$ 矩形区域上为零，仍能得出 $f$ 必恒为零。
+
+\begin{lemma*}
+设 $R$ 是边平行于坐标轴的面积 $1$ 矩形区域。则 $f$ 在 $R$ 的任意两条相邻边上的平均值相等。
+\end{lemma*}
+\begin{proof}
+不失一般性可取 $R$ 的角为 $(0,0),(c,0),(c,1/c),(0,1/c)$，考虑与 $(c,1/c)$ 相邻的两条边。对等式
+\[
+0=\int_{x}^{x+c}\int_{y}^{y+1/c}f(u,v)\,du\,dv
+\]
+关于 $c$ 求导得
+\[
+0=\int_{y}^{y+1/c}f(x+c,v)\,dv-\frac{1}{c^{2}}\int_{x}^{x+c}f(u,y+1/c)\,du.
+\]
+重排得
+\[
+c\int_{y}^{y+1/c}f(x+c,v)\,dv=\frac1c\int_{x}^{x+c}f(u,y+1/c)\,du,
+\]
+这正是所断。
+\end{proof}
+
+回到原题，给定任何 $c>0$，可用顶点在格 $\{(mc,n/c):m,n\in\mathbb{Z}\}$ 中的面积 $1$ 矩形铺满平面。反复应用引理，推出对任何正整数 $n$，
+\[
+\int_{0}^{c}f(u,0)\,du=\int_{nc}^{(n+1)c}f(u,0)\,du.
+\]
+把 $c$ 换成 $c/n$，得
+\[
+\int_{0}^{c/n}f(u,0)\,du=\int_{c}^{c+1/n}f(u,0)\,du.
+\]
+固定 $c$ 取 $n\to\infty$ 的极限，得 $f(0,0)=f(c,0)$。同理，$f$ 在任一水平线与任一竖直线上都为常数，于是与解法一相同，该常数值被迫等于 $0$。
+
+\noindent\textbf{解法三}（Sergei Artamoshin 给出）：保留第二解的较弱假设。反设 $f$ 不恒为零。
+
+先构造竖直线段 $PQ$ 使 $f(P)>0$、$f(Q)<0$。不可能对所有 $P$ 有 $f(P)\le0$，否则 $f$ 在任何矩形上的积分（为零）会迫使 $f$ 恒为零。由连续性，必存在开圆盘 $U$ 使对所有 $P\in U$ 有 $f(P)>0$。选面积 $1$、边平行于坐标轴、且一条水平边含于 $U$ 的矩形 $R$。由于 $f$ 在 $R$ 上的积分为零，必存在点 $Q\in R$ 使 $f(Q)<0$。取 $P$ 为 $Q$ 到 $R$ 中含于 $U$ 的边的竖直投影。
+
+通过平移坐标，可假设 $P=(0,0)$、$Q=(0,a)$（$a>0$）。对足够小的 $s$，$f$ 在以 $P$ 为中心、边长 $2s$ 的正方形 $S$ 上为正，在以 $Q$ 为中心、边长 $2s$ 的正方形 $S'$ 上为负。由于比值 $2s/(1-4s^{2})$ 随 $s$ 趋于 $0$，可选 $s$ 使 $2s/(1-4s^{2})=a/n$（$n$ 为某个正整数）。
+
+对 $i\in\mathbb{Z}$，设 $A_{i}$ 是矩形
+\begin{multline*}
+\left\{(x,y):s\le x\le s+\frac{1-4s^{2}}{2s},\right.\\
+\left.-s+i\frac{2s}{1-4s^{2}}\le y\le s+i\frac{2s}{1-4s^{2}}\right\}
+\end{multline*}
+设 $B_{i}$ 是矩形
+\begin{multline*}
+\left\{(x,y):s\le x\le s+\frac{1-4s^{2}}{2s},\right.\\
+\left.s+i\frac{2s}{1-4s^{2}}\le y\le-s+(i+1)\frac{2s}{1-4s^{2}}\right\}.
+\end{multline*}
+则对所有 $i\in\mathbb{Z}$，
+\[
+S\cup A_{0},\ A_{n}\cup S',\ A_{i}\cup B_{i},\ B_{i}\cup A_{i+1}
+\]
+都是边平行于坐标轴的面积 $1$ 矩形，故 $f$ 在这些矩形上每个的积分为零。由于 $f$ 在 $S$ 上的积分正，$f$ 在 $A_{0}$ 上的积分必为负；由归纳，对所有 $i\in\mathbb{Z}$，$f$ 在 $A_{i}$ 上的积分负、在 $B_{i}$ 上的积分正。但这迫使 $f$ 在 $S'$ 上的积分正，而 $f$ 在 $S'$ 上处处为负，矛盾。
+
+\section*{B--1}\label{sol:2012B1}\qquad{\small（见试题第 \pageref{prob:2012B1} 页）}
+下列每个函数属于 $S$，原因如所示。
+\begin{center}
+\begin{tabular}{ll}
+$f(x),g(x)$&给定\\
+$\ln(x+1)$&(i)\\
+$\ln(f(x)+1),\ln(g(x)+1)$&(ii) 加前两行\\
+$\ln(f(x)+1)+\ln(g(x)+1)$&(ii)\\
+$e^{x}-1$&(i)\\
+$(f(x)+1)(g(x)+1)-1$&(ii) 加前两行\\
+$f(x)g(x)+f(x)+g(x)$&前一行\\
+$f(x)+g(x)$&(ii) 加第一行\\
+$f(x)g(x)$&(iii) 加前两行
+\end{tabular}
+\end{center}
+
+\section*{B--2}\label{sol:2012B2}\qquad{\small（见试题第 \pageref{prob:2012B2} 页）}
+固定多面体的一个面 $F$，其面积为 $A$。假设 $F$ 被半径 $r_{1},\dots,r_{n}$、体积和为 $V$ 的球完全覆盖。则一方面
+\[
+\sum_{i=1}^{n}\frac43\pi r_{i}^{3}=V.
+\]
+另一方面，半径 $r$ 的球与含 $F$ 的平面的交是半径至多为 $r$ 的圆盘，它覆盖 $F$ 的面积至多为 $\pi r^{2}$；故
+\[
+\sum_{i=1}^{n}\pi r_{i}^{2}\ge A.
+\]
+把 $n$ 写成 $\sum_{i=1}^{n}1$ 并应用 H\"older 不等式，得
+\[
+nV^{2}\ge\left(\sum_{i=1}^{n}\left(\frac43\pi r_{i}^{3}\right)^{2/3}\right)^{3}\ge\frac{16}{9\pi}A^{3}.
+\]
+故任何小于 $\frac{16}{9\pi}A^{3}$ 的 $c(P)$ 值都有效。
+
+\section*{B--3}\label{sol:2012B3}\qquad{\small（见试题第 \pageref{prob:2012B3} 页）}
+答案是肯定的。先注意：对任何 $m$ 天（$1\le m\le2n-1$）的集合，至少有 $m$ 支不同的队伍在这些天中的某天赢了比赛。若不然，则那些在所有这些天都输掉比赛的队伍特别地输给了 $m$ 支其他队伍，矛盾。
+
+现构造二部图，其顶点是 $2n$ 支队伍与 $2n-1$ 天，若队伍在当天赢了比赛则把该天与该队伍相连。则任何 $m$ 天的集合总共连通至少 $m$ 支队伍。由 Hall 婚配定理，可把 $2n-1$ 天与 $2n-1$ 支分别在各自对应天赢过比赛的互异队伍配对，正是所求。
+
+\section*{B--4}\label{sol:2012B4}\qquad{\small（见试题第 \pageref{prob:2012B4} 页）}
+\noindent\textbf{解法一：}我们将证明答案是肯定的。先注意对所有 $x>-1$，$e^{x}\ge1+x$，从而
+\begin{equation}\label{eq:log}
+x\ge\log(1+x).
+\end{equation}
+其次断言对所有 $n$ 有 $a_{n}>\log(n+1)$（特别 $a_{n}-\log n>0$），对 $n$ 归纳。$n=0$ 由 $a_{0}=1$ 得出。现假设 $a_{n}>\log(n+1)$，定义 $f(x):=x+e^{-x}$，它是 $x>0$ 的递增函数；则
+\begin{align*}
+a_{n+1}&=f(a_{n})>f(\log(n+1))\\
+&=\log(n+1)+1/(n+1)\ge\log(n+2),
+\end{align*}
+最后一个不等式是把 $x=1/(n+1)$ 代入 \eqref{eq:log}。归纳步完成。
+
+由此 $a_{n}-\log n$ 关于 $n$ 递减：有
+\begin{align*}
+&(a_{n+1}-\log(n+1))-(a_{n}-\log n)\\
+&=e^{-a_{n}}+\log(n/(n+1))\\
+&<1/(n+1)+\log(n/(n+1))\le0,
+\end{align*}
+最后一个不等式是把 $x=-1/(n+1)$ 代入 \eqref{eq:log}。故 $\{a_{n}-\log n\}_{n=1}^{\infty}$ 是正数的递减序列，从而随 $n\to\infty$ 有极限。（译注：原文写成 $\{a_{n}-\log n\}_{n=0}^{\infty}$，但 $n=0$ 时 $\log n$ 无定义；该序列应从 $n=1$ 起算。这不影响结论，因为上文的归纳与单调性论证本就只对 $n\ge1$ 有效。）
+
+\noindent\textbf{解法二：}令 $b_{n}=e^{a_{n}}$，使 $b_{n+1}=b_{n}e^{1/b_{n}}$。用 $b_{n}$ 表示，问题是要证 $b_{n}/n$ 随 $n\to\infty$ 有极限；我们将证明极限事实上等于 $1$。
+
+把 $e^{1/b_{n}}$ 按 $1/b_{n}$ 展开成泰勒级数，
+\[
+b_{n+1}=b_{n}+1+R_{n}
+\]
+其中 $0\le R_{n}\le c/b_{n}$（$c>0$ 为某绝对常数）。写
+\[
+b_{n}=n+e+\sum_{i=0}^{n-1}R_{i},
+\]
+先看到 $b_{n}\ge n+e$。然后
+\begin{align*}
+0&\le\frac{b_{n}}{n}-1\\
+&\le\frac{e}{n}+\sum_{i=0}^{n-1}\frac{R_{i}}{n}\\
+&\le\frac{e}{n}+\sum_{i=0}^{n-1}\frac{c}{nb_{i}}\\
+&\le\frac{e}{n}+\sum_{i=0}^{n-1}\frac{c}{n(i+e)}\\
+&\le\frac{e}{n}+\frac{c\log n}{n}.
+\end{align*}
+故随 $n\to\infty$ 有 $b_{n}/n\to1$。
+
+\noindent\textbf{注：}本题是一般原理的例子：常可通过研究一个充分相似的微分方程的解来预测递推序列的渐近行为。本例从方程 $a_{n+1}-a_{n}=e^{-a_{n}}$ 出发，把 $a_{n}$ 换成函数 $y(x)$、把差 $a_{n+1}-a_{n}$ 换成导数 $y'(x)$，得到微分方程 $y'=e^{-y}$，它确实有解 $y=\log x$。
+
+\section*{B--5}\label{sol:2012B5}\qquad{\small（见试题第 \pageref{prob:2012B5} 页）}
+定义函数
+\[
+f(x)=\sup_{s\in\mathbb{R}}\{x\log g_{1}(s)+\log g_{2}(s)\}.
+\]
+作为 $x$ 的函数，$f$ 是一族仿射函数的上确界，故凸。函数 $e^{f(x)}$ 也凸，可直接由定义验证：对 $x_{1},x_{2}\in\mathbb{R}$ 与 $t\in[0,1]$，由加权 AM--GM 不等式
+\begin{align*}
+te^{f(x_{1})}+(1-t)e^{f(x_{2})}&\ge e^{tf(x_{1})+(1-t)f(x_{2})}\\
+&\ge e^{f(tx_{1}+(1-t)x_{2})}.
+\end{align*}
+对每个 $t\in\mathbb{R}$，在 $x=t$ 处给 $e^{f(x)}$ 的图像画一条支撑线；它形如 $y=xh_{1}(t)+h_{2}(t)$（$h_{1}(t),h_{2}(t)\in\mathbb{R}$）。则对所有 $x$，
+\[
+\sup_{s\in\mathbb{R}}\{g_{1}(s)^{x}g_{2}(s)\}\ge xh_{1}(t)+h_{2}(t)
+\]
+且在 $x=t$ 时取等。这证明所求等式（包括右边的最大值可达）。
+
+\noindent\textbf{注：}本题展示了凸函数的\textit{对偶性}的一个例子。
+
+\section*{B--6}\label{sol:2012B6}\qquad{\small（见试题第 \pageref{prob:2012B6} 页）}
+\noindent\textbf{解法一：}由于不动点不影响置换的符号，可忽略 $0$ 的剩余类，把 $\pi$ 看作模 $p$ 非零剩余类上的置换。它们构成 $p-1$ 阶循环群，故 $\pi$ 的符号也是模 $p-1$ 剩余类上、乘以 $3$ 的置换 $\sigma$ 的符号。若把这些类与整数 $0,\dots,p-2$ 等同，则符号等于\textit{逆序}数的奇偶性：这些是满足 $0\le i<j\le p-2$ 且 $\sigma(i)>\sigma(j)$ 的数对 $(i,j)$。可写
+\[
+\sigma(i)=3i-(p-1)\left\lfloor\frac{3i}{p-1}\right\rfloor
+\]
+由此看出 $(i,j)$ 只有 $\lfloor\frac{3j}{p-1}\rfloor>\lfloor\frac{3i}{p-1}\rfloor$ 时才能是逆序。特别地，只在 $i<2(p-1)/3$ 时得到逆序。
+
+若 $i<(p-1)/3$，则使 $(i,j)$ 为逆序的 $j\in\{0,\dots,p-2\}$ 对应 $\{0,\dots,3i\}$ 中不被 $3$ 整除的元素，共 $2i$ 个。这贡献总共 $0+2+\cdots+2(p-2)/3=(p-2)(p+1)/9$ 个逆序。
+
+若 $(p-1)/3<i<2(p-1)/3$，则使 $(i,j)$ 为逆序的 $j\in\{0,\dots,p-2\}$ 对应 $\{0,\dots,3i-p+1\}$ 中模 $3$ 同余于 $1$ 的元素，共 $(3i-p+2)/3=i-(p-2)/3$ 个。这贡献总共 $1+\cdots+(p-2)/3=(p-2)(p+1)/18$ 个逆序。
+
+求和，总逆序数为 $(p-2)(p+1)/6$，当且仅当 $p\equiv3\pmod4$ 时为偶数。这证明断言。
+
+\noindent\textbf{解法二}（Noam Elkies 给出）：回顾 $\pi$ 的符号（$\pi$ 为偶置换时是 $+1$，奇置换时是 $-1$）可算作
+\[
+\prod_{0\le x<y<p}\frac{\pi(x)-\pi(y)}{x-y}
+\]
+（因为用对换复合 $\pi$ 会改变乘积的符号）。模 $p$ 约化，得到与
+\[
+\prod_{0\le x<y<p}\frac{x^{3}-y^{3}}{x-y}=\prod_{0\le x<y<p}(x^{2}+xy+y^{2})
+\]
+的同余。故只需计数 $x^{2}+xy+y^{2}$ 的每个可能值出现多少次。模 $p$ 的每个非零值 $c$ 作为 $0\le x,y<p$ 的 $x^{2}+xy+y^{2}$ 出现 $p+1$ 次，故作为 $0\le x<y<p$ 的该值出现 $(p+\chi(c/3))/2$ 次，其中 $\chi$ 是模 $p$ 的二次特征。由于 $p\equiv2\pmod3$，由二次互反律 $\chi(-3)=+1$，故 $\chi(c/3)=\chi(-c)$。因此只需模 $p$ 求值乘积 $\prod_{c=1}^{p-1}c^{(p+\chi(-c))/2}$。
+
+若 $p\equiv3\pmod4$，这很容易：每个因子都是二次剩余（$c$ 是剩余时显然；否则 $\chi(-c)=+1$ 故 $p+\chi(-c)$ 被 $4$ 整除），而 $-1$ 不是，故必须模 $p$ 得 $+1$。
+
+若 $p\equiv1\pmod4$，需多做工作：选模 $p$ 的本原根 $g$，把乘积改写为
+\[
+\prod_{i=0}^{p-2}g^{i(p+(-1)^{i})/2}.
+\]
+把指数之和分成对奇数 $i$ 与偶数 $i$ 的和，得
+\[
+\sum_{j=0}^{(p-3)/2}\left(j(p+1)+\frac{(2j+1)(p-1)}{2}\right)
+\]
+化简为
+\[
+\frac{(p-3)(p-1)(p+1)}{8}+\frac{(p-1)^{3}}{8}=\frac{p-1}{2}\left(\frac{p^{2}-1}{2}-p\right).
+\]
+故所求乘积模 $p$ 同余于 $g^{(p-1)/2}\equiv-1$。
+
+\noindent\textbf{解法三}（Mark van Hoeij 给出）：把 $\pi$ 的奇偶性算作 $\pi$ 循环分解中偶长循环个数的奇偶性。对乘法阶为 $d$ 的模 $p$ 非零剩余类 $x$，$x$ 在 $\pi$ 下的轨道元素也有阶 $d$（因为 $d$ 整除 $p-1$、从而与 $3$ 互素）。由于模 $p$ 非零剩余类群是 $p-1$ 阶循环群，阶为 $d$ 的元素在 $\pi$ 下落入 $\varphi(d)/f(d)$ 个轨道，其中 $\varphi$ 是欧拉函数、$f(d)$ 是 $3$ 模 $d$ 的乘法阶。$\pi$ 的奇偶性于是是对所有使 $f(d)$ 为偶数的 $p-1$ 的因子 $d$，$\varphi(d)/f(d)$ 之和的奇偶性。
+
+若 $d$ 为奇数，则 $\varphi(d)/f(d)=\varphi(2d)/f(2d)$，故对应 $d$ 与 $2d$ 的求和项一致。故只需考虑被 $4$ 整除的 $d$。若 $p\equiv3\pmod4$，则没有这样的求和项，和显然为偶。
+
+若 $p\equiv1\pmod4$，则 $d=4$ 贡献求和项 $\varphi(4)/f(4)=2/2=1$。对每个是 $4$ 的更大倍数的 $d$，群 $(\mathbb{Z}/d\mathbb{Z})^{*}$ 同构于 $\mathbb{Z}/2\mathbb{Z}$ 与另一个偶阶群的乘积，故整除 $f(d)$ 的 $2$ 的最高次幂严格小于整除 $d$ 的 $2$ 的最高次幂。故 $\varphi(d)/f(d)$ 为偶数，从而总和为奇数。
+
+\noindent\textbf{注：}注意第二证明用二次互反律，而第一、第三证明类似二次互反律的若干经典证明。Abhinav Kumar 指出，本题本身是阿贝尔群的 Duke--Hopkins 二次互反律的一个特例，见 \textit{有限群中的二次互反}，\textit{Amer. Math. Monthly} \textbf{112} (2005), 251--256；亦见 \url{http://math.uga.edu/~pete/morequadrec.pdf}。
+
+% ===== 原文件 chapters/s2013.tex | Git blob 94c50bd589bde9b69b7b8659976a04be8e9a9218 =====
+\chapter{2013 年解答}
+
+第 74 届普特南数学竞赛于 2013 年 12 月 7 日（星期六）举行。
+
+\section*{A--1}\label{sol:2013A1}\qquad{\small（见试题第 \pageref{prob:2013A1} 页）}
+反设不然。则每个顶点 $v$ 是五个面的顶点，这五个面的标号都不同，故 $v$ 所关联的五个面的标号之和至少为 $0+1+2+3+4=10$。把所有顶点 $v$ 的这个和加起来得 $3\times39=117$，因为每个面的标号被计了三次。由于有 $12$ 个顶点，得出结论 $10\times12\le117$，矛盾。
+
+\noindent\textbf{注：}也可通过证明任何五个面的集合必含两个共用一个顶点的面来得到所求结果；由此推出每个标号至多出现 $4$ 次，故所有标号之和至少为 $4(0+1+2+3+4)=40>39$，矛盾。
+
+\section*{A--2}\label{sol:2013A2}\qquad{\small（见试题第 \pageref{prob:2013A2} 页）}
+反设 $n<m$ 时 $f(n)=f(m)$，设 $n\cdot a_{1}\cdots a_{r}$、$m\cdot b_{1}\cdots b_{s}$ 是完全平方数，其中 $n<a_{1}<\cdots<a_{r}$，$m<b_{1}<\cdots<b_{s}$，$a_{r},b_{s}$ 最小且 $a_{r}=b_{s}$。则 $(n\cdot a_{1}\cdots a_{r})\cdot(m\cdot b_{1}\cdots b_{s})$ 也是完全平方数。现在消去此乘积中出现两次的任何因子（即若对某些 $i,j$ 有 $a_{i}=b_{j}$，则从乘积中删去 $a_{i}$ 与 $b_{j}$）。剩余之积也必为完全平方数，但此时它是互异整数之积，最小为 $n$、最大严格小于 $a_{r}=b_{s}$。这与 $a_{r}$ 的极小性矛盾。
+
+\noindent\textbf{注：}乘积为完全平方数的序列自然出现在分解大整数的\textit{二次筛}算法中。然而函数 $f(n)$ 的行为似乎有些杂乱。Karl Mahlburg 指出上界 $f(n)\le2n$（$n\ge5$），它因区间 $(n,2n)$ 含形如 $2m^{2}$ 的整数而成立。平凡下界是 $f(n)\ge n+p$，其中 $p$ 是 $n$ 的最小素因子。对素数 $n=p$，两界一致，有 $f(p)=2p$。更多讨论见 OEIS 序列 A006255。
+
+\section*{A--3}\label{sol:2013A3}\qquad{\small（见试题第 \pageref{prob:2013A3} 页）}
+反设 $a_{0}+a_{1}y+\cdots+a_{n}y^{n}$ 对 $0<y<1$ 不为零。由介值定理，这只有当 $a_{0}+a_{1}y+\cdots+a_{n}y^{n}$ 在 $0<y<1$ 上恒取某符号时才可能；不失一般性可假设对 $0<y<1$ 有 $a_{0}+a_{1}y+\cdots+a_{n}y^{n}>0$。对给定的 $x$，有
+\[
+a_{0}x^{m}+a_{1}x^{2m}+\cdots+a_{n}x^{(n+1)m}\ge0
+\]
+对 $m=0,1,\dots$ 成立，且对 $m>0$ 严格大于 $0$。对所有 $m$ 求和是绝对收敛的、因而有效；这给出
+\[
+\frac{a_{0}}{1-x}+\frac{a_{1}}{1-x^{2}}+\cdots+\frac{a_{n}}{1-x^{n+1}}>0,
+\]
+矛盾。
+
+\section*{A--4}\label{sol:2013A4}\qquad{\small（见试题第 \pageref{prob:2013A4} 页）}
+设 $w_{1}',\ldots,w_{k}'$ 是弧，满足：$w_{j}'$ 与 $w_{j}$ 等长；$w_{1}'$ 与 $w_{1}$ 相同；$w_{j+1}'$ 与 $w_{j}'$ 相邻（即 $w_{j}'$ 的最后一位恰在 $w_{j+1}'$ 的第一位之前）。由于 $w_{j}$ 的长度为 $Z(w_{j})+N(w_{j})$，$w_{1},\ldots,w_{k}$ 的长度之和为 $k(Z+N)$，故 $w_{1}',\ldots,w_{k}'$ 的连接是绕圆连续的 $k(Z+N)$ 个数字组成的串。（此串可能绕圆回绕，此时这些数字中某些可能在串中出现多次。）把这个串分成 $k$ 条长度各为 $Z+N$、每条与上一条相邻的弧 $w_{1}'',\ldots,w_{k}''$。（注意若圆上的数字个数为 $m$，则 $Z+N\le m$，因为对所有 $j$ 有 $Z(w_{j})+N(w_{j})\le m$，故 $w_{1}'',\ldots,w_{k}''$ 每个确实是一条弧。）
+
+我们断言对某个 $j=1,\ldots,k$，$Z(w_{j}'')=Z$ 且 $N(w_{j}'')=N$（第二个等式由第一个推出，因为 $Z(w_{j}'')+N(w_{j}'')=Z+N$）。否则，由于所有 $Z(w_{j}'')$ 至多相差 $1$，要么对所有 $j$ 有 $Z(w_{j}'')\le Z-1$、要么对所有 $j$ 有 $Z(w_{j}'')\ge Z+1$。两种情形都给出 $|kZ-\sum_{j}Z(w_{j}')|=|kZ-\sum_{j}Z(w_{j}'')|\ge k$。但由 $w_{1}=w_{1}'$，有
+\[
+|kZ-\sum_{j}Z(w_{j}')|=|\sum_{j=1}^{k}(Z(w_{j})-Z(w_{j}'))|=|\sum_{j=2}^{k}(Z(w_{j})-Z(w_{j}'))|\le\sum_{j=2}^{k}|Z(w_{j})-Z(w_{j}')|\le k-1,
+\]
+矛盾。
+
+\section*{A--5}\label{sol:2013A5}\qquad{\small（见试题第 \pageref{prob:2013A5} 页）}
+设 $A_{1},\ldots,A_{m}$ 是 $\mathbb{R}^{3}$ 中的点，$\hat{n}_{ijk}$ 表示垂直于 $\Delta A_{i}A_{j}A_{k}$ 的单位向量（除非 $A_{i},A_{j},A_{k}$ 共线，$\hat{n}_{ijk}$ 有两种选择）。若 $\hat{n}$ 是 $\mathbb{R}^{3}$ 中的单位向量，$\Pi_{\hat{n}}$ 是垂直于 $\hat{n}$ 的平面，则 $\Delta A_{i}A_{j}A_{k}$ 到 $\Pi_{\hat{n}}$ 的正交投影面积为 $\text{Area}(\Delta A_{i}A_{j}A_{k})|\hat{n}_{ijk}\cdot\hat{n}|$。故若 $\{a_{ijk}\}$ 对 $\mathbb{R}^{2}$ 是面积确定的，则对任何 $\hat{n}$，
+\[
+\sum a_{ijk}\text{Area}(\Delta A_{i}A_{j}A_{k})|\hat{n}_{ijk}\cdot\hat{n}|\ge0.
+\]
+注意把 $|\hat{n}_{ijk}\cdot\hat{n}|$ 对 $\hat{n}\in S^{2}$（$\mathbb{R}^{3}$ 中的单位球面）按 $S^{2}$ 的自然测度积分给出正数 $c$，它不依赖 $\hat{n}_{ijk}$，因为 $S^{2}$ 上的测度与旋转无关。故把上述不等式对 $\hat{n}$ 积分给出 $c\sum a_{ijk}\text{Area}(\Delta A_{i}A_{j}A_{k})\ge0$。由此推出 $\{a_{ijk}\}$ 对 $\mathbb{R}^{3}$ 是面积确定的，正是所求。
+
+\noindent\textbf{注：}不难验证（例如用球坐标积分）上面出现的常数 $c$ 等于 $2\pi$。故对 $\mathbb{R}^{3}$ 中任何凸体 $C$，$C$ 到 $\Pi_{\hat{n}}$ 的投影面积对 $\hat{n}$ 的平均等于 $C$ 表面积的 $1/4$。
+
+更一般地，设 $C$ 是 $\mathbb{R}^{n}$ 中的凸体。对单位向量 $\hat{n}$，设 $\Pi_{\hat{n}}$ 是过原点垂直于 $\hat{n}$ 的超平面。则 $C$ 到 $\Pi_{\hat{n}}$ 的投影体积对 $\hat{n}$ 的平均等于某个（只依赖 $n$ 的）常数乘以 $C$ 的 $(n-1)$ 维表面积。
+
+这种陈述属于\textit{逆问题}领域，其中人们尝试从低维样本重建几何对象的信息。该领域在成像与断层扫描中有重要应用。
+
+\section*{A--6}\label{sol:2013A6}\qquad{\small（见试题第 \pageref{prob:2013A6} 页）}
+（Harm Derksen 给出）考虑生成函数
+\begin{align*}
+f(x,y)&=\sum_{(a,b)\in S}x^{a}y^{b},\\
+g(x,y)&=\sum_{(a,b)\in\mathbb{Z}^{2}}w(a,b)x^{a}y^{b}.
+\end{align*}
+则 $A(S)$ 是 Laurent 多项式 $h(x,y)=f(x,y)f(x^{-1},y^{-1})g(x,y)$ 的常数项。可对单位圆取平均计算此系数：
+\begin{align*}
+(2\pi)^{2}A(S)&=\int_{0}^{2\pi}\int_{0}^{2\pi}h(e^{is},e^{it})\,dt\,ds\\
+&=\int_{0}^{2\pi}\int_{0}^{2\pi}|f(e^{is},e^{it})|^{2}g(e^{is},e^{it})\,dt\,ds.
+\end{align*}
+故只需验证对所有 $s,t\in\mathbb{R}$，$g(e^{is},e^{it})$ 是非负实数。但 $g(e^{is},e^{it})=16G(\cos s,\cos t)$，其中
+\[
+G(z,w)=zw+z^{2}+w^{2}-z^{2}w-zw^{2}-z^{2}w^{2}.
+\]
+若 $z,w\in[-1,1]$ 且 $zw\ge0$，则
+\[
+G(z,w)=zw(1-zw)+z^{2}(1-w)+w^{2}(1-z)\ge0.
+\]
+若 $z,w\in[-1,1]$ 且 $zw\le0$，则
+\[
+G(z,w)=(z+w)^{2}-zw(1+z)(1+w)\ge0.
+\]
+故 $g(e^{is},e^{it})\ge0$，正是所求。
+
+\section*{B--1}\label{sol:2013B1}\qquad{\small（见试题第 \pageref{prob:2013B1} 页）}
+注意
+\begin{align*}
+c(2k+1)c(2k+3)&=(-1)^{k}c(k)(-1)^{k+1}c(k+1)\\
+&=-c(k)c(k+1)\\
+&=-c(2k)c(2k+2).
+\end{align*}
+故 $\sum_{n=2}^{2013}c(n)c(n+2)=\sum_{k=1}^{1006}(c(2k)c(2k+2)+c(2k+1)c(2k+3))=0$，所以所求和为 $c(1)c(3)=-1$。
+
+\noindent\textbf{注：}Karl Mahlburg 指出一般公式 $c(n)=(-1)^{b_{0}b_{1}+b_{1}b_{2}+\dots+b_{k-1}b_{k}}$，其中 $n$ 的二进制表示为 $b_{k}\cdots b_{0}$。
+
+\section*{B--2}\label{sol:2013B2}\qquad{\small（见试题第 \pageref{prob:2013B2} 页）}
+我们断言 $f(0)$ 的最大值为 $3$。由 $N=2$、$a_{1}=\frac43$、$a_{2}=\frac23$ 达到：此时 $f(x)=1+\frac43\cos(2\pi x)+\frac23\cos(4\pi x)=1+\frac43\cos(2\pi x)+\frac23(2\cos^{2}(2\pi x)-1)=\frac13(2\cos(2\pi x)+1)^{2}$ 恒非负。
+
+现假设 $f=1+\sum_{n=1}^{N}a_{n}\cos(2\pi nx)\in C$。当 $n$ 是整数时，$\cos(2\pi n/3)$ 在 $3|n$ 时等于 $0$、否则为 $-1/2$。故对所有 $n$ 有 $a_{n}\cos(2\pi n/3)=-a_{n}/2$，且 $f(1/3)=1-\sum_{n=1}^{N}(a_{n}/2)$。由于 $f(1/3)\ge0$，$\sum_{n=1}^{N}a_{n}\le2$，从而 $f(0)=1+\sum_{n=1}^{N}a_{n}\le3$。
+
+\section*{B--3}\label{sol:2013B3}\qquad{\small（见试题第 \pageref{prob:2013B3} 页）}
+是的，这样的数必然存在。为定义它们，作如下观察。
+
+\begin{lemma}
+对任何 $i\in\{1,\dots,n\}$，若 $P$ 中存在含 $i$ 的 $S$，则存在 $S,T\in P$ 使 $S$ 是 $T$ 与 $\{i\}$ 的不交并。
+\end{lemma}
+\begin{proof}
+设 $S$ 是 $P$ 中含 $i$ 的最小基数元素。由 (ii)，必存在比 $S$ 恰少一个元素、且仍属于 $P$ 的子集 $T\subset S$。这些集合具有所需形式。（译注：原文作``containing $P$''，意为 $T\in P$，已按语义订正。）
+\end{proof}
+
+\begin{lemma}
+假设 $S_{1},S_{2},T_{1},T_{2}\in P$ 具有性质：对某个 $i\in\{1,\dots,n\}$，$S_{1}$ 是 $T_{1}$ 与 $\{i\}$ 的不交并、$S_{2}$ 是 $T_{2}$ 与 $\{i\}$ 的不交并。则
+\[
+f(S_{1})-f(T_{1})=f(S_{2})-f(T_{2}).
+\]
+\end{lemma}
+\begin{proof}
+由 (i) 有
+\begin{align*}
+f(T_{1}\cup T_{2}\cup\{i\})&=f(S_{1})+f(T_{2})-f(T_{1}\cap T_{2})\\
+f(T_{1}\cup T_{2}\cup\{i\})&=f(T_{1})+f(S_{2})-f(T_{1}\cap T_{2}),
+\end{align*}
+由此断言立即得出。
+\end{proof}
+
+现如下定义 $f_{1},\dots,f_{n}$。若 $i$ 不出现于 $P$ 的任何元素中，令 $f_{i}=0$。否则由引理 1 可找到 $S,T\in P$ 使 $S$ 是 $T$ 与 $\{i\}$ 的不交并。则令 $f_{i}=f(S)-f(T)$；由引理 2，这不依赖 $S,T$ 的选择。
+
+为验证对 $S\in P$ 有 $f(S)=\sum_{i\in S}f_{i}$，先注意由反复应用 (ii) 得 $\emptyset\in P$，且由假设 $f(\emptyset)=0$。这为对 $S$ 的基数归纳提供了基情形；对任何非空 $S\in P$，可应用 (ii) 找到 $T\subset S$ 使 $S$ 是 $T$ 与某个单点集 $\{j\}$ 的不交并。由构造与归纳假设，有 $f(S)=f(T)+f_{j}=f_{j}+\sum_{i\in T}f_{i}=\sum_{i\in S}f_{i}$，正是所求。（译注：原文误将 $f_{j}$ 写作 $j$，已订正。）
+
+\section*{B--4}\label{sol:2013B4}\qquad{\small（见试题第 \pageref{prob:2013B4} 页）}
+写 $f_{0}(x)=f(x)-\mu(f)$，$g_{0}(x)=g(x)-\mu(g)$，使 $\int_{0}^{1}f_{0}(x)^{2}\,dx=\Var(f)$，$\int_{0}^{1}g_{0}(x)^{2}\,dx=\Var(g)$，且 $\int_{0}^{1}f_{0}(x)\,dx=\int_{0}^{1}g_{0}(x)\,dx=0$。现由于对所有 $x$ 有 $|g(x)|\le M(g)$，
+\[
+0\le\int_{0}^{1}f_{0}(x)^{2}(M(g)^{2}-g(x)^{2})\,dx=\Var(f)M(g)^{2}-\int_{0}^{1}f_{0}(x)^{2}g(x)^{2}\,dx,
+\]
+类似地 $0\le\Var(g)M(f)^{2}-\int_{0}^{1}f(x)^{2}g_{0}(x)^{2}\,dx$。相加得
+\begin{equation}\label{eq:2013-1}
+\Var(f)M(g)^{2}+\Var(g)M(f)^{2}\ge\int_{0}^{1}(f_{0}(x)^{2}g(x)^{2}+f(x)^{2}g_{0}(x)^{2})\,dx.
+\end{equation}
+现
+\begin{align*}
+&\int_{0}^{1}(f_{0}(x)^{2}g(x)^{2}+f(x)^{2}g_{0}(x)^{2})\,dx-\Var(fg)\\
+&=\int_{0}^{1}(f_{0}(x)^{2}g(x)^{2}+f(x)^{2}g_{0}(x)^{2}-(f(x)g(x)-\int_{0}^{1}f(y)g(y)\,dy)^{2})\,dx;
+\end{align*}
+把所有 $f(x)$ 换成 $f_{0}(x)+\mu(f)$、所有 $g(x)$ 换成 $g_{0}(x)+\mu(g)$，并利用 $\int_{0}^{1}f_{0}(x)\,dx=\int_{0}^{1}g_{0}(x)\,dx=0$，可展开并化简此方程右边得
+\begin{align*}
+&\int_{0}^{1}(f_{0}(x)^{2}g(x)^{2}+f(x)^{2}g_{0}(x)^{2})\,dx-\Var(fg)\\
+&=\int_{0}^{1}f_{0}(x)^{2}g_{0}(x)^{2}\,dx\\
+&\quad-2\mu(f)\mu(g)\int_{0}^{1}f_{0}(x)g_{0}(x)\,dx+\left(\int_{0}^{1}f_{0}(x)g_{0}(x)\,dx\right)^{2}\\
+&\ge-2\mu(f)\mu(g)\int_{0}^{1}f_{0}(x)g_{0}(x)\,dx.
+\end{align*}
+由于 \eqref{eq:2013-1}，只需证
+\begin{equation}\label{eq:2013-3}
+2\mu(f)\mu(g)\int_{0}^{1}f_{0}(x)g_{0}(x)\,dx\le\Var(f)M(g)^{2}+\Var(g)M(f)^{2}.
+\end{equation}
+现由于对所有 $x$ 有 $(\mu(g)f_{0}(x)-\mu(f)g_{0}(x))^{2}\ge0$，有
+\begin{align*}
+2\mu(f)\mu(g)\int_{0}^{1}f_{0}(x)g_{0}(x)\,dx
+&\le\int_{0}^{1}(\mu(g)^{2}f_{0}(x)^{2}+\mu(f)^{2}g_{0}(x)^{2})\,dx\\
+&=\Var(f)\mu(g)^{2}+\Var(g)\mu(f)^{2}\\
+&\le\Var(f)M(g)^{2}+\Var(g)M(f)^{2},
+\end{align*}
+确立 \eqref{eq:2013-3}，完成证明。
+
+\section*{B--5}\label{sol:2013B5}\qquad{\small（见试题第 \pageref{prob:2013B5} 页）}
+\noindent\textbf{解法一：}除非另作说明，假设 $n\ge1$。对集合 $T$ 与 $T$ 的两个子集 $S_{1},S_{2}$，若对每个 $x\in S_{1}$ 存在 $j\ge0$ 使 $f^{(j)}(x)\in S_{2}$，则称函数 $f:T\to T$\textit{把 $S_{1}$ 迭代到 $S_{2}$}。
+
+\begin{lemma}
+固定 $k\in X$。设 $f,g:X\to X$ 是两个函数，$f$ 把 $X$ 迭代到 $\{1,\dots,k\}$，且对 $x\in\{k+1,\dots,n\}$ 有 $f(x)=g(x)$。则 $g$ 也把 $X$ 迭代到 $\{1,\dots,k\}$。
+\end{lemma}
+\begin{proof}
+对 $x\in X$，由假设存在非负整数 $j$ 使 $f^{(j)}(x)\in\{1,\dots,k\}$。选尽可能小的整数 $j$；则对 $0\le i<j$ 有 $f^{(i)}(x)\in\{k+1,\dots,n\}$。对 $i$ 归纳，有对 $i=0,\dots,j$ 的 $f^{(i)}(x)=g^{(i)}(x)$，故特别地 $g^{(j)}(x)\in\{1,\dots,k\}$。这证明断言。
+\end{proof}
+
+对 $n-k$ 归纳，$n-k=0$ 的情形平凡。归纳步只需确认把 $X$ 迭代到 $\{1,\dots,k+1\}$ 但不迭代到 $\{1,\dots,k\}$ 的函数 $f:X\to X$ 的个数 $x$ 等于 $n^{n-1}$。这些恰是这样的函数：存在唯一循环 $C$ 只含 $\{k+1,\dots,n\}$ 中的数，且该循环含 $k+1$。假设 $C$ 的长度为 $\ell\in\{1,\dots,n-k\}$。对固定的 $\ell$，可选 $C$ 的底层集合 $\binom{n-k-1}{\ell-1}$ 种方式、循环结构 $(\ell-1)!$ 种方式。给定 $C$，我们想要的 $f$ 是在 $C$ 上按指定方式作用、且把 $X$ 迭代到 $\{1,\dots,k\}\cup C$ 的那些。由引理 1，这样的函数个数是 $n^{-\ell}$ 乘以把 $X$ 迭代到 $\{1,\dots,k\}\cup C$ 的函数总数。由归纳假设，把 $X$ 迭代到 $\{1,\dots,k+1\}$ 但不迭代到 $\{1,\dots,k\}$ 的函数个数算得为
+\[
+\sum_{\ell=1}^{n-k}(n-k-1)\cdots(n-k-\ell+1)(k+\ell)n^{n-\ell-1}.
+\]
+把它改写为裂项和，得
+\begin{align*}
+&\sum_{\ell=1}^{n-k}(n-k-1)\cdots(n-k-\ell+1)(n)n^{n-\ell-1}\\
+&\quad-\sum_{\ell=1}^{n-k}(n-k-1)\cdots(n-k-\ell+1)(n-k-\ell)n^{n-\ell-1}\\
+&=\sum_{\ell=0}^{n-k-1}(n-k-1)\cdots(n-k-\ell)n^{n-\ell-1}\\
+&\quad-\sum_{\ell=1}^{n-k}(n-k-1)\cdots(n-k-\ell)n^{n-\ell-1}\\
+&=n^{n-1}.
+\end{align*}
+正是所求。
+
+\noindent\textbf{解法二：}对集合 $T$、函数 $f:T\to T$ 与 $T$ 的子集 $S$，把 $f$ 在 $S$ 处的\textit{收缩}定义为函数 $g:\{*\}\cup(T-S)\to\{*\}\cup(T-S)$，由
+\[
+g(x)=\begin{cases}*&x=*\\*&x\ne*,\,f(x)\in S\\f(x)&x\ne*,\,f(x)\notin S.\end{cases}
+\]
+给出。
+
+\begin{lemma}
+对基数 $\ell\ge0$ 的 $S\subseteq X$，满足 $f^{-1}(*)=\{*\}\cup S$、且把 $X$ 迭代到 $\{*\}$ 的函数 $f:\{*\}\cup X\to\{*\}\cup X$ 有 $\ell n^{n-\ell-1}$ 个。
+\end{lemma}
+\begin{proof}
+对 $n$ 归纳。若 $\ell=n$ 则无需检查。否则令 $T=f^{-1}(S)$，它必非空。$f$ 在 $\{*\}\cup S$ 处的收缩 $g$ 是 $\{*\}\cup(X-S)$ 上的函数，满足 $f^{-1}(*)=\{*\}\cup T$ 且把 $X-S$ 迭代到 $\{*\}$。此外，对给定的 $T$，每个这样的 $g$ 由 $\ell^{\#T}$ 个所需形式的函数产生。对 $T$ 求和并引用归纳假设，可见函数 $f$ 的个数为
+\begin{align*}
+&\sum_{k=1}^{n-\ell}\binom{n-\ell}{k}\ell^{k}\cdot k(n-\ell)^{n-\ell-k-1}\\
+&=\sum_{k=1}^{n-\ell}\binom{n-\ell-1}{k-1}\ell^{k}(n-\ell)^{n-\ell-k}\\
+&=\ell n^{n-\ell-1}
+\end{align*}
+正如所断言。
+\end{proof}
+
+现如下计数把 $X$ 迭代到 $\{1,\dots,k\}$ 的函数 $f:X\to X$。由第一解的引理 1，此数等于 $n^{k}$ 乘以满足 $f(1)=\cdots=f(k)=1$、且把 $X$ 迭代到 $\{1,\dots,k\}$ 的函数个数。对这样的函数 $f$，令 $S=\{k+1,\dots,n\}\cap f^{-1}(\{1,\dots,k\})$，设 $g$ 是 $f$ 在 $\{1,\dots,k\}$ 处的收缩；则 $g^{-1}(*)=\{*\}\cup S$，且 $g$ 把其定义域迭代到 $*$。（译注：原文作 $*\cup\{S\}$，显系笔误，已订正。）由引理 2，对 $\ell=\#S$，这样的函数 $g$ 有 $\ell(n-k)^{n-k-\ell-1}$ 个。对给定的 $S$，每个这样的 $g$ 产生 $k^{\ell}$ 个满足 $f(1)=\cdots=f(k)=1$、且把 $X$ 迭代到 $\{1,\dots,k\}$ 的函数 $f$。故这样的函数 $f$ 的个数为
+\begin{align*}
+&\sum_{\ell=0}^{n-k}\binom{n-k}{\ell}k^{\ell}\ell(n-k)^{n-k-\ell-1}\\
+&=\sum_{\ell=0}^{n-k}\binom{n-k-1}{\ell-1}k^{\ell}(n-k)^{n-k-\ell}\\
+&=kn^{n-k-1}.
+\end{align*}
+所求计数是此数乘以 $n^{k}$，即 $kn^{n-1}$，正是所求。
+
+\noindent\textbf{注：}引理 2 中计数的函数可等同为顶点集 $\{*\}\cup X$ 上、根为 $*$ 的有根树。这种树可用\textit{Cayley 公式}（\textit{Kirchhoff 矩阵树定理}的特殊情形）计数。矩阵树定理也可直接证明 $n$ 个顶点、$k$ 个固定根的有根森林数为 $kn^{n-k-1}$；所求计数由该公式加引理 1 立即得出。（也可用 Pr\"ufer 序列作更组合的解释。）
+
+\section*{B--6}\label{sol:2013B6}\qquad{\small（见试题第 \pageref{prob:2013B6} 页）}
+我们证明 Alice 唯一的获胜首招是放石子在中心格。先引入一些术语。
+
+用\textit{石子块}表示（可能为空的）占据连续格子的石子序列。用\textit{极端块}表示邻接棋盘左右两端（可能为空的）极大块。
+
+把在空格放石子的合法走法称为\textit{第一类}走法，把其他合法走法称为\textit{第二类}走法。对 $i=0,\dots,n$，设 $P_{i}$ 是含 $i$ 个石子的位置之集。定义\textit{末端区}为并 $Z=P_{n-1}\cup P_{n}$。用此语言作如下观察。
+\begin{itemize}
+\item 任何从 $P_{i}$ 出发的第一类走法到 $P_{i+1}$ 结束。
+\item 任何从 $P_{n}$ 出发的第二类走法到 $P_{n-1}$ 结束。
+\item 对 $i<n$，任何从 $P_{i}$ 出发的第二类走法到 $P_{i}\cup P_{i+1}$ 结束。
+\item 由此看出，石子数在我们到达末端区前不能减少。
+\item 对 $i<n-1$，若从 $P_{i}$ 中极端块长度为 $a,b$ 的位置出发，则唯一可能的到 $P_{i}$ 的走法减少 $a,b$ 之一而保持另一个不变（因为它们被至少两个空格分隔）。特别地，$P_{i}$ 内不可能重复，故石子数最终必增加到 $i+1$。
+\item 从末端区的任何位置出发，合法走法恰是到末端区中其他先前未出现过的位置。故第一次进入末端区后，游戏余下部分就是按某种顺序枚举末端区中所有位置。
+\item 至此，可修改规则而不影响结果：取消关于重复的规则，并宣布第一个移入末端区的玩家输（因为 $\#Z=n+1$ 为偶数）。
+\end{itemize}
+
+为确定每个位置的胜负，把棋盘格子从左到右编号为 $1,\dots,n$。定义位置的\textit{权}为所占据格子的标号之和模 $n+1$。对末端区外的任何给定位置，对每个 $s=1,\dots,n$，存在唯一把权加 $s$ 的走法：若 $s$ 为空，则在那里放石子（第一类走法）即可。否则 $s$ 占据从 $i+1$ 到 $j-1$ 的块（$i,j$ 为空或等于 $0$ 或 $n+1$），故在 $i+j-s$（属于同一块）的第二类走法即可。
+
+现验证末端区外权为 $s$ 的位置，当且仅当 $s\ne(n+1)/2$ 时是先手获胜。对 $i=n-2,\dots,0$ 的 $P_{i}$ 中位置用下降归纳验证。对 $P_{n-2}$ 中位置，唯一安全走法在极端块中；故可把这些位置分析成两堆 Nim，堆大小为极端块长度。特别地，当且仅当极端块不等时位置是先手获胜，此时获胜走法是使两块相等。换言之，位置是先手获胜除非空格位于 $s$ 与 $n+1-s$（对某个 $s\in\{1,\dots,(n-1)/2\}$），而这些恰是权等于 $(1+\cdots+n)-(n+1)\equiv(n+1)/2\pmod{n+1}$ 的位置。给定对某 $i$ 的 $P_{i+1}$ 中位置的分析，显然若 $P_{i}$ 中位置权为 $s\ne(n+1)/2$，存在权为 $t$ 的获胜走法使 $s+t\equiv(n+1)/2\pmod n$，而若 $s=(n+1)/2$ 则没有走法到达获胜位置。
+
+故 Alice 首招唯一获胜走法是下在中心格，正如所断言。
+
+\noindent\textbf{注：}尽管获胜位置有简单描述，仍须通过初步分析确立末端区的性质、并确保重复条款不影响末端区外走法的可用性。但不必单独研究 $P_{n-2}$：$P_{n-1}$ 中没有位置有权 $(n+1)/2$，故遵循迫使权等于 $(n+1)/2$ 的策略不可能迫使第一次进入末端区。
+
+\noindent\textbf{注：}容易看出 Alice 的获胜策略是确保她每次走完后石子对称放置且中心格被占据。但不用模解释描述 Bob 的获胜策略要复杂些。
+
+\noindent\textbf{注：}为消除题目陈述中的轻微歧义，应澄清初始位置（无石子）在第一步走完后应视为先前已出现过。这只影响 $n=1$ 的情形。
+
+\noindent\textbf{注：}对 $n$ 为偶数的类似问题，David Savitt 猜想（基于 $n=2$ 与 $n=4$ 的情形）Alice 有获胜策略，且她首招的可行获胜走法是放石子在两中心格之一。我们给出一个基于 Art of Problem Solving 用户 \texttt{gnayijoag} 论证、并经 Savitt 澄清的部分分析。
+
+先修订原解的残局分析。如前述定义集合 $P_{i}$ 与末端区 $Z$。原解的前六条观察仍然正确；但现在 $Z$ 中位置数为奇数，故第一个移入 $Z$ 的玩家获胜。即 $P_{n-2}$ 中每个位置都是先手获胜位置。故 $P_{n-3}$ 中位置可等同于两个内部块之间的分界不重要的、极端块上的双人 Nim。
+
+这提示：若想引入能区分先手获胜与落败位置的数值不变量，必须考虑一个选择性地丢弃某些石子部分信息的公式。为此，对 $k\ge2$ 的位置 $x\in P_{n-k}$（空位为 $a_{0}>\cdots>a_{k-1}$，若需澄清则写 $a_{0}(x)>\cdots>a_{k-1}(x)$），定义
+\begin{align*}
+A(x)&=a_{0}+\cdots+a_{k-1},\\
+f(x,t)&=A-a_{t}-t(n+1)\quad(t=0,\dots,k-1);
+\end{align*}
+注意 $f(x,0)>\cdots>f(x,k-1)$。若对某个（必然唯一的）$t$ 有 $f(x,t)=0$，则称 $x$ 是\textit{平衡}的，此时称 $a_{t}$ 为 $x$ 的\textit{平衡点}；否则称 $x$ 是\textit{不平衡}的。此定义具有如下性质。
+\begin{itemize}
+\item 平衡性在左右对称下不变。这将简化后续论证。
+\item $P_{n-2}$ 中每个位置都不平衡，因为 $a_{0}<a_{0}+a_{1}<a_{1}+(n+1)$。
+\item 对 $x\in P_{1}$ 要平衡，为使对某个 $t$ 有 $f(x,t)\equiv0\pmod{n+1}$，唯一被占据的格必须是 $n+1-t$。则必须有 $A(x)-t=1+\cdots+n-(n+1)=(n/2-1)(n+1)$，故 $x$ 平衡当且仅当 $f(x,n/2-1)=0$。这发生当且仅当被占据格是 $n/2$ 或 $n/2+1$。
+\item 从 $k\ge3$ 的每个平衡位置 $x\in P_{n-k}$，每个走法都到达不平衡位置。为验证此事，只需考虑在 $x$ 的平衡点 $a_{t}$ 处或其左侧的走法。设 $y$ 是从 $x$ 走一步的结果。若走法在 $a_{t}$ 处，则
+\[
+f(y,t')\equiv f(x,t)-a_{t'}(y)=-a_{t'}(y)\pmod{n+1}
+\]
+而后者不是非零剩余类，因为 $a_{t'}\in\{1,\dots,n\}$。对 $a_{t}$ 左侧的走法，$a_{t}$ 右侧的空位仍为 $a_{0},\dots,a_{t-1}$ 且 $0<A(x)-A(y)<a_{t}$；故
+\begin{align*}
+f(y,t-1)&=f(x,t-1)-(A(x)-A(y))\\
+&\ge(f(x,t)+a_{t}-a_{t-1}+(n+1))-(a_{t}-1)\\
+&=n+2-a_{t-1}>0.
+\end{align*}
+同时，要么 $a_{t}$ 仍空，要么 $a_{t}$ 与 $a_{t+1}$ 被填满而中间某格 $b$ 变空；两种情形都有 $f(y,t)<f(x,t)=0$。由于 $f(y,t)<0<f(y,t-1)$，$y$ 不平衡。
+\end{itemize}
+
+要完成分析，还需证明：从 $k\ge3$ 的每个不平衡位置 $x\in P_{n-k}$，有到某个平衡位置的走法；这将证明游戏中位置当且仅当不平衡时是先手获胜，从而得出 Savitt 猜想。
+
+% ===== 原文件 chapters/s2014.tex | Git blob 432119e4f6e0e00afe830f917b6ccf18cf2ebcea =====
+\chapter{2014 年解答}
+
+第 75 届普特南数学竞赛于 2014 年 12 月 6 日（星期六）举行。
+
+\section*{A--1}\label{sol:2014A1}\qquad{\small（见试题第 \pageref{prob:2014A1} 页）}
+$(1-x+x^{2})e^{x}$ 的泰勒级数中 $x^{n}$ 的系数在 $n=0,1,2$ 时分别为 $1,0,\frac12$。对 $n\ge3$，$x^{n}$ 的系数为
+\begin{align*}
+\frac{1}{n!}-\frac{1}{(n-1)!}+\frac{1}{(n-2)!}
+&=\frac{1-n+n(n-1)}{n!}\\
+&=\frac{n-1}{n(n-2)!}.
+\end{align*}
+若 $n-1$ 为素数，则最简形式的分子显然为 $1$ 或素数 $n-1$（事实上是后者，因为 $n-1$ 与 $n$ 和 $(n-2)!$ 都互素）。若 $n-1$ 为合数，则要么可写成 $ab$（$a\ne b$），此时 $a,b$ 都分别出现在 $(n-2)!$ 中，故分子为 $1$；要么 $n-1=p^{2}$（$p$ 为素数），此时 $p$ 出现在 $(n-2)!$ 中，故分子为 $1$ 或 $p$。（后者情形分子实为 $1$，除非 $p=2$，因为其他情形 $p$ 与 $2p$ 都出现在 $(n-2)!$ 中。）
+
+\section*{A--2}\label{sol:2014A2}\qquad{\small（见试题第 \pageref{prob:2014A2} 页）}
+设 $v_{1},\ldots,v_{n}$ 表示 $A$ 的各行。把 $v_{n}$ 换成 $v_{n}-v_{n-1}$、再把 $v_{n-1}$ 换成 $v_{n-1}-v_{n-2}$，依此类推，最终对 $k\ge2$ 把 $v_{k}$ 换成 $v_{k}-v_{k-1}$，行列式不变。由于 $v_{k-1}$ 与 $v_{k}$ 在前 $k-1$ 项一致，且 $v_{k}-v_{k-1}$ 的第 $k$ 项为 $\frac{1}{k}-\frac{1}{k-1}$，这些行运算的结果是一个对角线元素为 $1,\frac12-1,\frac13-\frac12,\ldots,\frac1n-\frac1{n-1}$ 的上三角矩阵。行列式则为
+\begin{align*}
+\prod_{k=2}^{n}\left(\frac1k-\frac1{k-1}\right)&=\prod_{k=2}^{n}\left(\frac{-1}{k(k-1)}\right)\\
+&=\frac{(-1)^{n-1}}{(n-1)!n!}.
+\end{align*}
+注意当 $A$ 对任何单调序列 $a_{1},\dots,a_{n}$ 具有 $A_{ij}=\min\{a_{i},a_{j}\}$ 的形式时，可作类似计算。还注意标准高斯消元会得到同一个上三角矩阵，但这里用的非标准运算顺序使计算略简单。
+
+\noindent\textbf{注：}$A$ 的逆可显式确定：对 $n\ge2$，它是如下矩阵 $B$：
+\[
+B_{ij}=\begin{cases}-1&i=j=1\\-2i^{2}&1<i=j<n\\-(n-1)n&i=j=n\\ij&|i-j|=1\\0&\text{其他情形。}\end{cases}
+\]
+例如对 $n=5$，
+\[
+B=\begin{pmatrix}-1&2&0&0&0\\2&-8&6&0&0\\0&6&-18&12&0\\0&0&12&-32&20\\0&0&0&20&-20\end{pmatrix}.
+\]
+设 $C$ 是由 $B$ 把右下角元素换成 $-2n^{2}$（为与其余对角线一致）得到的矩阵。沿底行按余子式展开给出 $\det(C)$ 的二阶递推，解出 $\det(C)=(-1)^{n}(n!)^{2}$；类似展开给出 $\det(B)=(-1)^{n-1}n!(n-1)!$。
+
+\noindent\textbf{注：}本题与解归功于我们中的一位（Kedlaya）。该陈述出现在整数序列在线百科全书（\url{http://oeis.org}）中序列 A010790（即序列 $(n-1)!n!$）的注释里，归功于 Benoit Cloitre（2002 年）。
+
+\section*{A--3}\label{sol:2014A3}\qquad{\small（见试题第 \pageref{prob:2014A3} 页）}
+\noindent\textbf{解法一：}用恒等式
+\[
+(x+x^{-1})^{2}-2=x^{2}+x^{-2},
+\]
+可对 $k$ 归纳验证 $a_{k}=2^{2^{k}}+2^{-2^{k}}$；特别地，乘积绝对收敛。用恒等式
+\begin{align*}
+\frac{x^{2}+1+x^{-2}}{x+1+x^{-1}}&=x-1+x^{-1},\\
+\frac{x^{2}-x^{-2}}{x-x^{-1}}&=x+x^{-1},
+\end{align*}
+可把乘积裂项得
+\begin{align*}
+\prod_{k=0}^{\infty}\left(1-\frac1{a_{k}}\right)
+&=\prod_{k=0}^{\infty}\frac{2^{2^{k}}-1+2^{-2^{k}}}{2^{2^{k}}+2^{-2^{k}}}\\
+&=\prod_{k=0}^{\infty}\frac{2^{2^{k+1}}+1+2^{-2^{k+1}}}{2^{2^{k}}+1+2^{-2^{k}}}\cdot\frac{2^{2^{k}}-2^{-2^{k}}}{2^{2^{k+1}}-2^{-2^{k+1}}}\\
+&=\frac{2^{2^{0}}-2^{-2^{0}}}{2^{2^{0}}+1+2^{-2^{0}}}=\frac37.
+\end{align*}
+
+\noindent\textbf{解法二：}（Catalin Zara 给出）本解不用 $a_{k}$ 的显式公式。先注意 $a_{k}$ 构成递增序列，不可能接近有限极限（因为方程 $L=L^{2}-2$ 对 $L>2$ 无实解），故无界。用恒等式
+\[
+a_{k+1}+1=(a_{k}-1)(a_{k}+1),
+\]
+可对 $n$ 归纳验证
+\[
+\prod_{k=0}^{n}\left(1-\frac1{a_{k}}\right)=\frac27\frac{a_{n+1}+1}{a_{0}a_{1}\cdots a_{n}}.
+\]
+用恒等式
+\[
+a_{n+2}^{2}-4=a_{n+1}^{4}-4a_{n+1}^{2},
+\]
+也可对 $n$ 归纳验证
+\[
+a_{0}a_{1}\cdots a_{n}=\frac23\sqrt{a_{n+1}^{2}-4}.
+\]
+故
+\[
+\prod_{k=0}^{n}\left(1-\frac1{a_{k}}\right)=\frac37\frac{a_{n+1}+1}{\sqrt{a_{n+1}^{2}-4}}
+\]
+随 $a_{n+1}$ 趋于无穷、从而随 $n$ 趋于无穷而趋于 $\frac37$。（译注：解法一的裂项公式中，分母原文误作 $2^{2^{-k-1}}$，应为 $2^{-2^{k+1}}$，已订正。）
+
+\section*{A--4}\label{sol:2014A4}\qquad{\small（见试题第 \pageref{prob:2014A4} 页）}
+答案为 $\frac13$。
+
+\noindent\textbf{解法一：}设 $a_{n}=P(X=n)$；我们要求 $a_{0}$ 的最小值。若写 $S_{k}=\sum_{n=1}^{\infty}n^{k}a_{n}$，则所给期望值推出 $S_{1}=1$，$S_{2}=2$，$S_{3}=5$。定义 $f(n)=11n-6n^{2}+n^{3}$，注意 $f(0)=0$，$f(1)=f(2)=f(3)=6$，且对 $n\ge4$ 有 $f(n)>6$；故
+\[
+4=11S_{1}-6S_{2}+S_{3}=\sum_{n=1}^{\infty}f(n)a_{n}\ge6\sum_{n=1}^{\infty}a_{n}.
+\]
+由于 $\sum_{n=0}^{\infty}a_{n}=1$，推出 $a_{0}\ge\frac13$。当 $a_{0}=\frac13$、$a_{1}=\frac12$、$a_{3}=\frac16$、其余 $n$ 的 $a_{n}=0$ 时取等，故答案为 $\frac13$。
+
+\noindent\textbf{解法二：}（Tony Qiao 给出）把 $P$ 的\textit{概率生成函数}定义为幂级数
+\[
+G(z)=\sum_{n=0}^{\infty}P(x=n)z^{n}.
+\]
+算得 $G(1)=G'(1)=G''(1)=G'''(1)=1$。由带余项的泰勒定理，对任何 $x\in[0,1]$，存在 $c\in[x,1]$ 使
+\[
+G(x)=1+(x-1)+\frac{(x-1)^{2}}{2!}+\frac{(x-1)^{3}}{3!}+\frac{G''''(c)}{4!}(x-1)^{4}.
+\]
+特别地，对某个 $c\in[0,1]$ 有 $G(0)=\frac13+\frac1{24}G''''(c)$。然而，由于 $G$ 有非负系数且 $c\ge0$，必须有 $G''''(c)\ge0$，故 $G(0)\ge\frac13$。如第一解，可见此界可达。
+
+\section*{A--5}\label{sol:2014A5}\qquad{\small（见试题第 \pageref{prob:2014A5} 页）}
+\noindent\textbf{解法一：}反设存在正整数 $i\ne j$ 与复数 $z$ 使 $P_{i}(z)=P_{j}(z)=0$。注意 $z$ 不可能是非负实数，否则 $P_{i}(z),P_{j}(z)>0$；可令 $w=z^{-1}\ne0,1$。对 $n\in\{i+1,j+1\}$ 算得
+\[
+w^{n}=nw-n+1,\qquad\overline{w}^{n}=n\overline{w}-n+1;
+\]
+关键注意这些方程对 $n\in\{0,1\}$ 也成立。因此函数 $f:[0,+\infty)\to\mathbb{R}$ 由
+\[
+f(t)=|w|^{2t}-t^{2}|w|^{2}+2t(t-1)\mathrm{Re}(w)-(t-1)^{2}
+\]
+给出，满足对 $t\in\{0,1,i+1,j+1\}$ 有 $f(t)=0$。另一方面，对所有 $t\ge0$，
+\[
+f'''(t)=(2\log|w|)^{3}|w|^{2t}>0,
+\]
+故由罗尔定理，方程 $f^{(3-k)}(t)=0$ 对 $k=0,1,2,3$ 至多有 $k$ 个不同解。这给出所求矛盾。
+
+\noindent\textbf{注：}由类似推理，形如 $e^{x}=P(x)$（$P$ 是 $d$ 次实多项式）的方程至多有 $d+1$ 个实解。这与数理逻辑中称为\textit{o-极小性}的概念密切相关，后者对丢番图方程的求解有深刻后果。
+
+\noindent\textbf{解法二：}（Noam Elkies 给出）回顾通常称为\textit{Enestr\"om--Kakeya 定理}的结果。
+
+\begin{lemma}
+设
+\[
+f(x)=a_{0}+a_{1}x+\cdots+a_{n}x^{n}
+\]
+是带实系数、满足 $0<a_{0}\le a_{1}\le\cdots\le a_{n}$ 的多项式。则 $f$ 的每个根 $z\in\mathbb{C}$ 满足 $|z|\le1$。
+\end{lemma}
+\begin{proof}
+若 $f(z)=0$，则可重排等式 $0=f(z)(z-1)$ 得
+\[
+a_{n}z^{n+1}=(a_{n}-a_{n-1})z^{n}+\cdots+(a_{1}-a_{0})z+a_{0}.
+\]
+但若 $|z|>1$，则
+\[
+|a_{n}z^{n+1}|\le(|a_{n}-a_{n-1}|+\cdots+|a_{1}-a_{0}|)|z|^{n}\le|a_{n}z^{n}|,
+\]
+矛盾。
+\end{proof}
+
+\begin{cor}
+设
+\[
+f(x)=a_{0}+a_{1}x+\cdots+a_{n}x^{n}
+\]
+是带正实系数的多项式。则 $f$ 的每个根 $z\in\mathbb{C}$ 满足 $r\le|z|\le R$，其中
+\begin{align*}
+r&=\min\{a_{0}/a_{1},\dots,a_{n-1}/a_{n}\},\\
+R&=\max\{a_{0}/a_{1},\dots,a_{n-1}/a_{n}\}.
+\end{align*}
+\end{cor}
+\begin{proof}
+界 $|z|\le R$ 由对多项式 $f(x/R)$ 应用引理得出。界 $|z|\ge r$ 由对多项式 $f(x/r)$ 的反序应用引理得出。
+\end{proof}
+
+现假设对某个 $z\in\mathbb{C}$ 与整数 $i<j$ 有 $P_{i}(z)=P_{j}(z)=0$。显然不能有 $j=i+1$，因为 $P_{i}(0)\ne0$，故 $P_{j}(z)-P_{i}(z)=(i+1)z^{i}\ne0$；故 $j-i\ge2$。对 $P_{i}(x)$ 应用推论 2，得 $|z|\le1-\frac1i$。另一方面，对 $(P_{j}(x)-P_{i}(x))/x^{i-1}$ 应用推论 2，得 $|z|\ge1-\frac1{i+2}$，矛盾。
+
+\noindent\textbf{注：}Elkies 还报告此题是他的投稿，可追溯至 2005 年，源于 Joe Harris 的工作。它更早可追溯至下列文献的例 3.7，其中给出了第二解：Hajime Kaji，\textit{On the tangentially degenerate curves}，\textit{J. London Math. Soc. (2)} \textbf{33} (1986), 430--440。
+
+\noindent\textbf{注：}Elkies 指出一个可用第一解（但非第二解）处理的温和推广：对整数 $a<b<c<d$ 与非零且非单位根 $z\in\mathbb{C}$，矩阵
+\[
+\begin{pmatrix}1&1&1&1\\a&b&c&d\\z^{a}&z^{b}&z^{c}&z^{d}\end{pmatrix}
+\]
+秩为 $3$（本题是 $a=0,b=1,c=i+1,d=j+1$ 的情形）。
+
+\noindent\textbf{注：}似乎很可能单个多项式 $P_{k}(x)$ 都不可约，但证明起来似乎困难。
+
+\noindent\textbf{解法三：}（David Feldman 给出）注意
+\[
+P_{n}(x)(1-x)=1+x+\cdots+x^{n-1}-nx^{n}.
+\]
+若 $|z|\ge1$，则
+\[
+n|z|^{n}\ge|z|^{n-1}+\cdots+1\ge|z^{n-1}+\cdots+1|,
+\]
+第一个等号只在 $|z|=1$ 时、第二个只在 $z$ 为正实数时发生。故方程 $P_{n}(z)(1-z)=0$ 除平凡解 $z=1$ 外没有 $|z|\ge1$ 的解。由于
+\[
+P_{n}(x)(1-x)^{2}=1-(n+1)x^{n}+nx^{n+1},
+\]
+现在只需验证曲线
+\[
+C_{n}=\{z\in\mathbb{C}:0<|z|<1,\ |z|^{n}|n+1-zn|=1\}
+\]
+对正整数 $n$ 两两不相交。
+
+写 $z=u+iv$；不失一般性可假设 $v\ge0$。定义函数
+\[
+E_{z}(n)=n\log|z|+\log|n+1-zn|.
+\]
+算得对 $n\in\mathbb{R}$，$E_{z}''(n)<0$ 当且仅当
+\[
+\frac{u-v-1}{(1-u)^{2}+v^{2}}<n<\frac{u+v-1}{(1-u)^{2}+v^{2}}.
+\]
+此外，$E_{z}(0)=0$ 且
+\[
+E_{z}'(0)=\frac12\log(u^{2}+v^{2})+(1-u)\ge\log(u)+1-u\ge0
+\]
+因为 $\log(u)$ 凹。由此推出方程 $E_{z}(n)=0$ 至多有一个 $n>0$ 的解。
+
+\noindent\textbf{注：}读者会注意到此解与第一解高度相似。主要区别是我们算出 $E'_{z}(0)\ge0$ 而非发现 $E_{z}(-1)=0$。
+
+\noindent\textbf{注：}也可用代数数域上的 $p$-进赋值代替复绝对值来解此题；但这导致复杂得多的解。此处不收录这样的解，我们请读者参考 Victor Wang 在 \url{http://www.artofproblemsolving.com/Forum/viewtopic.php?f=80&t=616731} 所述的方法。
+
+\section*{A--6}\label{sol:2014A6}\qquad{\small（见试题第 \pageref{prob:2014A6} 页）}
+最大的这样的 $k$ 是 $n^{n}$。先证明此值可由显式构造达到。设 $e_{1},\dots,e_{n}$ 是 $\mathbb{R}^{n}$ 的标准基。对 $i_{1},\dots,i_{n}\in\{1,\dots,n\}$，设 $M_{i_{1},\dots,i_{n}}$ 是以 $e_{i_{1}},\dots,e_{i_{n}}$ 为行向量的矩阵，$N_{i_{1},\dots,i_{n}}$ 是 $M_{i_{1},\dots,i_{n}}$ 的转置。则 $M_{i_{1},\dots,i_{n}}N_{j_{1},\dots,j_{n}}$ 的第 $k$ 个对角元素为 $e_{i_{k}}\cdot e_{j_{k}}$，证明结论。
+
+其次证明对任何如所述的矩阵族 $M_{i},N_{j}$，必须有 $k\le n^{n}$。设 $V$ 是 $\mathbb{R}^{n}$ 的\textit{$n$ 重张量积}，即正交基为 $e_{i_{1}}\otimes\cdots\otimes e_{i_{n}}$（$i_{1},\dots,i_{n}\in\{1,\dots,n\}$）的向量空间。设 $m_{i}$ 是 $M_{i}$ 各行的张量积，即
+\[
+m_{i}=\sum_{i_{1},\dots,i_{n}=1}^{n}(M_{i})_{1,i_{1}}\cdots(M_{i})_{n,i_{n}}e_{i_{1}}\otimes\cdots\otimes e_{i_{n}}.
+\]
+类似地，设 $n_{j}$ 是 $N_{j}$ 各列的张量积。容易算得 $m_{i}\cdot n_{j}$ 等于 $M_{i}N_{j}$ 各对角元素之积，故当且仅当 $i\ne j$ 时为零。对任何满足 $\sum_{i}c_{i}m_{i}=0$ 的 $c_{i}\in\mathbb{R}$，对每个 $j$ 有
+\[
+0=\left(\sum_{i}c_{i}m_{i}\right)\cdot n_{j}=\sum_{i}c_{i}(m_{i}\cdot n_{j})=c_{j}.
+\]
+故 $V$ 中向量 $m_{1},\dots,m_{k}$ 线性无关，推出 $k\le n^{n}$，正是所求。
+
+\noindent\textbf{注：}Noam Elkies 指出 $M_{i}$ 是 $m\times n$ 矩阵、$N_{j}$ 是 $n\times m$ 矩阵时可作类似论证。
+
+\section*{B--1}\label{sol:2014B1}\qquad{\small（见试题第 \pageref{prob:2014B1} 页）}
+这些是不含 $0$ 的整数在通常十进制展开中的整数。若 $N$ 的通常十进制展开为 $d_{k}10^{k}+\cdots+d_{0}10^{0}$ 且某位数字为 $0$，则存在 $i\le k-1$ 使 $d_{i}=0$ 且 $d_{i+1}>0$；则把 $d_{i+1}10^{i+1}+(0)10^{i}$ 换成 $(d_{i+1}-1)10^{i+1}+(10)10^{i}$，得到 $N$ 的第二个十进制过度展开。
+
+反过来断言：若 $N$ 的通常十进制展开无 $0$，则该标准形式是 $N$ 唯一的十进制过度展开。对 $N$ 的位数归纳：若 $1\le N\le9$，则结果显然。否则，任何十进制过度展开 $N=d_{k}10^{k}+\cdots+d_{1}10+d_{0}10^{0}$ 必有 $d_{0}\equiv N\pmod{10}$，这唯一确定 $d_{0}$（因为 $N$ 不是 $10$ 的倍数）；则 $(N-d_{0})/10$ 继承十进制过度展开 $d_{k}10^{k-1}+\cdots+d_{1}10^{0}$，由归纳假设它必唯一。
+
+\noindent\textbf{注：}Karl Mahlburg 建议唯一性的另一证明（Shawn Williams 提出）：写通常展开 $N=d_{k}10^{k}+\cdots+d_{0}10^{0}$，假设对所有 $i$ 有 $d_{i}\ne0$。设 $M=c_{l}10^{l}+\cdots+c_{0}10^{0}$ 是含至少一个 $10$ 的过度展开。要有 $M=N$，必须有 $l\le k$；可给 $M$ 的展开补零使 $l=k$。定义 $e_{i}=c_{i}-d_{i}$；由于 $1\le d_{i}\le9$ 且 $0\le c_{i}\le10$，有 $0\le|e_{i}|\le9$。此外，存在至少一个 $e_{i}\ne0$ 的指标 $i$，因为任何 $c_{i}=10$ 的指标都有此性质。但若 $i$ 是最大的这样的指标，则
+\begin{align*}
+10^{i}&\le\left|e_{i}10^{i}\right|=\left|-\sum_{j=0}^{i-1}e_{j}10^{j}\right|\\
+&\le\sum_{j=0}^{i-1}\left|e_{j}\right|10^{j}\le9\cdot10^{i-1}+\cdots+9\cdot10^{0},
+\end{align*}
+矛盾。
+
+\section*{B--2}\label{sol:2014B2}\qquad{\small（见试题第 \pageref{prob:2014B2} 页）}
+所有解法中都假设函数 $f$ 可积。
+
+\noindent\textbf{解法一：}设 $g(x)$ 在 $1\le x\le2$ 时为 $1$、在 $2<x\le3$ 时为 $-1$，定义 $h(x)=g(x)-f(x)$。则 $\int_{1}^{3}h(x)\,dx=0$，且 $h(x)\ge0$（$1\le x\le2$）、$h(x)\le0$（$2<x\le3$）。现
+\begin{align*}
+\int_{1}^{3}\frac{h(x)}{x}\,dx&=\int_{1}^{2}\frac{|h(x)|}{x}\,dx-\int_{2}^{3}\frac{|h(x)|}{x}\,dx\\
+&\ge\int_{1}^{2}\frac{|h(x)|}{2}\,dx-\int_{2}^{3}\frac{|h(x)|}{2}\,dx=0,
+\end{align*}
+故 $\int_{1}^{3}\frac{f(x)}{x}\,dx\le\int_{1}^{3}\frac{g(x)}{x}\,dx=2\log2-\log3=\log\frac43$。由于 $g(x)$ 达到上界，答案为 $\log\frac43$。
+
+\noindent\textbf{改写：}（Karl Mahlburg 与 Karthik Adimurthi 给出）由于 $f$ 可积，可用 Hadamard 基表示它：
+\begin{align*}
+H_{0}(x)&=\begin{cases}1&x\in[1,2)\\-1&x\in[2,3]\\0&x\notin[1,3]\end{cases}\\
+H_{n+1}(x)&=H_{n}(2(x-1)+1)+H_{n}(2(x-2)+1).
+\end{align*}
+更精确地，对某些满足 $|c_{0}|+|c_{1}|+\cdots\le1$ 的 $c_{n}$ 有 $f(x)=\sum_{n}c_{n}H_{n}(x)$。设 $g_{n}=\int_{1}^{3}(H_{n}(x)/x)\,dx$；容易证 $g_{n}$ 关于 $n$ 严格递减。故
+\[
+\int_{1}^{3}(f(x)/x)\,dx=c_{0}g_{0}+c_{1}g_{1}+\cdots\le1\cdot g_{0}=\log\frac43.
+\]
+
+\noindent\textbf{解法二：}（Art of Problem Solving，用户 \verb+libra_gold+）对 $1\le x\le3$ 定义函数 $F(x)=\int_{1}^{x}f(t)\,dt$；则 $F(1)=F(3)=0$ 且 $F(x)\le\min\{x-1,3-x\}$。用分部积分，
+\begin{align*}
+\int_{1}^{3}\frac{f(x)}{x}\,dx&=\int_{1}^{3}\frac{F(x)}{x^{2}}\,dx\\
+&\le\int_{1}^{2}\frac{x-1}{x^{2}}\,dx+\int_{2}^{3}\frac{3-x}{x^{2}}\,dx\\
+&=\log\frac43.
+\end{align*}
+（需作轻微调整使其完全严谨，例如用连续函数一致逼近 $f$。）
+
+\section*{B--3}\label{sol:2014B3}\qquad{\small（见试题第 \pageref{prob:2014B3} 页）}
+\noindent\textbf{解法一：}反设 $A$ 的秩至多为 $1$；此时可找到有理数 $a_{1},\dots,a_{m}$、$b_{1},\dots,b_{n}$ 使对所有 $i,j$ 有 $A_{ij}=a_{i}b_{j}$。通过删行或删列，可化归到 $a_{i}$ 与 $b_{j}$ 都非零的情形。
+
+回顾任何非零有理数 $q$ 有唯一素因数分解
+\[
+q=\pm2^{c_{1}}3^{c_{2}}5^{c_{3}}\cdots
+\]
+（指数在 $\mathbb{Z}$ 中）。令
+\[
+c(q)=(c_{1},c_{2},c_{3},\dots).
+\]
+注意 $|a_{i}b_{j}|$ 为素数当且仅当 $c(a_{i})+c(b_{j})$ 有一项为 $1$、其余全为 $0$。矩阵中出现 $m+n$ 个不同素数这一条件推出向量空间
+\[
+\left\{\sum_{i}x_{i}c(a_{i})+\sum_{j}y_{j}c(b_{j}):x_{i},y_{j}\in\mathbb{R},\ \sum_{i}x_{i}=\sum_{j}y_{j}\right\}
+\]
+含大小为 $m+n$ 的线性无关集。但该空间显然维数至多为 $m+n-1$，矛盾。
+
+\noindent\textbf{解法二：}本解用图论标准术语，只考虑简单无向图（无自环、无重边）。先回顾快速归纳证明：$k$ 个顶点的无环图至多有 $k-1$ 条边：对 $k=1$，断言平凡成立，因为没有边。对 $k>1$，任选顶点 $v$，设 $d$ 为其次数。去掉顶点 $v$ 及与其关联的边，留下 $d$ 个不同的无环图的并。若这些图的顶点数为 $k_{1},\dots,k_{d}$，由归纳原图总边数至多为 $(k_{1}-1)+\cdots+(k_{d}-1)+d=k-1$。
+
+回到原题，假设 $A$ 的秩至多为 $1$。画一个二部图，其顶点对应 $A$ 的行与列，若某行与某列相交处元素的绝对值为素数则用一条边连接该行与列。由上一段，此图必含一个循环。由于图是二部的，此循环长度必为 $2k$（$k\ge2$ 为某整数；不可能 $k=1$ 因为图无重边）。不失一般性可假设循环由第 1 行、第 1 列、第 2 行、第 2 列等构成。则必存在不同素数 $p_{1},\dots,p_{2k}$ 使
+\[
+|A_{11}|=p_{1},\ |A_{21}|=p_{2},\dots,|A_{kk}|=p_{2k-1},\ |A_{1k}|=p_{2k}.
+\]
+然而由于 $A$ 的秩为 $1$，$2\times2$ 子式 $A_{11}A_{ij}-A_{i1}A_{1j}$ 必须对所有 $i,j$ 为零。若令 $r_{i}=|A_{i1}|$、$c_{j}=|A_{ij}/A_{11}|$，有
+\begin{align*}
+p_{1}\cdots p_{2k}&=(r_{1}c_{1})(r_{2}c_{1})\cdots(r_{k}c_{k})(r_{1}c_{k})\\
+&=(r_{1}c_{1}\cdots r_{k}c_{k})^{2},
+\end{align*}
+这与正有理数的唯一素因数分解矛盾：素数 $p_{1}$ 左边指数为 $1$，右边为某个偶数指数。此矛盾完成证明。
+
+\section*{B--4}\label{sol:2014B4}\qquad{\small（见试题第 \pageref{prob:2014B4} 页）}
+定义多项式 $f_{n}(x)=\sum_{k=0}^{n}2^{k(n-k)}x^{k}$。由于
+\[
+f_{1}(x)=1+x,\qquad f_{2}(x)=1+2x+x^{2}=(1+x)^{2},
+\]
+对 $n=1,2$ 断言成立。对 $n\ge3$，证明量
+\[
+f_{n}(-2^{-n}),f_{n}(-2^{-n+2}),\dots,f_{n}(-2^{n})
+\]
+交错变号；由介值定理，这将推出 $f_{n}$ 在每个区间 $(-2^{-n},-2^{-n+2}),\dots,(-2^{n-2},-2^{n})$ 内各有一个根，迫使 $f_{n}$ 具有与其次数一样多的互异实根。
+
+对 $j\in\{0,\dots,n\}$，把 $f_{n}(x)$ 的各项分组为
+\begin{align*}
+&\cdots\\
+&+2^{(j-5)(n-j+5)}x^{j-5}+2^{(j-4)(n-j+4)}x^{j-4}\\
+&+2^{(j-3)(n-j+3)}x^{j-3}+2^{(j-2)(n-j+2)}x^{j-2}\\
+&+2^{(j-1)(n-j+1)}x^{j-1}+2^{j(n-j)}x^{j}+2^{(j+1)(n-j-1)}x^{j+1}\\
+&+2^{(j+2)(n-j-2)}x^{j+2}+2^{(j+3)(n-j-3)}x^{j+3}\\
+&+2^{(j+4)(n-j-4)}x^{j+4}+2^{(j+5)(n-j-5)}x^{j+5}\\
+&\cdots.
+\end{align*}
+取决于 $j$ 与 $n-j$ 的奇偶性，两端可能各留下单个单项式。在 $x=-2^{-n+2j}$ 处求值时，三项式求值为 $0$。在紧随三项式之前的二项式中，右边项占优，故每个这样的二项式贡献符号为 $x^{j-2k}$，即 $(-1)^{j}$。在紧随三项式之后的二项式中，左边项占优，故贡献符号又为 $(-1)^{j}$。
+
+两端遗留的任何单项式也贡献符号 $(-1)^{j}$。由于 $n\ge3$，除三项式外至少还有一个贡献，故 $f_{n}(-2^{-n+2j})$ 整体符号为 $(-1)^{j}$，证明所断言的交错。
+
+\noindent\textbf{注：}Karl Mahlburg 建议把前述代数作另一解释：把 $2^{-j^{2}}f_{n}(2^{-n+2j})$ 写成
+\begin{align*}
+&2^{-j^{2}}-2^{-(j-1)^{2}}+\cdots+(-1)^{j-1}2^{-1}+(-1)^{j}2^{-1}\\
++&(-1)^{j}2^{-1}+(-1)^{j+1}2^{-1}+(-1)^{j+2}2^{-2}+\cdots,
+\end{align*}
+其中两个中心项 $(-1)^{j}2^{-1}$ 由分裂来自 $x^{j}$ 的项产生。则每行都是交错级数，其和带 $(-1)^{j}$ 的符号，除非它只有两项。由于 $n\ge3$，两个和中必有一个非零。
+
+\noindent\textbf{注：}我们中的一位（Kedlaya）2009 年从 David Speyer 处收到此题与解，并把它提交给试题委员会。
+
+\section*{B--5}\label{sol:2014B5}\qquad{\small（见试题第 \pageref{prob:2014B5} 页）}
+我们证明 $p=2$ 时 Patniss 获胜，$p>2$ 时 Keeta 获胜（对所有 $n$）。先用任意有限群 $G$ 分析类似游戏。回顾对 $G$ 的任何子集 $S$，与 $S$ 中所有元素可交换的 $G$ 中元素之集构成 $G$ 的一个子群 $Z(S)$，称为 $S$ 的\textit{中心化子}（或\textit{交换子}）。游戏任一时点，先前所选元素之集 $S$ 含于 $Z(S)$。初始 $S=\emptyset$ 且 $Z(S)=G$；每回合后，$S$ 增加一个元素，$Z(S)$ 被一个子群替换。特别地，若某时 $Z(S)$ 的阶为奇数，则此后一直保持奇数；反之，若 $S$ 含偶阶元素，则此后 $Z(S)$ 的阶一直保持偶数。故任何使 $Z(\{g\})$ 有奇阶的元素 $g\in G$ 是 Patniss 的获胜首招，而 Patniss 的任何其他首招都会输掉，只要 Keeta 用 $Z(\{g\})$ 中某个偶阶元素 $h$（例如 $Z(\{g\})$ 的某个 $2$-Sylow 子群中的元素）回应。两种情形都保证无论后续如何走，获胜都已确定。
+
+现设 $G$ 是 $\mathbb{Z}/p\mathbb{Z}$ 上可逆 $n\times n$ 矩阵群。若 $p>2$，则 $Z(S)$ 总含阶为 $2$ 的标量矩阵 $-1$，故 Keeta 的获胜有保证。（显式获胜策略是用 $-g$ 回应任何走法 $g$。）
+
+若 $p=2$，用 $\mathbb{Z}/p\mathbb{Z}$ 上存在 $n$ 次不可约多项式 $P(x)$ 这一事实（见注），确立存在 $g\in G$ 使 $Z(\{g\})$ 有奇阶。取 $P(x)$ 的\textit{友矩阵}构造 $\mathbb{Z}/p\mathbb{Z}$ 上以 $P(x)$ 为特征多项式的 $n\times n$ 矩阵：写 $P(x)=x^{n}+P_{n-1}x^{n-1}+\cdots+P_{0}$，令
+\[
+g=\begin{pmatrix}
+0&0&\cdots&0&-P_{0}\\
+1&0&\cdots&0&-P_{1}\\
+0&1&\cdots&0&-P_{2}\\
+\vdots&\vdots&\ddots&\vdots&\vdots\\
+0&0&\cdots&1&-P_{n-1}
+\end{pmatrix}.
+\]
+特别地，$\det(g)=(-1)^{n}P_{0}\ne0$，故 $g\in G$。在 $\mathbb{Z}/p\mathbb{Z}$ 的代数闭包上，$g$ 变为可对角化且特征值互异，故任何与 $g$ 可交换的矩阵也必可对角化，从而有奇阶。特别地，$Z(\{g\})$ 有奇阶，故 Patniss 有获胜策略。
+
+\noindent\textbf{注：}可证在 $p=2$ 时，$Z(\{g\})$ 有奇阶的 $G$ 中元素 $g$ 恰是那些有互异特征值的元素：在其他情形，$Z(\{g\})$ 含一个同构于 $\mathbb{Z}/2\mathbb{Z}$ 上 $k\times k$（$k>1$）可逆矩阵群的子群，且该群阶为 $(2^{k}-1)(2^{k}-2)\cdots(2^{k}-2^{k-1})$。
+
+\noindent\textbf{注：}我们概述两种验证 $\mathbb{Z}/p\mathbb{Z}$ 上对任何正整数 $n$ 与素数 $p$ 存在 $n$ 次不可约多项式的方法。其一是用 M\"obius 反演计数 $\mathbb{Z}/p\mathbb{Z}$ 上 $n$ 次不可约多项式个数，再给出该计数的正下界。其二是先确立基数为 $p^{n}$ 的有限域 $\mathbb{F}$ 的存在性（例如作为分裂域中 $x^{p^{n}}-1$ 的根集），再取 $\mathbb{F}$ 中非零元素（$\mathbb{F}$ 中 $(p^{n}-1)$ 次本原单位根，其存在是因为 $\mathbb{F}$ 的乘法群对任何给定阶至多含一个循环子群）在 $\mathbb{Z}/p\mathbb{Z}$ 上的极小多项式。人们或想对 $\mathbb{F}$ 在 $\mathbb{Z}/p\mathbb{Z}$ 上应用本原元定理，但事实上需要前述技巧之一来对有限域验证此结果，因为``上层域的大多数元素是本原元''的标准论证对有限域不成立。
+
+也可把前述分析用 $\mathbb{F}$ 作为 $\mathbb{Z}/p\mathbb{Z}$-向量空间与长 $n$ 的列向量空间等同来描述。在此等同下，若取 $g$ 为 $\mathbb{F}-\{0\}$ 中生成该群的元素，则 $Z(\{g\})$ 中任何元素与 $\mathbb{F}-\{0\}$ 的所有元素可交换，故必定义 $\mathbb{F}$-线性自同态。任何这样的自同态本身是乘以 $\mathbb{F}$ 中某个元素，故 $Z(\{g\})$ 与 $\mathbb{F}$ 的乘法群等同，其阶为奇数 $2^{n}-1$。
+
+\section*{B--6}\label{sol:2014B6}\qquad{\small（见试题第 \pageref{prob:2014B6} 页）}
+说区间上的线性函数 $g$ 是\textit{整的}，若它形如 $g(x)=a+bx$（$a,b\in\mathbb{Z}$）；说分段线性函数是\textit{整的}，若在其为线性的每个区间上它也是整的。
+
+对每个正整数 $n$，把第 $n$ 个\textit{Farey 序列} $F_{n}$ 定义为 $[0,1]$ 中分母至多为 $n$ 的有理数序列。可对 $n$ 归纳证明 $F_{n}$ 的任何两个连续元素 $\frac{r}{s},\frac{r'}{s'}$（最简形式）满足 $\gcd(s,s')=1$、$s+s'>n$、$r's-rs'=1$。即 $n=1$ 时显然，因为 $F_{1}=\frac01,\frac11$。为从 $F_{n-1}$ 的断言推出 $F_{n}$ 的断言，设 $\frac{r}{s},\frac{r'}{s'}$ 是 $F_{n-1}$ 的连续元素。若 $s+s'=n$，则对 $m=r+r'$ 有 $\frac{r}{s}<\frac{m}{n}<\frac{r'}{s'}$，且对 $\frac{r}{s},\frac{m}{n}$ 与 $\frac{m}{n},\frac{r'}{s'}$ 满足所需条件。反之，若 $s+s'>n$，则不可能有 $m\in\mathbb{Z}$ 使 $\frac{r}{s}<\frac{m}{n}<\frac{r'}{s'}$，因为这给出矛盾（译注：原文写作 $a\in\mathbb{Z}$，显为 $m\in\mathbb{Z}$ 之误，已订正。）
+\[
+n=(ms-nr)s'+(r'n-ms')\ge s+s'>n;
+\]
+故 $\frac{r}{s},\frac{r'}{s'}$ 在 $F_{n}$ 中仍连续。
+
+设 $f_{n}:[0,1]\to\mathbb{R}$ 是在 $F_{n}$ 的每个元素处与 $f$ 一致、在 $F_{n}$ 任何两个连续元素之间为线性的分段线性函数。在 $F_{n}$ 的任何两个连续元素 $\frac{r}{s},\frac{r'}{s'}$ 之间，$f_{n}$ 与某个线性函数 $a+bx$ 一致。由于 $sf(\frac{r}{s}),s'f(\frac{r'}{s'})\in\mathbb{Z}$，先推出
+\[
+b=ss'\left(f\left(\frac{r'}{s'}\right)-f\left(\frac{r}{s}\right)\right)
+\]
+是绝对值至多为 $K$ 的整数，再推出 $as=sf(\frac{r}{s})-br$ 与 $as'=s'f(\frac{r'}{s'})-br'$ 都是整数。故 $f_{n}$ 是整的。
+
+现在验证若 $n>2K$，则 $f_{n}=f_{n-1}$。为此只需验证对 $F_{n}$ 中任何连续元素 $\frac{r}{s},\frac{m}{n},\frac{r'}{s'}$，从 $\frac{r}{s}$ 到 $\frac{r'}{s'}$ 匹配 $f_{n-1}$ 的线性函数 $a_{0}+b_{0}x$ 具有性质 $f(\frac{m}{n})=a_{0}+b_{0}\frac{m}{n}$。定义整数 $t=nf(\frac{m}{n})-a_{0}n-b_{0}m$。则算得 $f_{n}$ 从 $\frac{r}{s}$ 到 $\frac{m}{n}$ 的斜率为 $b_{0}+st$，而 $f_{n}$ 从 $\frac{m}{n}$ 到 $\frac{r'}{s'}$ 的斜率至多为 $b_{0}-s't$。要有 $|b_{0}+st|,|b_{0}-s't|\le K$，必须有 $(s+s')|t|\le2K$；由于 $s+s'=n>2K$，这只有在 $t=0$ 时可能。故 $f_{n}=f_{n-1}$，正如所断言。
+
+由此推出对任何 $n>2K$，必有 $f_{n}=f_{n+1}=\cdots$。由于对 $f$ 与 $K$ 的条件推出 $f$ 连续，也必须有 $f_{n}=f$，完成证明。
+
+\noindent\textbf{注：}对 $f$ 与 $K$ 的这个条件称为\textit{Lipschitz 连续}。
+
+\noindent\textbf{注：}另一方法是证明对每个 $x\in[0,1)$，存在 $\epsilon\in(0,1-x)$ 使 $f$ 在 $[x,x+\epsilon)$ 上的限制为线性；然后用 $[0,1]$ 的紧性推出断言。此法中，Farey 序列的角色也可由 $x$ 的连分数收敛（至少在 $x$ 为无理数时）扮演。
+
+\noindent\textbf{注：}本题与解归功于我们中的一位（Kedlaya）。把 Lipschitz 连续条件换成合适的凸性条件，也可证明一些相关结果，例如见：Kiran S. Kedlaya and Philip Tynan，\textit{Detecting integral polyhedral functions}，\textit{Confluentes Mathematici} \textbf{1} (2009), 87--109。此类结果出现在 $p$-进微分方程理论中，又例如见：Kiran S. Kedlaya and Liang Xiao，\textit{Differential modules on $p$-adic polyannuli}，\textit{J. Inst. Math. Jussieu} \textbf{9} (2010), 155--201（勘误见同刊 669--671）。
+
+% ===== 原文件 chapters/s2015.tex | Git blob d1d3843593ed2f481f3fa96097c04021692a2827 =====
+\chapter{2015 年解答}
+
+第 76 届普特南数学竞赛于 2015 年 12 月 5 日（星期六）举行。
+
+\section*{A--1}\label{sol:2015A1}\qquad{\small（见试题第 \pageref{prob:2015A1} 页）}
+\noindent\textbf{解法一：}不失一般性设 $A,B$ 在第一象限，$A=(t_{1},1/t_{1})$，$B=(t_{2},1/t_{2})$，$t_{1}<t_{2}$。若 $P=(t,1/t)$（$t_{1}\le t\le t_{2}$），则三角形 $APB$ 的面积为
+\[
+\frac12\left|\begin{matrix}1&1&1\\t_{1}&t&t_{2}\\1/t_{1}&1/t&1/t_{2}\end{matrix}\right|=\frac{t_{2}-t_{1}}{2t_{1}t_{2}}(t_{1}+t_{2}-t-t_{1}t_{2}/t).
+\]
+当 $t_{1},t_{2}$ 固定时，这在 $t+t_{1}t_{2}/t$ 最小时最大，由 AM--GM 恰在 $t=\sqrt{t_{1}t_{2}}$ 时成立。
+
+直线 $AP$ 由 $y=\frac{t_{1}+t-x}{tt_{1}}$ 给出，故双曲线与 $AP$ 所界区域的面积为
+\[
+\int_{t_{1}}^{t}\left(\frac{t_{1}+t-x}{tt_{1}}-\frac1x\right)\,dx=\frac{t}{2t_{1}}-\frac{t_{1}}{2t}-\log\left(\frac{t}{t_{1}}\right),
+\]
+在 $t=\sqrt{t_{1}t_{2}}$ 时等于 $\frac{t_{2}-t_{1}}{2\sqrt{t_{1}t_{2}}}-\log(\sqrt{t_{2}/t_{1}})$。类似地，双曲线与 $PB$ 所界区域的面积为 $\frac{t_{2}}{2t}-\frac{t}{2t_{2}}-\log\frac{t_{2}}{t}$，在 $t=\sqrt{t_{1}t_{2}}$ 时也为 $\frac{t_{2}-t_{1}}{2\sqrt{t_{1}t_{2}}}-\log(\sqrt{t_{2}/t_{1}})$，正是所求。
+
+\noindent\textbf{解法二：}对任何 $\lambda>0$，映射 $(x,y)\mapsto(\lambda x,\lambda^{-1}y)$ 同时保持面积与双曲线 $xy=1$。故可缩放图形，使 $A,B$ 关于直线 $y=x$ 对称，$A$ 在直线上方。当 $P$ 从 $A$ 移到 $B$ 时，$APB$ 的面积在 $P$ 经过点 $(1,1)$ 前递增、之后递减。故 $P=(1,1)$ 达到最大面积，且由对称性所求等式显然成立。或者，由于双曲线凸，最大值在切线与 $AB$ 平行处唯一达到，而由对称性该点就是 $P$。
+
+\section*{A--2}\label{sol:2015A2}\qquad{\small（见试题第 \pageref{prob:2015A2} 页）}
+\noindent\textbf{解法一：}一个可行答案是 $181$。由归纳，对所有 $n$ 有 $a_{n}=((2+\sqrt3)^{n}+(2-\sqrt3)^{n})/2=(\alpha^{n}+\beta^{n})/2$，其中 $\alpha=2+\sqrt3$，$\beta=2-\sqrt3$。注意若 $k$ 为正奇数且 $a_{n}\ne0$，则
+\[
+\frac{a_{kn}}{a_{n}}=\frac{\alpha^{kn}+\beta^{kn}}{\alpha^{n}+\beta^{n}}=\alpha^{(k-1)n}-\alpha^{(k-2)n}\beta^{n}+\cdots-\alpha^{n}\beta^{(k-2)n}+\beta^{(k-1)n}.
+\]
+此表达式既是有理的（因为 $a_{n}$ 与 $a_{kn}$ 是整数），又由 $\alpha,\beta$ 的表达式形如 $a+b\sqrt3$（$a,b$ 为整数）；故它必为整数，于是 $a_{kn}$ 被 $a_{n}$ 整除。把此用于 $n=5$、$k=403$，发现 $a_{2015}$ 被 $a_{5}=362$、从而被 $181$ 整除。
+
+\noindent\textbf{解法二：}把 $a_{n}$ 的公式改写为 $a_{n-2}=4a_{n-1}-a_{n}$，可把序列向后延拓定义所有整数 $n$ 的 $a_{n}$。由于 $a_{-1}=2$，可由归纳看出对所有 $n$ 有 $a_{-n}=a_{n}$。对任何整数 $m$ 与整除 $a_{m}$ 的素数 $p$，$p$ 也整除 $a_{-m}$；另一方面，$p$ 不能整除 $a_{-m+1}$，否则 $p$ 也会整除 $a_{-m+2},\dots,a_{0}=1$，矛盾。故可找到整数 $k$ 使 $a_{m+1}\equiv ka_{-m+1}\pmod p$；对 $n$ 归纳可见对所有 $n$ 有 $a_{n}\equiv ka_{n-2m}\pmod p$。特别地，若 $k$ 为奇数，则 $p$ 也整除 $a_{km}$；故（再次）得出 $a_{2015}$ 被 $a_{5}=362$、从而被 $181$ 整除。
+
+\noindent\textbf{注：}虽然解答中不需要，顺带指出若 $a_{n}\equiv0\pmod p$，则对所有 $k$ 有 $a_{2n+k}\equiv-a_{k}\pmod p$。
+
+\noindent\textbf{注：}可用同样方式找到 $a_{2015}$ 的其他奇素因子。例如 $a_{2015}$ 被下列每个量整除。（素因数分解用 \texttt{Magma} 计算机代数系统算得。）
+\begin{align*}
+a_{13}&=2\times6811741\\
+a_{31}&=2\times373\times360250962984637\\
+a_{5\cdot13}&=2\times181\times6811741\\
+&\quad\times3045046274679316654761356161\\
+a_{5\cdot31}&=1215497709121\times28572709494917432101\\
+&\quad\times13277360555506179816997827126375881581\\
+a_{13\cdot31}&=2\times373\times193441\times6811741\times360250962984637\\
+&\quad\times16866100753000669\\
+&\quad\times79988387992470656916594531961\times p_{156}
+\end{align*}
+其中 $p_{156}$ 是 156 位十进制素数。把 $a_{2015}$ 除以本列表中出现素数的乘积，得到 824 位十进制数 $N$，它肯定不是素数（因为 $2^{N}\not\equiv2\pmod N$），但其素因数分解我们无法建立。注意 $N$ 大于 2048 位 RSA 模数，故分解它的困难并不意外。
+
+能证明的一件事是：$N$ 的每个素因子模 $6\times2015=12090$ 同余于 $1$，这归功于下列引理。
+
+\begin{lemma*}
+设 $n$ 是奇数。则 $a_{n}$ 的任何奇素因子 $p$，若不整除 $n$ 的任何因子 $m$ 对应的 $a_{m}$，则模 $\lcm(6,n)$ 同余于 $1$。（由原题任一解，$p$ 也不整除任何正整数 $m<n$ 对应的 $a_{m}$。）
+\end{lemma*}
+\begin{proof}
+先验证 $p\equiv1\pmod3$。在 $\FF_{q}=\FF_{p}(\sqrt3)$ 中有 $(\alpha/\beta)^{n}\equiv-1$。若 $p\equiv2\pmod3$，则 $q=p^{2}$ 且 $\alpha,\beta$ 在 $p$ 中共轭；故 $\FF_{q^{2}}$ 中的等式 $\alpha^{n}=-\beta^{n}$ 意味着对某个 $c\in\FF_{p}$ 有 $\alpha^{n}=c\sqrt3$、$\beta^{n}=-c\sqrt3$。但那样 $-3c^{2}=\alpha^{n}\beta^{n}=1$ 在 $\FF_{q}$、从而在 $\FF_{p}$ 中成立，由二次互反律这与 $p\equiv2\pmod3$ 矛盾。
+
+由上一段，$\alpha,\beta$ 可等同为 $\FF_{p}$ 中的元素，且有 $(\alpha/\beta)^{n}\equiv-1$，但把 $n$ 换成任何更小值不成立。由于 $\FF_{p}^{\times}$ 是 $p-1$ 阶循环群，这迫使 $p\equiv1\pmod n$，正如所断言。
+\end{proof}
+
+\section*{A--3}\label{sol:2015A3}\qquad{\small（见试题第 \pageref{prob:2015A3} 页）}
+答案为 $13725$。先断言若 $n$ 为奇数，则 $\prod_{b=1}^{n}(1+e^{2\pi iab/n})=2^{\gcd(a,n)}$。为证此事，写 $d=\gcd(a,n)$，$a=da_{1}$，$n=dn_{1}$（$\gcd(a_{1},n_{1})=1$）。则 $a_{1},2a_{1},\dots,n_{1}a_{1}$ 模 $n_{1}$ 是 $1,2,\dots,n_{1}$ 模 $n_{1}$ 的一个置换，故 $\omega^{a_{1}},\omega^{2a_{1}},\dots,\omega^{n_{1}a_{1}}$ 是 $\omega,\omega^{2},\ldots,\omega^{n_{1}}$ 的一个置换；故对 $\omega=e^{2\pi i/n_{1}}$，
+\[
+\prod_{b=1}^{n_{1}}(1+e^{2\pi iab/n})=\prod_{b=1}^{n_{1}}(1+e^{2\pi ia_{1}b/n_{1}})=\prod_{b=1}^{n_{1}}(1+\omega^{b}).
+\]
+由于 $z^{n_{1}}-1$ 的根是 $\omega,\omega^{2},\ldots,\omega^{n_{1}}$，推出 $z^{n_{1}}-1=\prod_{b=1}^{n_{1}}(z-\omega^{b})$。令 $z=-1$ 并利用 $n_{1}$ 为奇数，得 $\prod_{b=1}^{n_{1}}(1+\omega^{b})=2$。
+
+最后，$\prod_{b=1}^{n}(1+e^{2\pi iab/n})=(\prod_{b=1}^{n_{1}}(1+e^{2\pi iab/n}))^{d}=2^{d}$，断言得证。
+
+由断言，
+\begin{align*}
+&\log_{2}\left(\prod_{a=1}^{2015}\prod_{b=1}^{2015}(1+e^{2\pi iab/2015})\right)\\
+&=\sum_{a=1}^{2015}\log_{2}\left(\prod_{b=1}^{2015}(1+e^{2\pi iab/2015})\right)\\
+&=\sum_{a=1}^{2015}\gcd(a,2015).
+\end{align*}
+现对 $2015$ 的每个因子 $d$，$1$ 到 $2015$ 之间与 $2015$ 的最大公约数为 $d$ 的整数有 $\phi(2015/d)$ 个。故
+\[
+\sum_{a=1}^{2015}\gcd(a,2015)=\sum_{d|2015}d\cdot\phi(2015/d).
+\]
+分解 $2015=pqr$，其中 $p=5$，$q=13$，$r=31$，计算
+\begin{align*}
+&\sum_{d|pqr}d\cdot\phi(pqr/d)\\
+&=1\cdot(p-1)(q-1)(r-1)+p\cdot(q-1)(r-1)\\
+&\quad+q\cdot(p-1)(r-1)+r\cdot(p-1)(q-1)+pq\cdot(r-1)\\
+&\quad+pr\cdot(q-1)+qr\cdot(p-1)+pqr\cdot1\\
+&\quad=(2p-1)(2q-1)(2r-1).
+\end{align*}
+当 $(p,q,r)=(5,13,31)$ 时，这等于 $13725$。
+
+\noindent\textbf{注：}Noam Elkies 建议 $\prod_{b=1}^{n_{1}}(1+\omega^{b})=2$ 的一个更短的类似推导：写
+\[
+\prod_{b=1}^{n_{1}-1}(1+\omega^{b})=\frac{\prod_{b=1}^{n_{1}-1}(1-\omega^{2b})}{\prod_{b=1}^{n_{1}-1}(1-\omega^{b})}
+\]
+并注意（如上）$\omega^{2},\omega^{4},\dots,\omega^{2(n_{1}-1)}$ 是 $\omega,\dots,\omega^{n_{1}-1}$ 的一个置换，故分数中两个乘积相等。
+
+\noindent\textbf{注：}函数 $f(n)=\sum_{d|n}d\cdot\phi(n/d)$ 是可乘的：对任何两个互素正整数 $m,n$，有 $f(mn)=f(m)f(n)$。这由 $f(n)$ 是两个可乘函数 $n\mapsto n$ 与 $n\mapsto\phi(n)$ 的卷积得出；也可用中国剩余定理直接看出。
+
+\section*{A--4}\label{sol:2015A4}\qquad{\small（见试题第 \pageref{prob:2015A4} 页）}
+答案为 $L=4/7$。对 $S\subset\mathbb{N}$，设 $F(S)=\sum_{n\in S}1/2^{n}$，使 $f(x)=F(S_{x})$。注意对 $T=\{1,4,7,10,\ldots\}$，有 $F(T)=4/7$。
+
+先用反证法证明对任何 $x\in[0,1)$ 有 $f(x)\ge4/7$。由于几何级数 $\sum_{n}1/2^{n}$ 中每一项等于其后所有项之和，若 $S,S'$ 是 $\mathbb{N}$ 的不同子集，且 $S,S'$ 之一中不在另一个中的最小正整数在 $S$ 中，则 $F(S)\ge F(S')$。假设 $f(x)<4/7$；则 $S_{x},T$ 之一中不在另一个中的最小整数在 $T$ 中。现对任何 $x\in[0,1)$ 有 $1\in S_{x}$，得出结论存在三个连续整数 $n,n+1,n+2$ 不在 $S_{x}$ 中：即 $\lfloor nx\rfloor$、$\lfloor(n+1)x\rfloor$、$\lfloor(n+2)x\rfloor$ 都为奇数。由于 $nx,(n+1)x,(n+2)x$ 连续项之差为 $x<1$，得出结论 $\lfloor nx\rfloor=\lfloor(n+1)x\rfloor=\lfloor(n+2)x\rfloor$，故 $x<1/2$。但那样 $2\in S_{x}$，故 $f(x)\ge3/4$，与假设矛盾。
+
+还需证 $4/7$ 是 $f(x)$（$x\in[0,1)$）的最大下界。对任何 $n$，选 $x=2/3-\epsilon$（$0<\epsilon<1/(9n)$）；则对 $1\le k\le n$，对 $m\le3n$ 有 $0<m\epsilon<1/3$，故
+\begin{align*}
+\lfloor(3k-2)x\rfloor&=\lfloor(2k-2)+2/3-(3k-2)\epsilon\rfloor=2k-2\\
+\lfloor(3k-1)x\rfloor&=\lfloor(2k-1)+1/3-(3k-1)\epsilon\rfloor=2k-1\\
+\lfloor(3k)x\rfloor&=\lfloor(2k-1)+1-3k\epsilon\rfloor=2k-1.
+\end{align*}
+故 $S_{x}$ 是 $S=\{1,4,7,\ldots,3n-2,3n+1,3n+2,3n+3,\ldots\}$ 的子集，于是 $f(x)=F(S_{x})\le f(S)=(1/2+1/2^{4}+\cdots+1/2^{3n+1})+1/2^{3n+1}$。最后这个表达式随 $n\to\infty$ 趋于 $4/7$，故没有大于 $4/7$ 的数能成为对所有 $x\in[0,1)$ 的 $f(x)$ 的下界。
+
+\section*{A--5}\label{sol:2015A5}\qquad{\small（见试题第 \pageref{prob:2015A5} 页）}
+\noindent\textbf{解法一：}由容斥原理，
+\begin{align*}
+N_{q}&=\sum_{d|q}\mu(d)\left\lfloor\frac{\lfloor q/4\rfloor}{d}\right\rfloor\\
+&=\sum_{d|q}\mu(d)\left\lfloor\frac{q/d}{4}\right\rfloor\\
+&\equiv\sum_{d|q\ \text{平方自由}}\left\lfloor\frac{q/d}{4}\right\rfloor\pmod2,
+\end{align*}
+其中 $\mu$ 是 M\"obius 函数。现
+\[
+\left\lfloor\frac{q/d}{4}\right\rfloor\equiv\begin{cases}0\pmod2&q/d\equiv1,3\pmod8\\1\pmod2&q/d\equiv5,7\pmod8.\end{cases}
+\]
+故 $N_{q}$ 为奇数当且仅当 $q$ 有奇数个模 $8$ 同余于 $5$ 或 $7$ 的平方自由因子 $q/d$。
+
+若 $q$ 有模 $8$ 同余于 $1$ 或 $3$ 的素因子 $p$，则 $q$ 的平方自由因子 $d$ 成对 $c,pc$ 出现，它们要么都模 $8$ 同余于 $1$ 或 $3$、要么都模 $8$ 同余于 $5$ 或 $7$。故 $q$ 必须有偶数个模 $8$ 同余于 $5$ 或 $7$ 的因子，所以此情形 $N_{q}$ 为偶数。
+
+若 $q$ 有两个模 $8$ 各同余于 $5$ 或 $7$ 的素因子 $p_{1},p_{2}$，则 $q$ 的平方自由因子 $d$ 成四元组 $d,p_{1}d,q_{1}d,p_{1}q_{1}d$ 出现，它们分别模 $8$ 同余于 $1,3,5,7$ 的某个置换（若 $p_{1},p_{2}$ 模 $8$ 不同）或分别同余于 $d,p_{1}d,p_{1}d,d$（模 $8$）。两种情形都看到四个剩余类中恰有两个模 $8$ 同余于 $5$ 或 $7$。故 $q$ 又必须有偶数个模 $8$ 同余于 $5$ 或 $7$ 的因子，所以此情形 $N_{q}$ 也为偶数。
+
+若 $q=1$，则 $N_{q}=0$ 为偶数。唯一剩下的情形是 $q=p^{k}$ 是模 $8$ 同余于 $5$ 或 $7$ 的素数 $p$ 的正幂。此时 $q$ 有两个平方自由因子 $1$ 与 $p$，其中恰有一个模 $8$ 同余于 $5$ 或 $7$。得出结论此情形 $N_{q}$ 为奇数，正是所求。
+
+\noindent\textbf{解法二：}考虑 $\{1,\ldots,q-1\}$ 中偶数且与 $q$ 互素的整数集 $S$。则 $S$ 中所有元素的乘积为
+\[
+2^{\phi(q)/2}\prod_{{1\le a\le(q-1)/2}\atop{(a,q)=1}}a.
+\]
+另一方面，可把 $S$ 模 $q$ 的元素集合改写为区间 $[-(q-1)/2,(q-1)/2]$ 中剩余类的集合 $T$。则对每个满足 $1\le a\le(q-1)/2$ 与 $(a,q)=1$ 的 $a$，$T$ 恰好含 $\{a,-a\}$ 中的一个元素：若对某些 $r,s\in\{1,\ldots,(q-1)/2\}$ 有 $-2r\equiv2s\pmod q$，则 $r\equiv-s\pmod q$，在给定 $r,s$ 范围下不可能。故 $T$ 中所有元素的乘积为
+\[
+(-1)^{n}\prod_{{1\le a\le(q-1)/2}\atop{(a,q)=1}}a,
+\]
+其中 $n$ 表示 $S$ 中大于 $(q-1)/2$ 的元素个数。得出结论 $(-1)^{n}\equiv2^{\phi(q)/2}\pmod q$。
+
+然而注意 $S$ 中小于 $(q-1)/2$ 的元素个数等于 $N_{q}$，因为把这些数除以 $2$ 恰好得到 $N_{q}$ 计数的数。故 $S$ 的总基数为 $N_{q}+n$；但这个基数也等于 $\phi(q)/2$，因为 $\{1,\dots,q-1\}$ 中与 $q$ 互素的数成对 $\{a,q-a\}$ 出现，每对中恰有一个为偶数。故得
+\begin{align*}
+(-1)^{N_{q}}&=(-1)^{\phi(q)/2+n}\\
+&\equiv(-1)^{\phi(q)/2}2^{\phi(q)/2}=(-2)^{\phi(q)/2}\pmod q.
+\end{align*}
+若 $q=1$，则 $N_{q}$ 为偶数。若 $q$ 有多于一个素因子，则群 $(\mathbb{Z}/q\mathbb{Z})^{\times}$ 的指数整除 $\phi(q)/2$，故 $(-1)^{N_{q}}\equiv(-2)^{\phi(q)/2}\equiv1\pmod q$，于是此情形 $N_{q}$ 也必为偶数。最后假设 $q$ 是素数幂 $p^{k}$（$p$ 为奇数，$k$ 为正）。由于 $(\mathbb{Z}/q\mathbb{Z})^{\times}$ 是 $\phi(q)=p^{k-1}(p-1)$ 阶循环群，其中唯一的 $1$ 的平方根是 $\pm1$，故 $(-2)^{\phi(q)/2}\equiv\pm1\pmod q$，其符号依 $(-2)^{(p-1)/2}\equiv\pm1\pmod p$ 即 $-2$ 是否为二次剩余而定。但回顾 $-2$ 是模 $p$ 的二次剩余当且仅当 $p\equiv1,3\pmod8$。故此情形 $N_{q}$ 为奇数当且仅当 $p\equiv5$ 或 $7\pmod8$。
+
+得出结论：对任何奇数 $q\ge1$，$N_{q}$ 为奇数当且仅当 $q=p^{k}$（$k$ 为正，$p$ 是模 $8$ 同余于 $5$ 或 $7$ 的素数）。
+
+\noindent\textbf{注：}两解结合基本以原始证明恢复了 Gauss 关于 $-2$ 何时是模 $p$ 的二次剩余的判据。
+
+\section*{A--6}\label{sol:2015A6}\qquad{\small（见试题第 \pageref{prob:2015A6} 页）}
+\noindent\textbf{解法一：}（Noam Elkies 给出）用行、列运算可构造可逆矩阵 $U,V$ 使 $U^{-1}MV$ 是形如
+\[
+\begin{pmatrix}I&0\\0&0\end{pmatrix}
+\]
+的分块对角矩阵。令 $A'=U^{-1}AU$，$M'=U^{-1}MV$，$B'=V^{-1}BV$，$X'=V^{-1}XU$，使 $A'M'=M'B'$，$\det(A-MX)=\det(U^{-1}(A-MX)U)=\det(A'-M'X')$，且 $\det(B-XM)=\det(V^{-1}(B-XM)V)=\det(B'-X'M')$。作相应的分块分解
+\[
+A'=\begin{pmatrix}A_{11}&A_{12}\\A_{21}&A_{22}\end{pmatrix},\quad
+B'=\begin{pmatrix}B_{11}&B_{12}\\B_{21}&B_{22}\end{pmatrix},\quad
+X'=\begin{pmatrix}X_{11}&X_{12}\\X_{21}&X_{22}\end{pmatrix}.
+\]
+则
+\[
+A'M'=\begin{pmatrix}A_{11}&0\\A_{21}&0\end{pmatrix},\qquad
+M'B'=\begin{pmatrix}B_{11}&B_{12}\\0&0\end{pmatrix},
+\]
+故必须有 $A_{11}=B_{11}$ 且 $A_{21}=B_{12}=0$；特别地，$A$ 的特征多项式是 $A_{11}$ 与 $A_{22}$ 的特征多项式之积，$B$ 的特征多项式是 $B_{11}$ 与 $B_{22}$ 的特征多项式之积。由于 $A_{11}=B_{11}$，推出 $A_{22}$ 与 $B_{22}$ 有相同特征多项式。由于
+\[
+X'M'=\begin{pmatrix}X_{11}&0\\X_{21}&0\end{pmatrix},\qquad
+M'X'=\begin{pmatrix}X_{11}&X_{12}\\0&0\end{pmatrix},
+\]
+得出
+\begin{align*}
+\det(A-MX)&=\det(A'-M'X')\\
+&=\det\begin{pmatrix}A_{11}-X_{11}&A_{12}-X_{12}\\0&A_{22}\end{pmatrix}\\
+&=\det(A_{11}-X_{11})\det(A_{22})\\
+&=\det(B_{11}-X_{11})\det(B_{22})\\
+&=\det\begin{pmatrix}B_{11}-X_{11}&0\\B_{21}-X_{21}&B_{22}\end{pmatrix}\\
+&=\det(B'-X'M')\\
+&=\det(B-XM),
+\end{align*}
+正是所求。（用类似论证，$A-MX$ 与 $B-XM$ 有相同特征多项式。）
+
+\noindent\textbf{解法二：}直接证明 $A-MX$ 与 $B-XM$ 有相同特征多项式，即对任何 $t\in\mathbb{R}$，写 $A_{t}=A-tI$，$B_{t}=B-tI$，有
+\[
+\det(A_{t}-MX)=\det(B_{t}-XM).
+\]
+对固定的 $A,B,M$，所断结果是 $t$ 与 $X$ 元素的恒等式。故只需在假设 $A_{t},B_{t},X$ 都可逆时验证。由于 $AM=MB$，也有 $A_{t}M=MB_{t}$，故 $A_{t}MB_{t}^{-1}=M$。由于 $\det(A_{t})=\det(B_{t})$，
+\begin{align*}
+\det(A_{t}-MX)&=\det(A_{t}-A_{t}MB_{t}^{-1}X)\\
+&=\det(A_{t})\det(1-MB_{t}^{-1}X)\\
+&=\det(A_{t})\det(X)\det(B_{t})^{-1}\det(X^{-1}B_{t}-M)\\
+&=\det(X)\det(X^{-1}B_{t}-M)\\
+&=\det(B_{t}-XM).
+\end{align*}
+
+\noindent\textbf{注：}也可直接用 $\det(1-MB_{t}^{-1}X)=\det(1-XMB_{t}^{-1})$，利用对任何方阵 $U,V$，$UV$ 与 $VU$ 有相同特征多项式这一事实；后者又通过化归到两个矩阵之一可逆（此时两矩阵相似）的情形证明。
+
+\noindent\textbf{解法三：}（Lev Borisov 给出）我们验证对每个正整数 $k$，
+\[
+\Trace((A-MX)^{k})=\Trace((B-XM)^{k}).
+\]
+这将推出 $A-MX$ 与 $B-XM$ 有相同特征多项式，得到所求结果。
+
+通过展开两边并比较单项式确立断言。由假设 $A^{k}$ 与 $B^{k}$ 有相同特征多项式，故 $\Trace(A^{k})=\Trace(B^{k})$。为比较其他项，只需验证对任何非负整数序列 $i_{1},i_{2},\dots,i_{m}$，
+\begin{align*}
+&\Trace(A^{i_{1}}MXA^{i_{2}}MX\cdots A^{i_{m-1}}MXA^{i_{m}})\\
+&\quad=\Trace(B^{i_{1}}XMB^{i_{2}}XM\cdots B^{i_{m-1}}XMB^{i_{m}}).
+\end{align*}
+为确立此等式，先应用前一解后的注记写
+\begin{align*}
+&\Trace(A^{i_{1}}MXA^{i_{2}}MX\cdots A^{i_{m-1}}MXA^{i_{m}})\\
+&\quad=\Trace(A^{i_{m}+i_{1}}MXA^{i_{2}}MX\cdots A^{i_{m-1}}MX).
+\end{align*}
+然后反复应用关系 $AM=MB$ 把 $M$ 移过 $A$，得
+\[
+\Trace(MB^{i_{m}+i_{1}}XMB^{i_{2}}XM\cdots XMB^{i_{m-1}}X).
+\]
+最后再次应用注记把 $MB^{i_{m}}$ 从最左端移到最右端。
+
+\noindent\textbf{注：}把 $\mathbb{R}$ 换成任意域结论仍成立。在第二解中，必须化归到无限域（例如把原域换成代数闭包）。第三解只适用于特征为 $0$ 或特征大于 $n$ 的域。
+
+\noindent\textbf{注：}很诱人尝试化归到 $M$ 可逆的情形，因为此时 $A-MX$ 与 $B-XM$ 事实上相似。然而如何使这样的论证生效尚不清楚。
+
+\section*{B--1}\label{sol:2015B1}\qquad{\small（见试题第 \pageref{prob:2015B1} 页）}
+设 $g(x)=e^{x/2}f(x)$。则 $g$ 至少有 $5$ 个不同实零点，由反复应用罗尔定理，$g',g'',g'''$ 分别至少有 $4,3,2$ 个不同实零点。但
+\[
+g'''(x)=\frac18e^{x/2}(f(x)+6f'(x)+12f''(x)+8f'''(x))
+\]
+且 $e^{x/2}$ 永不为零，故得所求结果。
+
+\section*{B--2}\label{sol:2015B2}\qquad{\small（见试题第 \pageref{prob:2015B2} 页）}
+我们将证明 $42015$ 是该序列中的数。把和序列标为 $s_{0},s_{1},\dots$，设 $a_{n},b_{n},c_{n}$ 是 $s_{n}$ 按升序的加数。对每个非负整数 $n$ 证明如下两陈述：
+\begin{enumerate}
+\item[(a)$_{n}$] 序列
+\[
+a_{3n},b_{3n},c_{3n},a_{3n+1},b_{3n+1},c_{3n+1},a_{3n+2},b_{3n+2},c_{3n+2}
+\]
+由 $10n+1,\dots,10n+10$ 去掉 $10n+5,10n+6,10n+7$ 之一得到。
+\item[(b)$_{n}$] 有
+\begin{align*}
+s_{3n}&=30n+6,\\
+s_{3n+1}&\in\{30n+15,30n+16,30n+17\},\\
+s_{3n+2}&=30n+27.
+\end{align*}
+\end{enumerate}
+这些陈述由如下简单观察归纳得出：
+\begin{itemize}
+\item 计算值表
+\[
+\begin{array}{c|cccc}
+n&a_{n}&b_{n}&c_{n}&s_{n}\\\hline
+0&1&2&3&6\\
+1&4&5&7&16\\
+2&8&9&10&27
+\end{array}
+\]
+可见 (a)$_{0}$ 成立；
+\item (a)$_{n}$ 蕴含 (b)$_{n}$；
+\item (a)$_{n}$ 与 (b)$_{1},\dots,$(b)$_{n}$ 合起来蕴含 (a)$_{n+1}$。
+\end{itemize}
+为产生使 $s_{n}\equiv2015\pmod{10000}$ 的 $n$，取 $n=3m+1$（$m$ 为非负整数，$s_{3m+1}=30m+15$）。还必须有 $30m\equiv2000\pmod{10000}$，等价地 $m\equiv400\pmod{1000}$。取 $m=1400$ 确保 $m\equiv2\pmod3$，故 $s_{m}=10m+7$；这确保 $s_{n}$ 确实等于 $30m+15=42015$，正是所求。
+
+\noindent\textbf{注：}稍加工作可给出 $s_{n}$ 的完整描述，特别找到十进制展开以 $2015$ 结尾的序列首项。在非负整数上定义函数
+\[
+f(n)=s_{3n+1}-(30n+16)
+\]
+它在 $\{-1,0,1\}$ 中取值；则
+\[
+f(n)=\begin{cases}0&n\equiv0\pmod3\\-f((n-1)/3)&n\equiv1\pmod3\\-1&n\equiv2\pmod3.\end{cases}
+\]
+故若把 $n$ 写成三进制，则 $f(n)=0$，除非展开以 $2$ 后跟长度 $k\ge0$ 的一串 $1$ 结尾，此时 $f(n)=(-1)^{k+1}$。
+
+用此记号，$s_{n}\equiv2015\pmod{10000}$ 当且仅当 $n=3m+1$（$m$ 为非负整数），其中 $m\equiv400\pmod{1000}$ 且 $f(m)=-1$。由于 $400=112211_{(3)}$，序列中第一个这样的项实为 $s_{1201}=12015$。
+
+\section*{B--3}\label{sol:2015B3}\qquad{\small（见试题第 \pageref{prob:2015B3} 页）}
+\noindent\textbf{解法一：}$S$ 的任何元素可写成 $M=\alpha A+\beta B$，其中 $A=\begin{pmatrix}1&1\\1&1\end{pmatrix}$，$B=\begin{pmatrix}-3&-1\\1&3\end{pmatrix}$，$\alpha,\beta\in\mathbb{R}$。注意 $A^{2}=\begin{pmatrix}4&4\\4&4\end{pmatrix}$ 与 $B^{3}=\begin{pmatrix}-24&-8\\8&24\end{pmatrix}$ 都在 $S$ 中，故任何形如 $\alpha A$ 或 $\beta B$（$\alpha,\beta\in\mathbb{R}$）的矩阵都满足所给条件。
+
+我们断言这些也是 $S$ 中满足所给条件的唯一矩阵。确实，假设 $M=\alpha A+\beta B$ 且 $\alpha,\beta\ne0$。设 $C=\begin{pmatrix}1&1/\sqrt2\\-1&1/\sqrt2\end{pmatrix}$，逆为 $C^{-1}=\begin{pmatrix}1/2&-1/2\\1/\sqrt2&1/\sqrt2\end{pmatrix}$。若定义 $D=C^{-1}MC$，则 $D=2\alpha\begin{pmatrix}0&\gamma\\\gamma&1\end{pmatrix}$，其中 $\gamma=-\frac{\beta\sqrt2}{\alpha}$。现假设 $M^{k}\in S$（$k\ge2$）。由于 $\begin{pmatrix}1&-1\end{pmatrix}A\begin{pmatrix}1\\-1\end{pmatrix}=\begin{pmatrix}1&-1\end{pmatrix}B\begin{pmatrix}1\\-1\end{pmatrix}=0$，有 $\begin{pmatrix}1&-1\end{pmatrix}M^{k}\begin{pmatrix}1\\-1\end{pmatrix}=0$，故 $C^{-1}M^{k}C=D^{k}$ 的左上角元素为 $0$。另一方面，由 $D$ 的表达式，对 $k$ 的简单归纳表明 $D^{k}=(2\alpha)^{k}\begin{pmatrix}\gamma^{2}p_{k-1}&\gamma p_{k}\\\gamma p_{k}&p_{k+1}\end{pmatrix}$，其中 $p_{k}$ 归纳定义为 $p_{0}=0$，$p_{1}=1$，$p_{k+2}=\gamma^{2}p_{k}+p_{k+1}$。特别地，由归纳定义 $k\ge1$ 时 $p_{k}>0$，故 $k\ge2$ 时 $D^{k}$ 的左上角元素非零，矛盾。
+
+\noindent\textbf{注：}本解可通过对角化矩阵 $M$ 得变体。
+
+\noindent\textbf{解法二：}若 $a,b,c,d$ 成等差数列，则可写
+\[
+a=r-3s,\ b=r-s,\ c=r+s,\ d=r+3s
+\]
+（$r,s$ 为某实数）。若 $s=0$，则显然 $M$ 的所有幂都在 $S$ 中。若 $r=0$，则容易验证 $M^{3}\in S$。
+
+现假设 $rs\ne0$，证明此时 $M^{k}$（$k>1$）不可能在 $S$ 中。（译注：原文两处笔误已订正：``all powers of $M$ are in $xS$''应为``在 $S$ 中''；``$M$ cannot be in $S$''应为``$M^k$ 不能在 $S$ 中''。）先注意 $M$ 的特征多项式是 $x^{2}-2rx-8s^{2}$，且由于 $M$ 非奇异（因 $s\ne0$），由 Cayley--Hamilton 定理这也是 $M$ 的极小多项式。反复使用关系 $M^{2}=2rM+8s^{2}I$，可见对每个正整数，$M^{k}=t_{k}M+u_{k}I$（$t_{k},u_{k}$ 为唯一实常数，唯一性由 $M,I$ 的独立性得出）。由于 $M\in S$，$M^{k}\in S$ 当且仅当 $u_{k}=0$。
+
+另一方面，断言若 $k>1$，则 $k$ 为偶数时 $rt_{k}>0$ 且 $u_{k}>0$，$k$ 为奇数时 $t_{k}>0$ 且 $ru_{k}>0$（特别 $u_{k}$ 永不可能为零）。$k=2$ 时断言由关系 $M^{2}=2rM+8s^{2}I$ 成立。假设对 $k$ 成立，把关系 $M^{k}=t_{k}M+u_{k}I$ 两边乘以 $M$ 得
+\[
+M^{k+1}=t_{k}(2rM+8s^{2}I)+u_{k}M=(2rt_{k}+u_{k})M+8s^{2}t_{k}I,
+\]
+推出对 $k+1$ 的断言。
+
+\noindent\textbf{注：}（来自 artofproblemsolving.com，用户 \texttt{hoeij}）一旦有 $u_{k}=0$，也可用关系 $M\cdot M^{k}=M^{k}\cdot M$ 完成。
+
+\section*{B--4}\label{sol:2015B4}\qquad{\small（见试题第 \pageref{prob:2015B4} 页）}
+\noindent\textbf{解法一：}答案为 $17/21$。对固定的 $b,c$，存在边长 $a,b,c$ 的三角形当且仅当 $|b-c|<a<b+c$。故所求和为
+\[
+S=\sum_{b,c}\frac{1}{3^{b}5^{c}}\left(\sum_{a=|b-c|+1}^{b+c-1}2^{a}\right)=\sum_{b,c}\frac{2^{b+c}-2^{|b-c|+1}}{3^{b}5^{c}}.
+\]
+把它写成 $S=S_{1}+S_{2}$，其中 $S_{1}$ 对满足 $b\le c$ 的正整数 $b,c$ 求和、$S_{2}$ 对 $b>c$ 求和。则
+\begin{align*}
+S_{1}&=\sum_{b=1}^{\infty}\sum_{c=b}^{\infty}\frac{2^{b+c}-2^{c-b+1}}{3^{b}5^{c}}\\
+&=\sum_{b=1}^{\infty}\left(\left(\frac23\right)^{b}-\frac{2}{6^{b}}\right)\sum_{c=b}^{\infty}\left(\frac25\right)^{c}\\
+&=\sum_{b=1}^{\infty}\left(\left(\frac23\right)^{b}-\frac{2}{6^{b}}\right)\frac53\left(\frac25\right)^{b}\\
+&=\sum_{b=1}^{\infty}\left(\frac53\left(\frac4{15}\right)^{b}-\frac{10}{3}\left(\frac1{15}\right)^{b}\right)\\
+&=\frac{85}{231}.
+\end{align*}
+类似地，
+\begin{align*}
+S_{2}&=\sum_{c=1}^{\infty}\sum_{b=c+1}^{\infty}\frac{2^{b+c}-2^{b-c+1}}{3^{b}5^{c}}\\
+&=\sum_{c=1}^{\infty}\left(\left(\frac25\right)^{c}-\frac{2}{10^{c}}\right)\sum_{b=c+1}^{\infty}\left(\frac23\right)^{b}\\
+&=\sum_{c=1}^{\infty}\left(\left(\frac25\right)^{c}-\frac{2}{10^{c}}\right)3\left(\frac23\right)^{c+1}\\
+&=\sum_{c=1}^{\infty}\left(2\left(\frac4{15}\right)^{c}-4\left(\frac1{15}\right)^{c}\right)\\
+&=\frac{34}{77}.
+\end{align*}
+得出结论 $S=S_{1}+S_{2}=\frac{17}{21}$。
+
+\noindent\textbf{解法二：}回顾实数 $a,b,c$ 构成三角形边长当且仅当
+\[
+s-a,\ s-b,\ s-c>0\qquad s=\frac{a+b+c}{2},
+\]
+且若令 $x=2(s-a)$，$y=2(s-b)$，$z=2(s-c)$，则
+\[
+a=\frac{y+z}{2},\ b=\frac{z+x}{2},\ c=\frac{x+y}{2}.
+\]
+要生成构成三角形边长的所有\textit{整数}三元组 $(a,b,c)$，还必须假设 $x,y,z$ 要么全为偶数、要么全为奇数。故可把原和写成
+\[
+\sum_{x,y,z>0\ \text{奇}}\frac{2^{(y+z)/2}}{3^{(z+x)/2}5^{(x+y)/2}}
++\sum_{x,y,z>0\ \text{偶}}\frac{2^{(y+z)/2}}{3^{(z+x)/2}5^{(x+y)/2}}.
+\]
+为统一两个和，第一种情形代换 $x=2u+1,y=2v+1,z=2w+1$、第二种代换 $x=2u+2,y=2v+2,z=2w+2$，得
+\begin{align*}
+\sum_{(a,b,c)\in T}\frac{2^{a}}{3^{b}5^{c}}
+&=\sum_{u,v,w=1}^{\infty}\frac{2^{v+w}}{3^{w+u}5^{u+v}}\left(1+\frac{2^{-1}}{3^{-1}5^{-1}}\right)\\
+&=\frac{17}{2}\sum_{u=1}^{\infty}\left(\frac1{15}\right)^{u}\sum_{v=1}^{\infty}\left(\frac25\right)^{v}\sum_{w=1}^{\infty}\left(\frac23\right)^{w}\\
+&=\frac{17}{2}\frac{1/15}{1-1/15}\frac{2/5}{1-2/5}\frac{2/3}{1-2/3}\\
+&=\frac{17}{21}.
+\end{align*}
+
+\section*{B--5}\label{sol:2015B5}\qquad{\small（见试题第 \pageref{prob:2015B5} 页）}
+答案为 $4$。
+
+先假设 $n\ge3$。把 $P_{n}$ 计数的置换 $\pi$ 写成序列 $\pi(1),\pi(2),\ldots,\pi(n)$。设 $U_{n}$ 是以 $n-1,n$ 结尾的、被 $P_{n}$ 计数的置换数；$V_{n}$ 是以 $n,n-1$ 结尾的数；$W_{n}$ 是以 $n-1$ 开头、$n-2,n$ 结尾的数；$T_{n}$ 是以 $n-2,n$ 结尾但不以 $n-1$ 开头的数；$S_{n}$ 是含按此顺序连续出现的 $n-1,n$、但不在开头或结尾的数。显然被 $P_{n}$ 计数的每个置换 $\pi$ 要么恰好属于 $U_{n},V_{n},W_{n},T_{n},S_{n}$ 计数的集合之一，要么是这样一个置换的逆序。故
+\[
+P_{n}=2(U_{n}+V_{n}+W_{n}+T_{n}+S_{n}).
+\]
+通过考察 $U_{n+1},V_{n+1},W_{n+1},T_{n+1},S_{n+1}$ 计数集合中每个元素如何从 $U_{n},V_{n},W_{n},T_{n},S_{n}$ 计数集合中某个（唯一）元素通过合适插入元素 $n+1$ 得到，得递推关系
+\begin{align*}
+U_{n+1}&=U_{n}+W_{n}+T_{n},\\
+V_{n+1}&=U_{n},\\
+W_{n+1}&=W_{n},\\
+T_{n+1}&=V_{n},\\
+S_{n+1}&=S_{n}+V_{n}.
+\end{align*}
+且显然对所有 $n$ 有 $W_{n}=1$。
+
+到目前为止假设 $n\ge3$，但可把序列 $P_{n},U_{n},V_{n},W_{n},T_{n},S_{n}$ 外推回 $n=2$ 以保持前述恒等式。故对所有 $n\ge2$，
+\begin{align*}
+P_{n+5}&=2(U_{n+5}+V_{n+5}+W_{n+5}+T_{n+5}+S_{n+5})\\
+&=2((U_{n+4}+W_{n+4}+T_{n+4})+U_{n+4}\\
+&\qquad+W_{n+4}+V_{n+4}+(S_{n+4}+V_{n+4}))\\
+&=P_{n+4}+2(U_{n+4}+W_{n+4}+V_{n+4})\\
+&=P_{n+4}+2((U_{n+3}+W_{n+3}+T_{n+3})+W_{n+3}+U_{n+3})\\
+&=P_{n+4}+P_{n+3}+2(U_{n+3}-V_{n+3}+W_{n+3}-S_{n+3})\\
+&=P_{n+4}+P_{n+3}+2((U_{n+2}+W_{n+2}+T_{n+2})-U_{n+2}\\
+&\qquad+W_{n+2}-(S_{n+2}-V_{n+2}))\\
+&=P_{n+4}+P_{n+3}+2(2W_{n+2}+T_{n+2}-S_{n+2}-V_{n+2})\\
+&=P_{n+4}+P_{n+3}+2(2W_{n+1}+V_{n+1}\\
+&\qquad-(S_{n+1}+V_{n+1})-U_{n+1})\\
+&=P_{n+4}+P_{n+3}+2(2W_{n}+U_{n}-(S_{n}+V_{n})-U_{n}\\
+&\qquad-(U_{n}+W_{n}+T_{n}))\\
+&=P_{n+4}+P_{n+3}-P_{n}+4,
+\end{align*}
+正是所求。
+
+\noindent\textbf{注：}上述解有许多变体，按不同特征划分置换。例如 Karl Mahlburg 建议写
+\[
+P_{n}=2P'_{n},\qquad P'_{n}=Q'_{n}+R'_{n}
+\]
+其中 $P'_{n}$ 计数被 $P_{n}$ 计数、且 $1$ 出现在 $2$ 之前的置换，$Q'_{n}$ 计数被 $P'_{n}$ 计数、且 $\pi(1)=1$ 的置换。则有递推
+\[
+Q'_{n}=Q'_{n-1}+Q'_{n-3}+1
+\]
+对应 $\pi(1),\pi(2)=1,2$；$\pi(1),\pi(2),\pi(3)=1,3,2$；以及唯一情形 $1,3,5,\dots,6,4,2$。同时有
+\[
+R'_{n}=R'_{n-1}+Q'_{n-2}
+\]
+对应含 $3,1,2,4$ 的情形（去掉 $1$ 并取逆得被 $R'_{n-1}$ 计数的置换）；以及 $4$ 出现在 $3,1,2$ 之前的情形（去掉 $1,2$ 并取逆得被 $Q'_{n-2}$ 计数的置换）。
+
+\noindent\textbf{注：}$P_{n}$ 计数的置换称为\textit{关键置换}，已被 E.S. Page 研究，见 \textit{Systematic generation of ordered sequences using recurrence relations}，\textit{The Computer Journal} \textbf{14} (1971), no. 2, 150--153。我们沿用与文献一致的记法。$P_{n}$ 的序列也作为条目 A003274 出现在整数序列在线百科全书（\url{http://oeis.org}）中。
+
+\section*{B--6}\label{sol:2015B6}\qquad{\small（见试题第 \pageref{prob:2015B6} 页）}
+（来自 \url{artofproblemsolving.com}）我们将证明该和收敛到 $\pi^{2}/16$。先注意该和不绝对收敛，故不能任意重排。而且标准交错级数检验不适用，因为各项绝对值不递减到 $0$，甚至和的收敛性也必须手算确立。
+
+暂时放下这些问题，注意 $A(k)$ 计数的集合元素是那些奇数正整数 $d$，使 $m=k/d$ 也为整数且 $d<\sqrt{2dm}$；若写 $d=2\ell-1$，则对 $m$ 的条件简化为 $m\ge\ell$。换言之，原和等于
+\[
+S_{1}:=\sum_{k=1}^{\infty}\sum_{{\ell\ge1,m\ge\ell}\atop{k=m(2\ell-1)}}\frac{(-1)^{m-1}}{m(2\ell-1)},
+\]
+我们希望把它重排为
+\[
+S_{2}:=\sum_{\ell=1}^{\infty}\frac1{2\ell-1}\sum_{m=\ell}^{\infty}\frac{(-1)^{m-1}}{m},
+\]
+其中两个和都由交错级数检验收敛。事实上还有更多：有
+\[
+\left|\sum_{m=\ell}^{\infty}\frac{(-1)^{m-1}}{m}\right|<\frac1\ell,
+\]
+故外和绝对收敛。特别地，$S_{2}$ 是截断和
+\[
+S_{2,n}=\sum_{\ell(2\ell-1)\le n}\frac1{2\ell-1}\sum_{m=\ell}^{\infty}\frac{(-1)^{m-1}}{m}
+\]
+的极限。为证 $S_{1}$ 收敛到与 $S_{2}$ 相同的值，写
+\[
+S_{2,n}-\sum_{k=1}^{n}(-1)^{k-1}\frac{A(k)}{k}
+=\sum_{\ell(2\ell-1)\le n}\frac1{2\ell-1}\sum_{m=\lfloor\frac{n}{2\ell-1}+1\rfloor}^{\infty}\frac{(-1)^{m-1}}{m}.
+\]
+右边绝对值被和 $\sum_{\ell(2\ell-1)\le n}\frac1n$ 界定，其中求和项数至多为 $\sqrt n$（因为 $\sqrt n(2\sqrt n-1)\ge n$），故总量被 $1/\sqrt n$ 界定。故差随 $n\to\infty$ 趋于 $0$；即 $S_{1}$ 收敛且等于 $S_{2}$。
+
+此后只需计算 $S_{2}$。先写
+\[
+S_{2}=\sum_{\ell=1}^{\infty}\frac1{2\ell-1}\sum_{m=\ell}^{\infty}(-1)^{m-1}\int_{0}^{1}t^{m-1}\,dt.
+\]
+下一步交换内和与积分，但再次需要一些论证。
+
+\begin{lemma}
+设 $f_{0},f_{1},\dots$ 是 $[0,1]$ 上的连续函数序列，满足对每个 $x\in[0,1]$，$f_{0}(x)\ge f_{1}(x)\ge\cdots\ge0$。则
+\[
+\sum_{n=0}^{\infty}(-1)^{n}\int_{0}^{1}f_{n}(t)\,dt=\int_{0}^{1}\left(\sum_{n=0}^{\infty}(-1)^{n}f_{n}(t)\right)\,dt
+\]
+只要两个和都收敛。
+\end{lemma}
+\begin{proof}
+令 $g_{n}(t)=f_{2n}(t)-f_{2n+1}(t)\ge0$；则所需等式可改写为
+\[
+\sum_{n=0}^{\infty}\int_{0}^{1}g_{n}(t)\,dt=\int_{0}^{1}\left(\sum_{n=0}^{\infty}g_{n}(t)\right)\,dt,
+\]
+这是勒贝格单调收敛定理的一种情形。
+\end{proof}
+
+由引理 1，有
+\begin{align*}
+S_{2}&=\sum_{\ell=1}^{\infty}\frac1{2\ell-1}\int_{0}^{1}\left(\sum_{m=\ell}^{\infty}(-1)^{m-1}t^{m-1}\right)\,dt\\
+&=\sum_{\ell=1}^{\infty}\frac1{2\ell-1}\int_{0}^{1}\frac{(-t)^{\ell-1}}{1+t}\,dt.
+\end{align*}
+由于外和绝对收敛，可自由地与积分交换：
+\begin{align*}
+S_{2}&=\int_{0}^{1}\left(\sum_{\ell=1}^{\infty}\frac1{2\ell-1}\frac{(-t)^{\ell-1}}{1+t}\right)\,dt\\
+&=\int_{0}^{1}\frac1{\sqrt t(1+t)}\left(\sum_{\ell=1}^{\infty}\frac{(-1)^{\ell-1}t^{\ell-1/2}}{2\ell-1}\right)\,dt\\
+&=\int_{0}^{1}\frac1{\sqrt t(1+t)}\arctan(\sqrt t)\,dt\\
+&=\int_{0}^{1}\frac2{1+u^{2}}\arctan u\,du\qquad(u=\sqrt t)\\
+&=\arctan(1)^{2}-\arctan(0)^{2}=\frac{\pi^{2}}{16}.
+\end{align*}
+
+% ===== 原文件 chapters/s2016.tex | Git blob 08ecad71d84cd612e0f7b3522730bb10a9724200 =====
+\chapter{2016 年解答}
+
+第 77 届普特南数学竞赛于 2016 年 12 月 3 日（星期六）举行。
+
+\section*{A--1}\label{sol:2016A1}\qquad{\small（见试题第 \pageref{prob:2016A1} 页）}
+答案为 $j=8$。先假设 $j$ 满足所给条件。对 $p(x)=x^{j}$，有 $p^{(j)}(x)=j!$，故 $j!$ 被 $2016$ 整除。由于 $2016$ 被 $2^{5}$ 整除而 $7!$ 不被整除，推出 $j\ge8$。反之，断言 $j=8$ 有效。确实，设 $p(x)=\sum_{m=0}^{n}a_{m}x^{m}$ 是带整数系数的多项式；则对任何整数 $k$，
+\begin{align*}
+p^{(8)}(k) &= \sum_{m=8}^{n}m(m-1)\cdots(m-7)a_{m}k^{m-8} \\
+&= \sum_{m=8}^{n}\binom{m}{8}8!\,a_{m}k^{m-8}
+\end{align*}
+被 $8!=20\times2016$ 整除，故 $p^{(8)}(k)$ 被 $2016$ 整除。
+
+\noindent\textbf{注：}由同样推理，若把题中 $2016$ 换成一般整数 $N$，则 $j$ 的最小值就是使 $N$ 整除 $j!$ 的最小 $j$。这可从 P\'olya 的观察推出：取值整数的多项式构成由二项式多项式 $\binom{x}{n}$（$n=0,1,\dots$）生成的自由 $\ZZ$-模。该陈述可借助 Bhargava 的\textit{$P$-序}方法推广到在 Dedekind 域的某个子集上求值的多项式；我们不知道这个推广能否适用于本题的类似情形，即考虑那些 $j$ 阶导数在指定子集上取整值的多项式。
+
+\section*{A--2}\label{sol:2016A2}\qquad{\small（见试题第 \pageref{prob:2016A2} 页）}
+答案为 $\frac{3+\sqrt5}{2}$。注意对 $m>n+1$，两个二项式系数都非零，且其比值为
+\begin{align*}
+\binom{m}{n-1}/\binom{m-1}{n} &= \frac{m!n!(m-n-1)!}{(m-1)!(n-1)!(m-n+1)!} \\
+&= \frac{mn}{(m-n+1)(m-n)}.
+\end{align*}
+故条件 $\binom{m}{n-1}>\binom{m-1}{n}$ 等价于 $(m-n+1)(m-n)-mn<0$。这最后一个不等式左边是关于 $m$ 的二次函数，其根为
+\begin{align*}
+\alpha(n) &= \frac{3n-1+\sqrt{5n^{2}-2n+1}}{2}, \\
+\beta(n) &= \frac{3n-1-\sqrt{5n^{2}-2n+1}}{2},
+\end{align*}
+两者都为实数，因为 $5n^{2}-2n+1=4n^{2}+(n-1)^{2}>0$；推出 $m$ 满足所给不等式当且仅当 $\beta(n)<m<\alpha(n)$。（特别注意 $\alpha(n)-\beta(n)=\sqrt{5n^{2}-2n+1}>1$，故 $\beta(n)$ 与 $\alpha(n)$ 之间总存在某个整数 $m$。）
+
+得出结论：$M(n)$ 是严格小于 $\alpha(n)$ 的最大整数，从而 $\alpha(n)-1\le M(n)<\alpha(n)$。现
+\[
+\lim_{n\to\infty}\frac{\alpha(n)}{n} = \lim_{n\to\infty}\frac{3-\frac1n+\sqrt{5-\frac2n+\frac1{n^{2}}}}{2}
+= \frac{3+\sqrt5}{2}
+\]
+且类似地 $\lim_{n\to\infty}\frac{\alpha(n)-1}{n}=\frac{3+\sqrt5}{2}$，故由夹逼定理 $\lim_{n\to\infty}\frac{M(n)}{n}=\frac{3+\sqrt5}{2}$。
+
+\section*{A--3}\label{sol:2016A3}\qquad{\small（见试题第 \pageref{prob:2016A3} 页）}
+所给函数方程，连同把 $x$ 分别换成 $\frac{x-1}{x}$ 与 $\frac{1}{1-x}$ 的同一方程，给出：
+\begin{align*}
+f(x)+f\left(1-\frac1x\right) &= \tan^{-1}(x) \\
+f\left(\frac{x-1}{x}\right)+f\left(\frac{1}{1-x}\right) &= \tan^{-1}\left(\frac{x-1}{x}\right) \\
+f\left(\frac{1}{1-x}\right)+f(x) &= \tan^{-1}\left(\frac{1}{1-x}\right).
+\end{align*}
+把第一、第三两式相加并减去第二式，得：
+\[
+2f(x)=\tan^{-1}(x)+\tan^{-1}\left(\frac{1}{1-x}\right)-\tan^{-1}\left(\frac{x-1}{x}\right).
+\]
+现 $\tan^{-1}(t)+\tan^{-1}(1/t)$ 在 $t>0$ 时等于 $\pi/2$、在 $t<0$ 时等于 $-\pi/2$；推出对 $x\in(0,1)$，
+\begin{align*}
+2(f(x)+f(1-x)) &= \left(\tan^{-1}(x)+\tan^{-1}(1/x)\right)\\
+&\,\, + \left(\tan^{-1}(1-x)+\tan^{-1}\left(\frac{1}{1-x}\right)\right) \\
+&\,\,- \left(\tan^{-1}\left(\frac{x-1}{x}\right)+\tan^{-1}\left(\frac{x}{x-1}\right)\right) \\
+&= \frac{\pi}{2}+\frac{\pi}{2}+\frac{\pi}{2}=\frac{3\pi}{2}.
+\end{align*}
+故
+\[
+4\int_{0}^{1}f(x)\,dx=2\int_{0}^{1}(f(x)+f(1-x))\,dx=\frac{3\pi}{2}
+\]
+最终得 $\int_{0}^{1}f(x)\,dx=\frac{3\pi}{8}$。
+
+\noindent\textbf{注：}一旦得到 $f(x)$ 的公式，也可（颇费些工夫）直接求 $[0,1]$ 上每个求和项的积分，得到同样结果。此法的一个更干净的变体（AoPS 用户 \texttt{henrikjb} 提出）是写
+\[
+\tan^{-1}(x)=\int_{0}^{x}\frac{1}{1+y^{2}}\,dy
+\]
+并对所得的二重积分作变量替换。（译注：原文积分上限误作 $y$，已订正为 $x$。）
+
+\section*{A--4}\label{sol:2016A4}\qquad{\small（见试题第 \pageref{prob:2016A4} 页）}
+最少瓷砖数为 $mn$。为证需要这么多，把方格标号为 $(i,j)$（$1\le i\le2m-1$，$1\le j\le2n-1$），对 $i,j$ 都为奇数的方格着红色；则没有瓷砖能覆盖多于一个红格，而有 $mn$ 个红格。
+
+还需证当 $m,n\ge4$ 时，可用 $mn$ 块瓷砖覆盖任何 $(2m-1)\times(2n-1)$ 的矩形。先注意任何 $2\times(2k-1)$ 矩形（$k\ge3$）可用 $k$ 块瓷砖覆盖：一块第一种，$k-2$ 块第二种，最后一块第一种。故若能用一个 $16$ 块瓷砖的 $7\times7$ 正方形，则一般 $(2m-1)\times(2n-1)$ 矩形可通过把它分解为左下角的 $7\times7$ 正方形、正方形右侧的 $m-4$ 个 $2\times7$ 矩形、以及上方的 $n-4$ 个 $(2m-1)\times2$ 矩形来覆盖，分别铺满各矩形，共 $16+4(m-4)+m(n-4)=mn$ 块瓷砖。
+
+为覆盖 $7\times7$ 正方形，注意铺法必含 $15$ 块第一种与 $1$ 块第二种瓷砖，且任何 $2\times3$ 矩形可用 $2$ 块第一种瓷砖覆盖。故可构造合适的覆盖：用八个 $2\times3$ 矩形覆盖除中心正方形外的全部，并使中心正方形能连到一个这样的矩形、得到一个可由两块瓷砖覆盖的形状。（下面给出这样覆盖的一个例子，为视觉清晰保留了剩余的 $2\times3$ 矩形不变。许多其他解也是可行的。）
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+  % 七个「原样保留」的 2x3 矩形
+  \fill[structurecolor!8] (0,0) rectangle (3,2);
+  \fill[structurecolor!8] (3,0) rectangle (5,3);
+  \fill[structurecolor!8] (5,0) rectangle (7,3);
+  \fill[structurecolor!8] (0,2) rectangle (3,4);
+  \fill[structurecolor!8] (0,4) rectangle (2,7);
+  \fill[structurecolor!8] (4,3) rectangle (7,5);
+  \fill[structurecolor!8] (4,5) rectangle (7,7);
+  % 合并区域的两块瓷砖：S 型四格 + L 型三格
+  \fill[structurecolor!30] (2,4) rectangle (3,6);
+  \fill[structurecolor!30] (3,3) rectangle (4,5);
+  \fill[structurecolor!50] (3,5) rectangle (4,6);
+  \fill[structurecolor!50] (2,6) rectangle (4,7);
+  % 1x1 网格
+  \draw[figthin,structurecolor!35] (0,0) grid (7,7);
+  % 外框
+  \draw[figthick] (0,0) rectangle (7,7);
+  % 各矩形分界线
+  \draw[figline] (0,2) -- (3,2);
+  \draw[figline] (3,0) -- (3,4);
+  \draw[figline] (5,0) -- (5,3);
+  \draw[figline] (3,3) -- (7,3);
+  \draw[figline] (0,4) -- (3,4);
+  \draw[figline] (2,4) -- (2,7);
+  \draw[figline] (4,3) -- (4,7);
+  \draw[figline] (4,5) -- (7,5);
+  % 合并区域内两瓷砖的分界（虚线）
+  \draw[figdash,thick] (2,6) -- (3,6) -- (3,5) -- (4,5);
+  % 中心格标记
+  \draw[draw=red!75,line width=1pt] (3.12,3.12) -- (3.88,3.88);
+  \draw[draw=red!75,line width=1pt] (3.88,3.12) -- (3.12,3.88);
+  \node[anchor=north west,font=\scriptsize,red!75] at (4.05,3.9) {中心格};
+\end{tikzpicture}
+\end{center}
+
+\section*{A--5}\label{sol:2016A5}\qquad{\small（见试题第 \pageref{prob:2016A5} 页）}
+\noindent\textbf{解法一：}对 $s\in G$ 与正整数 $r$，把 $s$ 的\textit{长为 $r$ 的表示}定义为序列 $m_{1},n_{1},\dots,m_{r},n_{r}\in\{-1,1\}$，使
+\[
+s=g^{m_{1}}h^{n_{1}}\cdots g^{m_{r}}h^{n_{r}}.
+\]
+先验证每个 $s\in G$ 至少具有某个长度的表示；这等价于说可表示元素之集 $S$ 等于 $G$。由于 $S$ 在群运算下封闭且 $G$ 有限，$S$ 在取逆下也封闭且含单位元；即 $S$ 是 $G$ 的子群。特别地，$S$ 不仅含 $gh$，还含其逆 $h^{-1}g^{-1}$；由于 $S$ 也含 $g^{-1}h$，推出 $S$ 含 $g^{-2}$。由于 $g$ 在 $G$ 中为奇阶，$g^{-2}$ 也是含 $g$ 的循环子群的一个生成元；推出 $g\in S$，从而 $h\in S$。由于假设 $g,h$ 生成 $G$，现得出结论 $S=G$，正如所断言。
+
+为完成证明，现须验证对每个 $s\in G$，$s$ 的表示的最小可能长度不能超过 $|G|$。反设不然，设
+\[
+s=g^{m_{1}}h^{n_{1}}\cdots g^{m_{r}}h^{n_{r}}
+\]
+是最小可能长度的表示。令
+\[
+s_{i}=g^{m_{1}}h^{n_{1}}\cdots g^{m_{i}}h^{n_{i}}\qquad(i=0,\dots,r-1),
+\]
+其中 $s_{0}$ 解释为 $e$；由假设 $r>|G|$，由鸽巢原理必存在指标 $0\le i<j\le r-1$ 使 $s_{i}=s_{j}$。则
+\[
+s=g^{m_{1}}h^{n_{1}}\cdots g^{m_{i}}h^{n_{i}}g^{m_{j+1}}h^{n_{j+1}}\cdots g^{m_{r}}h^{n_{r}}
+\]
+是 $s$ 的另一个长度严格小于 $r$ 的表示，矛盾。
+
+\noindent\textbf{重述：}注意元素 $gh,\,gh^{-1},\,g^{-1}h,\,g^{-1}h^{-1}$ 生成 $gh(g^{-1}h)^{-1}=g^{2}$、从而生成全部 $G$（再次利用 $g$ 有奇阶的假设）。构造集合 $G$ 上的 Cayley 有向图，即当 $s_{2}=s_{1}*$（$*\in\{gh,gh^{-1},g^{-1}h,g^{-1}h^{-1}\}$）时从 $s_{1}$ 到 $s_{2}$ 连边的有向图。由于 $G$ 有限，此有向图强连通：从任一顶点到任何其他顶点至少存在一条路径（沿正确方向走所有边）。最短这样的路径不能重复任何顶点（起点与终点重合时除外），故长度至多为 $|G|$。
+
+\noindent\textbf{解法二：}对正整数 $r$，设 $S_{r}$ 是 $G$ 中具有长度至多 $r$ 的表示的元素之集（术语同第一解）；显然 $S_{r}\subseteq S_{r+1}$。我们将证明：除非 $S_{r}=G$，否则 $S_{r}\ne S_{r+1}$；这将推出对 $r$ 归纳有 $\#S_{r}\ge\min\{r,|G|\}$，从而对某个 $r\le|G|$ 有 $S_{r}=G$。
+
+假设 $S_{r}=S_{r+1}$。则映射 $s\mapsto sgh$ 定义了一个单射 $S_{r}\to S_{r+1}=S_{r}$，故 $S_{r}$ 在右乘 $gh$ 下封闭。同理，$S_{r}$ 在右乘 $gh^{-1},\,g^{-1}h,\,g^{-1}h^{-1}$ 中的每个下封闭。由于如第一解 $gh,\,gh^{-1},\,g^{-1}h,\,g^{-1}h^{-1}$ 生成 $G$，推出 $S_{r}=G$，正如所断言。
+
+\noindent\textbf{注：}对 $g$ 阶数的条件用来排除如下情形：$G$ 含一个（必为正规的）指数 $2$ 子群 $H$，它不含 $g$ 或 $h$；此时所有指定形式的乘积都属于 $H$。另一方面，若假设 $g$ 与 $h$ 都有奇阶，则可说得多一点：存在某个满足 $1\le r\le|G|$ 的正整数 $r$，使 $G$ 的每个元素都有长度恰为 $r$ 的表示。（即给定 $r$ 的这类元素集合大小严格递增，直到它在右乘 $gh(g^{-1}h)^{-1}=g^{2}$ 与 $gh(gh^{-1})^{-1}=gh^{2}g^{-1}$ 下都稳定；而当前提下这些生成 $G$。）
+
+\section*{A--6}\label{sol:2016A6}\qquad{\small（见试题第 \pageref{prob:2016A6} 页）}
+我们证明 $C$ 的最小值是 $5/6$。
+
+\noindent\textbf{解法一：}（基于 Daniel Kane 的建议）先把问题化归到 $P$ 在 $[0,1]$ 上非负且 $P(0)=0$ 的情形。为做到此化归，假设给定的 $C$ 对这样的 $P$ 满足不等式。对一般的 $P$，把区间 $[0,1]$ 在 $P$ 的根处分成子区间 $I_{1},\dots,I_{k}$。记 $\ell(I_{i})$ 为区间 $I_{i}$ 的长度；由于每个区间被 $P$ 的一个根界住，可作线性换元看出
+\[
+\int_{I_{i}}|P(x)|\,dx\le C\,\ell(I_{i})\max_{x\in I_{i}}|P(x)|\qquad(i=1,\dots,k).
+\]
+对 $i$ 求和即得所求不等式。
+
+现假设 $P$ 在 $[0,1]$ 上取非负值，$P(0)=0$，且 $\max_{x\in[0,1]}P(x)=1$。写 $P(x)=ax^{3}+bx^{2}+cx$（$a,b,c\in\RR$）；则
+\begin{align*}
+\int_{0}^{1}P(x)\,dx &= \frac14a+\frac13b+\frac12c \\
+&= \frac23\left(\frac18a+\frac14b+\frac12c\right)+\frac16(a+b+c) \\
+&= \frac23P\left(\frac12\right)+\frac16P(1) \\
+&\le \frac23+\frac16=\frac56.
+\end{align*}
+因此原所断不等式对 $C=5/6$ 成立。为证此值最优，只需给出一个如上、满足 $\int_{0}^{1}P(x)\,dx=5/6$ 的多项式 $P$；我们将验证
+\[
+P(x)=4x^{3}-8x^{2}+5x
+\]
+具有此性质。显然 $\int_{0}^{1}P(x)\,dx=5/6$。由于 $P'(x)=(2x-1)(6x-5)$ 且
+\[
+P(0)=0,\ P\left(\frac12\right)=1,\ P\left(\frac56\right)=\frac{25}{27},\ P(1)=1,
+\]
+推出 $P$ 从 $x=0$ 处的 $0$ 增到 $x=1/2$ 处的 $1$，然后降到 $x=5/6$ 处的正值，再增到 $x=1$ 处的 $1$。故 $P$ 具有所需形式。
+
+\noindent\textbf{注：}下面是前一解的一些概念性动机。设 $V$ 是次数至多 $3$、在 $0$ 处取零的多项式之集，视为 $\RR$ 上的三维向量空间。设 $S$ 是 $V$ 中满足对所有 $x\in[0,1]$ 有 $0\le P(x)\le1$ 的多项式 $P(x)$ 构成的子集；此集凸且紧。于是可把最小的 $C$ 算作 $\int_{0}^{1}P(x)\,dx$ 在 $S$ 上的最大值，前提是最大值对某个次数恰为 $3$ 的多项式达到。（注意任何极值多项式必满足 $\max_{x\in[0,1]}P(x)=1$，否则可把它乘以某个常数 $c>1$ 以增大 $\int_{0}^{1}P(x)\,dx$。）
+
+设 $f:V\to\RR$ 是把 $P(x)$ 映到 $\int_{0}^{1}P(x)\,dx$ 的函数。此函数是线性的，故可轻易刻画它在 $S$ 上的极值：恰有 $f$ 的两个等值面是 $S$ 的支撑平面，而这两个平面与 $S$ 的交分别给出最小值与最大值。显然唯一的最小值由零多项式达到，这解释了其中一个平面。
+
+故只需给出一个多项式 $P(x)\in S$，使 $f$ 过 $P$ 的等值平面是 $S$ 的支撑平面。解中所作的计算，正是通过在约束 $P(1/2)\le1$ 与 $P(1)\le1$ 之间插值，验证
+\[
+P(x)=4x^{3}-8x^{2}+5x
+\]
+具有此性质。
+
+剩下的是如何正确猜出最优多项式。若假设它同时在 $x=1$ 与区间内部某点处取到极值，则它必形如 $P(x)=1+(x-1)(cx-1)^{2}$（$c>0$）；插值性质随即唯一确定 $c$。（译注：原文此句作``at an interval value of the disc''，语义不明，译文按``区间内部某点''处理。）
+
+\noindent\textbf{解法二：}（James Merryfield 给出）如第一解，可假设 $P$ 在 $[0,1]$ 上非负且 $P(0)=0$。由于 $P$ 次数至多 $3$，近似积分 $\int_{0}^{1}P(x)\,dx$ 的 Simpson 公式是精确的：
+\[
+\int_{0}^{1}P(x)\,dx=\frac16\left(P(0)+4P\left(\frac12\right)+P(1)\right).
+\]
+这立即给出对 $C=5/6$ 的所断不等式。再次如第一解，得到说明此值最优的例子。
+
+\section*{B--1}\label{sol:2016B1}\qquad{\small（见试题第 \pageref{prob:2016B1} 页）}
+注意函数 $e^{x}-x$ 对 $x>0$ 严格递增（因其导数为 $e^{x}-1$，而 $e^{x}$ 严格递增所以为正），且它在 $0$ 处值为 $1$。对 $n$ 归纳可见所有 $n$ 有 $x_{n}>0$。
+
+对定义 $x_{n+1}$ 的方程两边取指数，得表达式
+\[
+x_{n}=e^{x_{n}}-e^{x_{n+1}}.
+\]
+反复用此方程获得关于序列 $\{x_{n}\}$ 的越来越精确的信息。
+\begin{itemize}
+\item 由于 $x_{n}>0$，有 $e^{x_{n}}>e^{x_{n+1}}$，故 $x_{n}>x_{n+1}$。
+\item 由于序列 $\{x_{n}\}$ 递减且被 $0$ 从下方界定，它收敛到某个极限 $L$。
+\item 在方程中取极限得 $L=e^{L}-e^{L}$，故 $L=0$。
+\item 由于 $L=0$，序列 $\{e^{x_{n}}\}$ 收敛到 $1$。
+\end{itemize}
+
+现有一个裂项和：
+\begin{align*}
+x_{0}+\cdots+x_{n} &= (e^{x_{0}}-e^{x_{1}})+\cdots+(e^{x_{n}}-e^{x_{n+1}}) \\
+&= e^{x_{0}}-e^{x_{n+1}}=e-e^{x_{n+1}}.
+\end{align*}
+取极限可见和 $x_{0}+x_{1}+\cdots$ 收敛到 $e-1$。
+
+\section*{B--2}\label{sol:2016B2}\qquad{\small（见试题第 \pageref{prob:2016B2} 页）}
+我们证明对 $\alpha=\frac34$、$\beta=\frac43$ 极限存在。
+
+对任何给定正整数 $n$，比任何其他完全平方数更接近 $n^{2}$ 的整数是区间 $[n^{2}-n-1,n^{2}+n]$ 中的那些。此区间中近平方整数的个数为 $1+\lfloor\sqrt{n-1}\rfloor+\lfloor\sqrt{n}\rfloor$。粗略地说，这意味着
+\[
+S(N)\sim\int_{0}^{\sqrt{N}}2\sqrt{x}\,dx=\frac43N^{3/4}.
+\]
+为使其精确，用界 $x-1\le\lfloor x\rfloor\le x$ 以及 $\sqrt{x}$ 的积分上、下黎曼和估计，推导 $S(N)$ 的上、下界：
+\begin{align*}
+S(N)&\ge\sum_{n=1}^{\lfloor\sqrt{N}\rfloor-1}(2\sqrt{n-1}-1)\\
+&\ge\int_{0}^{\lfloor\sqrt{N}\rfloor-2}2\sqrt{x}\,dx-\sqrt{N}\\
+&\ge\frac43(\sqrt{N}-3)^{3/2}-\sqrt{N}
+\end{align*}
+\begin{align*}
+S(N)&\le\sum_{n=1}^{\lceil\sqrt{N}\rceil}(2\sqrt{n}+1)\\
+&\le\int_{0}^{\lceil\sqrt{N}\rceil+1}2\sqrt{x}\,dx+\sqrt{N}+1\\
+&\le\frac43(\sqrt{N}+2)^{3/2}+\sqrt{N}+1.
+\end{align*}
+
+\noindent\textbf{注：}John Rickert 指出，当 $N=n^{4}$ 时，可把前面的估计转成精确计算，得到公式
+\[
+S(N)=\frac43\left(n^{3}+\frac n2\right)=\frac43N^{3/4}+\frac23N^{1/4}.
+\]
+对一般 $N$，可用估计
+\begin{align*}
+\frac43(N-1)^{3/4}+\frac23(N-1)^{1/4}
+&\le S(\lfloor N^{1/4}\rfloor^{4})\le S(N)\\
+&\le S(\lceil N^{1/4}\rceil^{4})\le\frac43(N+1)^{3/4}+\frac23(N+1)^{1/4}
+\end{align*}
+得到所求极限。
+
+\section*{B--3}\label{sol:2016B3}\qquad{\small（见试题第 \pageref{prob:2016B3} 页）}
+由于 $S$ 有限，可选取 $S$ 中三点 $A,B,C$ 使三角形 $ABC$ 的面积最大。设 $A',B',C'$ 是平面中使 $A,B,C$ 分别是线段 $B'C',C'A',A'B'$ 中点的点；三角形 $A'B'C'$ 与 $ABC$ 相似、边长两倍，故其面积是 $ABC$ 的四倍，从而不大于 $4$。
+
+我们断言此三角形具有所需效果；即 $S$ 的每个点 $P$ 都含于三角形 $A'B'C'$ 内。（严格说，题目要求面积恰为 $4$ 的三角形，$A'B'C'$ 未必满足，但这可由位似变换放大平凡解决。）为证此事，注意由于三角形 $PBC$ 的面积不大于 $ABC$ 的面积，$P$ 必落在以 $B'C'$ 为边、含 $B$ 与 $C$ 的半平面内。类似地，$P$ 必落在以 $C'A'$ 为边、含 $C$ 与 $A$ 的半平面内，以及以 $A'B'$ 为边、含 $A$ 与 $B$ 的半平面内。这三个半平面的交恰是三角形 $A'B'C'$ 围成的区域，断言得证。
+
+\section*{B--4}\label{sol:2016B4}\qquad{\small（见试题第 \pageref{prob:2016B4} 页）}
+期望值等于
+\[
+\frac{(2n)!}{4^{n}n!}.
+\]
+\noindent\textbf{解法一：}把 $\det(A-A^{t})$ 写成对 $\{1,\dots,2n\}$ 的置换 $\sigma$ 的乘积
+\[
+\sgn(\sigma)\prod_{i=1}^{2n}(A-A^{t})_{i\sigma(i)}
+= \sgn(\sigma)\prod_{i=1}^{2n}(A_{i\sigma(i)}-A_{\sigma(i)i})
+\]
+之和；则行列式的期望值是这些乘积的期望值 $E_{\sigma}$ 对 $\sigma$ 的和。
+
+注意若把 $\{1,\dots,2n\}$ 分成 $\sigma$ 作用下的轨道，再相应地把乘积的因子分组，则 $A$ 的每个元素出现在至多一个这样的因子中；故这些因子是独立随机变量。这意味着可把 $E_{\sigma}$ 算作各因子期望值之积。
+
+显然大小为 $1$ 的任何轨道给出零乘积，故对应因子的期望值为零。对大小 $m\ge3$ 的轨道，对应因子含 $2m$ 个不同矩阵元素，故仍可把该因子的期望值算作各单项 $A_{i\sigma(i)}-A_{\sigma(i)i}$ 的期望值之积。然而这个项的分布关于 $0$ 对称，故其期望值为 $0$。
+
+得出结论：除非 $\sigma$ 以 $n$ 个大小为 $2$ 的轨道作用，否则 $E_{\sigma}=0$。为计算此情形的 $E_{\sigma}$，不失一般性假设 $\sigma$ 的轨道为 $\{1,2\},\dots,\{2n-1,2n\}$；注意 $\sgn(\sigma)=(-1)^{n}$。则 $E_{\sigma}$ 是 $\prod_{i=1}^{n}-(A_{(2i-1)2i}-A_{2i(2i-1)})^{2}$ 的期望值，它是 $(-1)^{n}$ 乘以 $(A_{12}-A_{21})^{2}$ 的期望值的 $n$ 次幂。由于 $A_{12}-A_{21}$ 以概率 $\frac14,\frac12,\frac14$ 取值 $-1,0,1$，其平方以概率 $\frac12,\frac12$ 取值 $0,1$；得出结论
+\[
+E_{\sigma}=2^{-n}.
+\]
+这种形式的置换 $\sigma$ 对应把 $\{1,\dots,2n\}$ 分成 $n$ 个大小为 $2$ 的集合的无序划分，故有
+\[
+\frac{(2n)!}{n!(2!)^{n}}
+\]
+个这样的置换。综合起来即得所断结果。
+
+\noindent\textbf{解法二：}（Manjul Bhargava 给出）注意矩阵 $A-A^{t}$ 是反对称的：
+\[
+(A-A^{t})^{t}=A^{t}-A=-(A-A^{t}).
+\]
+$2n\times2n$ 反对称矩阵 $M$ 的行列式是 $M$ 的\textit{普法夫行列式}（Pfaffian）的平方，后者是 $M$ 元素上的 $n$ 次多项式，定义如下。把 $\{1,\ldots,2n\}$ 的\textit{完美匹配}定义为 $n$ 个两两不交对换之积的置换。则 $M$ 的 Pfaffian 为
+\begin{equation}\label{pfaffeq}
+\sum_{\alpha}\sgn(\alpha)M_{i_{1},j_{1}}\cdots M_{i_{n},j_{n}}
+\end{equation}
+其中和跑遍完美匹配 $\alpha=(i_{1},j_{1})\cdots(i_{n},j_{n})$，$\sgn(\alpha)$ 表示置换
+$\begin{pmatrix}1&2&3&4&\cdots&(2n-1)&2n\\i_{1}&j_{1}&i_{2}&j_{2}&\cdots&i_{n}&j_{n}\end{pmatrix}$
+的符号。则 $M$ 的行列式是 \eqref{pfaffeq} 的平方，即
+\begin{equation}\label{deteq}\det(M)=\sum_{\alpha,\beta}\sgn(\alpha)\sgn(\beta)M_{i_{1},j_{1}}\cdots M_{i_{n},j_{n}}M_{i'_{1},j'_{1}}\cdots M_{i'_{n},j'_{n}}
+\end{equation}
+其中和现在跑遍完美匹配的有序对 $(\alpha=(i_{1},j_{1})\cdots(i_{n},j_{n}),\,\beta=(i'_{1},j'_{1})\cdots(i'_{n},j'_{n}))$。
+
+取 $M=A-A^{t}$，使 $M_{ij}=A_{ij}-A_{ji}$，欲求 \eqref{deteq} 的期望值；这又等于 \eqref{deteq} 中各求和项期望值之和。注意每个 $i<j$ 的 $M_{ij}$ 是独立随机变量，分别以概率 $\frac14,\frac12,\frac14$ 取值 $-1,0,1$。
+
+先考虑 \eqref{deteq} 中 $\alpha\ne\beta$ 的求和项。则某个因子 $M_{ij}$ 以指数 $1$ 出现；由于 $M_{ij}$ 的分布关于 $0$ 对称，任何这样的求和项期望值为 $0$。
+
+再考虑 \eqref{deteq} 中 $\alpha=\beta$ 的求和项。此求和项是形如 $M_{ij}^{2}$ 的不同因子之积；由 $M_{ij}$ 的分布可见，这些项的每个期望值为 $1/2^{n}$。
+
+由于完美匹配 $\alpha$ 的总数为 $(2n)!/(2^{n}n!)$，\eqref{deteq} 的期望值因此为 $(2n)!/(2^{n}n!)\cdot1/2^{n}=(2n)!/(4^{n}n!)$，正是所求。
+
+\section*{B--5}\label{sol:2016B5}\qquad{\small（见试题第 \pageref{prob:2016B5} 页）}
+显然对任何 $c>0$，函数 $f(x)=x^{c}$ 具有所需性质；我们将证明反过来，任何具有所需性质的函数对某个 $c$ 都有此形式。
+
+定义函数 $g:(0,\infty)\to(0,\infty)$ 为 $g(x)=\log f(e^{x})$；此函数具有如下性质：若 $x,y\in(0,\infty)$ 且 $2x\le y\le3x$，则 $2g(x)\le g(y)\le3g(x)$。只需证存在 $c>0$ 使对所有 $x>0$ 有 $g(x)=cx$。
+
+类似地，定义函数 $h:\RR\to\RR$ 为 $h(x)=\log g(e^{x})$；此函数具有如下性质：若 $x,y\in\RR$ 且 $x+\log2\le y\le x+\log3$，则 $h(x)+\log2\le h(y)\le h(x)+\log3$。只需证存在 $c>0$ 使对所有 $x\in\RR$ 有 $h(x)=x+c$（则对所有 $x>0$ 有 $g(x)=e^{c}x$）。
+
+通过交换 $x,y$ 的角色，可把 $h$ 的条件重述为：若 $x-\log3\le y\le x-\log2$，则 $h(x)-\log3\le h(y)\le h(x)-\log2$。这给出如下陈述中 $a+b=0,1$ 的情形，我们将对 $a+b$ 归纳确立整个陈述：对任何非负整数 $a,b$，对所有满足
+\[
+x+a\log2-b\log3\le y\le x+a\log3-b\log2
+\]
+的 $x,y\in\RR$，有
+\[
+h(x)+a\log2-b\log3\le h(y)\le h(x)+a\log3-b\log2.
+\]
+为此，假设 $a+b>0$ 且已断言对所有更小的 $a+b$ 成立。特别地，要么 $a>0$ 要么 $b>0$；两情形类似，只处理第一种。定义函数
+\[
+j(t)=\frac{(a+b-1)t-b(\log2+\log3)}{a+b},
+\]
+使
+\begin{gather*}
+j(a\log2-b\log3)=(a-1)\log2-b\log3,\\
+j(a\log3-b\log2)=(a-1)\log3-b\log2.
+\end{gather*}
+对 $t\in[a\log2-b\log3,a\log3-b\log2]$ 与 $y=x+t$，有 $\log2\le t-j(t)\le\log3$，从而
+\begin{gather*}
+(a-1)\log2-b\log3\le h(x+j(t))-h(x)\le(a-1)\log3-b\log2,\\
+\log2\le h(y)-h(x+j(t))\le\log3;
+\end{gather*}
+归纳完成。
+
+现固定满足 $x\le y$ 的两值 $x,y\in\RR$。由于 $\log2$ 与 $\log3$ 在 $\QQ$ 上线性无关，$\log3/\log2$ 的非负整数倍数的小数部分在 $[0,1)$ 中稠密。（此结果归功于 Kronecker；Weyl 的更强结果证明小数部分在 $[0,1)$ 中均匀分布。）特别地，对任何 $\epsilon>0$ 与任何 $N>0$，可找到整数 $a,b>N$ 使
+\[
+y-x<a\log3-b\log2<y-x+\epsilon.
+\]
+由写
+\begin{align*}
+a\log2-b\log3&= \frac{\log2}{\log3}(a\log3-b\log2)\\
+&\,\,-b\frac{(\log3)^{2}-(\log2)^{2}}{\log3},
+\end{align*}
+可见此量当 $N\to\infty$ 时趋于 $-\infty$；特别地，对足够大的 $N$ 有 $a\log2-b\log3<y-x$。于是有 $h(y)\le h(x)+a\log3-b\log2<y-x+\epsilon$；由于 $\epsilon>0$ 任意，推出 $h(y)-h(x)\le y-x$。类似论证表明 $h(y)-h(x)\ge y-x$；推出 $h(y)-h(x)=y-x$，即等价地 $h(y)-y=h(x)-x$。换言之，函数 $x\mapsto h(x)-x$ 是常数，正如所求。
+
+\section*{B--6}\label{sol:2016B6}\qquad{\small（见试题第 \pageref{prob:2016B6} 页）}
+设 $S$ 表示所求的和。我们将证明 $S=1$。
+
+\noindent\textbf{解法一：}写
+\[
+\sum_{n=0}^{\infty}\frac{1}{k2^{n}+1}=\frac{1}{k+1}+\sum_{n=1}^{\infty}\frac{1}{k2^{n}+1};
+\]
+则可写 $S=S_{1}+S_{2}$，其中
+\begin{align*}
+S_{1}&=\sum_{k=1}^{\infty}\frac{(-1)^{k-1}}{k(k+1)},\\
+S_{2}&=\sum_{k=1}^{\infty}\frac{(-1)^{k-1}}{k}\sum_{n=1}^{\infty}\frac{1}{k2^{n}+1}.
+\end{align*}
+重排有效，因为 $S_{1}$ 与 $S_{2}$ 都对 $k$ 绝对收敛，与 $\sum1/k^{2}$ 比较即可。
+
+为计算 $S_{1}$，注意
+\begin{align*}
+\sum_{k=1}^{N}\frac{(-1)^{k-1}}{k(k+1)} &= \sum_{k=1}^{N}(-1)^{k-1}\left(\frac1k-\frac1{k+1}\right) \\
+&= -1+\frac{(-1)^{N}}{N+1}+2\sum_{k=1}^{N}\frac{(-1)^{k-1}}{k}
+\end{align*}
+当 $N\to\infty$ 时收敛到 $2\ln2-1$，故 $S_{1}=2\ln2-1$。
+
+为计算 $S_{2}$，把 $\frac{1}{k2^{n}+1}=\frac{1}{k2^{n}}\cdot\frac{1}{1+1/(k2^{n})}$ 写成几何级数 $\sum_{m=0}^{\infty}\frac{(-1)^{m}}{k^{m+1}2^{mn+n}}$，故
+\[
+S_{2}=\sum_{k=1}^{\infty}\sum_{n=1}^{\infty}\sum_{m=0}^{\infty}\frac{(-1)^{k+m-1}}{k^{m+2}2^{mn+n}}.
+\]
+（译注：原文作``对 $k=0$ 不收敛''，显系笔误，已订正。此步需 $n\ge1$；否则当 $n=0$、$k=1$ 时几何级数不收敛。）现注意这个三重和绝对收敛：有
+\begin{align*}
+\sum_{m=0}^{\infty}\frac{1}{k^{m+2}2^{mn+n}}&=\frac{1}{k^{2}2^{n}}\cdot\frac{1}{1-\frac{1}{k2^{n}}}\\
+&=\frac{1}{k(k2^{n}-1)}\le\frac{1}{k^{2}2^{n-1}}
+\end{align*}
+故
+\begin{align*}
+\sum_{k=1}^{\infty}\sum_{n=1}^{\infty}\sum_{m=0}^{\infty}\frac{1}{k^{m+2}2^{mn+n}}&\le
+\sum_{k=1}^{\infty}\sum_{n=1}^{\infty}\frac{1}{k^{2}2^{n-1}}\\
+&=\sum_{k=1}^{\infty}\frac2{k^{2}}<\infty.
+\end{align*}
+
+故可重排和得
+\[
+S_{2}=\sum_{m=0}^{\infty}(-1)^{m}\left(\sum_{n=1}^{\infty}\frac{1}{2^{mn+n}}\right)\left(\sum_{k=1}^{\infty}\frac{(-1)^{k-1}}{k^{m+2}}\right).
+\]
+对 $n$ 的和是几何级数
+\[
+\frac{1}{2^{m+1}\left(1-\frac1{2^{m+1}}\right)}=\frac{1}{2^{m+1}-1}.
+\]
+若把对 $k$ 的和写为 $S_{3}$，注意
+\[
+\sum_{k=1}^{\infty}\frac{1}{k^{m+2}}=S_{3}+2\sum_{k=1}^{\infty}\frac{1}{(2k)^{m+2}}
+=S_{3}+\frac{1}{2^{m+1}}\sum_{k=1}^{\infty}\frac{1}{k^{m+2}}
+\]
+（其中第一个等号可重排，因为所有级数绝对收敛），故
+\[
+S_{3}=\left(1-\frac{1}{2^{m+1}}\right)\sum_{k=1}^{\infty}\frac{1}{k^{m+2}}.
+\]
+由此
+\begin{align*}
+S_{2}&=\sum_{m=0}^{\infty}\frac{(-1)^{m}}{2^{m+1}}\sum_{k=1}^{\infty}\frac{1}{k^{m+2}}\\
+&=\sum_{k=1}^{\infty}\frac{1}{2k^{2}}\sum_{m=0}^{\infty}\left(-\frac1{2k}\right)^{m}\\
+&=\sum_{k=1}^{\infty}\frac{1}{k(2k+1)}\\
+&=2\sum_{k=1}^{\infty}\left(\frac{1}{2k}-\frac{1}{2k+1}\right)=2(1-\ln2).
+\end{align*}
+最后有 $S=S_{1}+S_{2}=1$。
+
+\noindent\textbf{解法二：}（Tewodros Amdeberhan 给出）由于对任何 $t\ge1$ 有 $\int_{0}^{1}x^{t}\,dx=\frac1{1+t}$，也有
+\[
+S=\sum_{k=1}^{\infty}\sum_{n=0}^{\infty}\frac{(-1)^{k-1}}{k}\int_{0}^{1}x^{k2^{n}}\,dx.
+\]
+再次由绝对收敛，可自由交换积分与和：
+\begin{align*}
+S&=\int_{0}^{1}dx\,\sum_{n=0}^{\infty}\sum_{k=1}^{\infty}\frac{(-1)^{k-1}}{k}x^{k2^{n}}\\
+&=\int_{0}^{1}dx\,\sum_{n=0}^{\infty}\log(1+x^{2^{n}}).
+\end{align*}
+由非负整数二进制展开的唯一性，有形式幂级数恒等式
+\[
+\frac{1}{1-x}=\prod_{n=0}^{\infty}(1+x^{2^{n}});
+\]
+此乘积对 $0\le x<1$ 绝对收敛。于是有
+\begin{align*}
+S&=-\int_{0}^{1}\log(1-x)\,dx\\
+&=\left((1-x)\log(1-x)-(1-x)\right)_{0}^{1}=1.
+\end{align*}
+
+\noindent\textbf{解法三：}（Serin Hong 给出）再次用绝对收敛，可写
+\[
+S=\sum_{m=2}^{\infty}\frac1m\sum_{k}\frac{(-1)^{k-1}}{k}
+\]
+其中 $k$ 跑遍使 $m=k2^{n}+1$（对某个 $n$）的所有正整数。若写 $e$ 为 $m-1$ 的 $2$-进赋值、$j=(m-1)2^{-e}$ 为 $m-1$ 的奇数部分，则 $k$ 的值为 $j2^{i}$（$i=0,\dots,e$）。内和于是可算为
+\[
+\frac1j-\sum_{i=1}^{e}\frac1{2^{i}j}=\frac1{2^{e}j}=\frac1{m-1}.
+\]
+于是有
+\[
+S=\sum_{m=2}^{\infty}\frac1{m(m-1)}=\sum_{m=2}^{\infty}\left(\frac1{m-1}-\frac1m\right)=1.
+\]
+
+\noindent\textbf{解法四：}（Liang Xiao 给出）设 $S_{0}$ 与 $S_{1}$ 分别为和 $\sum_{k}\frac1k\sum_{n=0}^{\infty}\frac1{k2^{n}+1}$（$k$ 分别跑遍所有奇数与所有偶数正整数），使
+\[
+S=S_{0}-S_{1}.
+\]
+在 $S_{1}$ 中可写 $k=2\ell$ 得
+\begin{align*}
+S_{1}&=\sum_{\ell=1}^{\infty}\frac1{2\ell}\sum_{n=0}^{\infty}\frac1{\ell2^{n+1}+1}\\
+&=\frac12(S_{0}+S_{1})-\sum_{\ell=1}^{\infty}\frac1{2\ell(\ell+1)}\\
+&=\frac12(S_{0}+S_{1})-\frac12
+\end{align*}
+因为最后一个和裂项相消；这立即给出 $S=1$。
+
+% ===== 原文件 chapters/s2017.tex | Git blob 45328a569770d4372a9e852cfebc26ee19fe5279 =====
+\chapter{2017 年解答}
+
+第 78 届普特南数学竞赛于 2017 年 12 月 2 日（星期六）举行。
+
+\section*{A--1}\label{sol:2017A1}\qquad{\small（见试题第 \pageref{prob:2017A1} 页）}
+我们断言 $S$ 之外的正整数是 $1$ 与所有 $5$ 的倍数。若 $S$ 由所有其他自然数构成，则 $S$ 满足所给条件：注意不在 $S$ 中的唯一完全平方数是 $1$ 与形如 $(5k)^{2}$（$k$ 为正整数）的数，容易推出 (b) 与 (c) 都成立。
+
+现假设 $T$ 是满足 (a),(b),(c) 的另一个正整数集。注意由 (b) 与 (c)，若 $n\in T$ 则 $n+5\in T$，故 $T$ 满足如下性质：
+\begin{itemize}
+\item[(d)] 若 $n\in T$，则对所有 $k\ge0$ 有 $n+5k\in T$。
+\end{itemize}
+则下列元素必在 $T$ 中，各蕴含关系用条件 (b) 到 (d) 标注：
+\begin{gather*}
+2 \stackrel{c}{\Rightarrow} 49 \stackrel{c}{\Rightarrow} 54^{2} \stackrel{d}{\Rightarrow} 56^{2} \stackrel{b}{\Rightarrow} 56 \stackrel{d}{\Rightarrow} 121 \stackrel{b}{\Rightarrow} 11\\
+11 \stackrel{d}{\Rightarrow} 16 \stackrel{b}{\Rightarrow} 4 \stackrel{d}{\Rightarrow} 9 \stackrel{b}{\Rightarrow} 3\\
+16 \stackrel{d}{\Rightarrow} 36 \stackrel{b}{\Rightarrow} 6
+\end{gather*}
+由于 $2,3,4,6\in T$，由 (d) 有 $S\subseteq T$，故 $S$ 是最小的。
+
+\section*{A--2}\label{sol:2017A2}\qquad{\small（见试题第 \pageref{prob:2017A2} 页）}
+\noindent\textbf{解法一：}定义 $P_{0}(x)=1$，$P_{1}(x)=x$，$P_{n}(x)=xP_{n-1}(x)-P_{n-2}(x)$。我们断言对所有 $n\ge0$ 有 $P_{n}(x)=Q_{n}(x)$；由于显然对所有 $n$，$P_{n}(x)$ 是带整数系数的多项式，这将推出所求结果。
+
+由于 $\{P_{n}\}$ 与 $\{Q_{n}\}$ 由各自的递推关系及初始条件 $P_{0},P_{1}$ 或 $Q_{0},Q_{1}$ 唯一确定，只需验证 $\{P_{n}\}$ 满足 $Q$ 的同一递推：即对所有 $n\ge2$ 有 $(P_{n-1}(x))^{2}-P_{n}(x)P_{n-2}(x)=1$。下面是证明：对 $n\ge1$，定义 $2\times2$ 矩阵
+\[
+M_{n}=\begin{pmatrix}P_{n-1}(x)&P_{n}(x)\\P_{n-2}(x)&P_{n-1}(x)\end{pmatrix},\quad
+T=\begin{pmatrix}x&-1\\1&0\end{pmatrix}
+\]
+其中 $P_{-1}(x)=0$（此值与递推一致）。则 $\det(T)=1$ 且 $TM_{n}=M_{n+1}$，故对 $n$ 归纳有
+\[
+(P_{n-1}(x))^{2}-P_{n}(x)P_{n-2}(x)=\det(M_{n})=\det(M_{1})=1.
+\]
+
+\noindent\textbf{注：}类似的论证表明任何二阶线性递推序列也满足一个二次的二阶递推关系。一个熟悉的例子是恒等式 $F_{n-1}F_{n+1}-F_{n}^{2}=(-1)^{n}$，其中 $F_{n}$ 是第 $n$ 个斐波那契数。更多例子来自各类\textit{正交多项式}，包括下面提到的 Chebyshev 多项式。
+
+\noindent\textbf{解法二：}我们直接确立 $Q_{n}(x)=xQ_{n-1}(x)-Q_{n-2}(x)$，这同样足够了。由方程
+\[
+1=Q_{n-1}(x)^{2}-Q_{n}(x)Q_{n-2}(x)=Q_{n}(x)^{2}-Q_{n+1}(x)Q_{n-1}(x)
+\]
+推出
+\[
+Q_{n-1}(x)(Q_{n-1}(x)+Q_{n+1}(x))=Q_{n}(x)(Q_{n}(x)+Q_{n-2}(x)).
+\]
+由于由明显的归纳 $\deg(Q_{n}(x))=n$，多项式 $Q_{n}(x)$ 都非零。可把前一方程改写为
+\[
+\frac{Q_{n+1}(x)+Q_{n-1}(x)}{Q_{n}(x)}=\frac{Q_{n}(x)+Q_{n-2}(x)}{Q_{n-1}(x)},
+\]
+即有理函数 $\frac{Q_{n}(x)+Q_{n-2}(x)}{Q_{n-1}(x)}$ 都等于一个常数值。取 $n=2$ 并从定义算出 $Q_{2}(x)=x^{2}-1$，发现常数值为 $x$；这给出所求递推。
+
+\noindent\textbf{注：}对 $n$ 归纳，也可得显式公式
+\[
+Q_{n}(x)=\sum_{k=0}^{\lfloor n/2\rfloor}(-1)^{k}\binom{n-k}{k}x^{n-2k}.
+\]
+
+\noindent\textbf{注：}鉴于 $Q_{n}(x)$ 的显式公式，Karl Mahlburg 对恒等式 $Q_{n-1}(x)^{2}-Q_{n}(x)Q_{n-2}(x)=1$ 提出如下双射解释。考虑 $n$ 的、各部分全为 $1$ 或 $2$ 的整数合成之集 $C_{n}$；这些是有序元组 $(c_{1},\dots,c_{k})$，使 $c_{1}+\cdots+c_{k}=n$ 且对所有 $i$ 有 $c_{i}\in\{1,2\}$。对给定合成 $c$，记 $o(c)$ 与 $d(c)$ 分别为其中 $1$ 与 $2$ 的个数。定义生成函数
+\[
+R_{n}(x)=\sum_{c\in C_{n}}x^{o(c)};
+\]
+则 $R_{n}(x)=\sum_{j}\binom{n-j}{j}x^{n-2j}$，从而 $Q_{n}(x)=i^{-n/2}R_{n}(ix)$。（多项式 $R_{n}(x)$ 有时称为\textit{斐波那契多项式}；它们满足 $R_{n}(1)=F_{n}$。把 $F_{n}$ 解释为 $C_{n}$ 的基数，最早出现在梵语诗律的研究中 —— 具体说是一行诗句作为长、短音节之序列的分析 —— 这至少比斐波那契的工作早 $500$ 年。）
+
+原恒等式等价于恒等式
+\[
+R_{n+1}(x)R_{n-1}(x)-R_{n}(x)^{2}=(-1)^{n-1}.
+\]
+这成立的原因如下：若把合成 $c$ 等同于用 $1\times1$ 方格与 $1\times2$ 多米诺骨牌铺砌 $1\times n$ 矩形的方式，则把两个长为 $n$ 的铺砌上下叠放、错开一格、并在第一个可能的位置（即两者中第一个方格）处铰接，这\textit{几乎}是一个双射；唯一失败的情形是两个铺砌全由多米诺骨牌组成，这给出项 $(-1)^{n-1}$。
+
+\noindent\textbf{注：}本题出现在 2012 年印度全国数学奥林匹克上，见 \url{https://artofproblemsolving.com/community/c6h1219629}。另一个基于同一想法的问题是 1993 年普特南竞赛的 A2 题。
+
+\section*{A--3}\label{sol:2017A3}\qquad{\small（见试题第 \pageref{prob:2017A3} 页）}
+\noindent\textbf{解法一：}把 $I_{n}$ 的定义扩展到 $n=0$，使 $I_{0}=\int_{a}^{b}f(x)\,dx>0$。由于 $\int_{a}^{b}(f(x)-g(x))\,dx=0$，有
+\begin{align*}
+I_{1}-I_{0}&=\int_{a}^{b}\frac{f(x)}{g(x)}(f(x)-g(x))\,dx\\
+&=\int_{a}^{b}\frac{(f(x)-g(x))^{2}}{g(x)}\,dx>0,
+\end{align*}
+其中不等式来自被积函数是 $[a,b]$ 上非负连续、但不恒为零的函数这一事实。现对 $n\ge0$，Cauchy--Schwarz 不等式给出
+\begin{align*}
+I_{n}I_{n+2}&=\left(\int_{a}^{b}\frac{(f(x))^{n+1}}{(g(x))^{n}}\,dx\right)\left(\int_{a}^{b}\frac{(f(x))^{n+3}}{(g(x))^{n+2}}\,dx\right)\\
+&\ge\left(\int_{a}^{b}\frac{(f(x))^{n+2}}{(g(x))^{n+1}}\,dx\right)^{2}=I_{n+1}^{2}.
+\end{align*}
+由此序列 $\{I_{n+1}/I_{n}\}_{n=0}^{\infty}$ 非降。由于 $I_{1}/I_{0}>1$，这推出对所有 $n$ 有 $I_{n+1}>I_{n}$；且 $I_{n}/I_{0}=\prod_{k=0}^{n-1}(I_{k+1}/I_{k})\ge(I_{1}/I_{0})^{n}$，故因 $I_{1}/I_{0}>1$、$I_{0}>0$ 而有 $\lim_{n\to\infty}I_{n}=\infty$。
+
+\noindent\textbf{注：}Noam Elkies 提出前一解的如下变体，它无需单独验证 $I_{1}>I_{0}$。首先，$I_{n}I_{n+2}\ge I_{n+1}^{2}$ 的证明在约定 $I_{-1}=\int_{a}^{b}g(x)\,dx$（如后面第四解）时对 $n=-1$ 也适用。其次，对每个 $n\ge-1$ 此不等式必严格：否则 Cauchy--Schwarz 取等条件会推出对某个 $c>0$ 有 $g(x)=cf(x)$ 恒成立，而等式 $\int_{a}^{b}f(x)\,dx=\int_{a}^{b}g(x)\,dx$ 又会迫使 $c=1$，与假设矛盾。故序列 $I_{n+1}/I_{n}$ 严格递增；由于 $I_{0}/I_{-1}=1$，对 $n\ge0$ 又得 $I_{n+1}/I_{n}\ge I_{1}/I_{0}>1$，如此等等。
+
+\noindent\textbf{解法二：}（Art of Problem Solving 用户 \texttt{MSTang} 给出）由于 $\int_{a}^{b}(f(x)-g(x))\,dx=0$，有
+\begin{align*}
+I_{n+1}-I_{n}&=\int_{a}^{b}\left(\frac{(f(x))^{n+2}}{(g(x))^{n+1}}-\frac{(f(x))^{n+1}}{(g(x))^{n}}\right)\,dx\\
+&=\int_{a}^{b}\frac{(f(x))^{n+1}}{(g(x))^{n+1}}(f(x)-g(x))\,dx\\
+&=\int_{a}^{b}\left(\frac{(f(x))^{n+1}}{(g(x))^{n+1}}-1\right)(f(x)-g(x))\,dx\\
+&=\int_{a}^{b}\frac{(f(x)-g(x))^{2}((f(x))^{n}+\cdots+g(x)^{n})}{(g(x))^{n+1}}\,dx.
+\end{align*}
+被积函数连续、非负且不恒为零；故 $I_{n+1}-I_{n}>0$。
+
+为证 $\lim_{n\to\infty}I_{n}=\infty$，注意不能有 $f(x)\le g(x)$ 恒成立，否则由等式 $\int_{a}^{b}f(x)\,dx=\int_{a}^{b}g(x)\,dx$ 会推出 $f(x)=g(x)$ 恒成立。即存在某个 $t\in[a,b]$ 使 $f(t)>g(t)$。由连续性，存在 $c>1$ 与 $[a,b]$ 中的区间 $J=[t_{0},t_{1}]$ 使对所有 $x\in J$ 有 $f(x)\ge cg(x)$。则有
+\[
+I_{n}\ge\int_{t_{0}}^{t_{1}}\frac{(f(x))^{n+1}}{(g(x))^{n}}\,dx\ge c^{n}\int_{t_{0}}^{t_{1}}f(x)\,dx;
+\]
+由于 $f(x)>0$ 处处成立，有 $\int_{t_{0}}^{t_{1}}f(x)\,dx>0$，故 $I_{n}$ 被一个趋于 $\infty$ 的量从下方界定。
+
+\noindent\textbf{注：}也可给出第二解后半部分的一个变体，直接证明对某个 $c>1$、$d>0$ 有 $I_{n+1}-I_{n}\ge c^{n}d$，从而一次证得两个断言。
+
+\noindent\textbf{解法三：}（David Savitt 给出，经 Art of Problem Solving）把 $I_{n}$ 的定义扩展到所有\textit{实}数 $n$，并注意
+\[
+I_{-1}=\int_{a}^{b}g(x)\,dx=\int_{a}^{b}f(x)\,dx=I_{0}.
+\]
+写
+\[
+I_{n}=\int_{a}^{b}\exp((n+1)\log f(x)-n\log g(x))\,dx,
+\]
+可见被积函数是 $n$ 的严格凸函数，从而 $I_{n}$ 也是。故 $I_{n}$ 对 $n\ge1$ 严格递增且无界。
+
+\noindent\textbf{解法四：}（David Rusin 给出）同样把 $I_{n}$ 的定义扩展到 $n=-1$。注意对 $n\ge0$ 与 $x\in[a,b]$，有
+\[
+(f(x)-g(x))\left(\left(\frac{f(x)}{g(x)}\right)^{n+1}-\left(\frac{f(x)}{g(x)}\right)^{n}\right)\ge0
+\]
+因为两个因子同号（依 $f(x)$ 与 $g(x)$ 的比较而定）；且等号只在 $f(x)=g(x)$ 时出现。由于 $f$ 与 $g$ 不恒等，推出
+\[
+I_{n+1}-I_{n}>I_{n}-I_{n-1},
+\]
+特别地有
+\[
+I_{n+1}-I_{n}\ge I_{1}-I_{0}>I_{0}-I_{-1}=0.
+\]
+这同时证明了两个断言。
+
+\noindent\textbf{注：}本题曾于 2005 年出现在巴西的一个大学生数学奥林匹克上。讨论见 \url{https://artofproblemsolving.com/community/c7h57686p354392}。
+
+\section*{A--4}\label{sol:2017A4}\qquad{\small（见试题第 \pageref{prob:2017A4} 页）}
+\noindent\textbf{解法一：}设 $a_{1},\dots,a_{2N}$ 是按非降顺序的成绩，定义和 $s_{i}=\sum_{j=i+1}^{i+N}a_{j}$（$i=0,\dots,N$）。则 $s_{0}\le\cdots\le s_{N}$ 且
+$s_{0}+s_{N}=\sum_{j=1}^{2N}a_{j}=7.4(2N)$，
+故 $s_{0}\le7.4N\le s_{N}$。设 $i$ 是满足 $s_{i}\le7.4N$ 的最大指标；注意不能有 $i=N$，否则 $s_{0}=s_{N}=7.4N$，从而 $a_{1}=\cdots=a_{2N}=7.4$，矛盾。则 $7.4N-s_{i}<s_{i+1}-s_{i}=a_{i+N+1}-a_{i}$，故
+\[
+a_{i}<s_{i}+a_{i+N+1}-7.4N\le a_{i+N+1};
+\]
+由于所有可能成绩都出现，这意味着可通过取 $a_{i+1},\dots,a_{i+N+1}$ 并省略值 $s_{i}+a_{i+N+1}-7.4N$ 的一个出现，找到和为 $7.4N$ 的 $N$ 个成绩。
+
+\noindent\textbf{注：}David Savitt（经 Art of Problem Solving）指出，只要学生人数为偶数、总分为偶数、且所得分数构成连续整数的一个区段，类似的论证就适用。
+
+\noindent\textbf{解法二：}先断言对满足 $15\le m\le40$ 的任何整数 $m$，可在集合 $\{1,2,\ldots,10\}$ 中找到五个互异元素使它们的和为 $m$。确实，对 $0\le k\le4$ 与 $1\le\ell\le6$，有
+\[
+\left(\sum_{j=1}^{k}j\right)+(k+\ell)+\left(\sum_{j=k+7}^{10}j\right)=34-5k+\ell,
+\]
+对固定 $k$，这取遍 $35-5k$ 到 $40-5k$ 的所有值；则当 $k$ 从 $0$ 变到 $4$ 时，这取遍 $15$ 到 $40$ 的所有值。
+
+现假设成绩为 $a_{1},\ldots,a_{2N}$，其中排序使对 $k\le10$ 有 $a_{k}=k$、子序列 $a_{11},a_{12},\ldots,a_{2N}$ 非降。对 $1\le k\le N-4$，定义 $S_{k}=\sum_{j=k+10}^{k+N+4}a_{j}$。注意对每个 $k$，$S_{k+1}-S_{k}=a_{k+N+5}-a_{k+10}$，故 $0\le S_{k+1}-S_{k}\le10$。故 $S_{1},\ldots,S_{N-4}$ 是整数非降序列，每项至多比前一项大 $10$。另一方面，
+\begin{align*}
+S_{1}+S_{N-4}&=\sum_{j=11}^{2N}a_{j}\\
+&=(7.4)(2N)-\sum_{j=1}^{10}a_{j}=(7.4)(2N)-55,
+\end{align*}
+故 $S_{1}\le7.4N-27.5\le S_{N-4}$。由此存在某个 $k$ 使 $S_{k}\in[7.4N-40,7.4N-15]$，因为此区间长度为 $25$ 且 $7.4N-27.5$ 落在其中。
+
+对这个 $k$ 值，注意 $S_{k}$ 与 $7.4N$ 都是整数（后者因为全班所有成绩之和是整数 $(7.4)(2N)$，故 $N$ 必须被 $5$ 整除）。故存在满足 $15\le m\le40$ 的整数 $m$ 使 $S_{k}=7.4N-m$。由第一断言，可从 $a_{1},\ldots,a_{10}$ 中选出五个和为 $m$ 的成绩。把它们加到 $N-5$ 个成绩 $a_{k+10},\ldots,a_{k+N+4}$ 的和上，恰得 $7.4N$。现已找到和为 $7.4N$、从而平均值为 $7.4$ 的 $N$ 个成绩。
+
+\noindent\textbf{解法三：}只需证：给定把学生分成两组 $N$ 人的任意划分，若两组和不等，可通过交换两组各一名学生使它们更接近。符号化地，设 $S$ 是学生集合，对 $S$ 的任何子集 $T$ 设 $\Sigma T$ 表示 $T$ 中学生成绩之和；则要证：若 $S=A\cup B$ 是分成两个 $N$ 元集合、满足 $\Sigma A>\Sigma B$ 的划分，则存在学生 $a\in A$、$b\in B$ 使集合
+\[
+A'=A\setminus\{a\}\cup\{b\},\qquad B'=A\setminus\{b\}\cup\{a\}
+\]
+满足
+\[
+0\le\Sigma A'-\Sigma B'<\Sigma A-\Sigma B.
+\]
+为证此断言，设 $a_{1},\dots,a_{n}$ 是 $A$ 中的成绩、$b_{1},\dots,b_{n}$ 是 $B$ 中的成绩（任意顺序）。由于 $\Sigma A-\Sigma B\equiv\Sigma S\pmod2$ 且后者为偶数，必须有 $\Sigma A-\Sigma B\ge2$。特别地，必存在指标 $i,j\in\{1,\dots,n\}$ 使 $a_{i}>b_{j}$。于是，若把序列 $a_{1},\dots,a_{n},b_{1},\dots,b_{n}$ 按非降排序，必有某个项 $b_{j}$ 后接某个项 $a_{i}$。而且，由于出现的成绩构成连续整数区间，实际必有 $a_{i}=b_{j}+1$。于是取 $a=a_{i}$、$b=b_{j}$，有 $\Sigma A'-\Sigma B'=\Sigma A-\Sigma B-2$，断言得证。
+
+\section*{A--5}\label{sol:2017A5}\qquad{\small（见试题第 \pageref{prob:2017A5} 页）}
+\noindent\textbf{解法一：}设 $a_{n},b_{n},c_{n}$ 分别是玩家 $A,B,C$ 获胜的概率。我们对 $n$ 归纳计算它们，从初值
+\[
+a_{1}=1,\qquad b_{1}=0,\qquad c_{1}=0
+\]
+出发。若玩家 $A$ 抽到第 $k$ 张牌，则所得局面相当于一副 $k-1$ 张牌的牌堆、玩家按 $B,C,A,B,\dots$ 顺序轮流。此局面中玩家 $A,B,C$ 获胜的概率分别为 $c_{k-1},a_{k-1},b_{k-1}$，只要采用约定
+\[
+a_{0}=0,\qquad b_{0}=0,\qquad c_{0}=1.
+\]
+于是有
+\[
+a_{n}=\frac1n\sum_{k=1}^{n}c_{k-1},\quad
+b_{n}=\frac1n\sum_{k=1}^{n}a_{k-1},\quad
+c_{n}=\frac1n\sum_{k=1}^{n}b_{k-1}.
+\]
+令
+\[
+x_{n}=a_{n}-b_{n},\quad y_{n}=b_{n}-c_{n},\quad z_{n}=c_{n}-a_{n};
+\]
+则有
+\begin{align*}
+x_{n+1}&=\frac{n}{n+1}x_{n}+\frac1{n+1}z_{n},\\
+y_{n+1}&=\frac{n}{n+1}y_{n}+\frac1{n+1}x_{n},\\
+z_{n+1}&=\frac{n}{n+1}z_{n}+\frac1{n+1}y_{n}.
+\end{align*}
+注意若 $a_{n+1}=b_{n+1}=c_{n+1}=0$，则
+\[
+x_{n}=-nz_{n}=n^{2}y_{n}=-n^{3}x_{n}=n^{4}z_{n}
+\]
+故 $x_{n}=z_{n}=0$，即 $a_{n}=b_{n}=c_{n}$。对 $n$ 归纳推出 $a_{n},b_{n},c_{n}$ 不能全相等。即量 $x_{n},y_{n},z_{n}$ 之和为零且至多一个为零；故量 $r_{n}=\sqrt{x_{n}^{2}+y_{n}^{2}+z_{n}^{2}}$ 恒正，且量
+\[
+x'_{n}=\frac{x_{n}}{r_{n}},\quad y'_{n}=\frac{y_{n}}{r_{n}},\quad z'_{n}=\frac{z_{n}}{r_{n}}
+\]
+构成 $\mathbb{R}^{3}$ 中固定圆 $C$ 上一点 $P_{n}$ 的坐标。
+
+设 $P'_{n}$ 是从 $P_{n}$ 顺时针旋转角 $\frac{2\pi}{3}$ 得到的点 $(z_{n},x_{n},y_{n})$。则点 $P_{n+1}$ 位于过原点、穿过把从 $P_{n}$ 到 $P'_{n}$ 的弦按 $1:n$ 比例分割的点的射线上。因此从 $P_{n}$ 到 $P_{n+1}$ 的（顺时针）弧的测度为
+\[
+\arctan\frac{\sqrt3}{2n-1}=\frac{\sqrt3}{2n-1}+O(n^{-3});
+\]
+这些测度构成一个和发散的零序列。故圆 $C$ 的任何弧都含无穷多个 $P_{n}$；在点 $(\frac{\sqrt2}{2},0,-\frac{\sqrt2}{2})$ 附近取一条足够短的弧，推出对无穷多个 $n$，$A$ 有最高获胜概率，对 $B$ 与 $C$ 同理。
+
+\noindent\textbf{注：}由上述分析还推出
+\[
+\frac{r_{n+1}}{r_{n}}=\frac{\sqrt{n^{2}-n+1}}{n+1}=1-\frac{3}{2(n+1)}+O(n^{-2}),
+\]
+由此对某个 $c>0$ 有 $r_{n}\sim cn^{-3/2}$。
+
+\noindent\textbf{解法二：}（Noam Elkies 给出）此法中，改算游戏恰好在 $m$ 回合后结束的概率 $p_{n}(m)$（胜者由 $m$ 模 $3$ 的余数确定）。用约定 $p_{0}(0)=1$，$p_{0}(m)=0$（$m>0$）。定义生成函数 $P_{n}(X)=\sum_{m=0}^{n}p_{n}(m)X^{m}$。将确立
+\[
+P_{n}(X)=\frac{X(X+1)\cdots(X+n-1)}{n!}
+\]
+（可通过手算小的 $n$ 的 $p_{n}(m)$ 猜出）。做法有好几种；例如由递推
+\[
+P_{n}(X)=\frac1n XP_{n-1}(X)+\frac{(n-1)}n P_{n-1}(X).
+\]
+（此递推中，第一项对应给定首抽是 $n$ 的条件概率，第二项对应其余情形。）
+
+设 $\omega$ 是 $1$ 的本原三次根。沿用第一解的记号，有
+\[
+P_{n}(\omega)=a_{n}+b_{n}\omega+c_{n}\omega^{2};
+\]
+结合 $P_{n}(X)$ 的显式公式与观察
+\[
+\arg(\omega+n)=\arctan\frac{\sqrt3}{2n-1}
+\]
+即可恢复第一解中对 $a_{n},b_{n},c_{n}$ 的几何描述（以及第一解后的注记）。（译注：原文三处笔误已订正：$c_{n}\omega$ 应为 $c_{n}\omega^{2}$，$\arg(w+n)$ 应为 $\arg(\omega+n)$，$x^{m}$ 应为 $X^{m}$。）
+
+\noindent\textbf{解法三.}对此论证，我们用辅助量
+\[
+a'_{n}=a_{n}-\frac13,\quad b'_{n}=b_{n}-\frac13,\quad c'_{n}=c_{n}-\frac13;
+\]
+它们满足关系
+\[
+a'_{n}=\frac1n\sum_{k=1}^{n}c'_{k-1},\quad
+b'_{n}=\frac1n\sum_{k=1}^{n}a'_{k-1},\quad
+c'_{n}=\frac1n\sum_{k=1}^{n}b'_{k-1}
+\]
+以及
+\begin{align*}
+a'_{n+1}&=a'_{n}+\frac1{n+1}(c'_{n}-a'_{n}),\\
+b'_{n+1}&=b'_{n}+\frac1{n+1}(a'_{n}-b'_{n}),\\
+c'_{n+1}&=c'_{n}+\frac1{n+1}(b'_{n}-c'_{n}).
+\end{align*}
+现证 $\sum_{n=1}^{\infty}a'_{n}$ 不能发散到 $+\infty$（由类似推理，对 $\sum_{n=1}^{\infty}b'_{n}$ 与 $\sum_{n=1}^{\infty}c'_{n}$ 亦然）。反设不然；则存在 $\epsilon>0$ 与 $n_{0}>0$ 使对所有 $n\ge n_{0}$ 有 $\sum_{k=1}^{n}a'_{k}\ge\epsilon$。对 $n>n_{0}$ 有 $b'_{n}\ge\epsilon$；这又推出 $\sum_{n=1}^{\infty}b'_{n}$ 发散到 $+\infty$。沿圆周继续推出：对充分大的 $n$，$a'_{n},b'_{n},c'_{n}$ 三者都为正；但这与恒等式 $a'_{n}+b'_{n}+c'_{n}=0$ 矛盾。故得出结论 $\sum_{n=1}^{\infty}a'_{n}$ 不发散到 $+\infty$；特别地 $\liminf_{n\to\infty}a'_{n}\le0$。
+
+同理可见 $\sum_{n=1}^{\infty}a'_{n}$ 不能收敛到正极限 $L$（对 $\sum_{n=1}^{\infty}b'_{n}$ 与 $\sum_{n=1}^{\infty}c'_{n}$ 亦然）：那会推出对充分大的 $n$ 有 $b'_{n}\ge L/2$，与前一论证矛盾。
+
+由类似推理，$\sum_{n=1}^{\infty}a'_{n}$ 不能发散到 $-\infty$，也不能收敛到负极限 $L$（对 $\sum_{n=1}^{\infty}b'_{n}$ 与 $\sum_{n=1}^{\infty}c'_{n}$ 亦然）。
+
+其次确立：存在无穷多个 $n$ 使 $a'_{n}>0$（对 $b'_{n}$ 与 $c'_{n}$ 由类似推理亦然）。反设对充分大的 $n$ 有 $a'_{n}\le0$。由前述论证，和 $\sum_{n=1}^{\infty}a'_{n}$ 不能发散到 $\infty$、也不能收敛到非零极限；故它必收敛到 $0$。特别地，对充分大的 $n$ 有 $b'_{n}=\sum_{k=1}^{n}a'_{k-1}\ge0$。迭代此构造，可见对充分大的 $n$ 必有 $c'_{n}\le0$、$a'_{n}\ge0$、$b'_{n}\le0$、$c'_{n}\ge0$。于是对充分大的 $n$ 必有 $a'_{n}=b'_{n}=c'_{n}=0$；但这可如原解那样排除。
+
+由类似推理可推出存在无穷多个 $n$ 使 $a'_{n}<0$（对 $b'_{n}$ 与 $c'_{n}$ 由类似推理亦然）。现按 Jon Atkins 的建议继续：按 $a'_{n},b'_{n},c'_{n}$ 的相对比较定义序列 $x_{n}$ 的值（利用它们不能全相等这一事实）：
+\begin{align*}
+x_{n}=1:&\quad a'_{n}\le b'_{n}<c'_{n} & x_{n}=2:&\quad b'_{n}\le c'_{n}<a'_{n}\\
+x_{n}=3:&\quad c'_{n}\le a'_{n}<b'_{n} & x_{n}=4:&\quad a'_{n}<c'_{n}\le b'_{n}\\
+x_{n}=5:&\quad b'_{n}<a'_{n}\le c'_{n} & x_{n}=6:&\quad c'_{n}<b'_{n}\le a'_{n}.
+\end{align*}
+把这些值看作\textit{状态}；若对每个满足 $x_{n}=i$ 的 $n\ge2$ 都存在 $n'>n$ 使 $x_{n'}=j$，则称存在从状态 $i$ 到状态 $j$ 的\textit{转移}，记作 $i\Rightarrow j$。（在我们使用此记号的所有情形中，实际上使 $x_{n'}\ne i$ 的\textit{首}个 $n'>n$ 都满足 $x_{n'}=j$，但这对我们的最终结论在逻辑上并非必需。）
+
+假设 $x_{n}=1$。由前面的讨论，必有某个 $n'>n$ 使 $a'_{n'}>0$，故不能有对所有 $n'>n$ 都有 $x_{n'}=1$。另一方面，只要 $x_{n}=1$，就有
+\begin{align*}
+c'_{n+1}-b'_{n+1}&=c'_{n}-b'_{n}+\frac1{n+1}(2b'_{n}-a'_{n}-c'_{n})\\
+&=\frac{n-1}{n+1}(c'_{n}-b'_{n})+\frac1{n+1}(c'_{n}-a'_{n})>0,\\
+c'_{n+1}-a'_{n+1}&=c'_{n}-a'_{n}+\frac1{n+1}(a'_{n}+b'_{n}-2c'_{n})\\
+&=\frac{n-1}{n+1}(c'_{n}-a'_{n})+\frac1{n+1}(b'_{n}-a'_{n})>0.
+\end{align*}
+故对使 $x_{n'}\ne x_{n}$ 的最小 $n'$，必有 $x_{n'}=2$。由此及两个类似论证，推出
+\[
+1\Rightarrow5,\quad2\Rightarrow6,\quad3\Rightarrow4.
+\]
+假设 $x_{n}=4$。由前面的讨论，必有某个 $n'>n$ 使 $a'_{n'}<0$，故不能有对所有 $n'>n$ 都有 $x_{n'}=4$。另一方面，只要 $x_{n}=4$，就有
+\begin{align*}
+b'_{n+1}-a'_{n+1}&=b'_{n}-a'_{n}+\frac1{n+1}(2a'_{n}-b'_{n}-c'_{n})\\
+&=\frac{n-1}{n+1}(b'_{n}-a'_{n})+\frac1{n+1}(b'_{n}-c'_{n})>0,\\
+c'_{n+1}-a'_{n+1}&=c'_{n}-a'_{n}+\frac1{n+1}(a'_{n}+b'_{n}-2c'_{n})\\
+&=\frac{n-1}{n+1}(c'_{n}-a'_{n})+\frac1{n+1}(b'_{n}-a'_{n})>0.
+\end{align*}
+故对使 $x_{n'}\ne x_{n}$ 的最小 $n'$，必有 $x_{n'}=1$。由此及两个类似论证，推出
+\[
+4\Rightarrow1,\quad5\Rightarrow2,\quad6\Rightarrow3.
+\]
+合并得
+\[
+1\Rightarrow5\Rightarrow2\Rightarrow6\Rightarrow3\Rightarrow4\Rightarrow1,
+\]
+从而得出所求结果。
+
+\section*{A--6}\label{sol:2017A6}\qquad{\small（见试题第 \pageref{prob:2017A6} 页）}
+这样的染色数为 $2^{20}3^{10}=61917364224$。
+
+\noindent\textbf{解法一：}把红、白、蓝三色按某种顺序等同于三元素域 $\mathbb{F}_{3}$（即模 $3$ 整数环）的元素。则染色集合可等同于由边集 $E$ 生成的 $\mathbb{F}_{3}$-向量空间 $\mathbb{F}_{3}^{E}$。设 $F$ 是面集，$\mathbb{F}_{3}^{F}$ 是以 $F$ 为基的 $\mathbb{F}_{3}$-向量空间；则可定义线性变换 $T:\mathbb{F}_{3}^{E}\to\mathbb{F}_{3}^{F}$，把染色映到分量对应给定面的、等于该面三条边之和的向量。要计数的染色是那些在 $T$ 下像为无零分量向量的染色。
+
+现证明 $T$ 是满射。（此步有多种做法；例如见下面注记。）设 $\Gamma$ 是正二十面体的对偶图，即 $\Gamma$ 以 $F$ 为顶点集，$F$ 中两元素在 $\Gamma$ 中相邻若它们在正二十面体中共边。图 $\Gamma$ 有哈密顿路径，即存在面的排序 $f_{1},\dots,f_{20}$ 使任何两个连续面在 $\Gamma$ 中相邻。例如可构造这样的排序：$f_{1},\dots,f_{5}$ 是共享正二十面体一个顶点的五个面，$f_{16},\dots,f_{20}$ 是共享对径顶点的五个面。
+
+对 $i=1,\dots,19$，设 $e_{i}$ 是 $f_{i}$ 与 $f_{i+1}$ 的公共边；显然它们都不同。通过依次指定 $e_{1},\dots,e_{19}$ 的分量并把其余置零，可构造 $\mathbb{F}_{3}^{E}$ 中一个元素，使其在 $T$ 下的像与 $\mathbb{F}_{3}^{F}$ 中任何给定向量在 $f_{1},\dots,f_{19}$ 的分量上一致。如此得到的 $\mathbb{F}_{3}^{F}$ 中向量构成一个 $19$ 维子空间；此子空间也可描述为 $f_{1},\dots,f_{19}$ 的分量之和与 $f_{2},\dots,f_{20}$ 的分量之和相同的向量。
+
+通过作镜面反射，可构造第二条哈密顿路径 $g_{1},\dots,g_{20}$，具有性质
+\[
+g_{1}=f_{1},\ g_{2}=f_{5},\ g_{3}=f_{4},\ g_{4}=f_{3},\ g_{5}=f_{2}.
+\]
+重复前一构造，得到 $T$ 的像中包含的$\mathbb{F}_{3}^{F}$ 的一个\textit{不同的} $19$ 维子空间。这推出 $T$ 是满射，正如所断言。
+
+由于 $T$ 是从 $30$ 维向量空间到 $20$ 维向量空间的满射同态，其核为 $10$ 维。则 $\mathbb{F}_{3}^{F}$ 中每个无零分量的 $2^{20}$ 个元素恰是 $3^{10}$ 个所需形式染色的像，给出结果。
+
+\noindent\textbf{注：}验证 $T$ 是满射有许多方法。最简单的方法之一如下（Art of Problem Solving 用户 \texttt{Ravi12346} 提出）：在 $\mathbb{F}_{3}^{E}$ 中构造一个向量，它在某个顶点周围的五条棱上分量依次为 $2,1,2,1,2$，其余分量为 $0$。它映到 $\mathbb{F}_{3}^{F}$ 中只有一个非零分量的向量；由对称性，$\mathbb{F}_{3}^{F}$ 的每个标准基向量都可这样得到。
+
+\noindent\textbf{解法二：}（Bill Huang 给出，经 Art of Problem Solving 用户 \texttt{superpi83}）设 $v$ 与 $w$ 是正二十面体的两个对径顶点。设 $S_{v}$（相应地 $S_{w}$）是与 $v$（相应地 $w$）关联的五条边之集。设 $T_{v}$（相应地 $T_{w}$）是 $S_{v}$（相应地 $S_{w}$）中五条边的另一端点构成的正五边形五条边之集。设 $U$ 是正二十面体其余十条边之集。
+
+考虑 $U$ 的任何 $3^{10}$ 种染色之一。$T_{v}\cup U$ 的边构成五个互无公共边的面的边界；故 $T_{v}$ 的每条边有与给定条件一致的 $2$ 种染色方式，$T_{w}$ 同理。即与给定条件一致的 $T_{v}\cup T_{w}\cup U$ 的染色有 $3^{10}2^{10}$ 种。
+
+为完成计数，只需验证对 $T_{v}$ 的任何给定染色，恰有 $2^{5}$ 种给 $S_{v}$ 染色的方式。用第一解的线性代数解释，这由观察得出：由（前述注记）从 $\mathbb{F}_{3}^{S_{v}}$ 到以与 $v$ 关联的面为基的 $\mathbb{F}_{3}$-向量空间的映射是满射，因而按维数理由是同构。也可给出直接的组合证明。
+
+\section*{B--1}\label{sol:2017B1}\qquad{\small（见试题第 \pageref{prob:2017B1} 页）}
+回顾 $L_{1}$ 与 $L_{2}$ 相交当且仅当它们不平行。一个方向：假设 $L_{1}$ 与 $L_{2}$ 相交。则对任何 $P$ 与 $\lambda$，以 $P$ 为中心、因子为 $\lambda$ 的平面位似变换把 $L_{1}$ 带到与 $L_{1}$ 平行、从而不与 $L_{2}$ 平行的另一条直线。设 $A_{2}$ 是 $L_{2}$ 与 $L_{1}$ 的像的唯一交点，$A_{1}$ 是 $L_{1}$ 上在位似变换下映到 $A_{2}$ 的点；则 $\overrightarrow{PA_{2}}=\lambda\overrightarrow{PA_{1}}$。
+
+另一方向：假设 $L_{1}$ 与 $L_{2}$ 平行。设 $P$ 是 $L_{1}$ 与 $L_{2}$ 之间区域中的任何点，取 $\lambda=1$。则对 $L_{1}$ 上任何点 $A_{1}$ 与 $L_{2}$ 上任何点 $A_{2}$，向量 $\overrightarrow{PA_{1}}$ 与 $\overrightarrow{PA_{2}}$ 垂直于 $L_{1}$ 的分量指向相反方向；特别地，两个向量不能相等。
+
+\noindent\textbf{重述：}（Karl Mahlburg 给出）用向量表述，可找到向量 $\vec{v}_{1},\vec{v}_{2}$ 与标量 $c_{1},c_{2}$，使
+\[
+L_{i}=\{\vec{x}\in\mathbb{R}^{2}:\vec{v}_{i}\cdot\vec{x}=c_{i}\}.
+\]
+题目中的条件相当于找向量 $\vec{w}$ 与标量 $t$，使 $P+\vec{w}\in L_{1}$、$P+\lambda\vec{w}\in L_{2}$；这归结为解线性方程组
+\begin{align*}
+\vec{v}_{1}\cdot(P+\vec{w})&=c_{1},\\
+\vec{v}_{2}\cdot(P+\lambda\vec{w})&=c_{2},
+\end{align*}
+而它对所有 $\lambda$ 非退化且可解，当且仅当 $\vec{v}_{1},\vec{v}_{2}$ 线性无关。
+
+\section*{B--2}\label{sol:2017B2}\qquad{\small（见试题第 \pageref{prob:2017B2} 页）}
+我们证明 $a$ 的最小值是 $16$。
+
+注意 $N$ 的表达式可改写为 $k(2a+k-1)/2$，故 $2N=k(2a+k-1)$。此表达式中，由要求 $k>1$；$k<2a+k-1$ 因为 $a>1$；且显然 $k$ 与 $2a+k-1$ 奇偶性相反。反之，对 $2N=mn$ 的任何满足 $1<m<n$ 且 $m,n$ 奇偶性相反的分解，可通过取 $k=m$、$a=(n+1-m)/2$ 得到 $N$ 的所需形式表达。
+
+现注意 $2017$ 是素数。（考场上求解者须手算验证。由于 $2017<45^{2}$，可通过用不超过 $43$ 的素数试除做到。）为使 $2N=2017(2a+2016)$ 没有所需形式的另一个表达，必须使 $2a+2016$ 没有大于 $1$ 的奇因子；即 $2a+2016$ 必须是 $2$ 的幂。这首次在 $2a+2016=2048$ 时发生，给出所断结果。
+
+\noindent\textbf{重述：}（Karl Mahlburg 给出）为使 $N$ 没有另一种表示，对 $k=2,\dots,2016$ 必须有
+\[
+N\not\equiv\begin{cases}k/2&k\equiv0\pmod2\\0&k\equiv1\pmod2.\end{cases}
+\]
+故对任何小于 $2017$ 的奇素数 $p$ 有 $N\not\equiv0\pmod p$，且 $N\equiv0\pmod{1024}$。由于 $N$ 必须被 $2017$ 整除，这又给出所断的 $a$ 值。
+
+\section*{B--3}\label{sol:2017B3}\qquad{\small（见试题第 \pageref{prob:2017B3} 页）}
+用反证法假设 $f(1/2)$ 是有理数。则 $\sum_{i=0}^{\infty}c_{i}2^{-i}$ 是一个有理数的二进制展开，故必最终周期；即存在整数 $m,n$ 使对所有 $i\ge n$ 有 $c_{i}=c_{m+i}$。则
+\[
+f(x)=\sum_{i=0}^{n-1}c_{i}x^{i}+\frac{x^{n}}{1-x^{m}}\sum_{i=0}^{m-1}c_{n+i}x^{i}.
+\]
+在 $x=2/3$ 处取值，可把 $f(2/3)=3/2$ 与
+\[
+\frac{1}{3^{n-1}}\sum_{i=0}^{n-1}c_{i}2^{i}3^{n-i-1}+\frac{2^{n}3^{m}}{3^{n+m-1}(3^{m}-2^{m})}\sum_{i=0}^{m-1}c_{n+i}2^{i}3^{m-1-i}
+\]
+相等；由于右边各项都有奇数分母，和也必须如此，矛盾。
+
+\noindent\textbf{注：}Greg Marks 问：假设 $f(2/3)=3/2$ 是否还能保证 $f(1/2)$ 是超越数。我们不知道有任何已有结果能推出这一点。不过，下列结果来自 T. Tanaka 的一个定理（\textit{Algebraic independence of the values of power series generated by linear recurrences}，\textit{Acta Arith.} \textbf{74} (1996), 177--190），它建立在 Mahler 的工作之上。设 $\{a_{n}\}_{n=0}^{\infty}$ 是特征多项式为 $P$ 的正整数线性递推序列。假设 $P(0),P(1),P(-1)\ne0$，且 $P$ 的任意两个不同根之比不是单位根。则对 $f(x)=\sum_{n=0}^{\infty}x^{a_{n}}$，值 $f(1/2)$ 与 $f(2/3)$ 在 $\QQ$ 上代数无关。（注意对原题中的 $f$，关于 $P$ 的根之比的条件不成立。）
+
+\section*{B--4}\label{sol:2017B4}\qquad{\small（见试题第 \pageref{prob:2017B4} 页）}
+我们证明该和等于 $(\log2)^{2}$；照惯例 $\log x$ 表示 $x$ 的自然对数。注意原和的两个给定表达式中，第一个绝对收敛（各项以 $\log(x)/x^{2}$ 衰减）、第二个则不然；重排项时必须稍加小心。
+
+\noindent\textbf{解法一：}定义 $a_{k}=\frac{\log k}{k}-\frac{\log(k+1)}{k+1}$。无穷和 $\sum_{k=1}^{\infty}a_{k}$ 收敛到 $0$，因为 $\sum_{k=1}^{n}a_{k}$ 裂项为 $-\frac{\log(n+1)}{n+1}$、且后者随 $n\to\infty$ 收敛到 $0$。注意对 $k\ge3$ 有 $a_{k}>0$，因为 $\frac{\log x}{x}$ 是 $x>e$ 的递减函数，故 $\sum_{k=1}^{\infty}a_{k}$ 绝对收敛。
+
+设 $S$ 为所求的和。则由于 $3a_{4k+2}+2a_{4k+3}+a_{4k+4}=(a_{4k+2}+a_{4k+4})+2(a_{4k+2}+a_{4k+3})$，有
+\begin{align*}
+S&=\sum_{k=0}^{\infty}(3a_{4k+2}+2a_{4k+3}+a_{4k+4})\\
+&=\sum_{k=1}^{\infty}a_{2k}+\sum_{k=0}^{\infty}2(a_{4k+2}+a_{4k+3}),
+\end{align*}
+其中可重排无穷和中的项，因为 $\sum a_{k}$ 绝对收敛。现 $2(a_{4k+2}+a_{4k+3})=\frac{\log(4k+2)}{2k+1}-\frac{\log(4k+4)}{2k+2}=a_{2k+1}+(\log2)(\frac1{2k+1}-\frac1{2k+2})$，对 $k$ 求和给出
+\begin{align*}
+\sum_{k=0}^{\infty}2(a_{4k+2}+a_{4k+3})&=\sum_{k=0}^{\infty}a_{2k+1}+(\log2)\sum_{k=1}^{\infty}\frac{(-1)^{k+1}}{k}\\
+&=\sum_{k=0}^{\infty}a_{2k+1}+(\log2)^{2}.
+\end{align*}
+最后有
+\begin{align*}
+S&=\sum_{k=1}^{\infty}a_{2k}+\sum_{k=0}^{\infty}a_{2k+1}+(\log2)^{2}\\
+&=\sum_{k=1}^{\infty}a_{k}+(\log2)^{2}=(\log2)^{2}.
+\end{align*}
+
+\noindent\textbf{解法二：}从如下观察开始：对任何正整数 $n$，
+\[
+\left.\frac{d}{ds}n^{-s}\right|_{s=1}=-(\log n)n^{-s}.
+\]
+（全文中把 $s$ 视为\textit{实}参数，但见下面注记。）对 $s>0$，考虑绝对收敛的级数
+\[
+L(s)=\sum_{k=0}^{\infty}\left(3(4k+2)^{-s}-(4k+3)^{-s}-(4k+4)^{-s}-(4k+5)^{-s}\right);
+\]
+在同一范围内有
+\begin{align*}
+L'(s)&=\sum_{k=0}^{\infty}\left(3\frac{\log(4k+2)}{(4k+2)^{s}}-\frac{\log(4k+3)}{(4k+3)^{s}}\right.\\
+&\quad\left.+\frac{\log(4k+4)}{(4k+4)^{s}}-\frac{\log(4k+5)}{(4k+5)^{s}}\right),
+\end{align*}
+故可在 $s=1$ 处交换求和与取极限，把原和等同为 $-L'(1)$。
+
+为进一步推进，引入黎曼 $\zeta$ 函数 $\zeta(s)=\sum_{n=1}^{\infty}n^{-s}$，它对 $s>1$ 绝对收敛。在该区域内，可自由重排和写
+\begin{align*}
+L(s)+\zeta(s)&=1+4(2^{-s}+6^{-s}+10^{-s}+\cdots)\\
+&=1+2^{2-s}(1+3^{-s}+5^{-s}+\cdots)\\
+&=1+2^{2-s}(\zeta(s)-2^{-s}-4^{-s}-\cdots)\\
+&=1+2^{2-s}\zeta(s)-2^{2-2s}\zeta(s).
+\end{align*}
+换言之，对 $s>1$，有
+\[
+L(s)=1+\zeta(s)(-1+2^{2-s}-2^{2-2s}).
+\]
+回顾 $\zeta(s)-\frac{s}{s-1}$ 可延拓为 $s>0$ 的 $C^{\infty}$ 函数，例如用 Abel 求和得
+\begin{align*}
+\zeta(s)-\frac{s}{s-1}&=\sum_{n=1}^{\infty}n(n^{-s}-(n+1)^{-s})-\frac{s}{s-1}\\
+&=s\sum_{n=1}^{\infty}n\int_{n}^{n+1}x^{-s-1}\,dx-\frac{s}{s-1}\\
+&=-s\int_{1}^{\infty}(x-\lfloor x\rfloor)x^{-s-1}\,dx.
+\end{align*}
+再把 $2^{2-s}=2\exp((1-s)\log2)$ 与 $2^{2-2s}=\exp(2(1-s)\log2)$，用指数级数计算
+\[
+f(s)=\frac{-1+2^{2-s}-2^{2-2s}}{s-1}
+\]
+在 $s=1$ 处的泰勒展开；得
+\[
+f(s)=-(\log2)^{2}(s-1)^{2}+O((s-1)^{3}).
+\]
+因此，若把 $L(s)$ 的前一表达式改写为
+\[
+L(s)=1+(s-1)\zeta(s)\cdot\frac{-1+2^{2-s}-2^{2-2s}}{s-1},
+\]
+则对 $s>1$ 有 $C^{\infty}$ 函数的等式，从而（由连续性）在 $s=1$ 附近有泰勒级数的等式。即
+\[
+L(s)=1-(\log2)^{2}(s-1)+O((s-1)^{2}),
+\]
+给出所求结果。
+
+\noindent\textbf{注：}把级数 $\sum_{n=1}^{\infty}c_{n}n^{-s}$ 用作\textit{实}参数 $s$ 的函数，可追溯到 Euler —— 他观察到 $\zeta(s)$ 在 $s\to1$ 时的发散给出了与 Euclid 方法不同的素数无穷性证明 —— 以及 Dirichlet，他把这一想法升级，证明了关于素数在等差数列中分布的定理。把这类级数视为\textit{复}参数之函数的想法由 Riemann 引入，从而可以使用复分析的工具（例如留数定理），并导致了 Hadamard 与 de la Vall\'ee Poussin 对素数定理的原始证明。
+
+用复分析的语言，也可用另一种方式处理第二解中的收敛问题：用前面的计算对 $\mathrm{Real}(s)>1$ 确立等式
+\[
+L(s)=1+\zeta(s)(-1+2^{2-s}-2^{2-2s}),
+\]
+再注意两边对 $\mathrm{Real}(s)>0$ 全纯，故等式延拓到这个更大的区域。
+
+\section*{B--5}\label{sol:2017B5}\qquad{\small（见试题第 \pageref{prob:2017B5} 页）}
+所求整数是 $(a,b,c)=(9,8,7)$。
+
+假设有三角形 $T=\triangle ABC$，其中 $BC=a$，$CA=b$，$AB=c$ 且 $a>b>c$。称一条直线为\textit{面积平分线}，若它把 $T$ 分成面积相等的两区域。与 $T$ 相交的直线必与 $T$ 的三边中的两边相交。先考虑与线段 $AB$ 交于 $X$、与 $BC$ 交于 $Y$ 的直线，设 $BX=x$，$BY=y$。此直线是面积平分线当且仅当 $xy\sin B=2\operatorname{area}(\triangle XBY)=\operatorname{area}(\triangle ABC)=\frac12ac\sin B$，即 $2xy=ac$。由于 $x\le c$、$y\le a$，面积平分线对应满足 $xy=ac/2$、$x\in[c/2,c]$ 的 $x,y$ 值。这样的面积平分线还是平分线当且仅当 $p/2=x+y$，其中 $p=a+b+c$ 是 $T$ 的周长。若写 $f(x)=x+ac/(2x)$，则要解 $f(x)=p/2$（$x\in[c/2,c]$）。注意 $f$ 凸，$f(c/2)=a+c/2>p/2$，$f(c)=a/2+c<p/2$；故 $[c/2,c]$ 中恰有一个 $f(x)=p/2$ 的解。
+
+类似地，对在边 $AB$ 与 $AC$ 上与 $T$ 相交的平分线，要解 $g(x)=p/2$，其中 $g(x)=x+bc/(2x)$、$x\in[c/2,c]$；由于 $g$ 凸且 $g(c/2)<p/2$、$g(c)<p/2$，没有这样的解。
+
+由此，若 $T$ 恰有两条平分线，则它必恰有一条在边 $AC$ 与 $BC$ 上与 $T$ 相交的平分线。此时要解 $h(x)=p/2$，其中 $h(x)=x+ab/(2x)$、$x\in[a/2,a]$。$h$ 凸且 $h(a/2)>p/2$、$h(a)>p/2$；故 $h(x)=p/2$ 在 $[a/2,a]$ 中恰有一个解当且仅当存在 $x_{0}\in[a/2,a]$ 使 $h'(x_{0})=0$ 且 $h(x_{0})=p/2$。第一条件推出 $x_{0}=\sqrt{ab/2}$，第二条件给出 $8ab=p^{2}$。注意 $\sqrt{ab/2}$ 在 $[a/2,a]$ 中，因为 $a>b$ 且 $a<b+c<2b$。
+
+得出结论：$T$ 有两条平分线当且仅当 $8ab=(a+b+c)^{2}$。注意 $(a,b,c)=(9,8,7)$ 有效。断言当 $a>b>c$ 为整数且 $a\le9$ 时这是唯一可能。确实，满足 $2\le b<a\le9$ 且 $8ab$ 为完全平方数的唯一整数对 $(a,b)$ 是 $(4,2)$、$(6,3)$、$(8,4)$、$(9,2)$ 与 $(9,8)$，而前四个不可能构成三角形，因为它们不满足 $a<2b$。给出所断结果。
+
+\section*{B--6}\label{sol:2017B6}\qquad{\small（见试题第 \pageref{prob:2017B6} 页）}
+\noindent\textbf{解法一：}所求计数是 $\frac{2016!}{1953!}-63!\cdot2016$，用容斥原理计算。如 A2，用 $2017$ 是素数这一事实；这意味着可在域 $\mathbb{F}_{2017}$ 上做线性代数。特别地，$\mathbb{F}_{2017}$ 上 $n$ 个变量的每个非零齐次线性方程恰有 $2017^{n-1}$ 个解。
+
+对 $\{0,\dots,63\}$ 的划分 $\pi$，设 $|\pi|$ 表示 $\pi$ 的不同部分数。设 $\pi_{0}$ 表示 $\{0,\dots,63\}$ 分成 64 个单点部分的划分，$\pi_{1}$ 表示分成一个 64 元素部分的划分。对 $\{0,\dots,63\}$ 的两个划分 $\pi,\sigma$，若 $\pi$ 是 $\sigma$ 的加细（即 $\sigma$ 中每个部分都是 $\pi$ 中部分的并）则写 $\pi\,|\,\sigma$。对 $|\pi|$ 归纳，可构造整数 $\mu_{\pi}$（每个 $\pi$ 一个），具有性质
+\[
+\sum_{\pi|\sigma}\mu_{\pi}=\begin{cases}1&\sigma=\pi_{0}\\0&\sigma\ne\pi_{0}\end{cases}.
+\]
+定义序列 $c_{0},\dots,c_{63}$：设 $c_{0}=1$、对 $i>1$ 设 $c_{i}=i$。设 $N_{\pi}$ 是满足：$i,j$ 属于同一部分时 $x_{i}=x_{j}$、且 $\sum_{i=0}^{63}c_{i}x_{i}$ 被 $2017$ 整除的、$\mathbb{F}_{2017}$ 元素的有序 $64$ 元组 $(x_{0},\dots,x_{63})$ 的个数。则 $N_{\pi}=2017^{|\pi|-1}$，除非对 $\pi$ 的每个部分 $S$，和 $\sum_{i\in S}c_{i}$ 为零；此时 $N_{\pi}=2017^{|\pi|}$。由于 $c_{0},\dots,c_{63}$ 是正整数且之和为 $1+\frac{63\cdot64}{2}=2017$，第二种结果只对 $\pi=\pi_{1}$ 发生。由容斥原理，所求计数可写为
+\[
+\sum_{\pi}\mu_{\pi}N_{\pi}=2016\cdot\mu_{\pi_{1}}+\sum_{\pi}\mu_{\pi}2017^{|\pi|-1}.
+\]
+类似地，无重复元素的有序 $64$ 元组数可写为
+\[
+64!\binom{2017}{64}=\sum_{\pi}\mu_{\pi}2017^{|\pi|}.
+\]
+所求量从而可写为 $\frac{2016!}{1953!}+2016\mu_{\pi_{1}}$。
+
+剩下计算 $\mu_{\pi_{1}}$。采用 David Savitt 建议的方法：对\textit{任意}集合 $A$ 用容斥原理计数互异的 $64$ 元组。如上，这给出
+\[
+|A|(|A|-1)\cdots(|A|-63)=\sum_{\pi}\mu_{\pi}|A|^{|\pi|}.
+\]
+把两边看作 $|A|$ 的多项式，比较一次项系数得 $\mu_{\pi_{1}}=-63!$，从而给出所断答案。
+
+\noindent\textbf{解法二：}先证明一个辅助结果。
+
+\begin{lemma*}
+固定素数 $p$，用下列条件在正整数上定义函数 $f(k)$：
+\begin{align*}
+f(1,p)&=0\\
+f(k,p)&=\frac{(p-1)!}{(p-k)!}-kf(k-1,p)\qquad(k>1).
+\end{align*}
+则对满足 $a_{1}+\cdots+a_{k}<p$ 的任何正整数 $a_{1},\dots,a_{k}$，方程 $a_{1}x_{1}+\cdots+a_{k}x_{k}=0$ 恰好有 $f(k,p)$ 个非零且两两互异的解 $x_{1},\dots,x_{k}\in\mathbb{F}_{p}$。（译注：原文作 $f(p)$，显系 $f(k,p)$ 之误，已订正。）
+\end{lemma*}
+\begin{proof}
+对 $k$ 归纳验证断言，基情形 $k=1$ 显然。归纳步假设对 $k-1$ 成立。设 $S$ 是 $\mathbb{F}_{p}$ 的互异元素 $k$ 元组之集；它含 $\frac{p!}{(p-k)!}$ 个元素。此集在 $i\in\mathbb{F}_{p}$ 的平移作用下稳定：
+\[
+(x_{1},\dots,x_{k})\mapsto(x_{1}+i,\dots,x_{k}+i).
+\]
+由于 $0<a_{1}+\cdots+a_{k}<p$，每个轨道恰有一个元素给出 $a_{1}x_{1}+\cdots+a_{k}x_{k}=0$ 的解。这些解中除 $x_{i}=0$（对某个 $i$）的以外都对 $f(k)$ 有贡献。此时对所有 $j\ne i$ 有 $x_{j}\ne0$，可应用归纳假设看到：对给定 $i$，有 $f(k-1,p)$ 个这样出现的解（且它们两两不重叠）。断言得证。
+\end{proof}
+
+为显式计算 $f(k,p)$，用辅助函数比较方便：
+\[
+g(k,p)=\frac{p\,f(k,p)}{k!};
+\]
+由引理，它满足 $g(1,p)=0$ 且
+\begin{align*}
+g(k,p)&=\binom{p}{k}-g(k-1,p)\\
+&=\binom{p-1}{k}+\binom{p-1}{k-1}-g(k-1,p)\qquad(k>1).
+\end{align*}
+对 $k$ 归纳推出
+\begin{align*}
+g(k,p)-\binom{p-1}{k}&=(-1)^{k-1}\left(g(1,p)-\binom{p-1}{1}\right)\\
+&=(-1)^{k}(p-1)
+\end{align*}
+从而 $g(k,p)=\binom{p-1}{k}+(-1)^{k}(p-1)$。
+
+现令 $p=2017$ 计数所求元组。如第一解定义 $c_{0},\dots,c_{63}$。由于 $c_{0}+\cdots+c_{63}=p$，$\mathbb{F}_{p}$ 的平移作用保持元组集合；故可无损地假设 $x_{0}=0$、最后再把计数乘以 $p$。即所求答案为
+\begin{align*}
+2017f(63,2017)&=63!\,g(63,2017)\\
+&=63!\left(\binom{2016}{63}-2016\right)
+\end{align*}
+正如所断言。

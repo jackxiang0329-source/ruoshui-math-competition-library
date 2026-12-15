@@ -1,0 +1,1923 @@
+% SOURCE-PART chapters/62-topic4-multivariable-examples-4-01-to-4-08.tex a62e8f3c3ba970e5f97943668788049783c15948
+% 陈仲2024专题四「多元函数微分学」原例4.1--4.8。
+% 逐页核对本次用户上传扫描PDF物理页178--181（原书印刷页168--171）。
+% 区分书面命题与编校补充条件；每例独立原创LaTeX解析。
+\section{专题四：多元函数微分学——二元极限、可微性与复合求导}
+\subsection{二元函数的极限（原例4.1—4.2）}
+
+\origexample{4.1}{178}
+（江苏省2018年竞赛题）求
+\[
+ \lim_{\substack{x\to+\infty\\y\to+\infty}}
+ \frac{x^2+xy+y^2}{x^4+y^4}\sin(x^4+y^4).
+\]
+\origsolution
+设 $r^2=x^2+y^2$，由 $2|xy|\le r^2$ 有
+$|x^2+xy+y^2|\le\tfrac32r^2$；
+又 $x^4+y^4\ge r^4/2$，所以
+\[
+ \left|\frac{x^2+xy+y^2}{x^4+y^4}
+ \sin(x^4+y^4)\right|
+ \le \frac{3}{r^2}\longrightarrow0.
+\]
+这里 $x,y\to+\infty$ 蕴含 $r\to+\infty$。
+由夹逼定理得 $\boxed{0}$；证明不依赖任何
+特殊趋近路径。事实上只要 $x^2+y^2\to\infty$，同一估计就成立，不必限定两坐标同时趋向正无穷。
+
+\origexample{4.2}{178--179}
+（精选题）设
+\[
+ f(x,y)=\frac{x^2y}{x^4+y^2}\qquad ((x,y)\ne(0,0)).
+\]
+（1）证明沿过原点的每条直线趋近原点时，函数值均趋于零；
+（2）证明二元极限 $\lim_{(x,y)\to(0,0)}f(x,y)$ 不存在。
+\origsolution
+沿 $x=0$ 或 $y=0$ 时 $f=0$。沿任意斜率固定的直线
+$y=kx$（$k\ne0$），
+\[
+ f(x,kx)=\frac{kx^3}{x^4+k^2x^2}
+ =\frac{kx}{x^2+k^2}\longrightarrow0.
+\]
+然而沿抛物线 $y=x^2$（$x\ne0$），
+\[
+ f(x,x^2)=\frac{x^4}{2x^4}=\frac12.
+\]
+两条趋近原点的路径给出不同的函数极限，
+所以该\emph{二元}极限不存在。
+\origcomment
+「全部直线方向极限相等」只是二元极限存在的
+必要条件而非充分条件；抛物线尺度
+$y\asymp x^2$ 与直线路径的尺度不同。进一步沿 $y=kx^2$（$x\ne0$）得到常值 $k/(1+k^2)$，这也说明固定直线方向的收敛不能作统一估计。
+
+\subsection{连续、偏导与可微（原例4.3—4.4）}
+
+\origexample{4.3}{179--180}
+（江苏省2002年竞赛题）设
+\[
+ f(x,y)=\begin{cases}
+ y\arctan\dfrac1{\sqrt{x^2+y^2}},&(x,y)\ne(0,0),\\
+ 0,&(x,y)=(0,0).
+ \end{cases}
+\]
+讨论 $f$ 在 $(0,0)$ 的连续性、偏导数存在性与可微性。
+\origsolution
+令 $r=\sqrt{x^2+y^2}$。因为
+$|\arctan(1/r)|\le\pi/2$，
+$|f(x,y)|\le(\pi/2)|y|\le(\pi/2)r\to0$，
+故原点连续。
+沿两个坐标轴计算，
+\[
+ f_x(0,0)=0,\qquad
+ f_y(0,0)=\lim_{y\to0}\arctan\frac1{|y|}
+ =\frac\pi2.
+\]
+考察按候选全微分 $\mathrm df_{(0,0)}=(\pi/2)\,\mathrm dy$
+减去后的余项：
+\[
+ f(x,y)-\frac\pi2y
+ =y\left(\arctan\frac1r-\frac\pi2\right)
+ =-y\arctan r.
+\]
+于是
+\[
+ \frac{|f(x,y)-(\pi/2)y|}{r}
+ \le\arctan r\longrightarrow0.
+\]
+因此 $f$ 在原点可微，且
+$\boxed{\mathrm df_{(0,0)}=\frac\pi2\,\mathrm dy}$。
+该证明统一控制所有趋近方向，且 $|y\arctan r|\le r^2$，故余项实际上为 $O(r^2)$。
+
+\origexample{4.4}{180}
+（江苏省2006年竞赛题）设
+\[
+ f(x,y)=\begin{cases}
+ \dfrac{x-y}{x^2+y^2}\tan(x^2+y^2),
+ &(x,y)\ne(0,0),\\
+ 0,&(x,y)=(0,0).
+ \end{cases}
+\]
+证明 $f$ 在原点可微，求其全微分。
+\origsolution
+令 $r^2=x^2+y^2$，定义
+$h(t)=\tan t/t$（$t\ne0$），并连续延拓
+$h(0)=1$。取 $r^2<\pi/2$ 以避开正切的极点（原式在整个去心平面并非处处有定义）。则原点附近
+$f(x,y)=(x-y)h(r^2)$，所以
+$f_x(0,0)=1$、$f_y(0,0)=-1$。
+而余项满足
+\[
+ \frac{|f(x,y)-(x-y)|}{r}
+ \le\sqrt2\,|h(r^2)-1|\longrightarrow0.
+\]
+故 $\boxed{\mathrm df_{(0,0)}=\mathrm dx-\mathrm dy}$。
+这里对任意路径同时成立，不只是极坐标射线。
+
+\subsection{多元复合函数与隐函数（原例4.5—4.8）}
+
+\origexample{4.5}{180}
+（江苏省2004年竞赛题）设 $f(x,y)$ 可微，
+$f(1,2)=2$，$f_x(1,2)=3$，$f_y(1,2)=4$；
+令 $\varphi(x)=f(x,f(x,2x))$。求 $\varphi'(1)$。
+\origsolution
+记 $g(x)=f(x,2x)$，则
+$g(1)=2$，
+$g'(1)=f_x(1,2)+2f_y(1,2)=3+8=11$。
+由复合求导法则
+\[
+ \varphi'(1)=f_x(1,g(1))
+   +f_y(1,g(1))g'(1)
+ =3+4\cdot11=\boxed{47}.
+\]
+
+\origexample{4.6}{181}
+（江苏省2000年竞赛题）设 $z=uv$，
+$x=e^u\cos v$、$y=e^u\sin v$。
+求 $\partial z/\partial x$ 和 $\partial z/\partial y$。
+\origsolution
+在 $(x,y)\ne(0,0)$ 的适当局部角度分支上，
+\[
+ u=\frac12\ln(x^2+y^2),\qquad
+ v=\arg(x+iy).
+\]
+偏导分别为
+\[
+ u_x=\frac{x}{x^2+y^2},\quad
+ u_y=\frac{y}{x^2+y^2},\quad
+ v_x=-\frac{y}{x^2+y^2},\quad
+ v_y=\frac{x}{x^2+y^2}.
+\]
+因 $z=uv$，
+\[
+ \boxed{z_x=\frac{xv-yu}{x^2+y^2}},
+ \qquad
+ \boxed{z_y=\frac{yv+xu}{x^2+y^2}}.
+\]
+\origcomment
+原书将 $v$ 写为 $\arctan(y/x)$，
+仅在匹配的象限和固定局部分支内适用。
+角度是局部变量，不能把该反正切形式无条件用于整条 $y$ 轴及全部象限。原映射的 Jacobian 为 $e^{2u}>0$，因此在任一点都存在光滑局部逆；全局上 $v$ 可相差 $2k\pi$，$z=uv$ 一般并非单值，所求偏导须针对选定局部分支。
+
+\origexample{4.7}{181}
+（江苏省2018年竞赛题）可微函数 $F(u,v,w)$
+满足 $F_u(0,0,0)=1$、$F_v(0,0,0)=2$、
+$F_w(0,0,0)=3$。
+函数 $z=f(x,y)$ 由
+\[
+ F(2x-y+3z,\;4x^2-y^2+z^2,\;xyz)=0
+\]
+隐式确定，且 $f(1,2)=0$。求 $f_x(1,2)$。
+\origsolution
+令 $H(x,y,z)$ 为上述复合式。
+在 $(1,2,0)$，三个中间变量均为零。
+沿 $x$ 偏导（固定 $z$）得到
+\[
+ H_x=2F_u+8xF_v+yzF_w
+ \ \Longrightarrow\ H_x(1,2,0)=2+16=18.
+\]
+沿 $z$ 偏导得到
+\[
+ H_z=3F_u+2zF_v+xyF_w
+ \ \Longrightarrow\ H_z(1,2,0)=3+6=9\ne0.
+\]
+若已给出可微隐函数支，可直接求导得 $H_x+H_z f_x=0$。原题仅称 $F$ 可微，不能直接断言经典 $C^1$ 隐函数定理的全部假设成立。事实上即使只假定所给隐函数支在该点连续，亦可证明：固定 $y=2$，令 $h=x-1,k=f(1+h,2)$，则 $0=18h+9k+o(\sqrt{h^2+k^2})$。连续性保证 $k\to0$，以余项绝对值至多 $\varepsilon(|h|+|k|)$ 并取 $\varepsilon<9$，推出 $k=O(h)$，再除以 $h$ 取极限，故
+\[
+ \boxed{f_x(1,2)=-H_x/H_z=-2}.
+\]
+
+\origexample{4.8}{181--182}
+（南京大学1996年竞赛题）设 $y=f(x,t)$，
+其中 $t$ 又由 $G(x,y,t)=0$ 确定为 $x,y$ 的隐函数，
+且 $f,G$ 可微。求 $\mathrm dy/\mathrm dx$。
+\origsolution
+代入 $y=f(x,t)$ 后定义
+$H(x,t)=G(x,f(x,t),t)$。
+对已存在的可微复合支 $t=t(x)$ 求导；若 $G_yf_t+G_t\ne0$，解线性等式得（若另有连续偏导，则可由经典隐函数定理保证局部支）
+\[
+ \frac{\mathrm dt}{\mathrm dx}
+ =-\frac{G_x+G_yf_x}{G_t+G_yf_t}.
+\]
+于是
+\[
+ \begin{aligned}
+ \frac{\mathrm dy}{\mathrm dx}
+ &=f_x+f_t\frac{\mathrm dt}{\mathrm dx}\\
+ &=\frac{f_xG_t-f_tG_x}{G_t+G_yf_t}.
+ \end{aligned}
+\]
+故
+\[
+ \boxed{\displaystyle
+ \frac{\mathrm dy}{\mathrm dx}=
+ \frac{f_xG_t-f_tG_x}{G_t+G_yf_t}},
+\]
+各偏导在 $(x,y,t)$ 或 $(x,t)$ 的对应点求值。
+\origcomment
+如分母为零，则上式不能直接用来求导，
+即便原方程有其他形式的局部分支，也须另行分析。
+% SOURCE-PART chapters/63-topic4-multivariable-examples-4-09-to-4-16.tex e927177caebc2ba3bcb066fe55f789fd9e2f405c
+% 陈仲2024专题四原例4.9--4.16：扫描物理页182--185。
+% 每例逐题对照原书印刷172--175页，保留题设并给独立严谨解析。
+\section{专题四：隐式方程、方向导数与极值相关问题}
+\subsection{复合隐函数与偏导数（原例4.9—4.13）}
+
+\origexample{4.9}{182}
+（江苏省2000年竞赛题）函数 $u=u(x,y)$
+由方程组
+\[
+ u=f(x,y,z,t),\qquad g(y,z,t)=0,\qquad h(z,t)=0
+\]
+确定，$f,g,h$ 均可微。求 $u_x,u_y$。
+\origsolution
+以下在给定可微隐函数支上计算，消元所需的非退化条件为（若要由方程保证经典隐函数定理的局部存在性，还须相应的连续偏导条件）
+\[
+ D=g_z h_t-g_t h_z\ne0.
+\]
+对 $g(y,z(y),t(y))=0$、$h(z(y),t(y))=0$
+关于 $y$ 求导，
+\[
+ \begin{pmatrix}g_z&g_t\\h_z&h_t\end{pmatrix}
+ \binom{z_y}{t_y}=\binom{-g_y}{0}.
+\]
+Cramer 法则得到
+\[
+ z_y=-\frac{g_yh_t}{D},\qquad
+ t_y=\frac{g_yh_z}{D}.
+\]
+因 $z,t$ 只依赖于 $y$，由链式法则
+\[
+ \boxed{u_x=f_x},\qquad
+ \boxed{u_y=f_y+\frac{g_y(f_th_z-f_zh_t)}D}.
+\]
+全部偏导均在对应的实际隐函数点计算；
+若 $D=0$，以上消元法不保证成立。原题只称各函数可微，故不应无条件宣称经典隐函数定理适用。
+
+\origexample{4.10}{182--183}
+（全国2017年决赛题）可微函数 $f(x,y)$ 满足
+\[
+ f_x(x,y)=f(x,y),\qquad f(0,\pi/2)=1,
+\]
+且在使比式有意义的区间上
+\[
+ \lim_{n\to\infty}
+ \left[\frac{f(0,y+1/n)}{f(0,y)}\right]^n=e^{\cot y}.
+\]
+求 $f(x,y)$。
+\origsolution
+由 $\partial_x(e^{-x}f)=0$，可写成
+$f(x,y)=e^xg(y)$。
+在 $g(y)\ne0$ 且邻域内 $g$ 不变号处，
+正比值对充分大 $n$ 成立，并由对数展开
+\[
+ \lim_{n\to\infty}
+ \left[\frac{g(y+1/n)}{g(y)}\right]^n
+ =\exp\left(\frac{g'(y)}{g(y)}\right).
+\]
+故 $g'/g=\cot y$。在含 $\pi/2$ 的非零集合
+连通分支上，位于 $(0,\pi)$ 内时积分，
+$\ln|g(y)|=\ln(\sin y)+C$，
+即 $g(y)=C_1\sin y$。
+由 $g(\pi/2)=1$，得到 $C_1=1$。
+此连通分支不能在 $(0,\pi)$ 内提前终止：
+若其端点 $c$ 位于开区间，连续性会给出
+$g(c)=\sin c>0$，与该点为非零集合的边界矛盾。
+故整个 $(0,\pi)$ 上均成立。
+于是原书给出的函数在自然的工作区间
+$0<y<\pi$ 上为
+\[
+ \boxed{f(x,y)=e^x\sin y}.
+\]
+\origcomment
+本题比值在 $g(y)=0$ 处没有定义，
+而 $\cot y$ 也在 $y=k\pi$ 处无定义；
+如果题设被理解成\emph{对全体实数 $y$}
+成立，则须排除上述点并另行说明不同区间
+上积分常数的衔接。若 $g$ 在全实轴可微，且原极限条件对每个 $y\notin\pi\mathbb Z$ 成立（因而 $g(y)\ne0$），则每个区间 $(k\pi,(k+1)\pi)$ 上有 $g(y)=C_k\sin y$。连续性迫使 $g(k\pi)=0$，该点左右导数分别为 $(-1)^k C_{k-1}$、$(-1)^k C_k$；可微性迫使相邻常数相等。由初值得所有 $C_k=1$。此时全实轴解确为 $e^x\sin y$，而比值仍只在 $y\notin\pi\mathbb Z$ 处定义。若只要求在单个区间可微，则不能据此跨越未定义点。
+
+\origcomment
+若 $g$ 在全实轴可微，其实只需在
+$g(y)\ne0$ 且 $y\notin\pi\mathbb Z$ 处要求极限式，
+也能推出唯一全局解。任一开区间
+$(k\pi,(k+1)\pi)$ 内的非零连通分支
+均为 $C\sin y$（$C\ne0$），因其不能在
+区间内部终止，所以该区间或者恒为零，
+或者整体为某一非零倍的 $\sin y$。
+将零区间也记为 $C_k=0$。在整数倍 $\pi$ 处，
+连续性给 $g(k\pi)=0$，可微性再给
+$C_{k-1}=C_k$。由含 $\pi/2$ 的区间有 $C_0=1$，
+得全体 $C_k=1$，不必预先假设其他区间处处非零。
+这里仍以 $f$ 在全平面可微为前提；若定义域
+缺少某些水平线或 $x$ 方向截面不连通，则须
+按各相应连通分支单独求解。
+
+\origexample{4.11}{183}
+（北京市2000年竞赛题）设 $u=f(x,y,z)$ 可微，
+满足
+\[
+ \frac{f_x}{x}=\frac{f_y}{y}=\frac{f_z}{z}
+\]
+（各分母不为零）。证明 $u$ 仅为
+$r=\sqrt{x^2+y^2+z^2}$ 的函数。
+\origsolution
+在条件成立且 $r>0$ 的区域，
+有 $\nabla f=\lambda(x,y,z)$，
+其中 $\lambda$ 为某实值函数。
+对固定半径 $r$ 的任意一条可微曲线
+$\gamma(s)$，只要位于有效域并保持
+$|\gamma(s)|=r$，就有
+$\gamma\cdot\gamma'=0$，因此
+\[
+ \frac{d}{ds}f(\gamma(s))
+ =\nabla f(\gamma(s))\cdot\gamma'(s)
+ =\lambda\,\gamma\cdot\gamma'=0.
+\]
+固定 $r>0$ 后，各开卦限中的球面片都可由光滑路径连通（可将两点的线性插值归一化到半径 $r$）。故每片各有一个常值。相邻两卦限共用含非极点的边界弧，由 $f$ 连续性知常值相等；八个卦限可逐次经相邻卦限相连，故所有常值相同。再由连续性延拓到坐标平面上的点，得到整个球面上 $f$ 是常值。这一论证不需要梯度连续。
+因此存在一元函数 $\Phi$ 使
+$\boxed{f(x,y,z)=\Phi(\sqrt{x^2+y^2+z^2})}$。
+\origcomment
+这里需要函数定义在整个有关球面，
+或至少在每个固定半径的连通区域内，
+才能获得全局「只与 $r$ 有关」的结论；
+若定义域只有多个互不连通的扇区，
+一般仅能先得到各连通分支上的结论。
+
+\origexample{4.12}{183--184}
+（浙江省2002年竞赛题）设二元函数 $f(x,y)$
+具有连续的一阶偏导数，且 $f(0,1)=f(1,0)$。
+证明：在单位圆周上至少存在不同的两点满足
+\[
+ y f_x(x,y)-x f_y(x,y)=0.
+\]
+\origsolution
+令 $g(t)=f(\cos t,\sin t)$。
+由链式法则，
+\[
+ g'(t)=-\sin t\,f_x(\cos t,\sin t)
+       +\cos t\,f_y(\cos t,\sin t).
+\]
+又 $g(0)=f(1,0)=f(0,1)=g(\pi/2)$，
+且周期性给出 $g(2\pi)=g(0)$。
+在 $[0,\pi/2]$、$[\pi/2,2\pi]$
+分别应用 Rolle 定理，
+得到
+$\xi_1\in(0,\pi/2)$、
+$\xi_2\in(\pi/2,2\pi)$，
+满足 $g'(\xi_1)=g'(\xi_2)=0$。
+两区间不交，故对应圆周点不同。
+将 $x_i=\cos\xi_i,y_i=\sin\xi_i$ 代回，
+即得 $\boxed{y_if_x(x_i,y_i)-x_if_y(x_i,y_i)=0}$。
+
+\origexample{4.13}{184}
+（北京市1995年竞赛题）已知
+$z=z(x,y)$ 满足
+\[
+ x^2z_x+y^2z_y=z^2.
+\]
+设 $u=x$、$v=1/y-1/x$、
+$\psi=1/z-1/x$，视 $\psi=\psi(u,v)$。
+证明 $\psi_u=0$。
+\origsolution
+在 $xyz\ne0$ 的局部区域，
+坐标变换的 Jacobian 为 $-1/y^2\ne0$。由 $v=1/y-1/u$ 解出
+$y=u/(1+uv)$，
+因此保持 $v$ 不变时
+\[
+ \left.\frac{\partial y}{\partial u}\right|_v
+ =\frac1{(1+uv)^2}=\frac{y^2}{u^2}.
+\]
+由于 $\psi=1/z-1/u$，
+\[
+ \begin{aligned}
+ \psi_u
+ &=-\frac1{z^2}
+   \left(z_x+z_y\frac{y^2}{u^2}\right)
+   +\frac1{u^2}\\
+ &=\frac1{u^2}\left(1-\frac{x^2z_x+y^2z_y}{z^2}\right)
+ =0,
+ \end{aligned}
+\]
+其中 $u=x$。故
+$\boxed{\psi_u=0}$，
+即 $\psi$ 在每个有关的连通区间内
+仅是 $v$ 的函数。
+
+\subsection{方向导数与曲面（原例4.14—4.16）}
+
+\origexample{4.14}{184--185}
+（全国2019年考研题）设 $a,b$ 为实数，
+曲面 $z=2+ax^2+by^2$ 在 $(3,4)$
+沿 $l=-3\boldsymbol i-4\boldsymbol j$
+的方向导数取最大值，最大值为 $10$。
+（1）求 $a,b$；
+（2）求曲面 $z=2+ax^2+by^2$ 在 $z\ge0$
+部分的面积。
+\origsolution
+方向导数最大值为梯度范数，且最大方向
+与梯度平行同向。已知
+\[
+ \nabla z(3,4)=(6a,8b),\quad
+ \boldsymbol l^0=(-3/5,-4/5),
+\]
+从而
+$(6a,8b)=10\boldsymbol l^0=(-6,-8)$，
+故 $\boxed{a=b=-1}$。
+此时曲面为 $z=2-x^2-y^2$，
+投影圆盘为 $D=\{x^2+y^2\le2\}$。
+面积公式给出
+\[
+ \begin{aligned}
+ S
+ &=\iint_D\sqrt{1+z_x^2+z_y^2}\,dx\,dy\\
+ &=2\pi\int_0^{\sqrt2}r\sqrt{1+4r^2}\,dr\\
+ &=\frac\pi6[(1+4r^2)^{3/2}]_0^{\sqrt2}
+ =\boxed{\frac{13\pi}{3}}.
+ \end{aligned}
+\]
+原书旋转曲面法亦可核验：以高度 $z$ 为参数，母线半径 $\rho=\sqrt{2-z}$，则 $S=2\pi\int_0^2\rho\sqrt{1+(\rho')^2}\,dz=\pi\int_0^2\sqrt{9-4z}\,dz=13\pi/3$。在顶点 $z=2$ 先截断后取极限，化简后的被积函数连续有界。
+
+\origexample{4.15}{185}
+（江苏省1996年竞赛题）函数
+$u=xy^2z^3$，求其在点 $P(1,2,-1)$
+沿柱面 $x^2+y^2=5$ 外法线方向的方向导数。
+\origsolution
+柱面外法线由 $\nabla(x^2+y^2-5)$ 给出，
+故单位外法线
+$\boldsymbol n=(1,2,0)/\sqrt5$。
+而
+\[
+ \nabla u=(y^2z^3,\ 2xyz^3,\ 3xy^2z^2),
+ \qquad \nabla u(P)=(-4,-4,12).
+\]
+因此
+\[
+ \boxed{D_{\boldsymbol n}u(P)
+ =(-4,-4,12)\cdot(1,2,0)/\sqrt5
+ =-\frac{12}{\sqrt5}}.
+\]
+
+\origexample{4.16}{185--186}
+（全国2015年决赛题）设
+$\boldsymbol l_j$（$j=1,\dots,n$）为平面上点
+$P_0$ 处的 $n\ge2$ 个方向向量，
+相邻方向的夹角为 $2\pi/n$。
+若 $f(x,y)$ 在 $P_0$ 有连续偏导数，证明
+\[
+ \sum_{j=1}^n \frac{\partial f(P_0)}{\partial l_j}=0.
+\]
+\origsolution
+这里每一方向导数按\emph{单位方向}定义。
+记 $\theta_j=\alpha+2\pi j/n$，
+$\boldsymbol l_j^0=(\cos\theta_j,\sin\theta_j)$。
+由链式法则
+\[
+ \sum_{j=1}^n D_{\boldsymbol l_j^0}f(P_0)
+ =f_x(P_0)\sum_{j=1}^n\cos\theta_j+
+  f_y(P_0)\sum_{j=1}^n\sin\theta_j.
+\]
+而令 $\omega=e^{2\pi i/n}$，因 $n\ge2$ 有 $\omega\ne1,\omega^n=1$，故有限几何和 $\sum_{j=1}^n\omega^j=\omega(1-\omega^n)/(1-\omega)=0$，
+乘 $e^{i\alpha}$ 后取实部、虚部，
+得两项三角和都为零，故原和为
+$\boxed0$。
+原题「相邻夹角」应理解为沿同一方向
+顺序等间隔分布的 $n$ 个方向。若仅要求无向相邻夹角相等且允许重复，则命题不成立，例如 $n=4$ 交替取 $(1,0),(0,1),(1,0),(0,1)$，令 $f=x$，方向导数和为2而非0；故保留原书解答实际采用的等间隔含义。
+% SOURCE-PART chapters/64-topic4-multivariable-examples-4-17-to-4-25.tex 03315df05411587ef01814fce794ceda4e7058a6
+% 陈仲2024专题四原例4.17--4.25，源扫描物理页186--191，
+% 原书印刷页176--181。复杂混合偏导与PDE逐项核查。
+\section{专题四：高阶混合偏导数与偏微分方程}
+
+\origexample{4.17}{186--187}
+（江苏省2023年竞赛题）设
+\[
+ f(x,y)=\begin{cases}
+ x^2\arctan\dfrac yx-y^2\arctan\dfrac xy,&xy\ne0,\\
+ 0,&xy=0.
+ \end{cases}
+\]
+求 $f_x(x,y)$ 及 $f_{xy}(x,y)$。
+\origsolution
+若 $xy\ne0$，直接求偏导并化简得到
+\[
+ f_x=2x\arctan\frac yx-y,\qquad
+ f_{xy}=\frac{2x^2}{x^2+y^2}-1
+ =\frac{x^2-y^2}{x^2+y^2}.
+\]
+在 $y=0$ 上 $f(x,0)\equiv0$，
+故 $f_x(x,0)=0$。
+在 $x=0,y\ne0$，依定义
+\[
+ f_x(0,y)=\lim_{h\to0}
+ \left[h\arctan(y/h)-\frac{y^2}{h}\arctan(h/y)\right]
+ =-y.
+\]
+因此
+\[
+ f_x(x,y)=
+ \begin{cases}
+ 2x\arctan(y/x)-y,&xy\ne0,\\
+ 0,&y=0,\\-y,&x=0,\ y\ne0.
+ \end{cases}
+\]
+再次对 $y$ 求偏导：
+$xy\ne0$ 时使用上面的表达式；
+当 $x\ne0,y=0$ 时
+\[
+ f_{xy}(x,0)=\lim_{k\to0}
+ \frac{2x\arctan(k/x)-k}{k}=1;
+\]
+而沿 $x=0$ 有 $f_x(0,y)=-y$
+（包括 $y=0$），故 $f_{xy}(0,y)=-1$。
+综上
+\[
+ \boxed{
+ f_{xy}(x,y)=
+ \begin{cases}
+ (x^2-y^2)/(x^2+y^2),&xy\ne0,\\
+ 1,&x\ne0,\ y=0,\\
+ -1,&x=0.
+ \end{cases}}
+\]
+\origcomment
+尤其 $f_{xy}(0,0)=-1$，而由另一求导顺序
+由 $f_y(x,0)=\lim_{h\to0}[x^2\arctan(h/x)/h-h\arctan(x/h)]=x$（$x\ne0$），且 $f_y(0,0)=0$，可证 $f_{yx}(0,0)=1$，并不矛盾：
+混合二阶偏导交换需要相应连续性等额外条件。
+
+\origexample{4.18}{187}
+（北京市1990年竞赛题）设
+$u(x,y)=f(\ln\sqrt{x^2+y^2})$
+满足
+\[
+ u_{xx}+u_{yy}=(x^2+y^2)^{3/2},
+\]
+求一元函数 $f$ 的表达式。
+\origsolution
+置 $t=\ln\sqrt{x^2+y^2}$，
+$r^2=x^2+y^2>0$。
+因 $t_x=x/r^2,t_y=y/r^2$，且
+$t_{xx}+t_{yy}=0$，
+\[
+ u_{xx}+u_{yy}
+ =f''(t)(t_x^2+t_y^2)
+ =\frac{f''(t)}{r^2}.
+\]
+题设右端为 $r^3$，于是
+$f''(t)=r^5=e^{5t}$。
+两次积分得
+\[
+ \boxed{f(t)=\frac{e^{5t}}{25}+C_1t+C_2},
+ \qquad t\in\mathbb R.
+\]
+反向代入 $f''(t)=e^{5t}$ 得原方程，故该函数族既必要又充分。$r=0$ 不在原对数定义域内。
+
+\origexample{4.19}{187}
+（浙江省2013年竞赛题）设 $u(x,y)$ 满足
+\[
+ u_{xy}+u_y=0,\qquad
+ u(0,y)=y^2,\qquad u(x,1)=\cos x.
+\]
+求 $u(x,y)$。
+\origsolution
+对 $y$ 求导后的函数 $v=u_y$ 满足
+$v_x+v=0$，因为 $\partial_x(e^xv)=0$，在原题默认的全平面定义域内，$v(x,y)=e^{-x}h(y)$。
+对 $y$ 积分得
+$u(x,y)=e^{-x}H(y)+G(x)$。
+由 $u(0,y)=y^2$，
+$H(y)+G(0)=y^2$；再由
+$u(x,1)=\cos x$ 求得
+$G(x)=\cos x-e^{-x}H(1)$。
+合并并利用 $H(y)-H(1)=y^2-1$，
+\[
+ \boxed{u(x,y)=\cos x+e^{-x}(y^2-1)}.
+\]
+直接核验 $u_{xy}=-2ye^{-x}$、
+$u_y=2ye^{-x}$，且两个边值条件同时成立。
+
+\origexample{4.20}{187--188}
+（全国2020年初赛题）设
+\[
+ z=x f(y/x)+2y\varphi(x/y),
+\]
+$f,\varphi$ 均为二次可微的一元函数。
+（1）求 $z_x,z_{xy}$；
+（2）若 $f=\varphi$，且
+$\left.z_{xy}\right|_{x=a}=-by^2$，
+求 $f(y)$（其中 $a\ne0$，在非零变量区间上讨论）。
+\origsolution
+逐次应用链式法则：
+\[
+ \boxed{z_x=f(y/x)-\frac yx f'(y/x)
+ +2\varphi'(x/y)},
+\]
+\[
+ \boxed{z_{xy}=-\frac y{x^2}f''(y/x)
+ -\frac{2x}{y^2}\varphi''(x/y)}.
+\]
+若 $f=\varphi$，令 $y=au$、
+$K=a^3b$，题设等价于
+\[
+ u^3 f''(u)+2f''(1/u)=K u^4
+ \qquad (u\ne0).
+\]
+把 $u$ 换成 $1/u$ 得
+$u^{-3}f''(1/u)+2f''(u)=Ku^{-4}$。
+联立消去 $f''(1/u)$，得到
+\[
+ f''(u)=\frac K3\left(\frac2{u^4}-u\right).
+\]
+连续积分两次，
+\[
+ \boxed{f(u)=\frac{a^3b}{9}
+ \left(\frac1{u^2}-\frac{u^3}2\right)+C_1u+C_2},
+ \qquad u\ne0.
+\]
+反向代入：$u^3f''(u)=K(2/u-u^4)/3$，$2f''(1/u)=2K(2u^4-1/u)/3$，相加确为 $Ku^4$。若定义域为整个 $\mathbb R\setminus\{0\}$，两半轴上的积分常数可以分别选择；若另要求 $f$ 在0处也二次可微，则非零 $K$ 所产生的奇性使该要求不可能满足，而 $K=0$ 时连续可微性迫使两侧仿射函数拼成同一仿射函数。由于题面含 $x/y$、
+$y/x$，不得擅自把 $u=0$ 纳入定义域。
+
+\origexample{4.21}{188--189}
+（同济大学2014年竞赛题）设 $z=z(x,t)$
+具有连续二阶偏导，并满足波动方程
+\[
+ z_{tt}=z_{xx}.
+\]
+（1）证明 $z=F(x+t)+G(x-t)$；
+（2）若 $z(x,0)=f(x)$、$z_t(x,0)=g(x)$，
+求 $z(x,t)$。
+\origsolution
+令 $p=x+t,q=x-t$，原方程变成
+$-4z_{pq}=0$，在原题通常的全平面定义域内，取固定 $p_0,q_0$，由 $z_{pq}=0$ 积分得 $z(p,q)=z(p,q_0)+z(p_0,q)-z(p_0,q_0)$，所以 $z(p,q)=F(p)+G(q)$，证明（1）。若仅在一般开域上讨论，此表示至少在每个坐标矩形内成立，不能仅凭连通性断言全域分解。
+初值给出
+$F(x)+G(x)=f(x)$、
+$F'(x)-G'(x)=g(x)$。
+于是 $F'(x)=(f'(x)+g(x))/2$、
+$G'(x)=(f'(x)-g(x))/2$，
+代回获得达朗贝尔公式
+\[
+ \boxed{z(x,t)=\frac{f(x+t)+f(x-t)}2
+  +\frac12\int_{x-t}^{x+t}g(s)\,ds}.
+\]
+核对：$t=0$ 时积分消失，
+对 $t$ 求导时两个积分端点各贡献一半 $g(x)$，
+故初始速度确为 $g(x)$。当 $f\in C^2,g\in C^1$ 时，公式由两个单变量 $C^2$ 函数的和构成，确满足波动方程；上述推导同时保证全平面经典解的唯一性。
+
+\origexample{4.22}{189}
+（江苏省2008年竞赛题）设 $u(x,y)$
+具有连续二阶偏导，
+$A(u)=xu_x+yu_y$。
+（1）求 $A(u-A(u))$；
+（2）以 $\xi=y/x,\eta=x-y$ 为新变量，
+化简
+\[
+ x^2u_{xx}+2xyu_{xy}+y^2u_{yy}=0.
+\]
+\origsolution
+定义 Euler 算子 $A=x\partial_x+y\partial_y$。
+直接展开
+\[
+ A^2u=Au+x^2u_{xx}+2xyu_{xy}+y^2u_{yy},
+\]
+所以
+\[
+ \boxed{A(u-Au)=-
+ (x^2u_{xx}+2xyu_{xy}+y^2u_{yy})}.
+\]
+在 $x\ne0$ 且 $\eta\ne0$ 处，Jacobian 为 $-\eta/x^2\ne0$，逆变换为 $x=\eta/(1-\xi),y=\xi\eta/(1-\xi)$，
+有 $A\xi=0$、$A\eta=\eta$，
+因此 $A=\eta\partial_\eta$，
+\[
+ A(u-Au)=-\eta^2 u_{\eta\eta}.
+\]
+原方程即化为
+\[
+ \boxed{\eta^2u_{\eta\eta}=0}.
+\]
+在有效坐标域内，每个坐标矩形上可再积分为
+$u=\eta F(\xi)+G(\xi)$。若原变量定义域为完整的
+$x\ne0,\ x\ne y$ 的某个连通分支，则对应的
+$\xi$ 与 $\eta$ 各自取固定的开区间，坐标域
+是直积区域，上述表示可覆盖全分支；
+对任意子开域，单凭连通性并不能保证全域同一表示；
+在 $\eta=0$ 时即 $x=y$，整条对角线被映到 $(\xi,\eta)=(1,0)$，故此变换并非有效局部坐标，必须回到原变量讨论，不能直接除以 $\eta^2$。
+
+\origcomment
+退化直线上的信息可由原方程直接恢复。
+固定非零向量 $v=(p,q)$，在射线参数的任一
+连通区间定义 $h(t)=u(tp,tq)$。
+原方程给 $t^2h''(t)=0$，故在 $t>0$ 的
+每个连通区间 $h$ 为仿射函数。
+若定义域含原点且关于原点星形，并且
+$u$ 在原点可微、沿各射线二阶可导，
+那么连续性确定仿射截距为 $u(0,0)$，
+原点方向差商确定斜率为 $\nabla u(0,0)\cdot v$。
+因此整个这样的定义域上
+\[
+ u(x,y)=u(0,0)+u_x(0,0)x+u_y(0,0)y .
+\]
+反向任意仿射函数均满足原方程。
+这说明坐标变换所遗漏的原点及对角线，
+在相应全局正则条件下并非额外自由分支。
+
+\origexample{4.23}{189--190}
+（北京市2002年竞赛题）设 $z=f(x,y)$
+具有连续二阶偏导数，且 $f_y\ne0$。
+证明 $f(x,y)=C$ 的正则等值线为直线
+的充要条件是
+\[
+ (f_y)^2f_{xx}-2f_xf_yf_{xy}+(f_x)^2f_{yy}=0.
+\]
+\origsolution
+由 $f_y\ne0$，局部等值线可表示为 $y=y(x)$，
+满足 $f(x,y(x))=C$。
+隐函数求导给出
+\[
+ y'=-\frac{f_x}{f_y},\qquad
+ y''=-\frac{(f_y)^2f_{xx}-2f_xf_yf_{xy}
+ +(f_x)^2f_{yy}}{(f_y)^3}.
+\]
+若等值线是直线，则 $y''=0$，必要性成立。原书物理页189的必要性论证称直线等值线意味着两个一阶偏导均为常数，这一步不成立：例如在 $x>-1$ 上取 $f(x,y)=y/(1+x)$，
+其等值线 $y=C(1+x)$ 均是直线的一部分，
+且 $f_y=1/(1+x)>0$，却沿每条等值线随 $x$
+变化。故即使把「偏导为常数」限制在等值线上，
+也不能成立。应以上述隐函数二阶导恒等式证明。
+反过来，若分子沿正则等值线恒为零，
+则 $y''\equiv0$，所以在每个连通图像区间上
+$y(x)=mx+c$，充分性成立。
+\origcomment
+该结论关于\emph{各连通正则等值线分支}
+的局部直线性成立；若一个等值集由
+多个不相交的分支组成，不能未经论证
+称其为一条全局唯一的直线。
+
+\origcomment
+也可把局部结论加强到每个连通正则等值线分支。
+由于 $f_y\ne0$，在该分支上斜率
+$-f_x/f_y$ 处处有定义且连续；
+分子恒零使它在每个局部图形上为常数，
+所以在整个连通分支上为同一常数 $m$。
+同理局部常数 $y-mx$ 在连通分支上为同一
+常数 $c$。故每个连通分支确实包含于
+一条直线 $y=mx+c$，而不是只能断言局部直线性。
+不同连通分支仍可能对应不同直线。
+
+\origexample{4.24}{190}
+（全国2011年初赛题）设 $z=z(x,y)$
+由方程
+\[
+ F\!\left(z+\frac1x,\ z-\frac1y\right)=0
+\]
+隐式确定，具有连续二阶偏导。
+证明
+\[
+ x^2z_x-y^2z_y=1,
+\]
+\[
+ x^3z_{xx}+xy(x-y)z_{xy}-y^3z_{yy}+2=0.
+\]
+\origsolution
+在 $xy\ne0$ 的局部有效隐函数支上，
+设 $u=z+1/x$、$v=z-1/y$，
+且 $F_u+F_v\ne0$。
+定义方向微分算子
+$L=x^2\partial_x-y^2\partial_y$。
+由于
+\[
+ Lu=Lz-1,\qquad Lv=Lz-1,
+\]
+沿解支有
+$0=L(F(u,v))=(F_u+F_v)(Lz-1)$。
+于是 $Lz=1$，即第一个恒等式。
+对它分别求偏导，
+\[
+ 2xz_x+x^2z_{xx}-y^2z_{xy}=0,
+\]
+\[
+ x^2z_{xy}-2yz_y-y^2z_{yy}=0.
+\]
+前式乘 $x$，后式乘 $y$，相加并使用
+$2(x^2z_x-y^2z_y)=2$，便得第二个恒等式。
+\origcomment
+原书直接使用隐函数求导公式，实际采用了 $F_u+F_v\ne0$ 的正则条件。如果按「方程确定隐函数」的通常局部唯一性理解，还可不用该非退化条件：记 $p=1/x+1/y,\ w=z+1/x$，则原方程成为 $F(w,w-p)=0$。$(x,y)\mapsto(x,p)$ 在 $xy\ne0$ 处局部可逆；固定 $p$ 时局部唯一的根 $w$ 不随 $x$ 改变，故 $Lw=0$（因 $Lp=0$），即 $Lz=1$。若只要求某函数满足等式而不要求方程确实确定它，则结论并非无条件成立，例如 $F\equiv0,z\equiv0$。
+
+\origexample{4.25}{191}
+（南京大学1995年竞赛题）若
+$u=(x+y)/(x-y)$，求
+\[
+ \left.\frac{\partial^{m+n}u}
+ {\partial x^m\partial y^n}\right|_{(x,y)=(2,1)}
+ \qquad (m,n\ge1).
+\]
+\origsolution
+写
+$u=1+2y/(x-y)$。
+对 $x$ 求 $m$ 次导数后，
+\[
+ \partial_x^m u
+ =2(-1)^m m!y(x-y)^{-m-1}.
+\]
+也可写为
+$-2m![(y-x)^{-m}+x(y-x)^{-m-1}]$。
+对 $y$ 再求 $n$ 次：
+\[
+ \partial_y^n\partial_x^m u
+ =-2(-1)^n\left[
+ \frac{m(m+n-1)!}{(y-x)^{m+n}}
+ +\frac{x(m+n)!}{(y-x)^{m+n+1}}\right].
+\]
+在 $(2,1)$ 有 $y-x=-1$，
+故所求为
+\[
+ \boxed{2(-1)^m(m+n-1)!(m+2n)}.
+\]
+\origcomment
+中间式采用上一步已提取 $m!$ 的表达式
+并逐项求导；最终结果可用 $m=n=1$
+与直接混合二阶偏导核验：$u_{xy}(2,1)=-6$。另一简捷核验是直接对 $2(-1)^mm!y(x-y)^{-m-1}$ 用 Leibniz 法则求 $n$ 阶 $y$ 导数，只有对因子 $y$ 求0阶和1阶两项，在 $(2,1)$ 合并为 $2(-1)^m[(m+n)!+n(m+n-1)!]$，与答案一致。
+% SOURCE-PART chapters/65-topic4-multivariable-examples-4-26-to-4-31.tex 9c9382ed1273a8506bb9678fc400d6f01e31a555
+% 陈仲2024专题四原例4.26--4.31，扫描物理页191--195，
+% 印刷181--185页；由真实原书题面撰写可复核LaTeX解答。
+\section{专题四：多元函数极值与条件极值}
+
+\origexample{4.26}{191--192}
+（全国2017年初赛题）设二元函数 $f(x,y)$
+具有连续的二阶偏导数。
+对任意角度 $\alpha$，定义
+$g_\alpha(t)=f(t\cos\alpha,t\sin\alpha)$。
+若对每个 $\alpha$ 都有
+$g_\alpha'(0)=0$ 且 $g_\alpha''(0)>0$，
+证明 $(0,0)$ 是 $f$ 的严格极小值点。
+\origsolution
+链式法则给出
+$g_\alpha'(0)=f_x(0,0)\cos\alpha+
+f_y(0,0)\sin\alpha$。
+取 $\alpha=0,\pi/2$，得到
+$\nabla f(0,0)=0$。
+令 Hessian 矩阵
+\[
+ H=\begin{pmatrix}f_{xx}(0,0)&f_{xy}(0,0)\\
+ f_{xy}(0,0)&f_{yy}(0,0)\end{pmatrix}.
+\]
+则任意单位向量
+$\boldsymbol e_\alpha=(\cos\alpha,\sin\alpha)$ 满足
+\[
+ \boldsymbol e_\alpha^T H\boldsymbol e_\alpha
+ =g_\alpha''(0)>0.
+\]
+由单位圆紧致且该二次型连续，
+存在统一的 $\lambda>0$，
+使对所有单位方向有
+$\boldsymbol e^TH\boldsymbol e\ge\lambda$。
+二阶 Taylor--Peano 公式因而给出
+\[
+ f(h,k)-f(0,0)\ge
+ \frac{\lambda}{2}(h^2+k^2)+o(h^2+k^2)>0
+\]
+具体地，令 $r=\sqrt{h^2+k^2}$，取充分小的 $r$ 使 Peano 余项的绝对值不超过 $\lambda r^2/4$，则函数增量至少为 $\lambda r^2/4>0$，对所有方向同时成立。
+故原点为严格极小值点。
+\origcomment
+关键是借 Hessian 的连续性与单位圆的紧致性
+取得对\emph{所有方向统一}的正下界，
+不能简单地将「每条直线上的局部极小」
+当作二元极小的充分条件。
+
+\origexample{4.27}{192--193}
+（北京市1993年竞赛题）设 $b>0$，
+求函数
+\[
+ f(x,y)=\frac1{y^2}
+ \exp\!\left(-\frac{(x-a)^2+(y-b)^2}{2y^2}\right),
+ \qquad y\ne0,
+\]
+的最大值及相应的 $(x_0,y_0)$。
+\origsolution
+固定 $y\ne0$，指数中 $(x-a)^2\ge0$，
+故 $f(x,y)\le f(a,y)$，
+等号当且仅当 $x=a$。
+记
+\[
+ h(y)=f(a,y)=y^{-2}
+ \exp\left(-\frac{(y-b)^2}{2y^2}\right).
+\]
+令 $t=b/y$（$t\ne0$），化为
+$h(y)=b^{-2} t^2e^{-(t-1)^2/2}$。
+因此
+\[
+ \frac{d}{dt}\ln (b^2h)
+ =\frac2t-(t-1).
+\]
+驻点满足 $t^2-t-2=(t-2)(t+1)=0$。
+若 $t>0$，唯一极大点 $t=2$（$y=b/2$），
+值为 $4/(b^2\sqrt e)$；
+若 $t<0$，唯一极大点 $t=-1$（$y=-b$），
+值为 $1/(b^2e^2)$。
+当 $t\to0$ 或 $|t|\to\infty$，
+$h\to0$，所以两半轴上述极大值均是全局最大。
+因 $4/\sqrt e>1/e^2$，
+整个定义域内唯一最大点及最大值为
+\[
+ \boxed{(x_0,y_0)=(a,b/2),\qquad
+ f_{\max}=\frac4{b^2\sqrt e}}.
+\]
+
+\origexample{4.28}{193}
+（江苏省2017年竞赛题）求
+\[
+ f(x,y)=3(x-2y)^2+x^3-8y^3
+\]
+的极值，并证明 $f(0,0)=0$ 不是极值。
+\origsolution
+偏导为
+$f_x=6(x-2y)+3x^2$、
+$f_y=-12(x-2y)-24y^2$。
+由两驻点方程得 $x-2y=-x^2/2=-2y^2$，故 $x^2=4y^2$。取 $x=2y$ 时仅得原点；取 $x=-2y$ 时 $-4y=-2y^2$，得 $y=0,2$。于是全部驻点为
+$(-4,2)$ 与 $(0,0)$。
+Hessian 为
+\[
+ H=\begin{pmatrix}
+ 6+6x&-12\\-12&24-48y
+ \end{pmatrix}.
+\]
+在 $(-4,2)$，
+$H=\begin{psmallmatrix}-18&-12\\-12&-72\end{psmallmatrix}$，
+行列式 $1152>0$，首主子式为负，
+所以是严格局部极大值点，且
+$\boxed{f(-4,2)=64}$。
+在原点 Hessian 行列式为0，二阶判别不充分。
+取 $y=0$、$x>0$ 小，有
+$f(x,0)=3x^2+x^3>0$；
+另取 $x=2y-y^2$、$y>0$ 小，
+\[
+ f(2y-y^2,y)
+ =3y^4+(2y-y^2)^3-8y^3
+ =-y^4(y-3)^2<0.
+\]
+两路径趋原点却取正负值，
+所以 $\boxed{(0,0)\text{ 不是极值点}}$。
+
+\origexample{4.29}{193--194}
+（北京市2010年竞赛题）求
+\[
+ u=x_1+\frac{x_2}{x_1}+\frac{x_3}{x_2}
+ +\cdots+\frac{x_n}{x_{n-1}}+\frac2{x_n}
+\]
+在 $x_i>0$（$i=1,\dots,n$）上的极值。
+\origsolution
+记 $n+1$ 个严格正数
+\[
+ t_1=x_1,\quad t_k=x_k/x_{k-1}\ (2\le k\le n),
+ \quad t_{n+1}=2/x_n.
+\]
+它们的乘积恰为 $2$。
+由算术--几何平均不等式，
+\[
+ u=\sum_{k=1}^{n+1}t_k
+ \ge(n+1)\Bigl(\prod_{k=1}^{n+1}t_k\Bigr)^{1/(n+1)}
+ =\boxed{(n+1)2^{1/(n+1)}}.
+\]
+取等当且仅当所有 $t_k=c=2^{1/(n+1)}$，
+依次解得
+$\boxed{x_k=c^k=2^{k/(n+1)}\ (1\le k\le n)}$。
+此等号点唯一，故给出严格全局极小值；
+固定其余变量，令 $x_1\to+\infty$ 可令函数无界，所以不存在全局最大值。又固定其余变量时，关于 $x_1$ 的函数为 $x_1+K/x_1+\text{常数}$，其中 $K=x_2>0$（$n=1$ 时 $K=2$），二阶导数 $2K/x_1^3>0$，故任一点均不可能是局部极大值。
+还须排除其他局部极小值：令 $s_i=\ln x_i$，
+$u=e^{s_1}+\sum_{k=2}^n e^{s_k-s_{k-1}}+2e^{-s_n}$。
+对任意非零方向 $v=(v_1,\ldots,v_n)$，
+其二阶方向导数为
+\[
+ e^{s_1}v_1^2+\sum_{k=2}^n e^{s_k-s_{k-1}}
+ (v_k-v_{k-1})^2+2e^{-s_n}v_n^2>0.
+\]
+因此在对数坐标下严格凸，局部极小点必为全局
+极小点，且仅有前述等号点。对数变换为光滑双射，
+所以原正象限上也不存在其他局部极小点。
+\origcomment
+这种望远镜乘积的 AM--GM 证明
+既能给出全局最优性，又无需额外核验
+驻点 Hessian 的正定性。
+
+\origexample{4.30}{194}
+（江苏省2010年竞赛题）如原书图所示，
+$ABCD$ 是等腰梯形，$BC\parallel AD$，
+且 $AB+BC+CD=8$。
+求 $AB,BC,AD$ 的长，使梯形绕底边 $AD$
+旋转一周所成旋转体的体积最大。
+\origsolution
+令 $BC=x$、梯形每侧水平投影
+$AE=y$，则 $AD=x+2y$、$AB=CD=(8-x)/2$，
+高 $h$ 满足
+\[
+ h^2=\frac{(8-x)^2}{4}-y^2,\quad
+ 0<x<8,\quad0<y<(8-x)/2.
+\]
+旋转体由中间圆柱及两侧相同的圆锥组成，
+故
+\[
+ V=\pi h^2\left(x+\frac{2y}{3}\right)
+ =\frac{\pi}{12}[(8-x)^2-4y^2](3x+2y).
+\]
+内部驻点方程为
+\[
+ \begin{cases}
+ 2(x-8)(3x+2y)+3[(x-8)^2-4y^2]=0,\\
+ -8y(3x+2y)+2[(x-8)^2-4y^2]=0.
+ \end{cases}
+\]
+令 $q=8-x$、$L=3x+2y>0$、$D=q^2-4y^2$。第二式给 $D=4yL$，第一式给 $2qL=3D$，故 $q=6y$。再由 $32y^2=4y(3x+2y)$ 得 $x=2y$，于是 $8=x+6y=8y$。在允许的物理区域中唯一解为 $(x,y)=(2,1)$，
+此时 $AB=3$、$AD=4$、$h^2=8$。
+\textbf{全局性核验：}令
+$q=8-x=2AB$，再把 $x=8-q$ 写入体积。
+在边界 $y=q/2$ 时 $h=0$，体积为零；
+在 $y=0$ 时函数为
+$V=\frac\pi4(8-x)^2x$，其最大值是
+$\frac{512\pi}{27}<\frac{64\pi}{3}$；
+在 $x=0$ 时
+$V=\frac\pi6 y(64-4y^2)$（$0\le y\le4$），
+其最大值为 $256\pi/(9\sqrt3)<64\pi/3$。
+由有界闭包上连续性、有限内部驻点与边界比较，
+可确定上述点给出全局最大体积
+$\boxed{V_{\max}=64\pi/3}$。
+故
+\[
+ \boxed{AB=3,\quad BC=2,\quad AD=4}.
+\]
+\origcomment
+原书图中 $AD$ 为较长底边，以上体积公式采用这一图示条件。补绘变量及垂足：
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\draw[thick] (0,2.5) node[above left] {$A$} -- (5,2.5) node[above right] {$D$} -- (4,0) node[below right] {$C$} -- (1,0) node[below left] {$B$} -- cycle;
+\draw[dashed] (1,0)--(1,2.5) node[above] {$E$};
+\draw[dashed] (4,0)--(4,2.5);
+\draw (1,2.3)--(1.2,2.3)--(1.2,2.5);
+\node[above] at (.5,2.5) {$y$};
+\node[below] at (2.5,0) {$x$};
+\node[left] at (1,1.15) {$h$};
+\end{tikzpicture}
+\end{center}
+若另允许 $AD<BC$，令 $w=(BC-AD)/2>0$，则外轮廓为圆柱，扣去两端圆锥后 $V=\pi h^2(BC-2w/3)\le\pi(8-BC)^2 BC/4\le512\pi/27$，不超过本题最大值。
+
+\origexample{4.31}{194--195}
+（江苏省1994年竞赛题）实数 $a,b$ 满足
+\[
+ \int_a^b|x|\,dx=\frac12,\qquad a\le0\le b.
+\]
+求抛物线 $y=x^2+ax$ 与直线 $y=bx$
+围成图形的面积的最大值与最小值。
+\origsolution
+约束积分化为
+$(a^2+b^2)/2=1/2$，即
+$a^2+b^2=1$。
+两曲线交于 $x=0,b-a$，且区间内直线在上。
+因此
+\[
+ S=\int_0^{b-a}\bigl[(b-a)x-x^2\bigr]dx
+ =\frac{(b-a)^3}{6}.
+\]
+由于 $a\le0\le b$，
+令 $c=-a\ge0$，则 $c^2+b^2=1$，
+且 $b-a=b+c$。
+由 $1\le b+c\le\sqrt2$
+（前者由 $(b+c)^2=1+2bc\ge1$，
+后者由 Cauchy--Schwarz），
+\[
+ \boxed{S_{\min}=\frac16,\qquad
+ S_{\max}=\frac{\sqrt2}{3}}.
+\]
+最小值在 $(a,b)=(-1,0)$ 或 $(0,1)$ 取得；
+最大值在 $(a,b)=(-1/\sqrt2,1/\sqrt2)$ 取得。
+% SOURCE-PART chapters/67-topic4-original-examples-4-32-to-4-35.tex a7463a29119c2ab241043626c141ae7f419b72c9
+% 陈仲《高等数学竞赛题解析教程（2024）》专题四原例4.32—4.35。
+% 已据用户上传、SHA-256=760f0054...2014dfb的扫描逐页核验。
+% PDF物理页195—198，原书印刷页185—188。每例一则独立数学证明。
+\section{专题四：空间曲线、切平面距离与区域最值}
+\subsection{真实原例4.32—4.35（源扫描页195—198）}
+
+\origexample{4.32}{195--196}
+（江苏省2018年竞赛题）曲面
+$x^2+2y^2+4z^2=8$ 与平面 $x+2y+2z=0$
+的交线为椭圆 $\Gamma$，其在 $xOy$ 平面上的投影
+为椭圆 $\Gamma_1$。
+（1）求 $\Gamma_1$ 的四个顶点 $A_1,A_2,A_3,A_4$；
+（2）判断 $\Gamma$ 的四个顶点在 $xOy$ 平面上的投影
+是否为 $A_1,A_2,A_3,A_4$，并给出理由。
+\origsolution
+由平面方程 $z=-(x+2y)/2$ 消去 $z$，
+$\Gamma_1$ 的方程为
+\[
+ x^2+2xy+3y^2=4.
+\]
+它关于原点中心对称。记 $R=x^2+y^2$；
+用拉格朗日乘子研究 $R$ 在椭圆上的极值，
+或直接对矩阵
+$\begin{psmallmatrix}1&1\\1&3\end{psmallmatrix}$
+作正交对角化，其特征值为 $2\pm\sqrt2$。
+特征向量可取 $(\sqrt2-1,1)$ 与 $(-1-\sqrt2,1)$，二者正交，代入椭圆方程均满足右端为4。由中心对称性及正交对角化，相应四个顶点为
+\[
+ \boxed{\begin{aligned}
+ A_1&=(-1+\sqrt2,1),&
+ A_2&=(-1-\sqrt2,1),\\
+ A_3&=(1-\sqrt2,-1),&
+ A_4&=(1+\sqrt2,-1).
+ \end{aligned}}
+\]
+它们在 $\Gamma$ 上的唯一提升点是
+$B_i=(A_{i,x},A_{i,y},-(A_{i,x}+2A_{i,y})/2)$。
+尤其
+\[
+ B_1=\left(-1+\sqrt2,\,1,\,
+ -\frac{1+\sqrt2}{2}\right),\quad
+ B_2=\left(-1-\sqrt2,\,1,\,
+ \frac{\sqrt2-1}{2}\right).
+\]
+计算得到
+\[
+ B_1\cdot B_2=-1+1-\frac14=-\frac14\ne0.
+\]
+但以原点为中心的空间椭圆，
+其两条不同主轴互相正交；
+若上述四点就是空间椭圆的四个顶点，
+则两个不同轴上的 $OB_1$、$OB_2$ 必垂直，
+矛盾。因此
+$\boxed{\text{空间椭圆四顶点的投影不等于
+平面椭圆的这四个顶点}}$。
+\origcomment
+这是原书第195—196页的投影与主轴题。
+这里给出「两候选轴不正交」的直接反证，
+避免把投影面内的欧氏长度与三维主轴长度混淆。原书面积反证也可恢复：平面椭圆的面积为 $\pi\sqrt{(4-2\sqrt2)(4+2\sqrt2)}=2\sqrt2\pi$，投影面积因子为 $2/3$，故空间椭圆面积为 $3\sqrt2\pi$。若 $B_1,B_2$ 是主轴顶点，其长度乘积为 $\sqrt{(19-6\sqrt2)(19+6\sqrt2)}/4=17/4$，面积将为 $17\pi/4$，与真实面积矛盾。
+
+\origexample{4.33}{196--197}
+（全国2011年决赛题）设
+$\Sigma_1:x^2/a^2+y^2/b^2+z^2/c^2=1$
+（$0<c<b<a$），
+$\Sigma_2:z^2=x^2+y^2$。
+两曲面的交线为 $\Gamma$。
+求 $\Sigma_1$ 在 $\Gamma$ 各点处的
+切平面到原点距离的最大值、最小值。
+\origsolution
+在 $P=(x,y,z)\in\Gamma$ 处，切平面为
+\[
+ \frac{xX}{a^2}+\frac{yY}{b^2}
+ +\frac{zZ}{c^2}=1.
+\]
+因此原点到切平面的距离是
+\[
+ d=\left(\frac{x^2}{a^4}+
+ \frac{y^2}{b^4}+\frac{z^2}{c^4}\right)^{-1/2}.
+\]
+令 $x=r\cos t,y=r\sin t,z=\pm r$，
+则由椭球约束
+$r^2(\cos^2t/a^2+\sin^2t/b^2+1/c^2)=1$，
+从而
+\[
+ d^2=
+ \frac{c^{-2}+a^{-2}\cos^2t+b^{-2}\sin^2t}
+ {c^{-4}+a^{-4}\cos^2t+b^{-4}\sin^2t}.
+\]
+将 $s=\cos^2t$ 代入，则 $d^2$
+是 $s\in[0,1]$ 上分母严格正的
+\emph{一次函数比一次函数}。
+其导数符号恒定（或者恒为零），
+故全局最大值和最小值必可在 $s=0,1$ 取到。
+两端距离分别为
+\[
+ d_x=ac\sqrt{\frac{a^2+c^2}{a^4+c^4}},
+ \qquad
+ d_y=bc\sqrt{\frac{b^2+c^2}{b^4+c^4}}.
+\]
+因此无须事先假定哪一个更大：
+\[
+ \boxed{d_{\max}=\max\{d_x,d_y\},\qquad
+ d_{\min}=\min\{d_x,d_y\}.}
+\]
+进一步，若 $d_x=d_y$，则上述一次分式恒为常数，交线每一点同时取最大和最小值；否则该分式严格单调，两个端点分别对应 $y=0$ 或 $x=0$，且 $r=ac/\sqrt{a^2+c^2}$ 或 $bc/\sqrt{b^2+c^2}$。两个锥面分支取 $z=\pm r$ 时距离相同，
+因此没有遗漏负锥面的极值点。
+
+\origexample{4.34}{197--198}
+（江苏省2019年竞赛题）证明对 $x\ge0,y\ge0$，
+\[
+ e^{x+y-2}\ge\frac{x^2+3y^2}{12}.
+\]
+\origsolution
+令 $s=x+y\ge0$。注意
+\[
+ x^2+3y^2\le3(x+y)^2=3s^2,
+\]
+因为右边与左边之差为
+$2x^2+6xy\ge0$。
+另一方面函数 $s^2e^{-s}$ 在
+$[0,\infty)$ 上的最大值是 $4e^{-2}$：
+求导 $s(2-s)e^{-s}$，唯一正的极大点为 $s=2$。
+于是
+\[
+ (x^2+3y^2)e^{-(x+y)}
+ \le3s^2e^{-s}\le12e^{-2}.
+\]
+移项即得所证不等式。
+等号当且仅当两步同时取等，
+即 $\boxed{x=0,\ y=2}$。
+这里不用只检查坐标轴与驻点，
+已直接覆盖非紧的整个第一象限。
+
+\origexample{4.35}{198}
+（江苏省2006年竞赛题）求
+\[
+ f(x,y)=x^2+\sqrt2\,xy+2y^2
+\]
+在闭区域 $x^2+2y^2\le4$ 的最大值、最小值。
+\origsolution
+设 $u=x,v=\sqrt2y$，则约束变成
+$u^2+v^2\le4$，目标函数为
+\[
+ f=u^2+uv+v^2.
+\]
+由 $|uv|\le(u^2+v^2)/2$，
+\[
+ \frac12(u^2+v^2)\le f
+ \le\frac32(u^2+v^2)\le6.
+\]
+左端最小值0只有在 $u=v=0$ 时成立。
+上界6当且仅当
+$u^2+v^2=4$ 且 $uv=(u^2+v^2)/2=2$，
+即 $u=v=\pm\sqrt2$（同号）。
+因此
+\[
+ \boxed{f_{\min}=0\ \text{于 }(0,0),\qquad
+ f_{\max}=6\ \text{于 }(\sqrt2,1),(-\sqrt2,-1).}
+\]
+该方法直接对角化二次型的夹角项，
+也可视为标准 Rayleigh 商的初等证明。
+% SOURCE-PART chapters/68-topic4-original-exercises-01-to-09.tex 5f64dbfb6e51d9aab0e3b259c8504a0f0c07158e
+% 陈仲（2024）专题四练习题1--9：用户PDF物理页199，
+% 源书印刷页189。题面依源扫描录入；答案为独立编辑的逐题推导。
+\section{专题四练习题及独立详解（第一批）}
+\newcommand{\chenFourExercise}[1]{\par\medskip\noindent\textbf{原书练习 #1}\quad}
+\newcommand{\chenFourAnswer}{\par\smallskip\noindent\textbf{严格解析}\quad}
+
+\chenFourExercise{1} 求以下六个二元极限：
+\[
+\begin{gathered}
+(1)\ \lim_{x,y\to+\infty}
+ \left(\frac{xy}{x^2+y^2}\right)^{xy},
+\qquad
+(2)\ \lim_{\substack{x\to3\\y\to+\infty}}
+ \left(1+\frac1y\right)^{\frac{y^2}{x+y}},\\
+(3)\ \lim_{(x,y)\to(0,0)}(x^2+y^2)^{xy},
+\quad
+(4)\ \lim_{(x,y)\to(0,0)}
+ \frac{xy(x+y)}{x^2+y^2},\\
+(5)\ \lim_{\substack{x\to0\\y\to2}}
+ \frac{\sqrt{1+xy}-1}{xy^2},
+\qquad
+(6)\ \lim_{(x,y)\to(0,0)}
+ \frac{\sqrt{1+xy}-1}{x-y}.
+\end{gathered}
+\]
+\chenFourAnswer
+（1）充分大时 $x,y>0$，且
+$0<xy/(x^2+y^2)\le1/2$，指数 $xy\to\infty$，
+故 $\boxed0$。
+（2）取对数，$\ln(1+1/y)\sim1/y$，
+指数乘积为
+$\frac{y^2}{x+y}\ln(1+1/y)\to1$，
+故极限 $\boxed e$。
+（3）记 $r^2=x^2+y^2$，有
+$|xy|\le r^2/2$，从而
+$|xy\ln r^2|\le (r^2/2)|\ln r^2|\to0$，原极限 $\boxed1$。
+（4）由
+$|xy(x+y)|/r^2\le |x+y|/2\to0$，
+极限 $\boxed0$。
+（5）有理化得到
+$\frac{1}{y(\sqrt{1+xy}+1)}
+\longrightarrow\boxed{\frac14}$。
+（6）沿 $y=0,x\ne0$ 函数恒零；
+沿 $x=t,y=t+t^3$，
+\[
+ \frac{\sqrt{1+t(t+t^3)}-1}{-t^3}
+ \sim-\frac1{2t}\quad(t\to0),
+\]
+故二元极限 $\boxed{\text{不存在}}$。
+注：上述多元极限均按各自题面规定的实数定义域进行。
+
+\chenFourExercise{2} 已知
+$f(x,y)=e^{\sqrt{x^2+y^4}}$。
+判断原点的两个偏导数是否存在（原书四选一）。
+\chenFourAnswer
+沿 $y=0$，
+\[
+ \frac{f(h,0)-f(0,0)}h
+ =\frac{e^{|h|}-1}h\to
+ \begin{cases}1,&h\to0^+,\\-1,&h\to0^-.\end{cases}
+\]
+故 $f_x(0,0)$ 不存在。
+沿 $x=0$，
+$f(0,k)=e^{k^2}$，因而
+$\lim_{k\to0}(e^{k^2}-1)/k=0$，
+即 $f_y(0,0)=0$。
+所以选 $\boxed{\mathrm B}$。
+
+\chenFourExercise{3} 讨论「函数在 $(a,b)$ 连续」
+是「该点可偏导」的何种条件（四选一）。
+\chenFourAnswer
+连续不是充分条件：如 $f(x,y)=|x-a|$
+在 $(a,b)$ 连续，但 $f_x(a,b)$ 不存在。
+连续也不是必要条件：
+令
+\[
+ f(x,y)=\begin{cases}
+ \dfrac{(x-a)(y-b)}{(x-a)^2+(y-b)^2},
+ &(x,y)\ne(a,b),\\0,&(x,y)=(a,b).
+ \end{cases}
+\]
+沿任一坐标轴两个偏导均为零，
+但沿 $x-a=y-b$ 趋点时函数恒为 $1/2$，
+不连续。故选 $\boxed{\mathrm D}$（既不充分也不必要）。
+此处所谓“无关条件”仅表示不存在上述两个逻辑蕴含，
+并非声称连续性与偏导数之间毫无数学联系。
+
+\chenFourExercise{4} 讨论「该点可偏导」
+是「该点连续」的何种条件（四选一）。
+\chenFourAnswer
+题3的两个反例分别显示可偏导不保证连续、
+连续也不保证可偏导，
+故选 $\boxed{\mathrm D}$（非充分亦非必要）。
+
+\chenFourExercise{5} 讨论「该点可微」
+是「该点连续」的何种条件（四选一）。
+\chenFourAnswer
+可微定义给出
+$f(a+h,b+k)-f(a,b)=Ah+Bk+o(\sqrt{h^2+k^2})$，
+必连续。但 $|x-a|$ 连续而不在该点可微。
+故是充分而非必要条件，选 $\boxed{\mathrm A}$。
+
+\chenFourExercise{6} 讨论「该点可微」
+是「该点可偏导」的何种条件（四选一）。
+\chenFourAnswer
+在可微等式中分别令 $k=0$ 与 $h=0$，
+偏导数必存在且等于 $A,B$。
+反向不成立，如题3第二个反例在原点
+虽有两个偏导却不连续，而可微必连续。
+故选 $\boxed{\mathrm A}$。
+
+\chenFourExercise{7} 讨论「该点可微」
+是「该点具有连续偏导数」的何种条件（四选一）。
+\chenFourAnswer
+偏导数在该点邻域存在且在该点连续，
+将增量分成 $f(a+h,b+k)-f(a,b+k)$ 与 $f(a,b+k)-f(a,b)$，分别用一元中值定理，减去 $f_x(a,b)h+f_y(a,b)k$ 后为 $h\,o(1)+k\,o(1)=o(\sqrt{h^2+k^2})$，故可微，
+所以后者充分地保证前者。
+但可微不要求偏导在原点连续，例如
+\[
+ f(x,y)=
+ \begin{cases}
+ x^2\sin(1/x),&x\ne0,\\
+ 0,&x=0
+ \end{cases}
+\]
+与 $y$ 无关，原点可微（$|f|\le x^2$），但 $x\ne0$ 时 $f_x=2x\sin(1/x)-\cos(1/x)$，取 $x=1/(2\pi n)$ 时 $f_x=-1$，而 $f_x(0,0)=0$，所以 $f_x$ 不连续。
+故「可微」只是「有连续偏导数」的
+必要而非充分条件，选 $\boxed{\mathrm B}$。
+
+\chenFourExercise{8} 讨论
+\[
+ f(x,y)=
+ \begin{cases}
+ \dfrac{y(x-y)}{x+y},&(x,y)\ne(0,0),\\
+ 0,&(x,y)=(0,0)
+ \end{cases}
+\]
+在原点的连续性、偏导性与可微性。
+\chenFourAnswer
+原书物理页199的分式在 $x+y=0$ 的非原点处
+也没有定义，须把定义域理解为
+$D=\{x+y\ne0\}\cup\{(0,0)\}$。
+相对于该定义域，
+$f_x(0,0)=0$，
+$f_y(0,0)=\lim_{k\to0}[-k-0]/k=-1$，
+故两个偏导都存在。
+但沿
+$(x,y)=(-t+t^3,t)$（$t\ne0$）有
+\[
+ f(-t+t^3,t)
+ =\frac{t(-2t+t^3)}{t^3}
+ =-\frac2t+t,
+\]
+趋原点却无有限极限。因此原点
+$\boxed{\text{相对定义域不连续，但两个偏导均存在}}$。
+若按相对定义域的线性余项定义可微性，
+可微必蕴含相对连续，因此此处也不满足该定义。
+若教材仅对开邻域内有定义的函数讨论全微分，
+原题未补齐 $x+y=0$ 上的函数值之前，
+严格说并未满足该定义的适用前提；
+任何补法均不能消除上述定义域内的不连续性，
+所以任何此类延拓在原点都不可微。
+
+\chenFourExercise{9} 设
+\[
+ f(x,y)=\begin{cases}
+ xy\sin\frac1{x^2+y^2},&(x,y)\ne(0,0),\\
+ 0,&(x,y)=(0,0).
+ \end{cases}
+\]
+讨论其在原点的连续性、可偏导性与可微性。
+\chenFourAnswer
+记 $r=\sqrt{x^2+y^2}$。因
+$|xy|\le r^2/2$，
+\[
+ |f(x,y)|\le r^2/2\to0,\qquad
+ \frac{|f(x,y)|}{r}\le r/2\to0.
+\]
+故连续，而且全微分存在且为零。
+沿 $y=0$ 或 $x=0$，函数恒零，
+所以 $f_x(0,0)=f_y(0,0)=0$。
+综上
+$\boxed{\text{原点连续、有两个偏导，且可微；
+全微分为零}}$。
+% SOURCE-PART chapters/69-topic4-original-exercise-10-twelve-subparts.tex 4b8d977dd2ae3a630fb61cd1fae9187596d9d937
+% 陈仲（2024）专题四习题10，扫描PDF物理页200，
+% 印刷页190；原题一号含12个小问，须作为一个原书题号计数。
+\section{专题四原练习10：十二组微分与复合求导}
+\chenFourExercise{10}
+原书要求计算以下十二个函数的偏导、全微分或二阶导数。
+\chenFourAnswer
+以下 $f_1,f_2$ 表示二元函数对第一、第二自变量
+的偏导；当涉及分母、对数、反三角函数或逆函数时，
+均在相应运算实际有定义的局部区间内计算。
+
+\paragraph{（1）}
+已知
+$f(x,y)=x^2+(\ln y)\arcsin\sqrt{x/(x^2+y^2)}$，
+求 $f_x(2,1),f_y(2,1)$。
+在 $(2,1)$ 的一个充分小开邻域内 $y>0,0<x/(x^2+y^2)<1$，故各因子均可微。在 $y=1$ 上 $\ln y=0$，
+因此
+\[
+ \boxed{f_x(2,1)=4,\qquad
+ f_y(2,1)=\arcsin\sqrt{\frac25}}.
+\]
+
+\paragraph{（2）}
+$z=(1+xy)^y$，求 $z_x,z_y$。
+在通常实数幂定义域 $1+xy>0$ 上先取 $\ln z=y\ln(1+xy)$，得
+\[
+ \boxed{z_x=\frac{y^2}{1+xy}(1+xy)^y},\quad
+ \boxed{z_y=(1+xy)^y
+ \left[\ln(1+xy)+\frac{xy}{1+xy}\right]}.
+\]
+
+\paragraph{（3）}
+$z=x^3f(y/x^2)$，$f$ 可导，求 $z_x,z_y$。
+记 $u=y/x^2$，有
+\[
+ \boxed{z_x=3x^2f(u)-2y f'(u),\qquad
+ z_y=xf'(u)}.
+\]
+
+\paragraph{（4）}
+$z=\arctan[(x+y)/(x-y)]$，求 $\mathrm dz$。
+利用
+$\mathrm d\arctan w=\mathrm dw/(1+w^2)$，
+\[
+ \boxed{\mathrm dz=\frac{-y\,\mathrm dx+x\,\mathrm dy}
+ {x^2+y^2}},\qquad x\ne y.
+\]
+
+\paragraph{（5）}
+$u=\arcsin(x/y)+z^2$，求 $\mathrm du$。
+原扫描物理页200明确为 $z^2$，历史录入误作 $x^2$。在 $y\ne0,|x/y|<1$ 的正则定义域内，
+\[
+ \boxed{\mathrm du=
+ \frac{\mathrm dx}{y\sqrt{1-(x/y)^2}}
+ -\frac{x\,\mathrm dy}{y^2\sqrt{1-(x/y)^2}}
+ +2z\,\mathrm dz}.
+\]
+三个变量为独立变量；不能将最后一项误写为 $2x\,\mathrm dx$。
+
+\paragraph{（6）}
+$z=f(xy,x^2+y^2)$，$y=\varphi(x)$，
+求 $\mathrm dz/\mathrm dx$。
+由全导数链式法则
+\[
+ \boxed{\frac{\mathrm dz}{\mathrm dx}
+ =f_1\bigl(y+xy'\bigr)+
+  f_2\bigl(2x+2yy'\bigr)},\quad y'=\varphi'(x).
+\]
+
+\paragraph{（7）}
+$z=x^2y$，$y=\cos^2x$，
+求 $z_x$ 与 $\mathrm dz/\mathrm dx$：
+\[
+ \boxed{z_x=2xy},\qquad
+ \boxed{\frac{\mathrm dz}{\mathrm dx}
+ =2x\cos^2x-x^2\sin2x}.
+\]
+前一个偏导把 $y$ 当独立变量，后一个使用链式法则。
+
+\paragraph{（8）}
+$z=\ln\sqrt{1+x^2}/\ln(xy)$，
+求 $z_{xy}$。
+设 $A=\frac12\ln(1+x^2)$、
+$B=\ln(xy)$，则
+$z_x=x/[(1+x^2)B]-A/(xB^2)$。
+再求 $y$ 偏导得到
+\[
+ \boxed{z_{xy}=
+ -\frac{x}{(1+x^2)y[\ln(xy)]^2}
+ +\frac{\ln(1+x^2)}{xy[\ln(xy)]^3}},
+\quad xy>0,\ \ln(xy)\ne0.
+\]
+
+\paragraph{（9）}
+$z=f(x+\varphi(y))$，$f,\varphi$ 有二阶连续导数。
+设 $u=x+\varphi(y)$，
+\[
+ \boxed{z_{xx}=f''(u),\qquad
+ z_{yy}=f''(u)[\varphi'(y)]^2+
+ f'(u)\varphi''(y)}.
+\]
+
+\paragraph{（10）}
+$z=x^{-1}f(xy)+yf(x+y)$，求 $z_{xy}$。
+先求
+$z_x=-f(xy)/x^2+yf'(xy)/x+yf'(x+y)$；
+再对 $y$ 求导，前两项的一阶导数抵消，得
+\[
+ \boxed{z_{xy}
+ =y f''(xy)+f'(x+y)+y f''(x+y)},\quad x\ne0.
+\]
+
+\paragraph{（11）}
+$z=f(x,y)$，$x=\varphi(y)$，
+$f$ 具有连续二阶偏导，$\varphi$ 二阶连续可导，求 $\mathrm d^2z/\mathrm dx^2$。
+须在 $\varphi'(y)\ne0$ 的局部区间，
+将 $y$ 看作 $x$ 的反函数。
+因
+$\mathrm dz/\mathrm dx=f_x+f_y/\varphi'$，
+再次求全导数得
+\[
+ \boxed{\frac{\mathrm d^2z}{\mathrm dx^2}
+ =f_{xx}+\frac{2f_{xy}}{\varphi'}
+ +\frac{f_{yy}}{(\varphi')^2}
+ -\frac{f_y\varphi''}{(\varphi')^3}}.
+\]
+所有 $f$ 的偏导在 $(\varphi(y),y)$ 取值。
+
+\paragraph{（12）}
+设 $f$ 连续可导，
+$z(x,y)=\int_0^y e^y f(x-t)\,dt$，
+求 $z_{xy}$。
+原扫描物理页200的上限为 $y$，不是 $x$。令 $s=x-t$，得到
+\[
+ z=e^y\int_{x-y}^{x}f(s)\,ds,\qquad
+ z_x=e^y[f(x)-f(x-y)].
+\]
+固定 $x$ 再对 $y$ 求导，得
+\[
+ \boxed{z_{xy}=e^y[f(x)-f(x-y)+f'(x-y)]}.
+\]
+反向求导验证：$z_y=z+e^yf(x-y)$，故 $(z_y)_x=z_x+e^yf'(x-y)$，与上式相同。$f\in C^1$ 足够保证所用的混合偏导存在并连续。
+% SOURCE-PART chapters/70-topic4-original-exercises-11-to-16.tex f7790a746f5a4489ea2c97862fda50457bcb5238
+% 陈仲（2024）专题四练习11--16，原扫描物理页200--201。
+% 保留原书题意及编号，全部附独立可复查推导。
+\section{专题四原练习11—16：PDE、隐函数与极值}
+
+\chenFourExercise{11}
+设
+$z(x,y)=xy\,f((x+y)/(xy))$，$f$ 可微，
+证明 $z$ 满足形如 $x^2z_x-y^2z_y=g(x,y)z$
+的方程，并求 $g$。
+\chenFourAnswer
+在 $xy\ne0$ 处令 $u=1/x+1/y$，
+$z=xy f(u)$，因此
+\[
+ z_x=yf(u)-\frac yx f'(u),\qquad
+ z_y=xf(u)-\frac xy f'(u).
+\]
+代入后两项含 $f'$ 的项恰好抵消：
+\[
+ \boxed{x^2z_x-y^2z_y=xy(x-y)f(u)
+ =(x-y)z}.
+\]
+所以
+$\boxed{g(x,y)=x-y}$。原扫描物理页200明确写有右端因子 $z$；历史题面漏录该因子，现予恢复。此选择不需除以 $z$，故在 $z=0$ 的点也成立。
+需区分存在性与唯一性：若固定一个 $f$，
+则在 $z\ne0$ 处系数被唯一确定为 $x-y$，
+但在 $z=0$ 处恒等式本身不能决定 $g$ 的值
+（例如 $f\equiv0$ 时任意 $g$ 都成立）。
+若要求一个与 $f$ 无关、对所有可微 $f$ 有效的
+系数，则取 $f\equiv1$ 即强制 $g=x-y$。
+
+\chenFourExercise{12}
+设 $z=z(x,y)$ 由 $x-z=ye^z$
+隐式确定，求 $z_x,z_{xx}$。
+\chenFourAnswer
+定义 $F(x,y,z)=x-z-ye^z$。
+若 $1+ye^z\ne0$，则 $F_z=-1-ye^z\ne0$，
+隐函数定理给出
+\[
+ \boxed{z_x=\frac1{1+ye^z}}.
+\]
+固定 $y$ 再求导：
+\[
+ \boxed{z_{xx}=-\frac{ye^z}{(1+ye^z)^3}}.
+\]
+由题设 $ye^z=x-z$，
+也可写成
+$z_x=(1+x-z)^{-1}$、
+$z_{xx}=-(x-z)/(1+x-z)^3$。
+若在该点存在可微的隐函数支，则对恒等式求 $x$ 偏导得 $(1+ye^z)z_x=1$，所以 $1+ye^z\ne0$ 是必要条件。退化点处不能使用上述导数公式。
+
+\chenFourExercise{13}
+设 $x^2+y^2+z^2=yf(z/y)$，
+$f$ 可微，求全微分 $\mathrm dz$。
+\chenFourAnswer
+令 $u=z/y$，则
+$\mathrm du=\mathrm dz/y-z\,\mathrm dy/y^2$。
+对原式两边全微分并收集 $\mathrm dz$，
+得到
+\[
+ (2z-f'(u))\,\mathrm dz
+ =-2x\,\mathrm dx-
+  \bigl[2y-f(u)+u f'(u)\bigr]\,\mathrm dy.
+\]
+故在 $y\ne0$ 且 $2z\ne f'(u)$ 的
+正则隐函数支上，
+\[
+ \boxed{\mathrm dz=
+ -\frac{2x\,\mathrm dx+
+ [\,2y-f(z/y)+(z/y)f'(z/y)\,]\,\mathrm dy}
+ {2z-f'(z/y)}}.
+\]
+如果 $f$ 在相应区间为 $C^1$，且方程在给定点成立，
+则上述非零分母条件使经典隐函数定理适用。
+若只知 $f$ 可微，则上式是已有可微分支上的
+链式法则结论，不能据此无条件保证该分支存在。
+分母为零时，一阶全微分恒等式不能通过除法
+确定 $\mathrm dz$；若仍存在可微分支，还必须满足
+$x=0$ 及 $2y-f(u)+uf'(u)=0$，须另行分析。
+
+\chenFourExercise{14}
+已知 $F(u,v)$ 的两个一阶偏导连续，
+且 $F_uF_v>0$；函数 $y=f(x)$ 由
+\[
+ F\left(\ln x-\ln y,\ \frac xy-\frac yx\right)=0
+\]
+确定，求 $f'(x)$。
+\chenFourAnswer
+对原书对数定义域有 $x>0,y>0$。
+令 $t=x/y>0$，方程成为
+$H(t)=F(\ln t,t-t^{-1})=0$。
+由链式法则
+\[
+ H'(t)=\frac{F_u}{t}
+ +F_v\left(1+\frac1{t^2}\right)\ne0.
+\]
+原书条件为两个偏导的乘积为正，因此它们同号且非零，两个系数又为正，$H'$ 非零；在每个连通定义区间内其符号恒定，故 $H$ 严格单调（可以递增，也可以递减），零点至多一个。题设隐式分支存在，
+于是沿该分支 $t=x/y$ 是常数，
+从而 $y=cx$，其中 $c>0$。
+因此
+\[
+ \boxed{f'(x)=\frac yx=\frac{f(x)}x}.
+\]
+并未因写下原式就忽略 $x,y>0$
+或分母非零的条件。也可直接对 $H(x/y(x))=0$ 求导得到 $H'(x/y)(y-xy')/y^2=0$，从而 $y'=y/x$。
+
+\chenFourExercise{15}
+设
+$f(x,y)=e^{-x}(ax+b-y^2)$，
+求常数 $a,b$ 满足什么条件时，
+$f(-1,0)$ 为局部极大值。
+\chenFourAnswer
+由
+$f_x=e^{-x}[a(1-x)-b+y^2]$、
+$f_y=-2ye^{-x}$，
+驻点必要条件为 $b=2a$。
+此时在 $(-1,0)$ 有
+\[
+ f_{xx}=-ae,\qquad
+ f_{xy}=0,\qquad f_{yy}=-2e.
+\]
+若 $a>0,b=2a$，Hessian 负定，
+是严格极大值。若 $a<0,b=2a$，
+沿 $y=0$ 的二阶导数为正，不可能为极大值。
+若 $a=0,b=0$，则
+$f(x,y)=-e^{-x}y^2\le0=f(-1,0)$，
+所以仍是\emph{非严格}局部极大值。
+因此按照通常允许非严格极大的定义：
+\[
+ \boxed{b=2a,\quad a\ge0};
+\]
+若要求\emph{严格}极大，则必须 $a>0$。
+
+\chenFourExercise{16}
+求二元函数
+$f(x,y)=x^2(2+y^2)+y\ln y$（$y>0$）
+的极值。
+\chenFourAnswer
+因为 $x^2(2+y^2)\ge0$，
+再考虑单变量
+$\phi(y)=y\ln y$，其导数
+$\phi'(y)=\ln y+1$、二阶导
+$\phi''(y)=1/y>0$。
+故 $\phi$ 在 $y=e^{-1}$ 唯一取全局最小
+$-e^{-1}$。从而
+\[
+ \boxed{f(x,y)\ge-\frac1e,\qquad
+ f_{\min}=-\frac1e\text{ 于 }(0,e^{-1})}.
+\]
+由于 $x\to\infty$ 时 $f\to\infty$，
+不存在全局最大值。
+通过 $f_x=2x(2+y^2)$ 与
+$f_y=2x^2y+\ln y+1$，
+可知 $(0,e^{-1})$ 也是唯一驻点，
+因此没有别的局部极值。
+% SOURCE-PART chapters/71-topic4-original-exercises-17-to-22.tex e93e62d7c5869f7a412d76379fa8d755e4ec74df
+% 陈仲（2024）专题四练习17--22，用户扫描PDF物理页201，
+% 原书印刷页191，六题均给完整可复核推导。
+\section{专题四原练习17—22：空间距离与多元极值}
+
+\chenFourExercise{17}
+设隐式方程
+\[
+ x^2-6xy+10y^2-2yz-z^2+18=0
+\]
+定义 $z=z(x,y)$ 的分支，求其极值点与极值。
+\chenFourAnswer
+配方
+\[
+ (z+y)^2=(x-3y)^2+2y^2+18>0,
+\]
+得到全平面上的两个光滑分支
+\[
+ z_\pm(x,y)=-y\pm
+ \sqrt{(x-3y)^2+2y^2+18}.
+\]
+因为 $\sqrt{(x-3y)^2+2y^2+18}
+\ge\sqrt{2y^2+18}$，
+且等号当且仅当 $x=3y$，
+$z_+$ 的最小值可从
+$\psi_+(y)=-y+\sqrt{2y^2+18}$ 求出。
+有
+$\psi_+'(y)=-1+2y/\sqrt{2y^2+18}$，
+唯一零点为 $y=3$；
+此时 $x=9,z_+=3$。
+并且 $\psi_+\to+\infty$ 当 $|y|\to\infty$，
+所以这是全局最小值。
+同理 $z_-(x,y)\le-y-\sqrt{2y^2+18}$，
+右边于 $y=-3$ 唯一达到全局最大 $-3$，
+且此时 $x=-9$。
+故
+\[
+ \boxed{z_+:\ \min z=3\text{ 于 }(x,y)=(9,3)},\qquad
+ \boxed{z_-:\ \max z=-3\text{ 于 }(-9,-3)}.
+\]
+两分支均有 $F_z=-2(z+y)\ne0$。若有其他内部局部极值，则 $F_x=F_y=0$，迫使 $x=3y,z=y$，再代回原式仅得上述两点；因此没有其他局部极值。沿 $y=0, |x|\to\infty$，正支无上界、负支无下界。
+这区分了隐式方程可能确定的两个不同函数。
+
+\chenFourExercise{18}
+求空间曲线
+$\{z=\sqrt x,\ y=0\}$ 与空间直线
+$\{x+2y-3=0,\ z=0\}$ 的最短距离。
+\chenFourAnswer
+第一曲线可取
+$P=(t^2,0,t)$（$t\ge0$）。
+对给定 $P$，其到第二曲线所在
+$xOy$ 平面的直线
+$x+2y=3$ 的距离平方，
+由水平距离和垂直距离正交分解为
+\[
+ d(t)^2=t^2+\frac{(t^2-3)^2}{1^2+2^2}.
+\]
+令 $u=t^2\ge0$，
+\[
+ d^2=u+\frac{(u-3)^2}{5}
+ =\frac{(u-\frac12)^2}{5}+\frac74.
+\]
+当 $u=1/2$ 时确可达到：曲线上 $P=(1/2,0,1/\sqrt2)$，其水平投影到直线 $x+2y=3$ 的垂足为 $Q=(1,1,0)$，两点距离平方为 $1/4+1+1/2=7/4$。
+由于 $u\ge0$ 的平方项仅在 $u=1/2$ 为零，
+且 $t\ge0$ 使 $t=\sqrt u$ 唯一，曲线上最近点唯一。
+对于该点，平面内正交投影亦唯一，
+故上述 $(P,Q)$ 是唯一最近点对。
+故两曲线的最短距离为
+\[
+ \boxed{d_{\min}=\frac{\sqrt7}{2}}.
+\]
+
+\chenFourExercise{19}
+求平面
+$\displaystyle x/a+y/b+z/c=1$
+上距原点最近的点（$abc\ne0$）。
+\chenFourAnswer
+记 $\boldsymbol n=(1/a,1/b,1/c)$，
+平面为 $\boldsymbol n\cdot\boldsymbol r=1$。
+由 Cauchy--Schwarz，
+$\|\boldsymbol r\|\|\boldsymbol n\|\ge1$，
+取等当且仅当 $\boldsymbol r$
+与 $\boldsymbol n$ 同向平行。
+因此最近点是
+\[
+ \boxed{\boldsymbol r_0=
+ \frac{(a^{-1},b^{-1},c^{-1})}
+ {a^{-2}+b^{-2}+c^{-2}}},
+\]
+且最近距离为
+$\boxed{(a^{-2}+b^{-2}+c^{-2})^{-1/2}}$。
+
+\chenFourExercise{20}
+已知曲面
+$\sqrt x+2\sqrt y+3\sqrt z=3$。
+（1）求其在 $P(a,b,c)$（$abc>0$）处的切平面；
+（2）当 $a,b,c$ 何值时，
+该切平面与三个坐标平面围成的
+第一卦限四面体体积最大？
+\chenFourAnswer
+因原曲面定义域要求 $a,b,c\ge0$ 且题设 $abc>0$，故三者均正。梯度为 $(1/(2\sqrt a),1/\sqrt b,3/(2\sqrt c))$，乘2并利用切点原方程，得到切平面的简洁形式
+\[
+ \boxed{\frac x{\sqrt a}+\frac{2y}{\sqrt b}
+ +\frac{3z}{\sqrt c}=3},
+ \quad \sqrt a+2\sqrt b+3\sqrt c=3.
+\]
+三个正坐标轴截距分别为
+$3\sqrt a,\frac32\sqrt b,\sqrt c$，
+四面体体积为
+\[
+ V=\frac16(3\sqrt a)
+ \left(\frac{3\sqrt b}{2}\right)\sqrt c
+ =\frac34\sqrt{abc}.
+\]
+置 $A=\sqrt a,B=2\sqrt b,C=3\sqrt c$，
+则 $A,B,C>0$ 且 $A+B+C=3$。
+由 AM--GM，
+$ABC\le((A+B+C)/3)^3=1$，
+而 $\sqrt{abc}=ABC/6$，
+所以 $V=ABC/8\le1/8$。
+等号且仅当 $A=B=C=1$，
+即
+\[
+ \boxed{(a,b,c)=(1,\frac14,\frac19),\quad
+ V_{\max}=\frac18}.
+\]
+
+\chenFourExercise{21}
+曲面 $4x^2+4y^2-z^2=1$ 与平面
+$x+y-z=0$ 的交线在 $xOy$ 平面上的
+投影是一条椭圆，求此椭圆面积。
+\chenFourAnswer
+由 $z=x+y$ 消去 $z$，得到投影椭圆
+\[
+ 3x^2-2xy+3y^2=1.
+\]
+其对称矩阵为
+$\begin{psmallmatrix}3&-1\\-1&3\end{psmallmatrix}$，
+两正特征值分别为 $2,4$。
+取 $u=(x+y)/\sqrt2,v=(x-y)/\sqrt2$，经正交坐标变换，标准形为
+$2u^2+4v^2=1$，故两半轴为
+$1/\sqrt2,1/2$，面积
+\[
+ \boxed{S=\frac{\pi}{2\sqrt2}}.
+\]
+二维正交变换保持面积，计算不需要
+先求空间交线的长度或面积。
+
+\chenFourExercise{22}
+设
+\[
+ f(x,y)=2(y-x^2)^2-y^2-\frac17x^7.
+\]
+（1）求函数的局部极值，证明
+原点 $(0,0)$ 不是极值点；
+（2）证明函数沿原点的任意一条直线变化时，
+原点却都取局部极小值。
+\chenFourAnswer
+由
+\[
+ f_x=-8x(y-x^2)-x^6,\qquad
+ f_y=2y-4x^2
+\]
+得到唯一两个驻点
+$(0,0)$ 和 $(-2,8)$。
+在 $(-2,8)$ 处，
+Hessian 矩阵为
+\[
+ \begin{pmatrix}224&16\\16&2\end{pmatrix},
+ \qquad \det=224\cdot2-16^2=192>0,
+\]
+且首主子式正，故该点为严格局部极小，
+值
+\[
+ \boxed{f(-2,8)=-\frac{96}{7}}.
+\]
+在原点，沿 $y=0$ 有
+$f(x,0)=2x^4-x^7/7>0$（$0<|x|\ll1$）；
+沿抛物线 $y=2x^2$ 则有
+$f(x,2x^2)=-2x^4-x^7/7<0$，
+所以原点附近有正负两类函数值，
+原点不是极值点。这也证明上述极小点是
+函数唯一的局部极值点。
+
+现在任取一条过原点的直线 $y=kx$。
+代入后
+\[
+ f(x,kx)=k^2x^2-4kx^3+2x^4
+ -\frac17x^7
+ =x^2\left[k^2-4kx+2x^2-\frac17x^5\right].
+\]
+若 $k\ne0$，括号在 $x\to0$ 时趋 $k^2>0$；
+若 $k=0$，函数为
+$x^4(2-x^3/7)>0$ 对小的 $x\ne0$ 成立。
+还须补上斜率不存在的直线 $x=0$，其上 $f(0,y)=y^2>0$ 对 $y\ne0$ 成立。故沿\emph{任何固定方向的直线}，
+原点均为严格局部极小。
+这不等于二元函数在原点取局部极小，
+因为趋近方向还可以随位置变化，
+如前述 $y=2x^2$。

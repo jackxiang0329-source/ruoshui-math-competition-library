@@ -1,0 +1,205 @@
+name: Build ElegantBook math books
+on:
+  push:
+    paths:
+      - 'books/chen-zhong-contest-2024/**'
+      - 'books/cai-suilin-training-2ed/**'
+      - 'books/yin-yang-cmc-review-2ed/**'
+      - 'books/xu-lu-summer-camp-contest/**'
+      - 'books/chen-cmc-exercises-3ed/**'
+      - 'books/build-cmc-three-books.sh'
+      - 'competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/main.tex'
+      - '.github/workflows/elegant-math-books.yml'
+  workflow_dispatch:
+jobs:
+  chen-zhong:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Chinese XeLaTeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-latex-extra texlive-lang-chinese texlive-fonts-recommended fonts-noto-cjk
+      - name: Build Chen Zhong ElegantBook
+        working-directory: books/chen-zhong-contest-2024
+        run: |
+          latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+          test -s main.pdf
+      - name: Upload XeLaTeX diagnostics when compilation fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chen-zhong-contest-2024-xelatex-diagnostics
+          if-no-files-found: warn
+          path: |
+            books/chen-zhong-contest-2024/main.log
+            books/chen-zhong-contest-2024/main.fls
+            books/chen-zhong-contest-2024/main.blg
+      - name: Upload sample PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: chen-zhong-elegantbook-preview
+          path: books/chen-zhong-contest-2024/main.pdf
+  cai-suilin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Chinese XeLaTeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-latex-extra texlive-lang-chinese texlive-fonts-recommended fonts-noto-cjk
+      - name: Build Cai Suilin ElegantBook
+        working-directory: books/cai-suilin-training-2ed
+        run: |
+          latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+          test -s main.pdf
+      - name: Upload XeLaTeX diagnostics when compilation fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-suilin-training-2ed-xelatex-diagnostics
+          if-no-files-found: warn
+          path: |
+            books/cai-suilin-training-2ed/main.log
+            books/cai-suilin-training-2ed/main.fls
+            books/cai-suilin-training-2ed/main.blg
+      - name: Upload sample PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-suilin-elegantbook-preview
+          path: books/cai-suilin-training-2ed/main.pdf
+
+  cmc-three-books:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Chinese XeLaTeX and PDF tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-latex-extra texlive-lang-chinese texlive-fonts-recommended texlive-fonts-extra fonts-noto-cjk poppler-utils
+      - name: Build and check all three CMC books
+        run: bash books/build-cmc-three-books.sh
+      - name: Upload build evidence and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cmc-three-books-build-evidence
+          if-no-files-found: warn
+          path: |
+            build/cmc-three-books/**/main.log
+            build/cmc-three-books/**/build.log
+            build/cmc-three-books/**/pdfinfo.txt
+            build/cmc-three-books/**/layout-warnings.txt
+      - name: Upload three compiled PDFs
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cmc-three-books-pdfs
+          if-no-files-found: error
+          path: build/cmc-three-books/**/main.pdf
+
+  ptn-1938-2007:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook
+    steps:
+      - uses: actions/checkout@v4
+      - name: Capture runner and source metadata
+        run: |
+          {
+            git rev-parse HEAD
+            uname -a
+            cat /etc/os-release
+            df -h .
+            wc -l -c main.tex
+            ls -l "${GITHUB_WORKSPACE}/books/chen-zhong-contest-2024/elegantbook.cls"
+          } > runner-evidence.txt
+      - name: Validate PTN problem and solution inventory
+        run: |
+          python3 - <<'PY' > source-audit.txt
+          from pathlib import Path
+          import re
+          s = Path("main.tex").read_text(encoding="utf-8")
+          hist, rest = s.split(r"\part{培训}", 1)
+          training, research = rest.split(r"\part{研究}", 1)
+          chapters = re.split(r"\\chapter\{第(\d+)届美国大学生数学竞赛\}", hist)
+          assert [int(n) for n in chapters[1::2]] == list(range(1, 69))
+          expected = [13,14,15,14,11] + [12]*5 + [14]*12 + [12]*46
+          total = 0
+          for n, body in zip(chapters[1::2], chapters[2::2]):
+              keys = re.findall(r"(?m)^\\ptnproblem\{([AB]-\d+)\}\{(\d+(?:--\d+)?)\}", body)
+              assert len(keys) == expected[int(n)-1], (n, len(keys))
+              assert len({k for k,p in keys}) == len(keys), n
+              for side in "AB":
+                  nums = [int(k[2:]) for k,p in keys if k.startswith(side+"-")]
+                  assert nums == list(range(1,len(nums)+1)), (n, side, nums)
+              entries = re.split(r"(?m)^\\ptnproblem\{[AB]-\d+\}\{[^}]+\}", body)[1:]
+              assert all(len(re.findall(r"(?m)^\\ptnsolution\b", e)) == 1 for e in entries), n
+              total += len(keys)
+              print(f"chapter {n}: {len(keys)} problems, unique IDs and one solution marker per problem")
+          assert total == 847
+          nums = re.findall(r"(?m)^\\ptntraining\{(\d+)\}\{\d+(?:--\d+)?\}", training)
+          assert list(map(int,nums)) == list(range(1,101))
+          entries = re.split(r"(?m)^\\ptntraining\{\d+\}\{[^}]+\}", training)[1:]
+          assert all(len(re.findall(r"(?m)^\\ptnsolution\b", e)) == 1 for e in entries)
+          assert len(re.findall(r"\\chapter\{[^}]+\}", research)) == 6
+          assert s.count(r"\end{document}") == 1
+          print("847 historical problems + 100 training problems; 6 research chapters")
+          PY
+          cat source-audit.txt
+      - name: Install Chinese XeLaTeX and PDF tools
+        run: |
+          set -o pipefail
+          sudo apt-get update -qq 2>&1 | tee apt-update.log
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-latex-extra texlive-lang-chinese texlive-fonts-recommended texlive-fonts-extra fonts-noto-cjk poppler-utils 2>&1 | tee apt-install.log
+      - name: Check template and font resolution
+        run: |
+          export TEXINPUTS="${GITHUB_WORKSPACE}/books/chen-zhong-contest-2024//:"
+          {
+            xelatex --version
+            latexmk -v
+            kpsewhich elegantbook.cls
+            kpsewhich ctex.sty
+            kpsewhich TeXGyreTermesX-Regular.otf || true
+            fc-match "Noto Serif CJK SC"
+          } > tex-environment.txt
+          test -s "$(kpsewhich elegantbook.cls)"
+      - name: Compile PTN ElegantBook
+        run: |
+          set -o pipefail
+          export TEXINPUTS="${GITHUB_WORKSPACE}/books/chen-zhong-contest-2024//:"
+          latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex 2>&1 | tee build.log
+          test -s main.pdf
+          pdfinfo main.pdf > pdfinfo.txt
+          pdftotext -enc UTF-8 main.pdf main-text.txt
+          grep -m1 '历届' main-text.txt > chinese-text-check.txt
+          grep -E 'Overfull|Underfull|Missing character|undefined references|multiply defined' main.log > layout-warnings.txt || true
+          if grep -E 'Missing character|undefined references|multiply defined' main.log; then exit 1; fi
+      - name: Upload PTN compilation diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ptn-1938-2007-build-evidence
+          if-no-files-found: warn
+          path: |
+            competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/main.log
+            competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/runner-evidence.txt
+            competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/source-audit.txt
+            competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/apt-update.log
+            competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/apt-install.log
+            competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/tex-environment.txt
+            competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/build.log
+            competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/main.fls
+            competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/pdfinfo.txt
+            competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/chinese-text-check.txt
+            competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/layout-warnings.txt
+      - name: Upload compiled PTN PDF
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ptn-1938-2007-elegantbook
+          if-no-files-found: error
+          path: competitions/海外/PTN-美国大学生数学竞赛/1938-2007-ElegantBook/main.pdf

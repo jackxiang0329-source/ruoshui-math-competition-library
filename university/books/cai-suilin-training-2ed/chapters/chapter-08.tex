@@ -1,0 +1,878 @@
+% SOURCE-PART chapters/95-chapter8-1-original-examples-01-to-12.tex f03cd8ad9e521e99f657d4714a42518d22cf7efc
+% 蔡燧林第2版，原扫描物理页323--332（印刷314--323页）。题意简述，独立解析。
+\chapter{无穷级数}
+\section{数项级数}
+\subsection{正项级数及一般数项级数}
+\origexample{1}{323--324}
+讨论 $\sum_{n\ge1}|a|^nn!/n^n$ 的敛散性。
+\origsolution
+$a=0$ 时级数为零。否则记通项为 $u_n>0$，则 $u_{n+1}/u_n=|a|/(1+1/n)^n\to |a|/e$。比值判别给 $|a|<e$ 时收敛、$|a|>e$ 时发散。临界 $|a|=e$ 时，由 $\ln(1+t)<t$（$t>0$）知 $u_{n+1}/u_n>1$，故通项不趋零。综上，收敛当且仅当 $\boxed{|a|<e}$。
+\origexample{2}{324}
+$P_k,Q_m$ 为首一的 $k,m$ 次多项式，求 $\sum_{n\ge n_0}P_k(n)/Q_m(n)$ 的敛散性，其中起始指标充分大且分母非零。
+\origsolution
+当 $n\to\infty$，$P_k(n)\sim n^k,Q_m(n)\sim n^m$，且两者最终严格正。故通项与 $n^{-(m-k)}$ 等价。由极限比较判别法，收敛当且仅当 $m-k>1$，即整数次数差至少2。任意有限个有定义的初项不影响结论。
+\origexample{3}{324--325}
+连续函数 $\varphi$ 以 $T>0$ 为周期，且 $\int_0^T\varphi=0$；$f\in C^1([0,T])$。令 $a_n=\int_0^T f(x)\varphi(nx)dx$，证明 $\sum a_n^2$ 收敛。
+\origsolution
+令 $\Phi(t)=\int_0^t\varphi(s)ds$，周期性及零平均给 $\Phi(t+T)=\Phi(t)$，故 $M=\max_{[0,T]}|\Phi|<\infty$。$\Phi(0)=\Phi(nT)=0$。分部积分得
+$a_n=-n^{-1}\int_0^T f'(x)\Phi(nx)dx$，所以 $|a_n|\le M\int_0^T|f'|/n$。与收敛级数 $\sum n^{-2}$ 比较即证。
+\origexample{4}{325--326}
+$f$ 在 $[1,\infty)$ 连续、非负且单调不增，证明 $\sum_{n\ge1}f(n)$ 与 $\int_1^\infty f(x)dx$ 同敛散。
+\origsolution
+对每个整数 $n\ge1$ 有 $f(n+1)\le\int_n^{n+1}f(x)dx\le f(n)$。从1到 $N$ 求和，得到
+$\sum_{n=2}^{N+1}f(n)\le\int_1^{N+1} f(x)dx\le\sum_{n=1}^N f(n)$。两边的部分和及积分上限函数均非减，故一方有界当且仅当另一方有界。即得积分判别法。
+\origexample{5}{326--327}
+$f''(0)$ 存在且 $\lim_{x\to0}f(x)/x=0$。证明 $\sum_{n\ge k}|f(1/n)|$ 收敛，其中 $k$ 充分大。
+\origsolution
+$f$ 在零点可导，故连续，给定极限推出 $f(0)=f'(0)=0$。二阶导数在0存在意味着 $f'(x)=f''(0)x+o(x)$，故存在 $\delta,M>0$，当 $|x|<\delta$ 时 $|f'(x)|\le M|x|$。对 $0,x$ 用中值定理得 $|f(x)|\le Mx^2$，从而充分大 $n$ 时 $|f(1/n)|\le M/n^2$。比较判别法即证。不需要假设 $f''$ 在邻域连续，亦涵盖 $f''(0)=0$。原书注记：本题见2013年全国大学生数学竞赛（非数学类）预赛卷。
+\origexample{6}{327--328}
+$a_1=2,\ a_{n+1}=(a_n+a_n^{-1})/2$，证明 $\sum_{n\ge1}(a_n/a_{n+1}-1)$ 收敛。
+\origsolution
+当 $a_n>1$ 时，$a_{n+1}-1=(a_n-1)^2/(2a_n)>0$，且 $a_n-a_{n+1}=(a_n^2-1)/(2a_n)>0$。故由 $a_1=2$ 归纳，$1<a_{n+1}<a_n$，故 $a_n\to L\ge1$，取极限得 $L=(L+L^{-1})/2$，即 $L=1$。通项满足
+$0\le a_n/a_{n+1}-1=(a_n-a_{n+1})/a_{n+1}\le a_n-a_{n+1}$。
+前 $N$ 项上界为 $a_1-a_{N+1}\le1$，正项部分和有界，故收敛。
+
+\origcomment
+该收敛还可用递推误差的二次衰减定量说明。
+令 $e_n=a_n-1>0$，则 $e_1=1$，
+$e_{n+1}=e_n^2/(2a_n)\le e_n^2/2$。
+归纳得 $e_n\le2^{1-2^{n-1}}$。
+原级数从第 $N+1$ 项起的尾和
+不超过 $a_{N+1}-1=e_{N+1}$，
+故至多为 $2^{1-2^N}$。
+这里直接对有限尾和望远镜估计再取极限。
+
+\origexample{7}{328}
+实数列满足 $a_n\le c_n\le b_n$，且 $\sum a_n,\sum b_n$ 都收敛。证明 $\sum c_n$ 收敛。
+\origsolution
+不能直接对可能变号的三列用正项比较。令 $d_n=c_n-a_n$，则 $0\le d_n\le b_n-a_n$，而 $\sum(b_n-a_n)$ 由两个收敛级数的有限部分和之差收敛。比较得 $\sum d_n$ 收敛，再由 $c_n=a_n+d_n$ 得结论。
+\origexample{8}{328--329}
+$a_n>0,S_n=\sum_{k=1}^n a_k$。证明 $\alpha>1$ 时 $\sum a_n/S_n^\alpha$ 收敛；$0<\alpha\le1$ 且 $S_n\to\infty$ 时发散。
+\origsolution
+若 $\alpha>1$，对 $n\ge2$ 有
+$a_n/S_n^\alpha\le\int_{S_{n-1}}^{S_n} t^{-\alpha}dt$。求和后上界为 $\int_{S_1}^\infty t^{-\alpha}dt<\infty$，加上有限首项即证。
+若 $\alpha=1$，任给 $N$，可取 $M>N$ 使 $S_M>2S_N$。则
+$\sum_{n=N+1}^M a_n/S_n\ge(S_M-S_N)/S_M>1/2$，
+违反 Cauchy 准则，故发散。若 $0<\alpha<1$，充分大时 $S_n\ge1$，故 $a_n/S_n^\alpha\ge a_n/S_n$，比较得发散。这里的比较只需最终成立，而不能在 $S_n<1$ 的初始指标上直接使用。原书注记：本题为2010年全国大学生数学竞赛（非数学类）预赛题。
+\origexample{9}{329--330}
+$a_n>0$ 且 $\sum_{n\ge1}1/a_n<\infty$，证明 $\sum_{n\ge1}n^2a_n/(a_1+\cdots+a_n)^2$ 收敛。
+\origsolution
+记 $b_n=\sum_{k=1}^n a_k,T=\sum1/a_n$，$U_m=\sum_{n=1}^m n^2 a_n/b_n^2$。由 $a_n=b_n-b_{n-1}$，对 $n\ge2$ 有 $a_n/b_n^2\le1/b_{n-1}-1/b_n$。对 $m\ge2$，有限分部求和给
+\[
+U_m\le\frac1{a_1}+\sum_{n=2}^m n^2(1/b_{n-1}-1/b_n)
+=\frac5{a_1}+\sum_{n=2}^{m-1}\frac{2n+1}{b_n}-\frac{m^2}{b_m}
+\le\frac5{a_1}+\sum_{n=2}^m\frac{2n+1}{b_n}.
+\]
+$m=1$ 时 $U_1=1/a_1$，不影响一致有界性的结论。
+又 $\sum_{n=2}^m1/b_n\le T$，Cauchy--Schwarz 不等式给
+\[
+\sum_{n=2}^m n/b_n
+=\sum_{n=2}^m(n\sqrt{a_n}/b_n)a_n^{-1/2}
+\le\sqrt{U_mT}.
+\]
+于是 $(\sqrt{U_m}-\sqrt T)^2\le5/a_1+2T$，故
+$U_m\le[\sqrt T+\sqrt{5/a_1+2T}]^2$。
+正项部分和一致有界，结论成立。原书在最后配方步骤将 $\sqrt{U_m}$ 印成 $U_m$，正确配方和上界应如上式，虽不改变收敛结论。
+\origexample{10}{330--331}
+正项数列 $a_n$ 单调不减，证明 $\sum n/(a_1+\cdots+a_n)$ 收敛的充要条件为 $\sum1/a_n$ 收敛。
+\origsolution
+记 $b_n=\sum_{k=1}^n a_k$。因 $b_n\le na_n$，有 $n/b_n\ge1/a_n$，故必要性成立。反之，对 $k\ge1$，
+$b_{2k}\ge ka_k,\ b_{2k+1}\ge(k+1)a_k$，所以
+$2k/b_{2k}\le2/a_k$ 且 $(2k+1)/b_{2k+1}\le2/a_k$。由奇偶配对的有限部分和比较并加首项，$\sum n/b_n\le 1/a_1+4\sum1/a_k<\infty$，充分性成立。
+\origexample{11}{332}
+$a_n=\int_0^{\pi/4}\tan^n x\,dx$，判断 $\sum_{n\ge1}(-1)^na_n$ 的敛散类型。
+\origsolution
+取 $t=\tan x$，$a_n=\int_0^1 t^n/(1+t^2)dt$，故 $a_n$ 严格递减，且 $1/[2(n+1)]\le a_n\le1/(n+1)$。由交错级数判别法收敛，而绝对值级数由下界与调和级数比较发散，故为条件收敛。
+
+\origcomment
+原交错级数的和亦可独立确定。对有限 $N$，
+\[
+ \sum_{n=1}^N(-1)^na_n
+ =\int_0^1\frac{-t[1-(-t)^N]}{(1+t)(1+t^2)}dt.
+\]
+在 $0\le t<1$ 密度逐点趋于
+$-t/[(1+t)(1+t^2)]$，且绝对值由2控制，
+故可用控制收敛定理；端点 $t=1$ 不影响积分。
+利用分解
+\[
+ \frac{t}{(1+t)(1+t^2)}
+ =-\frac1{2(1+t)}+\frac{t+1}{2(1+t^2)},
+\]
+得和为 $\frac14\ln2-\frac{\pi}{8}$。
+不能直接假定交错几何级数在整个闭区间上一致收敛。
+
+\origexample{12}{332}
+$\alpha>0$，讨论 $1-2^{-\alpha}+1/3-4^{-\alpha}+1/5-6^{-\alpha}+\cdots$。
+\origsolution
+$\alpha=1$ 时为交错调和级数，条件收敛，和为 $\ln2$。若 $\alpha>1$，偶数项绝对和有限、奇数倒数和发散，故部分和趋于正无穷。若 $0<\alpha<1$，两项之和 $(2k-1)^{-1}-(2k)^{-\alpha}\sim-(2k)^{-\alpha}$，偶数部分和趋于负无穷；因单项趋零，奇数部分和亦趋于负无穷。故收敛充要条件为 $\boxed{\alpha=1}$，不存在绝对收敛情况，因为绝对值级数含发散的奇数倒数子级数。
+% SOURCE-PART chapters/96-chapter8-1-original-examples-13-to-23.tex 7b5045c4c25ba7776365a8cb91226d797c0c67ee
+% 蔡燧林第2版物理页333--343（印刷324--334页），独立解析。
+\subsection{数项级数收敛及求和（原例13--23）}
+\origexample{13}{333--334}
+判断 $\sum_{n\ge1}(-2)^n/[n(2^n+(-1)^n)]$ 的敛散性。
+\origsolution
+每项分解为 $(-1)^n/n-1/[n(2^n+(-1)^n)]$。第一部分交错收敛，第二部分绝对可和（分母至少 $n2^{n-1}$）。原项绝对值与 $1/n$ 等价，故条件收敛。
+\origexample{14}{334}
+令 $a_n=\int_0^{\pi/2}\sin^n x\,dx$，证明 $\sum_{n\ge1}(-1)^na_n$ 条件收敛。
+\origsolution
+积分核随 $n$ 递减，在除右端点外逐点趋零，且由1控制，故 $a_n\downarrow0$。另一方面 $\sin x\ge2x/\pi$（正弦在该区间凹），所以 $a_n\ge\pi/[2(n+1)]$。交错判别给收敛，调和级数比较给非绝对收敛。
+\origexample{15}{334--336}
+若 $na_n\to a$，且 $\sum_{n\ge1}n(a_n-a_{n+1})=b$，证明 $\sum a_n$ 收敛并求和。
+\origsolution
+有限分部求和恒等式为 $\sum_{n=1}^N a_n=\sum_{n=1}^N n(a_n-a_{n+1})+Na_{N+1}$。令 $N\to\infty$ 得和为 $a+b$。事实上条件还强制 $a=0$：若 $a\ne0$，则 $a_n\sim a/n$，最终同号且级数发散，与刚证明的收敛矛盾。因此可实现的情形中和亦为 $b$。
+\origexample{16}{336--337}
+将调和级数各项符号循环改为 $+,+,-,-$ 或 $+,+,-$，分别证明收敛与发散。
+\origsolution
+第一种以四项为组，组和为
+$1/(4k+1)-1/(4k+3)+1/(4k+2)-1/(4k+4)=O((k+1)^{-2})$，故组和收敛；组内最多三项的余量趋零，原级数收敛但绝对值和为调和级数，故条件收敛。
+第二种以三项为组，组和 $1/(3k+1)+1/(3k+2)-1/(3k+3)\sim1/(3k)$，最终正，组部分和趋正无穷，组内余量趋零，故原级数也趋正无穷。推广：每周期有 $p$ 个正号与 $q$ 个负号时，组和为 $(p-q)/[(p+q)k]+O(k^{-2})$，故仅 $p=q$ 时收敛。
+\origexample{17}{337--339}
+已知 $\sum_{n\ge1}a_n=S$，求 $\sum_{n\ge1}(a_1+2a_2+\cdots+na_n)/[n(n+1)]$ 并证明收敛。
+\origsolution
+令 $S_n=\sum_{j=1}^na_j$，$b_n=n^{-1}\sum_{j=1}^nja_j=S_n-n^{-1}\sum_{j=1}^{n-1}S_j$。由 Cesàro 平均定理，$b_n\to0$，无需绝对收敛。有限换序给
+$\sum_{n=1}^N\sum_{j=1}^nja_j/[n(n+1)]=S_N-Nb_N/(N+1)$，取极限得 $\boxed S$。
+\origcomment
+原书注记提到2013年全国大学生数学竞赛（非数学类）预赛第七题的调和数求和为本例特例。取 $a_1=1,\ a_n=1/[n(n-1)]$（$n\ge2$），则 $\sum a_n=2$、$\sum_{k=1}^nka_k=1+H_{n-1}$（$H_0=0$）。原恒等式给 $\sum_{n\ge1}(1+H_{n-1})/[n(n+1)]=2$，减去 $n=1$ 项 $1/2$ 及 $\sum_{n\ge2}1/[n(n+1)]=1/2$，得 $\sum_{m\ge1}H_m/[(m+1)(m+2)]=1$。
+\origexample{18}{339}
+讨论原书写作 $\sum_{n=0}^\infty(-1)^{\lfloor\ln n\rfloor}/n$ 的级数。
+\origsolution
+原式 $n=0$ 时对数及倒数均未定义；以下分析从 $n=1$ 起的修正版。设 $L_m=\lceil e^m\rceil,U_m=\lceil e^{m+1}\rceil-1$，则 $\lfloor\ln n\rfloor=m$ 当且仅当 $L_m\le n\le U_m$。该组项和绝对值为
+$u_m=\sum_{n=L_m}^{U_m}1/n\ge(U_m-L_m+1)/U_m$，右端趋于 $1-e^{-1}>0$。故成组级数的通项不趋零，原级数不可能收敛（收敛级数的连续有限分组必收敛）。采用向上取整避免 $n=1$ 所在边界漏项。补充：由调和数渐近式 $H_j=\ln j+\gamma+o(1)$，还可得 $u_m=H_{U_m}-H_{L_m-1}\to1$（$m\to\infty$），直接证实分组通项不趋于零。
+
+\origcomment
+修正版的部分和实际上有界但不收敛。
+对充分大 $m$，递减函数积分比较给
+\[
+ \int_{L_m}^{U_m+1}\frac{dt}{t}
+ \le u_m\le \frac1{L_m}+
+ \int_{L_m}^{U_m}\frac{dt}{t}.
+\]
+因 $L_m=e^m+O(1)$、
+$U_m=e^{m+1}+O(1)$，两界均为
+$1+O(e^{-m})$，故 $u_m=1+O(e^{-m})$。
+于是组末部分和由 $\sum_{m=0}^M(-1)^m$
+与绝对收敛误差级数的部分和组成，
+偶、奇组末子序列各有有限极限，且相差1。
+每组内部部分和与组起点的差绝对值至多
+$u_m$，所以所有部分和有界，但无唯一极限。
+这一区分比仅称发散更精确。
+
+\origcomment
+还能确定全部部分和聚点。
+设偶数组末部分和趋于 $U$，奇数组末趋于 $V$，
+则由 $u_m\to1$ 有 $U-V=1$。
+每一组内部部分和单调地从前一组末值
+移至本组末值，且该组中相邻部分和之差
+不超过 $1/L_m\to0$。
+故对任意 $c\in(V,U)$，在充分大的偶数或奇数
+组内可选一个部分和与 $c$ 相差不超过 $1/L_m$。
+反之，充分靠后的任一部分和都位于两个
+相邻组末值之间，不可能有区间外的聚点。
+于是聚点集合恰为闭区间 $[V,U]$，长度为1。
+端点由组末子序列达到。
+
+\origexample{19}{339--340}
+实数列 $a_n$ 满足对每个趋零实数列 $x_n$，$\sum a_nx_n$ 收敛。证明 $\sum|a_n|$ 收敛。
+\origsolution
+反设绝对值级数发散。递归选 $N_0=0<N_1<N_2<\cdots$，使 $\sum_{N_{k-1}<n\le N_k}|a_n|\ge k$。第 $k$ 块置 $x_n=\operatorname{sgn}(a_n)/k$，则 $x_n\to0$，且块乘积和至少1，全部乘积非负，故部分和无界，矛盾。反向也成立，因为趋零数列有界。
+\origexample{20}{340--341}
+求 $\sum_{n\ge1}1/[n(n+2)(n+4)]$。
+\origsolution
+通项等于 $\tfrac18[(1/n-1/(n+2))-(1/(n+2)-1/(n+4))]$。有限求和后取极限，得 $\tfrac18(1+1/2-1/3-1/4)=\boxed{11/96}$。
+\origexample{21}{341}
+求 $\sum_{n\ge1}\arctan[1/(n^2+n+1)]$。
+\origsolution
+反正切差公式给通项 $\arctan(n+1)-\arctan n$，两角差在 $(0,\pi/2)$，无分支歧义。部分和为 $\arctan(N+1)-\pi/4$，故和为 $\boxed{\pi/4}$。
+\origexample{22}{341--342}
+实数 $q$ 满足 $|q|<1$，求 $\sum_{n\ge1}q^n\sin(nx)$。
+\origsolution
+绝对值由 $|q|^n$ 控制。复几何级数求和后取虚部：
+$\operatorname{Im}[qe^{ix}/(1-qe^{ix})]=\boxed{q\sin x/(1-2q\cos x+q^2)}$。分母为 $|1-qe^{ix}|^2>0$，对全部实数 $x$ 有效。
+\origexample{23}{342--343}
+将交错调和级数按每组依次取尚未使用的 $k$ 个正项、$m$ 个负项重排（$k,m$ 为正整数），求和。
+\origsolution
+每个正项与负项各出现且仅出现一次：第 $N$ 组结束时已使用 $kN$ 个正项与 $mN$ 个负项。第 $N$ 组末的部分和恰为 $H_{2kN}-\tfrac12H_{kN}-\tfrac12H_{mN}$，其中 $H_n=\sum_{j=1}^n1/j$。利用 $H_n=\ln n+\gamma+o(1)$，极限为 $\ln2+\tfrac12\ln(k/m)$。组内任一部分和与组末差至多固定 $k+m$ 个绝对值趋零的项，故原重排级数亦收敛到
+$\boxed{\ln(2\sqrt{k/m})}$。此处保留各项原符号，不同于例16的修改符号。
+% SOURCE-PART chapters/97-chapter8-2-original-examples-01-to-04.tex 69275d78bb315c96e9a2b18d2976843549967ccf
+% 蔡燧林第2版物理页343--346（印刷334--337页），独立解析。
+\section{幂级数与泰勒级数}
+\origexample{1}{343--344}
+$\sum a_nx^n,\sum b_nx^n$ 的收敛半径分别为 $\sqrt5/3,1/3$，且相邻系数绝对比值的极限存在。求 $\sum(a_n^2/b_n^2)x^n$ 的收敛半径（各项商有定义）。
+\origsolution
+由比值半径公式，两个比值极限分别为 $3/\sqrt5,3$。新系数比值极限为 $(3/\sqrt5)^2/3^2=1/5$，故 $\boxed{R=5}$。若删除比值极限条件，则仅凭两个半径不足以确定商级数半径。例如 $a_n=(3/\sqrt5)^n,b_n=[(5+(-1)^n)/2]^n$，原半径不变，但商系数根值上极限为 $\max(9/20,1/5)=9/20$，半径为 $20/9$。此处务必区分商与其倒数。
+
+\origcomment
+若只保留原来两个收敛半径及商有定义的条件，
+新半径的全部可能范围恰为 $[0,5]$。
+事实上令 $A=3/\sqrt5$，
+则 $\limsup |a_n|^{1/n}=A$、
+$\limsup |b_n|^{1/n}=3$。
+任取充分小 $\varepsilon>0$，最终
+$|b_n|^{1/n}\le3+\varepsilon$，
+且无穷多 $n$ 有 $|a_n|^{1/n}\ge A-\varepsilon$，
+故
+$\limsup |a_n^2/b_n^2|^{1/n}\ge A^2/9=1/5$，
+即新半径不超过5。
+反过来，对任意 $0<R\le5$，
+取 $a_n=A^n$，偶指标 $b_n=3^n$，
+奇指标 $b_n=(A\sqrt R)^n$，各项非零，
+原两半径保持不变，而商系数根值上极限
+恰为 $1/R$。
+若要实现 $R=0$，只须将奇指标改为
+$b_n=e^{-n^2}$，此时商根值上极限无穷。
+因此原题所给相邻比值极限条件具有实质作用。
+
+\origexample{2}{345}
+求 $\sum_{n\ge0}(2^{-n}-\sin(2^{-n}))x^n$ 的收敛半径。
+\origsolution
+Taylor 展开给 $t-\sin t\sim t^3/6$（$t\to0^+$），故系数 $\sim8^{-n}/6$，根值公式给 $\boxed{R=8}$。进一步，两端点项绝对值趋于 $1/6$，均发散。原扫描从 $n=0$ 起求和，常数项为 $1-\sin1$，不影响半径。不能因两原级数分别半径为2便认定差级数也为2。
+\origexample{3}{345--346}
+求 $\sum_{n\ge1}[2+(-1)^n\sin n]x^n/n$ 的收敛半径及收敛域。
+\origsolution
+系数在 $1/n$ 与 $3/n$ 之间，根值公式给 $R=1$，右端由调和级数比较发散。左端拆为 $2(-1)^n/n+\sin n/n$。第一部分交错收敛；第二部分因 $\sum_{j=1}^Ne^{ij}=e^i(1-e^{iN})/(1-e^i)$ 一致有界，由 Dirichlet 判别收敛。左端绝对值和发散，故条件收敛。收敛域 $\boxed{[-1,1)}$。
+\origexample{4}{346--347}
+求 $\sum_{n\ge1}2^nx^n/[n(3^n+2^n)]$ 的半径、收敛区间和收敛域。
+\origsolution
+系数 $\sim(2/3)^n/n$，半径 $3/2$，开区间 $(-3/2,3/2)$。右端为 $1/[n(1+(2/3)^n)]\ge1/(2n)$，发散；左端为 $(-1)^n/[n(1+(2/3)^n)]$，与 $(-1)^n/n$ 之差绝对值不超过 $(2/3)^n/n$，故左端收敛；其绝对值级数与右端完全相同而发散，故为条件收敛。收敛域 $\boxed{[-3/2,3/2)}$。
+% SOURCE-PART chapters/98-chapter8-2-original-examples-05-to-17.tex aea6d81a7b79f6006dca13050935ef097b0f94fa
+% 蔡燧林第2版原扫描物理页347--366（印刷338--357页）。题意简述，解析独立撰写。
+\subsection{幂级数的收敛域、展开及求和（原例5--17）}
+\origexample{5}{347--348}
+令 $H_n=\sum_{k=1}^n1/k$，求 $\sum_{n\ge1}x^n/H_n$ 的收敛半径、区间及收敛域。
+\origsolution
+$1\le H_n\le n$ 给出 $H_n^{1/n}\to1$，故 $R=1$，开区间为 $(-1,1)$。右端 $1/H_n\ge1/n$，发散。左端由 $H_n$ 严格增加至无穷，交错级数收敛而不绝对收敛。收敛域 $\boxed{[-1,1)}$。
+\origexample{6}{348--349}
+求 $\sum_{n\ge1}\sin[\pi(3+\sqrt5)^n]x^n/n$ 的收敛半径、区间及收敛域。
+\origsolution
+记 $\alpha=3-\sqrt5\in(0,1)$。二项式展开给 $(3+\sqrt5)^n+\alpha^n=2\sum_{0\le 2j\le n}\binom n{2j}3^{n-2j}5^j$，是偶整数，故正弦系数为 $-\sin(\pi\alpha^n)$。Taylor 公式给
+$-\sin(\pi\alpha^n)/n=-\pi\alpha^n/n+O(\alpha^{3n}/n)$。
+故 $R=1/\alpha$；右端为负调和级数加绝对可和余项，发散；左端为交错调和级数的常数倍加绝对可和余项，条件收敛。所求开区间 $(-1/\alpha,1/\alpha)$，收敛域 $\boxed{[-1/\alpha,1/\alpha)}$。
+\origexample{7}{350}
+将 $1/x^2$ 展为 $x-2$ 的幂级数，求成立范围。
+\origsolution
+令 $t=(x-2)/2$，在 $|t|<1$ 内对几何级数逐项求导，得 $(1+t)^{-2}=\sum_{n\ge0}(-1)^n(n+1)t^n$。故
+$\boxed{x^{-2}=\sum_{n\ge0}(-1)^n(n+1)(x-2)^n/2^{n+2},\ 0<x<4}$。
+两端通项绝对值为 $(n+1)/4$，不趋零，故不能扩大成立范围。
+\origexample{8}{351}
+展开 $x/(1-x-x^2)$ 的 Maclaurin 级数并求成立范围。
+\origsolution
+记 $\phi=(1+\sqrt5)/2,\psi=(1-\sqrt5)/2$。因 $\phi+\psi=1,\phi\psi=-1$，部分分式给
+$x/(1-x-x^2)=[(1-\phi x)^{-1}-(1-\psi x)^{-1}]/\sqrt5$。
+由几何级数得
+$\boxed{\sum_{n\ge1}(\phi^n-\psi^n)x^n/\sqrt5}$，$|x|<1/\phi$。系数与 $\phi^n/\sqrt5$ 等价，故半径 $1/\phi=(\sqrt5-1)/2$，两端通项绝对值趋于 $1/\sqrt5$，均发散。
+\origexample{9}{351--352}
+$f(x)=\ln(1+x)/[x(1+x)]$（$x>-1,x\ne0$），$f(0)=1$，求 Maclaurin 展开及成立范围。
+\origsolution
+对 $|x|<1$，对数与几何级数均绝对收敛，其 Cauchy 乘积中 $x^n$ 的系数为 $\sum_{j=1}^n(-1)^{j-1}(-1)^{n-j}/j=(-1)^{n-1}H_n$，故
+$\ln(1+x)/(1+x)=\sum_{n\ge1}(-1)^{n-1}H_nx^n$。
+对 $x\ne0$ 除以 $x$，而 $x=0$ 由原定义及常数项验证，得
+$\boxed{f(x)=\sum_{n\ge1}(-1)^{n-1}H_nx^{n-1},\ -1<x<1}$。
+$H_n\to\infty$，两个端点都发散。函数定义域大于展开的成立范围，二者不可混淆。
+\origexample{10}{352--354}
+$f(x)=\arctan[(1-2x)/(1+2x)]$，求 Maclaurin 展开及成立范围。
+\origsolution
+在含零点的区间 $x>-1/2$，$f'=-2/(1+4x^2)$ 且 $f(0)=\pi/4$。在 $|x|<1/2$ 内逐项积分得
+\[
+f(x)=\frac\pi4+2\sum_{n\ge0}\frac{(-1)^{n+1}4^nx^{2n+1}}{2n+1}.
+\]
+两端点的非常数项绝对值为 $1/(2n+1)$，符号交错，故均条件收敛，Abel 定理给右端值0、左端值 $\pi/2$。但原函数在 $x=-1/2$ 无定义，因此级数的收敛域是 $[-1/2,1/2]$，等式的成立范围仅为 $\boxed{(-1/2,1/2]}$；若补定义左端为 $\pi/2$，才可扩至闭区间。
+\origexample{11}{354--359}
+$|b|<1$，$f(x)=(x+1)/(x^2-2bx+1)$。求 Maclaurin 级数的系数、收敛半径、区间及收敛域，并证明其确实收敛到 $f$。
+\origsolution
+令 $\varphi=\arccos b\in(0,\pi)$。定义
+\[
+a_n=\frac{\sin((n+1/2)\varphi)}{\sin(\varphi/2)},\quad n\ge0.
+\]
+正弦加法公式给 $a_0=1,a_1=1+2b,a_{n+2}=2ba_{n+1}-a_n$。系数有界，故 $S(x)=\sum a_nx^n$ 在 $|x|<1$ 绝对收敛。利用有限系数卷积，
+$(1-2bx+x^2)S(x)=1+x$，分母 $(x-b)^2+1-b^2>0$，故 $S=f$。幂级数展开唯一性说明这就是 Maclaurin 级数，无需使用含未知中值点的 Taylor 余项。原书特别列出 $b=1/2$ 的情形，此时 $\varphi=\pi/3$，系数化为 $a_n=2\sin[(2n+1)\pi/6]$。
+若 $a_n\to0$，则 $\sin((n+1/2)\varphi)\to0$，再由相邻项的正弦加法公式及 $\sin\varphi>0$ 推出 $\cos((n+1/2)\varphi)\to0$，与平方和为1矛盾。故 $a_n$ 不趋零，在 $x=\pm1$ 均发散，半径恰为1，收敛区间及收敛域均为 $\boxed{(-1,1)}$。
+\origcomment
+原书以振荡为由判定端点发散；这里给出不趋零的严格证明。原书第二种解法的中值点依赖阶数，若使用余项法须给一致几何界；上述递推求和证明直接满足第二问。
+
+\origcomment
+可进一步用恒等式给出不趋零的定量证明。
+令 $s_n=\sin((n+1/2)\varphi)$，则
+\[
+ s_n^2+s_{n+1}^2-2\cos\varphi\,s_ns_{n+1}
+ =\sin^2\varphi>0.
+\]
+若 $M_n=\max(|s_n|,|s_{n+1}|)$，
+左端至多 $2(1+|\cos\varphi|)M_n^2$。
+故每对相邻系数中至少一个绝对值
+不小于正数
+$\sin\varphi/[\sin(\varphi/2)
+\sqrt{2(1+|\cos\varphi|)}]$。
+这既直接排除端点收敛，也排除半径大于1，
+不需要讨论角度为有理倍 $\pi$ 或无理倍的情形。
+
+\origexample{12}{359--360}
+将 $\ln x$ 按 $(x-1)/(x+1)$ 的正整数幂展开，求成立范围。
+\origsolution
+令 $u=(x-1)/(x+1)$，它把 $(0,\infty)$ 双射到 $(-1,1)$，且 $x=(1+u)/(1-u)$。在 $|u|<1$ 内，
+$\ln x=\ln(1+u)-\ln(1-u)=2\sum_{n\ge1}u^{2n-1}/(2n-1)$。
+故
+$\boxed{\ln x=2\sum_{n\ge1}\frac1{2n-1}\left(\frac{x-1}{x+1}\right)^{2n-1},\ x>0}$。
+两个 $u$ 端点均发散，实对数原定义域恰为所得成立范围。
+\origexample{13}{360--362}
+求 $\sum_{n=2}^\infty x^n/[n(n-1)]$ 的收敛域及和函数。
+\origsolution
+根值公式给半径1，两端由 $\sum_{n=2}^\infty1/[n(n-1)]=1$ 绝对收敛。对 $|x|<1$ 逐项求导，$S'=-\ln(1-x)$，又 $S(0)=0$，故 $S(x)=x+(1-x)\ln(1-x)$。由 Weierstrass 判别法，原级数在 $[-1,1]$ 一致收敛，故端点取连续延拓：
+\[
+\boxed{S(x)=\begin{cases}x+(1-x)\ln(1-x),&-1\le x<1,\\1,&x=1.\end{cases}}
+\]
+收敛域为 $[-1,1]$，不把右端拆成两个各自发散的调和级数相减。
+\origexample{14}{362--363}
+求 $\sum_{n\ge1}(-1)^nnx^{2n}/(2n+1)!$ 的收敛域及和函数。
+\origsolution
+阶乘增长使半径无穷。令 $G(x)=\sum_{n\ge0}(-1)^nx^{2n}/(2n+1)!$，则 $G(x)=\sin x/x$（零点取1）。在全实轴内部可逐项求导，原级数为 $xG'(x)/2$。所以
+$\boxed{S(x)=(x\cos x-\sin x)/(2x),\ x\ne0;\quad S(0)=0}$，收敛域为 $\mathbb R$。零点也可由 Taylor 展开验证是可去奇点。
+\origexample{15}{363}
+求 $\sum_{n\ge1}(n^2+1)(2x-1)^{n-1}/n$ 的收敛域及和函数。
+\origsolution
+令 $u=2x-1$，系数 $n+1/n$ 的根值趋1；两端通项绝对值不趋零，故 $|u|<1$，即 $0<x<1$。拆成两个绝对收敛级数，利用几何级数求导及对数展开，
+\[
+S(u)=\frac1{(1-u)^2}-\frac{\ln(1-u)}u,\quad u\ne0,\qquad S(0)=2.
+\]
+所以 $x\ne1/2$ 时为 $\boxed{1/[4(1-x)^2]-\ln(2(1-x))/(2x-1)}$；$x=1/2$ 时为2。
+\origexample{16}{364--366}
+$a_1=a_2=1,a_{n+2}=a_{n+1}+a_n$，求 $\sum_{n\ge1}a_nx^n$ 的收敛半径、区间、域及和函数。
+\origsolution
+设 $\phi=(1+\sqrt5)/2,\psi=(1-\sqrt5)/2$。由递推和初值，直接归纳得 $a_n=(\phi^n-\psi^n)/\sqrt5$，故 $a_n\sim\phi^n/\sqrt5$。半径 $R=1/\phi$，两端通项绝对值趋于 $1/\sqrt5$，均发散；区间与域均为 $(-R,R)$。在绝对收敛域内按递推求和，得 $(1-x-x^2)S=x$，故 $\boxed{S=x/(1-x-x^2)}$。
+\origcomment
+原书第一种方法对左端沿用 Abel 反证并不成立，因为有理函数在 $x=-1/\phi$ 处有有限值；必须用通项不趋零等独立论证。上述证明避免该漏洞。此外，原书物理页366的末尾注记将递推式误写成 $a_{n+2}=a_{n+1}-a_n$；正确的关系与题面一致，为 $a_{n+2}=a_{n+1}+a_n$。
+\origexample{17}{366--367}
+$a_0=0,a_1=1,a_{n+1}=3a_n+4a_{n-1}$（$n\ge1$），求 $\sum_{n\ge1}a_nx^n/n!$ 的收敛域及和函数。
+\origsolution
+特征根为 $4,-1$，用初值解得 $a_n=(4^n-(-1)^n)/5$（亦可直接归纳）。指数级数对所有实数绝对收敛，因此
+\[
+\boxed{S(x)=\frac{e^{4x}-e^{-x}}5,\quad x\in\mathbb R}.
+\]
+亦可逐项求导得到 $S''-3S'-4S=0,S(0)=0,S'(0)=1$，得到相同结果。
+% SOURCE-PART chapters/99-chapter8-2-original-examples-18-to-20.tex 14bf24ffadcafcc5d41354e09c73acf9ca5487a2
+% 原扫描物理页367--370（印刷358--361页），题意简述，独立解析。
+\origexample{18}{367--368}
+求幂级数 $\sum_{n\ge1}x^n/(4n-3)$ 的收敛域及和函数。
+\origsolution
+根值判别给半径1；$x=1$ 由调和级数比较发散，$x=-1$ 由交错判别条件收敛。对 $|x|<1$，几何级数在 $0\le t\le1$ 一致收敛，故
+\[
+S(x)=x\int_0^1\frac{dt}{1-xt^4}.
+\]
+当 $x\to-1^+$ 时被积函数一致有界，Abel 定理与控制收敛保证该公式在 $-1$ 仍成立。若 $0<x<1$，令 $u=x^{1/4}$，则
+$S(x)=\frac{u^3}{2}(\operatorname{artanh}u+\arctan u)$。
+若 $-1\le x<0$，令 $v=(-x)^{1/4}$，则
+\[
+S(x)=-v^3\left[
+\frac{1}{4\sqrt2}\ln\frac{v^2+\sqrt2 v+1}{v^2-\sqrt2 v+1}
++\frac{1}{2\sqrt2}(\arctan(\sqrt2 v+1)+\arctan(\sqrt2 v-1))
+\right].
+\]
+括号内记为 $F(v)$。由 $1+v^4=(v^2+\sqrt2v+1)(v^2-\sqrt2v+1)$，对两项分别求导并通分可得 $F'(v)=1/(1+v^4)$；又 $F(0)=0$（两反正切值相消），故 $F(v)=\int_0^v(1+t^4)^{-1}dt$。在 $x=-1$ 处代 $v=1$，利用 $\arctan(\sqrt2+1)+\arctan(\sqrt2-1)=\pi/2$，得 $S(-1)=-[\ln(1+\sqrt2)/(2\sqrt2)+\pi/(4\sqrt2)]$。$S(0)=0$。收敛域为 $\boxed{[-1,1)}$。
+\origexample{19}{368--369}
+求 $\sum_{n\ge0}(-1)^n(n^2-n+1)/2^n$。
+\origsolution
+对 $|t|<1$，几何级数两次求导给 $\sum n(n-1)t^n=2t^2/(1-t)^3$，故原级数绝对收敛且和为
+$[2t^2/(1-t)^3+1/(1-t)]_{t=-1/2}=\boxed{22/27}$。
+\origexample{20}{369--370}
+求 $\sum_{n\ge1}[(4n^2-1)4^n]^{-1}$。
+\origsolution
+令 $t=1/2$，利用 $1/(4n^2-1)=\tfrac12[(2n-1)^{-1}-(2n+1)^{-1}]$。对 $0<|t|<1$ 两个拆分级数均绝对收敛，分别由反双曲正切级数移项，故
+$\sum_{n\ge1}t^{2n}/(4n^2-1)
+=\tfrac12[t\,\operatorname{artanh}t-(\operatorname{artanh}t-t)/t]$。
+这里 $\operatorname{artanh}t=\sum_{n\ge1}t^{2n-1}/(2n-1)$，可由几何级数逐项积分得到。代入得 $\boxed{1/2-(3/8)\ln3}$。
+% SOURCE-PART chapters/100-chapter8-3-original-examples-01-to-08.tex b2a2ccc5d9ad34e0088b06d73a6ec8fe5d4b5947
+% 原扫描物理页371--380（印刷362--371页），题意简述，独立解析。
+\section{傅里叶级数}
+\origexample{1}{371--372}
+将 $f(x)=2+x$（$0\le x\le1$）展开为周期2的余弦级数，写出在 $[-1,1]$ 的和，并求奇数平方倒数和与全部平方倒数和。
+\origsolution
+偶延拓为 $2+|x|$，其周期延拓连续且分段光滑。余弦系数 $a_0=5$，分部积分给 $a_n=2[(-1)^n-1]/(n\pi)^2$。故由傅里叶收敛定理，
+\[
+2+|x|=\frac52-\frac4{\pi^2}\sum_{k\ge0}\frac{\cos((2k+1)\pi x)}{(2k+1)^2},\quad -1\le x\le1.
+\]
+取 $x=0$ 得奇数平方倒数和 $\pi^2/8$。全部平方倒数级数已由积分判别收敛，按奇偶拆分得 $S=\pi^2/8+S/4$，故 $\boxed{S=\pi^2/6}$。
+\origexample{2}{372--373}
+$f$ 在 $(-2,-1],(-1,0],(0,1],(1,2]$ 上分别等于 $x+1,x-1,x+1,x-1$。求周期4的傅里叶级数及其和。
+\origsolution
+除有限端点外函数为奇函数，故常数项和余弦系数均为零。原书图8-1按题设重绘如下（空心点为未取端点，实心点为指定函数值）。
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+\draw[->] (-2.5,0)--(2.5,0) node[right] {$x$};
+\draw[->] (0,-2.35)--(0,2.35) node[above] {$y$};
+\foreach \x in {-2,-1,1,2}{\draw (\x,0.07)--(\x,-0.07) node[below=2pt] {\small $\x$};}
+\foreach \y in {-2,-1,1,2}{\draw (0.07,\y)--(-0.07,\y) node[left=2pt] {\small $\y$};}
+\draw[thick,blue] (-2,-1)--(-1,0) (-1,-2)--(0,-1) (0,1)--(1,2) (1,0)--(2,1);
+\foreach \x/\y in {-2/-1,-1/-2,0/1,1/0}{\draw[blue,fill=white] (\x,\y) circle (1.8pt);}
+\foreach \x/\y in {-1/0,0/-1,1/2,2/1}{\fill[blue] (\x,\y) circle (1.8pt);}
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}令 $c=n\pi/2$，正弦系数
+$b_n=\int_0^2x\sin(cx)dx+\int_0^1\sin(cx)dx-\int_1^2\sin(cx)dx
+=[1-(-1)^n-2\cos(n\pi/2)]/c$。
+因此
+\[
+S(x)=\sum_{m\ge1}\left[
+\frac4{(2m-1)\pi}\sin\frac{(2m-1)\pi x}{2}
++\frac{2(-1)^{m+1}}{m\pi}\sin(m\pi x)\right].
+\]
+该分组是相邻奇偶项的有限分组。分段光滑条件保证在连续点收敛到原值，在 $x=-1,1$ 分别收敛到 $-1,1$，在 $x=0,\pm2$ 收敛到0；其余点按周期4延拓。取 $x=1$ 还得到 $\sum_{m\ge1}(-1)^{m-1}/(2m-1)=\pi/4$。
+\origexample{3}{373--374}
+用周期 $2\pi$ 的傅里叶展开证明 $\sin3x=3\sin x-4\sin^3x$，再求 $\sin^3x$ 的 Maclaurin 级数。
+\origsolution
+奇性给全部余弦系数为0。分部积分及 $\sin^2x=(1-\cos2x)/2$ 给
+$b_n=\frac{3}{2n\pi}\int_0^\pi(1-\cos2x)[\cos((n+1)x)+\cos((n-1)x)]dx$。
+利用整数频率余弦的正交性，$n=1$ 时 $b_1=3/4$，$n=3$ 时 $b_3=-1/4$，其他均零。光滑周期函数的傅里叶级数在各点收敛到自身，因此 $\sin^3x=(3\sin x-\sin3x)/4$，所需恒等式成立。代入全局收敛的正弦 Taylor 展开，
+\[
+\boxed{\sin^3 x=\frac34\sum_{n\ge0}(-1)^{n+1}(3^{2n}-1)\frac{x^{2n+1}}{(2n+1)!},\quad x\in\mathbb R}.
+\]
+\origexample{4}{374--375}
+证明 $\sin x=2/\pi-(4/\pi)\sum_{n\ge1}\cos(2nx)/(4n^2-1)$（$0\le x\le\pi$）。
+\origsolution
+将 $\sin x$ 在 $[0,\pi]$ 作偶的 $2\pi$ 周期延拓，得到 $|\sin x|$。余弦系数 $a_0=4/\pi$。积化和差及积分给 $a_{2m}=-4/[\pi(4m^2-1)]$；奇数项因 $x\mapsto\pi-x$ 对称性为零（包括 $n=1$）。该周期延拓连续分段光滑，故傅里叶收敛定理给所证等式，包括两个端点；且系数绝对可和，级数一致收敛。
+\origcomment
+补全原书附注的四个求和公式。记 $A=\sum_{n\ge1}(4n^2-1)^{-1}$，在已证恒等式中取 $x=0$ 得 $A=1/2$，取 $x=\pi/2$ 得
+$\sum_{n\ge1}(-1)^n/(4n^2-1)=1/2-\pi/4$。
+取 $x=\pi/4$，奇数频率项为零，偶数频率项 $\cos(n\pi/2)=(-1)^k$（$n=2k$），故
+$\sum_{k\ge1}(-1)^k/(16k^2-1)=1/2-\sqrt2\pi/8$。
+最后令 $C=\sum_{k\ge1}(36k^2-1)^{-1}$，取 $x=\pi/3$，由 $\cos(2n\pi/3)=1$（$3\mid n$）或 $-1/2$（$3\nmid n$）得
+$C-(A-C)/2=1/2-\sqrt3\pi/8$，解得
+$\boxed{C=1/2-\sqrt3\pi/12}$。所有拆分均基于绝对收敛。
+\origexample{5}{375--376}
+连续实函数 $f$ 在 $[-\pi,\pi]$ 上满足端点值相等，并具有收敛到自身且可逐项积分的傅里叶展开。证明 Parseval 恒等式及 $a_n,b_n\to0$。
+\origsolution
+为避免把原级数可逐项积分直接等同于乘以 $f$ 后也可逐项积分，使用有限正交投影与 Fej\'er 定理。设 $S_N$ 是傅里叶部分和，$\|g\|_2^2=\int_{-\pi}^{\pi}|g|^2$。有限正交性给
+\[
+\|f-S_N\|_2^2=\|f\|_2^2-\pi(a_0^2/2+\sum_{n=1}^N(a_n^2+b_n^2)).
+\]
+连续周期函数的 Fej\'er 平均 $\sigma_N=(S_0+\cdots+S_N)/(N+1)$ 一致趋于 $f$。因 $\sigma_N$ 为次数至多 $N$ 的三角多项式，正交投影的最小性给 $\|f-S_N\|_2\le\|f-\sigma_N\|_2\to0$（有限正交展开即可证明最小性）。令 $N\to\infty$，得
+$\boxed{\pi^{-1}\int f^2=a_0^2/2+\sum_{n\ge1}(a_n^2+b_n^2)}$。非负级数收敛使各平方趋零，故两个系数均趋零。原书最后一行把常数项平方漏印，正确为 $a_0^2/2$。
+
+\origcomment
+事实上上述证明无需额外假定原 Fourier 级数
+逐点收敛或可逐项积分；连续周期函数的
+Fej\'er 一致逼近与有限正交投影已经足够。
+这里的最小性来自
+\[
+ \|f-T\|_2^2=\|f-S_N\|_2^2+\|S_N-T\|_2^2
+\]
+对任意次数不超过 $N$ 的三角多项式 $T$ 成立，
+因为 $f-S_N$ 与该有限维空间正交。
+取 $T=\sigma_N$ 即得所需的平方范数极限，
+并避免循环地使用尚待证明的 Parseval 恒等式。
+
+\origexample{6}{376--377}
+$f$ 在 $[-\pi,\pi]$ 的傅里叶级数收敛到自身且 $f(-\pi)=f(\pi)$。分别在 $f\in C^1,C^2$ 时证明 $a_0/2+\sum a_n^2$ 收敛、$a_0/2+\sum a_n$ 绝对收敛；在后一条件下求 $a_0/2+\sum a_n$、$a_0/2+\sum(-1)^na_n$、$a_0/2+\sum(-1)^na_{2n}$。
+\origsolution
+分部积分得 $a_n=-(n\pi)^{-1}\int f'(x)\sin nx\,dx$，因此 $|a_n|\le2\|f'\|_\infty/n$，平方和收敛。再分部积分，保留端点项，
+$|a_n|\le[2\|f'\|_\infty+2\pi\|f''\|_\infty]/(\pi n^2)$，故绝对收敛。不假定端点导数相等。分别取 Fourier 展开的 $x=0,\pi$，得前两和为 $f(0),f(\pi)$。对 $x=\pm\pi/2$ 的有限部分和取平均，正弦项相消、奇数余弦项为零，取极限得第三和为 $\boxed{[f(\pi/2)+f(-\pi/2)]/2}$。
+\origcomment
+原书附注讨论端点：若去掉 $f(-\pi)=f(\pi)$，而仍有上述连续可导条件，则周期延拓在 $\pm\pi$ 处可能跳跃，傅里叶级数在这两个端点的和为 $[f(-\pi)+f(\pi)]/2$，不是单独一个端点的函数值。
+\origexample{7}{377--378}
+将 $f(x)=x$（$1<x<3$）展开为周期2的傅里叶级数，写出和函数。
+\origsolution
+在 $-1<t<1$ 令 $g(t)=t+2$，并作周期2延拓。常数项为2，余弦系数为0，分部积分给 $b_n=2(-1)^{n+1}/(n\pi)$。因 $t=x-2$ 且 $\sin[n\pi(x-2)]=\sin(n\pi x)$，级数为
+$\boxed{S(x)=2+\frac2\pi\sum_{n\ge1}(-1)^{n+1}\sin(n\pi x)/n}$。
+在 $1+2k<x<3+2k$ 上，$S(x)=x-2k$；在奇整数处左右极限平均为2。该结论来自分段光滑周期函数的收敛定理。
+\origcomment
+原书附注的一般公式：设 $L=(b-a)/2>0$，$f$ 在 $[a,b]$ 满足狄利克雷条件，则周期为 $2L$ 的傅里叶级数可写作
+\[
+S(x)=\frac{1}{2L}\int_a^b f(t)dt+
+\frac1L\sum_{n\ge1}\int_a^b f(t)\cos\frac{n\pi(t-x)}{L}\,dt .
+\]
+这是把正弦余弦系数逐项代入并用余弦差公式合并得到的有限部分和恒等式，再取极限。内点和为左右极限平均，端点 $a,b$ 的和均为 $[f(a+)+f(b-)]/2$，外部按周期延拓。
+\origexample{8}{378--380}
+设 $\{\varphi_k\}$ 是 $[a,b]$ 上的实规范正交函数系，$f$ 可积，求使 $\int_a^b[f(x)-\sum_{k=1}^n\alpha_k\varphi_k(x)]^2dx$ 最小的系数。
+\origsolution
+按原书黎曼可积口径，$f$ 有界且平方可积；若改用 Lebesgue 积分，须明确 $f\in L^2$，仅 $L^1$ 不够。令 $a_k=\int_a^b f\varphi_k$，由 Cauchy--Schwarz 可知有限。利用有限正交关系直接展开：
+\[
+I(\alpha)=\|f\|_2^2-\sum_{k=1}^n a_k^2+\sum_{k=1}^n(\alpha_k-a_k)^2.
+\]
+故唯一最优系数为 $\boxed{\alpha_k=a_k}$，且最小值为 $\|f\|_2^2-\sum_{k=1}^n a_k^2\ge0$。令 $n$ 递增，由此也立即得到 Bessel 不等式 $\sum_{k\ge1}a_k^2\le\|f\|_2^2$；不需要假设正交系完备。特别地，对标准三角正交系归一化后，最优三角多项式就是对应次数的 Fourier 部分和；此结论不依赖无限级数的逐点收敛。
+
+\origcomment
+仅有 Lebesgue 可积性的不足可用具体反例说明。
+在 $[0,1]$ 取 $f(x)=x^{-3/4}$（零点任意赋值），
+正交系先取 $\varphi_1=1$。则 $f\in L^1$
+且 $\varphi_1$ 规范化，但任意实数 $\alpha$
+都有 $\int_0^1(f-\alpha)^2dx=+\infty$：
+在充分靠近零点处 $|f-\alpha|\ge f/2$，
+而 $\int_0^1x^{-3/2}dx$ 发散。
+故在此情形不存在有限误差的唯一最优系数。
+这说明平方可积条件在一般 Lebesgue 口径下
+不是多余的技术假设。
+
+% SOURCE-PART chapters/101-chapter8-original-exercises-01-to-18.tex 5c56702fea5a1cd6aed37bfd3f598ea26d04739f
+% 原扫描物理页381--382（印刷372--373页），题意简述，独立解析。
+\section{第八章习题1--18}
+\newcommand{\caiEightExercise}[1]{\par\medskip\noindent\textbf{习题~#1}\par\smallskip}
+\newcommand{\caiEightSolution}{\par\smallskip\noindent\textbf{解析}\quad}
+\caiEightExercise{1}
+求 $\sum_{n\ge2}1/(n^2-1)$。
+\caiEightSolution
+通项为 $\tfrac12[(n-1)^{-1}-(n+1)^{-1}]$，从 $n=2$ 到 $N$ 的有限部分和为 $\tfrac12(1+1/2-1/N-1/(N+1))$，趋于 $\boxed{3/4}$。
+\caiEightExercise{2}
+求 $\sum_{n\ge1}\arctan(1/(2n^2))$。
+\caiEightSolution
+利用正切差公式，通项等于 $\arctan(2n+1)-\arctan(2n-1)$，两角差在 $(0,\pi/2)$。有限望远镜求和得 $\arctan(2N+1)-\pi/4\to\boxed{\pi/4}$。
+\caiEightExercise{3}
+求 $\sum_{n\ge1}-2/[(\sqrt{n+2}+\sqrt{n+1})(\sqrt{n+1}+\sqrt n)(\sqrt{n+2}+\sqrt n)]$。
+\caiEightSolution
+通项是 $\sqrt{n+2}-2\sqrt{n+1}+\sqrt n$，由平方差恒等式验证。部分和为 $\sqrt{N+2}-\sqrt{N+1}-(\sqrt2-1)$，故 $\boxed{1-\sqrt2}$。
+\caiEightExercise{4}
+求 $\sum_{n\ge1}(2n-1)/2^n$。
+\caiEightSolution
+利用几何级数与导数公式，在 $t=1/2$ 代入 $2t/(1-t)^2-t/(1-t)$，得 $\boxed3$。
+\caiEightExercise{5}
+求 $\sum_{n\ge0}1/(2n+1)!$。
+\caiEightSolution
+对 $e^1,e^{-1}$ 的绝对收敛 Taylor 级数相减并除以2，得 $\boxed{(e-e^{-1})/2}$。
+\caiEightExercise{6}
+求 $\sum_{n\ge1}n/(2n+1)!$。
+\caiEightSolution
+$n/(2n+1)!=\tfrac12[1/(2n)!-1/(2n+1)!]$，在 $n=0$ 时右端亦为0，故和为 $(\cosh1-\sinh1)/2=\boxed{1/(2e)}$。
+\caiEightExercise{7}
+求 $1+\sum_{n\ge1}[(2n-1)!!/(2n)!!]2^{-n}$。
+\caiEightSolution
+广义二项式展开 $(1-t)^{-1/2}=\sum_{n\ge0}\binom{2n}{n}t^n/4^n$（$|t|<1$）。因系数等于双阶乘之比，代入 $t=1/2$ 得 $\boxed{\sqrt2}$。
+\caiEightExercise{8}
+$f(x)=x+1$（$0\le x\le\pi$），$f(x)=0$（$-\pi\le x<0$）。设其完整的周期 $2\pi$ 傅里叶级数为 $S(x)=a_0/2+\sum_{n\ge1}(a_n\cos nx+b_n\sin nx)$，求 $\sum_{n\ge1}a_n$。
+\caiEightSolution
+$a_0=\pi^{-1}\int_0^\pi(x+1)dx=\pi/2+1$。在 $x=0$，原函数有跳跃，傅里叶级数收敛到左右极限平均 $1/2$。因此 $\sum a_n=1/2-a_0/2=\boxed{-\pi/4}$，不可直接代入原函数在0的指定值1，也不是把正半区间的函数作偶延拓后求余弦级数。
+\caiEightExercise{9}
+在 $[0,1]$ 上，$f(x)=x^2$（$0\le x\le1/2$），$f(x)=1-x$（$1/2<x\le1$）。其周期2余弦级数和为 $S(x)$，求 $S(-9/2)$。
+\caiEightSolution
+由周期性与偶性，$S(-9/2)=S(-1/2)=S(1/2)$。在此跳点左右极限分别为 $1/4,1/2$，故 $\boxed{3/8}$。
+\caiEightExercise{10}
+$u_n\ne0$ 且 $u_n\to+\infty$，求 $\sum_{n\ge1}(-1)^n(1/u_n+1/u_{n+1})$。
+\caiEightSolution
+前 $N$ 项和为 $-1/u_1+(-1)^N/u_{N+1}$，取极限得 $\boxed{-1/u_1}$；无须假定单调性。
+
+\origcomment
+绝对收敛性不能仅由 $u_n\to+\infty$ 推出。
+充分大 $n$ 时 $u_n,u_{n+1}>0$，故原通项
+绝对值等于 $1/u_n+1/u_{n+1}$。
+从而绝对收敛当且仅当 $\sum 1/|u_n|$ 收敛。
+例如 $u_n=n$ 时仅条件收敛，
+而 $u_n=n^2$ 时绝对收敛。
+两例均满足原题，且原级数和仍为 $-1/u_1$。
+
+\caiEightExercise{11}
+正整数 $m\ge1$，$a_n$ 为 $(1+x)^{n+m}$ 的 $x^n$ 系数，求 $\sum_{n\ge0}1/a_n$。
+\caiEightSolution
+$a_n=\binom{n+m}{m}$，由 Beta 积分（或反复分部积分），$1/a_n=m\int_0^1 t^n(1-t)^{m-1}dt$。非负项可用 Tonelli 换序，得 $m\int_0^1(1-t)^{m-2}dt$。因此 $m=1$ 时发散至正无穷，$m>1$ 时和为 $\boxed{m/(m-1)}$。题设包含临界 $m=1$，必须单独讨论。
+\caiEightExercise{12}
+若实数项级数 $\sum a_n^2$ 收敛，判断 $\sum a_n/n$ 的敛散性。
+\caiEightSolution
+Cauchy--Schwarz 不等式给 $\sum_{n=1}^N|a_n|/n\le(\sum a_n^2)^{1/2}(\sum n^{-2})^{1/2}$，上界有限，故绝对收敛。
+\caiEightExercise{13}
+判断 $\sum_{n\ge2}(-1)^n/(\sqrt n+(-1)^n)$。
+\caiEightSolution
+通项为 $(-1)^n\sqrt n/(n-1)-1/(n-1)$。第一项为幅度递减趋零的交错级数：函数 $\sqrt t/(t-1)$ 在 $t>1$ 上的导数为 $-(t+1)/[2\sqrt t(t-1)^2]<0$，且趋于0。第二项的正值和发散，故原级数部分和趋于负无穷，发散。
+\caiEightExercise{14}
+判断 $\sum_{n\ge1}\sin(\pi\sqrt{n^2+1})$。
+\caiEightSolution
+记 $\delta_n=\sqrt{n^2+1}-n=1/(\sqrt{n^2+1}+n)$，则 $0<\delta_n<1/2$，递减趋零且 $\delta_n\sim1/(2n)$。通项为 $(-1)^n\sin(\pi\delta_n)$，由交错判别收敛，而绝对值与 $\pi/(2n)$ 等价，故条件收敛。
+\caiEightExercise{15}
+正数列 $a_n$ 单调减少且 $\sum(-1)^na_n$ 发散，判断 $\sum(-1)^n(1-a_{n+1}/a_n)$。
+\caiEightSolution
+单调性给 $a_n\to L\ge0$。若 $L=0$，交错判别给收敛，矛盾。因此 $L>0$。绝对值部分和至多为 $L^{-1}\sum_{n=1}^N(a_n-a_{n+1})\le a_1/L$，故绝对收敛。
+\caiEightExercise{16}
+讨论 $\sum_{n\ge1}(n^{-p}-\sin n^{-p})$ 的敛散性。
+\caiEightSolution
+$p>0$ 时通项与 $n^{-3p}/6$ 等价，故仅 $p>1/3$ 收敛。$p=0$ 通项为 $1-\sin1>0$；$p<0$ 时 $n^{-p}\to+\infty$ 而正弦有界，通项不趋零。因此收敛当且仅当 $\boxed{p>1/3}$。
+\caiEightExercise{17}
+$f$ 在 $[0,1]$ 连续、在 $(0,1)$ 可导，$f'(x)\ge A>0,f(0)=0$，判断 $\sum_{n\ge1}(-1)^nf(1/n)$。
+\caiEightSolution
+由中值定理 $f$ 严格增加且 $f(x)\ge Ax$，故 $f(1/n)>0$、递减趋零。交错判别给收敛；与 $A/n$ 比较知绝对值和发散，故条件收敛。
+\caiEightExercise{18}
+$a_n=\int_0^{1/n}\sqrt{1+x^n}dx$，判断 $\sum_{n\ge1}(-1)^na_n$。
+\caiEightSolution
+$0\le x\le1$ 时积分核随 $n$ 非增且上限减少，因此 $a_n$ 递减。由 $1/n\le a_n\le\sqrt2/n$，知 $a_n\to0$ 而 $\sum a_n$ 发散。故条件收敛。
+% SOURCE-PART chapters/102-chapter8-original-exercises-19-to-38.tex b23ca7a70a38cc26b173285062a3fe600b56bde6
+% 原扫描物理页383--384（印刷374--375页）。题意简述，独立解析。
+\section{第八章习题19--38}
+\caiEightExercise{19}
+$\sum a_n(x-1)^n$ 在 $x=3$ 发散，$\sum a_n(x+2)^n/(n+1)$ 在 $x=-4$ 收敛，求 $\sum a_nx^n$ 的半径。
+\caiEightSolution
+除以 $n+1$ 不改变系数的根值上极限，两个中心平移亦不改变半径。第一条件给 $R\le2$，第二给 $R\ge2$，故 $\boxed{R=2}$。
+\caiEightExercise{20}
+$\sum a_nx^n$ 收敛域为 $(-4,4)$，求 $\sum_{n\ge1}na_n(x+1)^n$ 的域及 $\sum_{n\ge1}n^23^na_n$ 的敛散性。
+\caiEightSolution
+乘以 $n$ 或 $n^2$ 不改变半径4。若 $\sum na_n(\pm4)^n$ 收敛，则乘单调趋零的 $1/n$ 由分部求和得 $\sum a_n(\pm4)^n$ 收敛，与题设矛盾。因此第一收敛域为 $\boxed{(-5,3)}$。第二级数在半径内取3，绝对收敛。
+\caiEightExercise{21}
+求 $\sum_{n\ge1}(n+1)x/n^x$ 的收敛域。
+\caiEightSolution
+$x=0$ 时所有项零；$x\ne0$ 时通项绝对值与 $|x|n^{1-x}$ 等价且同号，故收敛当且仅当 $x>2$。答案 $\boxed{\{0\}\cup(2,\infty)}$。
+\caiEightExercise{22}
+$x\ne-1$，求 $\sum_{n\ge1}x^n/\prod_{k=1}^n(1+x^k)$ 的收敛域。
+\caiEightSolution
+对实 $x\ne-1$ 各分母非零。记 $P_n=\prod_{k=1}^n(1+x^k)$，则通项为 $1/P_{n-1}-1/P_n$，$P_0=1$。$x=0$ 时级数恒为零。$0<|x|<1$ 时 $\sum |x|^k<\infty$，由最终 $|\ln(1+x^k)|\le2|x|^k$ 知 $P_n$ 趋严格正的有限值；通项绝对值由常数倍 $|x|^n$ 控制。$|x|>1$ 时相邻通项绝对比为 $|x|/|1+x^{n+1}|\to0$，亦绝对收敛。$x=1$ 为几何级数。故域为 $\boxed{\mathbb R\setminus\{-1\}}$，全域绝对收敛。
+\caiEightExercise{23}
+求 $\sum_{n\ge1}(-1)^n[(1-x)/(1+x)]^n/(2n-1)$ 的收敛域。
+\caiEightSolution
+令 $t=(1-x)/(1+x)$。$|t|<1$ 等价于 $x>0$，此时绝对收敛；$x=0$ 对应 $t=1$，交错收敛，且绝对值级数 $\sum(2n-1)^{-1}$ 发散，故为条件收敛；$t=-1$ 无有限实数解。$x<0$ 且 $x\ne-1$ 时 $|t|>1$，通项不趋零；$x=-1$ 无定义。域 $\boxed{[0,\infty)}$。
+\caiEightExercise{24}
+求 $f(x)=\sin^{2011}x$ 的 $2\pi$ 周期傅里叶系数 $b_{2n}$。
+\caiEightSolution
+$f(x+\pi)=-f(x)$，而 $\sin(2n(x+\pi))=\sin(2nx)$。在任一长 $2\pi$ 区间分成两个长 $\pi$ 的区间，积分相消，故 $\boxed{b_{2n}=0}$。
+\caiEightExercise{25}
+$f(x)=\arcsin x$，求 $f^{(n)}(0)$。
+\caiEightSolution
+在 $|x|<1$，由二项式展开 $f'(x)=(1-x^2)^{-1/2}=\sum_{k\ge0}\binom{2k}k x^{2k}/4^k$。逐项积分并比较 Taylor 系数，得 $f^{(2k)}(0)=0$（含 $k=0$），$f^{(2k+1)}(0)=[(2k-1)!!]^2$（$(-1)!!=1$）。特别地 $f'(0)=1$，原书答案页首项误印为0。
+\caiEightExercise{26}
+$u_n$ 单调减少且趋零，证明 $\sum_{n\ge1}(-1)^n(u_1+\cdots+u_n)/n$ 收敛，并举非绝对收敛例。
+\caiEightSolution
+$u_n\ge0$，平均 $v_n\ge u_n$ 且 $v_{n+1}-v_n=(u_{n+1}-v_n)/(n+1)\le0$；Cesàro 定理给 $v_n\to0$，故交错收敛。取 $u_n=1/n$，则 $v_n=H_n/n\ge1/n$，不绝对收敛。
+
+\origcomment
+事实上在题设的单调非增趋零条件下，
+除恒零数列外，所得交错级数均不绝对收敛。
+若某个 $u_j>0$，则对 $n\ge j$ 有
+$v_n\ge u_j/n$，其绝对值和发散。
+反之若 $u_n\equiv0$，级数恒为零，当然绝对收敛。
+因此如果“单调减少”指严格减少，
+则原级数必为条件收敛，而不仅是存在反例。
+
+\caiEightExercise{27}
+$a_n>0$，判断 $\sum_{n\ge1}(-1)^na_n/\prod_{k=1}^n(1+a_k)$。
+\caiEightSolution
+设 $P_0=1,P_n=\prod_{k=1}^n(1+a_k)$，绝对值通项为 $1/P_{n-1}-1/P_n$。前 $N$ 项绝对值和 $1-1/P_N\le1$，单调有界，故绝对收敛。
+
+\origcomment
+绝对值级数的和还可精确写成
+$1-\prod_{k\ge1}(1+a_k)^{-1}$。
+若 $\sum a_k<\infty$，由
+$0<\ln(1+a_k)\le a_k$ 得乘积趋于有限正数，
+绝对值和严格小于1；反之若乘积有有限极限，
+则 $\sum\ln(1+a_k)$ 收敛，从而 $a_k\to0$，
+且最终 $\ln(1+a_k)\ge a_k/2$，故 $\sum a_k$ 收敛。
+因此绝对值级数的和等于1当且仅当
+$\sum a_k=+\infty$。
+
+\caiEightExercise{28}
+实数 $a,b$，讨论 $a-b/2+a/3-b/4+\cdots$。
+\caiEightSolution
+配对项为 $(a-b)/(2k)+a/[2k(2k-1)]$，余项绝对可和。若 $a\ne b$，偶部分和依 $a-b$ 符号趋正或负无穷，奇偶差趋零；若 $a=b\ne0$，为交错调和级数的非零倍数，条件收敛；若 $a=b=0$，绝对收敛。原书答案未单列零情形。
+\caiEightExercise{29}
+$a,b,c>0$，讨论 $\sum_{n\ge1}[a^{1/n}-(b^{1/n}+c^{1/n})/2]$。
+\caiEightSolution
+令 $A=\ln a,B=\ln b,C=\ln c$，Taylor 展开给通项 $(A-(B+C)/2)/n+O(n^{-2})$。故 $a\ne\sqrt{bc}$ 时发散，方向由首项系数符号决定；相等时绝对收敛。后一情形由 $a^{1/n}=\sqrt{b^{1/n}c^{1/n}}$ 及算术--几何平均不等式知通项非正，若 $b=c=a$ 则恒零，否则严格负。 
+\caiEightExercise{30}
+$p>0$，判断 $\sum_{n\ge1}(-1)^{n+1}[\tan(n^{-p})-n^{-p}]$。
+\caiEightSolution
+$g(t)=\tan t-t$ 在 $(0,1]$ 正且严格增加，$g'(t)=\tan^2t$，故幅度递减趋零，交错收敛。又 $g(t)\sim t^3/3$，所以 $p>1/3$ 绝对收敛，$0<p\le1/3$ 条件收敛。
+\caiEightExercise{31}
+$\alpha>0$，判断 $\sum_{n\ge1}(n!)^{-\alpha/n}$。
+\caiEightSolution
+单调积分夹逼
+$n\ln n-n+1\le\ln(n!)\le n\ln n-n+1+\ln n$，
+故 $(n!)^{-\alpha/n}\sim e^\alpha n^{-\alpha}$。比较得 $\alpha>1$ 收敛，$0<\alpha\le1$ 发散。
+\caiEightExercise{32}
+$u_1=1,u_2=2,u_{n+2}=u_{n+1}+u_n$，证明 $\sum1/u_n$ 收敛。
+\caiEightSolution
+正性及严格递增由归纳得 $u_{n+2}\ge2u_n$，故 $u_{2k+1}\ge2^k,u_{2k+2}\ge2^{k+1}$。奇偶两支分别与几何级数比较即证。
+\caiEightExercise{33}
+$f(x)=1/(1-x-x^2)$。(1) 直接求 Maclaurin 系数 $a_n$、收敛域并证和函数；(2) 求 $\sum_{n\ge0}a_{n+1}/(a_na_{n+2})$。
+\caiEightSolution
+对 $(1-x-x^2)f=1$ 在 $x=0$ 处逐阶求导（这里 $a_n=f^{(n)}(0)/n!$，不是把 $f(0)$ 当作零点），得 $a_0=a_1=1,a_{n+2}=a_{n+1}+a_n$。令 $\phi=(1+\sqrt5)/2,\psi=(1-\sqrt5)/2$，解递推得 $a_n=(\phi^{n+1}-\psi^{n+1})/\sqrt5$。根值半径 $1/\phi$，两端通项绝对值不趋零，故域 $(-1/\phi,1/\phi)$；域内绝对收敛允许乘以多项式并用递推验证和为 $f$。第二问通项为 $1/a_n-1/a_{n+2}$，有限望远镜和趋 $1/a_0+1/a_1=\boxed2$。
+\caiEightExercise{34}
+$H_n=\sum_{k=1}^n1/k,\ u_n=H_n/[(n+1)(n+2)]$。求 $\sum H_nx^n$ 的域及和函数，证明 $\sum u_n$ 收敛并求和。
+\caiEightSolution
+$1\le H_n\le n$ 给半径1；两端通项不趋零。域内由 $\sum n|x|^n<\infty$ 保证换序，得 $\sum_{k\ge1}x^k/[k(1-x)]=-\ln(1-x)/(1-x)$。第二问用非负项换序及望远镜：
+$\sum_{k\ge1}k^{-1}\sum_{n\ge k}[(n+1)^{-1}-(n+2)^{-1}]=\sum_{k\ge1}1/[k(k+1)]=\boxed1$。
+\caiEightExercise{35}
+$m\ge1$，证明 $2/(m+1)<\sum_{j=0}^{2m}1/(m^2+j)<2/m$；判断 $\sum_{n\ge1}(-1)^{\lfloor\sqrt n\rfloor}/n$。
+\caiEightSolution
+由凸性和平均值，组和 $B_m\ge(2m+1)/(m^2+m)>2/(m+1)$。由严格凸函数低于端点弦线，$B_m<(2m+1)(m+1)/[m^2(m+2)]\le2/m$，末不等式等价于 $1\le m$。于是 $B_m=2/m+O(m^{-2})$。原级数按 $m^2\le n<(m+1)^2$ 分组得 $\sum(-1)^m B_m$，为交错调和级数加绝对可和余项，收敛；未完成组的绝对值至多 $B_m\to0$，故原级数收敛。绝对值级数是调和级数，故条件收敛。
+\caiEightExercise{36}
+$a_n,b_n>0$。(1) 若 $a_nb_n\le a_{n+1}b_{n+1}$ 且 $\sum1/a_n$ 发散，证明 $\sum b_n$ 发散；(2) 若存在 $\delta>0$ 使 $a_nb_n/b_{n+1}-a_{n+1}\ge\delta$，证明 $\sum b_n$ 收敛。
+\caiEightSolution
+(1) $a_nb_n\ge a_1b_1>0$，故 $b_n\ge a_1b_1/a_n$，比较即证。(2) 乘正数 $b_{n+1}$ 得 $\delta b_{n+1}\le a_nb_n-a_{n+1}b_{n+1}$。求和得 $\delta\sum_{n=1}^N b_{n+1}\le a_1b_1$，正项部分和有界。
+\caiEightExercise{37}
+求 $\sum_{n\ge1}2x^{4n}/(16n^2-1)$ 的收敛域及和函数。
+\caiEightSolution
+根值半径1，两端由 $O(n^{-2})$ 绝对收敛，域 $[-1,1]$。在 $0<|x|<1$，拆分 $2/(16n^2-1)=1/(4n-1)-1/(4n+1)$，从 $\operatorname{artanh}x$ 与 $\arctan x$ 的 Taylor 级数分离 $4k+1,4k+3$ 次幂，得
+\[
+S(x)=1+\frac12(x-x^{-1})\operatorname{artanh}x-\frac12(x+x^{-1})\arctan x.
+\]
+推导中使用 $\sum_{n\ge1}x^{4n-1}/(4n-1)=(\operatorname{artanh}x-\arctan x)/2$ 与 $\sum_{n\ge1}x^{4n+1}/(4n+1)=(\operatorname{artanh}x+\arctan x)/2-x$，前者乘 $x$ 后减去后者除以 $x$。这两式来自圆内绝对收敛级数的奇次幂拆分。零点直接得0；原级数在闭区间一致收敛，端点由连续延拓给 $S(\pm1)=1-\pi/4$（$(1-|x|)\ln(1-|x|)\to0$）。
+\caiEightExercise{38}
+正项级数满足 $\ln a_n/\ln n\to q$。证明 $q<-1$ 收敛、$q>-1$ 发散；讨论 $\sum_{n\ge3}(\ln\ln n)^{-\ln n}$ 和 $\sum_{n\ge2}(\ln n)^{-\ln\ln n}$。
+\caiEightSolution
+若 $q<-1$，取 $q<r<-1$，最终 $a_n<n^r$；若 $q>-1$，取 $-1<r<q$，最终 $a_n>n^r$。比较即证，无穷极限亦同理。临界 $q=-1$ 时不能单凭此极限判定，例如 $a_n=1/n$ 发散，而 $a_n=1/[n(\ln n)^2]$（$n\ge2$）收敛，两者对数比均趋于 $-1$。第一通项对数比为 $-\ln\ln\ln n\to-\infty$，故收敛；第二为 $-(\ln\ln n)^2/\ln n\to0$，故发散。
+% SOURCE-PART chapters/103-chapter8-original-exercises-39-to-59.tex 256f6a7746e3a9a414681146707e71ecd9c0b234
+% 原扫描物理页384--386（印刷375--377页）。题意简述，独立解析。
+\section{第八章习题39--59}
+\caiEightExercise{39}
+求 $\sum_{n\ge1}(-1)^n/[2n(2n-1)]$。
+\caiEightSolution
+通项为 $(-1)^n[(2n-1)^{-1}-(2n)^{-1}]$，两个拆分级数分别由交错判别收敛。由 $\arctan1=\pi/4$ 与交错调和级数和 $\ln2$，有限部分和相减后取极限，得 $\boxed{-\pi/4+\ln2/2}$。
+\caiEightExercise{40}
+$f(x)=\sum_{n\ge1}x^n/n^2$。求收敛域，并证明 $f(x)+f(1-x)+\ln x\ln(1-x)=\sum_{n\ge1}1/n^2$（$0<x<1$）。
+\caiEightSolution
+根值半径1，两端绝对收敛，故收敛域为 $\boxed{[-1,1]}$；由 Weierstrass 判别法，级数在该闭区间一致收敛。对 $0<x<1$，逐项求导得 $f'(x)=-\ln(1-x)/x$，故所证左式导数为
+$-\ln(1-x)/x+\ln x/(1-x)+\ln(1-x)/x-\ln x/(1-x)=0$。
+令 $x\to0^+$，由一致收敛保证 $f(0)=0,f(1)=\sum n^{-2}$，且 $\ln(1-x)\sim-x$ 与 $x\ln x\to0$ 给出 $\ln x\ln(1-x)\to0$，结论成立。
+\caiEightExercise{41}
+用级数计算四个积分：$\int_0^1\ln(1+x)/x\,dx$，$\int_0^1\ln x\ln(1-x)dx$，$\int_0^\infty x/(e^{2\pi x}-1)dx$，$\int_0^\infty x/(e^x+1)dx$。
+\caiEightSolution
+(1) 展开对数，逐项积分的绝对积分和为 $\sum n^{-2}<\infty$，故结果为 $\sum(-1)^{n-1}/n^2=\boxed{\pi^2/12}$。
+(2) 展开 $-\ln(1-x)$，乘 $-\ln x$ 后各项非负，Tonelli 换序给 $\sum_{n\ge1}1/[n(n+1)^2]$，其中 $\int_0^1x^n(-\ln x)dx=1/(n+1)^2$。部分分式 $1/n-1/(n+1)-1/(n+1)^2$ 给 $\boxed{2-\pi^2/6}$。
+(3) 对 $x>0$ 展开 $\sum_{n\ge1}xe^{-2\pi nx}$，非负换序给 $\sum(2\pi n)^{-2}=\boxed{1/24}$。
+(4) 展开 $\sum_{n\ge1}(-1)^{n-1}xe^{-nx}$；因绝对积分和为 $\sum n^{-2}$，合法换序得 $\boxed{\pi^2/12}$。各无穷积分有限由上述估计同时保证。
+\caiEightExercise{42}
+证明 $5\pi/2<\int_0^{2\pi}e^{\sin x}dx<2\pi e^{1/4}$。
+\caiEightSolution
+指数级数在全积分区间一致绝对收敛。奇次正弦幂积分零，偶次幂由分部积分递推得到 $\int_0^{2\pi}\sin^{2k}x\,dx=2\pi(2k)!/[4^k(k!)^2]$。故原积分为 $2\pi\sum_{k\ge0}1/[4^k(k!)^2]$。保留前两项得严格下界 $2\pi(1+1/4)$；逐项用 $1/(k!)^2\le1/k!$ 比较且 $k\ge2$ 严格小于，得严格上界 $2\pi e^{1/4}$。
+\caiEightExercise{43}
+$z(k)=e^{-1}\sum_{n\ge0}n^k/n!$。求 $z(0),z(1),z(2)$，证明正整数 $k$ 时 $z(k)$ 为正整数。
+\caiEightSolution
+在 $k=0$ 按零次幂恒为1（包括 $n=0$）理解，得 $z(0)=1$。其余用 $n/n!=1/(n-1)!$ 得 $z(1)=1$，拆 $n^2=n(n-1)+n$ 得 $z(2)=2$。对整数 $k\ge0$，所有级数由比值判别绝对收敛。移指标并用有限二项式展开得 $z(k+1)=e^{-1}\sum_{m\ge0}(m+1)^k/m!=\sum_{j=0}^k\binom kj z(j)$。归纳即得正整数性。
+\caiEightExercise{44}
+$p=\sum_{n\ge0}\pi^{4n}/(4n+1)!,q=\sum_{n\ge0}\pi^{4n}/(4n+3)!$，求 $p/q$。
+\caiEightSolution
+正弦的绝对收敛 Taylor 展开按指标奇偶分组给 $\pi p-\pi^3q=\sin\pi=0$，且 $q>0$，故 $\boxed{\pi^2}$。
+\caiEightExercise{45}
+求 $\lim_{x\to1^-}(1-x)^3\sum_{n\ge1}n^2x^n$。
+\caiEightSolution
+在 $|x|<1$ 两次施加 $x\,d/dx$ 于几何级数得 $\sum n^2x^n=x(1+x)/(1-x)^3$。故极限 $\boxed2$。
+\caiEightExercise{46}
+$f:\mathbb R\to\mathbb R$ 满足收缩条件 $|f(x)-f(y)|\le k|x-y|$，$0\le k<1$。给定 $x_0$，令 $x_{n+1}=f(x_n)$。证明差分级数绝对收敛、$x_n$ 有极限且与初值无关，极限为不动点。
+\caiEightSolution
+按题意需有同一个 $k$ 对所有 $x,y$ 有效。归纳得 $|x_{n+1}-x_n|\le k^n|x_1-x_0|$，故绝对可和；望远镜部分和给 $x_n$ 收敛。$f$ Lipschitz 连续，取极限得 $c=f(c)$。任意两个不动点的距离不超过其 $k$ 倍，故唯一；因而极限不依赖初值。
+原书题面先写任意两点、再写存在常数。原文量词若按“每一对点各有一个 $k<1$”理解，则结论不成立。例如 $f(x)=\sqrt{x^2+1}$，由中值定理对每对不同点存在严格小于1的比值上界，但从 $x_0=0$ 迭代得 $x_n=\sqrt n$，没有有限极限。因此必须明确统一常数。
+\caiEightExercise{47}
+$f>0$ 在全实轴可导，$|f'|\le mf$，$0<m<1$。任取 $a_0$，令 $a_n=\ln f(a_{n-1})$，证明 $\sum_{n\ge1}(a_n-a_{n-1})$ 绝对收敛。\par\textit{（原书来源：2011年全国大学生数学竞赛非数学类决赛题）}
+\caiEightSolution
+令 $g=\ln f$，则 $|g'|\le m$，中值定理给全局 Lipschitz 常数 $m$。归纳 $|a_n-a_{n-1}|\le m^{n-1}|a_1-a_0|$，与几何级数比较即证。
+\caiEightExercise{48}
+$f_0$ 全实轴连续，$f_n(x)=\int_0^x f_{n-1}(t)dt$。证明任意固定 $x$，$\sum_{n\ge0}f_n(x)$ 绝对收敛。
+\caiEightSolution
+固定 $x$，令 $M=\max_{t\in[\min(0,x),\max(0,x)]}|f_0(t)|$。归纳对该区间每个 $t$ 有 $|f_n(t)|\le M|t|^n/n!$：负 $t$ 的积分取绝对值后从 $t$ 积至0，所得界相同。与指数级数比较即证；事实上每个紧区间上一致绝对收敛。
+\caiEightExercise{49}
+$u_1>4,u_{n+1}=\sqrt{12+u_n}$，$a_n=1/\sqrt{u_n-4}$，求 $\sum_{n\ge1}a_nx^n$ 的半径、区间及收敛域。
+\caiEightSolution
+若 $u_n>4$，则 $12+u_n>16$，且 $u_n^2-(12+u_n)=(u_n-4)(u_n+3)>0$，所以 $4<u_{n+1}<u_n$。归纳得数列递减且有下界4，取极限解 $L^2=12+L$ 得 $L=4$。令 $d_n=u_n-4>0$，则 $d_{n+1}=d_n/(u_{n+1}+4)$，故 $a_{n+1}/a_n=\sqrt{u_{n+1}+4}\to\sqrt8$。半径 $R=1/\sqrt8$。因每个比值严格大于 $\sqrt8$，$a_nR^n$ 严格增加且初项正，所以两端项绝对值不趋零。收敛区间与收敛域均为 $\boxed{(-1/\sqrt8,1/\sqrt8)}$。
+
+\origcomment
+可以进一步得到归一化系数的有限正极限。
+由 $d_{n+1}=d_n/(8+d_{n+1})$，
+有 $0<d_n\le d_1\,8^{1-n}$。
+递推给
+\[
+ 8^{n-1}d_n=d_1\prod_{j=2}^n(1+d_j/8)^{-1}.
+\]
+因 $\sum d_j<\infty$，且
+$0\le\ln(1+d_j/8)\le d_j/8$，
+该乘积收敛到严格正的数，故左端趋于
+某个 $D>0$。于是
+$a_nR^n=(8^n d_n)^{-1/2}\to(8D)^{-1/2}>0$。
+这不仅验证端点通项不趋零，还给出精确
+几何增长阶。
+
+\caiEightExercise{50}
+$f(x)=x$（$0\le x\le1$），$f(x)=x+2$（$-1\le x<0$）。求周期2傅里叶级数及和。
+\caiEightSolution
+除有限端点外 $f(x)-1=x-\operatorname{sgn}x$ 为奇函数，故常数项1、余弦系数零。令 $c=n\pi$，正弦系数 $b_n=2\int_0^1(x-1)\sin(cx)dx=-2/(n\pi)$。因此
+$\boxed{S(x)=1-\frac2\pi\sum_{n\ge1}\sin(n\pi x)/n}$。
+在 $2k<x<2k+2$ 时 $S=x-2k$，在偶整数跳点处为左右平均1。奇整数处连续，值1。
+\caiEightExercise{51}
+$f(x)=1$（$0\le x\le\pi$），求周期 $2\pi$ 正弦级数及和，特别求 $x=\pi/2$ 的和。
+\caiEightSolution
+奇延拓在 $(0,\pi)$ 为1、$(-\pi,0)$ 为 $-1$。正弦系数 $b_n=2(1-(-1)^n)/(n\pi)$，故
+$\boxed{S(x)=\frac4\pi\sum_{k\ge0}\sin((2k+1)x)/(2k+1)}$。
+和在非整数倍 $\pi$ 处为 $\operatorname{sgn}(\sin x)$，在整数倍 $\pi$ 处为0（跳跃平均）。代 $x=\pi/2$ 得 $S=1$，即 $\sum_{k\ge0}(-1)^k/(2k+1)=\pi/4$。
+\caiEightExercise{52}
+求 $f(x)=\arcsin(\sin x)$ 的周期 $2\pi$ 傅里叶级数及和。
+\caiEightSolution
+原函数是连续奇周期三角波，在 $[0,\pi/2]$ 为 $x$、$[\pi/2,\pi]$ 为 $\pi-x$。分段积分（分部积分后中间边界项相消）得
+$b_n=\frac{2}{\pi n}[\int_0^{\pi/2}\cos nx\,dx-\int_{\pi/2}^\pi\cos nx\,dx]=4\sin(n\pi/2)/(\pi n^2)$。
+故 $\boxed{f(x)=\frac4\pi\sum_{k\ge0}(-1)^k\sin((2k+1)x)/(2k+1)^2}$，对全部实数成立，由连续分段光滑收敛定理且级数一致绝对收敛。
+\caiEightExercise{53}
+求 $x^2$（$-\pi\le x\le\pi$）的周期 $2\pi$ 傅里叶展开及和。
+\caiEightSolution
+偶性给 $b_n=0$，常数项 $\pi^2/3$，两次分部积分得 $a_n=4(-1)^n/n^2$。故
+$\boxed{S(x)=\pi^2/3+4\sum_{n\ge1}(-1)^n\cos nx/n^2}$。
+原函数端点值相等，周期延拓连续分段光滑。对 $(2k-1)\pi\le x\le(2k+1)\pi$，和为 $(x-2k\pi)^2$，公共端点两公式一致。
+\caiEightExercise{54}
+求 $x^2$（$0\le x\le2\pi$）的周期 $2\pi$ 傅里叶展开及和。
+\caiEightSolution
+在 $[0,2\pi]$ 积分，常数项 $4\pi^2/3$，分部积分得 $a_n=4/n^2,b_n=-4\pi/n$。故
+$\boxed{S(x)=4\pi^2/3+\sum_{n\ge1}(4\cos nx/n^2-4\pi\sin nx/n)}$。
+在 $2k\pi<x<2(k+1)\pi$ 时和为 $(x-2k\pi)^2$；在 $x=2k\pi$ 处和为 $(0+4\pi^2)/2=2\pi^2$。
+\caiEightExercise{55}
+$|q|<1$，展开 $q\sin x/(1-2q\cos x+q^2)$ 及 $(1-q\cos x)/(1-2q\cos x+q^2)$ 的傅里叶级数。
+\caiEightSolution
+复几何级数 $\sum_{n\ge0}q^ne^{inx}=(1-qe^{ix})^{-1}=(1-qe^{-ix})/(1-2q\cos x+q^2)$ 一致绝对收敛。取虚部、实部依次得 $\boxed{\sum_{n\ge1}q^n\sin nx,\quad 1+\sum_{n\ge1}q^n\cos nx}$。两式对全实轴成立，分母严格正，正交性保证这些是相应傅里叶系数。
+\caiEightExercise{56}
+$f(x+\pi)=-f(x)$，证明 $2\pi$ 为周期，求 Fourier 系数 $a_{2n},b_{2n}$。
+\caiEightSolution
+再次平移 $\pi$ 得 $f(x+2\pi)=f(x)$。假定题意中 Fourier 系数存在（例如一个周期内可积）。两段长度 $\pi$ 的积分中 $f$ 反号而偶频正弦、余弦不变，故 $\boxed{a_{2n}=b_{2n}=0}$，常数系数 $a_0$ 也为0。$2\pi$ 未必是最小正周期。
+\caiEightExercise{57}
+连续 $2\pi$ 周期函数 $f$ 的 Fourier 系数为 $a_n,b_n$，设 $F(x)=\pi^{-1}\int_{-\pi}^\pi f(t)f(x+t)dt$，求 $F$ 的系数 $A_n,B_n$。
+\caiEightSolution
+连续性保证在紧积分矩形上可用 Fubini。先对 $x$ 积分，令 $u=x+t$，利用周期性平移积分区间。对 $n\ge1$，内层归一化余弦积分为 $a_n\cos nt+b_n\sin nt$，正弦积分为 $b_n\cos nt-a_n\sin nt$。再乘 $f(t)/\pi$ 积分，得 $\boxed{A_n=a_n^2+b_n^2,\ B_n=0}$。常数系数直接由 $A_0=\pi^{-2}\int_{-\pi}^{\pi}f(t)[\int_{-\pi}^{\pi}f(x+t)dx]dt=a_0^2$ 得到（$B_0=0$）。$F$ 的连续性由紧区间上周期函数 $f$ 的一致连续性及积分估计保证，周期性由 $f(x+2\pi+t)=f(x+t)$ 直接得到。无需假定原 Fourier 级数逐点收敛。
+
+\origcomment
+还可由 Bessel 不等式证明自相关函数的
+Fourier 展开在全实轴一致绝对收敛。
+因为 $\sum_{n\ge1}(a_n^2+b_n^2)<\infty$，
+函数
+\[
+ G(x)=a_0^2/2+
+ \sum_{n\ge1}(a_n^2+b_n^2)\cos nx
+\]
+连续且可逐项积分，具有与 $F$ 相同的
+全部 Fourier 系数。连续周期函数的系数
+唯一性（例如 Fej\'er 平均一致收敛）给 $F=G$。
+由系数非负或由 Cauchy--Schwarz 直接得
+$|F(x)|\le F(0)=\pi^{-1}\int_{-\pi}^{\pi}f(t)^2dt$。
+故原函数的 Fourier 部分和即便不一致收敛，
+自相关函数仍具有上述更强的收敛性质。
+
+\origcomment
+若 $f$ 不恒为零，模长上界的全部取等条件
+由实 Hilbert 空间中的 Cauchy--Schwarz 等号得到：
+\[
+ |F(x)|=F(0)\quad\Longleftrightarrow\quad
+ f(t+x)=\sigma f(t)\ \text{对所有 }t,
+ \quad \sigma\in\{1,-1\}.
+\]
+因为两函数的平方积分相同，比例系数的模
+必为1；几乎处处的等式由连续性提升为处处。
+此时 $F(x)=\sigma F(0)$。
+若 $f\equiv0$，则所有 $x$ 都取等。
+用复 Fourier 系数 $c_n$ 表示时，
+上述条件也等价于对每个 $c_n\ne0$ 的整数
+$n$ 均有 $e^{inx}=\sigma$；
+必要性来自平移系数公式，充分性来自连续
+周期函数的 Fourier 系数唯一性。
+若平均值非零，则负号取等不可能。
+
+\caiEightExercise{58}
+连续 $2\pi$ 周期函数 $f$ 的 Fourier 系数为 $a_n,b_n$，求 $g(x)=f(x+h)$ 的系数。
+\caiEightSolution
+在系数积分中令 $u=x+h$，利用被积函数周期性将积分区间移回 $[-\pi,\pi]$，再展开 $\cos n(u-h),\sin n(u-h)$，得
+$\boxed{A_n=a_n\cos nh+b_n\sin nh,\ B_n=b_n\cos nh-a_n\sin nh}$（$n\ge1$），$A_0=a_0,B_0=0$。
+\caiEightExercise{59}
+连续 $2\pi$ 周期函数 $f$ 的 Fourier 系数为 $a_n,b_n$，定义 $g_h(x)=(2h)^{-1}\int_{x-h}^{x+h}f(t)dt$。证明周期性与连续可导性，求 Fourier 级数及和。
+\caiEightSolution
+要求 $h\ne0$；负 $h$ 与正 $|h|$ 定义相同。平移积分及微积分基本定理给周期 $2\pi$ 和 $g_h'(x)=[f(x+h)-f(x-h)]/(2h)$ 连续。写为对 $s\in[-h,h]$ 的 $f(x+s)$ 平均（按有向积分）。Fubini 与上一题的系数平移公式给 $A_0=a_0$，$A_n=a_n\sin(nh)/(nh),B_n=b_n\sin(nh)/(nh)$。故
+\[
+\boxed{g_h(x)=\frac{a_0}{2}+\sum_{n\ge1}\frac{\sin(nh)}{nh}(a_n\cos nx+b_n\sin nx)}.
+\]
+等式由 $g_h\in C^1$ 的周期 Fourier 收敛定理成立于全实轴。还可由有限正交投影的 Bessel 不等式 $\sum(a_n^2+b_n^2)<\infty$ 与 Cauchy--Schwarz，证明右端一致绝对收敛：对 $n\ge1$，各项的绝对值不超过 $(|a_n|+|b_n|)/(|h|n)$，其总和由 Cauchy--Schwarz 不等式及 $\sum n^{-2}<\infty$ 控制。若希望包括 $h=0$，需另定义 $g_0=f$；此时原函数仅连续，不能保证其 Fourier 部分和逐点收敛。
+
+\origcomment
+当 $h\to0$ 时有一致逼近
+\[
+ \sup_x|g_h(x)-f(x)|
+ \le\sup_{|s|\le |h|,\,x\in\mathbb R}
+ |f(x+s)-f(x)|\to0,
+\]
+最后一步来自连续周期函数的一致连续性。
+但对于每个固定非零 $h$ 的 Fourier 展开
+一致绝对收敛，并不能推出 $h=0$ 时的原级数
+也一致绝对收敛；前面的控制界含 $1/|h|$，
+在 $h\to0$ 时不一致。这区分了平均函数趋于
+原函数与 Fourier 级数逐项极限的合法性。
+

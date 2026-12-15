@@ -1,0 +1,132 @@
+% !TeX program = xelatex
+% 全国大学生数学竞赛（非数学专业类）第1—17届试题整理·出版排版样稿
+% 编译：latexmk -xelatex -interaction=nonstopmode main.tex
+\documentclass[UTF8,a4paper,11pt,openany,oneside,fontset=none]{ctexbook}
+\usepackage[top=24mm,bottom=25mm,left=27mm,right=24mm,headheight=23pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,mathtools}
+\usepackage{unicode-math}
+\setmainfont{TeXGyreTermes}
+\setmathfont{STIX Math}
+\setCJKmainfont[BoldFont=Noto Serif CJK SC Bold,ItalicFont=Noto Serif CJK SC]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\usepackage{indentfirst} % 章、节标题后的首段同样缩进
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{19364E}
+\definecolor{bronze}{HTML}{A17D42}
+\definecolor{faint}{HTML}{647587}
+\hypersetup{hidelinks,hypertexnames=false,pdfauthor={历届全国大学生数学竞赛试题整理},pdftitle={全国大学生数学竞赛第1—17届试题汇编（非数学专业类）}}
+\setlength{\parindent}{2\ccwd} % 中文正文首行缩进两个汉字
+\setlength{\parskip}{1.5pt}
+\linespread{1.21}
+\allowdisplaybreaks[2]
+\setlist[enumerate,1]{label=\textup{(\arabic*)},leftmargin=2.6em,itemsep=3pt,topsep=3pt,parsep=0pt}
+\renewcommand{\arraystretch}{1.3}
+\ctexset{
+ chapter={format=\centering\Huge\bfseries\color{ink},name={第,届},number=\chinese{chapter},beforeskip=14pt,afterskip=24pt},
+ section={format=\Large\bfseries\color{ink},beforeskip=22pt,afterskip=13pt},
+ contentsname={目\hspace{1em}录}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{faint} 全国大学生数学竞赛 · 非数学专业类}
+\fancyhead[R]{\small\color{faint}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\color{faint}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{bronze!65}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\color{faint}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\examtitle}[2]{%
+  \par\noindent{\footnotesize\color{faint} 第#1届 · #2 · 非数学专业类}\par\medskip%
+}
+\newcommand{\pgroup}[1]{\Needspace{3\baselineskip}\par\vspace{8pt}\noindent{\bfseries\color{ink}#1}\par\nobreak\vspace{3pt}}
+\newcommand{\q}[2]{\Needspace{3\baselineskip}\par\vspace{8pt}\noindent{\bfseries\color{ink}#1}\hspace{.35em}{\color{bronze}\bfseries（#2分）}\hspace{.55em}\ignorespaces}
+\newcommand{\unscoredq}[1]{\Needspace{3\baselineskip}\par\vspace{8pt}\noindent{\bfseries\color{ink}#1}\hspace{.35em}{\color{faint}\footnotesize（分值未公布）}\hspace{.55em}\ignorespaces}
+\newcommand{\pts}[1]{\,\textbf{#1 分}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\introitem}[2]{\noindent\textcolor{bronze}{#1}\quad #2\par}
+
+% 与数学专业组一致的浅色居中水印
+\usepackage{eso-pic}
+\newcommand{\BodyWatermark}{%
+  \AddToShipoutPictureBG{\AtPageCenter{\makebox(0,0){\rotatebox{45}{\color{black!6}\fontsize{24}{28}\selectfont 公众号：三千弱水杂谈}}}}%
+}
+\renewcommand{\contentsname}{目\hspace{1em}录}
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+ \fill[ink] (current page.north west) rectangle ([yshift=-11cm]current page.north east);
+ \draw[bronze,line width=2.2pt] ([xshift=25mm,yshift=-11.7cm]current page.north west) -- ([xshift=-25mm,yshift=-11.7cm]current page.north east);
+ \draw[bronze!55,line width=.7pt] ([xshift=25mm,yshift=25mm]current page.south west) -- ([xshift=-25mm,yshift=25mm]current page.south east);
+ \draw[bronze!60,line width=.8pt] ([xshift=-20mm,yshift=-12mm]current page.north east) circle[radius=3.8cm];
+ \draw[bronze!40,line width=.6pt] ([xshift=-20mm,yshift=-12mm]current page.north east) circle[radius=3.1cm];
+\end{tikzpicture}
+\vspace*{3.4cm}
+\begin{center}
+ {\sffamily\color{bronze!85!white}\Large 非数学专业类}\par\vspace{1.1cm}
+ {\color{white}\fontsize{29}{42}\bfseries 全国大学生数学竞赛}\par\vspace{.25cm}
+ {\color{white}\fontsize{26}{40}\bfseries 历年试题汇编}\par\vspace{3.2cm}
+ {\color{ink}\Huge\bfseries 第 1—17 届}\par\vspace{.75cm}
+ {\color{faint}\Large 初赛 · 补赛 · 决赛}\par
+\end{center}
+\vfill
+\end{titlepage}
+
+\BodyWatermark
+
+\frontmatter
+\input{frontmatter.tex}
+
+\begingroup
+\small\linespread{1.0}\selectfont
+\tableofcontents
+\endgroup
+
+\mainmatter
+\include{rounds-01-08}
+\include{rounds-09-17}
+
+\clearpage
+\backmatter
+\chapter*{编校附记}
+\addcontentsline{toc}{chapter}{编校附记}
+ 本附录记录整理过程中发现的主要题设疑点与资料说明。为保持题面原貌，正文未对相关试题作推测性改写；需要进一步核验的内容，统一在附录中作简要说明。详细的独立计算及判断依据另见随附校勘报告。
+
+\section*{M-01\quad 第十二届初赛第二题：递推下标与参考解答}
+试题见本稿第\pageref{audit:r12-recurrence}页。上传的原书题面确为
+\[a_0=1,\qquad a_{n+1}=\frac{a_n}{(n+1)(a_n+1)},\quad n\ge1.\]
+由此不能确定 $a_1$。对于 $a_1>0$，直接推导有
+\[\lim_{n\to\infty}n!a_n=\frac{1}{a_1^{-1}+e-1}.\]
+若题干原意为 $a_1=1$ 且 $n\ge1$，则结果为 $1/e$，与参考解答相合；若原意为 $a_0=1$ 且 $n\ge0$，则结果为 $1/(e+1)$。\textbf{不应仅调整下标而沿用原答案。}维持原题，待官方勘误确认。
+
+\section*{M-02\quad 第十七届决赛实指数幂函数的定义域}
+A 类第六大题（原截图第10题）见第\pageref{audit:r17A-domain}页，B 类第七大题（原截图第11题）见第\pageref{audit:r17B-domain}页。两题先约定 $f\in C^{\infty}(\mathbb R)$，后给出
+\[f(x)=\alpha x^{\nu_1}+\beta x^{\nu_2}(+\gamma x^{\nu_3}),\]
+其中 $\nu_i$ 为任意实数。对非整数指数，一般无法将 $x^{\nu_i}$ 作为全实轴上的实值光滑函数。证明若仅涉及正自变量，宜与原卷核实是否意指 $f\in C^{\infty}((0,+\infty))$。\textbf{保持读者截图原题不变。}
+
+\clearpage
+\chapter*{资料说明}
+\addcontentsline{toc}{chapter}{资料说明}
+ 以下事项说明本书在资料来源、数学核验和使用范围上的边界，供读者参考。
+\begin{enumerate}[leftmargin=2.5em,itemsep=.55em]
+\item \textbf{原题与数学内容。}保留第 12 届递推初值、十七届决赛实数指数函数定义域的原题疑点；待取得权威勘误后再作注明来源的修订。42 套试卷尚未全部独立求解。
+\item \textbf{赛事资料来源。}第 16—17 届公开转载试题与主办方正式原卷尚需交叉终核，特别是第 16 届决赛 A/B 类。
+\item \textbf{分值及考试时间。}第 17 届决赛 A 类已有2026年4月公开的考后整理稿给出30、10、12、10、14、12、12分，书内注明资料来源；B 类未取得同等可靠的分值依据，两类考试时长仍未核实。
+\item \textbf{权利与许可。}取得相关著作权人的授权或明确可适用的使用许可后，方可评估是否能够公开发行；本书不设 ISBN、CIP 或虚构出版机构。
+\item \textbf{印前核查。}外发印刷前需再次执行字体嵌入、图文定位、单页留白、目录链接和视觉抽样核查，并根据实际纸张与印厂要求加入出血或重新设定装订边。
+\end{enumerate}
+\textit{本版为 2026 年 10 月整理排印版；原始试题保持原文录入，新增内容主要为编排说明、统计分析与必要附记。}
+\end{document}

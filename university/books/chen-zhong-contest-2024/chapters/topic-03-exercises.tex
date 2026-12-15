@@ -1,0 +1,476 @@
+% SOURCE-PART chapters/56-topic3-exercises-01-to-07-selected.tex dde2742d9c1e47d293d90cd760bdf6bdbce75cc9
+% 陈仲2024第三专题章末练习1--7，原扫描PDF物理页169--170；练习5补录文件在原位引入。
+\section{专题三章末练习：原题与严格解析}
+\providecommand{\chenThreeExercise}[2]{\par\medskip\noindent
+ \textbf{专题三练习~#1}\srcpage{#2}\par\smallskip}
+
+\chenThreeExercise{1}{169}
+设 $f'(\ln x)=x^3$（$x>0$），$f(0)=1$，求 $f(x)$。
+\origsolution
+令 $t=\ln x$，则 $f'(t)=e^{3t}$，
+所以 $f(t)=\frac13e^{3t}+C$。
+代入 $f(0)=1$，$C=2/3$，故
+$\boxed{f(x)=(e^{3x}+2)/3}$。
+
+\chenThreeExercise{2}{169}
+设 $f'(\sin^2x)=3\cos^2x-2\tan^2x$，
+求 $f(x)$ 在其由题设可确定的自变量区间上的表达式。
+\origsolution
+令 $t=\sin^2x\in[0,1)$，
+则 $\cos^2x=1-t$、$\tan^2x=t/(1-t)$，
+所以
+\[
+ f'(t)=3(1-t)-\frac{2t}{1-t}
+ =5-3t-\frac2{1-t}.
+\]
+积分得到
+\[
+ \boxed{f(t)=5t-\frac32t^2+2\ln(1-t)+C},
+ \qquad 0\le t<1.
+\]
+\origcomment
+$\sin^2x$并不能取遍全部实数，题设只决定
+$f$在$[0,1)$上的表达式，不能据此断言唯一的全实轴延拓。尤其 $t\to1^-$ 时 $f(t)\to-\infty$，故不存在在 $t=1$ 连续的全实轴延拓。
+
+\chenThreeExercise{3}{169}
+已知 $f$ 定义于 $\mathbb R$，满足
+\[
+ f'(\ln x)=\begin{cases}1,&0<x\le1,\\
+ x,&x>1,\end{cases}\qquad f(0)=1.
+\]
+求 $f(t)$。
+\origsolution
+令 $t=\ln x$，则
+$f'(t)=1$（$t\le0$）及
+$f'(t)=e^t$（$t>0$）。
+积分并利用 $f(0)=1$ 和连续拼接，得到
+\[
+ \boxed{f(t)=\begin{cases}
+ t+1,&t\le0,\\
+ e^t,&t>0.
+ \end{cases}}
+\]
+在 $t=0$ 两侧导数都等于 $1$，故整体可导。
+
+\chenThreeExercise{4}{169}
+已知 $f$ 的一个原函数是 $\sin x/x$，
+求 $\int x f'(x)\,\mathrm dx$。
+\origsolution
+记 $F(x)=\sin x/x$（$x\ne0$），则 $F'=f$。
+分部积分给出
+\[
+ \int x f'(x)\,\mathrm dx
+ =xf(x)-\int f(x)\,\mathrm dx
+ =xF'(x)-F(x)+C
+ =\boxed{\cos x-\frac{2\sin x}{x}+C}.
+\]
+当按通常实数表达式理解时 $x\ne0$，两个半轴的积分常数可分别选取；若将 $F$ 光滑延拓至0，则右端也可相应延拓，并须用同一积分常数拼接。
+
+\input{chapters/110-topic3-original-exercise-05-thirteen-parts}
+
+\chenThreeExercise{6}{169}
+设 $f$ 在 $[0,\pi/2]$ 连续，
+满足
+\[
+ f(x)=x^2\sin x+\int_0^{\pi/2}f(t)\,\mathrm dt.
+\]
+求 $f$。
+\origsolution
+记 $A=\int_0^{\pi/2}f(t)\,\mathrm dt$，
+则 $f(x)=x^2\sin x+A$。
+两侧积分：
+\[
+ A=\int_0^{\pi/2}x^2\sin x\,\mathrm dx+\frac\pi2A
+ =\pi-2+\frac\pi2A.
+\]
+所以 $A=-2$，得
+$\boxed{f(x)=x^2\sin x-2}$。
+由两次分部积分得 $\int_0^{\pi/2}x^2\sin x\,dx=\pi-2$；回代有 $\int_0^{\pi/2}(t^2\sin t-2)dt=-2$，故必要充分，且因 $1-\pi/2\ne0$ 解唯一。
+
+\chenThreeExercise{7}{169--170}
+计算下列极限：
+\begin{enumerate}[label=(\arabic*)]
+\item $\displaystyle\lim_{n\to\infty}
+ \frac{1^k+2^k+\cdots+n^k}{n^{k+1}}$（$k>0$）；
+\item $\displaystyle\lim_{n\to\infty}
+ \frac{\sqrt[n]{n(n+1)\cdots(2n-1)}}n$；
+\item $\displaystyle\lim_{n\to\infty}\sum_{j=1}^n
+ \frac{\sin(j\pi/n)}{n+1/j}$；
+\item $\displaystyle\lim_{n\to\infty}\frac1{n^4}
+ \ln[f(1)f(2)\cdots f(n)]$，其中$f(x)=a^{x^3}$、$a>0$；
+\item $\displaystyle\lim_{n\to\infty}\sum_{j=1}^n
+ \frac{2^{j/n}}{n+1/j}$。
+\end{enumerate}
+\origsolution
+各题都可标准化为区间 $[0,1]$ 上的黎曼和。
+（1）$\frac1n\sum_{j=1}^n(j/n)^k
+ \to\int_0^1t^kdt=\boxed{1/(k+1)}$。
+
+（2）先取对数：
+\[
+ \ln\frac{\sqrt[n]{\prod_{j=0}^{n-1}(n+j)}}n
+ =\frac1n\sum_{j=0}^{n-1}\ln(1+j/n)
+ \to\int_0^1\ln(1+t)dt=2\ln2-1.
+\]
+故极限 $\boxed{4/e}$。
+
+（3）写分母 $n+1/j=n(1+1/(jn))$，
+对应权重一致趋于 $1$（其与1的差绝对值不超过 $1/n$），
+故极限
+$\boxed{\int_0^1\sin(\pi t)dt=2/\pi}$。
+
+（4）对数等于
+$(\ln a)\sum_{j=1}^nj^3$，因此极限为
+$\boxed{\ln a/4}$。
+
+（5）同理
+$\displaystyle\frac1n\sum_{j=1}^n
+ 2^{j/n}/(1+1/(jn))\to
+ \int_0^1 2^t dt=\boxed{1/\ln2}$。
+% SOURCE-PART chapters/57-topic3-exercises-08-to-16.tex 35a8e16570e7c10caaf37a235f3a345e4846c35e
+% 陈仲2024第三专题章末练习8--16，原PDF扫描物理页170。
+\chenThreeExercise{8}{170}
+已知
+\[
+ f(x)=\begin{cases}
+ \displaystyle\lim_{n\to\infty}
+ \left(1+\frac{2nx+x^2}{2n^2}\right)^{-n},&x\ne0,\\[3pt]
+ \displaystyle\lim_{n\to\infty}
+ 2\sum_{k=1}^n\frac{n}{(n+k)^2},&x=0,
+ \end{cases}
+\]
+求 $f'(0)$。
+\origsolution
+对固定 $x\ne0$，用 $\ln(1+u)\sim u$，
+\[
+ -n\ln\left(1+\frac{x}{n}+\frac{x^2}{2n^2}\right)
+ \to-x,
+\quad f(x)=e^{-x}.
+\]
+在零点，
+\[
+ f(0)=\lim_{n\to\infty}
+ \frac2n\sum_{k=1}^n\frac1{(1+k/n)^2}
+ =2\int_0^1\frac{dt}{(1+t)^2}=1.
+\]
+所以 $f$ 在全实轴实际为 $e^{-x}$，从而
+$\boxed{f'(0)=-1}$。
+
+\chenThreeExercise{9}{170}
+原书印刷为 $f\in C[a,b]$、$\int_0^1 f(x)dx=0$，要求存在 $\xi\in(a,b)$ 使下式成立。为使反射自变量有定义，按积分区间补明 $[a,b]=[0,1]$（或假设 $[0,1]\subset[a,b]$）；于是需证明存在 $\xi\in(0,1)$，使
+$f(\xi)+f(1-\xi)=0$。
+\origsolution
+令 $g(x)=f(x)+f(1-x)$。
+则 $g$ 连续并满足
+\[
+ \int_0^1g(x)dx=2\int_0^1f(x)dx=0.
+\]
+若 $g\equiv0$，任取内点即可。
+否则 $g$ 必在 $(0,1)$ 取到正、负两类值
+（若只在端点取非零值，连续性仍保证相应内点同号）。
+由介值定理得到所需内点零点。
+
+\chenThreeExercise{10}{170}
+设
+$\displaystyle A_n=\sum_{k=1}^n\frac{n}{n^2+k^2}$，
+求
+$\displaystyle\lim_{n\to\infty}n\left(\frac\pi4-A_n\right)$。
+\origsolution
+令 $h(t)=1/(1+t^2)$，则
+$\pi/4=\int_0^1h(t)dt$，而
+$A_n=n^{-1}\sum_{k=1}^nh(k/n)$。
+对 $h\in C^1[0,1]$，右端点黎曼和有渐近式
+\[
+ \int_0^1h(t)dt-\frac1n\sum_{k=1}^nh(k/n)
+ =\frac{h(0)-h(1)}{2n}+o(1/n).
+\]
+严谨推导：令 $\Delta=1/n,t_k=k/n$，Taylor 公式及 $h'$ 的一致连续性给
+\[
+\int_{t_{k-1}}^{t_k}(h(t)-h(t_k))dt
+=-\frac{\Delta^2}2h'(t_k)+R_k,
+\quad |R_k|\le\frac{\Delta^2}2\omega_{h'}(\Delta).
+\]
+相加并乘 $n$，余项绝对值不超过 $\omega_{h'}(1/n)/2\to0$；主项为 $-\tfrac12 n^{-1}\sum h'(t_k)\to-\tfrac12\int_0^1h'$，即所列渐近式。
+由于 $h(0)=1,h(1)=1/2$，极限
+$\boxed{1/4}$。
+
+\chenThreeExercise{11}{170}
+计算八个定积分：
+\begin{enumerate}[label=(\arabic*)]
+\item $\int_a^b|x|\,dx$（$a<b$）；
+\item $\int_{-3}^3\max\{x,x^2,x^3\}\,dx$；
+\item $\int_0^\pi\sqrt{\sin x-\sin^3x}\,dx$；
+\item $\int_0^{\pi/4}\ln(1+\tan x)\,dx$；
+\item $\int_1^e\cos(\ln x)\,dx$；
+\item $\int_{-\pi/2}^{\pi/2}\frac{e^x}{1+e^x}\sin^4x\,dx$；
+\item $\int_0^\pi\frac{x\sin x}{1+\sin^2x}\,dx$；
+\item $\int_0^{\pi/2}\frac{dx}{(\sin x+\cos x)^4}$。
+\end{enumerate}
+\origsolution
+（1）分类讨论零点：
+$\boxed{(b^2-a^2)/2}$（$0\le a<b$），
+$\boxed{(a^2-b^2)/2}$（$a<b\le0$），
+$\boxed{(a^2+b^2)/2}$（$a<0<b$）。
+
+（2）在 $[-3,0]$、$[0,1]$、$[1,3]$
+最大者分别为 $x^2,x,x^3$，故
+$\boxed{9+\frac12+20=59/2}$。
+
+（3）根号内为 $\sin x\cos^2x$，
+故积分为
+$2\int_0^{\pi/2}\sqrt{\sin x}\cos xdx
+=\boxed{4/3}$。
+
+（4）令 $t=\pi/4-x$，则 $\tan t=(1-\tan x)/(1+\tan x)$，所以 $(1+\tan x)(1+\tan t)=2$。两式积分相加，
+$\boxed{(\pi/8)\ln2}$。
+
+（5）令 $u=\ln x$，得
+$\int_0^1e^u\cos udu
+=\boxed{[e(\sin1+\cos1)-1]/2}$。
+
+（6）函数 $q(x)=e^x/(1+e^x)$ 满足
+$q(x)+q(-x)=1$，故原积分等于
+$\frac12\int_{-\pi/2}^{\pi/2}\sin^4x\,dx
+=\boxed{3\pi/16}$。
+
+（7）权函数 $w(x)=\sin x/(1+\sin^2x)$
+关于 $\pi/2$ 对称，得
+\[
+ I=\frac\pi2\int_0^\pi w(x)dx
+ =\frac\pi2\int_{-1}^1\frac{du}{2-u^2}
+ =\boxed{\frac{\pi}{2\sqrt2}
+ \ln\frac{\sqrt2+1}{\sqrt2-1}}.
+\]
+
+（8）令 $t=x-\pi/4$，
+$\sin x+\cos x=\sqrt2\cos t$。
+因此
+\[
+ I=\frac14\int_{-\pi/4}^{\pi/4}\sec^4t\,dt
+ =\frac12\left[\tan t+\frac13\tan^3t\right]_0^{\pi/4}
+ =\boxed{\frac23}.
+\]
+
+\chenThreeExercise{12}{170}
+设
+\[
+ f(x)=\begin{cases}
+ 1/(1+x),&x\ge0,\\
+ 1/(1+e^x),&x<0.
+ \end{cases}
+\]
+求 $\int_0^2f(x-1)\,dx$。
+\origsolution
+令 $t=x-1$，拆于 $t=0$，
+\[
+ I=\int_{-1}^0\frac{dt}{1+e^t}
+  +\int_0^1\frac{dt}{1+t}.
+\]
+第一个原函数为 $t-\ln(1+e^t)$，
+第二个为 $\ln(1+t)$。
+代入端点并合并得
+$\boxed{I=\ln(1+e)}$。
+
+\chenThreeExercise{13}{170}
+令 $f(x)=x-\lfloor x\rfloor$ 为小数部分函数，
+求
+$\displaystyle\lim_{x\to\infty}
+ \frac1x\int_0^xf(t)\,\mathrm dt$。
+\origsolution
+$f$ 以 $1$ 为周期，虽在整数点有跳跃，仍在每个有限闭区间 Riemann 可积；在每周期上的积分为
+$\int_0^1t\,dt=1/2$。
+令 $x=n+r$（$n\in\mathbb N,0\le r<1$），
+则 $\int_0^xf=n/2+r^2/2$。
+于是极限
+$\boxed{1/2}$。
+
+\chenThreeExercise{14}{170}
+求
+$\displaystyle\lim_{x\to\infty}
+ \sqrt x\int_x^{x+1}\frac{dt}{\sqrt{t+\sin t+x}}$。
+\origsolution
+在 $t\in[x,x+1]$ 上一致有
+$t+\sin t+x=2x+O(1)$。
+故被积函数
+$=[1+o(1)]/\sqrt{2x}$，
+且 $o(1)$ 对整个积分区间一致。
+长度为 $1$，所以所求极限
+$\boxed{1/\sqrt2}$。
+
+\chenThreeExercise{15}{170}
+设 $f$ 在零点附近连续，且 $f(0)\ne0$。
+求
+\[
+ \lim_{x\to0}
+ \frac{\int_0^x(x-t)f(t)\,dt}
+ {x\int_0^xf(x-t)\,dt}.
+\]
+\origsolution
+令 $t=xu$ 并利用连续性，
+分子
+$x^2\int_0^1(1-u)f(xu)du
+ =\frac12f(0)x^2+o(x^2)$；
+分母
+$x^2\int_0^1f(xu)du=f(0)x^2+o(x^2)$。
+上述有向积分换元对负 $x$ 也成立；连续性使分母对充分小的非零 $x$ 不为零。因 $f(0)\ne0$，所求极限为
+$\boxed{1/2}$。
+
+\chenThreeExercise{16}{170}
+隐函数 $y=y(x)$ 由
+\[
+ x=\int_1^{y-x}\sin^2\left(\frac{\pi t}{4}\right)dt
+\]
+确定。求 $\left.\frac{dy}{dx}\right|_{x=0}$。
+\origsolution
+在 $x=0$ 时，上限必须为 $y(0)=1$，
+因为被积函数非负且在任何非退化区间积分为正。
+两侧求导，
+\[
+ 1=\sin^2\left(\frac{\pi(y-x)}4\right)(y'-1).
+\]
+记 $G(s)=\int_1^s\sin^2(\pi t/4)dt$，则 $G'(1)=1/2\ne0$，逆函数定理保证 $y-x=G^{-1}(x)$ 在零点附近可微，故上述求导合法。在 $x=0,y=1$ 时系数为
+$\sin^2(\pi/4)=1/2$，
+于是 $1=\frac12(y'(0)-1)$，故
+$\boxed{y'(0)=3}$。
+% SOURCE-PART chapters/111-topic3-original-exercises-17-to-25.tex 73eae32faf9b4cb8125840626070e37d3105d862
+% 原扫描物理页171。
+\section{专题三练习17--25：积分恒等式及中值性质}
+\chenThreeExercise{17}{171}
+设 $f$ 在 $[a,b]$ 连续，证明
+$2\int_a^bf(x)(\int_x^bf(t)dt)dx=(\int_a^bf)^2$。
+\origsolution
+令 $G(x)=\int_x^bf(t)dt$，则 $G'=-f,G(b)=0$。左端为 $-\int_a^b(G^2)'dx=G(a)^2$，即右端。
+
+\chenThreeExercise{18}{171}
+设 $f\in C^2[a,b]$，$f(a)=f(b)=0$。证明
+$\int_a^bf(x)dx=\tfrac12\int_a^b(x-a)(x-b)f''(x)dx$。
+\origsolution
+令 $K=(x-a)(x-b)/2$，则 $K(a)=K(b)=0,K''=1$。两次分部积分得 $\int Kf''=[Kf'-K'f]_a^b+\int K''f=\int f$，边界项均为零。
+
+\chenThreeExercise{19}{171}
+设 $f\in C^2[0,1]$，$f'(0)=f'(1)$。证明存在 $\xi\in(0,1)$，使
+$\int_0^1 f(x)dx=[f(0)+f(1)]/2+f''(\xi)/6$。
+\origsolution
+记 $E=\int_0^1 f-[f(0)+f(1)]/2$。两次分部积分得
+$E=\tfrac12\int_0^1(x^2-x)f''dx$。
+由 $\int_0^1f''=0$，可改为 $\int_0^1Kf''$，$K=(x^2-x)/2+1/4>0$，$\int_0^1K=1/6$。加权积分中值定理给所求。若 $f''$ 不恒定，严格正权重使加权平均严格介于最小值与最大值，连续性保证可取内点；若恒定，任意内点成立。
+
+\chenThreeExercise{20}{171}
+设 $f\in C^2[a,b]$，$f'(a)=f'(b)$，证明存在 $\xi\in(a,b)$，使
+$\int_a^bf(x)dx=(b-a)[f(a)+f(b)]/2+(b-a)^3 f''(\xi)/24$。
+\origsolution
+令 $L=b-a>0,m=(a+b)/2$。分部积分给误差 $E=\int_a^b[(x-a)(x-b)/2] f''dx$。由于 $\int_a^bf''=0$，加上 $L^2/8$ 不改变积分，故 $E=\int_a^b (x-m)^2 f''(x)dx/2$。权重非负且仅在中点为零，积分为 $L^3/24$，加权中值定理给结论，并可取内点（同上题的严格平均论证）。
+
+\chenThreeExercise{21}{171}
+设 $f\in C^2[a,b]$，证明存在 $\xi\in(a,b)$，使
+$\int_a^bf(x)dx=(b-a)[f(a)+f(b)]/2-(b-a)^3f''(\xi)/12$。
+\origsolution
+两次分部积分给误差 $-\int_a^b[(x-a)(b-x)/2]f''dx$，权重在内点严格正、积分为 $(b-a)^3/12$，故中值定理成立。内点性同习题19。
+
+\chenThreeExercise{22}{171}
+设 $f\in C[0,1]$ 且 $I=\int_0^1f\ne0$，证明存在不同的 $x_1,x_2\in[0,1]$，使 $1/f(x_1)+1/f(x_2)=2/I$。
+\origsolution
+若 $f$ 恒等于 $I$，任取不同两点。否则 $\min f<I<\max f$，由连续性其值域含 $I$ 的开邻域。选足够小的 $\varepsilon>0$，使 $r_1=(1/I+\varepsilon)^{-1}$ 与 $r_2=(1/I-\varepsilon)^{-1}$ 均存在且落在该邻域。两者不同且非零，由介值定理分别取原像 $x_1,x_2$，必不同，并满足所需等式。
+
+\chenThreeExercise{23}{171}
+设 $n$ 为正整数，$I_n=\int_0^{\pi/2}\sin(2nx)/\sin x\,dx$。求 $I_n-I_{n-1}$（$n\ge2$）及 $I_3$。
+\origsolution
+零点处商的极限为 $2n$，可连续延拓。由和差化积，
+$I_n-I_{n-1}=2\int_0^{\pi/2}\cos((2n-1)x)dx=\boxed{2(-1)^{n-1}/(2n-1)}$。
+$I_1=2\int_0^{\pi/2}\cos x dx=2$，所以 $\boxed{I_3=2-2/3+2/5=26/15}$。
+
+\chenThreeExercise{24}{171}
+设 $f$ 在 $[a,b]$ 可导且 $f'$ 可积，$f(a)=f(b)=0$。证明 $|f(x)|\le\tfrac12\int_a^b|f'(t)|dt$。
+\origsolution
+按原书通常的 Riemann 可积条件，Newton--Leibniz 公式给 $f(x)=\int_a^xf'=-\int_x^bf'$。分别取绝对值上界后相加即得。若改用仅 Lebesgue 可积的导数条件，需保证相应积分恢复函数（例如假设绝对连续），此处不混淆两种积分框架。
+
+\chenThreeExercise{25}{171}
+设 $f(a)=0$，$f'\in C[a,b]$。证明
+$\frac1{(b-a)^2}\int_a^b|f(x)|dx\le\tfrac12\max_{[a,b]}|f'|$。
+\origsolution
+记 $M=\max|f'|$。由 $|f(x)|=|\int_a^x f'|\le M(x-a)$，积分得 $\int_a^b|f|\le M(b-a)^2/2$，除以正数即得。若 $M>0$ 且等号成立，由连续性可知
+$|f(x)|=M(x-a)$ 对所有 $x$ 成立。
+在 $(a,b]$ 上 $f$ 无零点且符号固定，因此
+$f(x)=M(x-a)$ 或 $f(x)=-M(x-a)$。
+若 $M=0$，由 $f(a)=0$ 得 $f\equiv0$。
+反之任意 $f(x)=c(x-a)$ 均取等，且取非零 $c$
+证明常数 $1/2$ 最优。
+% SOURCE-PART chapters/112-topic3-original-exercises-26-to-33.tex ba1dc7f6f0c20175cde9d8375c549f62beebf826
+% 原扫描物理页171--172。
+\section{专题三练习26--33：积分不等式、旋转体及反常积分}
+\chenThreeExercise{26}{171--172}
+设 $f$ 在 $[a,b]$ 连续且单调增加。证明对 $n\in\mathbb N$，
+$\int_a^b((x-a)/(b-a))^n f(x)dx\ge\frac1{n+1}\int_a^bf(x)dx$。
+\origsolution
+令 $g(x)=((x-a)/(b-a))^n$，则 $g$ 单调非减。对任意 $s,t$，$(f(s)-f(t))(g(s)-g(t))\ge0$。在正方形 $[a,b]^2$ 上积分并展开得
+$(b-a)\int_a^bfg\ge(\int_a^bf)(\int_a^bg)$。又 $\int_a^bg=(b-a)/(n+1)$，结论成立；$n=0$ 时恒取等。
+当 $n\ge1$、$a<b$ 时，$g$ 严格递增。
+若 $f$ 非常数，可取两个正长度小区间使上述
+差乘积严格为正，故积分严格大于零。
+所以此时等号当且仅当 $f$ 为常数。
+
+\chenThreeExercise{27}{172}
+设 $a>0$、$f\in C[a,b]$、$f\ge0$，且 $f(x)\le\int_a^xf(t)dt$，证明 $f\equiv0$。
+\origsolution
+令 $F=\int_a^xf$，则 $F\ge0,F(a)=0,F'\le F$。因此 $(e^{-x}F)'=e^{-x}(F'-F)\le0$，故 $e^{-x}F\le0$，只能恒零，求导得 $f\equiv0$。
+
+\chenThreeExercise{28}{172}
+设 $f$ 二阶可导、$f''>0$，且 $\int_0^1f=0$，证明 $f(1/2)<0$。
+\origsolution
+由中值定理 $f'$ 严格递增，故对 $x\ne1/2$ 有
+$f(x)>f(1/2)+f'(1/2)(x-1/2)$（在两侧分别应用中值定理并注意负号）。积分后线性项为零、严格差为正，得 $0>f(1/2)$。
+
+\chenThreeExercise{29}{172}
+极坐标曲线 $\rho=1+\cos\theta$，$0\le\theta\le\pi/2$。求 $\theta=\pi/4$ 处切线及该切线、曲线与 $x$ 轴围成图形的面积。
+\origsolution
+参数式 $x=(1+\cos\theta)\cos\theta,\ y=(1+\cos\theta)\sin\theta$。在 $\pi/4$ 处 $P=(s,s)$，$s=(1+\sqrt2)/2$，且 $x'=-1-1/\sqrt2,\ y'=1/\sqrt2$，故斜率 $1-\sqrt2$，切线为
+$\boxed{y-s=(1-\sqrt2)(x-s)}$。
+切线与正 $x$ 轴交点 $B=(s(2+\sqrt2),0)$。为保证面积相减合法，注意曲线在 $0<\theta\le\pi/2$ 上 $x'<0$，斜率 $y'/x'$ 随 $x$ 严格递减：曲率分子 $x'y''-y'x''=\rho^2+2(\rho')^2-\rho\rho''=3(1+\cos\theta)>0$，且 $x'<0$，故 $d^2y/dx^2<0$。切线在曲线上方，所求面积为三角形 $OPB$ 减去从 $\theta=0$ 至 $\pi/4$ 的极坐标扇域：
+\[
+S=\frac{s^2(2+\sqrt2)}2-\frac12\int_0^{\pi/4}(1+\cos\theta)^2d\theta
+=\boxed{\frac98+\frac{3\sqrt2}8-\frac{3\pi}{16}}.
+\]
+
+\chenThreeExercise{30}{172}
+求 $y=x$ 与 $y=x(10-x)/4$ 围成区域绕 $y=x$ 旋转的体积。
+\origsolution
+交点横坐标 $0,6$，区域在轴同侧。用沿轴正交坐标旋转（柱坐标 Jacobian 为到轴距离）得 $V=2\pi\iint_D (y-x)/\sqrt2\,dxdy$。所以
+\[
+V=\frac{\pi}{\sqrt2}\int_0^6[x(10-x)/4-x]^2dx
+=\boxed{81\pi/(5\sqrt2)}.
+\]
+严格地说，沿轴坐标 $u=(x+y)/\sqrt2$，
+垂轴距离 $v=(y-x)/\sqrt2$，这个正交变换
+的 Jacobian 绝对值为 $1$。由于区域完全在
+$v\ge0$ 一侧，绕轴旋转可用柱坐标 $(u,v,\phi)$，
+其中 $0\le\phi<2\pi$。除轴上零体积集合外，
+每个旋转点对应唯一的 $(u,v,\phi)$，故
+$V=2\pi\iint_D v\,dx\,dy$，无重复计积。
+该论证也适用于后两道同侧斜轴旋转体积题。
+
+\chenThreeExercise{31}{172}
+求 $y=1-x$ 与 $y=1-x^2$ 围成区域绕 $y=1-x$ 旋转的体积。
+\origsolution
+交点 $x=0,1$，上边为 $1-x^2$。到旋转轴距离 $(y+x-1)/\sqrt2\ge0$，同上题体元法
+\[
+V=\frac{\pi}{\sqrt2}\int_0^1(x-x^2)^2dx=\boxed{\pi/(30\sqrt2)}.
+\]
+
+\chenThreeExercise{32}{172}
+设 $D$ 由 $y\le x(10-x)/4,\ y\le6-x,\ y\ge x$ 确定，求其绕 $y=x$ 旋转的体积。
+\origsolution
+可行横坐标为 $0\le x\le3$。两上界在 $x=2,12$ 相交，因此 $[0,2]$ 上抛物线较低，$[2,3]$ 上直线较低。区域在轴同侧，故
+\[
+V=\frac{\pi}{\sqrt2}\left[\int_0^2(x(10-x)/4-x)^2dx+\int_2^3(6-2x)^2dx\right]
+=\boxed{71\pi/(15\sqrt2)}.
+\]
+
+\chenThreeExercise{33}{172}
+计算三道反常积分：
+$\int_0^2\sqrt{x/(2-x)}dx$；
+$\int_0^\infty x^7e^{-x^2}dx$；
+$\int_0^\infty dx/[(1+x^2)(1+x^\alpha)]$（$\alpha\ne0$）。
+\origsolution
+（1）令 $x=2\sin^2\theta$，积分化为 $4\int_0^{\pi/2}\sin^2\theta\,d\theta=\boxed{\pi}$。先截去端点后取极限，所得有限值证明收敛。
+（2）令 $t=x^2$，得 $\tfrac12\int_0^\infty t^3e^{-t}dt=3!/2=\boxed3$；三次分部积分中的无穷端项皆因指数压过多项式而趋零。
+（3）被积函数在 $x>0$ 非负且不超过 $1/(1+x^2)$，故绝对收敛。以 $x=1/t$ 换元得同一积分等于 $\int_0^\infty dx/[(1+x^2)(1+x^{-\alpha})]$。相加利用 $1/(1+x^\alpha)+1/(1+x^{-\alpha})=1$，故 $2I=\pi/2$，$\boxed{I=\pi/4}$。

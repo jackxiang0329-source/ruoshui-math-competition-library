@@ -1,0 +1,49 @@
+% 使用 ElegantBook 类，原题和新编解析分文件维护
+% XeLaTeX: latexmk -xelatex -interaction=nonstopmode main.tex
+\documentclass[lang=cn,scheme=chinese,color=blue,math=cm,12pt,openany]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\hypersetup{hidelinks}
+\newcommand{\srcproblem}[3]{%
+  \par\medskip\noindent\textbf{原书第~#1~题}%
+  \quad{\small\textcolor{gray}{#2；PDF 第~#3~页}}\par\smallskip
+}
+\newcommand{\solproblem}[2]{%
+  \section*{原书第~#1~题：#2}%
+  \addcontentsline{toc}{section}{第~#1~题：#2}%
+}
+\newcommand{\qcflag}[1]{%
+  \par\noindent{\footnotesize\textcolor{red}{核对提示：#1}}\par
+}
+\newcommand{\appsrcproblem}[3]{%
+ \par\medskip\noindent\textbf{附录竞赛题~#1}%
+ \quad{\small\textcolor{gray}{#2；原扫描 PDF 第~#3~页}}\par\smallskip
+}
+\newcommand{\appsolproblem}[2]{%
+ \section*{附录竞赛题~#1：#2}%
+ \addcontentsline{toc}{section}{附录题~#1：#2}%
+}
+\begin{document}
+\begin{titlepage}
+ \centering
+ \vspace*{4.0cm}
+ {\Huge\bfseries 546 个早期俄罗斯大学生数学竞赛题\par}
+ \vspace{1.6cm}
+ {\Large 原始扫描件逐题核验与可编辑 LaTeX 录入\par}
+ \vspace{1.5cm}
+ {\large 原八批计划推进 · 六轮加速第6轮（尚未全书终审）\par}
+ \vfill
+ {\large 来源：刘培杰编译 · 252 页扫描本\par}
+ \vspace{0.6cm}
+ {\small 数字化整理：三千弱水 · 2026 年 11 月\par}
+ \vspace{1.1cm}
+ {\small 本文件包含原题转写与单独标识的新编解析；不等同于原书答案的完整校订版。\par}
+\end{titlepage}
+\tableofcontents
+\mainmatter
+\input{questions.tex}
+\input{solutions-01.tex}
+\input{solutions-02.tex}
+\appendix
+\input{appendix.tex}
+\end{document}

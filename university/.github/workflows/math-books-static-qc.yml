@@ -1,0 +1,24 @@
+name: QC source-index and mathematics for two textbook projects
+
+on:
+  push:
+    paths:
+      - "books/chen-zhong-contest-2024/**"
+      - "books/cai-suilin-training-2ed/**"
+      - "tools/check_math_book_sources.py"
+      - ".github/workflows/math-books-static-qc.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-math-qc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check source references, unique worked IDs, and exact mathematics
+        run: python3 tools/check_math_book_sources.py

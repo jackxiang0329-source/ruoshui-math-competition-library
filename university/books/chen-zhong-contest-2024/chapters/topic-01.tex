@@ -1,0 +1,1679 @@
+% SOURCE-PART chapters/01-limits-continuity.tex a4cc8caea01670b943b9557d5a9de69122899dda
+% 陈仲书 PDF 第15页（纸书第5页）：原书例 1.1 和例 1.2
+\chapter{专题 1\quad 极限与连续}
+\section{竞赛题与精选题解析}
+\subsection{求函数的表达式}
+\origexample{1.1}{15}
+（江苏省 2004 年竞赛题）
+已知函数 $f(x)$ 是周期为 $\pi$ 的奇函数，且当
+$x\in(0,\frac{\pi}{2})$ 时，
+$f(x)=\sin x-\cos x+2$。
+则当 $x\in(\frac{\pi}{2},\pi)$ 时，
+$f(x)=$ \underline{\hspace{3cm}}。
+
+\origsolution
+因为 $f(x)$ 为奇函数，所以当 $-\frac{\pi}{2}<x<0$ 时，
+\begin{align*}
+ f(x)&=-f(-x)\\
+ &=-\bigl(\sin(-x)-\cos(-x)+2\bigr)\\
+ &=\sin x+\cos x-2.
+\end{align*}
+又因为 $f(x)$ 是周期为 $\pi$ 的函数，所以当
+$\frac{\pi}{2}<x<\pi$ 时，
+\begin{align*}
+ f(x)&=f(x-\pi)\\
+ &=\sin(x-\pi)+\cos(x-\pi)-2\\
+ &=-\sin x-\cos x-2.
+\end{align*}
+
+\origexample{1.2}{15}
+（江苏省 1991 年竞赛题）
+函数
+\[
+ y=\sin x\,|\sin x|,\qquad |x|\leqslant\frac{\pi}{2}
+\]
+的反函数为 \underline{\hspace{3cm}}。
+
+\origsolution
+当 $0\leqslant x\leqslant\frac{\pi}{2}$ 时，
+$y=\sin^2x$，所以 $x=\arcsin\sqrt y$（$0\leqslant y\leqslant1$）。
+当 $-\frac{\pi}{2}\leqslant x\leqslant0$ 时，
+$y=-\sin^2x$，所以 $x=-\arcsin\sqrt{-y}$
+（$-1\leqslant y\leqslant0$）。
+因此
+\[
+ f^{-1}(x)=
+ \begin{cases}
+ \arcsin\sqrt{x}, &0<x\leqslant1,\\[3pt]
+ -\arcsin\sqrt{-x},&-1\leqslant x\leqslant0.
+ \end{cases}
+\]
+\origcomment
+利用恒等式 $\sin^2x=(1-\cos2x)/2$，亦可写成
+\[
+ f^{-1}(x)=
+ \begin{cases}
+ \frac12\arccos(1-2x),&0<x\leqslant1,\\[3pt]
+ -\frac12\arccos(1+2x),&-1\leqslant x\leqslant0.
+ \end{cases}
+\]
+% SOURCE-PART chapters/02-example-1-3.tex da3f4fd332abbac4f86a7a962d8e594a841095e8
+% 陈仲：PDF 16--17 页；原例 1.3，逐式转写并补原生 TikZ 示意图
+\section{求函数表达式（续）}
+\origexample{1.3}{16--17}
+（莫斯科经济统计学院 1975 年竞赛题）求
+\[
+ f(x)=\lim_{n\to\infty}\sqrt[n]{1+x^n+\left(\frac{x^2}{2}\right)^n}
+\]
+的表达式，并作函数 $f(x)$ 的图形。
+
+\origsolution
+这里用到两个知识点：当 $|x|<1$ 时，$\lim_{n\to\infty}x^n=0$；
+当 $0<a<b<c$ 时，
+\[
+ \lim_{n\to\infty}\sqrt[n]{a^n+b^n+c^n}
+ =c=\max\{a,b,c\}.
+\]
+当 $x\in(-1,1)$ 时，$f(x)=1$。$x=1$ 时，$f(1)=1$。
+当 $x>1$ 时，$1,x,x^2/2$ 均为正数，故
+\[
+ f(x)=
+ \begin{cases}
+ x,&1<x\le 2,\\
+ x^2/2,&x>2.
+ \end{cases}
+\]
+当 $x<-2$ 时，$x^2/2>|x|>1$，因此 $f(x)=x^2/2$。
+当 $-2<x<-1$ 时，取偶数指标与奇数指标可得
+\[
+ \lim_{n\to\infty}\sqrt[2n]{1+x^{2n}+(x^2/2)^{2n}}=-x,\qquad
+ \lim_{n\to\infty}\sqrt[2n+1]{1+x^{2n+1}+(x^2/2)^{2n+1}}=x;
+\]
+两者不同，故无极限。当 $x=-1$ 时，两子列分别趋向 $1$ 和
+$1/2$；当 $x=-2$ 时，两子列分别趋向 $2$ 和 $1$，故两点都无定义。
+综上
+\[
+ \boxed{f(x)=
+ \begin{cases}
+ \dfrac{x^2}{2},&x<-2,\\
+ 1,&-1<x\le1,\\
+ x,&1<x\le2,\\
+ \dfrac{x^2}{2},&x>2,
+ \end{cases}}
+ \quad D_f=(-\infty,-2)\cup(-1,\infty).
+\]
+图形使用原生 TikZ 重画（空心圆表示端点不属于定义域）。
+\begin{center}
+\begin{tikzpicture}[scale=.85,>=stealth]
+ \draw[->] (-3.3,0)--(3.5,0) node[right]{$x$};
+ \draw[->] (0,-.3)--(0,4.5) node[above]{$y$};
+ \foreach \a in {-3,-2,-1,1,2,3} {\draw (\a,0.065)--(\a,-.065) node[below] {\scriptsize $\a$};}
+ \foreach \b in {1,2,3,4} {\draw (.065,\b)--(-.065,\b) node[left] {\scriptsize $\b$};}
+ \draw[thick,domain=-2.95:-2.01,samples=60] plot (\x,{(\x*\x)/2});
+ \draw[thick] (-1,1)--(1,1)--(2,2);
+ \draw[thick,domain=2:2.95,samples=60] plot (\x,{(\x*\x)/2});
+ \draw[fill=white,thick] (-2,2) circle(2pt);
+ \draw[fill=white,thick] (-1,1) circle(2pt);
+ \fill (1,1) circle(1.5pt); \fill (2,2) circle(1.5pt);
+ \node[above right] at (2.55,3.25) {$y=x^2/2$};
+ \node[above] at (1.6,1.6) {$y=x$};
+ \node[below] at (.5,1) {$y=1$};
+\end{tikzpicture}
+\end{center}
+
+\origcomment
+负数底数处的根式须采用实数奇次根。
+对 $-2<x<-1$，令 $u=|x|>1$、$v=x^2/2<u$。
+奇数指标 $m$ 时，
+$1-u^m+v^m=-u^m[1-u^{-m}-(v/u)^m]$；
+方括号最终为正且趋1，故奇次实根趋 $-u=x$。
+偶数指标的根趋 $u$，严格排除极限。
+若 $x<-2$，以 $v^m$ 提取公因子，
+剩余因子趋1且最终为正，故不论奇偶均趋 $v$。
+$x=-1$、$-2$ 时奇数指标的根分别恰为
+$1/2$ 和1，与偶数极限不同。
+这说明不能直接将正项根值最大值公式用于
+含负项的整个数列。
+
+% SOURCE-PART chapters/03-example-1-4-to-1-7.tex 55b2c1287dc17730b218fff9160133de7504e24b
+% 陈仲：PDF 17--18 页；原例 1.4--1.7
+\subsection{利用极限的定义与四则运算求极限}
+\origexample{1.4}{17}
+（江苏省 2008 年竞赛题）当 $a=\underline{\hspace{2cm}}$、
+$b=\underline{\hspace{2cm}}$ 时，有
+\[
+ \lim_{x\to\infty}\frac{ax+2|x|}{bx-|x|}\arctan x=-\frac{\pi}{2}.
+\]
+\origsolution
+当 $x\to+\infty$ 时，
+\[
+ \lim_{x\to+\infty}\frac{ax+2|x|}{bx-|x|}\arctan x
+ =\frac{a+2}{b-1}\cdot\frac{\pi}{2}=-\frac{\pi}{2},
+\]
+故 $a+2=1-b$。当 $x\to-\infty$ 时，
+\[
+ \lim_{x\to-\infty}\frac{ax+2|x|}{bx-|x|}\arctan x
+ =\frac{a-2}{b+1}\left(-\frac{\pi}{2}\right)=-\frac{\pi}{2},
+\]
+故 $a-2=b+1$。联立得 $\boxed{a=1,\quad b=-2}$。
+
+\origcomment
+这里无符号的 $x\to\infty$ 按 $|x|\to\infty$
+（正、负无穷端同时成立）理解。
+$b=1$ 时正半轴分母恒为零，$b=-1$ 时负半轴
+分母恒为零，均不符合双端极限有定义的要求。
+故上述两式交叉相乘合法，所得 $b=-2$ 也符合要求。
+若题意仅为 $x\to+\infty$，则不能唯一确定
+两个参数；全部解为 $a=-b-1$、$b\ne1$。
+两种极限记号的口径须明确区分。
+
+\origexample{1.5}{17}
+（江苏省 2012 年竞赛题）求
+\[
+ \lim_{n\to\infty} n^4\left(
+ \frac{3}{n^3}-\sum_{i=1}^{3}\frac{1}{(n+i)^3}
+ \right).
+\]
+\origsolution
+原式
+\begin{align*}
+&=\lim_{n\to\infty}\sum_{i=1}^{3}
+ n^4\left(\frac{1}{n^3}-\frac{1}{(n+i)^3}\right)\\
+&=\lim_{n\to\infty}\sum_{i=1}^{3}
+ \frac{n^4\bigl(3in^2+3i^2n+i^3\bigr)}{n^3(n+i)^3}
+ =3+6+9=\boxed{18}.
+\end{align*}
+
+\origexample{1.6}{17--18}
+（江苏省 2012 年竞赛题）求
+\[
+ \lim_{n\to\infty}\frac1n
+ \left|1-2+3-\cdots+(-1)^{n+1}n\right|.
+\]
+\origsolution
+设表达式的第 $n$ 项为 $x_n$。
+\begin{align*}
+ x_{2n}&=\frac{1}{2n}|n^2-(n^2+n)|=\frac12,\\
+ x_{2n+1}&=\frac{1}{2n+1}|(n+1)^2-(n^2+n)|
+ =\frac{n+1}{2n+1}.
+\end{align*}
+两子列极限都是 $1/2$，故原极限为 $\boxed{1/2}$。
+
+\origexample{1.7}{18}
+（全国 2020 年初赛题）设数列 $\{a_n\}$ 满足
+$a_1=1$，且
+\[
+ a_{n+1}=\frac{a_n}{(n+1)(a_n+1)}\quad(n\ge1).
+\]
+求 $\lim_{n\to\infty}a_n n!$。
+\origsolution
+递推关系两边取倒数再除以 $(n+1)!$，得
+\[
+ \frac{1}{a_{n+1}(n+1)!}
+ =\frac1{n!}+\frac{1}{a_n n!}.
+\]
+因此
+\[
+ \frac{1}{a_{n+1}(n+1)!}
+ =\frac1{n!}+\frac1{(n-1)!}+\cdots+\frac1{1!}+\frac1{0!}.
+\]
+由 $\mathrm e$ 的麦克劳林展开，
+\[
+ \lim_{n\to\infty}\frac1{a_{n+1}(n+1)!}
+ =\sum_{k=0}^\infty\frac1{k!}=\mathrm e,
+ \qquad \boxed{\lim_{n\to\infty}a_n n!=\frac1{\mathrm e}}.
+\]
+% SOURCE-PART chapters/04-example-1-8-to-1-10.tex 094adec94e6c1d48fc0f5d35e834255bb1f20ded
+% 陈仲：PDF 19--20 页；原例 1.8--1.10
+\origexample{1.8}{19}
+（江苏省 1991 年竞赛题）已知一点先向正东移动 $a$ 米，
+然后左拐弯移动 $aq$ 米（$0<q<1$），如此不断重复地左拐弯，
+使得后一段移动的距离为前一段的 $q$ 倍。
+试问该极限位置与原出发点相距多少米？
+
+\origsolution
+这里先明确通常的“左拐弯”口径为每次向左转
+\emph{$90^\circ$}；若转角未固定，题目需要额外说明，
+不同转角会产生不同极限距离。
+以出发点为坐标原点 $O(0,0)$，移动 $n$ 次到 $(x_n,y_n)$。
+在直角左转的假设下，向东、向北、向西、向南依次循环，故
+\[
+ x_{2n-1}=a-aq^2+\cdots+(-1)^{n-1}aq^{2n-2},
+ \qquad x_{2n}=x_{2n-1};
+\]
+于是
+\[
+ \lim_{n\to\infty}x_n=\frac{a}{1+q^2}.
+\]
+同理，
+\[
+ y_{2n}=aq-aq^3+\cdots+(-1)^{n-1}aq^{2n-1},
+ \qquad y_{2n+1}=y_{2n},
+\quad
+ \lim_{n\to\infty}y_n=\frac{aq}{1+q^2}.
+\]
+极限位置为 $(a/(1+q^2),aq/(1+q^2))$，
+与原点的距离为
+\[
+ d=\sqrt{\left(\frac{a}{1+q^2}\right)^2+
+          \left(\frac{aq}{1+q^2}\right)^2}
+   =\boxed{\frac{a}{\sqrt{1+q^2}}\ {\rm m}}.
+\]
+
+\origcomment
+\textbf{转角前提审计。}
+上面的答案仅在每次左转 $90^\circ$ 时成立。
+如果每次均向左旋转某个固定角 $\theta$，
+把每一步位移视为复数，则全部位移的和绝对收敛：
+\[
+ Z=a\sum_{j=0}^{\infty}q^j e^{ij\theta}
+ =\frac{a}{1-qe^{i\theta}},\qquad 0<q<1.
+\]
+所以一般固定转角的极限距离应为
+\[
+ \boxed{|Z|=\frac{a}{\sqrt{1+q^2-2q\cos\theta}}}.
+\]
+代入 $\theta=\pi/2$ 才得到
+$a/\sqrt{1+q^2}$；例如 $\theta=\pi$
+会得到 $a/(1+q)$，说明仅说「左转」
+而未给角度时，最终数值并非唯一。
+以上说明是对\emph{现有转录题面}的必要条件校核，
+原扫描如包含示意图或直角说明，仍须以原件核实。
+
+\origexample{1.9}{19--20}
+（上海交通大学 1991 年竞赛题）设
+$x_1=1,x_2=2$，且
+\[
+ x_{n+2}=\sqrt{x_{n+1}x_n}\qquad(n=1,2,\ldots).
+\]
+求 $\lim_{n\to\infty}x_n$。
+\origsolution
+令 $y_n=\ln x_n$，则
+$y_{n+2}=\frac12(y_{n+1}+y_n)$。
+因此
+\[
+ y_{n+2}-y_{n+1}=-\frac12(y_{n+1}-y_n)
+ =\left(-\frac12\right)^n\ln2.
+\]
+移项累加，
+\[
+ y_{n+2}=\ln2\sum_{k=0}^{n}\left(-\frac12\right)^k
+ =\frac23\left[1-\left(-\frac12\right)^{n+1}\right]\ln2.
+\]
+所以
+\[
+ \lim_{n\to\infty}y_n=\frac23\ln2,\qquad
+ \boxed{\lim_{n\to\infty}x_n=2^{2/3}}.
+\]
+
+\origexample{1.10}{20}
+（全国 2011 年初赛题）设数列 $\{a_n\}$ 收敛，且
+$\lim_{n\to\infty}a_n=A$，其中 $A\in\mathbb R$。
+证明
+\[
+ \lim_{n\to\infty}\frac{a_1+\cdots+a_n}{n}=A.
+\]
+\origsolution
+由极限定义，对于任意 $\varepsilon>0$，
+存在 $N\in\mathbb N^{*}$，当 $n>N$ 时
+$|a_n-A|<\varepsilon/2$。
+令 $S_n=\sum_{k=1}^n a_k$，则
+\begin{align*}
+\left|\frac{S_n}{n}-A\right|
+ &\le\frac{|S_N|+\sum_{k=N+1}^n|a_k-A|+N|A|}{n}\\
+ &\le\frac{|S_N|+N|A|}{n}+\frac{\varepsilon}{2}.
+\end{align*}
+固定 $N$，取充分大的 $n$ 使第一项小于 $\varepsilon/2$，
+即得所证。
+% SOURCE-PART chapters/05-example-1-11-to-1-14.tex 24edaa68f4a4afe28f81edd3abc0e84026e24421
+% 陈仲：PDF 第20--24页，例1.11--1.14；页间连续的证明经归并排版。
+\origexample{1.11}{20--21}
+（莫斯科技术物理学院 1976 年竞赛题）设数列 $\{a_n\},\{b_n\}$ 收敛，
+且 $\lim a_n=A,\ \lim b_n=B$，证明
+\[
+ \lim_{n\to\infty}\frac{a_1b_n+a_2b_{n-1}+\cdots+a_nb_1}{n}=AB.
+\]
+\origsolution
+令 $a_n=A+\alpha_n$，$b_n=B+\beta_n$，其中
+$\alpha_n,\beta_n\to0$。将分子展开：
+\begin{align*}
+ &\sum_{k=1}^n a_k b_{n+1-k}\\
+ &\quad=nAB+B\sum_{k=1}^n\alpha_k
+       +A\sum_{k=1}^n\beta_k
+       +\sum_{k=1}^n\alpha_k\beta_{n+1-k}.
+\end{align*}
+由数列极限的平均性质，
+$n^{-1}\sum\alpha_k\to0$，$n^{-1}\sum\beta_k\to0$。
+又收敛数列必有界，设 $|\beta_k|\le K$。
+任取 $\varepsilon>0$，取 $N$ 使 $|\alpha_k|<\varepsilon/(2K)$
+（若 $K=0$ 则交叉项恒为零），则
+\[
+ \left|\frac1n\sum_{k=1}^n\alpha_k\beta_{n+1-k}\right|
+ \le\frac K n\sum_{k=1}^{N}|\alpha_k|+\frac{\varepsilon}{2}.
+\]
+充分大 $n$ 使首项小于 $\varepsilon/2$，即证交叉项平均趋零。
+合并得所证极限为 $AB$。
+
+\origexample{1.12}{21--22}
+（全国 2017 年初赛题）设 $\{a_n\}$ 为一数列，
+$p$ 为固定的正整数。若
+\[
+ \lim_{n\to\infty}(a_{n+p}-a_n)=\lambda
+\]
+（$\lambda$ 为常数），证明
+$\displaystyle\lim_{n\to\infty}a_n/n=\lambda/p$。
+\origsolution
+将数列分成 $p$ 个子数列
+$\{a_{np+i}\}_{n\ge0}$（$i=1,\dots,p$）。
+固定 $i$，令
+$b_n^{(i)}=a_{(n+1)p+i}-a_{np+i}$，则 $b_n^{(i)}\to\lambda$。
+对其前 $n$ 项求平均并望远镜相消，得
+\[
+ \lim_{n\to\infty}
+ \frac{a_{np+i}-a_i}{n}
+ =\lim_{n\to\infty}\frac1n
+ \sum_{k=0}^{n-1}b_k^{(i)}
+ =\lambda.
+\]
+故
+\[
+ \lim_{n\to\infty}\frac{a_{np+i}}{np+i}
+ =\lim_{n\to\infty}
+ \frac{a_{np+i}}{n}\frac{n}{np+i}=\frac{\lambda}{p}.
+\]
+任意正整数下标都属于上述有限个同余类之一，
+而每个子列均趋于同一极限，得证。
+
+\origexample{1.13}{22--23}
+（东南大学 2006 年竞赛题）已知
+$a_1=3,\ a_n=2a_{n-1}^2-1$（$n\ge2$），
+求
+\[
+ \lim_{n\to\infty}\frac{a_n}{2^n a_1a_2\cdots a_{n-1}}.
+\]
+\origsolution
+令 $b=3+2\sqrt2>1$，有
+$a_1=\frac12(b+b^{-1})=3$。
+利用
+$2[\frac12(t+t^{-1})]^2-1=\frac12(t^2+t^{-2})$，
+归纳得
+\[
+ a_n=\frac12\left(b^{2^{n-1}}+b^{-2^{n-1}}\right).
+\]
+恒等式
+\[
+ \prod_{k=0}^{n-2}(b^{2^k}+b^{-2^k})
+ =\frac{b^{2^{n-1}}-b^{-2^{n-1}}}{b-b^{-1}}
+\]
+给出
+\[
+ \frac{a_n}{2^n a_1\cdots a_{n-1}}
+ =\frac{b-b^{-1}}4
+ \frac{b^{2^{n-1}}+b^{-2^{n-1}}}
+ {b^{2^{n-1}}-b^{-2^{n-1}}}.
+\]
+因 $b-b^{-1}=4\sqrt2$，
+原极限为 $\boxed{\sqrt2}$。
+
+\origexample{1.14}{23--24}
+（江苏省 2014 年竞赛题）设对每个 $j$，数列
+$\{f_j(k)\}_{k\ge1}$ 均为无穷小数列。
+令
+\[
+ z_k=\lim_{n\to\infty}f_1(k)f_2(k)\cdots f_n(k).
+\]
+是否一定有 $\lim_{k\to\infty}z_k=0$？
+若成立，给出证明；若不成立，举一反例。
+\origsolution
+不一定成立。取
+$f_1(k)=1/k$，对 $j\ge2$ 取
+\[
+ f_j(k)=\begin{cases}
+ 1,&k<j,\\
+ j^{j-1},&k=j,\\
+ 1/k,&k>j.
+ \end{cases}
+\]
+对于任何固定的 $j$，当 $k\to\infty$，
+$f_j(k)=1/k\to0$；故每一行均为无穷小数列。
+但对于固定 $k$，当 $n\ge k$ 时
+\[
+ f_1(k)\cdots f_n(k)
+ =\left(\frac1k\right)^{k-1}k^{k-1}=1.
+\]
+因此 $z_k\equiv1$，从而
+$\lim_{k\to\infty}z_k=1\ne0$。
+\origcomment
+无穷多个无穷小量的乘积未必是无穷小量。
+% SOURCE-PART chapters/06-example-1-15-to-1-18.tex 676889eb9934c3e118d754b4f91a5745dcae8b5b
+% 陈仲：PDF 第24--26页，例1.15--1.18
+\subsection{利用夹逼准则与单调有界准则求极限}
+\origexample{1.15}{24}
+（江苏省 2018 年竞赛题）求
+\[
+ \lim_{n\to\infty}
+ \left[\frac{1\cdot3\cdots(2n-3)(2n-1)}
+ {2\cdot4\cdots(2n-2)(2n)}\right]^2.
+\]
+\origsolution
+设方括号内平方为 $a_n$，因为
+\[
+ \frac{(2k-1)(2k+1)}{(2k)^2}<1\qquad(k\ge1),
+\]
+所以
+\[
+ 0<a_n=
+ \frac{1\cdot3}{2^2}
+ \frac{3\cdot5}{4^2}\cdots
+ \frac{(2n-3)(2n-1)}{(2n-2)^2}
+ \frac{2n-1}{(2n)^2}
+ \le\frac{2n-1}{(2n)^2}\longrightarrow0.
+\]
+夹逼得所求极限 $\boxed0$。
+
+\origexample{1.16}{24--25}
+（江苏省 2008 年竞赛题）设
+$x_1=\sqrt3$，$x_2=\sqrt{3-\sqrt3}$，且
+\[
+ x_{n+2}=\sqrt{3-\sqrt{3+x_n}}\quad(n=1,2,\ldots).
+\]
+证明 $\{x_n\}$ 收敛，并求其极限。
+\origsolution
+归纳可知 $0<x_n<3$。
+对 $0\le x<3$（递推已经归纳保证的范围），有
+\begin{align*}
+ \bigl|\sqrt{3-\sqrt{3+x}}-1\bigr|
+ &=\frac{|2-\sqrt{3+x}|}{\sqrt{3-\sqrt{3+x}}+1}\\
+ &\le |\sqrt{3+x}-2|
+ =\frac{|x-1|}{\sqrt{3+x}+2}
+ \le\frac12|x-1|.
+\end{align*}
+于是 $|x_{n+2}-1|\le\frac12|x_n-1|$。
+偶数、奇数子列均几何收敛到 $1$，故
+$\boxed{\lim_{n\to\infty}x_n=1}$。
+
+\origexample{1.17}{25}
+（莫斯科公路学院 1976 年竞赛题）设 $a>b>0$，
+定义
+\[
+ a_1=\frac{a+b}{2},\quad b_1=\sqrt{ab},\qquad
+ a_{n+1}=\frac{a_n+b_n}{2},\quad b_{n+1}=\sqrt{a_n b_n}.
+\]
+证明两数列皆收敛，且极限相等。
+\origsolution
+由算术--几何平均不等式，
+\[
+ 0<b<\sqrt{ab}<\frac{a+b}{2}<a.
+\]
+迭代可知 $0<b_n<b_{n+1}<a_{n+1}<a_n$。
+因此 $\{a_n\}$ 有下界且单调递减，
+$\{b_n\}$ 有上界且单调递增，均收敛。
+设极限分别为 $A,B>0$，在递推式取极限得
+\[
+ 2A=A+B,\qquad B^2=AB,
+\]
+故 $A=B$。
+
+\origcomment
+两列差值还具有定量二次收敛估计。
+令 $d_n=a_n-b_n>0$，则
+\[
+ d_{n+1}=\frac{(\sqrt{a_n}-\sqrt{b_n})^2}{2}
+ =\frac{d_n^2}{2(\sqrt{a_n}+\sqrt{b_n})^2}
+ \le\frac{d_n^2}{8b}.
+\]
+另由 $b_{n+1}\ge b_n$ 可知
+$d_{n+1}\le d_n/2$，故 $d_n\to0$。
+二次界表明进入足够小的误差范围后，
+差值至少以二次方式衰减。
+
+\origexample{1.18}{25--26}
+（全国 2021 年初赛题）设
+\[
+ x_1=2021,\qquad
+ x_n^2-2(x_n+1)x_{n+1}+2021=0\quad(n\ge1).
+\]
+证明数列 $\{x_n\}$ 收敛，并求其极限。
+\origsolution
+由
+$x_{n+1}=(x_n^2+2021)/(2(x_n+1))$ 得 $x_n>0$。
+设 $y_n=x_n+1$，则
+\[
+ y_1=2022,\qquad
+ y_{n+1}=\frac{y_n}{2}+\frac{1011}{y_n}.
+\]
+由算术--几何平均不等式，
+\[
+ y_{n+1}\ge2\sqrt{\frac{1011}{2}}=\sqrt{2022}.
+\]
+故从 $n=2$ 起
+\[
+ \frac{y_{n+1}}{y_n}
+ =\frac12+\frac{1011}{y_n^2}
+ \le\frac12+\frac{1011}{2022}=1,
+\]
+即 $y_n$ 单调不增且有下界，故收敛。
+令 $\lim y_n=A>0$，则
+$A=A/2+1011/A$，解得 $A=\sqrt{2022}$。
+所以
+\[
+ \boxed{\lim_{n\to\infty}x_n=\sqrt{2022}-1}.
+\]
+% SOURCE-PART chapters/07-example-1-19-to-1-23.tex 2ed143420984ccf5b2a132a1ea736c290855c08d
+% 陈仲：PDF 第26--27页；例1.19--1.23
+\subsection{利用重要极限与等价无穷小替换求极限}
+\origexample{1.19}{26}
+（精选题）设
+$x_n=\left(1-\frac1n\right)^{-n}$（$n\ge2$），
+证明 $\{x_n\}$ 单调减小，并求 $\lim_{n\to\infty}x_n$。
+\origsolution
+对 $n\ge2$，由算术--几何平均不等式，
+\[
+ \left(\frac{n-1}n\right)^n
+ \le \left[
+ \frac{1+n\frac{n-1}{n}}{n+1}\right]^{n+1}
+ =\left(\frac n{n+1}\right)^{n+1}.
+\]
+两侧取倒数得 $x_n\ge x_{n+1}$。
+令 $t=-1/n\to0$，
+\[
+ \lim_{n\to\infty}x_n
+ =\lim_{t\to0^-}(1+t)^{1/t}
+ =\boxed{\mathrm e}.
+\]
+
+\origcomment
+算术--几何平均应用于一个1和 $n$ 个
+$(n-1)/n$，对每个 $n\ge2$ 均为严格不等式，
+所以 $x_n>x_{n+1}$，包括 $n=2$ 到3的比较。
+进一步，由对数 Taylor 展开，
+$\ln x_n=1+1/(2n)+O(n^{-2})$，
+从而 $x_n=e[1+1/(2n)+O(n^{-2})]$。
+
+\origexample{1.20}{26--27}
+（浙江省 2010 年竞赛题）求
+\[
+ L=\lim_{n\to\infty}
+ \left[\sqrt n(\sqrt{n+1}-\sqrt n)+\frac12\right]^{
+ \frac{\sqrt{n+1}+\sqrt n}{\sqrt{n+1}-\sqrt n}}.
+\]
+\origsolution
+将底数写为
+\[
+ \sqrt n(\sqrt{n+1}-\sqrt n)+\frac12
+ =1+\frac{\sqrt n-\sqrt{n+1}}{2(\sqrt n+\sqrt{n+1})}.
+\]
+记
+$t_n=(\sqrt n-\sqrt{n+1})/[2(\sqrt n+\sqrt{n+1})]$，
+则 $t_n\to0^-$，而原指数等于 $-1/(2t_n)$。
+故
+\[
+ L=\lim_{n\to\infty}(1+t_n)^{-1/(2t_n)}
+ =\boxed{\mathrm e^{-1/2}=\frac1{\sqrt{\mathrm e}}}.
+\]
+
+\origexample{1.21}{27}
+（东南大学 2021 年竞赛题）设 $n$ 为正整数，求
+\[
+ \lim_{x\to+\infty}
+ \left[\frac{x^n}{(x-1)(x-2)\cdots(x-n)}\right]^{2x}.
+\]
+\origsolution
+取对数并利用 $\ln(1+t)\sim t$：
+\begin{align*}
+ \ln L
+ &=\lim_{x\to+\infty}
+ 2x\sum_{k=1}^n\left[-\ln\left(1-\frac kx\right)\right]\\
+ &=2\sum_{k=1}^n k=n(n+1).
+\end{align*}
+所以 $\boxed{L=\mathrm e^{n(n+1)}}$。
+
+\origexample{1.22}{27}
+（全国 2020 年决赛题）求
+\[
+ \lim_{x\to\pi/2}
+ \frac{(1-\sqrt{\sin x})(1-\sqrt[3]{\sin x})
+ \cdots(1-\sqrt[n]{\sin x})}
+ {(1-\sin x)^{n-1}}.
+\]
+\origsolution
+令 $t=1-\sin x\to0^+$。
+对 $k=2,\dots,n$，
+\[
+ 1-\sqrt[k]{\sin x}
+ =1-(1-t)^{1/k}\sim\frac tk.
+\]
+故原极限为
+\[
+ \boxed{\frac12\cdot\frac13\cdots\frac1n=\frac1{n!}}.
+\]
+
+\origexample{1.23}{27}
+（北京市 1996 年竞赛题）已知
+\[
+ \lim_{x\to0}
+ \frac{\ln\left(1+\frac{f(x)}{\sin2x}\right)}{3^x-1}=5,
+\]
+求 $\displaystyle\lim_{x\to0}f(x)/x^2$。
+\origsolution
+令 $v(x)=\ln(1+f(x)/\sin2x)$。
+题设给出
+\[
+ \frac{v(x)}x
+ =\frac{v(x)}{3^x-1}\frac{3^x-1}{x}
+ \longrightarrow 5\ln3,
+\]
+故 $v(x)\to0$。定义连续函数
+\[
+ E(v)=\begin{cases}(e^v-1)/v,&v\ne0,\\1,&v=0.\end{cases}
+\]
+对充分靠近零的非零 $x$，原对数有定义且
+$\sin2x\ne0$，由 $f(x)=\sin2x(e^{v(x)}-1)$
+得到精确恒等式
+\[
+ \frac{f(x)}{x^2}
+ =\frac{\sin2x}{x}\frac{v(x)}x E(v(x))
+ \longrightarrow 2\cdot5\ln3\cdot1.
+\]
+因此所求极限确实存在，且
+\[
+ \boxed{\lim_{x\to0}\frac{f(x)}{x^2}=10\ln3}.
+\]
+\origcomment
+该证明无需在 $f(x)=0$ 处写未定义的等价比，
+也未预先假定待求极限存在；它合并并替代
+此前的形式等价推导与补证。
+
+% SOURCE-PART chapters/08-examples-1-24-to-1-30.tex c845f54d7c90304193cb4db40b772dcccb5fd4c3
+% 原书陈仲 2024，扫描 PDF 第28--30页，例1.24--1.30；第2次增录
+\subsection{重要极限与无穷小量（续）}
+\origexample{1.24}{28}
+（浙江省 2016 年竞赛题）设 $n$ 为正整数，求
+\[
+ \lim_{n\to\infty}
+ \frac{\ln\cos\bigl(\sqrt{n^2+1}-n\bigr)}
+ {\ln(n^2+2)-2\ln n}.
+\]
+\origsolution
+设 $t_n=\sqrt{n^2+1}-n=1/(\sqrt{n^2+1}+n)\to0$。
+利用 $\ln\cos t\sim-t^2/2$ 和 $\ln(1+u)\sim u$，
+\begin{align*}
+ L&=\lim_{n\to\infty}
+ \frac{\ln\cos t_n}{\ln(1+2/n^2)}
+ =-\frac14\lim_{n\to\infty}
+ \frac{n^2}{(\sqrt{n^2+1}+n)^2}\\
+ &=-\frac14\lim_{n\to\infty}
+ \frac{1}{(\sqrt{1+n^{-2}}+1)^2}
+ =\boxed{-\frac1{16}}.
+\end{align*}
+
+\origexample{1.25}{28}
+（全国 2013 年初赛题）求
+\[
+ \lim_{n\to\infty}\bigl(1+\sin(\pi\sqrt{1+4n^2})\bigr)^n.
+\]
+\origsolution
+由于
+\[
+ \sin(\pi\sqrt{1+4n^2})
+ =\sin\bigl(\pi(\sqrt{1+4n^2}-2n)\bigr)
+ =\sin\frac{\pi}{\sqrt{1+4n^2}+2n},
+\]
+且 $\ln(1+t)\sim t$，$\sin t\sim t$，故
+\[
+ \ln L=\lim_{n\to\infty}n
+ \ln\left(1+\sin\frac{\pi}{\sqrt{1+4n^2}+2n}\right)
+ =\lim_{n\to\infty}\frac{\pi n}{\sqrt{1+4n^2}+2n}
+ =\frac\pi4.
+\]
+所以 $\boxed{L=\mathrm e^{\pi/4}}$。
+
+\origexample{1.26}{28--29}
+（浙江省 2021 年竞赛题）已知
+\[
+ x_n=\prod_{k=1}^{n}\left(1+\frac{k}{n^2}\right),
+\]
+求 $\lim_{n\to\infty}x_n$。
+\origsolution
+取对数并使用 $\ln(1+t)=t-\frac12t^2+O(t^3)$，
+由于 $0\le k/n^2\le1/n$，余项可一致控制：
+\begin{align*}
+ \ln x_n
+ &=\sum_{k=1}^n\left(\frac{k}{n^2}
+ -\frac{k^2}{2n^4}
+ +O\left(\frac{k^3}{n^6}\right)\right)\\
+ &=\frac{n(n+1)}{2n^2}
+ -\frac{n(n+1)(2n+1)}{12n^4}
+ +O\left(\frac{n^4}{n^6}\right)
+ \longrightarrow\frac12.
+\end{align*}
+故 $\boxed{\lim x_n=\mathrm e^{1/2}=\sqrt{\mathrm e}}$。
+
+\subsection{连续性与间断点}
+\origexample{1.27}{29}
+（江苏省 2004 年竞赛题）函数 $f$ 在 $\mathbb R$ 上有定义，
+在 $x=0$ 处连续，且对所有实数 $x_1,x_2$ 满足
+$f(x_1+x_2)=f(x_1)+f(x_2)$。证明 $f$ 在 $\mathbb R$ 上处处连续。
+\origsolution
+取 $x_1=x_2=0$ 得 $f(0)=0$。
+任取 $x_0\in\mathbb R$，令 $h=x-x_0$，则
+\[
+ \lim_{x\to x_0}f(x)
+ =\lim_{h\to0}\bigl(f(x_0)+f(h)\bigr)
+ =f(x_0)+f(0)=f(x_0).
+\]
+故 $f$ 在任意 $x_0$ 处连续。
+
+\origexample{1.28}{29}
+（精选题）设 $f:\mathbb R\to\mathbb R$ 满足
+$f(x^2)=f(x)$，且在 $x=0$ 和 $x=1$ 连续。
+证明 $f$ 是常数函数。
+\origsolution
+任取 $x>0$，反复使用关系式得
+\[
+ f(x)=f(x^{1/2})=f(x^{1/4})=\cdots
+ =f\bigl(x^{1/2^n}\bigr).
+\]
+因 $x^{1/2^n}\to1$ 且 $f$ 在 $1$ 连续，故 $f(x)=f(1)$。
+对 $x<0$，有
+\[
+ f(x)=f(x^2)=f(|x|)=f(1).
+\]
+再由 $f$ 在 $0$ 连续及正数一侧的结论，
+$f(0)=\lim_{x\to0^+}f(x)=f(1)$。
+所以 $f(x)\equiv f(1)$。
+
+\origexample{1.29}{30}
+（北京市 1992 年竞赛题）设 $f$ 在 $(0,1)$ 上有定义，
+函数 $\mathrm e^x f(x)$ 和函数 $\mathrm e^{-f(x)}$
+在 $(0,1)$ 上均严格单调递增。证明 $f$ 在 $(0,1)$ 内连续。
+\origsolution
+由于 $\mathrm e^{-f(x)}$ 严格递增，$f$ 严格递减。
+任取 $0<s<x_0<t<1$，有
+$f(t)\le f(x_0)\le f(s)$。
+又 $\mathrm e^x f(x)$ 严格递增，因此
+\[
+ \mathrm e^s f(s)\le \mathrm e^{x_0} f(x_0)
+ \le \mathrm e^t f(t),
+\]
+即
+\[
+ f(x_0)\le f(s)\le \mathrm e^{x_0-s}f(x_0),\qquad
+ \mathrm e^{x_0-t}f(x_0)\le f(t)\le f(x_0).
+\]
+令 $s\to x_0^-$、$t\to x_0^+$，由夹逼定理两侧极限均为
+$f(x_0)$，故 $f$ 在 $x_0$ 连续。由 $x_0$ 的任意性得证。
+
+\origcomment
+事实上对 $0<s<t<1$，
+严格递减性和 $e^xf(x)$ 严格递增性给
+$f(t)<f(s)<e^{t-s}f(t)$，因此 $f(t)>0$。
+每个内点都可如此选取左邻点，故 $f$ 处处正。
+在任意紧子区间 $[\alpha,\beta]\subset(0,1)$，
+\[
+ 0\le f(s)-f(t)\le
+ (e^{t-s}-1)f(t)
+ \le e^{\beta-\alpha}f(\alpha)(t-s).
+\]
+故不仅连续，而且局部 Lipschitz 连续。
+若原题的增加仅指非减，则同样推出 $f\ge0$
+和上述非严格估计。
+
+\origcomment
+事实上局部 Lipschitz 还可加强为全局 Lipschitz。
+固定 $t_0\in(0,1)$。当 $x<t_0$ 时，
+由 $e^xf(x)\le e^{t_0}f(t_0)$ 得
+$f(x)\le e^{t_0}f(t_0)$；当 $x\ge t_0$ 时，
+由单调性得 $f(x)\le f(t_0)$。
+因此 $M=\sup_{(0,1)}f<\infty$。
+对任意 $0<s<t<1$，由指数加权单调性有
+$f(t)\ge e^{s-t}f(s)$，故
+\[
+ 0\le f(s)-f(t)\le f(s)(1-e^{-(t-s)})
+ \le M(t-s).
+\]
+从而 $f$ 在整个开区间上 Lipschitz 连续，
+且有唯一连续延拓到 $[0,1]$，延拓仍满足同一
+Lipschitz 界及两种非严格单调性。
+这里并未声称端点导数一定存在。
+
+\origexample{1.30}{30}
+（江苏省 2022 年竞赛题）设 $x=1$ 与 $x=\mathrm e$ 分别为
+\[
+ f(x)=\frac{\mathrm e^{2x}+b}{(x-a)(x^2+b)}
+\]
+的第一类、第二类间断点，求常数 $a,b$。
+\origsolution
+由 $x=1$ 是第一类间断点，分母必在 $x=1$ 为零：
+$(1-a)(1+b)=0$。若 $b=-1$，则分子在 $x=1$ 为
+$\mathrm e^2-1\ne0$，该点为第二类间断点，不合题意。
+故 $a=1$。为了 $x=1$ 的极限有限，需
+$\mathrm e^2+b=0$，即 $b=-\mathrm e^2$。
+此时
+\[
+ \lim_{x\to1}f(x)
+ =\lim_{x\to1}
+ \frac{\mathrm e^{2x}-\mathrm e^2}
+ {(x-1)(x^2-\mathrm e^2)}
+ =\frac{2\mathrm e^2}{1-\mathrm e^2},
+\]
+而在 $x=\mathrm e$ 处分母为零、分子不为零，
+为无穷间断点，符合题意。因此
+$\boxed{a=1,\quad b=-\mathrm e^2}$。
+% SOURCE-PART chapters/09-examples-1-31-to-1-35.tex f90005aafaf75ac1053af8f90308e5fa501cb8d7
+% 陈仲 2024，扫描 PDF 第 31—34 页，原书例 1.31—1.35
+% 证明作 LaTeX 结构化整理；保留公式条件及原始例号。
+\subsection{零点定理与介值定理的应用}
+\origexample{1.31}{31}
+（北京市 1994 年竞赛题）设
+\[
+ f_n(x)=x+x^2+\cdots+x^n\qquad(n=2,3,\ldots).
+\]
+（1）证明方程 $f_n(x)=1$ 在 $[0,+\infty)$ 上恰有一个实根 $x_n$；
+（2）求 $\lim_{n\to\infty}x_n$。
+\origsolution
+$f_n$ 在 $[0,1]$ 连续、严格递增，且
+$f_n(0)=0$、$f_n(1)=n>1$，故唯一根 $x_n\in(0,1)$。
+又 $f_{n+1}(x_n)=1+x_n^{n+1}>1$，
+故 $x_{n+1}<x_n$。
+数列正且单调减少，因此收敛，设极限为 $A$。
+由 $0<x_n\le x_2<1$，有
+$0<x_n^n\le x_2^n\to0$。
+应用有限几何级数公式，
+\[
+ 1=f_n(x_n)=\frac{x_n(1-x_n^n)}{1-x_n}.
+\]
+取极限得 $1=A/(1-A)$，
+从而 $\boxed{\lim_{n\to\infty}x_n=\frac12}$。
+
+\origcomment
+唯一性在整个非负半轴成立，因为每个
+$x^k$ 在该半轴非减且一次项严格递增。
+几何和恒等式还给 $2x_n-1=x_n^{n+1}>0$，
+故 $0<x_n-1/2\le x_2^{n+1}/2$。
+设 $\delta_n=x_n-1/2$，则
+$(n+1)\ln(1+2\delta_n)\to0$，因此
+\[
+ 2^{n+2}(x_n-1/2)=(1+2\delta_n)^{n+1}\to1.
+\]
+这给出根趋近 $1/2$ 的精确一阶误差。
+
+\origexample{1.32}{31--32}
+（同济大学 2016 年竞赛题）设函数
+\[
+ f_n(x)=\mathrm e^{nx}+x-\mathrm e^n,\quad n=1,2,\ldots.
+\]
+（1）证明方程 $f_n(x)=0$ 在 $(0,1)$ 内恰有一个根 $r_n$；
+（2）证明 $\lim r_n$ 存在；（3）求该极限。
+\origsolution
+$f'_n(x)=n\mathrm e^{nx}+1>0$；
+$f_n(0)=1-\mathrm e^n<0$ 且 $f_n(1)=1>0$，
+故 $r_n\in(0,1)$ 唯一。
+由 $f_n(r_n)=0$ 得 $\mathrm e^{nr_n}=\mathrm e^n-r_n$，
+从而
+\begin{align*}
+ f_{n+1}(r_n)
+ &=\mathrm e^{(n+1)r_n}+r_n-\mathrm e^{n+1}\\
+ &=\mathrm e^n(\mathrm e^{r_n}-\mathrm e)
+   -r_n(\mathrm e^{r_n}-1)<0.
+\end{align*}
+因此 $r_n<r_{n+1}<1$，故极限存在。
+又
+\[
+ r_n=\frac1n\ln(\mathrm e^n-r_n),\qquad
+ \frac1n\ln(\mathrm e^n-1)<r_n<1.
+\]
+因左端趋于 $1$，夹逼得
+$\boxed{\lim_{n\to\infty}r_n=1}$。
+
+\origcomment
+由原方程还可得到指数级误差：
+令 $\delta_n=1-r_n>0$，则
+$n\delta_n=-\ln(1-r_ne^{-n})$。
+因 $r_n\to1$，利用 $-\ln(1-u)/u\to1$，
+得 $ne^n(1-r_n)\to1$。
+所以根从左侧以 $e^{-n}/n$ 的精确阶趋于1。
+
+\origexample{1.33}{32--33}
+（江西省 2010 年竞赛题）设
+$x_0=1,\ x_{n+1}=1/(x_n^3+4)$（$n=0,1,\ldots$）。
+（1）证明数列 $\{x_n\}$ 收敛；
+（2）证明极限值 $a$ 是 $x^4+4x-1=0$ 的唯一正根。
+\origsolution
+设 $g(x)=1/(x^3+4)$，则 $g([0,1])\subset[0,1]$，
+而在 $[0,1]$ 上
+\[
+ |g'(x)|=\frac{3x^2}{(x^3+4)^2}\le\frac3{16}<1.
+\]
+故对任意 $m,n$ 及递推相邻项，有
+$|x_{n+1}-x_n|\le(3/16)^n|x_1-x_0|$。
+进而当 $p\ge1$ 时
+\[
+ |x_{n+p}-x_n|\le
+ \frac{(3/16)^n}{1-3/16}|x_1-x_0|\to0,
+\]
+说明 $\{x_n\}$ 为柯西列，极限存在。
+设 $\lim x_n=a$，则 $a=g(a)$，即
+$a^4+4a-1=0$。函数 $h(x)=x^4+4x-1$
+在 $x\ge0$ 上严格递增、$h(0)=-1$、$h(1)=4$，
+故有且仅有一个正根，即极限 $a$。
+\origcomment
+此处采用与原书交错单调性证明等价的压缩映射论证，
+并未将新证明冒充为逐字原文。
+
+\origexample{1.34}{33}
+（全国 2018 年决赛题）设 $f$ 在 $(0,1)$ 内连续。
+给定两对各自互异的点 $x_1,x_2$ 和 $x_3,x_4$，且
+\[
+ \alpha=\frac{f(x_1)-f(x_2)}{x_1-x_2}
+ <\beta=\frac{f(x_3)-f(x_4)}{x_3-x_4}.
+\]
+证明：任取 $\lambda\in(\alpha,\beta)$，
+存在互异的 $x_5,x_6\in(0,1)$ 使
+\[
+ \lambda=\frac{f(x_5)-f(x_6)}{x_5-x_6}.
+\]
+\origsolution
+不妨在每对内部交换点，使 $x_1<x_2$、$x_3<x_4$。
+定义
+\[
+ u(t)=(1-t)x_1+tx_3,\quad
+ v(t)=(1-t)x_2+tx_4,\quad 0\le t\le1.
+\]
+因为 $u(t)-v(t)=(1-t)(x_1-x_2)+t(x_3-x_4)<0$，
+故
+\[
+ F(t)=\frac{f(u(t))-f(v(t))}{u(t)-v(t)}
+\]
+在 $[0,1]$ 连续，且 $F(0)=\alpha,\ F(1)=\beta$。
+由介值定理存在 $t_0\in(0,1)$ 使 $F(t_0)=\lambda$；
+取 $x_5=u(t_0)$、$x_6=v(t_0)$ 即得。
+
+\origexample{1.35}{33--34}
+（同济大学 2012 年竞赛题）设函数 $f$ 在 $[a,b]$ 连续，
+$0<\lambda<1$。证明 $f$ 在 $[a,b]$ 有零点的充要条件是：
+\[
+ \forall x_1\in[a,b],\ \exists x_2\in[a,b]:
+ f(x_2)=\lambda f(x_1).
+\]
+\origsolution
+（必要性）设 $f(z)=0$。任取 $x_1$，值
+$\lambda f(x_1)$ 介于 $0$ 与 $f(x_1)$ 之间，
+沿闭区间中 $z,x_1$ 间由介值定理取到它，故存在 $x_2$。
+（充分性）由最大值定理，
+记 $M=\max_{[a,b]} f$、$m=\min_{[a,b]} f$。
+假若 $m>0$，则由假设取到 $\lambda m<m$，
+矛盾；假若 $M<0$，则由假设取到 $\lambda M>M$，
+亦矛盾。因此 $m\le0\le M$，由介值定理
+知 $f$ 在 $[a,b]$ 上有零点。
+% SOURCE-PART chapters/10-exercises-01-with-printed-answers.tex 3fa3fafb988aed5107dd940b48b8483421649e19
+% 陈仲2024：练习题一 PDF扫描第34–35页；原书答案PDF第360页。
+% 原题和原书简答分层：本文件未声称每题都有原书完整证明。
+\section*{练习题一}
+\addcontentsline{toc}{section}{练习题一}
+\noindent{\footnotesize 题目来源：原扫描 PDF 第 34--35 页；答案：第 360 页。}
+
+\begin{enumerate}
+\item 已知 $f(x)$ 在 $(a,b)$ 内连续，且 $f(a^+)$ 和 $f(b^-)$ 均存在，
+则 $f(x)$ 在 $(a,b)$ 内（\quad）。
+A.\ 有最大值 \quad B.\ 有最小值 \quad C.\ 有界 \quad D.\ 无界。
+
+\item 设 $z=x-y+f(x+y)$，当 $x=0$ 时 $z=y^3$，
+求 $f(x)$ 和 $z(x,y)$。
+
+\item 设函数 $f(x)$ 满足
+\[
+ \sin f(x)-\frac13\sin f\!\left(\frac x3\right)=x,
+\]
+求 $f(x)$。
+
+\item 求
+$\displaystyle\lim_{n\to\infty}
+ \left(\frac12+\frac3{2^2}+\frac5{2^3}
+ +\cdots+\frac{2n-1}{2^n}\right)$。
+
+\item 求
+$\displaystyle\lim_{n\to\infty}
+ \left(\frac{1^2}{n^3+1^2}+\frac{2^2}{n^3+2^2}
+ +\cdots+\frac{n^2}{n^3+n^2}\right)$。
+
+\item 设
+$\displaystyle x_n=\sum_{k=1}^{n}\frac{k}{(k+1)!}$，
+求 $\lim_{n\to\infty}x_n$。
+
+\item 设
+$\displaystyle\lim_{x\to+\infty}
+ \left(\sqrt[3]{1+x^2+x^3}-ax-b\right)=0$，
+求 $a,b$。
+
+\item 求下列极限：
+\begin{enumerate}
+ \item $\displaystyle \lim_{x\to+\infty}
+  \left(\cos\sqrt{x+1}-\cos\sqrt x\right)$；
+ \item $\displaystyle \lim_{x\to+\infty}
+  \left(\sin\frac1x+\cos\frac1x\right)^x$；
+ \item $\displaystyle \lim_{x\to0}
+  \frac{e^x-e^{\sin x}}{(x+x^2)\ln(1+x)\arcsin x}$；
+ \item $\displaystyle \lim_{x\to-3}
+  \frac{(x^2-9)\ln(4+x)}{\arctan^2(x+3)}$；
+ \item $\displaystyle \lim_{x\to0}
+  \frac{x-\sin x+\ln(1+x^3)}{\tan^3x}$；
+ \item $\displaystyle \lim_{x\to0}
+  \frac{(1+x)^{1/x}-e}{x}$；
+ \item $\displaystyle \lim_{x\to0}
+  (\cos\pi x)^{1/x^2}$；
+ \item $\displaystyle \lim_{x\to-\infty}
+  x(\sqrt{x^2+100}+x)$；
+ \item $\displaystyle \lim_{n\to\infty}
+  \bigl(\sqrt{1+2+\cdots+n}-\sqrt{1+2+\cdots+(n-1)}\bigr)$；
+ \item $\displaystyle \lim_{x\to-\infty}
+  \frac{\sqrt{4x^2+x-1}+x+1}{\sqrt{x^2+\sin x}}$；
+ \item $\displaystyle \lim_{x\to0}
+  x\left\lfloor\frac1x\right\rfloor$；
+ \item $\displaystyle \lim_{n\to\infty}
+  \sum_{k=1}^{n}\frac1{k(k+1)(k+2)}$；
+ \item $\displaystyle \lim_{n\to\infty}
+  \left|\sin\!\left(\pi\sqrt{n^2+n}\right)\right|$。
+\end{enumerate}
+
+\item 设 $f(x)$ 是 $x$ 的三次多项式，且
+\[
+ \lim_{x\to2a}\frac{f(x)}{x-2a}=1,\qquad
+ \lim_{x\to4a}\frac{f(x)}{x-4a}=1,\qquad (a\ne0).
+\]
+求 $\displaystyle\lim_{x\to3a}\frac{f(x)}{x-3a}$。
+
+\item 求正整数 $n$，使
+$n<6(1-1.001^{-1000})<n+1$。
+
+\item 设 $x_1=1$，
+$\displaystyle x_n=1+\frac{x_{n-1}}{1+x_{n-1}}$
+（$n\ge2$）。证明 $\{x_n\}$ 收敛并求极限。
+
+\item 设 $x_1=1$，
+$x_{n+1}+\sqrt{1-x_n}=0$（$n\ge1$）。
+证明 $\{x_n\}$ 收敛并求极限。
+
+\item 求
+$\displaystyle f(x)=\lim_{n\to\infty}
+ \sqrt[n]{1+2^n+x^n}$（$x>0$）的表达式。
+
+\item 求函数
+$\displaystyle f(x)=\frac{x}{|1-x|}\ln|x|$
+的间断点，并判别其类型。
+
+\item 设
+$\displaystyle f(x)=\frac{e^x-b}{(x-a)(x-b)}$
+有可去间断点 $x=1$，求 $a,b$。
+
+\item 设
+$\displaystyle f(x)=\lim_{n\to\infty}
+ \frac{x^{2n-1}+ax^2+bx}{x^{2n}+1}$
+为连续函数，试确定 $a,b$。
+
+\item 讨论
+$\displaystyle f(x)=\lim_{n\to\infty}\arctan(1+x^n)$
+的定义域、连续性；若有间断点，指出其类型。
+
+\item 证明方程 $x-2\sin x=0$ 在 $(\pi/2,\pi)$ 内恰有一个实根。
+
+\item 证明方程 $\ln x=ax+b$ 至多有两个实根
+（$a,b$ 为常数，$a>0$）。
+
+\item 证明方程 $e^x=\dfrac e2\,x^2$ 恰有一个实根。
+
+\item 证明方程 $2^x=1+x^2$ 恰有三个实根。
+
+\item 若 $f$ 在闭区间 $[a,b]$ 连续且 $f(a)=f(b)$，证明
+存在 $\xi\in(a,b)$ 使
+\[
+ f(\xi)=f\left(\xi+\frac{b-a}{2}\right).
+\]
+
+\item 已知
+\[
+ f_n(x)=\binom n1\cos x-\binom n2\cos^2x+
+ \cdots+(-1)^{n-1}\binom nn\cos^nx,
+\]
+证明：（1）对任何正整数 $n$，
+$f_n(x)=\frac12$ 在 $(0,\pi/2)$ 内只有一根；
+（2）若该根为 $x_n$，则 $\lim x_n=\pi/2$。
+\end{enumerate}
+
+\section*{练习题一：原书答案与提示}
+\addcontentsline{toc}{section}{练习题一：原书答案与提示}
+\noindent{\footnotesize 原书扫描 PDF 第 360 页，原书印刷页 350；
+此处是答案页的可编辑 LaTeX 转写，与新增推导分开。}
+\begin{enumerate}
+\item C。
+\item $\displaystyle f(x)=x+x^3,\quad z(x,y)=2x+(x+y)^3$。
+\item 原书给出
+\[
+ f(x)=2k\pi+\arcsin\frac{9x}{8},\quad k\in\mathbb Z,
+ \qquad\text{或}\qquad
+ f(x)=(2k+1)\pi-\arcsin\frac{9x}{8}.
+\]
+\noindent\textbf{校核提示：}实值解至少需
+$|x|\le 8/9$；若题意要求在整个 $\mathbb R$ 上成立，
+则原方程无全局实值解，须核实原书省略的定义域条件。
+\item $3$。
+\item $\displaystyle\frac13$。
+\item $1$。
+\item $\displaystyle a=1,\ b=\frac13$。
+\item 依次为
+\[
+ \text{(1) }0,\quad
+ \text{(2) }e,\quad
+ \text{(3) }\frac16,\quad
+ \text{(4) }-6,\quad
+ \text{(5) }\frac76,\quad
+ \text{(6) }-\frac e2,\quad
+ \text{(7) }e^{-\pi^2/2},
+\]
+\[
+ \text{(8) }-50,\quad
+ \text{(9) }\frac{\sqrt2}2,\quad
+ \text{(10) }1,\quad
+ \text{(11) }1,\quad
+ \text{(12) }\frac14,\quad
+ \text{(13) }1.
+\]
+\item $\displaystyle-\frac12$。
+\item $n=3$。
+\item $\displaystyle\frac{1+\sqrt5}{2}$。
+\item $\displaystyle-\frac{1+\sqrt5}{2}$。
+\item $\displaystyle f(x)=\begin{cases}
+ 2,&0<x<2,\\x,&x\ge2.
+ \end{cases}$
+\item $x=0$ 可去，$x=1$ 跳跃型。
+\item $a=1,\ b=e$。
+\item $a=0,\ b=1$。
+\item 定义域 $(-1,+\infty)$，
+$x\ne1$ 时连续；$x=1$ 为第一类（跳跃型）间断点。
+\item 提示：零点定理与函数单调性。
+\item 提示：零点定理；$\ln x-ax-b$ 的导数仅有一个零点。
+\item 提示：零点定理与函数单调性。
+\item 提示：令 $F(x)=2^x-x^2-1$，由
+$F(0)=F(1)=0$、$F(4)=-1$、$F(5)=6$，
+零点定理保证至少三个零点；反证法与导数说明至多三个。
+\item 提示：设
+$\displaystyle F(x)=f\left(x+\frac{b-a}{2}\right)-f(x)$，
+$x\in[a,(a+b)/2]$，应用零点定理。
+\item 提示：
+$f_n(x)=1-(1-\cos x)^n$，应用介值定理。
+\end{enumerate}
+% SOURCE-PART chapters/10-exercises-1-selected.tex f27bf5ad2530845136d9ed2ff72c6d1005efcd38
+% 陈仲《高等数学竞赛题解析教程》扫描PDF第34--35页；
+% 专题1练习题中已复核的题号：4、5、6、11、13、18、21。
+% 本文解答为数字化整理时独立校核的解析，并非宣称逐字复制原书答案。
+\section{练习题一：七道习题的补充详解}
+\noindent{\small\textit{本节与前面的练习题目编号对应，
+仅新增独立推导，不另计为新的习题条目。}}\par
+\subsection*{练习4（扫描PDF第34页）}
+求
+\[
+ \lim_{n\to\infty}\left(\frac12+\frac3{2^2}+
+ \frac5{2^3}+\cdots+\frac{2n-1}{2^n}\right).
+\]
+\noindent\textbf{解答}\quad
+令 $S_n=\sum_{k=1}^n(2k-1)/2^k$。
+由级数求和公式
+$\sum_{k=1}^\infty kx^k=x/(1-x)^2$（$|x|<1$）得到
+\[
+ \lim_{n\to\infty}S_n
+ =2\sum_{k=1}^\infty\frac{k}{2^k}
+ -\sum_{k=1}^\infty\frac1{2^k}
+ =2\cdot2-1=\boxed3.
+\]
+
+\subsection*{练习5（扫描PDF第34页）}
+求
+\[
+ \lim_{n\to\infty}\left(
+ \frac{1^2}{n^3+1^2}+\frac{2^2}{n^3+2^2}
+ +\cdots+\frac{n^2}{n^3+n^2}\right).
+\]
+\noindent\textbf{解答}\quad
+对于 $1\le k\le n$，
+\[
+ \frac{k^2}{n^3+n^2}\le
+ \frac{k^2}{n^3+k^2}\le \frac{k^2}{n^3}.
+\]
+从而
+\[
+ \frac{n(n+1)(2n+1)}{6(n^3+n^2)}
+ \le S_n\le
+ \frac{n(n+1)(2n+1)}{6n^3}.
+\]
+两端都趋于 $1/3$，故 $\boxed{\lim S_n=1/3}$。
+
+\subsection*{练习6（扫描PDF第34页）}
+设 $x_n=\sum_{k=1}^n\frac{k}{(k+1)!}$，求 $\lim x_n$。
+\noindent\textbf{解答}\quad
+由
+\[
+ \frac{k}{(k+1)!}=\frac1{k!}-\frac1{(k+1)!},
+\]
+可得望远镜和
+\[
+ x_n=1-\frac1{(n+1)!}\longrightarrow\boxed1.
+\]
+
+\subsection*{练习11（扫描PDF第35页）}
+设 $x_1=1$，且
+\[
+ x_n=1+\frac{x_{n-1}}{1+x_{n-1}}\quad(n\ge2).
+\]
+证明数列 $\{x_n\}$ 收敛，并求极限。
+\noindent\textbf{解答}\quad
+由于 $x_n\ge1$，
+令 $g(x)=1+x/(1+x)$，则在 $x\ge1$ 上
+$|g'(x)|=1/(1+x)^2\le1/4$。
+对不动点
+$L=(1+\sqrt5)/2>1$，满足 $L=g(L)$，所以
+\[
+ |x_n-L|\le\frac14|x_{n-1}-L|
+ \le4^{1-n}|x_1-L|\longrightarrow0.
+\]
+故 $\boxed{\lim x_n=(1+\sqrt5)/2}$。
+
+\subsection*{练习13（扫描PDF第35页）}
+求
+\[
+ f(x)=\lim_{n\to\infty}\sqrt[n]{1+2^n+x^n},
+ \qquad x>0
+\]
+的表达式。
+\noindent\textbf{解答}\quad
+记 $M=\max\{1,2,x\}=\max\{2,x\}$，则
+\[
+ M^n\le 1+2^n+x^n\le3M^n.
+\]
+取 $n$ 次方根，
+$M\le(1+2^n+x^n)^{1/n}\le3^{1/n}M$，
+夹逼得
+\[
+ \boxed{f(x)=\max\{2,x\}=
+ \begin{cases}2,&0<x\le2,\\x,&x>2.\end{cases}}
+\]
+
+\subsection*{练习18（扫描PDF第35页）}
+证明方程 $x-2\sin x=0$ 在 $(\pi/2,\pi)$ 内恰有一个实根。
+\noindent\textbf{解答}\quad
+令 $g(x)=x-2\sin x$，
+则 $g(\pi/2)=\pi/2-2<0$，$g(\pi)=\pi>0$。
+因连续性，至少存在一个根；又
+$g'(x)=1-2\cos x>1$（$\pi/2<x<\pi$），
+故 $g$ 严格递增，根唯一。
+
+\subsection*{练习21（扫描PDF第35页）}
+证明方程 $2^x=1+x^2$ 恰有三个实根。
+\noindent\textbf{解答}\quad
+令 $h(x)=2^x-1-x^2$，则
+$h(0)=0$、$h(1)=0$，且
+$h(4)=16-17<0$、$h(5)=32-26>0$，
+由连续性知在 $(4,5)$ 另有一个根。
+而
+\[
+ h''(x)=(\ln2)^2\,2^x-2
+\]
+严格递增，且在 $\mathbb R$ 上恰有一个零点。
+若 $h$ 存在四个不同的实根，则由罗尔定理，
+$h'$ 至少有三个不同零点，进而 $h''$ 至少有两个
+不同零点，矛盾。因此恰有三个根。
+% SOURCE-PART chapters/58-topic1-worked-exercises-completion.tex 4aa504e2c2a5ed58e871482ee8094a5905d20ee7
+% 陈仲《高等数学竞赛题解析教程》（2024）专题一章末练习补充详解。
+% 原题题面与书后简答已有10-exercises-01-with-printed-answers.tex；
+% 4、5、6、11、13、18、21先前已在10-exercises-1-selected.tex有详解。
+% 这批新增的是原有题号中其余16道的独立解答，均不重复计为新教材题号。
+\section{练习题一：其余16道的详细解析}
+\providecommand{\chenOneWorked}[1]{\par\medskip\noindent\textbf{练习~#1（补充详解）}\par\smallskip}
+
+\chenOneWorked{1}
+设 $L_a=\lim_{x\to a^+}f(x)$、
+$L_b=\lim_{x\to b^-}f(x)$，两者为有限值。
+定义 $\widetilde f(a)=L_a$、
+$\widetilde f(b)=L_b$，内部令 $\widetilde f=f$。
+则 $\widetilde f$ 在紧区间 $[a,b]$ 连续，
+由有界性定理，$\widetilde f$ 有界，
+故原来定义于 $(a,b)$ 的 $f$ 有界。
+但原函数在开区间上未必取得最大值或最小值。
+因此 $\boxed{\text{选 C}}$。
+
+\chenOneWorked{2}
+由 $x=0$ 的约束，任取实数 $y$ 有
+$-y+f(y)=y^3$，所以 $f(y)=y+y^3$。
+代回函数表达式，
+\[
+ z=x-y+(x+y)+(x+y)^3=2x+(x+y)^3.
+\]
+故
+$\boxed{f(t)=t+t^3,\qquad z=2x+(x+y)^3}$。
+
+\chenOneWorked{3}
+令 $g(x)=\sin f(x)$，则
+$g(x)-\frac13g(x/3)=x$，并且 $|g(x)|\le1$。
+逐次迭代 $N$ 次，
+\[
+ g(x)=x\sum_{j=0}^{N-1}9^{-j}
+       +3^{-N}g(x/3^N).
+\]
+由于余项绝对值不超过 $3^{-N}$，
+令 $N\to\infty$ 得唯一可能的有界解
+\[
+ \boxed{\sin f(x)=\frac98x}.
+\]
+因此实值解的自变量必须满足 $|x|\le8/9$。
+在此范围内，各点可选择反正弦的不同整数周期支；
+若额外要求连续性，则分支须满足相应拼接条件。
+\origcomment
+若题设在整个 $\mathbb R$ 上逐点成立，则由
+$|\sin f(x)|\le1$ 可知全局实值解不存在；
+原书所列反正弦公式不能忽略 $|x|\le8/9$
+这一必要范围。本题的结果须按实际定义域理解。
+
+\origcomment
+若定义域为 $[-8/9,8/9]$ 且仅要求实值解，
+则可任取整数值函数 $k(x)$，写成
+$f(x)=k(x)\pi+(-1)^{k(x)}\arcsin(9x/8)$。
+反向代入即验证原方程。
+若另要求在整个闭区间连续，则在开区间内
+各反正弦支彼此不相交，连续性迫使支号固定；
+端点值由连续延拓确定。
+因此在这一口径下恰为固定整数 $k$ 的各支。
+
+\chenOneWorked{7}
+对 $x\to+\infty$，
+\[
+ (1+x^2+x^3)^{1/3}
+ =x\left(1+\frac1x+\frac1{x^3}\right)^{1/3}
+ =x+\frac13+O(x^{-1}).
+\]
+若 $(1+x^2+x^3)^{1/3}-ax-b\to0$，
+先比较一次主项必须 $a=1$，
+再比较常数项必须 $b=1/3$。
+故 $\boxed{a=1,\ b=1/3}$。
+
+\chenOneWorked{8}
+本题共有13个独立小问，以下依题面次序计算。
+
+（1）由余弦的 Lipschitz 性，
+\[
+ |\cos\sqrt{x+1}-\cos\sqrt x|
+ \le\sqrt{x+1}-\sqrt x\to0.
+\]
+答案 $\boxed0$。
+
+（2）令 $t=1/x\to0^+$，
+$\ln(\sin t+\cos t)=t+O(t^2)$，
+所以原表达式对数趋于1，极限 $\boxed e$。
+
+（3）由
+$x-\sin x\sim x^3/6$ 及指数函数的中值定理，
+\[
+ e^x-e^{\sin x}\sim x-\sin x\sim x^3/6.
+\]
+分母
+$(x+x^2)\ln(1+x)\arcsin x\sim x^3$，
+故极限 $\boxed{1/6}$。
+
+（4）置 $h=x+3\to0$，
+\[
+ \frac{(x^2-9)\ln(4+x)}{\arctan^2(x+3)}
+ =(x-3)\,\frac{h\ln(1+h)}{\arctan^2h}
+ \to\boxed{-6}.
+\]
+
+（5）$x-\sin x\sim x^3/6$，
+$\ln(1+x^3)\sim x^3$，$\tan^3x\sim x^3$，
+因此极限 $\boxed{7/6}$。
+
+（6）取对数展开
+\[
+ (1+x)^{1/x}
+ =e\exp\left(-\frac x2+O(x^2)\right)
+ =e-\frac e2x+O(x^2).
+\]
+故差商极限 $\boxed{-e/2}$。
+
+（7）利用
+$\ln\cos(\pi x)=-\pi^2x^2/2+O(x^4)$，
+原幂式取对数后趋于 $-\pi^2/2$；
+极限 $\boxed{e^{-\pi^2/2}}$。
+
+（8）当 $x\to-\infty$，
+\[
+ x(\sqrt{x^2+100}+x)
+ =\frac{100x}{\sqrt{x^2+100}-x}
+ \longrightarrow\boxed{-50},
+\]
+因为分母除以 $x<0$ 趋于 $-2$。
+
+（9）设 $A_n=n(n+1)/2$、
+$B_n=n(n-1)/2$，则
+\[
+ \sqrt{A_n}-\sqrt{B_n}
+ =\frac n{\sqrt{A_n}+\sqrt{B_n}}
+ \longrightarrow\boxed{\frac1{\sqrt2}}.
+\]
+
+（10）除以 $|x|=-x$，有
+\[
+ \frac{\sqrt{4x^2+x-1}+x+1}{\sqrt{x^2+\sin x}}
+ =\frac{\sqrt{4+1/x-1/x^2}-1-1/x}
+ {\sqrt{1+\sin x/x^2}}
+ \longrightarrow\boxed1.
+\]
+
+（11）设 $t=1/x$。
+由 $t-1<\lfloor t\rfloor\le t$
+可知当 $x>0$ 时
+$1-x<x\lfloor1/x\rfloor\le1$；
+当 $x<0$ 时
+$1\le x\lfloor1/x\rfloor<1-x$。
+故双侧极限 $\boxed1$。
+
+（12）利用
+\[
+ \frac1{k(k+1)(k+2)}
+ =\frac12\left[\frac1{k(k+1)}
+              -\frac1{(k+1)(k+2)}\right],
+\]
+求和后极限为
+$\frac12\cdot\frac12=\boxed{1/4}$。
+
+（13）
+\[
+ \sqrt{n^2+n}
+ =n+\frac12+O(n^{-1}),
+\]
+故 $\sin(\pi\sqrt{n^2+n})
+=(-1)^n\sin(\pi/2+O(n^{-1}))$，
+其绝对值趋于 $\boxed1$。
+
+\chenOneWorked{9}
+两处给出的差商极限为1，意味着三次多项式
+在 $2a,4a$ 都取零值，且 $f'(2a)=f'(4a)=1$。
+写成
+\[
+ f(x)=(x-2a)(x-4a)(ux+v).
+\]
+则
+$-2a(2au+v)=1$，
+$2a(4au+v)=1$。
+解得 $u=1/(2a^2)$、$v=-3/(2a)$，从而
+\[
+ f(x)=\frac{(x-2a)(x-3a)(x-4a)}{2a^2}.
+\]
+由于 $a\ne0$，
+\[
+ \boxed{\lim_{x\to3a}\frac{f(x)}{x-3a}
+       =\frac{a\cdot(-a)}{2a^2}=-\frac12}.
+\]
+
+\chenOneWorked{10}
+记 $q=(1.001)^{-1000}=(1+1/1000)^{-1000}$。
+由二项式定理，
+$(1+1/1000)^{1000}>1+1=2$，故 $q<1/2$；
+又 $\ln(1+u)<u$ 给出
+$(1+1/1000)^{1000}<e<3$，故 $q>1/3$。
+因此
+\[
+ \frac13<q<\frac12
+ \quad\Longrightarrow\quad
+ 3<6(1-q)<4.
+\]
+所求正整数为 $\boxed{n=3}$。
+
+\chenOneWorked{12}
+递推为 $x_{n+1}=h(x_n)$，
+$h(t)=-\sqrt{1-t}$，且 $x_1=1,x_2=0,x_3=-1$。
+令 $r=(-1-\sqrt5)/2<0$，则 $h(r)=r$。
+函数 $h$ 在 $(-\infty,1]$ 上严格递增，
+故从 $x_2>x_3$ 开始，递推数列严格递减。
+又 $x_2\ge r$，并且 $h$ 递增、$h(r)=r$，
+归纳得所有 $x_n\ge r$。
+于是单调有界，极限 $L$ 存在，满足
+$L=-\sqrt{1-L}$。平方得 $L^2+L-1=0$，
+由 $L\le0$ 选择负根：
+\[
+ \boxed{L=-\frac{1+\sqrt5}{2}}.
+\]
+
+\chenOneWorked{14}
+函数在 $x\ne0,1$ 时有定义。
+当 $x\to0$，
+$\displaystyle\frac{x\ln|x|}{|1-x|}\to0$，
+故 $x=0$ 是可去间断点。
+当 $x\to1$，
+\[
+ \frac{x\ln|x|}{|1-x|}
+ =\frac{x(\ln x)/(x-1)}{|1-x|/(x-1)}.
+\]
+因为 $x\ln x/(x-1)\to1$，所以左、右极限分别
+为 $-1$ 与 $1$，不相等，故 $x=1$ 为跳跃间断点。
+\[
+ \boxed{x=0\text{ 可去},\qquad x=1\text{ 跳跃}.}
+\]
+
+\chenOneWorked{15}
+要在 $x=1$ 发生可去间断，分母须含 $x-1$，
+且分子也必须在1处为零。由
+$e^1-b=0$ 得 $b=e$。
+由于 $b=e\ne1$，分母的 $x-1$ 只能来自
+$x-a$，故 $a=1$。
+此时
+$\displaystyle\frac{e^x-e}{(x-1)(x-e)}$
+在 $x=1$ 的极限为 $e/(1-e)$，确为有限值。
+所以 $\boxed{a=1,\ b=e}$。
+
+\chenOneWorked{16}
+由逐点极限，当 $|x|<1$ 时
+$f(x)=ax^2+bx$；当 $|x|>1$ 时 $f(x)=1/x$。
+要在 $x=1$ 连续，应有 $a+b=1$；
+要在 $x=-1$ 连续，应有 $a-b=-1$。
+解得 $a=0,b=1$。
+再分别代入 $x=1,-1$ 的原有限分母式，
+可知函数值也与两侧连续极限一致。
+故
+\[
+ \boxed{a=0,\quad b=1}.
+\]
+
+\chenOneWorked{17}
+对 $-1<x<1$，$x^n\to0$，
+所以 $f(x)=\arctan1=\pi/4$；
+在 $x=1$ 时 $f(1)=\arctan2$；
+在 $x>1$ 时 $x^n\to+\infty$，
+故 $f(x)=\pi/2$。
+若 $x=-1$，$1+x^n$ 在0与2间交替；
+若 $x<-1$，奇偶子列使反正切分别趋于
+$-\pi/2$、$\pi/2$，所以这两类点无极限。
+因此
+\[
+ \boxed{\operatorname{Dom}(f)=(-1,\infty),\quad
+ f(x)=\begin{cases}
+ \pi/4,&-1<x<1,\\
+ \arctan2,&x=1,\\
+ \pi/2,&x>1.
+ \end{cases}}
+\]
+唯一间断点 $x=1$，左右极限有限但不相等，
+为跳跃间断点。
+
+\chenOneWorked{19}
+令 $h(x)=\ln x-ax-b$（$x>0$）。
+则
+\[
+ h'(x)=\frac1x-a,\qquad h''(x)=-\frac1{x^2}<0.
+\]
+因为 $a>0$，$h'(x)$ 至多有一个零点 $x=1/a$。
+若 $h$ 存在三个不同正根，罗尔定理迫使 $h'$
+至少有两个不同零点，矛盾。
+故原方程最多有 $\boxed{2}$ 个实根。
+
+\origcomment
+更精确地，$h$ 在 $(0,1/a)$ 严格递增，
+在 $(1/a,\infty)$ 严格递减，两端均趋于负无穷。
+最大值为 $h(1/a)=-\ln a-1-b$。
+所以 $b<-\ln a-1$ 时有两个根；
+$b=-\ln a-1$ 时有一个根；
+$b>-\ln a-1$ 时无根。
+这给出全部参数下的根数分类。
+
+\chenOneWorked{20}
+方程 $e^x=\frac e2x^2$ 等价于
+\[
+ H(x)=x^2e^{-x}=\frac2e.
+\]
+对于 $x<0$，
+$H'(x)=e^{-x}x(2-x)<0$，
+且 $H(x)\to\infty$（$x\to-\infty$），
+$H(x)\to0$（$x\to0^-$），
+故负半轴上恰有一根。
+对于 $x>0$，$H$ 在 $x=2$ 取最大值 $4/e^2$，
+由于 $e>2$，有 $4/e^2<2/e$，不可能取到右端。
+$x=0$ 也不满足方程。
+因此全实轴上恰有 $\boxed{1}$ 个实根。
+
+\chenOneWorked{22}
+记 $h=(b-a)/2>0$，
+设 $G(x)=f(x+h)-f(x)$，
+$x\in[a,a+h]$。连续性给出
+\[
+ G(a)=f(a+h)-f(a),\qquad
+ G(a+h)=f(b)-f(a+h)=-G(a).
+\]
+若 $G(a)\ne0$，由介值定理得到
+$\xi\in(a,a+h)$ 使 $G(\xi)=0$。
+若 $G(a)=0$，则 $G(a+h)=0$，
+此时取 $\xi=a+h\in(a,b)$ 也满足。
+因此存在要求的内点 $\xi$。
+
+\chenOneWorked{23}
+二项式定理表明
+\[
+ f_n(x)=1-(1-\cos x)^n.
+\]
+在 $0<x<\pi/2$，$1-\cos x$ 从0严格增至1，
+故 $f_n(x)$ 从1严格减至0，
+恰好一次取到 $1/2$。
+该唯一零点满足
+\[
+ (1-\cos x_n)^n=\frac12
+ \quad\Longrightarrow\quad
+ \cos x_n=1-2^{-1/n}.
+\]
+因 $2^{-1/n}\to1$，$\cos x_n\to0^+$，
+且 $x_n\in(0,\pi/2)$，故
+\[
+ \boxed{\lim_{n\to\infty}x_n=\frac\pi2}.
+\]
+
+\origcomment
+还可从显式根方程得到精确速度：
+$\cos x_n=1-e^{-(\ln2)/n}\sim(\ln2)/n$。
+令 $\delta_n=\pi/2-x_n$，则 $\delta_n\to0^+$，
+且 $\sin\delta_n=\cos x_n\sim\delta_n$。
+故 $n(\pi/2-x_n)\to\ln2$。
+

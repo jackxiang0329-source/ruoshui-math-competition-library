@@ -1,0 +1,2839 @@
+% SOURCE-PART solutions/batch01.tex f51b679532662d47cc4929cf4d9976c26757c0f1
+% 非原书答案：依据录入题面独立推导的校核解答。
+\chapter{第 1 批新编校核解析}
+\solproblem{1-p11}{幂次和的极限}
+由于 \(k^k\le n^k\)（\(1\le k\le n\)），所以
+\[
+ 1\le\frac{\sum_{k=1}^n k^k}{n^n}
+ \le1+\sum_{k=1}^{n-1}\frac{n^k}{n^n}
+ =1+\sum_{j=1}^{n-1}n^{-j}
+ \le1+\frac1{n-1}\qquad(n\ge2).
+\]
+由夹逼定理，所求极限为 \(\boxed1\)。
+
+\solproblem{2-p11}{最小满足整数与指数近似}
+所给不等式等价于
+\[
+ 1+\frac ck\le q^{1/p},
+ \quad\text{即}\quad
+ k\ge\frac{c}{q^{1/p}-1}.
+\]
+所以
+\[
+ k(p)=\left\lceil\frac{c}{q^{1/p}-1}\right\rceil.
+\]
+天花板函数仅带来小于 \(1\) 的误差，
+而 \(p(q^{1/p}-1)\to\ln q\)，从而
+\[
+ \boxed{\lim_{p\to\infty}\frac{k(p)}p=\frac c{\ln q}}.
+\]
+
+\solproblem{5-p11}{Catalan 数列}
+设形式幂级数 \(A(z)=\sum_{n\ge0}a_nz^n\)。
+由递推式及 \(a_0=1\) 有
+\(A(z)=1+zA(z)^2\)。
+在 \(z=0\) 处取常数项为 \(1\) 的解：
+\[
+ A(z)=\frac{1-\sqrt{1-4z}}{2z}.
+\]
+利用二项级数展开得
+\[
+ \boxed{a_n=\frac{1}{n+1}\binom{2n}{n}}
+ \qquad(n\ge0).
+\]
+这是标准 Catalan 数。
+
+\solproblem{6-p11}{分式递推的不动点}
+首先
+\[
+ x_2=\frac1{4-3\cdot1982}=-\frac1{5942}<0,
+ \qquad x_3=\frac1{4-3x_2}\in(0,\tfrac14).
+\]
+令 \(F(x)=1/(4-3x)\)。当 \(0<x<1/3\) 时，
+\[
+ 0<F(x)<\frac13,\qquad
+ F(x)-x=\frac{(1-x)(1-3x)}{4-3x}>0.
+\]
+由 \(x_3\in(0,1/3)\) 归纳可知，\(x_n\ (n\ge3)\)
+严格递增且以 \(1/3\) 为上界，因此极限 \(L\) 存在。
+由连续性得 \(L=1/(4-3L)\)，即 \(L\in\{1,1/3\}\)；
+又 \(0<L\le1/3\)，所以
+\(\boxed{\lim_{n\to\infty}x_n=\tfrac13}\)。
+
+\solproblem{7-p11(1)}{等值嵌套平方根}
+令 \(x_1=\sqrt a\)，\(x_{n+1}=\sqrt{a+x_n}\)。
+设
+\[
+ L=\frac{1+\sqrt{1+4a}}2,
+\]
+则 \(L>0\) 且 \(L^2=a+L\)。
+由 \(a\ge1\) 知 \(x_1<L\)；若 \(x_n<L\)，则
+\(x_{n+1}<\sqrt{a+L}=L\)。
+又 \(x_2>x_1\)，且 \(t\mapsto\sqrt{a+t}\) 严格递增，
+故 \(0<x_n<x_{n+1}<L\)。
+单调有界收敛，极限满足 \(x^2=a+x\)，故
+\[
+ \boxed{\lim_{n\to\infty}x_n
+ =\frac{1+\sqrt{1+4a}}2}.
+\]
+\qcflag{仅解答原第 7 题第（1）问；第（2）问待后续复核。}
+% SOURCE-PART solutions/batch01-p012-p014.tex 885f602815522303967b2248ea89214be730afc8
+% 下编 PDF 第12--14页：独立数学论证，不假称为原书答案。
+\chapter{第1批增录题目的新编校核解析}
+\section{数列与极限}
+\solproblem{9-p12}{一阶递推与 Stolz--Cesàro 定理}
+由 \(x_1=\tfrac12\) 和
+\(x_{n+1}=x_n(1-x_n)\)，归纳知
+\(0<x_{n+1}<x_n<1\)。故 \(x_n\to L\ge0\)；
+极限方程 \(L=L(1-L)\) 得 \(L=0\)。
+于是
+\[
+\frac1{x_{n+1}}-\frac1{x_n}
+=\frac1{1-x_n}\longrightarrow1.
+\]
+将 \(1/x_n\) 看作分子、\(n\) 为分母，
+用 Stolz--Cesàro 定理得
+\(\frac1{nx_n}\to1\)，从而
+\(\boxed{nx_n\to1}\)。
+
+\solproblem{11-p12}{单调迭代的定点}
+对任意 \(x\in[a,b]\)，有
+\(a\le f(a)\le f(x)\le f(b)\le b\)，
+故所有迭代均在区间内。
+若 \(x_2\ge x_1\)，因为 \(f\) 递增，
+归纳得 \(x_{n+1}\ge x_n\)；
+若 \(x_2\le x_1\)，同理单调递减。
+两种情形均为有界单调数列，
+故极限 \(x^*\in[a,b]\) 存在。
+连续性给出
+\[
+ x^*=\lim x_{n+1}=\lim f(x_n)=f(x^*).
+\]
+
+\solproblem{13-p12}{双根号递推的极限}
+令 \(M=\max\{4,c_0,c_1\}\)，
+以及 \(0<\delta\le\min\{1,c_0,c_1\}\)。
+当 \(\delta\le x,y\le M\) 时，
+\[
+ 2\sqrt\delta\ge\delta,\qquad
+ \sqrt x+\sqrt y\le2\sqrt M\le M.
+\]
+归纳得所有 \(c_n\in[\delta,M]\)。
+记 \(l=\liminf c_n,\ u=\limsup c_n\)，则
+\(0<\delta\le l\le u\le M\)。
+由连续性与非负项 liminf/limsup 不等式，
+\[
+ l\ge2\sqrt l,\qquad u\le2\sqrt u.
+\]
+因 \(l>0\)，前者推出 \(l\ge4\)，后者推出 \(u\le4\)；
+故 \(l=u=4\)，数列收敛且
+\(\boxed{\lim c_n=4}\)。
+
+\solproblem{18-p12}{有界正整数的算术平均}
+设 \(1\le a_n\le M\)。
+由题设几何平均趋于 \(1\)，有
+\[
+ \frac1n\sum_{k=1}^n\ln a_k
+ =\ln\sqrt[n]{a_1\cdots a_n}\longrightarrow0.
+\]
+因为对 \(1\le t\le M\)，
+\(\ln t=\int_1^t u^{-1}\mathrm du\ge(t-1)/M\)，
+所以
+\[
+ 0\le\frac1n\sum_{k=1}^n(a_k-1)
+ \le\frac M n\sum_{k=1}^n\ln a_k\longrightarrow0.
+\]
+即 \(\boxed{\frac1n\sum_{k=1}^n a_k\to1}\)。
+
+\solproblem{21-p13}{两位编码反证}
+由定义对每个 \(n\) 均有
+\[
+ a_n=b_n+c_n
+ \qquad(a_n\in\{0,1,2\}).
+\]
+如果 \(\{b_n\},\{c_n\}\) 都是周期数列，
+取它们周期的最小公倍数 \(T\)，
+则 \(a_{n+T}=b_{n+T}+c_{n+T}=a_n\)；
+这与题设 \(\{a_n\}\) 非周期矛盾。
+所以至少一个编码数列非周期。
+
+\solproblem{22-p13}{对数凸性与端点最大值}
+令 \(s_k=\ln a_k\)。
+题设转化为
+\(2s_k\le s_{k-1}+s_{k+1}\)，
+即一阶差分 \(s_{k+1}-s_k\) 单调不减。
+因此 \(s_k\) 在两端点连线下方：
+\[
+ s_k\le\frac{n-k}{n-1}s_1
+ +\frac{k-1}{n-1}s_n
+ =\frac{k-1}{n-1}\ln2\le\ln2.
+\]
+故 \(a_k\le2\)，且 \(a_n=2\)，
+所以 \(\boxed{\max a_k=2}\)。
+（当 \(n=1\) 时端点条件冲突，按题意应有 \(n\ge2\)。）
+
+\solproblem{24-p13}{相互分离的开区间}
+反设数列有界，取 \(M>0\) 使 \(|x_n|\le M\)。
+考虑开区间
+\[
+ I_n=\left(x_n-\frac1{2n},\,x_n+\frac1{2n}\right).
+\]
+若 \(n<m\)，由 \(|x_n-x_m|>1/n\) 及
+\(1/(2n)+1/(2m)\le1/n\)，这些开区间两两不交。
+但 \(I_n\subset(-M-1,M+1)\)，总长度有统一上界
+\(2M+2\)。
+另一方面两两不交的前 \(N\) 个区间长度之和为
+\(\sum_{n=1}^N1/n\to+\infty\)，矛盾。
+故数列无界。
+
+\solproblem{25-p13}{两个趋于正无穷的数列}
+固定 \(n=1\)。
+由 \(a_m\to+\infty\) 与 \(b_m\to+\infty\)，
+存在同一个充分大的 \(m\)，使
+\(a_m>a_1+1\) 且 \(b_m>b_1+1\)。
+所求两个严格不等式同时成立。
+
+\solproblem{26-p13}{有界序列的二阶差分趋零}
+令 \(d_n=x_{n+1}-x_n\) 与
+\(\eta_n=\sup_{j\ge n}|d_{j+1}-d_j|\to0\)。
+由题设第二差分趋零，此上确界有限并趋零。
+设 \(|x_n|\le M\)。
+对固定正整数 \(k\)，
+\[
+ \left|d_n-\frac{x_{n+k}-x_n}{k}\right|
+ \le\frac1k\sum_{j=0}^{k-1}|d_{n+j}-d_n|
+ \le\frac{k-1}{2}\eta_n.
+\]
+于是
+\[
+ |d_n|\le\frac{2M}{k}+\frac{k-1}{2}\eta_n.
+\]
+固定 \(k\)，令 \(n\to\infty\) 得
+\(\limsup|d_n|\le2M/k\)。
+再令 \(k\to\infty\) 得 \(d_n\to0\)，
+即 \(\boxed{x_n-x_{n+1}\to0}\)。
+
+\section{一元连续函数}
+\solproblem{1-p14}{正弦函数为两个凸函数之差}
+取
+\[
+ f(x)=x^2+\sin x,\qquad g(x)=x^2.
+\]
+有 \(f''(x)=2-\sin x\ge1>0\)、
+\(g''(x)=2>0\)，故二者都是凸函数，
+且 \(f(x)-g(x)=\sin x\)，结论成立。
+
+\solproblem{2-p14}{正弦、余弦的平方恒等式}
+给定连续函数 \(f\)，令
+\[
+ g(x)=f(x)\sin x,\qquad h(x)=f(x)\cos x.
+\]
+两者均连续，且
+\[
+ g(x)\sin x+h(x)\cos x
+ =f(x)(\sin^2x+\cos^2x)=f(x).
+\]
+因此总能构造。
+
+\solproblem{3-p14}{复合函数的连续性}
+因为对所有实数 \(x\)，都有
+\(g(x)=1+\{x\}\in[1,2)\)，
+所以 \(f(g(x))\equiv1\)。
+另一方面 \(\operatorname{sgn}x\in\{-1,0,1\}\)
+总是整数，故
+\(g(f(x))=1+\operatorname{sgn}x-[\operatorname{sgn}x]\equiv1\)。
+两个复合函数均为常数函数，因此处处连续。
+
+\solproblem{4-p14}{量词顺序对应的是局部有界性}
+对给定 \(x,\varepsilon\)，题设要求存在某有限 \(\delta\)
+控制 \(B_\varepsilon(x)\cap(0,1)\) 上的函数值与 \(f(x)\) 之差。
+函数 \(f_1=\operatorname{sgn}(x-\frac12)\)、
+\(f_3=\sin(1/x)\) 均有界，因此满足此要求，
+尽管 \(f_1\) 并非通常意义下的连续函数。
+函数 \(f_2=1/x\) 不满足：任意固定 \(x\in(0,1)\)，
+取 \(\varepsilon>x\)，则 \(B_\varepsilon(x)\cap(0,1)\)
+中包含趋向 \(0^+\) 的点，\(1/y\) 无界，
+不存在有限的 \(\delta\)。
+故恰为 \(\boxed{f_1,f_3}\)。
+
+\solproblem{5-p14}{整数集上的一致连续性}
+在整数集 \(\mathbb N\) 上任意两不相等的点距离至少为 \(1\)。
+给定 \(\varepsilon>0\)，取 \(\delta=\tfrac12\)；
+若 \(|m-n|<\delta\)，则 \(m=n\)，
+自然有 \(|\sin m-\sin n|=0<\varepsilon\)。
+因此 \(f(n)=\sin n\) 在该定义域上一致连续。
+
+\solproblem{6-p14}{区间等分的平方估计}
+对任意实数 \(u<v\)，在给定条件中令
+\(x=(u+v)/2,\ h=(v-u)/2>0\)，得
+\[
+ |f(v)-f(u)|<\frac{(v-u)^2}{4}.
+\]
+把 \([a,b]\) 等分成 \(N\) 个长度为
+\((b-a)/N\) 的子区间，三角不等式给出
+\[
+ |f(b)-f(a)|
+ \le \sum_{j=1}^N|f(t_j)-f(t_{j-1})|
+ < \frac{(b-a)^2}{4N}.
+\]
+令 \(N\to\infty\) 知 \(f(b)=f(a)\)；
+任意 \(a<b\) 成立，故 \(f\) 恒定。
+
+\solproblem{8-p14}{令两个变量相同}
+取 \(a=d\)，原不等式成为
+\(0\ge\pi|f(b)-f(c)|\)。
+由于 \(b,c\) 任意，\(f(b)=f(c)\) 对所有
+实数 \(b,c\) 成立，因此 \(f\) 恒为常数。
+% SOURCE-PART solutions/batch01-p015-p020.tex 01573956110b57a356e402077de6404a7a1116e7
+% 下编 PDF 15—20页：独立推导的严格核校解析，不等于原书印刷答案。
+% 本卷每节题号重新从1开始，以下以“章节标题＋原题号”识别。
+\chapter{第1批续录：连续函数与微分法新编解析}
+\section{一元连续函数}
+\solproblem{12-p15}{连续函数的三点符号平衡}
+由题设存在 \(u,v\in\mathbb R\)，\(f(u)<0<f(v)\)。
+若 \(u<v\)，取
+\(0<t<\min\{-f(u),f(v)\}\)，并由连续性和介值定理
+从左到右依次选取
+\(a<b<c\) 满足
+\[
+ f(a)=-t,\qquad f(b)=0,\qquad f(c)=t.
+\]
+具体做法：在 \([u,v]\) 上先取达到值 \(-t\)
+的最左点 \(a\)，之后取首次达到零的点 \(b\)，
+再取首次达到 \(t\) 的点 \(c\)。
+若 \(u>v\)，则从左到右改用
+\(t,0,-t\) 三个值，论证相同。
+因此三点不同，按顺序排列且
+\(f(a)+f(b)+f(c)=0\)。
+
+\solproblem{15-p15}{渐近反函数}
+设 \(y=f(t)\to\infty\)，由题设
+\(f(t)/(t\ln t)\to1\) 得
+\(y=t\ln t(1+o(1))\)。
+于是
+\[
+ \ln y=\ln t+\ln\ln t+o(1)\sim\ln t,
+\]
+所以
+\[
+ \frac{t\ln y}{y}
+ =\frac{t\ln t}{f(t)}\cdot
+ \frac{\ln y}{\ln t}\longrightarrow1.
+\]
+因 \(t=\varphi(y)\)，得到
+\(\boxed{\varphi(y)\ln y/y\to1}\)。
+
+\solproblem{20-p16}{凸性与弦斜率的单调性}
+取 \(0<u<v\)。
+因 \(u=(u/v)v+(1-u/v)0\)，由 \(f\) 凸性和 \(f(0)=0\)
+\[
+ f(u)\le\frac uv f(v).
+\]
+两端除以 \(u>0\)，得
+\(f(u)/u\le f(v)/v\)。
+故 \(f(x)/x\) 在正半轴非减。
+
+\solproblem{21-p16}{Thomae（黎曼）函数属于 Baire 第一类}
+对 \(N\ge1\)，在 \(\mathbb R\) 上定义
+\[
+ R_N(x)=\max_{\substack{p/q\in\mathbb Q\\
+1\le q\le N,\ |p/q|\le N}}
+ \frac1q\max\{1-N|x-p/q|,0\},
+\]
+并取有限集合中的最大值；它是连续函数。
+若 \(x=a/b\) 是既约有理数，
+则当 \(N\ge b\) 时 \(R_N(x)\ge1/b\)。
+对任意 \(q<b\) 的有理数，距 \(x\) 有正距离，
+在 \(N\) 足够大时不再贡献；对 \(q\ge b\) 的项
+均不超过 \(1/b\)，故 \(R_N(x)\to1/b\)。
+若 \(x\) 无理，固定 \(\varepsilon>0\)，
+只有有限个可能高于 \(\varepsilon\) 的分母
+\(q<1/\varepsilon\) 及其落在 \(x\) 附近的分子。
+取充分大 \(N\)，这些点的帐篷值均为零，
+而其他项不超过 \(\varepsilon\)。
+所以 \(R_N(x)\to0\)。
+故 \(R=\lim R_N\) 是连续函数列的逐点极限。
+
+\section*{原书连续函数第25题：第一类间断点的证明待完善}
+\qcflag{第一类间断点至多可数是经典结论，
+但要覆盖可去间断及两侧极限不同的全部情形，
+需要完整的有理数区间注入证明。
+本轮仅保留准确题面，暂不冒充完整原书解析。}
+
+\solproblem{28-p16}{严格距离收缩排除非平凡周期点}
+令 \(x_0=0,\ x_{k+1}=f(x_k)\)。
+题设 \(x_3=x_0\)，故 \(x_4=f(x_3)=x_1\)。
+若 \(x_1\ne x_0\)，严格距离收缩依次给出
+\[
+ |x_2-x_1|<|x_1-x_0|,
+ \quad |x_3-x_2|<|x_2-x_1|,
+ \quad |x_4-x_3|<|x_3-x_2|.
+\]
+但最后一式的左边
+\(|x_4-x_3|=|x_1-x_0|\)，矛盾。
+故 \(x_1=x_0=0\)，即 \(\boxed{f(0)=0}\)。
+
+\section{一元函数的微分法}
+\solproblem{1-p16}{实立方根复合的导数}
+在 \(x=0\) 附近，
+\[
+ e^x-1-x-\frac{x^2}{2}=\frac{x^3}{6}+O(x^4).
+\]
+因此实立方根满足
+\[
+ f(x)=\sqrt[3]{x^3/6+O(x^4)}
+ =x\left(\frac16+O(x)\right)^{1/3}.
+\]
+于是 \(f(0)=0\)，
+\[
+ \boxed{f'(0)=\lim_{x\to0}\frac{f(x)-f(0)}x
+ =6^{-1/3}},
+\]
+所以可导。
+
+\solproblem{2-p16}{导数的介值性质}
+设 \(g(x)=f'(x)-x\)。
+导数 \(f'\) 具有 Darboux 介值性质；
+减去连续函数 \(x\) 后，\(g\) 仍具有介值性质
+（等价地 \(g\) 是 \(f(x)-x^2/2\) 的导数）。
+又 \(g(0)=1>0\)、\(g(1)=-1<0\)，
+故存在 \(c\in(0,1)\) 使 \(g(c)=0\)，即
+\(\boxed{f'(c)=c}\)。
+
+\solproblem{4-p17}{扫描原题命题不成立的反例}
+按扫描第17页写出的条件，
+取 \(f(x)\equiv0\)，则
+\(f\in C[0,1]\)、\((0,1)\) 可导，
+且 \(f(0)=f(1)=0\)。
+但是 \(f'(x)=0\)，
+在开区间 \((0,1)\) 上绝无
+\(f'(x)=x\)。
+因此按字面写法该命题\textbf{为假}；
+须用原书答案核查是否遗漏其他条件。
+\qcflag{这是题面数学一致性质检，不是对原书命题的证成。}
+
+\solproblem{5-p17}{三零点经两次 Rolle 定理}
+定义 \(g(x)=e^{-x}f(x)\)，
+其至少有三个不同零点。
+连续两次应用 Rolle 定理，
+存在 \(c\in(a,b)\) 使 \(g''(c)=0\)。
+直接微分
+\[
+ g''(x)=e^{-x}\bigl(f''(x)-2f'(x)+f(x)\bigr),
+\]
+故 \(f(c)+f''(c)=2f'(c)\)。
+
+\solproblem{12-p17}{满足任意阶导数衰减的非线性例子}
+取 \(f(x)=\sin(x/2)\)。
+它不是线性函数，而任意 \(n\ge1\)
+\[
+ f^{(n)}(x)=2^{-n}\sin(x/2+n\pi/2),
+\]
+故 \(|f^{(n)}(x)|\le2^{-n}\) 对所有实数 \(x\) 成立。
+所以答案是 \(\boxed{\text{存在}}\)。
+
+\solproblem{21-p18}{所有高阶导数非负与平坦性}
+任意固定 \(0<x<y\)。
+因为 \(f^{(k)}(0)=0\) 对所有 \(k\ge0\) 成立，
+Taylor 积分余项式给出，对任意 \(n\ge1\)，
+\[
+ f(x)=\frac1{(n-1)!}
+ \int_0^x(x-t)^{n-1}f^{(n)}(t)\,\mathrm dt.
+\]
+类似地
+\[
+ f(y)=\frac1{(n-1)!}
+ \int_0^y(y-t)^{n-1}f^{(n)}(t)\,\mathrm dt.
+\]
+由于 \(f^{(n)}(t)\ge0\)（\(t>0\)），
+而当 \(0\le t\le x\) 时有
+\(y-t\ge(y/x)(x-t)\)，故
+\[
+ f(y)\ge\left(\frac yx\right)^{n-1}f(x).
+\]
+\(f(x)\ge0\)（由 \(f(0)=0,f'\ge0\)）。
+于是
+\(0\le f(x)\le f(y)(x/y)^{n-1}\to0\)
+（固定 \(0<x<y\)，令 \(n\to\infty\)）。
+所以 \(f(x)=0\) 对所有 \(x>0\) 成立。
+特别地结论不要求 \(f\) 在负半轴恒零。
+
+\solproblem{22-p18}{全零 Taylor 系数与阶乘余项}
+由 \(f^{(k)}(0)=0\) 及 Lagrange 余项，
+对 \(x\in[-1,1]\) 与任意 \(n\ge1\)，
+\[
+ |f(x)|\le\frac{|x|^n}{n!}
+ \sup_{t\in[-1,1]}|f^{(n)}(t)|
+ \le(\alpha|x|)^n\le\alpha^n.
+\]
+因 \(\alpha<1\)，令 \(n\to\infty\)
+得到 \(f(x)=0\)。
+故 \(\boxed{f\equiv0}\)。
+
+\solproblem{31-p19}{全局最小值处驻点}
+由题设 \(f(x)-|x|\to0\)（\(x\to\pm\infty\)），
+因此 \(f(x)\to+\infty\)（\(x\to\pm\infty\)）。
+所以 \(f\) 在整条实轴上取得全局最小值，
+设最小值点为 \(c\)。
+因为 \(f\) 在 \(c\) 可导，
+Fermat 定理给出 \(\boxed{f'(c)=0}\)。
+题设“某点函数值非正”对该结论并非必要。
+
+\solproblem{32-p19}{根式二阶导数衰减}
+若 \(ax^2+bx+c>0\) 对全部 \(x\)，
+则 \(a>0\)，或 \(a=b=0,c>0\)。
+在第一种情形，
+\[
+ \frac{\mathrm d^2}{\mathrm dx^2}
+ \sqrt{ax^2+bx+c}
+ =\frac{4ac-b^2}{4(ax^2+bx+c)^{3/2}}.
+\]
+乘以 \(x^2\) 后为 \(O(1/x)\to0\)；
+常数情形导数为零。
+因此所求极限为 \(\boxed0\)。
+\qcflag{若仅在 \(x\to+\infty\) 附近保证被开方量为正，
+也可按同样渐近计算。}
+
+\solproblem{33-p19}{一阶线性微分方程与反例}
+设 \(g(x)=f(x)+f'(x)\to A\)。
+由积分因子法
+\[
+ f(x)=e^{-x}\left(f(0)+\int_0^x e^t g(t)\,\mathrm dt\right).
+\]
+将 \(g(t)=A+\varepsilon(t)\)，\(\varepsilon(t)\to0\)，
+代入得
+\[
+ f(x)=A+(f(0)-A)e^{-x}
+ +e^{-x}\int_0^x e^t\varepsilon(t)\,\mathrm dt\to A,
+\]
+最后一项可用分段估计证明趋零。
+对于第二问，反例
+\(f(x)=A+Ce^x\)（\(C\ne0\)）满足
+\(f-f'\equiv A\)，但 \(f(x)\not\to A\)。
+所以第（1）问成立，第（2）问不能推出。
+
+\solproblem{34-p19}{导数可积性与缩放抽样}
+设 \(g(x)=p'(x)\)。
+因 \(p\) 递增且可微，\(g\ge0\)；
+又 \(g\) 在 \((0,c]\) 递减。
+对 \(n\ge2\)，当
+\(t\in[c/n,c/(n-1)]\) 时，
+\(g(t)\le g(c/n)\)，不能直接反向比较积分；
+改用
+\(t\in[c/(n+1),c/n]\)，这时 \(g(t)\ge g(c/n)\)。
+因此
+\[
+\int_{c/(n+1)}^{c/n}g(t)\,\mathrm dt
+\ge\frac{c}{n(n+1)}g(c/n),
+\]
+从而
+\[
+\frac{g(c/n)}{n^2}
+\le\frac{n+1}{cn}
+ \int_{c/(n+1)}^{c/n}g(t)\,\mathrm dt
+\le\frac2c\int_{c/(n+1)}^{c/n}g(t)\,\mathrm dt.
+\]
+这些区间互不重叠。求和后
+\(\sum_{n\ge2}g(c/n)/n^2
+\le(2/c)\int_0^{c/2}g(t)\,\mathrm dt\)。
+而 \(g=p'\ge0\) 且 \(p\) 递增，
+积分 \(\int_0^{c/2}g(t)\,\mathrm dt
+\le p(c/2)-p(0)<\infty\)
+（通过对 \([\varepsilon,c/2]\) 使用微积分基本定理，
+再令 \(\varepsilon\to0\)）。
+加上 \(n=1\) 项有限，级数收敛。
+
+\solproblem{40-p20}{除以 \(x\) 保持光滑}
+有恒等式
+\[
+ \frac{f(x)-f(0)}x
+ =\int_0^1 f'(tx)\,\mathrm dt
+ \qquad(x\ne0).
+\]
+右端在 \(x=0\) 自然延拓为 \(f'(0)\)。
+因 \(f\in C^\infty(\mathbb R)\)，可在有限积分区间上
+任意多次对参数 \(x\) 求导：
+\[
+ \frac{\mathrm d^k}{\mathrm dx^k}
+ \int_0^1f'(tx)\,\mathrm dt
+ =\int_0^1 t^k f^{(k+1)}(tx)\,\mathrm dt.
+\]
+故延拓函数仍在 \(\mathbb R\) 上 \(C^\infty\)。
+% SOURCE-PART solutions/batch01-p021-p024.tex 561369e3f45897443edbac6842c594e3b39692bd
+% 《前苏联题解·下编》PDF 第21—24页：独立推导，不冒充原书解析。
+\chapter{第1批：积分法新编严谨解析}
+\solproblem{1-p21}{平方根内双角公式}
+因为 \(1+\cos2x=2\cos^2x\)，
+\[
+ \int_0^\pi\sqrt{1+\cos2x}\,\mathrm dx
+ =\sqrt2\int_0^\pi|\cos x|\,\mathrm dx
+ =\boxed{2\sqrt2}.
+\]
+
+\solproblem{3-p21}{对数乘积的积分}
+由 \(\ln(1-x)=-\sum_{n\ge1}x^n/n\)
+（\(0<x<1\)），可截断并以单调收敛
+应用于 \(-\ln x\cdot[-\ln(1-x)]\ge0\)，得到
+\[
+ I=\sum_{n=1}^\infty\frac1n
+ \int_0^1(-\ln x)x^n\,\mathrm dx
+ =\sum_{n=1}^\infty\frac1{n(n+1)^2}.
+\]
+部分分式
+\[
+ \frac1{n(n+1)^2}
+ =\frac1n-\frac1{n+1}-\frac1{(n+1)^2}
+\]
+给出
+\[
+ \boxed{I=1-\left(\frac{\pi^2}{6}-1\right)
+ =2-\frac{\pi^2}{6}}.
+\]
+
+\solproblem{5-p21}{半周期的反号对称}
+令 \(G(x)=\sin(\sin x+nx)\)。
+对整数 \(n\)，
+\[
+ G(2\pi-x)
+ =\sin(-\sin x+2\pi n-nx)
+ =-G(x).
+\]
+所以
+\(\int_0^{2\pi}G(x)\,\mathrm dx
+ =-\int_0^{2\pi}G(x)\,\mathrm dx\)，
+积分为 \(\boxed0\)。
+
+\solproblem{6-p21}{奇偶函数分离}
+给定被积函数分子除常数 \(1\) 外均为
+奇次幂，除以偶函数 \(\cos^2x\) 后
+其余项在对称区间积分全为零。
+因此
+\[
+ I=\int_{-\pi/4}^{\pi/4}\sec^2x\,\mathrm dx
+ =[\tan x]_{-\pi/4}^{\pi/4}
+ =\boxed2.
+\]
+
+\solproblem{7-p21}{隐式三次方程的代换}
+对 \(x\ge0\)，函数 \(z\mapsto z^3+xz\)
+严格递增且从零开始，故有唯一正根。
+由方程解出
+\(x=8/z-z^2\)。
+当 \(x=0\) 时 \(z=2\)，当 \(x=7\) 时 \(z=1\)。
+于是
+\[
+ \int_0^7z(x)^2\,\mathrm dx
+ =\int_2^1 z^2\left(-\frac8{z^2}-2z\right)
+ \,\mathrm dz
+ =\int_1^2(8+2z^3)\,\mathrm dz
+ =\boxed{\frac{31}{2}}.
+\]
+
+\solproblem{8-p21}{幂函数的积分极限}
+对 \(x\in(0,\pi)\setminus\{\pi/2\}\)，
+\(|\cos x|<1\)，故
+\(\cos^n x\to0\)。
+又所有 \(n\) 有
+\(|\cos^n x|\le1\)，
+可由支配收敛定理得到
+\[
+ \boxed{\lim_{n\to\infty}\int_0^\pi\cos^n x\,\mathrm dx=0}.
+\]
+
+\solproblem{9-p22}{正弦商的平方积分}
+利用
+\[
+ \frac{\sin(n\theta)}{\sin\theta}
+ =\sum_{k=0}^{n-1}e^{i(n-1-2k)\theta}.
+\]
+平方模展开后，非对角项
+在 \([0,\pi]\) 的积分为零，
+所以
+\[
+ \int_0^\pi
+ \left(\frac{\sin n\theta}{\sin\theta}\right)^2
+ \,\mathrm d\theta=n\pi.
+\]
+由于该被积函数关于 \(\pi/2\) 对称，
+\[
+ \boxed{\int_0^{\pi/2}\left(
+ \frac{\sin n\theta}{\sin\theta}\right)^2
+ \,\mathrm d\theta=\frac{n\pi}{2}}.
+\]
+
+\solproblem{10-p22}{中心对称消去指数函数}
+设
+\(g(x)=1/[(e^x+1)(1+x^2)]\)，则
+\[
+ g(x)+g(-x)
+ =\frac{1}{1+x^2}
+ \left(\frac1{e^x+1}+
+ \frac1{e^{-x}+1}\right)
+ =\frac1{1+x^2}.
+\]
+故
+\[
+ 2\int_{-1}^1g(x)\,\mathrm dx
+ =\int_{-1}^1\frac{\mathrm dx}{1+x^2}
+ =\frac\pi2,
+\]
+原积分为 \(\boxed{\pi/4}\)。
+
+\solproblem{19-p23}{积分函数的导数严格为正}
+记
+\[
+ H(x)=\int_0^x z f(z)\,\mathrm dz.
+\]
+在可积性与积分微分法适用的条件下，
+\[
+ g'(x)=x^2f(x)-2H(x)\,x f(x)
+ =x f(x)\bigl(x-2H(x)\bigr).
+\]
+由于 \(0<f(z)<1/(2z)\)，有
+\(H(x)=\int_0^xz f(z)\,\mathrm dz<x/2\)。
+所以每个 \(x>0\) 都有 \(g'(x)>0\)，
+故 \(g\) 严格递增。
+
+\solproblem{20-p23}{Fresnel 型积分的分部积分界}
+令 \(F(x)=\int_x^{x+1}\sin(t^2)\,\mathrm dt\)。
+用 \(\mathrm d(\cos t^2)=-2t\sin(t^2)\,\mathrm dt\)，
+分部积分得
+\[
+ F(x)=-\left[\frac{\cos t^2}{2t}\right]_x^{x+1}
+ -\int_x^{x+1}\frac{\cos t^2}{2t^2}\,\mathrm dt.
+\]
+因此
+\[
+ |F(x)|
+ \le\frac1{2x}+\frac1{2(x+1)}
+ +\int_x^{x+1}\frac{\mathrm dt}{2t^2}
+ =\boxed{\frac1x}.
+\]
+
+\solproblem{22-p23}{对数积分与 Jensen 不等式}
+设 \(f\) 为严格正的周期 \(1\) 连续函数，
+所以 \(g(x)=\log f(x)-\log f(x+\alpha)\) 连续，
+且平移不改变一个周期上的积分：
+\[
+ \int_0^1 g(x)\,\mathrm dx=0.
+\]
+由于指数函数凸，
+\[
+ \int_0^1\frac{f(x)}{f(x+\alpha)}\,\mathrm dx
+ =\int_0^1e^{g(x)}\,\mathrm dx
+ \ge\exp\left(\int_0^1g(x)\,\mathrm dx\right)
+ =\boxed1.
+\]
+
+\solproblem{23-p23}{半圆上方图像的凹性}
+函数 \(h(t)=\sqrt{1-t^2}\) 在 \([-1,1]\)
+上凹（\(|t|<1\) 时二阶导数为负，
+端点用连续性延拓）。
+由 Jensen 积分不等式，
+\[
+ \int_0^1h(f(x))\,\mathrm dx
+ \le h\left(\int_0^1 f(x)\,\mathrm dx\right).
+\]
+即为所求结论。
+
+\solproblem{25-p23}{平方根与原函数的上界比较}
+由 \(0\le f(x)\le a^{2/3}\)，
+有
+\[
+ \sqrt{f(x)}\ge\frac{f(x)}{a^{1/3}}
+\]
+（当 \(f(x)=0\) 时也成立）。
+积分后得
+\[
+ \int_0^1\sqrt{f(x)}\,\mathrm dx
+ \ge a^{-1/3}\int_0^1f(x)\,\mathrm dx
+ =\boxed{a^{2/3}}.
+\]
+
+\solproblem{28-p24}{函数和反函数的 Young 积分不等式}
+设 \(f\) 连续严格递增，\(f(0)=0\)，
+其反函数为 \(g\)。
+考虑 \(f\) 曲线以下面积与反函数曲线以下面积：
+对任意 \(x,y\) 有标准 Young 不等式
+\[
+ \int_0^xf(t)\,\mathrm dt+
+ \int_0^yg(s)\,\mathrm ds\ge xy.
+\]
+严谨地，固定 \(x\) 定义
+\[
+ H(y)=\int_0^xf(t)\,\mathrm dt+
+ \int_0^yg(s)\,\mathrm ds-xy.
+\]
+则 \(H'(y)=g(y)-x\)，
+因 \(g\) 递增，它在 \(y=f(x)\) 时由负变正，
+故是唯一最小点。此处用面积逆关系或
+变量代换可得 \(H(f(x))=0\)，
+因而 \(H(y)\ge0\)，等号当且仅当 \(y=f(x)\)。
+
+\solproblem{32-p24}{非负偶核的局部二阶展开}
+固定 \(x\)，将 \(f(x+ay)\) 用
+二阶 Taylor 公式展开，因 \(f\) 二阶可导，
+对 \(|y|\le1\) 余项为 \(o(a^2)\) 且一致：
+\[
+ f(x+ay)
+ =f(x)+ay f'(x)+\frac{a^2y^2}{2}f''(x)+o(a^2).
+\]
+乘以偶函数 \(\varphi(y)\) 后积分，
+一次项积分为零；又
+\(\int\varphi=1\)，所以
+\[
+ \int_{-1}^1\varphi(y)f(x+ay)\,\mathrm dy-f(x)
+ =\frac{a^2}{2}f''(x)
+ \int_{-1}^1 y^2\varphi(y)\,\mathrm dy+o(a^2).
+\]
+由题设左侧非负，且核连续非负、积分为 \(1\)，
+二阶矩严格正，除以 \(a^2\) 再令 \(a\to0^+\)
+得 \(\boxed{f''(x)\ge0}\)。
+
+\solproblem{33-p24}{高频周期振荡的弱平均}
+令
+\(m=T^{-1}\int_0^T\varphi(t)\,\mathrm dt\)；
+则 \(\varphi-m\) 周期为 \(T\) 且均值为零。
+先令 \(f\) 为分段常数，
+在每段 \([u,v]\) 上
+\[
+ \int_u^v(\varphi(nx)-m)\,\mathrm dx
+ =\frac1n\int_{nu}^{nv}(\varphi(t)-m)\,\mathrm dt
+ =O(1/n),
+\]
+因为均值零的周期函数的一个原函数有界。
+对任意 \(f\in C[0,1]\)，用阶梯函数一致逼近，
+误差由 \(\sup|\varphi-m|\) 乘逼近误差控制。
+令 \(n\to\infty\)，再令逼近误差趋零，
+得到所要求的极限。
+
+\solproblem{34-p24}{三点对称求积的二次和三次精确性}
+为匹配常数与一次多项式，
+由对称性可令 \(c_1=c_3=wh\)，\(c_2=vh\)。
+常数项给出 \(2w+v=3\)。
+对二次多项式 \(f(x)=x^2\)，有
+\[
+\int_0^{3h}x^2\,\mathrm dx=9h^3,
+\]
+而右端为
+\(h^3[\frac14w+\frac94v+\frac{25}4w]
+=h^3(\frac{13}2w+\frac94v)\)。
+联立得
+\[
+ \boxed{c_1=c_3=\frac{9h}{8},\qquad c_2=\frac{3h}{4}}.
+\]
+因为求积节点及权重关于中点 \(3h/2\) 对称，
+三次多项式展开为中点处的偶次和奇次幂，
+奇次部分在积分及求积时均为零；
+剩下常数及二次项已精确。
+故该公式对所有三次多项式也精确。
+
+\solproblem{30-p24}{质量约束下第一矩的严格下界}
+设 \(h(x)=\mathbf 1_{[0,a]}(x)\)。
+由于 \(\int_0^\infty f=a=\int_0^\infty h\)，
+比较两者的一阶矩：
+\[
+ \int_0^\infty x f(x)\,\mathrm dx-\frac{a^2}2
+ =\int_0^\infty(x-a)(f(x)-h(x))\,\mathrm dx.
+\]
+在 \(0\le x<a\)，有 \(x-a<0\) 且 \(f(x)-1<0\)；
+在 \(x>a\)，有 \(x-a>0\) 且 \(f(x)>0\)。
+故积分的正、负半区间部分均非负且实际上严格正
+（如果左边本身为 \(+\infty\)，结论同样成立）。
+因此
+\[
+ \boxed{\int_0^\infty x f(x)\,\mathrm dx>\frac{a^2}2}.
+\]
+% SOURCE-PART solutions/batch01-p025-p028.tex 384dedf4a4046c958ec93e0ce4cc8ea380cd5e54
+% 下编 PDF 25—28 页，自行推导/证伪；并未对照原书后部答案。
+\chapter{积分法、多元函数：新编核校解答}
+
+\solproblem{37}{逐小区间保持积分的0--1近似}
+任选长度小于 \(\delta>0\) 的有限分割
+\(a=x_0<\cdots<x_m=b\)。
+在每段 \(I_j=[x_{j-1},x_j]\)，设
+\(\ell_j=\int_{I_j}f(t)\,\mathrm dt\)，
+因 \(0\le f\le1\)，有 \(0\le\ell_j\le|I_j|\)。
+定义 \(g=1\) 于此段最左侧长度为 \(\ell_j\)
+的部分，其他地方令 \(g=0\)。
+于是每段 \(\int_{I_j}(f-g)=0\)，
+任意子区间 \([\alpha,\beta]\)
+的差仅来自两个不完整的端段；
+每段积分误差绝对值至多 \(\delta\)，
+所以总误差小于 \(2\delta\)。
+取 \(\delta<\varepsilon/2\) 得证。
+
+\solproblem{38-p25}{局部平均收敛于原函数}
+令
+\[
+ m_k=\frac1{\Delta x_k}
+ \int_{x_k}^{x_{k+1}}f(x)\,\mathrm dx.
+\]
+原和等于 \(\sum_k(\Delta x_k)m_k^p\)。
+因 \(f\) 有界且黎曼可积，
+给定 \(\varepsilon>0\)，可用有限个
+振幅很小的区间覆盖除总长度小于
+\(\varepsilon\) 之外的分割段。
+在振幅小的各段，\(m_k\) 与任意函数值之差
+至多为该段的振幅；函数 \(t\mapsto t^p\)
+在 \(f\) 值域上 Lipschitz。
+异常段的总贡献由一致上界乘总长度控制。
+因此
+\[
+ \sum_k(\Delta x_k)m_k^p-
+ \sum_k(\Delta x_k)f(\xi_k)^p\to0.
+\]
+由于 \(f^p\) 仍黎曼可积，
+右侧第二项是任意标签黎曼和，趋于
+\(\int_a^bf(x)^p\,\mathrm dx\)，证毕。
+
+\solproblem{41}{长度积分不可能有限}
+反证积分有限。因
+\[
+ \frac{\sqrt{1+(f')^2}}f\ge\frac1f,
+ \qquad
+ \frac{\sqrt{1+(f')^2}}f\ge\frac{|f'|}f,
+\]
+可得
+\(\int_1^\infty\frac{\mathrm dx}{f(x)}<\infty\)，
+且
+\(\int_1^\infty|(\ln f)'(x)|\,\mathrm dx<\infty\)。
+后一个条件说明 \(\ln f(x)\) 在无穷远处
+有有限实极限，故 \(f(x)\to L\in(0,\infty)\)。
+于是 \(1/f(x)\to1/L>0\)，
+与前一个积分收敛矛盾。
+故题设积分必发散到 \(+\infty\)。
+
+\solproblem{44}{交换级数与非负积分}
+因 \(f\ge0\)，使用 Tonelli 定理或
+单调收敛把求和与积分交换：
+\[
+\begin{aligned}
+ \sum_{n=1}^\infty\int_n^\infty f(x)\,\mathrm dx
+ &=\int_1^\infty\sum_{1\le n\le x}f(x)\,\mathrm dx\\
+ &=\int_1^\infty\lfloor x\rfloor f(x)\,\mathrm dx\\
+ &\le\int_1^\infty x f(x)\,\mathrm dx<\infty.
+\end{aligned}
+\]
+故级数收敛。
+
+\solproblem{45}{整数抽样与积分的误差和绝对收敛}
+对每个整数 \(n\ge0\)，
+由微积分基本定理
+\[
+\begin{aligned}
+ \left|f(n)-\int_n^{n+1}f(x)\,\mathrm dx\right|
+ &\le\int_n^{n+1}|f(n)-f(x)|\,\mathrm dx\\
+ &\le\int_n^{n+1}|f'(t)|\,\mathrm dt.
+\end{aligned}
+\]
+将其对 \(n\) 求和，总误差
+不超过 \(\int_0^\infty|f'|<\infty\)。
+也就是说
+\[
+ \sum_{n=0}^{N-1}f(n)-\int_0^Nf(x)\,\mathrm dx
+\]
+收敛到一个有限值。
+此外 \(\int_0^\infty|f'|<\infty\)
+使 \(f(x)\) 在无穷远处有有限极限。
+若任一题设级数或积分收敛，此极限必须为零；
+每个长度不足一的尾段积分因此趋零。
+于是级数收敛与瑕积分收敛互为充要条件。
+
+\solproblem{50}{微分不等式导致有限时间爆破}
+令
+\(F(x)=\int_0^xg(y)^{-\alpha}\,\mathrm dy\)，
+则 \(F(x)>0\)（\(x>0\)），
+\(F'(x)=g(x)^{-\alpha}>0\)。
+反设 \(p(x)=g(x)F(x)\le M\) 全局有界。
+那么 \(g(x)\le M/F(x)\)，因此
+\[
+ F'(x)=g(x)^{-\alpha}
+ \ge\left(\frac{F(x)}M\right)^\alpha.
+\]
+对 \(x\ge x_0>0\) 积分：
+\[
+ \frac{\mathrm d}{\mathrm dx}F(x)^{1-\alpha}
+ =(1-\alpha)F^{-\alpha}F'
+ \le-\frac{\alpha-1}{M^\alpha}.
+\]
+右侧使正数 \(F(x)^{1-\alpha}\)
+在有限时间内变成非正数，矛盾。
+故 \(p\) 无界。
+
+\solproblem{51}{带尾部的 Cauchy--Schwarz 估计}
+记
+\(T_R=\int_R^\infty u(x)^{-1}\,\mathrm dx\to0\)。
+对每个 \(A>R\)，由 Cauchy--Schwarz 得
+\[
+ (A-R)^2
+ \le\left(\int_R^Au(x)\,\mathrm dx\right)
+ \left(\int_R^A\frac{\mathrm dx}{u(x)}\right)
+ \le T_R\int_0^Au(x)\,\mathrm dx.
+\]
+所以
+\[
+ \liminf_{A\to\infty}
+ \frac1{A^2}\int_0^Au(x)\,\mathrm dx
+ \ge\frac1{T_R}.
+\]
+令 \(R\to\infty\)，右侧趋于 \(+\infty\)，
+故原极限为 \(+\infty\)。
+
+\solproblem{52}{原扫描条件不相容}
+由 \(f(0)=f'(0)=1\) 与
+\(f''(x)>0\)（\(0<x<1\)），
+对任意 \(x\in(0,1]\) 有
+\[
+ f(x)>f(0)+xf'(0)=1+x.
+\]
+因此
+\[
+ \int_0^1f(x)\,\mathrm dx>
+ \int_0^1(1+x)\,\mathrm dx=\frac32,
+\]
+与题设积分等于 \(3/2\) 矛盾。
+\qcflag{本条为对扫描命题的反例/证伪，不是构造出的解函数。
+应对照原书是否把严格 \(>\) 误印为 \(\ge\)。}
+
+\solproblem{53}{一周期内均值零与可除的正弦因子}
+令 \(F(x)=\int_0^xf(t)\,\mathrm dt\)。
+对任意整数 \(m\)，有
+\(F(m+1)-F(m)=0\)，且 \(F(0)=0\)，
+故 \(F(m)=0\) 对所有整数 \(m\) 成立。
+在非整数点定义
+\(g(x)=F(x)/\sin(\pi x)\)。
+由于 \(F\in C^1\)，在整数 \(m\) 附近
+\(F(x)=f(m)(x-m)+o(|x-m|)\)，
+而 \(\sin(\pi x)=\pi(-1)^m(x-m)+o(|x-m|)\)，
+所以商存在有限极限
+\(g(m)=(-1)^mf(m)/\pi\)。
+这使 \(g\) 延拓为连续函数，且
+\(g(x)\sin\pi x=F(x)\) 对所有 \(x\) 成立。
+求导即得所要的
+\(f=(g\sin\pi x)'\)。
+
+\solproblem{55}{正交基与平方积分的维数界}
+若 \(S\) 无限维，则可从中取任意大的
+有限维子空间，因此只需证明每个有限维子空间
+维数 \(d\le M^2\)。
+选 \(L^2\) 正交归一基 \(e_1,\ldots,e_d\)。
+对几乎每个 \(x\)，考虑
+\(v(x)=(e_1(x),\ldots,e_d(x))\)。
+对任意系数向量 \(c\)，有
+\[
+ \left|\sum_{j=1}^dc_je_j(x)\right|
+ \le M\left(\sum_{j=1}^d|c_j|^2\right)^{1/2}
+\]
+（为确保共同的零测集，可先对有理系数 \(c\)
+成立，再由稠密性推广）。
+取 \(c=\overline{v(x)}\) 得
+\[
+ \sum_{j=1}^d|e_j(x)|^2\le M^2
+ \quad\text{几乎处处}.
+\]
+积分得到
+\(d=\sum_{j=1}^d\|e_j\|_2^2\le M^2\)。
+故 \(\boxed{\dim S\le M^2}\)。
+
+\section{多元函数}
+\solproblem{1-p28}{近似加法映射的 Hyers--Ulam 稳定性}
+记
+\(D=\sup_{x,y}\|f(x+y)-f(x)-f(y)\|<\infty\)。
+对任意 \(x\)，
+\[
+ \left\|2^{-k}f(2^kx)-
+ 2^{-(k+1)}f(2^{k+1}x)\right\|
+ \le2^{-(k+1)}D.
+\]
+故极限
+\[
+ g(x)=\lim_{k\to\infty}2^{-k}f(2^kx)
+\]
+存在，且 \(\|g(x)-f(x)\|\le D\) 一致有界。
+将近似加法式代入并乘 \(2^{-k}\)，
+令 \(k\to\infty\) 得 \(g(x+y)=g(x)+g(y)\)。
+\(f\) 连续，因而局部有界；\(g\) 与 \(f\)
+一致有界距离，故 \(g\) 也局部有界。
+局部有界的加法映射连续，从而为实线性。
+若另一个线性 \(h\) 与 \(f\) 一致有界距离，
+则 \(\|g(tx)-h(tx)\|\) 对 \(t>0\) 有界，
+而它等于 \(t\|g(x)-h(x)\|\)，
+所以 \(g=h\)，唯一性成立。
+
+\solproblem{3-p28}{沿对角线走，再横移一单位}
+由于
+\(|f_x(t,t)|,|f_y(t,t)|\le2|t-t|=0\)，
+有
+\[
+ \frac{\mathrm d}{\mathrm dt}f(t,t)
+ =f_x(t,t)+f_y(t,t)=0.
+\]
+所以 \(f(4,4)=f(0,0)=0\)。
+固定 \(y=4\)，由一维微积分基本定理
+\[
+ |f(5,4)|=|f(5,4)-f(4,4)|
+ \le\int_4^5 2|x-4|\,\mathrm dx
+ =\boxed1.
+\]
+
+\solproblem{4-p28}{四个顶点值的平均和梯度界}
+由 \(|f_x|+|f_y|\le1\)，
+可以从 \(p=(x,y)\) 到任一点 \(q=(u,v)\)
+沿同时改变两个坐标的线段积分，
+并得
+\[
+ |f(p)-f(q)|\le\|p-q\|_\infty
+ =\max\{|x-u|,|y-v|\}.
+\]
+记正方形的四个角为 \(v_1,\ldots,v_4\)，
+由 \(\sum f(v_i)=0\)，有
+\[
+ |f(p)|=\left|
+ \frac14\sum_{i=1}^4(f(p)-f(v_i))\right|
+ \le\frac14\sum_{i=1}^4\|p-v_i\|_\infty.
+\]
+当 \(0\le x,y\le1\) 时，
+四个最大距离之和至多 \(3\)
+（按 \(x\ge y\) 与 \(x<y\) 两种情形代入即可）。
+所以 \(\boxed{|f(p)|\le3/4}\)。
+
+\solproblem{5-p28}{正定 Hessian 与严格单侧切平面}
+因 \(f\in C^2\)，Hessian
+\(H=(f_{ij})\) 在 \((x_0,y_0)\) 是对称矩阵，
+且 \(\det H>0\)。
+故其两个特征值同号，Hessian 正定或负定，
+并因连续性在足够小的邻域内保持严格定性。
+对 \(h=(u,v)\to0\)，Taylor 展开有
+\[
+ f(x_0+u,y_0+v)-f(x_0,y_0)
+ -\nabla f(x_0,y_0)\cdot h
+ =\frac12h^THh+o(\|h\|^2).
+\]
+右端在足够小的非零 \(h\) 上有固定严格符号，
+即曲面局部严格在切平面的同一侧。
+% SOURCE-PART solutions/batch01-p029-p033.tex 153b42a500de46f484f6a174ce64474fb0d8c2f8
+% 原书 PDF29—33页，数学分析与方程论自行推导；本轮为防跨节重号按 MV/ALG 注明章节。
+\chapter{下编：多元函数与方程不等式新编解析}
+
+\solproblem{MV-14}{独立均匀样本最大值的期望}
+记 \(M_n=\max(x_1,\ldots,x_n)\)，
+在单位立方体上积分相当于
+\(n\) 个独立 \(U[0,1]\) 变量的最大值期望。
+分布函数为
+\(P(M_n\le t)=t^n\)（\(0\le t\le1\)）。
+由分层积分恒等式
+\[
+ \int_{[0,1]^n}M_n\,\mathrm dx
+ =\int_0^1(1-t^n)\,\mathrm dt
+ =\frac n{n+1},
+\]
+所以极限为 \(\boxed1\)。
+
+\solproblem{MV-15}{独立随机变量平方和越界概率}
+令独立随机变量 \(X_1,\ldots,X_n\)
+的共同概率密度为 \(f\)。
+因为连续密度的总积分为1，
+可取 \(\varepsilon>0\)，使
+\(p=P(|X_1|\ge\varepsilon)>0\)。
+由大数定律或二项集中估计，
+\[
+ P\left(\sum_{i=1}^n
+ \mathbf1_{\{|X_i|\ge\varepsilon\}}
+ <np/2\right)\longrightarrow0.
+\]
+而在其补集上
+\(\sum_{i=1}^nX_i^2\ge\varepsilon^2np/2\)，
+对任意固定 \(r\)，当 \(n\) 大时超过 \(r^2\)。
+因此 \(\boxed{I_n(r)\to0}\)。
+此证明不假设 \(f\) 有有限二阶矩。
+
+\solproblem{MV-16}{三角剖分与积分中值定理}
+沿直线 \(x+y=t\) 作变量变换，
+\[
+ \iint_T f(x,y)\,\mathrm dx\,\mathrm dy
+ =\int_0^a\underbrace{\left(
+ \int_0^t f(u,t-u)\,\mathrm du\right)}_{F(t)}
+ \,\mathrm dt.
+\]
+函数 \(F\) 在 \([0,a]\) 连续。
+一元积分中值定理得存在
+\(\theta\in[0,a]\)，
+\(\int_0^aF(t)\mathrm dt=aF(\theta)\)，
+即为题设等式。
+
+\solproblem{MV-17}{Gaussian 核严格正定}
+令 \(u\in C(\mathbb R)\cap L^1(\mathbb R)\)，
+不恒为零，并设
+\(K(x)=e^{-x^2}\)。
+其 Fourier 变换在约定
+\(\widehat h(\xi)=\int h(x)e^{-i\xi x}\mathrm dx\)
+下为
+\(\widehat K(\xi)=\sqrt\pi\,e^{-\xi^2/4}>0\)。
+由卷积 Fourier 表示（可先以截断近似验证）：
+\[
+ \iint K(x-y)u(x)u(y)\,\mathrm dx\,\mathrm dy
+ =\frac1{2\pi}\int_{\mathbb R}
+ \widehat K(\xi)|\widehat u(\xi)|^2\,\mathrm d\xi.
+\]
+若该积分为零，则 \(\widehat u\equiv0\)，
+由 Fourier 唯一性 \(u=0\) 几乎处处，
+与连续且非零矛盾。
+故双重积分严格正。
+
+\solproblem{ALG-1}{绝对值方程分段求根}
+令 \(t=|x|\ge0\)，则
+\[
+ \frac{|x+1|+|x-1|}{2\sqrt2}
+ =\frac{\max\{1,t\}}{\sqrt2}.
+\]
+当 \(0\le t\le1\) 时原式为
+\(2^{-t}=1/\sqrt2\)，故 \(t=1/2\)。
+当 \(t>1\) 时左侧小于 \(1/2\)，
+右侧大于 \(1/\sqrt2\)，不可能。
+因此
+\[
+ \boxed{x=\pm\frac12}.
+\]
+
+\solproblem{ALG-2}{整数部分确定唯一可能区间}
+如果 \(0<x<1\)，则
+\(x^{\lfloor x\rfloor}=1\ne9/2\)；
+如果 \(1\le x<2\)，该值为 \(x<2\)；
+如果 \(x\ge3\)，该值至少为 \(27\)。
+因此只能有 \(2\le x<3\)，
+此时等式化为 \(x^2=9/2\)，
+即 \(x=3/\sqrt2\)，不是有理数。
+故不存在正有理数解。
+
+\solproblem{ALG-4}{所有二次插值多项式均是 \(cx(x-1)\)}
+次数不超过2且在 \(0,1\) 为零的多项式
+只能为
+\(p(x)=c\,x(x-1)\)，\(c\in\mathbb R\)。
+故
+\[
+ p'(a)=c(2a-1)=b.
+\]
+当 \(a\ne1/2\) 时，任意 \(b\) 可取
+\(c=b/(2a-1)\)；
+当 \(a=1/2\) 时，仅 \(b=0\) 可行。
+这给出充要条件。
+
+\solproblem{ALG-8}{三角倍角公式与 Newton 恒等式}
+令 \(t_j=\cos x_j,\ s_j=\cos y_j\)。
+由于
+\[
+\cos2\theta=2\cos^2\theta-1,\quad
+\cos3\theta=4\cos^3\theta-3\cos\theta,
+\]
+三组 \(k=1,2,3\) 的等式分别保证
+\(\sum_jt_j^m=\sum_js_j^m\)
+对 \(m=1,2,3\) 成立。
+根据 Newton 恒等式，
+三次首一多项式
+\(\prod_{j=1}^3(z-t_j)\) 与
+\(\prod_{j=1}^3(z-s_j)\)
+的三个系数完全相同。
+故两组三个根构成相同的多重集合。
+
+\solproblem{ALG-9}{正权重矩等式的有理函数法}
+对 \(|t|\) 充分小，
+\[
+ F(t)=\sum_{j=1}^n\frac{jz_j}{1-tz_j}
+ =\sum_{k=0}^\infty
+ \left(\sum_{j=1}^n jz_j^{k+1}\right)t^k.
+\]
+题设前 \(n\) 个矩等式给出
+\(F(t)=O(t^n)\)。
+另一方面通分后的分子是次数不超过 \(n-1\)
+的多项式，因此只能恒等为零。
+若有非零 \(z_j\)，取其中一个不同非零值 \(w\)；
+\(F(t)\) 在 \(t=1/w\) 的极点留数为
+\(-\sum_{j:z_j=w}j\ne0\)，
+与 \(F\equiv0\) 矛盾。
+故全部 \(z_j=0\)。
+
+\solproblem{ALG-16}{幂函数与对数图像的单切参数}
+在 \(0<x\le1\) 上 \(\ln x\le0<x^a\)，
+故交点只能在 \(x>1\)。
+等式 \(x^a=\ln x\) 等价于
+\[
+ h(x)=\frac{\ln x}{x^a}=1.
+\]
+有
+\[
+ h'(x)=x^{-a-1}(1-a\ln x),
+\]
+所以 \(h\) 从 \(x=1\) 的0增至
+唯一最大值 \(h(e^{1/a})=1/(ae)\)，
+随后降至0。
+恰有一个交点当且仅当最大值等于1，即
+\[
+ \boxed{a=1/e}.
+\]
+
+\solproblem{ALG-17}{指数函数的最优直线下界}
+若 \(0<a\le1\)，当 \(x\to\infty\) 时
+\(a^x/(ax)\to0\)，不可能全局成立。
+若 \(a>1\)，考察
+\[
+ h(x)=\frac{a^x}{x}\quad(x>0).
+\]
+由
+\((\log h)'=\ln a-1/x\)，
+最小值在 \(x=1/\ln a\)，
+为 \(h_{\min}=e\ln a\)。
+要有 \(a^x\ge ax\) 对一切 \(x>0\)，
+须 \(e\ln a\ge a\)。
+但函数 \(a-e\ln a\) 在 \(a=e\)
+达唯一最小值0（导数 \(1-e/a\)），
+所以只能 \(\boxed{a=e}\)。
+
+\solproblem{ALG-18}{带参数正弦函数的全局最小值}
+\(f'(x)=1-a\cos x\)。
+若 \(a\le1\)，则 \(f'\ge0\)
+对 \(x\in[0,\pi/2]\) 成立，
+最小值为 \(\boxed{0}\)（在 \(x=0\)）。
+若 \(a>1\)，唯一驻点
+\(x_0=\arccos(1/a)\in(0,\pi/2)\)，
+其前导数负、其后正，
+为全局最小点。
+因此
+\[
+ \boxed{\min f=
+ \arccos(1/a)-\sqrt{a^2-1}\quad(a>1)}.
+\]
+
+\solproblem{ALG-19}{约束曲面的连通性与无界范围}
+用 \(z=1/(xy)\) 消去变量，
+参数域 \((x,y)\in(0,\infty)^2\) 连通，
+表达式连续且严格正，
+所以值域是实数中的一个区间。
+令 \(x\to\infty,\ y=z=x^{-1/2}\)，
+则表达式趋于0。
+令 \(x=y=t\to\infty,\ z=t^{-2}\)，
+则表达式渐近 \(t/2\to\infty\)。
+由连通性与介值定理，
+值域恰为 \(\boxed{(0,\infty)}\)。
+
+\solproblem{ALG-27}{最大内切球的半径}
+椭球沿 \(z\) 轴的总宽度为 \(2c\)。
+任何完整包含在椭球内的半径为 \(R\)
+的球，其 \(z\) 方向宽度为 \(2R\)，
+因此 \(R\le c\)。
+而以原点为球心、半径为 \(c\) 的球
+包含于椭球内，因为
+\(1/a^2\le1/c^2\)、\(1/b^2\le1/c^2\)。
+故最大半径为 \(\boxed c\)。
+
+\solproblem{ALG-28}{指数序列的连续变量单调性}
+令
+\(F(t)=(t+1)\ln(1+2/t)\)（\(t>0\)），
+则 \(x_n=e^{F(n)}\)。
+记 \(u=2/t>0\)，直接微分得
+\[
+ F'(t)=\ln(1+u)-\frac{u(u+2)}{2(1+u)}.
+\]
+函数
+\(G(u)=u(u+2)/(2(1+u))-\ln(1+u)\)
+满足 \(G(0)=0\)、
+\(G'(u)=u^2/[2(1+u)^2]>0\)。
+故 \(F'(t)<0\)，从而
+\(\boxed{x_n\text{ 严格递减}}\)，
+并趋于 \(e^2\)。
+
+\solproblem{ALG-30}{积分估计对数}
+在 \(1982<t<1983\) 上，
+\[
+ \frac1{1983}<\frac1t<\frac1{1982}.
+\]
+积分给出
+\[
+ \frac1{1983}<
+ \int_{1982}^{1983}\frac{\mathrm dt}{t}
+ =\ln\frac{1983}{1982}<
+ \frac1{1982}.
+\]
+
+\solproblem{ALG-31}{正切函数的五阶下界}
+对 \(0<x<\pi/2\) 可得
+\[
+ \tan x\ge x+\frac{x^3}{3}
+ +\frac{2x^5}{15}.
+\]
+例如由微分方程
+\((\tan x)'=1+\tan^2x\) 与初值0
+及比较法逐项建立该下界。
+右边减去 \(x^3\) 为
+\[
+ x\left(1-\frac23x^2+\frac2{15}x^4\right)>0,
+\]
+因为二次多项式
+\(1-\frac23t+\frac2{15}t^2\)
+的判别式为
+\(4/9-8/15<0\)，且首项系数正。
+因此 \(\tan x>x^3\)。
+
+\solproblem{ALG-32}{对数级数夹逼无穷乘积}
+对 \(u>0\) 有 \(\ln(1+u)<u\)。
+因此
+\[
+ \ln\prod_{k=1}^n(1+2^{-k})
+ =\sum_{k=1}^n\ln(1+2^{-k})
+ <\sum_{k=1}^\infty2^{-k}=1.
+\]
+于是乘积小于 \(e<3\)，证毕。
+
+\solproblem{ALG-34}{Abel 变换与几何级数界}
+令 \(z=e^{i\varphi}\ne1\)。
+部分和
+\(S_m=\sum_{k=0}^mz^k=(1-z^{m+1})/(1-z)\)
+满足
+\[
+ |S_m|\le\frac2{|1-z|}
+ =\frac1{\sin(\varphi/2)}.
+\]
+对单调非负系数用 Abel 求和：
+\[
+ \sum_{k=0}^na_kz^k
+ =\sum_{k=0}^{n-1}(a_k-a_{k+1})S_k
+ +a_n S_n.
+\]
+两侧取模，利用
+\(\sum_{k=0}^{n-1}(a_k-a_{k+1})+a_n=a_0\)，
+得题设界。
+
+\solproblem{ALG-37}{Schur 不等式推出三元立方界}
+令 \(s=a+b+c\)、\(q=ab+bc+ca\)、
+\(r=abc\)。
+由 Schur 三次不等式
+\[
+ s^3+9r\ge4sq
+\]
+及 \(r\ge0\)，得
+\(s^3+12r\ge4sq\)。
+另一方面
+\[
+ \sum a^3+6r=s^3-3sq+9r.
+\]
+于是
+\[
+ 4\bigl(\sum a^3+6r\bigr)-s^3
+ =3(s^3-4sq+12r)\ge0,
+\]
+即得结论。
+
+\solproblem{ALG-40}{利用最大值逐项估计平方和}
+令 \(M=\max_i x_i\)，\(S=\sum_i x_i\)。
+因为每个 \(x_i\le M\)，
+\[
+\begin{aligned}
+ S^2
+ &=\sum_i x_i^2+
+  2\sum_{1\le i<j\le n}x_ix_j\\
+ &\le M\sum_i x_i+
+ 2M\sum_{j=1}^n(j-1)x_j\\
+ &=M\sum_{j=1}^n(2j-1)x_j
+ \le2M\sum_{j=1}^n jx_j.
+\end{aligned}
+\]
+整理即为题设不等式。
+% SOURCE-PART solutions/accelerated01-p034-p042.tex 607d5ec1e7d9fb6b176639ca4a2730cf5169c2c5
+% PDF34—42页：以下为独立新编解析，不代表已与原书书后解答逐题核校。
+\chapter{六轮加速·第1轮：下编级数与方程解析}
+
+\solproblem{MV-47}{最小值内积的 Cauchy 界}
+因为对正数 \(a,b\) 有
+\(\min\{a,b\}\le\sqrt{ab}\)，
+\[
+ (x,y)=\sum_i\min\{x_i,y_i\}
+ \le\sum_i\sqrt{x_iy_i}
+ \le\sqrt{\left(\sum_i x_i\right)
+ \left(\sum_i y_i\right)}
+ =\sqrt{(x,x)(y,y)}.
+\]
+两边平方即得结论。
+
+\solproblem{MV-48}{所有位置都有最优匹配则所有排列均最优}
+将排列 \(\sigma\) 表示为其置换矩阵 \(P_\sigma\)，
+记线性泛函
+\(L(B)=\sum_{i,j}a_{ij}B_{ij}\)。
+题设说对每个位置 \((i,j)\) 都有某个
+\emph{最优}置换矩阵 \(P^{(ij)}\)，
+满足 \(P^{(ij)}_{ij}=1\) 且
+\(L(P^{(ij)})=M\)。
+取平均
+\[
+ B=\frac1{n^2}\sum_{i,j}P^{(ij)}.
+\]
+于是 \(B\) 是双随机矩阵，
+每个元素严格为正（至少 \(1/n^2\)），
+并且 \(L(B)=M\)。
+假设某个置换矩阵 \(P_\tau\) 满足
+\(L(P_\tau)<M\)。
+取足够小的 \(\varepsilon>0\)，
+使
+\(C=(B-\varepsilon P_\tau)/(1-\varepsilon)\)
+所有元素仍非负。
+因为 \(B\) 与 \(P_\tau\) 行列和均为1，
+故 \(C\) 也是双随机矩阵。
+由 Birkhoff--von Neumann 定理，
+\(C\) 是置换矩阵的凸组合，
+因此 \(L(C)\le M\)。
+然而
+\[
+ M=L(B)=\varepsilon L(P_\tau)
+ +(1-\varepsilon)L(C)<M,
+\]
+矛盾。
+所以对所有排列 \(\tau\) 必有
+\(\boxed{S(A,\tau)=M}\)。
+
+\solproblem{SER-1}{递推增长的有限时间翻倍}
+令 \(d_n=x_n-1>0\)。
+递推给出
+\[
+ d_{n+1}=d_n+d_n^2=d_n(1+d_n).
+\]
+于是 \(d_n\) 严格递增且不可能有有限正极限
+（有限极限必须满足 \(d=d+d^2\)，即 \(d=0\)）。
+故 \(d_n\to+\infty\)。
+自某个 \(N\) 起 \(d_n\ge1\)，
+此后 \(d_{n+1}\ge2d_n\)，
+故 \(x_n\ge d_n\ge2^{n-N}d_N\)，
+从而
+\(\sum_{n=1}^\infty1/x_n\) 收敛。
+
+\solproblem{SER-4}{分式裂项的精确和}
+有部分分式
+\[
+ \frac1{n(n+1)^2}
+ =\frac1n-\frac1{n+1}-\frac1{(n+1)^2}.
+\]
+求和得
+\[
+ \boxed{\sum_{n=1}^\infty\frac1{n(n+1)^2}
+ =1-\left(\frac{\pi^2}{6}-1\right)
+ =2-\frac{\pi^2}{6}}.
+\]
+
+\solproblem{SER-5}{Dilogarithm 互补参数恒等式}
+令
+\(F(z)=\sum_{n\ge1}z^n/n^2\)（\(0<z<1\)）。
+在开区间内逐项求导得
+\(F'(z)=-\ln(1-z)/z\)。
+因此
+\[
+\begin{aligned}
+\frac{\mathrm d}{\mathrm dz}
+ [F(z)+F(1-z)+\ln z\ln(1-z)]
+ &= -\frac{\ln(1-z)}z
+ +\frac{\ln z}{1-z}\\
+ &\quad+\frac{\ln(1-z)}z-\frac{\ln z}{1-z}=0.
+\end{aligned}
+\]
+常数由 \(z\to0^+\) 确定为
+\(F(0)+F(1)=\pi^2/6\)，
+故
+\[
+ \boxed{F(z)+F(1-z)=\frac{\pi^2}{6}
+ -\ln z\ln(1-z)}.
+\]
+
+\solproblem{SER-6}{指数生成函数的二阶求导}
+设 \(z=x/2\)。
+因
+\(\sum_{n\ge0}z^n/n!=e^z\)，
+\[
+ \sum_{n\ge0}n^2z^n/n!=(z^2+z)e^z.
+\]
+因此
+\[
+ \sum_{n=1}^\infty\frac{n^2+1}{2^nn!}x^n
+ =\boxed{\left(1+\frac x2+\frac{x^2}4\right)e^{x/2}-1}.
+\]
+
+\solproblem{SER-12}{二维级数的整数差值换元}
+由于被积项在 \(m,n\) 上对称，
+令 \(m=n+k\)、\(k\ge1\)，得到
+\[
+ \sum_{\substack{m,n\ge1\\m\ne n}}
+ \frac1{mn|m-n|}
+ =2\sum_{k=1}^\infty\sum_{n=1}^\infty
+ \frac1{n(n+k)k}.
+\]
+由
+\[
+ \frac1{n(n+k)k}
+ =\frac1{k^2}\left(\frac1n-\frac1{n+k}\right)
+\]
+知内层和为 \(H_k/k^2\)。
+因此原和为
+\(2\sum_{k\ge1}H_k/k^2\)，
+而 \(H_k=O(\ln k)\)，故收敛。
+
+\solproblem{SER-13}{非实格点的二维 p 级数估计}
+当 \(\Im\omega\ne0\)，映射
+\((m,n)\mapsto m+n\omega\)
+是从 \(\mathbb R^2\) 到 \(\mathbb C\) 的可逆实线性变换。
+因此存在 \(c>0\)，使
+\(|m+n\omega|\ge c\sqrt{m^2+n^2}\)。
+故
+\[
+\sum_{m,n\ge1}|m+n\omega|^{-3}
+\le c^{-3}\sum_{m,n\ge1}(m^2+n^2)^{-3/2}<\infty
+\]
+（按 \(r\le\sqrt{m^2+n^2}<r+1\)
+的格点环带，其点数 \(O(r)\)，贡献 \(O(r^{-2})\)）。
+所以绝对收敛。
+
+\solproblem{SER-14}{高斯截断的调和级数主项}
+记
+\(S(t)=\sum_{n\ge1}e^{-n^2t}/n\)。
+令 \(N=\lfloor t^{-1/2}\rfloor\)。
+对 \(n\le N\)，
+\(1-e^{-n^2t}\le n^2t\)，故
+\[
+ \sum_{n\le N}\frac{e^{-n^2t}}n
+ =H_N+O\left(t\sum_{n\le N}n\right)
+ =\ln N+O(1)
+ =\frac12\ln(1/t)+O(1).
+\]
+对 \(n>N\)，
+与积分
+\(\int_N^\infty e^{-x^2t}\,\mathrm dx/x\)
+比较可得尾和 \(O(1)\)。
+因此
+\[
+ \boxed{\lim_{t\to0^+}\frac{S(t)}{\ln(1/t)}
+ =\frac12}.
+\]
+
+\solproblem{ODE-1}{正导数确定解单调与全局性}
+由
+\(y'=1+\sin^2y\)，有 \(1\le y'\le2\)。
+右端在 \(y\) 上全局 Lipschitz，
+故解对全部 \(t\) 存在唯一且单调递增。
+以 \(y(0)=0\) 积分得
+\(t\le y(t)\le2t\) 对 \(t\ge0\) 成立，
+因而 \(y(t)\to+\infty\)，图像
+从原点上升且斜率处处在 \([1,2]\)。
+解可由分离变量隐式表示为
+\[
+ \boxed{t=\int_0^{y(t)}\frac{\mathrm ds}{1+\sin^2s}}.
+\]
+
+\solproblem{ODE-17}{严格递增的导数不能二次归零}
+若 \(f''(x)=e^{f(x)}\)，
+则 \(f''(x)>0\) 对所有实数成立，
+所以 \(f'(x)\) 严格递增。
+若 \(a<b\)，便不可能有
+\(f'(a)=f'(b)=0\)。
+故附带这两个端点条件的方程无解。
+
+\solproblem{ODE-19}{可积的速度上界}
+对于方程
+\(\dot x=(2+t^4+\cos x)^{-1}\)，
+因 \(2+t^4+\cos x\ge1+t^4\)，
+\[
+ |\dot x(t)|\le\frac1{1+t^4}.
+\]
+右端对 \(x\) 光滑且全局有界，
+所以初值解存在于整个实轴。
+并且对 \(t\ge0\)，
+\[
+ |x(t)-x(0)|\le\int_0^\infty\frac{\mathrm ds}{1+s^4}<\infty.
+\]
+负半轴同理，故所有解在整条实轴上有界。
+
+\solproblem{ODE-21}{带弱外力的一阶稳定系统}
+令 \(A(x)=\int_{x_0}^xa(t)\mathrm dt\to+\infty\)，
+方程 \(y'+a(x)y=f(x)\) 的通解为
+\[
+ y(x)=e^{-A(x)}y(x_0)+
+ \int_{x_0}^xe^{-[A(x)-A(t)]}f(t)\,\mathrm dt.
+\]
+因 \(f(t)/a(t)\to0\)，
+给定 \(\varepsilon>0\)，可选 \(T\)
+使 \(t\ge T\) 时 \(|f(t)|\le\varepsilon a(t)\)。
+于是尾部积分绝对值至多
+\[
+ \varepsilon\int_T^xe^{-[A(x)-A(t)]}a(t)\,\mathrm dt
+ \le\varepsilon.
+\]
+早期有限段的贡献因 \(A(x)\to\infty\) 趋零，
+齐次解也趋零。
+令 \(\varepsilon\to0\)，得 \(y(x)\to0\)。
+
+\solproblem{ODE-24}{正系数一阶方程解的显式界}
+因 \(\int_0^t\arctan s\,\mathrm ds
+=t\arctan t-\tfrac12\ln(1+t^2)\)，
+方程
+\(\dot x+\arctan t\cdot x=0\)
+的所有解为
+\[
+ \boxed{x(t)=C\sqrt{1+t^2}\,e^{-t\arctan t}}.
+\]
+当 \(t\ge0\)，该函数连续且趋于0，
+因此在整个正半轴有界。
+
+\solproblem{FE-1}{正弦迭代的吸引固定点}
+设 \(f\) 连续且 \(f(x)=f(\sin x)\)。
+反复迭代得
+\(f(x)=f(\sin^{\circ n}x)\)。
+对任意实数 \(x\)，
+一次正弦后位于 \([-1,1]\)，
+再迭代有
+\(|\sin t|<|t|\)（\(0<|t|\le1\)），
+故 \(\sin^{\circ n}x\to0\)。
+由连续性 \(f(x)=f(0)\)。
+所以全部连续解为常函数。
+
+\solproblem{FE-2}{去掉三次多项式的加法方程}
+因为
+\[
+ (x+y)^3-x^3-y^3=3xy(x+y),
+\]
+令 \(g(x)=f(x)-x^3/3\)，
+原函数方程转化为
+\(g(x+y)=g(x)+g(y)\)。
+由于 \(f\) 连续，\(g\) 也连续，
+由 Cauchy 函数方程的经典结论
+\(g(x)=cx\)。
+故
+\[
+ \boxed{f(x)=x^3/3+cx,\quad c\in\mathbb R}.
+\]
+
+\solproblem{FE-3}{齐次最高次项排除高次多项式}
+先令 \(y=0\)，原式给出
+\(P(0)^2=0\)，所以 \(P(0)=0\)。
+若 \(P\not\equiv0\)，设其次数 \(d\ge1\)，
+首项为 \(ax^d\)。
+比较原恒等式在 \((x,y)\) 的
+总次数 \(2d\) 的齐次最高项，
+得到
+\[
+ a^2(x^{2d}-y^{2d})
+ =a^2(x^2-y^2)^d.
+\]
+若 \(d>1\)，其混合项系数或
+二项式展开均与左侧矛盾。
+故 \(d=1\)，只能有 \(P(x)=cx\)。
+直接代入恒等式可验证任意 \(c\) 均成立；
+零多项式也包含在 \(c=0\) 内。
+
+\solproblem{FE-4}{三进均匀网格迭代逼近平均}
+定义
+\[
+(Tf)(x)=\frac13\sum_{j=0}^2
+ f\!\left(\frac{x+j}{3}\right).
+\]
+题设为 \(Tf=f\)。
+迭代 \(m\) 次，
+\[
+ (T^mf)(x)=\frac1{3^m}
+ \sum_{k=0}^{3^m-1}
+ f\!\left(\frac{x+k}{3^m}\right).
+\]
+因 \(f\) 在 \([0,1]\) 上黎曼可积，右侧是网格趋零的
+带标签黎曼和，且对 \(x\in[0,1]\) 一致趋于
+\(\int_0^1f(t)\,\mathrm dt\)。
+但 \(T^mf=f\) 对每个 \(m\)，
+所以 \(f(x)\) 必恒等于上述积分常数。
+题设给出 \(f(1/\pi)=1\)，故所求唯一函数为
+\(\boxed{f\equiv1}\)。
+反过来该常函数确实满足方程。
+% SOURCE-PART solutions/accelerated02-p043-p048.tex ed26c9cc7e948e66153ad0c605af161ab76dac79
+% 六轮加速第二轮：独立严格推导；与原书答案页未逐题相符前不得标注为“原书答案”。
+\chapter{第2轮下编：复变、拓扑和矩阵严格解析}
+
+\solproblem{CA-1}{复合幂的解析局部一致收敛}
+由 \(f\) 在0解析且 \(f(0)=0\)，
+存在 \(r_0>0,C>0\) 满足
+\(|f(w)|\le C|w|\)（\(|w|\le r_0\)）。
+对任意固定 \(0<r<1\)，
+当 \(k\) 充分大时 \(r^k\le r_0\)，故
+\[
+\sup_{|z|\le r}|f(z^k)|\le Cr^k.
+\]
+后者为收敛几何级数。
+由 Weierstrass 一致收敛定理，
+级数在每个紧子圆盘一致收敛，
+且其和在 \(|z|<1\) 内解析。
+
+\solproblem{CA-2}{递推上界与有理母函数}
+取 \(c=\max(|\alpha|,|\beta|,1/2)\)，
+令 \(M=2c\ge1\)。
+归纳假设 \(|a_{n-1}|\le M^{n-2}\)、
+\(|a_{n-2}|\le M^{n-3}\)，
+则
+\[
+ |a_n|\le cM^{n-2}+cM^{n-3}
+ =c(M+1)M^{n-3}\le M^{n-1},
+\]
+末尾用了 \(c(2c+1)\le4c^2=M^2\)，
+因 \(c\ge1/2\)。
+因此幂级数半径至少 \(1/M>0\)。
+设 \(F(z)=\sum_{n\ge0}a_nz^n\)，
+由递推比较系数得
+\((1-\alpha z-\beta z^2)F(z)=z\)，
+所以
+\[
+ \boxed{F(z)=\frac z{1-\alpha z-\beta z^2}}
+\]
+在其收敛圆盘内成立。
+
+\solproblem{CA-4}{阶乘指数间隙保证自然边界}
+设
+\(f(z)=\sum_{n\ge0}z^{n!}\)。
+级数的收敛半径为1，
+非零系数对应指数序列 \(n!\)，
+满足相邻指数比
+\((n+1)!/n!=n+1\to\infty\)。
+依 Hadamard 间隙定理，
+收敛圆 \(|z|=1\) 是该函数的自然边界，
+不存在跨越任何圆周点的解析延拓。
+\qcflag{本条明确使用 Hadamard 间隙定理；
+若要求完全自足证明，应在最终质量轮补齐该定理的证明。}
+
+\solproblem{CA-5}{解析函数无需在整个边界发散}
+取常值函数 \(f(z)\equiv0\)，
+显然它在单位圆盘内解析，
+但
+\(\lim_{|z|\to1^-}|f(z)|=0\)，
+所以题中所问“是否必为无穷”答案是否。
+
+\solproblem{CA-8}{无穷远处有零点阶数的倒数函数}
+由假设 \(f(z)\ne0\) 对 \(|z|\ge R\) 成立。
+在 \(0<|w|<1/R\) 上令
+\(g(w)=1/f(1/w)\)，则 \(g\) 解析，且
+\[
+ |g(w)|\le c^{-1}|w|^n.
+\]
+由可去奇点定理，\(g\) 在0解析延拓，
+且零点阶数至少为 \(n\)。
+于是 \(f\) 在无穷远点是一个
+阶数至少为 \(n\) 的极点，
+所以 \(f\) 是次数至少为 \(n\) 的多项式。
+
+\solproblem{CA-13}{多项式一致逼近的 Cauchy 积分障碍}
+若一列多项式 \(p_m(z)\)
+在圆周 \(|z|=1\) 上一致趋于 \(z^{-4}\)，
+则可以将其乘以 \(z^3\) 并沿单位圆积分，
+得到
+\[
+ \oint_{|z|=1}z^3p_m(z)\,\mathrm dz
+ \longrightarrow
+ \oint_{|z|=1}z^{-1}\,\mathrm dz=2\pi i.
+\]
+但左侧对每个 \(m\)
+均为多项式的闭路积分，恒等于0，
+矛盾。故不可能任意精度一致逼近。
+
+\solproblem{CA-15}{解析映射的面积公式}
+令 \(f(z)=\sum_{n\ge1}a_nz^n\)，
+其中 \(a_1=1\)。
+因 \(f\) 单叶，像域面积可由 Jacobian
+\(|f'(z)|^2\) 积分计算：
+\[
+ \operatorname{Area}(f(D))
+ =\int_D|f'(z)|^2\,\mathrm dA
+ =\pi\sum_{n\ge1}n|a_n|^2
+ \ge\pi.
+\]
+最后一步由 Parseval 正交性得到。
+等号当且仅当 \(a_n=0\) 对所有 \(n\ge2\)，
+故 \(f(z)=z\)。
+
+\solproblem{TOP-1}{两个不同点的连通度量空间必不可数}
+设 \(X\) 是连通度量空间，含有两不同点
+\(a,b\)，其距离 \(r=d(a,b)>0\)。
+连续函数 \(x\mapsto d(a,x)\)
+的像是 \(\mathbb R\) 的连通子集，
+同时包含 \(0\) 与 \(r\)，
+故包含整个区间 \([0,r]\)，不可数。
+因此包含两个以上点的可数度量空间
+必不连通。
+\qcflag{单点空间是连通的，须作原书文字的边界例外。}
+
+\solproblem{TOP-2}{紧集上严格压缩的最小位移点}
+函数 \(f\) 满足严格压缩条件，
+因而连续。
+在紧集 \(K\) 上，
+连续函数 \(\delta(x)=d(x,f(x))\)
+达到最小值 \(m\) 于某点 \(x_0\)。
+若 \(m>0\)，严格压缩应用于
+不同点 \(x_0,f(x_0)\)：
+\[
+ \delta(f(x_0))
+ =d(f(x_0),f^2(x_0))
+ <d(x_0,f(x_0))=m,
+\]
+矛盾。故 \(m=0\)，\(f(x_0)=x_0\)。
+
+\solproblem{TOP-3}{非扩张并不推出等距的字面反例}
+取 \(K=[0,1]\)，\(f(x)\equiv0\)。
+显然对所有 \(x,y\)
+有 \(d(f(x),f(y))=0\le d(x,y)\)，
+却对 \(x\ne y\) 不保持距离。
+故不加满射或其他条件，
+“非扩张必为等距”按字面不成立。
+\qcflag{须对照源图是否另有满射约束；
+本条是反证记录而非误标已证明。}
+
+\solproblem{TOP-7}{去掉一点的欧氏空间的拓扑区别}
+当 \(n\ge1\)，
+\(\mathbb R^{2n}\) 是可缩空间，
+其约化同调群全为零。
+而
+\(\mathbb R^{2n}\setminus\{0\}\)
+形变收缩到 \(S^{2n-1}\)，
+后者的
+\(\widetilde H_{2n-1}\cong\mathbb Z\ne0\)。
+同调群是同胚不变量，
+所以两个空间不同胚。
+
+\solproblem{TOP-18}{有限组线性无关向量的扰动稳定性}
+定义线性映射
+\(T:\mathbb R^n\to X\)，
+\(Tc=\sum_{i=1}^nc_ix_i\)。
+因 \(x_i\) 线性无关，\(T\) 是单射。
+在单位球面 \(\|c\|_2=1\) 上，
+\(\|Tc\|\) 连续且严格正，
+故有最小值 \(m>0\)。
+若每个 \(\|x_i-y_i\|<m/(2\sqrt n)\)，
+则
+\[
+ \left\|\sum_i c_i y_i\right\|
+ \ge m\|c\|_2-\sum_i|c_i|\,\|x_i-y_i\|
+ >\frac m2\|c\|_2
+\]
+对所有 \(c\ne0\) 成立，
+所以 \(y_i\) 仍线性无关。
+
+\solproblem{TOP-19}{范数不取极值造成不可达最近点}
+设
+\(L(x)=\sum_{n\ge1}x_n/2^n\)
+定义于 \(c_0\)，其范数
+\(\|L\|=1\)（单位球上可用前 \(N\)
+个坐标全为1逼近）。
+但没有 \(x\in c_0\) 满足
+\(\|x\|_\infty=1\) 且 \(|L(x)|=1\)，
+因为要达到等号需全部坐标绝对值为1，
+不可能趋于0。
+对超平面 \(M=\ker L\)，
+距离公式为
+\[
+ \operatorname{dist}(x,M)=\frac{|L(x)|}{\|L\|}
+ =|L(x)|.
+\]
+若 \(x\notin M\) 存在最近点 \(y\in M\)，
+则 \(z=(x-y)/\|x-y\|\)
+满足 \(\|z\|=1\) 且
+\(|L(z)|=\|L\|\)，与上段矛盾。
+故最近点不存在。
+
+\solproblem{TOP-21}{Schur 定理的弱收敛判别}
+本题是 \(\ell^1\) 空间的 Schur 性质：
+\(\ell^1\) 中弱收敛蕴含范数收敛。
+可用滑动驼峰法：若
+\(\|x^k\|_1\not\to0\)，
+则选出范数有一致正下界的子列，
+并递增截断为互不相交且仍保留正质量的
+坐标块；按各块中项的符号构造有界序列
+\(u\in\ell^\infty=(\ell^1)^*\)，
+使 \(u(x^{k_j})\) 不趋0，
+与弱收敛假设矛盾。
+\qcflag{最终版若要求自足性，
+还需展开滑动驼峰的误差常数选取。}
+
+\solproblem{MAT-1}{最小值矩阵的 Cholesky 分解}
+令 \(L_{ij}=1\) 当 \(j\le i\)，
+否则为0，则 \(L\) 为单位下三角矩阵。
+注意
+\[
+ (LL^T)_{ij}=\sum_{k=1}^n
+ \mathbf1_{\{k\le i\}}\mathbf1_{\{k\le j\}}
+ =\min(i,j).
+\]
+所以所求矩阵 \(A=LL^T\)，
+\[
+ \boxed{\det A=(\det L)^2=1}.
+\]
+
+\solproblem{MAT-2}{三对角行列式递推}
+设 \(D_n\) 为 \(n\) 阶目标行列式，
+约定 \(D_0=1\)。
+按最后一行展开给出
+\(D_n=2D_{n-1}-D_{n-2}\)，
+初值 \(D_1=2\)。
+归纳得到
+\[
+ \boxed{D_n=n+1}.
+\]
+
+\solproblem{MAT-3}{模5检验矩阵行列式非零}
+只需证明目标行列式
+不被5整除。
+把题中整数矩阵每项模5，
+作有限域上的消元，
+可得
+\[
+ \boxed{\det A\equiv1\pmod5}.
+\]
+因此 \(\det A\ne0\)。
+\qcflag{该模5余数已用精确整数矩阵运算复核，
+最终排版可补充完整模5高斯消元表。}
+
+\solproblem{MAT-4}{二项式系数的逐行差分}
+记
+\(A_{ij}=\binom{n+i}{j}\)，\(0\le i,j\le k\)。
+利用 Pascal 恒等式
+\[
+ \binom{t+1}{j}-\binom tj=\binom t{j-1}
+\]
+从下往上依次把第 \(i\) 行替换成
+第 \(i\) 行减前一行，
+并重复作差。
+该操作不改变行列式，
+最终化为上三角矩阵且对角元素均为1，
+因此
+\[
+ \boxed{\det A=1}.
+\]
+
+\solproblem{MAT-6}{有限差分多项式与 Vandermonde}
+对每列 \(j\) 定义
+\(p_j(t)=(t)^j-(t-1)^j\)，
+它的次数为 \(j-1\)，最高项系数为 \(j\)。
+所以矩阵 \(A_{ij}=p_j(x+i)\)
+从标准 Vandermonde 矩阵
+通过一个行列式为 \(1\cdot2\cdots n=n!\)
+的基变换得到。
+节点 \(x+1,\ldots,x+n\) 的
+Vandermonde 行列式为
+\(\prod_{1\le i<j\le n}(j-i)
+ =\prod_{m=1}^{n-1}m!\)。
+故
+\[
+ \boxed{\det A=n!\prod_{m=1}^{n-1}m!}.
+\]
+
+\solproblem{MAT-8}{单位首项系数多项式族不改变 Vandermonde}
+定义
+\(p_0(t)=1\)、
+\(p_k(t)=\prod_{j=1}^k(t+y_j)\)。
+各 \(p_k\) 的次数为 \(k\)，最高项系数为1。
+因此它们相对于标准基
+\(1,t,\ldots,t^{n-1}\)
+的系数矩阵为单位上三角矩阵。
+由行列式乘法公式
+\[
+ \boxed{\det[p_{i-1}(x_j)]_{i,j=1}^n
+ =\prod_{1\le i<j\le n}(x_j-x_i)},
+\]
+不依赖 \(y_j\)。
+
+\solproblem{MAT-9}{Cauchy 行列式非零}
+给定互异 \(\lambda_j\)
+及互异 \(0,1,\ldots,n-1\)，
+且所有 \(\lambda_j+i-1\ne0\)。
+Cauchy 行列式公式给出
+\[
+ \det\left[\frac1{\lambda_j+i-1}\right]_{i,j=1}^n
+ =\frac{\prod_{i<k}(k-i)\,
+ \prod_{j<\ell}(\lambda_\ell-\lambda_j)}
+ {\prod_{i,j}(\lambda_j+i-1)}
+\]
+（整体符号可随行列排列约定改变）。
+因分子分母所有因子均非零，
+行列式非零。
+
+\solproblem{MAT-10}{广义 Vandermonde 的 Descartes 根数界}
+若目标行列式为零，
+则存在不全为零的系数 \(c_0,\ldots,c_{n-1}\)，
+使广义多项式
+\[
+ p(t)=c_0+c_1t^{k_1}+\cdots+
+ c_{n-1}t^{k_{n-1}}
+\]
+在 \(n\) 个互异正点 \(a_1,\ldots,a_n\)
+同时为零。
+但按指数递增排列时，
+该实系数多项式至多有 \(n\) 项非零单项式，
+根据 Descartes 符号法则，
+正实根数（计重数）至多为 \(n-1\)，
+矛盾。故行列式非零。
+% SOURCE-PART original_answers/round02-early-answer-p077-p078.tex da56504f6831fa899d10b70d61795abffb202361
+% 《前苏联大学生数学奥林匹克竞赛题解·下编》原书答案 PDF77–78页。
+\chapter{原著解答对应（第2轮初步核对）}
+\section*{下编数学分析第1题（答案 PDF 第77页）}
+原著把原数列
+\[
+ a_n=\frac{1+2^2+\cdots+n^n}{n^n}
+\]
+夹在 \(1\) 与一个趋于 \(1\) 的上界之间，
+故
+\[
+ \boxed{\lim_{n\to\infty}a_n=1}.
+\]
+
+\section*{下编数学分析第5题（答案 PDF 第77–78页）}
+原著以生成函数
+\[
+ F(z)=\frac{1-\sqrt{1-4z}}{2z}
+\]
+展开，并利用恒等式
+\(F(z)=1+zF(z)^2\)。
+系数比较得到
+\[
+ \boxed{a_n=\frac1{n+1}\binom{2n}n}
+ \qquad(n=0,1,2,\ldots).
+\]
+即 Catalan 数列；原书答案页包含完整生成函数展开。
+% SOURCE-PART solutions/accelerated03-p053-p059.tex 34a562297f9b2f12dc351aef5d0c4c272745046b
+% 第3/6轮下编新编严格证明（非原书印刷答案）。
+\chapter{加速第3轮下编：矩阵、二次型和多项式解析}
+
+\solproblem{MAT-55}{整数可逆矩阵的单位判别}
+设 \(A\) 的元素为整数。
+若 \(A^{-1}\) 也为整数矩阵，则
+\(1=\det A\,\det A^{-1}\) 是两个整数之积，
+所以 \(\det A=\pm1\)。
+反之若 \(\det A=\pm1\)，
+由伴随矩阵公式
+\(A^{-1}=(\det A)^{-1}\operatorname{adj}A\)
+以及余子式为整数，
+可知 \(A^{-1}\) 的全部元素均为整数。
+因此充要条件是 \(\boxed{\det A=\pm1}\)。
+
+\solproblem{MAT-56}{正矩阵与正逆矩阵只能是单项矩阵}
+由 \(MM^{-1}=I\)，
+对 \(i\ne j\) 有
+\[
+ 0=\sum_k m_{ik}(M^{-1})_{kj},
+\]
+每项均非负，故逐项为零。
+这说明一个正的 \(m_{ik}\)
+只可能与逆矩阵对应行唯一的正位置配对。
+结合可逆性得到每行每列恰有一个正元素。
+所以全部这类矩阵是
+\[
+ \boxed{M=PD},
+\]
+其中 \(P\) 为置换矩阵，
+\(D\) 为正对角矩阵。
+反之该形式的矩阵及其逆均非负。
+
+\solproblem{MAT-58}{带符号置换矩阵的有限阶}
+由每行恰有一个非零元、可逆性，
+可知每列也恰有一个非零元，
+且非零元均为 \(\pm1\)。
+于是 \(A\) 是正交的带符号置换矩阵，
+\(A^{-1}=A^T\)。
+带符号置换矩阵全体是有限群，
+故存在正整数 \(m\) 使 \(A^m=I\)。
+取 \(k=m-1\)（必要时取 \(2m-1\)），
+有 \(\boxed{A^k=A^{-1}=A^T}\)。
+
+\solproblem{MAT-59}{模行列式的有限群阶}
+令 \(d=|\det S|\in\mathbb N\)。
+因为 \(\det A=1\)，矩阵 \(A\)
+在有限群 \(\mathrm{GL}_n(\mathbb Z/d\mathbb Z)\)
+中有有限阶（若 \(d=1\) 则结论直接成立）。
+所以存在 \(m\ge1\) 和整数矩阵 \(K\) 使
+\(A^m-I=dK\)。
+于是
+\[
+ B^m=S^{-1}A^mS
+ =I+\frac{\operatorname{adj}(S)}{\det S}\,dKS.
+\]
+右侧每项均为整数矩阵，
+因为 \(d/\det S=\pm1\)。
+故某个 \(B^m\) 为整数矩阵。
+
+\solproblem{EUC-1}{总和不为零会强迫所有向量共线}
+记 \(S=\sum_{j=1}^{1983}v_j\)。
+条件称对每个 \(i\)，
+\(S-v_i\) 与 \(v_i\) 共线。
+若 \(S\ne0\)，则
+\(S=(S-v_i)+v_i\) 亦与 \(v_i\) 共线，
+从而全部 \(v_i\) 共线，
+与给定的非共线性矛盾。
+所以 \(\boxed{S=0}\)。
+
+\solproblem{EUC-2}{内积双线性展开}
+由
+\[
+ \|x+y+z\|^2
+ =\|x\|^2+\|y\|^2+\|z\|^2
+ +2(x,y)+2(y,z)+2(z,x)
+\]
+以及三个差向量平方的和为
+\[
+2(\|x\|^2+\|y\|^2+\|z\|^2)
+ -2(x,y)-2(y,z)-2(z,x),
+\]
+两式相加正好是题设左端。
+
+\solproblem{EUC-3}{等角单位向量提供显式构造}
+取平面上三个单位向量
+\[
+ (a_j,b_j)=
+ \left(\cos\frac{2\pi(j-1)}3,
+ \sin\frac{2\pi(j-1)}3\right)
+ \quad(j=1,2,3).
+\]
+由三等分圆周的对称性，
+\(\sum a_jb_j=0\) 且
+\(\sum a_j^2=\sum b_j^2=3/2\)。
+因此由 \(a_j\) 组成的三维向量与由
+\(b_j\) 组成的三维向量正交并等长。
+
+\solproblem{EUC-6}{Lagrange叉积恒等式}
+对三维向量有
+\[
+ (a\times b)\cdot(c\times d)
+ =(a\cdot c)(b\cdot d)-(a\cdot d)(b\cdot c).
+\]
+将 \(a,b,c,d\) 分别替为
+\(x_1,x_2,y_1,y_2\)，
+即得题设二阶行列式恒等式。
+
+\solproblem{EUC-7}{Gram行列式与混合行列式}
+将三个 \(x_i\) 作为列组成 \(X\)，
+三个 \(y_i\) 作为列组成 \(Y\)。
+两个 Gram 矩阵为 \(X^TX\)、\(Y^TY\)，
+混合内积矩阵为 \(X^TY\)。
+因此
+\[
+ \det(X^TX)\det(Y^TY)
+ =(\det X)^2(\det Y)^2
+ =\det(X^TY)^2.
+\]
+故恒等式成立。
+
+\solproblem{EUC-14}{全一矩阵减单位矩阵的惯性指数}
+令 \(J\) 为全一矩阵。
+所给矩阵为 \(J-I_n\)。
+在向量 \((1,\ldots,1)^T\) 方向上，
+其特征值为 \(n-1\)；
+在垂直于它的 \(n-1\) 维子空间上，
+特征值为 \(-1\)。
+故 \(n\ge2\) 时正惯性指数为1，
+负惯性指数为 \(n-1\)，零指数为0。
+\(n=1\) 时零指数为1。
+
+\solproblem{EUC-15}{Perron向量的严格正性}
+由 \(A\) 对称，最大特征值等于
+单位球面上 Rayleigh 商的最大值。
+取达到最大值的实向量 \(v\)。
+因所有 \(a_{ij}>0\)，
+以逐项绝对值向量 \(|v|\) 替换 \(v\)
+不会减小二次型，且若 \(v\) 中有异号非零项
+则会严格增大，所以最大值可以由非负向量取到。
+若非负特征向量某分量为零，
+则 \((Av)_i=\sum_ja_{ij}v_j>0\)，
+与 \((Av)_i=\lambda_{\max}v_i=0\) 矛盾。
+故特征向量所有分量严格正。
+
+\solproblem{EUC-19}{正定矩阵与逆矩阵迹的乘积}
+设 \(A\) 的特征值为
+\(\lambda_1,\ldots,\lambda_n>0\)。
+由 Cauchy--Schwarz 不等式
+\[
+ (\operatorname{tr}A)(\operatorname{tr}A^{-1})
+ =\left(\sum_i\lambda_i\right)
+ \left(\sum_i\lambda_i^{-1}\right)
+ \ge\left(\sum_i1\right)^2=n^2.
+\]
+
+\solproblem{EUC-20}{实斜对称矩阵的非负行列式}
+若 \(A^T=-A\) 且 \(n\) 为奇数，
+则 \(\det A=\det(-A)=(-1)^n\det A=-\det A\)，
+故行列式为0。
+若 \(n\) 为偶数，
+实斜对称矩阵可作正交变换化为
+若干个块
+\(\begin{pmatrix}0&-\lambda_j\\\lambda_j&0\end{pmatrix}\)，
+每块行列式为 \(\lambda_j^2\ge0\)。
+其乘积非负。
+
+\solproblem{EUC-21}{正交分解下的正定性}
+对任何 \(u\in\mathbb R^m\)，
+\[
+ u^T(AA^T+B^TB)u
+ =\|A^Tu\|^2+\|Bu\|^2\ge0.
+\]
+若等号成立，则
+\(u\in\ker A^T=(\operatorname{im}A)^\perp\)，
+且 \(u\in\ker B=\operatorname{im}A\)。
+两者交只有0，故 \(u=0\)。
+所以 \(AA^T+B^TB\) 正定。
+
+\solproblem{EUC-23}{正定矩阵行列式的超可加性}
+令 \(C=A^{-1/2}BA^{-1/2}\)，
+其特征值 \(\lambda_i>0\)。
+Maclaurin不等式给出
+\[
+ \prod_{i=1}^n(1+\lambda_i)^{1/n}
+ \ge1+\left(\prod_{i=1}^n\lambda_i\right)^{1/n}.
+\]
+乘以 \((\det A)^{1/n}\)，
+得到 Minkowski 行列式不等式
+\[
+ \det(A+B)^{1/n}\ge
+ \det A^{1/n}+\det B^{1/n}.
+\]
+两边取 \(n\) 次幂，
+得到 \(\det(A+B)\ge\det A+\det B\)。
+
+\solproblem{EUC-24}{成对零乘积给出正交值域}
+因为 \(A_i,A_j\) 对称且
+\(A_iA_j=0\)（\(i\ne j\)），
+对任意向量 \(u,v\) 有
+\[
+ (A_i u)\cdot(A_j v)
+ =u^TA_iA_jv=0.
+\]
+故各 \(\operatorname{im}A_i\)
+为 \(\mathbb R^n\) 的两两正交子空间。
+它们维数之和至多为 \(n\)，
+即秩之和至多为 \(n\)。
+
+\solproblem{EUC-25}{外代数中的Cauchy--Schwarz}
+将 \(X\) 的各行记为 \(x_1,\ldots,x_n\)，
+\(Y\) 的各行记为 \(y_1,\ldots,y_n\)。
+在第 \(n\) 外幂空间应用 Cauchy--Schwarz，
+\[
+ |\det(XY^T)|^2
+ =|\langle x_1\wedge\cdots\wedge x_n,
+ y_1\wedge\cdots\wedge y_n\rangle|^2
+ \le\|x_1\wedge\cdots\wedge x_n\|^2
+ \|y_1\wedge\cdots\wedge y_n\|^2.
+\]
+两范数平方恰为
+\(\det(XX^T)\)、\(\det(YY^T)\)，
+得所求不等式。
+
+\solproblem{EUC-26}{交叠面积矩阵是Gram矩阵}
+令 \(D_i\subset\mathbb R^2\)
+为第 \(i\) 个圆盘，
+并在 \(L^2(\mathbb R^2)\) 中取指示函数
+\(u_i=\mathbf1_{D_i}\)。
+则
+\[
+ a_{ij}=\operatorname{Area}(D_i\cap D_j)
+ =\int_{\mathbb R^2}u_i u_j
+ =\langle u_i,u_j\rangle.
+\]
+故 \(A\) 是 Gram 矩阵，
+正半定，从而 \(\det A\ge0\)。
+
+\solproblem{EUC-27}{非扩张幂等仿射映射是正交投影}
+记 \(P(x)=Tx+b\)。
+由 \(P^2=P\)，有 \(T^2=T\)；
+由非扩张性，算子范数 \(\|T\|\le1\)。
+若 \(u\in\operatorname{im}T\)、
+\(v\in\ker T\)，则
+\(T(u+tv)=u\)，
+所以
+\[
+ \|u\|\le\|u+tv\|
+\]
+对所有实数 \(t\) 成立。
+展开平方可知 \(u\cdot v=0\)。
+于是 \(\operatorname{im}T\perp\ker T\)，
+\(T\) 是正交投影；
+\(P\) 是到其固定点仿射子空间的正交投影。
+
+\solproblem{POLY-2}{不同平方的多项式次数下界}
+有
+\(p^2-q^2=(p-q)(p+q)\)。
+若其不为零，
+至少一个因子 \(p-q,p+q\)
+仍为 \(n\) 次：
+否则两者的和 \(2p\)
+也不可能有次数 \(n\)，矛盾。
+另一非零因子次数至少0，
+故乘积次数不小于 \(n\)。
+
+\solproblem{POLY-3}{首一多项式的形式平方根}
+求首一 \(n\) 次多项式
+\(q(x)=x^n+b_1x^{n-1}+\cdots+b_n\)，
+从 \(x^{2n-1}\) 项起逐项比较
+\(q(x)^2\) 与 \(p(x)\) 的前 \(n\) 个系数。
+每步新系数 \(b_j\) 前系数为2，
+所以唯一可递推确定 \(b_1,\ldots,b_n\)。
+此时 \(p-q^2\) 所有次数
+\(\ge n\) 的系数均为0。
+故 \(r=p-q^2\) 的次数小于 \(n\)。
+
+\solproblem{POLY-4}{高斯二项式的整除性}
+设
+\(F_m(x)=\prod_{j=1}^m(1-x^j)\)。
+由高斯二项式
+\[
+ \begin{bmatrix}k+\ell\\k\end{bmatrix}_x
+ =\frac{F_{k+\ell}(x)}{F_k(x)F_\ell(x)}
+ \in\mathbb Z[x],
+\]
+以及 \(k+\ell\le n\)，
+\[
+ \frac{F_n}{F_kF_\ell}
+ =\begin{bmatrix}k+\ell\\k\end{bmatrix}_x
+ \prod_{j=k+\ell+1}^n(1-x^j)
+ \in\mathbb Z[x].
+\]
+所有因子 \(x^j-1\) 与 \(1-x^j\)
+仅差符号，不影响整除。
+
+\solproblem{POLY-5}{复合交换使平方差可整除}
+由多项式恒等式
+\(P(u)-P(v)\) 可被 \(u-v\) 整除，
+并利用 \(p(q(x))=q(p(x))\)，可写
+\[
+ p(p(x))-q(q(x))
+ =[p(p(x))-p(q(x))]
+ +[q(p(x))-q(q(x))].
+\]
+两个方括号都被 \(p(x)-q(x)\) 整除，
+故原多项式也被它整除。
+
+\solproblem{POLY-7}{构造两个严格递增多项式}
+设待表示的任意多项式为 \(p\)，
+选取多项式 \(h\) 满足
+\(h'(x)=[p'(x)]^2+p'(x)+1
+ =(p'(x)+\tfrac12)^2+\tfrac34>0\)。
+因此 \(h\) 在实轴严格递增。
+另一方面
+\((p+h)'(x)=[p'(x)+1]^2\ge0\)，
+该导数不可能在非退化区间恒为零，
+故 \(p+h\) 也严格递增。
+于是 \(p=(p+h)-h\)
+是两个严格递增多项式之差。
+
+\solproblem{POLY-9}{非负实多项式等于两个平方之和}
+若 \(p\equiv0\) 结论显然。
+否则它的实根均具有偶数重数；
+非实复根成共轭对。
+将复根分组可写成
+\[
+ p(x)=c\,r(x)^2
+ \prod_j[(x-a_j)^2+b_j^2],\qquad c>0.
+\]
+每个二次因子是实多项式平方和，
+且两个平方和的乘积仍为平方和：
+\[
+(u^2+v^2)(s^2+t^2)
+ =(us-vt)^2+(ut+vs)^2.
+\]
+反复应用并吸收 \(c r(x)^2\)，
+得 \(p=q^2+r_1^2\)。
+
+\solproblem{POLY-11}{两三角多项式代数相关}
+令 \(z=e^{it}\)。
+任意三角多项式均为 \(z,z^{-1}\)
+的 Laurent 多项式：
+\(p(t)=P(z)/z^m\)、\(q(t)=Q(z)/z^k\)。
+因为复数域上的一元有理函数域
+\(\mathbb C(z)\) 的超越次数为1，
+两个元素 \(p,q\) 在该域中代数相关。
+故存在非零多项式 \(R(X,Y)\)
+使 \(R(p(t),q(t))\equiv0\)。
+若系数要求实数，取其共轭乘积即可。
+
+\solproblem{POLY-15}{根的成对反对称求和}
+令
+\(p(x)=c\prod_{j=1}^n(x-x_j)\)，根互异。
+在根 \(x_i\) 有
+\[
+ \frac{p''(x_i)}{p'(x_i)}
+ =2\sum_{j\ne i}\frac1{x_i-x_j}.
+\]
+对所有 \(i\) 求和。
+对于每对 \(i<j\)，
+相应两项
+\(1/(x_i-x_j)+1/(x_j-x_i)=0\)。
+故总和为0。
+
+\solproblem{POLY-18}{介值定理分段参数证明}
+令
+\(f_a(x)=12x^3+12ax^2-8ax-3\)。
+有 \(f_a(0)=-3<0\)，
+\[
+ f_a(1)=9+4a,\qquad
+ f_a(1/2)=-\frac32-a.
+\]
+若 \(a\ge-9/4\)，则 \(f_a(1)\ge0\)，
+区间 \((0,1]\) 上有零点；
+当 \(a=-9/4\) 时
+\(f_a(1/2)=3/4>0\)，
+故零点实际落在 \((0,1/2)\)。
+若 \(a<-9/4\)，则
+\(f_a(1/2)>3/4>0\)，
+零点同样位于 \((0,1/2)\)。
+因此对所有 \(a\) 都存在开区间 \((0,1)\) 内的实根。
+
+\solproblem{POLY-25}{单位根之和}
+若 \(\omega=e^{2\pi i/1982}\)，
+1982次单位根是 \(\omega^k\)，
+\(k=0,\ldots,1981\)。
+因为 \(\omega\ne1\) 且 \(\omega^{1982}=1\)，
+\[
+ \boxed{\sum_{k=0}^{1981}\omega^k
+ =\frac{1-\omega^{1982}}{1-\omega}=0}.
+\]
+
+\solproblem{POLY-27}{Lagrange基函数的正负号选择}
+令 \(u=p(-1),v=p(0),w=p(1)\in[0,1]\)。
+二次 Lagrange 插值给出
+\[
+ p(x)=u\frac{x(x-1)}2+v(1-x^2)
+ +w\frac{x(x+1)}2.
+\]
+当 \(0\le x\le1\)，
+第一系数非正，另两系数非负。
+所以
+\[
+ p(x)\le1-x^2+\frac{x(x+1)}2
+ =1+\frac x2-\frac{x^2}2
+ \le\frac98.
+\]
+在 \(x=1/2\) 且 \(u=0,v=w=1\) 时达到等号。
+
+
+\solproblem{POLY-29}{单位根正交性消去交叉项}
+将 \(p(z)=\sum_{j=0}^na_jz^j\) 代入。
+由 \(m>n\) 及单位根正交恒等式
+\[
+ \sum_{k=1}^m e^{2\pi ik(j-\ell)/m}
+ =\begin{cases}m,&j=\ell,\\0,&j\ne\ell,\end{cases}
+ \quad(0\le j,\ell\le n),
+\]
+得
+\[
+ F(r)=m\sum_{j=0}^n|a_j|^2r^{2j}.
+\]
+由于 \(p\) 次数为 \(n>0\)，\(a_n\ne0\)，
+因此对 \(r>0\) 有 \(F'(r)>0\)，即严格递增。
+
+\solproblem{POLY-34}{有限维范数等价给出一致正下界}
+令 \(x=b+ut\)，其中 \(0\le t\le1\)。
+则
+\[
+ u^{-n}p(b+ut)=t^n+\sum_{j=0}^{n-1}c_jt^j
+\]
+是首一 \(n\) 次多项式。
+在有限维空间 \(\mathcal P_n\) 上，
+积分范数
+\(\|q\|_1=\int_0^1|q(t)|\,\mathrm dt\)
+与系数的欧氏范数等价。
+因此存在 \(c_n>0\)，使每个首项系数为1
+的多项式满足 \(\|q\|_1\ge c_n\)
+（例如由线性泛函“取最高次项系数”的有界性）。
+于是
+\[
+ \int_b^{b+u}|p(x)|\,\mathrm dx
+ =u^{n+1}\int_0^1|u^{-n}p(b+ut)|\,\mathrm dt
+ \ge c_nu^{n+1}.
+\]
+% SOURCE-PART solutions/accelerated04-p060-p067.tex aaaf2b1fefa40fced7f77679605b40a32c3ffa95
+% 下编第4/6轮独立数学证明及字面来源校核。
+\chapter{第4轮下编：整数多项式与凸几何的独立解析}
+\solproblem{POLY-39}{结式给出所有整数代值公因数的统一界}
+由 \(p_1,p_2\) 无共同复根，
+其结式 \(R=\operatorname{Res}(p_1,p_2)\)
+是非零整数，并存在 \(A,B\in\mathbb Z[x]\)
+使 \(Ap_1+Bp_2=R\)。
+将 \(x=n\) 代入，任一公共因数
+\(d_n\) 都整除 \(R\)，从而
+\(\boxed{|d_n|\le|R|}\)。
+
+\solproblem{POLY-52}{沿直线极小但整体无极小的多项式}
+取
+\(p(x,y)=(y-x^2)(y-2x^2)\)。
+在过原点的直线 \(y=mx\) 上，
+当 \(m\ne0\)，
+\(p(x,mx)=m^2x^2+O(x^3)\ge0\)
+在原点附近；当 \(m=0\) 时
+\(p(x,0)=2x^4\ge0\)。
+但沿抛物线 \(y=3x^2/2\)
+有 \(p(x,3x^2/2)=-x^4/4<0\)。
+故原点沿每条直线极小，却非平面局部极小。
+
+\solproblem{POLY-53}{全域正但下确界为零的多项式}
+取
+\[
+ p(x,y)=x^2+(xy-1)^2.
+\]
+若 \(p(x,y)=0\)，则必须 \(x=0\)
+且 \(xy=1\)，矛盾，因此处处严格正。
+但沿 \((x,y)=(1/t,t)\)（\(t\to\infty\)），
+\(p(1/t,t)=t^{-2}\to0\)。
+所以 \(\inf p=0\)。
+
+\solproblem{GEO-12B}{立方八面体的基本组合计数}
+题设12个点构成
+三维立方八面体（cuboctahedron）的顶点，
+都位于球面 \(x^2+y^2+z^2=2\)。
+它的面由6个正方形与8个等边三角形组成，
+故 \(V=12,F=14\)。
+各面边数总计 \(6\cdot4+8\cdot3=48\)，
+每条棱属于两个面，所以 \(E=24\)。
+因此
+\(\boxed{(V,E,F)=(12,24,14)}\)。
+
+\solproblem{GEO-13B}{四维立方体中心截面是正八面体}
+四维立方体截面
+\(\{x\in[0,1]^4:\sum x_i=2\}\)
+的极点必须有4个坐标取端点0或1，
+且其中恰有两个坐标为1。
+故顶点共有 \(\binom42=6\) 个。
+其组合结构为三维正八面体，
+有12条棱与8个三角面，
+所以
+\(\boxed{(V,E,F)=(6,12,8)}\)。
+
+\solproblem{GEO-22B}{Gram行列式的二维外幂展开}
+平行四边形面积平方为
+\(\|x\|^2\|y\|^2-(x\cdot y)^2\)。
+直接展开可得
+\[
+ \sum_{i<j}(x_iy_j-x_jy_i)^2
+ =\sum_{i,j}x_i^2y_j^2-\sum_{i,j}x_iy_ix_jy_j
+ =\|x\|^2\|y\|^2-(x\cdot y)^2.
+\]
+而题设右侧双重和每对 \((i,j)\)
+重复两次，所以相等。
+
+\solproblem{GEO-24B}{长方体投影面积的Cauchy公式}
+设单位法向量为 \(u=(u_1,u_2,u_3)\)。
+棱长为 \(a,b,c\) 的长方体，
+投影至垂直 \(u\) 的平面的面积为
+\[
+ A(u)=bc|u_1|+ac|u_2|+ab|u_3|.
+\]
+用 Cauchy--Schwarz，
+\[
+ A(u)\le\sqrt{a^2b^2+a^2c^2+b^2c^2}
+ \sqrt{u_1^2+u_2^2+u_3^2}.
+\]
+右侧第二因子为1；
+取 \(u\) 与 \((bc,ac,ab)\) 同方向即可取等。
+所以最大值为
+\[
+ \boxed{\sqrt{a^2b^2+a^2c^2+b^2c^2}}.
+\]
+当 \(a=b=c=1\) 时即 \(\boxed{\sqrt3}\)。
+
+\solproblem{GEO-26B}{常向量场的散度定理}
+记多面体各面面积为 \(S_i\)、外法向为 \(n_i\)。
+对任意常向量 \(v\)，恒有
+\(\operatorname{div}v=0\)。
+由散度定理
+\[
+ 0=\int_V\operatorname{div}v\,\mathrm dV
+ =\sum_i\int_{F_i}v\cdot n_i\,\mathrm dS
+ =v\cdot\sum_i S_i n_i.
+\]
+因该式对任意 \(v\) 成立，
+所以 \(\boxed{\sum_iS_in_i=0}\)。
+
+\solproblem{GEO-27B}{Cauchy投影公式与曲线长度}
+对凸闭曲线，
+其沿方向 \(\theta\) 的投影长度
+可表示为
+\[
+ l_\theta=\frac12\int_L|\cos(\phi(s)-\theta)|\,\mathrm ds,
+\]
+其中 \(\phi(s)\) 为曲线切向与投影方向所成角。
+对 \(\theta\in[0,\pi]\) 积分并交换积分顺序，
+由于
+\(\int_0^\pi|\cos(\phi-\theta)|\,\mathrm d\theta=2\)，
+得到
+\[
+ \int_0^\pi l_\theta\,\mathrm d\theta
+ =\frac12\int_L2\,\mathrm ds=l.
+\]
+
+\solproblem{GEO-34B}{有理坐标的鞋带公式}
+顶点依序为
+\(P_i=(x_i,y_i)\in\mathbb Q^2\)
+（\(i=1,\ldots,m\)，\(P_{m+1}=P_1\)）。
+由鞋带公式
+\[
+ \operatorname{Area}(P)
+ =\frac12\left|\sum_{i=1}^m
+ (x_iy_{i+1}-x_{i+1}y_i)\right|.
+\]
+由于有理数对加减乘除封闭，
+上式为有理数。
+
+\solproblem{GEO-48B}{有理向量空间的有限维性}
+所有整数坐标向量都属于
+二维有理向量空间 \(\mathbb Q^2\)。
+从序列中按出现顺序选择
+能使前面已选向量张成的
+\(\mathbb Q\)-子空间维数增加的向量，
+至多选出2个。
+设最后选出的下标为 \(N\)，
+从此以后每个 \(x_n\) 都在
+\(x_1,\ldots,x_N\) 的 \(\mathbb Q\)-线性张成中。
+此处讨论的是平面 \(\mathbb R^2\)，故至多2个；
+结论成立。
+
+
+\solproblem{POLY-41}{星与棒构造次数恰为n的多项式双射}
+先以非负整数集 \(\mathbb N_0\) 取代
+以1起始的自然数集。
+定义
+\[
+ P_n(x_1,\ldots,x_n)
+ =\binom{x_1+\cdots+x_n+n-1}{n}
+ +\binom{x_2+\cdots+x_n+n-2}{n-1}
+ +\cdots+\binom{x_n}{1}.
+\]
+各二项式 \(\binom{t}{j}
+=t(t-1)\cdots(t-j+1)/j!\)
+在变量中是次数为 \(j\) 的多项式，
+故总次数不超过 \(n\)。
+当总和 \(s=\sum x_i\) 固定时，
+第一项给出所有总和小于 \(s\) 的
+\(n\)-元非负整数元组的总数
+\(\binom{s+n-1}{n}\)，
+其余项按照尾和
+\(x_2+\cdots+x_n,\ldots,x_n\)
+逐一为当前层中的元组排名，
+恰覆盖从0到 \(\binom{s+n-1}{n-1}-1\)
+的所有整数。
+按 \(s=0,1,2,\dots\) 枚举得到
+\(\mathbb N_0^n\to\mathbb N_0\) 的双射。
+若自然数自1起始，
+改取 \(1+P_n(x_1-1,\ldots,x_n-1)\) 即可。
+
+\solproblem{POLY-54}{Baire定理使分别多项式具有统一次数界}
+对每个 \(m\ge0\)，令
+\(E_m=\{y\in\mathbb R:\deg_x f(\cdot,y)\le m\}\)。
+由给定点值的 \((m+1)\) 阶有限差分
+恒为零这一条件，
+以及对固定 \(x\) 时 \(f(x,y)\)
+为 \(y\) 的多项式（特别连续），
+可知 \(E_m\) 是闭集。
+同时 \(\bigcup_{m\ge0}E_m=\mathbb R\)。
+由Baire范畴定理，
+至少一个 \(E_m\) 包含非空开区间 \(I\)。
+任取互异 \(x_0,\ldots,x_{m+1}\)，
+其 \((m+1)\) 阶差商视为 \(y\) 的多项式，
+在 \(y\in I\) 恒为零，故对所有 \(y\) 恒为零。
+因此对每个 \(y\)，
+\(x\mapsto f(x,y)\) 的次数都不超过 \(m\)。
+再取 \(m+1\) 个互异数 \(x_0,\ldots,x_m\)，
+用Lagrange插值写
+\[
+ f(x,y)=\sum_{j=0}^mL_j(x)f(x_j,y).
+\]
+每个 \(f(x_j,y)\) 是 \(y\) 的多项式，
+故 \(f\) 是二元多项式。
+
+\solproblem{GEO-14}{长方体的内切椭球支撑函数迹恒等式}
+设椭球表示为
+\(E=\{x:x^TQ^{-1}x\le1\}\)，
+其中 \(Q\) 是正定对称矩阵，
+其特征值为 \(a^2,b^2\)
+（或三维为 \(a^2,b^2,c^2\)）。
+以正交单位向量 \(u_i\) 为长方体各法线方向，
+包围椭球的两个平行切平面到中心距离为
+\(h_i=\sqrt{u_i^TQu_i}\)。
+长方体对角线长度平方为
+\[
+ D^2=4\sum_i h_i^2
+ =4\sum_i u_i^TQu_i
+ =4\operatorname{tr}Q,
+\]
+与方向无关。
+因此所有外切矩形或长方体的对角线等长。
+
+\solproblem{GEO-15}{椭球的线性像仍为椭圆}
+写椭球为
+\(E=\{c+Tu:\|u\|_2\le1\}\)，
+其中 \(T\) 为可逆线性变换。
+正交投影 \(P:\mathbb R^3\to\mathbb R^2\)
+作用后，投影区域为
+\[
+ P(E)=\{P(c)+(PT)u:\|u\|\le1\}.
+\]
+因为 \(T\) 可逆、\(P\) 的秩为2，
+\(PT\) 的秩为2；
+其像是二维非退化椭圆盘，
+边界为椭圆。
+
+\solproblem{GEO-14B}{平面截立方体至多2n边且可达到}
+在 \(\mathbb R^n\) 中，单位立方体
+由 \(2n\) 个坐标半空间
+\(0\le x_i\le1\) 给出。
+将其与任意二维平面相交，
+得到最多由 \(2n\) 条边界直线围成的凸多边形，
+因此边数至多 \(2n\)。
+为了达到上界，
+取二维平面参数
+\[
+ x_i=\tfrac12+\varepsilon
+ \bigl(u\cos(i\pi/n)+v\sin(i\pi/n)\bigr),
+ \quad i=1,\ldots,n,
+\]
+其中 \(\varepsilon>0\) 任意。
+其截面在 \((u,v)\) 坐标中由 \(n\) 对
+等距而不同方向的平行直线限制，
+形成具有恰好 \(2n\) 条边的中心对称多边形。
+故所求最大值为 \(\boxed{2n}\)。
+
+\solproblem{GEO-38B}{Ehrhart多项式的三阶差分}
+对整数顶点凸三维多面体 \(V\)，
+令 \(L(k)=\#(kV\cap\mathbb Z^3)\)。
+Ehrhart定理说
+\(L(k)=\operatorname{vol}(V)k^3+c_2k^2+c_1k+1\)。
+对该三次多项式取三阶前向差分，
+有
+\[
+ L(3)-3L(2)+3L(1)-L(0)
+ =3!\operatorname{vol}(V).
+\]
+由于 \(L(0)=1\)，
+即题设恒等式。
+\qcflag{本条依赖Ehrhart定理；最终自足证明
+仍需单独整理。}
+% SOURCE-PART original_answers/accelerated05-printed-p171-MAT09.tex 30b787d2922b28449023b3074dd1cece7b0ede8e
+% 《下编》原书答案PDF171、原题PDF48，
+% 第五章“矩阵与行列式”第9题。来源印刷页已核。
+\chapter{第五轮原著答案：矩阵与行列式第9题}
+
+\section*{原书第9题（录入编号MAT-9）}
+原著在答案 PDF171 用反证法论证
+Cauchy 型矩阵
+\[
+ C_{ij}=\frac1{\lambda_i+j-1},
+ \quad i,j=1,\ldots,n
+\]
+在互异参数 \(\lambda_i\) 与分母不为零的条件下
+行列式非零。
+若行列式为零，存在不全为零的系数
+\(c_0,\ldots,c_{n-1}\)，使
+\[
+ \sum_{j=0}^{n-1}\frac{c_j}{\lambda_i+j}=0
+ \qquad(i=1,\ldots,n).
+\]
+令
+\[
+ R(z)=\sum_{j=0}^{n-1}\frac{c_j}{z+j}
+ =\frac{P(z)}{z(z+1)\cdots(z+n-1)},
+ \quad \deg P\le n-1.
+\]
+因 \(R\) 在互异的 \(n\) 个 \(\lambda_i\)
+取零，必有 \(P\equiv0\)。
+于是 \(R\equiv0\)，考察各简单极点
+\(z=-j\) 的留数，得到所有 \(c_j=0\)，矛盾。
+这对应原书扫描 PDF171 的推理顺序；
+独立新编解答仍在此前的 solutions 文件中，
+使用Cauchy行列式公式直接证明。

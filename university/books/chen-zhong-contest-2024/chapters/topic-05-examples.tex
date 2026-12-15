@@ -1,0 +1,1726 @@
+% SOURCE-PART chapters/72-topic5-original-examples-5-01-to-5-06.tex c634335bdbc1079b783c91e73a58800cd9dc552c
+% 陈仲2024专题五「二重积分与三重积分」原例5.1--5.6。
+% 原始PDF SHA-256=760f0054...2014dfb；物理页207--210，印刷197--200。
+% 忠实保留积分区域与积分表达式，每题单列可审阅证明。
+\section{专题五：二重积分的对称性、换元及极坐标}
+\subsection{源书原例5.1—5.6}
+
+\origexample{5.1}{207}
+（全国2021年初赛题）设
+$D=\{(x,y)\mid x^2+y^2\le\pi\}$，求
+\[
+ I=\iint_D\left(\sin x^2\cos y^2
+          +x\sqrt{x^2+y^2}\right)\,dx\,dy.
+\]
+\origsolution
+圆盘关于 $x\mapsto-x$ 不变，
+而第二项是 $x$ 的奇函数，故积分为0。
+交换 $x,y$（区域不变）得到
+\[
+ \iint_D\sin x^2\cos y^2\,dA
+ =\iint_D\sin y^2\cos x^2\,dA.
+\]
+相加并应用 $\sin u\cos v+\sin v\cos u=\sin(u+v)$，
+\[
+ I=\frac12\iint_D\sin(x^2+y^2)\,dA
+ =\pi\int_0^{\sqrt\pi}r\sin(r^2)\,dr
+ =\boxed{\pi}.
+\]
+
+\origexample{5.2}{207--208}
+（江苏省2019年竞赛题）计算
+\[
+ I=\iint_D
+ \frac{1-x^3y^2}{\bigl(y+2\sqrt{1-x^2}\bigr)^2}
+ \,dx\,dy,\quad
+ D=\{x^2+y^2\le1,\ -y\le x\le y\}.
+\]
+\origsolution
+由于区域关于 $x\mapsto-x$ 对称，
+含 $x^3$ 的项积分为零。这里 $|x|\le1/\sqrt2$，故 $\sqrt{1-x^2}\ge1/\sqrt2$，分母严格正且远离零；各项连续可积，拆项与对称换元合法。
+由 $-y\le x\le y$ 可见 $y\ge|x|\ge0$。
+记 $h(x)=\sqrt{1-x^2}$，
+在右半域有
+$0\le x\le1/\sqrt2,\ x\le y\le h(x)$。
+故
+\[
+ I=2\int_0^{1/\sqrt2}\!\int_x^{h(x)}
+       \frac{dy\,dx}{[y+2h(x)]^2}.
+\]
+先对 $y$ 积分：
+\[
+ I=2\int_0^{1/\sqrt2}
+ \left(\frac1{x+2h(x)}-\frac1{3h(x)}\right)\,dx.
+\]
+含因子2的第二个积分为
+$\frac23\arcsin(1/\sqrt2)=\pi/6$。
+令 $x=\sin t$，$t\in[0,\pi/4]$，
+则
+\[
+ \begin{aligned}
+ J&=\int_0^{1/\sqrt2}\frac{dx}{x+2h(x)}
+ =\int_0^{\pi/4}\frac{\cos t}{\sin t+2\cos t}\,dt\\
+ &=\left[\frac15\ln(\sin t+2\cos t)
+       +\frac25t\right]_0^{\pi/4}\\
+ &=\frac15\ln3-\frac3{10}\ln2+\frac\pi{10}.
+ \end{aligned}
+\]
+因此
+\[
+ \boxed{I=2J-\frac\pi6
+       =\frac25\ln3-\frac35\ln2+\frac\pi{30}}.
+\]
+
+\origexample{5.3}{208--209}
+（江苏省2022年竞赛题）设
+$D=\{(x,y):-1\le x\le1,\ 0\le y\le2\}$，
+求
+\[
+ I=\iint_D\left(\sqrt[3]{x}\cos(y^2)
+ +\max\{x^2+y^2,2y\}\right)\,dx\,dy.
+\]
+\origsolution
+第一项关于 $x$ 为奇函数，积分为零。
+记 $B=\{x^2+(y-1)^2\le1\}$，此圆盘完全位于
+矩形 $D$ 内；在 $B$ 中 $2y\ge x^2+y^2$，
+在其外反之。因此
+\[
+ I=\iint_D(x^2+y^2)\,dA
+   +\iint_B(2y-x^2-y^2)\,dA.
+\]
+矩形上的积分为
+$\int_{-1}^1x^2dx\int_0^2dy+
+ \int_{-1}^1dx\int_0^2y^2dy=20/3$。
+对圆盘 $B$ 采用极坐标
+$0\le\theta\le\pi,\ 0\le r\le2\sin\theta$，
+\[
+ \begin{aligned}
+ \iint_B(2y-r^2)\,dA
+ &=\int_0^\pi\!\int_0^{2\sin\theta}
+   (2r\sin\theta-r^2)r\,dr\,d\theta\\
+ &=\frac43\int_0^\pi\sin^4\theta\,d\theta
+ =\frac\pi2.
+ \end{aligned}
+\]
+所以 $\boxed{I=\frac{20}{3}+\frac\pi2}$。
+圆盘与矩形的交界不影响积分值。独立校验：平移 $u=x,v=y-1$，则圆盘上的修正项为 $1-u^2-v^2$，故其积分为 $2\pi\int_0^1(1-r^2)r\,dr=\pi/2$，无需处理随角度改变的径向上限。
+
+\origexample{5.4}{209}
+（全国2018年考研题）
+$D$ 为摆线
+\[
+ x=t-\sin t,\quad y=1-\cos t,\quad 0\le t\le2\pi
+\]
+与 $x$ 轴围成的平面区域。求
+$\iint_D(x+2y)\,dx\,dy$。
+\origsolution
+由于 $x'(t)=1-\cos t\ge0$，
+且 $x'(t)>0$ 对 $0<t<2\pi$ 成立，所以 $x(t)$ 在闭区间严格递增，从0到 $2\pi$，摆线可唯一表示为连续高度函数；端点导数为零不妨碍定积分换元。
+先对 $y$ 积分：
+\[
+ I=\int_0^{2\pi}
+  \left[x(t)y(t)+y(t)^2\right]x'(t)\,dt.
+\]
+记 $h(t)=1-\cos t$，于是
+\[
+ I=\int_0^{2\pi}
+ [(t-\sin t)h(t)^2+h(t)^3]\,dt.
+\]
+因 $h(2\pi-t)=h(t)$，
+$\int_0^{2\pi}t h^2dt
+ =\pi\int_0^{2\pi}h^2dt
+ =3\pi^2$。
+又
+$\int_0^{2\pi}\sin t\,h(t)^2dt=0$
+（由 $h'= \sin t$），
+而
+$\int_0^{2\pi}(1-\cos t)^3dt=5\pi$。
+故 $\boxed{I=3\pi^2+5\pi}$。
+
+\origexample{5.5}{209--210}
+（江苏省2018年竞赛题）计算
+\[
+ I=\int_{-1}^{1}dx\int_x^{2-|x|}
+   \left(e^{|y|}+\sin(x^3y^3)\right)\,dy.
+\]
+\origsolution
+积分区域
+$D=\{-1\le x\le1,\ x\le y\le2-|x|\}$。
+按直线 $y=-x$ 将区域分为
+$D_1=\{|x|\le1,\ |x|\le y\le2-|x|\}$ 与
+$D_2=\{-1\le x\le0,\ x\le y\le-x\}$，二者仅在边界相交。
+$D_1$ 关于 $x=0$ 对称，
+$D_2$ 关于 $y=0$ 对称，故在两部分
+$\sin(x^3y^3)$ 都作为相应变量的奇函数
+积分为零。对 $D_1$ 保留左半、对 $D_2$ 保留上半，两保留部分恰拼成 $-1\le x\le0,\ 0\le y\le2+x$。利用同样的对称性化为
+\[
+ I=2\int_{-1}^0dx\int_0^{2+x}e^y\,dy.
+\]
+直接计算
+\[
+ I=2\int_{-1}^0(e^{2+x}-1)\,dx
+ =\boxed{2(e^2-e-1)}.
+\]
+
+\origexample{5.6}{210}
+（天津市2003年竞赛题）设 $0<a<b$、
+$0<\varphi<\pi/2$，计算
+\[
+ \begin{aligned}
+ I={}&
+ \int_{0}^{a\sin\varphi} e^{-y^2}dy
+ \int_{\sqrt{a^2-y^2}}^{\sqrt{b^2-y^2}}
+   e^{-x^2}\,dx\\
+ &+\int_{a\sin\varphi}^{b\sin\varphi}
+ e^{-y^2}dy
+ \int_{y\cot\varphi}^{\sqrt{b^2-y^2}}
+   e^{-x^2}\,dx.
+ \end{aligned}
+\]
+\origsolution
+两项正好将第一象限中的扇环
+\[
+ D=\{(r,\theta):a\le r\le b,\quad
+ 0\le\theta\le\varphi\}
+\]
+按高度 $y=a\sin\varphi$ 拆成两块，
+第一项内环边界为 $r=a$，
+第二项内边界为射线 $\theta=\varphi$。事实上，固定 $y\in[0,b\sin\varphi]$，下界为 $y\cot\varphi$ 与 $\sqrt{a^2-y^2}$（后者只在 $y\le a$ 时需要）的较大值；两者在 $y=a\sin\varphi$ 相等，比较平方即知在此之前内圆占优，之后射线占优。
+合并后做极坐标变换，
+\[
+ \begin{aligned}
+ I&=\iint_D e^{-(x^2+y^2)}\,dx\,dy\\
+ &=\int_0^\varphi d\theta\int_a^b
+  r e^{-r^2}\,dr
+ =\boxed{\frac{\varphi}{2}
+ (e^{-a^2}-e^{-b^2})}.
+ \end{aligned}
+\]
+若上下限的换元顺序弄错，容易虚添一块扇形，
+所以合并之前必须明确各块的几何边界。
+% SOURCE-PART chapters/73-topic5-original-examples-5-07-to-5-10.tex 97b2883378eeb47a649986d2aef558fc0f378632
+% 陈仲（2024）专题五原例5.7--5.10；PDF物理页210--213。
+% 直接从用户扫描图像核读，独立严格解析；含单点0/0及原点换元说明。
+\section{专题五：二重积分对称分域与非标准边界（例5.7—5.10）}
+
+\origexample{5.7}{210--211}
+（江苏省2017年竞赛题）设
+\[
+ f(s)=\begin{cases}s,&0\le s\le2,\\
+ 0,&s<0\text{ 或 }s>2,\end{cases}
+\quad D=\{x^2+y^2\le4\}.
+\]
+求 $\displaystyle I=\iint_D
+\frac{f(x+y)}{f(\sqrt{x^2+y^2})}\,dx\,dy$。
+\origsolution
+除原点外分母为
+$f(\sqrt{x^2+y^2})=r>0$；
+原点的 $0/0$ 是面积零的单点，可任意赋值而
+不改变积分。由 Cauchy--Schwarz，$|x+y|/r\le\sqrt2$，所以延拓后被积函数有界，除原点与有限条分界线外连续，因而可积。其余区域被积函数为
+$(x+y)/r$（当 $0\le x+y\le2$）
+或零（当 $x+y\notin[0,2]$）。
+区域及被积函数均在交换 $x,y$ 下不变，
+故取 $y\ge x$ 的半域再乘2。
+同时须有 $x+y\ge0$（即 $\cos\theta+\sin\theta\ge0$）及 $y\ge x$。极坐标中角度须满足
+$\pi/4\le\theta\le3\pi/4$。
+在 $\pi/4\le\theta\le\pi/2$
+上径向上限为 $2/(\cos\theta+\sin\theta)$；
+在 $\pi/2\le\theta\le3\pi/4$
+上径向上限为2，因为 $0\le\cos\theta+\sin\theta\le1$。第一段的角积分可用 $\cos\theta+\sin\theta=\sqrt2\cos(\theta-\pi/4)$ 化为正割积分。于是
+\[
+ \begin{aligned}
+ I&=4\int_{\pi/4}^{\pi/2}
+    \frac{d\theta}{\cos\theta+\sin\theta}
+   +4\int_{\pi/2}^{3\pi/4}
+    (\cos\theta+\sin\theta)\,d\theta\\
+ &=\boxed{2\sqrt2\ln(1+\sqrt2)+4(\sqrt2-1)}.
+ \end{aligned}
+\]
+
+\origexample{5.8}{211}
+（全国2022年考研题）
+$D=\{(x,y):y-2\le x\le\sqrt{4-y^2},\
+0\le y\le2\}$，计算
+\[
+ I=\iint_D\frac{(x-y)^2}{x^2+y^2}\,dx\,dy.
+\]
+\origsolution
+原点处被积函数未定义，但这是面积零的单点，
+不影响积分，且由 $(x-y)^2\le2(x^2+y^2)$ 可知被积函数有界。所给区域的左端点 $y-2$ 满足 $(y-2)^2+y^2\le4$ 对 $0\le y\le2$ 成立，故整个区域确在半径2的上半圆内。记极角为 $\theta\in[0,\pi]$。
+对 $0\le\theta\le\pi/2$，全部
+$0\le r\le2$ 位于 $D$；
+对 $\pi/2\le\theta\le\pi$，
+下边界条件 $x\ge y-2$ 等价于
+$r(\sin\theta-\cos\theta)\le2$，
+故上限为
+$2/(\sin\theta-\cos\theta)$。
+由于
+$(x-y)^2/(x^2+y^2)=(\cos\theta-\sin\theta)^2$，
+可直接积分：
+\[
+ \begin{aligned}
+ I&=2\int_0^{\pi/2}(\cos\theta-\sin\theta)^2d\theta\\
+ &\quad+
+ \int_{\pi/2}^{\pi}\frac{2(\cos\theta-\sin\theta)^2}
+ {(\sin\theta-\cos\theta)^2}\,d\theta\\
+ &=2(\pi/2-1)+2(\pi/2)
+ =\boxed{2\pi-2}.
+ \end{aligned}
+\]
+这避免了对不关于坐标轴对称的区域误用奇偶性。
+
+\origexample{5.9}{211--212}
+（江苏省2016年竞赛题）
+$D=\{(x,y):0\le x\le1,\ 0\le y\le1-x\}$，
+求
+$\displaystyle I=\iint_D|x^2+y^2-x|\,dx\,dy$。
+\origsolution
+令 $u=x-\frac12,v=y$，
+则被绝对值表达式为
+$u^2+v^2-\frac14$，
+区域 $D'=\{-\frac12\le u\le\frac12,\
+0\le v\le\frac12-u\}$。
+首先由直接多项式积分
+\[
+ \iint_{D'}(u^2+v^2-\tfrac14)\,du\,dv
+=\int_0^1\left[(x^2-x)(1-x)+\frac{(1-x)^3}{3}\right]dx=0.
+\]
+令 $B=D'\cap\{u^2+v^2\le1/4\}$。
+$B$ 的左半部分是半径 $1/2$ 的
+左上四分之一圆盘；右半部分是
+$0\le u\le1/2,\,0\le v\le1/2-u$
+的直角三角形。对于 $u\le0$，$1/2-u\ge1/2$，因此左侧圆弧全在三角形内；对于 $u\ge0$，$(1/2-u)^2\le1/4-u^2$ 等价于 $u(2u-1)\le0$，故右侧三角形全在圆盘内。这两个比较严格说明负值区域没有遗漏。
+因此
+\[
+ \begin{aligned}
+ \iint_B(\tfrac14-u^2-v^2)\,du\,dv
+ &=\int_{\pi/2}^{\pi}d\theta\int_0^{1/2}
+    (\tfrac14-r^2)r\,dr\\
+ &\quad+\int_0^{1/2}du\int_0^{1/2-u}
+ (\tfrac14-u^2-v^2)\,dv\\
+ &=\frac\pi{128}+\frac1{48}.
+ \end{aligned}
+\]
+由于绝对值正好将 $B$ 内负的部分变号，
+\[
+ \boxed{I=2\left(\frac\pi{128}+\frac1{48}\right)
+ =\frac\pi{64}+\frac1{24}}.
+\]
+
+\origexample{5.10}{212--213}
+（厦门大学2012年竞赛题）
+连续函数 $f$ 满足
+\[
+ f(s)=s^2+s\int_0^{s^2}f(s^2-t)\,dt
+ +\iint_Df(xy)\,dx\,dy,
+\]
+其中 $D$ 为以 $(1,-1),(-1,1),(1,1)$
+为顶点的三角形，并且 $f(1)=0$。
+证明
+\[
+ 1+\int_0^1f(s)\,ds+\iint_Df(xy)\,dx\,dy=0,
+\]
+并求 $\int_0^1f(s)\,ds$。
+\origsolution
+设 $C=\iint_Df(xy)\,dx\,dy$，
+将内层定积分以 $u=s^2-t$ 换元，
+\[
+ f(s)=s^2+s\int_0^{s^2}f(u)\,du+C.
+\]
+在 $s=1$ 处由 $f(1)=0$ 立即得到
+$1+\int_0^1f+C=0$。
+在 $s=0$ 处得到 $f(0)=C$。
+将方程中 $s$ 换成 $xy$，
+\[
+ f(xy)=x^2y^2+
+ xy\int_0^{x^2y^2}f(u)\,du+f(0).
+\]
+区域为 $D=\{x\le1,y\le1,x+y\ge0\}$；
+这里不等式同时推出 $x,y\ge-1$。
+在 $y\ge x$ 的部分必有 $y\ge0$，
+且 $-y\le x\le y$；在 $x\ge y$ 的部分同理。
+因此区域 $D$ 可按 $y=x$ 分为两部分：
+上部在固定 $y\in[0,1]$ 时
+$x$ 从 $-y$ 到 $y$，
+右部在固定 $x\in[0,1]$ 时
+$y$ 从 $-x$ 到 $x$。
+于是含 $xy$ 的项在两部分分别关于
+$x$ 或 $y$ 为奇函数，其积分均为0。
+而 $\operatorname{area}(D)=2$ 且
+$\iint_Dx^2y^2\,dx\,dy=2\int_0^1 y^2\int_{-y}^y x^2\,dx\,dy=2/9$，所以
+\[
+ C=f(0)=\frac29+2f(0)
+ \quad\Longrightarrow\quad f(0)=-\frac29.
+\]
+代回 $s=1$ 的等式，形式上得到必要条件
+\[
+ \int_0^1f(s)\,ds=-\frac79.
+\]
+但还必须验证题设是否相容。事实上当前题面
+的全部条件彼此矛盾。
+
+设 $m=\min_{[0,1]}f$，由于 $f(0)=-2/9$，
+有 $m\le-2/9<0$。取达到最小值的点
+$s_*\in[0,1]$。若 $s_*=0$，则 $m=-2/9$。
+否则由 $f(1)=0$ 知 $0<s_*<1$，
+原方程及 $\int_0^{s_*^2} f(u)\,du\ge m s_*^2$
+给出
+\[
+ m\ge s_*^2+m s_*^3-\frac29.
+\]
+于是
+\[
+ (1-s_*^3)(m+2/9)
+ \ge s_*^2-\frac29s_*^3>0,
+\]
+这与 $m\le-2/9$ 矛盾。因此 $m=-2/9$，
+必有 $\int_0^1f(s)\,ds\ge-2/9$，
+与形式必要条件 $-7/9$ 矛盾。
+\[
+ \boxed{\text{按当前录入题设，不存在这样的连续函数。}}
+\]
+\origcomment
+上述 $-7/9$ 只是从不相容条件形式推出的数值，
+不是某个实际存在的函数的积分。第一问的恒等式
+仍是代入 $s=1$ 的形式推论，但第二问不能
+宣称存在满足条件的函数。原扫描中的函数方程、
+符号和初值须另行核验；本次不擅自改写题面。
+% SOURCE-PART chapters/74-topic5-original-examples-5-11-to-5-14.tex fdc7829647f9fda44235ad2065b51a1001023563
+% 陈仲2024专题五原例5.11--5.14，原PDF物理页213--215。
+% 按用户上传扫描逐题核对，偏导正则性和广义边界严格注明。
+\section{专题五：环域极限、Jacobian及对称恒等式（例5.11—5.14）}
+
+\origexample{5.11}{213--214}
+（江苏省2019年竞赛题）
+设函数 $f(x,y)$ 具有连续偏导数，
+在单位圆周上值为零；令
+$D_t=\{(x,y):t^2\le x^2+y^2\le1\}$。
+证明
+\[
+ \lim_{t\to0^+}\iint_{D_t}
+ \frac{x f_x(x,y)+y f_y(x,y)}{x^2+y^2}\,dx\,dy
+ =-2\pi f(0,0).
+\]
+\origsolution
+在固定方向 $\theta$ 上设
+$g_\theta(r)=f(r\cos\theta,r\sin\theta)$，
+则
+\[
+ g_\theta'(r)=
+ \cos\theta f_x(r\cos\theta,r\sin\theta)
+ +\sin\theta f_y(r\cos\theta,r\sin\theta).
+\]
+极坐标积分中的雅可比因子 $r$
+恰好抵消原分母与梯度分子的净径向因子，
+所以
+\[
+ \begin{aligned}
+ I(t)&=\int_0^{2\pi}d\theta\int_t^1
+ g_\theta'(r)\,dr\\
+ &=\int_0^{2\pi}
+ [f(\cos\theta,\sin\theta)
+  -f(t\cos\theta,t\sin\theta)]\,d\theta\\
+ &=-\int_0^{2\pi}
+ f(t\cos\theta,t\sin\theta)\,d\theta.
+ \end{aligned}
+\]
+圆周项为零。由于 $f$ 在原点连续、
+且角度区域紧致，
+$ f(t\cos\theta,t\sin\theta)\to f(0,0)$
+对 $\theta$ 一致，故得所证极限。具体地，误差不超过 $2\pi\sup_{|p|\le t}|f(p)-f(0,0)|$，由连续性趋零；若闭盘梯度有界为 $M$，还可估计为 $2\pi Mt$。原被积函数的绝对值在 $r>0$ 时至多 $M/r$，极坐标积分有限。
+若原书「连续偏导数」只针对穿孔域，
+还应另有原点连续的假设，本题按通常
+定义在整个单位圆盘的理解处理。
+
+\origexample{5.12}{214}
+（全国2009年初赛题）
+设 $D=\{x\ge0,y\ge0,x+y\le1\}$，计算
+\[
+ I=\iint_D
+ \frac{(x+y)\ln(1+y/x)}{\sqrt{1-x-y}}\,dx\,dy.
+\]
+\origsolution
+令
+$u=\sqrt{1-x-y}$、
+$v=x/(x+y)$，则
+\[
+ x=(1-u^2)v,\qquad
+ y=(1-u^2)(1-v),\qquad
+ 0\le u,v\le1.
+\]
+Jacobian 的绝对值为 $2u(1-u^2)$，
+且 $\ln(1+y/x)=-\ln v$，
+故
+\[
+ \begin{aligned}
+ I&=2\int_0^1(1-u^2)^2\,du
+     \int_0^1(-\ln v)\,dv\\
+ &=2\left(1-\frac23+\frac15\right)
+ =\boxed{\frac{16}{15}}.
+ \end{aligned}
+\]
+边界上的对数奇性属于可积广义积分；
+同时 $u=0$ 对应根号分母为零。逆变换在开正方形光滑且 Jacobian 非零，先在 $[\varepsilon,1-\varepsilon]^2$ 上换元，再令 $\varepsilon\downarrow0$；原被积函数非负，单调收敛定理给出整个积分，且变换后的乘积可积。另有原书极坐标法的简洁校验：令 $\phi(\theta)=\cos\theta+\sin\theta$，径向换元 $s=r\phi(\theta)$ 得
+\[
+I=\left(\int_0^1\frac{s^2}{\sqrt{1-s}}\,ds\right)
+\left(\int_0^{\pi/2}\frac{\ln(1+\tan\theta)}{\phi(\theta)^2}\,d\theta\right).
+\]
+第一因子为 $16/15$，第二因子令 $w=1+\tan\theta$ 即 $\int_1^\infty \ln w/w^2\,dw=1$，再次得到 $16/15$。
+
+\origexample{5.13}{214--215}
+（江苏省2002年竞赛题）
+设 $f$ 在0处可导，$f(0)=0$，
+\[
+ D_t=\{(x,y):x^2+y^2\le2tx,\ y\ge0\},\ t>0,
+\]
+求
+\[
+ \lim_{t\to0^+}t^{-4}
+ \iint_{D_t}f(\sqrt{x^2+y^2})\,y\,dx\,dy.
+\]
+\origsolution
+在极坐标中
+$0\le\theta\le\pi/2$，
+$0\le r\le2t\cos\theta$，所以
+\[
+ \begin{aligned}
+ \iint_{D_t}f(r)y\,dx\,dy
+ &=\int_0^{2t}r^2f(r)
+   \int_0^{\arccos(r/(2t))}\sin\theta\,d\theta\,dr\\
+ &=\int_0^{2t}r^2f(r)\left(1-\frac r{2t}\right)\,dr.
+ \end{aligned}
+\]
+由 $f(0)=0$ 且在0可导，
+$f(r)=r f'(0)+o(r)$，在 $r\in[0,2t]$
+的小区间上余项可统一控制。原题默认重积分存在；若仅有在0处可导，不能保证邻域可测性。若 $f$ 在右邻域可测，则可导性给局部有界，
+相应的 Lebesgue 积分存在。
+若按通常的重 Riemann 积分理解，则局部可测
+并不足够，例如 $f(s)=s^2\mathbf 1_{\mathbb Q}(s)$
+满足 $f(0)=f'(0)=0$，但 $f(r)y$ 在 $D_t$
+内部 $y>0,r>0$ 的每一点均不连续：
+固定角度微调半径，可取有理或无理半径趋近该点，
+两类极限分别为 $r^2y$ 与零。
+故在该区域上不 Riemann 可积。
+可补充 $f$ 在邻域连续（或直接假定所列重
+Riemann 积分存在），不能仅由零点可导推出
+重积分存在。令 $\omega(t)=\sup_{0<r\le2t}|f(r)/r-f'(0)|$，归一化误差至多 $\omega(t)\int_0^2s^3(1-s/2)\,ds=4\omega(t)/5\to0$，因而
+\[
+ \begin{aligned}
+ \lim_{t\to0^+}\frac{1}{t^4}\iint_{D_t}f(r)y\,dA
+ &=f'(0)\lim_{t\to0^+}
+ \frac1{t^4}\left[\frac{(2t)^4}4-
+ \frac{(2t)^5}{10t}\right]\\
+ &=\boxed{\frac45 f'(0)}.
+ \end{aligned}
+\]
+
+\origexample{5.14}{215}
+（北京市1996年竞赛题）
+$f$ 为连续偶函数，
+$D=\{(x,y):|x|\le a,\ |y|\le a\}$，$a>0$。
+证明
+\[
+ \iint_D f(x-y)\,dx\,dy
+ =2\int_0^{2a}(2a-u)f(u)\,du.
+\]
+\origsolution
+作换元 $u=x-y,\ v=x+y$，
+则
+$x=(u+v)/2,y=(v-u)/2$，
+$|\partial(x,y)/\partial(u,v)|=1/2$。
+区域映成
+$D'=\{(u,v):|u+v|\le2a,\ |u-v|\le2a\}$。
+固定 $u\in[-2a,2a]$，
+由 $\max(|u+v|,|u-v|)=|u|+|v|$ 可知 $|v|\le2a-|u|$，故 $v$ 的截面长度是 $4a-2|u|$。因此
+\[
+ \begin{aligned}
+ \iint_D f(x-y)\,dx\,dy
+ &=\int_{-2a}^{2a}(2a-|u|)f(u)\,du\\
+ &=2\int_0^{2a}(2a-u)f(u)\,du,
+ \end{aligned}
+\]
+第二步使用偶性。
+由于 $f$ 连续、区域紧致，
+换元与 Fubini 定理均可直接使用。
+% SOURCE-PART chapters/75-topic5-original-examples-5-15-to-5-19.tex a0d77d5fb59b76cb57e54b7ea8b63214779e209f
+% 陈仲2024专题五原例5.15--5.19：原PDF物理页216--218，
+% 印刷206--208页；来自完整扫描的原题与重新构造的严格LaTeX推导。
+\section{专题五：交换积分次序与迭代积分（例5.15—5.19）}
+
+\origexample{5.15}{216}
+（北京市1992年竞赛题）
+求反常积分
+\[
+ I=\int_0^1\frac{x^b-x^a}{\ln x}\,dx,\qquad a,b>0.
+\]
+\origsolution
+对 $0<x<1$ 有
+\[
+ \frac{x^b-x^a}{\ln x}
+ =\int_a^b x^s\,ds.
+\]
+由于 $s$ 属于有限区间且 $a,b>0$，
+被积函数 $x^s$ 在两参数的相应区域绝对可积，
+可由 Fubini 定理交换积分顺序：
+\[
+ I=\int_a^b ds\int_0^1x^s\,dx
+ =\int_a^b\frac{ds}{s+1}
+ =\boxed{\ln\frac{b+1}{a+1}}.
+\]
+即使 $b<a$，定积分的方向约定也保持该公式。
+原式在 $x=1$ 连续延拓值为 $b-a$，
+在 $x=0^+$ 的极限为0，故端点无不可积奇性。具体地，对 $s\in[\min(a,b),\max(a,b)]$，有 $0\le x^s\le x^{\min(a,b)}$，因此原商的绝对值至多为 $|b-a|x^{\min(a,b)}$，这也直接证明绝对可积。
+
+\origexample{5.16}{216}
+（精选题）设 $x\ge0$，
+$f_0(x)>0$，递推定义
+\[
+ f_n(x)=\int_0^x f_{n-1}(t)\,dt\quad(n=1,2,\ldots).
+\]
+证明
+\[
+ \boxed{f_n(x)=\frac1{(n-1)!}
+ \int_0^x(x-t)^{n-1}f_0(t)\,dt}.
+\]
+\origsolution
+在各积分存在的常规局部可积假设下，
+$n=1$ 显然成立。假设 $n$ 时成立，
+\[
+ \begin{aligned}
+ f_{n+1}(x)
+ &=\int_0^x f_n(u)\,du\\
+ &=\frac1{(n-1)!}\int_0^x du
+   \int_0^u(u-t)^{n-1}f_0(t)\,dt\\
+ &=\frac1{(n-1)!}\int_0^x f_0(t)
+    \left[\int_t^x(u-t)^{n-1}du\right]dt\\
+ &=\frac1{n!}\int_0^x(x-t)^nf_0(t)\,dt.
+ \end{aligned}
+\]
+因 $f_0\ge0$，交换次序可直接用
+Tonelli 定理；结果若要求为有限值，
+需原递推积分存在且有限。
+由数学归纳法结论对全体正整数 $n$ 成立；$x=0$ 时两端均为零。若按有限值理解，$f_0$ 在每个有限区间可积即足够，不必要求它连续或可微。
+
+\origexample{5.17}{216--217}
+（精选题）设 $f$ 连续可导、$a>0$，
+求
+\[
+ I=\int_0^a dx\int_0^x
+ \frac{f'(y)}{\sqrt{(a-x)(x-y)}}\,dy.
+\]
+\origsolution
+在 $0<y<x<a$ 的三角形区域，
+令 $M=\max_{[0,a]}|f'|$。先对非负绝对值被积函数使用 Tonelli 定理，对 $0\le y<a$，代入 $x=y+(a-y)s$ 得
+\[
+\int_y^a\frac{dx}{\sqrt{(a-x)(x-y)}}
+=\int_0^1\frac{ds}{\sqrt{s(1-s)}}=\pi
+\]
+（末式令 $s=\sin^2 v$）。故绝对积分不超过 $M\pi a<\infty$，从而可用 Fubini 定理换序：
+\[
+ I=\int_0^a f'(y)
+ \left[\int_y^a\frac{dx}
+ {\sqrt{(a-x)(x-y)}}\right]dy.
+\]
+令
+$x=\frac{a+y}{2}+\frac{a-y}{2}\sin t$，
+其中 $-\pi/2<t<\pi/2$，有
+$\sqrt{(a-x)(x-y)}=(a-y)\cos t/2$，
+且 $dx=(a-y)\cos t\,dt/2$。
+先截去两端再取极限，内层积分变成
+$\int_{-\pi/2}^{\pi/2}dt=\pi$，
+所以
+\[
+ \boxed{I=\pi\int_0^af'(y)\,dy
+ =\pi[f(a)-f(0)]}.
+\]
+
+\origexample{5.18}{217}
+（全国2022年初赛题）
+函数 $f(t,u)$ 在正方形 $[0,1]^2$
+上可微，$f(0,0)=0$，
+$\mathrm df|_{(0,0)}=3\,dt+2\,du$。
+求
+\[
+ \lim_{x\to0^+}
+ \frac{\displaystyle\int_0^{x^2}dt
+       \int_x^{\sqrt t} f(t,u)\,du}
+ {1-\sqrt[4]{1-x^4}}.
+\]
+\origsolution
+$0\le t\le x^2$ 时 $\sqrt t\le x$，
+因此原内层积分的积分方向是反向的。
+交换积分顺序后，分子为
+\[
+ -\int_0^x du\int_0^{u^2}f(t,u)\,dt.
+\]
+可微性给出在 $(t,u)\to(0,0)$ 时
+$f(t,u)=3t+2u+o(\sqrt{t^2+u^2})$。
+当 $0\le t\le u^2$、$u\to0^+$，
+有 $3t=O(u^2)$，且 $\sqrt{t^2+u^2}\le\sqrt2u$（$0<u\le1$）。对任意 $\varepsilon>0$，可微余项在充分小邻域内绝对值至多为 $\varepsilon\sqrt{t^2+u^2}$，故余项统一为 $o(u)$，
+于是
+\[
+ \begin{aligned}
+ -\int_0^x du\int_0^{u^2}f(t,u)\,dt
+ &=-\int_0^x(2u^3+o(u^3))\,du\\
+ &=-\frac12x^4+o(x^4).
+ \end{aligned}
+\]
+另一方面
+$1-(1-x^4)^{1/4}=x^4/4+o(x^4)$，
+故
+$\boxed{\text{极限}=-2}$。
+
+\origexample{5.19}{217--218}
+（全国2017年初赛题）
+正函数 $f:\mathbb R\to(0,\infty)$ 连续，
+且对任意实数 $t$ 有
+\[
+ \int_{-\infty}^{+\infty}e^{-|t-x|}f(x)\,dx\le1.
+\]
+证明任意 $a<b$ 均有
+\[
+ \int_a^bf(x)\,dx\le\frac{b-a+2}{2}.
+\]
+\origsolution
+固定 $a<b$。由于 $f\ge0$，
+对所有 $t\in[a,b]$，
+\[
+ \int_a^b e^{-|t-x|}f(x)\,dx\le1.
+\]
+对 $t$ 在 $[a,b]$ 上积分并由 Tonelli
+换序：
+\[
+ \begin{aligned}
+ b-a
+ &\ge\int_a^bf(x)
+   \left(\int_a^be^{-|t-x|}\,dt\right)dx\\
+ &=\int_a^b
+ [2-e^{-(x-a)}-e^{-(b-x)}]f(x)\,dx.
+ \end{aligned}
+\]
+移项得
+\[
+ \begin{aligned}
+ 2\int_a^bf(x)\,dx
+ &\le b-a+
+ \int_a^be^{-(x-a)}f(x)\,dx+
+ \int_a^be^{-(b-x)}f(x)\,dx\\
+ &\le b-a+2,
+ \end{aligned}
+\]
+最后两积分分别由题设取 $t=a,b$ 控制，
+因而结论成立。题设 $f$ 在全实轴严格正，
+甚至可以推出严格小于该上界，
+具体地，$t=a$ 时删去 $[a,b]$ 外的正函数积分会严格减小原卷积积分（例如 $[a-1,a-1/2]$ 的贡献严格为正），故第一个端点积分严格小于1；同理第二个端点积分严格小于1。因此可加强为 $\int_a^bf<(b-a+2)/2$，但印刷命题中的非严格界已足够。
+% SOURCE-PART chapters/76-topic5-original-examples-5-20-to-5-23.tex db447af96e201aa73a12ca53c9c7961bb4e22b1f
+% 陈仲（2024）专题五5.20--5.23，原PDF物理页218--220。
+% 三重积分竞赛原题与可审阅、独立的数学推导。
+\section{专题五：三重积分、球坐标与小球渐近（例5.20—5.23）}
+
+\origexample{5.20}{218}
+（北京市1997年竞赛题）
+已知 $f$ 在 $[0,1]$ 连续，
+$\int_0^1f(x)\,dx=m$，求
+\[
+ I=\int_0^1 dx\int_x^1dy\int_x^y
+ f(x)f(y)f(z)\,dz.
+\]
+\origsolution
+积分区域是
+$\{(x,z,y):0\le x\le z\le y\le1\}$，
+这是单位立方体被三个变量的六种排列划分的
+六个全等测度域之一（变量相等的分界平面为零体积集合，故各块积分相加无重复）。因被积函数
+$f(x)f(y)f(z)$ 对三个变量完全对称，
+可直接由 Fubini 定理得
+\[
+ 6I=\left(\int_0^1 f(t)\,dt\right)^3=m^3.
+\]
+因此 $\boxed{I=m^3/6}$。
+上述对称性不要求 $f$ 非负；
+连续性保证绝对可积。
+
+\origexample{5.21}{219}
+（厦门大学2020年竞赛题）
+令 $\Omega_n=\{x^2+y^2+z^2\le n^2\}$，
+$[s]$ 为不超过实数 $s$ 的最大整数，求
+\[
+ I=\lim_{n\to\infty}
+ \frac1{n^4}\iiint_{\Omega_n}
+ [\sqrt{x^2+y^2+z^2}]\,dV.
+\]
+\origsolution
+记 $r=\sqrt{x^2+y^2+z^2}$。
+对所有 $r\ge0$，
+$r-1<[r]\le r$。
+在球域上积分并归一化，得到
+\[
+ \begin{aligned}
+ \frac1{n^4}\iiint_{\Omega_n}r\,dV
+ -\frac{\operatorname{Vol}(\Omega_n)}{n^4}
+ &\le\frac1{n^4}\iiint_{\Omega_n}[r]\,dV\\
+ &\le\frac1{n^4}\iiint_{\Omega_n}r\,dV.
+ \end{aligned}
+\]
+而
+\[
+ \iiint_{\Omega_n}r\,dV
+ =4\pi\int_0^n r^3\,dr=\pi n^4,
+\quad
+ \operatorname{Vol}(\Omega_n)=\frac{4\pi n^3}{3}.
+\]
+所以由夹逼定理
+$\boxed{I=\pi}$。此法比逐层求和更短，
+且不会误把取整函数看成在球壳上连续。原书球壳求和法可得更精确的有限式：对正整数 $n$，
+\[
+\iiint_{\Omega_n}[r]\,dV=\frac{4\pi}{3}\sum_{k=0}^{n-1}k(3k^2+3k+1)
+=\pi n^4-\frac{2\pi}{3}n^3-\frac{\pi}{3}n^2.
+\]
+这是应用立方、平方及一次幂和公式所得；球壳交界面的取整值不影响积分。
+
+\origexample{5.22}{219}
+（厦门大学2019年竞赛题）
+$\Omega=\{x^2+y^2+z^2\le1\}$，计算
+\[
+ I=\iiint_\Omega[(x+y)^2+(y+z)^2]\,dx\,dy\,dz.
+\]
+\origsolution
+展开被积函数为
+$x^2+2y^2+z^2+2xy+2yz$。
+单位球关于任一坐标反射对称，
+故 $\iiint_\Omega xy\,dV=
+\iiint_\Omega yz\,dV=0$，
+又关于三个坐标置换对称，
+\[
+ \iiint_\Omega x^2\,dV=
+ \iiint_\Omega y^2\,dV=
+ \iiint_\Omega z^2\,dV
+ =\frac13\iiint_\Omega r^2\,dV.
+\]
+因此
+\[
+ I=\frac43\cdot4\pi\int_0^1r^4\,dr
+ =\boxed{\frac{16\pi}{15}}.
+\]
+
+\origexample{5.23}{219--220}
+（江苏省2002年竞赛题）
+$f$ 在0可导且 $f(0)=0$。当 $t>0$ 时设
+$\Omega_t=\{x^2+y^2+z^2\le2tz\}$，求
+\[
+ \lim_{t\to0^+}\frac1{t^5}
+ \iiint_{\Omega_t}f(x^2+y^2+z^2)\,dV.
+\]
+\origsolution
+采用球坐标
+$z=r\cos\varphi$；
+球域条件化为
+$0\le\varphi\le\pi/2$、
+$0\le r\le2t\cos\varphi$、
+$0\le\theta\le2\pi$。
+换序为先对极角 $\varphi$ 积分、再对径向变量 $r$ 积分，得到
+\[
+ \begin{aligned}
+ \iiint_{\Omega_t}f(r^2)\,dV
+ &=2\pi\int_0^{2t}r^2f(r^2)
+ \left(\int_0^{\arccos(r/(2t))}\sin\varphi\,d\varphi\right)dr\\
+ &=2\pi\int_0^{2t}r^2f(r^2)
+ \left(1-\frac r{2t}\right)dr.
+ \end{aligned}
+\]
+由 $f(0)=0$ 及可导性，
+$f(r^2)=f'(0)r^2+o(r^2)$，
+在 $r\in[0,2t]$ 上余项可统一控制。须说明原题默认所列重积分存在；仅在0可导并不能单独保证任一邻域内的可测性或 Riemann 可积性。若 $f$ 在0右侧某邻域可测，则由可导性得局部有界，因而这里的 Lebesgue 积分存在。
+对于 Riemann 积分还须另有相应可积条件。
+例如 $f(s)=s^2\mathbf 1_{\mathbb Q}(s)$ 在零点可导，
+但 $f(r^2)$ 在球域内部的每个非零点不连续，
+因为沿同一径向可令 $r^2$ 分别取有理和无理值
+趋于原值。该函数不 Riemann 可积。
+故若采用 Riemann 口径，应假定所列三重积分
+存在，或补充邻域连续性等充分条件。记 $\omega(t)=\sup_{0<s\le4t^2}|f(s)/s-f'(0)|$，则 $\omega(t)\to0$，归一化误差绝对值不超过 $(32\pi/15)\omega(t)$。
+故极限为
+\[
+ \begin{aligned}
+ 2\pi f'(0)\lim_{t\to0^+}\frac1{t^5}
+ \left[\frac{(2t)^5}{5}-\frac{(2t)^6}{12t}\right]
+ =\boxed{\frac{32\pi}{15}f'(0)}.
+ \end{aligned}
+\]
+这里 $z\ge0$ 自动由球域不等式推出，
+不能将负半球再重复计算。独立校验：令 $(x,y,z)=t(X,Y,Z)$，新域为以 $(0,0,1)$ 为心、半径1的球。该球的 $\int (X^2+Y^2+Z^2)dV$ 等于中心球的径向二次矩 $4\pi/5$ 加体积 $4\pi/3$，一次项由对称性消失，故同为 $32\pi/15$。
+% SOURCE-PART chapters/77-topic5-original-examples-5-24-to-5-26.tex 99aee84eb99e4d89e7b39bf2c3a6f1926c3b5384
+% 陈仲2024专题五原例5.24--5.26；扫描物理页220--222
+% （原书210--212页）；依原书题意给出独立计算并检查临界边界。
+\section{专题五：球壳截面、立方体积分与椭球质量（例5.24—5.26）}
+
+\origexample{5.24}{220}
+（全国2018年初赛题）
+求空间区域 $G$
+\[
+ x^2+y^2+(z-2)^2\ge4,\quad
+ x^2+y^2+(z-1)^2\le9,\quad z\ge0
+\]
+上的三重积分
+$\displaystyle I=\iiint_G(x^2+y^2)\,dV$。
+\origsolution
+令 $\rho^2=x^2+y^2$。
+由两个球面可见 $0\le z\le4$；
+在每个固定 $z$ 的截面，半径满足
+\[
+ \sqrt{4-(z-2)^2}\le\rho
+ \le\sqrt{9-(z-1)^2}.
+\]
+这些上下限在 $0\le z\le4$ 均有定义，
+且上限平方减去下限平方为 $8-2z\ge0$，故下限不超过上限。两球球心距离为1、半径之差也为1，故内球与外球内切；内球整体位于 $z\ge0$，仅在原点触及底平面。柱坐标得到
+\[
+ \begin{aligned}
+ I&=\int_0^4dz\int_0^{2\pi}d\theta
+ \int_{\sqrt{4-(z-2)^2}}^{\sqrt{9-(z-1)^2}}
+ \rho^3\,d\rho\\
+ &=\frac\pi2\int_0^4
+ \Bigl([9-(z-1)^2]^2-
+ [4-(z-2)^2]^2\Bigr)\,dz.
+ \end{aligned}
+\]
+令 $t=z-2\in[-2,2]$。
+括号化为
+$48-32t-4t^2+4t^3$，
+由奇函数积分为零，
+\[
+ I=\frac\pi2\int_{-2}^{2}(48-4t^2)\,dt
+ =\boxed{\frac{256\pi}{3}}.
+\]
+
+\origexample{5.25}{220--221}
+（全国2019年决赛题）
+对单位立方体
+$\Omega=\{0\le x,y,z\le1\}$，求
+\[
+ I=\iiint_\Omega\frac{dx\,dy\,dz}
+ {(1+x^2+y^2+z^2)^2}.
+\]
+\origsolution
+利用 $x,y$ 的置换对称性，
+仅在截面 $0\le y\le x\le1$ 积分后乘2。
+该部分改为极坐标时
+$0\le\theta\le\pi/4$、
+$0\le\rho\le\sec\theta$，所以
+\[
+ \begin{aligned}
+ I&=2\int_0^1dz\int_0^{\pi/4}d\theta
+ \int_0^{\sec\theta}
+ \frac{\rho\,d\rho}{(1+\rho^2+z^2)^2}\\
+ &=\int_0^1dz\int_0^{\pi/4}
+ \left(\frac1{1+z^2}-
+       \frac1{1+z^2+\sec^2\theta}\right)d\theta.
+ \end{aligned}
+\]
+第一项积分为
+$\frac\pi4\arctan1=\pi^2/16$。
+对第二项，令 $z=\tan u$，
+$0\le u\le\pi/4$，则
+\[
+ J=\int_0^{\pi/4}\int_0^{\pi/4}
+ \frac{\sec^2u}{\sec^2u+\sec^2\theta}\,du\,d\theta.
+\]
+对换 $u,\theta$ 后，
+两分式之和恒为1，因此
+$2J=(\pi/4)^2$，即 $J=\pi^2/32$。
+于是
+\[
+ \boxed{I=\frac{\pi^2}{16}-\frac{\pi^2}{32}
+ =\frac{\pi^2}{32}}.
+\]
+这里的参数交换是在紧正方形上进行，
+不存在广义积分的合法性问题。对换时分母恒正，两被积函数的和为1，故可直接在正方形上积分求出 $J$，不必求其原函数。
+
+\origexample{5.26}{221--222}
+（全国2016年初赛题）
+物体区域为
+\[
+ \Omega:\ x^2+y^2+2z^2\le x+y+2z,
+\]
+密度为 $\rho(x,y,z)=x^2+y^2+z^2$，
+求总质量
+$M=\iiint_\Omega(x^2+y^2+z^2)\,dV$。
+\origsolution
+平移
+$u=x-\frac12,v=y-\frac12,w=z-\frac12$，
+则区域变成
+$E=\{u^2+v^2+2w^2\le1\}$。
+密度展开为
+\[
+ x^2+y^2+z^2=u^2+v^2+w^2+u+v+w+\frac34.
+\]
+椭球关于三个坐标原点反射对称，
+所以三个一次项积分均为零。
+椭球半轴为 $(1,1,1/\sqrt2)$，体积
+$V(E)=4\pi/(3\sqrt2)$，所以常数部分为
+$\frac34V(E)=\sqrt2\pi/2$。
+按 $w'= \sqrt2w$ 将椭球变为单位球，
+Jacobian 为 $1/\sqrt2$；
+单位球的三个二次矩相等，且三者之和为 $4\pi\int_0^1r^4dr=4\pi/5$，故各为 $4\pi/15$，
+从而
+\[
+ \iiint_E(u^2+v^2+w^2)\,dudvdw
+ =\frac1{\sqrt2}\left(1+1+\frac12\right)
+ \frac{4\pi}{15}
+ =\frac{\sqrt2\pi}{3}.
+\]
+因此
+\[
+ \boxed{M=\frac{\sqrt2\pi}{2}
+       +\frac{\sqrt2\pi}{3}
+       =\frac{5\sqrt2\pi}{6}}.
+\]
+% SOURCE-PART chapters/78-topic5-original-examples-5-27-to-5-33.tex 7573704e1b5c5b7e3965a39b56b9401820d66f43
+% 陈仲《高等数学竞赛题解析教程（2024）》专题五原例5.27—5.33。
+% 直接核对用户原扫描PDF物理页222—226（原书印刷212—216页）。
+% 本章为原题编号与独立重写的LaTeX证明，非另造练习。
+\section{专题五：利用重积分证明不等式——原例5.27—5.33}
+
+\origexample{5.27}{222}
+（广东省1991年竞赛题）设
+$D=\{x^2+y^2\le1\}$，证明
+\[
+ \frac{61\pi}{165}\le
+ \iint_D\sin\!\bigl((x^2+y^2)^{3/2}\bigr)\,dx\,dy
+ \le\frac{2\pi}{5}.
+\]
+\origsolution
+令 $r=\sqrt{x^2+y^2}$，作极坐标换元，
+\[
+ I=2\pi\int_0^1r\sin(r^3)\,dr.
+\]
+对于 $u\ge0$ 有 $u-u^3/6\le\sin u\le u$。
+取 $u=r^3$ 并利用积分的保序性，
+\[
+ 2\pi\int_0^1r\left(r^3-\frac{r^9}{6}\right)dr
+ \le I\le2\pi\int_0^1r^4\,dr.
+\]
+两端分别为
+$2\pi(1/5-1/66)=61\pi/165$ 和
+$2\pi/5$，故命题成立。
+原书三角不等式的导数证明：$u-\sin u$ 在 $u\ge0$ 上导数 $1-\cos u\ge0$，且零点值为0；$H(u)=\sin u-u+u^3/6$ 满足 $H''(u)=u-\sin u\ge0$、$H(0)=H'(0)=0$，故 $H(u)\ge0$。本题仅需 $0\le u\le1$。
+
+
+% QA-20261124-8EXISTING: 例5.27——严格性的加强，不新增原题
+\origcomment
+实际上两侧均可改为严格不等式。对每个 $u\in(0,1]$，
+$u-u^3/6<\sin u<u$：
+上界由 $\sin u<u$ 得到；下界可令
+$H(u)=\sin u-u+u^3/6$，
+则 $H(0)=0$ 且
+$H'(u)=\cos u-1+u^2/2>0$
+（$u>0$ 时 $1-\cos u<u^2/2$）。
+由于 $u=r^3$ 在 $0<r<1$ 上严格为正，
+乘以极坐标测度 $2\pi r\,dr$ 并积分，
+两端严格小于和大于原积分。这是对原命题
+非严格上下界的加强，并非另一道原题。
+
+\origexample{5.28}{222--223}
+（莫斯科化工机械学院1977年竞赛题）证明对 $x>0$，
+\[
+ \frac{\pi}{2}(1-e^{-x^2/2})
+ <\left(\int_0^xe^{-t^2/2}\,dt\right)^2
+ <\frac{\pi}{2}(1-e^{-x^2}).
+\]
+\origsolution
+记第一象限正方形
+$Q=[0,x]^2$，
+以及两个第一象限圆扇区
+$D_1=\{u,v\ge0:u^2+v^2\le x^2\}$、
+$D_2=\{u,v\ge0:u^2+v^2\le2x^2\}$。
+有真包含关系 $D_1\subsetneq Q\subsetneq D_2$，
+其差集均有正面积。
+因 $e^{-(u^2+v^2)/2}>0$，
+\[
+ \iint_{D_1}e^{-(u^2+v^2)/2}\,dudv
+ <\iint_Qe^{-(u^2+v^2)/2}\,dudv
+ <\iint_{D_2}e^{-(u^2+v^2)/2}\,dudv.
+\]
+正方形积分是原式的平方，而对半径
+$R$ 的四分之一圆积分为
+\[
+ \int_0^{\pi/2}d\theta\int_0^R
+ \rho e^{-\rho^2/2}\,d\rho
+ =\frac\pi2(1-e^{-R^2/2}).
+\]
+分别取 $R=x,\sqrt2x$ 即得严格双边界。
+\origcomment
+补充推论（非原书新增题）：令 $x\to+\infty$，两侧均趋于 $\pi/2$，由夹逼及积分非负性得 $\int_0^\infty e^{-t^2/2}dt=\sqrt{\pi/2}$；因此也独立证明了此反常积分的收敛性。
+
+\origexample{5.29}{223--224}
+（清华大学1985年竞赛题）
+设 $f$ 在 $[0,1]$ 连续、单调减少且 $f>0$。
+证明
+\[
+ \left(\int_0^1xf(x)^2dx\right)
+ \left(\int_0^1f(x)dx\right)
+ \le
+ \left(\int_0^1xf(x)dx\right)
+ \left(\int_0^1f(x)^2dx\right),
+\]
+并给出物理解释。
+\origsolution
+对任意 $x,y\in[0,1]$，
+由 $f$ 非增可知
+$(x-y)(f(x)-f(y))\le0$。
+再乘非负因子 $f(x)f(y)$
+并在单位正方形上积分，
+\[
+ \iint_{[0,1]^2}
+ f(x)f(y)(x-y)(f(x)-f(y))\,dxdy\le0.
+\]
+展开，使用变量交换对称性，得到
+\[
+ 2\left[
+ \left(\int_0^1xf(x)^2dx\right)
+ \left(\int_0^1f(x)dx\right)
+ -
+ \left(\int_0^1xf(x)dx\right)
+ \left(\int_0^1f(x)^2dx\right)\right]\le0.
+\]
+因而所证不等式成立。
+物理上可把 $f^2(x)$ 和 $f(x)$ 分别视为
+长度为1的非均匀细杆质量线密度：
+$f$ 单调下降，平方后相对地进一步把
+质量集中在靠近 $x=0$ 的一端，故
+按 $f^2$ 加权的质心位置不大于按 $f$
+加权的质心位置；分母均严格为正。
+
+
+% QA-20261124-8EXISTING: 例5.29——完整等号分类，不新增原题
+\origcomment
+等号当且仅当 $f$ 为常函数。确实，
+前述双重积分的被积函数
+$f(x)f(y)(x-y)(f(x)-f(y))$ 处处非正。
+若 $f$ 非常数，连续、正值且非增保证存在
+$0\le s<t\le1$ 使 $f(s)>f(t)$；
+由连续性，在 $(x,y)$ 接近 $(t,s)$ 的
+一块正面积邻域内，上述被积函数严格小于零，
+故其二重积分严格为负，原不等式必严格。
+反过来，常值 $f$ 两边显然相等。
+
+\origexample{5.30}{224}
+（东南大学2021年竞赛题）
+$f:[0,1]\to[0,\infty)$ 连续可微，
+证明
+\[
+ \left|\int_0^1f(x)^3dx-
+ f(0)^2\int_0^1f(x)dx\right|
+ \le
+ \max_{0\le t\le1}|f'(t)|
+ \left(\int_0^1f(x)dx\right)^2.
+\]
+\origsolution
+令 $M=\max_{[0,1]}|f'|$，由微积分基本定理，
+\[
+ f(x)^2-f(0)^2
+ =2\int_0^xf(t)f'(t)\,dt.
+\]
+因此用 $f(x),f(t)\ge0$ 有
+\[
+ \begin{aligned}
+ \left|\int_0^1f(x)(f(x)^2-f(0)^2)\,dx\right|
+ &\le2M\int_0^1dx\int_0^xf(x)f(t)\,dt\\
+ &=M\iint_{[0,1]^2}f(x)f(t)\,dxdt\\
+ &=M\left(\int_0^1f(x)dx\right)^2,
+ \end{aligned}
+\]
+其中第二步把单位正方形中对称的两半相加。
+故原式成立；$M$ 存在由导数连续及紧致性保证。系数1不能统一减小：取 $f(x)=a+bx$，$a>0,b>0$，则 $M=b$，且积分恒等式中的被积因子非负、$f'(t)=b$ 恒成立，所以上述每一步均取等。
+
+\origcomment
+等号恰在非负仿射函数上成立。
+若 $M=0$，$f$ 恒为非负常数，结论显然。
+设 $M>0$ 且取等，则必有 $\int_0^1f>0$；
+令 $\sigma\in\{1,-1\}$ 为原积分差的符号。
+由等号及积分恒等式，连续非负函数
+$f(x)f(t)(M-\sigma f'(t))$ 在三角形
+$0\le t\le x\le1$ 上积分为零，故处处为零。
+对任意 $t<1$ 且 $f(t)>0$，可取 $x>t$
+充分接近 $t$ 使 $f(x)>0$，于是
+$f'(t)=\sigma M$。任何正值区间都不能在
+$(0,1)$ 内有零值端点，否则该端点为非负可微
+函数的局部极小点，导数必须为零，却由导数连续性
+等于 $\sigma M\ne0$，矛盾。
+故 $f>0$ 在整个 $(0,1)$ 上成立，
+并由连续性得到 $f(x)=a+\sigma Mx$ 在闭区间成立。
+反之，任何在 $[0,1]$ 非负的仿射函数均取等。
+
+\origexample{5.31}{224--225}
+（全国2014年决赛题）令
+$D=[0,1]^2$。若 $f$ 具有连续二阶偏导数，
+$f(0,y)=f(x,0)=0$ 且
+$f_{xy}(x,y)\le A$（任意 $(x,y)\in D$），
+证明
+\[
+ \iint_D f(x,y)\,dxdy\le\frac A4.
+\]
+\origsolution
+由坐标边上的零边界条件，
+\[
+ f(x,y)=\int_0^x\int_0^y f_{xy}(u,v)\,dv\,du
+ \le\int_0^x\int_0^y A\,dv\,du=Axy.
+\]
+在 $0\le x,y\le1$ 上积分得
+\[
+ \iint_D f(x,y)\,dxdy
+ \le A\int_0^1x\,dx\int_0^1y\,dy
+ =\boxed{\frac A4}.
+\]
+无须假定 $A$ 或 $f$ 非负；
+对任何实常数 $A$，逐点积分保序仍成立。
+取 $f(x,y)=Axy$ 可达到等号。原书的权函数法亦可独立复算：对连续的 $f_{xy}$ 使用有限区域 Fubini 定理，
+\[
+\iint_D f=\int_0^1\int_0^1(1-u)(1-v)f_{xy}(u,v)\,dv\,du.
+\]
+该权函数非负，其积分为 $1/4$，故同样得上界。
+
+
+% QA-20261124-8EXISTING: 例5.31——等号必要性，不新增原题
+\origcomment
+该常数 $A/4$ 不仅可达到，而且等号
+\emph{恰当且仅当} $f(x,y)=Axy$。
+证明：令 $G(x,y)=Axy-f(x,y)$。
+由本题积分表示与 $f_{xy}\le A$，
+$G$ 在闭方形连续且处处非负。
+若原积分取到 $A/4$，则
+$\iint_DG=0$，连续非负函数积分为零
+迫使 $G\equiv0$。于是 $f=Axy$；
+反向代入 $f_{xy}=A$ 与边界条件即可取等。
+该判定对任意实数 $A$ 均有效。
+
+\origexample{5.32}{225}
+（广东省1991年竞赛题）
+设 $f$ 在 $D=[0,1]^2$ 上有连续的四阶偏导，
+在整个边界 $\partial D$ 上恒为0，且
+$|f_{xxyy}|\le3$。证明
+\[
+ \left|\iint_D f(x,y)\,dxdy\right|\le\frac1{48}.
+\]
+\origsolution
+取权函数 $g(x,y)=xy(1-x)(1-y)$。
+有 $g_{xxyy}=4$、$g\ge0$。
+为严格追踪四次分部积分的边界项，
+记 $p(x)=x(1-x)$、$q(y)=y(1-y)$，
+于是 $g(x,y)=p(x)q(y)$。
+由 $f(0,y)=f(1,y)=0$ 对 $y$ 求两次导数，
+有 $f_{yy}(0,y)=f_{yy}(1,y)=0$。
+又 $p(0)=p(1)=0$、$p''=-2$，所以
+\[
+ \begin{aligned}
+ \int_0^1 p(x)f_{xxyy}(x,y)\,dx
+ &=[pf_{xyy}-p'f_{yy}]_{x=0}^{1}
+   +\int_0^1p''(x)f_{yy}(x,y)\,dx\\
+ &=-2\int_0^1f_{yy}(x,y)\,dx.
+ \end{aligned}
+\]
+同理，$f(x,0)=f(x,1)=0$、
+$q(0)=q(1)=0$ 且 $q''=-2$，故
+\[
+ \int_0^1q(y)f_{yy}(x,y)\,dy
+ =[qf_y-q'f]_{y=0}^{1}
+   +\int_0^1q''(y)f(x,y)\,dy
+ =-2\int_0^1f(x,y)\,dy.
+\]
+由连续性和 Fubini 定理合并可得
+\[
+ \iint_D g\,f_{xxyy}\,dxdy
+ =(-2)(-2)\iint_D f\,dxdy
+ =4\iint_D f\,dxdy.
+\]
+这样并未错误地假设 $g_x$ 在竖直边界为零；
+真正消去该项的是 $f_{yy}=0$。
+于是
+\[
+ \left|\iint_D f\right|
+ \le\frac14\iint_D g\,|f_{xxyy}|
+ \le\frac34
+ \left(\int_0^1x(1-x)\,dx\right)^2
+ =\frac34\left(\frac16\right)^2
+ =\boxed{\frac1{48}}.
+\]
+此常数还是\emph{最优}的：令
+$f(x,y)=\frac34xy(1-x)(1-y)$，
+则 $f|_{\partial D}=0$，
+$f_{xxyy}\equiv3$，并且
+$\iint_D f\,dxdy
+ =\frac34(\frac16)^2=\frac1{48}$，
+故等号确可达到（负号函数也可达到绝对值上界）。进一步，若等号成立，则由 $g>0$ 于开方形以及 $f_{xxyy}$ 连续，必有 $f_{xxyy}\equiv3$ 或 $\equiv-3$：取积分符号 $\sigma\in\{1,-1\}$，连续非负函数 $g(3-\sigma f_{xxyy})$ 的积分为零，故内域处处为零，延拓至边界。令 $w=f-\sigma(3/4)g$，则 $w_{xxyy}=0$，且 $w$ 在边界为零。固定 $y$，$w_{yy}$ 关于 $x$ 为仿射函数、两端为零，故 $w_{yy}=0$；再固定 $x$，$w$ 关于 $y$ 为仿射函数、两端为零，故 $w=0$。因此取等函数恰为 $\pm(3/4)g$。
+
+\origexample{5.33}{225--226}
+（全国2015年初赛题）设 $f$ 在单位圆盘
+$x^2+y^2\le1$ 上具有连续二阶偏导，
+$f(0,0)=f_x(0,0)=f_y(0,0)=0$，且
+\[
+ (f_{xx})^2+2(f_{xy})^2+(f_{yy})^2\le M.
+\]
+证明
+\[
+ \left|\iint_{x^2+y^2\le1} f(x,y)\,dxdy\right|
+ \le\frac{\pi\sqrt M}{4}.
+\]
+\origsolution
+因为左边为平方和，$M\ge0$。
+对固定 $\boldsymbol h=(x,y)$，
+沿线段 $t\mapsto f(t\boldsymbol h)$
+使用一元 Taylor 积分余项：
+\[
+ f(x,y)=\int_0^1(1-t)
+ \begin{pmatrix}x&y\end{pmatrix}
+ H_f(tx,ty)
+ \binom{x}{y}\,dt.
+\]
+将二次型视为 Frobenius 内积，用
+Cauchy--Schwarz，
+\[
+ |x^2f_{xx}+2xyf_{xy}+y^2f_{yy}|
+ \le\sqrt{x^4+2x^2y^2+y^4}\,
+ \sqrt{(f_{xx})^2+2(f_{xy})^2+(f_{yy})^2}
+ \le\sqrt M\,(x^2+y^2).
+\]
+于是
+$|f(x,y)|\le\frac12\sqrt M(x^2+y^2)$。
+对单位圆盘积分，并用极坐标计算
+$\iint_D(x^2+y^2)\,dxdy
+=2\pi\int_0^1r^3dr=\pi/2$，
+得所证上界。此处连续二阶偏导保证 Hessian 对称，且单位圆盘为凸域，所有 Taylor 展开所用的线段均在原定义域内。若 $M>0$，原书上界实际上严格：若积分绝对值等于 $\pi\sqrt M/4$，则连续函数 $\sqrt M(x^2+y^2)/2-\sigma f(x,y)$ 非负且积分为零（$\sigma$ 为原积分的符号），故 $f=\sigma\sqrt M(x^2+y^2)/2$。但其 Hessian 平方和为 $2M>M$，矛盾。$M=0$ 时 Hessian 恒零，结合原点初值只能有 $f=0$。此处不宣称原书上界的常数最优。
+% SOURCE-PART chapters/79-topic5-original-examples-5-34-to-5-36.tex 622a9536b3afa39ba14349a17d0a29aa3e07d0e5
+% 陈仲（2024）专题五原例5.34—5.36：源扫描物理页226—228
+% （印刷216—218页）；从原书几何条件推导体积，独立LaTeX重写。
+\section{专题五：重积分的几何应用（原例5.34—5.36）}
+
+\origexample{5.34}{226--227}
+（江苏省2000年竞赛题）
+两个球的半径分别为 $a,b$，满足 $a>b>0$，
+且小球球心在大球球面上。
+求小球中位于大球内部的那部分体积。
+\origsolution
+将大球中心置于原点，小球中心置于
+$(0,0,a)$，两球分别为
+\[
+ x^2+y^2+z^2\le a^2,\qquad
+ x^2+y^2+(z-a)^2\le b^2.
+\]
+两球面相交圆所在平面由方程相减可得
+$z_0=a-b^2/(2a)$。
+固定高度 $z$ 时，大、小球的截面半径平方分别为 $a^2-z^2$ 和 $b^2-(z-a)^2$，后者减前者为 $2a(z-z_0)$。故交集由小球在 $z\le z_0$ 的球冠
+与大球在 $z\ge z_0$ 的球冠组成。
+两球冠相应高度为
+\[
+ h_b=z_0-(a-b)=b-\frac{b^2}{2a},
+ \qquad h_a=a-z_0=\frac{b^2}{2a}.
+\]
+半径 $R$、冠高 $h$ 的球冠体积为
+$V_{\rm cap}(R,h)=\pi h^2(R-h/3)$；
+此公式由
+$\pi\int_{R-h}^R(R^2-z^2)\,dz$ 直接得到。
+于是交集体积
+\[
+ \begin{aligned}
+ V&=\pi h_b^2\left(b-\frac{h_b}{3}\right)
+   +\pi h_a^2\left(a-\frac{h_a}{3}\right)\\
+ &=\boxed{\pi b^3\left(\frac23-\frac{b}{4a}\right)}.
+ \end{aligned}
+\]
+题设 $a>b$ 保证两球确按上述平面分为
+两个有正高度的球冠，不会退化为内含或外离。
+
+
+% QA-20261124-8EXISTING: 例5.34——球冠公式独立边界核对
+\origcomment
+再作几何边界检验：保持小球半径 $b$ 固定而令
+$a\to+\infty$，大球在交点邻域的球面趋于切平面，
+故交叠体积应趋近小球的一半。确由本式
+\[
+ \lim_{a\to+\infty}V
+ =\frac{2\pi b^3}{3}
+ =\frac12\cdot\frac{4\pi b^3}{3}.
+\]
+若从允许的 $a>b$ 向 $a=b$ 取极限，
+得到 $5\pi b^3/12$，亦与两等半径球心距为
+$b$ 的两球冠直接积分相符。此为原例几何
+一致性检验，不新增原题号。
+
+\origexample{5.35}{227}
+（同济大学2009年竞赛题）
+坑底为凹下的椭圆抛物面，深度4米，
+地面处的椭圆长轴为8米、短轴为4米。
+求填平土坑需要多少立方米的泥土。
+\origsolution
+取地面为 $z=4$，坑底顶点为原点，
+由截面半轴4、2可取
+$z=x^2/4+y^2$。
+独立按水平截面积分亦可验证：高度 $z\in[0,4]$ 的椭圆半轴为 $2\sqrt z,\sqrt z$，面积 $2\pi z$，故体积 $\int_0^4 2\pi z\,dz=16\pi$。其地面投影为椭圆
+$D=\{x^2/16+y^2/4\le1\}$。
+所需体积
+\[
+ V=\iint_D\left(4-\frac{x^2}{4}-y^2\right)\,dxdy.
+\]
+令 $x=4r\cos\theta,\ y=2r\sin\theta$，
+$0\le r\le1,0\le\theta<2\pi$，
+Jacobian 为 $8r$，被积高度为 $4(1-r^2)$。
+故
+\[
+ V=32\int_0^{2\pi}d\theta
+ \int_0^1(1-r^2)r\,dr
+ =32\cdot2\pi\cdot\frac14
+ =\boxed{16\pi\ {\rm m}^3}.
+\]
+
+\origexample{5.36}{227--228}
+（江苏省1991年竞赛题）
+求由六个曲面
+\[
+ z=\frac{x^2+y^2}{c},\quad z=0,\quad
+ x^2-y^2=\pm a^2,\quad xy=\pm b^2
+\]
+围成的有界区域体积，其中 $a,b,c>0$。
+\origsolution
+原书所取中央有界区域的水平投影为 $|x^2-y^2|\le a^2,\ |xy|\le b^2$，且 $0\le z\le(x^2+y^2)/c$。在变量 $u=x^2-y^2,v=2xy$ 下，第一象限内部映至上半矩形 $|u|<a^2,0<v<2b^2$，其 Jacobian 为 $4(x^2+y^2)>0$；逆变换由 $x^2=(\sqrt{u^2+v^2}+u)/2,\ y^2=(\sqrt{u^2+v^2}-u)/2$ 给出。故独立校验为 $V=(4/c)(1/4)\int_{-a^2}^{a^2}du\int_0^{2b^2}dv=4a^2b^2/c$，坐标轴为零面积集合。水平投影关于两个坐标轴均对称，
+每个象限有一块同体积的区域。
+在第一象限令 $x=r\cos\theta,y=r\sin\theta$。
+记交界角 $0<\alpha<\pi/4<\beta<\pi/2$，
+由相邻两条边界相交得到
+\[
+ \tan(2\alpha)=\frac{2b^2}{a^2},\qquad
+ \tan(2\beta)=-\frac{2b^2}{a^2}.
+\]
+三段极径上限分别为
+\[
+ r_1^2=\frac{a^2}{\cos2\theta}
+ \ (0\le\theta\le\alpha),\quad
+ r_2^2=\frac{2b^2}{\sin2\theta}
+ \ (\alpha\le\theta\le\beta),\quad
+ r_3^2=\frac{-a^2}{\cos2\theta}
+ \ (\beta\le\theta\le\pi/2).
+\]
+在每个投影点处高度为
+$(x^2+y^2)/c=r^2/c$，故
+\[
+ \begin{aligned}
+ V&=4\int_D\frac{r^2}{c}\,dA\\
+ &=\frac1c\left[
+ a^4\int_0^\alpha\sec^2(2\theta)\,d\theta
+ +4b^4\int_\alpha^\beta\csc^2(2\theta)\,d\theta
+ +a^4\int_\beta^{\pi/2}\sec^2(2\theta)\,d\theta\right].
+ \end{aligned}
+\]
+第一、第三项各等于 $a^2b^2/c$，
+中间项等于 $2a^2b^2/c$，因而
+\[
+ \boxed{V=\frac{4a^2b^2}{c}}.
+\]
+所用的径向分段就是原书示意图中的
+第一象限封闭投影；不能把双曲线的外侧
+无界分支也积分进去。
+
+\origcomment
+中央投影有界性可独立验证：
+\[
+ (x^2+y^2)^2=(x^2-y^2)^2+4x^2y^2
+ \le a^4+4b^4.
+\]
+因此该投影闭且有界，高度也有界，
+本题在中央区域的体积积分确实有限。
+
+% SOURCE-PART chapters/80-topic5-original-examples-5-37-to-5-40.tex ce0748ae91800ff0ed53e559c410c96a0220b3cd
+% 陈仲（2024）专题五原例5.37—5.40，核读PDF物理页228—230
+% （印刷218—220）；保留原题条件、原书结论并独立重建推导。
+\section{专题五：旋转体、球面面积与转动惯量（例5.37—5.40）}
+
+\origexample{5.37}{228}
+（精选题）求极坐标心形线
+$\rho=a(1+\cos\theta)$
+（$a>0,0\le\theta\le\pi$）
+与极轴围出的区域绕极轴旋转一周所得体积。
+\origsolution
+沿极轴为 $x$ 轴，绕 $x$ 轴旋转。
+由于所给区域在上半平面且无重叠，
+柱坐标映射 $(x,y,t)\mapsto(x,y\cos t,y\sin t)$（$y>0,0<t<2\pi$）的体积 Jacobian 为 $y$，故可用 Pappus 的体元形式
+$dV=2\pi y\,dA$，在极坐标中
+$y=r\sin\theta,\ dA=r\,dr\,d\theta$。
+因此
+\[
+ \begin{aligned}
+ V&=2\pi\int_0^\pi\!\!\int_0^{a(1+\cos\theta)}
+      r^2\sin\theta\,dr\,d\theta\\
+ &=\frac{2\pi a^3}{3}
+   \int_0^\pi(1+\cos\theta)^3\sin\theta\,d\theta.
+ \end{aligned}
+\]
+令 $u=1+\cos\theta$，从2到0，
+积分值为 $\int_0^2u^3du=4$，
+故
+$\boxed{V=\frac{8\pi a^3}{3}}$。
+原式角度只取 $[0,\pi]$，已足够
+生成全部旋转体，不能额外把上下半片
+再乘2。原书还列出绕 $y$ 轴的对应体元公式 $2\pi x\,dA$，该式适用于 $x\ge0$ 的单侧区域；若在轴的负侧须用 $|x|$，若两侧同时旋转且所得实体重叠则不能直接相加。
+
+\origexample{5.38}{228--229}
+（全国2023年决赛题）
+在 $xOz$ 平面上的曲线
+\[
+ \Gamma:\quad (x^2+z^2)^2=4(x^2-z^2),\quad y=0
+\]
+绕 $Oz$ 轴旋转，求所围空间区域的体积。
+\origsolution
+取 $xOz$ 平面右半侧的有界叶片
+$x\ge0$，这样绕轴旋转一周已覆盖整个实体。
+在此截面上以
+$x=r\cos\theta,\ z=r\sin\theta$
+作极坐标变换，
+\[
+ -\pi/4\le\theta\le\pi/4,\qquad
+ 0\le r\le 2\sqrt{\cos2\theta}.
+\]
+绕 $z$ 轴的体元体积为
+$2\pi x\,dx\,dz$，故
+\[
+ \begin{aligned}
+ V&=2\pi\int_{-\pi/4}^{\pi/4}\!\int_0^{2\sqrt{\cos2\theta}}
+ r^2\cos\theta\,dr\,d\theta\\
+ &=\frac{16\pi}{3}
+   \int_{-\pi/4}^{\pi/4}
+      (\cos2\theta)^{3/2}\cos\theta\,d\theta.
+ \end{aligned}
+\]
+令 $u=\sqrt2\sin\theta$，
+则 $\cos2\theta=1-u^2$，
+$du=\sqrt2\cos\theta\,d\theta$；
+从而
+\[
+ V=\frac{16\pi}{3\sqrt2}
+ \int_{-1}^1(1-u^2)^{3/2}du.
+\]
+由代换 $u=\sin v$，
+$\int_{-1}^1(1-u^2)^{3/2}du
+=2\int_0^{\pi/2}\cos^4v\,dv=3\pi/8$，
+所以
+$\boxed{V=\sqrt2\,\pi^2}$。
+\origcomment
+原书球坐标方法的独立校验：旋转曲面为 $(x^2+y^2+z^2)^2=4(x^2+y^2-z^2)$。取自正 $z$ 轴量起的极角 $\phi$，实体径向界为 $0\le r\le2\sqrt{1-2\cos^2\phi}$、$\pi/4\le\phi\le3\pi/4$、$0\le\theta\le2\pi$。故
+\[
+ V=\frac{16\pi}{3}\int_{\pi/4}^{3\pi/4}(1-2\cos^2\phi)^{3/2}\sin\phi\,d\phi
+ =\frac{16\pi}{3\sqrt2}\int_{-1}^1(1-u^2)^{3/2}du=\sqrt2\pi^2,
+\]
+其中 $u=\sqrt2\cos\phi$。
+
+\origexample{5.39}{229}
+（同济大学2010年竞赛题）单位球面
+$x^2+y^2+z^2=1$ 被平面
+$z=0,\ x=y,\ z=2x$ 切下，
+在第一卦限的指定部分 $\Sigma$，
+求其曲面面积。
+\origsolution
+原书示意图所定球面部分在 $xOy$
+平面上的投影区域为
+\[
+ D=\{0\le x\le y,\ x^2+y^2\le1,\ 5x^2+y^2\ge1\}.
+\]
+上半球面 $z=\sqrt{1-x^2-y^2}$，
+故面积密度为
+$\sqrt{1+z_x^2+z_y^2}=1/\sqrt{1-x^2-y^2}$。
+极坐标中
+$\pi/4\le\theta\le\pi/2$，
+$1/\sqrt{5-4\sin^2\theta}\le r\le1$，
+因此
+\[
+ \begin{aligned}
+ S&=\int_{\pi/4}^{\pi/2}
+ \int_{(5-4\sin^2\theta)^{-1/2}}^{1}
+ \frac{r}{\sqrt{1-r^2}}\,dr\,d\theta\\
+ &=\int_{\pi/4}^{\pi/2}
+ \frac{2\cos\theta}{\sqrt{5-4\sin^2\theta}}\,d\theta\\
+ &=\boxed{\arcsin\frac2{\sqrt5}
+          -\arcsin\sqrt{\frac25}}.
+ \end{aligned}
+\]
+这里将平面 $z=2x$ 的截线投影成
+$5x^2+y^2=1$，不能用普通圆代替椭圆边界。原书图明确选取 $0\le z\le2x,\ y\ge x\ge0$；若仅据三个平面而未指定哪一侧，则应注明所选区域。图形面积公式在 $r=1$ 处有可积的投影奇性，可先截到 $r\le1-\varepsilon$ 再单调取极限。
+
+\origexample{5.40}{229--230}
+（陕西省1999年竞赛题）
+面密度为1的均匀薄板占据平面区域
+$D=\{x^2\le y\le1\}$，
+求其关于过薄板质心和点 $(1,1)$
+的直线的转动惯量。
+\origsolution
+由于 $D$ 对 $y$ 轴对称，质心的
+$x$ 坐标为0。面积与一阶矩分别为
+\[
+ A=\int_{-1}^1(1-x^2)\,dx=\frac43,\quad
+ \iint_Dy\,dA=\frac12\int_{-1}^1(1-x^4)\,dx
+ =\frac45.
+\]
+故 $\bar y=(4/5)/(4/3)=3/5$，
+质心为 $(0,3/5)$。
+过质心与 $(1,1)$ 的直线为
+$L:2x-5y+3=0$。
+薄板上点 $(x,y)$ 到 $L$ 的距离平方为
+$(2x-5y+3)^2/29$，
+于是单位面密度的转动惯量为
+\[
+ J=\frac1{29}\int_{-1}^1
+ \int_{x^2}^{1}(2x-5y+3)^2\,dy\,dx.
+\]
+奇函数部分积分抵消，再对 $y$ 积分，
+\[
+ \begin{aligned}
+ J&=\frac2{29}\int_0^1
+ \left[(4x^2+9)(1-x^2)
+ +\frac{25}{3}(1-x^6)-15(1-x^4)\right]dx\\
+ &=\frac2{29}\int_0^1
+ \left(\frac73-5x^2+11x^4-\frac{25}3x^6\right)dx\\
+ &=\boxed{\frac{352}{3045}}.
+ \end{aligned}
+\]
+若质量面密度为统一常数 $\sigma$，
+则转动惯量乘以 $\sigma$；
+此处原书明确指定单位面密度。
+
+
+% QA-20261124-8EXISTING: 例5.40——独立原点矩复算，不新增原题
+\origcomment
+上述答案还可完全独立地由平面矩复算。
+在 $-1\le x\le1$、$x^2\le y\le1$ 上有
+\[
+ \iint_D 1\,dA=\frac43,\quad
+ \iint_Dx^2\,dA=\frac4{15},\quad
+ \iint_Dy\,dA=\frac45,\quad
+ \iint_Dy^2\,dA=\frac47,
+\]
+而由 $x\mapsto-x$ 的对称性，
+$\iint_Dx\,dA=\iint_Dxy\,dA=0$。
+因此直接展开距离平方得到
+\[
+ J=\frac1{29}\left(
+ 4\cdot\frac4{15}
+ +25\cdot\frac47
+ +9\cdot\frac43
+ -30\cdot\frac45\right)
+ =\frac1{29}\cdot\frac{352}{105}
+ =\boxed{\frac{352}{3045}}.
+\]
+这条与原来的先对 $y$ 积分的算法相互独立，
+并非增加一本教材之外的新题。
+
+% SOURCE-PART chapters/81-topic5-original-examples-5-41-to-5-42.tex bf498d4f209d2ff496447d838045ba5d71355722
+% 陈仲（2024）专题五原例5.41—5.42，源PDF物理页230—231。
+% 保留原书广义重积分的积分次序，严谨说明非绝对可积时的换序边界。
+\section{专题五：广义重积分（例5.41—5.42）}
+
+\origexample{5.41}{230}
+（全国2020年初赛题）
+已知
+$\displaystyle\int_0^{+\infty}\frac{\sin x}{x}\,dx=\frac\pi2$，
+求原书反常重积分（先按原书解析采用先积 $y$ 后积 $x$ 的次序）
+\[
+ I=\int_0^{+\infty}dx\int_0^{+\infty}
+ \frac{\sin x\sin(x+y)}{x(x+y)}\,dy.
+\]
+\origsolution
+令
+$h(t)=\sin t/t$（$h(0)=1$ 连续延拓）、
+$F(t)=\int_0^t h(s)\,ds$。
+由题给条件 $F(t)\to L=\pi/2$。
+对任意固定 $x>0$，内层积分以 $u=x+y$
+换元，得到
+\[
+ \int_0^\infty h(x)h(x+y)\,dy
+ =h(x)\int_x^\infty h(u)\,du
+ =h(x)\,[L-F(x)].
+\]
+此时并不擅自把整个第一象限上的
+双重广义积分视为绝对收敛。
+先把外层积分截到 $[0,T]$：
+\[
+ \begin{aligned}
+ I(T)
+ &=\int_0^T F'(x)[L-F(x)]\,dx\\
+ &=L F(T)-\frac12F(T)^2,
+ \end{aligned}
+\]
+第二行只使用有限区间上的微积分基本定理。
+再令 $T\to\infty$，利用 $F(T)\to L$，
+\[
+ \boxed{I=L^2-\frac12L^2
+       =\frac{\pi^2}{8}}.
+\]
+这也严格说明原书指定的先积 $y$ 后积 $x$
+的迭代广义积分存在。
+
+\origcomment
+此积分并非绝对可积，不能在未经说明时使用
+Tonelli/Fubini 定理交换两层无穷积分。
+事实上，对任意固定 $x>0$ 且 $\sin x\ne0$，
+有
+\[
+ \int_0^\infty
+ \left|\frac{\sin x\sin(x+y)}{x(x+y)}\right|\,dy
+ =\frac{|\sin x|}{x}
+ \int_x^\infty\frac{|\sin u|}{u}\,du
+ =+\infty.
+\]
+末式发散可在每个区间
+$[n\pi+\pi/6,n\pi+5\pi/6]$ 上用
+$|\sin u|\ge1/2$ 和调和级数比较证明。
+因此原书计算的 $\pi^2/8$ 首先是按其解析中的次序所得，不是整个第一象限上的绝对重积分值。原题积分符号写 $dxdy$，解析却先积 $y$，故有必要独立检查两次序是否相同。
+
+设 $H(t)=\int_t^\infty h(u)du$。分部积分给 $|H(t)|\le2/t$（$t>0$）。令 $I(X,Y)=\int_0^Xdx\int_0^Y h(x)h(x+y)dy$。对 $Y\ge1$，
+\[
+ |I(X,Y)-I(X)|\le 2\int_0^\infty\frac{|h(x)|}{x+Y}dx
+ \le \frac2Y+\frac{2\ln(1+Y)}Y,
+\]
+其中 $I(X)=\int_0^Xh(x)H(x)dx$，用 $|h(x)|\le1$ 于 $0\le x\le1$，$|h(x)|\le1/x$ 于 $x\ge1$。故矩形截断在 $X,Y$ 独立趋于无穷时收敛至 $\pi^2/8$。对每个固定 $Y$，在 $x\ge1$ 有 $|h(x)h(x+y)|\le1/x^2$，故有限 $y$ 区间上允许取 $X\to\infty$ 并交换积分。上述一致于 $X$ 的误差界再令 $Y\to\infty$，证明先积 $x$ 后积 $y$ 也给同一值。这是单独证明的条件收敛结论，不是直接援引绝对可积的 Fubini 定理。
+
+\origcomment
+对于几乎每个固定 $x>0$，内层正部和负部
+的积分各自发散：在 $x+y$ 的正弦正、负半周期内
+分别选择 $|\sin(x+y)|\ge1/2$ 的固定长度子区间，
+均可用调和级数比较；固定因子 $h(x)\ne0$
+只可能互换正负两部。由非负 Tonelli 定理，
+整个第一象限上的正部、负部积分均为无穷，
+故有符号 Lebesgue 积分不存在。
+不过先积 $y$ 后所得函数 $h(x)H(x)$
+在无穷端绝对可积，因为 $|H(x)|\le2/x$，
+故 $|h(x)H(x)|\le2/x^2$（$x\ge1$），
+且零点附近连续有界。应区分这一外层积分
+的绝对收敛性与原二元函数的绝对可积性。
+
+\origexample{5.42}{231}
+（莫斯科食品工业学院1977年竞赛题）
+把地球看作半径为 $R$ 的球体，
+大气层质量分布密度遵循
+$\rho(h)=R e^{-kh}$，
+其中 $h$ 为距地表的高度、$k>0$。
+求整个大气层质量。
+\origsolution
+以地心为原点的球坐标半径为
+$r\ge R$，高度 $h=r-R$；
+题设密度为 $R e^{-k(r-R)}$。
+设截断球壳 $\Omega_T=\{R\le r\le T\}$，
+则
+\[
+ \begin{aligned}
+ M&=\lim_{T\to\infty}\iiint_{\Omega_T}
+   R e^{-k(r-R)}\,dV\\
+ &=4\pi R\int_R^\infty r^2e^{-k(r-R)}\,dr.
+ \end{aligned}
+\]
+令 $s=r-R$，用 Gamma 型基本积分
+$\int_0^\infty s^m e^{-ks}ds=m!/k^{m+1}$
+（$m=0,1,2$）得到
+\[
+ \begin{aligned}
+ M&=4\pi R\int_0^\infty
+ (R+s)^2e^{-ks}\,ds\\
+ &=\boxed{\frac{4\pi R}{k}
+ \left(R^2+\frac{2R}{k}+\frac{2}{k^2}\right)}.
+ \end{aligned}
+\]
+因为 $k>0$，二次多项式乘指数衰减
+绝对可积，所以无穷层的极限合法。截断到 $T=R+S$ 的剩余质量精确为 $4\pi R e^{-kS}[(R+S)^2/k+2(R+S)/k^2+2/k^3]$，由两次分部积分得出，也直接验证截断误差趋零。
+本题依原书使用 $\rho(h)=R e^{-kh}$，
+不自行替换为其他物理密度常数。

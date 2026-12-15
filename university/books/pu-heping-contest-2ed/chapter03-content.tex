@@ -1,0 +1,1426 @@
+% SOURCE-PART chapter03-3.1-examples-01-26.tex c1af0518f5d9ceae8e58e9040d5fb9a94e704d46
+% 印刷125--139页（PDF132--146）。原题重排，独立解析。
+\chapter{一元函数积分学}
+\section{不定积分}
+\paragraph{原函数的定义域约定}
+所有不定积分均在被积函数自然实定义域的连通开区间上理解，常数可因区间而异。若换元人为切断连续定义域，需匹配原函数的连续性；可去间断点须先说明是否延拓。
+\ex{1}{126}
+求 $\int x^3\sqrt{4-x^2}\,dx$。
+\sol 令 $u=4-x^2$，$x^3dx=-(4-u)du/2$，答案
+$(4-x^2)^{5/2}/5-4(4-x^2)^{3/2}/3+C$。在 $|x|<2$ 求导即恢复被积式；端点可连续延拓。
+\par\noindent\textbf{独立复核补注} 求导时两项分别给 $-x(4-x^2)^{3/2}$ 与 $4x(4-x^2)^{1/2}$，相加即 $x^3\sqrt{4-x^2}$。在闭区间端点仅按单侧导数理解。
+\ex{2}{126--127}
+求 $\int dx/[(x+1)^2\sqrt{x^2+2x+2}]$。
+\sol 令 $z=x+1\ne0$。直接计算
+$[-\sqrt{1+z^2}/z]'=1/(z^2\sqrt{1+z^2})$，
+故答案 $-\sqrt{x^2+2x+2}/(x+1)+C$。若作倒数换元，$\sqrt{1+1/t^2}=\sqrt{1+t^2}/|t|$，不能省略绝对值。
+\ex{3}{127}
+求 $\int dx/\sqrt[3]{(x+1)^2(x-1)^4}$。
+\sol $x\ne\pm1$，令 $t=(x-1)/(x+1)$，则 $dt=2dx/(x+1)^2$，分母为 $(x+1)^2\sqrt[3]{t^4}$。积分为 $-\tfrac32 t^{-1/3}+C=-\tfrac32\sqrt[3]{(x+1)/(x-1)}+C$，采用实立方根，适用于负 $t$。
+\par\noindent\textbf{独立复核补注} 由于 $(x+1)^6$ 的实立方根为 $(x+1)^2$，换元没有遗失符号；在 $t\ne0$ 上实函数 $t^{-1/3}$ 的导数为 $-\frac13|t|^{-4/3}$，负 $t$ 同样成立。
+\ex{4}{127}
+求 $\int x\,dx/[(1+x^2+\sqrt{1+x^2})\ln(1+\sqrt{1+x^2})]$。
+\sol $u=\sqrt{1+x^2}$，$du=x\,dx/u$，积分为 $\int du/[(1+u)\ln(1+u)]=\ln\ln(1+\sqrt{1+x^2})+C$。对全实轴直接求导验证，内层对数严格正。
+\ex{5}{127--128}
+求 $\int dx/(\sin^4x+\cos^4x)$。
+\sol 降次得被积式 $2/(1+\cos^22x)$。在 $\cos2x\ne0$ 的局部区间换 $t=\tan2x$，得 $\int dt/(2+t^2)=2^{-1/2}\arctan(t/\sqrt2)+C$。原被积函数全轴连续，因此若需全轴原函数，应取
+\[
+ F(x)=\frac1{\sqrt2}\left[\arctan\frac{\tan2x}{\sqrt2}+
+ \pi\left\lfloor\frac{2x}{\pi}+\frac12\right\rfloor\right]+C
+\]
+并在 $\cos2x=0$ 处作连续延拓。跳点两侧极限相同且两侧导数均趋2，故延拓可导。
+\par\noindent\textbf{独立复核补注} 在 $x_j=\pi/4+j\pi/2$ 处，连续延拓值为 $(j+1/2)\pi/\sqrt2+C$。左右导数均趋2；由分别在 $x_j$ 两侧使用中值定理，延拓后的导数也为2。
+\ex{6}{128}
+求 $\int dx/[\sin x\sqrt{1+\cos x}]$。
+\sol 令 $u=\sqrt{1+\cos x}$，原定义域为 $x\notin\pi\mathbb Z$，故 $0<u<\sqrt2$ 且
+$dx/(\sin x\,u)=-2du/[u^2(2-u^2)]=-(u^{-2}+(2-u^2)^{-1})du$。
+答案 $u^{-1}-(2\sqrt2)^{-1}\ln[(\sqrt2+u)/(\sqrt2-u)]+C$。
+\par\noindent\textbf{独立复核补注} 令 $u$ 变化于 $(0,\sqrt2)$，有 $1/[u^2(2-u^2)]=\tfrac12[u^{-2}+(2-u^2)^{-1}]$，代回求导即得原被积式。不同相邻整数倍 $\pi$ 之间的积分常数可不同。
+\ex{7}{128--129}
+求 $\int dx/(\sin^3x+\cos^3x)$。
+\sol 令 $t=\sin x-\cos x$，则 $dt=(\sin x+\cos x)dx$，分母为 $(\sin x+\cos x)(1+t^2)/2$，且 $(\sin x+\cos x)^2=2-t^2$。故积分为
+$\int 2dt/[(2-t^2)(1+t^2)]$。
+部分分式给
+$\frac1{3\sqrt2}\ln|(\sqrt2+t)/(\sqrt2-t)|+\frac23\arctan t+C$。
+原定义域排除 $\sin x+\cos x=0$，故 $|t|<\sqrt2$。
+\ex{8}{129}
+求 $\int\cos(\ln x)\,dx$。
+\sol $x>0$，令 $t=\ln x$，积分为 $\int e^t\cos t\,dt=e^t(\cos t+\sin t)/2+C$（求导即证），答案 $x[\cos(\ln x)+\sin(\ln x)]/2+C$。
+\ex{9}{130}
+若 $f$ 的一个原函数为 $\sin x/x$，求 $\int xf'(2x)dx$。
+\sol $f(u)=(u\cos u-\sin u)/u^2$。分部积分得
+$\frac12 xf(2x)-\frac14\sin(2x)/(2x)+C=\cos(2x)/4-\sin(2x)/(4x)+C$。
+若原函数在零点以极限1延拓，答案亦以极限延拓，导数在零处为0。
+\par\noindent\textbf{独立复核补注} 由链式法则 $d[f(2x)]/dx=2f'(2x)$，再对 $\sin(2x)/(2x)$ 求导时同样需保留因子2。若延拓，$\sin(2x)/(4x)\to1/2$，所以该原函数在零处的值为 $C-1/4$。
+\ex{10}{130}
+求 $\int x\ln x/(1+x^2)^2dx$。
+\sol $x>0$，分部积分得
+$-\ln x/[2(1+x^2)]+\tfrac12\int[1/x-x/(1+x^2)]dx$，
+故答案 $-\ln x/[2(1+x^2)]+\tfrac12\ln x-\tfrac14\ln(1+x^2)+C$。
+\ex{11}{130}
+求 $\int x\ln(x+\sqrt{1+x^2})/(1-x^2)^2dx$。
+\sol 记 $A=\operatorname{arsinh}x=\ln(x+\sqrt{1+x^2})$，$A'=1/\sqrt{1+x^2}$。分部积分给
+$A/[2(1-x^2)]-\tfrac12\int dx/[(1-x^2)\sqrt{1+x^2}]$。
+后者置 $u=x/\sqrt{1+x^2}$ 变为 $\int du/(1-2u^2)$。答案
+\[
+ \frac{A}{2(1-x^2)}
+ -\frac1{4\sqrt2}\ln\left|\frac{\sqrt{1+x^2}+\sqrt2 x}
+ {\sqrt{1+x^2}-\sqrt2 x}\right|+C.
+\]
+绝对值不可省略，$x\ne\pm1$。
+\ex{12}{130--131}
+求 $\int\ln(\sqrt{1+x}+\sqrt{1-x})dx$。
+\sol $|x|<1$，记 $g$ 为被积式，由 $g=\tfrac12\ln(2+2\sqrt{1-x^2})$ 得
+$xg'=-(1-\sqrt{1-x^2})/(2\sqrt{1-x^2})$。分部积分得
+$xg+\tfrac12(\arcsin x-x)+C$。连续延拓至两端，原式有定义。
+\ex{13}{131}
+设 $f(\sin^2 x)=x/\sin x$，求 $\int \sqrt{x/(1-x)}f(x)dx$。
+\sol 必须限定原等式中的 $x$ 为反演的主支，例如 $0<x<\pi/2$；若声称对所有 $\sin x\ne0$ 的实数成立，则以 $x$ 和 $x+\pi$ 代入即矛盾。在主支下，$f(t)=\arcsin\sqrt t/\sqrt t$（$0<t<1$）。所求为 $\int \arcsin\sqrt t/\sqrt{1-t}\,dt$。分部积分得到
+$-2\sqrt{1-t}\arcsin\sqrt t+2\sqrt t+C$；求导回验两项的附加导数相消。
+\par\noindent\textbf{独立复核补注} 更一般地，在指定任一单调反演支上，应使用相应 $x$ 与 $\sin x$ 的符号来定义 $f(t)$；这里给的是主支结论，不能认作无区间约束时的唯一答案。
+\ex{14}{132}
+求 $\int \sqrt{x-1}\arctan\sqrt{x-1}/x\,dx$。
+\sol $x>1$，置 $t=\sqrt{x-1}$，得到 $2\int[t^2/(1+t^2)]\arctan t\,dt$。拆为 $2\int\arctan t\,dt-2\int \arctan t\,d(\arctan t)$。答案
+$2\sqrt{x-1}\arctan\sqrt{x-1}-\ln x-(\arctan\sqrt{x-1})^2+C$。
+\ex{15}{132}
+求 $\int e^x(1+\sin x)/(1+\cos x)\,dx$。
+\sol 因 $(\tan(x/2))'=1/(1+\cos x)$、$\tan(x/2)=\sin x/(1+\cos x)$，原式是 $(e^x\tan(x/2))'$。答案 $e^x\tan(x/2)+C$，排除奇数倍 $\pi$。
+\ex{16}{133}
+推导 $I_n=\int\csc^n x\,dx$（整数 $n>2$）的递推式并求 $I_5$。
+\sol 求导得
+$(\cos x/\sin^{n-1}x)'=(n-2)\csc^{n-2}x-(n-1)\csc^n x$。
+故 $I_n=-\cos x/[(n-1)\sin^{n-1}x]+(n-2)I_{n-2}/(n-1)$（积分常数并入末项）。由 $I_1=\ln|\tan(x/2)|+C$ 得
+$I_5=-\cos x/(4\sin^4x)-3\cos x/(8\sin^2x)+3\ln|\tan(x/2)|/8+C$。
+\par\noindent\textbf{独立复核补注} 递推中的积分常数应理解为在固定连通区间上选定各 $I_n$ 的代表元，最后统一加任意常数。对 $I_1$ 直接求导有 $(\ln|\tan(x/2)|)'=\csc x$。
+\ex{17}{133}
+若 $F'=f$，$f$ 可微且反函数 $f^{-1}$ 存在，证
+$\int f^{-1}(x)dx=xf^{-1}(x)-F(f^{-1}(x))+C$。
+\sol 在区间上连续单射的 $f$ 严格单调，逆函数连续。令 $y=f^{-1}(x)$，$H(x)=xy-F(y)$。对 $x$ 的增量 $h$，设 $y_h=f^{-1}(x+h)$，有
+$H(x+h)-H(x)-hy=h(y_h-y)-\int_y^{y_h}[f(t)-x]dt$。
+由单调性，在两端之间 $|f(t)-x|\le|h|$，故余项绝对值不超过 $2|h||y_h-y|=o(|h|)$。因此 $H'=f^{-1}$，即使 $f'$ 某点为0、逆函数不可微也成立。
+\par\noindent\textbf{独立复核补注} 当 $f$ 严格递减时，$y_h-y$ 与 $h$ 异号，但积分估计采用绝对值，不改变结论；$f(x)=x^3$ 在0处的逆函数不可微，正说明不可简单依赖逆函数求导公式。
+\ex{18}{134}
+求 $\int (x^4+x+1)/(x^3+1)\,dx$。
+\sol 多项式除法及部分分式给
+$x+\tfrac13/(x+1)+(-x+2)/[3(x^2-x+1)]$。
+积分为
+$x^2/2+\frac13\ln|x+1|-\frac16\ln(x^2-x+1)+\frac1{\sqrt3}\arctan((2x-1)/\sqrt3)+C$，$x\ne-1$。
+\ex{19}{134--135}
+求 $\int dx/(x^8+x^4+1)$。
+\sol 记 $Q_\pm=x^2\pm x+1,\ R_\pm=x^2\pm\sqrt3x+1$，均在实轴正。通分验证
+\[
+ \frac1{x^8+x^4+1}=\frac14(Q_+^{-1}+Q_-^{-1})
+ +\frac1{4\sqrt3}(R_+'/R_+-R_-'/R_-).
+\]
+配方积分得
+$\frac1{2\sqrt3}[\arctan((2x+1)/\sqrt3)+\arctan((2x-1)/\sqrt3)]
++\frac1{4\sqrt3}\ln(R_+/R_-)+C$。
+此形式全轴连续，避免合并反正切时产生主值跳跃。
+\par\noindent\textbf{独立复核补注} 通分的中间因子为 $x^4+x^2+1=Q_+Q_-$ 与 $x^4-x^2+1=R_+R_-$，二者乘积恰为 $x^8+x^4+1$。右侧第一项化为 $(x^2+1)/(2(x^4+x^2+1))$，第二项化为 $(1-x^2)/(2(x^4-x^2+1))$；再通分分子为1，故积分恒等式精确成立。
+\ex{20}{135}
+求 $\int (7\sin x+\cos x)/(3\sin x+4\cos x)dx$。
+\sol 令 $D=3\sin x+4\cos x$，分子恰为 $D-D'$。故 $x-\ln|D|+C$，在 $D\ne0$ 的各连通区间成立。
+\ex{21}{135--136}
+求 $\int(1+\sin x)/(1+\sin x+\cos x)\,dx$。
+\sol 半角恒等式将分子化为 $(\sin(x/2)+\cos(x/2))^2$，分母化为 $2\cos(x/2)(\sin(x/2)+\cos(x/2))$。原定义域内约分得到 $(1+\tan(x/2))/2$，原函数为 $x/2-\ln|\cos(x/2)|+C$。被约去因子为零的点不属于原定义域；若延拓可去间断点，应匹配常数。
+\par\noindent\textbf{独立复核补注} 原定义域排除 $x=(2k+1)\pi$ 以及 $x=-\pi/2+2k\pi$。第二族点可去，约分后被积式趋零；第一族点为真正奇点，不能通过有限常数匹配得到连续原函数。
+\ex{22}{136--137}
+求 $\int(\sin2x+\cos x)/(2\sin^4x+\cos^2x+7)\,dx$。
+\sol 置 $t=\sin x$，$D=2t^4-t^2+8$，积分为 $\int(2t+1)dt/D$。$D>0$。令 $a=3/\sqrt2,\ b=\sqrt{7/8}, Q_\pm=t^2\pm at+2=(t\pm a/2)^2+b^2$。通分有
+$D=2Q_+Q_-$，
+$1/D=(t/(8a)+1/8)/Q_++(-t/(8a)+1/8)/Q_-$。
+再用 $s=t^2$ 积分 $2t/D$ 部分，得到
+\[
+ \frac2{3\sqrt7}\arctan\frac{4t^2-1}{3\sqrt7}
+ +\frac1{16a}\ln\frac{Q_+}{Q_-}
+ +\frac1{16b}\left[\arctan\frac{t+a/2}{b}
+ +\arctan\frac{t-a/2}{b}\right]+C.
+\]
+代回 $t=\sin x$，全轴有效；不使用 $1/t$，故无零点处分支问题。
+\par\noindent\textbf{独立复核补注} 令 $s=t^2$，对 $\int ds/(2s^2-s+8)$ 配方有 $8(2s^2-s+8)=(4s-1)^2+63$，因此反正切项的系数为 $2/(3\sqrt7)$。分式项中的常数余数均为 $1/16$，故对数与另两个反正切系数也由配方直接得到。
+\ex{23}{137}
+求 $\int\sin(10x)/\sin x\,dx$。
+\sol 有限和差化积给 $\sin(10x)=2\sin x\sum_{k=1}^5\cos((2k-1)x)$。因此答案 $2\sum_{k=1}^5\sin((2k-1)x)/(2k-1)+C$。原式排除 $x\in\pi\mathbb Z$；若作连续延拓，有限余弦和可直接定义全轴被积函数。
+\par\noindent\textbf{独立复核补注} 延拓在 $x=k\pi$ 的值为 $10(-1)^k$，由五项余弦和直接取得，也可由分子、分母的一阶导数商求出；这属于延拓题而非对原未定义点直接代入。
+\ex{24}{137--138}
+设 $f(x)=\lim_{n\to\infty}[1+x^n+(x^2/2)^n]^{1/n}$（$x>0$），求 $\int f(x)dx$。
+\sol 夹逼得 $f=\max(1,x,x^2/2)$，分界为1和2。逐段积分并匹配两处分界函数值，得到
+\[
+ F(x)=C+\begin{cases}x,&0<x\le1,\\
+ (x^2+1)/2,&1<x\le2,\\
+ (x^3+7)/6,&x>2.
+ \end{cases}
+\]
+两处分段左右导数分别同为1、2，故全正半轴可导。
+\par\noindent\textbf{独立复核补注} 令 $M=\max(1,x,x^2/2)$，则 $M\le[1+x^n+(x^2/2)^n]^{1/n}\le3^{1/n}M$，点态极限由夹逼得出。原函数匹配时两处共同值分别为 $C+1,C+5/2$。
+\ex{25}{138}
+求 $\int\lfloor x\rfloor|\sin\pi x|dx$（$x\ge0$）。
+\sol 令 $m=\lfloor x\rfloor$。每个完整区间 $[k,k+1]$ 的积分为 $2k/\pi$，最后一段为 $m[1-(-1)^m\cos\pi x]/\pi$。求和得
+$F(x)=m[m-(-1)^m\cos\pi x]/\pi+C$。
+整数处分段值匹配且导数两侧均趋0，故为全半轴原函数。
+\par\noindent\textbf{独立复核补注} 对整数 $m\ge1$，左右分段原函数的共同值是 $m(m-1)/\pi+C$；被积函数在整数处取0且连续，因此原函数在这些点确实可导，并非仅分段可导。
+\ex{26}{138--139}
+若 $y(x-y)^2=x$，求 $\int dx/(x-3y)$。
+\sol 设 $t=x-y$，则 $t^2\ne1$（否则推出 $t=0$，矛盾），$x=t^3/(t^2-1),y=t/(t^2-1)$。原分母非零等价于 $t\ne0,\ t^2\ne3$，且 $dx/dt=t^2(t^2-3)/(t^2-1)^2\ne0$，保证局部隐函数分支。约分后积分为 $\int t/(t^2-1)dt=\frac12\ln|(x-y)^2-1|+C$。不可将约分后的公式误用于原分母为0的点。
+
+\par\noindent\textbf{独立复核补注} 在参数 $t$ 中，$x-3y=t(t^2-3)/(t^2-1)$，正则分支上与 $dx/dt$ 相除后得到 $t/(t^2-1)$。$t=0,\pm\sqrt3$ 在原式中分母为零，尽管化简后的积分可有有限值，仍不得补入原定义域。
+% SOURCE-PART chapter03-3.1-exercises-01-17.tex 8ae8dd47f7226a0d5f3481f1f6df50756975b3bf
+% 原书印刷139--140页（PDF146--147）
+\section*{习题3.1及独立解析}
+\addcontentsline{toc}{section}{习题3.1及独立解析}
+\exercise{3.1-1}{139}
+若 $\int x^2dx/\sqrt{1-x^2}=(Ax+B)\sqrt{1-x^2}+K\int dx/\sqrt{1-x^2}$，求常数。
+\sol 在 $|x|<1$ 求导并乘根号，得 $x^2=A-2Ax^2-Bx+K$，比较系数 $A=-1/2,B=0,K=1/2$。
+\par\noindent\textbf{独立复核补注} 两边不定积分的任意常数统一归并；求导比较得到唯一系数，反向代入导数恒等式即保证原函数只差常数。
+\exercise{3.1-2}{139}
+$f(x)=f(x+4), f(0)=1$，且 $(-2,2)$ 上 $f'(x)=|x-1|$，求 $f(19)$。
+\sol 周期性给 $f(19)=f(-1)$。因 $f'$ 在 $[-1,0]$ 连续，$f(0)-f(-1)=\int_{-1}^0(1-t)dt=3/2$，答案 $-1/2$。题设未要求全轴连续；周期延拓在区间端点可能跳跃。
+\par\noindent\textbf{独立复核补注} 在 $(-2,2)$ 内导数严格非负且不恒零，所以 $f(2^-)-f(-2^+)=\int_{-2}^2|t-1|dt=5$。若额外要求全轴连续，则与周期性矛盾；在原条件下可独立指定端点的周期值，故 $f(19)$ 的计算不依赖这种延拓。
+\exercise{3.1-3}{139}
+求三个积分：(1) $\int dx/(1+\sin x+\cos x)$；(2) $\int dx/\sqrt{2+\sqrt{1+x}+\sqrt{1-x}}$；(3) $\int dx/(1+x^4)^{5/4}$。
+\sol (1) 令 $u=\tan(x/2)$（其极点本就在原定义域外），得 $\int du/(1+u)=\ln|1+\tan(x/2)|+C$。
+(2) 令 $w=\arcsin x/4$（$|x|<1$），则 $\sqrt{1+x}+\sqrt{1-x}=2\cos2w$，分母 $2\cos w>0$，$dx=4\cos4w\,dw$。积分成为 $2\int(8\cos^3w-8\cos w+\sec w)dw$，答案
+$-\frac{16}3\sin^3w+2\ln|\sec w+\tan w|+C$。
+(3) 直接求导 $(x/(1+x^4)^{1/4})'=(1+x^4)^{-5/4}$，故答案 $x/(1+x^4)^{1/4}+C$。
+\par\noindent\textbf{独立复核补注} 第二问使用 $x=\sin4w$、$|w|<\pi/8$，故两个根式的和为 $2\cos2w$，不需另取符号。并且 $\cos4w/\cos w=8\cos^3w-8\cos w+\sec w$，逐项积分可回验所给答案。
+\exercise{3.1-4}{139}
+求 (1) $\int\ln(\tan x)/(\sin x\cos x)dx$；(2) $\int(1-\ln x)/(x-\ln x)^2dx$。
+\sol (1) $\tan x>0$，$d\ln(\tan x)=dx/(\sin x\cos x)$，答案 $\tfrac12\ln^2(\tan x)+C$。(2) 直接求导 $\ln x/(x-\ln x)$ 得分子 $1-\ln x$ 除以平方分母，故此即原函数加常数。$x>0$ 时 $x-\ln x\ge1$。
+\exercise{3.1-5}{139}
+$0<a<1,b>0$，求 $\int dx/(x+bx^{1/a})$。
+\sol 在正半轴，令 $p=1/a-1>0,u=x^p$，得 $p^{-1}\int du/[u(1+bu)]$，答案 $\ln x-p^{-1}\ln(1+bx^p)+C$。一般实幂按正底数定义；若特殊有理指数允许负底数，另在合法负区间用同一分式求导并取对数绝对值。
+\par\noindent\textbf{独立复核补注} 在 $x>0$ 上求导 $\ln x-p^{-1}\ln(1+bx^p)$ 得 $1/[x(1+bx^p)]$。若约定 $p$ 的有理实幂也在负半轴有意义，则须排除 $x=0$ 及 $1+bx^p=0$，并仅在连通区间上用绝对值版本；此处不预设所有实幂都允许负底数。
+\exercise{3.1-6}{139}
+求 $\int\max(x^3,x^2,1)dx$。
+\sol 被积函数在 $x<-1$ 为 $x^2$，$-1\le x\le1$ 为1，$x>1$ 为 $x^3$。匹配常数得
+$F=C+\begin{cases}x^3/3-2/3,&x<-1,\\x,&|x|\le1,\\x^4/4+3/4,&x>1.\end{cases}$
+两处分段值和导数均匹配。
+\par\noindent\textbf{独立复核补注} 在 $x=-1$ 的共同函数值为 $C-1$，在 $x=1$ 为 $C+1$；两点的被积函数均取1，故两侧导数也匹配。
+\exercise{3.1-7}{139}
+若 $\int xf(x)dx=\arcsin x+C$，求 $\int dx/f(x)$。
+\sol 求导得 $f(x)=1/(x\sqrt{1-x^2})$，须排除0及端点 $\pm1$。于是积分为 $\int x\sqrt{1-x^2}dx=-(1-x^2)^{3/2}/3+C$。
+\exercise{3.1-8}{139}
+若 $\Delta y=(1-x)\Delta x/\sqrt{2x-x^2}+o(\Delta x)$，且 $y(1)=1$，求 $\int y(x)dx$。
+\sol 在 $0<x<2$，导数定义给 $y'=(1-x)/\sqrt{2x-x^2}$，故 $y=\sqrt{2x-x^2}+C_1$，初值给 $C_1=0$。令 $t=x-1$，积分为 $\tfrac12[(x-1)\sqrt{2x-x^2}+\arcsin(x-1)]+C$。
+\exercise{3.1-9}{139}
+若 $\int (x^2+ax+2)/[(x+1)(x^2+1)]dx$ 的标准实部分分式积分不含反正切项，求该积分。
+\sol 分解为 $A/(x+1)+(Bx+C)/(x^2+1)$，比较系数得 $A=(3-a)/2,B=(a-1)/2,C=(a+1)/2$。无反正切项指 $C=0$，故 $a=-1$，答案 $2\ln|x+1|-\frac12\ln(1+x^2)+C_0$。若允许任意特殊函数或复对数表示，“不含反正切”并非与表达方式无关的条件。
+\par\noindent\textbf{独立复核补注} 标准实部分分式中的 $C/(1+x^2)$ 是唯一的纯反正切来源，$a=-1$ 由唯一性得到；求导所得有理式与题给分子一致。
+\exercise{3.1-10}{139}
+求 (1) $\int dx/[x(x^5+1)^2]$；(2) $\int(x^4+1)/(x^6+1)dx$；(3) $\int dx/(x^4+x^2+1)$。
+\sol (1) 置 $t=x^5$，分式为 $\tfrac15(1/t-1/(1+t)-1/(1+t)^2)dt$，答案 $\frac15[\ln|x^5/(1+x^5)|+1/(1+x^5)]+C$，$x\ne0,-1$。
+(2) 分解为 $2/[3(x^2+1)]+(x^2+1)/[3(x^4-x^2+1)]$；后一项为 $\tfrac16[(x^2+\sqrt3x+1)^{-1}+(x^2-\sqrt3x+1)^{-1}]$。配方得 $\frac23\arctan x+\frac13[\arctan(2x+\sqrt3)+\arctan(2x-\sqrt3)]+C$。
+(3) 令 $Q_\pm=x^2\pm x+1$，部分分式为 $(x+1)/(2Q_+)+(1-x)/(2Q_-)$。答案
+$\frac14\ln(Q_+/Q_-)+\frac1{2\sqrt3}[\arctan((2x+1)/\sqrt3)+\arctan((2x-1)/\sqrt3)]+C$。
+\par\noindent\textbf{独立复核补注} 第二问两个二次因子 $x^2\pm\sqrt3x+1$ 均严格正，第三问两个二次因子 $x^2\pm x+1$ 亦严格正；因此相应对数及反正切和都给出全轴连续的原函数，不需要合并反正切主值。
+\exercise{3.1-11}{139}
+求 (1) $\int dx/[x\sqrt{x^4+2x^2-1}]$；(2) $\int dx/[(x+1)\sqrt[3]{x^3-x^2-x+1}]$。
+\sol (1) $u=x^{-2}$，得 $-\frac12\int du/\sqrt{2-(u-1)^2}$，答案 $-\frac12\arcsin((x^{-2}-1)/\sqrt2)+C$，$x^2>\sqrt2-1$。
+(2) 因根式为 $\sqrt[3]{(x+1)(x-1)^2}$，令 $t=(x-1)/(x+1)$，得 $\tfrac12\int t^{-2/3}dt$，答案 $\tfrac32\sqrt[3]{(x-1)/(x+1)}+C$，实立方根且 $x\ne\pm1$。
+\par\noindent\textbf{独立复核补注} 第一问的根号要求 $x^4+2x^2-1>0$，故 $x^2>\sqrt2-1$，此时 $0<x^{-2}<1+\sqrt2$，反正弦自变量严格位于 $(-1,1)$。第二问实立方根允许负 $t$，求导系数为 $|t|^{-2/3}/2$。
+\exercise{3.1-12}{139}
+求 $\int\cos^2x/(\sin x+\sqrt3\cos x)dx$。
+\sol $u=x+\pi/3$，分母 $2\sin u$，$\cos x=\cos u/2+\sqrt3\sin u/2$。展开得 $\frac18\csc u+\frac14\sin u+\frac{\sqrt3}4\cos u$，积分为 $\frac18\ln|\tan(u/2)|-\frac14\cos u+\frac{\sqrt3}4\sin u+C$，$\sin u\ne0$。
+\exercise{3.1-13}{139}
+求 (1) $\int xe^{\arctan x}/(1+x^2)^{3/2}dx$；(2) $\int e^x(\cos x-\sin x)/\sqrt{\cos x}\,dx$。
+\sol (1) $t=\arctan x$，得 $\int e^t\sin t\,dt=\frac12 e^t(\sin t-\cos t)+C$，即 $e^{\arctan x}(x-1)/(2\sqrt{1+x^2})+C$。
+(2) 保留印刷的 $e^x$。在 $\cos x>0$ 的每个连通区间，取 $c=2k\pi,\ z=x-c$。令 $A(z)=\sqrt{\cos z}=\sum_{n\ge0}a_nz^n$，$a_0=1$，由 $A^2=\cos z$ 有
+$a_n=\tfrac12[d_n-\sum_{j=1}^{n-1}a_ja_{n-j}]$（$d_{2m}=(-1)^m/(2m)!,d_{2m+1}=0$）。因复圆盘 $|z|<\pi/2$ 内 $\cos z$ 无零，取在0为1的解析平方根，级数收敛于整个区间。
+原被积式等于 $e^x(A+2A')=(2e^xA)'-e^xA$，故一个显式收敛级数原函数为
+\[
+ 2e^x\sqrt{\cos x}
+ -e^c\sum_{n=0}^\infty\frac{z^{n+1}}{n+1}
+ \sum_{j=0}^n\frac{a_j}{(n-j)!}+C.
+\]
+紧子区间绝对一致收敛并可逐项求导。若题面指数原意为 $e^{x/2}$，才有简单原函数 $2e^{x/2}\sqrt{\cos x}$；此处未擅改印刷式，亦不无证断言不存在初等原函数。
+\par\noindent\textbf{独立复核补注} 第二问的级数给的是实际原函数而非形式级数：复平面 $\cos z$ 的零点为 $\pi/2+k\pi$，在开圆盘 $|z|<\pi/2$ 内无零点，故存在取值1的解析平方根。相乘及积分在每个紧子圆盘一致收敛。不能把含 $e^x$ 的印刷式和含 $e^{x/2}$ 的候选修正式混为一题。
+\exercise{3.1-14}{139}
+求 (1) $\int e^{\sin x}(x\cos^3x-\sin x)/\cos^2x\,dx$；(2) $\int (\arcsin x)(1+x^2)/(x^2\sqrt{1-x^2})dx$；(3) $\int e^{-\sin x}\sin2x/(1-\sin x)^2dx$。
+\sol (1) 直接求导 $e^{\sin x}(x-\sec x)$ 即得原式，故此为答案加常数（$\cos x\ne0$）。
+(2) $t=\arcsin x$，得 $\int t(1+\csc^2t)dt$，答案 $\tfrac12(\arcsin x)^2-(\arcsin x)\sqrt{1-x^2}/x+\ln|x|+C$，$0<|x|<1$。
+(3) $t=\sin x$，得 $\int2te^{-t}/(1-t)^2dt=2e^{-t}/(1-t)+C$，即 $2e^{-\sin x}/(1-\sin x)+C$。
+\par\noindent\textbf{独立复核补注} 第三问的自然定义域是 $\sin x\ne1$，即排除 $\pi/2+2k\pi$，并不排除 $\cos x=0$ 且 $\sin x=-1$ 的点；直接求导所给表达式在全部自然定义域成立。
+\exercise{3.1-15}{139}
+求 (1) $\int [1+\ln(\sqrt{x+1}+\sqrt{x-1})]/[\sqrt{x^2-1}(\sqrt{x+1}-\sqrt{x-1})]dx$；(2) $\int\ln(x+\sqrt{1+x^2})/(1+x^2)^{3/2}dx$；(3) $\int\ln(1+\sqrt{(1+x)/x})dx$（$x>0$）。
+\sol (1) $x>1$，令 $t=\ln(\sqrt{x+1}+\sqrt{x-1})$，则 $dt=dx/(2\sqrt{x^2-1})$，差根号等于 $2e^{-t}$，故原式为 $\int(1+t)e^tdt=te^t+C$，代回即得。
+(2) 记 $A=\operatorname{arsinh}x$，分部积分用 $(x/\sqrt{1+x^2})'=(1+x^2)^{-3/2}$，得 $xA/\sqrt{1+x^2}-\frac12\ln(1+x^2)+C$。
+(3) 置 $s=\sqrt{1+1/x}$，分部积分中 $x[\ln(1+s)]'=-(s-1)/(2s)$。因此原函数为
+$x\ln(1+s)+x/2-\frac12\sqrt{x(x+1)}+\frac12\operatorname{arsinh}\sqrt x+C$，
+其中利用 $\int 1/s\,dx=\sqrt{x(x+1)}-\operatorname{arsinh}\sqrt x+C$（求导即证）。
+\exercise{3.1-16}{140}
+$F'=f$，$x\ge0$ 时 $f(x)F(x)=xe^x/[2(1+x)^2]$，$F(0)=1$，求 $f$。
+\sol $(F^2)'=xe^x/(1+x)^2=[e^x/(1+x)]'$，由初值得 $F^2=e^x/(1+x)>0$。连续性及正初值固定正支 $F=e^{x/2}/\sqrt{1+x}$，求导 $f=xe^{x/2}/[2(1+x)^{3/2}]$。
+\par\noindent\textbf{独立复核补注} 由 $F^2>0$ 可知 $F$ 不可能在正半轴变号，因此正初值确定唯一正支；反向求导并相乘验证 $fF=xe^x/[2(1+x)^2]$。
+\exercise{3.1-17}{140}
+若 $y^3(x+y)=x^3$，求 $\int dx/y^3$。
+\sol 在原定义域 $y\ne0$，令 $t=x/y$。代入得 $y(t+1)=t^3$，故 $t\ne-1,0$，$y=t^3/(t+1),x=t^4/(t+1)$。在正则分支 $dx/dt=t^3(3t+4)/(t+1)^2\ne0$，原积分为
+$\int(3t+4)(t+1)t^{-6}dt=-t^{-3}-7t^{-4}/4-4t^{-5}/5+C$。
+代回 $t=x/y$ 即得。$t=-4/3$ 对应参数曲线的垂直切线；若隐函数分支延伸至该端点，可按单侧极限解释，不能假定其为开邻域内可微分支。
+
+\par\noindent\textbf{独立复核补注} 参数临界点 $t=-4/3$ 处 $y=64/9$、$x=-256/27$，$dy/dt=t^2(2t+3)/(t+1)^2=16/3\ne0$，故确为垂直切线；参数表达式原函数对 $t$ 求导后等于 $y^{-3}dx/dt$，在每条正则分支上可独立验证。
+% SOURCE-PART chapter03-3.2-examples-01-38.tex 76f5ad9d331629c57801595690728551e3967ead
+% 原书印刷140--162页，PDF147--169；独立推导，非印刷解析转写。
+\section{定积分}
+\subsection{变限积分函数及其导数}
+\ex{1}{140}
+$f$ 连续，$\int_0^x tf(2x-t)dt=\tfrac12\arctan(x^2)$，且 $f(1)=1$。求 $\int_1^2 f$。
+\sol 置 $u=2x-t$，左侧为 $2x\int_x^{2x}f(u)du-\int_x^{2x}uf(u)du$。连续性足以使用变限积分求导，得到 $2\int_x^{2x}f(u)du-xf(x)=x/(1+x^4)$。代 $x=1$ 得 $3/4$。无需假设 $f'$ 存在。
+\par\noindent\textbf{独立复核补注} 求导时上端 $2x$ 的两项边界贡献恰好相消，下端合并为 $-xf(x)$，故只需 $f$ 连续；在 $x=1$ 代入得到 $2\int_1^2 f=1+1/2$。
+\ex{2}{141}
+$f$ 是实轴连续严格递增奇函数，$F(x)=\int_0^x(2t-x)f(x-t)dt$。讨论奇偶性及单调性。
+\sol 换元得 $F=x\int_0^x f-2\int_0^x uf(u)du$。两积分分别为偶函数和奇函数，故 $F$ 为奇函数。$F'=\int_0^x f(u)du-xf(x)$；正半轴严格小于0，因 $F'$ 偶性，负半轴亦然。因此全轴严格递减。若单调递增按非严格理解，则只能保证非增（例如 $f\equiv0$）。
+\par\noindent\textbf{独立复核补注} 当 $x>0$ 时，$\int_0^x[f(u)-f(x)]du<0$；当 $x<0$ 时可利用 $F'$ 的偶性。虽然 $F'(0)=0$，任意非退化区间仍含有导数严格负的子区间，因此 $F$ 全轴严格递减。
+\ex{3}{141--142}
+$f$ 为周期 $T>0$ 的连续函数，证 $F(x)=\int_a^x[Tf(t)-\int_0^T f(u)du]dt$ 也以 $T$ 为周期。
+\sol 令 $k=\int_0^T f$，$g=Tf-k$。周期性及分段平移给 $\int_x^{x+T}g=\int_0^Tg=Tk-Tk=0$，故 $F(x+T)=F(x)$。这里只证明 $T$ 是周期，不声称它是最小正周期。
+\ex{4}{142}
+$F(x)=-\tfrac12(1+e^{-1})+\int_{-1}^1|x-t|e^{-t^2}dt$。求其在 $(-1,1)$ 内的零点数。
+\sol 对 $t\mapsto-t$ 换元知 $F$ 偶；在 $|x|<1$ 将积分在 $t=x$ 分开求导，得 $F'(x)=2\int_0^x e^{-t^2}dt$，故正半轴严格增。$F(0)=(e-3)/(2e)<0$，而 $F(1)>-\tfrac12(1+e^{-1})+2e^{-1}=(3-e)/(2e)>0$（$e<3$，由级数尾估计）。介值定理及偶性给恰两个零点。原书也可利用 $e^{-t^2}>e^{-t}$（$0<t<1$）作较强下界；本证直接用常数下界。
+\ex{5}{142--143}
+设对任意实数 $x$ 及 $a\ne0$ 有 $\frac1{2a}\int_{x-a}^{x+a}f(t)dt=f(x)$。证 $f$ 为仿射函数。
+\sol 按普通定积分解释，$f$ 局部 Riemann 可积。其积分原函数局部 Lipschitz；固定 $a=1$，等式先推出 $f$ 连续，再由微积分基本定理推出 $f\in C^1$。对 $a\ne0$ 求导得 $f(x+a)+f(x-a)=2f(x)$，再求导得 $f'(x+a)=f'(x-a)$。对任意不同点选其中心和半差即知导数恒定，故 $f=kx+c$；反向代入成立。
+\par\noindent\textbf{独立复核补注} 先由固定 $a=1$ 的等式写成 $f(x)=[G(x+1)-G(x-1)]/2$，其中 $G(x)=\int_0^x f$；这先给连续性，再给一阶可导性。第二次对 $a$ 求导是在已取得 $C^1$ 后进行。
+\ex{6}{143}
+求 $\lim_{x\to0}\dfrac{\int_0^x\int_0^{u^2}\arctan(1+t)dt\,du}{\sin x\int_0^1\tan((xt)^2)dt}$。
+\sol 按印刷解答的换元，分母是 $\tan((xt)^2)$，不是 $\tan^2(xt)$。由 $\arctan(1+t)=\pi/4+O(t)$，分子为 $\pi x^3/12+O(|x|^5)$。对 $0\le t\le1$，$\tan((xt)^2)=(xt)^2+O(|x|^6)$ 一致成立，故分母为 $x^3/3+O(|x|^5)$，极限 $\pi/4$。若改读为 $\tan^2(xt)$，主项仍相同，极限不变。
+\par\noindent\textbf{独立复核补注} 对 $|x|$ 充分小，$\arctan(1+t)-\pi/4=O(t)$ 在 $0\le t\le x^2$ 统一成立；外层有向积分余项的绝对值至多常数乘 $\int_0^{|x|}u^4du$，故双侧极限均合法。
+\ex{7}{143}
+求 $\lim_{x\to+\infty}x^{-1}\int_0^x|\sin t|dt$。
+\sol 写 $x=n\pi+r$，$0\le r<\pi$。积分为 $2n+\int_0^r\sin t\,dt=2n+O(1)$，且 $x=n\pi+O(1)$，故极限 $2/\pi$。不能直接用洛必达，因为导数比没有极限。
+\ex{8}{143--144}
+$f$ 在 $[0,\infty)$ 单调，证明有限极限 $\lim_{x\to\infty}f(x)=a$ 与 $\lim_{x\to\infty}x^{-1}\int_0^x f=a$ 等价。
+\sol 充分性对局部可积函数即成立：给定 $\varepsilon>0$ 取 $R$ 使尾段 $|f-a|<\varepsilon$，则平均误差不超过 $x^{-1}\int_0^R|f-a|+\varepsilon$。必要性不妨 $f$ 非减，记 $A(x)=x^{-1}\int_0^x f$，则 $A(x)\le f(x)\le2A(2x)-A(x)$，夹逼得 $f\to a$；非增时对 $-f$ 应用即可。
+\par\noindent\textbf{独立复核补注} 若 $f$ 非减，$\int_x^{2x}f(t)dt\ge xf(x)$，而 $\int_0^xf(t)dt\le xf(x)$，即正文两侧夹逼；不需要单调函数连续。
+\ex{9}{144--145}
+$f\in C[-1,1]$，求 $\lim_{h\to0^+}\int_{-1}^1 h f(x)/(h^2+x^2)dx$。
+\sol 记 $K_h=h/(h^2+x^2)$，质量 $\int_{-1}^1K_h=2\arctan(1/h)\to\pi$。给定 $\varepsilon>0$ 取 $\delta>0$ 使 $|f(x)-f(0)|<\varepsilon$ 当 $|x|<\delta$。内段误差至多 $\pi\varepsilon$，外段至多 $2h\|f-f(0)\|_\infty/\delta^2\to0$。故极限 $\pi f(0)$。逐点极限在非零点为0却不能交换积分；此核质量集中于0。
+\par\noindent\textbf{独立复核补注} 更一般，若 $f$ 有界且仅在0处连续，同样的内外分段估计仍成立（另需可积）；不能用有界常函数支配 $K_h$，因为 $K_h(0)=1/h$。
+\ex{10}{145}
+$f$ 为正值连续函数，$g(x)=\int_0^x tf(t)dt/\int_0^x f(t)dt$（$x\ne0$），$g(0)=0$。求 $g'$ 及其连续性。
+\sol 记 $A=\int_0^x f,B=\int_0^x tf$；正性给 $A\ne0$（$x\ne0$）。商法则给 $g'=f(x)(xA-B)/A^2$。换元 $t=xs$ 对双侧均有 $A=x\int_0^1 f(xs)ds,B=x^2\int_0^1 sf(xs)ds$。连续性给 $A/x\to f(0)>0,B/x^2\to f(0)/2$，故 $g'(0)=\lim g(x)/x=1/2$，上述商式亦趋 $1/2$。因此 $g\in C^1$。
+\par\noindent\textbf{独立复核补注} 由 $xA-B=x^2\int_0^1(1-s)f(xs)ds>0$ 可知 $g'(x)>0$（$x\ne0$），结合 $g'(0)=1/2$，实际还得到严格递增。
+\ex{11}{145--146}
+$n\ge1$，$f(x)=\int_0^x[\sum_{k=0}^{n-1}(x-t)^k/k!]e^{nt}dt$。求 $f^{(n)}$。
+\sol 设 $\phi_k=\int_0^x (x-t)^ke^{nt}dt/k!$，$k\ge1$ 时 Leibniz 公式给 $\phi_k'=\phi_{k-1}$；$\phi_0' =e^{nx}$，故 $\phi_k^{(n)}=n^{n-k-1}e^{nx}$。相加得 $f^{(n)}=e^{nx}\sum_{j=0}^{n-1}n^j$，即 $n>1$ 时 $(n^n-1)e^{nx}/(n-1)$，$n=1$ 时 $e^x$。
+\subsection{定积分的计算}
+\ex{12}{146}
+$f\in C[-\pi,\pi]$，$f(x)=x/(1+\cos^2x)+\int_{-\pi}^{\pi} f(t)\sin t\,dt$。求 $f$。
+\sol 记积分为 $C$。两边乘 $\sin x$ 积分，常数项消失，得 $C=2\int_0^\pi x\sin x/(1+\cos^2x)dx$。令 $x\mapsto\pi-x$ 后相加，得 $C=\pi\int_0^\pi\sin x/(1+\cos^2x)dx=\pi^2/2$。故唯一候选 $f=x/(1+\cos^2x)+\pi^2/2$，代回确实满足。
+\ex{13}{146--147}
+$f$ 满足 $xf'(x)-f(x)=\sqrt{2x-x^2}$，$f(1)=0$。求 $\int_0^1 f(x)dx$。
+\sol 在 $0<x\le1$，$(f/x)'=\sqrt{2x-x^2}/x^2$，故 $f(x)=-x\int_x^1\sqrt{2t-t^2}/t^2dt=O(\sqrt x)$。因此在0处可连续延拓，且 $xf(x)\to0$。先在 $[\delta,1]$ 分部积分，令 $\delta\downarrow0$，得 $2\int_0^1 f=-\int_0^1\sqrt{2x-x^2}dx=-\pi/4$。答案 $-\pi/8$。不能未经证明就假定方程在奇点0处可微。
+\par\noindent\textbf{独立复核补注} 当 $0<t\le1$ 时 $\sqrt{2t-t^2}/t^2\le\sqrt2\,t^{-3/2}$，故 $|f(x)|\le2\sqrt2(\sqrt x-x)$，这给出了边界项消失和积分收敛的显式依据。
+\ex{14}{147}
+$f$ 在 $[0,\pi/2]$ 连续，求 $\int_0^{\pi/2} f(\sin x)/[f(\cos x)+f(\sin x)]dx$。
+\sol 原条件不足以保证积分存在，例如 $f\equiv0$。补充 $f(\sin x)+f(\cos x)\ne0$ 对所有 $x$ 成立（例如 $f>0$），或要求该商可积且分母零点集为零测集。置 $x\mapsto\pi/2-x$，原积分等于交换分子所得积分，两者相加为 $\pi/2$，故答案 $\pi/4$。若零点集含区间，不能任意填补后仍宣称结论。
+\par\noindent\textbf{独立复核补注} 若允许分母有零点，必须事先指定积分意义及零点处延拓规则；例如仅零测集上改变可积商的值不影响 Lebesgue 积分，且对称关系几乎处处仍成立。
+\ex{15}{147--148}
+求 $\int_0^{\pi/4}(1-\sin2x)/(1+\sin2x)dx$。
+\sol 置 $t=\pi/4-x$，被积式变为 $(1-\cos2t)/(1+\cos2t)=\tan^2t$。积分为 $[\tan t-t]_0^{\pi/4}=1-\pi/4$。整个区间分母正。
+\ex{16}{148}
+求 $\int_0^1\arcsin\sqrt x/\sqrt{1-x(1-x)}dx$。
+\sol 置 $x\mapsto1-x$，两分子和为 $\pi/2$。故积分等于 $\frac\pi4\int_0^1[(x-\frac12)^2+\frac34]^{-1/2}dx=\frac\pi4\ln3$，由反双曲正弦或对数原函数计算。
+\par\noindent\textbf{独立复核补注} 配方后令 $u=(2x-1)/\sqrt3$，所得积分为 $2\operatorname{arsinh}(1/\sqrt3)=\ln3$，核对常数因子。
+\ex{17}{148}
+求 $I=\int_0^{\pi/2}\sin x/(1+\tan x)dx,\ J=\int_0^{\pi/2}\cos x/(1+\tan x)dx$。
+\sol 在右端点作连续延拓。$I+J=\int_0^{\pi/2}\cos x\,dx=1$。又
+$I=\frac12\int_0^{\pi/2}[\sin x+\cos x-(\sin x+\cos x)^{-1}]dx$。
+利用 $\sin x+\cos x=\sqrt2\sin(x+\pi/4)$，得
+$J=\frac1{2\sqrt2}\ln[(\sqrt2+1)/(\sqrt2-1)]$，$I=1-J$。
+\par\noindent\textbf{独立复核补注} 右端原式含 $\tan x$ 的未定义点，改写为 $I$ 的被积式 $\sin x\cos x/(\sin x+\cos x)$、$J$ 的被积式 $\cos^2x/(\sin x+\cos x)$ 后可连续延拓，在右端点两者均取0；左端点分别为0与1。
+\ex{18}{149--150}
+设 $f(y)=\int_0^y \ln(1+x)/(1+x^2)dx$。求 $f(1)$ 与 $\int_0^1xf(x)dx$。
+\sol 置 $x=\tan t$，$f(1)=\int_0^{\pi/4}\ln(1+\tan t)dt$。因 $(1+\tan t)(1+\tan(\pi/4-t))=2$，对称相加得 $f(1)=\pi\ln2/8$。分部积分得第二问
+$\frac12f(1)-\frac12\int_0^1x^2\ln(1+x)/(1+x^2)dx=f(1)-\frac12\int_0^1\ln(1+x)dx=\pi\ln2/8-\ln2+1/2$。
+\ex{19}{150}
+求 $\int_{-\pi}^{\pi}x\sin^5x\arctan(e^x)dx$。
+\sol $x\sin^5x$ 偶，且 $\arctan(e^x)+\arctan(e^{-x})=\pi/2$。故积分为 $\frac\pi2\int_0^\pi x\sin^5x\,dx=\frac{\pi^2}4\int_0^\pi\sin^5x\,dx$（关于 $\pi/2$ 对称）。置 $u=\cos x$，后一积分为 $\int_{-1}^1(1-u^2)^2du=16/15$，答案 $4\pi^2/15$。
+\ex{20}{150--151}
+求 $\int_\pi^{4\pi}x\sin^3x\cos^4x\,dx$。
+\sol $g(x)=\sin^3x\cos^4x$ 关于 $5\pi/2$ 对称，故 $\int xg=(5\pi/2)\int g$。其原函数为 $\cos^7x/7-\cos^5x/5$，代端点得 $\int g=-4/35$，答案 $-2\pi/7$。
+\ex{21}{151}
+曲线 $(x^2+y^2)^2=x^2-y^2$ 的正 $y$ 分支，求 $\int_0^1xy^2dx$。
+\sol 置 $u=x^2,v=y^2$，得 $v^2+(2u+1)v+u^2-u=0$。在 $0<u<1$ 唯一正根 $v=(\sqrt{1+8u}-1-2u)/2$，两端连续延拓为0。因此积分为 $\frac14\int_0^1(\sqrt{1+8u}-1-2u)du=\frac14(13/6-2)=1/24$。
+\par\noindent\textbf{独立复核补注} 在 $0<u<1$ 时 $\sqrt{1+8u}>1+2u$，因平方后差为 $4u(1-u)>0$；故所选根确为唯一非负平方分支。
+\ex{22}{151}
+$f(t)=t$（$0\le t\le1$），$f(t)=2-t$（$1<t\le2$）。求 $I_n=\int_{2n}^{2n+2} f(x-2n)e^{-x}dx$（$n\ge2$）。
+\sol 置 $t=x-2n$，得到 $e^{-2n}[\int_0^1te^{-t}dt+\int_1^2(2-t)e^{-t}dt]$。直接分部积分，两个值为 $1-2/e$ 与 $e^{-2}$，故 $I_n=e^{-2n}(1-e^{-1})^2$。
+\ex{23}{152}
+原书要求实轴函数满足 $f(x)=f(x-\pi)+\sin x$ 且 $f(x)=x$ 于闭区间 $[0,\pi]$，求 $\int_\pi^{3\pi} f$。
+\sol 原条件矛盾：代 $x=\pi$ 得 $f(\pi)=f(0)=0$，但闭区间条件给 $f(\pi)=\pi$，故不存在此函数。若将初始区间修正为 $[0,\pi)$（或 $(0,\pi]$），递推唯一延拓；两次迭代得 $f(x)=f(x-2\pi)$。在 $(\pi,2\pi)$ 上 $f=x-\pi+\sin x$，在 $(2\pi,3\pi)$ 上 $f=x-2\pi$。端点值不影响定积分，修正版的答案为 $\pi^2-2$。保留原题错误与修正版答案之区分。
+\par\noindent\textbf{独立复核补注} 半开初值区间的修正版在整数倍 $\pi$ 处可以有跳跃，但每个有限区间只含有限个此类点，定积分不受端点取值影响。
+\ex{24}{152--153}
+$n$ 为正整数，求 $\int_{e^{-2n\pi}}^1 |[\cos(\ln(1/x))]'|\ln(1/x)dx$。
+\sol 置 $u=\ln(1/x)$，积分化为 $\int_0^{2n\pi}u|\sin u|du$。权函数关于 $n\pi$ 对称，故等于 $n\pi\int_0^{2n\pi}|\sin u|du=4n^2\pi$。绝对值及积分方向均已计入。
+\ex{25}{153}
+求 $F(x)=\int_0^{x^3-1}\max(1,t^2)dt$（$x\in\mathbb R$）。
+\sol 置 $z=x^3-1$。分界 $z=\pm1$ 对应 $x=0,\sqrt[3]2$。正确的有向积分为
+$F=\begin{cases}z^3/3-2/3,&z<-1,\\ z,&|z|\le1,\\ z^3/3+2/3,&z>1.\end{cases}$
+两分界值匹配且导数均为 $3x^2\max(1,z^2)$。原书第三种情况的前提应为 $z<-1$，而非 $z<1$。
+\ex{26}{153}
+求 $\int_0^1|x-1/2|^5 x^n(1-x)^n dx$（正整数 $n$）。
+\sol 置 $t=x-1/2$，用偶性化为 $2\int_0^{1/2}t^5(1/4-t^2)^n dt$。再置 $u=4t^2$，得到 $4^{-n-3}\int_0^1u^2(1-u)^n du$。两次分部积分得后一积分为 $2/[(n+1)(n+2)(n+3)]$，故答案 $2\cdot4^{-n-3}/[(n+1)(n+2)(n+3)]$。
+\par\noindent\textbf{独立复核补注} 换元 $u=4t^2$ 时 $2t^5dt=u^2du/64$，再乘 $(1-u)^n/4^n$，可独立核对 $4^{-n-3}$ 的系数。
+\ex{27}{154}
+求 $\int_0^1x^m(\ln x)^n dx$（非负整数 $m,n$）。
+\sol 置 $x=e^{-t}$ 得 $(-1)^n\int_0^\infty t^n e^{-(m+1)t}dt$，指数衰减保证绝对收敛。分部积分（无穷端边界项为零）递推，初值 $1/(m+1)$，故答案 $(-1)^nn!/(m+1)^{n+1}$。更一般地 $m>-1$ 亦成立；$m=0,n>0$ 应视为端点反常积分。
+\par\noindent\textbf{独立复核补注} 对实参数 $m>-1$，指数尾项 $t^ne^{-(m+1)t}$ 可积且趋0，故递推仍成立；若 $m\le-1$ 且 $n$ 为非负整数，则绝对积分发散。
+\ex{28}{154}
+求 $I_n=\int_0^{\pi/2}\cos^n x\sin(nx)dx$（自然数 $n$）。
+\sol $I_0=0$。对 $n\ge1$ 分部积分得 $I_n=1/n-J_n$，$J_n=\int_0^{\pi/2}\cos^{n-1}x\sin x\cos(nx)dx$。由 $\sin((n-1)x)=\sin(nx)\cos x-\cos(nx)\sin x$ 得 $I_{n-1}=I_n-J_n$。联立 $I_n=(I_{n-1}+1/n)/2$。迭代得 $I_n=\sum_{k=1}^n2^{-(n-k+1)}/k$。
+\ex{29}{155}
+$b>a>0$，求 $\int_0^1\sin(\ln(1/x))(x^b-x^a)/\ln x\,dx$。
+\sol 对 $0<x<1$，商等于 $\int_a^b x^s ds$。联合被积式绝对值不超过 $x^a$，积分有限，故可换序；也可在截断矩形换序后控制尾部。置 $x=e^{-t}$，内积分为 $\int_0^\infty e^{-(s+1)t}\sin t\,dt=1/[1+(s+1)^2]$（直接求原函数）。外积分给 $\arctan(b+1)-\arctan(a+1)$。
+\par\noindent\textbf{独立复核补注} 截断到 $[\varepsilon,1]$ 后积分函数在参数矩形连续；被省去部分的绝对积分不超过 $(b-a)\varepsilon^{a+1}/(a+1)$，故换序可完全用正常积分及尾部估计论证。
+\ex{30}{155--156}
+计算 $I(a)=\int_0^\pi\ln(1-2a\cos x+a^2)dx$（原书 $a\ne1$）。
+\sol 若 $|a|<1$，利用 $\ln|1-ae^{ix}|^2=-2\sum_{k\ge1}a^k\cos(kx)/k$，级数在整个积分区间绝对一致收敛，逐项积分为0。若 $|a|>1$，因式分解得 $I(a)=2\pi\ln|a|+I(1/a)=2\pi\ln|a|$。
+原书漏掉 $a=-1$：此时被积式在右端为对数奇点，作为反常积分仍收敛。事实上 $I(1)=\pi\ln4+4\int_0^{\pi/2}\ln\sin t\,dt=0$，其中 $\ln\sin t$ 的端点可积性来自 $\sin t\sim t$，由对称性及二倍角公式得该积分 $-(\pi/2)\ln2$。再置 $x\mapsto\pi-x$ 得 $I(-1)=I(1)=0$。若只允许正常 Riemann 积分，必须排除 $\pm1$。
+\par\noindent\textbf{独立复核补注} 设 $J=\int_0^{\pi/2}\ln\sin t\,dt$。由 $\int\ln\cos=J$ 以及 $\sin t\cos t=\sin(2t)/2$ 得 $2J=J-(\pi/2)\ln2$，所以 $J=-(\pi/2)\ln2$；两端奇点均可积，换元合法。
+\subsection{积分等式的证明}
+\ex{31}{156--157}
+$f\in C^1[a,b]$，证
+$\lim_{n\to\infty}n[\int_a^b f-(b-a)n^{-1}\sum_{k=1}^n f(a+k(b-a)/n)]=(b-a)[f(a)-f(b)]/2$。
+\sol 设 $h=(b-a)/n,x_k=a+kh$。$f'$ 一致连续，记连续模为 $\omega(h)\to0$。对 $x\in[x_{k-1},x_k]$，$f(x)-f(x_k)=f'(x_k)(x-x_k)+r_k(x)$，$|r_k|\le h\omega(h)$。积分求和乘 $n$ 后，主项为 $-nh^2\sum f'(x_k)/2$，误差不超过 $n^2h^2\omega(h)\to0$。由 Riemann 和收敛，主项趋 $-(b-a)\int_a^b f'/2$，即结论。避免任意选择中值点函数的连续性问题。
+\par\noindent\textbf{独立复核补注} 当 $a<b$，更精细的单段误差估计为 $|r_k(x)|\le (x_k-x)\omega(h)$，因此乘 $n$ 后总误差不超过 $(b-a)^2\omega(h)/2$；若 $a=b$ 原结论两侧均为0。
+\ex{32}{157--158}
+$f$ 在 $[a,b]$ 连续，关于 $x=(a+b)/2$ 对称。证 $\int_a^b f=2\int_a^{(a+b)/2}f$。
+\sol 令 $c=(a+b)/2$，由 $f(a+b-x)=f(x)$，在右半区间换 $u=a+b-x$ 得 $\int_c^b f=\int_a^c f$。相加即证；不要求 $f$ 非负。
+\ex{33}{158}
+$x\ge0,f_0(x)>0$，$f_n(x)=\int_0^x f_{n-1}(t)dt$。证 $f_n(x)=\int_0^x(x-t)^{n-1}f_0(t)dt/(n-1)!$。
+\sol 正常定积分下需 $f_0$ 局部可积。$n=1$ 成立。若对 $n$ 成立，代入递推并在三角区域 $0\le u\le t\le x$ 换序（局部 Riemann 可积的有界核满足可积性；Lebesgue 情形可用 Tonelli 或 Fubini），得到
+$f_{n+1}(x)=\int_0^x f_0(u)\int_u^x(t-u)^{n-1}dt\,du/(n-1)!=\int_0^x(x-u)^nf_0(u)du/n!$。归纳完成。对任意局部绝对可积的有符号 $f_0$ 亦成立。
+\ex{34}{158--159}
+$f\in C[a,b]$，$a<b$。证：(1) $f\ge0$ 且非恒零，则 $\int f>0$；(2) 若对任意连续 $\phi$ 有 $\int f\phi=0$，则 $f\equiv0$。
+\sol (1) 存在 $x_0$ 使 $f(x_0)>0$，由连续性在与 $[a,b]$ 相交的某个正长度小区间内 $f\ge f(x_0)/2>0$；端点情形同样可选单侧区间。因此总积分严格正。(2) 取 $\phi=f$，则 $\int f^2=0$，由(1)知 $f^2$ 恒零。
+\ex{35}{159}
+$f\in C^1[0,1]$，$f(0)=f(1)=0$ 且 $\int_0^1(f')^2-8\int_0^1f+4/3=0$。求 $f$。
+\sol 分部积分给 $\int_0^1xf'=-\int_0^1 f$，另 $\int_0^1f'=0$。展开并使用 $\int_0^1(4x-2)^2=4/3$，题设正是 $\int_0^1(f'+4x-2)^2=0$。连续非负函数积分为零迫使 $f'=2-4x$，初值给 $f=2x-2x^2$。代回满足全部条件。
+\par\noindent\textbf{独立复核补注} 完成平方后若积分为零，由连续性每一点平方均为0；这给出唯一函数。其 $f(0)=f(1)=0$，且 $\int f=1/3,\int(f')^2=4/3$，代回为0。
+\ex{36}{159--160}
+$f$ 为 $[a,b]$ 上非负连续函数，$M=\max f$。证 $\lim_{n\to\infty}(\int_a^b f^n)^{1/n}=M$。
+\sol 须有 $a<b$；退化区间时左侧恒零。若 $M=0$ 显然。任给 $0<\varepsilon<M$，由取到最大值和连续性，在一个正长度 $\ell$ 的子区间上 $f\ge M-\varepsilon$（最大点即使在端点也成立）。于是 $\ell^{1/n}(M-\varepsilon)\le(\int f^n)^{1/n}\le(b-a)^{1/n}M$。取上下极限再令 $\varepsilon\downarrow0$。最小值的对应公式可写作：若 $f>0$，则 $(\int f^{-n})^{-1/n}\to\min f$。
+\ex{37}{160--161}
+$f$ 在 $[a,b]$ 非负连续且严格递增，$a<b$。$x_n\in(a,b)$ 满足 $f(x_n)^n=(b-a)^{-1}\int_a^b f^n$，求极限。
+\sol 严格单调及连续性保证平均值严格位于两端函数值的 $n$ 次幂之间，故存在唯一内点。由例36，$f(x_n)\to f(b)$。若 $x_n$ 不趋 $b$，则有 $\varepsilon>0$ 和子列 $x_{n_k}\le b-\varepsilon$，从而 $f(x_{n_k})\le f(b-\varepsilon)<f(b)$，矛盾。故极限 $b$，即使 $f(a)=0$ 亦成立。
+\ex{38}{161--162}
+$f\in C^1(\mathbb R)$，$|f|\le1,f'>0$。对 $0<\alpha<\beta$，证 $\lim_{n\to\infty}\int_\alpha^\beta f'(nx-1/x)dx=0$。
+\sol 令 $u=nx-1/x$，则 $du/dx=n+1/x^2\ge n>0$。因 $f'\ge0$，
+$0\le\int_\alpha^\beta f'(nx-1/x)dx\le n^{-1}\int_{n\alpha-1/\alpha}^{n\beta-1/\beta}f'(u)du\le2/n$。
+夹逼即得，且给出了显式误差界。无需额外假设 $f'(x)\to0$。
+
+\par\noindent\textbf{独立复核补注} 实际上只需 $f$ 有界且 $f'\ge0$ 连续：若 $|f|\le M$，同一证明给 $0\le I_n\le2M/n$；无需由函数有界推出导数在无穷远有极限。
+% SOURCE-PART chapter03-3.2-examples-39-40.tex e93fd46836934c1da54bb70ffb562dbefc05f63f
+% 印刷162页起，独立解析。
+\ex{39}{162}
+$f$ 在 $[0,1]$ 可积且在1处左连续。证 $\lim_{n\to\infty}n\int_0^1 f(x)x^{n-1}dx=f(1)$。
+\sol 权 $nx^{n-1}$ 非负且总积分为1。给定 $\varepsilon>0$，由左连续性取 $0<\delta<1$ 使 $|f(x)-f(1)|<\varepsilon$ 对 $1-\delta<x\le1$ 成立。按正常 Riemann 可积性，$M=\sup|f-f(1)|$ 有限，故
+$|n\int_0^1[f(x)-f(1)]x^{n-1}dx|\le M(1-\delta)^n+\varepsilon$。
+取上极限再令 $\varepsilon\downarrow0$ 即证。若按 Lebesgue 可积理解，无须有界，左段可改估为 $n(1-\delta)^{n-1}\int_0^{1-\delta}|f-f(1)|$，亦趋零。
+\par\noindent\textbf{独立复核补注} 若 $f$ 为 Lipschitz 且常数为 $L$，则误差进一步满足 $|n\int_0^1 f(x)x^{n-1}dx-f(1)|\le Ln\int_0^1(1-x)x^{n-1}dx=L/(n+1)$；一般左连续时仍用正文分段估计。
+\ex{40}{162}
+$f\in C[-a,a]$（$a>0$），$f'(0)\ne0$。(1) 对任意 $0<x<a$，证存在 $\theta\in(0,1)$ 使
+$\int_0^xf(t)dt+\int_0^{-x}f(t)dt=x[f(\theta x)-f(-\theta x)]$；
+(2) 求 $x\to0^+$ 时 $\theta$ 的极限。
+\sol 左式等于 $\int_0^x [f(t)-f(-t)]dt$，连续性及积分中值定理（或对变限积分用微分中值定理）给内点 $\theta x$。记 $A=f'(0)\ne0$，则 $f(t)-f(-t)=2At+o(t)$（$t\to0^+$）。积分得到左式 $Ax^2+o(x^2)$，右式为 $2A\theta x^2+x\,o(\theta x)$。由于 $0<\theta<1$，后一余项一致为 $o(x^2)$。约去 $Ax^2$ 得 $1+o(1)=2\theta+o(1)$，故 $\theta\to1/2$，无须假设中值点唯一或 $f'$ 在邻域连续。
+
+\par\noindent\textbf{独立复核补注} 令 $\epsilon(x)=\sup_{0<t\le x}|(f(t)-f(-t)-2At)/t|$，则 $\epsilon(x)\to0$。左右余项分别不超过 $\epsilon(x)x^2/2$ 与 $\epsilon(x)x^2$，故任意中值点选取均满足 $|2\theta-1|\le3\epsilon(x)/(2|A|)$。
+% SOURCE-PART chapter03-3.2-examples-41-72.tex 989448194f466f7b27a3088d86d1331e6ebed5c5
+% 原书印刷163--185页（PDF170--192）；独立解析。
+\ex{41}{163--164}
+$f\in C[a,b]$，$a<b$，且 $\int_a^b x^kf(x)dx=0$（$k=0,1,2$）。证内点至少有三个不同零点。
+\sol 若零点不足三个，取其中所有变号零点 $c_j$，令 $P(x)=\prod_j(x-c_j)$（空积1）。$Pf$ 恒同号且不恒零，故积分非零；然而 $\deg P\le2$，矩条件给 $\int Pf=0$，矛盾。同法可推广至 $k=0,\ldots,n$ 的 $n+1$ 个不同零点结论。
+\par\noindent\textbf{独立复核补注} 若 $f\equiv0$ 则结论直接成立；若 $f$ 有无穷多个内点零点亦无需构造多项式。有限个零点时，仅取真正变号的零点，端点及不变号零点不必纳入乘积，所得连续函数 $Pf$ 在某正长度区间严格同号。
+\ex{42}{164}
+$f\in C[0,2\pi]$，证 $\lim_{n\to\infty}\int_0^{2\pi} f(x)|\sin nx|dx=\frac2\pi\int_0^{2\pi}f$。
+\sol 等分为 $n$ 段，每段权积分为 $4/n$。以左端点值代替 $f$ 的总误差不超过 $4\omega_f(2\pi/n)\to0$；剩下的 $(4/n)\sum_{k=0}^{n-1}f(2\pi k/n)$ 为 $2/\pi$ 倍的 Riemann 和。
+\par\noindent\textbf{独立复核补注} 令 $h=2\pi/n$，每个周期上的平均权值为 $(4/n)/h=2/\pi$，故使用 $f$ 的一致连续性即可控制误差；$f$ 不必非负。
+\ex{43}{164--165}
+$f\in C^1[0,1]$，$\int_0^1 f=5/2,\int_0^1 xf=3/2$，证某内点 $f'(\xi)=3$。
+\sol 取 $w=x(1-x)$。分部积分得 $\int wf'=-\int(1-2x)f=1/2=3\int w$。若 $f'-3$ 无内点零，则恒严格同号，与 $\int w(f'-3)=0,w>0$ 矛盾。
+\ex{44}{165}
+$f\in C^2[a,b],a<b$，证 $\int_a^b f=(b-a)f((a+b)/2)+(b-a)^3f''(\xi)/24$，$\xi\in(a,b)$。
+\sol 令 $c=(a+b)/2$。积分余项及换序给
+\[
+ \int_a^b f-(b-a)f(c)=\int_a^b K(t)f''(t)dt,\quad
+ K(t)=\begin{cases}(t-a)^2/2&t\le c,\\(b-t)^2/2&t\ge c.\end{cases}
+\]
+$\int K=(b-a)^3/24$，且内点 $K>0$，连续函数的加权平均必在内点取得（否则差值恒严格同号）。避免假设任取的 Taylor 中值点是连续函数。
+\par\noindent\textbf{独立复核补注} 核函数由左右两段积分余项分别换序得出；其总质量为 $2\int_0^{(b-a)/2}u^2/2\,du=(b-a)^3/24$。因此对 $f=x^2$ 恰给等式，常数得到独立检验。
+\ex{45}{165--166}
+$f\in C^2[-1,1]$，证 $\int_{-1}^1xf(x)dx=[2f'(\xi)+\xi f''(\xi)]/3$。
+\sol 对 $F(x)=xf(x)$ 应用例44，$F(0)=0,F''=2f'+xf''$，区间长2，故结论成立，即使 $F''$ 为常数亦成立。
+\subsection{积分不等式的证明}
+\ex{46}{166--167}
+证 (1) $\int_0^{\sqrt{2\pi}}\sin(x^2)dx>0$；(2) $1/3<\int_0^1(e^x-1)\ln(1+x)dx<1/2$。
+\sol (1) 换元 $t=x^2$ 并分割平移得 $\frac12\int_0^\pi\sin t(t^{-1/2}-(t+\pi)^{-1/2})dt>0$，奇点可积。(2) $H(t)=\ln(1+t)/t$ 严格递减，因 $e^x-1>x$，有 $H(x)>H(e^x-1)=x/(e^x-1)$，故被积式 $>x^2$。又 $\ln(1+x)<x$，被积式 $<x(e^x-1)$。分别积分得 $1/3,1/2$。
+\ex{47}{167}
+$n>1$ 为整数，$I_n=\int_0^{\pi/4}\tan^n x\,dx$，证 $1/[2(n+1)]<I_n<1/[2(n-1)]$。
+\sol 换元 $t=\tan x$。在 $0<t<1$，$1/(1+t^2)>1/2$，且 $t/(1+t^2)<1/2$，故 $1/[2(n+1)]<\int_0^1t^n/(1+t^2)dt<1/(2n)<1/[2(n-1)]$。
+\par\noindent\textbf{独立复核补注} 上界事实上可加强为 $1/(2n)$，因为 $t/(1+t^2)<1/2$ 对 $0<t<1$ 严格成立；再乘 $t^{n-1}$ 积分。
+\ex{48}{167--168}
+$|f|\le\pi,f'\ge m>0$ 于 $[a,b]$，证 $|\int_a^b\sin f(x)dx|\le2/m$。
+\sol 令 $p(t)=\max(\sin t,0),q(t)=\max(-\sin t,0)$，取其原函数 $P,Q$。$(P\circ f)'\ge mp(f)$，由中值定理得 $m\int_a^b p(f)\le P(f(b))-P(f(a))\le2$；同理 $m\int q(f)\le2$。两非负积分之差的绝对值不超过其较大者。不需要假设 $f'$ 连续。
+\par\noindent\textbf{独立复核补注} 严谨地说，函数 $P(f(x))-m\int_a^x p(f(t))dt$ 导数非负，由微分中值定理非减，故积分比较合法，即使 $f'$ 不连续也不需积分 $f'$。
+\ex{49}{168}
+$f\in C^1[0,2\pi],f'\ge0$，证 $|\int_0^{2\pi} f(x)\sin(nx)dx|\le2[f(2\pi)-f(0)]/n$（$n$ 为正整数）。
+\sol 分部积分得 $n\int f\sin(nx)=\int f'(\cos(nx)-1)$，其值非正且绝对值不超过 $2\int f'$。
+\par\noindent\textbf{独立复核补注} 若 $f$ 非常值，$f'$ 在某个开子区间严格为正，而 $|\cos(nx)-1|=2$ 只在离散点成立，因此上界实际严格；恒定函数两侧均为0。
+\ex{50}{168}
+$f\in C^1[0,1]$，证 $\int|f|\le\max(\int|f'|,|\int f|)$。
+\sol 若不变号，第一积分等于 $|\int f|$。否则存在零点 $c$，从 $|f(x)|=|\int_c^x f'|\le\int_0^1|f'|$ 再积分即得。负向积分同样取绝对值。
+\par\noindent\textbf{独立复核补注} 在变号情形还可用 $|f(x)|\le\int_{\min(x,c)}^{\max(x,c)}|f'|$ 保留较强局部界。对所有 $x$ 的粗界再积分仅利用区间长度为1。
+\ex{51}{168--169}
+在 $f\in C^1[0,1], f(0)=0,f(1)=1$ 中求 $\int_0^1|f'-f|$ 的最大通用下界。
+\sol 令 $g=e^{-x}f$，则 $\int e^x|g'|\ge\int|g'|\ge e^{-1}$。第一不等式实际严格，因为 $g'$ 连续且在某个内点非零。对 $0<\varepsilon<1$ 取
+\[
+ g_\varepsilon(x)=e^{-1}\begin{cases}
+ 3(x/\varepsilon)^2-2(x/\varepsilon)^3,&0\le x\le\varepsilon,\\
+ 1,&\varepsilon<x\le1.
+ \end{cases}
+\]
+值及一阶导匹配，$g_\varepsilon'\ge0$。$f_\varepsilon=e^xg_\varepsilon$ 满足全部条件且 $\int e^xg_\varepsilon'\le e^{\varepsilon-1}\to e^{-1}$。故下确界 $1/e$，不能取到。原书直线与指数的拼接通常不可微，已改为合法的 $C^1$ 构造。
+\par\noindent\textbf{独立复核补注} 由于 $g(1)-g(0)=e^{-1}>0$，存在内点 $g'\ne0$；在其邻域 $e^x>1$，所以对每个合法函数目标积分严格大于 $e^{-1}$。光滑拼接序列仅证明下确界，不是极小值函数。
+\ex{52}{169--170}
+$f\in C[a,b],f>0,a<b$，证 $\ln((b-a)^{-1}\int f)\ge(b-a)^{-1}\int\ln f$。
+\sol 令 $A=(b-a)^{-1}\int f>0$，由 $\ln(f/A)\le f/A-1$ 取平均即证。连续性及对数严格凹性给等号当且仅当 $f$ 恒定。
+\ex{53}{170--171}
+$f$ 在 $[a,b]$ 连续非减，证 $\int xf\ge\frac{a+b}{2}\int f$。
+\sol $c=(a+b)/2$，逐点 $(x-c)(f(x)-f(c))\ge0$，积分且 $\int(x-c)=0$。非退化区间等号当且仅当 $f$ 恒定。
+\ex{54}{171--172}
+$f,g\in C^1[0,1],f(0)=0,f',g'\ge0$，证 $a\in[0,1]$ 时 $\int_0^a gf'+\int_0^1fg'\ge f(a)g(1)$。
+\sol 分部积分后差值恰为 $\int_a^1(f(x)-f(a))g'(x)dx\ge0$。等号当且仅当该连续被积式恒零。不要求 $g$ 非负。
+\ex{55}{172--173}
+$f\in C^1[0,1],f(0)=0,0<f'\le1$，证 $(\int f)^2\ge\int f^3$，并给等号实例。
+\sol $f>0$ 于 $(0,1]$。设 $G(t)=2\int_0^t f-f(t)^2$，$G(0)=0,G'=2f(1-f')\ge0$。再设 $H(t)=(\int_0^t f)^2-\int_0^t f^3$，则 $H'=fG\ge0,H(0)=0$。若 $H(1)=0$，则 $fG=0$ 处处成立，推出 $G\equiv0,f'=1$，故唯一等号函数 $f=x$，两侧为 $1/4$。
+\par\noindent\textbf{独立复核补注} 若将条件放宽为 $0\le f'\le1$，不等式仍成立，但等号函数可能包括 $f\equiv0$；原严格正导数条件用于证明唯一等号函数 $f(x)=x$。
+\ex{56}{173}
+$f,g:[0,1]\to[0,1]$ 连续，$f$ 非减。证 $\int f(g(x))dx\le\int f+\int g$，均在 $[0,1]$。
+\sol 任取 $t\in[0,1]$，$f(t)-t\le(1-t)f(t)\le\int_t^1f\le\int_0^1f$。代入 $t=g(x)$ 积分。
+\ex{57}{173--174}
+$f\in C^2[0,1],f(0)=f(1)=0$，内点 $f\ne0$。证 $\int_0^1|f''/f|>4$。
+\sol 按非负反常积分解释；若要求有限实值则原条件不足，例如 $f=x(1-x)$ 发散。不妨 $f>0$，取 $M=f(c)=\max f>0$。分部积分给
+\[
+ f(c)=-\int_0^1G_c(t)f''(t)dt,\quad
+ G_c(t)=\begin{cases}t(1-c)&t\le c,\\c(1-t)&t\ge c.\end{cases}
+\]
+$G_c\le1/4$，除至多一点外严格小于 $1/4$。$f''$ 连续且非恒零，故 $M<\frac14\int|f''|$。又 $|f''/f|\ge |f''|/M$，截断后取极限即证严格界。
+\par\noindent\textbf{独立复核补注} Green 核的最大值是 $c(1-c)\le1/4$，且若 $c=1/2$ 仅在 $t=c$ 达到 $1/4$。由于 $f''$ 连续且非恒零，严格不等式来自正长度区间上的差值积分；若原反常积分发散，则按扩展实数意义结论仍成立。
+\ex{58}{174--175}
+$f\in C^2[a,b],f(a)=f(b)=0$，证 $|\int f|\le(b-a)^3\max|f''|/12$。
+\sol 令 $w=(x-a)(b-x)$。两次分部积分给 $\int f=-\frac12\int wf''$，用 $w\ge0,\int w=(b-a)^3/6$ 即证。$f=Cw$ 取等，常数最优。
+\par\noindent\textbf{独立复核补注} 若 $\max|f''|>0$ 且取等，正权 $w$ 在内部处处正，故 $f''$ 必恒为同号常数；边界条件迫使 $f=Cw$。零函数也取等。
+\ex{59}{175--176}
+$f$ 连续且对正数 $a,b$ 有 $f((a+b)/2)\le(f(a)+f(b))/2$。令 $F(x)=x^{-1}\int_0^x f$，证 (1) $F((a+b)/2)\le(F(a)+F(b))/2$；(2) $f(x/2)\le F(x)\le(f(0)+f(x))/2$（$x>0$）。
+\sol 连续中点凸性由二进有理权重逼近推出凸性，并延拓至零端。$F(x)=\int_0^1 f(xs)ds$，逐点应用中点凸性得(1)。再积分 $2f(x/2)\le f(t)+f(x-t)$ 与 $f(t)\le(1-t/x)f(0)+(t/x)f(x)$ 得(2)。
+\par\noindent\textbf{独立复核补注} 这里须明确 $f$ 在 $[0,\infty)$ 连续，或至少在正半轴连续并在0处有连续延拓，才能使用含 $f(0)$ 的上界。中点凸推广到任意权重是先对二进有理数归纳、再由连续性取极限。
+\ex{60}{176--177}
+证 (1) $\sin(tx)\ge t\sin x$（$x\in[0,\pi],t\in[0,1]$）；(2) $\int_0^{\pi/2}\sin^p t\,dt\ge\pi/[2(p+1)]$（$p>0$）；(3) $\int_0^x|\sin t|^pdt\ge x|\sin x|^p/(p+1)$（$x\ge0$）。
+\sol (1) 正弦在 $[0,\pi]$ 凹。(2) 取 $x=\pi/2$，对 $\sin(\pi u/2)\ge u$ 取正幂积分。(3) 写 $x=k\pi+v,0\le v<\pi$，周期性给完整周期贡献至少 $k\pi/(p+1)$，由(1)余段至少 $v\sin^pv/(p+1)$。用 $\sin^pv\le1$ 得结论。
+\par\noindent\textbf{独立复核补注} 对 $p>0$，正弦在 $[0,\pi/2]$ 严格凹，第二问实际严格大于所给下界；第三问当 $x>0$ 时也严格（余段 $v>0$ 时由严格凹性，完整周期时积分严格正），$x=0$ 取等。
+\ex{61}{177}
+$f\in C[0,1],1\le f\le3$，证 $1\le(\int f)(\int1/f)\le4/3$。
+\sol Cauchy--Schwarz 给下界。$(f-1)(f-3)\le0$ 给 $f+3/f\le4$，记 $A=\int f,B=\int1/f$，则 $3AB\le(A+3B)^2/4\le4$。下界仅常函数取等。上界若取等须处处 $f\in\{1,3\}$，连续性迫使恒定，矛盾。以连续过渡逼近各占一半的1、3阶梯函数，乘积趋 $4/3$，故为上确界。
+\par\noindent\textbf{独立复核补注} 可取 $f_\varepsilon=1$ 于 $[0,1/2-\varepsilon]$，在中间长 $2\varepsilon$ 的区间线性递增到3，其后恒3；则 $\int f_\varepsilon=2$，$\int1/f_\varepsilon\to2/3$。这证明上界 $4/3$ 不可减小且在连续类中不取到。
+\ex{62}{177--178}
+$f\in C[0,1],\int f=1$，求 $\int(1+x^2)f^2$ 的最小值。
+\sol Cauchy--Schwarz 给 $1\le\int(1+x^2)f^2\int(1+x^2)^{-1}=(\pi/4)\int(1+x^2)f^2$。等号及归一化唯一确定 $f=4/[\pi(1+x^2)]$，最小值 $4/\pi$。
+\ex{63}{178--179}
+$f\in C^2[0,1],f(0)=f(1)=f'(0)=0,f'(1)=1$，证 $\int(f'')^2\ge4$，并求等号条件。
+\sol $p=x^3-x^2$ 满足四个边界条件，$h=f-p$ 的值及一阶导在两端皆零。两次分部积分得 $\int p''h''=0$，故 $\int(f'')^2=4+\int(h'')^2$。等号当且仅当 $h''=0$，由边界 $h=0$，即 $f=p$。
+\par\noindent\textbf{独立复核补注} $p''=6x-2$，其平方积分为 $12-12+4=4$；交叉项两次分部积分只出现 $[p''h'-p'''h]_0^1$，因四个齐次边界值而消失。
+\ex{64}{179--180}
+$f:[0,\infty)\to[0,\infty)$ 严格递增且可逆，$g=f^{-1}$。证 $\int_0^a f+\int_0^b g\ge ab$（$a,b\ge0$），并求等号。
+\sol 严格递增双射保证连续（跳跃会漏值）及 $f(0)=0$。设 $c=g(b)$，矩形分割给 $\int_0^b g=bc-\int_0^c f$。所求差值为有向积分 $\int_c^a(f(x)-b)dx$，因严格单调而非负，且等号当且仅当 $a=c$，即 $b=f(a)$。无需反函数可微。
+\par\noindent\textbf{独立复核补注} 面积恒等式也可用 Fubini 证明：对 $[0,c]\times[0,b]$ 的矩形，曲线 $y=f(x)$ 下方与上方区域分别积分，另一部分沿 $y$ 积分的宽度为 $g(y)$；这不要求逆函数可导。
+\ex{65}{180--181}
+是否存在 $f$ 在 $[0,5]$ 可微，满足 $f(0)=f(5)=1,|f'|\le2/5,\int_0^5 f\le5/2$？
+\sol 中值定理从两端给 $f(x)\ge|1-2x/5|=:V(x)$，而 $\int V=5/2$。若题设成立，连续非负函数 $f-V$ 积分为零，故 $f=V$；但 $V$ 在 $5/2$ 不可微，矛盾。
+\par\noindent\textbf{独立复核补注} 不可微尖点是排除等号的关键；若改为 Lipschitz 函数类，$V(x)=|1-2x/5|$ 满足端值、Lipschitz 常数和积分条件，因而存在解。
+\ex{66}{181}
+$f$ 为 $[-1,1]$ 上偶函数且在 $[0,1]$ 非减，$g$ 凸。证 $2\int_{-1}^1fg\ge(\int_{-1}^1f)(\int_{-1}^1g)$。
+\sol $h(x)=g(x)+g(-x)$ 偶且凸，故在 $[0,1]$ 非减（$0\le x<y$ 时 $x$ 是 $\pm y$ 的凸组合）。有限实值凸函数在闭区间有界且内点连续，单调 $f$ 亦可积。由
+\[
+ 2(\int_0^1fh-\int_0^1 f\int_0^1 h)
+ =\int_0^1\int_0^1(f(x)-f(y))(h(x)-h(y))dxdy\ge0
+\]
+及偶性得结论。
+\subsection{定积分的应用}
+\ex{67}{182}
+求 $|\ln x|+|\ln y|=1$ 所围面积（$x,y>0$）。
+\sol 区域由不等式 $\le1$ 给出。$e^{-1}\le x\le1$ 时 $1/(ex)\le y\le ex$；$1\le x\le e$ 时 $x/e\le y\le e/x$。故 $A=\int_{1/e}^1(ex-1/(ex))dx+\int_1^e(e/x-x/e)dx=e-e^{-1}$。原图3.3以边界方程说明。
+\ex{68}{182--183}
+$f(x)=ax+b-\ln x$ 在 $[1,3]$ 非负，求使 $\int_1^3f$ 最小的参数。
+\sol 线性项积分为 $2(2a+b)$，而 $f(2)\ge0$ 给 $2a+b\ge\ln2$。取等须 $f(2)=0$ 且 $f'(2)=0$，故 $a=1/2,b=\ln2-1$。对数的凹性保证其切线处处在图像上方，故可行且唯一，最小值 $2+2\ln2-3\ln3$。
+\par\noindent\textbf{独立复核补注} 极小值的唯一性来自内点2处的非负可微函数取零必有 $f'(2)=0$；积分计算 $\int_1^3\ln x=3\ln3-2$，从而最小值为 $2+2\ln2-3\ln3$。
+\ex{69}{183}
+线段 $A=(1,0,1),B=(0,1,0)$ 绕 $z$ 轴旋转，与 $z=0,1$ 围成立体，求体积。
+\sol 线段参数为 $(z,1-z,z)$，截面半径平方 $z^2+(1-z)^2$，故 $V=\pi\int_0^1[z^2+(1-z)^2]dz=2\pi/3$。
+\ex{70}{183--184}
+$f\in C[0,1]$，内点为正，$xf'=f+3ax^2/2$，与 $x=1,y=0$ 围成面积2。求绕 $x$ 轴体积最小的 $a$。
+\sol $(f/x)'=3a/2$，故 $f=3ax^2/2+Cx$，面积条件给 $C=4-a$。内点正性等价 $-8\le a\le4$。积分得 $V=\pi(a^2+10a+160)/30$，可行域内唯一极小 $a=-5$，$V_{\min}=9\pi/2$。
+\par\noindent\textbf{独立复核补注} 可行域由 $f(x)/x=4-a+3ax/2>0$ 于 $0<x<1$ 得出，允许端点极限为0。体积写成 $\pi[(a+5)^2+135]/30$，极小参数 $-5$ 位于可行域内部。
+\ex{71}{184--185}
+$y=x^2,y=mx$（$m>0$）在第一象限围成区域，求绕 $y=mx$ 的体积。
+\sol 区域 $0\le x\le m,x^2\le y\le mx$ 在轴同一侧。正交坐标 $u=(x+my)/\sqrt{1+m^2},v=(mx-y)/\sqrt{1+m^2}\ge0$ 保面积，旋转体积元为 $v\,du\,dv\,d\theta$，故
+\[
+ V=\frac{2\pi}{\sqrt{1+m^2}}\int_0^m\int_{x^2}^{mx}(mx-y)dy\,dx
+ =\frac{\pi m^5}{30\sqrt{1+m^2}}.
+\]
+不能把竖直条带直接视为垂直于斜轴的圆盘。
+\par\noindent\textbf{独立复核补注} 内层积分等于 $(mx-x^2)^2/2$，故 $V=\pi m^5/\sqrt{1+m^2}\int_0^1u^2(1-u)^2du$；该无量纲积分为 $1/30$，验证体积系数。
+\ex{72}{185}
+两外切球半径 $R,r>0$，有公共外切圆锥面（等半径时为圆柱），求三曲面所围环状体积。
+\sol 不妨 $R\ge r$。取轴上切点 $z=0$、球心 $-R,r$，令 $s=(R-r)/(R+r),c=\sqrt{1-s^2},k=2Rr/(R+r)$。上侧公切线 $\rho=(k-sz)/c$ 到两球心距离为 $R,r$，垂足轴坐标分别为 $-k,k$，外半径分别为 $Rc,rc$。外圆台体积为 $2k\pi c^2(R^2+Rr+r^2)/3$。扣除两球冠体积
+\[
+ \pi\int_{-k}^0(-2Rz-z^2)dz+\pi\int_0^k(2rz-z^2)dz
+ =\pi[(R+r)k^2-2k^3/3].
+\]
+化简得 $V=4\pi R^2r^2/[3(R+r)]$。$R=r$ 时同式给 $2\pi R^3/3$，也等于圆柱减两半球，无须除以 $R-r$。原图3.6以截面方程说明。
+
+\par\noindent\textbf{独立复核补注} 代入 $c^2=4Rr/(R+r)^2$ 和 $k=2Rr/(R+r)$，可将外圆台体积减球冠体积精确化简为 $4\pi R^2r^2/[3(R+r)]$。当 $R=r$，$s=0$，外边界为圆柱且原积分仍成立。
+% SOURCE-PART chapter03-3.2-examples-73-75.tex 25422c7ec6f6b8ae2027ba312ad46485a308bf97
+% 原书印刷185--187页，PDF192--194。
+\ex{73}{185--186}
+半径 $r$ 的球完全浸于水中，顶端与水面齐平，球和水密度均为 $\rho$。准静态提升至球完全离水，求外力做功。
+\sol 忽略阻力和表面张力，取初始球心为原点、竖直向上为 $y$ 轴。水面 $y=r$，提升距离 $2r$。初始高度 $y$ 的薄片体积元为 $\pi(r^2-y^2)dy$，浸水阶段重力与浮力相抵，出水后需提升 $r+y$，故
+$W=\rho g\pi\int_{-r}^r(r+y)(r^2-y^2)dy=4\pi\rho gr^4/3$。
+奇函数项积分为零。原书采用密度1；保留密度参数便于核对量纲。图3.7以坐标和截面说明替代。
+\par\noindent\textbf{独立复核补注} 薄片最初高度 $y$，需提升 $r-y$ 才出水，剩余路程 $2r-(r-y)=r+y$。量纲为 $\rho g r^4$（能量），且总功等于球重量乘 $r$，与积分结果相符。
+\ex{74}{186}
+打桩阻力与深度 $x$ 成正比 $kx$（$k>0$），首击深度 $a>0$，后续每击功为前击的 $q$ 倍（$0<q<1$）。求三击深度及无限次极限。
+\sol 第 $j$ 击功 $W_j=ka^2q^{j-1}/2$。令 $x_n$ 为累计深度，则 $\sum_{j=1}^nW_j=\int_0^{x_n}kx\,dx=kx_n^2/2$。故 $x_n=a\sqrt{(1-q^n)/(1-q)}$。三击为 $a\sqrt{1+q+q^2}$，极限 $a/\sqrt{1-q}$（有限次不能达到）。
+\par\noindent\textbf{独立复核补注} 等式中的 $x_n$ 为累计深度而非第 $n$ 击的增量；单击增量为 $x_n-x_{n-1}$，始终为正，并趋0。若放宽 $q=1$，则 $x_n=a\sqrt n$ 无有限极限。
+\ex{75}{187}
+两根均匀细杆各质量 $m$、长 $2a$，平行相距 $b>0$，中心连线垂直于杆。求万有引力大小及 $a\to0$ 的极限。
+\sol $a>0$ 时线密度 $\lambda=m/(2a)$，令两杆横坐标分别为 $x,h\in[0,2a]$。横向分量由交换 $x,h$ 的反对称性抵消，沿中心连线的分量为
+\[
+ F=G\lambda^2\int_0^{2a}\int_0^{2a}\frac{b\,dx\,dh}{((x-h)^2+b^2)^{3/2}}
+ =\frac{Gm^2}{4a^2b}\int_0^{2a}\left(\frac{h}{\sqrt{h^2+b^2}}-\frac{h-2a}{\sqrt{(h-2a)^2+b^2}}\right)dh.
+\]
+积分得 $F=Gm^2(\sqrt{4a^2+b^2}-b)/(2a^2b)=2Gm^2/[b(\sqrt{4a^2+b^2}+b)]$。后一形式可连续延拓至 $a=0$，极限 $Gm^2/b^2$，即质点引力。图3.8以坐标代替。
+
+\par\noindent\textbf{独立复核补注} 内层原函数为 $(x-h)/(b\sqrt{(x-h)^2+b^2})$；外层积分得 $2(\sqrt{4a^2+b^2}-b)$。有理化形式直接给 $a\to0$ 极限，并表明 $a>0$ 时引力严格小于同质量质点的 $Gm^2/b^2$。
+% SOURCE-PART chapter03-3.2-exercises-01-47.tex de4d9963378ce9b2bcd394f508280cb42c28a67d
+% 原书印刷187--190页，PDF194--197；题面重排，独立解析。
+\section*{习题3.2及独立解析（1--47）}
+\addcontentsline{toc}{section}{习题3.2及独立解析（1--47）}
+\exercise{3.2-1}{187}
+(1) $f(x)=\int_{\sin x}^{\cos x}e^{(xt)^2}dt$，求 $f'(0)$；(2) $f''$ 连续，$F(x)=\int_0^x(x^2-t^2)f''(t)dt$，且 $F'(x)\sim x^2$，求 $f''(0)$。
+\sol (1) Leibniz 公式在零点给上限项0、下限项 $-1$、内部偏导积分0，故 $-1$。(2) $F'=2x\int_0^xf''$，由连续性 $F'/x^2\to2f''(0)$，故 $f''(0)=1/2$。
+\par\noindent\textbf{独立复核补注} 第二问 $F'(x)/x^2=2\int_0^1 f''(xs)ds$ 对非零正负 $x$ 均成立，故两侧极限都由 $f''$ 在0处的连续性决定。
+\exercise{3.2-2}{187}
+非负连续 $f$，对 $x>0$ 有 $\int_0^xf(x)f(x-t)dt=x^3$，求 $f$。
+\sol 注意印刷首因子为 $f(x)$ 而非 $f(t)$。令 $A(x)=\int_0^xf$，则 $A'A=x^3$，且 $A(0)=0$。积分得 $A^2=x^4/2$，非负性固定正支，故 $A=x^2/\sqrt2,f(x)=\sqrt2x$（$x\ge0$）。若定义域为整个实轴，负半轴仅受非负连续约束，不由原等式唯一确定。
+\par\noindent\textbf{独立复核补注} 对 $x>0$，$A(x)f(x)=x^3>0$ 保证 $A(x)>0$，故可取唯一正平方根；在0处的函数值由连续性确定。反代 $f(x)=\sqrt2x$ 得 $\int_0^xf(x)f(x-t)dt=x^3$。
+\exercise{3.2-3}{187}
+$f(0)=0,f'(0)=-2$，求 $\lim_{x\to0}\int_0^x\ln\cos(x-t)dt/(\sqrt{1-2f(x)^2}-1)$。
+\sol 分子换元并用 $\ln\cos u=-u^2/2+O(u^4)$，得 $-x^3/6+O(|x|^5)$；分母有理化为 $-2f(x)^2/(\sqrt{1-2f(x)^2}+1)\sim-4x^2$。故极限0。充分小非零 $x$ 下分母非零且根号有定义。
+\exercise{3.2-4}{188}
+$a_n=\int_0^{n^2\pi}(|\sin x|+|\cos x|)dx,b_n=\int_0^{1/n}e^{-x}\sin x\,dx$，求 $\lim n(a_nb_n-2)$。
+\sol 被积式周期 $\pi$、每周期积分4，故 $a_n=4n^2$。$e^{-x}\sin x=x-x^2+O(x^3)$，积分给 $b_n=1/(2n^2)-1/(3n^3)+O(n^{-4})$。答案 $-4/3$。
+\par\noindent\textbf{独立复核补注} Taylor 余项在 $[0,1/n]$ 可统一估为 $O(x^3)$，故积分余项为 $O(n^{-4})$；乘上 $4n^3$ 后仍趋0。
+\exercise{3.2-5}{188}
+$g$ 连续且以 $T>0$ 为周期，$g(0)=1$，$f(x)=\int_0^{2x}|x-t|g(t)dt$，求 $f'(T)$。
+\sol 在 $x>0$ 将积分于 $t=x$ 分开，求导得 $f'=2xg(2x)+\int_0^xg-\int_x^{2x}g$。在 $x=T$ 时两积分相等，且 $g(2T)=1$，故 $f'(T)=2T$。
+\exercise{3.2-6}{188}
+$f$ 连续，$\varphi(x)=\int_0^1 f(xt)dt$，$\lim_{x\to0}f(x)/x=A$。求 $\varphi'$ 并讨论零点连续性。
+\sol $f(0)=0$。非零 $x$ 时 $\varphi=x^{-1}\int_0^xf$，故 $\varphi'=(xf(x)-\int_0^xf)/x^2$。由 $f(x)=Ax+o(|x|)$，两侧均有 $\int_0^xf=Ax^2/2+o(x^2)$，故 $\varphi'(0)=A/2$ 且 $\varphi'(x)\to A/2$。
+\par\noindent\textbf{独立复核补注} 写 $f(t)=At+t\epsilon(t)$，其中 $\epsilon(t)\to0$，则积分余项绝对值至多 $\frac12 x^2\sup_{|t|\le|x|}|\epsilon(t)|$（在0处令 $\epsilon(0)=0$）。这同时覆盖双侧极限及 $\varphi'$ 在0处的连续性。
+\exercise{3.2-7}{188}
+确定 $\int_0^x\sqrt{1+t^2}dt+\int_{\cos x}^0e^{-t^2}dt=0$ 的实根个数。
+\sol 左端 $H'(x)=\sqrt{1+x^2}+\sin x\,e^{-\cos^2x}>0$：$x\ne0$ 时首项大于1，零点时导数1。第二积分有界，第一积分两端趋 $\pm\infty$，故恰一实根。
+\par\noindent\textbf{独立复核补注} 第一积分的绝对值在 $x\ne0$ 时至少 $|x|$，第二积分的绝对值不超过1。于是 $H$ 确有两端异号的无穷极限；严格正的导数保证唯一性。
+\exercise{3.2-8}{188}
+计算 (1) $\int_{-\pi/2}^{\pi/2}\frac{e^x\sin^4x}{1+e^x}dx$；(2) $\int_0^\pi\frac{\cos x}{a+\cos x}dx$（$a>1$）；(3) $\int_0^\pi\frac{\pi+\cos x}{x^2-\pi x+2023}dx$；(4) $\int_0^{\pi/2}\frac{\cos x-\sin x}{1+\tan x}dx$；(5) $\int_{\pi/6}^{\pi/3}\frac{\sin^2x}{x(\pi-2x)}dx$。
+\sol (1) 偶对称给 $\int_0^{\pi/2}\sin^4x=3\pi/16$。(2) 拆为 $1-a/(a+\cos x)$，半角换元给 $\int_0^\pi dx/(a+\cos x)=\pi/\sqrt{a^2-1}$，答案 $\pi(1-a/\sqrt{a^2-1})$。(3) 关于 $\pi/2$ 对称消去余弦；令 $d=\sqrt{2023-\pi^2/4}$，答案 $2\pi d^{-1}\arctan(\pi/(2d))$。(4) 右端连续延拓，配对 $x,\pi/2-x$ 后为 $\frac12\int(\cos x-\sin x)^2/(\cos x+\sin x)$，答案 $\sqrt2\ln(1+\sqrt2)-1$。(5) 同一反射使分母不变、两分子和为1，故答案 $\frac12\int_{\pi/6}^{\pi/3}dx/[x(\pi-2x)]=\ln2/\pi$。
+\par\noindent\textbf{独立复核补注} 第(2)问半角换元为 $2\int_0^\infty du/[(a+1)+(a-1)u^2]$，其中 $a>1$ 保证分母正。第(5)问可用 $[\,\ln x-\ln(\pi-2x)\,]/\pi$ 作有理式的原函数，端点差为 $2\ln2/\pi$，再乘配对因子 $1/2$。
+\exercise{3.2-9}{188}
+计算 (1) $\int_{1/2}^2(1+x-1/x)e^{x+1/x}dx$；(2) $\int_0^2x/(e^x+e^{2-x})dx$。
+\sol (1) 被积式为 $(xe^{x+1/x})'$，答案 $3e^{5/2}/2$。(2) 反射 $x\mapsto2-x$ 后取平均，等于 $\int_0^2 dx/(e^x+e^{2-x})=e^{-1}\arctan(\sinh1)$，使用 $(\arctan\sinh t)'=\operatorname{sech}t$。
+\exercise{3.2-10}{188}
+$C(\alpha)$ 为 $(1+x)^\alpha$ 在零处的 $x^{2014}$ 系数，求 $\int_0^1 C(-y-1)\sum_{k=1}^{2014}(y+k)^{-1}dy$。
+\sol 广义二项式给 $C(-y-1)=\prod_{k=1}^{2014}(y+k)/2014!$（偶数阶）。乘和式即该多项式对 $y$ 的导数，积分为 $2015-1=2014$。
+\par\noindent\textbf{独立复核补注} 端点乘积分别为 $\prod_{k=1}^{2014}(k+1)/2014!=2015$ 和 $\prod_{k=1}^{2014}k/2014!=1$；所有分母 $y+k$ 在积分区间上严格正。
+\exercise{3.2-11}{188}
+$f$ 定义于 $[0,1]$，$0<x<1/2$ 时 $f(x)=\arcsin\sqrt x/\sqrt{x(1-x)}$，且 $f(x+1/2)-f(x)=\sqrt{x/(1+x)}$，求 $\int_0^1 f$。
+\sol 分段平移得 $2\int_0^{1/2}f(x)dx+\int_0^{1/2}\sqrt{x/(1+x)}dx$。第一积分令 $u=\arcsin\sqrt x$ 得 $\int_0^{\pi/4}2u\,du=\pi^2/16$；第二为 $[\sqrt{x(x+1)}-\operatorname{arsinh}\sqrt x]_0^{1/2}$。答案 $\pi^2/8+\sqrt3/2-\operatorname{arsinh}(1/\sqrt2)$。有限端点值不影响积分。
+\exercise{3.2-12}{188}
+(1) $\int_0^{\pi/2}f(x)dx/\sqrt x$，$f(x)=\int_{\sqrt{\pi/2}}^{\sqrt x}dt/[1+(\tan(t^2))^{\sqrt2}]$；(2) $\int_0^1(x-1)^2f(x)dx$，$f(x)=\int_0^xe^{-t^2+2t}dt$。
+\sol (1) 令 $u=\sqrt x$ 后换序，原式为 $-2\int_0^{\sqrt{\pi/2}} t\,dt/[1+(\tan(t^2))^{\sqrt2}]=-\int_0^{\pi/2}dv/(1+\tan^{\sqrt2}v)$。反射使两被积式和为1，答案 $-\pi/4$。端点用连续延拓，原 $x^{-1/2}$ 奇点可积。(2) 换序得 $\frac13\int_0^1(1-t)^3e^{1-(1-t)^2}dt=(e-2)/6$。
+\par\noindent\textbf{独立复核补注} 第一问若记 $B=\sqrt{\pi/2}$、$h(t)=[1+\tan^{\sqrt2}(t^2)]^{-1}$，则 $h$ 在 $B$ 处以0连续延拓，换序后的三角区域为 $0\le u\le t\le B$，原有向积分的负号不可漏掉。第二问令 $u=(1-t)^2$，有 $(1-t)^3dt=-u\,du/2$，可直接核对 $(e-2)/6$。
+\exercise{3.2-13}{188}
+非负连续 $f$ 满足 $\int_x^{\pi/2}f(t-x)f(t)dt=\cos^4x$（$0\le x\le\pi/2$），求区间平均值。
+\sol 对 $x$ 再积分，置 $u=t-x$，得到三角区域 $0\le u\le t\le\pi/2$ 上 $f(u)f(t)$ 的二重积分。对称性使其为 $\frac12(\int_0^{\pi/2}f)^2$，另一侧 $\int_0^{\pi/2}\cos^4x=3\pi/16$。非负性固定正根，平均值 $\frac2\pi\sqrt{3\pi/8}=\sqrt{3/(2\pi)}$。
+\par\noindent\textbf{独立复核补注} 两个三角区域的公共对角线面积为零，因此对称积分严格等于正方形积分的一半；余弦四次幂积分为 $3\pi/16$。非负性与非零的平方值保证所取根为正。
+\exercise{3.2-14}{188}
+$I_n=\int_0^{\pi/4}\tan^{2n}x\,dx$，建立递推并求值（$n\ge0$）。
+\sol $I_0=\pi/4$。利用 $\tan^{2n}=\tan^{2n-2}(\sec^2x-1)$，$I_n=1/(2n-1)-I_{n-1}$。迭代得 $I_n=(-1)^n\pi/4+\sum_{k=1}^n(-1)^{n-k}/(2k-1)$。
+\exercise{3.2-15}{188}
+求 $\int_0^\pi\sin((2n+1)x)/\sin x\,dx$（整数 $n$）。
+\sol 若 $n\ge0$，Dirichlet 核恒等式给 $1+2\sum_{k=1}^n\cos(2kx)$，积分 $\pi$。若 $n<0$，令 $m=-n-1\ge0$，原分子为负的 $\sin((2m+1)x)$，故积分 $-\pi$。两端为可去间断点。
+\par\noindent\textbf{独立复核补注} 有限余弦和还给出两端连续延拓值：当 $n\ge0$，在 $0,\pi$ 均为 $2n+1$；负整数 $n$ 时原式同样延拓为 $2n+1$。端点不影响积分。
+\exercise{3.2-16}{188}
+$|y|<1$，求 $\int_{-1}^1|x-y|e^xdx$。
+\sol 于 $x=y$ 分开，分别用 $(y+1-x)e^x$ 和 $(x-y-1)e^x$ 为原函数，得 $2e^y-ye-(y+2)e^{-1}$。
+\exercise{3.2-17}{188}
+$f(t)=t$（$t\ge0$），$g(t)=\sin t$（$0\le t\le\pi/2$），其余正半轴 $g=0$。求 $\Phi(x)=\int_0^xf(t)g(x-t)dt$。
+\sol 换元 $u=x-t$ 后为 $\int_0^{\min(x,\pi/2)}(x-u)\sin u\,du$。答案 $x-\sin x$（$0\le x\le\pi/2$），$x-1$（$x>\pi/2$）。分界两值一致。
+\par\noindent\textbf{独立复核补注} 在 $x=\pi/2$ 处两式的共同值为 $\pi/2-1$，且左右导数同为1；故卷积函数不仅连续，而且在该分界点可导，尽管 $g$ 在该点右侧有跳跃。
+\exercise{3.2-18}{189}
+证 $\int_1^a\lfloor x\rfloor f'(x)dx=\lfloor a\rfloor f(a)-\sum_{k=1}^{\lfloor a\rfloor}f(k)$（$a>1$），并求 $\lfloor x^2\rfloor$ 的对应式。
+\sol 假定 $f$ 连续可微，或 $f'$ Riemann 可积且 $f$ 可微，以保证 Newton--Leibniz。按整数节点分段求和并望远镜消去中间项即得原式。第二式按 $\sqrt k$ 分段，令 $N=\lfloor a^2\rfloor$，得 $\int_1^a\lfloor x^2\rfloor f' =Nf(a)-\sum_{k=1}^N f(\sqrt k)$。即使 $a$ 或 $a^2$ 为整数，最后零长度段不影响公式。
+\par\noindent\textbf{独立复核补注} 设 $N=\lfloor a\rfloor$，展开为 $\sum_{k=1}^{N-1}k[f(k+1)-f(k)]+N[f(a)-f(N)]$；望远镜求和即得所式。平方取整情形仅将节点换为 $\sqrt{k}$。
+\exercise{3.2-19}{189}
+(1) $\int_0^{\pi/2}\ln(\cos^2x+a^2\sin^2x)dx$（$a>0$）；(2) $\int_0^{\pi/2}\ln[(1+a\sin x)/(1-a\sin x)]\,dx/\sin x$（$0<a<1$）。
+\sol (1) 记 $I(a)$，局部紧参数区间内被积偏导连续有界，故 $I'=2a\int_0^{\pi/2}\sin^2x/(\cos^2x+a^2\sin^2x)dx=\pi/(1+a)$。末式以 $t=\tan x$ 化为 $2a\int_0^\infty t^2/[(1+t^2)(1+a^2t^2)]dt$ 并部分分式计算，$a=1$ 由连续性补足。$I(1)=0$，答案 $\pi\ln((1+a)/2)$。(2) 零端连续延拓，参数导数为 $2\int_0^{\pi/2}dx/(1-a^2\sin^2x)=\pi/\sqrt{1-a^2}$（半角或正切换元），初值 $J(0)=0$，故 $J(a)=\pi\arcsin a$。参数求导在任意 $|a|\le a_0<1$ 上有统一界。
+\par\noindent\textbf{独立复核补注} 第一问当 $a\ne1$ 时参数导数的积分可分解为 $\frac{2a}{a^2-1}\int_0^\infty[(1+t^2)^{-1}-(1+a^2t^2)^{-1}]dt=\pi/(1+a)$。第二问用 $t=\tan x$ 得参数导数 $2\int_0^\infty[1+(1-a^2)t^2]^{-1}dt$，两问均在合法的参数紧区间上求导。
+\exercise{3.2-20}{189}
+$f\in C[0,1]$，$I=\int_0^1x^2f,J=\int_0^1x^2f^2$，求 $I-J$ 的最大值及取等函数。
+\sol 配方 $I-J=1/12-\int_0^1x^2(f-1/2)^2$。非负连续积分为零迫使 $f=1/2$ 于正半轴及零点，故唯一最大函数 $f\equiv1/2$，最大值 $1/12$。
+\exercise{3.2-21}{189}
+求 (1) $\lim_{n\to\infty}\int_0^1|\ln t|[\ln(1+t)]^n dt$；(2) $\lim_{n\to\infty}n\int_1^a dt/(1+t^n)$（$a>1$）。
+\sol (1) 绝对值不超过 $(\ln2)^n\int_0^1|\ln t|dt=(\ln2)^n\to0$。(2) 置 $u=n\ln t$，得 $\int_0^{n\ln a}e^{u/n}/(1+e^u)du$。对 $n\ge2$，延拓零至全半轴后的被积式不超过 $e^{-u/2}$，故支配收敛给 $\int_0^\infty du/(1+e^u)=\ln2$。
+\par\noindent\textbf{独立复核补注} 第二问也可不用支配收敛定理：固定 $B>0$，在 $[0,B]$ 上被积式最终一致趋于 $(1+e^u)^{-1}$，而 $[B,\infty)$ 尾部由 $2e^{-B/2}$ 统一控制，先取 $n\to\infty$ 再取 $B\to\infty$。
+\exercise{3.2-22}{189}
+$a_n=\int_0^1x^n\sqrt{1-x^2}dx$，求 $\lim a_n/a_{n-1}$。
+\sol 比值为 $x$ 在非负权 $x^{n-1}\sqrt{1-x^2}$ 下的平均，故不超过1。任取 $0<\delta<1$，$[0,1-\delta]$ 的权质量不超过 $(1-\delta)^{n-1}$，而 $[1-\delta/2,1-\delta/4]$ 的质量至少 $c_\delta(1-\delta/2)^{n-1}$，$c_\delta>0$。前者占比趋0，故比值下极限至少 $1-\delta$。令 $\delta\downarrow0$ 得1。
+\par\noindent\textbf{独立复核补注} 还可令 $I_n=a_n$，由分部积分得到 $I_n=(n-1)I_{n-2}/(n+2)$（$n\ge2$）；比值 $r_n=I_n/I_{n-1}\le1$ 且 $r_nr_{n-1}=(n-1)/(n+2)$，从而 $r_n\ge(n-1)/(n+2)\to1$。
+\exercise{3.2-23}{189}
+$f(x)=x-\lfloor x\rfloor$，求 $\lim_{x\to+\infty}x^{-1}\int_0^xf(t)dt$。
+\sol 写 $x=N+r,N=\lfloor x\rfloor,0\le r<1$，积分恰 $N/2+r^2/2$，故平均值趋 $1/2$。
+\exercise{3.2-24}{189}
+$f>0$ 且在 $[a,b]$ 连续，求 $\lim_{n\to\infty}\int_a^b x^2\sqrt[n]{f(x)}dx$。
+\sol 正性及紧性使 $\ln f$ 有界，$f^{1/n}=\exp((\ln f)/n)\to1$ 一致。可交换积分与极限，答案 $(b^3-a^3)/3$。
+\par\noindent\textbf{独立复核补注} 正连续函数在紧区间上最小值严格正，故 $|\ln f|\le M$；由指数函数中值定理有 $\sup|f^{1/n}-1|\le (M/n)e^{M/n}$，给出交换极限与积分的显式一致界。
+\exercise{3.2-25}{189}
+$F'=\sqrt[4]{1-\sin x}$，证 $F(x)\to+\infty$（$x\to+\infty$）。
+\sol 被积函数非负、连续、$2\pi$ 周期且非恒零，故每周期积分 $K>0$。写 $x=2n\pi+r$，$F(x)=F(0)+nK+\int_0^r f\ge F(0)+nK\to+\infty$。
+\exercise{3.2-26}{189}
+$f$ 连续且有周期 $T>0$，证 $\lim_{x\to\infty}x^{-1}\int_0^xf=T^{-1}\int_0^Tf$。
+\sol 写 $x=nT+r$，$0\le r<T$，积分为 $n\int_0^Tf+O(1)$，余段由周期内有界性控制。除以 $x$ 即得。
+\exercise{3.2-27}{189}
+求 (1) $\lim_{n\to\infty}\int_0^{n\pi}|e^{-x}\sin x|dx$；(2) $\lim_{n\to\infty}\int_0^{n\pi}x|\sin x|dx/[n(n+1)]$。
+\sol (1) 每段积分为 $e^{-k\pi}(1+e^{-\pi})/2$，求几何级数得 $(1+e^{-\pi})/[2(1-e^{-\pi})]$。(2) 关于 $n\pi/2$ 对称，积分为 $(n\pi/2)\int_0^{n\pi}|\sin x|=n^2\pi$，极限 $\pi$。
+\exercise{3.2-28}{189}
+$f$ 在 $[0,1]$ 连续严格递减，$f(0)=1,f(1)=0$，证任意 $\delta\in(0,1)$ 有 $\int_\delta^1 f^n/\int_0^\delta f^n\to0$。
+\sol 分子不超过 $(1-\delta)f(\delta)^n$，分母至少 $(\delta/2)f(\delta/2)^n$。严格单调保证比值底数 $f(\delta)/f(\delta/2)<1$，故趋零。
+\par\noindent\textbf{独立复核补注} 严格递减及端点值保证 $0<f(\delta)<f(\delta/2)<1$，因此比值至多 $2(1-\delta)\delta^{-1}[f(\delta)/f(\delta/2)]^n$，给出指数衰减率。
+\exercise{3.2-29}{189}
+$f'$ 连续，$F(x)=\int_0^xf(t)f'(2a-t)dt$，证 $F(2a)-2F(a)=f(a)^2-f(0)f(2a)$。
+\sol 将 $\int_a^{2a}$ 换元 $u=2a-t$，得左侧为 $\int_0^a[f(2a-u)f'(u)-f(u)f'(2a-u)]du$，即乘积 $f(u)f(2a-u)$ 的导数积分。对负 $a$ 有向积分同样成立。
+\exercise{3.2-30}{189}
+$\varphi$ 是可微函数 $f$ 的反函数，$f(1)=0$，证 $\int_0^1\int_0^{f(x)}\varphi(t)dt\,dx=2\int_0^1xf(x)dx$。
+\sol 按题意 $f$ 在包含 $[0,1]$ 的区间可逆，逆函数连续。令 $H(x)=\int_0^{f(x)}\varphi$，则 $H'=xf'$，$H(1)=0$。因此 $H(x)=xf(x)+\int_x^1f(t)dt$（积分或求导比较）。再积分并换序得结论。无需假设 $\varphi$ 可微；若 $f$ 取负值，有向积分仍有效。
+\par\noindent\textbf{独立复核补注} 令 $K(x)=xf(x)+\int_x^1f$，则 $K'(x)=xf'(x)=H'(x)$，且 $K(1)=H(1)=0$；即使 $f'$ 不连续，也可用中值定理证明 $K=H$，而不直接积分可能不连续的 $f'$。
+\exercise{3.2-31}{189}
+$f\in C^1[0,1]$，证 $\int_0^1x^nf(x)dx=f(1)/n+o(1/n)$；仅连续时是否成立？
+\sol 均成立。由例39对 $n+1$ 应用端点集中权，$(n+1)\int x^nf\to f(1)$，且 $1/(n+1)=1/n+O(n^{-2})$。连续性足够，无须求导。
+\par\noindent\textbf{独立复核补注} 若进一步 $f\in C^1[0,1]$，分部积分与端点集中公式还给 $\int_0^1x^nf(x)dx=f(1)/(n+1)-f'(1)/[(n+1)(n+2)]+o(n^{-2})$。正文一阶渐近只需要连续。
+\exercise{3.2-32}{189}
+证 $F(n)=\sum_{m=1}^n\int_0^m\cos(2\pi n\lfloor x+1\rfloor/m)dx$ 等于正整数 $n$ 的所有正因子和，求 $F(2022)$。
+\sol 各单位段积分使内式为 $\sum_{k=1}^m\cos(2\pi nk/m)$。几何级数（取实部）给 $m$ 若 $m\mid n$，否则0。故为因子和。$2022=2\cdot3\cdot337$，337 无不超过其平方根的素因子，故 $F(2022)=3\cdot4\cdot338=4056$。
+\par\noindent\textbf{独立复核补注} 验证337为素数，只需检查不超过 $\sqrt{337}<19$ 的素数 $2,3,5,7,11,13,17$；均不整除。因子和为 $(1+2)(1+3)(1+337)=4056$。
+\exercise{3.2-33}{190}
+$a>0$，证 $\int_1^a f(x^2+a^2/x^2)dx/x=\int_1^a f(x+a^2/x)dx/x$。
+\sol 假定相应被积函数可积。左侧置 $u=x^2$ 得 $\frac12\int_1^{a^2}f(u+a^2/u)du/u$。在该积分中于 $u=a$ 分段，第二段置 $v=a^2/u$ 恰等第一段，故成立。$a<1$ 时有向积分同样适用，$a=1$ 两侧0。
+\exercise{3.2-34}{190}
+证 $\int_0^{\pi/2}\sqrt{a^2\sin^2\theta+b^2\cos^2\theta}d\theta=a^2b^2\int_0^{\pi/2}(a^2\sin^2\theta+b^2\cos^2\theta)^{-3/2}d\theta$。
+\sol 须补 $ab\ne0$，否则右侧反常积分与零的乘积未定义，不能直接写恒等式。令 $D=\sqrt{a^2\sin^2\theta+b^2\cos^2\theta}>0$。直接求导并化简得 $D''+D=a^2b^2/D^3$，且 $D'(0)=D'(\pi/2)=0$。积分即证。
+\par\noindent\textbf{独立复核补注} 若 $a=0,b\ne0$，则左侧为 $|b|>0$，右侧积分含 $|\cos\theta|^{-3}$ 的发散端点；不能把它解释为简单的零倍数。对 $ab\ne0$，$D$ 光滑且严格正，故两次求导和积分均合法。
+\exercise{3.2-35}{190}
+$f\in C[a,b]$，任意子区间 $[\alpha,\beta]$ 有 $|\int_\alpha^\beta f|\le M|\beta-\alpha|^{1+\delta}$，$M,\delta>0$。证 $f\equiv0$。
+\sol 须 $a<b$；退化区间条件不限制 $f(a)$。对每个内点 $x$，取 $[x,x+h]$，除以 $h>0$ 再令 $h\downarrow0$，连续性给 $|f(x)|\le0$。端点由连续性补足。
+\par\noindent\textbf{独立复核补注} 实际上 $G(x)=\int_a^xf$ 满足 $|G(x+h)-G(x)|\le M|h|^{1+\delta}$，所以每个内点 $G'(x)=0$；由连续性 $G$ 恒定，再用微积分基本定理得 $f=0$。
+\exercise{3.2-36}{190}
+$f\in C[a,b]$，证其为常数当且仅当任意连续 $g$ 且 $\int_a^bg=0$ 时有 $\int_a^bfg=0$。
+\sol 必要性直接。充分性在 $a<b$ 时令 $g=f-c$，$c=(b-a)^{-1}\int f$。则 $\int g=0$，故 $0=\int fg=\int g^2$，连续性给 $g=0$。退化区间上函数自然为常数。
+\exercise{3.2-37}{190}
+$f\in C^1[-1,1]$，证存在 $\xi\in[-1,1]$ 使 $2f'(\xi)=3\int_{-1}^1xf(x)dx$。
+\sol 分部积分得 $\int xf=\frac12\int(1-x^2)f'$，因 $\int_{-1}^1(1-x^2)=4/3$，积分中值定理给所需等式，实际上可取内点。
+\exercise{3.2-38}{190}
+$f\in C[0,\pi]$，$\int f=\int f\cos x=0$，证内点至少两个不同零点。
+\sol 若不足两个，则至多一个内点零。若无变号，$\int f=0$ 与连续性矛盾；若唯一变号点为 $c$，严格递减的 $\cos x-\cos c$ 同样仅在 $c$ 变号，故 $f(x)(\cos x-\cos c)$ 恒同号且不恒零。但其积分由两个矩条件为0，矛盾。
+\par\noindent\textbf{独立复核补注} 若 $f\equiv0$ 则内点零点无穷多；否则在假设不足两个零点时，乘积与 $f$ 同样具有连续性，且在某个正长度子区间严格同号，因此其积分不可能为零。
+\exercise{3.2-39}{190}
+$f\in C[0,1]$，$\int f=1/3$，证对任意正整数 $n$ 存在 $n$ 个不同内点 $\xi_i$ 使 $\sum_i[f(\xi_i)-\xi_i^2]=0$。
+\sol 令 $g=f-x^2$，其积分0。恒零情形任取；否则连续性给正、负两个开子区间，各选一组递增的 $n$ 个不同内点 $p_i,q_i$。令 $x_i(s)=(1-s)p_i+sq_i$，$s\in[0,1]$，始终保持严格递增且为内点。连续和 $\sum g(x_i(s))$ 两端异号，介值定理得零。
+\par\noindent\textbf{独立复核补注} 两组点按同一递增顺序排列，凸组合后的相邻差为 $(1-s)(p_{i+1}-p_i)+s(q_{i+1}-q_i)>0$；这保证所得中间点两两不同，不是重复选择同一个积分中值点。
+\exercise{3.2-40}{190}
+$f\in C[0,1]$，$I=\int_0^1 f\ne0$，证存在不同点 $x_1,x_2$ 使 $1/f(x_1)+1/f(x_2)=2/I$。
+\sol 恒定情形显然。否则 $\min f<I<\max f$。选足够小 $\varepsilon>0$，使 $1/I\pm\varepsilon$ 均非零且其倒数在 $(\min f,\max f)$ 内。由介值定理两不同函数值均可取到，对应点必不同且分母合法。
+\exercise{3.2-41}{190}
+$P$ 为非常数实系数多项式，证 $\int_0^xP(t)\sin t\,dt=\int_0^xP(t)\cos t\,dt=0$ 仅有有限多个实解。
+\sol 存在复多项式 $Q$ 满足 $Q'+iQ=P$，例如 $Q=\sum_{k=0}^{d}(-1)^ki^{-k-1}P^{(k)}$，$d=\deg P$。两积分同时零等价于 $e^{ix}Q(x)=Q(0)$，从而 $|Q(x)|^2=|Q(0)|^2$。对实 $x$ 左侧是次数 $2d>0$、首项系数正的实多项式，故方程仅有有限多根。
+\par\noindent\textbf{独立复核补注} 有限和中的最高次项仅来自 $i^{-1}P$，所以 $Q$ 的次数仍为 $d$，且 $|Q(x)|^2$ 在实轴是 $Q(x)\overline{Q(x)}$ 的实多项式，最高次系数为 $|\operatorname{lc}Q|^2>0$。
+\exercise{3.2-42}{190}
+$f,g\in C[a,b]$，$g>0$，若 $f'(a)$ 存在且非零，$\xi\in(a,x)$ 满足 $\int_a^xfg=f(\xi)\int_a^xg$，证 $\lim_{x\downarrow a}(\xi-a)/(x-a)=1/2$。
+\sol 令 $h=x-a$，$A=f'(a)\ne0$。由 $f(a+t)=f(a)+At+o(t)$，$g(a+t)=g(a)+o(1)$，统一控制 $0\le t\le h$，加权平均为 $f(a)+Ah/2+o(h)$。另一方面 $f(\xi)=f(a)+A(\xi-a)+o(h)$（因 $0<\xi-a<h$）。比较并除以 $Ah$ 即证，对任意合法中值点选择成立。
+\par\noindent\textbf{独立复核补注} 由 $g(a)>0$，分母 $\int_a^{a+h}g=g(a)h+o(h)$；分子减去 $f(a)$ 倍分母为 $Ag(a)h^2/2+o(h^2)$，故加权平均展开及任意中值点的极限均成立。
+\exercise{3.2-43}{190}
+$f\in C^2[a,b]$，$a<b,f'(a)=f'(b)=0$，证存在内点 $\xi$ 使 $\int_a^bf=(b-a)(f(a)+f(b))/2+(b-a)^3 f''(\xi)/6$。
+\sol 令 $L=b-a,w=(x-a)(b-x)$。分部积分给梯形误差 $-\frac12\int wf''$。因 $\int f''=0$，可加 $L^2\int f''/4$，得到误差 $\int(L^2/4-w/2)f''$。权函数严格正且积分 $L^3/6$，积分中值定理给所需内点。
+\par\noindent\textbf{独立复核补注} 因 $0\le w\le L^2/4$，修正权 $L^2/4-w/2\ge L^2/8>0$；其积分为 $L^3/4-L^3/12=L^3/6$。这是合法的正权中值定理，而原梯形误差权的平均值不必相同。
+\exercise{3.2-44}{190}
+$a>0$，$f\ge0$ 在 $[-1/a,a]$ 连续且非恒零，$\int xf=0$，证 $\int x^2f<\int f$。
+\sol 内点 $(a-x)(x+1/a)>0$，即 $x^2<1+(a-1/a)x$。因 $f$ 在某正长度内段严格正，乘 $f$ 积分为严格不等式，再用零一阶矩即证。
+\exercise{3.2-45}{190}
+证 $\int_a^{a+2\pi}\ln(2+\cos x)\cos x\,dx>0$。
+\sol 分部积分，边界项由周期性相消，剩 $\int_a^{a+2\pi}\sin^2x/(2+\cos x)dx$，连续非负且非恒零，故严格正。
+\exercise{3.2-46}{190}
+$0<\alpha<\pi/2$，证 $\int_0^{2\pi}\sin x\,dx/x>\sin\alpha\ln[(\pi^2-\alpha^2)/((2\pi-\alpha)\alpha)]$。
+\sol 零端可去。将后半周期平移，原积分为 $\int_0^\pi\sin t(1/t-1/(t+\pi))dt$。权严格正，限制到 $[\alpha,\pi-\alpha]$ 后严格减小；该段 $\sin t\ge\sin\alpha$。积分权函数得所给对数。
+\exercise{3.2-47}{190}
+$f\ge0$ 在 $[0,1]$ 连续，且 $f(x)^2\le1+2\int_0^xf$，证 $f(x)\le1+x$。
+\sol 令 $H(x)=1+2\int_0^xf\ge1$，则 $(\sqrt H)'=f/\sqrt H\le1$，故 $\sqrt H(x)\le1+x$。因 $0\le f\le\sqrt H$，结论成立。
+
+\par\noindent\textbf{独立复核补注} 若对某 $x_0>0$ 有 $f(x_0)=1+x_0$，则 $\sqrt H(x_0)=1+x_0$，从 $(\sqrt H)'\le1$ 及连续性知在 $[0,x_0]$ 上必有 $f=\sqrt H=1+x$；反之该函数在整个区间满足等号，故界可达。
+% SOURCE-PART chapter03-3.2-exercises-48-91.tex c42908de0b03feb80d41ab179034b20922667e05
+% 印刷191--194页，PDF198--201；独立解析。
+\section*{习题3.2及独立解析（48--91）}
+\addcontentsline{toc}{section}{习题3.2及独立解析（48--91）}
+\exercise{3.2-48}{191}
+$f(x)=\int_x^{x+1}\sin(e^t)dt$，证 $e^x|f(x)|\le2$。
+\sol 分部积分用 $\sin(e^t)=-e^{-t}(\cos(e^t))'$，故
+$|f(x)|\le e^{-x}+e^{-x-1}+\int_x^{x+1}e^{-t}dt=2e^{-x}$。
+\exercise{3.2-49}{191}
+$f,g\in C^1[a,b]$，$\int_a^xf\ge\int_a^xg$，且全区间积分相等。证 $\int_a^bxf\le\int_a^bxg$。
+\sol 令 $H(x)=\int_a^x(f-g)$，则 $H\ge0,H(a)=H(b)=0$。分部积分得 $\int_a^bx(f-g)=-\int_a^bH\le0$。
+\par\noindent\textbf{独立复核补注} 等号当且仅当 $H\equiv0$，因为 $H$ 非负连续；再求导得 $f=g$。事实上只需要 $f,g$ 连续即可完成上述证明。
+\exercise{3.2-50}{191}
+证明四个积分估计：
+(1) $(1-e^{-100})/200\le\int_0^{100}e^{-x}/(x+100)dx\le(1-e^{-100})/100$；
+(2) $\int_0^{\sqrt{2\pi}}\sin(x^2)dx>(2-\sqrt2)/(2\sqrt\pi)$；
+(3) $1/3<\int_1^2e^{1/x-x}dx<1/2$；
+(4) $\int_0^{\pi/2}x(\sin(nx)/\sin x)^4dx\le(n^2/4-1/8)\pi^2$（$n$ 为正整数）。
+\sol (1) 逐点使用 $100\le x+100\le200$ 后积分。
+(2) 置 $t=x^2$ 并将负半周期平移，得到 $\frac12\int_0^\pi\sin t[t^{-1/2}-(t+\pi)^{-1/2}]dt$。方括号严格递减，内点大于其在 $\pi$ 处的值，故结论。
+(3) 置 $u=x-1/x$，则 $u\in[0,3/2]$，$dx/du=(1+u/\sqrt{u^2+4})/2$。由 $1/2\le dx/du\le1/2+u/4$ 得
+\[
+ \tfrac12(1-e^{-3/2})<I<\tfrac34-\tfrac98 e^{-3/2}.
+\]
+$3<e^{3/2}<9/2$：下界由前三项级数给出；上界由前七项之和加上首个遗漏项乘 $1/(1-3/16)$ 给出（后续项比至多 $3/16$），该有理数小于 $9/2$。于是两侧分别强于 $1/3,1/2$。
+(4) 由归纳或有限指数和得 $|\sin nx|\le n\sin x$ 于 $[0,\pi/2]$，又 $\sin x\ge2x/\pi$，故四次比值不超过 $\min(n^4,\pi^4/(16x^4))$。在 $x=\pi/(2n)$ 分段积分，得到 $\pi^2n^2/8+\pi^2(n^2-1)/8$，即所求。零端按连续延拓。
+\par\noindent\textbf{独立复核补注} 第(2)问严格下界来自 $t^{-1/2}-(t+\pi)^{-1/2}$ 的导数严格负及 $\int_0^\pi\sin t=2$。第(3)问中 $dx/du>1/2$ 且 $dx/du<1/2+u/4$ 对 $u>0$ 成立；对 $e^{3/2}$ 的级数上界可精确用 $\sum_{k=0}^6(3/2)^k/k!+[(3/2)^7/7!]/(1-3/16)<9/2$，避免以浮点近似决定严格号。第(4)问 $n=1$ 时第二段长度为0，分段公式仍适用。
+\exercise{3.2-51}{191}
+$n$ 为自然数，$f(x)=\int_0^x(t-t^2)\sin^{2n}t\,dt$，证在 $[0,\infty)$ 取最大值且不超过 $1/[(2n+2)(2n+3)]$。
+\sol $f'\ge0$ 于 $[0,1]$，$f'\le0$ 于 $[1,\infty)$，故最大值在1。由 $0\le\sin t\le t$ 于 $[0,1]$，$f(1)\le\int_0^1(t^{2n+1}-t^{2n+2})dt$ 即得。$n=0$ 时按 $\sin^0t=1$ 理解。
+\exercise{3.2-52}{191}
+对连续 $f$，证 $\max(\int_{-1}^1|x-\sin^2x-f(x)|dx,\int_{-1}^1|\cos^2x-f(x)|dx)\ge1$。
+\sol 两积分之和由三角不等式至少 $\int_{-1}^1|x-1|dx=2$，故较大者至少1。取两目标函数的算术平均可使两积分同为1，界最优。
+\par\noindent\textbf{独立复核补注} 取 $f(x)=[x-\sin^2x+\cos^2x]/2$，两差的绝对值均为 $|x-1|/2$，故两积分精确等于1，证明通用下界可达。
+\exercise{3.2-53}{191}
+$f\in C[0,2]$，$\int_0^2f=0,\int_0^2xf=a>0$，证某 $\xi$ 满足 $|f(\xi)|\ge a$。
+\sol $a=\int_0^2(x-1)f(x)dx\le\max|f|\int_0^2|x-1|dx=\max|f|$。连续性保证最大值取得。
+\exercise{3.2-54}{191}
+$f\in C^1[0,2]$，$f(0)=f(2)=1,|f'|\le1$，证 $|\int_0^2f|>1$。
+\sol 中值定理从两端给 $f(x)\ge\max(1-x,x-1)=|x-1|$。积分至少1，若等号则连续非负差函数恒零，推出 $f=|x-1|$，与1处可微矛盾，故严格大于1。
+\par\noindent\textbf{独立复核补注} 若放宽为 Lipschitz 而不要求在中点可微，则 $f=|x-1|$ 取得积分1；原可微性条件使该下界只能作为下确界。取 $f_\varepsilon(x)=(\sqrt{(x-1)^2+\varepsilon^2})/\sqrt{1+\varepsilon^2}$，其端点为1、导数绝对值不超过1，且一致趋于 $|x-1|$。
+\exercise{3.2-55}{191}
+$f$ 连续且以 $T>0$ 为周期，$\int_0^Tf=0$，$|f(x)-f(y)|\le L|x-y|$，证 $|f(x)|\le LT/2$。
+\sol 实际有更强界：周期性给 $\int_{x-T/2}^{x+T/2}f=0$，故
+$|f(x)|\le T^{-1}\int_{-T/2}^{T/2}|f(x)-f(x+t)|dt\le LT/4$，从而原结论成立。
+\par\noindent\textbf{独立复核补注} 更强常数 $1/4$ 可达到：令 $d(x,T\mathbb Z)=\min_{k\in\mathbb Z}|x-kT|$，取 $f(x)=L[T/4-d(x,T\mathbb Z)]$。该函数周期 $T$、Lipschitz 常数不超过 $L$、一周期平均为0，且 $f(0)=LT/4$。
+\exercise{3.2-56}{191}
+$f\in C^1[a,b]$，$a<b$，证 $\max|f|\le|(b-a)^{-1}\int_a^bf|+\int_a^b|f'|$。
+\sol 令 $m$ 为积分平均值，由连续性存在 $c$ 使 $f(c)=m$。对任意 $x$，$|f(x)|\le|m|+|\int_c^xf'|\le|m|+\int_a^b|f'|$，取最大即证。
+\exercise{3.2-57}{191}
+求最小 $C$ 使所有 $f\in C[0,1]$ 满足 $\int_0^1 f(\sqrt x)dx\le C\int_0^1|f(x)|dx$。
+\sol 置 $t=\sqrt x$，左侧为 $\int_0^12tf(t)dt\le2\int_0^1|f|$。对 $0<\varepsilon<1$，取 $f_\varepsilon(t)=\max(0,t-1+\varepsilon)$，非零部分位于 $[1-\varepsilon,1]$，比值至少 $2(1-\varepsilon)$，故最优 $C=2$。除零函数外不能取等。
+\par\noindent\textbf{独立复核补注} 若 $f$ 非恒零，连续性保证其绝对值在 $(0,1)$ 某个正长度子区间严格正，故 $\int2t|f|<2\int|f|$。逼近最优常数的函数序列支撑向1集中，而非存在非零取等函数。
+\exercise{3.2-58}{191}
+$f\in C[0,1]$ 严格递减，证 $0<\alpha<1$ 时 $\int_0^\alpha f>\alpha\int_0^1f$。
+\sol 差值等于 $\int_0^\alpha\int_\alpha^1(f(s)-f(t))dt\,ds$，在矩形内部严格正，故积分严格正；不要求 $f\ge0$。
+\exercise{3.2-59}{191}
+$f\ge0$ 在 $[0,1]$ 连续非增，$0<a<b<1$，证 $\int_0^a f\ge(a/b)\int_a^bf$。
+\sol 左侧至少 $af(a)$，右侧至多 $a(b-a)f(a)/b\le af(a)$。实际上以 $a/(b-a)$ 代替 $a/b$ 仍成立。
+\par\noindent\textbf{独立复核补注} 较强系数 $a/(b-a)$ 在常正函数上取等，因此不能统一提高；不需要严格单调性。
+\exercise{3.2-60}{191}
+$f(0)=0$，$f$ 在 $[0,1]$ 可微，内点 $0<f'<1$。证 $p>1$ 时 $(\int_0^1f)^p>2^{1-p}p\int_0^1 f^{2p-1}$。
+\sol $f>0$ 于正半轴。记 $A(x)=\int_0^xf$，则 $(2A-f^2)'=2f(1-f')>0$，故 $A>f^2/2$ 于内点。因此 $(A^p)'=pA^{p-1}f>2^{1-p}pf^{2p-1}$；两侧连续，积分严格成立。
+\par\noindent\textbf{独立复核补注} 由于 $0<f'<1$，在 $x>0$ 有 $2A-f^2>0$，且 $p-1>0$ 保证取幂保持严格方向；积分时严格性在整个开区间成立，无需假设 $f'$ 连续。
+\exercise{3.2-61}{191}
+$f\in C[0,1]$，$|f|<1,\int_0^1f=0$，证任意 $a,b\in[0,1]$ 有 $|\int_a^bf|\le1/2$。
+\sol 不妨 $a\le b$，记 $d=b-a$，$M=\max|f|<1$。由区间与补集的积分互为相反数，绝对值同时不超过 $Md,M(1-d)$，故至多 $M/2<1/2$。
+\par\noindent\textbf{独立复核补注} 常数 $1/2$ 仍是统一上确界：取连续函数逼近在前半区间为 $1$、后半区间为 $-1$ 的阶梯函数，再乘小于1的系数并保持关于中点反对称；前半区间积分可趋 $1/2$。每个合法函数因 $M<1$ 均不能取等。
+\exercise{3.2-62}{191}
+$|f'|\le M$ 于 $[a,b]$，$f((a+b)/2)=0$，证 $\int_a^b|f|\le M(b-a)^2/4$。
+\sol 由中值定理 $|f(x)|\le M|x-(a+b)/2|$，积分即得（退化区间亦成立）。
+\exercise{3.2-63}{192}
+$f\in C^1[0,1]$，$f(0)=f(1)=0$，证 $|\int_0^1f|\le\max|f'|/4$。
+\sol 令 $M=\max|f'|$，从两端中值定理给 $|f(x)|\le M\min(x,1-x)$，积分得结论。若 $M>0$，取等将迫使 $f$ 为带固定符号的三角形函数，与中点可微矛盾；零函数可取等。
+\par\noindent\textbf{独立复核补注} 若要验证 $1/4$ 是锐常数，可取 $f_\varepsilon(x)=\sqrt{1/4+\varepsilon^2}-\sqrt{(x-1/2)^2+\varepsilon^2}$，端点为0且 $\max|f_\varepsilon'|\le1$，一致趋于 $\min(x,1-x)$，积分趋 $1/4$。
+\exercise{3.2-64}{192}
+$f\in C^2[0,1]$，$f\ge0,f''<0$，令 $I_n=\int_0^1 f(x^n)dx$，证 $0<I_n\le f(1/(n+1))$。
+\sol 对正整数 $n$，$f$ 严格凹，内点 $f>0$（严格高于端点割线）。Jensen 不等式给 $I_n\le f(\int_0^1x^n)=f(1/(n+1))$，且因 $x^n$ 非常数而严格。若自然数含0，须排除 $n=0$ 或另要求 $f(1)>0$；例如 $f=1-x^2$ 时 $I_0=0$。
+\par\noindent\textbf{独立复核补注} 当 $n\ge1$ 时 $x^n$ 在 $(0,1)$ 取内部值，故正积分；严格凹性与非恒定的连续自变量保证 Jensen 上界不取等。
+\exercise{3.2-65}{192}
+$f:[0,1]\to[-a,b]$ 连续，$\int_0^1f^2=ab$，证 $0\le (b-a)^{-1}\int_0^1f\le\frac14((a+b)/(a-b))^2$。
+\sol 原式须 $a\ne b$。区间非空及 $ab\ge0$ 蕴含 $a,b\ge0$。令 $\mu=\int f$，由 $(f+a)(b-f)\ge0$ 得 $(b-a)\mu\ge\int f^2-ab=0$，故 $\mu/(b-a)\ge0$。Cauchy--Schwarz 给 $|\mu|\le\sqrt{ab}$，而 $\sqrt{ab}|b-a|\le ab+(b-a)^2/4=(a+b)^2/4$，即上界。若 $a=b$ 原商无定义，不应宣称结论成立。
+\par\noindent\textbf{独立复核补注} 若 $a=b$，所给分式无定义；若一参数为0而另一参数正，则 $\int f^2=0$ 迫使 $f=0$，故上下界仍成立。其余情形乘除 $b-a$ 时需保留平方分母，避免误用符号。
+\exercise{3.2-66}{192}
+$c,f$ 在 $[a,b]$ 连续，$y'+cy\le f$，证明相应积分因子上界。
+\sol 令 $C(x)=\int_a^xc$，则 $(e^Cy)'\le e^Cf$。由中值定理或积分比较得 $e^{C(x)}y(x)-y(a)\le\int_a^x e^{C(s)}f(s)ds$，即
+$y(x)\le y(a)e^{-\int_a^xc}+\int_a^x f(s)e^{-\int_s^xc}ds$。
+不需额外假定 $y'$ 连续。
+\par\noindent\textbf{独立复核补注} 比较函数 $H(x)=e^{C(x)}y(x)-\int_a^xe^{C(s)}f(s)ds$ 满足 $H'\le0$，由中值定理即非增；这正是无需额外假设 $y'$ 连续的理由。
+\exercise{3.2-67}{192}
+$f$ 在 $[a,b]$ 连续非减，证 $\int_a^b((b-x)/(b-a))^nf(x)dx\le(n+1)^{-1}\int_a^bf$。
+\sol 须 $a<b$，$n\ge0$。令 $w=((b-x)/(b-a))^n$，它非增且 $\int w=(b-a)/(n+1)$。双积分 $(w(x)-w(y))(f(x)-f(y))\le0$ 展开给 $(b-a)\int wf\le\int w\int f$，即结论。
+\par\noindent\textbf{独立复核补注} 若 $n>0$ 且 $f$ 非恒定，连续性与 $w$ 严格递减使双积分在某个正面积矩形上严格为负，故上界严格；$n=0$ 或 $f$ 恒定则取等（零次幂按1理解）。
+\exercise{3.2-68}{192}
+$f$ 在 $[a,b]$ 连续、可导且导数可积，$f(a)=f(b)=0$，证内点 $|f(x)|\le\frac12\int_a^b|f'|$。
+\sol 按通常 Riemann 可积解释，Newton--Leibniz 给 $|f(x)|\le\int_a^x|f'|$ 及 $|f(x)|\le\int_x^b|f'|$。相加即证。若仅假定几乎处处导数存在且 Lebesgue 可积，应另补绝对连续性，不能直接使用此公式。
+\par\noindent\textbf{独立复核补注} 常数 $1/2$ 可达到，例如在 $[0,1]$ 取 $f(x)=x(1-x)$，于中点有 $f(1/2)=1/4$ 而 $\int_0^1|f'|=1/2$。
+\exercise{3.2-69}{192}
+$f\in C^1[0,1]$，证 $|f(x)|\le\int_0^1(|f(t)|+|f'(t)|)dt$。
+\sol 任意 $t$，$|f(x)|\le|f(t)|+\int_0^1|f'|$，再对 $t$ 积分即可，端点也成立。
+\exercise{3.2-70}{192}
+$f$ 在 $[0,1]$ 可导，$|f'|\le M$，证 $|\int_0^1 f-n^{-1}\sum_{k=1}^n f(k/n)|\le M/(2n)$。
+\sol 在第 $k$ 段，中值定理给 $|f(x)-f(k/n)|\le M(k/n-x)$。积分并求和得 $nM/(2n^2)$。仿射函数 $f(x)=Mx$ 取等，常数最优。
+\par\noindent\textbf{独立复核补注} 在 $f(x)=Mx+C$ 或 $f(x)=-Mx+C$ 上每个子区间的误差均同号且达到线性界，故绝对总误差恰为 $M/(2n)$。
+\exercise{3.2-71}{192}
+$f\in C^1[0,1]$，$\int_0^1 f=0$，证 $|\int_0^bf|\le\max|f'|/8$（$0<b<1$）。
+\sol 令 $M=\max|f'|$。由零平均，$\int_0^bf=\int_0^b\int_b^1(f(s)-f(t))dt\,ds$。绝对值至多 $M\int_0^b\int_b^1(t-s)dt\,ds=Mb(1-b)/2\le M/8$。$f(x)=x-1/2,b=1/2$ 取等。
+\par\noindent\textbf{独立复核补注} 内层矩形积分可直接计算为 $b(1-b)/2$；当 $b=1/2$ 且 $f(x)=x-1/2$，左侧绝对值为 $1/8$，证明最优常数确可达到。
+\exercise{3.2-72}{192}
+$f$ 在实轴二阶可导，$g\in C[0,a],a>0$。(1) 若 $f''\ge0$，证明积分 Jensen 不等式；(2) 若 $f''>0$，求严格号的充要条件。
+\sol 令 $m=a^{-1}\int_0^ag$。凸函数切线下界给 $f(g(t))\ge f(m)+f'(m)(g(t)-m)$，积分得 $a^{-1}\int f(g)\ge f(m)$。若 $f''>0$，逐点等号仅 $g(t)=m$；连续性保证非恒定 $g$ 在正长度子区间上严格，故严格号当且仅当 $g$ 非常数。
+\exercise{3.2-73}{192}
+$\varphi,p\in C[a,b]$，$m\le\varphi\le M$，$p\ge0,\int p=1$，$f\in C^2[m,M],f''\le0$。证 $f(\int p\varphi)\ge\int pf(\varphi)$。
+\sol $v=\int p\varphi\in[m,M]$。凹函数的切线为上界，$f(\varphi)\le f(v)+f'(v)(\varphi-v)$，乘非负权并积分即证。若 $m=M$ 直接恒等；端点切线用单侧导数。
+\par\noindent\textbf{独立复核补注} 若进一步 $f''<0$，等号当且仅当 $\varphi=v$ 在权 $p>0$ 的集合上成立（等价于 $p(\varphi-v)^2\equiv0$）；不必要求在 $p=0$ 的区间上 $\varphi$ 也恒定。
+\exercise{3.2-74}{192}
+$f\in C[0,1]$，$\int f=1,\int xf=27/2$，证 $\int f^2>2022$。
+\sol $g=f-1$ 有零平均，且 $\int(x-1/2)g=13$。Cauchy--Schwarz 给 $169\le(\int g^2)/12$，故 $\int f^2=1+\int g^2\ge2029>2022$。$f=1+156(x-1/2)$ 取强界等号。
+\par\noindent\textbf{独立复核补注} 因为 $\int_0^1(x-1/2)^2dx=1/12$，最小值实际为 $2029$；取 $f(x)=1+156(x-1/2)$ 既满足两个矩条件，也满足 Cauchy--Schwarz 等号条件。
+\exercise{3.2-75}{192}
+$f\in C^1[a,b]$ 非恒定，$f(a)=0$，证 (1) $\max|f|\le\sqrt{b-a}(\int|f'|^2)^{1/2}$；(2) $\int f^2\le(b-a)^2\int|f'|^2/2$；(3) $\int f^2<4\int(b-x)^2|f'|^2$。
+\sol Cauchy--Schwarz 给 $f(x)^2\le(x-a)\int_a^x|f'|^2\le(x-a)\int_a^b|f'|^2$，取最大、积分分别得到(1)(2)。对(3)，分部积分给 $\int f^2=2\int(b-x)ff'$。Cauchy--Schwarz 给不严格界。若取等，因 $f$ 非恒零，必有常数 $\lambda$ 使 $(b-x)f'=\lambda f$ 处处（由连续性）。在每个 $[a,b-\delta]$ 上一阶线性方程与初值 $f(a)=0$ 唯一确定零解，令 $\delta\downarrow0$ 得矛盾，故严格。
+\par\noindent\textbf{独立复核补注} 第三问分部积分的边界项 $[(b-x)f(x)^2]_a^b=0$。若取等，连续性将几乎处处的比例关系提升为处处成立，在任何 $[a,b-\delta]$ 上其系数 $\lambda/(b-x)$ 连续；零初值唯一解为零，不能在 $b$ 处单独出现非零值。
+\exercise{3.2-76}{193}
+$f\in C[0,1]$，$t>0$，证 $(\int_0^1 f(x)/(t^2+x^2)dx)^2\le\pi/(2t)\int_0^1 f(x)^2/(t^2+x^2)dx$。
+\sol 加权 Cauchy--Schwarz 给常数 $\int_0^1 dx/(t^2+x^2)=t^{-1}\arctan(1/t)<\pi/(2t)$。若 $f$ 非恒零，原不等式实际严格；固定 $t$ 的最优常数为上述反正切值。
+\par\noindent\textbf{独立复核补注} 对固定 $t>0$，取任意非零常函数即达到较强常数 $t^{-1}\arctan(1/t)$，故它确为最优；题设常数 $\pi/(2t)$ 则因有限上限1而严格偏大。
+\exercise{3.2-77}{193}
+$a>0$，证 $\int_0^\pi xa^{\sin x}dx\int_0^{\pi/2}a^{-\cos x}dx\ge\pi^3/4$。
+\sol 第一积分由反射等于 $\pi\int_0^{\pi/2}a^{\sin x}dx$，第二积分反射为 $\int_0^{\pi/2}a^{-\sin x}dx$。Cauchy--Schwarz 对互为倒数的平方根给乘积至少 $(\pi/2)^2$，故结论。等号仅 $a=1$。
+\exercise{3.2-78}{193}
+$f\in C[a,b],f\ge0,\int f=1$，$k$ 为实数。证 $(\int f\cos kx)^2+(\int f\sin kx)^2\le1$。
+\sol 左侧为 $|\int f(x)e^{ikx}dx|^2\le(\int f)^2=1$。若 $k\ne0$，因 $f>0$ 于某个开区间，复指数相位不恒定，三角不等式严格；$k=0$ 取等。
+\par\noindent\textbf{独立复核补注} 也可写 $1-|\int fe^{ikx}|^2=\frac12\int\int f(x)f(y)|e^{ikx}-e^{iky}|^2dxdy$。当 $k\ne0$，在 $f>0$ 的开区间内可选相位不同的两点，连续性使右侧严格正。
+\exercise{3.2-79}{193}
+$f\in C^1[0,1]$，$f(0)=f(1)=0$，证 $(\int_0^1xf)^2\le\frac1{45}\int_0^1(f')^2$，并求等号。
+\sol 分部积分及 $\int f'=0$ 给 $\int xf=\frac16\int(1-3x^2)f'$。Cauchy--Schwarz 及 $\int_0^1(1-3x^2)^2=4/5$ 得常数 $1/45$。等号当且仅当 $f'=A(1-3x^2)$，初值给 $f=A(x-x^3)$，自动满足另一端点。
+\exercise{3.2-80}{193}
+$f\in C^2[0,1]$，$f'(0)=ef(1)$，$\int_0^1(f'')^2\le1$，证 $|\int_0^1e^x(x+1)f(x)dx|<1$。
+\sol 分部积分，利用 $\int_0^1xe^x dx=1$，原积分为 $-\int_0^1xe^x(f'(x)-f'(0))dx$。换序为 $-\int_0^1(1-t)e^t f''(t)dt$。因 $(1-t)e^t<1$ 于 $t>0$，Cauchy--Schwarz 给绝对值 $\le(\int_0^1(1-t)^2e^{2t}dt)^{1/2}<1$。
+\par\noindent\textbf{独立复核补注} 换序中 $\int_t^1xe^xdx=(1-t)e^t$；进一步精确计算 $\int_0^1(1-t)^2e^{2t}dt=(e^2-5)/4<1$（$e<3$），因此上界可明确写为 $\sqrt{e^2-5}/2$。取 $f''$ 与该核成比例并归一化可使较强 Cauchy--Schwarz 界取等，初始线性项可按边界关系确定。
+\exercise{3.2-81}{193}
+$f$ 连续且周期1，$0\le f\le1,\int_0^1f=1$。证 $x\in[0,13]$ 时 $\int_0^{\sqrt x} f+\int_0^{\sqrt{x+27}}f+\int_0^{\sqrt{13-x}}f\le11$，并求等号。
+\sol 连续非负 $1-f$ 积分为零，故 $f\equiv1$（周期延拓）。左侧成为 $H=\sqrt x+\sqrt{x+27}+\sqrt{13-x}$。在内点严格凹，$H'(9)=1/6+1/12-1/4=0$，故唯一最大点 $x=9$，值 $3+6+2=11$。
+\exercise{3.2-82}{193}
+求 $\sum_{n=1}^{10^9}n^{-2/3}$ 的整数部分。
+\sol 令 $N=10^9$。严格递减函数积分比较给
+$\int_1^{N+1}t^{-2/3}dt<\sum_{n=1}^Nn^{-2/3}<1+\int_1^Nt^{-2/3}dt$。左侧 $3((N+1)^{1/3}-1)>2997$，右侧 $2998$，故整数部分2997。
+\par\noindent\textbf{独立复核补注} 下界为 $3[(10^9+1)^{1/3}-1]>2997$，上界为 $1+3(1000-1)=2998$；两端严格性由被积函数严格递减保证，不需对十亿项进行浮点求和。
+\exercise{3.2-83}{193}
+$f(x)=\int_{-1}^x t|t|dt$（$x\ge-1$），求与 $x$ 轴围成的封闭图形面积。
+\sol 分段计算得 $f=(|x|^3-1)/3$（$x\ge-1$），仅在 $\pm1$ 为零，在其间严格负，故面积 $2\int_0^1(1-x^3)/3\,dx=1/2$。
+\exercise{3.2-84}{193}
+$y=ax^2+bx+c$ 过 $(0,0),(1,2)$，$a<0$，且在正半轴与 $y=-x^2+2x$ 相交。求使两曲线所围面积最小的参数。
+\sol $c=0,b=2-a$，差为 $(a+1)x^2-ax$。非零正交点 $x=a/(a+1)$ 存在当且仅当 $a<-1$。令 $u=-a>1$，面积 $S=u^3/[6(u-1)^2]$。对数导数 $3/u-2/(u-1)=(u-3)/(u(u-1))$，故唯一最小 $u=3$，答案 $(a,b,c)=(-3,5,0)$，面积 $9/8$。
+\par\noindent\textbf{独立复核补注} 由差函数 $x[u-(u-1)x]$，积分上限为 $u/(u-1)$，面积 $u^3/[6(u-1)^2]$。该函数在 $u\downarrow1$ 与 $u\to\infty$ 均趋无穷，且导数在 $u=3$ 唯一由负转正。
+\exercise{3.2-85}{193}
+$f\in C[a,b]$，内点 $f'>0$。证唯一 $\xi\in(a,b)$ 使水平线 $y=f(\xi)$ 与曲线及左右端竖线围成的左、右面积之比为3。
+\sol 记 $S_1(\xi)=\int_a^\xi(f(\xi)-f(x))dx,S_2(\xi)=\int_\xi^b(f(x)-f(\xi))dx$。严格递增保证内点两面积正，且 $S_1'=(\xi-a)f'(\xi),S_2'=-(b-\xi)f'(\xi)$，故 $S_1-3S_2$ 严格增。端点分别严格负、正，由连续性得唯一零点（须 $a<b$）。
+\exercise{3.2-86}{193}
+$y=ax^2+bx+2\ln c$ 过原点且在 $[0,1]$ 非负，与 $x$ 轴及 $x=1$ 围成面积 $1/3$。求绕 $x$ 轴体积最小的参数。
+\sol $c=1$，面积给 $a/3+b/2=1/3$，即 $b=2(1-a)/3$。非负性等价 $b\ge0,a+b\ge0$，即 $-2\le a\le1$。积分得
+$V=\pi(a^2/5+ab/2+b^2/3)=\pi(2a^2+5a+20)/135$。
+唯一最小点 $a=-5/4$ 可行，$b=3/2,c=1,V=\pi/8$。
+\par\noindent\textbf{独立复核补注} 体积配方为 $V=\pi[(2(a+5/4)^2+135/8)]/135$，因 $a=-5/4\in[-2,1]$，极小值 $\pi/8$ 确可达到；原始参数还需 $c>0$ 才有实对数。
+\exercise{3.2-87}{193}
+$D=\{x^2+y^2\le4x,y\le-x\}$。在边界直线 $y=-x$ 上取 $P$，$|OP|=t$，作垂线段 $PQ$ 至圆边界。求 $|PQ|$ 及 $D$ 绕直线旋转体积。
+\sol 正交坐标 $u=(x-y)/\sqrt2,v=-(x+y)/\sqrt2$ 给 $v\ge0$，圆方程 $(u-\sqrt2)^2+(v+\sqrt2)^2=4$。直线段为 $0\le u\le2\sqrt2,v=0$，故 $u=t$，半径 $h(t)=\sqrt{4-(t-\sqrt2)^2}-\sqrt2$。由圆盘法
+\[
+ V=\pi\int_0^{2\sqrt2}h(t)^2dt
+ =\pi\int_{-\sqrt2}^{\sqrt2}(6-z^2-2\sqrt2\sqrt{4-z^2})dz
+ =\pi\sqrt2(20/3-2\pi).
+\]
+其中 $\int_{-\sqrt2}^{\sqrt2}\sqrt{4-z^2}dz=2+\pi$。端点垂线段长度为0。
+\par\noindent\textbf{独立复核补注} 在正交坐标中，整个区域为 $0\le u\le2\sqrt2,0\le v\le h(u)$，故旋转截面是实心圆盘而非圆环。对根式积分令 $z=2\sin\theta$，上下限为 $\pm\pi/4$，结果 $2+\pi$。
+\exercise{3.2-88}{193}
+单位圆第一象限一段弧 $s$，$A$ 为弧下方与横轴之间面积，$B$ 为弧左方与纵轴之间面积，证 $A+B$ 只依赖弧长。
+\sol 设参数角区间 $[\alpha,\beta]\subset[0,\pi/2]$，$x=\cos\theta,y=\sin\theta$。由横、纵投影积分，$A=\int_\alpha^\beta\sin^2\theta\,d\theta$，$B=\int_\alpha^\beta\cos^2\theta\,d\theta$，故 $A+B=\beta-\alpha$ 恰为弧长。
+\exercise{3.2-89}{193}
+凸闭区域边界 $L$ 周长 $l$，沿外法线偏移定长 $h>0$ 得外曲线 $L'$，证 $l'=l+2\pi h$ 且夹层面积 $A=lh+\pi h^2$。
+\sol 原题对任意凸区域直接作唯一法线并不严谨（多边形角点有一族外法线）。先设边界为正则 $C^2$ 凸闭曲线，按弧长 $s$ 逆时针参数化 $\gamma$，外法线 $N$ 满足 $N'=\kappa T,\kappa\ge0$。平行曲线 $\gamma+hN$ 的速率 $1+h\kappa$；凸曲线切向角总转动 $2\pi$，故 $l'=l+h\int\kappa=l+2\pi h$。外层坐标 $\gamma(s)+tN(s)$（$0<t<h$）由凸集最近点的唯一性无重叠，Jacobian 为 $1+t\kappa$，积分给 $A=lh+\pi h^2$。
+对于一般紧凸区域（有非空内部），应将 $L'$ 定义为距离区域 $h$ 的外平行边界。凸多边形的外层由边矩形及角扇形组成，外转角和 $2\pi$，同样给两公式。取内接凸多边形使其 Hausdorff 距离趋零；凸体的面积及周长在 Hausdorff 收敛下连续（周长可用 Cauchy 投影宽度公式，面积可由边界零面积及内外逼近），平行体亦 Hausdorff 收敛，故取极限得到一般公式。
+\par\noindent\textbf{独立复核补注} 一般凸体应采用 Minkowski 和 $K+h\overline B$ 的边界，而非要求角点存在唯一外法线。外平行体的 Hausdorff 距离不超过原凸体的距离，故多边形逼近同时控制原体与外平行体的周长和面积；这明确了推广的几何对象。
+\exercise{3.2-90}{194}
+容器由 $y=x^2$（$0\le y\le H$）绕 $y$ 轴旋转，容积 $72\pi\,\mathrm{m}^3$，满水，吸出 $64\pi\,\mathrm{m}^3$ 至容器口至少做多少功？
+\sol 理想准静态提升、无耗散，水密度 $\rho$。横截面积 $\pi y$，$\pi H^2/2=72\pi$ 得 $H=12$。余水体积 $8\pi$ 对应液面4。最省功先移走最高层的水（提升高度权重 $12-y$ 随 $y$ 递减；交换任意被选低层与未选高层只会降低功）。故
+$W=\rho g\pi\int_4^{12}y(12-y)dy=640\pi\rho g/3$ 焦耳（$\rho$ 以 $\mathrm{kg/m^3}$，$g$ 以 $\mathrm{m/s^2}$）。若出口不在容器口或有额外损耗，需另行指定。
+\par\noindent\textbf{独立复核补注} 体积校验 $\pi\int_4^{12}y\,dy=64\pi$，功积分的原函数为 $6y^2-y^3/3$，端点差为 $640/3$；密度乘重力加速度再乘体积和高度，量纲为焦耳。
+\exercise{3.2-91}{194}
+半径 $R$ 的球密度仅依赖距中心距离 $r$，内部引力大小按题设归一化为 $kr^2$。求密度及球外引力。
+\sol 用题给球壳定律，半径 $r$ 内的质量 $M(r)=4\pi\int_0^r\rho(t)t^2dt$，内部场强 $M(r)/r^2=kr^2$，所以 $M(r)=kr^4$。若密度连续，求导得 $\rho(r)=kr/\pi$（$r>0$，中心由连续性取0）。若只假定可积，结论仅几乎处处成立。球外 $r\ge R$ 的场强 $M(R)/r^2=kR^4/r^2$。题面球壳定律省略万有引力常数；若物理单位下采用 $Gm/r^2$，密度改为 $kr/(\pi G)$，场强表达式仍为 $kR^4/r^2$。
+
+\par\noindent\textbf{独立复核补注} 在物理密度非负的情形须 $k\ge0$；$k=0$ 对应零密度（连续情形处处为零）。中心场强由 $kr^2\to0$ 连续延拓，球面处内外公式同为 $kR^2$。
+% SOURCE-PART chapter03-3.3-examples-01-19.tex eec03ab0c3092766acef64165fbcc940ce000789
+% 原书194--204页（PDF201--211）。独立推导。
+\section{反常积分}
+\paragraph{约定} 多个瑕点和无穷端分别取极限；对称主值不能替代通常反常积分。任何换序、级数积分或分部积分均须控制相应端点。
+\ex{1}{194}
+计算 $\int_0^\infty xe^{-x}/(1+e^{-x})^2dx$。
+\sol 被积式非负且不超过 $xe^{-x}$，故收敛。利用 $(1/(1+e^x))'=-e^{-x}/(1+e^{-x})^2$，在有限区间分部积分，边界项 $-x/(1+e^x)$ 两端趋零。剩余 $\int_0^\infty (1+e^x)^{-1}dx=[-\ln(1+e^{-x})]_0^\infty=\ln2$。
+\par\noindent\textbf{独立复核补注} 边界项满足 $0\le R/(1+e^R)\le Re^{-R}\to0$；因此先作有限区间分部积分再令 $R\to\infty$，不存在未定式相减。
+\ex{2}{194--195}
+计算 $I=\int_0^\infty t^{-1/2}e^{-(t+1/t)}dt$。
+\sol 两端由指数衰减可积。置 $t=x^2$，$I=2e^{-2}\int_0^\infty e^{-(x-1/x)^2}dx$。记后一积分为 $J$，倒数换元也给 $J=\int_0^\infty x^{-2}e^{-(x-1/x)^2}dx$。相加，利用 $u=x-1/x$ 严格递增且值域为实轴，得 $2J=\int_{\mathbb R}e^{-u^2}du=\sqrt\pi$，故 $I=e^{-2}\sqrt\pi$。Gaussian 积分可由非负二重积分和极坐标求得：平方为 $2\pi\int_0^\infty re^{-r^2}dr=\pi$，正根确定。
+\par\noindent\textbf{独立复核补注} 倒数换元在截断区间 $[\varepsilon,R]$ 中使上下限反向，取极限后得到第二个 $J$ 表达式。$u=x-1/x$ 的导数 $1+x^{-2}>0$，故相加正好消除 Jacobian。
+\ex{3}{195}
+计算 $\int_1^\infty\{x\}x^{-3}dx$，其中 $\{x\}=x-\lfloor x\rfloor$。
+\sol 由 $0\le\{x\}<1$ 得绝对收敛。逐段有
+$\int_k^{k+1}(x-k)x^{-3}dx=\frac12(1/k-1/(k+1)-1/(k+1)^2)$。
+从 $k=1$ 求和，望远镜和及 Basel 公式 $\sum k^{-2}=\pi^2/6$ 给 $1-\pi^2/12$。尾段积分不超过 $\int_N^\infty x^{-3}dx$，故整数截断与一般截断极限一致。
+\par\noindent\textbf{独立复核补注} 对整数截断 $N+1$，部分和为 $\frac12[1-1/(N+1)-\sum_{j=2}^{N+1}j^{-2}]$，故用 Basel 公式得到 $1-\pi^2/12$；非整数截断误差至多 $1/(2N^2)$。
+\ex{4}{195--196}
+已知 $f(x^2-1)=\ln(x^2/(x^2-2))$，且 $f(\varphi(x))=\ln x$，求 $\int_0^2\varphi'(x)/(4+\varphi(x)^2)dx$。
+\sol 第一式在实对数自然定义域 $x^2>2$ 仅确定 $f(u)=\ln((u+1)/(u-1))$ 于 $u>1$，不能据此推断 $u<-1$ 的值。若采用原书意图，即将该公式延拓到 $|u|>1$，且 $x\ne1$，则 $\varphi(x)=(x+1)/(x-1)$ 唯一。代入被积式为 $-2/[4(x-1)^2+(x+1)^2]$，在 $x=1$ 甚至可去。分段积分得到
+\[
+ \frac12\bigl(\arctan(3/2)+\arctan(1/2)-\pi\bigr)
+ =\frac12(\arctan8-\pi).
+\]
+但原条件并未指定此延拓。反例：在 $u>1$ 保持原公式，在 $u\le1$ 定义 $f(u)=u-1$；取 $\varphi(x)=1+\ln x$（$0<x<1$），$\varphi(1)=1$，$\varphi(x)=(x+1)/(x-1)$（$x>1$）。满足两复合关系在其自然定义域成立，且分别在积分分段可导。第一段积分变为 $\frac12\arctan(1/2)+\pi/4$，与原书值相差 $\pi/2$，第二段不变。故原条件下按分段反常积分理解无唯一答案；若要求 $\varphi$ 全区间可导，还须重新明确题设。上述原书数值仅为指定延拓和分支后的答案。
+\par\noindent\textbf{独立复核补注} 指定延拓后，反正切原函数必须分别取左右极限：$\varphi(0^+)=-1,\varphi(1^-)=-\infty,\varphi(1^+)=+\infty,\varphi(2)=3$。两段各自收敛，不能将跨越无穷的 $\varphi$ 当作普通连续换元。反例第一段 $\varphi(0^+)=-\infty,\varphi(1^-)=1$，其值与指定延拓不同。
+\ex{5}{196}
+计算 $I=\int_0^{\pi/2}\sqrt{\tan x}\,dx$。
+\sol 右端被积式等价于 $(\pi/2-x)^{-1/2}$，可积；左端连续延拓。反射 $x\mapsto\pi/2-x$ 得 $I=\int\sqrt{\cot x}$，相加取半并置 $u=\sqrt{\tan x}$，得
+$I=\int_0^\infty(1+u^2)/(1+u^4)du$。
+再置 $v=u-1/u$，得 $\int_{\mathbb R}dv/(v^2+2)=\pi/\sqrt2$。
+\par\noindent\textbf{独立复核补注} 由 $v=u-1/u$ 有 $dv=(1+u^{-2})du$，而 $v^2+2=u^2+u^{-2}$，所以 $dv/(v^2+2)=(1+u^2)du/(1+u^4)$；$v$ 从负无穷严格增至正无穷。
+\ex{6}{196--197}
+计算 $\int_0^{\pi/4}\ln\sin2x\,dx$。
+\sol $\ln\sin t=\ln t+o(1)$ 于零端，故绝对可积。记 $J=\int_0^{\pi/2}\ln\sin t\,dt$，反射得 $J=\int_0^{\pi/2}\ln\cos t\,dt$。二者相加，$2J=\int_0^{\pi/2}\ln\sin2t\,dt-(\pi/2)\ln2=J-(\pi/2)\ln2$（倍角及关于 $\pi/2$ 对称）。故原积分 $J/2=-(\pi/4)\ln2$。先证收敛才可进行反常积分加法。
+\ex{7}{197}
+求 $y=e^{-x}\sin x$ 在 $x\ge0$ 与渐近线所围各区域总面积。
+\sol 渐近线为 $y=0$，总面积 $\int_0^\infty e^{-x}|\sin x|dx$，由 $e^{-x}$ 控制收敛。每段 $[k\pi,(k+1)\pi]$ 积分为 $e^{-k\pi}(1+e^{-\pi})/2$，求几何和得 $(1+e^{-\pi})/[2(1-e^{-\pi})]$。
+\ex{8}{197}
+计算 $\int_0^\infty dx/[x^3(e^{\pi/x}-1)]$。
+\sol 倒数换元 $u=1/x$ 得 $\int_0^\infty u/(e^{\pi u}-1)du$。零端极限 $1/\pi$，无穷端指数衰减。对 $u>0$ 展开 $u\sum_{k\ge1}e^{-k\pi u}$，各项非负，单调收敛定理保证逐项积分合法（或有限截断后用原可积函数支配）。$\int_0^\infty ue^{-k\pi u}du=1/(k\pi)^2$，故答案 $1/6$。
+\par\noindent\textbf{独立复核补注} 在 $u>0$ 有 $e^{\pi u}-1\ge\pi u$，故零端有界；当 $u\ge1$ 时 $u/(e^{\pi u}-1)\le(1-e^{-\pi})^{-1}ue^{-\pi u}$，这给出支配函数的显式尾界。
+\ex{9}{197--198}
+讨论 $\int_0^{\pi/2}dx/(\sin^px\cos^qx)$ 的收敛性（$p,q>0$）。
+\sol 在 $\pi/4$ 分割。零端被积式等价于 $x^{-p}$，右端等价于 $(\pi/2-x)^{-q}$，故当且仅当 $p<1,q<1$ 同时成立时收敛，其余发散至正无穷。两个端点不得相互抵消。
+\par\noindent\textbf{独立复核补注} 若 $p=1$ 或 $q=1$，对应端点是对数发散；若超过1则为幂次发散。两个端点必须各自检验，即使引入对称截断也不会改变非负积分的发散结论。
+\ex{10}{198--199}
+讨论 $\int_0^1\sqrt[m]{\ln^2(1-x)}/\sqrt[n]x\,dx$（正整数 $m,n$）。
+\sol 零端等价于 $x^{2/m-1/n}$，指数严格大于 $-1$（即使 $n=1$ 也成立）。右端令 $s=1-x$，$x^{-1/n}$ 有界，$\int_0^{1/2}|\ln s|^{2/m}ds$ 置 $s=e^{-t}$ 化为指数衰减积分，故收敛。对正实参数推广的充要条件为 $2/m-1/n>-1$。
+\ex{11}{199}
+$I(n)=\int_0^\infty\ln x/(a^2+x^n)dx$（$a,n>0$），讨论敛散性并求 $I(2)$。
+\sol 零端绝对值被 $a^{-2}|\ln x|$ 控制，恒可积。无穷端等价于 $x^{-n}\ln x$；$n>1$ 时用 $\ln x=O(x^\varepsilon)$、$0<\varepsilon<n-1$ 得收敛，$n\le1$ 时最终下界为常数倍 $1/x$，发散。$n=2$ 置 $x=at$，得 $a^{-1}[(\pi/2)\ln a+\int_0^\infty\ln t/(1+t^2)dt]$；后一积分绝对收敛，分于1后倒数换元相消。答案 $\pi\ln a/(2a)$。
+\par\noindent\textbf{独立复核补注} 当 $n>1$ 取 $\varepsilon=(n-1)/2$ 可使无穷端比较指数 $-n+\varepsilon<-1$；$n=1$ 时 $\ln x/x$ 的积分发散。$n=2$ 时倒数换元使 $\int_1^\infty\ln t/(1+t^2)dt=-\int_0^1\ln t/(1+t^2)dt$。
+\ex{12}{200}
+$f\in C^1[0,\infty),f(0)>0,f'\ge0$，且 $\int_0^\infty dx/(f+f')$ 收敛。证 $\int_0^\infty dx/f$ 收敛。
+\sol $f\ge f(0)>0$，任意 $N>0$，
+$0\le\int_0^N(1/f-1/(f+f'))=\int_0^N f'/[f(f+f')]\le\int_0^N f'/f^2=1/f(0)-1/f(N)<1/f(0)$。
+故 $\int_0^N1/f$ 单调有界，收敛。差值未必对每个 $N$ 严格正，因 $f$ 可能在初始区间恒定。反向由逐点比较立即成立。
+\par\noindent\textbf{独立复核补注} 从有限区间估计可直接得到 $\int_0^\infty 1/f\le\int_0^\infty1/(f+f')+1/f(0)$；反向比较成立，因此两积分收敛性等价。
+\ex{13}{200--201}
+证明 $\int_0^\infty\sin x/x\,dx$ 不绝对收敛。
+\sol 零端连续延拓。对 $B>A>0$，分部积分给 $|\int_A^B\sin x/x\,dx|\le 2/A$，故由 Cauchy 准则收敛。另一方面 $\int_{k\pi}^{(k+1)\pi}|\sin x|/x\,dx\ge2/[(k+1)\pi]$，调和级数发散，故为条件收敛。
+\par\noindent\textbf{独立复核补注} 有限尾段分部积分给 $|\int_A^B\sin x/x\,dx|\le 1/A+1/B+\int_A^B x^{-2}dx=2/A$，这是对任意 $B>A$ 的一致 Cauchy 界，而非仅沿整数倍 $\pi$ 收敛。
+\ex{14}{201}
+$f$ 在 $[0,\infty)$ 非负可导，$f(0)=0,f'\le1/2$，且 $\int_0^\infty f$ 收敛。证 $\alpha>1$ 时 $\int_0^\infty f^\alpha\le(\int_0^\infty f)^{(\alpha+1)/2}$，并收敛。
+\sol 令 $A(t)=\int_0^t f$，则 $(A-f^2)'=f(1-2f')\ge0$，初值为0，故 $f^2\le A$。设 $\beta=(\alpha+1)/2>1$，有 $f^\alpha=f(f^2)^{\beta-1}\le A'A^{\beta-1}$。在 $[0,T]$ 积分得更强界 $\int_0^T f^\alpha\le A(T)^\beta/\beta$。令 $T\to\infty$ 即得。无需假设 $f'$ 连续或 $f$ 单调。
+\par\noindent\textbf{独立复核补注} 在 $A=0$ 的点，$f^2\le A$ 迫使 $f=0$，且 $\beta>1$ 保证 $A^{\beta-1}$ 连续，链式积分公式在这些点仍有效。若 $A(\infty)>0$，较强界中的 $1/\beta<1$ 还给题设严格号。
+\ex{15}{201}
+$f\in C^1(\mathbb R)$ 有界，$|f-f'|\le1$，证 $|f|\le1$。
+\sol $(e^{-x}f)'=e^{-x}(f'-f)$，对 $R>t$ 积分取绝对值，有 $|e^{-R}f(R)-e^{-t}f(t)|\le e^{-t}-e^{-R}$。有界性使首项趋0，故 $|f(t)|\le1$。常函数 $\pm1$ 取等。
+\par\noindent\textbf{独立复核补注} 也可写 $f(t)=\int_t^\infty e^{t-x}(f(x)-f'(x))dx$，其核质量为1，故 $|f(t)|\le1$。有界条件不可省，例如 $f=e^x$ 满足 $f-f'=0$ 却无界。
+\ex{16}{202}
+$f>0$ 在实轴连续，且对任意实数 $t$ 有 $\int_{\mathbb R}e^{-|t-x|}f(x)dx\le1$，证 $a<b$ 时 $\int_a^bf\le(b-a)/2+1$。
+\sol 在有限矩形交换积分，记 $K(t)=\int_a^b e^{-|t-x|}f(x)dx\le1$。则
+$\int_a^b K(t)dt=\int_a^b(2-e^{a-x}-e^{x-b})f(x)dx$。
+两端权积分分别为 $K(a),K(b)\le1$，故 $2\int_a^bf=\int_a^bK+K(a)+K(b)\le b-a+2$。实际上 $f>0$ 保证每个 $K(t)<1$。
+\par\noindent\textbf{独立复核补注} 外部积分严格正是因为 $f$ 连续严格正且核处处正；故 $K(a),K(b)<1$，实际对每个有限非退化区间有 $\int_a^b f<(b-a)/2+1$。交换的仅是有限矩形上的连续积分。
+\ex{17}{202--203}
+若 $\int_a^\infty f$ 收敛且 $f$ 单调，证明 $f(x)=o(1/x)$。
+\sol 不妨非增（否则取 $-f$）。若某点为负，则其后恒不超过该负值，积分发散，故 $f\ge0$。当 $x/2\ge a$，$0\le xf(x)/2\le\int_{x/2}^x f\to0$，由 Cauchy 准则得结论。
+\par\noindent\textbf{独立复核补注} 若 $f$ 单调非减，改对 $-f$ 应用同一论证；原积分收敛迫使非增情形 $f\ge0$，所以这里不需要预设绝对收敛。
+\ex{18}{203}
+$f\ge0$ 于 $[0,\infty)$ 可导，$|f'|\le2$，且 $\int_0^\infty f$ 收敛，问 $f(x)\to0$ 是否成立？
+\sol 成立。任意 $x$，设 $h=f(x)/2$，中值定理给 $f(x+t)\ge f(x)-2t$（$0\le t\le h$），故 $\int_x^\infty f\ge f(x)^2/4$。尾积分趋0，直接得全变量极限而非仅某子列。若去掉斜率界，可取中心 $n$、半宽 $1/(10n^2)$ 的互不相交的高度1光滑紧支撑峰之和，面积总和有限，但 $f(n)=1$，故结论不再成立。
+\par\noindent\textbf{独立复核补注} 斜率界还给定量尾估计 $f(x)\le2\sqrt{\int_x^\infty f}$。若将2换为一般 Lipschitz 常数 $L>0$，同理得 $f(x)^2\le2L\int_x^\infty f$；$L=0$ 时可积常函数只能为零。
+\ex{19}{203--204}
+$f$ 为实轴连续的 $T>0$ 周期函数，证 $\lim_{n\to\infty} n\int_n^\infty f(x)x^{-2}dx=T^{-1}\int_0^T f$。
+\sol 记 $\mu=T^{-1}\int_0^T f$，$G(x)=\int_0^x(f-\mu)$ 为连续周期函数，故有界。对 $R>n>0$ 分部积分并取极限，
+$\int_n^\infty(f-\mu)x^{-2}dx=-G(n)n^{-2}+2\int_n^\infty G(x)x^{-3}dx$，
+绝对值不超过 $2\|G\|_\infty/n^2$。乘 $n$ 趋0，而 $n\int_n^\infty\mu x^{-2}dx=\mu$。原积分因 $f$ 有界而绝对收敛。
+
+\par\noindent\textbf{独立复核补注} 误差界可直接写成 $|n\int_n^\infty f(x)x^{-2}dx-\mu|\le2\|G\|_\infty/n$，所以 $n$ 可推广为任意趋于正无穷的实参数。
+% SOURCE-PART chapter03-3.3-exercises-01-17.tex 045cb46961b8f5435ccac08bd2c06141a97611b3
+% 原书204--205页（PDF211--212）。
+\section*{习题3.3及独立解析}
+\addcontentsline{toc}{section}{习题3.3及独立解析}
+\exercise{3.3-1}{204}
+计算 (1) $\int_0^\infty\arctan x/(1+x^2)^{3/2}dx$；(2) $\int_0^1\sin(\ln x)dx$。
+\sol (1) $t=\arctan x$，积分为 $\int_0^{\pi/2}t\cos t\,dt=\pi/2-1$，换元后正常可积。(2) 原式有界而零端振荡，置 $t=-\ln x$，得 $-\int_0^\infty e^{-t}\sin t\,dt=-1/2$，绝对收敛。
+\exercise{3.3-2}{204}
+计算 (1) $\int_{1/2}^{3/2}dx/\sqrt{|x-x^2|}$；(2) $\int_0^a x^3\sqrt{x/(a-x)}dx$（$a>0$）。
+\sol (1) 于1分割，两边均为 $|x-1|^{-1/2}$ 型。左段置 $x=\sin^2t$ 得 $\pi/2$；右段置 $x=\cosh^2t$ 得 $2\operatorname{arcosh}\sqrt{3/2}=\ln(2+\sqrt3)$，故和为 $\pi/2+\ln(2+\sqrt3)$。(2) $x=a\sin^2t$，得 $2a^4\int_0^{\pi/2}\sin^8t\,dt=35\pi a^4/128$，最后用分部积分递推 $\int\sin^{2k}=(2k-1)\int\sin^{2k-2}/(2k)$。两端均可积。
+\par\noindent\textbf{独立复核补注} 第一问在内点1左右分别取极限，不使用对称主值；右段 $\cosh t=\sqrt{3/2}$ 给 $2t=\ln(2+\sqrt3)$。第二问由 Wallis 递推 $\int_0^{\pi/2}\sin^8t\,dt=35\pi/256$，乘 $2a^4$ 即得正文系数。
+\exercise{3.3-3}{205}
+计算 (1) $\int_0^\infty[\arctan(\pi x)-\arctan x]dx/x$；(2) $\int_0^\infty(x-x^2+\cdots-x^{2020}+x^{2021})/(1+x)^{2023}dx$。
+\sol (1) 商等于 $\int_1^\pi (1+s^2x^2)^{-1}ds$。非负，Tonelli 定理可交换积分，得 $\int_1^\pi\pi/(2s)ds=(\pi/2)\ln\pi$，同时证明收敛。(2) 有限几何和化为 $(x+x^{2022})/(1+x)^{2024}$，两端可积。置 $t=x/(1+x)$，得到 $\int_0^1[t(1-t)^{2021}+t^{2022}]dt=1/(2022\cdot2023)+1/2023=1/2022$。
+\par\noindent\textbf{独立复核补注} 第二问有限和分子为 $x(1+x^{2021})/(1+x)$；代 $t=x/(1+x)$ 后两项积分分别为 $1/(2022\cdot2023)$ 与 $1/2023$，均可在闭区间正常积分。
+\exercise{3.3-4}{205}
+已知 $\int_0^\infty\sin x/x\,dx=\pi/2$，求 $\int_0^\infty\int_0^\infty \sin x\sin(x+y)/[x(x+y)]\,dx\,dy$。
+\sol 令 $A(x)=\sin x/x$，零端连续延拓，$S(x)=\int_x^\infty A(u)du$。由分部积分 $|S(x)|\le C/(1+x)$。对每个有限 $R>0$，区域 $0\le y\le R,0\le x<\infty$ 上被积式绝对可积：在 $x\ge1$ 时绝对值不超过 $x^{-2}$，有限矩形有界。故
+\[
+ \int_0^R\int_0^\infty A(x)A(x+y)dxdy
+ =\int_0^\infty A(x)[S(x)-S(x+R)]dx.
+\]
+右侧被 $2C|A(x)|/(1+x)$ 支配，绝对可积；令 $R\to\infty$ 得 $\int_0^\infty A(x)S(x)dx=-\frac12[S(x)^2]_0^\infty=\pi^2/8$。不可直接对整个无界区域用绝对可积的 Fubini 定理：对每个 $A(x)\ne0$ 的 $x$，$\int_0^\infty|A(x)A(x+y)|dy=\infty$，故绝对二重积分发散。
+\par\noindent\textbf{独立复核补注} 按题写出的顺序先对 $x$ 积分；仅在有限 $y$ 截断后换序。由 $S'(x)=-A(x)$ 得 $\int_0^R A(x)S(x)dx=[S(0)^2-S(R)^2]/2$，并由尾界知 $S(R)\to0$。整个二重积分绝对发散，不应将结果表述为无条件的二重积分换序。
+\exercise{3.3-5}{205}
+$f(x)=\lfloor2x\rfloor-2\lfloor x\rfloor$（$x\ge1$），证明 $\int_1^\infty f(x)x^{-2}dx$ 收敛并计算。
+\sol $f$ 在每个 $[n,n+1/2)$ 为0，在 $[n+1/2,n+1)$ 为1，因此 $0\le f\le1$，绝对收敛。积分至 $N+1$ 得
+$\sum_{n=1}^N(1/(n+1/2)-1/(n+1))=2(H_{2N+2}-H_{N+1})-1$。
+其中 $H_j=\sum_{k=1}^j1/k$。括号是 $\int_1^2dt/t$ 的 Riemann 和，趋 $\ln2$。答案 $2\ln2-1$。
+\par\noindent\textbf{独立复核补注} 整数截断的剩余尾部不超过 $\int_{N+1}^\infty x^{-2}dx=1/(N+1)$，故一般实上限具有同一极限。
+\exercise{3.3-6}{205}
+$f(x)=e^{x^2/2}\int_x^\infty e^{-t^2/2}dt$（$x>0$），证 $0<f(x)<1/x$。
+\sol 正性显然。对 $t>x$，$1<t/x$，故 $\int_x^\infty e^{-t^2/2}dt<x^{-1}\int_x^\infty te^{-t^2/2}dt=x^{-1}e^{-x^2/2}$。积分有限且严格差在正长度区间为正。
+\par\noindent\textbf{独立复核补注} 分部积分还能给下界：令 $J=\int_x^\infty e^{-t^2/2}dt$，则 $J=e^{-x^2/2}/x-\int_x^\infty t^{-2}e^{-t^2/2}dt>e^{-x^2/2}/x-J/x^2$，故 $x/(1+x^2)<f(x)<1/x$，特别 $xf(x)\to1$。
+\exercise{3.3-7}{205}
+$a>-2,a\ne0$，求 $a,b$ 使
+$\int_1^\infty((2x^2+bx+a)/(x(2x+a))-1)dx=\int_0^1\ln(1-x^2)dx$。
+\sol 左被积式为 $((b-a)x+a)/(x(2x+a))$，分母在 $x\ge1$ 无零。若 $b\ne a$，与 $(b-a)/(2x)$ 等价而发散，故须 $b=a$。此时积分为 $[\ln x-\ln(2x+a)]_1^\infty=\ln((2+a)/2)$。右侧分解为 $\ln(1-x)+\ln(1+x)$，均可积，和为 $2\ln2-2$。故唯一 $a=b=8/e^2-2$，确有 $-2<a<0$。
+\par\noindent\textbf{独立复核补注} $a=b$ 时被积式恰为 $1/x-2/(2x+a)$；原条件 $a>-2$ 保证对数真数正。由 $e>2$ 得 $8/e^2-2<0$，且显然大于 $-2$，所以所求参数合法且非零。
+\exercise{3.3-8}{205}
+讨论 $\int_0^\infty\ln(1+x)x^{-n}dx$ 的收敛性（$n>0$）。
+\sol 零端等价于 $x^{1-n}$，收敛恰当 $n<2$。无穷端等价于 $x^{-n}\ln x$，收敛恰当 $n>1$（用幂比较；$n\le1$ 最终下界为 $1/x$）。故充要条件 $1<n<2$。
+\par\noindent\textbf{独立复核补注} 临界 $n=2$ 的零端和 $n=1$ 的无穷端均发散；即使只有一个端点发散，通常反常积分也不收敛。
+\exercise{3.3-9}{205}
+讨论 (1) $\int_0^\infty[x/(x^2+p)-p/(1+x)]dx$（$p\ne0$）；(2) $\int_1^\infty dx/(x^p\ln^qx)$（$p,q>0$）。
+\sol (1) $p<0$ 时内点 $\sqrt{-p}$ 为不可积的简单极点，通常反常积分发散。$p>0$ 时零端正常，无穷端为 $(1-p)/x+O(x^{-2})$，仅 $p=1$ 收敛；此时积分 $[\frac12\ln(1+x^2)-\ln(1+x)]_0^\infty=0$。(2) 置 $t=\ln x$，得 $\int_0^\infty e^{-(p-1)t}t^{-q}dt$。零端须 $q<1$；无穷端在 $p>1$ 时恒收敛，$p=1$ 时须 $q>1$，$p<1$ 时发散。综合当且仅当 $p>1,0<q<1$。
+\par\noindent\textbf{独立复核补注} 第一问 $p<0$ 时在 $r=\sqrt{-p}$ 附近有 $x/(x^2+p)=\frac12(x-r)^{-1}+O(1)$，故左右单独积分发散；主值可能存在并不构成通常收敛。第二问 $p=1$ 所需的 $q<1$ 与 $q>1$ 互斥。
+\exercise{3.3-10}{205}
+$f$ 在 $[1,\infty)$ 连续正值，$\lim_{x\to\infty}\ln f(x)/\ln x=-\lambda$。证 $\lambda>1$ 时 $\int_1^\infty f$ 收敛。
+\sol 取 $1<\mu<\lambda$，足够大的 $x$ 有 $\ln f(x)/\ln x<-\mu$。因 $\ln x>0$，得 $0<f(x)<x^{-\mu}$，由比较判别收敛。临界 $\lambda=1$ 不能判定，例如 $1/x$ 发散而 $1/[x(1+\ln x)^2]$ 收敛，二者比值极限均为 $-1$。
+\par\noindent\textbf{独立复核补注} 若反向 $\lambda<1$，可取 $\lambda<\mu<1$，充分大处 $f(x)>x^{-\mu}$，因此积分发散；临界值1由题中两个反例区分。
+\exercise{3.3-11}{205}
+证 $\int_0^\infty\cos x/(1+x)dx$ 收敛且其绝对值不超过1。
+\sol 对有限上限分部积分得 $\sin R/(1+R)+\int_0^R\sin x/(1+x)^2dx$。第一项趋零，第二项绝对收敛且其绝对值不超过 $\int_0^\infty(1+x)^{-2}dx=1$（实际严格）。原积分非绝对收敛，可将每周期 $|\cos x|$ 的积分与调和级数比较。
+\par\noindent\textbf{独立复核补注} 在 $[k\pi,(k+1)\pi]$ 上，$\int|\cos x|/(1+x)dx\ge2/[1+(k+1)\pi]$，故绝对发散；而正弦分部积分后的权 $(1+x)^{-2}$ 可积，说明原积分为条件收敛。
+\exercise{3.3-12}{205}
+$f$ 为实轴连续正值函数，对任意 $k>0$ 有 $\int_{\mathbb R}e^{-|x|/k}f(x)dx\le M$。证 $\int_{\mathbb R}f$ 收敛。
+\sol 对任意 $R>0$，$\int_{-R}^R f\le e^{R/k}M$，固定 $R$ 令 $k\to\infty$ 得不超过 $M$。正性保证左右两个半轴各自的截断积分单调有界，故各自收敛，和亦不超过 $M$。并非仅证明对称主值存在。
+\par\noindent\textbf{独立复核补注} 固定 $R$ 后才令 $k\to\infty$，可得 $\int_{-R}^R f\le M$；再由正性使两半轴分别单调有界，并将各自极限相加得到总积分不超过 $M$。
+\exercise{3.3-13}{205}
+设 $f(x)=\int_0^x\cos(1/t)dt$，求 $f'(0)$。
+\sol 被积式有界，零端反常积分绝对收敛。对 $x>0$ 置 $u=1/t$，得 $\int_{1/x}^\infty \cos u/u^2du$。分部积分给其绝对值不超过 $2x^2$。因被积式偶，$f$ 奇，同一绝对值界对 $x<0$ 成立。故 $|f(x)/x|\le2|x|\to0$，答案0。
+\par\noindent\textbf{独立复核补注} 分部积分 $\int_A^\infty\cos u/u^2du=-\sin A/A^2+2\int_A^\infty\sin u/u^3du$，绝对值至多 $2/A^2$。故 $f$ 在0处可导，但 $f'(x)=\cos(1/x)$ 在0处无极限，导数不连续。
+\exercise{3.3-14}{205}
+$f(1)=1$，$x>1$ 时 $f'(x)=1/(x^2+f(x)^2)$，证 $f(+\infty)$ 存在且小于 $1+\pi/4$。
+\sol 按通常初值问题理解 $f$ 在1处右连续。导数正，故 $f(x)>1$（$x>1$）。因此 $0<f'(x)<1/(x^2+1)$。积分得单调有界，极限存在。严格性不能仅由逐点严格上界直接取极限；在固定子区间如 $[2,3]$ 上，两连续函数之差有正积分 $\delta>0$，故极限至多 $1+\pi/4-\delta$。若不要求1处右连续，初值不足以限制右侧解：例如以 $f(1^+)=2$ 的正则初值解在 $x>1$ 定义，再孤立赋值 $f(1)=1$，则极限至少2，违背原结论。
+\par\noindent\textbf{独立复核补注} 在 $x\ge1$ 可用 $f(x)=1+\int_1^x(t^2+f(t)^2)^{-1}dt$ 表示，因为初值右连续且右侧连续延拓；这保证积分比较合法。上界严格性由固定区间上的正差得到，而非直接取逐点严格不等式的极限。
+\exercise{3.3-15}{205}
+$f,f'$ 在 $[a,\infty)$ 连续，且 $\int_a^\infty f$ 与 $\int_a^\infty f'$ 都收敛，证 $f(x)\to0$。
+\sol Newton--Leibniz 给 $f(x)=f(a)+\int_a^xf'$，由后一反常积分收敛知 $f$ 有有限极限 $L$。若 $L\ne0$，则充分远处 $f$ 恒同号且绝对值不小于 $|L|/2$，前一积分发散，矛盾。
+\exercise{3.3-16}{205}
+$0<f(x)<1$ 于 $[0,\infty)$，$f$ 连续且 $\int_0^\infty f,\int_0^\infty xf$ 收敛，证 $\int_0^\infty xf>\frac12(\int_0^\infty f)^2$；若取消连续性其余条件不变，是否仍成立？
+\sol 令 $A=\int_0^\infty f>0$，$\chi$ 为 $[0,A]$ 的示性函数。因 $\int(f-\chi)=0$，
+$\int_0^\infty xf-A^2/2=\int_0^\infty(x-A)(f(x)-\chi(x))dx$。
+被积式在 $x\ne A$ 处严格正，且可积，故积分严格正。连续性不必要；对局部 Riemann 可积或 Lebesgue 可积的 $f$，上述非负可积函数在正测度区间上处处正（可用集合 $\{g\ge1/n\}$ 的可数并），积分仍严格正。若改为 $0\le f\le1$，则示性函数可取等。
+\par\noindent\textbf{独立复核补注} 若放宽为 $0\le f\le1$，等号恰要求 $(x-A)(f-\chi)=0$ 几乎处处，即 $f=\mathbf1_{[0,A]}$ 几乎处处。原严格点值条件则排除等号。
+\exercise{3.3-17}{205}
+平面内从 $(a,0)$ 向右的均匀射线线密度 $\rho$，点 $(0,h)$（$h>0$）有质量 $m$，求射线引力。
+\sol 取 $x$ 轴向右、$y$ 轴向上。力元为 $Gm\rho(x,-h)dx/(x^2+h^2)^{3/2}$，分量绝对可积（尾部至少 $x^{-2}$ 衰减）。积分得
+\[
+ \mathbf F=Gm\rho\left(\frac1{\sqrt{a^2+h^2}},
+ -\frac1h\left(1-\frac a{\sqrt{a^2+h^2}}\right)\right).
+\]
+大小 $Gm\rho\sqrt{2(1-a/\sqrt{a^2+h^2})}/h$。原书若采用单位引力常数的归一化，取 $G=1$。允许 $a$ 为负，横分量的积分公式仍成立。
+
+\par\noindent\textbf{独立复核补注} 两分量分别由原函数 $-1/\sqrt{x^2+h^2}$ 及 $x/(h^2\sqrt{x^2+h^2})$ 得到；即使 $a<0$，横向力积分仍为正，因负半轴的部分贡献被正半轴抵消后尚有正尾。
+% SOURCE-PART chapter03-comprehensive-01-14.tex 7f5cee6cf338d6a2612df196a58e81a688dc8ad7
+% 原书印刷206页（PDF213），独立解析。
+\section{综合题3及独立解析（1--14）}
+\exercise{综合3-1}{206}
+计算 $\int dx/[\sin(x+a)\sin(x+b)]$。
+\sol 在两正弦均非零的连通区间内讨论。若 $\sin(b-a)\ne0$，由 $\cot(x+a)-\cot(x+b)=\sin(b-a)/[\sin(x+a)\sin(x+b)]$，答案
+$\ln|\sin(x+a)/\sin(x+b)|/\sin(b-a)+C$。
+若 $b-a=k\pi$（$k\in\mathbb Z$），原式为 $(-1)^k\csc^2(x+a)$，答案 $-(-1)^k\cot(x+a)+C$。不能遗漏参数退化情形。
+\par\noindent\textbf{独立复核补注} 当 $\sin(b-a)\ne0$ 时对对数商求导恢复两个余切之差；当 $b-a=k\pi$ 时则由 $\sin(x+b)=(-1)^k\sin(x+a)$ 直接求导验证另一公式，两种参数分支不可混用。
+\exercise{综合3-2}{206}
+计算 $\int x\arctan x\ln(1+x^2)dx$。
+\sol 分部积分取 $u=\arctan x$，$dv=x\ln(1+x^2)dx$，则 $v=(1+x^2)[\ln(1+x^2)-1]/2$。故原积分为 $v\arctan x-\frac12\int[\ln(1+x^2)-1]dx$。又 $\int\ln(1+x^2)dx=x\ln(1+x^2)-2x+2\arctan x+C$，最终为
+\[
+ \tfrac12(1+x^2)[\ln(1+x^2)-1]\arctan x
+ -\tfrac x2\ln(1+x^2)+\tfrac32x-\arctan x+C .
+\]
+全实轴求导可回验。
+\exercise{综合3-3}{206}
+计算 $\int e^{-\sin x}\sin2x/\sin^4(\pi/4-x/2)dx$。
+\sol 半角恒等式给分母 $(1-\sin x)^2/4$。置 $t=\sin x$，原式为 $\int8te^{-t}/(1-t)^2dt=8e^{-t}/(1-t)+C$，即 $8e^{-\sin x}/(1-\sin x)+C$。排除 $\sin x=1$；公式在各合法区间直接求导成立，不要求正弦全区间单射。
+\par\noindent\textbf{独立复核补注} 自然定义域排除 $x=\pi/2+2k\pi$。在 $\cos x=0,\sin x=-1$ 的点，代回原函数直接求导仍有效，故无需因换元而人为剔除该点。
+\exercise{综合3-4}{206}
+计算 $\int_0^{3\pi}|x-\pi/2|\cos^3x\,dx$。
+\sol 令 $F(x)=\sin x-\sin^3x/3$，$G(x)=-2\cos x/3-\cos^3x/9$，则 $F'=\cos^3x,G'=F$。在 $\pi/2$ 分段分部积分，边界项因 $F(0)=F(3\pi)=0$ 且中间权为0而消失。积分等于 $\int_0^{\pi/2}F-\int_{\pi/2}^{3\pi}F=2G(\pi/2)-G(0)-G(3\pi)=0$。
+\par\noindent\textbf{独立复核补注} 由 $G'=\sin x(2+\cos^2x)/3=\sin x-\sin^3x/3$，可核对两个原函数；$G(0)=-7/9,G(3\pi)=7/9$，中间值为0，故确为0。
+\exercise{综合3-5}{206}
+计算 $I=\int_0^1\arctan x/(1+x)dx$。
+\sol 作反射型换元 $x=(1-t)/(1+t)$，有 $\arctan x=\pi/4-\arctan t$，且 $dx/(1+x)=-dt/(1+t)$。故 $I=(\pi/4)\ln2-I$，答案 $\pi\ln2/8$。反正切恒等式在 $0\le t\le1$ 的主值范围内成立。
+\par\noindent\textbf{独立复核补注} 变换 $T(t)=(1-t)/(1+t)$ 将 $[0,1]$ 反向映到自身，且 $T(T(t))=t$，权测度 $dx/(1+x)$ 在方向调整后不变，这是对称消元成立的理由。
+\exercise{综合3-6}{206}
+计算 $\int_{-\pi/2}^{\pi/2}x\sin x/[(e^x+1)(1+\cos x)^2]dx$。
+\sol $x\sin x/(1+\cos x)^2$ 偶，且 $(1+e^x)^{-1}+(1+e^{-x})^{-1}=1$。故积分化为 $\int_0^{\pi/2} x\sin x/(1+\cos x)^2dx$。利用 $(1/(1+\cos x))'=\sin x/(1+\cos x)^2$ 分部积分，得 $\pi/2-\int_0^{\pi/2}dx/(1+\cos x)=\pi/2-1$。
+\exercise{综合3-7}{206}
+计算 $\int_0^\pi(q-\cos x)/(1-2q\cos x+q^2)dx$（$|q|\ne1$）。
+\sol 令 $L(q)=\int_0^\pi\ln(1-2q\cos x+q^2)dx$。在任意不含 $\pm1$ 的紧参数区间，分母有统一正下界，可在积分号下求导，原式为 $L'(q)/2$。若 $|q|<1$，展开 $\ln|1-qe^{ix}|^2=-2\sum_{k\ge1}q^k\cos(kx)/k$，级数绝对一致收敛，逐项积分得0。若 $|q|>1$，因式分解给 $L(q)=2\pi\ln|q|+L(1/q)=2\pi\ln|q|$。故答案为 $0$（$|q|<1$）或 $\pi/q$（$|q|>1$）。
+\par\noindent\textbf{独立复核补注} 若额外讨论 $q=1$ 或 $q=-1$，原分式在相应端点可去，内部恒等于 $1/2$ 或 $-1/2$，延拓积分为 $\pm\pi/2$；它不是从两侧参数极限连续得到的，题设已排除这两点。
+\exercise{综合3-8}{206}
+求 $I_n=\int_0^{\pi/2}\sin^n x\sin(nx)dx$ 的递推公式（$n$ 为自然数）。
+\sol 设 $z(x)=\sin x\,e^{ix}$，$J_n=\int_0^{\pi/2}z(x)^n dx$，则 $I_n=\operatorname{Im}J_n$。$z'=e^{2ix}=1+2iz$，端点 $z(0)=0,z(\pi/2)=i$。由 $(z^n)'=nz^{n-1}(1+2iz)$，对 $n\ge1$ 得 $J_{n-1}+2iJ_n=i^n/n$，即
+$J_n=\frac i2J_{n-1}-\frac{i^{n+1}}{2n}$。
+迭代一次并取虚部，
+\[
+ I_n=-\tfrac14I_{n-2}
+ -\sin((n+1)\pi/2)\left(\frac1{4(n-1)}+\frac1{2n}\right),\quad n\ge2 .
+\]
+初值 $I_0=0,I_1=\pi/4$。复积分仅为实、虚部分别积分，所有函数在有限区间连续；不需复分析积分定理。校验 $I_2=1/2,I_3=-\pi/16$。
+\par\noindent\textbf{独立复核补注} 直接校验 $I_2=\int_0^{\pi/2}2\sin^3x\cos x\,dx=1/2$；$I_3=\int(3\sin^4x-4\sin^6x)dx=-\pi/16$，与递推一致。$n=0$ 按 $\sin^0x=1$ 理解。
+\exercise{综合3-9}{206}
+$I_n=\int_1^{1+1/n}\sqrt{1+x^n}\,dx$，求 $\lim nI_n$。
+\sol 置 $x=1+t/n$，得到 $nI_n=\int_0^1\sqrt{1+(1+t/n)^n}\,dt$。由 $0\le t-n\ln(1+t/n)\le t^2/(2n)$，可知 $(1+t/n)^n\to e^t$ 一致，故极限为 $\int_0^1\sqrt{1+e^t}\,dt$。令 $u=\sqrt{1+e^t}$，答案
+\[
+ \left[2u+\ln\frac{u-1}{u+1}\right]_{\sqrt2}^{\sqrt{1+e}} .
+\]
+换元范围内 $u>1$。
+\par\noindent\textbf{独立复核补注} 一致误差可估为 $|(1+t/n)^n-e^t|\le e/(2n)$，再利用平方根在 $[1,\infty)$ 的 Lipschitz 常数 $1/2$ 控制积分误差，故不只得到点态收敛。
+\exercise{综合3-10}{206}
+计算 (1) $\int_0^{\pi/2}\ln(a^2-\sin^2x)dx$（$a>1$）；(2) $\int_0^{\pi/2}\arctan(a\tan x)dx/\tan x$（$|a|<1$）；(3) $\int_0^{\pi/2}\ln(99\cos^4x+891\cos^2x\sin^2x+9\sin^2x+\cos^2x)dx$。
+\sol 先由3.2习题19(1)及常数提取得对 $A,B>0$，
+$\int_0^{\pi/2}\ln(A^2\cos^2x+B^2\sin^2x)dx=\pi\ln((A+B)/2)$。
+(1) $a^2-\sin^2x=a^2\cos^2x+(a^2-1)\sin^2x$，答案 $\pi\ln((a+\sqrt{a^2-1})/2)$。
+(2) 记为 $K(a)$，原被积式在左端连续延拓为 $a$，右端延拓为0。对内点，参数导数 $1/(1+a^2\tan^2x)$ 被1支配，故差商支配收敛给 $K'(a)=\int_0^\infty dt/[(1+t^2)(1+a^2t^2)]=\pi/[2(1+|a|)]$（$a=0$ 直接成立，$0<|a|<1$ 用部分分式）。$K(0)=0$，答案为 $\frac\pi2\operatorname{sgn}(a)\ln(1+|a|)$，零点取0。
+(3) 记 $c=\cos x,s=\sin x$，对数内因式分解为 $(100c^2+s^2)(c^2+9s^2)$，两因子严格正。利用首公式得到 $\pi\ln(11/2)+\pi\ln2=\pi\ln11$。
+\par\noindent\textbf{独立复核补注} 第(2)问在 $a=0$ 的参数求导仍可由差商绝对值不超过1及支配收敛得到；不能把 $a>0$ 的公式 $\ln(1+a)$ 直接延拓为负参数答案。第(3)问因 $c^2+s^2=1$，展开乘积后确与原四项相同。
+\exercise{综合3-11}{206}
+$f''$ 连续且 $f''>0$，$f(0)=f'(0)=0$，$u(x)$ 为曲线在 $(x,f(x))$ 的切线横截距。求 $\lim_{x\downarrow0}\int_0^{u(x)}f/\int_0^xf$。
+\sol $x>0$ 时 $f'(x)>0$，故 $u=x-f(x)/f'(x)$。记 $A=f''(0)>0$，Peano 展开得 $f(x)=Ax^2/2+o(x^2)$、$f'(x)=Ax+o(x)$，故 $u/x\to1/2$，充分小时 $u>0$。积分原函数 $F(t)=At^3/6+o(t^3)$，于是 $F(u)/F(x)\to(1/2)^3=1/8$。分母在 $x>0$ 严格正。
+\par\noindent\textbf{独立复核补注} 由严格凸性 $0<f(x)<xf'(x)$ 对 $x>0$ 成立，因此 $0<u(x)<x$；Peano 展开积分余项由 $\sup_{0<t\le x}|f(t)-At^2/2|/t^2\to0$ 控制，故代入移动上限 $u(x)$ 合法。
+\exercise{综合3-12}{206}
+$m>0$，求 $\lim_{x\to+\infty}x^{-m}\int_0^x t^{m-1}|\sin t|dt$。
+\sol $|\sin t|$ 的周期平均为 $2/\pi$，令 $G(t)=\int_0^t(|\sin s|-2/\pi)ds$，则 $G$ 周期且有界。零端被积式可积（$m>0$）。在 $[1,x]$ 分部积分，
+$\int_1^x t^{m-1}G'(t)dt=[t^{m-1}G(t)]_1^x-(m-1)\int_1^x t^{m-2}G(t)dt$。
+若 $m>1$，右侧 $O(1+x^{m-1})$；若 $0<m\le1$，右侧 $O(1)$（$m=1$ 时第二项为0）。均为 $o(x^m)$。常数平均部分积分为 $2x^m/(\pi m)$，故答案 $2/(\pi m)$。
+\par\noindent\textbf{独立复核补注} 完整周期平均的原函数 $G$ 满足 $G(t+\pi)=G(t)$，因此分部积分仅需其有界性；当 $0<m<1$ 时 $\int_1^\infty t^{m-2}dt$ 有限，避免把零端的奇异权直接用于分部积分。
+\exercise{综合3-13}{206}
+$f$ 为实轴上取得最小值的连续函数，$a>0$，且 $f(x)+a\int_{x-1}^x f(t)dt$ 为常数，证 $f$ 恒定。
+\sol 记最小值 $m=f(x_0)$，$g=f-m\ge0$。积分方程先推出 $g$ 连续可微，求导得 $g'=a[g(x-1)-g(x)]$，故 $(e^{ax}g(x))'=ae^{ax}g(x-1)\ge0$。由于在 $x_0$ 处为0，非负且非减的 $e^{ax}g(x)$ 在 $x\le x_0$ 恒零。代入原方程可知 $g(x)+a\int_{x-1}^x g=0$ 对所有 $x$ 成立。两项非负，故 $g\equiv0$。需实际取得最小值而不只是下确界；该证明明确使用了这一条件。
+\par\noindent\textbf{独立复核补注} 在 $x=x_0$ 时，因 $g$ 在 $(-\infty,x_0]$ 恒零，积分方程的常数立即为0。随后对任意 $x$，$g(x)$ 与正系数乘非负积分相加为0，直接排除右半轴非零解。
+\exercise{综合3-14}{206}
+$a(x),b(x),c(x),d(x)$ 为多项式。证明
+\[
+ \int_1^x ac\int_1^x bd-\int_1^x ad\int_1^x bc
+\]
+可被 $(x-1)^4$ 整除（各被积函数均以积分变量为自变量）。
+\sol 将左式记为 $D(x)$，由交换两个积分变量，
+\[
+ 2D(x)=\int_1^x\int_1^x
+ [a(t)b(s)-a(s)b(t)]
+ [c(t)d(s)-c(s)d(t)]\,dt\,ds.
+\]
+两个方括号作为二元多项式在 $t=s$ 恒为零，分别被 $t-s$ 整除。令 $h=x-1$，$t=1+hu,s=1+hv$，则有向积分换元也对 $h<0$ 成立，两个微分贡献 $h^2$，两因子中的 $(t-s)^2$ 再贡献 $h^2$。剩余在 $[0,1]^2$ 上积分的被积式为关于 $h,u,v$ 的多项式，积分后仍为 $h$ 的多项式。因此 $D(1+h)=h^4P(h)$，即所求。$h=0$ 由多项式恒等式补足。
+
+\par\noindent\textbf{独立复核补注} 两个二元多项式的整除可由在多项式环 $\mathbb R[s][t]$ 中除以首一多项式 $t-s$ 得到；代换后 $h^4$ 是代数因子而非单纯渐近阶，故确证多项式整除。
+% SOURCE-PART chapter03-comprehensive-15-49.tex 2870457d4e2c88052516733ee1824930e8c15bd5
+% 原书印刷207--209页（PDF214--216），题面重排，独立解析。
+\section*{综合题3及独立解析（15--49）}
+\addcontentsline{toc}{section}{综合题3及独立解析（15--49）}
+\exercise{综合3-15}{207}
+$f$ 在实轴局部可积，且 $f(x)\to A$（$x\to+\infty$）。证 $x^{-1}\int_0^xf(t)dt\to A$。
+\sol 给定 $\varepsilon>0$，取 $R>0$ 使 $t\ge R$ 时 $|f(t)-A|<\varepsilon$。当 $x>R$，平均误差至多 $x^{-1}\int_0^R|f-A|+\varepsilon$，取上极限再令 $\varepsilon\downarrow0$ 即证。
+\par\noindent\textbf{独立复核补注} 此结论的关键是尾段的一致小误差，而非对 $f$ 求导；局部绝对可积即可。反向不成立，例如 $f=\sin x$ 的积分平均趋0而函数无极限。
+\exercise{综合3-16}{207}
+整数 $n>1$，$F(x)=\int_0^xe^{-t}\sum_{k=0}^nt^k/k!\,dt$。证 $F(x)=n/2$ 在 $(n/2,n)$ 至少有一根。
+\sol 记 $P_n(t)=e^{-t}\sum_{k=0}^nt^k/k!$，则 $P_n'=-e^{-t}t^n/n!$，$P_n(0)=1,P_n(\infty)=0$。故 $P_n(t)<1$ 于 $t>0$，$F(n/2)<n/2$。又对 $0<u<n$，
+$\ln[(n+u)^ne^{-n-u}/((n-u)^ne^{-n+u})]=n\ln((1+u/n)/(1-u/n))-2u>0$，
+其中 $\ln((1+v)/(1-v))>2v$ 由求导或积分得出。于是 $\int_n^\infty e^{-t}t^n dt>\int_0^n e^{-t}t^n dt$，全积分为 $n!$（分部积分归纳），故 $P_n(n)>1/2$。因 $P_n$ 非增，$F(n)>n/2$。介值定理给根；实际上 $F'>0$，故唯一。
+\par\noindent\textbf{独立复核补注} 令 $v=u/n$，$\ln((1+v)/(1-v))-2v$ 的导数为 $2v^2/(1-v^2)>0$，初值为0；因此在 $t=n$ 两侧的密度比较严格，且额外尾段 $t>2n$ 也非负。
+\exercise{综合3-17}{207}
+$f$ 满足 $f'-xf=xe^{x^2}$，$f(0)=1$，证 $\lim_{n\to\infty}\int_0^1 nf(x)/(1+n^2x^2)dx=\pi/2$。
+\sol 积分因子给 $(e^{-x^2/2}f)'=xe^{x^2/2}$，初值推出 $f=e^{x^2}$。其实只需 $f$ 在 $[0,1]$ 连续且 $f(0)=1$。令 $K_n=n/(1+n^2x^2)$，其质量为 $\arctan n\to\pi/2$。任取 $\delta>0$，在 $[0,\delta]$ 利用连续性使 $|f-1|$ 任意小，而 $[\delta,1]$ 上 $K_n\le1/(n\delta^2)$，故误差积分趋零。
+\exercise{综合3-18}{207}
+$f\in C^2[a,b]$，证某 $\eta\in(a,b)$ 使 $\int_a^bf=(b-a)(f(a)+f(b))/2-(b-a)^3f''(\eta)/12$。
+\sol 须 $a<b$。令 $w=(x-a)(b-x)$，两次分部积分给梯形误差 $-\frac12\int_a^bwf''$。因 $w>0$ 于内点且 $\int w=(b-a)^3/6$，加权平均在内点取得（若处处不等则差恒严格同号），即结论。
+\par\noindent\textbf{独立复核补注} 核的积分为 $L^3/6$（$L=b-a$）；对 $f(x)=x^2$，梯形误差正好为 $-L^3/6$，核对 $-L^3f''(\eta)/12$ 的符号及系数。
+\exercise{综合3-19}{207}
+$f\in C^2[a,b]$，证中点 Riemann 和误差乘 $n^2$ 的极限为 $(b-a)^2[f'(b)-f'(a)]/24$。
+\sol 令 $h=(b-a)/n$，$c_k=a+(k-1/2)h$。在第 $k$ 段以 $c_k$ 展开至二阶，由 $f''$ 一致连续，余项绝对值不超过 $\frac12|x-c_k|^2\omega_{f''}(h)$。积分得到单段误差 $h^3 f''(c_k)/24+O(h^3\omega_{f''}(h))$，常数统一。求和乘 $n^2$ 得 $(b-a)^2 h\sum_k f''(c_k)/24+o(1)$。Riemann 和及 Newton--Leibniz 给所求。
+\par\noindent\textbf{独立复核补注} 误差定义明确为 $\int_a^b f-h\sum f(c_k)$，其反向误差的极限应取负号。单段一次项的积分严格为0，二次项的积分为 $f''(c_k)h^3/24$。
+\exercise{综合3-20}{207}
+$f$ 在 $[-1,1]$ 可积且在0连续，$\Phi_n(x)=e^{nx}$（$-1\le x<0$），$(1-x)^n$（$0\le x\le1$）。证 $(n/2)\int_{-1}^1f\Phi_n\to f(0)$。
+\sol 非负权的质量为 $(1-e^{-n})/2+n/[2(n+1)]\to1$。在 $|x|<\delta$ 以连续性控制 $|f-f(0)|$；外段权至多 $(n/2)\max(e^{-n\delta},(1-\delta)^n)\to0$，乘 $\int|f-f(0)|$ 即得。论证亦适用于 Lebesgue 可积函数。
+\par\noindent\textbf{独立复核补注} 在 $|x|<\delta$，误差由 $\varepsilon$ 乘总质量控制，而总质量不超过1；外段乘 $n$ 的指数衰减仍趋零。该证明不要求 $f$ 在其余各点连续。
+\exercise{综合3-21}{207}
+$f,g$ 为连续的1周期函数，证 $\int_0^1 f(x)g(nx)dx\to(\int_0^1f)(\int_0^1g)$（$n$ 为正整数）。
+\sol 分成 $n$ 个等长段，左端点冻结 $f$，总误差至多 $\omega_f(1/n)\int_0^1|g|$。每段 $g(nx)$ 的积分为 $n^{-1}\int_0^1g$，剩余即 $f$ 的 Riemann 和乘此周期平均。
+\exercise{综合3-22}{207}
+$K(x,y)>0$ 在单位正方形连续，$f,g>0$ 在 $[0,1]$ 连续，且 $\int_0^1 K(x,y)f(y)dy=g(x)$、$\int_0^1 K(x,y)g(y)dy=f(x)$。证 $f=g$。
+\sol 令 $h=f+g>0,d=f-g$，积分算子记为 $T$，则 $Th=h,Td=-d$。设 $M=\max|d|/h$，在取得最大值的点 $x_0$ 有
+$Mh(x_0)=|Td(x_0)|\le T|d|(x_0)\le MTh(x_0)=Mh(x_0)$。
+若 $M>0$，后一个等号及核严格正、连续性迫使 $|d|=Mh$ 处处成立。因 $h>0$，$d$ 恒同号，故 $d=\pm Mh$，从而 $Td=d$ 与 $Td=-d$ 矛盾。故 $M=0$。
+\par\noindent\textbf{独立复核补注} 核的严格正性不可简单弱化为非负：证明中从积分差为0推导 $|d|=Mh$ 处处，正是使用 $K(x_0,y)>0$ 和连续性。后续恒同号由连通区间及 $|d|>0$ 得到。
+\exercise{综合3-23}{207}
+$f\in C^1[a,b]$ 非恒零，$f(a)=f(b)=0$，证存在 $\xi$ 使 $|f'(\xi)|>4\int_a^bf/(b-a)^2$。
+\sol 令 $L=b-a>0,M=\max|f'|>0$。两端中值定理给 $f(x)\le|f(x)|\le M\min(x-a,b-x)$。积分至多 $ML^2/4$。若取等，连续非负差恒零，$f$ 必为三角形函数，在中点不可微，矛盾。取 $|f'|$ 最大点即证。
+\par\noindent\textbf{独立复核补注} 若要求 $\xi$ 是严格内点，因 $M>4\int f/L^2$ 且 $f'$ 连续，即使最大值在端点，也可取充分靠近端点的内点保持严格号。
+\exercise{综合3-24}{207}
+给定 $[a,b]$ 上函数列 $\{f_k\}$，$\int_a^b f_k^2=1$，证存在 $N$ 和 $\sum_{k=1}^Nc_k^2=1$ 使 $\max_x|\sum_{k=1}^Nc_k f_k(x)|>100$。
+\sol 原书未明确连续性，故最大值存在性须补条件，或将 $\max$ 改为 $\sup$。取 $N>10^4(b-a)$，由 $\int_a^b\sum_{k=1}^N f_k^2=N$ 知存在 $x_0$ 使 $\sum f_k(x_0)^2>10^4$。取 $c_k=f_k(x_0)/(\sum f_j(x_0)^2)^{1/2}$，则系数平方和1，且该点线性组合大于100。若 $f_k$ 连续，最大值必取得。若不补条件，令所有 $f_k$ 都等于归一化后的函数 $u(x)=1+x$（$0\le x<1$），$u(1)=1$，则非零倍数绝对值的上确界不取得，零倍数又不能大于100；故原书的最大值版本一般不成立。
+\par\noindent\textbf{独立复核补注} 证明只需 $f_k$ 为实值且平方可积；若仅使用几乎处处代表，可选取有限个函数共同有定义且平方和超过阈值的点。非连续时以存在点或上确界表述更准确。
+\exercise{综合3-25}{207}
+$f\in C[0,1]$，对 $0\le x\le1$ 有 $\int_{x^2}^x f(t)dt\ge(x^2-x^4)/2$。证 $\int_0^1f\ge1/10$。
+\sol 实际可加强为最优下界 $1/2$。固定 $0<x<1$，分别代入 $x,x^2,\ldots,x^{2^{m-1}}$，相加望远镜得
+$\int_{x^{2^m}}^xf\ge(x^2-x^{2^{m+1}})/2$。
+令 $m\to\infty$ 得 $\int_0^xf\ge x^2/2$，再令 $x\uparrow1$ 即证。取 $f(t)=t$ 时原条件及强界均取等。
+\par\noindent\textbf{独立复核补注} 对任意固定 $x\in(0,1)$，$x^{2^m}\to0$，因此下限积分趋零；取 $x\uparrow1$ 再得到最优下界。取 $f(t)=t$ 验证每个原条件均为等号。
+\exercise{综合3-26}{207}
+$f$ 在 $[a,b]$ 连续，$\int_a^bf^3=0$，且 $|f|\le M$（$M>0$），证 $|\int_a^bf/(b-a)|\le(\sqrt5-1)M/2$。
+\sol 令 $u=f/M$，则 $|u|\le1,\int u^3=0$。在 $[-1,1]$ 上 $\max|u-u^3|=2/(3\sqrt3)$，由求导即得。因此
+$|\int f/(b-a)|=M|\int(u-u^3)/(b-a)|\le2M/(3\sqrt3)<(\sqrt5-1)M/2$。
+这是更强的充分估计；并未宣称该强界为最优。须 $a<b$。
+\par\noindent\textbf{独立复核补注} 可进一步用 $u-\frac43u^3$：在 $[-1,1]$ 上其绝对值最大值为 $1/3$（驻点 $\pm1/2$ 与端点均可检查），故 $|\int f/L|\le M/3$。若 $f$ 连续且非零，取等要求 $u-\frac43u^3$ 恒为 $\pm1/3$，由连续性 $u$ 必恒定，再由三阶矩为零矛盾；故对 $M>0$ 实际严格。
+\exercise{综合3-27}{207}
+$f\in C^1[a,b]$，$a<b$。 (1) 若 $f(a)=f(b)=0,\int f^2=1$，证 $\int(f')^2\ge8/(b-a)^2$；(2) 若 $f(a)=f(c),\int_a^cf=0$，$c=(a+b)/2$，证 $(\int_a^bf)^2\le(b-a)^3\int_a^b(f')^2/12$。
+\sol 设 $h=(b-a)/2$。(1) 对左半段用 $f(x)^2\le(x-a)\int_a^c(f')^2$，右半段用 $f(x)^2\le(b-x)\int_c^b(f')^2$。积分相加得 $1\le h^2\int(f')^2/2$。
+(2) 分部积分及零平均给 $hf(c)=\int_a^c(t-a)f'(t)dt$，又 $\int_a^cf'=0$，故可将权改为 $t-a-h/2$。另 $\int_c^bf=hf(c)+\int_c^b(b-t)f'(t)dt$。由 Cauchy--Schwarz 得平方不超过
+$[\int_a^c(t-a-h/2)^2dt+\int_c^b(b-t)^2dt]\int_a^b(f')^2=(5h^3/12)\int(f')^2$，强于所求 $2h^3/3$。
+\par\noindent\textbf{独立复核补注} 第二问权函数平方积分为 $h^3/12+h^3/3=5h^3/12=5L^3/96$，严格小于题设 $L^3/12$；这是对同一边界条件的加强估计，不需要假定 $f(b)=0$。
+\exercise{综合3-28}{208}
+$f>0$ 在 $[a,b]$ 连续，$x_n=\int_a^bf^n$。证 $x_{n+1}^2\le x_nx_{n+2}$ 且 $x_{n+1}/x_n\to\max f$。
+\sol 须 $a<b$。Cauchy--Schwarz 作用于 $f^{n/2}$ 与 $f^{(n+2)/2}$ 得第一式。比值 $r_n$ 非减且 $r_n\le M=\max f$，故有正极限 $r$。因 $x_n=x_1\prod_{k=1}^{n-1}r_k$，取对数作 Cesàro 平均得 $x_n^{1/n}\to r$。另一方面 $x_n^{1/n}\to M$：上界由 $f\le M$，下界由最大点附近正长度区间上 $f\ge M-\varepsilon$ 得出。故 $r=M$。
+\par\noindent\textbf{独立复核补注} 若某个对数凸不等式取等，Cauchy--Schwarz 迫使两个正函数比例恒定，亦即 $f$ 恒定。若 $f$ 非恒定，所有相邻比值严格递增，并从下方趋于最大值。
+\exercise{综合3-29}{208}
+$f:[0,1]\to\mathbb R$ 可微，$f(0)=f(1),\int_0^1f=0$，且 $f'(x)\ne1$。证任意正整数 $n$ 有 $|\sum_{k=0}^{n-1}f(k/n)|<1/2$。
+\sol Rolle 定理给内点导数0，Darboux 性质及导数不取1推出所有内点 $f'<1$。令 $h=1/n$，在每段内部由中值定理有
+$f((k+1)h)-((k+1)h-x)<f(x)<f(kh)+(x-kh)$。
+积分并求和，利用左右端点和因周期端值相等而相同，得
+$h\sum f(kh)-nh^2/2<0<h\sum f(kh)+nh^2/2$。除以 $h$ 即证，未假设导数连续。
+\par\noindent\textbf{独立复核补注} Darboux 性质用于内点导数；Rolle 给导数为0，故若其他内点导数大于1，介值性质将产生导数1的点。每段严格积分不等式来自连续差函数在内部严格正，无需积分 $f'$。
+\exercise{综合3-30}{208}
+$f:\mathbb R\to(0,\infty)$ 可微，$|f'(x)-f'(y)|\le|x-y|^\alpha$（$0<\alpha\le1$），证 $|f'(x)|^{(\alpha+1)/\alpha}<(\alpha+1)f(x)/\alpha$。
+\sol 固定 $x$，若 $f'(x)=0$ 显然。否则记 $p=|f'(x)|$、$\sigma=\operatorname{sgn}f'(x)$。导数 Hölder 连续，故对 $t>0$ 积分得
+$f(x-\sigma t)\le f(x)-pt+t^{\alpha+1}/(\alpha+1)$。
+取 $t=p^{1/\alpha}$，左侧严格正，整理即证。
+\par\noindent\textbf{独立复核补注} 对 $f'(x)\ne0$，Hölder 条件使导数连续，从而积分 Taylor 余项绝对值不超过 $t^{\alpha+1}/(\alpha+1)$；取 $t=p^{1/\alpha}$ 后余项与线性项之差恰为 $-\alpha p^{(\alpha+1)/\alpha}/(\alpha+1)$。
+\exercise{综合3-31}{208}
+$f\in C^2[0,1],f(0)f(1)\ge0$，证 $\int_0^1|f'|\le2\int_0^1|f|+\int_0^1|f''|$。
+\sol 记 $m=f(1)-f(0)=\int f'$。由 $|f'(x)-m|\le\int_0^1|f'(x)-f'(y)|dy$，再积分及换序，得
+$\int|f'-m|\le\int_0^1 2t(1-t)|f''(t)|dt\le\frac12\int|f''|$。
+端点同号给 $|m|\le|f(0)+f(1)|$。由梯形误差恒等式
+$f(0)+f(1)=2\int f+\int_0^1t(1-t)f''(t)dt$，
+故 $|m|\le2\int|f|+\frac14\int|f''|$。相加得更强的 $3/4$ 系数界。
+\par\noindent\textbf{独立复核补注} 双积分中每个固定 $t$ 被 $s<t<u$ 或 $u<t<s$ 覆盖的矩形面积为 $2t(1-t)$；结合 $t(1-t)\le1/4$ 得到总系数 $1/2+1/4=3/4$。
+\exercise{综合3-32}{208}
+正整数 $n$，证 $\frac23n\sqrt n<\sum_{k=1}^n\sqrt k<\frac{4n+3}6\sqrt n$。
+\sol $\sqrt x$ 严格递增，右端点和严格大于 $\int_0^n\sqrt x\,dx=2n\sqrt n/3$。又严格凹性使每单位段梯形面积严格小于实际积分，故 $\sum_{k=1}^n\sqrt k-\sqrt n/2<2n\sqrt n/3$，即上界。
+\exercise{综合3-33}{208}
+证明 $e^x=\sum_{k=0}^nx^k/k!+(1/n!)\int_0^xe^t(x-t)^n dt$，并证：(1) $0\le x\le n$ 时截断和大于 $e^x/2$；(2) 存在 $\xi\in(50,100)$ 使 $\int_0^\xi e^{-x}\sum_{k=0}^{100}x^k/k!\,dx=50$。
+\sol 积分余项公式由对余项分部积分逐阶递推得到，初始 $e^x=1+\int_0^xe^t dt$，有向积分对负 $x$ 也成立。(1) 对 $n\ge1$，例综合3-16已证明 $P_n(n)>1/2$（其证明对 $n=1$ 同样有效），其中 $P_n=e^{-x}\sum_{k=0}^nx^k/k!$。由于 $P_n$ 非增，结论成立。$n=0$ 仅 $x=0$，显然。(2) 用 $n=100$ 的综合3-16，积分在50处严格小于50，在100处严格大于50；介值定理及正被积式给唯一 $\xi$。
+\par\noindent\textbf{独立复核补注} 积分余项公式在 $x<0$ 仍是有向积分；第(1)问只涉及 $x\ge0$，可利用综合3-16 的正密度比较，而不使用余项绝对值粗估来断言 $P_n(n)>1/2$。
+\exercise{综合3-34}{208}
+$f$ 为 $[0,1]$ 非负连续上凸（凹）函数，$f(0)=1$，证 $\int_0^1xf(x)dx\le\frac23(\int_0^1 f)^2$。
+\sol 记 $A=\int f$，$L(x)=1+2(A-1)x$，则 $\int(f-L)=0$。凹函数 $q=f-L$ 满足 $q(0)=0$，故 $q(x)/x$ 于 $x>0$ 非增。如果 $q$ 不恒零，则其正值在负值左侧，可取分界 $c$ 使 $(x-c)q(x)\le0$，故 $\int xq=\int(x-c)q\le0$；恒零时亦成立。因此
+$\int xf\le\int xL=(4A-1)/6\le 2A^2/3$，
+最后差为 $(2A-1)^2/6\ge0$。等号由 $f(x)=1-x$ 实现。
+\par\noindent\textbf{独立复核补注} 若取等，最后平方差迫使 $A=1/2$，于是 $L(x)=1-x$。若 $q=f-L$ 非恒零，正负值各在某开区间出现，$\int(x-c)q<0$，故不能取等；唯一等号函数为 $f=1-x$。
+\exercise{综合3-35}{208}
+$p$ 为 $[a,b]$ 上连续概率密度，证微分熵 $H=-\int_a^b p\ln p$ 最大值为 $\ln(b-a)$，当且仅当 $p=1/(b-a)$ 取得。
+\sol $a<b$，按连续延拓约定 $0\ln0=0$。令 $u=(b-a)p$，则 $\int u=b-a$。对 $u\ge0$ 有 $u\ln u-u+1\ge0$，等号仅 $u=1$（由凸性，零点延拓为1）。积分除以 $b-a$ 得 $\int p\ln((b-a)p)\ge0$，即 $H\le\ln(b-a)$。连续非负差积分为零迫使 $u\equiv1$。
+\par\noindent\textbf{独立复核补注} 当密度允许在某处为0，$u\ln u$ 按极限0延拓，且 $u\ln u-u+1$ 在0取1，仍非负；因此等号条件不遗漏含零点的密度。
+\exercise{综合3-36}{208}
+边界由有限条线段组成、面积至少 $\pi/4$ 的平面凸区域，证其中有一对相距1的点。
+\sol 设闭包凸多边形直径为 $d$，周长 $P$，面积 $A$。Cauchy 周长公式 $P=\int_0^\pi w(\theta)d\theta$，其中 $w$ 是投影宽度，且 $w\le d$。对凸多边形，该公式可直接由各边在方向 $\theta$ 上投影绝对值之和为 $2w(\theta)$ 并积分得出。因此 $P\le\pi d$。由平面等周不等式 $4\pi A\le P^2$，且等号仅圆盘，而非退化有限边多边形不是圆盘，故严格 $A<\pi d^2/4$。结合题设得 $d>1$。即使区域取开集，仍可选两个内部点距离大于1；凸性使连接线段在区域内，沿线段取距首点1的点即可。此证明调用经典等周定理（含等号判定）。
+\par\noindent\textbf{独立复核补注} 投影公式中每条边长度 $l_j$ 对方向 $\theta$ 的投影绝对值为 $l_j|\cos(\theta-\theta_j)|$，在 $[0,\pi]$ 的积分为 $2l_j$，与边界投影总变差 $2w(\theta)$ 相合。严格不等号来自等周定理的圆盘唯一性。
+\exercise{综合3-37}{208}
+利用题给 Liouville 结论证明 $\int e^{-x^2}dx$ 非初等函数。
+\sol 若为初等函数，按题给结论存在有理函数 $h$ 使原函数为 $he^{-x^2}$（加常数），故 $h'-2xh=1$。视为复有理函数恒等式。若 $h$ 在有限复点有 $m\ge1$ 阶极点，$h'$ 有 $m+1$ 阶极点，而 $2xh$ 阶数至多 $m$，不能抵消，矛盾。故 $h$ 无有限复极点，只能为多项式。若非零且次数 $d\ge0$，$-2xh$ 的次数 $d+1$ 严格高于 $h'$，不可能等于常数1；零多项式亦不满足。故非初等可积。
+\par\noindent\textbf{独立复核补注} 如果实有理函数只在实轴上给出该微分恒等式，通分后得到多项式恒等式，因而可延伸到复变量并检验全部有限复极点；这排除了分母无实根但有复根的可能。
+\exercise{综合3-38}{208--209}
+$f>0$ 连续，$y=f(x)$ 与 $x=0,x=a,y=0$ 围成区域的形心横坐标为 $g(a)$，$g$ 可微。证明 $f(x)=Ag'(x)(x-g(x))^{-2}\exp(\int dx/(x-g(x)))$，其中 $A>0$。
+\sol 须将形心关系理解为对所有截断端点 $a>0$ 成立，而非仅某固定 $a$。设 $S(x)=\int_0^xf$，$M(x)=\int_0^xtf(t)dt$，则 $g=M/S$，且 $0<g(x)<x$ 于 $x>0$。商法则给 $g'=f(x)(x-g)/S>0$，从而
+$S'/S=g'/(x-g)=1/(x-g)-(\ln(x-g))'$。
+积分得 $S=A\exp(\int dx/(x-g))/(x-g)$，再用 $f=g'S/(x-g)$ 即证。积分常数吸收到正的 $A$，公式在 $x>0$ 有效，零端由原连续性解释。
+\par\noindent\textbf{独立复核补注} 以固定 $x_0>0$ 为积分基点可写成 $f(x)=A g'(x)(x-g(x))^{-2}\exp(\int_{x_0}^x dt/(t-g(t)))$，$A>0$；形心数据只能确定密度的整体正倍数。
+\exercise{综合3-39}{209}
+(1) $f\in C[0,\pi]$ 且 $\int f\cos\theta=\int f\sin\theta=0$，证内点至少两个不同零点。(2) 证明有界凸开平面区域的形心至少平分三条不同的弦。
+\sol (1) 若无内点变号，$\sin\theta>0$ 使后一积分非零，除非 $f$ 恒零。若至多一个内点零且在 $c$ 变号，则 $f(\theta)\sin(\theta-c)$ 恒同号且不恒零，积分非零；但 $\sin(\theta-c)=\sin\theta\cos c-\cos\theta\sin c$，积分为零，矛盾。
+(2) 将形心置于原点。非空有界凸开区域的形心在内部：若不在内部，分离或支撑直线使某非零线性函数在区域内严格同号，其面积平均不可能为零。记射线至边界距离为 $r(\theta)>0$，它连续且 $2\pi$ 周期（凸体含原点邻域，径向函数为 Minkowski 泛函的倒数）。极坐标形心条件给 $\int_0^{2\pi}r^3\cos\theta=\int_0^{2\pi}r^3\sin\theta=0$。令 $F(\theta)=r(\theta)^3-r(\theta+\pi)^3$，反周期性给 $F(\theta+\pi)=-F(\theta)$，且在任意长度 $\pi$ 的区间两三角矩均为零。由连续性与反周期性至少有一零 $\theta_0$。再在 $(\theta_0,\theta_0+\pi)$ 平移应用(1)，得两个不同内点零，与 $\theta_0$ 对应三条方向模 $\pi$ 互异的弦。$F=0$ 等价于两端径向距离相等，故均被形心平分。开区域的弦按其边界端点理解。
+\par\noindent\textbf{独立复核补注} 两矩条件的平移合法是因为 $F(\theta)\cos\theta$ 与 $F(\theta)\sin\theta$ 均为 $\pi$ 周期函数；平移后的 $\cos,\sin$ 是原二者的线性组合。故选零点为新起点不会破坏两个零矩条件。
+\exercise{综合3-40}{209}
+点 $A$ 在半径 $a$ 的圆内，距圆心 $b<a$，从 $A$ 向圆的各切线作垂线，求垂足轨迹围成面积。
+\sol 取圆心为坐标原点、$A=(b,0)$。圆的单位外法线 $n=(\cos\theta,\sin\theta)$ 对应切线 $X\cdot n=a$，垂足 $P=A+(a-b\cos\theta)n$。以 $A$ 为极点，极径 $a-b\cos\theta>0$，轨迹无自交，面积
+$S=\frac12\int_0^{2\pi}(a-b\cos\theta)^2d\theta=\pi a^2+\pi b^2/2$。
+\exercise{综合3-41}{209}
+证明内切于正方形的所有椭圆中，圆的周长最长。
+\sol 正方形半边长记 $a>0$，取中心为原点。任一非退化椭圆写为 $c+B u$（$|u|\le1$，$B$ 可逆）。与四边均相切意味着两个坐标方向极值分别为 $\pm a$，故 $c=0$，矩阵 $BB^{\mathsf T}$ 两对角元均为 $a^2$。若半轴为 $p,q>0$，则 $p^2+q^2=\operatorname{tr}(BB^{\mathsf T})=2a^2$。周长为 $\int_0^{2\pi}\sqrt{p^2\sin^2t+q^2\cos^2t}\,dt$，Cauchy--Schwarz 给其平方至多 $2\pi\cdot\pi(p^2+q^2)=4\pi^2a^2$。等号仅根号内恒定，即 $p=q=a$，因此圆唯一最长。
+\par\noindent\textbf{独立复核补注} 矩阵 $BB^{\mathsf T}$ 的特征值为 $p^2,q^2$，其两个对角元之和由正方形四边的支撑距离固定；等号迫使两个特征值相等，因而椭圆确为以正方形中心为圆心的内切圆。
+\exercise{综合3-42}{209}
+立体物体两底在 $z=\pm h/2$，水平截面积 $A(z)=a_0z^3+a_1z^2+a_2z+a_3$，证 $V=h(B_1+B_2+4M)/6$，其中 $B_1,B_2$ 为底面积，$M=A(0)$。
+\sol $h>0$，由截面积积分 $V=a_1h^3/12+a_3h$（奇次项在对称区间抵消）。$B_1+B_2=a_1h^2/2+2a_3$，$M=a_3$，代入即证。这是三次以下多项式的精确 Simpson 公式。圆锥及球的截面积为二次式，故相应体积公式包含于此。
+\exercise{综合3-43}{209}
+均匀细杆长 $l$，线密度 $\mu$，质量 $m$ 的质点位于杆的中垂线上，距杆 $a$，移动至距离 $b>a>0$，求克服引力所做的功。
+\sol 取杆坐标 $t\in[-l/2,l/2]$，垂直距离 $s>0$。轴向力抵消，垂直吸引力大小
+$F(s)=Gm\mu\int_{-l/2}^{l/2}s(t^2+s^2)^{-3/2}dt=Gm\mu l/[s\sqrt{s^2+l^2/4}]$。
+准静态外力功为 $\int_a^b F(s)ds$。令 $L=l/2$，因 $(\operatorname{arsinh}(L/s))'=-L/[s\sqrt{s^2+L^2}]$，得
+$W=2Gm\mu[\operatorname{arsinh}(l/(2a))-\operatorname{arsinh}(l/(2b))]$。
+归一化引力常数时取 $G=1$。
+\exercise{综合3-44}{209}
+计算 (1) $\int_0^\infty(x-x^3/2+x^5/(2\cdot4)-\cdots)(1+x^2/2^2+x^4/(2^2\cdot4^2)+\cdots)dx$；
+(2) $\int_0^1\arctan x/(x\sqrt{1-x^2})dx$。
+\sol (1) 两级数对所有有限 $x$ 绝对收敛，第一因子为 $xe^{-x^2/2}$，第二为 $\sum_{k\ge0}x^{2k}/(4^k(k!)^2)$。乘后各展开项非负，可由单调收敛逐项积分；置 $u=x^2/2$ 得
+$\int_0^\infty x^{2k+1}e^{-x^2/2}dx=2^kk!$。故总值 $\sum_{k\ge0}1/(2^kk!)=e^{1/2}$，同时证明收敛。不可先把交错第一因子按无穷端积分逐项处理。
+(2) $\arctan x/x=\int_0^1(1+t^2x^2)^{-1}dt$，非负且受1控制，故可换序。置 $x=\sin\theta$，再置 $v=\tan\theta$，内积分为 $\int_0^\infty dv/[1+(1+t^2)v^2]=\pi/(2\sqrt{1+t^2})$。再对 $t$ 积分得 $\frac\pi2\ln(1+\sqrt2)$。
+\par\noindent\textbf{独立复核补注} 第一问将第一因子先求和为正函数，随后才对第二因子的非负项积分，避免交错级数在无穷区间的非法交换。第二问的内层积分由 $x=\sin\theta$ 消去端点根号奇性，且参数区间紧，换序时可用 $\pi/2$ 的统一积分界。
+\exercise{综合3-45}{209}
+讨论 $\int_0^\infty x/(1+x^\alpha\sin^2x)dx$ 的收敛性（$\alpha\in\mathbb R$）。
+\sol 零端被积式不超过 $x$，恒可积。若 $\alpha\le0$，$x\ge1$ 时分母至多2，发散。若 $\alpha>0$，在 $[k\pi,(k+1)\pi]$（$k\ge1$）有 $x\asymp k,x^\alpha\asymp k^\alpha$，比较常数与 $k$ 无关。于是该段积分与
+$k\int_0^\pi dt/(1+k^\alpha\sin^2t)=\pi k/\sqrt{1+k^\alpha}$
+上下相差固定正因子；等式由对称性和 $u=\tan t$ 换元给出。故段积分与 $k^{1-\alpha/2}$ 同阶，正项级数判别表明恰在 $\alpha>4$ 时收敛，临界 $\alpha=4$ 发散。
+\par\noindent\textbf{独立复核补注} 对 $k\ge1$ 有 $k\pi\le x\le2k\pi$，所以 $x^\alpha/k^\alpha$ 的上下界只依赖 $\alpha$；正项段积分比较常数不随 $k$ 变化。临界 $\alpha=4$ 对应调和级数，必须判为发散。
+\exercise{综合3-46}{209}
+证明 $\int_1^\infty\sin x\sin x^2 dx$ 收敛。
+\sol 积化和差得 $\frac12[\cos(x^2-x)-\cos(x^2+x)]$。对相位 $\phi=x^2\pm x$，$x\ge1$ 时 $\phi'\ge x$，且 $\phi''=2$。在有限区间分部积分
+$\int_1^R\cos\phi\,dx=[\sin\phi/\phi']_1^R+\int_1^R\sin\phi\,\phi''/(\phi')^2 dx$。
+边界在无穷端趋0，剩余积分绝对收敛，故两原积分均收敛。
+\par\noindent\textbf{独立复核补注} 两相位均满足 $\phi'\ge x$，所以从任意 $R\ge1$ 起的尾积分绝对值（指积分值的绝对值，而非绝对积分）不超过 $1/R+2/R=3/R$，明确给出 Cauchy 收敛控制。
+\exercise{综合3-47}{209}
+$y_1(x)=(-1)^{n+1}/[3(n+1)^2]$（$n\pi\le x<(n+1)\pi$，$n=0,1,\ldots$），$y_2$ 为 $y''+2y'-y=e^{-x}\sin x$、$y(0)=0,y'(0)=-1/3$ 的解。求 $\int_0^\infty\min(y_1,y_2)dx$。
+\sol 置 $y=e^{-x}v$ 得 $v''-2v=\sin x$，初值唯一确定 $v=-\sin x/3$，故 $y_2=-e^{-x}\sin x/3$。对 $x$ 在第 $n$ 段，$e^{-x}|\sin x|\le e^{-n\pi}\le1/(n+1)^2$，末式由 $2\ln(n+1)\le2n\le n\pi$ 得出。两函数符号相同，偶数 $n$ 时较小者为 $y_1$，奇数时为 $y_2$。各段绝对积分总和有限。故
+\[
+ I=-\frac\pi3\sum_{k=0}^\infty\frac1{(2k+1)^2}
+ +\frac{1+e^{-\pi}}6\sum_{k=0}^\infty e^{-(2k+1)\pi}
+ =-\frac{\pi^3}{24}+\frac1{6(e^\pi-1)}.
+\]
+这里用 Basel 级数及几何级数；分段端点不影响积分。
+\par\noindent\textbf{独立复核补注} 比较时 $n=0$ 的界 $e^{-n\pi}\le(n+1)^{-2}$ 也成立；偶数段两函数非正，绝对值较大的 $y_1$ 更小；奇数段两函数非负，绝对值较小的 $y_2$ 更小。由奇数平方倒数和 $\pi^2/8$ 得第一项 $-\pi^3/24$。
+\exercise{综合3-48}{209}
+$\varphi:(0,\infty)\to(0,\infty)$ 连续严格递减，$\varphi(0^+)=+\infty$，且 $\int_0^\infty\varphi=\int_0^\infty\varphi^{-1}=a<\infty$。证 $\int\varphi^2+\int(\varphi^{-1})^2\ge a^{3/2}/2$。
+\sol 正性给 $a>0$，有限积分与单调性迫使 $\varphi(\infty)=0$，故逆函数在正半轴定义。设 $D=\{(x,y):x>0,0<y<\varphi(x)\}$，面积为 $a$，由非负积分换序，
+$\int\varphi^2+\int(\varphi^{-1})^2=2\iint_D(x+y)dxdy$（允许正无穷）。令 $s=\sqrt a$，三角形 $x,y>0,x+y<s$ 面积为 $a/2$，故 $D$ 中满足 $x+y\ge s$ 的部分面积至少 $a/2$。因此左侧至少 $2s(a/2)=a^{3/2}$，更强于所求。不依赖平方积分预先收敛。
+\par\noindent\textbf{独立复核补注} 还可用同面积三角形 $T=\{x,y>0:x+y<\sqrt{2a}\}$ 得更强界：$\iint_D(x+y)\ge\iint_T(x+y)=(2a)^{3/2}/3$。若 $\iint_D(x+y)=+\infty$，所求立即成立；以下仅考虑该积分有限的情形。由于 $|D|=|T|=a$，有 $\iint(\mathbf1_D-\mathbf1_T)=0$，且 $(x+y-\sqrt{2a})(\mathbf1_D-\mathbf1_T)\ge0$。此时所有参与相减的积分均有限，积分该非负式即得所列比较。故左侧至少 $4\sqrt2\,a^{3/2}/3$，允许左侧为正无穷。
+\exercise{综合3-49}{209}
+$f(x)=\int_0^x(1-\lfloor u\rfloor/u)du$，$p>0$，讨论 $\int_1^\infty e^{f(x)}x^{-p}\cos(x^2-x^{-2})dx$ 的敛散性。
+\sol 零端被积函数 $1-\lfloor u\rfloor/u$ 在 $(0,1)$ 等于1。对整数 $k\ge1$，
+$\int_k^{k+1}\{u\}/u\,du=\int_0^1 t/(k+t)dt=1/(2k)+O(k^{-2})$，
+且末段贡献 $O(1/k)$。由 $H_k-\ln k$ 收敛（可用积分比较与单调性）及误差级数绝对收敛，得 $f(x)=\frac12\ln x+C+o(1)$。令 $A=e^{f(x)}x^{-p}$、$\phi=x^2-x^{-2}$，则 $A\asymp x^{1/2-p}$，且在各整数之间 $|A'|\le(1+p)A/x$。$A$ 局部绝对连续（原被积式局部有界），$\phi'\asymp x,\phi''=O(1)$ 于 $x\ge1$。故 $A/\phi'\to0$ 且 $(A/\phi')'=O(x^{-3/2-p})$ 几乎处处可积。分部积分证明原积分对所有 $p>0$ 收敛。
+绝对收敛方面，置 $v=\phi(x)$，$\phi$ 严格增且 $v\asymp x^2$ 于充分大 $x$。变换后的正被积式与 $v^{-1/4-p/2}|\cos v|$ 同阶；在每个完整周期上积分与相应幂次同阶，故恰在 $1/4+p/2>1$，即 $p>3/2$ 时绝对收敛；$0<p\le3/2$ 为条件收敛。
+
+\par\noindent\textbf{独立复核补注} 分段渐近的误差由 $|\int_0^1[t/(k+t)-t/k]dt|\le1/(3k^2)$ 控制，绝对可和；$A/\phi'$ 在整数点连续，故分段分部积分的内部边界相消。绝对收敛的临界 $p=3/2$ 对应 $\int|\cos v|/v\,dv$，按周期比较调和级数发散。

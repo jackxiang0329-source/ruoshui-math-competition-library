@@ -1,0 +1,936 @@
+% SOURCE-PART chapter09-9.1-examples-01-20.tex 77cc1345bb565164ed75dbe0bdd0095738eb16c9
+% 原书印刷457--468页（PDF464--475），按原编号重述题面及独立解析。
+\chapter{线性代数}
+\section{行列式与矩阵}
+\paragraph{编校说明} 本节采用实矩阵（单位根题在复数域）。记 $A^*=\operatorname{adj}A$ 为伴随矩阵，并非共轭转置；复矩阵的共轭转置另记 $A^{\mathrm H}$。
+\ex{1}{457}
+$D=\begin{vmatrix}a_1&a_2&a_3&a_4\\2&2&1&1\\2&3&4&5\\1&1&2&2\end{vmatrix}=9$，$A_{ij}$ 为代数余子式，求 $A_{21}+A_{22}$。
+\sol 记 $s=A_{21}+A_{22},t=A_{23}+A_{24}$。第二行展开给 $2s+t=9$；将第二行换为第四行（余子式不变），所得行列式为0，故 $s+2t=0$。解得 $s=6,t=-3$。原书方法1任意选取首行参数，必须先证明所求量在约束下唯一，单独使用该方法不充分。
+\par\noindent\textbf{独立复核补注} 换行后的余子式仅由其余三行决定，因此第二次展开使用同一个余子式向量；两方程的系数行列式为3，所求量唯一。
+\ex{2}{457--458}
+求 $n$ 阶矩阵 $M$ 的行列式，其中 $M_{ij}=j-i+1$（$i\le j$），$M_{ij}=x$（$i>j$）。
+\sol 依次对 $i=1,\ldots,n-1$ 作 $R_i\leftarrow R_i-R_{i+1}$，前 $n-1$ 行变为对角元 $1-x$、其右全1、左全0，末行 $(x,\ldots,x,1)$。将末行拆成 $(0,\ldots,0,1-x)$ 与 $(x,\ldots,x)$。第一部分为 $(1-x)^n$；第二部分作 $C_j\leftarrow C_j-C_n$（$j<n$），沿末行展开得 $x(-x)^{n-1}$。故 $D=(1-x)^n+(-1)^{n-1}x^n$，任意 $x$ 均成立，包括 $x=1$。
+\par\noindent\textbf{独立复核补注} 第二部分作列差后，左上 $(n-1)$ 阶块为下三角且对角均为 $-x$，末行前 $n-1$ 元为0；故第二部分的符号确为 $x(-x)^{n-1}$。$n=1$ 也给1。
+\ex{3}{458--459}
+求 $D_n=\det\begin{pmatrix}\lambda&a\mathbf1^T\\b\mathbf1&(c-\beta)I_{n-1}+\beta\mathbf1\mathbf1^T\end{pmatrix}$（$c\ne\beta$），$\mathbf1$ 为 $n-1$ 维全1向量。
+\sol $n=1$ 时 $D_1=\lambda$。$n\ge2$ 时，子空间 $\{(0,v):\mathbf1^Tv=0\}$ 上矩阵作用为标量 $c-\beta$，维数 $n-2$；在 $(1,0),(0,\mathbf1)$ 张成的补空间上，表示矩阵为 $\begin{pmatrix}\lambda&(n-1)a\\b&c+(n-2)\beta\end{pmatrix}$。故 $D_n=(c-\beta)^{n-2}[\lambda(c+(n-2)\beta)-(n-1)ab]$。两空间直和且均不变，因而可以直接取行列式；实数域或复数域均可。
+\par\noindent\textbf{独立复核补注} 全1向量与零和子空间直和所用条件是 $n-1\ne0$ 于底域中（实、复域自动满足）；$n=2$ 时零和子空间为零维，公式仍成立。
+\ex{4}{459--460}
+求主对角为 $a$、上邻对角为 $b$、下邻对角为 $c$ 的三对角行列式 $D_n$。
+\sol 沿首行展开给 $D_n=aD_{n-1}-bcD_{n-2}$，$D_0=1,D_1=a$。令 $\alpha,\beta$ 为 $t^2-at+bc=0$ 的根（允许复根）。$\sum_{j=0}^n\alpha^{n-j}\beta^j$ 满足递推及初值，故它即 $D_n$。异根时为 $(\alpha^{n+1}-\beta^{n+1})/(\alpha-\beta)$，重根时为 $(n+1)(a/2)^n$。有限和形式还避免了零根除法问题。
+\par\noindent\textbf{独立复核补注} 令 $T_n=\sum_{j=0}^n\alpha^{n-j}\beta^j$，则 $T_n-(\alpha+\beta)T_{n-1}+\alpha\beta T_{n-2}=0$，即使某根为0也不需除法；$D_0=1$ 单独约定。
+\ex{5}{460}
+$1-a_ib_j\ne0$，求 $D=\det[(1-a_i^nb_j^n)/(1-a_ib_j)]_{i,j=1}^n$。
+\sol 有限几何和为 $\sum_{k=0}^{n-1}a_i^kb_j^k$（原书分析中的上限 $n$ 应为 $n-1$）。设 $V(a)_{i,k+1}=a_i^k$，同样定义 $V(b)$，则矩阵为 $V(a)V(b)^T$。由 Vandermonde 行列式公式，$D=\prod_{1\le i<j\le n}(a_j-a_i)(b_j-b_i)$。不需各组参数互异；重复参数时结果自然为0。若某 $a_ib_j=1$，原分式无定义，但以有限和延拓后公式仍成立。
+\par\noindent\textbf{独立复核补注} 矩阵分解中的两个 Vandermonde 矩阵均按升幂列排列，转置不改变行列式；因此两个差积均取 $j>i$ 的同一方向。
+\ex{6}{460--461}
+$\omega\ne1,\omega^5=1$，$M=(\omega^{ij})_{i=1,\ldots,4;\,j=0,\ldots,3}$，求 $|\det M|$。
+\sol 因5为素数，$\omega$ 的阶为5，且 $|\omega|=1$。矩阵 $MM^{\mathrm H}$ 的对角元为4，非对角元为 $-\omega^{4(i-k)}$。令 $v_i=\omega^{4i}$，则 $MM^{\mathrm H}=5I-vv^{\mathrm H}$，其中 $v^{\mathrm H}v=4$。特征值为1与三个5，故 $|\det M|^2=\det(MM^{\mathrm H})=125$，答案 $5\sqrt5$。复数行列式不能一般用 $\sqrt{D^2}$ 代表模，本证采用共轭转置。
+\par\noindent\textbf{独立复核补注} 对 $i\ne k$，五项单位根和为0，删去 $j=4$ 项即得负的外积元。$vv^{\mathrm H}$ 在 $\mathbb Cv$ 上特征值4，在其正交补为0，故 Gram 行列式为125。
+\ex{7}{461}
+$A,B,C,D$ 均为 $n$ 阶方阵，$AC=CA$，证 $\det\begin{pmatrix}A&B\\C&D\end{pmatrix}=\det(AD-CB)$。
+\sol 若 $A$ 可逆，左乘行列式为1的块下三角矩阵 $\begin{pmatrix}I&0\\-CA^{-1}&I\end{pmatrix}$，得 $\det A\det(D-CA^{-1}B)=\det(AD-CB)$，其中用 $ACA^{-1}=C$。一般令 $A_\lambda=A+\lambda I$，它仍与 $C$ 交换；除有限个 $\lambda$ 外可逆（其行列式是首一 $n$ 次多项式）。两侧为关于 $\lambda$ 的多项式，在无穷多个点相等，故恒等，令 $\lambda=0$ 即证。
+\par\noindent\textbf{独立复核补注} 消元后 $\det A\det(D-CA^{-1}B)=\det[A(D-CA^{-1}B)]$，交换条件用于 $ACA^{-1}=C$；奇异情形用多项式恒等式，不需要连续选择逆矩阵。
+\ex{8}{461--462}
+$A^*=\begin{pmatrix}1&0&3\\0&16&0\\0&0&1\end{pmatrix}$，$\det A>0$，$ABA^{-1}=BA^{-1}+3I$，求 $B$。
+\sol $\det A^*=(\det A)^2=16$，故 $\det A=4,A^{-1}=A^*/4$。等式右乘 $A$ 后左乘 $A^{-1}$，得 $(I-A^{-1})B=3I$。该系数矩阵的对角元 $3/4,-3,3/4$ 均非零，所以唯一解
+$B=12(4I-A^*)^{-1}=\begin{pmatrix}4&0&4\\0&-1&0\\0&0&4\end{pmatrix}$。
+反代 $(I-A^{-1})B=3I$ 即验证原式。
+\par\noindent\textbf{独立复核补注} 三阶伴随矩阵行列式为16，正行列式假设排除了 $-4$；由 $4I-A^*$ 的对角 $3,-12,3$ 可逆，且直接乘所给 $B$ 得 $(4I-A^*)B=12I$。
+\ex{9}{462}
+$A$ 可逆且 $ABA^*=2BA^{-1}+I$，判断：(1) $AB=BA$；(2) $B$ 与 $A^*$ 等价；(3) $B$ 与 $A$ 相似。
+\sol 设 $d=\det A\ne0$，右乘 $A$ 得 $(dA-2I)B=A$。因右侧可逆，两个因子皆可逆。于是 $B=(dA-2I)^{-1}A$，其与 $A$ 交换；且 $B,A^*$ 都满秩，故等价。(3) 不一定，任取 $A=I_n,B=-I_n$，原式两侧皆为 $-I_n$，但特征值不同，不相似（实数域）。
+\par\noindent\textbf{独立复核补注} 由 $(dA-2I)B=A$ 得两因子行列式均非零；$dA-2I$ 及其逆与 $A$ 交换。反例 $A=I,B=-I$ 在实域特征多项式分别为 $(t-1)^n,(t+1)^n$。
+\paragraph{评注} 若 $AB=\alpha B+\beta A,\alpha\beta\ne0$，则 $(A-\alpha I)(B-\beta I)=\alpha\beta I$，故两因子可逆、相互交换。又 $B=\beta(A-\alpha I)^{-1}A$，$A=\alpha(B-\beta I)^{-1}B$，故每个特征向量也是另一矩阵的特征向量。原书伴随矩阵秩的第一种情形应以 $\operatorname{rank}A=n$ 为条件，而非以待求的 $\operatorname{rank}A^*=n$ 为条件。
+\ex{10}{462--463}
+$A,B$ 为实方阵，$AB=(B-A^*)A$；证 (1) $\det A=0$；(2) 若 $a_{ij}+A_{ij}=0$ 对所有 $i,j$ 成立，则 $A=0$。
+\sol 由 $A^*A=(\det A)I$ 得 $AB-BA=-(\det A)I$（原书符号误为正）。取迹，利用 $\operatorname{tr}(AB)=\operatorname{tr}(BA)$ 得 $-n\det A=0$。第二问按第 $i$ 行展开得 $0=\sum_ja_{ij}A_{ij}=-\sum_ja_{ij}^2$，实数平方非负，故全行均零，逐行即证。
+\par\noindent\textbf{独立复核补注} 第二问逐行使用 $\det A=\sum_j a_{ij}A_{ij}=0$，并代入 $A_{ij}=-a_{ij}$。平方非负性是实数假设的关键，不能直接推广到复数。
+\ex{11}{463}
+证明实方阵 $A$ 对称当且仅当 $A^2=A^TA$。
+\sol 必要性直接。充分性：对等式取迹，$\operatorname{tr}A^2=\operatorname{tr}A^TA$。于是 Frobenius 范数平方
+$\|A-A^T\|_F^2=2\operatorname{tr}(A^TA)-2\operatorname{tr}(A^2)=0$，
+故 $A=A^T$。实数条件保证平方和为0推出各项为0；复数域用普通转置时不能照搬。
+\par\noindent\textbf{独立复核补注} 展开 $\operatorname{tr}[(A-A^T)^T(A-A^T)]$，两个平方项各为 $\operatorname{tr}(A^TA)$，两个交叉项各为 $\operatorname{tr}(A^2)$，故范数恒等式成立。
+\ex{12}{463--464}
+$I-BA$ 可逆，证明 $I-AB$ 可逆并求逆。
+\sol 令 $X=(I-BA)^{-1}$，直接计算 $(I-AB)(I+AXB)=I-AB+A(I-BA)XB=I$。有限阶方阵有右逆即有逆，故 $(I-AB)^{-1}=I+A(I-BA)^{-1}B$。交换 $A,B$ 即得逆向可逆性。原书分析中的形式几何级数未必实际收敛（如 $A=B=2I$），本证明不需谱半径条件；相容的矩形 $A,B$ 也适用，单位矩阵尺寸相应改变。
+\par\noindent\textbf{独立复核补注} 若 $A$ 为 $m\times n$、$B$ 为 $n\times m$，则 $X$ 为 $n$ 阶矩阵而 $I+AXB$ 为 $m$ 阶；乘法验算依然成立，不依赖方阵同阶。
+\ex{13}{464}
+原题给出 $A$ 为 $4\times2$，$B$ 为 $2\times4$，且 $AB=\begin{pmatrix}I_2&I_2\\-I_2&-2I_2\end{pmatrix}$，求 $BA$。
+\sol 题设矛盾：对所给块矩阵作第二块行加第一块行，得到 $\begin{pmatrix}I_2&I_2\\0&-I_2\end{pmatrix}$，行列式为1，秩为4；但 $\operatorname{rank}(AB)\le\min(\operatorname{rank}A,\operatorname{rank}B)\le2$。故不存在这样的 $A,B$，不能给出实际的 $BA$。原书只取两块对角等式推出 $BA=-I_2$，却未检查两个非对角块是否相容；若原题右下块改为 $-I_2$，则相容且 $BA=0$，此仅为一种可能修订，并非原题答案。
+\par\noindent\textbf{独立复核补注} 所给 $4\times4$ 块矩阵的 Schur 补为 $-I_2$，故秩4与乘积最大秩2直接矛盾。假设性修订 $-I_2$ 可取 $A=(I_2,-I_2)^T$（按块纵排）、$B=(I_2,I_2)$，此时 $BA=0$；不能据此更改原题。
+\ex{14}{464--465}
+$A$ 为 $m\times n$ 矩阵，秩 $r$，证明 (1) 存在秩均为 $r$ 的 $m\times r$ 与 $r\times n$ 矩阵 $B,C$ 使 $A=BC$；(2) $A$ 为 $r$ 个秩1矩阵之和。
+\sol 选 $A$ 的 $r$ 个线性无关列组成 $B$，每列在其列空间基下的坐标组成 $C$，故 $A=BC$ 且 $C$ 含 $I_r$ 子矩阵，秩为 $r$。写 $B=(b_1,\ldots,b_r)$、$C$ 的行为 $c_i^T$，则 $A=\sum_{i=1}^r b_ic_i^T$。满列、满行秩保证每个向量非零，每项恰秩1。$r=0$ 时采用空矩阵乘积及空和约定，结果为零矩阵。
+\par\noindent\textbf{独立复核补注} 选取的基列在坐标矩阵中对应标准基，故 $C$ 满行秩；每个外积的两个因子均非零。秩不等式还说明少于 $r$ 个秩1项不可能表示 $A$。
+\ex{15}{465}
+$A=\begin{pmatrix}2&-1&3\\a&1&b\\4&c&6\end{pmatrix}$，$BA=0$ 且三阶 $B$ 的秩大于1，求 $A^n$。
+\sol $\operatorname{im}A\subseteq\ker B$ 给 $1\le\operatorname{rank}A\le1$。由行成比例得 $a=-2,b=-3,c=-2$，$A=uv^T$，$u=(1,-1,2)^T,v=(2,-1,3)^T$。$v^Tu=9$，故归纳 $A^n=9^{n-1}uv^T=9^{n-1}A$（$n\ge1$），$A^0=I_3$。秩2的 $B$ 可取任意核为 $\mathbb Ru$ 的线性映射，故条件相容。
+\par\noindent\textbf{独立复核补注} 固定第一行非零使秩至少1，而 $\dim\ker B\le1$ 给秩上界；故每行倍数唯一由首、末列确定。外积内积 $2+1+6=9$ 核对幂次。
+\ex{16}{465--466}
+$n$ 阶实矩阵主对角元为0，其余元严格为正，求秩的最小值。
+\sol $n=1$ 为0；$n=2$ 时行列式为 $-a_{12}a_{21}\ne0$，秩2；$n\ge3$ 时任何三阶主子式为两个严格正的三循环乘积之和，故秩至少3。取 $A_{ij}=(i-j)^2$，满足题设且 $A=u\mathbf1^T-2vv^T+\mathbf1u^T$，其中 $u_i=i^2,v_i=i$，秩至多3。故 $n\ge3$ 时最小值3。
+\par\noindent\textbf{独立复核补注} 三阶主子式中只有两种三循环排列有非零乘积，两者均为偶排列且严格正。构造矩阵的秩上界由三个秩至多1的外积相加得到，故上下界相合。
+\ex{17}{466}
+相容矩阵 $A,B,C$，证明 Frobenius 秩不等式 $\operatorname{rank}(ABC)\ge\operatorname{rank}(AB)+\operatorname{rank}(BC)-\operatorname{rank}(B)$。
+\sol 令 $V=\operatorname{im}B,W=\operatorname{im}(BC)\subseteq V$，由秩零度定理，$\operatorname{rank}(ABC)=\dim W-\dim(W\cap\ker A)\ge\dim W-\dim(V\cap\ker A)=\operatorname{rank}(BC)-\operatorname{rank}(B)+\operatorname{rank}(AB)$。无需块行列的尺寸交换。取 $B=I$ 即 Sylvester 秩不等式。
+\par\noindent\textbf{独立复核补注} 限制映射 $A|_W$ 的核为 $W\cap\ker A$，而 $A|_V$ 的像为 $\operatorname{im}(AB)$。两个核的包含关系给出不等式，不要求原矩阵可逆。
+\ex{18}{466--467}
+$n$ 阶矩阵 $A,B,C$ 满足 $AC=CB$ 且 $\operatorname{rank}C=r$，证存在可逆 $P,Q$，使 $P^{-1}AP,Q^{-1}BQ$ 有相同的 $r$ 阶顺序主子式。
+\sol 取满秩标准形 $C=PJQ^{-1},J=\operatorname{diag}(I_r,0)$。则 $(P^{-1}AP)J=J(Q^{-1}BQ)$。以 $r,n-r$ 分块，记两矩阵分别为 $(U_{ij}),(V_{ij})$，比较得到 $U_{11}=V_{11},U_{21}=0,V_{12}=0$。故左上 $r$ 阶块完全相同，行列式相同。若 $r=0$，按空主子式为1理解；$r=n$ 时两相似变换矩阵本身相同。
+\par\noindent\textbf{独立复核补注} 由 $UJ=JV$ 的四个块分别读出左上块相等、左下及右上块为0；实际上所求主块的所有元素均相同，强于行列式相同。
+\ex{19}{467--468}
+实 $n$ 阶矩阵 $A_1,\ldots,A_m$ 满足 $\sum A_i=I_n$，证明等价：(1) 各 $A_i^2=A_i$；(2) $\sum\operatorname{rank}A_i=n$；(3) $A_iA_j=0$ 对 $1\le i,j\le m,i\ne j$。
+\sol (1)$\Rightarrow$(2)：幂等矩阵的像与核直和，适当基下为 $\operatorname{diag}(I_r,0)$，故迹等于秩。取迹求和即得。
+(2)$\Rightarrow$(3)：令 $V_i=\operatorname{im}A_i$，因 $v=\sum A_iv$，$\sum V_i=\mathbb R^n$，又维数和为 $n$，故是直和。任取 $v\in V_j$，其唯一分解要求 $A_jv=v,A_iv=0$（$i\ne j$），故 $A_iA_j=0$，同时各矩阵幂等。
+(3)$\Rightarrow$(1)：左乘 $A_i$ 即 $A_i=\sum_j A_iA_j=A_i^2$。原书第(3)项下标上界应为 $m$，不是 $n$；块矩阵尺寸应为 $mn$ 而非 $n^2$。此处正交指乘积为零，不要求像空间在欧氏内积下正交。
+\par\noindent\textbf{独立复核补注} 直和分解唯一性给 $A_i$ 在 $V_i$ 上恒等、在其他 $V_j$ 上为0；故存在同一基将全部 $A_i$ 化为互补的对角投影，不要求这些投影对称。
+\ex{20}{468}
+$A,B$ 为 $n$ 阶方阵且 $B$ 可逆，$\operatorname{rank}(I-AB)+\operatorname{rank}(I+BA)=n$，证 $A$ 可逆。
+\sol $I+BA=B(I+AB)B^{-1}$，故秩条件为 $\operatorname{rank}(I-AB)+\operatorname{rank}(I+AB)=n$。令 $P=(I-AB)/2,Q=(I+AB)/2$，由 $P+Q=I$ 及例19得 $PQ=0$，故 $(AB)^2=I$。于是 $AB$ 可逆，$A$ 可逆。此论证在实数域或复数域成立，且给出更强结论 $AB=(AB)^{-1}$。
+
+\par\noindent\textbf{独立复核补注} 秩条件使 $P,Q$ 互补幂等，$4PQ=(I-AB)(I+AB)=I-(AB)^2$。因此 $A^{-1}=B(AB)$，可直接由 $(AB)^2=I$ 验证右逆。
+% SOURCE-PART chapter09-9.1-exercises-01-23.tex ee54521da289d2f384076ca5309cdb7f7b34f4b6
+% 印刷469--471页（PDF476--478），原编号题面重述与独立解析。
+\subsection*{习题9.1及独立解析}
+\addcontentsline{toc}{subsection}{习题9.1及独立解析}
+\exercise{9.1-1}{469}
+$D=\det\begin{pmatrix}2&1&0&-1\\-1&2&-5&3\\3&0&a&b\\1&-3&5&0\end{pmatrix}=A_{41}-A_{42}+A_{43}+10$，$A_{ij}$ 为代数余子式，求 $a,b$。
+\sol 末行展开得 $-2A_{42}+4A_{43}=10$。计算 $A_{42}=-5a-10b-15,A_{43}=-5b-15$，代入即 $10a-30=10$。因此 $a=4$，$b$ 任意；原题无法唯一确定 $b$。
+\par\noindent\textbf{独立复核补注} 代入余子式后 $b$ 项严格抵消，所得约束等价于 $10a=40$；任意实 $b$ 与 $a=4$ 均满足原式，不能额外设定 $b$。
+\exercise{9.1-2}{469}
+求四阶行列式
+\[
+ D_1=\det\begin{pmatrix}a&b&c&d\\b&-a&d&-c\\c&-d&-a&b\\d&c&-b&-a\end{pmatrix},\
+ D_2=\det\begin{pmatrix}a_1&a_2&a_3&a_4\\a_2&a_1&a_4&a_3\\a_3&a_4&a_1&a_2\\a_4&a_3&a_2&a_1\end{pmatrix}.
+\]
+\sol 第一矩阵 $M$ 满足 $MM^T=(a^2+b^2+c^2+d^2)I$。实四维去原点空间连通，故非零参数处行列式符号恒定，取 $a=1,b=c=d=0$ 得负号，于是 $D_1=-(a^2+b^2+c^2+d^2)^2$。第二矩阵以 $(1,1,1,1)^T,(1,1,-1,-1)^T,(1,-1,1,-1)^T,(1,-1,-1,1)^T$ 为特征向量基，故 $D_2$ 为四个对应特征值 $a_1+a_2+a_3+a_4,a_1+a_2-a_3-a_4,a_1-a_2+a_3-a_4,a_1-a_2-a_3+a_4$ 的乘积。
+\par\noindent\textbf{独立复核补注} 第一式在参数全零时也成立；非零参数的正交行向量给模平方，符号以 $(1,0,0,0)$ 处的行列式 $-1$ 固定。第二式的四向量两两正交，确为一组基。
+\exercise{9.1-3}{469}
+$a_i=a_0+id$，求 $D_{n+1}=\det[a_{|i-j|}]_{i,j=0}^n$。
+\sol 从末行向前逐行减前一行，从末列向前逐列减前一列，得 $\begin{pmatrix}a_0&d\mathbf1^T\\d\mathbf1&-2dI_n\end{pmatrix}$。$d\ne0$ 时块消元得 $D_{n+1}=(-2d)^n(a_0+nd/2)$，多项式恒等式延至 $d=0$。$n=0$ 时直接为 $a_0$。
+\par\noindent\textbf{独立复核补注} 双差后的内块元素为 $a_{|i-j|}-a_{|i-1-j|}-a_{|i-j+1|}+a_{|i-j|}$，非对角为0、对角为 $-2d$；边界元为 $d$，核验块形式。
+\exercise{9.1-4}{469}
+原印刷矩阵定义 $f(x)$：首行为 $(1,0,\ldots,0,x)$，第 $i$ 行（$2\le i\le n+1$）为 $(1,\binom i1,\ldots,\binom i{n-1},x^i)$。求 $f(x+1)-f(x)$ 及正整数 $k$ 时 $f(k)$。
+\sol 展开末列 $f(x)=\sum w_ix^i$，余子式向量与前 $n$ 列正交且 $w_{n+1}=n$：沿首行展开对应子式，余下各行提取 $i$，剩余列多项式 $\binom ik/i$ 的次数为 $k-1$、首项系数 $1/k!$，Vandermonde 公式得 $n$。取 $w_i=n(n+1)(-1)^{n+1-i}\binom{n-1}{i-2}/i$（$2\le i\le n+1$），它与各二至第 $n$ 列正交，因为次数至多 $n-2$ 的多项式的 $n-1$ 阶差分为0。令 $w_1=-\sum_{i=2}^{n+1}w_i=(-1)^n$，后一等式由积分 $n(n+1)\int_0^1t(t-1)^{n-1}dt$ 得出。由满秩及归一化唯一性，这就是余子式向量。于是
+$f(x)=(-1)^nx+n(n+1)\int_0^xt(t-1)^{n-1}dt=(x-1)^n(nx+1)+(-1)^n(x-1)$。
+故差为 $x^n(nx+n+1)-(x-1)^n(nx+1)+(-1)^n$，$f(k)=(k-1)^n(nk+1)+(-1)^n(k-1)$。保留原书首行第二项0，不擅改为1。
+\par\noindent\textbf{独立复核补注} 对 $n\ge2$，删去末行末列后的前 $n$ 列子式以首行展开，余下行指标为 $2,\ldots,n$，提取各 $i$ 后 Vandermonde 值为 $n$。$n=1$ 时直接得 $x^2-x$，与闭式一致。
+\exercise{9.1-5}{469}
+$a_1\cdots a_n\ne0$，求主对角为0、非对角元 $a_i+a_j$ 的行列式。
+\sol $M=L+[a,\mathbf1][\mathbf1,a]^T$，其中 $L=-2\operatorname{diag}(a_i),a=(a_i)^T$。块消元的行列式恒等式给 $\det M=\det L\det(I_2+[\mathbf1,a]^TL^{-1}[a,\mathbf1])$，计算二阶行列式得
+$D_n=(-2)^n(\prod a_i)[(n-2)^2-(\sum a_i)(\sum a_i^{-1})]/4$。
+\par\noindent\textbf{独立复核补注} 二阶修正矩阵的对角元均为 $1-n/2$，非对角为 $-\tfrac12\sum a_i^{-1}$ 与 $-\tfrac12\sum a_i$；其行列式正是括号除以4。
+\exercise{9.1-6}{469}
+(1) 主对角 $a+b$、上邻对角 $ab$、下邻对角1的 $n$ 阶三对角行列式（$a\ne b$）；(2) $\det[a+x_i^j]_{i,j=1}^n$。
+\sol (1) 递推特征根为 $a,b$，由例4得 $(a^{n+1}-b^{n+1})/(a-b)$。
+(2) 记 $V=\prod_{i<j}(x_j-x_i)$，$e_k$ 为基本对称多项式、$e_0=1$。多重线性展开中两列以上取常数列的项均零，全取幂列为 $Ve_n$。第 $j$ 列取常数列时移至第一列产生 $(-1)^{j-1}$，剩余幂次为 $0,\ldots,n$ 中缺 $j$。用 $\prod_i(t-x_i)$ 在各 $x_i$ 处为零的关系，将最高次幂列化为低次列，所得升序行列式为 $Ve_{n-j}$。故答案 $V[e_n+a\sum_{j=1}^n(-1)^{j-1}e_{n-j}]$，无需除以 $V$，也适用于重复参数。
+\par\noindent\textbf{独立复核补注} 升序幂列缺第 $j$ 次时，由根多项式将 $x_i^n$ 的列替换为低次列，仅缺失的 $j$ 次项保留，系数符号与移列符号抵消，得到 $Ve_{n-j}$。
+\exercise{9.1-7}{469--470}
+$s_k=\sum_{j=1}^nx_j^k$，求前 $n$ 列第 $i+1$ 行为 $(s_i,\ldots,s_{i+n-1})$、末列为 $x^i$（$0\le i\le n$）的行列式。
+\sol 令 $W$ 的列为 $(1,x_j,\ldots,x_j^n)^T$（$j=1,\ldots,n$）及 $(1,x,\ldots,x^n)^T$。原矩阵为 $W\operatorname{diag}(V_n,1)$，其中 $(V_n)_{jk}=x_j^{k-1}$。故两次 Vandermonde 公式给 $\prod_{i<j}(x_j-x_i)^2\prod_j(x-x_j)$。
+\par\noindent\textbf{独立复核补注} 原矩阵前 $n$ 列第 $i+1$ 行第 $k$ 元为 $\sum_j x_j^{i+k-1}=s_{i+k-1}$，故因子分解确切；末列的新增节点为 $x$，差积为 $\prod_j(x-x_j)$。
+\exercise{9.1-8}{470}
+$A_1,\ldots,A_{2023}$ 为2022阶矩阵，证 $\det(\sum x_iA_i)=0$ 有非零解。
+\sol 固定非零 $v$，2023个向量 $A_iv$ 在2022维空间必线性相关。取不全零的系数使 $\sum x_iA_iv=0$，则所给矩阵有非零核，行列式为零。
+\par\noindent\textbf{独立复核补注} 选择任一非零列向量即可；线性相关的系数不全零，而不需要 $\sum x_iA_i$ 本身非零，因为零矩阵同样满足行列式条件。
+\exercise{9.1-9}{470}
+实 $n$ 阶矩阵 $A$ 各元绝对值为2，$n\ge3$，证 $|\det A|\le2^{n+1}n!/3$。
+\sol $M=A/2$ 各元为 $\pm1$，Hadamard 不等式给 $|\det M|\le n^{n/2}$。$n=3$ 时后两行减首行，行列式为4的整数倍且 $3^{3/2}<8$，故不超过4。$n=4$ 时 $4^2=(2/3)4!$。其后 $n^{n/2}/n!$ 的相邻比为 $\sqrt{(1+1/n)^n/(n+1)}<1$，故 $n^{n/2}\le(2/3)n!$。乘 $2^n$ 即证。
+\par\noindent\textbf{独立复核补注} 相邻比的平方为 $(1+1/n)^n/(n+1)<e/(n+1)<1$（$n\ge4$）；三阶情形利用行减法提取两个因子2，故行列式为4的倍数而非仅实数上界。
+\exercise{9.1-10}{470}
+$A,B$ 实对称，$C$ 实反对称，$A^2+B^2=C^2$，证全零。
+\sol 取迹得 $\|A\|_F^2+\|B\|_F^2=-\|C\|_F^2$，三个非负量只能均为0。
+\par\noindent\textbf{独立复核补注} 对反对称 $C$，$\operatorname{tr}C^2=-\operatorname{tr}C^TC$；实对称 $A,B$ 的相应迹为范数平方，因此三个非负平方和同时为0。
+\exercise{9.1-11}{470}
+实对称 $A$ 的迹为0且所有二阶主子式为0，证 $A=0$。
+\sol $a_{ii}a_{jj}=a_{ij}^2$（$i<j$），于是 $0=(\operatorname{tr}A)^2=\sum_i a_{ii}^2+2\sum_{i<j}a_{ij}^2$，即证。
+\par\noindent\textbf{独立复核补注} 二阶主子式条件给 $a_{ii}a_{jj}=a_{ij}^2$，代入迹平方的交叉项，恰得到全部矩阵元素平方和；无需先对角化。
+\exercise{9.1-12}{470}
+$(C^{-1})^T[B^T(CB^{-1}+I)^T-AD]-I=0$，$A=\operatorname{diag}(1,1/2,1/3)$，$B=\begin{pmatrix}1&2&0\\2&1&0\\0&0&1\end{pmatrix}$，$C=\begin{pmatrix}1&2&3\\4&5&6\\7&8&10\end{pmatrix}$，求 $D$。
+\sol 三矩阵可逆。左乘 $C^T$ 得 $C^T+B^T-AD=C^T$，故 $D=A^{-1}B^T=\begin{pmatrix}1&2&0\\4&2&0\\0&0&3\end{pmatrix}$，反代成立。
+\par\noindent\textbf{独立复核补注} $B^T(CB^{-1}+I)^T=(CB^{-1}B)^T+B^T=C^T+B^T$，乘法次序不可交换。$\det C=-3,\det B=-3$，原式所需逆矩阵确实存在。
+\exercise{9.1-13}{470}
+$A,B,AB-I$ 可逆，求 $[(A-B^{-1})^{-1}-A^{-1}]^{-1}$。
+\sol $A-B^{-1}=(AB-I)B^{-1}$ 可逆；逆差为 $(A-B^{-1})^{-1}B^{-1}A^{-1}$，反序取逆得 $AB(A-B^{-1})=ABA-A$。
+\par\noindent\textbf{独立复核补注} 逆差恒等式为 $X^{-1}-Y^{-1}=X^{-1}(Y-X)Y^{-1}$，取 $X=A-B^{-1},Y=A$，三个因子都可逆，逆的乘积次序必须反转。
+\exercise{9.1-14}{470}
+整数方阵 $A,B$。(1) 证 $A$ 可逆且逆矩阵为整数矩阵等价于 $|\det A|=1$；(2) 若 $A-2kB$（$0\le k\le2n$）均满足前述条件，证 $A+B$ 可逆。
+\sol (1) 由整数行列式乘积为1及伴随公式双向得到。(2) $p(t)=\det(A+tB)$ 次数至多 $n$。$p(t)^2-1$ 次数至多 $2n$，但有 $2n+1$ 个不同零点 $-2k$，故恒零，$p$ 恒为1或-1。因此 $p(1)\ne0$，且逆也是整数矩阵。
+\par\noindent\textbf{独立复核补注} 整数多项式 $p$ 满足 $(p-1)(p+1)\equiv0$，由多项式环无零因子知 $p$ 恒为某一符号的1，而非只在整数采样点任意变化。
+\exercise{9.1-15}{470}
+$A$ 可逆实反对称，$b$ 非零列向量，求 $\operatorname{rank}\begin{pmatrix}A&b\\b^T&0\end{pmatrix}$。
+\sol $A^{-1}$ 仍反对称，故 $b^TA^{-1}b=0$。块消元得与 $\operatorname{diag}(A,0)$ 等价，秩 $n$。题设隐含 $n$ 为偶数。
+\par\noindent\textbf{独立复核补注} 标量 $b^TA^{-1}b$ 等于其转置，也等于自身的负值，故在实域为0；块消元的两个变换均可逆，秩保持不变。
+\exercise{9.1-16}{470}
+$A=\begin{pmatrix}2&3&4\\6&t&2\\4&6&3\end{pmatrix}$，$B=(1,3,0)^T(2,3,4)$，$\operatorname{rank}(A+AB)=2$，求 $t$。
+\sol 秩1行列式恒等式给 $\det(I+B)=1+11=12$，故 $\operatorname{rank}(A+AB)=\operatorname{rank}A$。$\det A=90-10t$，所以 $t=9$；第1、3行第1、3列子式恒为-10，验证秩恰为2。
+\par\noindent\textbf{独立复核补注} 外积的标量内积为 $(2,3,4)(1,3,0)^T=11$；故右因子 $I+B$ 可逆。固定二阶子式 $2\cdot3-4\cdot4=-10$ 排除秩低于2。
+\exercise{9.1-17}{470}
+$\operatorname{rank}A=1=\operatorname{tr}A$，求 $(A-I)^*$ 的秩。
+\sol 写 $A=uv^T$，$v^Tu=1$，故幂等且相似于 $\operatorname{diag}(1,0,\ldots,0)$。$A-I$ 秩 $n-1$，故存在非零 $(n-1)$ 阶子式；其伴随矩阵非零且列空间落在一维核内，秩为1。$n=1$ 时空余子式为1。
+\par\noindent\textbf{独立复核补注} 秩1分解给 $A^2=(v^Tu)A=A$，所以 $A-I$ 的核维数为1；伴随矩阵列空间在该核内且至少一个余子式非零，秩恰1。
+\exercise{9.1-18}{470}
+$A=\begin{pmatrix}1&2&a\\1&3&0\\2&7&-a\end{pmatrix}$ 可经初等变换化为 $B=\begin{pmatrix}1&a&2\\0&1&1\\-1&1&1\end{pmatrix}$。求 $a$ 及可逆 $P$ 使 $AP=B$。
+\sol $A$ 第3行为第1行取负加第2行3倍，且前两行独立，秩恒2。$\det B=2-a$，故 $a=2$，此时 $B$ 秩2。取 $P=\begin{pmatrix}3&4&-2\\-1&-1&1\\0&0&1\end{pmatrix}$，直接验证 $AP=B$ 且 $\det P=1$。所求 $P$ 不唯一。
+\par\noindent\textbf{独立复核补注} 当 $a=2$ 时，$B$ 前两行独立且第三行为第一行取负加第二行3倍，与 $A$ 的行关系一致。直接乘法所得 $AP=B$ 及 $\det P=1$ 证明列变换确实可行。
+\exercise{9.1-19}{470}
+$A$ 为 $m\times n$，$m<n$，秩为 $m$，证存在 $n\times m$ 矩阵 $B$ 使 $AB=I_m$。
+\sol $A$ 对 $\mathbb R^m$ 满射。逐一选标准基向量 $e_i$ 的原像 $b_i$，以之为 $B$ 的列，则 $AB=I_m$。
+\par\noindent\textbf{独立复核补注} 满行秩等价于线性映射满射，所选各原像不唯一；但 $AB=I_m$ 也必然推出 $\operatorname{rank}B=m$。
+\exercise{9.1-20}{471}
+$A$ 为 $m\times n$、$B$ 为 $n\times m$。证存在 $m\times n$ 矩阵 $C$ 使 $A=ABC$ 当且仅当 $\operatorname{rank}A=\operatorname{rank}(AB)$。
+\sol 必要性由乘积秩不等式。充分性：$\operatorname{im}(AB)\subseteq\operatorname{im}A$ 且维数相等，故像空间相同。逐列选 $AB$ 的原像组成 $C$ 即得 $ABC=A$。
+\par\noindent\textbf{独立复核补注} 必要性使用 $\operatorname{rank}A\le\operatorname{rank}(AB)\le\operatorname{rank}A$；充分性按 $A$ 的每一列选择 $AB$ 的原像，所得 $C$ 尺寸为 $m\times n$。
+\exercise{9.1-21}{471}
+证明 (1) $\operatorname{rank}(A-ABA)=\operatorname{rank}A+\operatorname{rank}(I-BA)-n$；(2) $\operatorname{rank}(A+B-ACB)=\operatorname{rank}(A+B-BCA)$。$A,B$ 为 $n$ 阶方阵，第二问 $C$ 按任意同阶方阵解释（原题未明确引入）。
+\sol (1) 令 $T=I-BA$，则 $\ker A\subseteq\operatorname{im}T$，因为 $T$ 在 $\ker A$ 上恒等。限制 $A$ 于 $\operatorname{im}T$ 并用秩零度定理，得到 $\operatorname{rank}(AT)=\operatorname{rank}T-\dim\ker A$。
+(2) $M=\begin{pmatrix}A&I-AC\\B&-I\end{pmatrix}$ 按右下块消元得秩 $n+\operatorname{rank}(A+B-ACB)$。第二块列加第一块列右乘 $C$ 后为 $\begin{pmatrix}A&I\\B&BC-I\end{pmatrix}$，按右上块消元得秩 $n+\operatorname{rank}(A+B-BCA)$。相等即证。
+\par\noindent\textbf{独立复核补注} 第二问的块列变换是右乘 $\begin{pmatrix}I&C\\0&I\end{pmatrix}$，可逆；在变换前以右下 $-I$ 为枢轴，变换后以右上 $I$ 为枢轴，所得剩余块分别为 $A+B-ACB$ 和 $A+B-BCA$。
+\exercise{9.1-22}{471}
+证 $(m+1)\operatorname{rank}(A^2)\le\operatorname{rank}(A^{m+2})+m\operatorname{rank}A$（$m$ 为自然数）。
+\sol 令 $r_k=\operatorname{rank}(A^k),V_k=\operatorname{im}(A^k)$，则 $r_k-r_{k+1}=\dim(V_k\cap\ker A)$ 随 $k$ 非增，因 $V_{k+1}\subseteq V_k$。故 $r_2-r_{m+2}\le m(r_1-r_2)$，移项即证。
+\par\noindent\textbf{独立复核补注} 差分 $r_k-r_{k+1}$ 是限制 $A$ 到 $\operatorname{im}A^k$ 的核维数，随像空间递减而非增。将 $k=2,\ldots,m+1$ 的差分累加即得题设。
+\exercise{9.1-23}{471}
+$\operatorname{rank}(A+B)=\operatorname{rank}A+\operatorname{rank}B$ 且 $P=A+B$ 幂等，证 $A,B$ 幂等且 $AB=BA=0$。
+\sol 记 $U=\operatorname{im}A,V=\operatorname{im}B$。像空间包含关系及维数等式给 $\operatorname{im}P=U\oplus V$。对 $u\in U$，$Pu=u$，直和分解唯一性给 $Au=u,Bu=0$；同理 $v\in V$ 时 $Av=0,Bv=v$。应用于 $Ax,Bx$ 即得四个矩阵恒等式。
+
+\par\noindent\textbf{独立复核补注} 由 $\dim\operatorname{im}P=\dim U+\dim V$ 及 $\operatorname{im}P\subseteq U+V$ 得到包含关系取等且交为零。幂等 $P$ 在其像上恒等，故直和分量逐一确定。
+% SOURCE-PART chapter09-9.2-examples-01-22.tex f14fc2ebdaed01bc4190a51971b7cbf443ed9e5b
+% 原书印刷471--484页（PDF478--491），原题重述、独立解析。
+\section{向量组与线性方程组}
+\ex{1}{471}
+以 $\alpha_1,\ldots,\alpha_4$ 为列的矩阵 $A$，方程 $Ax=\alpha_5$ 的通解为 $(2,1,0,1)^T+k(1,-1,2,0)^T$。问 $\alpha_4$ 能否由 $\alpha_1,\alpha_2,\alpha_3,\alpha_5$ 表示，以及能否仅由前三个表示。
+\sol 取 $k=0$ 得 $\alpha_4=\alpha_5-2\alpha_1-\alpha_2$，第一问能。齐次核为 $\mathbb R(1,-1,2,0)^T$，所有核向量第四分量均为零。若 $\alpha_4$ 是前三列的组合，则存在第四分量为1的核向量，矛盾，故第二问不能。
+\par\noindent\textbf{独立复核补注} 由非齐次通解取两解作差，齐次解空间恰为所给方向的一维空间；若第四列能由前三列表示，则必有第四分量非零的齐次解，直接矛盾。
+\ex{2}{471--472}
+$\beta_1=(0,1,-1)^T,\beta_2=(a,2,1)^T,\beta_3=(b,1,0)^T$ 与 $\alpha_1=(1,2,-3)^T,\alpha_2=(3,0,1)^T,\alpha_3=(9,6,-7)^T$ 秩相同，且 $\beta_3$ 可由后一组表示，求 $a,b$。
+\sol $\alpha_1,\alpha_2$ 独立且 $\alpha_3=3\alpha_1+2\alpha_2$。令 $\beta_3=u\alpha_1+v\alpha_2$，第二、三分量给 $u=1/2,v=3/2$，首分量 $b=5$。$\beta_1,\beta_2$ 始终独立（后两分量行列式为3），故秩2等价于 $\det(\beta_1,\beta_2,\beta_3)=-a+3b=0$，于是 $a=15$。原书中间矩阵把 $\alpha_1$ 的第二分量误写为 $-2$；这里按题面验算。
+\par\noindent\textbf{独立复核补注} 列关系 $\alpha_3=3\alpha_1+2\alpha_2$ 逐分量成立；$\beta_1,\beta_2$ 后两分量的行列式为3，故三阶行列式为0的条件充分而非仅必要。
+\ex{3}{472--473}
+两组三维向量 $\alpha_1,\alpha_2$ 和 $\beta_1,\beta_2$ 各自独立，证它们张成空间有非零公共向量；当 $\alpha_1=(1,2,2)^T,\alpha_2=(2,1,3)^T,\beta_1=(1,0,3)^T,\beta_2=(0,4,-2)^T$ 时求公共向量。
+\sol 两个二维子空间 $U,V$ 满足 $\dim(U\cap V)=4-\dim(U+V)\ge1$。具体数据中 $\det(\alpha_1,\alpha_2,\beta_1)=-5\ne0$，故交空间一维；$2\alpha_1=2\beta_1+\beta_2$，因此所有非零公共向量为 $t(1,2,2)^T$（$t\ne0$）。
+\par\noindent\textbf{独立复核补注} 公共向量的具体等式 $2(1,2,2)^T=2(1,0,3)^T+(0,4,-2)^T$ 可直接验证；非零三阶行列式使两平面之和为全空间，因此公共空间恰一维。
+\ex{4}{473}
+$\alpha_1\ne0,A\alpha_1=\alpha_1,A\alpha_2=\alpha_1+\alpha_2,A\alpha_3=\alpha_2+\alpha_3$，证明三向量独立。
+\sol 设 $\sum_{i=1}^3c_i\alpha_i=0$，令 $T=A-I$，则 $T\alpha_1=0,T\alpha_2=\alpha_1,T\alpha_3=\alpha_2$。施加 $T^2$ 得 $c_3\alpha_1=0$，故 $c_3=0$；再施加 $T$ 得 $c_2=0$，最后 $c_1=0$。
+\par\noindent\textbf{独立复核补注} 施加 $T^2$ 时仅 $\alpha_3$ 项存留，继而施加 $T$ 仅 $\alpha_2$ 项存留；证明无需预先假设 $A$ 可对角化。
+\ex{5}{473}
+$\alpha_1,\ldots,\alpha_s$ 独立，$\beta=\sum c_i\alpha_i$ 且各 $c_i\ne0$，证明这 $s+1$ 个向量中任取 $s$ 个均独立。
+\sol 不含 $\beta$ 时显然。若以 $\beta$ 代替 $\alpha_j$，对新组的任一零线性组合，将 $\beta$ 展开，$\alpha_j$ 的系数为 $\beta$ 的系数乘 $c_j$，故前者为零；因 $c_j\ne0$，$\beta$ 的系数为零，继而其余系数全零。
+\par\noindent\textbf{独立复核补注} 若某 $c_j=0$，则以 $\beta$ 替代 $\alpha_j$ 后所有向量都属于其余 $s-1$ 个向量的张成空间，必相关。故非零系数条件也是该替换结论的必要条件。
+\ex{6}{473--474}
+$\alpha_i\in\mathbb R^n$（$1\le i\le m\le n$），$P=(\alpha_i^T\alpha_j)$，证明向量组独立当且仅当 $\operatorname{rank}P=m$。
+\sol 令 $A=(\alpha_1,\ldots,\alpha_m)$，$P=A^TA$。$Ax=0$ 蕴含 $Px=0$；反之 $Px=0$ 给 $0=x^TPx=\|Ax\|^2$，故 $Ax=0$。两核相同，秩相同。复数域须改用 $A^{\mathrm H}A$；普通转置不保证此结论。
+\par\noindent\textbf{独立复核补注} Gram 矩阵在实域半正定；$x^TPx=\|Ax\|^2$ 的等号恰在 $Ax=0$ 时成立，故核相同。若向量组独立，$P$ 实际上正定。
+\ex{7}{474}
+两个实向量组各自线性无关，且组间任意两向量正交，证明合并后仍线性无关。
+\sol 设两组线性组合分别为 $u,v$，若 $u+v=0$，则 $u^Tv=0$，所以 $0=\|u+v\|^2=\|u\|^2+\|v\|^2$。于是 $u=v=0$，各组内部独立保证全部系数为零。
+\par\noindent\textbf{独立复核补注} 组间正交由双线性展开传递到两个张成空间；两空间交中的向量与自身正交，因正定内积只能为零，因此两空间的和为直和。
+\ex{8}{474--475}
+$B=AK$，其中 $A$ 的 $s$ 个列向量独立，$K$ 为 $s\times r$，证 $B$ 的列向量独立当且仅当 $\operatorname{rank}K=r$。
+\sol $A$ 作为线性映射为单射，故 $AKx=0$ 等价于 $Kx=0$，秩零度定理给 $\operatorname{rank}B=\operatorname{rank}K$，结论立即成立。
+\par\noindent\textbf{独立复核补注} 当 $r>s$ 时 $K$ 不可能满列秩，$B$ 同样不可能列独立。核等式覆盖该尺寸情形，不必默认 $r\le s$。
+\ex{9}{475}
+实对称 $n$ 阶矩阵 $A$ 秩为 $r$。证存在非零 $r$ 阶主子式，且所有非零 $r$ 阶主子式同号。
+\sol 谱定理给 $A=UDU^T$，$U$ 为 $n\times r$ 满列秩的标准正交特征向量矩阵，$D$ 为非零实特征值组成的可逆对角矩阵。对任意 $r$ 元指标集 $J$，$\det A[J,J]=\det D\,(\det U[J,:])^2$。因 $U$ 满列秩，至少一个后者非零；非零主子式符号一律为 $\det D$ 的符号。$r=0$ 时按空行列式为1理解。
+\par\noindent\textbf{独立复核补注} $U$ 的行向量中存在 $r$ 个独立者，故对应方形子矩阵可逆；任意非零主子式的符号由非零特征值乘积决定，也即由负特征值个数的奇偶性决定。
+\ex{10}{476}
+实方阵 $A=(a_{ij})$ 的列 $\alpha_i$ 均非零，证 $\operatorname{rank}A\ge\sum_i a_{ii}^2/(\alpha_i^T\alpha_i)$。
+\sol 令 $P$ 为到列空间的正交投影，$e_i$ 为标准基。由 $P\alpha_i=\alpha_i$ 和 Cauchy--Schwarz，$|a_{ii}|^2=|(Pe_i)^T\alpha_i|^2\le\|Pe_i\|^2\|\alpha_i\|^2$。求和得右侧不超过 $\sum_i e_i^TPe_i=\operatorname{tr}P=\operatorname{rank}A$。此证无需逐列单位化。
+\par\noindent\textbf{独立复核补注} 等号成立当且仅当每个 $Pe_i$ 与对应非零列 $\alpha_i$ 线性相关（允许 $Pe_i=0$），由逐项 Cauchy--Schwarz 等号条件直接得出。
+\ex{11}{476--477}
+给定齐次方程组系数矩阵
+$A=\begin{pmatrix}1&1&1&1&1\\3&2&1&1&-3\\0&1&2&2&6\\5&4&3&3&-1\end{pmatrix}$，
+四个解向量为 $\alpha_1=(1,-2,1,0,0)^T,\alpha_2=(1,-2,0,1,0)^T,\alpha_3=(0,0,1,-1,0)^T,\alpha_4=(1,-2,3,-2,0)^T$。判断并修补基础解系。
+\sol 第2、4行分别为首行的3、5倍减去第3行，首行与第3行独立，故秩2，核维3。$\alpha_2=\alpha_1-\alpha_3,\alpha_4=\alpha_1+2\alpha_3$，且 $\alpha_1,\alpha_3$ 独立。删除 $\alpha_2,\alpha_4$，增加 $\eta=(5,-6,0,0,1)^T$，直接验证 $A\eta=0$；第五分量非零保证它独立于前二者。所得三向量构成基础解系。
+\par\noindent\textbf{独立复核补注} 第3行作用于 $\eta$ 得 $-6+6=0$，首行给 $5-6+1=0$；其余两行是已知线性组合，故不用另外猜测核的维数。
+\ex{12}{477--478}
+三阶 $A=(\alpha_1,\alpha_2,\alpha_3)$ 有三个不同特征值，$\alpha_3=\alpha_1+2\alpha_2,\beta=\alpha_1+\alpha_2+\alpha_3$，求 $Ax=\beta$。
+\sol 列相关说明0是特征值，由三个互异特征值知0的代数重数1，故核维1（即使另外两根非实也成立）。$(1,2,-1)^T$ 是非零核向量，$(1,1,1)^T$ 是特解。因此通解 $(1,1,1)^T+k(1,2,-1)^T$。
+\par\noindent\textbf{独立复核补注} 零特征值的几何重数至少1且不超过其代数重数1，故所给非零核向量张成全部齐次解；特解加核即完整通解。
+\ex{13}{478--479}
+$A$ 为主对角 $2a$、上邻对角1、下邻对角 $a^2$ 的 $n$ 阶三对角矩阵，求 $Ax=e_1$。
+\sol 递推行列式 $D_n=2aD_{n-1}-a^2D_{n-2}$，$D_0=1,D_1=2a$，归纳得 $D_n=(n+1)a^n$。若 $a\ne0$，唯一解
+$x_i=(-1)^{i+1}(n-i+1)a^{i-2}/(n+1)$（$1\le i\le n$）。
+代入首行、中间三项递推和末行可直接验证；$n=1$ 时为 $1/(2a)$。若 $a=0,n\ge2$，方程给 $x_2=1,x_3=\cdots=x_n=0$，$x_1$ 任意；若 $a=0,n=1$，则 $0x_1=1$ 无解，不能套用原书 $n\ge2$ 的通解。
+\par\noindent\textbf{独立复核补注} 对 $2\le i<n$，代入 $a^2x_{i-1}+2ax_i+x_{i+1}$ 后公共因子之外为 $(n-i+2)-2(n-i+1)+(n-i)=0$；末行也为0，首行给1。
+\ex{14}{479--480}
+$A=\begin{pmatrix}2&2&a\\2&5&-4\\-2&-4&5\end{pmatrix}$ 有二重特征值，$\lambda_1$ 为最小特征值，$\beta=(t,1,-1)^T$，求 $a$ 并解 $(\lambda_1I-A)x=\beta$。
+\sol 展开得特征多项式 $(\lambda-1)[\lambda^2-11\lambda+2(a+7)]$。重根或为1（$a=-2$），或二次因式判别式零（$a=65/8$）；两情形最小特征值均为1。令 $u=x_1+2x_2$，方程简化为 $-u-ax_3=t,-2u+4x_3=1$，第三式是第二式的相反数。
+若 $a=-2$，仅当 $t=1/2$ 有解，此时 $u=2x_3-1/2$，$x_2,x_3$ 自由。若 $a=65/8$，任意 $t$ 有解，$x_3=(4-8t)/81$，$u=2x_3-1/2$，$x_2$ 任意、$x_1=u-2x_2$。原书第二种情形误将 $81x_3=4-8t$ 写成 $81x_3=4$，遗漏参数，导致所列特解一般不满足第二行；此处代回两式验证。
+\par\noindent\textbf{独立复核补注} 特征值为1的重根情形二次因式为 $(\lambda-1)(\lambda-10)$；判别式为0时二重根为 $11/2$，故两个参数下最小特征值均确为1。消元给 $(a+2)x_3=1/2-t$，与分情形结果一致。
+\ex{15}{480--481}
+$A=\begin{pmatrix}1&2&1\\3&4&a\\1&2&2\end{pmatrix}$，存在 $B\ne I$ 使 $AB=A-B+I$，求 $a$；若 $B$ 首行为 $(5,4,0)$，求 $B$。
+\sol 等价于 $(A+I)(B-I)=0$。$A+I$ 有恒非零二阶子式，且 $\det(A+I)=13-2a$（或其相反数，直接展开得 $13-2a$），必须奇异，故 $a=13/2$。此时核为 $\mathbb R(4,-5,2)^T$，非零核保证存在 $B\ne I$。写 $B=I+(4,-5,2)^T w^T$，首行条件给 $w^T=(1,1,0)$，唯一得 $B=\begin{pmatrix}5&4&0\\-5&-4&0\\2&2&1\end{pmatrix}$，乘法反验。
+\par\noindent\textbf{独立复核补注} 在 $a=13/2$ 时 $(A+I)(4,-5,2)^T=0$，且前两列的首两行子式为4，所以核恰一维；首行指定的三个数唯一确定行向量 $w^T$。
+\ex{16}{481}
+方阵 $A$ 各行元素和为零，证明第一行各元素的代数余子式相等。
+\sol $A\mathbf1=0$ 故奇异。若秩低于 $n-1$，所有余子式为零；否则核为 $\mathbb R\mathbf1$。由 $A\operatorname{adj}A=0$，伴随矩阵首列（第一行各代数余子式组成的向量）属于此核，故分量相等。
+\par\noindent\textbf{独立复核补注} 伴随矩阵首列是第一行代数余子式而非第一列；秩 $n-1$ 时该列即使为零也仍是全1向量的倍数，结论不依赖该列非零。
+\ex{17}{481--482}
+证明 $n$ 阶矩阵 $\operatorname{rank}(A^n)=\operatorname{rank}(A^{n+1})$。
+\sol 核链 $K_j=\ker A^j$ 单调增，$K_0=\{0\}$。若 $K_j=K_{j+1}$，则 $x\in K_{j+2}$ 蕴含 $Ax\in K_{j+1}=K_j$，所以 $x\in K_{j+1}$，从而以后各核相同。若到第 $n$ 步以前均严格增加，则 $\dim K_n\ge n$，即已达到全空间。两种情形均有 $K_n=K_{n+1}$，由秩零度定理即证，且所有 $k\ge n$ 均成立。
+\par\noindent\textbf{独立复核补注} 核链一旦在相邻两步相等，即由 $Ax\in K_{j+1}$ 推出后一步仍相等；维数至多 $n$，故至迟第 $n$ 次稳定。
+\ex{18}{482}
+$Ax=b\ne0$ 有特解 $\beta$，齐次基础解系为 $\alpha_1,\ldots,\alpha_s$。证明 $\beta,\beta+\alpha_1,\ldots,\beta+\alpha_s$ 是非齐次解集的极大独立组。
+\sol 因 $A\beta=b\ne0$，$\beta$ 不在核中，故 $\beta,\alpha_1,\ldots,\alpha_s$ 独立。将后 $s$ 个向量分别加上 $\beta$ 是可逆列变换，所得组仍独立，且均为非齐次解。任意解 $\beta+\sum t_i\alpha_i=(1-\sum t_i)\beta+\sum t_i(\beta+\alpha_i)$ 属于其张成空间，故极大。该结论中的解集的秩指其线性张成空间的维数 $s+1$，不是仿射维数 $s$。
+\par\noindent\textbf{独立复核补注} 非齐次解集不含0，且其仿射方向空间为 $\ker A$。极大独立组长度为 $s+1$，不能把仿射维数 $s$ 错当成线性张成维数。
+\ex{19}{482}
+$A$ 为 $m\times n$ 实矩阵，证明 $Ax=b$ 有解当且仅当对每个满足 $A^Tz=0$ 的 $z$ 均有 $b^Tz=0$。
+\sol $\ker A^T=(\operatorname{im}A)^\perp$。所给条件等价于 $b\in(\ker A^T)^\perp=\operatorname{im}A$（有限维实内积空间的双正交补），即有解。必要性也可直接由 $b^Tz=x^TA^Tz=0$ 得到。
+\par\noindent\textbf{独立复核补注} 正交补关系来自 $z^TAx=(A^Tz)^Tx$ 对所有 $x$ 成立；有限维双正交补等于原空间，故充分性不依赖矩阵满秩。
+\ex{20}{482--483}
+$A,B,C$ 尺寸依次为 $m\times n,s\times t,m\times t$，证明 $AXB=C$（$X$ 为 $n\times s$）有解当且仅当 $\operatorname{rank}(A,C)=\operatorname{rank}A$ 且 $\operatorname{rank}\binom BC=\operatorname{rank}B$。
+\sol 必要性：$C=A(XB)=(AX)B$，列空间和行空间分别包含于 $A,B$。充分性：两条件分别给 $AK=C,LB=C$。对 $B$ 取秩标准形 $B=PJQ$，其中 $J$ 的左上为 $I_r$，其余零，令 $G=Q^{-1}J^TP^{-1}$，则 $BGB=B$。取 $X=KG$，得 $AXB=CGB=L BGB=LB=C$。尺寸均相容，包括零秩情形。
+\par\noindent\textbf{独立复核补注} 这里 $K$ 为 $n\times t$、$L$ 为 $m\times s$、$G$ 为 $t\times s$；于是 $KG$ 尺寸为 $n\times s$，而 $CGB=LBGB=LB$，构造无须 $A,B$ 可逆。
+\ex{21}{483--484}
+$\alpha_1=(1,2,1)^T,\alpha_2=(1,3,2)^T,\alpha_3=(1,a,3)^T$ 是基，$\beta=(1,1,1)^T$ 在此基坐标 $(b,c,1)^T$。求参数，证 $\alpha_2,\alpha_3,\beta$ 为基并求从此基到原基的过渡矩阵。
+\sol 分量比较 $b+c=0,2b+3c+a=1,b+2c=-2$，解得 $a=3,b=2,c=-2$。原基矩阵行列式为1，符合题设。记 $U=(\alpha_1,\alpha_2,\alpha_3),V=(\alpha_2,\alpha_3,\beta)$，则 $V=UM$，$M=\begin{pmatrix}0&0&2\\1&0&-2\\0&1&1\end{pmatrix}$，$\det M=2$，故 $V$ 可逆。按原书“从基 $V$ 到基 $U$”定义 $U=VP$，得 $P=M^{-1}=\begin{pmatrix}1&1&0\\-1/2&0&1\\1/2&0&0\end{pmatrix}$。坐标变换方向与基矩阵变换方向相反。
+\par\noindent\textbf{独立复核补注} 以 $U=VP$ 为基矩阵过渡约定时，旧坐标 $z$ 与新坐标 $w$ 满足 $w=Pz$；若问题改问坐标从 $V$ 到 $U$，应使用 $M=P^{-1}$。两种方向不可混用。
+\ex{22}{484}
+$\epsilon_1,\ldots,\epsilon_n$ 为实 $n$ 维空间的基，$\epsilon_{n+1}=-\sum_{i=1}^n\epsilon_i$。证任删一个向量后仍成基；任意向量在某个这样的基下坐标均非负。
+\sol 唯一的线性关系（至标量倍）是 $\sum_{i=1}^{n+1}\epsilon_i=0$，因为前 $n$ 个独立，故删去任一个后无非平凡关系，成基。任意 $\alpha=\sum_{i=1}^{n+1}a_i\epsilon_i$，取 $a_{n+1}=0$，令 $m=\min_i a_i$。则 $\alpha=\sum (a_i-m)\epsilon_i$，各系数非负且至少一个为0，删掉对应向量，即得到所需基及非负坐标。此证也包含多个最小坐标并列的情况。
+
+\par\noindent\textbf{独立复核补注} 全部 $n+1$ 个系数同时减去最小值不会改变向量，因为其和关系为0。删去一个零系数项后其余恰为一组基，若有多个零系数，可任选一个删去。
+% SOURCE-PART chapter09-9.2-exercises-01-21.tex 2da0b4a4446d04f16d76fcf15a5de31bbc0ba7f9
+% 原书印刷484--486页（PDF491--493），原题重述及独立解析。
+\subsection*{习题9.2及独立解析}
+\addcontentsline{toc}{subsection}{习题9.2及独立解析}
+\exercise{9.2-1}{484}
+$\alpha_1,\ldots,\alpha_n$ 独立（$n\ge2$），判断 $\alpha_1+\alpha_2,\ldots,\alpha_{n-1}+\alpha_n,\alpha_n+\alpha_1$ 的独立性。
+\sol 设新组系数 $c_i$ 的组合为零，循环下标给 $c_{i-1}+c_i=0$（$c_0=c_n$）。因此 $c_i=(-1)^{i-1}c_1$，并需 $[1+(-1)^{n-1}]c_1=0$。实数域中奇数 $n$ 时仅零解，故独立；偶数 $n$ 时有非零交错系数，故相关，秩恰为 $n-1$。
+\par\noindent\textbf{独立复核补注} 偶数 $n$ 的核系数由首项任意确定，故相关关系空间恰一维；奇数 $n$ 时 $2c_1=0$ 强制全零，实数域的特征非2条件在此使用。
+\exercise{9.2-2}{485}
+$m$ 个向量相关但任意 $m-1$ 个独立，证明任一零线性组合的系数或者全零或者全非零；若两组零组合系数为 $k_i,l_i$ 且 $l_1\ne0$，证明 $k_1/l_1=\cdots=k_m/l_m$。
+\sol 任一非平凡零组合若有一个系数零，便给出其余 $m-1$ 向量的非平凡关系，矛盾。故第二个组合所有 $l_i\ne0$。两组合相减 $k-(k_1/l_1)l$ 得首系数为零的零组合，由第一问必全零，所求成立。等价地，该组关系空间恰为一维。
+\par\noindent\textbf{独立复核补注} 对 $m$ 个相关向量，任意 $m-1$ 个独立使矩阵秩恰为 $m-1$，核维1；这也直接解释任意两个非零关系系数成比例。
+\exercise{9.2-3}{485}
+四阶 $A$ 的四个不同特征值为 $\lambda_i$、相应特征向量为 $\alpha_i$，令 $\beta=\sum_i\alpha_i$，证 $\beta,A\beta,A^2\beta,A^3\beta$ 独立。
+\sol 互异特征值对应的特征向量独立。若 $\sum_{j=0}^3c_jA^j\beta=0$，则 $\sum_i(\sum_jc_j\lambda_i^j)\alpha_i=0$，所以次数至多3的多项式 $p(t)=\sum_jc_jt^j$ 有四个不同根，恒零。因此所有 $c_j=0$。论证在特征值所在数域成立。
+\par\noindent\textbf{独立复核补注} 在特征向量基下四列组成的坐标矩阵为 Vandermonde 矩阵，其行列式为 $\prod_{i<j}(\lambda_j-\lambda_i)\ne0$，与多项式根数证明一致。
+\exercise{9.2-4}{485}
+$\operatorname{rank}(\alpha_1,\alpha_2,\alpha_3)=\operatorname{rank}(\alpha_1,\alpha_2,\alpha_3,\alpha_4)=3$，且 $\operatorname{rank}(\alpha_1,\alpha_2,\alpha_3,\alpha_5)=4$，求 $\operatorname{rank}(\alpha_1,\alpha_2,\alpha_3,\alpha_5-\alpha_4)$。
+\sol 前三向量独立，$\alpha_4$ 在其张成空间 $U$ 内，$\alpha_5$ 不在。若 $\alpha_5-\alpha_4\in U$ 则 $\alpha_5\in U$，矛盾。因此新增向量仍在 $U$ 外，秩为4。
+\par\noindent\textbf{独立复核补注} 在商空间 $\mathbb R^n/U$ 中，$\alpha_5-\alpha_4$ 与 $\alpha_5$ 表示同一个非零陪集，故新增向量使维数恰增1。
+\exercise{9.2-5}{485}
+$a_1,\ldots,a_n$ 两两不同，$A_{ij}=a_j^{i-1}$（$1\le i\le s\le n$），证 $Ax=0$ 的任一非零解至少有 $s+1$ 个非零分量。
+\sol 任取 $k\le s$ 列，其前 $k$ 行构成 $k$ 阶 Vandermonde 矩阵，行列式非零，故这些列独立。若非零解仅有 $k\le s$ 个非零分量，就给出这 $k$ 列的非平凡关系，矛盾。若 $s=n$，无非零解，命题真空成立。
+\par\noindent\textbf{独立复核补注} 任意大小 $k\le s$ 的列子集的前 $k$ 行行列式为相应节点差的乘积，非零；所以非零解的支撑集大小必超过 $s$。
+\exercise{9.2-6}{485}
+实 $n$ 维向量组 $A:\alpha_1,\ldots,\alpha_s$ 与 $B:\beta_1,\ldots,\beta_t$ 组间正交。证 (1) 两组分别独立则合并独立；(2) 若 $A$ 独立且 $s+t>n$，则 $B$ 相关。
+\sol 若两组的组合 $u+v=0$，因 $u\perp v$，有 $\|u\|^2+\|v\|^2=0$，所以两组合均零。各组独立即得 (1)。若 (2) 中 $B$ 也独立，(1) 会给 $s+t>n$ 个独立向量，矛盾。
+\par\noindent\textbf{独立复核补注} 组间正交传递到张成空间，且正定内积保证交空间为零；合并独立组的长度不得超过环境空间维数，故第二问由反证成立。
+\exercise{9.2-7}{485}
+两向量组 $A,B$ 秩相同，且 $A$ 可由 $B$ 线性表示，证两组等价。
+\sol $\operatorname{span}A\subseteq\operatorname{span}B$ 且两空间维数相同，故相等。于是 $B$ 的每个向量也能由 $A$ 表示，正是向量组等价。
+\par\noindent\textbf{独立复核补注} 两个向量组等价意味着张成空间相同，而不是要求原向量数目相同；维数相同的包含关系已充分。
+\exercise{9.2-8}{485}
+独立向量组 $\alpha_1,\ldots,\alpha_r$ 可由 $\beta_1,\ldots,\beta_s$ 表示，证明可替换其中 $r$ 个 $\beta$ 而保持张成空间。
+\sol 设 $W=\operatorname{span}(\beta_1,\ldots,\beta_s)$。从独立的 $\alpha$ 组出发，逐次添加一个不在当前张成空间内的 $\beta$，直到张成 $W$（若未张成必有这样的 $\beta$）。得到一组基，包含 $r$ 个 $\alpha$ 和 $\dim W-r$ 个 $\beta$。在未选择的 $\beta$ 中任取 $r$ 个删去（因 $s\ge\dim W$，数量足够），保留其余并加入 $\alpha$，所得组包含上述基且全在 $W$ 中，故等价。特别地 $r\le s$。
+\par\noindent\textbf{独立复核补注} 设 $d=\dim W$，扩基时选入 $d-r$ 个原向量，未选者有 $s-d+r\ge r$ 个；任删其中 $r$ 个仍保留该基，因而证明涵盖原 $\beta$ 组相关的情形。
+\exercise{9.2-9}{485}
+$\alpha_1,\ldots,\alpha_m$ 独立，$\beta_i=\sum_{j=1}^ma_{ji}\alpha_j$（$1\le i\le s$）。证 $\beta$ 组的秩为系数矩阵 $A=(a_{ji})$ 的秩。
+\sol 写 $U=(\alpha_1,\ldots,\alpha_m),V=(\beta_1,\ldots,\beta_s)$，则 $V=UA$。$U$ 是单射，故 $\ker V=\ker A$，秩零度定理给 $\operatorname{rank}V=\operatorname{rank}A$。
+\par\noindent\textbf{独立复核补注} 对任意系数 $x$，$UAx=0$ 当且仅当 $Ax=0$，因为 $U$ 的列独立；两矩阵列数同为 $s$，所以秩零度定理给秩相等。
+\exercise{9.2-10}{485}
+方程组
+\[
+ x_1+x_2+x_3+x_4=-1,\quad 4x_1+3x_2+5x_3-x_4=-1,\quad ax_1+x_2+3x_3+bx_4=1
+\]
+有三个线性无关解，求 $a,b$ 及通解。
+\sol 前两行独立，系数秩至少2。因右端非零且有解，非齐次解集线性张成空间维数为 $4-r+1$（例18），三个独立解要求 $r\le2$，故 $r=2$。第三行必须为前两行的组合，第二、三列给组合系数 $u+3v=1,u+5v=3$，故 $v=1,u=-2$。第一、四列给 $a=2,b=-3$，右端亦满足 $-2(-1)+(-1)=1$，条件充分。取 $x_3=s,x_4=t$，前两式解得
+$x_1=2-2s+4t,\ x_2=-3+s-5t$，即通解。此时核维2，解集张成维3，确有三个独立解。
+\par\noindent\textbf{独立复核补注} 将通解写为 $(2,-3,0,0)^T+s(-2,1,1,0)^T+t(4,-5,0,1)^T$，两个方向独立且特解不属于齐次核。三条方程均可反代，故三独立解确实存在。
+\exercise{9.2-11}{485}
+$A=\begin{pmatrix}1&a\\1&0\end{pmatrix},B=\begin{pmatrix}0&1\\1&b\end{pmatrix}$，求使 $AC-CA=B$ 有解的 $a,b$ 及所有 $C$。
+\sol 令 $C=\begin{pmatrix}p&q\\r&s\end{pmatrix}$，交换子为 $\begin{pmatrix}ar-q&q+a(s-p)\\p-r-s&q-ar\end{pmatrix}$。逐项比较得 $q=ar,b=0,p-r-s=1$；代入右上项为 $-a=1$，故 $a=-1$。全部解为 $C=\begin{pmatrix}r+s+1&-r\\r&s\end{pmatrix}$（$r,s$ 任意），反代验证。只用迹为零不足以确定 $a$。
+\par\noindent\textbf{独立复核补注} 迹条件先给 $b=0$，左上及左下两式给 $q=ar,p=r+s+1$，代入右上式恰为 $-a$，故 $a=-1$；两个自由参数没有额外约束。
+\exercise{9.2-12}{485}
+三阶实 $A$ 的首行为非零 $(a,b,c)$，$B=\begin{pmatrix}1&2&3\\2&4&6\\3&6&t\end{pmatrix}$，$AB=0$。求 $Ax=0$ 的通解。
+\sol 原题不能在全部允许参数下唯一指定一个固定基础解系。$AB=0$ 等价于 $A(1,2,3)^T=0$ 及 $(t-9)Ae_3=0$，故 $a+2b+3c=0$。
+若 $t\ne9$，则 $A$ 的每行均垂直于 $(1,2,3)^T,e_3$，且首行非零，故秩1、行空间为 $\mathbb R(-2,1,0)$；通解 $x=(u,2u,v)^T$。
+若 $t=9$，则 $1\le\operatorname{rank}A\le2$。秩2时核为 $\mathbb R(1,2,3)^T$；秩1时行空间由非零首行张成，核为平面 $ax_1+bx_2+cx_3=0$（可任选非零系数消元求参数式）。两种秩均可实现：固定非零首行并令其余行为零即秩1；另添一个垂直于 $(1,2,3)^T$ 且不平行于首行的行即秩2。因此若无额外秩或 $t$ 条件，不能宣称通解唯一确定。
+\par\noindent\textbf{独立复核补注} 若 $t\ne9$，$Ae_3=0$ 与 $A(1,2,3)^T=0$ 强制每行满足第三分量为0、第一分量为第二分量的负二倍；若 $t=9$，只剩后一向量约束，故秩1或2均可出现。
+\exercise{9.2-13}{485}
+$A=\begin{pmatrix}1&2&1\\0&1&a\\1&a&0\end{pmatrix}$，三阶 $B$ 的首列为 $u=(1,2,-3)^T$ 且 $BA=0$，求 $B$。
+\sol 记 $B=(u,v,w)$，逐列比较得 $u+w=0,2u+v+aw=0,u+av=0$。前两式给 $w=-u,v=(a-2)u$；末式给 $(a-1)^2u=0$。$u\ne0$，故 $a=1,v=w=-u$。唯一 $B=\begin{pmatrix}1&-1&-1\\2&-2&-2\\-3&3&3\end{pmatrix}$，反代成立。
+\par\noindent\textbf{独立复核补注} 消元后 $u+av=[1+a(a-2)]u=(a-1)^2u$，由于首列 $u$ 非零，唯一参数为 $a=1$；再得到 $v=w=-u$，反代三列均为0。
+\exercise{9.2-14}{486}
+实 $m\times n$ 矩阵 $A$ 满行秩 $m<n$，证明存在 $(n-m)\times n$ 矩阵 $B$ 使 $\binom AB$ 可逆且 $AB^T=0$。
+\sol 取 $\ker A$ 的一组基 $v_1,\ldots,v_{n-m}$ 作为 $B$ 的行转置，立即有 $AB^T=0$。$A$ 的行空间与 $\ker A$ 正交且维数之和为 $n$，两组行分别独立，合并后成 $\mathbb R^n$ 的基，故堆叠矩阵可逆。
+\par\noindent\textbf{独立复核补注} $\ker A$ 等于行空间的正交补，二者维数分别为 $n-m,m$。堆叠矩阵的行向量是这两个互补空间的基的并，故可逆且无须行归一化。
+\exercise{9.2-15}{486}
+三条不同实直线 $ax+2by+3c=0,bx+2cy+3a=0,cx+2ay+3b=0$，证它们交于一点当且仅当 $a+b+c=0$。
+\sol 有公共点时齐次化的系数矩阵乘 $(x,y,1)^T$ 为零，故其行列式
+$-6(a^3+b^3+c^3-3abc)=-3(a+b+c)[(a-b)^2+(b-c)^2+(c-a)^2]$
+为零。由于三条直线不同，$a=b=c$ 不可能，平方和严格正，故 $a+b+c=0$。反之此条件下 $(x,y)=(3,3/2)$ 同时满足三式；两条不同直线至多有一个公共点，故交点唯一。题设已保证各方程确实定义直线。
+\par\noindent\textbf{独立复核补注} 齐次化矩阵的行列式分解依赖恒等式 $a^3+b^3+c^3-3abc=(a+b+c)(a^2+b^2+c^2-ab-bc-ca)$；三条不同直线排除 $a=b=c$，确保平方因子非零。
+\exercise{9.2-16}{486}
+整数 $a_{ij}$，证明方程组 $x_i=2\sum_{j=1}^na_{ij}x_j$ 只有零解。
+\sol 写成 $(I-2A)x=0$。模2意义下 $I-2A\equiv I$，故整数行列式 $\det(I-2A)\equiv1\pmod2$，为非零奇数。因此系数矩阵可逆，实数（乃至复数）解只能为零。
+\par\noindent\textbf{独立复核补注} 整数行列式的模2同余来自行列式的整数多项式表达；其值为奇数，不可能为0，故即使未知量不是整数也只有零解。
+\exercise{9.2-17}{486}
+求参数 $m,n,t$ 使两非齐次方程组同解：
+\[
+\begin{cases}x_1+x_3-2x_4=-6\\4x_1-x_2-x_3-x_4=1\\3x_1-x_2-x_3=3\end{cases}
+\quad
+\begin{cases}x_1+mx_2-x_3-x_4=-5\\nx_2-x_3-2x_4=-11\\x_3-2x_4=-t+1.\end{cases}
+\]
+\sol 按原印刷题面，第一组后两式相减得 $x_1-x_4=-2$，继而首式给 $x_3=x_4-4$，第三式给 $x_2=2x_4-5$。因此第一组通解为 $(s-2,2s-5,s-4,s)^T$，$s$ 为任意实数。若两组同解，第二组第三式必须对全部 $s$ 成立，即 $-s-4=-t+1$ 对所有 $s$ 成立，显然不可能。故不存在这样的参数三元组；仅此一式即矛盾，不需擅自更改印刷数据来凑出解。
+\par\noindent\textbf{独立复核补注} 第一组解方向为 $(1,2,1,1)^T$，而第二组第三行的系数与此方向的内积为 $1-2=-1$。同解必须具有相同齐次方向空间，此处矛盾与 $m,n,t$ 无关。
+\exercise{9.2-18}{486}
+二次型 $f=x_1^2+ax_2^2+x_3^2+2x_1x_2-2x_2x_3-2ax_1x_3$ 的标准形为 $y_1^2-y_2^2+by_3^2$，$\beta=(1,-1,b)^T$，求 $Ax=\beta$，$A$ 为二次型矩阵。
+\sol 按通常的实可逆线性替换（合同）理解标准形，配方
+\[
+ f=(x_1+x_2-ax_3)^2+(a-1)(x_2+x_3)^2-(a-1)(a+2)x_3^2.
+\]
+替换可逆，故由惯性定理，$a=1$ 不可能；$a=-2$ 时须 $b=0$；$a<-2$ 时须 $b<0$；$-2<a<1$ 或 $a>1$ 时须 $b>0$。这些条件也充分（按非零系数缩放并重排变量）。原题的合同标准形不足以唯一确定 $a,b$ 的数值。
+矩阵 $A=\begin{pmatrix}1&1&-a\\1&a&-1\\-a&-1&1\end{pmatrix}$。消元得
+$x_1+x_2-ax_3=1,\ (a-1)(x_2+x_3)=-2,\ -(a-1)(a+2)x_3=b+a+2$。
+当 $a=-2,b=0$，通解 $x=(1/3-s,2/3-s,s)^T$。其余允许参数下唯一解为
+$x_3=-(b+a+2)/[(a-1)(a+2)],\quad x_2=-2/(a-1)-x_3,\quad x_1=1-x_2+ax_3$。
+逐式反代成立。若另要求标准形由正交变换得到，则须保持特征值。特征多项式为 $(\lambda-a+1)(\lambda-a-2)(\lambda+a-1)$，故同时含特征值 $1,-1$ 的充要条件为 $a=0$ 或 $a=2$（亦可由 $\det(A-I)=-a(a-2)(a+1)$、$\det(A+I)=-a(a-2)(a+3)$ 验证）。迹给 $b=a+2$。此时 $(a,b)=(0,2)$ 的唯一解为 $(1,0,2)^T$，$(a,b)=(2,4)$ 的唯一解为 $(-3,0,-2)^T$，由上述消元式直接算出。一般合同解释与正交解释须区分。
+\par\noindent\textbf{独立复核补注} 合同仅保持惯性指数，不保持非零特征值数值；正交合同同时是相似变换，故须另用特征多项式。奇异情形 $a=-2$ 的兼容条件为 $b=0$，由末消元式直接检验。
+\exercise{9.2-19}{486}
+$A$ 为 $m\times n$，证明存在 $n\times m$ 矩阵 $X$ 使 $AXA=A$。
+\sol 取秩标准形 $A=PJQ$，$P,Q$ 可逆，$J$ 左上为 $I_r$、其余零。令 $X=Q^{-1}J^TP^{-1}$，因 $JJ^TJ=J$，有 $AXA=PJJ^TJQ=A$。$r=0$ 时也成立。这是广义逆的存在性，不要求 $A$ 可逆。
+\par\noindent\textbf{独立复核补注} 秩标准形的转置 $J^T$ 为 $n\times m$，且 $JJ^TJ=J$，所以构造出的 $X$ 具有正确尺寸；这只是一个广义逆，不主张唯一性。
+\exercise{9.2-20}{486}
+$A,B,C$ 同阶，若 $\operatorname{rank}A=\operatorname{rank}(BA)$，证 $\operatorname{rank}(AC)=\operatorname{rank}(BAC)$。
+\sol 将 $B$ 限制于 $\operatorname{im}A$，其像为 $\operatorname{im}(BA)$，维数相等说明该限制单射。因此在子空间 $\operatorname{im}(AC)\subseteq\operatorname{im}A$ 上仍单射，像的维数等于原维数，即结论。
+\par\noindent\textbf{独立复核补注} 秩相等推出 $\ker B\cap\operatorname{im}A=\{0\}$，故也与较小空间 $\operatorname{im}(AC)$ 交为零；秩零度定理给所求等式。
+\exercise{9.2-21}{486}
+$\alpha_1,\alpha_2,\alpha_3$ 为 $\mathbb R^3$ 的基，$\beta_1=2\alpha_1+2k\alpha_3,\beta_2=2\alpha_2,\beta_3=\alpha_1+(k+1)\alpha_3$。证 $\beta$ 组为基，并求存在非零向量在两基下坐标相同的 $k$ 及全部这样的向量。
+\sol 令 $U=(\alpha_1,\alpha_2,\alpha_3),V=(\beta_1,\beta_2,\beta_3)$，则 $V=UM$，$M=\begin{pmatrix}2&0&1\\0&2&0\\2k&0&k+1\end{pmatrix}$。$\det M=4$ 恒非零，故新组为基。公共坐标 $x\ne0$ 必须满足 $Ux=Vx$，即 $(M-I)x=0$。$\det(M-I)=-k$，故恰在 $k=0$ 有非零解；此时 $x_2=0,x_1+x_3=0$。所以全部非零向量为 $\xi=s(\alpha_1-\alpha_3)$（$s\ne0$），反代两基坐标均为 $(s,0,-s)^T$。
+
+\par\noindent\textbf{独立复核补注} $M-I$ 的第二行给 $x_2=0$，第一行给 $x_3=-x_1$，第三行变为 $kx_1=0$；非零解恰要求 $k=0$。此时任意非零 $s$ 的公共坐标均如正文。
+% SOURCE-PART chapter09-9.3-examples-01-21.tex 9031d43acf00c79a8036e95411d2c77a7cf57ce9
+% 原书印刷486--499页（PDF493--506）；按编号重述、独立解析。
+\section{特征值与特征向量}
+\ex{1}{486--487}
+可逆矩阵 $A$ 各行和均为 $k$，求 $2A^{-1}+4A$ 的一个特征值及特征向量。
+\sol 令 $e=(1,\ldots,1)^T$，则 $Ae=ke$，可逆性给 $k\ne0$，故 $A^{-1}e=k^{-1}e$。所求特征值 $2/k+4k$，对应非零向量 $e$。
+\par\noindent\textbf{独立复核补注} $e\ne0$，故可逆性排除 $k=0$；所求矩阵在同一特征直线上作用为 $2/k+4k$，不需要 $A$ 可对角化。
+\ex{2}{487}
+$A=\begin{pmatrix}a&-1&c\\5&b&3\\1-c&0&-a\end{pmatrix}$，$\det A=-1$，伴随矩阵 $A^*$ 有特征向量 $\alpha=(-1,-1,1)^T$，特征值 $\lambda_0$，求参数。
+\sol 由 $AA^*=-I$ 得 $\lambda_0 A\alpha=-\alpha$，所以 $\lambda_0\ne0$。比较分量得 $\lambda_0(c-a+1)=1,\lambda_0(-b-2)=1,\lambda_0(c-a-1)=-1$。首末相减得 $\lambda_0=1$，进而 $c=a,b=-3$。代入行列式得 $\det A=a-3=-1$，故 $a=c=2$。反代 $A\alpha=-\alpha$ 及 $\det A=-1$ 即验证。
+\par\noindent\textbf{独立复核补注} 首末两分量的方程相减给 $2\lambda_0=2$；在 $a=c,b=-3$ 时直接展开得行列式 $a-3$，因此唯一参数组满足全部约束。
+\ex{3}{487--488}
+$A=I_3+bb^T$，$b=(b_1,b_2,b_3)^T$，$b^Tb=1$，求特征值及特征向量。
+\sol $Ab=2b$，且 $x\in b^\perp$ 时 $Ax=x$。实正交直和 $\mathbb R^3=\mathbb Rb\oplus b^\perp$ 给特征值2（一重）、1（二重），各特征空间分别为 $\mathbb Rb$ 与 $\{x:b^Tx=0\}$，特征向量取非零者。原书列出的两个向量以 $b_1\ne0$ 为前提；若 $b_1=0$，须改选非零分量作消元主元，不能称原两向量必独立。一般秩1矩阵 $uv^T$ 的特征多项式为 $t^{n-1}(t-v^Tu)$，若 $v^Tu=0$，全部特征值均为零，原评注所谓非零特征值也需此限制。
+\par\noindent\textbf{独立复核补注} $bb^T$ 是秩1正交投影；若需显式构造 $b^\perp$ 的基，任选 $b_j\ne0$，对每个 $i\ne j$ 取 $e_i-(b_i/b_j)e_j$，两向量由非主元分量立即知独立。
+\ex{4}{488}
+三阶 $A$ 满足 $\det A=12,2A^3-A^2-13A=6I$，求三主对角余子式之和。
+\sol 各特征值满足 $(\lambda+2)(\lambda-3)(2\lambda+1)=0$，三根乘积须为12。唯一多重集为 $-2,-2,3$（正积需两负一正，乘积12迫使两负均为-2）。故 $A^*=12A^{-1}$ 的特征值为 $-6,-6,4$，所求为 $\operatorname{tr}A^*=-8$。
+\par\noindent\textbf{独立复核补注} 可能根为 $-2,3,-1/2$，三根乘积为正只能有零个或两个负根；全正时乘积27，两负一正时只有 $(-2)^2\cdot3=12$，故迹的计算唯一。
+\ex{5}{488--489}
+是否存在三阶实矩阵 $A$ 满足 $\operatorname{tr}A=0,A^2+A^T=I$？
+\sol 转置并代入 $A^T=I-A^2$ 得 $A^4-2A^2+A=0$，故特征值均在 $0,1,(-1\pm\sqrt5)/2$ 中。设后两根的重数为 $p,q$，根1的重数为 $r$。迹零及 $\sqrt5$ 无理给 $p=q=r$。若 $p=0$，全部特征值为0，$\operatorname{tr}A^2=0$；若 $p=1$，三特征值为 $1,(-1\pm\sqrt5)/2$，平方和为 $1+3=4$。但原式取迹给 $\operatorname{tr}A^2=3$，两种情况均矛盾，故不存在。此处迹的幂次恒等式不要求矩阵可对角化。
+\par\noindent\textbf{独立复核补注} 矩阵多项式分解为 $A(A-I)(A^2+A-I)=0$。四个标量根互异，但本证明仅用代数重数计算迹；迹为0给 $p=q$ 与 $r=p$，三阶限制只剩两种情形。
+\ex{6}{489}
+$AX_i=\lambda_i BX_i$，$X_i\ne0$，$\lambda_i$ 两两不同。证 (1) $B$ 可逆时 $X_i$ 独立；(2) $A,B$ 对称时 $X_i^TAX_j=X_i^TBX_j=0$（$i\ne j$）。
+\sol (1) $B^{-1}AX_i=\lambda_i X_i$，不同特征值的向量独立。(2) 对称性给 $\lambda_jX_i^TBX_j=X_i^TAX_j=X_j^TAX_i=\lambda_i X_i^TBX_j$，故两双线性型均为零。不需在第二问假设 $B$ 可逆。
+\par\noindent\textbf{独立复核补注} 第二问从 $X_i^TAX_j=\lambda_jX_i^TBX_j$ 与转置后的 $\lambda_i$ 表达式相减，互异特征值保证相应双线性型为0；不能由此在不定型下无条件推出独立。
+\ex{7}{489--490}
+实对称 $n$ 阶 $A$（$n>1$）各行和为0，且 $2,3,\ldots,n$ 均为特征值，求伴随矩阵。
+\sol 全1向量 $e$ 对应特征值0，其余 $n-1$ 个特征值已知，故 $\ker A=\mathbb Re$。伴随矩阵每列在核中，且其对称，故 $A^*=cee^T$。特征多项式 $\lambda\prod_{j=2}^n(\lambda-j)$ 的一次项系数为 $(-1)^{n-1}n!$，也等于 $(-1)^{n-1}\operatorname{tr}A^*$。所以 $nc=n!$，答案 $(n-1)!ee^T$。
+\par\noindent\textbf{独立复核补注} 也可直接以正交谱分解计算伴随矩阵：零特征值对应的余子式特征值为 $\prod_{j=2}^nj=n!$，其余为0；零空间正交投影为 $ee^T/n$，故结果相同。
+\ex{8}{490}
+三阶 $A$ 满足 $\det(A-I)=\det(A-2I)=\det(A+I)=2$，求 $\det(A+3I)$。
+\sol 首一多项式 $p(t)=\det(tI-A)$ 满足 $p(1)=p(2)=p(-1)=-2$，故 $p(t)+2=(t-1)(t-2)(t+1)$。取 $t=-3$ 得 $p(-3)=-42$，故所求 $-p(-3)=42$。无需先求特征值。
+\par\noindent\textbf{独立复核补注} 三阶时 $\det(A-tI)=-p(t)$，所以给定值均对应 $p(t)=-2$；首一三次多项式 $p+2$ 有三个不同已知根，确定为所列乘积。
+\ex{9}{490--491}
+实方阵 $A$ 每行绝对值和严格小于1，证 $\det(I+A)>0$。
+\sol 对任意 $t\in[0,1]$，若 $(I+tA)x=0$ 有非零解，选 $|x_i|=\max_j|x_j|>0$，则 $|x_i|\le t\sum_j|a_{ij}||x_j|<|x_i|$，矛盾。故 $I+tA$ 全程可逆；行列式连续且从1出发不经过0，所以 $\det(I+A)>0$。同理实严格行对角占优矩阵行列式与对角元乘积同号（将非对角部分连续缩放至零）。
+\par\noindent\textbf{独立复核补注} 严格行占优使 $I+tA$ 对每个 $0\le t\le1$ 均无核，且行列式是实连续函数；正号来自连续路径而不是仅从可逆性推出。
+\ex{10}{491}
+$BA=I-A-B$，若 $A$ 实反对称，证明 $B$ 正交且 $-1$ 不是其特征值。
+\sol $(I+A)x=0$ 时，左乘 $x^T$ 得 $\|x\|^2=0$，故 $I+A$ 可逆；同理 $I-A$ 可逆。题式给 $B=(I-A)(I+A)^{-1}$。由 $A^T=-A$ 与这些多项式矩阵及逆的交换性，$B^TB=I$。又 $I+B=2(I+A)^{-1}$ 可逆，故 $-1$ 不是特征值。
+\par\noindent\textbf{独立复核补注} 由 $B(I+A)=I-A$ 得 Cayley 变换；$I+B=[(I+A)+(I-A)](I+A)^{-1}$，故 $-1$ 不可能为特征值。
+\ex{11}{491--492}
+$A$ 为 $m$ 阶、$B$ 为 $n$ 阶方阵，$f_B$ 为 $B$ 的特征多项式，证明 $f_B(A)$ 可逆当且仅当二者无公共特征值。
+\sol 在复数域分解 $f_B(t)=\prod_{j=1}^n(t-\mu_j)$，代入矩阵得 $f_B(A)=\prod_j(A-\mu_jI)$。行列式为 $\prod_{j,i}(\lambda_i-\mu_j)$，其中 $\lambda_i$ 是 $A$ 的特征值（含代数重数）。此积非零当且仅当全部差非零。若原矩阵为实矩阵，仍需检查复特征值，不仅检查实特征值。
+\par\noindent\textbf{独立复核补注} 因子行列式的非零性等价于 $\mu_j$ 不属于 $A$ 的复谱。即使原矩阵为实矩阵，复域计算的行列式仍等于原实行列式。
+\ex{12}{492}
+$A$ 为 $m\times n$、$B$ 为 $n\times m$，$m\ge n$。证 $\det(\lambda I_m-AB)=\lambda^{m-n}\det(\lambda I_n-BA)$；再求对角元 $a_ib_i$、非对角元 $1+a_ib_j$ 的 $n$ 阶行列式 $D_n$。
+\sol 对 $\lambda\ne0$，块矩阵 $\begin{pmatrix}\lambda I_m&A\\B&I_n\end{pmatrix}$ 分别按两个对角块消元，行列式等于 $\det(\lambda I_m-AB)$ 及 $\lambda^m\det(I_n-\lambda^{-1}BA)$。两侧多项式恒等，故 $\lambda=0$ 也成立。第二问令 $U=[e,a],V=[e,b]^T$（即两行为 $e^T,b^T$），原矩阵为 $UV-I_n$。Sylvester 恒等式 $\det(I-UV)=\det(I-VU)$ 对任意相容尺寸成立（同一块消元），故
+$D_n=(-1)^n[(1-n)(1-\sum a_ib_i)-(\sum a_i)(\sum b_i)]$。含 $n=1$ 情形。非零特征值及其代数重数对 $AB,BA$ 相同。
+\par\noindent\textbf{独立复核补注} 在第二问，$VU=\begin{pmatrix}n&\sum a_i\\\sum b_i&\sum a_ib_i\end{pmatrix}$，由 $\det(UV-I_n)=(-1)^n\det(I_2-VU)$ 直接得公式，无须 $n\ge2$。
+\ex{13}{492--493}
+若 $AB=BA$，原题要求证明两方阵有公共特征向量。
+\sol 在复数域，取 $A$ 的一个特征空间 $E_\lambda\ne0$。因 $AB=BA$，$B(E_\lambda)\subseteq E_\lambda$。限制 $B|_{E_\lambda}$ 有特征向量 $v\ne0$（复数域代数闭），则 $Av=\lambda v,Bv=\mu v$。在实数域原结论并非无条件成立：$A=I_2,B=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ 交换但 $B$ 无实特征向量。若 $A,B$ 都是实对称矩阵，则限制是实自伴算子，有实公共特征向量，且可得到公共正交特征基。
+\par\noindent\textbf{独立复核补注} 实数域反例中的旋转矩阵特征多项式为 $t^2+1$，没有实根；因此公共实特征向量的断言必须补充数域或实谱条件。
+\ex{14}{493--494}
+$A$ 有 $n$ 个互异特征值，原题声称 $AB=BA$ 的充要条件为 $A,B$ 有完全相同的特征向量。
+\sol 原题必要性按全部非零特征向量集合的字面含义不成立。取 $A=\operatorname{diag}(1,2),B=I_2$，二者交换，但 $(1,1)^T$ 仅为 $B$ 的特征向量。正确表述为：$AB=BA$ 当且仅当 $A$ 的每个特征向量都是 $B$ 的特征向量（等价于有公共特征向量基）。必要性由 $B$ 保持 $A$ 的每个一维特征空间；充分性由公共基下二者均为对角阵。若再要求 $B$ 也具有 $n$ 个互异特征值，双方的全部特征向量集合才相同。数域须包含 $A$ 的全部特征值。
+\par\noindent\textbf{独立复核补注} 交换性只强制 $B$ 在 $A$ 的每个一维特征空间上为标量作用，若这些标量重复，$B$ 的特征空间会合并，故全部特征向量集合可以严格更大。
+\ex{15}{494}
+$A=\begin{pmatrix}3&2&-2\\k&-1&-k\\4&2&-3\end{pmatrix}$，何时可对角化？求相似变换。
+\sol 直接展开 $\det(\lambda I-A)=(\lambda+1)^2(\lambda-1)$。可对角化当且仅当 $\operatorname{rank}(A+I)=1$。第一、三行相同，第二行 $(k,0,-k)$ 必须与 $(4,2,-2)$ 成比例，故 $k=0$。此时 $P=\begin{pmatrix}-1&1&1\\2&0&0\\0&2&1\end{pmatrix}$，三列依次为 $-1,-1,1$ 的特征向量，$\det P=2\ne0$，故 $P^{-1}AP=\operatorname{diag}(-1,-1,1)$。
+\par\noindent\textbf{独立复核补注} 在 $k=0$ 时，$A+I$ 的非零行均为 $(4,2,-2)$，故重根 $-1$ 的几何重数2；所列 $P$ 的三列逐一满足 $AP=P\operatorname{diag}(-1,-1,1)$。
+\ex{16}{494--495}
+证明特征值 $\lambda_0$ 的几何重数不大于代数重数 $k$。
+\sol 取 $E_{\lambda_0}$ 的一组基（维数 $d$）并扩充为全空间的基。相似矩阵为 $\begin{pmatrix}\lambda_0I_d&*\\0&C\end{pmatrix}$，故特征多项式含因子 $(t-\lambda_0)^d$，所以 $d\le k$。原书评注任意矩阵可相似于上三角矩阵，须限定特征多项式在该数域完全分裂（如复数域）；实旋转矩阵反例说明实数域不可无条件使用。
+\par\noindent\textbf{独立复核补注} 扩基后的左下块为0源于特征空间不变性，因而特征多项式可按对角块分解。此证明只需要给定的特征值属于底域，不要求其余特征值均属于该域。
+\ex{17}{495--496}
+$A=\begin{pmatrix}1&-2&2\\a&b&c\\d&e&-2\end{pmatrix}$ 与 $\operatorname{diag}(2,2,-7)$ 相似，$B^2=BA$，$B=(\alpha_1,\alpha_2,\alpha_3)$，$B^{2023}=(\beta_1,\beta_2,\beta_3)$。求 $\beta_i$ 的列表示。
+\sol 迹给 $b=-2$，相似性给 $2I-A$ 秩1。首行为 $(1,2,-2)$，第二行的第二项为4，第三行第三项为4，故第二、三行分别为首行的2倍、-2倍，得 $a=-2,c=4,d=2,e=4$。令 $v=(1,2,-2)^T$，则 $A=2I-vv^T$，$v^Tv=9$。正交投影 $H=vv^T/9$ 给 $A=2(I-H)-7H$，所以 $A^{2022}=2^{2022}(I-H)+7^{2022}H$。由 $B^2=BA$ 左乘并归纳 $B^{2023}=BA^{2022}$（无须假设 $AB=BA$）。令 $u=\alpha_1+2\alpha_2-2\alpha_3$，则
+$\beta_1=2^{2022}\alpha_1+(7^{2022}-2^{2022})u/9$，
+$\beta_2=2^{2022}\alpha_2+2(7^{2022}-2^{2022})u/9$，
+$\beta_3=2^{2022}\alpha_3-2(7^{2022}-2^{2022})u/9$。
+\par\noindent\textbf{独立复核补注} 归纳关系为 $B^{k+1}=B^{k-1}B^2=B^kA=BA^k$，不需交换 $A,B$。由于指数2022为偶数，$(-7)^{2022}=7^{2022}$，投影分解的符号正确。
+\ex{18}{497}
+$A\alpha_i=\alpha_{i+1}$（$i<n$），$A\alpha_n=0,\alpha_n\ne0$，原题要求证明 $A$ 不可对角化。
+\sol 若 $\sum c_i\alpha_i=0$，先施加 $A^{n-1}$ 得 $c_1=0$，依次降幂得全部 $c_i=0$，故为基。于是 $A^n=0$，但 $A^{n-1}\alpha_1=\alpha_n\ne0$。当 $n\ge2$ 时 $A\ne0$，而可对角化的幂零矩阵只能为零，矛盾。原题需补 $n\ge2$；$n=1$ 时 $A=0$ 本来就是对角矩阵。
+\par\noindent\textbf{独立复核补注} 若原矩阵阶数为 $n$，上述链长恰为 $n$，独立性使其构成基；$n\ge2$ 时链中 $A\alpha_{n-1}=\alpha_n\ne0$，故非零幂零。若 $n=1$，反例为一阶零矩阵。
+\ex{19}{497--498}
+$A^2-3A+2I=0$，证明 $A$ 可对角化并构造变换矩阵。
+\sol $P_1=2I-A,P_2=A-I$ 满足 $P_1+P_2=I,P_i^2=P_i,P_1P_2=P_2P_1=0$。它们的像恰为 $E_1,E_2$（对相应特征向量作用为恒等），故全空间为直和。分别取 $P_1,P_2$ 的极大独立列组拼成可逆 $P$，则 $P^{-1}AP=\operatorname{diag}(I_{\operatorname{rank}P_1},2I_{\operatorname{rank}P_2})$。某个像为零时相应块为空。
+\par\noindent\textbf{独立复核补注} 由 $(A-I)(A-2I)=0$ 可验 $(A-I)P_1=0,(A-2I)P_2=0$；每个相应特征向量又被投影保持不变，故两个像恰为相应特征空间。
+\ex{20}{498--499}
+$A$ 有特征向量基 $X_1,\ldots,X_n$，对应特征值 $\lambda_i$，证明 $(\lambda_1I-A)X=X_1$ 无解。
+\sol 展开 $X=\sum c_iX_i$，左侧为 $\sum_{i=2}^nc_i(\lambda_1-\lambda_i)X_i$，在 $X_1$ 方向系数为零，不可能等于 $X_1$。即 $P^{-1}X_1=e_1$，原书方法1无需另外调换基列。结论允许特征值重复。
+\par\noindent\textbf{独立复核补注} 在特征向量基下，$(\lambda_1I-A)$ 的第一行全零，因此右端 $e_1$ 不在其像中。即使 $\lambda_1$ 有重数，第一坐标矛盾仍成立。
+\ex{21}{499}
+实对称 $A$，证明存在唯一实对称 $B$ 满足 $B^{2023}=A$，且 $AB=BA,B=p(A)$。
+\sol 谱定理给 $A=Q\operatorname{diag}(\lambda_i)Q^T$，取实奇次根 $B=Q\operatorname{diag}(\lambda_i^{1/2023})Q^T$，立即满足要求。对互异特征值 $\mu_1,\ldots,\mu_s$，Lagrange 插值给次数小于 $s$ 的实多项式 $p$，使 $p(\mu_j)=\mu_j^{1/2023}$，故 $B=p(A)$。若另一实对称 $C$ 满足 $C^{2023}=A$，对 $C$ 使用正交谱分解，每个特征值 $c$ 满足 $p(c^{2023})=c$（实奇次根唯一），故 $p(A)=p(C^{2023})=C$，即唯一。此证不从“二者的特征向量均为 $A$ 的特征向量”错误推出共有特征基。多项式仅在指定次数上界时唯一（可加任意倍最小多项式）；原书末评注无条件称矩阵多项式表示必须可对角化也不成立，如 $p(t)=t$ 对任何矩阵成立。
+
+\par\noindent\textbf{独立复核补注} 取实奇次根函数在 $A$ 的有限谱上插值，得到与谱分解选基无关的 $p(A)$。另一对称根 $C$ 的实特征值满足 $p(c^{2023})=c$，因此唯一性只在实对称类内成立；不主张所有非对称矩阵根唯一。
+% SOURCE-PART chapter09-9.3-exercises-01-23.tex 4f2dde8b73928ad9277700deef64421531ca6736
+% 印刷500--501页（PDF507--508）；原题重述与独立解析。
+\subsection*{习题9.3及独立解析}
+\addcontentsline{toc}{subsection}{习题9.3及独立解析}
+\exercise{9.3-1}{500}
+三阶反对称矩阵 $A$ 满足 $\operatorname{rank}(A+I)<3$，求 $\det(2A^2+A+I)$。
+\sol 数域必须区分。若 $A$ 为实反对称矩阵，$(A+I)x=0$ 对实向量左乘 $x^T$ 得 $\|x\|^2=0$，因此题设不可能成立。若允许复反对称矩阵（普通转置而非共轭转置），由 $p_A(-t)=-p_A(t)$（三阶且 $A^T=-A$），根 $-1$ 必伴随根1、0，且恰为这三个互异根。于是所求为 $(2+1+1)(2-1+1)\cdot1=8$。复情形确可实现，例如 $A=\begin{pmatrix}0&i&0\\-i&0&0\\0&0&0\end{pmatrix}$。若按本章实矩阵默认约定，原题无解，不应只写数值8。
+\par\noindent\textbf{独立复核补注} 在实域 $A+I$ 无非零实核，故必满秩；在复普通转置情形，示例矩阵的平方为 $\operatorname{diag}(1,1,0)$，其谱为 $1,-1,0$，确证条件版数值8可实现。
+\exercise{9.3-2}{500}
+$A$ 的特征值为 $\lambda_1,\ldots,\lambda_n$，求 $H=\begin{pmatrix}A&4I\\I&A\end{pmatrix}$ 的特征值。
+\sol 两个 $n$ 维子空间 $\{(2v,v):v\}$ 与 $\{(-2v,v):v\}$ 直和且不变。分别用第二分量标记，其限制算子为 $A+2I,A-2I$，故全部特征值为 $\lambda_i+2,\lambda_i-2$（含代数重数），无需 $A$ 可对角化。
+\par\noindent\textbf{独立复核补注} 对 $(\pm2v,v)$ 作块乘法，第二分量为 $(A\pm2I)v$，第一分量为其 $\pm2$ 倍；两个不变子空间交为0，故特征多项式为两个限制特征多项式之积。
+\exercise{9.3-3}{500}
+实上 Hessenberg 型矩阵（上邻对角为非零 $b_i$，更上方均0，下方任意）有 $n$ 个独立特征向量，证 $n$ 个特征值互异。
+\sol 对固定 $\lambda$，$(A-\lambda I)x=0$ 的前 $n-1$ 行依次唯一地由 $x_1$ 确定 $x_2,\ldots,x_n$，因为 $b_i\ne0$。故特征空间维数最多1。已有 $n$ 个独立特征向量，则必须来自 $n$ 个互异特征值。
+\par\noindent\textbf{独立复核补注} 前 $i$ 行的第 $i$ 行中仅 $x_{i+1}$ 尚未确定，其系数 $b_i\ne0$，故递推唯一；若 $x_1=0$，所有分量均零，特征空间维数至多1。
+\exercise{9.3-4}{500}
+$P=\begin{pmatrix}a&c&0\\c&b&0\\0&0&d\end{pmatrix}$ 可逆，$P^{-1}AP=\begin{pmatrix}0&-1&0\\1&0&0\\0&0&-1\end{pmatrix}$，求 $A^{2022}$。
+\sol 右侧的二维旋转块平方为 $-I_2$，故其2022次幂为 $\operatorname{diag}(-1,-1,1)$。此矩阵与块对角 $P$ 交换，所以 $A^{2022}=\operatorname{diag}(-1,-1,1)$。
+\par\noindent\textbf{独立复核补注} 指数2022除以4余2，二维旋转块的对应幂为 $-I_2$；一维块 $(-1)^{2022}=1$，与任意同分块的 $P$ 交换。
+\exercise{9.3-5}{500}
+实对称矩阵 $A$ 满足 $A^3+A^2+A=3I$，求 $A$。
+\sol 特征值为实数，满足 $(\lambda-1)(\lambda^2+2\lambda+3)=0$，后因式无实根，故全为1。谱定理得 $A=I$。反代成立。
+\par\noindent\textbf{独立复核补注} 二次因式 $\lambda^2+2\lambda+3=(\lambda+1)^2+2>0$ 对所有实 $\lambda$ 成立。实对称性确保全谱为实且可正交对角化，故没有非平凡 Jordan 块。
+\exercise{9.3-6}{500}
+非负矩阵 $A$ 每行和为1，证有特征值1且所有特征值的模不超过1。
+\sol $Ae=e$（$e$ 为全1向量）。任取复特征向量 $x\ne0$ 及 $\lambda$，选 $|x_i|=\max|x_j|$，则 $|\lambda||x_i|\le\sum_j a_{ij}|x_j|\le |x_i|$，故 $|\lambda|\le1$。
+\par\noindent\textbf{独立复核补注} 行和条件给 $\|A\|_\infty=1$；逐分量估计适用于复特征向量，因此不只约束实特征值。非负性不可简单替换为仅行代数和为1。
+\exercise{9.3-7}{500}
+实反对称 $A$，证 $Q=(I-A)(I+A)^{-1}$ 正交且无特征值 $-1$。
+\sol 同例10：若 $I\pm A$ 有非零实核向量，左乘其转置得平方范数为0，矛盾。由转置公式及多项式交换性，$Q^T=(I-A)^{-1}(I+A)=Q^{-1}$。且 $Q+I=2(I+A)^{-1}$ 可逆。
+\par\noindent\textbf{独立复核补注} 因 $I+A$ 与 $I-A$ 交换，其逆也交换，故 $Q^TQ=I$；$Q+I$ 的表达式可直接通分验证。
+\exercise{9.3-8}{500}
+$A=\begin{pmatrix}-2&-2&1\\2&x&-2\\0&0&-2\end{pmatrix}$ 与 $B=\begin{pmatrix}2&1&0\\0&-1&0\\0&0&y\end{pmatrix}$ 相似，求可逆 $P$ 使 $P^{-1}AP=B$。
+\sol $-2$ 是 $A$ 的特征值，因此 $y=-2$。比较迹得 $x-4=2-1-2=-1$，故 $x=3$。代入后两矩阵特征值均为 $2,-1,-2$，相似条件相容。取 $p_1=(-1,2,0)^T,p_2=(1,0,0)^T,p_3=(-1,2,4)^T$，直接验证 $Ap_1=2p_1,Ap_2=p_1-p_2,Ap_3=-2p_3$。故 $P=(p_1,p_2,p_3)$ 满足 $AP=PB$，且 $\det P=-8\ne0$。
+\par\noindent\textbf{独立复核补注} 特征值 $-2$ 必来自 $B$ 的第三对角元 $y$；迹比较后 $A$ 的左上块特征多项式为 $(t-2)(t+1)$。所列 $P$ 的列乘法给 $AP=PB$，比仅比较特征多项式更直接。
+\exercise{9.3-9}{500}
+$A^2=A,B^2=B$，$I-A-B$ 可逆，证 $\operatorname{tr}A=\operatorname{tr}B$。
+\sol 令 $T=I-A-B$，则 $TA=-BA=BT$，故 $B=TAT^{-1}$。相似矩阵迹相同，结论甚至加强为二者相似。
+\par\noindent\textbf{独立复核补注} 展开 $TA=A-A^2-BA=-BA$ 及 $BT=B-BA-B^2=-BA$，可逆 $T$ 即为相似变换。无需假定两个幂等矩阵交换。
+\exercise{9.3-10}{500}
+同阶 $A,B$ 满足 $\operatorname{rank}A+\operatorname{rank}B<n$，证有公共特征值和公共特征向量。
+\sol $\dim(\ker A\cap\ker B)\ge\dim\ker A+\dim\ker B-n=n-\operatorname{rank}A-\operatorname{rank}B>0$。取非零公共核向量，公共特征值为0。
+\par\noindent\textbf{独立复核补注} 核交空间维数的下界严格正，故存在同一个非零向量被 $A,B$ 同时映为0；此结论无需两个矩阵交换或可对角化。
+\exercise{9.3-11}{500}
+三阶实正交矩阵 $A$ 满足 $\det A=1$，证其特征多项式为 $\lambda^3-a\lambda^2+a\lambda-1$，$-1\le a\le3$。
+\sol 对复特征向量，$A^{\mathrm H}A=I$ 保持 Hermite 范数，故特征值模均为1。实特征值为 $\pm1$，非实根成共轭对且乘积1。三根乘积1，必可选一根1，其余两根为 $z,\bar z$（包括二者同为1或-1），$|z|=1$。于是多项式 $(\lambda-1)(\lambda^2-2\operatorname{Re}z\,\lambda+1)$，令 $a=1+2\operatorname{Re}z$ 即得范围。每个范围内值均可由二维旋转块直和1实现。
+\par\noindent\textbf{独立复核补注} 任一实正交矩阵的复特征值模为1，三阶实特征多项式至少有一个实根；行列式为1保证存在根1。展开 $(t-1)(t^2-2ct+1)$ 得 $a=1+2c$，$c\in[-1,1]$。
+\exercise{9.3-12}{500}
+$\lambda\ne0$ 为 $AB,BA$ 的特征值，证明对应特征空间维数相等。
+\sol $B:E_\lambda(AB)\to E_\lambda(BA)$，因 $BA(Bv)=B(ABv)=\lambda Bv$。若 $Bv=0$，由 $ABv=\lambda v$ 得 $v=0$；且逆映射为 $\lambda^{-1}A$，因为两个复合在相应特征空间均为恒等。故为同构。适用于相容矩形矩阵，非零条件不可省。
+\par\noindent\textbf{独立复核补注} 在两个特征空间上，$AB=\lambda I$ 和 $BA=\lambda I$ 分别成立，故映射 $B$ 的逆确为 $\lambda^{-1}A$；$\lambda=0$ 时该构造不适用且矩形矩阵核维可以不同。
+\exercise{9.3-13}{500}
+$n$ 阶 $A$ 秩1。证 (1) $A=XY^T$，$X,Y$ 非零列向量；(2) 原题称 $A$ 可对角化当且仅当 $Y^TX=0$。
+\sol 选非零列 $X$，各列均为其标量倍，系数组成 $Y^T$，且 $Y\ne0$。第二问原命题的等号条件恰好写反。令 $c=Y^TX$，则 $A^2=cA$。若 $c\ne0$，$\mathbb F^n=\ker Y^T\oplus\mathbb FX$（$X$ 不在核中），对应特征值0与 $c$，故可对角化。若 $c=0$，$A^2=0,A\ne0$，非零幂零矩阵不可对角化。正确充要条件为 $Y^TX\ne0$。例如 $A=\operatorname{diag}(1,0)$ 是原必要性的反例，$A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ 是原充分性的反例。
+\par\noindent\textbf{独立复核补注} 原题的零条件方向必须纠正：秩1使 $A^2=cA$，若 $c=0$ 则非零幂零，不可对角化；若 $c\ne0$，最小多项式整除 $t(t-c)$ 且无重根，因而可对角化。
+\exercise{9.3-14}{500}
+二阶 $A$，非零 $\alpha$ 不是其特征向量，$P=(\alpha,A\alpha)$。证 $P$ 可逆；若 $A^2\alpha+A\alpha-6\alpha=0$，求 $P^{-1}AP$ 并判可对角化。
+\sol 若两列相关，则 $A\alpha$ 为 $\alpha$ 的倍数，矛盾。由题式得 $AP=P\begin{pmatrix}0&6\\1&-1\end{pmatrix}$，即所求。特征多项式 $\lambda^2+\lambda-6=(\lambda-2)(\lambda+3)$，两根互异，故可对角化。
+\par\noindent\textbf{独立复核补注} 相似矩阵的第一列为 $(0,1)^T$，第二列由 $A^2\alpha=6\alpha-A\alpha$ 给 $(6,-1)^T$，列次序不可颠倒。
+\exercise{9.3-15}{500}
+三阶实对称 $A$ 各行和为3，$\alpha_1=(-1,2,-1)^T,\alpha_2=(0,-1,1)^T$ 均在核中，求 $A$ 及 $A^n\beta$，$\beta=(1,0,2)^T$。
+\sol 两核向量独立且垂直于 $e=(1,1,1)^T$，$Ae=3e$，故 $A$ 在 $e^\perp$ 上为零、在 $\mathbb Re$ 上为3倍恒等。于是 $A=ee^T$，$A^n=3^{n-1}ee^T$（$n\ge1$）。因 $e^T\beta=3$，$A^n\beta=3^n e$。若 $n=0$ 则结果为 $\beta$。
+\par\noindent\textbf{独立复核补注} 两独立核向量与 $e$ 正交，故正交补恰为整个核；投影 $ee^T/3$ 乘特征值3给 $A=ee^T$。对 $n\ge1$，$(ee^T)^n=3^{n-1}ee^T$。
+\exercise{9.3-16}{500--501}
+$A=\begin{pmatrix}2&1&0\\1&2&0\\1&a&b\end{pmatrix}$ 恰有两个不同特征值且可对角化，求 $a,b$ 与对角化矩阵。
+\sol 特征多项式 $(\lambda-1)(\lambda-3)(\lambda-b)$，故 $b=1$ 或3。若 $b=1$，重根1需两个独立特征向量，等价于 $A-I$ 秩1；首两行相同，末行 $(1,a,0)$ 必成比例，故 $a=1$。此时取列为 $(1,-1,0)^T,e_3,(1,1,1)^T$ 的 $P$，直接验证对应对角元 $1,1,3$。若 $b=3$，要求 $A-3I$ 秩1，得 $a=-1$。取列为 $(1,1,0)^T,e_3,(1,-1,-1)^T$ 的 $P$，对应 $3,3,1$。两组列皆独立，故条件充分。
+\par\noindent\textbf{独立复核补注} 当 $b=1$，重根1的秩条件为 $\operatorname{rank}(A-I)=1$；当 $b=3$，对应条件为 $\operatorname{rank}(A-3I)=1$。两情形的第三个简单特征值均有独立特征向量，故秩条件也充分。
+\exercise{9.3-17}{501}
+三阶 $A$ 满足 $Ae_i=\epsilon_i$，其中 $e_1=(1,0,1)^T,e_2=(0,1,0)^T,e_3=(0,0,1)^T$，$\epsilon_1=(1,0,2)^T,\epsilon_2=(-1,2,-1)^T,\epsilon_3=(1,0,0)^T$。求 $W$ 使 $W^{-1}AW$ 对角。
+\sol 标准基的首向量为 $e_1-e_3$，故 $A=\begin{pmatrix}0&-1&1\\0&2&0\\2&-1&0\end{pmatrix}$。特征值为 $\sqrt2,-\sqrt2,2$。取 $W$ 的三列分别为 $(1,0,\sqrt2)^T,(1,0,-\sqrt2)^T,(3,-2,4)^T$，逐列乘法验证对应特征值，互异保证独立，故 $W^{-1}AW=\operatorname{diag}(\sqrt2,-\sqrt2,2)$。
+\par\noindent\textbf{独立复核补注} 第三个向量 $(3,-2,4)^T$ 经 $A$ 作用得 $(6,-4,8)^T$；前两向量经作用分别乘 $\pm\sqrt2$，三种特征值互异确保 $W$ 可逆。
+\exercise{9.3-18}{501}
+三维独立向量 $\alpha_i$ 满足 $A\alpha_1=\alpha_1+\alpha_2+\alpha_3,A\alpha_2=2\alpha_2+\alpha_3,A\alpha_3=2\alpha_2+3\alpha_3$。求对角化变换。
+\sol 在基 $U=(\alpha_1,\alpha_2,\alpha_3)$ 下矩阵 $M=\begin{pmatrix}1&0&0\\1&2&2\\1&1&3\end{pmatrix}$，特征多项式 $(\lambda-1)^2(\lambda-4)$。对1，核方程为 $x+y+2z=0$，取 $(-1,1,0)^T,(-2,0,1)^T$；对4，取 $(0,1,1)^T$。故 $P=(-\alpha_1+\alpha_2,-2\alpha_1+\alpha_3,\alpha_2+\alpha_3)$ 可逆且 $P^{-1}AP=\operatorname{diag}(1,1,4)$。
+\par\noindent\textbf{独立复核补注} 在 $\alpha$ 基中，$M-I$ 的第二、三行相同且等于 $(1,1,2)$，故重根1的特征空间确为二维；所列特征基坐标矩阵行列式非零。
+\exercise{9.3-19}{501}
+$A^2=A,\operatorname{rank}A=r$，证可对角化并求 $\det(I+A+\cdots+A^k)$。
+\sol 任意 $v=Av+(v-Av)$，两项分别在像与核，交为零。取像、核的基，$A$ 表示为 $\operatorname{diag}(I_r,0)$。故 $I+A+\cdots+A^k$ 表示为 $\operatorname{diag}((k+1)I_r,I_{n-r})$，行列式 $(k+1)^r$（$k\ge0$）。
+\par\noindent\textbf{独立复核补注} 对任意非负整数 $k$，幂等关系给 $I+A+\cdots+A^k=I+kA$，在像、核上分别作用为 $k+1,1$，故行列式结论也涵盖 $k=0$。
+\exercise{9.3-20}{501}
+$n$ 个非零 $n$ 阶矩阵 $A_i$ 满足 $A_i^2=A_i,A_iA_j=0$（$i\ne j$），证均相似于 $\operatorname{diag}(1,0,\ldots,0)$。
+\sol 像空间之和是直和：若 $\sum v_i=0,v_i\in\operatorname{im}A_i$，左乘 $A_j$ 得 $v_j=0$。每个像维数至少1，$n$ 个像的直和维数至多 $n$，故各恰为1。由幂等矩阵的像核分解，结论成立，且 $\sum A_i=I$。
+\par\noindent\textbf{独立复核补注} 对直和关系左乘 $A_j$，因 $A_j$ 在其像上恒等且消去其他像，得到 $v_j=0$。全部 $n$ 个一维像张成全空间，因而其投影之和等于恒等矩阵。
+\exercise{9.3-21}{501}
+三阶 $A,B$ 交换，独立向量 $\alpha_i$ 满足 $A\alpha_1=\alpha_1+\alpha_2+\alpha_3,A\alpha_2=\alpha_3,A\alpha_3=2\alpha_2+\alpha_3$，证 $B$ 可对角化。
+\sol 在 $\alpha$ 基下 $A$ 为 $\begin{pmatrix}1&0&0\\1&0&2\\1&1&1\end{pmatrix}$，特征多项式 $(\lambda-1)(\lambda-2)(\lambda+1)$。三根互异，故有特征向量基，每个特征空间一维。交换性使 $B$ 保持每个一维空间，于是该基也是 $B$ 的特征向量基，故可对角化。不要求 $B$ 的特征值互异。
+\par\noindent\textbf{独立复核补注} 交换性意味着 $B$ 保持 $A$ 的各一维特征空间，故只需选取 $A$ 的一组特征向量基，即同时对角化 $B$；不需 $B$ 的特征值互异。
+\exercise{9.3-22}{501}
+$A$ 为实正定矩阵、$\alpha\ne0$，$B=A\alpha\alpha^T$，判是否可对角化。
+\sol $X=A\alpha$ 非零（否则与 $\alpha^TA\alpha>0$ 矛盾），$Y=\alpha$，且 $Y^TX=\alpha^TA\alpha>0$。由习题13的正确判别条件可对角化，特征值为 $c=\alpha^TA\alpha$（一重）及0（$n-1$ 重）；对应特征空间为 $\mathbb R A\alpha$ 与 $\ker\alpha^T$。
+\par\noindent\textbf{独立复核补注} $B$ 的秩1分解中 $c=\alpha^TA\alpha>0$，于是 $A\alpha$ 不属于 $\ker\alpha^T$，这两个空间直和给完整特征基；本题甚至只需该二次型取值非零。
+\exercise{9.3-23}{501}
+$A$ 可对角化，证明任意实 $\lambda_0$ 时 $(\lambda_0I-A)X=0$ 与 $(\lambda_0I-A)^2X=0$ 同解。
+\sol 写 $A=PDP^{-1}$，令 $Y=P^{-1}X$，两方程分别化为 $(\lambda_0-d_i)y_i=0$ 与 $(\lambda_0-d_i)^2y_i=0$（逐分量）。两者均恰要求当 $d_i\ne\lambda_0$ 时 $y_i=0$，故同解。复数域同理。
+
+\par\noindent\textbf{独立复核补注} 更一般，任意正整数 $m$ 时 $\ker(\lambda_0I-A)^m=\ker(\lambda_0I-A)$，因为在特征基下非零标量的正整数次幂仍非零。
+% SOURCE-PART chapter09-9.4-examples-01-18.tex 724d83504015bb91bad80ad1e62cd59abc6fa9b2
+% 原书印刷501--514页（PDF508--521）；题面重述与独立解析。
+\section{二次型}
+\paragraph{约定} 实二次型 $x^TAx$ 的唯一对称系数矩阵为 $(A+A^T)/2$。可逆变换给合同标准形，规范形将非零系数归一为 $\pm1$；正交标准形的系数是对称矩阵的特征值。
+\ex{1}{501}
+求 $f=x^TMx$ 的规范形，$M=\begin{pmatrix}1&2&3\\0&1&2\\1&0&-3\end{pmatrix}$。
+\sol 正确配方为
+\[
+ f=x_1^2+x_2^2-3x_3^2+2x_1x_2+4x_1x_3+2x_2x_3
+ =(x_1+x_2+2x_3)^2-2x_2x_3-7x_3^2.
+\]
+令 $y_1=x_1+x_2+2x_3,y_2=x_2+3x_3,y_3=x_2+4x_3$，变换矩阵行列式为1，且 $y_2^2-y_3^2=-2x_2x_3-7x_3^2$，故规范形 $y_1^2+y_2^2-y_3^2$。原书配方后的 $x_3^2$ 系数误为 $+1$，实际为 $-7$；原规范形的惯性指数恰好仍正确，但原变换不成立。
+\par\noindent\textbf{独立复核补注} 展开 $y_1^2+y_2^2-y_3^2$ 可逐项恢复六个原系数；新坐标的系数矩阵为上三角块形式，行列式 $4-3=1$，所以不是仅有形式平方和而无可逆变换。
+\ex{2}{502--503}
+$n\ge2,d_1\ne0$，求 $f=(x_1+x_2+x_3)^2+[ax_1+(a+d_1)x_2+(a+2d_1)x_3]^2+\sum_{i=2}^n[(a+d_i)x_1+(a+2d_i)x_2+(a+3d_i)x_3]^2$ 的秩及惯性指数。
+\sol 令 $u=x_1+x_2+x_3,v=x_2+2x_3$，则 $f=u^2+(au+d_1v)^2+\sum_{i=2}^n[(a+d_i)u+d_iv]^2$。由平方非负及 $d_1\ne0$，$f=0$ 当且仅当 $u=v=0$。写 $f=\|Lx\|^2$，有 $\ker L^TL=\ker L$，零空间维数1，故秩2、正负惯性指数2、0。原书的平方项总数为 $n+1$，向量下标须与实际项数一致。
+\par\noindent\textbf{独立复核补注} 两个线性泛函 $u,v$ 独立，且从 $u$ 与 $au+d_1v$ 可以反解 $v$。其余平方项不会增加行空间维数，故总系数矩阵秩恰为2，而非仅至多2。
+\ex{3}{503--504}
+$\bar x=n^{-1}\sum x_i$，求 $f=\sum_{i=1}^n(x_i-\bar x)^2$ 的秩及惯性指数。
+\sol 令 $e=(1,\ldots,1)^T,H=I-ee^T/n$ 为到 $e^\perp$ 的正交投影。$f=\|Hx\|^2=x^THx$，特征值0（一重）与1（$n-1$ 重），故秩及正惯性指数均为 $n-1$、负惯性指数0。$n=1$ 亦成立。$x_i-\bar x$ 之和恒零，不能全当独立新坐标。
+\par\noindent\textbf{独立复核补注} $H^2=H$ 且 $H^T=H$，故 $x^THx=\|Hx\|^2$；零空间恰是所有分量相等的向量，正惯性指数为其正交补的维数。
+\ex{4}{504--505}
+$f=2x_1x_2+2x_3x_4+ax_3^2+2x_4^2$ 的矩阵 $A$ 有特征值3，求 $a$ 及可逆 $P$ 使 $x^T(AP)^T(AP)x$ 为标准形。
+\sol $A=\operatorname{diag}(\begin{pmatrix}0&1\\1&0\end{pmatrix},\begin{pmatrix}a&1\\1&2\end{pmatrix})$，$\det(3I-A)=8(2-a)=0$，得 $a=2$。此时 $A$ 可逆，取 $P=A^{-1}=\operatorname{diag}(\begin{pmatrix}0&1\\1&0\end{pmatrix},\frac13\begin{pmatrix}2&-1\\-1&2\end{pmatrix})$，$AP=I$，故所求为 $\sum_{i=1}^4x_i^2$。
+\par\noindent\textbf{独立复核补注} 两个对角块在 $a=2$ 时的谱分别为 $1,-1$ 及 $3,1$，所以 $A$ 确可逆。$P=A^{-1}$ 直接使 $P^TA^TAP=I$，该变换不要求 $P$ 正交。
+\ex{5}{505--506}
+实二次型矩阵 $A$ 满足 $\det(A/2-I)=0,AB=0$，$B=\begin{pmatrix}1&1\\2&-1\\1&1\end{pmatrix}$。求正交变换、标准形及原型。
+\sol $B$ 两列独立且正交，故 $A$ 有二维零特征空间。另有特征值2，对应单位向量 $v=(-1,0,1)^T/\sqrt2$。取 $Q=((1,2,1)^T/\sqrt6,(1,-1,1)^T/\sqrt3,v)$，则 $Q^TAQ=\operatorname{diag}(0,0,2)$，$x=Qy$ 给 $2y_3^2$。由 $A=2vv^T$，原型为 $(x_1-x_3)^2$。
+\par\noindent\textbf{独立复核补注} 两列的内积为 $1-2+1=0$，且各自长度非零；剩余正交方向为 $(-1,0,1)^T$。由秩及特征值2确定矩阵唯一，反代 $AB=0$ 与 $\det(A/2-I)=0$。
+\ex{6}{506}
+$M=\begin{pmatrix}2&2&2&-2\\a&0&b&c\\d&e&0&f\\g&h&k&4\end{pmatrix}$ 有几何重数3的特征值2。判断可对角化性并求 $x^TMx$ 的正交标准形。
+\sol 迹为6，故2代数重数恰为3，剩余特征值0，可对角化。$\operatorname{rank}(2I-M)=1$，首行 $(0,-2,-2,2)$ 非零，由对角元知后三行均为首行的 $-1$ 倍，故 $a=d=g=0,b=e=h=k=-2,c=f=2$。令 $u=(1,-1,-1,-1)^T,v=(0,-2,-2,2)^T$，则 $M=2I-uv^T$。对称部分 $S=2I-(uv^T+vu^T)/2$ 在 $\operatorname{span}(u,v)^\perp$ 上特征值2；在二者张成空间中，$(uv^T+vu^T)/2$ 的特征值为 $(u^Tv\pm\|u\|\|v\|)/2=1\pm2\sqrt3$（将 $u/\|u\|\pm v/\|v\|$ 代入验证）。故标准形 $2y_1^2+2y_2^2+(1+2\sqrt3)y_3^2+(1-2\sqrt3)y_4^2$。原书行比例式含除以零，应比较行倍数；不能直接用非对称矩阵的谱。
+\par\noindent\textbf{独立复核补注} 迹为6而三个特征值2已贡献6，故第四根为0。$u^Tv=2$、$\|u\|=2$、$\|v\|=2\sqrt3$，因此对称部分在二维张成空间内的特征值为 $1\mp2\sqrt3$；两根之和加另两个2恰为6。
+\ex{7}{506--508}
+$A$ 为三阶实对称矩阵，$\det A=-12,\operatorname{tr}A=1$，$(1,0,-2)^T$ 属于 $\ker(A^*-4I)$。$z=(x_2,x_3,x_4)^T$，将 $f=\det\begin{pmatrix}x_1^2&z^T\\-z&A\end{pmatrix}$ 正交化。
+\sol 块消元给 $f=-12x_1^2+z^TA^*z$。令 $v=(1,0,-2)^T$，由 $AA^*=-12I$ 得 $Av=-3v$，余下两特征值和为4、积为4，故均为2。取 $P=((0,1,0)^T,(2,0,1)^T/\sqrt5,v/\sqrt5)$，有 $P^TA^*P=\operatorname{diag}(-6,-6,4)$，$x=\operatorname{diag}(1,P)y$ 得 $-12y_1^2-6y_2^2-6y_3^2+4y_4^2$。
+\par\noindent\textbf{独立复核补注} 右下块 $A$ 可逆，Schur 补为 $x_1^2+z^TA^{-1}z$，乘 $\det A$ 后得到所列符号。余下两根由和4积4确定，故在 $v^\perp$ 上 $A$ 为2倍恒等。
+\ex{8}{508}
+$A,C$ 正定，$AX+XA=C$ 有唯一解 $B$，证 $B$ 正定。
+\sol 转置得 $B^T$ 亦为解，故 $B=B^T$。若 $Bv=\lambda v,v\ne0$，则 $0<v^TCv=v^T(AB+BA)v=2\lambda v^TAv$，故 $\lambda>0$。谱定理给正定。事实上唯一性由 $A$ 正定自动保证：在其正交特征基下 $(a_i+a_j)x_{ij}=c_{ij}$，分母均正。
+\par\noindent\textbf{独立复核补注} 在 $A$ 的正交特征基中，线性算子 $X\mapsto AX+XA$ 的各矩阵元分别乘 $a_i+a_j>0$，所以对任意 $C$ 都有唯一解；若 $C$ 对称，解也对称。
+\ex{9}{508--509}
+$A$ 实可逆，$f(x)=\det\begin{pmatrix}0&-x^T\\x&A\end{pmatrix}$。求矩阵；证 $A$ 正定时 $f$ 正定；当 $A$ 对称时比较惯性指数。
+\sol 块消元得 $f=\det A\,x^TA^{-1}x=x^TA^*x$，对称系数矩阵为 $(A^*+(A^*)^T)/2$。$A$ 正定时 $\det A>0,A^{-1}$ 正定，故 $f$ 正定。若 $A$ 对称且惯性为 $(p,q)$，则 $p+q=n$，$A^{-1}$ 惯性相同，$\operatorname{sgn}\det A=(-1)^q$。故 $q$ 偶时 $f$ 惯性 $(p,q)$，奇时 $(q,p)$。
+\par\noindent\textbf{独立复核补注} 若 $A$ 非对称，$x^TA^*x$ 只由伴随矩阵的对称部分决定，不应把 $A^*$ 本身直接称为唯一对称系数矩阵。对称可逆情形下零惯性指数为0，乘负常数才交换正负惯性。
+\ex{10}{509}
+实 $M=(m_{ij})$ 对角元皆为 $a>0$，且每个 $i$ 有 $\sum_j|m_{ij}|+\sum_j|m_{ji}|<4a$，求 $x^TMx$ 的标准形。
+\sol $S=(M+M^T)/2$ 满足 $s_{ii}=a,\sum_{j\ne i}|s_{ij}|<a$。由 $2|x_ix_j|\le x_i^2+x_j^2$，
+$x^TSx\ge\sum_i(a-\sum_{j\ne i}|s_{ij}|)x_i^2>0$（$x\ne0$），故规范形 $\sum y_i^2$，取 $x=S^{-1/2}y$。若要求正交标准形，系数为 $S$ 的正特征值，题设不足以确定具体数值。
+\par\noindent\textbf{独立复核补注} 题设包含两次对角绝对值 $2a$，扣除后非对角行列绝对值和严格小于 $2a$，故 $S$ 严格行对角占优。规范形可固定为单位阵，但正交标准形一般并不固定。
+\ex{11}{509--510}
+$A$ 正定、$B$ 实对称。证存在可逆 $Q$ 使 $Q^TAQ=I,Q^TBQ$ 对角；证 $AB$ 特征值全实。
+\sol 令 $T=A^{1/2}$，$T^{-1}BT^{-1}$ 对称，以正交 $R$ 对角化，取 $Q=T^{-1}R$。又 $T^{-1}(AB)T=TBT$ 对称，故 $AB$ 全实谱且可对角化。
+\par\noindent\textbf{独立复核补注} $Q^TAQ=R^TT^{-1}T^2T^{-1}R=I$；同时 $Q^TBQ$ 为对角矩阵。$AB$ 相似于 $TBT$ 而非 $T^{-1}BT^{-1}$，两处使用的对称矩阵不同。
+\ex{12}{510}
+$A,B$ 为实正定矩阵，证 $AB$ 正定当且仅当 $AB=BA$。
+\sol 按正定矩阵须实对称的约定，必要性由 $(AB)^T=BA$；若交换则 $AB$ 对称，且与正定矩阵 $A^{1/2}BA^{1/2}$ 相似，故正定。若将非对称矩阵也称为正定（仅要求 $x^TMx>0$），必要性不成立，例如 $A=\operatorname{diag}(2,1),B=\begin{pmatrix}2&1/2\\1/2&2\end{pmatrix}$ 不交换，但 $AB$ 的对称部分 $\begin{pmatrix}4&3/4\\3/4&2\end{pmatrix}$ 正定。
+\par\noindent\textbf{独立复核补注} 反例中 $AB$ 的对称部分行列式为 $8-9/16=119/16>0$，首主子式4为正，所以确为正定二次型。按本章对称正定矩阵约定，则原充要条件成立。
+\ex{13}{510--511}
+$n\ge2$，求 $f=\sum_{i=1}^n x_i^2-\sum_{i=1}^{n-1}x_ix_{i+1}$ 在 $x_n=1$ 时的最小值。
+\sol 令 $x_0=x_{n+1}=0$，则 $2f=\sum_{i=0}^n(x_{i+1}-x_i)^2$，亦证明正定。$x_n=1$ 时最后一项为1，其余 $n$ 项差值之和为1。Cauchy--Schwarz 给 $\sum_{i=0}^{n-1}(x_{i+1}-x_i)^2\ge1/n$，等号恰在各差均为 $1/n$，即 $x_i=i/n$。唯一最小值 $(n+1)/(2n)$。原书内部行（$n\ge3$）并非严格对角占优，不能直接援引严格占优；这里将原书的 Schur 补表达式化为显式值。
+\par\noindent\textbf{独立复核补注} 固定边界 $x_0=0,x_n=1$ 后，前 $n$ 个相邻差的和为1；平方和最小当且仅当全部相等。最后一差为 $-1$，贡献1，故最小值为 $(1+1/n)/2$。
+\ex{14}{511}
+$n$ 个正半径球 $B_i\subset\mathbb R^3$，$a_{ij}=\operatorname{vol}(B_i\cap B_j)$，证 $\det(I+A)>1$。
+\sol $\chi_i$ 为示性函数，则 $x^TAx=\int_{\mathbb R^3}(\sum x_i\chi_i)^2dV\ge0$，故 $A$ 对称半正定。$\operatorname{tr}A=\sum\operatorname{vol}(B_i)>0$，至少一个特征值严格正，其余非负，所以 $\prod_i(1+\lambda_i)>1$。
+\par\noindent\textbf{独立复核补注} 即使球体重合，Gram 矩阵可能奇异，但半正定性仍成立。由于每个球半径正，迹严格正，至少有一个正特征值，故乘积严格大于1。
+\ex{15}{512}
+$A$ 实反对称，$B$ 为正对角矩阵，证 $\det(A+B)>0$。
+\sol 对 $t\in[0,1]$，若 $(tA+B)x=0$ 有非零实解，则 $0=x^T(tA+B)x=x^TBx>0$，矛盾。故连续函数 $\det(tA+B)$ 无零点，从 $\det B>0$ 出发，终点亦正。事实上 $B$ 只需实对称正定。
+\par\noindent\textbf{独立复核补注} 反对称项的二次型恒为0；因此在整个连续路径 $tA+B$ 上不存在非零实核向量。实矩阵奇异时一定存在非零实核，故行列式符号不变。
+\ex{16}{512}
+$A$ 实对称可逆，证 $A$ 正定当且仅当任意同阶正定 $B$ 都有 $\operatorname{tr}(AB)>0$。
+\sol 必要性：$A^{1/2}BA^{1/2}$ 正定且迹等于 $\operatorname{tr}(AB)$。充分性：若 $Av=\lambda v,\|v\|=1$，取 $B=vv^T+\epsilon I,\epsilon>0$，则 $0<\lambda+\epsilon\operatorname{tr}A$，令 $\epsilon\downarrow0$ 得 $\lambda\ge0$，可逆性排除0。若删可逆条件，正确结论为非零半正定。
+\par\noindent\textbf{独立复核补注} 若存在负特征值 $\lambda$，取足够小的 $\epsilon>0$ 就使 $\lambda+\epsilon\operatorname{tr}A<0$，矛盾。无可逆条件时 $A$ 非零半正定仍保证 $\operatorname{tr}(AB)>0$，因为在其特征基下该迹为正权重与正对角元之和。
+\ex{17}{512--513}
+实可逆 $A$，证 (1) 存在正交 $U$、正定 $T$ 使 $A=UT$；(2) $UT=TU$ 当且仅当 $AA^T=A^TA$；(3) 存在正交 $P,Q$ 使 $PAQ$ 为正对角阵。
+\sol (1) $T=(A^TA)^{1/2}$ 为唯一正定平方根，$U=AT^{-1}$ 满足 $U^TU=I$。唯一性由任一分解必有 $T^2=A^TA$；正定平方根唯一，因为在任一正定平方根的特征基下，平方后的特征值只能取唯一正根。
+(2) $A^TA=T^2,AA^T=(UTU^T)^2$，由正定平方根唯一性得等价于 $T=UTU^T$。
+(3) 取正交 $Q$ 使 $Q^TTQ=\operatorname{diag}(\sigma_i)$，$\sigma_i>0$，令 $P=Q^TU^T$ 即得。原书将 $\lambda_i>0$ 称为 $A$ 的特征值，应改为 $A^TA$ 的特征值；$\sigma_i$ 是奇异值。
+\par\noindent\textbf{独立复核补注} 正定平方根唯一性也可由任意平方根与其平方交换得到：正定根保持 $A^TA$ 的特征空间，并在每个空间上只能具有对应正平方根。所得 $P,Q$ 均正交，奇异值严格正由 $A$ 可逆保证。
+\ex{18}{513--514}
+三阶实对称 $A$ 定义曲面 $x^TAx=1$，$I_1=\operatorname{tr}A,I_2$ 为二阶主子式之和，$I_3=\det A$。证明正交不变性，构造无交叉项坐标并分类。
+\sol $Q^TAQ=Q^{-1}AQ$，故特征多项式不变。正确展开 $\det(tI-A)=t^3-I_1t^2+I_2t-I_3$（原书常数项符号误为正）。取 $Q$ 的列为正交单位特征向量基，得 $\sum\lambda_i y_i^2=1$。按正、负、零惯性数 $(p,q,z)$ 分类：$(3,0,0)$ 椭球面；$(2,1,0)$ 单叶双曲面；$(1,2,0)$ 双叶双曲面；$(2,0,1)$ 椭圆柱面；$(1,1,1)$ 双曲柱面；$(1,0,2)$ 两平行平面；所有 $p=0$ 的情况（含零矩阵）为空集。经非零坐标尺度变换即可验证。
+
+\par\noindent\textbf{独立复核补注} 分类只需正、负、零特征值个数；当 $p=0$ 时左侧总不大于0，无法等于1。含零特征值时相应方向不受约束，故出现柱面或平行平面，而不是抛物面。
+% SOURCE-PART chapter09-9.4-exercises-01-22.tex 8ecf583b80fdf5c370698bfa292aa38d91195489
+% 印刷514--515页（PDF521--522）；按原编号重述题面及独立解析。
+\subsection*{习题9.4及独立解析}
+\addcontentsline{toc}{subsection}{习题9.4及独立解析}
+\exercise{9.4-1}{514}
+三元实二次型矩阵 $A$ 满足 $A^2+A=2I,\det A=4$，求规范形。
+\sol 对称矩阵的特征值均满足 $(\lambda-1)(\lambda+2)=0$，即1或-2。三个特征值之积4迫使恰有两个-2、一个1。因此规范形 $y_1^2-y_2^2-y_3^2$；正交标准形可写为 $y_1^2-2y_2^2-2y_3^2$，两者勿混淆。
+\par\noindent\textbf{独立复核补注} 负特征值数 $q$ 满足 $(-2)^q=4$，故 $q=2$。将正交标准形中的两个负系数按 $\sqrt2$ 缩放即可得到规范形。
+\exercise{9.4-2}{514}
+$f=(x_1-x_2+x_3)^2+(x_2+x_3)^2+(x_1+ax_3)^2$，求 $f=0$ 的解及规范形。
+\sol 实数平方和为零等价于三括号均零。由第二式 $x_2=-x_3$，第一式 $x_1=-2x_3$，第三式 $(a-2)x_3=0$。若 $a\ne2$，仅零解，系数矩阵正定，规范形为 $y_1^2+y_2^2+y_3^2$。若 $a=2$，解为 $s(-2,-1,1)^T$，零空间一维，半正定矩阵秩2，规范形 $y_1^2+y_2^2$。
+\par\noindent\textbf{独立复核补注} 三个线性泛函的系数矩阵行列式为 $a-2$；当 $a=2$ 时前两行仍独立，第三行为其线性组合，故秩恰2。
+\exercise{9.4-3}{514}
+$f=2(\alpha^Tx)^2+(\beta^Tx)^2$，证明矩阵为 $2\alpha\alpha^T+\beta\beta^T$；若 $\alpha,\beta$ 正交且单位化，求正交标准形。
+\sol 直接展开 $f=x^T(2\alpha\alpha^T+\beta\beta^T)x$，括号矩阵对称，故为唯一系数矩阵。将 $\alpha,\beta$ 扩充为标准正交基 $Q=(\alpha,\beta,\gamma)$，令 $x=Qy$，则 $\alpha^Tx=y_1,\beta^Tx=y_2$，得到 $2y_1^2+y_2^2$。
+\par\noindent\textbf{独立复核补注} 矩阵在 $\alpha,\beta$ 方向分别作用为2与1，在其共同正交补上为0。若维数不止3，应将两向量扩充为整个空间的正交基，剩余系数全部为0。
+\exercise{9.4-4}{515}
+$A=\begin{pmatrix}2&2\\2&a\end{pmatrix},B=\begin{pmatrix}4&b\\3&1\end{pmatrix}$，求实合同的充要条件。
+\sol 若 $B=P^TAP$，因 $A$ 对称，$B$ 必对称，故 $b=3$；此时 $\det B=4-9=-5$，惯性为 $(1,1)$。又 $A$ 的首顺序主子式2为正，配方为 $2(x_1+x_2)^2+(a-2)x_2^2$，故其惯性为 $(1,1)$ 当且仅当 $a<2$。由 Sylvester 惯性定理，$b=3,a<2$ 也充分。
+\par\noindent\textbf{独立复核补注} 合同变换保持对称性及惯性指数；$a=2$ 时 $A$ 奇异，不能与行列式 $-5$ 的 $B$ 合同。$a>2$ 时 $A$ 正定，也不可能合同于不定型。
+\exercise{9.4-5}{515}
+证非零实二次型可分解为两个实一次齐次多项式的乘积，当且仅当其秩为1，或秩为2且符号差为0。
+\sol 若 $f=(u^Tx)(v^Tx)$，两向量皆非零。若 $v=cu$，则 $f=c(u^Tx)^2$，秩1；若独立，将两个泛函作为新坐标 $s=u^Tx,t=v^Tx$ 并扩充为坐标基，$st=[(s+t)/2]^2-[(s-t)/2]^2$，故秩2、惯性 $(1,1)$。反之规范形秩1时为 $\pm y_1^2$，秩2且符号差0时为 $(y_1+y_2)(y_1-y_2)$；将可逆线性变换代回即得一次因子。
+\par\noindent\textbf{独立复核补注} 独立线性泛函可以扩充为可逆坐标变换，故乘积 $st$ 的秩恰为2。零二次型被题设排除，否则可由零因子产生且秩为0。
+\exercise{9.4-6}{515}
+三元二次型经正交变换成为 $\lambda y_1^2-y_2^2-y_3^2$，$A\alpha=2\alpha,\alpha=(1,-1,1)^T$，求原型。
+\sol 谱为 $\lambda,-1,-1$，故 $\lambda=2$。令 $u=\alpha/\sqrt3$，$A=2uu^T-(I-uu^T)=\alpha\alpha^T-I$。所以 $f=(x_1-x_2+x_3)^2-(x_1^2+x_2^2+x_3^2)=-2x_1x_2+2x_1x_3-2x_2x_3$。
+\par\noindent\textbf{独立复核补注} $\alpha^T\alpha=3$，矩阵 $\alpha\alpha^T-I$ 在 $\alpha$ 上作用为2，在其正交补上作用为-1；从这一谱分解可唯一恢复原对称矩阵。
+\exercise{9.4-7}{515}
+实二次型 $f=x^TAx$，证存在实 $c$ 使任意非零 $x$ 有 $|x^TAx|\le c x^Tx$。
+\sol 对称系数矩阵 $S$ 的特征值为 $\lambda_i$，令 $c=\max_i|\lambda_i|$。正交变换 $x=Qy$ 后 $|f|=|\sum\lambda_i y_i^2|\le c\sum y_i^2=cx^Tx$。取达到最大模的特征向量可见此 $c$ 最优。
+\par\noindent\textbf{独立复核补注} 最优常数为对称部分的谱半径 $\max|\lambda_i|$，而非一般非对称 $A$ 的谱半径。取最大模特征值的非零特征向量达到等号。
+\exercise{9.4-8}{515}
+实二次型存在 $\alpha,\beta$ 使 $f(\alpha)>0,f(\beta)<0$，证存在两个独立的零值向量。
+\sol 由谱定理有单位正、负特征向量 $u,v$，特征值分别 $a>0,-b<0$，且 $u\perp v$。令 $\xi=u/\sqrt a+v/\sqrt b,\eta=u/\sqrt a-v/\sqrt b$，两者均使 $f=1-1=0$。其在独立组 $u,v$ 下坐标矩阵行列式 $-2/\sqrt{ab}\ne0$，故独立。
+\par\noindent\textbf{独立复核补注} 两个零值向量的差与和分别为 $2v/\sqrt b$ 与 $2u/\sqrt a$，由此也可直接验证它们线性独立；该结论要求二次型确实不定。
+\exercise{9.4-9}{515}
+实对称 $A$ 特征值 $\lambda_1\le\cdots\le\lambda_n$，证 $\|x\|=1$ 时二次型最大、最小值为 $\lambda_n,\lambda_1$。
+\sol 正交变换为 $f=\sum\lambda_i y_i^2$，且 $\sum y_i^2=1$，故 $f$ 是特征值的凸组合，介于两端。取两端特征值的单位特征向量达到等号。全部取等点分别是相应特征空间的单位球面。
+\par\noindent\textbf{独立复核补注} 最大值等号条件为所有满足 $\lambda_i<\lambda_n$ 的坐标均为0；最小值类似。这里取等集合应称相应特征空间中的单位球面（单位范数向量），而非包含内部的单位球。
+\exercise{9.4-10}{515}
+实方阵 $A+A^T=I$，证 $A$ 可逆。
+\sol 若 $Ax=0$，则 $x^Tx=x^T(A+A^T)x=2x^TAx=0$，故 $x=0$。核为零即满秩。
+\par\noindent\textbf{独立复核补注} $x^TAx=x^T(A+A^T)x/2=\|x\|^2/2$，故即使 $A$ 本身不对称，也不可能有非零核向量。
+\exercise{9.4-11}{515}
+$A$ 正定、$B$ 实反对称，证 $\det(A-B^2)>0$。
+\sol $-B^2=B^TB$ 半正定，故 $A-B^2$ 实对称且对非零 $x$ 有 $x^T(A-B^2)x=x^TAx+\|Bx\|^2>0$。正定矩阵的特征值均正，行列式为正。
+\par\noindent\textbf{独立复核补注} $-B^2=B^TB$ 的半正定性来自平方范数；与 $A$ 的严格正定性相加仍严格正定，故行列式严格为正。
+\exercise{9.4-12}{515}
+$A,B$ 同阶实对称矩阵，若 $AB^T+BA^T$ 的特征值皆为正实数，证 $\det A\ne0$。
+\sol $S=AB^T+BA^T$ 实对称，按谱定理正定。若 $A$ 奇异，取非零 $x\in\ker A^T$，则 $x^TSx=0$，与正定矛盾。事实上也能推出 $B$ 可逆。
+\par\noindent\textbf{独立复核补注} $x^T AB^Tx=(A^Tx)^T B^Tx$，$x^TBA^Tx$ 同样为0；所以若 $A^T$ 有非零核即矛盾。交换 $A,B$ 可推出另一矩阵也可逆；实际上不要求二者各自对称。
+\exercise{9.4-13}{515}
+$A$ 正定、$x$ 实列向量，证 $0\le x^T(A+xx^T)^{-1}x<1$。
+\sol $A+xx^T$ 正定可逆。设 $t=x^TA^{-1}x\ge0$，直接验证 $(A+xx^T)A^{-1}x=(1+t)x$，故 $(A+xx^T)^{-1}x=A^{-1}x/(1+t)$。所求为 $t/(1+t)\in[0,1)$，左等号恰在 $x=0$ 成立。
+\par\noindent\textbf{独立复核补注} $t=0$ 当且仅当 $x=0$，且 $1-t/(1+t)=1/(1+t)>0$，因此上界1永不取到；沿任一非零方向放大 $x$ 时可任意逼近1。
+\exercise{9.4-14}{515}
+$A$ 正定、$B$ 实对称，若 $AB$ 特征值全正，证 $B$ 正定。
+\sol $AB$ 与对称矩阵 $S=A^{1/2}BA^{1/2}$ 相似，故 $S$ 全谱正、正定。$B=A^{-1/2}SA^{-1/2}$ 与 $S$ 合同，故正定。
+\par\noindent\textbf{独立复核补注} 相似变换为 $A^{-1/2}(AB)A^{1/2}=S$，随后合同变换将 $S$ 化为 $B$。前者保存特征值，后者保存惯性，两步不能互换。
+\exercise{9.4-15}{515}
+$A$ 为 $m$ 阶正定矩阵，$B$ 为 $m\times n$ 实矩阵，证 $B^TAB$ 正定当且仅当 $\operatorname{rank}B=n$。
+\sol $B^TAB$ 对称，对任意 $x$ 有 $x^TB^TABx=(Bx)^TA(Bx)$，当且仅当 $Bx\ne0$ 时严格正。因此对所有非零 $x$ 严格正等价于 $\ker B=\{0\}$，即满列秩。
+\par\noindent\textbf{独立复核补注} 若 $m<n$ 则满列秩不可能，故也不可能正定；若满列秩，对任何非零 $x$ 均有 $Bx\ne0$，给出充分性。
+\exercise{9.4-16}{515}
+$A$ 正定、$B$ 任意同阶实矩阵，证 $\operatorname{rank}(B^TAB)=\operatorname{rank}B$。
+\sol $Bx=0$ 蕴含 $B^TABx=0$；反之 $B^TABx=0$ 给 $(Bx)^TA(Bx)=0$，由正定性得 $Bx=0$。两核相同，由秩零度定理结论成立。矩形 $B$ 同样适用。
+\par\noindent\textbf{独立复核补注} 两矩阵具有相同的核（定义域都是 $B$ 的列指标空间），故秩相同。$B^TAB$ 还总为半正定，即使 $B$ 不满列秩。
+\exercise{9.4-17}{515}
+$A=\begin{pmatrix}a&1&-1\\1&a&-1\\-1&-1&a\end{pmatrix}$，求正定 $C$ 使 $C^2=(a+3)I-A$。
+\sol 令 $v=(1,1,-1)^T,H=vv^T/3$，则 $H^2=H,A=(a-1)I+3H$，故 $(a+3)I-A=4(I-H)+H$。其唯一正定平方根 $C=2(I-H)+H=2I-vv^T/3$，即
+$C=\frac13\begin{pmatrix}5&-1&1\\-1&5&1\\1&1&5\end{pmatrix}$。
+由投影关系平方即验证，谱为 $2,2,1$，故任意实 $a$ 均成立。
+\par\noindent\textbf{独立复核补注} 投影 $H$ 的谱为1与0，平方根 $2(I-H)+H$ 的平方为 $4(I-H)+H$；参数 $a$ 在被开方矩阵中完全抵消，所以没有额外参数限制。
+\exercise{9.4-18}{515}
+$A,B$ 同阶正定，证 $\det(\lambda A-B)=0$ 的根均正；全部根为1当且仅当 $A=B$。
+\sol 令 $S=A^{-1/2}BA^{-1/2}$，则 $S$ 正定且 $\det(\lambda A-B)=\det A\det(\lambda I-S)$，故全部根为正。若全为1，则对称 $S$ 由谱定理为 $I$，故 $A=B$。反之 $A=B$ 时多项式为 $\det A(\lambda-1)^n$。
+\par\noindent\textbf{独立复核补注} $\lambda A-B=A^{1/2}(\lambda I-S)A^{1/2}$，两边行列式关系确切成立。$S$ 对称，若谱全为1则必为 $I$，无须额外检查 Jordan 块。
+\exercise{9.4-19}{515}
+证任意实二次型可分解为一个正定型与一个负定型之和。
+\sol 写 $f=x^TSx$，$S$ 对称，取 $t>\max(0,-\lambda_{\min}(S))$，则 $S+tI$ 正定而 $-tI$ 负定。故 $f=x^T(S+tI)x-tx^Tx$ 即为所需分解；零型也适用。
+\par\noindent\textbf{独立复核补注} 取 $t=1+\max(0,-\lambda_{\min}(S))$ 即给显式分解；两部分的谱分别全部正和全部负，因此即使原型为零也满足条件。
+\exercise{9.4-20}{515}
+$A$ 为 $m\times n$ 实矩阵，$m\ge n$，证存在 $n\times m$ 矩阵 $B$ 使 $BA=I_n$ 当且仅当 $A^TA$ 正定。
+\sol 若 $BA=I_n$，则 $Ax=0$ 推出 $x=0$，所以 $x^TA^TAx=\|Ax\|^2>0$（$x\ne0$）。反之若 $A^TA$ 正定，取 $B=(A^TA)^{-1}A^T$，直接得到 $BA=I_n$。
+\par\noindent\textbf{独立复核补注} 左逆存在等价于满列秩；在满列秩时 $A^TA$ 的逆存在，公式给一个左逆，但在 $m>n$ 时通常并不唯一。
+\exercise{9.4-21}{515}
+$A$ 正定、$B$ 实反对称，证 $\det(A+B)\ge\det A$ 并求等号条件。
+\sol 令 $K=A^{-1/2}BA^{-1/2}$，仍实反对称。$\det(A+B)=\det A\det(I+K)$。实反对称矩阵的非零复特征值成对 $\pm it_j$（$t_j>0$），其余为0；这是因为 $K^{\mathrm H}=-K$ 且实系数特征多项式的根成共轭对。故 $\det(I+K)=\prod_j(1+t_j^2)\ge1$。等号时全谱零，而 $K$ 为正规矩阵，酉对角化后为零，故 $K=B=0$；反向显然。也可由 $\det(I+K)^2=\det(I+K^TK)$ 及例15的正性直接证明。
+\par\noindent\textbf{独立复核补注} 也可利用 $\det(I+K)^2=\det(I+K^TK)$，后者的特征值全不小于1；等号强制 $K^TK=0$，从而 $K=0$。由正性选取平方根的正号。
+\exercise{9.4-22}{515}
+三阶实对称 $A$ 的二次型无平方项，$\alpha=(1,2,-1)^T$ 满足 $A\alpha=2\alpha$，正交化曲面 $x^TAx=1$ 并分类。
+\sol 写 $A=\begin{pmatrix}0&b&c\\b&0&d\\c&d&0\end{pmatrix}$，比较分量 $2b-c=2,b-d=4,c+2d=-2$，解得 $b=c=2,d=-2$。令 $v=(1,-1,-1)^T$，则 $A=2I-2vv^T$，故谱为 $2,2,-4$。取正交矩阵 $Q=(\alpha/\sqrt6,(1,0,1)^T/\sqrt2,v/\sqrt3)$（内积逐一为零），令 $x=Qy$，得 $2y_1^2+2y_2^2-4y_3^2=1$，为单叶双曲面。
+
+\par\noindent\textbf{独立复核补注} 线性方程解为 $b=c=2,d=-2$，且 $v^T\alpha=1-2+1=0$。两个正特征方向正交，负方向对应 $v$，故该曲面确为单叶双曲面。
+% SOURCE-PART chapter09-comprehensive-01-16.tex 4a4656fae26dca868e37ba250985dac108c871a2
+% 印刷516--517页（PDF523--524），题面重述及独立解析。
+\section{综合题9及独立解析}
+\exercise{综合9-1}{516}
+求首行为 $(a_1,\ldots,a_n)$，其后各行由前行右移一位、移到首位的元素取相反数所得矩阵的行列式。
+\sol 令 $T$ 为上邻对角为1、左下角为-1、其余为0的矩阵。所求矩阵为 $a_1I+a_2T+\cdots+a_nT^{n-1}$。对 $\zeta^n=-1$，向量 $(1,\zeta,\ldots,\zeta^{n-1})^T$ 是 $T$ 的特征向量，$n$ 个根互异，Vandermonde 行列式保证这些向量成基。故答案
+$\prod_{\zeta^n=-1}(\sum_{j=1}^na_j\zeta^{j-1})$。实系数时非实根成对，乘积仍为实数。
+\par\noindent\textbf{独立复核补注} $T$ 的首行右移结构使 $T^n=-I$；对每个 $\zeta^n=-1$，最后一分量的特征方程为 $-1=\zeta^n$。故所给乘积含恰 $n$ 个因子，重复零值也自然计入。
+\exercise{综合9-2}{516}
+$a_i+b_j\ne0$，求 Cauchy 行列式 $\det[1/(a_i+b_j)]$。
+\sol 乘以 $\prod_{i,j}(a_i+b_j)$ 得多项式 $P$，分别对 $a,b$ 交错，故含因子 $\prod_{i<j}(a_j-a_i)(b_j-b_i)$。二者总次数均为 $n(n-1)$，所以商为常数 $C_n$（也允许零）。把 $a_n=-b_n$ 代入多项式：展开中只有末行末列配对的项保留，得 $P_n=P_{n-1}\prod_{i<n}(a_i+b_n)(a_n+b_i)$。Vandermonde 因子在该代入下也产生相同额外乘积（两组各有 $n-1$ 个负号），故 $C_n=C_{n-1}=C_1=1$。因此
+\[
+ \det[1/(a_i+b_j)]=
+ \frac{\prod_{i<j}(a_j-a_i)(b_j-b_i)}{\prod_{i,j}(a_i+b_j)}.
+\]
+参数重复时亦成立，无需除以差值。
+\par\noindent\textbf{独立复核补注} 清分母后的每一项次数为 $n^2-n$，两组 Vandermonde 因子的总次数同为 $n(n-1)$；因而商只能是常数。特殊代入应在清分母多项式中进行，不能直接把原分式的分母置零。
+\exercise{综合9-3}{516}
+矩阵对角元 $x_i$，非对角元 $a_ib_j$，证明原书给出的行列式展开。
+\sol 写 $M=\operatorname{diag}(d_i)+ab^T,d_i=x_i-a_ib_i$。按列多重线性，若至少两列取自 $ab^T$，则成比例、行列式零；全取对角列得 $\prod_i d_i$；仅第 $i$ 列取秩1部分时沿该列展开得 $a_ib_i\prod_{j\ne i}d_j$。求和即
+$\det M=\prod_i d_i+\sum_i a_ib_i\prod_{j\ne i}d_j$。包括 $d_i=0$ 的退化情形。
+\par\noindent\textbf{独立复核补注} 单列替换时只有该列第 $i$ 行元素能与其他对角列组成非零排列，故符号为正。该证明不需要任何 $d_i$ 可逆，避免行列式引理的退化限制。
+\exercise{综合9-4}{516}
+$n$ 为正偶数，求 $(n+1)$ 阶行列式：第 $i$ 行为 $(i,i^2,\ldots,i^{n+1})$（$1\le i\le n$），末行为 $(n/2,n^2/3,\ldots,n^{n+1}/(n+2))$。
+\sol 末行是 $n^{-1}\int_0^n(t,t^2,\ldots,t^{n+1})dt$。按末行线性性及 Vandermonde 公式，行列式等于
+$\frac{n!}{n}\prod_{1\le i<j\le n}(j-i)\int_0^n t\prod_{i=1}^n(t-i)dt$。
+令 $p(t)=\prod_{i=0}^n(t-i)$，则 $p(n-t)=(-1)^{n+1}p(t)=-p(t)$，故积分为0，答案0。
+\par\noindent\textbf{独立复核补注} 第 $k$ 个分量积分平均为 $n^{-1}\int_0^n t^kdt=n^k/(k+1)$，正好对应题面。因 $n$ 偶，$p(n-t)=-p(t)$，两半区间的有向积分抵消。
+\exercise{综合9-5}{516}
+$f(t)=a_0+a_1t+\cdots+a_{n-1}t^{n-1}$，证其根中有恰 $k$ 个不同的 $n$ 次单位根当且仅当以 $(a_0,\ldots,a_{n-1})$ 为首行、逐行循环右移的矩阵秩为 $n-k$。
+\sol 令 $T$ 上邻对角为1、左下为1，其余为0（$n=1$ 时 $T=I$），循环矩阵即 $f(T)$。$T$ 的特征向量为 $(1,\omega,\ldots,\omega^{n-1})^T$，$\omega^n=1$，构成复特征基。$f(T)$ 的特征值为 $f(\omega)$，故秩等于非零值的个数 $n-k$。实矩阵在实、复域的秩一致。此处 $k$ 按不同单位根计数，不按 $f$ 的重根重数计。
+\par\noindent\textbf{独立复核补注} 循环移位算子在复数域有 $n$ 个不同特征值，故可对角化；$f(T)$ 的秩就是对角线上非零项数，$f$ 的某单位根即使具有更高重数，也只对应一个零对角元。
+\exercise{综合9-6}{516}
+若存在唯一 $B$ 使 $ABA=A$，证 $BAB=B$。
+\sol 令 $C=BAB$，则 $ACA=ABABA=(ABA)BA=ABA=A$。由唯一性 $C=B$，即证。事实上若 $A$ 奇异，可取非零 $N$ 且 $AN=0$，则 $B+N$ 也是解，故唯一性还蕴含 $A$ 可逆。
+\par\noindent\textbf{独立复核补注} 唯一性的实际充要条件是方阵 $A$ 可逆：若奇异，可将任一非零核向量作为 $N$ 的某列，令 $AN=0$；若可逆则唯一解 $B=A^{-1}$，自然满足第二个逆关系。
+\exercise{综合9-7}{516}
+$AB=BA=0,\operatorname{rank}A=\operatorname{rank}A^2$，证 $\operatorname{rank}(A+B)=\operatorname{rank}A+\operatorname{rank}B$。
+\sol 秩条件给 $\operatorname{im}A\cap\ker A=\{0\}$，故全空间为 $\operatorname{im}A\oplus\ker A$。$BA=0$ 说明 $B$ 在前一空间上为零，$AB=0$ 说明其像落在后一空间。相对该直和，$A+B$ 为块对角阵，一块是 $A$ 在像上的可逆限制，另一块是 $B$ 在核上的限制，故秩相加。
+\par\noindent\textbf{独立复核补注} $A$ 在像空间上的限制为单射，因为 $\operatorname{rank}A^2=\operatorname{rank}A$；有限维下也是满射。$B$ 的像完全来自核空间上的限制，故两对角块秩相加。
+\exercise{综合9-8}{517}
+证 $\operatorname{rank}(A+B)=r+s$（$r=\operatorname{rank}A,s=\operatorname{rank}B$）当且仅当存在可逆 $P,Q$ 使 $PAQ$ 仅左上 $I_r$ 非零、$PBQ$ 仅右下 $I_s$ 非零。
+\sol 必要性：像空间 $U=\operatorname{im}A,V=\operatorname{im}B$ 满足 $\operatorname{im}(A+B)\subseteq U+V$，维数等式迫使 $U+V=U\oplus V$。映射 $F:x\mapsto(Ax,Bx)$ 到 $U\oplus V$ 的秩等于 $\operatorname{rank}(A+B)=r+s$，故满射。选 $U,V$ 的基，分别选 $(u_i,0),(0,v_j)$ 的原像，并与 $\ker F$ 的基合并（独立性由施加 $F$ 验证）。以第一组原像置于前 $r$ 列、核基居中、第二组原像置于末 $s$ 列得 $Q$；以 $U$ 基居前、补空间基居中、$V$ 基居末的基矩阵取逆得 $P$，即所求。充分性：变换后和矩阵为 $\operatorname{diag}(I_r,0,I_s)$，秩 $r+s$。
+\par\noindent\textbf{独立复核补注} 由于 $U\cap V=\{0\}$，加法映射 $(u,v)\mapsto u+v$ 为单射，故 $\operatorname{rank}F=\operatorname{rank}(A+B)$。原像基的构造同时控制定义域和陪域，亦适用于同尺寸矩形矩阵。
+\exercise{综合9-9}{517}
+$A=BC,B=AD$，均为同阶实方阵，证存在可逆 $Q$ 使 $B=AQ$。
+\sol 两式给 $\operatorname{im}A=\operatorname{im}B=W$。取 $W$ 的基 $w_i$，分别选 $Ax_i=w_i,By_i=w_i$，将 $x_i$ 与 $\ker A$ 的基合并为全空间的基，将 $y_i$ 与 $\ker B$ 的基合并为另一基（两核同维）。定义 $Q$ 把后一基逐个映到前一基，则可逆且在该基每个向量上 $AQ=B$。
+\par\noindent\textbf{独立复核补注} 在所选定义域基上，$AQy_i=Ax_i=w_i=By_i$，核基向量两侧均映为0；这验证矩阵恒等式，而不只是秩相同。
+\exercise{综合9-10}{517}
+$s\le n$，$\alpha_i=(a_{i1},\ldots,a_{in})$，对 $j=1,\ldots,s$ 有 $|a_{jj}|>\sum_{i\ne j}^{s}|a_{ij}|$。证向量组独立；若 $s=n$ 且 $\prod_i a_{ii}>0$，证 $\det A>0$。
+\sol 取前 $s$ 列所得方阵 $M$ 严格列对角占优。若 $M^Tx=0$ 有非零解，选绝对值最大的分量，由严格行占优得矛盾，故 $M$ 可逆、原行组独立。第二问令 $M(t)=\operatorname{diag}(a_{ii})+t(A-\operatorname{diag}(a_{ii}))$，$0\le t\le1$ 始终严格列占优，无零行列式。由连续性，$\det A$ 与 $\prod_i a_{ii}$ 同号，故为正。
+\par\noindent\textbf{独立复核补注} 严格列占优由题设对每一列的前 $s$ 行成立，故转置矩阵可用最大分量反证。第二问路径上的对角元始终非零，行列式不能换号。
+\exercise{综合9-11}{517}
+$A$ 为 $m\times n$ 实矩阵，原题称 $b$ 为 $n$ 维列向量并要求证明 $(A^TA)x=A^Tb$ 有解。
+\sol 原题右端一般未定义：$A^T$ 为 $n\times m$，必须将 $b$ 改为 $m$ 维列向量（或另加 $m=n$）。在相容尺寸下，$\ker(A^TA)=\ker A$，因为 $x^TA^TAx=\|Ax\|^2$。于是 $\operatorname{rank}(A^TA)=\operatorname{rank}A=\operatorname{rank}A^T$。又 $\operatorname{im}(A^TA)\subseteq\operatorname{im}A^T$，同维故相等，$A^Tb$ 必在前者中，即有解。该结论也就是正规方程的可解性。
+\par\noindent\textbf{独立复核补注} 正规方程的充要相容性来自 $\operatorname{im}(A^TA)=\operatorname{im}A^T$；若将 $b$ 取为 $n$ 维且 $m\ne n$，矩阵乘积本身未定义，并非方程无解。
+\exercise{综合9-12}{517}
+$n$ 阶非零 $A$，证存在正整数 $k\le n$ 使 $\operatorname{rank}A^k=\operatorname{rank}A^{k+1}=\operatorname{rank}A^{k+2}$。
+\sol 令 $K_j=\ker A^j$。若 $K_j=K_{j+1}$，则对 $x\in K_{j+2}$，$Ax\in K_{j+1}=K_j$，故 $x\in K_{j+1}$，从而以后均相等。若 $K_0,\ldots,K_n$ 逐级严格增，则 $K_n$ 已为全空间；否则更早稳定。总之取 $k=n$ 必满足。非零条件其实不必要。
+\par\noindent\textbf{独立复核补注} 从 $K_j=K_{j+1}$ 得 $K_{j+1}=K_{j+2}$ 后反复归纳，故稳定后不会再增大。若前 $n$ 次全严格增长，则维数已达到 $n$。
+\exercise{综合9-13}{517}
+$Q$ 实正交且 $I+Q$ 可逆，证存在实反对称 $A$ 使 $Q=(I-A)(I+A)^{-1}$。
+\sol 取 $A=(I-Q)(I+Q)^{-1}$。由 $Q^T=Q^{-1}$，
+$A^T=(I+Q^{-1})^{-1}(I-Q^{-1})=(I+Q)^{-1}(Q-I)=-A$，使用 $Q$ 与其多项式逆交换。又 $I+A=2(I+Q)^{-1}$，$I-A=2Q(I+Q)^{-1}$，故所求恒等式成立。此 $A$ 唯一，因为原式右乘 $I+A$ 后可解得上述公式。
+\par\noindent\textbf{独立复核补注} 由 $Q(I+A)=I-A$ 解得 $(Q+I)A=I-Q$，与正文公式等价，因为 $Q$ 与 $(I+Q)^{-1}$ 交换。由转置计算可验证 $A$ 确为实反对称。
+\exercise{综合9-14}{517}
+证明不存在正交 $A,B$ 满足 $A^2=AB+B^2$。
+\sol 左乘 $A^{-1}$、右乘 $B^{-1}$ 得 $AB^{-1}=I+A^{-1}B$。实正交性给 $\operatorname{tr}(AB^{-1})=\operatorname{tr}(AB^T)=\sum_{ij}a_{ij}b_{ij}=\operatorname{tr}(A^TB)=\operatorname{tr}(A^{-1}B)$。对前式取迹便得 $0=n$，对正阶矩阵矛盾。
+\par\noindent\textbf{独立复核补注} 两个迹都等于 Frobenius 内积 $\sum_{ij}a_{ij}b_{ij}$；等式中的 $I$ 贡献正整数 $n$，所以不存在正阶实正交矩阵满足原关系。
+\exercise{综合9-15}{517}
+实正交 $A,B$，证 $\det A=\det B$ 当且仅当 $n-\operatorname{rank}(A+B)$ 为偶数。
+\sol 令 $Q=A^TB$，则 $A+B=A(I+Q)$，故 $n-\operatorname{rank}(A+B)=\dim\ker(I+Q)$。$Q$ 正规，复谱模为1且非实根共轭成对，$-1$ 的代数重数等于几何重数 $m$，故 $\det Q=(-1)^m$。又 $\det Q=\det A\det B$ 且二者均为 $\pm1$，结论成立。
+\par\noindent\textbf{独立复核补注} 正交矩阵的 $-1$ 特征空间维数等于其代数重数，因复域正规性保证无非平凡 Jordan 块。其余根为1或共轭单位圆对，故行列式的符号只由该维数奇偶决定。
+\exercise{综合9-16}{517}
+任意实单位列向量 $\alpha$，证存在对称正交矩阵首列为 $\alpha$。
+\sol 若 $\alpha=e_1$，取 $I$。否则令 $v=e_1-\alpha\ne0$，取 Householder 矩阵 $H=I-2vv^T/(v^Tv)$，直接有 $H^T=H,H^2=I$。因 $v^Te_1=1-\alpha_1,v^Tv=2(1-\alpha_1)$，故 $He_1=e_1-v=\alpha$。首列即所求。
+
+\par\noindent\textbf{独立复核补注} 令 $R=vv^T/(v^Tv)$，有 $R^2=R=R^T$，故 $H=I-2R$ 对称正交。若 $\alpha=-e_1$，公式仍合法并给首坐标反射；只有 $\alpha=e_1$ 需单独处理。
+% SOURCE-PART chapter09-comprehensive-17-32.tex f21ff1cafcb76c17c998a7df0f00d08b061e797b
+% 印刷517--518页（PDF524--525）；题面重述及独立解析。
+\exercise{综合9-17}{517}
+求 $A=(i+j-1)_{i,j=1}^n$ 的特征多项式。
+\sol $n=1$ 时为 $t-1$。$n\ge2$，令 $e=(1,\ldots,1)^T,u_i=i-(n+1)/2$，则 $e^Tu=0,\|u\|^2=n(n^2-1)/12$，且 $A=nee^T+ue^T+eu^T$。在标准正交基 $e/\sqrt n,u/\|u\|$ 下，其限制为 $\begin{pmatrix}n^2&\sqrt n\|u\|\\\sqrt n\|u\|&0\end{pmatrix}$；在正交补上为零。故
+$\det(tI-A)=t^{n-2}[t^2-n^2t-n^2(n^2-1)/12]$。
+\par\noindent\textbf{独立复核补注} 中心化坐标满足 $\sum_i u_i=0$ 及 $\sum_i u_i^2=n(n^2-1)/12$；二阶限制的行列式为 $-n\|u\|^2<0$（$n\ge2$），故矩阵秩恰2，特征多项式的零根次数正确。
+\exercise{综合9-18}{517}
+方阵 $A,B$ 可不同阶，证存在非零相容矩阵 $C$ 满足 $AC=CB$ 当且仅当两者有公共特征值。
+\sol 若 $AC=CB$，则对任意多项式 $p$ 有 $p(A)C=Cp(B)$。取 $p$ 为 $A$ 的特征多项式，Cayley--Hamilton 定理给 $Cp(B)=0$。若无公共复特征值，则 $p(B)$ 可逆（在复域分解为可逆因子的积），推出 $C=0$，矛盾。反之若 $\lambda$ 是公共特征值，取 $Av=\lambda v$、$B^Tw=\lambda w$ 的非零复向量，$C=vw^T\ne0$ 即满足等式。若 $A,B$ 为实矩阵，取该 $C$ 的实部或虚部中非零者，得到实解。因此判据中的谱须包含复特征值，不能只取实谱。
+\par\noindent\textbf{独立复核补注} 若 $A,B$ 实而公共根非实，复解 $C$ 的实、虚部均满足同一实线性方程，至少一个非零。反向构造须用 $B^T$ 的特征向量而非一般 $B$ 的右特征向量。
+\exercise{综合9-19}{517}
+$A^2B+BA^2=2ABA$，证任意正整数 $k$ 有 $\det[I+(AB-BA)^k]=1$，并证 $AB-BA$ 幂零。
+\sol 记 $C=AB-BA$，题设等价于 $AC=CA$。对每个 $j\ge1$，有
+$C^j=(AB-BA)C^{j-1}=ABC^{j-1}-BC^{j-1}A$，故 $\operatorname{tr}C^j=0$。由 Newton 恒等式，前 $n$ 个幂和均为零推出特征多项式除首项外全零：若 $e_j$ 是特征值的基本对称式，则 $je_j=\sum_{i=1}^j(-1)^{i-1}e_{j-i}\operatorname{tr}C^i=0$。故特征多项式为 $t^n$，Cayley--Hamilton 给 $C^n=0$。于是 $C^k$ 亦幂零，$I+C^k$ 全部特征值为1，行列式为1。
+\par\noindent\textbf{独立复核补注} 因 $A$ 与 $C$ 交换，$C^j= A(BC^{j-1})-(BC^{j-1})A$ 为交换子，故其迹为0；Newton 恒等式在实、复数域均可除以正整数 $j$，得到 $C^n=0$。
+\exercise{综合9-20}{517}
+实对称 $A,B$，证明 $\operatorname{tr}((AB)^2)\le\operatorname{tr}(A^2B^2)$。
+\sol 令 $M=AB$，则 $M^T=BA$。由 Frobenius 范数恒等式，
+$0\le\|M-M^T\|_F^2=2\operatorname{tr}(MM^T)-2\operatorname{tr}(M^2)=2[\operatorname{tr}(A^2B^2)-\operatorname{tr}((AB)^2)]$。
+因此不等式成立，等号恰为 $AB=BA$。原书记号 $\operatorname{tr}(AB)^2$ 须理解为矩阵平方的迹；若理解为迹的平方 $(\operatorname{tr}(AB))^2$，则 $A=B=I_n,n>1$ 即为反例。
+\par\noindent\textbf{独立复核补注} $\operatorname{tr}(MM^T)=\operatorname{tr}(AB^2A)=\operatorname{tr}(A^2B^2)$，而 $\operatorname{tr}(M^2)=\operatorname{tr}((AB)^2)$，故两者之差恰为半个平方范数，等号条件完整。
+\exercise{综合9-21}{517}
+实对称 $A$ 的特征值皆小于1，证 $XA^2-AX+X=0$ 只有零解。
+\sol 取正交 $Q$ 使 $Q^TAQ=D=\operatorname{diag}(\lambda_i)$，记 $Y=Q^TXQ$。原式化为 $YD^2-DY+Y=0$，逐元有 $(\lambda_j^2-\lambda_i+1)y_{ij}=0$。因 $\lambda_j^2\ge0,1-\lambda_i>0$，系数严格正，故 $Y=0$，从而 $X=0$。
+\par\noindent\textbf{独立复核补注} 对任意 $i,j$，$\lambda_j^2-\lambda_i+1\ge1-\lambda_i>0$，故逐元方程均只允许零值。这里无需对 $X$ 施加对称性。
+\exercise{综合9-22}{517}
+$\operatorname{rank}(ABA)=\operatorname{rank}B$，证 $AB,BA$ 相似。
+\sol 令 $r=\operatorname{rank}B$。乘积秩不等式给 $\operatorname{rank}(AB)=\operatorname{rank}(BA)=r$。故 $\operatorname{im}(BA)=\operatorname{im}B$，且 $A$ 在 $\operatorname{im}B$ 上单射（其像维数也是 $r$）。因此 $A:\operatorname{im}(BA)\to\operatorname{im}(AB)$ 为同构，且 $A(BA)=(AB)A$，故两个算子在各自像空间上的限制相似。进而任意 $k\ge1$，
+$\operatorname{rank}((AB)^k)=\operatorname{rank}((BA)^k)$，因为对任意 $T$，$\operatorname{im}T^k=T^{k-1}(\operatorname{im}T)$，且上述限制相似。
+为避免只凭相同秩断言相似，再使用 Fitting 分解：取足够大的 $N$，全空间分解为 $\ker T^N\oplus\operatorname{im}T^N$；后者为可逆部分，前者为幂零部分。上述像空间同构限制到稳定像，给两个可逆部分相似。幂零部分的 Jordan 块大小由各次幂的核维数唯一确定（$\dim\ker T^k-\dim\ker T^{k-1}$ 是长度至少 $k$ 的幂零 Jordan 块个数），所以两幂零部分也相似。合并即证，且对实矩阵同样成立（幂零 Jordan 基可在实域选取）。零秩情形两者均为零。
+\par\noindent\textbf{独立复核补注} 可进一步取 $T=AB$、$S=BA$，由像空间同构得 $\dim\operatorname{im}T^k=\dim\operatorname{im}S^k$。稳定像上的同构保留非零谱及 Jordan 结构，稳定核上的幂零 Jordan 块由核维数增量唯一确定；两部分均相似才得整体相似。
+\exercise{综合9-23}{517}
+$AB=A-B$。证 (1) $A$ 幂零时 $\det(A+B+I)=\det(B+I)$；(2) $B$ 可对角化时 $A,B$ 可同时对角化。
+\sol 题式给 $(I+A)(I-B)=I$，故 $I+A,I-B$ 均可逆，且 $B=I-(I+A)^{-1}=A(I+A)^{-1}$、$A=(I-B)^{-1}-I$。若 $A^k=0$，$(I+A)^{-1}=\sum_{j=0}^{k-1}(-A)^j$，故 $B$ 是无常数项的 $A$ 的多项式，$B,A+B$ 均幂零。因此两个行列式均为1。若 $B=PDP^{-1}$，则 $P^{-1}AP=(I-D)^{-1}-I$ 亦为对角阵。
+\par\noindent\textbf{独立复核补注} $(I+A)(I-B)=I$ 使两因子互为逆，故 $A,B$ 均是对方的有理函数且交换。幂零时逆的有限几何和严格成立，无需考虑矩阵级数收敛半径。
+\exercise{综合9-24}{517}
+实对称 $A,B$ 可由同一正交矩阵同时对角化当且仅当 $AB=BA$。
+\sol 必要性由对角矩阵可交换。充分性：$A$ 的各特征空间相互正交并直和为全空间。若交换，$B$ 保持每个 $A$ 的特征空间；由于 $B$ 对称，其在各空间上的限制仍自伴，故在每个空间选择标准正交特征向量基。合并即为公共标准正交特征基，列矩阵 $Q$ 同时对角化二者。
+\par\noindent\textbf{独立复核补注} 对每个特征空间 $E_\lambda(A)$，$B$ 的限制仍满足内积对称性；其正交特征基与其他特征空间的基正交，合并后得到共同正交矩阵。
+\exercise{综合9-25}{517}
+$A$ 的 $n$ 个特征值两两不同，证明与 $A$ 交换的任意 $B$ 可唯一写成次数不超过 $n-1$ 的 $A$ 的多项式。
+\sol 在包含全部特征值的数域，$A$ 有特征向量基 $P$，交换性使 $B$ 保持其每个一维特征空间，故 $P^{-1}AP=\operatorname{diag}(\lambda_i),P^{-1}BP=\operatorname{diag}(\mu_i)$。取 Lagrange 插值
+$p(t)=\sum_i\mu_i\prod_{j\ne i}(t-\lambda_j)/(\lambda_i-\lambda_j)$，
+即 $p(A)=B$。若另有次数至多 $n-1$ 的 $q$，则 $p-q$ 有 $n$ 个不同根，恒零。若原矩阵均实但特征值非实，在复域先构造；共轭系数多项式 $\bar p$ 也满足 $\bar p(A)=B$，由唯一性 $p=\bar p$，故系数实。
+\par\noindent\textbf{独立复核补注} 次数限制不可删除：任意 $p$ 加上 $A$ 的特征多项式的倍数仍有相同矩阵取值。互异特征值保证最小多项式次数为 $n$，故在次数至多 $n-1$ 时表示唯一。
+\exercise{综合9-26}{517--518}
+实对称 $A,B$，$B$ 可逆且 $\det(A-\lambda B)=0$ 有 $n$ 个互异根 $\lambda_i$。原题要求存在可逆 $Q$ 使 $Q^TBQ=I,Q^TAQ=\operatorname{diag}(\lambda_i)$。
+\sol 原题对实可逆 $Q$ 不成立：取 $A=\operatorname{diag}(1,2),B=\operatorname{diag}(1,-1)$，根为1与-2，互异，但 $B$ 的惯性为 $(1,1)$，不可能实合同于 $I_2$。修正：增加 $B$ 正定，则 $S=B^{-1/2}AB^{-1/2}$ 为实对称，且 $\det(A-\lambda B)=\det B\det(S-\lambda I)$。取正交 $R$ 使 $R^TSR=\operatorname{diag}(\lambda_i)$，令 $Q=B^{-1/2}R$ 即得；此时不需要根互异。若 $B$ 仅可逆且根互异均实，则取 $B^{-1}A$ 的实特征向量基 $v_i$，有 $(\lambda_i-\lambda_j)v_i^TBv_j=0$。因为 $V^TBV$ 可逆且对角，各 $v_i^TBv_i\ne0$；缩放后得 $Q^TBQ=\operatorname{diag}(\epsilon_i)$、$Q^TAQ=\operatorname{diag}(\epsilon_i\lambda_i)$，$\epsilon_i=\pm1$。若允许复 $Q$，互异复根时也可同样取基并对每个非零对角元取复平方根，归一为1；这不是原实数域结论。
+\par\noindent\textbf{独立复核补注} 实合同保持惯性，所以 $Q^TBQ=I$ 本身即要求 $B$ 正定。若仅可逆且有互异实广义特征值，归一化后应保留 $\epsilon_i$ 的符号；不可将负平方范数用实缩放变成正1。
+\exercise{综合9-27}{518}
+$A$ 正定，求 $f(x)=x^TAx-2\alpha^Tx+c$ 的最小值。
+\sol 完全平方 $f=(x-A^{-1}\alpha)^TA(x-A^{-1}\alpha)+c-\alpha^TA^{-1}\alpha$。第一项非负，且仅在 $x=A^{-1}\alpha$ 时零，故唯一最小值 $c-\alpha^TA^{-1}\alpha$。
+\par\noindent\textbf{独立复核补注} 正定性使完全平方的首项只在 $x=A^{-1}\alpha$ 时为0，故不仅最小值存在，而且极小点唯一。
+\exercise{综合9-28}{518}
+称对角元全1的上三角矩阵为特殊上三角阵。(1) 若 $P$ 为此类矩阵，证 $A,P^TAP$ 对应顺序主子式相同；(2) 对实对称 $A$，证顺序主子式 $\Delta_k$ 全非零当且仅当存在特殊上三角 $P$ 使 $P^TAP$ 对角且各对角元非零，并求之；(3) 证 $\Delta_k>0$ 蕴含正定。
+\sol (1) $P$ 的前 $k$ 列下方 $n-k$ 行均零，故 $(P^TAP)_{1:k,1:k}=P_k^TA_kP_k$，且 $\det P_k=1$，所以主子式相等。
+(2) 必要性由 (1) 得 $\Delta_k=d_1\cdots d_k\ne0$。充分性归纳：$A=\begin{pmatrix}a&b^T\\b&C\end{pmatrix}$ 且 $a=\Delta_1\ne0$，用 $P_1=\begin{pmatrix}1&-b^T/a\\0&I\end{pmatrix}$ 合同为 $\operatorname{diag}(a,C-bb^T/a)$。由 (1)，后一块各顺序主子式为 $\Delta_{k+1}/a$，全非零。归纳将后一块对角化，嵌入为特殊上三角变换，与 $P_1$ 的乘积仍特殊上三角。由乘积公式 $d_1=\Delta_1,d_k=\Delta_k/\Delta_{k-1}$。
+(3) 全部 $\Delta_k>0$ 则所有 $d_k>0$，由合同不变性 $A$ 正定。反之正定的各顺序主块也正定，故 $\Delta_k>0$。
+\par\noindent\textbf{独立复核补注} 单位上三角矩阵的前 $k$ 列仅在前 $k$ 行有支撑，故主块合同关系成立。消元每一步的主元为 $\Delta_k/\Delta_{k-1}$（$\Delta_0=1$），非零条件保证算法不会除以零。
+\exercise{综合9-29}{518}
+$f(x)=\sum_{i,j=1}^na_{ij}x_ix_j$，求 $\int_0^\infty f(x_1e^{-t},\ldots,x_ne^{-nt})dt$；当 $a_{ij}=1/(i+j)$ 时证 $A=(a_{ij}),B=(a_{ij}/(i+j))$ 正定。
+\sol 有限求和积分直接给 $\sum_{i,j}a_{ij}x_ix_j/(i+j)$，每项反常积分绝对收敛。令 $p_x(t)=\sum_{j=1}^n x_je^{-jt}$，则
+$x^TAx=\int_0^\infty p_x(t)^2dt$，$x^TBx=\int_0^\infty t p_x(t)^2dt$，后者由 $\int_0^\infty te^{-kt}dt=k^{-2}$。若 $x\ne0$，则非零多项式 $\sum_i x_i z^i$ 不可能在 $z=e^{-t}\in(0,1)$ 恒零，故 $p_x$ 在某个正长度区间非零；两个积分严格正。两矩阵对称，故均正定。
+\par\noindent\textbf{独立复核补注} 在指数表达式中可改用下标 $j$ 写作 $p_x(t)=\sum_{j=1}^n x_je^{-jt}$，排除虚数单位歧义。若 $x\ne0$，多项式不恒零，故两个非负积分在某个 $t>0$ 的区间严格正。
+\exercise{综合9-30}{518}
+证 (1) 正定 $A$ 时 $\det\begin{pmatrix}A&y\\y^T&0\end{pmatrix}$ 为负定型；(2) $\det A\le a_{nn}\Delta_{n-1}$；(3) $\det A\le\prod_i a_{ii}$；(4) 实可逆 $T$ 满足 $|\det T|^2\le\prod_i\sum_j t_{ji}^2$。
+\sol (1) Schur 补给 $-\det A\,y^TA^{-1}y$，对 $y\ne0$ 严格负。
+(2) 将 $A=\begin{pmatrix}C&b\\b^T&a_{nn}\end{pmatrix}$，$C$ 正定，故 $\det A=\det C(a_{nn}-b^TC^{-1}b)\le a_{nn}\det C$，等号恰在 $b=0$（$n=1$ 取空子式1）。
+(3) 对顺序主块反复应用 (2)，得乘积界；等号恰在 $A$ 为对角阵。
+(4) $T^TT$ 正定，应用 (3)，其行列式为 $(\det T)^2$，对角元为各列平方范数，得所证（Hadamard 不等式），等号当且仅当各列相互正交。
+\par\noindent\textbf{独立复核补注} 第二问的等号要求最后一列的非对角部分为0；逐层应用时，各层均取等才得到第三问等号，即 $A$ 对角。对 Gram 矩阵这等价于 $T$ 的列两两正交。
+\exercise{综合9-31}{518}
+$M=\begin{pmatrix}A&B\\B^T&C\end{pmatrix}$ 正定，其中 $A,C$ 实对称。证 $C-B^TA^{-1}B$ 正定，且 $\det M\le\det A\det C$。
+\sol $A,C$ 为正定主块。块合同消元使 $M$ 变为 $\operatorname{diag}(A,S)$，$S=C-B^TA^{-1}B$，故 $S$ 正定且 $\det M=\det A\det S$。令 $K=C^{-1/2}B^TA^{-1}BC^{-1/2}$，则 $K$ 半正定、$I-K=C^{-1/2}SC^{-1/2}$ 正定，故其特征值满足 $0\le\mu_i<1$。于是 $\det S=\det C\prod_i(1-\mu_i)\le\det C$。等号恰在 $K=0$，即 $B=0$。
+\par\noindent\textbf{独立复核补注} $K=(A^{-1/2}BC^{-1/2})^T(A^{-1/2}BC^{-1/2})$，故半正定且 $K=0$ 恰当 $B=0$。各特征值满足 $0\le\mu_i<1$，乘积等号只能所有 $\mu_i=0$。
+\exercise{综合9-32}{518}
+$A$ 为 $m\times n$ 实矩阵、秩 $r$，证明存在 $m,n$ 阶正交矩阵 $P,Q$，使 $A=P\begin{pmatrix}D&0\\0&0\end{pmatrix}Q$，$D=\operatorname{diag}(\sigma_1,\ldots,\sigma_r)$，$\sigma_i>0$。
+\sol $A^TA$ 实对称半正定，$\ker A^TA=\ker A$，故恰有 $r$ 个正特征值 $\sigma_i^2$。取标准正交特征基 $v_1,\ldots,v_n$（正根在前），令 $u_i=Av_i/\sigma_i$（$1\le i\le r$）。由 $u_i^Tu_j=v_i^TA^TAv_j/(\sigma_i\sigma_j)=\delta_{ij}$，可扩充成 $\mathbb R^m$ 的标准正交基。对 $i>r$ 有 $Av_i=0$。取 $P=(u_1,\ldots,u_m),V=(v_1,\ldots,v_n),Q=V^T$，则 $P^TAV$ 正是所给矩形对角阵，移项即证。这是实奇异值分解，$r=0$ 时亦成立（空正对角块）。
+
+\par\noindent\textbf{独立复核补注} 当 $r>0$，$u_i=Av_i/\sigma_i$ 的内积为 $\sigma_j^2\delta_{ij}/(\sigma_i\sigma_j)=\delta_{ij}$；当 $r=0$，$A=0$，任意正交 $P,Q$ 均可。$Q=V^T$ 与题面右乘方向一致。
