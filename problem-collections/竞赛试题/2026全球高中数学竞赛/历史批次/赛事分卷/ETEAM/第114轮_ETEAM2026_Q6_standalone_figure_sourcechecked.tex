@@ -1,0 +1,67 @@
+% !TeX program = xelatex
+% Official 2026 ETEAM V1, CC BY-SA 4.0; standalone source extracted from full9 with corrected Figure6.
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+\usepackage[margin=21mm,headheight=17pt,footskip=14mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,enumitem,booktabs,microtype,tikz,fancyhdr,xcolor,hyperref,needspace,float}
+\usetikzlibrary{calc,arrows.meta}
+\hypersetup{colorlinks=true,urlcolor=blue!45!black}
+\definecolor{navy}{RGB}{29,58,87}
+\definecolor{teal}{RGB}{32,107,113}
+\definecolor{muted}{RGB}{87,104,119}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{muted}2026 ETEAM 第三届竞赛}\rhead{\small\color{muted}中文题面译录}\cfoot{\small\thepage}
+\setlength{\parindent}{2em}\setlength{\parskip}{2pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=2.35em,itemsep=.55em,topsep=.55em}
+\setlist[enumerate,2]{label=\alph*),leftmargin=2.3em,itemsep=.1em,topsep=.2em}
+\newcommand{\starhead}[2]{\Needspace{15\baselineskip}\section*{\color{navy}原卷第#1大题\quad #2}\addcontentsline{toc}{section}{原卷第#1大题：#2}}
+\newcommand{\sourcepage}[1]{\noindent\textcolor{muted}{\small 原卷印刷页码：#1。原卷题号与各分问编号保持不变。}\par\medskip}
+\begin{document}
+\starhead{6}{树上的松鼠对弈（Squirrels playing in a tree）}
+\sourcepage{第8--9页（PDF物理第8--9页）}
+有一群松鼠生活在一棵巨大的树上。树高 $N$ 米，在每个整数高度处分叉，每根树枝分成两根（见原卷图6）。树上有 $n$ 只松鼠，$n\le 2^N$；第 $i$ 只松鼠的初始能量为 $\alpha_i\in\mathbb R_+$，其中 $i=1,\ldots,n$。
+
+松鼠们喜欢一种游戏：起初每只松鼠单独位于一个叶端，允许有些叶端没有松鼠。所有松鼠同时沿树枝向下行进，在每个整数高度可能遇到另一只松鼠。两只松鼠相遇时进行一次\textbf{快棋对局}，胜者继续向树根下降，能量变为 $F(\beta,\gamma)$，其中 $\beta$、$\gamma$ 分别为胜者与败者在对局前的能量。如果某只松鼠在另一分支上没有遇到对手，则继续下降，能量不变。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.78cm,y=.78cm,line width=.65pt]
+% 2026 ETEAM official p8 Figure6: full binary tree with 8 leaves, 14 edges.
+\foreach \i in {0,...,7}{\coordinate (L\i) at (\i-3.5,3);}
+\foreach \i in {0,...,3}{\coordinate (B\i) at (2*\i-3,2);}
+\foreach \i in {0,...,1}{\coordinate (A\i) at (4*\i-2,1);}
+\coordinate (R) at (0,0);
+\foreach \i in {0,...,7}{\pgfmathtruncatemacro{\p}{int(\i/2)}\draw (L\i)--(B\p);}
+\foreach \i in {0,...,3}{\pgfmathtruncatemacro{\p}{int(\i/2)}\draw (B\i)--(A\p);}
+\draw (A0)--(R) (A1)--(R);
+\foreach \i in {0,...,7}{\draw[fill=white] (L\i) circle (.17);}
+\foreach \i in {0,...,3}{\draw[fill=white] (B\i) circle (.17);}
+\foreach \i in {0,...,1}{\draw[fill=white] (A\i) circle (.17);}
+\draw[fill=white] (R) circle (.17);
+\node at (L2) {$S_3$};\node at (L6) {$S_2$};\node at (L7) {$S_1$};
+\end{tikzpicture}
+\caption{官方图6（第8页）逐枝复核：$N=3$ 的完整二叉树，8个叶端、4个第一层汇合点、2个第二层汇合点、1个树根、14条边；$S_1$ 与 $S_2$ 于第1时刻相遇，胜者第3时刻与 $S_3$ 相遇。}
+\end{figure}
+\begin{enumerate}
+\item 假定每次都是能量较多的松鼠获胜，并保持自己的能量不变，即当 $\beta\ge\gamma$ 时 $F(\beta,\gamma)=\beta$。若两者能量相同，则以相等概率随机确定胜者。用 $\alpha_1,\ldots,\alpha_n$ 表示最终到达树根的松鼠的能量。
+\item 假定每次仍由能量较多的松鼠获胜，但对局后两只松鼠平均分配其能量，即 $F(\beta,\gamma)=(\beta+\gamma)/2$。用 $\alpha_1,\ldots,\alpha_n$ 描述最终到达树根的松鼠可能具有的能量值。可以先研究起初松鼠占据最左侧 $n$ 个叶端的情形。
+\end{enumerate}
+从现在起，假定全部松鼠的初始能量相同，均为 $\alpha_{\mathrm{init}}\in[0,1]$。还假定能量越多的松鼠越有可能找到好的对局策略并获胜。具体地，两只松鼠的能量分别为 $\beta_1,\beta_2$ 时，第 $i$ 只松鼠获胜的概率为 $\beta_i/2$（$i=1,2$）；对局平局的概率为 $1-(\beta_1+\beta_2)/2$。发生平局时，两只松鼠均停止对局，也停止继续向下行进。
+\begin{enumerate}[start=3]
+\item 假定若有胜者，则胜者保留全部能量，即 $F(\beta,\gamma)=\beta$。在以下情形中，松鼠最终到达树根的概率是多少？
+\begin{enumerate}
+\item 每个叶端都被一只松鼠占据；
+\item 最左侧的 $n$ 个叶端被松鼠占据，其余叶端空置，其中 $0\le n\le 2^N$。
+\end{enumerate}
+以上两种情形在 $N\to+\infty$ 时各有什么变化？
+\end{enumerate}
+快棋对局十分消耗体力。现在改用以下规则：固定 $p\in(0,1)$ 与 $\varepsilon\in(0,1)$；每次对局之后，若有胜者，则以概率 $p$ 使胜者损失自身能量的 $\varepsilon$ 部分，即 $F(\beta,\gamma)=(1-\varepsilon)\beta$；以概率 $1-p$ 使胜者能量不变，即 $F(\beta,\gamma)=\beta$。此外，一只松鼠如果在某个分叉点没有遇到另一只松鼠，那么它以各为 $1/2$ 的概率选择\textbf{直接前进}或\textbf{复制自身}：前一种情况下，它保持能量并继续下降；后一种情况下，它与自己的复制体进行快棋对局，规则与两只松鼠相遇时相同，此时 $\beta=\gamma$。
+\begin{enumerate}[start=4]
+\item 假定初始时有 $\lfloor 2^N x\rfloor$ 个最左侧叶端被松鼠占据，其中 $x\in[0,1]$。令 $u_N(x)$ 为至少有一只松鼠到达树根的概率。$u_N(x)$ 是否随 $x$ 单调增加（或至少不减）？
+\item 尽可能精确地估计当 $N\to+\infty$ 时 $u_N(x)$ 的极限。
+\item 现在，松鼠在新分叉点未遇到其他松鼠时，如果它以概率 $1/2$ 选择直接前进，就先休息，使能量从 $\alpha$ 变为 $(1+\delta)\alpha$，其中固定 $\delta>0$；若以概率 $1/2$ 选择和复制体对局，则仍采用第4问的对局规则。上一问的答案随 $\delta$ 如何改变？
+\item 提出并研究其他相关研究方向。
+\end{enumerate}
+
+
+\bigskip
+\noindent{\footnotesize\textbf{Official source and author:} ETEAM 2026 Problem Committee (CC BY-SA 4.0). This Chinese adaptation is CC BY-SA 4.0.\par\url{https://eteam-tournament.org/wp-content/uploads/2026/04/Problem_ETEAM_2026-final-version-1.pdf}}
+\end{document}

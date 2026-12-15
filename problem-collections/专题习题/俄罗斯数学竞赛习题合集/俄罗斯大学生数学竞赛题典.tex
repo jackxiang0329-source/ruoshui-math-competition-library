@@ -1,0 +1,190 @@
+\documentclass[lang=cn,newtx,10pt,scheme=chinese]{elegantbook}
+
+\title{俄罗斯大学生数学竞赛题典}
+\subtitle{（专题训练 + 竞赛真题）}
+
+\author{编译：三千弱水}
+\institute{汇集自 \rus{МАМИ}、新西伯利亚国立大学、全俄、圣彼得堡及普里霍多夫斯基等竞赛题集}
+\date{2026/9/1}
+\version{1.0}
+\bioinfo{译者}{三千弱水，邮箱：\email{1511246666@qq.com}}
+
+\extrainfo{\rus{Сборник задач студенческих математических олимпиад}}
+
+\setcounter{tocdepth}{1}
+
+\logo{logo-blue.png}
+\cover{cover.jpg}
+
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \ifnum\value{page}>1
+    \AtPageCenter{%
+      \rotatebox{45}{%
+        \makebox[0pt]{%
+          \textcolor[gray]{0.7}{%
+            \fontsize{22}{22}\selectfont\bfseries 公众号：学习资料杂货铺%
+          }%
+        }%
+      }%
+    }%
+  \fi
+}
+
+\usepackage{fontspec}
+% 正文主字体改用 Times New Roman：它同时含拉丁与西里尔字形，
+% 这样 \input 章节里未加 \rus{} 包裹的俄文也能直接正确显示。
+\setmainfont{Times New Roman}
+\newfontfamily{\cyrillicfont}{Times New Roman}
+\newcommand{\rus}[1]{{\cyrillicfont#1}}
+% 带圈数字（①②③…，U+2460–24FF）归入 CJK 字体（SimSun 含这些字形），
+% 否则 Times New Roman 不含它们会整字缺失。
+\xeCJKDeclareCharClass{CJK}{"2460 -> "24FF}
+
+% 中文使用 ctex 默认的 Windows 字体集（宋体 SimSun，静态字体，可被 dvipdfmx
+% 正常嵌入）。不再显式指定 Noto 可变字体：本机 Noto 为可变字体（.ttf 含 fvar
+% 表），dvipdfmx 无法嵌入会导致 “Invalid font: -1” 编译失败。
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+
+\newcommand{\dd}{\,\mathrm{d}}
+
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Arg}{Arg}
+\newcommand{\arctg}{\arctan}
+
+\newcommand{\answer}[1]{\par\noindent\textbf{答案：}#1\par}
+\newcommand{\hint}[1]{\par\noindent\textbf{提示：}#1\par}
+
+\allowdisplaybreaks
+
+\begin{document}
+
+\maketitle
+\frontmatter
+
+\chapter*{前言}
+\markboth{前言}{前言}
+
+本书为莫斯科国立汽车与道路技术大学（\rus{МГТУ <<МАМИ>>}）\rus{Б.\,Ю}.~库德里亚夫采夫、\rus{И.\,А}.~米哈伊洛娃、\rus{Г.\,Х}.~索洛维约夫编著的《全俄大学生网络奥林匹克竞赛备赛题集》（\rus{Задачи для подготовки к студенческой интернет-олимпиаде}），莫斯科，2010 年。本书经“高等数学”专业方法论委员会批准，依据 2000 年国家高等职业教育标准、基于“高等数学”课程教学大纲编写。
+
+审稿人：\rus{МГТУ <<МАМИ>>}“高等数学”教研室教授 \rus{В.\,А}.~卡德莫夫，以及该教研室副教授 \rus{Н.\,Н}.~普斯托沃伊托夫。编者对二位在成书过程中给予的协助致以谢意。
+
+本书汇集了“高等数学”课程中难度较高的习题，所用知识均为 \rus{МГТУ <<МАМИ>>} 各专业一年级学生所掌握；所有题目均给出答案，几乎全部还给出解题提示。其主要目的在于帮助该校最优秀的学生备战全俄大学生网络奥林匹克竞赛，其中不少题目也可作为普通学生的数学素养拓展之用。
+
+\begin{flushright}
+译校者\\
+2026 年 9 月
+\end{flushright}
+
+
+\tableofcontents
+
+\mainmatter
+
+\part{第一部分\ 专题训练}
+\input{专题训练.tex}
+\chapter{综合分析与其它}
+
+本章汇集跨分支或需综合运用多块知识的竞赛题：几何概率、多重积分、高维几何、微分方程与复变积分。
+
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+\item （曲面面积 + 概率论）陨石等可能落在行星任一点（视为半径 $R$ 的球）。求落在北纬
+$\varphi_1$ 与 $\varphi_2$ 之间地带的概率。
+
+\textbf{解.} 上半球面 $z=\sqrt{R^2-x^2-y^2}$，表面积元
+$\sqrt{1+(z_x')^2+(z_y')^2}\,\dd x\dd y=\dfrac{R}{\sqrt{R^2-x^2-y^2}}\,\dd x\dd y$。
+所求导带在 $Oxy$ 投影为圆环，半径介于 $R\cos\varphi_2$ 与 $R\cos\varphi_1$ 之间
+（设 $\varphi_1<\varphi_2$）。化为极坐标：
+\[
+S=\int_0^{2\pi}\!\dd\theta\int_{R\cos\varphi_2}^{R\cos\varphi_1}
+\frac{R\rho}{\sqrt{R^2-\rho^2}}\,\dd\rho
+=2\pi R^2(\sin\varphi_2-\sin\varphi_1).
+\]
+除以球全面积 $4\pi R^2$ 得概率 $\dfrac12(\sin\varphi_2-\sin\varphi_1)$。
+
+\answer{$\dfrac12(\sin\varphi_2-\sin\varphi_1)$}
+
+\item （重积分 + 反常积分）计算 $\displaystyle\iint_{\R^2}\frac{\dd x\dd y}{\bigl(\sqrt{1+x^2+y^2}\bigr)^\alpha}$。
+
+\textbf{解.} 极坐标下
+\[
+I=\int_0^{2\pi}\!\dd\theta\int_0^\infty
+\frac{\rho}{(1+\rho^2)^{\alpha/2}}\,\dd\rho
+=2\pi\int_0^\infty\frac{\rho}{(1+\rho^2)^{\alpha/2}}\,\dd\rho.
+\]
+令 $u=1+\rho^2$：
+当 $\alpha=2$，$I=\pi\lim_{B\to\infty}\ln(1+\rho^2)\big|_0^B=\infty$；
+当 $\alpha\ne2$，
+\[
+I=\pi\cdot\frac{2}{2-\alpha}\lim_{B\to\infty}(1+\rho^2)^{1-\alpha/2}\Big|_0^B
+=\begin{cases}\dfrac{2\pi}{\alpha-2},&\alpha>2,\\[4pt]\infty,&\alpha<2.\end{cases}
+\]
+
+\answer{$\alpha>2$ 时为 $\dfrac{2\pi}{\alpha-2}$；$\alpha\le2$ 时发散}
+
+\item （重积分）求四维空间中半径 $R$ 的超球（由 $x^2+y^2+z^2+w^2\le R^2$ 界定）的“体积”。
+
+\textbf{解.} 将 $w=\pm\sqrt{R^2-x^2-y^2-z^2}$ 表出，对三维球 $x^2+y^2+z^2\le R^2$ 积分：
+\[
+V=\iiint_D 2\sqrt{R^2-(x^2+y^2+z^2)}\,\dd x\dd y\dd z.
+\]
+球坐标：
+\[
+V=2\int_0^{2\pi}\!\dd\varphi\int_0^\pi\!\sin\theta\,\dd\theta\int_0^R
+\rho^2\sqrt{R^2-\rho^2}\,\dd\rho
+=8\pi R^4\int_0^{\pi/2}\sin^2t\cos^2t\,\dd t
+=2\pi R^4\int_0^{\pi/2}\sin^22t\,\dd t
+=\frac12\pi^2R^4.
+\]
+
+\answer{$\dfrac12\pi^2R^4$}
+
+\item （微分方程）质点沿 $Ox$ 轴运动满足 $x''(t)=-x(t)-ax'(t)$（$a>0$ 为介质阻力系数）。
+$t=0$ 时 $x(0)=1,\;x'(0)=v>0$。求使运动不出现振荡的最小阻力，并求在此阻力下从
+$t=0$ 到离原点最远时刻的平均速度。
+
+\textbf{解.} 特征方程 $r^2+ar+1=0$，判别式 $D=a^2-4$。
+当 $a<2$ 为复根（阻尼振荡）；当 $a>2$ 为两实根（非振荡）；不出现振荡的最小阻力对应重根
+$a=2$。此时 $r=-1$，通解 $x(t)=C_1e^{-t}+C_2te^{-t}$。
+由初值 $C_1=1,\;C_2=v+1$，故
+\[
+x(t)=e^{-t}+(v+1)te^{-t},\qquad x'(t)=ve^{-t}-(v+1)te^{-t}.
+\]
+最远时刻由 $x'(t)=0$ 得 $t=\dfrac{v}{v+1}$。此时最大距离
+$L=(v+1)e^{-v/(v+1)}$。走过的距离 $L-1$，用时 $\dfrac{v}{v+1}$，平均速度
+\[
+\frac{L-1}{t}=\frac{v+1}{v}\Bigl((v+1)e^{-v/(v+1)}-1\Bigr).
+\]
+
+\answer{最小阻力 $a=2$；平均速度 $\dfrac{v+1}{v}\Bigl((v+1)e^{-\frac{v}{v+1}}-1\Bigr)$}
+
+\item （反常积分 + 复变函数·留数）计算 $\displaystyle\int_{-\infty}^{\infty}\frac{\dd x}{(x^4+5x^2+4)^2}$。
+
+\textbf{解.} $x^4+5x^2+4=(x^2+1)(x^2+4)$，故被积函数为
+$\dfrac1{(x+i)^2(x-i)^2(x+2i)^2(x-2i)^2}$。
+上半平面奇点 $i,2i$ 均为二阶极点。留数之和（取上半平面）乘 $2\pi i$：
+\[
+2\pi i\Bigl(\operatorname{Res}_{z=i}f+\operatorname{Res}_{z=2i}f\Bigr)
+=\frac{11\pi}{432}.
+\]
+
+\answer{$\dfrac{11\pi}{432}$}
+\end{enumerate}
+
+
+\part{第二部分\ 竞赛真题汇编}
+\input{竞赛真题汇编.tex}
+
+\end{document}

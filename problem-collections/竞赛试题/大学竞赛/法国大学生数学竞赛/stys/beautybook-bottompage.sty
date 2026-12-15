@@ -1,0 +1,74 @@
+\NeedsTeXFormat{LaTeX2e}[1995/12/01]
+\ProvidesPackage{stys/beautybook-bottompage}[2024/07/01,v2.0]
+\usepackage[ISBN=978-80-85955-35-4,SC0]{ean13isbn}
+\makeatletter
+%%----------------------------------封面信息定义--------------------------------------------------------%%
+\newcommand\summary[1]{\def\@summary{#1}}
+\newcommand\ISBNcode[1]{\def\@ISBNcode{#1}}
+\newcommand\bottomimage[1]{\def\@bottomimage{#1}}
+%%----------------------------------封面信息定义--------------------------------------------------------%%
+\makeatother
+% Define the layers to be used in document.
+% *****************************************************
+\pgfdeclarelayer{background} %背景%底层
+\pgfdeclarelayer{foreground} %上层
+\pgfdeclarelayer{top} %顶部
+\pgfdeclarelayer{bottom} %底部
+\pgfsetlayers{bottom,background,main,foreground,top}
+\makeatletter
+\newcommand*\makebottomcover{
+    %% 单独成页并清除页眉页脚
+    \newpage
+    \thispagestyle{empty}
+    \usetikzlibrary{positioning}
+    \thispagestyle{empty}
+    \begin{tikzpicture}[remember picture,overlay]
+        % 全页浅色底
+        \fill[bottomcolor!12] (current page.north west) rectangle (current page.south east);
+        % 背景图以水印模式铺底（不影响阅读）
+        \node[opacity=0.15,inner sep=0pt] at (current page.center){\includegraphics[width=\paperwidth,height=\paperheight]{\@bottomimage}};
+        % 系列丛书名称（顶部居中）
+        \ifdefvoid{\@bookseries}{}{
+        \node[text=bottomcolor,font=\sffamily\sc\fontsize{20}{24}\selectfont] at ([yshift=-2.6cm]current page.north) {%
+          \parbox{.9\paperwidth}{\centering\@bookseries}};
+        }
+        % 摘要（中央圆角卡片）
+        \ifdefvoid{\@summary}{}{
+        \node[fill=bottomcolor!90,text=white,rounded corners=8pt,font=\rmfamily\fontsize{20}{30}\selectfont,inner sep=0.9cm] at (current page.center) {%
+          \parbox{.72\paperwidth}{\centering\@summary}};
+        }
+        % 出版社（底部居中）
+        \node[text=bottomcolor,font=\rmfamily\Large] at ([yshift=2.4cm]current page.south) {%
+          \raisebox{-0.45cm}{\includegraphics[width=0.08\linewidth]{\@presslogo}}\hspace*{0.6em}\tikz\draw[bottomcolor,line width=1.25pt] (0,0)--++(0,1cm);\,\raisebox{0.1cm}{\@pressname}};
+        % ISBN（右下角白底）
+        \ifdefvoid{\@ISBNcode}{}{
+        \node[scale=1.5] (isbn) at ([shift={(-1.85\outermarginwidth,.5\covershift)}]current page.south east) {\@ISBNcode};%
+        \begin{pgfonlayer}{bottom}
+            \fill[white]  (isbn.north west) rectangle (isbn.south east);%
+        \end{pgfonlayer}
+        }
+    \end{tikzpicture}%
+}
+\makeatother
+\endinput
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

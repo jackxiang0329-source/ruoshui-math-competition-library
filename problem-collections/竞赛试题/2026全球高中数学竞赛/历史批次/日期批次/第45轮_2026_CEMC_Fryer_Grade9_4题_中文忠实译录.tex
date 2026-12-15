@@ -1,0 +1,213 @@
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+\usepackage[margin=1.55cm,headheight=14pt,footskip=20pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,patterns}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\setlist[enumerate]{leftmargin=2.2em,itemsep=5pt,topsep=4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{2026 CEMC Fryer Contest（Grade 9）}
+\fancyhead[R]{中文忠实译录｜不含解答}
+\fancyfoot[C]{\thepage}
+\newcommand{\SA}{\textsf{［简答题］}}
+\newcommand{\FS}{\textsf{［完整解答题］}}
+\newcommand{\origpage}[2]{\hfill{\footnotesize\textsf{原卷物理页：#1（印刷页码：#2）}}}
+\newcommand{\markdots}[4]{%
+  \foreach \x in {#1,...,#2}{\foreach \y in {#3,...,#4}{\fill[black] (\x,\y) circle (1.05pt);}}}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\Large 滑铁卢大学数学教育中心（CEMC）}\par\vspace{5pt}
+{\huge\bfseries 2026 年 Fryer 数学竞赛}\par\vspace{4pt}
+{\Large 九年级（Grade 9）}\par\vspace{8pt}
+2026 年 4 月 1 日（北美及南美）\quad /\quad 2026 年 4 月 2 日（其他地区）\par
+\vspace{8pt}
+\fbox{考试时间：75 分钟\qquad 共 4 道大题\qquad 每题 10 分}
+\end{center}
+\section*{考试说明（据原卷封面及第 2 页译录）}
+\begin{enumerate}[leftmargin=2.4em]
+\item 未经指示，不得打开本试卷。
+\item 允许使用计算工具，但设备不得具有以下功能：连接互联网；与其他设备通信；存储学生预先保存的信息（例如公式、程序、笔记等）；计算机代数系统；动态几何软件。
+\item 每道题可能包含以下两种题型：
+  \begin{enumerate}[label=\arabic*.]
+  \item \textbf{简答题}：每小问值 2 分或 3 分；正确答案须填写在答题册指定方框内方可得满分；只有在指定空白处写出相关过程，才可能获得部分分数。
+  \item \textbf{完整解答题}：分值为该题剩余分数；必须写在答题册相应位置；评分考虑解答的完整性、清晰度和表达方式；即使答案正确，若书写表达不佳，也不能获得满分。
+  \end{enumerate}
+\item 所有答案均写在提供的答题册中。若需使用额外纸张，须由监考教师提供并插入答题册；每张附页均须写明姓名、学校名称及题号。
+\item 除非另有说明，答案须化为最简精确数。例如，$\pi+1$ 与 $1-\sqrt{2}$ 均为最简精确数。
+\item 本场竞赛结束后的 48 小时内，不得在网上讨论本场竞赛题目或解答。
+\item 部分高分学生的姓名、年级、学校、所在地及分数范围将公布在 CEMC 网站；部分高分学生的姓名、年级、学校、所在地及分数也可能分享给其他数学组织，用于其他表彰机会。
+\end{enumerate}
+\section*{补充注意事项（原卷物理第 2 页）}
+\begin{enumerate}[leftmargin=2.4em]
+\item 简答题须将答案填入答题册指定方框并展示计算过程；完整解答题须在答题册中写出条理清晰的解答，使用数学陈述和文字解释每一步，正式誊写前可先在草稿纸上完成部分计算。
+\item 所有图形均不按比例绘制，仅供辅助理解。
+\item 可使用计算器进行数值计算，但其他数学步骤必须在书面解答中展示并论证，且这些步骤可能单独计分。例如，求方程 $y=x^3-x$ 的图像与 $x$ 轴交点时，应展示所用代数步骤，而不能只写出数值。
+\item 同一年度，任何学生不得同时参加 Fryer、Galois、Hypatia 三项竞赛中的两项或更多项。
+\end{enumerate}
+\vfill
+\begin{center}
+\small 原作：University of Waterloo / Centre for Education in Mathematics and Computing（CEMC），©2026。\par
+官方材料许可：CC BY-NC 4.0。\par
+本文件为中文翻译及 TikZ 图形重绘改编，署名原主办方，限非商业使用；非主办方官方译本。
+\end{center}
+\newpage
+
+\section*{第 1 题：点阵图形与梯形}
+\textbf{题目说明：}下列点阵中，相邻两点的水平距离和竖直距离均为 1 个单位。各图形均由连接点阵点的直线段构成。图形不按比例绘制，仅供辅助理解。\origpage{2}{1}
+\begin{enumerate}[label=(\alph*)]
+\item \SA 图 1 中的阴影图形是一个宽为 8、高为 6 的矩形，去掉了一个 $1\times1$ 的正方形。求图 1 中阴影部分的面积。
+\item \SA 图 2 中的阴影图形是一个宽为 8、高为 6 的矩形，去掉了一个三角形。求图 2 中阴影部分的面积。
+\item \FS 图 3 中，梯形 $ABCD$ 满足 $AD=5$、$BC=3$、$CD=8$。点 $G$ 位于点 $C$ 的正下方，点 $H$ 位于点 $D$ 的正下方，且 $GH\parallel CD$。已知梯形 $ABGH$ 的面积是梯形 $ABCD$ 面积的两倍。求 $BG$ 的长度。
+\end{enumerate}
+\begin{center}
+\begin{minipage}[t]{0.31\textwidth}\centering
+\begin{tikzpicture}[scale=0.34]
+  \fill[gray!28] (0,0)--(3,0)--(3,1)--(4,1)--(4,0)--(8,0)--(8,6)--(0,6)--cycle;
+  \draw[thick] (0,0)--(3,0)--(3,1)--(4,1)--(4,0)--(8,0)--(8,6)--(0,6)--cycle;
+  \markdots{-1}{9}{-1}{7}
+\end{tikzpicture}
+\par\small 图 1
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering
+\begin{tikzpicture}[scale=0.34]
+  \fill[gray!28] (0,0)--(1,0)--(4,2)--(7,0)--(8,0)--(8,6)--(0,6)--cycle;
+  \draw[thick] (0,0)--(1,0)--(4,2)--(7,0)--(8,0)--(8,6)--(0,6)--cycle;
+  \markdots{-1}{9}{-1}{7}
+\end{tikzpicture}
+\par\small 图 2
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering
+\begin{tikzpicture}[scale=0.34]
+  \fill[gray!22] (0,0)--(0,5)--(8,3)--(8,0)--cycle;
+  \draw[thick] (0,0)--(0,5)--(8,3)--(8,0)--cycle;
+  \markdots{-1}{9}{-1}{6}
+  \node[above left] at (0,5) {$A$};
+  \node[above right] at (8,3) {$B$};
+  \node[below right] at (8,0) {$C$};
+  \node[below left] at (0,0) {$D$};
+\end{tikzpicture}
+\par\small 图 3
+\end{minipage}
+\end{center}
+\vfill
+\begin{center}\footnotesize 图 1、图 2、图 3 的点阵与边界依据官方原卷物理第 2 页图像重绘；未按比例承诺。\end{center}
+\newpage
+
+\section*{第 2 题：幂的计数}
+列表 $P$ 包含从 $1$ 到 $2^{53}$（含两个端点）的所有正整数。\origpage{2}{1}
+\begin{enumerate}[label=(\alph*)]
+\item \SA 列表 $P$ 中有多少个数可以写成 $2^k$，其中 $k$ 是正整数？
+\item \SA 因为 $4=2^2$，所以 $4$ 的每个正整数次幂都可以写成 $2$ 的幂。例如，
+\[
+4^3=(2^2)^3=2^{2\times3}=2^6.
+\]
+一般地，
+\[
+4^n=(2^2)^n=2^{2\times n}=2^{2n}.
+\]
+列表 $P$ 中有多少个数可以写成 $4^\ell$，其中 $\ell$ 是正整数？
+\item \FS 求列表 $P$ 中可以写成 $4^r$（$r$ 为正整数），但不能写成 $8^t$（$t$ 为正整数）的数的个数。
+\end{enumerate}
+\vfill
+\begin{center}\footnotesize 原卷第 2 页的 PDF 页面图像清楚印有上界 $2^{53}$；官方 HTML 文字版亦为 $2^{53}$。本译稿按原卷图像录入。\end{center}
+\newpage
+
+\section*{第 3 题：倾斜圆柱中的水}
+一个顶部敞开的圆柱形容器，其上沿有两个互为直径端点的点 $S$ 和 $U$。底沿上的点 $T$ 和 $V$ 分别位于 $S$ 和 $U$ 的正下方，如图 1 所示。将圆柱装满水后倾斜，使部分水溢出；随后保持圆柱处于倾斜静止状态，直至水停止溢出并稳定下来。此时水面\textbf{水平}，经过点 $S$，并与侧棱 $UV$ 相交于点 $W$，其中 $0\le WV<UV$，如图 2 所示。\origpage{3}{2}
+
+当 $WV=0$ 时，圆柱体积的一半装有水。以下各问中的圆柱均已装满水、倾斜，并保持在倾斜静止状态。
+\begin{enumerate}[label=(\alph*)]
+\item \SA 假设 $WV=WU$。圆柱中水的体积占圆柱总体积的几分之几？
+\item \FS 假设 $UV=1$ 且 $WV=x$，其中 $0\le x<1$。用 $x$ 表示圆柱中水的体积占圆柱总体积的比例。
+\item \FS 某圆柱的半径为 $8\text{ cm}$、高为 $12\text{ cm}$。当该圆柱处于倾斜静止状态时，内部水的体积为 $624\pi\text{ cm}^3$。求 $WV$ 的长度。
+\end{enumerate}
+\noindent\textbf{注：}半径为 $r$、高为 $h$ 的圆柱体积为 $\pi r^2h$。
+\begin{center}
+\begin{minipage}[t]{0.43\textwidth}\centering
+\begin{tikzpicture}[scale=0.86]
+  \fill[gray!12] (-1,0) arc (180:360:1 and 0.28) -- (1,2) arc (0:180:1 and 0.28) -- cycle;
+  \draw[thick] (-1,2)--(-1,0);
+  \draw[thick] (1,2)--(1,0);
+  \draw[thick] (0,2) ellipse (1 and 0.28);
+  \draw[thick] (0,0) arc (0:180:1 and 0.28);
+  \draw[dashed] (0,0) arc (180:360:1 and 0.28);
+  \fill (-1,2) circle (1.6pt) node[left] {$S$};
+  \fill (1,2) circle (1.6pt) node[right] {$U$};
+  \fill (-1,0) circle (1.6pt) node[left] {$T$};
+  \fill (1,0) circle (1.6pt) node[right] {$V$};
+\end{tikzpicture}
+\par\small 图 1
+\end{minipage}\hfill
+\begin{minipage}[t]{0.52\textwidth}\centering
+\begin{tikzpicture}[scale=0.88]
+  \coordinate (S) at (-0.867,1.201);
+  \coordinate (U) at (1.567,1.999);
+  \coordinate (T) at (-1.367,-0.599);
+  \coordinate (V) at (1.067,0.199);
+  \coordinate (W) at (1.345,1.201);
+  \fill[blue!10] (S)--(T)--(V)--(W)--cycle;
+  \draw[thick] (S)--(T);
+  \draw[thick] (U)--(V);
+  \begin{scope}[shift={(0.35,1.6)},rotate=18.15]
+    \draw[thick] (0,0) ellipse (1.2805 and 0.25);
+  \end{scope}
+  \begin{scope}[shift={(-0.15,-0.2)},rotate=18.15]
+    \draw[thick] (-1.2805,0) arc (180:360:1.2805 and 0.25);
+    \draw[dashed] (1.2805,0) arc (0:180:1.2805 and 0.25);
+  \end{scope}
+  \draw[thick] (S)--(W);
+  \fill (S) circle (1.6pt) node[left] {$S$};
+  \fill (U) circle (1.6pt) node[above right] {$U$};
+  \fill (T) circle (1.6pt) node[below left] {$T$};
+  \fill (V) circle (1.6pt) node[right] {$V$};
+  \fill (W) circle (1.6pt) node[right] {$W$};
+\end{tikzpicture}
+\par\small 图 2
+\end{minipage}
+\end{center}
+\vfill
+\begin{center}\footnotesize 图 1、图 2 为原卷示意图的 TikZ 重绘；水面水平并经过 $S$，与 $UV$ 交于 $W$。\end{center}
+\newpage
+
+\section*{第 4 题：Dunbar 数列}
+在一个 \textit{Dunbar 数列} 中：\origpage{3}{2}
+\begin{itemize}[leftmargin=2.4em,itemsep=3pt]
+\item 每一项都是正整数；
+\item 第二项大于第一项；
+\item 从第三项开始，每一项都等于前两项之和。
+\end{itemize}
+例如，首项为 $2$、第二项为 $5$ 的 Dunbar 数列的前六项为
+\[
+2,\ 5,\ 7,\ 12,\ 19,\ 31.
+\]
+\begin{enumerate}[label=(\alph*)]
+\item \SA 若某个 Dunbar 数列的第五项为 $57$、第三项为 $20$，求该数列的首项。
+\item \FS 设某个 Dunbar 数列的首项和第二项分别为 $a$ 和 $b$。求所有可能的有序数对 $(a,b)$，使得该数列的第六项等于 $104$。
+\item \FS 设另一个 Dunbar 数列的首项和第二项分别为 $c$ 和 $d$。求所有可能的有序数对 $(c,d)$，使得该数列的第七项与第八项的乘积等于 $41\,440$。
+\end{enumerate}
+\vfill
+\begin{center}
+\footnotesize 原卷第 3 物理页（印刷页码 2）包含第 3、4 题全部条件；本页完整保留了数列定义、正整数条件及 $d>c$ 的顺序约束。
+\end{center}
+\newpage
+
+\section*{来源、页码与版本说明}
+\begingroup\sloppy\Urlmuskip=0mu plus 2mu
+\begin{itemize}[leftmargin=2.4em]
+\item 官方英文原卷 PDF：\url{https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026Fryer(E)FINAL.pdf}
+\item 官方 HTML 文字版：\url{https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026FryerContest.html}
+\item 原卷共 4 个物理页面：封面为物理第 1 页；题目位于物理第 2 页（印刷页码 1）及物理第 3 页（印刷页码 2）；物理第 4 页为宣传信息，不含竞赛题目，未纳入题面。
+\item 原卷题目共 4 道大题、12 个分问；原卷没有选择题选项。
+\item 本译稿仅包含题目及必要考试说明，不含答案、提示或解答。
+\item 原作版权：©2026 University of Waterloo / Centre for Education in Mathematics and Computing（CEMC）。CEMC 官方版权页说明其自有材料采用 CC BY-NC 4.0；本文件署名并限非商业使用，不代表官方译本。
+\end{itemize}
+\endgroup
+\end{document}

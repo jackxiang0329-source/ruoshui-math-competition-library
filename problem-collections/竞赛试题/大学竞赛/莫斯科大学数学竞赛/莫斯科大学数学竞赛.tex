@@ -1,0 +1,4332 @@
+\documentclass[lang=cn,newtx,10pt,scheme=chinese]{elegantbook}
+
+\title{莫斯科国立大学数学竞赛试题集}
+\subtitle{(2001--2026)}
+
+\author{\rus{И. В. Аржанцев}、\rus{В. И. Богачев} 等 著}
+\institute{莫斯科国立大学力学数学系}
+\date{2026/9/1}
+\version{1.0}
+\bioinfo{译者}{三千弱水，邮箱：\email{1511246666@qq.com}}
+
+\extrainfo{Student Olympiads of the Faculty of Mechanics and Mathematics, MSU}
+
+\setcounter{tocdepth}{1}
+
+\logo{logo-blue.png}
+\cover{cover.jpg}
+
+% 修改标题页的橙色带
+\definecolor{customcolor}{RGB}{32,178,170}
+\colorlet{coverlinecolor}{customcolor}
+
+% 译者公众号水印（每页背景，扉页除外，避免遮挡封面图与书名）
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \ifnum\value{page}>1
+    \AtPageCenter{%
+      \rotatebox{45}{%
+        \makebox[0pt]{%
+          \textcolor[gray]{0.7}{%
+            \fontsize{22}{22}\selectfont\bfseries 公众号：学习资料杂货铺%
+          }%
+        }%
+      }%
+    }%
+  \fi
+}
+
+% 俄文（西里尔字母）排印：正文罗马字体不含西里尔字形，故单独指定
+\usepackage{fontspec}
+\newfontfamily{\cyrillicfont}{Times New Roman}
+\newcommand{\rus}[1]{{\cyrillicfont#1}}
+
+% 常用数学宏
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+
+\newcommand{\dd}{\,\mathrm{d}}
+
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Arg}{Arg}
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator{\GCD}{GCD}
+\DeclareMathOperator{\diam}{diam}
+
+\allowdisplaybreaks
+
+\begin{document}
+
+\maketitle
+\frontmatter
+
+\tableofcontents
+
+\mainmatter
+
+% ==== 前言 ====
+% BEGIN 合订原文 chapters/preface.tex Git blob b30baa840fd640a3ac6737b0bb69105c0c0bc274
+\chapter*{前言}
+\markboth{前言}{前言}
+
+本卷汇集莫斯科国立大学（\rus{МГУ}）力学数学系（\rus{мехмат}）大学生数学奥林匹克历届决赛轮的试题，附以提示、解答与评注，并收录以 \rus{А.\,Н}.~柯尔莫哥洛夫命名的跨教研室讨论班的部分专题题目。原始材料取自力学数学系公开的系列文献：\emph{\rus{Студенческие олимпиады мехмата МГУ}}（\texttt{mechm.pdf}、\texttt{mechm1011.pdf}）、\emph{\rus{Студенческие олимпиады и межкафедральный семинар на мехмате МГУ}}（\texttt{stolymp.pdf}）与 \emph{\rus{Студенческие олимпиады по геометрии и топологии}}（\texttt{geomolym.pdf}），编者依次为 \rus{И.\,В}.~阿尔然采夫、\rus{В.\,И}.~博加切夫、\rus{А.\,А}.~扎斯拉夫斯基、\rus{В.\,Ю}.~普罗塔索夫、\rus{А.\,М}.~赖戈罗茨基、\rus{А.\,Б}.~斯科片科夫、\rus{Н.\,А}.~托尔马切夫与 \rus{А.\,А}.~奥舍姆科夫。此外，本卷还收入全俄大学生物理数学奥林匹克（2023--2025 年）与圣彼得堡国立大学数学奥林匹克（2026 年）的试题与解答，以及函数论与泛函分析教研室（ТФФА）主办的分析奥林匹克 2007--2026 年的试题。
+
+全书按内容分为六部分：第一部分是各届试题，第二部分是相应的解答与提示，
+第三部分是莫斯科大学分析奥林匹克 2007--2026 年历届试题，
+第四部分是全俄大学生物理数学奥林匹克 2023--2025 年三年的试题与解答，
+第五部分是柯尔莫哥洛夫跨教研室讨论班的两个专题，
+第六部分（附录）收录一篇与讨论班科研竞赛密切相关的专题综述以及六篇竞赛获奖论文的摘要。
+
+\section*{大学生奥林匹克}
+
+伟大的数学家 \rus{А.\,Н}.~柯尔莫哥洛夫说过，一个人在三十岁之前，最明智的做法莫过于去解具体提出的难题。由此可见，求解难题的能力对青年数学家而言是最为重要的素养之一。大约从 2001 年起，莫斯科国立大学力学数学系恢复了举办大学生数学奥林匹克的优良传统。
+
+各教研室分别举办自己的奥林匹克或函授竞赛，涉及概率论、几何与拓扑、代数、分析、力学、微分方程以及数学物理方程等方向。这些竞赛多数面向一、二年级学生，帮助他们选择今后的教研室。此外还举办综合性的数学奥林匹克——毕达哥拉斯杯（2004 年与 2005 年）以及\emph{全系奥林匹克决赛轮}（自 2006 年起；评委会主席为数学部主任、俄罗斯科学院院士 \rus{А.\,Т}.~福缅科，副主席为 \rus{В.\,И}.~博加切夫教授）。
+
+值得注意的是，只要组织得当，参加大学生奥林匹克不但不妨碍、反而有助于学生走上科研之路。
+
+力学数学系代表队参加国际大学生数学竞赛（IMC，\texttt{http://www.imc-math.org}）。自 2006 年起由力学数学系监事会提供赞助，领队为 \rus{Н.\,А}.~托尔马切夫。国际大学生数学竞赛的优胜者常常收到世界顶尖大学深造的邀请，但他们多半婉言谢绝，选择继续在莫斯科国立大学求学。
+
+历届 IMC 参赛队名单如下：
+
+\begin{itemize}
+\item 2001 年：\rus{Е}.~利夫希茨、\rus{И}.~尼科科舍夫、\rus{А}.~波亚尔科夫、\rus{М}.~斯科片科夫、\rus{Е}.~切列帕诺夫；
+\item 2006 年：\rus{А}.~叶菲莫夫（大奖）、\rus{М}.~卡利宁（一等奖）、\rus{П}.~科兹洛夫（一等奖）、\rus{С}.~斯米尔诺夫（三等奖）（\rus{В}.~阿斯塔霍夫入选但未参赛）；
+\item 2007 年：\rus{В}.~阿斯塔霍夫（一等奖）、\rus{Д}.~巴拉诺夫（一等奖）、\rus{А}.~叶菲莫夫（大奖）、\rus{А}.~佩列佩奇科（一等奖）、\rus{С}.~斯米尔诺夫（一等奖）（\rus{М}.~普拉萨洛夫与 \rus{Я}.~阿布拉莫夫入选，因未办理出国护照而缺席）；
+\item 2008 年：\rus{В}.~阿斯塔霍夫（一等奖）、\rus{В}.~阿鲁秋诺夫（一等奖）、\rus{А}.~叶菲莫夫（大奖）、\rus{С}.~斯米尔诺夫（二等奖）、\rus{М}.~普拉萨洛夫（嘉奖状）；
+\item 2009 年：\rus{В}.~阿斯塔霍夫（一等奖）、\rus{Е}.~戈里诺夫（一等奖）、\rus{Р}.~杰维亚托夫（一等奖）、\rus{А}.~叶菲莫夫（大奖）、\rus{Н}.~库德雷克（嘉奖状）、\rus{А}.~佩列佩奇科（一等奖）。
+\end{itemize}
+
+在非官方的团体总分中，该队在 2006--2008 年蝉联第二，2009 年位列第三。
+
+决赛轮的试题是力学数学系同仁集体劳动的结晶（题目的最终版本由 \rus{В.\,И}.~博加切夫拟定）。试卷由本文作者以及系里其他教师和研究生批阅。力学数学系学生的选拔，无论是进入决赛轮还是参加国际奥林匹克，都依照明确且公开宣布的规则进行（见 \texttt{http://dfgm.math.msu.su/files/skopenkov/rules.pdf}）。所有决赛轮的优胜者（包括未能入选国际奥林匹克者）都能得到奖品。
+
+\section*{柯尔莫哥洛夫跨教研室讨论班}
+
+为低年级学生开设非必修的（预备）讨论班、以解题为途径学习数学而不局限于某一狭窄方向，这一传统可上溯至 \rus{А.\,С}.~克龙罗德（20 世纪 50 年代）与 \rus{Е.\,М}.~兰季斯（20 世纪 70 年代）；我们的讨论班自 2006 年起举办。
+
+讨论班上求解和讨论的都是有趣的题目：既有关键性的简单题，也有较难的题（含奥林匹克题以及尚未解决的问题）。就题面而言，绝大多数题目连一年级学生（只要掌握了当前讲授的内容）都能读懂，但其中许多的解答相当困难。这样具体而漂亮的题目，在大学生奥林匹克中和在科研工作里都会遇到。题目的选配，意在使参与者在解题与讨论的过程中熟悉重要的数学概念与理论；积极参加讨论班的学生无须长期研习各分支的语言，便能接触到不同数学领域的思想。用朴素的语言学习艰深的内容，有助于日后明智地选择科研方向与导师。
+
+讨论班上讨论的题目来自数学的各个分支（这正是本讨论班区别于其他讨论班之处）。每次活动组成 1--2 次的\emph{专题循环}，同一循环内的活动由共同的主题或思想贯穿。各循环彼此独立（因此可以只选修自己最感兴趣的循环），每学期的活动也不依赖于上一学期的活动。
+
+本讨论班以伟大的数学家 \rus{А.\,Н}.~柯尔莫哥洛夫的名字命名。他 19 岁时以求解一个关于三角级数的难题而踏上科学之路，此后在与应用密切相关的众多数学分支中作出了卓越的贡献。
+
+\section*{关于本中文版}
+
+中文版沿用原文献的题号体系：``2008-3'' 表示 2008 年第 3 题。试题部分的题号与解答部分的题号一一对应。原题中的命题人姓名（若原文献中有记载）以括号形式标注在题末。
+
+原文献中若干处印刷疏漏、公式笔误以及个别不完整的推导，中文版在保持原意的前提下作了必要的订正，并在相应处以``译注''标明。个别题目原文献只给出提示而未给出完整解答，中文版一律照实保留，未作臆补。
+
+\begin{flushright}
+译校者\\
+2026 年 9 月
+\end{flushright}
+% END 合订原文 chapters/preface.tex
+
+% ==== 第一部分 试题 ====
+% BEGIN 合订原文 chapters/part1.tex Git blob 41312d32afdb2d78fbe05db67e5c57ff01aa242c
+\part{试题}
+
+\chapter{2001 年（第一轮）}
+
+% BEGIN 合订原文 chapters/p1_2001a.tex Git blob 88bd3db7bff075bffc8183a4ef224de12babdf6b
+\section*{2001 年决赛轮（第一轮）试题}
+
+\begin{enumerate}[label=\arabic*.]
+\item 证明：对任意数 $a,b$，若 $a>b>0$，则
+\[
+a^{\,b^{a}}>b^{\,a^{b}}. \qquad\text{（\rus{П}.~鲍罗金）}
+\]
+
+\item 证明：若一个 $n>2$ 阶矩阵除主对角线上的元素外，其余元素都等于 $1$，且该矩阵的秩不超过 $n-2$，则它的主对角线上至少有三个元素等于 $1$。（\rus{Э}.~温伯格？）
+
+\item（\emph{＝ 2006-4}）设 $k_1,\dots,k_n$ 是自然数（不必两两不同）。证明：多项式
+\[
+\prod_{j=1}^{n}\bigl(1-z^{k_j}\bigr)
+\]
+的各项系数绝对值之和不小于 $2n$。（\rus{С}.~科尼亚金）
+
+\item 证明：对 $[0,1]$ 上任意实值连续函数 $f$，都存在数 $a$ 使得
+\[
+\int_{0}^{1}\frac{\dd x}{|f(x)-a|}=\infty . \qquad\text{（\rus{С}.~科尼亚金）}
+\]
+
+\item 是否存在常数 $C$，使得对直线上任意连续可微、且除有限个点外二阶导数处处存在的实值函数 $f$，由条件
+\[
+|f(x)|\le 1\quad (x\in(-\infty,\infty)),
+\qquad
+|f(x)f''(x)|\le 1\quad (\text{在 } f'' \text{ 存在的一切点处})
+\]
+就能推出对一切 $x\in(-\infty,\infty)$ 都有 $|f'(x)|\le C$？
+
+\item 设 $G$ 是阶为奇数且不超过 $2001$ 的群。证明：存在含至多 $20$ 个元素的集合 $S\subset G$，使得 $G$ 的每个元素都是 $S$ 中若干个\emph{不同}元素的乘积。
+\end{enumerate}
+
+\begin{flushright}
+（题末括号内为题面的提供者，他未必就是作者；部分姓名已遗失。
+本轮原文献未给出解答；除第 2 题外，第 1、3、4 题分别由 \rus{П}.~鲍罗金、\rus{С}.~科尼亚金提供。）
+\end{flushright}
+
+\paragraph*{译注}
+原文献在第 2 题处留有作者批注``需要 \rus{В.\,И}.~博加切夫给出正确的表述！！！''，
+俄语原文作``…\rus{все элементы которой, кроме элементов главной диагонали, не превосходит} $n-2$…''，
+其中``都等于 $1$''一语脱漏，致使题面不通。中文版据该题的证明（见第二部分）
+把题面补成上面所写的形式：设 $A$ 的非对角元素全为 $1$，$d_i:=a_{ii}-1$，
+则 $A=\boldsymbol{1}\boldsymbol{1}^{T}+\operatorname{diag}(d_i)$；
+记 $m=\#\{i:\ d_i=0\}$，直接计算零空间可得 $\dim\ker A=m-1$（当 $m\ge 1$），
+故 $\operatorname{rank}A\le n-2\iff \dim\ker A\ge 2\iff m\ge 3$，
+即主对角线上至少有三个元素等于 $1$——恰与原题结论吻合。
+% END 合订原文 chapters/p1_2001a.tex
+
+\chapter{2001 年（第二轮）}
+
+% BEGIN 合订原文 chapters/p1_2001.tex Git blob 83ff2ea8ef14496822497cf247aceaedbdb8f765
+\section*{2001 年决赛轮（第二轮）试题}
+
+\begin{enumerate}[label=\arabic*.]
+\item 设函数 $\varphi\colon[0,+\infty)\to[0,+\infty)$ 单调不增，且
+\[
+\sum_{n=1}^{\infty}\varphi(n)<\infty .
+\]
+证明：存在单调递减趋于零的正数列 $\{\alpha_n\}$，使得
+\[
+\sum_{n=1}^{\infty}\varphi(\alpha_n n)<\infty .
+\]
+
+\item 证明：对任意正整数 $n$，矩阵
+\[
+\begin{pmatrix}
+2 & 1 & 1\\
+0 & 2 & 1\\
+1 & 1 & 1
+\end{pmatrix}^{\!n}
+\]
+在主对角线上有两个相等的元素。
+
+\item 设 $P_n$ 与 $Q_n$ 是正 $n$ 边形，其中 $P_n$ 内接于直径为 $1$ 的圆，而 $Q_n$ 外切于该圆。记 $p_n$ 与 $q_n$ 分别为它们的周长。问：数 $\pi$ 落在区间 $(p_n,q_n)$ 的哪一个三分之一中？
+
+\item 对任意整数 $p$ 与 $\lambda$，用 $J(\lambda,p)$ 记方程
+\[
+x_1^{3}+x_2^{3}+x_3^{3}=x_4^{3}+x_5^{3}+x_6^{3}+\lambda
+\]
+满足 $1\le x_1,\dots,x_6\le p$ 的整数解 $(x_1,\dots,x_6)$ 的个数。证明：对任意 $p$ 都有
+\[
+J(\lambda,p)\le J(0,p).
+\]
+
+\item 设 $P$ 是一个三次多项式，使得集合
+\[
+L=\{z\in\C:\ |P(z)|=1\}
+\]
+不与圆周 $S=\{z\in\C:\ |z|=1\}$ 重合。对不同的多项式 $P$，交集 $L\cap S$ 中最多能有多少个点？
+
+\item 能否用一族半径为正、内部两两不交的闭球覆盖空间 $\R^{n}$？
+
+\item 证明：级数
+\[
+\sum_{n=1}^{\infty}\sin\bigl(2^{n}x\bigr)
+\]
+仅在点 $x=\pi\cdot 2^{-k}$（$k\in\Z$）处收敛。
+
+\item 设 $\{\alpha_n\}$ 是一个实数列，使得函数列 $\sin(\alpha_n x)$ 在一个具有正 Lebesgue 测度的集合上收敛。证明：数列 $\{\alpha_n\}$ 有有限的极限。
+
+\item 求平面上所有以整点（格点）为顶点的凸等角多边形。
+\end{enumerate}
+
+\begin{flushright}
+（以上为 2001 年第二轮试题，共 9 题。原文献未给出本轮试题的解答。）
+\end{flushright}
+% END 合订原文 chapters/p1_2001.tex
+
+\chapter{2006 年}
+
+% BEGIN 合订原文 chapters/p1_2006.tex Git blob 51b6200e2f3927742d8011be7427ff3e53828828
+\section*{2006 年试题}
+
+\begin{enumerate}[label=\arabic*.]
+\item 设 $f$ 是 $[0,+\infty)$ 上的非负连续函数，且对一切 $T\ge 0$ 有
+\[
+\int_{0}^{T}f(x)\dd x\le T .
+\]
+证明：函数
+\[
+\frac{f(x)}{1+x^{2}}
+\]
+在 $[0,+\infty)$ 上的积分有限。
+
+\item 是否存在 $\R^{3}$ 中两个可交换的线性算子，使得不存在任何一组基能同时把这两个算子的矩阵化成 Jordan 标准形？（\rus{А}.~奥舍姆科夫与 \rus{А}.~斯科片科夫）
+
+\item 参见 Petersen--Morley 定理 [Sk07$'$，§3]。
+
+\item（\emph{＝ 2001-3}）设 $k_1,\dots,k_n$ 是自然数（不必两两不同）。证明：多项式
+$\prod_{j=1}^{n}(1-z^{k_j})$ 的各项系数绝对值之和不小于 $2n$。（\rus{С}.~科尼亚金）
+
+\item 给定一组 $11$ 维向量，其中每个向量有 $5$ 个坐标为零、$6$ 个坐标为 $1$。该向量组的直径（即其中两点间距离的最大值）等于 $\sqrt{8}$。
+\begin{enumerate}
+\item[\textup{(\rus{а})}] 这样的向量组最多能有多少个向量？
+\item[\textup{(\rus{б})}] 证明：可以把这个向量组分成不超过 $18$ 个直径更小的部分。
+\end{enumerate}
+（\rus{А}.~赖戈罗茨基）
+
+\item 设 $f$ 是 $\R^{2}$ 上无穷次可微的函数，$U$ 是这样一个开圆盘：
+\[
+\iint_{U}\frac{|f(x)-f(y)|}{|x-y|^{3}}\dd x\dd y<\infty,
+\qquad\text{其中当 } x=y \text{ 时令 } \frac{|f(x)-f(y)|}{|x-y|^{3}}:=0 .
+\]
+证明：$f$ 在 $U$ 上为常数。（\rus{В}.~博加切夫）
+\end{enumerate}
+
+\begin{flushright}
+（第 1、2、4、5、6 题的提供者依次为：力学数学系同仁集体、\rus{А}.~奥舍姆科夫与 \rus{А}.~斯科片科夫、
+\rus{С}.~科尼亚金、\rus{А}.~赖戈罗茨基、\rus{В}.~博加切夫。）
+\end{flushright}
+% END 合订原文 chapters/p1_2006.tex
+
+\chapter{2007 年}
+
+% BEGIN 合订原文 chapters/p1_2007.tex Git blob 8e7c1f0bbf80a0d23f93f34e3414dda37919cd90
+\section*{2007 年试题}
+
+\begin{enumerate}[label=\arabic*.]
+\item 设 $P$ 是直线上首项系数为 $1$ 的 $d$ 次多项式。证明：集合
+\[
+\{t:\ |P(t)|\le c\}
+\]
+的长度不超过 $2dc^{1/d}$。（\rus{В}.~博加切夫）
+
+\item （\emph{i}）在有限集中取定有限个子集，其中任意两个子集的交集都至少含两个元素。证明：可以给该有限集的元素染两种颜色，使得所取定的任一子集都不是单色的。
+
+（\emph{ii}）把条件``任意两个子集的交集都至少含两个元素''换成``任意两个子集的交集都不可能恰含一个元素''，结论是否仍成立？
+
+（\rus{А}.~赖戈罗茨基）
+
+\item 证明：对任意实矩阵 $A=(a_{ij})_{i,j\le n}$ 都有
+\[
+\bigl|\det(I+A)\bigr|\le \exp\Bigl(\operatorname{trace}A+\frac12\sum_{i,j=1}^{n}a_{ij}^{2}\Bigr)
+\]
+（Carleman 不等式）。
+
+\item 给定实数列 $\{a_n\}$。已知对每个 $\lambda\in(1,2)$，数列 $\{a_{[\lambda^{n}]}\}$ 都有有限极限（这里 $[r]$ 表示 $r$ 的整数部分）。问：数列 $\{a_n\}$ 本身是否必定收敛？（\rus{А}.~乔尔内）
+
+\item 三维空间中是否存在一个（不必凸的）多面体，它的所有面都是六边形？多面体及其面的定义见 [Do，第 4 页倒数第 2 行]。（\rus{М}.~斯科片科夫）
+\end{enumerate}
+
+\begin{flushright}
+（第 1 题由 \rus{В}.~博加切夫提供；第 2 题由 \rus{А}.~赖戈罗茨基提供；
+第 4 题由 \rus{А}.~乔尔内提供；第 5 题由 \rus{М}.~斯科片科夫提供。）
+\end{flushright}
+% END 合订原文 chapters/p1_2007.tex
+
+\chapter{2008 年}
+
+% BEGIN 合订原文 chapters/p1_2008.tex Git blob ca5b20453dc82763aeb0d351ad9ae159a6c4d9ae
+\section*{2008 年试题}
+
+\begin{enumerate}[label=\arabic*.]
+\item 证明：对任意 $n$ 都存在数 $c_n>0$，具有如下性质——$\R^{n}$ 中单位球内体积为 $v$ 的任一开凸集都含有一个半径为 $c_n v$ 的球。
+
+\item 对递增函数 $f,g\colon[0,\pi/2]\to\R$ 证明不等式
+\[
+\int_{0}^{\pi/2}f(x)g(x)\sin x\dd x
+\ \ge\
+\int_{0}^{\pi/2}f(x)\sin x\dd x
+\cdot
+\int_{0}^{\pi/2}g(x)\sin x\dd x .
+\]
+
+\item 用 $A$ 记群 $\Z^{4}$ 的子群 $\Z^{2}\oplus 0\oplus 0$。对 $\Z^{4}$ 中的哪些元素 $(b_1,b_2,c_1,c_2)$，存在 $\Z^{4}$ 的子群 $D$，使得 $(b_1,b_2,c_1,c_2)\in D$ 且 $\Z^{4}=A\oplus D$？请用数 $b_1,b_2,c_1,c_2$ 的整除关系以及这些数所成各子集的最大公因数来给出答案。
+
+\item 证明：平面上存在一个凸的有界图形，它没有对称中心，却具有如下性质——任何把它周长平分的直线，同时也把它的面积平分。
+
+\item 设 $W$ 是空间 $\R^{n}$ 的一个 $11^{n}$ 元子集，并且它的任意 $10^{n}$ 元子集都含有距离为 $1$ 的两点 $x,y$，即 $|x-y|=1$。证明：当 $n$ 充分大时，集合 $W$ 中单位距离的个数大于 $0.99\cdot 12.1^{\,n}$，即
+\[
+\frac12\#\{(x,y)\in W\times W:\ |x-y|=1\}>0.99\cdot 12.1^{\,n},
+\]
+其中 $\#A$ 表示集合 $A$ 的元素个数。
+\end{enumerate}
+
+\begin{flushright}
+（第 1、2 题由 \rus{В.\,И}.~博加切夫提供；第 3 题由 \rus{И.\,В}.~阿尔然采夫与 \rus{А.\,Б}.~斯科片科夫提供；
+第 4 题由 \rus{А.\,А}.~扎斯拉夫斯基提供；第 5 题由 \rus{А.\,М}.~赖戈罗茨基提供。）
+\end{flushright}
+% END 合订原文 chapters/p1_2008.tex
+
+\chapter{2009 年}
+
+% BEGIN 合订原文 chapters/p1_2009.tex Git blob fc18116a607b02d506f6adac1c64121ab3809b09
+\section*{2009 年试题}
+
+\begin{enumerate}[label=\arabic*.]
+\item 对哪些维数 $n$，在 $\R^{n}$ 中存在一个超平面，它与 $n$ 维立方体的所有 $(n-1)$ 维闭面都相交，却与该立方体的内切闭球没有公共点？
+
+\item 用 $m(k)$ 记集合 $\{-1,0,1\}^{2k}$ 中两两不正交的向量所能有的最大个数，其中每个向量恰有 $k$ 个坐标为零。
+
+（\emph{\rus{а}}）证明：当 $k$ 为奇数时 $m(k)\ge 2^{2k-1}$。
+
+（\emph{\rus{б}}）证明：$80\le m(4)\le 140$。
+
+\item 设 $n$ 为奇数。在任意（``第一个''）$n$ 边形的各边上向外作等腰三角形作为底边，其顶角为 $2\pi/n$；这些三角形的顶点构成第二个 $n$ 边形。再在第二个 $n$ 边形的各边上向外作顶角为 $4\pi/n$ 的等腰三角形，其顶点构成第三个 $n$ 边形。如此继续：由第 $k$ 个 $n$ 边形借助角 $2\pi k/n$ 构造出第 $(k+1)$ 个 $n$ 边形；当 $2\pi k/n<\pi$ 时等腰三角形朝第 $k$ 个 $n$ 边形的外部作，当 $2\pi k/n>\pi$ 时朝其内部作。证明：第 $(n-1)$ 个 $n$ 边形是正 $n$ 边形。
+
+\item 证明：复数域上 $n\times n$ 矩阵空间的任意一个保持行列式的线性自映射都是可逆映射。
+
+\item 设 $f\colon\R^{2}\to[0,+\infty)$ 是连续函数，且存在常数 $C>0$，使得对任意边长为 $1$ 的正方形 $K$ 以及任意 $x\in K$ 都有
+\[
+f(x)\le C+C\int_{K}f(x)\dd x .
+\]
+证明：存在 $M\ge 0$ 使得
+\[
+f(x)\le M e^{\,C\|x\|}\qquad (x\in\R^{2}).
+\]
+\end{enumerate}
+
+\begin{flushright}
+（第 1 题由 \rus{В.\,Ю}.~普罗塔索夫提供；第 2 题由 \rus{А.\,М}.~赖戈罗茨基提供；
+第 3 题由 \rus{А.\,А}.~扎斯拉夫斯基提供；第 4 题由 \rus{А.\,Б}.~斯科片科夫提供；
+第 5 题由 \rus{В.\,И}.~博加切夫提供。）
+\end{flushright}
+% END 合订原文 chapters/p1_2009.tex
+
+\chapter{2010 年}
+
+% BEGIN 合订原文 chapters/p1_2010.tex Git blob 56c21564cfc766f55272fd9444fabcdaecd8dbd8
+\section*{2010 年试题}
+
+\begin{enumerate}[label=\arabic*.]
+\item 设 $f\colon[0,1]\to[0,1]$ 与 $g\colon[0,1]\to[0,1]$ 是连续函数，且对任意 $x\in[0,1]$ 都有
+\[
+f(g(x))=g(f(x)).
+\]
+又设 $g$ 在 $(0,1)$ 上连续可微，且 $g'(x)\le 1$（$x\in(0,1)$）。证明：存在点 $t\in[0,1]$ 使得
+\[
+f(t)=g(t)=t .
+\]
+
+\item 给定向量 $v_1,\dots,v_n\in\R^{k}$。用 $(v_1,\dots,v_n)$ 记由它们的坐标组成的 $k\times n$ 矩阵。证明：存在 $m$ 与 $w_1,\dots,w_n\in\R^{m}$ 满足下列两个条件：
+\begin{enumerate}
+\item[\textup{(i)}] $(w_1,\dots,w_n)(v_1,\dots,v_n)^{T}=0\in\R^{mk}$；
+\item[\textup{(ii)}] 对任意 $l$ 以及任意满足 $(u_1,\dots,u_n)(v_1,\dots,v_n)^{T}=0\in\R^{lk}$ 的元素 $u_1,\dots,u_n\in\R^{l}$，都存在线性映射 $T\colon\R^{m}\to\R^{l}$，使得对任意 $i=1,\dots,n$ 都有 $T(w_i)=u_i$。
+\end{enumerate}
+
+\item 设 $A=(a_{ij})$ 是元素为实数的 $n\times n$ 方阵。假定对任意子集 $I\subseteq\{1,\dots,n\}$，矩阵 $A_I:=(a_{ks})_{k,s\in I}$ 都满足
+\[
+A_I^{\,n}=0 .
+\]
+证明：可以用有限次下列变换把矩阵 $A$ 化成主对角线上元素全为零的上三角矩阵——每次先交换矩阵的两行，再交换编号相同的两列。
+
+\item 给定一个三棱锥 $SABC$。考察所有内切于以 $S$ 为顶点的三面角的球面 $X$。求三个平面的交点的轨迹，其中这三个平面都与 $X$ 相切、分别经过直线 $AB$、$BC$、$CA$，且都不含棱锥的面。（这里 $S,A,B,C$ 固定，$X$ 变动。）
+
+\item 对怎样的
+\begin{enumerate}
+\item[\textup{(\rus{а})}] 奇数 $n$；
+\item[\textup{(\rus{б})}] 偶数 $n$，
+\end{enumerate}
+可以把 $n$ 维立方体的顶点染成 $n$ 种颜色，使得每个顶点的 $n$ 个邻点颜色两两不同？
+\end{enumerate}
+
+\begin{flushright}
+（第 1 题由 \rus{В}.~博加切夫提供；第 2 题由 \rus{И}.~阿尔然采夫提供；
+第 3 题由 \rus{С}.~盖富林、\rus{А}.~佩什宁与 \rus{И}.~阿尔然采夫提供；
+第 4 题由 \rus{А}.~扎斯拉夫斯基提供；第 5 题由 \rus{В}.~布拉金与 \rus{А}.~赖戈罗茨基提供。）
+\end{flushright}
+% END 合订原文 chapters/p1_2010.tex
+
+\chapter{2011 年}
+
+% BEGIN 合订原文 chapters/p1_2011.tex Git blob d367ab14ce3b075dfc13edc06e99eed3622e566f
+\section*{2011 年试题}
+
+\begin{enumerate}[label=\arabic*.]
+\item 函数 $f\colon(0,1)\to(0,+\infty)$ 具有如下性质：
+\[
+\frac{f(x)}{f(y)}\le 1+\frac{x}{y}\qquad\text{对一切 } x,y\in(0,1).
+\]
+证明：存在有限的极限 $\displaystyle\lim_{x\to 0}f(x)$。
+
+\item 设 $G$ 是有 $n$ 个顶点 $1,2,\dots,n$（$n\ge 3$）的连通（无向）图。对每一对有公共顶点的棱 $ij$ 与 $jk$，取三轮换 $(ijk)$ 与 $(ikj)$。证明：所取到的这些三轮换生成整个偶置换群。
+
+（回顾：三轮换 $(abc)$ 是指把 $a$ 映到 $b$、$b$ 映到 $c$、$c$ 映到 $a$，而其余元素不动的置换。）
+
+\item 连续函数 $h\colon[1,+\infty)\to[1,+\infty)$ 严格递增且满射。证明：
+\[
+\int_{1}^{+\infty}\frac{h(t)}{t^{2}}\dd t
+=1+\int_{1}^{+\infty}\frac{1}{h^{-1}(s)}\dd s,
+\]
+只要其中至少一个积分有限。
+
+\item 设 $M,N,A$ 是三维空间中由球面 $\Sigma$ 所围成的球内的三个不同的内点。直线 $AM$ 与 $AN$ 都垂直于球面 $\Sigma$ 过 $A$ 点的那条直径。两个不同的球面 $\Sigma_1$ 与 $\Sigma_2$ 都与 $\Sigma$ 相切，并且都经过 $M,N,A$。证明：球面 $\Sigma$ 的半径等于球面 $\Sigma_1$ 与 $\Sigma_2$ 的半径之和。
+
+\item 设 $A$ 是元素为实数的 $n\times n$ 矩阵，且矩阵
+\[
+H=\frac{A+A^{T}}{2}
+\]
+正定。证明：$\det H\le \det A$。
+\end{enumerate}
+
+\begin{flushright}
+（第 1 题由 \rus{В}.~普罗塔索夫提供；第 2 题由 \rus{И}.~格里戈里耶夫提供；
+第 3 题由 \rus{В}.~博加切夫提供；第 4 题由 \rus{В}.~普罗塔索夫提供；
+第 5 题由 \rus{А}.~加尔别尔与 \rus{Ф}.~彼得罗夫提供。第 4、5 题取自相关书籍。）
+\end{flushright}
+% END 合订原文 chapters/p1_2011.tex
+
+\chapter{师生数学对抗赛（2010）}
+
+% BEGIN 合订原文 chapters/p1_matboy.tex Git blob 498e7c49952b93352f6dfd30e7c25bb303bca6af
+\section*{数学对抗赛试题}
+
+\begin{enumerate}[label=\arabic*.]
+\item 当 $N>1$ 与 $K>1$ 取何值时，轮换 $(1,2,\dots,N)$ 与 $(N,N+1,\dots,N+K-1)$ 生成 $(N+K-1)$ 元集合上的整个置换群？
+
+\item 是否存在不恒为常数的函数 $f\colon[0,1]\to\R$，它在每一点都有有限的导数，并且在一个处处稠密的集合上导数等于零？
+
+\item 设椭圆以 $F_1,F_2$ 为焦点，且从内部与以 $O$ 为心、半径为 $r$ 的圆周相切于两点。证明：该椭圆的离心率等于 $OF_1/r$。
+
+\item 设 $x_i,y_i$ 为实数，其中 $i\in\Z/(2r+1)\Z$，$r\ge 1$。假定
+\[
+\sum_{i=1}^{2r+1}x_i=\sum_{i=1}^{2r+1}y_i=0
+\quad\text{且}\quad
+\Delta_{i,j}:=x_iy_j-x_jy_i\ge 0\quad\text{当 } j\in\{i+1,\dots,i+r\}.
+\]
+证明：
+\[
+3\sum_{\substack{1\le i\le r,\ r+1\le j\le 2r,\\ j\in\{i+1,\dots,i+r\}}}\Delta_{i,j}
+\ \le\
+\sum_{\substack{1\le i\le 2r+1,\\ j\in\{i+1,\dots,i+r\}}}\Delta_{i,j}.
+\]
+（在对抗赛上本题是以 $r=8$ 的特例给出的。）
+
+\item 是否存在整系数多项式 $P$，使得对一切 $x\in[2/25,\,3/25]$ 都有
+\[
+\bigl|P(x)-10^{-1}\bigr|<10^{-4}\ ?
+\]
+
+\item 平面上给定一个有界凸多边形与一个三角形。三角形各边所在的直线都把该多边形的面积平分。证明：三角形的面积不超过多边形面积的四分之一。
+
+\item 证明：若 $n$ 与 $\varphi(n)$ 互素，则任何 $n$ 元群都是循环群。这里 $\varphi(n)$ 表示 $1$ 到 $n$ 中与 $n$ 互素的数的个数。
+
+\item 球面上给定一族两两不交的圆周 $A$，以及一族个数相同的两两不交的圆周 $B$。是否一定存在两个同胚于球面的多面体 $f,g\subset\R^{3}$，使得 $f\cap g$ 是若干条闭的非自交折线的并，并且这些折线在 $f$ 上构成圆周族 $A$、在 $g$ 上构成圆周族 $B$？
+
+\emph{附注。}两族中的圆周都不编号。这里``多面体''指其表面而非内部。多面体 $f$ 与 $g$ 都不自交，且不必是凸的。称多面体同胚于球面，是指其表面上任一闭折线都把该多面体分成两部分。这里 $f\cap g$ 是指集合论意义下的交，不附加任何横截性条件。称 $f\cap g$（作为闭的非自交折线之并）在 $f$ 上构成族 $A$，是指补集 $f-(f\cap g)=f-g$ 的连通分支与 $S^{2}-A$ 的连通分支之间存在一一对应，使得 $f-g$ 的两个分支沿着 $f\cap g$ 中的某条圆周相邻，当且仅当 $S^{2}-A$ 中相应的两个分支沿着 $A$ 中相应的圆周相邻。
+\end{enumerate}
+
+\begin{flushright}
+（第 1 题由 \rus{А}.~斯科片科夫与 \rus{И}.~格里戈里耶夫提供；第 2 题由 \rus{В}.~博加切夫提供；
+第 3 题由 \rus{А}.~扎斯拉夫斯基提供；第 4 题由 \rus{А}.~加尔别尔与 \rus{А}.~叶菲莫夫提供；
+第 5 题由 \rus{В}.~博加切夫提供；第 6 题由 \rus{Ф}.~伊夫列夫、\rus{Н}.~纳扎连科与 \rus{В}.~普罗塔索夫提供；
+第 7 题由 \rus{А}.~克利亚奇科与 \rus{А}.~斯科片科夫提供；第 8 题由 \rus{С}.~兰多与 \rus{А}.~斯科片科夫提供。）
+\end{flushright}
+% END 合订原文 chapters/p1_matboy.tex
+
+\chapter{几何与拓扑奥林匹克（2005--2006）}
+
+% BEGIN 合订原文 chapters/geotopolymp.tex Git blob 3812aefda2fe5c3be0a276c9b73ee34792968402
+\begin{center}
+\begin{minipage}{0.86\textwidth}
+\small 本章收录莫斯科国立大学力学数学系微分几何及其应用教研室举办的
+\emph{几何与拓扑奥林匹克}的试题（2005 年 4 月 6 日、2006 年 4 月 13 日两届），
+并给出答案、提示与部分完整解答。文中所引文献见书末。
+\end{minipage}
+\end{center}
+
+\section*{2005 年试题（4 月 6 日）}
+
+\begin{enumerate}[label=\arabic*.]
+\item 平面上固定点 $O,A_1,\dots,A_s$ 以及数 $m_1,\dots,m_s$。称
+\[
+I(l)=m_1|A_1l|^{2}+\cdots+m_s|A_sl|^{2}
+\]
+为点系 $A_1,\dots,A_s$（带权 $m_1,\dots,m_s$）关于直线 $l$ 的\emph{转动惯量}，其中 $|A_il|$ 是点 $A_i$ 到直线 $l$ 的距离。
+考察平面上一切过 $O$ 点的直线 $l$。设 $I_{+}$ 与 $I_{-}$ 分别是 $I(l)$ 的最大值与最小值（可能 $I_{+}=I_{-}$）。
+取一条使 $I(l_{+})=I_{+}$ 的直线 $l_{+}$。证明：
+\[
+I(l)=I_{+}\cos^{2}\varphi+I_{-}\sin^{2}\varphi,\qquad \varphi=\angle(l,l_{+}) .
+\]
+
+\item 把 Klein 瓶剪开，使它变成一条 M\"{o}bius 带。
+所谓 Klein 瓶，是指把正方形 $ABCD$ 的相应对边 $AB$ 与 $CD$、$BC$ 与 $AD$ 分别按所示方向粘合所得的图形。
+
+\item 用三维超平面去截四维立方体，截面可以出现哪些正多面体？
+
+\item 证明：空间关于两条互相垂直的异面直线所作的两个轴反射的复合是一个\emph{螺旋运动}，
+即绕某轴转过某个角、再沿平行于该轴的某个向量作平移的复合。求出该轴的方向、转角与平移向量。
+
+\item 设 $N$ 是连续函数 $f\colon\R\to\R$ 的图像。已知对任意 $s,t\in\R$ 都存在微分同胚
+$M\colon\R^{2}\to\R^{2}$，使 $M(N)=N$ 且 $M\bigl(s,f(s)\bigr)=\bigl(t,f(t)\bigr)$。问：$f$ 必定可微吗？
+
+\textbf{附注：}在导数为无穷的点处也算作可微。映射 $M=(M_1,M_2)\colon\R^{2}\to\R^{2}$ 称为\emph{微分同胚}，
+如果它是双射，$M_1,M_2$ 的各阶偏导数都存在，且在平面上每一点都有
+\[
+\frac{\partial M_1}{\partial x}\frac{\partial M_2}{\partial y}
+-\frac{\partial M_2}{\partial x}\frac{\partial M_1}{\partial y}\neq 0 .
+\]
+\end{enumerate}
+
+\section*{2006 年试题（4 月 13 日）}
+
+\begin{enumerate}[label=\arabic*.]
+\item 设 $AB$ 是三角形 $ABC$ 的最长边。证明：对平面上任意点 $M$ 都有
+\[
+AM+BM+CM\ \ge\ \frac{\sqrt3}{2}\,(BC+CA) .
+\]
+
+\item 求最大的整数 $n$，使平面上有一条二次曲线在点 $(0,1)$ 处与函数 $y=\cos x$ 的图像有 $n$ 阶相切。
+
+回顾（[Ra03，\S\S 22, 23]）：若 $P$ 是参数曲线 $r_1(t)$ 与 $r_2(t)$ 的公共点，
+且两条曲线的径向量在 $P$ 处的前 $n$ 阶导数都相同，就说它们在 $P$ 处有 $n$ 阶相切。
+
+\item 设 $K$ 是平面上的（二维）多边形，$a$ 是一个向量，使 $K$ 沿 $a$ 平移所得的像 $K+a$ 与 $K$ 不交，
+即 $K\cap(K+a)=\varnothing$。证明：两个半径为 $|a|/2$ 的圆盘（``硬币''）无法同时沿 $K$ 连续移动
+（圆心始终在 $K$ 内）而互不相撞。
+
+\item （\emph{\rus{а}}）设 $\gamma(t)$ 是平面上一条无穷次可微曲线，$\alpha(t)$ 是它在点 $P=\gamma(0)=\alpha(0)$ 处的切线。
+设曲线 $\gamma(t)$ 与直线 $\alpha(t)$ 的速度向量在每一点的模都等于 $1$
+（即在任意长为 $\tau$ 的时间区间内，两者都走过长为 $\tau$ 的路程）。证明：
+\[
+\bigl|\gamma''(0)\bigr|=\left.\frac{\dd^{2}}{\dd t^{2}}\right|_{t=0}\rho\bigl(\gamma(t),\alpha(t)\bigr),
+\]
+其中 $\rho$ 表示距离。
+
+（\emph{\rus{б}}）在上半平面的 Poincaré 模型中考察 Lobachevsky 几何。设 $\gamma(t)$ 是方程为 $y=1$ 的曲线
+（一条 Euclid 水平直线），$\alpha(t)$ 是 $\gamma(t)$ 在点 $\gamma(0)=\alpha(0)=(0,1)$ 处的（Lobachevsky 意义下的）切线。
+设 $\gamma(t)$ 与 $\alpha(t)$ 在任意长为 $\tau$ 的时间区间内都走过（Lobachevsky 意义下的）长为 $\tau$ 的路程。计算
+\[
+\left.\frac{\dd^{2}}{\dd t^{2}}\right|_{t=0}\rho\bigl(\gamma(t),\alpha(t)\bigr),
+\]
+其中 $\rho$ 是 Lobachevsky 平面上的距离。
+
+\item 对每一对整数 $n$ 与 $k$，问（在运动与位似的意义下）有多少个由 $n$ 维 Euclid 空间中 $k$ 个非零向量组成的无序向量组，
+其和为零、且两两之间的夹角全都相等？
+\end{enumerate}
+
+\section*{答案、提示与评注}
+
+\begin{enumerate}[label=\arabic*.]
+\setcounter{enumi}{0}
+\item[\textbf{2005-1.}] 题中断言可由下述事实推出：转动惯量是形如
+\[
+f(\varphi)=A\cos^{2}\varphi+2B\cos\varphi\sin\varphi+C\sin^{2}\varphi
+\]
+的函数之和，因而它自己也是这种形状的函数。
+
+\textbf{评注。}同理可给出曲面法截线曲率的 Euler 公式的一个初等证明（该公式的表述及非初等证明见 [Ra03，\S 55]、[DNF79，I.8.3]）。
+
+\item[\textbf{2005-2.}] 沿 $BC=AD$ 剪开即可。
+
+\item[\textbf{2005-3.}] \textbf{答案：}正四面体、立方体与正八面体。
+
+因为四维立方体有 $8$ 个三维面，故它被三维超平面所截得的截面不可能有 $8$ 个以上的二维面。
+而立方体、正四面体与正八面体分别由四维立方体 $\{-1\le x_i\le1,\ i=1,2,3,4\}$
+与超平面 $x_1=0$、$x_1+x_2+x_3+x_4=3$、$x_1+x_2+x_3+x_4=0$ 相截得到。
+
+\item[\textbf{2005-4.}] \textbf{答案：}轴就是包含公垂线的那条直线，转角为 $\pi$，平移向量的长度等于公垂线长的两倍。
+为证明这一点，可分别考察向该直线以及向与它正交的平面所作的投影。
+
+\item[\textbf{2006-1.}] 设 $M'$ 与 $B'$ 分别是点 $M$ 与 $B$ 绕点 $C$ 转过 $\pi/3$ 所得的像。则
+\[
+MA+MB+MC=AM+MM'+M'B'\ \ge\ AB'\ \ge\ \frac{\sqrt3}{2}\,(CA+CB).
+\]
+最后一个不等式由余弦定理与 $\angle ACB'=\angle ACB+\pi/3\ge 2\pi/3$ 推出。
+
+\textbf{评注。}本题是著名的 Gilbert--Pollak 猜想（1960，关于 Steiner 问题）在三点集这一最简单情形下的特例：
+连接平面上给定有限点集的最短路树的长度，与不添加额外顶点的最短路树长度之比不小于 $\sqrt3/2$。详见 [IT03]。
+
+\item[\textbf{2006-2.}] \textbf{答案：} $5$。
+
+把 $y=\cos x$ 写成参数形式 $x(t)=t,\ y(t)=\cos t$，把二次曲线写成
+$F(x,y)=ax^{2}+bxy+cy^{2}+px+qy+r=0$，其中 $F(0,1)=0$。为求两条曲线在 $(0,1)$ 处的相切阶，
+考察函数 $\varphi(t)=F(x(t),y(t))$ 及其在 $t=0$ 处的各阶导数。若
+$\varphi'(0)=\varphi''(0)=\cdots=\varphi^{(n)}(0)=0$，则两曲线有 $n$ 阶相切（[Ra03，第 110 页]）。
+把
+\[
+\varphi(t)=at^{2}+bt\cos t+c\cos^{2}t+pt+q\cos t+r
+\]
+在 $t=0$ 处的各阶导数连同 $\varphi(0)=0$ 一并令为零，便得到关于 $a,b,c,p,q,r$ 的一个齐次线性方程组。
+若只要求到 $5$ 阶导数都为零，该方程组有非零解；一旦再添上 $\varphi^{(6)}(0)=0$，就只剩零解。
+故最大相切阶为 $5$，它由双曲线
+\[
+(y-4)^{2}-3x^{2}=9
+\]
+达到。
+
+\textbf{评注。}本例是下述一般问题的一个特例：给定曲线 $\gamma(t)$，要从某一族（带参数的）曲线中找出
+在给定点处最优地逼近 $\gamma(t)$ 的那一条，可用同样的方法处理。例如，曲线曲率的一个定义就建立在
+考察与该曲线在给定点相切的圆族之上（[Ra03]）。
+
+\item[\textbf{优胜者。}]2005 年奥林匹克（解出 $4$ 道题）的优胜者是二年级学生
+\rus{Р}.~阿夫杰耶夫、\rus{В}.~戈林、\rus{Н}.~叶罗霍韦茨、\rus{А}.~伊佐西莫夫、\rus{К}.~库奥姆日扬、\rus{Е}.~波尔什涅夫
+以及十年级学生 \rus{Р}.~杰维亚托夫。
+2006 年奥林匹克（解出 $3$ 道题）的优胜者是二年级学生 \rus{А}.~艾森贝格、\rus{Г}.~季尔曼、\rus{Ю}.~梅辛与 \rus{И}.~什努里科夫。
+2007 年科研竞赛的优胜者是一年级学生 \rus{П}.~韦廖夫金。
+
+\item[\textbf{2006-3.}] 见 [CRS98，\S 2]、[Sk05，第 1 章]。
+
+\item[\textbf{2006-5.}] \textbf{答案：}当 $n\ge k-1$ 时恰有一个（即把正 $(k-1)$ 维单纯形的中心与其各顶点相连所得的向量组），
+当 $n<k-1$ 时一个也没有 [Mi06]。
+\end{enumerate}
+
+\section*{第 2005-5 题的解答与讨论}
+
+\textbf{答案：}是，$f$ 必定可微。证明如下。
+
+取点 $a\in\R^{2}-N$。$a$ 到 $N$ 的距离不为零，故存在点 $y\in N$ 使 $|a-y|$ 恰等于这个距离。
+于是以 $y$ 为心、$|a-y|$ 为半径的开圆盘 $D$ 与 $N$ 不交。
+
+对任意 $x\in N$，由题设存在微分同胚 $M\colon\R^{2}\to\R^{2}$ 把 $y$ 映到 $x$、把 $N$ 映到 $N$。
+记 $R^{\varphi}$ 为绕原点转角 $\varphi$ 的旋转，记 $B_l$ 为以原点为顶点、顶角为 $2\pi/l$、
+高（平行于 $Oy$ 轴）长为 $1/l$ 的等腰三角形（开的二维三角形）。由于 $M$ 是微分同胚，
+对某些 $l$ 与 $\varphi$ 有 $M(D)\supset x+R^{\varphi}B_l$。于是：
+
+\textbf{（$*$）}对任意 $x\in N$，都存在 $l$ 与 $\varphi$ 使得 $(x+R^{\varphi}B_l)\cap N=\varnothing$。
+
+取 $[0,2\pi]$ 上的一个处处稠密的序列 $\{\varphi_l\}$，并记
+\[
+N_l:=\bigl\{x\in N:\ (x+R^{\varphi_l}B_l)\cap N=\varnothing\bigr\}.
+\]
+由（$*$）得 $N=\bigcup_{l=1}^{\infty}N_l$。不难验证每个 $N_l$ 在 $N$ 中是闭的
+（请自证，或参看 [RSS96，引理 3.1]）。由 Baire 纲定理，某个 $N_l$ 含有一个在 $N$ 中开且非空的集合。
+
+于是存在点 $x\in N$ 以及以 $x$ 为中心、边长小于 $1/l$ 的闭正方形 $I^{2}$，使得
+$N':=N\cap I^{2}\subset N_l$。此时对任意 $y\in N'$ 都有
+\[
+\text{\textbf{（$**$）}}\qquad
+\bigl[(y+R^{\varphi_l}B_l)\cup(y-R^{\varphi_l}B_l)\bigr]\cap N'=\varnothing .
+\]
+事实上，若 $z\in(y-R^{\varphi_l}B_l)\cap N'$，则 $y\in(z+R^{\varphi_l}B_l)\cap N'\subset N_l$，矛盾。
+
+不妨设正方形 $I^{2}$ 的某条边 $L$ 与 $Ox$ 轴的夹角等于 $\varphi_l$。
+又可设 $N'$ 连通且同胚于线段（否则把 $N'$ 换成 $N'$ 中某点的充分小邻域——
+由于 $N$ 是函数图像，这样的邻域同胚于线段）。于是 $N'$ 在 $L$ 上的正交投影含有某个正长度的线段；
+不妨设该投影与 $L$ 重合（否则把 $L$ 缩小即可）。
+
+回顾：映射 $q\colon L\to[0,1]$ 称为\emph{Lipschitz 的}，如果存在 $s$ 使对 $L$ 中任意两个不同点 $x,y$ 都有
+$|q(x)-q(y)|<s|x-y|$。由（$**$）可知（在自然表示 $I^{2}=L\times[0,1]$ 下）
+$N'$ 是某个 Lipschitz 函数 $q\colon L\to[0,1]$ 的图像。而 Lipschitz 函数必有可微点，
+故 $f$ 有可微点；再由微分同胚 $M=M_{s,t}$ 的存在性即得 $f$ 在每一点都可微。
+
+\paragraph*{评注}
+``电缆要做成什么形状，才能把导线从它的外皮中抽出来？''——这个问题的数学提法引出如下概念：
+称三维（或 $m$ 维）Euclid 空间的子集 $N$ 是\emph{黎曼意义下外围齐性的}，
+如果对 $N$ 中任意两点 $x,y$ 都存在运动（等距变换）$h\colon\R^{3}\to\R^{3}$ 把 $x$ 映到 $y$、把 $N$ 映到 $N$。
+众所周知，三维空间中\emph{黎曼意义下外围齐性的曲线}只有直线、圆周与螺旋线。
+
+``电缆要取什么形状，才能把导线从绕组中抽出来（导线可以弯、但不能折断）？''——这一问题的数学提法引出：
+称 $\R^{m}$ 的子集 $N$ 是\emph{可微意义下外围齐性的}，如果对 $N$ 中任意两点 $x,y$ 都存在
+微分同胚 $h\colon\R^{m}\to\R^{m}$ 把 $x$ 映到 $y$、把 $N$ 映到 $N$（不假定微分同胚的导数连续）。
+
+不难验证，任何可微子流形都是可微意义下外围齐性的。值得注意的是其逆也成立：
+
+\textbf{定理。}若 $N\subset\R^{m}$ 闭且可微意义下外围齐性，则 $N$ 是（可微的）子流形 [RSS93, RSS96]。
+
+除第 2005-5 题外，该定理还有一个初等（但不平凡）的推论：Cantor 集不可能可微意义下外围齐性地嵌入平面。
+上述定理的证明与第 2005-5 题的解法相同，见 [Sk06]（那里的证明比 [RSS93, RSS96] 给出的更简单）。
+
+\section*{第 2006-4 题的解答与讨论}
+
+\textbf{（\emph{\rus{а}}）}直线 $\alpha(t)$ 由 $\alpha(t)=\alpha(0)+t\alpha'(0)$ 给出；对曲线 $\gamma(t)$，当 $t\to0$ 时
+\[
+\gamma(t)=\gamma(0)+t\gamma'(0)+\frac{t^{2}}{2}\gamma''(0)+o(t^{2}).
+\]
+注意 $\alpha(0)=\gamma(0)$、$\alpha'(0)=\gamma'(0)$，于是
+\[
+\rho\bigl(\gamma(t),\alpha(t)\bigr)=\bigl|\gamma(t)-\alpha(t)\bigr|
+=\left|\frac{t^{2}}{2}\gamma''(0)+o(t^{2})\right|
+=\frac{t^{2}}{2}\bigl|\gamma''(0)\bigr|+o(t^{2}),
+\]
+由此即得
+\[
+\left.\frac{\dd^{2}}{\dd t^{2}}\right|_{t=0}\rho\bigl(\gamma(t),\alpha(t)\bigr)=\bigl|\gamma''(0)\bigr|.
+\]
+
+\textbf{（\emph{\rus{б}}）答案：$1$。}
+
+先回顾上半平面 Poincaré 模型（坐标 $(x,y)$，$y>0$）中 Lobachevsky 几何的标准事实。
+曲线 $r(t)=(x(t),y(t))$（$t\in[a,b]$，$y(t)>0$）的 Lobachevsky 长度为
+$\displaystyle\int_a^{b}\frac{\sqrt{x'(t)^{2}+y'(t)^{2}}}{y(t)}\dd t$。
+该模型中的``直线''是与 $x$ 轴正交的（Euclid）半圆周以及竖直半直线 $y>0$。
+把 Lobachevsky 平面上的点看成虚部为正的复数，则两点 $z_1,z_2$ 之间的距离为
+\[
+\rho(z_1,z_2)=\ln\frac{|z_2-\bar z_1|+|z_2-z_1|}{|z_2-\bar z_1|-|z_2-z_1|}.
+\]
+
+在坐标 $(x,y)$ 下，$\gamma(t)=(t,1)$（它的参数就是弧长）。
+$\gamma(t)$ 的（Lobachevsky）切线 $\alpha(t)$ 在该模型中是半圆周 $x^{2}+y^{2}=1,\ y>0$。
+在 Lobachevsky 度量下算出该半圆周的弧长参数化：
+\[
+\alpha(t)=\left(\frac{e^{2t}-1}{e^{2t}+1},\ \frac{2e^{t}}{e^{2t}+1}\right).
+\]
+利用上面的距离公式可把 $\rho(\gamma(t),\alpha(t))$ 显式写成 $t$ 的函数；但我们只需它在 $t=0$ 处的二阶导数，
+故可把 $\alpha(t)$ 展开并舍去 $t^{2}$ 以上的项：
+\[
+\alpha(t)=\Bigl(t,\ 1-\frac{t^{2}}{2}\Bigr)+o(t^{2}).
+\]
+于是
+\[
+\rho\bigl(\gamma(t),\alpha(t)\bigr)=\left|\ln\Bigl(1-\frac{t^{2}}{2}\Bigr)\right|+o(t^{2})=\frac{t^{2}}{2}+o(t^{2}),
+\]
+从而
+\[
+\left.\frac{\dd^{2}}{\dd t^{2}}\right|_{t=0}\rho\bigl(\gamma(t),\alpha(t)\bigr)=1 .
+\]
+
+\paragraph*{评注}
+Euclid 空间中曲线的曲率通常定义为：以单位速率沿该曲线运动的点的加速度向量的模。
+在非 Euclid（即带非 Euclid Riemann 度量的）空间中怎样定义曲率？形式上也可以照此办理，
+但那就必须重新定义该空间中的微分运算。这时\emph{不能}把加速度向量定义为``点的坐标对时间的二阶导数所组成的向量''；
+``正确的''（即协变的）微分运算的定义见 [Ra04]、[DNF79，I，\S\S 28, 29]、[Sk]。
+
+第 2006-4 题给出的是曲率的另一种（不常见的）定义。
+（\emph{\rus{а}}）只说明在通常情形下这个定义与标准定义一致；
+（\emph{\rus{б}}）则要求用这个定义在一个具体例子中计算曲率（不使用协变微分的公式）。
+注意，用同样的方式可以在任何带 Riemann 度量的空间中定义曲线的曲率。
+% END 合订原文 chapters/geotopolymp.tex
+
+\chapter{圣彼得堡国立大学 2026 年}
+
+% BEGIN 合订原文 chapters/p1_spb2026.tex Git blob 9cf3aa4e0cb6929ec4d32bc571b349bc1a8b93de
+\section*{2026 年试题（俄文原卷，4 月 12 日）}
+
+本次试题来自圣彼得堡国立大学面向大学生与青年科研人员的开放国际奥林匹克
+Petropolitan Science (Re)Search 的``数学''科目，考试时间为 4 月 12 日（星期五）。
+
+\begin{enumerate}[label=\arabic*.]
+\item 证明：对任意连续函数 $f\colon[0,1]\to\R$ 都有
+\[
+\int_{0}^{1}e^{f(x)}\dd x\cdot\int_{0}^{1}e^{-f(x)}\dd x
+\ \ge\ 1+\int_{0}^{1}\bigl(f(x)\bigr)^{2}\dd x-\Bigl(\int_{0}^{1}f(x)\dd x\Bigr)^{2}.
+\]
+
+\item 甲与乙进行一场不限局数的国际象棋对抗赛。每一局的结果与以往各局相互独立：甲以概率 $p>0$ 取胜，乙以概率 $p^{2}$ 取胜，以概率 $1-p-p^{2}$ 和棋。甲要赢得整场比赛，需要\emph{连胜} $2N$ 局（必须是连胜：中间甚至不许出现和棋）；乙则需要连胜 $N$ 局。请帮庄家算出两人各自赢得这场比赛的概率。
+
+\item 在 Euclid 平面上固定一条直线 $\ell$。称椭圆 $E$ 是\emph{正的}，如果它有一条对称轴平行于 $\ell$；否则称之为\emph{斜的}。三个互不相同的斜椭圆 $E_1,E_2,E_3$ 与三个互不相同的正椭圆 $F_1,F_2,F_3$ 满足：对编号 $(1,2,3)$ 的任一排列 $(i,j,k)$，椭圆 $E_i,E_j,F_k$ 都有 $4$ 个公共点。证明：椭圆 $F_1$ 与 $F_2$ 的任一公共点都在 $F_3$ 上。
+
+\item 给定函数 $f\colon\N\to\R$。称由自然数组成的严格递增序列 $n_1<n_2<n_3<\cdots$ 是\emph{聪明的}，如果
+\[
+\lim_{i\to\infty}f(n_i)=+\infty ;
+\]
+称它是\emph{漂亮的}，如果存在常数 $C$，使得对一切自然数 $x$ 与一切 $i$ 都有
+\[
+f(x+n_i)-f(x)\ \ge\ -C .
+\]
+已知既存在聪明的序列，也存在漂亮的序列。问：是否一定存在既聪明又漂亮的序列？
+
+\item 设 $G$ 是非交换的有限单群，$f\colon G\to G$ 是任意映射。证明：存在自然数 $n$ 以及元素 $g_1,g_2,\dots,g_n,g_{n+1}\in G$，使得对一切 $x\in G$ 都有
+\[
+f(x)=g_1\,x\,g_2\,x\,g_3\,x\ \cdots\ g_n\,x\,g_{n+1}.
+\]
+\end{enumerate}
+
+\begin{flushright}
+（原文献仅给出试题，未附解答。）
+\end{flushright}
+% END 合订原文 chapters/p1_spb2026.tex
+
+% BEGIN 合订原文 chapters/p1_spb2026_scan.tex Git blob ee78cef134b31df1fe7dd70acb2c4ea47d403947
+\section*{2026 年试题（扫描件，4 月 13 日）}
+
+本次试题来自圣彼得堡国立大学面向大学生与青年科研人员的开放国际奥林匹克
+Petropolitan Science (Re)Search 的``数学''科目，考试时间为 2026 年 4 月 13 日（星期一）。
+
+\begin{enumerate}[label=\arabic*.]
+\item 求所有数对 $(k,a)\in\N\times\R$，使得存在连续函数 $f\colon[0,1]\to[0,1]$，满足
+\[
+f_0(x)+f_1(x)+\ldots+f_{k-1}(x)=a
+\qquad(x\in[0,1]),
+\]
+其中 $f_0(x)=x$，且对 $n\ge 1$ 有 $f_n(x)=f(f_{n-1}(x))$。
+
+\item 称集合族 $\mathcal{F}$ 分离集合 $M$ 中的点，如果对 $M$ 中任意两个不同元素，都存在 $\mathcal{F}$ 中的集合恰好包含其中之一。记
+\[
+\mathcal{F}^{\circ}=\{A\Delta B: A,B\in\mathcal{F},\ A\neq B\}
+\]
+为 $\mathcal{F}$ 中不同集合两两作对称差所得的集合族。给定自然数 $n$，在已知 $\mathcal{F}$ 分离集合 $\{1,2,\ldots,n\}$ 的点的条件下，求 $\mathcal{F}^{\circ}$ 可能的最小元素个数。
+
+\item 给定圆 $\omega$ 与数 $\alpha\in(0,\pi/2)$。机器人费奥多尔喜欢底角为 $\alpha$ 且内接于圆 $\omega$ 的等腰三角形。他想在平面上标若干点，使得每一个他喜欢的三角形（内部或边界上）都至少包含一个标出的点。问他最少需要用多少个点？
+
+\item 设 $e_1(x),e_2(x),\ldots$ 是 $L^2[0,1]$ 中的规范正交基。证明：存在 $k>2026$ 与 $t\in[0,1]$，使得
+\[
+\left|\int_0^t e_k(x)\,\dd x\right|>\frac{1}{100k}.
+\]
+
+\item 给定素数 $p$ 和自然数 $n$。多项式 $f(x)$ 具有实系数，且在整点取整数值。又已知对整数 $m$，$f(m)$ 被 $p$ 整除当且仅当 $m$ 被 $p^n$ 整除。问多项式 $f$ 的次数可以是多少？
+\end{enumerate}
+
+\begin{flushright}
+（原文献仅给出试题，未附解答。）
+\end{flushright}
+% END 合订原文 chapters/p1_spb2026_scan.tex
+% END 合订原文 chapters/part1.tex
+
+% ==== 第二部分 解答 ====
+% BEGIN 合订原文 chapters/part2.tex Git blob b9c6f5784497793cf2de4003720e87b2f4e00a16
+\part{解答与提示}
+
+\chapter{2006 年解答}
+
+% BEGIN 合订原文 chapters/p2_2006.tex Git blob 4e5fb939a063abd3f3f109ce57d720376f9e55f1
+\section*{2006 年解答与提示}
+
+\begin{enumerate}[label=\arabic*.]
+\item 引入函数
+\[
+g(T):=\int_{0}^{T}f(t)\dd t .
+\]
+由题设知，对任意 $t>0$ 都有 $0\le g(t)\le t$。对 $M>0$，分部积分（Stieltjes 积分）得
+\[
+\int_{0}^{M}\frac{f(t)\dd t}{1+t^{2}}
+=\int_{0}^{M}\frac{g'(t)\dd t}{1+t^{2}}
+=\int_{0}^{M}\frac{\dd g(t)}{1+t^{2}}
+=\left.\frac{g(t)}{1+t^{2}}\right|_{0}^{M}
++\int_{0}^{M}\frac{2t\,g(t)\dd t}{(1+t^{2})^{2}} .
+\]
+估计右端。第一项当 $M\to\infty$ 时趋于零（因为 $0\le g(M)\le M$，故 $g(M)/(1+M^{2})\le M/(1+M^{2})\to 0$）。第二项的被积函数非负，且被 $[0,+\infty)$ 上的可积函数所控制：
+\[
+0\le \frac{2t\,g(t)}{(1+t^{2})^{2}}\le \frac{2t^{2}}{(1+t^{2})^{2}} .
+\]
+因此第二项当 $M\to\infty$ 时有极限（单调收敛）。于是原积分收敛，结论得证。
+
+\item \textbf{答案：}存在。
+
+在标准基下由下列矩阵给出两个线性算子：
+\[
+A=\begin{pmatrix}1&1&0\\0&1&0\\0&0&1\end{pmatrix},
+\qquad
+B=\begin{pmatrix}1&1&2\\0&1&0\\0&1&2\end{pmatrix}.
+\]
+直接相乘即可验证 $AB=BA$。
+
+下面证明不存在共同的 Jordan 基。先算出两个算子的特征结构：
+\begin{itemize}
+\item $\det(B-\lambda I)=(1-\lambda)^{2}(2-\lambda)$，故 $B$ 的特征值为 $1$（代数重数 $2$、几何重数 $1$，因为
+$\ker(B-I)=\langle(1,0,0)^{T}\rangle$）与 $2$（代数重数 $1$）。
+因此 $B$ 的 Jordan 形为 $J_2(1)\oplus J_1(2)$。
+\item $A$ 的特征值全为 $1$，且 $\ker(A-I)=\{(u,0,w)^{T}\}$ 为二维，故 $A$ 的 Jordan 形为 $J_2(1)\oplus J_1(1)$。
+\end{itemize}
+
+设 $(e_1,e_2,e_3)$ 是一组基，使 $A$ 与 $B$ 的矩阵同时为 Jordan 形。由 $B$ 的结构，
+可取 $e_1=(\mu,0,0)^{T}$（$\mu\neq 0$）为 $B$ 关于特征值 $1$ 的特征向量，
+$e_3=(2\nu,0,\nu)^{T}$（$\nu\neq 0$）为关于特征值 $2$ 的特征向量，
+并取 $e_2$，使 Jordan 链关系 $(B-E)e_2=e_1$ 成立。写 $e_2=(\alpha,\beta,\gamma)^{T}$，则
+\[
+(B-E)e_2=\begin{pmatrix}0&1&2\\0&0&0\\0&1&1\end{pmatrix}
+\begin{pmatrix}\alpha\\ \beta\\ \gamma\end{pmatrix}
+=\begin{pmatrix}\beta+2\gamma\\ 0\\ \beta+\gamma\end{pmatrix}
+=\begin{pmatrix}\mu\\0\\0\end{pmatrix},
+\]
+由此得 $\gamma=\mu$，$\beta=-\mu$，即 $e_2=(\alpha,-\mu,\mu)^{T}$。
+
+再看算子 $A$。因为 $e_1$ 与 $e_3$ 的第二个坐标都为零，二者都属于 $\ker(A-E)$，即 $Ae_1=e_1$、$Ae_3=e_3$；而
+\[
+(A-E)e_2=\begin{pmatrix}0&1&0\\0&0&0\\0&0&0\end{pmatrix}
+\begin{pmatrix}\alpha\\ -\mu\\ \mu\end{pmatrix}
+=\begin{pmatrix}-\mu\\0\\0\end{pmatrix}=-e_1 .
+\]
+于是 $A$ 在基 $(e_1,e_2,e_3)$ 下的矩阵为
+\[
+\begin{pmatrix}1&-1&0\\0&1&0\\0&0&1\end{pmatrix}.
+\]
+它确实已是 Jordan 块的形式，但 $2\times2$ 块的上副对角元是 $-1$ 而不是 $1$。而 Jordan 链 $(e_1,e_2)$
+只能整体同时缩放：$e_1\mapsto ce_1$、$e_2\mapsto ce_2$，此时 $(B-E)e_2=e_1$ 与 $(A-E)e_2=-e_1$
+这两个关系中的系数之比的符号不因 $c$ 而改变，故不可能同时把两个上副对角元都化为 $+1$。矛盾。
+
+（译注：原文献此处只说``$(A-E)e_2=(-\mu,0,0)^{T}$ 或者等于 $e_1$，或者等于 $e_3$，而这是不对的（因 $\mu\neq 0$）''，
+论证略嫌跳跃；中文版据同样的计算把最后一步补全如上。）
+
+\item（\emph{＝ 2001-3}）记题中的多项式为 $f(z)$。把乘积
+\[
+f(z)=\prod_{j=1}^{n}\bigl(1-z^{k_j}\bigr)
+=\sum_{S\subseteq\{1,\dots,n\}}(-1)^{|S|}z^{e(S)},
+\qquad e(S):=\sum_{j\in S}k_j ,
+\]
+按 $|S|$ 的奇偶分成正负两部分，再消去两侧相同的项（注意同一侧内部只会合并、不会相消），
+可写成
+\[
+f(z)=\sum_{j=1}^{r}z^{m_j}-\sum_{j=1}^{r}z^{l_j},
+\]
+其中两侧各有 $r$ 项（按重数计），且\emph{第一和式中的任何一项都不与第二和式中的任何一项相同}。
+于是所求的各项系数绝对值之和恰好等于 $2r$，问题化为证明 $r\ge n$。
+
+因为 $f$ 在 $z=1$ 处有 $n$ 重零点，故 $f^{(p)}(1)=0$（$p=0,1,\dots,n-1$），从而
+\[
+\sum_{j=1}^{r}m_j^{p}=\sum_{j=1}^{r}l_j^{p},\qquad p=0,1,\dots,n-1 .
+\]
+由 Newton 恒等式，两组数的初等对称多项式也相等：
+\[
+\sigma_i(m_1,\dots,m_r)=\sigma_i(l_1,\dots,l_r),\qquad i=1,\dots,\min\{r,n-1\}.
+\]
+若 $r\le n-1$，则 $\sigma_1,\dots,\sigma_r$ 全部相等，于是两个 $r$ 元数组 $(m_1,\dots,m_r)$ 与
+$(l_1,\dots,l_r)$ 作为\emph{多重集}相同；但按构造这两个多重集没有公共元素，而 $f\not\equiv 0$ 保证 $r\ge 1$，矛盾。
+故 $r\ge n$，从而各项系数绝对值之和 $2r\ge 2n$。
+
+\item \textbf{（\emph{\rus{а}}）答案：$\dbinom{10}{4}=210$。}
+
+由 $5$ 个零坐标与 $6$ 个一坐标组成的 $11$ 维向量，可以解释为 $11$ 元集的一个 $5$ 元子集
+（即取值为零的那些坐标的编号所成的集合）。两个这样的向量之距离的平方恰为
+\[
+2\bigl(5-|A\cap B|\bigr),
+\]
+故``直径为 $\sqrt 8$''等价于：相应的 $5$ 元子集中任意两个都相交（且确有某一对只交于一个元素）。
+于是问题化为：
+
+\emph{$11$ 元集的两两相交的 $5$ 元子集最多能有多少个？}
+
+取所有含元素 $11$ 的 $5$ 元子集，共 $\binom{10}{4}$ 个，给出一个下界。
+
+再证上界。设 $\mathbf Z_{11}=\{1,2,\dots,11\}$（模 $11$ 的剩余类），对 $\sigma\in S_{11}$ 与 $s\in\mathbf Z_{11}$ 令
+\[
+A_s(\sigma):=\{\sigma(s),\sigma(s+1),\sigma(s+2),\sigma(s+3),\sigma(s+4)\}.
+\]
+注意 $A_{s}(\sigma)$ 既与 $A_{s+5}(\sigma)$ 不交，也与 $A_{s+6}(\sigma)$ 不交。
+因此，任意一组两两相交的 $5$ 元子集，在 $A_1(\sigma),\dots,A_{11}(\sigma)$ 这 $11$ 个集合中至多含有 $5$ 个。
+而 $5$ 元子集的总数为 $\binom{11}{5}$，对一切 $\sigma\in S_{11}$ 作平均即得：所述子集的个数不超过
+\[
+\frac{5}{11}\binom{11}{5}=\binom{10}{4}.
+\]
+
+\textbf{（\emph{\rus{б}}）}把全体由 $0$ 与 $1$ 组成的 $11$ 维向量，按前 $4$ 个坐标的取值分成 $16$ 个子集
+（前 $4$ 个坐标的取值恰有 $2^{4}=16$ 种）。同一子集内任意两个向量在前 $4$ 个坐标上相同，
+故它们至多在其余 $7$ 个坐标上不同，距离不超过 $\sqrt 7<\sqrt 8$。于是所给向量组被分成至多 $16$ 个
+（当然也就不超过 $18$ 个）直径更小的部分。
+
+\item 对任意二阶连续可微的 $f$，差
+\[
+f(y)-f(x)-f'(x)(y-x)
+\]
+是 $O(|x-y|^{2})$。又因 $|x|^{-1}$ 在 $U$ 上可积（在极坐标下立即可验），
+故 $|x-y|^{-1}$ 在 $U\times U$ 上可积，从而函数
+\[
+|x-y|^{-3}\,f'(x)(y-x)
+\]
+在 $U\times U$ 上可积（它等于 $\dfrac{f(y)-f(x)}{|x-y|^{3}}$ 减去一个 $O(|x-y|^{-1})$ 的量）。
+由 Fubini 定理，对几乎每个 $x\in U$，函数
+\[
+y\longmapsto |x-y|^{-3}f'(x)(y-x)
+\]
+在 $U$ 上可积。而这只有在 $f'(x)=0$ 时才可能。
+
+为此只需验证：对非零向量 $v$，函数 $z\mapsto |z|^{-3}(v,z)$ 在零点附近不可积。
+事实上，旋转坐标系可化到 $v=ce_1$、$e_1=(1,0)$ 的情形；此时该函数绝对值的积分在极坐标下等于
+$c\,r^{-1}|\cos\theta|$ 在 $(0,r_0)\times[0,2\pi]$ 上的积分，为无穷大。
+
+于是 $f'(x)=0$ 对几乎一切 $x\in U$ 成立，由 $f'$ 连续即得 $f'\equiv 0$ 于 $U$，即 $f$ 在 $U$ 上为常数。
+
+\textbf{评注。}上述结论容易推广到只要求 $f$ 可测的情形（这一情形由 [Br02] 用相当复杂的方法得到）。
+推广的办法是用卷积
+\[
+f_\delta(x)=\int_{U}f(x+\delta u)\varrho(u)\dd u,\qquad x\in(1-\delta)U,\ \delta\in(0,1)
+\]
+化归到光滑情形，其中 $\varrho$ 是支集含于 $U$、积分为 $1$ 的非负光滑函数。剩下只需注意：
+对固定的 $\varepsilon>0$ 与 $\delta<\varepsilon$，积分
+\[
+\iint_{(1-\varepsilon)U}\frac{|f_\delta(x)-f_\delta(y)|}{|x-y|^{3}}\dd x\dd y
+\le \iint_{U}\frac{|f(x)-f(y)|}{|x-y|^{3}}\dd x\dd y
+\]
+有限（当 $x,y\in(1-\varepsilon)U$、$u\in U$、$\delta<\varepsilon$ 时有 $x+\delta u,\ y+\delta u\in U$，
+故上式直接由 $f_\delta$ 的定义推出）。于是各 $f_\delta$ 在 $(1-\varepsilon)U$ 上为常数，
+其极限 $f$ 亦几乎处处为某一常数。
+\end{enumerate}
+% END 合订原文 chapters/p2_2006.tex
+
+\chapter{2007 年解答}
+
+% BEGIN 合订原文 chapters/p2_2007.tex Git blob 68835bf5ef4a1c8dbeed937722b81dbc0d783adf
+\section*{2007 年解答与提示}
+
+\begin{enumerate}[label=\arabic*.]
+\setcounter{enumi}{4}
+\item \textbf{答案：}存在。
+
+要点在于：所需的多面体应当在\emph{非凸}的多面体（甚至不同胚于球的多面体）中去寻找。
+下面只概述其中一种可能的构造——一个``环面状''多面体。
+
+取一个``框''状的多面体，即四个适当截去顶端的四棱锥沿侧面粘合所得的并；它有 $16$ 个四边形面。
+为得到所需的多面体，再适当选取 $8$ 条两两不相邻的棱，把它们的很小的邻域``截去''
+（而对那些二面角大于 $\pi$ 的棱，则反过来要把多面体``加厚''）。
+这样得到 $8$ 个新的六边形面，而原来的每个四边形面也变成六边形面；
+于是所构造的多面体的所有面都是六边形。
+
+\textbf{评注。}对 Euler 特征数作一个简单的计数即可表明：满足条件的多面体不可能是\emph{凸}的。
+\end{enumerate}
+
+\begin{flushright}
+（原文献只给出了 2007 年第 5 题的解答，其余各题的解答或未收录、或散见于所引文献。）
+\end{flushright}
+% END 合订原文 chapters/p2_2007.tex
+
+\chapter{2008 年解答}
+
+% BEGIN 合订原文 chapters/p2_2008.tex Git blob 124e6e064e6cf52796173e3d4ef3664fc39f0878
+\section*{2008 年解答与提示}
+
+\begin{enumerate}[label=\arabic*.]
+\item 对 $n$ 作归纳。$n=1$ 时结论显然。设结论在维数 $n-1$ 时成立。不妨认为给定的体 $K$ 是紧的（否则取原体的一个凸紧子集，使其体积大于 $v/2$）。令
+\[
+a=\min\{x_n:\ (x_1,\dots,x_n)\in K\},\qquad
+b=\max\{x_n:\ (x_1,\dots,x_n)\in K\},\qquad
+l=b-a .
+\]
+在截面
+\[
+K_t:=\{(x_1,\dots,x_{n-1}):\ (x_1,\dots,x_{n-1},t)\in K\}
+\]
+中取 $(n-1)$ 维体积最大的一个。设这个截面是 $K_c$（其中 $a\le c\le b$），相应的 $(n-1)$ 维体积为 $v_0$。不妨认为 $b-c\ge l/2$。由归纳假设，$K_c$ 中有一个以
+\[
+Z=(z_1,\dots,z_{n-1},c)
+\]
+为心、半径 $r=c_{n-1}v_0$ 的 $(n-1)$ 维球 $B$。由构造，$K$ 中含点 $X=(x_1,\dots,x_{n-1},b)$。令 $Y=(x_1,\dots,x_{n-1},c)$。由于 $K$ 是凸的，以 $X$ 为顶点、以 $B$ 为底的锥 $Q$ 整个含于 $K$。下面验证它含有所需要的球。先注意
+\[
+|Z-Y|\le 2
+\]
+（因为 $Z$ 与 $Y$ 同在单位球的截面 $\{x_n=c\}$ 内，而该截面的直径不超过 $2$）。
+
+设 $|Z-Y|\ge l$。此时所说的锥 $Q$ 含有半径
+\[
+\varrho=\frac14\cdot\frac{rl}{|Z-Y|}\ \ge\ \frac18\,rl
+\]
+的球。这由顶点在点 $X,Y,Z$ 处、两条直角边为 $l$ 与 $|Z-Y|$ 的直角三角形即可看出。事实上，在直角边 $YZ$ 上取点 $W$ 使 $|W-Z|=r$；用 $U$ 记过 $W$ 所作垂线与斜边的交点。由三角形相似，
+\[
+|U-W|=\frac{lr}{|Z-Y|}.
+\]
+此外 $|U-W|\le r$。剩下只需注意：以 $|U-W|$ 为较短直角边的直角三角形，其内切圆半径大于 $|U-W|/4$。于是
+\[
+\varrho\ \ge\ \frac18\,rl=\frac18\,c_{n-1}v_0\,l\ \ge\ \frac18\,c_{n-1}v,
+\]
+这是因为 $v\le lv_0$（由卡瓦列里原理，这一点是显然的）。
+
+设 $|Z-Y|\le l$。此时若 $r\le l$，则锥 $Q$ 含有半径
+\[
+\frac14r=\frac14c_{n-1}v_0\ \ge\ \frac14c_{n-1}\frac{v}{l}\ \ge\ \frac18c_{n-1}v
+\]
+的球（这里用到 $l\le 2$）。
+
+最后，若 $r\ge l$，则锥 $Q$ 含有半径 $l/4$ 的球。而 $l$ 不小于 $v/s_{n-1}$，其中 $s_{n-1}$ 是 $\R^{n-1}$ 中单位球的 $(n-1)$ 维体积。
+
+综上三种情形，取 $c_n=\dfrac18c_{n-1}$（并兼顾 $n=1$ 的初值）即得结论。
+
+\item 记 $\varrho(x):=\sin x$（参见题设附注）。用 $g-c$ 代替 $g$（其中 $c$ 是 $g\varrho$ 的积分），可化到
+\[
+\int g\varrho\dd x=0
+\]
+的情形。此时需要证明 $fg\varrho$ 的积分非负。由于 $(f-f(0))g\varrho$ 与 $fg\varrho$ 的积分相等，故又可化到 $f\ge 0$ 的情形。令
+\[
+x_0:=\inf\{x:\ g(x)\ge 0\}.
+\]
+显然 $x_0>0$。于是当 $x<x_0$ 时 $g(x)<0$，当 $x>x_0$ 时 $g(x)\ge 0$。由估计
+\[
+0\le f(x)\le f(x_0)\ (x<x_0),\qquad f(x)\ge f(x_0)\ (x>x_0)
+\]
+得到
+\[
+\int_{0}^{x_0}f(x)g(x)\varrho(x)\dd x\ \ge\ f(x_0)\int_{0}^{x_0}g(x)\varrho(x)\dd x,
+\]
+\[
+\int_{x_0}^{\pi/2}f(x)g(x)\varrho(x)\dd x\ \ge\ f(x_0)\int_{x_0}^{\pi/2}g(x)\varrho(x)\dd x,
+\]
+从而
+\[
+\int_{0}^{\pi/2}f(x)g(x)\varrho(x)\dd x
+\ \ge\ f(x_0)\int_{0}^{\pi/2}g(x)\varrho(x)\dd x=0 .
+\]
+
+\textbf{另一种简解：}借助逼近，可把结论化到连续可微函数的情形。设 $g\varrho$ 的积分为零，则函数
+\[
+\Phi(x)=\int_{0}^{x}g(t)\varrho(t)\dd t
+\]
+满足 $\Phi(0)=\Phi(\pi/2)=0$ 以及 $\Phi(x)\le 0$（若 $\Phi'(x_0)=g(x_0)\varrho(x_0)=0$，则由 $g$ 的递增性知当 $x\le x_0$ 时 $\Phi'(x)\le 0$，当 $x\ge x_0$ 时 $\Phi'(x)\ge 0$）。分部积分得
+\[
+\int_{0}^{\pi/2}f(x)g(x)\varrho(x)\dd x
+=-\int_{0}^{\pi/2}f'(x)\Phi(x)\dd x\ \ge\ 0 .
+\]
+
+\textbf{第三种简解}可用二重积分（由 \rus{А}.~特列帕林在竞赛现场给出）。
+
+\item \textbf{答案：}充分必要条件是
+\begin{itemize}
+\item 或者 $b_1=b_2=c_1=c_2=0$；
+\item 或者 $c_1,c_2$ 中有一个非零，且 $b_1$ 与 $b_2$ 都被 $\GCD(c_1,c_2)$ 整除。
+\end{itemize}
+
+\item \textbf{答案}（参见 [Z]）。例如，由曲线
+\[
+x=12\cos\varphi+\cos 2\varphi+\frac12\cos 4\varphi,\qquad
+y=12\sin\varphi-\sin 2\varphi+\frac12\sin 4\varphi
+\]
+所围成的图形就满足要求。
+
+\textbf{提示。}要验证这一点、并得到所求曲线的其他例子，可如下进行。
+
+注意：每个方向（由角 $\varphi$ 给出）恰好对应一条同时把图形的面积与周长平分的直线。记该直线在图形内所截得的线段长度为 $2l(\varphi)$，线段中点坐标为 $(x(\varphi),y(\varphi))$。写出图形边界的参数方程。于是由题设不难推出函数 $x,y,l$ 的下列性质：
+\begin{enumerate}
+\item $l$ 不依赖于 $\varphi$；
+\item 把图形平分的直线与曲线 $(x(\varphi),y(\varphi))$ 相切。
+\end{enumerate}
+满足条件 2 的函数 $x,y$ 的例子，可在形如
+\[
+\sum_{k=0}^{n}\bigl(a_k\cos k\varphi+b_k\sin k\varphi\bigr)
+\]
+的函数类中寻找（对熟悉 Fourier 级数的人来说，在这样的函数类中求解是很自然的）。由此可得到关于系数 $a_k,b_k$（含参数 $l$）的方程，使条件 2 得以满足。并且当 $l$ 足够大时，所得到的图形是凸的。
+
+\item \textbf{提示。}取以 $W$ 为顶点集的图：两顶点之间连一条边，当且仅当它们之间的距离为 $1$。于是更弱的估计 $2^{\,n-1}$ 可由下面这个熟知的结果直接得到：若在一个有 $v$ 个顶点的图中，任意 $k$ 个顶点里都有两个顶点之间连有边，则边的条数至少为 $(k-1)q(q-1)/2$，其中
+\[
+q:=\left\lfloor\frac{v}{k-1}\right\rfloor .
+\]
+要证明 $2^{\,n}$ 这一估计，需要细化上述结果证明中所用的推理，并利用如下事实：在 $n$ 维空间 $\R^{n}$ 中不存在 $n+2$ 个两两距离为 $1$ 的点。
+
+（原文献在此处只给出提示，未给出 $0.99\cdot12.1^{\,n}$ 的完整证明。）
+\end{enumerate}
+
+\paragraph*{评注}
+第 2 题中的 $\sin x$ 可换成任意可积函数 $\varrho\colon[0,\pi/2]\to[0,+\infty)$，只要其积分等于 $1$。更一般的结果属于 \rus{П.\,Л}.~切比雪夫；初等数学中所谓的``切比雪夫不等式''正是本题的离散 analog。
+% END 合订原文 chapters/p2_2008.tex
+
+\chapter{2009 年解答}
+
+% BEGIN 合订原文 chapters/p2_2009.tex Git blob bd97b643b904846bee19a7608202e095a867b427
+\section*{2009 年解答与提示}
+
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{答案：$n\ge 5$。}
+
+对每个 $n\ge 5$，超平面
+\[
+x_1+\cdots+x_n=n-2
+\]
+与 $n$ 维立方体
+\[
+I_n=\bigl\{(x_1,\dots,x_n)\in\R^{n}:\ |x_i|\le 1\bigr\}
+\]
+的所有 $(n-1)$ 维闭面都相交。事实上，点
+\[
+\Bigl(1,\frac{n-3}{n-1},\dots,\frac{n-3}{n-1}\Bigr)
+\qquad\text{与}\qquad
+(-1,1,\dots,1)
+\]
+都落在该超平面上，且分别位于立方体 $I_n$ 的面 $x_1=1$ 与 $x_1=-1$ 上（注意 $\frac{n-3}{n-1}\in[-1,1]$）。其余各面同理。该超平面与内切球不相交，因为原点到它的距离等于
+\[
+\frac{n-2}{\sqrt n}>1
+\]
+（当 $n\ge 5$ 时，$n-2>\sqrt n$）。
+
+$n=4$ 时这种超平面不存在，证明如下（该证明由 \rus{В}.~什马罗夫给出；$n\le 3$ 的情形类似）。反设对 $4$ 维立方体 $I_4$ 存在这样的平面
+\[
+a_1x_1+\cdots+a_4x_4=b .
+\]
+不妨设 $a_1\ge a_2\ge a_3\ge a_4\ge 0$ 且 $b\ge 0$。由于该超平面与面 $x_1=-1$ 相交，存在 $x_2,x_3,x_4\in[-1,1]$ 使
+\[
+-a_1+a_2x_2+a_3x_3+a_4x_4=b .
+\]
+于是
+\[
+0\le b\le -a_1+a_2+a_3+a_4\le a_3+a_4 ,
+\]
+故
+\[
+b^{2}\le (a_3+a_4)^{2}=a_3^{2}+2a_3a_4+a_4^{2}\le a_1^{2}+a_2^{2}+a_3^{2}+a_4^{2}
+\]
+（最后一步因为 $a_3\le a_2$、$a_4\le a_1$，从而 $2a_3a_4\le 2a_1a_2\le a_1^{2}+a_2^{2}$）。因此该超平面与内切球相交，矛盾。
+
+（译注：原文献此处链式中写的是严格不等号 $b^2<(a_3+a_4)^2$；取 $\le$ 已足以推出与\emph{闭}球相交，故中文版改用 $\le$。）
+
+\item \textbf{（\emph{\rus{а}}）的提示。}设 $H_1,\dots,H_{2^{k-1}}$ 是集合 $\{1,2,\dots,k\}$ 的所有含偶数个元素的子集。令
+\[
+M_s:=\bigl\{(a_1,b_1,\dots,a_k,b_k)\in\{-1,0,1\}^{2k}:\ (a_i,b_i)=(\pm1,0)\ \text{当}\ i\in H_s,\ (a_i,b_i)=(0,\pm1)\ \text{当}\ i\notin H_s\bigr\}.
+\]
+请证明：$\bigcup_{s=1}^{2^{k-1}}M_s$ 就是所要求的、由 $2^{2k-1}$ 个向量组成的集合。
+
+（每个 $M_s$ 含 $2^{k}$ 个向量，而这样的 $M_s$ 共有 $2^{k-1}$ 个；当 $k$ 为奇数时，属于不同 $M_s$ 的向量不可能正交。）
+
+\textbf{（\emph{\rus{б}}）下界 $80\le m(4)$ 的证明。}取下列向量：
+\begin{itemize}
+\item $e_1,\dots,e_5$：前三个坐标都等于 $+1$，后五个坐标中恰有一个等于 $+1$，其余坐标为零；
+\item $e_6,\dots,e_{10}$：前三个坐标都等于 $+1$，后五个坐标中恰有一个等于 $-1$，其余坐标为零；
+\item $f_1,\dots,f_{30}$：前三个坐标中恰有两个等于 $+1$、一个为零，后五个坐标中恰有两个等于 $+1$、三个为零。
+\end{itemize}
+显然
+\[
+e_i\cdot e_j\ge 2,\qquad f_k\cdot f_l\ge 1,\qquad e_i\cdot f_k\ge 2-1=1 .
+\]
+（以 $e_i\cdot f_k$ 为例：前三个坐标贡献 $2$，后五个坐标的贡献不小于 $-1$。）因此向量
+\[
+e_1,\dots,e_{10},\ -e_1,\dots,-e_{10},\ f_1,\dots,f_{30},\ -f_1,\dots,-f_{30}
+\]
+（共 $80$ 个）两两不正交。
+
+\textbf{（\emph{\rus{б}}）上界 $m(4)\le 140$ 的证明。}（此解法属于 \rus{В}.~阿鲁秋诺夫；\rus{В}.~瓦诺夫斯基提出了类似的解法。）对每个向量，考察它取零值的那些位置所成的集合。由于任意两个向量都不正交，任意两个向量的这两个集合不可能``互为对立''（即互为补集）\footnote{若向量 $u$ 的零位置集为 $S$、向量 $v$ 的零位置集为 $S$ 的补集，则 $u$ 与 $v$ 的支集互不相交，从而 $u\cdot v=0$，与假设矛盾。}。
+
+零值位置的分布共有 $\binom84=70$ 种。把这 $70$ 种按互补关系配成 $35$ 对，由上面的说明，每一对中至多有一类能被取到，故实际可用的类不超过 $35$ 个。于是，若与题目结论相反，存在 $141$ 个这样的两两不正交的向量，则由 $4\cdot 35=140<141$ 知，其中必有 $5$ 个向量具有相同的零位置。
+
+不妨设这些（非零）位置是 $1,2,3,4$，且 $(1,1,1,1,0,0,0,0)$ 是这五个向量之一。于是其余四个向量都属于 $\{\pm1\}^{4}$（指前四个坐标）。注意：
+\begin{itemize}
+\item 其余四个向量中至多有一个恰有四个坐标等于 $-1$（这样的向量只有一个）；
+\item 其余四个向量中\emph{没有}一个恰有两个坐标等于 $-1$（这样的向量与 $(1,1,1,1,0,0,0,0)$ 正交）；
+\item 其余四个向量中至多有一个恰有一个坐标等于 $-1$（两个不同的这类向量彼此正交）；
+\item 同理，其余四个向量中至多有一个恰有一个坐标等于 $1$。
+\end{itemize}
+于是其余的向量至多只有 $3$ 个，与需要 $4$ 个矛盾。证毕。
+
+\item 用 $z^{k}_1,\dots,z^{k}_n$ 记第 $k$ 个 $n$ 边形的顶点所对应的复数，并记
+\[
+\mathbf z^{k}:=(z^{k}_1,\dots,z^{k}_n)\in\C^{n}.
+\]
+选取平面上的复坐标（即取多边形的重心为原点），使得
+\[
+z^{k}_1+\cdots+z^{k}_n=0 .
+\]
+
+在第一个多边形的各边上所作的等腰三角形，其顶点是原多边形顶点的线性函数。因此 $\mathbf z^{2}=A_1\mathbf z^{1}$，其中 $A_1$ 是某个矩阵。同理 $\mathbf z^{3}=A_2\mathbf z^{2}$，$\mathbf z^{4}=A_3\mathbf z^{3}$，等等，其中 $A_2,A_3,\dots$ 是某些矩阵。注意下列三点：
+\begin{enumerate}
+\item 向量
+\[
+v_i=\bigl(1,\ e^{2\pi i/n},\ e^{4\pi i/n},\ \dots,\ e^{2(n-1)\pi i/n}\bigr),\qquad i=0,\dots,n-1,
+\]
+构成矩阵 $A_k$（对任意 $k$）的一组特征向量；
+\item 矩阵 $A_k$ 有一个特征值等于零；
+\item 与这个零特征值相对应的特征向量恰有一个，即 $v_{n-k}$。
+\end{enumerate}
+性质 2 表明，乘以矩阵 $A_k$ 给出了空间 $\C^{n}$ 到某个超平面上的投影；由性质 3 可知，这些超平面对于不同的 $k$ 是不同的。因此，乘以矩阵乘积
+\[
+A_{n-2}A_{n-3}\cdots A_2A_1
+\]
+给出了子空间 $z_1+\cdots+z_n=0$ 到（刻画正 $n$ 边形的）那个一维子空间上的投影。命题得证。
+
+\item 用 $T$ 记题设的映射。反设存在 $A\neq 0$ 使得 $T(A)=0$。此时存在一个退化的矩阵 $B$，使得 $A+B$ 非退化（请自行证明！）。于是下列等式链给出矛盾：
+\[
+0=\det B=\det T(B)=\det\bigl(T(B)+T(A)\bigr)=\det T(A+B)\neq 0 .
+\]
+
+\item 先看一维的情形。设连续函数 $f_1\colon\R\to[0,+\infty)$ 与常数 $C>0$ 满足：对任意单位区间 $K$ 与任意 $x\in K$ 都有
+\[
+f_1(x)\le C+C\int_{K}f_1(y)\dd y .
+\]
+取 $K=[x-1,x]$ 得
+\[
+f_1(x)\le C+C\int_{x-1}^{x}f_1(y)\dd y .
+\]
+回忆 Gronwall 不等式的如下形式：若 $u\ge 0$ 连续且对 $t\ge t_0$ 有
+\[
+u(t)\le A+B\int_{t_0}^{t}u(s)\dd s,
+\]
+则 $u(t)\le A e^{B(t-t_0)}$。
+
+（译注：原文献在此处留有编者批注``需给出 Gronwall 不等式的表述！！！''；中文版据上下文补足如上。）
+
+当 $x\ge 1/2$ 时，$[x-1,-\tfrac12]\subset[-\tfrac12,0]$，故
+\[
+f_1(x)\le\Bigl(C+C\int_{-1/2}^{0}f_1(y)\dd y\Bigr)e^{Cx}
+\le\Bigl(C+C\int_{-1/2}^{1/2}f_1(y)\dd y\Bigr)e^{Cx}.
+\]
+当 $x<-1/2$ 时有类似的估计，两者合起来给出
+\[
+f_1(x)\le\Bigl(C+C\int_{-1/2}^{1/2}f_1(y)\dd y\Bigr)e^{C|x|},
+\]
+因为当 $|x|\le 1/2$ 时该估计已由题设直接得到。
+
+现在设 $x\in\R^{2}$ 且 $\|x\|>1/2$。旋转坐标系，使 $x=(0,x_2)$（把 $\R^{2}$ 中的点写成 $(z,x_2)$ 的形式，$z\in\R$）；不妨设 $x_2>1/2$。引入函数
+\[
+\eta(t):=\int_{-1/2}^{1/2}f(z,t)\dd z .
+\]
+对单位正方形 $K=[-\tfrac12,\tfrac12]\times[t-1,t]$ 与其中的点 $(z,t)$ 应用题设不等式
+\[
+\frac{f(z,t)}{C}\le 1+\int_{K}f(y)\dd y ,
+\]
+再对 $z\in[-\tfrac12,\tfrac12]$ 积分，得到
+\[
+\frac{\eta(t)}{C}\le 1+\int_{[-\frac12,\frac12]\times[t-1,t]}f(y)\dd y
+=1+\int_{t-1}^{t}\eta(u)\dd u .
+\]
+（译注：原文献此处的表述旁留有作者批注``不通。怎样才是正确的？''；中文版据上下文作了如上整理。）由一维的情形，
+\[
+\frac{\eta(t)}{C}\le\Bigl(1+\int_{-1/2}^{1/2}\eta(s)\dd s\Bigr)e^{C|t|}
+=\Bigl(1+\int_{[-\frac12,\frac12]^{2}}f(x)\dd x\Bigr)e^{C|t|}.
+\]
+于是，对点 $(0,x_2)$ 与单位正方形 $[-\tfrac12,\tfrac12]\times[x_2-1,x_2]$ 应用题设不等式，
+\[
+\frac{f(0,x_2)}{C}
+\le 1+\int_{[-\frac12,\frac12]\times[x_2-1,x_2]}f(y)\dd y
+=1+\int_{x_2-1}^{x_2}\eta(t)\dd t
+\le 1+C+C e^{C|x_2|}\int_{[-\frac12,\frac12]^{2}}f(y)\dd y ,
+\]
+这就完成了证明。
+
+\textbf{另一种表述方式}（由竞赛参加者提出）基于如下引理（这里只写出 $C=1$ 时的表述）：对任意单位正方形 $K$，以及落在某个与 $K$ 有一条公共边的 $1\times\frac12$ 矩形内的任意点 $x$，都有
+\[
+f(x)\le 2+\max_{y\in K}f(y).
+\]
+
+\textbf{更一般的结论。}设 $f\colon\R^{d}\to[0,+\infty)$ 是局部有界的可测函数，且存在不依赖于 $K$ 的常数 $C_1,C_2$，使得对任意棱长为 $1$ 的立方体 $K$ 与任意 $x\in K$ 都有
+\[
+f(x)\le C_1+C_2\int_{K}f(y)\dd y .
+\]
+则
+\[
+f(x)\le M\exp\bigl(C_2\|x\|\bigr),
+\]
+其中
+\[
+M=C_1+C_1C_2+\max(C_2^{2},1)\sup_{A\in SO_d}\int_{A([-\frac12,\frac12]^{d})}f(y)\dd y .
+\]
+\end{enumerate}
+
+\paragraph*{附注}
+2009 年第 5 题在竞赛现场是以 $C=1$ 的特例给出的，要求证明的估计是 $f(x)\le M\bigl(1+\|x\|\bigr)$。
+% END 合订原文 chapters/p2_2009.tex
+
+\chapter{2010 年解答}
+
+% BEGIN 合订原文 chapters/p2_2010.tex Git blob d19fc7cde5d66a7d18b001c1ee0f53615881d4df
+\section*{2010 年解答与评注}
+
+\begin{enumerate}[label=\arabic*.]
+\item 令 $h(s):=g(s)-s$。由 $g'\le 1$ 知 $h'(s)\le 0$，故 $h$ 在 $[0,1]$ 上单调不增。
+
+由于 $g$ 把 $[0,1]$ 映到 $[0,1]$ 且连续，它至少有一个不动点。设 $a$ 是 $g$ 的最小不动点，$b$ 是最大不动点（$a\le b$）。由 $h(a)=h(b)=0$ 及 $h$ 单调不增知 $h\equiv 0$ 于 $[a,b]$，即
+\[
+g(s)=s\qquad (s\in[a,b]).
+\]
+若 $s\in[a,b]$，则
+\[
+g(f(s))=f(g(s))=f(s),
+\]
+即 $f(s)$ 也是 $g$ 的不动点，从而 $f(s)\in[a,b]$。于是 $f([a,b])\subseteq[a,b]$。由一维的 Brouwer 不动点定理（即介值定理），存在 $t\in[a,b]$ 使 $f(t)=t$；而 $t\in[a,b]$ 又给出 $g(t)=t$。证毕。
+
+\item 条件
+\[
+x\,(v_1,\dots,v_n)^{T}=0\in\R^{k}\qquad (x\in\R^{n}\ \text{为行向量})
+\]
+是以 $(v_1,\dots,v_n)^{T}$ 为系数矩阵的齐次线性方程组。取列向量 $w_1,\dots,w_n\in\R^{m}$，使得矩阵 $(w_1,\dots,w_n)$ 的各行张成该方程组的解空间。于是条件 (i) 与 (ii) 显然成立。
+
+（为验证 (ii)，注意``对任意 $i=1,\dots,n$ 有 $T(w_i)=u_i$''这一条件，等价于关于线性映射 $T$ 的 $l\times m$ 矩阵 $T'$ 的条件
+\[
+(u_1,\dots,u_n)=T'(w_1,\dots,w_n).
+\]
+由 $(w_1,\dots,w_n)$ 的各行的取法，矩阵 $(u_1,\dots,u_n)$ 的每一行都属于该解空间，故各列 $u_i$ 所满足的关系可由 $(w_1,\dots,w_n)$ 的列线性表出，从而这样的 $T'$ 存在。）
+
+\textbf{评注。}从方程组的系数矩阵过渡到它的某个基本解组的矩阵（即从向量组 $v_1,\dots,v_n$ 过渡到 $w_1,\dots,w_n$），文献中称为\emph{线性 Gale 变换}，参见 [OP]。
+
+\textbf{作者的原始表述。}设 $v_1,\dots,v_n$ 是向量空间 $V$ 中的元素。证明：存在向量空间 $W$ 及其元素 $w_1,\dots,w_n\in W$，使得
+\begin{enumerate}
+\item[\textup{(i)}] $v_1\otimes w_1+\cdots+v_n\otimes w_n=0$（在 $V\otimes W$ 中）；
+\item[\textup{(ii)}] 对任意向量空间 $U$ 及任意满足 $v_1\otimes u_1+\cdots+v_n\otimes u_n=0$（在 $V\otimes U$ 中）的元素 $u_1,\dots,u_n\in U$，存在线性映射 $\varphi\colon W\to U$ 使 $\varphi(w_i)=u_i$（$i=1,\dots,n$）。
+\end{enumerate}
+
+\textbf{作者的解法。}不妨设 $V=\langle v_1,\dots,v_n\rangle$。取以 $e_1,\dots,e_n$ 为基的线性空间 $W_1$，并把共轭空间 $V^{*}$ 嵌入其中：
+\[
+\imath\colon V^{*}\to W_1,\qquad l\mapsto l(v_1)e_1+\cdots+l(v_n)e_n .
+\]
+令 $W:=W_1/\imath(V^{*})$，$p\colon W_1\to W$ 为商映射，并置 $w_i:=p(e_i)$。
+
+为验证 (i)，只需注意：条件 $v_1\otimes w_1+\cdots+v_n\otimes w_n=0$ 在 $V\otimes W$ 中成立，等价于对任意 $l\in V^{*}$ 都有
+\[
+l(v_1)w_1+\cdots+l(v_n)w_n=0\quad\text{在 } W \text{ 中},
+\]
+而后者由 $w_i=p(e_i)$ 与 $\imath$ 的定义直接推出。
+
+为验证 (ii)，定义线性映射 $\psi\colon W_1\to U$ 使 $\psi(e_i)=u_i$。为说明 $\psi$ 可诱导出映射 $\varphi\colon W\to U$，只需证明 $\psi(\imath(V^{*}))=0$；而这正由 $v_1\otimes u_1+\cdots+v_n\otimes u_n=0$（在 $V\otimes U$ 中）推出。
+
+\item 由矩阵 $A$ 构造一个 $n$ 个顶点上的有向图：从顶点 $i$ 向顶点 $j$ 引一条箭头，当且仅当 $a_{ij}\neq 0$。只需证明该图中没有有向圈。
+
+对 $n$ 作归纳。设有向圈存在。由归纳假设（用于真子集 $I$ 上的子矩阵 $A_I$），任何有向圈的长度只能是 $n$。而该圈之外若还有箭头，就会产生长度更小的有向圈。因此该图恰是一个长度为 $n$ 的简单有向圈，于是 $\det A\neq 0$。但取 $I=\{1,\dots,n\}$ 时假设给出 $A^{n}=0$，从而 $(\det A)^{n}=0$，即 $\det A=0$。矛盾。
+
+\item \textbf{答案：}一条双曲线。它位于垂直于平面 $ABC$ 的平面内，该平面经过三面角 $SABC$ 的各面等距点的直线；双曲线的焦点是该平面内球面的切线与平面 $ABC$ 的交点。
+
+\textbf{解法。}先看本题的平面类比。设圆内切于角 $POQ$，并从 $P$、$Q$ 分别向该圆引切线（取不同于角两边的那一条）。若 $R$ 是这两条切线的交点，则不难看出
+\[
+|PR-QR|=|PO-QO|.
+\]
+因此当圆的半径变化时，点 $R$ 沿以 $P,Q$ 为焦点且经过 $O$ 的双曲线运动。
+
+回到原题。注意：平面 $ABC$ 关于内切球的\emph{极点}、三面角的顶点、以及那三个第二切平面的交点三点共线，并且该直线与平面 $ABC$ 的交点与这三点构成第四调和点。因此，如果极点的集合是一条圆锥曲线，那么交点的集合也是圆锥曲线。而所有极点都位于经过球心连线且垂直于平面 $ABC$ 的平面内。于是问题化归为前述的平面类比，从而得到上面的答案。还应注意，这个推理可推广到任意维数。
+
+\item \textbf{（\emph{\rus{а}}）答案：}任何奇数 $n$ 都不行。
+
+\textbf{解法。}把 $n$ 维立方体的顶点写成 $(a_1,\dots,a_n)$，$a_s\in\{0,1\}$。用 $e_i$ 记第 $i$ 个坐标上的单位向量，用 $\mathbf 0$ 记全零顶点。取如下 $\binom{n}{2}+1$ 个顶点：全零顶点 $\mathbf 0$，以及所有恰有两个坐标为 $1$ 的顶点 $e_i+e_j$（$i<j$）。
+
+注意下列三点：
+\begin{enumerate}
+\item 若两个权为 $2$ 的顶点相邻（即它们对应的二元子集恰有一个公共元素），则它们都与同一个权为 $1$ 的顶点 $e_i$ 相邻；而 $e_i$ 的 $n$ 个邻点颜色两两不同，故这两个顶点颜色不同。
+\item 因此，颜色相同的两个权为 $2$ 的顶点必不相邻，即它们对应的二元子集互不相交；而两两不交的二元子集最多有 $\lfloor n/2\rfloor$ 个，故每种颜色在权为 $2$ 的顶点中至多出现 $\lfloor n/2\rfloor$ 次。
+\item $e_i$ 的 $n$ 个邻点恰是 $\mathbf 0$ 与所有含 $i$ 的权为 $2$ 的顶点 $e_i+e_j$（$j\neq i$），它们的颜色两两不同，特别地 $c(\mathbf 0)$ 不出现在任何权为 $2$ 的顶点上。故 $c(\mathbf 0)$ 所在的颜色类在上述顶点集中只含 $\mathbf 0$ 一个元素。
+\end{enumerate}
+于是，每种颜色在所取的 $\binom{n}{2}+1$ 个顶点中至多出现 $\lfloor n/2\rfloor$ 次，故所需颜色数至少为
+\[
+\left\lceil\frac{\binom{n}{2}+1}{\lfloor n/2\rfloor}\right\rceil
+=\left\lceil n+\frac{2}{n-1}\right\rceil=n+1>n
+\]
+（这里用到 $n$ 为奇数时 $\lfloor n/2\rfloor=(n-1)/2$，且 $\binom{n}{2}+1=\frac{n(n-1)}{2}+1$）。矛盾。
+
+\textbf{（\emph{\rus{б}}）答案：}当且仅当 $n=2^{k}$。
+
+\textbf{必要性的证明。}每个顶点的 $n$ 个邻点颜色两两不同，故每个顶点恰有一个颜色为 $s$ 的邻点（$s=1,\dots,n$）。于是，对任意两种颜色 $p,q$：每个颜色为 $p$ 的顶点恰有一个颜色为 $q$ 的邻点，每个颜色为 $q$ 的顶点也恰有一个颜色为 $p$ 的邻点。连接颜色 $p$ 与颜色 $q$ 的棱，从 $p$ 侧数等于颜色 $p$ 的顶点数，从 $q$ 侧数等于颜色 $q$ 的顶点数，故两者相等。因此 $n$ 种颜色的顶点数全都相等，从而 $n\mid 2^{n}$，即 $n=2^{k}$。
+
+\textbf{$n=2^{k}$ 时染色方案的构造。}把颜色用 $\F_2^{k}$ 的元素（即长度为 $k$ 的 $0$--$1$ 串）编号，同时把 $n=2^{k}$ 个坐标也与这些串一一对应：第 $s$ 个坐标对应串 $\bar s$（$s=1,\dots,2^{k}$），例如取 $\bar s$ 为 $s-1$ 的二进制表示。把顶点
+\[
+(a_1,a_2,\dots,a_n),\qquad a_s\in\{0,1\},
+\]
+染成颜色
+\[
+a_1\bar 1\ \oplus\ a_2\bar 2\ \oplus\ \cdots\ \oplus\ a_n\bar n ,
+\]
+其中 $\oplus$ 表示按位模 $2$ 相加（实际上只对那些 $a_s=1$ 的 $\bar s$ 求和）。
+
+验证如下。设顶点 $(a_1,\dots,a_n)$ 的第 $i$ 个邻点为 $(\dots,a_i\oplus 1,\dots)$，其颜色等于原顶点颜色再 $\oplus\,\bar i$。当 $i$ 取遍 $1,\dots,n=2^{k}$ 时，$\bar i$ 取遍 $\F_2^{k}$ 的全部 $2^{k}$ 个元素，故这 $n$ 个邻点的颜色两两不同。于是所构造的染色满足题目要求。
+\end{enumerate}
+% END 合订原文 chapters/p2_2010.tex
+
+\chapter{2011 年解答}
+
+% BEGIN 合订原文 chapters/p2_2011.tex Git blob 50c036c107f496e2fa24e1616ad4187132c71194
+\section*{2011 年解答与评注}
+
+\begin{enumerate}[label=\arabic*.]
+\item 任意固定 $y\in(0,1)$。对任意 $x\in(0,y)$ 有
+\[
+f(x)\le\Bigl(1+\frac{x}{y}\Bigr)f(y)\le 2f(y),
+\]
+故 $f$ 在 $(0,y)$ 上有界。
+
+若 $f(x)$ 当 $x\to 0$ 时没有极限，则存在趋于零的数列 $\{a_k\}$ 与 $\{b_k\}$，使得两个极限都存在但不相等：
+\[
+a:=\lim_{k\to\infty}f(a_k)\ \neq\ \lim_{k\to\infty}f(b_k)=:b .
+\]
+任意固定 $n$。对任意 $k$ 有
+\[
+f(a_k)\le\Bigl(1+\frac{a_k}{b_n}\Bigr)f(b_n).
+\]
+令 $k\to\infty$（此时 $a_k\to 0$），得 $a\le f(b_n)$；再令 $n\to\infty$（此时 $b_n\to 0$），得 $a\le b$。同理可得 $b\le a$。于是 $a=b$，与假设矛盾。故极限存在（且有限）。
+
+\item 只需对树证明该结论。对树的情形可用归纳法证明：每次去掉一个悬挂顶点（即度数为 $1$ 的顶点）。另一种解法见 [G2]。
+
+\item \textbf{第一种解法。}若 $h$ 在 $[1,R]$ 上连续可微且严格递增，则作代换 $t=h^{-1}(s)$ 并分部积分得
+\[
+\int_{1}^{R}\frac{1}{h^{-1}(s)}\dd s
+=\int_{1}^{h^{-1}(R)}\frac{h'(t)}{t}\dd t
+=\int_{1}^{h^{-1}(R)}\frac{h(t)}{t^{2}}\dd t-1+\frac{R}{h^{-1}(R)}
+\]
+（这里用到 $h(1)=1$ 与 $h\bigl(h^{-1}(R)\bigr)=R$）。
+
+该等式在去掉连续可微的假设后仍然成立：可取光滑的严格递增函数
+\[
+h_n(t)=\int_{0}^{1}h\Bigl(t+\frac{s}{n}\Bigr)\varrho(s)\dd s ,
+\]
+其中 $\varrho$ 是支集含于 $[0,1]$、积分为 $1$ 的光滑函数，并且当 $t>T$ 时令 $h(t)=h(T)$。这些函数在 $[1,R]$ 上一致收敛于 $h$，且严格递增；并且当 $s\in(0,T]$ 时 $h_n^{-1}(s)\to h^{-1}(s)$（对固定的 $s\in(0,T]$，$h_n^{-1}(s)$ 在 $n$ 充分大时有定义）。事实上，若 $h_{n_k}^{-1}(s)\to y$，则
+\[
+s=h_{n_k}\bigl(h_{n_k}^{-1}(s)\bigr)\to h(y),
+\]
+即 $y=h^{-1}(s)$。于是上述等式在本题的条件下成立。
+
+若积分 $\int h(t)t^{-2}\dd t$ 有限，则存在数列 $t_n\to\infty$ 使 $h(t_n)/t_n\to 0$。令 $R_n:=h(t_n)\to\infty$，则
+\[
+\frac{R_n}{h^{-1}(R_n)}=\frac{h(t_n)}{t_n}\to 0 ,
+\]
+由此即得所要证的等式。若积分 $\int 1/h^{-1}(s)\dd s$ 有限，同理可证。
+
+\textbf{第二种解法。}设 $f(s):=1/h^{-1}(s)$ 的积分有限。$f$ 在 $[1,+\infty)$ 上的积分等于其图像下方的面积。由 Fubini 定理，它等于
+\[
+\int_{0}^{1}\bigl|P_t\bigr|\dd t,\qquad
+P_t:=\{u\ge 1:\ f(u)\ge t\}=[1,\,h(t^{-1})]
+\]
+（因为 $f(1)=1$ 且当 $u\to\infty$ 时 $f(u)\to 0$）。集合 $P_t$ 的长度为 $h(t^{-1})-1$。于是
+\[
+\int_{1}^{\infty}f(u)\dd u=\int_{0}^{1}\bigl(h(t^{-1})-1\bigr)\dd t
+=\int_{0}^{1}h(t^{-1})\dd t-1 .
+\]
+最后作代换 $u=t^{-1}$：
+\[
+\int_{0}^{1}h(t^{-1})\dd t=\int_{1}^{\infty}h(u)u^{-2}\dd u .
+\]
+两式合并即得
+\[
+\int_{1}^{\infty}\frac{h(t)}{t^{2}}\dd t=1+\int_{1}^{\infty}\frac{1}{h^{-1}(s)}\dd s .
+\]
+积分 $\int h(t)t^{-2}\dd t$ 有限的情形可类似处理。
+
+（译注：原文献中 $P_t$ 的定义写作 $\{u\ge 1:\ f(u)\le t\}$，与随后的 $P_t=[1,h(t^{-1})]$ 及长度 $h(t^{-1})-1$ 不符；中文版据上下文改为 $f(u)\ge t$。）
+
+\item 设 $O$ 为外球 $\Sigma$ 的球心，$O_1,O_2$ 为两个内球的球心，$M_1,M_2$ 为相切的点（$M_i$ 在以 $O_i$ 为心的球面上，$i=1,2$）。由题设，两个内球的公共点 $M,N,A$ 所在的平面垂直于线段 $OA$，因而直线 $O_1O_2$ 平行于 $OA$。
+
+用过 $O,O_1,O_2$ 的平面作截面。该平面含有切点 $M_1,M_2$ 以及点 $A$，截面给出两个以 $O_1,O_2$ 为心的圆，它们交于点 $A$，并分别与以 $O$ 为心的圆内切于点 $M_1,M_2$。需要证明：外圆半径 $R$ 等于两个内圆半径之和 $R_1+R_2$。
+
+记 $f(X):=XO_1-XO_2$。设 $B$ 是两个内圆的另一个交点。在直线 $OA$ 上取点 $C$，使 $O_1O_2AC$ 成为等腰梯形。此时 $O_1BO_2C$ 是平行四边形，故
+\[
+CO_1=R_2,\qquad CO_2=R_1,\qquad f(C)=CO_1-CO_2=R_2-R_1 .
+\]
+另一方面，由两圆内切知 $OO_1+R_1=OO_2+R_2=R$，故
+\[
+f(O)=OO_1-OO_2=(R-R_1)-(R-R_2)=R_2-R_1 .
+\]
+函数 $f(X)$ 在直线 $OA$ 上严格单调，所以方程 $f(X)=R_2-R_1$ 在直线 $OA$ 上至多有一个解。由 $f(C)=f(O)=R_2-R_1$ 得 $C=O$，于是 $OO_1=CO_1=R_2$，从而
+\[
+R=OO_1+R_1=R_2+R_1 .
+\]
+
+\textbf{评注。}截面中大圆的圆心，就是两个小圆所谓的``双值点''（\rus{см}.\ [P]）。这一点有许多有趣的性质（仅在国际数学奥林匹克中，以这种或那种方式涉及该点的题目就至少出现过三次）。
+
+\item \textbf{第一种解法。}由于 $H$ 正定，存在正定矩阵 $D$ 使 $H=D^{2}$。记 $W:=(A-A^{T})/2$，则
+\[
+A=H+W=D\bigl(I+D^{-1}WD^{-1}\bigr)D .
+\]
+由于 $W$ 反对称，矩阵 $C:=D^{-1}WD^{-1}$ 也反对称。于是本题结论可由下述引理推出。
+
+\emph{引理。}若实矩阵 $C$ 反对称，则 $\det(E+C)\ge 1$，其中 $E$ 为单位矩阵。
+
+\emph{引理的证明。}矩阵 $C$ 的特征值可分成形如 $(it,-it)$ 的对子，其中 $t$ 为实数。对每一个这样的 $t$ 有
+\[
+(1+it)(1-it)=1+t^{2}\ge 1 .
+\]
+对所有 $t$（计重数）求积即得结论。$\square$
+
+于是
+\[
+\det A=\det(D)^{2}\det(I+C)\ \ge\ \det(D)^{2}=\det D^{2}=\det H .
+\]
+
+\textbf{第二种解法。}把 $A$ 与 $H$ 看作二次型 $A$ 与 $H$ 的矩阵。由于 $H$ 正定，存在一组基使二次型 $H$ 的矩阵为单位矩阵 $E$，即 $E=C^{T}HC$（$C$ 非退化）。二次型 $A$ 在这组基下的矩阵为 $B=C^{T}AC$。由
+\[
+\det H=(\det C)^{-2},\qquad \det A=\det B\,(\det C)^{-2}
+\]
+知，只需证明 $\det B\ge 1$。
+
+由 $H=\dfrac{A+A^{T}}{2}$ 得 $E=\dfrac{B+B^{T}}{2}$。因此 $B=E+B'$，其中 $B'=(B-B^{T})/2$ 为反对称矩阵。反对称矩阵的特征值都是纯虚数，故 $B$ 的特征值形如 $1+ti$，且非实的特征值成共轭对 $1\pm ti$ 出现，其乘积为 $1+t^{2}>1$。于是 $\det B$ 等于其全部特征值之积，其中每个因子或等于 $1$，或出自乘积大于 $1$ 的一对，故 $\det B\ge 1$。
+
+\textbf{第三种解法的概要}（许多学生的答卷中都出现过这一思路）。把 $H$ 化为对角形，于是 $A$ 表为 $H$ 与一个反对称矩阵之和。再把 $\det A$ 按置换（广义对角线）展开求和，把不动点集合相同的置换归为一组。此时 $H$ 相应对角元素的乘积还要乘上反对称矩阵的一个主子式，而该主子式非负；对于恒等置换，这一项恰好等于 $\det H$。
+
+\textbf{第四种解法的概要。}对半正定矩阵 $H$ 作归纳。把 $H$ 化为对角形。此时 $\det A$ 与 $\det H$ 都线性地依赖于对角元素 $a_{11}$，而 $\det A$ 中的系数由归纳假设不小于 $\det H$ 中的系数。故只需对 $a_{11}=0$ 证明。同理，只需考察 $A$ 的所有对角元素都等于零的情形。此时因 $H$ 为对角形，必有 $H=0$，而 $A$ 反对称。反对称矩阵的行列式非负，这由其标准形立即可见。
+\end{enumerate}
+% END 合订原文 chapters/p2_2011.tex
+
+\chapter{数学对抗赛解答}
+
+% BEGIN 合订原文 chapters/p2_matboy.tex Git blob 56758fdef7cf3aaa2fa1a52061324a4f0716a396
+\section*{数学对抗赛解答与评注}
+
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{答案：}当且仅当 $NK$ 为偶数。证明见 [G1, G2]。
+
+\item \textbf{答案：}存在。
+
+定义函数
+\[
+g(x)=\sum_{n=0}^{\infty}2^{-n}(x-r_n)^{1/3},
+\]
+其中 $\{r_n\}$ 是 $[0,1]$ 中全部有理数的某个枚举。该函数连续且严格递增。所求的函数 $f$ 就取为 $g$ 的反函数（允许对定义域作一个变换）。
+
+证明思路如下。首先验证：$g$ 在形式导数级数收敛的那些点处有有限导数，而在其余各点（特别地，在所有的 $r_n$ 处）导数为无穷大。然后验证：$f$ 可微（且导数有限），并且对任意 $n$ 都有 $f'(g(r_n))=0$。由于 $\{g(r_n)\}$ 在 $[0,1]$ 中处处稠密，这样的 $f$ 即为所求。
+
+\item 设 $P$ 是两个切点之一。本解法的要点是：四边形 $OF_1PF_2$ 是圆内接四边形；由此再借助三角形相似便可得到所需的等式。
+
+先证共圆。直线 $PO$ 是角 $F_1PF_2$ 的平分线。由此并注意到 $OF_1=OF_2$，且点 $F_1,F_2$ 关于 $PO$ 并不对称，可知四边形 $OF_1PF_2$ 内接于圆，即
+\[
+\angle OF_1F_2=\angle OPF_2=\angle F_1PO .
+\]
+于是三角形 $OF_1P$ 与三角形 $OKF_1$ 相似，其中 $K$ 是直线 $OP$ 与 $F_1F_2$ 的交点。同理，三角形 $OF_2P$ 与三角形 $OKF_2$ 相似。因此
+\[
+\frac{OF_1}{r}=\frac{OF_1}{OP}
+=\frac{F_1K}{F_1P}=\frac{F_2K}{F_2P}
+=\frac{F_1F_2}{F_1P+F_2P}.
+\]
+而最后的比值 $\dfrac{F_1F_2}{F_1P+F_2P}$ 正是椭圆的离心率（因 $F_1P+F_2P=2a$，$F_1F_2=2c$，$e=c/a$）。
+
+\item 先给出本题条件的几何解释。取 Descartes 直角坐标系，把所有向量都从原点画出，记 $a_p:=(x_p,y_p)$。于是
+\[
+\Delta_{p,q}=x_py_q-x_qy_p
+\]
+就是以向量 $a_p$ 与 $a_q$ 为边的平行四边形的\emph{定向面积}。已知 $\sum_{i=1}^{2r+1}a_i=0$，且各向量的方向按逆时针排列；若过非零向量 $a_i$ 作直线，则向量 $a_{i+1},\dots,a_{i+r}$ 都在该直线的一侧，而向量 $a_{i-1},\dots,a_{i-r}$ 都在另一侧（这恰好就是 $\Delta_{i,j}\ge 0$ 在 $j=i+1,\dots,i+r$ 时的条件）。还要指出：不等式两边都是若干个非负面积 $\Delta_{p,q}$ 之和，而定向面积 $S(u,v)$ 作为向量对的函数是双线性且反对称的。
+
+下面对 $r$ 作归纳。归纳基础 $r=1$：此时共有三个向量，结论可直接验证。
+
+设 $r>1$。有三种可能：
+\begin{enumerate}
+\item 所给向量中有一个零向量 $a_{i_0}=0$，且 $i_0\neq 2r+1$。此时删去这个向量，并把向量 $a_{i_0+r}$ 与 $a_{i_0-r}$ 换成它们的和。所得的一组向量共有 $2r-1$ 个，且仍满足题设条件。此时不等式左端不变（因为向量对 $a_{i_0+r}$ 与 $a_{i_0-r}$ 不被任何以 $a_i$（$i\neq i_0$）为方向的直线分开）；右端不增（因为其中形如 $\Delta_{i_0+r,\,i_0+r+1}$ 的项消失了，而所有含 $a_{i_0+r}$ 或 $a_{i_0-r}$ 的其余项，借助定向面积的双线性可以合并起来）。
+\item 存在 $i_0\neq r+1,\,2r+1$，使得向量 $a_{i_0}$ 与 $a_{i_0+r}$ 方向相反。此时把这两个向量之一换成它们的和，另一个（记作 $x$）换成零向量；同样地，向量个数降为 $2r-1$，且题设条件全部满足。此时不等式左端减少 $3\bigl|S(x,\ a_{i_0}+a_{i_0+1}+\cdots+a_{i_0+r})\bigr|$，右端减少 $4\bigl|S(x,\ a_{i_0}+a_{i_0+1}+\cdots+a_{i_0+r})\bigr|$，即右端与左端之差没有增大；于是归结到情形 (1)。
+\item 对任意 $i,j\neq 2r+1$，向量 $a_i$ 与 $a_j$ 线性无关。此时让向量 $a_{2r}$ 的端点沿向量 $a_r$ 的方向移动，同时相应地减小向量 $a_r$，以保持所有向量之和为零；这一直进行到``两两线性无关''的条件被破坏为止。该条件被破坏只有两种可能：或者向量 $a_r$ 变成零向量（情形 (1)），或者向量 $a_{2r}$ 变得与向量 $a_{r-1}$ 方向相反（情形 (2)）。所以只需证明：在上述移动过程中，右端与左端之差不会增大。设这两个向量各改变了向量 $y$，则左端减少 $3\bigl|S(y,\ a_r+a_{r+1}+\cdots+a_{2r})\bigr|$，右端减少 $4\bigl|S(y,\ a_r+a_{r+1}+\cdots+a_{2r})\bigr|$，故所需的差确实没有增大。
+\end{enumerate}
+归纳得证。
+
+\textbf{评注。}两边之和的比值不仅不小于 $3$，而且不大于 $4$。常数 $3$ 是最佳（极值）的，而 $4$ 不是。这道题源于 Fano 簇上例外向量丛的一个问题。
+
+\item \textbf{答案：}存在。例如可取
+\[
+P(x)=\frac{(10x-1)^{5}+1}{10}
+=10^{4}x^{5}-5000x^{4}+1000x^{3}-100x^{2}+5x .
+\]
+容易验证该多项式满足要求。
+
+\textbf{评注（怎样想到这个解）。}把 $P$ 写成 $P=Q/10$ 的形式，其中 $Q$ 满足 $|Q(x)-1|<0.001$，且 $Q$ 的各项系数都能被 $10$ 整除。再把 $Q$ 取成 $Q(x)=(10x-1)^{n}$ 的形式，其中 $n$ 为奇数。此时关于 $x$ 的条件可写成 $|10x-1|<0.2$。因此只需取 $n$ 使 $(0.2)^{n}<0.001$，例如 $n=5$。
+
+\item 设 $M$ 为给定的多边形，面积为 $S_M$；$A_1A_2A_3$ 为给定的三角形，面积为 $S$。
+
+由题设可知，三角形的每个顶点都落在 $M$ 的内部。（事实上，若某个顶点 $A_1$ 落在多边形外部，则由多边形的凸性，直线 $A_1A_2$ 与 $A_1A_3$ 把它分成三部分；按题设，其中两个``边上''的部分面积都等于多边形面积的一半，于是``中间''那部分的面积为零，矛盾。）
+
+对 $i=1,2,3$，用 $S_i$ 记多边形与三角形在顶点 $A_i$ 处的对顶角相交所得的面积，用 $q_i$ 记多边形 $M$ 与下述无界图形相交所得的面积：该图形由三角形中 $A_i$ 所对的那条边以及另外两条边的延长线围成。由于直线 $A_1A_2$ 与 $A_1A_3$ 都把多边形 $M$ 的面积平分，故
+\[
+S_i=S+q_i\ \ge\ S .
+\]
+于是
+\[
+S_M\ \ge\ S+S_1+S_2+S_3\ \ge\ 4S ,
+\]
+即三角形的面积不超过多边形面积的四分之一。
+
+\textbf{评注。}常数 $1/4$ 并非最佳。本题的结论对非凸图形不成立——上面的解法需要凸性，以保证三角形落在图形内部；对非凸图形，三角形甚至可能与图形完全不相交。下面是由 \rus{В}.~普罗塔索夫构造的一个反例，说明第 6 题对非凸图形的类似命题不成立。
+
+取正七边形 $A_1\dots A_7$，去掉边 $A_1A_7$ 后得到一条六节折线。直线 $A_1A_4$、$A_2A_5$ 与 $A_4A_7$ 中的每一条都把这条折线的周长平分。把该折线的每一节都换成宽度为 $h>0$ 的窄长方形条，得到一个非凸的 $14$ 边形 $M$（即一条``有厚度的''六节折线）。当 $h\to 0$ 时，$14$ 边形 $M$ 的面积趋于零，而上述三条直线各自分割 $M$ 面积所得的两个比值都趋于 $1/2$。因此把这三条直线作一个足够小的平行移动后，它们就能恰好把 $M$ 的面积平分；而在这个移动过程中，由这三条直线所围成的三角形的面积 $S$ 变化很小。于是当 $h$ 充分小时，这个面积将大于 $14$ 边形 $M$ 的面积。
+
+\item 参见 [BKS]。
+
+\item 原作者不知道这道题的解法。可对照 [R]。
+\end{enumerate}
+% END 合订原文 chapters/p2_matboy.tex
+
+\chapter*{参考文献}
+\markboth{参考文献}{参考文献}
+
+\sloppy
+\begin{description}
+\item[\lbrack ABZPRS\rbrack] \rus{И. В. Аржанцев, В. И. Богачев, А. А. Заславский, В. Ю. Протасов, А. М. Райгородский, А. Б. Скопенков}，
+\emph{\rus{Студенческие олимпиады мехмата МГУ}}（莫斯科国立大学力学数学系的大学生奥林匹克），
+《\rus{Математическое Просвещение}》，2010，225--234。
+
+\item[\lbrack BKS\rbrack] \rus{В. Брагин, А. Клячко, А. Скопенков}，\emph{\rus{Когда любая группа из $n$ элементов циклическая?}}
+（何时每个 $n$ 元群都是循环的？），\texttt{http://arxiv.org/abs/1108.5406}
+
+\item[\lbrack BRST\rbrack] \rus{В.\,И. Богачев, А.\,М. Райгородский, А.\,В. Скопенков, Н.\,А. Толмачев}，
+\emph{\rus{Студенческие олимпиады и межкафедральный семинар на мехмате Московского государственного университета}}
+（莫斯科国立大学力学数学系的大学生奥林匹克与跨教研室讨论班），
+《\rus{Математическое Просвещение}》，12 (2008)，205--222。\\
+\texttt{http://dfgm.math.msu.su/files/skopenkov/stolymp.pdf}
+
+\item[\lbrack G1\rbrack] \rus{И. Григорьев}，关于两个轮换生成置换群的问题（手稿）。
+
+\item[\lbrack G2\rbrack] \rus{А. Гарбер}，图论与置换群（讲义）。
+
+\item[\lbrack OP\rbrack] T.~Oda, H.\,S.~Park, \emph{Linear Gale transforms and Gel'fand--Kapranov--Zelevinskij decompositions}，
+Tohoku Math.\ J.\ (2) 43 (1991), no.~3, 375--399.
+
+\item[\lbrack P\rbrack] \rus{В.\,Ю. Протасов}，\emph{\rus{О двух велосипедных и вишневой косточке}}（关于两辆自行车与一颗樱桃核），
+《\rus{Квант}》，2008，第 3 期，41--45。
+
+\item[\lbrack R\rbrack] A.~Rukhovich, \emph{On intersection of two embedded spheres in 3-space}，
+\texttt{http://arxiv.org/abs/1012.0925}
+
+\item[\lbrack Z\rbrack] \rus{А.\,А. Заславский}，\emph{\rus{Свойства и признаки окружности}}（圆周的性质与判定），
+《\rus{Квант}》，2001 年第 6 期。
+\end{description}
+% END 合订原文 chapters/part2.tex
+
+% ==== 第三部分 莫斯科大学分析奥林匹克试题 ====
+% BEGIN 合订原文 chapters/part_analysis.tex Git blob db0be780c5bda206bb52d2e45bb9fa467f1dcb90
+\part{莫斯科大学分析奥林匹克试题}
+
+\chapter{函授阶段（2007--2010）}
+
+函数论与泛函分析教研室（ТФФА）自 2007 年起与数学分析教研室联合举办面向一、二年级学生的\emph{分析奥林匹克}。2007--2010 年为函授形式（题目在网上公布、书面提交解答），2011 年起改为现场笔试，通常在三月举行。优胜者获颁证书与近现代分析方面的图书，并可提前通过数学分析与实分析的考试。
+
+% BEGIN 合订原文 chapters/analysis_a.tex Git blob 348c8de448cea2d43715b9a57ea97891de4f037f
+\section*{2007 年}
+
+\begin{enumerate}[label=\arabic*.]
+\item 描述所有满足下述条件的函数 $f\colon\R\to\R$：对任意 $x,y\in\R$ 都有
+\[
+f(x)\ \ge\ f(y)\cos(x-y).
+\]
+
+\item 是否存在正数的无穷序列 $a_1\ge a_2\ge\dots$，$b_1\ge b_2\ge\dots$，使得
+\[
+\sum_{n}a_n=\infty,\qquad \sum_{n}b_n=\infty,\qquad \sum_{n}\min\{a_n,b_n\}<\infty\ ?
+\]
+
+\item 对每个 $\theta\in[0,1]$ 与 $n\in\N$，描述所有满足下述等式的 $n$ 次可微函数 $f\colon\R\to\R$：
+对任意的点 $x$ 与 $x_0$ 都有
+\[
+f(x)=\sum_{k=0}^{n-1}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^{k}
++\frac{f^{(n)}\bigl(x_0+\theta(x-x_0)\bigr)}{n!}(x-x_0)^{n}.
+\]
+
+\item 证明：二次方程 $x^{2}+px+q=0$ 的解 $x(p,q)$ 即使\emph{局部地}也不能表示成
+\[
+x(p,q)=f\bigl(g(p)+h(q)\bigr)
+\]
+的形式，其中 $f,g,h$ 是定义在整个实直线上且无穷次可微的函数。
+
+\item 是否存在在 $[0,1]$ 上连续、不等于常数、并且把它的每一个值都取到连续统多次的函数？
+
+\item 是否存在无穷次可微的函数 $f\colon\R\to\R$，使得对每个自然数 $n$ 都有
+\[
+f^{(n)}(0)=0,\qquad f^{(n)}(x)>0\ (x\neq 0)\ ?
+\]
+
+\item 设可测集 $E_n\subset[0,1]$ 满足 $\mu(E_n)\ge\delta>0$（$n=1,2,\dots$）。证明：
+若对某个序列 $a_n\ge 0$，级数
+\[
+\sum_{n=1}^{\infty}a_n I_{E_n}(x)
+\]
+在 $[0,1]$ 上几乎处处收敛（这里 $I_{E_n}$ 表示集合 $E_n$ 的示性函数），则级数 $\sum a_n$ 收敛。
+
+\item 称二维球面 $S^{2}$ 上的集合 $A$ 是\emph{通用的}，如果对任意有限集 $E\subset S^{2}$ 都存在
+球面的一个旋转 $\alpha$ 使 $\alpha(E)\subset A$。是否存在测度为零的通用集合？
+
+\item 设 $P(z)=z^{n}+a_{n-1}z^{n-1}+\cdots+a_0$ 是复变量 $z$ 的多项式。证明：它的双纽线
+\[
+L=\{z:\ |P(z)|=1\}
+\]
+的长度
+
+（\emph{а}）不超过 $4\pi n^{2}$；\qquad（\emph{б}）${}^{*}$ 不超过 $4\pi n$。
+
+（\emph{в}）${}^{**}$ 求出这类多项式的双纽线长度最大值的精确值。
+\end{enumerate}
+
+\section*{2008 年}
+
+\begin{enumerate}[label=\arabic*.]
+\item（\rus{В.\,Г}.~乌沙科夫）求数 $\sin\bigl(10^{-n}\bigr)$ 的十进制表示中小数点后第 $(5n+2)$ 位数字。
+
+\item（\rus{И.\,А}.~舍伊帕克）
+\begin{enumerate}
+\item[\textup{(\rus{а})}] 计算积分
+\[
+\int_{0}^{1}K^{2}(x)\dd x ,
+\]
+其中 $K(x)$ 是 Cantor``阶梯''函数。
+
+\item[\textup{(\rus{б})}] 证明：所有积分
+\[
+\int_{0}^{1}K^{n}(x)\dd x,\qquad n=1,2,\dots,
+\]
+都是有理数。
+\end{enumerate}
+
+\item（\rus{А.\,Ю}.~波波夫）给定 $n\in\N$，$f\in C^{n}[0,1]$，$x_0\in[0,1]$，$f(x_0)=0$。
+证明：对函数
+\[
+f_0(x)=\frac{f(x)}{x-x_0}
+\]
+以及任意 $k=1,2,\dots,n$ 都有
+\[
+\bigl\|f_0^{(k-1)}\bigr\|\ \le\ \frac{\bigl\|f^{(k)}\bigr\|}{k},
+\qquad\text{其中 } \|\varphi\|=\max\{|\varphi(x)|:\ x\in[0,1]\}.
+\]
+
+\item（\rus{П.\,А}.~鲍罗金）举出一个可测函数 $f\colon\R\to\R$ 的例子，它在任意一个区间上都取到所有实数值。
+
+\item（\rus{В.\,К}.~别洛沙普卡）是否存在幂级数
+\[
+\sum a_{nm}x^{n}y^{m},
+\]
+它在集合
+\[
+\{(x,y)\in\R^{2}:\ x^{2}+y^{2}\le 4,\ |xy|\le 1\}
+\]
+上绝对收敛，而在该集合之外绝对发散？
+
+\item（\rus{В.\,В}.~加拉坚科）设 $A$ 是平面上 Lebesgue 平面测度为正的集合。证明：存在一个顶点全部落在 $A$ 中的正 $2008$ 边形。
+
+\item（\rus{Т.\,П}.~卢卡申科）证明：对任意自然数 $n$，数
+\[
+4^{n}\prod_{k=1}^{n}\sin^{2}\frac{\pi k}{2n+1}
+\]
+是整数，并求出这个整数。
+
+\item（\rus{В.\,И}.~博加切夫）函数 $f\colon\R\to\R$ 在整个数轴上取正值且无穷次可微。
+已知函数 $f,f',f'',f'''$ 在 $\R$ 上（广义意义下）Riemann 绝对可积。证明：函数
+\[
+\frac{(f')^{2}}{f}
+\]
+在 $\R$ 上可积。
+
+\item（\rus{О.\,Н}.~科苏欣）实数 $a_0,a_1,\dots,a_n$ 使得对任意 $x\in[-1,1]$ 都有
+\[
+\bigl|a_nx^{n}+\cdots+a_1x+a_0\bigr|\le 1 .
+\]
+证明：此时对任意 $x\in[-1,1]$ 也都有
+\[
+\bigl|a_0x^{n}+a_1x^{n-1}+\cdots+a_n\bigr|\le 2^{\,n-1}.
+\]
+\end{enumerate}
+
+\section*{2009 年}
+
+\begin{enumerate}[label=\arabic*.]
+\item（\rus{П.\,А}.~鲍罗金）实系数多项式 $P(x)$ 对每个 $x\in\R$ 都满足
+\[
+P(x)\ \ge\ \frac{P'(x)}{1000}.
+\]
+这个多项式最多能有多少个实零点？
+
+\item（\rus{Т.\,П}.~卢卡申科）对每个 $\theta\in[0,1]$ 与 $n\in\N$，描述所有满足下述等式的
+$n$ 次可微函数 $f\colon\R\to\R$：对任意的点 $x$ 与 $x_0$ 都有
+\[
+f(x)=\sum_{k=0}^{n-1}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^{k}
++\frac{f^{(n)}\bigl(x_0+\theta(x-x_0)\bigr)}{(n-1)!}\,(x-x_0)\bigl(x_0+\theta(x-x_0)\bigr)^{n-1}.
+\]
+
+\item（\rus{В.\,В}.~加拉坚科）求使得级数
+\[
+\sum_{n=1}^{\infty}\frac{x^{\alpha}\sin nx}{n}
+\]
+在 $x\in(0,1)$ 上一致收敛的那些参数 $\alpha$ 所成集合的下确界。
+
+\item（\rus{В.\,В}.~雷日科夫）在一个带有有限测度 $\mu$ 的空间中，给定 $2009$ 个子集的序列
+$A_j^{r}$，$r=1,\dots,2009$，$j=1,2,\dots$。对每个 $r$ 与 $j$ 都有
+\[
+\mu\bigl(A_j^{r}\bigr)=\frac{1}{\sqrt[2009]{j}}.
+\]
+证明：存在两个不同的下标 $j$ 与 $k$，使得对任意 $r=1,\dots,2009$ 都有
+\[
+\mu\bigl(A_j^{r}\cap A_k^{r}\bigr)>0 .
+\]
+
+\item（\rus{В.\,И}.~博加切夫）级数
+\[
+\sum_{n=1}^{\infty}\frac{1}{\sqrt n}\sin\sqrt n
+\]
+是否收敛？
+
+\item（\rus{П.\,А}.~鲍罗金）是否存在函数 $f,g,h\in C[0,1]$，使得对任意数 $\alpha,\beta,\gamma$ 都有
+\[
+\bigl\|\alpha f+\beta g+\gamma h\bigr\|=\sqrt{\alpha^{2}+\beta^{2}+\gamma^{2}}\ ?
+\]
+（这里 $\|f\|=\max\{|f(x)|:\ x\in[0,1]\}$。）
+
+\item（\rus{И.\,А}.~舍伊帕克）计算和式
+\[
+\sum_{n=1}^{\infty}\left(\frac1n\sum_{m=1}^{n}\frac1m\right)^{2}.
+\]
+
+\item（\rus{П.\,А}.~鲍罗金）在带一致度量的空间 $C[0,1]$ 中，是否存在一个非空闭集 $M$，
+使得对任意函数 $f\in C[0,1]\setminus M$，在 $M$ 中都不存在与 $f$ 最接近（即距离最小）的函数？
+
+\item（\rus{В.\,И}.~博加切夫）是否对任意 Lebesgue 可测函数 $f\colon[0,1]\to\R$，
+都能找到一个 Borel 可测函数 $g\colon[0,1]\to\R$，使得对任意 $x\in[0,1]$ 都有 $f(x)\le g(x)$？
+\end{enumerate}
+
+\section*{2010 年}
+
+\begin{enumerate}[label=\arabic*.]
+\item（\rus{В.\,К}.~别洛沙普卡）设 $\alpha>0$，$\beta>0$，$x,y\in(\alpha,\beta)$，
+$z=x^{\,y^{x}}$。证明：不存在非常数的无穷次可微函数 $a,b,c$ 使得
+\[
+c(z)\equiv a(x)+b(y).
+\]
+
+\item（\rus{А.\,М}.~斯捷平）对函数 $f(x)=x-x^{\alpha}$（$\alpha>1$）与点 $x_0\in(0,1)$，
+求出 $n$ 次迭代
+\[
+\underbrace{f\bigl(f(\dots f}_{n}(x_0)\dots)\bigr)
+\]
+当 $n\to\infty$ 时趋于零的渐近式。
+
+\item（\rus{И.\,Д}.~列米佐夫；\rus{Т.\,П}.~卢卡申科）函数 $f\colon[0,1]\to\R$ 能否在某个
+\emph{不可数}集合的每一点上都有互不相等的右导数与左导数？
+
+\item（\rus{В.\,С}.~布亚罗夫）是否存在连续函数 $f\colon\R\to\R$ 使得
+\[
+f\bigl(f(x)\bigr)\equiv e^{x}\ ?
+\]
+
+\item（\rus{В.\,И}.~博加切夫）设 $u\colon\R\to\R$ 是无穷次可微函数，当 $|x|>1$ 时满足
+\[
+u'(x)v'(x)+v''(x)+1\le 0 ,
+\]
+其中 $v\colon\R\to\R$ 是某个无穷次可微的函数，且当 $|x|\to+\infty$ 时 $v(x)\to+\infty$。
+证明：
+\[
+\int_{\R}e^{u(x)}\dd x<+\infty .
+\]
+
+\item（\rus{В.\,В}.~加拉坚科）函数
+\[
+f(x)=\sum_{n=1}^{N}c_n\,q_n^{\,x}x^{k_n}
+\]
+（其中 $c_n$ 为非零有理数，$q_n\in(0,1]$，$k_n$ 为自然数）在一切自然数 $x$ 处取整数值，
+且不恒等于零。证明：所有的 $q_n=1$。
+
+\item（\rus{В.\,В}.~雷日科夫）设集合 $Y\subset[0,1]$ 由具有下述性质的数
+$y=0.y_1y_2\dots$（二进制表示，每个 $y_n$ 等于 $0$ 或 $1$）组成：
+对任意自然数 $m>N(y)$ 都有
+\[
+\sum_{n=1}^{m}y_n\ >\ \frac{m}{2}.
+\]
+证明：集合 $Y$ 的 Lebesgue 测度等于零。
+
+\item（\rus{П.\,А}.~鲍罗金）在所有形如
+\[
+(z-c_1)\cdots(z-c_n)
+\]
+（其全部零点 $c_k$ 的模都小于 $1$）的复多项式中，找出在单位圆周上
+$|P(z)|$ 的\emph{最小值}达到最大的那一个。
+
+\item（\rus{В.\,И}.~博加切夫）赋范空间 $\mathbf c_0$ 由一切趋于零的实序列
+$x=(x_1,x_2,\dots)$ 组成，范数为 $\|x\|=\max\{|x_n|:\ n=1,2,\dots\}$。
+在 Descartes 积 $\mathbf c_0\times\mathbf c_0$ 上引入范数 $\|(x,y)\|=\|x\|+\|y\|$。
+问：是否存在保持点到点距离的线性双射 $A\colon\mathbf c_0\times\mathbf c_0\to\mathbf c_0$？
+\end{enumerate}
+% END 合订原文 chapters/analysis_a.tex
+
+\chapter{2011--2015 年}
+
+% BEGIN 合订原文 chapters/analysis_b.tex Git blob ea56e970ad0fc70c5f3222e7055cdf89918f716b
+\section*{2011 年}
+
+\begin{enumerate}[label=\arabic*.]
+\item（\rus{В.\,К}.~别洛沙普卡）求出所有满足下述条件的函数 $f\colon\R^{2}\to\R$：
+对任意实数 $x$ 与 $y$ 都有
+\[
+f(x+y,\,xy)=x^{2}+y^{2}.
+\]
+
+\item（\rus{П.\,А}.~鲍罗金）是否存在不恒为零、在 $[0,1]$ 上连续、且对每个 $x\in[0,1]$ 都满足
+\[
+\int_{0}^{x}f(t)\dd t\ \ge\ 0,
+\qquad
+\int_{0}^{x}t\,f(t)\dd t\ \le\ 0
+\]
+的函数 $f$？
+
+\item（\rus{И.\,А}.~舍伊帕克）当 $a\to+\infty$ 时，求积分
+\[
+\int_{0}^{1}\ln x\,\sin ax\;\dd x
+\]
+渐近式的主项。
+
+\item（\rus{П.\,А}.~鲍罗金）设 $\Gamma$ 是定义在实直线某个区间上且连续的函数 $f$ 的图像。
+证明：对任意 $\varepsilon>0$，都能在 $\Gamma$ 上选出点 $A_1,\dots,A_n$，
+使 $A_1$ 与 $A_n$ 分别是 $\Gamma$ 的最左端点与最右端点，且
+\[
+\sum_{k=1}^{n-1}\bigl|A_kA_{k+1}\bigr|^{2}<\varepsilon .
+\]
+
+\item（\rus{В.\,В}.~雷日科夫）称映射 $T\colon[0,1]\to[0,1]$ \emph{保测}，
+如果对任意 Lebesgue 可测集 $A\subset[0,1]$ 都有 $\mu\bigl(T^{-1}(A)\bigr)=\mu(A)$
+（$\mu$ 为经典的 Lebesgue 测度）。保测映射 $T$ 称为\emph{遍历的}，
+如果它不存在满足 $\mu(A)\in(0,1)$ 的不变集 $A$。例如当 $\alpha$ 为无理数时，
+映射 $x\mapsto x+\alpha\pmod 1$ 是遍历的。
+
+问：是否存在保测映射 $T$，使得 $T\circ T$ 不遍历、但 $T\circ T\circ T$ 遍历？
+\end{enumerate}
+
+\section*{2012 年}
+
+\begin{enumerate}[label=\arabic*.]
+\item（\rus{В.\,И}.~博加切夫）给定一个多项式序列 $\{p_n(x)\}_{n=1}^{\infty}$。
+是否必定存在在 $[0,1]$ 上连续的函数 $f$ 以及点列 $t_n\in[0,1]$，使得
+
+（\emph{а}）$\bigl|f(t_n)-p_n(t_n)\bigr|>\dfrac1n$；\qquad（\emph{б}）$\bigl|f(t_n)-p_n(t_n)\bigr|>1$？
+
+\item（\rus{О.\,В}.~卡姆洛夫斯基，\rus{О.\,Н}.~科苏欣）证明：对任意 $b>a>0$ 都有
+\[
+2\cdot\frac{b-a}{b+a}\ <\ \ln\frac{b}{a}\ <\ \frac{b-a}{2}\left(1+\frac{1}{ab}\right).
+\]
+
+\item（\rus{В.\,В}.~加拉坚科）函数 $f$ 在 $[0,1]$ 上连续，并且在该区间上除可数个点外
+处处有等于 $0$ 的导数。问：$f$ 是否必定是常数？
+
+\item（\rus{В.\,В}.~雷日科夫）设 $A\subset\R$ 是具有下述性质的正 Lebesgue 测度集合：
+若 $x,y\in A$，则 $x^{2}-y^{2}\in A$。已知 $A$ 含有数 $2$。问：$A$ 是否也必定含有数 $2012$？
+
+\item（\rus{П.\,А}.~鲍罗金）设 $\sum_{n=1}^{\infty}a_n$ 是各项为正、和为 $1$ 的收敛数值级数。
+对自然数集的任意子集 $\Lambda$ 令 $s(\Lambda)=\sum_{n\in\Lambda}a_n$（并约定 $s(\varnothing):=0$），再令
+\[
+S:=\{s(\Lambda):\ \Lambda\subset\N\}.
+\]
+\begin{enumerate}
+\item[\textup{(\rus{а})}] 举出具有上述性质的两个级数的例子，其中一个满足 $S=[0,1]$，另一个满足 $S\neq[0,1]$。
+
+\item[\textup{(\rus{б})}] 求出使 $S=[0,1]$ 成立的、关于序列 $\{a_n\}$ 的充要条件。
+\end{enumerate}
+
+\item（\rus{О.\,Н}.~科苏欣）证明：复变量三次多项式
+\[
+P(z)=(z-a_1)(z-a_2)(z-a_3)
+\]
+的导数 $P'(z)$ 的零点，都落在由三角形 $a_1a_2a_3$ 用（平行于各边的）直线截去三个
+与之相似、相似系数为 $1/3$ 的三角形后所得的六边形的内部或边界上。
+\end{enumerate}
+
+\section*{2013 年}
+
+\begin{enumerate}[label=\arabic*.]
+\item（\rus{П.\,А}.~鲍罗金）二年级学生伊戈尔与一年级学生阿尼娅做这样的游戏：
+伊戈尔先从区间 $[0,1]$ 中挖去一个长为 $1/2$ 的区间，然后阿尼娅从余下的两个区间中
+挖去一个长为 $1/4$ 的区间，接着伊戈尔再从余下的三个区间中挖去一个长为 $1/8$ 的区间，
+如此继续。谁无法挖出自己该挖的那个区间，就算输。问：在双方都采取正确策略时谁会赢？
+
+\item（\rus{В.\,К}.~别洛沙普卡）设映射 $f\colon\R^{2}\to\R^{2}$ 具有形式
+\[
+f(x,y)=\bigl(P(x,y),\,Q(x,y)\bigr),
+\]
+其中 $P$ 与 $Q$ 都是形如 $c\bigl(a(x)+b(y)\bigr)$ 的多项式（$a,b,c$ 为一元多项式）。
+证明：若映射 $f$ 的 Jacobi 行列式（即一阶偏导数所成矩阵的行列式）在每一点都等于 $1$，
+则 $f$ 是单射。
+
+\item（\rus{П.\,А}.~鲍罗金）设 $f(x)$ 是直线上的光滑凸函数，在 $x=0$ 处取到最小值 $1$，
+并且对任意 $a$，和式 $f(x)+f(x-a)$ 都在满足 $f(x)=f(x-a)$ 的点处取到最小值。
+问：$f$ 是否必定是偶函数？
+
+\item（\rus{В.\,В}.~雷日科夫）函数序列 $f_n\colon[0,1]\to[0,1]$ 满足
+\[
+\int_{0}^{1}f_n(t)\dd t=a>0,\qquad n=1,2,\dots .
+\]
+证明：对任意 $\varepsilon>0$，都存在两个不同的下标 $j$ 与 $k$ 使得
+\[
+\int_{0}^{1}f_j(t)f_k(t)\dd t\ >\ (1-\varepsilon)a^{2}.
+\]
+
+\item（\rus{Ф.\,А}.~伊夫列夫）设 $f\colon[1,\infty)\to[1,\infty)$ 是递增函数，
+且函数 $f(x)/x$ 在 $[1,\infty)$ 上无界。证明：存在一列递增的正数
+$a_1<a_2<\cdots$，使得
+\[
+\sum_{k=1}^{\infty}\frac{1}{a_k}=\infty,
+\qquad
+\sum_{k=1}^{\infty}\frac{1}{f(a_k)}<\infty .
+\]
+\end{enumerate}
+
+\section*{2014 年}
+
+\begin{enumerate}[label=\arabic*.]
+\item（\rus{В.\,И}.~博加切夫）函数
+\[
+f(x)=e^{-x^{2}}\int_{0}^{x}e^{t^{2}}\dd t
+\]
+在半轴 $[0,+\infty)$ 上是否可积？
+
+\item（\rus{П.\,А}.~鲍罗金）是否存在不恒为零、在 $[0,1]$ 上连续、且对每个 $x\in[0,1]$ 都满足
+\[
+\int_{x}^{1}f(t)\dd t\ \ge\ \int_{0}^{x}t\,f(t)\dd t
+\]
+的函数 $f$？
+
+\item（\rus{А.\,А}.~弗廖罗夫）设 $n$ 次多项式 $p(x)$ 在 $[0,1]$ 上恰有 $n$ 个零点，且 $p(0)=p(1)=0$。
+求多项式 $p$ 的最大临界点（即使 $p'(a)=0$ 的那些数 $a$ 中的最大者）的一切可能取值。
+
+\item（\rus{В.\,К}.~别洛沙普卡）是否存在定义在正方形 $[0,1]\times[0,1]$ 上的连续函数 $U(x,y)$，
+它在下述意义下是通用的：对任意满足 $\max_{x\in[0,1]}|f(x)|\le 1$ 的函数 $f\in C[0,1]$，
+都存在 $y(f)\in[0,1]$ 使得
+\[
+f(x)\equiv U\bigl(x,y(f)\bigr)\ ?
+\]
+
+\item（\rus{С.\,В}.~柯瓦列夫斯卡娅，1875 年，由 \rus{А.\,В}.~多姆林提供）设幂级数
+\[
+u(x,t)=\sum_{n,m=0}^{\infty}a_{nm}x^{n}t^{m}
+\]
+在实变量 $x,t$ 平面上原点的某个邻域内收敛，并在该邻域内满足热传导方程
+$u_t=u_{xx}$。证明：当 $t_0$ 充分接近零时，级数 $u(x,t_0)$ 关于变量 $x$ 的收敛半径等于无穷大。
+\end{enumerate}
+
+\section*{2015 年}
+
+\begin{enumerate}[label=\arabic*.]
+\item（\rus{В.\,В}.~加拉坚科）设 $[a,b]$ 是数轴上的非退化区间。求出所有满足下述条件的、
+在 $[a,b]$ 上连续的函数 $f$：对任意在 $[a,b]$ 上连续的函数 $g$ 都有
+\[
+\int_{a}^{b}f(x)g(x)\dd x=\int_{a}^{b}f(x)\dd x\cdot\int_{a}^{b}g(x)\dd x .
+\]
+
+\item（\rus{В.\,И}.~博加切夫）证明：对任意 $x\in(0,1)$ 都有
+\[
+\pi x(1-x)\ <\ \sin\pi x\ \le\ 4x(1-x).
+\]
+
+\item（\rus{И.\,А}.~舍伊帕克）求级数
+\[
+\sum_{n=0}^{\infty}\operatorname{arcctg}a_{2n}
+\]
+的和，其中 $a_0=1,\ a_1=1,\ a_2=2,\ a_3=3,\ \dots$ 是 Fibonacci 数列
+（$a_{n+1}=a_n+a_{n-1}$）。
+
+\item（\rus{П.\,А}.~鲍罗金，\rus{В.\,В}.~列别杰夫）是否存在在如下区间上连续的函数 $f$：
+
+（\emph{а}）$\Delta=[0,1]$；\qquad（\emph{б}）$\Delta=[1,2]$，
+
+使得积分
+\[
+\int_{\Delta}f(t)\cos\lambda t\;\dd t
+\]
+对任意 $\lambda\in\R$ 都为正？
+
+\item（\rus{П.\,А}.~鲍罗金）考察复变量 $z$ 的一切满足下述条件的多项式
+$P(z)=a_nz^{n}+\cdots+a_1z+a_0$：系数为复数、次数 $n$ 任意，且当 $|z|=1$ 时恒有 $|P(z)|\le 1$。
+问：这样的多项式的
+
+（\emph{а}）$|a_n|^{2}+\cdots+|a_0|^{2}$；\qquad（\emph{б}）$|a_n|+\cdots+|a_0|$
+
+能否任意大？
+\end{enumerate}
+% END 合订原文 chapters/analysis_b.tex
+
+\chapter{2016--2021 年}
+
+% BEGIN 合订原文 chapters/analysis_c.tex Git blob 3703ab5f0c0a512f9283c4bdbd860255563aa591
+\section*{2016 年}
+
+\begin{enumerate}[label=\arabic*.]
+\item（\rus{А.\,В}.~别贡茨，\rus{Д.\,В}.~戈里亚申）考察两个数值级数
+\[
+\sum_{n=1}^{\infty}\sin a_n,\qquad \sum_{n=1}^{\infty}\sin 2a_n .
+\]
+\begin{enumerate}
+\item[\textup{(\rus{а})}] 能否第一个级数收敛、而第二个级数发散？
+\item[\textup{(\rus{б})}] 能否第二个级数收敛、而第一个级数发散？
+\end{enumerate}
+
+\item（\rus{В.\,В}.~加拉坚科）由数列 $\{a_n\}_{n=1}^{\infty}$ 构造出加权平均数列
+\[
+c_n=\theta a_n+(1-\theta)a_{n+1},\qquad n=1,2,\dots ,
+\]
+其中 $\theta\in[0,1]$ 是固定的数。问：对哪些 $\theta$，由数列 $\{c_n\}$ 的收敛必定能推出
+原数列 $\{a_n\}$ 的收敛？
+
+\item（\rus{В.\,В}.~雷日科夫）是否存在可测集的序列 $A_n\subset[0,1]$，使得对任意在 $[0,1]$ 上
+连续的函数 $f$ 都有
+\[
+\int_{A_n}f(x)\dd x\ \longrightarrow\ \int_{0}^{1}x\,f(x)\dd x\ ?
+\]
+
+\item（\rus{И.\,А}.~舍伊帕克）在由 $x$ 轴、$y$ 轴以及双曲线 $y=1/x$ 的正支所围成的平面区域内
+有一个点光源。从它射出的光线像照在镜面上一样，在 $x$ 轴与双曲线上反射（在 $y$ 轴上不反射）。
+证明：被照亮的只是上述区域的一个\emph{有界}子区域。\footnote{译注：原题此处带有一个脚注，
+原卷中该脚注的内容不可辨识。}
+\end{enumerate}
+
+\section*{2017 年}
+
+\begin{enumerate}[label=\arabic*.]
+\item（\rus{А.\,В}.~别贡茨）定义序列
+\[
+a_1=\frac12,\qquad a_{n+1}=a_n-a_n^{2}\quad (n=1,2,\dots).
+\]
+级数 $\displaystyle\sum_{n=1}^{\infty}a_n$ 是否收敛？
+
+\item（\rus{Д.\,В}.~戈里亚申）计算积分
+\[
+\int_{0}^{+\infty}\frac{\cos(\ln x)}{x^{2}+e^{2017\pi}}\dd x .
+\]
+
+\item（\rus{В.\,К}.~别洛沙普卡）是否存在定义在某个区间上的\emph{非常数}无穷次可微函数 $a$ 与 $b$，
+使得恒等式
+\[
+a^{2}(x)+a(x)b(y)\equiv a^{2}(y)+a(y)b(x)
+\]
+成立？
+
+\item（\rus{В.\,И}.~博加切夫，\rus{П.\,А}.~鲍罗金）是否存在连续函数 $g\colon\R\to\R$，
+使得对任意区间 $[a,b]$ 与任意函数 $f\in C[a,b]$ 都有
+\[
+\left|\int_{a}^{b}f(x)\dd x\right|\ \le\ \sup_{x\in[a,b]}\bigl|f(x)g(x)\bigr|\ ?
+\]
+
+\item（\rus{А.\,П}.~索洛多夫）证明：
+\[
+\bigl(\sqrt{1+x}+1\bigr)^{2n}=p_n(x)+O\bigl(x^{2n}\bigr)\qquad (x\to 0),
+\]
+其中 $p_n$ 是某个 $n$ 次多项式。
+\end{enumerate}
+
+\section*{2018 年}
+
+\begin{enumerate}[label=\arabic*.]
+\item（\rus{В.\,И}.~博加切夫）求序列 $\bigl\{\{\sqrt n\}\bigr\}$（$\sqrt n$ 的小数部分）
+的全体极限点所成的集合。
+
+\item（\rus{В.\,В}.~加拉坚科）对哪些正数 $a$，存在在 $[0,a]$ 上连续、且在该区间上不恒等于零的
+函数 $f$，使得
+\[
+\left(\int_{0}^{a}f(x)\dd x\right)^{2}=\int_{0}^{a}f^{2}(x)\dd x\ ?
+\]
+
+\item（\rus{В.\,К}.~别洛沙普卡）对于形如
+\[
+f(x,y)=c\bigl(a(x)+b(y)\bigr)
+\]
+（其中 $a,b,c$ 是单实变量的实值连续函数）的函数，它的水平集
+$\{(x,y)\in\R^{2}:\ f(x,y)=0\}$ 能否是
+
+（\emph{а}）两条相交的直线；\qquad（\emph{б}）两条坐标轴？
+
+\item（\rus{И.\,А}.~舍伊帕克）对任意自然数 $n\ge 2$ 定义数
+\[
+f(n)=n\cdot\ln n\cdot\ln\ln n\cdot\ \dots\ \cdot\underbrace{\ln\ln\dots\ln}_{k(n)}n,
+\]
+其中 $k(n)$ 的取法使得最后一个重对数为负。级数
+\[
+\sum_{n=2}^{\infty}\frac{1}{f(n)}
+\]
+是否收敛？
+
+\item（\rus{П.\,А}.~鲍罗金）是否存在一列不恒为零的复变量多项式 $p_n(z)$，
+其系数都是非负整数，并且
+
+（\emph{а}）几乎处处收敛到零；\qquad（\emph{б}）在弧 $\{z:\ |z|=1,\ \Re z\le 0\}$ 上一致收敛到零？
+\end{enumerate}
+
+\section*{2019 年}
+
+\begin{enumerate}[label=\arabic*.]
+\item（\rus{В.\,И}.~博加切夫）在立方体 $K=[0,1]^{2019}$ 上考察\emph{所有}满足下述条件的
+数值函数 $f$：它在 $K$ 的边界上等于零，且满足 Lipschitz 条件，常数为 $1$，即
+\[
+|f(x)-f(y)|\le |x-y| .
+\]
+求 $f$ 在 $K$ 上的积分所能取到的最大值。
+
+\item（\rus{К.\,А}.~奥加涅相）对任意自然数 $n$ 解不等式
+\[
+2\sum_{k=1}^{n}\sin kx\ \ge\ \sum_{k=1}^{n}\sin 2kx .
+\]
+
+\item（\rus{С.\,Ю}.~格拉夫）对哪些自然数 $n$，映射
+\[
+z\ \longmapsto\ z+\frac{\bar z^{\,n}}{n}
+\]
+在单位圆 $\{z\in\C:\ |z|<1\}$ 内是单叶的（即单射的）？
+
+\item（\rus{В.\,В}.~加拉坚科）是否存在某个绝对常数 $C$，使得当 $N\to\infty$ 时成立
+\[
+\sum_{n=2}^{N}\frac{1}{n\ln n}=\ln\ln N+C+o(1)\ ?
+\]
+
+\item（\rus{В.\,В}.~雷日科夫）边长为 $\sqrt{2019}$ 的正方形被分割成有限多个矩形。
+证明：其中至少有一个矩形，它的两条边长都是无理数。
+\end{enumerate}
+
+\section*{2021 年}
+\begin{flushright}
+\small（2020 年因新冠疫情相关限制，本次奥林匹克停办。）
+\end{flushright}
+
+\begin{enumerate}[label=\arabic*.]
+\item（\rus{П.\,А}.~鲍罗金）由两两不同的正数组成的序列，能否作为\emph{集合}与它自己的
+``相继比值''所成的集合重合，即
+\[
+\{a_n:\ n=1,2,\dots\}=\Bigl\{\frac{a_{n+1}}{a_n}:\ n=1,2,\dots\Bigr\}\ ?
+\]
+
+\item（\rus{Д.\,В}.~戈里亚申）计算积分
+\[
+\int_{0}^{\pi}\left(\frac{\pi}{\pi-x}+x\cot x\right)\dd x .
+\]
+
+\item（\rus{В.\,В}.~雷日科夫，\rus{П.\,А}.~鲍罗金）在 $[0,2]$ 上给定一个复值连续函数 $f$，
+它的所有值都落在圆盘 $\{w:\ |w|\le 1\}$ 内。证明：若 $|f(0)|<1$，则存在复数 $a$ 使得
+\[
+\mu\bigl(\{x\in[0,2]:\ |f(x)-a|<1\}\bigr)>1 .
+\]
+这里 $\mu$ 是直线上的 Lebesgue 测度。
+
+\item（\rus{И.\,А}.~舍伊帕克）序列由递推关系给出：
+\[
+x_1=a>1,\qquad x_{n+1}=x_n^{2}-x_n+1 .
+\]
+求级数
+\[
+\sum_{n=1}^{\infty}\frac{1}{x_n}
+\]
+的和。
+
+\item（\rus{Я}.~科雷瓦尔，Korevaar）证明：若 $a_k\ge 0$（$k=1,2,\dots$）且
+$\displaystyle\sum_{k=1}^{\infty}k\,a_k<\infty$，则
+\[
+\liminf_{n\to\infty}\ n^{2}\sum_{\nu=1}^{\infty}a_{\nu n}=0 .
+\]
+\end{enumerate}
+% END 合订原文 chapters/analysis_c.tex
+
+\chapter{2022--2026 年}
+
+% BEGIN 合订原文 chapters/analysis_d.tex Git blob c1c7368be23a78f54725570802dc5dd85c88cfe7
+\section*{2022 年}
+
+\begin{enumerate}[label=\arabic*.]
+\item（\rus{А.\,В}.~别贡茨）函数
+\[
+y=\zeta(x)=\sum_{n=1}^{\infty}\frac{1}{n^{x}}
+\]
+的图像关于直线 $y=x$ 对称吗？
+
+\item（\rus{В.\,И}.~博加切夫）设 $[0,1]$ 上连续的函数 $f,g$ 满足 $g([0,1])\subset[0,1]$，
+且 $f$ 单调递减。证明不等式
+\[
+\int_{0}^{1}f(x)g(x)\dd x\ \le\ \int_{0}^{a}f(x)\dd x,
+\qquad\text{其中 } a=\int_{0}^{1}g(x)\dd x .
+\]
+
+\item（\rus{К.\,С}.~留金）证明：积分
+\[
+\int_{x}^{\pi}\sqrt{\frac{1-\cos t}{\cos x-\cos t}}\ \dd t
+\]
+不依赖于 $x\in[0,\pi)$，并求出它的值。
+
+\item（\rus{П.\,А}.~鲍罗金）设 $m_1$ 与 $m_2$ 分别是直线上的与平面上的 Lebesgue 测度，
+Borel 映射 $f\colon\R^{2}\to\R$ 满足：对任意 Borel 集 $A\subset\R$ 都有
+\[
+m_2\bigl(f^{-1}(A)\bigr)=m_1(A).
+\]
+\begin{enumerate}
+\item[\textup{(\rus{а})}] 证明：对任意点 $a\in\R^{2}$，都存在点 $b\in\R^{2}$ 使得
+\[
+|a-b|\le 1,\qquad |f(a)-f(b)|>\frac32 .
+\]
+\item[\textup{(\rus{б})}] 上述断言中的 $3/2$ 能否换成 $2$？
+\end{enumerate}
+
+\item（\rus{Д.\,В}.~戈里亚申）设 $\{z_n\}_{n=1}^{\infty}$ 是把集合
+\[
+\bigl\{z\in\C:\ |z|\in\Arg z,\ |\Re z|=|\Im z|\bigr\}
+\]
+（其中 $\Arg z$ 表示 $z$ 的全体辐角所成的集合）中的元素按模的递增排列所得的序列。
+求级数
+\[
+\sum_{n=1}^{\infty}\frac{1}{z_n}
+\]
+的和。
+\end{enumerate}
+
+\section*{2023 年}
+
+\begin{enumerate}[label=\arabic*.]
+\item（\rus{В.\,И}.~博加切夫）证明：对任意三个连续函数 $f,g,h\colon[0,1]\to[0,1]$ 都有
+\[
+\int_{0}^{1}\bigl(f(t)+g(t)+h(t)\bigr)\dd t\ \le\ 2+\int_{0}^{1}f(t)g(t)h(t)\dd t .
+\]
+
+\item（\rus{Г.\,А}.~阿加丰金）实数 $a_k$ 满足
+\[
+\sum a_k=0,\qquad \sum a_k^{3}=0,\qquad \sum|a_k|=1 .
+\]
+证明：
+\[
+\Bigl|\sum\sin a_k\Bigr|<0{,}0006 .
+\]
+
+\item（\rus{П.\,А}.~鲍罗金）求出所有具有下述性质的连续函数 $f\colon[0,1]\to\R$：
+当 $\mu(A)\ge 1/2$ 时都有 $\mu\bigl(f(A)\bigr)\le\mu(A)$，并且
+$\mu\bigl(f([0,1])\bigr)=1$（这里 $\mu$ 为 Lebesgue 测度）。
+
+\item（\rus{В.\,В}.~雷日科夫，\rus{А.\,В}.~多姆林）函数 $f\colon\R^{2}\to\R$ 有界，且满足恒等式
+\[
+2f(x,y)=f(x+1,y)+f(x,y+1).
+\]
+证明：它关于两个变量都以 $1$ 为周期。
+
+\item（\rus{И.\,А}.~舍伊帕克）复数序列由
+\[
+z_{n+1}=z_n+n^{2}z_{n-1}\quad (n=1,2,\dots),\qquad z_0=1,\ z_1=i
+\]
+给出。
+\begin{enumerate}
+\item[\textup{(\rus{а})}] 证明：极限 $\displaystyle\lim_{n\to\infty}\arg z_n$ 存在。
+\item[\textup{(\rus{б})}] 求出这个极限。
+\end{enumerate}
+\end{enumerate}
+
+\section*{2024 年}
+
+\begin{enumerate}[label=\arabic*.]
+\item（\rus{И.\,А}.~舍伊帕克）求数
+\[
+\frac{1}{\sqrt2}+\frac{1}{\sqrt3}+\dots+\frac{1}{\sqrt{10000}}
+\]
+的整数部分。
+
+\item（\rus{Д.\,В}.~戈里亚申）广义积分
+\[
+\int_{0}^{+\infty}\frac{e^{\cos x}-e^{\cos 2x}}{x}\dd x
+\]
+是否收敛？
+
+\item（\rus{Е}.~科列斯卡）设对某个函数 $f\colon[0,1]\to\R$ 与连续函数 $g\colon\R\to\R$，
+复合函数 $g\bigl(f(x)\bigr)$ 在 $[0,1]$ 上连续。问：是否必定存在连续函数 $h\colon[0,1]\to\R$
+使得
+\[
+g\bigl(h(x)\bigr)\equiv g\bigl(f(x)\bigr)\ ?
+\]
+
+\item（\rus{П.\,А}.~鲍罗金）设 $P$ 是实变量的\emph{偶}多项式，系数全为正。求表达式
+\[
+\frac{P(x)+P(y)+P(x+y+3z)}{P(z)}
+\]
+对一切 $x,y,z\in\R$ 的最小值。
+
+\item（\rus{В.\,В}.~雷日科夫）教授在区间 $\Delta_0=[0,1]$ 上给定一个正测度集 $A$。
+随后学生与教授轮流选取长度非零的区间 $\Delta_n$：学生在 $\Delta_{2k}$ 中任选一个区间
+$\Delta_{2k+1}$，而教授在 $\Delta_{2k+1}$ 中选取一个满足
+\[
+|\Delta_{2k+2}|=\frac{|\Delta_{2k+1}|}{k+1}
+\]
+的区间 $\Delta_{2k+2}$。若所有这些区间的交点落在 $A$ 中，学生的实分析成绩就记为``优秀''。
+问：学生能否不论教授选取的 $A$ 是什么，都拿到``优秀''？
+\end{enumerate}
+
+\section*{2025 年}
+
+\begin{enumerate}[label=\arabic*.]
+\item（\rus{Д.\,В}.~戈里亚申）计算积分
+\[
+\int_{0}^{\pi}\arctan(\cos x)\dd x .
+\]
+
+\item（\rus{М.\,А}.~科马罗夫）是否存在数 $a$ 与 $b$，使得近似公式
+\[
+x f'(x)\approx f(ax)-f(bx)
+\]
+对任意在零点某邻域内三次连续可微的函数 $f$ 都具有 $O(x^{3})$（$x\to 0$）的误差？
+
+\item（\rus{В.\,В}.~加拉坚科）设 $\{c_n\}$ 是非负数列，$c_1>0$，
+$S_n=c_1+c_2+\cdots+c_n$。已知级数
+\[
+\sum\frac{c_nS_n}{n}
+\]
+发散。由此能否推出级数
+\[
+\sum\frac{c_n}{S_n\ln(n+1)}
+\]
+也发散？
+
+\item（\rus{В.\,В}.~雷日科夫）求
+\[
+\sup_{f,g}\int_{0}^{1}\bigl(f(x)+g(x)\bigr)^{2}\dd x ,
+\]
+其中上确界对一切满足
+\[
+\int_{0}^{1}f(x)\dd x=\int_{0}^{1}g(x)\dd x=1
+\]
+的连续函数 $f\colon[0,1]\to[0,2]$ 与 $g\colon[0,1]\to[0,3]$ 来取。
+
+\item（P.~Turán）设 $P$ 是 $n$ 次复多项式，其全部零点都落在圆盘 $|z|\le 1$ 中。证明不等式
+\[
+\max_{|z|=1}\bigl|P'(z)\bigr|\ \ge\ \frac{n}{2}\max_{|z|=1}\bigl|P(z)\bigr| .
+\]
+\end{enumerate}
+
+\section*{2026 年}
+
+\begin{enumerate}[label=\arabic*.]
+\item（\rus{И.\,А}.~舍伊帕克）序列 $a_n$ 由递推关系给出：
+\[
+a_0=0,\qquad \int_{a_{n-1}}^{a_n}\bigl(1+|\sin x|\bigr)\dd x=n^{2}\quad (n=1,2,\dots).
+\]
+求
+\[
+\lim_{n\to\infty}\frac{a_n}{n^{3}} .
+\]
+
+\item（\rus{Д.\,В}.~戈里亚申）设函数 $f$ 在 $[0,+\infty)$ 上连续且取正值，
+并且积分 $\displaystyle\int_{0}^{+\infty}f(x)\dd x$ 收敛。问：积分
+\[
+\int_{0}^{+\infty}g(x)\dd x
+\]
+能否收敛，其中
+\[
+g(x)=\frac{f(x)}{\displaystyle\int_{x}^{+\infty}f(t)\dd t}\ ?
+\]
+
+\item（\rus{П.\,А}.~鲍罗金）对在正方形 $[0,1]^{2}$ 上连续的函数 $f$，
+当 $f(a,b)\neq 0$ 时，它带\emph{结点} $(a,b)$ 的\emph{十字逼近}定义为
+\[
+\mathrm{CA}(f;a,b)(x,y)=f(x,y)-\frac{f(a,y)\,f(x,b)}{f(a,b)} .
+\]
+证明：若 $f$ 是次数不超过 $n$ 的多项式，则经过不超过 $n+1$ 次任意相继的十字逼近，
+就得到恒等于零的函数。
+
+\item（\rus{В.\,В}.~雷日科夫）设 $\Phi\colon\R\to\R$ 是保持 Lebesgue 测度 $\mu$ 的双射，
+$A$ 是正测度集。证明：若
+\[
+\mu\left(\bigcup_{n=1}^{N}\Phi^{n}(A)\right)=o(N)\qquad (N\to\infty),
+\]
+则对 $A$ 中几乎每一点 $x$，都存在 $n$ 使得 $\Phi^{n}(x)\in A$。
+
+\item（J.\,W.~Alexander）设 $P(z)$ 是 $n$ 次复多项式，$P(0)=0$，
+并且它其余的 $n-1$ 个零点的模都大于 $n$。证明：映射 $z\mapsto P(z)$ 在
+
+（\emph{а}）圆周 $\{z:\ |z|=1\}$ 上；\qquad（\emph{б}）圆盘 $\{z:\ |z|\le 1\}$ 内
+
+是单射。
+\end{enumerate}
+% END 合订原文 chapters/analysis_d.tex
+% END 合订原文 chapters/part_analysis.tex
+
+% ==== 第四部分 全俄大学生物理数学奥林匹克 ====
+% BEGIN 合订原文 chapters/part_vseros.tex Git blob 082774df733aaec7d00818c0a584e2c919b28c93
+\part{全俄大学生物理数学奥林匹克}
+
+\chapter{2023 年}
+
+% BEGIN 合订原文 chapters/vseros2023.tex Git blob 81efd8be189d9efb55ce20d161cef74f88e61085
+\begin{center}
+\begin{minipage}{0.86\textwidth}
+\small 以 \rus{Георгий Николаевич Шуппе} 命名的全俄大学生物理数学奥林匹克，
+由乌特金梁赞国立无线电技术大学承办，2023 年 4 月 7--9 日举行。
+本卷收录该届全部试题及官方解答。
+\end{minipage}
+\end{center}
+
+\section*{试题}
+
+\begin{enumerate}[label=\arabic*.]
+\item 求极限 $\displaystyle\lim_{n\to\infty}\frac{a_{n+1}}{a_n}$，其中 $a_n$ 是如下 $n$ 阶矩阵的行列式：
+\[
+a_{ij}=\begin{cases}
+1, & i=j\ \text{或}\ i=j-1,\\
+-1, & i=j+1,\\
+0, & |i-j|\ge 2 .
+\end{cases}
+\]
+
+\item 证明：曲线 $x^{2}+y^{2}+2y-7=0$ 上所有点 $(x,y)$ 的坐标都满足不等式
+\[
+\begin{vmatrix}
+x & y+1 & 1\\
+1 & x & y+1\\
+y+1 & 1 & x
+\end{vmatrix}\le 27 .
+\]
+等号在什么条件下成立？
+
+\item 设
+\[
+f_n(x)=\frac{(x+2)^{2}(x+4)^{3}\cdots\bigl(x+2^{n}\bigr)^{\,n+1}}
+{(x+3)^{2}(x+9)^{3}\cdots\bigl(x+3^{n}\bigr)^{\,n+1}},
+\qquad n\in\N .
+\]
+求出（显式地）这样的函数 $g(n)$，使得极限
+\[
+\lim_{n\to+\infty}\bigl(f_n'(0)\cdot g(n)\bigr)
+\]
+存在、有限且非零。
+
+\item 计算积分
+\[
+\int_{-\infty}^{+\infty}\frac{x^{2}\exp\bigl(2\arctan x\bigr)}{(1+x^{2})^{3}}\dd x .
+\]
+
+\item 把一个理想的正四面体随意抛到平面上，它的四个面分别染成白、红、蓝，以及白--蓝--红三色。
+设事件 $A$ 为``朝下的那个面上有白色''，事件 $B$ 为``朝下的那个面上有红色''，事件 $C$ 为``朝下的那个面上有蓝色''。
+检验这三个事件的两两独立性与整体独立性。
+
+\item 求一个线性齐次方程
+\[
+p_0(x)y''+p_1(x)y'+p_2(x)y=0,\qquad p_i(x)\neq 0,
+\]
+使之以 $y_1(x)=x$ 与 $y_2(x)=1/x$ 为特解，并验算。
+
+\item 把下列函数在指定点附近展开成 Taylor 级数：
+\begin{enumerate}
+\item[\textup{\rus{А}})] $f(x)=\exp\bigl(-x^{-2}\bigr)$，$x\in\R$，在 $x=0$ 的邻域；
+\item[\textup{\rus{Б}})] $f(z)=\exp\bigl(-z^{-2}\bigr)$，$z\in\C$，在 $z=0$ 的邻域。
+\end{enumerate}
+
+\item 把三重和
+\[
+\sum_{\substack{i,j,k\ge 0\\ i+j+k\le n}}2^{k}
+\]
+写成不含求和号的形式。
+
+\item 用奥斯特罗格拉茨基--高斯公式计算积分
+\[
+\mathbf I=\oiint_{(S)}\mathbf r\,(\mathbf A,\mathbf n)\dd\sigma ,
+\]
+其中曲面 $(S)$ 所围的体积为 $V$，$\mathbf A$ 为常向量，$\mathbf r$ 为径向量，$\mathbf n$ 为曲面 $(S)$ 的外法向量。
+
+\item 称算子 $\hat K=\hat A\hat B-\hat B\hat A$ 为算子 $\hat A$ 与 $\hat B$ 的\emph{交换子}。求下列算子的交换子：
+\begin{enumerate}
+\item[\textup{\rus{А}})] $x$ 与 $\dfrac{\dd}{\dd x}$；
+\item[\textup{\rus{Б}})] $i\hbar\nabla$ 与 $\mathbf A(\mathbf r)$，其中 $\nabla$ 为纳布拉算子，$\mathbf A(\mathbf r)$ 为某向量函数，$\hbar$ 为普朗克常数。
+\end{enumerate}
+
+\item 质量为 $m$ 的物块用一根轻的、原长未形变的弹簧（劲度系数 $k$）连在竖直墙上，并获得了朝向墙的速度 $v_0$。物块不会撞到墙，沿一条直线在粗糙水平桌面上运动，物块与桌面间的滑动摩擦系数为 $\mu$。求物块运动到停止所需的时间。
+
+\item 两块平凸透镜以其平面相贴合，构成焦距为 $F_1$ 的透镜。若把这两块透镜以其凸面相贴合，并且在其间充满水，所得透镜的焦距 $F_2$ 是多少？已知玻璃折射率 $n_{\text{玻}}=1.66$，水折射率 $n_{\text{水}}=1.33$，两种情形中透镜的光轴重合。
+
+\item 在失重条件下，一个带正电的尘埃微粒绕一个带负电的大质量球体沿圆轨道运动。若球体瞬间失去 $40\%$ 的电荷，微粒的公转周期增大到多少倍？
+\end{enumerate}
+
+\section*{解答}
+
+\begin{enumerate}[label=\arabic*.]
+\item 记 $a_n$ 为所给 $n$ 阶行列式。按第一行展开：
+\[
+a_n=
+\underbrace{\begin{vmatrix}
+1&1&\cdots&0\\
+-1&1&\cdots&0\\
+\vdots&\vdots&\ddots&\vdots\\
+0&0&\cdots&1
+\end{vmatrix}_{(n-1)\times(n-1)}}_{=a_{n-1}}
+-
+\begin{vmatrix}
+-1&1&0&\cdots\\
+0&1&1&\cdots\\
+0&-1&1&\cdots\\
+\vdots&\vdots&\vdots&\ddots
+\end{vmatrix}_{(n-1)\times(n-1)} .
+\]
+第二个行列式按第一列展开，得 $-a_{n-2}$。故
+\[
+a_n=a_{n-1}+a_{n-2},
+\qquad a_1=1,\quad a_2=\begin{vmatrix}1&1\\-1&1\end{vmatrix}=2 .
+\]
+于是 $\{a_n\}$ 就是向左平移一位的 Fibonacci 数列：$a_n=F_{n+1}$。
+Fibonacci 数列的特征方程为 $x^{2}-x-1=0$，其根为
+$\varphi=\dfrac{1+\sqrt5}{2}$ 与 $1-\varphi=\dfrac{1-\sqrt5}{2}$，故
+\[
+a_n=F_{n+1}=\frac{\varphi^{\,n+1}-(1-\varphi)^{\,n+1}}{\sqrt5}.
+\]
+因此
+\[
+\lim_{n\to\infty}\frac{a_{n+1}}{a_n}
+=\lim_{n\to\infty}
+\frac{\varphi^{\,n+2}-(1-\varphi)^{\,n+2}}{\varphi^{\,n+1}-(1-\varphi)^{\,n+1}}
+=\varphi=\frac{1+\sqrt5}{2}.
+\]
+
+\item 所给曲线是圆周
+\[
+x^{2}+(y+1)^{2}=8 .
+\]
+令
+\[
+a=(x,\ y+1,\ 1),\qquad b=(1,\ x,\ y+1),\qquad c=(y+1,\ 1,\ x).
+\]
+则题中的行列式恰是混合积 $(a,b,c)$，由混合积的估计
+\[
+(a,b,c)\le |a|\,|b|\,|c| .
+\]
+而在该圆周上
+\[
+|a|=|b|=|c|=\sqrt{x^{2}+(y+1)^{2}+1}=\sqrt{8+1}=3,
+\]
+故行列式 $\le 3^{3}=27$。
+
+等号成立当且仅当 $a,b,c$ 两两正交且构成右手系。由于三个向量呈循环对称，
+\[
+a\cdot b=b\cdot c=c\cdot a=x+x(y+1)+(y+1),
+\]
+故正交条件化为
+\[
+x(y+1)+x+(y+1)=0,\qquad\text{即}\qquad x=-\frac{y+1}{y+2}.
+\]
+
+（译注：原文献只给出上述正交条件。把它与圆方程联立可进一步定出所有临界点。
+令 $u=y+1$，则 $x^{2}+u^{2}=8$ 与 $xu+x+u=0$ 联立给出
+$(u+2)^{2}(u^{2}-2u-2)=0$，即 $u=-2$ 或 $u=1\pm\sqrt3$。
+对应的点为 $(-2,-3)$、$(1-\sqrt3,\ \sqrt3)$ 与 $(1+\sqrt3,\ -\sqrt3)$。
+其中后两点处行列式等于 $+27$（取到上界），而点 $(-2,-3)$ 处三向量虽正交但成左手系，行列式等于 $-27$。）
+
+\item 用对数求导法：
+\[
+f_n'(x)=f_n(x)\left(\frac{2}{x+2}+\frac{3}{x+4}+\cdots+\frac{n+1}{x+2^{n}}
+-\frac{2}{x+3}-\frac{3}{x+9}-\cdots-\frac{n+1}{x+3^{n}}\right).
+\]
+于是
+\[
+f_n(0)=\prod_{k=1}^{n}\frac{(2^{k})^{k+1}}{(3^{k})^{k+1}}
+=\Bigl(\frac23\Bigr)^{\sum_{k=1}^{n}k(k+1)}
+=\Bigl(\frac23\Bigr)^{\frac{n(n+1)(n+2)}{3}},
+\]
+\[
+f_n'(0)=\Bigl(\frac23\Bigr)^{\frac{n(n+1)(n+2)}{3}}
+\left(\sum_{k=1}^{n}\frac{k+1}{2^{k}}-\sum_{k=1}^{n}\frac{k+1}{3^{k}}\right).
+\]
+取
+\[
+g(n)=\Bigl(\frac23\Bigr)^{-\frac{n(n+1)(n+2)}{3}}
+\]
+即得
+\[
+\lim_{n\to\infty}\bigl(f_n'(0)g(n)\bigr)
+=\sum_{k=1}^{\infty}\frac{k+1}{2^{k}}-\sum_{k=1}^{\infty}\frac{k+1}{3^{k}}
+=3-\frac54=\frac74\neq 0 .
+\]
+\textbf{答案：}$g(n)=\left(\dfrac23\right)^{-\frac{n(n+1)(n+2)}{3}}$，极限为 $\dfrac74$。
+
+\item 把积分分成 $(0,+\infty)$ 与 $(-\infty,0)$ 两段，并在第二段中作代换 $t=-x$，得
+\[
+I=\int_{0}^{\infty}\frac{x^{2}\bigl(e^{2\arctan x}+e^{-2\arctan x}\bigr)}{(1+x^{2})^{3}}\dd x .
+\]
+再作代换 $t=2\arctan x$（此时 $\dfrac{\dd x}{1+x^{2}}=\dfrac{\dd t}{2}$，
+且 $\dfrac{x^{2}}{(1+x^{2})^{2}}=\dfrac{\sin^{2}t}{4}$），得
+\[
+I=\frac18\int_{0}^{\pi}\sin^{2}t\,\bigl(e^{t}+e^{-t}\bigr)\dd t
+=\frac18\int_{0}^{\pi}\bigl(1-\cos 2t\bigr)\cosh t\,\dd t
+=\frac18\bigl(\sinh\pi-J\bigr),
+\]
+其中 $J=\displaystyle\int_{0}^{\pi}\cos 2t\,\cosh t\,\dd t$。
+分部积分两次：
+\[
+J=\Bigl[\sinh t\cos 2t\Bigr]_{0}^{\pi}+2\int_{0}^{\pi}\sin 2t\,\sinh t\,\dd t
+=\sinh\pi+2\Bigl(\Bigl[\sin 2t\cosh t\Bigr]_{0}^{\pi}-2J\Bigr)
+=\sinh\pi-4J .
+\]
+故 $5J=\sinh\pi$，即 $J=\dfrac{\sinh\pi}{5}$，从而
+\[
+I=\frac18\left(\sinh\pi-\frac{\sinh\pi}{5}\right)=\frac{\sinh\pi}{10}.
+\]
+（原文献在此处未把 $J$ 算完；中文版据同样的递推补出最后一步。）
+
+\item 四种颜色中，白、红、蓝各出现在两个面上，故
+\[
+\mathsf P(A)=\mathsf P(B)=\mathsf P(C)=\frac12 .
+\]
+同时含白与红的面只有一个（三色面），故 $\mathsf P(AB)=\dfrac14=\mathsf P(A)\mathsf P(B)$；
+同理 $\mathsf P(BC)=\mathsf P(B)\mathsf P(C)$，$\mathsf P(AC)=\mathsf P(A)\mathsf P(C)$。
+所以 $A,B,C$ \emph{两两独立}。
+
+但
+\[
+\mathsf P(ABC)=\frac14\neq \mathsf P(A)\mathsf P(B)\mathsf P(C)=\frac18 ,
+\]
+故 $A,B,C$ 在\emph{整体上}并不独立。
+
+\item 所求方程的任一解 $y$ 都与 $y_1,y_2$ 线性相关，故 Wronsky 行列式
+\[
+\begin{vmatrix}
+y_1&y_2&y\\
+y_1'&y_2'&y'\\
+y_1''&y_2''&y''
+\end{vmatrix}=0 .
+\]
+按第三列展开：
+\[
+y''\begin{vmatrix}y_1&y_2\\ y_1'&y_2'\end{vmatrix}
+-y'\begin{vmatrix}y_1&y_2\\ y_1''&y_2''\end{vmatrix}
++y\begin{vmatrix}y_1'&y_2'\\ y_1''&y_2''\end{vmatrix}=0 .
+\]
+代入 $y_1=x$，$y_2=1/x$（于是 $y_1'=1,\ y_1''=0,\ y_2'=-1/x^{2},\ y_2''=2/x^{3}$）：
+\[
+y''\begin{vmatrix}x&1/x\\ 1&-1/x^{2}\end{vmatrix}
+-y'\begin{vmatrix}x&1/x\\ 0&2/x^{3}\end{vmatrix}
++y\begin{vmatrix}1&-1/x^{2}\\ 0&2/x^{3}\end{vmatrix}=0,
+\]
+即
+\[
+-\frac{2}{x}y''-\frac{2}{x^{2}}y'+\frac{2}{x^{3}}y=0 .
+\]
+乘以 $-\dfrac{x^{3}}{2}$，得所求方程
+\[
+x^{2}y''+xy'-y=0 .
+\]
+\emph{验算：}$y=x$ 时 $y'=1,\ y''=0$，得 $0+x-x=0$；
+$y=1/x$ 时 $y'=-1/x^{2},\ y''=2/x^{3}$，得 $\dfrac{2}{x}-\dfrac{1}{x}-\dfrac{1}{x}=0$。
+
+\item \textbf{\rus{А}）}先把 $f(x)=e^{-1/x^{2}}$ 在 $x=0$ 处连续地补充定义（$x=0$ 是可去间断点）：
+\[
+f(x)=\begin{cases}e^{-1/x^{2}},& x\neq 0,\\ 0,& x=0.\end{cases}
+\]
+于是
+\[
+f'(0)=\lim_{x\to 0}\frac{e^{-1/x^{2}}}{x}=0,
+\]
+同理可得 $f^{(n)}(0)=0$ 对一切 $n$ 成立。故 $f$ 的 Maclaurin 级数为
+\[
+\sum_{n=0}^{\infty}\frac{f^{(n)}(0)}{n!}x^{n}\equiv 0 ,
+\]
+它在 $x\neq 0$ 处并不收敛到 $f(x)$。
+
+这并不与 Taylor 展开的唯一性定理相矛盾：定理说的是，\emph{若} $f$ 能表示成幂级数
+$\sum a_n(x-x_0)^{n}$，则该级数必是它的 Taylor 级数；反过来不成立——
+仅仅假定 $f$ 无穷次可微并形式地写出它的 Taylor 级数，丝毫不能保证该级数在 $x\neq x_0$ 处收敛（更不用说收敛到 $f$）。
+
+\textbf{\rus{Б}）}对复变量 $z$ 而言，由 Taylor 定理，在圆 $|z-z_0|<R$ 内解析的函数 $f(z)$
+必可在该圆内展成收敛的幂级数 $f(z)=\sum c_n(z-z_0)^{n}$，且展开唯一。
+
+但 $f(z)=e^{-1/z^{2}}$ 在 $z=0$ 的邻域内\emph{不解析}。事实上，沿实轴 $z=x\to 0$ 有
+$f(x)=e^{-1/x^{2}}\to 0$；而沿虚轴 $z=iy$ 有 $z^{2}=-y^{2}$，故
+$f(iy)=e^{1/y^{2}}\to +\infty$（当 $y\to 0$）。
+因此 $f$ 在 $z=0$ 附近无界，从而在该点不解析（$z=0$ 是它的本性奇点），
+也就不能展开成 Taylor 级数。
+
+\item 记
+\[
+S=\sum_{\substack{i,j,k\ge 0\\ i+j+k\le n}}2^{k}
+=\sum_{i=0}^{n}\sum_{j=0}^{n-i}\sum_{k=0}^{n-i-j}2^{k}.
+\]
+令 $m=n-i$、$l=n-i-j$，则
+\[
+S=\sum_{m=0}^{n}\sum_{l=0}^{m}\sum_{k=0}^{l}2^{k}
+=\sum_{m=0}^{n}\sum_{l=0}^{m}\bigl(2^{\,l+1}-1\bigr)
+=\sum_{m=0}^{n}\Bigl(2\bigl(2^{\,m+1}-1\bigr)-(m+1)\Bigr).
+\]
+于是
+\[
+S=4\sum_{m=0}^{n}2^{m}-\sum_{m=0}^{n}(m+3)
+=4\bigl(2^{\,n+1}-1\bigr)-\frac{(n+1)(n+6)}{2}
+=2^{\,n+3}-\frac{n^{2}+7n+14}{2}.
+\]
+（检验：$n=0$ 时得 $8-7=1$；$n=1$ 时得 $16-11=5$；$n=2$ 时得 $32-16=16$，均与原和相符。）
+
+\item 把等式两边与任意常向量 $\mathbf p$ 作内积，再用奥斯特罗格拉茨基--高斯公式：
+\[
+(\mathbf p,\mathbf I)=\oiint_{(S)}(\mathbf p,\mathbf r)(\mathbf A,\mathbf n)\dd\sigma
+=\iiint_{(V)}\operatorname{div}\bigl((\mathbf p,\mathbf r)\mathbf A\bigr)\dd V .
+\]
+由于 $\mathbf A$ 为常向量，
+\[
+\operatorname{div}\bigl((\mathbf p,\mathbf r)\mathbf A\bigr)
+=(\mathbf p,\mathbf r)\operatorname{div}\mathbf A+\bigl(\mathbf A,\operatorname{grad}(\mathbf p,\mathbf r)\bigr)
+=(\mathbf A,\mathbf p).
+\]
+故
+\[
+(\mathbf p,\mathbf I)=\iiint_{(V)}(\mathbf A,\mathbf p)\dd V=(\mathbf A,\mathbf p)V .
+\]
+由 $\mathbf p$ 的任意性即得
+\[
+\mathbf I=\mathbf A\,V .
+\]
+
+\item \textbf{\rus{А}）}作用在任意函数 $\psi$ 上：
+\[
+\left(\frac{\dd}{\dd x}x-x\frac{\dd}{\dd x}\right)\psi
+=\frac{\dd}{\dd x}(x\psi)-x\frac{\dd\psi}{\dd x}=\psi ,
+\]
+故
+\[
+\frac{\dd}{\dd x}x-x\frac{\dd}{\dd x}=1,
+\qquad\text{即}\qquad
+\Bigl[\,x,\ \tfrac{\dd}{\dd x}\,\Bigr]=-1 .
+\]
+
+\textbf{\rus{Б}）}同理，
+\[
+\bigl(i\hbar\nabla\,\mathbf A(\mathbf r)-\mathbf A(\mathbf r)\,i\hbar\nabla\bigr)\psi
+=i\hbar\bigl(\nabla\mathbf A(\mathbf r)-\mathbf A(\mathbf r)\nabla\bigr)\psi
+=i\hbar\bigl(\operatorname{div}\mathbf A(\mathbf r)\bigr)\psi ,
+\]
+故
+\[
+\bigl[\,i\hbar\nabla,\ \mathbf A(\mathbf r)\,\bigr]=i\hbar\operatorname{div}\mathbf A(\mathbf r).
+\]
+
+\item 恒定的力（此处即滑动摩擦力）并不改变物体在准弹性力作用下所作振动的\emph{特征}，
+只是把振动中心平移了。取平衡位置（$F_{\text{弹}}=F_{\text{摩}}$，即 $kx_0=\mu mg$）为坐标原点，
+记 $\omega=\sqrt{k/m}$，$x_0=\mu mg/k=\mu g/\omega^{2}$。
+
+考察到达第一个转折点（或停住）之前的运动。设
+\[
+x=x_{m1}\sin(\omega t+\varphi),\qquad v=\omega x_{m1}\cos(\omega t+\varphi).
+\]
+由 $t=0$ 时 $x=x_0$、$v=v_0$ 得
+\[
+\varphi=\arctan\frac{\omega x_0}{v_0},\qquad
+x_{m1}=\sqrt{x_0^{2}+\Bigl(\frac{v_0}{\omega}\Bigr)^{2}} .
+\]
+令 $\tau=v_0/(\mu g)$，则 $\dfrac{\omega x_0}{v_0}=\dfrac{1}{\omega\tau}$。
+第一段运动在 $\omega t_1+\varphi=\dfrac{\pi}{2}$ 时结束，故
+\[
+t_1=\frac{1}{\omega}\left(\frac{\pi}{2}-\arctan\frac{1}{\omega\tau}\right).
+\]
+
+若弹簧的能量足够，物体将继续反向运动，并且此后每经过半个周期，振幅减少 $2x_0$。
+这样的半周期共有
+\[
+n=\left\lfloor\frac{x_{m1}}{2x_0}\right\rfloor
+=\left\lfloor\frac12\sqrt{1+\omega^{2}\tau^{2}}\right\rfloor
+\]
+个。于是总运动时间为
+\[
+t_{\text{总}}=t_1+n\frac{T}{2}
+=\frac{1}{\omega}\left(\frac{\pi}{2}-\arctan\frac{1}{\omega\tau}
++\pi\left\lfloor\frac12\sqrt{1+\omega^{2}\tau^{2}}\right\rfloor\right),
+\qquad \tau=\frac{v_0}{\mu g},\ \ \omega=\sqrt{\frac{k}{m}} .
+\]
+
+\item 设两块透镜的曲面半径分别为 $R_1$ 与 $R_2$。
+
+\emph{平面相贴合}时，整个系统相当于一块双凸透镜（中间是玻璃--玻璃接触，不产生折射），
+故其光焦度为
+\[
+\frac{1}{F_1}=(n_{\text{玻}}-1)\left(\frac{1}{R_1}+\frac{1}{R_2}\right).
+\]
+
+\emph{凸面相贴合并在其间充水}时，光线依次经过：平面（空气$\to$玻璃，无光焦度）、
+玻璃$\to$水的曲面（半径 $R_1$，凸向水）、水$\to$玻璃的曲面（半径 $R_2$，凸向水）、
+平面（玻璃$\to$空气，无光焦度）。故总光焦度为
+\[
+\frac{1}{F_2}=\frac{n_{\text{玻}}-n_{\text{水}}}{R_1}+\frac{n_{\text{玻}}-n_{\text{水}}}{R_2}
+=(n_{\text{玻}}-n_{\text{水}})\left(\frac{1}{R_1}+\frac{1}{R_2}\right).
+\]
+两式相除得
+\[
+\frac{1}{F_2}=\frac{n_{\text{玻}}-n_{\text{水}}}{n_{\text{玻}}-1}\cdot\frac{1}{F_1}
+=\frac{1.66-1.33}{1.66-1}\cdot\frac{1}{F_1}
+=\frac{0.33}{0.66}\cdot\frac{1}{F_1}=\frac{1}{2F_1}.
+\]
+\textbf{答案：}$F_2=2F_1$。
+
+\item 取原圆轨道的半径为 $1$。电荷减少 $40\%$ 后，微粒转入一个椭圆轨道，其半轴记为 $a,b$（$b>a$）。
+转换发生的点 $B$ 是长半轴的端点，两条轨道在 $B$ 处有公切线。
+由于速度在该瞬间不变，而法向加速度减少了 $40\%$，故新轨道在 $B$ 处的曲率为
+$0.6$（旧轨道的曲率为 $1$）。
+
+取坐标系使新轨道为 $\dfrac{x^{2}}{a^{2}}+\dfrac{y^{2}}{b^{2}}=1$，且 $B=(0,b)$。
+在 $B$ 附近 $y=\dfrac{b}{a}\sqrt{a^{2}-x^{2}}$，故
+\[
+y'(0)=0,\qquad y''(0)=-\frac{b}{a^{2}},\qquad
+\text{曲率}=\frac{|y''|}{\bigl(1+(y')^{2}\bigr)^{3/2}}=\frac{b}{a^{2}} .
+\]
+令 $\dfrac{b}{a^{2}}=0.6$ 得
+\[
+a^{2}=\frac{5}{3}b .
+\]
+又因引力中心（即椭圆的焦点）到 $B$ 的距离为 $1$，得
+\[
+\sqrt{b^{2}-a^{2}}=b-1 .
+\]
+两式联立：$b^{2}-\dfrac{5}{3}b=(b-1)^{2}$，解得 $b=3$，进而 $a=\sqrt5$。
+
+由于转换瞬间速度矢量未变，微粒的面积速度（角动量）不变，故周期与轨道面积成正比：
+\[
+\frac{T_{\text{新}}}{T_{\text{旧}}}=\frac{\pi ab}{\pi\cdot 1^{2}}=ab=3\sqrt5\approx 6.71 .
+\]
+\textbf{答案：}周期增大到 $3\sqrt5\approx 6.71$ 倍。
+\end{enumerate}
+% END 合订原文 chapters/vseros2023.tex
+
+\chapter{2024 年}
+
+% BEGIN 合订原文 chapters/vseros2024.tex Git blob 3e38524c3a9cc66c7b02602b35fa4611c5b5884b
+\begin{center}
+\begin{minipage}{0.86\textwidth}
+\small 以 \rus{Георгий Николаевич Шуппе} 命名的全俄大学生物理数学奥林匹克，
+由乌特金梁赞国立无线电技术大学承办，2024 年 4 月 5--8 日举行。
+\end{minipage}
+\end{center}
+
+\section*{试题}
+
+\begin{enumerate}[label=\arabic*.]
+\item 设 $f_n(x)$ 是如下 $n$ 阶矩阵的行列式：其中 $a_{ij}=1+x^{2}$（当 $i=j$），
+$a_{ij}=x$（当 $|i-j|=1$），$a_{ij}=0$（当 $|i-j|\ge 2$），这里 $x\in(-1,1)$。
+作出函数
+\[
+F(x)=\lim_{n\to\infty}f_n(x)
+\]
+的图像。
+
+\item 找出 $20000$ 个满足方程 $A^{4}+E=0$ 的 $8\times8$ 矩阵，其元素都是绝对值不超过 $3/4$ 的实数。
+
+\item 平面上给定边长为 $a$ 的正方形。求由``从该点看正方形的视角等于 $45^{\circ}$''的那些点所组成的闭曲线的长度。
+
+\item 把地球看作球体，求连接圣彼得堡（北纬 $60^{\circ}$，东经 $30^{\circ}$）与马加丹（北纬 $60^{\circ}$，东经 $150^{\circ}$）
+的测地线（球面上的最短路，即球面与过球心的平面所截得的大圆）上最靠北的点的纬度与经度。
+
+\item 对哪些 $C\in\R$，由
+\[
+x_1=x_2=1,\qquad x_n=x_{n-1}-Cx_{n-2}
+\]
+定义的递推数列是周期数列？
+
+\item 解方程组
+\[
+\begin{cases}
+u^{3}+v^{3}+w^{3}=24,\\[2pt]
+uv(u+v)+vw(v+w)+wu(w+u)=xy(x+y)+yz(y+z)+zx(z+x),\\[2pt]
+xyz=8,\\
+u,v,w,x,y,z>0 .
+\end{cases}
+\]
+
+\item 计算积分
+\[
+\int_{0}^{\pi/2}\ln\!\bigl(\tan^{2024}x+\cot^{2024}x\bigr)\cdot\ln(\tan x)\dd x .
+\]
+
+\item 设算子 $\hat A$ 与 $\hat B$ 满足关系 $\hat A\hat B-\hat B\hat A=\hat I$，其中 $\hat I$ 为恒等算子。
+\begin{enumerate}
+\item[\textup{\rus{а}})] 求 $\hat A\hat B^{2}-\hat B^{2}\hat A$；
+\item[\textup{\rus{б}})] 求 $f(\hat A)\hat B-\hat B f(\hat A)$，其中 $f$ 为任意无穷次可微函数；
+\item[\textup{\rus{в}})] 证明：在有限维空间中不存在这样的线性算子。
+\end{enumerate}
+
+\item 面积为 $4\ \mathrm{cm}^{2}$ 的炽热硬币与墙平行放置，相距 $1\ \mathrm{m}$。
+把一块与墙平行的透镜沿公法线在墙与硬币之间移动，两次在墙上得到硬币的清晰像，
+且这两个像的面积之和为 $17\ \mathrm{cm}^{2}$。求该透镜的光焦度。
+
+\item 质量为 $M$、半径为 $R$ 的光滑半球置于光滑水平面上，一个质量为 $m$ 的小物体从半球的顶点开始下滑。
+求物体脱离半球表面时的高度 $h$。已知 $M/m=2$。
+
+\item 对热力学系统的平衡态，求各热学系数之间的联系：
+\[
+\alpha=\frac{1}{V_0}\left(\frac{\partial V}{\partial T}\right)_{P},\qquad
+\beta=-\frac{1}{V_0}\left(\frac{\partial V}{\partial P}\right)_{T},\qquad
+\gamma=\frac{1}{P_0}\left(\frac{\partial P}{\partial T}\right)_{V},
+\]
+其中 $P_0,V_0$ 分别为该热力学系统中的平均压强与平均体积。
+
+\item 把熔融的铅浇入一个绝热的、截面为矩形的铸型中，深度 $h=1\ \mathrm{cm}$。
+设铅的温度等于其熔点 $T_{\mathrm{Pb}}=600\ \mathrm{K}$，若热量只从表面散失、
+且表面温度可视为恒定且等于 $T_0=300\ \mathrm{K}$，估计铅完全凝固所需的时间 $\tau$。
+铅的数据：结晶潜热 $q=25\ \mathrm{kJ/kg}$，导热系数 $\lambda=35\ \mathrm{W/(m\cdot K)}$，
+密度 $\rho=11.3\times10^{3}\ \mathrm{kg/m^{3}}$。
+
+\item 一根无限长的载流 $I$ 导线在一个平面内被弯折，弯折处的曲率半径为 $R$，
+两段直线部分之间的夹角为 $\alpha$。求曲率中心处的磁感应强度。
+（提示：用毕奥--萨伐尔--拉普拉斯定律 $\dd\mathbf B=\dfrac{\mu_0 I}{4\pi}\dfrac{[\dd\mathbf l,\mathbf R]}{R^{3}}$。）
+\end{enumerate}
+
+\section*{解答}
+
+\begin{enumerate}[label=\arabic*.]
+\item 记 $a_n=f_n(x)$。按第一行展开：
+\[
+a_n=(1+x^{2})a_{n-1}-x\cdot
+\begin{vmatrix}
+x&x&0&\cdots\\
+0&1+x^{2}&x&\cdots\\
+0&x&1+x^{2}&\cdots\\
+\vdots&\vdots&\vdots&\ddots
+\end{vmatrix}
+=(1+x^{2})a_{n-1}-x^{2}a_{n-2}.
+\]
+初值为
+\[
+a_1=1+x^{2},\qquad
+a_2=\begin{vmatrix}1+x^{2}&x\\ x&1+x^{2}\end{vmatrix}=(1+x^{2})^{2}-x^{2}=1+x^{2}+x^{4}.
+\]
+用数学归纳法证明 $a_n=1+x^{2}+x^{4}+\cdots+x^{2n}$：归纳基础已验证。
+设结论对一切 $n<k$ 成立，则
+\[
+a_k=(1+x^{2})a_{k-1}-x^{2}a_{k-2}
+=a_{k-1}+x^{2}\bigl(a_{k-1}-a_{k-2}\bigr)
+=1+x^{2}+\cdots+x^{2k-2}+x^{2}\cdot x^{2k-2},
+\]
+即 $a_k=1+x^{2}+\cdots+x^{2k}$。于是
+\[
+f_n(x)=\frac{1-x^{2n+2}}{1-x^{2}},
+\qquad
+F(x)=\lim_{n\to\infty}f_n(x)=\frac{1}{1-x^{2}},\qquad x\in(-1,1).
+\]
+$F$ 是偶函数，$F(0)=1$，在 $[0,1)$ 上单调增且当 $x\to1-$ 时 $F(x)\to+\infty$；
+图像是以 $x=\pm1$ 为竖直渐近线、以 $y=0$ 为水平渐近线、关于 $y$ 轴对称、最低点为 $(0,1)$ 的``U 形''曲线。
+
+\item 先找满足 $A^{4}=-E$ 的 $2\times2$ 实矩阵。转角为 $\dfrac{\pi+2\pi k}{4}$（$k=0,1,2,3$）的旋转矩阵都可以：
+\[
+\frac{1}{\sqrt2}\begin{pmatrix}1&-1\\1&1\end{pmatrix},\quad
+\frac{1}{\sqrt2}\begin{pmatrix}-1&-1\\1&-1\end{pmatrix},\quad
+\frac{1}{\sqrt2}\begin{pmatrix}-1&1\\-1&-1\end{pmatrix},\quad
+\frac{1}{\sqrt2}\begin{pmatrix}1&1\\-1&1\end{pmatrix}.
+\]
+它们的元素绝对值都是 $1/\sqrt2\approx0.707<3/4$，满足要求。
+
+构造 $8\times8$ 矩阵的办法如下：把 $\{1,2,\dots,8\}$ 分成 $4$ 个无序对
+（分法有 $7\cdot5\cdot3=105$ 种：先给 $1$ 配对，再给余下 $6$ 个中的第一个配对，依此类推），
+然后在每一对所选编号的行与列的交叉处填入上述四个矩阵之一，其余 $48$ 个元素都取 $0$。
+这样得到的矩阵是分块对角形，每一块都满足 $A_i^{4}=-E$，故整个矩阵满足 $A^{4}=-E$，即 $A^{4}+E=0$。
+
+所得矩阵的个数为
+\[
+7\cdot5\cdot3\cdot4^{4}=105\cdot256=26880>20000 .
+\]
+取其中任意 $20000$ 个即为所求。
+
+\item 若点落在正方形四个顶角所对的\emph{对顶角区域}内，则看正方形的视角等于看它的对角线的视角。
+由圆周角定理，这四个区域中的每一段都是半径为
+\[
+\frac{a\sqrt2}{2\sin45^{\circ}}=a
+\]
+的圆弧（各为四分之一圆周）。
+
+若点落在正对着正方形四条边的四个半带状区域内，则看正方形的视角等于看最近那条边的视角。
+这四个区域中的每一段都是半径为
+\[
+\frac{a}{2\sin45^{\circ}}=\frac{a}{\sqrt2}
+\]
+的圆弧（同样各为四分之一圆周）。
+
+于是整条闭曲线由 $4$ 段半径为 $a$ 的四分之一圆弧与 $4$ 段半径为 $a/\sqrt2$ 的四分之一圆弧组成，总长为
+\[
+4\cdot a\cdot\frac{\pi}{2}+4\cdot\frac{a}{\sqrt2}\cdot\frac{\pi}{2}
+=2\pi a+\sqrt2\,\pi a=(2+\sqrt2)\pi a .
+\]
+\textbf{答案：}$(2+\sqrt2)\pi a$。
+
+\item 设 $\psi$ 为纬度，$\lambda$ 为经度，地球半径取 $1$。球坐标为 $(1,\psi,\lambda)$ 的点的 Descartes 坐标为
+\[
+x=\cos\psi\cos\lambda,\qquad y=\cos\psi\sin\lambda,\qquad z=\sin\psi .
+\]
+圣彼得堡 $P$：$\psi=60^{\circ},\ \lambda=30^{\circ}$，故
+$x_P=\frac{\sqrt3}{4},\ y_P=\frac14,\ z_P=\frac{\sqrt3}{2}$。
+马加丹 $M$：$\psi=60^{\circ},\ \lambda=150^{\circ}$，故
+$x_M=-\frac{\sqrt3}{4},\ y_M=\frac14,\ z_M=\frac{\sqrt3}{2}$。
+
+平面 $OPM$ 的方程为 $Ax+By+Cz=0$。代入 $P,M$ 得 $A=0,\ B=-2\sqrt3\,C$，
+即平面 $OPM$ 为 $2\sqrt3\,y-z=0$。把球面上点的坐标代入，得大圆的方程
+\[
+2\sqrt3\cos\psi\sin\lambda=\sin\psi,\qquad\text{即}\qquad \tan\psi=2\sqrt3\sin\lambda .
+\]
+当 $\sin\lambda=1$（即 $\lambda=90^{\circ}$）时 $\tan\psi$ 取最大值 $2\sqrt3$，
+此时 $\psi=\arctan\bigl(2\sqrt3\bigr)\approx73.9^{\circ}$。
+
+\textbf{答案：}北纬 $\arctan\bigl(2\sqrt3\bigr)\approx74^{\circ}$，东经 $90^{\circ}$。
+
+\item 先找出使等比数列（公比 $q$）满足该递推关系的全部 $q$：特征方程为 $q^{2}-q+C=0$。
+
+\textbf{1)} $C>1/4$。此时
+\[
+q_{1,2}=\frac{1\pm i\sqrt{4C-1}}{2}=\sqrt C\,(\cos\varphi\pm i\sin\varphi),
+\qquad \varphi=\arctan\sqrt{4C-1}.
+\]
+数列形如 $x_n=C^{n/2}\bigl(A\cos n\varphi+B\sin n\varphi\bigr)$。
+当 $1/4<C<1$ 时 $x_n\to0$；当 $C>1$ 时数列无界；二者都不是周期数列。
+当 $C=1$ 时 $\varphi=\arctan\sqrt3=\pi/3$，周期为 $6$：
+\[
+1,\ 1,\ 0,\ -1,\ -1,\ 0,\ 1,\ 1,\ 0,\ -1,\ -1,\ 0,\ \dots
+\]
+
+\textbf{2)} $C=1/4$。此时 $q_{1,2}=1/2$（重根）。令 $y_n=2^{n}x_n$，则 $y_n=2y_{n-1}-y_{n-2}$，
+即 $\{y_n\}$ 是等差数列，故 $x_n=y_n2^{-n}\to0$，不是周期数列。
+
+\textbf{3)} $C<1/4$。此时
+\[
+q_1=\frac{1-\sqrt{1-4C}}{2},\qquad q_2=\frac{1+\sqrt{1-4C}}{2},\qquad x_n=Aq_1^{n}+Bq_2^{n}.
+\]
+若 $q_2=1$ 即 $C=0$，则 $x_n\equiv1$，周期为 $1$。
+若 $q_2\neq1$，则 $q_1\neq1$，而由 $x_2/x_1=1$ 知该数列不是等比数列，即 $A\neq0$ 且 $B\neq0$。于是：
+\begin{itemize}
+\item $0<C<1/4$ 时 $|q_1|<|q_2|<1$，故 $x_n\to0$，不是周期数列；
+\item $C<0$ 时 $|q_2|>|q_1|>1$，故 $x_n\to\infty$，不是周期数列。
+\end{itemize}
+\textbf{答案：}$C=1$（周期 $6$）与 $C=0$（周期 $1$）。
+
+\item 先证两个不等式（$a,b,c>0$）。
+
+\emph{1）}把右式从左式中减去并分成三项：
+\[
+a^{3}+b^{3}-ab(a+b)=(a+b)(a-b)^{2}\ge0,
+\]
+\[
+b^{3}+c^{3}-bc(b+c)=(b+c)(c-b)^{2}\ge0,\qquad
+c^{3}+a^{3}-ca(c+a)=(c+a)(c-a)^{2}\ge0 .
+\]
+三式相加得 $2(a^{3}+b^{3}+c^{3})\ge ab(a+b)+bc(b+c)+ca(c+a)$，
+等号成立当且仅当 $a=b=c$。
+
+\emph{2）}$ab(a+b)+bc(b+c)+ca(c+a)\ge6abc$，因为左减右等于
+\[
+ab^{2}+ac^{2}-2abc+bc^{2}+ba^{2}-2abc+ca^{2}+cb^{2}-2abc
+=a(b-c)^{2}+b(c-a)^{2}+c(a-b)^{2}\ge0 ,
+\]
+等号成立当且仅当 $a=b=c$。
+
+把不等式 1）用于 $u,v,w$：
+\[
+uv(u+v)+vw(v+w)+wu(w+u)\le 2(u^{3}+v^{3}+w^{3})=48 .
+\]
+把不等式 2）用于 $x,y,z$：
+\[
+xy(x+y)+yz(y+z)+zx(z+x)\ge 6xyz=48 .
+\]
+结合题设的等式，三处都必须取到 $48$，于是两处都取到等号，
+即 $u=v=w$ 且 $x=y=z$，再由 $u^{3}+v^{3}+w^{3}=24$ 与 $xyz=8$ 得
+\[
+u=v=w=x=y=z=2 .
+\]
+
+\item \textbf{解法一。}作代换 $t=\tan x$（$\dd x=\dfrac{\dd t}{1+t^{2}}$），再令 $u=\ln t$（$t=e^{u}$）：
+\[
+J=\int_{0}^{\infty}\frac{\ln\bigl(t^{2024}+t^{-2024}\bigr)\ln t}{1+t^{2}}\dd t
+=\int_{-\infty}^{+\infty}\frac{\ln\bigl(e^{2024u}+e^{-2024u}\bigr)\,u\,e^{u}}{1+e^{2u}}\dd u
+=\int_{-\infty}^{+\infty}\frac{\ln\bigl(2\cosh 2024u\bigr)\,u}{2\cosh u}\dd u .
+\]
+最后的被积函数是奇函数，而积分区间关于原点对称，故 $J=0$。
+
+\textbf{解法二（更简洁）。}作代换 $t=\frac{\pi}{2}-x$：
+\[
+J=\int_{0}^{\pi/2}\ln\!\bigl(\tan^{2024}t+\cot^{2024}t\bigr)\cdot\ln(\cot t)\dd t
+=\int_{0}^{\pi/2}\ln\!\bigl(\tan^{2024}t+\cot^{2024}t\bigr)\cdot\Bigl(-\ln(\tan t)\Bigr)\dd t=-J .
+\]
+故 $J=0$。
+
+\item \textbf{\rus{а}）}补上 $\pm\hat B\hat A\hat B$：
+\[
+\hat A\hat B^{2}-\hat B^{2}\hat A
+=(\hat A\hat B-\hat B\hat A)\hat B+\hat B(\hat A\hat B-\hat B\hat A)
+=\hat I\hat B+\hat B\hat I=2\hat B .
+\]
+
+\textbf{\rus{б}）}设 $f(x)=\sum_{n\ge0}\dfrac{f^{(n)}(0)}{n!}x^{n}$，则
+\[
+f(\hat A)\hat B-\hat B f(\hat A)
+=\sum_{n\ge0}\frac{f^{(n)}(0)}{n!}\bigl(\hat A^{n}\hat B-\hat B\hat A^{n}\bigr).
+\]
+由归纳法易得 $\hat A^{n}\hat B-\hat B\hat A^{n}=n\hat A^{\,n-1}$（$n=1$ 时即题设；
+若对 $n$ 成立，则 $\hat A^{n+1}\hat B-\hat B\hat A^{n+1}
+=\hat A(\hat A^{n}\hat B)-\hat B\hat A^{n+1}
+=\hat A(\hat B\hat A^{n}+n\hat A^{n-1})-\hat B\hat A^{n+1}
+=(\hat A\hat B-\hat B\hat A)\hat A^{n}+n\hat A^{n}=(n+1)\hat A^{n}$）。于是
+\[
+f(\hat A)\hat B-\hat B f(\hat A)
+=\sum_{n\ge1}\frac{f^{(n)}(0)}{n!}\,n\hat A^{\,n-1}
+=\sum_{k\ge0}\frac{f^{(k+1)}(0)}{k!}\hat A^{\,k}=f'(\hat A).
+\]
+\textbf{答案：}$f(\hat A)\hat B-\hat B f(\hat A)=f'(\hat A)$。
+
+（译注：原文献给出的答案是 $-f'(\hat A)$，与它自己上面 \emph{\rus{а}}) 的结论矛盾——
+取 $f(x)=x$ 时应得 $[\hat A,\hat B]=\hat I$，而 $-f'(\hat A)=-\hat I$。
+符号错误源于归纳时把 $\hat B\hat A^{n}-\hat A^{n}\hat B$ 与 $\hat A^{n}\hat B-\hat B\hat A^{n}$ 弄反了。
+中文版按核验后的正确结论写出；也可取 $\hat A=x$、$\hat B=-\dfrac{\dd}{\dd x}$ 直接验证：$[\hat A,\hat B]=\hat I$，
+而 $[f(\hat A),\hat B]\psi=-f(x)\psi'+(f\psi)'=f'(x)\psi$，即 $[f(\hat A),\hat B]=f'(\hat A)$。）
+
+\textbf{\rus{в}）}对矩阵的迹有 $\operatorname{tr}(AB)=\operatorname{tr}(BA)$，故
+$\operatorname{tr}(AB-BA)=0$；但 $\operatorname{tr}E=n\neq0$。矛盾，故有限维空间中不存在这样的算子。
+
+\item 设光焦度为 $D$，硬币到透镜的距离为 $x$，则像距为 $1-x$（单位：m）。由薄透镜公式
+\[
+\frac1x+\frac{1}{1-x}=D\quad\Longrightarrow\quad x^{2}-x+\frac1D=0 ,
+\]
+故 $x_{1,2}=\dfrac{1\pm\sqrt{1-4/D}}{2}$，当 $D>4$ 时有两个（正）根，且 $x_1+x_2=1$。
+
+横向放大率 $m=\dfrac{1-x}{x}$，像的面积 $S=S_0m^{2}$。因 $x_2=1-x_1$，两支的放大率互为倒数：
+$m_2=1/m_1$。记 $q=m_1^{2}$，则
+\[
+S_1=S_0q,\qquad S_2=\frac{S_0}{q},\qquad
+S_1+S_2=17,\quad S_0=4 .
+\]
+故 $q+\dfrac1q=\dfrac{17}{4}$，即 $4q^{2}-17q+4=0$，解得 $q=4$ 或 $q=\dfrac14$。
+取 $q=4$ 得 $m_1=2$，于是 $\dfrac{1-x_1}{x_1}=2$，即 $x_1=\dfrac13$，$x_2=\dfrac23$。
+代入透镜公式：
+\[
+D=\frac{1}{x_1}+\frac{1}{x_2}=3+\frac32=\frac92=4.5\ \text{屈光度}.
+\]
+\textbf{答案：}$+4.5$ 屈光度。
+
+\item 设 $\alpha$ 为物体相对球心所转过的角（从顶点算起），记 $c=\cos\alpha$，
+$\mu=\dfrac{m}{M+m}=\dfrac13$。物体相对半球的速度沿切线方向，大小记为 $v=R\dot\alpha$；
+半球只有水平速度 $\dot X$。由水平方向动量守恒
+\[
+M\dot X+m(\dot X+v\cos\alpha)=0\quad\Longrightarrow\quad \dot X=-\mu v\cos\alpha .
+\]
+动能
+\[
+T=\frac12M\dot X^{2}+\frac12m\bigl[(\dot X+v\cos\alpha)^{2}+v^{2}\sin^{2}\alpha\bigr]
+=\frac12mv^{2}\bigl(1-\mu\cos^{2}\alpha\bigr).
+\]
+能量守恒（$h=R\cos\alpha$ 为物体所在高度）：
+\[
+mgR(1-c)=\frac12mv^{2}\Bigl(1-\frac{c^{2}}{3}\Bigr)
+\quad\Longrightarrow\quad
+\frac{v^{2}}{R}=\frac{6g(1-c)}{3-c^{2}} .
+\]
+沿``由球心指向物体''的径向外方向写牛顿第二定律。物体加速度的径向分量为 $\ddot X\sin\alpha-\dfrac{v^{2}}{R}$；
+支持力 $N$ 沿径向外方向，重力的径向分量为 $-mg\cos\alpha$，故
+\[
+m\Bigl(\ddot X\sin\alpha-\frac{v^{2}}{R}\Bigr)=N-mg\cos\alpha .
+\]
+脱离时 $N=0$，于是
+\[
+\frac{v^{2}}{R}=\ddot X\sin\alpha+g\cos\alpha . \tag{$\ast$}
+\]
+由 $\dot X=-\frac13 v\cos\alpha$ 得
+$\ddot X=-\frac13\bigl(\dot v\cos\alpha-\frac{v^{2}}{R}\sin\alpha\bigr)$。
+把能量关系对时间求导可得
+\[
+\dot v=\frac{3g\sin\alpha\,(3-2c+c^{2})}{(3-c^{2})^{2}} .
+\]
+把以上各式代入 $(\ast)$，约去 $g$ 并乘以 $(3-c^{2})^{2}$，得
+\[
+2(1-c)(2+c^{2})(3-c^{2})=-c(1-c^{2})(3-2c+c^{2})+c(3-c^{2})^{2},
+\]
+化简为
+\[
+2c^{3}-18c+12=0,\qquad\text{即}\qquad c^{3}-9c+6=0 .
+\]
+该三次方程在 $(0,1)$ 内的根为（令 $c=2\sqrt3\cos\theta$ 即得 $6\sqrt3\cos3\theta+6=0$）
+\[
+c=2\sqrt3\cos\left(\frac{\pi}{3}+\frac13\arccos\frac{1}{\sqrt3}\right)\approx0.7057 .
+\]
+（另两根为 $2.582$ 与 $-3.292$，均不合物理意义。）
+
+\textbf{答案：}$h=R\cos\alpha\approx0.706\,R$。
+
+（译注：原文献在最后一步写出的末态方程与之等价（$\cos^{3}\alpha-3a\cos\alpha+2a=0$，
+其中 $a=\frac{M+m}{m}=3$），但随后给出的闭式解 $h=R(\sqrt[3]{9}-\sqrt[3]{3})\approx0.638R$
+对应的是方程 $x^{3}+9x-6=0$，与上面导出的方程不符，也代不回运动方程；
+中文版按核验后的结果给出。）
+
+\item 设 $P=P(V,T)$，其全微分为
+\[
+\dd P=\left(\frac{\partial P}{\partial T}\right)_{V}\dd T+\left(\frac{\partial P}{\partial V}\right)_{T}\dd V .
+\]
+令 $\dd P=0$（等压过程），得
+\[
+\left(\frac{\partial P}{\partial T}\right)_{V}
++\left(\frac{\partial P}{\partial V}\right)_{T}\left(\frac{\partial V}{\partial T}\right)_{P}=0,
+\]
+即熟知的循环关系
+\[
+\left(\frac{\partial P}{\partial V}\right)_{T}
+\left(\frac{\partial V}{\partial T}\right)_{P}
+\left(\frac{\partial T}{\partial P}\right)_{V}=-1 .
+\]
+把
+\[
+\left(\frac{\partial V}{\partial T}\right)_{P}=\alpha V_0,\qquad
+\left(\frac{\partial V}{\partial P}\right)_{T}=-\beta V_0,\qquad
+\left(\frac{\partial P}{\partial T}\right)_{V}=\gamma P_0
+\]
+代入 $\left(\dfrac{\partial P}{\partial T}\right)_{V}
+\left(\dfrac{\partial T}{\partial V}\right)_{P}
+\left(\dfrac{\partial V}{\partial P}\right)_{T}=-1$：
+\[
+\gamma P_0\cdot\frac{1}{\alpha V_0}\cdot(-\beta V_0)=-1
+\quad\Longrightarrow\quad
+\gamma P_0\frac{\beta}{\alpha}=1 .
+\]
+\textbf{答案：}$\alpha=P_0\beta\gamma$。
+
+\item 设 $\dd t$ 时间内凝固了厚度为 $\dd x$ 的一层（$x$ 为该层到表面的距离）。
+这层质量为 $\dd m=\rho S\dd x$，放出的结晶潜热为
+\[
+\dd Q_1=q\,\dd m=q\rho S\,\dd x .
+\]
+由热传导方程，通过与表面相距 $x$、面积为 $S$ 的层面传出的热量满足
+\[
+\frac{\dd Q_2}{\dd t}=\lambda\,\frac{S\,(T_{\mathrm{Pb}}-T_0)}{x},
+\qquad\text{即}\qquad
+\dd Q_2=\lambda\,\frac{S\,(T_{\mathrm{Pb}}-T_0)}{x}\dd t .
+\]
+由 $\dd Q_1=\dd Q_2$ 得
+\[
+q\rho S\,\dd x=\lambda\,\frac{S\,(T_{\mathrm{Pb}}-T_0)}{x}\dd t
+\quad\Longrightarrow\quad
+q\rho\,x\,\dd x=\lambda\,(T_{\mathrm{Pb}}-T_0)\dd t .
+\]
+由边界条件 $x(0)=0$、$x(\tau)=h$ 积分：
+\[
+q\rho\frac{h^{2}}{2}=\lambda\,(T_{\mathrm{Pb}}-T_0)\,\tau,
+\qquad
+\tau=\frac{q\rho h^{2}}{2\lambda\,(T_{\mathrm{Pb}}-T_0)} .
+\]
+代入数据：
+\[
+\tau=\frac{25\times10^{3}\times11.3\times10^{3}\times10^{-4}}{2\times35\times300}
+=\frac{2.825\times10^{4}}{2.1\times10^{4}}\approx1.35\ \mathrm{s}.
+\]
+\textbf{答案：}$\tau\approx1.3\ \mathrm{s}$。
+
+\item 由于问题是``平面的''，$\dd\mathbf l\perp\mathbf R$，故
+$\dd B=\dfrac{\mu_0 I}{4\pi}\dfrac{\dd l}{R^{2}}$。
+
+\textbf{1）}圆弧部分：$\dd l=R\,\dd\varphi$，故
+\[
+\dd B_1=\frac{\mu_0 I}{4\pi}\frac{R\,\dd\varphi}{R^{2}}
+=\frac{\mu_0 I}{4\pi}\frac{\dd\varphi}{R}.
+\]
+两段直线之间的夹角为 $\alpha$，故导线的总转角（也就是圆弧所对的圆心角）为 $\pi-\alpha$，于是
+\[
+B_1=\frac{\mu_0 I}{4\pi R}(\pi-\alpha).
+\]
+
+\textbf{2）}两段直线部分：每一段都是半无限长直导线，它到曲率中心的垂足恰为切点（垂距为 $R$），
+故各贡献 $\dfrac{\mu_0 I}{4\pi R}$，两段合起来
+\[
+B_2=\frac{\mu_0 I}{2\pi R}.
+\]
+（这也等于一根无限长直导线在距离 $R$ 处产生的磁场，可由安培环路定理 $2\pi R\,B=\mu_0 I$ 看出。）
+
+由叠加原理
+\[
+B=B_1+B_2=\frac{\mu_0 I}{2\pi R}\left(1+\frac{\pi-\alpha}{2}\right).
+\]
+\end{enumerate}
+% END 合订原文 chapters/vseros2024.tex
+
+\chapter{2025 年}
+
+% BEGIN 合订原文 chapters/vseros2025.tex Git blob c2aa51d611a9f9f7ed6714fc81b9cdcf16b5858e
+\begin{center}
+\begin{minipage}{0.86\textwidth}
+\small 以 \rus{Георгий Николаевич Шуппе} 命名的全俄大学生物理数学奥林匹克，
+由乌特金梁赞国立无线电技术大学承办，2025 年 3 月 28--31 日举行。
+\end{minipage}
+\end{center}
+
+\section*{试题}
+
+\begin{enumerate}[label=\arabic*.]
+\item 给定 $2n+1$ 阶方阵 $A_n$：它的中心元素为 $0$；紧贴中心元素的那个方框由 $1$ 与 $-1$ 组成，
+其中位于中心元素\emph{下方与右方}的元素取负、其余取正；再外一个方框由 $2$ 与 $-2$ 组成，依此类推。
+试计算 $\det A_{2025}$。例如
+\[
+A_1=\begin{pmatrix}1&1&1\\1&0&-1\\1&-1&-1\end{pmatrix},\qquad
+A_2=\begin{pmatrix}
+2&2&2&2&2\\
+2&1&1&1&2\\
+2&1&0&-1&-2\\
+2&1&-1&-1&-2\\
+2&2&-2&-2&-2
+\end{pmatrix}.
+\]
+
+\item 设 $G$ 是全体非退化 $n$ 阶方阵所成的集合。矩阵 $A=(a_{ij})$（关于矩阵乘法）与 $G$ 中每个矩阵都可交换，
+且对一切 $i,j$ 都有 $|a_{ij}|\le 2025$。求 $\det A$ 的最大值。
+
+\item 常数 $k$ 取得使立方体 $\{0\le x\le1,\ 0\le y\le1,\ 0\le z\le1\}$ 的表面恰有 $1/3$ 落在平面
+\[
+P=\{\,2x+2y+kz=3\,\}
+\]
+的下方。问：该立方体的体积有多大的部分落在 $P$ 的下方？
+
+\item 计算极限
+\[
+\lim_{n\to\infty}\Bigl(\sqrt[n]{2024}+\sqrt[n]{2025}-1\Bigr)^{n}.
+\]
+
+\item 设 $f(x)=\ln\bigl(2x-x^{2}\bigr)$。求 $f^{(2024)}(1)$ 与 $f^{(2025)}(1)$。
+
+\item 计算积分
+\[
+\int_{0}^{4}\ln\bigl(\sqrt{x}+\sqrt{x+1}\bigr)\dd x .
+\]
+
+\item 计算第一型曲面积分
+\[
+\iint_{\Sigma}\bigl(x^{4}+2y^{2}z^{2}\bigr)\dd S,
+\qquad \Sigma=\{\,x^{2}+y^{2}+z^{2}=3\,\}.
+\]
+
+\item 计算极限
+\[
+\lim_{M\to\infty}\sqrt[M]{\ \sum_{k+n\le M}\binom{n}{k}}\ .
+\]
+
+\item 求量子力学算子
+\[
+\frac{\dd^{2}}{\dd x^{2}}+\frac{2}{x}\frac{\dd}{\dd x}
+\]
+的本征函数与本征值。
+
+\item 一只圆柱形水桶底部有一个孔。若往桶中装入半桶水银，水银会在 $1$ 小时内流尽。
+若先装入同样多的水银、再在水银之上把水灌满到桶口，这些水银能否在 $48$ 分钟内流尽？
+设流速与压强的平方根成正比，水的密度为水银的 $1/13.5$。
+
+\item 给定一只电荷为 $8\ \mathrm{mC}$ 的电容器，以及两个电阻 $R$ 与 $r$。
+先把 $R$ 与 $r$ 串联后让电容器放电 $10\ \mathrm{s}$，其电荷减为 $4\ \mathrm{mC}$；
+再把 $R$ 与 $r$ 并联后让电容器放电 $10\ \mathrm{s}$，其电荷减为 $125\ \mathrm{\mu C}$。求 $R/r$。
+
+\item 把金属中的电子气看成 Maxwell 分布，其分布密度为
+\[
+f(v_x,v_y,v_z)=\left(\frac{m}{2\pi kT}\right)^{3/2}
+\exp\!\left(-\frac{m\bigl(v_x^{2}+v_y^{2}+v_z^{2}\bigr)}{2kT}\right),
+\]
+其中 $m$ 为电子质量、$T$ 为温度、$v_x,v_y,v_z$ 为速度分量。设金属中电子数密度为 $n_0$，
+求热电子发射的电流密度。
+
+\item 五名游客走在阿斯特拉罕州一望无际的平坦草原上，看见 $250\ \mathrm{m}$ 之外有一片``湖''，
+他们错把它当成了巴斯昆恰克湖。然而当他们试图走近时，这片``湖''却总是后退，与他们的距离始终不变。
+请解释他们看见了什么，并估计地面附近的温度 $T$。已知：游客身高 $1.7\ \mathrm{m}$；
+该高度处光的折射率 $n_1=1.0002623$；高于 $1\ \mathrm{m}$ 处气温可视为恒定且等于 $T_1=30^{\circ}\mathrm{C}$。
+设压强恒定，且 $(n-1)$ 与气体中粒子数密度成正比。
+\end{enumerate}
+
+\section*{解答}
+
+\begin{enumerate}[label=\arabic*.]
+\item 把行与列都用 $i,j\in\{-n,\dots,n\}$ 编号（中心为 $0$）。按题意
+\[
+a_{ij}=\varepsilon_{ij}\max(|i|,|j|),\qquad
+\varepsilon_{ij}=\begin{cases}
+-1,& i\ge0\ \text{且}\ j\ge0\ \text{且}\ (i,j)\neq(0,0),\\
++1,& \text{其余情形},
+\end{cases}
+\]
+且 $a_{00}=0$。
+
+对每个 $j=1,\dots,n$ 作列变换 $C_j\leftarrow C_j+C_{-j}$（不改变行列式）。新列的第 $i$ 行为
+\[
+a_{ij}+a_{i,-j}=
+\begin{cases}
+2\max(|i|,j),& i<0,\\
+-\max(i,j)+\max(i,j)=0,& i\ge0
+\end{cases}
+\]
+（$i=0$ 时同样为 $-j+j=0$）。于是新的第 $j$（$j\ge1$）列在所有 $i\ge0$ 的行上都是 $0$。
+
+把行的次序调整为 $i=0,1,\dots,n$，再排 $i=-n,\dots,-1$（把 $n+1$ 行整体前移，
+相邻换位共 $n(n+1)$ 次，符号不变）。此时矩阵呈分块上三角形
+\[
+\begin{pmatrix} R' & 0\\ X & Q'\end{pmatrix},
+\qquad
+\det A_n=\det R'\cdot\det Q',
+\]
+其中 $R'$ 是行 $i=0,\dots,n$ 与列 $j=-n,\dots,0$ 相交的子块，$Q'$ 是行 $i=-n,\dots,-1$ 与列 $j=1,\dots,n$ 相交的子块。
+
+\emph{计算 $\det Q'$。}提出各列的因子 $2$：
+$\det Q'=2^{n}\det T$，其中 $T(a,b)=\max(a,b)$，行按 $a=n,n-1,\dots,1$、列按 $b=1,\dots,n$ 排列。
+对 $a=n,n-1,\dots,2$ 依次作 $R_a\leftarrow R_a-R_{a-1}$（每次都减的是未经改动的上一行），得
+\[
+T(a,b)-T(a-1,b)=\max(a,b)-\max(a-1,b)=\begin{cases}1,& b\le a-1,\\ 0,& b\ge a,\end{cases}
+\]
+而 $R_1$ 保持为 $(1,2,\dots,n)$。按最后一列展开（只有 $R_1$ 在该列非零，且余子式符号为 $(-1)^{n+n}=1$）：
+$\det T=n\det T'$，其中 $T'$ 是 $a=n,\dots,2$ 行、$b=1,\dots,n-1$ 列的矩阵，元素为 $1\iff b\le a-1$。
+把 $T'$ 的列序反转即得一只含 $1$ 的下三角矩阵，故
+$\det T'=(-1)^{(n-1)(n-2)/2}$。于是
+\[
+\det Q'=2^{n}\,n\,(-1)^{\frac{(n-1)(n-2)}{2}}.
+\]
+
+\emph{计算 $\det R'$。}把列按 $k=-j=n,n-1,\dots,0$ 排列，元素为
+$R'(i,k)=\max(i,k)$（$k\ge1$）与 $R'(i,0)=-i$。反转这 $n+1$ 列的次序（符号因子 $(-1)^{n(n+1)/2}$），
+化为列序 $k=0,1,\dots,n$ 的矩阵 $R_0$。对 $i=n,n-1,\dots,1$ 依次作 $R_i\leftarrow R_i-R_{i-1}$：
+当 $k\ge1$ 时得 $\max(i,k)-\max(i-1,k)=1$（若 $k\le i-1$）或 $0$（若 $k\ge i$）；当 $k=0$ 时得 $-1$。
+而 $R_0$ 行保持为 $(0,1,2,\dots,n)$。按第 $1$ 行（$i=1$）展开：该行只有 $k=0$ 处的 $-1$ 非零，
+余子式符号为 $(-1)^{1+0}=-1$，故 $\det R_0=\det S$，$S$ 由行 $i=0,2,3,\dots,n$ 与列 $k=1,\dots,n$ 组成：
+其首行为 $(1,2,\dots,n)$，其余各行为 $(1,\dots,1,0,\dots,0)$（$i$ 行恰有 $i-1$ 个 $1$）。
+再按最后一列展开（只有首行非零，余子式符号 $(-1)^{n-1}$），余下的矩阵是只含 $1$ 的下三角矩阵，故
+\[
+\det R_0=n\,(-1)^{n-1},\qquad
+\det R'=n\,(-1)^{n-1}\,(-1)^{\frac{n(n+1)}{2}} .
+\]
+
+\emph{合并。}记
+\[
+E=\frac{n(n+1)}{2}+(n-1)+\frac{(n-1)(n-2)}{2}
+=\frac{(n^{2}+n)+(n^{2}-3n+2)}{2}+n-1
+=n^{2}-n+1+n-1=n^{2},
+\]
+于是
+\[
+\det A_n=2^{n}n^{2}(-1)^{E}=(-1)^{n^{2}}n^{2}2^{n}=(-1)^{n}n^{2}2^{n}.
+\]
+（直接验算：$n=1$ 时 $\det A_1=-2$，$n=2$ 时 $\det A_2=16$，均与公式相符。）
+
+\textbf{答案：}$\det A_{2025}=(-1)^{2025}\cdot2025^{2}\cdot2^{2025}=-2025^{2}\cdot2^{2025}$。
+
+\item 我们证明：与\emph{所有}可逆矩阵都可交换的矩阵必为纯量矩阵 $A=\lambda E$。
+
+取 $B$ 为对角线与上对角线全为 $1$、其余为 $0$ 的上三角矩阵（可逆）。比较 $AB$ 与 $BA$ 的 $(i,j)$ 元：
+\[
+(AB)_{ij}=a_{i,j-1}+a_{ij},\qquad (BA)_{ij}=a_{i+1,j}+a_{ij}
+\]
+（约定 $a_{i,0}=0$、$a_{n+1,j}=0$）。由 $AB=BA$ 得：对 $j\ge2$ 有 $a_{i,j-1}=a_{i+1,j}$，对 $j=1$ 有 $a_{i+1,1}=0$，
+对 $i=n$、$j\ge2$ 有 $a_{n,j-1}=0$。由此可知 $a_{ij}$ 只依赖于 $i-j$，且 $i<j$ 时 $a_{ij}=0$，即 $A$ 是下三角的 Toeplitz 矩阵。
+
+再取 $D=\operatorname{diag}(1,2,\dots,n)$（可逆）。由 $AD=DA$ 得 $a_{ij}\cdot j=i\cdot a_{ij}$，
+即 $(i-j)a_{ij}=0$，故 $i\neq j$ 时 $a_{ij}=0$：$A=\operatorname{diag}(d_1,\dots,d_n)$ 为对角矩阵。
+
+最后，对任意 $i\neq j$，取 $N$ 为仅在 $(i,j)$ 处等于 $1$、其余为 $0$ 的矩阵，则 $E+N$ 可逆（$\det(E+N)=1$）。
+由 $A(E+N)=(E+N)A$ 得 $AN=NA$，比较 $(i,j)$ 元即得 $d_i=d_j$。故 $d_1=\cdots=d_n=\lambda$，
+即 $A=\lambda E$，$\det A=\lambda^{n}$。
+
+由 $|a_{ij}|\le2025$ 知 $|\lambda|\le2025$，故最大值在 $\lambda=2025$ 处取到。
+
+\textbf{答案：}$\max\det A=2025^{\,n}$。
+
+\item 立方体表面积为 $6$，故落在 $P$ 下方的表面积应为 $2$。``下方''指 $2x+2y+kz\le3$。
+
+\emph{底面 $z=0$：}条件为 $x+y\le3/2$，在单位正方形中截得一个五边形，面积 $1-\frac12\cdot\frac12\cdot\frac12=\frac78$。
+
+平面与 $z=0$ 的交线恒为 $x+y=3/2$。若 $k<3$，则点 $(0,0,1)$ 在 $P$ 下方，于是前面与左面各有不少于 $2/3$ 在下方，
+总面积不少于 $\frac43+\frac78>2$，不合要求。故 $k\ge3$，此时顶面（$z=1$）上没有点在 $P$ 下方。
+
+\emph{面 $x=0$（以及对称的面 $y=0$）：}条件为 $2y+kz\le3$，在单位正方形中截得一个梯形，
+其两条平行边分别为 $3/k$（在 $y=0$ 处）与 $1/k$（在 $y=1$ 处），面积 $\dfrac{3/k+1/k}{2}=\dfrac{2}{k}$。
+
+\emph{面 $x=1$（以及对称的面 $y=1$）：}条件为 $2y+kz\le1$，截得直角边为 $1/2$ 与 $1/k$ 的直角三角形，
+面积 $\dfrac{1}{2}\cdot\dfrac12\cdot\dfrac1k=\dfrac{1}{4k}$。
+
+于是
+\[
+\frac78+2\cdot\frac{2}{k}+2\cdot\frac{1}{4k}=2
+\ \Longrightarrow\ \frac78+\frac{9}{2k}=2
+\ \Longrightarrow\ k=4 .
+\]
+
+\emph{求体积。}此时条件为 $x+y+2z\le\dfrac32$。先算单纯形 $\{x,y,z\ge0,\ x+y+2z\le3/2\}$ 的体积：
+它在三轴上的截距为 $3/2,\ 3/2,\ 3/4$，体积 $\dfrac{1}{6}\cdot\dfrac32\cdot\dfrac32\cdot\dfrac34=\dfrac{27}{96}$。
+再减去越出立方体的两个角：$x>1$ 部分令 $x=1+x'$，条件变为 $x'+y+2z\le1/2$，截距 $1/2,1/2,1/4$，
+体积 $\dfrac{1}{6}\cdot\dfrac12\cdot\dfrac12\cdot\dfrac14=\dfrac{1}{96}$；$y>1$ 部分同理；
+$x>1$ 且 $y>1$ 以及 $z>1$ 的部分均为空。故所求体积为
+\[
+\frac{27}{96}-\frac{2}{96}=\frac{25}{96}.
+\]
+\textbf{答案：}$\dfrac{25}{96}$。
+
+\item 令极限为 $a$。取对数并作代换 $x=1/n$：
+\[
+\ln a=\lim_{n\to\infty}n\ln\bigl(2024^{1/n}+2025^{1/n}-1\bigr)
+=\lim_{x\to 0}\frac{\ln\bigl(2024^{x}+2025^{x}-1\bigr)}{x}.
+\]
+这是 $0/0$ 型，由 L'H\^{o}pital 法则
+\[
+\ln a=\lim_{x\to0}\frac{2024^{x}\ln2024+2025^{x}\ln2025}{2024^{x}+2025^{x}-1}
+=\ln2024+\ln2025=\ln(2024\cdot2025).
+\]
+\textbf{答案：}$a=2024\cdot2025=4098600$。
+
+\item 注意 $2x-x^{2}=1-(x-1)^{2}$，故 $f(x)=g(x-1)$，其中
+\[
+g(t)=\ln(1-t^{2})=\ln(1-t)+\ln(1+t).
+\]
+对 $|t|<1$ 有
+\[
+\frac{\dd^{n}}{\dd t^{n}}\ln(1-t)=-\frac{(n-1)!}{(1-t)^{n}},\qquad
+\frac{\dd^{n}}{\dd t^{n}}\ln(1+t)=\frac{(-1)^{n-1}(n-1)!}{(1+t)^{n}},
+\]
+故
+\[
+g^{(n)}(0)=(n-1)!\bigl(-1+(-1)^{n-1}\bigr)=
+\begin{cases}
+0,& n\ \text{为奇数},\\[2pt]
+-2\,(n-1)!,& n\ \text{为偶数}.
+\end{cases}
+\]
+\textbf{答案：}$f^{(2024)}(1)=-2\cdot2023!$，$f^{(2025)}(1)=0$。
+
+\item 由 $\operatorname{arsinh}x=\ln\bigl(x+\sqrt{x^{2}+1}\bigr)$（令 $\operatorname{sh}y=x$，
+即 $e^{2y}-2xe^{y}-1=0$，正根为 $e^{y}=x+\sqrt{x^{2}+1}$）得
+\[
+\ln\bigl(\sqrt{x}+\sqrt{x+1}\bigr)=\operatorname{arsinh}\sqrt{x}.
+\]
+故被积函数 $y=\operatorname{arsinh}\sqrt{x}$ 的反函数是 $x=\operatorname{sh}^{2}y=\dfrac{\operatorname{ch}2y-1}{2}$，
+且 $y(0)=0$，$y(4)=\operatorname{arsinh}2=\ln(2+\sqrt5)$。由反函数积分公式
+\[
+\int_{0}^{4}y(x)\dd x=4\ln(2+\sqrt5)-\int_{0}^{\ln(2+\sqrt5)}\frac{\operatorname{ch}2y-1}{2}\dd y .
+\]
+而
+\[
+\int_{0}^{Y}\frac{\operatorname{ch}2y-1}{2}\dd y
+=\left(\frac{\operatorname{sh}2y}{4}-\frac{y}{2}\right)\Big|_{0}^{Y},
+\qquad Y=\ln(2+\sqrt5).
+\]
+设 $u=e^{Y}=2+\sqrt5$，则 $u^{2}=9+4\sqrt5$，$u^{-2}=9-4\sqrt5$，故
+\[
+\operatorname{sh}2Y=\frac{u^{2}-u^{-2}}{2}=\frac{8\sqrt5}{2}=4\sqrt5,
+\qquad \frac{\operatorname{sh}2Y}{4}=\sqrt5 .
+\]
+于是
+\[
+\int_{0}^{Y}\frac{\operatorname{ch}2y-1}{2}\dd y=\sqrt5-\frac{\ln(2+\sqrt5)}{2},
+\]
+\[
+\int_{0}^{4}\ln\bigl(\sqrt{x}+\sqrt{x+1}\bigr)\dd x
+=4\ln(2+\sqrt5)-\sqrt5+\frac{\ln(2+\sqrt5)}{2}
+=\frac92\ln(2+\sqrt5)-\sqrt5 .
+\]
+\textbf{答案：}$\dfrac92\ln(2+\sqrt5)-\sqrt5$。
+
+\item 由球面的对称性，
+\[
+J=\iint_{\Sigma}\bigl(x^{4}+2y^{2}z^{2}\bigr)\dd S
+=\iint_{\Sigma}\bigl(y^{4}+2z^{2}x^{2}\bigr)\dd S
+=\iint_{\Sigma}\bigl(z^{4}+2x^{2}y^{2}\bigr)\dd S .
+\]
+三式相加：
+\[
+3J=\iint_{\Sigma}\bigl(x^{4}+y^{4}+z^{4}+2x^{2}y^{2}+2y^{2}z^{2}+2z^{2}x^{2}\bigr)\dd S
+=\iint_{\Sigma}\bigl(x^{2}+y^{2}+z^{2}\bigr)^{2}\dd S=\iint_{\Sigma}9\,\dd S=9\,S(\Sigma).
+\]
+$\Sigma$ 是半径为 $\sqrt3$ 的球面，面积 $4\pi(\sqrt3)^{2}=12\pi$，故 $3J=108\pi$。
+
+\textbf{答案：}$J=36\pi$。
+
+\item 把所求的和按 $m=k+n$ 分组：
+\[
+\sum_{k+n\le M}\binom{n}{k}=\sum_{m=0}^{M}S_m,\qquad
+S_m=\sum_{k+n=m}\binom{n}{k}=\sum_{k=0}^{\lfloor m/2\rfloor}\binom{m-k}{k}.
+\]
+由 Pascal 恒等式 $\binom{n+1}{k}=\binom{n}{k}+\binom{n}{k-1}$ 知，
+Pascal 三角形中每条``斜线''$k+n=m$ 上的数之和满足递推
+\[
+S_{m+1}=S_m+S_{m-1},\qquad S_0=S_1=1 .
+\]
+故 $S_{m-1}$ 正是第 $m$ 个 Fibonacci 数，即 $S_m=F_{m+1}$。于是
+$S_m=Aq^{m}+Br^{m}$，其中 $q=\dfrac{1+\sqrt5}{2}$、$r=\dfrac{1-\sqrt5}{2}$（$A>0$），从而
+\[
+\sum_{m=0}^{M}S_m=A\frac{q^{M+1}-1}{q-1}+B\frac{r^{M+1}-1}{r-1}=C\,q^{M}+O(1),\qquad C>0 .
+\]
+因此
+\[
+\sqrt[M]{\ \sum_{k+n\le M}\binom{n}{k}\ }=\sqrt[M]{C\,q^{M}+O(1)}\longrightarrow q .
+\]
+\textbf{答案：}$\dfrac{1+\sqrt5}{2}$。
+
+\item 本征值方程为
+\[
+\psi''+\frac{2}{x}\psi'=\lambda\psi .
+\]
+令 $v=x\psi$，则 $\psi=v/x$，$\psi'=v'/x-v/x^{2}$，$\psi''=v''/x-2v'/x^{2}+2v/x^{3}$，代入得
+\[
+\psi''+\frac{2}{x}\psi'=\frac{v''}{x}.
+\]
+故方程化为
+\[
+v''=\lambda v .
+\]
+当 $\lambda=-\beta^{2}<0$（$\beta\in\R$）时，
+$v=C_1e^{i\beta x}+C_2e^{-i\beta x}$，它在 $x\to\pm\infty$ 时有界。
+为使 $\displaystyle\psi(x)=\frac{v(x)}{x}$ 在 $x=0$ 处有限，必须让分子与分母同时趋于零，即
+\[
+C_1+C_2=0\ \Longrightarrow\ v=2iC_1\sin\beta x .
+\]
+\textbf{答案：}本征函数 $\psi(x)=C\,\dfrac{\sin\beta x}{x}$（$\beta\in\R$），
+对应本征值 $\lambda=-\beta^{2}<0$；本征值构成连续谱。
+
+\item 取半桶水银的高度为深度单位、$1$ 小时为时间单位，并\emph{逆着}时间从最后一滴水银流尽时起算时间。
+
+\emph{只装水银时：}$h(0)=0$，$h(1)=1$，且
+\[
+\frac{\dd h}{\dd t}=c\sqrt{h}\ \Longrightarrow\ 2\sqrt{h}=ct\ \Longrightarrow\ c=2 .
+\]
+
+\emph{上面再灌满水时：}高为 $1$ 的水柱产生的附加压强等于高为 $1/13.5=2/27$ 的水银柱，故
+\[
+\frac{\dd h}{\dd t}=2\sqrt{h+\frac{2}{27}}
+\ \Longrightarrow\ 2\sqrt{h+\frac{2}{27}}=2(t+C).
+\]
+由 $h=0$ 时 $t=0$ 得 $C=\sqrt{\dfrac{2}{27}}$；由 $h=1$（水银流尽）得
+\[
+t_1=\sqrt{1+\frac{2}{27}}-\sqrt{\frac{2}{27}}=\frac{\sqrt{29}-\sqrt2}{\sqrt{27}}\approx0.7642\ \text{小时}
+\approx45.9\ \text{分钟}.
+\]
+与 $48$ 分钟 $=5/6$ 小时比较：$6(\sqrt{29}-\sqrt2)\approx23.83<5\sqrt{27}\approx25.98$，故 $t_1<5/6$。
+
+\textbf{答案：}能——水银在不到 $48$ 分钟内即可流尽。
+
+\item 串联时总电阻为 $R+r$，并联时总电阻为 $\dfrac{Rr}{R+r}$。电容器经电阻 $\mathcal R$ 放电时
+$Q(t)=Q(0)e^{-t/(\mathcal R C)}$。
+前 $10\ \mathrm{s}$ 电荷减半，后 $10\ \mathrm{s}$ 电荷变为原来的 $1/32=2^{-5}$，故
+\[
+\frac{10}{(R+r)C}=\ln2,\qquad \frac{10}{\frac{Rr}{R+r}\,C}=5\ln2 ,
+\]
+从而
+\[
+R+r=5\cdot\frac{Rr}{R+r}\ \Longrightarrow\ (R+r)^{2}=5Rr .
+\]
+令 $x=R/r>0$，得 $(x+1)^{2}=5x$，即 $x^{2}-3x+1=0$，故 $x=\dfrac{3\pm\sqrt5}{2}$。
+若约定 $R>r$，则
+\[
+\frac{R}{r}=\frac{3+\sqrt5}{2}\approx2.618 .
+\]
+
+\item 取 $Ox$ 轴垂直于金属表面、指向金属外部。速度在 $[v_x,v_x+\dd v_x]$ 等区间内的概率为
+$\dd w=f(v_x,v_y,v_z)\dd v_x\dd v_y\dd v_z$。只有 $v_x$ 足够大、动能足以克服逸出功 $A_{\text{逸}}$
+的电子才能飞出，即 $\dfrac{mv_x^{2}}{2}\ge A_{\text{逸}}$，记 $v_0=\sqrt{2A_{\text{逸}}/m}$。于是
+\[
+j=n_0e\left(\frac{m}{2\pi kT}\right)^{3/2}
+\int_{v_0}^{\infty}v_xe^{-\frac{mv_x^{2}}{2kT}}\dd v_x
+\iint_{-\infty}^{\ \ \infty}e^{-\frac{m(v_y^{2}+v_z^{2})}{2kT}}\dd v_y\dd v_z .
+\]
+两个积分分别为
+\[
+\int_{v_0}^{\infty}v_xe^{-\frac{mv_x^{2}}{2kT}}\dd v_x=\frac{kT}{m}e^{-\frac{mv_0^{2}}{2kT}}
+=\frac{kT}{m}e^{-\frac{A_{\text{逸}}}{kT}},
+\qquad
+\iint e^{-\frac{m(v_y^{2}+v_z^{2})}{2kT}}\dd v_y\dd v_z
+=\left(\int_{-\infty}^{\infty}e^{-\frac{mv_y^{2}}{2kT}}\dd v_y\right)^{2}=\frac{2\pi kT}{m}.
+\]
+故
+\[
+j=n_0e\left(\frac{m}{2\pi kT}\right)^{3/2}\cdot\frac{kT}{m}\cdot\frac{2\pi kT}{m}\cdot e^{-\frac{A_{\text{逸}}}{kT}}
+=n_0e\sqrt{\frac{kT}{2\pi m}}\;e^{-\frac{A_{\text{逸}}}{kT}} .
+\]
+由于 Maxwell 分布的平均速率 $\bar v=\sqrt{\dfrac{8kT}{\pi m}}$，上式也可写成
+\[
+j=\frac{n_0e}{4}\,\bar v\,\exp\!\left(-\frac{A_{\text{逸}}}{kT}\right).
+\]
+（译注：原文献在中间步骤把一个积分的值写成 $\frac{2kT}{m}e^{-mv_0^2/(2kT)}$，多了一个因子 $2$；
+其最终结果与本解一致。）
+
+\item 游客看到的是\emph{下蜃景}（全反射造成的幻象）。夏日里贴近地面的空气更热、更稀薄，
+因而折射率更小；来自天空的光线在贴近地面处发生全反射，看上去就像地面上的一片``水''。
+
+设地面附近（高度约 $0$）的折射率为 $n$，观察者眼睛处（高度 $h=1.7\ \mathrm m$）为 $n_1=1.0002623$。
+全反射临界角 $\alpha_k$ 满足（取折射角 $\beta=90^{\circ}$）
+\[
+n\sin 90^{\circ}=n_1\sin\alpha_k\quad\Longrightarrow\quad n=n_1\sin\alpha_k .
+\]
+由几何关系（蜃景出现在距离 $L=250\ \mathrm m$ 处、眼睛高 $h$）
+\[
+\sin\alpha_k=\frac{L}{\sqrt{L^{2}+h^{2}}},
+\qquad
+n=1.0002623\cdot\frac{250}{\sqrt{250^{2}+1.7^{2}}}=1.0002392 .
+\]
+由题设 $(n-1)\propto\rho$，而对理想气体（压强恒定）$\rho=\dfrac{PM}{RT}$，故
+\[
+n-1=\frac{PM}{RT},\qquad n_1-1=\frac{PM}{RT_1}
+\ \Longrightarrow\
+T=T_1\,\frac{n_1-1}{n-1}
+=303\cdot\frac{0.0002623}{0.0002392}\approx332\ \mathrm K .
+\]
+\textbf{答案：}$T\approx332\ \mathrm K\approx59^{\circ}\mathrm C$。
+\end{enumerate}
+% END 合订原文 chapters/vseros2025.tex
+% END 合订原文 chapters/part_vseros.tex
+
+% ==== 第五部分 讨论班专题 ====
+% BEGIN 合订原文 chapters/part3.tex Git blob 7fb8de4b4ca2cd119c09a7ad73665380f2f87282
+\part{柯尔莫哥洛夫跨教研室讨论班专题}
+
+\chapter{博尔苏克问题与通用覆盖}
+
+% BEGIN 合订原文 chapters/p3_borsuk.tex Git blob 5fa151f6d4d9f435ca31d14b80b72f971c55ba02
+\section*{专题一：博尔苏克问题与通用覆盖}
+\begin{flushright}
+（\rus{А.\,М}.~赖戈罗茨基）
+\end{flushright}
+
+\textbf{博尔苏克问题。}要求找出最小的数 $f(n)$，使得 $\R^{n}$ 中直径为 $1$ 的任意集合都能被分成
+$f(n)$ 个直径更小的部分。换句话说，
+\[
+f(n)=\max_{\Omega}\min\{f:\ \Omega=\Omega_1\cup\dots\cup\Omega_f,\ \diam\Omega_i<\diam\Omega\ \text{对任意 } i\},
+\qquad \diam\Omega=\sup_{x,y\in\Omega}|x-y|.
+\]
+
+\textbf{博尔苏克猜想。}$f(n)=n+1$（参见 [BG65, Sk96, Ge99, Sk99, Ra01, Ra04, Ra06]）。
+
+\begin{enumerate}[label=\arabic*.]
+\item （\emph{\rus{а}}）证明：$\R^{2}$ 中直径为 $1$ 的任意集合 $\Omega$ 都可被一个平行边之间距离为 $1$ 的正六边形覆盖。
+
+（\emph{\rus{б}}）把（\emph{\rus{а}}）中的六边形分成三个直径为 $\dfrac{\sqrt3}{2}$ 的部分；由此推出博尔苏克猜想在平面上成立。
+
+（\emph{\rus{в}}）（\emph{\rus{б}} 的结果已不可改进）在平面上举出一个直径为 $1$ 的图形，它不能被分成三个直径 $<\dfrac{\sqrt3}{2}$ 的部分。
+
+\item 把三维球分成四个直径如下的部分：
+\begin{enumerate}
+\item[\textup{(\rus{а})}] $<1$；\qquad\textup{(\rus{б})} $=\sqrt{\dfrac{3+\sqrt3}{6}}$。
+\end{enumerate}
+
+\item 把 $n$ 维球分成 $n+1$ 个直径如下的部分：
+\begin{enumerate}
+\item[\textup{(\rus{а})}] $<1$；\qquad\textup{(\rus{б})} 直径尽可能小。
+\end{enumerate}
+
+\item （\emph{\rus{а}}）证明\emph{杨氏定理}：$\R^{n}$ 中直径为 $1$ 的任意集合 $\Omega$ 都可被半径为
+$\sqrt{\dfrac{n}{2n+2}}$ 的球覆盖 [DGK68]。
+
+（\emph{\rus{б}}）由杨氏定理推出 $f(n)\le 2^{n}$。
+
+\item${}^{*}$ \textbf{博尔苏克--柳斯捷尔尼克--施尼雷尔曼定理。}证明：
+\begin{enumerate}
+\item[\textup{(\rus{а})}] 三维球不能被分成三个直径更小的部分 [BG65]；
+\item[\textup{(\rus{б})}] $n$ 维球不能被分成 $n$ 个直径更小的部分 [LS30]。
+\end{enumerate}
+\end{enumerate}
+
+研究函数 $f(n)$ 时，下面这个概念已被证明是有用的。
+
+称集合 $U\subset\R^{n}$ 是\emph{通用覆盖}，如果对 $\R^{n}$ 中直径为 $1$ 的任意集合 $\Omega$，
+都存在一个运动（等距变换）$\varphi$ 使得 $\Omega\subset\varphi(U)$。
+
+第 1\rus{а} 题意味着：在 $\R^{2}$ 中，可以取平行边距离为 $1$ 的正六边形作为通用覆盖。
+
+\begin{enumerate}[label=\arabic*.]
+\setcounter{enumi}{5}
+\item （\emph{\rus{а}}）证明：集合 $B_1\cap B_2\subset\R^{n}$ 是（$\R^{n}$ 中的）通用覆盖，
+其中 $B_1$ 是半径为 $\sqrt{\dfrac{n}{2n+2}}$ 的球，而 $B_2$ 是半径为 $1$、球心在 $B_1$ 的边界上的球。
+
+（\emph{\rus{б}}）由（\emph{\rus{а}}）推出 $f(n)\le 2^{\,n-1}+1$。
+
+（\emph{\rus{в}}）${}^{*}$ 能否在某一维数中改进（\emph{\rus{б}}）的结果？
+
+（\emph{\rus{г}}）${}^{*}$ 证明：集合 $B_1\cap B_2$ 不能被分成 $4$ 个直径更小的部分。
+
+\item （\emph{\rus{а}}）证明：若正八面体的平行面之间的距离为 $1$（即八面体由不等式
+$|x|+|y|+|z|\le \sqrt3/2$ 给出），则它是三维中的通用覆盖。
+
+（\emph{\rus{б}}）从（\emph{\rus{а}}）的八面体上，沿三个两两垂直的方向各切去一个棱锥；
+切割所用的平面平行于坐标平面，且与原点相距 $0.5$。证明：所得到的 $11$ 面体 $U_1$ 仍是通用覆盖。
+
+（\emph{\rus{в}}）把 $11$ 面体 $U_1$ 分成 $4$ 个直径 $<1$ 的部分；由此推出博尔苏克猜想在三维情形成立。
+
+（\emph{\rus{г}}）把 $11$ 面体 $U_1$ 分成 $4$ 个直径 $\le 0.9888$ 的部分。
+
+\item${}^{*}$ 称 $\R^{3}$ 中点集 $(\pm1,\pm1,\pm1)$（八个点）与 $(0,0,\pm2)$（六个点）的凸包为
+\emph{菱形十二面体}；它是一个十二面体，各面均为菱形。
+\begin{enumerate}
+\item[\textup{(\rus{а})}] 证明：任意两平行面之间距离为 $1$ 的菱形十二面体可作为 $\R^{3}$ 中的通用覆盖。
+\item[\textup{(\rus{б})}] 证明：按与第 7\rus{б} 题相同的原则切去``帽''之后，该菱形十二面体仍是通用覆盖。
+\item[\textup{(\rus{в})}] 把（\emph{\rus{а}}）中未切帽的集合分成 $4$ 个直径 $<1$ 的部分。
+\item[\textup{(\rus{г})}] 把（\emph{\rus{а}}）中未切帽的集合分成 $4$ 个直径 $\le 0.98$ 的部分。
+\end{enumerate}
+\end{enumerate}
+
+\subsection*{多面体 $U_1$ 与 $U_2$}
+
+\begin{enumerate}[label=\arabic*.]
+\setcounter{enumi}{8}
+\item $11$ 面体 $U_1$ 在第 7\rus{б} 题中已定义。类似地定义多面体 $U_2$：从正八面体上用六个平面
+（各平行于八面体的一个对角截面）切去六个棱锥；其中三个（两两垂直的）平面与八面体中心相距 $0.5$，
+另外三个（也两两垂直的）平面与中心相距 $0.525$。
+\begin{enumerate}
+\item[\textup{(\rus{а})}] 证明：对 $\R^{3}$ 中直径为 $1$ 的任意集合 $\Omega$，存在运动 $\varphi$，
+使得或者 $\Omega\subset\varphi(U_1)$，或者 $\Omega\subset\varphi(U_2)$。
+\item[\textup{(\rus{б})}] 把 $U_1$ 与 $U_2$ 各分成 $4$ 个直径 $<1$ 的部分。
+\item[\textup{(\rus{в})}] 把 $U_1$ 与 $U_2$ 各分成 $4$ 个直径 $\le 0.9843$ 的部分。
+\end{enumerate}
+
+\item${}^{*}$ \textbf{盖尔问题。}$\R^{3}$ 中是否存在不能被分成 $4$ 个直径 $<0.9$ 的部分的集合？
+
+\item${}^{*}$ 博尔苏克猜想
+\begin{enumerate}
+\item[\textup{(\rus{а})}] 在 $\R^{4}$ 中是否成立？\qquad\textup{(\rus{б})} 对 $\R^{4}$ 中的有限点集是否成立？
+\end{enumerate}
+
+\item${}^{*}$ 称一个点集是\emph{二距离的}，如果其中任意两点之间的距离都属于某个二元集 $\{a,b\}$。
+博尔苏克猜想对二距离集合
+\begin{enumerate}
+\item[\textup{(\rus{а})}] 在 $\R^{4}$ 中是否成立？\qquad\textup{(\rus{б})} 在 $\R^{n}$ 中是否成立？
+\end{enumerate}
+
+（第 10、11 与 12\rus{б} 题目前尚未解决。）
+
+\item [YB51] 称凸集 $\Omega\subset\R^{n}$ 是\emph{常宽集}，如果它的任意两个平行支撑超平面
+（$n=2$ 时为平行支撑直线）之间的距离都相同。例如圆盘与 Reuleaux 三角形。
+\begin{enumerate}
+\item[\textup{(\rus{а})}] 证明：$\R^{2}$ 中直径为 $1$ 的任意凸集 $\Omega$ 都被某个宽度为 $1$（从而直径也为 $1$）的常宽集覆盖。
+\item[\textup{(\rus{б})}] 把 $\R^{2}$ 换成 $\R^{n}$，证明同样的结论。
+\item[\textup{(\rus{в})}] 证明\emph{伦茨定理}：$n$ 维常宽集不能被分成 $n$ 个直径更小的部分。
+\end{enumerate}
+
+\item \textbf{格伦鲍姆问题。}[Gr71] 要求找出最小的数 $g(n)$，使得 $\R^{n}$ 中直径为 $1$ 的任意集合
+都能被 $g(n)$ 个直径为 $1$ 的（开）球覆盖。换句话说，
+\[
+g(n)=\max_{\Omega}\min\bigl\{g:\ \Omega\subset B_1\cup\dots\cup B_g,\ \diam B_i=\diam\Omega\ \text{对任意 } i\bigr\}.
+\]
+\begin{enumerate}
+\item[\textup{(\rus{а})}] 求 $g(2)$。
+\item[\textup{(\rus{б})}] 求 $g(3)$，或给出其估计。
+\item[\textup{(\rus{в})}] 证明：当 $n$ 充分大时有 $g(n)>n+1$；并找出使该不等式成立的最小维数 $n$。
+\item[\textup{(\rus{г})}] 证明：当 $n\ge 4$ 时 $g(n)>n+1$。
+\item[\textup{(\rus{д})}]${}^{*}$ 证明：存在常数 $c>1$ 使 $g(n)>c^{n}$。
+\end{enumerate}
+\end{enumerate}
+% END 合订原文 chapters/p3_borsuk.tex
+
+\chapter{图与博弈}
+
+% BEGIN 合订原文 chapters/p3_graphs.tex Git blob 022f3a5fb3999e6134a5b76fed4b952acc970249
+\section*{专题二：图与博弈}
+\begin{flushright}
+（\rus{А.\,М}.~赖戈罗茨基）
+\end{flushright}
+
+\subsection*{Ehrenfeucht 博弈}
+
+给定图 $G=(V,E)$ 与 $H=(W,F)$，并固定一个数 $t>0$。两个人——\emph{索取者}与\emph{模仿者}——
+进行一局博弈，记作 $EHR(G,H,t)$。整局博弈共进行 $t$ 轮，每一轮先由索取者走，然后轮到模仿者。
+
+每一轮中，索取者自行选定两个图之一，并从该图的顶点集中取出某一个顶点。
+也就是说，在第 $i$ 轮索取者或者取出任意顶点 $x_i\in V$，或者取出任意顶点 $y_i\in W$。
+模仿者紧接着也必须从某个图中取出它的一个顶点；但他没有索取者那样的选择自由：
+如果对手刚才是从图 $H$ 中取点，他就必须从图 $G$ 中取点，反之亦然。
+
+整局结束时得到 $x_1,\dots,x_t\in V$ 与 $y_1,\dots,y_t\in W$。
+如果模仿者成功地``复制''了索取者的行动，使得图 $G|_{\{x_1,\dots,x_t\}}$ 与 $H|_{\{y_1,\dots,y_t\}}$
+\emph{有序同构}，就说模仿者获胜。其中
+$G|_{\{x_1,\dots,x_t\}}=(\{x_1,\dots,x_t\},E')$，且 $(x_i,x_j)\in E'$ 当且仅当 $(x_i,x_j)\in E$；
+两图有序同构是指条件 $(x_i,x_j)\in E'$ 与条件 $(y_i,y_j)\in F'$ 等价。
+
+\begin{enumerate}[label=\arabic*.]
+\item 设图 $G$ 有孤立顶点，而图 $H$ 没有孤立顶点。证明：在博弈 $EHR(G,H,2)$ 中索取者总有必胜策略。
+
+\item 设图 $G$ 含有 $K_4$（四个顶点上的完全子图），而 $H$ 不含这样的子图。
+问：使索取者在博弈 $EHR(G,H,t)$ 中总有必胜策略的最小 $t$ 是多少？
+
+\item 设图 $G$ 含有 $K_5$，而图 $H$ 是可平面的。问：是否存在 $t$，使索取者在博弈 $EHR(G,H,t)$ 中总有必胜策略？
+
+\paragraph*{图半径的定义。}
+图 $G=(V,E)$ 中两顶点 $x,y$ 之间的\emph{距离} $d(x,y)$，是指连接这两点的最短路的长度。
+对 $x\in V$ 记 $e(x)=\max_{y\in V}d(x,y)$；图 $G$ 的\emph{半径}定义为 $r(G)=\min_{x\in V}e(x)$。
+
+\item 设 $r(G)\le 2$ 而 $r(H)>2$。问：是否存在 $t$，使索取者在博弈 $EHR(G,H,t)$ 中总有必胜策略？
+
+\item 对每个 $t>0$，构造图 $G,H$ 的例子，使模仿者在博弈 $EHR(G,H,t)$ 中有必胜策略。
+\end{enumerate}
+
+\subsection*{图的一阶语言}
+
+用来描述图的各种性质的一阶语言的字母表，由表示顶点的符号 $x,y,\dots$ 组成；
+此外还有记号``$=$''与``$\sim$''，其中 $x\sim y$ 表示顶点 $x,y$ 相邻；
+还有标准的逻辑符号，如量词 $\forall$ 与 $\exists$、蕴涵、合取、析取、否定等等。语句必须是有限长的。
+
+\begin{enumerate}[label=\arabic*.]
+\setcounter{enumi}{5}
+\item 用一阶语言写出性质``图有孤立顶点''。
+\item 用一阶语言写出性质``图含有 $K_4$''。
+\item 用一阶语言写出性质``图的半径 $\le 2$''。
+\item 性质``图连通''能否用一阶语言写出？
+\item 性质``图不可平面''能否用一阶语言写出？
+\item${}^{*}$ 证明：若图 $G$ 具有某个可用一阶语言写出的性质 $A$，而图 $H$ 不具有该性质，
+则存在 $t=t(A)$，使索取者在博弈 $EHR(G,H,t)$ 中总有必胜策略。
+\end{enumerate}
+
+\subsection*{随机图}
+
+对每个正整数 $n$ 令 $V_n=\{1,\dots,n\}$，并固定 $p=p(n)\in(0,1)$。考察概率空间
+$(\Omega_n,\mathcal B_n,\mathsf P_n)$，其中 $\Omega_n=\{G=(V_n,E)\}$（于是 $|\Omega_n|=2^{\binom n2}$），
+$\mathcal B_n=2^{\Omega_n}$，且
+\[
+\mathsf P_n(G)=p^{|E|}(1-p)^{\binom n2-|E|}.
+\]
+称 $\Omega_n$ 中的任意元素为模型 $G(n,p)$ 中的\emph{随机图}。也可以这样理解：
+在给定的 $n$ 个顶点上的随机图中，各条边独立地以概率 $p$ 作出。
+换言之，这就是一个有 $\binom n2$ 次独立试验的 Bernoulli 概型。
+
+求随机图 $G\in\Omega_n$ 具有某性质 $A$ 的概率，就等于求由一切具有该性质的图 $G\in\Omega_n$
+组成的集合 $B\in\mathcal B_n$ 的概率。若
+\[
+\lim_{n\to\infty}\mathsf P_n\bigl(G\ \text{具有性质}\ A\bigr)=1,
+\]
+则称 $G$（渐近）\emph{几乎必然}（\emph{\rus{п.\,н}.}，a.a.）具有性质 $A$。
+
+\begin{enumerate}[label=\arabic*.]
+\setcounter{enumi}{11}
+\item 证明：当 $p=o\!\left(\dfrac1n\right)$ 时，图几乎必然是二分图。
+\item 证明：当 $p=o\!\left(\dfrac1n\right)$ 时，图几乎必然不含三角形。
+\item 证明：当 $p\ge\dfrac{3\log n}{n}$ 时，图几乎必然连通。
+\item 给定函数 $p=p(k)\in(0,1)$，设 $G$ 是 $G(n,p(n))$ 模型中的随机图，$H$ 是 $G(m,p(m))$ 模型中的随机图，
+又设 $A$ 是某个可用一阶语言写出的图的性质。最后假定对给定的 $p$ 以及任意固定的 $t$ 都有
+\[
+\lim_{n\to\infty}\lim_{m\to\infty}\mathsf P\bigl(\text{模仿者在博弈 } EHR(G,H,t) \text{ 中有必胜策略}\bigr)=1 .
+\]
+试利用第 $11^{*}$ 题的结果证明：此时性质 $A$ 或者几乎必然成立，或者几乎必然不成立。
+\item 称图 $G=(V,E)$ 具有性质 $F_s$（$s$ 为正整数），如果对任意自然数 $a,b$（$a+b\le s$）
+以及任意顶点 $u_1,\dots,u_a,v_1,\dots,v_b\in V$，都存在顶点 $x\in V$，
+使得 $x$ 与每个 $u_i$（$i=1,\dots,a$）相邻，且 $x$ 不与任何一个 $v_j$（$j=1,\dots,b$）相邻。
+设图 $G$ 与 $H$ 都具有性质 $F_s$。证明：此时模仿者在博弈 $EHR(G,H,t)$ 中对任意 $t\le s$ 都有必胜策略。
+\item 证明：当 $p=\mathrm{const}$ 且 $s=\mathrm{const}$ 时，图几乎必然具有性质 $F_s$。
+\item 利用第 15、16、17 题的结果证明：对任意常数 $p$，可用一阶语言写出的图的性质都满足
+\emph{零一律}——这样的性质或者几乎必然成立，或者几乎必然不成立。
+\item${}^{*}$ 证明：当 $p=n^{-\alpha}$（$\alpha\in\Q$）时，对可用一阶语言写出的图的性质，
+零一律并非总成立。（需要给出一个 $\alpha$ 的例子，以及某个性质，使它在模型 $G(n,p)$ 中的渐近概率既不是 $0$ 也不是 $1$。）
+\item${}^{**}$ 证明：第 18 题的结论对一切 $p=n^{-\alpha}$（$\alpha\notin\Q$）都成立。
+\end{enumerate}
+% END 合订原文 chapters/p3_graphs.tex
+% END 合订原文 chapters/part3.tex
+
+% ==== 第六部分 附录：竞赛论文 ====
+% BEGIN 合订原文 chapters/part_appendix.tex Git blob 8a282dfa6a339bf9ecf85a01f2ac5953ed22a0d8
+\part{附录：竞赛论文}
+
+\chapter{专题综述与获奖论文}
+
+% BEGIN 合订原文 chapters/appendix_papers.tex Git blob 925659c56ef9bc0a075cd024fc0f6cd403a45b1d
+\begin{center}
+\begin{minipage}{0.86\textwidth}
+\small 本附录收录与莫斯科国立大学力学数学系大学生奥林匹克、柯尔莫哥洛夫跨教研室讨论班
+及 2007 年科研竞赛密切相关的一篇专题综述与六篇获奖论文。
+出于篇幅考虑，这里给出各篇的中文题名、作者与出处、摘要的中译，
+以及主要结果的陈述；完整的证明请参看相应的 arXiv 原文。
+\end{minipage}
+\end{center}
+
+\section*{专题综述：基本嵌入与希尔伯特第十三问题}
+\begin{flushright}
+\small \rus{А.\,Б. Скопенков}（\rus{А.\,Б}.~斯科片科夫）\\
+\small \texttt{arXiv:1001.4011\quad[math.FA]\quad 22 Jan 2010\quad 22 页}
+\end{flushright}
+
+\subsection*{中译摘要}
+
+本文讲述：在解决关于连续函数叠合的希尔伯特第十三问题时，
+\emph{基本子集}与\emph{基本嵌入}这两个概念是如何产生的。
+文中给出关于这两个概念的若干漂亮结果，其中大部分连高中生都能读懂。
+文章的三个部分可以独立阅读（少数几处一部分用到另一部分的地方都给出了准确的参引）。
+
+第一部分给出 \rus{А.\,Н}.~柯尔莫哥洛夫与 \rus{В.\,И}.~阿诺尔德解决希尔伯特第十三问题之思想的初等叙述
+（取材于 [Ar58]）。同时说明基本嵌入的概念是如何自然地出现的；
+其中最重要的一环（柯尔莫哥洛夫的树引理）留待不加证明。
+
+称子集 $K\subset\R^{2}$ 是\emph{基本子集}，如果对任意连续函数 $f\colon K\to\R$
+都存在连续函数 $g,h\colon\R\to\R$，使得对每一点 $(x,y)\in K$ 都有
+\[
+f(x,y)=g(x)+h(y).
+\]
+
+第二部分给出可基本嵌入平面（即作为平面中的基本子集）的图的刻画 [St89, Sk95]
+（Sternfeld 问题的解答）及其推广 [St89, Sk95, Ku00, Ku03, Ku03$'$]。
+
+第三部分最为初等（例如见其中的习题 1b 与 4a）。它给出平面中基本子集的刻画
+（阿诺尔德问题的解答）[Ar58$'$, St89, MKT03, Mi09] 及其推广 [St89, Vo81, Vo82, RZ07]。
+
+\subsection*{主要定义与定理}
+
+\begin{itemize}
+\item \textbf{叠合（\rus{суперпозиция}）。}由已知函数经有限次代入与复合所能得到的函数。
+叠合的定义也可用``线路图''（\rus{схема}）的语言图示化地叙述。
+\item \textbf{柯尔莫哥洛夫--阿诺尔德定理。}任意多元连续函数都可表为若干三元连续函数的叠合。
+进一步：
+\emph{柯尔莫哥洛夫定理}把它化到三元函数的叠合；
+\emph{阿诺尔德定理}化到二元函数的叠合；
+而\emph{柯尔莫哥洛夫的另一条定理}则化到一元函数与加法。
+\item \textbf{基本嵌入（\rus{базисное вложение}）。}把``$f$ 在 $K$ 上可分解为 $g(x)+h(y)$''
+这一性质推广到一般紧致空间：称 $\varphi\colon K\to\R^{m}$ 为\emph{基本嵌入}，
+如果对 $K$ 上任意连续函数 $f$ 都存在连续函数 $g_1,\dots,g_m\colon\R\to\R$，使
+\[
+f(p)=g_1\bigl(\varphi_1(p)\bigr)+\cdots+g_m\bigl(\varphi_m(p)\bigr)
+\qquad (p\in K).
+\]
+\item \textbf{\rus{Остранд} 定理。}任意 $n$ 维紧致空间可基本嵌入 $\R^{2n+1}$ [St89]。
+\item \textbf{\rus{Штернфельд} 定理。}对任意 $n\ge2$，任意 $n$ 维紧致空间（例如 $n$ 维立方体）
+都不能基本嵌入 $\R^{2n}$。
+\item \textbf{图的基本嵌入判别法} [Sk95，参看 Sk05]。有限图 $K$ 可基本嵌入平面，
+当且仅当它不含图 $F_n$ 与 $R_n$（见图 3）作为子图。其中 $F_1$ 是三脚架（\rus{триод}），
+而 $F_{n+1}$ 由 $F_n$ 按文中所述方式递归构造。
+\item \textbf{线性连通紧致空间的基本嵌入判别法} [Sk95，参看 Sk05]。
+\item \textbf{拉链（\rus{молния}）。}在带有固定坐标系的平面 $\R^{2}$ 中，
+称点列 $a_1,\dots,a_n$ 为一条\emph{拉链}，如果相邻两点交替地具有相同的横坐标与相同的纵坐标，
+即对每个 $i$，$a_{2i-1}$ 与 $a_{2i}$ 的横坐标相同、而 $a_{2i}$ 与 $a_{2i+1}$ 的纵坐标相同。
+若 $a_n=a_1$，则称为\emph{闭拉链}。
+\item \textbf{间断基本性判别法。}平面子集是间断基本的，当且仅当它不含任意长的拉链。
+\item \textbf{基本性判别法}（阿诺尔德问题的解答）。平面中的闭有界子集是基本的，
+当且仅当它不含任意长的拉链、且不含闭拉链。
+\item \textbf{普适性定理} [Ku03]。任意有限图可基本嵌入某个``$n$ 页书''（\rus{книжка с} $n$ \rus{страницами}）
+与区间的乘积之中。
+\end{itemize}
+
+\subsection*{体例说明}
+
+文中穿插着大量习题，用粗体数字编号，其中大部分在相应小节的末尾给出解答。
+若某道习题的条件本身就是一个断言，那么这道题就要求证明该断言。
+难题用星号标出，尚未解决的问题用两颗星号标出。
+
+\section*{竞赛获奖论文六篇}
+
+\subsection*{一、立方体的堆装、二阶矩与空隙}
+\begin{flushright}
+\small M.~Dutour（扎格雷布 Ru\dj er Bo\v skovi\'c 研究所）\\
+\small Y.~Itoh（东京，统计数理研究所）\\
+\small A.~Poyarkov（莫斯科国立大学）\\
+\small \texttt{arXiv:math/0509100\quad[math.CO]\quad 11 页}
+\end{flushright}
+
+\paragraph{摘要（中译）}
+本文考察 $\R^{d}$ 中由立方体 $[0,2[^{d}$ 的整平移所作、且为 $4\Z^{d}$-周期的铺砌与堆装
+（packing）。这类堆装可由某个关联图的团（clique）来描述，
+从而可在维数 $d\le4$ 时给出完全分类；对更高的维数，作者用随机方法生成了一些例子。
+
+若无法再往堆装的余集中插入一个立方体，就称该堆装是\emph{不可扩张的}。
+在 $3$ 维情形，存在唯一一个由 $4$ 个立方体组成的不可扩张堆装。
+作者证明：含有多于 $2^{d}-3$ 个立方体的 $d$ 维堆装总可以扩张为铺砌；
+同时还给出不可扩张堆装所含立方体个数 $N$ 的一个下界。
+
+给定这样的堆装及 $z\in\Z^{d}$，记 $N_z$ 为 $4$-立方体 $z+[0,4[^{d}$ 中所含立方体的个数，
+并称 $N_z^{2}$ 的平均值为\emph{二阶矩}。作者证明：由立方体所作的正则铺砌具有最大的二阶矩，
+并给出堆装的二阶矩关于其密度与维数的一个下界。
+
+\subsection*{二、Bernoulli 多项式实根个数的渐近式}
+\begin{flushright}
+\small Alexander I.~Efimov（莫斯科国立大学力学数学系；独立莫斯科大学）\\
+\small \texttt{arXiv:math/0606361\quad[math.NT]\quad 5 页}
+\end{flushright}
+
+\paragraph{摘要（中译）}
+本文给出 Bernoulli 多项式 $B_n(x)$ 的实根个数 $c_n$ 以及最大实根 $y_n$ 的渐近式的一个新的简短证明。
+
+Bernoulli 多项式由 $\Q[x][[t]]$ 中的恒等式
+\[
+\frac{te^{tx}}{e^{t}-1}=\sum_{n=0}^{\infty}\frac{B_n(x)}{n!}\,t^{n}
+\]
+定义，等价地也可递归地给出：$B_0=1$；$B_{n+1}$ 是 $(n+1)B_n$ 的满足
+$\int_0^1B_{n+1}(x)\dd x=0$ 的那个原函数。
+
+记 $\,]x[$ 为不小于 $x$ 的最小整数。主要结果如下。
+
+\textbf{定理 1.} 当 $n\to\infty$ 时
+\[
+y_n=\frac{n}{2\pi e}+\frac{\ln n}{4\pi e}+O(1).
+\]
+
+\textbf{定理 2.} $c_{4k+1}=4\,\bigl]y_{4k+1}\bigr[-3$。
+
+\textbf{定理 3（定理 1 与定理 2 的推论）.} 当 $n\to\infty$ 时
+\[
+c_n=\frac{2n}{\pi e}+\frac{\ln n}{\pi e}+O(1).
+\]
+
+\subsection*{三、平面中圆周到嵌入的逼近}
+\begin{flushright}
+\small Mikhail Skopenkov（\rus{М}.~斯科片科夫）\\
+\small \texttt{arXiv:0808.1187\quad[math.GT]\quad 25 页}
+\end{flushright}
+
+\paragraph{摘要（中译）}
+本文得到分段线性映射 $S^{1}\to\R^{2}$ 可由嵌入逼近的判别准则，
+它与 Minc 就分段线性映射 $I\to\R^{2}$ 所证明的准则相平行。
+
+\textbf{定理。}设 $\varphi\colon S^{1}\to\R^{2}$ 是分段线性映射，
+它关于 $S^{1}$ 的某个含 $k$ 个顶点的三角剖分是单纯映射。
+则 $\varphi$ 可由嵌入逼近，当且仅当对每个 $i=0,\dots,k$，
+它的第 $i$ 阶导数 $\varphi^{(i)}$（按 Minc 的定义）
+既不含横截自交，也不是次数不属于 $\{-1,0,1\}$ 的标准缠绕。
+
+由 Minc 的结果，作者还推出 van Kampen 障碍对分段线性映射 $I\to\R^{2}$
+可由嵌入逼近这一性质的完备性，并推广了这些判别准则。
+
+\subsection*{四、作为有限维代数自同态幺半群的仿射代数幺半群}
+\begin{flushright}
+\small Alexander Perepechko（\rus{А}.~佩列佩奇科）\\
+\small \texttt{arXiv:0809.2356\quad[math.AG]\quad 6 页}
+\end{flushright}
+
+\paragraph{摘要（中译）}
+本文证明：\emph{任意}仿射代数幺半群都可以作为某个有限维（非结合的）代数的自同态幺半群而得到。
+
+设 $K$ 是任意特征的代数闭域，$A$ 是 $K$ 上的有限维代数——即一个有限维向量空间
+配上双线性映射 $\alpha\colon A\times A\to A$（不假定结合律或交换律）。
+其自同态集合
+\[
+\operatorname{End}(A)=\bigl\{\varphi\in L(\operatorname{vect}(A)):\
+\alpha\bigl(\varphi(a),\varphi(b)\bigr)=\varphi\bigl(\alpha(a,b)\bigr)\bigr\}
+\]
+关于复合构成一个幺半群，且易见它是 Zariski 闭的。
+已知每个仿射代数幺半群都同构于某个有限维向量空间上全体线性算子所成幺半群 $L(V)$
+的一个 Zariski 闭子幺半群；本文的结果表明，这样的子幺半群事实上都可以实现为
+某个代数的自同态幺半群。
+
+\subsection*{五、4 余维邻多面体的若干例子}
+\begin{flushright}
+\small \rus{Ростислав Девятов}（\rus{Р}.~杰维亚托夫）\\
+\small \texttt{arXiv:0902.1435\quad[math.CO]\quad 25 页}
+\end{flushright}
+
+\paragraph{摘要（中译）}
+本文在 $\R^{2d}$ 中构造出一系列组合类型的\emph{邻多面体}，其顶点数为 $N=2d+4$。
+
+称 $\R^{D}$ 中的多面体是\emph{邻的}（\rus{смежностный}），如果它的任意 $\lfloor D/2\rfloor$ 个顶点
+都构成一个面。本文只讨论 $D$ 为偶数（$D=2d$）的情形，此时任意 $d$ 个顶点都构成一个面。
+邻多面体的一个典型例子是\emph{循环多面体}：它由 $\R^{D}$ 中的矩曲线
+$\{\,(t,t^{2},t^{3},\dots,t^{D}):\ t\in\R\,\}$ 上任意有限点集的凸包给出。
+
+所构造出的多面体都具有特定形式的平面 Gale 图，即图中恰有 $d+3$ 个黑点处于凸位置。
+这类 Gale 图由``$3$-树''（带有某种附加结构的树）参数化。
+对于所构造系列中的一切多面体，包含给定顶点 $A$ 的 $m$ 维面的数目只依赖于 $d$ 与 $m$。
+
+\subsection*{六、具有巨大 Ultra Summit Set 的小辫}
+\begin{flushright}
+\small Maxim Prasolov（\rus{М}.~普拉萨洛夫）\\
+\small \texttt{arXiv:0906.0076\quad[math.GT]\quad 10 页}
+\end{flushright}
+
+\paragraph{摘要（中译）}
+文献 [2] 曾提出如下公开问题（open question 2）：
+刚性伪 Anosov 辫的 Ultra Summit Set（USS）的大小，
+是否可以被辫的股数与辫长的某个多项式所控制？本文对这一问题给出否定的回答。
+
+辫群中的共轭问题由 F.~Garside 于 1969 年解决。该问题分成两部分：
+判定两个辫是否共轭，以及求出实现共轭的那个辫；这两方面的进展是同步的。
+在文献 [2--7, 9] 中算法被不断改进，但多项式算法迄今仍未找到。
+
+Garside 算法计算一个辫的 Summit Set（它是该辫共轭类中的一个有限的典范子集，定义见原文第 3 节）。
+之后 W.~Thurston [6] 通过引入辫的左正规形式（它可在关于股数与辫长的多项式时间内算出）
+改进了算法，从而得到辫群中字问题的多项式算法。1994 年 E.~El-Rifai 与 H.~Morton
+进一步引入了 Ultra Summit Set；本文表明，即使限定在刚性伪 Anosov 辫上，
+USS 的规模也可能以超多项式方式增长。
+% END 合订原文 chapters/appendix_papers.tex
+% END 合订原文 chapters/part_appendix.tex
+
+\end{document}

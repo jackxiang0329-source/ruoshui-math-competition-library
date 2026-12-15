@@ -1,0 +1,53 @@
+% !TeX program = xelatex
+% TFJM2 2026 official V2, question 6, printed pp. 8-9
+% Attribution: TFJM2 / Animath authors, CC BY-SA 4.0; Chinese translation and TikZ adaptation under CC BY-SA 4.0.
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,enumitem,tikz,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}
+\setlist[enumerate]{leftmargin=2.5em,itemsep=5pt}
+\newcommand{\arrgrid}[1]{\begin{tikzpicture}[baseline=-.5ex,scale=.53]
+\draw (0,0) grid (4,3); #1 \end{tikzpicture}}
+\newcommand{\gcell}[3]{\node[font=\Large] at (#1-.5,3.5-#2) {#3};}
+\begin{document}
+\begin{center}{\LARGE\bfseries 第6题\quad 候诊室中的不适}\par\vspace{4pt}{\small 2026年第16届法国青年数学家锦标赛（TFJM²）\quad 官方V2（2026-01-08）\quad 原卷印刷第8--9页}\end{center}
+在遥远国度的一所大型医院中，候诊室的凳子排成一个 $m\times n$ 的网格。医院希望尽可能增加候诊室的容纳人数。然而当地居民非常害羞：如果有人坐在与自己上下左右相邻的四个凳子之一上，就会感到不适。
+
+如果一种入座状态中无人感到不适，并且再也无法让任何人入座而不使新来者或已入座者感到不适，则称候诊室处于\textbf{准满座}状态。
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item 本问中，医院工作人员可以自由安排座位，目标是在无人感到不适的条件下容纳尽可能多的人。求最多容纳人数，表示为 $m,n$ 的函数。
+\end{enumerate}
+在以下问题中，每把椅子都有固定朝向（北、南、东或西），坐在椅子上的人沿该方向向前看，视线距离为 $1$（只看到紧邻该方向的一把椅子，若存在）。同样，没有人愿意坐在其他人的视野范围内。
+
+将为每个座位指定朝向的表格称为一个\textbf{配置}。对配置 $D$，定义 $C_{\max}(D)$ 为不造成不适时最多可安排的人数，$C_{\min}(D)$ 为使候诊室达到准满座所需的最少人数。参见图7。
+\begin{enumerate}[label=\textbf{\arabic*.},start=2]
+\item \begin{enumerate}[label=\alph*)]
+\item $C_{\max}(D)$ 的最大可能值是多少（即医院可最优选择 $D$）？可以先研究 $n=1,2,3$。
+\item 对 $C_{\min}(D)$ 重做上一问。
+\end{enumerate}
+\end{enumerate}
+\begin{figure}[htbp]\centering
+\arrgrid{\gcell{1}{1}{$\rightarrow$}\gcell{2}{1}{$\uparrow$}\gcell{3}{1}{$\rightarrow$}\gcell{4}{1}{$\leftarrow$}\gcell{1}{2}{$\downarrow$}\gcell{2}{2}{$\leftarrow$}\gcell{3}{2}{$\rightarrow$}\gcell{4}{2}{$\uparrow$}\gcell{1}{3}{$\downarrow$}\gcell{2}{3}{$\uparrow$}\gcell{3}{3}{$\uparrow$}\gcell{4}{3}{$\leftarrow$}}
+\hspace{1cm}
+\arrgrid{\gcell{2}{1}{$\uparrow$}\gcell{4}{1}{$\leftarrow$}\gcell{2}{2}{$\leftarrow$}\gcell{3}{2}{$\rightarrow$}\gcell{1}{3}{$\downarrow$}}
+\caption{左为 $m=3,n=4$ 的配置示例；右为一种入座方式示例。右图右下角再坐一人即成为准满座。因此对此特定配置 $D$，$C_{\min}(D)\leq 6\leq C_{\max}(D)$。右图空白格表示无人入座。图形按原卷重绘。}
+\end{figure}
+一场热浪席卷候诊室，医院决定将部分椅子换成饮水喷泉。若某椅子朝向喷泉，则坐在该椅子上的人只会看见喷泉，不会使其他人不适。因此，现在的一个\textbf{配置}可以在每个网格位置放置一把具有指定朝向的椅子，或者放置一座喷泉。参见图8。
+\begin{enumerate}[label=\textbf{\arabic*.},start=3]
+\item 设 $p\in\mathbb N^*$。\textbf{仅在本问中}，医院必须选择 $p$ 条完整的行或列（可以是横向或纵向），将其中全部椅子换成喷泉。对此情形，按 $p$ 重新研究第\textbf{2b}问。可从 $p=1$ 开始。
+\item 设 $p\in\mathbb N^*$。\textbf{仅在本问中}，医院可以任意选择 $p$ 把椅子并将其换成喷泉。对此情形，按 $p$ 重新研究第\textbf{2b}问。
+\item 回到本题最初的情形，即座位为普通凳子。人们依次到来；每来一人，就从当前所有允许入座（即不会感到不适）的凳子中\textbf{等概率随机}选一把坐下。记 $E(m,n)$ 为最终能够入座的人数的期望值。估计 $E(m,n)$ 关于 $m,n$ 的大小。
+\end{enumerate}
+\begin{figure}[htbp]\centering
+\arrgrid{\gcell{1}{1}{$\times$}\gcell{2}{1}{$\times$}\gcell{3}{1}{$\times$}\gcell{4}{1}{$\times$}\gcell{1}{2}{$\downarrow$}\gcell{2}{2}{$\times$}\gcell{3}{2}{$\rightarrow$}\gcell{4}{2}{$\uparrow$}\gcell{1}{3}{$\downarrow$}\gcell{2}{3}{$\times$}\gcell{3}{3}{$\uparrow$}\gcell{4}{3}{$\leftarrow$}}
+\hspace{1cm}
+\arrgrid{\gcell{1}{1}{$\rightarrow$}\gcell{2}{1}{$\uparrow$}\gcell{3}{1}{$\times$}\gcell{4}{1}{$\leftarrow$}\gcell{1}{2}{$\times$}\gcell{2}{2}{$\times$}\gcell{3}{2}{$\rightarrow$}\gcell{4}{2}{$\uparrow$}\gcell{1}{3}{$\downarrow$}\gcell{2}{3}{$\uparrow$}\gcell{3}{3}{$\uparrow$}\gcell{4}{3}{$\leftarrow$}}
+\caption{图8（$m=3,n=4$；$\times$ 为喷泉）。\textbf{原印左图图注：}“对于第4问（$p=2$）和第5问（$p=6$）均有效的配置。”（左图共有6个喷泉，且可由1整行与1整列构成。）\textbf{原印右图图注：}“对于第5问（$p=3$）有效，但对第4问无效的配置。”（右图共有3个喷泉。）译文保留原印问号及参数，不暗中改写。}
+\end{figure}
+\noindent\textbf{补充研究问题：}提出并研究其他可能的研究方向。
+
+\medskip\hrule\vspace{4pt}
+{\footnotesize\noindent\textbf{来源与授权：}TFJM² / Animath，\emph{Problèmes du 16ème Tournoi Français des Jeunes Mathématiciennes et Mathématiciens}，V2（2026年1月8日），印刷第8--9页。\url{https://tfjm.org/wp-content/uploads/2026/01/index.pdf}。原文 CC BY-SA 4.0；本中文翻译及TikZ重绘依相同许可分享。图8原文将喷泉题称为“第4、5问”，但正文喷泉题实为第3、4问；“第5问”正文已回到普通凳子模型。已如实保留左右两幅图注与$p$值，并将疑义单列。仅题面，无解答。}
+\end{document}

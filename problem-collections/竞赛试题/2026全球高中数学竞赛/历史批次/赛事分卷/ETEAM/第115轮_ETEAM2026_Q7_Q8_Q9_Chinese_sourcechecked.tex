@@ -1,0 +1,212 @@
+% !TeX program = xelatex
+% Original: ETEAM 2026, third edition, Version 1, updated April 10 2026.
+% Source: https://eteam-tournament.org/wp-content/uploads/2026/04/Problem_ETEAM_2026-final-version-1.pdf
+% Original by ETEAM 2026 Problem Committee; official license CC BY-SA 4.0.
+% Chinese translation/adaptation, round115, 2026-11-10, CC BY-SA 4.0.
+% Three existing historical problems are independently rechecked. NET NEW QUESTIONS = 0.
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+\usepackage[top=20mm,bottom=20mm,left=22mm,right=22mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,tikz,enumitem,fancyhdr,xcolor,hyperref,needspace,booktabs}
+\usetikzlibrary{calc}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setmainfont{DejaVu Serif}
+\definecolor{titleblue}{HTML}{20536D}
+\definecolor{notegray}{HTML}{626E77}
+\hypersetup{colorlinks=true,urlcolor=titleblue}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{notegray}2026 ETEAM · 官方V1中文原题}\rhead{\small\color{notegray}第7—9题逐题复核}\cfoot{\thepage}
+\setlength{\parindent}{2em}\setlength{\parskip}{3pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=2.4em,itemsep=.42em}
+\setlist[enumerate,2]{label=\alph*),leftmargin=2.1em,itemsep=.10em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 2026年ETEAM数学研究竞赛}\par\vspace{3pt}
+{\large 官方V1第7—9题中文独立校订稿}\par\vspace{2pt}
+{\small 原卷第9—13页｜官方2026年4月10日版｜不附解答}
+\end{center}
+\noindent\textbf{原卷：}\href{https://eteam-tournament.org/wp-content/uploads/2026/04/Problem_ETEAM_2026-final-version-1.pdf}{ETEAM 2026 官方V1 PDF}。原作者ETEAM 2026 Problem Committee；原题许可CC BY-SA 4.0，中文改编同许可证。\par
+\noindent{\footnotesize\color{notegray}下述第7—9题均已存在于历史第87/114轮整卷稿，本轮用于逐题保真复核，不计为新增试题；保留原印示例，不附任何新增解答。}\par
+\medskip\hrule\bigskip
+
+\section*{原卷第7题：分解与征服（Factor and conquer）}
+{\small\color{notegray}对应官方印刷第9—11页；原题7个编号问、多个子问。}\par
+机器人 R2-D2 有一台强大的乘法装置，但某些计算步骤需要付费。整题中所有数均为正整数，使用十进制表示。给定 $k\ge2$ 和严格大于 $1$ 的整数 $a_1,\ldots,a_k$，机器人为了求出乘积 $a_1\cdots a_k$，允许：
+\begin{itemize}[leftmargin=2em,itemsep=.12em]
+\item 将当前可用的两个整数 $a,b$ 用通常的竖式乘法相乘，其代价定义如下；
+\item 将任一当前可用整数 $a$ 分解成 $a=uv$（$u,v$ 为正整数），用 $u,v$ 替代 $a$，不收费；
+\item 任意重排当前可用的因子，不收费。
+\end{itemize}
+目标是以最小总代价得到 $a_1\cdots a_k$，记此代价为 $f(a_1,\ldots,a_k)$。
+
+\textbf{一次直接乘法的代价。} 对正整数 $a,b$，将 $b$ 写为十进制形式 $b=\sum_{j=1}^{n}b_j10^{j-1}$。计算 $a\times b$ 时：
+\begin{enumerate}[label=\alph*),leftmargin=2.4em]
+\item 对 $b$ 每一位 $b_j$ 计算 $a\times b_j$，将部分积向左移 $j-1$ 位，这一步免费；
+\item 将全部位移后的部分积从右往左按列相加，此步骤收费。某列中数值为零的项不计成本。若某列有 $r\ge1$ 个非零项，则该列的代价为 $r-1$；上一列传来的非零进位亦计为一项。
+\end{enumerate}
+一次竖式乘法总代价记为 $g(a,b)$。
+
+\textbf{原印定义示例（并非任何分问的解答）：} $123\times236$ 的部分积为 $738,3690,24600$，总和为 $29028$，排成竖式：
+\[
+\begin{array}{r@{}r}
+ &123\\[-3pt]
+\times&236\\\hline
+ &738\\[-3pt]
+ &3690\\[-3pt]
+ &24600\\\hline
+ &29028
+\end{array}
+\]
+个位 $8+0+0$ 代价 $0$，无进位；十位 $3+9+0$ 代价 $1$，产生进位 $1$；百位 $7+6+6+1_{\text{进位}}$ 代价 $3$，产生进位 $2$；千位 $0+3+4+2_{\text{进位}}$ 代价 $2$，无进位；万位 $0+0+2$ 代价 $0$。所以原卷得到 $g(123,236)=6$。
+
+原卷还示范更便宜的方式：免费分解 $123=3\cdot41$、$236=4\cdot59$；随后 $3\cdot4=12$，成本 $0$；$12\cdot59=108+600=708$，成本 $1$；$708\cdot41=708+28320=29028$，成本 $2$。总代价 $3$，故 $f(123,236)\le3$。
+\begin{enumerate}
+\item 求出满足下列等式的全部正整数 $n$：
+\begin{enumerate}\item $g(7,n)=g(n,7)$；\item $g(6,n)=g(n,6)$。\end{enumerate}
+\item 对给定正整数 $N$，求或估计：
+\begin{enumerate}
+\item $S(N)$：满足 $2\le a,b\le N$ 且 $g(a,b)=g(b,a)$ 的整数对 $(a,b)$ 的数量；
+\item $\Delta(N)$：当 $2\le a,b\le N$ 时，$|g(a,b)-g(b,a)|$ 的最大值。
+\end{enumerate}
+\end{enumerate}
+机器人的因式分解模块正在检修；此时只能使用\textbf{退化算法}：重排现有因子，或选择两个现有整数 $a,b$ 以代价 $g(a,b)$ 做竖式乘法。记在此限制下的最低总代价为 $h(a_1,\ldots,a_k)$。
+\begin{enumerate}[start=3]
+\item 只允许使用退化算法时：
+\begin{enumerate}
+\item 机器人有多少种不同的方式计算 $a_1\cdots a_k$？
+\item 对哪些整数 $k$，存在一组正整数 $a_1,\ldots,a_k$，每个至多有 $k$ 位十进制数字，且所有\textbf{直接乘法方案}的总代价两两不同？
+\end{enumerate}
+\end{enumerate}
+维修结束后，因式分解模块重新可用，机器人再次可使用全部操作。
+\begin{enumerate}[start=4]
+\item 固定 $k\ge2$，并要求 $a_1,\ldots,a_k$ 两两不同，分别确定在下列限制下 $f(a_1,\ldots,a_k)$ 的最小可能值：
+\begin{enumerate}
+\item 全部 $a_i$ 大于给定常数 $A>1$；
+\item 全部 $a_i$ 都是素数。
+\end{enumerate}
+\item 设 $m\ge0$ 为整数：
+\begin{enumerate}
+\item 是否存在严格大于 $1$ 的整数对 $(a,b)$，使 $f(a,b)=m$？
+\item 在所有满足 $f(a,b)=m$ 的整数对中，$g(a,b)$ 能达到多大？
+\end{enumerate}
+\item 固定 $k\ge2$，找出一类整数 $k$ 元组 $(a_1,\ldots,a_k)$，使得：
+\begin{enumerate}
+\item $f(a_1,\ldots,a_k)<h(a_1,\ldots,a_k)$；
+\item 交替因式分解与乘法确有收益，即 $f(a_1,\ldots,a_k)$ 严格小于所有“\textbf{只能先分解初始因子}，随后只能使用退化算法”的方案中的最小代价。
+\end{enumerate}
+\item 提出并研究其他相关研究方向。
+\end{enumerate}
+
+\clearpage
+\section*{原卷第8题：围栏面积问题（The pen ultimate problem）}
+{\small\color{notegray}对应官方印刷第11—12页。}\par
+建筑工人鲍勃想为兔子建造围栏。他买到 $N\ge3$ 段围栏，长度严格为正且满足
+\[
+0<\ell_1\le\ell_2\le\cdots\le\ell_N.
+\]
+他希望用这些围栏围出面积最大的图形。围栏段可以任意放置，不必首尾相接，也不必彼此不交。若图形围成多个内部不相交的区域，总面积是这些区域面积之和。
+\begin{center}
+\begin{tikzpicture}[scale=.63,line cap=round]
+\fill[gray!20](0,0) rectangle (3,3);
+\draw[line width=1.6pt,orange!88!black] (0,0)--(0,3);
+\draw[line width=1.6pt,blue] (0,3)--(3,3);
+\draw[line width=1.6pt,green!60!black] (3,3)--(3,0);
+\draw[line width=1.6pt,red] (0,0)--(9.6,0);
+\node[blue,above] at (1.5,3){$5$};
+\node[orange!80!black,left] at (0,1.5){$5$};
+\node[green!60!black,right] at (3,1.5){$5$};
+\node[red,below] at (6.6,0){$16$};
+\end{tikzpicture}\par
+{\small 图7：原卷四色围栏图。四段围栏长度依次为 $5,5,5,16$；灰色方形代表围成的区域，红色围栏有一段伸出边界。}
+\end{center}
+\begin{enumerate}
+\item 当 $N=3$ 时：
+\begin{enumerate}
+\item $\ell_1=1,\ell_2=2,\ell_3=3$ 时，围出的最大面积是多少？
+\item 讨论一般的三段围栏。
+\end{enumerate}
+\item 对一般的 $N$，允许鲍勃把围栏剪下的材料重新分配给其他围栏；但每段最终仍必须是\textbf{一条完整的直线段}，不得引入弯折或转角。围栏段数 $N$ 和总周长 $P=\ell_1+\cdots+\ell_N$ 均保持不变。最大可能围出多少面积？
+\item 设 $N=4$：
+\begin{enumerate}
+\item 鲍勃尝试用完整围栏不浪费任何材料围成四边形。最大可能面积是多少？
+\item 对一般的四段围栏长度，允许损耗材料。求或估计最大围成面积。
+\end{enumerate}
+\item 当 $N\ge5$ 时，重新研究上一问。
+\end{enumerate}
+现在引入\textbf{收益泛函} $J$。对于鲍勃利用给定 $N$ 段围栏构造的任意围场 $\mathcal F$，定义
+\[
+J(\mathcal F)=a\,\operatorname{Area}(\mathcal F)-\ell\,\operatorname{Loss}(\mathcal F),
+\]
+其中 $a>0$ 为单位面积收益，$\ell>0$ 为单位围栏长度的成本，$\operatorname{Area}(\mathcal F)$ 为围起的总面积，$\operatorname{Loss}(\mathcal F)$ 为不属于围场封闭区域边界的围栏材料（或其部分）总长度。
+\begin{enumerate}[start=5]
+\item 尝试使 $J$ 最大。可以先研究 $N=3$、$N=4$。
+\item 鲍勃仍可按第2问切割围栏，不过每次切割另有代价 $c>0$。使
+\[
+I(\mathcal F)=a\,\operatorname{Area}(\mathcal F)-\ell\,\operatorname{Loss}(\mathcal F)-c\,\operatorname{Cuts}(\mathcal F)
+\]
+最大，其中 $\operatorname{Cuts}(\mathcal F)$ 是为得到围场 $\mathcal F$ 对初始 $N$ 段围栏进行切割的次数。
+\item 提出并研究其他相关研究方向。
+\end{enumerate}
+
+\clearpage
+\section*{原卷第9题：魔法叉号（Magic crosses）}
+\begingroup\small
+{\small\color{notegray}对应官方印刷第12—13页。}\par
+莉娅和利奥研究方格网中的叉号排列。考虑一个大小为 $m\times n$ 的矩形，由 $1\times1$ 的小方格组成，$m,n$ 均为至少为2的正整数。可以在其中一些方格内画叉号。另考虑由三个小方格组成的形状 $L$：在一个方格的上方及右方各加一个方格。形状 $L$ 以及后文的其他形状都\textbf{不允许旋转}，且必须与网格对齐。
+
+一个叉号配置称为\textbf{魔法配置}，若满足：
+\begin{quote}
+\textbf{条件（1）：}把形状 $L$ 完整放入矩形中的任何位置，它所覆盖的叉号数总为\textbf{偶数}。
+\end{quote}
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\begin{scope}
+\draw[gray!70] (0,0) rectangle (1,1);
+\draw[gray!70] (0,1) rectangle (1,2);
+\draw[gray!70] (1,0) rectangle (2,1);
+\node[below] at (1,-.18){形状 $L$};
+\end{scope}
+\begin{scope}[xshift=5.2cm]
+\draw[step=1cm,gray!70] (0,0) grid (3,3);
+% Exactly source Figure 8 positions, checked by row/column.
+\foreach \x/\y in {1/2,2/2,0/1,1/1,0/0,2/0}{
+ \draw[line width=.9pt] (\x+.32,\y+.32)--(\x+.68,\y+.68);
+ \draw[line width=.9pt] (\x+.32,\y+.68)--(\x+.68,\y+.32);
+}
+\node[below] at (1.5,-.18){$3\times3$魔法配置};
+\end{scope}
+\end{tikzpicture}\par
+{\small 图8：形状 $L$（左）和官方的 $3\times3$ 魔法配置（右）；叉号位置按官方第12页逐格检查，形状 $L$ 在 $3\times3$ 网格内可不旋转地放置4次。}
+\end{center}
+\begin{enumerate}
+\item 对哪些 $(m,n)$，至少存在两种不同的魔法叉号配置？
+\item 固定 $m,n$，计算或估计魔法配置的数量。
+\item 在非空魔法配置中，叉号数最少是多少？
+\end{enumerate}
+从现在起，如果两个叉号所在方格共用一条边，称其\textbf{相邻}；若有一条由两两相邻的叉号串成的链，则这两个叉号\textbf{连通}。连通关系下的极大叉号集合称为一个\textbf{连通分支}。
+\begin{enumerate}[start=4]
+\item 魔法叉号配置最多能有多少个连通分支？
+\end{enumerate}
+莉娅提出在无限但\textbf{周期性}的方格网中研究配置：沿向量 $(0,m)$ 和 $(n,0)$ 平移，叉号配置保持不变。条件（1）要求在无限网格上任何放置位置的形状 $L$ 均成立。
+\begin{enumerate}[start=5]
+\item 在无限周期网格上重新研究第2、3、4问。
+\end{enumerate}
+利奥将条件（1）修改为：
+\begin{quote}
+\textbf{条件（1$'$）：}在平面任意位置放入形状 $L$，它所覆盖的叉号数都\textbf{恰好为1}。
+\end{quote}
+\begin{enumerate}[start=6]
+\item 在无限周期网格和条件（1$'$）下重新研究第2、3、4问。
+\end{enumerate}
+莉娅进一步用一个五格\textbf{十字形} $P$ 替换 $L$，它包含中心方格及其上、下、左、右四个相邻方格，并将条件（1）替换为：
+\begin{quote}
+\textbf{条件（2）：}将形状 $P$ 放在平面任何位置，覆盖的叉号数均为\textbf{奇数}。
+\end{quote}
+\begin{enumerate}[start=7]
+\item 在条件（2）下重新研究第2、3、4问。
+\item 提出并研究其他相关研究方向。
+\end{enumerate}
+\endgroup
+\vfill
+\noindent\rule{\linewidth}{.4pt}\par
+{\footnotesize\color{notegray}原作者：ETEAM 2026 Problem Committee。官方V1，2026-04-10；原卷印刷页9—13。官方CC BY-SA 4.0，中文译改同许可。数学公式、原印分问及图8的位置已经对应官方页面图像复核。其他整卷题目尚待终审，不附解答。}
+\end{document}

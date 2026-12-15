@@ -1,0 +1,578 @@
+\documentclass[lang=cn,newtx,10pt,scheme=chinese]{elegantbook}
+
+\title{大学生数学竞赛题集}
+\subtitle{（附解答）}
+
+\author{\rus{М.\,А}.~普里霍多夫斯基 编}
+\institute{托木斯克国立控制系统与无线电电子大学（\rus{ТУСУР}）}
+\date{2026/9/1}
+\version{1.0}
+\bioinfo{译者}{三千弱水，邮箱：\email{1511246666@qq.com}}
+
+\extrainfo{\rus{Сборник задач для студенческих олимпиад по математике}}
+
+\setcounter{tocdepth}{1}
+
+\logo{logo-blue.png}
+\cover{cover.jpg}
+
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \ifnum\value{page}>1
+    \AtPageCenter{%
+      \rotatebox{45}{%
+        \makebox[0pt]{%
+          \textcolor[gray]{0.7}{%
+            \fontsize{22}{22}\selectfont\bfseries 公众号：学习资料杂货铺%
+          }%
+        }%
+      }%
+    }%
+  \fi
+}
+
+\usepackage{fontspec}
+% 正文主字体改用 Times New Roman：它同时含拉丁与西里尔字形，
+% 这样 \input 章节里未加 \rus{} 包裹的俄文也能直接正确显示。
+\setmainfont{Times New Roman}
+\newfontfamily{\cyrillicfont}{Times New Roman}
+\newcommand{\rus}[1]{{\cyrillicfont#1}}
+% 带圈数字（①②③…，U+2460–24FF）归入 CJK 字体（SimSun 含这些字形），
+% 否则 Times New Roman 不含它们会整字缺失。
+\xeCJKDeclareCharClass{CJK}{"2460 -> "24FF}
+
+% 中文使用 ctex 默认的 Windows 字体集（宋体 SimSun，静态字体，可被 dvipdfmx
+% 正常嵌入）。不再显式指定 Noto 可变字体：本机 Noto 为可变字体（.ttf 含 fvar
+% 表），dvipdfmx 无法嵌入会导致 “Invalid font: -1” 编译失败。
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+
+\newcommand{\dd}{\,\mathrm{d}}
+
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Arg}{Arg}
+
+\newcommand{\answer}[1]{\par\noindent\textbf{答案：}#1\par}
+
+\allowdisplaybreaks
+
+\begin{document}
+
+\maketitle
+\frontmatter
+
+\tableofcontents
+
+\mainmatter
+
+\chapter*{前言}
+\markboth{前言}{前言}
+
+本书为托木斯克国立控制系统与无线电电子大学（\rus{ТУСУР}）\rus{М.\,А}.~普里霍多夫斯基编著的《大学生数学竞赛题集》（\rus{Сборник задач для студенческих олимпиад по математике}），托木斯克，2015 年。
+
+本书汇集了作者原创的、横跨数学各分支的大学生奥林匹克竞赛题，以及若干经作者大幅改写的旧题。其中所有题目均曾在 2004—2015 年间用于\rus{ТУСУР}的校内外及市级数学竞赛，且相当部分此前从未发表。书中每题均附有完整解答，可供教师组织数学小组、备战大学生数学奥林匹克之用，也可供工科院校及综合大学物理、数学系学生研习。
+
+撰稿人：物理—数学科学副博士、\rus{ТУСУР}副教授普里霍多夫斯基·米哈伊尔·阿纳托利耶维奇。
+审稿人：物理—数学科学副博士、国立托木斯克理工大学（\rus{НИ ТПУ}）副教授沙赫马托夫·瓦列里·米哈伊洛维奇；物理—数学科学副博士、国立托木斯克大学（\rus{НИ ТГУ}）副教授格林什蓬·雅科夫·萨穆伊洛维奇。
+
+\begin{flushright}
+译校者\\
+2026 年 9 月
+\end{flushright}
+
+
+\chapter{竞赛试题与解答（一）}
+
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+\item （线性代数 + 微分学）证明：对于曲线 $y_1=e^x$ 上任意两个不同的点 $A,B$，
+存在唯一一条三次曲线 $y_2=ax^3+bx^2+cx+d$，它在该两点处都与曲线 $y_1=e^x$ 相切。
+
+\textbf{解.} 设 $A(x,e^x)$、$B(y,e^y)$，其中 $x\ne y$。两曲线在 $A,B$ 处相切要求
+\[
+\begin{cases}
+ax^3+bx^2+cx+d=e^x,\\
+3ax^2+2bx+c=e^x,\\
+ay^3+by^2+cy+d=e^y,\\
+3ay^2+2by+c=e^y.
+\end{cases}
+\]
+对给定的两个不同实数 $x,y$，这是关于 $a,b,c,d$ 的线性方程组。若系数矩阵非奇异则解唯一。
+计算其行列式：
+\[
+\begin{vmatrix}
+x^3&x^2&x&1\\
+3x^2&2x&1&0\\
+y^3&y^2&y&1\\
+3y^2&2y&1&0
+\end{vmatrix}
+=-(y-x)^2
+\begin{vmatrix}
+3x^2&2x&1\\
+y^2+xy+x^2&y+x&1\\
+3(y+x)&2&0
+\end{vmatrix}
+=-(y-x)^2
+\begin{vmatrix}
+3x^2&2x&1\\
+y^2+xy-2x^2&y-x&0\\
+3(y+x)&2&0
+\end{vmatrix}
+=-(y-x)^2
+\begin{vmatrix}
+y^2+xy-2x^2&y-x\\
+3(y+x)&2
+\end{vmatrix}
+=-(y-x)^2\bigl(2y^2+2xy-4x^2-3y^2+3x^2\bigr)
+=(y-x)^4\ne0.
+\]
+因 $x\ne y$，系数矩阵非奇异，方程组解存在且唯一，故相切曲线存在且唯一。
+
+\item （线性算子）设 $n$ 维空间中线性算子的矩阵为
+\[
+\begin{pmatrix}
+1&0&0&\cdots&0\\
+1&2&0&\cdots&0\\
+1&1&3&\cdots&0\\
+\vdots&\vdots&\vdots&\ddots&\vdots\\
+1&1&1&\cdots&n
+\end{pmatrix}.
+\]
+求属于不同特征值的特征向量所成的最小锐角。
+
+\textbf{解.} 特征多项式 $\det(A-\lambda E)=0$ 的根为 $\lambda=1,2,\dots,n$。
+对 $\lambda=1$，齐次系给出特征向量 $(-1,1,0,\dots,0)$；
+对 $\lambda=2$，得 $(0,-1,1,0,\dots,0)$；
+一般地，对 $\lambda=k\;(k<n)$，得 $(0,\dots,0,-1,1,0,\dots,0)$；
+对 $\lambda=n$，得 $(0,\dots,0,1)$。
+除最后一个外各特征向量模均为 $\sqrt2$，最后一个模为 $1$。当两特征值相差 $\ge2$ 时对应特征向量正交（夹角 $90^\circ$）；
+对相邻整数特征值，如 $(0,-1,1,0,\dots,0)$ 与 $(0,0,1,-1,\dots,0)$ 的夹角为
+$\arccos\frac1{\sqrt2\sqrt2}=\arccos\frac12=60^\circ$；
+仅对 $\lambda=n-1$ 与 $\lambda=n$ 得 $\arccos\frac1{\sqrt2}=45^\circ=\dfrac{\pi}{4}$。
+故最小锐角为 $\dfrac{\pi}{4}$。
+
+\answer{$\dfrac{\pi}{4}$}
+
+\item （线性算子 + 极限）设矩阵 $B=\begin{pmatrix}a&a\\0&a^2\end{pmatrix}$，对每个 $a$ 都有两个不同特征值与两个线性无关特征向量。
+求当 $a\to\infty$ 与 $a\to0$ 时这两个特征向量夹角的极限。
+
+\textbf{解.} 特征值为 $\lambda_1=a,\;\lambda_2=a^2$。
+对应 $\lambda_1=a$ 的特征向量为 $(1,0)$；对应 $\lambda_2=a^2$ 的特征向量满足
+$a(a-1)x_1=ax_2$，即 $(1,a-1)$。夹角余弦
+\[
+\cos\varphi=\frac{1\cdot1+0\cdot(a-1)}{1\cdot\sqrt{1+(a-1)^2}}
+=\frac1{\sqrt{a^2-2a+2}}.
+\]
+当 $a\to\infty$，$\cos\varphi\to0$，故 $\varphi\to\arccos0=\dfrac{\pi}{2}=90^\circ$；
+当 $a\to0$，$\cos\varphi\to\dfrac1{\sqrt2}$，故 $\varphi\to\dfrac{\pi}{4}=45^\circ$。
+
+\answer{$90^\circ$ 与 $45^\circ$}
+
+\item （运动方程 + 抛物线性质）两架飞机沿直线匀速飞行，不知其轨迹相交还是异面。
+机上测速与定位系统失效，仅余雷达可测与另一机的距离。在 $t=0,1,2$ 秒测得距离分别为
+$p,q,r$（且 $p>q>r$，即二者靠近）。推导一个防撞公式，由这三个参数算出若继续直线匀速飞行时两机间的最小距离。
+
+\textbf{解.} 两机距离平方为时间 $t$ 的二次函数 $S^2(t)=at^2+bt+c$。抛物线由三点唯一确定。
+由 $S^2(0)=p^2,\;S^2(1)=q^2,\;S^2(2)=r^2$ 得
+\[
+\begin{cases}
+c=p^2,\\
+a+b+c=q^2,\\
+4a+2b+c=r^2,
+\end{cases}
+\quad\Rightarrow\quad
+a=\frac{p^2-2q^2+r^2}{2},\; b=\frac{4q^2-3p^2-r^2}{2}.
+\]
+抛物线顶点横坐标 $T_{\min}=-\dfrac{b}{2a}=\dfrac{3p^2-4q^2+r^2}{2(p^2-2q^2+r^2)}$。
+最小距离平方
+\[
+S_{\min}^2=aT_{\min}^2+bT_{\min}+c
+=p^2-\frac{b^2}{4a}
+=p^2-\frac{(4q^2-3p^2-r^2)^2}{8(p^2-2q^2+r^2)}.
+\]
+故
+\[
+S_{\min}=\sqrt{p^2-\frac{(4q^2-3p^2-r^2)^2}{8(p^2-2q^2+r^2)}}.
+\]
+
+\answer{$S_{\min}=\sqrt{p^2-\dfrac{(4q^2-3p^2-r^2)^2}{8(p^2-2q^2+r^2)}}$}
+
+\item （几何 + 三角）一扇可开启的塑料窗为矩形，边长 $a,b$，且 $a>b$。竖直开启时窗扇靠一根长
+$c$（$b/2<c<b$）的金属杆支撑：杆一端固定在固定部分的角上，另一端恰可滑动到活动窗扇的中点。
+求窗能开启的最大角度。
+
+\textbf{解.} 设开启角为 $\varphi$，则 $r_1=a\cos\varphi,\;r_2=a\sin\varphi$。
+由图，$|AB|=\sqrt{(a\sin\varphi)^2+(a-a\cos\varphi)^2}$，且 $|BC|=b/2$。
+故 $|AC|=\sqrt{(a\sin\varphi)^2+(a-a\cos\varphi)^2+(b/2)^2}$。
+又由条件 $|AC|=c$，于是
+\[
+a^2\sin^2\varphi+a^2(1-\cos\varphi)^2+\frac{b^2}{4}=c^2,
+\]
+即 $2a^2(1-\cos\varphi)=c^2-\dfrac{b^2}{4}$，故
+\[
+\cos\varphi=1-\frac{4c^2-b^2}{8a^2}
+=\frac{8a^2-4c^2+b^2}{8a^2},\qquad
+\varphi=\arccos\!\left(1-\frac{c^2}{2a^2}+\frac{b^2}{8a^2}\right).
+\]
+
+\answer{$\varphi=\arccos\!\left(1-\dfrac{c^2}{2a^2}+\dfrac{b^2}{8a^2}\right)$}
+
+\item （三角 + 向量代数）求行星表面两城市 $(\varphi_1,\psi_1)$、$(\varphi_2,\psi_2)$ 间的大圆距离，
+其中 $\varphi$ 为纬度（$-90^\circ$ 到 $90^\circ$）、$\psi$ 为经度（$0^\circ$ 到 $360^\circ$），行星视为半径 $R$ 的球。
+
+\textbf{解.} 球坐标（纬度自赤道起算）：
+\[
+x=R\cos\varphi\cos\psi,\quad y=R\cos\varphi\sin\psi,\quad z=R\sin\varphi.
+\]
+两点的向径 $\vec r_1,\vec r_2$ 模均为 $R$。其数量积
+\[
+(\vec r_1,\vec r_2)=R^2\bigl(\cos\varphi_1\cos\varphi_2\cos(\psi_1-\psi_2)+\sin\varphi_1\sin\varphi_2\bigr).
+\]
+故中心角
+$\alpha=\arccos\bigl(\cos\varphi_1\cos\varphi_2\cos(\psi_1-\psi_2)+\sin\varphi_1\sin\varphi_2\bigr)$，
+大圆弧长 $L=R\alpha$。
+
+\answer{$L=R\arccos\!\bigl(\cos\varphi_1\cos\varphi_2\cos(\psi_1-\psi_2)+\sin\varphi_1\sin\varphi_2\bigr)$}
+
+\item （矩阵）求矩阵 $A=\begin{pmatrix}1&2\\2&-1\end{pmatrix}^{2015}$ 的所有元素之积与所有元素之和的比值。
+
+\textbf{解.} 易见 $A^2=\begin{pmatrix}5&0\\0&5\end{pmatrix}=5E$，故
+$A^{2014}=5^{1007}E=\begin{pmatrix}5^{1007}&0\\0&5^{1007}\end{pmatrix}$，
+\[
+A^{2015}=A^{2014}A=
+\begin{pmatrix}5^{1007}&2\cdot5^{1007}\\2\cdot5^{1007}&-5^{1007}\end{pmatrix}.
+\]
+其元素之和 $=4\cdot5^{1007}$，之积 $=-4\cdot(5^{1007})^4=-4\cdot5^{4028}$。
+比值 $=\dfrac{-4\cdot5^{4028}}{4\cdot5^{1007}}=-5^{3021}$。
+
+\answer{$-5^{3021}$}
+
+\item （几何 + 向量代数）对任意参数 $a\in\R$，直线 $y=ax$ 上都有一点距点 $(C,0)$ 最近。
+求所有这些最近点随 $a\in\R$ 变化所描出的曲线之隐式方程。
+
+\textbf{解.} 设最近点为 $(x,ax)$。向量 $(1,a)$ 沿直线，应与连接 $(x,ax)$ 与 $(C,0)$ 的向量
+$(x-C,ax)$ 垂直，故 $(1,a)\cdot(x-C,ax)=0$，即 $x-C+a^2x=0$，得
+$x=\dfrac{C}{1+a^2},\;y=\dfrac{Ca}{1+a^2}$。消去 $a$：
+$a^2=\dfrac{C-x}{x}$，代入得
+$y^2=(C-x)x$，即 $\bigl(x-\frac{C}{2}\bigr)^2+y^2=\frac{C^2}{4}$。
+这是以 $(C/2,0)$ 为圆心、半径 $C/2$ 的圆。
+
+\answer{$\bigl(x-\dfrac{C}{2}\bigr)^2+y^2=\dfrac{C^2}{4}$}
+
+\item （几何）求参数 $a,b,c$ 满足什么条件时方程 $ax^2+2bxy+cy^2=1$ 表示面积大于 $1$ 的椭圆。
+
+\textbf{解.} 二次型矩阵 $\begin{pmatrix}a&b\\b&c\end{pmatrix}$ 的特征值同号时为椭圆，其特征值之积
+$\lambda_1\lambda_2=ac-b^2>0$。对角化后方程为 $\lambda_1x_1^2+\lambda_2y_1^2=1$，半轴
+$A=1/\sqrt{\lambda_1},\;B=1/\sqrt{\lambda_2}$，面积
+$\pi AB=\dfrac{\pi}{\sqrt{\lambda_1\lambda_2}}=\dfrac{\pi}{\sqrt{ac-b^2}}>1$，
+故 $\sqrt{ac-b^2}<\pi$，即 $ac-b^2<\pi^2$。结合椭圆条件得 $0<ac-b^2<\pi^2$。
+
+\answer{$0<ac-b^2<\pi^2$}
+
+\item （几何）单叶双曲面 $\dfrac{x^2}{a^2}+\dfrac{y^2}{a^2}-\dfrac{z^2}{c^2}=1$ 中，求比值 $a/c$ 使位于两互相垂直平面内、
+属于该双曲面的直母线之间的夹角为 $30^\circ$。
+
+\textbf{解.} 取曲面在 $Ox,Oy$ 轴上的点 $(a,0,0)$、$(0,a,0)$。直母线分别在竖直平面 $x=a$、$y=a$ 内，
+代入得 $\frac{y}{a}=\pm\frac{z}{c}$ 与 $\frac{x}{a}=\pm\frac{z}{c}$。它们在 $(a,a,c)$ 处相交。
+过 $(a,0,0)$ 与 $(a,a,c)$ 的母线方向向量 $\vec l_1=(0,a,c)$；
+过 $(0,a,0)$ 与 $(a,a,c)$ 的母线方向向量 $\vec l_2=(a,0,c)$。夹角
+\[
+\cos\varphi=\frac{(\vec l_1,\vec l_2)}{|\vec l_1||\vec l_2|}
+=\frac{c^2}{a^2+c^2}.
+\]
+令 $\varphi=30^\circ$，则 $\dfrac{c^2}{a^2+c^2}=\dfrac{\sqrt3}{2}$，
+解得 $1+\left(\dfrac{a}{c}\right)^2=\dfrac{2}{\sqrt3}$，故 $\dfrac{a}{c}=\sqrt{\dfrac{2}{\sqrt3}-1}$。
+
+\answer{$\dfrac{a}{c}=\sqrt{\dfrac{2}{\sqrt3}-1}$}
+
+\item （几何 + 数学分析·极值）求圆锥高与底面半径之比，使在体积固定时侧面积最小。
+
+\textbf{解.} 体积 $V=\dfrac13\pi R^2h$，母线 $l=\sqrt{R^2+h^2}$，侧面积 $S=\pi Rl$。
+由 $h=\dfrac{3V}{\pi R^2}$，得
+\[
+S=\pi R\sqrt{R^2+\frac{9V^2}{\pi^2R^4}}
+=\frac{\sqrt{\pi^2R^6+9V^2}}{R}.
+\]
+令导数为零：
+\[
+\left(\frac{\sqrt{\pi^2R^6+9V^2}}{R}\right)'
+=\frac{\frac{3R^5\pi^2}{\sqrt{\pi^2R^6+9V^2}}-\sqrt{\pi^2R^6+9V^2}}{R^2}=0,
+\]
+得 $3R^6\pi^2=\pi^2R^6+9V^2$，即 $2R^6\pi^2=9V^2$，
+$R=\sqrt[6]{\frac92}\sqrt[3]{\frac{V}{\pi}}$。代入求 $\dfrac{h}{R}$：
+\[
+\frac{h}{R}
+=\frac{3V}{\pi R^3}
+=\frac{3V}{\pi\cdot\sqrt{\frac92}\cdot\frac{V}{\pi}}
+=\frac{3}{\sqrt{9/2}}=\sqrt2.
+\]
+（二阶导数可验为极小。）
+
+\answer{$\sqrt2$}
+
+\item （几何 + 数学分析·极值）求内接于半径为 $R$ 的球的正圆锥的体积所能占的最大比例。
+
+\textbf{解.} 球体积 $\frac43\pi R^3$。设内接圆锥高 $h$、底半径 $r$，由勾股定理
+$(h-R)^2+r^2=R^2$，得 $r^2=2Rh-h^2$。
+圆锥体积
+\[
+V=\frac13\pi r^2h=\frac{\pi}{3}(2Rh^2-h^3),\qquad
+V'(h)=\frac{\pi}{3}(4Rh-3h^2)=0\;\Rightarrow\;h=\frac43R.
+\]
+此时 $V''<0$（确为极大）：
+\[
+V=\frac13\pi(2R\cdot\tfrac43R-\tfrac{16}{9}R^2)\cdot\tfrac43R
+=\frac{32}{81}\pi R^3.
+\]
+与球体积之比为 $\dfrac{32/81}{4/3}=\dfrac{8}{27}$。
+
+\answer{$\dfrac{8}{27}$}
+
+\item （几何 + 数学分析·极值）在平面上画出 $y=\sin^2 t$ 的图像，再将纸卷成半径 $1$、绕 $Oz$ 轴的圆柱
+（相差 $2\pi$ 的点重合）。求所得空间曲线在 $Oxy$ 平面上的切线与 $Oxy$ 平面所成角的最大值。
+
+\textbf{解.} 参数化：$x=\cos t,\;y=\sin t,\;z=\sin^2 t$。切向量
+$(x',y',z')=(-\sin t,\cos t,2\sin t\cos t)$。
+切线对 $Oxy$ 平面的倾角正切为
+$\dfrac{z'}{\sqrt{(x')^2+(y')^2}}=2\sin t\cos t=\sin2t$。
+极值在 $2\cos2t=0$，即 $t=\dfrac{\pi}{4}+\dfrac{\pi}{2}k$，此时 $\sin2t=1$，故最大倾角为 $45^\circ$。
+
+\answer{$45^\circ$}
+\end{enumerate}
+
+\chapter{竞赛试题与解答（二）}
+
+\begin{enumerate}[label=\arabic*., leftmargin=*, start=14]
+\item （几何 + 数学分析·极值）曲面 $z=ax^2-by^2$ 与直圆柱 $x^2+y^2=1$ 相交。
+求所得空间曲线的切线与 $Oxy$ 平面所成角的最大值。
+
+\textbf{解.} 取参数 $x=\cos t,\;y=\sin t$，则 $z=a\cos^2t-b\sin^2t$。切向量
+$(-\sin t,\cos t,-(a+b)\sin2t)$。对水平面的倾角正切
+\[
+\frac{-(a+b)\sin2t}{\sqrt{\sin^2t+\cos^2t}}=-(a+b)\sin2t.
+\]
+取绝对值，最大值在 $\cos2t=0$（即 $t=\frac{\pi}{4}+\frac{\pi}{2}k$）时取得，为
+$\arctan|a+b|$。若 $b=-a$（即 $z=a(x^2+y^2)$ 为椭圆抛物面）则倾角恒为 $0$。
+
+\answer{$\arctan(a+b)$（当 $a+b>0$；一般取绝对值）}
+
+\item （几何 + 数学分析·极值）点的运动由参数方程
+$x(t)=t^2,\;y(t)=1-t^3$ 给出。其轨迹的切线在第一象限截出三角形，求该三角形面积的最小值。
+
+\textbf{解.} 切线斜率 $y'=\dfrac{y'(t)}{x'(t)}=\dfrac{-3t^2}{2t}=-\dfrac32t$。切线方程
+\[
+y-(1-t^3)=-\frac32t(x-t^2).
+\]
+与坐标轴交点为 $\bigl(0,\frac{t^3}{2}+1\bigr)$、$\bigl(\frac{t^2}{3}+\frac{2}{3t},0\bigr)$。面积
+\[
+S=\frac12\Bigl(\frac{t^3}{2}+1\Bigr)\Bigl(\frac{t^2}{3}+\frac{2}{3t}\Bigr)
+=\frac16\Bigl(\frac{t^5}{2}+2t^2+\frac{2}{t}\Bigr).
+\]
+$S'(t)=0$ 化为 $5t^6+8t^3-4=0$，令 $u=t^3$ 得 $5u^2+8u-4=0$，
+正根 $u=\frac25$，故 $t=\sqrt[3]{\frac25}$。代回得
+\[
+S_{\min}=\frac15\Bigl(\sqrt[3]{\frac{4}{25}}+2\sqrt[3]{\frac{5}{2}}\Bigr).
+\]
+
+\answer{$\dfrac15\Bigl(\sqrt[3]{\dfrac{4}{25}}+2\sqrt[3]{\dfrac{5}{2}}\Bigr)$}
+
+\item （数学分析）证明函数 $x^{x^x}$ 在 $(0,+\infty)$ 上单调递增。
+
+\textbf{解.} $x^{x^x}=\exp\bigl(e^{x\ln x}\ln x\bigr)$。
+求导：
+\[
+f'=\exp(e^{x\ln x}\ln x)\cdot e^{x\ln x}\cdot\Bigl(\frac1x+\ln^2x+\ln x\Bigr).
+\]
+前两个因子恒正，只需证 $\frac1x+\ln^2x+\ln x>0$。即证
+$\ln\frac1x<\frac1x+\ln^2x$。
+$x=1$ 时显然成立；当 $x>1$，$\ln\frac1x<0$ 而右端正，成立；当 $0<x<1$，$\ln\frac1x>0$，
+但 $\ln t<t\;(\forall t>1)$ 给出 $\ln\frac1x<\frac1x<\frac1x+\ln^2x$。故 $f'>0$，函数单调递增。
+
+\textbf{附 15A.} 方程 $x^{x^x}-\dfrac1{x^3}=0$ 在 $(0,+\infty)$ 上根的个数为？因 $\frac1{x^3}$ 单调递减而
+$x^{x^x}$ 单调递增，且 $x=1$ 是根，故唯一根为 $x=1$。
+
+\answer{唯一根 $x=1$}
+
+\item （数学分析·极值）对 $f(x)=x^{nx^n}\;(n\in\N)$，每个 $n$ 都有极值点 $(x_n,y_n)$。
+求序列极限点 $(x_0,y_0)=\lim\limits_{n\to\infty}(x_n,y_n)$。
+
+\textbf{解.} $f(x)=\exp(nx^n\ln x)$，
+$f'(x)=\exp(nx^n\ln x)\cdot nx^{n-1}(n\ln x+1)$。
+极值在 $n\ln x+1=0$ 即 $x_n=e^{-1/n}$ 处取得。此时
+\[
+y_n=\exp\!\Bigl(-e^{-1}\Bigr)=e^{-1/e}.
+\]
+故 $(x_n,y_n)=\bigl(e^{-1/n},e^{-1/e}\bigr)$，从而
+$\lim\limits_{n\to\infty}(x_n,y_n)=(1,e^{-1/e})$。
+
+\answer{$\bigl(1,e^{-1/e}\bigr)$}
+
+\item （数学分析·极限）求函数
+$f(x)=\dfrac{e^x-\cos^2x}{\sqrt{1-\cos^3x}}$ 在 $x=0$ 处左右极限之差。
+
+\textbf{解.} 化简：
+\[
+\frac{e^x-\cos^2x}{\sqrt{1-\cos^3x}}
+=\frac{(e^x-1)+\sin^2x}{\sqrt{1-\cos x}\sqrt{1+\cos x+\cos^2x}}
+=\frac{(e^x-1)+\sin^2x}{\sqrt2\,\bigl|\sin\frac{x}{2}\bigr|\sqrt{1+\cos x+\cos^2x}}.
+\]
+由于 $\sin\frac{x}{2}$ 在 $x=0$ 两侧变号，而其余因子在 $0$ 邻域为正，故
+\[
+\lim_{x\to\pm0}\frac{e^x-\cos^2x}{\sqrt{1-\cos^3x}}
+=\frac1{\sqrt6}\lim_{x\to\pm0}\frac{x+x^2}{\pm\sin\frac{x}{2}}
+=\pm\sqrt{\frac23}.
+\]
+两极限之差为 $2\sqrt{\dfrac23}=\sqrt{\dfrac83}$。
+
+\answer{$\sqrt{\dfrac83}$}
+
+\item （数学分析 + 级数）设 $f_0(x)=\ln\frac1x,\;f_{n+1}(x)=\ln(f_n(x))$，
+$a_n$ 为 $f_n(x)$ 定义域的上确界。证明级数 $\sum_{n=1}^\infty a_n$ 收敛。
+
+\textbf{解.} $f_1(x)=\ln\ln\frac1x$ 的定义域为使 $\ln\frac1x>0$ 的点集，即 $(0,1)$。
+各函数均单调递减，且后一个函数的定义域为前一个函数为正的集合，故逐层缩小。
+$f_n(x)=0$ 给出定义域上界：
+\[
+f_1(x)=0\;\Rightarrow\;x=\frac1e,\quad
+f_2(x)=0\;\Rightarrow\;x=\frac1{e^e},\quad
+f_3(x)=0\;\Rightarrow\;x=\frac1{e^{e^e}},\;\dots
+\]
+归纳得 $a_n=\Bigl(\underbrace{e^{e^{\cdot^{\cdot^{e}}}}}_\text{$n-1$ 层}\Bigr)^{-1}$。
+于是
+\[
+\sum_{n=1}^\infty a_n=1+\frac1e+\frac1{e^e}+\frac1{e^{e^e}}+\cdots.
+\]
+由 $e>2$ 及 $e^x>x+1$ 得 $a_n<\dfrac1{e^n}$，故该级数被公比 $1/e<1$ 的等比级数控制，从而收敛。
+
+\item （曲面面积 + 概率论）陨石等可能落在行星任一点（视为半径 $R$ 的球）。求落在北纬
+$\varphi_1$ 与 $\varphi_2$ 之间地带的概率。
+
+\textbf{解.} 上半球面 $z=\sqrt{R^2-x^2-y^2}$，表面积元
+$\sqrt{1+(z_x')^2+(z_y')^2}\,\dd x\dd y=\dfrac{R}{\sqrt{R^2-x^2-y^2}}\,\dd x\dd y$。
+所求导带在 $Oxy$ 投影为圆环，半径介于 $R\cos\varphi_2$ 与 $R\cos\varphi_1$ 之间
+（设 $\varphi_1<\varphi_2$）。化为极坐标：
+\[
+S=\int_0^{2\pi}\!\dd\theta\int_{R\cos\varphi_2}^{R\cos\varphi_1}
+\frac{R\rho}{\sqrt{R^2-\rho^2}}\,\dd\rho
+=2\pi R^2(\sin\varphi_2-\sin\varphi_1).
+\]
+除以球全面积 $4\pi R^2$ 得概率 $\dfrac12(\sin\varphi_2-\sin\varphi_1)$。
+
+\answer{$\dfrac12(\sin\varphi_2-\sin\varphi_1)$}
+
+\item （重积分 + 反常积分）计算 $\displaystyle\iint_{\R^2}\frac{\dd x\dd y}{\bigl(\sqrt{1+x^2+y^2}\bigr)^\alpha}$。
+
+\textbf{解.} 极坐标下
+\[
+I=\int_0^{2\pi}\!\dd\theta\int_0^\infty
+\frac{\rho}{(1+\rho^2)^{\alpha/2}}\,\dd\rho
+=2\pi\int_0^\infty\frac{\rho}{(1+\rho^2)^{\alpha/2}}\,\dd\rho.
+\]
+令 $u=1+\rho^2$：
+当 $\alpha=2$，$I=\pi\lim_{B\to\infty}\ln(1+\rho^2)\big|_0^B=\infty$；
+当 $\alpha\ne2$，
+\[
+I=\pi\cdot\frac{2}{2-\alpha}\lim_{B\to\infty}(1+\rho^2)^{1-\alpha/2}\Big|_0^B
+=\begin{cases}\dfrac{2\pi}{\alpha-2},&\alpha>2,\\[4pt]\infty,&\alpha<2.\end{cases}
+\]
+
+\answer{$\alpha>2$ 时为 $\dfrac{2\pi}{\alpha-2}$；$\alpha\le2$ 时发散}
+
+\item （重积分）求四维空间中半径 $R$ 的超球（由 $x^2+y^2+z^2+w^2\le R^2$ 界定）的“体积”。
+
+\textbf{解.} 法一：将 $w=\pm\sqrt{R^2-x^2-y^2-z^2}$ 表出，对三维球 $x^2+y^2+z^2\le R^2$ 积分：
+\[
+V=\iiint_D 2\sqrt{R^2-(x^2+y^2+z^2)}\,\dd x\dd y\dd z.
+\]
+球坐标：
+\[
+V=2\int_0^{2\pi}\!\dd\varphi\int_0^\pi\!\sin\theta\,\dd\theta\int_0^R
+\rho^2\sqrt{R^2-\rho^2}\,\dd\rho.
+\]
+令 $\rho=R\sin t$：
+\[
+V=8\pi R^4\int_0^{\pi/2}\sin^2t\cos^2t\,\dd t
+=2\pi R^4\int_0^{\pi/2}\sin^22t\,\dd t
+=\frac12\pi^2R^4.
+\]
+法二：沿 $x$ 积分各截面（半径 $\sqrt{R^2-x^2}$ 的三维球）体积：
+\[
+V=\frac43\pi\int_{-R}^R(R^2-x^2)^{3/2}\dd x
+=\frac83\pi\int_0^R(R^2-x^2)^{3/2}\dd x
+=\frac12\pi^2R^4.
+\]
+
+\answer{$\dfrac12\pi^2R^4$}
+
+\item （微分方程）质点沿 $Ox$ 轴运动满足 $x''(t)=-x(t)-ax'(t)$（$a>0$ 为介质阻力系数）。
+$t=0$ 时 $x(0)=1,\;x'(0)=v>0$。求使运动不出现振荡的最小阻力，并求在此阻力下从
+$t=0$ 到离原点最远时刻的平均速度。
+
+\textbf{解.} 特征方程 $r^2+ar+1=0$，判别式 $D=a^2-4$。
+当 $a<2$ 为复根（阻尼振荡）；当 $a>2$ 为两实根（非振荡）；不出现振荡的最小阻力对应重根
+$a=2$。此时 $r=-1$，通解 $x(t)=C_1e^{-t}+C_2te^{-t}$。
+由初值 $C_1=1,\;C_2=v+1$，故
+\[
+x(t)=e^{-t}+(v+1)te^{-t},\qquad x'(t)=ve^{-t}-(v+1)te^{-t}.
+\]
+最远时刻由 $x'(t)=0$ 得 $t=\dfrac{v}{v+1}$。此时最大距离
+$L=(v+1)e^{-v/(v+1)}$。走过的距离 $L-1$，用时 $\dfrac{v}{v+1}$，平均速度
+\[
+\frac{L-1}{t}=\frac{v+1}{v}\Bigl((v+1)e^{-v/(v+1)}-1\Bigr).
+\]
+
+\answer{最小阻力 $a=2$；平均速度 $\dfrac{v+1}{v}\Bigl((v+1)e^{-\frac{v}{v+1}}-1\Bigr)$}
+
+\item （反常积分 + 复变函数·留数）计算 $\displaystyle\int_{-\infty}^{\infty}\frac{\dd x}{(x^4+5x^2+4)^2}$。
+
+\textbf{解.} $x^4+5x^2+4=(x^2+1)(x^2+4)$，故被积函数为
+$\dfrac1{(x+i)^2(x-i)^2(x+2i)^2(x-2i)^2}$。
+上半平面奇点 $i,2i$ 均为二阶极点。留数之和（取上半平面）乘 $2\pi i$：
+\[
+2\pi i\Bigl(\operatorname{Res}_{z=i}f+\operatorname{Res}_{z=2i}f\Bigr)
+=\frac{11\pi}{432}.
+\]
+
+\answer{$\dfrac{11\pi}{432}$}
+
+\item （代数 + 概率论）考虑所有元素取自 $\{0,1,2,3\}$ 的二阶方阵。若随机取到的是奇异矩阵，
+求它不含零元素的概率。
+
+\textbf{解.} 全集合共 $4^4=256$ 个矩阵。设事件 $A$ 为“取到奇异矩阵”。
+分假设：$H_1$：奇异且含零元素（共 $N_1$ 个）；$H_2$：奇异且不含零元素（共 $N_2$ 个）。
+含整行（列）为零的矩阵、恰三个零元的矩阵及全零矩阵共
+$N_1=9+9+9+9+12+1=49$ 个（二阶奇异矩阵不可能恰有一个零元，否则两行不比例）。
+不含零且奇异者：两行相同（元素各异非零）$3\cdot2=6$ 个；两列相同 $6$ 个；四元全同（非零）$3$ 个，
+共 $N_2=15$ 个。奇异总数 $49+15=64$。
+故所求条件概率
+\[
+P(H_2\mid A)=\frac{N_2}{64}=\frac{15}{64}.
+\]
+
+\answer{$\dfrac{15}{64}$}
+
+\item （极限 + 级数）计算极限
+$\displaystyle\lim_{n\to\infty}\sqrt[5]{5}\cdot\sqrt[25]{25}\cdot\sqrt[5^n]{5^n}\cdots$。
+
+\textbf{解.} 乘积 $=\prod_{k=1}^n(5^k)^{1/5^k}=5^{\sum_{k=1}^n k/5^k}$。设
+$A=\sum_{k=1}^\infty\dfrac{k}{5^k}$，则 $\dfrac{A}{5}=\sum_{k=1}^\infty\dfrac{k}{5^{k+1}}$，相减得
+\[
+A-\frac{A}{5}=\sum_{k=1}^\infty\frac1{5^k}=\frac{1/5}{1-1/5}=\frac14,
+\]
+故 $A=\dfrac{5}{16}$，极限为 $5^{5/16}=\sqrt[16]{3125}$。
+
+\answer{$5^{5/16}=\sqrt[16]{3125}$}
+\end{enumerate}
+
+
+\end{document}

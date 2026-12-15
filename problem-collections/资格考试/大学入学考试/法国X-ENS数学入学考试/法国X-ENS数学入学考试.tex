@@ -1,0 +1,4975 @@
+% !TeX program = xelatex
+% ============================================================
+% 《X-ENS 入学考试数学试题翻译》
+% 编译方式: xelatex（需编译两次以生成目录）
+%   xelatex 法国X-ENS数学入学考试.tex
+%   xelatex 法国X-ENS数学入学考试.tex
+% 模板来源: elegantbook（与《征解习题解答》一致）
+% ============================================================
+\documentclass[green,hang]{elegantbook}
+
+% -------- 书籍信息 --------
+\author{翻译整理 ZYX}
+\date{\today}
+\zhtitle{X-ENS 入学考试}
+\zhend{数学试题翻译（2000--2026）}
+\entitle{X-ENS Concours d'entr\'ee}
+\enend{\'Epreuves de Math\'ematiques}
+\email{1511246666@qq.com}
+\version{1.0}
+\myquote{La math\'ematique est l'art de donner le m\^eme nom \`a des choses diff\'erentes.\\[4pt]
+数学是赋予不同事物以相同名称的艺术。\\[2pt]
+{\small --- 庞加莱（Henri Poincar\'e）}}
+
+% -------- 常用宏 --------
+\newcommand{\CC}{\mathbb{C}}\newcommand{\RR}{\mathbb{R}}\newcommand{\ZZ}{\mathbb{Z}}\newcommand{\NN}{\mathbb{N}}
+\newcommand{\QQ}{\mathbb{Q}}\newcommand{\PP}{\mathbb{P}}\newcommand{\TT}{\mathbb{T}}
+\DeclareMathOperator{\Card}{Card}\DeclareMathOperator{\Conv}{Conv}
+\DeclareMathOperator{\Int}{Int}\DeclareMathOperator{\Aut}{Aut}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\GL}{GL}\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\val}{val}\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\MD}{MD}\DeclareMathOperator{\DM}{DM}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\ch}{ch}\DeclareMathOperator{\sh}{sh}\DeclareMathOperator{\arch}{arch}
+\DeclareMathOperator{\pl}{pli}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rg}{rg}
+\DeclareMathOperator{\Pol}{Pol}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\XX}{\mathrm{X}}
+
+% -------- 额外宏包 --------
+\usepackage{extarrows}
+\usepackage{cancel}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{tikz}
+
+% -------- URL 用罗马字体（避免触发仿宋等宽字体加载） --------
+\urlstyle{rm}
+
+% -------- 背景水印 --------
+\AddToHook{shipout/background}{%
+\begin{tikzpicture}[remember picture,overlay]
+\node[
+    rotate=45,
+    font={\itshape\fontsize{22}{26}\selectfont},
+    text=gray!18,
+    opacity=0.25,
+    inner sep=0pt,
+    minimum width=\textwidth,
+    minimum height=\textheight
+] at (current page.center)
+{公众号：学习资料杂货铺};
+\end{tikzpicture}
+}
+
+% -------- 排版优化 --------
+\everymath{\displaystyle}
+\allowdisplaybreaks
+
+% -------- 修复 \maketitle 中未定义的 \@logo --------
+\makeatletter
+\newcommand{\@logo}{}
+\makeatother
+
+% -------- 页眉与章标题编号 --------
+\renewcommand{\chaptername}{第 \thechapter 章}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\; #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\; #1}{}}
+\fancyhead[ER]{\color{main}\nouppercase\leftmark}
+\fancyhead[OL]{\color{main}\nouppercase\rightmark}
+
+% -------- 目录设置 --------
+\setcounter{tocdepth}{1}
+\makeatletter
+\newcommand{\buildtoc}{\tableofcontents}
+\makeatother
+
+\begin{document}
+
+\maketitle
+\buildtoc
+
+% ============================================================
+% 前言
+% ============================================================
+\chapter*{前言}
+\markboth{前言}{}
+
+\paragraph*{关于本书}
+
+本书汇集了2000年至2026年间法国X-ENS联合入学考试（Concours commun X-ENS）MP-MPI赛道的全部数学笔试试题的中文翻译。考试由两大法国顶尖工程师大学校集团联合命题，其数学试题以深度、广度和创造性闻名于世，是全球最具挑战性的大学入学数学考试之一。
+
+本书收录的考试科目如下：
+
+\begin{itemize}
+\item \textbf{数学A（试卷一，XULSR）}：由巴黎综合理工学院（\'Ecole Polytechnique）和巴黎高等师范学院共同命题，考查线性代数、多项式理论、矩阵分析等代数核心领域。试题常以一条理论主线贯穿，从基础概念逐步推进至深刻结论，兼顾计算技巧与抽象思维。
+\item \textbf{数学B（试卷三，X）}：由巴黎综合理工学院单独命题，融合分析、代数和几何多方面知识，强调数学各分支间的内在联系。题目设计注重实际应用背景，如正交多项式、逼近理论、概率方法等。
+\item \textbf{数学C（ULSR）}：由巴黎高等师范学院单独命题，聚焦大学高阶数学的某一专题（如概率论、泛函分析、复分析、数论等），进行深入而系统的探讨。每年一个主题，层层递进，最终导向前沿研究课题。
+\item \textbf{数学D（U）}：由巴黎高等师范学院单独命题（ULSR赛道），与数学C类似，每年围绕一个核心主题展开深度探索，涵盖代数、表示论、组合数学、动力系统、数论等广泛领域，体现法国高等数学教育的精髓。
+\end{itemize}
+
+每份试卷时长为四小时，不允许使用计算器，要求考生在有限时间内展现扎实的数学基础、灵活的思维能力和严谨的论证功底。
+
+\paragraph*{关于巴黎高等师范学校}
+
+巴黎高等师范学校（\'Ecole Normale Sup\'erieure，简称ENS Paris或Ulm）是法国最负盛名的精英大学校（Grande \'Ecole）之一，成立于1794年法国大革命时期，位于巴黎第五区（拉丁区）的乌尔姆街（Rue d'Ulm）。作为法国高等教育皇冠上的明珠，ENS以培养顶尖科研与教学人才为使命，在数学、物理、哲学、文学、社会科学等领域享有世界级声誉。
+
+ENS的数学传统尤为辉煌。19世纪，Henri Poincar\'e在这里奠定了代数拓扑和动力系统的基础；20世纪，Laurent Schwartz创立了分布理论，Jean-Pierre Serre在代数拓扑和数论领域做出了开创性工作，Ren\'e Thom创立了突变论，Alain Connes开启了非交换几何的研究。进入21世纪，ENS的数学实力依然位居世界前列：Laurent Lafforgue（2002年Fields奖）、Ngo B\^{a}u Ch\^{a}u（2010年Fields奖）、Hugo Duminil-Copin（2022年Fields奖）均与ENS有着深厚的渊源。截至2026年，ENS共培养了12位Fields奖得主，是全球培养Fields奖得主最多的机构之一。
+
+ENS的入学考试（Concours d'entr\'ee）以其卓越的选拔标准著称。每年数以千计的法国最优秀的学生经过两年艰苦的预科班（Classes Pr\'eparatoires）学习后参加考试，最终仅百余人能够进入ENS学习。数学笔试作为选拔的重要组成部分，不仅考查考生对基础理论的掌握程度，更注重其数学直觉、创造性思维和严谨论证的能力。
+
+\paragraph*{关于巴黎综合理工学院}
+
+巴黎综合理工学院（\'Ecole Polytechnique，俗称X）成立于1794年，是法国另一所享誉世界的精英工程师大学校。X以其严格的科学训练、交叉学科培养和军事传统而闻名。在数学领域，X与ENS共同命题的试卷一（数学A）和X独立命题的试卷三（数学B）代表了法国数学教育的最高水准。X的校友包括多位Fields奖得主和著名数学家，如Augustin-Louis Cauchy、Henri Poincar\'e（同时与ENS关联）、以及Laurent Schwartz等。
+
+\paragraph*{考试体系说明}
+
+X-ENS联合入学考试面向MP（Math\'ematiques-Physique，数学-物理）和MPI（Math\'ematiques-Physique-Informatique，数学-物理-信息学）赛道的学生。考试通常于每年四月举行，数学科目分为三至四场笔试：
+
+\begin{itemize}
+\item \textbf{第一场（数学A）}：由X和ENS联合命题，侧重代数与线性代数，满分20分。
+\item \textbf{第二场}：物理或化学（视赛道而定）。
+\item \textbf{第三场（数学B）}：由X单独命题，涵盖分析与代数的综合应用，满分20分。
+\item \textbf{数学C（ENS单独）}：由ENS命题，面向报考ENS的考生，每年一个主题。
+\item \textbf{数学D（U）（ENS单独）}：由ENS命题（ULSR赛道），也面向报考ENS的考生。
+\end{itemize}
+
+考生可根据报考院校选择参加不同的科目组合。报考X的考生参加数学A和数学B；报考ENS的考生则需额外参加数学C或数学D。
+
+\paragraph*{本书说明}
+
+本书整理了2000年至2026年间X-ENS入学考试数学科目（数学A、数学B、数学C、数学D）的完整中文翻译，涵盖超过80道独立试题。翻译力求忠实于法文原意，同时兼顾中文数学文献的表达习惯，术语力求准确统一。由于篇幅和版权限制，本书不包含官方解答，但所有题目的数学表述均已仔细核对，确保逻辑通顺、表述严谨。
+
+本书适合以下读者群体：
+\begin{itemize}
+\item 备战ENS、X等法国精英大学校入学考试的学生；
+\item 对法国数学教育体系感兴趣的大学数学系师生；
+\item 希望接触高水平数学问题、拓展数学视野的数学爱好者；
+\item 从事数学竞赛、面试辅导的教学人员。
+\end{itemize}
+
+本书仅供学习参考使用，不可用于商业用途。
+
+\begin{flushright}
+\today
+\end{flushright}
+
+% ============================================================
+% 正文（由 xens_content.tex 录入）
+% ============================================================
+\mainmatter
+% BEGIN-INLINED xens_content.tex 67551bbfb17a1e86d4b5f5cf9fbba108c544f229
+% ============================================================
+% 主体内容：X-ENS 入学考试数学试题翻译（2000--2026）
+% 由 XENS_2000_2003.tex 提取生成
+% ============================================================
+
+\chapter{2000 年}
+
+\section{数学第一次考试：某些微分方程，先在幂级数框架下，后在无穷可微函数框架下研究}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{研究对象}：某些微分方程，先在幂级数框架下，后在无穷可微函数框架下研究。
+\end{center}
+
+\subsection*{记号（第I、II、III部分）}
+用 $E$ 表示复数域上由序列 $u=(u_k)_{k=1,2,\dots}$ 组成的向量空间，$e_n$ 表示第 $n$ 项为1、其余为0的序列。对任意 $u\in E$，记 $r(u)$ 为幂级数 $\sum_{k=1}^\infty u_k x^k$ 的收敛半径（可能为0或无穷大）。对 $R>0$，记 $E_R=\{u\in E \mid r(u)\ge R\}$；记 $E_+=\{u\in E \mid r(u)>0\}$。
+
+\subsection*{第一部分}
+\begin{enumerate}
+\item 证明：
+    \begin{enumerate}
+    \item $u\in E_+$ 当且仅当存在实数 $M>0$，使得对所有 $k$ 有 $|u_k|\le M^k$；此时 $r(u)\ge 1/M$。
+    \item 若存在 $M>0$ 使得对所有 $k$ 有 $|u_k|\ge M^k$，则 $r(u)\le 1/M$。
+    \end{enumerate}
+\item 求实数 $\gamma>0$，使得对所有 $k\ge2$，有
+    \[
+    \sum_{i=1}^{k-1} \frac{1}{i^2(k-i)^2} \le \frac{\gamma}{k^2}.
+    \]
+\end{enumerate}
+
+\subsection*{第二部分}
+固定复数 $a$，定义 $A_a u$ 为 $(A_a u)_k = (k+a)u_k$。
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item 确定 $A_a$ 的核与像。
+\item 若 $a$ 不是严格负整数，则对任意 $R>0$，$A_a$ 在 $E_R$ 上的限制是同构。
+\end{enumerate}
+
+\subsection*{第三部分}
+定义卷积 $u*v$：$(u*v)_1=0$，对 $k\ge2$，$(u*v)_k=\sum_{i=1}^{k-1} u_i v_{k-i}$。固定 $a,c$（$a$ 非严格负整数），定义 $Tu=A_a u + c\,u*u$。
+\begin{enumerate}
+\setcounter{enumi}{4}
+\item
+    \begin{enumerate}
+    \item 若 $Tu=v$，用 $v_1$ 表 $u_1$，对 $k\ge2$ 用 $v_k,u_1,\dots,u_{k-1}$ 表 $u_k$。
+    \item $T$ 是否单射？满射？
+    \end{enumerate}
+\item 证明 $T$ 在 $E_+$ 上的限制是双射。
+    \begin{enumerate}
+    \item 验证 $T(E_+)\subset E_+$。
+    \item 设 $v=Tu\in E_+$，证明存在 $\delta,M,M_0,M_1>0$ 满足条件。
+    \item 比较 $|u_k|$ 与 $M_0 M_1^k/k^2$。
+    \item 得出结论。
+    \end{enumerate}
+\item 例子：$a=0,c=-1,v=\lambda e_1$。
+    \begin{enumerate}
+    \item 证明 $u_k=\alpha_k\lambda^k$，且 $2^{1-k}\le \alpha_k\le1$。
+    \item 由此估计 $r(u)$。
+    \end{enumerate}
+\end{enumerate}
+
+
+\section{数学第二次考试：研究欧几里得空间中的某些锥体}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{目的}：研究欧几里得空间中的某些锥体。
+设 $E=\mathbb R^n$，内积 $(\cdot|\cdot)$，范数 $\|\cdot\|$。对 $X\subset E$，记 $X^\perp=\{x\mid (x|y)=0,\forall y\in X\}$，$X^+=\{x\mid (x|y)\ge0,\forall y\in X\}$。称 $C$ 为\textbf{面锥}，若存在有限个非零元素 $c_i$ 使 $C=\{\sum \lambda_i c_i\mid \lambda_i\ge0\}$。$C$ 的\textbf{面}为形如 $C\cap\{w\}^\perp$ 的子集（$w\in C^+$）。
+\end{center}
+
+\subsection*{第一部分}
+\begin{enumerate}
+\item 任意非零向量子空间都是面锥。
+\item $n=r=2$，用图描述 $C,C^+$ 及各面。
+\item $n=r=3$，$(c_1,c_2,c_3)$ 正交基时描述 $C,C^+$ 及面。
+\end{enumerate}
+
+\subsection*{第二部分（证明面锥闭）}
+\begin{enumerate}
+\setcounter{enumi}{3}
+\item
+    \begin{enumerate}
+    \item 若 $K$ 紧且不包含0，则 $\{\lambda x\mid \lambda\ge0,x\in K\}$ 闭。
+    \item 若 $K$ 仅闭，或 $K$ 紧但含0，结论是否成立？
+    \end{enumerate}
+\item 对由 $c_i$ 生成的面锥 $C$：
+    \begin{enumerate}
+    \item 若 $C$ 不含任何直线，证明 $C$ 闭。
+    \item 设 $V\subset C$ 为子空间，$P$ 为到 $V^\perp$ 的正交投影，证明 $P(C)$ 为面锥且包含于 $C$。
+    \item 若 $P(C)$ 含直线，构造更大子空间包含于 $C$。
+    \item 证明 $C$ 闭。
+    \end{enumerate}
+\end{enumerate}
+
+\subsection*{第三部分}
+\begin{enumerate}
+\setcounter{enumi}{5}
+\item 证明 $(C^+)^+=C$。
+    \begin{enumerate}
+    \item 对任意 $a$，函数 $c\mapsto\|c-a\|$ 在 $C$ 上唯一达到最小值，记为 $p(a)$。
+    \item 确定 $(p(a)-a|c)$ 的符号及 $(p(a)-a|p(a))$ 的值。
+    \item 得出结论。
+    \end{enumerate}
+\end{enumerate}
+
+\subsection*{第四部分}
+\begin{enumerate}
+\setcounter{enumi}{6}
+\item 证明：由 $C$ 张成的空间等于 $E$ $\iff$ $C$ 内部非空。
+\item 假设上述条件满足：
+    \begin{enumerate}
+    \item $x\in C$ 为边界点 $\iff$ $x$ 属于不同于 $C$ 的面。
+    \item 若条件不满足，结果还剩什么？
+    \item 对 $x\notin C$，构造一个面 $F\ne C$，使得对满足 $F=C\cap\{w\}^\perp$ 的 $w$，有 $(x|w)<0$。
+    \end{enumerate}
+\item
+    \begin{enumerate}
+    \item 面族有限。
+    \item 任意面锥可表示为有限个闭半空间的交集。
+    \end{enumerate}
+\item 若 $C$ 是面锥，则 $C^+$ 也是面锥。
+\end{enumerate}
+
+
+\chapter{2001 年}
+
+\section{数学第一次考试：幂级数与上半平面}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\end{center}
+
+\subsection*{第一部分}
+设 $S=\mathbb C\setminus\{-1/2,-3/2,\dots\}$。对 $s\in S$，考虑方程
+$2x(1-x)f''+(2s+1-(2s+3)x)f'-s f=0$。
+求幂级数解 $f_s(x)=\sum_{n\ge0} a_n(s)x^n,\ a_0=1$。
+
+\begin{enumerate}
+\item 用 $a_n(s)$ 表 $a_{n+1}(s)$。
+\item 当 $s$ 非负整数时，求 $\lim a_{n+1}/a_n$。
+\item 证明收敛半径为1或 $+\infty$，且和是解。
+\item 证明 $(s,x)\mapsto f_s(x)$ 在 $S\times]-1,1[$ 连续。
+\item 对方程 $t^2(1-t^2)F''-2t^3F'+s(1-s)(1-t^2)F=0$，$t\in]0,1[$，
+    \begin{enumerate}
+    \item 令 $F(t)=t^s f(t^2)$ 化归为 $(E_s)$。
+    \item 若 $s\notin\mathbb Z+1/2$，则 $\Phi_s=t^s f_s(t^2)$ 和 $\Phi_{1-s}=t^{1-s}f_{1-s}(t^2)$ 构成解空间基。
+    \end{enumerate}
+\end{enumerate}
+
+\subsection*{第二部分}
+用 $\mathcal H=\{z=x+iy\mid y>0\}$。
+\begin{enumerate}
+\setcounter{enumi}{5}
+\item 证明：
+    \begin{enumerate}
+    \item 对任意 $z\in\mathcal H,\theta\in\mathbb R$，$\frac{z\cos\theta-\sin\theta}{z\sin\theta+\cos\theta}\in\mathcal H$。
+    \item $c(z)=\frac{|z|^2+1}{2\operatorname{Im}z}$ 在 $A_\theta$ 下不变。
+    \item 若 $z\ne i$，则 $A_\theta(z)=A_{\theta'}(z)\iff \theta-\theta'\in\pi\mathbb Z$。
+    \end{enumerate}
+\item 固定 $z_0\ne i$：轨道在圆 $|z-ic(z_0)|=\sqrt{c(z_0)^2-1}$ 上且等于该圆。
+\item 定义 $U(t,\theta)=A_\theta(it)$，$t\in]0,1[,\theta\in\mathbb R$。计算雅可比行列式 $J(t,\theta)$。
+\end{enumerate}
+
+\subsection*{第三部分}
+设 $C^\infty(\mathcal H')$ 和 $C^\infty([0,1[\times\mathbb R)_{\rm per}$（周期 $\pi$）。
+\begin{enumerate}
+\setcounter{enumi}{8}
+\item 通过 $\psi=\phi\circ U$ 给出同构 $V$。考虑算子 $D=y^2(\partial_x^2+\partial_y^2)$。
+\end{enumerate}
+定义 $\phi_s(z)=\int_0^\pi (\operatorname{Im}A_\theta(z))^s d\theta$。
+\begin{enumerate}
+\setcounter{enumi}{10}
+\item 证明 $\phi_s\in C^\infty$，在 $A_\theta$ 下不变，且 $D\phi_s=s(s-1)\phi_s$。
+\item 定义 $F_s(t)=\phi_s(it)$，证明 $F_s=F_{1-s}$。
+\item 证明存在 $\lambda_s$ 使 $F_s=\lambda_s\Phi_s+\lambda_{1-s}\Phi_{1-s}$。
+\item 若 $\operatorname{Re}s<1/2$，将 $\lambda_s$ 表为 $]0,\pi[$ 上的积分。
+\end{enumerate}
+
+\section{数学第二次考试：研究欧几里得空间中离散子群的性质}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+\textbf{目的}：研究欧几里得空间中离散子群的性质。设 $E=\mathbb R^n$，标准内积。
+\end{center}
+
+\subsection*{第一部分}
+\begin{enumerate}
+\item (a)子群 $L$ 离散 $\iff$ 0 孤立。(b)离散子群闭。(c)$\mathbb R$ 的离散子群恰为 $a\mathbb Z$($a\ge0$)。
+\item 对 $L=\{m+n\alpha\}$，离散 $\iff$ $\alpha\in\mathbb Q$。
+\item 构造 $\mathbb R^2$ 的离散子群，其第一投影不离散。
+\item 证明任意离散子群同构于 $\mathbb Z^m$ 的子群。
+\item 设 $L\subset\mathbb Z^m$，$\pi(x)=x_m$，存在 $k\ge0$ 使 $\pi(L)=k\mathbb Z$。
+\item $n=2$，两个 $\mathbb Z$-基的张成平行四边形面积相等。
+\end{enumerate}
+
+\subsection*{第二部分}
+\begin{enumerate}
+\setcounter{enumi}{6}
+\item 设 $B$ 为标准基，$G\subset GL(E)$ 有限且矩阵有理，存在基使 $G$ 的矩阵为整数。
+\item 有理矩阵 $A$ 有限阶 $r$，$n=2$ 时 $r\in\{1,2,3,4,6\}$。
+\end{enumerate}
+
+\subsection*{第三部分}
+$AO(E)=\{(u,a)\mid u\in O(E),a\in E\}$ 为等距群。
+\begin{enumerate}
+\setcounter{enumi}{8}
+\item $O(E)$ 紧。
+\item $AO(E)$ 是群，写出群律。
+\item 设 $L$ 离散且张成 $E$，$G=\{g\in AO(E)\mid g(L)=L\}$，则 $\rho(G)$ 有限。
+\end{enumerate}
+
+\chapter{2002 年}
+
+\section{数学第一次考试：均值与中位数}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+\noindent\textit{第一部分独立于其他三部分。}
+\end{center}
+
+\subsection*{第一部分}
+\begin{enumerate}
+\item 设 $(w_n)$ 正，$w_0=1$，$\sum w_n a_n^2<+\infty$。证明 $D_a(x)=\sum w_n(a_n-x)^2$ 有定义且达到最小，求最小值和最小值点。
+\item 对 $f\in L^2(]0,1[)$ 连续，证明 $D_f(x)=\int_0^1 (f(t)-x)^2dt$ 有定义且达到最小。
+\end{enumerate}
+
+\subsection*{第二部分}
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item $\Delta(x)=\int_0^1 |f(t)-x|dt$ 有定义。
+\item $\Delta$ 连续且凸。
+\item $\Delta$ 达到最小值 $V$，最小值点集 $M$ 为区间。
+\item 例：(a)$f(t)=1_{t\le1/2}$；(b)$f(t)=t$。求 $\Delta,V,M$。
+\end{enumerate}
+
+\subsection*{第三部分}
+\begin{enumerate}
+\setcounter{enumi}{6}
+\item $\chi_J$ 分段连续可积。
+\item $\lambda$ 有限可加、对递增并集取上确界。
+\item 证明 $\Delta$ 的导数存在并求之。
+\item 定义 $\phi(x)=\lambda((-\infty,x])$，若 $N=\{x\mid \phi(x-0)\le1/2\le\phi(x)\}$ 非空，则它是闭区间。
+\end{enumerate}
+
+\subsection*{第四部分}
+\begin{enumerate}
+\setcounter{enumi}{10}
+\item 对连续可积分段单调 $f$，记 $M_f,V_f$。则 $M_f\subset f(I)$，$M_f$ 为单点 $\{m_f\}$。
+\item 设 $g_n$ 在均值意义下收敛到 $g$，$m_n=m_{g_n}$。则 $(m_n)$ 的聚点集非空且包含于 $M_g$。
+\end{enumerate}
+
+\section{数学第二次考试：框架与迭代法}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+设 $n<m$，$E=\mathbb R^n$，$e_j\in E\setminus\{0\}$ 满足 $\alpha\|x\|^2\le \sum_j (x|e_j)^2$（$\alpha>0$），定义 $T(x)=\sum_j (x|e_j)e_j$。
+\end{center}
+
+\subsection*{第一部分}
+\begin{enumerate}
+\item 给出满足条件的简单例子。
+\item 确定 $\{e_j\}$ 张成的子空间。
+\item $n=2,m=3$，给定 $e_1=(0,1), e_2=(-\sqrt3/2,-1/2), e_3=(\sqrt3/2,-1/2)$，求 $T$。
+\item $T$ 自伴、可逆，且 $(T(x)|x)\ge \alpha\|x\|^2$。
+\end{enumerate}
+
+\subsection*{第二部分}
+\begin{enumerate}
+\setcounter{enumi}{6}
+\item 证明 $F=\operatorname{Im}\tilde\Phi \oplus (\operatorname{Im}\Phi)^\perp$。
+\item 求 $\sum h_j^2$ 在约束 $x=\sum h_j e_j$ 下的最小值。
+\end{enumerate}
+
+\subsection*{第三部分}
+\begin{enumerate}
+\setcounter{enumi}{11}
+\item $\|V_s\|=\max(|1-as|,|1-bs|)$。
+\item 求 $C=\min_s\|V_s\|$ 及 $s_0$，证明 $C\in[0,1[$。
+\item 定义 $U(x)=x+s_0(y-T(x))$，$\|U(x)-U(x')\|\le C\|x-x'\|$。
+\item 取 $x_0$，定义 $x_n=U^n(x_0)$，研究收敛性。
+\end{enumerate}
+
+\chapter{2003 年}
+
+\section{数学第一次考试：微分方程解的渐近性质}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+\textbf{题目}：微分方程解的渐近性质。设 $E=C_b([1,+\infty[)$，$\Delta=\{(t,\tau)\mid1\le t\le\tau\}$。
+\end{center}
+
+\subsection*{第一部分}
+设 $k\in C_b(\Delta)$，$\|k\|=\sup|k|$。
+\begin{enumerate}
+\item 对任意 $u\in E$，$t\mapsto\int_t^\infty k(t,\tau)u(\tau)d\tau/\tau^2$ 属于 $E$。
+\item 定义 $A(u)$ 为该函数，$A\in\mathcal L(E)$，$\|A\|\le\|k\|$。
+\item 存在 $K$ 使 $|A^n(u)|(t)\le K^n\|u\|/(n!t^n)$。
+\item 级数 $\sum A^n$ 收敛，且 $(I-A)\sum A^n=I$。固定 $u_0\in E$，考虑积分方程 $u(t)=u_0(t)+\int_t^\infty k(t,\tau)u(\tau)d\tau/\tau^2$。
+\item 方程(1)有多少个解？
+\end{enumerate}
+
+\subsection*{第二部分}
+取 $u_0(t)=e^{\varepsilon it}$，$k(t,\tau)=\lambda\sin(t-\tau)$，记解为 $u_\varepsilon$。
+\begin{enumerate}
+\setcounter{enumi}{5}
+\item 证明 $u_\varepsilon\in C^\infty$。
+\item 验证它满足微分方程 $u''+\left(1+\frac{\lambda}{t^2}\right)u=0$。
+\item $(u_+,u_-)$ 是否构成解空间基？
+\end{enumerate}
+
+\subsection*{第三部分}
+研究 $u=u_+$ 的渐近展开。
+\begin{enumerate}
+\setcounter{enumi}{8}
+\item 对 $\varphi_n(t)=e^{-it}\int_t^\infty \sin(t-\tau)\frac{e^{i\tau}}{\tau^{n+2}}d\tau$ 构造无穷阶展开。
+    \begin{enumerate}
+    \item $\int_t^\infty e^{i\tau}/\tau^m d\tau=O(1/t^m)$。
+    \item 建立递推公式。
+    \item 得出结论。
+    \end{enumerate}
+\item 对 $e^{-it}u(t)$ 构造无穷阶展开，设系数为 $\gamma_j$。
+    \begin{enumerate}
+    \item $e^{-it}u(t)=1+O(1/t)$。
+    \item 验证 $\gamma_{n+1}=\frac{1}{2i}\left(n+\frac{\lambda}{n+1}\right)\gamma_n$。
+    \item 幂级数 $\sum \gamma_n x^n$ 的收敛半径。
+    \end{enumerate}
+\end{enumerate}
+
+\section{数学第二次考试：不可约表示与舒尔引理}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+设 $\mathbb K=\mathbb R$ 或 $\mathbb C$，$E$ 为 $n$ 维 $\mathbb K$-向量空间。称 $G\subset\mathrm{GL}(E)$ \textbf{不可约}，若无非平凡 $G$-不变子空间。
+\end{center}
+
+\subsection*{第一部分}
+\begin{enumerate}
+\item 舒尔引理：若 $G$ 不可约，且 $A$ 与所有 $g\in G$ 可交换，则 $A=\lambda\operatorname{id}$。
+\item $\mathbb K=\mathbb R$ 时仍成立？
+\end{enumerate}
+
+\subsection*{第二部分}
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item $G$ 可约 $\iff$ 存在基使所有矩阵为分块上三角。
+\item 若 $G$ 可三角化，则 $G$ 可约（除非 $n=1$）。
+\item 若 $A,B$ 可交换，则 $A$ 的特征子空间在 $B$ 下稳定。
+\item 若 $\mathbb K=\mathbb C$，不可约子集的交换子为数乘。
+\end{enumerate}
+
+\subsection*{第三部分}
+称 $A$ 为\textbf{幺幂}（unipotent），若 $A-\operatorname{id}$ 幂零。
+\begin{enumerate}
+\setcounter{enumi}{7}
+\item 幺幂元可逆，求 $\sum_{n\ge0}(\operatorname{id}-A)^n$。
+\item $n=2$ 且 $G=\langle g_0\rangle$ 时，是否需 $\mathbb K=\mathbb C$？
+\item 由 $G$ 张成的 $W$ 是子代数。
+\item 若 $G$ 不可约，证明 $G=\{\operatorname{id}\}$。
+\item 去掉不可约性，证明存在非零向量被所有 $g$ 固定。
+\end{enumerate}
+\chapter{2004 年}
+
+\section{数学第一次考试：周期解与微分方程}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：周期解与微分方程。本问题旨在研究某些微分方程的解，特别是其周期解。
+设 \(T>0\)，\(P\) 为定义在 \(\mathbb{R}\) 上、实值、连续且 \(T\)-周期的函数构成的向量空间，\(a\in P\)。定义
+\[
+A = \int_{0}^{T} a(t)\,dt,\qquad g(t)=\exp\left(\int_{0}^{t} a(u)\,du\right),
+\]
+并在 \(P\) 上赋予范数 \(\|x\| = \sup_{t\in\mathbb{R}} |x(t)|\).
+\end{center}
+
+\subsection*{第一部分}
+\begin{enumerate}
+\item 问对于 \(A\) 的哪些值，微分方程 \(x'(t)=a(t)x(t)\) 存在非平凡 \(T\)-周期解？
+
+设 \(b\in P\)，考虑 \(x'(t)=a(t)x(t)+b(t)\).
+
+\item
+    \begin{enumerate}
+    \item 描述 (E2) 的所有极大解及其定义区间。
+    \item 描述 (E2) 的所有 \(T\)-周期极大解，先假设 \(A\neq 0\)，再假设 \(A=0\).
+    \end{enumerate}
+\item 设 \(T=2\pi\)，且 \(a\) 为常数 \(k\).
+    \begin{enumerate}
+    \item 设 \(k\neq 0\)，用 \(k\) 和 \(b\) 的傅里叶系数表示属于 \(P\) 的解 \(x\) 的傅里叶系数 \(\hat{x}(n)\).
+    \item 当 \(k=0\) 时会发生什么？
+    \end{enumerate}
+\end{enumerate}
+
+\subsection*{第二部分}
+设 \(H\) 为定义在 \(\mathbb{R}^2\) 上的实值 \(C^1\) 函数，考虑 \(x'(t)=a(t)x(t)+H(x(t),t)\).
+\begin{enumerate}
+\setcounter{enumi}{3}
+\item 验证：\(x\) 是解当且仅当 \(x(t)=g(t)\left(x(0)+\int_{0}^{t} g(s)^{-1}H(x(s),s)\,ds\right)\).
+\item 假设 \(H\) 关于第二个变量是 \(T\)-周期的，且 \(A\neq 0\). 证明对任意 \(x\in P\)，
+\[
+(U_H x)(t)=\frac{e^{A}}{1-e^{A}}\,g(t)\int_{t}^{t+T} g(s)^{-1}H(x(s),s)\,ds
+\]
+定义了 \(P\) 中一个函数，且 \(x\) 是解 \(\iff\) \(U_H x=x\).
+\end{enumerate}
+设 \(F\) 为定义在 \(\mathbb{R}^2\) 上的实值 \(C^1\) 函数，关于第二个变量是 \(T\)-周期的；对任意 \(\varepsilon>0\)，令 \(H_\varepsilon=\varepsilon F\)，\(U_\varepsilon=U_{H_\varepsilon}\)，方程写为 \(x'(t)=a(t)x(t)+\varepsilon F(x(t),t)\)，假设 \(A\neq 0\).
+\begin{enumerate}
+\setcounter{enumi}{5}
+\item
+    \begin{enumerate}
+    \item 确定 \(\varepsilon_0>0\) 使 \(U_\varepsilon(B_r)\subset B_r\).
+    \item 确定 \(\varepsilon_1\leq \varepsilon_0\) 使 \(U_\varepsilon\) 在 \(B_r\) 上的限制是压缩映射.
+    \item 得出结论.
+    \end{enumerate}
+\item 当 \(\varepsilon\to 0\) 时，研究函数 \(x_\varepsilon\) 的行为.
+\item 现在假设 \(a\) 为常数 \(k\neq 0\)，且 \(F(v,s)=f(v)\). 求出解 \(x_\varepsilon\).
+\item 取 \(T=1\)，\(k=-1\)，\(f(v)=v^2\)，方程写为 \(x'(t)=-x(t)+\varepsilon x(t)^2\).
+    \begin{enumerate}
+    \item 给出 \(\varepsilon_0\) 和 \(\varepsilon_1\) 的可能取值.
+    \item 求出解 \(x_\varepsilon\).
+    \item 设 \(\alpha\) 为实数，证明存在唯一的极大解 \(\varphi_\alpha\) 满足 \(\varphi_\alpha(0)=\alpha\).
+    \end{enumerate}
+\end{enumerate}
+
+\subsection*{第三部分}
+考虑 \(x'(t)=kx(t)+\varepsilon f(x(t))\) 其中 \(k<0\)，\(f\in C^1\) 且 \(f(0)=0\)；令 \(\lambda = \sup_{u\in[-1,1]} |f'(u)|\) 并假设 \(\varepsilon\lambda < -k\). 证明：若 \(x\) 是一个极大解且 \(|x(0)|<1\)，则它定义在 \([0,+\infty[\) 上，且 \(|x(t)|\le |x(0)| e^{(k+\varepsilon\lambda)t}\).
+
+
+\section{数学第二次考试：\(\mathbb{R}^3\) 中曲面的曲率}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：\(\mathbb{R}^3\) 中曲面的曲率。本问题研究 \(\mathbb{R}^3\) 中的曲面及其总曲率和平均曲率。\(\mathbb{R}^n\) 配备通常的内积和范数，记为 \((\cdot|\cdot)\) 和 \(\|\cdot\|\).
+\end{center}
+
+\subsection*{第一部分}
+\begin{enumerate}
+\item 设 \(x^{(1)},\dots,x^{(n)}\in\mathbb{R}^{n+1}\)。对每个 \(k=1,\dots,n+1\)，记 \(V_k\) 为矩阵 \((x_j^{(i)})\)（其中 \(i=1,\dots,n\)，\(j\neq k\)）的行列式乘以 \((-1)^{k+1}\)。记 \(V\) 为分量 \(V_k\) 的向量。
+    \begin{enumerate}
+    \item 证明 \(V\) 与所有 \(x^{(i)}\) 正交.
+    \item 比较 \(V=0\) 与向量族 \((x^{(i)})\) 线性相关.
+    \item 用 \(\|V\|\) 表示行列式 \(\det(V,x^{(1)},\dots,x^{(n)})\).
+    \end{enumerate}
+\item 证明：对任意线性无关的 \((x^{(1)},\dots,x^{(n)})\)，存在唯一的单位向量 \(W\) 与所有 \(x^{(i)}\) 正交且 \(\det(W,x^{(1)},\dots,x^{(n)})>0\). 验证对任意旋转 \(R\)，\(W(R(x^{(1)}),\dots,R(x^{(n)}))=R(W(x^{(1)},\dots,x^{(n)}))\).
+\item 设 \((e_1,\dots,e_n)\) 为 \(\mathbb{R}^n\) 的基，\(Q\) 为矩阵 \(q_{i,j}=(e_i|e_j)\).
+    \begin{enumerate}
+    \item 证明 \(Q\) 可逆且可对角化.
+    \item 用 \(Q\) 和 \(((v|e_1),\dots,(v|e_n))\) 表示 \((v_1,\dots,v_n)\).
+    \end{enumerate}
+\end{enumerate}
+设 \(U\subset\mathbb{R}^n\) 开，\(F:U\to\mathbb{R}^{n+1}\) 为 \(C^2\)，\(\partial_i F\) 线性无关。定义 \(W(u)=W((\partial_1 F)(u),\dots,(\partial_n F)(u))\).
+\begin{enumerate}
+\setcounter{enumi}{3}
+\item
+    \begin{enumerate}
+    \item 验证 \(u\mapsto W(u)\) 是 \(C^1\).
+    \item 比较 \(((\partial_k W)(u)|(\partial_i F)(u))\) 与 \((W(u)|(\partial_i\partial_k F)(u))\).
+    \item 证明存在唯一的 \(a_{i,j}(u)\) 使得 \((\partial_i W)(u)=\sum_j a_{i,j}(u)(\partial_j F)(u)\).
+    \item 记 \(A(u),S(u),Q(u)\) 分别为 \(a_{i,j}(u)\)、\((W(u)|(\partial_i\partial_j F)(u))\)、\(((\partial_i F)(u)|(\partial_j F)(u))\). 验证 \(A(u)=-S(u)Q(u)^{-1}\).
+    \end{enumerate}
+\end{enumerate}
+
+\subsection*{第二部分}
+以下假设 \(n=2\)，\(U\subset\mathbb{R}^2\)，\(F:U\to\mathbb{R}^3\) 为 \(C^2\)，且 \(\partial_1F(u),\partial_2F(u)\) 线性无关。定义
+\[
+W(u)=\frac{(\partial_1 F)(u)\wedge(\partial_2 F)(u)}{\|(\partial_1 F)(u)\wedge(\partial_2 F)(u)\|},\quad
+K(u)=\det A(u),\quad H(u)=\frac{1}{2}\operatorname{tr} A(u).
+\]
+\begin{enumerate}
+\setcounter{enumi}{4}
+\item 设 \(R\) 为旋转，证明 \(\hat K(0)=K(0)\)，\(\hat H(0)=H(0)\).
+\item 假设在 \(0\) 附近 \(F(u)=(u_1,u_2,f(u_1,u_2))\) 且 \(f(0)=\partial_1 f(0)=\partial_2 f(0)=0\). 用 \(r=(\partial_1\partial_1 f)(0), s=(\partial_1\partial_2 f)(0), t=(\partial_2\partial_2 f)(0)\) 计算 \(K(0),H(0)\).
+\item 考虑旋转曲面 \(F(u)=(f(u_1)\cos u_2,\; f(u_1)\sin u_2,\; u_1)\).
+    \begin{enumerate}
+    \item 何时 \(\partial_1F,\partial_2F\) 线性无关？
+    \item 验证 \(A(u)\) 的表达式.
+    \item 给出一个初等函数 \(f\) 使得 \(H(u)\equiv 0\).
+    \item 证明对任意 \(\alpha>0,\beta\)，存在 \(f\) 满足 \(H(u)\equiv 0\)，\(f(0)=\alpha\)，\(f'(0)=\beta\).
+    \end{enumerate}
+\end{enumerate}
+
+\subsection*{第三部分}
+\begin{enumerate}
+\setcounter{enumi}{8}
+\item 验证 \(\frac{\partial W}{\partial u} = \left(\frac{\partial F}{\partial u}\right)^t A(u)\).
+\item 设 \(\Phi:U\to\tilde U\) 为微分同胚，\(\Psi=\Phi^{-1}\)，\(\tilde F(\tilde u)=F(u)\). 证明存在 \(\varepsilon\in\{1,-1\}\) 使得 \(\tilde W(\tilde u)=\varepsilon W(u)\). 比较 \(\tilde H(\tilde u)\) 与 \(H(u)\)，\(\tilde K(\tilde u)\) 与 \(K(u)\).
+\end{enumerate}
+
+
+\chapter{2005 年}
+
+\section{数学第一次考试：函数空间上的自同态}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：函数空间上的自同态。记 \(E_n\) 为 \([-1,1]\) 上复值 \(C^n\) 类函数空间，\(\|f\|=\sup|f(x)|\)，\(\pi_n(f)=\max\{\|f^{(k)}\|: k=0,\dots,n\}\).
+\end{center}
+
+\subsection*{第一部分}
+\begin{enumerate}
+\item 计算 \(\pi_n(X^p)\)，其中 \(X\) 表示函数 \(x\mapsto x\).
+\item 定义 \(A_n f(x)=x f(x)\)，\(B_n g(x)=\int_0^1 g'(xt)\,dt\).
+    \begin{enumerate}
+    \item 验证 \(A_n f\in E_n\)，\(B_n g\in E_{n-1}\).
+    \item 证明 \(\|A_n\|=n+1\)，\(\|B_n\|=1\).
+    \end{enumerate}
+\item 计算 \(B_n A_n\) 和 \(A_{n-1}B_n\).
+\item 证明 \(\operatorname{Im} A_n = F_n\)，其中 \(F_n\) 由满足 \(g(0)=0\) 且 \(\frac{1}{x}(g^{(n)}(x)-g^{(n)}(0))\) 在 \(x\to0\) 时有极限的函数组成.
+\end{enumerate}
+
+\subsection*{第二部分}
+记 \(E\) 为 \([-1,1]\) 上复值 \(C^\infty\) 函数空间，定义 \(\delta(f)=\sum_{n\ge0}\frac{1}{2^n}\frac{\pi_n(f)}{1+\pi_n(f)}\).
+\begin{enumerate}
+\setcounter{enumi}{4}
+\item 证明 \(\delta(f_1-f_2)\le \delta(f_1-f_3)+\delta(f_2-f_3)\)，且 \(\delta(f_i-f)\to0\) 等价于对所有 \(n\)，\(f_i^{(n)}\) 一致收敛于 \(f^{(n)}\).
+\end{enumerate}
+定义 \(Af(x)=x f(x)\)，\(Bg(x)=\int_0^1 g'(xt)\,dt\).
+\begin{enumerate}
+\setcounter{enumi}{5}
+\item 求 \(AB\) 和 \(BA\)，以及 \(A,B\) 的核与像.
+\item
+    \begin{enumerate}
+    \item 求 \(\varphi_n\) 使 \((B^n g)(x)=\int_0^1 \varphi_n(t) g^{(n)}(xt)\,dt\).
+    \item 计算 \((B^n g)(0)\).
+    \item 求多项式 \(P_n\) 使 \((A^n B^n g)(x)=g(x)-P_{n-1}(x)\).
+    \item 推导带积分余项的泰勒公式.
+    \end{enumerate}
+\item 确定 \(A^n\) 的像和 \(B^n\) 的核.
+\end{enumerate}
+
+\subsection*{第三部分}
+记 \(E'\) 为 \(E\) 上连续线性形式空间。对 \(\alpha\in[-1,1]\)，记 \(\varphi_{\alpha;i}(f)=f^{(i)}(\alpha)\).
+\begin{enumerate}
+\setcounter{enumi}{8}
+\item 验证 \(\varphi\in E'\Rightarrow \varphi\circ A,\varphi\circ B\in E'\).
+\item 求 \(\operatorname{Im}(A')^n\) 和 \(\operatorname{Ker}(B')^n\)；证明 \(\varphi_{0;i}, i=0,\dots,n-1\) 构成 \(\operatorname{Ker}(A')^n\) 的基.
+\item 求满足 \((A')^n\psi=\varphi_{0;0}\) 的 \(\psi\).
+\end{enumerate}
+设 \(Q\) 为复系数多项式，定义 \(T_Q f(x)=Q(x)f(x)\).
+\begin{enumerate}
+\setcounter{enumi}{12}
+\item 确定 \(T_Q\) 的像，并给出其核的基.
+\end{enumerate}
+
+\section{数学第二次考试：某些实对称矩阵的研究}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：某些实对称矩阵的研究。\(\mathbb{R}^N\) 配备通常内积和范数，\(\|A\|=\sup\{\|Ax\|:\|x\|\le1\}\).
+\end{center}
+
+\subsection*{第一部分}
+\begin{enumerate}
+\item 给定实对称矩阵 \(A\)，证明：
+    \begin{enumerate}
+    \item \(\|A\|\) 等于 \(A\) 的特征值绝对值的最大值.
+    \item 最大特征值 \(\lambda=\sup_{x\ne0}\frac{(Ax|x)}{\|x\|^2}\).
+    \item \(Ax=\lambda x\) \(\iff\) \((Ax|x)=\lambda\|x\|^2\).
+    \end{enumerate}
+\end{enumerate}
+设 \(E\subset\{1,\dots,N\}^2\) 满足 \(i\ne j\) 且 \((i,j)\in E\Rightarrow(j,i)\in E\)；记 \(M_E\) 为实对称矩阵，其系数 \(a_{ij}>0\) 若 \((i,j)\in E\)，否则为 0.
+
+\subsection*{第二部分}
+取 \(E=\{(i,i+1),(i+1,i): i=1,\dots,N-1\}\).
+\begin{enumerate}
+\setcounter{enumi}{1}
+\item 证明 \(M_E\) 中任意矩阵的所有特征值都是单重的.
+\end{enumerate}
+取矩阵 \(A_N\)：\(a_{i,i}=0\)，若 \((i,j)\in E\) 则 \(a_{i,j}=1\)，其余为 0. 记 \(P_N(X)=\det(XI-A_N)\)，\(P_1(X)=X\).
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item 计算 \(P_2,P_3\)，写出 \(P_N\) 的递推关系，计算 \(\det A_N\).
+\item 设 \(x\) 是属于特征值 \(\lambda\) 的特征向量，用 \(x_1\) 和 \(P_{k-1}(\lambda)\) 表示 \(x_k\).
+\item 证明 \(4-\frac{6}{N}\le \|A_N\|^2 < 4\).
+\item 设 \(\lambda_N\) 为最大特征值，证明存在特征向量其所有分量严格正.
+\end{enumerate}
+
+\subsection*{第三部分}
+取 \(E\) 为第二部分中的边加上 \((1,N)\) 和 \((N,1)\).
+\begin{enumerate}
+\setcounter{enumi}{6}
+\item
+    \begin{enumerate}
+    \item 求实数 \(c\) 使 \(x_k=e^{ikc}\) 为特征向量，给出特征值 \(\lambda_c\).
+    \item 构造 \(\mathbb{C}^N\) 的一组标准正交基由特征向量组成.
+    \item 确定特征值的重数.
+    \end{enumerate}
+\end{enumerate}
+
+\subsection*{第四部分}
+假设 \(E\) 满足连通性条件：对任意 \(i\ne j\)，存在路径连接 \(i\) 和 \(j\).
+设 \(A\in M_E\)，\(\lambda\) 为最大特征值. 证明 \(\lambda\) 是单重的，且对应的实特征子空间包含一个所有分量严格正的向量.
+
+
+\chapter{2006 年}
+
+\section{数学第一次考试：函数方程解的研究}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：函数方程解的研究。考虑 \(f'(x)=f(\gamma x)\) (\(C_\gamma\)) 及其初值问题.
+\end{center}
+
+\subsection*{第一部分} 设 \(|\gamma|\le1\).
+\begin{enumerate}
+\item 求解 \(\gamma=1\) 的情形.
+\item 求解 \(\gamma=-1\) 的情形.
+\item
+    \begin{enumerate}
+    \item 验证幂级数 \(\alpha\sum_{n\ge0}\frac{\gamma^{n(n-1)/2}}{n!}x^n\) 对任意实数 \(x\) 绝对收敛，且其和是解.
+    \item 若 \(|\gamma|>1\)，是否仍成立？
+    \end{enumerate}
+\item 给定 \(A>0\)，记 \(E_A\) 为 \([-A,A]\) 上连续函数空间，定义 \(T_A g(x)=\alpha+\int_0^x g(\gamma t)\,dt\).
+    \begin{enumerate}
+    \item 验证 \(T_A\) 连续.
+    \item 证明解的唯一性.
+    \end{enumerate}
+\item 定义 \(f_\gamma(x)=\sum_{n\ge0}\gamma^{n(n-1)/2}\frac{x^n}{n!}\).
+    \begin{enumerate}
+    \item 求当 \(\gamma\to0\) 时 \(f_\gamma(x)\) 的极限.
+    \item 证明 \((\gamma,x)\mapsto f_\gamma(x)\) 在 \([-1,1]\times\mathbb{R}\) 上是 \(C^\infty\).
+    \item 设 \(\gamma\ge0\)，研究 \(f_\gamma\) 的符号、单调性及在 \(+\infty\) 的极限.
+    \end{enumerate}
+\end{enumerate}
+
+\subsection*{第二部分} 设 \(\gamma>1\).
+\begin{enumerate}
+\setcounter{enumi}{5}
+\item 给定 \(c_0\)，求 \(c_n\) 使 \(\sum c_n e^{\gamma^n x}\) 对 \(x\le0\) 绝对收敛且是解.
+\item 推导 \((C_{\gamma,\alpha})\) 在 \(]-\infty,0]\) 上的一个解.
+\item 若将区间换成 \([0,+\infty[\)，级数换成 \(\sum c_n e^{-\gamma^n x}\)，会发生什么？
+\end{enumerate}
+
+\subsection*{第三部分} 设 \(\gamma>1\).
+\begin{enumerate}
+\setcounter{enumi}{8}
+\item 验证若 \(f\) 是解，则 \(f^{(n)}(x)=\gamma^{kn-k(k+1)/2} f^{(n-k)}(\gamma^k x)\).
+\item 验证映射 \(\Psi(f)=f|_{I(0)}\) 是单射.
+\item 给出 \(g\in C^\infty(I(0))\) 属于 \(\Psi\) 的像的充要条件.
+\item 若对所有 \(p\ge0\)，\(f(\gamma^{-p})=0\)，证明 \(f\equiv0\).
+\end{enumerate}
+
+\section{数学第二次考试：对称部分为正的实矩阵}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：对称部分为正的实矩阵。\(\mathbb{R}^n\) 配备通常内积和范数，\(\|A\|=\sup_{x\ne0}\frac{\|Ax\|}{\|x\|}\). 称 \(A\) 为 \(s\)-正，若 \((Ax|x)\ge0\) 对所有 \(x\).
+\end{center}
+
+\subsection*{第一部分}
+\begin{enumerate}
+\item 证明任意矩阵 \(A\) 可唯一分解为对称部分 \(A_s\) 与反对称部分 \(A_a\) 之和.
+\item 给出 \(A\) 为 \(s\)-正的充要条件.
+\end{enumerate}
+
+\subsection*{第二部分}
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item 证明对任意 \(s\)-正矩阵 \(A\) 和 \(\lambda>0\)，\(\lambda I+A\) 可逆. 记 \(R_\lambda(A)=(\lambda I+A)^{-1}\).
+\item 考察例子 \(n=2,A=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\) 和 \(n=3,A=\begin{pmatrix}0&0&1\\0&0&0\\-1&0&0\end{pmatrix}\).
+\item 证明 \(AR_\lambda(A)=R_\lambda(A)A=I-\lambda R_\lambda(A)\).
+\item 证明 \(\|R_\lambda(A)\|\le \frac1\lambda\).
+\item 证明 \(\mathbb{R}^n=\ker A\oplus\operatorname{Im}A\)，且当 \(\lambda\to0\) 时 \(\lambda R_\lambda(A)\) 收敛到沿 \(\operatorname{Im}A\) 到 \(\ker A\) 的投影.
+\item 证明 \(\lambda\mapsto R_\lambda(A)\) 是无穷可微的.
+\end{enumerate}
+
+\subsection*{第三部分}
+设 \(F:(0,+\infty)\to M_n(\mathbb{R})\) 满足 \(\|F(\lambda)\|\le 1/\lambda\)，\(F(\lambda)-F(\mu)=(\mu-\lambda)F(\lambda)F(\mu)\)，且 \(F(1)\) 可逆.
+\begin{enumerate}
+\setcounter{enumi}{8}
+\item 证明对任意 \(\lambda>0\)，\(F(\lambda)\) 可逆.
+\item 计算 \(F(\lambda)^{-1}-F(\mu)^{-1}\). 证明 \(\lim_{\lambda\to0} F(\lambda)^{-1}\) 存在，记为 \(A\)，且 \(\lambda I+A=F(\lambda)^{-1}\).
+\item 证明 \(A F(\lambda)\) 和 \(A\) 是 \(s\)-正的.
+\end{enumerate}
+设 \(A\in M_n(\mathbb{R})\).
+\begin{enumerate}
+\setcounter{enumi}{11}
+\item 证明以下等价：(i) \(\|\exp(-tA)\|\le1\) 对所有 \(t\ge0\)；(ii) \(t\mapsto \|\exp(-tA)x\|^2\) 递减；(iii) \(A\) 是 \(s\)-正的.
+\item 证明积分 \(\rho(\lambda)_{i,j}=\int_0^{+\infty} e^{-\lambda t}(\exp(-tA))_{i,j}\,dt\) 收敛，且 \(\rho(\lambda)=R_\lambda(A)\).
+\end{enumerate}
+
+
+\chapter{2007 年}
+
+\section{数学第一次考试：函数的正则化}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：函数的正则化。对 \(k\ge0\)，记 \(C^k_{\mathrm{per}}\) 为实值 \(2\pi\)-周期 \(C^k\) 函数空间。对 \(f\in C^0_{\mathrm{per,pm}}\)，定义傅里叶系数 \(\hat f(n)=\frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)e^{-inx}\,dx\).
+\end{center}
+
+\subsection*{第一部分}
+\begin{enumerate}
+\item 问对哪些 \((t,x)\)，级数 \(\sum_{n\in\mathbb{Z}}e^{-|n|t}e^{inx}\) 收敛？
+\end{enumerate}
+设 \(t>0\)，记 \(P(t,x)=\sum_{n\in\mathbb{Z}}e^{-|n|t}e^{inx}\).
+\begin{enumerate}
+\setcounter{enumi}{1}
+\item 验证 \(P(t,x)\) 是实数，计算 \(\int_{-\pi}^{\pi}P(t,x)\,dx\).
+\item 证明 \(P\) 在 \(\mathbb{R}_+^*\times\mathbb{R}\) 上无穷可微，计算 \(\frac{\partial P}{\partial t}\) 和 \(\frac{\partial P}{\partial x}\).
+\item 求 \(P_t\) 的傅里叶系数.
+\item 证明 \(P(t,x)=\frac{1-e^{-2t}}{1-2e^{-t}\cos x+e^{-2t}}\).
+\item 证明当 \(t\to0^+\) 时，若 \(x\ne0\)，\(P_t(x)\to0\)；若 \(x=0\)，\(P_t(0)\to+\infty\).
+\end{enumerate}
+
+\subsection*{第二部分}
+给定 \(f\in C^0_{\mathrm{per,pm}}\)，\(t>0\).
+\begin{enumerate}
+\setcounter{enumi}{7}
+\item 验证级数 \(\sum_{n\in\mathbb{Z}}\hat f(n)e^{-|n|t}e^{inx}\) 收敛，记和为 \(\Phi_f(t,x)\).
+\item 证明 \(\Phi_f\) 在 \(\mathbb{R}_+^*\times\mathbb{R}\) 上无穷可微.
+\item 设 \(f\in C^k_{\mathrm{per}}\)，证明当 \(t\to0\) 时 \(\Phi_{f,t}^{(p)}\) 一致收敛于 \(f^{(p)}\)（\(p\le k\)）.
+\end{enumerate}
+
+\subsection*{第三部分}
+\begin{enumerate}
+\setcounter{enumi}{11}
+\item 给定 \(\alpha\ge1\)，证明存在 \(\mu_\alpha\) 使 \((1+u)^\alpha\le\mu_\alpha(1+u^\alpha)\) 对所有 \(u\ge0\).
+\end{enumerate}
+定义 \(E_\alpha\) 为满足 \(\sum_{n\in\mathbb{Z}}|\hat f(n)|^2(1+n^2)^\alpha<+\infty\) 的函数空间.
+\begin{enumerate}
+\setcounter{enumi}{12}
+\item 证明 \(C^k_{\mathrm{per}}\subset E_k\)，且若 \(\alpha>k+1/2\) 则 \(E_\alpha\subset C^k_{\mathrm{per}}\).
+\end{enumerate}
+固定 \(r\ge0\)，\(\varphi_t(x)=x^r e^{-tx}\).
+\begin{enumerate}
+\setcounter{enumi}{16}
+\item 设 \(f\in E_\alpha\)（\(\alpha\in(1/2,1]\)），证明 \(\|\Phi_{f,t}-f\|_\infty\le C t^{\alpha-1/2}\).
+\end{enumerate}
+
+\section{数学第二次考试：交换关系}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：交换关系。设 \(q\) 为非零复数，且对任意 \(n>0\)，\(q^n\ne1\). 研究满足交换关系的三元组 \((K,E,F)\).
+\end{center}
+
+\subsection*{第一部分}
+设 \(X\) 为 \(n\ge2\) 维复向量空间，\((x_1,\dots,x_n)\) 为基.
+\begin{enumerate}
+\item 设 \(A\) 为对角矩阵，对角元两两不同，证明任何与 \(A\) 可交换的 \(B\) 也是对角矩阵.
+\item 证明：若被 \(A_1,\dots,A_p\) 同时稳定的子空间只有 \(\{0\}\) 和 \(X\)，则任何与所有 \(A_i\) 可交换的 \(B\) 是数量矩阵.
+\end{enumerate}
+
+\subsection*{第二部分}
+定义 \(K_0,F_0\)：\(K_0 x_p=q^{n+1-2p}x_p\)，\(F_0 x_p=\begin{cases}x_{p+1},&p<n\\0,&p=n\end{cases}\).
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item 计算 \(K_0F_0-q^{-2}F_0K_0\).
+\item 确定被 \(F_0\) 稳定的子空间.
+\end{enumerate}
+定义 \(E_0\) 为一特定下三角矩阵.
+\begin{enumerate}
+\setcounter{enumi}{4}
+\item 计算 \(K_0E_0-q^2E_0K_0\).
+\item 验证 \(E_0F_0-F_0E_0=(q-q^{-1})^{-1}(K_0-K_0^{-1})\).
+\item 确定同时被 \(K_0,E_0,F_0\) 稳定的子空间.
+\end{enumerate}
+
+\subsection*{第三部分}
+设 \(K,E\) 满足 \(KE=q^2EK\)，\(K\) 可逆，\(E\ne0\).
+\begin{enumerate}
+\setcounter{enumi}{7}
+\item 验证 \(E(X_\lambda)\subset X_{q^2\lambda}\)，\(K(Y_\lambda)\subset Y_{q^{-2}\lambda}\).
+\item 证明若 \(\lambda\ne0\)，则 \(Y_\lambda=\{0\}\).
+\item 指出正整数 \(r\) 使 \(E^r=0\).
+\item 证明存在非零 \(x\in\ker E\) 且为 \(K\) 的特征向量.
+\item 设 \(\dim X=2\)，证明存在基满足条件.
+\end{enumerate}
+
+\subsection*{第四部分}
+考虑三元组 \((K,E,F)\) 满足 \(KE=q^2EK\)，\(KF=q^{-2}FK\)，\(EF-FE=(q-q^{-1})^{-1}(K-K^{-1})\)，且同时被 \(K,E,F\) 稳定的子空间只有 \(\{0\}\) 和 \(X\).
+\begin{enumerate}
+\setcounter{enumi}{12}
+\item 验证 \(EF^m-F^mE\) 的公式.
+\end{enumerate}
+设 \(\nu_1\) 满足 \(E\nu_1=0\) 且为 \(K\) 的特征向量（特征值 \(\lambda\)），\(\nu_m=F^{m-1}\nu_1\).
+\begin{enumerate}
+\setcounter{enumi}{13}
+\item 计算 \(K\nu_m\) 和 \(E\nu_m\).
+\item 证明非零的 \(\nu_m\) 线性无关，且存在 \(m_0=n\) 使 \(\nu_m=0\) 对 \(m>m_0\)，\(\lambda=\pm q^{n-1}\).
+\item 比较 \((K,E,F)\) 与 \((K_0,E_0,F_0)\).
+\end{enumerate}
+
+
+\chapter{2008 年}
+
+\section{数学第一次考试：Sturm-Liouville 微分方程}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：Sturm-Liouville 微分方程。记 \(C^\infty([0,1])\) 为 \([0,1]\) 上实值 \(C^\infty\) 函数空间。
+\end{center}
+
+\subsection*{第一部分}
+给定 \(p,q\in C^\infty([0,1])\)，定义 \(A_{p,q}(y)=y''+py'+qy\)，方程 \((D_{p,q}): A_{p,q}(y)=0\).
+\begin{enumerate}
+\item 设 \(y\) 是非零解，证明 \(y\) 与 \(y'\) 不会同时为零，且 \(y\) 的零点有限.
+\item 设 \(y_1,y_2\) 线性无关，\(a<b\) 为 \(y_1\) 的两个相邻零点。证明 \(y_2\) 在 \((a,b)\) 内至少有一个零点.
+\end{enumerate}
+给定 \(u,v\in C^\infty([0,1])\)，\(u\) 处处非零，定义 \(B_{u,v}(y)=(uy')'+vy\)，方程 \((E_{u,v}): B_{u,v}(y)=0\).
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item 证明对任意 \((p,q)\)，存在 \((u,v)\) 使得 \(\ker A_{p,q}=\ker B_{u,v}\).
+\item 设 \(u>0\)，\(v_2<v_1\). 若 \(y_2\) 是 \((E_{u,v_2})\) 的非零解且 \(a<b\) 为相邻零点，则 \(y_1\) 在 \((a,b)\) 内至少有一个零点.
+\end{enumerate}
+记 \(r\in C^\infty([0,1])\)，考虑 \(y''+(\lambda-r)y=0\). 记 \(y_\lambda\) 为满足 \(y_\lambda(0)=0,\ y_\lambda'(0)=1\) 的唯一解.
+
+\subsection*{第二部分}
+\begin{enumerate}
+\setcounter{enumi}{4}
+\item \(\dim E_\lambda\) 的可能取值？\(E_\lambda\ne\{0\}\iff y_\lambda(1)=0\).
+\item 任意特征值 \(\lambda\ge \inf_{[0,1]} r\). 不同特征值的特征函数正交.
+\end{enumerate}
+
+\subsection*{第三部分}
+记 \(N(\lambda)\) 为 \(y_\lambda\) 在 \([0,1]\) 上的零点个数.
+\begin{enumerate}
+\setcounter{enumi}{6}
+\item 考察 \(r=0,\lambda>0\) 的情形，求 \(y_\lambda(x)\) 和 \(N(\lambda)\).
+\item 证明：若 \(y_{\lambda_0}(1)\ne0\)，则 \(N(\lambda)\) 在 \(\lambda_0\) 的某邻域内为常数.
+\item 证明当 \(\lambda\) 充分接近 \(\lambda_0\) 时，\(y_\lambda\) 的零点个数变化规律.
+\item 证明对任意 \(\lambda\ge \sup r\)，\(N(\lambda)\ge E\left((\lambda-\rho)^{1/2}\pi^{-1}\right)\).
+\item 特征值集合为非空无限集.
+\end{enumerate}
+
+\subsection*{第四部分}
+\begin{enumerate}
+\setcounter{enumi}{10}
+\item 证明 \(\frac{\partial y}{\partial\lambda}(\lambda_0,1)\frac{\partial y}{\partial x}(\lambda_0,1)=\int_0^1 y(\lambda_0,x)^2\,dx>0\).
+\item 证明存在 \(\varepsilon>0\) 使 \(N(\lambda)=N(\lambda_0)-1\) 对 \(\lambda\in[\lambda_0-\varepsilon,\lambda_0[\)，\(N(\lambda)=N(\lambda_0)\) 对 \(\lambda\in[\lambda_0,\lambda_0+\varepsilon]\).
+\item 证明可将特征值排列成递增无穷序列 \(\lambda_1<\lambda_2<\cdots\).
+\end{enumerate}
+
+\section{数学第二次考试：有限集间映射的计数}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：有限集间映射的计数。记 \(p_{k,n}=\binom{n}{k}\)，\(j_{k,n}\) 为单射个数，\(s_{k,n}\) 为满射个数.
+\end{center}
+
+\subsection*{第一部分}
+\begin{enumerate}
+\item 给出 \(j_{n,n}\) 和 \(s_{n,n}\) 的值.
+\item 证明若 \(k\le n\)，则 \(j_{k,n}=\binom{n}{k}k!\).
+\item 证明 \(n^k=\sum_{q=1}^{n} s_{k,q} p_{q,n}\).
+\end{enumerate}
+
+\subsection*{第二部分}
+记 \(E_d\) 为次数 \(\le d\) 的多项式空间，定义 \(T(P)(X)=P(X+1)\).
+\begin{enumerate}
+\setcounter{enumi}{3}
+\item 求 \(T\) 和 \(T^{-1}\) 在基 \((X^k)\) 下的矩阵.
+\item 证明 \(\{N_k\}\)（\(N_k=\frac{1}{k!}X(X+1)\cdots(X+k-1)\)）是 \(E_d\) 的一组基.
+\item 在基 \((N_k)\) 下求 \(T\) 和 \(T^{-1}\) 的矩阵.
+\item 写出用 \(N_k\) 表示 \(X^k\) 的公式.
+\end{enumerate}
+
+\subsection*{第三部分}
+\begin{enumerate}
+\setcounter{enumi}{8}
+\item 证明多项式定理：\((x_1+\cdots+x_n)^k=\sum_{f\in C_{k,n}}\frac{k!}{f(1)!\cdots f(n)!}x_1^{f(1)}\cdots x_n^{f(n)}\).
+\item 证明 \(s_{k,n}=\sum_{f\in D_{k,n}}\frac{k!}{f(1)!\cdots f(n)!}\).
+\end{enumerate}
+
+\subsection*{第四部分}
+考虑幂级数 \(\sum a_k x^k\)，\(a_0=0\)，和函数 \(\phi(x)\). 定义 \(\alpha_{n,k}\).
+\begin{enumerate}
+\setcounter{enumi}{11}
+\item 求 \(\sum_{k\ge0}\alpha_{n,k}x^k\) 的和.
+\item 考虑第二个幂级数 \(\sum b_n x^n\)，和函数 \(\psi(x)\). 求 \(\sum_k(\sum_n b_n\alpha_{n,k})x^k\) 的和.
+\item 考虑 \(\theta(x)=e^{e^x-1}\). 用 \(s_{k,n}\) 表示其泰勒展开系数.
+\end{enumerate}
+\chapter{2009 年}
+
+\section{数学第一次考试：自同态的指数，积分与级数}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：自同态的指数，积分与级数。
+\end{center}
+
+\subsection*{第一部分}
+用 $\mathcal{C}^{\infty}(\mathbb{R})$ 表示实变量实值 $\mathcal{C}^{\infty}$ 类函数的向量空间。
+\begin{itemize}
+    \item $(X f)(x) = x f(x),\quad (D f)(x) = f'(x),\quad (A f)(x) = x f'(x)$.
+    \item $(\Phi_t f)(x) = f(e^t x)$.
+\end{itemize}
+
+\begin{enumerate}
+\item 验证 $t \mapsto (\Phi_t f)(x)$ 在 $t=0$ 处的导数值等于 $(A f)(x)$.
+\item 如果 $f$ 是多项式，验证级数 $\sum_{n\ge0}\frac{1}{n!}(A^n f)(x)$ 收敛且和为 $(\Phi_t f)(x)$.
+\item 证明 $D^n X = X D^n + n D^{n-1}$.
+\item 证明存在正实数 $\mu_{n,k}$ 使 $A^n = \sum_{k=1}^n \mu_{n,k} X^k D^k$，给出 $\mu_{n,l}$ 和 $\mu_{n,n}$.
+\item 设 $f$ 为多项式，证明 $f(e^t x) = f(x) + \sum_{k\ge1}(\sum_{n\ge k}\frac{t^n}{n!}\mu_{n,k})x^k f^{(k)}(x)$.
+\item 比较 $\sum a_k x^k$ 和 $\sum k a_k x^k$ 的收敛半径.
+\end{enumerate}
+
+给定 $f(x)=\sum a_k x^k$ 收敛半径 $R>0$. 承认性质(P): 若 $|x|<R$，则 $\sum_{k\ge0} h^k f^{(k)}(x)$ 收敛半径 $\ge R-|x|$，且若 $|h|<R-|x|$，则 $\sum h^k f^{(k)}(x)=f(x+h)$.
+
+\begin{enumerate}
+\setcounter{enumi}{6}
+\item
+    \begin{enumerate}
+    \item 验证若 $|x|<R$，存在 $\gamma_x>0$ 使 $|t|<\gamma_x \Rightarrow |(e^t-1)x|<R-|x|$.
+    \item 证明存在 $\lambda_{n,k}$ 使 $f(e^t x)=f(x)+\sum_{k\ge1}(\sum_{n\ge1}\frac{t^n}{n!}\lambda_{n,k})x^k f^{(k)}(x)$.
+    \item 验证 $\lambda_{n,k}=\mu_{n,k}$ 若 $k\le n$，否则 0.
+    \item 证明对于 $1\le k\le n$，$\lambda_{n,k}\le 2^n(k-1)!$.
+    \item 令 $Z_{n,k}=\frac{1}{n!}\lambda_{n,k}x^k f^{(k)}(x)$. 指出 $\alpha,\eta>0$ 使 $|x|<\alpha,|t|<\eta \Rightarrow \sum_{k\ge1}\sum_{n\ge1}|Z_{n,k}|<+\infty$.
+    \item 证明若 $|x|<\alpha,|t|<\eta$，级数 $\sum_{n\ge0}t^n(A^n f)(x)$ 收敛且和为 $(\Phi_t f)(x)$.
+    \end{enumerate}
+\end{enumerate}
+
+\subsection*{第二部分}
+$\mathcal{F}$ 为实连续函数 $f$ 空间，满足对所有 $k\ge0$，$x^k f(x)$ 有界.
+
+\begin{enumerate}
+\setcounter{enumi}{7}
+\item 证明 $x\mapsto x^k f(x)$ 在 $\mathbb{R}$ 上可积，记 $m_k(f)=\int_{\mathbb{R}} x^k f(x)\,dx$.
+\item 定义 $f*g(x)=\int_{\mathbb{R}} f(x-y)g(y)\,dy$.
+    \begin{enumerate}
+    \item 证明 $f*g\in\mathcal{F}$.
+    \item 写出 $m_k(f*g)=\sum_{p=0}^k \gamma_{k,p} m_p(f) m_{k-p}(g)$，确定 $\gamma_{k,p}$.
+    \end{enumerate}
+\end{enumerate}
+$\mathcal{F}_0$ 为 $f\in\mathcal{F}$ 满足 $f\ge0$, $m_0(f)=1$, $m_1(f)=0$.
+\begin{enumerate}
+\setcounter{enumi}{9}
+\item 给定 $f_1,\ldots,f_n\in\mathcal{F}_0$，计算 $m_0,m_1,m_2$ 的卷积.
+\end{enumerate}
+$T_a f(x)=a f(ax)$.
+\begin{enumerate}
+\setcounter{enumi}{10}
+\item 计算 $m_k(T_a f)$.
+\end{enumerate}
+设 $F_n = f_1*\cdots*f_n$，$f_i\in\mathcal{F}_0$，$m_2(f_i)\le C$.
+\begin{enumerate}
+\setcounter{enumi}{11}
+\item 证明 $\int_{\alpha}^{+\infty}(T_n F_n)(x)\,dx$ 和 $\int_{-\infty}^{\alpha}(T_n F_n)(x)\,dx$ 当 $n\to\infty$ 时趋于 0.
+\item 研究 $\int h(x)(T_n F_n)(x)\,dx$ 当 $n\to\infty$ 时的行为.
+\item
+    \begin{enumerate}
+    \item 建立 $m_4(f)$ 与 $m_2(f)^2$ 的不等式.
+    \item 证明 $m_4(F_n)=\sum m_4(f_i)+6\sum_{i<j}m_2(f_i)m_2(f_j)$.
+    \item 找出使 $\sum_{n\ge1}\int_{\alpha}^{+\infty}(T_n F_n)(x)\,dx<+\infty$ 的条件.
+    \end{enumerate}
+\end{enumerate}
+
+
+\section{数学第二次考试：无限维向量空间的自同态}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：无限维向量空间的自同态。
+\end{center}
+
+\subsection*{第一部分}
+$T_\lambda$ 由矩阵 $\begin{pmatrix}0&1\\-1&\lambda\end{pmatrix}$ 表示。
+\begin{enumerate}
+\item 构造基 $(f_{\lambda,1},f_{\lambda,2})$ 使每个 $f_{\lambda,i}$ 在 $e_1$ 上的分量为 1，且：
+    \begin{enumerate}
+    \item 若 $|\lambda|>2$，存在 $\mu_\lambda>1$ 使 $T_\lambda f_{\lambda,1}=\mu_\lambda f_{\lambda,1}$, $T_\lambda f_{\lambda,2}=\mu_\lambda^{-1} f_{\lambda,2}$.
+    \item 若 $|\lambda|<2$，$\mu_\lambda$ 模为 1 且虚部 $>0$.
+    \item 若 $\lambda=2$，$T_2 f_{2,1}=f_{2,1}$, $T_2 f_{2,2}=f_{2,1}+f_{2,2}$.
+    \item 若 $\lambda=-2$，$T_{-2} f_{-2,1}=-f_{-2,1}$, $T_{-2} f_{-2,2}=f_{-2,1}-f_{-2,2}$.
+    \end{enumerate}
+\end{enumerate}
+
+\subsection*{第二部分}
+$E$ 为序列 $x=(x_k)_{k\in\mathbb{Z}}$ 空间，$(Ax)_k=x_{k-1}+x_{k+1}$.
+\begin{enumerate}
+\setcounter{enumi}{1}
+\item
+    \begin{enumerate}
+    \item 验证 $x\in\operatorname{Ker}(A-\lambda\operatorname{id})\iff \begin{pmatrix}x_k\\x_{k+1}\end{pmatrix}=T_\lambda^k\begin{pmatrix}x_0\\x_1\end{pmatrix}$.
+    \item 明确 $\operatorname{Ker}(A-\lambda\operatorname{id})$ 的维数.
+    \end{enumerate}
+\item 用 $\alpha_{\lambda,1},\alpha_{\lambda,2}$ 表示 $x_k$ 在各种情形下的表达式.
+\item 固定 $N\ge2$，$\mathcal{P}_N$ 为 $x_{k+N}=x_k$ 的元素集。指出使 $\operatorname{Ker}(A-\lambda\operatorname{id})\cap\mathcal{P}_N\ne\{0\}$ 的 $\lambda$ 值.
+\end{enumerate}
+
+\subsection*{第三部分}
+$E_1=\{x\mid\sum|x_k|<+\infty\}$, $\|x\|_1=\sum|x_k|$；$E_\infty=\{u\mid\sup|u_k|<+\infty\}$, $\|u\|_\infty=\sup|u_k|$.
+\begin{enumerate}
+\setcounter{enumi}{4}
+\item 定义 $\langle x,u\rangle=\sum x_k u_k$. 证明映射 $x\mapsto\langle x,u\rangle$ 和 $u\mapsto\langle x,u\rangle$ 连续.
+\item 证明 $A(E_1)\subset E_1$, $A(E_\infty)\subset E_\infty$，且范数为 2.
+\item 证明 $(A^n x)_k=\sum_{p=0}^n\binom{n}{p}x_{k-n+2p}$，且 $\sum|(A^n x)_k|\le 2^n\sum|x_k|$.
+\item 若 $|\lambda|>2$，$B_\lambda x=\sum_{n\ge0}\lambda^{-n}A_1^n x$ 定义双射.
+\item 确定 $\operatorname{Ker}(A_1-\lambda\operatorname{id}_{E_1})$ 和 $\operatorname{Ker}(A_\infty-\lambda\operatorname{id}_{E_\infty})$.
+\item 指出 $\operatorname{Im}(A_1-\lambda\operatorname{id}_{E_1})$ 在 $E_1$ 中稠密的 $\lambda$ 值.
+\end{enumerate}
+
+\subsection*{第四部分}
+$\varphi_x(t)=\sum_{k\in\mathbb{Z}}x_k e^{ikt}$.
+\begin{enumerate}
+\setcounter{enumi}{9}
+\item 计算 $\int_0^{2\pi}\varphi_x(t)e^{-int}\,dt$.
+\item 计算 $\varphi_{A_1 x}(t)$.
+\item 对于 $|\lambda|>2$，计算 $\varphi_{B_\lambda x}(t)$.
+\end{enumerate}
+
+
+\chapter{2010 年}
+
+\section{数学第一次考试：关于微分演算的一些问题}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：关于微分演算的一些问题。$\langle\cdot,\cdot\rangle$ 为欧几里得标量积，$S^{n-1}$ 为单位球面.
+\end{center}
+
+\subsection*{预备部分}
+\begin{enumerate}
+\item 设 $\alpha,\beta$ 为线性形式，$\ker\beta\subset\ker\alpha$ 则 $\alpha=\lambda\beta$.
+\item $\gamma:]-1,1[\to\mathbb{R}^n$ 为 $\mathcal{C}^1$ 且 $\|\gamma(t)\|=1$，则 $\langle\gamma(t),\gamma'(t)\rangle=0$.
+\item 若 $\|x\|=1$，$v\perp x$，$v\ne0$，存在 $\gamma$ 使 $\gamma(0)=x,\gamma'(0)=v$.
+\item 设 $f:\mathbb{R}^n\to\mathbb{R}$ 为 $\mathcal{C}^1$，$g=f|_{S^{n-1}}$ 有极值点 $x$，则 $\exists\lambda$ 使 $df_x(h)=\lambda\langle x,h\rangle$.
+\item 设 $A$ 对称，$f(x)=\langle x,Ax\rangle$，$f$ 为 $\mathcal{C}^1$；若 $x$ 是 $f|_{S^{n-1}}$ 的极值点，则 $x$ 是 $A$ 的特征向量.
+\end{enumerate}
+
+\subsection*{第二部分}
+$q(M)=\sum m_{ij}^2=\operatorname{Tr}({}^t M M)$，$f(M)=\det(M)-1$，$g=q|_{\mathrm{SL}_n(\mathbb{R})}$.
+\begin{enumerate}
+\setcounter{enumi}{5}
+\item 证明 $q$ 是 $\mathcal{C}^1$ 并计算其微分.
+\item $df_M(H)=\operatorname{Tr}({}^t\widetilde{M} H)$.
+\item $\mathrm{SL}_n(\mathbb{R})$ 闭，$g$ 有最小值.
+\item $\det(\exp M)=e^{\operatorname{Tr}(M)}$.
+\item 若 $M\in\mathrm{SL}_n(\mathbb{R})$, $df_M(H)=0$，则 $\gamma(t)=M\exp(t M^{-1}H)$ 取值于 $\mathrm{SL}_n(\mathbb{R})$.
+\item 若 $M$ 是 $g$ 的最小值点，$df_M(H)=0$，则 $dq_M(H)=0$，$M$ 正交.
+\end{enumerate}
+
+\subsection*{第三部分}
+\begin{enumerate}
+\setcounter{enumi}{11}
+\item 导数的乘积公式和逆矩阵的导数.
+\item 设 $C_1,C_2(0)=I_n$，$\mathcal{C}^2$，计算 $\frac{\partial^2 L}{\partial s\partial t}(0,0)$.
+\item $\Phi(X)(Y)=X Y X^{-1}$.
+    \begin{enumerate}
+    \item $\Phi$ 是群同态且 $\mathcal{C}^1$.
+    \item $d\Phi_{I_n}(X)(Y)=XY-YX$.
+    \end{enumerate}
+\item 设 $f:\mathrm{GL}_n(\mathbb{R})\to\mathrm{GL}(V)$ 是 $\mathcal{C}^1$ 群同态.
+    \begin{enumerate}
+    \item $df_X(H)=f(X)df_{I_n}(X^{-1}H)$.
+    \item $f(\exp tX)=\exp(t df_{I_n}(X))$.
+    \item 再证 $\det(\exp M)=e^{\operatorname{Tr}(M)}$.
+    \item $\Phi(\exp X)=\exp(\phi(X))$.
+    \end{enumerate}
+\item 固定 $X,Y$，$u(s,t)=\exp(s(X+tY))$，$A(s,t)=\exp(-sX)\frac{\partial u}{\partial t}(s,t)$.
+    \begin{enumerate}
+    \item $A(1,0)=\exp(-X)d\exp_X(Y)$.
+    \item 推导 $d\exp_X(Y)$ 的级数公式.
+    \end{enumerate}
+\end{enumerate}
+
+
+\section{数学第二次考试：关于 $\mathrm{GL}_2(\mathbb{C})$ 的有限子群}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：关于 $\mathrm{GL}_2(\mathbb{C})$ 的有限子群。
+\end{center}
+
+\subsection*{I -- $\mathrm{GL}(E)$ 的有限子群}
+\begin{enumerate}
+\item 设 $G$ 为 $\mathrm{GL}(E)$ 的有限子群，$g\in G$ 可对角化；若 $G$ 可交换，所有元素可同时对角化.
+\end{enumerate}
+
+\subsection*{II -- 三角形的等距变换}
+\begin{enumerate}
+\setcounter{enumi}{1}
+\item 证明等边三角形等距群 $\widehat{D}_3$ 基数为 6，同构于 $D_3$.
+\end{enumerate}
+
+\subsection*{III -- 舒尔引理}
+记 $i(B):M\mapsto B M B^{-1}$.
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item $i$ 是单射当且仅当 $G$ 不含非平凡位似变换.
+\item $M\in\mathcal{A}^{\widetilde{G}}\Rightarrow\operatorname{Ker}M,\operatorname{Im}M$ 在 $G$ 下稳定.
+\item 若 $E$ 不可约，$M$ 为零或可逆，$\dim\mathcal{A}^{\widetilde{G}}=1$.
+\item $\operatorname{Tr}(\Phi)=\operatorname{Tr}(M)\operatorname{Tr}(N)$.
+\item $P=\frac{1}{|G|}\sum_{B\in G}B$ 是投影，$\dim(E^G)=\frac{1}{|G|}\sum\operatorname{Tr}(B)$.
+\item $\dim(\mathcal{A}^{\widetilde{G}})=\frac{1}{|G|}\sum\operatorname{Tr}(B^{-1})\operatorname{Tr}(B)$.
+\item 若 $E$ 不可约且 $X$ 与所有 $B\in G$ 可交换，则 $X=\frac{1}{n}\operatorname{Tr}(X)I_n$；$Y=\sum\operatorname{Tr}(B^{-1})B=\frac{|G|}{n}I_n$.
+\item $\operatorname{Tr}(B)\in\mathbf{Z}_G$，$Y\in\mathbf{Z}_G[G]$；证明 $n$ 整除 $|G|$.
+\end{enumerate}
+
+\subsection*{IV -- $D_n$ 的刻画}
+\begin{enumerate}
+\setcounter{enumi}{10}
+\item 定义 $\langle v,w\rangle_0=\frac{1}{|G|}\sum_{B\in G}\langle B(v),B(w)\rangle$ 为 $G$-不变厄米特标量积.
+\item 若 $\mathbb{C}^2$ 可约，$G$ 可交换.
+\item 设 $G$ 不含非平凡位似变换，$G_0=G\cap\mathrm{SL}_2(\mathbb{C})$.
+    \begin{enumerate}
+    \item $G_0$ 可交换，可对角化为 $Z_m$.
+    \item 若 $G$ 非交换，$G_0=Z_m$，则 $G\cong D_m$.
+    \end{enumerate}
+\item 描述所有不含非平凡位似变换的有限子群.
+\item $\mathbb{Z}/2\mathbb{Z}\times\mathbb{Z}/2\mathbb{Z}\times\mathbb{Z}/2\mathbb{Z}$ 不能嵌入 $\mathrm{GL}_2(\mathbb{C})$.
+\end{enumerate}
+
+
+\chapter{2011 年}
+
+\section{数学A：矩阵的奇异值及迹不等式}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：矩阵的奇异值及迹不等式。$\mathcal{H}_n$ 为 Hermite 矩阵，$\mathcal{H}_n^+$ 为半正定，$\mathcal{U}_n$ 为酉矩阵，$\mathcal{N}_n$ 为正规矩阵.
+\end{center}
+
+\subsection*{第一部分}
+\begin{enumerate}
+\item $(A^*x|y)=(x|Ay)$.
+\item $A\in\mathcal{U}_n\iff A^*A=AA^*=I_n\iff$ 列构成标准正交基.
+\item $\mathcal{N}_n=\{U D U^*\mid U\in\mathcal{U}_n,D\in\mathcal{D}_n\}$.
+\item 若 $A\in\mathcal{N}_n$，$\sum|\lambda_i|^2=\sum|A_{ij}|^2$.
+\item $A\in\mathcal{N}_n\iff$ $A$ 的特征向量都是 $A^*$ 的特征向量.
+\item $A\in\mathcal{N}_n\Rightarrow A^*$ 可表为 $A$ 的多项式.
+\item $A\in\mathcal{N}_n\iff\exists U\in\mathcal{U}_n$ 与 $A$ 可交换使 $A^*=AU$.
+\end{enumerate}
+
+\subsection*{第二部分：奇异值}
+\begin{enumerate}
+\setcounter{enumi}{7}
+\item $A\in\mathcal{H}_n$ 可在标准正交基下对角化且特征值为实数.
+\item $A\in\mathcal{H}_n^+\Rightarrow\exists! S\in\mathcal{H}_n^+$ 使 $S^2=A$.
+\item 每个矩阵 $A$ 有奇异值分解 $A=UDW$，$U,W\in\mathcal{U}_n$, $D$ 对角非负.
+\item 奇异值 $\alpha_1\ge\cdots\ge\alpha_n$ 唯一确定.
+\end{enumerate}
+
+\subsection*{第三部分：迹不等式}
+\begin{enumerate}
+\setcounter{enumi}{11}
+\item 设 $P=P^2=P^*$, $\operatorname{rank}P=k$.
+    \begin{enumerate}
+    \item $0\le P_{ii}\le 1$, $\sum P_{ii}=k$.
+    \item $\operatorname{Tr}(PD)\le\sum_{i=1}^k\lambda_i$，等号可达.
+    \item $\sum_{i=1}^k\lambda_i=\max_{U\in\mathcal{U}_n}\operatorname{Tr}(U P U^* D)$.
+    \end{enumerate}
+\item 酉矩阵的系数平方构成双随机矩阵.
+\item 对双随机矩阵 $A$ 有 $\max\sum A_{ij}\alpha_i\beta_j=\sum\alpha_i\beta_i$.
+\item $|\operatorname{Tr}(AB)|\le\sum\alpha_i\beta_i$（奇异值不等式）.
+\item $\min_{U\in\mathcal{U}_n}\|A-U^*BU\|=\sqrt{\sum(\alpha_i-\beta_i)^2}$.
+\end{enumerate}
+
+\section{数学B：欧拉变换与收敛加速}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：欧拉变换与收敛加速。$\Delta u_n=u_{n+1}-u_n$.
+\end{center}
+
+\subsection*{第一部分：完全单调序列}
+称 $(u_n)$ 完全单调，若 $\forall p,n: (-1)^p(\Delta^p u)_n>0$.
+\begin{enumerate}
+\item 设 $u_n=f(n)$，$f$ 无限可微，则 $(\Delta^p u)_n=f^{(p)}(x)$.
+\item $(\Delta^p u)_n=\sum_{k=0}^p(-1)^{p-k}\binom{p}{k}u_{n+k}$；$b_n=b^n$ 完全单调.
+\item 设 $u_n=\int_0^1 t^n\omega(t)dt$，$\omega$ 连续正.
+    \begin{enumerate}
+    \item $\sum(-1)^k u_k=\int_0^1\frac{\omega(t)}{1+t}dt$.
+    \item $(u_n)$ 完全单调.
+    \item $\sum(-1)^k u_k=\sum_{p\ge0}\frac{(-1)^p}{2^{p+1}}(\Delta^p u)_0$.
+    \end{enumerate}
+\item $\ln 2=\sum\frac{(-1)^n}{n+1}=\sum\frac{1}{(p+1)2^{p+1}}$.
+\item 若 $\mathcal{E}_n=\sum_{p=0}^n\frac{(-1)^p}{2^{p+1}}(\Delta^p u)_0$，则 $|S-\mathcal{E}_n|\le\frac{S}{2^{n+1}}$.
+\end{enumerate}
+
+\subsection*{第二部分：欧拉变换}
+\begin{enumerate}
+\setcounter{enumi}{5}
+\item $\lim_{n\to\infty}(\Delta^p u)_n=0$；$(\Delta^p u)_0$ 速降.
+\item 证明 $S=\sum_{k=0}^{\infty}(-1)^k u_k=\sum_{p=0}^{\infty}\frac{(-1)^p}{2^{p+1}}(\Delta^p u)_0$.
+\end{enumerate}
+
+\subsection*{第三部分：方法改进}
+\begin{enumerate}
+\setcounter{enumi}{8}
+\item 对多项式序列 $P_n$，$T_n=\frac{1}{P_n(-1)}\int_0^1\frac{P_n(-1)-P_n(t)}{1+t}\omega(t)dt$.
+\item 取 $P_n(x)=(1-x)^n$ 得 $|S-T_n|\le\frac{S}{2^{n+1}}$.
+\item 取 $P_n(x)=(1-2x)^n$ 得 $|S-T_n|\le\frac{S}{3^{n+1}}$.
+\item 取 $P_n(\sin^2 t)=\cos(2nt)$ 得切比雪夫多项式，$P_n(-1)=(-1)^n$.
+\end{enumerate}
+
+
+\section{数学C：有限集上的扩散}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：有限集上的扩散。
+$P$ 为对称双随机不可约矩阵，$\langle u,v\rangle=\frac{1}{N}\sum u_i v_i$，$\pi={}^t(1,\ldots,1)$.
+\end{center}
+
+\subsection*{1 能量与谱隙不等式}
+\begin{enumerate}
+\item $\pi$ 是 $P$ 的特征向量；$\lambda=1$ 是单特征值.
+\item $\mathcal{E}(u,u)=\frac{1}{2N}\sum(u_i-u_j)^2 p_{ij}=\langle u,(\mathrm{Id}-P)u\rangle$.
+    $\mu=\inf\{\mathcal{E}(v,v)/\|v\|_2^2\mid \langle\pi,v\rangle=0\}>0$.
+\item 对 $u'(t)=(P-\mathrm{Id})u(t)$，$\|u(t)-\pi\|_2^2\le\|u^0-\pi\|_2^2 e^{-2\mu t}$.
+\end{enumerate}
+
+\subsection*{2 熵与索博列夫不等式}
+$u_i\ge0$, $\langle\pi,u\rangle=1$. $\mathbf{H}(u)=\frac{1}{N}\sum u_i\ln u_i\ge0$.
+\begin{enumerate}
+\setcounter{enumi}{3}
+\item $\alpha=\inf\{\mathcal{E}(f,f)/\mathbf{L}(f)\}>0$，$\alpha\le\mu/2$.
+\item $|\frac{\sqrt{b}-\sqrt{a}}{b-a}|\le\frac{1}{4}\frac{\ln b-\ln a}{b-a}$.
+\item $\mathbf{H}(u(t))\le\mathbf{H}(u^0)e^{-4\alpha t}$.
+\item $\|u-\pi\|_{\mathrm{VT}}^2\le 2\mathbf{H}(u)$.
+\end{enumerate}
+
+\subsection*{3 超立方体 $(\mathbb{Z}/2\mathbb{Z})^d$}
+$N=2^d$，$P$：$p_{x,y}=1/d$ 若 $y-x=e_i$.
+\begin{enumerate}
+\setcounter{enumi}{8}
+\item 傅里叶变换 $\hat{u}(\xi)=\sum(-1)^{\xi\cdot x}u(x)$，反转公式 $u(y)=\frac{1}{N}\sum(-1)^{\xi\cdot y}\hat{u}(\xi)$.
+\item $P$ 对称双随机不可约.
+\item $c(\xi)=1-\frac{1}{d}\sum(-1)^{\xi_i}\ge\frac{2}{d}$，$(\widehat{\mathrm{Id}-P)v}(\xi)=c(\xi)\hat{v}(\xi)$.
+\item $\mu=2/d$.
+\item 比较庞加莱和索博列夫估计的收敛速度.
+\end{enumerate}
+
+
+\section{数学D（U）：幂零锥、分拆与相似类的拓扑}
+基域$k$为$\RR$或$\CC$。$L(V)$为$V$的自同态代数。$u^0=I_V$，$u^r$表$r$次复合。$M_n(k)$为$n\times n$方阵。$\phi_A$为$k^n$上矩阵为$A$的自同态。\\
+记$\tr(u)$为迹，$\det(u)$为行列式。$u$幂零若$\exists r>0$使$u^r=0$。
+
+设$V$为$n$维$k$-向量空间（$n>0$），$u$幂零。证明$u$的最小多项式形如$X^r$（$1\le r\le n$），且$\forall\alpha\in k,\;\alpha u$仍幂零。
+
+基域$k=\RR$。$\mathcal M=M_2(\RR)$，$\mathcal S$为迹零矩阵子空间。$\mathcal N$为幂零矩阵集。
+
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]
+\item $V$二维，$u\neq0$幂零。证明存在基$(e_1,e_2)$使$u(e_1)=0,\;u(e_2)=e_1$。
+\item $A\in\mathcal M$非零幂零。证明$A$相似于$\begin{pmatrix}0&1\\0&0\end{pmatrix}$。
+\item $\mathcal N=\{A\in\mathcal M:\tr(A)=0,\det(A)=0\}$。
+\item 求由$\mathcal N$张成的$\mathcal M$子空间。
+\item $\Phi$为$\mathcal M$自同构，$\Phi(\mathcal N)\subset\mathcal N\Rightarrow\Phi(\mathcal S)=\mathcal S$。
+\item $\iota:\RR^3\to\mathcal S,\iota(a,b,c)=\begin{pmatrix}a&b\\c&-a\end{pmatrix}$为同构。$\mathcal N$是$\iota$对锥$\mathcal C=\{a^2+bc=0\}$的像。
+\item $\mathcal C$非零点皆正则。在$P$处切平面由$\tr(\iota(P)\iota(Q))=0$定义。
+\item 设$Q$使$\iota(Q)$为非零可对角化矩阵。证明过$Q$存在两切平面$\Pi_1,\Pi_2$。$\mathcal N\cap\iota(\Pi_1\cup\Pi_2)$等于核含$\iota(Q)$某特征直线的幂零矩阵。
+\item $\RR^3\setminus\mathcal C$是三个道路连通开集之并，一片为$\iota(Q)$可对角化的点集。
+\end{enumerate}
+
+\subsection{B. 拓扑工具}
+有限维复向量空间$E$自带自然拓扑。$T\to E$的映射连续$\iff$各坐标函数连续。
+
+\begin{enumerate}[label=B.\arabic*,itemsep=3pt]
+\item $M_n(\CC)$上连续函数集对$+,\times$封闭。$A\mapsto AB$和$A\mapsto BA$连续。
+\item $A\mapsto\chi_A$（特征多项式）连续。$\det$连续。
+\item 幂零矩阵集$N\subset M_n(\CC)$为闭集。
+\item $M_{a,b}(\CC)$中秩$\ge r$的矩阵集为开集。
+\item 若$A_i\to A$，则对充分大的$i$有$\dim\ker A\ge\dim\ker A_i$。
+\end{enumerate}
+
+\subsection{C. 两个可交换的自同态}
+
+\begin{enumerate}[label=C.\arabic*,itemsep=3pt]
+\item $I_x=\{P\in\CC[X]\mid P(v)(x)=0\}$是非零理想，生成元$\mu_x\mid m_v$。$\deg\mu_x=n\iff(x,\dots,v^{(n-1)}(x))$为基。若$v$幂零，此等价于$v$矩阵为$J_n$。称$v$\textbf{正则}。
+\item 若$v$正则，与$v$可交换的自同态恰为$v$的多项式。
+\item 设$w$正则。除有限个$\epsilon$外，$v+\epsilon w$正则。
+\item 设$v$在某基下为$J_n$，$w$为分块对角$\operatorname{diag}(c_i I_{n_i})$（$c_i$两两不同）。则$v+w$正则。
+\item 若$u$幂零，存在与其可交换的正则$w$。
+\item 记$A=\langle u^iv^j\mid i,j\ge0\rangle$。$\dim A\le n$。
+\item $u,v$幂零可交换，$B=\langle u^iv^j\mid(i,j)\neq(0,0)\rangle$。$\dim B\le n-1$。
+\item $n=4$时构造$u,v$使$\dim B=3$但$B$不含正则元。
+\end{enumerate}
+
+\subsection{D. 分拆}
+分拆$\lambda=(\lambda_i)_{i\ge1}$为非增整数列，终为零。$|\lambda|=\sum\lambda_i$。Ferrers图由点$(i,j)$组成，其中$1\le j\le\lambda_i$。
+
+\begin{enumerate}[label=D.\arabic*,itemsep=3pt]
+\item $\mu_i=\#\{j\mid i\le\lambda_j\}$定义共轭分拆$\lambda'$。$|\lambda'|=|\lambda|$。
+\item 共轭是图的转置。$(\lambda')'=\lambda$。
+\item $\mu\le\lambda$若对一切$i$有$\sum_{k=1}^i\mu_k\le\sum_{k=1}^i\lambda_k$。这是分拆集合上的偏序。
+\item 若$\mu\le\lambda$且$\mu\neq\lambda$，存在$\nu$满足$\mu\le\nu\le\lambda$，除$i_0,i_1$外$\nu_i=\mu_i$，且$\nu_{i_0}=\mu_{i_0}+1,\nu_{i_1}=\mu_{i_1}-1$。
+\item $\mu\le\lambda\iff\lambda'\le\mu'$。
+\end{enumerate}
+
+\subsection{E. 相似类的拓扑}
+$N\subset M_n(\CC)$为幂零矩阵。对分拆$\lambda$，$N_\lambda$为相似于$J_\lambda$的矩阵类。$N^{\mathrm{reg}}=N_{(n)}$为单Jordan块类。
+
+\begin{enumerate}[label=E.\arabic*,itemsep=3pt]
+\item $N_\lambda$两两不交且$N=\bigcup_\lambda N_\lambda$。$\overline{N_\lambda}$为某$N_\mu$之并。
+\item 可逆对角$D$，计算$DJ_\lambda D^{-1}$。零矩阵属于$\overline{N_\lambda}$。$\overline{N^{\mathrm{reg}}}=N$且$N^{\mathrm{reg}}$是$N$中开集。
+\item 若$N_\mu\subset\overline{N_\lambda}$，则$\mu\le\lambda$。
+\item $n=2m,\lambda=(m+1,m-1),\mu=(m,m)$，则$\overline{N_\lambda}\supset N_\mu$。
+\item $\overline{N_\lambda}=\bigcup_{\mu\le\lambda}N_\mu$。
+\end{enumerate}
+
+
+\subsection{F. 线性递推序列}
+设$p$为奇素数。记$\FF_p=\ZZ/p\ZZ$。$E$为$\FF_p$上周期序列$a=(a_n)_{n\ge0}$满足递推$a_{n+2}=2a_{n+1}-a_n$。
+
+\begin{enumerate}[label=F.\arabic*,itemsep=3pt]
+\item 证明$E$为$\FF_p$-向量空间，维数为2。
+\item 计算$E$中周期序列的最小可能周期。
+\item 证明$E$中周期为$p$的序列个数为$p^2-1$。
+\end{enumerate}
+
+\subsection{G. 有限域上的2-幂零矩阵}
+记$\mathcal N_2(\FF_p)$为$\FF_p$上$2\times2$幂零矩阵集。
+
+\begin{enumerate}[label=G.\arabic*,itemsep=3pt]\setcounter{enumi}{3}
+\item 计算$\#\mathcal N_2(\FF_p)$。
+\item 证明$GL_2(\FF_p)$在$\mathcal N_2(\FF_p)\setminus\{0\}$上的作用可递。
+\item 计算幂零矩阵的Springer纤维：$\#\{B\in\mathcal N_2(\FF_p):AB=BA\}$（$A$固定非零幂零）。
+\end{enumerate}
+
+\subsection{H. $n$维Jordan形}
+对分拆$\lambda$，Jordan块$J_\lambda$定义如A.4。记$d_i=\lambda_i'$为共轭分拆的各部。
+
+\begin{enumerate}[label=H.\arabic*,itemsep=3pt]
+\item 证明$\dim\ker J_\lambda^r=\sum_{i=1}^r d_i$。
+\item 证明$\dim\ker J_\lambda^r-\dim\ker J_\lambda^{r-1}=d_r$。
+\item 若$A$幂零，$A\sim J_\lambda$，则上述维数公式成立。
+\end{enumerate}
+
+\chapter{2012 年}
+
+\section{数学A：$\mathrm{SU}(2,\mathbb{C})$ 李代数的有限维表示}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：$\mathrm{SU}(2,\mathbb{C})$ 李代数的有限维表示。
+\end{center}
+
+\subsection*{第一部分}
+$\mathcal{L}=\{A\in\mathcal{M}_2(\mathbb{C})\mid A^*+A=0,\operatorname{Tr}A=0\}$.
+\begin{enumerate}
+\item $\dim\mathcal{L}=3$，基 $E=\begin{pmatrix}i&0\\0&-i\end{pmatrix}$, $F=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$, $G=\begin{pmatrix}0&i\\i&0\end{pmatrix}$. 计算 $[E,F],[F,G],[G,E]$.
+\item $\exp(A)=\sum A^k/k!$ 收敛；$\exp(P^{-1}AP)=P^{-1}\exp(A)P$；$\det(\exp A)=e^{\operatorname{Tr}A}$.
+\end{enumerate}
+
+\subsection*{第二部分}
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item $\mathrm{SU}(2,\mathbb{C})$ 元素形如 $\begin{pmatrix}a&b\\-\overline{b}&\overline{a}\end{pmatrix}$, $|a|^2+|b|^2=1$.
+\item 每个矩阵可写成 $P^{-1}\begin{pmatrix}e^{i\theta}&0\\0&e^{-i\theta}\end{pmatrix}P$.
+\item $\exp:\mathcal{L}\to\mathrm{SU}(2,\mathbb{C})$ 是满射.
+\item 若 $G$ 是 $\mathrm{SU}(2,\mathbb{C})$ 的正规子群且含非平凡元素，则 $G=\mathrm{SU}(2,\mathbb{C})$.
+\end{enumerate}
+
+\subsection*{第三部分}
+设 $e,f,g$ 满足 $ef-fe=-2g$, $fg-gf=-2e$, $ge-eg=-2f$.
+\begin{enumerate}
+\setcounter{enumi}{9}
+\item 令 $w=f-ig$, $z=f+ig$，计算 $[e,z],[e,w],[z,w]$.
+\item 存在 $v_0$ 使 $e(v_0)=\lambda_0 v_0$, $z(v_0)=0$.
+\item $v_k=w^k(v_0)$，存在 $n$ 使 $v_{n+1}=0$ 且 $v_0,\ldots,v_n$ 线性无关.
+\item 在基 $v_0,\ldots,v_n$ 下 $e,z,w$ 的矩阵表示.
+\end{enumerate}
+
+\section{数学B：幂级数在收敛圆上的聚点}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：幂级数在收敛圆上的聚点。
+\end{center}
+
+\subsection*{第一部分：切萨罗意义下的收敛}
+称 $(a_n)$ 为 $C$-收敛，若 $m_n=\frac{a_0+\cdots+a_n}{n+1}$ 收敛.
+\begin{enumerate}
+\item 收敛序列必 $C$-收敛；$a_n=(-1)^n$ 是反例.
+\item $a_n=(-1)^n n^\alpha$ 对 $\alpha\in]0,1[$ $C$-收敛.
+\item 若 $\sum c_n z_0^n$ 是 $C$-收敛的，则 $|z_0|\le R$.
+\item 对 $c_n=1$，确定 $\mathcal{F}$ 和 $\sigma(z)$.
+\item 对 $c_n=\alpha+\beta(-1)^n$ 和 $c_n=1+\alpha e^{in\lambda}$ 同样操作.
+\end{enumerate}
+
+\subsection*{第二部分：克罗内克定理}
+\begin{enumerate}
+\setcounter{enumi}{5}
+\item $M(f)=\lim_{x\to\infty}\frac{1}{2x}\int_{-x}^x f(t)dt$ 是 $E$ 上的连续线性形式.
+\item 核 $K_N(t)=\frac{1}{N+1}\left(\frac{\sin\frac{N+1}{2}t}{\sin\frac{t}{2}}\right)^2$.
+\item 设 $f(x)=r_0+\sum a_j e^{i\lambda_j x}$，$\lambda_j,\pi$ 在 $\mathbb{Q}$ 上线性无关，则 $\|f\|_\infty=\sum r_j$.
+\item 克罗内克定理：存在 $N_m\to+\infty$ 使 $e^{i\lambda_j N_m}\to e^{i\alpha_j}$.
+\end{enumerate}
+
+\subsection*{第三部分：聚点}
+$\mathcal{L}(z_0)$ 为部分和序列的聚点集.
+\begin{enumerate}
+\setcounter{enumi}{12}
+\item 对 $c_n=1$，$x/\pi\in\mathbb{Q}$ 时确定 $\mathcal{L}(e^{ix})$；$x/\pi\notin\mathbb{Q}$ 时 $\mathcal{L}(e^{ix})$ 是以 $\sigma(e^{ix})$ 为中心的圆.
+\item 对 $c_n=\alpha+\beta(-1)^n$ 和 $x/\pi\notin\mathbb{Q}$，$\mathcal{L}(e^{ix})$ 是两个圆的并集.
+\end{enumerate}
+
+
+\section{数学C：皮索数（Pisot 数）}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：皮索数（Pisot 数）.
+\end{center}
+
+\subsection*{第1部分}
+$\theta$ 为代数数，$\Pi_\theta\in\mathbb{Z}[X]$ 为其极小多项式. 称 $\theta$ 为皮索数，若 $|\theta|\ge1$ 且其共轭模 $<1$.
+\begin{enumerate}
+\item $\mathcal{P}\subset\mathbb{R}$. 若 $\theta\in\mathcal{P}$，则 $\sum\sin^2(\pi\theta^n)$ 收敛.
+\end{enumerate}
+
+\subsection*{第2部分}
+$f(z)=\sum c_n z^n$ 为幂级数.
+\begin{enumerate}
+\setcounter{enumi}{1}
+\item $f$ 有理分式 $\iff$ 系数满足线性递推.
+\item 若 $c_n\in\mathbb{Z}$ 且 $f$ 有理，则 $Q(0)=\pm1$.
+\end{enumerate}
+
+\subsection*{第3部分}
+设 $\theta>1$, $\lambda>0$ 使 $\sum\sin^2(\lambda\pi\theta^n)$ 收敛.
+\begin{enumerate}
+\setcounter{enumi}{4}
+\item 令 $\lambda\theta^n=a_n+\varepsilon_n$, $a_n\in\mathbb{Z}$, $\varepsilon_n\in[-\frac12,\frac12[$.
+\item $\Delta_n\to0$，从而 $(a_n)$ 满足线性递推.
+\item $\sum a_n z^n = P(z)/Q(z)$, $Q(0)=1$.
+\item $\theta^{-1}$ 是 $Q$ 在闭单位圆盘中的唯一零点.
+\item $\theta$ 是皮索数.
+\end{enumerate}
+
+\subsection*{第4部分}
+$\Gamma(u)=\lim_{n\to\infty}\prod_{k=0}^n\cos(u\theta^{-k})$.
+\begin{enumerate}
+\setcounter{enumi}{9}
+\item $\Gamma$ 定义良好. 对 $\theta=2$，$\Gamma(u)=\frac{\sin(2u)}{2u}$.
+\item 若 $\Gamma(u)\not\to0$ 当 $u\to\infty$，则 $\theta$ 是皮索数.
+\item 若 $\theta$ 是皮索数且 $\theta\ne2$，则 $\Gamma(u)\not\to0$.
+\end{enumerate}
+
+\section{数学D（U）：不变量理论与算子Ω}
+\(\NN\)自然数，\(\ZZ\)整数，\(\CC\)复数。\(\binom nk=\frac{n!}{k!(n-k)!}\)。\(M_n(\CC)\)为矩阵代数，\(\GL_n(\CC)\)为一般线性群，\(\SL_n(\CC)\)为行列式1子群。\(\CC[X_1,\dots,X_n]\)为多项式函数代数。\(X^\alpha=X_1^{\alpha_1}\cdots X_n^{\alpha_n}\)。\(\CC[X_1,\dots,X_n]_k\)为\(k\)次齐次多项式空间。
+
+设\(n\ge1\)。
+\begin{enumerate}[label=(\arabic*),itemsep=2pt]
+\item \(\CC[X_1,\dots,X_n]_0\)由常值函数组成。
+\item 每个\(\CC[X_1,\dots,X_n]_k\)有限维，计算其维数。
+\item \(\CC[X_1,\dots,X_n]=\bigoplus_{k\ge0}\CC[X_1,\dots,X_n]_k\)。
+\item 设\(u:\CC^m\to\CC^n\)线性。
+\begin{enumerate}[label=\alph*.,itemsep=1pt]
+\item \(f\circ u\in\CC[X_1,\dots,X_m]\)。
+\item \(f\mapsto f\circ u\)是线性映射，为同构\(\iff\)\(u\)为同构。
+\end{enumerate}
+\end{enumerate}
+
+\(\mathcal Y\)为\(2\times2\)复对称矩阵空间。\(\Phi:\mathcal Y\to\CC\)为\textbf{多项式函数}若\((a,b,c)\mapsto\Phi\begin{pmatrix}a&b\\b&c\end{pmatrix}\)是\(\CC^3\)上多项式。
+
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]
+\item 设\(M\in\mathcal Y\)可逆。
+\begin{enumerate}[label=\alph*.,itemsep=1pt]
+\item 求\(A\in\GL_2(\CC)\)使\({}^t\!AMA\)为对角阵的集合。
+\item 同上，\(A\in\SL_2(\CC)\)。
+\end{enumerate}
+\item \(\Phi^A(M)=\Phi({}^t\!AMA)\)仍是\(\CC^3\)上多项式函数。
+\item \(x\mapsto\Phi\begin{pmatrix}x&0\\0&1\end{pmatrix}\)是\(\CC\)上多项式函数。
+\item \(f\circ\det\)是\(\mathcal Y\)上多项式函数，\(\forall A\in\SL_2(\CC),\Phi^A=\Phi\)。
+\item \(\mathcal Y\)上多项式函数连续。
+\item 若\(\forall A\in\SL_2(\CC),\Phi^A=\Phi\)，则存在唯一\(f\in\CC[t]\)使\(\Phi=f\circ\det\)。
+\end{enumerate}
+
+定义\(\alpha\prec\beta\)当\(\alpha\neq\beta\)且\(\beta-\alpha\)第一个非零系数为正。
+
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]
+\item \(\prec\)是\(\NN^n\)上全序。
+\item \(\NN^n\)非空有限子集有最大元。
+\item \(\alpha\preceq\beta\iff\alpha+\gamma\preceq\beta+\gamma\)。
+\item \(\deg(f)\)为系数非零且关于\(\prec\)最大的指数。\(\deg(fg)=\deg(f)+\deg(g)\)。
+\item 存在\(q_1,\dots,q_k,r\)使\(f=\sum b_iq_i+r\)且\(r\)中单项式\(\alpha\)满足某\(\alpha-\deg(b_i)\)坐标负。
+\item 对\(\Lambda\subset\NN^n\)，\(I(\Lambda)\)为由\(X^\alpha(\alpha\in\Lambda)\)生成的理想。
+\begin{enumerate}[label=\alph*.,itemsep=1pt]
+\item \(X^\beta\in I(\Lambda)\iff\exists\alpha\in\Lambda:\beta-\alpha\in\NN^n\)。
+\item \(f\in I(\Lambda)\iff f\)所有单项式属于\(I(\Lambda)\)。
+\item 存在有限\(\Lambda_0\subset\Lambda\)使\(I(\Lambda_0)=I(\Lambda)\)。
+\end{enumerate}
+\item 存在有限子集\(F\subset I\)生成\(I\)。
+\item 若\(I\)由\((f_k)_{k\ge0}\)生成，则存在\(r\ge0\)使\(I\)由\(f_0,\dots,f_r\)生成。
+\end{enumerate}
+
+\(B_m=\CC[U,V]_m\)，基\(e_i=\binom mi U^{m-i}V^i\)（\(i=0,\dots,m\)）。\(\mathcal E_m=\CC[X_0,\dots,X_m]\)为\(B_m\)上多项式函数代数。\(f^A(u,v)=f(au+bv,cu+dv)\)。
+
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]
+\item 设\(A\in M_2(\CC)\)。
+\begin{enumerate}[label=\alph*.,itemsep=1pt]
+\item \(f\mapsto f^A\)是\(B_m\)线性自同态。
+\item \(\Phi^A(f)=\Phi(f^A)\)定义\(\mathcal E_m\)上线性自同态。
+\end{enumerate}
+\item \(\Phi\mapsto\Phi^A\)保持各齐次子空间\(\mathcal E_{m,k}\)。
+\item \(\mathcal E_{m,k,p}\)由\(X^\nu\)生成（\(\sum\nu_i=k,\sum i\nu_i=p\)）。\(\mathcal E_{m,k}=\bigoplus_p\mathcal E_{m,k,p}\)。
+\item 定义\(D(\Phi)=\sum_{i=1}^m iX_{i-1}D_i(\Phi)\)，\(D'(\Phi)=\sum_{i=0}^{m-1}(m-i)X_{i+1}D_i(\Phi)\)。
+\begin{enumerate}[label=\alph*.,itemsep=1pt]
+\item \(D:\mathcal E_{m,k,p+1}\to\mathcal E_{m,k,p}\)，\(D':\mathcal E_{m,k,p}\to\mathcal E_{m,k,p+1}\)。
+\item \((DD'-D'D)(\Phi)=(mk-2p)\Phi\)。
+\item \((D^rD'-D'D^r)(\Phi)=r(mk-2p+r-1)D^{r-1}(\Phi)\)；对偶公式。
+\item 若\(mk-2p=0\)，\(D(\Phi)=0\iff D'(\Phi)=0\)。
+\end{enumerate}
+\item 设\(A\)为对角阵\(\operatorname{diag}(\lambda,\lambda^{-1})\)。
+\begin{enumerate}[label=\alph*.,itemsep=1pt]
+\item \(\Phi^A=\Phi\iff mk\)偶且\(\Phi\in\mathcal E_{m,k,mk/2}\)。
+\item \(A=\begin{pmatrix}1&u\\0&1\end{pmatrix}\)：\(\Phi^A=\Phi\iff D(\Phi)=0\)。
+\item \(A=\begin{pmatrix}1&0\\v&1\end{pmatrix}\)：\(\Phi^A=\Phi\iff D'(\Phi)=0\)。
+\end{enumerate}
+\item \(\mathcal F_m=\{\Phi\mid\forall A\in\SL_2(\CC),\Phi^A=\Phi\}\)。
+\begin{enumerate}[label=\alph*.,itemsep=1pt]
+\item \(\mathcal F_m\)既是子环又是子空间。
+\item \(\mathcal F_m=\bigoplus_k(\mathcal F_m\cap\mathcal E_{m,k})\)。
+\end{enumerate}
+\item 若\(\mathcal F_{m,k}\neq\{0\}\)：
+\begin{enumerate}[label=\alph*.,itemsep=1pt]
+\item \(mk\)偶且\(\mathcal F_{m,k}\subset\mathcal E_{m,k,mk/2}\)。
+\item \(\forall\Phi\in\mathcal F_{m,k},\forall A\in\GL_2(\CC),\Phi^A=\det(A)^{mk/2}\Phi\)。
+\end{enumerate}
+\end{enumerate}
+
+\(P\)为\(M_2(\CC)\)上多项式函数代数。\(\Omega=D_a D_d-D_b D_c\)。
+
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]
+\item \(G\in P,B\in\GL_2(\CC)\)。\(F(A)=G(AB)\in P\)，\(\Omega(F)(A)=\Omega(G)(AB)\det(B)\)。
+\item \(G_f(A)=\Phi(f^A)\det(A)^r\)。
+\begin{enumerate}[label=\alph*.,itemsep=1pt]
+\item \(G_f\in P\)。
+\item 存在\(q\ge r\)使\(\Omega^q(G_f)\)为常数。
+\item \(\Theta(f)=\Omega^q(G_f)\in\mathcal E_m\)，\(\Theta(f^A)=\Theta(f)\det(A)^{q-r}\)。
+\end{enumerate}
+\item \(G(A)=\det(A)^q\)时计算\(\Omega^q(G)\)。
+\item 存在\(\Phi\in\mathcal E_m\)和\(0\le r\le q\)使\(\Omega^q(G_f)\)为常数且等于\(\Psi(f)\)。
+\item 设\(\Psi=\sum\Phi_i\Psi_i\)，存在\(\Pi_i\in\mathcal E_m\)使\(\Psi=\sum\Pi_i\Psi_i\)。
+\item 存在\(\Psi_1,\dots,\Psi_r\in\mathcal E_m\)，使任意\(\Psi\in\mathcal E_m\)可表为\(\Psi=f(\Psi_1,\dots,\Psi_r)\)。
+\end{enumerate}
+
+\chapter{2013 年}
+
+\section{数学A：无限维自同态代数}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：无限维向量空间中自同态代数的研究.
+\end{center}
+
+记$\mathbb{C}^{\mathbb{Z}}$为$\mathbb{Z}\to\mathbb{C}$的函数空间，$V=\{f\in\mathbb{C}^{\mathbb{Z}}\mid\operatorname{Supp}(f)\text{有限}\}$. $(E(f))(k)=f(k+1)$.
+
+\subsection*{I 有限支撑函数上的算子}
+\begin{enumerate}
+\item $V$是$\mathbb{C}^{\mathbb{Z}}$的子空间.
+\item $E\in\mathcal{L}(\mathbb{C}^{\mathbb{Z}})$，$V$在$E$下稳定；$E\in\mathrm{GL}(V)$.
+\item 定义$v_i(k)=\delta_{ik}$，则$(v_i)_{i\in\mathbb{Z}}$是$V$的基；$E(v_i)=v_{i-1}$.
+\end{enumerate}
+设$\lambda,\mu\in\mathbb{C}^{\mathbb{Z}}$，定义$H(v_i)=\lambda(i)v_i$, $F(v_i)=\mu(i)v_{i+1}$.
+\begin{enumerate}
+\setcounter{enumi}{3}
+\item $H\circ E=E\circ H+2E\iff\lambda(i)=\lambda(0)-2i$.
+\item $E\circ F=F\circ E+H\iff\mu(i)=\mu(0)+i(\lambda(0)-1)-i^2$.
+\item 对$f\in V$，$(H^n(f))$张成有限维空间；非零$H$-稳定子空间至少含一个$v_i$.
+\end{enumerate}
+设$\lambda(0)=0,\mu(0)=1$.
+\begin{enumerate}
+\setcounter{enumi}{6}
+\item $F\in\mathrm{GL}(V)$；$E,F$不是有限阶的；$\ker H$维数1；$H^r\neq\mathrm{Id}_V$.
+\item $\mathbb{C}[E]\cong\mathbb{C}[X]$, $\mathbb{C}[F]\cong\mathbb{C}[X]$, $\mathbb{C}[H]\cong\mathbb{C}[X]$.
+\end{enumerate}
+
+\subsection*{II 插曲}
+取奇数$\ell\ge3$，$q$本原$\ell$次单位根. $W_\ell=\bigoplus_{0\le i<\ell}\mathbb{C} v_i$, $a\in\mathbb{C}^*$.
+\begin{enumerate}
+\setcounter{enumi}{8}
+\item $G_a$为循环移位矩阵，$G_a^\ell=aI$，可对角化.若$b^\ell=a$，则特征向量为$\sum_{k=0}^{\ell-1}(bq^k)^{-i}v_i$.
+\item $P_a(v_i)=a^p v_r$（$i=p\ell+r$）是投影，$\operatorname{Im}P_a=W_\ell$.
+\end{enumerate}
+
+\subsection*{III 量子算子}
+\begin{enumerate}
+\setcounter{enumi}{11}
+\item $H\circ E=q^2E\circ H\iff\lambda(i)=\lambda(0)q^{-2i}$.
+\item 若$\lambda(0)\neq0$，则$H\in\mathrm{GL}(V)$.
+\item $E\circ F=F\circ E+H-H^{-1}\iff\mu(i)=\mu(i-1)+\lambda(0)q^{-2i}-\lambda(0)^{-1}q^{2i}$.
+\item $\lambda,\mu$周期为$\ell$；$\lambda$的周期恰为$\ell$.
+\item $C=(q-q^{-1})EF+q^{-1}H+qH^{-1}$是位似变换，比值$R(\lambda(0),\mu(0),q)$.
+\end{enumerate}
+对固定$q,\lambda(0)$，$\mu(0)\mapsto R$是$\mathbb{C}\to\mathbb{C}$双射；固定$q,\mu(0)$时$\lambda(0)\mapsto R$是满射非单射.
+
+\subsection*{IV 模量子算子}
+$\phi$与$P_a$兼容若$P_a\circ\phi\circ P_a=P_a\circ\phi$. $U_q$为兼容算子代数. $E,F\in U_q$.
+\begin{enumerate}
+\setcounter{enumi}{19}
+\item 存在唯一代数同态$\Psi_a:U_q\to\mathcal{L}(W_\ell)$使$\Psi_a(\phi)\circ P_a=P_a\circ\phi$.
+\item $\Psi_a(E)$特征向量由$q$和$a$决定. $\mathbb{C}[\Psi_a(E)]$维数为$\ell$.
+\item 若$W$在$\Psi_a(H)$下稳定则至少含一个$v_i$；若还在$\Psi_a(E)$下稳定则$W=W_\ell$或$\{0\}$.
+\end{enumerate}
+
+\section{数学B：逐点Hölder指数}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：连续函数的逐点Hölder指数.
+\end{center}
+
+$\mathcal{C}$为$[0,1]$上连续函数空间，$\|f\|_\infty=\sup|f|$.
+$\Gamma^s(x_0)=\{f\in\mathcal{C}\mid\sup_{x\ne x_0}\frac{|f(x)-f(x_0)|}{|x-x_0|^s}<\infty\}$.
+$\alpha_f(x_0)=\sup\{s\in[0,1]\mid f\in\Gamma^s(x_0)\}$.
+
+\subsection*{第一部分}
+\begin{enumerate}
+\item $\Gamma^{s_2}(x_0)\subset\Gamma^{s_1}(x_0)$对$s_2\ge s_1$；$\Gamma^0(x_0)=\mathcal{C}$.
+\item 可微函数$f\in\Gamma^s(x_0)$对所有$s\in[0,1[$.
+\item 存在$f$在$x_0$不可微但$\forall s<1$, $f\in\Gamma^s(x_0)$.
+\item $\alpha_p(1/2)=1/2$对$p(x)=\sqrt{|1-4x^2|}$.
+\item $\omega_f(h)=\sup\{|f(x)-f(y)|:|x-y|\le h\}$单调递增连续.
+\item 若$\omega_f(h)/h^s$有界则$f\in\Gamma^s(x_0)$.
+\end{enumerate}
+
+\subsection*{第二部分}
+Schauder系统$\theta_{j,k}$：$j\ge0$, $0\le k<2^j$上的三角形函数.
+$$c_{j,k}(f)=f((k+1/2)2^{-j})-\frac12[f(k2^{-j})+f((k+1)2^{-j})].$$
+\begin{enumerate}
+\setcounter{enumi}{5}
+\item $\lim_{j\to\infty}\max_k|c_{j,k}(f)|=0$.
+\item 若$(a_{j,k})$满足$\sum\max_k|a_{j,k}|$收敛，则$f^a=\sum a_{j,k}\theta_{j,k}\in\mathcal{C}_0$.
+\item $f\in\mathcal{C}^1\Rightarrow|c_{j,k}(f)|\le M2^{-j}$；$f\in\mathcal{C}^2\Rightarrow|c_{j,k}(f)|\le M'4^{-j}$.
+\item $S_n f$在$[\ell2^{-n-1},(\ell+1)2^{-n-1}]$上仿射，且插值$f$于$2^{-n-1}$点.
+\item $\lim_{n\to\infty}\|f-S_n f\|_\infty=0$；$S_n$是范数1的投影.
+\item $f\in\Gamma^s(x_0)\cap\mathcal{C}_0\Rightarrow|c_{j,k}(f)|\le c_1(2^{-j}+|k2^{-j}-x_0|)^s$.
+\end{enumerate}
+
+\subsection*{第三部分}
+逆命题：若$|c_{j,k}(f)|\le c_1(2^{-j}+|k2^{-j}-x_0|)^s$，则$\alpha_f(x_0)\ge s$.
+证明利用$n_0$使$2^{-n_0-1}<|x-x_0|\le2^{-n_0}$，分$j\le n_0$和$j>n_0$估计.
+
+\section{数学C：函数方程}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：函数方程与非线性和积方程.
+\end{center}
+
+$\mathcal{F}=\{f:\mathbb{R}\to\mathbb{R}_+\mid\forall x,y,\theta,\ f(x\cos\theta-y\sin\theta)f(x\sin\theta+y\cos\theta)=f(x)f(y)\}$.
+
+\subsection*{I}
+$f\in\mathcal{F}\cap\mathcal{C}^1$:
+\begin{enumerate}
+\item $f(x)f(y)=f(\sqrt{x^2+y^2})f(0)$.
+\item $f'(x)=\alpha x f(x)$，故$f(x)=Ce^{\alpha x^2/2}$.
+\end{enumerate}
+
+\subsection*{II}
+$f\in\mathcal{F}\cap\mathcal{C}$:
+\begin{enumerate}
+\item 若$f(0)=0$则$f\equiv0$.
+\item 若$f(0)\neq0$则$f(x)\neq0$恒成立. $r(x)=\ln f(\sqrt{x})$满足$r(x+y)=r(x)+r(y)$.
+\item $\mathcal{F}\cap\mathcal{C}(\mathbb{R},\mathbb{R}_+)=\{0, Ce^{\alpha x^2}\}$.
+\end{enumerate}
+
+\subsection*{III}
+Gronwall型不等式:
+\begin{enumerate}
+\item $C_{n+1}(t)\le A+K\int_0^t C_n(s)^2ds\Rightarrow$在$[0,1/(4AK)]$上$C_n(t)\le2A$.
+\item $\phi(t)\le B+D\int_0^t\phi(s)ds\Rightarrow\phi(t)\le Be^{Dt}$.
+\item $J_n(t)\le K_1\int_0^t[J_n+J_{n-1}]ds\Rightarrow J_n(t)\le A_1\frac{[K_1T_1e^{K_1T_1}]^n}{n!}$.
+\end{enumerate}
+
+\subsection*{IV}
+构造逼近序列$(f_n)$满足非线性抛物型积分方程:
+$$\partial_t f_{n+1}=\iint[f_n(x\cos\theta-y\sin\theta)f_n(x\sin\theta+y\cos\theta)-f_{n+1}(t,x)f_n(t,y)]dyd\theta,$$
+$f_{n+1}(0,x)=f_{in}(x)$. 在$[0,T]\times\mathbb{R}$上一致收敛到$f$.
+
+\subsection*{V}
+极限函数$f$满足$\partial_t\int f\phi$的恒等式，$\int f(t,x)dx$守恒，$f(t,x)\ge f_{in}(x)e^{-2\pi t\int f_{in}}$，熵$\frac{d}{dt}\int f\ln f\le0$，熵平稳时$f(t,x)=C_1 e^{-C_2 x^2}$（高斯型）.
+
+\section{数学D（U）：双曲多项式}
+设\(K=\RR\)或\(\CC\)。\(\Pol(K^n)\)为\(K\)上多项式代数，\(\Hom_d(K^n)\)为\(d\)次齐次多项式空间。\([j,k]=\{i\in\ZZ:j\le i\le k\}\)。
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]
+\item 若\(P\in\Hom_d(\RR^n),v\in\RR^n\)，用\(P(v)\)表示\(\sum_j v_j\frac{\partial P}{\partial x_j}(v)\)。
+\end{enumerate}
+
+\(p\in\Hom_d(V)\)在方向\(a\neq0\)上\textbf{双曲}：\(p(a)\neq0\)且\(\forall x\)，\(t\mapsto p(ta-x)\)所有根为实数。记\(\lambda_1(x,a)\le\cdots\le\lambda_d(x,a)\)。
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]\setcounter{enumi}{1}
+\item 恰有\(d\)个实根。\quad 3. 用\(p(a),\lambda_i\)表示\(p(x)\)及\(\lambda_i(sx,a),\lambda_i(x+sa,a)\)。
+\end{enumerate}
+
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]\setcounter{enumi}{3}
+\item \(\det(S)\)是\(\Sym_m(\RR)\)上多项式，在单位矩阵方向双曲。
+\item \(q(x)=\sum_{j=1}^k x_j^2-\sum_{j=k+1}^n x_j^2\)在什么方向双曲？
+\item \(a\cdot\nabla p\)保持双曲。\quad 7. \(\Sigma_d(x)\)在\((1,\dots,1)\)方向双曲。
+\end{enumerate}
+
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]\setcounter{enumi}{7}
+\item 列紧性\(\Rightarrow F\)在\(\bar x\)连续。\quad 9. \(\Lambda=(\lambda_1,\dots,\lambda_d)\)连续。
+\end{enumerate}
+
+\(C(p,a)=\{x:\lambda_1(x,a)>0\}\)。\quad 10. \(C(p,a)\)关于\(a\)星形。
+设\(p\)严格双曲（根互异）。
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]\setcounter{enumi}{10}
+\item \(\varphi_j(t)=\lambda_j(tb+x,a)\)满射。\quad 12. \(p\)在方向\(b\)双曲。
+\item \(\varphi_j\)严格递增。\quad 14. \(\lambda_1\)凹，\(C(p,a)\)凸锥。
+\item \(\lambda_1(x,b)>0\)。\quad 16. \(C(p,b)=C(p,a)\)。
+\end{enumerate}
+
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]\setcounter{enumi}{16}
+\item 设\(R(x,y)\in\Pol(\CC^2),R(0,0)=0\)。
+\begin{enumerate}[label=\alph*.,itemsep=1pt]
+\item 存在互素\(\alpha,\beta\)，分解\(R=R_0+R_1\)，\(R_0(x,y)=x^m Q_0(y^\alpha/x^\beta)\)，\(Q_0(0)\neq0\)。
+\item \(\tilde R(zu^\alpha,u^\beta)=u^{\alpha m}(\tilde R(z)+uS(z,u))\)，\(\tilde R\)有非零根\(\omega\)。
+\item 若\(\omega\notin\RR\)，\(\exists z\notin\RR\)使\(R=0\)。
+\end{enumerate}
+\item \(y\)实\(\Rightarrow\)根全实\(\Rightarrow\beta\le2\Rightarrow\beta=1\)，\(r\ge m\)。
+\item 若\(b\in C(p,a)\)，则\(p\)在各方向\(b\)上双曲。
+\end{enumerate}
+
+对称\(d\)-线性形式\(M:V^d\to\RR\)，\(p(x)=M(x,\dots,x)\)。设\(p\)在方向\(a\)双曲。
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]\setcounter{enumi}{19}
+\item \(b\in C(p,a)\)。
+\begin{enumerate}[label=\alph*.,itemsep=1pt]
+\item \(dM(x,b,\dots,b)=p(b)\sum\lambda_i(x,b)\)。
+\item \(M(a,b,\dots,b)\ge p(a)^{1/d}p(b)^{(d-1)/d}\)。
+\end{enumerate}
+\item \(x\mapsto M(a,x,\dots,x)\)为\(V\)上在方向\(a\)的双曲多项式。
+\item \(\forall x_1,\dots,x_d\in C(p,a)\)，\(M(x_1,\dots,x_d)\ge \prod p(x_j)^{1/d}\)。
+\item 应用：\(\alpha\beta-B(u,v)\ge\sqrt{(\alpha^2-q(u))(\beta^2-q(v))}\)；\(\per(A)\ge d!(\prod a_{ij})^{1/d}\)。
+\end{enumerate}
+
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]\setcounter{enumi}{23}
+\item 证明\(p(x+y)\ge(p(x)^{1/d}+p(y)^{1/d})^d\)，故\(p^{1/d}\)在\(C(p,a)\)上凹。
+\item 正定对称矩阵锥上\((\det S)^{1/d}\)凹。
+\end{enumerate}
+
+设\(p\)严格双曲，\(\lambda_r(x)=\lambda_r(x,a)\)。设\(j\le i,k+1=i+j\)且\(\exists x,y:\lambda_k(x+y)<\lambda_i(x)+\lambda_j(y)\)。
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]\setcounter{enumi}{25}
+\item \(k\ge2\)。\quad 27. \(\exists u,v\)使\(\lambda_k(u+v)<\lambda_i(u)\)且\(\lambda_r(v)\)正负分段。
+\item \(\varphi_r(t)=\lambda_r(u+tv)\)，分析方程\(\varphi_r(t)=\lambda_*\)的解数。
+\item 推出多项式\(p(\lambda_*a-u-tv)\)的根数\(D=d+2\)。
+\item 从而对\(\ell\ge i+j-1\)有\(\lambda_\ell(x+y)\ge\lambda_i(x)+\lambda_j(y)\)。
+\item 非严格时不等式仍成立。
+\end{enumerate}
+
+\chapter{2014 年}
+
+\section{数学A：二次型与正交群}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：特征零域上的二次型及其等距群.
+\end{center}
+
+$K$特征零，$q:V\to K$二次型，$\overline{q}(x,y)=\frac12(q(x+y)-q(x)-q(y))$.
+$\mathcal{Q}(V)$非退化二次型集，$O(q)=\{f\in\mathrm{GL}(V)\mid q\circ f=q\}$.
+
+\subsection*{预备}
+\begin{enumerate}
+\item $\langle a_1,\dots,a_n\rangle(x)=\sum a_i x_i^2$是$K^n$上二次型.
+\item $q\mapsto\overline{q}$是二次型到对称双线性型的双射.
+\item $q$非退化$\iff\det\Phi_B(\overline{q})\neq0$.
+\item $\{x\}^\perp=\ker\varphi_\omega$维数$n-1$；它是$Kx$的补$\iff q(x)\neq0$.
+\item $O(q)\le\mathrm{GL}(V)$，等距群同构.
+\end{enumerate}
+
+\subsection*{第一部分：正交基}
+\begin{enumerate}
+\setcounter{enumi}{5}
+\item 各向同性时$q$等距于$h(x_1,x_2)=x_1x_2$；各向同性$\Rightarrow q$满射.
+\item 正交基存在，从而$q\cong\langle a_1,\dots,a_n\rangle$.
+\end{enumerate}
+
+\subsection*{第二部分：$K=\mathbb{R}$}
+\begin{enumerate}
+\setcounter{enumi}{7}
+\item Sylvester惯性律$q\cong Q_{r,s}=\sum_1^r x_i^2-\sum_{r+1}^n x_i^2$.
+\item $M\in O_{r,s}\iff{}^tM I_{r,s}M=I_{r,s}$，$\det M=\pm1$.
+\item $O_{r,s}\subset\mathrm{GL}_n(\mathbb{R})$闭.
+\item $K_{r,s}=O_{r,s}\cap O(n)$紧致，$\cong O(r)\times O(s)$.
+\item $\mathrm{SO}(2)$道路连通.
+\item $\mathrm{SO}_{2,1}^+$由双曲旋转生成，$\mathrm{SO}_{2,1}$道路连通.
+\item $O_{2,1}$是四个道路连通分支的并集.
+\item $\psi:O_{2,1}\to\mathbb{Z}/2\mathbb{Z}\times\mathbb{Z}/2\mathbb{Z}$满同态，核$\mathrm{SO}_{2,1}^+$.
+\end{enumerate}
+
+\subsection*{第三部分：Witt理论}
+\begin{enumerate}
+\setcounter{enumi}{16}
+\item 正交和$(q\perp q')(x,x')=q(x)+q'(x')$.
+\item 反射$s_x(y)=y-2\frac{\overline{q}(x,y)}{q(x)}x\in O(q)$.
+\item 若$q(v)=q(w)\neq0$，存在$h\in O(q)$使$h(v)=w$.
+\item Witt消去：$q_1\perp q_3\cong q_2\perp q_3\Rightarrow q_1\cong q_2$.
+\item Witt分解：$q\cong q_{an}\perp m\cdot h$，$q_{an}$各向异性唯一.
+\end{enumerate}
+
+\section{数学B：矩阵指数与Carnot路径}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：矩阵指数与Carnot路径.
+\end{center}
+
+$M_{p,q,r}=\begin{pmatrix}0&p&r\\0&0&q\\0&0&0\end{pmatrix}$, $\mathbf{L}=\{M_{p,q,r}\}$.
+
+\subsection*{第一部分}
+\begin{enumerate}
+\item $\exp(M_{p,q,r})=I_3+M_{p,q,r}+\frac12M_{p,q,r}^2$.
+\item $M*N=M+N+\frac12[M,N]$给出$\mathbf{L}$上群结构.
+\item $\exp(M)\exp(N)=\exp(M*N)$.
+\item $\exp([M,N])=\exp(M)\exp(N)\exp(-M)\exp(-N)$.
+\item $H=\{I_3+M:M\in\mathbf{L}\}\le\mathrm{SL}_3(\mathbb{R})$，$\exp:(\mathbf{L},*)\to(H,\times)$群同构.
+\end{enumerate}
+
+\subsection*{第二部分}
+若$A,B$与$[A,B]$可交换，则$\exp(A)\exp(B)=\exp(A+B+\frac12[A,B])$.
+\begin{enumerate}
+\setcounter{enumi}{7}
+\item $(I_d+D_n/n)^n\to\exp(D)$当$D_n\to D$.
+\item $\exp(A+B)=\lim_{n\to\infty}(\exp(A/n)\exp(B/n))^n$.
+\end{enumerate}
+
+\subsection*{第三部分}
+Carnot路径$\gamma'=u\gamma M_{1,0,0}+v\gamma M_{0,1,0}$, $\gamma(0)=I_3$.
+\begin{enumerate}
+\setcounter{enumi}{10}
+\item $\gamma(t)=\exp(M_{p(t),q(t),r(t)})$，$p,q,r$由$u,v$积分得.
+\item 取$u=\sin(\theta-\varphi t)$, $v=\cos(\theta-\varphi t)$得Carnot球$B(1)$.
+\item $B(1)$由$f(s)=2(1-\cos s)/s^2$, $g(s)=(s-\sin s)/2s^2$刻画.
+\item $(p,q,r)\in B(1)$时$c_1^{-1}\le p^2+q^2+|r|\le c_1$.
+\item 对任意$A\in H$存在Carnot路径连接$I_3$到$A$，时间$T(\exp M_{p,q,r})\sim\sqrt{p^2+q^2+|r|}$.
+\end{enumerate}
+
+\section{数学C：Minkowski最小值}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：Minkowski最小值.
+\end{center}
+
+$M\in\mathcal{S}_2^{++}$, $\lambda_1(M)=\inf\{\|u\|_M:u\in\mathbb{Z}^2\setminus\{0\}\}$,
+$\lambda_2(M)=\inf\{\|v\|_M:u,v\in\mathbb{Z}^2,\operatorname{Det}(u,v)\ne0,\|u\|_M\le\|v\|_M\}$.
+
+\subsection*{A 预备}
+\begin{enumerate}
+\item $\mu_1(M)\|u\|\le\|u\|_M\le\mu_2(M)\|u\|$.
+\item $\mu_1(M)\le\lambda_1(M)\le\lambda_2(M)\le\mu_2(M)$.
+\item 最小值可达.
+\end{enumerate}
+
+\subsection*{B 乘积估计}
+\begin{enumerate}
+\item $\frac{2}{\pi}\sqrt{\det M}\le\lambda_1(M)\lambda_2(M)\le\frac{8}{\pi}\sqrt{\det M}$.
+\end{enumerate}
+
+\subsection*{C 平均值}
+\begin{enumerate}
+\item $\lambda_1,\lambda_2$在$\mathcal{S}_2^{++}$上连续.
+\item $c_1(\det M)^{1/4}\le\int\lambda_1\le\int\lambda_2\le c_2(\det M)^{1/4}$.
+\end{enumerate}
+
+\subsection*{D 约化基}
+$(u,v)$为$M$-约化基时$1\le\max(\|u\|,\|v\|)\le\kappa(M)=\mu_2/\mu_1$.
+$\int\max(\|u(R_\theta M R_\theta)\|,\|v(R_\theta M R_\theta)\|)d\theta\le C_2\sqrt{\kappa(M)}$.
+
+\section{数学D（U）：有限群表示与Heisenberg群}
+$[x,y]=xyx^{-1}y^{-1}$换位子。$\mathcal M_n(\CC)$矩阵代数，$E_{i,j}$标准基。$C(A)=\{X:XA=AX\}$交换子。划分$\mathcal P=\{P_i\}$：$P_i\neq\varnothing$，$\bigcup P_i=\Omega_n$，$P_i\cap P_j=\varnothing$。$\mathcal P\le\mathcal Q$若各$P_i$为若干$Q_j$之并。
+
+$\mathcal P_n$为$\Omega_n=\{1,\dots,n\}$的划分集。$\mathcal P^+=\{\{1\},\dots,\{n\}\}$，$\mathcal P^-=\{\Omega_n\}$。
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]
+\item $\mathcal P^-\le\mathcal P\le\mathcal P^+$。
+\item $\mathcal P\le\mathcal Q\iff(P_i\cap Q_j\neq\varnothing\Rightarrow Q_j\subset P_i)$。
+\item 偏序；全序$\iff n\le2$。
+\item $\mathcal P\wedge\mathcal Q$存在（最小公共上界）。
+\end{enumerate}
+
+$S_{n,\mathcal P}=\{\sigma\in S_n:\sigma(P_i)=P_i\}$。
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]\setcounter{enumi}{4}
+\item $S_{n,\mathcal P}\cong S_{|P_1|}\times\cdots\times S_{|P_s|}$。
+\item $\mathcal P\le\mathcal Q\iff S_{n,\mathcal Q}\subset S_{n,\mathcal P}$。
+\item $S_{n,\mathcal P\wedge\mathcal Q}=S_{n,\mathcal P}\cap S_{n,\mathcal Q}$。
+\item 抛物子群的交仍是抛物子群。
+\item $H\subset S_n\Rightarrow\exists!\mathcal P(H)$最小使$H\subset S_{n,\mathcal P(H)}$。$H$在$P_i$上传递。
+\item $\sigma$为$n$-循环$\iff\mathcal P(H(\sigma))=\mathcal P^-$。
+\item $f(\sigma)=(\delta_{i,\sigma(j)})$：$S_n\hookrightarrow\GL_n(\CC)$。
+\item $f(\sigma)$特征多项式$(T-1)^{n-\sum\ell_i}\prod(T^{\ell_i}-1)$。
+\end{enumerate}
+
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]\setcounter{enumi}{12}
+\item 有限群的子群含于某极大子群。
+\item $S_{n,\mathcal P}$极大$\Rightarrow s=2$且$2|P_1|\neq n$。
+\item $k<n/2$时$S_{n,\mathcal Q}$（$Q_1=\{1,\dots,n-k\},Q_2$余集）极大。
+\end{enumerate}
+
+$\Int(C)(X)=CXC^{-1}$。$G_n=\{g(\lambda,\sigma)=\diag(\lambda_1,\dots,\lambda_n)f(\sigma)\}$。
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]\setcounter{enumi}{15}
+\item $\Int:A^\times\to\Aut(A)$同态，核$\CC^\times I_n$。
+\item $G_n<\GL_n(\CC)$，$w_n:G_n\to S_n$，$g(\lambda,\sigma)\mapsto\sigma$。
+\item $\mathcal D_n=\bigoplus\CC E_{i,i}$对角子代数。$G_n=\Int^{-1}(\Aut(\mathcal M_n(\CC),\mathcal D_n))$。
+\item $A=\diag(\omega_n,\omega_n^2,\dots,1)$，$B=f((1\cdots n))$满足$A^n=B^n=I_n,AB=\omega_nBA$。
+\item $X^n=Y^n=I_n,XY=\omega_nYX\Rightarrow\exists C\in\GL_n(\CC):\Int(C)X=A,\Int(C)Y=B$。
+\item $\Int:\GL_n(\CC)\to\Aut(\mathcal M_n(\CC))$满射。
+\end{enumerate}
+
+$\mathcal A_{n,r}=\mathcal M_n(\CC)^r$，$h_{n,r}(\sigma)$置换分量。
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]\setcounter{enumi}{21}
+\item $h_{n,r}:S_r\to\Aut(\mathcal A_{n,r})$同态。
+\item $n=1$：$h_{1,r}:S_r\to\Aut(\CC^r)$同构。
+\item $\xi:\GL_n(\CC)^r\times S_r\to\Aut(\mathcal A_{n,r})$满射。
+\item $u_C=\xi(C,(1\cdots r))$。$u_C^r$有限阶$\Rightarrow\exists T$共轭至$C'=(I_n,\dots,I_n,D)$。
+\item $\rho:\prod\Aut(\mathcal A_{n_i,r_i})\to\Aut(\mathcal A)$满射。
+\item $G\subset\Aut(\mathcal A)$有限阿贝尔$\Rightarrow\exists T:\Int(T)G\Int(T)^{-1}\subset\Aut(\mathcal A,\mathcal D)$。
+\item $H<\GL_n(\CC)$有限，$[H,H]\subset\CC^\times\Rightarrow\exists C:CHC^{-1}\subset G_n$。
+\end{enumerate}
+
+$H_n=\langle A,B\rangle$，$|H_n|=n^3$。
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]\setcounter{enumi}{28}
+\item $H_n$是$\GL_n(\CC)$的各向异性子群。
+\item 各向异性$\iff w_n(CHC^{-1})$对应划分$\mathcal P^-$。
+\item $n=p$素数：$w_p(H)$为$S_p$的$p$阶循环子群。$\exists C\in G_p:\Int(CH_pC^{-1})=\Int(H)$。
+\item 结论：$\GL_p(\CC)$的各向异性有限子群共轭于$H_p$。
+\end{enumerate}
+
+\medskip\noindent\rule{\textwidth}{0.4pt}\smallskip
+\noindent\textbf{结束语：}本试卷涉及对称群$S_n$与单项矩阵群$G_n$。V部分证明$\GL_n(\CC)$的有限近交换子群共轭于$G_n$的子群（Borel-Mostow特例）。VI部分对素数$p$分类了$\GL_p(\CC)$的Heisenberg子群。
+
+\chapter{2015 年}
+
+\section{数学A：谱交错定理}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：对称矩阵谱的交错性质与Schur-Horn定理.
+\end{center}
+
+$\mathcal{S}_n(\mathbb{R})$对称矩阵，$\chi_M(X)=\det(XI_n-M)$, $\mathrm{Sp}(M)=(\lambda_1\ge\cdots\ge\lambda_n)$.
+$\hat\lambda=(\lambda_1\ge\cdots\ge\lambda_{n+1})$与$\hat\mu=(\mu_1\ge\cdots\ge\mu_n)$交错若$\lambda_j\ge\mu_j\ge\lambda_{j+1}$.
+
+\subsection*{预备}
+\begin{enumerate}
+\item $\mathcal{O}_n(\mathbb{R})$是$\mathrm{GL}_n(\mathbb{R})$的紧子群.
+\item $M,N\in\mathcal{S}_n$, $N=UMU^{-1}$正交相似$\iff\chi_M=\chi_N$.
+\item 交错组插入实数后仍交错.
+\end{enumerate}
+
+\subsection*{第一部分}
+$\hat\mu=(\mu_1>\cdots>\mu_n)$, $Q_0=\prod(X-\mu_k)$, $P_j=Q_0/(X-\mu_j)$.
+\begin{enumerate}
+\setcounter{enumi}{3}
+\item $(Q_0,P_1,\dots,P_n)$是$\mathbb{R}_n[X]$的基.
+\item $P=(X-a)Q_0-\sum\alpha_j P_j$有$n+1$个不同实根$\iff\alpha_j>0$.
+\item 重根情形下$P\wedge Q_1$的表达式.
+\end{enumerate}
+
+\subsection*{第二部分}
+\begin{enumerate}
+\setcounter{enumi}{7}
+\item $\det\begin{bmatrix}A&B\\C&D\end{bmatrix}=\det(A)\det(D-CA^{-1}B)$.
+\item $M=\begin{bmatrix}A&y\\{}^ty&a\end{bmatrix}\in\mathcal{S}_{n+1}$ $\Rightarrow$ $\mathrm{Sp}(M)$与$\mathrm{Sp}(A)$交错.
+\item $\mathcal{C}_M=\{\hat\mu\mid\mathrm{Sp}(M)\text{与}\hat\mu\text{交错}\}$.
+\end{enumerate}
+
+\subsection*{第三部分}
+$\mathcal{D}_M=\{\mathrm{Diag}_n(UMU^{-1}):U\in\mathcal{O}_n\}$.
+\begin{enumerate}
+\setcounter{enumi}{11}
+\item $n=2$时$\mathcal{D}_M$是以$(\lambda_1,\lambda_2)$和$(\lambda_2,\lambda_1)$为端点的线段.
+\item $\sum_{i=1}^s m_{ii}\le\sum_{i=1}^s\lambda_i$（Schur-Horn）.
+\end{enumerate}
+
+\subsection*{第四部分}
+$n=3$时$\varphi(\mathcal{D}_M)$是六边形，顶点由$(\lambda_i,\lambda_j)$组合给出.
+
+\section{数学B：Gamma函数与渐近分析}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：Gamma函数、Laplace方法与周期平均化.
+\end{center}
+
+\subsection*{第一部分}
+$\Gamma(y)=\int_0^\infty e^{-t}t^{y-1}dt$, $\Gamma(n+1)=n!$.
+\begin{enumerate}
+\item $\Gamma(y)=e^{-y}y^y\int_{-1}^\infty \frac{e^{-y\phi(s)}}{1+s}\,ds$, $\phi(s)=s-\ln(1+s)$.
+\item 若$f(t)\sim\sum a_k t^{(k+\lambda-\mu)/\mu}$，则$F(x)=\int_0^\infty e^{-t/x}f(t)dt\sim\sum a_k\Gamma(\frac{k+\lambda}{\mu})x^{(k+\lambda)/\mu}$.
+\item Stirling公式：$\Gamma(y)\sim e^{-y}y^y\sqrt{2\pi/y}(1+\frac1{12y}+\cdots)$.
+\end{enumerate}
+
+\subsection*{第二部分}
+发散级数渐近和$F(x)=\int_1^\infty e^{-t/x}t^{-1}dt$.
+\begin{enumerate}
+\setcounter{enumi}{4}
+\item $F(x)=\sum_{k=1}^N(-1)^{k-1}(k-1)!x^k e^{-1/x}+R_N(x)$，$|R_N(x)|\le N!x^{N+1}e^{-1/x}$.
+\item 相对误差$E_N(x)$估计，$E_4(1/10)\le3\cdot10^{-3}$.
+\end{enumerate}
+
+\subsection*{第三部分}
+三角多项式在$\mathcal{C}_{\mathrm{per}}(\mathbb{R}^2)$中稠密.
+$S_j(f)=\sum f(k_1/j,k_2/j)\psi_{j,k_1}\psi_{j,k_2}$一致逼近$f$.
+
+\subsection*{第四部分}
+平均化方法：对$\alpha'(t)=\omega+xg(\alpha(t))$，构造$h$使$\tilde\alpha(t)=\alpha(t)+xh(\alpha(t))$满足$\tilde\alpha'(t)=\omega+x\nu+o(x)$. 当$x\to0$时$\alpha(t)=(\omega+x\nu)t+O(x)$.
+
+\section{数学C：Stein方法}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：中心极限定理的Stein方法.
+\end{center}
+
+$G(x)=e^{-x^2}/\sqrt{\pi}$, $\langle f\rangle=\int fG$.
+
+\subsection*{I}
+方程$\phi'(x)-x\phi(x)=f(x)-\langle f\rangle$的解$\phi(x)=e^{x^2/2}\int_{-\infty}^x e^{-y^2/2}(f(y)-\langle f\rangle)dy$.
+\begin{enumerate}
+\item $|\phi(x)|\le C\|f\|_\infty/(1+|x|)$.
+\item $|\phi'(x)|\le C(\|f\|_\infty+\|f'\|_\infty)/(1+|x|)$.
+\item $|\phi''(x)|\le C(\|f\|_\infty+\|f'\|_\infty)$.
+\end{enumerate}
+
+\subsection*{II}
+若$(g_n)$满足$\int g_n(h'-xh)\to0$对所有有界$\mathcal{C}^1$函数$h$，则$\int g_n f\to\int G f$.
+
+\subsection*{III}
+设$X_i$ i.i.d.，$E[X_i]=0$, $E[X_i^2]=1$, $|X_i|\le M$. $Z_n=\frac1{\sqrt n}\sum X_i$.
+\begin{enumerate}
+\item $|E[f(Z_n)]-\int fG|\le C(1+M/2)(\|f\|_\infty+\|f'\|_\infty)/\sqrt n$.
+\item $\lim P(Z_n<a)=\int_{-\infty}^a G$，收敛速度$O(n^{-1/4})$.
+\end{enumerate}
+
+\subsection*{IV}
+大偏差不等式：$P(\frac1n\sum X_i\ge\delta)\le e^{-n\delta^2/(2M^2)}$.
+改进：$P(\frac1n\sum X_i\ge\delta)\le e^{-\frac n{M^2}\Phi(M\delta)}$, $\Phi(x)=(1+x)\ln(1+x)-x$.
+
+\section{数学D（U）：整数集合在算术级数中的分布}
+$|X|$有限集基数。算术级数$a_i=a+bi$。$\Delta(E,F)=\bigl||F\cap E|-|E\setminus F|\bigr|$。
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]
+\item 设$|X|=d$。计算$|\mathcal P(X)|$及$\sum k\binom dk,\sum k(k-1)\binom dk$。
+\item $\frac1{|\mathcal P(X)|}\sum_{Y}|Y| = d/2$，$\frac1{|\mathcal P(X)|}\sum_{Y}\Delta(X,Y)^2=d$。
+\item $S_{q,a}(N)=\{n\le N:n\equiv a\pmod q\}$。$|S_{q,a}(N)|<1+N/q$。
+\item $\frac1{|\mathcal P(N)|}\sum_{Y}\sum_{q=1}^N\sum_{a=1}^q\Delta(S_{q,a}(N),Y)^2\le2Nt$。
+\item $\exists C>0,\forall N,\exists Y\subset\{1,\dots,N\}$满足$\Delta(S_{q,a}(N),Y)\le CN^{2/3}$。
+\end{enumerate}
+
+$E$为有限支撑函数$\ZZ\to\CC$的空间。$\hat c(x)=\sum c(n)e^{2i\pi nx}$。
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]\setcounter{enumi}{5}
+\item $\int_0^1\hat ce^{-2i\pi nx}dx=c(n)$，$\int_0^1|\hat c|^2=\sum|c(n)|^2$；$\widehat{c*d}=\hat c\hat d$。
+\end{enumerate}
+设$Y\subset\{1,\dots,N\},|Y|=r,\eta=r/N$。定义$\chi(k)=\begin{cases}1-\eta,&k\in Y\\-\eta,&k\notin Y\\0,&\text{otherwise}\end{cases}$。
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]\setcounter{enumi}{6}
+\item $\sum\chi(n)=0$。$V(E)=|E\cap Y|-\eta|E\cap\{1,\dots,N\}|=(\chi*c_{-E})(0)$。
+\item $E_q=\{n:q\mid n,|n|\le sq\}$，$c_q$其特征函数。$\exists K>0,\forall\alpha,\exists q\le 8s:|\hat c_q(\alpha)|\ge Ks$。
+\item $\sum_{1\le q\le 8s}\sum_{p\in\ZZ}V(p+E_q)^2\ge K^2\eta(1-\eta)Ns^2$。取$s\sim N^{1/4}$得偏差$\ge K'\sqrt{\eta(1-\eta)}N^{1/4}$。
+\end{enumerate}
+
+$\omega(u)=1/u\;(1\le u\le2)$，$u>2$时$\omega(u)=\frac1u+\frac1u\int_1^{u-1}\omega(t)dt$。
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]\setcounter{enumi}{9}
+\item $\omega$连续、在$]2,\infty[$上$C^2$；$1/u\le\omega(u)\le1$；$\lim_{u\to\infty}u^k\omega'(u)=0$；$\lim_{u\to\infty}\omega(u)=L$存在。
+\end{enumerate}
+
+\medskip\noindent\textbf{素数定理：}$|\pi(x)-x/\ln x|\le Cx/(\ln x)^2$。
+
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]\setcounter{enumi}{10}
+\item $|\pi(b)-\pi(a)-\sum_{a\le n\le b}1/\ln n|\le Kb/(\ln b)^2$。
+\item 对$f:]1,\infty[\to[0,\infty[$，偏差估计：$|\sum_{p\in\mathcal P}f(p)-\sum f(n)/\ln n|\le$控制项。
+\item $\sum_{p\le x}1/(p(\ln p)^2)\le 1/(2(\ln a)^2)+K'/(\ln a)^3$。
+\item $\sum_{2\le n\le x}1/(\ln n)^2\le K''x/(\ln x)^2$。
+\end{enumerate}
+
+\medskip\noindent$\Phi(x,y)$：$\le x$且所有素因子$\ge y$的正整数个数。
+
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]\setcounter{enumi}{14}
+\item $\sqrt{x}<y<x$时$|\Phi(x,y)-\pi(x)+\pi(y)|\le1$。推出$|\Phi(x,y)-x/\ln x|\le D_1(x/(\ln x)^2+y/\ln y)$。
+\item 对$y'\ge y$：$\Phi(x,y)=\Phi(x,y')+\sum_{y\le p<y'}\Phi(x/p,p)$。
+\item $x^{1/3}\le y<x^{1/2}$时：
+\[
+\Bigl|\Phi(x,y)-\frac{x}{\ln y}\,\omega\Bigl(\frac{\ln x}{\ln y}\Bigr)\Bigr|\le D_2\frac{x}{(\ln y)^2}.
+\]
+\item 推广到$1<y<\sqrt{x}$。
+\end{enumerate}
+
+$\varphi(q)$Euler函数，$q(y)=\prod_{p<y}p$。
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]\setcounter{enumi}{18}
+\item $\Phi(x,y)\sim x\varphi(q(y))/q(y)$；$\displaystyle\lim_{y\to\infty}\frac{\varphi(q(y))}{q(y)}\ln y=L$；$\ln q(y)\sim y$。
+\item $n\times m$矩阵$M_{ij}=i+(m+j)q$（$q=q(y)$）。含素数行数$\le\Phi(n,y)$。$N$为素数总数。
+\item 适当$m,n$得两个命题之一：或$\alpha>\alpha_0$使$\pi(x+(\ln x)^\alpha)-\pi(x)>\lambda(\ln x)^\alpha$，或素数在算术级数中的出现少于期望值。
+\end{enumerate}
+
+\chapter{2016 年}
+
+\section{数学A：整点计数与格单纯形}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：整点计数与格单纯形. $\mathbb Z^n$ 为整点集，$\operatorname{Vol}(\mathcal S)=\frac1{n!}|\det(s_1-s_0,\dots,s_n-s_0)|$.
+\end{center}
+
+\subsection*{第一部分}
+\begin{enumerate}
+\item $M\in M_n(\mathbb Z)$ 可逆，则 $M^{-1}\in GL_n(\mathbb Z)\iff\det M=\pm1$.
+\item $GL_n(\mathbb Z)=\{M\in M_n(\mathbb Z)\mid\det M=\pm1\}$, $M(\mathbb Z^n)=\mathbb Z^n$.
+\item 列操作对应左乘/右乘初等矩阵.
+\item 对不全为零整数 $a_1,\dots,a_n$，存在 $M\in M_n(\mathbb Z)$ 第一列为 $(a_1,\dots,a_n)^T$ 且 $\det M=\operatorname{pgcd}(a_1,\dots,a_n)$.
+\item 对 $M\in M_n(\mathbb Z),\det M\ne0$，存在 $A\in GL_n(\mathbb Z)$ 使 $MA$ 为上三角矩阵，$0<c_{11}$ 且 $0\le c_{ij}<c_{ii}$.
+\item 存在 $A\in GL_n(\mathbb Z)$ 使 $AM$ 为下三角矩阵.
+\end{enumerate}
+
+\subsection*{第二部分}
+\begin{enumerate}
+\setcounter{enumi}{6}
+\item $\mathcal S$ 为紧凸集；$0\in\mathcal S\Rightarrow\lambda\mathcal S\subset\widehat{\mathcal S}$ 对 $\lambda\in[0,1[$.
+\item 存在体积任意大的整单纯形且唯一整点为其顶点.
+\item $a(\mathcal S)=\sup\{\lambda\ge0\mid-\lambda\mathcal S\subset\mathcal S\}$.
+\item $\operatorname{Card}(\mathcal S\cap\mathbb Z^n)\ge 2\lfloor\operatorname{Vol}(\mathcal S)(a/(a+1))^n\rfloor+1$.
+\end{enumerate}
+
+\subsection*{第三部分}
+整单纯形等价 $\iff$ 存在 $A\in GL_n(\mathbb Z),b\in\mathbb Z^n$ 使 $\mathcal S'=A(\mathcal S)-b$. 等价单纯形体积、整点数相同.
+
+\subsection*{第四部分}
+证明定理：若 $\operatorname{Vol}(\mathcal S)\ge k$，则存在 $k+1$ 个不同整点差在 $\mathbb Z^n$ 中. 以及有固定内部整点数的整单纯形仅有有限个等价类.
+
+\section{数学B：更新理论与极限定理}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：更新理论与极限定理. $X$ 为正离散随机变量，$S_n=\sum X_k$, $N(a,b)=\#\{k:S_k\in[a,b]\}$.
+\end{center}
+
+\subsection*{第一部分}
+\begin{enumerate}
+\item $\{N(0,\ell)=n+1\}=\{S_n\le\ell<S_{n+1}\}$.
+\item $\mathbb E[Y]=\sum_{k\ge1}\mathbb P(Y\ge k)$.
+\item $\mathbb E[N(0,\ell)]\le e^\ell/(1-\mathbb E[e^{-X}])$.
+\end{enumerate}
+
+\subsection*{第二部分}
+$f(x)=\sum_{k\ge0}\mathbb E[g(x-S_k)]$, $g$ 支撑在 $[0,K]$.
+\begin{enumerate}
+\setcounter{enumi}{3}
+\item $f$ 满足更新方程 $f(x)=g(x)+\sum p_i f(x-x_i)$.
+\item 解唯一.
+\item $f(x)=\sum q_i g(x-y_i)$, $\sum_{y_i\in[x-K,x]}q_i=\mathbb E[N(x-K,x)]$.
+\end{enumerate}
+
+\subsection*{第三部分}
+若 $\mathbb P(X\in d\mathbb Z)<1$，则 $\Lambda_X$ 的生成元 $r(\Lambda_X)=0$，从而 $f(x)\to\frac1{\mathbb E[X]}\int g$ 当 $x\to\infty$. 特别地 $\mathbb E[N(x,x+\ell)]\sim\ell/\mathbb E[X]$.
+
+\section{数学C：微分方程能控性与Gevrey类}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：微分方程能控性与Gevrey类.
+\end{center}
+
+\subsection*{1 标量微分方程}
+$f^{(n)}+a_{n-1}f^{(n-1)}+\cdots+a_0f=u$, $f^{(k)}(0)=c_k$. 存在 $u$ 使 $f^{(k)}(T)=0$.
+
+\subsection*{2 微分系统}
+$\dot y=Ay+u(t)b$, $y(0)=y_0$. 系统能控 $\iff(b,Ab,\dots,A^{n-1}b)$ 为基.
+
+\subsection*{3 Gevrey类}
+$f\in G^s(0,T)$ 若 $|f^{(n)}(t)|\le M(n!)^s/R^n$. 多项式、乘积、倒数在 $G^s$ 中.
+
+\subsection*{4 热方程}
+$H(t,x)=\sum f^{(n)}(t)\frac{x^{2n}}{(2n)!}$ 满足 $\partial_t H-\partial_x^2 H=0$. 对任意偶多项式 $H^0$，存在控制 $u$ 使 $H(T,x)=0$.
+
+
+\section{数学D（U）：有限图谱}
+$G=(V,E)$有限无向图，$\val(x)$度数。定义
+\[
+T_G f(x)=\sum_{y\sim x}\bigl(f(x)-f(y)\bigr),\qquad
+q_G(f)=\langle T_G f,f\rangle.
+\]
+$\lambda_1\le\cdots\le\lambda_n$为特征值。
+
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]
+\item $q_G(f)=\frac12\sum_{(x,y)\in E}(f(x)-f(y))^2$，$T_G$对称。
+\item 设$(e_i)$为标准正交特征基：$q_G(f)=\sum\lambda_i f_i^2$，$\lambda_1\ge0$。
+\item $\lambda_k=\inf_{f\in F_k\cap S}q_G(f)$，$F_k=(\R e_1+\cdots+\R e_{k-1})^\perp$。
+\item $\lambda_k=\inf_{W\in\mathcal W_k}\sup_{f\in W\cap S}q_G(f)$（Courant-Fischer）。
+\item 若$G$连通，$\ker T_G$由常函数生成，$\lambda_1=0$，$\lambda_2>0$。
+\item $d_G=\max\val(x)$。$\lambda_n\le 2d_G$。若$G$为二部正则，$\lambda_n=2d_G$；反之亦然。
+\item $E'\subset E\Rightarrow\lambda_k'\le\lambda_k$。完全图$K_n$特征值：$0$（单重）和$n$（$n-1$重）。
+\end{enumerate}
+
+$G=(A_5,E)$，$a=(12345),b=(12)(34)$，$E=\{(g,h):g^{-1}h\in\{a,a^{-1},b\}\}$。
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]
+\item $G$连通正则，$\deg=3$。$L_g f(x)=f(g^{-1}x)$等距，$T_G\circ L_g=L_g\circ T_G$。
+\item 因$A_5$无$1$或$2$维非平凡表示，特征值重数$\ge3$。
+\item 设$\rho:A_5\to\GL_5(\RR)$为置换表示，$F=\{x:\sum x_i=0\}$。利用矩阵$A$的特征多项式$P(x)=x(x-2)(x-5)(x^2-7x+8)$计算特征值，每个重数$\ge4$。
+\end{enumerate}
+
+$h_G=\inf\{|\partial A|/|A|:0<|A|\le|V|/2\}$。$d(x,y)$最短路径长，$\Delta_G$直径。
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]
+\item $|B(A,1)|\ge(1+h_G/d_G)|A|$，得$\Delta_G\le\frac{2\ln(|V|/2)}{\ln(1+h_G/d_G)}+2$。
+\item $\lambda_2\le 2h_G$（取$f|_A=b,f|_B=-a$，$A\cup B=V$）。
+\item $\lambda_2\ge h_G^2$（利用$S(f)=\frac12\sum|f^2(x)-f^2(y)|$估值）。
+\item $\lambda_2=\inf\{Q(f):\sum\|f(x)\|^2=1,\sum f(x)=0\}$（$\mathcal E$值函数）。
+\item $K_4$到$\RR^3$有球面嵌入。存在球面嵌入$\Rightarrow\lambda_2\le 8d_G/|V|$。
+\end{enumerate}
+
+$H_n=(\ZZ/n\ZZ)^2$，边：$x-y\in\{(1,0),(-1,0),(0,1),(0,-1)\}$。
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]
+\item $\mathcal H_n$上Fourier变换$\widehat f(x)=\sum_y f(y)\omega^{-x\cdot y}$为同构。
+\item 考虑$T_1=\begin{pmatrix}1&1\\0&1\end{pmatrix},T_2=\begin{pmatrix}1&0\\1&1\end{pmatrix}$。
+\item 定义$Tf(x)=4f(x)-f(T_1x)-f(T_2x)-f(T_1x+e_1)-f(T_2x+e_2)$。
+\item 证明性质$(T1)$：$\langle F,UF\rangle\le\frac{73}{20}\langle F,F\rangle$。
+\item 归约为$(T2)$：用$|\cos(\pi x_i/n)|$与$\gamma(x,y)\in\{4/5,1,5/4\}$。
+\item 利用$\gamma$不等式证明$(T2)$，从而$T$的非零特征值$|\lambda|\ge20$。
+\end{enumerate}
+
+\chapter{2017 年}
+
+\section{数学A：辛形式与同时支配的复结构}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：辛形式与同时支配的复结构. $\omega$ 为辛形式若 $x\mapsto\omega(x,\cdot)$ 是同构.
+\end{center}
+
+\subsection*{第一部分}
+\begin{enumerate}
+\item 辛形式存在则维数为偶.
+\item 存在基使 $\operatorname{Mat}_B(\omega)=J_n=\begin{pmatrix}0&-I_{n/2}\\I_{n/2}&0\end{pmatrix}$.
+\end{enumerate}
+
+\subsection*{第二部分}
+若 $P,Q$ 互素，则 $(V,W)\mapsto VP+WQ$ 是同构.
+
+\subsection*{第三部分}
+对两个辛形式 $\omega,\omega_1$, 存在唯一 $u$ 使 $\omega_1(x,y)=\omega(u(x),y)$. 对 $\dim E=4$, 分类 $u$ 的特征值情形，得到标准形.
+
+\subsection*{第四部分}
+(F1): 存在复结构同时被 $\omega,\omega_1$ 支配. (F2): 凸组合均为辛形式. 证明 (F2)$\iff$(F1).
+
+\section{数学B：对数Sobolev不等式与测度集中}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：对数Sobolev不等式与测度集中. $\mu(x)=e^{-x^2}/\sqrt\pi$.
+\end{center}
+
+\subsection*{预备}
+$\operatorname{Ent}_\mu(f)=\int f^2\ln f^2\mu-(\int f^2\mu)\ln(\int f^2\mu)\ge0$.
+
+\subsection*{第一部分}
+$Lf=\frac12 f''-xf'=\frac1{2\mu}(\mu f')'$. 定义 $\Phi_f(t,x)=\int f(x\cos t+y\sin t)\mu(y)dy$.
+\begin{enumerate}
+\item $\partial_t\Phi_f\cos t=L\Phi_f\sin t$. $\int\Phi_f\mu=\int f\mu$.
+\end{enumerate}
+
+\subsection*{第二部分}
+$J(t)=\int\Phi_f\ln\Phi_f\mu$. $J'(t)\cos t=-\frac{\sin t}{2}\int(\partial_x\Phi_f)^2/\Phi_f\mu$.
+推出 $\operatorname{Ent}_\mu(f)\le\int|f'|^2\mu$.
+
+\subsection*{第三部分}
+若测度 $m$ 满足对数Sobolev不等式 (1)，则 $\operatorname{Var}_m(f)\le\frac C2\int|f'|^2m$, 且 $\int e^{\lambda(x-M)}m\le e^{C\lambda^2/4}$, 从而 Gaussian 尾部估计.
+
+\subsection*{第四部分}
+$\mu$ 的等周不等式：$1-\mu(A_t)\le e^{-t^2/2}/\mu(A)$.
+
+\section{数学C：Fejér定理与等分布}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：Fejér定理与等分布.
+\end{center}
+
+\subsection*{II Fejér定理}
+$K_N(x)=\frac1{N+1}(\frac{\sin((N+1)\pi x)}{\sin(\pi x)})^2$. $\sigma_N(f)\rightrightarrows f$.
+
+\subsection*{III 等分布}
+$(x_n)$ 等分布 $\iff\frac1N\sum f(x_n)\to\int_0^1 f$ 对所有连续 $f$. 若 $\alpha\notin\mathbb Q$, $(\alpha n+x)$ 等分布.
+
+\subsection*{IV Weyl定理}
+用 van der Corput 不等式证明：若 $\alpha_d\notin\mathbb Q$, 则 $(P(n))$ 等分布.
+
+\subsection*{V Liouville数}
+Liouville 数无理且非代数数. 对非 Liouville 无理数 $\alpha$ 和 $C^\infty$ 函数 $f$, 偏差 $O(1/N)$.
+
+
+\section{数学D（U）：分段单调映射与拓扑熵}
+$f:I\to I$，$I\subset\RR$区间。$x_{n+1}=f(x_n)$。$f^{\circ n}$表$n$次迭代。$f$分段单调若$\exists$有限$C\subset I$使$f$在$I\setminus C$的各连通分支上严格单调。$\lambda(f)$为分支数。
+
+\medskip\noindent\textbf{预备题：}$f$分段单调$\Rightarrow\forall n$，$f^{\circ n}$分段单调。
+
+$f_c(x)=x^2+c$，$K_c=\{x_0:(x_n)\text{有界}\}$。
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]
+\item $c=0$：$x_n=x_0^{2^n}$。$K_0=[-1,1]$。$|x_0|>1\Rightarrow x_n\to+\infty$。
+\item $f_c$不动点：$\displaystyle\frac{1\pm\sqrt{1-4c}}2$。
+\item $c>1/4\Rightarrow K_c=\varnothing$。
+\item $c\in[-2,1/4]$：$\beta_c$为最大不动点，$K_c=[-\beta_c,\beta_c]$。
+\item $c<-2$：$K_c=\bigcap_{n\ge0}f_c^{-n}([-\beta_c,\beta_c])$非空紧。定义$a_n=f_c^{\circ n}(a),b_n=f_c^{\circ n}(b)$及$L_n=\bigl|\int_{a_n}^{b_n}dx/\sqrt{1-x^2/c^2}\bigr|$。$f_c$在$[a_n,b_n]$上严格单调，$L_{n+1}\ge2L_n\Rightarrow a=b$，故$K_c$完全不连通。
+\end{enumerate}
+
+$I=[-1,1]$，$f_a(x)=\frac{2x^2+a-1}{2ax^2+1-a}$，$a\in[0,1]$。
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]\setcounter{enumi}{5}
+\item $f_a$在$I$上有定义，$f_a(I)=I$。
+\item $\lambda(f_a^{\circ n})=2^n$，$f_a^{\circ n}$将各分支映到$]-1,1[$。
+\item $a=0$：$f_0(x)=2x^2-1$。若$x_0=\cos t_0$，则$x_n=\cos(2^nt_0)$。周期点稠密。
+\item $\exists$唯一奇函数$h_a$，$\pi$-周期，$C^\infty$，$h_a'(t)=\frac{2\sqrt{1-a^2}}{1+a\cos(2t)}-2$，使$f_a(\cos t)=\cos(F_a(t))$，$F_a(t)=2t+h_a(t)$。
+\item $F_a^{\circ n}(t)/2^n$一致收敛到连续递增函数$\Phi$。得$\varphi:I\to I$连续递增使$f_0\circ\varphi=\varphi\circ f_a$。
+\item $a\in[0,3/5[$：$F_a'(t)>1$，$\varphi$有连续逆，$f_a$周期点稠密。
+\item $a\in]3/5,1[$：$f_a$周期点不稠密。
+\end{enumerate}
+
+$I=[a,b]$有界，$f:I\to I$连续分段单调。
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]\setcounter{enumi}{13}
+\item $h_n(f)=\frac1n\log\lambda(f^{\circ n})$收敛，$h(f)=\inf_n h_n(f)=\lim_n h_n(f)$。$\lambda(f\circ g)\le\lambda(f)\lambda(g)$。
+\item 三次多项式$f(x)=x^3-3c^2x$，设$f^{\circ 2}(-c)=-c$。$I=[f(c),f(-c)]$。$M_{3\times3}$的转移矩阵给出$v_{n+1}=Mv_n$。$M$的最大特征值$\rho$满足$h(f)=\log\rho$。
+\item 帐篷映射$f$满足$|f'(x)|=p$（$p>1$）在分支上。$h(f)=\log p$。方法：分支长度$\le|b-a|/p^n\Rightarrow h(f)\ge\log p$；用均匀分划得$h(f)\le\log((1+\varepsilon)p+2)\Rightarrow h(f)=\log p$。
+\end{enumerate}
+
+$I=[a,b]$，$f(a)=f(b)=b$，在$[a,c_0]$严格减，$[c_0,b]$严格增。$\varepsilon(x)=\operatorname{sgn}(x-c_0)$。
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]\setcounter{enumi}{18}
+\item $\Theta_x(z)=\sum_{n\ge0}\theta_n(x)z^n$，$\theta_n(x)=\prod_{i=0}^n\varepsilon(f^{\circ i}(x))$。收敛半径$\ge1$。$x\mapsto\Theta_x(z)$在$z\in[0,1/2]$上递增。
+\item 不连续点：$f^{\circ n}(x)=c_0\Rightarrow\Theta_x^+\neq\Theta_x^-$。$\Theta_x^+-\Theta_x^-=z^{n_0}(\Theta_{c_0}^+-\Theta_{c_0}^-)$。
+\item $\Delta_f(z)=\sum\delta_n z^n$，$\delta_n=1$若$f^{\circ n}(c_0)=c_0$，否则符号同前。$\Gamma_f(z)=\sum\gamma_n z^n$收敛半径$\ge1/2$。$\Theta_b-\Theta_a=2\Delta_f\Gamma_f$。
+\item $\Lambda_f(z)=\sum\lambda(f^{\circ n})z^n$收敛半径$R_f=\exp(-h(f))\ge1/2$。$\lambda(f^{\circ n})=1+\sum_{m=0}^{n-1}\gamma_m$。若$|z|<R_f$，则$\Lambda_f(z)=\frac{z}{(1-z)^2\Delta_f(z)}+\frac{z}{1-z}$。
+\item 例：$f(x)=x^2-7/4$。周期3循环$\alpha_0\to\alpha_1\to\alpha_2\to\alpha_0$。$\Delta_f(z)=1+z-z^2$（$|z|$小）。$\Lambda_f(z)=\frac{2z}{(1-z)(1-z-z^2)}$。收敛半径$R_f=(\sqrt5-1)/2$，故$h(f)=\log\frac{1+\sqrt5}{2}$。
+\end{enumerate}
+
+\chapter{2018 年}
+
+\section{数学A：奇异值分解与低秩流形}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：奇异值分解与低秩流形. $\|A\|_F=\sqrt{\operatorname{tr}(A^TA)}$.
+\end{center}
+
+\subsection*{第一部分}
+对 $A\in M_{n,p}^k(\mathbb R)$, $S=AA^T$, $\widetilde S=A^TA$.
+\begin{enumerate}
+\item $S=U\Lambda U^T$, $\widetilde S=V\Lambda V^T$, 其中 $U^TU=V^TV=I_k$.
+\item $A=U\Sigma V^T$, $\Sigma=\operatorname{diag}(\sqrt{\lambda_1},\dots,\sqrt{\lambda_k})$.
+\end{enumerate}
+
+\subsection*{第二部分}
+最优秩 $l$ 逼近: $A_l=U_l\Sigma_l V_l^T$, $\min_{\operatorname{rg}(M)\le l}\|A-M\|_F^2=\sum_{h=l+1}^k\lambda_h$.
+
+\subsection*{第三部分}
+投影算子 $P_{V,W}$ 的连续性.
+
+\subsection*{第四部分}
+$M_{n,p}^k$ 在 $A$ 处的切空间 $T_A=\{U\overline\Sigma V^T+U\Sigma\overline V^T+\overline U\Sigma V^T:\overline U^TU=\overline V^TV=0\}$.
+$N_A=\{N:N^TU=0,NV=0\}=T_A^\perp$.
+
+\section{数学B：最小面积多项式}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：最小面积多项式. $\mathcal A_N=\{P\in\mathbb R_N[X]:P(-1)=P(1)=1,P\ge0\}$, $a_N=\inf L(P)$.
+\end{center}
+
+\subsection*{第一部分}
+$L(P)$ 下确界可达于偶多项式.
+
+\subsection*{Legendre多项式}
+$P_j(X)=\frac1{2^j j!}\frac{d^j}{dX^j}[(X^2-1)^j]$, $\deg P_j=j$, $P_j(1)=1$, $\int_{-1}^1 P_j^2=2/(2j+1)$.
+
+\subsection*{第二部分}
+最优多项式所有根在 $[-1,1]$.
+
+\subsection*{第三部分}
+$R_N=U_N^2$, $U_N$ 为 Legendre 多项式线性组合:
+$a_N=(\sum_{j\in J}1/g_j)^{-1}$, $R_N=\frac{\sum P_j^2/g_j}{\sum1/g_j}$.
+
+\section{数学C：马尔可夫链与热核}
+\begin{center}
+\large\textbf{时长：4小时}\quad（不允许使用计算器）
+\textbf{题目}：马尔可夫链与热核.
+\end{center}
+
+\subsection*{第一部分}
+$P$ 关于 $\pi$ 可逆不可约，则 $\pi P=\pi$, $\|P^nf-\pi[f]\|_\pi\le\lambda^n\|f-\pi[f]\|_\pi$.
+
+\subsection*{第二部分}
+$\gamma_t(x)=e^{-x^2/(2t)}/\sqrt{2\pi t}$, $\gamma_s*\gamma_t=\gamma_{s+t}$.
+$Q_tf(x)=P_{1-e^{-2t}}f(e^{-t}x)$, $\frac d{dt}Q_tf=LQ_tf$, $Lf=f''-xf'$.
+
+\section{数学D（U）：整数系数多项式逼近}
+$I=[a,b]$，$\|f\|_I=\sup|f|$。承认Weierstrass逼近定理。
+
+$m=\inf_{p\in\RR_n[X]}\|f-p\|_I$。$\exists!p$最佳逼近。$|f-p|=m$至少有$n+2$个不同解。
+
+$K$紧无限。记$t_n=\inf\|p\|_K$（首一$n$次）。定义以下容量：
+\[
+d_1(K)=\lim_{n\to\infty} t_n^{1/n},\qquad
+w_n=\sup\prod_{i<j}|x_i-x_j|,\qquad
+d_2(K)=\lim_{n\to\infty} w_n^{2/(n(n-1))}.
+\]
+有$d_1(K)=d_2(K)$，此极限称为$K$的容量。例如$d_1([a,b])=(b-a)/4$。
+
+$T_n(\cos\theta)=\cos(n\theta)$。$\|2^{1-n}T_n\|_{[-1,1]}=2^{1-n}$。$T_n^{[a,b]}$满足$\|T_n^{[a,b]}\|_{[a,b]}=2((b-a)/4)^n$。
+若$b-a\ge4$，非常数整系数$p$满足$\|p\|_I\ge2$，故$f$一致极限$\iff f$本身整系数多项式。
+
+$J(I)=\{x\in I:\forall p\in\ZZ[X],\|p\|_I<1\Rightarrow p(x)=0\}$有限。
+$J([-1,1])=\{-1,0,1\}$。$f$整系数一致极限$\iff\exists p\in\ZZ[X]$使$f=p$在$J(I)$上。
+$f\in C^0([-1,1])$整系数一致极限$\iff f(-1),f(0),f(1)\in\ZZ$且$f(-1)\equiv f(1)\pmod2$。
+
+字典序$i<j$。对称多项式$p$可表为$p=q(S_1,\dots,S_n)$（$S_k$初等对称多项式）。
+
+$x$代数整数$\iff\exists$首一$p\in\ZZ[X]$使$p(x)=0$。$x\in\QQ$代数整数$\iff x\in\ZZ$。
+$F(I)=\{x\in I:x$代数整数且所有共轭$\in I\}$。$F(I)\subset J(I)$。
+
+$b-a<4$：存在首一$q\in\ZZ[X],\|q\|_I<1$，其根在$I$中恰为$F(I)$。若$f$在$F(I)$上为零，则$f$是整数系数多项式的一致极限。故$F(I)=J(I)$。
+
+\chapter{2019 年}
+
+\section{数学A：代数整数与单位根}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：代数整数、分圆多项式与Salem数.
+\end{center}
+
+\subsection*{第1部分}
+设$\alpha$代数数，$I(\alpha)=\{P\in\mathbb{Q}[X]:P(\alpha)=0\}$非零理想，存在唯一首一$\Pi_\alpha$为极小多项式.
+\begin{enumerate}
+\item $\deg\alpha=1\iff\alpha\in\mathbb{Q}$.
+\item $\Pi_\alpha$不可约.
+\item $A,B\in\mathbb{Q}[X]$有公共根则$\mathbb{Q}[X]$中不互素；$\Pi_\alpha$根为单根.
+\item $\alpha$代数整数$\iff\Pi_\alpha\in\mathbb{Z}[X]$.
+\item 次数2模1代数整数是单位根；$\frac{3+4i}{5}$次数2模1非单位根.
+\end{enumerate}
+
+\subsection*{第2部分}
+$\Phi_n=\prod_{z\in\mathcal P_n}(X-z)$为本原$n$次单位根分圆多项式.
+\begin{enumerate}
+\setcounter{enumi}{6}
+\item $X^n-1=\prod_{d|n}\Phi_d$.
+\item $\Phi_{p^k}=X^{(p-1)p^{k-1}}+\cdots+X^{p^{k-1}}+1$.
+\item $\Phi_n(0)=1$（$n>1$），$\Phi_n(1)=p$若$n=p^m$（$p$素数），否则$1$.
+\item $\Phi_n\in\mathbb{Z}[X]$.
+\end{enumerate}
+设$P\in\mathbb{Z}[X]$首一不可约，所有根模长1. $a_k=\sum z_i^k$.
+\begin{enumerate}
+\setcounter{enumi}{10}
+\item $\sum a_k z^k$在$|z|<1$收敛，$zf(z)P(1/z)=P'(1/z)$，故$a_k\in\mathbb{Z}$.
+\item 存在$k<l$使$a_{k+i}=a_{l+i}$对$i=0,\dots,n$，从而$z_i^{l-k}=1$，$P$所有根为单位根.
+\item 若$z\in\mathcal P_n$且$p\nmid n$素数，则$\Phi_n=\Pi_z$（利用$p$-幂展开）.
+\end{enumerate}
+
+\subsection*{第3部分}
+$P$互反若$a_i=a_{d-i}$. $\mathcal S=\{\alpha>1\text{代数整数},\deg\ge2,\max|\gamma|=1\}$.
+\begin{enumerate}
+\setcounter{enumi}{15}
+\item $x$模1且$x\notin\{-1,1\}$则$\Pi_x$互反.
+\item $\alpha\in\mathcal S$时$\Pi_\alpha$互反，$1/\alpha$共轭，非平凡共轭模1非单位根.
+\item $\mathcal S$中元素次数偶数$\ge4$.
+\end{enumerate}
+
+\subsection*{第4部分}
+$P_n=X^4-(6+n)X^3+(10+n)X^2-(6+n)X+1$有根$\alpha_n>1$且$\alpha_n\in\mathcal S$，$\lim\alpha_n=\infty$.
+$\mathcal T$中最小元为$P_1$的最大根$\alpha_1$.
+
+\section{数学B：Hamilton-Jacobi粘性解}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：粘性解与Hamilton-Jacobi方程$u(x)+H(x,u'(x))=0$.
+\end{center}
+
+$C^n(I)$为$n$阶连续可微函数空间，$\|f\|_\infty=\sup|f|$.
+
+\subsection*{第I部分}
+$u\in C^1$满足$u(x)+|u'(x)|=0$, $u(-1)=u(1)=-1$.
+\begin{enumerate}
+\item $u'$非零点附近$C^2$，$u''=u$；$u'(y)=0$时$u''(y)=0$.
+\item 故$u''=u$在$[-1,1]$上，结合边界条件$u$不存在.
+\item $u_0(x)=-e^{-1+|x|}$和$u_1(x)=-e^{1-|x|}$在$x\ne0$满足方程.
+\end{enumerate}
+
+\subsection*{第II部分}
+上微分$D^+u(x)=\{p:\exists\phi\in C^1,\phi'(x)=p,u-\phi\text{局部最大}\}$.
+下微分$D^-u(x)$类似（局部最小）.
+\begin{enumerate}
+\setcounter{enumi}{3}
+\item $u$在$x_0$附近$C^1\Rightarrow D^+u(x_0)=D^-u(x_0)=\{u'(x_0)\}$.
+\item $D^+u(x_0),D^-u(x_0)$均非空$\Rightarrow u$在$x_0$可导.
+\item $D^+u(y)\ne\emptyset$的点在$]-1,1[$中稠密.
+\item $D^+u(x_0)$等价于$\limsup_{y\to x_0}\frac{u(y)-u(x_0)-p(y-x_0)}{|y-x_0|}\le0$.
+\item 此条件也充分，故$D^+u(x_0)=\{p:\limsup_{y\to x_0}\frac{u(y)-u(x_0)-p(y-x_0)}{|y-x_0|}\le0\}$.
+\item $D^+u(x_0)$是闭区间.
+\item $u$凹时$D^+u(x_0)=[\ell^+,\ell^-]$，且$u$在$x_0$取最大$\iff0\in D^+u(x_0)$.
+\end{enumerate}
+
+\subsection*{第III部分}
+$H$连续，存在$\omega$递增$\omega(0)=0$使$|H(x,p)-H(y,p)|\le\omega(|x-y|(1+|p|))$.
+上解：$\forall p\in D^-u(x), u(x)+H(x,p)\ge0$.
+下解：$\forall p\in D^+u(x), u(x)+H(x,p)\le0$.
+\begin{enumerate}
+\setcounter{enumi}{10}
+\item $C^1$解$\iff$同时是上解和下解.
+\item 若$u$下解$v$上解且$u(\pm1)\le v(\pm1)$，则$u\le v$（通过构造$\Phi_\eta(x,y)=u(x)-v(y)-|x-y|^2/(2\eta)$取极大证明）.
+\end{enumerate}
+
+\subsection*{第IV部分}
+\begin{enumerate}
+\setcounter{enumi}{15}
+\item $D^+u_0(0)=[-e^{-1},e^{-1}]$, $D^-u_0(0)=\emptyset$. $u_0$对$H(x,p)=|p|$同时是上解和下解，唯一.
+\item $u_\varepsilon(x)=\frac{-\lambda_\varepsilon^-e^{\lambda_\varepsilon^+|x|}+\lambda_\varepsilon^+e^{\lambda_\varepsilon^-|x|}}{\lambda_\varepsilon^-e^{\lambda_\varepsilon^+}-\lambda_\varepsilon^+e^{\lambda_\varepsilon^-}}$，其中$\lambda_\varepsilon^\pm=\frac{-1\pm\sqrt{1+4\varepsilon}}{2\varepsilon}$.
+\item $u_\varepsilon\in C^2$满足$u_\varepsilon+|u_\varepsilon'|-\varepsilon u_\varepsilon''=0$, $u_\varepsilon(\pm1)=-1$.
+\item $u_\varepsilon$唯一，当$\varepsilon\to0$时一致收敛到$u_0$.
+\end{enumerate}
+
+\section{数学C：Schwartz空间与弱收敛}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：速降函数空间、Fourier变换与Rellich定理.
+\end{center}
+
+$\mathcal S(\mathbb{R}^d;\mathbb{C})$为速降函数空间，$\mathcal O(\mathbb{R}^d;\mathbb{C})$缓增函数.
+
+\subsection*{I 弱收敛}
+$(H,\langle\cdot,\cdot\rangle)$准Hilbert空间.$v_n\rightharpoonup v$弱收敛.
+\begin{enumerate}
+\item 弱极限唯一；强$\Rightarrow$弱.
+\item $v_n\rightharpoonup v$且$\|v_n\|\to\|v\|\Rightarrow v_n\to v$.
+\item 有限维时弱=强.
+\item 有界序列$v_n\rightharpoonup v,w_n\rightharpoonup w\Rightarrow\langle v_n,w_n\rangle\to\langle v,w\rangle$.
+\item $c_n(t)=\cos(nt)$在$C^1([0,1])$中弱收敛到0但$\langle c_n,c_n\rangle\not\to0$.
+\end{enumerate}
+
+\subsection*{II $\mathcal S(\mathbb{R}^d;\mathbb{C})$}
+\begin{enumerate}
+\setcounter{enumi}{5}
+\item 固定变量后$f(x_1,\cdot)\in\mathcal S(\mathbb{R};\mathbb{C})$.
+\item $\gamma(x)=e^{-x^2}\in\mathcal S(\mathbb{R};\mathbb{C})$处处非零.
+\item $f\otimes g\in\mathcal S(\mathbb{R}^2;\mathbb{C})$.
+\item $V$对$\partial_k,M_k$稳定且仅有界函数$\Rightarrow V\subset\mathcal S$.
+\item $h\in\mathcal O,f\in\mathcal S\Rightarrow hf\in\mathcal S$.
+\item 控制收敛定理的二维版本.
+\end{enumerate}
+
+\subsection*{III 交换自同态}
+与$\partial_k,M_k$交换的$\mathcal S(\mathbb{R}^2)$自同态是位似变换.
+\begin{enumerate}
+\setcounter{enumi}{10}
+\item 单变量$L$与M交换$\Rightarrow L(f)=\psi f$. 再与D交换$\Rightarrow L=\alpha I$.
+\item 双变量$T$与$\partial_k,M_k$交换$\Rightarrow$位似.
+\end{enumerate}
+
+\subsection*{IV Fourier变换}
+$\hat f(\xi)=\int_{\mathbb{R}^2}e^{-i\langle x|\xi\rangle}f(x)dx$.
+\begin{enumerate}
+\setcounter{enumi}{15}
+\item $\Gamma(f)(z,t)=\int e^{-izt}f(t,s)ds\in\mathcal S$.
+\item $\partial_k\hat f=-i\widehat{M_kf}$, $M_k\hat f=-i\widehat{\partial_k f}$.
+\item $\hat{\hat f}=\alpha\check f$, $\check f(x)=f(-x)$.
+\item $\int g\hat f=\int\hat g f$（Plancherel）.
+\end{enumerate}
+
+\subsection*{V 准Hilbert结构}
+$\langle h_1,h_2\rangle=\operatorname{Re}\int\overline{h_1}h_2$.
+\begin{enumerate}
+\setcounter{enumi}{20}
+\item 若$(f_n),(g_n)$有界弱收敛0且$(\partial_1f_n),(\partial_2g_n)$有界，则$\langle f_n,g_n\rangle\to0$.
+\item Rellich定理：紧支撑有界弱收敛+一阶导有界$\Rightarrow$强收敛.
+\item 向量场情形：散度旋度有界时$\langle\!\langle F_n,G_n\rangle\!\rangle\to\langle\!\langle F,G\rangle\!\rangle$.
+\end{enumerate}
+
+\section{数学D（U）：狄利克雷级数与L函数}
+卷积$(f*g)(n)=\sum_{d\mid n}f(d)g(n/d)$。狄利克雷级数$L(s,f)=\sum f(n)/n^s$。$\tau_k=\mathbf 1*\cdots*\mathbf 1$（$k$次），$D_k(s,f)=L(s,\tau_k f)$。
+
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]
+\item $f$奇$p$-周期$\Rightarrow\sum_{k=1}^p f(k)=0$。
+\item Abel求和：$\sum_{n\le x}h(n)g(n)=S_h(x)g(x)-\int_1^x S_h(t)g'(t)dt$。
+\item 双曲线法：$S_{f*g}(x)=\sum_{n\le y}g(n)S_f(x/n)+\sum_{n\le x/y}f(n)S_g(x/n)-S_f(x/y)S_g(y)$。
+\item 完全积性$f$：$L(s,f)=\prod_{\ell}(1-f(\ell)/\ell^s)^{-1}$（$s>1$）。
+\item $|S_f(x)|\le Mx^\alpha\Rightarrow L(s,f)=s\int_1^\infty S_f(t)t^{-s-1}dt$（$s>\alpha$）。
+\item $\zeta(s)=\sum 1/n^s$，$\lim_{s\to1}(s-1)\zeta(s)=1$。
+\end{enumerate}
+
+$\widehat G$为$(\ZZ/p\ZZ)^\times\to\mathbb U$的同态。$\chi$模$p$特征：完全积性，$\gcd(n,p)>1$时$\chi(n)=0$。
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]\setcounter{enumi}{7}
+\item $\chi$完全积性。$\chi$奇$\iff\chi(-1)=-1$。$(\chi\tau_{k+1})(n)=(\chi*(\chi\tau_k))(n)$。
+\item $G$为$p-1$阶循环群。非主特征$\chi\neq\chi_0\Rightarrow\sum_{a=1}^{p}\chi(a)=0$。
+\item 正交关系：$\sum_\chi\chi(n)\overline\chi(c)=p-1$若$n\equiv c\pmod p$，否则为0。
+\item 对$\chi\neq\chi_0$及$\varepsilon>0$，$|S_{\chi\tau_k}(x)|\le M_k(p,\varepsilon)x^{1-1/k+\varepsilon}$。
+\item 故$D_k(s,\chi)$在$s>1-1/k$收敛且$D_k(1,\chi)=L(1,\chi)^k$。
+\end{enumerate}
+
+定义
+\[
+x_k(r;p)=\frac1{p^k}\sum_{\substack{m_1,\dots,m_k\ge0\\m_1\cdots m_k\equiv r\pmod p}}
+   \cot(\pi m_1/p)\cdots\cot(\pi m_k/p).
+\]
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]\setcounter{enumi}{12}
+\item $r\mapsto x_k(r;p)$奇$p$-周期。
+\item $\lim_{N\to\infty}\sum_{|n|\le N,n\equiv r}\tau_k(|n|)/n=\frac1{p-1}\sum_{\chi\neq\chi_0}\overline\chi(r)(1-\chi(-1))L(1,\chi)^k$。
+\item $\sigma_p(m)=\sum_{a=1}^{p-1}B(a/p)e(am/p)=-\frac i2\cot(\pi m/p)$。
+\item 高斯和$\tau(\chi,n)=\sum_{m=1}^p\chi(m)e(mn/p)$。$|\tau(\chi)|^2=p$。
+\item $\chi$奇：$L(1,\chi)=\frac{\pi}{2p}\sum_{m=1}^p\chi(m)\cot(\pi m/p)$。
+\item $D_k(1,f)=2(\pi/2)^k\sum_{r=1}^{(p-1)/2}f(r)x_k(r;p)$。
+\item $D_k(s,f)$在$s\to1^+$有限极限$\iff f(0)=0,\mu_p(f)=0$。
+\end{enumerate}
+
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]\setcounter{enumi}{19}
+\item $\QQ[\alpha]=\QQ(\alpha)$对代数元$\alpha$成立。
+\item $P_p(X)=X^{p-1}+\cdots+1$不可约。$\QQ[\xi_p]$有自同构$\Phi_c:\xi_p\mapsto\xi_p^c$。
+\item $i^kx_k(r;p)\in\QQ(\xi_p)$，$\Phi_c(i^kx_k(r;p))=i^kx_k(c^kr;p)$。
+\item 矩阵$A_m(\mathbf v)$循环结构。$\det(A_m(\mathbf v))$公式通过傅立叶变换。
+\item $\det(A_{(p-1)/2}(\mathbf x))\propto\prod_{\ell}L(1,\chi^\ell)^k$。故若所有奇特征$L(1,\chi)\neq0$，则$\{f\in\mathcal F_p^-(\ZZ,\QQ):D_k(1,f)=0\}$维数0。
+\item $p\equiv3\pmod4$时，实奇特征$\chi$满足$L(1,\chi)\neq0$。
+\end{enumerate}
+
+\chapter{2020 年}
+
+\section{数学A：有理对称矩阵特征值}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：有理系数对称矩阵特征值的刻画（全实数）.
+\end{center}
+
+\subsection*{第一部分}
+\begin{enumerate}
+\item $M=\begin{pmatrix}0&1\\1&0\end{pmatrix}$以$\pm1$为特征值，取$M+\sqrt2 I$.
+\item $\sqrt3$不是$\mathcal S_2(\mathbb{Q})$特征值：特征多项式必$X^2-3$，但整数三元组$x^2+y^2=3z^2$无解.
+\item 若$A^2=qI_n$可构造$B\in\mathcal S_{2n}(\mathbb{Q})$使$B^2=(q+1)I_n$. 从而对$q_1,\dots,q_d>0$存在两两可交换$M_i^2=q_iI_n$.
+\item $\sqrt[3]{2}$不是特征值：否则$X^3-2$整除特征多项式，整除性矛盾.
+\item $\cos(2\pi/n)$是$\mathcal S_n(\mathbb{Q})$特征值（通过构造正交矩阵）.
+\end{enumerate}
+
+\subsection*{第二部分}
+$P(X)=\prod(X-\lambda_i)$, $N_n=\sum\lambda_i^n$.
+\begin{enumerate}
+\setcounter{enumi}{5}
+\item 倒置多项式$Q(X)=X^dP(1/X)=\prod(1-\lambda_iX)$.
+\item $Q'/Q=-\sum N_{n+1}x^n$在0附近.
+\item $P\in\mathbb{Q}[X]\iff\forall n\ge1,N_n\in\mathbb{Q}$.
+\item 若$\prod(X-\alpha_i),\prod(X-\beta_j)\in\mathbb{Q}[X]$，则$\prod(X-\alpha_i\beta_j)$和$\prod(X-\alpha_i-\beta_j)\in\mathbb{Q}[X]$.
+\end{enumerate}
+
+\subsection*{第三部分}
+$z$全实（全正）若存在有理多项式以$z$为根且所有根实（正实）.
+\begin{enumerate}
+\setcounter{enumi}{9}
+\item 有理对称矩阵特征值全实.
+\item 全实数构成$\mathbb{R}$子域；全正数对加乘封闭，非零元倒数全正.
+\item $x$全实$\iff x^2$全正.
+\end{enumerate}
+
+\subsection*{第四部分}
+存在线性泛函$t:\mathcal R\to\mathbb{Q}$在正元上正定. 对全实$z$构造$S=(t(z^{i+j}))$正定，$M$为伴随矩阵，$SM$对称故$RMR^{-1}\in\mathcal S_d(\mathbb{Q})$以$z$为特征值.
+
+\section{数学B：大偏差与振荡积分}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：大偏差原理、Laplace方法与Fresnel积分.
+\end{center}
+
+\subsection*{第一部分}
+$X_k\in\{\pm1\}$等概，$S_n=\frac1n\sum X_k$, $\psi(\lambda)=\log(\frac12 e^\lambda+\frac12 e^{-\lambda})$.
+\begin{enumerate}
+\item Chernoff界：$\mathbb P[Z\ge t]\le e^{-\lambda t}\mathbb E[e^{\lambda Z}]$.
+\item $\mathbb P[S_n\ge0]\ge\frac12$.
+\item $\frac1n\log\mathbb P[S_n\ge t]\le\inf_{\lambda\ge0}(\psi(\lambda)-\lambda t)$.
+\item $m(\lambda)=\mathbb E[X_1e^{\lambda X_1}]/\mathbb E[e^{\lambda X_1}]$严格增，对$t\in[0,1[$存在唯一$\lambda$使$m(\lambda)=t$.
+\item $\mathbb E[(S_n-m(\lambda))^2 D_n(\lambda)]\le\frac4n$, $D_n(\lambda)=e^{\lambda nS_n-n\psi(\lambda)}$.
+\item $\frac1n\log\mathbb P[S_n\ge t]\to\inf_{\lambda\ge0}(\psi(\lambda)-\lambda t)$对$t\in[0,1[$.
+\end{enumerate}
+
+\subsection*{第二部分}
+Laplace方法：$f$在$x_0$取唯一最大值$f''(x_0)<0$时
+$$\int_a^b e^{tf(x)}dx\sim e^{tf(x_0)}\sqrt{\frac{2\pi}{t|f''(x_0)|}}.$$
+由$n!=\int_0^\infty e^{-t}t^n dt$得Stirling公式.
+
+\subsection*{第三部分}
+Fresnel积分$\int_0^a\sin(x^2)dx$收敛到$\sqrt{2\pi}/4$.
+对光滑$f,g$且$f'$唯一零点$x_0$, $f''(x_0)>0$的相位驻定：
+$$\int_0^1 g(x)\sin(tf(x))dx\sim g(x_0)\sin(tf(x_0)+\frac\pi4)\sqrt{\frac{2\pi}{tf''(x_0)}}.$$
+
+\section{数学C：凸优化与对偶}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：凸优化、KKT定理与Uzawa对偶算法.
+\end{center}
+
+\subsection*{I 预备}
+\begin{enumerate}
+\item $f$凸$\iff f(y)\ge f(x)+\langle\nabla f(x),y-x\rangle$（可微时）.
+\item $\nabla f(x^*)=0$且$f$凸$\Rightarrow$全局最小.
+\item $\alpha$-凸：$f(y)\ge f(x)+\langle\nabla f(x),y-x\rangle+\frac\alpha2\|y-x\|^2$.
+\item 闭凸集投影$P_C(x)$由$\langle x-P_C(x),y-P_C(x)\rangle\le0$刻画，Lipschitz.
+\item $K$-容许锥$A_K(x)$：$x^*$局部最小$\Rightarrow\langle\nabla f(x^*),h\rangle\ge0$对$h\in A_K(x^*)$.
+\end{enumerate}
+
+\subsection*{II 罚函数法}
+$f$ $\alpha$-凸，$K=\{g_i\le0\}$，$f_k(x)=f(x)+k\sum\max(0,g_i)^2$.
+$x_k\to x^*$且$f_k(x_k)\to f(x^*)$.
+
+\subsection*{III KKT定理}
+Farkas引理：$C=\{\sum\mu_i u_i:\mu_i\ge0\}$凸闭.
+$x^*$局部最小且约束规格成立$\Rightarrow\nabla f(x^*)+\sum\mu_i^*\nabla g_i(x^*)=0$, $\mu_i^*g_i(x^*)=0$.
+凸时KKT条件充分.
+
+\subsection*{IV 对偶}
+Lagrange函数$\mathcal L(x,\mu)=f(x)+\sum\mu_i g_i(x)$. 
+鞍点$\Rightarrow$原问题与对偶问题最优值相等.
+Uzawa算法：$\mu_{k+1}=P_{\mathbb{R}_+^p}(\mu_k+\rho g(x_{\mu_k}))$收敛到最优.
+
+\section{数学D（U）：简单函数分类与Euler数}
+$f$简单：连续，极值集$E(f)$有限，$f|_{E(f)}$单射。$\mathcal S_n=\{f\in\mathcal S:|E(f)|=n\}$。
+$\sigma_f=\beta_{\mathcal E(f)}\circ f\circ\beta_{E(f)}^{-1}\in\Sigma_n$。
+$\MD(n)$：$\sigma(k)<\sigma(k+1)$（$k$奇），$\sigma(k)>\sigma(k+1)$（$k$偶）。$\DM(n)$相反。
+
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]
+\item $f\in\mathcal S_n\Rightarrow\sigma_f\in\MD(n)\cup\DM(n)$。
+\item $f\sim g\iff\sigma_f=\sigma_g$（对趋于无穷发散函数）。
+\item 等价类在$C_b^0$中道路连通。存在联系$\mathcal S_0$与$\mathcal S_2$的道路。
+\end{enumerate}
+
+定义
+\[
+Y_i(x)=\int_0^{x_i}t\prod_{j=1}^{n-1}(x_j-t)\,dt,
+\]
+则$Y:O_{n-1}\to U_{n-1}$为同胚。
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]\setcounter{enumi}{3}
+\item 对$\lim_{x\to\pm\infty}|f(x)|+\infty$的$f\in\mathcal S_n$，存在$g\in P_{n+1}$使$f\sim g$。
+\end{enumerate}
+
+$B(n,k)=\{\sigma\in\MD(n+1):\sigma(2)-\sigma(1)=k+1\}$。
+$C(n,s,k)=\{\sigma\in\MD(n+2):\sigma(2)-\sigma(1)=s+1,n+2-\sigma(2)=k\}$。
+递归计算$|\MD(n)|$。
+
+$E_n=|\MD(n)|$。$2E_{n+1}=\sum\binom niE_iE_{n-i}$。
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]\setcounter{enumi}{9}
+\item $f(x)=\sum E_nx^n/n!=\tan(x/2+\pi/4)=1/\cos x+\tan x$。
+\item $1/\cos x=\sum E_{2n}x^{2n}/(2n)!$，$\tan x=\sum E_{2n+1}x^{2n+1}/(2n+1)!$。
+\item 算子$D(X^k)=k(X^{k-1}+X^{k+1})$。$\delta_m$的矩阵$M_m$满足$C_m=YC_{m-1}-m(m-1)C_{m-2}$。
+\item 奇素数$p$：$(M_{p-1})^{p-1}\equiv(-1)^{(p-1)/2}I_p\pmod p$。
+\item $E_{2n+1}$模$p$周期：周期$(p-1)/2$（$p\equiv1\pmod4$）或$p-1$（$p\equiv3\pmod4$）。
+\end{enumerate}
+
+$\widehat{\mathcal S}=\{f\in\mathcal S_*:\lim_{x\to-\infty}f=-\infty,\lim_{x\to+\infty}f=+\infty\}$。
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]\setcounter{enumi}{16}
+\item 极值配对双射$\Phi:\operatorname{Ma}(f)\to\operatorname{Mi}(f)$。
+\item $C(f)=\{f(M)-f(\Phi(M)):M\in\operatorname{Ma}(f)\}\cup\{0\}$在扰动下连续变化（Hausdorff度量）。
+\end{enumerate}
+
+\chapter{2021 年}
+
+\section{数学A：$\mathrm{GL}_n(\mathbb{Z})$ 的有限子群}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：$\mathrm{GL}_n(\mathbb{Z})$的有限子群及其基数上界.
+\end{center}
+
+\subsection*{预备}
+\begin{enumerate}
+\item 单位根模为1.
+\item 阶$d$元素可对角化，特征值为$d$次单位根.
+\item $v_q(m!)=\sum_{i\ge1}\lfloor m/q^i\rfloor$.
+\end{enumerate}
+
+\subsection*{1 有限阶元素}
+$g\in\mathrm{GL}_2(\mathbb{Z})$有限阶时$|\operatorname{Tr}(g)|\le2$. 实特征值$\Rightarrow d\in\{1,2\}$；无实特征值$\Rightarrow$特征多项式$X^2+1,X^2+X+1,X^2-X+1$. 故$d\in\{1,2,3,4,6\}$.
+对一般$n$，特征多项式有限多个，故可能阶有限.
+
+\subsection*{2 有限子群}
+$m\ge3$时约化映射$G\to\mathcal M_n(\mathbb{Z}/m\mathbb{Z})$单射，故$\operatorname{card}(G)\le3^{n^2}$.
+
+\subsection*{3 $p$-子群元素迹}
+$G$基数$p^r$. $\operatorname{Tr}(g)\equiv n\pmod p$. 对素数$\ell>2n$有$\operatorname{Tr}(g^\ell)=\operatorname{Tr}(g)$.
+通过$p$-进赋值分析得$\operatorname{Tr}(g)\in\{n-pv:0\le v\le\lfloor n/(p-1)\rfloor\}$.
+
+\subsection*{4 $p$-子群基数}
+$\sum_{g\in G}\operatorname{Tr}(g)^s$被$|G|$整除. 由此$r\le\lfloor n/(p-1)\rfloor+v_p(\lfloor n/(p-1)\rfloor!)$.
+最终$\operatorname{card}(G)\le4^n$.
+
+\section{数学B：Zeta分布与数论}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：Zeta分布的统计性质、Gamma函数与Euler数.
+\end{center}
+
+$X\sim\text{Zeta}(s)$: $\mathbb P(X=n)=\zeta(s)^{-1}n^{-s}$.
+
+\subsection*{第I部分}
+\begin{enumerate}
+\item $\mathbb P(n\mid X)=n^{-s}$；$\{p_i^{\alpha_i}\mid X\}$独立.
+\item $\zeta(s)^{-1}=\prod(1-p_k^{-s})$.
+\item $\nu_{p_k}(X)$独立，服从几何分布.
+\item $g(n)=r_1(n)-r_3(n)$积性，$\mathbb E(g(X))=\prod\frac1{1-\chi_4(p)p^{-s}}$.
+\item $\mathbb E(\chi_4(X))=\frac1{\zeta(s)}\prod\frac1{1-\chi_4(p)p^{-s}}$.
+\item $\sum(-1)^n/(2n+1)^s$收敛，和为$\mathbb E(g(X))$.
+\end{enumerate}
+
+\subsection*{第II部分}
+\begin{enumerate}
+\setcounter{enumi}{9}
+\item $\sin((2n+1)\theta)=\sin\theta P_n(\sin^2\theta)$，$P_n$根为$\sin^2(k\pi/(2n+1))$.
+\item $\sin(\pi x)=\pi x\prod_{k=1}^\infty(1-x^2/k^2)$（Euler无穷乘积）.
+\end{enumerate}
+
+\subsection*{第III部分}
+定义$\Gamma$函数：$\Gamma(x)=\lim_{n\to\infty}\frac1x e^{-\gamma x}\prod_{k=1}^n\frac{e^{x/k}}{1+x/k}$.
+$\Gamma(x+1)=x\Gamma(x)$，$(\ln\Gamma)''(x)=\sum_{k\ge0}(x+k)^{-2}$.
+满足$f(1)=1,f(x+1)=xf(x)$且$\ln f$凸的函数唯一（Bohr-Mollerup定理）.
+Beta函数：$\int_0^\infty\frac{t^{x-1}}{(1+t)^{x+a}}dt=\frac{\Gamma(x)\Gamma(a)}{\Gamma(x+a)}$.
+余元公式：$\int_0^\infty\frac{t^{x-1}}{1+t}dt=\frac{\pi}{\sin(\pi x)}$.
+
+\subsection*{第IV部分}
+$\frac{\pi}{\sin(\pi x)}=\sum_{n\ge0}(-1)^n(\frac1{n+x}+\frac1{n+1-x})$.
+Euler数$E_{2k}$定义为$\frac1{\cos x}=\sum_{k\ge0}E_{2k}\frac{x^{2k}}{(2k)!}$.
+$\sum_{n\ge0}\frac{(-1)^n}{(2n+1)^{2k+1}}=\frac{\pi^{2k+1}}{2^{2k+2}(2k)!}E_{2k}$.
+$E_0=1,E_2=1,E_4=5$.
+
+\section{数学C：非典型交集}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：有理函数与超越函数的非典型交集.
+\end{center}
+
+\subsection*{I 有理函数}
+设$F\in\mathbb{C}(X)$满足$F(K\setminus\mathcal P(F))\cap K$无限，则$F\in K(X)$.
+设$\mathbb U=\{z:|z|=1\}$. $F$称为特殊的若$\{z\in\mathbb U\setminus\mathcal P(F):F(z)\in\mathbb U\}$无限.
+\begin{enumerate}
+\item 特殊有理函数形如$F(X)=X^d\prod_{i=1}^n\frac{X-\alpha_i}{1-\overline{\alpha_i}X}$.
+\item 若$F(\Lambda\setminus\mathcal P(F))\subset\Lambda$（$\Lambda$单位根集），则$F(X)=X^d$.
+\end{enumerate}
+
+\subsection*{II 超越情况}
+$f\in C^\infty(I,\mathbb{R})$超越（不满足任何代数微分方程）.
+定理：对任意$d\ge1$，存在$c_1$使$|\Gamma(f)\cap C|\le c_1$对任意$d$-曲线$C$.
+\begin{enumerate}
+\setcounter{enumi}{16}
+\item $f(x)=e^{\alpha x}$（$\alpha\ne0$）是超越的.
+\item Vandermonde型行列式不等式.
+\item $|\Gamma(f)\cap\frac1n\mathbb{Z}^2|\le c_3 n^\varepsilon$对任意$\varepsilon>0$.
+\end{enumerate}
+\section{数学D（U）：随机矩阵乘积}
+$M^{(1)},\dots$独立同分布$GL_d(\CC)$值，分布$\mu$有限支撑$S$。记$\Psi_n=M^{(n)}\cdots M^{(1)}$。
+
+\medskip\noindent\textbf{预备题：}$d=1$时
+\[
+\frac1n\log|\Psi_n|\xrightarrow{P}\EE[\log|Z^{(1)}|]
+\]
+（弱大数定律）。
+
+$\rho(A)=\max\{|\lambda|:\lambda\in\Spec(A)\}$。
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]
+\item $\|AB\|\le\|A\|\|B\|$。\quad 2. $\rho(A)^n\le\|A^n\|$。
+\item $A$上三角：$\#\mathcal E_n(i,j)=\binom{n-1+(j-i)}{n-1}$，$|(A^n)_{i,j}|\le C_A n^{d-1}\rho(A)^n$。
+\item \textbf{Gelfand定理：}$\lim_{n\to\infty}\frac1n\log\|A^n\|=\log\rho(A)$。
+\item 对任意范数$N(\cdot)$，$\frac1n\log N(A^n)\to\log\rho(A)$。
+\item $\|A^d\|\le(2^d-1)\rho(A)\|A\|^{d-1}$。$A\mapsto\rho(A)$连续。
+\end{enumerate}
+
+$(u_n)$次可加$\Rightarrow u_n/n\to\inf_{k\ge1}u_k/k$（Fekete引理）。
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]\setcounter{enumi}{6}
+\item $\alpha^n\le\|\Psi_n\|\le\beta^n$。
+\item $\EE[\log\|\Psi_n\|]$与$\log\EE[\|\Psi_n\|]$皆次可加。$\Rightarrow\exists\ell(\mu),\xi(\mu)$：
+$\frac1n\EE[\log\|\Psi_n\|]\to\ell(\mu)$, $\frac1n\log\EE[\|\Psi_n\|]\to\xi(\mu)$。
+\item $\ell(\mu)\le\xi(\mu)$。$\ell(\mu)\ge\EE[\log|\det M^{(1)}|^{1/d}]$。
+\item 范数$N(A)=\sum|a_{ij}|$：$\xi(\mu)\le\log\rho(\EE[|M^{(1)}|])$。
+\end{enumerate}
+
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]\setcounter{enumi}{10}
+\item 对角矩阵：$\ell(\mu)=\max_k\EE[\log|M_{kk}^{(1)}|]$, $\xi(\mu)=\max_k\log\EE[|M_{kk}^{(1)}|]$。
+\item 可交换矩阵：存在基使所有矩阵上三角。$\xi(\mu)=\max_k\log\EE[|\mathfrak M_{kk}^{(1)}|]$。
+\item 交换子例子：$D=\begin{pmatrix}2&0\\0&1/2\end{pmatrix},R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$。
+$\mu_p=p\delta_D+(1-p)\delta_R$。$\ell(\mu_p)=0$对$p\in]0,1[$，
+$\xi(\mu_p)=\log\frac{5p+\sqrt{16-32p+25p^2}}4$。
+\end{enumerate}
+
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]\setcounter{enumi}{14}
+\item $\|\Psi_n\|\le\|Q_{k_0}^{(1)}\|\cdots\|Q_{k_0}^{(q)}\|\|Q_r\|$（块分解）。
+\item 弱大数定律$\Rightarrow\PP(\frac1n\log\|\Psi_n\|\ge\ell(\mu)+\varepsilon)\to0$。
+\item $X_n\in[a,b]$，$\EE[X_n]\to\ell$且$\PP(X_n\le\ell+\varepsilon)\to1\Rightarrow X_n\xrightarrow{P}\ell$。
+\item \textbf{Furstenberg--Kesten定理：}$\frac1n\log\|\Psi_n\|\xrightarrow{P}\ell(\mu)$。
+\item 交换情形：$\ell(\mu)=\max_k\EE[\log|\mathfrak M_{kk}^{(1)}|]$（$d=2$时直接证，一般情形同理）。
+\end{enumerate}
+
+\chapter{2022 年}
+
+\section{数学A：欧几里得空间中的p-体积}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：子空间夹角、体积与交错形式空间.
+\end{center}
+
+$E$为$d$维欧几里得空间，$[x_1,\dots,x_p]=\det((x_1|\cdots|x_p))$，$\operatorname{Gram}(u,v)_{i,j}=\langle u_i,v_j\rangle$.
+
+\subsection*{第I部分}
+设$V,V'$为$p$维子空间.
+\begin{enumerate}
+\item 存在标准正交基$u=(u_1,\dots,u_p)\subset V$, $u'=(u'_1,\dots,u'_p)\subset V'$使$\langle u_k,u'_k\rangle$为递推极大.
+\item 若$\dim(V\cap V')\ge1$，则前$\dim(V\cap V')$个$u_k=u'_k$.
+\item $W_k=\operatorname{Vect}(u_k,u'_k)$两两正交.
+\item 存在$0\le\theta_1\le\cdots\le\theta_p\le\pi/2$使$\cos\theta_k=\langle u_k,u'_k\rangle$.
+\item $\det(\operatorname{Gram}(u,u'))=\prod_{k=1}^p\cos\theta_k\le1$，等号$\iff V=V'$.
+\end{enumerate}
+
+\subsection*{第II部分}
+定义$\Omega_p(e)(u)=\det(\operatorname{Gram}(e,u))\in\mathcal{A}_p(E,\mathbb{R})$.
+\begin{enumerate}
+\setcounter{enumi}{5}
+\item $\Omega_p(e)\in\mathcal{A}_p(E,\mathbb{R})$；$\Omega_p(e)(u)=\Omega_p(u)(e)$；$\Omega_p\in\mathcal{A}_p(E,\mathcal{A}_p(E,\mathbb{R}))$.
+\item $e'=Me\Rightarrow\Omega_p(e')=\det(M)\Omega_p(e)$.
+\item $\Omega_p(e)\ne0\iff e$自由；$\Omega_p(e)(e)\ge0$.
+\item $\operatorname{vol}_p(e)=\sqrt{\det(\operatorname{Gram}(e,e))}$；标准正交族时$\operatorname{vol}_p(b)=1$.
+\item $\operatorname{vol}_p(e)=\|\operatorname{pr}(e_1)\|\operatorname{vol}_{p-1}(e_{2:p})$；Hadamard不等式$\operatorname{vol}_p(e)\le\prod\|e_i\|$.
+\item $|\Omega_p(e)(e')|\le\operatorname{vol}_p(e)\operatorname{vol}_p(e')$.
+\end{enumerate}
+
+\subsection*{第III部分}
+$T_p=\{\alpha=(i_1,\dots,i_p):1\le i_1<\cdots<i_p\le d\}$.
+定义$\langle\omega,\omega'\rangle=\sum_{\alpha\in T_p}\omega(e_\alpha)\omega'(e_\alpha)$.
+\begin{enumerate}
+\setcounter{enumi}{9}
+\item $\omega=\sum_{\alpha\in T_p}\omega(e_\alpha)\Omega_p(e_\alpha)$；$\langle\cdot,\cdot\rangle$为内积，$(\Omega_p(e_\alpha))$为标准正交基.
+\item $\dim\mathcal{A}_p(E,\mathbb{R})=\binom{d}{p}$；$p=d-1$时$\mathcal{A}_p\cong E$.
+\item $\Omega_p(u)(v)=\langle\Omega_p(u),\Omega_p(v)\rangle$.
+\end{enumerate}
+
+\subsection*{第IV部分}
+定向子空间集$\operatorname{Gr}(p,E)$.
+\begin{enumerate}
+\setcounter{enumi}{12}
+\item $\operatorname{Vect}(e)=\operatorname{Vect}(e')\iff\Omega_p(e),\Omega_p(e')$共线.
+\item $\Psi(V,C)=\Omega_p(e)/\operatorname{vol}_p(e)\in\mathcal{A}_p$单位球面.
+\item $\Psi$单射，$\Psi(\operatorname{Gr}(p,E))$紧.
+\item $\Psi(\operatorname{Gr}(p,E))$弧连通$\iff p\le d-1$.
+\end{enumerate}
+
+\section{数学B：Zeta函数与概率测度}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：余切展开、概率测度紧致性与最大公约数分布.
+\end{center}
+
+\subsection*{第一部分}
+$f(x)=\pi\cot(\pi x)$, $g(x)=\frac1x+\sum_{n\ge1}(\frac1{x+n}+\frac1{x-n})$.
+\begin{enumerate}
+\item $g$级数收敛，$f,g,D=f-g$奇函数且周期1.
+\item $f(\frac x2)+f(\frac{1+x}2)=2f(x)$；$g$也满足.
+\item $D$可连续延拓为$\tilde D$，$\tilde D(0)=0$.
+\item 通过$\tilde D(\alpha/2^n)=M$得$D\equiv0$，故
+$$\pi x\cot(\pi x)=1+2\sum_{n\ge1}\frac{x^2}{x^2-n^2}.$$
+\item $h(x)=\frac{x}{e^x-1}=1-\frac x2+\sum_{k\ge1}\frac{(-1)^{k-1}\zeta(2k)}{2^{2k-1}\pi^{2k}}x^{2k}$.
+\item $b_n$满足递推$\sum_{k=0}^n\frac{b_k}{k!(n+1-k)!}=[n=0]$.
+\item $b_2=\frac1{12},b_4=-\frac1{720},b_6=\frac1{30240}$，故$\zeta(2)=\frac{\pi^2}6,\zeta(4)=\frac{\pi^4}{90},\zeta(6)=\frac{\pi^6}{945}$.
+\end{enumerate}
+
+\subsection*{第二部分}
+$E$可数无限，$\mathcal{M}(E)$概率测度集，$\|\mu\|=\sup_{A\subset E}|\mu(A)|$.
+\begin{enumerate}
+\setcounter{enumi}{8}
+\item $\mathcal{M}(E)\subset\mathcal{B}(\mathcal{P}(E),\mathbb{R})$，$\|\cdot\|$为范数.
+\item 范数收敛$\Rightarrow$逐点收敛；反之亦成立（用有限子集$F_\varepsilon$逼近）.
+\item 对角线法：对$(\mu_n)$存在子列$(\mu_{\psi(k)})$使$\mu_{\psi(k)}(x_i)\to\mu_\infty(x_i)$.
+\item 若$(\mu_n)$紧致（$\forall\varepsilon,\exists F_\varepsilon$有限使$\mu_n(F_\varepsilon)\ge1-\varepsilon$），则$\mu_\infty$为概率测度且为聚点.
+\end{enumerate}
+
+\subsection*{第三部分}
+$X$取值$E$，分布$\mu_X(A)=\mathbb{P}(X\in A)$.
+\begin{enumerate}
+\setcounter{enumi}{13}
+\item $\|\mu_X-\mu_Y\|\le\mathbb{P}(X\ne Y)$.
+\item $X_n\to X$几乎必然$\Rightarrow\|\mu_{X_n}-\mu_X\|\to0$.
+\item $\psi_n(x)=\prod_{i=1}^n p_i^{\nu_{p_i}(x)}$，则$\mathbb{P}(X=x)=\lim_{n\to\infty}\mathbb{P}(\psi_n(X)=x)$.
+\end{enumerate}
+
+\subsection*{第四部分}
+\begin{enumerate}
+\setcounter{enumi}{17}
+\item 若$\mu_1(\mathbb{N}^*r)=\mu_2(\mathbb{N}^*r)$对所有$r$，则$\mu_1=\mu_2$（通过Eratosthenes筛法）.
+\item 紧致+整除概率收敛$\Rightarrow$分布收敛.
+\item $Z_n^{(s)}=$从$\{1,\dots,n\}$中$s$个独立均匀随机变量的GCD，$P_n(s)\to1/\zeta(s)$.
+\item $P_n(2)\to6/\pi^2$, $P_n(4)\to90/\pi^4$, $P_n(6)\to945/\pi^6$.
+\end{enumerate}
+
+\section{数学C：形式幂级数与线性化}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：形式幂级数的合成、逆与线性化定理.
+\end{center}
+
+$\mathbb{C}[[z]]$为形式幂级数环，$\mathcal{O}_k$为前$k$项为零的级数.
+$f\prec g\iff|(f)_k|\le|(g)_k|$，$\rho(f)$收敛半径.
+
+\subsection*{A 初步}
+\begin{enumerate}
+\item $\hat f(|z|)<\infty\Rightarrow$级数收敛且$|f(z)|\le\hat f(|z|)$.
+\item $f\prec g\Rightarrow\rho(f)\ge\rho(g)$.
+\item $\rho(\hat f)=\rho(f)$.
+\item $\widehat{f\cdot g}\prec\hat f\cdot\hat g$，$\rho(f\cdot g)\ge\min(\rho(f),\rho(g))$.
+\end{enumerate}
+
+\subsection*{B 合成}
+$f\circ g$定义：$(f\circ g)_m=\sum_{k\ge0}(f)_k(g^k)_m$.
+\begin{enumerate}
+\setcounter{enumi}{4}
+\item $f\in\mathcal{O}_n,g\in\mathcal{O}_1\Rightarrow f\circ g\in\mathcal{O}_n$.
+\item $\widehat{f\circ g}\prec\hat f\circ\hat g$；$\rho(f),\rho(g)>0\Rightarrow\rho(f\circ g)>0$.
+\item 系数非负时$h\prec g\Rightarrow f\circ h\prec f\circ g$.
+\item $f\circ g(z)=f(g(z))$当$|z|<\rho(\hat f\circ\hat g)$.
+\item $(f\circ g)\circ h=f\circ(g\circ h)$.
+\end{enumerate}
+
+\subsection*{C 控制级数}
+$g\prec a(I+g^2/(b-g))$$(a,b>0)$时$\rho(g)>0$.
+
+\subsection*{D 逆级数}
+$f=\lambda z+F$, $F\in\mathcal{O}_2$, $\lambda\ne0$. 存在唯一$f^\dagger$使$f^\dagger\circ f=I=f\circ f^\dagger$.
+若$\rho(f)>0$则$\rho(f^\dagger)>0$.
+对$f=I+F$，$G=f^\dagger-I$满足$[G]_{d+1}+F\circ(I+[G]_d)\in\mathcal{O}_{d+2}$.
+
+\subsection*{E 形式线性化}
+$f=\lambda z+F$, $\lambda$非单位根. 存在唯一$h=I+H$ ($H\in\mathcal{O}_2$)使$h^\dagger\circ f\circ h=\lambda z$.
+
+\subsection*{F 双曲情形}
+$|\lambda|\notin\{0,1\}$且$\rho(f)>0\Rightarrow\rho(h)>0$（用$\omega>0$控制分母）.
+
+\subsection*{G 椭圆情形}
+$|\lambda|=1$非单位根. 通过尺度化方法$F_k\in\mathcal{O}_{1+2^k}$, $\hat F_k(r_k)\le r_k$，构造收敛递推$h_k\to h$，证明$\rho(h)>0$对许多$\lambda$.
+\section{数学D（U）：二次曲面的有理点}
+$V=\RR^3$，$B(v,w)=3x_vx_w+3y_vy_w-z_vz_w$。$\mathcal H=\{v:B(v,v)=-1,z_v>0\}$。$V_\ZZ$为整数坐标，$\operatorname{ht}(v)$为$kv\in V_\ZZ$的最小$k$。$P_k=\{v\in\mathcal H\cap V_\QQ:kv\in V_\ZZ\}$，$P_{\le h}=\bigcup_{k\le h}P_k$。
+
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]
+\item $P_a(x)=x-\lambda x(x-a)(x-1)$满足$P([0,1])=[0,1]$递增。
+\item $P_a^{\circ n}$在$]a,1]$紧子集上一致收敛到1，$[0,a[$上收敛到0。
+\item $\mathcal T([-1,1])=\operatorname{Vect}\{e^{i\pi kt}\}$为代数。
+\item $f_{b,n}(t)=P_{\cos b}^{\circ n}(\cos^2(\pi t/2))$在$]-\cos b,\cos b[$上收敛到1，其余到0。
+\item 存在$f_\varepsilon\in\mathcal T([-1,1]^2)$逼近矩形特征函数。
+\item 若$\frac1{|E_n|}\sum e_{u,v}\to0$对$(u,v)\neq(0,0)$，则$E_n$在$[-1,1]^2$中等分布。
+\end{enumerate}
+
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]\setcounter{enumi}{6}
+\item $v^\perp$余维1。$B(v,v)\neq0\Rightarrow v^\perp\oplus\operatorname{Vect}(v)=V$。
+\item $v_1,v_2\in\mathcal H\Rightarrow B(v_1,v_2)\le-1$，等号仅当$v_1=v_2$。
+\item $B$在$v^\perp$上正定。
+\end{enumerate}
+
+$G=\{g:B(gu,gv)=B(u,v)\}$。$G_0=\{g\in G:g(\mathcal H)=\mathcal H\}$。
+$s_w(v)=v-2B(v,w)v/B(w,w)$是$G_0$中反射。$\forall u,v\in\mathcal H,\exists w:s_w(u)=v$。
+
+$\ell(\gamma)=\int\sqrt{B(\gamma',\gamma')}$。$d(u,v)=\inf\ell(\gamma)$为双曲距离，故$\ch(d(u,v))=-B(u,v)$。
+$\mathcal H$的参数化：
+\[
+F(t,\theta)=\Bigl(\frac1{\sqrt3}\sh t\cos\theta,\;\frac1{\sqrt3}\sh t\sin\theta,\;\ch t\Bigr).
+\]
+
+$\Gamma=\{g\in G_0:g(V_\ZZ)=V_\ZZ\}$。$s_{w_1},s_{w_2},s_{w_3}\in\Gamma$。
+$\mathcal T=\{v\in\mathcal H:B(v,w_i)\ge0\}$紧。
+$\forall v\in\mathcal H,\exists g\in\Gamma:gv\in\mathcal T$（基本域）。
+
+$P_k(s)=\{v\in P_k:z_v\le s\}$有限。$C_2e^R\le|\Gamma(R)|\le C_1e^R$。
+$C_2's|P_k\cap\mathcal T|\le|P_k(s)|\le C_1's|P_k\cap\mathcal T|$。
+
+$S(d)=\{(a,b)\in(\ZZ/d\ZZ)^2:a^2+b^2=0\}$。$L(u,v,d)=\sum_{(a,b)\in S(d)}e^{2i\pi(ua+vb)/d}$。
+对$p\equiv1\pmod4$，$S(p^\alpha)=\{(a,\pm ja)\}$。$|S_{\mathrm{prim}}(d^2)|\gg d^{2-\varepsilon}$。
+
+$\Psi(s,t)=\bigl(\frac{2s}{1-3s^2-3t^2},\frac{2t}{1-3s^2-3t^2},\frac{1+3s^2+3t^2}{1-3s^2-3t^2}\bigr)$给出$\mathbb D\to\mathcal H$同胚。
+$Q_d=\{(a/d,b/d):d\mid(3a^2+3b^2),d-3a^2-3b^2\text{偶}\}$。
+$|Q_{\le h}|\asymp h^{3/2-\varepsilon}$。序列$Q_{\le n}$在$[-1,1]^2$中等分布。
+$\forall\varepsilon>0,\forall v\in\mathcal H,\forall r>0,\exists h_0:\forall h\ge h_0$，
+$h^{2-\varepsilon}\le|P_{\le h}\cap b_r(v)|\le h^{2+\varepsilon}$。
+
+\chapter{2023 年}
+
+\section{数学A：四元数代数与赋范代数}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：四元数代数、赋范代数分类定理.
+\end{center}
+
+$\mathbb{H}=\{Z(z_1,z_2)\}$四元数代数，基$E,I,J,K$, $I^2=J^2=K^2=-E$.
+$\mathbb{H}_{\mathrm{im}}=\{xI+yJ+zK\}$, $\mathbb{S}=\{U:N(U)=1\}$.
+\begin{enumerate}
+\item $\mathbb{H}$是$\mathcal{M}_2(\mathbb{C})$的子代数，$ZZ^*=N(Z)E$，非零元可逆.
+\item $N(ZZ')=N(Z)N(Z')$；$\mathbb{S}$为子群.
+\item $N(xE+yI+zJ+tK)=x^2+y^2+z^2+t^2$.
+\item $\mathbb{S}$闭且道路连通.
+\item $U,V\in\mathbb{H}_{\mathrm{im}}$正交$\iff UV+VU=0$；$(U,V,UV)$直接标准正交基.
+\item $\operatorname{Aut}(\mathbb{H})\simeq\mathrm{SO}(\mathbb{H}_{\mathrm{im}})=\{\alpha(u,\cdot):u\in\mathbb{S}\}$.
+\end{enumerate}
+定理A：$\|x\|=\|y\|=1\Rightarrow\|x+y\|^2+\|x-y\|^2\ge4$时范数由内积导出.
+$A$代数的无零因子$\mathbb{R}$-代数$\cong\mathbb{R},\mathbb{C}$或$\mathbb{H}$.
+定理C：具乘性范数的$\mathbb{R}$-代数$\cong\mathbb{R},\mathbb{C}$或$\mathbb{H}$.
+
+\section{数学B：幂级数矩阵对角化}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：幂级数系数解析矩阵族的对角化.
+\end{center}
+
+$\mathcal{D}_\rho(\mathbb{R})$实解析函数，$\|f\|_r=\sum|a_n|r^n$.
+\begin{enumerate}
+\item $\mathcal{D}_\rho(\mathbb{R})$对乘加封闭；$\|fg\|_r\le\|f\|_r\|g\|_r$.
+\item $\sum\|f_n\|_r$收敛$\Rightarrow\sum f_n$正规收敛.
+\item $f(0)\ne0\Rightarrow1/f\in\mathcal{D}_r(\mathbb{R})$（$|b_n|\le(2c)^n$）.
+\item $\mathcal{D}_\rho(\mathbb{R})$整环.
+\end{enumerate}
+定理1：$P|_{t=0}$有$d$重根$\lambda$时$P=FG$, $F|_{t=0}=(X-\lambda)^d$.
+通过欧几里得除法迭代$F_{i+1}=F_i+R_i$收敛.
+定理2：$M\in\mathcal{D}_\rho(\mathcal{S}_n(\mathbb{R}))$可被正交矩阵逐点对角化.
+通过构造$Q=(BU|AV)$分块对角化，Gram-Schmidt正交化.
+
+\section{数学C：ODE与微分包含}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：ODE解存在性、Arzela-Ascoli与微分包含.
+\end{center}
+
+\subsection*{I Logistic方程}
+$F_0(y)=ay\ln(\theta/y)$解$\varphi_0(t)=\theta e^{\ln(y_{\text{init}}/\theta)e^{-at}}$.
+$F_\mu(y)=\frac a\mu y(1-(y/\theta)^\mu)$解$\varphi_\mu(t)=\theta(y_{\text{init}}^{-\mu}+(1-(y_{\text{init}}/\theta)^\mu)e^{-at})^{-1/\mu}$.
+$\mu\to0$时$F_\mu\to F_0$, $\varphi_\mu\to\varphi_0$.
+
+\subsection*{II Arzela-Ascoli}
+$A\subset C(K,\mathbb{R}^d)$相对紧$\iff$等度连续且逐点有界.
+对角线法提取子列，证明一致收敛.
+
+\subsection*{III ODE解存在性}
+$F$连续时Cauchy问题$(y'=F(y),y(0)=y_{\text{init}})$有解.
+欧拉折线法构造逼近序列$\phi_N$，通过紧性取一致收敛子列.
+$F(y)=3|y|^{2/3}$, $y_{\text{init}}=0$时有无穷多解.
+
+\subsection*{IV 微分包含}
+$y'(t)\in\mathcal{F}(y(t))$.
+若$\mathcal{F}$满足单调性条件$\langle v_x-v_y,x-y\rangle\le C\|x-y\|^2$则解唯一.
+对分片常数$\mathcal{F}$（$x_1<0$与$x_1>0$不同），分类讨论过$x_1=0$的解.
+\section{数学D（U）：环的有限性性质与矩阵秩}
+$A$交换环。$\mathbb Z[X_1,\dots,X_n]$为整系数多项式环。$M_n(A)$为$n\times n$矩阵环。若$A$为域，则$M\widetilde M=\widetilde MM=(\det M)I_n$，$\det(MN)=\det M\det N$。
+$M$具性质(F)若$\exists$有限$S\subset A$生成$(M,+)$。$A$具性质(F)若$(A,+)$如此。
+$A(S)=\{F(s_1,\dots,s_r):F\in\mathbb Z[X],s_i\in S\}$。$A$具性质(TF)若$\exists$有限$S$使$A=A(S)$。
+
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]
+\item (F)$\Rightarrow$(TF)。\quad 2. $S_1\subset A(S_2)\Rightarrow A(S_1)\subset A(S_2)$。
+\item 有限阿贝尔群与$\ZZ^r$具(F)。
+\item $\ZZ[X_1,\dots,X_n]$具(TF)不具(F)。
+\item $\QQ$不具(TF)。
+\end{enumerate}
+
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]\setcounter{enumi}{4}
+\item $A$具(TF)$\iff\exists$满同态$\ZZ[X_1,\dots,X_n]\twoheadrightarrow A$。
+\item $M$具(F)$\iff\exists$满同态$\ZZ^r\twoheadrightarrow M$。子群继承(F)。
+\item $\ZZ^n$的子群同构于$\ZZ^r\Rightarrow r\le n$。
+\item $B=\ZZ[X,Y](U)$，$U=\{XY^k\}$不具(TF)。
+\end{enumerate}
+
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]\setcounter{enumi}{9}
+\item 有限集$E\subset M_n(A)$系数在具(TF)的子环$B\subset A$中。
+\item $M\widetilde M=\widetilde MM=(\det M)I_n$，$\det(MN)=\det M\det N$在任意交换环上成立。
+\item $u:A^r\to A^s$满射$\Rightarrow r\ge s$。$r=s$时满射$\iff\det M\in A^*\iff$可逆。
+\end{enumerate}
+
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]\setcounter{enumi}{12}
+\item $M_{s,r}(A)$上$A$-等价关系：$N=UMV$，$U\in GL_s(A),V\in GL_r(A)$。
+\item $M,N\in M_{s,r}(\ZZ)$为$\ZZ$-等价$\Rightarrow m_k(M)=m_k(N)$（$k$阶子式最大公因数）。
+\item $\CC$-等价的$M_2(\ZZ)$矩阵未必$\ZZ$-等价。
+\end{enumerate}
+
+$V\subset M_m(\CC)$子空间，$\forall B\in V,\rank B\le r$。目标：$\dim V\le mr$。
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]\setcounter{enumi}{15}
+\item 可设$A=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}\in V$。
+\item $B=\begin{pmatrix}B_{11}&B_{12}\\B_{21}&B_{22}\end{pmatrix}\in V\Rightarrow B_{22}=0,B_{21}B_{12}=0$。
+\item $B_{21}C_{12}+C_{21}B_{12}=0$对$B,C\in V$。
+\item 令$W=\{B_{21}\},s=\dim W$。$\varphi(B)=(B_{11}\;B_{12})\in M_{r,m}(\CC)$。则$\dim\varphi(V)\le mr-s$，故$\dim V=\dim\varphi(V)+s\le mr$。
+\item 对$M_{m,n}(\CC)$中子空间同样成立，界$mr$可达。
+\end{enumerate}
+
+\chapter{2024 年}
+
+\section{数学A：置换统计与素数分布}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：$\mathfrak{S}_n$置换统计与$\omega(n)$素数因子计数.
+\end{center}
+
+\subsection*{第一部分：置换}
+$M_x$为对角$x$其余$1$的矩阵，$\det(M_x)=(x-1)^{n-1}(x+n-1)$.
+\begin{enumerate}
+\item $\sum_{\sigma\in\mathfrak{S}_n}\varepsilon(\sigma)x^{\nu(\sigma)}=(x-1)^{n-1}(x+n-1)$.
+\item $\sum\varepsilon(\sigma)=0$, $\sum\varepsilon(\sigma)\nu(\sigma)=(-1)^{n-1}(n-1)$.
+\item 错排数$D_n=n!\sum_{k=0}^n(-1)^k/k!$.
+\item 置换循环数$X_n=\omega(\sigma)$满足$\prod_{i=0}^{n-1}(x+i)=\sum s(n,k)x^k$.
+\item $\mathbb E[X_n]=\ln n+\gamma+O(1/n)$; $\operatorname{Var}(X_n)\sim\ln n$.
+\end{enumerate}
+
+\subsection*{第二部分：素数}
+$\omega(n)=\#\{p\mid n\}$.
+\begin{enumerate}
+\setcounter{enumi}{16}
+\item $\prod_{p\le n}p\le 4^n$.
+\item $\sum_{p\le n}\frac{\ln p}{p}=\ln n+O(1)$.
+\item $\sum_{p\le n}\frac1p=\ln\ln n+c_1+O(1/\ln n)$.
+\item $\frac1x\sum_{n\le x}\omega(n)=\ln_2 x+O(1)$.
+\item 方差$(\omega(n)-\ln_2 n)^2$的均值$O(\ln_2 n)$.
+\item 集合$\mathcal S=\{n:|\omega(n)-\ln_2 n|/\sqrt{\ln_2 n}\ge(\ln_2 n)^{1/4}\}$密度0.
+\end{enumerate}
+结论：$\omega(n)\sim\ln\ln n$对几乎所有$n$成立.
+
+\section{数学B：Floquet理论与周期ODE}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：周期系数线性微分方程的Floquet理论.
+\end{center}
+
+\subsection*{第一部分：周期系数二阶ODE}
+$q$周期$T$, $y''+qy=0$.
+\begin{enumerate}
+\item 基本解$y_1,y_2$满足$y_1y_2'-y_1'y_2=1$.
+\item $y(t+T)=\mu y(t)$的解存在$\iff\mu^2-(y_1(T)+y_2'(T))\mu+1=0$.
+\item $\mu_1=\mu_2=\pm1$时存在周期解；$\mu_1\ne\mu_2$时$y(t)=\alpha e^{\lambda t}w_1(t)+\beta e^{-\lambda t}w_2(t)$.
+\end{enumerate}
+
+\subsection*{第二部分：局部反函数定理}
+$f\in\mathcal C^1$, $df(a)=\mathrm{Id}_E$. 存在$r>0$使$f$在$B(a,r)$上单射且$f(B(a,r))\supset B(f(a),r/4)$.
+
+\subsection*{第三部分：矩阵指数}
+$\mathbb C[A]$中$(\mathbb C[A])^*=\exp(\mathbb C[A])$.
+$(\mathbb C[A])^*$道路连通，故$\exp(\mathcal M_n(\mathbb C))=\mathrm{GL}_n(\mathbb C)$.
+
+\subsection*{第四部分：Floquet正规形}
+$X'=A(t)X$, $A(t+T)=A(t)$.
+\begin{enumerate}
+\setcounter{enumi}{15}
+\item $M(t)=Q(t)\exp(tB)$, $Q$周期.
+\item 若$B$特征值实部均负，则所有解$\to0$.
+\item $\exp(TB)$有无理特征值时周期与非周期共存.
+\item 非齐次方程$X'=A(t)X+b(t)$在$\exp(TB)$无特征值1时有唯一周期解.
+\end{enumerate}
+
+\section{数学C：Cesàro引理与Abel定理}
+\begin{center}
+\large\textbf{时长：4小时}（不允许使用计算器）
+
+\textbf{题目}：Cesàro求和、Abel定理与Tauber型逆定理.
+\end{center}
+
+\subsection*{1 Cesàro引理}
+$\sigma_n=\frac1{n+1}\sum_{k=0}^n u_k$. $u_n\to\ell\Rightarrow\sigma_n\to\ell$.
+\begin{enumerate}
+\item $\frac1n\sum a_kb_{n-k}\to ab$若$a_n\to a,b_n\to b$.
+\item 逆不真：$u_n=(-1)^n$反例.
+\item 单调时逆真.
+\item 弱Hardy：$e_n=o(1/n)$时逆真.
+\item 强Hardy：$e_n=O(1/n)$时逆真.
+\end{enumerate}
+
+\subsection*{2 Abel定理}
+$f(z)=\sum a_nz^n$收敛半径$\ge1$. $\sum a_n$收敛$\Rightarrow\lim_{z\to1}f(z)=\sum a_n$（在角域中）.
+\begin{enumerate}
+\item $\sum(-1)^n/(2n+1)=\pi/4$.
+\item 弱Tauber：$a_n=o(1/n)$时逆真.
+\item 强Tauber：$a_n=O(1/n)$时逆真（通过Stone-Weierstrass逼近）.
+\end{enumerate}
+
+\subsection*{3 连续变体}
+\begin{enumerate}
+\item $f(x)\to\ell\Rightarrow\frac1x\int_0^x f(t)dt\to\ell$.
+\item Laplace变换$\mathcal L(f)(t)=\int_0^\infty e^{-tx}f(x)dx$与Abel型定理.
+\item $\int_0^\infty\frac{\sin x}{x}dx=\frac\pi2$.
+\item $f(t)=O(1/t)$时Laplace变换逆真.
+\end{enumerate}
+
+
+
+\section{数学D（U）：形式幂级数与E-函数}
+\begin{itemize}\itemsep=2pt
+\item 符号 $A\stackrel{\text{def}}{=}B$ 表示 $A$ 由 $B$ 定义。
+\item $\CC[[x]]$ 表示形式幂级数环 $\{\sum_{n=0}^{\infty}c_nx^n:c_n\in\CC\}$。
+\item 若 $f=\sum c_nx^n$，$g=\sum d_nx^n$，则 $f+g=\sum(c_n+d_n)x^n$，$fg=\sum(\sum_{k=0}^n c_kd_{n-k})x^n$。
+\item 记 $f^{(k)}$ 为 $f$ 的 $k$ 阶形式导数。
+\item $C(x)$ 表示有理分式集合 $\{P/Q:P,Q\in\CC[x],Q\neq0\}$。
+\item 称 $\sum c_nx^n$ 为有理系数的，若存在 $P\in\CC[x]\setminus\{0\}$ 使得 $(Pc_n)_{n\ge0}$ 的项属于 $\ZZ$。
+\end{itemize}
+
+\subsection{有理系数级数的环结构}
+记 $\mathcal{S}$ 为所有有理系数的形式幂级数构成的集合。
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]
+\item 证明 $\mathcal{S}$ 是 $\QQ[[x]]$ 的子环。
+\item 证明若 $f,g\in\mathcal{S}$ 且 $g(0)=1$，则 $f/g\in\mathcal{S}$。
+\end{enumerate}
+
+\subsection{形式幂级数与有理分式}
+对有理系数序列 $(c_n)_{n\ge0}$，定义其指数生成函数为形式幂级数。两个序列的和定义为逐项相加：
+\[(c_n)+(d_n)=(c_n+d_n),\qquad
+(c_n)\cdot(d_n)=\Bigl(\sum_{k=0}^n c_k d_{n-k}\Bigr)_{n\ge0}.\]
+零元为 $(0)_{n\ge0}$，单位元为 $(1,0,0,\dots)$。
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]\setcounter{enumi}{2}
+\item 证明序列集构成整环，且若 $f(x)=\sum c_nx^n\in\QQ[[x]]$ 当且仅当 $(c_n)$ 是 $\QQ$ 序列。
+\item 设 $\alpha\in\QQ[x]\setminus\{0\}$ 常数项非零。证明 $\sum c_nx^n=1/\alpha$ 当且仅当存在 $d\ge0$ 及 $S_0,\dots,S_d\in\ZZ[x]$ 使得对所有 $n\ge0$：
+\[S_0(n)c_n+\cdots+S_d(n)c_{n+d}=0.\]
+\end{enumerate}
+
+\subsection{有理级数的刻画}
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]\setcounter{enumi}{4}
+\item 设 $f=\sum c_nx^n\in\QQ[[x]]$。证明 $f\in\QQ(x)$（即 $f$ 为有理函数）当且仅当存在 $S_0,\dots,S_d\in\ZZ[x]$ 使得对所有充分大的 $n$：
+\[S_0(n)c_n+S_1(n)c_{n+1}+\cdots+S_d(n)c_{n+d}=0.\]
+\item 应用上述判别法研究级数 $\sum_{m=0}^{\infty}x^{m^2}$ 的有理性。
+\end{enumerate}
+
+\subsection{指数生成函数}
+设 $(u_n)_{n\ge0}$ 为复数列，定义其伴随列 $(v_n)_{n\ge0}$ 为
+\[v_n=n!\sum_{i=0}^n\frac{u_i}{i!},\]
+相应的形式幂级数为 $v(x)=\sum_{n=0}^{\infty}v_nx^n\in\CC[[x]]$。
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]\setcounter{enumi}{6}
+\item 证明形式级数满足：
+\[\sum_{n=0}^{\infty}(v_n-nv_{n-1})x^n=\sum_{n=0}^{\infty}u_nx^n.\]
+\item 导出微分算子 $L=-x^2\frac{d}{dx}+(1-x)$ 满足 $L(v(x))=\sum u_nx^n$。
+\item 证明 $v_n$ 由 $u_0,\dots,u_n$ 唯一确定，并给出显式表达。
+\end{enumerate}
+
+\subsection{系数 $v_n$ 的算术性质}
+设存在非零整数 $a_1,\dots,a_r$ 互异，使得 $b_1e^{a_1}+\cdots+b_re^{a_r}=0$ 对某些 $b_i\in\QQ$ 成立。考虑
+\[f(x)=b_1e^{a_1x}+\cdots+b_re^{a_rx},\]
+相应地定义 $u_0,\dots,u_{r-1}$ 为序列的初值。
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]\setcounter{enumi}{9}
+\item 证明 $f\in\CC[[x]]$ 是由递推关系
+\[f^{(r)}=s_1f^{(r-1)}+\cdots+s_rf\]
+定义的，其中 $s_k$ 是 $a_1,\dots,a_r$ 的初等对称多项式。
+\item 证明 $v_n$ 可以表示为 $e^{a_1},\dots,e^{a_r}$ 和 $n!$ 的组合。
+\item 对 $\alpha\ge0$，证明存在次数不超过 $\alpha$ 的多项式 $P_\alpha\in\QQ[x]$ 使得
+\[\sum_{n=0}^{\infty}n(n-1)\cdots(n-\alpha+1)u_{n-\alpha}x^n=
+\frac{P_\alpha(x)}{(1-s_1x-\cdots-s_rx^r)^{\alpha+1}}.\]
+\end{enumerate}
+
+\subsection{双序列与递推}
+定义双序列 $(w_{n,k})_{n,k\ge0}$ 和 $(w_n(k))_{n,k\ge0}$ 满足：
+\[w_{n,k}=n!\sum_{i=0}^{n-k}\frac{u_i}{i!},\]
+其中 $(u_n)$ 来自前述指数生成函数。
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]\setcounter{enumi}{12}
+\item 证明 $w_{n,k}$ 满足关于 $n$ 和 $k$ 的双重递推关系。
+\item 研究 $w_{n,k}$ 的算术性质，特别是其分母的增长性。
+\item 建立 $w_{n,k}$ 与第 D 部分的 $v_n$ 之间的关系。
+\end{enumerate}
+
+\subsection{E-函数的定义与性质}
+考虑形式幂级数
+\[f(x)=\sum_{n=0}^{\infty}\frac{b_n}{n!}x^n\in\QQ[[x]],\]
+满足以下条件：
+\begin{itemize}\itemsep=2pt
+\item[(a)] $f$ 满足某个线性微分方程，其系数在 $\overline{\QQ}(x)$ 中；
+\item[(b)] 存在 $r>0$ 使得对所有 $n\ge0$，$|b_n|$ 及其共轭不超过 $r^n$；
+\item[(c)] 存在 $d_n\in\NN^*$ 使得对 $0\le k\le n$ 有 $d_n\cdot b_k\in\ZZ$，且 $d_n\le r^n$。
+\end{itemize}
+则称 $f$ 为 \textbf{E-函数}。
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]\setcounter{enumi}{15}
+\item 证明指数函数 $e^x$ 是E-函数。
+\item 证明若 $f,g$ 是E-函数，则 $f+g$ 和 $fg$ 也是E-函数。
+\item 证明E-函数的导数和原函数仍是E-函数。
+\end{enumerate}
+
+\subsection{Bessel函数与超越性}
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]\setcounter{enumi}{18}
+\item 证明 Bessel 函数
+\[J_0(x)=\sum_{n=0}^{\infty}\frac{(-1)^n}{(n!)^2}\Bigl(\frac{x}{2}\Bigr)^{2n}\]
+是E-函数。
+\item 设 $\alpha\neq0$ 是代数数。证明 $J_0(\alpha)$ 和 $J_0'(\alpha)$ 中至少有一个是超越数。
+\item 证明：若 $f$ 是E-函数且 $f(1)=0$，则 $\displaystyle\frac{f(x)}{x-1}$ 也是E-函数。
+\end{enumerate}
+
+记 $E$ 为所有E-函数的集合。Andre在1990年代证明了以下深刻结果（Siegel-Shidlovskii定理的推广）：
+\begin{quote}
+若 $f_1,\dots,f_n$ 是代数无关的E-函数且满足同一个线性微分方程组，则对任意代数数 $\alpha\neq0$（非奇异点），
+$f_1(\alpha),\dots,f_n(\alpha)$ 的超越次数至少为 $n$。
+\end{quote}
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]\setcounter{enumi}{21}
+\item 利用该定理证明 $\pi$ 的超越性。
+\item 设 $\alpha\in\overline{\QQ}\setminus\{0\}$。讨论 $e^\alpha$ 的代数独立性。
+\item 证明存在无穷多个代数数 $\alpha$ 使得 $\Gamma(1/3)$ 不能表示为 $\alpha$ 的多项式。
+\end{enumerate}
+
+\chapter{2025 年}
+
+\section{数学A：幂零矩阵与若当标准型}
+\begin{center}
+\large\textbf{巴黎综合理工学院 -- 巴黎高等师范学院}（时长：4小时，不允许使用计算器）
+\end{center}
+
+\subsection*{预备知识}
+\begin{enumerate}
+\item $\mathbb{N}^*$表示严格正整数集合。
+\item $\mathbb{C}$表示复数域。所有向量空间都是在$\mathbb{C}$上的。
+\item $\mathbb{C}[X]$表示以$X$为未定元的复系数多项式环，$\mathbb{C}(X)$表示有理分式域。
+\item 对自然数$m$和$n$，$\mathcal{M}_{m,n}(\mathbb{C})$表示$m\times n$矩阵的空间。当$m=n$时，简记为$\mathcal{M}_m(\mathbb{C})$。$\mathrm{GL}_m(\mathbb{C})$表示$\mathcal{M}_m(\mathbb{C})$中可逆矩阵的群。
+\item 用$0_{m,n}$表示$\mathcal{M}_{m,n}(\mathbb{C})$中的零矩阵。用$0_m$（分别地$I_m$）表示$\mathcal{M}_m(\mathbb{C})$中的零矩阵（分别地单位矩阵）。
+\item 给定两个方阵$M_1$和$M_2$，构造分块对角矩阵：
+\[ \operatorname{diag}(M_1,M_2)=\begin{pmatrix}M_1&0\\0&M_2\end{pmatrix}, \]
+其中"$0$"表示尺寸合适的零矩阵。该记号自然可以推广到有限个方阵$(M_1,\ldots,M_s)$，它们被称为所构造矩阵的\textbf{对角块}。
+\item 给定一个非零自然数$s$和一个$s$-元组$(\lambda_1,\ldots,\lambda_s)\in\mathbb{C}^s$，记$\operatorname{diag}(\lambda_1,\ldots,\lambda_s)$为$s\times s$对角矩阵，其对角元依次为$\lambda_1,\ldots,\lambda_s$。
+\item 给定一个非零自然数$r$，称以下$r\times r$矩阵为大小为$r$的\textbf{若当块}：
+\[ J_r=\begin{pmatrix}0&0&\cdots&\cdots&0\\1&\ddots&\ddots&&\vdots\\0&\ddots&\ddots&\ddots&\vdots\\\vdots&\ddots&\ddots&\ddots&0\\0&\cdots&0&1&0\end{pmatrix}. \]
+（$J_r$的所有系数都为零，除了指标$(j+1,j)$（$1\le j\le r-1$）处的系数为1。）矩阵$J_1$是零矩阵$(0)$。
+\item 一个矩阵被称为\textbf{若当分块对角矩阵}，如果它是分块对角矩阵，且其对角块都是若当块。
+\item 给定一个向量空间$V$，用$\mathrm{id}_V$表示$V$上的恒等映射。
+\item 给定一个向量空间$V$和一个自同态$u$的$V$，子空间$W\subset V$被称为在$u$下\textbf{稳定}，如果$u(W)\subset W$。此时记$u_W$为由$u$诱导的$W$上的自同态，即$u_W:W\to W,\;v\mapsto u(v)$。
+\end{enumerate}
+
+\subsection*{I 预备问题}
+\textbf{1° 可对角化自同态在稳定子空间上的限制}\quad
+设$V$是有限维向量空间，$h$是$V$上的自同态，$W$是$h$下的稳定子空间。记$h_W$为由$h$诱导的$W$上的自同态。证明如果$h$是可对角化的，那么$h_W$也是可对角化的。
+
+\textbf{2° 一个矩阵不变量}\quad
+对方阵$M$和非零自然数$k$，记
+\[ \delta_k(M)=-\dim\ker M^{k-1}+2\dim\ker M^k-\dim\ker M^{k+1}. \]
+\begin{enumerate}
+\item[a)] 证明如果两个方阵$M$和$M'$相似，则对任意$k$，有$\delta_k(M)=\delta_k(M')$。
+\item[b)] 设$r$是非零自然数。验证对任意非零整数$k$，$\delta_k(J_r)$在$k=r$时为1，否则为0。
+\item[c)] 设$M_1$和$M_2$是两个方阵，$M=\operatorname{diag}(M_1,M_2)$。证明$\dim\ker M=\dim\ker M_1+\dim\ker M_2$，然后证明对任意非零整数$k$，
+\[ \delta_k(M)=\delta_k(M_1)+\delta_k(M_2). \]
+（提示：这些关系可推广到分块对角矩阵$\operatorname{diag}(M_1,\ldots,M_s)$。）
+\end{enumerate}
+
+\subsection*{II 关于洛朗多项式的线性代数}
+\textbf{洛朗多项式空间}是$\mathbb{C}(X)$中由族$(X^k)_{k\in\mathbb{Z}}$张成的子空间，记为$\mathbb{C}[X^{\pm1}]$。它是$\mathbb{C}(X)$的一个子代数。记$D=X^{-1}\mathbb{C}[X^{-1}]$为由自由族$(X^{-j})_{j\in\mathbb{N}^*}$张成的$\mathbb{C}[X^{\pm1}]$的子空间：它是$\mathbb{C}[X]$在$\mathbb{C}[X^{\pm1}]$中的一个补空间：
+\[ \mathbb{C}[X^{\pm1}]=D\oplus\mathbb{C}[X]. \]
+记$\Pi:\mathbb{C}[X^{\pm1}]\to D$为平行于$\mathbb{C}[X]$到$D$的投影。因此，对$F\in\mathbb{C}[X^{\pm1}]$，如果$F=\sum_{k=-p}^{q}f_kX^k\in\mathbb{C}[X^{\pm1}]$（其中$p,q$是自然数），那么$\Pi(F)=\sum_{k=-p}^{-1}f_kX^k$。
+
+\textbf{3° 线性映射$\widetilde{\xi}$和自同态$\xi$}\quad
+记$\widetilde{\xi}:\mathbb{C}[X^{\pm1}]\to D$为将洛朗多项式$F$映射到$\widetilde{\xi}(F)=\Pi(XF)$的线性映射，并记$\xi=\widetilde{\xi}_{|D}$，即由$\widetilde{\xi}$诱导的$D$上的自同态。
+\begin{enumerate}
+\item[a)] 设$F\in\mathbb{C}[X^{\pm1}]$。证明$\widetilde{\xi}(\Pi(F))=\widetilde{\xi}(F)$。
+\item[b)] 设$P$是一个多项式，$F\in D$。证明$P(\xi)(F)=\Pi(PF)$。
+\end{enumerate}
+
+\textbf{4° $\xi$的幂次的像与核}\quad
+设$n$是自然数。证明$\xi^n$是满射，并给出$\ker\xi^n$的一组基。
+
+\textbf{5° 循环子空间}\quad
+设$r$是非零自然数。证明包含$X^{-r}$并在$\xi$下稳定的最小子空间$D_r\subset D$以$(X^{k-r})_{0\le k\le r-1}$为基。写出在该基下由$\xi$诱导的自同态$\xi_{D_r}$的矩阵。
+
+
+\subsection*{III 一个延拓引理}
+设$V$是有限维向量空间，其上有一个幂零自同态$u$。假设存在一个在$u$下稳定的子空间$W\subset V$和一个线性映射$\phi:W\to D$，使得$\xi\circ\phi=\phi\circ u_W$。给定一个包含$W$并在$u$下稳定的子空间$W'\subset V$，称$\phi$可以\textbf{延拓}到$W'$上并与$u$相容，如果存在一个线性映射$\phi':W'\to D$使得：(i)$\phi'$在$W$上的限制是$\phi$；(ii)$\xi\circ\phi'=\phi'\circ u_{W'}$。本部分的目的是证明$\phi$可以延拓到$V$上并与$u$相容。
+
+\textbf{6° 由一个向量给出的与$u$相容的延拓}\quad
+在本问题中，假设$W$严格包含于$V$，并固定一个不属于$W$的向量$v\in V$。
+\begin{enumerate}
+\item[a)] 验证集合$\mathcal{J}=\{P\in\mathbb{C}[X],\;P(u)(v)\in W\}$是$\mathbb{C}[X]$的一个理想。
+\item[b)] 证明存在一个自然数$n$使得$X^n\in\mathcal{J}$。由此推出$\mathcal{J}$由单项式$X^r$生成，其中$r$是一个合适的自然数。
+\item[c)] 定义$V$的子空间$W'$为$W'=\{P(u)(v)+w,\;P\in\mathbb{C}[X]\text{且} w\in W\}$。验证$W'$包含$W$和$v$，并且在$u$下稳定。记$G_v=\phi(u^r(v))$。
+\item[d)] 证明存在$F_v\in D$使得$G_v=\xi^r(F_v)$。
+\item[e)] 设$P$是一个多项式，$w\in W$。证明如果$P(u)(v)=w$，那么$P(\xi)(F_v)=\phi(w)$。
+\item[f)] 设$x\in W'$。设$P$是多项式，$w\in W$使得$x=P(u)(v)+w$。证明元素$\phi'(x)=P(\xi)(F_v)+\phi(w)$只依赖于$x$，而不依赖于$P$和$w$的选择。然后验证这样定义的$\phi'$是$\phi$到$W'$上的一个与$u$相容的延拓。
+\end{enumerate}
+
+\textbf{7° 到$V$的与$u$相容的延拓}\quad
+证明$\phi$有一个到$V$上的与$u$相容的延拓$\psi$。
+
+\subsection*{IV 幂零自同态的分解定理}
+设$V$是$\mathbb{C}$上的有限维向量空间，$u$是$V$上的自同态。假设$u$是幂零的，指数为$n$，即$u^n=0$且$u^{n-1}\neq0$。
+
+\textbf{8° 一个极大循环子空间的分裂}\quad
+选择一个向量$v_0$使得$u^{n-1}(v_0)\neq0$。
+\begin{enumerate}
+\item[a)] 验证族$(v_0,u(v_0),\ldots,u^{n-1}(v_0))$是自由的，并且由它张成的子空间$W$包含$v_0$并在$u$下稳定。写出在该基下诱导自同态$u_W$的矩阵。
+\item[b)] 证明存在一个单射线性映射$\phi:W\to D$使得$\xi\circ\phi=\phi\circ u_W$。根据第三部分，这个$\phi$有一个到$V$上的与$u$相容的延拓$\psi:V\to D$。
+\item[c)] 验证$\psi$的像包含在$\ker\xi^n$中。
+\item[d)] 证明$\ker\psi$是$W$的一个在$u$下稳定的补空间。
+\end{enumerate}
+
+\textbf{9° 分解定理：存在性}\quad
+设$u$是有限维向量空间$V$上的幂零自同态。证明存在$V$的一组基、一个自然数$s$和非零自然数$r_1\ge\cdots\ge r_s$，使得$u$在该基下的矩阵是分块对角的，并且其对角块是尺寸分别为$r_1,\ldots,r_s$的若当块$J_{r_1},\ldots,J_{r_s}$。
+
+\textbf{10° 分解定理：块尺寸的唯一性}\quad
+证明问题9°中出现的数$s$和块尺寸$r_1,\ldots,r_s$只依赖于$u$，而不依赖于基的选择。（提示：可使用问题2°。）
+
+\subsection*{V 分解定理的"分次"版本}
+给定：一个有限维向量空间$V$；一个幂零自同态$u$的$V$；一个非零自然数$N$和复数$\zeta=\exp\frac{2i\pi}{N}$；一个可逆自同态$h$的$V$，使得$h^N=\mathrm{id}_V$且$h\circ u\circ h^{-1}=\zeta u$。
+
+\textbf{11° $h$的性质}\quad
+\begin{enumerate}
+\item[a)] 证明$h$是可对角化的。
+\item[b)] 设$0\le j<N$。记$V_j=\ker(h-\zeta^j\mathrm{id}_V)$且$V_N=V_0$。验证$u(V_j)\subset V_{j+1}$。
+\item[c)] 计算对整数$k$，$h^k\circ u\circ h^{-k}$；以及对自然数$l$，$h\circ u^l\circ h^{-1}$。
+\end{enumerate}
+
+\textbf{12° 寻找一个稳定的补空间}\quad
+设$W\subset V$是一个在$u$和$h$下都稳定的子空间。假设$W$有一个在$u$下稳定的补空间$W'$，我们寻找一个在$u$和$h$下都稳定的补空间。设$p$是平行于$W'$到$W$的投影。
+\begin{enumerate}
+\item[a)] 验证$u$和$p$可交换。记$\bar{p}=\frac1N\sum_{k=0}^{N-1}h^k\circ p\circ h^{-k}$。
+\item[b)] 证明$\bar{p}$的像包含在$W$中，并且对$w\in W$，有$\bar{p}(w)=w$。
+\item[c)] 由此推出$\bar{p}$是一个投影，并且其像是$W$。
+\item[d)] 仔细证明$\bar{p}$与$u$和$h$都可交换。
+\item[e)] 由此推出$\ker\bar{p}$是$W$的一个补空间，并且在$u$和$h$下都稳定。
+\end{enumerate}
+
+\textbf{13° 分解定理的"分次"版本}\quad
+\begin{enumerate}
+\item[a)] 设$n$是$u$的指数。证明存在一个向量$v$，它是$h$的特征向量，并且$u^{n-1}(v)\neq0$。
+\item[b)] 证明存在$V$的一组基，使得$u$和$h$的矩阵是分块对角的，并且对角块分别具有以下形式：
+\[ J_r\quad\text{和}\quad D_{r,a}=\operatorname{diag}(\zeta^a,\zeta^{a+1},\dots,\zeta^{a+r-1}), \]
+其中$r\in\mathbb{N}^*$且$a\in\{0,\ldots,N-1\}$。称$(r,a)$为这样一对矩阵$(J_r,D_{r,a})$的\textbf{类型}。
+\end{enumerate}
+
+\textbf{14° 一个例子}\quad
+在本问题中，进一步假设$N=4$且$\ker(h-\mathrm{id}_V)=\{0\}$。对$j\in\{0,\ldots,3\}$，记$V_j=\ker(h-\zeta^j\mathrm{id}_V)$。根据11°b)，$u$的给出等价于由$u$诱导的两个线性映射$u_1:V_1\to V_2$和$u_2:V_2\to V_3$的给出。
+\begin{enumerate}
+\item[a)] 验证$u^3=0$。
+\item[b)] 构造一些$(u,h)$对，它们在分解定理的"分次"版本中产生六种不同类型的对角块对$(J_r,D_{r,a})$。
+\item[c)] 证明每种类型的块数由三个维数$d_j=\dim V_j$（$1\le j\le3$）和三个秩$r_1=\operatorname{rg}u_1$，$r_2=\operatorname{rg}u_2$，$r_{21}=\operatorname{rg}(u_2\circ u_1)$决定。
+\end{enumerate}
+
+\subsection*{VI 矩形矩阵对的分类}
+固定两个非零自然数$m$和$n$。研究矩阵对$(A,B)\in\mathcal{M}_{n,m}(\mathbb{C})\times\mathcal{M}_{m,n}(\mathbb{C})$在以下关系下的等价类：称两个对$(A,B)$和$(A',B')$\textbf{同时等价}，如果存在两个线性映射$\alpha:\mathbb{C}^m\to\mathbb{C}^n$和$\beta:\mathbb{C}^n\to\mathbb{C}^m$，以及$\mathbb{C}^m$的基$e,e'$和$\mathbb{C}^n$的基$f,f'$，使得$A$和$A'$分别是$\alpha$在$(e,f)$和$(e',f')$下的矩阵，$B$和$B'$分别是$\beta$在$(f,e)$和$(f',e')$下的矩阵。对$(A,B)\in\mathcal{M}_{n,m}(\mathbb{C})\times\mathcal{M}_{m,n}(\mathbb{C})$，定义以下$(m+n)\times(m+n)$矩阵：
+\[ M_{A,B}=\begin{pmatrix}0_m&B\\A&0_n\end{pmatrix}\quad\text{和}\quad H=\begin{pmatrix}I_m&0_{m,n}\\0_{n,m}&-I_n\end{pmatrix}. \]
+
+\textbf{15° 一个约化}\quad
+设$(A,B)$和$(A',B')$是两对矩阵。证明以下条件等价：
+(i)$(A,B)$和$(A',B')$同时等价；
+(ii)存在$P\in\mathrm{GL}_m(\mathbb{C})$和$Q\in\mathrm{GL}_n(\mathbb{C})$使得$A'=QAP^{-1}$且$B'=PBQ^{-1}$；
+(iii)存在$R\in\mathrm{GL}_{m+n}(\mathbb{C})$使得$M_{A',B'}=RM_{A,B}R^{-1}$且$H=RHR^{-1}$。
+
+从现在开始，固定矩阵$A$和$B$，并简记$M=M_{A,B}$。
+
+\textbf{16° 两个线性映射：分解}\quad
+\begin{enumerate}
+\item[a)] 计算$H^2$，$HMH^{-1}$，以及对一个多项式$P\in\mathbb{C}[X]$，计算$HP(M)H^{-1}$。
+\item[b)] 证明如果$\lambda\in\mathbb{C}$是$M$的一个特征值，那么$-\lambda$也是$M$的一个特征值，并且具有相同的重数。
+\item[c)] 设$\chi_M$是$M$的特征多项式。将其写成$\chi_M=X^rQ$，其中$r$是整数，$Q$是常数项非零的多项式。简要说明$\mathbb{C}^{m+n}=\ker M^r\oplus\ker Q(M)$，并验证这些子空间在$H$下稳定。
+\end{enumerate}
+称两个矩阵对$(M,H)$和$(M',H')$（所有矩阵大小均为$p\times p$）是\textbf{同时相似的}，如果存在$R\in\mathrm{GL}_p(\mathbb{C})$使得$M'=RMR^{-1}$且$H'=RHR^{-1}$。
+
+\textbf{17° 两个线性映射：幂零情形}\quad
+假设$M$是幂零的。证明$(M,H)$同时相似于一个分块对角矩阵对，其对角块分别具有以下形式：
+\[ \begin{pmatrix}0_r&B_0\\A_0&0_s\end{pmatrix}\quad\text{和}\quad\begin{pmatrix}I_r&0\\0&-I_s\end{pmatrix}, \]
+其中$r$和$s$是满足$|r-s|\le1$的自然数，并且$(A_0,B_0)$是以下对之一（详细矩阵形式见原题）。
+
+\textbf{18° 两个线性映射：可逆情形}\quad
+假设$M$是可逆的。
+\begin{enumerate}
+\item[a)] 证明$m=n$且$A$和$B$是可逆的。
+\item[b)] 证明$(M,H)$同时相似于一个分块对角矩阵对，其对角块大小为偶数，并且分别具有以下形式：
+\[ \begin{pmatrix}0_r&B_1\\A_1&0_r\end{pmatrix}\quad\text{和}\quad\begin{pmatrix}I_r&0_r\\0_r&-I_r\end{pmatrix}, \]
+其中$A_1=I_r$，$B_1=\lambda I_r+J_r$，$r$是非零自然数，$\lambda$是非零复数。
+\end{enumerate}
+
+
+\section{数学B：正交多项式与正定类型函数}
+\begin{center}
+\large\textbf{巴黎综合理工学院}（时长：4小时，不允许使用计算器）
+\end{center}
+
+\subsection*{第一部分}
+设$a<b$，$h:[a,b]\to\mathbb{R}$是$\mathcal{C}^{\infty}$类函数。固定$N\ge1$。称$h$在$[a,b]$中\textbf{以阶数$N$消没}，如果存在$a\le c_1<\cdots<c_m\le b$和严格正整数$k_1,\ldots,k_m$，使得$\sum k_i=N$，且对任意$0\le k<k_i$有$h^{(k)}(c_i)=0$。
+
+\textbf{1a.}\quad 证明如果$h$以阶数$N+1$消没，则$h'$以阶数$N$消没。
+
+\textbf{1b.}\quad 对任意$N\ge1$，证明如果$h$以阶数$N+1$消没，则存在$c\in[a,b]$使得$h^{(N)}(c)=0$。
+
+固定$f$是$\mathcal{C}^{\infty}$类的。设$P\in\mathbb{R}[X]$非零，在$\mathbb{R}$中分裂，所有根在$]a,b[$中。记$a<t_1<\cdots<t_m<b$为$P$的根，$k_i$为满足$P^{(k_i)}(t_i)\neq0$的最小整数。
+
+\textbf{2a.}\quad 证明如果$Q\in\mathbb{R}[X]$满足$\deg(Q)<\deg(P)$且对任意$i$和$0\le k<k_i$有$Q^{(k)}(t_i)=0$，则$Q=0$。
+
+\textbf{2b.}\quad 证明存在唯一$H(f,P)\in\mathbb{R}[X]$，$\deg(H(f,P))<\deg(P)$，且对任意$i$和$0\le k<k_i$有$H(f,P)^{(k)}(t_i)=f^{(k)}(t_i)$。
+
+对$t\in[a,b]\setminus\{t_1,\ldots,t_m\}$，定义
+\[ Q(f,P)(t)=\frac{f(t)-H(f,P)(t)}{(t-t_1)^{k_1}\cdots(t-t_m)^{k_m}}. \]
+
+\textbf{3a.}\quad 设$g=f-H(f,P)$。证明对任意$1\le i\le m$和$x\in[a,b]$，
+\[ f(x)-H(f,P)(x)=(x-t_i)^{k_i}\int_0^1\frac{v^{k_i-1}}{(k_i-1)!}g^{(k_i)}(t_iv+x(1-v))dv. \]
+
+\textbf{3b.}\quad 证明$Q(f,P)$可以唯一地延拓为$[a,b]$上的$\mathcal{C}^{\infty}$类函数。
+
+\textbf{4a.}\quad 设$s_0\in[a,b]$和$n\ge1$。证明$Q(f,(X-s_0)^n)(s_0)=f^{(n)}(s_0)/n!$。
+
+\textbf{4b.}\quad 设$P_1,P_2$是首一多项式，在$]a,b[$中分裂。证明
+\[ H(f,P_1P_2)=H(f,P_1)+P_1H(Q(f,P_1),P_2),\quad Q(f,P_1P_2)=Q(Q(f,P_1),P_2). \]
+
+固定$t\in[a,b]\setminus\{t_1,\ldots,t_m\}$。对任意$s\in[a,b]$，定义
+\[ Q_t(s)=f(s)-H(f,P)(s)-Q(f,P)(t)\prod_{i=1}^m(s-t_i)^{k_i}. \]
+
+\textbf{5a.}\quad 证明$Q_t$在$[\min(t,t_1),\max(t,t_m)]$中以阶数$\deg(P)+1$消没。
+
+\textbf{5b.}\quad 由此推出，如果$P$是首一的，则存在$\xi\in[\min(t,t_1),\max(t,t_m)]$使得
+\[ f(t)-H(f,P)(t)=\frac{f^{(\deg(P))}(\xi)}{\deg(P)!}P(t). \]
+
+称$h$在$[a,b]$上是\textbf{绝对单调}的，如果它是$\mathcal{C}^{\infty}$类的，且对任意$n\ge0$，$h^{(n)}$在$[a,b]$上取正值。
+
+\textbf{6.}\quad 假设$f$在$[a,b]$上是绝对单调的。证明对任意在$]a,b[$中分裂的多项式$P$，$Q(f,P)$在$[a,b]$上是绝对单调的。
+
+
+\subsection*{第三部分}
+设$\lambda>0$。对$|x|<1$和$|r|<1$，定义$F_\lambda(x,r)=(1-2rx+r^2)^{-\lambda}$。
+
+\textbf{14.}\quad 证明$F_\lambda$在$]-1,1[^2$上是$\mathcal{C}^{\infty}$类的。
+
+\textbf{15.}\quad 证明对$x\in]-1,1[$，$r\mapsto F_\lambda(x,r)$在0附近可展开成幂级数。
+
+对$x\in]-1,1[$，记$a_n^{(\lambda)}(x)$为展开式的第$n$个系数：$F_\lambda(x,r)=\sum_{n\ge0}a_n^{(\lambda)}(x)r^n$。
+
+\textbf{16a.}\quad 证明$a_1^{(\lambda)}(x)=2\lambda x a_0^{(\lambda)}(x)$，且对$n\ge1$，
+\[ (n+1)a_{n+1}^{(\lambda)}(x)=2(n+\lambda)xa_n^{(\lambda)}(x)-(n+2\lambda-1)a_{n-1}^{(\lambda)}(x). \]
+
+\textbf{16b.}\quad 由此推出$a_n^{(\lambda)}$是次数为$n$的多项式，确定其首项系数及奇偶性。
+
+设$\lambda>1/2$。定义$\langle P,Q\rangle=\int_{-1}^1 P(x)Q(x)(1-x^2)^{\lambda-1/2}dx$。
+
+\textbf{17a.}\quad 证明$a_n^{(\lambda)}(x)=\frac1{n!}\frac{\partial^nF_\lambda}{\partial r^n}(x,0)$。
+
+\textbf{17b.}\quad 由此推出对$n\ge1$，$(a_n^{(\lambda)})'=2\lambda a_{n-1}^{(\lambda+1)}$。
+
+\textbf{17c.}\quad 证明$\int_{-1}^1(1-t^2)^{\lambda+1/2}dt=(2\lambda+1)\int_{-1}^1 t^2(1-t^2)^{\lambda-1/2}dt$，并推出$\langle a_2^{(\lambda)},1\rangle=0$。
+
+\textbf{17d.}\quad 对$n\ge1$归纳，证明对$n\ge1$有$\langle a_n^{(\lambda)},1\rangle=0$，对$n\ge2$有$\langle Xa_n^{(\lambda)},1\rangle=0$。
+
+\textbf{17e.}\quad 由此推出对任意$n\ge0$，$(a_0^{(\lambda)},\ldots,a_n^{(\lambda)})$是$\mathbb{R}_n[X]$配备$\langle\cdot,\cdot\rangle$时的一组正交基。
+
+\subsection*{第四部分}
+对$n\ge1$，$x\cdot y$表示$\mathbb{R}^n$中标准内积。$\mathbb{S}^{n-1}=\{x\in\mathbb{R}^n\mid x\cdot x=1\}$。$\mathcal{S}_n^+$为满足$X^TMX\ge0$（$\forall X\in\mathbb{R}^n$）的对称矩阵$M$的集合。
+
+设$N\ge2$，$f:\mathbb{R}\to\mathbb{R}$。称$f$在维度$N$上是\textbf{正定类型}的，如果对任意$k\ge1$和任意$(x_1,\ldots,x_k)\in(\mathbb{S}^{N-1})^k$，有$(f(x_i\cdot x_j))\in\mathcal{S}_k^+$。
+
+记$A\odot B=(a_{ij}b_{ij})$为Hadamard积。
+
+\textbf{18a.}\quad 证明如果$U\in\mathbb{R}^n$，则$UU^T\in\mathcal{S}_n^+$。
+
+\textbf{18b.}\quad 证明$A\odot(B+C)=(A\odot B)+(A\odot C)$。
+
+\textbf{18c.}\quad 证明如果$M\in\mathcal{S}_n^+$，则存在$d_i\ge0$和$U_i\in\mathbb{R}^n$使得$M=\sum d_iU_iU_i^T$。
+
+\textbf{18d.}\quad 由此推出如果$A,B\in\mathcal{S}_n^+$，则$A\odot B\in\mathcal{S}_n^+$。
+
+\textbf{18e.}\quad 证明两个在维度$N$上正定类型的函数的乘积也是在维度$N$上正定类型的函数。
+
+\textbf{19.}\quad 证明$T_n$（满足$T_n(\cos\theta)=\cos(n\theta)$）是在维度2上正定类型的函数。
+
+\textbf{20.}\quad 设$P_1,P_2$是$N$-传导的多项式。证明如果$P_1$是在维度$N$上正定类型的，则$P_1P_2$是$N$-传导的。
+
+固定$N\ge4$和$n\ge2$。承认$a_n^{(N/2-1)}$在$]-1,1[$中有$n$个简单实根$r_1>\cdots>r_n$。设$f:[-1,1]\to\mathbb{R}$绝对单调。
+
+\textbf{21.}\quad 证明$H(f,\prod_{i=1}^n(X-r_i))$是在维度$N$上正定类型的函数。
+
+\section{数学C：大量随机变量的函数}
+\begin{center}
+\large\textbf{巴黎高等师范学院}（时长：4小时，不允许使用计算器）
+\end{center}
+
+\subsection*{I. 随机变量和的振幅}
+设$N\in\mathbb{N}^*$。考虑$N$个同分布随机变量$X_1,\ldots,X_N$，满足对$K\ge1$，
+\[ \mathbb{P}(|X_n|\le K)=1,\quad \mathbb{E}[X_n]=0,\quad \operatorname{Var}(X_n)\le1. \]
+记$S_N=X_1+\cdots+X_N$。
+
+\textbf{I.1}\quad 对$N=1$，给出一个满足条件的例子和两个不满足的例子。
+
+\textbf{I.2}\quad 给出满足条件的例子使得$\mathbb{P}(|S_N|\ge N)\ge1/2$。
+
+\textbf{I.3}\quad 假设$X_n$两两不相关，证明$\mathbb{E}[|S_N|^2]\le N$，推出$\mathbb{P}(|S_N|>t\sqrt{N})\le1/t^2$。
+
+\textbf{I.4}\quad 称$(Y_n)$是$k$-独立的，如果对任意$n_1<\cdots<n_k$和有界$\psi_i$，
+\[ \mathbb{E}[\psi_1(Y_{n_1})\cdots\psi_k(Y_{n_k})]=\mathbb{E}[\psi_1(Y_{n_1})]\cdots\mathbb{E}[\psi_k(Y_{n_k})]. \]
+\begin{enumerate}
+\item[a)] $k$-独立性蕴涵$j$-独立性（$j\le k$）。
+\item[b)] 对$N$个变量，什么是$N$-独立性？
+\item[c)] $Y_1,Y_2$独立均匀于$\{0,1\}$，$Y_3=Y_1+Y_2\mod2$。证明$(Y_1,Y_2,Y_3)$是2-独立但不是3-独立的。
+\end{enumerate}
+
+\textbf{I.5}\quad 设$2\le k\le N$是偶数，$X_n$是$k$-独立的。$\mathcal{T}=\{1,\ldots,N\}^k$，$m_T(n)$为重数。$\mathcal{T}_\ell$为恰好用$\ell$个不同指标且每个重数$\ge2$的$T$的集合。
+\begin{enumerate}
+\item[a)] 求$|\mathcal{T}_1|$及$\ell>k/2$时的$|\mathcal{T}_\ell|$。
+\item[b)] $\mathbb{E}[(S_N)^k]=\sum_{T\in\mathcal{T}}\prod_n\mathbb{E}[X_n^{m_T(n)}]$，然后$=\sum_{\ell=1}^{k/2}\sum_{T\in\mathcal{T}_\ell}\prod_n\mathbb{E}[X_n^{m_T(n)}]$。
+\item[c)] $\mathbb{E}[(S_N)^k]\le\sum_{\ell=1}^{k/2}K^{k-2\ell}|\mathcal{T}_\ell|$。
+\item[d)] $|\mathcal{T}_\ell|\le\binom{N}{\ell}\ell^k\le\frac{N^\ell}{\ell!}\ell^k$。
+\item[e)] $\ell!\ge\ell^\ell e^{-\ell}$，推出$|\mathcal{T}_\ell|\le(Ne)^\ell(k/2)^{k-\ell}$。
+\item[f)] $\mathbb{E}[(S_N)^k]\le(\frac{Kk}{2})^k\sum_{\ell=1}^{k/2}(\frac{2Ne}{kK^2})^\ell$。
+\item[g)] 设$kK^2\le N$，则$\mathbb{E}[(S_N)^k]\le\frac{\theta}{\theta-1}(\frac{Nek}{2})^{k/2}\le2(\frac{Nek}{2})^{k/2}$，其中$\theta=\frac{2Ne}{kK^2}$。
+\item[h)] 推出对$t>0$，$\mathbb{P}(|S_N|\ge t\sqrt{N})\le2(\frac{\sqrt{ek/2}}{t})^k$。
+\end{enumerate}
+
+\textbf{I.6}\quad 设$X_n$独立。证明存在$\alpha,\beta>0$使得对任意$t\ge0$，
+\[ \mathbb{P}(|S_N|\ge t\sqrt{N})\le\beta\exp(-\alpha t^2/K^2). \]
+\begin{enumerate}
+\item[a)] 只需考虑$K=1$。
+\item[b)] 设$k$是$\{1,\ldots,N\}$中最大偶数且$k\le2t^2/e^2$。说明若$e\le t\le\frac{e}{\sqrt2}\sqrt{N}$则条件成立。
+\item[c)] 在假设下证明(31)成立，其中$\beta=2e,\alpha=e^{-2}$。
+\item[d)] 得出结论。
+\end{enumerate}
+
+\subsection*{II. 随机变量组合的集中性}
+$\mathbb{R}^N$配备标准内积和欧几里得范数。函数$F:\mathbb{R}^N\to\mathbb{R}$称为\textbf{1-Lipschitz}的，若$|F(x)-F(y)|\le|x-y|$。
+
+\textbf{定理0.1}\quad 设$X_1,\ldots,X_N$独立同分布，取值于有限集合且满足$|X_n|\le K$。记$X=(X_i)$。则存在$\alpha,\beta>0$，使得对任意1-Lipschitz凸函数$F$，任意$m\in\mathbb{R}$，任意$t\ge0$，
+\[ \mathbb{P}(F(X)\ge m)\ge\frac12\implies\mathbb{P}(F(X)\le m-t)\le\beta e^{-\alpha t^2/K^2}. \]
+
+\textbf{II.1}\quad 设$\gamma>0$。假设对任意凸集$A\subset Q^N=[-K,K]^N$，有
+\[ \mathbb{P}(X\in A)\mathbb{E}[\exp(\gamma d(X,A)^2/4K^2)]\le1. \]
+\begin{enumerate}
+\item[a)] 设$s<\sigma$，$A_s=\{x\in Q^N;F(x)\le s\}$。证明$\mathbb{P}(F(X)\le s)\mathbb{P}(F(X)\ge\sigma)\le\exp(-\gamma(\sigma-s)^2/4K^2)$。
+\item[b)] 推出(37)成立。
+\end{enumerate}
+
+\textbf{II.2}\quad 设$\mathcal{P}^N$为$[0,1]^N$的顶点集。对非空$A\subset Q^N$和$x\in Q^N$，定义$\mathcal{P}_A(x)$和$\mathcal{R}_A(x)$。定义$q(x,A)=\inf\{|z|;z\in\Gamma(\mathcal{P}_A(x))\}$。
+\begin{enumerate}
+\item[a]--[k)] 研究这些集合的性质及$d(x,A)\le2Kq(x,A)$等关系。
+\end{enumerate}
+
+\textbf{II.3}\quad 设$\gamma_0=1/4$。通过对$N$归纳证明性质(53)。
+\begin{enumerate}
+\item[a)] $N=1$时成立。
+\item[b]--[i)] 归纳步骤：设$N>1$，固定凸集$A\subset Q^N$。将$x=(\bar{x},x_N)$分解。定义截面$A_\theta$和投影$\overline{A}$。利用条件期望和归纳假设完成证明。
+\end{enumerate}
+
+
+
+
+\section{数学D（U）：多面体中的整数点}
+$\NN=\{0,1,2,\dots\}$，$\NN^*=\{1,2,\dots\}$。$\Card A$基数。$\langle\cdot,\cdot\rangle$标准内积。$\lfloor x\rfloor$取整，$\{x\}=x-\lfloor x\rfloor$。
+
+\textbf{定义.} $P:\ZZ\to\CC$为\textbf{拟多项式函数}若$\exists k\in\NN$和周期函数$c_i:\ZZ\to\CC$使$P(n)=\sum_{i=0}^k c_i(n)n^i$。
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]
+\item 拟多项式函数构成$\CC$-向量空间。
+\item $P(n)=Q(n)\ \forall n\ge0\Rightarrow P=Q$。
+\item $P$拟多项式$\iff\exists m\in\NN^*$和多项式$P_0,\dots,P_{m-1}$使$n\equiv j\pmod m\Rightarrow P(n)=P_j(n)$。
+\item $\sum R(n)x^n=(1-\omega x)^{-p}$，$\omega$单位根，则$R$拟多项式。
+\end{enumerate}
+
+$P(n)=\Card\{(n_i)\in\NN^k:\sum n_i a_i=n\}$，$F(x)=\sum_{n\ge0}P(n)x^n$。
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]\setcounter{enumi}{4}
+\item $F$收敛半径$\ge1$。\quad 6. $F(x)=\prod_{i=1}^k(1-x^{a_i})^{-1}$（$|x|<1$）。
+\item $P$拟多项式。\quad 8. 计算$P$的首项系数。
+\end{enumerate}
+\textbf{此后$k=2$。}
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]\setcounter{enumi}{8}
+\item $(a_1,a_2)=(2,3)$时构造$\varphi:\ZZ\to\ZZ$周期6使$P(n)=(n+\varphi(n))/6$。
+\item $P(n)=\frac{n}{ab}-\{\frac{b^*n}{a}\}-\{\frac{a^*n}{b}\}+1$，$a^*a\equiv1\pmod b,b^*b\equiv1\pmod a$。
+\end{enumerate}
+
+多面体$P=\{x:\ell_i(x)\le a_i\}$紧。$\dim P=\dim\overline{P}$。面$F$，相对内部$F^\circ$，顶点（$0$维面）。$\Conv(X)$凸包。
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]\setcounter{enumi}{11}
+\item 面$F$是多面体；若$F\neq P$则$\dim F<\dim P$。
+\item $P$只有有限多个面，至少一个顶点。\quad 14. $P=\Conv(V)$（$V$顶点集）。
+\item 逆：$\Conv(V)$是多面体，其顶点$\subset V$。
+\end{enumerate}
+\textbf{欧拉公式：}$\sum_F(-1)^{\dim F}=1$。
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]\setcounter{enumi}{18}
+\item $\mathcal{U}_1$中$f$右极限存在，有限多个间断点。$\chi_1(f)=\sum(f-\lim_{y\to x^+}f)$。
+\item $\chi_n$递归定义，$\chi_n(\mathbf{1}_P)=1$，不依赖于坐标系。
+\item $\chi_n(\mathbf{1}_{P^\circ})=(-1)^{\dim P}$。
+\item 导出欧拉公式。\quad 25-28. 三角剖分，复形$\chi(\mathcal{C})=1$。
+\end{enumerate}
+
+双随机矩阵$M_{ij}\ge0,\sum_k M_{ik}=\sum_k M_{kj}=1$。$B_n$为其集合。
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]\setcounter{enumi}{28}
+\item $B_n$是多面体，确定维数。\quad 30. 置换矩阵是顶点。
+\item 若$M$非整数，存在循环指标对，从而$M$不是顶点。故全部顶点为置换矩阵。
+\end{enumerate}
+
+$\CC[\ZZ^n]$以$x^\gamma$为基。乘积$(fg)(\gamma)=\sum_{\alpha+\beta=\gamma}f(\alpha)g(\beta)$。分式域$\CC(\ZZ^n)$。
+$f$\textbf{有理}$\iff\exists P\neq0:Pf\in\CC[\ZZ^n]$。$f$\textbf{挠}$\iff\exists P\neq0:Pf=0$。
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]\setcounter{enumi}{32}
+\item $0\subsetneq\mathcal{T}\subsetneq\mathcal{R}\subsetneq\CC[[\ZZ]]$。
+\item $I:\mathcal{R}\to\CC(\ZZ^n)$：$Qf=P\Rightarrow I(f)=P/Q$良定义，$\ker I=\mathcal{T}$。
+\item $\exists!s_u:\CC(\ZZ^n)\to\mathcal{R}$满足$s_u(Pf)=Ps_u(f),I(s_u(f))=f$及$s_u((1-g)^{-1})=\sum g^n$。
+\end{enumerate}
+
+$E_A=\sum_{\gamma\in A\cap\ZZ^n}x^\gamma$。$P$\textbf{有理多面体}若$a_i\in\ZZ,\ell_i(\ZZ^n)\subset\ZZ$。
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]\setcounter{enumi}{35}
+\item $E_{A\cup B}+E_{A\cap B}=E_A+E_B$，$E_{\gamma+A}=x^\gamma E_A$。
+\item 锥$C(\gamma_i)$：若$\gamma_i$线性无关则$E_{v+C}$有理。
+\item $\forall$面$F$，$E_{C_F}$有理；若$\dim F>0$则挠。
+\item $\sum_F(-1)^{\dim F}E_{C_F}=E_P$。
+\item \textbf{Brion定理：}$IE_P=\sum_{v\text{顶点}}IE_{C_v}$。
+\item \textbf{Ehrhart定理：}$\Card(tP\cap\ZZ^n)=f_P(t)$为$t$的多项式（$P$整数顶点时）或拟多项式（$P$有理时）。
+\item $H_n(k)=\Card\{M\in\mathcal M_n(\ZZ):M_{ij}\ge0,\sum M_{i\ell}=\sum M_{\ell j}=k\}$是$k$的多项式。
+\end{enumerate}
+
+\chapter{2026 年}
+
+\section{数学A：压缩矩阵、数值半径与Crouzeix猜想}
+\begin{center}
+\large\textbf{巴黎综合理工学院 -- ESPCI -- 巴黎高等师范学院}（时长：4小时，不允许使用计算器）
+\end{center}
+
+\subsection*{预备知识}
+1) 设$A\in\mathcal{M}_n(\mathbb{C})$。说明$\|A\|$的存在性，并证明$\|A\|=\max_{x\neq0}\frac{\|Ax\|}{\|x\|}$。
+
+2) 在$A=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$时，给出$\|A\|$用$\lambda_i$表示的表达式。
+
+3) 证明对$A,B\in\mathcal{M}_n(\mathbb{C})$，有$\|AB\|\le\|A\|\cdot\|B\|$。
+
+4) 验证对酉矩阵$U$，有$\|U\|=1$，并证明对任意$A$，有$\|AU\|=\|UA\|=\|A\|$。
+
+5) 假设$A$可对角化：$A=PDP^{-1}$。证明对任意$p\in\mathbb{C}[X]$，
+\[ \|p\|_{\sigma(A)}\le\|p(A)\|\le\operatorname{cond}(P)\|p\|_{\sigma(A)}. \]
+
+\subsection*{A-多项式的最大模原理}
+记$\mathbb{D}=\mathbb{D}(0,1)$，$\partial\mathbb{D}$为单位圆周。对次数$n-1$的多项式$p$和$z\in\mathbb{D}$，证明$|p(z)|\le\|p\|_{\partial\mathbb{D}}$。设$n\ge2$，$s=\sqrt{1-|z|^2}$，引入
+\[ U=\begin{pmatrix}z&s&0&\cdots&0\\0&0&1&\cdots&0\\\vdots&\vdots&0&\ddots&\vdots\\0&0&\vdots&\ddots&1\\s&-\overline{z}&0&\cdots&0\end{pmatrix},\quad e_1=\begin{pmatrix}1\\0\\\vdots\\0\\0\end{pmatrix}. \]
+
+6) 证明$U$是酉矩阵。
+
+7) 证明$p(z)=e_1^*p(U)e_1$。
+
+8) 证明$|p(z)|\le\|p(U)\|\le\|p\|_{\partial\mathbb{D}}$。
+
+9) 设$|z|<1$，证明$|p(z)|<\|p\|_{\partial\mathbb{D}}$。
+
+10) 设$S$是非空有界闭集，$\partial S$为其拓扑边界。证明$\|p\|_S=\|p\|_{\partial S}$。
+
+\subsection*{B-Von Neumann不等式}
+假设$A$是\textbf{压缩}：$\|A\|\le1$，$p\in\mathbb{C}[X]$。证明$\|p(A)\|\le\|p\|_{\mathbb{D}}$。
+
+11) 处理$A$是酉矩阵的情况。
+
+12) 证明存在埃尔米特矩阵$D_A$（$D_{A^*}$），特征值非负，满足$D_A^2=I-A^*A$（$D_{A^*}^2=I-AA^*$）。
+
+13) 证明存在$q\in\mathbb{C}[X]$，使得$D_A=q(A^*A)$且$D_{A^*}=q(AA^*)$。
+
+15) 证明$U=\begin{pmatrix}A&D_{A^*}\\D_A&-A^*\end{pmatrix}\in\mathcal{M}_{2n}(\mathbb{C})$是酉矩阵。
+
+16) 利用$U_k\in\mathcal{M}_{(k+1)n}(\mathbb{C})$证明Von Neumann不等式。
+
+17) 推出对任意$A$，$\|p(A)\|\le\|p\|_{\mathbb{D}(0,\|A\|)}$。
+
+
+\subsection*{C-Hausdorff集与数值半径}
+$A$的\textbf{Hausdorff集}$\mathcal{H}(A):=\{\langle Ax|x\rangle\mid x\in\mathbb{C}^n,\|x\|=1\}$。
+
+18) 证明$\sigma(A)\subset\mathcal{H}(A)$。
+
+19) 证明$\mathcal{H}(\operatorname{diag}(\lambda_i))$是$\{\lambda_i\}$的凸包。
+
+20) 推出$A$是酉（埃尔米特）矩阵时$\mathcal{H}(A)$为何。
+
+21) 证明$\mathcal{H}\begin{pmatrix}0&1\\0&0\end{pmatrix}=\mathbb{D}(0,1/2)$。
+
+22) 证明$\mathcal{H}(A)$是$\mathbb{C}$中有界闭集。
+
+$A$的\textbf{数值半径}$r(A):=\max_{z\in\mathcal{H}(A)}|z|$。
+
+23) 证明$\frac12\|A\|\le r(A)\le\|A\|$。
+
+24) 证明$r$是一个范数。
+
+25) 对$A=\begin{pmatrix}0&1\\0&0\end{pmatrix},B=A^*$，证明$r(AB)\le r(A)r(B)$不成立。
+
+26) 证明$r(A^k)\le r(A)^k$对任意$k\in\mathbb{N}$和$A$成立。
+\begin{enumerate}
+\item[a)] 记$\omega_k=\exp(2i\pi/k)$，从$X^k-1$推导恒等式。
+\item[b)] 对单位向量$x$，定义$x_j$，推导公式。
+\item[c)] 设$r(A)\le1$，证明$r(A^k)\le1$。
+\item[d)] 推出$r(A^k)\le r(A)^k$。
+\end{enumerate}
+
+\subsection*{D-Crouzeix猜想}
+猜想：$\|p(A)\|\le2\|p\|_{\mathcal{H}(A)}$。
+
+27) 对$A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$，证明常数2不能改进。
+
+28) 证明公式对$p(X)=X^k$成立。
+
+29) 设$z=r(A)e^{i\theta}\in\mathcal{H}(A)$，$c_k=|c_k|e^{i(\phi-k\theta)}$，证明猜想成立。
+
+30) Okubo-Ando：若$r(B)\le1$，存在可逆$X$，$\operatorname{cond}(X)\le2$，使$C=X^{-1}BX$是压缩。
+\begin{enumerate}
+\item[a)] 证明$\|p(A)\|\le2\|p\|_{\mathbb{D}(0,r(A))}$。
+\item[b)] 推出对含$\mathcal{H}(A)$的圆盘，$\|p(A)\|\le2\|p\|_{\mathcal{C}}$。
+\end{enumerate}
+
+
+\section{数学B：三对角矩阵、Wigner半圆律与谱分布}
+\begin{center}
+\large\textbf{巴黎综合理工学院 -- ESPCI}（时长：4小时，不允许使用计算器）
+\end{center}
+
+\subsection*{预备知识}
+1) 设$\alpha\in\mathbb{R}$，数列$u_0=0,u_1=1,u_n=\alpha u_{n-1}-u_{n-2}$。用$n,\alpha$表示$u_n$。
+
+\subsection*{第一部分}
+2) $f:[0,1]\to\mathbb{R}$连续。$v_n=\frac1n\sum_{k=1}^nf(\frac{k}{n+1})$，$w_n=\frac1n\sum_{k=1}^nf(\frac{2k}{2n+1})$。证明收敛。
+
+3a) $I(f)=\frac1\pi\int_{-2}^2\frac{f(x)}{\sqrt{4-x^2}}dx=\frac1\pi\int_0^\pi f(2\cos\theta)d\theta$。
+3b-c) 计算$I(x^n)$。
+
+4a) $U_n$均匀于$\{1,\ldots,n\}$，$\mathbb{E}(f(2\cos(\pi U_n/(n+1))))\to I(f)$。
+4b) 分布函数收敛。
+
+\subsection*{第二部分}
+$T_n$：$(T_n)_{j,k}=\delta_{j,k+1}+\delta_{j+1,k}$。
+
+5a-d) 特征多项式$\chi_n$满足$\chi_n(X)=X\chi_{n-1}-\chi_{n-2}$，特征值为$2\cos(\frac{k\pi}{n+1})$。
+
+6) 特征值公式。
+
+7) $\lim_{n\to\infty}S_f(T_n)=\frac1\pi\int_{-2}^2\frac{f(x)}{\sqrt{4-x^2}}dx$。
+
+$T_n(a,b,c)$：三对角Toeplitz矩阵。
+8a-c) 特征值为$a+2\sqrt{bc}\cos(\frac{k\pi}{n+1})$。
+
+9a) $\lim_{n\to\infty}S_f(T_n(a,b,c))=\frac1\pi\int_{-2}^2\frac{f(a+\sqrt{bc}x)}{\sqrt{4-x^2}}dx$。
+9b) 谱分布函数的极限。
+
+\subsection*{第三部分：Weierstrass逼近定理的证明}
+$Q_n=(1-X^n)^{2n}$，$P_n=Q_n(\frac{1-X}{2})$，$H(x)=0$若$x<0$否则$1$。
+
+10a) $Q_n$在$[0,\kappa]$上一致收敛于$1$，$[1-\kappa,1]$上一致收敛于$0$（$0\le\kappa<1/2$）。
+10b) $P_n$在$[-1,1]\setminus[-\eta,\eta]$上一致收敛于$H$。
+
+11) 设$f(-1)=0$，证明存在阶梯函数逼近。
+
+12) 推出Weierstrass逼近定理。
+
+\subsection*{第四部分：随机矩阵与Wigner半圆律}
+$(W_{i,j})_{i\le j}$ i.i.d.，$\mathbb{E}(W)=0$，$\mathbb{E}(W^2)=1$，各阶矩有限。
+$X_n$：对称Wigner矩阵，$(X_n)_{i,j}=W_{i,j}/\sqrt{n}$（$i\le j$）。
+
+$S_n(f)=S_f(X_n)$，$\Sigma(f)=\frac1{2\pi}\int_{-2}^2 f(x)\sqrt{4-x^2}dx$。
+
+13a) $S_n(f_k)=\frac1n\operatorname{Tr}(X_n^k)$。
+13b) 用$k$表示$\Sigma(f_k)$。
+13c) 对$0\le k\le2$证明$(H_k)$。
+
+14) 马尔可夫不等式估计。
+
+15) 对$B>4$，$\lim\mathbb{P}(S_n(g_{k,B})\ge\varepsilon)=0$。
+
+16) $\lim\mathbb{P}(|S_n(f_k)-\mathbb{E}(S_n(f_k))|\ge\varepsilon)=0$。
+
+17a-b) 对支撑在$[-B,B]$外的连续函数$f$，$\lim\mathbb{P}(|S_n(f)-\Sigma(f)|\ge\varepsilon)=0$。
+
+
+\section{数学C：变分不等式、投影与梯度下降}
+\begin{center}
+\large\textbf{巴黎高等师范学院}（时长：4小时，不允许使用计算器）
+\end{center}
+
+\subsection*{1. 变分不等式与闭凸集上的投影}
+
+\subsubsection*{A. 变分不等式}
+$G:\mathbb{R}^n\to\mathbb{R}^n$，$C\subset\mathbb{R}^n$非空闭凸集。
+\textbf{强解}$x_*\in C$：$\langle G(x_*),x-x_*\rangle\ge0$，$\forall x\in C$。
+\textbf{弱解}$x_*\in C$：$\langle G(x),x-x_*\rangle\ge0$，$\forall x\in C$。
+$G$单调：$\langle G(x')-G(x),x'-x\rangle\ge0$。
+
+1) 单调算子的强解$\Rightarrow$弱解。
+
+2) $G$连续单调，$x_*$弱解$\Rightarrow$强解。
+
+3a) $n=1$，$G$连续，$C$紧凸$\Rightarrow$强解存在。
+3b) 存在$C$和$G$使弱解不存在。
+
+4) $n=1$，$G$单调，$C$紧凸$\Rightarrow$弱解存在。
+
+6) 对$n\ge1$，存在$C$和单调$G$使强解不存在。
+
+\subsubsection*{B. 闭凸集上的投影}
+$d_C(y)=\inf_{x\in C}\|x-y\|$。
+
+5) $\exists x\in C$使$d_C(y)=\|y-x\|$。投影$\Pi_C(y)$唯一满足$\langle x'-\Pi_C(y),y-\Pi_C(y)\rangle\le0$。
+
+6) $\Pi_C$性质：$0\le\|x\|^2-\|x'\|^2-2\langle y',x-x'\rangle\le\|y'-y\|^2$。
+
+10) $A$为$m\times n$矩阵，$G(a,b)=(-Ab,A^Ta)$连续单调。推出von Neumann min-max定理。
+
+\subsection*{3. Krasnoselskii-Mann迭代}
+11) $\exists m\ge1$和1-Lipschitz$F:\mathbb{R}^m\to\mathbb{R}^m$无不动点。
+
+12) $\exists x_*$，序列$x_{k+1}=F(x_k)$不收敛。
+
+设$F$1-Lipschitz有不动点$x_*$，$\theta\in]0,1[$，$x_{k+1}=x_k+\theta(F(x_k)-x_k)$。
+
+13) $\|x_k-x_*\|$递减。
+
+14) $\|x_{k+1}-x_*\|^2+\theta(1-\theta)\|F(x_k)-x_*\|^2=(1-\theta)\|x_k-x_*\|^2+\theta\|F(x_k)-x_*\|^2$。
+
+15) $\|x_{k+1}-x_k\|\to0$。
+
+16) $x_k$收敛于$F$的不动点。
+
+\subsection*{4. Baillon-Haddad定理与梯度下降}
+$f:\mathbb{R}^n\to\mathbb{R}$凸$\mathcal{C}^1$，$\exists x_*$使$\nabla f(x_*)=0$，$L>0$。
+
+17) $f$在$x_*$取最小值。
+
+18) $f$为$\mathcal{C}^2$时$\nabla^2f(x)$对称正定。
+
+19) $\nabla f$为$L$-Lipschitz$\iff$性质(P)。
+
+20) $f$为$\mathcal{C}^2$时：(i)$\nabla f$为$L$-Lipschitz$\iff$(ii)$LI_n-\nabla^2f(x)$正定$\iff$(iii)$\nabla^2f(x)$特征值$\in[0,L]$。
+
+21) $I-\frac2L\nabla f$是1-Lipschitz的。
+
+22) 梯度下降$x_{k+1}=x_k-\frac1L\nabla f(x_k)$收敛，$f(x_k)\to\inf f$。
+
+
+\section{数学D（U）：概率近似}
+
+$\NN=\{0,1,2,\dots\}$ 为非负整数集，$\RR$ 为实数集，$\RR_+^*$ 为正实数集。
+
+在整个题目中，对 $\lambda\in\RR_+^*$，$Z_\lambda$ 表示服从参数为 $\lambda$ 的泊松分布的随机变量，取值于 $\NN$。回顾：对任意整数 $n\ge0$，
+\[
+\PP(Z_\lambda=n)=\frac{\lambda^n}{n!}e^{-\lambda}.
+\]
+
+设 $Y$ 为取值于可数子集 $E\subset\RR$ 的随机变量。当 $E\subset[0,\infty)$ 时，记
+\[
+\EE[Y]=\sum_{y\in E}y\,\PP(Y=y)\in[0,\infty]
+\]
+为 $Y$ 的期望。若 $\EE[|Y|]<\infty$，称 $Y$ 为 $L^1$ 的，并记 $Y\in L^1$。此时 $\EE[Y]=\sum_{y\in E}y\,\PP(Y=y)<\infty$。
+
+最后，我们承认所有涉及的随机变量都定义在同一个概率空间 $(\Omega,\mathcal A,\PP)$ 上。
+
+任何时候都可以承认某问的结果并在后续使用，但需明确说明。
+
+题目较长且包含若干困难问题：完全可以在某些问题上卡住，即使没有处理大部分题目，也可能通过考试。
+
+书写的清晰、简洁和精确将在评分中考虑。
+
+如果在考试过程中，考生发现题目中有错误，应在答卷上指出，并继续作答，同时说明自己采取做法的理由。
+
+各部分之间的依赖关系如下：
+\begin{itemize}
+\item 第1部分独立于其余部分。
+\item 第2.2部分使用第2.1部分的结果。
+\item 第3.1、3.2、3.3部分彼此独立，但使用第2部分的记号和结果。
+\end{itemize}
+
+\subsection*{1. Chen-Stein 算子与泊松近似}
+
+\subsection*{1.1. Chen-Stein 算子}
+在本部分中，$\lambda$ 表示一个正实数。给定函数 $f:\NN\to\RR$，对任意整数 $n\ge0$ 定义
+\[
+\mathcal L_\lambda f(n)=\lambda f(n+1)-nf(n),
+\]
+从而 $\mathcal L_\lambda f$ 是定义在 $\NN$ 上取值于 $\RR$ 的函数。
+
+记 $\mathcal F$ 为定义在 $\NN$ 上的有界实值函数组成的向量空间，配以范数
+\[
+\|f\|_\infty=\sup_{n\ge0}|f(n)|,\qquad f\in\mathcal F.
+\]
+记 $\mathcal G_\lambda$ 为满足 $f(Z_\lambda)\in L^1$ 的函数 $f:\NN\to\RR$ 的集合，并承认这是一个 $\RR$-向量空间。在 $\mathcal G_\lambda$ 上定义范数
+\[
+\|f\|_{(\lambda)}=\EE[|f(Z_\lambda)|],\qquad f\in\mathcal G_\lambda.
+\]
+
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]
+\item \textbf{(4a)} 证明 $\|\cdot\|_{(\lambda)}$ 确实是 $\mathcal G_\lambda$ 上的范数。\quad \textbf{(4b)} 证明 $\mathcal L_\lambda$ 定义了从 $\mathcal F$ 到 $\mathcal G_\lambda$ 的连续线性映射。\quad \textbf{(4c)} 证明：若 $f\in\mathcal F$ 且 $X$ 是取值于 $\NN$ 的 $L^1$ 随机变量，则 $\mathcal L_\lambda f(X)\in L^1$。
+\item \textbf{(5a)} 设 $X$ 是取值于 $\NN$ 的 $L^1$ 随机变量。证明 $X$ 服从参数为 $\lambda$ 的泊松分布当且仅当对任意 $f\in\mathcal F$，都有 $\EE[\mathcal L_\lambda f(X)]=0$。\quad \textbf{(5b)} 设 $g\in\mathcal F$。证明：若 $\EE[g(Z_\lambda)]\ne0$，则不存在函数 $f\in\mathcal F$ 使得 $\mathcal L_\lambda f=g$。
+\item 设 $g\in\mathcal F$。证明存在唯一函数 $h_g:\NN\to\RR$ 满足
+\[
+h_g(0)=0,\qquad \mathcal L_\lambda h_g=g,
+\]
+并且对任意 $k\ge0$，有
+\[
+h_g(k+1)=\frac{1}{\lambda\,\PP(Z_\lambda=k)}\sum_{j=0}^{k}\PP(Z_\lambda=j)\,g(j).
+\]
+\item 证明：若 $g\in\mathcal F$ 且 $\EE[g(Z_\lambda)]=0$，则 $\|h_g\|_\infty\le e\,\|g\|_\infty$。根据所采用的方法，可能更自然地得到另一个明确的界（可能更好），任何明确的数值结果都将得到肯定。
+\item 设 $X$ 为取值于 $\NN$ 的随机变量。证明
+\[
+\sup_{A\subset\NN}\bigl|\PP(X\in A)-\PP(Z_\lambda\in A)\bigr|
+\le e\,\sup\Bigl\{\EE[\mathcal L_\lambda f(X)] : f\in\mathcal F,\ \|f\|_\infty\le1\Bigr\}.
+\]
+\end{enumerate}
+
+\subsection*{1.2. 随机变量之和与泊松近似}
+设 $N\ge2$ 为整数。在本部分中，$(X_i)_{1\le i\le N}$ 是随机变量，且对每个 $i$，$X_i$ 服从参数为 $p_i\in(0,1)$ 的伯努利分布。记
+\[
+B_1=\sum_{i=1}^N p_i^2,\qquad \lambda=\sum_{i=1}^N p_i,
+\]
+以及
+\[
+W=\sum_{i=1}^N X_i,\qquad W_i=\sum_{\substack{j=1\\j\ne i}}^N X_j\quad(1\le i\le N).
+\]
+在本部分 1.2 中，$f$ 表示 $\mathcal F$ 中的元素。
+
+\paragraph*{1.2.1. 独立随机变量} 假设在本部分 1.2.1 中，随机变量 $(X_i)_{1\le i\le N}$ 相互独立。
+
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]
+\item \textbf{(9a)} 证明
+\[
+\EE[\mathcal L_\lambda f(W)]
+=\sum_{i=1}^N p_i\,\EE\bigl[f(W+1)-f(W_i+1)\bigr].
+\]
+\textbf{(9b)} 由此推出
+\[
+\sup_{A\subset\NN}\bigl|\PP(W\in A)-\PP(Z_\lambda\in A)\bigr|\le 2eB_1.
+\]
+\item 对 $n\ge2$，设 $Y_n$ 为服从参数 $(n,\lambda/n)$ 的二项分布的随机变量。证明对任意 $n\ge1$ 和任意整数 $k\ge0$，有
+\[
+\left|\PP(Y_n=k)-\frac{\lambda^k e^{-\lambda}}{k!}\right|\le \frac{2e\lambda^2}{n}.
+\]
+\end{enumerate}
+
+\paragraph*{1.2.2. 相依随机变量} 现在不再假设 $(X_i)_{1\le i\le N}$ 独立。对 $1\le i\le N$，定义集合
+\[
+\mathcal D_i=\{j\in\{1,\dots,N\}: j\ne i,\ X_i\text{ 与 }X_j\text{ 不独立}\}.
+\]
+再令
+\[
+T_i=\sum_{j\in\mathcal D_i}X_j,\qquad S_i=W-T_i-X_i,
+\]
+并记 $p_{ij}=\EE[X_iX_j]$，以及
+\[
+B_2=\sum_{i=1}^N\sum_{j\in\mathcal D_i}p_i p_j,\qquad
+B_3=\sum_{i=1}^N\sum_{j\in\mathcal D_i}p_{ij}.
+\]
+
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]
+\item 证明
+\[
+\EE[\mathcal L_\lambda f(W)]
+=\sum_{i=1}^N\Bigl[
+p_i\,\EE\bigl[f(W+1)-f(S_i+1)\bigr]
+-
+\EE\Bigl[X_i\bigl(f(S_i+T_i+1)-f(S_i+1)\bigr)\Bigr]
+\Bigr].
+\]
+\item 由此推出
+\[
+\sup_{A\subset\NN}\bigl|\PP(W\in A)-\PP(Z_\lambda\in A)\bigr|
+\le 2e(B_1+B_2+B_3).
+\]
+\end{enumerate}
+
+\subsection*{2. 集中不等式}
+
+\subsection*{2.1. 条件期望}
+设 $X$ 是取值于有界可数子集 $E\subset\RR$ 的随机变量，$Y$ 是取值于可数集合 $F$ 的随机变量。记 $F_Y=\{y\in F:\PP(Y=y)>0\}$。定义 $\EE[X|Y]$ 为 $\phi(Y)$，其中函数 $\phi$ 定义如下：对 $y\in F$，
+\[
+\phi(y)=
+\begin{cases}
+\sum_{x\in E}x\,\PP(X=x\mid Y=y), & y\in F_Y,\\
+0, & \text{否则}.
+\end{cases}
+\]
+函数 $\phi$ 依赖于 $(X,Y)$ 的联合分布。
+
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]
+\item \textbf{(13a)} 证明：若 $X\ge0$ 几乎必然，则 $\EE[X|Y]\ge0$ 几乎必然。\quad \textbf{(13b)} 说明 $\EE[X|Y]$ 是 $L^1$ 的，并且 $\EE[\EE[X|Y]]=\EE[X]$。\quad \textbf{(13c)} 证明：对任意有界函数 $g:E\to\RR$，有 $\EE[g(X)|X]=g(X)$ 几乎必然。\quad \textbf{(13d)} 证明：对任意有界函数 $h:F\to\RR$，有 $\EE[h(Y)X|Y]=h(Y)\EE[X|Y]$ 几乎必然。
+\item 设 $Z$ 是取值于有界可数子集 $E'\subset\RR$ 的随机变量。
+\begin{itemize}
+\item \textbf{(14a)} 证明：若 $X$ 与 $Y$ 独立，则 $\EE[X|Y]=\EE[X]$ 几乎必然。
+\item \textbf{(14b)} 证明：若 $Z$ 与 $(X,Y)$ 独立，则 $\EE[XZ|Y]=\EE[Z]\,\EE[X|Y]$ 几乎必然。
+\item \textbf{(14c)} 设 $\lambda\in\RR$。证明 $\EE[X+\lambda Z|Y]=\EE[X|Y]+\lambda\EE[Z|Y]$ 几乎必然。
+\end{itemize}
+\end{enumerate}
+
+\subsection*{2.2. 一个抽象结论}
+设 $W$ 和 $W'$ 是取值于可数集合 $E$ 的随机变量。称偶对 $(W,W')$ 是\textbf{可交换}的，如果 $(W,W')$ 与 $(W',W)$ 同分布。
+
+在本部分 2.2 中，假设 $(W,W')$ 是可交换的，并考虑有界函数 $F:E^2\to\RR$，满足对任意 $x,y\in E$，$F(x,y)=-F(y,x)$。记 $\phi$ 为满足
+\[
+\EE[F(W,W')\mid W]=\phi(W)
+\]
+的函数。
+
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]
+\item 证明：对任意有界函数 $h:E\to\RR$，有
+\[
+\EE[h(W)\phi(W)]=\EE[h(W)F(W,W')]
+=\frac12\EE\bigl[(h(W)-h(W'))F(W,W')\bigr],
+\]
+并且 $\EE[\phi(W)]=0$。
+\item 定义
+\[
+\Delta(W)=\frac12\EE\bigl[|(h(W)-h(W'))F(W,W')|\mid W\bigr],
+\]
+并对 $\theta\in\RR$ 设
+\[
+m(\theta)=\EE[e^{\theta\phi(W)}].
+\]
+我们承认存在两个确定性常数 $B\ge0$ 和 $C\ge0$，使得几乎必然有
+\[
+\Delta(W)\le B\phi(W)+C.
+\]
+\textbf{(16a)} 证明：对任意 $\theta\in\RR$，$m(\theta)<\infty$，$m$ 可导，且
+\[
+m'(\theta)=\frac12\EE\Bigl[\bigl(e^{\theta\phi(W)}-e^{\theta\phi(W')}\bigr)F(W,W')\Bigr].
+\]
+\textbf{(16b)} 证明：对任意 $\theta\ge0$，有
+\[
+m'(\theta)\le B\theta m'(\theta)+C\theta m(\theta),
+\]
+并由此推出：对任意 $\theta\in[0,1/B[$（约定当 $B=0$ 时 $1/0=+\infty$），有
+\[
+\ln m(\theta)\le \frac{C\theta^2}{2(1-B\theta)}.
+\]
+\item 取 $\theta=\frac{t}{C+Bt}$，证明：对任意 $t\ge0$，有
+\[
+\PP(|\phi(W)|\ge t)\le 2\exp\left(-\frac{t^2}{2C+2Bt}\right).
+\]
+\end{enumerate}
+
+\subsection*{3. 应用}
+
+\subsection*{3.1. 独立变量之和}
+设 $N\ge1$ 为整数。在本部分中，考虑相互独立的随机变量 $(X_i)_{1\le i\le N}$，取值于 $\RR$ 的可数子集（不要求同分布）。假设存在确定性常数 $K>0$，使得对任意 $i$，$|X_i|\le K$。
+
+还考虑随机变量 $(X'_i)_{1\le i\le N}$，使得每个 $X'_i$ 与 $X_i$ 同分布，并且 $(X_1,\dots,X_N)$ 与 $(X'_1,\dots,X'_N)$ 独立。最后，设 $I$ 为服从 $\{1,\dots,N\}$ 上均匀分布的随机变量，且与所有前述变量独立。
+
+对 $1\le i\le N$，记
+\[
+\mu_i=\EE[X_i],\qquad \sigma_i^2=\operatorname{Var}(X_i).
+\]
+令
+\[
+S_N=\sum_{i=1}^N X_i,\qquad S'_N=S_N-X_I+X'_I.
+\]
+再对每个 $i$，取确定性常数 $c_i>0$，使得几乎必然有 $|X_i-\mu_i|\le c_i$。
+
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]
+\item \textbf{(18a)} 证明 $(S_N,S'_N)$ 是可交换的。\quad \textbf{(18b)} 证明几乎必然有
+\[
+\EE[X_I\mid S_N]=\frac{S_N}{N}.
+\]
+\item 证明：对任意 $t\ge0$，
+\[
+\PP(|S_N-\EE[S_N]|\ge t)
+\le 2\exp\left(-\frac{t^2}{\sum_{i=1}^N(c_i^2+\sigma_i^2)}\right).
+\]
+\emph{提示：可考虑函数 $F(x,y)=N(x-y)$。}
+\item 假设在本问中 $0\le X_i\le1$ 对所有 $i$ 成立。证明：对任意 $t\ge0$，
+\[
+\PP(|S_N-\EE[S_N]|\ge t)
+\le 2\exp\left(-\frac{t^2}{2\EE[S_N]+t}\right).
+\]
+\end{enumerate}
+
+\subsection*{3.2. 随机置换}
+设 $N\ge1$。考虑取值于 $\{1,\dots,N\}$ 的置换群 $\mathcal S_N$ 上均匀分布的随机变量 $\pi_N$。另设 $I,J$ 是独立且均匀分布在 $\{1,\dots,N\}$ 上的随机变量，并且与 $\pi_N$ 独立。定义 $\pi'_N=\pi_N\circ(I,J)$，其中 $(i,j)$ 表示交换 $i$ 和 $j$ 的换位（当 $i=j$ 时为恒等置换）。
+
+设 $(a_{i,j})_{1\le i,j\le N}$ 为实数，满足 $0\le a_{i,j}\le1$。令
+\[
+S_N=\sum_{i=1}^N a_{i,\pi_N(i)}.
+\]
+
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]
+\item 证明 $(\pi_N,\pi'_N)$ 是可交换的。
+\item \textbf{(22a)} 对任意置换 $\pi\in\mathcal S_N$，证明
+\[
+\sum_{i,j=1}^{N}\bigl(a_{i,\pi(i)}+a_{j,\pi(j)}-a_{i,\pi(j)}-a_{j,\pi(i)}\bigr)^2
+\le 2\sum_{i,j=1}^{N}\bigl(a_{i,\pi(i)}+a_{j,\pi(j)}+a_{i,\pi(j)}+a_{j,\pi(i)}\bigr).
+\]
+\textbf{(22b)} 证明：对任意 $t\ge0$，
+\[
+\PP(|S_N-\EE[S_N]|\ge t)
+\le 2\exp\left(-\frac{t^2}{4\EE[S_N]+2t}\right).
+\]
+\item 证明：对任意 $2\le k\le N$，$\pi_N$ 至少有 $k$ 个不动点的概率至多为 $2e^{-k/12}$。
+\end{enumerate}
+
+\subsection*{3.3. Curie-Weiss 模型中的磁化强度}
+设 $N\ge1$ 为整数，$\beta\ge0$，$h\in\RR$。考虑取值于 $\{-1,1\}^N$ 的随机变量 $X=(X_1,\dots,X_N)$，其分布为
+\[
+\PP(X=(\sigma_1,\dots,\sigma_N))
+=
+\frac{1}{Z_N}
+\exp\left(
+\frac{\beta}{N}\sum_{1\le i<j\le N}\sigma_i\sigma_j
++\beta h\sum_{i=1}^N\sigma_i
+\right),
+\qquad (\sigma_1,\dots,\sigma_N)\in\{-1,1\}^N.
+\]
+其中 $Z_N$ 是归一化常数，不需求出。定义
+\[
+m(X)=\frac{1}{N}\sum_{i=1}^N X_i,\qquad
+m_i(X)=\frac{1}{N}\sum_{\substack{j=1\\j\ne i}}^N X_j\quad(1\le i\le N).
+\]
+
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]
+\item 对任意 $1\le i_0\le N$，证明几乎必然有
+\[
+\EE[X_{i_0}\mid (X_j)_{1\le j\le N,\ j\ne i_0}]
+=
+\tanh\bigl(\beta m_{i_0}(X)+\beta h\bigr),
+\]
+其中 $\tanh$ 为双曲正切函数。
+\end{enumerate}
+
+现在从随机变量 $X$ 出发，构造另一个取值于 $\{-1,1\}^N$ 的随机变量 $X'=(X'_1,\dots,X'_N)$，构造方式如下：
+\begin{itemize}
+\item 选取一个整数 $I\in\{1,\dots,N\}$，服从均匀分布且与 $X$ 独立；
+\item 对 $j\ne I$，令 $X'_j=X_j$；
+\item $X'_I$ 的条件分布定义为：对 $1\le i_0\le N$ 及 $(\sigma_1,\dots,\sigma_N)\in\{-1,1\}^N$，
+\[
+\PP(X'_I=1\mid I=i_0,\ X_j=\sigma_j\ \forall j\ne i_0)
+=
+\frac{1}{C}
+\exp\left(\beta h+\frac{\beta}{N}\sum_{j\ne i_0}\sigma_j\right),
+\]
+\[
+\PP(X'_I=-1\mid I=i_0,\ X_j=\sigma_j\ \forall j\ne i_0)
+=
+\frac{1}{C}
+\exp\left(-\beta h-\frac{\beta}{N}\sum_{j\ne i_0}\sigma_j\right),
+\]
+其中 $C$ 是依赖于 $i_0$、$(\sigma_j)_{j\ne i_0}$、$\beta$、$h$ 和 $N$ 的常数。
+\end{itemize}
+
+\begin{enumerate}[label=(\arabic*),itemsep=3pt]
+\item \textbf{(25a)} 计算 $C$ 的值。\quad \textbf{(25b)} 证明 $(X,X')$ 是可交换的。
+\item 记 $\sigma=(\sigma_1,\dots,\sigma_N)$，$\sigma'=(\sigma'_1,\dots,\sigma'_N)$，并设
+\[
+F(\sigma,\sigma')=\sum_{i=1}^N(\sigma_i-\sigma'_i).
+\]
+给出函数 $\phi$ 的表达式，使得
+\[
+\EE[F(X,X')\mid X]=\phi(X).
+\]
+\item 证明
+\[
+\left|
+\frac{1}{N}\sum_{i=1}^N \tanh(\beta m_i(X)+\beta h)
+-
+\tanh(\beta m(X)+\beta h)
+\right|
+\le \frac{\beta}{N},
+\]
+并由此推出：对任意 $t\ge0$，
+\[
+\PP\left(
+\left|m(X)-\tanh(\beta m(X)+\beta h)\right|
+\ge \frac{\beta}{N}+\frac{t}{\sqrt{N}}
+\right)
+\le 2\exp\left(-\frac{t^2}{4(1+\beta)}\right).
+\]
+\end{enumerate}
+
+
+\chapter{2025年法国高等师范大学联合招生简章}
+\chapter*{前言}
+\addcontentsline{toc}{chapter}{前言}
+本简章向大学预科班学生、自由考生及大学在校生提供以下信息:
+\begin{itemize}
+\item 2025学年ENS(巴黎)、ENS里昂、ENS巴黎-萨克雷和ENS雷恩
+四所高等师范大学第一年入学考试的安排
+\item 部分考试由联合考试题库 (Banques d'épreuves) 组织的情况
+\item 2025年各入学考试的注册方式
+\item 第二次招生考试 (seconds concours)、第二年入学考试
+及ENS雷恩的2SEP考试(针对大学在校生)
+\end{itemize}
+\textbf{重要提示}: 本简章依据规定考试条件的部令制定,
+是对刊登在\textit{政府公报}(JO)、\textit{国家教育官方公报}(BOEN)
+和\textit{高等教育与研究官方公报}(BOESR)上的官方文本的补充. 
+在法律适用上, 仅有官方公报中刊载的文本具有效力.
+
+四所学校的详细信息请参见各自的官方网站:
+\begin{itemize}
+\item ENS Paris: \url{https://www.ens.psl.eu}
+\item ENS de Lyon: \url{https://www.ens-lyon.fr}
+\item ENS Paris-Saclay: \url{https://ens-paris-saclay.fr}
+\item ENS Rennes: \url{https://www.ens-rennes.fr}
+\end{itemize}
+\chapter{四所高等师范大学概述}
+\section{巴黎高等师范学校 (ENS-PSL)}
+ENS-PSL 位于巴黎拉丁区, 是法国历史最悠久的高等师范学校,
+隶属于PSL研究型大学 (Paris Sciences \& Lettres). 学校以卓越的
+科研与教学传统闻名于世, 培养了一大批菲尔兹奖、诺贝尔奖得主.
+\begin{description}
+\item[招生赛道:] MP, MPI, PC, PSI, PT, BCPST, TB (理科); BL, LSH (文科)
+\item[跨校考试:] 理科赛道由联合题库统一笔试, 口试由各校独立或联合组织
+\item[网站:] \url{https://www.ens.psl.eu}
+\end{description}
+\section{里昂高等师范学校 (ENS de Lyon)}
+ENS de Lyon 位于里昂罗纳河畔, 科研实力雄厚,
+在自然科学与人文社科领域均设有优质培养项目.
+\begin{description}
+\item[招生赛道:] MP, MPI, PC, PSI, BCPST, TB (理科); BL, LSH (文科)
+\item[特色:] 设有\"人文与社会科学预科\" (Prépas LSH), 在人文领域享有盛誉
+\item[网站:] \url{https://www.ens-lyon.fr}
+\end{description}
+\section{巴黎萨克雷高等师范学校 (ENS Paris-Saclay)}
+ENS Paris-Saclay 位于巴黎南部萨克雷科学园区, 前身为卡尚高等师范学校.
+学校侧重工程科学、经济与管理, 是法国\"卓越计划\"的核心成员.
+\begin{description}
+\item[招生赛道:] MP, MPI, PC, PSI, PT, BCPST, TB (理科); D1, D2 (经济)
+\item[特色:] 设有信息学、经济管理预科, 在应用数学领域具有突出优势
+\item[网站:] \url{https://ens-paris-saclay.fr}
+\end{description}
+\section{雷恩高等师范学校 (ENS Rennes)}
+ENS Rennes 位于雷恩, 是四所ENS中最年轻的一所. 学校专注于
+数学、计算机科学、物理学、体育科学等学科.
+\begin{description}
+\item[招生赛道:] MP, MPI, PC, PSI, PT (理科); 另设有2SEP考试
+\item[特色:] 与UR1、INRIA等机构深度合作, 科研导向鲜明
+\item[网站:] \url{https://www.ens-rennes.fr}
+\end{description}
+\chapter{通用考试信息}
+\section{法律依据}
+四所ENS的入学考试由以下官方文本规定:
+\begin{itemize}
+\item 2013年7月30日关于ENS巴黎考试组织条件的部令
+\item 关于ENS里昂、ENS巴黎-萨克雷、ENS雷恩的各校部令
+\item 各赛道专门规定的部令 (见各赛道具体内容)
+\end{itemize}
+上述文本均刊登在《政府公报》(Journal officiel) 上.
+\section{报考资格}
+以下考生可报名参加ENS第一次招生考试:
+\begin{itemize}
+\item 在法国、欧洲某成员国、安道尔公国或瑞士联邦的高中或预科班就读的学生
+\item 持有法国高中毕业证 (baccalauréat) 的外国考生
+\item 通过国家合作项目选拔的国外考生
+\end{itemize}
+所有考生均须满足对应赛道规定的学历要求和国籍条件.
+\section{跨校考试安排}
+理科各赛道的笔试由以下联合考试题库统一组织:
+\begin{itemize}
+\item Banque MP-MPI: 针对MP和MPI赛道
+\item Banque PC: 针对PC赛道
+\item Banque PSI: 针对PSI赛道
+\item Banque PT: 针对PT赛道
+\item Banque BCPST: 针对BCPST和TB赛道
+\end{itemize}
+口试由各ENS单独组织或少数联合组织. 各校负责本校的评阅、
+排名和录取工作. 口试成绩仅对组织口试的学校有效.
+\section{考试费用}
+2025年各赛道的注册考试费用如下:
+\begin{itemize}
+\item 理科赛道 (MP, MPI, PC, PSI, PT, BCPST, TB): 按联合题库标准缴纳
+\item 文科赛道 (BL, LSH): 到各校网站查询
+\item 经济赛道 (D1, D2): 到各校网站查询
+\item 第二次招生考试: 根据各校规定
+\end{itemize}
+部分考生 (如奖学金生) 可申请减免, 需提交相关证明材料.
+
+\section{共同规定}
+\subsection{年龄条件}
+根据2005年11月28日部令, ENS入学考试不再设年龄上限。
+
+\subsection{学历条件}
+入学时须持有法国高中毕业证 (baccalauréat) 或同等学历文凭。
+已获得240 ECTS学分的学生不得报名参加第一次招生考试。
+
+\subsection{报考次数}
+\begin{itemize}
+\item 同一所学校的全部入学考试最多可报名3次。
+\item ENS巴黎-萨克雷和ENS雷恩: 第一次招生考试最多2次, 第二次招生考试最多2次。
+\end{itemize}
+
+\subsection{外国考生}
+外国考生可参加与法国考生相同的考试, 录取后以外籍学生身份入学,
+需自行或由其政府承担学费和生活费。
+
+\subsection{十年服务承诺}
+欧盟成员国考生在被ENS录取后须签署十年服务承诺,
+即在毕业后十年内在欧盟公共部门、高校或研究机构从事专业工作,
+否则须偿还国家在其学习期间支付的费用。
+
+\section{各赛道考试时间表}
+以下为2025年各赛道笔试的具体日期、时长和系数。
+
+\subsection{MP赛道考试安排}
+\medskip
+\begin{tabular}{|l|c|c|c|} \hline
+\textbf{笔试科目} & \textbf{日期} & \textbf{时长} & \textbf{系数} \\ \hline
+数学A (Banque MP-MPI) & 4月28日(一) 08:00-12:00 & 4h & 7 \\ \hline
+数学B (X) & 4月15日(二) 08:00-12:00 & 4h & 7 \\ \hline
+物理A & 4月29日(二) 08:00-12:00 & 4h & 6 \\ \hline
+物理B (X) & 4月16日(三) 08:00-12:00 & 4h & 6 \\ \hline
+化学或信息学(选一) & 5月06日(二) 14:00-16:00 & 2h & 2 \\ \hline
+法语 & 5月07日(三) 14:00-17:00 & 3h & 4 \\ \hline
+外语 & 5月08日(四) 14:00-16:00 & 2h & 2 \\ \hline
+\end{tabular}
+
+\medskip
+\begin{tabular}{|l|c|} \hline
+\textbf{口试科目} & \textbf{系数} \\ \hline
+数学 & 8 \\ \hline
+物理 & 7 \\ \hline
+法语 & 3 \\ \hline
+外语 & 2 \\ \hline
+\end{tabular}
+
+\subsection{MPI赛道考试安排}
+\medskip
+\begin{tabular}{|l|c|c|c|} \hline
+\textbf{笔试科目} & \textbf{日期} & \textbf{时长} & \textbf{系数} \\ \hline
+数学A & 4月28日(一) 08:00-12:00 & 4h & 7 \\ \hline
+数学B (X) & 4月15日(二) 08:00-12:00 & 4h & 7 \\ \hline
+物理 & 4月30日(三) 08:00-12:00 & 4h & 5 \\ \hline
+信息学 & 5月05日(一) 08:00-12:00 & 4h & 5 \\ \hline
+法语 & 5月07日(三) 14:00-17:00 & 3h & 4 \\ \hline
+外语 & 5月08日(四) 14:00-16:00 & 2h & 2 \\ \hline
+\end{tabular}
+
+\subsection{PC赛道考试安排}
+\medskip
+\begin{tabular}{|l|c|c|c|} \hline
+\textbf{笔试科目} & \textbf{日期} & \textbf{时长} & \textbf{系数} \\ \hline
+数学 & 4月28日(一) 08:00-12:00 & 4h & 6 \\ \hline
+物理A & 4月29日(二) 08:00-12:00 & 4h & 6 \\ \hline
+物理B (X) & 4月15日(二) 08:00-12:00 & 4h & 6 \\ \hline
+化学 & 4月30日(三) 08:00-11:00 & 3h & 5 \\ \hline
+法语 & 5月07日(三) 14:00-17:00 & 3h & 4 \\ \hline
+外语 & 5月08日(四) 14:00-16:00 & 2h & 2 \\ \hline
+\end{tabular}
+
+\subsection{PSI赛道考试安排}
+\medskip
+\begin{tabular}{|l|c|c|c|} \hline
+\textbf{笔试科目} & \textbf{日期} & \textbf{时长} & \textbf{系数} \\ \hline
+数学 & 4月28日(一) 08:00-12:00 & 4h & 6 \\ \hline
+物理A & 4月29日(二) 08:00-12:00 & 4h & 5 \\ \hline
+物理B (X) & 4月15日(二) 08:00-12:00 & 4h & 5 \\ \hline
+工程科学 & 4月30日(三) 08:00-12:00 & 4h & 8 \\ \hline
+法语 & 5月07日(三) 14:00-17:00 & 3h & 4 \\ \hline
+外语 & 5月08日(四) 14:00-16:00 & 2h & 2 \\ \hline
+\end{tabular}
+
+\subsection{BCPST赛道考试安排}
+\medskip
+\begin{tabular}{|l|c|c|c|} \hline
+\textbf{笔试科目} & \textbf{日期} & \textbf{时长} & \textbf{系数} \\ \hline
+数学 & 4月28日(一) 08:00-11:00 & 3h & 5 \\ \hline
+物理-化学 & 4月29日(二) 08:00-11:00 & 3h & 5 \\ \hline
+生命科学 & 4月30日(三) 08:00-11:30 & 3h30 & 8 \\ \hline
+地质科学 & 4月30日(三) 14:00-16:00 & 2h & 4 \\ \hline
+法语 & 5月07日(三) 14:00-17:00 & 3h & 4 \\ \hline
+外语 & 5月08日(四) 14:00-16:00 & 2h & 2 \\ \hline
+\end{tabular}
+
+\chapter{理科各赛道考试安排}
+以下为2025年MP/MPI/PC/PSI/BCPST/TB/PT/TSI各赛道的笔试与口试安排。
+注: 部分考试由联合考试题库 (Banques communes) 统一命题,
+部分由各ENS独立命题。记号 (X) 表示\"上机/实验\"考试。
+\section{MP赛道 (数学-物理)}\label{sec:mp}
+MP赛道面向数学-物理预科班(MPSI/MP)学生。
+\subsection{笔试}
+\begin{itemize}
+\item 数学A: 4小时 (Banque MP-MPI)
+\item 数学B (X): 4小时 (X联合)
+\item 物理A: 4小时 (Banque MP-MPI)
+\item 物理B (X): 4小时 (X联合)
+\item 化学或信息学: 2小时 (任选其一)
+\item 法语: 3小时
+\item 第一外语: 2小时 (英语、德语、西班牙语等)
+\end{itemize}
+\subsection{口试}
+\begin{itemize}
+\item 数学: 1小时 (准备30分钟+考试30分钟)
+\item 物理: 1小时 (准备30分钟+考试30分钟)
+\item 法语: 30分钟 (以阅读笔记为基础的口试)
+\item 外语: 30分钟
+\end{itemize}
+\section{MPI赛道 (数学-物理-信息学)}\label{sec:mpi}
+面向MPI预科班学生。信息学作为第三门主修科目。
+\subsection{笔试}
+\begin{itemize}
+\item 数学A: 4小时 (Banque MP-MPI)
+\item 数学B (X): 4小时
+\item 物理: 4小时
+\item 信息学: 4小时
+\item 法语: 3小时
+\item 外语: 2小时
+\end{itemize}
+\subsection{口试}
+\begin{itemize}
+\item 数学: 1小时
+\item 信息学: 1小时
+\item 法语: 30分钟
+\item 外语: 30分钟
+\end{itemize}
+\section{PC赛道 (物理-化学)}\label{sec:pc}
+面向PC预科班学生。
+\subsection{笔试}
+\begin{itemize}
+\item 数学: 4小时 (Banque PC)
+\item 物理A: 4小时
+\item 物理B (X): 4小时
+\item 化学: 3小时
+\item 法语: 3小时
+\item 外语: 2小时
+\end{itemize}
+\subsection{口试}
+\begin{itemize}
+\item 物理: 1小时
+\item 化学: 1小时
+\item 法语: 30分钟 (TP口试)
+\item 外语: 30分钟
+\end{itemize}
+\section{PSI赛道 (物理-工程科学)}\label{sec:psi}
+面向PSI预科班学生。
+\subsection{笔试}
+\begin{itemize}
+\item 数学: 4小时 (Banque PSI)
+\item 物理A: 4小时
+\item 物理B (X): 4小时
+\item 工程科学: 4小时
+\item 法语: 3小时
+\item 外语: 2小时
+\end{itemize}
+\subsection{口试}
+\begin{itemize}
+\item 物理: 1小时
+\item 工程科学: 1小时
+\item 法语: 30分钟
+\item 外语: 30分钟
+\end{itemize}
+\section{BCPST赛道 (生物-地质-物理-化学)}\label{sec:bcpst}
+面向BCPST预科班学生。
+\subsection{笔试}
+\begin{itemize}
+\item 数学: 3小时 (Banque BCPST)
+\item 物理-化学: 3小时
+\item 生命科学: 3小时30分
+\item 地质科学: 2小时
+\item 法语: 3小时
+\item 外语: 2小时
+\end{itemize}
+\subsection{口试}
+\begin{itemize}
+\item 生命科学: 1小时
+\item 物理-化学或地球科学: 1小时
+\item 法语: 30分钟
+\item 外语: 30分钟
+\end{itemize}
+\section{PT赛道 (物理-技术)}\label{sec:pt}
+面向PT预科班学生。
+\subsection{笔试}
+\begin{itemize}
+\item 数学: 4小时 (Banque PT)
+\item 物理: 4小时
+\item 工程系统: 4小时
+\item 法语: 3小时
+\item 外语: 2小时
+\end{itemize}
+\subsection{口试}
+\begin{itemize}
+\item 物理: 1小时
+\item 工程系统: 1小时
+\item 法语: 30分钟
+\item 外语: 30分钟
+\end{itemize}
+\section{TSI赛道 (技术与工业科学)}\label{sec:tsi}
+面向TSI预科班学生。
+\subsection{笔试}
+\begin{itemize}
+\item 数学: 4小时
+\item 物理-化学: 4小时
+\item 工程科学: 4小时
+\item 法语: 3小时
+\item 外语: 2小时
+\end{itemize}
+\subsection{口试}
+\begin{itemize}
+\item 数学与工程科学: 1小时
+\item 物理-化学: 1小时
+\item 法语: 30分钟
+\item 外语: 30分钟
+\end{itemize}
+\section{TB赛道 (科技-生物)}\label{sec:tb}
+面向TB预科班学生。
+\subsection{笔试}
+\begin{itemize}
+\item 数学: 3小时
+\item 物理-化学: 3小时
+\item 生命与地球科学: 4小时
+\item 法语: 3小时
+\item 外语: 2小时
+\end{itemize}
+\subsection{口试}
+\begin{itemize}
+\item 生命与地球科学: 1小时
+\item 物理-化学或数学: 45分钟
+\item 法语: 30分钟
+\item 外语: 30分钟
+\end{itemize}
+\chapter{文科与经济赛道}
+文科 (Littéraire) 与经济 (Économique) 赛道的考试由各校自行组织,
+不纳入联合考试题库.
+\section{BL赛道 (文学--社会科学)}
+面向B/L预科班学生。
+\subsection{笔试}
+\begin{itemize}
+\item 哲学: 4小时
+\item 文学: 4小时
+\item 历史: 4小时
+\item 地理: 4小时
+\item 外语: 3小时
+\item 现代社会 (Économie-Sociologie): 3小时
+\end{itemize}
+\subsection{口试}
+\begin{itemize}
+\item 多学科综合口试: 约1小时
+\item 外语口试: 30分钟
+\end{itemize}
+\section{LSH赛道 (文学--人文科学)}
+面向Lettres-Sciences Humaines (A/L) 预科班学生。
+\subsection{笔试}
+\begin{itemize}
+\item 哲学: 4小时
+\item 文学: 4小时
+\item 历史: 4小时
+\item 地理: 4小时
+\item 外语: 3小时
+\item 古代语言或地理 2小时30分
+\end{itemize}
+\subsection{口试}
+\begin{itemize}
+\item 多学科综合口试: 约1小时
+\item 外语口试: 30分钟
+\end{itemize}
+\section{经济赛道 (D1, D2)}
+面向D1 (经济与管理预科) 和D2 (经济与商业预科) 学生。
+\subsection{笔试}
+\begin{itemize}
+\item 经济学: 4小时
+\item 数学与统计: 3小时
+\item 历史-地理-社会: 3小时
+\item 外语: 2小时
+\end{itemize}
+\subsection{口试}
+\begin{itemize}
+\item 经济分析: 约45分钟
+\item 外语: 30分钟
+\end{itemize}
+\chapter{注册程序与时间表}
+\section{注册方式}
+2025年ENS入学考试的注册通过以下平台完成:
+\begin{description}
+\item[Parcoursup:] 适用于通过预科班招生的首次注册
+\item[concours.ens.fr:] 适用于第二次招生考试和第二学年入学考试
+\end{description}
+考生须在各平台上创建账户并填写个人信息.
+\section{注册截止日期}
+\begin{description}
+\item[第一次招生考试:] 2025年1月下旬至3月中旬
+\item[第二次招生考试:] 2025年2月至4月
+\item[第二学年入学考试:] 2025年4月至5月
+\item[2SEP (ENS Rennes):] 2025年3月至5月
+\end{description}
+具体日期以各校网站公布为准.
+\section{笔试时间表}
+\begin{description}
+\item[理科联合题库:] 2025年4月中旬至5月中旬
+\item[文科与经济赛道:] 2025年4月下旬至5月上旬
+\item[第二次招生考试:] 2025年5月至6月 (各校安排不同)
+\end{description}
+\section{口试时间表}
+\begin{description}
+\item[第一次招生考试理科:] 2025年6月中旬至7月初
+\item[文科与经济赛道:] 2025年6月下旬至7月上旬
+\item[第二次招生考试:] 2025年6月至7月
+\end{description}
+录取结果一般在口试结束后两周内公布.
+考生可在各校网站上查询录取名单.
+\chapter{第二次招生考试 (Seconds concours)}
+\section{概述}
+第二次招生考试面向大学在校生 (L2/L3) 或同等学历持有者.
+该考试旨在从大学渠道选拔具备科研潜力的优秀学生.
+各校的招生名额有限, 考试形式以材料审查和口试为主.
+\section{各校名额}
+\begin{description}
+\item[ENS Paris:] 理科约20个名额, 文科约10个名额
+\item[ENS de Lyon:] 理科约15个名额, 文科约10个名额
+\item[ENS Paris-Saclay:] 理科约10个名额
+\item[ENS Rennes:] 理科约5个名额
+\end{description}
+以上名额为预估值, 最终以各校招生委员会的决定为准.
+\section{报名条件}
+\begin{itemize}
+\item 须为法国或欧盟成员国国民 (或持有有效居留证)
+\item 须在大学修满至少120 ECTS学分 (L2水平) 以上
+\item 不得同时报名参加同一学校的第一次招生考试
+\end{itemize}
+\section{考试形式}
+\begin{itemize}
+\item 材料审查: 大学成绩单、推荐信、个人陈述
+\item 笔试: 各校自行命题, 通常1-2门专业课 (理科3小时, 文科4小时)
+\item 口试: 围绕学生的学术兴趣和研究计划进行
+\end{itemize}
+\chapter{第二学年入学考试}
+\section{概述}
+第二学年入学考试面向已获得M1 (硕士第一年) 或同等学力的学生.
+\section{条件与名额}
+\begin{itemize}
+\item 须获得或即将获得M1 (或同等学历)
+\item 每校名额约5--15个, 因学科而异
+\item 通过材料审查和口试进行选拔
+\item 部分学校设有笔试 (以学校通知为准)
+\end{itemize}
+\section{申请流程}
+\begin{enumerate}[label=\arabic*. ]
+\item 在学校规定期限内提交网申材料 (成绩单、简历、研究计划等)
+\item 材料审查通过后参加口试
+\item 口试内容包括学术展示和面试
+\item 录取结果以邮件或网站公告形式通知
+\end{enumerate}
+\chapter{ENS雷恩 2SEP考试}
+\section{概述}
+2SEP (Second concours Sport, EPS, STAPS) 是ENS雷恩面向
+体育科学 (STAPS) 专业大学在校生的第二次招生考试.
+旨在选拔兼备体育训练背景和学术能力的学生.
+\section{名额}
+2025年预计招收5-8名学生, 具体数量以招生委员会决定为准.
+\section{考试形式}
+\begin{enumerate}[label=\arabic*. ]
+\item 材料审查: 审查大学成绩单、体育训练履历、推荐信
+\item 笔试: 关于体育科学的主题写作 (3小时)
+\item 口试: 围绕体育科学课题进行展示和面试 (约45分钟)
+\item 体育能力测试 (如适用): 根据申请项目的运动类型安排
+\end{enumerate}
+\chapter{附录}
+\section{官方文本索引}
+以下为官方公报中刊登的相关法令文本索引:
+\begin{itemize}
+\item Arrêté du 30 juillet 2013 relatif aux conditions d'admission à l'ENS Paris
+\item Arrêté du 31 juillet 2013 relatif aux conditions d'admission à l'ENS de Lyon
+\item Arrêté du 5 août 2013 relatif aux conditions d'admission à l'ENS Paris-Saclay
+\item Arrêté du 12 septembre 2013 relatif aux conditions d'admission à l'ENS Rennes
+\item BOEN n° 32 du 5 septembre 2024: session 2025
+\end{itemize}
+\section{各校联系方式}
+\begin{description}
+\item[ENS Paris] 45, rue d'Ulm, 75005 Paris; \url{concours@ens.psl.eu}
+\item[ENS de Lyon] 15 parvis René Descartes, 69342 Lyon; \url{concours-ens-lyon.fr}
+\item[ENS Paris-Saclay] 4 avenue des Sciences, 91190 Gif-sur-Yvette
+\item[ENS Rennes] Campus de Ker Lann, Avenue Robert Schuman, 35170 Bruz
+\end{description}
+\section{常用链接}
+\begin{itemize}
+\item 总注册平台: \url{https://concours.ens.fr}
+\item Parcoursup: \url{https://www.parcoursup.fr}
+\item 教育部官方网站: \url{https://www.enseignementsup-recherche.gouv.fr}
+\end{itemize}
+\begin{center}\rule{5cm}{0.4pt}\end{center}
+\begin{flushright}
+{\small 翻译整理自 Notice d'admission aux ENS session 2025}\\[3pt]
+{\small\textit{本翻译仅供学习参考, 不具法律约束力, 以官方法文版本为准}}
+\end{flushright}
+
+\chapter*{法--中数学术语对照表}
+\addcontentsline{toc}{chapter}{法--中数学术语对照表}
+\section*{法--中数学术语对照表}\small\subsection*{分析}\textbf{limite} --- 极限\\\textbf{continuité} --- 连续性\\\textbf{dérivée} --- 导数\\\textbf{intégrale} --- 积分\\\textbf{série} --- 级数\\\textbf{convergence} --- 收敛\\\textbf{suite} --- 数列\\\textbf{fonction} --- 函数\\\textbf{uniforme} --- 一致\\\textbf{complet} --- 完备\\\textbf{développement limité} --- 有限展开\\\textbf{équation différentielle} --- 微分方程\\\textbf{série entière} --- 幂级数\\\textbf{holomorphe} --- 全纯\\\textbf{analytique} --- 解析\\\textbf{résidu} --- 留数\\\textbf{pôle} --- 极点\\\textbf{exponentielle} --- 指数函数\\\textbf{logarithme} --- 对数\\\textbf{trigonométrique} --- 三角函数\\\textbf{équivalent} --- 等价\\\textbf{formule de Taylor} --- 泰勒公式\\\textbf{inégalité} --- 不等式\\\textbf{extremum} --- 极值\\\subsection*{常用命令}\textbf{démontrer} --- 证明\\\textbf{montrer} --- 证明/说明\\\textbf{en déduire} --- 由此推出\\\textbf{on suppose} --- 假设\\\textbf{soit} --- 设\\\textbf{il existe} --- 存在\\\textbf{pour tout} --- 对所有\\\textbf{tel que} --- 使得\\\textbf{d'après} --- 根据\\\textbf{définir} --- 定义\\\textbf{noter} --- 记作\\\textbf{considérer} --- 考虑\\\textbf{vérifier} --- 验证\\\textbf{calculer} --- 计算\\\textbf{déterminer} --- 确定\\\textbf{exprimer} --- 表示\\\textbf{simplifier} --- 化简\\\textbf{comparer} --- 比较\\\textbf{poser} --- 置/设\\\textbf{remarquer} --- 注意\\\textbf{conclure} --- 得出结论\\\textbf{généraliser} --- 推广\\\textbf{réciproque} --- 逆命题\\\textbf{contre-exemple} --- 反例\\\textbf{nécessaire} --- 必要\\\textbf{suffisant} --- 充分\\\textbf{condition nécessaire et suffisante} --- 充要条件\\\subsection*{拓扑几何}\textbf{ouvert} --- 开集\\\textbf{fermé} --- 闭集\\\textbf{compact} --- 紧致\\\textbf{connexe} --- 连通\\\textbf{voisinage} --- 邻域\\\textbf{espace vectoriel normé} --- 赋范向量空间\\\textbf{variété} --- 流形\\\textbf{forme différentielle} --- 微分形式\\\textbf{homotopie} --- 同伦\\\textbf{homologie} --- 同调\\\textbf{revêtement} --- 覆叠\\\textbf{courbure} --- 曲率\\\textbf{géodésique} --- 测地线\\\textbf{surface} --- 曲面\\\subsection*{数论}\textbf{nombre premier} --- 素数\\\textbf{congruence} --- 同余\\\textbf{modulo} --- 模\\\textbf{indicatrice d'Euler} --- 欧拉函数\\\textbf{forme quadratique} --- 二次型\\\textbf{courbe elliptique} --- 椭圆曲线\\\subsection*{概率统计}\textbf{probabilité} --- 概率\\\textbf{variable aléatoire} --- 随机变量\\\textbf{espérance} --- 期望\\\textbf{variance} --- 方差\\\textbf{loi} --- 分布律\\\textbf{indépendant} --- 独立\\\textbf{convergence en probabilité} --- 依概率收敛\\\textbf{loi des grands nombres} --- 大数定律\\\textbf{martingale} --- 鞅\\\textbf{chaîne de Markov} --- 马尔可夫链\\\textbf{densité} --- 密度\\\textbf{covariance} --- 协方差\\\subsection*{环与域}\textbf{anneau} --- 环\\\textbf{corps} --- 域\\\textbf{idéal} --- 理想\\\textbf{premier} --- 素\\\textbf{maximal} --- 极大\\\textbf{quotient} --- 商\\\textbf{polynôme} --- 多项式\\\textbf{racine} --- 根\\\textbf{corps fini} --- 有限域\\\textbf{caractéristique} --- 特征\\\textbf{intègre} --- 整的\\\textbf{principal} --- 主理想\\\textbf{euclidien} --- 欧几里得\\\subsection*{线性代数}\textbf{espace vectoriel} --- 向量空间\\\textbf{sous-espace} --- 子空间\\\textbf{base} --- 基\\\textbf{dimension} --- 维数\\\textbf{famille libre} --- 自由族\\\textbf{famille liée} --- 相关族\\\textbf{application linéaire} --- 线性映射\\\textbf{noyau} --- 核\\\textbf{image} --- 像\\\textbf{forme linéaire} --- 线性形式\\\textbf{dual} --- 对偶\\\textbf{matrice} --- 矩阵\\\textbf{déterminant} --- 行列式\\\textbf{trace} --- 迹\\\textbf{rang} --- 秩\\\textbf{valeur propre} --- 特征值\\\textbf{vecteur propre} --- 特征向量\\\textbf{polynôme caractéristique} --- 特征多项式\\\textbf{diagonalisation} --- 对角化\\\textbf{nilpotent} --- 幂零\\\textbf{symétrique} --- 对称\\\textbf{orthogonal} --- 正交\\\textbf{produit scalaire} --- 内积\\\textbf{norme} --- 范数\\\textbf{endomorphisme} --- 自同态\\\textbf{isomorphisme} --- 同构\\\textbf{somme directe} --- 直和\\\textbf{projecteur} --- 投影\\\textbf{inversible} --- 可逆\\\textbf{transposée} --- 转置\\\textbf{affine} --- 仿射\\\textbf{convexe} --- 凸的\\\textbf{degré} --- 次数\\\subsection*{群论}\textbf{groupe} --- 群\\\textbf{sous-groupe} --- 子群\\\textbf{abélien} --- 阿贝尔\\\textbf{cyclique} --- 循环\\\textbf{ordre} --- 阶\\\textbf{morphisme} --- 态射\\\textbf{groupe quotient} --- 商群\\\textbf{groupe symétrique} --- 对称群\\\textbf{permutation} --- 置换\\\textbf{transposition} --- 对换\\\textbf{signature} --- 符号\\\textbf{action de groupe} --- 群作用\\\textbf{orbite} --- 轨道\\\textbf{conjugaison} --- 共轭\\\textbf{centre} --- 中心\\\textbf{sous-groupe distingué} --- 正规子群\\\textbf{résoluble} --- 可解\\\textbf{représentation} --- 表示\\\textbf{caractère} --- 特征标\\\textbf{irréductible} --- 不可约\\
+
+
+% END-INLINED xens_content.tex
+
+% ============================================================
+% 参考文献
+% ============================================================
+\backmatter
+\chapter*{参考文献}
+\addcontentsline{toc}{chapter}{参考文献}
+\begin{enumerate}
+\item X-ENS Concours d'entr\'ee, \'Epreuves de Math\'ematiques, MP-MPI, 2000--2026.
+\item ENS Notice d'admission, session 2025.
+\item vmaths.fr --- Annales X-ENS, \url{https://www.vmaths.fr}.
+\end{enumerate}
+
+\end{document}

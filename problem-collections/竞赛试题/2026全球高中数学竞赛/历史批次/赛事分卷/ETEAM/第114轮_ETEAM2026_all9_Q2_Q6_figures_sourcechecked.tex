@@ -1,0 +1,621 @@
+% Round 114: independently verified ETEAM official pp.3-4 and pp.8-9; Figure4 P4/C4/K4 and Figure6 8-leaf binary tree; CC BY-SA 4.0.
+% Round113: mathematically corrected ETEAM Figure3 (n=6,m=4) with TikZ; original figure spatial layout differs.
+% !TeX program = xelatex
+% ETEAM 2026 official source: https://eteam-tournament.org/wp-content/uploads/2026/04/Problem_ETEAM_2026-final-version-1.pdf
+% Original authors: ETEAM 2026 Problem Committee. License: CC BY-SA 4.0.
+% Chinese adaptation: 三千弱水杂谈 · 2026-11-09. Changed: full Chinese translation of all nine major problems and TikZ mathematical diagrams.
+% This adaptation is released under CC BY-SA 4.0; link: https://creativecommons.org/licenses/by-sa/4.0/
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+\usepackage[margin=21mm,headheight=17pt,footskip=14mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,enumitem,booktabs,microtype,tikz,fancyhdr,xcolor,hyperref,needspace,float}
+\usetikzlibrary{calc,arrows.meta}
+\hypersetup{colorlinks=true,urlcolor=blue!45!black}
+\definecolor{navy}{RGB}{29,58,87}
+\definecolor{teal}{RGB}{32,107,113}
+\definecolor{muted}{RGB}{87,104,119}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{muted}2026 ETEAM 第三届竞赛}\rhead{\small\color{muted}中文题面译录}\cfoot{\small\thepage}
+\setlength{\parindent}{2em}\setlength{\parskip}{2pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=2.35em,itemsep=.55em,topsep=.55em}
+\setlist[enumerate,2]{label=\alph*),leftmargin=2.3em,itemsep=.1em,topsep=.2em}
+\newcommand{\starhead}[2]{\Needspace{15\baselineskip}\section*{\color{navy}原卷第#1大题\quad #2}\addcontentsline{toc}{section}{原卷第#1大题：#2}}
+\newcommand{\sourcepage}[1]{\noindent\textcolor{muted}{\small 原卷印刷页码：#1。原卷题号与各分问编号保持不变。}\par\medskip}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{26mm}
+{\Large\color{teal}\bfseries 三千弱水杂谈\par}
+\vspace{20mm}
+{\Huge\bfseries 2026年ETEAM数学竞赛\par}
+\vspace{8mm}
+{\LARGE 第1—9大题（原卷整套）\par}
+\vspace{5mm}
+{\large 中文题面 · LaTeX可编辑译录\par}
+\vspace{14mm}
+\rule{.67\textwidth}{.7pt}\par
+\vspace{15mm}
+{\normalsize 第三届 ETEAM · 2026年4月10日修订的官方题册 V1\par}
+\vspace{5mm}
+{\normalsize 本册仅含题目与原卷图形重绘，不附答案或解题提示\par}
+\vfill
+\begin{minipage}{.82\textwidth}\small
+\textbf{来源与授权}\quad 原作者：ETEAM 2026 Problem Committee。官方题册中的题目明确以 \textbf{CC BY-SA 4.0} 许可发布；本中文译稿为改编作品，标明译改并以同一许可发布。\par
+\textbf{原卷地址：}\par\href{https://eteam-tournament.org/wp-content/uploads/2026/04/Problem_ETEAM_2026-final-version-1.pdf}{ETEAM 2026 官方完整试题 PDF（点击查看）}\par
+\textbf{许可协议：}\url{https://creativecommons.org/licenses/by-sa/4.0/}\par
+\textbf{修改说明：}翻译为中文，按中文数学排版习惯重新排版；第1、2、3号图采用数学上精确的同类辅助示例（非原图逐像素复刻）；第4—8号图据原卷重绘为 TikZ，均保留题目要求的标记与条件。\par
+\end{minipage}
+\vspace{12mm}
+{\small 译录及校验日期：2026年11月9日}\par
+\end{titlepage}
+
+\starhead{1}{圆链（Circle necklaces）}
+\sourcepage{第2--3页（PDF物理第2--3页）}
+固定一个整数 $n\ge 3$。如果 $n$ 个圆 $(C_1,C_2,\ldots,C_n)$ 满足：这些圆的内部两两不相交；对每个 $i=1,\ldots,n$，圆 $C_i$ 与 $C_{i+1}$ 在点 $P_i$ 处\textbf{外切}，其中约定 $C_{n+1}=C_1$；并且所有 $P_i$ 都落在同一个\textbf{基圆} $\mathcal C$ 上，那么称这组圆为一条\textbf{圆链}。如果每个 $C_i$ 都与基圆 $\mathcal C$ 正交，则称圆链\textbf{正交}。这里的正交是指：在各切点 $P_i$ 处，基圆 $\mathcal C$ 的切线与圆 $C_i$ 的切线互相垂直。原卷图1给出 $n=6$ 的正交圆链示例。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.8, every node/.style={font=\footnotesize}]
+ \draw[green!60!black,line width=.8pt] (0,0) circle ({sqrt(3)});
+ \node[green!60!black] at (120:1.32) {$\mathcal C$};
+ \foreach \i in {1,...,6}{
+   \pgfmathsetmacro{\ang}{-30+60*(\i-1)}
+   \coordinate (K\i) at (\ang:2);
+   \draw[black!75] (K\i) circle (1);
+   \node[black!70] at (\ang:2.60) {$C_{\i}$};
+ }
+ \foreach \i in {1,...,6}{
+   \pgfmathtruncatemacro{\nxt}{mod(\i,6)+1}
+   \coordinate (P\i) at ($(K\i)!.5!(K\nxt)$);
+   \fill[blue!80] (P\i) circle (.042);
+   \node[blue!80,fill=white,inner sep=1pt] at ($(P\i)!-.14!(0,0)$) {$P_{\i}$};
+ }
+\end{tikzpicture}
+\caption{题设正交圆链的\textbf{精确构造示意}（$n=6$）。本图使用等半径圆，是与原卷图1同类的数学实例，而非对原图各圆半径的逐像素复制。}
+\end{figure}
+\begin{enumerate}
+\item 设 $P_1,\ldots,P_n$ 是圆 $\mathcal C$ 上按该顺序环绕排列的 $n$ 个互不相同的点。
+ \begin{enumerate}
+ \item 以这些点为相邻圆的切点，是否存在\textbf{唯一}一条正交圆链？如果存在，请给出构造方法。
+ \item 对于\textbf{严格非正交}的圆链，回答同样的问题。
+ \end{enumerate}
+\end{enumerate}
+设以 $O$ 为圆心、$r$ 为半径的圆反演，把点 $P$ 映到射线 $OP$ 上的唯一一点 $P'$，且满足
+\[
+ |OP|\,|OP'|=r^2.
+\]
+如果一个平面变换是\textbf{圆反演}或\textbf{轴反射}，就称它为\textbf{反演型变换}。如果存在一个反演型变换，使基圆 $\mathcal C$ 和圆 $C_i$、$C_j$ 都分别作为\textbf{集合保持不变}，而且这个变换也是整条圆链的对称变换，就称该圆链具有\textbf{$(i,j)$ 型对称性}；其中 $i,j\in\{1,\ldots,n\}$ 且 $i\ne j$。
+\begin{enumerate}[start=2]
+\item 对固定的 $i$、$j$，一条圆链至多可以有多少个 $(i,j)$ 型对称变换？
+\item 本问假定 $n$ 为\textbf{偶数}。
+ \begin{enumerate}
+ \item 构造一条圆链，使每个 $i\in\{1,\ldots,n\}$ 都有某个 $j\in\{1,\ldots,n\}$，从而该圆链具有 $(i,j)$ 型对称性。
+ \item 能否构造出所有具有上述性质的圆链？
+ \end{enumerate}
+\end{enumerate}
+对任意两个圆 $C_i,C_j$，把它们的\textbf{两条内公切线}的交点记为 $I_{ij}$，把\textbf{两条外公切线}的交点记为 $E_{ij}$（见原卷图2）。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=.90, every node/.style={font=\footnotesize}]
+ \pgfmathsetmacro{\xi}{(.85*1.2+.45*(-1.8))/(1.30)}
+ \pgfmathsetmacro{\xe}{(.85*1.2-.45*(-1.8))/(.85-.45)}
+ \pgfmathsetmacro{\mi}{.85/sqrt((\xi+1.8)^2-.85^2)}
+ \pgfmathsetmacro{\me}{.85/sqrt((\xe+1.8)^2-.85^2)}
+ \draw[black!65] (-1.8,0) circle (.85);
+ \draw[black!65] (1.2,0) circle (.45);
+ \draw[orange!85!black,thin] (-3.0,{\me*(-3.0-\xe)}) -- (4.95,{\me*(4.95-\xe)});
+ \draw[orange!85!black,thin] (-3.0,{-\me*(-3.0-\xe)}) -- (4.95,{-\me*(4.95-\xe)});
+ \draw[red!70,thin] (-3.0,{\mi*(-3.0-\xi)}) -- (2.05,{\mi*(2.05-\xi)});
+ \draw[red!70,thin] (-3.0,{-\mi*(-3.0-\xi)}) -- (2.05,{-\mi*(2.05-\xi)});
+ \fill[red!75] (\xi,0) circle (.05);
+ \fill[orange!85!black] (\xe,0) circle (.05);
+ \node[above right] at (-1.8,.85) {$C_i$};
+ \node[above right] at (1.2,.45) {$C_j$};
+ \node[below] at (\xi,-.08) {$I_{ij}$};
+ \node[below] at (\xe,-.08) {$E_{ij}$};
+\end{tikzpicture}
+\caption{原卷图2所表示的内、外公切线交点。图中切线由明确的圆心及半径精确构造。}
+\end{figure}
+\begin{enumerate}[start=4]
+\item 假设圆链是正交的，且具有 $(i,j)$ 型对称性，其中 $i<j$ 固定。如果对某个 $k\in\{1,\ldots,j-i\}$，有 $I_{ij}\in C_{j-k}$，是否必有 $E_{ij}\in C_{j+k}$？
+\end{enumerate}
+现在令 $D_i$ 表示边界为圆 $C_i$ 的圆盘（$i=1,\ldots,n$）。在基圆 $\mathcal C$\textbf{内部}再添加有限个圆盘 $D'_1,\ldots,D'_m$，并要求圆盘族
+\[
+ \mathcal D=(D_1,\ldots,D_n,D'_1,\ldots,D'_m)
+\]
+中任意两个不同圆盘的内部互不相交。若集合
+\[
+ \mathbb R^2\setminus\bigcup_{D\in\mathcal D}D
+\]
+的\textbf{每个有界连通分支}都是由圆弧围成的\textbf{三角形区域}，就称该配置为\textbf{刚性填充}。若不存在使用\textbf{少于 $m$ 个内部圆盘}的同一圆链刚性填充，就称这一填充\textbf{极小}。原卷图3展示一种正交圆链的刚性填充。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.72,every node/.style={font=\footnotesize}]
+% Corrected source-figure cardinality: 6 boundary discs and 4 interior.
+% Boundary discs radius 1, centers on regular hexagon circumradius 2.
+% Central unit disc and three exact Soddy circles radius 2/sqrt(3)-1
+% form a valid rigid filling, but different geometric placement from official fig3.
+\pgfmathsetmacro{\tinyR}{2/sqrt(3)-1}
+\draw[green!60!black,line width=.7pt] (0,0) circle ({sqrt(3)});
+\node[green!60!black,fill=white,inner sep=.2pt] at (110:1.60) {$\mathcal C$};
+\foreach \i in {1,...,6}{
+ \pgfmathsetmacro{\ang}{-30+60*(\i-1)}
+ \coordinate (B\i) at (\ang:2);
+ \draw[black!70] (B\i) circle (1);
+ \node at (\ang:2.54) {$D_{\i}$};
+}
+\draw[black!70] (0,0) circle (1);
+\node[fill=white,inner sep=.3pt] at (0,0) {$D'_1$};
+\foreach \ang in {0,120,240}{
+ \draw[black!70] (\ang:{2/sqrt(3)}) circle (\tinyR);
+}
+\node at (1.60,.48) {$D'_2$};
+\node at (-1.56,.57) {$D'_3$};
+\node at (-.20,-1.48) {$D'_4$};
+\end{tikzpicture}
+\caption{第113轮数学保真修订：6个边界圆盘与4个内部圆盘的可构造刚性填充。其中额外3个小圆半径为 $2/\sqrt3-1$，与相邻三个单位圆盘精确相切。本TikZ配置与官方图3保持圆盘数目和刚性填充性质一致，但\textbf{不宣称原图相同几何摆放}，图形终审仍待核。}
+\end{figure}
+\begin{enumerate}[start=5]
+\item 求所有的整数对 $(n,m)$，使得存在具有 $n$ 个边界圆盘和 $m$ 个内部圆盘的\textbf{极小刚性圆链填充}。给出这些圆链的构造方法。
+\item 刻画所有能够进行刚性填充的圆链。
+\item 提出并研究其他相关研究方向。
+\end{enumerate}
+
+\starhead{2}{地下城迷途（Lost in the dungeon）}
+\sourcepage{第3--4页（PDF物理第3--4页）}
+一队冒险者正在探索一座由房间和走廊构成的地下城。除与各房间相连的走廊数量之外，不同房间之间没有任何可辨识的差别；不同走廊之间也完全无法区分。这就是说，当冒险者回到某个已经到过的房间时，除逻辑推理之外，他们无法判断自己究竟回到了旧房间，还是进入了另一个具有相同走廊数量的新房间。不过，在每个房间内，所有相连的走廊按顺时针方向依次编号 $1,2,\ldots$，直至该房间的走廊数量。此外，冒险者能够完整记住所到过的全部房间，以及每次进入、离开房间时所使用走廊的编号。
+
+假定地下城的房间和走廊总数有限，且地下城是\textbf{连通的}：任意两个房间之间都存在通路。同一条走廊还可以连接\textbf{同一房间的两扇不同的门}。地下城未必能画在平面上：两条走廊可以一条从另一条上方或下方通过而互不相交，亦即表示地下城的图未必是平面图。冒险者不得分组，所有成员在每一时刻都处于同一个房间或同一条走廊中。冒险者从一扇活板门进入地下城；活板门关闭后便完全无法被察觉。
+
+称沿一条走廊由当前房间走到相邻房间的行为为一次\textbf{移动}。
+\begin{enumerate}
+\item 是否存在两座不同的地下城，使冒险者无论经过多少次\textbf{有限}的移动，都无法区分这两座地下城？
+\end{enumerate}
+队伍中的盗贼设法卡住了入口的活板门。此后，冒险者能够辨认起始房间，因为它是唯一能看见活板门的房间。
+\begin{enumerate}[start=2]
+\item 冒险者携带一些带编号的硬币，可以将硬币留在房间中作为辨认标记。记 $M(D,n)$ 为：利用 $n$ 枚带编号的硬币，\textbf{能够保证准确绘出}地下城 $D$ 的地图所需的最少移动次数；若无法保证绘出该地图，则定义 $M(D,n)=+\infty$。冒险者允许移动已经放置的硬币。对原卷图4给出的三座地下城，
+\begin{enumerate}
+\item 尽可能精确地估计 $M(D,+\infty)$；
+\item 尽可能精确地估计 $M(D,0)$。
+\end{enumerate}
+\end{enumerate}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.96,every node/.style={font=\footnotesize}]
+% Official Fig.4 has path P4, cycle C4, and complete K4; one crossing overpass.
+\begin{scope}[shift={(-5.0,0)}]
+\foreach \i in {0,1,2}{\draw[line width=.7pt] (\i*.67,0)--(\i*.67+.67,0);}
+\foreach \i in {0,1,2,3}{\draw[fill=white,line width=.7pt] (\i*.67,0) circle (.19);}
+\node at (0,0){$E$};
+\end{scope}
+\begin{scope}[shift={(-.8,-.38)}]
+\draw[line width=.8pt] (0,0)--(0,1.12)--(1.12,1.12)--(1.12,0)--cycle;
+\foreach \x in {0,1.12}{\foreach \y in {0,1.12}{\draw[fill=white,line width=.7pt] (\x,\y) circle (.19);}}
+\node at (0,0){$E$};
+\end{scope}
+\begin{scope}[shift={(3.5,-.38)}]
+\draw[line width=.8pt] (0,0)--(0,1.12)--(1.12,1.12)--(1.12,0)--cycle;
+\draw[line width=.8pt] (0,0)--(1.12,1.12);
+\draw[white,line width=4pt] (.48,.64)--(.64,.48);
+\draw[line width=.8pt] (0,1.12)--(.48,.64) (.64,.48)--(1.12,0);
+\foreach \x in {0,1.12}{\foreach \y in {0,1.12}{\draw[fill=white,line width=.7pt] (\x,\y) circle (.19);}}
+\node at (0,0){$E$};
+\end{scope}
+\end{tikzpicture}
+\caption{官方图4（第4页）逐边复核：左图是4个房间、3条走廊的链；中图是4个房间、4条走廊的正方形环；右图是4个房间、6条走廊的完全连通图。$E$ 是入口。第三图对角走廊在平面投影上相交，但真实走廊从另一条的上方经过，交叉处并非新房间。}
+\end{figure}
+\begin{enumerate}[start=3]
+\item 对 $p,q\in\mathbb N$，令 $M'(p,q,n)$ 表示所有\textbf{房间数至多为 $p$、走廊数至多为 $q$} 的地下城 $D$ 中，$M(D,n)$ 的最大可能值（可以为无穷大）。尽可能精确地用 $p,q$ 估计
+\begin{enumerate}
+\item $M'(p,q,+\infty)$；
+\item $M'(p,q,0)$。
+\end{enumerate}
+可以先研究 $p=q-1$ 与 $p=q$ 的情形。
+\item 盗贼忘了卡住入口活板门，因此冒险者再次无法将入口房间与其他房间区分。幸运的是，他们记得地下城外的告示牌上写明了房间总数。对原卷图4的三座地下城，估计每个 $k\in\mathbb N$ 对应的 $M(D,k)$（可以先考虑 $k=n$ 及 $k=n-1$，这里 $n$ 为告示牌所写的房间数）。
+\item 在另一座新地下城中，入口外不再标明房间总数，但冒险者知道某个房间里有一只宝箱。是否存在一种策略，能够保证他们最终找到宝箱（不要求一定走遍全部房间）？若存在，至多需要多少次移动？
+\item 提出使冒险者能够区分两座地下城的必要条件或充分条件（也可两者兼求）。分别讨论入口房间可与其他房间区分，以及入口房间不可区分的两种情形。
+\item 提出并研究其他相关研究方向。
+\end{enumerate}
+
+\starhead{3}{花环与帷幔（Garlands and draperies）}
+\sourcepage{第4--6页（PDF物理第4--6页）}
+为了让洛桑举办的 ETEAM 开幕式更有特色，地方组织委员会（LOC）打算悬挂一条装饰有数学元素的花环。设花环上有 $n+1$ 个装饰物，其水平位置由
+\[
+\boldsymbol{x}=(x_0,x_1,\ldots,x_n),\qquad x_i=\frac{i}{n}
+\]
+确定；装饰物的悬挂高度由函数 $f:[0,1]\to\mathbb R$ 在各 $x_i$ 处的取值 $f(x_i)$ 确定。下文所有量与问题均依赖于 $n$，这一依赖性通过 $\boldsymbol{x}$ 隐含表示。由于固定花环的挂钩位置受到限制，要求 $f(0)=0$、$f(1)=1$。
+
+为了寻找最佳布置，德扬提议最小化
+\[
+ E_{p,\boldsymbol{x}}(f):=\sum_{i=1}^{n}|f(x_i)-f(x_{i-1})|^p.
+\]
+\begin{enumerate}
+\item 德扬最喜欢的数字是 $2$，于是先取 $p=2$。求
+\[
+ E_{2,\boldsymbol{x}}:=\inf\bigl\{E_{2,\boldsymbol{x}}(f): f:[0,1]\to\mathbb R,\ f(0)=0,\ f(1)=1\bigr\}.
+\]
+该下确界能否达到？如果某个函数 $f$ 使下确界达到，那么数列取值组 $(f(x_0),f(x_1),\ldots,f(x_n))$ 是否唯一？
+\item 德扬还想尝试其他 $p$ 值。对一切 $p\in(0,+\infty)$，重新回答第1问的所有问题。
+\end{enumerate}
+伊斯梅尔建议在装饰物高度项前添加一个与位置有关的系数。具体地，给定 $V:[0,1]\to\mathbb R$，改为考虑
+\[
+ E_{p,\boldsymbol{x},V}(f):=\sum_{i=1}^{n}\bigl(|f(x_i)-f(x_{i-1})|^p+f(x_i)V(x_i)\bigr).
+\]
+\begin{enumerate}[start=3]
+\item 对
+\[
+ E_{p,\boldsymbol{x},V}:=\inf\bigl\{E_{p,\boldsymbol{x},V}(f):f:[0,1]\to\mathbb R,\ f(0)=0,\ f(1)=1\bigr\},
+\]
+重新回答第1、2问。
+\end{enumerate}
+泰奥觉得一维花环太单调，提议将花环改为由微小三角形布片拼成的帷幔。记 $S(a,b,c)$ 为边长分别为 $a,b,c$ 的三角形的面积（例如可用海伦公式）。对于 $f:[0,1]^2\to\mathbb R$，定义
+\begin{align*}
+ A_n(f):={}&\sum_{i,j=0}^{n-1} S\!\left(\ell_{i,j,i,j+1},\ell_{i,j,i+1,j},\ell_{i+1,j,i,j+1}\right)\\
+ &+\sum_{i,j=1}^{n} S\!\left(\ell_{i,j,i,j-1},\ell_{i,j,i-1,j},\ell_{i-1,j,i,j-1}\right),
+\end{align*}
+其中，为简化记号，记
+\[
+ f_{i,j}:=f(x_i,x_j),\qquad
+ \ell_{i,j,k,l}:=\sqrt{\frac{1}{n^2}+(f_{i,j}-f_{k,l})^2}.
+\]
+这表示由三角形布片组成的帷幔的总面积，其中网格点 $(x_i,x_j)$ 处布片的高度为 $f(x_i,x_j)$。泰奥建议最小化这一面积，以获得美观的图案。
+\begin{enumerate}[start=4]
+\item 地方组织委员会仍须考虑墙上挂钩的可用位置。设 $B$ 是下列表示帷幔边界的指标集合的一个子集：
+\[
+\begin{split}
+ B\subset{}&\bigl(\{0\}\times\{0,1,\ldots,n\}\bigr)\cup\bigl(\{n\}\times\{0,1,\ldots,n\}\bigr)\\
+ &\cup\bigl(\{0,1,\ldots,n\}\times\{0\}\bigr)\cup\bigl(\{0,1,\ldots,n\}\times\{n\}\bigr).
+\end{split}
+\]
+令 $\boldsymbol g_B=(g_{i,j})_{(i,j)\in B}$ 为对应于 $B$ 的预先指定的高度。下确界
+\[
+ A_{n,\boldsymbol g_B}:=\inf\bigl\{A_n(f): f:[0,1]^2\to\mathbb R,\ f_{i,j}=g_{i,j}\ \text{对每个 }(i,j)\in B\bigr\}
+\]
+能否达到？
+\item 在上一问的背景下，尽可能精确地计算或估计 $A_{n,\boldsymbol g_B}$，并在下确界能够达到时求出所有极小化函数。以下情形尤其值得研究：
+\begin{enumerate}
+\item $B=\varnothing$；
+\item $B=\{(0,0)\}$；
+\item $B=\{(0,0),(n,n)\}$；
+\item $B=\{(0,0),(0,n)\}$；
+\item $B=\{0\}\times\{0,1,\ldots,n\}$。
+\end{enumerate}
+无论是一般情形还是上述特殊情形，都特别关注 $n\to+\infty$ 时的极限行为。
+\item 提出并研究其他相关研究方向。
+\end{enumerate}
+
+\starhead{4}{橡皮筋艺术（Rubber band artwork）}
+\sourcepage{第6--7页（PDF物理第6--7页）}
+艺术家伊芙把钉子钉在木板上，再用橡皮筋围住它们，从而制作艺术装置。她想尽可能完整地布置橡皮筋：只要能保持\textbf{凸形}，她便希望用橡皮筋围住各个钉子子集。她的每条橡皮筋都标有一个整数。开始时，她在每颗单独的钉子外套上一条标号为 $1$ 的橡皮筋。对于其他橡皮筋，她规定：
+\begin{quote}
+\textbf{规则：}任意一条橡皮筋的标号，与它所包含的所有橡皮筋的标号之和，等于 $1$。
+\end{quote}
+此处称橡皮筋 $B_1$ \textbf{包含}橡皮筋 $B_2$，是指 $B_2$ 围住的每一颗钉子也都被 $B_1$ 围住。
+
+\textbf{例子：}假设三个钉子分别位于 $a=(0,0)$、$b=(1,0)$ 和 $c=(0,1)$。令围住 $\{a,b,c\}$ 的橡皮筋标号为 $1$，围住 $\{a,b\}$、$\{a,c\}$、$\{b,c\}$ 的三条橡皮筋标号均为 $-1$，则上述规则成立。另一种放置方式是取 $c=(2,0)$；若围住 $\{a,b\}$、$\{b,c\}$ 的橡皮筋仍标号为 $-1$，围住 $\{a,b,c\}$ 的橡皮筋标号为 $0$，规则同样成立。这时不存在一条仅围住 $\{a,c\}$ 而不围住 $b$ 的橡皮筋，因为 $b$ 位于 $a,c$ 之间。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.86,line width=.85pt]
+% First: three noncollinear nails; outer and inner convex hulls schematic
+\begin{scope}[xshift=-3.4cm]
+\coordinate (a) at (0,2);\coordinate (b) at (0,0);\coordinate (c) at (2,0);
+\draw[red,rounded corners=9pt,line width=1.2pt] (-.32,-.31)--(2.33,-.31)--(-.31,2.34)--cycle;
+\draw[blue,rounded corners=6pt] (-.18,-.15)--(2.2,-.15)--(2.2,.15)--(-.18,.15)--cycle;
+\draw[blue,rounded corners=6pt] (-.16,-.14)--(-.16,2.17)--(.16,2.17)--(.16,-.14)--cycle;
+\draw[blue,rounded corners=6pt] (-.12,2.08)--(2.1,-.12)--(2.27,.04)--(.04,2.27)--cycle;
+\foreach \p in {a,b,c}{\fill[black] (\p) circle (.105);\draw[red,line width=1.1pt] (\p) circle (.18);}
+\node[below] at (1,-.5){不共线的三颗钉子};
+\end{scope}
+% Second: three collinear nails
+\begin{scope}[xshift=2cm,yshift=.75cm]
+\draw[green!60!black,rounded corners=10pt,line width=1.1pt] (-.45,-.34) rectangle (3.0,.34);
+\draw[blue,rounded corners=8pt] (-.33,-.22) rectangle (1.48,.22);
+\draw[blue,rounded corners=8pt] (.94,-.22) rectangle (2.88,.22);
+\foreach \x in {0,1.27,2.54}{\fill[black] (\x,0) circle (.105);\draw[red,line width=1.1pt] (\x,0) circle (.18);}
+\node[below] at (1.27,-1.25){共线的三颗钉子};
+\end{scope}
+\end{tikzpicture}
+\caption{据原卷图5重绘的橡皮筋包含关系示意：红色标号为 $1$，绿色标号为 $0$，蓝色标号为 $-1$。几何距离仅为示意，不构成额外题设。}
+\end{figure}
+\begin{enumerate}
+\item 伊芙先制作两种原型。分别对以下钉子布局，求所有橡皮筋的一组可行标号：
+\begin{enumerate}
+\item 一条直线上排列的 $n$ 颗钉子：$L(n)=\{(i,0):i\in\{1,\ldots,n\}\}$；
+\item 正 $n$ 边形顶点处的钉子：
+\[
+R(n)=\left\{\left(\cos\frac{2\pi i}{n},\sin\frac{2\pi i}{n}\right):i\in\{0,\ldots,n-1\}\right\}.
+\]
+\end{enumerate}
+\item 对哪些有限集合 $X\subseteq\mathbb R^2$，伊芙可以给所有橡皮筋赋予满足规则的标号？何时标号唯一？
+\end{enumerate}
+原型获得成功后，伊芙开始制作系列装置。对每个 $n\in\mathbb N$，她把钉子放在
+\[
+C(n):=\{(i,0)\in\mathbb Z^2:0\le i\le n\}\cup\{(0,i)\in\mathbb Z^2:1\le i\le n\}.
+\]
+\begin{enumerate}[start=3]
+\item 2025年全球橡胶产量约为 $1.49\cdot10^{10}\,\mathrm{kg}$，每条橡皮筋质量约为 $1\,\mathrm g$。当钉子位于 $C(n)$ 时，求出或估计哪些 $n\in\mathbb N$ 会使伊芙的艺术装置所需橡皮筋数量超过这一产量限度。
+\end{enumerate}
+现在她增加钉子数，并把钉子改放在
+\[
+T(n):=\{(i,j)\in\mathbb Z^2:0\le i\le j\le n\}.
+\]
+\begin{enumerate}[start=4]
+\item 对 $T(n)$，重新研究第3问。
+\item 为节约橡皮筋，伊芙决定只使用\textbf{标号非零}的橡皮筋。尽可能准确地描述这类橡皮筋所形成的图形，以及实际出现的标号构成的集合 $A\subseteq\mathbb Z$。
+\item 对 $i\in\mathbb N$，令 $a_i$ 为标号非零且恰好围住 $i$ 颗钉子的橡皮筋数量。给定 $n$，尽可能准确地估计 $a_i$。如果只计算标号非零的橡皮筋，在达到全球橡胶产量上限以前，她能把装置做到多大？
+\item 当钉子改放在
+\[
+Q(n):=\{(i,j)\in\mathbb Z^2:0\le i\le n,\ 0\le j\le n\}
+\]
+时，重新研究第6问。
+\item 伊芙向木板投掷一枚飞镖。根据飞镖落点，求所有\textbf{围住该落点}的橡皮筋标号之和。分别对 $L(n)$、$R(n)$、$T(n)$、$Q(n)$，或者更一般的、由有限多颗钉子构成的任意艺术装置作答（钉子可具有整数坐标，也可位于任意实坐标位置）。
+\item 提出并研究其他相关研究方向。
+\end{enumerate}
+
+\starhead{5}{随机性探索（Exploring randomness）}
+\sourcepage{第7--8页（PDF物理第7--8页）}
+纳莉妮希望编写计算机程序，从字母表 $A=\{s_1,s_2,\ldots,s_N\}$（$N\ge 2$）中随机生成长度为 $n\ge 1$ 的字符串。为了评估这些程序，她需要构造一个取值在 $0$ 与 $1$ 之间的\textbf{随机性评分}，用于衡量生成的字符串与均匀分布的接近程度。这一评分不仅应考虑各符号的出现频率，还应考虑符号的排列次序。
+
+对满足 $1\le k\le n$ 的整数 $k,n$，记 $p(n,k)$ 为从 $A^n$ 中均匀随机抽取一个长度为 $n$ 的字符串时，存在至少 $k$ 个连续相同符号的概率。
+\begin{enumerate}
+\item 对任意给定整数 $n\ge 2$，求 $p(n,2)$。
+\item 当 $N=2$ 时，计算 $p(200,6)$。
+\item 设正整数序列 $(k_n)_{n\ge 1}$ 满足：存在 $\varepsilon>0$，使得对所有 $n$ 都有
+\[
+ 1\ge \frac{k_n}{n}>\varepsilon.
+\]
+分析当 $n\to+\infty$ 时，序列 $(p(n,k_n))_{n\ge1}$ 的变化行为。尝试将结论推广到 $(k_n)_{n\ge1}$ 的其他增长速度，例如 $k_n\sim\sqrt n$ 的情形。
+\item 求 $p(n,k)$ 的一般公式，或给出相应估计。当 $k$ 固定、$n\to+\infty$ 时，$p(n,k)$ 的极限是多少？
+\item 给定 $n\ge1$ 及 $\alpha\in[0,1]$，对满足 $p(n,k)\ge\alpha$ 的最大 $k$，分别给出下界与上界。
+\end{enumerate}
+任一长度为 $n$ 的字符串 $S$ 都可以划分成若干个由相同符号连续组成的\textbf{块}。记 $B_n(S)$ 为字符串 $S$ 的块数。例如，当 $A=\{0,1\}$ 且
+\[
+ S=1110011101010000=111\mid00\mid111\mid0\mid1\mid0\mid1\mid0000
+\]
+时，$S$ 长为 $16$，并且 $B_{16}(S)=8$。
+\begin{enumerate}[start=6]
+\item 求 $B_n$ 的期望，记作 $\mathbb E[B_n]$。
+\end{enumerate}
+对任意长度为 $n$ 的字符串 $S$，记 $L_n(S)$ 为 $S$ 中由连续相同符号组成的\textbf{最长块的长度}。
+\begin{enumerate}[start=7]
+\item 求出或估计 $L_n$ 的期望，并尽可能精确地分析当 $n\to+\infty$ 时序列 $(\mathbb E[L_n])_{n\ge1}$ 的增长速度。
+\end{enumerate}
+纳莉妮定义长度为 $n$ 的字符串 $S$ 的随机性评分为
+\begin{equation*}
+\begin{split}
+R_n(S)={}&\left[1-\frac{N}{N-1}\sum_{i=1}^{N}\left(p_i-\frac1N\right)^2\right]\\[-2pt]
+&\cdot\exp\left(-\frac{|L_n(S)-\mathbb E[L_n]|}{\mathbb E[L_n]}\right)
+\cdot\exp\left(-\frac{|B_n(S)-\mathbb E[B_n]|}{\mathbb E[B_n]}\right)\in[0,1],
+\end{split}
+\end{equation*}
+其中 $p_i$ 表示符号 $s_i$ 在字符串 $S$ 中的\textbf{相对频率}。该评分同时考虑符号频率、最长连续相同符号块的长度以及块的数量。
+\begin{enumerate}[start=8]
+\item 设计一个算法，对给定字符串 $S\in A^n$ 计算 $R_n(S)$。当 $n$ 很大（例如 $n=200$）时，能否确定 $A^n$ 中随机性评分至少为 $95\%$ 的字符串所占比例？
+\item 指出这一随机性评分函数在识别随机字符串时的局限性，并提出改进的定义。另提出并研究其他相关研究方向。
+\end{enumerate}
+
+\starhead{6}{树上的松鼠对弈（Squirrels playing in a tree）}
+\sourcepage{第8--9页（PDF物理第8--9页）}
+有一群松鼠生活在一棵巨大的树上。树高 $N$ 米，在每个整数高度处分叉，每根树枝分成两根（见原卷图6）。树上有 $n$ 只松鼠，$n\le 2^N$；第 $i$ 只松鼠的初始能量为 $\alpha_i\in\mathbb R_+$，其中 $i=1,\ldots,n$。
+
+松鼠们喜欢一种游戏：起初每只松鼠单独位于一个叶端，允许有些叶端没有松鼠。所有松鼠同时沿树枝向下行进，在每个整数高度可能遇到另一只松鼠。两只松鼠相遇时进行一次\textbf{快棋对局}，胜者继续向树根下降，能量变为 $F(\beta,\gamma)$，其中 $\beta$、$\gamma$ 分别为胜者与败者在对局前的能量。如果某只松鼠在另一分支上没有遇到对手，则继续下降，能量不变。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.78cm,y=.78cm,line width=.65pt]
+% 2026 ETEAM official p8 Figure6: full binary tree with 8 leaves, 14 edges.
+\foreach \i in {0,...,7}{\coordinate (L\i) at (\i-3.5,3);}
+\foreach \i in {0,...,3}{\coordinate (B\i) at (2*\i-3,2);}
+\foreach \i in {0,...,1}{\coordinate (A\i) at (4*\i-2,1);}
+\coordinate (R) at (0,0);
+\foreach \i in {0,...,7}{\pgfmathtruncatemacro{\p}{int(\i/2)}\draw (L\i)--(B\p);}
+\foreach \i in {0,...,3}{\pgfmathtruncatemacro{\p}{int(\i/2)}\draw (B\i)--(A\p);}
+\draw (A0)--(R) (A1)--(R);
+\foreach \i in {0,...,7}{\draw[fill=white] (L\i) circle (.17);}
+\foreach \i in {0,...,3}{\draw[fill=white] (B\i) circle (.17);}
+\foreach \i in {0,...,1}{\draw[fill=white] (A\i) circle (.17);}
+\draw[fill=white] (R) circle (.17);
+\node at (L2) {$S_3$};\node at (L6) {$S_2$};\node at (L7) {$S_1$};
+\end{tikzpicture}
+\caption{官方图6（第8页）逐枝复核：$N=3$ 的完整二叉树，8个叶端、4个第一层汇合点、2个第二层汇合点、1个树根、14条边；$S_1$ 与 $S_2$ 于第1时刻相遇，胜者第3时刻与 $S_3$ 相遇。}
+\end{figure}
+\begin{enumerate}
+\item 假定每次都是能量较多的松鼠获胜，并保持自己的能量不变，即当 $\beta\ge\gamma$ 时 $F(\beta,\gamma)=\beta$。若两者能量相同，则以相等概率随机确定胜者。用 $\alpha_1,\ldots,\alpha_n$ 表示最终到达树根的松鼠的能量。
+\item 假定每次仍由能量较多的松鼠获胜，但对局后两只松鼠平均分配其能量，即 $F(\beta,\gamma)=(\beta+\gamma)/2$。用 $\alpha_1,\ldots,\alpha_n$ 描述最终到达树根的松鼠可能具有的能量值。可以先研究起初松鼠占据最左侧 $n$ 个叶端的情形。
+\end{enumerate}
+从现在起，假定全部松鼠的初始能量相同，均为 $\alpha_{\mathrm{init}}\in[0,1]$。还假定能量越多的松鼠越有可能找到好的对局策略并获胜。具体地，两只松鼠的能量分别为 $\beta_1,\beta_2$ 时，第 $i$ 只松鼠获胜的概率为 $\beta_i/2$（$i=1,2$）；对局平局的概率为 $1-(\beta_1+\beta_2)/2$。发生平局时，两只松鼠均停止对局，也停止继续向下行进。
+\begin{enumerate}[start=3]
+\item 假定若有胜者，则胜者保留全部能量，即 $F(\beta,\gamma)=\beta$。在以下情形中，松鼠最终到达树根的概率是多少？
+\begin{enumerate}
+\item 每个叶端都被一只松鼠占据；
+\item 最左侧的 $n$ 个叶端被松鼠占据，其余叶端空置，其中 $0\le n\le 2^N$。
+\end{enumerate}
+以上两种情形在 $N\to+\infty$ 时各有什么变化？
+\end{enumerate}
+快棋对局十分消耗体力。现在改用以下规则：固定 $p\in(0,1)$ 与 $\varepsilon\in(0,1)$；每次对局之后，若有胜者，则以概率 $p$ 使胜者损失自身能量的 $\varepsilon$ 部分，即 $F(\beta,\gamma)=(1-\varepsilon)\beta$；以概率 $1-p$ 使胜者能量不变，即 $F(\beta,\gamma)=\beta$。此外，一只松鼠如果在某个分叉点没有遇到另一只松鼠，那么它以各为 $1/2$ 的概率选择\textbf{直接前进}或\textbf{复制自身}：前一种情况下，它保持能量并继续下降；后一种情况下，它与自己的复制体进行快棋对局，规则与两只松鼠相遇时相同，此时 $\beta=\gamma$。
+\begin{enumerate}[start=4]
+\item 假定初始时有 $\lfloor 2^N x\rfloor$ 个最左侧叶端被松鼠占据，其中 $x\in[0,1]$。令 $u_N(x)$ 为至少有一只松鼠到达树根的概率。$u_N(x)$ 是否随 $x$ 单调增加（或至少不减）？
+\item 尽可能精确地估计当 $N\to+\infty$ 时 $u_N(x)$ 的极限。
+\item 现在，松鼠在新分叉点未遇到其他松鼠时，如果它以概率 $1/2$ 选择直接前进，就先休息，使能量从 $\alpha$ 变为 $(1+\delta)\alpha$，其中固定 $\delta>0$；若以概率 $1/2$ 选择和复制体对局，则仍采用第4问的对局规则。上一问的答案随 $\delta$ 如何改变？
+\item 提出并研究其他相关研究方向。
+\end{enumerate}
+
+\starhead{7}{分解与征服（Factor and conquer）}
+\sourcepage{第9--11页（PDF物理第9--11页）}
+机器人 R2-D2 拥有强大的乘法计算工具，但其中某些计算步骤需要支付代价。
+
+整道题中，所有数均为以十进制表示的正整数。设 $k\ge2$，且 $a_1,\ldots,a_k$ 是严格大于 $1$ 的整数。为了求出乘积 $a_1\cdots a_k$，机器人可以执行以下操作：
+\begin{itemize}[leftmargin=2em,itemsep=.1em]
+\item 以通常的\textbf{竖式乘法}计算当前可用的两个整数 $a,b$ 的乘积，所需代价按下文定义；
+\item 将当前可用的整数 $a$ 分解成 $a=uv$，其中 $u,v$ 为正整数，并用 $u,v$ 代替 $a$；这一操作免费；
+\item 任意重排当前可用的因子；这一操作也免费。
+\end{itemize}
+机器人的目标是以最小总代价完成 $a_1\cdots a_k$ 的计算。该最小代价记作 $f(a_1,\ldots,a_k)$。
+
+\textbf{一次直接乘法的代价。}设 $a,b$ 是正整数，$b=\sum_{j=1}^n b_j10^{j-1}$ 为 $b$ 的十进制展开。按照通常的竖式乘法计算 $a\times b$：
+\begin{enumerate}[label=\alph*),leftmargin=2.3em,itemsep=.1em]
+\item 对 $b$ 的每一位数字 $b_j$ 计算部分积 $a\times b_j$，然后向左移动 $j-1$ 位；该步骤免费。
+\item 随后将各个移位后的部分积相加，此步骤有代价。具体地，从右向左逐列相加；某一列中值为 $0$ 的项不计入代价。如果该列需要相加的\textbf{非零}项有 $r$ 个（$r\ge1$），则该列代价为 $r-1$。上一列传来的进位若存在，也算作一个额外的非零项。
+\end{enumerate}
+将该次竖式乘法的总代价记为 $g(a,b)$。
+
+\textbf{原卷示例：}计算 $123\times236$ 的竖式为
+\[
+\begin{array}{r@{}r}
+ &123\\[-3pt]
+\times&236\\\hline
+ &738\\[-3pt]
+ &3690\\[-3pt]
+ &24600\\\hline
+ &29028
+\end{array}
+\]
+各数位上的代价为：个位 $8+0+0$，代价 $0$，无进位；十位 $3+9+0$，代价 $1$，产生进位 $1$；百位 $7+6+6+1_{\text{进位}}$，代价 $3$，产生进位 $2$；千位 $0+3+4+2_{\text{进位}}$，代价 $2$，无进位；万位 $0+0+2$，代价 $0$。因此 $g(123,236)=0+1+3+2+0=6$。
+
+但原卷给出一种代价更低的计算方式：先免费分解 $123=3\times41$、$236=4\times59$，再依次进行 $3\times4=12$（代价 $0$）、$12\times59=108+600=708$（代价 $1$）、$708\times41=708+28320=29028$（代价 $2$）。该方案的总代价为 $3$，故 $f(123,236)\le3$。以上只是\textbf{原题自带的定义说明示例}，并非下列分问的解答。
+\begin{enumerate}
+\item 求出使以下等式成立的全部正整数 $n$：
+\begin{enumerate}
+\item $g(7,n)=g(n,7)$；
+\item $g(6,n)=g(n,6)$。
+\end{enumerate}
+\item 对给定正整数 $N$，估计以下两个量：
+\begin{enumerate}
+\item $S(N)$：满足 $2\le a,b\le N$ 且 $g(a,b)=g(b,a)$ 的有序整数对 $(a,b)$ 的数量；
+\item $\Delta(N)$：在 $2\le a,b\le N$ 时，$|g(a,b)-g(b,a)|$ 的最大值。
+\end{enumerate}
+\end{enumerate}
+此时，机器人内部程序的因式分解模块正在维护，只能使用\textbf{退化算法}：计算 $a_1\cdots a_k$ 时，机器人只允许重排因子，或选取两个当前可用的整数 $a,b$，用代价为 $g(a,b)$ 的竖式乘法将它们相乘。记在这种退化算法下完成乘积计算所能达到的最小代价为 $h(a_1,\ldots,a_k)$。
+\begin{enumerate}[start=3]
+\item 本问机器人只能使用退化算法。
+\begin{enumerate}
+\item 它有多少种不同的方式完成乘积 $a_1\cdots a_k$？
+\item 对哪些整数 $k$，存在一组正整数 $a_1,\ldots,a_k$，其中每个 $a_i$ 至多有 $k$ 位十进制数字，并且所有\textbf{直接乘法方案}的总代价两两不同？
+\end{enumerate}
+\end{enumerate}
+现在维护结束，因式分解模块重新可用；机器人再次可以使用全部操作。
+\begin{enumerate}[start=4]
+\item 固定 $k\ge2$。当 $a_1,\ldots,a_k$ 两两不同，并且满足以下条件时，求 $f(a_1,\ldots,a_k)$ 可能取得的最小值：
+\begin{enumerate}
+\item 所有 $a_i$ 都大于某个给定常数 $A>1$；
+\item 所有 $a_i$ 都是素数。
+\end{enumerate}
+\item 设 $m\ge0$ 是整数。
+\begin{enumerate}
+\item 是否存在一对严格大于 $1$ 的整数 $(a,b)$，使得 $f(a,b)=m$？
+\item 在所有满足 $f(a,b)=m$ 的整数对 $(a,b)$ 中，$g(a,b)$ 能达到多大？
+\end{enumerate}
+\item 固定 $k\ge2$。求一类 $k$ 元组 $(a_1,\ldots,a_k)$，满足
+\begin{enumerate}
+\item $f(a_1,\ldots,a_k)<h(a_1,\ldots,a_k)$；
+\item 交替使用因式分解与乘法确有收益：$f(a_1,\ldots,a_k)$ 严格小于这样的最优算法的代价——该算法\textbf{只允许先对初始整数} $a_1,\ldots,a_k$ \textbf{进行因式分解}，随后必须只使用退化算法。
+\end{enumerate}
+\item 提出并研究其他相关研究方向。
+\end{enumerate}
+
+\starhead{8}{围栏面积问题（The pen ultimate problem）}
+\sourcepage{第11--12页（PDF物理第11--12页）}
+建筑工人鲍勃想给兔子围一块场地。他买到一组价格便宜但长度不太合适的围栏，共有 $N\ge3$ 段，其长度满足
+\[
+ 0<\ell_1\le\ell_2\le\cdots\le\ell_N.
+\]
+他希望用这些围栏围出总面积最大的图形。围栏可按任意方式放置，不要求首尾相接，也不要求相互不交。如果围成的图形有多个内部互不相交的封闭区域，则总面积取这些区域的面积之和。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.65,line cap=round]
+\fill[gray!24] (0,0) rectangle (3,3);
+\draw[line width=1.5pt,orange!90!black] (0,0)--(0,3);
+\draw[line width=1.5pt,blue] (0,3)--(3,3);
+\draw[line width=1.5pt,green!50!black] (3,0)--(3,3);
+\draw[line width=1.5pt,red] (0,0)--(9.6,0);
+\node[blue,above] at (1.5,3){$5$};\node[orange!90!black,left] at (0,1.5){$5$};\node[green!50!black,right] at (3,1.5){$5$};\node[red,below] at (6,0){$16$};
+\end{tikzpicture}
+\caption{原卷图7：由长度为 $5,5,5,16$ 的四段围栏搭成的围场（TikZ重绘；各线段对应原图颜色与标注）。}
+\end{figure}
+\begin{enumerate}
+\item 设 $N=3$。
+\begin{enumerate}
+\item 当 $\ell_1=1,\ell_2=2,\ell_3=3$ 时，所能围出的最大面积是多少？
+\item 讨论一般的三段围栏情形。
+\end{enumerate}
+\item 对一般的 $N$，允许鲍勃从围栏上截取部分材料并重新分配给其他围栏，但每段围栏仍须保持为一条\textbf{完整的直线段}（不允许弯折或转角）。特别地，围栏段数 $N$ 与总长度 $P=\ell_1+\ell_2+\cdots+\ell_N$ 均保持不变。求能够围出的最大面积。
+\item 设 $N=4$。
+\begin{enumerate}
+\item 鲍勃尝试不浪费任何围栏材料，围成一个四边形。此时可能达到的最大面积是多少？
+\item 当 $N=4$ 时，对于一般的围栏长度（允许材料损耗），计算或估计能围出的最大面积。
+\end{enumerate}
+\item 当 $N\ge5$ 时，重新讨论上一问。
+\end{enumerate}
+现在引入\textbf{收益泛函} $J$。对于鲍勃利用给定 $N$ 段围栏搭建的任意围场 $\mathcal F$，令
+\[
+ J(\mathcal F)=a\,\operatorname{Area}(\mathcal F)-\ell\,\operatorname{Loss}(\mathcal F).
+\]
+其中 $a>0$ 表示每单位面积的收益，$\ell>0$ 表示每单位围栏长度的成本。$\operatorname{Area}(\mathcal F)$ 是围场封闭区域的面积；$\operatorname{Loss}(\mathcal F)$ 是不属于围场封闭区域边界的围栏材料（或其部分）的总长度。
+\begin{enumerate}[start=5]
+\item 尝试使收益泛函 $J$ 最大。可以先研究 $N=3$ 与 $N=4$ 的情形。
+\item 鲍勃可以像第2问那样切割围栏，但每次切割需支付成本 $c>0$。使下列泛函最大：
+\[
+ I(\mathcal F)=a\,\operatorname{Area}(\mathcal F)-\ell\,\operatorname{Loss}(\mathcal F)-c\,\operatorname{Cuts}(\mathcal F),
+\]
+其中 $\operatorname{Cuts}(\mathcal F)$ 表示鲍勃为了得到围场 $\mathcal F$ 而对给定的 $N$ 段围栏实施的切割次数。
+\item 提出并研究其他相关研究方向。
+\end{enumerate}
+
+\starhead{9}{魔法叉号（Magic crosses）}
+\sourcepage{第12--13页（PDF物理第12--13页）}
+莉娅和利奥研究方格纸上的叉号配置。考虑一个 $m\times n$ 的矩形网格，其中 $m,n$ 均为不小于 $2$ 的正整数；网格由 $1\times1$ 的小正方形组成。在部分小格中标记叉号，所得图案称为一个\textbf{叉号配置}。
+
+再考虑由三个小正方形组成的形状 $L$：以其中一个小正方形为基准，分别在其\textbf{上方}与\textbf{右侧}各添一个小正方形（见原卷图8左）。$L$ 以及下文考虑的其他形状都\textbf{不允许旋转}，且必须与网格小正方形对齐。若一个叉号配置满足下列条件，则称其为\textbf{魔法配置}：
+\begin{quote}
+\textbf{条件(1)：}无论把形状 $L$ 放在矩形网格内部的哪个完整位置，它所覆盖的叉号数总是\textbf{偶数}。
+\end{quote}
+原卷图8右给出了 $m=n=3$ 时的一个魔法配置。在不旋转 $L$ 的前提下，它在 $3\times3$ 网格中有四种合法放置方式。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.8]
+\begin{scope}[xshift=0cm]
+\draw[gray!70] (0,0) rectangle (1,1);
+\draw[gray!70] (0,1) rectangle (1,2);
+\draw[gray!70] (1,0) rectangle (2,1);
+\node[below] at (1,-.2){形状 $L$};
+\end{scope}
+\begin{scope}[xshift=5cm]
+\draw[step=1cm,gray!70] (0,0) grid (3,3);
+\foreach \x/\y in {1/2,2/2,0/1,1/1,0/0,2/0}{\draw[line width=.9pt] (\x+.34,\y+.34)--(\x+.66,\y+.66) (\x+.34,\y+.66)--(\x+.66,\y+.34);}
+\node[below] at (1.5,-.2){$3\times3$ 魔法配置示例};
+\end{scope}
+\end{tikzpicture}
+\caption{原卷图8：形状 $L$（左）与叉号配置示例（右）。叉号位置按官方图像逐格重绘。}
+\end{figure}
+\begin{enumerate}
+\item 对哪些 $(m,n)$，至少存在两种不同的魔法配置？
+\item 对固定的 $m,n$，计算或估计魔法配置的数量。
+\item 在非空的魔法配置中，叉号的最少数量是多少？
+\end{enumerate}
+在以下各问中，如果两个叉号所在的小格共用一条边，则称它们\textbf{相邻}；如果存在一条由相邻叉号组成的链，将两个叉号连接起来，则称这两个叉号\textbf{连通}。一个在连通关系下极大的叉号集合称为一个\textbf{连通分支}。
+\begin{enumerate}[start=4]
+\item 一个魔法配置最多能够有多少个连通分支？
+\end{enumerate}
+莉娅提出改变规则：不再局限于矩形，而是在无限的\textbf{周期网格}上考虑叉号配置。这意味着把配置沿向量 $(0,m)$ 和 $(n,0)$ 平移后均保持不变；条件(1)要求对无限网格上的 $L$ 的任意位置都成立。
+\begin{enumerate}[start=5]
+\item 在这种无限周期网格上，重新讨论第2、3、4问。
+\end{enumerate}
+利奥提出将条件(1)改为：
+\begin{quote}
+\textbf{条件(1$'$)：}把形状 $L$ 放在平面上的任意位置时，它所覆盖的叉号数都\textbf{恰好为1}。
+\end{quote}
+\begin{enumerate}[start=6]
+\item 在无限周期网格上、条件(1$'$)之下，重新讨论第2、3、4问。
+\end{enumerate}
+莉娅再将形状 $L$ 改为一个\textbf{十字形} $P$：它由一个中心小正方形及其上、下、左、右四个相邻小正方形组成，共五格。此时用下列条件替代条件(1)：
+\begin{quote}
+\textbf{条件(2)：}把形状 $P$ 放在平面上的任意位置时，它所覆盖的叉号数都为\textbf{奇数}。
+\end{quote}
+\begin{enumerate}[start=7]
+\item 在条件(2)之下，重新讨论第2、3、4问。
+\item 提出并研究其他相关研究方向。
+\end{enumerate}
+\vfill
+\noindent\rule{\linewidth}{.5pt}\par
+\noindent\small\color{muted}版权与版本：ETEAM 2026 原题（CC BY-SA 4.0）。本中文译文及TikZ重绘为改编并同样采用CC BY-SA 4.0。原文V1，官方更新日2026-04-10。无答案。\par
+\end{document}

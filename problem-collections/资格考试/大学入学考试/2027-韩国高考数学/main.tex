@@ -1,0 +1,497 @@
+
+\documentclass[11pt,a4paper,UTF8]{ctexart}
+\usepackage[left=21mm,right=21mm,top=22mm,bottom=22mm,headheight=22pt,headsep=10pt,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx,enumitem,needspace,tabularx,hyperref,fancyhdr,titlesec,xcolor,microtype,array,colortbl}
+\usepackage[most]{tcolorbox}
+\usepackage{eso-pic}
+\AddToShipoutPictureFG{%
+ \AtPageCenter{\put(0,-140){\makebox(0,0){%
+  \rotatebox{28}{\color{navy!8}\sffamily\bfseries\fontsize{25}{32}\selectfont 公众号：三千弱水杂谈}%
+ }}}%
+}
+\graphicspath{{./}}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\definecolor{navy}{HTML}{21384A}
+\definecolor{slate}{HTML}{667784}
+\definecolor{line}{HTML}{D8DFE4}
+\definecolor{accent}{HTML}{B08952}
+\definecolor{paper}{HTML}{FAFAF8}
+\definecolor{soft}{HTML}{F4F6F7}
+\definecolor{ink}{HTML}{20262B}
+\color{ink}
+\hypersetup{unicode=true,pdfauthor={中文数学译解},pdftitle={2027年韩国高考数学：试题与完整解析},colorlinks=true,linkcolor=navy,urlcolor=navy}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.23}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayshortskip}{6pt plus 2pt minus 1pt}
+\allowdisplaybreaks[1]
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}\sffamily 2027 学年度韩国高考数学}
+\fancyhead[R]{\footnotesize\color{slate}\sffamily 试题与解析}
+\fancyfoot[C]{\small\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\makeatletter
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height \headrulewidth\hfill}}
+\makeatother
+\titleformat{\section}[block]{\normalfont\sffamily\bfseries\Large\color{navy}}{}{0pt}{}[\vspace{3pt}{\color{line}\titlerule[0.7pt]}]
+\titlespacing*{\section}{0pt}{8pt}{12pt}
+\setlist[enumerate]{itemsep=2pt,topsep=3pt,parsep=0pt}
+\newtcolorbox{covermeta}{enhanced,boxrule=0.45pt,colback=white,colframe=line,arc=1.2mm,left=6mm,right=6mm,top=5mm,bottom=5mm}
+\newtcolorbox{questiontitlebox}{enhanced,breakable,colback=white,colframe=line,boxrule=0.5pt,arc=0.9mm,left=4.8mm,right=4.8mm,top=3mm,bottom=3.5mm,before skip=11pt,after skip=5pt}
+\newtcolorbox{solutionbox}{enhanced,breakable,colback=paper,colframe=line,boxrule=0.5pt,arc=0.9mm,borderline west={1.3pt}{0pt}{accent},left=4.8mm,right=4.8mm,top=3mm,bottom=3mm,before skip=3pt,after skip=11pt}
+\newcommand{\Q}[3]{%
+  \Needspace{8\baselineskip}%
+  \begin{questiontitlebox}
+  {\sffamily\bfseries\color{navy}\fontsize{13.5}{17}\selectfont 第 #1 题}
+  \hfill{\small\sffamily\color{slate}#2 分}\par
+  {\small\sffamily\color{slate}#3}\par\vspace{1mm}
+}
+\newcommand{\Opt}[1]{\par\smallskip\noindent{\color{slate}\small #1}\par}
+\newcommand{\Sol}{\end{questiontitlebox}\begin{solutionbox}\noindent{\sffamily\small\bfseries\color{navy}解}\quad}
+\newcommand{\Ans}[1]{\par\smallskip\noindent\makebox[\linewidth][r]{\tcbox[colback=white,colframe=accent,boxrule=0.5pt,arc=0.6mm,left=2.2mm,right=2.2mm,top=0.8mm,bottom=0.8mm]{\sffamily\small\bfseries\color{navy}答案\enspace #1}}\end{solutionbox}}
+\newcommand{\Fig}[2]{\begin{center}\vspace{2pt}\includegraphics[width=#1\linewidth]{#2}\vspace{0pt}\end{center}}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{44mm}
+\begin{center}
+{\color{accent}\rule{20mm}{1.65pt}}\par\vspace{13mm}
+{\sffamily\color{slate}\fontsize{13}{20}\selectfont 2027 学年度 · 大学修学能力考试}\par\vspace{8mm}
+{\sffamily\bfseries\color{navy}\fontsize{29}{43}\selectfont 2027 年韩国高考数学}\par\vspace{5mm}
+{\sffamily\color{navy}\fontsize{21}{29}\selectfont 试题与完整解析}\par\vspace{7mm}
+{\sffamily\color{slate}\fontsize{13}{22}\selectfont 中文译解}\par\vspace{15mm}
+{\color{line}\rule{0.56\linewidth}{0.65pt}}\par
+\end{center}
+\vfill
+\begin{center}
+{\sffamily\color{slate}\fontsize{11}{17}\selectfont 数学Ⅰ · 数学Ⅱ\\[2mm]概率与统计 · 微积分 · 几何}
+\end{center}
+\vspace*{20mm}
+\clearpage
+\thispagestyle{empty}
+\vspace*{16mm}
+{\sffamily\bfseries\color{navy}\fontsize{23}{31}\selectfont 目录}\par\vspace{5mm}
+{\color{accent}\rule{14mm}{1.5pt}}\par\vspace{14mm}
+\begingroup
+\renewcommand{\arraystretch}{2.15}
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{21mm}@{}}
+\hyperref[sec:common]{共同部分\quad 数学Ⅰ · 数学Ⅱ\quad\textcolor{slate}{（第 1—22 题）}} & \pageref{sec:common}\\
+\hline
+\hyperref[sec:stats]{选考部分\quad 概率与统计\quad\textcolor{slate}{（第 23—30 题）}} & \pageref{sec:stats}\\
+\hline
+\hyperref[sec:calc]{选考部分\quad 微积分\quad\textcolor{slate}{（第 23—30 题）}} & \pageref{sec:calc}\\
+\hline
+\hyperref[sec:geometry]{选考部分\quad 几何\quad\textcolor{slate}{（第 23—30 题）}} & \pageref{sec:geometry}\\
+\hline
+\hyperref[sec:keys]{答案速查} & \pageref{sec:keys}\\
+\hline
+\end{tabularx}
+\endgroup
+\vfill
+\clearpage
+\setcounter{page}{1}
+\section{共同部分\texorpdfstring{\quad}{ }数学Ⅰ · 数学Ⅱ}\label{sec:common}
+\Q{1}{2}{指数运算}
+求 $\sqrt[3]{32}\times 4^{-1/3}$ 的值。
+\Opt{① 1\quad ② 2\quad ③ 3\quad ④ 4\quad ⑤ 5}
+\Sol 根据指数法则，$32^{1/3}4^{-1/3}=(32/4)^{1/3}=\sqrt[3]{8}=2$。
+\Ans{②，2}
+\Q{2}{2}{导数定义}
+设 $f(x)=2x^4+2x$，求 $\displaystyle\lim_{h\to0}\frac{f(1+h)-f(1)}{h}$。
+\Opt{① 6\quad ② 7\quad ③ 8\quad ④ 9\quad ⑤ 10}
+\Sol 极限等于 $f'(1)$。由 $f'(x)=8x^3+2$，得 $f'(1)=10$。
+\Ans{⑤，10}
+\Q{3}{3}{等比数列}
+正项等比数列 $\{a_n\}$ 满足 $a_1=1$、$a_5=3a_3$，求 $a_7$。
+\Opt{① 9\quad ② $9\sqrt3$\quad ③ 27\quad ④ $27\sqrt3$\quad ⑤ 81}
+\Sol 设公比为 $r>0$，$a_5/a_3=r^2=3$，所以 $a_7=a_1r^6=(r^2)^3=27$。
+\Ans{③，27}
+\Needspace{24\baselineskip}
+\Q{4}{3}{函数单侧极限}
+已知 $y=f(x)$ 的图象如图。求 $\displaystyle\lim_{x\to0^-}f(x)+\lim_{x\to1^+}f(x)$。
+\Fig{0.48}{q04.png}
+\Opt{① 1\quad ② 2\quad ③ 3\quad ④ 4\quad ⑤ 5}
+\Sol 由图在 $x=0$ 左侧的趋势读出左极限为 $3$，在 $x=1$ 右侧读出右极限为 $1$。两者相加得 $4$。
+\Ans{④，4}
+\Q{5}{3}{定积分与原函数}
+多项式 $f$ 的一个原函数是 $F(x)=x^3-x^2+x$，求 $\int_0^2f(x)\,dx$。
+\Opt{① 6\quad ② 7\quad ③ 8\quad ④ 9\quad ⑤ 10}
+\Sol 牛顿—莱布尼茨公式给出
+\[\int_0^2f(x)\,dx=F(2)-F(0)=(8-4+2)-0=6.\]
+\Ans{①，6}
+\Q{6}{3}{三角函数周期}
+$k>0$，函数 $f(x)=3\sin\frac{2\pi x}{k}+k$ 的最小正周期为 $8$，求最大值。
+\Opt{① 11\quad ② 12\quad ③ 13\quad ④ 14\quad ⑤ 15}
+\Sol 正弦的最小正周期为 $k$，故 $k=8$。正弦函数的最大值是 $1$，于是 $\max f=3+8=11$。
+\Ans{①，11}
+\Needspace{15\baselineskip}
+\Q{7}{3}{三次函数极值}
+$f(x)=x^3+ax^2-3ax+1$ 在 $x=1$ 处取得极小值（$a$ 为常数），求 $f$ 的极大值。
+\Opt{① 31\quad ② 28\quad ③ 25\quad ④ 22\quad ⑤ 19}
+\Sol 因 $f'(1)=0$，得到 $3+2a-3a=0$，即 $a=3$。此时
+\[f'(x)=3x^2+6x-9=3(x+3)(x-1).\]
+由导数符号变化，$x=-3$ 为极大点，$x=1$ 为极小点。代入得
+\[f(-3)=-27+27+27+1=28.\]
+\Ans{②，28}
+\Q{8}{3}{换底公式}
+设 $a=\log_2 9$，$b=\log_3 2+\frac{1}{\log_8 3}$，求 $ab$。
+\Opt{① 6\quad ② 7\quad ③ 8\quad ④ 9\quad ⑤ 10}
+\Sol 由换底公式，$1/\log_8 3=\log_3 8=3\log_3 2$，故 $b=4\log_3 2$，而 $a=2\log_2 3$。因此
+\[ab=8(\log_2 3)(\log_3 2)=8.\]
+\Ans{③，8}
+\Q{9}{4}{速度与路程}
+质点 $P$ 沿数轴运动，时刻 $t\ge0$ 的速度为 $v(t)=3t^2-18t+15$，求从 $t=0$ 到 $t=2$ 的路程。
+\Opt{① 9\quad ② 10\quad ③ 11\quad ④ 12\quad ⑤ 13}
+\Sol $v(t)=3(t-1)(t-5)$，在 $[0,1]$ 非负、在 $[1,2]$ 非正。因此路程而非位移为
+\[\int_0^1v(t)dt-\int_1^2v(t)dt.
+\]
+取 $V(t)=t^3-9t^2+15t$，有 $V(0)=0$、$V(1)=7$、$V(2)=2$，故路程 $7-(2-7)=12$。
+\Ans{④，12}
+\Q{10}{4}{正弦定理与余弦定理}
+三角形 $ABC$ 满足 $\sin A:\sin B=3:4$、$\cos C=\frac13$，外接圆面积为 $17\pi$，求边 $BC$ 的长。
+\Opt{① $3\sqrt3$\quad ② $4\sqrt2$\quad ③ $4\sqrt3$\quad ④ $5\sqrt2$\quad ⑤ $3\sqrt6$}
+\Sol 令 $BC=3u,CA=4u$，余弦定理得
+\[AB^2=9u^2+16u^2-24u^2\cdot\tfrac13=17u^2.\]
+外接圆半径 $R=\sqrt{17}$，同时 $\sin C=\sqrt{1-1/9}=2\sqrt2/3$。正弦定理得
+\[AB=2R\sin C=\tfrac{4\sqrt{34}}3,\quad \sqrt{17}u=\tfrac{4\sqrt{34}}3,\quad u=\tfrac{4\sqrt2}{3}.\]
+故 $BC=3u=4\sqrt2$。
+\Ans{②，$4\sqrt2$}
+\Q{11}{4}{乘积求导与切线}
+多项式 $f$ 满足曲线 $y=x^2f(x)$ 在点 $(1,f(1))$ 的切线为 $y=7x-11$。求 $f'(1)$。
+\Opt{① 11\quad ② 12\quad ③ 13\quad ④ 14\quad ⑤ 15}
+\Sol 切线经过 $(1,-4)$，故 $f(1)=-4$。设 $h(x)=x^2f(x)$，其导数 $h'(x)=2xf(x)+x^2f'(x)$，且切线斜率为 $h'(1)=7$。于是 $2(-4)+f'(1)=7$，故 $f'(1)=15$。
+\Ans{⑤，15}
+\Q{12}{4}{等差数列含绝对值条件}
+等差数列 $\{a_n\}$ 的前 $n$ 项和记为 $S_n$。已知 $a_3=|a_8|$、$S_3=S_8+15$，求 $S_4$。
+\Opt{① 66\quad ② 69\quad ③ 72\quad ④ 75\quad ⑤ 78}
+\Sol 设公差为 $d$。若 $a_8\ge0$，则 $a_3=a_8$，故 $d=0$。而 $3a_1=8a_1+15$ 得 $a_1=-3$，与 $a_8\ge0$ 矛盾。
+若 $a_8<0$，则 $a_3=-a_8$。等差数列对称性说明 $a_4+a_7=a_5+a_6=0$，因此
+\[S_8-S_3=a_4+a_5+a_6+a_7+a_8=a_8=-15.\]
+故 $a_3=15$，又 $a_8-a_3=5d=-30$，得 $d=-6$。于是
+\[S_4=(a_3-2d)+(a_3-d)+a_3+(a_3+d)=4a_3-2d=72.\]
+\Ans{③，72}
+\Q{13}{4}{绝对值积分与命题判断}
+对实数 $t$ 和多项式 $f$，定义 $g(t)=\int_0^2|f(x)-t|\,dx$。判断下列命题中正确者。
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=3em,itemsep=1pt]
+\item 若 $f(x)=-x+1$，则 $g(0)=1$。
+\item 若 $f(x)=x^2-4x$，则 $g(-3)=\int_0^1f(x)dx-\int_1^2f(x)dx$。
+\item 若 $f(x)=x^2(x-4)$，且某实数 $\alpha$ 满足 $g(\alpha)=\int_0^1f(x)dx-\int_1^2f(x)dx$，则 $\alpha<f(1)$。
+\end{enumerate}
+\Opt{① 仅 A\quad ② A、B\quad ③ A、C\quad ④ B、C\quad ⑤ A、B、C}
+\Sol A：将 $x=1$ 处分段，有 $\int_0^1(1-x)dx+\int_1^2(x-1)dx=1$，正确。
+B：$f(x)+3=(x-1)(x-3)$；在 $[0,1]$ 非负，在 $[1,2]$ 非正，分段积分中的常数 $+3$ 与 $-3$ 的积分抵消，等式正确。
+C：由 $|u|\ge u$、$|u|\ge-u$，可知题设等式成立必须在 $[0,1]$ 有 $f(x)-\alpha\ge0$，在 $[1,2]$ 有 $f(x)-\alpha\le0$。而 $f'(x)=x(3x-8)\le0$（$0\le x\le2$），故只能 $\alpha=f(1)$，不是严格小于。因此 C 错。
+\Ans{②，仅 A、B}
+\Q{14}{4}{对数函数平移与重心}
+设 $a>1$，$f(x)=\log_a(x-4)+1$、$g(x)=\log_a(x+2)+2$。点 $P=(5,1)$ 在 $f$ 的图象上。过 $P$、斜率为 $-1/6$ 的直线与 $g$ 的图象交于 $Q$；过 $P$ 的直线 $y=-2x+11$ 与 $g$ 的图象交于 $R$。若 $\triangle PQR$ 的重心在 $y=2x$ 上，求 $a^6$。
+\Opt{① $11/4$\quad ② 3\quad ③ $13/4$\quad ④ $7/2$\quad ⑤ $15/4$}
+\Sol 因 $g(x)=f(x+6)+1$，$P$ 左移 6、上移 1 得 $Q=(-1,2)$；它恰好在经过 $P$ 且斜率 $-1/6$ 的直线上。写 $R=(t,-2t+11)$，重心为
+\[G=\left(\frac{t+4}{3},\frac{14-2t}{3}\right).\]
+由 $G_y=2G_x$ 得 $14-2t=2t+8$，即 $t=3/2$。故 $R=(3/2,8)$，代入 $g$ 得 $8=\log_a(7/2)+2$，所以 $a^6=7/2$。
+\Ans{④，$\frac72$}
+\Q{15}{4}{由右极限定义的函数连续性}
+设 $f(x)=x^3-5x^2+4x$，定义
+\[g(x)=(2x-6)\lim_{t\to x^+}\frac{f(t)}{|f(t)|}.\]
+将 $g(x^2)$ 的全部不连续点从小到大记作 $a_1,\dots,a_n$，求 $n+g(a_3)$。
+\Opt{① 4\quad ② 6\quad ③ 8\quad ④ 10\quad ⑤ 12}
+\Sol $f(x)=x(x-1)(x-4)$。右侧的符号函数在 $x<0$ 为 $-1$，在 $0\le x<1$ 为 $+1$，在 $1\le x<4$ 为 $-1$，在 $x\ge4$ 为 $+1$。由此
+\[g(u)=\begin{cases}6-2u,&u<0,\\2u-6,&0\le u<1,\\6-2u,&1\le u<4,\\2u-6,&u\ge4.\end{cases}\]
+由于 $u=x^2\ge0$，在 $u=0$ 处虽 $g$ 的两侧不连续，但复合函数 $g(x^2)$ 的极限一致，故 $x=0$ 连续。仅 $x^2=1,4$ 引起跳跃，即四个不连续点 $(-2,-1,1,2)$。因此 $n=4,a_3=1$，$g(1)=4$，所以所求为 $8$。
+\Ans{③，8}
+\Q{16}{3}{指数方程}
+解方程 $5^x=(\frac1{25})^{x-3}$。
+\Sol 右边为 $5^{-2(x-3)}=5^{6-2x}$，由底数相同得 $x=6-2x$，因此 $x=2$。
+\Ans{2}
+\Q{17}{3}{原函数与定积分}
+已知多项式 $f$ 满足 $f'(x)=6x^2+1$、$f(1)=5$，求 $f(2)$。
+\Sol $f(x)=2x^3+x+C$。由 $2+1+C=5$，得 $C=2$，所以 $f(2)=16+2+2=20$。
+\Ans{20}
+\Q{18}{3}{求和符号}
+若 $\displaystyle\sum_{k=1}^5(2k+a)=\sum_{k=1}^5 k^2$，求常数 $a$。
+\Sol 左边为 $2(1+\cdots+5)+5a=30+5a$；右边为 $1+4+9+16+25=55$。故 $5a=25$，$a=5$。
+\Ans{5}
+\Q{19}{3}{三次函数的水平截线}
+曲线 $y=x^3-3x^2-24x+3$ 与水平直线 $y=k$ 恰有两个不同交点，且 $k>0$。求 $k$。
+\Sol 令 $F(x)=x^3-3x^2-24x+3$。则 $F'(x)=3(x+2)(x-4)$，在 $x=-2$ 处极大、$x=4$ 处极小，分别为 $F(-2)=31$ 和 $F(4)=-77$。恰有两个交点时水平线通过某极值点；正数只有 $31$。
+\Ans{31}
+\Q{20}{4}{正弦函数对称性与填空推理}
+设 $a>0,b>1$，在 $[0,2b]$ 上有 $f(x)=a\sin(\pi x/b)$、$g(x)=x^2-2(b+1)x+c$。两图象有两个不同交点 $A(x_1,y_1),B(x_2,y_2)$，其中 $x_1<b<x_2$，且 $y_2(x_1-b)=y_1(x_2-b)$。已知直线 $OA$ 与 $OB$ 的斜率之和为 $100/11$（$O$ 为原点）。现将推导中的三个待填量依次记为：连结 $AB$ 的直线斜率记作 $(\mathrm{甲})$，$x_1=(\mathrm{乙})b$，并记 $a=h(b)=(\mathrm{丙})$。若甲、乙的数值依次为 $p,q$，求 $6[p+q+h(9)]$。
+\Sol 条件意味着 $A,B,(b,0)$ 共线，正弦图象关于 $(b,0)$ 中心对称，故 $x_1+x_2=2b$，$y_1+y_2=0$。由二次函数两交点割线斜率
+\[\frac{g(x_2)-g(x_1)}{x_2-x_1}=x_1+x_2-2(b+1)=-2,\]
+得甲 $p=-2$，$AB:y=-2(x-b)$。设 $x_1=u$，则
+\[\frac{y_1}{u}+\frac{y_2}{2b-u}=\frac{100}{11},\quad y_1=-2(u-b),\quad y_2=-y_1.\]
+整理得 $36u^2-72bu+11b^2=0$，即 $(6u-b)(6u-11b)=0$。由于 $u<b$，取 $u=b/6$，故乙 $q=1/6$。在 $A$ 点，$a\sin(\pi/6)=y_1=-2(b/6-b)=5b/3$，故 $h(b)=10b/3$。从而
+\[6\bigl[-2+\tfrac16+\tfrac{10\cdot9}{3}\bigr]=169.\]
+\Ans{169}
+\Q{21}{4}{三次函数的区间极值构造}
+首项系数为 $1$ 的三次函数 $f$，对每个实数 $t$，取 $(-\infty,t]$ 上 $f$ 的最大值与 $[t,\infty)$ 上 $f$ 的最小值之积，记为 $g(t)$。已知：（甲）某正数 $a$ 满足 $g'_-(a)-g'_+(a)=36$；（乙）所有满足 $g'(b)=0$ 的实数 $b$ 中，最小为 $-1$、最大为 $2$。求 $f(5)$。
+\Sol 若 $f$ 单调增，则 $g=f^2$ 处处可导，不满足甲。故 $f$ 有极大点 $\alpha$ 与极小点 $\beta$（$\alpha<\beta$），另取 $\delta<\alpha$、$\gamma>\beta$ 使 $f(\delta)=f(\beta)$、$f(\gamma)=f(\alpha)$。区间最值之积依次为 $f(t)^2$、$f(\beta)f(t)$、常数 $f(\alpha)f(\beta)$、$f(\alpha)f(t)$、$f(t)^2$；仅在 $\delta,\gamma$ 可能有一阶导数跳跃。
+
+分 $a=\delta$ 和 $a=\gamma$ 两种情况：若前者成立，则甲、乙可化为 $9(\delta+1)(\delta-2)^2=36$ 且 $0<\delta<2$，此方程只给 $\delta=0,3$，均不合要求。故 $a=\gamma$。在这一情形下，乙给出极大点 $\alpha=-1$，以及函数 $f$ 在最右侧的零点 $x=2$。由于 $f(-1)=f(\gamma)$，可写为
+\[f(x)=(x+1)^2(x-\gamma)+9(\gamma-2).\]
+再由甲式的导数跳跃 $-f(\gamma)f'(\gamma)=36$，得到
+\[-9(\gamma-2)(\gamma+1)^2=36
+\iff(\gamma-1)^2(\gamma+2)=0.\]
+由 $\gamma>\alpha=-1$ 得 $\gamma=1$。故 $f(x)=(x+1)^2(x-1)-9$，因此
+\[f(5)=6^2\cdot4-9=135.\]
+\Ans{135}
+\Q{22}{4}{周期数列与对数}
+正项数列 $\{a_n\}$ 满足对一切正整数 $n$ 有 $a_n=a_{n+6}=a_{n+9}$。另知
+\[3a_5+2a_6+3a_{10}=11,\qquad \sum_{k=1}^{20}a_k=26,\qquad \sum_{k=1}^{35}\log_2a_k=-10.\]
+求 $\displaystyle\sum_{k=1}^{40}\frac1{a_ka_{k+1}}$。
+\Sol 由于 $\gcd(6,9)=3$，数列以 3 为周期。设 $a_{3n-2}=x,a_{3n-1}=y,a_{3n}=z>0$。前两个条件化为
+\[3(x+y)+2z=11,\qquad7(x+y)+6z=26,\]
+解得 $x+y=7/2,z=1/4$。第三条件按模 3 分类：前 35 项有 $12$ 个 $x$、$12$ 个 $y$、$11$ 个 $z$，所以
+\[12\log_2(xy)+11\log_2\tfrac14=-10
+\Longrightarrow xy=2.\]
+前 40 个相邻对中 $(x,y)$ 出现 14 次、$(y,z)$ 与 $(z,x)$ 各 13 次，因此
+\[\sum_{k=1}^{40}\frac1{a_ka_{k+1}}=\frac{14}{xy}+\frac{13}{yz}+\frac{13}{zx}
+=\frac{14}{2}+\frac{13(x+y)}{xyz}=7+91=98.\]
+\Ans{98}
+\clearpage\section{选考科目一\texorpdfstring{\quad}{ }概率与统计}\label{sec:stats}
+\Q{23}{2}{重复排列}
+从字母 $a,b$ 中允许重复地选择 7 个字母排成一列，共有多少种排列？
+\Opt{① 120\quad ② 124\quad ③ 128\quad ④ 132\quad ⑤ 136}
+\Sol 每个位置独立地有 2 种选择，由乘法原理，排列数为 $2^7=128$。
+\Ans{③，128}
+\Q{24}{3}{事件的并与交}
+已知 $P(A\cup B)=\frac34$、$P(A)=\frac12$、$P(B)=\frac5{12}$，求 $P(A\cap B)$。
+\Opt{① $1/12$\quad ② $1/6$\quad ③ $1/4$\quad ④ $1/3$\quad ⑤ $5/12$}
+\Sol 利用容斥公式，
+\[P(A\cap B)=P(A)+P(B)-P(A\cup B)=\tfrac12+\tfrac5{12}-\tfrac34=\tfrac16.\]
+\Ans{②，$\frac16$}
+\Q{25}{3}{二项分布的均值与方差}
+随机变量 $X\sim B(n,\frac23)$ 且标准差 $\sigma(X)=4$，求 $n+E(X)$。
+\Opt{① 100\quad ② 105\quad ③ 110\quad ④ 115\quad ⑤ 120}
+\Sol 对二项分布，$V(X)=np(1-p)=\frac29n$。由 $\sigma^2=16$ 得 $n=72$，并有 $E(X)=np=48$，于是 $n+E(X)=120$。
+\Ans{⑤，120}
+\Needspace{13\baselineskip}
+\Q{26}{3}{掷骰子的古典概型}
+一枚公平六面骰连续掷两次，点数依次为 $a,b$。求 $5\le ab\le28$ 的概率。
+\Opt{① $1/4$\quad ② $13/36$\quad ③ $17/36$\quad ④ $7/12$\quad ⑤ $25/36$}
+\Sol 有 $36$ 个等可能有序对。补事件为 $ab<5$ 或 $ab>28$。前者的 8 个有序对为
+\[(1,1),(1,2),(1,3),(1,4),\quad (2,1),(2,2),(3,1),(4,1).\]
+后者只有 $(5,6),(6,5),(6,6)$ 共 3 个。故符合条件的有 $36-11=25$ 个，概率 $25/36$。
+\Ans{⑤，$\frac{25}{36}$}
+\Q{27}{3}{正态总体均值的置信区间}
+某农场甜瓜单个质量服从均值 $m$、标准差 $\sigma$ 的正态分布。随机抽取 64 个得到样本均值 $\bar x$，按 $P(|Z|\le1.96)=0.95$ 计算出的总体均值 95\% 置信区间为 $[252.16,267.84]$（单位 g）。求 $\bar x+\sigma$。
+\Opt{① 292\quad ② 296\quad ③ 300\quad ④ 304\quad ⑤ 308}
+\Sol 置信区间中点即 $\bar x=(252.16+267.84)/2=260$；半宽为 $7.84$，并满足
+\[1.96\frac{\sigma}{\sqrt{64}}=7.84\quad\Longrightarrow\quad \sigma=32.\]
+所以 $\bar x+\sigma=292$。
+\Ans{①，292}
+\Q{28}{4}{有相邻禁忌的重复排列}
+九张卡片上的数字依次是 $\frac12,\frac12,1,1,1,2,2,2,4$。全部排成一列，记从左到右的数字为 $x_1,\ldots,x_9$。要求对每个 $k=1,\ldots,8$，$x_kx_{k+1}$ 为正整数，或者 $x_k=x_{k+1}$。相同数字卡片不区分，求排法数。
+\Opt{① 720\quad ② 760\quad ③ 800\quad ④ 840\quad ⑤ 880}
+\Sol 除相邻出现 $\frac12$ 与 $1$ 外，其余所有数字相邻均符合条件：$\frac12\cdot2=1$、$\frac12\cdot4=2$，两个 $\frac12$ 相邻也合格。先排 $2,2,2,4$，有 $4!/3!=4$ 种。它们产生 5 个互不接触的空隙，在空隙放入两张 $\frac12$ 及三张 $1$，为避免冲突，每个空隙只能容纳单一类别。
+
+若两个 $\frac12$ 同处一隙，选隙有 5 种，另外 4 隙安排三个相同的 $1$，允许空隙为空，有 $\binom{3+4-1}{4-1}=20$ 种，共 $100$。若两个 $\frac12$ 分处两隙，有 $\binom52=10$ 种，其余 3 隙分配三个 $1$，有 $\binom{3+3-1}{3-1}=10$ 种，共 $100$。乘以基础排列 4 种，得 $4(100+100)=800$。
+\Ans{③，800}
+\Q{29}{4}{离散分布、方差不等式}
+给定 $k>0$，随机变量 $X$ 的分布如下：
+\[\begin{array}{c|rrrrrr}
+ X&-3k&-2k&-k&k&2k&3k\\\hline
+ P(X=x)&a^2&b&a&a&b&a^2
+\end{array}\]
+若 $1\le V(X)\le\sigma(X)$，$k^2$ 的最大值为最简分数 $q/p$，求 $p+q$。
+\Sol 由概率和为 $1$，$2a^2+2a+2b=1$，故 $b=\frac12-a-a^2$。分布关于原点对称，$E(X)=0$，因此
+\[V(X)=E(X^2)=2k^2(9a^2+4b+a)=2k^2(5a^2-3a+2).\]
+由 $1\le V\le\sqrt V$，且 $V>0$，必有 $V=1$，故
+\[k^2=\frac1{2(5a^2-3a+2)}.\]
+完成平方：$5a^2-3a+2=5(a-\frac3{10})^2+\frac{31}{20}\ge\frac{31}{20}$，最小时 $a=3/10$，相应 $b=11/100>0$ 合法。故 $\max k^2=10/31$，$p+q=31+10=41$。
+\Ans{41}
+\Q{30}{4}{条件概率与三次独立抽取}
+袋内有数字 $1$ 至 $6$ 的六张卡片。一次试验为随机同时抽三张、记录数字、再放回。令 $A$ 表示三数之和是 3 的倍数，$B$ 表示三数最大值至少为 5。独立重复三次，$a,b$ 分别为事件 $A,B$ 的发生次数。已知 $a+b=4$，求三次试验均抽到数字 6 的条件概率，若概率为既约分数 $q/p$，求 $p+q$。
+\Sol 每次可抽出的三张组合数为 $\binom63=20$。按每次 $A,B$ 同时发生、恰有一个发生、均不发生分类。逐一计数，三类分别有 $6,12,2$ 个，故概率依次为 $3/10,3/5,1/10$。条件 $a+b=4$ 在三次试验中有两种结构：$(2,1,1)$ 或 $(2,2,0)$，其中数字是单次对 $a+b$ 的贡献，所以
+\[P(a+b=4)=3\cdot\frac3{10}\left(\frac35\right)^2+3\left(\frac3{10}\right)^2\frac1{10}=\frac{351}{1000}.\]
+若一次抽到 6，则必发生 $B$；并且与 $A$ 同时发生的组合有 4 个，其概率为 $1/5$；抽到 6 且只发生 $B$ 的组合有 $6$ 个，其概率为 $3/10$。要三次都抽到 6 且 $a+b=4$，只能有一次两事件同发、两次只发生 $B$，于是
+\[P(\text{三次均有6},a+b=4)=3\cdot\frac15\left(\frac3{10}\right)^2=\frac{27}{500}.\]
+所求条件概率 $=(27/500)/(351/1000)=2/13$，故 $p+q=15$。
+\Ans{15}
+\Needspace{13\baselineskip}\section{选考科目二\texorpdfstring{\quad}{ }微积分}\label{sec:calc}
+\Q{23}{2}{对数函数的极限}
+求 $\displaystyle\lim_{x\to0}\frac{\ln(1-3x)}{x}$。
+\Opt{① $-3$\quad ② $-1$\quad ③ 0\quad ④ 1\quad ⑤ 3}
+\Sol 利用基本极限 $\lim_{u\to0}\ln(1+u)/u=1$，令 $u=-3x$，原式为 $-3$。
+\Ans{①，$-3$}
+\Q{24}{3}{分部积分}
+计算 $\displaystyle\int_0^\pi x\sin(4x)\,dx$。
+\Opt{① $-\pi$\quad ② $-3\pi/4$\quad ③ $-\pi/2$\quad ④ $-\pi/4$\quad ⑤ 0}
+\Sol 分部积分得
+\[\int x\sin4x\,dx=-\frac{x\cos4x}{4}+\frac{\sin4x}{16}+C.\]
+代入两端点：$-\pi\cos4\pi/4=-\pi/4$。
+\Ans{④，$-\frac\pi4$}
+\Q{25}{3}{等比数列的无穷极限}
+等比数列 $\{a_n\}$ 满足
+\[\lim_{n\to\infty}\frac{a_{2n}+a_n}{3\cdot 4^{n-1}}=1.\]
+求 $a_4$。
+\Opt{① 12\quad ② 14\quad ③ 16\quad ④ 18\quad ⑤ 20}
+\Sol 设 $a_n=Ar^{n-1}$。由于极限为非零常数，最高阶指数项应与 $4^n$ 同阶。只能 $r^2=4$（$r=\pm2$）；此时 $a_n/(4^{n-1})\to0$，
+\[1=\lim\frac{Ar^{2n-1}+Ar^{n-1}}{3\cdot4^{n-1}}=\frac{4A}{3r}.\]
+故 $A=3r/4$，进而 $a_4=Ar^3=\frac34r^4=12$。
+\Ans{①，12}
+\Q{26}{3}{等边三角形截面积积分}
+在 $x\ge0$ 上，曲线 $y=\sqrt{(2x+1)e^x+\sin\pi x}$ 与坐标轴、直线 $x=2$ 围成平面区域。以此为底面构造立体，每个垂直于 $x$ 轴的截面都是等边三角形，求立体体积。
+\Fig{0.34}{c26.png}
+\Opt{① $\frac{\sqrt3(3e^2-2)}8$\quad ② $\frac{\sqrt3(3e^2+1)}8$\quad ③ $\frac{\sqrt3(3e^2+4)}8$\quad ④ $\frac{\sqrt3(3e^2-2)}4$\quad ⑤ $\frac{\sqrt3(3e^2+1)}4$}
+\Sol 截面等边三角形的边长为 $s(x)=y(x)$，面积 $A(x)=\frac{\sqrt3}{4}s(x)^2$。于是
+\[V=\frac{\sqrt3}{4}\int_0^2\bigl[(2x+1)e^x+\sin\pi x\bigr]dx.\]
+因 $\frac{d}{dx}[(2x-1)e^x]=(2x+1)e^x$，且 $\int_0^2\sin\pi x\,dx=0$，得到
+\[V=\frac{\sqrt3}{4}\{(3e^2)-(-1)\}=\frac{\sqrt3(3e^2+1)}4.\]
+\Ans{⑤，$\frac{\sqrt3(3e^2+1)}4$}
+\Needspace{17\baselineskip}
+\Q{27}{3}{隐函数求导与切线交点}
+设 $a>0$。曲线 $C:a^2x^2+axy+e^{y^2-1}=7$ 与 $y=1$ 交于不同两点 $P,Q$。分别作曲线在 $P,Q$ 处的切线，交于 $R$。已知 $\triangle PQR$ 的面积为 5，求 $a$。
+\Opt{① $5/2$\quad ② $25/8$\quad ③ $25/6$\quad ④ $25/4$\quad ⑤ $25/2$}
+\Sol 置 $y=1$ 得 $a^2x^2+ax-6=(ax-2)(ax+3)=0$，故两交点横坐标为 $2/a,-3/a$，底边长 $5/a$。对隐函数求导，
+\[(2a^2x+ay)+(ax+2ye^{y^2-1})y'=0.\]
+在 $(2/a,1)$ 处切线斜率为 $-5a/4$；在 $(-3/a,1)$ 处为 $-5a$。设 $u=ax$，两切线是 $y-1=-\frac54(u-2)$ 和 $y-1=-5(u+3)$。联立得交点的 $u=-14/3,y=28/3$，到直线 $y=1$ 的距离为 $25/3$。所以
+\[5=\frac12\cdot\frac5a\cdot\frac{25}{3}=\frac{125}{6a}\quad\Longrightarrow\quad a=\frac{25}{6}.\]
+\Ans{③，$\frac{25}{6}$}
+\Q{28}{4}{反函数、导数与唯一性条件}
+设 $f(x)=axe^{-bx}+x$，其中 $0<a<e^2,b>0$，函数 $f$ 存在反函数。实数域可导函数 $g$ 满足：对所有实数 $x$，$f(x-g(x))=x$；使 $g(x)=1/b$ 的正数 $x$ 恰有一个。设正数 $k$ 满足 $g(k)=1/b$ 且 $f(k)=k+1$。求 $g(k)+g'(k+1)$（已知 $\lim_{x\to\infty}xe^{-x}=0$）。
+\Opt{① $\frac{e^2-e-1}{2(e+1)}$\quad ② $\frac{e(e-1)}{2(e+1)}$\quad ③ $\frac{e^2-5}{2(e-1)}$\quad ④ $\frac{(e+1)(e-2)}{2(e-1)}$\quad ⑤ $\frac{e^2-3}{2(e-1)}$}
+\Sol 因 $f$ 可逆，$g(x)=x-f^{-1}(x)$。若 $g(k)=1/b$，设 $u=k-1/b=f^{-1}(k)$，则
+\[k=f(u)=u+au e^{-bu}\quad\Rightarrow\quad a(bu)e^{-bu}=1.\]
+在 $u>0$，令 $z=bu>0$，函数 $ze^{-z}$ 只在 $z=1$ 取唯一极大值 $1/e$。题设要求正数 $k$ 恰有一个，故 $a=e,z=1$，$u=1/b$，$k=2/b$。再由 $f(k)=k+1$，即 $ek e^{-bk}=1$，得到 $e\cdot(2/b)e^{-2}=1$，故 $b=2/e,k=e$。
+
+对 $g(x)=x-f^{-1}(x)$ 求导，$g'(x)=1-1/f'(f^{-1}(x))$。因为 $f(k)=k+1$，有
+\[f'(k)=1+ae^{-bk}(1-bk)=1-e^{-1},\qquad g'(k+1)=1-\frac1{1-e^{-1}}=-\frac1{e-1}.\]
+又 $g(k)=1/b=e/2$，因此所求
+\[\frac e2-\frac1{e-1}=\frac{(e+1)(e-2)}{2(e-1)}.\]
+\Ans{④，$\frac{(e+1)(e-2)}{2(e-1)}$}
+\Q{29}{4}{数列的极限与级数发散}
+对正整数 $k$，定义
+\[a_n=\frac{6(8k)^n}{(k^2+15)^n+10}+2k-15,\qquad
+b_n=\begin{cases}1,&(a_n-1)(a_{n+1}+1)<0,\\0,&\text{其他情形}.
+\end{cases}\]
+求使级数 $\displaystyle\sum_{n=1}^\infty b_n$ 发散的所有正整数 $k$ 之和。
+\Sol 因 $b_n\in\{0,1\}$，级数发散等价于无穷多项 $b_n=1$。设 $r=8k/(k^2+15)$。
+若 $r<1$，则 $a_n\to 2k-15$，且由上方趋近。乘积最终保持负号，要求极限落在 $[-1,1)$。整数 $k$ 中仅 $k=7$ 使极限 $=-1$，并有 $a_n>-1$、最终 $a_n<1$，故 $k=7$ 合格。
+若 $r=1$，解 $k^2-8k+15=0$ 得 $k=3,5$。这时 $a_n\to 2k-9$，并从下方趋近。$k=3$ 时极限为 $-3$，不合；$k=5$ 时极限为 $1$，且 $a_n<1$、$a_{n+1}>-1$，故 $k=5$ 合格。
+若 $r>1$，唯一正整数是 $k=4$，且 $a_n\to+\infty$，最终 $b_n=0$。所以全部合格 $k$ 为 $5,7$，和为 $12$。
+\Ans{12}
+\Q{30}{4}{由绝对值确定函数符号与积分}
+可导函数 $f:\mathbb R\to\mathbb R$ 满足
+\[|f(x)|=|\sin x|\bigl(\sqrt{1+3\cos^2x}-1\bigr),\]
+并且 $\int_0^{2\pi}f(x)dx>0$、$\int_{\pi/2}^{3\pi/2}x f(x)dx>0$。设
+\[\alpha=\int_0^{2\pi}f(x)\cos x\,dx+\int_{\pi/2}^{\pi}f(x)\cos x\,dx.\]
+求 $90\alpha$。
+\Sol 令 $h(x)=\sin x(\sqrt{1+3\cos^2x}-1)$。因 $f$ 处处可导，在 $\sin x=0$ 的零点附近不能任意翻转 $h$ 的符号（否则出现尖点）；而在 $\cos x=0$ 时，$h$ 有三阶零点，翻转不妨碍一阶可导。因此在 $[0,2\pi]$ 可将 $f$ 写为 $\varepsilon_0h$（$0<x<\pi/2$）、$\varepsilon_1h$（$\pi/2<x<3\pi/2$）、$\varepsilon_2h$（$3\pi/2<x<2\pi$），其中每个 $\varepsilon_j=\pm1$。
+
+由对称性，$\int_{\pi/2}^{3\pi/2}h(x)dx=0$，而 $\int_0^{\pi/2}h>0$、$\int_{3\pi/2}^{2\pi}h<0$；首个不等式给 $\varepsilon_0=1,\varepsilon_2=-1$。又 $\int_{\pi/2}^{3\pi/2}x h(x)dx<0$，第二个不等式给 $\varepsilon_1=-1$。
+
+令 $I=\int_0^{\pi/2}h(x)\cos x\,dx$。以 $u=\cos^2x$ 换元，
+\[I=\frac12\int_0^1\bigl(\sqrt{1+3u}-1\bigr)du
+=\frac12\left[\frac{2}{9}(8-1)-1\right]=\frac5{18}.\]
+由各象限中 $h\cos x$ 的正负和上述 $\varepsilon$，有 $\int_0^{2\pi}f\cos x=2I$、$\int_{\pi/2}^{\pi}f\cos x=I$。因此 $\alpha=3I=5/6$，$90\alpha=75$。
+\Ans{75}
+\clearpage\section{选考科目三\texorpdfstring{\quad}{ }几何}\label{sec:geometry}
+\Q{23}{2}{平面向量运算}
+给定向量 $\vec a=(1,0)$、$\vec b=(3,-2)$，求 $2\vec a+\vec b$ 的所有分量之和。
+\Opt{① 1\quad ② 2\quad ③ 3\quad ④ 4\quad ⑤ 5}
+\Sol $2\vec a+\vec b=(2,0)+(3,-2)=(5,-2)$，分量之和 $5-2=3$。
+\Ans{③，3}
+\Q{24}{3}{抛物线的焦点与顶点}
+一条抛物线的焦点是 $(3,0)$，顶点是 $(-1,0)$。若点 $(0,a)$ 在抛物线上且 $a>0$，求 $a$。
+\Opt{① 1\quad ② 2\quad ③ 3\quad ④ 4\quad ⑤ 5}
+\Sol 焦点在顶点右侧，焦距 $p=3-(-1)=4$，抛物线为 $y^2=4p(x+1)=16(x+1)$。令 $x=0$ 得 $a^2=16$，由于 $a>0$，得 $a=4$。
+\Ans{④，4}
+\Q{25}{3}{空间向量与线段内外分点}
+空间中不同两点 $A=(a,-3,6)$、$B=(-3,b,c)$。线段 $AB$ 按 $2:1$ 内分的点位于 $yz$ 平面上，按 $3:2$ 外分的点位于 $x$ 轴上。求 $a+b+c$。
+\Opt{① 6\quad ② 7\quad ③ 8\quad ④ 9\quad ⑤ 10}
+\Sol 内分点 $T=(A+2B)/3$，其 $x$ 坐标 $(a-6)/3=0$，所以 $a=6$。外分点 $U=(3B-2A)/(3-2)$，在 $x$ 轴上则 $y,z$ 坐标都为 $0$，即
+\[3b-2(-3)=0,\qquad 3c-2\cdot6=0.\]
+所以 $b=-2,c=4$，最终 $a+b+c=6-2+4=8$。
+\Ans{③，8}
+\Q{26}{3}{椭圆焦距与焦半径}
+椭圆 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$（$a>b>0$）的两焦点为 $F,F'$。过 $F$ 作垂直于 $x$ 轴的直线，与椭圆交于 $P,Q$。已知 $PQ=6$，且 $PF'=7$，求 $a^2+b^2$。
+\Opt{① 32\quad ② 34\quad ③ 36\quad ④ 38\quad ⑤ 40}
+\Sol 令半焦距 $c=\sqrt{a^2-b^2}$，取 $F=(c,0),F'=(-c,0)$。在 $x=c$ 处，交点纵坐标为 $\pm b^2/a$，故
+\[\frac{2b^2}{a}=6\Longrightarrow b^2=3a.\]
+此时 $PF=b^2/a=3$。椭圆焦半径和恒等式 $PF+PF'=2a$，于是 $3+7=2a$，得 $a=5,b^2=15$。故 $a^2+b^2=25+15=40$。
+\Ans{⑤，40}
+\Q{27}{3}{正六棱柱截取三角形面积}
+如图，正六棱柱 $ABCDEF-GHIJKL$ 的底面为边长 $4$ 的正六边形，棱柱高为 $2\sqrt6$。点 $M$ 是线段 $EF$ 的中点，求 $\triangle MGI$ 面积。
+\Fig{0.50}{g27.png}
+\Opt{① $14\sqrt3$\quad ② $\frac{29\sqrt3}{2}$\quad ③ $15\sqrt3$\quad ④ $\frac{31\sqrt3}{2}$\quad ⑤ $16\sqrt3$}
+\Sol 在水平面取正六边形顶点
+\[\begin{aligned}A&=(4,0,h),\quad B=(2,2\sqrt3,h),\quad C=(-2,2\sqrt3,h),\\D&=(-4,0,h),\quad E=(-2,-2\sqrt3,h),\quad F=(2,-2\sqrt3,h).\end{aligned}\]
+其中 $h=2\sqrt6$。对应底面点 $G=(4,0,0)$、$I=(-2,2\sqrt3,0)$，而 $M=(0,-2\sqrt3,h)$。所以
+\[\overrightarrow{MG}=(4,2\sqrt3,-2\sqrt6),\quad
+\overrightarrow{MI}=(-2,4\sqrt3,-2\sqrt6).\]
+叉积为 $(12\sqrt2,12\sqrt6,20\sqrt3)$，故面积
+\[\frac12\bigl\|\overrightarrow{MG}\times\overrightarrow{MI}\bigr\|
+=\frac12\sqrt{288+864+1200}=14\sqrt3.\]
+\Ans{①，$14\sqrt3$}
+\Q{28}{4}{向量点积与约束二次优化}
+直角三角形 $OAB$ 满足 $OA=2\sqrt2$、$OB=AB=2$。动点 $P$ 在 $OA$ 上、$Q$ 在 $OB$ 上。点 $R$ 满足
+\[2\overrightarrow{OP}=\overrightarrow{OQ}+\overrightarrow{OR},\qquad
+2\overrightarrow{OA}\cdot\overrightarrow{BR}-\overrightarrow{OB}\cdot\overrightarrow{AR}\ge16.\]
+若 $\overrightarrow{OR}\cdot\overrightarrow{BR}$ 的最大值、最小值依次为 $M,m$，求 $M+m$。
+\Opt{① $193/5$\quad ② $194/5$\quad ③ 39\quad ④ $196/5$\quad ⑤ $197/5$}
+\Sol 因 $OA^2=OB^2+AB^2$，直角在 $B$。取 $O=(0,0),B=(2,0),A=(2,2)$。令 $P=(2t,2t),Q=(2s,0)$，$0\le s,t\le1$，则
+\[R=2P-Q=(4t-2s,4t),\]
+而点积约束化简为 $24t-4s-4\ge16$，即 $s\le6t-5$；可行区域为三角形，其顶点是 $(5/6,0),(1,0),(1,1)$。目标函数
+\[\Phi(t,s)=\overrightarrow{OR}\cdot\overrightarrow{BR}=32t^2-16ts+4s^2-8t+4s.\]
+其 Hessian 为正定矩阵 $\left(\begin{smallmatrix}64&-16\\-16&8\end{smallmatrix}\right)$，故 $\Phi$ 为严格凸函数，最大值必在顶点取得。代入三个顶点依次为 $140/9,24,16$，所以 $M=24$。最小值应在边界上：$s=0$ 边上函数在区间内单调上升；$t=1$ 边上最小为 $16$；斜边 $s=6t-5$ 上
+\[\Phi(t,6t-5)=80t^2-144t+80\quad(5/6\le t\le1),\]
+在 $t=9/10$ 处最小值 $m=76/5$。故 $M+m=24+76/5=196/5$。
+\Ans{④，$\frac{196}{5}$}
+\Q{29}{4}{抛物线与双曲线的渐近线距离}
+抛物线 $y^2=4px$（$p>0$）的焦点为 $F$。取第一象限的抛物线上一点 $A$，从 $A$ 向准线作垂线，垂足为 $B$。另作经过 $F$、以 $A,B$ 为焦点的双曲线，记其靠近 $B$ 的顶点为 $C$、正斜率渐近线为 $\ell$。已知 $8BC=BF$，且 $F$ 到 $\ell$ 的距离为 15，并有 $AF<2p$。求 $\triangle ABF$ 周长。
+\Fig{0.47}{g29.png}
+\Sol 设 $A=(x,y)$，$x>0,y>0,y^2=4px$，则 $B=(-p,y),F=(p,0)$。由抛物线定义，$AB=AF=x+p=:L$；另有 $BF=\sqrt{4p^2+y^2}=2\sqrt{pL}$。
+
+以 $A,B$ 为焦点的双曲线，焦点间距 $L$，半焦距 $c_h=L/2$。因 $AF=L<2p$，可知 $BF>L$，从而半实轴长 $a_h=(BF-L)/2$。靠近 $B$ 的顶点到 $B$ 的距离是 $c_h-a_h=(2L-BF)/2$。由 $8BC=BF$ 得
+\[4(2L-BF)=BF\quad\Rightarrow\quad BF=\frac85L.\]
+联同 $BF=2\sqrt{pL}$，得到 $L=25p/16$，所以 $x=9p/16,y=3p/2$。又 $a_h=3L/10$、$c_h=L/2$，半虚轴 $b_h=\sqrt{c_h^2-a_h^2}=2L/5$，正斜率渐近线斜率为 $b_h/a_h=4/3$。
+
+双曲线中心是 $T=((x-p)/2,y)$。正斜率渐近线过 $T$，$F$ 到该线的距离为
+\[\frac{\left|\frac43\left(p-\frac{x-p}{2}\right)+y\right|}{\sqrt{1+(4/3)^2}}
+=\frac{15p}{8}.\]
+题设距离为 15，故 $p=8$；于是 $AF=AB=L=25/2$，$BF=8L/5=20$，周长为 $25/2+25/2+20=45$。
+\Ans{45}
+\clearpage\Q{30}{4}{球面交圆、平面距离与正投影}
+空间中球 $S_1$ 的球心为 $O$、半径为 $3\sqrt5$。点 $H$ 满足 $OH=2\sqrt5$，过 $H$ 且垂直于 $OH$ 的平面 $\alpha$ 与 $S_1$ 相交于圆 $C_1$。在 $C_1$ 上取不同点 $A,B,C$，使 $AB=10$、$BC=2\sqrt{10}$。过 $C$ 作垂直于 $\alpha$ 的直线，与 $S_1$ 的另一交点为 $D$。以 $D$ 为球心，作与平面 $OAB$ 相切的球 $S_2$。两球相交于圆 $C_2$，已知 $C_2$ 在 $\alpha$ 上的正投影面积为 $\frac qp\pi$，$p,q$ 互素且均为正整数。求 $p+q$。
+\Fig{0.45}{g30.png}
+\Sol 设 $S_1$ 半径 $R=3\sqrt5$，球心到平面 $\alpha$ 距离为 $d=2\sqrt5$，故截圆 $C_1$ 半径 $r=\sqrt{R^2-d^2}=5$。$AB=10$ 是直径。
+
+在坐标系中令 $\alpha:z=0,H=(0,0,0),O=(0,0,2\sqrt5)$，取 $A=(-5,0,0),B=(5,0,0)$。由 $|HC|=5,|BC|=2\sqrt{10}$，解得 $C=(1,\pm2\sqrt6,0)$；可取 $C=(1,2\sqrt6,0)$。直线 $CD$ 上另一球面交点为 $D=(1,2\sqrt6,4\sqrt5)$。平面 $OAB$ 恰为 $y=0$，故 $S_2$ 的半径为 $\mathrm{dist}(D,y=0)=2\sqrt6$，即 $r_2^2=24$。
+
+在以 $O$ 为原点的向量坐标中，球心差向量 $v=\overrightarrow{OD}=(1,2\sqrt6,2\sqrt5)$，长度 $|v|=3\sqrt5=R$。两球方程相减可知交圆 $C_2$ 所在平面垂直于 $v$，其圆心到 $O$ 的有向距离
+\[t=\frac{R^2+|v|^2-r_2^2}{2|v|}=\frac{90-24}{6\sqrt5}=\frac{11}{\sqrt5}.\]
+所以交圆半径平方为 $\rho^2=R^2-t^2=45-121/5=104/5$。圆面向 $\alpha$ 正投影的面积等于原面积乘两个平面单位法向量夹角余弦的绝对值。$C_2$ 所在平面法向量为 $v$，而 $\alpha$ 的法向量竖直，因此余弦为 $|v_z|/|v|=(2\sqrt5)/(3\sqrt5)=2/3$。故
+\[\operatorname{Area}(\mathrm{proj}_\alpha C_2)=\pi\rho^2\frac23
+=\frac{208}{15}\pi,\]
+得到 $p=15,q=208$，因 $\gcd(15,208)=1$，所以 $p+q=223$。
+\Ans{223}
+\clearpage\section{答案速查}\label{sec:keys}
+\vspace{3mm}
+\renewcommand{\arraystretch}{1.30}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{题号} &\textbf{正确答案（奇数卷）}\\
+\midrule
+共同 1—8 &②、⑤、③、④、①、①、②、③\\
+共同 9—15 &④、②、⑤、③、②、④、③\\
+共同 16—22 &2、20、5、31、169、135、98\\
+概率与统计 23—28 &③、②、⑤、⑤、①、③\\
+概率与统计 29—30 &41、15\\
+微积分 23—28 &①、④、①、⑤、③、④\\
+微积分 29—30 &12、75\\
+几何 23—28 &③、④、③、⑤、①、④\\
+几何 29—30 &45、223\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

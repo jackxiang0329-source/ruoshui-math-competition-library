@@ -1,0 +1,204 @@
+% !TeX program = xelatex
+% ============================================================
+% 《剑桥 STEP 数学入学考试题及解答》
+% 来源：Cambridge STEP 历年试题卷 / 考官报告 / 解答 / 评分标准
+% 模板：elegantbook（沿用《数学通报》《施魏策尔竞赛》项目）
+% 内容：由原始资料目录各卷译介（原卷为英文）
+% 历史年度正文中的旧资料路径为原始溯源注释，按下列规则定位现行文件：
+% PDF/<卷名>.pdf -> 原始资料/<卷名>.pdf
+% 文本/<卷名>.txt -> 原始资料/<卷名>-版式.txt
+% 文本/xml/<卷名>.txt -> 原始资料/<卷名>-上下标.txt
+% 已合订的提取文本改由 原始资料/提取文本-年份.json 的 records[原散件名][0] 定位；
+% 未迁移散件仍按上述路径定位，年度正文及原始 Git blob 注记保持不变。
+% ============================================================
+\documentclass[lang=cn,newtx,10pt,scheme=chinese]{elegantbook}
+
+% -------- 书籍信息 --------
+\title{剑桥 STEP 数学入学考试题及解答}
+\author{原始资料：Cambridge University Press \& Assessment\\[4pt]
+        {\normalsize 中文整理与译介：三千弱水杂谈\quad AI 辅助}}
+\date{2026 年 9 月}
+\subtitle{2011、2014--2025 年 STEP 1/2/3 试题与解答（英文原版译介，持续增补中）}
+\version{1.0}
+\extrainfo{\footnotesize 试题与解答著作权归原命题与出版机构所有；\\
+本稿仅供学习与研究之用。}
+
+% -------- 封面与徽标（沿用《数学通报》模板）--------
+\logo{logo-blue.png}
+\cover{cover.jpg}
+
+\setcounter{tocdepth}{1}
+
+% 目录压缩：缩小条目间距与字号，尽量控制在一页
+\makeatletter
+\patchcmd{\tableofcontents}{\@starttoc{toc}}{\small\@starttoc{toc}}{}{}
+\makeatother
+\setlength{\cftbeforechapskip}{0pt plus 1pt}
+\setlength{\cftbeforesecskip}{0pt plus 1pt}
+
+% -------- 中文字体（正文宋体、标题黑体）--------
+\setCJKmainfont[BoldFont=SimHei]{SimSun}
+\setCJKsansfont{SimHei}
+
+% -------- 常用数学宏 --------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\cosech}{cosech}
+
+\allowdisplaybreaks
+
+% 公式上下间距
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{3pt plus 1pt minus 1pt}%
+}
+
+% ===== 插图支持：TikZ 库 =====
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds,calc,shadows,positioning,fit,
+                patterns,patterns.meta,decorations.pathreplacing,
+                angles,quotes,through,intersections,datavisualization}
+
+% 公众号水印（draftwatermark，与《数学通报》模板一致）
+\usepackage{draftwatermark}
+\SetWatermarkText{}
+\SetWatermarkAngle{50}
+\SetWatermarkScale{0.32}
+\SetWatermarkLightness{0.9}
+
+% ===== 排版统一规范 =====
+% 1. 行距
+\linespread{1.3}
+
+% 2. 分页参数
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=10000
+
+% 3. 标题层级：年份章 > 文档节 > 题目小节
+\usepackage{titlesec}
+\titleformat{\section}[hang]{\bfseries\large\color{structurecolor}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 1pt}{4pt plus 1pt}
+\titleformat{name=\subsection,numberless}[hang]
+  {\bfseries\color{structurecolor}}{}{0pt}{}
+\titlespacing*{name=\subsection,numberless}{0pt}{7pt plus 2pt}{2pt plus 1pt}
+
+% 4. 放宽行宽
+\setlength{\emergencystretch}{3em}
+
+% 5. 页眉（仅章节名）与页脚（公众号 + 页码）
+\renewcommand{\chaptername}{第 \thechapter 章}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\; #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{#1}{}}
+% 注意 1：本文档为单面（oneside），位置不使用 E/O 前缀，否则 fancyhdr 报
+%         "`E' option without twoside option is useless" 且该行失效。
+% 注意 2：elegantbook 的 plain 样式内含 \fancyhf{}，一旦某页启用 plain（例如目录页），
+%         fancy 样式的头脚定义会被清空，之后所有页面都没有页眉页脚。
+%         故把头脚设置封装为 \myheadfoot，并在 \mainmatter 之后重申一次。
+\newcommand{\myheadfoot}{%
+  \fancyhf{}%
+  \fancyhead[L]{\color{main}\nouppercase\leftmark}%
+  \fancyhead[R]{\color{main}\nouppercase\rightmark}%
+  \fancyfoot[C]{\footnotesize 公众号：三千弱水杂谈}%
+  \fancyfoot[R]{\thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+}
+\myheadfoot
+
+% 封面主标题字号
+\makeatletter
+\patchcmd{\maketitle}{\Huge}{\LARGE}{}{}
+\makeatother
+
+\urlstyle{rm}
+
+% 6. 小题列表（编号竖向对齐）
+\usepackage{enumitem}
+
+\begin{document}
+
+\maketitle
+\frontmatter
+
+\chapter*{整理说明}
+\addcontentsline{toc}{chapter}{整理说明}
+
+本书译介剑桥大学“第六学期考试”（Sixth Term Examination Paper，简称 STEP）
+的数学试题与解答。STEP 由剑桥大学考试机构主持，是剑桥大学数学、工程、
+计算机等专业本科录取中最重要的学术性笔试之一：它不仅用于甄别申请者的
+数学能力，也因其题目本身的深度与美感，长期被视作英式数学训练的典范。
+
+STEP 的题面以英文撰写，取材于大学一年级的数学内容，却刻意在技巧与结构上
+做文章。每卷 12 至 13 题，考生可自由选答（通常取其中六题计分），题目多为
+长篇的“探问式”结构：先给出一个具体情形，再要求推广、证明或求出全部解。
+这种设计使单题往往需要十几分钟到半小时的持续推理，与一般以速度取胜的
+竞赛很不一样。也正因如此，STEP 的解答本身往往比题面更有价值——判卷机构
+给出的评分标准（mark scheme）与考官报告（examiner's report）会逐题说明
+思路、给分点与考生常见错误，是难得的一手教学材料。
+
+本书所据底本为 2011 年及 2014--2025 年的官方公开材料，包括试题卷
+（question paper）、评分标准（mark scheme）、考官报告（examiner's report）
+以及解答（solutions）四类。需要说明的是，各年公开材料的完备程度并不一致：
+2014--2017 年的解答与报告为三卷合订，2018--2019 年则以“考官报告 + 解答 +
+评分标准”三合一的形式发布；2020 年起，评分标准与“考官报告 + 解答”
+分别成册。另需注意，STEP 1 于 2019 年最后一次开考，此后仅存 STEP 2 与
+STEP 3 两卷，因此 2020 年以后不再有 STEP 1 的材料。
+
+在体例上，本书以年份为章，以每份原始文件为一节，节内再以题号分小节，
+按“试题—解答”的顺序编排，便于对照阅读。译文以英文原卷为底本；原卷中的
+指令性说明（考生须知、页眉页脚、条形码等）一概不译，只保留数学内容本身。
+公式一律还原为通行的 \LaTeX{} 记号，图形依原意重绘为 TikZ 矢量图。
+
+受译者数学素养与语言能力所限，个别题目或存误读与疏漏，恳请读者通过公众号
+「三千弱水杂谈」来信指正，以便在后续版本中修订。本稿仅为个人学习与研究之用，
+试题与解答的著作权归原命题与出版机构所有。
+
+\begin{center}
+\includegraphics[width=0.24\textwidth]{三千弱水杂谈公众号.jpg}\\
+{\small 公众号：三千弱水杂谈}
+\end{center}
+
+\cleardoublepage
+\tableofcontents
+
+\mainmatter
+\pagestyle{fancy}
+\myheadfoot          % 重申头脚设置（plain 样式已清空 fancy 定义）
+\SetWatermarkText{公众号：三千弱水杂谈}
+
+% ============================================================
+% 正文内容（按年份合订；原卷文件名与 SHA 保留在年度源文件注释）
+% ============================================================
+\input{2025年STEP考试资料.tex}
+\input{2024年STEP考试资料.tex}
+\input{2023年STEP考试资料.tex}
+\input{2022年STEP考试资料.tex}
+\input{2021年STEP考试资料.tex}
+\input{2020年STEP考试资料.tex}
+\input{2019年STEP考试资料.tex}
+\input{2018年STEP考试资料.tex}
+\input{2017年STEP考试资料.tex}
+\input{2016年STEP考试资料.tex}
+\input{2015年STEP考试资料.tex}
+\input{2014年STEP考试资料.tex}
+\input{2011年STEP考试资料.tex}
+
+\end{document}

@@ -1,0 +1,246 @@
+高中数学联赛几何题：原始校勘资料（不参与编译）
+各文件原样合并，保留原文件名、Git Blob SHA 和 UTF-16 字符长度。
+
+========== q1.txt | Git Blob 5579eb7b85830edc5dcf7217aaba751d8aa4ff6b | UTF-16 长度 1089 ==========
+\section*{第一题}
+\begin{problem}
+如图，$P$ 为 $\odot O$ 外一点，$PA$、$PB$ 分别切 $\odot O$ 于 $A$、$B$，$PCD$ 为 $\odot O$ 一条割线，$CO$ 交 $\odot O$ 于另一点 $E$，$AC$、$EB$ 交于点 $F$，证明：$CD$ 平分 $\angle ADF$。
+\end{problem}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5, >=stealth]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (0,-2.6);
+  \coordinate (A) at (1.0645,-0.5538);
+  \coordinate (B) at (-1.0645,-0.5538);
+  \coordinate (C) at (0.3928,-1.1339);
+  \coordinate (D) at (0.9072,0.7855);
+  \coordinate (E) at (-0.3928,1.1339);
+  \coordinate (F) at (-2.1794,-3.3551);
+  \draw (O) circle (1.2);
+  \draw[dashed] (O)--(A) (O)--(B);
+  \draw (P)--(A) (P)--(B) (P)--(C)--(D);
+  \draw (A)--(C)--(F);
+  \draw (E)--(B)--(F);
+  \draw (C)--(O)--(E);
+  \draw (D)--(A) (D)--(F);
+  \foreach \p in {O,P,A,B,C,D,E,F} \fill (\p) circle (1.5pt);
+  \node[above right] at (O) {$O$};
+  \node[below] at (P) {$P$};
+  \node[right] at (A) {$A$};
+  \node[left] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[right] at (D) {$D$};
+  \node[above left] at (E) {$E$};
+  \node[below left] at (F) {$F$};
+\end{tikzpicture}
+\end{center}
+========== q1b.txt | Git Blob 72d561661bc8b2791eab9e313cfa8a2cf19f53d9 | UTF-16 长度 510 ==========
+\begin{solution}[方法一]
+延长 $ED$ 交 $CA$ 于 $K$，则四边形 $CADB$ 为调和四边形，从而 $ED$、$EC$、$EA$、$EB$ 构成一组调和线束，于是 $K$、$C$、$A$、$F$ 构成一组调和点列。而 $ED\perp CD$，故 $CD$ 平分 $\angle ADF$。
+\end{solution}
+
+\begin{solution}[方法二]
+连结 $OA$、$OB$、$AB$、$BC$。因为
+\[
+\angle AFB=\angle ACE-\angle BEC=\frac{\angle AOE-\angle BOC}{2}
+=\frac{180^\circ-\angle AOC-\angle BOC}{2}=\frac{\angle APC}{2},
+\]
+且 $PA=PB$，故点 $P$ 为 $\triangle ADF$ 的外心。于是 $\angle PFA=\angle PAC=\angle PDA$，所以 $P$、$A$、$D$、$F$ 四点共圆。又 $PA=PF$，故 $CD$ 平分 $\angle ADF$。
+\end{solution}
+========== q2.txt | Git Blob 37115abd8027ed235d6d74195b2a0bf8e160c7bb | UTF-16 长度 1247 ==========
+\section*{第二题}
+\begin{problem}
+如图，$AB$ 为 $\odot O$ 直径，$C$、$D$ 为 $\odot O$ 上两点，且在 $AB$ 同侧，$\odot O$ 在 $C$、$D$ 两处的切线交于点 $E$，$BC$、$AD$ 交于点 $F$，$EF$ 交 $AB$ 于 $M$，证明：$E$、$C$、$M$、$D$ 四点共圆。
+\end{problem}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (-1.5,0);
+  \coordinate (B) at (1.5,0);
+  \coordinate (C) at (-0.6,1.374);
+  \coordinate (D) at (1.0,1.118);
+  \coordinate (E) at (0.2817,1.7606);
+  \coordinate (F) at (0.2820,0.7969);
+  \coordinate (M) at (0.2823,0);
+  \draw (O) circle (1.5);
+  \draw (A)--(B);
+  \draw (A)--(D) (B)--(C);
+  \draw (A)--(C) (B)--(D);
+  \draw (C)--(E) (D)--(E);
+  \draw (E)--(F)--(M);
+  \foreach \p in {O,A,B,C,D,E,F,M} \fill (\p) circle (1.5pt);
+  \node[below] at (O) {$O$};
+  \node[below left] at (A) {$A$};
+  \node[below right] at (B) {$B$};
+  \node[left] at (C) {$C$};
+  \node[right] at (D) {$D$};
+  \node[above] at (E) {$E$};
+  \node[above right] at (F) {$F$};
+  \node[below] at (M) {$M$};
+\end{tikzpicture}
+\end{center}
+
+\begin{solution}
+延长 $AC$、$BD$ 交于点 $K$，则 $BC\perp AK$，$AD\perp BK$，从而 $F$ 为 $\triangle KAB$ 的垂心。又在圆内接六边形 $ACCBBD$（退化情形）中使用帕斯卡定理，知 $K$、$E$、$F$ 三点共线，从而 $KM\perp AB$ 于 $M$。于是 $\angle CMF=\angle CAF=\angle CDE$，所以 $E$、$C$、$M$、$D$ 四点共圆。
+\end{solution}
+========== q3.txt | Git Blob 15d4eddc0ee36e97e9753a29d6e37c5da9faa38d | UTF-16 长度 1458 ==========
+\section*{第三题}
+\begin{problem}
+如图，$AB$ 为 $\odot O$ 直径，$C$、$D$ 为 $\odot O$ 上两点，且在 $AB$ 同侧，$\odot O$ 在 $C$、$D$ 两处的切线交于点 $E$，$BC$、$AD$ 交于点 $F$，$EB$ 交 $\odot O$ 于点 $G$，证明：$\angle CEF=2\angle AGF$。
+\end{problem}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (-1.5,0);
+  \coordinate (B) at (1.5,0);
+  \coordinate (C) at (-0.6,1.374);
+  \coordinate (D) at (1.0,1.118);
+  \coordinate (E) at (0.2817,1.7606);
+  \coordinate (F) at (0.2820,0.7969);
+  \coordinate (G) at (0.5286,1.4038);
+  \draw (O) circle (1.5);
+  \draw (A)--(B);
+  \draw (A)--(D) (B)--(C);
+  \draw (A)--(C) (B)--(D);
+  \draw (C)--(E) (D)--(E);
+  \draw (E)--(B);
+  \draw (F)--(G);
+  \foreach \p in {O,A,B,C,D,E,F,G} \fill (\p) circle (1.5pt);
+  \node[below] at (O) {$O$};
+  \node[below left] at (A) {$A$};
+  \node[below right] at (B) {$B$};
+  \node[left] at (C) {$C$};
+  \node[right] at (D) {$D$};
+  \node[above] at (E) {$E$};
+  \node[above right] at (F) {$F$};
+  \node[right] at (G) {$G$};
+\end{tikzpicture}
+\end{center}
+
+\begin{solution}
+因为 $\angle CFD=\dfrac{\widehat{AB}+\widehat{CD}}{2}=\angle CAB+\angle DBA=\angle ECF+\angle EDF$，且 $EC=ED$，故 $E$ 为 $\triangle CFD$ 的外心。于是 $\angle EFC=\angle ECF=\angle CAB=\angle CGE$，故 $E$、$C$、$F$、$G$ 四点共圆。所以
+\[
+\angle CGF=\angle CEF=2(90^\circ-\angle ECF)=2(90^\circ-\angle CAB)=2\angle ABC=2\angle AGC,
+\]
+从而 $\angle AGF=\dfrac{\angle CGF}{2}=\dfrac{\angle CEF}{2}$，即 $\angle CEF=2\angle AGF$。
+\end{solution}
+========== q4.txt | Git Blob 83afff054dbb8d6e730f63b15ba91c0563416bd1 | UTF-16 长度 1720 ==========
+\section*{第四题}
+\begin{ptblprob}
+如图，$AB$ 为 $\odot O$ 直径，$P$ 为 $AB$ 延长线上一点，$PC$ 切 $\odot O$ 于 $C$，点 $C$ 关于 $AB$ 的对称点为点 $D$，$CE\perp AD$ 于 $E$，$F$ 为 $CE$ 中点，$AF$ 交 $\odot O$ 于 $K$，求证：$AP$ 为 $\triangle PCK$ 外接圆的切线。（第三十九届 IMO 预选题）
+\end{ptblprob}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55, >=stealth]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (-1.5,0);
+  \coordinate (B) at (1.5,0);
+  \coordinate (P) at (3.2,0);
+  \coordinate (C) at (0.7031,-1.3250);
+  \coordinate (D) at (0.7031,1.3250);
+  \coordinate (E) at (-0.4673,0.6211);
+  \coordinate (F) at (0.1179,-0.3520);
+  \coordinate (K) at (1.3645,-0.6231);
+  \coordinate (T) at (0.7031,0);
+  \draw (O) circle (1.5);
+  \draw (A)--(B);
+  \draw (P)--(C) (P)--(D);
+  \draw (C)--(D);
+  \draw (A)--(D);
+  \draw (C)--(E);
+  \draw (A)--(F)--(K);
+  \draw (K)--(P) (K)--(C);
+  \draw (K)--(D) (K)--(T);
+  \foreach \p in {O,A,B,P,C,D,E,F,K,T} \fill (\p) circle (1.5pt);
+  \node[below] at (O) {$O$};
+  \node[below left] at (A) {$A$};
+  \node[below right] at (B) {$B$};
+  \node[below] at (P) {$P$};
+  \node[below right] at (C) {$C$};
+  \node[above right] at (D) {$D$};
+  \node[above left] at (E) {$E$};
+  \node[below] at (F) {$F$};
+  \node[below right] at (K) {$K$};
+  \node[below] at (T) {$T$};
+\end{tikzpicture}
+\end{center}
+
+\begin{ptblsol}
+如图，连接 $PD$，根据圆的对称性知，点 $D$ 在 $\odot O$ 上，且 $PD$ 切 $\odot O$ 于 $D$。连接 $CD$ 交 $AB$ 于 $T$，则 $CT\perp AB$，且 $T$ 为 $CD$ 的中点。连结 $TF$、$TK$。
+
+显然 $TF$ 为 $\triangle CDE$ 的中位线，所以 $TF\parallel AD$，所以 $TF\perp CE$，且 $\angle TFK=\angle DAK=\angle TCK$，所以 $C$、$F$、$T$、$K$ 四点共圆。于是知
+\[
+\angle KTP=90^\circ-\angle KTC=\angle KCD=\angle KDP,
+\]
+所以 $T$、$D$、$P$、$K$ 四点共圆，所以 $\angle TPK=\angle TDK=\angle PCK$，所以 $AP$ 为 $\triangle PCK$ 外接圆的切线。
+\end{ptblsol}
+========== q5.txt | Git Blob 7b3dbfcaea3177b263d9926a452d6c703f46cd12 | UTF-16 长度 1801 ==========
+\section*{第五题}
+\begin{ptblprob}
+如图，四边形 $ABCD$ 内接于 $\odot O$，且 $AC$ 为 $\odot O$ 直径，$D$ 关于 $AC$ 的对称点为 $E$，$C$ 关于 $BD$ 的对称点为 $F$，$AF$ 交 $BD$ 于 $G$，$BE$ 交 $AC$ 于 $K$，求证：$KG\perp BG$。（2014 年新加坡数学奥林匹克公开赛第二轮试题）
+\end{ptblprob}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6, >=stealth]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (-1.5,0);
+  \coordinate (C) at (1.5,0);
+  \coordinate (B) at (0.3,1.4697);
+  \coordinate (D) at (-1.4,-0.5385);
+  \coordinate (E) at (-1.4,0.5385);
+  \coordinate (F) at (-1.3476,2.4106);
+  \coordinate (G) at (-1.5449,-0.7096);
+  \coordinate (K) at (-2.3831,0);
+  \coordinate (M) at (-0.9441,0);
+  \draw (O) circle (1.5);
+  \draw (A)--(C);
+  \draw (A)--(B)--(C)--(D)--(A);
+  \draw (B)--(E)--(K);
+  \draw (G)--(A)--(F);
+  \draw (B)--(D)--(G);
+  \draw (K)--(G);
+  \foreach \p in {O,A,B,C,D,E,F,G,K,M} \fill (\p) circle (1.5pt);
+  \node[below] at (O) {$O$};
+  \node[below left] at (A) {$A$};
+  \node[below right] at (C) {$C$};
+  \node[above] at (B) {$B$};
+  \node[below left] at (D) {$D$};
+  \node[left] at (E) {$E$};
+  \node[above left] at (F) {$F$};
+  \node[below] at (G) {$G$};
+  \node[left] at (K) {$K$};
+  \node[below] at (M) {$M$};
+\end{tikzpicture}
+\end{center}
+
+\begin{ptblsol}[方法一]
+如图，根据条件，显然点 $E$ 在 $\odot O$ 上，从而 $BC$ 平分 $\angle DBE$。设 $BD$ 交 $AC$ 于 $M$。注意到 $\angle ABC=90^\circ$，所以 $AB$ 为 $\angle KBM$ 的外角平分线，于是知
+\[
+\frac{KC}{MC}=\frac{KB}{MB}=\frac{KA}{MA},
+\]
+从而 $\dfrac{AM}{CM}=\dfrac{AK}{CK}$。连结 $GC$，根据对称性，$GB$ 平分 $\angle AGC$，所以
+\[
+\frac{AG}{CG}=\frac{AM}{CM}=\frac{AK}{CK},
+\]
+所以 $GK$ 为 $\angle AGC$ 的外角平分线，所以 $GK\perp BG$。
+\end{ptblsol}
+
+\begin{ptblsol}[方法二]
+根据条件，显然点 $E$ 在 $\odot O$ 上，从而 $BC$ 平分 $\angle DBE$。设 $BD$ 交 $AC$ 于 $M$。注意到 $\angle ABC=90^\circ$，所以 $K$、$M$、$C$、$A$ 构成一组调和点列。连结 $GC$，根据对称性，$GB$ 平分 $\angle AGC$，根据调和性质知 $GK\perp BG$。命题得证。
+\end{ptblsol}
+========== q6.txt | Git Blob 82ede1983c4b455c84f217ccdcd27c6f3d6af8fd | UTF-16 长度 602 ==========
+\section*{第六题}
+\begin{ptblprob}
+如图，$PA$、$PB$ 分别切 $\odot O$ 于 $A$、$B$，$K$ 为 $\odot O$ 上一点，$BD\perp OK$ 于 $D$，分别交 $KP$、$KA$ 于 $E$、$F$，证明：$E$ 为 $BF$ 中点。
+\end{ptblprob}
+
+\begin{ptblsol}[方法一]
+如图，过点 $K$ 作 $\odot O$ 的切线 $KT$，则 $KT\parallel BD$。又 $KT$、$KP$、$KB$、$KA$ 构成一组调和线束，故 $E$ 为 $BF$ 中点。
+\end{ptblsol}
+
+\begin{ptblsol}[方法二]
+如图，延长 $KO$ 交 $\odot O$ 于 $T$，延长 $TA$ 交 $KB$ 于 $S$，连结 $TB$ 交 $AK$ 于 $H$，在圆内接六边形 $AATBBK$ 中使用帕斯卡定理，知 $S$、$P$、$H$ 三点共线。又 $KA\perp TS$，$TB\perp KS$，故点 $H$ 为 $\triangle STK$ 的垂心。进而知 $\angle SAP=\angle TKA=\angle ASP$，从而知 $P$ 为 $SH$ 中点。注意到 $SH\parallel BD$，故 $E$ 为 $BF$ 中点。
+\end{ptblsol}
