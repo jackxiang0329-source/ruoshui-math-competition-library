@@ -27,7 +27,7 @@ jobs:
           set -euo pipefail
           python3 - <<'PYTHON'
           import collections, os, pathlib, re, subprocess
-          MAP = {"ruoshui_math_tran":["ruoshui-academic-library","mathematics/translations"],"ruoshui-math-notes":["ruoshui-academic-library","mathematics/lecture-notes"],"ruoshui-math-analysis":["ruoshui-academic-library","mathematics/analysis"],"ruoshui-linear-algebra":["ruoshui-academic-library","mathematics/linear-algebra"],"ruoshui-analytic-geometry":["ruoshui-academic-library","mathematics/analytic-geometry"],"ruoshui-complex-analysis":["ruoshui-academic-library","mathematics/complex-analysis"],"ruoshui-probability-statistics":["ruoshui-academic-library","mathematics/probability-statistics"],"ruoshui-physics-trans":["ruoshui-academic-library","physics/translations"],"ruoshui-electrical-electronics":["ruoshui-academic-library","engineering/electrical-electronics"],"ruoshui-gaokao-math-archive":["ruoshui-math-exam-library","gaokao"],"ruoshui_math_kaoyan":["ruoshui-math-exam-library","postgraduate"],"ruoshui-highschool-math":["ruoshui-math-competition-library","highschool"],"ruoshui-college-math-competition":["ruoshui-math-competition-library","university"],"ruoshui-math-problem-archive":["ruoshui-math-competition-library","problem-collections"],"math-delivery-packs":["ruoshui-math-competition-library","delivery-packs"]}
+          MAP = {"ruoshui_math_tran":["ruoshui-academic-library","mathematics/translations"],"ruoshui-math-notes":["ruoshui-academic-library","mathematics/lecture-notes"],"ruoshui-math-analysis":["ruoshui-academic-library","mathematics/analysis"],"ruoshui-linear-algebra":["ruoshui-academic-library","mathematics/linear-algebra"],"ruoshui-analytic-geometry":["ruoshui-academic-library","mathematics/analytic-geometry"],"ruoshui-complex-analysis":["ruoshui-academic-library","mathematics/complex-analysis"],"ruoshui-probability-statistics":["ruoshui-academic-library","mathematics/probability-statistics"],"ruoshui-physics-trans":["ruoshui-physics-bank","translations"],"ruoshui-electrical-electronics":["ruoshui-academic-library","engineering/electrical-electronics"],"ruoshui-gaokao-math-archive":["ruoshui-gaokao-math-library",""],"ruoshui_math_kaoyan":["ruoshui-postgraduate-math-library",""],"ruoshui-highschool-math":["ruoshui-math-competition-library","highschool"],"ruoshui-college-math-competition":["ruoshui-math-competition-library","university"],"ruoshui-math-problem-archive":["ruoshui-math-competition-library","problem-collections"],"math-delivery-packs":["ruoshui-math-competition-library","delivery-packs"]}
           OWNER = "jackxiang0329-source"
           def git(*args):
               return subprocess.check_output(["git", *args])
@@ -82,11 +82,11 @@ jobs:
                   target, prefix = MAP[source]
                   root = f"https://github.com/{OWNER}/{target}"
                   if suffix in ("","/"):
-                      return f"{root}/tree/main/{prefix}"
+                      return f"{root}/tree/main/{prefix}" if prefix else root
                   for route in ("/tree/main","/blob/main"):
                       if suffix == route or suffix.startswith(route+"/"):
                           rest = suffix[len(route):]
-                          return f"{root}{route}/{prefix}{rest}"
+                          return f"{root}{route}" + (f"/{prefix}" if prefix else "") + rest
                   return m.group(0)
               new, n = pattern.subn(replace, old)
               if new != old:
