@@ -1,0 +1,240 @@
+% !TEX program = xelatex
+% A4, four-page Chinese mathematical exposition
+\documentclass[UTF8,11pt]{ctexart}
+\usepackage[a4paper,left=21mm,right=21mm,top=19mm,bottom=20mm,headheight=22pt,headsep=7mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math,fontspec}
+\usepackage{xcolor,tcolorbox,fancyhdr,hyperref,enumitem,microtype}
+\usepackage[explicit]{titlesec}
+\setmainfont{TeXGyreTermes}
+\setmathfont{STIX Math}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\definecolor{deep}{HTML}{233C47}
+\definecolor{teal}{HTML}{356D75}
+\definecolor{rulegray}{HTML}{D7E0E1}
+\definecolor{soft}{HTML}{F3F7F7}
+\definecolor{quiet}{HTML}{65757B}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdfauthor={数学专题编译},pdftitle={Landau--Siegel 例外零点的排除：历史背景与 2026 年新证明},pdfsubject={狄利克雷 L 函数、格拉姆行列式、弗罗贝尼乌斯同余}}
+\linespread{1.25}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.4pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlist[enumerate]{nosep,leftmargin=2.1em,itemsep=2pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{deep}}{}{0pt}{\rule{2.8pt}{14pt}\hspace{8pt}#1}
+\titlespacing*{\section}{0pt}{9pt}{5pt}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{teal}}{}{0pt}{#1}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{quiet}数论专题 · Landau--Siegel 例外零点}
+\fancyhead[R]{\footnotesize\sffamily\color{quiet}2026 · 10}
+\fancyfoot[L]{\footnotesize\color{quiet}历史背景与证明方法}
+\fancyfoot[R]{\footnotesize\color{teal}\thepage\,/\,4}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height\headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\tcbset{colback=soft,colframe=rulegray,boxrule=0.55pt,arc=0mm,left=11pt,right=11pt,top=8pt,bottom=8pt,before skip=7pt,after skip=8pt}
+\newcommand{\vv}{\operatorname{v}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\PPm}{\mathcal P_{-}(X)}
+\newcommand{\PPp}{\mathcal P_{+}(X)}
+\newcommand{\step}[1]{\noindent{\sffamily\bfseries\color{teal}#1}\quad}
+\begin{document}
+\begin{center}
+{\small\sffamily\bfseries\color{teal}解析数论 · 研究导读}\par\vspace{4pt}
+{\fontsize{20}{26}\selectfont\sffamily\bfseries\color{deep} Landau--Siegel 例外零点的排除}\par\vspace{4pt}
+{\fontsize{12}{16}\selectfont\sffamily\color{quiet}历史背景与 2026 年新证明的核心方法}\par\vspace{6pt}
+{\color{rulegray}\rule{0.82\linewidth}{0.7pt}}
+\end{center}
+\vspace{-4pt}
+\begin{tcolorbox}
+\noindent\textbf{中心结论}\quad 存在与导子无关的绝对常数 $c>0$，使每个导子 $q\ge3$ 的非主本原实值狄利克雷（Dirichlet）特征 $\chi$，以及 $L(s,\chi)$ 在 $(0,1)$ 内的每个实零点 $\beta$，均满足
+\[
+\boxed{\ (1-\beta)\log q\ge c.\ }
+\]
+这表明 $s=1$ 左侧宽度为 $c/\log q$ 的区间不含实零点；并不排除 $(0,1)$ 内的所有实零点，也不等价于广义黎曼猜想。
+\end{tcolorbox}
+\section{问题的由来：素数分布与零点}
+\subsection{从狄利克雷定理到 $L$ 函数}
+狄利克雷定理断言：若 $(a,q)=1$，则等差数列 $a,a+q,a+2q,\ldots$ 含有无穷多个素数。要进一步估计这些素数在不同剩余类中的分布，就需要研究狄利克雷特征 $\chi$ 及相应的 $L$ 函数
+\[
+L(s,\chi)=\sum_{n=1}^{\infty}\frac{\chi(n)}{n^s}
+=\prod_p\left(1-\frac{\chi(p)}{p^s}\right)^{-1}\qquad(\Re s>1).
+\]
+$L$ 函数的零点决定着素数计数公式中的误差。若实特征对应的 $L$ 函数在 $\beta\approx1$ 处有实零点，那么等差数列中素数计数的显式公式中会出现形如
+\[
+-\frac{\chi(a)}{\varphi(q)}\operatorname{Li}(x^{\beta})
+\]
+的异常项，使不同剩余类中的素数数量长期呈现明显偏差。
+\subsection{何谓 Landau--Siegel 例外零点？}
+经典无零点区域至多容许一个特别靠近 $1$ 的单实零点，通常称为\textbf{例外零点}，也称\textbf{西格尔零点}（Siegel zero）或 Landau--Siegel 零点。这里的“容许”仅表示旧方法无法排除其存在，并非已经发现这样的零点。
+
+西格尔的经典估计指出，对于任意固定 $\varepsilon>0$，有
+\[
+L(1,\chi)\gg_{\varepsilon}q^{-\varepsilon},
+\]
+但其中的隐含常数通常不可有效计算。兰道--佩奇（Landau--Page）定理则说明，当导子被一个给定值限制时，接近 $1$ 的例外现象至多由一个本原实特征造成。要彻底消除这个例外，需要\textbf{对所有导子统一成立的有效距离界}。
+\subsection{它为什么重要？}
+例外零点问题关联等差数列中的素数分布、有效误差估计与二次域类数。例如，当 $D<-4$ 为负基本判别式时，虚二次域的类数公式为
+\[
+h(D)=\frac{\sqrt{|D|}}{\pi}L(1,\chi_D).
+\]
+因此，对 $L(1,\chi_D)$ 的有效控制也具有代数数论上的意义。
+
+\newpage
+\section{2026 年的证明进展与总体思路}
+2026 年 10 月，OpenAI 公布排除例外零点的证明方案；Banks 给出带显式常数的证明，Kerr 提供另一种简化，Green 则把关键构造放在一个二次域中，使用显式\textbf{格拉姆行列式}（Gram determinant）。陶哲轩随后发表了这一方法的解读。以下沿用 Green 的论证路线，解析数论部分参照原始证明与 Banks 的整理。
+\begin{tcolorbox}
+\noindent\textbf{核心机制}\quad 假设出现非常接近 $1$ 的实零点，素数的二次剩余符号便产生异常偏向；与此同时，弗罗贝尼乌斯同余使一个非零整数行列式具有过大的素数幂因子。这与阿达马不等式给出的大小上界相矛盾。
+\end{tcolorbox}
+\section{从素数偏向到多项式取值}
+\subsection{第一步：用零点刻画异常的素数偏向}
+设 $D$ 是 $\chi$ 对应的基本判别式，$q=|D|$。可取平方自由整数 $d$，使 $D=d$ 或 $D=4d$，并且对奇素数 $p\nmid q$ 有 $\chi(p)=(\frac dp)$。定义
+\[
+\PPm=\sum_{\substack{p\le X\\\chi(p)=-1}}\frac{\log p}{p},\qquad
+\PPp=\sum_{\substack{p\le X\\\chi(p)=1}}\frac{\log p}{p}.
+\]
+经典的对数导数估计表明：若 $L(\beta,\chi)=0$，则对 $X\ge3$，
+\begin{equation}\label{eq:bias}
+\PPp\ll\log q+(1-\beta)(\log X)^2.
+\end{equation}
+另一方面，梅尔滕斯公式给出 $\sum_{p\le X}(\log p)/p=\log X+O(1)$。因此，若 $\beta$ 非常接近 $1$，在 $X=q^C$（$C$ 为充分大的固定常数）时，绝大部分对数权重必须落在 $\chi(p)=-1$ 的素数上。$\chi(p)=0$ 的素数即 $p\mid q$，可单独估计。
+\subsection{第二步：构造多项式格与共轭点集}
+令 $K=\mathbb Q(\sqrt d)$，$\mathcal O=\mathbb Z[\sqrt d]$。这里只使用整系数子环，不要求 $\mathcal O$ 就是 $K$ 的整数环。取充分大的偶数 $C$，并置
+\[
+X=q^C,\quad R=\lfloor X\rfloor,\quad S=J=\lfloor X/C\rfloor,\quad
+N=\lceil 2\sqrt X\rceil.
+\]
+构造 $N^2$ 个互不相同的有序点
+\[
+E=\bigl\{(m+n\sqrt d,\ m-n\sqrt d):\ 0\le m,n<N\bigr\}.
+\]
+令 $\calL$ 是由 $z^rw^s$（$0\le r<R$、$0\le s<S$）张成的整系数多项式格。在每个 $P_i\in E$ 处记录 $0\le j<J$ 阶 $z$ 偏导数，得到线性映射
+\[
+T:\calL\longrightarrow\mathcal O^{N^2J},\qquad
+TP=\bigl((\partial_z^jP)(P_i)\bigr)_{i,j}.
+\]
+记 $v_{rs}=T(z^rw^s)$。在 $K$ 上使用正定配对
+\[
+\langle\alpha,\gamma\rangle=\Tr_{K/\mathbb Q}(\alpha\overline\gamma),
+\qquad \langle\alpha,\alpha\rangle
+=\sum_{\sigma:K\hookrightarrow\mathbb C}|\sigma(\alpha)|^2>0
+\quad(\alpha\ne0),
+\]
+其中横线表示复共轭。对各坐标求和，得到 $RS\times RS$ 的格拉姆矩阵
+\[
+G=\bigl(\langle v_{rs},v_{r's'}\rangle\bigr)_{(r,s),(r',s')},
+\qquad M=\det G\in\mathbb Z_{\ge0}.
+\]
+接下来证明 $M>0$，再从阿基米德绝对值与 $p$-进赋值两个方向分别估计它。
+
+\newpage
+\section{非零性与阿基米德绝对值上界}
+\subsection{第三步：通过高重数插值证明 $M>0$}
+由于上述配对正定，$M>0$ 等价于各向量 $v_{rs}$ 线性无关。Green 使用如下多项式插值引理：给定 $n$ 个点 $P_i=(z_i,w_i)\in\mathbb C^2$，若它们的 $w_i$ 两两不同，且任意非零 $F\in\mathbb C[z,w]$ 满足
+\[
+\#\{i:F(P_i)=0\}\le J\deg F,
+\]
+则在 $nJ>2RS+J(R+S)$ 时，$\deg_zP<R$、$\deg_wP<S$ 的多项式若满足 $(\partial_z^jP)(P_i)=0$（$0\le j<J$），必有 $P=0$。
+
+\step{引理的关键论证。}把 $P$ 分解成纯 $w$ 因子 $F_0(w)$ 与若干含 $z$ 的不可约因子 $F_\ell(z,w)$，记后者的双次数为 $(a_\ell,b_\ell)$。对于每个 $F_\ell$，取关于 $z$ 的\textbf{结式}
+\[
+H_\ell(w)=\Res_z(F_\ell,\partial_zF_\ell)\ne0,
+\qquad \deg H_\ell\le2a_\ell b_\ell.
+\]
+结式的重数估计为
+\[
+\ord_{z=z_i}F_\ell(z,w_i)
+\le 1+\ord_{w=w_i}H_\ell(w).
+\]
+结合零点计数条件，并扣除 $F_0(w_i)=0$ 的点，可得
+\[
+\sum_i\ord_{z=z_i}F_\ell(z,w_i)
+\le J(a_\ell+b_\ell)+2a_\ell b_\ell,
+\]
+进而得到 $nJ\le J(R+S)+2RS$，与假设矛盾。这一重数论证是单射性的关键，严格证明见 Green 的插值引理及其结式附录。
+
+\step{核对参数。}对前述点集 $E$，各点的第二坐标互异。把 $(z,w)$ 线性换回 $(m,n)$ 后，施瓦茨--齐佩尔（Schwartz--Zippel）引理保证
+\[
+\#\{P_i\in E:F(P_i)=0\}\le N\deg F.
+\]
+由于 $J\ge N$，并且 $n=N^2$、$N^2J\sim4X^2/C$，而
+\[
+2RS+J(R+S)\sim3X^2/C,
+\]
+故引理适用。于是
+\[
+\boxed{\ M=\det G\in\mathbb Z_{>0}.\ }
+\]
+\subsection{第四步：阿达马不等式限制 $M$ 的大小}
+由 $|d|\le q$、$N\asymp\sqrt X$ 可知，网格坐标满足 $|m\pm n\sqrt d|\le2N\sqrt q$。将单项式各阶偏导数逐项估计，再对格拉姆矩阵使用\textbf{阿达马不等式}（Hadamard inequality），得到
+\begin{align}
+\log M
+&\le\sum_{r,s}\log\lVert v_{rs}\rVert^2\notag\\
+&\le RS\log(2N^2J)+2JRS\log R\notag\\
+&\quad+RS(R+S)\log(2N\sqrt q)\notag\\
+&\le\left(\frac12+O(C^{-1})\right)R^2S\log X+O(X^3).\label{eq:arch}
+\end{align}
+这里 $q=X^{1/C}$，且 $S=J\asymp X/C$。上式的主项系数接近 $1/2$，这是全部论证产生矛盾的数值基础。
+
+\newpage
+\section{弗罗贝尼乌斯同余与素数幂整除性}
+\subsection{第五步：从二次非剩余得到 $p$-进下界}
+设 $p$ 是满足 $\chi(p)=(\frac dp)=-1$ 的\textbf{奇素数}，因此 $p\nmid q$。对任意整数 $m,n$，弗罗贝尼乌斯（Frobenius）同余给出
+\[
+(m+n\sqrt d)^p\equiv m-n\sqrt d\pmod{p\mathcal O}.
+\]
+于是多项式 $\psi(z,w)=z^p-w$ 在 $E$ 上的取值都属于 $p\mathcal O$，其所有正阶 $z$ 偏导数也含有因子 $p$。对每个 $(r,s)$，令
+\[
+h_{rs}=\min\!\left(\left\lfloor\frac rp\right\rfloor,S-1-s\right),\qquad
+Q_{rs}=z^{r-ph_{rs}}(z^p-w)^{h_{rs}}w^s.
+\]
+由乘积求导公式，向量 $TQ_{rs}$ 的每个坐标都被 $p^{h_{rs}}$ 整除；而展开 $Q_{rs}$，其首项为 $z^rw^s$，其余项的 $z$ 次数更低。因而 $Q_{rs}$ 形成一个对角元为 $1$ 的整系数三角基变换，格拉姆行列式保持不变。
+
+若以 $\vv_p(M)$ 表示 $M$ 的 $p$-进赋值，就得到
+\begin{equation}\label{eq:padic}
+\boxed{\ \vv_p(M)\ge 2\!\sum_{\substack{0\le r<R\\0\le s<S}}
+\min\!\left(\left\lfloor\frac rp\right\rfloor,S-1-s\right).\ }
+\end{equation}
+\subsection{第六步：比较两种估计，得到矛盾}
+由于 $M$ 是正整数，$\log M=\sum_p\vv_p(M)\log p$。将式 \eqref{eq:padic} 在 $p\le X$ 且 $\chi(p)=-1$ 的奇素数上求和，并利用
+\[
+\sum_{s=0}^{S-1}\min(k,S-1-s)\ge Sk-k^2,
+\]
+可推出
+\begin{equation}\label{eq:lower}
+\log M\ge R^2S\!\sum_{\substack{p\le X\\\chi(p)=-1}}\frac{\log p}{p}-O(X^3).
+\end{equation}
+把式 \eqref{eq:lower} 除以 $R^2S$ 后，补入可能遗漏的 $p=2$ 项至多增加 $\frac12\log2$。将其与式 \eqref{eq:arch} 比较，得到 Green 的核心估计
+\begin{equation}\label{eq:green}
+\boxed{\ \PPm\le\left(\frac12+O(C^{-1})\right)\log X+O_C(1).\ }
+\end{equation}
+另一方面，若 $\beta$ 是逼近 $1$ 的实零点，令 $\delta=(1-\beta)\log q$。由式 \eqref{eq:bias} 在 $X=q^C$ 下有
+\[
+\PPp\ll(C^{-1}+C\delta)\log X.
+\]
+结合梅尔滕斯公式，以及 $\sum_{p\mid q}(\log p)/p\le\log q$，便有
+\[
+\PPm\ge\bigl(1-O(C^{-1}+C\delta)\bigr)\log X-O(1).
+\]
+先固定充分大的 $C$，再令导子 $q$ 足够大而 $\delta$ 足够小，此下界趋近 $\log X$，却与式 \eqref{eq:green} 的约 $\frac12\log X$ 上界矛盾。因此，对充分大的导子，存在统一的 $c>0$；其余有限多个导子由 $L(1,\chi)\ne0$ 与零点孤立性补齐。
+
+\noindent{\color{rulegray}\rule{\linewidth}{0.5pt}}\vspace{-5pt}
+\noindent{\footnotesize\textbf{补充说明}\quad Banks 的显式证明在 $q\ge10^{10}$ 时可取 $c=0.003$；推广到 $q\ge3$ 还使用了 Lu、Zaman 与 Zhao 的有限范围计算。Green 的证明主要展示结构性的排除机制，不以优化显式常数为目标。}
+
+\vspace{4pt}
+\noindent{\footnotesize\textbf{参考文献}\quad
+[1] \href{https://hexagonmath.org/2610.00311v2}{B. Green, \textit{On Landau--Siegel zeros}, v2 (2026)}；
+[2] \href{https://arxiv.org/abs/2610.15483}{W. D. Banks, arXiv:2610.15483}；
+[3] \href{https://arxiv.org/abs/2610.21099}{B. Kerr, arXiv:2610.21099}；
+[4] \href{https://github.com/openai/math/blob/main/preprints/Uniform-exclusion-of-Landau-Siegel-zeros-October-1-2026/paper.pdf}{OpenAI, \textit{Uniform exclusion of Landau--Siegel zeros} (2026)}；
+[5] \href{https://terrytao.wordpress.com/2026/10/19/a-sketch-of-the-proof-of-non-existence-of-siegel-zeroes/}{T. Tao, 证明解读 (2026)}；
+[6] \href{https://arxiv.org/abs/2602.03626}{Lu--Zaman--Zhao, arXiv:2602.03626}。}
+\end{document}

@@ -1,0 +1,3395 @@
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\setCJKmainfont[ItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}
+\setCJKsansfont[ItalicFont={Noto Sans CJK SC}]{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\usepackage[top=24mm,bottom=25mm,left=26mm,right=25mm,headheight=23pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,booktabs,tabularx,array,enumitem,xcolor,tikz,tcolorbox,hyperref,xurl,fancyhdr,titlesec,needspace,microtype,multicol}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\usepackage{eso-pic,caption,float}
+\tcbuselibrary{skins,breakable}
+\definecolor{navy}{HTML}{254360}
+\definecolor{teal}{HTML}{387982}
+\definecolor{gold}{HTML}{B8894E}
+\definecolor{slate}{HTML}{5D6976}
+\definecolor{pale}{HTML}{F4F8FA}
+\definecolor{cream}{HTML}{FCF8F1}
+\definecolor{soft}{HTML}{D4DFE6}
+\definecolor{redink}{HTML}{805A4A}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,
+ pdftitle={开放数学问题三十讲：蓝灰重点框排印本},pdfauthor={三千弱水杂谈}}
+\setlength{\parindent}{2em}\setlength{\parskip}{2.2pt}
+\linespread{1.17}\emergencystretch=2.5em
+\allowdisplaybreaks[1]
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=4pt}
+\setlist[itemize]{leftmargin=2em,itemsep=2pt,topsep=4pt}
+\titleformat{\section}[block]{\Large\bfseries\color{navy}}{\thesection\quad}{0pt}{}
+\titlespacing*{\section}{0pt}{18pt}{9pt}
+\titleformat{\subsection}[block]{\normalsize\bfseries\color{navy}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{12pt}{4.5pt}
+\titleformat{\part}[display]{\LARGE\bfseries\color{navy}}{第\chinese{part}部分}{7pt}{}
+\titlespacing*{\part}{0pt}{20pt}{12pt}
+% 研究摘要：淡蓝底与深蓝细边，保留必要的信息层级。
+\tcbset{
+  auditstyle/.style={enhanced,breakable,sharp corners,boxrule=.45pt,
+    colback=pale,colframe=soft,borderline west={2.2pt}{0pt}{teal},
+    left=10pt,right=9pt,top=7pt,bottom=7pt,before skip=9pt,after skip=11pt,
+    fontupper=\small,parbox=false},
+  cautionstyle/.style={enhanced,breakable,sharp corners,boxrule=.4pt,
+    colback=cream,colframe={gold!40!white},borderline west={2.0pt}{0pt}{gold},
+    left=10pt,right=9pt,top=6pt,bottom=6pt,before skip=8pt,after skip=9pt,
+    fontupper=\small},
+  focusstyle/.style={enhanced,breakable,sharp corners,boxrule=.65pt,
+    colback={navy!2!white},colframe={teal!55!white},
+    left=10pt,right=10pt,top=8pt,bottom=8pt,before skip=9pt,after skip=9pt,
+    fontupper=\small},
+  notestyle/.style={enhanced,breakable,sharp corners,boxrule=.35pt,
+    colback={slate!3!white},colframe=soft,
+    left=10pt,right=9pt,top=6pt,bottom=6pt,before skip=7pt,after skip=8pt,
+    fontupper=\small},
+  keytheorem/.style={enhanced,breakable,sharp corners,boxrule=.55pt,
+    colback={teal!2!white},colframe={teal!52!white},
+    left=11pt,right=10pt,top=5pt,bottom=5pt,before skip=11pt,after skip=10pt},
+  readingstyle/.style={enhanced,blanker,breakable,borderline west={1.2pt}{0pt}{soft},
+    left=9pt,right=0pt,top=1.5pt,bottom=1.5pt,before skip=5pt,after skip=6pt,
+    fontupper=\small\color{slate}},
+}
+\newtcolorbox{questionbox}{focusstyle}
+\newtcolorbox{notebox}{notestyle}
+\newtcolorbox{remarkbox}{notestyle}
+\newtcolorbox{cautionbox}{cautionstyle}
+\newtcolorbox{summarybox}{focusstyle}
+\newtcolorbox{readingnote}{readingstyle}
+\newtcolorbox{mathfocus}[1][]{focusstyle,#1}
+\newcommand{\readstep}[1]{\par\smallskip\noindent\textbf{\color{navy}#1}\quad}
+% 中文数学书的定理标题不使用英文句号。
+\newtheoremstyle{cnplain}{7pt}{7pt}{\itshape}{}{\bfseries\color{navy}}{}{0.6em}{\thmname{#1}\ \thmnumber{#2}\thmnote{（#3）}}
+\newtheoremstyle{cndefinition}{7pt}{7pt}{}{}{\bfseries\color{navy}}{}{0.6em}{\thmname{#1}\ \thmnumber{#2}\thmnote{（#3）}}
+\theoremstyle{cnplain}\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\theoremstyle{cndefinition}\newtheorem{definition}{定义}[section]
+\newtheorem{exercise}{练习}[section]
+\renewcommand{\proofname}{证明}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{%
+  \par\pushQED{\qed}\normalfont\topsep6\p@\@plus6\p@\relax
+  \trivlist\item[\hskip\labelsep\bfseries #1：]\ignorespaces
+}{\popQED\endtrivlist\@endpefalse}
+\makeatother
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}开放数学问题三十讲}
+\fancyhead[R]{\footnotesize\color{slate}\nouppercase{\rightmark}}
+\fancyfoot[C]{\footnotesize\color{slate}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{soft}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\topicintro}[2]{}
+\newcommand{\auditmap}[4]{%
+  \begin{tcolorbox}[auditstyle]
+  \noindent{\bfseries\color{navy}研究主张}\quad #2\par\smallskip
+  \noindent{\bfseries\color{navy}本讲已证}\quad #3\par\smallskip
+  \noindent{\bfseries\color{navy}形式化资料}\quad #4
+  \end{tcolorbox}}
+\newcommand{\studyguide}[3]{\par\noindent{\footnotesize\color{slate}阅读层次：#1；预备知识：#2。}\par\smallskip}
+\newcommand{\sourceline}{}
+% 统一水印：浅灰、仿斜体、顺时针视觉上扬 45 度、以物理页面中心对齐。
+% 采用 BG 而非 FG，不遮盖公式、图形和正文；以浅灰色印刷替代可能不兼容的透明图形状态。
+\newCJKfontfamily\watermarkitalic[FakeSlant=0.20]{Noto Serif CJK SC}
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[inner sep=0pt,rotate=45,text=slate!14!white]
+      at (current page.center)
+      {{\watermarkitalic\fontsize{38}{46}\selectfont 三千弱水杂谈}};
+  \end{tikzpicture}%
+}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{45mm}
+\begin{center}
+{\fontsize{29}{41}\selectfont\bfseries 开放数学问题三十讲\par}
+\vspace{12mm}
+{\Large 研究命题与初等证明\par}
+\vspace{17mm}
+{\color{teal!65!white}\rule{84mm}{0.65pt}}\par
+\vspace{17mm}
+{\normalsize 数学研读本\par}
+\vfill
+{\small 三千弱水杂谈\par}
+\vspace{4mm}
+{\small 2026 年 10 月\par}
+\end{center}
+\clearpage
+\thispagestyle{empty}
+\vspace*{17mm}
+{\sffamily\LARGE\bfseries\color{navy}编者说明}\par
+\vspace{8mm}
+本书面向本科生及数学爱好者，采用数学讲义的体例介绍三十项研究问题，并给出能够独立验证的基础定理与证明。它不是三十篇研究论文的逐字翻译。全书依研究意义和知识背景分为三部分；每讲尽量遵循定义、命题、证明、例证的逻辑顺序。读者既能看到研究命题的精确定义，也能清楚知道哪些结论已由本书严格证明，哪些仍只属于原论文的研究主张。
+\begin{notebox}
+\textbf{关于可信程度。}\quad 官方仓库记载 722 篇手稿、372 个结果族，且明确说明结果处于不同验证阶段，并非全部有 Lean 形式化证明。本书中的“研究问题”描述的是官方预印本提出的主张；\textbf{只有明确给出证明的本科级定理，才视为本讲义已经独立论证的结论。}研究级主定理的独立语义审核与本地 Lean 编译不属于本书已完成的证明范围。
+\end{notebox}
+
+
+
+
+\textbf{推荐阅读方法。} 第一部分了解重大问题及其证明困难；第二部分随题练习计算与估计；第三部分沿图论和组合学的证明链开展专题研读。每讲固定列出研究主张、本讲已证与形式化登记三栏，并提示阅读难度。\emph{论文题名、形式化文件存在与数学命题正确，是三个不同层次的事实。}
+\par\medskip\noindent{\large\bfseries\color{navy}统一证据标记}\par\smallskip
+\begin{tabular}{@{}p{24mm}p{112mm}@{}}\toprule
+\textbf{层级}&\textbf{含义}\\\midrule
+E0 & 已确认题名或目录存在；不意味着证明无误。\\
+E1 & 已精确核对论文主定理的对象、量词与条件。\\
+E2 & 已核对对应 Lean 声明及其关键依赖。\\
+E3 & 在固定环境中独立编译，并检查公理和证明空洞。\\
+E4 & 完成数学语义层面的独立审读，并比对论文与形式化命题。\\
+\bottomrule
+\end{tabular}
+\par\smallskip\emph{本书不把整套 30 题统一宣称达到 E3/E4，也不以辅助引理的 Lean 证明自动替代研究级原命题。}
+
+
+
+
+\clearpage
+\section*{术语与符号约定}
+\phantomsection\addcontentsline{toc}{section}{术语与符号约定}
+本书首次出现的中文名词尽量附英文名称或标准数学记号，随后统一使用表中名称；同一学术对象不因原始手稿的用语差异而改变称谓。数值不等式中的常数、量词、定义域与取等条件，以各章节的正式命题为准。
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{@{}p{40mm}p{105mm}@{}}\toprule
+\textbf{统一术语}&\textbf{本书采用的定义或说明}\\\midrule
+无理性指数&记作 $\mu(\alpha)$；表示无穷多个有理逼近所能达到的指数上确界。\\
+无平方因子数&不含任何大于 $1$ 的平方因子的正整数，等价于不被任何素数的平方整除。\\
+无零点区域&解析函数在指定区域内没有零点；与其极点性质须分开陈述。\\
+二次扭曲&对椭圆曲线作乘法型扭曲；是否在有理数域同构须视扭曲参数而定。\\
+有向图&本书讨论第二邻域猜想时，默认指不含自环及反向双边的有限有向简单图；在一般图论讨论中另行说明。\\
+第二邻域&第二出邻域记作 $N^{++}(v)$，由从 $v$ 出发距离恰为 $2$ 的顶点组成。\\
+团与独立集&团：其中任意两个不同顶点均相邻；独立集：其中任意两个不同顶点均不相邻。\\
+交叉数&记作 $\operatorname{cr}(G)$，指适当平面画法中边交叉次数的最小值。\\
+循环阿达马矩阵&由循环移位生成、元素为 $\pm1$ 且满足 $HH^{\mathsf T}=nI$ 的矩阵。\\
+高斯整数&形如 $a+bi$（$a,b\in\mathbb Z$）的复整数。\\
+平移铺砌&形状的平移副本覆盖空间且内部两两不交。\\
+装箱问题&物品不可拆分，要求以容量受限的箱子最小化使用箱数。\\
+形式化主定理&在 Lean 中被指定为论文研究结果的定理声明；其语义正确性需要独立核对。\\
+验证范围&区分论文主张、源码已登记结果、本地编译、数学语义复核四个层次。\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section*{常用数学符号总表}
+\phantomsection\addcontentsline{toc}{section}{常用数学符号总表}
+\begin{center}\small\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}p{40mm}p{110mm}@{}}\toprule
+\textbf{记号}&\textbf{含义及使用约定}\\\midrule
+$\mu(\alpha)$ & 实数 $\alpha$ 的无理性指数；需规定“无穷多个有理数逼近”的量词。\\
+$P^+(n)$ & 正整数 $n\ge2$ 的最大素因子；$P^+(1)$ 不作默认定义。\\
+$N^+(v),\ N^{++}(v)$ & 有向图的第一出邻域和第二出邻域；后者只含距离恰为 $2$ 的顶点。\\
+$\operatorname{cr}(G)$ & 图 $G$ 的交叉数。\\
+$\varphi(n)$ & 欧拉函数；全书用 $\varphi$，不将普通 $\phi$ 混作该函数。\\
+$\Lambda(n)$ & 冯·曼戈尔特函数。\\
+$\lambda(n)$ & 刘维尔函数；不得与各节作为局部参数的 $\lambda$ 混同。\\
+$v_p(n)$ & 素数 $p$ 对非零有理数 $n$ 的 $p$ 进赋值，$v_p(0)=+\infty$。\\
+$\mathbb Q_p$ & $p$ 进数域。\\
+$\operatorname{rad}(n)$ & 整数 $n\ne0$ 的互异素因子之积。\\
+$\mathbf 1_D(x)$ & 集合 $D$ 的示性函数，属于 $D$ 时为 $1$，否则为 $0$。\\
+$\operatorname{MAXCUT}(G)$ & 图 $G$ 的最大割边数。\\
+$\gcd(a,b)$ & $a,b$ 的最大公因数。\\
+$\lceil x\rceil,\ \lfloor x\rfloor$ & 分别表示上取整与下取整，不混用普通方括号。\\
+$O(\cdot),\ o(\cdot)$ & 渐近记号；注意常数所依赖的参数。\\
+\bottomrule\end{tabular}
+\end{center}
+\begin{readingnote}同一字母在不同章节可作为局部变量使用，但在每个定理中必须重新写明定义域及量词。尤其要区别“存在无穷多个解”“具有正密度”以及“带统一常数的上界”三类不同结论。\end{readingnote}
+
+\clearpage
+\setcounter{tocdepth}{1}\tableofcontents
+\clearpage
+
+\clearpage
+\part{研究价值最高的十项成果}
+
+
+\Needspace{8\baselineskip}
+\section{准黎曼猜想与统一无零点半平面}\label{sec:topic1}
+\topicintro{从一个已知无零点区域出发，理解研究级“向临界带推进”究竟困难在哪里。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{1}{黎曼 $\zeta$ 函数及指定 $L$ 函数族的更大无零点区域；具体范围取决于稿件版本。}{ $\Re(s)>1$ 非零性、边界 $\Re(s)=1$ 非零性及对数导数恒等式。}{E0；已核对官方 003 号范围说明，但未逐一检查 Lean 声明及依赖，故不标 E2/E3。}
+\studyguide{需复分析与解析数论}{复变函数、级数与欧拉乘积}{经典无零性证明不能替代更宽的无零点半平面}
+
+\subsection{研究背景}
+官方题为《The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane》的预印本讨论零点排除区域的改进；具体边界、对象与假设须按原始定理逐项核查。究竟针对哪些函数族、是否有附加假设，必须以论文的精确定理为准；这不等同于证明经典黎曼猜想。
+\subsection{基础知识}
+对 $\Re(s)>1$，欧拉乘积给出 $\zeta(s)=\prod_p(1-p^{-s})^{-1}$。绝对收敛保证每个因子非零且乘积非零；这是能完整理解的基础区域，无须声称已证明 $7/8$ 界。
+\subsection{基本定理：欧拉乘积在 $\Re(s)>1$ 的非零性}
+\begin{tcolorbox}[keytheorem]
+\begin{theorem}\label{thm:idx1}对任意复数 $s$，如果 $\Re(s)>1$，则 $\zeta(s)=\sum_{n\ge1}n^{-s}$ 绝对收敛并且不为零。\end{theorem}
+\end{tcolorbox}
+\begin{proof}令 $\sigma=\Re(s)>1$，有 $\sum_{n\ge1}|n^{-s}|=\sum n^{-\sigma}<\infty$。唯一分解定理允许把绝对收敛的级数重排为欧拉乘积
+\[\zeta(s)=\prod_{p\text{ 为素数}}(1-p^{-s})^{-1}.\]
+因 $\sum_p p^{-\sigma}<\infty$，可选择 $P_0$，使每个 $p>P_0$ 均满足 $|p^{-s}|=p^{-\sigma}\le\tfrac12$。由 $|\log(1-z)|\le2|z|$（$|z|\le\tfrac12$），尾部级数 $\sum_{p>P_0}\log(1-p^{-s})$ 绝对收敛。前面有限个因子 $1-p^{-s}$ 皆不为零，因此总乘积是一个非零有限乘积与非零指数之积，从而 $\zeta(s)\ne0$。\end{proof}
+\begin{cautionbox}这里的区域是 $\Re(s)>1$，不能把本证明移植到 $7/8<\Re(s)\le1$。准黎曼预印本主张的是更深的零点区域结果。\end{cautionbox}
+\subsection{研究论文需要额外解决什么？}
+在 $\Re(s)\le1$ 内，上述级数不再绝对收敛，欧拉乘积的逐项对数求和也不能直接使用。真正的证明必须处理解析延拓后的函数、零点与非平凡估计；“写出相同乘积”不等于得到相同结论。
+
+
+
+\subsection{预印本版本与无零点区域的对照}
+\begin{center}
+\small\renewcommand{\arraystretch}{1.32}
+\begin{tabularx}{\linewidth}{@{}p{24mm}p{28mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+\textbf{日期}&\textbf{无零点区域}&\textbf{研究对象与极点约定}&\textbf{形式化对应}\\\midrule
+2026-09-30&$\Re(s)>7/8$&$\zeta$ 函数、狄利克雷 $L$ 函数及指定的赫克 $L$ 函数；极点另行说明。&官方 003 号说明列有相应声明；本书未独立构建。\\
+2026-10-05&$\Re(s)>11/12$&另一份预印本的主要表述，须按原文区分函数族。&不得未经证明便与上一版本的 Lean 声明视为同一定理。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+在函数族与极点约定相同的前提下，$7/8<11/12$，因而 $\Re(s)>7/8$ 是\emph{更大的}无零点半平面。两份研究材料并不等同于经典黎曼猜想 $\Re(s)>1/2$。
+
+\subsection{研究结论的量词与形式化范围}
+需要首先澄清“有一块无零点区域”与“对一族 $L$ 函数统一成立”之间的差别。公开的形式化范围说明将同一个界 $\Re(s)>7/8$ 分别用于黎曼 $\zeta$ 函数、\emph{所有模数与所有狄利克雷特征}所对应的 $L$ 函数，及指定二次虚域上的有限阶 Hecke $L$ 函数\cite{oaextra1}。对主特征产生的 $s=1$ 极点须单独排除；零点与极点是完全不同的解析概念。
+\begin{readingnote}
+\textbf{怎样比较版本。}在实数轴上 $7/8<11/12<1$，因而无零点半平面 $\{\Re(s)>7/8\}$ \emph{包含} $\{\Re(s)>11/12\}$。在相同函数和相同极点约定下，前一个数值结论更强；但跨不同函数族比较结论前，还必须检查量词对象，不能只比较两个分数。
+\end{readingnote}
+
+
+\subsection{进一步推导：为什么素数的对数权重会自然出现}
+\begin{theorem}[对数导数的狄利克雷级数]\label{thm:idx2}
+记 $\Lambda(n)$ 为冯·曼戈尔特函数：当 $n=p^k$（$p$ 为素数，$k\ge1$）时取 $\log p$，其余正整数处取零。对 $\Re(s)>1$，有绝对收敛的恒等式
+\[
+-\frac{\zeta'(s)}{\zeta(s)}=\sum_{n=1}^{\infty}\frac{\Lambda(n)}{n^s}.
+\]
+\end{theorem}
+\begin{proof}
+令 $\sigma=\Re(s)>1$。因欧拉乘积的各因子不为零，且 $\sum_p p^{-\sigma}$ 收敛，可以在紧致子集上一致地对各因子取对数并求导：
+\[
+\log\zeta(s)=-\sum_p\log(1-p^{-s})
+=\sum_p\sum_{k\ge1}\frac{p^{-ks}}{k}.
+\]
+为保证逐项求导合法，注意其导数级数的绝对值总和满足
+\[
+\sum_p\sum_{k\ge1}(\log p)p^{-k\sigma}
+=\sum_{n\ge1}\Lambda(n)n^{-\sigma}
+\le\sum_{n\ge1}(\log n)n^{-\sigma}<\infty.
+\]
+因此在 $\sigma>1$ 内可逐项求导，得到 $\zeta'(s)/\zeta(s)=-\sum_{p,k}(\log p)p^{-ks}$。按照素数幂重新合并级数，即为所求。\end{proof}
+\begin{readingnote}该恒等式把解析对象 $\zeta'(s)/\zeta(s)$ 与素数幂的计数权重相连；但公式只在 $\Re(s)>1$ 通过绝对收敛直接建立，不能据此跳过解析延拓而宣称更左侧的无零点区域。\end{readingnote}
+
+\subsection{进一步定理：临界边界上没有零}
+\begin{theorem}\label{thm:idx3}
+对任何 $t\in\mathbb R\setminus\{0\}$，$\zeta(1+it)\ne0$。
+\end{theorem}
+\begin{proof}
+这需要先使用 $\zeta$ 在 $s=1$ 处具有简单极点、在其余 $\Re(s)\ge1$ 的点全纯这一经典解析延拓性质。对 $\sigma>1$，由欧拉乘积展开和
+\[
+3+4\cos\theta+\cos(2\theta)=2(1+\cos\theta)^2\ge0
+\]
+在 $\Re(s)>1$ 的欧拉乘积中，令 $r=p^{-\sigma}$、$\theta=t\log p$。使用 $-\log|1-re^{i\theta}|=\sum_{k\ge1}r^k\cos(k\theta)/k$，将 $\zeta(\sigma)^3|\zeta(\sigma+it)|^4|\zeta(\sigma+2it)|$ 取对数，得到各素数、各 $k$ 的求和项为 $r^k[3+4\cos(k\theta)+\cos(2k\theta)]/k\ge0$，因此可逐项求和，得到
+\[
+\zeta(\sigma)^3\,|\zeta(\sigma+it)|^4\,|\zeta(\sigma+2it)|\ge1.
+\]
+假设 $\zeta(1+it)=0$。全纯性意味着 $|\zeta(\sigma+it)|=O(\sigma-1)$；而 $\zeta(\sigma)=O((\sigma-1)^{-1})$，以及由于 $2t\ne0$ 有 $\zeta(\sigma+2it)=O(1)$。当 $\sigma\downarrow1$ 时左边为 $O(\sigma-1)\to0$，矛盾。
+\end{proof}
+
+\noindent\textbf{官方核验入口：}\href{https://github.com/openai/math/blob/main/lean/docs/003.md}{形式化范围说明 003}\,\cite{oaextra1}；\href{https://github.com/openai/math/blob/main/preprints/The-Quasi-Riemann-Hypothesis-October-5-2026/paper2.pdf}{10 月 5 日另一论文}\,\cite{oaextra2}。
+
+\sourceline
+
+\Needspace{8\baselineskip}
+
+
+
+
+
+\section{希尔伯特第十问题在有理数域上的不可判定性}\label{sec:topic2}
+\topicintro{一个方程求不出根，和“不存在统一算法”是完全不同的层次。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{2}{有理数域上多元丢番图方程是否存在统一判定算法。}{平方和合并、无理根实例及有理解半可判定过程。}{E0；原论文与 Lean 语义覆盖尚未逐条核定。}
+\studyguide{本科高年级}{初等数论、可计算性概念}{寻找单个有理根不同于判定全部输入}
+
+\subsection{研究背景}
+给定整数系数多元多项式 $F$，是否存在统一算法决定方程 $F(x_1,\ldots,x_n)=0$ 在有理数中有解？官方相关预印本宣称答案为否；是否实现了整个问题的无条件形式化覆盖，须另行核验。
+\subsection{基础知识}
+从最简单的例子开始：$x^2-2=0$ 在实数域有解，在有理数域无解。设 $x=m/n$ 为最简分数，则 $m^2=2n^2$ 导致分子分母均为偶数，矛盾。
+\subsection{为何算法问题和求具体方程的根不同}
+某一个方程能否求解，与是否存在\emph{统一算法}处理所有整数系数多项式，是两件事。
+例如 $x^2-2=0$ 在 $\mathbb Q$ 中无解的证明只处理一个实例；即使积累任意多个这样的例子，也不能据此证明任何统一算法不存在。
+\subsection{可完整证明的必要事实}
+若 $m,n$ 是互素整数且 $n\ne0$，并有 $m^2=2n^2$，则 $2\mid m$；写作 $m=2c$ 后得 $n^2=2c^2$，故 $2\mid n$，矛盾。
+这说明“在实数中有解”并不能代替“在有理数中有解”，是进入丢番图判定问题的第一道门槛。
+
+\begin{exercise}讨论整数域、有理数域和实数域上的可解性为何不同。\end{exercise}
+
+
+\subsection{不可判定性的逻辑形式}
+“给出一个算法”意味着：存在一台统一的图灵机，对\emph{所有}整数系数多元多项式，在有限步内输出有理数解是否存在。对固定 $F$ 的穷举搜索只可能找到解；当不存在解时，它可能永远运行而不能停止。于是“解的可枚举性”和“有无统一判定过程”必须区别。
+\begin{theorem}\label{thm:idx4}方程 $x^2=2$ 在实数域有解，在有理数域无解。\end{theorem}
+\begin{proof}实数解为 $\pm\sqrt2$。若存在最简整数比 $a/b$ 满足 $a^2=2b^2$，则 $a$ 为偶数。写 $a=2c$ 可知 $b^2=2c^2$，故 $b$ 也为偶数，和最简矛盾。\end{proof}
+\begin{cautionbox}单个方程的无解证明，不能代替有理数域希尔伯特第十问题的不可判定性证明。对相关预印本的断言与归约条件，仍需核对全文。\end{cautionbox}
+
+
+
+\subsection{方程组与单方程的归约}
+\begin{theorem}[同时满足多个方程可合并为一个方程]\label{thm:idx5}
+设 $F_1,\ldots,F_r\in\mathbb Z[x_1,\ldots,x_n]$。在有理数域上，方程组 $F_1=\cdots=F_r=0$ 有解，当且仅当单个多项式方程
+\[
+F_1(x)^2+\cdots+F_r(x)^2=0
+\]
+有有理数解。
+\end{theorem}
+\begin{proof}若方程组有解，则平方和显然为零。反之，有理数作为实数，其平方均非负；有限个平方和为零迫使每个平方为零，故所有 $F_i=0$。\end{proof}
+
+
+
+
+\subsection{一元有理根的可判定性}
+\begin{theorem}[整数系数一元多项式的有理根判定]\label{thm:idx6}
+设 $f(X)=a_dX^d+\cdots+a_0\in\mathbb Z[X]$ 为非零多项式，$d\ge1$。存在有限步算法，判断 $f$ 是否有有理根。当 $a_0a_d\ne0$ 时，任一既约有理根 $m/n$（$n>0$）满足 $m\mid a_0$ 及 $n\mid a_d$。
+\end{theorem}
+\begin{proof}
+将 $f(m/n)=0$ 乘以 $n^d$，得到
+\[
+a_dm^d+a_{d-1}m^{d-1}n+\cdots+a_1mn^{d-1}+a_0n^d=0.
+\]
+将等式模 $m$ 考虑，得到 $m\mid a_0n^d$。由 $\gcd(m,n)=1$，有 $m\mid a_0$。同样地，模 $n$ 考虑，得到 $n\mid a_dm^d$，所以 $n\mid a_d$。因 $a_0,a_d$ 均非零，符合整除条件的 $(m,n)$ 只有有限多种，逐个代回即可判定。若 $a_0=0$，则 $0$ 已是有理根；若 $f$ 为非零常数则无根。\end{proof}
+
+\begin{exercise}用有理根定理判断 $6X^3-X^2-4X+1$ 是否有有理根，并将其在 $\mathbb Q[X]$ 中因式分解。\end{exercise}
+
+\subsection{可枚举不等于可判定}
+\begin{theorem}[有理解的可枚举性]\label{thm:idx7}
+对于给定的 $F\in\mathbb Z[x_1,\ldots,x_n]$，存在统一过程：若 $F=0$ 有有理数解，过程必在有限步内找到并输出一个解；若无解，则过程不一定停止。
+\end{theorem}
+\begin{proof}
+把全部有理数按分子、分母的绝对值之和依次排列，并去掉重复表示。于是 $\mathbb Q^n$ 也可以按 $n$ 元组中分子、分母的总高度递增枚举。依次代入 $F$ 并进行整数精确运算；一旦某个值为零便停止。每个有理数 $n$ 元组都会在有限阶段出现，因而如有解终会被发现。若无解，以上程序没有必然停止的理由。
+\end{proof}
+
+
+\sourceline
+
+\Needspace{8\baselineskip}
+
+
+\section{卡塔兰常数的无理性}\label{sec:topic3}
+\topicintro{级数非常容易写下；它究竟是不是有理数却极其难证明。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{3}{卡塔兰常数 $G$ 的无理性。}{级数、积分表示、截断余项及误差界。}{E0；已核对 005 号范围说明，其选定结论为无理性；Lean 声明未逐项复核。}
+\studyguide{本科低年级可入门}{级数、积分与误差估计}{可表示与可逼近不意味着无理性}
+
+\subsection{研究背景}
+卡塔兰常数 $G=\sum_{n=0}^\infty (-1)^n/(2n+1)^2$ 是否属于 $\mathbb Q$？官方论文给出无理性的证明主张；形式化范围说明 docs/005.md 将该无理性列为选定主陈述。
+\subsection{基础知识}
+由于 $a_n=(2n+1)^{-2}$ 单调下降趋零，莱布尼茨判别法说明级数收敛；任意截断误差小于下一项。收敛并不意味着无理性。
+\subsection{交错级数的严格上下夹逼}
+写 $S_N=\sum_{n=0}^{N}(-1)^n/(2n+1)^2$，则
+\[
+ S_{2m+1}<G<S_{2m},\qquad
+ |G-S_N|\le \frac1{(2N+3)^2}.
+\]
+这是交错级数估计：后一项绝对值递减，余项与第一项符号相同且不超过它。
+例如 $S_1=1-1/9=8/9$，而 $S_2=8/9+1/25=209/225$，所以
+$8/9<G<209/225$。这既能严格计算数值范围，也展示了\emph{收敛性与无理性是不同命题}。
+
+\begin{exercise}求前四项并给出严格的上下界。\end{exercise}
+
+
+\subsection{把常数写成积分：两条独立的桥梁}
+\begin{tcolorbox}[keytheorem]
+\begin{theorem}\label{thm:idx8}令 $G=\sum_{n\ge0}(-1)^n/(2n+1)^2$，则
+\[G=\int_0^1\frac{\arctan t}{t}\,dt=\int_0^1\frac{-\log t}{1+t^2}\,dt.\]
+\end{theorem}
+\end{tcolorbox}
+\begin{proof}对 $0\le t\le1$，反正切的交错幂级数逐项积分可得到
+\[\int_0^1 \frac{\arctan t}{t}\,dt=\sum_{n=0}^\infty\frac{(-1)^n}{(2n+1)^2};\]
+可先在 $[0,r]$（$r<1$）上积分，随后用交错级数的统一余项界令 $r\uparrow1$。对第二式，在 $0<t<1$ 使用 $1/(1+t^2)=\sum_{n\ge0}(-1)^nt^{2n}$，并注意
+\[\sum_{n\ge0}\int_0^1 t^{2n}(-\log t)\,dt=\sum_{n\ge0}\frac1{(2n+1)^2}<\infty.\]
+因此可交换求和与积分，而 $\int_0^1t^{2n}(-\log t)\,dt=(2n+1)^{-2}$。\end{proof}
+\subsection{精确有理区间}
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}ccc@{}}\toprule
+截断次数 $N$&$S_N$&相对于 $G$ 的方向\\\midrule
+$0$&$1$&上界\\
+$1$&$8/9$&下界\\
+$2$&$209/225$&上界\\
+$3$&$209/225-1/49$&下界\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent 一切端点都是有理数，但它们向一个极限收敛；没有理由认为极限有理或无理。比如 $\sum_{n\ge1}2^{-n}=1$，而用不同的项也能构造极限为 $\sqrt 2$ 的有理数列。
+\subsection{把积分变为可操作的上界}
+\begin{theorem}\label{thm:idx9}
+对 $m\ge0$，令 $L_m=S_{2m+1},\ U_m=S_{2m}$。则
+\[
+0<L_m<G<U_m,\qquad U_m-L_m=\frac1{(4m+3)^2}.
+\]
+\end{theorem}
+\begin{proof}交错级数各项递减到零，偶数次截断大于极限、奇数次截断小于极限。两者仅差最后一项：$S_{2m}-S_{2m+1}=1/(4m+3)^2$。\end{proof}
+\begin{mathfocus}
+\textbf{Lean 具体覆盖范围。}官方文档 \href{https://github.com/openai/math/blob/main/lean/docs/005.md}{docs/005.md}\,\cite{oaextra3} 明说：选定的形式化陈述就是 $G$ 的\emph{无理性}；这比仅仅登记一篇题名更有意义。然而，这并不代表本讲义已经把研究级证明逐引理独立复现。
+\end{mathfocus}
+
+
+
+
+\subsection{三角代换：对数正切积分}
+\begin{theorem}[卡塔兰常数的对数正切表示]\label{thm:idx10}
+卡塔兰常数有以下收敛的反常积分表达式：
+\[
+\boxed{G=-\int_0^{\pi/4}\log(\tan t)\,dt.}
+\]
+\end{theorem}
+\begin{proof}
+由本讲已证明的积分表示 $G=\int_0^1\arctan x\,dx/x$，先在 $[\varepsilon,1]$ 上分部积分：
+\[
+\int_\varepsilon^1\frac{\arctan x}{x}\,dx
+=-\arctan(\varepsilon)\log\varepsilon
+-\int_\varepsilon^1\frac{\log x}{1+x^2}\,dx.
+\]
+由于 $0\le\arctan\varepsilon\le\varepsilon$ 且 $\varepsilon|\log\varepsilon|\to0$，边界项趋零。再令 $x=\tan t$，便有 $dx/(1+x^2)=dt$，积分上下限分别变为 $0$ 与 $\pi/4$，从而得到等式。\end{proof}
+\begin{readingnote}这种表示适合解析估计和数值计算，但同样不构成无理性证明。对数正切在 $t=0$ 虽有对数型奇性，却可积；端点不能直接以函数值代替极限。\end{readingnote}
+
+\subsection{误差不仅有界，而且有准确的积分公式}
+在实数区间 $0\le t\le1$ 上，将有限几何级数写成恒等式
+\[
+\frac{1}{1+t^2}=\sum_{n=0}^{N}(-1)^nt^{2n}
++(-1)^{N+1}\frac{t^{2N+2}}{1+t^2}.
+\]
+把它乘以 $-\log t$ 后在 $[0,1]$ 上积分，便得到如下更精细的误差公式。
+\begin{theorem}[卡塔兰常数的精确截断误差]\label{thm:idx11}
+令 $S_N=\sum_{n=0}^{N}(-1)^n/(2n+1)^2$，则对每个非负整数 $N$，
+\[
+G-S_N=(-1)^{N+1}\int_0^1\frac{t^{2N+2}(-\log t)}{1+t^2}\,\mathrm{d}t,
+\]
+并且
+\[
+0<(-1)^{N+1}(G-S_N)<\frac{1}{(2N+3)^2}.
+\]
+\end{theorem}
+\begin{proof}
+首先，由绝对可积性与几何级数展式，
+\[
+G=\int_0^1\frac{-\log t}{1+t^2}\,\mathrm{d}t,
+\qquad
+\int_0^1 t^{2n}(-\log t)\,\mathrm{d}t=\frac1{(2n+1)^2}.
+\]
+将有限几何恒等式代入第一式，左边减去前 $N+1$ 项之和，恰得所写的积分表达式。因 $t\in(0,1)$ 时积分核严格为正，余项符号是 $(-1)^{N+1}$。又因为
+\[
+0<\frac1{1+t^2}<1\quad(0<t<1),
+\]
+对积分核作严格比较，得
+\[
+0<\int_0^1\frac{t^{2N+2}(-\log t)}{1+t^2}\,\mathrm{d}t
+<\int_0^1t^{2N+2}(-\log t)\,\mathrm{d}t
+=\frac1{(2N+3)^2}.
+\]
+两式遂证。
+\end{proof}
+\begin{readingnote}
+这里得到的是\emph{数值逼近}的严格有理误差界，而不是无理性证明。即使存在每一项都为有理数、误差又收敛到零的逼近序列，也不能据此判断极限是否为有理数。关于 $G$ 的无理性，需另外审查论文和形式化主结果。
+\end{readingnote}
+
+\subsection{双重积分与交错级数为何相同}
+\begin{theorem}\label{thm:idx12}
+卡塔兰常数满足
+\[
+G=\int_0^1\int_0^1\frac{dx\,dy}{1+x^2y^2}
+=\int_0^1\frac{\arctan x}{x}\,dx.
+\]
+其中第二个被积函数在 $x=0$ 按连续延拓取值 $1$。
+\end{theorem}
+\begin{proof}
+当 $0\le x,y<1$ 时，几何级数给出
+\[
+\frac1{1+x^2y^2}=\sum_{n=0}^{\infty}(-1)^n x^{2n}y^{2n}.
+\]
+先取 $0<r<1$，在 $[0,r]^2$ 上一致收敛，可逐项积分得到
+\[
+\int_0^r\!\int_0^r\frac{dx\,dy}{1+x^2y^2}
+=\sum_{n=0}^{\infty}\frac{(-1)^n r^{4n+2}}{(2n+1)^2}.
+\]
+左端由连续性令 $r\uparrow1$；右端因 $\sum(2n+1)^{-2}<\infty$ 可用控制收敛交换极限与求和，得第一个等式。固定 $x>0$，对 $y$ 积分可得
+\[
+\int_0^1\frac{dy}{1+x^2y^2}=\frac{\arctan x}{x},
+\]
+再对 $x$ 积分即得第二个等式。
+\end{proof}
+\begin{questionbox}
+\textbf{与无理性的距离。}积分表示和任意精度的有理数上下界都不能\emph{单独}推出无理性。原因是有理数在实数中稠密：一个很窄的有理区间仍含有无穷多个有理数。真正的无理性证明必须额外制造分母上的整数性条件，并得出严格矛盾。
+\end{questionbox}
+
+\sourceline
+
+\Needspace{8\baselineskip}
+
+
+\section{圆周率的无理性指数等于 2}\label{sec:topic4}
+\topicintro{从初等有理逼近走到无理性指数上界，困难的一半恰好隐藏在反方向。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{4}{证明圆周率的无理性指数 $\mu(\pi)=2$。}{二次无理数及刘维尔数的有理逼近性质。}{E0；已核对 017 号范围说明；其所选主结论不含 Flint--Hills 推论。}
+\studyguide{本科高年级}{连分数、丢番图逼近}{无理性指数的下界和上界须分开证明}
+
+\subsection{研究背景}
+定义 $\mu(\alpha)$ 为有无穷多有理数 $p/q$ 满足 $0<|\alpha-p/q|<q^{-\nu}$ 的指数 $\nu$ 的上确界。论文主张 $\mu(\pi)=2$。
+\subsection{基础知识}
+狄利克雷逼近定理可推出无理数 $\alpha$ 满足 $\mu(\alpha)\ge2$；研究级困难在于证明对 $\pi$ 不会大于 $2$。论文与 Lean 对应的精确定理仍须逐项核验。
+\subsection{抽屉原理怎样给出指数的下界}
+\begin{tcolorbox}[keytheorem]
+\begin{theorem}[狄利克雷逼近的初等版本]\label{thm:idx13}若 $\alpha\notin\mathbb Q$，则存在无穷多个不同的有理数 $p/q$（$q\ge1$）满足
+\[0<\left|\alpha-\frac pq\right|<\frac1{q^2}.\]
+\end{theorem}
+\end{tcolorbox}
+\begin{proof}任取 $N\ge1$，将 $0,\{\alpha\},\ldots,\{N\alpha\}$ 的 $N+1$ 个小数部分投入 $[0,1)$ 中 $N$ 个等长小区间。抽屉原理给出 $1\le q\le N$ 和整数 $p$，使 $0<|q\alpha-p|<1/N$。于是
+\[\left|\alpha-\frac pq\right|<\frac1{Nq}\le\frac1{q^2}.\]
+当 $N\to\infty$，这些分数不可能只出现有限种（因为对于任意有限个互异的有理数 $r_1,\ldots,r_k$，有 $\min_j|\alpha-r_j|>0$），故无穷多。\end{proof}
+\subsection{对二次无理数还能证明反方向}
+\begin{theorem}\label{thm:idx14}若 $d>1$ 是非平方正整数，则 $\mu(\sqrt d)=2$。\end{theorem}
+\begin{proof}下界由上一定理得到。对任意整数 $p,q$（$q\ge1$），非零整数 $p^2-dq^2$ 的绝对值至少为 1，故
+\[\left|\frac pq-\sqrt d\right|=\frac{|p^2-dq^2|}{q^2|p/q+\sqrt d|}\ge \frac1{q^2(|p/q|+\sqrt d)}.\]
+只考虑足够接近 $\sqrt d$ 的分数（否则更强的不等式显然成立），有 $|p/q|\le\sqrt d+1$，遂得下界 $c_d/q^2$。因而任何 $\varepsilon>0$，不可能无穷多次满足误差 $<q^{-2-\varepsilon}$；结合下界得 $\mu(\sqrt d)=2$。\end{proof}
+\begin{cautionbox}将 $\sqrt d$ 直接替换成 $\pi$ 不可行：上面关键地使用了 $p^2-dq^2$ 是\emph{非零整数}。论文关于 $\pi$ 的结论仍需审查其独立证明。\end{cautionbox}
+
+
+
+\subsection{无理性指数与最终分母阈值：量词的严格对照}
+设 $\alpha$ 为无理实数，令 $\mu(\alpha)$ 为其无理性指数。这里的有理数分母始终取正数，并按约分后分母计量。
+\begin{mathfocus}
+\textbf{判别原则。}以下两个陈述等价：
+\begin{enumerate}[label=(\arabic*),itemsep=2pt]
+\item $\mu(\alpha)\le2$；
+\item 对每个 $\nu>2$，存在整数 $Q(\nu)\ge2$，使得所有整数 $p$ 和 $q\ge Q(\nu)$ 都满足
+\[
+\left|\alpha-\frac pq\right|\ge q^{-\nu}.
+\]
+\end{enumerate}
+\textbf{证明。}若第二条不成立，则存在 $\nu>2$，使任意大的整数 $q$ 均对应某个整数 $p$，满足 $|\alpha-p/q|<q^{-\nu}$。将这些分数约分以后，分母仍必须无界：否则仅有有限个候选有理数处于 $\alpha$ 附近，不能趋近 $\alpha$。于是存在无穷多个不同有理数满足上述不等式。对任意 $2<\nu'<\nu$，约分只使分母缩小；从 $q^{-\nu}\le q'^{-\nu}$ 以及足够大的 $q'$ 可推出满足指数 $\nu'$ 的无穷多次逼近，故 $\mu(\alpha)>2$，矛盾。
+
+反过来，若 $\mu(\alpha)>2$，取 $2<\nu'<\mu(\alpha)$，则有无穷多个既约分数 $p/q$ 满足 $0<|\alpha-p/q|<q^{-\nu'}$；这些分数的分母无界，直接违反第二条对 $\nu'$ 的断言。证毕。
+\end{mathfocus}
+要得到 $\mu(\alpha)=2$，还须与狄利克雷逼近给出的下界 $\mu(\alpha)\ge2$ 合并。\emph{这一逻辑等价不能取代针对圆周率建立最终误差下界的研究级证明。}
+
+
+
+\subsection{三个常被混淆的逼近陈述}
+\begin{readingnote}
+\readstep{弱结论}$\pi$ 无理：不存在 $p/q=\pi$。
+\readstep{定量下界}对所有 $\nu>2$，存在 $Q(\nu)$，当 $q\ge Q(\nu)$ 时，对每个整数 $p$ 有 $|\pi-p/q|\ge q^{-\nu}$。
+\readstep{更强的有界型}存在同一个 $c>0$，对所有 $p,q$ 都有 $|\pi-p/q|\ge c/q^2$。\emph{第二条不能自动推出第三条。}
+\end{readingnote}
+\subsection{用一个极端反例看清量词}
+\begin{theorem}[刘维尔常数的无理性指数为无穷]\label{thm:idx15}
+令 $L=\sum_{k=1}^{\infty}10^{-k!}$。对任意给定的 $A>0$，有无穷多个不同有理数 $p/q$ 满足 $0<|L-p/q|<q^{-A}$。
+\end{theorem}
+\begin{proof}
+取 $k$ 项截断 $p_k/q_k=\sum_{j=1}^k10^{-j!}$，其中 $q_k=10^{k!}$。严格余项满足
+\[
+0<L-\frac{p_k}{q_k}=\sum_{j>k}10^{-j!}<2\cdot10^{-(k+1)!}=2q_k^{-(k+1)}.
+\]
+对固定 $A$，取 $k>A$ 足够大，便有 $2q_k^{-(k+1)}<q_k^{-A}$。这些截断值互异，且均严格小于 $L$。还需说明 $L$ 不是有理数：否则设 $L=a/b$ 为最简分数，则非零差 $L-p_k/q_k$ 至少为 $1/(bq_k)$；当 $k$ 充分大时，这与上面的 $O(q_k^{-(k+1)})$ 上界矛盾。故 $L$ 无理，上述逼近确有无穷多。\end{proof}
+\begin{mathfocus}
+\textbf{Lean 陈述的范围。}官方主结果的形式化范围明确指向 $\mu(\pi)=2$ 及相应的有理逼近表述\cite{oaextra4,oaextra5}。论文的 Flint--Hills 级数收敛推论\emph{不在}所选定的形式化范围之内。
+
+形式化范围说明分别给出对任意 $\nu>2$ 的最终分母阈值 $Q(\nu)$，以及无穷多次逼近的上确界表述\cite{oaextra5}。这一声明不要求存在统一的常数 $c>0$ 使误差对所有分母都大于 $c/q^2$。
+\end{mathfocus}
+
+
+\subsection{一个整系数多项式控制所有有理近似}
+\begin{theorem}[二次无理数的统一逼近下界]\label{thm:idx16}
+设 $\alpha$ 是整系数不可约二次多项式 $f(X)=aX^2+bX+c$ 的实根。存在只依赖于 $\alpha$ 的常数 $C>0$，使得对所有 $p\in\mathbb Z$、$q\in\mathbb N_{>0}$，
+\[
+\left|\alpha-\frac pq\right|\ge\frac{C}{q^2}.
+\]
+\end{theorem}
+\begin{proof}
+因为 $f$ 在 $\mathbb Q$ 上不可约，所以 $f(p/q)\ne0$；且
+\[
+q^2f(p/q)=ap^2+bpq+cq^2\in\mathbb Z\setminus\{0\},
+\]
+因此 $|f(p/q)|\ge q^{-2}$。如 $|p/q-\alpha|\le1$，由拉格朗日中值定理，并令
+\[
+M=\max_{|x-\alpha|\le1}|f'(x)|>0,
+\]
+得到 $|f(p/q)|\le M|p/q-\alpha|$，故下界为 $1/(Mq^2)$。如 $|p/q-\alpha|>1$，取 $C\le1$ 即可。最终令 $C=\min\{1,1/M\}$。
+\end{proof}
+结合狄利克雷逼近定理，我们由此得到二次无理数的指数恰为 $2$。但是 $\pi$ 不满足任何非零整系数代数多项式方程，以上“清除分母后得到非零整数”的核心步骤不能移用于 $\pi$。
+\begin{exercise}
+仿照证明，尝试对 $\sqrt 3$ 给出一个具体的 $C$。比较这一常数下界与 $\sqrt 3$ 连分数收敛分数的误差。
+\end{exercise}
+
+\sourceline
+
+\Needspace{8\baselineskip}
+
+
+\section{BSD 公式的低 Selmer 余秩情形}\label{sec:topic5}
+\topicintro{代数曲线上的点和解析函数的零点，如何描述同一个算术对象？}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{5}{低 Selmer 余秩下的精确 BSD 公式。}{椭圆曲线群律、二阶挠点判据与计算例子。}{E0；未核实研究主定理的全部假设及 Lean 等价性。}
+\studyguide{需椭圆曲线背景}{代数曲线、有限生成阿贝尔群}{会计算点加法远不等于证明BSD公式}
+
+\subsection{研究背景}
+伯奇--斯温纳顿-戴尔猜想把椭圆曲线有理点的秩与其 $L$ 函数在 $s=1$ 的零点的重数联系起来。所涉手稿的结论带有 Selmer 余秩零或一等范围限制，须核对每份论文的准确假设。
+\subsection{基础知识}
+学习入口：椭圆曲线常写成 $y^2=x^3+ax+b$，非奇异条件为 $4a^3+27b^2\ne0$；它的有理点可定义特殊加法。
+\begin{exercise}判断曲线 $y^2=x^3-x$ 是否非奇异，并列出几个有理点。\end{exercise}
+
+
+\subsection{从割线法理解曲线加法}
+设 $E:y^2=x^3+ax+b$，且 $4a^3+27b^2\ne0$。一条不过特殊切点的直线与曲线相交于三个点（计重数）；取第三交点关于 $x$ 轴的对称点，可定义前两点之“和”。例如 $E:y^2=x^3-x$ 上的 $(0,0),(1,0),(-1,0)$ 都是有理点。
+\begin{theorem}\label{thm:idx17}若 $4a^3+27b^2\ne0$，仿射曲线 $y^2=x^3+ax+b$ 没有奇点。\end{theorem}
+\begin{proof}把曲线写成 $F(x,y)=y^2-x^3-ax-b=0$。奇点满足 $F=F_x=F_y=0$，即 $y=0$、$3x^2+a=0$、$x^3+ax+b=0$。这意味着三次多项式 $x^3+ax+b$ 与导数有公共根，其判别式 $-4a^3-27b^2$ 为零，矛盾。\end{proof}
+\begin{cautionbox}非奇异性只是椭圆曲线理论的入口。BSD 将有理点的群论秩、$L$ 函数零点重数和若干算术因子联系起来，远远超出这条初等定理。\end{cautionbox}
+
+
+
+\subsection{一个可完整计算的入门实例}
+对 $E:y^2=x^3-x$，点 $(0,0),(1,0),(-1,0)$ 都在曲线上，且各点的 $y$ 坐标均为零。椭圆曲线加法的取负操作是 $(x,y)\mapsto(x,-y)$，所以这三个点都等于自己的负元，在椭圆曲线群中都是二阶元素。连同无穷远点 $O$，它们形成一个四元子群。
+\begin{readingnote}由列出三个二阶点，\emph{不能}推断曲线的全部有理点、Mordell--Weil 秩，或 $L$ 函数在 $s=1$ 的零点的重数。BSD 讨论的正是这些更深性质之间的联系。\end{readingnote}
+
+
+\subsection{计算椭圆曲线上的倍点}
+取曲线 $E:y^2=x^3-x+1$，判别式 $-16(4(-1)^3+27)= -16\cdot23\ne0$，因此曲线非奇异。点 $P=(0,1)$ 在曲线上。设切线斜率为 $\lambda$，隐函数求导给出
+\[
+2y\frac{dy}{dx}=3x^2-1,
+\qquad \lambda=\frac{3\cdot0^2-1}{2\cdot1}=-\frac12.
+\]
+由弦切法的倍点公式，
+\[
+x(2P)=\lambda^2-2x(P)=\frac14,
+\quad y(2P)=\lambda\bigl(x(P)-x(2P)\bigr)-y(P)=-\frac78.
+\]
+检验 $(-7/8)^2=49/64$，而 $(1/4)^3-1/4+1=49/64$，故 $2P=(1/4,-7/8)$ 确实位于 $E$ 上。\par
+这项计算解释椭圆曲线有理点何以能组织成群，却不涉及 $L(E,s)$ 在 $s=1$ 处零点的重数或 Tate--Shafarevich 群的有限性。这些才是 BSD 相关定理的真正深处。
+
+
+
+\subsection{从几何切线推导一般有理点加法公式}
+\begin{theorem}[不同横坐标两点的弦切法]\label{thm:idx18}
+设 $E:y^2=x^3+Ax+B$ 是特征不为 $2,3$ 的域上的非奇异椭圆曲线。若 $P=(x_1,y_1)$、$Q=(x_2,y_2)$ 在 $E$ 上，且 $x_1\ne x_2$，则令
+\[
+\lambda=\frac{y_2-y_1}{x_2-x_1},\qquad
+x_3=\lambda^2-x_1-x_2,
+\]
+并定义 $y_3=\lambda(x_1-x_3)-y_1$，得到的 $(x_3,y_3)$ 也在 $E$ 上，且是按弦切法定义的 $P+Q$。
+\end{theorem}
+\begin{proof}
+连接 $P,Q$ 的直线为 $y=\lambda(x-x_1)+y_1=\lambda x+\nu$，其中 $\nu=y_1-\lambda x_1$。将它代入 $y^2=x^3+Ax+B$，得到
+\[
+x^3-\lambda^2x^2+(A-2\lambda\nu)x+(B-\nu^2)=0.
+\]
+前两个交点的横坐标 $x_1,x_2$ 是根。设第三个交点横坐标为 $x_3$，由韦达定理，$x_1+x_2+x_3=\lambda^2$。第三交点的纵坐标为 $\lambda x_3+\nu$。按椭圆曲线的群法则将该点关于 $x$ 轴反射，所得到的纵坐标正是 $-\lambda x_3-\nu=\lambda(x_1-x_3)-y_1$。由反射不改变 $y^2$，故 $(x_3,y_3)$ 仍满足曲线方程。
+\end{proof}
+\begin{readingnote}
+群结构是有理点算术的基础，但“会计算点加法”远不能推出代数秩与解析秩相等，也不能证明 BSD 公式中的特殊值因子。它恰好展示了进入 Selmer 群、下降法与 $L$ 函数之前所需的第一道严谨计算。
+\end{readingnote}
+\begin{exercise}在 $E:y^2=x^3-x+1$ 上计算 $P=(0,1)$ 与 $Q=(1,1)$ 的和，并直接代回曲线方程检验。\end{exercise}
+
+
+\subsection{主张的精确范围与二阶挠点判据}
+依官方成果目录\cite{oaoverview,srcbsd}，本项预印本所述适用范围为：定义于 $\mathbb Q$ 的椭圆曲线 $E$，存在素数 $q$，使其\emph{完整 $q$-幂 Selmer 群的余秩}不超过 $1$。目录宣称在这一条件下成立完整的 BSD 首项公式，并得到 Tate--Shafarevich 群的有限性。这是\emph{有附加假设的研究主张}，不是“所有椭圆曲线的 BSD 猜想已获本书验证”。
+
+\begin{theorem}[有理二阶挠点与三次多项式的有理根]\label{thm:idx19}
+设 $E/\mathbb Q$ 由非奇异方程 $y^2=f(x)=x^3+Ax+B$ 给出，$O$ 为单位元。则
+\[
+E(\mathbb Q)[2]=\{O\}\cup\{(r,0):r\in\mathbb Q,\ f(r)=0\}.
+\]
+特别地，若 $f$ 在 $\mathbb Q$ 中有三个互异根，则 $E(\mathbb Q)[2]$ 恰有四个元素。
+\end{theorem}
+\begin{proof}
+短 Weierstrass 方程的取负映射为 $-(x,y)=(x,-y)$。若 $2P=O$，则 $P=-P$。对于仿射点 $P=(x,y)$，这等价于 $y=-y$；由于底域特征为零，必有 $y=0$。代回曲线方程得到 $f(x)=0$。反过来，每个 $(r,0)$ 都满足 $P=-P$，因而 $2P=O$。三次多项式非奇异意味着没有重根，故若它有三个有理根，连同 $O$ 共得四个二阶挠点。
+\end{proof}
+\begin{readingnote}例如 $E:y^2=x^3-x=x(x-1)(x+1)$ 的有理二阶挠点正是 $O,(0,0),(1,0),(-1,0)$。这条定理完整解决了\emph{二阶挠点的判定}，但既不决定 $E(\mathbb Q)$ 的自由部分秩，也不计算 BSD 公式的 $L$ 函数首项。\end{readingnote}
+\begin{exercise}对 $E:y^2=x^3-2$，证明其有理二阶挠点只有 $O$；再解释这为什么不能推出 $E(\mathbb Q)$ 是有限群。\end{exercise}
+
+\sourceline
+
+\Needspace{8\baselineskip}
+
+
+
+
+\section{Goldfeld 二次扭曲的解析秩密度猜想}\label{sec:topic6}
+\topicintro{在成族椭圆曲线中讨论“半数发生什么”，首先必须严格定义密度。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{6}{二次扭曲族的解析秩分布与 Goldfeld 密度。}{根数符号频率与解析秩密度的逻辑区别。}{E0；根数平均并非解析秩分布证明。}
+\studyguide{需解析数论背景}{椭圆曲线、密度与函数方程}{根数奇偶性不等于解析秩密度}
+
+\subsection{研究背景}
+固定椭圆曲线，考虑其二次扭曲族，研究解析秩零与一各占一半的密度现象。相关结论有明确曲线族和计数次序条件。
+\subsection{基础知识}
+从可理解的二次扭曲例子开始：$d y^2=x^3+ax+b$；不同 $d$ 产生有关联而未必在有理数域同构的曲线。
+\begin{exercise}写出 $d=1,2,3$ 的方程并尝试寻找有理点。\end{exercise}
+
+\subsection{补充讨论}
+对二次扭曲 $E_d$ 的“半数”断言，需要说明只对哪些无平方因子参数 $d$ 计数、按何种高度排序，并区分解析秩与 Mordell--Weil 群的代数秩。一个有限样本中的 $50\%$ 并不能证明自然密度为 $1/2$。
+
+
+\subsection{二次扭曲中的等价参数}
+\begin{theorem}\label{thm:idx20}设 $E_d$ 由 $d\,y^2=x^3+ax+b$ 给出，$d\ne0$。若 $d_1/d_2$ 是非零有理数的平方，则两条曲线 $E_{d_1},E_{d_2}$ 在有理数域上同构。\end{theorem}
+\begin{proof}设 $d_1/d_2=u^2$，$u\in\mathbb Q^\times$。映射 $(x,y)\mapsto(x,uy)$ 把 $d_1y^2=f(x)$ 变为 $d_2(uy)^2=d_1y^2=f(x)$，逆映射是 $(x,Y)\mapsto(x,Y/u)$，均由有理式给出。\end{proof}
+研究扭曲族时通常只需选取平方类代表。不过这条同构观察不说明各平方类的解析秩比例，更不能证明密度为 $1/2$。
+
+
+
+\subsection{“一半”的分母究竟是什么？}
+二次扭曲参数通常选取无平方因子整数 $d$，按 $|d|\le X$ 计数。若 $N_0(X)$ 为满足某个指定解析秩条件的参数数目，而 $N(X)$ 为满足纳入条件的无平方因子参数总数，所谓“密度为一半”是极限 $\lim_{X\to\infty}N_0(X)/N(X)=1/2$，而不是在前 $100$ 个参数中恰好出现 $50$ 次。若改变曲线族、符号或纳入条件，统计问题也会改变。
+
+
+\subsection{函数方程怎样强迫中心零点}
+设某个椭圆曲线的完备 $L$ 函数 $\Lambda(E,s)$ 在中心点附近全纯，并满足函数方程
+\[
+\Lambda(E,s)=w(E)\,\Lambda(E,2-s),\qquad w(E)\in\{1,-1\}.
+\]
+代入 $s=1$ 得 $\Lambda(E,1)=w(E)\Lambda(E,1)$。因此若 $w(E)=-1$，必有 $\Lambda(E,1)=0$。进一步令 $t=s-1$，写成 $F(t)=\Lambda(E,1+t)$，函数方程是 $F(t)=w(E)F(-t)$。若 $w(E)=-1$，则 $F$ 为奇函数，其 $t$ 的最低非零次数必为奇数；若 $w(E)=1$，则为偶函数，其零点的重数只能为偶数（如果函数不恒为零）。
+\par
+这给出了\emph{解析秩奇偶性}的一个基本来源，却远不能回答二次扭曲族中有多少曲线的秩恰好为 $0$ 或 $1$。后者还需要控制中心点附近的非消失与算术族分布。
+
+
+
+\subsection{奇偶性定理}
+\begin{theorem}[函数方程与中心零点的奇偶阶]\label{thm:idx21}
+设全纯函数 $F$ 在原点附近不恒为零，满足
+\[
+F(t)=\varepsilon F(-t),\qquad \varepsilon\in\{+1,-1\}.
+\]
+则 $\varepsilon=+1$ 时 $F$ 的零点的重数为偶数（也允许阶数为 $0$）；$\varepsilon=-1$ 时零点重数为奇数，特别有 $F(0)=0$。
+\end{theorem}
+\begin{proof}
+把 $F$ 写成收敛的泰勒展开 $F(t)=\sum_{j\ge0}c_jt^j$。函数方程给出
+\[
+\sum_{j\ge0}c_jt^j=\varepsilon\sum_{j\ge0}(-1)^jc_jt^j.
+\]
+由幂级数系数唯一性，对每个 $j$ 都有 $c_j=\varepsilon(-1)^jc_j$。若 $\varepsilon=+1$，所有奇数阶系数为零；若 $\varepsilon=-1$，所有偶数阶系数为零。因此第一个非零系数的指标具有所说的奇偶性。
+\end{proof}
+
+
+
+\subsection{从根数的平均到奇偶性密度：一个可检验的桥梁}
+官方目录\cite{oaoverview,srcgoldfeld}将研究主张写成：对\emph{每条}定义于 $\mathbb Q$ 的椭圆曲线，以带符号的无平方因子扭曲参数 $d$ 按 $|d|$ 排序，解析秩 $0$ 与 $1$ 的参数分别占密度 $1/2$；另外声称平均解析秩趋向 $1/2$。这里“解析秩恰为 $0$ 或 $1$”比仅知道根数的分布更强。
+\begin{theorem}[符号平均与两类相对频率]\label{thm:idx22}
+设 $\mathcal D_X$ 为非空有限参数集，$\varepsilon(d)\in\{+1,-1\}$，并记 $N_+(X)$、$N_-(X)$ 为两类参数数目，$N(X)=N_+(X)+N_-(X)$。那么
+\[
+\frac{N_+(X)}{N(X)}=\frac12+\frac1{2N(X)}\sum_{d\in\mathcal D_X}\varepsilon(d),\qquad
+\frac{N_-(X)}{N(X)}=\frac12-\frac1{2N(X)}\sum_{d\in\mathcal D_X}\varepsilon(d).
+\]
+因此 $N(X)^{-1}\sum_{d\in\mathcal D_X}\varepsilon(d)\to0$ 当且仅当两类符号的相对频率都趋于 $1/2$。
+\end{theorem}
+\begin{proof}
+对每个参数有 $\mathbf1_{\{\varepsilon=+1\}}=(1+\varepsilon)/2$ 与 $\mathbf1_{\{\varepsilon=-1\}}=(1-\varepsilon)/2$。在 $\mathcal D_X$ 中求和，再除以 $N(X)$，即得两式；取极限便得等价性。
+\end{proof}
+\begin{readingnote}若函数方程的根数为 $\varepsilon(E_d)$，前一节的奇偶阶定理只能推出解析秩与根数符号之间的\emph{奇偶约束}。即使两种根数各占一半，仍不能排除正根数一类含有解析秩 $2,4,\ldots$，负根数一类含有解析秩 $3,5,\ldots$。这正是 Goldfeld 型断言与简单符号均衡之间不能跨越的逻辑差距。\end{readingnote}
+
+\sourceline
+
+\Needspace{8\baselineskip}
+
+
+\section{二点 Chowla 猜想和积性函数相关}\label{sec:topic7}
+\topicintro{单个积性函数很简单，两点相关中的抵消却极难控制。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{7}{积性函数的二点相关极限。}{周期函数相关的有限平均及误差。}{E0；周期模型与非周期积性函数主结论不同。}
+\studyguide{本科高年级}{积性函数、平均值与相关}{点态现象不推出平均相关消失}
+
+\subsection{研究背景}
+令刘维尔函数 $\lambda(n)=(-1)^{\Omega(n)}$，其中 $\Omega$ 计重数统计素因子。研究其沿不同线性形式的乘积是否有渐近抵消。
+\subsection{基础知识}
+显然有 $\lambda(mn)=\lambda(m)\lambda(n)$；该性质可由 $\Omega(mn)=\Omega(m)+\Omega(n)$ 证明。主猜想研究的却是复杂的均值抵消。
+\subsection{小样本与真正的平均抵消}
+由唯一分解定理，$\Omega(mn)=\Omega(m)+\Omega(n)$，因而 $\lambda(mn)=\lambda(m)\lambda(n)$。
+不过，$\lambda(n)$ 取值 $\pm1$ 并不自动意味着
+$\sum_{n\le x}\lambda(n)\lambda(n+1)=o(x)$。
+要证明均值趋零，必须控制不同自变量之间的算术相关性；这是纯粹计算有限项无法替代的步骤。
+
+\begin{exercise}列出 $\lambda(1),\ldots,\lambda(20)$。\end{exercise}
+
+\subsection{补充讨论}
+乘性性质 $\lambda(mn)=\lambda(m)\lambda(n)$ 很容易验证；二点相关 $\frac1X\sum_{n\le X}\lambda(n)\lambda(n+1)$ 涉及 $n$ 与 $n+1$ 的耦合，不能将其分解成两个单变量均值的乘积。
+
+
+\subsection{一条初等恒等式与二点相关的真正困难}
+\begin{theorem}\label{thm:idx23}令 $\lambda(n)=(-1)^{\Omega(n)}$，其中 $\Omega(n)$ 按重数统计素因子。对任意正整数 $m,n$，有 $\lambda(mn)=\lambda(m)\lambda(n)$。\end{theorem}
+\begin{proof}唯一分解定理给出 $\Omega(mn)=\Omega(m)+\Omega(n)$，所以 $\lambda(mn)=(-1)^{\Omega(m)+\Omega(n)}=\lambda(m)\lambda(n)$。\end{proof}
+但是 $n,n+1$ 的相关均值不能据此分解，因为相邻数不是独立变量。长期抵消属于深层算术问题。
+
+
+\subsection{乘法结构无法直接解决加法平移}
+定义 $\lambda(n)=(-1)^{\Omega(n)}$，其中 $\Omega(n)$ 记录素因子个数并计重数。由唯一分解定理，
+\[
+\lambda(mn)=\lambda(m)\lambda(n),\qquad \lambda(n)^2=1.
+\]
+于是 $\lambda(n)\lambda(2n)=\lambda(2)$ 恒等于 $-1$，其平均值当然不趋于 $0$。但二点 Chowla 考察的是 $\lambda(n)\lambda(n+h)$，其中 $h\ne0$ 为固定\emph{加法}平移；$n+h$ 并不是 $n$ 乘以固定整数，完全乘法性不再将两因子合并。\par
+例如前几个相邻积的符号即有变化：
+\[
+\lambda(1)\lambda(2)=-1,\quad
+\lambda(2)\lambda(3)=1,\quad
+\lambda(3)\lambda(4)=-1.
+\]
+有限计算没有说明其长期平均行为。研究目标通常可写成
+\[
+\sum_{n\le X}\lambda(n)\lambda(n+1)=o(X),
+\]
+它声称正负相关在规模为 $X$ 的区间内发生超出任意固定比例的抵消；这是一个不能从单点取值或乘法恒等式直接推出的整体统计性质。
+
+
+
+\subsection{一个反例：平均值趋零不能推出相邻相关趋零}
+\begin{theorem}\label{thm:idx24}
+存在只取 $\pm1$ 的序列 $(a_n)_{n\ge1}$，满足
+\[
+\lim_{N\to\infty}\frac1N\sum_{n=1}^N a_n=0,
+\]
+但相邻二点相关平均却恒等于 $-1$：
+\[
+\frac1N\sum_{n=1}^N a_na_{n+1}=-1.
+\]
+\end{theorem}
+\begin{proof}
+取 $a_n=(-1)^n$。前 $N$ 项中 $+1,-1$ 的数目相差至多 $1$，所以 $|\sum_{n\le N}a_n|\le1$，除以 $N$ 得第一式。而 $a_na_{n+1}=(-1)^{2n+1}=-1$ 对每个 $n$ 恒成立，第二式遂成立。
+\end{proof}
+\begin{readingnote}
+这个例子揭示了积性函数相关问题的逻辑独立性。即使我们知道某个算术函数的一点平均发生抵消，也不能据此推出它与自己的\emph{加法平移}之间缺乏相关。真正的二点 Chowla 陈述必须控制乘积 $\lambda(n)\lambda(n+h)$ 的平均，而不是分别控制两个因子的平均。
+\end{readingnote}
+\begin{exercise}把例子改为周期为 $4$ 的序列 $1,1,-1,-1,\ldots$，计算一步与两步平移的相关平均。\end{exercise}
+
+
+\subsection{周期性与二点相关：严格的有限周期公式}
+官方成果目录\cite{oaoverview,srcchowla}声称其论文针对固定的、互不成比例的仿射形式给出刘维尔相关和的幂对数节省型上界。本讲只证明如下\emph{周期模型}，不把它作为刘维尔函数相关和的证明。
+\begin{theorem}[周期序列的平移相关极限]\label{thm:idx25}
+设 $a_n\in\{-1,+1\}$ 且周期为 $q\ge1$，固定整数 $h\ge0$。则
+\[
+\frac1N\sum_{n=1}^{N}a_na_{n+h}
+=\frac1q\sum_{r=1}^{q}a_ra_{r+h}+O\!\left(\frac qN\right).
+\]
+特别地，右端周期平均\emph{可以不为零}，即使 $q^{-1}\sum_{r=1}^{q}a_r=0$。
+\end{theorem}
+\begin{proof}
+写 $N=kq+s$，其中 $0\le s<q$。由于 $a_na_{n+h}$ 也以 $q$ 为周期，前 $kq$ 项恰好等于 $k\sum_{r=1}^{q}a_ra_{r+h}$；剩余 $s$ 项的绝对值至多 $q$。与 $\frac Nq\sum_{r=1}^{q}a_ra_{r+h}$ 相减，差的绝对值至多 $2q$。两边除以 $N$ 即得结论。
+\end{proof}
+例如 $a_n=(-1)^n$ 具有零均值，却有 $a_na_{n+1}=-1$；这解释了为何\emph{一点均值的抵消}不推出\emph{二点相关的抵消}。真正 Chowla 猜想所研究的刘维尔函数不是固定周期序列，其证明不能用上述有限周期分块法代替。
+\begin{exercise}对周期四序列 $(1,1,-1,-1)$ 计算 $h=1,2,3$ 时的周期相关均值。\end{exercise}
+
+\sourceline
+
+\Needspace{8\baselineskip}
+
+
+\section{德利涅--德林费尔德猜想}\label{sec:topic8}
+\topicintro{从矩阵交换子出发，窥见自由李代数与深层算术结构。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{8}{带 Ihara 括号的算术李代数自由性。}{矩阵交换子的雅可比恒等式及三阶独立性测试。}{E0；未证明算术李代数的自由生成结论。}
+\studyguide{需代数背景}{矩阵代数、李括号}{李代数公理不等于自由生成性}
+
+\subsection{研究背景}
+研究 Grothendieck--Teichmüller 李代数是否由各奇数权的一个生成元自由生成。属于极深的代数与数论交界问题。
+\subsection{基础知识}
+本科入口：李括号满足反对称 $[x,y]=-[y,x]$ 与雅可比恒等式。矩阵交换子 $[A,B]=AB-BA$ 是最容易验证的例子。
+\begin{exercise}对 $2\times2$ 矩阵验证交换子满足雅可比恒等式。\end{exercise}
+
+\subsection{补充讨论}
+对于矩阵 $A,B,C$，交换子 $[A,B]=AB-BA$ 满足雅可比恒等式 $[A,[B,C]]+[B,[C,A]]+[C,[A,B]]=0$：展开十二个三重乘积，正负项逐一抵消。这里证明的是矩阵李代数的结构，不等于自由李代数中的深层生成元猜想。
+
+
+\subsection{矩阵交换子的雅可比恒等式}
+\begin{theorem}\label{thm:idx26}对任意同阶方阵 $A,B,C$，交换子 $[A,B]=AB-BA$ 满足
+\[[A,[B,C]]+[B,[C,A]]+[C,[A,B]]=0.\]\end{theorem}
+\begin{proof}直接展开三项，分别得到 $ABC-ACB-BCA+CBA$、$BCA-BAC-CAB+ACB$、$CAB-CBA-ABC+BAC$。十二个三重乘积正负相消，故和为零。\end{proof}
+此定理是李代数的入门例子，无法推出特殊算术李代数的自由生成元猜想。
+
+
+
+\subsection{从矩阵李代数走向自由生成的精确含义}
+\begin{theorem}[迹与交换子]\label{thm:idx27}
+在特征为零的域上，任意同阶方阵满足
+\[
+\operatorname{tr}[A,B]=0.
+\]
+因此单位矩阵 $I_n$ 在 $n\ge1$ 时不可能写成两个矩阵的交换子。
+\end{theorem}
+\begin{proof}
+矩阵的迹满足 $\operatorname{tr}(AB)=\operatorname{tr}(BA)$，它可由矩阵元的双重求和交换直接得到：
+\[
+\operatorname{tr}(AB)=\sum_{i,j}a_{ij}b_{ji}
+=\sum_{j,i}b_{ji}a_{ij}=\operatorname{tr}(BA).
+\]
+两边相减得 $\operatorname{tr}[A,B]=0$。但 $\operatorname{tr}I_n=n\ne0$，故 $I_n$ 不能是交换子。
+\end{proof}
+\begin{theorem}[一个具体的非交换李代数]\label{thm:idx28}
+取 $3\times3$ 矩阵单位 $E_{ij}$，并令 $X=E_{12}$、$Y=E_{23}$、$Z=E_{13}$。则
+\[
+[X,Y]=Z,\qquad [X,Z]=[Y,Z]=0.
+\]
+由 $X,Y,Z$ 张成的向量空间在交换子下封闭，是一个三维李代数。
+\end{theorem}
+\begin{proof}
+利用 $E_{ij}E_{kl}=\delta_{jk}E_{il}$，有
+$XY=E_{13}$、$YX=0$；此外 $XZ=ZX=YZ=ZY=0$。故交换子满足所写关系。任意两个线性组合的交换子仍为 $Z$ 的倍数，因此空间封闭。
+\end{proof}
+\begin{readingnote}
+这里已经出现两个不同层次的性质：“满足李括号公理”与“由指定元素自由生成”。后者意味着除了李代数公理本身，没有额外的生成元关系。例如上面 $[X,Z]=0$ 就是一条非平凡关系，说明该三维例子并不是在 $X,Y$ 上自由生成的李代数。研究级猜想中还涉及赋权、深度与特殊算术结构，这些定义不能从矩阵交换子的雅可比恒等式直接推出。
+\end{readingnote}
+\begin{exercise}直接写出 $X,Y,Z$ 的矩阵，并验证 $[X,[X,Y]]=0$。思考为什么这条等式不能当作任意自由李代数的恒等式。\end{exercise}
+
+
+\subsection{三阶括号为何给出自由性测试}
+依官方目录\cite{oaoverview,srcdd}，研究级命题针对带 Ihara 括号的有理 Grothendieck--Teichmüller 李代数，主张奇数权 $3,5,7,\ldots$ 各有一个自由生成元。下面的计算仅展示“自由”要求\emph{不存在额外通用关系}的意义。
+\begin{theorem}[两个三阶李单项式没有额外通用线性关系]\label{thm:idx29}
+假设系数域特征为零。若标量 $a,b$ 满足，在每个李代数的任意元素 $X,Y$ 上恒有
+\[
+a[X,[X,Y]]+b[Y,[X,Y]]=0,
+\]
+则 $a=b=0$。
+\end{theorem}
+\begin{proof}
+在 $2\times2$ 实矩阵李代数中取
+\[
+X=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+Y=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+直接相乘可得
+\[
+[X,Y]=2\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad
+[X,[X,Y]]=4Y,\quad
+[Y,[X,Y]]=-4X.
+\]
+将这组矩阵代入假设的恒等式，得到 $4aY-4bX=0$。但 $X,Y$ 线性无关，所以 $a=b=0$。
+\end{proof}
+\begin{readingnote}抽象李代数公理本身不迫使这两个三阶括号线性相关；但任意给定李代数中的具体生成元可以满足额外关系。证明某个\emph{特殊赋权算术李代数}确由规定的无限多个生成元自由生成，不能由这一矩阵计算直接推出。\end{readingnote}
+
+\sourceline
+
+\Needspace{8\baselineskip}
+
+
+\section{Zilber--Pink 反常交问题}\label{sec:topic9}
+\topicintro{把“交集比预计更大”化为一种能够计算的维数现象。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{9}{阿贝尔簇上的 Zilber--Pink 反常交现象。}{二维代数环面的单项式方程交点计数。}{E0；仅为简化模型，不覆盖研究原命题。}
+\studyguide{需代数几何背景}{代数簇、维数与代数环面}{有限模型的交点计数不等于异常交分类}
+
+\subsection{研究背景}
+研究代数簇与特殊子簇的交何时具有超出维数预期的规模，预印本给出了阿贝尔簇和 Siegel 三维簇中的特定结论。
+\subsection{基础知识}
+两条一般位置直线在平面相交于一点；若两直线重合则交的维数比朴素预期大。此例仅作为异常交的几何直觉。
+\begin{exercise}分别举出两条直线相交、平行、重合的例子。\end{exercise}
+
+\subsection{补充讨论}
+在平面里，两条独立线性方程一般把维数从 $2$ 降到 $0$；如果两方程成比例，交集的维数却为 $1$。代数几何的“异常交”概念把这种维数跳升推广到非常复杂的代数簇，但必须同时限制所处的特殊子簇族。
+
+
+\subsection{线性代数中的“异常交”模型}
+\begin{theorem}\label{thm:idx30}在 $\mathbb R^n$ 中，若 $r$ 条线性方程组成的系数矩阵秩为 $r$，则解空间维数是 $n-r$。若方程组线性相关且相容，则解空间维数严格大于 $n-r$。\end{theorem}
+\begin{proof}秩—零化度定理给出 $\dim\ker A=n-\operatorname{rank}A$。非齐次相容系统的解集是 $\ker A$ 的某个平移，维数不变。\end{proof}
+这描述了最简单的维数跳升，但 Zilber--Pink 问题还限制了特殊子簇及其族。
+
+
+\subsection{何谓交集维数“异常地大”}
+\begin{theorem}[线性空间交的维数下界]\label{thm:idx31}
+若 $U,V$ 是 $n$ 维线性空间 $W$ 的两个子空间，则
+\[
+\dim(U\cap V)\ge\dim U+\dim V-n.
+\]
+\end{theorem}
+\begin{proof}维数公式为
+\[
+\dim(U+V)=\dim U+\dim V-\dim(U\cap V).
+\]
+由 $U+V\subseteq W$ 得 $\dim(U+V)\le n$，移项即得结论。
+\end{proof}
+例如在 $\mathbb R^3$ 中，两张一般位置的平面相交为一条直线，而如果两张平面重合，交集就升成二维，这属于朴素意义上的“异常”。真正的 Zilber--Pink 类问题把线性子空间替换成代数簇、特殊子簇与高度复杂的算术约束；上面的维数公式只是理解预期维数的模型。
+
+
+\subsection{从预期维数到实际维数：两个具体算例}
+\begin{theorem}[相交直线的三种基本形态]\label{thm:idx32}
+设 $L_1,L_2$ 是实仿射平面中的两条直线。它们交集只可能是空集、一个点，或整条直线；最后一种情形当且仅当两条直线重合。
+\end{theorem}
+\begin{proof}
+把方程写成 $A(x,y)^{\mathsf T}=b$，其中 $A$ 是 $2\times2$ 系数矩阵。若 $\operatorname{rank}A=2$，方程组有唯一解，因此两直线相交于一点；若秩为 $1$，相容时两个方程刻画同一条直线，不相容时没有公共点。\end{proof}
+例如 $y=x$ 与 $y=-x$ 相交于原点，而 $y=x$ 与 $2y=2x$ 重合。后者的交集维数为 $1$，大于对两个独立线性条件所预期的 $0$。这个例子能够解释“维数跳升”的直觉，却没有证明 Zilber--Pink 猜想所涉及的算术有限性断言。
+
+
+\subsection{从整系数方程看代数环面上的交点}
+官方目录\cite{oaoverview,srczp}将相关研究主张限定于阿贝尔簇上的最大反常子簇，以及 Siegel 三维簇中定义于 $\overline{\mathbb Q}$ 的 Hodge 一般曲线等特定对象。下面给出一个可计算的\emph{代数环面模型}，它只服务于“维数正常与异常”的直观理解。
+\begin{lemma}[二维整矩阵的格点指数]
+设 $A\in M_2(\mathbb Z)$ 且 $\det A\ne0$。则 $A\mathbb Z^2$ 是 $\mathbb Z^2$ 的有限指数子群，且
+\[
+[\mathbb Z^2:A\mathbb Z^2]=|\det A|.
+\]
+\end{lemma}
+\begin{proof}
+整数初等行、列变换分别对应左、右乘行列式为 $\pm1$ 的整数可逆矩阵，因此既不改变格点子群的指数，也不改变行列式的绝对值。使用整数除法：在非零元素中选取绝对值最小者作为主元；若同一列或同行尚有不能被主元整除的元素，以带余除法降低主元的绝对值。如此反复，最终可将 $A$ 化成对角矩阵 $\operatorname{diag}(d_1,d_2)$，其中 $d_1d_2=|\det A|$（可取正号）。对角矩阵的商群为 $\mathbb Z/d_1\mathbb Z\oplus\mathbb Z/d_2\mathbb Z$，元素个数恰为 $d_1d_2$。\end{proof}
+
+\begin{theorem}[二维代数环面的两个单项式方程]\label{thm:idx33}
+设 $a,b,c,d\in\mathbb Z$，$\Delta=ad-bc\ne0$。则在 $(\mathbb C^\times)^2$ 中满足
+\[
+x^ay^b=1,\qquad x^cy^d=1
+\]
+的有序对 $(x,y)$ 恰好有 $|\Delta|$ 个。若两个非零整数指数向量 $(a,b),(c,d)$ 成比例，则两式有无限多个公共解。
+\end{theorem}
+\begin{proof}
+复指数映射 $z\mapsto e^{2\pi iz}$ 从 $\mathbb C$ 满射到 $\mathbb C^\times$，且核恰为 $\mathbb Z$。因此令 $x=e^{2\pi iu}$、$y=e^{2\pi iv}$ 后，两式等价于
+\[
+A\binom uv\in\mathbb Z^2,\qquad
+A=\begin{pmatrix}a&b\\c&d\end{pmatrix},
+\]
+而 $(u,v)$ 只需按 $\mathbb Z^2$ 取模。因为 $\Delta\ne0$，解类群为 $A^{-1}\mathbb Z^2/\mathbb Z^2$，通过 $A$ 映为 $\mathbb Z^2/A\mathbb Z^2$；由前面的格点指数引理，其大小为 $|\det A|=|\Delta|$。
+若两个非零指数向量成比例，取整数方向 $(b,-a)\ne(0,0)$。对任意 $t\in\mathbb C^\times$，令 $(x,y)=(t^b,t^{-a})$，则两式均成立；随着 $t$ 变化，所得公共解有无限多个。
+\end{proof}
+\begin{readingnote}当 $\Delta\ne0$ 时，两个独立方程给出有限交集；当指数行向量相关时，交集出现正维的连续族。这个现象与反常交的直观维数图景相近，但它不是 Zilber--Pink 研究主定理的证明。\end{readingnote}
+
+\sourceline
+
+\Needspace{8\baselineskip}
+
+
+
+
+\section{局部域上的截面猜想}\label{sec:topic10}
+\topicintro{从初等模同余进入局部域与算术基本群的世界。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{10}{$p$ 进域上曲线的截面猜想。}{Hensel 提升与具体 $7$ 进方程的根。}{E0；曲线条件与群论截面尚未语义核验。}
+\studyguide{需代数几何背景}{同余、p进数与群论}{提升一个根不同于构造基本群截面}
+
+\subsection{研究背景}
+论文研究 $p$ 进域上高亏格曲线的有理点，及其算术 étale 基本群截面之间的对应，且给出明确曲线条件。
+\subsection{基础知识}
+入门入口是模 $p^n$ 同余与 $p$ 进整数：若 $a\equiv b\pmod{p^n}$ 对很大的 $n$ 成立，则两数的 $p$ 进距离很小。
+\begin{exercise}证明 $v_p(ab)=v_p(a)+v_p(b)$（非零整数情形）。\end{exercise}
+
+\subsection{补充讨论}
+取素数 $p$。对整数 $a\ne0$ 定义 $v_p(a)$ 为 $a$ 被 $p$ 整除的次数，令 $|a|_p=p^{-v_p(a)}$，则 $|ab|_p=|a|_p|b|_p$ 且 $|a+b|_p\le\max(|a|_p,|b|_p)$。后者是 $p$ 进分析的基础，但离算术基本群的截面问题仍很远。
+
+
+\subsection{$p$ 进距离的超三角不等式}
+令 $v_p(n)$ 为非零整数 $n$ 的 $p$ 进赋值，并定义 $|x|_p=p^{-v_p(x)}$，再推广到有理数。
+\begin{theorem}\label{thm:idx34}任意 $x,y\in\mathbb Q$ 满足 $|x+y|_p\le\max(|x|_p,|y|_p)$。\end{theorem}
+\begin{proof}如果 $p^r$ 同时整除两个整数，就整除它们的和，因此 $v_p(a+b)\ge\min(v_p(a),v_p(b))$。通分后同理适用于有理数；取 $p$ 的负次幂就得到结论。\end{proof}
+这是一条严格的本科级局部域入门定理，不涉及算术基本群截面的研究级证明。
+
+
+\subsection{在 $p$ 进距离中，普通发散级数可以收敛}
+固定素数 $p$，约定 $|p^k u/v|_p=p^{-k}$，其中 $u,v$ 均与 $p$ 互素。考虑部分和
+\[
+S_N=1+p+p^2+\cdots+p^N=\frac{1-p^{N+1}}{1-p}.
+\]
+在通常绝对值下，$S_N$ 随 $N$ 增长而发散；在 $p$ 进绝对值下，
+\[
+\left|S_N-\frac1{1-p}\right|_p=\left|\frac{p^{N+1}}{1-p}\right|_p=p^{-(N+1)}\longrightarrow0.
+\]
+因此 $\sum_{n\ge0}p^n$ 在 $\mathbb Q_p$ 收敛，其和恰为 $1/(1-p)$。这说明“接近”的含义由距离决定，并为理解局部域上的代数点、基本群以及截面问题提供了正确的直觉入口。
+
+
+
+\subsection{从同余解升级到 $p$ 进根：最简单的 Hensel 提升}
+\begin{lemma}[简单根逐位提升]
+设 $f\in\mathbb Z[x]$，$p$ 是素数，$k\ge1$。若整数 $a$ 满足
+\[
+f(a)\equiv0\pmod{p^k},\qquad p\nmid f'(a),
+\]
+则存在唯一的 $t\pmod p$，使 $a'=a+tp^k$ 满足 $f(a')\equiv0\pmod{p^{k+1}}$；并且 $p\nmid f'(a')$。
+\end{lemma}
+\begin{proof}
+对整系数多项式按二项式公式展开，由 $2k\ge k+1$ 得
+\[
+f(a+tp^k)\equiv f(a)+tp^k f'(a)\pmod{p^{k+1}}.
+\]
+写 $f(a)=p^k u$，原同余等价于 $u+tf'(a)\equiv0\pmod p$。由于 $f'(a)$ 在模 $p$ 意义下非零，它有乘法逆元，故 $t$ 存在且模 $p$ 唯一。又因为 $a'\equiv a\pmod p$，所以 $f'(a')\equiv f'(a)\not\equiv0\pmod p$，归纳提升可继续。
+\end{proof}
+\subsection{一个具体的 $7$ 进计算}
+取 $f(x)=x^2-2$。模 $7$ 有 $f(3)=7\equiv0$，且 $f'(3)=6\not\equiv0\pmod7$。令 $a'=3+7t$，有
+\[
+f(a')=(3+7t)^2-2=7(1+6t+7t^2).
+\]
+为了模 $49$ 为零，需 $1+6t\equiv0\pmod7$，故可取 $t=1$，得到 $a'=10$。检验 $10^2-2=98$ 可被 $49$ 整除。继续应用引理就得到模 $7^k$ 兼容的解序列，从而在 $\mathbb Z_7$ 中产生 $x^2=2$ 的一个根。
+\begin{readingnote}
+在实数域 $\sqrt2$ 存在，在 $7$ 进域也存在，而在有理数域不存在。局部可解性与整体有理点存在性是不同层次；高亏格曲线上的基本群截面猜想还涉及远超 Hensel 提升的群论和算术几何结构。
+\end{readingnote}
+
+
+\subsection{一个 $7$ 进方程恰有两个根：逐位计算与唯一性}
+官方成果目录\cite{oaoverview,srcsection}所载截面研究主张针对有限扩张 $K/\mathbb Q_p$ 上亏格至少为 $2$ 的光滑、固有且几何连通曲线，与其\emph{完整算术 étale 基本群}的截面共轭类之间的对应。简单根 Hensel 提升仅提供局部分析工具，不能替代基本群论证。
+\begin{theorem}[在 $\mathbb Q_7$ 中求解 $x^2=2$]\label{thm:idx35}
+方程 $x^2=2$ 在 $\mathbb Q_7$ 中恰有两个解：一个模 $7$ 同余于 $3$，另一个模 $7$ 同余于 $4$。沿这两个分支可分别计算
+\[
+3\ (\bmod\,7)\longmapsto10\ (\bmod\,49)\longmapsto108\ (\bmod\,343),
+\]
+\[
+4\ (\bmod\,7)\longmapsto39\ (\bmod\,49)\longmapsto235\ (\bmod\,343).
+\]
+\end{theorem}
+\begin{proof}
+模 $7$ 的非零平方中恰有 $3^2\equiv4^2\equiv2$。导数 $f'(x)=2x$ 在 $3,4$ 处均不被 $7$ 整除，所以本讲已证的简单根提升引理分别给出一个相容的模 $7^k$ 解列，由 $\mathbb Z_7$ 的完备性各产生一个根。每次提升的数字模 $7$ 唯一，因此每个剩余类的根唯一。任一 $x\in\mathbb Q_7$ 若满足 $x^2=2$，则 $v_7(x)=0$，故 $x\in\mathbb Z_7^\times$，其模 $7$ 剩余类只能是 $3$ 或 $4$。故恰有两个解。直接检验 $10^2-2=98=2\cdot49$、$108^2-2=11662=34\cdot343$，另一分支同理。
+\end{proof}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Latex,level distance=12mm,sibling distance=35mm,
+  every node/.style={draw=black!45,rounded corners=1.2mm,fill=black!2,inner sep=4pt}]
+  \node[draw=none,fill=none] {$x^2\equiv2$}
+  child { node {$3\pmod7$}
+    child { node {$10\pmod{49}$}
+       child {node {$108\pmod{343}$}} }}
+  child { node {$4\pmod7$}
+    child { node {$39\pmod{49}$}
+       child {node {$235\pmod{343}$}} }};
+\end{tikzpicture}
+\caption{方程 $x^2=2$ 的两个 $7$ 进根：同余提升树。每个箭头表示保持原剩余类的一步提升。}\label{fig:hensel-tree}
+\end{figure}
+\begin{readingnote}图\ref{fig:hensel-tree}中两条分支既不合并也不消失；它们描述的是\emph{一个多项式方程的局部根}。算术基本群的截面及其共轭类另含丰富的非交换信息。\end{readingnote}
+
+\sourceline
+
+\clearpage
+\part{本科生容易读懂的十个新问题}
+
+
+\Needspace{8\baselineskip}
+
+
+
+
+\section{相邻整数最大素因子的大小比较}\label{sec:topic11}
+\topicintro{两个相邻整数互素，却仍可能有复杂的最大素因子竞争。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{11}{相邻整数最大素因子的分布关系。}{初等整除构造与最大素因子实例。}{E0；研究级定量主张未独立核对。}
+\studyguide{本科低年级}{素因子分解、整数构造}{两个无限族与精确定量分布不同}
+
+\subsection{研究背景}
+写 $P^+(n)$ 表示 $n$ 的最大素因子。研究 $P^+(n)$ 与 $P^+(n+1)$ 哪个更大，以及长期出现频率。
+\subsection{基础知识}
+相邻整数总互素，因为若 $d\mid n$ 且 $d\mid(n+1)$，则 $d\mid1$。但互素并不能直接决定最大素因子孰大。
+\subsection{一组可以自己算的例子}
+定义 $P^+(n)$ 为 $n>1$ 的最大素因子。比如
+$P^+(14)=7,\ P^+(15)=5$，但
+$P^+(20)=5,\ P^+(21)=7$。
+两种大小关系都会出现。有限例子仅显示现象，并不说明任一关系具有正密度或无穷多次出现。
+
+\begin{exercise}计算 $n=2$ 至 $20$ 的比较结果。\end{exercise}
+
+\subsection{补充讨论}
+因为 $\gcd(n,n+1)=1$，两者不会有共同的素因子。不过最大素因子大小可反向：$P^+(14)=7>P^+(15)=5$，而 $P^+(20)=5<P^+(21)=7$。这说明初等互素性本身不能决定渐近频率。
+
+
+
+\subsection{新定理：两种严格大小关系都无穷多次出现}
+\begin{theorem}\label{thm:idx36}
+令 $P^+(n)$ 表示 $n\ge2$ 的最大素因子。存在无穷多个 $n$ 使
+\[
+P^+(n)<P^+(n+1),
+\]
+也存在无穷多个 $n$ 使反向严格不等式 $P^+(n)>P^+(n+1)$ 成立。
+\end{theorem}
+\begin{proof}
+首先取任意奇素数 $p$，令 $n=p-1$。因为 $P^+(p)=p$，而 $p-1<p$，自然有
+\[
+P^+(p-1)\le p-1<p=P^+(p).
+\]
+由欧几里得定理，奇素数无穷多，故第一种关系无穷多次出现。
+
+再令 $n=p$ 为奇素数。此时 $p+1$ 是大于 $2$ 的偶数，可写为 $p+1=2m$，其中 $m=(p+1)/2\ge2$。$p+1$ 的每个素因子要么是 $2$，要么整除 $m$，故
+\[
+P^+(p+1)\le m=\frac{p+1}{2}<p=P^+(p).
+\]
+同样由奇素数无穷多，第二种严格关系也无穷多次出现。
+\end{proof}
+\begin{readingnote}
+这比计算几十个例子强得多：我们得到了\emph{无穷多个明确构造的指标}。但必须把“无穷多次”与“具有正自然密度”区分开来。即使一个性质在所有素数 $p$ 处成立，也不能仅靠这一事实推出它在全部整数中的比例有正下界。
+\end{readingnote}
+\subsection{可探索的进一步问题}
+证明还给出了两条取值族：$n=p-1$ 和 $n=p$。它们的出现频率由素数稀疏性制约，而研究主张所涉及的可能是更细致的大小关系分布。请分别考察 $P^+(p-1)$、$P^+(p+1)$ 为什么几乎总严格小于 $p$，并思考相邻整数互素究竟限制了哪些共同因子，而\emph{没有}限制各自的最大素因子。
+\begin{exercise}计算 $p=7,11,13,17$ 对应的两条指标 $p-1,p$，把上面两种严格关系列成表。\end{exercise}
+
+\sourceline
+
+\Needspace{8\baselineskip}
+
+
+\section{素数集不能分解为两个无限集之和}\label{sec:topic12}
+\topicintro{看似一句话的素数加法分解，实际上由量词、有限例外决定含义。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{12}{素数集合的无限加法分解障碍。}{模素数和集的必要条件。}{E0；有限模障碍不等于无限集主结论。}
+\studyguide{本科低年级}{初等数论、素数及同余}{有限计算不能决定全体整数的加法表示}
+
+\subsection{研究背景}
+奥斯特曼逆哥德巴赫问题：素数集（容许在有限个元素处修改）能否表示为两个非平凡整数集合的和集 $A+B$？“非平凡”的精确定义及集合大小条件，必须以原定理的量词为准。
+\subsection{基础知识}
+对于集合 $A,B$，和集定义为 $A+B=\{a+b:a\in A,b\in B\}$。取 $A=\{0,2\}$、$B=\{1,3\}$，得到 $\{1,3,5\}$。
+\subsection{和集分解中的两个量词}
+对集合 $A,B\subseteq\mathbb N$，记 $A+B=\{a+b:a\in A,b\in B\}$。
+“存在两个无限集使 $A+B$ 恰是素数集”与“存在两个无限集使 $A+B$ 只包含素数”并不等价。
+例如 $\{2\}+\{1,3,5,\ldots\}$ 包含许多奇数合数。因此讨论时必须明确等号、包含号及是否容许有限个例外。
+
+\begin{exercise}构造两个不同的有限整数集，使其和集相同。\end{exercise}
+
+
+\subsection{量词的区别：三个完全不同的问题}
+关于集合和 $A+B$，“$A+B$ 是素数集”“$A+B$ 包含所有足够大素数”以及“$A+B$ 除有限例外都是素数”互不等价。例如 $A=\{0,2\}$、$B=\{1,3\}$ 时 $A+B=\{1,3,5\}$，仅得到某个有限集，不能暗示关于全部素数的结论。
+\begin{exercise}构造无穷集 $A,B$ 使 $A+B$ 包含某个合数；并说明这不能否定任何有附加条件的逆哥德巴赫型命题。\end{exercise}
+
+
+
+\subsection{一条基础但有力量的加法组合引理}
+\begin{lemma}[整数和集的最小规模]
+若 $A,B$ 为非空有限整数集，且 $|A|=r,|B|=s$，则
+\[
+|A+B|\ge r+s-1.
+\]
+\end{lemma}
+\begin{proof}
+将它们从小到大排列为 $a_1<\cdots<a_r$ 与 $b_1<\cdots<b_s$。考虑下面 $r+s-1$ 个和：
+\[
+a_1+b_1<a_2+b_1<\cdots<a_r+b_1
+<a_r+b_2<\cdots<a_r+b_s.
+\]
+每个都属于 $A+B$，且严格递增，因此总数至少 $r+s-1$。
+\end{proof}
+\subsection{仅靠奇偶性能够推到哪一步？}
+\begin{lemma}[全奇数和集的奇偶刚性]
+若非空集合 $A,B\subseteq\mathbb Z$ 满足每个 $a+b$ 都为奇数，则 $A$ 中所有整数奇偶性相同，$B$ 中所有整数奇偶性也相同，并且两组奇偶性相反。
+\end{lemma}
+\begin{proof}
+固定 $b_0\in B$。由于每个 $a+b_0$ 都是奇数，任意 $a\in A$ 必具有与 $1-b_0$ 相同的奇偶性。再固定一个 $a_0\in A$，对 $B$ 作同样推理即得。
+\end{proof}
+\begin{readingnote}
+若 $A+B$ 由大于 $2$ 的素数组成，则所有和都是奇数，因此上述奇偶刚性是\emph{必要条件}。但它完全不能排除“一个全偶集加上一个全奇集”的可能：奇偶性只说明和为奇数，不能说明和为素数。困难正是在无限集合的和集中同时排除各类奇素数造成的合数。
+\end{readingnote}
+\begin{exercise}分别构造 $|A|=3,|B|=4$ 而 $|A+B|=6$ 的例子，以及 $|A+B|>6$ 的例子。\end{exercise}
+\subsection{更接近原问题的模素数障碍}
+\begin{theorem}[和集避开某个剩余类的必要条件]\label{thm:idx37}
+设 $A,B$ 是非空整数集合，$p$ 是素数。令 $A_p,B_p\subseteq\mathbb Z/p\mathbb Z$ 分别是 $A,B$ 的剩余类像。若 $A+B$ 中没有任何能被 $p$ 整除的整数，则
+\[
+\boxed{|A_p|+|B_p|\le p.}
+\]
+\end{theorem}
+\begin{proof}
+若存在 $a\in A,b\in B$ 满足 $a+b\equiv0\pmod p$，则 $a+b$ 被 $p$ 整除，与条件矛盾。因此 $A_p$ 与 $-B_p$ 是模 $p$ 剩余类集合中的两个不相交子集。它们的大小分别为 $|A_p|$、$|B_p|$，而模 $p$ 一共只有 $p$ 个剩余类，故得结论。
+\end{proof}
+\begin{readingnote}
+当 $A,B$ 都是正整数集合、且所有充分大的和 $a+b$ 均为素数时，对固定的 $p$ 可以先删去两集合中不超过 $p$ 的元素，再应用上一定理。这样所有剩余的和都大于 $p$，若被 $p$ 整除必为合数。这说明素数加法分解受到\emph{每个模 $p$ 的覆盖限制}，而不能仅凭奇偶性讨论。不过单个模数的限制还不足以证明奥斯特曼问题。
+\end{readingnote}
+
+
+\sourceline
+
+\Needspace{8\baselineskip}
+
+
+\section{四次多项式取无平方因子值}\label{sec:topic13}
+\topicintro{从无平方因子整数的密度进入高次多项式取值分布。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{13}{四次多项式的无平方因子取值。}{特殊多项式 $n(n+1)$ 的无平方因子值密度。}{E0；特殊二次例子不能直接推广一般四次式。}
+\studyguide{本科高年级}{莫比乌斯函数、筛法与密度}{二次模型不能直接推广一般四次式}
+
+\subsection{研究背景}
+给定不可约整系数四次多项式 $f(n)$，研究满足没有平方素因子整除 $f(n)$ 的整数 $n$ 的密度。
+\subsection{基础知识}
+整数 $m$ 无平方因子指不存在素数 $p$ 使 $p^2\mid m$；由唯一分解定理，可等价为每个素因子的指数最多为一。
+\begin{exercise}列出 $1$ 至 $30$ 的无平方因子正整数，并说明怎样用素数平方筛除其余整数。\end{exercise}
+
+\subsection{一个完整的基础计数定理}
+\begin{tcolorbox}[keytheorem]
+\begin{theorem}[无平方因子正整数的自然密度]\label{thm:idx38}
+记 $Q(X)$ 为不超过 $X$ 的无平方因子正整数的个数，则
+\[
+Q(X)=\frac{6}{\pi^2}X+O(\sqrt X).
+\]
+\end{theorem}
+\end{tcolorbox}
+\begin{proof}
+令 $\mu$ 为莫比乌斯函数，则 $\mu(n)^2=\sum_{d^2\mid n}\mu(d)$。求和并交换有限求和次序，有
+\[
+Q(X)=\sum_{d\le\sqrt X}\mu(d)\left\lfloor\frac{X}{d^2}\right\rfloor
+=X\sum_{d\le\sqrt X}\frac{\mu(d)}{d^2}+O(\sqrt X).
+\]
+尾项的绝对值 $\le X\sum_{d>\sqrt X}d^{-2}=O(\sqrt X)$，于是
+$Q(X)=X\sum_{d\ge1}\mu(d)/d^2+O(\sqrt X)$。欧拉乘积给出
+$\sum\mu(d)d^{-2}=\prod_p(1-p^{-2})=1/\zeta(2)=6/\pi^2$。\end{proof}
+\begin{readingnote}这只是在\emph{所有正整数}中计数无平方因子值。研究问题是 $F(n)$（特别是某些四次多项式）为无平方因子数的情况；映射 $n\mapsto F(n)$ 不是均匀取样，两者不能直接等同。\end{readingnote}
+
+
+\subsection{先查局部障碍，再谈整体分布}
+称整数 $m$ 无平方因子，是指不存在素数 $p$ 满足 $p^2\mid m$。因此若多项式 $f\in\mathbb Z[x]$ 存在某个素数 $p$，使 $p^2\mid f(n)$ 对每个整数 $n$ 都成立，那么 $f(n)$ 就\emph{永不}无平方因子。例如 $f(x)=4x^4+4$ 对所有 $n$ 都被 $4$ 整除。\par
+但“每个 $p$ 分别都有允许的模 $p^2$ 余数”并不自动证明有无穷多无平方因子取值。原因是我们必须同时避开无穷多个素数平方的整除条件。一个常见的证明布局是先筛掉 $p\le z$ 的局部禁忌余数，再估计 $p>z$ 的尾项；真正的困难往往在于让 $z$ 与自变量上界协调增长。
+\begin{exercise}求多项式 $f(x)=x(x+1)$ 在模 $4$ 意义下取哪些值，并判断是否存在固定的平方因子障碍。
+\end{exercise}
+
+
+
+\subsection{无平方因子值的局部密度：一份可以完全算出的模型}
+\begin{theorem}\label{thm:idx39}
+对任意素数 $p$，在模 $p^2$ 的 $p^2$ 个剩余类中，恰有两个使 $p^2\mid n(n+1)$，它们是 $n\equiv0,-1\pmod{p^2}$。
+\end{theorem}
+\begin{proof}
+因为连续两个整数互素，$\gcd(n,n+1)=1$，素数 $p$ 不可能同时整除两者。因此若 $p^2\mid n(n+1)$，则 $p$ 的平方只能全部落在某一个因子上，即 $p^2\mid n$ 或 $p^2\mid(n+1)$。反之这两条同余显然都能推出整除。两类在模 $p^2$ 下不重合，故共有两个禁止余数类。
+\end{proof}
+\subsection{从有限局部条件走向无限多个素数}
+若只要求对前 $r$ 个素数 $p_1,\ldots,p_r$ 避开 $p_i^2\mid n(n+1)$，中国剩余定理告诉我们，模 $M=\prod_i p_i^2$ 的允许余数类恰有
+\[
+\prod_{i=1}^r(p_i^2-2)
+\]
+个，对应比例 $\prod_{i=1}^r(1-2/p_i^2)$。由于 $\sum_p2/p^2<\infty$，这些有限乘积趋向一个正数。
+\begin{readingnote}
+这个模型的局部条件能精确算出，却不能自动证明四次多项式取无平方因子值的研究主定理。要从“避开前 $r$ 个素数平方”提升为“避开\emph{所有}素数平方”，仍需定量控制大素数平方造成的尾部错误；这一步正是许多筛法问题的核心。
+\end{readingnote}
+\subsection{完整证明一个非线性多项式的无平方因子值密度}
+\begin{theorem}[连续整数乘积的无平方因子值]\label{thm:idx40}
+当 $X\to\infty$ 时，满足 $1\le n\le X$ 且 $n(n+1)$ 为无平方因子数的正整数个数 $S(X)$ 满足
+\[
+\boxed{S(X)=CX+o(X),\qquad C=\prod_{p\ \text{素数}}\left(1-\frac{2}{p^2}\right)>0.}
+\]
+这里乘积按\emph{所有素数}取值；由于 $\sum_p 2/p^2<\infty$，该正因子乘积收敛到严格正数 $C$。
+\end{theorem}
+\begin{proof}
+\textbf{第一步：控制有限多个素数。}固定 $z\ge2$，令 $P_z$ 为不超过 $z$ 的素数集合，并设
+\[
+M_z=\prod_{p\le z}p^2,\qquad C_z=\prod_{p\le z}\left(1-\frac2{p^2}\right).
+\]
+模每个 $p^2$ 恰有 $p^2-2$ 个允许剩余类；这些模数两两互素，中国剩余定理说明模 $M_z$ 有 $M_zC_z$ 个允许类。因此避开所有 $p\le z$ 的禁止条件的整数个数满足
+\[
+S_z(X)=C_zX+O(M_z),
+\]
+其中误差项的常数对于固定的 $z$ 与 $X$ 无关。
+
+\textbf{第二步：控制大素数的尾部。}若 $p>z$ 且 $p^2\mid n(n+1)$，由于 $\gcd(n,n+1)=1$，必有 $p^2\mid n$ 或 $p^2\mid(n+1)$。对于 $1\le n\le X$，这种情况只可能在 $p\le\sqrt{X+1}$ 时发生。故由并集上界，
+\[
+0\le S_z(X)-S(X)
+\le 2\!\sum_{z<p\le\sqrt{X+1}}
+\left(\frac{X+1}{p^2}+1\right)
+\le \frac{2(X+1)}{z}+2\sqrt{X+1}.
+\]
+最后一个不等式仅用了 $\sum_{m>z}m^{-2}\le 1/z$ 及素数个数不超过 $\sqrt{X+1}$。
+
+\textbf{第三步：先令 $X\to\infty$，再令 $z\to\infty$。}上面两步给出
+\[
+C_z-\frac2z\ \le\ \liminf_{X\to\infty}\frac{S(X)}X
+\le \limsup_{X\to\infty}\frac{S(X)}X\ \le\ C_z.
+\]
+由于 $\sum_p 2/p^2<\infty$，乘积 $C_z$ 收敛到正数 $C$。再令 $z\to\infty$，上下界都趋于 $C$，得到所求渐近式。
+\end{proof}
+\begin{readingnote}
+本例之所以能用初等方法完成尾部估计，关键在于 $n$ 与 $n+1$ 互素，且每个因子大小只有 $O(X)$：出现平方因子时，必有 $p\le\sqrt{X+1}$。对于一般四次不可约多项式，$|f(n)|$ 的量级可以达到 $X^4$，相应素数平方的范围大幅扩展；\emph{这正是把本证明推广到研究主定理时遇到的障碍。}
+\end{readingnote}
+
+
+\sourceline
+
+\Needspace{8\baselineskip}
+
+
+\section{Jacobsthal 函数的二次上界}\label{sec:topic14}
+\topicintro{任何一段足够长的连续整数，何时必有一个与给定数互素？}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{14}{Jacobsthal 函数的二次上界。}{周期刻画、短区间中的互素性。}{E0；原文最优常数及量词需对照论文。}
+\studyguide{本科高年级}{互素性、剩余系与周期性}{周期刻画不等于统一二次上界}
+
+\subsection{研究背景}
+若正整数有 $k$ 个不同素因子，多长的连续整数区间内一定能找到一个与之互素的整数？官方成果给出了 $Ck^2$ 量级的主张。
+\subsection{基础知识}
+对于任意正整数 $N$，$N$ 个连续整数中恰好有 $\varphi(N)$ 个与 $N$ 互素，因为模 $N$ 恰好遍历全部剩余类。
+\begin{exercise}验证 $N=6,10,30$ 时的结论。\end{exercise}
+
+
+\subsection{一个虽弱却完全无条件的上界}
+记 $g(n)$ 为最小的正整数 $h$，使\emph{每} $h$ 个连续整数中至少存在一个与 $n$ 互素。由于任意 $n$ 个连续整数恰好构成模 $n$ 的一个完整剩余系，其中含有与 $n$ 互素的余数，故
+\[g(n)\le n.\]
+但如果只允许上界依赖于 $k=\omega(n)$（$n$ 的不同素因子数目），并要求 $Ck^2$ 的数量级，就必须超越这个平凡的周期性论证。
+\begin{exercise}直接计算 $g(6),g(10),g(30)$，解释它们为何远小于 $n$。\end{exercise}
+
+
+
+
+\subsection{精确的周期模型：只需考察一整个剩余系}
+\begin{theorem}[相邻互素数间距刻画]\label{thm:idx41}
+设 $n\ge2$，把与 $n$ 互素的正整数依次记为
+\[
+a_1<a_2<a_3<\cdots.
+\]
+令 $j(n)$ 是保证每段连续 $j(n)$ 个整数都含有一个与 $n$ 互素整数的最小长度，则
+\[
+\boxed{j(n)=\max_{1\le i\le\varphi(n)}(a_{i+1}-a_i),}
+\]
+其中 $a_1,\ldots,a_{\varphi(n)}$ 为 $1$ 至 $n$ 中互素的代表，并约定 $a_{\varphi(n)+1}=a_1+n$。
+\end{theorem}
+\begin{proof}
+与 $n$ 互素的整数集合以 $n$ 为周期。两相邻互素整数 $a_i<a_{i+1}$ 之间，恰有 $a_{i+1}-a_i-1$ 个连续的非互素整数；于是长度 $a_{i+1}-a_i-1$ 的某段可以完全避开互素整数，而长度 $a_{i+1}-a_i$ 的任意滑动窗口已无法在这段空隙内完全容纳。取所有间距的最大值即得公式。
+\end{proof}
+\subsection{三个手算实例}
+取 $n=6$ 时，模 $6$ 的互素代表为 $1,5$；循环间距是 $4,2$，故 $j(6)=4$。取 $n=10$ 时，代表为 $1,3,7,9$，循环间距 $2,4,2,2$，故 $j(10)=4$。取 $n=30$ 时，代表为
+\[
+1,7,11,13,17,19,23,29,
+\]
+循环间距 $6,4,2,4,2,4,6,2$，因此 $j(30)=6$。
+\begin{theorem}[无平方因子核不改变 Jacobsthal 函数]\label{thm:idx42}
+若 $\operatorname{rad}(n)$ 为 $n$ 的所有不同素因子的乘积，则
+\[
+j(n)=j(\operatorname{rad}(n)).
+\]
+\end{theorem}
+\begin{proof}
+整数 $a$ 与 $n$ 互素，当且仅当不存在任何素数 $p\mid n$ 整除 $a$；这个判别条件与素因子的指数无关，故与 $\operatorname{rad}(n)$ 互素的整数集合完全相同。两函数描述同一集合中最长的连续空隙，因而相等。
+\end{proof}
+\begin{readingnote}
+这些论证精确刻画了 $j(n)$，但还没有给出只依赖 $\omega(n)$ 的二次上界。后者要求对\emph{所有}由 $k$ 个不同素数组成的模数同时控制最坏空隙，比逐个枚举剩余类强得多。
+\end{readingnote}
+
+\Needspace{8\baselineskip}
+
+
+\section{欧拉函数值的计数}\label{sec:topic15}
+\topicintro{欧拉函数的乘法公式很短；值域的全局分布却复杂得多。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{15}{欧拉函数值集合的计数增长。}{欧拉函数的初等上下界。}{E0；初等界不等于论文的精细渐近。}
+\studyguide{本科高年级}{欧拉函数与乘法公式}{局部构造不能给出值域全局分布}
+
+\subsection{研究背景}
+令 $V(x)=|\{\varphi(n):n\ge1,\varphi(n)\le x\}|$，研究不同欧拉函数值的渐近数目和缩放行为。
+\subsection{基础知识}
+若 $p$ 为素数则 $\varphi(p)=p-1$；若 $p^a$ 为素数幂则 $\varphi(p^a)=p^a-p^{a-1}$，由剔除 $p$ 的倍数立即得到。
+\begin{exercise}计算所有不超过 20 的不同欧拉函数值。\end{exercise}
+
+
+\subsection{欧拉函数乘法公式的完整推导}
+\begin{theorem}\label{thm:idx43}若 $n=\prod_{j=1}^r p_j^{a_j}$，则
+\[\varphi(n)=n\prod_{j=1}^r\left(1-\frac1{p_j}\right).\]
+\end{theorem}
+\begin{proof}在 $1,2,\ldots,n$ 中，与 $n$ 互素等价于不被任何一个 $p_j$ 整除。由容斥原理，把各素数倍数剔除，剩余个数即为上式。\end{proof}
+\begin{exercise}求 $\varphi(60),\varphi(84)$，然后说明 $\varphi(n)$ 并不是单调函数。\end{exercise}
+
+
+\subsection{从约分分数得到欧拉恒等式}
+\begin{theorem}\label{thm:idx44}
+对任意正整数 $n$，
+\[
+\sum_{d\mid n}\varphi(d)=n.
+\]
+\end{theorem}
+\begin{proof}
+把 $1,2,\ldots,n$ 按照 $\gcd(k,n)$ 分组。若 $\gcd(k,n)=n/d$，则可唯一写成 $k=(n/d)a$，其中 $1\le a\le d$ 且 $\gcd(a,d)=1$。这一组恰有 $\varphi(d)$ 个元素。$d$ 取遍所有正因子后构成不交并，故各组个数之和为 $n$。
+\end{proof}
+这一恒等式与计算 $\varphi(n)$ 所需的容斥公式是两条互相补充的途径：前者体现按最大公因数分类，后者体现排除质因子倍数。研究“哪些整数能取到某个欧拉函数值”时，必须再使用反函数像和分布信息。
+
+
+
+\subsection{一条看似平凡却能排除整半数候选的事实}
+\begin{theorem}[欧拉函数的偶性]\label{thm:idx45}
+对任意整数 $n>2$，$\varphi(n)$ 为偶数。因此欧拉函数唯一可能的奇数值是 $1$，并且 $\varphi(n)=1$ 当且仅当 $n=1$ 或 $n=2$。
+\end{theorem}
+\begin{proof}
+集合 $R=\{a\in\{1,\ldots,n\}:\gcd(a,n)=1\}$ 在映射 $a\mapsto n-a$ 下封闭。对于 $n>2$，其中没有不动点：若 $a=n-a$，则 $n=2a$ 且 $\gcd(a,n)=a$，要使其等于 $1$ 只能 $a=1,n=2$，矛盾。因此该映射将 $R$ 分成两两成对的轨道，故 $|R|=\varphi(n)$ 为偶数。对于 $n=1,2$ 直接计算均为 $1$。
+\end{proof}
+\begin{readingnote}
+若定义 $V(X)$ 为不超过 $X$ 的不同欧拉函数值个数，上述定理只说明当 $X$ 很大时这些值几乎都在偶数中；它不能给出 $V(X)$ 的精确增长速度。值域的稀疏程度、数值重复与渐近分布才是研究问题中的本质困难。
+\end{readingnote}
+\subsection{对欧拉函数值域的两侧计数}
+\begin{theorem}[不同欧拉函数值的基本上下界]\label{thm:idx46}
+对实数 $X\ge1$，令 $V(X)=\#\{\varphi(n):n\ge1,\ \varphi(n)\le X\}$。则
+\[
+\boxed{\pi(X+1)\le V(X)\le 1+\lfloor X/2\rfloor,}
+\]
+其中 $\pi(y)$ 表示不超过 $y$ 的素数个数。
+\end{theorem}
+\begin{proof}
+每个素数 $p\le X+1$ 都产生不同的欧拉函数值 $\varphi(p)=p-1\le X$，因此 $V(X)\ge\pi(X+1)$。另一方面，$\varphi(n)$ 的奇数值只有 $1$，其他值必为正偶数。至多有 $1+\lfloor X/2\rfloor$ 种可能取值，故得上界。
+\end{proof}
+\begin{readingnote}
+这两侧界限同时使用了\emph{素数提供的构造}和\emph{偶性给出的禁止值}，比单独计算 $\varphi(n)$ 更接近值域计数问题。但界限之间仍留有很大空间，不能代替原论文讨论的精细渐近式。
+\end{readingnote}
+
+
+\sourceline
+
+\Needspace{8\baselineskip}
+
+
+\section{短埃及分数分解}\label{sec:topic16}
+\topicintro{把分数拆为单位分数，不难；把所需项数压低则困难。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{16}{短埃及分数的最少长度结论。}{贪心算法终止及单位分数拆分。}{E0；025 号说明入口；没有独立 Lean 构建。}
+\studyguide{本科低年级}{有理数运算、取整与归纳}{贪心分解的终止不等于最短项数}
+
+\subsection{研究背景}
+把真分数写成互不相同的单位分数之和，研究最多需要多少项；论文研究 $O(\log\log b)$ 量级。
+\subsection{基础知识}
+贪心取不超过目标分数的最大单位分数，反复相减可构造有限分解；一般项数远不如研究级最优数量。
+\subsection{一个有限算法与它的局限}
+埃及分数把正有理数写成不同单位分数之和。比如
+\[\frac{2}{3}=\frac12+\frac16,\qquad \frac34=\frac12+\frac14.\]
+贪心算法每次选取不超过剩余值的最大单位分数，可为每个正有理数给出有限分解（用最简分数的分子严格下降证明终止）。
+但是“可分解”与“只需很短的分解”之间仍隔着复杂的最优化问题。
+
+\begin{exercise}用不同单位分数表示 $5/6$ 和 $7/10$。\end{exercise}
+
+
+\subsection{贪心分解为什么一定终止}
+\begin{tcolorbox}[keytheorem]
+\begin{theorem}\label{thm:idx47}每个 $0<a/b<1$（$a,b$ 为正整数）都能写成有限个\emph{互异}单位分数之和。\end{theorem}
+\end{tcolorbox}
+\begin{proof}令 $k=\lceil b/a\rceil$，取走 $1/k$ 后有
+\[\frac ab-\frac1k=\frac{ak-b}{bk},\qquad 0\le ak-b<a.\]
+若差为零则结束；否则约分后的新分子严格小于原分子 $a$。按分子做强归纳，算法有限步终止。新余数严格小于 $1/k$，所以下一次选取的单位分数的分母严格大于 $k$，从而每项互异。\end{proof}
+\begin{cautionbox}“存在有限表示”远弱于“所需项数有 $O(\log\log b)$ 的上界”。研究论文的难点在于定量压缩。\end{cautionbox}
+
+\begin{theorem}[贪心分解步数的初等上界]
+设 $0<a<b$，且 $a,b$ 是正整数。埃及分数贪心算法从 $a/b$ 开始，最多经过 $a$ 步便能终止；若先约去公因数，则步数上界为最简分子的值。
+\end{theorem}
+\begin{proof}
+每步使用 $k=\lceil b/a\rceil$，并得到非负余数 $(ak-b)/(bk)$。若余数非零，其\emph{约分前}分子 $ak-b$ 已经落在 $\{1,\ldots,a-1\}$ 中，约分后的正分子自然也不超过 $a-1$。故每完成一个尚未终止的步骤，正分子至少下降 $1$；初始分子为 $a$，最多走 $a$ 步。该估计完全不涉及研究级的最短分解上界。
+\end{proof}
+\begin{readingnote}\textbf{一个量词差异。}“某个具体分数只需三项”是存在性实例，“每个最简分子为 $a$ 的分数至多需要 $a$ 步”是贪心算法的统一界，而“每个分母为 $b$ 的分数具有更短的最优分解”属于另一个研究层次。\end{readingnote}
+
+
+
+
+
+\Needspace{18\baselineskip}
+\subsection{更靠近最短分解：两项表示的整除判据}
+贪心算法保证\emph{存在}表示，却未必使项数最少。若要求恰用两项，这个优化问题可精确化为一个整数因子分解问题。
+\begin{theorem}[两项单位分数的因子分解判据]\label{thm:two-unit-criterion}
+设 $a,b$ 为互素正整数，且 $0<a<b$。存在\emph{互异}正整数 $x,y$ 使
+\[
+\frac ab=\frac1x+\frac1y
+\]
+当且仅当可以找到\emph{不同}正整数 $d_1,d_2$，使
+\[
+\boxed{d_1d_2=b^2,\qquad d_1\equiv d_2\equiv-b\pmod a.}
+\]
+此时 $x=(b+d_1)/a$、$y=(b+d_2)/a$，两者都是正整数且 $x\ne y$。
+\end{theorem}
+\begin{proof}
+假设存在所求表示。两边乘以 $bxy$，得到 $axy=b(x+y)$；再乘以 $a$，并配方：
+\[
+\begin{aligned}
+(ax-b)(ay-b)
+ &=a^2xy-ab(x+y)+b^2\\
+ &=b^2.
+\end{aligned}
+\]
+由于 $a/b=1/x+1/y>1/x$ 且 $a/b>1/y$，有 $ax>b$、$ay>b$，因此
+$d_1=ax-b$、$d_2=ay-b$ 都为正整数，满足乘积及同余条件；由 $x\ne y$ 知 $d_1\ne d_2$。
+
+反过来，设 $d_1,d_2$ 满足条件。因为 $d_i\equiv-b\pmod a$，数
+$x=(b+d_1)/a$、$y=(b+d_2)/a$ 为正整数，且由于 $d_1\ne d_2$，有 $x\ne y$。
+把 $(ax-b)(ay-b)=b^2$ 展开并消去 $b^2$，得
+$a^2xy=ab(x+y)$。因 $a,b,x,y$ 均为正数，两边除以 $abxy$，即得 $a/b=1/x+1/y$。两方向均已证明。
+\end{proof}
+\begin{readingnote}
+\textbf{两项最短性的判断。}当 $0<a<b$ 且 $\gcd(a,b)=1$ 时，若 $a=1$，最短表示恰有一项 $1/b$；若 $a>1$，一项表示不可能，因为 $a/b=1/x$ 将迫使 $ax=b$，与 $a,b$ 互素且 $a>1$ 矛盾。因此，对 $a>1$ 而言，上述整除判据成立当且仅当最短分解长度恰为 $2$。判据不成立时，贪心算法仍可保证存在至少三项的有限表示。
+\end{readingnote}
+\paragraph{算例} 对 $5/6$，取 $d_1=4,d_2=9$，有 $d_1d_2=36$ 且 $d_1\equiv d_2\equiv-6\pmod5$。于是 $x=2,y=3$，得到
+\[
+\frac56=\frac12+\frac13.
+\]
+与其仅靠试凑分母，不如把短表示转换成对 $b^2$ 的整除和同余检查。
+\begin{exercise} 用上述判据核实 $7/10=1/2+1/5$，再判断 $4/13$ 能否写成两个互异单位分数之和。\end{exercise}
+
+
+
+\subsection{一般分母：两项分解的精确计数}
+素数分母的唯一性是因子对极少的特例。对一般分母，因子对较多，但每一种可行表示仍可无重复地计数。
+\begin{theorem}[两项互异单位分数的计数公式]\label{thm:two-unit-exact-count}
+设 $a,b$ 是互素正整数，$0<a<b$。令 $N_2(a,b)$ 为满足
+\[
+\frac ab=\frac1x+\frac1y,\qquad 1\le x<y
+\]
+的正整数对 $(x,y)$ 的个数。那么
+\[
+\boxed{N_2(a,b)=\#\bigl\{d\mid b^2:1\le d<b,\ d\equiv-b\pmod a\bigr\}.}
+\]
+特别地，记 $\tau(n)$ 为 $n$ 的正因子个数，则
+\[
+0\le N_2(a,b)\le\frac{\tau(b^2)-1}{2}.
+\]
+\end{theorem}
+\begin{proof}
+由前述配方恒等式，任一表示都给出
+\[
+d=ax-b>0,\qquad d'=ay-b>0,\qquad dd'=b^2.
+\]
+由于 $x<y$，有 $d<d'$，因而 $d<b<d'$。整除性 $x=(b+d)/a\in\mathbb Z$ 表明 $d\equiv-b\pmod a$，故每种表示都对应右侧集合中的一个因子。
+
+反过来，若 $d\mid b^2$、$d<b$ 且 $d\equiv-b\pmod a$，置 $d'=b^2/d$，则 $d'>b$。因为 $\gcd(a,b)=1$，由 $dd'=b^2$ 可知 $\gcd(a,d)=1$。又 $a\mid(b+d)$，故
+\[
+d(d'+b)=b^2+bd=b(b+d)\equiv0\pmod a.
+\]
+由 $\gcd(a,d)=1$ 消去 $d$，得到 $d'\equiv-b\pmod a$。这个整数整除论证对 $a=1$ 也成立，不需要谈及模 $1$ 的乘法逆元。
+故 $x=(b+d)/a$ 与 $y=(b+d')/a$ 是正整数，满足 $x<y$，而因子分解判据保证 $a/b=1/x+1/y$。两项表示与上述因子一一对应。
+
+由于 $b^2$ 为完全平方数，其正因子以 $b$ 为中心成对出现，恰有 $(\tau(b^2)-1)/2$ 个因子小于 $b$。所求上界随之成立。
+\end{proof}
+
+\begin{exercise}利用计数公式求 $N_2(3,10)$，并列出全部两项表示。\end{exercise}
+\paragraph{练习参考答案} $10^2=100$ 的正因子中小于 $10$ 的有 $1,2,4,5$，其中 $d\equiv-10\equiv2\pmod3$ 的仅为 $d=2,5$。分别取互补因子 $50$、$20$，得
+\[
+\boxed{\frac3{10}=\frac14+\frac1{20}=\frac15+\frac1{10},\qquad N_2(3,10)=2.}
+\]
+
+
+\begin{theorem}[单位分子的两项表示：约数函数精确公式]\label{thm:unit-numerator-count}
+设 $b\ge2$ 为整数。正单位分数 $1/b$ 表示成两个\emph{互异}正单位分数之和的不同方法数为
+\[
+\boxed{N_2(1,b)=\frac{\tau(b^2)-1}{2}.}
+\]
+若 $b=\prod_{i=1}^r p_i^{e_i}$，该数量进一步等于
+\[
+\frac12\left(\prod_{i=1}^r(2e_i+1)-1\right).
+\]
+\end{theorem}
+\begin{proof}
+在上一计数定理中取 $a=1$，同余条件自动满足。因 $b^2$ 是完全平方数，它的正因子除 $b$ 本身外可按 $d\leftrightarrow b^2/d$ 两两配对，每对恰有一个因子小于 $b$，故数量为 $(\tau(b^2)-1)/2$。唯一分解定理还给出 $\tau(b^2)=\prod_i(2e_i+1)$，代回即得。
+\end{proof}
+\begin{readingnote}
+\textbf{取等条件已显式确定。}上一计数定理的一般上界在 $a=1$ 时\emph{总能取等}；例如 $b=6$ 时 $\tau(36)=9$，因此 $1/6$ 恰有四种不同的两项互异分母表示。分子大于 $1$ 时，同余筛选可能排除某些因子对，不能沿用这一等号。
+\end{readingnote}
+
+\subsection{素数分母时：两项分解的完全判别}
+上述因子分解判据对一般分母 $b$ 需要检验 $b^2$ 的全部因子对。然而当 $b$ 是素数时，可能的因子对极少，判定问题可归结为一次整除计算。
+\begin{theorem}[素数分母的两项互异单位分数判据]\label{thm:prime-denominator-two-units}
+设 $q$ 为素数，$a$ 为满足 $1\le a<q$ 的正整数。则存在不同正整数 $x,y$ 使
+\[
+\frac aq=\frac1x+\frac1y
+\]
+当且仅当 $a\mid(q+1)$。在此条件下，可以取
+\[
+\boxed{x=\frac{q+1}{a},\qquad y=\frac{q(q+1)}{a}.}
+\]
+除去两项的交换，这一表示唯一。
+\end{theorem}
+\begin{proof}
+由于 $q$ 是素数，$q^2$ 的正因子恰为 $1,q,q^2$。上节的因子分解判据要求 $d_1d_2=q^2$ 且 $d_1\ne d_2$，所以只能取无序因子对 $\{d_1,d_2\}=\{1,q^2\}$；因子对 $\{q,q\}$ 对应两项分母相等，必须排除。因子分解判据的两个同余条件于是成为
+\[
+1\equiv-q\pmod a,\qquad q^2\equiv-q\pmod a.
+\]
+第一式等价于 $a\mid(q+1)$；当它成立时，第二式也成立，因为 $q^2+q=q(q+1)$。故必要条件同时也是充分条件。将两个因子依次代入 $x=(q+d_1)/a$、$y=(q+d_2)/a$ 即得明示公式；因为 $q>1$，两分母互异。反过来，这些分母为正整数，且
+\[
+\frac{a}{q+1}+\frac{a}{q(q+1)}
+=\frac{a(q+1)}{q(q+1)}=\frac aq.
+\]
+最后，任何两项表示都对应唯一的无序正因子对，因此交换顺序后没有第二种表示。
+\end{proof}
+\begin{readingnote}
+\textbf{一个可立即应用的特例。}对任意素数 $q>4$，$4/q$ 有两项互异单位分数表示的充要条件是 $q\equiv3\pmod4$。例如
+\[
+\frac4{11}=\frac13+\frac1{33},
+\]
+但 $4/13$ 不存在两项表示，因为 $4\nmid14$。后者仍有三项贪心分解。本定理以\emph{分母为素数}为前提，不能对任意合数分母直接使用。
+\end{readingnote}
+\begin{exercise}若 $q=2$，验证 $1/2=1/3+1/6$；若 $q=17$，求出 $3/17$ 的两项表示，并证明表示唯一。\end{exercise}
+\paragraph{练习答案} 第一问直接通分。第二问中 $17+1=18$ 被 $3$ 整除，因而由定理得唯一的无序表示
+\[\boxed{\frac3{17}=\frac16+\frac1{102}.}\]
+唯一性来自 $17^2$ 的互异正因子对只能是 $\{1,17^2\}$。
+
+
+\subsection{完整运行一次贪心分解}
+以 $5/7$ 为例，取最小的正整数 $n$ 使 $1/n\le5/7$，得 $n=2$。减去 $1/2$：
+\[
+\frac57=\frac12+\frac3{14}.
+\]
+下一步取 $n=\lceil14/3\rceil=5$，得到
+\[
+\frac57=\frac12+\frac15+\frac1{70}.
+\]
+这给出互不相同的单位分数。\emph{算法总能终止}，因为约分前的分子严格下降；但“存在分解”并不意味着“存在预先给定项数的极短分解”，后者才是研究难点。
+
+
+\subsection{把贪心算法写成可复核的整数过程}
+以 $4/13$ 为例。首次取 $k_1=\lceil13/4\rceil=4$，余数为 $3/52$；再次取 $k_2=\lceil52/3\rceil=18$，余数为 $1/468$，因此
+\[
+\boxed{\frac4{13}=\frac14+\frac1{18}+\frac1{468}}.
+\]
+一般步骤是：若 $0<a<b$ 且 $\gcd(a,b)=1$，令 $k=\lceil b/a\rceil$，则
+\[
+\frac ab-\frac1k=\frac{ak-b}{bk},\qquad 0\le ak-b<a.
+\]
+每一步把非负整数分子严格减小（除非已经到零），所以算法有限步终止。\emph{有限步终止}并未控制步骤数是否由某个固定常数限制；“短埃及分数”研究中最困难的部分正是提高统一长度界，而不是单纯存在分解。
+
+
+
+\subsection{单位分数分解并不唯一：任意增加项数}
+\begin{theorem}[单位分数的拆分恒等式]\label{thm:idx48}
+对任意正整数 $m$，有
+\[
+\boxed{\frac1m=\frac1{m+1}+\frac1{m(m+1)}.}
+\]
+如果一个正有理数已经写成互异单位分数之和，且最大分母 $m\ge2$，那么可以把\emph{最大分母}对应的一项按此式替换成两项，得到一个项数增加 $1$、各分母仍互异的分解。重复操作，可构造任意更多项的分解。特别地，这对任意真分数的埃及分数表示均适用。
+\end{theorem}
+\begin{proof}
+把右端通分即可得到
+\[
+\frac1{m+1}+\frac1{m(m+1)}=\frac{m+1}{m(m+1)}=\frac1m.
+\]
+若原分解的最大分母为 $m\ge2$，则新分母 $m+1$ 与 $m(m+1)$ 都严格大于 $m$，且由于 $m\ge2$ 二者互不相等。因此既不与任何旧分母重复，也彼此不同。逐次在最大分母项上使用恒等式即可迭代。若 $m=1$，两项均为 $1/2$，此时只得到恒等式 $1=1/2+1/2$，\emph{不再是互异单位分数分解}，不能套用上述保互异性结论。
+\end{proof}
+\begin{readingnote}
+这里的核心区别是：\emph{存在分解}、\emph{可以增加分解项数}，都比\emph{找到最少项数}容易。官方的短埃及分数研究还包含最短长度的 $\Theta(\log\log b)$ 级别结论及对预指定分母的约束，详见形式化范围说明\cite{srcegyptdoc,srcegyptpaper}；本讲义只独立证明了贪心终止性和上述拆分性质。
+\end{readingnote}
+\begin{exercise}从 $\frac23=\frac12+\frac16$ 出发，依次构造三项和四项的互异单位分数表示，检查各分母是否严格不同。\end{exercise}
+
+\sourceline
+
+\Needspace{8\baselineskip}
+
+
+\section{大素数间隔的正下密度}\label{sec:topic17}
+\topicintro{阶乘立刻产生很长的合数串；“有正密度”远强于“存在任意长”。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{17}{较大素数间隔的频率与下密度。}{中国剩余定理构造固定长度合数块。}{E0；固定长度正密度不等于相对 $\log p$ 的大间隔密度。}
+\studyguide{本科低年级}{中国剩余定理与素数}{固定长度合数块的密度不等于大素数间隔密度}
+
+\subsection{研究背景}
+设 $p_n$ 为第 $n$ 个素数，研究 $p_{n+1}-p_n$ 超过常数倍 $\log p_n$ 的间隔是否占正比例。
+\subsection{基础知识}
+除 $2$、$3$ 之间外，相邻奇素数差为偶数，因为奇数之差为偶数。这是素数间隔的最简单结构。
+\begin{exercise}列出前十五个素数间隔并标出最大值。\end{exercise}
+
+
+\subsection{阶乘构造保证任意长的素数间隔}
+\begin{theorem}\label{thm:idx49}对于每个正整数 $L$，存在至少 $L$ 个连续合数。\end{theorem}
+\begin{proof}取 $N=(L+1)!$。连续整数 $N+2,N+3,\ldots,N+L+1$ 中，$N+j$ 被 $j$ 整除，且 $1<j<N+j$，故全部为合数。\end{proof}
+这个论证说明素数间隔\emph{无上界}，却丝毫不能证明大间隔在全部素数间具有正的下密度。一个极罕见现象仍可能无穷多次出现。
+
+
+
+\subsection{两种“出现很多次”不能混淆}
+阶乘构造 $N!+2,\ldots,N!+N$ 给出连续 $N-1$ 个合数，因此可出现任意长的素数间隔。但这只说明\emph{存在无穷多长间隔}，不能证明达到给定规模的间隔在所有素数间隔中有\emph{正的下密度}。后者是统计频率命题，需要对大量位置建立统一计数下界。
+
+
+\subsection{任意长间隔与正密度不是一回事}
+令 $p_1<p_2<\cdots$ 为素数序列。阶乘法对任意给定 $L$ 都构造出一个含至少 $L$ 个连续合数的区间，所以能得到\emph{无限多个足够大的空档规模}；但这一构造的起点约为 $(L+1)!$，极为稀疏。
+\par
+如果研究命题要求某类素数间隔在前 $N$ 个间隔中占有正比例，就必须证明存在 $\delta>0$，使
+\[
+\liminf_{N\to\infty}\frac1N\#\{1\le k\le N:\text{第 $k$ 个间隔满足目标性质}\}\ge\delta.
+\]
+\begin{questionbox}
+\textbf{量词对照。}“对于每个 $L$ 都存在一个长间隔”只写作 $\forall L\,\exists k$；“正下密度”断言的是\emph{以正比例频繁出现}。前者单靠阶乘能解决，后者绝对不能由一个稀疏构造推出。
+\end{questionbox}
+
+
+
+\subsection{第二种完整构造：中国剩余定理让每个位置有专属素因子}
+\begin{lemma}[两模数的中国剩余定理]
+若 $\gcd(m,n)=1$，则对任意整数 $a,b$，方程
+\[
+x\equiv a\pmod m,\qquad x\equiv b\pmod n
+\]
+有整数解，且解在模 $mn$ 意义下唯一。
+\end{lemma}
+\begin{proof}
+由裴蜀定理，存在整数 $u,v$ 满足 $um+vn=1$。取
+$x=avn+bum$，则 $x\equiv a\pmod m$、$x\equiv b\pmod n$。若 $x,y$ 都满足同余，则 $m\mid(x-y)$ 和 $n\mid(x-y)$；互素性给出 $mn\mid(x-y)$。
+\end{proof}
+\begin{theorem}[任意指定长度的合数块]\label{thm:idx50}
+对每个正整数 $L$，存在无穷多个正整数 $N$，使 $N+1,N+2,\ldots,N+L$ 全为合数。
+\end{theorem}
+\begin{proof}
+选取 $L$ 个两两不同的素数 $q_1,\ldots,q_L$。连续应用中国剩余定理，取整数 $N_0$ 使
+\[
+N_0\equiv-j\pmod{q_j}\qquad(1\le j\le L).
+\]
+令 $Q=\prod_{j=1}^Lq_j$，则每个 $N=N_0+tQ$ 仍满足这些同余。取任意充分大的正整数 $t$，使 $N+j>q_j$，于是 $q_j$ 是 $N+j$ 的真因子，故 $N+j$ 为合数。可用任意大 $t$，所以这样的合数块无穷多。
+\end{proof}
+\begin{theorem}[固定长度合数块的正自然密度下界]\label{thm:idx51}
+给定 $L\ge1$，任选两两不同的素数 $q_1,\ldots,q_L$ 并令 $Q=\prod_{j=1}^Lq_j$。则满足 $N+1,\ldots,N+L$ 全为合数的正整数起点 $N$ 的自然下密度至少是 $1/Q>0$。
+\end{theorem}
+\begin{proof}
+上一定理构造的同余条件给出一个模 $Q$ 的剩余类 $N\equiv N_0\pmod Q$。除去有限多个不满足 $N+j>q_j$ 的小起点后，此剩余类的全部正整数都产生长度为 $L$ 的连续合数块。一个模 $Q$ 剩余类的自然密度为 $1/Q$，删去有限个元素不改变自然密度，故所有合数块起点的下密度至少为 $1/Q$。
+\end{proof}
+\begin{readingnote}
+\textbf{严格区分两种密度。}上面的\emph{正密度}统计的是\emph{固定长度 $L$ 的合数块起点}，分母是所有正整数起点。原研究问题则统计满足 $p_{n+1}-p_n>c\log p_n$ 的\emph{素数间隔}，分母是素数间隔的总数，而且目标长度随 $n$ 增大。把固定 $L$ 的算术级数构造直接用于后者是错误的。
+\end{readingnote}
+
+\sourceline
+
+\Needspace{8\baselineskip}
+
+
+\section{高斯护城河问题}\label{sec:topic18}
+\topicintro{用格点范数识别高斯素数，思考为何无穷跳跃通道可能不存在。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{18}{高斯素数护城河问题。}{高斯整数的欧几里得性质及素元例子。}{E0；特殊素元例子不说明整条路径的存在性。}
+\studyguide{本科高年级}{高斯整数、范数与整除}{欧几里得整环不等于素数几何通道不存在}
+
+\subsection{研究背景}
+在复平面整数格点 $\mathbb Z[i]$ 中，仅沿高斯素数跳跃且步长有统一上界，能否无限走下去？官方论文给出否定主张。
+\subsection{基础知识}
+高斯整数是 $a+bi$（$a,b\in\mathbb Z$）；范数 $N(a+bi)=a^2+b^2$，且 $N(zw)=N(z)N(w)$，可直接展开证明。
+\begin{exercise}证明范数乘法性，并找出范数为 5 的高斯整数。\end{exercise}
+
+
+\subsection{范数给出的素性充分条件}
+\begin{theorem}\label{thm:idx52}若 $z=a+bi\in\mathbb Z[i]$ 且 $a^2+b^2$ 是通常的正素数，则 $z$ 在高斯整数环中不可约。\end{theorem}
+\begin{proof}如 $z=uv$，则 $N(z)=N(u)N(v)$；范数都是非负整数，且仅单位 $\pm1,\pm i$ 的范数等于 $1$。若 $N(z)$ 为素数，则 $N(u)$、$N(v)$ 必有一个为 $1$，因而一个因子是单位，$z$ 不可约。\end{proof}
+例如 $N(1+2i)=5$，故 $1+2i$ 是高斯素数。这条充分条件并不描述全部高斯素数，尤其轴上的素性需要另外分类。
+
+
+
+
+\subsection{逆命题为何不成立：范数不是素数的高斯素数}
+\begin{theorem}[整数 $3$ 在高斯整数环中不可约]\label{thm:idx53}
+把通常的素数 $3$ 看成高斯整数 $3+0i$。它在 $\mathbb Z[i]$ 中不可约，但其范数是合数 $N(3)=9$。
+\end{theorem}
+\begin{proof}
+若 $3=uv$ 且 $u,v$ 都不是单位，则 $N(u),N(v)$ 均为大于 $1$ 的整数，满足 $N(u)N(v)=9$。于是只能有 $N(u)=N(v)=3$。然而整数平方模 $4$ 只能为 $0$ 或 $1$，因此方程 $a^2+b^2=3$ 不可能有整数解。矛盾，故 $3$ 不可约。
+\end{proof}
+\begin{readingnote}
+\textbf{结构区别。}“范数为普通素数”是高斯素性的充分条件，而非必要条件。无限跳跃路径是否存在则属于\emph{整张高斯素数格点图的连通性}问题；本节证明的不可约性不能替代此类全局几何研究。
+\end{readingnote}
+\begin{exercise}证明 $2=-i(1+i)^2$，并说明普通整数 $2$ 在 $\mathbb Z[i]$ 中为何不是高斯素数。\end{exercise}
+\subsection{补足逻辑环节：为什么不可约就等于高斯素数}
+\begin{theorem}[高斯整数的欧几里得除法]\label{thm:idx54}
+对任意 $z,w\in\mathbb Z[i]$ 且 $w\ne0$，存在 $q,r\in\mathbb Z[i]$ 使 $z=qw+r$，并且 $r=0$ 或 $N(r)<N(w)$。从而 $\mathbb Z[i]$ 是欧几里得整环；在其中每个不可约元都是素元。
+\end{theorem}
+\begin{proof}
+写 $z/w=u+vi$，其中 $u,v\in\mathbb R$。取整数 $a,b$ 分别是最接近 $u,v$ 的整数，使 $|u-a|,|v-b|\le1/2$；令 $q=a+bi$、$r=z-qw$。由于复数范数乘法性，
+\[
+\frac{N(r)}{N(w)}=|u-a|^2+|v-b|^2\le\frac12<1.
+\]
+因此 $r=0$ 或 $N(r)<N(w)$，欧几里得除法成立。
+
+若 $\alpha$ 不可约且 $\alpha\mid uv$，假设 $\alpha\nmid u$。欧几里得算法与裴蜀恒等式给出 $x\alpha+yu=1$，因为不可约性保证 $\gcd(\alpha,u)$ 为单位。两边乘 $v$，得到 $v=x\alpha v+yuv$，右端两项均被 $\alpha$ 整除，故 $\alpha\mid v$。这正是素元的定义。
+\end{proof}
+\begin{readingnote}
+至此，前面利用范数判定的\emph{不可约性}才获得充分的逻辑依据，可以确切称作\emph{高斯素数}。省略“欧几里得整环中不可约元即素元”这一步，会使讲义从一个代数概念跳到另一个而缺少证明。
+\end{readingnote}
+
+
+\Needspace{8\baselineskip}
+
+
+\section{素数 \texorpdfstring{$p$}{p} 的前一个数的素因子}\label{sec:topic19}
+\topicintro{把素数的前驱分解为素因子，研究它们在对数尺度上的图景。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{19}{素数 $p$ 前驱 $p-1$ 的大素因子。}{乘法阶整除 $p-1$ 的基础性质。}{E0；局部整除定理未建立前驱素因子渐近。}
+\studyguide{本科高年级}{模素数群与乘法阶}{周期函数模型与研究级度量结论不同}
+
+\subsection{研究背景}
+把 $p-1$ 分解为素因子，研究各素因子的对数大小所形成的统计分布。
+\subsection{基础知识}
+若 $p>2$ 是素数，则 $p-1$ 必为偶数，所以 $2\mid(p-1)$；更精细的素因子分布远不是这一观察可以推出的。
+\begin{exercise}分解前十个奇素数各自的 $p-1$。\end{exercise}
+
+\subsection{补充讨论}
+对奇素数 $p$，$p-1$ 为偶数，因此其最小素因子必为 $2$。但研究各素因子在 $\log p$ 尺度上的分布，需要处理随 $p$ 变化的整体因子结构，不能被“总有因子 2”取代。
+
+
+
+\subsection{用归一化对数把素因子分解变成分拆问题}
+\begin{theorem}[对数权重总和为一]\label{thm:idx55}
+对奇素数 $p$，把 $p-1$ 写成互异素数幂的乘积
+\[
+p-1=q_1^{e_1}\cdots q_r^{e_r},
+\]
+并定义 $\theta_j=e_j\log q_j/\log(p-1)$。则每个 $\theta_j>0$，且
+\[
+\theta_1+\cdots+\theta_r=1.
+\]
+\end{theorem}
+\begin{proof}
+对唯一分解式取自然对数，得 $\log(p-1)=\sum_j e_j\log q_j$。由于 $p>2$，分母严格正，除以它即可。
+\end{proof}
+\begin{readingnote}
+于是研究 $p-1$ 的素因子分布，可以看成研究 $1$ 如何被若干个正权重 $\theta_j$ 分割。这是一个严谨的建模，但绝不能从“各权重之和为一”推出权重的随机极限分布：还需研究素数 $p$ 变化时的算术相关。
+\end{readingnote}
+\subsection{模素数乘法群与 $p-1$ 的联系}
+\begin{theorem}[费马小定理的计数证明]\label{thm:idx56}
+若 $p$ 是素数且 $p\nmid a$，则 $a^{p-1}\equiv1\pmod p$。
+\end{theorem}
+\begin{proof}
+乘以 $a$ 在非零剩余类 $1,\ldots,p-1$ 上形成一个置换。把各项相乘有
+\[
+a^{p-1}(p-1)!\equiv(p-1)!\pmod p.
+\]
+因为 $p$ 与 $(p-1)!$ 互素，可约去阶乘得到结论。
+\end{proof}
+作为结果，$a$ 在模 $p$ 乘法群中的阶必整除 $p-1$。但“整除 $p-1$”仍不足以决定所有因子的统计规律。
+\begin{lemma}[乘法阶必整除 $p-1$]
+设 $p$ 为素数、$p\nmid a$，并令 $d$ 是满足 $a^d\equiv1\pmod p$ 的最小正整数。则 $d\mid(p-1)$。
+\end{lemma}
+\begin{proof}
+由费马小定理有 $a^{p-1}\equiv1\pmod p$。设 $p-1=qd+r$，其中 $0\le r<d$。于是
+\[
+1\equiv a^{p-1}=(a^d)^qa^r\equiv a^r\pmod p.
+\]
+由 $d$ 的最小性，只能有 $r=0$，因而 $d\mid(p-1)$。
+\end{proof}
+
+\begin{exercise}对 $p=31,43,61$ 分解 $p-1$，求各 $\theta_j$ 的近似值，并验证它们的和为 $1$。\end{exercise}
+
+\sourceline
+
+\Needspace{8\baselineskip}
+
+
+\section{非齐次丢番图逼近}\label{sec:topic20}
+\topicintro{有理逼近增加一个偏移量，原本的抽屉原理会怎样变化？}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{20}{非齐次有理逼近的研究级界。}{无理旋转稠密性及有限近似现象。}{E0；未核对非齐次目标的量词与均匀性。}
+\studyguide{本科高年级}{非齐次逼近、模一分布}{固定误差稠密性不控制误差趋零速率}
+
+\subsection{研究背景}
+给定实数偏移 $\gamma$ 和误差函数 $\psi(q)$，研究不等式 $\|qx-\gamma\|<\psi(q)$ 无穷多次成立的条件。
+\subsection{基础知识}
+对任意实数 $t$，定义 $\|t\|=\min_{n\in\mathbb Z}|t-n|$。最近整数总存在，所以 $0\le\|t\|\le1/2$。
+\begin{exercise}计算 $\|1/3\|,\|5/4\|,\|-7/3\|$。\end{exercise}
+
+\subsection{补充讨论}
+最近整数距离 $\|x\|=\min_{m\in\mathbb Z}|x-m|$ 满足 $0\le\|x\|\le1/2$，并且 $\|x+y\|\le\|x\|+\|y\|$。加入偏移 $\gamma$ 后，研究条件变为 $\|qx-\gamma\|<\psi(q)$，与齐次逼近 $\|qx\|$ 的对称性不同。
+
+
+
+
+
+\subsection{有理旋转的轨道总是有限的}
+\begin{theorem}[有理数的模一轨道]\label{thm:idx57}
+若 $\alpha=a/b\in\mathbb Q$ 为最简分数（$b>0$），则序列
+\[
+\{q\alpha\}\qquad(q=1,2,3,\ldots)
+\]
+只取 $b$ 个不同的值，即 $0,1/b,\ldots,(b-1)/b$ 的某种排列。若 $\gamma$ 不与其中任何数模 $1$ 同余，则存在 $\delta>0$，使所有正整数 $q$ 都满足 $\|q\alpha-\gamma\|\ge\delta$。
+\end{theorem}
+\begin{proof}
+分子 $a$ 与分母 $b$ 互素，所以乘以 $a$ 将模 $b$ 的剩余类置换，$qa\pmod b$ 随 $q$ 遍历全部剩余类。若 $\gamma$ 不在这一有限轨道上，则它到轨道每个点的圆周距离都严格为正，有限个正数的最小值 $\delta$ 仍为正。
+\end{proof}
+\subsection{无理旋转具有稠密轨道}
+\begin{theorem}[无理旋转的稠密性]\label{thm:idx58}
+若 $\alpha$ 无理，则集合 $\{\{q\alpha\}:q\in\mathbb N\}$ 在 $[0,1)$ 中稠密。特别地，对任意 $\gamma\in\mathbb R$、任意 $\varepsilon>0$，有无穷多个正整数 $q$ 使
+\[
+\|q\alpha-\gamma\|<\varepsilon.
+\]
+\end{theorem}
+\begin{proof}
+固定 $N\ge2$。把 $0,\{\alpha\},\ldots,\{N\alpha\}$ 放入长度为 $1/N$ 的 $N$ 个半开区间。由抽屉原理，有 $1\le h\le N$ 满足 $0<\|h\alpha\|<1/N$（无理性保证严格大于零）。设 $\delta=\|h\alpha\|$。数列 $0,\pm\delta,\pm2\delta,\ldots$ 在模 $1$ 圆周上，以间距不超过 $\delta$ 的网格接近每个点；选取使 $h\alpha$ 模 $1$ 为正或负 $\delta$ 的方向，正倍数 $kh\alpha$ 的轨道本身就覆盖这一 $\delta$-网。故 $\{q\alpha\}$ 在圆周上 $1/N$-稠密，令 $N\to\infty$ 得稠密性。对任何起始指标 $Q$，尾部轨道 $\{(Q+q)\alpha\}$ 是整条轨道平移 $Q\alpha$，仍稠密，因而目标邻域中有无穷多个指标。
+\end{proof}
+\begin{readingnote}
+固定 $\varepsilon$ 的\emph{无限可逼近}，与 $\varepsilon=\psi(q)\to0$ 时能否无限次逼近，是截然不同的问题。后者要求追踪误差随分母增大而缩小的速度；本定理并没有给出这种速率，因此也没有完成原始非齐次度量逼近的研究级问题。
+\end{readingnote}
+
+\clearpage
+\part{原合订本十题：图论、矩阵与组合}
+
+
+\Needspace{8\baselineskip}
+
+
+\section{第二邻域猜想（西摩猜想）}\label{sec:topic21}
+\topicintro{一个所有本科生都能读懂的图论猜想，证明却需要出人意料的极值结构。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{21}{Seymour 第二邻域猜想。}{无环图、出度至多 $1$ 及特殊竞赛图情形。}{E0；存在 Main.lean 入口，但未独立编译或等价比对。}
+\studyguide{本科低年级}{有向图、度数、路径}{特殊情形的证明不等于一般猜想}
+
+\subsection{题意}
+设 $D=(V,E)$ 为有限非空简单有向图，任意两点之间至多存在一个方向的边。定义
+\[N^+(v)=\{u:(v,u)\in E\},\qquad N^{++}(v)=\{w:\exists u,\;v\to u\to w\}\setminus N^+(v).\]
+Seymour 猜想断言存在 $v$，使 $|N^+(v)|\le |N^{++}(v)|$。其中应仔细处理是否排除 $v$ 本身和允许二步可达同时一步可达的情形；这里使用\emph{恰好两步且非一步}的版本。
+
+\subsection{图解：三点有向环与邻域的区分}
+以 $v_0\to v_1\to v_2\to v_0$ 为例，图~\ref{fig:three-cycle} 中的实线箭头是有向边；对 $v_0$ 而言，第一出邻域为 $\{v_1\}$，第二出邻域为 $\{v_2\}$，两者的基数均为 $1$。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.0,every node/.style={font=\small}]
+  \coordinate (A) at (0,2.15);\coordinate (B) at (-2.5,-.25);\coordinate (C) at (2.5,-.25);
+  \draw[->,teal,line width=.95pt,shorten >=8pt,shorten <=8pt] (A)--(B);
+  \draw[->,teal,line width=.95pt,shorten >=8pt,shorten <=8pt] (B)--(C);
+  \draw[->,teal,line width=.95pt,shorten >=8pt,shorten <=8pt] (C)--(A);
+  \foreach \nm/\p in {v_0/A,v_1/B,v_2/C} {
+     \node[draw=navy,fill=white,circle,minimum size=9.5mm,line width=.75pt] at (\p) {$\nm$};
+  }
+\end{tikzpicture}
+\caption{三点有向环：实线箭头表示图中的有向边；由 $v_0$ 出发的两步路径为 $v_0\to v_1\to v_2$。}
+\label{fig:three-cycle}
+\end{figure}
+
+\subsection{本科基础推导}
+\begin{theorem}\label{thm:idx59}任何有限无有向环的有向图均存在符合猜想的顶点。\end{theorem}
+\begin{proof}若每个顶点都有出边，则从任意点沿出边不断行走。因为点数有限，某个点必定重复，构成有向环，矛盾。所以存在出度为零的顶点 $v$。这时两个出邻域皆为空，故 $0=|N^+(v)|=|N^{++}(v)|$。\end{proof}
+\begin{theorem}\label{thm:idx60}若有限有向图不含自环及反向双边，且每个顶点的出度至多为 $1$，则存在满足第二邻域不等式的顶点。\end{theorem}
+\begin{proof}若存在出度为 $0$ 的点，结论同上。否则各点出度恰为 $1$。从某点不断沿唯一出边行走，必进入长度至少 $3$ 的有向环（没有自环或反向双边）。任取该环上一点 $v$，其一步后继 $u$、两步后继 $w$ 互不相同。于是 $|N^+(v)|=1$ 且 $|N^{++}(v)|\ge1$。\end{proof}
+\subsection{形式化线索和关键困难}
+官方主文件声明了 \texttt{exists\_goodVertex}，依赖化归、裁剪与极值反证模块。证明结构可概括为：从反例构造满足严格增长性质的图，再通过极值论证得到矛盾。这里仅介绍结构，并未替代原证明的技术引理。
+\paragraph{核验入口} \url{https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/SecondNeighborhood/Main.lean}\,\cite{oaurl1}
+
+\begin{exercise}证明有限有向图中每个点都有正出度，则一定存在有向环。\end{exercise}
+\begin{exercise}尝试枚举不含自环及反向双边、具有 $3$ 或 $4$ 个顶点的有向图，找出所有符合猜想的顶点。\end{exercise}
+
+
+\subsection{结构性特例：正则竞赛图中每个顶点都合格}
+\begin{theorem}\label{thm:idx61}
+设 $T$ 是一个有限正则竞赛图，即每对不同顶点恰有一条定向边，且所有顶点出度相等。则对每个顶点 $v$，
+\[
+|N^+(v)|=|N^{++}(v)|.
+\]
+因此每个顶点都是 Seymour 意义下的好顶点。
+\end{theorem}
+\begin{proof}
+设共有 $n$ 个顶点，每个顶点的出度为 $d$。统计全部有向边得 $nd=n(n-1)/2$，所以 $d=(n-1)/2$，且每个顶点的入度也为 $d$。固定 $v$，记 $A=N^+(v)$。
+
+现取任意入邻点 $w$，即 $w\to v$。若 $w\notin N^{++}(v)$，那么对每个 $u\in A$，都不能有 $u\to w$。竞赛图中两点必有一个方向，故 $w\to u$ 对所有 $u\in A$ 成立。再加上 $w\to v$，便有 $d^+(w)\ge|A|+1=d+1$，矛盾。
+
+因此 $v$ 的每个入邻点都能从 $v$ 经两步到达；这些点恰好是除 $v$ 和 $A$ 之外的全部点，所以
+\[
+N^{++}(v)=N^-(v),\qquad |N^{++}(v)|=d=|A|.
+\]
+\end{proof}
+\begin{readingnote}
+这个证明清晰显示了研究问题中最自然的矛盾结构：假如某个入邻点不能由两步到达，它就必须指向 $v$ 的整个第一出邻域，从而获得过大的出度。正则性恰好禁止这种情况；一般不含反向双边的有向图不存在统一的出度条件，所以研究级证明会复杂得多。
+\end{readingnote}
+\begin{exercise}画出 $5$ 个顶点的正则竞赛图：取顶点 $0,1,2,3,4$，由 $i$ 指向 $i+1$ 与 $i+2$（下标模 $5$）。逐点列出一、二出邻域。\end{exercise}
+
+\sourceline
+
+\Needspace{8\baselineskip}
+\section{循环阿达马矩阵猜想}\label{sec:topic22}
+\topicintro{矩阵正交、循环序列与傅里叶谱，是同一组约束的三种语言。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{22}{循环 Hadamard 猜想。}{阶数 $4\mid n$、平方阶与循环差集必要条件。}{E0；形式化入口存在，未证明对所有 $n>4$ 不存在。}
+\studyguide{本科高年级}{线性代数、离散傅里叶变换}{必要整除条件不保证矩阵存在}
+
+\subsection{题意}
+$n\times n$ 实矩阵 $H$ 为阿达马矩阵，是指其元素全为 $\pm1$ 且
+\[HH^{\mathsf T}=nI_n.\]
+若每一行由上一行循环平移得到，则称为循环阿达马矩阵。经典猜想断言只可能有阶数 $1$ 和 $4$。
+\subsection{可独立证明的必要条件}
+\begin{tcolorbox}[keytheorem]
+\begin{theorem}\label{thm:idx62}若 $n>2$ 且存在 $n$ 阶阿达马矩阵，则 $4\mid n$。\end{theorem}
+\end{tcolorbox}
+\begin{proof}
+任意两行正交。通过将列乘以 $-1$，可令第一行全为 $+1$；必要时逐行乘以 $-1$ 不改变正交性；但这里只需列变号即可。因此其余各行恰有 $n/2$ 个 $+1$ 和 $n/2$ 个 $-1$，故 $n$ 为偶数。任取另两行，按两行在各列的符号组合 $(++),(+-),(-+),(--)$ 分类，其数量分别为 $a,b,c,d$。两行分别与第一行正交以及相互正交，得到
+\[a+b=c+d,\quad a+c=b+d,\quad a+d=b+c.\]
+解得 $a=b=c=d=n/4$，它们都是整数，因此 $4\mid n$。
+\end{proof}
+\subsection{循环结构的特殊性}
+将循环矩阵首行记为 $a_0,\ldots,a_{n-1}\in\{\pm1\}$。正交条件等价于周期自相关
+\[\sum_{j=0}^{n-1}a_j a_{j+k}=0\quad(1\le k<n),\qquad \sum_{j=0}^{n-1}a_j^2=n,\]
+下标模 $n$。因此矩阵论问题可化成有限 $\pm1$ 序列的周期自相关问题。完整猜想的证明难点远远超过 $4\mid n$ 这一必要条件。
+\paragraph{核验入口} \url{https://github.com/openai/math/blob/main/lean/OAI/LinearAlgebra/CirculantHadamard/Main.lean}\,\cite{oaurl2}
+
+\begin{exercise}验证 $\begin{pmatrix}1&1&1&-1\\-1&1&1&1\\1&-1&1&1\\1&1&-1&1\end{pmatrix}$ 是循环阿达马矩阵。\end{exercise}
+\begin{exercise}用离散傅里叶变换证明：全部非零周期自相关为零，当且仅当各离散傅里叶系数的模平方都等于 $n$。\end{exercise}
+
+
+\subsection{把周期相关转换成频谱}
+令 $a_j\in\{\pm1\}$，周期自相关为 $C(k)=\sum_{j=0}^{n-1}a_ja_{j+k}$（下标模 $n$），定义傅里叶变换
+\[\widehat a(r)=\sum_{j=0}^{n-1}a_j e^{-2\pi irj/n}.\]
+\begin{theorem}\label{thm:idx63}若由 $a$ 生成的循环矩阵满足 $HH^{\mathsf T}=nI$，则对所有 $r$ 有 $|\widehat a(r)|^2=n$，尤其 $n$ 是完全平方数。\end{theorem}
+\begin{proof}矩阵各行正交等价于 $C(0)=n$ 且 $C(k)=0$（$k\not\equiv0\pmod n$）。另一方面，展开模平方、令 $k=j-\ell$，得到
+\[|\widehat a(r)|^2=\sum_{k=0}^{n-1}C(k)e^{-2\pi i rk/n}=n.\]
+取 $r=0$ 得 $n=|\sum_ja_j|^2$。右边是整数平方。\end{proof}
+\subsection{把两个必要条件拼在一起：阶数只能是四倍平方数}
+\begin{theorem}\label{thm:idx64}
+设 $H$ 为 $n\times n$ 的循环 $\pm1$ 矩阵，且 $HH^{\mathsf T}=nI$。若 $n>2$，则存在正整数 $u$ 使
+\[
+\boxed{n=4u^2.}
+\]
+\end{theorem}
+\begin{proof}
+由于 $H$ 循环，每行元素之和相同，记为整数 $s$。令 $\boldsymbol1$ 为全 $1$ 列向量，则 $H\boldsymbol1=s\boldsymbol1$。由 $H^{\mathsf T}\boldsymbol1=s\boldsymbol1$（列和也都为 $s$），有
+\[
+n\boldsymbol1=HH^{\mathsf T}\boldsymbol1=s^2\boldsymbol1,
+\]
+因此 $n=s^2$ 是整数平方。
+
+另一方面，任意 $n>2$ 阶 $\pm1$ Hadamard 矩阵必须有 $4\mid n$。为看清原因，可以逐列取负并逐行取负，使第一行、第一列全为 $+1$。取第一行以外的两行；它们都与第一行正交，所以各有 $n/2$ 个 $+1$、$n/2$ 个 $-1$。设这两行中符号对 $++,+-,-+,--$ 的出现次数依次为 $a,b,c,d$。由两行各自的正负平衡，$a+b=a+c=n/2$，故 $b=c$；由两行互相正交，$a+d=b+c$。解得 $a=b=c=d=n/4$，所以 $4\mid n$。
+
+既然整数平方 $s^2=n$ 被 $4$ 整除，$s$ 必为偶数。写 $s=2u$，得到 $n=4u^2$。
+\end{proof}
+\subsection{最小非平凡实例确实存在}
+取
+\[
+H=\begin{pmatrix}
+-1&1&1&1\\ 1&-1&1&1\\1&1&-1&1\\1&1&1&-1
+\end{pmatrix}=J_4-2I_4.
+\]
+四行彼此正交，每行长度平方为 $4$；同时行与行循环移位，因此这是一个 $4$ 阶循环 Hadamard 矩阵。
+\begin{readingnote}
+$4\mid n$ 与 $n=s^2$ 是两个\emph{必要条件}；它们共同限制 $n$ 只能取 $4,16,36,64,\ldots$ 这些形式，却不保证这些阶数都存在循环 Hadamard 矩阵。排除 $n>4$ 才是研究级猜想的真正任务。
+\end{readingnote}
+
+\sourceline
+
+
+\subsection{循环差集是必要的组合结构}
+傅里叶条件使矩阵的正交性得到清楚表述，但还可以再向前走一步：把首行中所有负号的位置单独取出，便得到一个具有恒定差数的循环差集。这正是从矩阵进入组合设计的桥梁。
+\begin{theorem}[循环阿达马矩阵诱导的差集参数]\label{thm:idx65}
+设 $H$ 为 $n>2$ 阶循环阿达马矩阵，$n=4u^2$，其中 $u$ 为正整数。令首行 $a_j=1-2\mathbf{1}_{D}(j)$，$D\subseteq\mathbb Z/n\mathbb Z$，$k=|D|$。则存在符号 $\varepsilon\in\{1,-1\}$，使
+\[
+ k=2u^2+\varepsilon u,\qquad
+ |D\cap(D+t)|=u^2+\varepsilon u\quad(0\ne t\in\mathbb Z/n\mathbb Z).
+\]
+因此非零差 $t$ 在有序差表 $\{x-y:x,y\in D,\ x\ne y\}$ 中出现的次数与 $t$ 无关。
+\end{theorem}
+\begin{proof}
+记 $b_j=\mathbf{1}_{D}(j)$。循环正交性给出对每个非零 $t$，
+\[
+0=\sum_{j=0}^{n-1}a_ja_{j+t}
+ =\sum_j(1-2b_j)(1-2b_{j+t})
+ =n-4k+4\sum_j b_jb_{j+t}.
+\]
+这里两个 $-2b$ 项各贡献 $-2k$，而末项恰是 $4|D\cap(D-t)|$；由于 $t$ 遍历所有非零剩余类，可统一记为 $\lambda$。于是
+\[\lambda=k-\frac n4=k-u^2.\]
+另一方面，首行元素之和 $s=n-2k$。循环矩阵的正交条件蕴含 $s^2=n=4u^2$，故 $s=\pm2u$，从而 $k=2u^2\mp u$，并有 $\lambda=u^2\mp u$。把共同符号重记为 $\varepsilon$，即得到结论。
+最后，给定非零 $t$，满足 $x-y=t$ 的有序点对 $(x,y)\in D^2$ 与 $D\cap(D+t)$ 中的点一一对应，因此出现次数恰为 $\lambda$。
+\end{proof}
+\begin{readingnote}
+必要参数式还满足 $k(k-1)=(n-1)\lambda$：左边计数 $D$ 内互异点的有序对，右边按非零差分组计数。它是内部一致性检查，不构成循环差集的存在性证明。特别是 $n=4u^2$ 及上述整数组合参数均\emph{不保证}有循环阿达马矩阵。
+\end{readingnote}
+\begin{exercise}取 $n=4$、$D=\{0\}$，计算四个循环移位的相关和，核对 $u=1,k=1,\lambda=0$。
+\end{exercise}
+
+
+\Needspace{8\baselineskip}
+\section{完全图的交叉数}\label{sec:topic23}
+\topicintro{一张图能给交叉数上界；对所有图画证明下界才是本质。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{23}{完全图的经典交叉数公式。}{五点双重计数、交叉数引理。}{E0；这些下界不等于经典精确公式。}
+\studyguide{本科低年级可入门}{平面图、欧拉公式、双重计数}{交叉数下界不等于精确公式}
+
+\subsection{经典问题}
+完全图 $K_n$ 有 $n$ 个点，任意两点间有一条边。把图画在平面上，边画成连续曲线，通常要求一般位置，且交叉点不是公共端点。交叉数 $\operatorname{cr}(K_n)$ 是可取得的最小交叉数量。经典候选公式为
+\[Z(n)=\frac14\left\lfloor\frac n2\right\rfloor\left\lfloor\frac{n-1}2\right\rfloor\left\lfloor\frac{n-2}2\right\rfloor\left\lfloor\frac{n-3}2\right\rfloor.\]
+\textbf{请勿仅凭文件名就断言官方形式化主定理已经无条件建立 $\operatorname{cr}(K_n)=Z(n)$ 对一切 $n$ 成立。} 应当将 Lean 声明的量词、绘图模型、是否以直线为限等逐一与经典定义对照。
+\subsection{本科基础推导}
+\begin{theorem}\label{thm:idx66}对 $n\le4$，有 $\operatorname{cr}(K_n)=Z(n)$。\end{theorem}
+\begin{proof}当 $n\le 3$ 时能无交叉地画图，且 $Z(n)=0$。对 $K_4$，把一个点画在三角形内部并连接全部三个顶点，可得无交叉绘图，$Z(4)=0$。\end{proof}
+\begin{theorem}\label{thm:idx67}$\operatorname{cr}(K_5)\ge1$。\end{theorem}
+\begin{proof}若 $K_5$ 能平面无交叉嵌入，则作为简单平面图必须满足边数 $m\le 3n-6=9$，但 $K_5$ 有 $10$ 条边，矛盾。\end{proof}
+通过安排适当的顶点位置可画出仅一个交叉点的 $K_5$，故 $\operatorname{cr}(K_5)=1=Z(5)$。构造绘图可作为练习。
+\subsection{研究难点与形式化核验}
+主要难点是对\emph{所有}可能的平面画法证明共同的下界。简单画一张图只能提供上界。还须核查该形式化文件是否针对拓扑交叉数、直线交叉数，还是某个限制版本。
+\paragraph{核验入口} \url{https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/CompleteCrossing/Main.lean}\,\cite{oaurl3}
+
+\begin{exercise}画出一个恰好具有一个交叉点的 $K_5$。\end{exercise}
+\begin{exercise}证明 $K_6$ 不能无交叉画出；尝试用删点法导出交叉数的下界。\end{exercise}
+
+
+\subsection{从欧拉公式得到一般下界}
+\begin{theorem}\label{thm:idx68}对 $n\ge3$，有 $\operatorname{cr}(K_n)\ge(n-3)(n-4)/2$。\end{theorem}
+\begin{proof}取一般位置的良好画法，交叉点共 $c$ 个。将每个交叉变成新顶点，得到平面图，其顶点数 $v=n+c$，边数 $e=\binom n2+2c$。由简单平面图界 $e\le3v-6$，得
+\[\binom n2+2c\le3(n+c)-6\quad\Longrightarrow\quad c\ge\frac{(n-3)(n-4)}2.\]
+\end{proof}
+这一下界在 $n=5$ 给出 $\operatorname{cr}(K_5)\ge1$，结合一交叉画法可得 $\operatorname{cr}(K_5)=1$，但它相对一般候选公式仍然十分粗糙。
+\begin{cautionbox}本章不能以“某个图的绘制有 $c$ 次交叉”替代“任意绘制至少有 $c$ 次交叉”。前者是上界，后者才是难点。\end{cautionbox}
+
+
+
+
+\subsection{对子图作双重计数，得到四次阶下界}
+上一条欧拉不等式只有 $n^2$ 量级。若把 $K_5$ 的\emph{每一份五点子图}同时计数，立刻可以提升到 $n^4$ 量级。这是一种典型的组合双重计数法\cite{diestel}。
+\begin{theorem}[完全图交叉数的四次阶下界]\label{thm:idx69}
+对每个整数 $n\ge5$，有
+\[
+\boxed{\operatorname{cr}(K_n)\ge\frac{n(n-1)(n-2)(n-3)}{120}.}
+\]
+因左边为整数，还可对右端向上取整。
+\end{theorem}
+\begin{proof}
+取实现交叉数的良好画法，设全图共有 $c$ 个交叉点。所谓良好画法，是指每次交叉只涉及两条端点互异的边，且没有三条边在同一个内点相交；交叉数的最小值可在这样的画法中达到。
+
+从 $n$ 个顶点选出任意五个，取诱导的 $K_5$ 及其继承画法。由于 $K_5$ 非平面，每个这样的五点子图至少有一个交叉。于是对所有 $\binom n5$ 个五点子图求和，得到
+\[
+\sum_{|W|=5}\bigl(\text{$K_n[W]$ 画法中的交叉数}\bigr)\ge\binom n5.
+\]
+反过来，固定原图的一个交叉点。它由两条端点互异的边形成，涉及\emph{恰好四个}不同顶点。要把这个交叉点纳入某个五点子图，恰好还可以从剩余 $n-4$ 个顶点中选取一个。因此，原图的每一个交叉点在上述总和中恰好被计算 $n-4$ 次。由双重计数，
+\[
+(n-4)c\ge\binom n5
+=\frac{n(n-1)(n-2)(n-3)(n-4)}{120}.
+\]
+因为 $n>4$，两边除以 $n-4$ 即得结论。
+\end{proof}
+\begin{readingnote}
+这一下界的最高次项为 $n^4/120$，而经典候选公式的最高次项是 $n^4/64$。两者已在\emph{同一个增长阶}，但系数仍有明显差距。以 $n=6$ 为例，本定理给出 $c\ge3$；以 $n=7$ 为例给出 $c\ge7$。这清楚说明：“得到正确数量级”和“证明精确公式”是两种难度不同的目标。
+\end{readingnote}
+\begin{exercise}把五点子图双重计数改为对子集大小 $r>5$ 计数，推导一个依赖于 $\operatorname{cr}(K_r)$ 的一般下界。\end{exercise}
+
+
+\subsection{双重计数的普遍形式：任意规模的完全子图}
+\begin{theorem}[一般删点双重计数引理]\label{thm:idx70}
+对整数 $n\ge r\ge5$，有
+\[
+\operatorname{cr}(K_n)\ge
+\frac{\binom nr}{\binom{n-4}{r-4}}\operatorname{cr}(K_r)
+=\frac{n(n-1)(n-2)(n-3)}{r(r-1)(r-2)(r-3)}\operatorname{cr}(K_r).
+\]
+\end{theorem}
+\begin{proof}
+对 $K_n$ 取最少交叉数的良好画法，设交叉点数为 $c$。每个 $r$ 元顶点集 $W$ 的诱导画法至少有 $\operatorname{cr}(K_r)$ 次交叉，故全部 $\binom nr$ 个子图的交叉数总和至少为 $\binom nr\operatorname{cr}(K_r)$。任一交叉由两条端点互异的边决定，四个端点都在 $W$ 中时才计入该子图。这四点可与其余 $n-4$ 个点中任选的 $r-4$ 点组成 $W$，故该交叉恰被计数 $\binom{n-4}{r-4}$ 次。于是 $c\binom{n-4}{r-4}\ge\binom nr\operatorname{cr}(K_r)$，移项即得。\end{proof}
+\begin{readingnote}取 $r=5$ 便回到上一节的四次阶下界；若已知某个更大规模 $K_r$ 的\emph{精确}交叉数，该引理可立即将它变成对所有 $n\ge r$ 的下界，而不必重新分析所有画法。\end{readingnote}
+
+\subsection{欧拉下界与猜想的差距}
+一般下界是 $\operatorname{cr}(K_n)\ge(n-3)(n-4)/2$，增长阶为 $n^2$。但经典 Harary--Hill 候选式的主阶为 $n^4/64$。二者的增长数量级不同，因此\emph{仅靠一次平面化加欧拉公式}，不可能得到一般 $n$ 的精确交叉数。突破需要考虑多个边对之间交叉如何受到全局拓扑的共同约束。
+\begin{mathfocus}
+小例子 $K_5$：非平面性给出至少一个交叉；可画出恰好一个交叉的 $K_5$，所以 $\operatorname{cr}(K_5)=1$。这只证明了最小实例，并不解决普遍公式。
+\end{mathfocus}
+
+
+\subsection{欧拉公式如何立刻给出 $K_5$ 至少一次交叉}
+设 $K_5$ 能被画成平面无交叉简单图，则其顶点数为 $v=5$、边数为 $e=10$。但任何顶点数至少为 $3$ 的简单平面图都满足 $e\le3v-6=9$，矛盾。因此 $K_5$ 的每一种一般位置画法至少有一次交叉。另一方面，画一个四边形，把第五个点置于合适的位置并连接各顶点，可以安排恰有一次交叉，故
+\[
+\boxed{\operatorname{cr}(K_5)=1.}
+\]
+证明 $e\le3v-6$ 的关键是：欧拉公式 $v-e+f=2$，而每个面至少三边、每条边最多邻接两个面，故 $3f\le2e$。代回即得。这个短证明是探索一般 $K_n$ 交叉数的一扇窗口，但不能把 $K_5$ 的局部例子直接推广成所有 $n$ 的精确公式。
+
+
+
+\subsection{由删边和平面边数界得到通用交叉数下界}
+\begin{theorem}[简单图的初等交叉数下界]\label{thm:idx71}
+设 $G$ 是有 $n\ge3$ 个顶点、$m$ 条边的简单无向图。在一般位置画法中，每个交叉点由两条边相交形成，则
+\[
+\operatorname{cr}(G)\ge \max\{0,m-3n+6\}.
+\]
+\end{theorem}
+\begin{proof}
+取实现最少交叉次数的画法，记其交叉次数为 $c$。对每个交叉点，选择参与交叉的两条边之一，并删去它；实际删掉的不同边总数至多为 $c$。所有交叉点均至少失去一条参与的边，因此剩余边的画法没有交叉，得到一个有 $n$ 个顶点、至少 $m-c$ 条边的简单平面图。欧拉公式推出任何 $n\ge3$ 的简单平面图边数至多为 $3n-6$，故 $m-c\le3n-6$，从而 $c\ge m-3n+6$。又有 $c\ge0$，两者合并即得。
+\end{proof}
+\begin{readingnote}
+代入 $K_5$ 的 $n=5,m=10$，立刻得到 $\operatorname{cr}(K_5)\ge1$；再找到一交叉画法就能证明等号。对更大的完全图，这个线性式下界十分粗糙，远不足以推出猜想中的四次增长精确公式；这也说明简单平面性论证与研究级交叉数计算之间的差距。
+\end{readingnote}
+
+\sourceline
+
+
+\subsection{一般图的交叉数引理}
+从每个 $K_5$ 子图至少交叉一次，可以推出完全图的四次阶下界。更一般地，图边数一旦显著多于顶点数，交叉次数就必须迅速增长。下面是概率抽样与欧拉不等式结合的标准证明\cite{diestel}。
+\begin{theorem}[交叉数引理的一种初等常数版本]\label{thm:idx72}
+设 $G$ 为有 $v\ge1$ 个顶点、$e$ 条边的有限简单图。若 $e\ge4v$，则
+\[
+\boxed{\operatorname{cr}(G)\ge\frac{e^3}{64v^2}.}
+\]
+\end{theorem}
+\begin{proof}
+先记录适用于任意简单图的粗估计
+\[\operatorname{cr}(G)\ge e-3v.\]
+事实上，选取交叉次数最少的良好画法，每个交叉点处移去其中一条参与交叉的边，即可用至多 $\operatorname{cr}(G)$ 次删边得到无交叉的简单平面图；其边数不超过 $3v-6$（当 $v<3$ 时，所需的更弱不等式 $e\le3v$ 仍显然成立）。故粗估计成立。
+现在独立地以概率 $p=4v/e\le1$ 保留每个顶点，继而保留两个端点均入选的边，得到随机诱导子图 $G_p$。用 $V_p,E_p,C_p$ 分别表示它的顶点数、边数和继承画法中的交叉点数。由于良好画法中的每次交叉涉及四个不同端点，有
+\[
+\mathbb E V_p=pv,\qquad
+\mathbb E E_p=p^2e,\qquad
+\mathbb E C_p=p^4\operatorname{cr}(G).
+\]
+对每个抽样结果，$C_p\ge E_p-3V_p$。取期望便有
+\[
+p^4\operatorname{cr}(G)\ge p^2e-3pv
+=\frac{16v^2}{e}-\frac{12v^2}{e}=\frac{4v^2}{e}.
+\]
+两边除以 $p^4=(4v/e)^4$，得
+\[
+\operatorname{cr}(G)\ge \frac{4v^2}{e}\cdot\frac{e^4}{256v^4}
+=\frac{e^3}{64v^2}.\qedhere
+\]
+\end{proof}
+\begin{readingnote}
+上述证明的关键不是某张图的画法，而是\emph{所有抽样子图}都满足平面化不等式。对 $K_n$，有 $v=n$、$e=\binom n2$；当 $n\ge9$ 时可直接套用，得到 $n^4$ 量级的交叉数下界。这个常数版本并不替代已知更精细的完全图估计。
+\end{readingnote}
+
+
+\Needspace{8\baselineskip}
+\section{完全二部图的交叉数}\label{sec:topic24}
+\topicintro{把图分为两组顶点，交叉数公式变得对称，却并不容易证明。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{24}{完全二部图的经典交叉数公式。}{由 $K_{3,3}$ 双重计数给出的下界。}{E0；下界不自动给出每个 $m,n$ 的等式。}
+\studyguide{本科低年级可入门}{二分图、平面图与交叉}{非平面性不等于求出最小交叉数}
+
+\subsection{题意与候选公式}
+$K_{m,n}$ 的点分成两个部分 $A,B$，每一对跨部分顶点之间都有边，各部分内部无边。经典扎兰凯维奇数为
+\[Z(m,n)=\left\lfloor\frac m2\right\rfloor\left\lfloor\frac{m-1}2\right\rfloor\left\lfloor\frac n2\right\rfloor\left\lfloor\frac{n-1}2\right\rfloor.\]
+常见交叉数猜想是 $\operatorname{cr}(K_{m,n})=Z(m,n)$。此处同样必须比对形式化主定理的\textbf{精确适用范围}，不能只凭论文标题推断全面解决。
+\subsection{本科基础结论}
+\begin{tcolorbox}[keytheorem]
+\begin{theorem}\label{thm:idx73}若 $\min(m,n)\le2$，则 $\operatorname{cr}(K_{m,n})=0=Z(m,n)$。\end{theorem}
+\end{tcolorbox}
+\begin{proof}当一侧只有一个点时，这是星形图，显然可平面嵌入。当一侧有两个点 $u,v$ 时，先在平面上画出 $n$ 条内部两两不交、仅在端点 $u,v$ 处相遇的简单曲线（可看作一束嵌套弧线）；再在第 $i$ 条曲线上选一个内部点 $w_i$。所得 $n$ 条二边路径 $u-w_i-v$ 构成 $K_{2,n}$ 的无交叉画法。最后，$Z(m,n)$ 中有因子为零，故等式成立。\end{proof}
+\begin{theorem}\label{thm:idx74}$\operatorname{cr}(K_{3,3})\ge1$。\end{theorem}
+\begin{proof}如果 $K_{3,3}$ 可无交叉嵌入为平面图，因它是二分图且没有三角形，每个面边界长度至少为 $4$。于是 $2m\ge4f$。结合欧拉公式 $n-m+f=2$，得到 $m\le 2n-4$。但 $K_{3,3}$ 有 $n=6$、$m=9>8$，矛盾。\end{proof}
+下文将由显式直线画法构造一次交叉的上界；配合这一非平面性下界，可得 $\operatorname{cr}(K_{3,3})=1=Z(3,3)$。
+\paragraph{核验入口} \url{https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/Crossing/Main.lean}\,\cite{oaurl4}
+
+\subsection{二分图的平面不等式}
+\begin{theorem}\label{thm:idx75}任何简单平面二分图，若 $v\ge3$，则其边数 $e\le2v-4$。特别地 $\operatorname{cr}(K_{3,3})\ge1$。\end{theorem}
+\begin{proof}若图连通且 $v\ge3$，它没有奇环或平行边，面边界作为闭合游走的长度至少为 $4$（桥在面边界上按往返两次计数）；所以 $4f\le2e$。欧拉公式 $v-e+f=2$ 于是给出 $e\le2v-4$。若图不连通，可先在平面上用不相交的弧线把各连通分量连接成一张简单平面二分图，必要时调整相应分量的二分染色；新图有相同顶点数、边数不小于原图，因此原不等式仍成立。对 $K_{3,3}$ 有 $v=6,e=9>8$，所以它非平面，至少出现一个交叉。\end{proof}
+\begin{exercise}绘出 $K_{3,3}$ 的一交叉画法，证明其交叉数恰好为 $1$。\end{exercise}
+
+
+
+
+\subsection{从 $K_{3,3}$ 双重计数推出四次阶下界}
+完全二部图也能使用同一思路，不过左右两组的顶点必须分别计数\cite{diestel}。
+\begin{theorem}[完全二部图交叉数的双重计数下界]\label{thm:idx76}
+对整数 $m,n\ge3$，有
+\[
+\boxed{\operatorname{cr}(K_{m,n})\ge\frac{m(m-1)n(n-1)}{36}.}
+\]
+\end{theorem}
+\begin{proof}
+取一幅具有最少交叉数的良好画法，记交叉总数为 $c$。从左侧 $m$ 个顶点中选三个，从右侧 $n$ 个顶点中也选三个，得到
+\[
+\binom m3\binom n3
+\]
+个 $K_{3,3}$ 子图。每个 $K_{3,3}$ 都非平面，故其继承画法至少出现一次交叉。
+
+另一方面，原图的每个交叉点由两条不相邻的边形成，因此恰好涉及左侧两个、右侧两个顶点。若想让该交叉点出现在某个 $K_{3,3}$ 子图中，必须从左侧剩余 $m-2$ 个顶点中再选一个，同时从右侧剩余 $n-2$ 个顶点中再选一个。因此每个交叉点恰好被计入 $(m-2)(n-2)$ 个 $K_{3,3}$ 子图。
+
+双重计数得
+\[
+(m-2)(n-2)c\ge\binom m3\binom n3.
+\]
+因 $m,n\ge3$，约去两个正因子，便得
+\[
+c\ge\frac{m(m-1)}6\frac{n(n-1)}6
+=\frac{m(m-1)n(n-1)}{36}.
+\]
+\end{proof}
+\begin{readingnote}
+当 $m,n$ 都增大时，右侧达到 $m^2n^2$ 量级，远强于单独利用欧拉公式所获的二次阶估计。若要证明扎兰凯维奇候选公式，仍必须把这一数量级下界推进到精确系数并处理取整结构。对于 $m=n=3$，本定理恰好给出 $c\ge1$。
+\end{readingnote}
+
+
+
+\begin{theorem}[两个小规模完全二部图的精确交叉数]\label{thm:small-bipartite-crossing}
+\[
+\boxed{\operatorname{cr}(K_{3,4})=2,\qquad
+\operatorname{cr}(K_{3,5})=4.}
+\]
+此外，$\operatorname{cr}(K_{3,3})=1$。
+\end{theorem}
+\begin{proof}
+\textbf{下界。}上面的双重计数定理在 $m=3$ 时给出
+\[
+\operatorname{cr}(K_{3,n})\ge\frac{n(n-1)}6.
+\]
+取 $n=4$ 得下界 $2$；取 $n=5$ 得 $10/3$，而交叉数为整数，故至少为 $4$。
+
+\textbf{上界。}图~\ref{fig:small-bipartite-exact} 分别给出两幅\emph{直线边画法}。为使画法可独立复核，两个图的左侧三个顶点均采用坐标
+\[
+a_1=(-8,-3),\quad a_2=(8,-3),\quad a_3=(0,10).
+\]
+对于 $K_{3,4}$，右侧四点依次为
+\[
+ b_1=(0,1),\quad b_2=(-11,-4),\quad
+ b_3=(11,-6),\quad b_4=(-3,6);
+\]
+对于 $K_{3,5}$，右侧五点依次为
+\[
+\begin{aligned}
+ b_1&=(11,-5),& b_2&=(0,4),& b_3&=(5,-2),\\
+ b_4&=(5,3),& b_5&=(-11,-6).&&
+\end{aligned}
+\]
+每条边都是相应端点之间的直线段。对于四个互异端点 $P,Q,R,S$，记
+\[
+\Delta(P,Q,R)=\det\begin{pmatrix}Q_x-P_x&Q_y-P_y\\R_x-P_x&R_y-P_y\end{pmatrix}.
+\]
+当且仅当 $\Delta(P,Q,R)$ 与 $\Delta(P,Q,S)$ 异号，且 $\Delta(R,S,P)$ 与 $\Delta(R,S,Q)$ 异号时，两条线段 $PQ,RS$ 在内部相交。逐对代入上述整数坐标，可以确认全部内部交叉对如下：
+\[
+\begin{aligned}
+K_{3,4}:&\quad (a_1b_3,a_2b_2),\ (a_2b_4,a_3b_1);\\
+K_{3,5}:&\quad (a_1b_1,a_2b_5),\ (a_1b_4,a_2b_2),\\
+&\quad (a_1b_4,a_3b_3),\ (a_2b_2,a_3b_3).
+\end{aligned}
+\]
+这两组坐标没有三点共线，各交点也互不重合，所以画法分别恰好有 $2$ 和 $4$ 次交叉，构成所需上界。与下界合并即得两个等式。最后，在 $K_{3,4}$ 的画法中删去顶点 $b_1$ 及其三条关联边，剩余的 $K_{3,3}$ 恰好只有一次交叉；配合已证的非平面性，得到其交叉数等于 $1$。
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{.49\textwidth}\centering
+\begin{tikzpicture}[scale=.285,line cap=round]
+ \coordinate (a1) at (-8,-3);\coordinate (a2) at (8,-3);\coordinate (a3) at (0,10);
+ \coordinate (b1) at (0,1);\coordinate (b2) at (-11,-4);\coordinate (b3) at (11,-6);\coordinate (b4) at (-3,6);
+ \foreach \j in {1,...,4}{\draw[navy,line width=.8pt] (a1)--(b\j);\draw[teal,dashed,line width=.8pt] (a2)--(b\j);\draw[redink,dash pattern=on 3pt off 1.5pt on .7pt off 1.5pt,line width=.8pt] (a3)--(b\j);}
+ \foreach \j in {1,2,3}{\fill[navy] (a\j) circle (2.3pt);}
+ \foreach \j in {1,...,4}{\draw[fill=white,draw=navy,line width=.65pt] (b\j) circle (2.5pt);}
+ \node[above left=2pt,fill=white,inner sep=1pt] at (a1) {$a_1$};
+ \node[above right=2pt,fill=white,inner sep=1pt] at (a2) {$a_2$};
+ \node[above=3pt,fill=white,inner sep=1pt] at (a3) {$a_3$};
+ \node[above right=2pt,fill=white,inner sep=1pt] at (b1) {$b_1$};
+ \node[below=3pt,fill=white,inner sep=1pt] at (b2) {$b_2$};
+ \node[below=3pt,fill=white,inner sep=1pt] at (b3) {$b_3$};
+ \node[left=3pt,fill=white,inner sep=1pt] at (b4) {$b_4$};
+\end{tikzpicture}
+\par\smallskip {\footnotesize $K_{3,4}$：交叉次数为 $2$}
+\end{minipage}\hfill
+\begin{minipage}{.49\textwidth}\centering
+\begin{tikzpicture}[scale=.285,line cap=round]
+ \coordinate (a1) at (-8,-3);\coordinate (a2) at (8,-3);\coordinate (a3) at (0,10);
+ \coordinate (b1) at (11,-5);\coordinate (b2) at (0,4);\coordinate (b3) at (5,-2);\coordinate (b4) at (5,3);\coordinate (b5) at (-11,-6);
+ \foreach \j in {1,...,5}{\draw[navy,line width=.8pt] (a1)--(b\j);\draw[teal,dashed,line width=.8pt] (a2)--(b\j);\draw[redink,dash pattern=on 3pt off 1.5pt on .7pt off 1.5pt,line width=.8pt] (a3)--(b\j);}
+ \foreach \j in {1,2,3}{\fill[navy] (a\j) circle (2.3pt);}
+ \foreach \j in {1,...,5}{\draw[fill=white,draw=navy,line width=.65pt] (b\j) circle (2.5pt);}
+ \node[above left=2pt,fill=white,inner sep=1pt] at (a1) {$a_1$};
+ \node[above right=2pt,fill=white,inner sep=1pt] at (a2) {$a_2$};
+ \node[above=3pt,fill=white,inner sep=1pt] at (a3) {$a_3$};
+ \node[right=3pt,fill=white,inner sep=1pt] at (b1) {$b_1$};
+ \node[left=3pt,fill=white,inner sep=1pt] at (b2) {$b_2$};
+ \node[below=3pt,fill=white,inner sep=1pt] at (b3) {$b_3$};
+ \node[above right=2pt,fill=white,inner sep=1pt] at (b4) {$b_4$};
+ \node[below=3pt,fill=white,inner sep=1pt] at (b5) {$b_5$};
+\end{tikzpicture}
+\par\smallskip {\footnotesize $K_{3,5}$：交叉次数为 $4$}
+\end{minipage}
+\caption{完全二部图的小规模精确画法。青黑实线、蓝绿虚线及赭色点划线按左侧端点区分；空心点代表右侧顶点。坐标及全部交叉对见正文。}
+\label{fig:small-bipartite-exact}
+\end{figure}
+\begin{readingnote}
+这里的等式来自\emph{两种独立证据}：组合双重计数给下界，显式整数坐标画法给上界。它们解决的是两个小规模实例；一般 $K_{m,n}$ 的候选精确公式仍须另行研究。
+\end{readingnote}
+
+\subsection{完全二部图子图计数的一般规律}
+\begin{theorem}[二分交叉数的双重计数引理]\label{thm:idx77}
+若 $m\ge a\ge3$ 且 $n\ge b\ge3$，则
+\[
+\operatorname{cr}(K_{m,n})\ge
+\frac{\binom ma\binom nb}{\binom{m-2}{a-2}\binom{n-2}{b-2}}
+\operatorname{cr}(K_{a,b}).
+\]
+\end{theorem}
+\begin{proof}
+将 $K_{m,n}$ 按两侧分别选取 $a,b$ 个顶点，共有 $\binom ma\binom nb$ 份 $K_{a,b}$ 子图。每份至少产生 $\operatorname{cr}(K_{a,b})$ 个交叉。良好画法中一个交叉由两条不共享端点的边形成，占据左右两侧各两个顶点；它被选入子图的次数恰为 $\binom{m-2}{a-2}\binom{n-2}{b-2}$。将全部子图中的交叉次数相加并交换计数顺序即得。\end{proof}
+\begin{readingnote}若取 $a=b=3$，利用 $\operatorname{cr}(K_{3,3})=1$ 即得到本讲已经证明的 $m(m-1)n(n-1)/36$ 下界。这里没有将“同阶下界”误当成“精确公式”。\end{readingnote}
+
+\sourceline
+
+\Needspace{8\baselineskip}
+\section{九维博尔苏克分拆问题}\label{sec:topic25}
+\topicintro{一个“拆成小直径集合”的直观问题，如何在高维空间失效？}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{25}{九维 Borsuk 分拆断言的反例。}{正单纯形下界与有限直径图模型。}{E0；模型并非九维反例的完整形式化证明。}
+\studyguide{本科高年级}{欧氏距离、图着色}{有限点集模型不等于九维全局反例}
+
+\subsection{题意}
+在欧氏空间 $\mathbb R^d$ 中，集合 $S$ 的直径为
+\[\operatorname{diam}(S)=\sup\{\|x-y\|:x,y\in S\}.\]
+博尔苏克型问题问：任何有限直径、直径非零的集合，能否分为至多 $d+1$ 个直径\emph{严格小于}原集合直径的子集？经典博尔苏克猜想在高维已知不成立；此处选取的是其\textbf{九维反例}方向，而非重新宣称首次推翻整个经典猜想。
+\subsection{本科基础推导}
+\begin{tcolorbox}[keytheorem]
+\begin{theorem}[一维的博尔苏克分拆]\label{thm:idx78}
+设 $S\subset\mathbb R$ 非空、有界，且直径 $D=\operatorname{diam}(S)>0$。则 $S$ 可以分为至多两个直径均严格小于 $D$ 的非空子集。
+\end{theorem}
+\end{tcolorbox}
+\begin{proof}设原集合直径为 $D>0$，上下确界分别为 $a,b$，则 $b-a=D$。取中点 $c=(a+b)/2$。令 $S_1=S\cap(-\infty,c]$ 和 $S_2=S\cap(c,\infty)$，二者的直径均不超过 $D/2<D$。\end{proof}
+\paragraph{为什么高维困难}直径是所有点对之间距离的上确界。将集合按几何位置切块，需要同时控制全部点对；简单的坐标分割在高维无法直接保证恰好 $d+1$ 份。
+\subsection{形式化核验}
+官方文件路径为 \texttt{Geometry/Borsuk/Counterexample.lean}。需要核对所构造对象是否为九维空间中的\emph{明确集合}、否定的覆盖/分拆命题对应哪一种直径定义，以及是否存在隐藏的有限性或紧性假设。
+\paragraph{资料来源} 相应形式化定义与定理见文献\cite{oaurl5}。
+\begin{readingnote}
+\textbf{已经定位的正式定理。}官方目录将此研究问题与 \texttt{OAI.BorsukNine.main\_theorem} 对应，文件是 \texttt{OAI/Geometry/Borsuk/Counterexample.lean}。该声明将四个事实合取：所构造的集合是紧集；它包含在迹为一的实对称矩阵仿射空间中；其直径为 $\sqrt2$；不存在符合文件中 \texttt{HasTenSmallCover} 定义的十集小直径覆盖。局部证明直接使用紧性、直径、几何包含关系和 \texttt{cover\_to\_admissible}、\texttt{no\_admissible\_ten} 等结论。这里核对的是声明文本及其直接调用；覆盖谓词内部定义、全部前置公理及本地构建尚未全面审定。\cite{oaformal,oaurl5}
+\end{readingnote}
+\subsection{迹一矩阵空间的九维坐标}
+\begin{lemma}[迹为一的实对称矩阵构成九维仿射欧氏空间]\label{lem:trace-one-dim-nine}
+全体 $4\times4$ 实对称矩阵构成十维实向量空间；其中满足 $\operatorname{tr}(A)=1$ 的矩阵形成九维仿射子空间。以弗罗贝尼乌斯距离
+\[
+d(A,B)=\sqrt{\operatorname{tr}\bigl((A-B)^\mathsf T(A-B)\bigr)}
+\]
+为度量，该仿射空间与通常的九维欧氏空间等距。
+\end{lemma}
+\begin{proof}
+一个实对称矩阵由四个对角元和严格上三角区域的六个元唯一决定，总共有十个自由实坐标。取坐标映射
+\[
+A\longmapsto\bigl(a_{11},\ldots,a_{44},\sqrt2a_{12},\sqrt2a_{13},\ldots,\sqrt2a_{34}\bigr).
+\]
+这是从实对称矩阵空间到 $\mathbb R^{10}$ 的线性同构；因为非对角元在弗罗贝尼乌斯范数平方中各出现两次，该映射保持两矩阵之差的欧氏长度。
+
+迹条件为 $a_{11}+a_{22}+a_{33}+a_{44}=1$，在 $\mathbb R^{10}$ 中确定一张非空的仿射超平面，其方向空间维数为 $9$。对该超平面选取一个基点，再选取方向空间的正交规范基，便得到到 $\mathbb R^9$ 的仿射等距同构。
+\end{proof}
+\begin{lemma}[有限个小直径覆盖与分拆的等价性]\label{lem:cover-partition}
+设 $S$ 是任意非空有界度量空间子集，直径 $D>0$。存在至多 $k$ 个直径严格小于 $D$ 的集合覆盖 $S$，当且仅当 $S$ 能分拆为至多 $k$ 个直径严格小于 $D$ 的非空子集。
+\end{lemma}
+\begin{proof}
+分拆当然给出覆盖。反之，设 $S\subseteq C_1\cup\cdots\cup C_k$，并且每个 $C_j$ 的直径都小于 $D$。按顺序令
+\[
+S_1=S\cap C_1,\qquad
+S_j=(S\cap C_j)\setminus\bigcup_{i<j}C_i\quad (2\le j\le k).
+\]
+这些集合两两不交、并集为 $S$，且 $S_j\subseteq C_j$，所以其直径不大于 $\operatorname{diam}(C_j)<D$。去掉空集即得分拆。证明不需要 $S$ 有限或紧致。
+\end{proof}
+
+
+
+\subsection{九维坐标映射：把形式化结论送回通常的欧氏空间}
+上一节只证明了九维仿射空间的抽象存在性；官方另在 \path{OAI/Geometry/Borsuk/Main.lean} 中显式给出坐标函数 \texttt{coordinates9}，以及最终的 \texttt{euclidean\_nine\_counterexample}。这里把它背后的\emph{线性代数}完整证明出来；不以这段初等论证替代原工程对十集覆盖不可行性的深层证明。\cite{oaurl5,oaurl5main}
+
+\begin{theorem}[迹为一的实对称矩阵的显式九维等距坐标]\label{thm:explicit-nine-coordinates}
+设 $\mathcal H=\{A\in M_4(\mathbb R):A^{\mathsf T}=A,\ \operatorname{tr}(A)=1\}$，对任意 $A\in\mathcal H$，令 $\Psi(A)\in\mathbb R^9$ 的前三个坐标为
+\[
+\frac{a_{11}-a_{22}}{\sqrt2},\qquad
+\frac{a_{11}+a_{22}-2a_{33}}{\sqrt6},\qquad
+\frac{a_{11}+a_{22}+a_{33}-3a_{44}}{\sqrt{12}},
+\]
+后六个坐标按顺序为
+\[
+\sqrt2(a_{12},a_{13},a_{14},a_{23},a_{24},a_{34}).
+\]
+则 $\Psi:\mathcal H\to\mathbb R^9$ 是仿射等距双射，即对任意 $A,B\in\mathcal H$ 都有
+\[
+\boxed{\|\Psi(A)-\Psi(B)\|_2=\|A-B\|_{\mathrm F}.}
+\]
+\end{theorem}
+\begin{proof}
+取 $C=A-B$。由于 $A,B$ 对称且迹均为 $1$，矩阵 $C$ 对称且迹为 $0$。将它的对角线记作 $z=(c_{11},c_{22},c_{33},c_{44})$，则 $z$ 位于三维子空间
+\[
+H_0=\{(z_1,z_2,z_3,z_4)\in\mathbb R^4:z_1+z_2+z_3+z_4=0\}.
+\]
+考虑三个向量
+\[
+u_1=\frac{(1,-1,0,0)}{\sqrt2},\quad
+u_2=\frac{(1,1,-2,0)}{\sqrt6},\quad
+u_3=\frac{(1,1,1,-3)}{\sqrt{12}}.
+\]
+直接计算知 $u_i\cdot u_j=\delta_{ij}$，且三个向量均在 $H_0$ 中。因为 $\dim H_0=3$，它们形成 $H_0$ 的一组正交规范基。由勾股恒等式，
+\[
+\|z\|_2^2=\sum_{j=1}^3(z\cdot u_j)^2.
+\]
+这正是 $\Psi(C)$ 前三坐标的平方和。另一方面，因 $C$ 对称，
+\[
+\|C\|_{\mathrm F}^2=\sum_{i=1}^4c_{ii}^2+2\sum_{1\le i<j\le4}c_{ij}^2.
+\]
+等式右端的第二项恰好是 $\Psi(C)$ 后六个坐标的平方和。由 $\Psi$ 的线性表达式有 $\Psi(A)-\Psi(B)=\Psi(C)$，因此两者距离相等。
+
+最后，$\mathcal H$ 的方向空间是九维的迹零实对称矩阵空间，上述九个坐标在该空间构成正交坐标。它们可以任意指定，而固定基点 $I_4/4$ 的坐标全为零，故 $\Psi$ 既单射又满射。
+\end{proof}
+\begin{readingnote}
+欧氏空间形式化主文件中，定理 \texttt{euclidean\_nine\_counterexample} 陈述九维紧集的直径为 $\sqrt2$，并否定十个较小直径集合的覆盖。其局部证明使用矩阵模型、等距映射和覆盖逆像。本讲独立证明的是坐标映射的等距性；相关正式声明见文献\cite{oaurl5main}。
+\end{readingnote}
+
+\begin{exercise}证明正方形的四个顶点可以分成三个直径严格更小的部分。\end{exercise}
+\begin{exercise}分析为何把二维集合沿两条坐标轴切成四块，不能直接证明“至多三个部分”。\end{exercise}
+
+\subsection{等距映射为何能传递分拆障碍}
+\begin{theorem}[等距像保持直径与有限分拆数]\label{thm:isometric-partition-transport}
+设 $S$ 是度量空间 $(M,d)$ 中的非空有界集合，$D=\operatorname{diam}(S)>0$；映射 $F:S\to N$ 满足
+\[
+d_N(F(x),F(y))=d(x,y)\qquad(x,y\in S).
+\]
+则 $\operatorname{diam}(F(S))=D$，并且对于每个正整数 $k$，$S$ 能分为至多 $k$ 个直径小于 $D$ 的非空部分，当且仅当 $F(S)$ 能如此分拆。若 $S$ 紧致且 $F$ 连续，则 $F(S)$ 亦紧致。
+\end{theorem}
+\begin{proof}
+等距条件首先给出 $F$ 的单射性，因为 $F(x)=F(y)$ 蕴含 $d(x,y)=0$，从而 $x=y$。其次，集合 $\{d(x,y):x,y\in S\}$ 与 $\{d_N(u,v):u,v\in F(S)\}$ 相同，故两者的上确界相同，即直径都为 $D$。
+
+若 $S=S_1\sqcup\cdots\sqcup S_t$，其中 $t\le k$ 且各组直径小于 $D$，则单射性保证
+\[
+F(S)=F(S_1)\sqcup\cdots\sqcup F(S_t)
+\]
+也是分拆，而且每部分的直径保持不变。反过来，若 $F(S)=T_1\sqcup\cdots\sqcup T_t$ 为小直径分拆，则令 $S_i=F^{-1}(T_i)$（这里逆像在 $S$ 内取），它们非空且两两不交，覆盖 $S$；由等距性再得 $\operatorname{diam}(S_i)=\operatorname{diam}(T_i)<D$。最后，连续像保持紧致性，这是紧集的基本性质。
+\end{proof}
+\begin{readingnote}
+在九维反例的应用中，本书已证明迹为一的实对称矩阵空间具有显式等距坐标。上一定理只是把\emph{既有的}覆盖或分拆障碍传到欧氏空间，并不建立那个障碍本身。真正困难的部分是官方形式化中排除十集覆盖的组合几何证明。\cite{oaurl5,oaurl5main}
+\end{readingnote}
+
+
+\subsection{补充讨论}
+如果有限集合 $S$ 的直径是 $D$，把每个点单独放入一组必然使各组直径为零；真正的问题是\emph{能否只用维数加一那么少的组}。有限反例必须在所有可能的 $d+1$ 分组中保持至少一组直径仍为 $D$。
+
+
+
+
+
+\subsection{图解：正方形的直径图}
+设正方形的四顶点依次为 $A,B,C,D$。直径是两条对角线的长度，故直径图恰有边 $AC$ 与 $BD$；普通边仅作为几何轮廓展示，用灰色虚线画出，不计入直径图（见图~\ref{fig:diameter-square}）。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.15,every node/.style={font=\small}]
+  \coordinate (A) at (-1.55,1.25);\coordinate (B) at (1.55,1.25);
+  \coordinate (C) at (1.55,-1.25);\coordinate (D) at (-1.55,-1.25);
+  \draw[gray!70,dashed,line width=.7pt] (A)--(B)--(C)--(D)--cycle;
+  \draw[teal,line width=1.45pt] (A)--(C);
+  \draw[redink,dash pattern=on 4pt off 1.4pt on .8pt off 1.4pt,line width=1.1pt] (B)--(D);
+  \foreach \nm/\p/\ang in {A/A/135,B/B/45,C/C/-45,D/D/-135}{
+    \fill[navy] (\p) circle (2pt);
+    \node[anchor=center] at ($ (\p)+(\ang:0.32) $) {$\nm$};
+  }
+\end{tikzpicture}
+\caption{正方形顶点集的直径图：青色实线及褐色点划线为直径图的两条边；灰色虚线仅标示原正方形。}
+\label{fig:diameter-square}
+\end{figure}
+
+\subsection{图论化：有限点集的直径分拆等价于图着色}
+\begin{theorem}[有限直径图的等价刻画]\label{thm:idx79}
+设 $S\subset\mathbb R^d$ 是有限集合，直径为 $D>0$。定义\emph{直径图} $\Gamma(S)$：顶点是 $S$ 中各点，当且仅当两点的欧氏距离恰为 $D$ 时连一条边。则把 $S$ 分拆为至多 $k$ 个直径严格小于 $D$ 的非空集合，当且仅当 $\Gamma(S)$ 可用 $k$ 种颜色进行合法顶点着色。
+\end{theorem}
+\begin{proof}
+若 $S=S_1\sqcup\cdots\sqcup S_t$ 且 $t\le k$，并且每个 $S_i$ 的直径小于 $D$，则同一组的任意两点距离都不是 $D$，故在直径图中不相邻。按组别着色便是合法的 $k$ 色着色。
+
+反过来，若存在合法的 $k$ 色着色，把同色点归为一组。每组中没有一对距离恰为 $D$ 的点；又因组内点数有限，组内距离的最大值存在，故必严格小于 $D$。舍去空组就得到所需分拆。
+\end{proof}
+
+\subsection{正单纯形证明 $d+1$ 个部分不能再减少}
+对博尔苏克问题而言，先建立\emph{下界}比构造高维反例简单得多；正单纯形给出所有维数的自然下界\cite{matousek}。
+\begin{theorem}[正单纯形的锐性例子]\label{thm:idx80}
+对每个正整数 $d$，存在 $\mathbb R^d$ 中一个由 $d+1$ 个点构成的集合 $S$，其直径为 $D>0$，并且任何把 $S$ 分成直径严格小于 $D$ 的集合的分拆，都至少需要 $d+1$ 组。
+\end{theorem}
+\begin{proof}
+先在 $\mathbb R^{d+1}$ 中记标准基向量为 $e_1,\dots,e_{d+1}$，令
+\[
+\mathbf1=(1,\ldots,1),\qquad
+v_i=e_i-\frac1{d+1}\mathbf1\quad(1\le i\le d+1).
+\]
+这些向量全都属于超平面
+\[
+H=\bigl\{x\in\mathbb R^{d+1}:x_1+\cdots+x_{d+1}=0\bigr\},
+\]
+而 $H$ 的维数恰为 $d$，所以它与 $\mathbb R^d$ 等距同构。对任何 $i\ne j$，有
+\[
+\|v_i-v_j\|=\|e_i-e_j\|=\sqrt2.
+\]
+故 $S=\{v_1,\ldots,v_{d+1}\}$ 中任意两个不同的点都恰好相距 $D=\sqrt2$。若某一组包含至少两个点，则其直径仍为 $D$，不满足“严格更小”的要求。因此各组至多只能包含一个点，必须至少有 $d+1$ 组。把每个点单独作为一组又确实可行，所以这一界是准确的。
+\end{proof}
+\begin{readingnote}
+这项证明说明，\emph{即使博尔苏克猜想在某一维数成立}，“至多 $d+1$ 组”中的数量通常也不能缩减为 $d$。它不等于证明全部 $d$ 维有界点集都能用 $d+1$ 组分拆；在高维寻找反例，恰恰是在超过这个自然下界之后仍需要更多分组的点集。
+\end{readingnote}
+\begin{exercise}在二维取等边三角形，在三维取正四面体的四个顶点，验证这一定理。\end{exercise}
+
+\subsection{计算两个二维例子}
+等边三角形的三个顶点两两距离均为边长 $D$，其直径图就是 $K_3$，需要三色；这表明二维 Borsuk 上界“至多三个部分”在该例中不能下降为两个。正方形的四个顶点，最大距离仅发生于两对对角点，因此直径图是两条互不相交的边，只需两色。
+\begin{readingnote}
+对有限点集，要在九维否定“至多 $10$ 组”，就要构造一个可实现为九维欧氏点集的直径图，使其色数至少 $11$。这把几何覆盖问题转为\emph{欧氏距离约束下的图着色问题}，也解释了为何一般图论的高色数构造并不能直接搬来：不是每个图都能在给定维数中作为某个点集的直径图出现。
+\end{readingnote}
+\begin{exercise}确定正六边形六个顶点的直径图，并计算它的色数。\end{exercise}
+
+\Needspace{8\baselineskip}
+\section{不含大团的图：独立集与对数下界}\label{sec:topic26}
+\topicintro{不含大团能否保证大独立集？这是图论极值方法的基本张力。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{26}{不含大团的图的对数型独立集下界。}{Caro--Wei 不等式与 Ramsey 递推。}{E0；这些初等界不足以推出论文精细常数。}
+\studyguide{本科高年级}{图论、随机排列与Ramsey数}{普遍独立集界弱于研究级对数结论}
+
+\subsection{准确概念}
+设 $G=(V,E)$ 是有限简单无向图，$|V|=n$。集合 $S\subseteq V$ 称为\textbf{独立集}，如果其中任意两个不同顶点都不相邻；最大独立集的大小记为 $\alpha(G)$。若 $r$ 个点两两相邻，则构成 $r$ 阶\textbf{团} $K_r$。称 $G$ 为 $K_r$-free，如果不含 $K_r$ 子图。
+研究问题是：当禁止大团时，能否给独立集大小以尽可能强的定量下界？论文题名为 \emph{A Logarithmic Independence Bound for Clique-Free Graphs}，具体指数、常数和适用范围须以原论文与 Lean 主定理为准；本文不擅自写出其研究级结论。
+\subsection{独立集的通用下界}
+\begin{theorem}\label{thm:idx81}任意 $n$ 个顶点、$m$ 条边的简单图满足
+\[\alpha(G)\ge \frac{n^2}{2m+n}.\]
+特别地，若最大度数不超过 $\Delta$，则 $\alpha(G)\ge n/(\Delta+1)$。
+\end{theorem}
+\begin{proof}
+从图中均匀随机选取顶点的一个排列，选出所有在其闭邻域 $N[v]$ 中排名第一的顶点。若 $u,v$ 相邻，则两者不可能都被选中，所以被选集合一定是独立集。顶点 $v$ 被选中的概率为 $1/(d(v)+1)$，由期望的线性性得
+\[\alpha(G)\ge \sum_{v\in V}\frac1{d(v)+1}.\]
+利用柯西--施瓦茨不等式，
+\[\sum_v\frac1{d(v)+1}\ge\frac{n^2}{\sum_v(d(v)+1)}=\frac{n^2}{2m+n}.\]
+如 $d(v)\le\Delta$，逐项有 $1/(d(v)+1)\ge1/(\Delta+1)$。得证。
+\end{proof}
+\subsection{为什么禁止大团会带来更多结构？}
+例如 $K_3$-free 图不含三角形，其任意顶点的邻域本身是独立集：否则相邻的两个邻点与该顶点形成三角形。因此，若存在度数至少 $t$ 的顶点，则 $\alpha(G)\ge t$；若所有度数小于 $t$，上述定理又给出 $\alpha(G)>n/t$（对整数作相应取整）。取 $t$ 在 $\sqrt n$ 附近，便得到三角形自由图的 $\alpha(G)$ 至少是 $\sqrt n$ 量级。本文的这一推导\textbf{并非}官方研究论文声称的对数改进。
+\paragraph{研究材料} \url{https://github.com/openai/math/blob/main/preprints/A-Logarithmic-Independence-Bound-for-Clique-Free-Graphs-September-25-2026/paper.pdf}\,\cite{oaurl6}
+\paragraph{Lean 候选入口} \url{https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/CliqueFree/Main.lean}\,\cite{oaurl7}
+
+\subsection{贪心法的通用独立集界}
+\begin{theorem}\label{thm:idx82}对最大度数不超过 $\Delta$ 的有限图 $G$，存在独立集 $I$ 满足 $|I|\ge |V(G)|/(\Delta+1)$。\end{theorem}
+\begin{proof}重复选取一个尚未删除的顶点放入 $I$，同时删除它及所有邻点。每轮至多删除 $\Delta+1$ 个顶点；算法结束时所有顶点已删除，因此至少选择 $|V(G)|/(\Delta+1)$ 轮。所选点互不相邻。\end{proof}
+真正的对数型结论远强于这个普遍界，需要利用“不含大团”带来的额外信息。
+
+\begin{exercise}证明二分图 $G$ 满足 $\alpha(G)\ge n/2$。\end{exercise}
+
+
+\subsection{两种简单但非常实用的独立集下界}
+\begin{theorem}\label{thm:idx83}若简单图 $G$ 有 $n$ 个顶点，最大度数为 $\Delta$，则 $\alpha(G)\ge\lceil n/(\Delta+1)\rceil$。\end{theorem}
+\begin{proof}每一步任选剩余顶点 $v$ 放入集合，删除 $v$ 及其剩余邻点。每次最多删除 $\Delta+1$ 个顶点，直到删光需要至少 $\lceil n/(\Delta+1)\rceil$ 步，而选择的顶点互不相邻。\end{proof}
+\begin{theorem}\label{thm:idx84}若 $G$ 是 $n\ge1$ 顶点的无三角形图，则 $\alpha(G)\ge\sqrt n/2$。\end{theorem}
+\begin{proof}若存在度数 $\ge\sqrt n$ 的顶点，其全部邻点两两不相邻，得独立集大小至少 $\sqrt n$。否则所有顶点度数 $<\sqrt n$，由上一贪心思路得 $\alpha(G)\ge n/(\sqrt n+1)\ge\sqrt n/2$。\end{proof}
+这些初等界显示图结构如何迫使独立集出现；原论文研究的对数修正比这里精细得多。
+
+
+
+\sourceline
+
+
+\subsection{从禁团条件出发：Ramsey 数的递推证明}
+前面几种独立集下界适用于一般图；现在加入“没有大团”这一真实结构条件。有限 Ramsey 定理给出一个直接连接禁团与独立集的基本工具\cite{diestel}。
+\begin{theorem}[Ramsey 递推不等式]\label{thm:idx85}
+记 $R(r,s)$ 为保证任意有限简单图必含 $r$ 点团或 $s$ 点独立集所需的最少顶点数。对 $r,s\ge2$，有
+\[
+ R(r,s)\le R(r-1,s)+R(r,s-1),
+ \qquad R(r,s)\le\binom{r+s-2}{r-1}.
+\]
+\end{theorem}
+\begin{proof}
+先证递推式。设 $N=R(r-1,s)+R(r,s-1)$，取任意 $N$ 点图 $G$ 和任一顶点 $v$。若 $v$ 的邻点数至少为 $R(r-1,s)$，则在邻点诱导子图中或有 $r-1$ 点团（连同 $v$ 构成 $r$ 点团），或有 $s$ 点独立集，结论成立。否则，$v$ 的非邻点至少有
+\[
+N-1-(R(r-1,s)-1)=R(r,s-1)
+\]
+个；在非邻点诱导子图中或有 $r$ 点团，或有 $s-1$ 点独立集（再加入 $v$ 即得 $s$ 点独立集）。因此递推式成立。
+由于 $R(1,s)=R(r,1)=1$，对 $r+s$ 归纳并运用帕斯卡恒等式，便得
+\[
+R(r,s)\le\binom{r+s-3}{r-2}+\binom{r+s-3}{r-1}
+=\binom{r+s-2}{r-1}.\qedhere
+\]
+\end{proof}
+\begin{readingnote}
+于是，若 $G$ 不含 $K_r$ 且顶点数 $n\ge\binom{r+s-2}{r-1}$，则必有至少 $s$ 个顶点的独立集。这给出不含大团的图的通用多项式尺度保证；论文研究的对数改进有不同且更精细的定量背景，不能直接从本引理推出。
+\end{readingnote}
+\begin{exercise}用上述递推计算 $R(3,3)\le6$；再举出五点无三角形且无三点独立集的图，得出 $R(3,3)=6$。
+\end{exercise}
+
+
+\Needspace{8\baselineskip}
+\section{三维平移铺砌与非周期性}\label{sec:topic27}
+\topicintro{局部能铺满空间，为什么未必存在全局周期？}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{27}{三维非周期平移铺砌构造。}{有限阿贝尔群傅里叶必要条件。}{E0；有限群模型不等于三维非周期平铺。}
+\studyguide{本科高年级}{平移铺砌、有限群与傅里叶}{存在一种非周期铺法不排除周期铺法}
+
+\subsection{什么是平移铺砌？}
+在 $\mathbb R^3$（或整数晶格 $\mathbb Z^3$）中，取一个固定形状 $T$。若存在平移向量集合 $\Lambda$，使得 $T+\lambda$ 彼此内部不交并覆盖空间，则称 $T$ 可以\textbf{平移铺砌}。若存在三个线性无关的平移周期 $p_1,p_2,p_3$，使整个铺砌在加上其中任一向量后保持不变，则称为\textbf{完全周期性}的铺砌。论文研究三维中能平移铺砌、却不能以完全周期方式铺砌的构造。需注意具体论文可能采用晶格而非连续空间模型。
+\subsection{基本周期铺砌}
+\begin{theorem}\label{thm:idx86}单位立方体 $T=[0,1)^3$ 存在完全周期性的平移铺砌。\end{theorem}
+\begin{proof}取 $\Lambda=\mathbb Z^3$。任意 $x=(x_1,x_2,x_3)\in\mathbb R^3$，分别写成 $x_i=\lfloor x_i\rfloor+\{x_i\}$，其中 $0\le\{x_i\}<1$。故 $x\in T+(\lfloor x_1\rfloor,\lfloor x_2\rfloor,\lfloor x_3\rfloor)$。不同整数平移的半开立方体互不相交。集合 $\mathbb Z^3$ 对 $e_1,e_2,e_3$ 的加法不变，故铺砌具有三个独立周期。
+\end{proof}
+\subsection{周期是铺砌的性质而非仅仅是形状的性质}
+同一个形状可能拥有不止一种铺砌。要证明一个形状\emph{没有任何完全周期平移铺砌}，必须排除所有候选平移集合，而不只是展示某一个非周期的排列。这是量词差异：
+\[\exists\Lambda\ (\text{铺砌且非周期})\quad\not\Rightarrow\quad
+\neg\exists\Lambda\ (\text{铺砌且完全周期}).\]
+\paragraph{研究材料} \url{https://github.com/openai/math/blob/main/preprints/A-translational-tile-with-no-fully-periodic-tiling-in-dimension-three-September-23-2026/paper.pdf}\,\cite{oaurl8}
+\paragraph{Lean 候选入口} \url{https://github.com/openai/math/blob/main/lean/OAI/Geometry/PeriodicTiling/Counterexample.lean}\,\cite{oaurl9}
+\begin{exercise}证明边长为正整数 $a,b,c$ 的长方体能够完全周期地平移铺砌 $\mathbb R^3$。\end{exercise}
+
+\subsection{补充讨论}
+周期平铺要求存在非零平移向量使图案严格不变；“能用某种形状铺满空间”并不自动包含周期性。对于平铺研究，还需分清只允许平移还是允许旋转、是否使用单一形状，以及“存在非周期铺法”是否等于“任何铺法都非周期”。
+
+
+\subsection{周期性与存在性的量词区别}
+单位立方体 $T=[0,1)^3$ 的所有整数格平移 $T+z$（$z\in\mathbb Z^3$）恰好平铺 $\mathbb R^3$，且显然周期性。某个形状即使存在一种非周期平铺，也不能据此断言\emph{不存在任何}周期平铺。研究级否定结论必须排除全部可行的周期方案。
+
+
+
+\subsection{从一个严格恒等式理解“一块覆盖一次”}
+\begin{theorem}[有限格点砖块的覆盖方程]\label{thm:idx87}
+设 $T\subset\mathbb Z^d$ 为非空有限集合，$\Lambda\subset\mathbb Z^d$。平移族 $\{T+\lambda:\lambda\in\Lambda\}$ 恰好无重叠地覆盖整个 $\mathbb Z^d$，当且仅当对每个 $x\in\mathbb Z^d$ 有
+\[
+\sum_{t\in T}\mathbf1_{\Lambda}(x-t)=1.
+\]
+\end{theorem}
+\begin{proof}
+固定 $x$。等式左边对每个 $t\in T$ 检查是否存在 $\lambda=x-t\in\Lambda$。每一个满足条件的 $t$，对应一块含有 $x$ 的平移砖块 $T+\lambda$，而反过来每一块含有 $x$ 的砖块又给出唯一的 $t=x-\lambda\in T$。故左边恰是覆盖 $x$ 的砖块数目。它等于 $1$ 当且仅当 $x$ 恰好被覆盖一次。
+\end{proof}
+\subsection{周期性可以写成集合等式}
+令 $\Lambda+v=\{\lambda+v:\lambda\in\Lambda\}$。若 $v\in\mathbb Z^d$ 满足 $\Lambda+v=\Lambda$，则它是平移集的一个周期。二维或三维中“完全周期”意味着存在 $d$ 个在 $\mathbb R$ 上线性无关的周期向量。
+
+\begin{exercise}取 $T=\{0,1,2\}\subset\mathbb Z$、$\Lambda=3\mathbb Z$，逐个验证覆盖方程。\end{exercise}
+
+\sourceline
+
+
+\subsection{从覆盖方程到傅里叶必要条件}
+有限阿贝尔群上的平移铺砌，是理解高维晶格铺砌的一个可完整计算的模型。群上的傅里叶变换把“每个点恰好被覆盖一次”变成一系列代数乘积等式。
+\begin{theorem}[有限阿贝尔群的平移铺砌约束]\label{thm:idx88}
+设 $A$ 为有限阿贝尔群，$T,\Lambda\subseteq A$，并假设集合 $\{T+\lambda:\lambda\in\Lambda\}$ 将 $A$ 恰好分拆。则
+\[
+|T|\,|\Lambda|=|A|.
+\]
+对 $A$ 的任意非平凡复值特征 $\chi:A\to\mathbb C^\times$，又有
+\[
+\left(\sum_{t\in T}\chi(t)\right)
+\left(\sum_{\lambda\in\Lambda}\chi(\lambda)\right)=0.
+\]
+\end{theorem}
+\begin{proof}
+铺砌的精确覆盖方程为 $\sum_{t\in T}\mathbf1_\Lambda(x-t)=1$。对全体 $x\in A$ 求和，左侧的每个 $t$ 都贡献 $|\Lambda|$，故 $|T||\Lambda|=|A|$。
+再把方程两边乘以 $\chi(x)$，然后对 $x$ 求和。代入 $x=t+\lambda$ 并利用特征的乘法性质 $\chi(t+\lambda)=\chi(t)\chi(\lambda)$，得到
+\[
+\left(\sum_{t\in T}\chi(t)\right)
+\left(\sum_{\lambda\in\Lambda}\chi(\lambda)\right)=\sum_{x\in A}\chi(x).
+\]
+若 $\chi$ 非平凡，取 $a\in A$ 使 $\chi(a)\ne1$；平移置换 $A$ 导致
+$\sum_x\chi(x)=\sum_x\chi(x+a)=\chi(a)\sum_x\chi(x)$，因此此和为零。
+\end{proof}
+\begin{readingnote}
+对 $A=\mathbb Z/6\mathbb Z$，取 $T=\{0,1\}$、$\Lambda=\{0,2,4\}$，六个格点恰被覆盖一次。非平凡特征条件意味着：每个非零频率上，砖块的傅里叶系数与平移集的傅里叶系数至少有一个为零。这里证明的是\emph{必要条件}，而非三维非周期铺砌主定理。
+\end{readingnote}
+
+
+\Needspace{8\baselineskip}
+
+
+
+\subsection{同一种形状既有周期铺法，也有非完全周期铺法}
+\begin{theorem}[半开单位立方体的非完全周期平移铺砌]
+设 $T=[0,1)^3$。存在一个平移集合 $\Lambda\subset\mathbb R^3$，使 $\{T+\lambda:\lambda\in\Lambda\}$ 恰好分拆 $\mathbb R^3$，但这个铺砌没有三个线性无关的周期向量。与此同时，$T$ 也存在前文给出的完全周期铺砌。
+\end{theorem}
+\begin{proof}
+对每个整数 $k$，令
+\[
+\alpha_k=\begin{cases}\tfrac12,&k=2^j\ \text{且}\ j=0,1,2,\ldots,\\[2pt]0,&\text{其他情形}.
+\end{cases}
+\]
+定义 $\Lambda=\{(m+\alpha_k,n,k):m,n,k\in\mathbb Z\}$。固定 $k$ 后，横向平移的单位方块恰好分拆水平层 $\mathbb R^2\times[k,k+1)$；不同整数 $k$ 对应的半开层不相交，故全体立方体恰好铺满 $\mathbb R^3$。
+
+显然 $e_1=(1,0,0)$ 与 $e_2=(0,1,0)$ 是周期。反设存在第三个与二者线性无关的周期 $v=(a,b,c)$，则 $c\ne0$。由于铺砌沿 $z$ 方向的层界恰为整数平面，必有 $c\in\mathbb Z\setminus\{0\}$。每一层内的横向格点分别由 $\mathbb Z+\alpha_k$ 给出，因此平移保持铺砌还要求
+\[
+\alpha_{k+c}-\alpha_k\equiv a\pmod 1\qquad(k\in\mathbb Z).
+\]
+取充分小的负整数 $k$，此时 $k$ 和 $k+c$ 均不为正的二次幂，于是 $a\equiv0\pmod1$；从而序列 $\alpha_k$ 必须以非零整数 $|c|$ 为周期。然而正整数二次幂之间的间隔趋于无穷，而对应位置恰是 $\alpha_k=1/2$，该序列不可能具有非零整数周期。矛盾。故全部周期的第三坐标均为零，不能有三个线性无关周期。
+\end{proof}
+
+
+\Needspace{17\baselineskip}
+\section{装箱问题：基本下界与配置型规划}\label{sec:topic28}
+\topicintro{有限箱子、有限物品的简单模型包含很深的算法极限。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{28}{装箱问题的加性困难性与配置间隙。}{配置型线性规划弱对偶下界。}{E0；对偶证书不代表复杂性主结果。}
+\studyguide{本科高年级}{贪心算法、线性规划与对偶}{近似保证不同于加性困难性}
+
+\subsection{问题描述}
+给定 $a_1,\ldots,a_n\in(0,1]$，每个箱子容量为 1，每个物品必须完整放入一个箱子。目标是最小化箱数，记最优值 $\mathrm{OPT}$。官方论文研究的是\textbf{加性困难性与配置型松弛的间隙}，绝不应把本节的初等贪心分析冒称其主结论。
+\subsection{一个简单的二倍上界}
+考虑顺序装箱算法 Next Fit：只使用当前箱，若下一个物品放不进去便封箱、开启新箱。
+\begin{tcolorbox}[keytheorem]
+\begin{theorem}\label{thm:idx89}设 Next Fit 使用 $k$ 个箱子，则
+\[k<2\sum_{i=1}^n a_i+1\le 2\mathrm{OPT}+1.\]
+从而 $k\le 2\mathrm{OPT}$。
+\end{theorem}
+\end{tcolorbox}
+\begin{proof}
+记 $k$ 个箱子的负载依次为 $L_1,\ldots,L_k$。当箱子 $j$ 关闭、开始箱子 $j+1$ 时，箱子 $j+1$ 的第一个物品无法装进 $j$，故 $L_j+L_{j+1}>1$。更强地，对所有 $j=1,\ldots,k-1$ 的不等式求和，有
+\[2\sum_{j=1}^k L_j-L_1-L_k>k-1,\]
+于是 $k<2\sum_i a_i+1$。因 $\mathrm{OPT}\ge\sum_i a_i$ 且 $k$ 为整数，有 $k\le 2\mathrm{OPT}$。（当 $k=1$ 时亦成立。）
+\end{proof}
+\subsection{配置型线性规划}
+一个\textbf{配置}是可以共同放入一箱的物品下标集合 $C$，即 $\sum_{i\in C}a_i\le1$。令 $x_C$ 表示使用配置 $C$ 的箱数，可写出松弛问题：
+\[\min\sum_C x_C,\qquad\sum_{C\ni i}x_C\ge1\ (1\le i\le n),\quad x_C\ge0.\]
+整数解对应真正的装箱安排（允许舍弃重复覆盖）；放开整数约束就可能得到较小的分数解。研究中要比较整数最优值和线性规划最优值，但间隙的精确性质依赖论文的具体定义。
+\paragraph{研究材料} \url{https://github.com/openai/math/blob/main/preprints/Additive-hardness-and-unbounded-configuration-gaps-in-bin-packing-September-24-2026/Additive-hardness-and-unbounded-configuration-gaps-in-bin-packing-September-24-2026.pdf}\,\cite{oaurl10}
+\paragraph{Lean 入口} \url{https://github.com/openai/math/blob/main/lean/OAI/Computability/BinPacking/Main.lean}\,\cite{oaurl11}
+\begin{exercise}给出物品大小 $0.6,0.6,0.4,0.4$ 的最优装箱方案，并比较 Next Fit 的结果。\end{exercise}
+
+
+
+\subsection{精确检验：一个小实例的最优值}
+\begin{theorem}\label{thm:idx90}
+对四个物品，大小依次为 $\tfrac35,\tfrac35,\tfrac25,\tfrac25$，最少需要两只容量为 $1$ 的箱子。按这一输入顺序运行 Next Fit，则使用三只箱子。
+\end{theorem}
+\begin{proof}
+总容量之和为 $2$，所以任意方案至少需要两只箱子。把每个 $\tfrac35$ 与一个 $\tfrac25$ 配对，即可恰好装满两箱。另一方面，Next Fit 依次装入 $\tfrac35$ 后遇到第二个 $\tfrac35$，不得不新开箱；随后加入第一个 $\tfrac25$ 使第二箱装满；最后一个 $\tfrac25$ 需第三箱。故算法使用三箱。\end{proof}
+\begin{readingnote}
+这个实例给出了近似算法与最优装箱方案之间的具体差距，却不提供任何 NP-困难性或线性规划松弛间隙的通用定量结论。
+\end{readingnote}
+
+
+
+\subsection{一个分数最优解：配置松弛的最优值为 $3/2$}
+上面的四件物品实例只展示了装箱算法的不足，并没有展示线性规划的整数间隙。下面改用三个物品，直接求出整数与分数模型的\emph{不同最优值}。\cite{oaurl10,oaurl11}
+\begin{theorem}[三个物品的严格配置间隙]\label{thm:three-items-gap}
+设三个物品的大小均为 $2/5$，箱子容量为 $1$。则整数装箱最优值为 $2$，而本讲的配置型线性规划最优值恰为 $3/2$。所以其绝对加性间隙为 $1/2$。
+\end{theorem}
+\begin{proof}
+任意一个箱子至多容纳两件物品，因为两件的总体积为 $4/5\le1$，三件的总体积为 $6/5>1$。因此整数方案至少需要两个箱子；把前两件放入第一箱、第三件放入第二箱即可取到该下界，故 $\mathrm{OPT}=2$。
+
+设 $C_{12}=\{1,2\}$、$C_{13}=\{1,3\}$、$C_{23}=\{2,3\}$，分别取
+\[
+x_{C_{12}}=x_{C_{13}}=x_{C_{23}}=\frac12,
+\]
+其余配置变量取零。每个物品恰好在两个配置中出现，所以每项覆盖约束左侧均为 $1$；此分数解可行，目标值为 $3/2$。
+
+反过来，对任意可行分数解，三个覆盖约束相加，得到
+\[
+3\le\sum_C |C|x_C\le2\sum_Cx_C,
+\]
+因为任意可行配置的大小不超过 $2$。故目标值至少为 $3/2$。与前述构造合并，即知松弛最优值正好为 $3/2$。
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0,every node/.style={font=\small}]
+\coordinate (a) at (0,2.35);\coordinate (b) at (-2.35,0);\coordinate (c) at (2.35,0);
+\draw[teal,line width=1.05pt] (a)--node[left=2pt,fill=white,inner sep=2pt]{$x_{12}=\frac12$}(b);
+\draw[navy,line width=1.05pt,dashed] (a)--node[right=2pt,fill=white,inner sep=2pt]{$x_{13}=\frac12$}(c);
+\draw[redink,line width=1.0pt,dash pattern=on 5pt off 2pt on 1pt off 2pt] (b)--node[below=4pt,fill=white,inner sep=2pt]{$x_{23}=\frac12$}(c);
+\foreach \n/\p/\lab in {1/a/{物品1},2/b/{物品2},3/c/{物品3}}{\fill[navy] (\p) circle (2.25pt);\node[above=6pt] at (\p) {\lab};}
+\end{tikzpicture}
+\caption{三个大小为 $2/5$ 的物品：每条线代表一个可行的两件配置，线旁的分数是线性规划变量；实线、虚线和点划线分别标识三种配置。}
+\label{fig:packing-triangle-gap}
+\end{figure}
+
+
+\subsection{完整推广：等大物品的整数最优值与分数最优值}
+三个大小为 $2/5$ 的物品是一个更一般模型的最小非平凡实例。事实上，当全部物品等大时，装箱整数问题与配置松弛均可求出精确公式。
+\begin{theorem}[等大物品的配置松弛精确公式]\label{thm:equal-size-bins-gap}
+设 $n\ge1$ 件物品均有大小 $a\in(0,1]$。令
+\[
+ t=\min\!\left\{n,\left\lfloor\frac1a\right\rfloor\right\}.
+\]
+则 $1\le t\le n$，每箱至多可放 $t$ 件物品，且整数与配置型线性规划最优值分别为
+\[
+\boxed{\mathrm{OPT}=\left\lceil\frac nt\right\rceil,
+\qquad \mathrm{LP}=\frac nt.}
+\]
+特别地，其加性间隙是 $\lceil n/t\rceil-n/t\in[0,1)$；当且仅当 $t$ 整除 $n$ 时，间隙等于 $0$。
+\end{theorem}
+\begin{proof}
+根据 $t\le\lfloor1/a\rfloor$，任意 $t$ 件物品可以装入一箱；而在 $t<n$ 时，$t+1>1/a$，故任意 $t+1$ 件物品不能同装一箱。若 $t=n$，则所有物品可装入一箱。因此，每箱最多装 $t$ 件，按每组至多 $t$ 件顺序分组即可达到 $\lceil n/t\rceil$ 箱，整数最优值确定。
+
+下面精确求出配置松弛。将全部 $n$ 个物品的每个 $t$ 元子集视作一个可行配置，并为它设置同样的变量
+\[
+ x_C=\frac1{\binom{n-1}{t-1}}\qquad(|C|=t),
+\]
+其他配置变量取零。每件物品属于恰好 $\binom{n-1}{t-1}$ 个这样的配置，故覆盖约束恰好取等。相应目标值为
+\[
+ \sum_C x_C=\frac{\binom nt}{\binom{n-1}{t-1}}=\frac nt,
+\]
+证明分数最优值至多为 $n/t$。
+
+另一方面，任何配置 $C$ 的大小均不超过 $t$，把全部 $n$ 条覆盖约束相加便有
+\[
+ n\le\sum_C |C|x_C\le t\sum_Cx_C.
+\]
+因此每个分数可行解的目标值至少为 $n/t$。上下界一致，说明 $\mathrm{LP}=n/t$。最后，整数 $n$ 被 $t$ 除后，$\lceil n/t\rceil-n/t$ 的取值落在 $[0,1)$，并且恰在余数为零时取 $0$。
+\end{proof}
+\begin{readingnote}
+把 $n=3$、$a=2/5$ 代入，上式给出 $t=2$、$\mathrm{OPT}=2$ 和 $\mathrm{LP}=3/2$，与前一页的图解吻合。更重要的是，本定理同时揭示\emph{等大物品族无法产生无界的加性间隙}，而研究级装箱结论需要真正处理非均匀物品大小及其配置结构。
+\end{readingnote}
+\begin{exercise}四件物品都为 $1/3$ 时，计算整数最优值、配置松弛最优值及其差。\end{exercise}
+\paragraph{练习参考答案} 此时 $t=3$，故 $\mathrm{OPT}=2$、$\mathrm{LP}=4/3$，加性间隙为 $2/3$。
+
+\subsection{配置型线性规划的对偶证书}
+配置型松弛不仅提供一个优化模型，还能产生清楚可检验的下界。下面的定理是线性规划弱对偶在装箱问题上的直接表现。
+\begin{theorem}[配置型装箱的权重下界]\label{thm:idx91}
+设 $\mathcal C$ 是全部可行配置。若对每个物品赋予权重 $y_i\ge0$，并满足
+\[
+\sum_{i\in C}y_i\le1\qquad(C\in\mathcal C),
+\]
+则任意满足 $\sum_{C\ni i}x_C\ge1$ 且 $x_C\ge0$ 的配置型松弛可行解都有
+\[
+\boxed{\sum_{C\in\mathcal C}x_C\ge\sum_{i=1}^n y_i.}
+\]
+因此这些权重同时给出配置松弛最优值与整数装箱最优值的下界。
+\end{theorem}
+\begin{proof}
+由于 $y_i\ge0$ 且每个物品的覆盖约束至少为 $1$，
+\[
+\sum_i y_i\le\sum_i y_i\sum_{C\ni i}x_C
+=\sum_C x_C\sum_{i\in C}y_i
+\le\sum_Cx_C.
+\]
+第一次不等式来自覆盖约束，第二次来自每个配置的权重上界，而交换求和合法是因为物品与配置的数目都有限。取所有可行 $x$ 的下确界，即得最优值的下界。
+\end{proof}
+\begin{readingnote}
+取 $y_i=a_i$ 就恢复体积下界 $\mathrm{OPT}\ge\sum_i a_i$。更巧妙的权重可以严格强于体积估计；然而“能找到一个下界证书”与研究论文所讨论的加性间隙的精确极限仍是不同任务。
+\end{readingnote}
+
+
+\Needspace{8\baselineskip}
+\section{布尔函数的敏感度与块敏感度}\label{sec:topic29}
+\topicintro{位翻转和整块翻转能揭示布尔函数的不同复杂度尺度。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{29}{布尔函数敏感度与块敏感度的超二次分离。}{基础定义与小规模函数例子。}{E0；单个函数例子不是超二次函数族。}
+\studyguide{本科高年级}{布尔函数、离散导数与块翻转}{个别函数例子不等于函数族超二次分离}
+
+\subsection{基本定义}
+设 $f:\{0,1\}^n\to\{0,1\}$。记 $x^{\oplus i}$ 为翻转 $x$ 的第 $i$ 位所得向量；对下标集合 $B\subseteq[n]$，记 $x^{\oplus B}$ 为同时翻转 $B$ 中各位。定义点 $x$ 处的\textbf{敏感度}
+\[s(f,x)=\bigl|\{i:f(x)\ne f(x^{\oplus i})\}\bigr|,\qquad s(f)=\max_x s(f,x).\]
+块敏感度 $bs(f,x)$ 是满足 $f(x)\ne f(x^{\oplus B_j})$ 的\textbf{两两不交非空块} $B_1,\ldots,B_t$ 的最大个数；定义 $bs(f)=\max_x bs(f,x)$。
+\subsection{两个基本不等式}
+\begin{theorem}\label{thm:idx92}任意布尔函数满足 $s(f)\le bs(f)\le n$。\end{theorem}
+\begin{proof}在取得最大敏感度的 $x$ 处，设敏感坐标为 $i_1,\ldots,i_s$。单点集合 $\{i_1\},\ldots,\{i_s\}$ 是两两不交的敏感块，故 $bs(f,x)\ge s(f,x)=s(f)$。反过来，$t$ 个互不相交的非空集合都位于 $[n]$ 中，所以 $t\le n$。对任意 $x$ 取最大值得证。\end{proof}
+\begin{theorem}\label{thm:idx93}若 $f(x)=x_1\oplus\cdots\oplus x_n$ 为奇偶校验函数，则 $s(f)=bs(f)=n$。\end{theorem}
+\begin{proof}翻转任意一个坐标均改变奇偶性，故对每个 $x$，$s(f,x)=n$。结合上述不等式即得 $bs(f)=n$。\end{proof}
+\subsection{研究级问题的位置}
+官方论文声称构造敏感度与块敏感度出现\textbf{超二次分离}的函数族。理解 ``分离'' 时应明确量词是某个函数族随 $n\to\infty$ 的增长关系，而非对所有函数成立的下界。论文中的构造、指数及其 Lean 语义尚需逐条对照核验。
+\paragraph{研究材料} \url{https://github.com/openai/math/blob/main/preprints/A-superquadratic-separation-between-sensitivity-and-block-sensitivity-September-25-2026/paper.pdf}\,\cite{oaurl12}
+\paragraph{Lean 候选入口} \url{https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/Sensitivity/Separation.lean}\,\cite{oaurl13}
+\begin{exercise}计算合取函数 $f(x)=x_1\land\cdots\land x_n$ 的 $s(f)$ 与 $bs(f)$。\end{exercise}
+
+
+\subsection{局部敏感度与块敏感度并不相同}
+取 $f(x_1,x_2,x_3,x_4)=(x_1\land x_2)\lor(x_3\land x_4)$。在 $x=(0,0,0,0)$，改变任何\emph{单个}输入位均不使函数从 $0$ 变成 $1$，故点态敏感度 $s(f,x)=0$。但分别翻转互不交叠的两个坐标块 $\{1,2\}$、$\{3,4\}$ 都改变函数值，因此 $bs(f,x)\ge2$。
+\begin{notebox}上面比较的是某个输入点的 $s(f,x),bs(f,x)$，并不证明整个函数族的复杂度有超二次分离。量词不一致，是阅读这一类论文时最容易犯的错误。\end{notebox}
+
+
+
+\subsection{再加入一个计算模型：决策树深度}
+对给定输入 $x\in\{0,1\}^n$，一个确定性决策树算法可以逐位询问 $x_i$，最后必须正确输出 $f(x)$。令 $D(f)$ 为所有正确算法中最坏情况下所需查询次数的最小值。
+\begin{theorem}[块敏感度受决策树深度控制]\label{thm:idx94}
+任意布尔函数都满足
+\[
+\boxed{s(f)\le bs(f)\le D(f)\le n.}
+\]
+\end{theorem}
+\begin{proof}
+已证明 $s(f)\le bs(f)$；查询全部 $n$ 位即可计算 $f$，故 $D(f)\le n$。只需证中间的不等式。
+
+固定输入 $x$，设 $B_1,\ldots,B_t$ 是两两不交且每个均使 $f(x\oplus B_i)\ne f(x)$ 的敏感块。取任意一棵正确的确定性决策树，沿输入 $x$ 的实际执行路径，它必须至少查询每个 $B_i$ 中的一位；否则若某个 $B_i$ 完全未被查询，输入 $x$ 与 $x\oplus B_i$ 会收到同样的所有回答，算法沿同一路径输出同一数值，与两者真实函数值不同矛盾。因为各块不交，这条路径至少询问 $t$ 个不同坐标。对最优决策树及所有 $x$ 取最值，就得到 $bs(f)\le D(f)$。
+\end{proof}
+\subsection{一个四位例子中点态与全局的区别}
+令 $f=(x_1\land x_2)\lor(x_3\land x_4)$。在 $0000$ 处，任意单个位翻转均不改变输出，但两个互不交叠的双位块 $\{1,2\}$ 和 $\{3,4\}$ 都使输出由 $0$ 变为 $1$。因此 $s(f,0000)=0$、$bs(f,0000)=2$。另一方面，在 $1100$ 处翻转第一位或第二位都会使输出由 $1$ 变为 $0$，所以\emph{全局}敏感度 $s(f)\ge2$。这种对比提醒我们：构造一个点态分离的例子，不等于证明整个函数族的超二次复杂度分离。
+\begin{exercise}完整计算上述 $f$ 的全局敏感度和块敏感度，并用刚证明的决策树不等式给出 $D(f)$ 的下界。\end{exercise}
+
+\sourceline
+
+\Needspace{8\baselineskip}
+
+
+
+\subsection{四位模型的全局参数可以精确算出}
+\begin{theorem}[两对合取的析取函数]
+令 $f(x_1,x_2,x_3,x_4)=(x_1\land x_2)\lor(x_3\land x_4)$，则
+\[
+\boxed{s(f)=2,\qquad bs(f)=2.}
+\]
+特别地，在 $x=0000$ 处虽有 $s(f,x)=0$、$bs(f,x)=2$，全局敏感度与块敏感度却相同。
+\end{theorem}
+\begin{proof}
+先讨论 $f(x)=0$。两对坐标的取值都不可能是 $11$。若其中一对是 $10$ 或 $01$，则翻转该对唯一的零位会使该对变成 $11$；否则翻转单个位不能令该对满足合取。因此 $f(x)=0$ 时至多两位敏感。若 $f(x)=1$，则至少一对为 $11$；要通过翻转一个坐标把输出变成零，必须恰好只有一对为 $11$，这时其两位敏感。故总有 $s(f,x)\le2$，而 $x=1100$ 取到 $2$，所以 $s(f)=2$。
+
+接着考虑敏感块。若 $f(x)=0$，每对坐标都至少有一位为 $0$。要使输出变成 $1$，一个敏感块必须翻转某一对中\emph{全部原本为零的坐标}；该对所需的零位集合非空，因而两块不相交的敏感块不能同时靠同一对坐标实现输出翻转。总共只有两对坐标，所以不相交的敏感块至多两组。若 $f(x)=1$，为使输出变为 $0$，每个敏感块必须触及某一对原本为 $11$ 的坐标；固定任意一个原本为 $11$ 的坐标对，每个敏感块都必须触及这一对中的至少一位，因此至多两块。最后 $x=0000$ 处的 $\{1,2\}$、$\{3,4\}$ 确实为两个不交敏感块，故 $bs(f)=2$。
+\end{proof}
+
+\Needspace{17\baselineskip}
+\section{最大割：初等近似保证与计算困难性}\label{sec:topic30}
+\topicintro{从半数边的概率保证出发，区分构造算法和近似困难性的深层结论。}{请先阅读下方三栏证据对照，再进入本讲证明。}
+\auditmap{30}{最大割近似阈值的困难性。}{概率法下界、局部改进算法及 $K_n$ 最优值。}{E0；组合算法不等于 NP 困难性结果。}
+\studyguide{本科高年级}{图论、概率法、计算复杂性}{算法下界不同于近似困难性主张}
+
+\subsection{问题定义}
+给定无向图 $G=(V,E)$，把点集分成 $S$ 和 $V\setminus S$，记跨越两部分的边数为 $\operatorname{cut}(S)$。最大割问题要求
+\[\operatorname{MAXCUT}(G)=\max_{S\subseteq V}\operatorname{cut}(S).\]
+官方研究论文涉及\textbf{最优近似困难性}及其复杂性论假设。困难性断言属于条件性计算复杂性命题，不能简单写成没有前提的数值等式。
+\subsection{随机划分取得一半边}
+\begin{tcolorbox}[keytheorem]
+\begin{theorem}\label{thm:idx95}对任意有 $m$ 条边的无向图，存在一个割至少跨越 $m/2$ 条边；因此其大小至少为最优值的一半。\end{theorem}
+\end{tcolorbox}
+\begin{proof}独立地以 $1/2$ 的概率把每个顶点放进 $S$。任意边 $uv$ 两端分居两侧的概率为
+\[\Pr(u\in S,v\notin S)+\Pr(u\notin S,v\in S)=\tfrac14+\tfrac14=\tfrac12.\]
+令 $I_e$ 为边 $e$ 是否跨越该割的指示变量，则
+\[\mathbb E[\operatorname{cut}(S)]=\sum_{e\in E}\mathbb E[I_e]=m/2.\]
+因此至少存在某个 $S$ 使 $\operatorname{cut}(S)\ge m/2$。又因 $\operatorname{MAXCUT}(G)\le m$，故该割不小于最优值的一半。\end{proof}
+\subsection{确定性算法：条件期望法}
+按照任意顺序固定顶点归属。在每一步比较把当前顶点放入两侧时\emph{剩余随机分配条件下}的期望割大小，取期望不小的那一侧。两种选择对应的条件期望的平均等于此前期望，因此每一步都不会降低期望。最终全部固定得到确定性割，其大小至少 $m/2$。这说明上述随机证明可以转化为多项式时间算法。
+\paragraph{研究材料} \url{https://github.com/openai/math/blob/main/preprints/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/paper.pdf}\,\cite{oaurl14}
+\paragraph{Lean 候选入口} \url{https://github.com/openai/math/blob/main/lean/OAI/Computability/MaxCut/Main.lean}\,\cite{oaurl15}
+
+\subsection{一份可以实际运行的二分算法}
+对任意简单图，任意将各点分到集合 $A,B$，切割边数记作 $c(A,B)$。如果某顶点 $v$ 在\emph{同侧}的邻居数多于异侧邻居数，把它移到另一侧，切割边数增加
+\[
+\Delta c=d_{\mathrm{same}}(v)-d_{\mathrm{other}}(v)>0.
+\]
+不断执行这样的单点翻转，直到所有顶点都满足 $d_{\mathrm{other}}(v)\ge d_{\mathrm{same}}(v)$。每次切割边数严格增加至少 $1$，而总数至多为 $m=|E|$，因此过程至多执行 $m$ 次翻转即终止。\par
+在终态，对所有顶点求和：
+\[
+2c(A,B)=\sum_v d_{\mathrm{other}}(v)
+\ge\sum_v d_{\mathrm{same}}(v)=2m-2c(A,B).
+\]
+故 $c(A,B)\ge m/2$。这个局部改进算法不需要随机数，就构造出至少切断一半边的划分。\par
+\begin{readingnote}注意两种“最优”概念：$m/2$ 是普适且可构造的保证，不等于图的真实最大割值；求更优逼近比率及证明不能超过某个阈值，才涉及 Max-Cut 研究中的复杂性困难性。\end{readingnote}
+\begin{exercise}求奇数环 $C_{2k+1}$ 的最大割大小，并证明答案为 $2k$。\end{exercise}
+\subsection{最大割与二分图的一个精确等价}
+\begin{theorem}\label{thm:idx96}
+对简单无向图 $G=(V,E)$，以下两件事等价：
+\begin{enumerate}[label=(\roman*)]
+\item 存在一个割切断所有边，即 $\operatorname{MAXCUT}(G)=|E|$；
+\item $G$ 是二分图。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+若存在 $S\subseteq V$ 使全部边横跨 $S$ 与 $V\setminus S$，则两组内部均没有边，这正是二分图的定义。反过来，若 $G$ 本就是二分图，取它的一个二分划分，全部边必横跨两侧，最大割等于边数。
+\end{proof}
+\begin{theorem}[奇环的精确最大割]\label{thm:idx97}
+对奇数环 $C_{2k+1}$，有 $\operatorname{MAXCUT}(C_{2k+1})=2k$。
+\end{theorem}
+\begin{proof}
+若一个割跨越全部 $2k+1$ 条边，则沿环行走时每经过一条边都必须从一侧切换到另一侧。经过奇数条边后不能回到起点原来的侧别，矛盾。因此至多切断 $2k$ 条边。
+
+另一方面，按环上顺序交替给前 $2k$ 个相邻顶点分配两侧，使前 $2k$ 条连续边均被切断；闭合的最后一条边留在同侧。这样恰切断 $2k$ 条边，故上界可取到。
+\end{proof}
+
+
+
+\subsection{精确范例：完全图的最大割与取等条件}
+\begin{theorem}[完全图的最大割]\label{thm:idx98}
+对任意正整数 $n$，有
+\[
+\boxed{\operatorname{MAXCUT}(K_n)=\left\lfloor\frac{n^2}{4}\right\rfloor.}
+\]
+而且恰在二分划分尽可能均衡，即 $\bigl||S|-|V\setminus S|\bigr|\le1$ 时取到最大值。
+\end{theorem}
+\begin{proof}
+设划分两侧分别有 $a$ 与 $n-a$ 个顶点。完全图中任意跨两侧的顶点对都对应一条边，故
+\[
+\operatorname{cut}(S)=a(n-a)
+=\frac{n^2}{4}-\left(a-\frac n2\right)^2.
+\]
+所以只需使整数 $a$ 最接近 $n/2$：当 $n$ 为偶数时取 $a=n/2$；当 $n$ 为奇数时取 $a=(n-1)/2$ 或 $(n+1)/2$，所得最大值均为 $\lfloor n^2/4\rfloor$。平方项的最小条件也给出全部取等情形。
+\end{proof}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},line cap=round]
+  \fill[teal!7,rounded corners=4pt] (-3.05,-1.47) rectangle (-.55,1.44);
+  \fill[gold!11,rounded corners=4pt] (.55,-1.47) rectangle (3.05,1.44);
+  \draw[gray!60,densely dashed] (0,-1.70)--(0,1.64);
+  \coordinate (a) at (-1.85,.85);\coordinate (b) at (-1.85,-.85);
+  \coordinate (c) at (1.85,.85);\coordinate (d) at (1.85,-.85);
+  \foreach \p/\q in {a/c,a/d,b/c,b/d}{\draw[teal,line width=.9pt] (\p)--(\q);}
+  \draw[gray!65,densely dotted,line width=1pt] (a)--(b) (c)--(d);
+  \foreach \nm/\p in {u_1/a,u_2/b,v_1/c,v_2/d}{
+    \node[draw=navy,fill=white,circle,inner sep=2pt,minimum size=10mm] at (\p) {$\nm$};
+  }
+  \node[teal,above] at (-1.85,1.43) {$S$};
+  \node[redink,above] at (1.85,1.43) {$V\setminus S$};
+\end{tikzpicture}
+\caption{$K_4$ 的均衡划分：四条青色实线是割边；两条灰色点线在划分内部，不计入割。图形仅说明点集分组关系，线段在纸面上的交叠不是图论的额外边。}
+\label{fig:maxcut-k4}
+\end{figure}
+\begin{readingnote}
+对 $K_4$，图~\ref{fig:maxcut-k4} 显示最大割有四条边，而全图共有六条边；这比一般的“至少一半边”保证更强，但只针对完全图。此处的\emph{取等条件}也能直接核算，而复杂性理论的近似困难性结论仍须使用不同的技术。
+\end{readingnote}
+
+\begin{center}
+\begin{tabular}{@{}p{38mm}p{93mm}@{}}\toprule
+\textbf{复核对象}&\textbf{本版可核实的边界}\\\midrule
+本科级引理&凡正文给出“定理—证明”的结论，提供可逐行核算的纸笔论证。\\
+研究主结果&仅在已核对精确定义、研究版本和逻辑假设时才作相应描述。\\
+Lean 形式化&目录登记不等于本地独立编译；未进行全量构建，不宣称 E3。\\
+网页预览&由最终排版 PDF 的页面直接渲染，提供目录跳转与关键词搜索。\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section*{研究主题导航索引}
+\phantomsection\addcontentsline{toc}{section}{研究主题导航索引}
+\noindent\textbf{使用方法。}以下为本书三十讲的研究主题索引，点击可跳转到章首。章节中的\emph{定理}由独立证明支持，而每讲研究主张的证据状态应以对应的三栏对照表为准。
+\begin{multicols}{2}\small
+\noindent\hyperref[sec:topic1]{1. 准黎曼猜想与统一无零点半平面}\par
+\noindent\hyperref[sec:topic2]{2. 希尔伯特第十问题在有理数域上的不可判定性}\par
+\noindent\hyperref[sec:topic3]{3. 卡塔兰常数的无理性}\par
+\noindent\hyperref[sec:topic4]{4. 圆周率的无理性指数等于 2}\par
+\noindent\hyperref[sec:topic5]{5. BSD 公式的低 Selmer 余秩情形}\par
+\noindent\hyperref[sec:topic6]{6. Goldfeld 二次扭曲的解析秩密度猜想}\par
+\noindent\hyperref[sec:topic7]{7. 二点 Chowla 猜想和积性函数相关}\par
+\noindent\hyperref[sec:topic8]{8. 德利涅--德林费尔德猜想}\par
+\noindent\hyperref[sec:topic9]{9. Zilber--Pink 反常交问题}\par
+\noindent\hyperref[sec:topic10]{10. 局部域上的截面猜想}\par
+\noindent\hyperref[sec:topic11]{11. 相邻整数最大素因子的大小比较}\par
+\noindent\hyperref[sec:topic12]{12. 素数集不能分解为两个无限集之和}\par
+\noindent\hyperref[sec:topic13]{13. 四次多项式取无平方因子值}\par
+\noindent\hyperref[sec:topic14]{14. Jacobsthal 函数的二次上界}\par
+\noindent\hyperref[sec:topic15]{15. 欧拉函数值的计数}\par
+\noindent\hyperref[sec:topic16]{16. 短埃及分数分解}\par
+\noindent\hyperref[sec:topic17]{17. 大素数间隔的正下密度}\par
+\noindent\hyperref[sec:topic18]{18. 高斯护城河问题}\par
+\noindent\hyperref[sec:topic19]{19. 素数 $p$ 的前一个数的素因子}\par
+\noindent\hyperref[sec:topic20]{20. 非齐次丢番图逼近}\par
+\noindent\hyperref[sec:topic21]{21. 第二邻域猜想（西摩猜想）}\par
+\noindent\hyperref[sec:topic22]{22. 循环阿达马矩阵猜想}\par
+\noindent\hyperref[sec:topic23]{23. 完全图的交叉数}\par
+\noindent\hyperref[sec:topic24]{24. 完全二部图的交叉数}\par
+\noindent\hyperref[sec:topic25]{25. 九维博尔苏克分拆问题}\par
+\noindent\hyperref[sec:topic26]{26. 不含大团的图：独立集与对数下界}\par
+\noindent\hyperref[sec:topic27]{27. 三维平移铺砌与非周期性}\par
+\noindent\hyperref[sec:topic28]{28. 装箱问题：基本下界与配置型规划}\par
+\noindent\hyperref[sec:topic29]{29. 布尔函数的敏感度与块敏感度}\par
+\noindent\hyperref[sec:topic30]{30. 最大割：初等近似保证与计算困难性}\par
+\end{multicols}
+
+
+\clearpage
+\renewcommand{\listfigurename}{插图索引}
+\phantomsection\addcontentsline{toc}{section}{插图索引}
+\listoffigures
+
+\clearpage
+\section*{定理索引}
+\phantomsection\addcontentsline{toc}{section}{定理索引}
+
+\noindent 本索引按章列出正文中的定理声明，含全文跳转。定理所属的\emph{本科级纸笔证明}，不代表该章研究级预印本的主定理已完成 E3/E4 核验。
+\begin{multicols}{2}\small\raggedright
+\par\smallskip\textbf{第 1 讲}\par
+\noindent\hyperref[thm:idx1]{定理 \ref{thm:idx1}\enspace 黎曼 $\zeta$ 函数在绝对收敛半平面的非零性}\par
+\noindent\hyperref[thm:idx2]{定理 \ref{thm:idx2}\enspace 对数导数的狄利克雷级数}\par
+\noindent\hyperref[thm:idx3]{定理 \ref{thm:idx3}\enspace 黎曼 $\zeta$ 函数在临界边界上的非零性}\par
+\par\smallskip\textbf{第 2 讲}\par
+\noindent\hyperref[thm:idx4]{定理 \ref{thm:idx4}\enspace 有实数解但无有理数解的方程}\par
+\noindent\hyperref[thm:idx5]{定理 \ref{thm:idx5}\enspace 同时满足多个方程可合并为一个方程}\par
+\noindent\hyperref[thm:idx6]{定理 \ref{thm:idx6}\enspace 整数系数一元多项式的有理根判定}\par
+\noindent\hyperref[thm:idx7]{定理 \ref{thm:idx7}\enspace 有理解的可枚举性}\par
+\par\smallskip\textbf{第 3 讲}\par
+\noindent\hyperref[thm:idx8]{定理 \ref{thm:idx8}\enspace 卡塔兰常数的两种积分表示}\par
+\noindent\hyperref[thm:idx9]{定理 \ref{thm:idx9}\enspace 卡塔兰常数交错级数的上下界}\par
+\noindent\hyperref[thm:idx10]{定理 \ref{thm:idx10}\enspace 卡塔兰常数的对数正切表示}\par
+\noindent\hyperref[thm:idx11]{定理 \ref{thm:idx11}\enspace 卡塔兰常数的精确截断误差}\par
+\noindent\hyperref[thm:idx12]{定理 \ref{thm:idx12}\enspace 卡塔兰常数的二重积分表示}\par
+\par\smallskip\textbf{第 4 讲}\par
+\noindent\hyperref[thm:idx13]{定理 \ref{thm:idx13}\enspace 狄利克雷逼近的初等版本}\par
+\noindent\hyperref[thm:idx14]{定理 \ref{thm:idx14}\enspace 二次无理数的无理性指数}\par
+\noindent\hyperref[thm:idx15]{定理 \ref{thm:idx15}\enspace 刘维尔常数的无理性指数为无穷}\par
+\noindent\hyperref[thm:idx16]{定理 \ref{thm:idx16}\enspace 二次无理数的统一逼近下界}\par
+\par\smallskip\textbf{第 5 讲}\par
+\noindent\hyperref[thm:idx17]{定理 \ref{thm:idx17}\enspace 椭圆曲线的非奇异性判据}\par
+\noindent\hyperref[thm:idx18]{定理 \ref{thm:idx18}\enspace 不同横坐标两点的弦切法}\par
+\noindent\hyperref[thm:idx19]{定理 \ref{thm:idx19}\enspace 有理二阶挠点与三次多项式的有理根}\par
+\par\smallskip\textbf{第 6 讲}\par
+\noindent\hyperref[thm:idx20]{定理 \ref{thm:idx20}\enspace 二次扭曲曲线的有理同构判据}\par
+\noindent\hyperref[thm:idx21]{定理 \ref{thm:idx21}\enspace 函数方程与中心零点的奇偶阶}\par
+\noindent\hyperref[thm:idx22]{定理 \ref{thm:idx22}\enspace 符号平均与两类相对频率}\par
+\par\smallskip\textbf{第 7 讲}\par
+\noindent\hyperref[thm:idx23]{定理 \ref{thm:idx23}\enspace 刘维尔函数的完全积性}\par
+\noindent\hyperref[thm:idx24]{定理 \ref{thm:idx24}\enspace 均值为零而相关非零的符号序列}\par
+\noindent\hyperref[thm:idx25]{定理 \ref{thm:idx25}\enspace 周期序列的平移相关极限}\par
+\par\smallskip\textbf{第 8 讲}\par
+\noindent\hyperref[thm:idx26]{定理 \ref{thm:idx26}\enspace 矩阵交换子的雅可比恒等式}\par
+\noindent\hyperref[thm:idx27]{定理 \ref{thm:idx27}\enspace 迹与交换子}\par
+\noindent\hyperref[thm:idx28]{定理 \ref{thm:idx28}\enspace 一个具体的非交换李代数}\par
+\noindent\hyperref[thm:idx29]{定理 \ref{thm:idx29}\enspace 两个三阶李单项式没有额外通用线性关系}\par
+\par\smallskip\textbf{第 9 讲}\par
+\noindent\hyperref[thm:idx30]{定理 \ref{thm:idx30}\enspace 线性方程组的解空间维数}\par
+\noindent\hyperref[thm:idx31]{定理 \ref{thm:idx31}\enspace 线性空间交的维数下界}\par
+\noindent\hyperref[thm:idx32]{定理 \ref{thm:idx32}\enspace 相交直线的三种基本形态}\par
+\noindent\hyperref[thm:idx33]{定理 \ref{thm:idx33}\enspace 二维代数环面的两个单项式方程}\par
+\par\smallskip\textbf{第 10 讲}\par
+\noindent\hyperref[thm:idx34]{定理 \ref{thm:idx34}\enspace p进绝对值的强三角不等式}\par
+\noindent\hyperref[thm:idx35]{定理 \ref{thm:idx35}\enspace 在 $\mathbb Q_7$ 中求解 $x^2=2$}\par
+\par\smallskip\textbf{第 11 讲}\par
+\noindent\hyperref[thm:idx36]{定理 \ref{thm:idx36}\enspace 相邻整数最大素因子的两种大小关系}\par
+\par\smallskip\textbf{第 12 讲}\par
+\noindent\hyperref[thm:idx37]{定理 \ref{thm:idx37}\enspace 和集避开某个剩余类的必要条件}\par
+\par\smallskip\textbf{第 13 讲}\par
+\noindent\hyperref[thm:idx38]{定理 \ref{thm:idx38}\enspace 无平方因子正整数的自然密度}\par
+\noindent\hyperref[thm:idx39]{定理 \ref{thm:idx39}\enspace 连续整数乘积的平方因子剩余类}\par
+\noindent\hyperref[thm:idx40]{定理 \ref{thm:idx40}\enspace 连续整数乘积的无平方因子值}\par
+\par\smallskip\textbf{第 14 讲}\par
+\noindent\hyperref[thm:idx41]{定理 \ref{thm:idx41}\enspace 相邻互素数间距刻画}\par
+\noindent\hyperref[thm:idx42]{定理 \ref{thm:idx42}\enspace 无平方因子核不改变 Jacobsthal 函数}\par
+\par\smallskip\textbf{第 15 讲}\par
+\noindent\hyperref[thm:idx43]{定理 \ref{thm:idx43}\enspace 欧拉函数的素因子乘积公式}\par
+\noindent\hyperref[thm:idx44]{定理 \ref{thm:idx44}\enspace 欧拉函数的因子求和恒等式}\par
+\noindent\hyperref[thm:idx45]{定理 \ref{thm:idx45}\enspace 欧拉函数的偶性}\par
+\noindent\hyperref[thm:idx46]{定理 \ref{thm:idx46}\enspace 不同欧拉函数值的基本上下界}\par
+\par\smallskip\textbf{第 16 讲}\par
+\noindent\hyperref[thm:idx47]{定理 \ref{thm:idx47}\enspace 真分数的互异单位分数表示}\par
+\noindent\hyperref[thm:two-unit-criterion]{定理 \ref{thm:two-unit-criterion}\enspace 两项单位分数的因子分解判据}\par
+\noindent\hyperref[thm:two-unit-exact-count]{定理 \ref{thm:two-unit-exact-count}\enspace 互异两项分数的计数公式}\par
+\noindent\hyperref[thm:unit-numerator-count]{定理 \ref{thm:unit-numerator-count}\enspace 单位分子的精确表示数}\par
+\noindent\hyperref[thm:prime-denominator-two-units]{定理 \ref{thm:prime-denominator-two-units}\enspace 素数分母的唯一性判据}\par
+\noindent\hyperref[thm:idx48]{定理 \ref{thm:idx48}\enspace 单位分数的拆分恒等式}\par
+\par\smallskip\textbf{第 17 讲}\par
+\noindent\hyperref[thm:idx49]{定理 \ref{thm:idx49}\enspace 任意长度的连续合数块}\par
+\noindent\hyperref[thm:idx50]{定理 \ref{thm:idx50}\enspace 任意指定长度的合数块}\par
+\noindent\hyperref[thm:idx51]{定理 \ref{thm:idx51}\enspace 固定长度合数块的正自然密度下界}\par
+\par\smallskip\textbf{第 18 讲}\par
+\noindent\hyperref[thm:idx52]{定理 \ref{thm:idx52}\enspace 利用范数判定高斯整数不可约性}\par
+\noindent\hyperref[thm:idx53]{定理 \ref{thm:idx53}\enspace 整数 $3$ 在高斯整数环中不可约}\par
+\noindent\hyperref[thm:idx54]{定理 \ref{thm:idx54}\enspace 高斯整数的欧几里得除法}\par
+\par\smallskip\textbf{第 19 讲}\par
+\noindent\hyperref[thm:idx55]{定理 \ref{thm:idx55}\enspace 对数权重总和为一}\par
+\noindent\hyperref[thm:idx56]{定理 \ref{thm:idx56}\enspace 费马小定理的计数证明}\par
+\par\smallskip\textbf{第 20 讲}\par
+\noindent\hyperref[thm:idx57]{定理 \ref{thm:idx57}\enspace 有理数的模一轨道}\par
+\noindent\hyperref[thm:idx58]{定理 \ref{thm:idx58}\enspace 无理旋转的稠密性}\par
+\par\smallskip\textbf{第 21 讲}\par
+\noindent\hyperref[thm:idx59]{定理 \ref{thm:idx59}\enspace 无有向环图的第二邻域不等式}\par
+\noindent\hyperref[thm:idx60]{定理 \ref{thm:idx60}\enspace 出度至多为一的图的第二邻域不等式}\par
+\noindent\hyperref[thm:idx61]{定理 \ref{thm:idx61}\enspace 正则竞赛图的第二邻域等式}\par
+\par\smallskip\textbf{第 22 讲}\par
+\noindent\hyperref[thm:idx62]{定理 \ref{thm:idx62}\enspace 阿达马矩阵阶数的四整除性}\par
+\noindent\hyperref[thm:idx63]{定理 \ref{thm:idx63}\enspace 循环阿达马矩阵的傅里叶必要条件}\par
+\noindent\hyperref[thm:idx64]{定理 \ref{thm:idx64}\enspace 循环阿达马矩阵阶数的平方参数}\par
+\noindent\hyperref[thm:idx65]{定理 \ref{thm:idx65}\enspace 循环阿达马矩阵诱导的差集参数}\par
+\par\smallskip\textbf{第 23 讲}\par
+\noindent\hyperref[thm:idx66]{定理 \ref{thm:idx66}\enspace 四阶以下完全图的交叉数}\par
+\noindent\hyperref[thm:idx67]{定理 \ref{thm:idx67}\enspace 五阶完全图的交叉数下界}\par
+\noindent\hyperref[thm:idx68]{定理 \ref{thm:idx68}\enspace 完全图交叉数的初等下界}\par
+\noindent\hyperref[thm:idx69]{定理 \ref{thm:idx69}\enspace 完全图交叉数的四次阶下界}\par
+\noindent\hyperref[thm:idx70]{定理 \ref{thm:idx70}\enspace 一般删点双重计数引理}\par
+\noindent\hyperref[thm:idx71]{定理 \ref{thm:idx71}\enspace 简单图的初等交叉数下界}\par
+\noindent\hyperref[thm:idx72]{定理 \ref{thm:idx72}\enspace 交叉数引理的一种初等常数版本}\par
+\par\smallskip\textbf{第 24 讲}\par
+\noindent\hyperref[thm:idx73]{定理 \ref{thm:idx73}\enspace 完全二部图在一侧至多两点时可平面嵌入}\par
+\noindent\hyperref[thm:idx74]{定理 \ref{thm:idx74}\enspace $K_{3,3}$ 的交叉数下界}\par
+\noindent\hyperref[thm:idx75]{定理 \ref{thm:idx75}\enspace 简单平面二部图的边数上界}\par
+\noindent\hyperref[thm:idx76]{定理 \ref{thm:idx76}\enspace 完全二部图交叉数的双重计数下界}\par
+\noindent\hyperref[thm:idx77]{定理 \ref{thm:idx77}\enspace 二分交叉数的双重计数引理}\par
+\par\smallskip\textbf{第 25 讲}\par
+\noindent\hyperref[thm:idx78]{定理 \ref{thm:idx78}\enspace 一维的博尔苏克分拆}\par
+\noindent\hyperref[lem:trace-one-dim-nine]{引理 \ref{lem:trace-one-dim-nine}\enspace 迹为一的矩阵空间}\par
+\noindent\hyperref[lem:cover-partition]{引理 \ref{lem:cover-partition}\enspace 覆盖与分拆的等价性}\par
+\noindent\hyperref[thm:explicit-nine-coordinates]{定理 \ref{thm:explicit-nine-coordinates}\enspace 九维坐标的显式等距构造}\par
+\noindent\hyperref[thm:idx79]{定理 \ref{thm:idx79}\enspace 有限直径图的等价刻画}\par
+\noindent\hyperref[thm:idx80]{定理 \ref{thm:idx80}\enspace 正单纯形的锐性例子}\par
+\par\smallskip\textbf{第 26 讲}\par
+\noindent\hyperref[thm:idx81]{定理 \ref{thm:idx81}\enspace 独立集大小的平均度数下界}\par
+\noindent\hyperref[thm:idx82]{定理 \ref{thm:idx82}\enspace 最大度数控制独立集大小}\par
+\noindent\hyperref[thm:idx83]{定理 \ref{thm:idx83}\enspace 独立集大小的整数型下界}\par
+\noindent\hyperref[thm:idx84]{定理 \ref{thm:idx84}\enspace 无三角形图的平方根级独立集下界}\par
+\noindent\hyperref[thm:idx85]{定理 \ref{thm:idx85}\enspace Ramsey 递推不等式}\par
+\par\smallskip\textbf{第 27 讲}\par
+\noindent\hyperref[thm:idx86]{定理 \ref{thm:idx86}\enspace 单位立方体的周期平移铺砌}\par
+\noindent\hyperref[thm:idx87]{定理 \ref{thm:idx87}\enspace 有限格点砖块的覆盖方程}\par
+\noindent\hyperref[thm:idx88]{定理 \ref{thm:idx88}\enspace 有限阿贝尔群的平移铺砌约束}\par
+\par\smallskip\textbf{第 28 讲}\par
+\noindent\hyperref[thm:idx89]{定理 \ref{thm:idx89}\enspace Next Fit 装箱算法的二倍上界}\par
+\noindent\hyperref[thm:idx90]{定理 \ref{thm:idx90}\enspace Next Fit 不是最优装箱算法的实例}\par
+\noindent\hyperref[thm:idx91]{定理 \ref{thm:idx91}\enspace 配置型装箱的权重下界}\par
+\par\smallskip\textbf{第 29 讲}\par
+\noindent\hyperref[thm:idx92]{定理 \ref{thm:idx92}\enspace 敏感度与块敏感度的基本界}\par
+\noindent\hyperref[thm:idx93]{定理 \ref{thm:idx93}\enspace 奇偶校验函数的敏感度}\par
+\noindent\hyperref[thm:idx94]{定理 \ref{thm:idx94}\enspace 块敏感度受决策树深度控制}\par
+\par\smallskip\textbf{第 30 讲}\par
+\noindent\hyperref[thm:idx95]{定理 \ref{thm:idx95}\enspace 最大割问题的二分之一保证}\par
+\noindent\hyperref[thm:idx96]{定理 \ref{thm:idx96}\enspace 完全割与二部图的等价性}\par
+\noindent\hyperref[thm:idx97]{定理 \ref{thm:idx97}\enspace 奇环的精确最大割}\par
+\noindent\hyperref[thm:idx98]{定理 \ref{thm:idx98}\enspace 完全图的最大割}\par
+\end{multicols}
+
+
+\clearpage
+\section*{重点练习参考答案（精选）}
+\phantomsection\addcontentsline{toc}{section}{重点练习参考答案（精选）}
+
+\begin{enumerate}[leftmargin=2.2em,itemsep=9pt]
+\item \textbf{第 3 讲：卡塔兰常数前四项。}前四项的和是 $S_3=1-1/9+1/25-1/49=209/225-1/49$。交错级数的奇、偶截断给出 $S_3<G<S_2=209/225$，而误差分别受下一项大小控制。
+\item \textbf{第 13 讲：从 $1$ 到 $30$ 的无平方因子数。}它们依次为
+\[1,2,3,5,6,7,10,11,13,14,15,17,19,21,22,23,26,29,30.\]
+只须从 $1,\ldots,30$ 中删去 $4,8,9,12,16,18,20,24,25,27,28$；其中 $27$ 被 $3^2$ 整除。核对计数为 $19$。
+\item \textbf{第 13 讲：$n(n+1)$ 的模 $4$ 值。}当 $n\equiv0,1,2,3\pmod4$ 时，$n(n+1)\equiv0,2,2,0\pmod4$。故 $n\equiv1,2\pmod4$ 为避免 $4$ 整除的允许类，模 $4$ 不存在固定平方因子障碍。
+\item \textbf{第 16 讲：两个埃及分数例子。}有 $5/6=1/2+1/3$，$7/10=1/2+1/5$。每组分母互异，等式通分即可验证；两项分解当然不代表任意分数都能用两项表示。
+\item \textbf{第 21 讲：正出度蕴含有向环。}从任意顶点出发沿出边无限行走。有限顶点必有重复；取第一次重复前后的有向路径，删去多余前缀，得到至少一个有向环。
+\item \textbf{第 22 讲：$4$ 阶循环阿达马矩阵。}取首行为 $(1,1,1,-1)$，其三个非平凡循环平移的内积分别为 $0,0,0$。每行平方长度为 $4$，故 $HH^{\mathsf T}=4I_4$。
+\item \textbf{第 24 讲：$K_{2,n}$ 的平面嵌入。}把两个固定顶点记作 $u,v$。在平面上作 $n$ 条内部互不相交而仅共享端点 $u,v$ 的曲线；每条曲线上增加一个内部顶点。分段后的图正是 $K_{2,n}$，且没有交叉。
+\item \textbf{第 25 讲：正方形四个顶点的三份分拆。}把相邻的两个顶点放在第一组，另两个顶点分别单独成组。第一组直径是边长，小于四点集的直径（对角线长）；其余两组直径为零。
+\item \textbf{第 27 讲：一维格点铺砌方程。}令 $T=\{0,1,2\}$、$\Lambda=3\mathbb Z$。任一 $x\in\mathbb Z$ 恰有一个 $t\in T$ 满足 $x-t\equiv0\pmod3$，故 $\sum_{t\in T}\mathbf 1_{\Lambda}(x-t)=1$。
+\item \textbf{第 29 讲：合取函数。}对 $f(x)=x_1\land\cdots\land x_n$，输入全为 $1$ 时每一坐标均敏感，得 $s(f)=n$；$n$ 个单点块互不交，故 $bs(f)=n$。
+\item \textbf{第 30 讲：完全图的最大割。}若把 $K_n$ 顶点分成 $a$ 与 $n-a$ 个，跨边数为 $a(n-a)$。由于
+\[a(n-a)=\frac{n^2}{4}-\left(a-\frac n2\right)^2,\]
+最大值为 $\lfloor n^2/4\rfloor$，当且仅当两侧人数之差不超过 $1$ 时取得。
+
+\item \textbf{第 16 讲：两项埃及分数的判别。} 对 $7/10$，有 $d_1=4,d_2=25$，乘积为 $100$，且二者都与 $-10$ 模 $7$ 同余，得到 $x=2,y=5$。对 $4/13$，若存在两项表示，则 $d_1d_2=169$，且 $d_i\equiv-13\equiv3\pmod4$。但 $169$ 的正因子仅为 $1,13,169$，模 $4$ 均余 $1$，故不可能有两项分解。
+\item \textbf{第 23 讲：$K_5$ 非平面性。}若 $K_5$ 可平面嵌入，则由简单平面图 $e\le3v-6$，得 $10\le3\cdot5-6=9$，矛盾。因此交叉数至少为 $1$。这仍不足以证明所有 $K_n$ 的精确交叉数公式。
+\item \textbf{第24讲：$K_{3,3}$ 非平面性。}二分图中每个面边界长度至少为 $4$，故连通简单平面二分图满足 $e\le2v-4$。但 $K_{3,3}$ 有 $v=6$、$e=9>8$，不可能平面嵌入。
+\item \textbf{第26讲：$R(3,3)=6$。}由 Ramsey 递推及 $R(2,3)=R(3,2)=3$ 得 $R(3,3)\le6$。五边形圈 $C_5$ 既无三角形，也无三个点构成的独立集，所以 $R(3,3)>5$。两边合并即为 $6$。
+\item \textbf{第28讲：装箱的权重证书。}对物品大小 $(3/5,3/5,2/5,2/5)$，令全部权重 $y_i=1/2$。任何单箱最多装两件，因而可行配置的权重和至多为 $1$。配置型规划的最优值至少为 $2$；直接将每个 $3/5$ 与一个 $2/5$ 配对，又有两箱方案，故最优值恰为 $2$。
+\end{enumerate}
+
+
+\clearpage
+\section*{附录：形式化资料与证据范围}
+\phantomsection\addcontentsline{toc}{section}{附录：形式化资料与证据范围}
+本书使用公开论文、范围说明和定理源文件作为研究问题的参考资料。数学命题能否在形式化系统中完成证明，应分别考察其准确陈述、直接证明依赖、完整导入与公理以及与论文语义的对应关系。比较文件中用以表示证明任务的占位符，不能据此判断正式主工程的证明状态。
+
+\subsection*{准黎曼、卡塔兰常数与圆周率}
+官方第 003 号范围说明列出无零点区域的适用函数族及极点约定；第 005 号说明将卡塔兰常数无理性列为选定结论；第 017 号说明的圆周率结论涉及无理性指数及最终分母阈值，选定比较范围不包括 Flint--Hills 级数推论。\cite{oaextra1,oaextra3,oaextra5}
+
+卡塔兰常数项目中，\texttt{Results/Conclusions.lean} 给出无理性结论，其直接依赖涉及有限素点估计、非零性以及实行列式上界。圆周率正式主文件另有 \texttt{flint\_hills\_summable} 声明；该事实与比较范围的限定并不矛盾。\cite{oacatalanConclusion,oaCfinite,oaCnonzero,oaCreal,oapiMain,oapiComparator}
+
+\subsection*{交叉数、博尔苏克问题与装箱}
+在公开源码中，完全二部图交叉数的收束声明使用几何构造上界与普遍下界；九维博尔苏克项目另有欧氏空间中的反例声明，使用矩阵模型及等距坐标映射；装箱项目的收束声明从汇总模块导入多个结果。它们均强于各讲中独立证明的本科级结论。\cite{oaurl4,oaCrossingBalanced,oaurl5,oaurl5main,oaurl11,oaBinAggregate}
+
+\subsection*{证据使用范围}
+本书对部分公开声明及直接调用关系进行了文本核对，但未独立复现全部工程构建，也未完成所有递归依赖的公理审查。因此，前述范围说明和声明信息仅用作资料对照，不作为本书独立证明研究级主结论的依据。引用链接采用访问时的公开路径；未核准提交号的链接不作为固定版本引用。
+\clearpage
+\section*{参考文献与形式化资源}
+\phantomsection\addcontentsline{toc}{section}{参考文献与形式化资源}
+\begingroup
+\small
+\sloppy
+
+\begin{thebibliography}{99}
+\bibitem{diestel} Reinhard Diestel. \emph{Graph Theory}. 5th ed., Graduate Texts in Mathematics 173, Springer, 2017. DOI: \href{https://doi.org/10.1007/978-3-662-53622-3}{10.1007/978-3-662-53622-3}.
+\bibitem{matousek} Jiří Matoušek. \emph{Using the Borsuk--Ulam Theorem: Lectures on Topological Methods in Combinatorics and Geometry}. Universitext, Springer, 2003. DOI: \href{https://doi.org/10.1007/978-3-540-76649-0}{10.1007/978-3-540-76649-0}.
+\bibitem{oarepo} OpenAI. \emph{Math: Mathematical manuscripts and supporting proof artifacts}. GitHub repository, 2026. \url{https://github.com/openai/math}. 访问日期：2026-10-08.
+\bibitem{oaoverview} OpenAI. \emph{Overview of mathematical result families}. Research overview, 2026. \url{https://github.com/openai/math/blob/main/overview.tex}. 访问日期：2026-10-08.
+\bibitem{oaformal} OpenAI. \emph{Formalization catalogue} (\texttt{formalization.yaml}, version 0.4). 2026. \url{https://github.com/openai/math/blob/main/lean/formalization.yaml}. 访问日期：2026-10-08.
+\bibitem{oaurl1} OpenAI. 形式化证明源码（Lean）. 2026. \url{https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/SecondNeighborhood/Main.lean}. 访问日期：2026-10-08.
+\bibitem{oaurl2} OpenAI. 形式化证明源码（Lean）. 2026. \url{https://github.com/openai/math/blob/main/lean/OAI/LinearAlgebra/CirculantHadamard/Main.lean}. 访问日期：2026-10-08.
+\bibitem{oaurl3} OpenAI. 形式化证明源码（Lean）. 2026. \url{https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/CompleteCrossing/Main.lean}. 访问日期：2026-10-08.
+\bibitem{oaCrossingBalanced} OpenAI. \emph{BalancedAxisCrossingCount.lean: 平衡轴向画法的交叉点计数模块}. 2026. \url{https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/Crossing/BalancedAxisCrossingCount.lean}. 访问日期：2026-10-08.
+\bibitem{oaurl4} OpenAI. 形式化证明源码（Lean）. 2026. \url{https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/Crossing/Main.lean}. 访问日期：2026-10-08.
+\bibitem{oaurl5} OpenAI. 形式化证明源码（Lean）. 2026. \url{https://github.com/openai/math/blob/main/lean/OAI/Geometry/Borsuk/Counterexample.lean}. 访问日期：2026-10-08.
+\bibitem{oaurl5main} OpenAI. 九维欧氏反例的坐标构造与形式化收束证明（Lean）. 2026. \url{https://github.com/openai/math/blob/main/lean/OAI/Geometry/Borsuk/Main.lean}. 访问日期：2026-10-08.
+\bibitem{oaurl6} OpenAI. \emph{A Logarithmic Independence Bound for Clique-Free Graphs}. 2026. \url{https://github.com/openai/math/blob/main/preprints/A-Logarithmic-Independence-Bound-for-Clique-Free-Graphs-September-25-2026/paper.pdf}. 访问日期：2026-10-08.
+\bibitem{oaurl7} OpenAI. 形式化证明源码（Lean）. 2026. \url{https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/CliqueFree/Main.lean}. 访问日期：2026-10-08.
+\bibitem{oaurl8} OpenAI. \emph{A Translational Tile with No Fully Periodic Tiling in Dimension Three}. 2026. \url{https://github.com/openai/math/blob/main/preprints/A-translational-tile-with-no-fully-periodic-tiling-in-dimension-three-September-23-2026/paper.pdf}. 访问日期：2026-10-08.
+\bibitem{oaurl9} OpenAI. 形式化证明源码（Lean）. 2026. \url{https://github.com/openai/math/blob/main/lean/OAI/Geometry/PeriodicTiling/Counterexample.lean}. 访问日期：2026-10-08.
+\bibitem{oaurl10} OpenAI. \emph{Additive Hardness and Unbounded Configuration Gaps in Bin Packing}. 2026. \url{https://github.com/openai/math/blob/main/preprints/Additive-hardness-and-unbounded-configuration-gaps-in-bin-packing-September-24-2026/Additive-hardness-and-unbounded-configuration-gaps-in-bin-packing-September-24-2026.pdf}. 访问日期：2026-10-08.
+\bibitem{oaBinAggregate} OpenAI. \emph{BinPacking/Results/Aggregate.lean: 装箱研究结论的导入汇总文件}. 2026. \url{https://github.com/openai/math/blob/main/lean/OAI/Computability/BinPacking/Results/Aggregate.lean}. 访问日期：2026-10-08.
+\bibitem{oaurl11} OpenAI. 形式化证明源码（Lean）. 2026. \url{https://github.com/openai/math/blob/main/lean/OAI/Computability/BinPacking/Main.lean}. 访问日期：2026-10-08.
+\bibitem{oaurl11cmp} OpenAI. 装箱问题比较器目标文件（非正式证明模块）. 2026. \url{https://github.com/openai/math/blob/main/lean/ComparatorChallenges/BinPackingGap.lean}. 访问日期：2026-10-08.
+\bibitem{oaurl12} OpenAI. \emph{A Superquadratic Separation between Sensitivity and Block Sensitivity}. 2026. \url{https://github.com/openai/math/blob/main/preprints/A-superquadratic-separation-between-sensitivity-and-block-sensitivity-September-25-2026/paper.pdf}. 访问日期：2026-10-08.
+\bibitem{oaurl13} OpenAI. 形式化证明源码（Lean）. 2026. \url{https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/Sensitivity/Separation.lean}. 访问日期：2026-10-08.
+\bibitem{oaurl14} OpenAI. \emph{A Direct Proof of Optimal Max-Cut Hardness}. 2026. \url{https://github.com/openai/math/blob/main/preprints/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/paper.pdf}. 访问日期：2026-10-08.
+\bibitem{oaurl15} OpenAI. 形式化证明源码（Lean）. 2026. \url{https://github.com/openai/math/blob/main/lean/OAI/Computability/MaxCut/Main.lean}. 访问日期：2026-10-08.
+\bibitem{oaextra1} OpenAI. \emph{Formalization Scope 003: Quasi-Riemann Hypothesis}. 2026. \url{https://github.com/openai/math/blob/main/lean/docs/003.md}. 访问日期：2026-10-08.
+\bibitem{oaextra2} OpenAI. \emph{The Quasi-Riemann Hypothesis}. 2026. \url{https://github.com/openai/math/blob/main/preprints/The-Quasi-Riemann-Hypothesis-October-5-2026/paper2.pdf}. 访问日期：2026-10-08.
+\bibitem{oaextra3} OpenAI. \emph{Formalization Scope 005: Irrationality of Catalan's Constant}. 2026. \url{https://github.com/openai/math/blob/main/lean/docs/005.md}. 访问日期：2026-10-08.
+\bibitem{oaextra4} OpenAI. Lean 形式化主文件. 2026. \url{https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/PiExponent/Main.lean}. 访问日期：2026-10-08.
+\bibitem{oaextra5} OpenAI. \emph{Formalization Scope 017: Irrationality Exponent of Pi}. 2026. \url{https://github.com/openai/math/blob/main/lean/docs/017.md}. 访问日期：2026-10-08.
+
+\bibitem{srcbsd} OpenAI. \emph{Exact Birch--Swinnerton-Dyer Formula from Low Selmer Corank}. 2026-10-03. \url{https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-3-2026/exact-bsd-low-selmer-corank.pdf}. 访问日期：2026-10-08.
+\bibitem{srcgoldfeld} OpenAI. \emph{Goldfeld's Analytic Density Conjecture and the 2-Converse for Elliptic Curves}. 2026-09-23. \url{https://github.com/openai/math/blob/main/preprints/Goldfelds-analytic-density-conjecture-and-the-2-converse-for-elliptic-curves-September-23-2026/paper.pdf}. 访问日期：2026-10-08.
+\bibitem{srcchowla} OpenAI. \emph{Ordinary Two-Point Correlations of Multiplicative Functions}. 2026-09-24. \url{https://github.com/openai/math/blob/main/preprints/Ordinary-two-point-correlations-of-multiplicative-functions-September-24-2026/final.pdf}. 访问日期：2026-10-08.
+\bibitem{srcdd} OpenAI. \emph{The Deligne--Drinfeld Conjecture}. 2026-09-23. \url{https://github.com/openai/math/blob/main/preprints/The-Deligne-Drinfeld-conjecture-September-23-2026/paper.pdf}. 访问日期：2026-10-08.
+\bibitem{srczp} OpenAI. \emph{The Abelian Zilber--Pink Conjecture}. 2026-09-24. \url{https://github.com/openai/math/blob/main/preprints/The-Abelian-Zilber-Pink-Conjecture-September-24-2026/paper.pdf}. 访问日期：2026-10-08.
+\bibitem{srcsection} OpenAI. \emph{The $p$-Adic Section Conjecture}. 2026-09-24. \url{https://github.com/openai/math/blob/main/preprints/The-p-adic-section-conjecture-September-24-2026/main.pdf}. 访问日期：2026-10-08.
+
+\bibitem{srcegyptpaper} OpenAI. \emph{Short Egyptian Fractions}. 2026-09-25. \url{https://github.com/openai/math/blob/main/preprints/Short-Egyptian-fractions-September-25-2026/Short-Egyptian-fractions-September-25-2026.pdf}. 访问日期：2026-10-08.
+\bibitem{srcegyptdoc} OpenAI. \emph{Formalization Scope 025: Short Egyptian Fractions}. 2026. \url{https://github.com/openai/math/blob/main/lean/docs/025.md}. 访问日期：2026-10-08.
+\bibitem{oapiMain} OpenAI. \emph{PiExponent/Main.lean: 主文件中的圆周率无理性指数及级数求和性声明}. 2026. \url{https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/PiExponent/Main.lean}. 访问日期：2026-10-08.
+\bibitem{oapiComparator} OpenAI. \emph{ComparatorChallenges/PiExponent.lean: 圆周率项目比较目标}. 2026. \url{https://github.com/openai/math/blob/main/lean/ComparatorChallenges/PiExponent.lean}. 访问日期：2026-10-08.
+\bibitem{oaqrComparator} OpenAI. \emph{ComparatorChallenges/QuasiRiemannHypothesis.lean: 准黎曼项目比较目标}. 2026. \url{https://github.com/openai/math/blob/main/lean/ComparatorChallenges/QuasiRiemannHypothesis.lean}. 访问日期：2026-10-08.
+\bibitem{oacatalanMain} OpenAI. \emph{Catalan/Main.lean: 卡塔兰常数形式化主文件与依赖}. 2026. \url{https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Catalan/Main.lean}. 访问日期：2026-10-08.
+\bibitem{oacatalanResult} OpenAI. \emph{Catalan/Results/Catalan.lean: 导入过渡文件}. 2026. \url{https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Catalan/Results/Catalan.lean}. 访问日期：2026-10-08.
+\bibitem{oacatalanConclusion} OpenAI. \emph{Catalan/Results/Conclusions.lean: 无理性定理声明与证明调用}. 2026. \url{https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Catalan/Results/Conclusions.lean}. 访问日期：2026-10-08.
+\bibitem{oaCfinite} OpenAI. \emph{FinitePlaceAssembly.lean: 卡塔兰常数有限素点估计模块}. \url{https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Catalan/Arithmetic/FinitePlaceAssembly.lean}. 访问日期：2026-10-08.
+\bibitem{oaCnonzero} OpenAI. \emph{PrimeNonvanishing.lean: 卡塔兰常数素数非零性模块}. \url{https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Catalan/Arithmetic/PrimeNonvanishing.lean}. 访问日期：2026-10-08.
+\bibitem{oaCreal} OpenAI. \emph{RealDeterminantUpper.lean: 卡塔兰常数实行列式上界模块}. \url{https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Catalan/Determinants/RealDeterminantUpper.lean}. 访问日期：2026-10-08.
+\end{thebibliography}
+\endgroup
+
+\end{document}

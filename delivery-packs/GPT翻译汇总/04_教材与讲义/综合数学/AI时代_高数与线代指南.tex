@@ -1,0 +1,1085 @@
+\documentclass[11pt,a4paper,oneside,openany]{ctexbook}
+\usepackage[margin=2.2cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs,longtable,tabularx,array,multirow}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins,theorems}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{multicol}
+\usepackage{pifont}
+\usepackage{caption}
+\usepackage{parskip}
+\usepackage{listings}
+\usepackage{eso-pic}
+
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\newCJKfontfamily\watermarkfont{Noto Serif CJK SC}[AutoFakeSlant=0.22]
+\linespread{1.18}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.35em}
+
+\definecolor{navy}{HTML}{17324D}
+\definecolor{bluegray}{HTML}{506A7B}
+\definecolor{lightblue}{HTML}{EEF5FA}
+\definecolor{green}{HTML}{2D6A4F}
+\definecolor{lightgreen}{HTML}{EDF7F1}
+\definecolor{orange}{HTML}{B5651D}
+\definecolor{lightorange}{HTML}{FFF4E6}
+\definecolor{red}{HTML}{A33A3A}
+\definecolor{lightred}{HTML}{FCEEEE}
+\definecolor{graybox}{HTML}{F5F6F8}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  urlcolor=bluegray,
+  citecolor=green,
+  bookmarksopen=true,
+  bookmarksnumbered=true,
+  pdftitle={AI 时代的理工科大学生如何学好高等数学与线性代数},
+  pdfauthor={三千弱水杂谈},
+  pdfsubject={面向理工科本科生的高等数学、线性代数与 AI 辅助学习指南},
+  pdfkeywords={高等数学, 线性代数, AI辅助学习, 数学竞赛, 考研数学}
+}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small AI 时代的大学数学学习路线}
+\fancyhead[R]{\small 高等数学 · 线性代数 · 竞赛 · 考研}
+\fancyfoot[C]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% 全书水印：统一居中斜排，并使用仿斜体字形；透明度保持较低以免影响阅读
+\AddToShipoutPictureBG{%
+  \AtPageCenter{%
+    \makebox(0,0){%
+      \rotatebox{30}{\textcolor[gray]{0.94}{\fontsize{30}{36}\selectfont\watermarkfont\bfseries\itshape 三千弱水杂谈}}%
+    }%
+  }%
+}
+
+\titleformat{\chapter}[hang]
+  {\bfseries\color{navy}\LARGE}
+  {第\thechapter 章}{1em}{}
+\titlespacing*{\chapter}{0pt}{-8pt}{1.2em}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{bluegray}}{\thesubsection}{0.7em}{}
+
+\newtcolorbox{keybox}[1][]{enhanced,breakable,colback=lightblue,colframe=navy,boxrule=0.7pt,arc=2mm,title=\textbf{核心原则},fonttitle=\bfseries,#1}
+\newtcolorbox{actionbox}[1][]{enhanced,breakable,colback=lightgreen,colframe=green,boxrule=0.7pt,arc=2mm,title=\textbf{可执行方案},fonttitle=\bfseries,#1}
+\newtcolorbox{warnbox}[1][]{enhanced,breakable,colback=lightred,colframe=red,boxrule=0.7pt,arc=2mm,title=\textbf{常见误区},fonttitle=\bfseries,#1}
+\newtcolorbox{examBox}[1][]{enhanced,breakable,colback=lightorange,colframe=orange,boxrule=0.7pt,arc=2mm,title=\textbf{考试策略},fonttitle=\bfseries,#1}
+\newcommand{\good}{\textcolor{green}{\ding{51}}}
+\newcommand{\bad}{\textcolor{red}{\ding{55}}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+
+% 出版级表格列型：统一左对齐、自动换行，避免英文单词被粗暴断开
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\thead}[1]{\textbf{\color{navy}#1}}
+
+\emergencystretch=1.5em
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{2.2cm}
+{\fontsize{30}{38}\selectfont\bfseries\color{navy} AI 时代的理工科大学生\par}
+\vspace{0.5cm}
+{\fontsize{26}{34}\selectfont\bfseries\color{navy} 如何学好高等数学与线性代数\par}
+\vspace{1.1cm}
+{\Large 从打基础、期末高分，到数学竞赛、考研数学与大学生活平衡\par}
+\vspace{1.8cm}
+\begin{tikzpicture}[node distance=12mm,every node/.style={font=\small}]
+\node[draw=navy,rounded corners,fill=lightblue,minimum width=3.6cm,minimum height=1.1cm] (b) {基础理解};
+\node[draw=green,rounded corners,fill=lightgreen,right=of b,minimum width=3.6cm,minimum height=1.1cm] (e) {考试高分};
+\node[draw=orange,rounded corners,fill=lightorange,right=of e,minimum width=3.6cm,minimum height=1.1cm] (c) {竞赛 / 考研};
+\draw[-{Latex[length=3mm]},thick] (b)--(e);
+\draw[-{Latex[length=3mm]},thick] (e)--(c);
+\node[draw=bluegray,rounded corners,fill=graybox,below=16mm of e,minimum width=7.5cm,minimum height=1.1cm] (ai) {AI + 计算工具 + 学习系统};
+\draw[-{Latex[length=3mm]},thick] (ai)--(b);
+\draw[-{Latex[length=3mm]},thick] (ai)--(e);
+\draw[-{Latex[length=3mm]},thick] (ai)--(c);
+\end{tikzpicture}
+\vfill
+{\large 2026 年 10 月 · 面向理工科本科生\par}
+\vspace{0.35cm}
+{\small 本书强调：数学理解、纸笔训练、考试得分、竞赛能力与 AI 辅助之间的平衡。\par}
+\end{titlepage}
+
+\clearpage
+\frontmatter
+\pagenumbering{Roman}
+\chapter*{使用说明}
+\phantomsection
+\addcontentsline{toc}{chapter}{使用说明}
+本书并不要求读者把所有数学资料从头到尾读完，而是提供一套可以长期使用的学习方法。正文把理解、训练、考试、竞赛、考研、工具使用与大学生活分别讨论，读者可按自身目标选择相应章节。
+\begin{itemize}[leftmargin=2em]
+  \item 若主要目标是\textbf{提高期末成绩}：重点阅读“学习系统”“高等数学与线性代数主线”和“期末复习”相关章节；
+  \item 若主要目标是\textbf{建立扎实的数学基础}：重点阅读高等数学与线性代数的四章内容，并持续训练定义、反例、证明与几何解释；
+  \item 若准备\textbf{全国大学生数学竞赛}：先保证课程基础牢固，再进入“数学竞赛”章；
+  \item 若准备\textbf{考研数学一、数学二或数学三}：重点阅读“考研数学”章，并区分“知识体系的建立”和“考试得分能力的训练”；
+  \item 若数学学习经常挤占其他课程和休息时间，可重点阅读“多学科平衡与大学生活”章。
+\end{itemize}
+
+\begin{keybox}
+数学学习中常见的误区，是把“看懂”“能够独立完成”“能够在考试中规范写出”和“真正理解”视为同一件事。这几个层次需要通过不同形式的训练逐步建立。
+\end{keybox}
+
+\tableofcontents
+
+\clearpage
+\mainmatter
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\chapter{AI 时代，数学该怎么学？}
+
+\section{AI 没有降低数学的重要性，反而提高了“数学判断力”的价值}
+生成式 AI、符号计算系统和数值软件已经可以完成大量求导、积分、矩阵计算、解方程和代码实现。于是一个自然问题是：既然工具越来越强，大学生还有必要手算吗？答案是：\textbf{需要，但训练目标发生了变化。}
+
+过去很多学生把数学能力理解为“记公式 + 算得快”。AI 时代更重要的能力是：
+\begin{enumerate}[leftmargin=2.2em]
+  \item 把实际问题抽象成数学对象；
+  \item 判断应该使用哪个定理、模型或算法；
+  \item 知道条件是否满足、结论能否使用；
+  \item 发现 AI 答案中的逻辑跳步、隐藏假设和计算错误；
+  \item 能将结果解释回物理、工程、计算机、经济或数据语境；
+  \item 在没有工具时仍能完成基本推导和考试书写。
+\end{enumerate}
+
+\begin{keybox}
+AI 时代的数学学习，不应从只会机械计算，变成只会依赖提示词。最理想的角色是：\textbf{你负责建模、结构、判断与证明，工具负责验证、可视化、繁琐计算与生成变式。}
+\end{keybox}
+
+\section{把数学学习分成四个层次}
+可以把大学数学能力写成一个四层金字塔：
+\[
+\boxed{\text{概念理解}}\longrightarrow
+\boxed{\text{标准计算}}\longrightarrow
+\boxed{\text{综合迁移}}\longrightarrow
+\boxed{\text{证明与创造}}
+\]
+
+不同目标对应不同最低层次：
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.24}\setlength{\tabcolsep}{6pt}
+\begin{tabularx}{0.94\textwidth}{L{2.6cm} Y L{3.15cm}}
+\toprule
+\thead{目标} & \thead{最关键能力} & \thead{训练重心} \\
+\midrule
+\textbf{课程及格} & 基本定义、公式、典型题 & 常见题型、课程作业、往年试卷 \\
+\textbf{期末 90 分以上} & 稳定计算、少失误、综合题 & 限时训练、错题归因、规范书写 \\
+\textbf{考研数学} & 熟练度、题型迁移、时间控制 & 体系化做题训练、真题、多轮复盘 \\
+\textbf{数学竞赛} & 深入理解、解题技巧、非标准问题 & 综合题、证明题、构造题与专题训练 \\
+\textbf{科研/深造} & 抽象结构、证明、建模与阅读 & 分析、代数、概率、数值、编程 \\
+\bottomrule
+\end{tabularx}}
+\end{center}
+
+\chapter{建立可持续的数学学习系统}
+
+\section{“预习—听课—独立练习—复盘—巩固”循环}
+一个较为稳妥的单章学习循环如下：
+\begin{enumerate}[leftmargin=2.2em]
+  \item \textbf{预习 15--30 分钟}：只看定义、定理标题、例题类型，记录 3 个不懂的问题；
+  \item \textbf{上课}：重点听“为什么”“条件是什么”“老师如何选方法”，而不是一味抄板书；
+  \item \textbf{24 小时内独立练习}：不看答案完成基础题与典型题；
+  \item \textbf{48 小时内复盘}：把错误分类，不只抄正确答案；
+  \item \textbf{约一周后巩固}：抽取同类题或变式，测试是否真正掌握；
+  \item \textbf{章末压缩}：将一章压缩成一张 A4 知识图和一页“易错清单”。
+\end{enumerate}
+
+\begin{actionbox}
+在一次完整的学习时段中，应给\textbf{闭卷、动笔、独立求解}留下足够比例。比如 50 分钟的学习时间，可以争取拿出约一半时间独立做题；具体比例可随学习阶段调整。若长时间只看视频或解析而很少动笔，往往难以形成稳定的独立解题能力。
+\end{actionbox}
+
+\section{一道题要做到什么程度才算“会”？}
+可以用下面的“五级掌握度”检查一道题是否真正掌握：
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.24}\setlength{\tabcolsep}{6pt}
+\begin{tabularx}{0.94\textwidth}{>{\centering\arraybackslash}L{1.1cm} L{3.0cm} Y}
+\toprule
+\thead{等级} & \thead{状态} & \thead{判据} \\
+\midrule
+0 & 没见过/完全不会 & 不知道从哪里开始 \\
+1 & 看答案能懂 & 自己仍无法启动 \\
+2 & 模仿能做 & 更换数据或作轻微变式后仍可能无法独立完成 \\
+3 & 独立能做 & 不看答案、步骤正确、时间合理 \\
+4 & 能解释与迁移 & 能说出为什么、能处理变式、能指出易错点 \\
+5 & 能推广/构造 & 能给出不同解法、反例、一般化结论，或设计类似题 \\
+\bottomrule
+\end{tabularx}}
+\end{center}
+若以期末考试为目标，可把常见题型稳定掌握到 3--4 级作为参考；竞赛训练则可逐步把核心专题提升到 4--5 级。
+
+\section{错题记录的重点是错误原因，而不是重复抄题}
+记录典型错题时，可以保留以下四项信息：
+\begin{enumerate}[leftmargin=2.2em]
+  \item \textbf{错误类型}：概念 / 条件 / 计算 / 方法选择 / 时间 / 书写；
+  \item \textbf{触发信号}：看到什么特征本应想到什么；
+  \item \textbf{正确策略}：最短可复用的方法；
+  \item \textbf{再测日期}：3 天、7 天、21 天后任选一次闭卷重做。
+\end{enumerate}
+
+好的错题记录关注的不是“这题怎么做”，而是“以后遇到同类题，怎样避免再犯同样的错误”。
+
+\chapter{高等数学基础：函数、极限与导数}
+
+\section{高等数学的知识应当连成一条主线}
+高等数学最核心的思想可以压缩为：
+\[
+\begin{aligned}
+\text{变化率（导数）}&\leftrightarrow \text{累积量（积分）}\\
+&\leftrightarrow \text{局部近似（泰勒公式）}\leftrightarrow \text{极限（严格基础）}。
+\end{aligned}
+\]
+多元微积分进一步把这些思想推广到高维：
+\[
+\text{梯度} \to \text{方向导数} \to \text{极值} \to
+\text{重积分} \to \text{曲线/曲面积分}\text{。}
+\]
+
+\section{第一阶段：补齐与高中数学的衔接知识}
+如果你在大学高等数学学习中经常遇到障碍，真正的问题往往不是“微积分太难”，而是以下基础不稳：
+\begin{multicols}{2}
+\begin{itemize}[leftmargin=1.8em]
+\item 函数图像与单调性
+\item 指数、对数、幂函数
+\item 三角恒等变换
+\item 复合函数与反函数
+\item 不等式与绝对值
+\item 数列与基本求和
+\item 因式分解与分式化简
+\item 参数方程与坐标几何
+\end{itemize}
+\end{multicols}
+
+\begin{actionbox}
+如果这些内容掌握不稳，没有必要从头重学全部高中数学。可以先用一到两周集中补足会直接影响当前高等数学学习的知识点；每天的学习时间和练习量可根据薄弱程度调整，例如安排 45--60 分钟并配合少量基础题。
+\end{actionbox}
+
+\section{极限：真正的门槛}
+学习极限时，不能只记若干计算套路，还应同时建立以下几方面的认识：
+\begin{enumerate}[leftmargin=2.2em]
+\item 图像直觉：趋近、左右极限、无穷远行为；
+\item 代数技巧：因式分解、有理化、等价无穷小；
+\item 两个重要极限及其适用条件；
+\item 夹逼思想；
+\item 单调有界思想；
+\item $\varepsilon$--$\delta$ 定义的基本含义（即使课程考试不强调，也建议理解）。
+\end{enumerate}
+
+\begin{warnbox}
+“等价无穷小哪里都能换”是典型错误。若 $u/v\to1$，把 $u$ 换成 $v$ 最稳妥的场景是乘法或除法结构，而且分母在所讨论的邻域内应有意义；在加减结构中必须警惕主项相消，不能机械替换。遇到不确定情形，应回到原式、展开式或极限定义核验。
+\end{warnbox}
+
+\section{导数与微分：从公式表升级为建模语言}
+导数不应只被理解为一组求导公式。面对一个导数问题，可以先问三个问题：
+\begin{enumerate}[leftmargin=2.2em]
+\item 它表示什么变化率？
+\item 图像上意味着什么？
+\item 在该点做线性近似时，近似式是什么？
+\end{enumerate}
+若 $f$ 在 $x$ 处可微，则更严格地有
+\[
+f(x+\Delta x)=f(x)+f'(x)\Delta x+o(\Delta x),\qquad \Delta x\to0.
+\]
+忽略高阶无穷小时，才得到常用的线性近似 $f(x+\Delta x)\approx f(x)+f'(x)\Delta x$。这条关系连接了导数、微分、误差估计、数值计算与工程近似。
+
+\chapter{高等数学核心：积分与多元微积分}
+
+\section{积分：先理解“累积”，再训练计算}
+积分部分可以按下面的顺序逐步训练：
+\[
+\text{定积分直觉}\to \text{牛顿--莱布尼茨公式}\to
+\text{换元}\to\text{分部}\to\text{有理函数/三角积分}\to\text{反常积分}\text{。}
+\]
+学习每一种积分技巧时，都应同时掌握其典型适用情形。例如：
+\begin{itemize}[leftmargin=2em]
+\item 出现 $f'(x)\varphi(f(x))$：优先考虑换元；
+\item 出现多项式 $\times$ 指数/三角/对数：考虑分部积分；
+\item 分式且分母可因式分解：考虑部分分式；
+\item 含 $\sqrt{a^2-x^2}$、$\sqrt{x^2+a^2}$：考虑三角代换或双曲代换。
+\end{itemize}
+
+\section{多元微积分：先建立几何图景，再处理符号计算}
+多元部分最重要的是几何图景：
+\begin{itemize}[leftmargin=2em]
+\item 偏导数：固定其他变量后的局部变化率；
+\item 梯度：若函数可微且梯度非零，则沿单位方向的方向导数在梯度方向取得最大值，其最大值为梯度的范数；
+\item 全微分：局部线性化；
+\item 海森矩阵（Hessian matrix）：由二阶偏导数组成；在函数二阶可微时，它刻画局部的二阶变化；
+\item 拉格朗日乘子法：在适当正则条件下处理等式约束下的极值问题；
+\item 重积分：高维累积；
+\item 变量替换：用合适坐标系统简化区域和被积函数。
+\end{itemize}
+
+\section{高等数学教材与资料的分层选择}
+\subsection{主教材层}
+国内理工科课程最实用的主线通常仍是学校指定教材。若采用同济体系，可使用本校指定版次的《高等数学》及其配套习题。中国大学 MOOC 可检索到同济大学《高等数学（一）》课程页面；开课期次、教材版次和平台功能可能变化，使用时以课程页面为准\cite{mooccalc}。
+
+\subsection{理解层}
+\begin{itemize}[leftmargin=2em]
+\item James Stewart、Daniel K. Clegg、Saleem Watson, \emph{Calculus}：例题丰富，适合工科应用与自学\cite{stewart}；
+\item Gilbert Strang, \emph{Calculus}：强调结构和理解，MIT OpenCourseWare 提供开放教材资源\cite{strangcalc}；
+\item 3Blue1Brown《Essence of Calculus》：适合建立导数、积分、极限的视觉直觉\cite{3b1bcalc}。
+\end{itemize}
+
+\subsection{进阶层}
+当你已经能稳定完成高等数学课程中的常见题目，再考虑：
+\begin{itemize}[leftmargin=2em]
+\item Tom M. Apostol, \emph{Calculus}\cite{apostol}；
+\item Michael Spivak, \emph{Calculus}\cite{spivak}；
+\item 国内数学分析教材（如华东师大等体系），用于强化严格证明。
+\end{itemize}
+初学微积分时没有必要同时精读多本分析教材。通常以\textbf{一本主教材、一本辅助读物和一本习题资料}构成稳定的学习主线即可。
+
+\chapter{线性代数基础：矩阵、方程组与秩}
+
+\section{线性代数学习中常见的问题}
+很多学生在行列式阶段感觉线性代数只是“机械算式”，到向量组、特征值、二次型时突然失去整体把握。原因是没有建立统一视角：
+\[
+\boxed{\text{线性代数研究线性空间中的结构，以及线性变换如何作用于这些空间。}}
+\]
+矩阵可以表示线性变换在选定基下的坐标形式；在初等线性代数中，矩阵本身也常作为研究对象。
+
+\section{推荐的概念主线}
+学习时按下列关系反复建立连接：
+\[
+\begin{aligned}
+\text{线性方程组}&\leftrightarrow \text{矩阵}\leftrightarrow \text{消元}\leftrightarrow \rank,\\
+\text{向量组}&\leftrightarrow \text{线性相关}\leftrightarrow \text{基}\leftrightarrow \text{维数},\\
+\text{线性变换}&\leftrightarrow \text{矩阵表示}\leftrightarrow \text{特征值/特征向量},\\
+\text{内积}&\leftrightarrow \text{正交}\leftrightarrow \text{投影}\leftrightarrow \text{最小二乘},\\
+\text{二次型}&\leftrightarrow \text{对称矩阵}\leftrightarrow \text{正交对角化}\text{。}
+\end{aligned}
+\]
+
+\section{行列式应该学到什么程度？}
+行列式并不是线性代数的核心概念，但在多数课程与考试中仍占有重要位置。学习时至少应掌握：
+\begin{itemize}[leftmargin=2em]
+\item 性质与初等变换；
+\item 按行/列展开；
+\item 三角化、递推、加边/拆分等常见技巧；
+\item 与可逆性、秩、特征多项式之间的联系。
+\end{itemize}
+除非竞赛或课程有明确要求，否则不必把大量时间投入技巧性很强的高阶行列式计算。
+
+\section{秩在课程中的核心作用}
+以下默认矩阵与向量取实数值。对 $m\times n$ 矩阵 $A$，方程组 $A\bm{x}=\bm b$ 的解结构由秩精确控制：
+\[
+\rank(A)=\rank([A\mid\bm b]) \iff \text{方程组有解}\text{。}
+\]
+在有解的前提下，若 $\rank(A)=n$，解唯一；若 $\rank(A)<n$，则存在自由变量，因此有无穷多解。特别地，齐次方程组 $A\bm{x}=\bm0$ 的解空间维数为
+\[
+\dim\ker A=n-\rank(A),
+\]
+这正是秩--零化度定理的矩阵表达。
+
+\chapter{线性代数核心：特征值、正交与二次型}
+
+\section{特征值：从算法到结构理解}
+学习特征值时，不应停留在求解特征方程 $\det(A-\lambda I)=0$。若 $\bm v\ne\bm0$ 且
+\[
+A\bm v=\lambda \bm v,
+\]
+那么 $\bm v$ 张成的直线在该线性变换下保持不变，$\lambda$ 描述沿这一方向的伸缩。这个视角直接通向：
+\begin{itemize}[leftmargin=2em]
+\item 矩阵幂 $A^k$；
+\item 线性微分方程组；
+\item 稳定性分析；
+\item 主成分分析（PCA）与协方差矩阵；
+\item 马尔可夫链（Markov chain）；
+\item 图与网络中的谱方法。
+\end{itemize}
+
+\section{正交、投影与二次型：把几何重新带回线性代数}
+正交结构是“计算稳定性”和“几何直觉”的交汇点。学习时至少要建立以下联系：
+\begin{itemize}[leftmargin=2em]
+\item 正交向量与标准正交基，使坐标和长度计算显著简化；
+\item 正交投影解释最小二乘法：当 $A\bm{x}=\bm b$ 无精确解时，可以把 $\bm b$ 投影到 $A$ 的列空间，并寻找使 $\lVert A\bm{x}-\bm b\rVert_2$ 最小的近似解；
+\item 实对称矩阵可正交对角化，这是理解二次型、PCA 和许多数值算法的关键；
+\item 对实对称矩阵 $A$，二次型 $\bm{x}^{\mathsf T}A\bm{x}$ 的正定性可由特征值全正、Sylvester 判别法（各阶顺序主子式全正）或合同变换等方法判断（具体方法以课程范围为准）。
+\end{itemize}
+
+\section{线性代数教材与视频资源}
+\begin{itemize}[leftmargin=2em]
+\item 国内课程主线：学校指定教材；同济大学《工程数学—线性代数》及配套习题适合课程同步与考试复习\cite{tongjila}。中国大学 MOOC 可检索到同济大学《线性代数》课程页面；具体开课期次以平台显示为准。需要注意，该课程页面当前列出的参考教材仍是同济第 6 版，而本书推荐的是已出版的第 7 版教材，因此课程视频与纸质教材的章节细节应以各自页面和目录为准\cite{moocla,tongjila}。
+\item Gilbert Strang, \emph{Introduction to Linear Algebra}（第 6 版）：适合作为理解型辅助教材\cite{strangla}；MIT OCW 18.06SC 提供视频、讲义、习题与考试资源\cite{mitla}。
+\item 3Blue1Brown《Essence of Linear Algebra》：适合建立基、线性变换、行列式、特征向量的可视化直觉\cite{3b1bla}；
+\item Sheldon Axler, \emph{Linear Algebra Done Right}：适合基础稳固后进入更抽象、更证明导向的线性代数；第 4 版已由 Springer 以开放获取形式发布\cite{axler}。
+\end{itemize}
+
+\chapter{AI 与计算工具：怎样用才不会变弱}
+
+\section{AI 较适合辅助的五类任务}
+\begin{enumerate}[leftmargin=2.2em]
+\item \textbf{解释同一个概念的不同视角}：代数、几何、物理、直觉；
+\item \textbf{生成变式题}：在你做完原题以后；
+\item \textbf{检查证明漏洞}：要求逐条核对条件；
+\item \textbf{诊断错误}：让 AI 只指出第一处错误，不立即给完整答案；
+\item \textbf{设计复习计划}：根据剩余时间、考试范围和掌握度生成安排。
+\end{enumerate}
+
+\section{三类不建议交给 AI 直接完成的任务}
+\begin{warnbox}
+\begin{enumerate}[leftmargin=2.1em]
+\item 尚未独立尝试，就把整份作业直接交给 AI 完成；
+\item 看完 AI 推导后产生“我会了”的错觉，却从未闭卷复现；
+\item 把 AI 给出的定理、参考文献、考试政策或竞赛规则当成天然正确，而不核验来源。
+\end{enumerate}
+\end{warnbox}
+
+\section{建议采用“延迟求助”方法}
+遇到暂时无法解决的问题时：
+\begin{enumerate}[leftmargin=2.2em]
+\item 独立尝试 15--30 分钟；
+\item 写出已知、目标、卡点；
+\item 请求\textbf{提示1}而非完整解答；
+\item 再做 10 分钟；
+\item 仍不会，再请求\textbf{提示2}；
+\item 确实无法继续时，再查看完整解答；
+\item 合上答案，在白纸上重新完整写一遍；
+\item 让 AI再生成1--2 道同结构变式题检验迁移。
+\end{enumerate}
+
+\section{可直接使用的 AI 提示词模板}
+\begin{tcolorbox}[breakable,colback=graybox,colframe=bluegray,title=概念理解模板]
+“我正在学习【主题】。不要先给公式结论。请依次用：1）直觉语言；2）几何/图像解释；3）严格定义；4）一个最小例子；5）一个反例；6）和前后章节的联系，解释这个概念。最后出3 道由浅入深的小题，不给答案。”
+\end{tcolorbox}
+
+\begin{tcolorbox}[breakable,colback=graybox,colframe=bluegray,title=错题诊断模板]
+“下面是题目和我的解答。请不要直接重做整题。先找出\textbf{第一处实质性错误}，判断属于概念、条件、计算、方法还是书写问题；只给我一个最小提示。等我修改后再继续检查。”
+\end{tcolorbox}
+
+\begin{tcolorbox}[breakable,colback=graybox,colframe=bluegray,title=竞赛训练模板]
+“请围绕【专题】生成5 道大学数学竞赛风格题，难度从基础综合到较难。不要复刻网络名题。每题标注核心思想，但先不提供解答。等我提交解答后，按严谨性、关键步骤、简洁性分别评分。”
+\end{tcolorbox}
+
+\section{计算与可视化工具}
+\begin{itemize}[leftmargin=2em]
+\item \textbf{GeoGebra}：函数、几何、3D、CAS、概率等一体化探索，适合直观验证与多元几何。官方说明其 Calculator Suite 集成图形、3D、几何、CAS 等模块\cite{geogebra}。
+\item \textbf{Desmos}：极其适合快速画函数、观察参数变化和交点；官方帮助页提供图像绘制、点与函数等入门说明\cite{desmos}。
+\item \textbf{Wolfram|Alpha}：适合符号计算、结果核验、绘图与探索；官方页面说明部分分步解答属于 Pro 功能\cite{wa}。
+\item \textbf{Python + SymPy/NumPy/Matplotlib}：工程与科研最值得长期投入的数学计算组合；
+\item \textbf{MATLAB}：工程院系常用，适合线性代数、数值计算、信号与控制；
+\item \textbf{LaTeX}：用于数学作业、报告、竞赛解答、论文写作；学会基本公式、对齐、矩阵与定理环境即可获得很高回报。
+\end{itemize}
+
+\chapter{期末高分：从学懂到稳定得分}
+
+\section{期末高分的核心不是做题最多，而是覆盖最全面}
+临近期末时，学习重点应由拓展新内容转向巩固已有知识、减少非必要失分。复习材料可按下面的顺序安排：
+\[
+\boxed{\text{老师课堂/作业}} >
+\boxed{\text{往年卷}} >
+\boxed{\text{教材典型题}} >
+\boxed{\text{额外提高题}}\text{。}
+\]
+
+\section{三轮复习法}
+如果离考试还有约 3--4 周，可以参考下面的三轮安排；若时间更短，应压缩轮次而不是机械照搬。
+\subsection{第一轮：补齐知识结构（考试前 3--4 周）}
+逐章检查定义、定理条件和基础计算，并选择少量典型题检验掌握情况。第一轮的重点是消除明显的知识缺口，而不是追求难题数量。
+
+\subsection{第二轮：按问题类型整理（考试前 1--2 周）}
+按常见问题类型整理和训练。例如，高等数学可分为：
+\begin{multicols}{2}
+\begin{itemize}[leftmargin=1.8em]
+\item 极限计算
+\item 连续与间断点
+\item 导数与微分
+\item 中值定理证明
+\item 单调性与极值
+\item 不定积分
+\item 定积分与应用
+\item 微分方程
+\item 多元偏导与极值
+\item 重积分与坐标变换
+\item 级数判敛与展开
+\end{itemize}
+\end{multicols}
+线性代数则分为：行列式、矩阵运算、方程组、向量组与秩、特征值/相似、二次型等。
+
+\subsection{第三轮：整卷模拟（最后 5--7 天）}
+可根据往年卷数量和剩余时间安排 3--5 套完整的限时模拟。模拟后不要只看分数，还应统计：
+\[
+\text{失分}=\text{知识漏洞}+\text{计算失误}+\text{时间不足}+\text{书写失分}\text{。}
+\]
+
+\section{90 分与 70 分的差距，往往不在最难的题}
+如果一张卷子满分 100 分，能否稳定达到 90 分以上，往往更取决于以下基本环节：
+\begin{itemize}[leftmargin=2em]
+\item 基础题几乎不丢分；
+\item 计算题中间步骤足够稳；
+\item 定理条件写清楚；
+\item 不在一道偏题上投入过多时间；
+\item 如时间允许，预留一段检查时间，重点核对符号、积分上下限、矩阵行列顺序和常数项。
+\end{itemize}
+
+\begin{examBox}
+答题时可以先完成把握较大的题目，再处理中等题，最后考虑较难题目。考试中的时间分配应服务于整体得分，而不是在个别难题上投入过多时间。
+\end{examBox}
+
+\chapter{数学竞赛：从课程题到非标准问题}
+
+\section{先明确竞赛不是“高等数学期末加强版”}
+全国大学生数学竞赛等赛事要求更强的综合性、技巧性和证明意识。中国数学会于 2026 年 7 月 2 日发布第十八届全国大学生数学竞赛通知\cite{cms2026}。
+
+\section{什么时候开始竞赛训练？}
+下面这些指标可以作为是否开始专项竞赛训练的自我评估参考，并不是参赛门槛：
+\begin{itemize}[leftmargin=2em]
+\item 高等数学基础题的正确率已经较稳定（例如达到约 85\%）；
+\item 常见求导、积分、极限不再严重在计算上频繁受阻；
+\item 线性代数基础概念不混淆；
+\item 能对一道较难题目保持较长时间的独立思考（例如 30--60 分钟）；
+\item 愿意写完整证明，而不是只记“技巧答案”。
+\end{itemize}
+
+\section{竞赛训练的四层结构}
+\begin{enumerate}[leftmargin=2.2em]
+\item \textbf{课程基础层}：熟练掌握教材内容和期末常见题型；
+\item \textbf{专题技巧层}：极限、积分、微分中值、级数、不等式、多元等专题；
+\item \textbf{真题层}：按年份做全国大学生数学竞赛真题；
+\item \textbf{综合迁移层}：比较多种解法、改变条件、推广结论，并尝试自行设计类似问题。
+\end{enumerate}
+
+\section{竞赛训练周计划示例}
+如果平时课程较忙，可先把每周 5--7 小时作为竞赛训练的起点，再根据基础、课程负荷和训练效果调整：
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{6pt}
+\begin{tabularx}{0.90\textwidth}{L{3.0cm} L{2.0cm} Y}
+\toprule
+\thead{模块} & \thead{时间} & \thead{内容} \\
+\midrule
+专题学习 & 2 h & 梳理方法与典型例题，不追求数量 \\
+较难题目独立思考 & 2 h & 2--4 题，每题至少独立思考 20--40 分钟 \\
+真题训练 & 1.5 h & 限时完成若干题或半套试卷 \\
+复盘 & 1 h & 整理关键思想、一题多解与错误原因 \\
+\bottomrule
+\end{tabularx}}
+\end{center}
+
+\section{竞赛书怎么选？}
+资料选择可优先考虑\textbf{官方或历年真题，其次是与竞赛范围高度匹配的专题资料，再次是综合提高题集}。初期没有必要大量收集竞赛书，更有效的做法是根据真题暴露出的薄弱专题有针对性地补充资料。
+
+对于希望进一步提升分析功底的学生，可逐步引入：数学分析习题集、经典微积分提高题集、不等式专题、线性代数证明题等，但要避免超出自身课程阶段过多。
+
+\chapter{考研数学：把知识转成分数}
+
+\section{考研复习和大学课程学习的区别}
+大学课程通常按章节推进，而考研试题往往把多个章节的知识放在同一问题中考查。因此复习过程可以分为三个阶段：
+\[
+\text{教材理解}\to\text{问题类型与方法体系}\to\text{真题训练与时间管理}\text{。}
+\]
+
+\section{基础阶段}
+目标是使定义、定理和基础计算之间没有明显知识缺口。此阶段不要过度追求偏题怪题。高等数学、线性代数、概率（按报考科目要求）应同步推进，避免“高等数学半年、线性代数一个月”的失衡。
+
+\section{强化阶段}
+强化阶段需要逐步形成稳定的方法判断能力。面对下列特征时，可以优先检查相应的方法是否适用：
+\begin{itemize}[leftmargin=2em]
+\item “证明至少存在一点”——优先检查中值定理、零点定理或辅助函数构造是否适用；
+\item 参数积分——想到换序、积分号下求导、对称性；
+\item 矩阵方程——先判断可逆性、秩、等价变换；
+\item 二次型正定——想到顺序主子式、特征值、合同变换。
+\end{itemize}
+
+\section{真题阶段}
+若时间允许，真题可以至少做两遍：
+\begin{enumerate}[leftmargin=2.2em]
+\item 第一轮按年份限时完成，用来了解当前真实水平；
+\item 第二轮按错误类型重新整理，分析命题方式和反复失分的原因。
+\end{enumerate}
+
+\begin{warnbox}
+考研资料更新较快，辅导书、考试大纲、招生政策可能变化。购买资料与制定范围时，应以报考年度的官方招生文件和最新考试要求为准，不要只依赖往届经验材料。
+\end{warnbox}
+
+\clearpage
+\section{考研阶段的时间配置}
+若数学是重要得分科目，强化期每天可安排 2.5--4 小时，但仍不建议长期超过总学习时间的一半。一个典型的 3 小时学习时段可以安排为：
+\begin{itemize}[leftmargin=2em,itemsep=0.1em,topsep=0.1em,parsep=0pt]
+\item 45 分钟：知识回顾与例题；
+\item 90 分钟：闭卷训练；
+\item 30 分钟：错题复盘；
+\item 15 分钟：公式与结论快速回忆。
+\end{itemize}
+
+\chapter{多学科平衡与大学生活}
+
+\section{关注一周的总体平衡，而不是要求每天各科平均用力}
+对多数学生而言，比起要求每天各科投入完全相同，更值得关注一周范围内的总体平衡。某一天可以把更多时间用于数学，另一天则以实验或编程为主；关键是避免某一门课长期挤压其他核心任务。
+
+\section{用基本投入与弹性时间管理一周安排}
+假设一周除上课外有 28 小时可自主学习，可以设置：
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{6pt}
+\begin{tabularx}{0.90\textwidth}{L{3.1cm} L{2.2cm} Y}
+\toprule
+\thead{类别} & \thead{基础预算} & \thead{说明} \\
+\midrule
+高等数学/线性代数 & 8--10 h & 含作业、复习与错题整理 \\
+专业核心课 & 8--10 h & 实验、编程、课程项目优先 \\
+英语/考证 & 3--4 h & 采用短时段、多次重复的学习方式 \\
+竞赛/科研拓展 & 3--5 h & 仅在课程基础稳定后增加 \\
+机动与补缺 & 2--4 h & 用于应对截止日期与考试周 \\
+\bottomrule
+\end{tabularx}}
+\end{center}
+
+\section{学习之外的生活同样是大学生活的一部分}
+睡眠、运动、朋友、社团、阅读和恋爱并不是学习的敌人。更值得警惕的是：
+\begin{itemize}[leftmargin=2em]
+\item 长期睡眠不足；
+\item 被短视频切碎注意力；
+\item 没有明确边界的社交；
+\item 同时参加过多收益较低的活动；
+\item 因一次落后而连续熬夜补课。
+\end{itemize}
+
+\begin{keybox}
+数学学习通常需要较连续的注意力。与其把较长时间完全切碎，不如尽量安排 1--2 个相对完整、少受手机打断的学习时段。
+\end{keybox}
+
+\section{一个适合理工科学生的周模板}
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.28}\setlength{\tabcolsep}{6pt}
+\begin{tabularx}{0.96\textwidth}{L{1.9cm} Y Y}
+\toprule
+\thead{时间} & \thead{平日建议} & \thead{周末建议} \\
+\midrule
+早晨 & 15--30 分钟公式/概念回忆或英语 & 轻复习，不安排最难任务 \\
+课间/午间 & 处理简单作业、查资料 & 留作休息或处理零碎事务 \\
+下午/傍晚 & 专业课、实验、编程 & 安排1 个约 2 小时的数学深度学习时段 \\
+晚上 & 1 个90--120 分钟主任务块 & 真题/模拟训练 + 一周复盘 \\
+睡前 & 用 5 分钟写明第二天的第一任务 & 规划下一周 \\
+\bottomrule
+\end{tabularx}}
+\end{center}
+
+\chapter{资源地图：教材、教辅、课程与工具}
+
+\section{先定原则：中文资料不必求多，关键是层次清楚}
+中文教材和教辅最容易出现的误区，不是资源太少，而是在同一层级重复购买或同时使用过多资料。更合理的配置是
+\[
+\boxed{\text{1本主教材}}
+\; + \;
+\boxed{\text{1本同步辅导}}
+\; + \;
+\boxed{\text{1本提高题集或进阶教材}}
+\; + \;
+\boxed{\text{真题/课程资料}}\text{。}
+\]
+基础阶段先保证课程体系完整；准备竞赛、保研或数学类考研时，再增加更严格、更综合的资料。
+
+\section{高等数学 / 微积分：中文教材与教辅}
+\subsection{课程同步与期末基础}
+\begin{description}[leftmargin=0pt,labelindent=0pt,style=nextline,itemsep=0.7em]
+\item[\textbf{同济大学数学科学学院《高等数学》第八版（上、下册）}\cite{tongjicalc}]
+理工科最常见的课程型教材之一。适合跟随课堂建立函数、极限、微分、积分、多元微积分、级数和微分方程的标准知识框架。若学校本身使用同济体系，应优先围绕教师讲义、教材例题和课后习题建立稳固的课程基础。
+
+\item[\textbf{《高等数学附册：学习辅导与习题选解（同济·第八版）》}\cite{tongjicalcguide}]
+与第八版教材配套，包含内容要点、释疑解难、例题增补、习题选解与自测资源。它更适合作为“课后补缺 + 期末复习”的第一辅导书，而不是另起一套体系。
+\end{description}
+
+\subsection{从高等数学走向严格理解}
+\begin{description}[leftmargin=0pt,labelindent=0pt,style=nextline,itemsep=0.7em]
+\item[\textbf{华东师范大学数学科学学院《数学分析》第五版（上、下册）}\cite{ecnuma}]
+适合希望把高等数学学得更严谨的学生。极限、连续、微分、积分、级数、多元分析等内容的逻辑链条更完整，可作为工科生的进阶读物，也可作为数学类专业的主教材之一。
+
+\item[\textbf{陈纪修、於崇华、金路《数学分析》第三版（上、下册）}\cite{chenanalysis}]
+复旦体系教材，结构完整、论证较严谨，适合准备数学竞赛、保研复试、跨考数学相关专业，或希望系统训练证明能力的学生。不要与华东师大版同时从头精读，二选一作为进阶教材即可。
+
+\item[\textbf{裴礼文《数学分析中的典型问题与方法》第三版}\cite{peidianxing}]
+这本书主要用于方法训练和综合提高，不宜替代第一遍学习所需的主教材。基础稳定后，可按专题选取其中关于极限、微分、积分、级数和多元分析的典型问题进行训练，尤其适合竞赛、数学类考研和进一步提高。
+\end{description}
+
+\subsection{英文与开放课程：作为第二视角}
+\begin{description}[leftmargin=0pt,labelindent=0pt,style=nextline,itemsep=0.7em]
+\item[\textbf{Stewart 等：\emph{Calculus}}\cite{stewart}]
+偏工科应用与直观解释。当中文教材某个概念难懂时，用它换一种解释体系，不必逐页同步阅读。
+\item[\textbf{Strang：\emph{Calculus}}\cite{strangcalc}]
+强调结构、建模与理解，可配合 MIT OpenCourseWare 使用。
+\item[\textbf{Spivak：\emph{Calculus}}\cite{spivak}]
+更强调证明和逻辑结构，适合在基础扎实后用于训练严谨性；对多数理工科学生而言，更适合作为进阶读物，而不是第一本微积分教材。
+\item[\textbf{MIT OCW 18.01SC}\cite{mitcalc}]
+视频、讲义、习题与考试材料较完整，适合系统自学、补充课程内容和查找薄弱环节。
+\item[\textbf{3Blue1Brown：Essence of Calculus}\cite{3b1bcalc}]
+用于建立图像直觉。观看后仍要回到定义、推导和独立书写与计算练习。
+\end{description}
+
+\begin{actionbox}[title=高等数学资料的组合方式]
+\textbf{只求课程高分：}学校教材 + 同济配套辅导/本校习题 + 往年卷。\\
+\textbf{想兼顾竞赛：}上述基础 + 裴礼文（按专题选做） + 历年竞赛真题。\\
+\textbf{想打数学基础：}学校教材 + 华东师大或陈纪修数学分析（二选一） + 证明练习。\\
+\textbf{英语与应用能力：}在主要课程体系掌握稳定后，再补 Stewart、Strang 或 MIT OCW。
+\end{actionbox}
+
+\section{线性代数 / 高等代数：中文教材与教辅}
+\subsection{课程同步、期末与考研基础}
+\begin{description}[leftmargin=0pt,labelindent=0pt,style=nextline,itemsep=0.7em]
+\item[\textbf{同济大学数学科学学院《工程数学—线性代数》第七版}\cite{tongjila}]
+适合理工科课程同步、期末与考研基础。第一次学习时应特别重视消元、秩、线性相关、特征值与二次型之间的联系，不要把它学成“公式操作册”。
+
+\item[\textbf{《线性代数附册：学习辅导与习题全解（同济·第七版）》}\cite{tongjilaguide}]
+与教材章节相对应，包含基本要求、内容提要、释疑解难、例题剖析、习题解答、补充习题与自测。对于课程同步和期末复习，这类配套资料通常比另行增加一本同层次教材更有针对性。
+\end{description}
+
+\subsection{建立空间观点与更深的理论结构}
+\begin{description}[leftmargin=0pt,labelindent=0pt,style=nextline,itemsep=0.7em]
+\item[\textbf{李尚志《线性代数（数学专业用）》}\cite{lishangzhi}]
+强调从问题出发理解向量空间、线性映射和矩阵，几何与代数结合较好。如果希望在计算训练之外进一步理解向量空间、线性映射与矩阵之间的关系，可把它作为中文辅助教材。
+
+\item[\textbf{丘维声《高等代数》第二版（上、下册）}\cite{qiualgebra}]
+内容更系统、更抽象，适合数学专业、竞赛提高、保研与进一步学习。学习重点应逐步从矩阵计算转向对线性空间、线性映射及其结构的理解。
+
+\item[\textbf{丘维声《高等代数学习指导书》第二版（上、下册）}\cite{qiuguide}]
+与高等代数理论配套，按内容精华、典型例题和习题组织，适合已经掌握基础线性代数后做系统提高。普通工科学生为期末备考时不必从头到尾全部完成，可按专题选读。
+\end{description}
+
+\subsection{英文与视觉资源：补几何直觉}
+\begin{description}[leftmargin=0pt,labelindent=0pt,style=nextline,itemsep=0.7em]
+\item[\textbf{Strang：\emph{Introduction to Linear Algebra}}\cite{strangla}]
+适合作为第二教材，帮助建立列空间、投影、最小二乘、特征向量和应用视角。
+\item[\textbf{MIT OCW 18.06SC}\cite{mitla}]
+视频、讲义、习题和考试材料构成较完整的自学体系。
+\item[\textbf{3Blue1Brown：Essence of Linear Algebra}\cite{3b1bla}]
+用几何动画理解线性变换、基、行列式和特征向量，尤其适合第一次建立空间直觉。
+\item[\textbf{Axler：\emph{Linear Algebra Done Right}}\cite{axler}]
+抽象程度更高，适合已经学过一遍线性代数并希望进一步理解线性算子理论的学生。
+\end{description}
+
+\begin{actionbox}[title=线性代数资料的组合方式]
+\textbf{期末/考研：}学校教材 + 同济配套辅导 + 作业/真题。\\
+\textbf{理解型学习：}以同济教材为主线，李尚志或 Strang 二选一作为补充视角。\\
+\textbf{竞赛/保研/数学专业：}基础稳定后进入丘维声《高等代数》与《学习指导书》，再按需要补 Axler。
+\end{actionbox}
+
+\section{中文视频课程}
+中国大学 MOOC 上的同济大学高等数学和线性代数课程可作为中文视频学习入口\cite{mooccalc,moocla}。具体开课状态、资源权限与课程版次以平台实时显示为准。
+
+B 站等平台也有不少优质讲解。若使用视频课程，宜尽量沿着一位教师或一套课程体系连续学习，避免长期依赖零散搜索。视频平台上的课程版本、版权和上线状态变化较快，使用时应优先选择高校官方账号、教师本人账号或课程官方转载。
+
+\section{网站与开放课程}
+\begin{itemize}[leftmargin=2em]
+\item MIT OpenCourseWare：见参考文献\cite{mitcalc,mitla}。
+\item 中国大学 MOOC：见参考文献\cite{mooccalc,moocla}。
+\item 3Blue1Brown：见参考文献\cite{3b1bcalc,3b1bla}。
+\item GeoGebra：见参考文献\cite{geogebra}。
+\item Desmos：见参考文献\cite{desmos}。
+\item Wolfram|Alpha：见参考文献\cite{wa}。
+\item 中国数学会（竞赛通知与数学活动）：见参考文献\cite{cms2026}。
+\end{itemize}
+
+\section{软件工具组合：按学习阶段升级}
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.28}\setlength{\tabcolsep}{6pt}
+\begin{tabularx}{0.95\textwidth}{L{2.5cm} L{5.1cm} Y}
+\toprule
+\thead{阶段} & \thead{建议工具} & \thead{使用原则} \\
+\midrule
+大一基础 & 纸笔；Desmos / GeoGebra；AI & 工具帮助理解，但不替代基本计算 \\
+课程进阶 & LaTeX；Python（SymPy / NumPy） & 开始把数学变成可计算、可表达的对象 \\
+竞赛/考研 & 纸笔；计时器；错题系统 & 考试过程中不能依赖 AI，因此训练必须保留闭卷独立完成的环节 \\
+科研/高年级 & Python；MATLAB；Mathematica 等 & 学会数值计算、符号计算、可视化与实验验证 \\
+\bottomrule
+\end{tabularx}}
+\end{center}
+
+\chapter{三类基础的学习路线}
+
+\section{路线 A：高中数学基础较弱，先达到课程基本要求，再逐步提高}
+\textbf{前4周：}补函数、三角、代数；高等数学只抓课堂同步基础题；线性代数确保矩阵运算和消元不出错。
+
+\textbf{第5--10周：}每章整理一页概要；作业错题24 小时内重做；每周做一次60分钟小测。
+
+\textbf{期末前：}集中复习教师明确的考试范围、往年试题与常见题型，暂时停止难题拓展。
+
+\section{路线 B：基础中等，希望提高课程成绩并准备竞赛}
+平时完成课程要求后，每周增加 3--5 小时竞赛专题。高等数学重点强化极限、积分、中值定理、级数、不等式；线性代数强化秩、特征值、二次型和证明型问题。每两周进行一次限时真题训练。
+
+\section{路线 C：基础较强，计划考研、科研或保研}
+在完成课程要求之外，还可以逐步建立更深入的数学知识结构：
+\begin{itemize}[leftmargin=2em]
+\item 数学分析的严格性；
+\item 线性代数的抽象空间语言；
+\item 概率统计；
+\item 常微分方程；
+\item 数值分析；
+\item Python/MATLAB 计算实验；
+\item 英文教材与论文阅读。
+\end{itemize}
+
+\chapter{30 天、90 天与一学年计划}
+
+\section{30 天：先建立稳定方法，不急于追求显著跃升}
+\begin{enumerate}[leftmargin=2.2em]
+\item 第 1 周：诊断薄弱点，建立固定学习时间；
+\item 第 2 周：把当前课程落下内容补齐；
+\item 第 3 周：建立错题分类，并整理每章概要；
+\item 第 4 周：完成一次完整模拟，复盘时间和失分结构。
+\end{enumerate}
+30 天的重点不是完成某本书的全部题目，而是形成能够持续执行的学习节奏和复盘习惯。
+
+\section{90 天：从“跟课”到“自主掌控”}
+经过约 90 天的持续训练，可以把下面这些能力作为阶段性检查目标：
+\begin{itemize}[leftmargin=2em]
+\item 知道每章核心问题是什么；
+\item 不依赖答案完成大多数标准题；
+\item 说出自己的 3--5 个主要失分来源；
+\item 有稳定的周学习节奏；
+\item 能用 AI 进行复盘而不是代做；
+\item 能根据目标决定是否进入竞赛/考研强化。
+\end{itemize}
+
+\section{一学年：最终希望形成什么能力？}
+\begin{keybox}
+真正理想的结果不是“学完高等数学和线性代数”，而是掌握一种以后学习概率论、信号与系统、控制、机器学习、量子力学、数值方法等课程都能复用的数学学习方式：\textbf{定义—例子—定理—证明—计算—应用—复盘。}
+\end{keybox}
+
+\chapter{常见问题与决策建议}
+
+\section{“要不要提前学？”}
+可以提前。对普通课程学习，可先把领先课堂 1--3 周作为参考范围，再根据基础和时间调整。提前过多若缺少复习，容易出现前面遗忘、当前作业又顾不过来的情况；竞赛训练可以更超前，但也应保证课程基础。
+
+\section{“应该选择谁的视频课程？”}
+不存在对所有学生都最合适的视频课程。评价一门课程，更重要的是看它能否帮助你完成连续的学习、练习和复盘。即使讲解很生动，如果观看后长期缺少独立练习，实际学习效果也可能有限。
+
+\section{“一本题集是否需要全部做完？”}
+通常没有必要。题集的价值在于帮助掌握方法，而不是追求形式上的完成率。若某类问题已经能够连续稳定解决，可以转向变式、综合题或新的问题类型，不必继续机械重复。
+
+\section{“竞赛训练会不会影响考研？”}
+两者在基础阶段有较多重合，但后期训练目标不同。竞赛更强调深入理解、证明和非常规问题；考研还要求在规定范围和时间内稳定完成常见问题。如果考研是主目标，进入最后阶段后，应以真题训练和考试要求为主。
+
+\section{“每天安排多长时间学习数学较合适？”}
+普通学期可以把平均每天约 1--2 小时作为参考起点；竞赛或考研阶段可根据个人基础与课程负荷适当增加，并尽量拆成多个高质量学习时段。具体时长应以学习效果和其他课程负担为准。关键变量不是总时长，而是其中有多少是高质量独立思考。
+
+\section{“AI 回答与标准答案不一致时怎么办？”}
+优先检查：定义、定理条件、代数步骤、边界情况和反例。必要时可以借助不同工具相互核验，但最终仍应由自己写出逻辑完整、条件明确的证明或计算过程。
+
+\appendix
+\chapter{每周学习复盘模板}
+每周日用 15 分钟填写：
+\begin{enumerate}[leftmargin=2.2em]
+\item 本周高等数学/线性代数各学了哪些章节？
+\item 哪 3 个概念仍说不清？
+\item 哪 3 类题错误最多？
+\item 错误主要属于：概念 / 计算 / 方法 / 时间 / 粗心？
+\item 下周最重要的一次测验/作业/考试是什么？
+\item 下周数学固定学习时段安排在哪几天？
+\item 是否有至少一次完全闭卷的限时训练？
+\item 是否因为数学挤压了睡眠、专业课或运动？若是，如何调整？
+\end{enumerate}
+
+\chapter{期末前7天模板}
+{\small\renewcommand{\arraystretch}{1.30}\setlength{\tabcolsep}{7pt}
+\begin{longtable}{L{1.8cm} L{12.1cm}}
+\toprule
+\thead{天数} & \thead{核心任务} \\
+\midrule
+D-7 & 整理考试范围；完成一套诊断卷；列出失分最多的5 类问题。 \\
+D-6 & 集中补最薄弱的两章，并用基础题验证是否补齐。 \\
+D-5 & 进行常见题型的专项训练，强调方法选择和规范书写。 \\
+D-4 & 完成第二套完整模拟，严格计时并记录每部分耗时。 \\
+D-3 & 复盘模拟卷，补中等综合题，处理反复出现的错误。 \\
+D-2 & 完成第三套模拟或往年卷，重点检查速度与稳定性。 \\
+D-1 & 回顾公式、定理条件和错题清单；少做新的高难度题目，保证睡眠。 \\
+\bottomrule
+\end{longtable}}
+
+\chapter{高等数学核心自检清单}
+以下每项都应达到“能解释 + 能做基础题”的程度：
+\begin{multicols}{2}
+\begin{itemize}[leftmargin=1.8em]
+\item 函数、极限、连续
+\item 无穷小与等价替换
+\item 导数定义与几何意义
+\item 微分与局部线性化
+\item 中值定理
+\item Taylor 公式
+\item 单调、凹凸、极值
+\item 不定积分技巧
+\item 定积分与基本定理
+\item 反常积分
+\item 常微分方程
+\item 多元偏导与全微分
+\item 梯度与方向导数
+\item 多元极值与拉格朗日乘子
+\item 重积分与坐标变换
+\item 曲线/曲面积分（按课程）
+\item 数项级数判敛
+\item 幂级数与 Taylor 展开
+\end{itemize}
+\end{multicols}
+
+\chapter{线性代数核心自检清单}
+\begin{multicols}{2}
+\begin{itemize}[leftmargin=1.8em]
+\item 行列式性质与计算
+\item 矩阵运算与逆矩阵
+\item 初等变换与消元
+\item 矩阵的秩
+\item 线性方程组解结构
+\item 线性相关与无关
+\item 基、维数、坐标
+\item 线性变换与矩阵表示
+\item 特征值与特征向量
+\item 相似与对角化
+\item 实对称矩阵
+\item 正交变换
+\item 二次型与正定性
+\item 内积、投影、最小二乘（若课程涉及）
+\end{itemize}
+\end{multicols}
+
+\chapter{分目标书单：少而精地选资料}
+\section{普通理工科：课程与期末优先}
+\begin{itemize}[leftmargin=2em]
+\item \textbf{高等数学：}学校指定教材；若采用同济体系，再配《高等数学附册：学习辅导与习题选解》。
+\item \textbf{线性代数：}学校指定教材；若采用同济体系，再配《线性代数附册：学习辅导与习题全解》。
+\item \textbf{考试：}教师课件、作业、章节测试、往年卷的优先级高于额外购买大量题集。
+\end{itemize}
+
+\section{竞赛提高：专题训练优先}
+\begin{itemize}[leftmargin=2em]
+\item \textbf{高等数学与分析：}同济或本校教材打底，裴礼文《数学分析中的典型问题与方法》按专题训练；再配全国大学生数学竞赛历年真题。
+\item \textbf{线性代数：}以同济线性代数教材打基础，李尚志用于理解，基础较强后选丘维声《高等代数学习指导书》中的相关专题。
+\item \textbf{原则：}先用真题定位短板，再回到专题书补方法；不要按书的厚度决定学习进度。
+\end{itemize}
+
+\section{考研数学：得分体系优先}
+\begin{itemize}[leftmargin=2em]
+\item 基础期以教材和配套辅导补概念、例题和基本计算；
+\item 强化期使用一套主流考研体系即可，避免同时跟多位老师、多套讲义；
+\item 真题期以当年考试大纲、历年真题和限时复盘为主；
+\item 具体考研辅导书版本每年更新较快，本书不把某一年版次写成长期固定推荐，购买时以当年官方出版信息和考试范围为准。
+\end{itemize}
+
+\section{保研、科研或数学基础深化}
+\begin{itemize}[leftmargin=2em]
+\item \textbf{分析方向：}华东师大《数学分析》或陈纪修等《数学分析》二选一精读；裴礼文用于专题提高。
+\item \textbf{代数方向：}李尚志《线性代数（数学专业用）》建立空间观点；随后进入丘维声《高等代数》及其学习指导书。
+\item \textbf{英文补充：}微积分可选 Strang/Spivak，线性代数可选 Strang/Axler；英文书只作为补充，不要挤掉主线训练时间。
+\end{itemize}
+
+\begin{keybox}[title=一条购买原则]
+先问“这本书解决我当前哪个问题”，再决定是否购买。若两本书都在做同一件事，只留更适合你的一本。真正需要多本并行的情况，通常发生在\textbf{主教材、同步辅导、提高题集、真题}这四种功能彼此不同的时候。
+\end{keybox}
+
+\chapter{资源时效与使用说明}
+本书所列网络资源以 2026 年 10 月 7 日可访问的官方页面为依据。MIT OpenCourseWare 的 18.01SC 与 18.06SC 仍提供课程视频、讲义、习题和考试等自学资源\cite{mitcalc,mitla}。中国数学会于 2026 年 7 月 2 日发布了第十八届全国大学生数学竞赛通知\cite{cms2026}。开放课程的开课期次、平台功能、教材版次、考研范围和学校课程要求都可能变化，实际使用时应以对应年度的官方页面为准。
+
+本书中的时间安排、复习节奏和训练比例属于学习方法建议，旨在提供可执行框架，并非针对所有学生的统一经验定律。涉及课程资源、教材版本、软件功能和竞赛通知等可核验事实时，均在正文或本节给出来源。
+
+\begingroup
+\small
+\noindent\small 参考文献中的网络链接已于 2026 年 10 月 7 日进行访问核对；课程页面、软件功能和在线资源可能继续更新。\par\medskip
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.12em}
+\setlength{\parskip}{0pt}
+\bibitem{tongjicalc} 同济大学数学科学学院. 《高等数学》第 8 版（上、下册）。北京：高等教育出版社，2023. 上册 ISBN 978-7-04-058981-8；下册 ISBN 978-7-04-058868-2. \url{https://www.hep.com.cn/book/show/9bbb9470-3576-4736-8bf7-018b8b5fb298}
+\bibitem{tongjicalcguide} 同济大学数学科学学院. 《高等数学附册：学习辅导与习题选解（同济·第八版）》. 北京：高等教育出版社，2023。ISBN 978-7-04-059802-5. \url{https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=63af1979938b7cc2960ef745}
+\bibitem{ecnuma} 华东师范大学数学科学学院. 《数学分析》第 5 版（上、下册）。北京：高等教育出版社，2019。上册 ISBN 978-7-04-050694-5；下册 ISBN 978-7-04-051323-3. \url{https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=5ba6781ef18f967ee7f377b7}
+\bibitem{chenanalysis} 陈纪修、於崇华、金路. 《数学分析》第 3 版（上、下册）。北京：高等教育出版社，2019。上册 ISBN 978-7-04-051571-8；下册 ISBN 978-7-04-051630-2. \url{https://www.hep.com.cn/book/show/0a11ff88-10f2-4a3a-8780-c45c4cbe2187}
+\bibitem{peidianxing} 裴礼文. 《数学分析中的典型问题与方法》第 3 版。北京：高等教育出版社，2021。ISBN 978-7-04-051151-2. \url{https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=5c265e2ff18f967ee7f37c14}
+\bibitem{tongjila} 同济大学数学科学学院线性代数教研室. 《工程数学——线性代数》第 7 版。北京：高等教育出版社，2023。ISBN 978-7-04-059293-1. \url{https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=6a060101e119ac97290262c6}
+\bibitem{tongjilaguide} 同济大学数学科学学院. 《线性代数附册：学习辅导与习题全解（同济·第七版）》. 北京：高等教育出版社，2023。ISBN 978-7-04-059464-5. \url{https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=634ae844938b7cc2960ef401}
+\bibitem{lishangzhi} 李尚志. 《线性代数（数学专业用）》. 北京：高等教育出版社，2006。ISBN 978-7-04-019870-6. \url{https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=59cea523ba9eb884cf81df36}
+\bibitem{qiualgebra} 丘维声. 《高等代数》第 2 版（上、下册）。北京：清华大学出版社，2019。上册 ISBN 978-7-302-48763-0；下册 ISBN 978-7-302-49513-0. \url{https://www.tup.tsinghua.edu.cn/bookscenter/book_07292403.html}
+\bibitem{qiuguide} 丘维声. 《高等代数学习指导书》第 2 版（上、下册）。北京：清华大学出版社，2017/2016。上册 ISBN 978-7-302-48367-0；下册 ISBN 978-7-302-44604-0. \url{https://www.tup.com.cn/booksCenter/book_05702703.html}
+\bibitem{stewart} Stewart, J., Clegg, D. K., and Watson, S. \emph{Calculus: Early Transcendentals}, 9th ed. Cengage, 2021. \url{https://faculty.cengage.com/works/9781337613927}
+\bibitem{strangcalc} Strang, G. \emph{Calculus}, updated 3rd ed. Wellesley-Cambridge Press; open textbook edition hosted by MIT OpenCourseWare, 2023. \url{https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/}
+\bibitem{apostol} Apostol, T. M. \emph{Calculus, Volume 1: One-Variable Calculus, with an Introduction to Linear Algebra}, 2nd ed. Wiley, 1967.
+\bibitem{spivak} Spivak, M. \emph{Calculus}, 4th ed. Publish or Perish, 2008.
+\bibitem{strangla} Strang, G. \emph{Introduction to Linear Algebra}, 6th ed. Wellesley-Cambridge Press, 2023。ISBN 978-1-7331466-7-8. \url{https://math.mit.edu/~gs/linearalgebra/ila6/indexila6.html}
+\bibitem{axler} Axler, S. \emph{Linear Algebra Done Right}, 4th ed. Springer, 2024. DOI: \url{https://doi.org/10.1007/978-3-031-41026-0}
+\bibitem{mitcalc} MIT OpenCourseWare. \emph{Single Variable Calculus (18.01SC)}, Fall 2010. \url{https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/}
+\bibitem{mitla} MIT OpenCourseWare. \emph{Linear Algebra (18.06SC)}, Fall 2011. \url{https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/}
+\bibitem{3b1bcalc} 3Blue1Brown. \emph{Essence of Calculus}. \url{https://www.3blue1brown.com/topics/calculus}
+\bibitem{3b1bla} 3Blue1Brown. \emph{Essence of Linear Algebra}. \url{https://www.3blue1brown.com/topics/linear-algebra}
+\bibitem{mooccalc} 中国大学 MOOC. 同济大学《高等数学（一）》课程页面。\url{https://www.icourse163.org/course/TONGJI-53004}
+\bibitem{moocla} 中国大学 MOOC. 同济大学《线性代数》课程页面。\url{https://www.icourse163.org/course/TONGJI-481001}
+\bibitem{geogebra} GeoGebra Help Center. \emph{Calculator Suite}. \url{https://help.geogebra.org/hc/en-us/articles/8379325433629-Calculator-Suite}
+\bibitem{desmos} Desmos Help Center. \emph{Getting Started: Desmos Graphing Calculator}. Updated 2026-08-27. \url{https://help.desmos.com/hc/en-us/articles/4406040715149-Getting-Started-Desmos-Graphing-Calculator}
+\bibitem{wa} Wolfram Research. \emph{Wolfram|Alpha Resources for Math Help}. \url{https://www.wolframalpha.com/math/}
+\bibitem{cms2026} 中国数学会. 《关于举办第十八届全国大学生数学竞赛的通知》，2026-07-02。\url{https://www.cms.org.cn/Home/comp/comp_details/id/1449.html}
+\end{thebibliography}
+\endgroup
+
+
+\backmatter
+\chapter*{结语：把数学学成一种长期能力}
+\phantomsection
+\addcontentsline{toc}{chapter}{结语：把数学学成一种长期能力}
+
+\begin{keybox}[title=真正值得带走的，不是一套“做题训练流程”]
+大学数学的长期价值，在于训练你面对复杂问题时的基本动作：\textbf{先明确对象与条件，再寻找结构；先独立推导，再借助工具；得到答案后，还要检查边界、反例与解释。} 这种能力会迁移到算法、控制、信号、力学、统计、机器学习和科研中。
+\end{keybox}
+
+\vspace{0.6em}
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\begin{actionbox}[title=每天保持的最低学习要求]
+\begin{itemize}[leftmargin=1.6em,itemsep=0.35em,topsep=0.2em]
+\item 听课前知道本节要解决什么问题；
+\item 至少有一段不依赖答案的独立做题；
+\item 错题当天标记，间隔几天重新做；
+\item AI 只在独立思考后介入；
+\item 睡眠、运动和其他专业课不被长期透支。
+\end{itemize}
+\end{actionbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{examBox}[title=不同目标的优先级]
+\begin{itemize}[leftmargin=1.6em,itemsep=0.35em,topsep=0.2em]
+\item \textbf{期末：}范围、典型题、往年卷、规范书写；
+\item \textbf{竞赛：}真题、专题训练、结构识别与较难题目的复盘；
+\item \textbf{考研：}知识体系、常见题型的稳定得分能力、速度、真题；
+\item \textbf{科研：}定义、证明、建模、计算实验、英文资料。
+\end{itemize}
+\end{examBox}
+\end{minipage}
+
+\vspace{0.7em}
+\begin{center}
+\begin{tikzpicture}[node distance=7mm and 7mm, every node/.style={font=\small\bfseries,align=center}]
+\node[draw=navy,fill=lightblue,rounded corners=2mm,minimum width=2.55cm,minimum height=1.0cm] (a) {理解定义};
+\node[draw=green,fill=lightgreen,rounded corners=2mm,right=of a,minimum width=2.55cm,minimum height=1.0cm] (b) {独立做题};
+\node[draw=orange,fill=lightorange,rounded corners=2mm,right=of b,minimum width=2.55cm,minimum height=1.0cm] (c) {复盘错误};
+\node[draw=bluegray,fill=graybox,rounded corners=2mm,right=of c,minimum width=2.55cm,minimum height=1.0cm] (d) {迁移应用};
+\draw[-{Latex[length=2.5mm]},thick] (a)--(b);
+\draw[-{Latex[length=2.5mm]},thick] (b)--(c);
+\draw[-{Latex[length=2.5mm]},thick] (c)--(d);
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.8em}
+\begin{center}
+{\large\bfseries\color{navy}先把一套学习体系真正掌握，再扩展资源；先保持稳定的基础学习，再追求更高目标。}\par
+\vspace{0.5em}
+{\normalsize AI 可以加速学习，但真正进入考场、实验室和科研现场时，最终要依靠的仍然是你自己的判断、推导和表达。}
+\end{center}
+
+\end{document}
