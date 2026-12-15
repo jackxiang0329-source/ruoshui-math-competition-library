@@ -118,3 +118,9 @@
 ## 2026-11-25 第十一轮：全国大学生数学竞赛源码与专项训练合稿
 
 固定快照 `455a8fb633aa88e0938958511022355bdf2580d1`，备份分支 `archive/pre-round11-cleanup-2026-11-25`。非数学专业17届42套试卷合为两份年代正文，前言及分析合为一份；第18届五套试题、五套解答各合为一份；13份专项证明题归并为高等数学和线性代数两份。42份合为7份，净减少35份，原分片内容和顺序保留。历史原始ZIP和既有PDF不变，统计及ZIP验证脚本适配合稿；现有PDF为历史构建快照，未执行新XeLaTeX和Python完整测试。越南工程缺失content_all.tex，暂不擅自拼接重叠内容。
+
+## 辅导教程源码归并与命名统一
+
+- 数学分析篇：与[综合学术文库正式稿](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/main/mathematics/analysis/topics/undergraduate-contest/%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%BE%85%E5%AF%BC%E6%95%99%E7%A8%8B%EF%BC%9A%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E7%AF%87%EF%BC%88%E7%BB%BC%E5%90%88%E7%89%88%EF%BC%89.md)的 Git blob SHA `3479ad887149fa7230296792ea5083dc382dd9f8` 完全一致（1004906 字节），本库不再维护重复副本；目标核对基准 `3e510520de9d6dc2851178c92fa0aa9966dd4cdd`。
+- 线性代数与解析几何篇：`university/books/CMC-辅导教程/线性代数与解析几何.md` 改为 `university/books/cmc-study-guide/linear-algebra-and-analytic-geometry.md`，Git blob SHA `837e766fb6adc4af873b0e1581e5f7ca98cb06bd` 不变；教材目录、交付目录、重定向表及根工作流同步更新。
+- [本次整理前固定快照](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/d7ea5e87602f2d880a686efed3e765a2da69fb8c/university/books/CMC-%E8%BE%85%E5%AF%BC%E6%95%99%E7%A8%8B) 保留两份旧路径原稿；对应 PDF 留在交付目录。本轮未改变正文或重新编译。
