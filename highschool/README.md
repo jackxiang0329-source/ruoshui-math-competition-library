@@ -1,6 +1,6 @@
 # 三千弱水 · 高中数学竞赛题库
 
-**主要入口** · [高中联赛](projects/national-high-school-math-league/README.md) · [CMO](projects/cmo/README.md) · [2026 全球竞赛](projects/international-2026/README.md) · [全部仓库索引](https://github.com/jackxiang0329-source/math-delivery-packs/blob/main/MATH_REPOSITORIES.md)
+**主要入口** · [高中联赛](projects/national-high-school-math-league/README.md) · [CMO](projects/cmo/README.md) · [2026 全球竞赛](projects/international-2026/README.md) · [全部仓库索引](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/blob/main/delivery-packs/MATH_REPOSITORIES.md)
 
 三个项目统一放在 [`projects/`](projects/)。新增赛事或题册时，在该目录下添加同级项目目录，并在下表登记入口。
 

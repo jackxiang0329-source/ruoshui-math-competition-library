@@ -8,27 +8,27 @@
 
 | 仓库 | 职责 | 可见性 | 跟踪文件 |
 | --- | --- | --- | ---: |
-| [ruoshui_math_tran](https://github.com/jackxiang0329-source/ruoshui_math_tran) | 数学译著 | 私有 | 1080 |
-| [ruoshui-math-notes](https://github.com/jackxiang0329-source/ruoshui-math-notes) | 数学讲义与研究 | 私有 | 3078 |
-| [ruoshui-math-problem-archive](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive) | 数学综合资料归档 | 私有 | 2403 |
-| [math-delivery-packs](https://github.com/jackxiang0329-source/math-delivery-packs) | 交付成品与总索引 | 私有 | 136 |
+| [ruoshui_math_tran](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/translations) | 数学译著 | 私有 | 1080 |
+| [ruoshui-math-notes](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/lecture-notes) | 数学讲义与研究 | 私有 | 3078 |
+| [ruoshui-math-problem-archive](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/main/problem-collections) | 数学综合资料归档 | 私有 | 2403 |
+| [math-delivery-packs](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/main/delivery-packs) | 交付成品与总索引 | 私有 | 136 |
 | [ruoshui-math-exam](https://github.com/jackxiang0329-source/ruoshui-math-exam) | 组卷应用 | 私有 | 150 |
-| [ruoshui-gaokao-math-archive](https://github.com/jackxiang0329-source/ruoshui-gaokao-math-archive) | 高考数学 | 私有 | 1518 |
+| [ruoshui-gaokao-math-archive](https://github.com/jackxiang0329-source/ruoshui-math-exam-library/tree/main/gaokao) | 高考数学 | 私有 | 1518 |
 | [ruoshui-physics-bank](https://github.com/jackxiang0329-source/ruoshui-physics-bank) | 物理题库 | 公开 | 111 |
 | [ruoshui-chemistry-bank](https://github.com/jackxiang0329-source/ruoshui-chemistry-bank) | 化学题库 | 公开 | 195 |
-| [ruoshui_math_kaoyan](https://github.com/jackxiang0329-source/ruoshui_math_kaoyan) | 考研数学 | 私有 | 540 |
-| [ruoshui-physics-trans](https://github.com/jackxiang0329-source/ruoshui-physics-trans) | 物理译著 | 私有 | 1471 |
-| [ruoshui-highschool-math](https://github.com/jackxiang0329-source/ruoshui-highschool-math) | 高中数学 | 私有 | 445 |
+| [ruoshui_math_kaoyan](https://github.com/jackxiang0329-source/ruoshui-math-exam-library/tree/main/postgraduate) | 考研数学 | 私有 | 540 |
+| [ruoshui-physics-trans](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/physics/translations) | 物理译著 | 私有 | 1471 |
+| [ruoshui-highschool-math](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/main/highschool) | 高中数学 | 私有 | 445 |
 | [ruoshui-national-olympiads-bank](https://github.com/jackxiang0329-source/ruoshui-national-olympiads-bank) | 奥赛上游资料镜像 | 公开 | 5968 |
-| [ruoshui-math-analysis](https://github.com/jackxiang0329-source/ruoshui-math-analysis) | 数学分析 | 私有 | 954 |
+| [ruoshui-math-analysis](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/analysis) | 数学分析 | 私有 | 954 |
 | [ruoshui-website](https://github.com/jackxiang0329-source/ruoshui-website) | 弱水百宝箱 | 公开 | 1267 |
-| [ruoshui-linear-algebra](https://github.com/jackxiang0329-source/ruoshui-linear-algebra) | 线性代数 | 私有 | 80 |
-| [ruoshui-college-math-competition](https://github.com/jackxiang0329-source/ruoshui-college-math-competition) | 大学数学竞赛 | 私有 | 373 |
-| [ruoshui-analytic-geometry](https://github.com/jackxiang0329-source/ruoshui-analytic-geometry) | 解析几何 | 私有 | 37 |
+| [ruoshui-linear-algebra](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/linear-algebra) | 线性代数 | 私有 | 80 |
+| [ruoshui-college-math-competition](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/main/university) | 大学数学竞赛 | 私有 | 373 |
+| [ruoshui-analytic-geometry](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/analytic-geometry) | 解析几何 | 私有 | 37 |
 | [ruoshui-qqbot](https://github.com/jackxiang0329-source/ruoshui-qqbot) | QQ机器人 | 私有 | 586 |
-| [ruoshui-complex-analysis](https://github.com/jackxiang0329-source/ruoshui-complex-analysis) | 复分析 | 私有 | 107 |
-| [ruoshui-electrical-electronics](https://github.com/jackxiang0329-source/ruoshui-electrical-electronics) | 电工电子 | 私有 | 853 |
-| [ruoshui-probability-statistics](https://github.com/jackxiang0329-source/ruoshui-probability-statistics) | 概率统计 | 私有 | 83 |
+| [ruoshui-complex-analysis](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/complex-analysis) | 复分析 | 私有 | 107 |
+| [ruoshui-electrical-electronics](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/engineering/electrical-electronics) | 电工电子 | 私有 | 853 |
+| [ruoshui-probability-statistics](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/probability-statistics) | 概率统计 | 私有 | 83 |
 | [RHMath-Micro](https://github.com/jackxiang0329-source/RHMath-Micro) | 中文数学专用小模型研发 | 公开 | 295 |
 | 合计 | 22 库 | 17 私有 / 5 公开 | 21730 |
 
@@ -87,7 +87,7 @@
 
 #### 2026-12-14 续审：高数500题跨仓库重复稿清理
 
-- [数学分析仓库 0188f42](https://github.com/jackxiang0329-source/ruoshui-math-analysis/commit/0188f423c800621f01222356b9d1cbb3378c5730)：删除已迁入数学讲义仓库的五份第63—67轮候选稿副本（57,899字节），保留一个迁移入口、逐文件固定历史链接与原 Git blob SHA；正式归档仍位于 [数学讲义仓库](https://github.com/jackxiang0329-source/ruoshui-math-notes/tree/main/gaoshu-upper-final-500/audit/imported-math-analysis)。前后完整 Git tree 对比通过：跟踪文件954→949，只有五份重复稿删除及一份 README 更新，其他 blob 不变，目标现行五份文件 SHA 与原稿完全一致。两个当时开放的数学分析 PR 均未修改该路径。未执行 XeLaTeX（未改编译源），旧 main 文件级链接需使用迁移入口中的固定历史链接。没有删除分支。
+- [数学分析仓库 0188f42](https://github.com/jackxiang0329-source/ruoshui-math-analysis/commit/0188f423c800621f01222356b9d1cbb3378c5730)：删除已迁入数学讲义仓库的五份第63—67轮候选稿副本（57,899字节），保留一个迁移入口、逐文件固定历史链接与原 Git blob SHA；正式归档仍位于 [数学讲义仓库](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/lecture-notes/gaoshu-upper-final-500/audit/imported-math-analysis)。前后完整 Git tree 对比通过：跟踪文件954→949，只有五份重复稿删除及一份 README 更新，其他 blob 不变，目标现行五份文件 SHA 与原稿完全一致。两个当时开放的数学分析 PR 均未修改该路径。未执行 XeLaTeX（未改编译源），旧 main 文件级链接需使用迁移入口中的固定历史链接。没有删除分支。
 
 #### 2026-12-14 续审：施魏策尔竞赛历史稿去重
 
@@ -159,13 +159,13 @@
 #### 2026-12-14 续审：分支筛查工具
 
 - 本轮重新核对22库清单，深审线性代数、解析几何、复分析、概率统计、组卷、电工电子、物理题库、化学题库、高考数学、国际奥赛、弱水百宝箱及RHMath-Micro共12库，10,663个跟踪文件（非原子快照）。未删除文件：保留上游题号映射和不同用途图标。
-- 复用综合题库既有工具目录，新增 [branch_candidates.py](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/main/docs/consolidation/branch_candidates.py)，提交 [eae9d37](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/commit/eae9d37caf75689061ee908218de44e312fdf662)。Python字节码编译及真实临时Git仓库9项检查通过，回读blob与本地一致。详见[验收记录](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/main/docs/consolidation/QA-2026-12-14.md)。只读筛查不替代删除前核验，未实际删除分支。
+- 复用综合题库既有工具目录，新增 [branch_candidates.py](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/blob/main/problem-collections/docs/consolidation/branch_candidates.py)，提交 [eae9d37](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/commit/eae9d37caf75689061ee908218de44e312fdf662)。Python字节码编译及真实临时Git仓库9项检查通过，回读blob与本地一致。详见[验收记录](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/blob/main/problem-collections/docs/consolidation/QA-2026-12-14.md)。只读筛查不替代删除前核验，未实际删除分支。
 - 电工电子远端失败任务49265337401的步骤为空，日志请求返回BlobNotFound，无法确定失败原因；不重复登记先前已记录的构建失败。本轮未完成全仓LaTeX编译。
 
 #### 2026-12-14 续审：统一书稿质量规范及固定历史引用
 
 - 核对22库清单，完整扫描数学译著、数学分析、数学讲义、交付归档、综合题库5库共7,671个跟踪文件（分批非原子快照）。两库书稿质量规范完全同字节；跨库同字节 glossary_math.tex 属独立TeX依赖候选，本轮保留。
-- [数学分析 8077e61](https://github.com/jackxiang0329-source/ruoshui-math-analysis/commit/8077e61cc1c5f3dbfdade51557abc0687bd2f880)：数学译著仓库 [docs/math-book-quality-standard.md](https://github.com/jackxiang0329-source/ruoshui_math_tran/blob/main/docs/math-book-quality-standard.md) 作为唯一维护规范，原blob `812ab6d7a5a80d168c4cace452992b0ea5a0ee91` 完整保留。数学分析同路径改为兼容入口（8846→1197字节），保留同库固定历史回退链接；不因跨库访问差异而放宽质检。
+- [数学分析 8077e61](https://github.com/jackxiang0329-source/ruoshui-math-analysis/commit/8077e61cc1c5f3dbfdade51557abc0687bd2f880)：数学译著仓库 [docs/math-book-quality-standard.md](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/main/mathematics/translations/docs/math-book-quality-standard.md) 作为唯一维护规范，原blob `812ab6d7a5a80d168c4cace452992b0ea5a0ee91` 完整保留。数学分析同路径改为兼容入口（8846→1197字节），保留同库固定历史回退链接；不因跨库访问差异而放宽质检。
 - 同一提交将 repository-organization.md 中3个 backup 分支链接改为固定祖先提交 cbb28ecc21d097f8f8a3ca3f993855e4b4655972、ba6e6ad4fbdbff51b981a8cc064f025df2afd8be、e32b19f30117f8f9331c424e31cf0ce2d8743c2a；逐一 compare 确认 ahead=0。主分支回读，该文档旧 backup 链接0处，完整树仅两份管理文档变化，跟踪文件948不变，两个开放PR不涉及两份文件。此举仅解除已核实文档的分支依赖，不代表全库或外部引用均已清除；未删除分支，未改数学或编译源码，未执行XeLaTeX。
 
 #### 2026-12-14 续审：组卷历史入口与本地编译回归
@@ -210,34 +210,34 @@
 
 | 仓库 | 用途 | 主要入口 |
 | --- | --- | --- |
-| [竞赛与数学资料归档](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive) · `ruoshui-math-problem-archive` | 竞赛、资格考试、期刊与专题资料 | [大学生数学竞赛](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/main/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/README.md) · [大学竞赛总表](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/main/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/README.md) · [高校微积分与数学分析](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/exams/pku-thu-calculus) |
-| [高中数学竞赛工作库](https://github.com/jackxiang0329-source/ruoshui-highschool-math) · `ruoshui-highschool-math` | 联赛、CMO 和 2026 全球高中竞赛的编排与核验 | [高中联赛](https://github.com/jackxiang0329-source/ruoshui-highschool-math/blob/main/projects/national-high-school-math-league/README.md) · [CMO](https://github.com/jackxiang0329-source/ruoshui-highschool-math/blob/main/projects/cmo/README.md) · [2026 全球竞赛](https://github.com/jackxiang0329-source/ruoshui-highschool-math/blob/main/projects/international-2026/README.md) |
-| [高考数学真题](https://github.com/jackxiang0329-source/ruoshui-gaokao-math-archive) · `ruoshui-gaokao-math-archive` | 历年高考卷、专题题解与旧卷精排 | [历年试卷](https://github.com/jackxiang0329-source/ruoshui-gaokao-math-archive/tree/main/papers) · [卷目与命名](https://github.com/jackxiang0329-source/ruoshui-gaokao-math-archive/blob/main/catalog/README.md) · [专题索引](https://github.com/jackxiang0329-source/ruoshui-gaokao-math-archive/blob/main/topics/INDEX.md) |
-| [考研数学资料库](https://github.com/jackxiang0329-source/ruoshui_math_kaoyan) · `ruoshui_math_kaoyan` | 书级真题、习题解析、参考 PDF 和审校台账 | [逐书目录](https://github.com/jackxiang0329-source/ruoshui_math_kaoyan/blob/main/books/README.md) · [书目映射](https://github.com/jackxiang0329-source/ruoshui_math_kaoyan/blob/main/catalog/books.json) · [原始参考 PDF](https://github.com/jackxiang0329-source/ruoshui_math_kaoyan/tree/main/pdf) |
+| [竞赛与数学资料归档](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/main/problem-collections) · `ruoshui-math-problem-archive` | 竞赛、资格考试、期刊与专题资料 | [大学生数学竞赛](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/blob/main/problem-collections/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/README.md) · [大学竞赛总表](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/blob/main/problem-collections/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/README.md) · [高校微积分与数学分析](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/analysis/exams/pku-thu-calculus) |
+| [高中数学竞赛工作库](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/main/highschool) · `ruoshui-highschool-math` | 联赛、CMO 和 2026 全球高中竞赛的编排与核验 | [高中联赛](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/blob/main/highschool/projects/national-high-school-math-league/README.md) · [CMO](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/blob/main/highschool/projects/cmo/README.md) · [2026 全球竞赛](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/blob/main/highschool/projects/international-2026/README.md) |
+| [高考数学真题](https://github.com/jackxiang0329-source/ruoshui-math-exam-library/tree/main/gaokao) · `ruoshui-gaokao-math-archive` | 历年高考卷、专题题解与旧卷精排 | [历年试卷](https://github.com/jackxiang0329-source/ruoshui-math-exam-library/tree/main/gaokao/papers) · [卷目与命名](https://github.com/jackxiang0329-source/ruoshui-math-exam-library/blob/main/gaokao/catalog/README.md) · [专题索引](https://github.com/jackxiang0329-source/ruoshui-math-exam-library/blob/main/gaokao/topics/INDEX.md) |
+| [考研数学资料库](https://github.com/jackxiang0329-source/ruoshui-math-exam-library/tree/main/postgraduate) · `ruoshui_math_kaoyan` | 书级真题、习题解析、参考 PDF 和审校台账 | [逐书目录](https://github.com/jackxiang0329-source/ruoshui-math-exam-library/blob/main/postgraduate/books/README.md) · [书目映射](https://github.com/jackxiang0329-source/ruoshui-math-exam-library/blob/main/postgraduate/catalog/books.json) · [原始参考 PDF](https://github.com/jackxiang0329-source/ruoshui-math-exam-library/tree/main/postgraduate/pdf) |
 | [国际奥赛资料镜像](https://github.com/jackxiang0329-source/ruoshui-national-olympiads-bank) · `ruoshui-national-olympiads-bank` | 第三方 Pythagoras 英文数据与网站资源 | [网站入口](https://github.com/jackxiang0329-source/ruoshui-national-olympiads-bank/blob/main/index.html) · [本地竞赛数据](https://github.com/jackxiang0329-source/ruoshui-national-olympiads-bank/tree/main/bank) · [大学竞赛数据](https://github.com/jackxiang0329-source/ruoshui-national-olympiads-bank/tree/main/undergraduate) · [原许可说明](https://github.com/jackxiang0329-source/ruoshui-national-olympiads-bank/blob/main/LICENSE) |
 
-| [大学生数学竞赛](https://github.com/jackxiang0329-source/ruoshui-college-math-competition) · `ruoshui-college-math-competition` | 赛事试题、独立解析与竞赛教材 | [仓库首页](https://github.com/jackxiang0329-source/ruoshui-college-math-competition) |
+| [大学生数学竞赛](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/main/university) · `ruoshui-college-math-competition` | 赛事试题、独立解析与竞赛教材 | [仓库首页](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/main/university) |
 
 ## 学科题库与讲义
 
 | 仓库 | 用途 | 主要入口 |
 | --- | --- | --- |
-| [数学分析](https://github.com/jackxiang0329-source/ruoshui-math-analysis) · `ruoshui-math-analysis` | 习题集、讲义、译著、课程题库与图谱 | [书籍与讲义](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/books) · [译著](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/translations) · [高校题库](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/exams) · [专题图谱](https://github.com/jackxiang0329-source/ruoshui-math-analysis/tree/main/topics) |
+| [数学分析](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/analysis) · `ruoshui-math-analysis` | 习题集、讲义、译著、课程题库与图谱 | [书籍与讲义](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/analysis/books) · [译著](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/analysis/translations) · [高校题库](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/analysis/exams) · [专题图谱](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/analysis/topics) |
 | [大学物理原创题库](https://github.com/jackxiang0329-source/ruoshui-physics-bank) · `ruoshui-physics-bank` | 六大领域的高难度综合题、分步解析与技术质检 | [题目源文件](https://github.com/jackxiang0329-source/ruoshui-physics-bank/tree/main/bank) · [题目索引](https://github.com/jackxiang0329-source/ruoshui-physics-bank/blob/main/data/index.csv) · [题目合订 TeX](https://github.com/jackxiang0329-source/ruoshui-physics-bank/blob/main/tex/questions.tex) |
 | [大学化学原创题库](https://github.com/jackxiang0329-source/ruoshui-chemistry-bank) · `ruoshui-chemistry-bank` | 无机、分析、有机、物化四科高阶综合题与待审解析 | [各辑题解与审校材料](https://github.com/jackxiang0329-source/ruoshui-chemistry-bank/tree/main/editorial) · [续编与验收规程](https://github.com/jackxiang0329-source/ruoshui-chemistry-bank/blob/main/editorial/NEXT_BATCH_100_QA_POLICY.md) · [正式发布清单](https://github.com/jackxiang0329-source/ruoshui-chemistry-bank/blob/main/release/chemistry-approved-manifest.json) |
-| [数学讲义与专题笔记](https://github.com/jackxiang0329-source/ruoshui-math-notes) · `ruoshui-math-notes` | 百图讲义、合订本和专题研究笔记 | [百图合订本](https://github.com/jackxiang0329-source/ruoshui-math-notes/blob/main/projects/collected-atlases/README.md) · [专题笔记](https://github.com/jackxiang0329-source/ruoshui-math-notes/blob/main/notes/README.md) · [讲义项目](https://github.com/jackxiang0329-source/ruoshui-math-notes/tree/main/projects) |
+| [数学讲义与专题笔记](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/lecture-notes) · `ruoshui-math-notes` | 百图讲义、合订本和专题研究笔记 | [百图合订本](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/main/mathematics/lecture-notes/projects/collected-atlases/README.md) · [专题笔记](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/main/mathematics/lecture-notes/notes/README.md) · [讲义项目](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/lecture-notes/projects) |
 | [QQ 群数学试题](https://github.com/jackxiang0329-source/ruoshui-math-qq-problems) · `ruoshui-math-qq-problems` | 群内及读者分享题目的题面、解析与质检 | [题目目录](https://github.com/jackxiang0329-source/ruoshui-math-qq-problems/tree/main/problems) · [结构化目录](https://github.com/jackxiang0329-source/ruoshui-math-qq-problems/blob/main/catalog.json) · [收录与质检规范](https://github.com/jackxiang0329-source/ruoshui-math-qq-problems/blob/main/CONTRIBUTING.md) |
 
-| [线性代数与高等代数](https://github.com/jackxiang0329-source/ruoshui-linear-algebra) · `ruoshui-linear-algebra` | 教材、习题及证明详解 | [仓库首页](https://github.com/jackxiang0329-source/ruoshui-linear-algebra) |
-| [解析几何](https://github.com/jackxiang0329-source/ruoshui-analytic-geometry) · `ruoshui-analytic-geometry` | 教材与习题源码 | [仓库首页](https://github.com/jackxiang0329-source/ruoshui-analytic-geometry) |
+| [线性代数与高等代数](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/linear-algebra) · `ruoshui-linear-algebra` | 教材、习题及证明详解 | [仓库首页](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/linear-algebra) |
+| [解析几何](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/analytic-geometry) · `ruoshui-analytic-geometry` | 教材与习题源码 | [仓库首页](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/analytic-geometry) |
 
 ## 翻译与成品
 
 | 仓库 | 用途 | 主要入口 |
 | --- | --- | --- |
-| [数学图书翻译源码](https://github.com/jackxiang0329-source/ruoshui_math_tran) · `ruoshui_math_tran` | 逐书维护译稿、图形、术语与审校记录 | [双语书目](https://github.com/jackxiang0329-source/ruoshui_math_tran/blob/main/CATALOG.md) · [图书项目](https://github.com/jackxiang0329-source/ruoshui_math_tran/blob/main/books/README.md) · [翻译流程](https://github.com/jackxiang0329-source/ruoshui_math_tran/blob/main/docs/translation-workflow.md) |
-| [物理图书翻译源码](https://github.com/jackxiang0329-source/ruoshui-physics-trans) · `ruoshui-physics-trans` | 逐书维护物理与数学物理译稿及排版 | [双语书目](https://github.com/jackxiang0329-source/ruoshui-physics-trans/blob/main/CATALOG.md) · [图书项目](https://github.com/jackxiang0329-source/ruoshui-physics-trans/blob/main/books/README.md) · [翻译流程](https://github.com/jackxiang0329-source/ruoshui-physics-trans/blob/main/docs/translation-workflow.md) |
-| [数学交付成品](https://github.com/jackxiang0329-source/math-delivery-packs) · `math-delivery-packs` | 按主题归档的 PDF、ZIP 和交付目录 | [成品目录](https://github.com/jackxiang0329-source/math-delivery-packs/blob/main/CATALOG.md) · [竞赛交付包](https://github.com/jackxiang0329-source/math-delivery-packs/tree/main/GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/01_%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98) · [历届大学生竞赛交付包](https://github.com/jackxiang0329-source/math-delivery-packs/tree/main/GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/01_%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B) |
+| [数学图书翻译源码](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/translations) · `ruoshui_math_tran` | 逐书维护译稿、图形、术语与审校记录 | [双语书目](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/main/mathematics/translations/CATALOG.md) · [图书项目](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/main/mathematics/translations/books/README.md) · [翻译流程](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/main/mathematics/translations/docs/translation-workflow.md) |
+| [物理图书翻译源码](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/physics/translations) · `ruoshui-physics-trans` | 逐书维护物理与数学物理译稿及排版 | [双语书目](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/main/physics/translations/CATALOG.md) · [图书项目](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/main/physics/translations/books/README.md) · [翻译流程](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/main/physics/translations/docs/translation-workflow.md) |
+| [数学交付成品](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/main/delivery-packs) · `math-delivery-packs` | 按主题归档的 PDF、ZIP 和交付目录 | [成品目录](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/blob/main/delivery-packs/CATALOG.md) · [竞赛交付包](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/main/delivery-packs/GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/01_%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98) · [历届大学生竞赛交付包](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/main/delivery-packs/GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/01_%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B) |
 
 ## 软件与自动化
 
@@ -251,16 +251,16 @@
 
 ## 相近项目怎么找
 
-- **全国大学生数学竞赛**：从[历届竞赛索引](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/main/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/README.md)进入。第 18 届五类初赛题解源码在数学题库，第 1–17 届的数学组和非数学组 ZIP 在交付仓库。
-- **高中竞赛**：[高中竞赛工作库](https://github.com/jackxiang0329-source/ruoshui-highschool-math)用于联赛、CMO 和 2026 全球竞赛的在编稿与认证稿。[数学题库](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive)保存跨赛事归档和较早批次，[国际奥赛镜像](https://github.com/jackxiang0329-source/ruoshui-national-olympiads-bank)使用上游英文数据。
-- **考研数学**：[考研数学资料库](https://github.com/jackxiang0329-source/ruoshui_math_kaoyan)找书、原卷和解析，[组卷应用](https://github.com/jackxiang0329-source/ruoshui-math-exam)找组卷与审题功能。
-- **翻译与成品**：数学、物理译稿分别从各自的图书目录进入。已归档的跨项目成品从[交付目录](https://github.com/jackxiang0329-source/math-delivery-packs/blob/main/CATALOG.md)查找。
+- **全国大学生数学竞赛**：从[历届竞赛索引](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/blob/main/problem-collections/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/README.md)进入。第 18 届五类初赛题解源码在数学题库，第 1–17 届的数学组和非数学组 ZIP 在交付仓库。
+- **高中竞赛**：[高中竞赛工作库](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/main/highschool)用于联赛、CMO 和 2026 全球竞赛的在编稿与认证稿。[数学题库](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/tree/main/problem-collections)保存跨赛事归档和较早批次，[国际奥赛镜像](https://github.com/jackxiang0329-source/ruoshui-national-olympiads-bank)使用上游英文数据。
+- **考研数学**：[考研数学资料库](https://github.com/jackxiang0329-source/ruoshui-math-exam-library/tree/main/postgraduate)找书、原卷和解析，[组卷应用](https://github.com/jackxiang0329-source/ruoshui-math-exam)找组卷与审题功能。
+- **翻译与成品**：数学、物理译稿分别从各自的图书目录进入。已归档的跨项目成品从[交付目录](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/blob/main/delivery-packs/CATALOG.md)查找。
 - **QQ**：[群试题库](https://github.com/jackxiang0329-source/ruoshui-math-qq-problems)维护题目及解析，[机器人](https://github.com/jackxiang0329-source/ruoshui-qqbot)维护程序和运行文档。
 
 ## 旧链接与归档
 
-- 数学翻译仓库的[历史译稿恢复说明](https://github.com/jackxiang0329-source/ruoshui_math_tran/blob/main/docs/legacy-books-branch-status.md)记录旧翻译工程的去向与待核内容。
-- 数学题库的[目录迁移记录](https://github.com/jackxiang0329-source/ruoshui-math-problem-archive/blob/main/docs/migration_2026_10_24.md)保留旧路径与备份分支对应。
+- 数学翻译仓库的[历史译稿恢复说明](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/main/mathematics/translations/docs/legacy-books-branch-status.md)记录旧翻译工程的去向与待核内容。
+- 数学题库的[目录迁移记录](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/blob/main/problem-collections/docs/migration_2026_10_24.md)保留旧路径与备份分支对应。
 - [旧版仓库索引及压缩包归档说明](https://github.com/jackxiang0329-source/math-delivery-packs/blob/bb60b9173ecae40aeaf5279d7b86e39e476232fe/MATH_REPOSITORIES.md)可用于核对历史名称、旧仓库快照与既有资料迁移。
 
 ## 跨仓库命名及首页精简规范
