@@ -35,6 +35,11 @@ def main():
     problems = moves = already = 0
     moved = moved_to_analysis()
     redirected = redirected_archives()
+    handled = {final for final in destinations if final not in edges}
+    for source, row in redirected.items():
+        if source not in handled and (location / source).exists():
+            print(f"STALE LOCAL COPY: {source} => {row['target_path']}; verify and exclude from sync", file=sys.stderr)
+            problems += 1
     for initial in roots:
         chain = [initial]
         while chain[-1] in edges:

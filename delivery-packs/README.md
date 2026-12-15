@@ -25,7 +25,7 @@
 
 ## 2026-12-15 跨目录去重
 
-七份竞赛 ZIP 仅保留在 [大学生竞赛档案](../university/archives/)；[作品索引](CATALOG.md)仍可下载，[旧路径与 SHA 映射](docs/redirected-archives.tsv)供审计。旧本地镜像的副本仅报告，不自动删除或重新移动；核验后不得重新提交旧路径。数学分析跨库入口已同步至当前文库。
+七份竞赛 ZIP 仅保留在 [大学生竞赛档案](../university/archives/)；[作品索引](CATALOG.md)仍可下载，[旧路径与 SHA 映射](docs/redirected-archives.tsv)供审计。旧本地镜像的副本仅报告，不自动删除或重新移动；核验后不得重新提交旧路径。数学分析跨库入口已同步至当前文库。另《全国大学生数学竞赛辅导教程·线性代数与解析几何篇》的 Markdown 源稿与大学竞赛教材目录逐字节一致，现只在[教材目录](../university/books/README.md)维护；交付目录保留对应 PDF，原 Markdown 下载链接改指正式源码。复核依据同一份旧路径与 SHA 映射。
 
 ## 本地镜像迁移与验证
 

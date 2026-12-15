@@ -50,8 +50,8 @@ def redirected_archives():
         result = {}
         for row in csv.DictReader(fp, delimiter="\t"):
             source, target = row["source_path"], row["target_path"]
-            if source in result or not target.startswith("../university/archives/"):
-                raise ValueError(f"Invalid archive redirect: {source} => {target}")
+            if source in result or not (target.startswith("../university/archives/") or target.startswith("../university/books/")):
+                raise ValueError(f"Invalid resource redirect: {source} => {target}")
             result[source] = row
         return result
 
@@ -109,7 +109,7 @@ def main():
                 errors.append(f"moved archive SHA differs: {target}")
         elif target in redirected:
             if redirected[target]["blob_sha"] != row["原GitBlobSHA"]:
-                errors.append(f"redirected archive SHA differs: {target}")
+                errors.append(f"redirected resource SHA differs: {target}")
         elif not path.is_file():
             errors.append(f"missing migrated target: {target}")
         elif args.verify_hash and (git_blob_sha(path) != row["原GitBlobSHA"] or path.stat().st_size != int(row["字节数"])):
@@ -130,13 +130,13 @@ def main():
     for source, row in redirected.items():
         target = ROOT / row["target_path"]
         if (ROOT / source).exists():
-            errors.append(f"duplicate archive reappeared: {source}")
+            errors.append(f"duplicate resource reappeared: {source}")
         if row["target_path"] not in linked_paths:
-            errors.append(f"redirected archive missing catalog link: {source}")
+            errors.append(f"redirected resource missing catalog link: {source}")
         if not target.is_file():
-            errors.append(f"redirected archive missing: {target}")
+            errors.append(f"redirected resource missing: {target}")
         elif target.stat().st_size != int(row["bytes"]) or git_blob_sha(target) != row["blob_sha"]:
-            errors.append(f"redirected archive integrity mismatch: {target}")
+            errors.append(f"redirected resource integrity mismatch: {target}")
     for path in indexed_files:
         if path.relative_to(ROOT).as_posix() not in linked_paths:
             errors.append(f"math file missing from CATALOG.md: {path.relative_to(ROOT)}")
