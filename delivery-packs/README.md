@@ -23,6 +23,10 @@
 
 16 项已迁至[数学分析仓库](https://github.com/jackxiang0329-source/ruoshui-academic-library/tree/main/mathematics/analysis)，可从[本库目录](CATALOG.md)跳转。原始版本保留于[迁移前提交](https://github.com/jackxiang0329-source/math-delivery-packs/tree/8d6a9c8fece1cc0e1132d9e8d8993f2660846141)。
 
+## 2026-12-15 跨目录去重
+
+七份竞赛 ZIP 仅保留在 [大学生竞赛档案](../university/archives/)；[作品索引](CATALOG.md)仍可下载，[旧路径与 SHA 映射](docs/redirected-archives.tsv)供审计。旧本地镜像的副本仅报告，不自动删除或重新移动；核验后不得重新提交旧路径。数学分析跨库入口已同步至当前文库。
+
 ## 本地镜像迁移与验证
 
 ```powershell

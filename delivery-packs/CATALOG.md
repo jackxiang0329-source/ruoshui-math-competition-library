@@ -8,6 +8,8 @@
 
 [第一次迁移](GPT翻译汇总/_管理/归类对照_2026-10-24.tsv) · [第二次迁移](GPT翻译汇总/_管理/归类二次质检_2026-10-24.tsv) · [第四轮迁移](GPT翻译汇总/_管理/归类第四轮_2026-10-24.tsv) · [第五轮迁移](GPT翻译汇总/_管理/归类第五轮_2026-10-24.tsv)
 
+2026-12-15：7 个完全相同的竞赛 ZIP 已集中至 [大学生竞赛原始档案](../university/archives/)，下表保留原作品名称及下载入口，数量为作品索引口径而非本目录实际文件数。详见 [去重映射](docs/redirected-archives.tsv)。16 项数学分析资料的新路径已逐一核对原始 Git blob SHA。
+
 ## 主题导航
 
 - 01_竞赛试题 / 大学竞赛（8 个文件，ZIP 8 个）
@@ -43,19 +45,19 @@
 | 作品 | 格式 | 大小 | Git blob SHA（前 12 位） |
 |---|---|---:|---|
 | [白俄罗斯大学生竞赛_2014-2026.zip](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/01_%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E7%99%BD%E4%BF%84%E7%BD%97%E6%96%AF%E5%A4%A7%E5%AD%A6%E7%94%9F%E7%AB%9E%E8%B5%9B_2014-2026.zip) | ZIP | 1.23 MiB | `17dd07da15cd` |
-| [港科大本科生竞赛_2013-2026.zip](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/01_%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E6%B8%AF%E7%A7%91%E5%A4%A7%E6%9C%AC%E7%A7%91%E7%94%9F%E7%AB%9E%E8%B5%9B_2013-2026.zip) | ZIP | 773.7 KiB | `266e2c1c683e` |
-| [捷克大学生竞赛_1991-2026.zip](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/01_%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E6%8D%B7%E5%85%8B%E5%A4%A7%E5%AD%A6%E7%94%9F%E7%AB%9E%E8%B5%9B_1991-2026.zip) | ZIP | 720.4 KiB | `b03a05050285` |
-| [全国大学生竞赛_非数学组_2009-2026.zip](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/01_%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E7%AB%9E%E8%B5%9B_%E9%9D%9E%E6%95%B0%E5%AD%A6%E7%BB%84_2009-2026.zip) | ZIP | 528.0 KiB | `242b83748569` |
-| [全国大学生竞赛_数学组_2009-2026.zip](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/01_%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E7%AB%9E%E8%B5%9B_%E6%95%B0%E5%AD%A6%E7%BB%84_2009-2026.zip) | ZIP | 875.5 KiB | `e6c8d2d890c2` |
-| [悉尼大学竞赛_1998-2015.zip](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/01_%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E6%82%89%E5%B0%BC%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B_1998-2015.zip) | ZIP | 938.7 KiB | `69021745e4a3` |
+| [港科大本科生竞赛_2013-2026.zip](../university/archives/%E5%9B%BD%E5%86%85/HKUST-%E9%A6%99%E6%B8%AF%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E6%9C%AC%E7%A7%91%E7%94%9F%E7%AB%9E%E8%B5%9B-2013%E8%87%B32026.zip) | ZIP | 773.7 KiB | `266e2c1c683e` |
+| [捷克大学生竞赛_1991-2026.zip](../university/archives/%E6%B5%B7%E5%A4%96/Vojtech-Jarnik-%E6%8D%B7%E5%85%8B%E5%A4%A7%E5%AD%A6%E7%94%9F%E7%AB%9E%E8%B5%9B-1991%E8%87%B32026.zip) | ZIP | 720.4 KiB | `b03a05050285` |
+| [全国大学生竞赛_非数学组_2009-2026.zip](../university/archives/%E5%9B%BD%E5%86%85/CMC/CMC-%E9%9D%9E%E6%95%B0%E5%AD%A6%E4%B8%93%E4%B8%9A%E7%B1%BB-2009%E8%87%B32026-%E5%8E%9F%E5%A7%8B%E6%B1%87%E7%BC%96.zip) | ZIP | 528.0 KiB | `242b83748569` |
+| [全国大学生竞赛_数学组_2009-2026.zip](../university/archives/%E5%9B%BD%E5%86%85/CMC/CMC-%E6%95%B0%E5%AD%A6%E4%B8%93%E4%B8%9A%E7%B1%BB-2009%E8%87%B32026-%E5%8E%9F%E5%A7%8B%E6%B1%87%E7%BC%96.zip) | ZIP | 875.5 KiB | `e6c8d2d890c2` |
+| [悉尼大学竞赛_1998-2015.zip](../university/archives/%E6%B5%B7%E5%A4%96/Sydney-%E6%82%89%E5%B0%BC%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B-1998%E8%87%B32015.zip) | ZIP | 938.7 KiB | `69021745e4a3` |
 | [MIT_2010-2026_积分竞赛.zip](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/01_%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/MIT_2010-2026_%E7%A7%AF%E5%88%86%E7%AB%9E%E8%B5%9B.zip) | ZIP | 1.11 MiB | `666ef40b01e6` |
-| [SimonMarais_2017-2025_竞赛真题.zip](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/01_%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/SimonMarais_2017-2025_%E7%AB%9E%E8%B5%9B%E7%9C%9F%E9%A2%98.zip) | ZIP | 677.8 KiB | `04679042722e` |
+| [SimonMarais_2017-2025_竞赛真题.zip](../university/archives/%E5%9B%BD%E9%99%85/Simon-Marais-2017%E8%87%B32025.zip) | ZIP | 677.8 KiB | `04679042722e` |
 
 ## 01_竞赛试题 / 竞赛训练资料
 
 | 作品 | 格式 | 大小 | Git blob SHA（前 12 位） |
 |---|---|---:|---|
-| [大学生竞赛试题拓展合集.zip](GPT%E7%BF%BB%E8%AF%91%E6%B1%87%E6%80%BB/01_%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E7%AB%9E%E8%B5%9B%E8%AE%AD%E7%BB%83%E8%B5%84%E6%96%99/%E5%A4%A7%E5%AD%A6%E7%94%9F%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98%E6%8B%93%E5%B1%95%E5%90%88%E9%9B%86.zip) | ZIP | 729.4 KiB | `3abab0f5b219` |
+| [大学生竞赛试题拓展合集.zip](../university/archives/%E8%AE%AD%E7%BB%83%E8%B5%84%E6%96%99/%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B-%E6%8B%93%E5%B1%95%E5%90%88%E9%9B%86.zip) | ZIP | 729.4 KiB | `3abab0f5b219` |
 | [数学分析竞赛300题.zip](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/main/mathematics/analysis/resources/contest-training/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E7%AB%9E%E8%B5%9B300%E9%A2%98.zip) | ZIP | 592.7 KiB | `81eb82595b78` |
 | [数学分析竞赛讲义.zip](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/main/mathematics/analysis/resources/contest-training/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E7%AB%9E%E8%B5%9B%E8%AE%B2%E4%B9%89.zip) | ZIP | 1.51 MiB | `12c1a4e34068` |
 
@@ -269,5 +271,5 @@
 |---|---|---:|---|
 | [全国大学生数学竞赛辅导教程_线性代数与解析几何篇_逐页质检修订版.md](%E8%87%AA%E7%BC%96%E6%95%99%E6%9D%90/%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%BE%85%E5%AF%BC%E6%95%99%E7%A8%8B_%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E4%B8%8E%E8%A7%A3%E6%9E%90%E5%87%A0%E4%BD%95%E7%AF%87_%E9%80%90%E9%A1%B5%E8%B4%A8%E6%A3%80%E4%BF%AE%E8%AE%A2%E7%89%88.md) | MD | 437.6 KiB | `837e766fb6ad` |
 | [全国大学生数学竞赛辅导教程_线性代数与解析几何篇_逐页质检修订版.pdf](%E8%87%AA%E7%BC%96%E6%95%99%E6%9D%90/%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%BE%85%E5%AF%BC%E6%95%99%E7%A8%8B_%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E4%B8%8E%E8%A7%A3%E6%9E%90%E5%87%A0%E4%BD%95%E7%AF%87_%E9%80%90%E9%A1%B5%E8%B4%A8%E6%A3%80%E4%BF%AE%E8%AE%A2%E7%89%88.pdf) | PDF | 1.76 MiB | `72b0c2f979d2` |
-| [全国大学生数学竞赛辅导教程：数学分析篇（综合版）.md](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/main/mathematics/analysis/training/undergraduate-contest/%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%BE%85%E5%AF%BC%E6%95%99%E7%A8%8B%EF%BC%9A%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E7%AF%87%EF%BC%88%E7%BB%BC%E5%90%88%E7%89%88%EF%BC%89.md) | MD | 981.4 KiB | `3479ad887149` |
+| [全国大学生数学竞赛辅导教程：数学分析篇（综合版）.md](https://github.com/jackxiang0329-source/ruoshui-academic-library/blob/main/mathematics/analysis/topics/undergraduate-contest/%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%BE%85%E5%AF%BC%E6%95%99%E7%A8%8B%EF%BC%9A%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E7%AF%87%EF%BC%88%E7%BB%BC%E5%90%88%E7%89%88%EF%BC%89.md) | MD | 981.4 KiB | `3479ad887149` |
 | [全国大学生数学竞赛辅导教程：数学分析篇（综合版）.pdf](%E8%87%AA%E7%BC%96%E6%95%99%E6%9D%90/%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%BE%85%E5%AF%BC%E6%95%99%E7%A8%8B%EF%BC%9A%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E7%AF%87%EF%BC%88%E7%BB%BC%E5%90%88%E7%89%88%EF%BC%89.pdf) | PDF | 3.94 MiB | `4f0df57d1785` |

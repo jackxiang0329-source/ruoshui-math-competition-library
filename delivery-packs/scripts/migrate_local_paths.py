@@ -6,7 +6,7 @@ import pathlib
 import shutil
 import sys
 
-from check_classification import moved_to_analysis
+from check_classification import moved_to_analysis, redirected_archives
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MAPS = (
@@ -34,6 +34,7 @@ def main():
     roots = [p for p in edges if p not in destinations]
     problems = moves = already = 0
     moved = moved_to_analysis()
+    redirected = redirected_archives()
     for initial in roots:
         chain = [initial]
         while chain[-1] in edges:
@@ -43,6 +44,13 @@ def main():
             chain.append(nxt)
         if chain[-1] in moved:
             print(f"EXTERNAL: {chain[-1]} => {moved[chain[-1]]['destination_url']}")
+            continue
+        if chain[-1] in redirected:
+            row = redirected[chain[-1]]
+            print(f"REDIRECT: {chain[-1]} => {row['target_path']} (no automatic deletion)")
+            if any((location / p).exists() for p in chain):
+                print(f"STALE LOCAL COPY: {initial}; verify and exclude from sync", file=sys.stderr)
+                problems += 1
             continue
         found = [location / p for p in chain if (location / p).exists()]
         goal = location / chain[-1]
