@@ -1,0 +1,125 @@
+name: Batch import remaining repositories
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/batch-import.yml'
+permissions:
+  contents: write
+concurrency:
+  group: library-import
+  cancel-in-progress: false
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: false
+      - name: Prepare verified import helper
+        id: setup
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git lfs install --local
+          cat > "$RUNNER_TEMP/import-library.sh" <<'IMPORT_SCRIPT'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          repo="$1"
+          prefix="$2"
+          url="https://github.com/jackxiang0329-source/$repo.git"
+          remote="migration-$repo"
+          git merge --abort 2>/dev/null || true
+          git fetch --no-tags origin main
+          git reset --hard origin/main
+          git clean -fd
+          git remote remove "$remote" 2>/dev/null || true
+          git remote add "$remote" "$url"
+          git fetch --no-tags "$remote" "+refs/heads/*:refs/remotes/$remote/*"
+          src=$(git rev-parse "refs/remotes/$remote/main")
+          tree=$(git rev-parse "$src^{tree}")
+          echo "SOURCE $repo $src $tree -> $prefix"
+          if git cat-file -e "HEAD:$prefix" 2>/dev/null; then
+            test "$(git rev-parse "HEAD:$prefix")" = "$tree" || { echo "ERROR: target path already exists and differs; refusing overwrite"; exit 1; }
+            git merge-base --is-ancestor "$src" HEAD || { echo "ERROR: matching tree but source history not linked"; exit 1; }
+            echo "Already imported and verified: $prefix"
+            exit 0
+          fi
+          mkdir -p migration-audit
+          report="migration-audit/$repo.txt"
+          test ! -e "$report"
+          printf 'source=%s\ncommit=%s\ntree=%s\nprefix=%s\n' "$url" "$src" "$tree" "$prefix" > "$report"
+          git for-each-ref --format='%(refname) %(objectname)' "refs/remotes/$remote/" | while read -r ref sha; do
+            if git merge-base --is-ancestor "$sha" "$src"; then
+              printf 'included %s %s\n' "$ref" "$sha"
+            else
+              printf 'REVIEW_REQUIRED %s %s\n' "$ref" "$sha"
+            fi
+          done >> "$report"
+          cat "$report"
+          # Preserve the original main ancestry, then stage the exact source tree.
+          git merge --allow-unrelated-histories -s ours --no-commit --no-ff "$src"
+          git read-tree --prefix="$prefix/" -u "$src"
+          # Register nested gitlinks at the target root without altering imported bytes.
+          if git cat-file -e "$src:.gitmodules" 2>/dev/null; then
+            tmp=$(mktemp)
+            git show "$src:.gitmodules" > "$tmp"
+            python3 - "$tmp" "$prefix" "$url" <<'PY'
+          import subprocess, sys, urllib.parse
+          file, prefix, source = sys.argv[1:]
+          def run(*args):
+              return subprocess.check_output(["git", "config", "-f", file, *args], text=True)
+          raw = run("--name-only", "--get-regexp", r"^submodule\..*\.path$")
+          for key in raw.splitlines():
+              name = key[len("submodule."):-len(".path")]
+              path = run("--get", key).rstrip("\n")
+              url = run("--get", "submodule." + name + ".url").rstrip("\n")
+              if url.startswith(("./", "../")):
+                  url = urllib.parse.urljoin(source + "/", url)
+              new = "submodule." + prefix + "/" + name
+              subprocess.run(["git","config","-f",".gitmodules",new+".path",prefix+"/"+path],check=True)
+              subprocess.run(["git","config","-f",".gitmodules",new+".url",url],check=True)
+              for attr in ("branch","update","ignore","shallow","fetchRecurseSubmodules"):
+                  result = subprocess.run(["git","config","-f",file,"--get","submodule."+name+"."+attr],capture_output=True,text=True)
+                  if result.returncode == 0:
+                      subprocess.run(["git","config","-f",".gitmodules",new+"."+attr,result.stdout.rstrip("\n")],check=True)
+          PY
+            rm -f "$tmp"
+            git add .gitmodules
+          fi
+          git add "$report"
+          git commit -m "Import $repo under $prefix with source history"
+          test "$(git rev-parse "HEAD:$prefix")" = "$tree"
+          git merge-base --is-ancestor "$src" HEAD
+          git lfs fetch --all "$remote" "$src"
+          git lfs push --all origin "$src"
+          git push origin HEAD:main
+          remote_head=$(git ls-remote origin refs/heads/main | cut -f1)
+          test "$remote_head" = "$(git rev-parse HEAD)"
+          echo "VERIFIED $repo $src $tree $remote_head"
+          printf '### Verified %s\n- Path: \`%s/\`\n- Source: \`%s\`\n- Tree: \`%s\`\n- Destination: \`%s\`\n\n' "$repo" "$prefix" "$src" "$tree" "$remote_head" >> "$GITHUB_STEP_SUMMARY"
+          IMPORT_SCRIPT
+          bash -n "$RUNNER_TEMP/import-library.sh"
+      - name: Import ruoshui-highschool-math
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        shell: bash
+        run: bash "$RUNNER_TEMP/import-library.sh" 'ruoshui-highschool-math' 'highschool'
+      - name: Import ruoshui-college-math-competition
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        shell: bash
+        run: bash "$RUNNER_TEMP/import-library.sh" 'ruoshui-college-math-competition' 'university'
+      - name: Import ruoshui-math-problem-archive
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        shell: bash
+        run: bash "$RUNNER_TEMP/import-library.sh" 'ruoshui-math-problem-archive' 'problem-collections'
+      - name: Import math-delivery-packs
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        shell: bash
+        run: bash "$RUNNER_TEMP/import-library.sh" 'math-delivery-packs' 'delivery-packs'
