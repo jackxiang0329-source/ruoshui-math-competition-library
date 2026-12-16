@@ -87,3 +87,15 @@
 | `problem-collections/杂志试题/RMM征解习题解答/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-802a08bc.cls` |
 | `problem-collections/研究与文献/拉玛努金早期文章选译/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-802a08bc.cls` |
 | `problem-collections/资格考试/大学入学考试/法国X-ENS数学入学考试/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-802a08bc.cls` |
+
+### 赛事封面与书目共享（2026-12-16）
+
+同一赛事跨分类入口的封面及参考文献按原 Git Blob SHA 核验后集中维护；原编译路径保留相对符号链接，独立分发须解引用。不得把不同赛事的书目混作一份。
+
+| 共享资源 | 原 SHA | 兼容入口 |
+|---|---|---|
+| [cmc-2026-cover.tex](vendor/shared-book-assets/cmc-2026-cover.tex) | `c75b7b0b1d4b081646f8f0dfd552a3e7190277fb` | [综合题库](problem-collections/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E7%AC%AC18%E5%B1%8A-2026-%E5%88%9D%E8%B5%9B/cover.tex)、[大学竞赛](university/competitions/%E5%9B%BD%E5%86%85/CMC-%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/2026-%E7%AC%AC18%E5%B1%8A-%E5%88%9D%E8%B5%9B/cover.tex) |
+| [france-smf-junior.bib](vendor/shared-book-assets/france-smf-junior.bib) | `8a4c881c89cf5cbda23c0d9e43907bae3ffa4834` | [综合题库](problem-collections/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E6%B3%95%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/ref.bib)、[大学竞赛](university/competitions/%E6%B5%B7%E5%A4%96/France-%E6%B3%95%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/ref.bib) |
+| [vietnam-vmo.bib](vendor/shared-book-assets/vietnam-vmo.bib) | `4102d7e62e6a0540d574dccb7ddec79b40bee63a` | [综合题库](problem-collections/%E7%AB%9E%E8%B5%9B%E8%AF%95%E9%A2%98/%E5%A4%A7%E5%AD%A6%E7%AB%9E%E8%B5%9B/%E8%B6%8A%E5%8D%97%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/reference.bib)、[大学竞赛](university/competitions/%E6%B5%B7%E5%A4%96/Vietnam-%E8%B6%8A%E5%8D%97%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B/reference.bib) |
+
+整理前提交 `e0c35965f7eb1bb68d7eb3c4ce1f69a66adbb341`。六个入口对应的文件内容完全保持一致，原题、解答、PDF、版权及历史审校不变，整书复编待验收。另发现 `problem-collections/竞赛试题/大学竞赛/韩国大学生数学竞赛/reference.bib` 内容为越南 VMO 来源，保留原文件供来源核实，不与越南共享书目建立链接。此为待核书目异常，不是已完成的学术勘误。
