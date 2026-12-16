@@ -45,6 +45,13 @@ class ArchiveMemberAuditTests(unittest.TestCase):
         data = module.audit(self.make_zip([("CHAPTER.TEX", "a"), ("chapter.tex", "b")]), False)
         self.assertIn("duplicate_member_path", self.codes(data))
 
+    def test_casefold_collision_preserves_distinct_member_metadata(self):
+        data = module.audit(self.make_zip([("Progress.json", "abc"), ("progress.json", "longer")]), False)
+        self.assertEqual(data["files"], 2)
+        self.assertEqual([m["name"] for m in data["members"]], ["Progress.json", "progress.json"])
+        self.assertNotEqual(data["members"][0]["crc32"], data["members"][1]["crc32"])
+        self.assertIn("duplicate_member_path", self.codes(data))
+
     def test_documentless_zip_is_flagged_for_review(self):
         data = module.audit(self.make_zip([("arbitrary.bin", b"x")]), False)
         self.assertIn("no_obvious_document_source", self.codes(data))

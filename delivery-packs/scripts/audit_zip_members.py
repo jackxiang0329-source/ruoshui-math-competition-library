@@ -120,6 +120,11 @@ def main():
         writer.writerow(["ZIP路径", "级别", "风险代码", "详情"])
         for path, item in flags:
             writer.writerow([path, item["severity"], item["rule"], item["detail"]])
+    # Report exact failing paths in CI logs as well as the detailed artifacts.
+    # repr() keeps control characters and malformed member names on one line.
+    for path, item in flags:
+        if item["severity"] == "error":
+            print(f"ZIP structural error: {path!r} [{item['rule']}] {item['detail']!r}", file=sys.stderr)
     severe = sum(x["severity"] == "error" for _, x in flags)
     print(f"ZIP archives={len(results)} members={sum(x['files'] for x in results)} review_flags={len(flags)} structural_errors={severe}")
     return int(args.fail_on_structural_errors and severe > 0)

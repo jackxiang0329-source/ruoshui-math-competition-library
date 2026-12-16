@@ -40,3 +40,7 @@ python scripts/check_classification.py --verify-hash
 ```
 
 路径迁移基线保存在 `backup/pre-classification-2026-10-24`，第二轮前的基线另存于 `backup/pre-classification-qa2-2026-10-24`。所有既有 ZIP 保留为 ZIP，没有以 PDF 替换，也没有删除历史备份。
+
+## 2026-12-16 ZIP 大小写冲突待修复
+
+[实际 CI 运行](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/actions/runs/49775876906) 检查 47 个 ZIP、4526 个成员，唯一结构错误为 [几何不等式的证明方法.zip](GPT翻译汇总/05_专题与赏析/不等式与证明/几何不等式的证明方法.zip) 中 `Geometric_Inequalities_CN/QA_Remaining_R03/Progress.json`（756 字节，CRC32 `d803960e`）与同目录 `progress.json`（547 字节，CRC32 `6f97ab73`）的大小写碰撞。原 ZIP Git Blob `cca02182ee6e3a6d0e595da7a428c6119cf17b4f`，未修改。两个成员不同，不得按重复内容删除或在大小写不敏感文件系统直接解压覆盖。修复需在原始 ZIP 可访问时核对两个 JSON 的语义及引用、保留两份内容、重命名其中一个并更新引用，再核对所有成员的 SHA-256、CRC 和结构门禁。本轮仅增强 CI 错误定位和回归用例，门禁仍严格失败；未宣称归档已修复。
