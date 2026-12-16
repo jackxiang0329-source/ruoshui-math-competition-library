@@ -52,3 +52,7 @@
 ### 公共书籍图像资源
 
 根目录 `vendor/shared-book-assets/` 集中保存两组经 Git Blob SHA 核验完全相同的公共封面与蓝色标志（logo-blue.png：28 份；cover.jpg：24 份）。原项目路径使用相对符号链接；不同图像和原始资料不变。独立打包须解引用，Windows 需支持 Git 符号链接。整理前固定提交 `b6f6e18e28815417a90934bf9c138e19b23aa33a`，尚未实际复编或独立分发验收。
+
+### 公共 TikZ 排版宏
+
+根 [`vendor/shared-book-assets/base.tex`](vendor/shared-book-assets/base.tex) 集中维护 6 份 Git Blob 完全一致的 `base.tex`（原 SHA：`f60510011786910e3647ccbe68b8f239aba55915`）；原项目入口均为相对 Git 符号链接。题目、书稿、PDF 与历史记录不变。整理前固定提交 `26557dd22518e4a4b84f7901000db1521e57e0d2`。Windows 检出和独立打包须遵循上文符号链接要求；各项目实际复编仍待验收。
