@@ -64,3 +64,26 @@
 ### BeautyBook V10.0 共享模板
 
 两处法国大学生数学竞赛项目的 `beautybook.cls` 与完整 `stys/` 树经 SHA 核验完全一致，集中至 [`vendor/beautybook/10.0/`](vendor/beautybook/10.0/)。原类文件和样式目录保留相对 Git 符号链接；两处正文、参考文献、PDF 与原始历史均不变。类文件原 Blob `07a93c65b715da289e1e8f470813eebabdfebe2b`，样式树 `8f0b77e99d09c1582f414151c2dd89c107f72910`，整理前固定提交 `3e04e34c2e5c1f93a3a950d29764b7521f042967`。Windows 须启用 Git 符号链接支持，独立打包须解引用整个样式目录，实际复编尚待验收。
+
+### 定制类文件与俄系竞赛封面
+
+按完整 Git Blob SHA 合并两组定制 ElegantBook 类文件（8 份、6 份）及 2 份俄系竞赛封面。权威文件位于 `vendor/shared-book-assets/`；类文件以原 SHA 前八位区分，绝不将不同版本混为一份。原编译入口使用相对 Git 符号链接，内容 SHA 不变。整理前固定提交 `0851fe81c4c2836954dd420513d60ddc3d3beee7`。历史题源、版权和 PDF 不变；Windows 检出、独立打包及实际复编要求同上。
+
+| 原路径 | 唯一资源 |
+|---|---|
+| `problem-collections/专题习题/俄罗斯数学竞赛习题合集/cover.jpg` | `vendor/shared-book-assets/russian-competition-cover.jpg` |
+| `problem-collections/竞赛试题/大学竞赛/莫斯科大学数学竞赛/cover.jpg` | `vendor/shared-book-assets/russian-competition-cover.jpg` |
+| `problem-collections/杂志试题/数学通报1953-1955/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-3c711616.cls` |
+| `problem-collections/竞赛试题/大学竞赛/匈牙利大学生数学竞赛/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-3c711616.cls` |
+| `problem-collections/竞赛试题/大学竞赛/美国普特南大学生数学竞赛/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-3c711616.cls` |
+| `problem-collections/竞赛试题/高中竞赛/高中数学联赛几何/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-3c711616.cls` |
+| `problem-collections/网络数学/X数学帖子翻译汇总/mathbook/生成/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-3c711616.cls` |
+| `problem-collections/资格考试/大学入学考试/剑桥大学STEP数学入学考试/生成/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-3c711616.cls` |
+| `university/competitions/海外/Putnam-普特南数学竞赛/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-3c711616.cls` |
+| `university/competitions/海外/Schweitzer-匈牙利大学生数学竞赛/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-3c711616.cls` |
+| `delivery-packs/经典拓展文章合集/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-802a08bc.cls` |
+| `problem-collections/专题习题/个人习题整理/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-802a08bc.cls` |
+| `problem-collections/杂志试题/100道西班牙皇家数学杂志征解题解析/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-802a08bc.cls` |
+| `problem-collections/杂志试题/RMM征解习题解答/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-802a08bc.cls` |
+| `problem-collections/研究与文献/拉玛努金早期文章选译/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-802a08bc.cls` |
+| `problem-collections/资格考试/大学入学考试/法国X-ENS数学入学考试/elegantbook.cls` | `vendor/shared-book-assets/elegantbook-802a08bc.cls` |
