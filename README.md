@@ -46,3 +46,5 @@
 - `university/vendor` → `../vendor`
 
 整理前提交：`1dd5ec09ad33f186d5233867290734d4ffac7e66`，原始模板树 SHA：`557139327cc98b973e112876c287f4d6736c8013`。Linux/macOS 正常检出；Windows 需启用支持符号链接的 Git 检出（开发者模式及 `core.symlinks=true`），否则请直接使用根 `vendor/`。单独下载子目录时需同时获取根依赖。未完成复编前不视为出版验收。
+
+与根 ElegantBook 4.7 类文件 SHA 完全相同的 28 份项目内 `elegantbook.cls` 已改用相对 Git 符号链接，原编译路径不变；不同定制版本、版权和原始资料不变。独立分发须解引用并包含实际类文件，Windows 需启用支持符号链接的 Git 检出。整理前固定提交 `a5d51a3d47d9a54cb172886551234a3dca6f1b2d`；尚待各项目实际复编。
