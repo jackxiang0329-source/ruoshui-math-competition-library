@@ -60,3 +60,7 @@
 ### 公共插图与品牌资源
 
 在 `vendor/shared-book-assets/` 集中维护完全一致的 `founder.png`（5 份）、`scatter.jpg`（5 份）和 `ruoshui-wechat.jpg`（原名“三千弱水杂谈公众号.jpg”，5 份）。原路径保留相对 Git 符号链接；不替换其他插图，不修改题目、正文、PDF 或历史记录。整理前固定提交 `77895f2661924c3da46293a92bdb6f641462e5a5`。各资源保持原 Git Blob SHA，Windows 检出与独立打包遵循上文要求，实际复编待验收。
+
+### BeautyBook V10.0 共享模板
+
+两处法国大学生数学竞赛项目的 `beautybook.cls` 与完整 `stys/` 树经 SHA 核验完全一致，集中至 [`vendor/beautybook/10.0/`](vendor/beautybook/10.0/)。原类文件和样式目录保留相对 Git 符号链接；两处正文、参考文献、PDF 与原始历史均不变。类文件原 Blob `07a93c65b715da289e1e8f470813eebabdfebe2b`，样式树 `8f0b77e99d09c1582f414151c2dd89c107f72910`，整理前固定提交 `3e04e34c2e5c1f93a3a950d29764b7521f042967`。Windows 须启用 Git 符号链接支持，独立打包须解引用整个样式目录，实际复编尚待验收。
