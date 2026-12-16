@@ -56,3 +56,7 @@
 ### 公共 TikZ 排版宏
 
 根 [`vendor/shared-book-assets/base.tex`](vendor/shared-book-assets/base.tex) 集中维护 6 份 Git Blob 完全一致的 `base.tex`（原 SHA：`f60510011786910e3647ccbe68b8f239aba55915`）；原项目入口均为相对 Git 符号链接。题目、书稿、PDF 与历史记录不变。整理前固定提交 `26557dd22518e4a4b84f7901000db1521e57e0d2`。Windows 检出和独立打包须遵循上文符号链接要求；各项目实际复编仍待验收。
+
+### 公共插图与品牌资源
+
+在 `vendor/shared-book-assets/` 集中维护完全一致的 `founder.png`（5 份）、`scatter.jpg`（5 份）和 `ruoshui-wechat.jpg`（原名“三千弱水杂谈公众号.jpg”，5 份）。原路径保留相对 Git 符号链接；不替换其他插图，不修改题目、正文、PDF 或历史记录。整理前固定提交 `77895f2661924c3da46293a92bdb6f641462e5a5`。各资源保持原 Git Blob SHA，Windows 检出与独立打包遵循上文要求，实际复编待验收。
